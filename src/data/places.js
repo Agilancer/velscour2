@@ -17,11 +17,14 @@ const P = {
 export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id, { id, name: AREAS[id].name, level: AREAS[id].level, about: AREAS[id].about, ...p }]));
 /** The order they are walked in until the rest of the road is open. */
 export const WAY = Object.keys(P);
+/** The one place nobody is killed in: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. */
+PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
+export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
 /** How often this hero has thrown down the guardian of a place. `done` came with the second place, so older heroes carry their temples in `depth`. */
 export const fallen = (sv) => (sv.done ||= sv.depth > 1 ? { ruined_temple: sv.depth - 1 } : {});
 export const placeOf = (sv) => PLACES[sv.at] || PLACES.ruined_temple;
 /** A place may be entered once the one before it has been cleared. */
-export const open = (sv, id) => { const i = WAY.indexOf(id), D = fallen(sv); return i === 0 || (i > 0 && (D[id] > 0 || D[WAY[i - 1]] > 0 || sv.at === id)); };
+export const open = (sv, id) => { if (PLACES[id]?.town) return true; const i = WAY.indexOf(id), D = fallen(sv); return i === 0 || (i > 0 && (D[id] > 0 || D[WAY[i - 1]] > 0 || sv.at === id)); };
 /** The level its people have on the first Night: its own, but never far over the hero's head while the road between is still closed. Every time it has been cleared the next Night begins (night() in scale.js). */
 export const baseOf = (sv, id) => Math.max(1, Math.min(PLACES[id].level, sv.lvl + 1 - Math.min(3 * (fallen(sv)[id] || 0), sv.lvl)));

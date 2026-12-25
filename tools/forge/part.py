@@ -55,18 +55,68 @@ LIMBS = {0: (('thighL', 'shinL', .115), ('shinL', 'footL', .088), ('footL', 'toe
 def axis(P, a, b): u = b - a; t = np.clip((P - a) @ u / max(u @ u, 1e-9), 0, 1); return np.linalg.norm(P - a - t[:, None] * u, axis=1)
 
 
+def within(s, P, turns=4):
+    mine = None
+    for _ in range(turns): out = look_out(s, P, mine); mine = [(out == k) | (s.S[:, k] > .55) for k in (0, 1)]       # each turn finds more of the boot, and with it the true middle of the boot
+    return out
+
+
+def middle(s, P, O, k, p, q, mine):
+    """How far the middle of the limb lies from its bone, at the height of every point: half way between its outermost skins."""
+    m = (s.S[:, k] > .55) if mine is None else mine[k]; ys = np.linspace(q[1], p[1], 13); off = np.zeros((13, 3)); ax = (q - p) / (q[1] - p[1])
+    for i, y in enumerate(ys):
+        c = p + ax * (y - p[1]); j = m & (np.abs(P[:, 1] - y) < abs(p[1] - q[1]) / 14) & (np.hypot(P[:, 0] - c[0], P[:, 2] - c[2]) < .24)
+        if j.sum() > 10: lo, hi = np.percentile(P[j], 4, 0), np.percentile(P[j], 96, 0); off[i] = ((lo + hi) / 2 - c) * (1, 0, 1)
+    off[1:-1] = (off[:-2] + 2 * off[1:-1] + off[2:]) / 4; return np.stack([np.interp(O[:, 1], ys, off[:, a]) for a in range(3)], 1)
+
+
+def look_out(s, P, mine):
+    """Stand inside the bone and look out: the first skin you see is the leg, whatever lies behind it is cloth. -> 0 left, 1 right, -1 neither, for every point"""
+    a, k = s.ex['lods'][0] if 'lods' in s.ex else s.ex.get('whole', [0, s.F.size]); f = s.w[s.F[a // 3:(a + k) // 3]]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; A, B, C = P[f[:, 0]], P[f[:, 1]], P[f[:, 2]]
+    n = np.cross(B - A, C - A); N = np.zeros((s.N, 3)); [np.add.at(N, f[:, i], n) for i in range(3)]; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12); out = np.full(s.N, -1); best = np.full(s.N, 9.)
+    for side_, L in ((0, 'L'), (1, 'R')):
+        for u, v, r, far in (('thigh', 'shin', .115, 1.7), ('shin', 'foot', .088, 2.6)):
+            p, q = s.at[s.bn.index(u + L)], s.at[s.bn.index(v + L)]; ax = q - p; t = np.clip((P - p) @ ax / (ax @ ax), 0 if u == 'shin' else .22, 1); O = p + t[:, None] * ax; O = O + middle(s, P, O, side_, p, q, mine); d = np.linalg.norm(P - O, axis=1); D = P - O; i = np.where((d < far * r) & (d < best) & (P[:, 1] > s.at[s.bn.index('foot' + L)][1] - .01) & (P[:, 1] < p[1] - (.10 if u == 'thigh' else -.02)) & ((N * D).sum(1) > .30 * d))[0]
+            if not len(i): continue
+            lo, hi = np.minimum(np.minimum(A, B), C), np.maximum(np.maximum(A, B), C); m = ((hi > np.minimum(p, q) - far * r) & (lo < np.maximum(p, q) + far * r)).all(1); a0, e1, e2 = A[m], (B - A)[m], (C - A)[m]; blocked = np.zeros(len(i), bool)
+            for c in range(0, len(i), 256):
+                j = i[c:c + 256]; o, dr = O[j], D[j]; h = np.cross(dr[:, None], e2[None]); det = (e1[None] * h).sum(2); det = np.where(np.abs(det) < 1e-12, 1e-12, det); w = o[:, None] - a0[None]; uu = (w * h).sum(2) / det; z = np.cross(w, e1[None]); vv = (dr[:, None] * z).sum(2) / det; tt = (e2[None] * z).sum(2) / det; blocked[c:c + 256] = ((uu > 0) & (vv > 0) & (uu + vv < 1) & (tt > .05) & (tt < 1 - .010 / np.maximum(d[j], .02)[:, None])).any(1)
+            j = i[~blocked]; out[j] = side_; best[j] = d[j]
+    return out
+
+
+def calves(s, P):
+    """What the rigging gave to the kilt although it is the back of a boot, a greave or a calf goes to its leg."""
+    if 'shinL' not in s.bn or 'thighL' not in s.bn or 'sk0a' not in s.bn and not any(b.startswith('sk') for b in s.bn): return np.zeros(s.N, bool), np.full(s.N, -1)
+    leg = within(s, P); E = s.Q.tocoo()
+    for _ in range(3):                                                                                                     # single points follow their neighbours
+        V = np.zeros((s.N, 3)); np.add.at(V, (E.row, leg[E.col] + 1), 1.); n = V.sum(1); leg = np.where((V[:, 1:].max(1) > .62 * n) & (n > 0), V[:, 1:].argmax(1), np.where(V[:, 0] > .70 * n, -1, leg))
+    g = s.S; own = np.where(leg >= 0, g[np.arange(s.N), np.maximum(leg, 0)], 1); knee = s.at[s.bn.index('shinL')][1]; bad = (leg >= 0) & (own < .985) & ((P[:, 1] < knee + .04) | (own < .75))
+    for k in (0, 1):                                                                                                       # the same height on the same leg, where nobody doubts it, says how it bends
+        t = np.where(bad & (leg == k))[0]; j = np.where((g[:, k] > .97) & ~bad)[0]
+        if not len(t) or len(j) < 30: continue
+        dd, q = cKDTree(P[j] * (.35, 1.8, .35)).query(P[t] * (.35, 1.8, .35), 10); w = 1 / (dd + .01); Y = (s.X[j][q] * w[:, :, None]).sum(1); Y[:, s.side != k] = 0; s.X[t] = Y / np.maximum(Y.sum(1, keepdims=True), 1e-9)
+    for L in 'LR':                                                                                                         # below the knee a calf goes with the shin, above it with the thigh, however the rigging had it
+        i, j = s.bn.index('thigh' + L), s.bn.index('shin' + L); y = P[:, 1] - s.at[j][1]; both = s.X[:, i] + s.X[:, j]; h = np.clip((y + .055) / .12, 0, 1); h = h * h * (3 - 2 * h); m = (both > .02) & (np.abs(s.X[:, i] - both * h) > .22 * both); s.X[m, i] = (both * h)[m]; s.X[m, j] = (both * (1 - h))[m]; bad |= m
+    s.S = np.stack([s.X[:, s.side == k].sum(1) for k in range(6)], 1); return bad, leg
+
+
 def grip(n, faces, rings=5):
-    s = Skin(n); R = s.near(faces, rings); g = s.S[:, :5]; big = np.sort(g, 1); hot = R & (big[:, -2] > .06)                 # two things pull at this point
-    if not hot.any(): return 0, s.N
-    P3 = np.zeros((s.N, 3)); P3[s.w] = s.V; C = np.zeros((s.N, 3)); C[s.w] = s.colour(); geo = np.zeros((s.N, 5))         # how near to the bone of each limb, in thicknesses of that limb
+    s = Skin(n); P3 = np.zeros((s.N, 3)); P3[s.w] = s.V; calf, leg = calves(s, P3); R = s.near(faces, rings); g = s.S[:, :5]; big = np.sort(g, 1); hot = R & (big[:, -2] > .06)                 # two things pull at this point
+    if not hot.any(): s.put(s.X, calf); s.save(); return int(calf.sum()), s.N
+    C = np.zeros((s.N, 3)); C[s.w] = s.colour(); geo = np.zeros((s.N, 5))         # how near to the bone of each limb, in thicknesses of that limb
     for k, L in LIMBS.items():
         d = np.min([axis(P3, s.at[s.bn.index(a)], s.at[s.bn.index(b)] if b in s.bn else s.at[s.bn.index(a)] + (0, -.02, .10)) / r for a, b, r in L if a in s.bn], 0); geo[:, k] = 1 / (1 + np.exp(-7 * (1.2 - d)))
-    geo[:, 4] = 1 - .92 * geo[:, :4].max(1); sure = ~hot; hue = np.ones((s.N, 5)); i = np.where(hot)[0]                   # and what colour that thing has close by, where nobody disputes it
+    geo[:, 4] = 1 - .92 * geo[:, :4].max(1); sure = ~hot
+    for k in (0, 1): geo[:, k] = np.where(leg == k, 1, geo[:, k] * np.where(leg >= 0, .05, .55))
+    geo[:, 4] = np.where(leg >= 0, .05, geo[:, 4]); hue = np.ones((s.N, 5)); i = np.where(hot)[0]                   # and what colour that thing has close by, where nobody disputes it
     for k in range(5):
         j = np.where(sure & (g[:, k] > .55) & (g.argmax(1) == k))[0]
         if len(j) < 40: hue[i, k] = .3; continue
         d, q = cKDTree(P3[j]).query(P3[i], 40); dc = np.sort(np.linalg.norm(C[j][q] - C[i][:, None], axis=2), 1)[:, 8]; hue[i, k] = (.08 + np.exp(-(dc / .10) ** 2)) * (.15 + np.exp(-(d[:, 0] / .22) ** 2))
+    if os.environ.get('PART_BLIND'): hue[:] = 1                                                                    # boots and kilt of one fur: judge by nearness alone
     P0 = (g / np.maximum(g.sum(1, keepdims=True), 1e-9) + .12) * geo * hue; P0 /= np.maximum(P0.sum(1, keepdims=True), 1e-12); E = s.Q.tocoo(); q = np.exp(-(np.linalg.norm(C[E.row] - C[E.col], axis=1) / .11) ** 2) + .03
+    if os.environ.get('PART_BLIND'): q[:] = 1
     A = coo_matrix((q, (E.row, E.col)), (s.N, s.N)).tocsr(); A = diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1e-9)) @ A; P = P0.copy()
     for _ in range(24): Q = P0 * np.exp(4.5 * np.asarray(A @ P)); P = Q / Q.sum(1, keepdims=True)                          # the neighbours vote, and one of another colour counts for little
     who = P.argmax(1); out = np.where(g.max(1) > .5, g.argmax(1), 5); lab = np.where(hot, who, out)
@@ -85,7 +135,7 @@ def grip(n, faces, rings=5):
         Z = np.asarray(s.A @ Y) * keep; t = low & hot & (Z.sum(1) > .01); Y[t] = Z[t]; low &= ~t
     ok = hot & ~low; Y /= np.maximum(Y.sum(1, keepdims=True), 1e-9); X[ok] = Y[ok]
     for _ in range(3): Z = np.asarray(s.A @ X) * keep; Z /= np.maximum(Z.sum(1, keepdims=True), 1e-9); t = ok & (Z.sum(1) > .5); X[t] = .5 * X[t] + .5 * Z[t]    # smooth within one thing, never across
-    s.put(X, ok); s.save(); return int(ok.sum()), s.N
+    s.put(X, ok | calf); s.save(); return int((ok | calf).sum()), s.N
 
 
 def cut(n, faces):
@@ -104,6 +154,7 @@ def crumbs(n, most=.040):
     for q in np.argsort(-size):
         if size[q] >= most or size[q] <= 0: continue
         v = np.where(used & (c == q))[0]; d, j = tree.query(P[v], 6)
+        if not born[q] and X[v].max(1).min() > .995 and len(np.unique(X[v].argmax(1))) == 1: continue                      # not cut off, and stiff on one bone: a bolted part, as it was made
         if not born[q] and d[:, 0].min() > .004: continue                                                                    # a buckle or a bead that was always loose: as it was made
         if size[q] < .0012: t = np.where(np.isin(F, v).any(1))[0]; s.drop(t); lost += 1; continue
         o = np.argsort(d[:, 0])[:max(6, len(v) // 4)]; near = bi[j[o]].ravel(); w = np.exp(-(d[o].ravel() / .012)); w /= max(w.sum(), 1e-9); lim = np.stack([X[near][:, s.side == z].sum(1) for z in range(6)], 1); top = (lim * w[:, None]).sum(0).argmax(); w = w * (lim[:, top] > .5)

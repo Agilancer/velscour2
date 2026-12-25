@@ -49,6 +49,8 @@ export const horde = (l) => 1.2 + .7 * (1 - Math.exp(-(l - 1) / 9));
 
 // ------------------------------------------------------------------------------------------------ things
 /** Percentages on gear rise in a straight line; flat amounts follow their curve. */
+/** What each class needs to end a duel with a guardian in the same time as the others: measured in play (tools/tests/fight.js), nothing else. */
+export const DUEL = { lancer: .8, boomerang_knight: .9, arcane_sorcerer: .92, gunner: .92, rogue: 1.45, totem_master: 1.35, paladin: 1.3, death_knight: 1.3, slime_lord: 1.25, bard: 1.15, wizard: 1.1, barbarian: 1.12, carrion_witch: 1.12 };
 export const LINE = (a, g, l) => a + g * (Math.min(TOP, l) - 1);
 /** Each forging (+1 to +20) adds this share to everything on the piece. */
 export const forged = (up) => 1 + .035 * (up || 0);

@@ -13,3 +13,6 @@ export const KIT_HANDS = {
   gunner: K('gun', null, { twin: true, scale: 1.05 }), monk: K('monk', 'sutra', { show: ['lotus_staff', 'sutra_tome'] }), rogue: K('dagger', null, { twin: true }), ninja: K('katana', 'chucks', { show: ['night_katana', 'nunchaku'] }), vampire: K('rapier', 'chalice', { off: 'cup', show: ['blood_rapier', 'silver_chalice'] }),
 };
 export const WEAPONS = L;
+/** What is a line of one pixel on a phone is made stouter in the hand: [across the flat, through the thickness, along]. The critics counted. */
+const STOUT = { katana: [1.55, 1.3, 1.04], rapier: [1.75, 1.45, 1], dagger: [1.42, 1.25, 1.2], sword: [1.32, 1.15, 1], gun: [1.12, 1.42, 1.1], star: [1.45, 1.45, 1.2], dark: [1.7, 1.7, 1.25], spear: [1.2, 1.2, 1], bow: [1.15, 1.35, 1], chucks: [1.25, 1.25, 1] };
+export const STOUT_OF = Object.fromEntries(Object.entries(STOUT).flatMap(([k, v]) => (L[k] || []).map((n) => ['w_' + n, v])));

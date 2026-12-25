@@ -17,6 +17,13 @@ This is the order of march for every Claude session that works on Velscour 2. Th
 - "Make sure the game is **HUGE**, so it can facilitate this insanely fancy auto play game." "Use **all the different areas that are in Velscour** eventually. The **airship** stuff and the **trains** need to be in the game along with all the other scenarios too."
 - "You can pull additional files/3D models from the `bm` and `velscourtactics` repos." "Any models you bring over, be sure to do an **overhaul with critic approval** so they look like they belong and don't stick out when standing next to the Meshy generated models."
 - "Make sure it's a **'2' and not a 'II'**."
+- "Make sure the animations are **SIGNIFICANTLY better** than they were. Make sure you **critic the shit out of these models**!!!" "Excellent 3D art backed by **3 critics who are veteran videogame 3D model editors and animators**."
+- "**NO JANKY LOOKING MODELS ALLOWED!!!**" "**DONT REMOVE IT, FIX IT TIL IT WORKS.**" Nothing is taken out because it failed; it is worked on until it passes.
+- "Make sure all the **pets** have proper rigging and animations too." "All the spells and abilities top notch."
+- "**Make new stuff or kitbash stuff** to make new areas and additional armor sets! We need **TONS OF CONTENT** too!!!"
+- "An option to add **highlights** around enemies and the player, pets, etc."
+- "Make the numbers scale properly, even at the highest levels with the best gear", "all the enemy fights fun, interesting" and able to "scale up if the same area is played on higher and higher difficulties"; "a **giant spell tree like PoE**", "awesome and fun builds for each character"; "things to do while playing (critters, madness, etc.)", with "brand new fresh ideas".
+- "Add whatever you think this game really needs to make it a 10/10 game." "Push PR and merge every once and a while."
 - "This game is going to be an award winning, 10/10 game. TOP NOTCH!!!"
 
 If a later message from the owner changes one of these, change it here in the same commit.
@@ -47,7 +54,7 @@ Finish one thing to the end before starting the next. A half-made land is worth 
 1. **Read** its Velscour version: the sprite, the code, the design note (`velscour/docs/`). Write down in a line what makes it *it*.
 2. **Make** it with the tools that are here. Do not write a second tool for a job one already does.
 3. **Look** at it: in the review viewer, then in the game at 1280x720 and on both phone shapes.
-4. **Critics** ([`critics/BRIEF.md`](critics/BRIEF.md)). Fix, show again. Two rounds without approval: rework from the start or cut it.
+4. **Critics** ([`critics/BRIEF.md`](critics/BRIEF.md)). Fix, show again, as often as it takes. Two rounds without approval: rework it from the start. Nothing is cut.
 5. **Test**: the checks named in its section below, then `syntax.mjs`.
 6. **Write it down**: `STATUS.md`, and this directory if a rule changed. **Commit and push** small, whole steps.
 

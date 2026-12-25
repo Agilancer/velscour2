@@ -82,3 +82,9 @@ tools/review/sheets.sh outdir hymn_husk mourner                      # the criti
 node tools/review/rack.js out.png "m=w_nail_mace,w_king_wand&cols=4" # weapons side by side
 tools/review/wear.sh                                                 # armour on different bodies
 ```
+
+## One skin that should be several: `tools/forge/part.sh <names...>`
+A generated body is a single shell: boot fused with hem, calf with kilt, left leg with right. Bent, it stretches into webs and sails, and the shin thins to a stick. Run this **last** on every new body or suit (6 to 10 names at a time).
+`webs.mjs` measures the tears in motion; `part.py grip` decides which one thing each point belongs to (looking out from the middle of the limb: the first skin you see is the leg, what lies behind it is cloth; below the knee a calf goes with the shin);
+`part.py cut` opens what still spans two things, `mend.py` softens within one thing, `part.py crumbs` glues loose scraps to what they touch. The model's generator gets a star, and the material then shows the inside of a cut dark (`OPEN` in surface.js).
+Look at legs in the walk and the run afterwards. Uncut models are the only sound starting point: keep them, never cut twice. `PART_BLIND=1` leaves colour out of the vote.

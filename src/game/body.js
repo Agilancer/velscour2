@@ -11,11 +11,13 @@ import { HEROES, FOLK } from '../anim/heroes.js';
 import { arm } from '../anim/arms.js';
 import { need, setsOf } from '../anim/motion.js';
 import { setsFor } from '../skills/gestures.js';
-import { KIT_HANDS } from '../data/hands.js';
+import { KIT_HANDS, STOUT_OF } from '../data/hands.js';
 
 export const REG = { torso: 1, head: 2, armL: 4, armR: 8, legL: 16, legR: 32, gear: 64, extra: 128, all: 255 };
 const V = THREE.Vector3, v1 = new V(), v2 = new V(), m4 = new THREE.Matrix4(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), e1 = new THREE.Euler();
 export const ASSETS = { base: '', tex: 1024, lod: 0 };
+/** Thin things are drawn thicker than they are (data/hands.js). */
+function stout(m, g) { const q = STOUT_OF[g.name]; if (!q) return; const b = g.geo.boundingBox, wide = b.max.x - b.min.x > b.max.z - b.min.z; m.scale.x *= q[wide ? 0 : 1]; m.scale.z *= q[wide ? 1 : 0]; m.scale.y *= q[2]; }
 export const load = (n) => loadGLB(`${ASSETS.base}assets/models/${n}.glb`, { maxTex: ASSETS.tex, aniso: 2 }).then((g) => { g.name ||= n; return g; });
 
 /** What a summoned body lives by: animals have rigs of their own kind, servants the ordinary one with more laid over it. */
@@ -49,7 +51,7 @@ export class Body {
   /** Dress a hero: worn = {slot: suit model}. */
   dress(worn) { const O = this.outfit; O.worn = {}; for (const s in worn) if (worn[s]) O.worn[s] = worn[s]; O.apply(); O.each((k) => { shadowLow(k); k.castShadow = k.receiveShadow = true; }); }
   /** Put models in hands: {R, L, back}: {model, scale}. */
-  hold(h, kind, what) { this.pickUp(); for (const k in this.hands) this.hands[k]?.removeFromParent(); this.hands = {}; for (const k in h) { if (!h[k]) continue; const g = h[k].model, m = new THREE.Mesh(cutGeo(g, 255, this.lod), this.material(g)); shadowLow(m); m.scale.setScalar(h[k].scale || 1); m.castShadow = m.receiveShadow = true; m.userData.top = g.geo.boundingBox.max.y; m.userData.g = g; this.hands[k] = m; } this.arms = arm(this.o, this.rig, this.hands, kind, what); return this; }
+  hold(h, kind, what) { this.pickUp(); for (const k in this.hands) this.hands[k]?.removeFromParent(); this.hands = {}; for (const k in h) { if (!h[k]) continue; const g = h[k].model, m = new THREE.Mesh(cutGeo(g, 255, this.lod), this.material(g)); shadowLow(m); m.scale.setScalar(h[k].scale || 1); stout(m, g); m.castShadow = m.receiveShadow = true; m.userData.top = g.geo.boundingBox.max.y; m.userData.g = g; this.hands[k] = m; } this.arms = arm(this.o, this.rig, this.hands, kind, what); return this; }
   /** Dead hands hold nothing: what they held tumbles and comes to lie flat on the floor. */
   letGo() {
     const P = this.root.parent; if (!P || this.loose) return; this.loose = []; this.root.updateMatrixWorld(true); const s = this.st;

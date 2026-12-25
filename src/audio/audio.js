@@ -23,6 +23,13 @@ export class Audio {
   play(name, v = 1, dx = 0, dz = 0, rate = 1) {
     const c = this.ac; if (!c || c.state !== 'running' || dx * dx + dz * dz > 900) return; name = FILES[name] || MADE[name] ? name : ALIAS[name] || name; const t = c.currentTime, k = this.last[name] || 0; if (t - k < (GAP[name] || .03)) return; this.last[name] = t; const F = FILES[name]; if (F) { const f = F[0][(Math.random() * F[0].length) | 0], b = this.buf[f]; if (!b) return; const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = rate * (1 + R(-F[2], F[2])); s.connect(this.out(v * F[1], dx, dz)); s.start(); } else MADE[name]?.(this, c, this.out(v, dx, dz, .5), t, rate);
   }
+  /** Several sounds as one: ['bell', volume, pitch, delay] or ['~tone', v, from, to, seconds, wave, delay] or ['~hiss', v, from, to, seconds, sharpness, delay]. */
+  phrase(list, dx = 0, dz = 0, v = 1) {
+    const c = this.ac; if (!c || c.state !== 'running' || dx * dx + dz * dz > 700) return; const t = c.currentTime; for (const [n, a = 1, b, d, e, f, g = 0] of list) {
+      if (n === '~tone') this.tone(this.out(a * v, dx, dz, .5), t + g, e ?? .3, b, d, f || 'sine', 1); else if (n === '~hiss') this.hiss(this.out(a * v, dx, dz, .5), t + g, e ?? .3, b, d, f ?? 1, 'bandpass', 1);
+      else if (d) setTimeout(() => this.play(n, a * v, dx, dz, b ?? 1), d * 1000); else this.play(n, a * v, dx, dz, b ?? 1);
+    }
+  }
   voice(kind, what, dx = 0, dz = 0, size = 1) { const c = this.ac; if (!c || c.state !== 'running' || dx * dx + dz * dz > 700) return; const t = c.currentTime; if (t - (this.last.voice || 0) < .09) return; this.last.voice = t; (VOICES[kind] || VOICES.husk)(this, c, this.out(what === 'die' ? .5 : what === 'roar' ? 1 : .42, dx, dz, .8), t, what, size); }
   // ---- parts
   hiss(out, t, dur, f0, f1, q = 1, type = 'bandpass', v = 1, at = .005) { const c = this.ac, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + dur + .05); }

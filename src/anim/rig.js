@@ -76,6 +76,8 @@ export class Rig {
     qBasis(o, i, dy * zz - dz * zy, dz * zx - dx * zz, dx * zy - dy * zx, dx, dy, dz, zx, zy, zz);
   }
 
+  /** A clip of its own, learnt the first time it is used. */
+  learn(name, clip) { return (this.clips[name] ||= compile(clip, this)); }
   play(name, { speed = 1, fade = .09, hold = false, at = 0, loop } = {}) {
     const c = this.clips[name]; if (!c) return null; for (const l of this.layers) l.out = Math.min(l.out ?? 9, fade * 1.6);
     const L = { c, name, t: at, w: 0, speed, fade: c.fade ?? fade, out: null, hold: hold || c.hold, loop: loop ?? c.loop, e: 0 }; this.layers.push(L); return L;

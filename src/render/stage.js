@@ -5,6 +5,7 @@ import { Lights } from './lights.js';
 import { Gore, SPLAT } from './gore.js';
 import { Post } from './post.js';
 import { Particles, Marks, Beams, Trails, T, M, B } from './fx.js';
+import { Forms, Arcs, Sigils, Strands } from './forms.js';
 import { clamp, lerp, wob } from '../core/math.js';
 
 // how much a device can take. `auto` picks one and moves down a step if the frame rate sinks.
@@ -35,7 +36,7 @@ export class Stage {
   }
   async load(base = '') {
     const [fx, splat] = await Promise.all([texture(base + 'assets/tex/fx.webp', { repeat: false }), texture(base + 'assets/tex/splat.webp', { repeat: false })]); Particles.amount = this.Q.amount; const add = (o) => { this.S.add(o.mesh); return o; };
-    this.gore = new Gore(this.R, splat, this.Q.gore); this.fx = { p: add(new Particles(fx, this.Q.parts)), m: add(new Marks()), b: add(new Beams()), t: add(new Trails()), T, M, B }; this.fx.p.onLand = (x, z, vx, vz, s) => { const v = Math.hypot(vx, vz), a = Math.atan2(vx, vz); this.gore.splat(x, z, s * 3.4, s * (3.4 + v * 1.1), -a, SPLAT.drop + (Math.random() * 4 | 0), .55 + Math.random() * .35); }; return this;
+    this.gore = new Gore(this.R, splat, this.Q.gore); this.fx = { p: add(new Particles(fx, this.Q.parts)), m: add(new Marks()), b: add(new Beams()), t: add(new Trails()), f: new Forms(this.S), a: add(new Arcs()), s: add(new Sigils(fx)), r: add(new Strands()), T, M, B }; this.fx.p.onLand = (x, z, vx, vz, s) => { const v = Math.hypot(vx, vz), a = Math.atan2(vx, vz); this.gore.splat(x, z, s * 3.4, s * (3.4 + v * 1.1), -a, SPLAT.drop + (Math.random() * 4 | 0), .55 + Math.random() * .35); }; return this;
   }
   size(w = innerWidth, h = innerHeight) {
     const Q = this.Q, dpr = Math.min(devicePixelRatio || 1, Q.max) * Q.px * (this.scale || 1); this.w = w; this.h = h; this.R.setSize(Math.max(2, Math.round(w * dpr)), Math.max(2, Math.round(h * dpr)), false); this.R.domElement.style.width = w + 'px'; this.R.domElement.style.height = h + 'px'; this.post.size(this.R.domElement.width, this.R.domElement.height); const a = w / h; this.C.aspect = a; this.C.updateProjectionMatrix();
@@ -63,7 +64,7 @@ export class Stage {
   }
   /** Move every light, stain and spark on by dt, without drawing. */
   age(dt) {
-    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, this.at.x, this.at.z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt); this.hurt *= Math.exp(-3.4 * dt);
+    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, this.at.x, this.at.z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); this.hurt *= Math.exp(-3.4 * dt);
   }
   render(dt) {
     this.age(dt); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); this.post.render(this.S, this.C, this.lights, dt);

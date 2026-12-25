@@ -11,7 +11,7 @@ export const WORLD = {
   tGrid: { value: null }, tLights: { value: null }, uGrid: { value: new THREE.Vector4(0, 0, 32, 2) },      // corner x, z; cells; cell size
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
-  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.16, .004, .003) },
+  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.27, .008, .006) },
   uRim: { value: new THREE.Color(.10, .14, .26) }, uWarp: { value: 0 },
 };
 

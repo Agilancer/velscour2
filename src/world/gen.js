@@ -1,0 +1,90 @@
+// Lays out an area: which rooms, how they join, where walls, props, lights and packs stand. Numbers only, no graphics, so it can be tested
+// without a screen (tools/tests/area.mjs). The same seed always gives the same area.
+//
+// The camera looks from +x +z towards -x -z. So walls on the -x and -z sides of a floor stand tall behind it; the sides nearer the camera
+// end in a low broken parapet over the drop. Nothing ever hides the fight.
+import { rng, clamp, noise2, sstep } from '../core/math.js';
+import { KITS } from './kits.js';
+
+export const U = 4, CELL = .5, K = U / CELL;                                                              // a floor tile, a step of the walking grid, steps per tile
+const DIRS = [[-1, 0], [0, -1], [1, 0], [0, 1]];                                                         // 0 and 1 are behind (tall), 2 and 3 in front (low)
+
+export class Nav {
+  constructor(w, h) { this.w = w; this.h = h; this.g = new Uint8Array(w * h); this.wide = new Uint8Array(w * h); }
+  i(x, z) { const a = Math.floor(x / CELL), b = Math.floor(z / CELL); return a < 0 || b < 0 || a >= this.w || b >= this.h ? -1 : b * this.w + a; }
+  ok(x, z) { const i = this.i(x, z); return i >= 0 && this.g[i] === 1; }
+  /** Slide from one point towards another, stopping at walls. */
+  move(o, dx, dz) { const x = o.x + dx, z = o.z + dz; if (this.ok(x, z)) { o.x = x; o.z = z; return true; } if (this.ok(x, o.z)) { o.x = x; return true; } if (this.ok(o.x, z)) { o.z = z; return true; } return false; }
+  clear(x0, z0, x1, z1) { const d = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(d / (CELL * .8)); for (let k = 1; k < n; k++) if (!this.ok(x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n)) return false; return true; }
+  /** The nearest free spot to a point. */
+  free(x, z, max = 12) { if (this.ok(x, z)) return { x, z }; for (let r = CELL; r < max; r += CELL) for (let a = 0; a < 16; a++) { const q = a * Math.PI / 8, u = x + Math.cos(q) * r, v = z + Math.sin(q) * r; if (this.ok(u, v)) return { x: u, z: v }; } return null; }
+  /** Walking distance from everywhere to a point: enemies and the hero run downhill on it. */
+  field(x, z, out, limit = 1e9) {
+    const { w, h, g } = this; out ||= new Float32Array(w * h); out.fill(1e9); const s = this.i(x, z); if (s < 0) return out; const Q = this.q ||= new Int32Array(w * h * 2); let a = 0, b = 0; out[s] = 0; Q[b++] = s; const N = this.nb ||= [[1, 1], [-1, 1], [w, 1], [-w, 1], [w + 1, 1.414], [w - 1, 1.414], [-w + 1, 1.414], [-w - 1, 1.414]];
+    while (a < b) { const i = Q[a++], d = out[i]; if (d > limit) break; for (const [k, c] of N) { const j = i + k; if (j < 0 || j >= g.length || !g[j]) continue; if (c > 1 && (!g[i + (Math.abs(k) > w ? (k > 0 ? w : -w) : (k > 0 ? w : -w))] || !g[i + k - (k > 0 ? w : -w)])) continue; const e = d + c * CELL + (this.wide[j] ? 0 : .35); if (e < out[j] - 1e-4) { const was = out[j]; out[j] = e; if (was > 1e8 && b < Q.length) Q[b++] = j; else if (b < Q.length) Q[b++] = j; } } } return out;
+  }
+  /** Which way is downhill here? */
+  down(f, x, z, out) { const { w } = this, i = this.i(x, z); out.x = out.z = 0; if (i < 0) return 1e9; const N = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]; let best = f[i], bx = 0, bz = 0; for (const [a, b] of N) { const j = i + a + b * w; if (f[j] === undefined || !this.g[j]) continue; if (a && b && (!this.g[i + a] || !this.g[i + b * w])) continue; if (f[j] < best) { best = f[j]; bx = a; bz = b; } } const l = Math.hypot(bx, bz) || 1; out.x = bx / l; out.z = bz / l; return f[i]; }
+}
+
+export function generate(area, seed = 1, kitName) {
+  const r = rng(seed * 7919 + 13), kit = KITS[kitName || area.kit] || KITS.temple, G = kit.grid || 5, S = 7, W = G * S + 2, H = W, tile = new Int16Array(W * H).fill(-1), at = (i, j) => (i < 0 || j < 0 || i >= W || j >= H ? -1 : tile[j * W + i]), rooms = [], used = new Map(), key = (a, b) => a + ',' + b;
+  // ---- the way through: from the corner nearest the camera to the far one, with a wander in it
+  let a = G - 1 - r.int(0, 1), b = G - 1 - (a === G - 1 ? r.int(0, 1) : 0); const path = [[a, b]], seen = new Set([key(a, b)]);
+  const want = kit.path || [7, 9]; for (let t = 0; t < 200 && !(a === 0 && b === 0); t++) { const o = [[-1, 0, 5], [0, -1, 5], [1, 0, path.length < want[0] ? 1.6 : 0], [0, 1, path.length < want[0] ? 1.6 : 0]].filter(([x, y, w]) => w && a + x >= 0 && b + y >= 0 && a + x < G && b + y < G && !seen.has(key(a + x, b + y))); if (!o.length) break; const [x, y] = r.weighted(o, (q) => q[2]); a += x; b += y; path.push([a, b]); seen.add(key(a, b)); }
+  const add = (gx, gy, role) => { const k = role === 'boss' ? [6, 6] : role === 'start' ? [4, 4] : [r.int(3, 6), r.int(3, 6)], [w, h] = k, x = 1 + gx * S + Math.floor((S - w) / 2 + (S - w > 1 ? r.range(-.5, .5) : 0)), y = 1 + gy * S + Math.floor((S - h) / 2 + (S - h > 1 ? r.range(-.5, .5) : 0)), o = { id: rooms.length, gx, gy, x, y, w, h, role, links: [], depth: 0 }; rooms.push(o); used.set(key(gx, gy), o); for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) tile[j * W + i] = o.id; return o; };
+  path.forEach(([x, y], i) => add(x, y, i === 0 ? 'start' : i === path.length - 1 ? 'boss' : 'main'));
+  const link = (p, q) => {                                                                                // a passage two tiles wide, or one: a bridge
+    if (p.links.includes(q)) return; p.links.push(q); q.links.push(p); const horizontal = p.gy === q.gy, wide = r.chance(.62) ? 2 : 1, [s, e] = horizontal ? (p.x < q.x ? [p, q] : [q, p]) : (p.y < q.y ? [p, q] : [q, p]);
+    if (horizontal) { const lo = Math.max(s.y, e.y), hi = Math.min(s.y + s.h, e.y + e.h) - wide, y = clamp(r.int(lo, Math.max(lo, hi)), lo, Math.max(lo, hi)); for (let i = s.x + s.w; i < e.x; i++) for (let k = 0; k < wide; k++) if (at(i, y + k) < 0) tile[(y + k) * W + i] = 1000 + (wide > 1 ? 0 : 1); p.doors = [...(p.doors || []), [s.x + s.w, y + wide / 2]]; } else { const lo = Math.max(s.x, e.x), hi = Math.min(s.x + s.w, e.x + e.w) - wide, x = clamp(r.int(lo, Math.max(lo, hi)), lo, Math.max(lo, hi)); for (let j = s.y + s.h; j < e.y; j++) for (let k = 0; k < wide; k++) if (at(x + k, j) < 0) tile[j * W + x + k] = 1000 + (wide > 1 ? 0 : 1); }
+  };
+  for (let i = 1; i < path.length; i++) link(rooms[i - 1], rooms[i]);
+  const mains = rooms.slice(1, -1); for (const m of r.shuffle(mains.slice())) for (const [x, y] of r.shuffle(DIRS.slice())) { if (rooms.length >= path.length + (kit.side || 4)) break; const X = m.gx + x, Y = m.gy + y; if (X < 0 || Y < 0 || X >= G || Y >= G || used.has(key(X, Y)) || r.chance(.4)) continue; link(m, add(X, Y, 'side')); }
+  for (const p of rooms) for (const [x, y] of [[1, 0], [0, 1]]) { const q = used.get(key(p.gx + x, p.gy + y)); if (q && p.role !== 'boss' && q.role !== 'boss' && !p.links.includes(q) && r.chance(.3)) link(p, q); }
+  { const q = [rooms[0]]; rooms[0].depth = 0; const got = new Set(q); while (q.length) { const c = q.shift(); for (const n of c.links) if (!got.has(n)) { got.add(n); n.depth = c.depth + 1; q.push(n); } } }
+  // ---- what each room is
+  const bag = r.shuffle(kit.rooms.slice()); rooms.forEach((o, i) => { o.kind = o.role === 'start' ? kit.first : o.role === 'boss' ? kit.last : bag[i % bag.length]; o.cx = (o.x + o.w / 2) * U; o.cz = (o.y + o.h / 2) * U; o.long = o.w >= o.h ? 'x' : 'z'; });
+  // ---- walls
+  const walls = [], posts = [], fronts = [], floor = (i, j) => at(i, j) >= 0, joints = new Map(); let run = 0;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { if (!floor(i, j)) continue; const T = at(i, j), rm = rooms[T]; for (let d = 0; d < 4; d++) { const [x, y] = DIRS[d]; if (floor(i + x, j + y)) continue; const cx = (i + .5 + x * .5) * U, cz = (j + .5 + y * .5) * U, yaw = d === 0 ? Math.PI / 2 : d === 1 ? 0 : d === 2 ? -Math.PI / 2 : Math.PI; if (d > 1) { fronts.push({ x: cx, z: cz, d, yaw, bridge: T === 1001 }); continue; } if (T === 1001) { fronts.push({ x: cx, z: cz, d, yaw, bridge: true, back: true }); continue; }
+    run++; const W0 = r.weighted(kit.walls, (q) => q.w * (rm && q.rooms ? (q.rooms.includes(rm.kind) ? 5 : .5) : 1)), cut = W0.cut && r.chance(.55) ? r.range(1.4, 4.4) : 9; walls.push({ m: W0.m, x: cx, z: cz, yaw, cut, d, i, j, glow: W0.glow }); for (const e of [-.5, .5]) { const px = d === 0 ? cx : cx + e * U, pz = d === 0 ? cz + e * U : cz, k2 = px + '|' + pz; joints.set(k2, [px, pz, (joints.get(k2)?.[2] || 0) + 1, cut < 9 ? 1 : 0]); } } }
+  for (const [px, pz, n, broken] of joints.values()) posts.push({ m: broken && r.chance(.7) ? r.pick(kit.postsBroken) : r.weighted(kit.posts, (q) => q[1])[0], x: px + .1, z: pz + .1, yaw: r.int(0, 3) * Math.PI / 2, s: r.range(.80, .86) });
+  // ---- the walking grid
+  const nav = new Nav(W * K, H * K), g = nav.g, pad = .55; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { if (!floor(i, j)) continue; for (let v = 0; v < K; v++) for (let u = 0; u < K; u++) { const fx = (u + .5) * CELL, fz = (v + .5) * CELL, L = !floor(i - 1, j) && fx < pad + .15, Rr = !floor(i + 1, j) && fx > U - pad, T = !floor(i, j - 1) && fz < pad + .15, B = !floor(i, j + 1) && fz > U - pad; if (!(L || Rr || T || B)) g[(j * K + v) * nav.w + i * K + u] = 1; } }
+  const block = (x, z, rad) => { for (let q = Math.floor((z - rad) / CELL); q <= (z + rad) / CELL; q++) for (let p = Math.floor((x - rad) / CELL); p <= (x + rad) / CELL; p++) if (Math.hypot((p + .5) * CELL - x, (q + .5) * CELL - z) < rad && p >= 0 && q >= 0 && p < nav.w && q < nav.h) g[q * nav.w + p] = 0; };
+  for (const p of posts) block(p.x, p.z, .75);
+  // ---- props, lights, packs
+  const props = [], lights = [], taken = [], packs = [], marks = [], zones = [], chests = [], breaks = [];
+  const A = { r, U, rooms, nav, props, lights, marks, zones, kit,
+    free: (x, z, rad) => { for (const t of taken) if (Math.hypot(t[0] - x, t[1] - z) < t[2] + rad) return false; const n = 8; for (let q = 0; q < n; q++) if (!nav.ok(x + Math.cos(q / n * 6.283) * Math.min(rad, 1), z + Math.sin(q / n * 6.283) * Math.min(rad, 1))) return false; return true; },
+    put: (m, x, z, o = {}) => { const p = { m, x, z, y: 0, yaw: r.range(0, 6.28), s: r.range(.94, 1.08), ...o }, rad = o.r ?? .6; if (!o.force && !A.free(x, z, rad)) return null; props.push(p); if (rad) taken.push([x, z, rad]); if (o.solid !== 0) (p.solid = o.solid ?? rad * .8) && (p.breakable ? breaks : 0, block(x, z, p.solid)); const L = kit.lamps[m]; if (L) for (const q of L) lights.push({ x: x + (q.x || 0), y: (p.y + q.y) * p.s, z: z + (q.z || 0), ...q.l, prop: p }); return p; },
+    scatter: (o, m, n, f = {}) => { let k = 0; for (let t = 0; t < n * 9 && k < n; t++) { const x = (o.x + r.range(.12, o.w - .12)) * U, z = (o.y + r.range(.12, o.h - .12)) * U; if (f.edge && Math.min(x - o.x * U, (o.x + o.w) * U - x, z - o.y * U, (o.y + o.h) * U - z) > f.edge) continue; if (f.away && Math.hypot(x - o.cx, z - o.cz) < f.away) continue; if (A.put(Array.isArray(m) ? r.pick(m) : m, x, z, f)) k++; } return k; },
+    /** Along the tall walls of a room, facing in. */
+    wall: (o, m, n, f = {}) => { let k = 0; const L = r.shuffle(walls.filter((w) => at(w.i, w.j) === o.id)); for (const w of L) { if (k >= n) break; const off = f.off ?? .9, x = w.x + (w.d === 0 ? off : r.range(-1.2, 1.2)), z = w.z + (w.d === 1 ? off : r.range(-1.2, 1.2)); if (A.put(Array.isArray(m) ? r.pick(m) : m, x, z, { yaw: w.yaw, ...f })) k++; } return k; },
+    light: (x, y, z, l) => lights.push({ x, y, z, ...l }), take: (x, z, rad) => taken.push([x, z, rad]) };
+  for (const o of rooms) kit.dress[o.kind](o, A);
+  // torches on the tall walls, light through the windows
+  for (const w of walls) { const fx = w.d === 0 ? 1 : 0, fz = 1 - fx; if (w.glow) lights.push({ x: w.x + fx * 1.4, y: 2.6, z: w.z + fz * 1.4, ...w.glow }); else if (w.cut > 8 && (w.i * 3 + w.j * 5) % 7 < 3 && kit.torch) { props.push({ m: kit.torch.m, x: w.x + fx * .32, z: w.z + fz * .32, y: 1.55, yaw: w.yaw, s: 1.1, flat: true }); lights.push({ x: w.x + fx * .62, y: 2.7, z: w.z + fz * .62, ...kit.torch.l, fire: 1 }); } }
+  // things to smash, chests
+  for (const o of rooms) { if (o.role === 'boss') continue; const n = r.int(2, 5); for (let k = 0; k < n; k++) { const b0 = props.length; A.scatter(o, kit.breaks, 1, { r: .5, solid: 0, edge: 3.2, breakable: true }); if (props.length > b0 && r.chance(.6)) { const p = props[b0]; for (let e = 0; e < r.int(1, 3); e++) A.put(r.pick(kit.breaks), p.x + r.range(-1.1, 1.1), p.z + r.range(-1.1, 1.1), { r: .38, solid: 0, breakable: true }); } } if (o.role === 'side' || r.chance(.3)) A.wall(o, kit.chest, 1, { r: .8, solid: .7, chest: true, off: 1.3, s: 1 }); }
+  for (const f of ['props']) for (const p of props) if (p.breakable) breaks.push(p); else if (p.chest) chests.push(p);
+  const start = nav.free(rooms[0].cx + 1.5, rooms[0].cz + 1.5), boss = rooms[path.length - 1], end = nav.free(boss.cx, boss.cz);
+  // who waits where: more and worse the deeper in
+  const deep = Math.max(...rooms.map((o) => o.depth)); for (const o of rooms) { if (o.role === 'start' || o.role === 'boss') continue; const area2 = o.w * o.h, n = Math.max(2, Math.round(area2 / 6.5 + r.range(-.4, .9))); for (let k = 0; k < n; k++) { let p = null; for (let t = 0; t < 30 && !p; t++) { const x = (o.x + r.range(.15, o.w - .15)) * U, z = (o.y + r.range(.15, o.h - .15)) * U; if (nav.ok(x, z) && packs.every((q) => Math.hypot(q.x - x, q.z - z) > 6.5)) p = { x, z }; } if (!p) continue; packs.push({ ...p, room: o.id, depth: o.depth / Math.max(1, deep), elite: r.chance(.10 + .12 * (o.role === 'side')) ? r.pick(['champion', 'unique']) : null, mix: r.weighted(kit.packs, (q) => (q.from || 0) <= o.depth / Math.max(1, deep) + .001 ? q.w : 0) }); } }
+  // only what can be walked to counts as floor
+  const reach = nav.field(start.x, start.z); let holes = 0; for (let i = 0; i < g.length; i++) if (g[i] && reach[i] > 1e8) { g[i] = 0; holes++; } for (let i = 0; i < g.length; i++) nav.wide[i] = g[i] && g[i - 2] && g[i + 2] && g[i - 2 * nav.w] && g[i + 2 * nav.w] ? 1 : 0;
+  const goodPacks = packs.filter((p) => nav.ok(p.x, p.z));
+  return { kit, seed, W, H, U, tile, at, floor, rooms, walls, posts, fronts, props, lights, marks, zones, chests, breaks, packs: goodPacks, start, end, boss, nav, reach, path: rooms.slice(0, path.length), length: reach[nav.i(end.x, end.z)] };
+}
+
+/** What the ground looks like, four texels to the metre: r shade near walls, g bare earth, b inlaid floor, a puddles. */
+export function groundMap(A, res = 4) {
+  const w = A.W * U * res, h = A.H * U * res, d = new Uint8Array(w * h * 4), n = A.nav, dist = new Float32Array(n.w * n.h), kit = A.kit; for (let i = 0; i < dist.length; i++) dist[i] = A.floor(Math.floor((i % n.w) / K), Math.floor(Math.floor(i / n.w) / K)) ? (n.g[i] ? 9 : .4) : 0;
+  for (let j = 1; j < n.h; j++) for (let i = 1; i < n.w; i++) { const k = j * n.w + i; dist[k] = Math.min(dist[k], dist[k - 1] + CELL, dist[k - n.w] + CELL, dist[k - n.w - 1] + CELL * 1.41); } for (let j = n.h - 2; j >= 0; j--) for (let i = n.w - 2; i >= 0; i--) { const k = j * n.w + i; dist[k] = Math.min(dist[k], dist[k + 1] + CELL, dist[k + n.w] + CELL, dist[k + n.w + 1] + CELL * 1.41); }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const X = (x + .5) / res, Z = (y + .5) / res, i = Math.floor(X / U), j = Math.floor(Z / U), T = A.at(i, j), o = (y * w + x) * 4; if (T < 0) { d[o] = 60; continue; } const u = X / CELL - .5, v = Z / CELL - .5, a = Math.max(0, Math.floor(u)), b = Math.max(0, Math.floor(v)), fu = u - a, fv = v - b, q = (p, s) => dist[Math.min(n.h - 1, b + s) * n.w + Math.min(n.w - 1, a + p)], D = (q(0, 0) * (1 - fu) + q(1, 0) * fu) * (1 - fv) + (q(0, 1) * (1 - fu) + q(1, 1) * fu) * fv;
+    const rm = A.rooms[T], nz = noise2(X * .23, Z * .23) * .6 + noise2(X * .71 + 9, Z * .71) * .3 + noise2(X * 2.3, Z * 2.3 + 5) * .1, dirt = kit.earth ? kit.earth(rm, X, Z, nz, D) : sstep(.62, .74, nz + (D < 1.2 ? .12 : 0)), inlay = kit.inlay ? kit.inlay(rm, X, Z, nz, D) : 0;
+    d[o] = 255 * clamp(.30 + .70 * sstep(0, 1.5, D) ** .8); d[o + 1] = 255 * clamp(dirt); d[o + 2] = 255 * clamp(inlay * (1 - dirt * .85)); d[o + 3] = 255 * clamp(sstep(.60, .70, noise2(X * .17 + 40, Z * .17 + 7) * .7 + noise2(X * .5, Z * .5) * .3) * sstep(.7, 1.6, D));
+  }
+  return { w, h, d };
+}

@@ -7,7 +7,7 @@
     python tools/meshy/meshy.py cost                       what each asset has cost
 
 What to make is in assets.py. Raw downloads go to $MESHY_RAW (big, not committed); intake.py turns them into game models."""
-import fcntl, json, os, subprocess, sys, threading
+import fcntl, json, os, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); LEDGER = os.path.join(HERE, 'ledger.json')
 RAW = os.environ.get('MESHY_RAW', os.path.join(ROOT, 'meshy_raw')); lock = threading.Lock()
@@ -39,7 +39,10 @@ def run(name, stage, args, save):
     e = ledger().get(name, {}).get(stage, {}); d = os.path.join(RAW, name); os.makedirs(d, exist_ok=True)
     if not e.get('id'):
         if e.get('unknown'): say(f'{name}/{stage}: an earlier create ended without an answer; settle it by hand first'); return None
-        r = cli(*args); t = (r.get('result') or {}); tid = (t.get('submission') or {}).get('task_id')
+        for k in range(40):                                              # a full queue or a rate limit is a refusal: nothing was made, so ask again later
+            r = cli(*args); t = (r.get('result') or {}); tid = (t.get('submission') or {}).get('task_id'); er = json.dumps(r.get('error') or {}).lower()
+            if tid or (t.get('submission') or {}).get('state') == 'unknown' or not any(w in er for w in ('429', 'rate', 'concurren', 'too many', 'queue')): break
+            time.sleep(20 + 5 * k)
         if not tid:
             er = r.get('error') or {}; state = (t.get('submission') or {}).get('state')
             if state == 'unknown': note(name, stage, unknown=True)

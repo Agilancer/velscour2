@@ -1,4 +1,38 @@
 {
+ "arcane_sorcerer_crimsoncourt": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1a-0c9d-7399-8691-e8a89e0fbe69",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-cd55-7652-bbb3-3f83439ecf1a",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-ac6c-758a-ae31-30d97894a06a",
+   "status": "SUCCEEDED"
+  }
+ },
+ "arcane_sorcerer_monocle": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1a-1c48-7725-856c-fa0ddda55d04",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-f057-77c5-a8be-df63c121c0a9",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-bc40-7546-9660-7902267f1b37",
+   "status": "SUCCEEDED"
+  }
+ },
  "arcane_sorcerer_orrerykeeper": {
   "concept": {
    "credits": 12,
@@ -13,6 +47,108 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aace-6470-770f-8179-78335a72bae7",
+   "status": "SUCCEEDED"
+  }
+ },
+ "arcane_sorcerer_planetarium": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1a-35d2-7279-871d-6708a194738b",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-f6b3-766d-bb84-f137a63e64dd",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-b6c2-753c-b3b2-63db75c04375",
+   "status": "SUCCEEDED"
+  }
+ },
+ "arcane_sorcerer_starcrescent": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1a-58fc-7187-a5ea-d99e2ee30ecd",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1b-19e7-74f4-85bb-addc909b4407",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-edb5-7000-90af-6ba4f7cb998a",
+   "status": "SUCCEEDED"
+  }
+ },
+ "arcane_sorcerer_violetshard": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1a-4410-7412-b5a0-912eea88834e",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1b-17ce-7300-8339-e3089bad9146",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-e598-71eb-a884-d9ccd745c176",
+   "status": "SUCCEEDED"
+  }
+ },
+ "barbarian_frostplume": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-452e-754d-b808-fd6c9bd18cad",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-e0aa-76f1-8a29-36f65da71161",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-fbbf-7579-af9e-06feb7033bd6",
+   "status": "SUCCEEDED"
+  }
+ },
+ "barbarian_glacierheart": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-23c3-77e1-bff0-c167171ff967",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-5b30-75f0-a079-697cc5cd7422",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-7f7e-773a-97fa-ec5c08981112",
+   "status": "SUCCEEDED"
+  }
+ },
+ "barbarian_icebreaker": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-2539-75ba-aab9-3883507b1a43",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-96c8-708b-a5ce-94c8efe61c5b",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-815c-7714-8a11-19db121965d7",
    "status": "SUCCEEDED"
   }
  },
@@ -33,6 +169,108 @@
    "status": "SUCCEEDED"
   }
  },
+ "barbarian_prizefighter": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-1c16-7420-82ab-76a7e25efc87",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-407e-7618-aada-07305caa0684",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-6557-70e5-ad4d-92eff6e9066f",
+   "status": "SUCCEEDED"
+  }
+ },
+ "barbarian_whitebear": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-144a-725b-9daa-385c25f38146",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-11c9-75b4-b758-206084fb059f",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-554d-73e7-9fa9-e8c4819134ed",
+   "status": "SUCCEEDED"
+  }
+ },
+ "bard_grandfan": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-d6e0-75aa-a205-5e658d37da0e",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-97e1-73f8-b905-c8aca269d48a",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-6e3e-7314-8299-4f0a68f24ec2",
+   "status": "SUCCEEDED"
+  }
+ },
+ "bard_pipeorgan": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-cb5b-7750-b6c9-e0cf21c34f47",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-a00d-7052-b2c7-67bcdf36aa82",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-9c25-71d3-96ff-0dc2003c577d",
+   "status": "SUCCEEDED"
+  }
+ },
+ "bard_ruffmaster": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-81f8-779d-a141-955f050a7673",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-54c4-768e-a7bb-cb7e564f2564",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-2886-7755-8bdd-7f802fa11245",
+   "status": "SUCCEEDED"
+  }
+ },
+ "bard_scorebearer": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-8866-73ea-9751-47a25f63bad2",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-4996-70a9-b168-333f32d6ab20",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-2b0d-75ea-a87d-91fab447041d",
+   "status": "SUCCEEDED"
+  }
+ },
  "bard_tragedian": {
   "concept": {
    "credits": 12,
@@ -47,6 +285,23 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aace-bbd3-77eb-a3a8-533ac217609b",
+   "status": "SUCCEEDED"
+  }
+ },
+ "bard_violoncello": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-dc1d-7089-a845-ae33fd4a63e7",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-9d17-7361-a68b-a56e32fc4398",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-7d00-747b-82b2-406f23428203",
    "status": "SUCCEEDED"
   }
  },
@@ -154,6 +409,21 @@
    "status": "SUCCEEDED"
   }
  },
+ "boomerang_knight_courier": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1c-48f9-727a-ace8-fcf8b119716e",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1d-0a48-77b4-9364-1efaae34270d",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "id": "01a2ab1d-fc87-7678-8e5e-5d8a86ff1c6b"
+  }
+ },
  "boomerang_knight_falconer": {
   "concept": {
    "credits": 12,
@@ -168,6 +438,62 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aad0-502a-71dc-bb8d-91c0241e4306",
+   "status": "SUCCEEDED"
+  }
+ },
+ "boomerang_knight_mooncrescent": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1d-7132-7084-ad5b-3a6d5e71540c",
+   "status": "SUCCEEDED"
+  }
+ },
+ "boomerang_knight_peregrine": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1c-76dc-7398-a506-f6fcebc6eb66",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "id": "01a2ab1d-3b0d-74a7-80fe-3e3f99f3d507"
+  }
+ },
+ "boomerang_knight_tealstorm": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1c-fbef-744d-a0ea-8871fb339fab",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "id": "01a2ab1d-d03f-7795-a73b-14b3dab39f4e"
+  }
+ },
+ "boomerang_knight_whitefeather": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1c-7119-735f-b949-318c5c0317bb",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1d-4564-7140-913c-4bf70868095a",
+   "status": "SUCCEEDED"
+  }
+ },
+ "cantilever_hand": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-8f13-7664-a57f-9f594425b5fd",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 30,
+   "id": "01a2ab15-6399-758b-9853-85c14a81bc9c",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab17-4753-7745-8459-293c8c920dfa",
    "status": "SUCCEEDED"
   }
  },
@@ -188,6 +514,125 @@
    "status": "SUCCEEDED"
   }
  },
+ "carrion_witch_gravelace": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1a-6271-7248-b7fb-cdd1ac9b409e",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1b-22ae-76d1-a80e-50e3cc763fe3",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1c-16a5-71d1-b4c8-1e0deea62c39",
+   "status": "SUCCEEDED"
+  }
+ },
+ "carrion_witch_mothqueen": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-718d-736f-a29b-87d0d9dd9b78",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-46d3-7334-a186-b3cec9b35449",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-2f02-7577-bbe2-f163873f98fb",
+   "status": "SUCCEEDED"
+  }
+ },
+ "carrion_witch_ossuary": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-795a-75bb-b410-3058c23c148a",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-4e97-743f-9d63-311efa955a75",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-21fe-73e7-acd8-22da94e8f6df",
+   "status": "SUCCEEDED"
+  }
+ },
+ "carrion_witch_plaguebell": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-15d4-752b-8477-39502df8b1f4",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1b-d5ea-7409-ae67-942f97c19160",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1c-a0bc-70dc-8f98-529617ee9f70",
+   "status": "SUCCEEDED"
+  }
+ },
+ "carrion_witch_ravenmantle": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1a-60c5-70ec-9a00-f3729fa0ac8d",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1b-5c88-7726-afb7-b5e35d0eae5a",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1c-2fb8-76c8-b371-c9af8855d9b7",
+   "status": "SUCCEEDED"
+  }
+ },
+ "death_knight_coffinlid": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-acea-71fb-a035-7eac93c22152",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-6ee9-72fb-a070-f79d09bac560",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-1d62-70da-b241-0c530bd79ddd",
+   "status": "SUCCEEDED"
+  }
+ },
+ "death_knight_drownedking": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-d096-7411-b58e-58a52c78659e",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-a492-72d8-b4d1-ef83255df002",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-7b09-72d7-af8a-fd025adb36f0",
+   "status": "SUCCEEDED"
+  }
+ },
  "death_knight_honourguard": {
   "concept": {
    "credits": 12,
@@ -203,6 +648,67 @@
    "credits": 5,
    "id": "01a2aace-7ea0-70c4-be33-b52ed5027c3c",
    "status": "SUCCEEDED"
+  }
+ },
+ "death_knight_hourglass": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-ce48-768b-b675-dad3c47c4498",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-a233-76a9-99ef-39d966351bc7",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-81fb-747d-be9e-a0e662235a87",
+   "status": "SUCCEEDED"
+  }
+ },
+ "death_knight_nightvigil": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-c61b-7765-914a-fe9db21fc425",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-9af1-775b-be76-03638b2f76eb",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-7b55-72a8-87c7-e9667b9a3923",
+   "status": "SUCCEEDED"
+  }
+ },
+ "death_knight_ribvault": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-d739-76e1-b517-acbc9e355777",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-aa36-70f5-8379-ca1b324e099d",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-892e-760b-8b24-e636c3186120",
+   "status": "SUCCEEDED"
+  }
+ },
+ "dragon_knight_emberscale": {
+  "concept": {
+   "id": "01a2ab1d-d79c-76ec-99bc-f0b23aec4131"
+  }
+ },
+ "dragon_knight_furnaceheart": {
+  "concept": {
+   "id": "01a2ab1e-0d44-74b0-b667-552900246f30"
   }
  },
  "dragon_knight_scalesmith": {
@@ -222,6 +728,45 @@
    "status": "SUCCEEDED"
   }
  },
+ "dragon_knight_wyrmpriest": {
+  "concept": {
+   "id": "01a2ab1d-eb2b-7627-bad8-7811ed368645"
+  }
+ },
+ "dragoon_bellwing": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-6cc0-767f-9288-98e039f8e7a6",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-df8c-7113-8e9d-3231fdf696a1",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-e4f0-70af-a6bc-0bd8562b9249",
+   "status": "SUCCEEDED"
+  }
+ },
+ "dragoon_bloodwyrm": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-96f8-7023-bff3-4573a53356e3",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-f68f-7511-9a3e-76d1fc563fca",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-fcd7-76e4-83e3-d57f0ad99a02",
+   "status": "SUCCEEDED"
+  }
+ },
  "dragoon_cliffporter": {
   "concept": {
    "credits": 12,
@@ -236,6 +781,57 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aace-842b-73fc-82cf-be4c83b0d027",
+   "status": "SUCCEEDED"
+  }
+ },
+ "dragoon_heavenfall": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-8955-7264-8ee8-b0e03c3cce90",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-ebdc-713a-8f22-38ff780efdd5",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1a-06dd-7099-83a4-b049137ceca9",
+   "status": "SUCCEEDED"
+  }
+ },
+ "dragoon_skyshrine": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-5895-7389-9274-47f10f7c4571",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-cd1e-7123-ba03-ebe14e5b956b",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-cbe7-70d1-8206-712d982c8fa9",
+   "status": "SUCCEEDED"
+  }
+ },
+ "dragoon_whitecrane": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-59bf-718d-9fdd-0f10c44b9678",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-c15f-77a3-b2f6-8874dea68cae",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-b043-7512-bc6b-f008dc6651d7",
    "status": "SUCCEEDED"
   }
  },
@@ -422,6 +1018,28 @@
    "status": "SUCCEEDED"
   }
  },
+ "inward_crown": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-8dab-729b-9674-166a8468befd",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 30,
+   "id": "01a2ab15-6c2f-7574-af43-32c0961dc207",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab17-589d-725d-9892-4e72b13890b6",
+   "status": "SUCCEEDED"
+  }
+ },
+ "lancer_cathedralwall": {
+  "concept": {
+   "id": "01a2ab1d-c962-76eb-8116-1bd5184f1a55"
+  }
+ },
  "lancer_gatewarden": {
   "concept": {
    "credits": 12,
@@ -437,6 +1055,26 @@
    "credits": 5,
    "id": "01a2aad0-7d90-74dd-9e15-08b9a74e7058",
    "status": "SUCCEEDED"
+  }
+ },
+ "lancer_lastbastion": {
+  "concept": {
+   "id": "01a2ab1d-d2ee-7602-b7b0-bdc34493f6c6"
+  }
+ },
+ "lancer_portcullis": {
+  "concept": {
+   "id": "01a2ab1d-89f8-76dd-8fa7-b741a86f15c8"
+  }
+ },
+ "lancer_siegetower": {
+  "concept": {
+   "id": "01a2ab1d-84c0-73dc-bbf5-96f421eeed11"
+  }
+ },
+ "lancer_whitegate": {
+  "concept": {
+   "id": "01a2ab1d-7d30-723d-b9de-e8111972081c"
   }
  },
  "lintel_god": {
@@ -470,6 +1108,104 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aacf-3a61-7029-b2f3-37ff2eff5a50",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_breach": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab19-9a70-71b1-b84a-51f206081e9d",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_castle": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab19-7fea-748d-bd19-a2a32e94930c",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_darkforest": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab18-889c-7309-b564-59bdd289327a",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_deep": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab18-8882-714f-89e2-39ecbd0fae19",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_fen": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab18-88af-7644-85ba-c8b49aacf57c",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_hell": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab19-7fa6-735b-8ae2-0d41dbfa06d8",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_marches": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab19-741f-74a1-9567-be8e537ed550",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_peaks": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab19-6bc8-75da-b7ad-af4e1af1f1ae",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_phobos": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab19-7f1b-70ea-8309-4f2530233ba7",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_sand": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab18-887e-7782-9769-920c8353e553",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_seas": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab18-88bf-77cf-8097-f260812688a0",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_sky": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab19-7f97-764d-8f4b-e2259f376102",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_vale": {
+  "paint": {
+   "credits": 9,
+   "id": "01a2ab18-886d-7330-82eb-e8ae4da98828",
+   "status": "SUCCEEDED"
+  }
+ },
+ "map_world": {
+  "paint": {
+   "credits": 12,
+   "id": "01a2ab18-8d7f-75e4-8563-b7db0d4f3e0f",
    "status": "SUCCEEDED"
   }
  },
@@ -524,6 +1260,91 @@
    "status": "SUCCEEDED"
   }
  },
+ "necromancer_bonelace": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab16-8648-761f-bca9-b6cf3d58675a",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab17-475b-76e8-b837-bff89fc8f1d2",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab18-c682-7474-a830-af12b8b54e6c",
+   "status": "SUCCEEDED"
+  }
+ },
+ "necromancer_indexer": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab16-ea4a-7495-8c1e-601dd0644108",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab17-ab7f-73b7-a712-4036f33c07f8",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-34a2-77fc-89bc-da4b7f0f2ce5",
+   "status": "SUCCEEDED"
+  }
+ },
+ "necromancer_ledgerlord": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-1303-74e6-bf3f-54521093faf1",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-4acf-742a-9549-234ef4b48d19",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-7b1c-77b7-867b-be9dfbae80ff",
+   "status": "SUCCEEDED"
+  }
+ },
+ "necromancer_vertebral": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-10b1-70dc-8517-67e929bb9123",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab17-f91d-73b3-a5fe-f46be4f1fb51",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-4ff1-705d-a614-f81789c6de36",
+   "status": "SUCCEEDED"
+  }
+ },
+ "necromancer_waxseal": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-0f2b-7284-92e0-c72b4083a126",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-32d0-748b-921b-7c88ca4d6af9",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab19-6a6b-754d-bfed-13e12d2ca3e4",
+   "status": "SUCCEEDED"
+  }
+ },
  "ninja_shadow": {
   "concept": {
    "credits": 12,
@@ -538,6 +1359,57 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aad0-b6e9-7215-9294-fc8b90f48a37",
+   "status": "SUCCEEDED"
+  }
+ },
+ "paladin_bluewindow": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-9497-77cc-95fd-24d0c2b738e4",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-693a-7603-ae37-f35a25be37d1",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab17-11af-71c2-bc7a-5d27a257b040",
+   "status": "SUCCEEDED"
+  }
+ },
+ "paladin_cathedral": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-94a5-7409-ac58-2b4c457089a2",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-6ae9-7332-822b-207545e589ab",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-c96c-753d-a8dd-e1999e4ad27e",
+   "status": "SUCCEEDED"
+  }
+ },
+ "paladin_dawnguard": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-9502-74be-ae40-e1a66c8d30ab",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-6a76-75c3-83e7-8b77778b3706",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-b6ae-74be-8a70-7d178b850d98",
    "status": "SUCCEEDED"
   }
  },
@@ -590,6 +1462,57 @@
    "status": "SUCCEEDED"
   }
  },
+ "paladin_seraph": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-933e-732c-8f52-45b2899b8f86",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-5450-768d-b3bb-64554b85d39f",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-c7a1-7273-aaab-93a0bf258138",
+   "status": "SUCCEEDED"
+  }
+ },
+ "ranger_leafcloak": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-936e-73d9-855d-dc3772173891",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-4040-74fc-9958-6d85b4be6dcc",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-b7a7-73a8-9901-4842595d5f02",
+   "status": "SUCCEEDED"
+  }
+ },
+ "ranger_orchid": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-94b3-723b-ac0c-593e5b22ee35",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-60c3-733f-86c8-45c78c502cd6",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab17-2de1-72f3-86a8-a26b462608e2",
+   "status": "SUCCEEDED"
+  }
+ },
  "ranger_poacher": {
   "concept": {
    "credits": 12,
@@ -604,6 +1527,57 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aace-7021-7147-a883-af4699ba303c",
+   "status": "SUCCEEDED"
+  }
+ },
+ "ranger_roseflight": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-9397-7727-b2d2-81b7e8010111",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-67d8-7030-8d94-22b8426279ae",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-b2f9-72ae-95e9-bc42ac3ac95f",
+   "status": "SUCCEEDED"
+  }
+ },
+ "ranger_thornqueen": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-9273-7416-9026-a9a18dc3c302",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-5296-75f7-b7e0-d6a1d67a0c3f",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-3cf3-76a2-9060-fea6cddf6446",
+   "status": "SUCCEEDED"
+  }
+ },
+ "ranger_whitehart": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-937b-7210-98a3-da6282839325",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-4064-76b3-9110-0d848d57359a",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-8dbf-7097-8416-a7f1b24fb7a5",
    "status": "SUCCEEDED"
   }
  },
@@ -897,6 +1871,40 @@
    "status": "SUCCEEDED"
   }
  },
+ "slime_lord_bellglass": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1c-07d2-7181-97ca-9abf82ddcea2",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-de67-758e-b8b1-fb9286b1f5de",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-c680-74a7-b01b-0272ae4180d6",
+   "status": "SUCCEEDED"
+  }
+ },
+ "slime_lord_overflow": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1c-1721-7534-8e9d-7bdddb9ac8a7",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-eccf-74a4-a2a3-897c2caeb3e3",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-e145-70af-9a38-ebda8848fb14",
+   "status": "SUCCEEDED"
+  }
+ },
  "slime_lord_runaway": {
   "concept": {
    "credits": 12,
@@ -914,6 +1922,55 @@
    "status": "SUCCEEDED"
   }
  },
+ "slime_lord_rustbucket": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1b-e479-761d-95c8-a7310a9883e6",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-a36a-7404-9de7-da2a40359c6b",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-8c5d-72cc-bcc0-8f56756de6cc",
+   "status": "SUCCEEDED"
+  }
+ },
+ "slime_lord_specimen": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1c-1297-71a3-9391-9b947571f973",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1c-e659-754b-af3f-280ae8c32ff1",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1d-cd77-747c-b588-f3640918e437",
+   "status": "SUCCEEDED"
+  }
+ },
+ "slime_lord_tidecrown": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab1c-2cca-7253-bbc5-45bd8201cefa",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1d-09e3-757d-8e36-a24273fdd28d",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "id": "01a2ab1d-fdb1-74b8-be60-73380bdb2c3a"
+  }
+ },
  "totem_master_carver": {
   "concept": {
    "credits": 12,
@@ -928,6 +1985,91 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aace-bc21-7078-a6d9-15e24f358834",
+   "status": "SUCCEEDED"
+  }
+ },
+ "totem_master_maskbearer": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-220a-7706-988f-22a06db7c21e",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab19-e2d5-7092-a219-d2806803eea5",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1a-b962-760b-b153-977c2464c20d",
+   "status": "SUCCEEDED"
+  }
+ },
+ "totem_master_moonfeather": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-90b5-7525-a392-27c929ee8480",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-65d6-7618-ad6f-875963d6db9f",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-16e2-76c5-b199-27f2c20577e5",
+   "status": "SUCCEEDED"
+  }
+ },
+ "totem_master_riverbark": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab17-b419-7356-9820-d09775e22e77",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab18-eb3e-7375-b802-fe58102988a9",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1a-0539-7749-a5e6-b5b54f7d9579",
+   "status": "SUCCEEDED"
+  }
+ },
+ "totem_master_spiritwing": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-9c5a-7415-8adb-4393d2f2b942",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-70cb-76e2-9646-20efe47b89ca",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-329b-732a-9b77-2b05f186c0d2",
+   "status": "SUCCEEDED"
+  }
+ },
+ "totem_master_stormantler": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab19-abf5-75e1-81f1-66b5539d9fad",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab1a-6d72-7139-a41a-f51024eefd04",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab1b-388f-723c-b121-5613d5366698",
    "status": "SUCCEEDED"
   }
  },
@@ -1013,6 +2155,91 @@
   "rig2": {
    "credits": 5,
    "id": "01a2aace-8359-7634-bb48-6ea9c3d5116a",
+   "status": "SUCCEEDED"
+  }
+ },
+ "wizard_compassrose": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-9402-70a6-b160-6d7abe781ff0",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-6a38-77d2-a766-aaca38dc4853",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-fd30-71a6-b81e-e646a85aa257",
+   "status": "SUCCEEDED"
+  }
+ },
+ "wizard_foldedsky": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-94b8-73f5-8b60-2a1815285dcc",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-6ae6-7490-9f89-40fa3f5c8a3d",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-ff20-7676-a803-f5f7b0290d23",
+   "status": "SUCCEEDED"
+  }
+ },
+ "wizard_inkwarden": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-9483-7537-8336-0bcad0d91fb1",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-687c-7389-9161-b6f03c7392a3",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-bfda-778e-a884-0f177ac1a940",
+   "status": "SUCCEEDED"
+  }
+ },
+ "wizard_lostcity": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-94b6-776c-a3ad-f102f8dd9c66",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-697d-72f5-9925-f2c2b8cd4224",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-b3af-73b4-a360-deed8d14721d",
+   "status": "SUCCEEDED"
+  }
+ },
+ "wizard_midnightatlas": {
+  "concept": {
+   "credits": 12,
+   "id": "01a2ab14-94d9-7650-95f4-3e9b7878cf85",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2ab15-6a74-7214-8885-73acab7ab9a0",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2ab16-e0fa-7379-b507-50ede57b4ef0",
    "status": "SUCCEEDED"
   }
  }

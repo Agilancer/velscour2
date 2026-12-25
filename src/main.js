@@ -1,5 +1,6 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
 import { Stage, guessQuality } from './render/stage.js';
+import { USUAL } from './render/outline.js';
 import { Audio } from './audio/audio.js';
 import { Game } from './game/game.js';
 import { newSave } from './game/hero.js';
@@ -16,11 +17,11 @@ const store = (() => { let d; try { d = JSON.parse(localStorage.getItem(KEY)); }
 
 class App {
   constructor() { this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; }
-  keep() { store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, vol: this.audio.vol }; if (this.G?.hero) { const s = this.G.hero.save; s.smite = this.G.hero.smite; if (this.played) { store.heroes[s.cls] = s; store.last = s.cls; } } try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* nothing to be done */ } }
+  keep() { store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, lines: this.opts.lines, vol: this.audio.vol }; if (this.G?.hero) { const s = this.G.hero.save; s.smite = this.G.hero.smite; if (this.played) { store.heroes[s.cls] = s; store.last = s.cls; } } try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* nothing to be done */ } }
   setQuality(q) { this.opts.quality = q; this.keep(); location.reload(); }
   save(cls) { return store.heroes[cls] || newSave(cls); }
   async start() {
-    const canvas = $('#c'), front = Q.has('go') ? null : this.front(), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality() : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.stage = new Stage(canvas, q); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.hud = new Hud($('#ui'), this); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => this.descend(); G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
+    const canvas = $('#c'), front = Q.has('go') ? null : this.front(), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality() : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.stage = new Stage(canvas, q); this.stage.post.lines.want = { ...USUAL, ...(q === 'low' ? { foes: 0, elites: 0, pets: 0 } : {}), ...this.opts.lines }; this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.hud = new Hud($('#ui'), this); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => this.descend(); G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
     const cls = CLASSES[Q.get('class')] ? Q.get('class') : CLASSES[store.last] ? store.last : 'paladin', sv = this.save(cls); if (Q.get('lvl')) { sv.lvl = +Q.get('lvl'); sv.pts = Math.round(sv.lvl * 1.5); } if (Q.get('depth')) sv.depth = +Q.get('depth'); await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick); const dt = (now - last) / 1000; last = now; if (!this.hold) this.frame(Math.min(.1, dt)); }; this.stage.R.compile(this.stage.S, this.stage.C); requestAnimationFrame(tick);
     if (!front) { $('#boot').remove(); this.enter(); window.READY = true; } else { this.hold = true; window.READY = true; await front(); this.hold = false; this.hall(); $('#boot').classList.add('done'); setTimeout(() => { this.title.dispose(); this.title = null; $('#boot')?.remove(); }, 950); }
   }

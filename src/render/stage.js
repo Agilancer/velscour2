@@ -67,6 +67,6 @@ export class Stage {
     this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, this.at.x, this.at.z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); this.hurt *= Math.exp(-3.4 * dt);
   }
   render(dt) {
-    this.age(dt); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); this.post.render(this.S, this.C, this.lights, dt);
+    this.age(dt); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt);
   }
 }

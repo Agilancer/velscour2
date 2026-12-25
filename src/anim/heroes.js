@@ -94,31 +94,31 @@ const PLAIN_DO = { cast: cut('fling', { at: .2 }), push: cut('shove', { at: .26 
 // How each class stands and goes: recorded motion (motion.js) laid under the written one. `keep`: what stays as written, 0..1, or [standing, walking, running];
 // `add`: a posture of its own on top, in degrees; `rest`: how fast it idles; `fidget`: how often it does something else while it waits.
 const ways = (s, w, r) => ({ walk: Object.fromEntries('fblr'.split('').map((d, i) => [d, w[i] && (w[i].includes('/') ? w[i] : s + w[i])])), run: Object.fromEntries('fblr'.split('').map((d, i) => [d, r[i] && (r[i].includes('/') ? r[i] : s + r[i])])) });
-const SWORD = ways('sword/', ['walk', 'walk2', 'strafe2', 'strafe'], ['run', 'run2', 'strafe3', 'strafe4']), GREAT = ways('great/', ['walk', 'walk2', 'strafe', 'strafe2'], ['axe/run-forward', 'run', 'strafe3', 'strafe4']);
+const SWORD = ways('sword/', ['axe/walk-forward', 'walk2', 'strafe2', 'strafe'], ['run', 'run2', 'strafe3', 'strafe4']), GREAT = ways('great/', ['walk', 'walk2', 'strafe', 'strafe2'], ['bow/run-forward', 'run', 'strafe3', 'strafe4']);
 const BOW = ways('bow/', ['walk-forward', 'walk-back', 'walk-left', 'walk-right'], ['run-forward', 'run-back', 'run-left', 'run-right']), MAGE = ways('magic/', ['walk-forward', 'walk-back', 'walk-left', 'walk-right'], ['run-forward', 'run-back', 'run-left', 'run-right']);
-const AXE = ways('axe/', ['walk-forward', 'walk-back', 'walk-left', 'walk-right'], ['run-forward', 'run-back', 'great/strafe3', 'great/strafe4']), BARE = ways('axe/', ['unarmed-walk-forward', 'unarmed-walk-back', 'plain/left-strafe-walking', 'plain/right-strafe-walking'], ['unarmed-run-forward', 'unarmed-run-back', 'plain/left-strafe', 'plain/right-strafe']);
+const AXE = ways('axe/', ['walk-forward', 'walk-back', 'walk-left', 'walk-right'], ['plain/running', 'run-back', 'plain/left-strafe', 'plain/right-strafe']), BARE = ways('axe/', ['unarmed-walk-forward', 'unarmed-walk-back', 'plain/left-strafe-walking', 'plain/right-strafe-walking'], ['plain/runningb', 'unarmed-run-back', 'plain/left-strafe', 'plain/right-strafe']);
 const PLAIN = ways('plain/', ['walking', 'axe/unarmed-walk-back', 'left-strafe-walking', 'right-strafe-walking'], ['running', 'axe/unarmed-run-back', 'left-strafe', 'right-strafe']), LONG = ways('plain/', ['walkingb', 'bow/walk-back', 'bow/walk-left', 'bow/walk-right'], ['runningb', 'bow/run-back', 'bow/run-left', 'bow/run-right']);
 const SNEAK = ways('magic/', ['crouch-walk-forward', 'crouch-walk-back', 'crouch-walk-left', 'crouch-walk-right'], ['sprint-forward', 'run-back', 'run-left', 'run-right']), BRUTE = ways('beast/', ['walking', 'axe/walk-back', 'axe/walk-left', 'axe/walk-right'], ['run', 'axe/run-back', 'plain/left-strafe', 'plain/right-strafe']);
 const MOVES = {
-  paladin: { idle: ['sword/idle', 'sword/idle2', 'sword/idle3'], ...SWORD },
+  paladin: { idle: ['sword/idle', 'sword/idle2', 'sword/idle3'], ...SWORD, over: { walk: 'sword/walk' } },
   lancer: { idle: ['sword/idle4'], ...SWORD, keep: { right: 1, hips: .3 }, add: { chest: [-2, 0, 0] }, rest: .8 },
-  dragon_knight: { idle: ['sword/idle2', 'sword/idle4'], ...AXE, keep: { left: [.3, 1, 1], sh: [.3, 1, 1] }, add: { spine: [-4, 0, 0] }, rest: .9 },
+  dragon_knight: { idle: ['sword/idle2', 'sword/idle4'], ...AXE, over: { run: 'axe/run-forward' }, keep: { left: [.3, 1, 1], sh: [.3, 1, 1] }, add: { spine: [-4, 0, 0] }, rest: .9 },
   dragoon: { idle: ['great/idle2', 'great/idle3'], ...LONG, keep: { left: 1, right: [1, .8, .7], sh: 1 } },
-  death_knight: { idle: ['great/idle3', 'great/idle4', 'great/idle5'], ...GREAT, rest: .8, fidget: .5 },
-  barbarian: { idle: ['beast/breathing-idle', 'beast/idle2'], ...BARE, keep: { arms: [.5, .3, .15], fores: [.6, .4, .3], hands: [.8, .7, .6] }, add: { chest: [2, 0, 0], head: [-4, 0, 0] }, rest: 1.1 },
+  death_knight: { idle: ['great/idle3', 'great/idle4', 'great/idle5'], ...GREAT, over: { run: 'axe/run-forward' }, rest: .8, fidget: .5 },
+  barbarian: { idle: ['beast/breathing-idle', 'beast/idle2'], ...BARE, over: { run: 'axe/unarmed-run-forward' }, keep: { arms: [.5, .3, .15], fores: [.6, .4, .3], hands: [.8, .7, .6] }, add: { chest: [2, 0, 0], head: [-4, 0, 0] }, rest: 1.1 },
   boomerang_knight: { idle: ['plain/idleb', 'plain/idle3'], ...LONG, keep: { arms: [.7, .6, .4], hands: .9, fores: .8 } },
   rogue: { idle: ['magic/crouch-idle', 'axe/crouch-idle'], ...SNEAK, keep: { arms: .6, fores: 1, hands: 1 } },
   ninja: { idle: ['sword/idle4', 'bow/idle1'], ...SNEAK, keep: { arms: [.9, .9, 1], fores: 1, hands: 1 }, add: { spine: [6, 0, 0] } },
   vampire: { idle: ['magic/idle2', 'magic/idle3'], ...MAGE, keep: { right: [.7, .7, 1], fL: .5, hL: 1 }, add: { chest: [-5, 0, 0], head: [5, 0, 0] }, rest: .7 },
   monk: { idle: ['plain/idle', 'plain/idle2'], ...PLAIN, keep: { arms: [.6, .5, .3], fores: [1, .8, .5], hands: 1 }, rest: .8 },
   ranger: { idle: ['bow/idle1', 'bow/idle-02-looking', 'bow/idle-03-examine'], ...BOW, keep: { hR: .6, hL: [.2, .7, .7] } },
-  gunner: { idle: ['bow/unarmed-idle1', 'axe/unarmed-idle-looking2'], ...ways('bow/', ['walk-forward', 'walk-back', 'walk-left', 'walk-right'], ['axe/unarmed-run-forward', 'run-back', 'run-left', 'run-right']), keep: { arms: 1, fores: 1, hands: 1 } },
+  gunner: { idle: ['bow/unarmed-idle1', 'axe/unarmed-idle-looking2'], ...ways('bow/', ['walk-forward', 'walk-back', 'walk-left', 'walk-right'], ['run-forward', 'run-back', 'run-left', 'run-right']), keep: { arms: 1, fores: 1, hands: 1 } },
   bard: { idle: ['plain/idle3', 'axe/unarmed-idle'], ...PLAIN, keep: { left: 1, right: 1 }, rest: 1.2 },
   wizard: { idle: ['magic/idle', 'magic/idle3'], ...MAGE, keep: { right: [1, .9, .8], hL: 1 } },
   arcane_sorcerer: { idle: ['magic/idle2', 'magic/idle4'], ...MAGE, keep: { right: [.2, .9, 1], hL: .7 }, add: { chest: [-6, 0, 0], head: [3, 0, 0] }, rest: .9 },
   necromancer: { idle: ['dead/idle', 'magic/idle3'], ...ways('axe/', ['unarmed-walk-forward', 'unarmed-walk-back', 'magic/walk-left', 'magic/walk-right'], ['magic/run-forward', 'run-back', 'magic/run-left', 'magic/run-right']), keep: { left: .8, right: [.8, .9, .7] }, add: { chest: [8, 0, 0], neck: [10, 0, 0], head: [-6, 0, 0] }, rest: .8 },
   carrion_witch: { idle: ['magic/crouch-idle', 'dead/idle'], ...SNEAK, keep: { right: [1, 1, .9], left: [.3, .4, .2] }, add: { chest: [6, 0, 0], head: [-8, 0, 0] }, rest: .8 },
-  totem_master: { idle: ['axe/unarmed-idle-looking2', 'beast/breathing-idle'], ...BARE, keep: { right: [1, 1, .9], hL: .6 }, add: { chest: [3, 0, 0] } },
+  totem_master: { idle: ['axe/unarmed-idle-looking2', 'beast/breathing-idle'], ...BARE, over: { run: 'axe/unarmed-run-forward' }, keep: { right: [1, 1, .9], hL: .6 }, add: { chest: [3, 0, 0] } },
   slime_lord: { idle: ['beast/breathing-idle', 'beast/idle'], ...BRUTE, keep: { hR: .5, hL: .5 }, rest: .9 },
 };
 export const HEROES = Object.fromEntries(Object.entries(CLASS).map(([k, [s, gait, o = {}]]) => { const S = STYLES[s]; return [k, { style: s, left: S.left, grip2: S.grip2, weapon: S.weapon, tempo: 1, gait, stance: S.stance, runPose: S.runPose, chains: SKIRT, extra: FING, clips: { ...COMMON, ...PLAIN_DO, ...S.clips, ...SCHOOL[FIGHTS[k] || 'magic'] }, moves: MOVES[k], ...o }]; }));

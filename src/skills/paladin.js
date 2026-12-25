@@ -9,11 +9,11 @@ export const signature = {
   pal: [ember, iron, wax, gold], snd: { land: [['slam', 1.2, .55], ['gate', .9, .5], ['bell', .7, .5], ['~hiss', .5, 1400, 300, 1.1, .8, .1]], hit: [['block', .4, .6]] },
   worn(s) {
     const c = s.c, at = { x: c.x, y: 2.4, z: c.z }, lit = []; let was = 0, spin = 0, seen = .001, wheel = null; const l = s.lamp(c.x, 2.4, c.z, 0, 3.6); s.v = s.hand('R').clone();
-    wheel = s.form('corona', at.x, at.y, at.z, .72, { p: 1, mat: 'metal', d: [.085, .072, .062], life: 0, in: .5, how: 'fade', out: .12 });
+    wheel = s.form('corona', at.x, at.y, at.z, .54, { p: 1, mat: 'metal', d: [.085, .072, .062], life: 0, in: .5, how: 'fade', out: .12 });
     return (dt, t, n, need) => {
-      const h = c.body.at('head', s.v), k = Math.min(1, dt * 9); at.x += (h.x - at.x) * k; at.z += (h.z - at.z) * k; at.y += (h.y + .44 - at.y) * k; if (n < was) { seen = .001; lit.length = 0; } seen = Math.min(1, seen + dt * 1.6); if (n > was) for (let i = was; i < n; i++) { const a = i / 7 * TAU + spin; s.bits(T.ember, at.x + Math.cos(a) * .36, at.y + .22, at.z + Math.sin(a) * .36, 5, { v: [.4, 1.4], g: 4, s: [.012, .03], life: [.3, .6] }); s.say([['chime', .16, .7 + i * .09]], c.x, c.z); } was = n;
+      const h = c.body.at('head', s.v), k = Math.min(1, dt * 24); at.x += (h.x - at.x) * k; at.z += (h.z - at.z) * k; at.y += (h.y + .5 - at.y) * k; if (n < was) { seen = .001; lit.length = 0; } seen = Math.min(1, seen + dt * 1.6); if (n > was) for (let i = was; i < n; i++) { const a = i / 7 * TAU + spin; s.bits(T.ember, at.x + Math.cos(a) * .27, at.y + .17, at.z + Math.sin(a) * .27, 5, { v: [.4, 1.4], g: 4, s: [.012, .03], life: [.3, .6] }); s.say([['chime', .16, .7 + i * .09]], c.x, c.z); } was = n;
       spin += dt * (.35 + n * .10); wheel.x = at.x; wheel.y = at.y + (1 - seen) * 1.4; wheel.z = at.z; wheel.yaw = -spin; wheel.a = seen; wheel.pitch = clamp((at.z - h.z) * .5, -.3, .3); wheel.roll = clamp((h.x - at.x) * .5, -.3, .3); l.x = at.x; l.y = at.y + .3; l.z = at.z; l.p = n * 1.5 * (.9 + .1 * Math.sin(t * 21));
-      for (let i = 0; i < n; i++) if (Math.random() < .5) { const a = i / 7 * TAU + spin; s.one(pick([21, 22, 23, 24]), at.x + Math.cos(a) * .36, wheel.y + .25, at.z + Math.sin(a) * .36, { s: .10, s1: .05, vy: .3, a: .95, life: .12, rot: 0 }); }
+      for (let i = 0; i < n; i++) if (Math.random() < .5) { const a = i / 7 * TAU + spin; s.one(pick([21, 22, 23, 24]), at.x + Math.cos(a) * .27, wheel.y + .19, at.z + Math.sin(a) * .27, { s: .085, s1: .04, vy: .3, a: .95, life: .12, rot: 0 }); }
     };
   },
   mark(s, x, z, r, lead) {

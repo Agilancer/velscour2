@@ -19,7 +19,7 @@ export const need = (names) => Promise.all([...new Set(names)].map((n) => (wait[
 export function move(ref) { const m = moves[ref]; if (m || ref[0] !== '~') return m || null; const a = moves[ref.slice(1)]; return a ? (moves[ref] = { ...a, name: ref, mir: true, go: a.go && [-a.go[0], a.go[1]] }) : null; }
 export const names = (s) => Object.keys(sets[s] || {});
 /** Every set a creature's motion comes from. */
-export function setsOf(def) { const S = new Set(), eat = (v) => { if (typeof v === 'string') { const m = /^~?([a-z]+)\//.exec(v); if (m) S.add(m[1]); } else if (v && typeof v === 'object') Object.values(v).forEach(eat); }; if (def?.moves) { const { idle, walk, run } = def.moves; eat(idle); eat(walk); eat(run); } for (const k in def?.clips || {}) for (const p of def.clips[k].parts || []) eat(p.mo); return [...S]; }
+export function setsOf(def) { const S = new Set(), eat = (v) => { if (typeof v === 'string') { const m = /^~?([a-z]+)\//.exec(v); if (m) S.add(m[1]); } else if (v && typeof v === 'object') Object.values(v).forEach(eat); }; if (def?.moves) { const { idle, walk, run, over } = def.moves; eat(idle); eat(walk); eat(run); eat(over); } for (const k in def?.clips || {}) for (const p of def.clips[k].parts || []) eat(p.mo); return [...S]; }
 
 const PAIR = [0, 1, 2, 3, 4, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13];
 /** The pose of a move at a moment (seconds), into o. */
@@ -41,12 +41,29 @@ export function perform(C, t, o, x, m) {
 }
 /** What a blend must remember: which way round each limb is on its way. Two poses that pass the half-turn against one another would whip round otherwise. */
 export const memory = (n = N) => ({ q: new Float64Array(n * 4), on: new Uint8Array(n) });
-/** Turn a (at i) towards b (at j) by w, at an even pace, the way it was already going (k: whose turn, in m). */
-export function turn(a, i, b, j, w, m, k) {
+/** Turn a (at i) towards b (at j) by w, at an even pace, the way it was already going (k: whose turn, in m; up: what it hangs from, whose way it takes when it sets out). */
+export function turn(a, i, b, j, w, m, k, up = -1) {
   const ax = a[i], ay = a[i + 1], az = a[i + 2], aw = a[i + 3], bx = b[j], by = b[j + 1], bz = b[j + 2], bw = b[j + 3]; let x = aw * bx - ax * bw - ay * bz + az * by, y = aw * by + ax * bz - ay * bw - az * bx, z = aw * bz - ax * by + ay * bx - az * bw, c = aw * bw + ax * bx + ay * by + az * bz;
-  let neg = c < 0; if (m) { const q = m.q, o = k * 4; if (m.on[k] && w > .002 && w < .998) { neg = q[o] * x + q[o + 1] * y + q[o + 2] * z + q[o + 3] * c < 0; if ((neg ? -c : c) < -.75) neg = !neg; } m.on[k] = 1; const g = neg ? -1 : 1; q[o] = x * g; q[o + 1] = y * g; q[o + 2] = z * g; q[o + 3] = c * g; }
+  let neg = c < 0; if (m) { const q = m.q, o = k * 4; if (m.on[k] && w > .002 && w < .998) { neg = q[o] * x + q[o + 1] * y + q[o + 2] * z + q[o + 3] * c < 0; if ((neg ? -c : c) < -.8) neg = !neg; } else if (up >= 0 && m.on[up]) { const u = up * 4, d = q[u] * x + q[u + 1] * y + q[u + 2] * z + q[u + 3] * c; if (Math.abs(d) > .1 && Math.abs(c) < .3) neg = d < 0; } m.on[k] = 1; const g = neg ? -1 : 1; q[o] = x * g; q[o + 1] = y * g; q[o + 2] = z * g; q[o + 3] = c * g; }
   if (neg) { x = -x; y = -y; z = -z; c = -c; } const s = Math.sqrt(x * x + y * y + z * z); if (s < 1e-6) return; const h = Math.atan2(s, c) * w, f = Math.sin(h) / s, cw = Math.cos(h); x *= f; y *= f; z *= f;
   const ox = aw * x + ax * cw + ay * z - az * y, oy = aw * y - ax * z + ay * cw + az * x, oz = aw * z + ax * y - ay * x + az * cw, ow = aw * cw - ax * x - ay * y - az * z, l = 1 / Math.sqrt(ox * ox + oy * oy + oz * oz + ow * ow); a[i] = ox * l; a[i + 1] = oy * l; a[i + 2] = oz * l; a[i + 3] = ow * l;
 }
+const HANGS = [-1, 0, 1, 2, 3, 2, 2, 2, 2, 7, 8, 9, 10, 0, 0], HA = new Float64Array(4), Z = new Float64Array(6), back = (q, v, i, o, j) => { const x = -q[0], y = -q[1], z = -q[2], w = q[3], a = v[i], b = v[i + 1], c = v[i + 2], tx = 2 * (y * c - z * b), ty = 2 * (z * a - x * c), tz = 2 * (x * b - y * a); o[j] = a + w * tx + y * tz - z * ty; o[j + 1] = b + w * ty + z * tx - x * tz; o[j + 2] = c + w * tz + x * ty - y * tx; };
 /** Bring pose a towards b: the upper body by w, hips and legs by lw. m: what this blend remembers. */
-export function blend(a, b, w, lw = w, m = null) { if (w > 0) for (const k of UP) turn(a, k * 4, b, k * 4, w, m, k); if (lw > 0) { for (const k of LOW) turn(a, k * 4, b, k * 4, lw, m, k); for (let k = P; k < SIZE; k++) a[k] += (b[k] - a[k]) * lw; } return a; }
+export function blend(a, b, w, lw = w, m = null) {
+  for (let c = 0; c < 4; c++) OA[c] = a[c]; if (lw > 0) {
+    for (let c = 0; c < 4; c++) HA[c] = a[c]; for (const k of LOW) turn(a, k * 4, b, k * 4, lw, m, k, HANGS[k]); const hx = a[P], hy = a[P + 1], hz = a[P + 2]; for (let k = P; k < P + 3; k++) a[k] += (b[k] - a[k]) * lw; for (let k = TR; k < KN; k++) a[k] += (b[k] - a[k]) * lw;
+    const cs = Math.abs(HA[0] * b[0] + HA[1] * b[1] + HA[2] * b[2] + HA[3] * b[3]), far = Math.max(0, Math.min(1, (.94 - cs) / .2)), q = far * far * (3 - 2 * far);        // hips that turn far carry the feet round with them; otherwise the feet go straight across the floor
+    for (let f = 0; f < 2; f++) {
+      const i = P + 3 + f * 3, n = KN + f * 3; back(HA, a, n, Z, 0); back(b, b, n, Z, 3); for (let c = 0; c < 3; c++) Z[c] += (Z[c + 3] - Z[c]) * lw; HB[0] = -a[0]; HB[1] = -a[1]; HB[2] = -a[2]; HB[3] = a[3]; back(HB, Z, 0, a, n);
+      const sx = a[i] + (b[i] - a[i]) * lw, sy = a[i + 1] + (b[i + 1] - a[i + 1]) * lw, sz = a[i + 2] + (b[i + 2] - a[i + 2]) * lw; if (q > 0) { V3[0] = a[i] - hx; V3[1] = a[i + 1] - hy; V3[2] = a[i + 2] - hz; back(HA, V3, 0, Z, 0); V3[0] = b[i] - b[P]; V3[1] = b[i + 1] - b[P + 1]; V3[2] = b[i + 2] - b[P + 2]; back(b, V3, 0, Z, 3); for (let c = 0; c < 3; c++) Z[c] += (Z[c + 3] - Z[c]) * lw; back(HB, Z, 0, V3, 0); a[i] = sx + (V3[0] + a[P] - sx) * q; a[i + 1] = sy; a[i + 2] = sz + (V3[2] + a[P + 2] - sz) * q; } else { a[i] = sx; a[i + 1] = sy; a[i + 2] = sz; }
+    }
+  } else if (m) m.on[0] = 0;
+  if (w > 0) {                                                             // each limb goes from what it was to what it shall be as seen from the bone it hangs from, so that a torso spinning round never leaves an arm behind
+    const as = lw === w; for (const k of UP) { const u = HANGS[k]; if (k === 1 && !as) { for (let c = 0; c < 4; c++) { RA[4 + c] = a[4 + c]; RB[4 + c] = b[4 + c]; } continue; } rel(k === 1 ? OA : a, u * 4, a, k * 4, RA); rel(b, u * 4, b, k * 4, RB); }
+    for (const k of UP) { turn(RA, k * 4, RB, k * 4, w, m, k); if (k === 1 && !as) for (let c = 0; c < 4; c++) a[4 + c] = RA[4 + c]; else hang(a, HANGS[k] * 4, RA, k * 4, a); }
+  } return a;
+}
+const HB = new Float64Array(4), V3 = new Float64Array(3), RA = new Float64Array(60), RB = new Float64Array(60), OA = new Float64Array(4);
+const rel = (P, u, A, k, o) => { const x = -P[u], y = -P[u + 1], z = -P[u + 2], w = P[u + 3], a = A[k], b = A[k + 1], c = A[k + 2], d = A[k + 3]; o[k] = w * a + x * d + y * c - z * b; o[k + 1] = w * b - x * c + y * d + z * a; o[k + 2] = w * c + x * b - y * a + z * d; o[k + 3] = w * d - x * a - y * b - z * c; };
+const hang = (P, u, A, k, o) => { const x = P[u], y = P[u + 1], z = P[u + 2], w = P[u + 3], a = A[k], b = A[k + 1], c = A[k + 2], d = A[k + 3]; o[k] = w * a + x * d + y * c - z * b; o[k + 1] = w * b - x * c + y * d + z * a; o[k + 2] = w * c + x * b - y * a + z * d; o[k + 3] = w * d - x * a - y * b - z * c; };

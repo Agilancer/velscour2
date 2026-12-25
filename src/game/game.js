@@ -24,6 +24,8 @@ import { T, M, B } from '../render/fx.js';
 import { rng, clamp } from '../core/math.js';
 import { RARITY } from '../data/items.js';
 
+const BOSSLINE = [1, .04, .3], GOLDLINE = [1, .78, .28];
+
 const rnd = (a, b) => a + (b - a) * Math.random(), pick = (l) => l[(Math.random() * l.length) | 0], V = THREE.Vector3;
 const HURTBONE = ['chest', 'chest', 'spine', 'head', 'armL', 'armR', 'hips', 'thighL', 'thighR'];
 
@@ -33,6 +35,11 @@ export class Game {
   }
   reset() { this.foes = []; this.allies = []; this.corpses = []; this.jobs = []; this.dangers = []; this.floats = []; this.stop = 0; this.slo = 0; this.streak = 0; this.streakT = 0; this.boss = null; this.portal = null; this.over = false; this.live = false; }
   // ------------------------------------------------------------------------------------------- time
+  /** Whoever the player wants a line round this frame (render/outline.js). */
+  outlines(o) {
+    const h = this.hero, W = o.want, near = (u) => Math.abs(u.x - h.x) < 17 && Math.abs(u.z - h.z) < 17; if (!h?.body || this.pose) return; if (W.me && !h.dead) o.add('me', h.body.root); if (W.pets) for (const a of this.allies) if (!a.gone && near(a)) o.add('pets', a.body.root);
+    if (W.foes || W.elites) for (const f of this.foes) if (!f.dead && !f.asleep && near(f)) { const big = f.champion || f.F.boss; o.add(big ? 'elites' : 'foes', f.body.root, f.F.boss ? BOSSLINE : undefined); } if (W.loot) for (const l of this.loot.all) if (l.g && near(l)) { const q = RARITY[l.it.q || 0]; o.add('loot', l.g, l.it.gold ? GOLDLINE : (q.line ||= q.c.map((v) => v / Math.max(...q.c)))); }
+  }
   after(sec, fn) { if (sec <= 0) fn(); else this.jobs.push({ t: 0, dur: sec, done: fn }); }
   during(sec, fn, done) { this.jobs.push({ t: 0, dur: sec, fn, done }); }
   every(sec, step, fn, done) { let e = step; this.during(sec, (dt) => { e += dt; while (e >= step) { e -= step; fn(); } }, done); }

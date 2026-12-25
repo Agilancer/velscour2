@@ -1,23 +1,26 @@
 # The three critics
 
-Every model in Velscour 2 is judged by three critics who do not see each other's notes. A model ships when **all three** give it **8 or more**
-and say APPROVE. A model that cannot get there is reworked or cut. Scores are recorded as given: nobody rounds up, nobody argues a critic down.
+Every model in Velscour 2 is judged by three veterans who do not see each other's notes. A model ships when **all three** give it **8 or more**
+and say APPROVE. **Nothing that fails is thrown away: it is fixed and shown again until it passes** (the owner: "DONT REMOVE IT, FIX IT TIL IT WORKS", "NO JANKY LOOKING MODELS ALLOWED").
+Scores are recorded as given: nobody rounds up, nobody argues a critic down.
 
-| | Critic | Asks |
-|---|---|---|
-| 1 | **The Art Director** | Is it grimdark, is it Velscour, is it *designed*? Silhouette, anatomy, value and colour grouping, material truth, horror. Would this sit next to the original painting without shame? |
-| 2 | **The Technical Artist** | Does the mesh, skinning, texture and motion hold up? Clipping, stretching, floating parts, stiff cloth, seams, texel density, noise that turns to mush at game distance, weightless poses. |
-| 3 | **The Player** | Ten thousand hours of Diablo and Path of Exile. Do I know what it is in half a second from the game camera? Am I afraid of it? Do I want to hit it? Is it different from the other nine? |
+| | Critic | Twenty years of | Asks |
+|---|---|---|---|
+| 1 | **The Character Artist** | sculpting and texturing heroes and monsters for dark action RPGs | Is it grimdark, is it Velscour, is it *designed*? Silhouette, anatomy, value and colour grouping, material truth, horror. Seams, stretched or smeared texture, blobs where there should be fingers, melted faces, holes, floating bits. |
+| 2 | **The Creature Animator** | animating people, beasts and bosses by hand and from capture | Weight, balance, anticipation, follow-through, arcs, spacing. Do the feet stay where they are put? Does the hip lead? Do joints bend the way they can? Does cloth hang and lag? Is a wolf a wolf? Is each attack readable, and unlike the others? Pops, slides, hyperextension, candy-wrapped wrists, skin torn between limbs. |
+| 3 | **The Technical Art Lead** | shipping both of the above on real machines, and ten thousand hours of playing Diablo and Path of Exile | Skinning, clipping, weapon grips, texel density, noise that turns to mush at game distance, light and shadow, readability in half a second from the game camera on a phone. Does it stand out from the other foes of its land? Do I want to hit it? |
 
 ## What they are shown
 
-`tools/review/sheets.sh <outdir> <model...>` writes, per model: `<m>.png` (four views), `<m>_detail.png` (head and shoulders), `<m>_game.png`
-(the game camera), `<m>_clay.png` (form without colour); `<m>_anim.png` holds the gait, attacks and deaths. They are also shown the Velscour original.
+`node tools/review/judge.js <outdir> <model|class>...` photographs a model **in the game's own renderer**: four sides and the face; the game camera, near and then as small as on
+a phone; one whole stride of its walk and of its run; then every deed it has, eight moments from first to last, with the time written on each. `suit=<name>` dresses a hero.
+`tools/review/sheets.sh <outdir> <model...>` still writes the plain studio views and the clay (form without colour). Vermin and horns: `vermin.js`, `horns.js`. Skills: `skills.sh`.
+Where there is a Velscour original, they are shown that too.
 
 ## What they give back, per model
 
 - Verdict: `APPROVE` or `REJECT`
-- Score out of 10, in half points. 5 = competent and forgettable. 8 = would ship in a good commercial action RPG. 10 = people would buy the figure.
+- Score out of 10, in half points. 5 = competent and forgettable. 6 = an indie game with good taste. 8 = would ship in a good commercial action RPG. 10 = people would buy the figure.
 - What works (one line, so it is not lost in the rework)
 - Problems, worst first, each with **where** it is and a **concrete fix** ("the belt floats 2 cm off the waist at the back: shrink its radius to .16"), not a mood.
 

@@ -13,7 +13,7 @@ From level 1 the Paladin clears the temple alone in about five and a half minute
 | Ranger, Necromancer, Dragoon | All 36 looks written; signature and great stroke still generic; 8 pairs of skills across classes are still too alike (`unique.mjs --all`) and one Dragoon look names a material that does not exist |
 | The other sixteen classes | Playable, balanced by `bal.sh`, all with their own stances and signature; their skills still use the shared effects in `vfx.js`, which is **against rule 3** and is being replaced book by book |
 | Vampire | Playable, 36 skills, model and six suits. Icons are drawn by code until they are painted |
-| Armour | 120 suits of six interchangeable pieces |
+| Armour | 180 suits of six interchangeable pieces, nine for each class. Sixty of them are put together from older pieces by `tools/forge/armourer.py` (recipes: `suitbook.py`, bolted shapes: `bolts.py`) and cost nothing; **the critics have not judged them** |
 | Weapons, shields, off-hands | 150 models |
 | World map | 13 lands, 235 areas, all of the first game's areas and scenarios placed. Only the Ruined Temple can be entered |
 | Title | Sculpted, bleeding, "2" |

@@ -174,7 +174,7 @@ def kite(w=.62, tail=1, seed=4, **k):
 def comet(n=11, seed=5, **k):
     """What a falling star drags behind it: splinters drawn out along one line. [metal, glow]"""
     r = np.random.default_rng(seed); A, B = [], []
-    for i in range(n): a = i * 2.4; q = .16 * (i / n) ** .6; h = r.uniform(.5, 1) * (1.05 - .55 * i / n); at = (math.cos(a) * q, -.03, math.sin(a) * q); rot = (math.sin(a) * 20 * q / .16, r.uniform(0, 90), -math.cos(a) * 20 * q / .16); A.append(put(tube([(0, 0, 0), (0, h * .15, 0), (0, h * .55, .01), (0, h, .03)], [.055, .060, .036, .002], 5), at, rot)); B.append(put(tube([(0, 0, 0), (0, h * .4, 0), (0, h * 1.02, .03)], [.030, .022, .001], 4), np.array(at) * 1.35, rot))
+    for i in range(n): a = i * 2.4; q = .16 * (i / n) ** .6; h = r.uniform(.5, 1) * (1.05 - .55 * i / n); at = (math.cos(a) * q, -.03, math.sin(a) * q); rot = (math.sin(a) * 20 * q / .16, r.uniform(0, 90), -math.cos(a) * 20 * q / .16); A.append(put(tube([(0, 0, 0), (0, h * .15, 0), (0, h * .55, .01), (0, h, .03)], [.055, .060, .036, .002], 5), at, rot)); B.append(put(tube([(0, 0, 0), (0, h * .22, .004), (0, h * .52, -.004), (0, h * .80, .02)], [.020, .017, .009, .001], 5), np.array(at) * 1.30, rot))
     return [many(A), many(B)]
 def spire(n=8, bands=5, **k):
     """A steeple: roof plates laid one over the other, a ball, a needle. [copper, gold]"""
@@ -209,7 +209,7 @@ def comb(n=7, seed=2, **k):
     return [many(A), many(B)]
 def menhir(seed=1, w=.34, d=.22, runes=5, **k):
     """A standing stone, cut signs in its face. [stone, signs]"""
-    r = np.random.default_rng(seed); n = 9; base = 1 + r.normal(0, .07, n); L = []; ys = [0, .02, .30, .58, .82, .95, 1.]; sc = [1., 1.04, 1.02, .92, .76, .50, 1e-3]; lean = r.uniform(-.05, .05)
+    r = np.random.default_rng(seed); n = 9; base = 1 + r.normal(0, .07, n); L = []; ys = [-.17, -.155, -.09, .02, .30, .58, .82, .95, 1.]; sc = [1e-3, .46, .80, 1., 1.02, .92, .76, .50, 1e-3]; lean = r.uniform(-.05, .05)
     a = np.arange(n + 1) / n * TAU; V = np.stack([np.column_stack([np.sign(np.cos(a)) * np.abs(np.cos(a)) ** .7 * w / 2 * q * np.r_[base, base[0]] * (1 + .05 * np.r_[(z := r.normal(0, 1, n)), z[0]]) + lean * y + (.04 * y if q < .8 else 0), np.full(n + 1, y - (.05 * np.cos(a + seed) if .5 < y < .99 else 0)), -np.sin(a) * d / 2 * q]) for y, q in zip(ys, sc)]); m = lathe(np.column_stack([sc, ys]), n); m = (V.reshape(-1, 3), m[1], m[2])
     S = [[(0, 0, 0, 1), (0, 1, .6, .6)], [(0, 0, .5, 1), (.5, 1, 1, 0)], [(0, 0, 0, 1), (0, .5, .8, 1), (0, .5, .8, 0)], [(.5, 0, .5, 1), (0, .7, 1, .3)], [(0, 1, .5, 0), (.5, 0, 1, 1), (.2, .55, .8, .55)]]; G = []
     for i in range(runes):
@@ -264,7 +264,7 @@ def mino(tiers=3, seed=3, gap=70, r=.23, y=.46, flare=.17, grow=.10, **k):
     for t in range(tiers):
         y0, r0 = y - .24 * t, r + grow * t; n = int(12 + 50 * r) + 5 * t
         for i in range(n):
-            a = math.radians(90 + gap / 2 + (360 - gap) * (i + .5 * (t % 2)) / (n - 1 + .5 * (t % 2))) + g.uniform(-.03, .03); h = g.uniform(.38, .50); w = r0 * TAU / n * 1.55; d = np.array([math.cos(a) * 1.18, 0, math.sin(a) * .92]); q = np.array([-math.sin(a), 0, math.cos(a)]) * (1 if i % 2 else 1)
+            a = math.radians(90 + gap / 2 + (360 - gap) * (i + .5 * (t % 2)) / (n - 1 + .5 * (t % 2))) + g.uniform(-.03, .03); h = g.uniform(.38, .50); w = (r0 + flare * .55) * TAU / n * 1.45; d = np.array([math.cos(a) * 1.18, 0, math.sin(a) * .92]); q = np.array([-math.sin(a), 0, math.cos(a)]) * (1 if i % 2 else 1)
             f = lambda u, v, d=d, q=q, h=h, w=w, i=i: d * (r0 + flare * v ** .8 + .012 * (i % 2) + .010 * t) + q * (u - .5) * w * (1.0 - .62 * v ** 3) + np.array([0, y0 - h * v, 0]) - d * .05 * (2 * u - 1) ** 2 * .3
             L.append(sheet(f, 2, 4, .007))
     a = np.radians(np.linspace(90 + gap / 2, 450 - gap / 2, 25)); return [many(L), tube(np.column_stack([np.cos(a) * r * 1.07, 0 * a + y + .015, np.sin(a) * r * .87]), .020, 6)]
@@ -327,7 +327,7 @@ def harp(strings=11, **k):
 # ------------------------------------------------------------------------------------------------ slime lord
 def helmet(**k):
     """A diver's copper head, big enough for whoever is in it: glass in front and at the sides. [copper, brass, glass]"""
-    port = lambda r: (many([put(lathe([(r * 1.0, -.03), (r * 1.22, -.01), (r * 1.24, .03), (r * 1.06, .05), (r * .95, .03)], 22), rot=(90, 0, 0))] + [stud(r * .13, (math.cos(a) * r * 1.13, math.sin(a) * r * 1.13, .038)) for a in np.arange(8) * TAU / 8] + [rod((x * r, -r * math.sqrt(1 - x * x), .055), (x * r, r * math.sqrt(1 - x * x), .055), r * .055, n=5) for x in (-.4, .4)] + [rod((-r * math.sqrt(1 - x * x), x * r, .060), (r * math.sqrt(1 - x * x), x * r, .060), r * .055, n=5) for x in (0,)]), put(lathe([(r * 1.0, .0), (r * .6, .022), (1e-4, .030)], 20), rot=(90, 0, 0))); f, fg = port(.235); s, sg = port(.15); P = [((0, .47, .47), (4, 0, 0), f, fg), ((.455, .50, .05), (0, 82, 0), s, sg), ((-.455, .50, .05), (0, -82, 0), s, sg)]
+    port = lambda r: (many([put(lathe([(r * 1.0, -.03), (r * 1.22, -.01), (r * 1.24, .03), (r * 1.06, .05), (r * .95, .03)], 22), rot=(90, 0, 0))] + [stud(r * .13, (math.cos(a) * r * 1.13, math.sin(a) * r * 1.13, .038)) for a in np.arange(8) * TAU / 8] + [rod((x * r, -r * math.sqrt(1 - x * x), .055), (x * r, r * math.sqrt(1 - x * x), .055), r * .055, n=5) for x in (-.4, .4)] + [rod((-r * math.sqrt(1 - x * x), x * r, .060), (r * math.sqrt(1 - x * x), x * r, .060), r * .055, n=5) for x in (0,)]), put(lathe([(r * 1.0, .0), (r * .6, .022), (1e-4, .030)], 20), rot=(90, 0, 0))); f, fg = port(.235); s, sg = port(.15); P = [((0, .47, .485), (4, 0, 0), f, fg), ((.490, .50, .05), (0, 84, 0), s, sg), ((-.490, .50, .05), (0, -84, 0), s, sg)]
     return [many([lathe([(.30, .02), (.36, .05), (.46, .22), (.50, .45), (.46, .70), (.32, .90), (.14, .985), (1e-4, 1.0)], 26)]), many([lathe([(.30, -.05), (.44, -.05), (.46, -.02), (.44, .03), (.36, .055)], 26), ring(.475, .013, 40, 5, (0, .24, 0), (90, 0, 0)), rod((0, .97, 0), (0, 1.09, 0), .055, .040, 9), ring(.055, .016, 14, 5, (0, 1.12, 0), (0, 90, 0))] + [stud(.030, (math.cos(a) * .45, -.005, math.sin(a) * .45), (math.cos(a), 0, math.sin(a))) for a in np.arange(12) * TAU / 12 + .13] + [put(m, at, rot) for at, rot, m, _ in P]), many([put(m, at, rot) for at, rot, _, m in P])]
 def hose(P=((0, 0, 0), (.1, .4, -.1), (.35, .55, -.1), (.5, .2, 0)), r=.05, **k):
     """A ribbed hose. [rubber]"""
@@ -490,25 +490,28 @@ def snare(n=5, **k):
     """A rat-catcher's pole with its loops. [wood, wire]"""
     return [rod((-.5, 0, 0), (.5, 0, 0), .022, .018, 7), many([ring(.045, .007, 12, 4, (x, -.05, 0), (0, 90, 0)) for x in np.linspace(-.44, .44, n)])]
 def catch(n=5, **k): return snare(n)
-def tails(n=9, spread_=150, seed=2, **k):
-    """A fan of fox tails. [fur, tips]"""
-    A, B = [], []; g = np.random.default_rng(seed); t = np.linspace(0, 1, 12)
+def tails(n=9, spread_=158, seed=2, **k):
+    """A fan of fox tails, each with a bend of its own. [fur, tips]"""
+    A, B = [], []; g = np.random.default_rng(seed); t = np.linspace(0, 1, 15); T = np.linspace(0, 1, 90)
     for i in range(n):
-        q = i / (n - 1) * 2 - 1; a = -q * spread_ / 2; l = 1 - .20 * abs(q); P = np.column_stack([np.sin(t * 3.0) * .05 * -q, t * l, -.10 * np.sin(t * 2.6) + .16 * t ** 3 * .5]); R = np.interp(t, [0, .15, .45, .70, .88, 1], [.018, .034, .072, .078, .045, .002]) * (1 + .10 * np.cos(np.arange(12) * np.pi)); at = (0, 0, .035 * (i % 2)); A.append(put(tube(P[:9], R[:9], 8, ridge=.12), at, (0, 0, a))); B.append(put(tube(P[8:], R[8:] * 1.02, 8, ridge=.12), at, (0, 0, a)))
+        q = i / (n - 1) * 2 - 1; a = np.radians(90 - q * spread_ / 2 + (28 * np.sin(T * 3.3) - 34 * T ** 2.2) * (-1 if q > 0 else 1) * (.35 + .9 * abs(q)) + g.uniform(-7, 7) * T); l = (1 - .16 * abs(q)) * g.uniform(.93, 1.05); c = np.column_stack([np.cumsum(np.cos(a)), np.cumsum(np.sin(a)), 0 * a]) / 90 * l; P = np.column_stack([np.interp(t, T, c[:, 0]), np.interp(t, T, c[:, 1]), .10 * np.sin(t * 2.8) * (1 if i % 2 else -.6) - .05 * (i % 2) - .05 * t])
+        R = np.interp(t, [0, .12, .35, .58, .76, .90, 1], [.016, .034, .078, .100, .090, .050, .002]) * g.uniform(.92, 1.08) * (1 + .055 * np.cos(np.arange(15) * np.pi)); A.append(tube(P[:11], R[:11], 10, ridge=.16)); B.append(tube(P[9:], R[9:] * 1.05, 10, ridge=.22))
     return [many(A), many(B)]
 def foxface(**k):
     """Ears and brow of a fox. [porcelain, red]"""
     return [many([put(slab([(-.10, 0), (.10, 0), (.05, .22), (0, .34), (-.05, .22)], .05, .3), (s * .19, 0, 0), (-8, s * 18, -s * 14)) for s in (1, -1)]), many([put(slab([(-.052, .03), (.052, .03), (.022, .19), (0, .26), (-.022, .19)], .02, .3), (s * .19, .01, .025), (-8, s * 18, -s * 14)) for s in (1, -1)])]
-def parasol(n=14, torn=1, seed=4, r=.5, h=.17, **k):
-    """A paper umbrella, torn. [paper, ribs, shaft]"""
+def parasol(n=14, torn=1, seed=4, r=.5, h=.17, stub=0, **k):
+    """A paper umbrella, torn; stub: without its handle. [paper, ribs, shaft]"""
     g = np.random.default_rng(seed); A, B = [], []; pt = lambda q, t: np.array([math.cos(q) * r * t, h * (1 - t ** 1.35), math.sin(q) * r * t])
     for i in range(n):
         a, b = i / n * TAU, (i + 1) / n * TAU; e = 1 if not torn or g.random() < .62 else g.uniform(.45, .85); j = g.uniform(-.10, .10) if e < 1 else 0; A.append(sheet(lambda u, v, a=a, b=b, e=e, j=j: pt(a + (b - a) * u, .10 + v * (e + j * (u - .5) * 2 - .10)) * [1 - .035 * math.sin(u * 3.14) * v, 1, 1 - .035 * math.sin(u * 3.14) * v] - [0, .018 * math.sin(u * 3.14) * v, 0], 3, 5, .005)); B.append(wire([pt(a, t) - [0, .010, 0] for t in (.04, .3, .6, .85, 1.04)], .0075, 5))
-    return [many(A), many(B), many([rod((0, -.62, 0), (0, h + .06, 0), .014, .012, 7), ball(.028, (0, h + .02, 0), 8, 5), rod((0, -.66, 0), (0, -.50, 0), .021, n=7)])]
+    return [many(A), many(B), many([rod((0, -.04 if stub else -.62, 0), (0, h + .06, 0), .014, .012, 7), ball(.028, (0, h + .02, 0), 8, 5)] + ([] if stub else [rod((0, -.66, 0), (0, -.50, 0), .021, n=7)]))]
 def mandibles(**k):
-    """The stag beetle's crest. [shell]"""
-    L = []
-    for s in (1, -1): t = np.linspace(0, 1, 14); P = np.column_stack([s * (.07 + .34 * np.sin(t * 2.35) ** 1.0), t * .98 + 0, .10 * np.sin(t * 3)]); L.append(wire(P, .060 * (1 - t) ** .55 + .008, 8, flat=.7)); L += [put(spike(.12), P[i], (0, 0, s * r), l) for i, r, l in ((6, 62, .15), (9, 78, .12), (11, 95, .09))]
+    """The stag beetle's jaws, worn as a crest: out, up, and in again, with teeth on the inside. [shell]"""
+    L = []; t = np.linspace(0, 1, 16)
+    for s in (1, -1):
+        a = np.radians(np.interp(t, [0, .25, .6, 1], [24, 44, 88, 126])); P = np.column_stack([np.cumsum(np.cos(a)), np.cumsum(np.sin(a)), np.sin(t * 2.6) * 2.2]) / 16 * [s, 1.05, .30] + [s * .07, 0, 0]; r = np.interp(t, [0, .15, .5, .8, 1], [.085, .074, .064, .046, .006]); L.append(wire(P, r, 9, flat=.62))
+        for i, rot, l in ((6, 78, .13), (8, 74, .20), (12, 116, .11)): L.append(put(horn(.35, .24), P[i], (0, 0, s * rot), l))
     return many(L)
 def elytra(open_=16, **k):
     """A beetle's wing cases, a little open, thin wings under them; +Z is the back's outside... [shell, wings]"""

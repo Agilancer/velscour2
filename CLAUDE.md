@@ -13,7 +13,7 @@ Read these before changing anything, in this order. They are short on purpose, a
 
 ## Ten rules nobody breaks
 
-1. **Three critics on every model.** All three give 8 or more and APPROVE, on record in `docs/critics/`, or it does not ship.
+1. **Three critics on every model.** All three give 8 or more and APPROVE, on record in `docs/critics/`. What fails is fixed until it passes, never quietly dropped.
 2. **The first game is the source.** Every class, foe, townsperson, area and scenario starts from its Velscour version.
 3. **No two skills share an effect, an animation or a sound.** `node tools/tests/unique.mjs --all` must say 0.
 4. **Everything solid is a real 3D model.** No billboard characters, no flat props, no placeholder boxes in a finished area.

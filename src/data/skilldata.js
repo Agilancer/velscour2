@@ -445,7 +445,7 @@ export const SKILLDATA = {
       'Flashbang|curse|holy|flash|curse=stun r=1.5 dur=2 cd=6 note=rq',
       'Swashbuckle|dash|phys|wind|range=1.35 n=3 bleed cd=4 note=e',
       'Firework Finale|rain|fire|n_q|n=20 r=1.85 burn cd=5',
-      'Bladestorm Waltz|whirl|phys|blade|dur=4 r=1.45 cd=6 note=qd',
+      'Bladestorm Waltz|whirl|phys|blade|dur=3.6 r=1.45 cd=6 note=qd',
     ],
   ],
   slime_lord: [

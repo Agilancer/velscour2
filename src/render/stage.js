@@ -10,9 +10,9 @@ import { clamp, lerp, wob } from '../core/math.js';
 
 // how much a device can take. `auto` picks one and moves down a step if the frame rate sinks.
 export const QUALITY = {
-  low: { name: 'low', px: .8, max: 1.0, msaa: 0, bloom: 4, fog: 4, shadow: 1024, grid: 1, parts: 900, amount: .45, tex: 512, gore: 1024, lod: 1, foes: 20 },
-  mid: { name: 'mid', px: 1, max: 1.35, msaa: 2, bloom: 5, fog: 4, shadow: 1024, grid: 1, parts: 1600, amount: .7, tex: 512, gore: 1024, lod: 1, foes: 28 },
-  high: { name: 'high', px: 1, max: 1.6, msaa: 4, bloom: 6, fog: 3, shadow: 2048, grid: 2, parts: 3200, amount: 1, tex: 1024, gore: 2048, lod: 0, foes: 40 },
+  low: { name: 'low', px: .8, max: 1.0, msaa: 0, bloom: 4, fog: 4, shadow: 1024, grid: 1, parts: 900, amount: .45, tex: 512, gore: 1024, lod: 1, foes: 26 },
+  mid: { name: 'mid', px: 1, max: 1.35, msaa: 2, bloom: 5, fog: 4, shadow: 1024, grid: 1, parts: 1600, amount: .7, tex: 512, gore: 1024, lod: 1, foes: 38 },
+  high: { name: 'high', px: 1, max: 1.6, msaa: 4, bloom: 6, fog: 3, shadow: 2048, grid: 2, parts: 3200, amount: 1, tex: 1024, gore: 2048, lod: 0, foes: 52 },
 };
 /** Phones begin with the fine picture; main.js lowers its size while it is too slow, and `slow` remembers a phone for which even that was too much. */
 export function guessQuality(slow) { const phone = matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent), weak = (navigator.hardwareConcurrency || 4) < 3 || (navigator.deviceMemory || 4) < 3; return phone ? (slow || weak ? 'low' : 'mid') : slow ? 'mid' : 'high'; }

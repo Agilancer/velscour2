@@ -46,7 +46,7 @@ const GRID = /* glsl */`
 `;
 
 const FRAG_MAP = /* glsl */`
-float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1.; vec2 gGoreN = vec2(0.);
+float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1., gSlime = 0., gEye = 0., gBone = 0.; vec2 gGoreN = vec2(0.); vec3 gWobble = vec3(0.);
 #ifdef USE_FADE
 { vec3 toE = uEye - uHero; float L = length(toE); vec3 u = toE / L, q = vW - uHero - vec3(0., 1., 0.); float t = dot(q, u); 
   if (t > .9 && vW.y > .55) { float d = length(q - u * t), k = smoothstep(2.6, 1.5, d) * smoothstep(.9, 2.2, t) * uFade * smoothstep(.5, 1.3, vW.y); if (k * .9 > bayer(gl_FragCoord.xy)) discard; } }
@@ -60,6 +60,23 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1.; vec2
     float p = uGore.y * 1.3; gGoreN = vec2(texture2D(tGore, gu + vec2(p, 0.)).r - g.r, texture2D(tGore, gu + vec2(0., p)).r - g.r) * 2.6 + (vec2(n1(vW.xz * .52), n1(vW.zx * .47 + .3)) - .5) * .30 * g.r;      // it stands a little proud of the stone, and its skin is never flat
   #endif
   float lay = n1(vW.xz * .21) * .62 + n1(vW.xz * .83 + .4) * .38, deep = smoothstep(.30, .86, g.r * (.42 + 1.05 * lay)) * (.35 + .65 * up); vec3 bl = mix(vec3(.085, .016, .009), uBloodCol, smoothstep(.15, .75, g.g)) * mix(1.05, .20, deep) * (.72 + .5 * diffuseColor.r) * (.8 + .5 * n1(vW.xz * 1.7)); diffuseColor.rgb = mix(diffuseColor.rgb, bl, a * mix(.80, .985, deep)); }      // thin at the rim, where the stone shows through; nearly black where it stands deep; brown when it is old
+#endif
+#ifdef SLIME
+{ // what is blue on him is not skin. It is thick, it is dirty, something drowned in it, and that is what looks out
+  gSlime = smoothstep(.03, .13, diffuseColor.b - max(diffuseColor.r, diffuseColor.g) * 1.25);
+  if (gSlime > 0.) {
+    vec3 q = vP + vec3(0., uTime * .010, 0.); float a1 = n1(q.xy * 9. + q.z * 7.), a2 = n1(q.zy * 23. + q.x * 17.), a3 = n1(q.xz * 41. + q.y * 57.), murk = a1 * .55 + a2 * .30 + a3 * .15;
+    vec3 body = mix(vec3(.0025, .012, .030), vec3(.006, .085, .170), smoothstep(.28, .72, murk)); body = mix(body, vec3(.030, .060, .022), smoothstep(.62, .80, a2) * .55);   // ink, then water, then pond
+    float strand = smoothstep(.055, .0, abs(n1(vec2(q.x * 30. + q.z * 26., q.y * 5.)) - .5)); body = mix(body, vec3(.085, .006, .010), strand * .75);                        // what is left of his veins
+    vec2 e = vec2(abs(vP.x - uSkull.x), vP.y - uSkull.y); float front = smoothstep(.05, .55, vN0.z) * step(uSkull.y - .16, vP.y), wob = (a2 - .5) * .010;
+    float cran = 1. - smoothstep(.066, .092, length(vec2(e.x, (e.y - .012) * .82)) + wob), jaw = 1. - smoothstep(.040, .060, length(vec2(e.x, (e.y + .078) * .95)) + wob), bone = max(cran, jaw) * smoothstep(-.35, .35, vN0.z + .15);
+    float sock = 1. - smoothstep(.0175, .0265, length(vec2(e.x - .0335, (e.y + .002) * 1.1)) + wob * .5), nose = (1. - smoothstep(.004, .010, e.x + max(0., -(e.y + .036)) * -.35)) * smoothstep(-.060, -.054, e.y) * smoothstep(-.026, -.036, e.y), cheek = (1. - smoothstep(.010, .022, length(vec2(e.x - .056, e.y + .064)))) * .8;
+    float teeth = smoothstep(-.104, -.099, e.y) * smoothstep(-.070, -.075, e.y) * (1. - smoothstep(.026, .034, e.x)), gaps = max(smoothstep(.30, .5, abs(fract(vP.x * 105.) - .5)), smoothstep(.0022, .0008, abs(e.y + .087)));
+    vec3 ivory = vec3(.40, .46, .36) * (.55 + .8 * a2) * mix(1., .55, smoothstep(.55, .75, a1)); ivory = mix(ivory, vec3(.62, .58, .38), teeth * .7); ivory *= 1. - teeth * gaps * .92; ivory *= 1. - max(max(sock, nose), cheek) * front * .97;
+    body = mix(body, ivory, bone * front * .80); gBone = bone * front * gSlime; gEye = (1. - smoothstep(.0025, .0100, length(vec2(e.x - .0335, e.y + .001)))) * front;
+    float bub = smoothstep(.80, .86, n1(vP.xy * 62. + vP.z * 40. + vec2(0., -uTime * .55))) * (1. - bone * front * .7); body += vec3(.02, .10, .14) * bub;
+    diffuseColor.rgb = mix(diffuseColor.rgb, body, gSlime); gWobble = vec3(a1 - .5, a2 - .5, a3 - .5) * gSlime;
+  } }
 #endif
 #ifdef USE_WOUNDS
 if (uCoat.a > 0.) {                                                              // another skin over the same shape: gilt, verdigris, wax, char. Where a hand would rub it is one colour, in the hollows and underneath another, and what was carved still shows
@@ -79,6 +96,9 @@ if (uCoat.a > 0.) {                                                             
 `;
 
 const FRAG_ROUGH = /* glsl */`
+#ifdef SLIME
+  roughnessFactor = mix(roughnessFactor, .10, gSlime); metalnessFactor *= 1. - gSlime;
+#endif
 #ifdef USE_GORE
   roughnessFactor = mix(roughnessFactor, mix(.42, .17, gWet), gGore); metalnessFactor *= 1. - gGore;
 #endif
@@ -89,6 +109,9 @@ const FRAG_ROUGH = /* glsl */`
 `;
 
 const FRAG_OUT = /* glsl */`
+#ifdef SLIME
+  { float nv = abs(dot(normal, normalize(vViewPosition))), thin = pow(1. - nv, 2.2), lit = min(1., dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, vec3(.33)) * 7. + .30); outgoingLight += gSlime * (vec3(.010, .150, .330) * thin * mix(1.5, .5, gBone) * lit + vec3(.004, .030, .055) * (.5 + gWobble.x)); outgoingLight += gSlime * gEye * vec3(1.2, 4.2, 5.2) * (.82 + .18 * sin(uTime * 5.3)); }   // the edges let the light through, and the eyes have their own
+#endif
 #ifdef USE_GORE
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)), rip = n1(vW.xz * 2.3 + vW.y) * .6 + n1(vW.xz * 7.7) * .4;                 // blood shines in edges and beads, never as a white sheet
     vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(2.2, 9., l) * smoothstep(.62, .76, rip) * .55; vec3 sky = reflectedLight.indirectSpecular; float sl = max(sky.r, max(sky.g, sky.b)); vec3 still = vec3(.115, .0125, .0100) * min(1., sl * 1.6) + vec3(.52, .36, .33) * smoothstep(.10, .55, sl) * smoothstep(.66, .80, rip) * .30; outgoingLight += (keep - sp + still - sky) * gGore + vec3(.050, .0016, .0012) * gGore; }                 // and stays red whatever colour the lamps are
@@ -105,17 +128,24 @@ export function surface(mat, opts = {}) {
   const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
   if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) } });
   if (o.uniforms) Object.assign(own, o.uniforms);
-  const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1;
+  if (o.slime) own.uSkull = { value: new THREE.Vector3(0, o.slime, 0) };
+  const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1;
   mat.userData.u = own; mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, WORLD, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       varying vec3 vW; varying vec3 vWN; varying vec3 vP;
+      #ifdef SLIME
+        varying vec3 vN0;
+      #endif
       #ifdef VERT_AO
         attribute float ao; varying float vAo;
       #endif
       ${o.vertHead || ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       vP = position;
+      #ifdef SLIME
+        vN0 = normal;
+      #endif
       #ifdef VERT_AO
         vAo = ao;
       #endif
@@ -128,6 +158,9 @@ export function surface(mat, opts = {}) {
         vW = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${COMMON}
       varying vec3 vP;
+      #ifdef SLIME
+        varying vec3 vN0; uniform vec3 uSkull;
+      #endif
       #ifdef VERT_AO
         varying float vAo;
       #endif
@@ -137,7 +170,7 @@ export function surface(mat, opts = {}) {
       ${o.head || ''}`)
       .replace('#include <map_fragment>', (o.map || '#include <map_fragment>') + '\n' + FRAG_MAP)
       .replace('#include <roughnessmap_fragment>', o.rough || '#include <roughnessmap_fragment>').replace('#include <metalnessmap_fragment>', (o.metal || '#include <metalnessmap_fragment>') + '\n' + FRAG_ROUGH)
-      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : ''))
+      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : '') + (o.slime ? '\nnormal = normalize(normal + (viewMatrix * vec4(gWobble, 0.)).xyz * .55);' : ''))
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n' + GRID)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
       #ifdef VERT_AO
@@ -148,7 +181,7 @@ export function surface(mat, opts = {}) {
       .replace('#include <opaque_fragment>', FRAG_OUT + (o.out || '') + '\nif (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e5)) outgoingLight = vec3(0.);\n#include <opaque_fragment>');
     if (o.patch) o.patch(s);
   };
-  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, o.key || '']); mat.customProgramCacheKey = () => key; return mat;
+  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, o.key || '']); mat.customProgramCacheKey = () => key; return mat;
 }
 surface.gridTex = 1;
 

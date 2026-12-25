@@ -14,7 +14,7 @@ BROOD = {
     'graft_man': dict(f='grave_stitcher', h=1.95, build={'arm': (1, 1.12), 'fore': (1, 1.22), 'hand': (1.1, 1.3), 'thigh': (.92, 1.04)}, hue=((1.0, 1.04, .78), .32), land=('moss', .24), flay=.12, blood=.45, add=[(LM + 'mandrake', 'chest', (.13, -.20, -.17), (-34, 40, -30), .70, 1400)]),
     'root_crawler': dict(f='root_ghoul', h=1.72, build={'arm': (.95, 1.18), 'fore': (.95, 1.25), 'hand': (1.15, 1.35), 'head': 1.06}, hue=((1.02, 1.05, .72), .35), land=('moss', .30), flay=.08, blood=.4),
     'thorn_midwife': dict(f='dawn_thorn', h=1.90, sat=.8, build={'fore': (.95, 1.12), 'hand': (1, 1.25), 'neck': (1, 1.25), 'head': 1.12}, land=('moss', .16), blood=.5),
-    'press_brute': dict(f='dawn_flenser', h=2.35, build={'arm': 1.12, 'fore': 1.22, 'hand': 1.28, 'head': .94}, hue=((1.1, 1., .74), .30), land=('mud', .20), flay=.14, blood=.85, add=[H('w_skull_axe', 1.1)]),
+    'press_brute': dict(f='dawn_flenser', h=2.35, build={'arm': 1.12, 'fore': 1.22, 'hand': 1.28, 'head': .94}, hue=((1.0, .90, .80), .45), sat=.42, light=.72, land=('mud', .30), flay=.22, blood=.95, add=[H('w_skull_axe', 1.1)]),
     'pruner': dict(f='dawn_miller', h=1.92, build={'shin': (.9, 1.12), 'thigh': (.92, 1.08), 'arm': (.95, 1.08)}, land=('moss', .12), blood=.55, light=1.1, add=[H('w_bone_scythe', 1.9)]),
     'orchard_skin': dict(f='dawn_briarhorn', h=3.4, build={'arm': (1.2, 1.15), 'fore': (1.35, 1.20), 'hand': (1.4, 1.45), 'chest': 1.18, 'head': .92}, light=1.12, hue=((1.08, 1., .80), .2), flay=.26, land=('moss', .20), blood=.7, add=[(LM + 'raventree', 'chest', (0, -.12, -.24), (-22, 0, 0), 1.9, 3600), (LM + 'antlers', 'chest', (.30, .05, -.05), (-10, 30, -40), .7, 900)]),
     # ---- the Charnel Vaults: shelves of the dead, and those who sort them

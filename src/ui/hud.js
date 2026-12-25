@@ -44,7 +44,7 @@ export class Hud {
   banner(t, css, size = 1) { const c = $('.call', this.root); c.innerHTML = `<span style="color:${css};font-size:${size * 100}%">${esc(t)}</span>`; }
   ult(t, css) { const c = $('.call', this.root); c.innerHTML = `<span class="big" style="color:${css}">${esc(t)}</span>`; }
   streak(n) { const s = $('.streak', this.root), w = n >= 60 ? 'Extinction' : n >= 40 ? 'Annihilation' : n >= 25 ? 'Massacre' : n >= 15 ? 'Slaughter' : 'Rampage'; s.innerHTML = `<b>${n}</b> ${w}`; s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); }
-  boss(f) { const b = $('.bossbar', this.root); this.foe = f; b.hidden = !f; if (f) { $('b', b).textContent = f.F.name; $('small', b).textContent = f.F.title || ''; this.lag = 1; } }
+  boss(f) { const b = $('.bossbar', this.root); this.foe = f; b.hidden = !f; this.root.classList.toggle('bossed', !!f); if (f) { $('b', b).textContent = f.F.name; $('small', b).textContent = f.F.title || ''; this.lag = 1; } }
   died(G) { const d = $('.death', this.root); d.hidden = !G; if (G) d.innerHTML = '<b>You have fallen</b><span>' + G.place.name + ' gives you back. It wants to see that again.</span>'; }
   got(it, on) { const f = $('.feed', this.root), r = el('div', 'got', `<i class="ic"></i><span style="color:${RARITY[it.q].css}">${esc(it.name)}</span>${on ? '<em>worn</em>' : ''}`); itemIcon($('.ic', r), it); f.append(r); while (f.children.length > 4) f.firstChild.remove(); setTimeout(() => r.classList.add('out'), 3200); setTimeout(() => r.remove(), 3700); if (!on) this.bags++; this.dirty(); }
   // ------------------------------------------------------------------------------------------- every frame

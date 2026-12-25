@@ -15,11 +15,11 @@ A recipe:
   blood 0..1, mud 0..1, scuff 0..1 (bare edges), rust 0..1, frost / moss / wax 0..1: what has happened to it; dust (LOOK, 0..1): a powder that has settled; cracks (glowing LOOK, 0..1): light in the cracks of it; tiles (LOOK of the thread, size in metres): small plates sewn together
   lace  {slot: (LOOK of the threads, LOOK of what is behind[, how much lighter counts as thread, .02])}: a net or lace painted on that piece, told apart dot by dot
   fur   dict(of=[suits], look= a LOOK or several, hem=, dirt=, flow=(bone, offset)): the pale pelt of those suits, and anything of ours in those LOOKs, painted anew as long hair; light at the tips, dark at the roots, dirty up to `hem` metres above the road; it hangs down, or grows away from `flow`
-  shave {slot: (height, lean)}: that piece is cut off so many metres above its joint (plus lean times the way to the front), because a hat of ours sits there
+  shave {slot: (height, lean[, radius])}: that piece is cut off so many metres above the joint of the head (plus lean times the way to the front), because a hat of ours sits there; with a radius only inside it, so that a collar does not come through a hood
   body  the suit whose bones it hangs on (else the chest's). A suit that takes the place of an old one of the same name reads the old one from tools/forge/source/
   A LOOK that shines (cinder, soul, flame ...) may be a dye too: then the embroidery glows.
   No suit comes out over 28,500 triangles: what is too much is thinned out of the armour, never out of what was bolted on. Scraps that touch nothing are dropped, and those that touch something are made to move with it; it says how many.
-  Afterwards: node tools/tests/webs.mjs only=<suits> out=webs.json, and tools/forge/mend.py for any over 8000 cm2. A suit that is built again has forgotten its mending.
+  Afterwards: node tools/tests/webs.mjs only=<suits> out=webs.json, and tools/forge/mend.py for any over 8000 cm2. A suit that is built again has forgotten its mending and its cuts (tools/forge/part.sh, always last). Suits already cut make poor cloth for new ones: UNCUT=<folder of uncut .glb files> is read before assets/models.
 """
 import math, os, sys
 import numpy as np
@@ -196,7 +196,7 @@ def looks(x):
 
 
 def make(name, r):
-    cls = name.split('_')[0] if not name.startswith(('death_knight', 'arcane_sorcerer', 'carrion_witch', 'slime_lord', 'boomerang_knight', 'dragon_knight', 'totem_master')) else '_'.join(name.split('_')[:2]); wear = {s: r['wear'].get(s, r['wear'].get('all')) for s in SLOTS}; first = lambda v: v if isinstance(v, str) else v[0]; cache = {}; old = lambda f: (lambda q: q if os.path.exists(q) else os.path.join(ROOT, 'assets', 'models', f + '.glb'))(os.path.join(ROOT, 'tools', 'forge', 'source', f + '.glb')); get = lambda f: cache.setdefault(f, I.load(old(f))); base = get(r.get('body') or first(wear['chest'])); at = rest(base); s = at['neck'][1] / 1.5; bn = list(I.PLAN); parts = []
+    cls = name.split('_')[0] if not name.startswith(('death_knight', 'arcane_sorcerer', 'carrion_witch', 'slime_lord', 'boomerang_knight', 'dragon_knight', 'totem_master')) else '_'.join(name.split('_')[:2]); wear = {s: r['wear'].get(s, r['wear'].get('all')) for s in SLOTS}; first = lambda v: v if isinstance(v, str) else v[0]; cache = {}; old = lambda f: next(q for q in (os.path.join(d, f + '.glb') for d in (os.path.join(ROOT, 'tools', 'forge', 'source'), os.environ.get('UNCUT', ''), os.path.join(ROOT, 'assets', 'models'))) if os.path.exists(q)); get = lambda f: cache.setdefault(f, I.load(old(f))); base = get(r.get('body') or first(wear['chest'])); at = rest(base); s = at['neck'][1] / 1.5; bn = list(I.PLAN); parts = []
     for slot in SLOTS:
         v = wear[slot]
         for f, side in ([(v, 0)] if isinstance(v, str) else [(v[0], 1), (v[1], -1)]):
@@ -208,9 +208,9 @@ def make(name, r):
                 for q in L:
                     k = W[:, [bn.index(x) for x in ([q] if b in at and b != 'arm' else [q, *(['clav' + q[-1]] if b == 'arm' else [])])]].sum(1) if b != 'arm' else (o[:, 0] * (1 if q[-1] == 'L' else -1) > 0) * np.clip(1 - W[:, [bn.index(x + q[-1]) for x in ('hand', 'fing', 'tip')]].sum(1), 0, 1); V += k[:, None] * (o - at[q]) * (np.array(g, float) - 1)
             own = slot in r.get('dye_at', {}) or slot in r.get('lace', {}); parts.append(dict(slot=slot, src=f, V=V, N=N, UV=m['UV'] % 1.0000001, F=F, W=W, den=1., kind=0, sheet=f + '@' + slot if own else f))
-    for slot, (h, lean) in r.get('shave', {}).items():                         # what would stick out through a hat
+    for slot, (h, lean, *wide) in r.get('shave', {}).items():                  # what would stick out through a hat or a hood
         for p in parts:
-            if p['slot'] == slot and p.get('host', 1): M = [p['V'], p['N'], p['UV'], p['W']]; q = (p['V'] - at[AT[slot]]) / s; p['F'] = I.clip(M, p['F'], h + lean * q[:, 2] - q[:, 1]); p['V'], p['N'], p['UV'], p['W'] = M
+            if p['slot'] == slot and p.get('host', 1): M = [p['V'], p['N'], p['UV'], p['W']]; q = (p['V'] - at['head']) / s; p['F'] = I.clip(M, p['F'], np.maximum(h + lean * q[:, 2] - q[:, 1], np.linalg.norm(q[:, [0, 2]], axis=1) - wide[0] if wide else -9.)); p['V'], p['N'], p['UV'], p['W'] = M
     gone = loose(parts, s)
     sheets = {f: tuple(np.asarray(a) for a in paper(get(f.split('@')[0]), S)) for f in dict.fromkeys(p['sheet'] for p in parts)}
     dense = float(np.median([density(p['V'], p['UV'], p['F']) for p in parts]))   # how finely the armour itself is painted: what is bolted on follows it

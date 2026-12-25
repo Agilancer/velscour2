@@ -53,7 +53,8 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1., gSli
 #endif
 #ifdef USE_GORE
 { vec3 wn = normalize(vWN); float up = smoothstep(.15, .7, wn.y), h = max(0., vW.y); vec2 q = vW.xz + wn.xz * (.12 + .35 * (1. - up)); vec2 gu = q / uGore.x;
-  vec4 g = texture2D(tGore, gu); float side = (1. - up) * smoothstep(1.7, .1, h + n1(vW.xz * .4 + vW.y * .13) * .9), a = g.r * mix(side * .85, 1., up) * smoothstep(2.6, .4, h); 
+  vec4 g = texture2D(tGore, gu); float side = (1. - up) * smoothstep(1.7, .1, h + n1(vW.xz * .4 + vW.y * .13) * .9), a = g.r * mix(side * .85, 1., up) * smoothstep(2.6, .4, h);
+  float dn = max(0., -vW.y - .06); if (dn > 0.) { vec2 al = vec2(vW.x + vW.z, vW.x - vW.z) * 1.7; a *= smoothstep(.10, -.04, dn / (.25 + 2.4 * pow(n1(al), 2.)) - .9) * mix(1., .0, up * step(.5, dn)); }      // over the edge of a hole it only runs down in streaks
   float e = n1(vW.xz * .9 + vW.y * .37) * .55 + n1(vW.xz * 3.1) * .25; a = smoothstep(.10 + e * .34, .34 + e * .42, a);
   gGore = a; gWet = a * (.35 + .65 * g.g);
   #ifdef GROUND

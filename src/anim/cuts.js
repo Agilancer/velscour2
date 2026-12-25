@@ -41,7 +41,7 @@ export function chain(list, o = {}) { const P = [], ev = []; let t = 0; list.for
 function tidy(c, kind, o) { c.dur = D(c.parts[c.parts.length - 1].t1); c.out = o.out ?? .24; c.fade = o.fade ?? .14; if (kind === 'jump' || o.flat) c.flat = true; if (kind === 'jump' || kind === 'go' || o.full) c.full = true; if (o.keys) c.keys = o.keys; if (o.keep) c.keep = o.keep; if (o.hold) c.hold = true; if (o.loop) c.loop = true; c.kind = kind; return c; }
 /** Lay channels of a written clip over a recorded one, in time with its moment: a lute, a gun, a lashing tongue the recording knows nothing of. */
 export function lay(c, was, own, sound) {
-  const hit = (C) => C.ev.find((e) => /hit|cast|throw|shot|jump|scream|roar|boom/.test(e[1]))?.[0] || .2, a = hit(c), b = hit(was), pair = { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'] }, has = (x) => own.includes(x) || pair[x]?.some((q) => own.includes(q));
+  if (!was?.ev?.length) return c; const hit = (C) => C.ev.find((e) => /hit|cast|throw|shot|jump|scream|roar|boom/.test(e[1]))?.[0] || .2, a = hit(c), b = hit(was), pair = { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'] }, has = (x) => own.includes(x) || pair[x]?.some((q) => own.includes(q));
   const keys = was.keys?.map(([t, v, e]) => [D(t * a / b), Object.fromEntries(Object.entries(v).filter(([x]) => has(x))), e]).filter((v) => Object.keys(v[1]).length); if (keys?.length) c.keys = keys; if (sound) c.ev = was.ev.map(([t, e]) => [Math.max(.01, D(t + a - b)), e]); c.dur = Math.max(c.dur, keys?.length ? keys[keys.length - 1][0] : 0, c.ev[c.ev.length - 1][0] + .1); return c;
 }
 /** A stretch of a recording as it is: hurts, deaths, idling. */

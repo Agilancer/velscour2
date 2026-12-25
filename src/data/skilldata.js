@@ -475,11 +475,11 @@ export const SKILLDATA = {
     ],
     // Tree 2: Mutation (Amorphous Anatomy & Bounces)
     [
-      'Body Slam|melee|acid|smash|knock',
+      'Body Slam|melee|acid|smash|knock dmg=1.5',
       'Bounce|leap|acid|slime|range=1.2 r=1.3',
       'Tendril Lash|melee|acid|slash|arc=200 range=1.5 pull',
       'Slime Armor|buff|acid|shield|buff=armor,thorns amt=50 dur=24 cd=25',
-      'Engulf|melee|acid|bite|dmg=1.75 stun leech',
+      'Engulf|melee|acid|bite|dmg=2.2 stun leech',
       'Rolling Blob|dash|acid|slime|range=1.5 dmg=1.4 knock',
       'Spike Mutation|nova|acid|spike|r=1.55 n=2 cd=4',
       'Colossal Form|buff|acid|transform|transform buff=dmg,armor,life amt=42 dur=16 cd=40',

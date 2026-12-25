@@ -5,6 +5,8 @@ import { SLOTS, SUITS, makeItem, refit } from '../data/items.js';
 import { KIT_HANDS } from '../data/hands.js';
 import { xpFor } from '../data/scale.js';
 import { BUILDS } from '../data/builds.js';
+import { RELICS } from '../data/relics.js';
+import { ways, weigh } from './nails.js';
 
 /** Who opens with something other than the first thing in the book: these fight hand to hand. */
 const FIRST = { paladin: 'paladin.1.0', boomerang_knight: 'boomerang_knight.0.0' };
@@ -18,7 +20,9 @@ export function mend(s) { if (s.v === 2) return s; for (const k of SLOTS) if (s.
 
 /** Dresses a hero as one of their level would be: for tests, pictures and heroes who begin further on. */
 export function furnish(s, r, lvl = s.lvl) {
-  s.lvl = lvl; s.pts = Math.round(lvl * 1.5); s.done ||= {}; const usual = Math.min(5, .2 + lvl ** .62 * .21); for (const slot of SLOTS) { const q = Math.max(0, Math.min(6, Math.round(usual + r.range(-.8, .8)))), it = makeItem(r, { cls: s.cls, lvl: Math.max(1, lvl - r.int(0, 3)), slot, rarity: q }); if (it.cls && it.cls !== s.cls) { it.cls = s.cls; it.suit = SUITS[s.cls][Math.min(SUITS[s.cls].length - 1, q + 1)]; } s.gear[slot] = it; } return s;
+  s.lvl = lvl; s.pts = Math.round(lvl * 1.5); s.done ||= {}; const usual = Math.min(5, .2 + lvl ** .62 * .21); for (const slot of SLOTS) { const q = Math.max(0, Math.min(6, Math.round(usual + r.range(-.8, .8)))), it = makeItem(r, { cls: s.cls, lvl: Math.max(1, lvl - r.int(0, 3)), slot, rarity: q }); if (it.cls && it.cls !== s.cls) { it.cls = s.cls; it.suit = SUITS[s.cls][Math.min(SUITS[s.cls].length - 1, q + 1)]; } s.gear[slot] = it; }
+  const B = buildOf(s); if (B && lvl >= 45) { const L = Object.entries(B.suits).flatMap(([q, n]) => Array(n).fill(q.slice(s.cls.length + 1))); ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'].forEach((k, i) => { if (L[i] && s.gear[k] && (lvl >= 80 || i < 4)) { s.gear[k].cls = s.cls; s.gear[k].suit = L[i]; } }); if (lvl >= 60) { const W = ways(s, [...B.ids, B.basic]), best = Object.values(RELICS).map((q) => [weigh(q.text, W), q.id]).sort((a, c) => c[0] - a[0]); (lvl >= 90 ? ['weapon', 'amulet', 'ring'] : ['weapon']).forEach((k, i) => { if (s.gear[k]) s.gear[k].power = best[i * 3 + r.int(0, 2)][1]; }); } }
+  return s;
 }
 /** The build a hero follows, if they follow one. */
 export const buildOf = (s) => (s.build && BUILDS[s.build]) || null;

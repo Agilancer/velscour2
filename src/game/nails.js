@@ -1,0 +1,45 @@
+// Which nail next. For the hero who would rather not choose: what every point on the god is worth to the way this one fights, and the shortest road through the best of it.
+// Pure arithmetic, like sheet.js, so that the builds (data/builds.js) can be planned and measured outside the game.
+import { SKILLS } from '../data/skills.js';
+import { KIT_HANDS } from '../data/hands.js';
+import { CLASSES } from '../data/classes.js';
+import { GROUP, ELS, parse } from '../data/power.js';
+import { BY, NAILS, MOST_STIGMATA, plan, path, can } from '../data/tree.js';
+import { BUILDS } from '../data/builds.js';
+
+/** Nails a hero may drive: one for each level after the first, and one for every guardian they threw down for the first time. */
+export const nailsOf = (s) => Math.min(NAILS, s.lvl - 1 + Math.min(21, Object.values(s.done || {}).filter((n) => n > 0).length));
+const LASTING = new Set(['zone', 'wall', 'orbit', 'cyclone', 'whirl', 'beam']);
+/** How this hero fights, as shares: {hand: .4, fire: .7, ...}. */
+export function ways(s, ids = [...s.slots, s.basic]) {
+  const W = {}; let n = 0; ids.forEach((id, i) => { const k = SKILLS[id]; if (!k) return; const w = k.m.free ? .8 : ['buff', 'heal'].includes(k.kind) ? .35 : 1; n += w; const add = (q, v = w) => { W[q] = (W[q] || 0) + v; }; add(GROUP[k.kind]); add(k.el); if (LASTING.has(k.kind)) add('dot'); if (k.m.burn || k.m.poison || k.m.bleed) { add('ail'); add('dot', w * .5); } if (k.m.stun || k.m.freeze || k.kind === 'curse') add('hold'); if (k.kind === 'curse') add('curse'); if (k.kind === 'proj') add('proj', k.m.n > 1 ? w * .5 : w); if (k.kind === 'chain') add('jump'); if (k.m.transform) add('form'); if (k.m.dur || LASTING.has(k.kind) || k.kind === 'buff') add('dur'); }); for (const q in W) W[q] /= n || 1; const K = KIT_HANDS[s.cls]; W.shield = /kite|tower|shield|buckler/.test(K.offKind || '') ? 1 : 0; W.twin = K.twin || s.cls === 'ninja' ? 1 : 0; W.frail = (92 / CLASSES[s.cls].life) ** 1.3 * (W.shield ? .62 : 1.12); return W;
+}
+/** What one point of an amount is worth. */
+const FLAT = { dmg: 1, crit: 1.9, critD: .5, as: 1.5, cdr: 1, area: .9, lifeP: 1.15, regenP: 7, leech: 9, armorP: .45, res: .8, evade: 1.5, ward: 1.05, wardR: .2, speed: .5, manaP: .22, mregenP: .25, cost: -.25, find: .12, gold: .04, xp: .5, flask: .12, ult: .4, sig: .4, boss: .5, reduce: 2.1, exec: 2.2, horn: .1, skills: 14, flasks: 3, thornP: .05, thorns: 1 };
+export function price(k, v, W) { const more = k.startsWith('more.'), q = more ? k.slice(5) : k; let a = FLAT[q]; if (a === undefined) a = q === 'block' ? (W.shield ? 1.7 : .7) : q === 'dot' ? (W.dot || 0) * .8 : q === 'ail' ? (W.ail || 0) * .8 : q === 'dur' ? (W.dur || 0) * .5 : q === 'hold' ? (W.hold || 0) * .4 : q === 'proj' ? (W.proj || 0) * 45 : q === 'jump' ? (W.jump || 0) * 26 : q === 'calls' ? (W.call || 0) * 40 : (W[q] || 0) * 1.15; return a * v * (more ? 2.7 : 1) * (v > 0 && SAVES.has(q) ? W.frail || 1 : 1); }
+const SAVES = new Set(['lifeP', 'regenP', 'armorP', 'res', 'evade', 'block', 'ward', 'wardR', 'reduce']);
+/** How often a condition holds, more or less. */
+const OFTEN = { low: .15, full: .5, crowd: .55, alone: .2, move: .45, still: .5, army: 0, warded: .5, corpses: .5, dry: .15, brim: .35, streak: .35, unhurt: .35, bloody: .55, cursed: .15, frenzied: .1, boss: .35, fresh: .3, dying: .33, burning: 0, bleeding: 0, poisoned: 0, chilled: 0, stunned: 0, marked: 0, near: .5, far: .25 };
+const holds = (c, W) => (c === 'shield' || c === 'twin' ? W[c] : c === 'form' ? W.form || .0 : c === 'army' ? Math.min(.9, (W.call || 0) * 3) : c === 'burning' ? Math.min(.8, (W.fire || 0) * 1.2) : c === 'bleeding' ? Math.min(.7, (W.blood || 0) + (W.ail || 0) * .5) : c === 'poisoned' ? Math.min(.8, ((W.poison || 0) + (W.acid || 0)) * 1.2) : c === 'chilled' ? Math.min(.85, (W.cold || 0) * 1.3) : c === 'stunned' ? Math.min(.4, (W.hold || 0) * .7 + .05) : c === 'marked' ? Math.min(.8, (W.curse || 0) * 4) : c === 'near' ? .3 + (W.hand || 0) + (W.round || 0) * .6 : c === 'far' ? .1 + (W.missile || 0) * .6 : OFTEN[c] ?? .3);
+const MANY = { corpses: 3, foes: 4, allies: 2, missing: 2, block: 15, speed: 12, find: 6, crit: 25, armor: 1, manaB: 2, ails: 1.4, curses: .6, streak: 1.5, candles: .4, ward: 3, cds: 3, suits: 2, nails: 8, flasks: 3 };
+const DONE = { echo: .16, burst: .16, bleed: .09, burn: .09, poison: .09, heal: 1.4, ward: 1.2, cool: 6, smite: .5, sig: 3, stun: 5, freeze: 7, fear: 3, amp: 9, mark: 7, weaken: 5, chill: 4, pull: 5, shove: 3, spread: 12, safe: 9, mana: .4, tear: 1, raise: .8, spikes: .06, frenzy: .1, again: .14, coin: .5 };
+export function weigh(text, W) {
+  const P = parse(text); let v = 0; const all = (s, k) => { let t = 0; for (const q in s) t += price(q, s[q], W); return t * k; }; v += all(P.stats, 1); for (const w of P.when) v += all(w.stats, w.if.reduce((a, c) => a * Math.min(1, holds(c, W)), 1)); for (const p of P.per) v += all(p.stats, Math.min(p.max, p.of === 'allies' ? (W.call || 0) * 14 : p.of === 'curses' ? (W.curse || 0) * 5 : MANY[p.of] || 1) * p.if.reduce((a, c) => a * Math.min(1, holds(c, W)), 1));
+  for (const r of P.rules) { const of = !r.of ? 1 : Math.min(1, (W[r.of] || 0) * 2), rate = { hit: 5, crit: 1.6, kill: 1, cast: 1.1, block: W.shield ? .5 : .1, evade: .15, hurt: 1, step: (W.step || 0) * 1.5, flask: .04, low: .04, champion: .03, ult: .03, sig: .08, tick: 1, allydie: (W.call || 0) * .3, allyhit: (W.call || 0) * 6, hold: (W.hold || 0) * 1.5, curse: (W.curse || 0) * 1.2, wardgone: .08, orb: .12 }[r.on] || .2, f = Math.min(r.cd ? 1 / r.cd : 9, rate / r.n) * r.chance / 100 * of * r.if.reduce((a, c) => a * Math.min(1, holds(c, W)), 1); for (const [n, sub, a, b, c] of r.do) v += n === 'rush' ? price(sub, a, W) * Math.min(1, f * b) * Math.min(c || 1, 1 + f * b * .5) : n === 'cast' ? a * .10 * f * (sub === 'any' ? 1 : Math.min(1, (W[sub] || 0) * 4)) : (DONE[n] || .3) * (n === 'chill' || n === 'amp' || n === 'pull' || n === 'mark' || n === 'weaken' || n === 'shove' || n === 'spread' ? Math.min(1, f) : (a || 1) * Math.min(3, f)); } v += 3 * P.flags.length; return v;
+}
+const memo = new Map();
+/** How much a point is worth, 0..1 and a little over. */
+export function valuer(W) { const key = JSON.stringify(W); let M = memo.get(key); if (!M) { memo.clear(); memo.set(key, M = new Map()); } return (m) => { let v = M.get(m.id); if (v === undefined) { v = m.text ? weigh(m.text, W) / 34 : 0; if (m.kind === 'stigma') v *= .4; M.set(m.id, v = Math.max(0, Math.min(1.6, v))); } return v; }; }
+const GUARDS = {}, saves = (text) => { const P = parse(text); let v = 0; const all = (o, k) => { for (const q in o) if (SAVES.has(q)) v += price(q, o[q], { frail: 1, shield: .5 }) * k; }; all(P.stats, 1); for (const w of P.when) all(w.stats, .4); for (const p of P.per) all(p.stats, Math.min(p.max, MANY[p.of] || 1)); for (const r of P.rules) for (const [n, , a] of r.do) if (n === 'heal' || n === 'ward') v += a * .8 * r.chance / 100 / Math.sqrt(r.n); return v; };
+/** The great nails that keep a class alive, the best for their road first. The soft need more of them than the hard. */
+export function guards(cls) { return GUARDS[cls] ||= Object.values(BY).filter((m) => m.kind === 'great' && !m.own).map((m) => { const p = path(cls, [], m.id); let v = 0; for (const id of p) v += saves(BY[id].text || ''); return [m.name, v / (p.length + 8) * (p.length > 42 ? .3 : 1), p]; }).sort((a, b) => b[1] - a[1]); }
+/** The nails for a hero, in the order to drive them: what the build is about (its goals), what keeps it alive, then whatever near by is worth most to it. */
+export function body(s, goals, points = NAILS) {
+  const B = BUILDS[s.build], W = ways(s, B ? [...B.ids, B.basic] : undefined), V = valuer(W); goals ||= B?.goals || [`${s.cls}.${best4(s.cls, V)}`]; const n = Math.max(1, Math.round(W.frail * 1.6)), G = guards(s.cls), safe = []; for (const [name, , p] of G) { if (safe.length >= n) break; if (!goals.includes(name) && !safe.some((q) => q === name)) safe.push(name); } const L = [goals[0]]; for (let i = 0; i < Math.max(goals.length - 1, safe.length); i++) { if (safe[i]) L.push(safe[i]); if (goals[i + 1]) L.push(goals[i + 1]); } return plan(s.cls, L, V, points);
+}
+const best4 = (cls, V) => [0, 1, 2, 3].map((i) => [V(BY[`${cls}.${i}`]), i]).sort((a, b) => b[0] - a[0])[0][1];
+/** Drives what may be driven. Keeps what is there if it fits the plan; else begins again (nails cost nothing to pull). Returns how many are new. */
+export function drive(s) {
+  const most = nailsOf(s); s.nails ||= []; if (s.nails.length >= most) return 0; const had = s.nails.length, key = [s.build || '', most > 12 ? '' : s.slots.join()].join('|'); if (!s.route || s.routeOf !== key || s.route.length < most) { s.route = body(s, undefined, NAILS); s.routeOf = key; } const want = s.route.slice(0, most); if (s.nails.every((n) => want.includes(n))) s.nails = want; else { const ids = s.nails.slice(); for (const n of s.route) { if (ids.length >= most) break; if (!ids.includes(n) && can(s.cls, ids, n)) ids.push(n); } s.nails = ids; } return s.nails.length - had;
+}
+export { BY, MOST_STIGMATA, ELS };

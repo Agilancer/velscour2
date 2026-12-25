@@ -40,7 +40,9 @@ export function night(base, n) {
   const want = base + 3 * (n - 1), lvl = Math.min(TOP, want), over = Math.max(0, (want - TOP) / 3), a = Math.min(50, over), b = Math.max(0, over - 50);
   return { n, lvl, over, life: 1.10 ** a * 1.06 ** b, bite: 1.05 ** a * 1.025 ** b, xp: 1 + .08 * (n - 1) + .04 * over, find: 9 * (n - 1) ** .9 + 6 * over, gold: 1 + .10 * (n - 1) };
 }
-export const foeLife = (hp, lvl, N) => hp * 1.3 * par(lvl) * (N?.life || 1), foeBite = (dmg, lvl, N) => dmg * 1.5 * bite(lvl) * (N?.bite || 1);
+/** How stubborn they are: an ordinary one should stand for two or three seconds in the middle of a fight and hurt while it does. The first levels are gentler, while the hero has one skill and a borrowed mace. */
+export const toil = (l) => 1.7 + 2.1 * (1 - Math.exp(-(l - 1) / 9)) + .5 * s(l), temper = (l) => 1.7 + 2.2 * (1 - Math.exp(-(l - 1) / 9)) + 2.2 * s(l);
+export const foeLife = (hp, lvl, N, boss) => hp * (boss ? 1.05 + .75 * (1 - Math.exp(-(lvl - 1) / 12)) : toil(lvl)) * par(lvl) * (N?.life || 1), foeBite = (dmg, lvl, N, boss) => dmg * (boss ? 1.3 + .35 * s(lvl) : temper(lvl)) * bite(lvl) * (N?.bite || 1);   // a guardian already has a guardian's life and arm: about a minute and a half, and three clean hits
 
 // ------------------------------------------------------------------------------------------------ things
 /** Percentages on gear rise in a straight line; flat amounts follow their curve. */

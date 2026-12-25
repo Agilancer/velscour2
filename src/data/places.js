@@ -23,5 +23,5 @@ export const fallen = (sv) => (sv.done ||= sv.depth > 1 ? { ruined_temple: sv.de
 export const placeOf = (sv) => PLACES[sv.at] || PLACES.ruined_temple;
 /** A place may be entered once the one before it has been cleared. */
 export const open = (sv, id) => { const i = WAY.indexOf(id), D = fallen(sv); return i === 0 || (i > 0 && (D[id] > 0 || D[WAY[i - 1]] > 0 || sv.at === id)); };
-/** The level its people have. Its own, but never far over the hero's head while the road between is still closed; and two more for every time they have been through this before. */
-export const levelOf = (sv, id) => Math.max(1, Math.min(PLACES[id].level, sv.lvl + 1) + 2 * (fallen(sv)[id] || 0));
+/** The level its people have on the first Night: its own, but never far over the hero's head while the road between is still closed. Every time it has been cleared the next Night begins (night() in scale.js). */
+export const baseOf = (sv, id) => Math.max(1, Math.min(PLACES[id].level, sv.lvl + 1 - Math.min(3 * (fallen(sv)[id] || 0), sv.lvl)));

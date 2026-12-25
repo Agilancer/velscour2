@@ -1,15 +1,16 @@
 // The Necromancer's book. An archive: drawers, ledgers, toe tags, ribs and femurs, coffin lids, rubber stamps, red ink and grave damp. See kit.js for the words.
 import { K, P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
+import { voiced } from './noise.js';
 const HALF = Math.PI / 2, CAM = Math.PI / 4;                                      // CAM: the yaw that faces whoever is looking
 const bone = P('#fff0d0', 1.5, '#d2be96', 1), corpse = P('#9be2b0', 2, '#1c4a30', 1), ink = P('#9be2b0', 1.8, '#050a07', 1), red = P('#ff4a38', 2, '#6a0a0c', 1), gas = P('#ffb04a', 2.4, '#6a3a08', 1), formal = P('#d6f060', 1.8, '#4c5a14', 1), mould = P('#c8bce8', 1.5, '#564c66', 1), rime = P('#8cf0ec', 2.2, '#1c6a74', 1), clay = P('#ffc890', 1.2, '#7c5434', 1), page = P('#8c2a1c', 1.1, '#c8ae7c', 1), iron = P('#b8f0cc', 1.4, '#66786c', 1), wood = P('#ffd8a0', 1, '#6a4a2c', 1), storm = P('#cfe2ff', 3.2, '#2c4aa0', 1), pyre = P('#ff9238', 2.8, '#6a1a06', 1), earth = P('#ff7a5a', 1.5, '#4a3222', 1), lung = P('#c8f08a', 1.7, '#7a8a58', 1), worm = P('#ffb8c0', 1.4, '#a86a72', 1), night = P('#d8c8ff', 1.9, '#0c0814', 1), brass = P('#ffe0a0', 1.6, '#a07c3a', 1), wax = P('#ff6048', 1.5, '#a0141a', 1), hide = P('#ffd0b0', 1.3, '#b07a5c', 1), rust = P('#ffa060', 2.4, '#8a8078', 1);
 
-export default {
+export default voiced({
   // ================================================================================================ Bone & Blood
   // three thigh bones screwed into each other with a tusk at the end; it whistles because it is hollow
   'Bone Spear': {
     pal: [bone, corpse], trail: false, fast: 17, snd: { cast: [['~hiss', .3, 2600, 900, .14, 3], ['~tone', .16, 1180, 760, .22, 'triangle'], ['pot', .3, 2.2]], hit: [['pot', .45, 1.3], ['hit', .45, 1.5]] },
     clips: [K(.42, [[.07, 'whoosh'], [.16, 'throw']], [[.08, { chest: [2, -46, 6], spine: [0, -12, 0], hips: [0, -12, 0], aR: [.66, .34, -.55], fR: [.24, .66, -.60], hR: [.1, .30, -.95], aL: [.10, -.10, .98], fL: [-.10, .20, .97], root: [-.02, -.08, -.12], kR: [.02, 0, -.24], head: [0, 32, 0] }], [.17, { chest: [16, 30, -4], spine: [5, 8, 0], aR: [.06, .12, .99], fR: [0, -.05, .99], hR: [0, -.10, .99], aL: [.55, -.60, -.45], root: [.02, -.15, .18], kL: [.02, 0, .32], head: [-4, -18, 0] }, 'i'], [.31, { chest: [14, 40, -4], fR: [-.20, -.25, .94] }]]), K(.42, [[.06, 'whoosh'], [.15, 'throw']], [[.07, { chest: [20, -30, -8], spine: [6, -8, 0], aR: [.50, -.70, -.50], fR: [.20, -.70, -.60], hR: [.1, -.4, -.9], aL: [.30, -.50, .80], root: [0, -.24, -.08], kR: [.04, 0, -.26], kL: [.03, 0, .12], head: [-10, 20, 0] }], [.16, { chest: [-4, 24, 6], aR: [.10, .10, .99], fR: [-.05, .50, .86], hR: [0, .75, .66], aL: [.60, -.50, -.30], root: [0, -.04, .14], kL: [.02, 0, .28], head: [0, -14, 0] }, 'i'], [.29, { chest: [-8, 30, 8], aR: [.05, .50, .86], fR: [-.1, .85, .5] }, 'o']])],
-    shot(s, q) { s.fly(q, 'fang', [1.0, .80, 1.0], { mat: 'bone', back: -.05, twirl: 13 }); s.fly(q, 'bone', [.80, .95, .80], { mat: 'bone', back: .85, twirl: 13 }); s.fly(q, 'bone', [.62, .80, .62], { mat: 'bone', back: 1.60, twirl: 13, roll: 1.2 }); s.tail(q, 'smoke', .20, { p: 1, n: 16, a: .55, c: mul(corpse.c, .35), d: mul(corpse.d, .8) }); let e = 0; q.tick = (dt) => { if ((e += dt) > .035) { e = 0; s.chips(q.x, q.y, q.z, 1, { c: bone.d, v: [.3, 1.2], s: [.03, .07], life: .5 }); } }; },
+    shot(s, q) { s.fly(q, 'fang', [1.0, .80, 1.0], { mat: 'bone', back: -.05, twirl: 13 }); s.fly(q, 'bone', [.80, .95, .80], { mat: 'bone', back: .85, twirl: 13 }); s.fly(q, 'bone', [.62, .80, .62], { mat: 'bone', back: 1.60, twirl: 13, roll: 1.2 }); s.tail(q, 'bone', (u) => .075 * (1 - u) ** .7, { n: 14, c: mul(corpse.c, .22), d: mul(bone.d, .8), side: .16 }); let e = 0; q.tick = (dt) => { if ((e += dt) > .035) { e = 0; s.chips(q.x, q.y, q.z, 1, { c: bone.d, v: [.3, 1.2], s: [.03, .07], life: .5 }); } }; },
     wall(s, q) { s.dust(q.x, q.y, q.z, 5, { c: [.4, .36, .28] }); },
     die(s, q) { for (let i = 0; i < 3; i++) s.form(i ? 'bone' : 'fang', q.x, q.y, q.z, rnd(.45, .75), { mat: 'bone', v: [q.vx * .10 + rnd(-2, 2), rnd(2, 4), q.vz * .10 + rnd(-2, 2)], g: 13, spin: [rnd(5, 11), 4, 7], life: 1.3, land: .08, in: 0, out: .5, bye: 'burn' }); s.chips(q.x, q.y, q.z, 9, { c: bone.d }); },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 7, { dir: [h.dx, .3, h.dz], cone: .35, v: [3, 8] }); s.chips(h.x, h.y, h.z, 5, { c: bone.d, v: [2, 5] }); },
@@ -375,4 +376,4 @@ export default {
     },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 8, { v: [3, 8] }); },
   },
-};
+});

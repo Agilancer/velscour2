@@ -26,19 +26,20 @@ const GRID = /* glsl */`
 #ifdef USE_GRID
 { vec2 gc = (vW.xz - uGrid.xy) / uGrid.w; 
   if (gc.x >= 0. && gc.y >= 0. && gc.x < uGrid.z && gc.y < uGrid.z) {
-    IncidentLight pl; pl.visible = true;
+    IncidentLight pl; pl.visible = true; float Es = 0.; vec3 d0 = reflectedLight.directDiffuse, s0 = reflectedLight.directSpecular;
     for (int k = 0; k < GRID_TEX; k++) {
       vec4 ids = floor(texelFetch(tGrid, ivec2(int(gc.x), int(gc.y) + k * int(uGrid.z)), 0) * 255. + .5);
       for (int j = 0; j < 4; j++) {
         int id = int(ids[j]); if (id == 0) break;
         vec4 a = texelFetch(tLights, ivec2(id - 1, 0), 0), b = texelFetch(tLights, ivec2(id - 1, 1), 0); vec3 d = a.xyz - vW; float r2 = dot(d, d), q = r2 * a.w * a.w; if (q >= 1.) continue;       // a.w = 1 / radius
-        float w = 1. - q; pl.color = b.rgb * (w * w / (1. + r2 * b.w)); vec3 L = d / sqrt(max(r2, 1e-4)); pl.direction = normalize((viewMatrix * vec4(L, 0.)).xyz);
+        float w = 1. - q; pl.color = b.rgb * (w * w / (1. + r2 * b.w)); vec3 L = d / sqrt(max(r2, 1e-4)); Es += max(pl.color.r, max(pl.color.g, pl.color.b)) * max(0., dot(L, normalize(vWN))); pl.direction = normalize((viewMatrix * vec4(L, 0.)).xyz);
         #ifdef WRAP_LIGHT
           float nl = dot(L, normalize(vWN)); reflectedLight.indirectDiffuse += pl.color * diffuseColor.rgb * max(0., .5 - abs(nl)) * .22;      // a little bleeds round the edge of living things
         #endif
         RE_Direct(pl, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);
       }
     }
+    float knee = 1. / (1. + max(0., Es - 2.2) * .20); reflectedLight.directDiffuse = mix(d0, reflectedLight.directDiffuse, knee); reflectedLight.directSpecular = mix(s0, reflectedLight.directSpecular, sqrt(knee));      // twenty candles in a heap light a wall, they do not bleach it
   }
 }
 #endif
@@ -64,7 +65,7 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0.; vec2 gGoreN = vec2(0.);
 { float nz = n1(vP.xy * 1.7 + vP.z * .9), nf = n1(vP.zy * 6.1 + vP.x * 2.3), w = 0.;
   for (int i = 0; i < 4; i++) { float d = length(vP - uWound[i].xyz) / max(uWound[i].w, 1e-3); w = max(w, uWound[i].w > 0. ? smoothstep(1., .55, d + (nz - .5) * .9) : 0.); }
   float soak = smoothstep(1. - uBlood * .95, 1.18 - uBlood * .75, nz * .72 + nf * .34 + max(0., .35 - vP.y * .16) * uBlood);
-  vec3 meat = mix(vec3(.20, .008, .006), vec3(.46, .05, .035), nf) * (.55 + .8 * nz); diffuseColor.rgb = mix(diffuseColor.rgb, meat, w); diffuseColor.rgb = mix(diffuseColor.rgb, uBloodCol * (.7 + nf * .7), soak * .88 * (1. - w)); gWet = max(w, soak); gGore = w;
+  vec3 meat = mix(vec3(.20, .008, .006), vec3(.46, .05, .035), nf) * (.55 + .8 * nz); diffuseColor.rgb = mix(diffuseColor.rgb, meat, w); float was = dot(diffuseColor.rgb, vec3(.33)), run = n1(vec2(vP.x * 9. + vP.z * 7., vP.y * 1.3)); diffuseColor.rgb = mix(diffuseColor.rgb, uBloodCol * (.10 + .26 * nf + .55 * min(was, .5)) * mix(.40, 1.1, smoothstep(.35, .7, run)), soak * .86 * (1. - w)); gWet = max(w, soak * (.45 + .4 * smoothstep(.4, .7, run))); gGore = w;   // it lies in the folds, it has run downward, and what it lies on still shows
   gHoar = uIce * smoothstep(.2, .75, nz * .6 + nf * .3 + uIce * .5); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42, .68, .92) * (.6 + .5 * nf), gHoar * .8);
   if (uGone > 0.) { float k = nz * .7 + nf * .3 - uGone * 1.15 + .02; if (k < 0.) discard; gGlow = smoothstep(.10, 0., k); }
   #ifdef USE_FLESH
@@ -89,6 +90,7 @@ const FRAG_OUT = /* glsl */`
     vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(2.2, 9., l) * smoothstep(.62, .76, rip) * .55; vec3 sky = reflectedLight.indirectSpecular; float sl = max(sky.r, max(sky.g, sky.b)); vec3 still = vec3(.115, .0125, .0100) * min(1., sl * 1.6) + vec3(.52, .36, .33) * smoothstep(.10, .55, sl) * smoothstep(.66, .80, rip) * .30; outgoingLight += (keep - sp + still - sky) * gGore + vec3(.050, .0016, .0012) * gGore; }                 // and stays red whatever colour the lamps are
 #endif
 #ifdef USE_WOUNDS
+  { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp, vec3(.20, .040, .034)) + vec3(.80, .50, .45) * smoothstep(3., 12., l) * .35; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
   { vec3 vv = normalize(vViewPosition); float nv = dot(normal, vv), fr = pow(1. - abs(nv), 3.) * smoothstep(-.4, .02, nv); outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.35 + .65 * max(0., vWN.y * .5 + .5));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif

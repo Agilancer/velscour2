@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { CLASS_SKILLS } from '../data/skills.js';
 import { cutGeo } from '../game/body.js';
-const LOOKS = new Map(), SIGNS = {}, HAVE = ['paladin', 'dragoon', 'necromancer', 'barbarian', 'ranger', 'wizard', 'totem_master', 'death_knight', 'monk'], asked = {};
+const LOOKS = new Map(), SIGNS = {}, HAVE = ['paladin', 'dragoon', 'necromancer', 'barbarian', 'ranger', 'wizard', 'totem_master', 'death_knight', 'monk', 'rogue', 'arcane_sorcerer'], asked = {};
 /** Fetch a class's looks: done before the class is dressed. */
 export const openBook = (cls, G) => (asked[cls] ||= HAVE.includes(cls) ? import(`./${cls}.js`).then(async (m) => { bind(cls, m.default); SIGNS[cls] = { signature: m.signature, ultimate: m.ultimate }; if (G) await Promise.all((m.models || []).map((n) => { const f = /^(t|beast|kn|minion)_/.test(n) ? n : 'w_' + n; return G.wardrobe.fetch([f]).then(() => G.fx.f.model('glb:' + n, solid(G.wardrobe.ready[f]))).catch(() => {}); })); }) : Promise.resolve());
 export function bind(cls, book) { for (const k of CLASS_SKILLS[cls]) if (book[k.name]) LOOKS.set(k.id, book[k.name]); }

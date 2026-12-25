@@ -35,6 +35,9 @@ node tools/tests/walls.mjs                        # a wall, a low wall or a fenc
 node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
+node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself
+/opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
+node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian
 node tools/review/judge.js out paladin mourner    # what the critics see: looks, walk, run, every deed in eight moments

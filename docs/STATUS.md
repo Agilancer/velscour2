@@ -19,19 +19,23 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 | Tree, builds, relics | One giant tree, 80 builds (four per class), 60 relics |
 | Highlights | An option for foes, hero, pets and loot, colour and strength |
 | Title | Sculpted, bleeding, "2" |
+| Herrington Hollow | Built, peopled, trading, shut all round (`town.js`) |
+| Walls | Every edge of every land has one (`walls.mjs`) |
+| What a picture costs (phone, a fight) | About 270 thousand triangles and 110 to 130 draws, from 1,139 thousand and 188; starts after 41 MB instead of 52. Phone frame rate still unmeasured |
 
 ## Not done, and known
 
 - **Rule 1 is open** for everything that ships: no hero has all three votes yet; foes, suits, props, areas, pets and spells have not had their round.
 - Sound has been checked for errors, not by ear. Frame rate has not been measured on a real phone. Whether the page is served has not been seen from here.
-- Big flat orange crescents close to the camera in a few Paladin skills; hard edges near necropolis statues; the forge's cracks end in nothing here and there; catacombs carry 1.9 million triangles.
+- Big flat orange crescents close to the camera in a few Paladin skills; hard edges near necropolis statues; the forge's cracks end in nothing here and there.
 - The aura and totem ring is shared by several classes; `cast.js` does not call `land` for walls.
-- Herrington Hollow: the models of 16 houses, 36 pieces of furniture and 58 of its people are made; the town itself is not built.
-- Train, airship, siege, climb, hunt: on the map, not built.
+- The gatehouse of Herrington Hollow looks ragged where it is cut open for the camera.
+- The train (the Iron Express) is being built and can be walked through; airship, siege, climb, hunt: on the map, not built.
+- The interface is being redrawn.
 
 ## Next
 
 1. Heroes until all three critics approve all twenty; then foes and beasts; then suits, pets, props, spells.
-2. Herrington Hollow in 3D.
-3. The first scenario (the train), then the next lands.
+2. The interface: every screen, three sizes.
+3. The train finished, then the airship and the next lands.
 4. The Vigil's second batch.

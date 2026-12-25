@@ -74,6 +74,11 @@ $PY tools/pets/wings.py minion_guardian                              # wings tha
 The body is cut into small cubes and each bone warms the flesh round it; heat goes through flesh and never through air, so a thigh does not pull the belly. Four bones to a point at most, smoothed. Loose things (straps, plates, small feathers) go whole with one bone.
 Run it on a model that has no skeleton yet, or on one it made itself: it writes the bones anew each time.
 
+## Relief: after every model you build or repaint
+
+`/opt/bl/venv/bin/python tools/forge/relief.py --add <names...>` (all of them: no names, a minute). It measures which way up the creases of the normal map are and lists those whose tangents disagree in `assets/models/relief.json`; the game turns them while
+loading. Without it a sculpted body shows its facets, black slits and ridges where creases should be: that was most of what looked janky in the foes. `--check` says which listed models have changed since. Pieces painted by `touch*.py` turn their own tangents.
+
 ## Looking
 
 ```bash

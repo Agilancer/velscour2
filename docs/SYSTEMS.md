@@ -31,6 +31,11 @@ A small thing every ten or twenty seconds, a choice every minute, something odd 
 | The Reckoning (`reckoning.js`) | nine small debts to a place, paid in rows |
 How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`.
 
+## Herrington Hollow (`src/world/town.js`, `src/live/folk.js`, `src/data/hollow.js`, `src/ui/shop.js`)
+
+The town, laid out by hand, about 70 m square, shut all round. Eleven keepers trade (buy, sell, raise, reroll, wounds, gambling and more), each with a panel; named folk walk their rounds, talk and mind the puddles. On auto the hero visits whoever has something for them,
+about 50 seconds in all, and leaves by the portal. Way in: the door "Home, to the Hollow" after a guardian. `tools/tests/town.js` floods the ground on many seeds to prove there is no gap in the wall.
+
 ## The tree of nails, relics, builds
 `src/data/tree.js` (nodes and what they do), `tree_at.js` (where), `src/ui/godtree.js` (the picture: a dead god, pinned), `src/data/relics.js` (60 relics that change how a skill works), `src/data/builds.js` (80 builds, four per class,
 each with the way through the tree, the skills and the gear that make it). Auto-play spends points along the chosen build. Check: `tools/tests/tree.mjs`, `builds.mjs`.

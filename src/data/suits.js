@@ -7,6 +7,9 @@ paladin_reliquary|round+25 dur+15|cast.round: rush.holy 30 8 2|kill.holy%25@.2: 
 paladin_cathedral|block+8|block@.4: ward 5, spikes 120|[shield] more.dmg+55; <block*60> thornP+4 dmg+1
 paladin_bluewindow|word+25 cdr+8|cast.word: rush.dmg 30 10 2, heal 6|!aura; [warded] more.dmg+45; ward+15
 paladin_seraph|ult+25 holy+15|step: rush.holy 45 5 1, safe .5|ult: cast.holy 120, cool 6; more.holy+45
+paladin_candlemartyr|ail+20 dur+12|kill.holy%30: burst 55, heal 3|[low] reduce+15; <ails*5> dmg+16; more.holy+35
+paladin_ossuarian|thornP+3 lifeP+6|kill@.4: ward 8, spikes 90|!wardhold; [warded] more.dmg+45 armorP+25; ward+20
+paladin_blacksun|holy+12 fire+12|cast.holy: rush.fire 45 6 1; cast.fire: rush.holy 45 6 1|kill.fire%30: burst 80; more.holy+30 more.fire+30; crit.holy@.5: burn 90
 ranger_poacher|missile+18 speed+4|[fresh] missile+70|[far] more.missile+35; kill.missile: rush.speed 6 4 4
 ranger_leafcloak|call+25|[army] missile+45 leech+1|calls+2; allyhit/6: cast.missile 70; more.call+50
 ranger_whitehart|evade+6 speed+6|evade@.5: cast.missile 80|[unhurt] more.dmg+60; evade: rush.crit 6 6 4

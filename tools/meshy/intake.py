@@ -48,10 +48,10 @@ def load(path):
 
 def textures(m, size, boost=1.0):
     """base colour, normal, occlusion-roughness-metal (+ emissive)."""
-    G, mat = m['G'], m['mat']; p = mat['pbrMetallicRoughness']; T = {}; fit = lambda im: im.convert('RGB').resize((size, size), Image.LANCZOS) if im.width != size else im.convert('RGB')
-    T['base'] = (fit(G.image(p['baseColorTexture'])), 88); mr = np.array(fit(G.image(p['metallicRoughnessTexture']))) if 'metallicRoughnessTexture' in p else np.dstack([np.full((size, size), 255), np.full((size, size), 190), np.zeros((size, size))]).astype(np.uint8)
+    G, mat = m['G'], m['mat']; p = mat['pbrMetallicRoughness']; T = {}; fit = lambda im: im.convert('RGB').resize((size, size), Image.LANCZOS) if im.width != size else im.convert('RGB'); half = max(256, size // 2)
+    T['base'] = (fit(G.image(p['baseColorTexture'])), 82); mr = np.array(fit(G.image(p['metallicRoughnessTexture']))) if 'metallicRoughnessTexture' in p else np.dstack([np.full((size, size), 255), np.full((size, size), 190), np.zeros((size, size))]).astype(np.uint8)
     mr[..., 0] = np.array(fit(G.image(mat['occlusionTexture'])))[..., 0] if 'occlusionTexture' in mat and mat['occlusionTexture']['index'] != p.get('metallicRoughnessTexture', {}).get('index') else 255
-    T['orm'] = (Image.fromarray(mr), 86); T['normal'] = (fit(G.image(mat['normalTexture'])) if 'normalTexture' in mat else Image.new('RGB', (4, 4), (128, 128, 255)), 90)
+    T['orm'] = (Image.fromarray(mr).resize((half, half), Image.BOX), 78); T['normal'] = (fit(G.image(mat['normalTexture'])) if 'normalTexture' in mat else Image.new('RGB', (4, 4), (128, 128, 255)), 84)
     if 'emissiveTexture' in mat:
         e = fit(G.image(mat['emissiveTexture']))
         if np.array(e).max() > 24: T['emissive'] = (e.resize((size // 2,) * 2), 86)
@@ -171,6 +171,34 @@ def ambient(V, N, F, s):
     return np.clip(1.12 - a * 1.35, .12, 1)
 
 
+def thin(V, F, keep, err):
+    """Fewer triangles over the same vertices."""
+    import meshoptimizer as mo
+    I = np.ascontiguousarray(F.reshape(-1).astype(np.uint32)); P = np.ascontiguousarray(V.astype(np.float32)); out = np.zeros_like(I); n = mo.simplify(out, I, P, target_index_count=max(36, int(len(I) * keep) // 3 * 3), target_error=err)
+    if n > len(I) * keep * 1.5: n2 = mo.simplify_sloppy(out2 := np.zeros_like(I), I, P, target_index_count=max(36, int(len(I) * keep) // 3 * 3), target_error=err * 2); (out, n) = (out2, n2) if n2 > 60 else (out, n)
+    return out[:n].reshape(-1, 3).astype(int)
+
+
+def lods(V, F, keeps):
+    I = [F]; R = [[0, 3 * len(F)]]
+    for k in keeps: q = thin(V, F, k, .04); R.append([R[-1][0] + R[-1][1], 3 * len(q)]); I.append(q)
+    return np.concatenate(I), R
+
+
+# where a hand takes hold, as a share of the length from the bottom; everything else stands on the ground or hangs in the hand by its middle
+GRIP = dict(mace_a=.16, mace_b=.16, sword=.09, greatsword=.13, axe=.16, spear=.40, lance=.17, bow=.5, staff=.52, wand=.22, dagger=.14, blade=.12, gun=.16, lute=.5, rang=.5, foearm=.36, claw=.2)
+
+
+def thing(name, a):
+    """A thing without bones: a weapon held at its grip, a shield or orb by its middle, a piece of the world standing on the ground."""
+    m = load(os.path.join(RAW, name, 'model.glb')); V, N, UV, F = m['V'], m['N'], m['UV'], m['F']; lo, hi = V.min(0), V.max(0); k = a['size'] / (hi[1] - lo[1]); kind = a['kind']; V = (V - np.array([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2])) * k; H = a['size']
+    if name[0] == 'w':
+        if kind in GRIP: g = GRIP[kind]; y = g * H; b = np.abs(V[:, 1] - y) < .05 * H; c = V[b][:, [0, 2]].mean(0) if b.sum() > 8 else np.zeros(2); V = V - [c[0], y, c[1]] if kind not in ('bow', 'lute', 'rang') else V - [0, y, 0]
+        else: V = V - [0, H / 2, 0]
+    big = kind in ('t_wall', 't_gate', 't_column', 't_statue') or a['route'] == 'house' or name in ('t_organ', 't_altar', 'h_well', 'h_statue_founder'); size = 1024 if big else 512; A = ambient(V, N, F, max(.35, H / 1.8)) if name[0] != 'w' else None
+    F, L = lods(V, F, (.4, .14)); T = textures(m, size); write(name, V, N, UV, F, np.ones((len(V), 1)), ['root'], {'root': np.zeros(3)}, T, height=round(float(H), 3), parents={'root': None}, ao=A, lods=L, kind=kind, box=[[round(float(x), 3) for x in V.min(0)], [round(float(x), 3) for x in V.max(0)]])
+
+
 def write(name, V, N, UV, F, W, bn, at, tex, reg=None, slot=None, points=None, height=None, parents=None, ao=None, **extras):
     par = parents or TREE; ex = extras.pop('regions_of', {}); spec = {b: (par.get(b), tuple(at[b]), tuple(at[b]), .1, ex.get(b, REG(b) if b in TREE else 'torso')) for b in bn}
     M = FG.Model(name, FG.bones(spec), 1024, height=height or float(V[:, 1].max())); M.extras.update(extras); M.ao = ao
@@ -198,18 +226,27 @@ def body(name, a, stage='rig2', size=None):
     if a['route'] in ('set', 'folk'): matte(T, V, UV, F, hd)
     if not worn and cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]; W /= W.sum(1, keepdims=True)
     A = ambient(V, N, F, s)[:, None]; M = [V, N, UV, W, A]
-    if worn: F, cuts = slots(M, F, bn, at, s, None); extra['cuts'] = cuts; extra['whole'] = 3 * len(m['F'])
+    if worn:                                                            # everything twice: as made, and at a third of the triangles for phones and shadows
+        F, cuts = slots(M, F, bn, at, s, None); extra['cuts'] = cuts; extra['whole'] = [0, 3 * len(m['F'])]; I = [F]; o = 3 * len(F); low = {}
+        for c, (a0, n0) in [('whole', extra['whole']), *cuts.items()]: q = thin(M[0], F[a0 // 3:(a0 + n0) // 3], .36, .03); low[c] = [o, 3 * len(q)]; o += 3 * len(q); I.append(q)
+        F = np.concatenate(I); extra['wholeLow'] = low.pop('whole'); extra['cutsLow'] = low
+    else: F, extra['lods'] = lods(V, F, (.42, .16))
     V, N, UV, W, A = M; N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9)
     pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
     write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(a['h']), 3), parents=PLANTREE, ao=A[:, 0], regions_of={b: 'arm' + b[-1] for b in FINGERS}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3), cls=a.get('cls'), **extra)
 
 
+def job(n):
+    import assets; a = assets.A[n]; (body if a['route'] in ('hero', 'set', 'folk', 'foe') else thing)(n, a)
+
+
 if __name__ == '__main__':
     import assets
     from concurrent.futures import ProcessPoolExecutor
-    N = [n for w in sys.argv[1:] for n in ([k for k, v in assets.A.items() if v['route'] == w[1:]] if w[0] == '@' else [w])]; N = [n for n in N if os.path.exists(os.path.join(RAW, n, 'rig2.glb'))]
-    if len(N) == 1: body(N[0], assets.A[N[0]])
+    N = [n for w in sys.argv[1:] for n in ([k for k, v in assets.A.items() if v['route'] == w[1:]] if w[0] == '@' else [w])]; N = [n for n in N if assets.A[n]['route'] != 'beast' and os.path.exists(os.path.join(RAW, n, 'rig2.glb' if assets.A[n]['route'] in ('hero', 'set', 'folk', 'foe') else 'model.glb'))]
+    if os.environ.get('NEW'): N = [n for n in N if not os.path.exists(os.path.join('assets/models', n + '.glb'))]
+    if len(N) == 1: job(N[0])
     else:
-        with ProcessPoolExecutor(int(os.environ.get('JOBS', 3))) as ex: R = {n: ex.submit(body, n, assets.A[n]) for n in N}
+        with ProcessPoolExecutor(int(os.environ.get('JOBS', 3))) as ex: R = {n: ex.submit(job, n) for n in N}
         for n, r in R.items():
             if r.exception(): print('FAILED', n, repr(r.exception())[:300])

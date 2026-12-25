@@ -12,6 +12,8 @@ export const M = { circle: 0, ring: 1, holy: 2, frost: 3, fire: 4, pool: 5, pit:
 export const B = { beam: 0, bolt: 1, chain: 2, pillar: 3, thread: 4, blood: 5 };
 const V = new THREE.Vector3(), R = Math.random, rnd = (a, b) => a + R() * (b - a);
 export const premul = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation };
+/** Whatever burns between the eye and the hero is thinned where it would hide them: a fire may be as tall as a house, but one always sees who stands in it. */
+export const thin = (mat, k = .74) => { mat.uniforms.uSeen = WORLD.uSeen; const f = mat.fragmentShader, i = f.lastIndexOf('}'); mat.fragmentShader = f.slice(0, i).replace('void main(){', 'uniform vec4 uSeen; float seen(){ vec2 d = (gl_FragCoord.xy - uSeen.xy) / uSeen.z; return 1. - ' + k.toFixed(2) + ' * smoothstep(1.3, .5, length(d * vec2(1.12, .86))) * smoothstep(.2, 1., uSeen.w - 1. / gl_FragCoord.w); }\nvoid main(){') + ' gl_FragColor *= seen(); }'; return mat; };
 export const quadGeo = (attrs, cap) => { const g = new THREE.InstancedBufferGeometry(), out = {}; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); let n = 0; for (const k in attrs) n += attrs[k]; const buf = new THREE.InstancedInterleavedBuffer(new Float32Array(n * cap), n); buf.setUsage(THREE.DynamicDrawUsage); let o = 0; for (const k in attrs) { g.setAttribute(k, new THREE.InterleavedBufferAttribute(buf, attrs[k], o)); o += attrs[k]; } g.instanceCount = 0; return { g, buf, n }; };
 export const send = (q, n) => { q.g.instanceCount = n; q.buf.clearUpdateRanges(); if (n) { q.buf.addUpdateRange(0, n * q.n); q.buf.needsUpdate = true; } };
 export const LIT = 'uniform highp sampler2D tGrid, tLights; uniform vec4 uGrid; vec3 lamp(vec3 w){ vec3 s = vec3(0.); vec2 c = (w.xz - uGrid.xy) / uGrid.w; if (c.x < 0. || c.y < 0. || c.x >= uGrid.z || c.y >= uGrid.z) return s; vec4 q = floor(texelFetch(tGrid, ivec2(c), 0) * 255. + .5); for (int j = 0; j < 4; j++) { int i = int(q[j]); if (i == 0) break; vec4 a = texelFetch(tLights, ivec2(i - 1, 0), 0), b = texelFetch(tLights, ivec2(i - 1, 1), 0); vec3 d = a.xyz - w; float r2 = dot(d, d), k = max(0., 1. - r2 * a.w * a.w); s += b.rgb * k * k / (1. + r2 * b.w); } return s * .16; }';
@@ -26,7 +28,7 @@ export class Particles {
           if (d.y > 0. && len > .01) { ax = vel.xy / len; ay = vec2(ax.y, -ax.x); v.xy += (ay * o.x + ax * o.y * (1. + len * d.y)) * a.w; } else v.xy += vec2(o.x * k - o.y * s, o.x * s + o.y * k) * a.w;
           v.z += min(.6, a.w * .5); gl_Position = projectionMatrix * v; float t = floor(d.x + .5); u = (vec2(mod(t, 8.), floor(t / 8.)) + vec2(o.x * .5 + .5, .5 - o.y * .5)) / 8.; col = c; ad = d.z; if (d.w > 0.) col.rgb *= mix(vec3(1.), lamp(p) + uAmb, d.w); }`,
       fragmentShader: 'uniform sampler2D t; varying vec2 u; varying vec4 col; varying float ad; void main(){ float m = texture2D(t, u).r * col.a; if (m < .004) discard; gl_FragColor = vec4(col.rgb * m, m * (1. - ad)); }' });
-    this.mesh = new THREE.Mesh(this.q.g, this.mat); this.mesh.frustumCulled = false; this.mesh.renderOrder = 20;
+    this.mesh = new THREE.Mesh(this.q.g, thin(this.mat, .6)); this.mesh.frustumCulled = false; this.mesh.renderOrder = 20;
   }
   /** o: x y z, vx vy vz, s size (radius, m), s1 size at the end, c colour, a strength, life, t tile, add, g gravity, d drag, rot, spin, st stretch, lit, land: what to do on the ground (0 die, 1 stay, 2 splat, 3 bounce), up: swirl */
   one(o) {
@@ -117,7 +119,7 @@ export class Beams {
           else if (T < 4.5) { v = smoothstep(1., 0., x); h = smoothstep(.35, 0., x); float d = smoothstep(.0, .2, y) ; v *= d; h *= d; }
           else { float f = n(vec2(y1 * .16 - uTime * .9, s)); float d = abs(u.x - (f - .5) * 1.3); v = smoothstep(.30 + .2 * f, .05, d) * ends; h = smoothstep(.12, 0., d) * .35; }
           float A = c.a; if (v + h < .004) discard; vec3 col = c.rgb * v + mix(c.rgb, vec3(1.) * max(c.r, max(c.g, c.b)), .7) * h; gl_FragColor = vec4(col * A, clamp((v + h) * A * (1. - k.z), 0., 1.)); }` });
-    this.mesh = new THREE.Mesh(this.q.g, this.mat); this.mesh.frustumCulled = false; this.mesh.renderOrder = 22;
+    this.mesh = new THREE.Mesh(this.q.g, thin(this.mat)); this.mesh.frustumCulled = false; this.mesh.renderOrder = 22;
   }
   /** o: type, a [x,y,z], b [x,y,z], w half width (w2 at the far end), c, k strength, life, add */
   add(o) { const k = { type: 0, w: .15, c: [1, 1, 1], k: 1, life: .3, t: 0, add: 1, seed: R() * 10, fin: 0, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }

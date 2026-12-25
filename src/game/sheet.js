@@ -4,10 +4,10 @@
 //   compile(lines)           those lines, read and added up
 //   sheet(save, C, P, live)  the hero: life, ward, armour, speed ... and what one hit of any skill does. live = what holds only now (see game/powers.js)
 //   tune(sheet, k)           a skill as this hero uses it: more missiles, wider, longer
-import { SLOTS } from '../data/items.js';
+import { SLOTS, suitName } from '../data/items.js';
 import { KIT_HANDS } from '../data/hands.js';
 import { SKILLS, baseDamage, weaponPart, manaCost, cooldown, MAX_RANK } from '../data/skills.js';
-import { grow, tough, graceLost, forged, scarWorth, guardOf, TOP } from '../data/scale.js';
+import { grow, par, tough, graceLost, forged, scarWorth, guardOf, TOP } from '../data/scale.js';
 import { parse, GROUP, ELS, COND, STAT } from '../data/power.js';
 import { powersOf, BY } from '../data/tree.js';
 import { SUIT_GIFTS } from '../data/suits.js';
@@ -18,7 +18,7 @@ export const SUIT_STEPS = [2, 4, 6];
 export function worn(save) { const n = {}; for (const k of SLOTS) { const it = save.gear[k]; if (it?.suit) { const s = `${it.cls}_${it.suit}`; n[s] = (n[s] || 0) + 1; } } return n; }
 /** [who gives it, what it does, kind] */
 export function sources(save) {
-  const L = powersOf(save.nails || []), have = new Set(save.nails || []); const W = worn(save); for (const s in W) SUIT_STEPS.forEach((q, i) => { if (W[s] >= q && SUIT_GIFTS[s]) L.push([`${SUIT_GIFTS[s].name}, ${q} pieces`, SUIT_GIFTS[s].gifts[i], 'suit']); });
+  const L = powersOf(save.nails || []), have = new Set(save.nails || []); const W = worn(save); for (const s in W) SUIT_STEPS.forEach((q, i) => { if (W[s] >= q && SUIT_GIFTS[s]) L.push([`${suitName(s.slice(s.lastIndexOf('_') + 1))}, ${q} pieces`, SUIT_GIFTS[s].gifts[i], 'suit']); });
   for (const k of SLOTS) { const it = save.gear[k]; if (it?.power && RELICS[it.power]) L.push([RELICS[it.power].name, RELICS[it.power].text, 'relic']); }
   for (const w in save.wounds || {}) { const it = save.wounds[w]; if (!it || !have.has(w) || BY[w]?.kind !== 'wound') continue; if (it.text) L.push([it.name, it.text, 'shard']); if (it.power && RELICS[it.power]) L.push([RELICS[it.power].name, RELICS[it.power].text, 'relic']); }
   if (save.boons) for (const b of save.boons) L.push([b.name, b.text, 'boon']); return L;
@@ -49,7 +49,7 @@ export function sheet(save, C, P = EMPTY, live = none) {
   const life = (C.life * 1.35 * tf + (g.life || 0)) * (1 + (T('lifeP') + scar * .5) / 100) * (M.lifeP || 1); let ward = T('ward') / 100; o.life = Math.round(life); if (F.has('chalice')) { o.life = Math.round(life * .5); ward += 1.5; } o.ward = Math.round(o.life * (F.has('chalice') ? ward : ward)); o.wardR = 1 + T('wardR') / 100;
   o.mana = Math.round((C.mana + (L - 1) * 4 + (g.mana || 0)) * (1 + T('manaP') / 100)); o.mregen = (o.mana * .045 + 1.2) * (1 + T('mregenP') / 100); let evade = cap(5 + C.dex * .08 + T('evade'), 60), arm = 1 + T('armorP') / 100; if (F.has('ironreflex')) { arm += evade * .06; evade = 0; } if (F.has('wall')) evade = 0; o.evade = evade;
   o.armor = (armor + 4 * tf + (g.armor || 0)) * arm; o.res = cap(S('res') * 1.0 + 38 - graceLost(L), 75); const K = KIT_HANDS[save.cls], shield = !!(K.offKind && /kite|tower|shield|buckler/.test(K.offKind)); o.shield = shield; o.twin = !!K.twin || save.cls === 'ninja'; let block = (shield ? 16 : 0) + S('block'); if (F.has('wall')) block *= 1.5; o.block = cap(block, F.has('wall') ? 75 : 60);
-  o.reduce = 1 - cap(T('reduce'), 60) / 100; if (T('reduce') < 0) o.reduce = 1 - T('reduce') / 100; o.regen = o.life * (.006 + T('regenP') / 100) + (g.regen || 0); o.leech = cap(S('leech'), 14) / 100; o.thorns = (g.thorns || 0) * (1 + T('thornP') / 100) + (T('thornP') > 0 ? T('thornP') / 100 * 3 * grow(L) : 0) + T('thorns') * grow(L); if (F.has('mirror')) o.thorns *= 3;
+  o.reduce = 1 - cap(T('reduce'), 60) / 100; if (T('reduce') < 0) o.reduce = 1 - T('reduce') / 100; o.regen = o.life * (.006 + T('regenP') / 100) + (g.regen || 0); o.leech = cap(S('leech'), 14) / 100; o.thorns = ((g.thorns || 0) / grow(L) * .05 + T('thornP') / 100 * 1.5 + T('thorns') * .5) * (1 + T('thornP') / 500) * par(L) * (1 + S('dmg') / 300);      // they must keep up with what weapons do, or nobody would ever be a hedgehog if (F.has('mirror')) o.thorns *= 3;
   // ---- the hand
   const cr = 6 + C.dex * .12 + S('crit'); o.crit = F.has('truehand') ? 0 : cap(cr, 80); o.critD = 55 + S('critD') + Math.max(0, cr - 80) * 2; o.as = Math.max(.35, 1 + cap(S('as'), 130) / 100); o.speed = 5.3 * (1 + cap(S('speed'), F.has('wall') ? 0 : 70) / 100); o.speedP = S('speed'); const cd = S('cdr'); o.cdr = cd >= 0 ? 100 / (100 + cd * 1.35) : 1 - cd / 100; o.area = Math.sqrt(1 + Math.max(-60, S('area')) / 100); o.dur = 1 + T('dur') / 100; o.cost = Math.max(.25, 1 + T('cost') / 100);
   o.find = S('find') + scar * .5; o.gold = 1 + T('gold') / 100; o.xp = 1 + T('xp') / 100; o.flask = 1 + T('flask') / 100; o.flasks = 3 + T('flasks'); o.ult = 1 + T('ult') / 100; o.sig = 1 + T('sig') / 100; o.ail = 1 + T('ail') / 100; o.hold = 1 + T('hold') / 100; o.exec = cap(T('exec'), 25) / 100; o.horn = 1 + T('horn') / 100; o.word = 1 + T('word') / 100; o.boss = T('boss');
@@ -75,7 +75,7 @@ export function tune(o, k) {
 export function might(save, C, P = compile(sources(save)), want = null) {
   const o = sheet(save, C, P), crit = 1 + Math.min(100, o.crit) / 100 * o.critD / 100, ks = save.slots.map((id) => SKILLS[id]).filter((k) => k && !['buff', 'heal', 'curse'].includes(k.kind)), b = SKILLS[save.basic]; let kill = 0; const one = (k, w) => { const [x, y] = blow(o, tune(o, k), rankOf(save, o, k) || 1); return (x + y) / 2 * w; };
   if (b) kill += one(b, 1.1 * o.as); for (const k of ks) kill += one(k, Math.min(1.4, 1 / (waitOf(o, k) + .55 / o.as)) * (GROUP[k.kind] === 'hand' || k.kind === 'proj' ? 1 : 1 + (o.area - 1) * 1.6)); let rules = 1; for (const r of P.rules) rules += .012; for (const w of P.when) for (const s in w.stats) rules += w.stats[s] > 0 ? .0012 * Math.min(60, w.stats[s]) * (s.startsWith('more.') ? 3 : 1) / (1 + o.inc / 200) : 0;
-  const last = (o.life + o.ward * 1.6) / standing(o, guardOf(o.armor, save.lvl)) * (1 + Math.min(.5, o.regen / o.life * 6) + Math.min(.6, o.leech * 5)), extra = 1 + o.speedP * .002 + o.find * .0012 + (o.cdr < 1 ? 0 : -.05) + Math.min(.05, o.mregen / Math.max(1, o.mana) * .5); let suit = 1; if (want) for (const k of SLOTS) { const it = save.gear[k]; if (it?.suit && want.includes(`${it.cls}_${it.suit}`)) suit += .035; } return kill * crit * rules * last ** .72 * extra * suit;
+  const last = (o.life + o.ward * 1.6) / standing(o, guardOf(o.armor, save.lvl)) * (1 + Math.min(.5, o.regen / o.life * 6) + Math.min(.6, o.leech * 5)), extra = 1 + o.speedP * .002 + o.find * .0012 + (o.cdr < 1 ? 0 : -.05) + Math.min(.05, o.mregen / Math.max(1, o.mana) * .5); let suit = 1; if (want) { const W = worn(save); for (const q in want) suit += .045 * Math.min(want[q], W[q] || 0); } return kill * crit * rules * last ** .72 * extra * suit;
 }
 /** By what share the hero would be better (or worse) with this on: .12 is twelve percent better. */
 export function gain(save, C, it, P0, want) { const old = save.gear[it.slot], a = might(save, C, P0, want); save.gear[it.slot] = it; const b = might(save, C, undefined, want); save.gear[it.slot] = old; return b / Math.max(1e-9, a) - 1; }

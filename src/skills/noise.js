@@ -15,9 +15,14 @@ const N = {
   pipe: (v, r) => [['~tone', .26 * v, 330 * r, 334 * r, .5, 'triangle'], ['~tone', .22 * v, 392 * r, 388 * r, .7, 'triangle', .4], ['~hiss', .16 * v, 660 * r, 780 * r, .9, 9]], bubble: (v, r) => [['~tone', .4 * v, 300 * r, 720 * r, .07, 'sine'], ['~tone', .3 * v, 460 * r, 980 * r, .06, 'sine', .07]],
   glass: (v, r) => [0, 1, 2, 3, 4].map((i) => ['~tone', .14 * v, (1700 + (i * 1237) % 2400) * r, (1690 + (i * 1237) % 2400) * r, .18 + i * .07, 'sine', i * .028]).concat([['~hiss', .5 * v, 5200, 3000, .05, 3]]), silk: (v, r) => [['~hiss', .5 * v, 1500 * r, 4200 * r, .16, 1.4], ['~hiss', .25 * v, 5200 * r, 2600 * r, .12, 2, .08]],
 };
+/** Whether a name is one of these. */
+export const phrased = (n) => !!N[n];
 /** A list with the phrases in place of their names. */
 export const loud = (list) => list.flatMap((q) => { const [n, v = 1, r = 1, d = 0] = q; return N[n] ? N[n](v, r).map((p) => { const o = p.slice(); o[6] = (o[6] || 0) + d; return o; }) : [q]; });
 /** A wide mark that stays may be bright for as long as a blow lasts; then it steps back, so that the fight on top of it can be read. */
-const calm = (s, k) => { const c = k.c, m = Math.max(...c) * (k.a ?? 1), T = k.life === 0 ? 9 : k.life ?? 1; if (k.r < 1.5 || T <= 1 || m <= .45 || k.tick) return k; const hold = Math.min(.12, k.in || 0), q = .42 / m; s.G.during?.(hold + .55, (dt, t) => { const u = Math.min(1, Math.max(0, (t - hold) / .5)), z = 1 + (q - 1) * u; k.c = c.map((v) => v * z); }); return k; };
+export const calm = (s, k) => {
+  const c = k.c, m = Math.max(...c) * (k.a ?? 1), T = k.life === 0 ? 9 : k.life ?? 1; if (k.r < 1.5 || T <= 1 || m <= .45 || k.tick || !s.G.during) return k;
+  const hold = Math.min(.12, k.in || 0), q = Math.min(1, .42 / m), far = T > 5 ? .22 / m : q, D = T > 5 ? 2.6 : .55; s.G.during(hold + D, (dt, t) => { const u = Math.min(1, Math.max(0, (t - hold) / .5)), w = Math.min(1, Math.max(0, (t - hold - .8) / 1.6)), z = (1 + (q - 1) * u) * (1 + (far / q - 1) * w); k.c = c.map((v) => v * z); }); return k;
+};
 /** A whole book (or one look) that can be heard and seen through: the lists in snd, whatever its moments say, and the marks they leave. */
-export const voiced = (book) => { const tune = (s) => { if (!s?.say || s.loud) return; const f = s.say.bind(s), g = s.sigil.bind(s); s.loud = true; s.say = (l, ...q) => f(loud(l), ...q); s.sigil = (...q) => calm(s, g(...q)); }, one = (L) => { const o = { ...L }; if (L.snd) { o.snd = {}; for (const k in L.snd) o.snd[k] = loud(L.snd[k]); } for (const k in L) if (typeof L[k] === 'function' && k !== 'arch') o[k] = function (s, ...a) { tune(s); return L[k].call(this, s, ...a); }; return o; }; if (book.pal || book.snd) return one(book); const B = {}; for (const n in book) B[n] = one(book[n]); return B; };
+export const voiced = (book) => { const tune = (s) => { if (!s?.say || s.loud) return; const f = s.say.bind(s); s.loud = true; s.say = (l, ...q) => f(loud(l), ...q);  }, one = (L) => { const o = { ...L }; if (L.snd) { o.snd = {}; for (const k in L.snd) o.snd[k] = loud(L.snd[k]); } for (const k in L) if (typeof L[k] === 'function' && k !== 'arch') o[k] = function (s, ...a) { tune(s); return L[k].call(this, s, ...a); }; return o; }; if (book.pal || book.snd) return one(book); const B = {}; for (const n in book) B[n] = one(book[n]); return B; };

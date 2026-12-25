@@ -7,7 +7,7 @@ import { EL } from './elements.js';
 export const TILE = 1.3;                                                              // the first game measured in tiles
 export const ROW_LEVELS = [1, 7, 16], MAX_RANK = 20;
 export const SKILLS = {}, CLASS_SKILLS = {};
-const DMG = { melee: 1.15, proj: 1, nova: .95, aoe: 1.35, beam: .42, chain: .95, wall: .32, zone: .3, orbit: .5, cyclone: .38, whirl: .55, leap: 1.4, dash: 1.15, blink: .8, summon: .6, buff: .35, curse: .35, heal: 0, trap: 1.7, rain: .55, strike: 1.35, fissure: 1.05, corpse: 1 };
+const DMG = { melee: 1.15, proj: 1, nova: .95, aoe: 1.35, beam: .42, chain: .95, wall: .32, zone: .3, orbit: .5, cyclone: .38, whirl: .55, leap: 1.4, dash: 1.15, blink: .8, summon: 1.05, buff: .35, curse: .35, heal: 0, trap: 1.7, rain: .55, strike: 1.35, fissure: 1.05, corpse: 1 };
 const MANA = { summon: 1.6, buff: 1.4, curse: 1, wall: 1.3, zone: 1.2, rain: 1.6, cyclone: 1.3, beam: 1.2, nova: 1.15, strike: 1.3, aoe: 1.2, trap: 1.1, leap: 1.1, dash: .9, blink: 1, orbit: 1.3, whirl: 1.2, heal: 1.3, corpse: 1.1 };
 const CD = { summon: 5, leap: 2.2, dash: 1.8, blink: 2, heal: 8, trap: 2.5, nova: 1.6, aoe: 1.1, chain: .9, beam: .8, orbit: 3, whirl: 3, cyclone: 3, wall: 5, zone: 4, curse: 4, fissure: 1.5, corpse: 3 };
 const THROWN = new Set(['arrow', 'bullet', 'rang', 'javelin', 'blade', 'axe', 'chakram', 'rock', 'pshield', 'tshield', 'bomb', 'rocket', 'dagger3', 'shuriken', 'kunai']);

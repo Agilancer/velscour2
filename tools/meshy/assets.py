@@ -208,7 +208,11 @@ def ref(name):
 def cut(k):
     """A painted sheet of six -> six pictures, left to right and top to bottom."""
     from PIL import Image; import numpy as np; from scipy import ndimage as nd
-    im = Image.open(os.path.join(RAW, 'sheet_' + k, 'sheet.png')).convert('RGBA'); a = np.array(im)[..., 3] > 40; s = SHEETS[k]; W, H = im.size
+    two = os.path.join(RAW, 'sheet_' + k, 'sheet2.png'); im = Image.open(two if os.path.exists(two) else os.path.join(RAW, 'sheet_' + k, 'sheet.png')).convert('RGBA'); s = SHEETS[k]; W, H = im.size
+    if os.path.exists(two):                                              # painted on a plain backdrop: whatever differs from it, or is walled in by what does, is the thing
+        P = np.array(im); c = P[..., :3].astype(float); L = nd.gaussian_filter(c, (1.2, 1.2, 0)); yy, xx = np.mgrid[0:H, 0:W]; e = np.zeros((H, W), bool); e[:14] = e[-14:] = True; e[:, :10] = e[:, -10:] = True; B = np.column_stack([np.ones(e.sum()), xx[e] / W, yy[e] / H, (xx[e] / W) ** 2, (yy[e] / H) ** 2, xx[e] * yy[e] / W / H])
+        G = np.stack([np.ones((H, W)), xx / W, yy / H, (xx / W) ** 2, (yy / H) ** 2, xx * yy / W / H], -1); d = np.abs(L - G @ np.linalg.lstsq(B, L[e], rcond=None)[0]).max(-1); back = nd.binary_propagation(e & (d < 26), mask=d < 20); m = nd.binary_opening(~back, iterations=1); P[..., 3] = np.clip(nd.gaussian_filter(m.astype(float), .8) * 255, 0, 255); im = Image.fromarray(P)
+    a = np.array(im)[..., 3] > 40
     g = nd.binary_dilation(a, iterations=max(4, W // 200)); lab, n = nd.label(g); ob = nd.find_objects(lab); area = nd.sum(a, lab, range(1, n + 1)); big = [i for i in np.argsort(-area)[:6] if area[i] > .1 * area.max()]
     if len(big) < 6: return None
     c = [((ob[i][1].start + ob[i][1].stop) / 2, (ob[i][0].start + ob[i][0].stop) / 2, i) for i in big]
@@ -227,6 +231,10 @@ def build(n, cmd, run, ledger):
     """cmd: concept | model | rig | all; `sheet` paints and cuts a sheet of six (n is the sheet's name)."""
     if cmd == 'sheet':
         s = SHEETS[n]; pr = THING.format(what=s['what'], lay=s['lay']) + ' In order: ' + '; '.join(f'{i + 1}. {d}' for i, (_, _, d) in enumerate(s['items'])) + '.'
+        if os.environ.get('AGAIN') or 'sheet2' in ledger().get('sheet_' + n, {}):       # the remover ate it: painted once more on a plain backdrop
+            pr = pr + ' All six stand clearly apart on one perfectly plain, evenly lit, flat pale blue-grey studio backdrop (#aeb8c4) with no floor line, no shadows on the backdrop and nothing cut off at the edges.'
+            if run('sheet_' + n, 'sheet2', ['text-to-image', 'create', '--ai-model', GPT, '--aspect-ratio', '3:2', '--background', 'opaque', '--prompt', pr], lambda k: 'sheet2.png' if 'image' in k else None): print(n, 'cut' if cut(n) else 'COULD NOT BE CUT INTO SIX', flush=True)
+            return
         if run('sheet_' + n, 'sheet', ['text-to-image', 'create', '--ai-model', GPT, '--aspect-ratio', '3:2', '--prompt', pr], lambda k: 'sheet.png' if 'image' in k else None): print(n, 'cut' if cut(n) else 'COULD NOT BE CUT INTO SIX', flush=True)
         return
     a = A[n]; r = a['route']; L = lambda st: ledger().get(n, {}).get(st, {}).get('id'); ok = lambda st: ledger().get(n, {}).get(st, {}).get('status') == 'SUCCEEDED'; many = r in ('hero', 'foe')

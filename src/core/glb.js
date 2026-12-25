@@ -42,7 +42,7 @@ async function read(url, maxTex, aniso) {
     return new THREE.BufferAttribute(new T(buf, o, a.count * k), k, !!a.normalized);
   };
   const prim = g.meshes[0].primitives[0], geo = new THREE.BufferGeometry(), A = prim.attributes;
-  const NAMES = { POSITION: 'position', NORMAL: 'normal', TANGENT: 'tangent', TEXCOORD_0: 'uv', JOINTS_0: 'skinIndex', WEIGHTS_0: 'skinWeight', _REGION: 'region', _SLOT: 'slot' };
+  const NAMES = { POSITION: 'position', NORMAL: 'normal', TANGENT: 'tangent', TEXCOORD_0: 'uv', JOINTS_0: 'skinIndex', WEIGHTS_0: 'skinWeight', _REGION: 'region', _SLOT: 'slot', _AO: 'ao' };
   for (const k in A) geo.setAttribute(NAMES[k], attr(A[k]));
   geo.setIndex(attr(prim.indices));
   const mn = g.accessors[A.POSITION].min, mx = g.accessors[A.POSITION].max;

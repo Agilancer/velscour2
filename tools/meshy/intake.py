@@ -76,9 +76,104 @@ def skeleton(m):
     return bn, at, W
 
 
-def write(name, V, N, UV, F, W, bn, at, tex, reg=None, slot=None, points=None, height=None, parents=None, **extras):
-    par = parents or TREE; spec = {b: (par.get(b), tuple(at[b]), tuple(at[b]), .1, REG(b) if b in TREE else extras.get('regions_of', {}).get(b, 'torso')) for b in bn}; extras.pop('regions_of', None)
-    M = FG.Model(name, FG.bones(spec), 1024, height=height or float(V[:, 1].max())); M.extras.update(extras)
+# ---------------------------------------------------------------- one body plan for everybody on two legs
+SK = 8                                                                  # skirt chains, clockwise from the front: every 45 degrees, three bones each
+CHAINS = [f'sk{i}{c}' for i in range(SK) for c in 'abc']; FINGERS = [f + s for s in 'LR' for f in ('fing', 'tip')]; PLAN = list(TREE) + FINGERS + CHAINS
+PLANTREE = {**TREE, **{'fing' + s: 'hand' + s for s in 'LR'}, **{'tip' + s: 'fing' + s for s in 'LR'}, **{f'sk{i}{c}': ('hips' if c == 'a' else f'sk{i}{"ab"["bc".index(c)]}') for i in range(SK) for c in 'abc'}}
+SLOTS = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots']
+sst = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+
+
+def seg(V, a, b):
+    """Distance from a segment, and how far along it."""
+    d = b - a; t = np.clip(((V - a) @ d) / (d @ d), 0, 1); return np.linalg.norm(V - a - t[:, None] * d, axis=1), t
+
+
+def fingers(V, bn, at, W):
+    """Two joints across the knuckles, so that a hand can close on a haft."""
+    for s in 'LR':
+        h, e = at['hand' + s], at['fore' + s]; d = (h - e) / np.linalg.norm(h - e); k = bn.index('hand' + s); m = W[:, k] > .5
+        if m.sum() < 30: L = .19
+        else: c = V[m].mean(0) - h; d = d * .4 + c / np.linalg.norm(c) * .6; d /= np.linalg.norm(d); L = np.quantile((V[m] - h) @ d, .985)
+        p = (V - h) @ d / L; w = W[:, k].copy(); f1 = sst(.42, .62, p); f2 = sst(.66, .84, p); at['fing' + s] = h + d * L * .50; at['tip' + s] = h + d * L * .74
+        W[:, k] = w * (1 - f1); W[:, bn.index('fing' + s)] = w * f1 * (1 - f2); W[:, bn.index('tip' + s)] = w * f2
+
+
+def skirt(V, bn, at, W, s):
+    """Whatever hangs below the hips away from the legs is cloth: eight chains round the waist carry it. Returns how much of each vertex is cloth."""
+    hp = at['hips']; legs = np.full(len(V), 9.); r = np.full(len(V), 9.); low = min(at['footL'][1], at['footR'][1])
+    for q in 'LR':
+        for a, b, r0, r1 in (('thigh', 'shin', .135, .125), ('shin', 'foot', .115, .088)):
+            d, t = seg(V, at[a + q], at[b + q]); d = d - (r0 + (r1 - r0) * t) * s; m = d < legs; legs[m] = d[m]
+        d = np.linalg.norm((V - at['foot' + q]) * [1, .8, .62], axis=1) - .1 * s; legs = np.minimum(legs, d)
+    arm = W[:, [bn.index(b + q) for q in 'LR' for b in ('arm', 'fore', 'hand', 'fing', 'tip')]].sum(1); top = hp[1] - .035 * s; ang = np.arctan2(V[:, 0] - hp[0], V[:, 2] - hp[2]) / (2 * np.pi / SK) % SK
+    c = sst(-.005 * s, .045 * s, legs) * sst(top, top - .13 * s, V[:, 1]) * (1 - sst(.2, .5, arm)) * sst(low + .02 * s, low + .10 * s, V[:, 1] + np.maximum(0, legs) * .6)
+    rad = np.hypot(V[:, 0] - hp[0], V[:, 2] - hp[2]); H = [top, hp[1] - .30 * s, hp[1] - .58 * s, max(low + .06 * s, hp[1] - .86 * s)]
+    for i in range(SK):
+        a = i * 2 * np.pi / SK; u = np.array([np.sin(a), 0, np.cos(a)]); near = np.abs((ang - i + SK / 2) % SK - SK / 2) < .6; rr = []
+        for j, y in enumerate(H): m = near & (c > .5) & (np.abs(V[:, 1] - y) < .07 * s); rr.append(np.quantile(rad[m], .7) if m.sum() > 6 else (.15 + .035 * j) * s)
+        for j, ch in enumerate('abc'): at[f'sk{i}{ch}'] = hp * [1, 0, 1] + u * max(rr[j] * .96, .1 * s) + np.array([0, H[j], 0])
+        k = np.clip(1 - np.abs((ang - i + SK / 2) % SK - SK / 2), 0, 1); f = [1 - sst(H[1] + .06 * s, H[1] - .06 * s, V[:, 1]), 0, sst(H[2] + .06 * s, H[2] - .06 * s, V[:, 1])]; f[1] = 1 - f[0] - f[2]
+        for j, ch in enumerate('abc'): W[:, bn.index(f'sk{i}{ch}')] = c * k * f[j]
+    leg = [bn.index(b) for b in bn if not b.startswith('sk')]; W[:, leg] *= (1 - c)[:, None]; W /= W.sum(1, keepdims=True); return c, legs
+
+
+def clip(M, F, f):
+    """Keep the part of the triangles where f > 0, cutting the ones on the border. M: per-vertex arrays (grown in place)."""
+    d = f[F]; inn = d > 0; n = inn.sum(1); out = [F[n == 3]]; mix = np.where((n == 1) | (n == 2))[0]; new = {}; V0 = len(M[0]); add = []
+    def cut(a, b):
+        k = (min(a, b), max(a, b))
+        if k not in new: new[k] = V0 + len(add); add.append((a, b, f[a] / (f[a] - f[b])))
+        return new[k]
+    T = []
+    for t in mix:
+        i = F[t]; g = f[i] > 0
+        if g.sum() == 1: k = int(np.argmax(g)); a, b, c = i[k], i[(k + 1) % 3], i[(k + 2) % 3]; T.append((a, cut(a, b), cut(a, c)))
+        else: k = int(np.argmin(g)); a, b, c = i[k], i[(k + 1) % 3], i[(k + 2) % 3]; p, q = cut(b, a), cut(c, a); T += [(b, c, q), (b, q, p)]
+    if add:
+        A = np.array([x[:2] for x in add], int); t = np.array([x[2] for x in add])[:, None]
+        for j in range(len(M)): M[j] = np.concatenate([M[j], M[j][A[:, 0]] * (1 - t) + M[j][A[:, 1]] * t])
+    return np.concatenate(out + ([np.array(T, int)] if T else []))
+
+
+def slots(M, F, bn, at, s, fields):
+    """Six pieces of clothing out of one dressed figure. Neighbours overlap by a hand's breadth, so any two pieces meet under one another."""
+    cuts = {}; I = [F]; at_ = 3 * len(F); G = lambda *b: M[3][:, [bn.index(x) for x in b]].sum(1)
+    def make(name, fn):
+        nonlocal at_; f = fn(M[0]); keep = F
+        parts = f if isinstance(f, list) else [f]
+        for k in range(len(parts)):                                       # one border at a time: the fields are worked out again for the vertices each cut adds
+            keep = clip(M, keep, (fn(M[0])[k] if len(parts) > 1 else fn(M[0])))
+        cuts[name] = [at_, 3 * len(keep)]; at_ += 3 * len(keep); I.append(keep)
+    armset = [b + q for q in 'LR' for b in ('arm', 'fore', 'hand', 'fing', 'tip')]; hy = at['hips'][1]
+    def pauld(V, o): return np.maximum.reduce([np.minimum(sg * (V[:, 0] - at['arm' + q][0]) + o, V[:, 1] - (at['arm' + q][1] - .13 * s)) for q, sg in (('L', 1), ('R', -1))])
+    def fore(V):
+        r = np.full(len(V), -9.)
+        for q, sg in (('L', 1), ('R', -1)): e, h = at['fore' + q], at['hand' + q]; m = V[:, 0] * sg > 0; r[m] = ((V[m] - e) @ (h - e)) / ((h - e) @ (h - e))
+        return r
+    def shin(V): return np.minimum(seg(V, at['shinL'], at['footL'])[0], seg(V, at['shinR'], at['footR'])[0])
+    knee = (at['shinL'][1] + at['shinR'][1]) / 2; low = max(at['footL'][1], at['footR'][1])
+    make('helm', lambda V: G('head', 'neck') - .36)
+    make('shoulders', lambda V: [np.maximum(G(*armset) - .42, np.minimum(pauld(V, .035 * s) * 9, .55 - G('head', 'neck'))), (.34 - fore(V)) * .3 + np.maximum(0, .3 - G(*armset))])
+    make('chest', lambda V: [V[:, 1] - (hy - .035 * s), .72 - G('head', 'neck'), -np.maximum(G(*armset) - .80, np.minimum(pauld(V, -.02 * s) * 9, 1))])
+    make('gloves', lambda V: [G(*armset) - .5, fore(V) - .10])
+    make('legs', lambda V: [(hy + .05 * s) - V[:, 1], .5 - G(*armset), np.maximum(shin(V) - .105 * s, V[:, 1] - (knee - .10 * s))])
+    make('boots', lambda V: [(knee + .015 * s) - V[:, 1], np.maximum(.128 * s - shin(V), (low + .02 * s) - V[:, 1]), .5 - G(*armset)])
+    return np.concatenate(I), cuts
+
+
+def ambient(V, N, F, s):
+    """How shut in every point is, from a coarse grid of the body's own surface: dark under arms, skirts and hoods."""
+    from scipy import ndimage as nd
+    c = .02 * s; lo = V.min(0) - .3; n = np.ceil((V.max(0) + .3 - lo) / c).astype(int); P = [V, V[F].mean(1)] + [V[F] @ [.6, .2, .2], V[F] @ [.2, .6, .2], V[F] @ [.2, .2, .6]] if False else [V, V[F].mean(1)]
+    g = np.zeros(n, np.float32); q = ((np.concatenate(P) - lo) / c).astype(int); g[tuple(q.T)] = 1; g = np.maximum(g, nd.binary_fill_holes(g > 0)); a = np.zeros(len(V))
+    for dist, w in ((.05, .30), (.11, .40), (.22, .45)): b = nd.gaussian_filter(g.astype(np.float32), dist * s * .5 / c); a += w * nd.map_coordinates(b, ((V + N * dist * s - lo) / c).T, order=1)
+    return np.clip(1.12 - a * 1.35, .12, 1)
+
+
+def write(name, V, N, UV, F, W, bn, at, tex, reg=None, slot=None, points=None, height=None, parents=None, ao=None, **extras):
+    par = parents or TREE; ex = extras.pop('regions_of', {}); spec = {b: (par.get(b), tuple(at[b]), tuple(at[b]), .1, ex.get(b, REG(b) if b in TREE else 'torso')) for b in bn}
+    M = FG.Model(name, FG.bones(spec), 1024, height=height or float(V[:, 1].max())); M.extras.update(extras); M.ao = ao
     for k, (b, p) in (points or {}).items(): M.point(k, b, p)
     T = M._tangents(V, N, UV, F); R = np.full((len(V), 2), -1); R[:, 1] = 0
     if reg is not None: R[:, 0] = reg
@@ -86,12 +181,35 @@ def write(name, V, N, UV, F, W, bn, at, tex, reg=None, slot=None, points=None, h
     M.bn = bn; M._export(V, N, T, UV % 1.0000001, F, W, R, tex, False)
 
 
-def creature(name, a, stage='rig', size=None):
-    m = load(os.path.join(RAW, name, stage + '.glb')); bn, at, W = skeleton(m); V = m['V']; lo, hi = V[:, 1].min(), V[:, 1].max(); k = a['h'] / (hi - lo); c = np.array([at['hips'][0], lo, (at['footL'][2] + at['footR'][2]) / 2]); f = lambda p: (np.asarray(p) - c) * k
-    at = {b: f(p) for b, p in at.items()}; V = f(V); pts = {'head': ('head', at['head'] + (0, .12, 0)), 'chest': ('chest', at['chest'] + (0, .05, .12)), **{'hand' + s: ('hand' + s, at['hand' + s] + (at['hand' + s] - at['fore' + s]) * .32) for s in 'LR'}}
-    write(name, V, m['N'], m['UV'], m['F'], W, bn, at, textures(m, size or a.get('tex', 1024)), points=pts, height=a['h'])
+def matte(T, V, UV, F, head):
+    """Skin is not varnished: whatever is on the head and is neither metal nor hair-dark keeps to a dull shine."""
+    im, q = T['orm']; a = np.array(im); S = a.shape[0]; tri = UV[F] % 1; m = np.zeros((S, S), bool); from PIL import ImageDraw; k = Image.new('1', (S, S)); d = ImageDraw.Draw(k)
+    for t in tri[head[F].all(1)]: d.polygon([tuple(p * S) for p in t], fill=1)
+    m = np.array(k); soft = m & (a[..., 2] < 90); a[..., 1] = np.where(soft, np.maximum(a[..., 1], 140), a[..., 1]); T['orm'] = (Image.fromarray(a), q)
+
+
+def body(name, a, stage='rig2', size=None):
+    """A figure on two legs, standing at its real height on the shared body plan. Heroes and sets also come apart into six pieces."""
+    m = load(os.path.join(RAW, name, stage + '.glb')); b0, at, W0 = skeleton(m); V = m['V']; worn = a['route'] in ('hero', 'set') and not name.startswith('minion'); lo, hi = V[:, 1].min(), V[:, 1].max(); k = a['h'] / (hi - lo)
+    if worn: k = a.get('neck', a['h'] * .823) / (at['neck'][1] - lo)     # crests do not make the wearer smaller: heroes and their sets agree on the height of the neck
+    c = np.array([at['hips'][0], lo, (at['footL'][2] + at['footR'][2]) / 2]); f = lambda p: (np.asarray(p) - c) * k; at = {b: f(p) for b, p in at.items()}; V = f(V); s = at['neck'][1] / 1.5; bn = list(PLAN); W = np.zeros((len(V), len(bn)))
+    for i, b in enumerate(b0): W[:, bn.index(b)] = W0[:, i]
+    fingers(V, bn, at, W); cl, _ = skirt(V, bn, at, W, s); N, UV, F = m['N'], m['UV'], m['F']; T = textures(m, size or a.get('tex', 1024)); cuts = None; hd = W[:, bn.index('head')] > .5; extra = {}
+    if a['route'] in ('set', 'folk'): matte(T, V, UV, F, hd)
+    if not worn and cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]; W /= W.sum(1, keepdims=True)
+    A = ambient(V, N, F, s)[:, None]; M = [V, N, UV, W, A]
+    if worn: F, cuts = slots(M, F, bn, at, s, None); extra['cuts'] = cuts; extra['whole'] = 3 * len(m['F'])
+    V, N, UV, W, A = M; N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9)
+    pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
+    write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(a['h']), 3), parents=PLANTREE, ao=A[:, 0], regions_of={b: 'arm' + b[-1] for b in FINGERS}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3), cls=a.get('cls'), **extra)
 
 
 if __name__ == '__main__':
     import assets
-    for n in sys.argv[1:]: creature(n, assets.A[n])
+    from concurrent.futures import ProcessPoolExecutor
+    N = [n for w in sys.argv[1:] for n in ([k for k, v in assets.A.items() if v['route'] == w[1:]] if w[0] == '@' else [w])]; N = [n for n in N if os.path.exists(os.path.join(RAW, n, 'rig2.glb'))]
+    if len(N) == 1: body(N[0], assets.A[N[0]])
+    else:
+        with ProcessPoolExecutor(int(os.environ.get('JOBS', 3))) as ex: R = {n: ex.submit(body, n, assets.A[n]) for n in N}
+        for n, r in R.items():
+            if r.exception(): print('FAILED', n, repr(r.exception())[:300])

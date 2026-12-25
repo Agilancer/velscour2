@@ -6,7 +6,7 @@
 // ?m=paladin&yaws=30,210&cell=480x640&dist=...&pitch=12&focus=y&zoom=1&clip=idle&t=0.3   -> window.READY when drawn
 import * as THREE from 'three';
 import { loadGLB, instance } from '../../src/core/glb.js';
-import { Outfit } from '../../src/core/outfit.js';
+import { Outfit, WORN, subset } from '../../src/core/outfit.js';
 const q = new URLSearchParams(location.search), num = (k, d) => (q.has(k) ? +q.get(k) : d);
 const [cw, ch] = (q.get('cell') || '480x640').split('x').map(Number), yaws = (q.get('yaws') || '25,205').split(',').map(Number), cols = num('cols', yaws.length);
 const poses = (q.get('poses') || '').split(',').filter(Boolean);          // clip:t,clip:t
@@ -28,10 +28,13 @@ const C = new THREE.PerspectiveCamera(num('fov', 26), cw / ch, .05, 200), L = {}
 if (poses.length) anim = await import('../../src/anim/review.js');
 for (const m of names) {
   const [body, ...sets] = m.split('~'), g = await loadGLB(`../../assets/models/${body}.glb`), V = q.get('view');            // paladin_body~paladin_cantor~paladin_pilgrim:helm.boots
+  const HUE = { helm: '#d84a3a', shoulders: '#e0a030', chest: '#4a90d8', gloves: '#50b860', legs: '#a060d0', boots: '#d060a0' };
+  const lit = (m) => { m.onBeforeCompile = (h) => { h.vertexShader = h.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao; varying float vAo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = ao;'); h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;').replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= vAo; reflectedLight.indirectSpecular *= vAo; reflectedLight.directDiffuse *= mix(.6, 1., vAo);').replace('#include <opaque_fragment>', V === 'ao' ? 'outgoingLight = vec3(vAo);\n#include <opaque_fragment>' : '#include <opaque_fragment>'); }; return m; };
   const matOf = (g, T = g.tex) => V === 'clay' ? new THREE.MeshStandardMaterial({ color: '#8a8580', roughness: .75, normalMap: T.normal })
     : V === 'flat' ? new THREE.MeshBasicMaterial({ map: T.base }) : V === 'wire' ? new THREE.MeshStandardMaterial({ color: '#9a9590', wireframe: true })
-      : new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: 1, roughness: 1, emissiveMap: T.emissive || null, emissive: T.emissive ? '#fff' : '#000', emissiveIntensity: 3, alphaTest: g.cutout ? .5 : 0 });
-  const o = instance(g, matOf(g)); if (sets.length) { const O = new Outfit(o, g, matOf); for (const e of sets) { const [n, sl] = e.split(':'); O.put(await loadGLB(`../../assets/models/${n}.glb`), sl ? sl.split('.') : undefined); } O.apply(); }
+      : (g.geo.attributes.ao ? lit : (x) => x)(new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: 1, roughness: 1, emissiveMap: T.emissive || null, emissive: T.emissive ? '#fff' : '#000', emissiveIntensity: 3, alphaTest: g.cutout ? .5 : 0 }));
+  const o = instance(g, matOf(g)); if (sets.length) { const O = new Outfit(o, g, matOf); for (const e of sets) { const [n, sl] = e.split(':'); O.put(await loadGLB(`../../assets/models/${n}.glb`), sl ? sl.split('.') : undefined); } O.apply(); O.each((k) => { k.castShadow = k.receiveShadow = true; }); }
+  if (V === 'pieces') { o.mesh.visible = false; for (const s of WORN) { const k = new THREE.SkinnedMesh(subset(g, [s]), new THREE.MeshStandardMaterial({ color: HUE[s], roughness: .7, side: THREE.DoubleSide })); k.bind(o.mesh.skeleton, new THREE.Matrix4()); k.frustumCulled = false; k.position.y = { helm: .34, shoulders: .17, chest: 0, gloves: .02, legs: -.24, boots: -.5 }[s]; k.bindMode = 'detached'; k.bindMatrixInverse.makeTranslation(0, k.position.y, 0).multiply(new THREE.Matrix4()); o.root.add(k); } }
   o.mesh.castShadow = o.mesh.receiveShadow = true; o.g = g; o.held = []; S.add(o.root); o.root.visible = false; L[m] = o;
   if (anim) await anim.attach(m, o, S);
 }

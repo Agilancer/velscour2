@@ -341,6 +341,7 @@ class Model:
         if not rigid:
             attr['JOINTS_0'] = add(top.astype(np.uint8), 5121, 'VEC4'); attr['WEIGHTS_0'] = add(w8.astype(np.uint8), 5121, 'VEC4', True)
             r4 = np.zeros((len(V), 4), np.uint8); r4[:, 0] = reg; attr['_REGION'] = add(r4, 5121, 'SCALAR', stride=4)
+            if getattr(self, 'ao', None) is not None: r6 = np.zeros((len(V), 4), np.uint8); r6[:, 0] = np.clip(self.ao * 255, 0, 255); attr['_AO'] = add(r6, 5121, 'SCALAR', True, stride=4)
             if REG[:, 1].any(): r5 = np.zeros((len(V), 4), np.uint8); r5[:, 0] = REG[:, 1]; attr['_SLOT'] = add(r5, 5121, 'SCALAR', stride=4)
         big = len(V) > 65535
         idx = add(F.reshape(-1).astype(np.uint32 if big else np.uint16), 5125 if big else 5123, 'SCALAR', target=34963)

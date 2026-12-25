@@ -16,7 +16,7 @@ export const KINDS = {
 export const SIZES = { S: { rooms: [8, 12], min: 5 }, M: { rooms: [14, 20], min: 9 }, L: { rooms: [24, 34], min: 14 }, XL: { rooms: [40, 60], min: 24 } };
 
 const LANDS = [
-{ id: 'vale', name: 'The Hollow Vale', lv: [1, 9], color: '#d9a441', at: [.27, .60],
+{ id: 'vale', name: 'The Hollow Vale', lv: [1, 9], color: '#d9a441', at: [0.27, 0.56],
   sky: 'Black pines, wet slate, lantern gold. It is always an hour after sunset.', light: 'Candlelight that dies when you step out of it; stained glass throwing coloured pools on wet flagstones.',
   story: 'You wake on an altar you were meant to die on. Below the temple something has started to breathe, and the last town above the abyss is running out of candles.',
   kits: 'temple, forest road, charnel vault, barracks, farmland, moonlit tombs', areas: `
@@ -39,7 +39,7 @@ hollow_bastion | Thornwick Motte | siege | M | skull_catacombs | The Split-Plate
 *desecrated_cathedral | The Desecrated Cathedral | ruin | XL | | The Hollow-Headed Abbot | censer-throat cantors, tallow vicars, incense-pitted deacons | A nave longer than the village is wide. The windows show your own death, in good colours.
 *altar_beneath | The Altar Beneath the Meat | arena | S | | The Altar Beneath the Meat | | The Vale's lord is not on the altar. It is the altar.` },
 
-{ id: 'darkforest', name: 'The Dark Forest', lv: [9, 17], color: '#6fa35a', at: [.13, .40],
+{ id: 'darkforest', name: 'The Dark Forest', lv: [9, 17], color: '#6fa35a', at: [0.11, 0.30],
   sky: 'Trees too tall to see the tops of. Green dusk at noon, and fog that moves against the wind.', light: 'Shafts of moon through the canopy, thousands of fireflies, and glowing fungus that dims when something large walks by.',
   story: 'The road out of the Vale goes under the trees. The Forest had a heart once. Now it has an appetite, and it has begun to build.',
   kits: 'giant trees, root labyrinth, fungal grotto, tree village, moth cathedral', areas: `
@@ -61,7 +61,7 @@ stag_kings_barrow | The Hollow King's Barrow | secret | S | moth_cathedral | The
 fairy_ring | The Ring of Teeth | secret | S | labyrinth_green | The Smallest Queen | tooth fairies, honest ones | Mushrooms in a circle. It is not mushrooms.
 *heart_of_forest | The Elder Heartwood | arena | M | | The Heartwood Warden and the Witch of the Wood | everything it ate | A red chamber the size of a cathedral, ribbed in roots, in time with your own pulse. Sever the roots, then face what they fed.` },
 
-{ id: 'fen', name: 'The Drowned Fen', lv: [16, 24], color: '#7f9c55', at: [.20, .82],
+{ id: 'fen', name: 'The Drowned Fen', lv: [16, 24], color: '#7f9c55', at: [0.18, 0.76],
   sky: 'Flat brown water to every horizon, sunk villages, plague smoke and yellow stars.', light: 'Marsh-gas flames in green and blue, reflections that lag half a second behind, lanterns under the water.',
   story: 'The plague came up the river and the river came up after it. The doctors stayed. They have been experimenting.',
   kits: 'swamp and boardwalk, sunk village, brick sewer, flooded crypt, apothecary cellar', areas: `
@@ -84,7 +84,7 @@ ten_floodgates | The Ten Floodgates | ruin | M | flooded_crypts | The Cradle of 
 hexenmere | Hexenmere | secret | M | ten_floodgates | The Violet Midwife | hexed knights, basalt familiars | A violet basalt castle a witch raised from the mud in one night, for a bet.
 *regents_chair | The Regent's Chair | arena | S | | The Drowned Regent in His Chair | his court, still bowing | He ruled the Fen for one afternoon. He has not got up since.` },
 
-{ id: 'sand', name: 'The Sea of Sand', lv: [23, 32], color: '#e0a23c', at: [.52, .84],
+{ id: 'sand', name: 'The Sea of Sand', lv: [23, 32], color: '#e0a23c', at: [0.50, 0.80],
   sky: 'White noon, violet storms, and a night so clear that the constellations look back.', light: 'Heat shimmer, knife-edged shadows, mirrors that throw sunbeams through black tombs, gold that glows on its own.',
   story: 'Ten kings built ten pyramids to be buried in. Not one of them stayed buried, and they do not get along.',
   kits: 'dune sea, caravan ruin, pyramid halls, mirror tomb, black-glass desert, oasis', areas: `
@@ -109,7 +109,7 @@ sunscar_citadel | Sunscar Citadel | siege | M | red_erg | The Oath-Brand General
 *storm_sands | The Storm Sands | wild | L | | The Djinn of the Storm Pyramid | lightning wraiths, thunder drummers | Violet lightning, fused where it lands. The dunes sing just before.
 *throne_of_ten | The Throne of Ten Kings | arena | M | | The Ten, Who Share One Crown | | Ten sarcophagi in a ring. The crown goes round, and so do they.` },
 
-{ id: 'seas', name: 'The Pirate Seas', lv: [31, 39], color: '#4fa3b8', at: [.80, .80],
+{ id: 'seas', name: 'The Pirate Seas', lv: [31, 39], color: '#4fa3b8', at: [0.81, 0.75],
   sky: 'Black water, red sails, green lightning, and a moon with a bite out of it.', light: 'Phosphor wakes, ship-lantern strings, cannon flash on wet timber, the glow of something swimming under you.',
   story: 'The Black Tide rules everything that floats. The Lampwardens of the Ninth Bell will lend you a ship. They would like it back.',
   kits: 'ship decks, coral cave, wreck graveyard, port town, volcanic isle, lighthouse', areas: `
@@ -133,7 +133,7 @@ iron_leviathan | The Iron Leviathan | deep | M | lighthouse_dead | The Heart of 
 sunken_crypt | The Sunken Crypt | deep | M | maelstrom | The Tide's Undertaker | brine dead, anchor knights | Air pockets, bronze doors, and the pressure of a great many dead.
 *the_lightless | The Lightless | arena | L | | Admiral Brask and the Dread Lightless | the Black Tide, entire | A dreadnought painted so black that you find it by the missing stars. She is steaming for Ninth Bell to put out the great light. Board at the bow; spike each turret on the way to the stern.` },
 
-{ id: 'deep', name: 'The Burning Deep', lv: [38, 47], color: '#e8622c', at: [.47, .50],
+{ id: 'deep', name: 'The Burning Deep', lv: [38, 47], color: '#e8622c', at: [0.46, 0.46],
   sky: 'No sky. A mile of rock, then a sea of fire, then something that dug down from here on purpose.', light: 'Lava light from below, swinging lamps on carts, crystal caverns that split a torch into colours.',
   story: 'The dwarves dug for silver, then for gold, then because something was asking them to. The line still runs. It has no driver.',
   kits: 'mine and rail, crystal cavern, lava forge, obsidian vault, dwarf hall, giant shaft', areas: `
@@ -158,7 +158,7 @@ obsidian_vault | The Obsidian Vault | ruin | M | molten_depths | The Lock with a
 hundred_legs_hunt | The Great Hunt: The Hundred-Legged King | hunt | L | rustvein | ~The Hundred-Legged King | its hatchlings | It is not in the tunnel. It is the tunnel.
 *first_furnace | The First Furnace | arena | M | | Old Vulgar, the Mountain's Stomach | | What the dwarves were digging for. It is awake now, and it would like to say thank you.` },
 
-{ id: 'peaks', name: 'The Frozen Peaks', lv: [46, 55], color: '#9cc6e6', at: [.40, .15],
+{ id: 'peaks', name: 'The Frozen Peaks', lv: [46, 55], color: '#9cc6e6', at: [0.38, 0.12],
   sky: 'Blue ice, aurora, avalanche thunder. Bells in the valley, and one bell higher up that nobody hung.', light: 'Aurora washing over the snow, breath that glitters, ice that glows from within when blood lands on it.',
   story: 'Bellmourn rings for the dead of a city that would not listen. The way to that city goes over the top of the world.',
   kits: 'mountain path, ice palace, frozen ossuary, snow fort, bell town, summit', areas: `
@@ -183,7 +183,7 @@ drake_hunt | The Great Hunt: Blackhorn | hunt | L | storm_crags | ~Blackhorn | d
 pass_fortress | The Mountain Pass Fortress | siege | M | silent_pass | The King under the Pass | stone dead, avalanche sappers | Walls across a gorge, a horde up to the battlements, and four ballistae that still work.
 *highest_bell | The Highest Bell | arena | S | | Eleventh Toll, the Bell-Headed Titan | | It hangs from nothing. It rings itself. Each toll takes a year off something.` },
 
-{ id: 'marches', name: 'The Red Marches', lv: [54, 62], color: '#c4483c', at: [.62, .33],
+{ id: 'marches', name: 'The Red Marches', lv: [54, 62], color: '#c4483c', at: [0.60, 0.27],
   sky: 'Trenches, burnt poppies, gibbets on the skyline, and smoke in layers.', light: 'Artillery flashes on the horizon, burning banners, searchlights from the castles, tracer fire over the mud.',
   story: 'Six castles, six kings, one war, and no one left who can say who started it. Every night the dead of both sides get up and go back to work.',
   kits: 'battlefield trenches, castle keep, war camp, badlands, great library, broken citadel', areas: `
@@ -206,7 +206,7 @@ gaol_marches | The Gaol of Bent Keys | deep | M | shattered_citadel | The Rack T
 *phobos_road | The Weeping Aqueduct | climb | M | | The Aqueduct Colossus | aqueduct archers, water hags | The old road to Phobos runs along the top, eighty feet up and one cart wide.
 *war_itself | The War Itself | arena | M | | War, Which Has Been Waiting | | It stands up out of the battlefield, wearing the battlefield.` },
 
-{ id: 'phobos', name: 'City State Phobos', lv: [61, 70], color: '#b08fd0', at: [.84, .30],
+{ id: 'phobos', name: 'City State Phobos', lv: [61, 70], color: '#b08fd0', at: [0.83, 0.27],
   sky: 'A black city stacked against a castle, with rain in the gutters and eyes in the rain.', light: 'Neon-bright sigils on wet cobbles, sweeping curfew lanterns, forge glow behind shutters, violet mage-fire on the Rise.',
   story: 'Eleven districts, one curfew, and a castle that blots out half the stars. The Pennyless have hidden here for years. They have been waiting for somebody stupid enough to go up.',
   kits: 'gothic city street, slum, burnt quarter, docks, mage mansion, city wall, undercroft', areas: `
@@ -230,7 +230,7 @@ phobos_marches | The Marches of Phobos | wild | M | city_wall | Bailiff Grimmaul
 cinder_spires | The Cinder Spires | climb | S | city_wall | The Chimney Seraph | soot gargoyles, ember swarms | Broken factory chimneys and nothing between them but updraught.
 *castle_approach | The Castle Approach | arena | M | | The Gate, Which Has a Face | | A switchback under arrow fire to a gate that has never opened for the living.` },
 
-{ id: 'sky', name: 'The Shattered Sky', lv: [69, 78], color: '#f0d890', at: [.80, .08],
+{ id: 'sky', name: 'The Shattered Sky', lv: [69, 78], color: '#f0d890', at: [0.79, 0.08],
   sky: 'Islands in a gold evening, war-kites, and above them a white city that has stopped answering prayers.', light: 'Real volumetric cloud light, god rays through broken temples, lightning inside the clouds you stand on, starlight that casts shadows.',
   story: 'You cannot take the castle from the ground. So you go up, to ask heaven for help, and learn why it has been so quiet.',
   kits: 'airship, cloud temple, marble citadel, spiral tower, astral islands, clock ruin', areas: `
@@ -258,7 +258,7 @@ library_of_stars | The Unwritten Constellation | secret | S | astral_plane | You
 heralds_ship | The Herald of Depth 500 | ship | M | comet_road | The Herald | his heralds, his drummers, his flags | One black ship, and a very polite invitation from the man in the castle.
 *silent_throne | The Empty Heaven | arena | M | | Aurion, the Throne-Seraph | | The Sacred Flame left long ago to guard a hearth. The seraph on her steps has not told anybody.` },
 
-{ id: 'hell', name: 'The Infernal Dominion', lv: [77, 88], color: '#ff4a22', at: [.62, .64],
+{ id: 'hell', name: 'The Infernal Dominion', lv: [77, 88], color: '#ff4a22', at: [0.60, 0.62],
   sky: 'A red wound a hundred miles across, with cities on its walls and a tide that comes in twice a day. It is not water.', light: 'Everything lit from below: blood that glows, black suns, hellfire rain, shadows that fall towards the light.',
   story: 'The castle has a cellar, and the cellar is Hell. If the top door will not open, there is always the way up from underneath.',
   kits: 'hell plain, flesh cavern, blood hall, bone bridge, void temple, demon city', areas: `
@@ -281,7 +281,7 @@ saint_furnace | The Furnace of Saints | secret | S | void_sanctum | Ser Valdric,
 hell_siege | The Gate That Faces Up | siege | M | void_sanctum | The Host, Entire | the legions of Hell | They are trying to get out. You are standing in the door.
 *cellar_door | The Cellar Door | arena | S | | The Butler of Hell | | He is terribly sorry, but the master is not at home to visitors. He has nine arms and a tray.` },
 
-{ id: 'castle', name: 'Castle Velscour', lv: [87, 100], color: '#ff2a3a', at: [.955, .185],
+{ id: 'castle', name: 'Castle Velscour', lv: [87, 100], color: '#ff2a3a', at: [0.94, 0.13],
   sky: 'A castle with a hundred floors. The first is a gatehouse. The last is above the weather.', light: 'Every wing has its own: forge-orange, library-green, drowned blue, mirror-silver, and at the top the light of a red eclipse.',
   story: 'Up, then. Ten wings, a hundred floors, and at the top a chair with somebody in it who has been looking forward to this.',
   kits: 'all ten wings: gatehouse, oubliette, forge, great hall, library, menagerie, chapel, storm spire, bone spire, throne', areas: `
@@ -301,7 +301,7 @@ treasury_velscour | The Treasury | secret | M | castle_sanctuaries | The Dragon 
 *last_stair | The Last Stair | climb | S | | Everyone You Failed | | Floor 99. It is a short stair. It takes a long time.
 *throne_above | The Throne Above | arena | L | | Lord Velscour, in four forms | | Floor 100. Lord, Demon Lord, Alpha Being, and Omega, Destroyer of Worlds. Three different finales: the Crimson Dynasty, the Obsidian Eclipse, the Cathedral of Ruin.` },
 
-{ id: 'breach', name: 'The Eternal Breach', lv: [100, 0], color: '#a45cff', at: [.06, .16],
+{ id: 'breach', name: 'The Eternal Breach', lv: [100, 0], color: '#a45cff', at: [0.08, 0.13],
   sky: 'What was under the throne: a broken world adrift in violet nothing, still being eaten.', light: 'Black holes that bend the scene round them, violet rim light on everything, colours that only exist here.',
   story: 'You killed him, and he was the lock. Past level 100 the whole world comes back, torn and shuffled, a little harder every time. It does not end.',
   kits: 'every kit in the game, broken and recombined', areas: `

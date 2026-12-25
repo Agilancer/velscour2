@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Velscour II: the world</title>
+<meta name="claude:search" content="An interactive painted fantasy world map for a dark action role-playing game. Thirteen lands and 235 areas on hand-painted dark maps: tap a land to open it, tap a place to read its story, guardian, foes and size, or search for any place. Also called a game atlas or overworld map.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><meta name="theme-color" content="#050303">
+<link rel="stylesheet" href="css/worldmap.css"><style>html,body{margin:0;height:100%;background:#050303;overflow:hidden;overscroll-behavior:none}#map{position:fixed;inset:0}noscript,.err{color:#f0e2c6;font:17px/1.5 sans-serif;padding:24px;display:block}</style></head>
+<body><div id="map"></div><noscript>This map needs JavaScript.</noscript>
+<script type="module">
+import { openWorldMap } from './src/ui/worldmap.js';
+import { AREAS, ACTS } from './src/data/world.js';
+const at = () => location.hash.slice(1).replace(/-/g, '_'), isLand = (h) => ACTS.some((l) => l.id === h), h = at();
+let now = null; const M = openWorldMap(document.getElementById('map'), { land: isLand(h) ? h : null, area: AREAS[h] ? h : null, onMove(id) { now = id; if (at() !== (id || '') && !AREAS[at()]) try { history.replaceState(null, '', id ? '#' + id : '#'); } catch { } } });
+addEventListener('hashchange', () => { const k = at(); if (AREAS[k]) M.pick(k); else if ((isLand(k) ? k : null) !== now) M.go(isLand(k) ? k : null); });
+window.MAP = M;
+</script></body></html>

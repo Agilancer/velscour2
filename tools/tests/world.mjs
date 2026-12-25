@@ -1,7 +1,8 @@
 // The world map holds together, and nothing from the first game was forgotten.   node tools/tests/world.mjs   (set VELSCOUR to its checkout to compare names)
-import fs from 'node:fs'; import { ACTS, AREAS, ROAD, TOTALS, KINDS, SIZES } from '../../src/data/world.js'; import { LEGACY, LEGACY_COUNT } from '../../src/data/legacy.js';
+import fs from 'node:fs'; import { ACTS, AREAS, ROAD, TOTALS, KINDS, SIZES } from '../../src/data/world.js'; import { AT } from '../../src/data/atlas.js'; import { LEGACY, LEGACY_COUNT } from '../../src/data/legacy.js';
 let bad = 0; const no = (m) => { bad++; console.log('FAIL ' + m); };
 const all = ACTS.flatMap((L) => L.areas); if (all.length !== Object.keys(AREAS).length) no('two areas share an id');
+for (const L of ACTS) for (const a of L.areas) { const p = AT[a.id]; if (!p) { no(a.id + ' is not on the painting'); continue; } for (const b of L.areas) if (b.id > a.id && AT[b.id] && Math.hypot((p[0] - AT[b.id][0]) * 1.5, p[1] - AT[b.id][1]) < 7) no(`${a.id} and ${b.id} sit on top of each other`); } for (const id in AT) if (!AREAS[id]) no('the painting shows an unknown ' + id);
 const names = new Set(); for (const a of all) { if (names.has(a.name)) no('two areas are called ' + a.name); names.add(a.name); }
 for (const a of all) { if (!KINDS[a.kind]) no(a.id + ' kind ' + a.kind); if (!SIZES[a.size]) no(a.id + ' size ' + a.size); if (!a.about) no(a.id + ' has no text'); if (a.from && !AREAS[a.from]) no(a.id + ' leaves from nowhere: ' + a.from); if (!a.main && !a.from) no(a.id + ' is a side way with no road'); if (!(a.level > 0)) no(a.id + ' level ' + a.level); if (a.kind !== 'town' && !a.boss && a.id !== 'altar_of_heresy') no(a.id + ' has no guardian'); }
 for (const L of ACTS) { if (!L.areas.some((a) => a.kind === 'town')) no(L.name + ' has no town'); if (!L.areas.some((a) => a.kind === 'arena')) no(L.name + ' has no lord'); }

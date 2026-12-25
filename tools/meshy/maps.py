@@ -48,8 +48,15 @@ def blend():
         'Repaint this painted world map keeping every landmark, coastline, castle, city, ship and island exactly where it is, at the same scale and in the same dark oil painting style, but remove every hard straight seam between regions: each region must melt into its neighbours along winding natural borders, with foothills, river valleys, thinning woods, burnt grass, drifting snow, mist and smoke between them. Add one faint golden road that winds through all the regions. ' + INK], lambda key: 'map2.png' if 'image' in key else None)
 
 
+def mend():
+    """The Breach came back with the Earth's continents on the burning island: put this world there instead."""
+    run('map_breach', 'mend', ['image-to-image', 'create', '--reference-image-urls', os.path.join(R, 'map_breach', 'map.png'), '--ai-model', assets.GPT, '--aspect-ratio', '3:2', '--background', 'opaque', '--prompt',
+        'Repaint this picture keeping everything exactly where it is, except the large burning island in the middle: remove the shapes of the real Earth continents from it completely. It is now one invented land of scorched parchment, a single ragged landmass with tiny burning black mountains, dead forests, towns, a coast and rivers of embers, its edges crumbling into ash. ' + INK], lambda key: 'map2.png' if 'image' in key else None)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'sketch': print(sketch())
     elif sys.argv[1] == 'blend': blend()
+    elif sys.argv[1] == 'mend': mend()
     else:
         with ThreadPoolExecutor(7) as ex: list(ex.map(paint, sys.argv[2:] or list(W)))

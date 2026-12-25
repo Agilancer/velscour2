@@ -1,4 +1,4 @@
-// The world of Velscour II: twelve lands and the Breach beyond them. This file is the game's real structure; the map screen, the area
+// The world of Velscour 2: twelve lands and the Breach beyond them. This file is the game's real structure; the map screen, the area
 // generator and auto-play all read it.
 //
 // A row:  [*]id | Name | kind | size | from | guardian | foes | what it is

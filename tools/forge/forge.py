@@ -345,7 +345,7 @@ class Model:
             if REG[:, 1].any(): r5 = np.zeros((len(V), 4), np.uint8); r5[:, 0] = REG[:, 1]; attr['_SLOT'] = add(r5, 5121, 'SCALAR', stride=4)
         big = len(V) > 65535
         idx = add(F.reshape(-1).astype(np.uint32 if big else np.uint16), 5125 if big else 5123, 'SCALAR', target=34963)
-        g = dict(asset=dict(version='2.0', generator='Velscour II Forge'), extensionsUsed=['EXT_texture_webp', 'KHR_mesh_quantization'],
+        g = dict(asset=dict(version='2.0', generator='Velscour 2 Forge'), extensionsUsed=['EXT_texture_webp', 'KHR_mesh_quantization'],
                  extensionsRequired=['EXT_texture_webp', 'KHR_mesh_quantization'], scene=0, scenes=[dict(nodes=[0])], nodes=[], buffers=[], images=[], textures=[],
                  samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)])
         ti = {}

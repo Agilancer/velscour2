@@ -198,8 +198,21 @@ def rag(nu, nv, top, drop, flare=0.0, wave=.02, waves=4, seed=0, curve=0.0, twis
     for i, u in enumerate(np.linspace(0, 1, nu)):
         p = np.array(top(u), float); o = p - c; o[1] = 0; q = np.array(top(min(1, u + .02)), float) - np.array(top(max(0, u - .02)), float); nrm = unit(np.cross(q, (0, 1, 0)))
         for j, v in enumerate(np.linspace(0, 1, nv)):
-            w = wave * v ** .8 * (math.sin(u * waves * 6.283 + ph[0] + v * 1.2) + .5 * math.sin(u * waves * 13 + ph[1]) * v)
+            f = math.sin(u * waves * 6.283 + ph[0] + v * 1.2 + .8 * math.sin(v * 3 + ph[2])); f = math.copysign(abs(f) ** .7, f)     # folds: rounded crests, tight valleys
+            w = wave * v ** .8 * (f + .5 * math.sin(u * waves * 13 + ph[1] + v * 2.1) * v + .35 * math.sin(v * 7 + ph[3] + u * 5))
             g[i, j] = p + A(0, -drop * v, 0) + o * flare * v + nrm * (w + curve * v * v) + A(*lean) * v
+    return g
+
+
+def drape(nu, nv, c, r, a0, a1, drop, start=.18, over=.42, wave=.02, waves=4, seed=0, flare=.15, lean=(0, 0, 0)):
+    """A veil or hood: it lies over an ellipsoid (the head), then falls. c centre, r radii, a0..a1 degrees round from the front."""
+    rs = np.random.RandomState(seed); ph = rs.uniform(0, 6.28, 6); g = np.zeros((nu, nv, 3)); c = A(*c)
+    for i, u in enumerate(np.linspace(0, 1, nu)):
+        a = math.radians(a0 + (a1 - a0) * u); d = A(math.sin(a), 0, math.cos(a))
+        for j, v in enumerate(np.linspace(0, 1, nv)):
+            t = min(1, v / over); q = math.pi / 2 * (start + (1.04 - start) * t); w = max(0, (v - over * .6) / (1 - over * .6)); f = math.sin(u * waves * 6.283 + ph[0] + v * 1.5); f = math.copysign(abs(f) ** .7, f)
+            rad = math.sin(q) * (1 + flare * w) + (wave / r[0]) * w ** .7 * (f + .5 * math.sin(u * waves * 13 + ph[1]) * w); down = max(0, (v - over) / (1 - over)) * drop * (1 + .10 * math.sin(u * 9 + ph[2]))
+            g[i, j] = c + A(d[0] * r[0] * rad, math.cos(q) * r[1] - down, d[2] * r[2] * rad) + A(*lean) * w
     return g
 
 

@@ -26,7 +26,7 @@ RAMP = {
     'poison': '#0e1206 #1e2a0a #36480e #56701a #80a02a #b8d050',
     # added for 3D: the dead of the temple
     'flesh': '#14040a #330a10 #5c141a #8a2626 #b44a3e #d88670',          # flayed muscle
-    'pallor': '#17110f #372a26 #64514a #937d70 #bda695 #e0cfbd',          # bloodless skin
+    'pallor': '#120f0d #2b2520 #4f463b #7a6d5d #a59681 #cbbfa8',          # bloodless skin, the khaki grey of the Dungeon Horrors
     'wax': '#2a1c0c #59401c #967238 #c8a45c #e8d090 #fbf0cc',
     'stone': '#0f1013 #1d1f25 #33353c #4f5058 #73726f #9c978b #c4bda9',  # temple limestone, cold in shadow and warm in light
     'verd_stone': '#0c100e #18211c #2a372e #415041 #62705a #8a9478',
@@ -79,15 +79,17 @@ def cloth(rname, base=.45, trim=None, micro=(4, .0006, 260), seed=0.0, dirt=.6, 
     return Mat(f, micro)
 
 
-def skin(rname='pallor', base=.62, veins=.5, blotch=.5, wet=.0, seed=0.0, micro=(1, .0016, 55), under='blood', sore=.4):
+def skin(rname='pallor', base=.62, veins=.5, blotch=.5, wet=.0, seed=0.0, micro=(1, .0026, 48), under='blood', sore=.4, grime=.6):
     """Dead or living skin: thin places blush, hollows bruise, veins branch."""
     def f(c):
-        n = c.n(8, seed=seed); b = c.n(3.4, seed=seed + 4); fine = c.n(60, seed=seed + 7)
-        t = base + n * .13 + fine * .07 + light(c, .2) + sst(0, .6, c.cvb) * .14 - sst(0, .5, -c.cvb) * .22
+        n = c.n(8, seed=seed); b = c.n(3.4, seed=seed + 4); fine = c.n(60, seed=seed + 7); wr = c.ns(46, (1, .4, 1), 1, seed + 21, 3) - .45
+        t = base + n * .17 + fine * .10 + light(c, .26) + sst(0, .6, c.cvb) * .20 - sst(0, .5, -c.cvb) * .34 + wr * .12 + c.cv * .10
         col = ramp(rname, t)
-        col = mix(col, ramp(under, .52 + n * .25), sst(.02, .42, b + sst(.05, .5, c.cv) * .35) * blotch * .62)
-        col = mix(col, ramp('indigo', .42) * .8 + .04, sst(.72, .86, c.n(9, 1, seed + 8, 3)) * veins * .55)
-        s = sst(.24, .4, c.n(12, 0, seed + 12)) * sore; col = mix(col, ramp('flesh', .42 + fine), s)
+        col = mix(col, ramp(under, .46 + n * .28 + fine * .1), sst(.02, .42, b + sst(.05, .5, c.cv) * .35) * blotch * .62)                 # bruise and chafe
+        col = mix(col, ramp('undead', .30 + n * .3), sst(.08, .5, c.n(5, 0, seed + 31)) * .45)                                             # rot
+        col = mix(col, ramp('indigo', .34) * .8 + .02, sst(.72, .86, c.n(9, 1, seed + 8, 3)) * veins * .6)
+        s = sst(.24, .4, c.n(12, 0, seed + 12)) * sore; col = mix(col, ramp('flesh', .40 + fine), s)
+        d = np.clip((1 - sst(.25, .9, c.ao)) * .8 + sst(.0, .5, -c.cv + n * .25) * .5 + sst(.1, .55, c.n(6, 0, seed + 17) + (.35 - c.h) * .7) * .8, 0, 1) * grime; col = mix(col, ramp('ink', .95) * .8 + ramp('leather', .22) * .5, d * .75)
         return dict(col=col, rough=np.clip(.62 - wet * .34 - s * .25 + fine * .2, .14, .95), metal=0)
     return Mat(f, micro)
 

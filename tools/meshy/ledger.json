@@ -4621,7 +4621,9 @@
  },
  "w_bead_tome": {
   "model": {
-   "id": "01a2ab3e-5c22-70ed-9be5-8adaf9853480"
+   "credits": 15,
+   "id": "01a2ab3e-5c22-70ed-9be5-8adaf9853480",
+   "status": "SUCCEEDED"
   }
  },
  "w_bear_idol": {
@@ -4920,7 +4922,9 @@
  },
  "w_fire_tome": {
   "model": {
-   "id": "01a2ab3e-5c78-75c9-8126-7eeba20b71c6"
+   "credits": 15,
+   "id": "01a2ab3e-5c78-75c9-8126-7eeba20b71c6",
+   "status": "SUCCEEDED"
   }
  },
  "w_frost_blade": {
@@ -5093,7 +5097,9 @@
  },
  "w_map_tome": {
   "model": {
-   "id": "01a2ab3e-5c31-7495-a24d-f56c71ba81cf"
+   "credits": 15,
+   "id": "01a2ab3e-5c31-7495-a24d-f56c71ba81cf",
+   "status": "SUCCEEDED"
   }
  },
  "w_mask_idol": {
@@ -5448,7 +5454,9 @@
  },
  "w_star_tome": {
   "model": {
-   "id": "01a2ab3e-5be5-74ba-b25a-22a79517a0df"
+   "credits": 15,
+   "id": "01a2ab3e-5be5-74ba-b25a-22a79517a0df",
+   "status": "SUCCEEDED"
   }
  },
  "w_star_wand": {
@@ -5488,7 +5496,9 @@
  },
  "w_sun_tome": {
   "model": {
-   "id": "01a2ab3e-5c6a-77fe-9d47-3f2273ae019f"
+   "credits": 15,
+   "id": "01a2ab3e-5c6a-77fe-9d47-3f2273ae019f",
+   "status": "SUCCEEDED"
   }
  },
  "w_sunburst_shield": {
@@ -5500,7 +5510,9 @@
  },
  "w_sutra_tome": {
   "model": {
-   "id": "01a2ab3e-5c5c-7597-8b07-36c9c32b5d90"
+   "credits": 15,
+   "id": "01a2ab3e-5c5c-7597-8b07-36c9c32b5d90",
+   "status": "SUCCEEDED"
   }
  },
  "w_thorn_bow": {

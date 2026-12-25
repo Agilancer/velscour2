@@ -3,12 +3,9 @@
 //
 // Weapons are modelled upright with the grip at the origin: +Y along the blade, -X the edge. `weapon.R` says which way +Y points while the hero
 // stands in the pose the model was made in; from then on the channel hR steers the weapon itself.
-import { paladin } from './creatures.js';
+import { paladin, SKIRT } from './creatures.js';
 import { wob } from '../core/math.js';
 
-const cloth = (bones, o = {}) => ({ bones, stiff: 5.5, grav: 9, drag: 2.8, len: .28, ...o });
-// eight chains round the waist (tools/meshy/intake.py, skirt): front, front left, left ... clockwise from above
-export const SKIRT = [cloth(['sk0a', 'sk0b', 'sk0c'], { wall: 'front', pad: .085 }), cloth(['sk1a', 'sk1b', 'sk1c'], { leg: 'L', wall: 'front', pad: .05 }), cloth(['sk2a', 'sk2b', 'sk2c'], { leg: 'L', stiff: 7 }), cloth(['sk3a', 'sk3b', 'sk3c'], { wall: 'back', pad: .05 }), cloth(['sk4a', 'sk4b', 'sk4c'], { wall: 'back', pad: .10, wind: 1.4 }), cloth(['sk5a', 'sk5b', 'sk5c'], { wall: 'back', pad: .05 }), cloth(['sk6a', 'sk6b', 'sk6c'], { leg: 'R', stiff: 7 }), cloth(['sk7a', 'sk7b', 'sk7c'], { leg: 'R', wall: 'front', pad: .05 })];
 const FING = ['fingL', 'tipL', 'fingR', 'tipR'], fist = (l, r) => ({ fingL: [0, 0, -l], tipL: [0, 0, -l * 1.15], fingR: [0, 0, r], tipR: [0, 0, r * 1.15] });
 const GRIP = { R: [.02, .14, .99], L: [.02, .14, .99] };
 const P = paladin.clips, clip = (dur, ev, keys, o = {}) => ({ dur, ev, keys, out: .18, ...o });
@@ -72,7 +69,7 @@ export const STYLES = {
   lute: { weapon: GRIP, left: 'lute', stance: { ...base, chest: [2, 0, 0], aR: [.52, -.80, .15], fR: [-.62, -.10, .78], hR: [-.7, -.1, .7], aL: [.50, -.70, .50], fL: [.2, .5, .8], ...fist(50, 38) }, clips: LUTE },
   fists: { weapon: GRIP, left: 'float', stance: { ...base, chest: [6, -18, 0], hips: [0, -12, 0], aR: [.36, -.86, .24], fR: [-.10, .10, .98], hR: [.10, .90, .42], aL: [.30, -.60, .72], fL: [-.20, .55, .80], hL: [0, .8, .6], kL: [.02, 0, .20], kR: [.04, 0, -.18], ...fist(40, 74) }, clips: FISTS },
   duel: { weapon: GRIP, left: 'float', stance: { ...base, chest: [0, -26, 0], hips: [0, -20, 0], aR: [.30, -.72, .60], fR: [.05, .05, .99], hR: [0, .22, .97], aL: [.55, -.72, -.10], fL: [-.10, .50, .85], neck: [0, 12, 0], head: [0, 14, 0], kL: [.02, 0, .04], kR: [.03, 0, -.04], ...fist(14, 74) }, runPose: { aR: [.45, -.80, -.25], fR: [.20, -.50, .82], hR: [.2, -.3, .9] }, clips: { swing1: THRUST, swing2: P.swing2, swing3: P.swing1 } },
-  iai: { weapon: GRIP, left: 'hand', stance: { ...base, chest: [8, -20, 0], aR: [.42, -.80, .20], fR: [-.10, -.10, .98], hR: [.55, .10, .80], aL: [.42, -.86, -.05], fL: [.1, -.5, .85], ...fist(70, 74) }, runPose: { aR: [.55, -.60, -.55], fR: [.55, -.30, -.70], hR: [.5, .1, -.85], aL: [.55, -.60, -.55], fL: [.45, -.40, -.75], chest: [16, 0, 0] }, clips: { swing1: P.swing1, swing2: P.swing2, swing3: P.swing3 } },
+  iai: { weapon: GRIP, left: 'hand', stance: { ...base, chest: [8, -20, 0], aR: [.42, -.80, .20], fR: [-.10, -.10, .98], hR: [.55, .10, .80], aL: [.42, -.86, -.05], fL: [.1, -.5, .85], ...fist(70, 74) }, runPose: { aR: [.42, -.86, -.36], fR: [.34, -.72, -.60], hR: [.4, -.2, -.88], aL: [.42, -.86, -.36], fL: [.30, -.74, -.60], chest: [10, 0, 0] }, clips: { swing1: P.swing1, swing2: P.swing2, swing3: P.swing3 } },
 };
 const G = (o) => ({ walk: 1.6, runAt: 4.4, stride: 1.6, runStride: 3.1, armSwing: .24, lean: 3, runLean: 14, crouch: .03, lift: .12, runLift: .28, twist: .9, weave: .04, breath: 1.8, breathe: 1.1, ...o });
 const HEAVY = { twist: .8, weave: .05, runStride: 2.9, armSwing: .16, bob: 1.15 }, SLY = { crouch: .10, lean: 8, runLean: 24, weave: .03, bob: .7, armSwing: .2 }, REGAL = { lean: 0, runLean: 9, weave: .03, bob: .8, twist: .7 };

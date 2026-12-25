@@ -3,7 +3,7 @@ import { Stage, guessQuality } from './render/stage.js';
 import { USUAL } from './render/outline.js';
 import { Audio } from './audio/audio.js';
 import { Game } from './game/game.js';
-import { newSave } from './game/hero.js';
+import { newSave, furnish } from './game/hero.js';
 import { Hud, ICON } from './ui/hud.js';
 import { CLASSES, ORDER } from './data/classes.js';
 import { EL } from './data/elements.js';
@@ -23,7 +23,7 @@ class App {
   save(cls) { return store.heroes[cls] || newSave(cls); }
   async start() {
     const canvas = $('#c'), front = Q.has('go') ? null : this.front(), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality() : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.stage = new Stage(canvas, q); this.stage.post.lines.want = { ...USUAL, ...(q === 'low' ? { foes: 0, elites: 0, pets: 0 } : {}), ...this.opts.lines }; this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.hud = new Hud($('#ui'), this); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => this.travel(onward(G.place.id)); G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
-    const cls = CLASSES[Q.get('class')] ? Q.get('class') : CLASSES[store.last] ? store.last : 'paladin', sv = this.save(cls); if (Q.get('lvl')) { sv.lvl = +Q.get('lvl'); sv.pts = Math.round(sv.lvl * 1.5); } if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick); const dt = (now - last) / 1000; last = now; if (!this.hold) this.frame(Math.min(.1, dt)); }; this.stage.R.compile(this.stage.S, this.stage.C); requestAnimationFrame(tick);
+    const cls = CLASSES[Q.get('class')] ? Q.get('class') : CLASSES[store.last] ? store.last : 'paladin', sv = this.save(cls); if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick); const dt = (now - last) / 1000; last = now; if (!this.hold) this.frame(Math.min(.1, dt)); }; this.stage.R.compile(this.stage.S, this.stage.C); requestAnimationFrame(tick);
     if (!front) { $('#boot').remove(); this.enter(); window.READY = true; } else { this.hold = true; window.READY = true; await front(); this.hold = false; this.hall(); $('#boot').classList.add('done'); setTimeout(() => { this.title.dispose(); this.title = null; $('#boot')?.remove(); }, 950); }
   }
   /** The title is up before anything else is: it bleeds while the temple is built. Gives back what to wait on once the game is ready: somebody touching it. */

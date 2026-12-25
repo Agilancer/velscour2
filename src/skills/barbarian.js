@@ -1,6 +1,7 @@
 // The Barbarian, born in the pit. Hide drums, meat hooks, pit dust, split stone, steam of breath, teeth, war paint: ochre, charcoal, raw red.
 // Everything here is heavy and has been used before. Most of it comes up out of the floor, because that is where he came up himself.
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
+import { voiced } from './noise.js';
 import { read } from './gestures.js';
 
 /** Painted models that stand in the world as themselves (statues), and the axes that are thrown as solids. */
@@ -21,7 +22,7 @@ const sling = (s, name, K, { from = -80, to = 80, t = .1, y = 1.1, r0 = .4, tilt
 /** Something that sits on him or in him and goes where he goes: at a bone, [left, up, ahead] of it, pointing along dir in his own frame. fly: it comes from that far off. */
 const on = (s, shape, bone, [l, h, f], size, dir, o = {}) => { const c = s.c, v = s.hand('R').clone(), turn = (a, u, w) => { const S = Math.sin(c.yaw), C = Math.cos(c.yaw); return [S * w + C * a, u, C * w - S * a]; }; return s.form(shape, c.x, -9, c.z, size, { life: 0, in: 0, out: .3, ...o, tick: (k, u, dt, t) => { const p = c.body.at(bone, v), q = turn(l, h, f), e = o.fly ? Math.max(0, 1 - t / .11) * o.fly : 0, D = dir && turn(...dir); k.x = p.x + q[0] + (D ? D[0] * e * (o.inn ? -1 : 1) : 0); k.y = p.y + q[1] + (D ? D[1] * e * (o.inn ? -1 : 1) : e); k.z = p.z + q[2] + (D ? D[2] * e * (o.inn ? -1 : 1) : 0); if (D) k.dir = D; else { k.yaw = c.yaw + (o.turn || 0); k.pitch = o.nod || 0; } o.on?.(k, t, dt); } }); };
 
-export default {
+export default voiced({
   // ================================================================================================ Rage
   // he hits them with somebody's thigh, and it breaks
   'Bash': {
@@ -378,11 +379,11 @@ export default {
     pal: [raw, tooth], snd: { cast: [['roar', .6, 1.5], ['~tone', .4, 210, 470, .55, 'sine', .1], ['~tone', .3, 470, 330, .9, 'sine', .6], ['squelch', .5, .8]] },
     bless(s) {
       const c = s.c; const sh = s.hv ||= s.hand('R').clone(), soak = c.body.u?.uBlood || { value: 0 }, was = soak.value; for (let i = 0; i < 9; i++) { const f = (i - 4) / 4, L = .95 - Math.abs(f) * .30; s.strand('blood', (u) => .105 * (1 - u * .86), (u, t) => { const h = c.body.at('chest', sh), S = Math.sin(c.yaw), C = Math.cos(c.yaw), w = Math.sin(t * 7 - u * 5 + i * 1.7) * .10 * u, b = .17 + u * L * .72, o = f * (.30 + u * .16) + w; return [h.x - S * b + C * o, h.y + .30 - Math.abs(f) * .12 + u * .16 - u * u * L * .80 + w * .4, h.z - C * b - S * o]; }, { life: 0, wait: .34, draw: .25, out: .5, flow: 5, c: mul(raw.c, .10), d: [.24, .010, .008] }); }
-      const Q = CAM + 1.0, X = c.x - 1.35, Z = c.z - 1.15, W = 2.35, mz = [Math.sin(Q), Math.cos(Q)]; s.sigil(X, Z, 1.7, { rings: 0, fill: 'pool', life: 2.4, in: .16, out: 1, c: mul(raw.c, .20), d: [.13, .006, .005] }); thing(s, 'beast_wolf', X, -3, Z, W, 1.75, (k, dt, t) => { const e = ease(clamp(t / .28)), h = ease(clamp((t - .2) / .3)), o = clamp((t - 1.45) / .3); k.y = lerp(-2.7, -.30, e) + Math.sin(t * 24) * .012 * h - o * o * 2.2; k.pitch = .22 - h * .36 + Math.sin(t * 3.2) * .05; k.x = X + rnd(-.010, .010); }, { yaw: Q, out: .35 }); const hide = s.G.loose && [...s.G.loose].pop()?.material.userData.u.uBlood; if (hide) { hide.value = .30; s.after(1.74, () => { hide.value = 0; }); }
+      const Q = CAM + 1.0, X = c.x - 1.45, Z = c.z - 1.25, mz = [Math.sin(Q), Math.cos(Q)]; s.sigil(X, Z, 1.7, { rings: 0, fill: 'pool', life: 2.4, in: .16, out: 1, c: mul(raw.c, .12), d: [.055, .003, .003] }); const jaws = s.hand('R').clone().set(X + mz[0] * 1.5, 2.05, Z + mz[1] * 1.5), W1 = s.G.beast?.('beast_wolf'); if (W1) { const u = W1.b.u, was = u.uBlood?.value || 0; let sung = 0; s.G.during(1.95, (dt, t) => { const e = ease(clamp(t / .30)), o = clamp((t - 1.6) / .35); W1.at(dt, { x: X, y: lerp(-2.6, 0, e) - o * o * 2.4, z: Z, yaw: Q, scale: 1.75 }); if (u.uBlood) u.uBlood.value = .46; if (!sung && t > .16) { sung = 1; W1.play('howl', { fade: .12, speed: 1.25 }); } W1.b.at('head', jaws); }, () => { if (u.uBlood) u.uBlood.value = was; W1.end(.05); }); }
       s.ring(20, (a) => s.gush(X + Math.cos(a) * 1.0, .2, Z + Math.sin(a) * 1.0, 2, { dir: [Math.cos(a) * .4, 1.4, Math.sin(a) * .4], cone: .25, v: [3, 7] }));
-      const my = 2.05, mx = X + mz[0] * 1.5, mw = Z + mz[1] * 1.5; s.during(1.1, (dt, t) => { if (t < .3) return; const gust = .5 + .5 * Math.sin(t * 17); if (Math.random() < .35 + .4 * gust) { const w = rnd(-1, 1), hot = Math.random() < .35; s.one(pick([1, 2, 3]), mx + rnd(-.1, .1), my, mw + rnd(-.1, .1), { c: hot ? [.30, .05, .04] : [.34, .27, .25], add: 0, lit: 1, a: hot ? .30 : .24, vx: mz[0] * 2 + mz[1] * w * 1.7, vy: rnd(1.6, 4.2), vz: mz[1] * 2 - mz[0] * w * 1.7, d: 1.3, s: .14, s1: rnd(.6, 1.1), life: rnd(.6, 1.0), spin: 1.5 }); } s.gush(mx, my, mw, 1, { dir: [mz[0], 2, mz[1]], cone: .3, v: [2, 5] }); });
-      for (let i = 0; i < 3; i++) s.after(.32 + i * .2, () => s.sigil(mx + mz[0] * (.2 + i * .15), mw + mz[1] * (.2 + i * .15), .55, { y: my + .2 + i * .3, tilt: .5, yaw: Q, rings: 1, fill: 'ripple', life: .5, in: .05, to: 2.4, how: 'fade', c: mul(raw.c, .35), d: [.2, .01, .008] })); s.ring(16, (a) => s.gush(c.x + Math.cos(a) * .4, 1.9, c.z + Math.sin(a) * .4, 1, { v: [.5, 2.5] }));
-      s.light(X + 1.2, 2.6, Z + 1.2, 22, 6, .5); s.lamp(X + 1.5, 2.8, Z + 1.0, 9, 4.6, 1.5); s.quake(.24); const l = s.lamp(c.x, 1.9, c.z, 5, 2.8), v = s.hand('R').clone(); let e = 0; return (dt, t) => { l.x = c.x; l.z = c.z; soak.value = Math.max(soak.value, was, .62 * clamp((t - .2) / .5)); if ((e += dt) > .10) { e = 0; const h = c.body.at('head', v), S = Math.sin(c.yaw), C = Math.cos(c.yaw); if (t % 1.6 < .6) s.one(pick([1, 2, 3]), h.x + S * .34, h.y - .02, h.z + C * .34, { c: [.40, .06, .045], add: 0, lit: 1, a: .36, vx: S * 1.5, vz: C * 1.5, vy: .25, s: .10, s1: .42, life: .7, spin: 1 }); if (Math.random() < .3) s.one(T.drop, c.x - S * .2 + rnd(-.2, .2), 1, c.z - C * .2 + rnd(-.2, .2), { c: [.34, .012, .010], add: 0, lit: 1, g: 9, land: 2, s: .06, life: .8 }); } };
+      s.during(1.35, (dt, t) => { if (t < .4) return; const mx = jaws.x + mz[0] * .35, my = jaws.y + .25, mw = jaws.z + mz[1] * .35; const gust = .5 + .5 * Math.sin(t * 17); if (Math.random() < .35 + .4 * gust) { const w = rnd(-1, 1), hot = Math.random() < .35; s.one(pick([1, 2, 3]), mx + rnd(-.1, .1), my, mw + rnd(-.1, .1), { c: hot ? [.30, .05, .04] : [.34, .27, .25], add: 0, lit: 1, a: hot ? .24 : .14, vx: mz[0] * 2 + mz[1] * w * 1.7, vy: rnd(1.6, 4.2), vz: mz[1] * 2 - mz[0] * w * 1.7, d: 1.3, s: .14, s1: rnd(.6, 1.1), life: rnd(.6, 1.0), spin: 1.5 }); } s.gush(mx, my, mw, 1, { dir: [mz[0], 2, mz[1]], cone: .3, v: [2, 5] }); });
+      for (let i = 0; i < 3; i++) s.after(.42 + i * .2, () => s.sigil(jaws.x + mz[0] * (.4 + i * .15), jaws.z + mz[1] * (.4 + i * .15), .55, { y: jaws.y + .3 + i * .3, tilt: .5, yaw: Q, rings: 1, fill: 'ripple', life: .5, in: .05, to: 2.4, how: 'fade', c: mul(raw.c, .35), d: [.2, .01, .008] })); s.ring(16, (a) => s.gush(c.x + Math.cos(a) * .4, 1.9, c.z + Math.sin(a) * .4, 1, { v: [.5, 2.5] }));
+      s.light(X + 1.2, 2.6, Z + 1.2, 16, 6, .5); s.lamp(X + 1.9, 2.0, Z + 1.5, 7, 5, 1.8, { c: [1, .72, .6] }); s.quake(.24); const l = s.lamp(c.x, 1.9, c.z, 5, 2.8), v = s.hand('R').clone(); let e = 0; return (dt, t) => { l.x = c.x; l.z = c.z; soak.value = Math.max(soak.value, was, .62 * clamp((t - .2) / .5)); if ((e += dt) > .10) { e = 0; const h = c.body.at('head', v), S = Math.sin(c.yaw), C = Math.cos(c.yaw); if (t % 1.6 < .6) s.one(pick([1, 2, 3]), h.x + S * .34, h.y - .02, h.z + C * .34, { c: [.40, .06, .045], add: 0, lit: 1, a: .36, vx: S * 1.5, vz: C * 1.5, vy: .25, s: .10, s1: .42, life: .7, spin: 1 }); if (Math.random() < .3) s.one(T.drop, c.x - S * .2 + rnd(-.2, .2), 1, c.z - C * .2 + rnd(-.2, .2), { c: [.34, .012, .010], add: 0, lit: 1, g: 9, land: 2, s: .06, life: .8 }); } };
     },
     fade(s) { const c = s.c; s.gush(c.x, 1.5, c.z, 22, { v: [1, 4], up: .6 }); s.pool(c.x, c.z, 1.1, .7); },
   },
@@ -451,10 +452,10 @@ export default {
     },
     fade(s) { const W = s.wheel; if (W) { s.gush(W.x, 2.4, W.z, 40, { flat: true, r: [.8, 1.3], v: [1, 4], s: [.04, .14] }); s.ring(5, (a) => meat(s, W.x + Math.cos(a) * 1.2, 2.3, W.z + Math.sin(a) * 1.2, 1, Math.cos(a), Math.sin(a), .8)); } },
   },
-};
+});
 
 /** Ancestor: five times five strokes cut into the floor round him; at the twenty-fifth, his grandfather's axe comes over the roof. */
-export const signature = {
+export const signature = voiced({
   pal: [raw, tooth, iron], snd: { land: [['slam', 1.3, .42], ['crate', 1, .4], ['shatter', .6, .4, .04], ['roar', .5, .4, .1]], hit: [['gib', .5, .7]] },
   worn(s) {
     const c = s.c, C = { x: c.x, z: c.z }, cut = []; let was = 0, glow = 0; const R = 1.5, place = (i) => { const g = Math.floor(i / 5), j = i % 5, a = g / 5 * TAU + .3, r = R, t = (j < 4 ? (j - 1.5) * .19 : 0); return [a, r, t, j === 4]; }; const l = s.lamp(c.x, .5, c.z, 0, 3);
@@ -473,10 +474,10 @@ export const signature = {
     jolt(s, x, z, r * .72, 14, { h: 1.1, w: 1.1, tip: 1.1, far: .4 }); hurl(s, 'boulder', x, .4, z, 10, [.25, .6], { v: [3, 8], up: [4, 9] }); s.gush(x, .5, z, 40, { flat: true, r: [.3, 1.2], v: [3, 10], vy: [2, 7] }); s.pool(x, z, 3, .95); s.pool(x + S * 1.5, z + C * 1.5, 1.8, .9); silt(s, x, z, 24, { flat: true, r: [.6, r * .6], v: [3, 9], s: [.4, .8], s1: [1.2, 2.2] });
   },
   hit(s, u, h) { s.gush(h.x, h.y, h.z, 24, { v: [4, 10], up: 1.8 }); meat(s, h.x, h.y, h.z, 2, h.dx, h.dz); },
-};
+});
 
 /** Cataclysm: the floor of the pit is the back of something's hand. */
-export const ultimate = {
+export const ultimate = voiced({
   pal: [forge, slate, ochre], snd: { cast: [['roar', 1, .5], ['~tone', .7, 34, 62, 1.0, 'sawtooth'], ['~hiss', .5, 90, 420, .8, .5]], land: [['slam', 1.6, .34], ['shatter', 1, .35], ['fire_boom', .9, .4], ['~tone', .8, 60, 24, 2.2, 'sawtooth', .05], ['crate', .6, .3, .3]] },
   clip: read('flex+quake@.72'),
   mark(s, x, z, r, lead) {
@@ -490,4 +491,4 @@ export const ultimate = {
     s.bits([21, 22, 23, 24], x, .4, z, 40, { r: [.6, r * .5], v: [1, 4], up: 3, g: -2, s: [.4, 1.1], s1: .1, a: .85, life: [.5, 1.2] }); s.bits(T.ember, x, 1, z, 60, { v: [4, 13], up: 1.8, g: 9, land: 3, s: [.03, .08], life: [1, 2] }); silt(s, x, z, 34, { flat: true, r: [r * .4, r * .7], v: [4, 11], s: [.5, 1], s1: [1.4, 2.8] }); s.light(x, 3.4, z, 26, r * 2.6, .4); s.lamp(x + 1.6, 1.6, z + 1.6, 12, r * 1.6, 3.6, { flick: .3 }); s.wave(x, z, 1.5, 1, .7); s.quake(1.2, x, z); s.during(2.8, () => { const a = rnd(0, TAU), d = r * rnd(.3, .5); s.one(pick([21, 22, 23]), x + Math.cos(a) * d, .2, z + Math.sin(a) * d, { vy: rnd(1.5, 3), s: rnd(.3, .6), s1: .06, a: .8, life: .5 }); }); s.after(2.9, () => { s.quake(.5, x, z); s.say([['crate', .7, .35], ['slam', .6, .4, .6]], x, z); silt(s, x, z, 20, { flat: true, r: [.5, 2], v: [1, 4] }); });
   },
   hit(s, u, h) { s.gush(h.x, h.y, h.z, 22, { up: 2.6, v: [4, 11] }); s.bits(T.ember, h.x, h.y, h.z, 10, { v: [2, 6], g: 7, s: [.02, .06] }); meat(s, h.x, h.y, h.z, 2, h.dx, h.dz); },
-};
+});

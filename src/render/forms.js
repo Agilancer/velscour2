@@ -11,7 +11,7 @@ import { shape } from './shapes.js';
 
 const names = (s) => Object.fromEntries(s.split(' ').map((k, i) => [k, i])), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), E = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3(), R = Math.random, HASH = 'float hh(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); } ';
 /** What a form is made of. The first nine glow and are seen through; the rest are bodies that light falls on. */
-export const MAT = names('holo ghost plasma glass ember aura prism rune smoke stone ice molten flesh void metal bone living paper ink');
+export const MAT = names('holo ghost plasma glass ember aura prism rune smoke stone ice molten flesh void metal bone living paper ink map');
 const SOLID = MAT.stone;
 /** What a blade leaves in the air. */
 export const ARC = names('light flame ice blood feather thorn volt brush rune smoke gold claw water stave scale star');
@@ -46,7 +46,11 @@ ${solid ? /* glsl */`
   else if (T < 15.5) { float gr = n(vec2(q.x * 2.6, q.y * .4) + S); col = d * (.55 + .6 * gr) * (L * 1.25 + .04) * mix(vec3(.42, .30, .20), vec3(1.), smoothstep(.25, .62, g1)) + c * rim * .22 + vec3(1.) * sp * .12; }
   else if (T < 16.5) { float v = abs(sin(q.y * 26. + g1 * 5.)); vec3 b = mix(d, c * .28, smoothstep(.55, .95, v) * .6 + f2 * .4); col = b * (L * 1.2 + .08) * (.6 + .6 * g2) + c * (smoothstep(.93, 1., v) * .22 + rim * .24); }
   else if (T < 17.5) { float ln = smoothstep(.42, .5, abs(fract(P.y * 9. + S) - .5)) * step(.25, hh(floor(vec2(P.x * 14. + S, P.y * 9. + S)))); col = d * (L * 1.1 + .10) * (.72 + .4 * g1) + c * ln * .85 + c * rim * .1; }
-  else { float br = n(vec2(q.x * 3., q.y * .35) + S); col = c * smoothstep(.62, .95, f + (br - .5) * .5) * .7 + d * .02; }
+  else if (T < 18.5) { float br = n(vec2(q.x * 3., q.y * .35) + S); col = c * smoothstep(.62, .95, f + (br - .5) * .5) * .7 + d * .02; }
+  else {                                                                     // a country drawn on vellum, torn round the edge and singed: contours, a river, hatched hills, towns
+    vec2 m = P.xz; float t0 = n(m * .9 + S), t1 = n(m * 3.1 - S), t2 = n(m * 9. + S), e = min(.5 - abs(m.x), .39 - abs(m.y)) - .012 - .075 * t0 * t0 - .035 * smoothstep(.45, .8, t1) - .012 * t2; if (e < 0.) discard; float ht = n(m * .55 + S * 1.3) * .8 + n(m * 1.7 - S) * .2, w = max(fwidth(ht * 22.), 1e-4), ln = 1. - smoothstep(.0, 1.6, abs(fract(ht * 22.) - .5) / w), riv = smoothstep(.035, .010, abs(n(m * .8 + S * 2.7 + .4) - .5)), hat = smoothstep(.62, .70, ht) * step(.55, fract((m.x + m.y * .6) * 62.)) * step(.4, t2);
+    vec2 v = cell(m * 6.5 + S); float town = step(.80, v.y) * smoothstep(.62, .80, v.x) * step(.25, fract(m.x * 70.)) * step(.25, fract(m.y * 70.)), fold = smoothstep(.007, .0, abs(fract(m.x * 4. + .5) - .5) * .25) + smoothstep(.007, .0, abs(fract(m.y * 2.564 + .5) - .5) * .39), fox = smoothstep(.55, .85, n(m * 2.3 + S * 4.)), ink = clamp(ln * .55 + hat * .5 + town, 0., 1.);
+    vec3 b = d * (.62 + .55 * t1) * (1. - fox * .45) * (1. - fold * .35); b = mix(b, d * vec3(.10, .08, .09), ink * .85); b = mix(b, d * vec3(.42, .52, .62), riv * .8); float ch = smoothstep(.055, .004, e); b *= 1. - ch * .94; float em = smoothstep(.020, .002, e) * smoothstep(.35, .75, n(m * 5. + vec2(uTime * .10, S))); col = b * (L * 1.15 + .06) + c * (em * 9. + town * .9 * smoothstep(.4, .7, n(vec2(v.y * 9., uTime * .3))) + burn * 1.2); }
   col += c * (burn * 1.6 + front * 1.4); col *= al; cov *= al; if (al < .999) { if (hh(gl_FragCoord.xy) > al) discard; col /= max(al, .01); cov = 1.; }`
 : /* glsl */`
   if (T < .5) { float b = .75 + .25 * sin(P.y * 34. - uTime * 7. + S * 9.); float fr = pow(f, 2.6); col = c * (.03 + .85 * fr + .16 * smoothstep(.55, .9, g1)) * b + d * (.18 + .30 * g2) * (1. - f); cov = .30; }

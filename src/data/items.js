@@ -1,13 +1,17 @@
 // Treasure. Six armour pieces (any suit's pieces fit any hero), a weapon, an off-hand, a ring, an amulet.
 import { WEAPONS, KIT_HANDS } from './hands.js';
+import { grow, tough, guard, LINE, goldOf } from './scale.js';
+import { RELICS } from './relics.js';
+import { CLASS_SKILLS } from './skills.js';
+import { GROUP, parse } from './power.js';
 export const SLOTS = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots', 'weapon', 'offhand', 'ring', 'amulet'];
 export const RARITY = [
   { name: 'Common', css: '#d8d4cc', c: [.8, .78, .72], w: 100, n: 1, k: 1 }, { name: 'Uncommon', css: '#4fd65a', c: [.2, 1.6, .3], w: 52, n: 2, k: 1.12 }, { name: 'Rare', css: '#4f8dff', c: [.3, .9, 3.2], w: 22, n: 3, k: 1.28 }, { name: 'Epic', css: '#b45cff', c: [1.7, .4, 3.4], w: 7, n: 4, k: 1.48, lvl: 3 },
   { name: 'Legendary', css: '#ff9a2a', c: [3.8, 1.3, .16], w: 1.7, n: 5, k: 1.75, lvl: 5 }, { name: 'Mythic', css: '#ff4058', c: [4.2, .3, .5], w: .35, n: 6, k: 2.1, lvl: 12 }, { name: 'Abyssal', css: '#20e0ff', c: [.2, 2.6, 3.8], w: .07, n: 7, k: 2.6, lvl: 20 },
 ];
-/** key: [what it says, least and most at level 1, growth per level, only in these slots] */
+/** key: [what it says, least and most at level 1, growth per level, only in these slots, the curve a flat amount follows (scale.js) in place of a straight line] */
 export const AFFIX = {
-  dmg: ['% damage', 4, 9, .35], life: [' life', 6, 14, 2.6], mana: [' mana', 4, 9, 1.1], armor: [' armour', 4, 10, 2.0], res: ['% resistances', 2, 5, .16], crit: ['% critical chance', 1, 3, .06], critD: ['% critical damage', 6, 14, .5], as: ['% attack and cast speed', 2, 5, .10], speed: ['% movement speed', 2, 5, .08, ['boots', 'amulet']], leech: ['% life steal', .6, 1.4, .03, ['weapon', 'gloves', 'ring']], regen: [' life a second', .5, 1.4, .28], cdr: ['% cooldown recovery', 2, 5, .10], area: ['% area', 3, 7, .16], thorns: [' thorns', 2, 5, 1.2], block: ['% block', 2, 5, .08, ['offhand', 'gloves']], find: ['% treasure found', 4, 10, .3, ['ring', 'amulet', 'helm', 'boots']], skills: [' to all skills', 1, 1, .02, ['weapon', 'amulet', 'chest', 'helm']], el: ['% of your element', 5, 11, .4],
+  dmg: ['% damage', 4, 9, .35], life: [' life', 6, 14, 0, null, tough], mana: [' mana', 4, 9, 1.1], armor: [' armour', 4, 10, 0, null, guard], res: ['% resistances', 2, 5, .16], crit: ['% critical chance', 1, 3, .06], critD: ['% critical damage', 6, 14, .3], as: ['% attack and cast speed', 2, 5, .10], speed: ['% movement speed', 2, 5, .08, ['boots', 'amulet']], leech: ['% life steal', .6, 1.4, .03, ['weapon', 'gloves', 'ring']], regen: [' life a second', .3, .8, 0, null, tough], cdr: ['% cooldown recovery', 2, 5, .10], area: ['% area', 3, 7, .16], thorns: [' thorns', 2, 5, 0, null, grow], block: ['% block', 2, 5, .08, ['offhand', 'gloves']], find: ['% treasure found', 4, 10, .3, ['ring', 'amulet', 'helm', 'boots']], skills: [' to all skills', 1, 1, .02, ['weapon', 'amulet', 'chest', 'helm']], el: ['% your element damage', 5, 11, .4],
 };
 /** class -> its suits, from plain to splendid (the first is the hero's own; its helm piece is a bare head). Any number: the pictures (tools/review/icons.js) and the drops follow this list. */
 export const SUITS = {
@@ -29,9 +33,21 @@ export function makeItem(r, o) {
   const R = RARITY[q], kit = KIT_HANDS[o.cls], it = { id: ++uid, slot, lvl, q, stats: {} }; let base;
   if (slot === 'weapon' || slot === 'offhand') { const kind = slot === 'weapon' ? kit.mainKind : kit.offKind || kit.mainKind, L = WEAPONS[kind], i = Math.min(L.length - 1, Math.max(0, Math.round((q / 6) * (L.length - 1) + r.range(-.9, .9)))); it.model = L[i]; base = nice(L[i]); } else if (slot === 'ring' || slot === 'amulet') { it.model = slot; base = r.pick(WORD[slot]); }
   else { const cls = r.chance(.18) ? r.pick(Object.keys(SUITS)) : o.cls, L = SUITS[cls], n = L.length - 1, i = Math.min(n, Math.max(1, Math.round((q * .85 + r.range(-.1, 1.7)) * n / 5))); it.cls = cls; it.suit = L[i]; base = `${suitName(it.suit)} ${r.pick(WORD[slot])}`; }
-  const p = R.k * (1 + lvl * .16); if (slot === 'weapon') { const a = 6.5 * p * r.range(.92, 1.1); it.dmg = [Math.round(a * .8), Math.round(a * 1.25)]; } else if (slot === 'offhand') { it.armor = Math.round(5 * p); it.stats.dmg = Math.round(3 + q * 1.5); } else if (slot !== 'ring' && slot !== 'amulet') it.armor = Math.round({ chest: 8, legs: 6, helm: 5, shoulders: 5 }[slot] * p || 4 * p);
-  const pool = r.shuffle(Object.keys(AFFIX).filter((k) => !AFFIX[k][4] || AFFIX[k][4].includes(slot))).slice(0, R.n + (slot === 'ring' || slot === 'amulet' ? 1 : 0)); for (const k of pool) { const [, a, b, g] = AFFIX[k], v = (r.range(a, b) + g * (lvl - 1)) * (k === 'skills' ? 1 : .8 + R.k * .25); it.stats[k] = (it.stats[k] || 0) + (k === 'leech' || k === 'regen' ? Math.round(v * 10) / 10 : Math.max(1, Math.round(v))); }
+  it.w = Math.round(r.range(.92, 1.1) * 100) / 100; bones(it);
+  const pool = r.shuffle(Object.keys(AFFIX).filter((k) => !AFFIX[k][4] || AFFIX[k][4].includes(slot))).slice(0, R.n + (slot === 'ring' || slot === 'amulet' ? 1 : 0)); for (const k of pool) { const u = Math.round(r.range(0, 1) * 100) / 100; (it.roll ||= {})[k] = u; it.stats[k] = (it.stats[k] || 0) + amount(k, u, lvl, q); }
+  if (q >= 4 && r.chance([0, 0, 0, 0, .55, 1, 1][q])) it.power = relicFor(r, o.cls);
   it.name = (q > 0 && pool[0] ? BEFORE[pool[0]] + ' ' : '') + base + (q > 2 ? ' ' + r.pick(TAIL) : ''); return it;
 }
-/** One number for "is it better", used by auto-equip. */
-export function score(it) { if (!it) return 0; const W = { dmg: 2.2, life: .55, mana: .15, armor: .35, res: 1.6, crit: 3, critD: .6, as: 3, speed: 1.2, leech: 6, regen: 1.4, cdr: 1.6, area: 1, thorns: .15, block: 1.4, find: .5, skills: 22, el: 1.8 }; let s = (it.dmg ? (it.dmg[0] + it.dmg[1]) * 1.7 : 0) + (it.armor || 0) * .5; for (const k in it.stats) s += it.stats[k] * (W[k] || 1); return s; }
+/** What a thing is without its magic: a blade's edge, a plate's weight. */
+function bones(it) { const { slot, lvl, q } = it, k = RARITY[q].k, w = it.w || 1; if (slot === 'weapon') { const a = 6.5 * grow(lvl) * k * w; it.dmg = [Math.max(1, Math.round(a * .8)), Math.max(2, Math.round(a * 1.25))]; } else if (slot === 'offhand') { it.armor = Math.round(5 * guard(lvl) * k * w); it.stats.dmg = Math.round(LINE(3 + q * 1.5, .06, lvl)); } else if (slot !== 'ring' && slot !== 'amulet') it.armor = Math.round(({ chest: 8, legs: 6, helm: 5, shoulders: 5 }[slot] || 4) * guard(lvl) * k * w); }
+/** How much of a magic it has: u is where in its span the die fell (0..1). */
+export function amount(k, u, lvl, q) { const [, a, b, g, , curve] = AFFIX[k], base = a + (b - a) * u, v = (curve ? base * curve(lvl) : LINE(base, g, lvl)) * (k === 'skills' ? 1 : .8 + RARITY[q].k * .25); return k === 'leech' || (k === 'regen' && v < 20) ? Math.round(v * 10) / 10 : Math.max(1, Math.round(v)); }
+/** A power with a name, one that this class can make something of more often than not. */
+const LIKES = {}; function relicFor(r, cls) { const L = LIKES[cls] ||= Object.values(RELICS).map((R) => { const mine = new Set(CLASS_SKILLS[cls].flatMap((k) => [GROUP[k.kind], k.el])), P = parse(R.text), many = {}, asks = [...P.rules.map((x) => x.of).filter(Boolean), ...Object.keys(P.stats).map((s) => s.replace('more.', '')).filter((s) => ELSE.has(s))]; for (const k of CLASS_SKILLS[cls]) for (const q of [GROUP[k.kind], k.el]) many[q] = (many[q] || 0) + 1; return [R.id, !asks.length ? 2 : Math.max(.08, ...asks.map((a) => (mine.has(a) ? Math.min(3.5, (many[a] || 0) * .45) : .08)))]; }); return r.weighted(L, (x) => x[1])[0]; }
+const ELSE = new Set(['hand', 'missile', 'ground', 'round', 'line', 'step', 'call', 'word', 'holy', 'fire', 'cold', 'light', 'poison', 'shadow', 'arcane', 'blood', 'acid']);
+/** A thing made before the numbers were made anew: weighed again, with the magic it had. */
+export function refit(it) { if (it.w) return it; it.w = 1; const old = it.stats, off = it.slot === 'offhand'; it.stats = {}; bones(it); it.roll = {}; for (const k in old) { if (!AFFIX[k] || (off && k === 'dmg' && it.q === 0)) continue; it.roll[k] = .6; it.stats[k] = (it.stats[k] || 0) + amount(k, .6, it.lvl, it.q); } return it; }
+/** What somebody pays for it. */
+export const worth = (it) => Math.round(9 * goldOf(it.lvl) * (1 + it.q * 1.6));
+/** One number for sorting a bag. Whether a thing is better for this hero is asked of the hero: h.better(it). */
+export const score = (it) => (it ? it.lvl * 1.2 + it.q * 9 + (it.power ? 6 : 0) + (it.w || 1) * 4 : 0);

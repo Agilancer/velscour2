@@ -6,8 +6,8 @@
 //   tune(sheet, k)           a skill as this hero uses it: more missiles, wider, longer
 import { SLOTS } from '../data/items.js';
 import { KIT_HANDS } from '../data/hands.js';
-import { baseDamage, weaponPart, manaCost, cooldown, MAX_RANK } from '../data/skills.js';
-import { grow, tough, graceLost, forged, scarWorth, TOP } from '../data/scale.js';
+import { SKILLS, baseDamage, weaponPart, manaCost, cooldown, MAX_RANK } from '../data/skills.js';
+import { grow, tough, graceLost, forged, scarWorth, guardOf, TOP } from '../data/scale.js';
 import { parse, GROUP, ELS, COND, STAT } from '../data/power.js';
 import { powersOf, BY } from '../data/tree.js';
 import { SUIT_GIFTS } from '../data/suits.js';
@@ -44,7 +44,7 @@ export function sheet(save, C, P = EMPTY, live = none) {
   for (const x of P.self) if (on && x.if.every((c) => on.has(c))) add(x.stats); if (live.count) for (const p of P.perSelf) if (!p.if.length || (on && p.if.every((c) => on.has(c)))) add(p.stats, cap(live.count(p.of) || 0, p.max)); if (live.rush) add(live.rush);
   if (live.bless) for (const id in live.bless) { const b = live.bless[id], q = BLESS[b.what]; if (q) t[q] = (t[q] || 0) + b.amt * (SOFT[b.what] || 1); }
   const T = (k) => t[k] || 0, S = (k) => (t[k] || 0) + (g[k] || 0), M = {}; for (const k in t) if (k.startsWith('more.')) M[k.slice(5)] = Math.max(.1, 1 + t[k] / 100); const scar = save.scars ? scarWorth(save.scars) : 0;
-  const o = { L, t, g, w, F, P, more: M, rank: Math.floor((g.skills || 0) + T('skills')) }, tf = tough(L), main = Math.max(C.str, C.dex, C.int) + (L - 1) * 2.1; o.main = main; o.inc = main / 90 * 100 + S('dmg') + scar; o.el = g.el || 0;
+  const o = { L, t, g, w, F, P, more: M, rank: Math.floor((g.skills || 0) + T('skills')) }, tf = tough(L), main = Math.max(C.str, C.dex, C.int) + (L - 1) * 2.1; o.main = main; o.tough = tf; o.inc = main / 90 * 100 + S('dmg') + scar; o.el = g.el || 0;
   // ---- the body
   const life = (C.life * 1.35 * tf + (g.life || 0)) * (1 + (T('lifeP') + scar * .5) / 100) * (M.lifeP || 1); let ward = T('ward') / 100; o.life = Math.round(life); if (F.has('chalice')) { o.life = Math.round(life * .5); ward += 1.5; } o.ward = Math.round(o.life * (F.has('chalice') ? ward : ward)); o.wardR = 1 + T('wardR') / 100;
   o.mana = Math.round((C.mana + (L - 1) * 4 + (g.mana || 0)) * (1 + T('manaP') / 100)); o.mregen = (o.mana * .045 + 1.2) * (1 + T('mregenP') / 100); let evade = cap(5 + C.dex * .08 + T('evade'), 60), arm = 1 + T('armorP') / 100; if (F.has('ironreflex')) { arm += evade * .06; evade = 0; } if (F.has('wall')) evade = 0; o.evade = evade;
@@ -63,7 +63,7 @@ export function mult(o, k) { const M = o.more, G = GROUP[k.kind], el = o.F.has('
 export function blow(o, k, rank, bonus = 0) { const b = baseDamage(k, rank) * grow(o.L), p = weaponPart(k), q = Math.max(.1, 1 + (added(o, k) + bonus) / 100) * mult(o, k); return [Math.max(1, (b * .85 + o.w[0] * p) * q), Math.max(2, (b * 1.15 + o.w[1] * p) * q)]; }
 export const rankOf = (save, o, k) => { const r = save.ranks[k.id] || 0; return r ? r + (o.rank || 0) : 0; };
 /** What it costs. Without mana (the Open Wound) it is paid in life instead: hero.js. */
-export const costOf = (o, k, rank) => Math.round(manaCost(k, Math.min(MAX_RANK + 6, rank)) * o.cost);
+export const costOf = (o, k, rank) => Math.round(manaCost(k, Math.max(1, Math.min(MAX_RANK + 6, rank))) * o.cost);
 export const waitOf = (o, k) => (o.F.has('freesteps') && GROUP[k.kind] === 'step' ? .25 : cooldown(k) * o.cdr);
 /** The skill as this hero uses it. Same id, same look; its mods bent. */
 export function tune(o, k) {
@@ -71,6 +71,14 @@ export function tune(o, k) {
   if (k.kind === 'proj' && o.n.missile) { m.n = Math.max(1, (m.n || 1) + o.n.missile); if (m.n > 1 && m.spread === undefined && !m.ring) m.spread = Math.min(70, 9 * m.n); } if (k.kind === 'chain') m.n = (m.n || 4) + o.n.jump; if (k.kind === 'summon') { m.max = o.F.has('alpha') ? 1 : (m.max || Math.max(m.n || 1, 2)) + o.n.calls; if (o.F.has('alpha')) m.n = 1; } if (k.kind === 'orbit' && o.F.has('orrery')) { m.n = (m.n || 3) + 2; m.dur = (m.dur || 4) * 2; }
   if (o.dur !== 1 && k.kind !== 'beam' && k.kind !== 'rain' && k.kind !== 'whirl') { const base = { zone: 5, wall: 5, orbit: 4, cyclone: 4, summon: 40, curse: 6, buff: 20 }[k.kind]; if (base) m.dur = (m.dur ?? base) * o.dur; } if (o.word !== 1 && G === 'word' && k.kind !== 'heal') m.amt = (m.amt ?? (k.kind === 'buff' ? 20 : 25)) * o.word; c.set(k.id, q); return q;
 }
+/** What this hero is worth in a fight, as one number: how fast the skills they use kill, times how long they last. For judging gear; only its ratios mean anything. */
+export function might(save, C, P = compile(sources(save)), want = null) {
+  const o = sheet(save, C, P), crit = 1 + Math.min(100, o.crit) / 100 * o.critD / 100, ks = save.slots.map((id) => SKILLS[id]).filter((k) => k && !['buff', 'heal', 'curse'].includes(k.kind)), b = SKILLS[save.basic]; let kill = 0; const one = (k, w) => { const [x, y] = blow(o, tune(o, k), rankOf(save, o, k) || 1); return (x + y) / 2 * w; };
+  if (b) kill += one(b, 1.1 * o.as); for (const k of ks) kill += one(k, Math.min(1.4, 1 / (waitOf(o, k) + .55 / o.as)) * (GROUP[k.kind] === 'hand' || k.kind === 'proj' ? 1 : 1 + (o.area - 1) * 1.6)); let rules = 1; for (const r of P.rules) rules += .012; for (const w of P.when) for (const s in w.stats) rules += w.stats[s] > 0 ? .0012 * Math.min(60, w.stats[s]) * (s.startsWith('more.') ? 3 : 1) / (1 + o.inc / 200) : 0;
+  const last = (o.life + o.ward * 1.6) / standing(o, guardOf(o.armor, save.lvl)) * (1 + Math.min(.5, o.regen / o.life * 6) + Math.min(.6, o.leech * 5)), extra = 1 + o.speedP * .002 + o.find * .0012 + (o.cdr < 1 ? 0 : -.05) + Math.min(.05, o.mregen / Math.max(1, o.mana) * .5); let suit = 1; if (want) for (const k of SLOTS) { const it = save.gear[k]; if (it?.suit && want.includes(`${it.cls}_${it.suit}`)) suit += .035; } return kill * crit * rules * last ** .72 * extra * suit;
+}
+/** By what share the hero would be better (or worse) with this on: .12 is twelve percent better. */
+export function gain(save, C, it, P0, want) { const old = save.gear[it.slot], a = might(save, C, P0, want); save.gear[it.slot] = it; const b = might(save, C, undefined, want); save.gear[it.slot] = old; return b / Math.max(1e-9, a) - 1; }
 /** What a number of the enemy's level leaves of a blow on this hero, before chance: for screens and for judging gear. */
 export function standing(o, guardShare, elShare = .4) { const a = 1 - guardShare; return a * o.reduce * (1 - elShare + elShare * (1 - o.res / 100)) * (1 - o.evade / 100) * (1 - o.block / 100 * .85); }
 export { ELS, STAT, TOP };

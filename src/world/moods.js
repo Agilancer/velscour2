@@ -13,8 +13,12 @@ export const MOODS = {
   necropolis: { moon: '#cfe0ff', moonK: 3.8, dir: [-.62, .62, -.34], sky: '#5670b4', ground: '#222838', hemi: 2.2, env: 1.1, fog: [.022, .034, .070], low: [.050, .070, .120], mist: 1.7, thick: .14, deep: .09, far: 30, exp: 1.3, back: '#04060f', wet: .45, tint: [1.0, 1.0, 1.02], shade: [.84, .94, 1.18], sat: 1.06, con: 1.12, rim: [.16, .24, .46] },
   // red and violet glass on white marble, gold leaf on all of it
   cathedral: { moon: '#ffd9b0', moonK: 2.0, dir: [-.44, .80, -.30], sky: '#6a4a78', ground: '#3a2018', hemi: 1.3, env: 1.2, fog: [.040, .020, .034], low: [.100, .020, .030], mist: 1.2, thick: .10, deep: .10, far: 30, exp: 1.35, back: '#0c0309', wet: .45, tint: [1.07, .99, .92], shade: [1.0, .92, 1.10], sat: 1.14, con: 1.08, rim: [.26, .12, .22] },
+  // the one warm place: a cold blue dusk that stops at every window
+  hollow: { moon: '#a9c4ff', moonK: 2.7, dir: [-.62, .60, .36], sky: '#566bac', ground: '#3a2c22', hemi: 2.6, env: 1.1, fog: [.024, .034, .062], low: [.040, .048, .078], mist: 1.1, thick: .08, deep: .05, far: 34, exp: 1.5, back: '#070a14', wet: .62, tint: [1.05, 1, .94], shade: [.86, .95, 1.16], sat: 1.10, con: 1.08, rim: [.14, .20, .40] },
   // light that grows
   fungal: { moon: '#7fe8d8', moonK: 1.5, dir: [-.36, .86, -.30], sky: '#2a5f74', ground: '#33183a', hemi: 1.5, env: .9, fog: [.010, .034, .042], low: [.050, .016, .070], mist: 1.8, thick: .15, deep: .11, far: 26, exp: 1.55, back: '#020609', wet: .35, tint: [.98, 1.02, 1.0], shade: [.90, .98, 1.12], sat: 1.22, con: 1.08, rim: [.05, .26, .24] },
+  // a cold clear night torn open at twenty-four metres a second; everything warm is behind glass
+  express: { moon: '#c2d2f4', moonK: 3.2, dir: [-.60, .66, -.42], sky: '#5c6d90', ground: '#3a2c20', hemi: 2.1, env: 1.0, fog: [.030, .038, .054], low: [.060, .072, .098], mist: 1.0, thick: .07, deep: .012, far: 34, exp: 1.4, back: '#04060d', wet: .35, tint: [1.06, 1, .92], shade: [.92, .97, 1.08], sat: 1.06, con: 1.08, rim: [.15, .18, .28] },
   // lit from below by the work
   forge: { moon: '#8fa6e8', moonK: 2.6, dir: [-.40, .84, -.30], sky: '#4a5a8a', ground: '#7a2608', hemi: 1.6, env: 1.1, fog: [.060, .020, .008], low: [.200, .046, .008], mist: 1.5, thick: .12, deep: .12, far: 27, exp: 1.45, back: '#100300', wet: .1, tint: [1.06, 1, .90], shade: [.96, .95, 1.08], sat: 1.04, con: 1.12, rim: [.42, .15, .04], heat: .5 },
   // no smell, no sound, and every colour gone to blue

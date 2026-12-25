@@ -5,11 +5,13 @@
 // stands in the pose the model was made in; from then on the channel hR steers the weapon itself.
 import { paladin, SKIRT } from './creatures.js';
 import { wob } from '../core/math.js';
-import { cut, splice, take, reel, fall, SMALL } from './cuts.js';
+import { cut, splice, take, reel, fall, SMALL, clip, fist } from './cuts.js';
+import { OWN_A } from './own_a.js';
+import { OWN_B } from './own_b.js';
 
-const FING = ['fingL', 'tipL', 'fingR', 'tipR'], fist = (l, r) => ({ fingL: [0, 0, -l], tipL: [0, 0, -l * 1.15], fingR: [0, 0, r], tipR: [0, 0, r * 1.15] });
+const FING = ['fingL', 'tipL', 'fingR', 'tipR'];
 const GRIP = { R: [.02, .14, .99], L: [.02, .14, .99] };
-const P = paladin.clips, clip = (dur, ev, keys, o = {}) => ({ dur, ev, keys, out: .18, ...o });
+const P = paladin.clips;
 
 const COMMON = {
   hurt: P.hurt, pray: P.pray, die: P.die, leap: P.leap, guard: P.guard,
@@ -121,7 +123,9 @@ const MOVES = {
   totem_master: { idle: ['axe/unarmed-idle-looking2', 'beast/breathing-idle'], ...BARE, over: { run: 'axe/unarmed-run-forward' }, keep: { right: [1, 1, .9], hL: .6 }, add: { chest: [3, 0, 0] } },
   slime_lord: { idle: ['beast/breathing-idle', 'beast/idle'], ...BRUTE, keep: { hR: .5, hL: .5 }, rest: .9 },
 };
-export const HEROES = Object.fromEntries(Object.entries(CLASS).map(([k, [s, gait, o = {}]]) => { const S = STYLES[s]; return [k, { style: s, left: S.left, grip2: S.grip2, weapon: S.weapon, tempo: 1, gait, stance: S.stance, runPose: S.runPose, chains: SKIRT, extra: FING, clips: { ...COMMON, ...PLAIN_DO, ...S.clips, ...SCHOOL[FIGHTS[k] || 'magic'] }, moves: MOVES[k], ...o }]; }));
+// OWN[class] = { stance, runPose, gait, moves, clips, grip2, tempo }: each laid over what the style and the school give (own_a.js, own_b.js).
+const OWN = { ...OWN_A, ...OWN_B };
+export const HEROES = Object.fromEntries(Object.entries(CLASS).map(([k, [s, gait, o = {}]]) => { const S = STYLES[s], W = OWN[k] || {}; return [k, { style: s, left: S.left, grip2: W.grip2 ?? S.grip2, weapon: S.weapon, tempo: W.tempo || 1, gait: { ...gait, ...W.gait }, stance: { ...S.stance, ...W.stance }, runPose: { ...S.runPose, ...W.runPose }, chains: SKIRT, extra: FING, clips: { ...COMMON, ...PLAIN_DO, ...S.clips, ...SCHOOL[FIGHTS[k] || 'magic'], ...W.clips }, moves: { ...MOVES[k], ...W.moves }, ...o }]; }));
 /** Townsfolk and anyone else who carries nothing. */
 export const FOLK = { tempo: .9, gait: G({ walk: 1.2, runAt: 3.4, armSwing: .34, sway: 1.4 }), stance: { arms: [.24, -.96, .06], fores: [.04, -.86, .46], hands: [-.05, -.85, .5], ...fist(26, 26) }, chains: SKIRT, extra: FING, clips: { ...COMMON,
   talk: { dur: 2.6, loop: true, fade: .3, keys: [[0, { aR: [.30, -.86, .36], fR: [-.10, .10, .98] }], [.6, { aR: [.42, -.70, .50], fR: [.10, .40, .90], chest: [3, 6, 0], head: [2, 6, 0] }], [1.3, { aR: [.28, -.84, .40], fR: [-.20, .15, .96], head: [6, -4, 0] }], [1.9, { aL: [.42, -.72, .46], fL: [.10, .35, .92], aR: [.30, -.90, .20], head: [-2, 4, 4] }], [2.6, { aL: [.24, -.96, .06], fL: [.04, -.86, .46], aR: [.30, -.86, .36], fR: [-.10, .10, .98], chest: [0, 0, 0], head: [0, 0, 0] }]] },

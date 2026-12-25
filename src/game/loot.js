@@ -33,8 +33,8 @@ export class Loot {
   get find() { const G = this.G; return (G.hero.o?.find || 0) + (G.night?.find || 0); }
   /** What a body leaves behind. */
   from(u) {
-    const G = this.G, h = G.hero, F = u.F, lvl = u.lvl, R = G.rnd, find = this.find; if (Math.random() < (F.boss || u.champion ? 1 : .17)) this.drop(u.x, u.z, { gold: this.coins(4, 11, lvl, F.boss ? 14 : u.champion ? 5 : 1) }); if (Math.random() < (F.boss ? 1 : u.champion ? .5 : .035)) this.drop(u.x, u.z, { flask: 1 });
-    const n = F.boss ? 7 : u.champion ? (u.name ? 3 : 1) : Math.random() < .055 * (1 + find / 100) ? 1 : 0; for (let i = 0; i < n; i++) G.after(F.boss ? .2 + i * .16 : i * .1, () => { const it = makeItem(R, { cls: h.save.cls, lvl, find, min: F.boss ? (i === 0 ? 4 : 2) : u.champion ? (i === 0 ? 2 : 1) : 0 }); this.drop(u.x, u.z, it); });
+    const G = this.G, h = G.hero, F = u.F, lvl = u.lvl, R = G.rnd, find = this.find, one = 1 / (u.many || 1); if (Math.random() < (F.boss || u.champion ? 1 : .19 * one)) this.drop(u.x, u.z, { gold: this.coins(4, 11, lvl, F.boss ? 14 : u.champion ? 5 : 1) }); if (Math.random() < (F.boss ? 1 : u.champion ? .5 : .035 * one)) this.drop(u.x, u.z, { flask: 1 });
+    const n = F.boss ? 7 : u.champion ? (u.name ? 3 : 1) : Math.random() < .055 * one * (1 + find / 100) ? 1 : 0; for (let i = 0; i < n; i++) G.after(F.boss ? .2 + i * .16 : i * .1, () => { const it = makeItem(R, { cls: h.save.cls, lvl, find, min: F.boss ? (i === 0 ? 4 : 2) : u.champion ? (i === 0 ? 2 : 1) : 0 }); this.drop(u.x, u.z, it); });
   }
   /** What was owed for a last blow, a seventh candle, an old grudge. */
   extra(u, i = 0) { const G = this.G; this.drop(u.x, u.z, makeItem(G.rnd, { cls: G.hero.save.cls, lvl: u.lvl, find: this.find + 40, min: u.F?.boss ? 5 - Math.min(2, i) : 3 })); }

@@ -1,0 +1,46 @@
+# The systems
+
+How the big moving parts of the game work together, so that nobody builds one twice or breaks one by tuning another. Why they are as they are: [`RESEARCH.md`](RESEARCH.md).
+
+## Numbers (`src/data/scale.js`)
+Every number that grows with level comes from here, nothing grows by hand elsewhere. `usual(l)` is what a well-kept hero has at level l, `par(l)` what he deals; foes' life follows `par`, their bite follows `bite`,
+armour counts against the *foe's* level (`guardOf`). So an ordinary fight lasts as long at 90 as at 9, and good gear is felt as being ahead of the curve.
+Check: `node tools/tests/scale.mjs` (curves), `tools/tests/balance.js` / `bal.sh` (real play).
+
+## Nights and Laws (`src/data/nights.js`, `src/game/laws.js`)
+A place walked again is its next **Night**: foes a few levels up (`night()` in scale.js) and, from the second on, one or more **Laws**, each a thing everybody there does ("One of Them Sings: while the singer stands, the others barely feel you").
+Sixteen Laws, sixteen different answers from the player; never only a bigger number. A Law pays in find, gold and experience (`payOf`). Which Laws go together is `lawful`. Its guardian has learnt something too (`BOSS`).
+A new Law: a line in LAWS, its work in laws.js, `not` for what it must not meet, then watch it with `?go&area=<id>&night=<n>&laws=<id>.<id>`.
+
+## The Duel (`game.js` `duel()`)
+Against a guardian: half as much again for whoever dares to stand within 2.3 m, and it **hardens** against a skill that lands again and again (fades in seconds), so a rotation beats one button. `DUEL` in scale.js evens out the classes.
+Goal: 60 to 110 seconds at any level, on any Night, for all twenty.
+
+## The Horde
+How many come at once follows `horde(l)`; foes of a pack spread, wait and take turns; many small ones are worth one big one in experience (`u.many`).
+
+## The Vigil (`src/live/`)
+What there is to do for somebody who only watches. Nothing is needed, nothing is lost by leaving it alone, whoever joins in gets a little more; the hero does a fair part by himself.
+A small thing every ten or twenty seconds, a choice every minute, something odd now and then, never on the clock (`beat()` is never twice the same).
+| | |
+|---|---|
+| Vermin (`vermin.js`, `species.js`) | 24 gilded, waxen, burning, bookish animals cross the picture; a tap catches one; a book remembers and pays for good |
+| Souls, the last blow, the parry, the stopped heart, the one that got away (`fight.js`) | in the fight itself |
+| Horns (`horns.js`) | twelve want to come in; one grows out of the hero's head and does as it does for a while |
+| Black candles, the chest that chews (`rites.js`) | things that stand and wait |
+| The Reckoning (`reckoning.js`) | nine small debts to a place, paid in rows |
+How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`.
+
+## Herrington Hollow (`src/world/town.js`, `src/live/folk.js`, `src/data/hollow.js`, `src/ui/shop.js`)
+
+The town, laid out by hand, about 70 m square, shut all round. Eleven keepers trade (buy, sell, raise, reroll, wounds, gambling and more), each with a panel; named folk walk their rounds, talk and mind the puddles. On auto the hero visits whoever has something for them,
+about 50 seconds in all, and leaves by the portal. Way in: the door "Home, to the Hollow" after a guardian. `tools/tests/town.js` floods the ground on many seeds to prove there is no gap in the wall.
+
+## The tree of nails, relics, builds
+`src/data/tree.js` (nodes and what they do), `tree_at.js` (where), `src/ui/godtree.js` (the picture: a dead god, pinned), `src/data/relics.js` (60 relics that change how a skill works), `src/data/builds.js` (80 builds, four per class,
+each with the way through the tree, the skills and the gear that make it). Auto-play spends points along the chosen build. Check: `tools/tests/tree.mjs`, `builds.mjs`.
+
+## Bodies (`src/anim/`)
+`heroes.js` puts a hero together: COMMON < style < school < **OWN** (`own_a.js`, `own_b.js`: what this class does that nobody else does; add there first).
+`rig.js` does what no clip needs to know: feet stay, cloth hangs, both hands stay on a great sword (`hold`), the palm turns up under what hovers (`offer`), a haft does not cross the face (`clearFace`), the dead sink until the floor holds them (`falling`, `limp`).
+`body.js` lets dead hands go (`letGo`, `tumble`). A clip called `die*` needs an event `'fall'`: that is when the weight comes down.

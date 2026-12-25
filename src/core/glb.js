@@ -5,6 +5,7 @@ import * as THREE from 'three';
 const TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
 const SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
 const cache = new Map();
+let relief;                                                                    // assets/models/relief.json (tools/forge/relief.py): whose creases are drawn the other way up
 
 async function bitmap(blob, max) {
   const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
@@ -27,7 +28,8 @@ export function loadGLB(url, { maxTex = 0, aniso = 4 } = {}) {
 }
 
 async function read(url, maxTex, aniso) {
-  const res = await fetch(url);
+  const at = url.lastIndexOf('/') + 1; relief ||= fetch(`${url.slice(0, at)}relief.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const [res, flips] = await Promise.all([fetch(url), relief]);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   const buf = await res.arrayBuffer(), dv = new DataView(buf), n = dv.getUint32(12, true);
   const g = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), bin = 20 + n + 8;
@@ -44,6 +46,7 @@ async function read(url, maxTex, aniso) {
   const prim = g.meshes[0].primitives[0], geo = new THREE.BufferGeometry(), A = prim.attributes;
   const NAMES = { POSITION: 'position', NORMAL: 'normal', TANGENT: 'tangent', TEXCOORD_0: 'uv', JOINTS_0: 'skinIndex', WEIGHTS_0: 'skinWeight', _REGION: 'region', _SLOT: 'slot', _AO: 'ao' };
   for (const k in A) geo.setAttribute(NAMES[k], attr(A[k]));
+  const turn = flips[url.slice(at, -4)]; if (turn && turn[0] === buf.byteLength && geo.attributes.tangent) { const t = geo.attributes.tangent.array, f = (a, n) => { for (let i = a * 4 + 3, e = (a + n) * 4; i < e; i += 4) t[i] = -t[i]; }; if (turn.length < 2) f(0, t.length / 4); else for (let i = 1; i < turn.length; i += 2) f(turn[i], turn[i + 1]); }
   geo.setIndex(attr(prim.indices));
   const mn = g.accessors[A.POSITION].min, mx = g.accessors[A.POSITION].max;
   geo.boundingBox = new THREE.Box3(new THREE.Vector3(...mn), new THREE.Vector3(...mx)); geo.boundingSphere = geo.boundingBox.getBoundingSphere(new THREE.Sphere());
@@ -59,7 +62,7 @@ async function read(url, maxTex, aniso) {
     for (const j of J) bones.push({ name: g.nodes[j].name, parent: at.has(parent.get(j)) ? at.get(parent.get(j)) : -1, pos: g.nodes[j].translation });
     g.nodes.forEach((nd, i) => { if (nd.name && nd.name[0] === '@') points[nd.name.slice(1)] = { bone: at.get(parent.get(i)), pos: nd.translation }; });
   }
-  return { url, geo, bones, points, tex, extras, cutout: m.alphaMode === 'MASK', height: extras.height || 1.8 };
+  return { url, geo, bones, points, tex, extras, cutout: m.alphaMode === 'MASK', open: /\*$/.test(g.asset?.generator || ''), height: extras.height || 1.8 };
 }
 
 /** A posable copy: a SkinnedMesh sharing the geometry, with its own bones. */

@@ -1,5 +1,7 @@
 // The repertoire: strikes, casts, roars and leaps cut out of recorded motion (motion.js). A cut is [move, from, moment, to, how it goes], in seconds of the
 // recording; the moment is when the blow lands or the spell leaves. cut() makes a clip of one, splice() joins the wind-up of one to the release of another.
+/** A clip written by hand, and a fist closed so far (degrees, left and right). */
+export const clip = (dur, ev, keys, o = {}) => ({ dur, ev, keys, out: .18, ...o }), fist = (l, r) => ({ fingL: [0, 0, -l], tipL: [0, 0, -l * 1.15], fingR: [0, 0, r], tipR: [0, 0, r * 1.15] });
 export const CUTS = {
   // one hand, steel
   hew: ['sword/slash', .36, .67, 1.05, 'cut'], reap: ['sword/slash3', .52, .80, 1.22, 'back'], lowcut: ['sword/slash5', .32, .60, .95, 'low'], wheel: ['sword/attack2', .06, .60, .98, 'spin'], scythe: ['sword/attack3', .18, .77, 1.35, 'spin'], pommel: ['sword/attack4', .04, .27, .70, 'down'],

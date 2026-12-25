@@ -1,0 +1,14 @@
+// The architecture alone, every land, in plain light: no foes, no fog, no fight. For looking at walls, corners, bridges and edges.
+//   node tools/review/arch.js <outdir> [places=a,b] [seed=3] [at=corner,bridge,room] [zoom=1.5] [size=900x640] [dark=1: the game's own light]
+const { open } = require('../tests/lib'), path = require('path'), fs = require('fs'); const [,, dir, ...R] = process.argv, a = Object.fromEntries(R.map((s) => s.split('='))), [w, h] = (a.size || '900x640').split('x').map(Number); fs.mkdirSync(dir, { recursive: true });
+(async () => {
+  const o = await open({ viewport: { width: w, height: h } }), P = o.page, first = (a.places || 'ruined_temple').split(',')[0]; await P.goto(`${o.url}?go&whole&class=paladin&seed=${a.seed || 3}&q=mid&area=${first}`); await P.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 100000 });
+  for (const pl of (a.places || 'ruined_temple').split(',')) {
+    const spots = await P.evaluate(async ([pl, seed, first, dark]) => {
+      const G = APP.G, st = G.stage; APP.hold = true; document.querySelector('#ui').style.display = 'none'; if (pl !== first) await G.load(G.hero.save, { seed, area: pl }); for (const f of G.foes.slice()) f.body.root.visible = false; G.packs.length = 0; G.hero.body.root.visible = false; if (!dark) { st.moon.intensity = 2.6; st.hemi.intensity = 2.2; st.hemi.groundColor.set('#6a6a70'); st.hemi.color.set('#aab4c8'); const F = st.post.mFog.uniforms.uF.value; F.set(.01, 0, .06, 90); st.post.mOut.uniforms.uExp.value = 1.25; }
+      const A = G.A, U = 4, out = {}, seen = (n) => A.rooms.find((r) => r.role === n) || A.rooms[1]; const ed = (t) => { let best = null, m = 1e9; for (let j = 0; j < A.H; j++) for (let i = 0; i < A.W; i++) if (t(i, j)) { const d = Math.abs(i - A.W / 2) + Math.abs(j - A.H / 2); if (d < m) { m = d; best = [(i + .5) * U, (j + .5) * U]; } } return best; }, f = (i, j) => A.floor(i, j);
+      out.corner = ed((i, j) => f(i, j) && !f(i + 1, j) && !f(i, j + 1)); out.bridge = ed((i, j) => A.at(i, j) === 1001); out.way = ed((i, j) => A.at(i, j) === 1000 && !f(i, j + 2)); const r = seen('main'); out.room = [r.cx, r.cz]; const b = seen('boss'); out.boss = [b.cx + 5, b.cz + 5]; out.start = [A.start.x, A.start.z]; return out; }, [pl, +(a.seed || 3), first, !!a.dark]);
+    for (const s of (a.at || 'corner,bridge,room').split(',')) { if (!spots[s]) continue; await P.evaluate(([x, z, zoom]) => { const G = APP.G, st = G.stage; st.zoom = zoom; st.pitch = .9; st.aim.set(x, 0, z); st.at.copy(st.aim); G.build.refresh(); G.build.update(.02, x, z); st.age(.02); st.hero = null; st.watch(1e4, 0, 1e4); st.post.render(st.S, st.C, st.lights, .02); }, [...spots[s], +(a.zoom || 1.5)]); await P.screenshot({ path: path.join(dir, `${pl}_${s}${a.tag || ''}.png`), timeout: 60000 }); }
+    console.log(pl, JSON.stringify(spots));
+  } console.log('errors', o.errors.length, o.errors[0] || ''); await o.close();
+})();

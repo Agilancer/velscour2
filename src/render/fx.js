@@ -43,11 +43,11 @@ export class Particles {
     }
   }
   update(dt) {
-    const P = this.P, out = this.q.buf.array; let j = 0;
+    const P = this.P, out = this.q.buf.array, W = (this.wind || 0) * dt; let j = 0;                       // wind: on a train everything loose goes back along it
     for (let k = 0; k < this.n; k++) {
       const i = k * 24; P[i + 12] += dt; const life = P[i + 13], t = P[i + 12] / life;
       if (t >= 1) { this.n--; const l = this.n * 24; if (l !== i) for (let c = 0; c < 24; c++) P[i + c] = P[l + c]; k--; continue; }
-      const dr = P[i + 17] ? Math.exp(-P[i + 17] * dt) : 1, land = P[i + 22]; P[i + 3] *= dr; P[i + 4] = P[i + 4] * dr - P[i + 16] * dt; P[i + 5] *= dr; P[i] += P[i + 3] * dt; P[i + 1] += P[i + 4] * dt; P[i + 2] += P[i + 5] * dt; P[i + 18] += P[i + 19] * dt;
+      const dr = P[i + 17] ? Math.exp(-P[i + 17] * dt) : 1, land = P[i + 22]; P[i + 3] = P[i + 3] * dr + (W && P[i + 16] < 8 ? W : 0); P[i + 4] = P[i + 4] * dr - P[i + 16] * dt; P[i + 5] *= dr; P[i] += P[i + 3] * dt; P[i + 1] += P[i + 4] * dt; P[i + 2] += P[i + 5] * dt; P[i + 18] += P[i + 19] * dt;
       if (land && P[i + 1] < .03 && P[i + 4] < 0) { const fl = this.floor(P[i], P[i + 2]); if (P[i + 1] < fl + .03) { if (land === 2) { if (this.onLand) this.onLand(P[i], P[i + 2], P[i + 3], P[i + 5], P[i + 6]); P[i + 12] = life; } else if (land === 3) { P[i + 1] = fl + .03; P[i + 4] *= -.38; P[i + 3] *= .6; P[i + 5] *= .6; P[i + 19] *= .5; } else { P[i + 1] = fl + .03; P[i + 3] = P[i + 4] = P[i + 5] = P[i + 16] = 0; P[i + 19] = 0; P[i + 20] = 0; } } }
       const f = P[i + 23], al = P[i + 11] * (t < f ? t / f : 1 - ((t - f) / (1 - f)) ** 2), e = 1 - (1 - t) ** 2;
       out[j++] = P[i]; out[j++] = P[i + 1]; out[j++] = P[i + 2]; out[j++] = P[i + 6] + (P[i + 7] - P[i + 6]) * e; out[j++] = P[i + 3]; out[j++] = P[i + 4]; out[j++] = P[i + 5]; out[j++] = P[i + 18]; out[j++] = P[i + 8]; out[j++] = P[i + 9]; out[j++] = P[i + 10]; out[j++] = al; out[j++] = P[i + 14]; out[j++] = P[i + 20]; out[j++] = P[i + 15]; out[j++] = P[i + 21];

@@ -3,6 +3,9 @@
 //   vermin.js  what runs across the picture     fight.js  souls, the last blow, the parry, the stopped heart, the one that got away
 //   horns.js   the twelve who want to come in   rites.js  black candles, the chest that chews        reckoning.js  nine debts to a place
 // The game calls: begin (a place is ready), clear (it is left), update, emit (something happened), tap and drag (a finger), draw (over the picture, on the HUD's canvas).
+import { PLACES, WAY, HOME, onward, open, fallen, baseOf } from '../data/places.js';
+import { homeward } from '../game/trade.js';
+import { lawsOf, payOf, pays } from '../data/nights.js';
 import { Vermin } from './vermin.js';
 import { Souls, Brink, Parry, Beat, Nemesis } from './fight.js';
 import { Horns } from './horns.js';
@@ -20,7 +23,7 @@ export class Vigil {
   /** Whether there is a hand at all just now. */
   get active() { return this.idle < 18; }
   act() { this.idle = 0; }
-  begin() { this.horns.bind(this.G.hero); this.weigh(); for (const p of this.parts) p.begin?.(); this.ready = true; }
+  begin() { this.horns.bind(this.G.hero); this.weigh(); if (this.G.place.town) return;                  /* nothing to hunt at home */ for (const p of this.parts) p.begin?.(); this.ready = true; }
   clear() { this.ready = false; for (const p of this.parts) p.clear?.(); this.asks.length = 0; this.now = null; this.G.hud?.ask?.(null); }
   // ------------------------------------------------------------------------------------------- what the book is worth
   weigh() { const S = this.stats = {}, b = this.s.book; for (const q of SPECIES) { const n = Math.max(0, stepOf(b[q.id] || 0) - 1); if (n) S[q.keep[0]] = (S[q.keep[0]] || 0) + q.keep[1] * n; } this.G.hero.recalc?.(); }
@@ -33,6 +36,12 @@ export class Vigil {
   ask(q) { const h = this.G.hero, m = this.mood.ask; if (m === 0 || (m === 1 && q.id !== 'horns' && !q.must)) { q.options[q.usual || 0].go(); return; } this.asks.push(q); if (!this.now) this.put(); return h; }
   put() { const q = this.now = this.asks.shift() || null; if (q) { q.left = q.sec; q.at = 0; } this.G.hud?.ask?.(q); }
   answer(i, byHand = true) { const q = this.now; if (!q) return; if (byHand) this.act(); const o = q.options[i]; this.now = null; this.G.hud?.asked?.(q, i, byHand); if (this.asks.length) this.G.after(.4, () => !this.now && this.put()); o.go(); }
+  /** What the guardian leaves is three doors. On, again, or somewhere it should not lead. */
+  doors() {
+    const G = this.G, s = G.hero.save, at = G.place.id, D = fallen(s), say = (id, n) => { const L = lawsOf(id, n), p = payOf(L); return n < 2 ? `Level ${baseOf(s, id)}. It has no Laws yet` : `Night ${n}. ${L.map((l) => l.name).join(', ')}. ${pays(p)}`; }, next = onward(at), opt = (id, late, o) => ({ ...o, line: say(id, (D[id] || 0) + 1 + late), go: () => { G.chosen = { id, late }; } });
+    const L = [opt(next, 0, { name: PLACES[next].name, css: '#ffd98a' }), opt(at, 0, { name: 'Down again', css: '#ff7a5a' })], far = WAY.filter((id) => id !== at && id !== next && open(s, id)); if (far.length) { const id = far[(Math.random() * far.length) | 0]; L.push(opt(id, 2, { name: 'The wrong door', css: '#b48cff' })); L[2].line = `${PLACES[id].name}, two Nights too late. ${pays(payOf(lawsOf(id, (D[id] || 0) + 3)))}`; }
+    L.push({ name: 'Home, to the Hollow', css: '#ffc46a', line: homeward(s) || 'Light in the windows, and somebody to complain to', go: () => { G.chosen = { id: HOME }; } }); this.ask({ id: 'doors', must: true, title: L.length > 3 ? 'Four doors' : 'Three doors', css: '#ffb48a', sec: 9, usual: homeward(s) ? L.length - 1 : 0, options: L });
+  }
   // ------------------------------------------------------------------------------------------- words
   note(title, line, kind, id) { this.G.hud?.note?.(title, line, kind, id); }
   /** Said once, the first time it could be of use, and once more if nothing came of it. */

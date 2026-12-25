@@ -1,0 +1,84 @@
+// The sides of a floor that the camera looks across: always a wall there, low enough to see over. What kind is the kit's own affair (kit.rail):
+//   merlon    a parapet with teeth, some of them knocked out        coping    a parapet under a run of long capstones, with piers
+//   baluster  a stone balustrade                                    rock      a ridge of living rock
+//   hex       broken basalt columns                                 iron      railings on a plinth, round a burial ground (open country: no foundations)
+// Never a gap: where a stretch has fallen, its stump and its rubble still stand. Below, the foundations go down into the dark. Cut into blocks of 24 m, so that
+// what is out of sight is not drawn.
+import * as THREE from 'three';
+import { U } from './gen.js';
+import { rng, noise2 as wave, clamp, lerp, sstep } from '../core/math.js';
+
+const noise2 = (x, y) => .5 + .5 * wave(x, y), N3 = (x, y, z) => noise2(x * .9 + y * .37 + 3, z * .9 - y * .61 + 11), BLOCK = 24, h = U / 2;
+export const railOf = (kit) => (kit.open ? (kit.open.rail === 'iron' ? 'iron' : 'coping') : 0) || kit.rail || (kit.brick === 'ashlar' ? 'coping' : 'rock');
+
+/** One lump of the mesh, with flat boxes and rounded sheets put into it. */
+class Clay {
+  constructor() { this.P = []; this.N = []; this.I = []; }
+  quad(a, b, c, d, n) { const o = this.P.length / 3; this.P.push(...a, ...b, ...c, ...d); for (let k = 0; k < 4; k++) this.N.push(...n); this.I.push(o, o + 1, o + 2, o, o + 2, o + 3); }
+  /** A block in the frame of an edge: u along it, v outwards, y up. `tip` draws its top in. */
+  box(f, u0, u1, v0, v1, y0, y1, tip = 0, foot = false) {
+    const p = (u, v, y) => [f.x + f.tx * u + f.nx * v, y, f.z + f.tz * u + f.nz * v], e = tip, up = e / Math.max(.02, y1 - y0), l = Math.hypot(1, up), n = [f.nx / l, up / l, f.nz / l], t = [f.tx / l, up / l, f.tz / l], neg = ([a, b, c]) => [-a, b, -c];
+    this.quad(p(u0, v1, y0), p(u1, v1, y0), p(u1 - e, v1 - e, y1), p(u0 + e, v1 - e, y1), n); if (!foot) this.quad(p(u1, v0, y0), p(u0, v0, y0), p(u0 + e, v0 + e, y1), p(u1 - e, v0 + e, y1), neg(n)); this.quad(p(u1, v1, y0), p(u1, v0, y0), p(u1 - e, v0 + e, y1), p(u1 - e, v1 - e, y1), t); this.quad(p(u0, v0, y0), p(u0, v1, y0), p(u0 + e, v1 - e, y1), p(u0 + e, v0 + e, y1), neg(t)); if (!foot) this.quad(p(u0 + e, v1 - e, y1), p(u1 - e, v1 - e, y1), p(u1 - e, v0 + e, y1), p(u0 + e, v0 + e, y1), [0, 1, 0]);
+  }
+  /** A sheet of points, smooth over its whole face. at(i, j) gives the place of a point. */
+  sheet(nu, nv, at) {
+    const o = this.P.length / 3, Q = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) Q.push(at(i, j)); const q = (i, j) => Q[j * (nu + 1) + i];
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const a = at(i - .5, j), b = at(i + .5, j), c = at(i, Math.max(0, j - .5)), d = at(i, Math.min(nv, j + .5)), x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], y = [d[0] - c[0], d[1] - c[1], d[2] - c[2]], n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], l = Math.hypot(...n) || 1; this.P.push(...q(i, j)); this.N.push(n[0] / l, n[1] / l, n[2] / l); }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = o + j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; this.I.push(a, b, d, a, d, c); }
+  }
+  /** An upright prism of n sides, its top a little askew. */
+  prism(x, z, rad, y0, y1, n, turn, ax = 0, az = 0, thin = 1, lid = true) { const R = []; for (let k = 0; k < n; k++) { const a = turn + k / n * 6.2832; R.push([Math.cos(a), Math.sin(a)]); } const top = (c, s) => y1 + (c * ax + s * az) * rad; for (let k = 0; k < n; k++) { const [c0, s0] = R[k], [c1, s1] = R[(k + 1) % n], m = Math.hypot(c0 + c1, s0 + s1), t = thin * rad; this.quad([x + c1 * rad, y0, z + s1 * rad], [x + c0 * rad, y0, z + s0 * rad], [x + c0 * t, top(c0, s0), z + s0 * t], [x + c1 * t, top(c1, s1), z + s1 * t], [(c0 + c1) / m, 0, (s0 + s1) / m]); } if (!lid) return; const o = this.P.length / 3; for (const [c, s] of R) { this.P.push(x + c * rad * thin, top(c, s), z + s * rad * thin); this.N.push(0, 1, 0); } for (let k = 1; k < n - 1; k++) this.I.push(o, o + k + 1, o + k); }
+  geometry() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3)); g.setIndex(this.I); g.computeBoundingSphere(); return g; }
+}
+
+/** How much of the parapet still stands here, 0 to 1: long whole stretches, short fallen ones, the same from both sides of a joint. */
+const whole = (x, z) => sstep(.74, .66, noise2(x * .21 + 40, z * .21 + 9));
+
+const RAILS = {
+  coping(C, f, r, low) {
+    const H = low ? .46 : .74; body(C, f, r, H, .5); let u = -h; while (u < h - .02) { const w = Math.min(h - u, r.range(.9, 1.45)), x = f.x + f.tx * (u + w / 2), z = f.z + f.tz * (u + w / 2); if (whole(x, z) > .55) { const y = H + r.range(-.012, .012); C.box(f, u + .012, u + w - .012, -.40, .20, y, y + .13, .035); } u += w; }
+  },
+  merlon(C, f, r, low) {
+    if (low) return RAILS.coping(C, f, r, low); const H = .56; body(C, f, r, H, .5); for (let k = 0; k < 4; k++) { const u = -h + k + .16, w = .68, k2 = whole(f.x + f.tx * (u + .34), f.z + f.tz * (u + .34)); if (k2 < .4) continue; const t = r.chance(.16) ? r.range(.10, .22) : .40 + r.range(-.02, .02); C.box(f, u, u + w, -.30, .10, H - .01, H + t, .01); if (t > .3) C.box(f, u - .04, u + w + .04, -.35, .15, H + t, H + t + .09, .05); }
+  },
+  baluster(C, f, r, low) {
+    const H = low ? .58 : .82; C.box(f, -h, h, -.32, .12, -.35, .22, .02); for (let k = 0; k < 10; k++) { const u = -h + .2 + k * .4, x = f.x + f.tx * u - f.nx * .1, z = f.z + f.tz * u - f.nz * .1, q = whole(x, z); if (q < .5 && r.chance(.6)) { C.prism(x, z, .085, .2, .28 + r() * .2, 5, r() * 6, .5, .3); continue; } C.prism(x, z, .062, .21, .34, 6, 0, 0, 0, 1.55); C.prism(x, z, .096, .34, H - .12, 6, 0, 0, 0, .58); C.prism(x, z, .056, H - .13, H, 6, 0, 0, 0, 1.5); }
+    let u = -h; while (u < h - .02) { const w = Math.min(h - u, r.range(1.1, 1.6)), q = whole(f.x + f.tx * (u + w / 2), f.z + f.tz * (u + w / 2)); if (q > .5) { C.box(f, u + .01, u + w - .01, -.33, .13, H, H + .15, .035); C.box(f, u + .01, u + w - .01, -.24, .04, H + .15, H + .2, .02); } u += w; }
+  },
+  rock(C, f, r, low) {
+    const P = [[-.62, -.10], [-.52, .24], [-.36, .72], [-.14, 1], [.12, .94], [.34, .55], [.44, -.3], [.40, -2.4], [.8, -6], [1.2, -14]], hi = low ? .42 : .92, line = (x, z) => .56 + .72 * noise2(x * .9 + 5, z * .9 + 2) + .22 * noise2(x * 2.7, z * 2.7 + 8);
+    C.sheet(12, P.length - 1, (i, j) => { const u = h - i / 12 * U, a = Math.floor(j), b = Math.min(P.length - 1, a + 1), t = j - a, v = lerp(P[a][0], P[b][0], t), y = lerp(P[a][1], P[b][1], t), x = f.x + f.tx * u + f.nx * v, z = f.z + f.tz * u + f.nz * v, H = hi * line(f.x + f.tx * u, f.z + f.tz * u), k = (N3(x * 1.7, y * 1.7, z * 1.7) - .5) * .34 + (N3(x * 4.1, y * 4.1, z * 4.1) - .5) * .13, d = y < -.05 && v < 0 ? 0 : 1; return [x + f.nx * k * d, y > 0 ? y * H + k * .25 * d : y, z + f.nz * k * d]; });
+  },
+  iron(C, f, r, low, B) {
+    C.box(f, -h, h, -.16, .16, -.2, .30, .03); const q = whole(f.x + 3, f.z + 3) > .4, lean = q ? 0 : r.range(-.16, .16); for (const y of [.46, 1.18]) B.box(f, -h, h, -.018 + lean * y, .018 + lean * y, y, y + .045);
+    for (let k = 0; k < 20; k++) { const u = -h + .1 + k * .2, x = f.x + f.tx * u, z = f.z + f.tz * u, H = 1.36 + (k % 5 === 2 ? .16 : 0) + r.range(-.02, .02), t = q ? 0 : lean; if (!q && r.chance(.22)) continue; const w = .02, X = x + f.nx * t, Z = z + f.nz * t; B.prism(X, Z, w, .28, H, 3, .5, 0, 0, 1, false); B.prism(X, Z, w * 2.2, H - .02, H + .16, 3, .5, 0, 0, .05, false); }
+  },
+  hex(C, f, r, low) {
+    for (let row = 0; row < 2; row++) for (let k = 0; k < 8; k++) { const u = -h + (k + (row ? .5 : 0) + .02) * .5, v = row ? .20 : -.22, x = f.x + f.tx * u + f.nx * v, z = f.z + f.tz * u + f.nz * v, n = noise2(x * .8 + 3, z * .8 + 6), H = (low ? .5 : 1) * clamp(.42 + n * 1.0 + r.range(-.18, .22) - row * .14, .34, 1.5); C.prism(x, z, .30 + r() * .02, row ? -14 : -.1, H, 6, f.nx ? 0 : .5236, r.range(-.22, .22), r.range(-.22, .22), .97); }
+  },
+};
+/** The body of a parapet: courses of stone, whole or fallen to a stump that is never less than knee high. */
+function body(C, f, r, H, step) {
+  let u = -h; while (u < h - .02) { const w = Math.min(h - u, step * r.range(.8, 1.3)), q = whole(f.x + f.tx * (u + w / 2), f.z + f.tz * (u + w / 2)), y = q > .55 ? H : lerp(.26, H * .8, q) + r.range(-.05, .1); if (q > .55) { let e = u + w; while (e < h - .02) { const w2 = Math.min(h - e, step); if (whole(f.x + f.tx * (e + w2 / 2), f.z + f.tz * (e + w2 / 2)) <= .55) break; e += w2; } C.box(f, u, e, -.30, .10, -.35, H); u = e; } else { C.box(f, u + .008, u + w - .008, -.30 + r.range(-.02, .02), .10 + r.range(-.02, .02), -.35, y, .02); u += w; } }
+}
+/** Where a run turns or ends: something thicker that closes the corner. */
+const ENDS = {
+  pier(C, f, r, low, top) { const H = low === true ? .72 : top; C.box(f, -.34, .34, -.44, .24, -.35, .18, .03); C.box(f, -.28, .28, -.38, .18, .18, H, .02); C.box(f, -.36, .36, -.46, .26, H, H + .13, .03); C.box(f, -.30, .30, -.40, .20, H + .13, H + .30, .22); if (low !== 'open') C.box(f, -.42, .42, -.3, .4, -14, -.3, .05, true); },
+  boulder(C, f, r, low) { const R = low ? .5 : .72, H = low ? .55 : r.range(.85, 1.35); C.sheet(10, 6, (i, j) => { const a = -i / 10 * 6.28318, t = Math.min(1, j / 6), q = Math.cos(t * 1.57) ** .6, c = Math.cos(a), s = Math.sin(a), n = 1 + (N3(f.x + c * 1.4, t * 3, f.z + s * 1.4) - .5) * .7; return [f.x - f.nx * .1 + c * R * q * n, -.3 + (H + .3) * Math.sin(t * 1.57) * (.8 + .4 * noise2(f.x, f.z)), f.z - f.nz * .1 + s * R * q * n]; }); },
+  stack(C, f, r, low) { for (let k = 0; k < 7; k++) { const a = k * 1.0472, q = k === 6 ? 0 : .5; C.prism(f.x + Math.cos(a) * q - f.nx * .05, f.z + Math.sin(a) * q - f.nz * .05, .30, -14, (low ? .5 : 1) * (k === 6 ? r.range(1.4, 1.9) : r.range(.6, 1.4)), 6, .5236, r.range(-.3, .3), r.range(-.3, .3), .96); } },
+};
+const END = { iron: ['pier', 1.42],  coping: ['pier', 1.02], merlon: ['pier', 1.16], baluster: ['pier', 1.06], rock: ['boulder'], hex: ['stack'] };
+
+/** Every low wall of an area, as geometry in blocks. */
+export function edges(A, seed) {
+  const r = rng(seed + 5), blocks = new Map(), kind = railOf(A.kit), clay = (x, z, w = '') => { const k = w + Math.floor(x / BLOCK) + ',' + Math.floor(z / BLOCK); if (!blocks.has(k)) blocks.set(k, new Clay()); return blocks.get(k); }, frame = (x, z, d) => { const f = { x, z, nx: d === 0 ? -1 : d === 2 ? 1 : 0, nz: d === 1 ? -1 : d === 3 ? 1 : 0 }; f.tx = f.nz; f.tz = -f.nx; return f; }, joints = new Map();
+  for (const e of A.fronts) {
+    const f = frame(e.x, e.z, e.d), C = clay(e.x, e.z), low = !!e.bridge; RAILS[kind](C, f, r, low, kind === 'iron' ? clay(e.x, e.z, 'iron') : null);
+    if (e.d > 1 && !e.open && kind !== 'rock' && kind !== 'hex') { const p = (u, v, y) => [f.x + f.tx * u + f.nx * v, y, f.z + f.tz * u + f.nz * v]; C.quad(p(-h, .7, -14), p(h, .7, -14), p(h, .1, -.2), p(-h, .1, -.2), [f.nx * .99, .05, f.nz * .99]); for (const u of [-1, 1]) C.box(f, u - .34, u + .34, 0, .42, -14, r.range(-1.1, -.7), .1); for (let k = 0; k < 3; k++) { const u = r.range(-h, h - 1), y = -r.range(.8, 4); C.box(f, u, u + r.range(.5, 1), 0, r.range(.25, .4), y - .4, y); } }
+    for (const s of [-1, 1]) { const x = e.x + f.tx * h * s, z = e.z + f.tz * h * s, k = x + '|' + z, j = joints.get(k); if (j) j.n.push([e.d, low]); else joints.set(k, { x, z, n: [[e.d, low]] }); }
+  }
+  // a pier or a boulder at every end and corner, and now and then along a straight run
+  const [what, top] = END[kind], posts = new Set(A.posts.map((p) => `${Math.round(p.x)}|${Math.round(p.z)}`)); let n = 0;
+  for (const j of joints.values()) { const straight = j.n.length === 2 && j.n[0][0] === j.n[1][0], tall = posts.has(`${j.x}|${j.z}`); if (tall || (straight && (kind === 'rock' || kind === 'hex' || (j.x + j.z) / U % 2))) continue; const d = j.n[0][0]; n++; ENDS[what](clay(j.x, j.z), frame(j.x, j.z, d), r, A.open ? 'open' : j.n.every((q) => q[1]), top); }
+  return { list: [...blocks].map(([k, c]) => { const g = c.geometry(); g.userData.iron = k.startsWith('iron'); return g; }), kind, ends: n, joints };
+}

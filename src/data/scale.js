@@ -44,8 +44,13 @@ export function night(base, n) {
 export const toil = (l) => 1.7 + 2.1 * (1 - Math.exp(-(l - 1) / 9)) + .5 * s(l), temper = (l) => 2.2 + 5.0 * (1 - Math.exp(-(l - 1) / 10)) + 3.4 * s(l);
 export const foeLife = (hp, lvl, N, boss) => hp * (boss ? 1.05 + .75 * (1 - Math.exp(-(lvl - 1) / 12)) : toil(lvl)) * par(lvl) * (N?.life || 1), foeBite = (dmg, lvl, N, boss) => dmg * (boss ? 1.3 + .35 * s(lvl) : temper(lvl)) * bite(lvl) * (N?.bite || 1);   // a guardian already has a guardian's life and arm: about a minute and a half, and three clean hits
 
+/** How many come where one would do: the packs of the kits are multiplied by this, and each of the crowd is that much less trouble and worth that much less. Marked ones and guardians are not of the crowd. */
+export const horde = (l) => 1.2 + .7 * (1 - Math.exp(-(l - 1) / 9));
+
 // ------------------------------------------------------------------------------------------------ things
 /** Percentages on gear rise in a straight line; flat amounts follow their curve. */
+/** What each class needs to end a duel with a guardian in the same time as the others: measured in play (tools/tests/fight.js), nothing else. */
+export const DUEL = { lancer: .8, boomerang_knight: .9, arcane_sorcerer: .92, gunner: .92, rogue: 1.45, totem_master: 1.35, paladin: 1.3, death_knight: 1.3, slime_lord: 1.25, bard: 1.15, wizard: 1.1, barbarian: 1.12, carrion_witch: 1.12 };
 export const LINE = (a, g, l) => a + g * (Math.min(TOP, l) - 1);
 /** Each forging (+1 to +20) adds this share to everything on the piece. */
 export const forged = (up) => 1 + .035 * (up || 0);

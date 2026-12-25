@@ -764,6 +764,40 @@
    "status": "SUCCEEDED"
   }
  },
+ "coal_wraith": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2af68-234c-7225-a689-3c255b91a447",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2af69-db98-72f3-b228-6bbd4637a404",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2af6a-7382-7210-a711-5656a1c48435",
+   "status": "SUCCEEDED"
+  }
+ },
+ "dead_letter": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2aed0-e489-7695-89fc-3f6190a3725c",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 30,
+   "id": "01a2aed3-93bf-773d-bac1-d3e23663016d",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2aed4-b87b-7496-97fd-ec3aa56fe6c5",
+   "status": "SUCCEEDED"
+  }
+ },
  "death_knight_coffinlid": {
   "concept": {
    "credits": 12,
@@ -1067,6 +1101,40 @@
   "rig2": {
    "credits": 5,
    "id": "01a2ab19-b043-7512-bc6b-f008dc6651d7",
+   "status": "SUCCEEDED"
+  }
+ },
+ "ember_stoker": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2aed0-e444-724e-9d70-b25181692ce1",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2aed3-9446-765f-a2f4-ab4151e879ab",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2aed4-5495-726c-9862-6aa198b1b371",
+   "status": "SUCCEEDED"
+  }
+ },
+ "express_chief": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2aed0-e3e3-75fd-a6f2-a157a7dac528",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 30,
+   "id": "01a2aed3-948f-7345-9237-4a41e02a7c0a",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2aed4-9e04-75b8-ad92-c89ef67a8c28",
    "status": "SUCCEEDED"
   }
  },
@@ -3615,6 +3683,23 @@
    "status": "SUCCEEDED"
   }
  },
+ "rail_raider": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2aed0-e480-72cd-8fe5-7395507cc91b",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2aed3-9460-70ca-9cf3-3876e6a19f42",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2aed4-4e8e-77f4-a6b4-cc884d784428",
+   "status": "SUCCEEDED"
+  }
+ },
  "ranger_leafcloak": {
   "concept": {
    "credits": 12,
@@ -3816,6 +3901,23 @@
   "rig2": {
    "credits": 5,
    "id": "01a2ab21-948d-7705-9016-4b685855876e",
+   "status": "SUCCEEDED"
+  }
+ },
+ "roof_runner": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2aed0-e492-773b-b8bb-9828f5ee11e3",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2aed3-9415-7571-8c9e-085b15e7a64b",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2aed4-37e6-73a3-a1e9-e4241d0c3f42",
    "status": "SUCCEEDED"
   }
  },
@@ -4761,6 +4863,23 @@
    "status": "SUCCEEDED"
   }
  },
+ "ticket_conductor": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2aed0-e45f-744a-acd2-e5225860e37d",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 30,
+   "id": "01a2aed3-93c0-700d-9ead-a55f71824ec5",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2aed4-987a-7274-8782-3d0347b24c50",
+   "status": "SUCCEEDED"
+  }
+ },
  "totem_master_carver": {
   "concept": {
    "credits": 12,
@@ -4860,6 +4979,23 @@
   "rig2": {
    "credits": 5,
    "id": "01a2ab1b-388f-723c-b121-5613d5366698",
+   "status": "SUCCEEDED"
+  }
+ },
+ "turnkey": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2af68-cbb4-778f-aaa2-f1f0a0cf7e1e",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2af69-dbd4-729c-ac0a-01b7ed6b8a0d",
+   "status": "SUCCEEDED"
+  },
+  "rig2": {
+   "credits": 5,
+   "id": "01a2af6a-9e03-7685-b9a3-c757c1c165f1",
    "status": "SUCCEEDED"
   }
  },
@@ -6165,6 +6301,30 @@
   "rig2": {
    "credits": 5,
    "id": "01a2ab16-e0fa-7379-b507-50ede57b4ef0",
+   "status": "SUCCEEDED"
+  }
+ },
+ "x_boiler": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2aed0-e488-75d3-8231-ecd375b5d40a",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2aed3-943a-7519-a2b4-ed2eaf037aa0",
+   "status": "SUCCEEDED"
+  }
+ },
+ "x_furnace_face": {
+  "concept": {
+   "credits": 9,
+   "id": "01a2aed0-e48a-7095-aeeb-1e15274a3228",
+   "status": "SUCCEEDED"
+  },
+  "model": {
+   "credits": 15,
+   "id": "01a2aed3-9465-707c-b0e7-2945991cf697",
    "status": "SUCCEEDED"
   }
  }

@@ -12,7 +12,7 @@ export const WORLD = {
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
   tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) },
-  uRim: { value: new THREE.Color(.10, .14, .26) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
+  uRim: { value: new THREE.Color(.13, .15, .20) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
 };
 
 const COMMON = /* glsl */`
@@ -46,20 +46,45 @@ const GRID = /* glsl */`
 `;
 
 const FRAG_MAP = /* glsl */`
-float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1.; vec2 gGoreN = vec2(0.);
+float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1., gSlime = 0., gEye = 0., gBone = 0.; vec2 gGoreN = vec2(0.); vec3 gWobble = vec3(0.);
 #ifdef USE_FADE
 { vec3 toE = uEye - uHero; float L = length(toE); vec3 u = toE / L, q = vW - uHero - vec3(0., 1., 0.); float t = dot(q, u); 
   if (t > .9 && vW.y > .55) { float d = length(q - u * t), k = smoothstep(2.6, 1.5, d) * smoothstep(.9, 2.2, t) * uFade * smoothstep(.5, 1.3, vW.y); if (k * .9 > bayer(gl_FragCoord.xy)) discard; } }
 #endif
 #ifdef USE_GORE
 { vec3 wn = normalize(vWN); float up = smoothstep(.15, .7, wn.y), h = max(0., vW.y); vec2 q = vW.xz + wn.xz * (.12 + .35 * (1. - up)); vec2 gu = q / uGore.x;
-  vec4 g = texture2D(tGore, gu); float side = (1. - up) * smoothstep(1.7, .1, h + n1(vW.xz * .4 + vW.y * .13) * .9), a = g.r * mix(side * .85, 1., up) * smoothstep(2.6, .4, h); 
+  vec4 g = texture2D(tGore, gu); float side = (1. - up) * smoothstep(1.7, .1, h + n1(vW.xz * .4 + vW.y * .13) * .9), a = g.r * mix(side * .85, 1., up) * smoothstep(2.6, .4, h);
+  float dn = max(0., -vW.y - .06); if (dn > 0.) { vec2 al = vec2(vW.x + vW.z, vW.x - vW.z) * 1.7; a *= smoothstep(.10, -.04, dn / (.25 + 2.4 * pow(n1(al), 2.)) - .9) * mix(1., .0, up * step(.5, dn)); }      // over the edge of a hole it only runs down in streaks
   float e = n1(vW.xz * .9 + vW.y * .37) * .55 + n1(vW.xz * 3.1) * .25; a = smoothstep(.10 + e * .34, .34 + e * .42, a);
   gGore = a; gWet = a * (.35 + .65 * g.g);
   #ifdef GROUND
     float p = uGore.y * 1.3; gGoreN = vec2(texture2D(tGore, gu + vec2(p, 0.)).r - g.r, texture2D(tGore, gu + vec2(0., p)).r - g.r) * 2.6 + (vec2(n1(vW.xz * .52), n1(vW.zx * .47 + .3)) - .5) * .30 * g.r;      // it stands a little proud of the stone, and its skin is never flat
   #endif
   float lay = n1(vW.xz * .21) * .62 + n1(vW.xz * .83 + .4) * .38, deep = smoothstep(.30, .86, g.r * (.42 + 1.05 * lay)) * (.35 + .65 * up); vec3 bl = mix(vec3(.085, .016, .009), uBloodCol, smoothstep(.15, .75, g.g)) * mix(1.05, .20, deep) * (.72 + .5 * diffuseColor.r) * (.8 + .5 * n1(vW.xz * 1.7)); diffuseColor.rgb = mix(diffuseColor.rgb, bl, a * mix(.80, .985, deep)); }      // thin at the rim, where the stone shows through; nearly black where it stands deep; brown when it is old
+#endif
+#ifdef SLIME
+{ // what is blue on him is not skin. It is thick, it is dirty, something drowned in it, and that is what looks out
+  gSlime = smoothstep(.03, .13, diffuseColor.b - max(diffuseColor.r, diffuseColor.g) * 1.25);
+  if (gSlime > 0.) {
+    vec3 q = vP + vec3(0., uTime * .010, 0.); float a1 = n1(q.xy * 9. + q.z * 7.), a2 = n1(q.zy * 23. + q.x * 17.), a3 = n1(q.xz * 41. + q.y * 57.), murk = a1 * .55 + a2 * .30 + a3 * .15;
+    vec3 body = mix(vec3(.0025, .012, .030), vec3(.006, .085, .170), smoothstep(.28, .72, murk)); body = mix(body, vec3(.030, .060, .022), smoothstep(.62, .80, a2) * .55);   // ink, then water, then pond
+    float strand = smoothstep(.055, .0, abs(n1(vec2(q.x * 30. + q.z * 26., q.y * 5.)) - .5)); body = mix(body, vec3(.085, .006, .010), strand * .75);                        // what is left of his veins
+    vec3 ro = vP - uSkull, rd = normalize(vRd); float bone = 0., front = 0.;
+    if (dot(ro, ro) < .040 && ro.y > -.14) {                                    // the drowned man's skull is really in there: the eye goes in through the slime until it strikes bone
+      float t = .004, d = 1.; for (int i = 0; i < 22; i++) { d = drowned(ro + rd * t); if (d < .0012 || t > .21) break; t += max(d * .85, .0016); }
+      vec3 p = ro + rd * t; vec2 h = vec2(.0016, 0.);
+      if (d < .004) {
+        vec3 n = normalize(vec3(drowned(p + h.xyy) - d, drowned(p + h.yxy) - d, drowned(p + h.yyx) - d) + 1e-6); float lit = .20 + .95 * max(0., dot(n, vec3(.32, .74, .59))), old = n1(p.xy * 11. + p.z * 7.), pit = n1(p.zy * 47. + p.x * 31.), hol = smoothstep(.0, .010, drowned(p + n * .012));
+        float mouth = smoothstep(-.056, -.062, p.y) * smoothstep(-.098, -.090, p.y) * step(.030, p.z), bite = -.0765 - .010 * uGape, upr = step(bite, p.y), ta = atan(p.x, p.z + .012) * 4.6 + (upr > .5 ? 0. : .45), ti = floor(ta), th = fract(sin(ti * 12.9 + upr * 4.7) * 43.7), al = upr > .5 ? (-.0575 - p.y) / (-.0575 - bite) : (p.y + .0965) / (bite + .0965);   // nine long teeth above, nine below, each its own length, a black gap between, and two are gone
+        float gap = max(smoothstep(-.05, .03, abs(fract(ta) - .5 + (th - .5) * .10) - mix(.45, .27, al * al)), smoothstep(-.06, .04, al - .70 - .30 * th)); if ((upr > .5 && ti == 1.) || (upr < .5 && ti == -2.)) gap = 1.;
+        vec3 ivory = mix(vec3(.50, .47, .30), vec3(.21, .17, .075), smoothstep(.40, .75, old)) * (.70 + .55 * pit); ivory = mix(ivory, mix(vec3(.26, .16, .06), vec3(.66, .60, .40), smoothstep(.05, .55, al)), mouth * .8) * (1. - mouth * gap * .94); ivory *= lit * (.10 + .90 * hol) * .82;
+        bone = exp(-max(0., t - .012) * 17.); front = 1.; body = mix(body, ivory, bone * .94); }
+      float e2 = 9.; for (int k = 0; k < 2; k++) { vec3 o = vec3(k == 0 ? .0285 : -.0285, .000, .040) - ro; float s = dot(o, rd); if (s > 0. && s < t + .012) e2 = min(e2, length(o - rd * s)); } gEye = .75 * exp(-e2 * e2 * 52000.) + .05 * exp(-e2 * e2 * 2600.); }
+    gBone = bone * gSlime;
+    { vec3 m = ro + rd * .022; float grit = smoothstep(.74, .80, n1(m.xy * 38. + m.z * 29.)) * (1. - bone); body = mix(body, vec3(.030, .020, .010), grit * .7); }      // leaves, grit, what a ditch has in it, a finger deep
+    float bub = smoothstep(.80, .86, n1(vP.xy * 62. + vP.z * 40. + vec2(0., -uTime * .55))) * (1. - bone * .7); body += vec3(.012, .055, .075) * bub;
+    diffuseColor.rgb = mix(diffuseColor.rgb, body, gSlime); gWobble = vec3(a1 - .5, a2 - .5, a3 - .5) * gSlime;
+  } }
 #endif
 #ifdef USE_WOUNDS
 if (uCoat.a > 0.) {                                                              // another skin over the same shape: gilt, verdigris, wax, char. Where a hand would rub it is one colour, in the hollows and underneath another, and what was carved still shows
@@ -76,6 +101,9 @@ if (uCoat.a > 0.) {                                                             
   #endif
 }
 #endif
+#ifdef OPEN
+  if (!gl_FrontFacing) { diffuseColor.rgb *= .30; }
+#endif
 `;
 
 const FRAG_ROUGH = /* glsl */`
@@ -83,19 +111,28 @@ const FRAG_ROUGH = /* glsl */`
   roughnessFactor = mix(roughnessFactor, mix(.42, .17, gWet), gGore); metalnessFactor *= 1. - gGore;
 #endif
 #ifdef USE_WOUNDS
+  { float soft = 1. - smoothstep(.22, .62, metalnessFactor); roughnessFactor = mix(max(roughnessFactor, .30), .80 + .16 * roughnessFactor, soft); }    // wool, hair, leather and wood do not shine; only metal, wounds and what is wet do
   roughnessFactor = mix(roughnessFactor, mix(.86, uCoatM.y * (.65 + .6 * roughnessFactor), gRub), gCoat); metalnessFactor = mix(metalnessFactor, uCoatM.x * gRub, gCoat);
   roughnessFactor = mix(roughnessFactor, .22, gWet * .85); metalnessFactor *= 1. - gWet * .85; roughnessFactor = mix(roughnessFactor, .25, gHoar); metalnessFactor *= 1. - gHoar;
+#endif
+#ifdef SLIME
+  roughnessFactor = mix(roughnessFactor, .24, gSlime); metalnessFactor *= 1. - gSlime;
 #endif
 `;
 
 const FRAG_OUT = /* glsl */`
+#ifdef SLIME
+  { float nv = abs(dot(normal, normalize(vViewPosition))), thin = pow(1. - nv, 2.2), lit = min(1., dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, vec3(.33)) * 7. + .30); { vec3 a = reflectedLight.indirectSpecular, b = reflectedLight.directSpecular; outgoingLight -= gSlime * (a * .74 + max(b - vec3(.22, .30, .34), 0.) * .82); }      // he is wet, not a mirror: one broad gleam, no picture of the sky on his crown
+    outgoingLight += gSlime * (vec3(.006, .110, .220) * thin * mix(1.3, .5, gBone) * lit + vec3(.004, .030, .055) * (.5 + gWobble.x)); outgoingLight += gSlime * gEye * vec3(1.2, 4.2, 5.2) * (.82 + .18 * sin(uTime * 5.3)); }   // the edges let the light through, and the eyes have their own
+#endif
 #ifdef USE_GORE
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)), rip = n1(vW.xz * 2.3 + vW.y) * .6 + n1(vW.xz * 7.7) * .4;                 // blood shines in edges and beads, never as a white sheet
     vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(2.2, 9., l) * smoothstep(.62, .76, rip) * .55; vec3 sky = reflectedLight.indirectSpecular; float sl = max(sky.r, max(sky.g, sky.b)); vec3 still = vec3(.115, .0125, .0100) * min(1., sl * 1.6) + vec3(.52, .36, .33) * smoothstep(.10, .55, sl) * smoothstep(.66, .80, rip) * .30; outgoingLight += (keep - sp + still - sky) * gGore + vec3(.050, .0016, .0012) * gGore; }                 // and stays red whatever colour the lamps are
 #endif
 #ifdef USE_WOUNDS
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp * vec3(1., .42, .38), vec3(.26, .075, .062)) + vec3(.85, .58, .52) * smoothstep(1.8, 9., l) * .55; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
-  { vec3 vv = normalize(vViewPosition); float nv = dot(normal, vv), fr = pow(1. - abs(nv), 3.) * smoothstep(-.4, .02, nv); outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.35 + .65 * max(0., vWN.y * .5 + .5));
+  { vec3 vv = normalize(vViewPosition); float nv = dot(normalize(vNormal), vv), ng = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), vv)), fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35) * (1. - smoothstep(.28, .66, ng));      // along the outline of the body, not along every fold of its cloth or lock of its hair: there the face itself looks at us, only its bent normal does not
+    outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * smoothstep(-.1, .8, vWN.y));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif
 `;
@@ -105,17 +142,24 @@ export function surface(mat, opts = {}) {
   const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
   if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) } });
   if (o.uniforms) Object.assign(own, o.uniforms);
-  const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1;
+  if (o.slime) own.uSkull = { value: o.slime.isVector3 ? o.slime : new THREE.Vector3(.004, o.slime, .012) };
+  const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
   mat.userData.u = own; mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, WORLD, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       varying vec3 vW; varying vec3 vWN; varying vec3 vP;
+      #ifdef SLIME
+        varying vec3 vN0, vRd;
+      #endif
       #ifdef VERT_AO
         attribute float ao; varying float vAo;
       #endif
       ${o.vertHead || ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       vP = position;
+      #ifdef SLIME
+        vN0 = normal;
+      #endif
       #ifdef VERT_AO
         vAo = ao;
       #endif
@@ -125,9 +169,26 @@ export function surface(mat, opts = {}) {
         #ifdef USE_INSTANCING
           wq = instanceMatrix * wq; wn = mat3(instanceMatrix) * wn;
         #endif
-        vW = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; }`);
+        vW = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; }
+      #ifdef SLIME
+        vRd = (vW - cameraPosition) * mat3(modelMatrix);
+        #ifdef USE_SKINNING
+          vRd = vRd * mat3(skinMatrix);                                         // the way the eye looks, as the body sees it that has not moved
+        #endif
+      #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${COMMON}
       varying vec3 vP;
+      #ifdef SLIME
+        varying vec3 vN0, vRd; uniform vec3 uSkull;
+        #define uGape (.5 + .5 * sin(uTime * .9) * sin(uTime * .37 + 1.))
+        float egg(vec3 p, vec3 r) { float k = length(p / r); return k * (k - 1.) / max(length(p / (r * r)), 1e-4); }
+        float cup(float a, float b, float k) { float h = clamp(.5 + .5 * (b - a) / k, 0., 1.); return mix(b, a, h) - k * h * (1. - h); }
+        /** A skull, in metres from between its eyes, looking along +z. Its jaw hangs, and now and then it says something. */
+        float drowned(vec3 p) { p = p * 1.07 + vec3(0., 0., .006);
+          float x = abs(p.x); vec3 q = vec3(x, p.yz); float d = egg(q - vec3(0., .034, -.018), vec3(.0600, .0600, .0760)); d = cup(d, egg(q - vec3(0., -.026, .026), vec3(.0390, .0460, .0400)), .016); d = cup(d, egg(q - vec3(.0390, -.026, .030), vec3(.0170, .0085, .0270)), .010); d = cup(d, egg(q - vec3(.0240, .0200, .0540), vec3(.0230, .0070, .0110)), .008);
+          d = -cup(-d, egg(q - vec3(.0285, -.0010, .0560), vec3(.0205, .0185, .0330)), .004); d = -cup(-d, max(egg(vec3(x, p.y + .038, p.z - .062), vec3(.0125, .0190, .0260)), x * .8 + p.y * .5 + .0095), .002); d = -cup(-d, egg(q - vec3(.0420, -.048, .034), vec3(.0120, .0150, .0220)), .006);
+          vec3 j = q; float g = uGape * .22; j.y += .012 * uGape; j.yz += vec2(-g, g) * (q.zy - vec2(-.010, -.040)) * vec2(.35, .0); float w = max(egg(j - vec3(0., -.0900, .0180), vec3(.0430, .0170, .0500)), -egg(j - vec3(0., -.0860, .0000), vec3(.0310, .0300, .0480))); w = min(w, egg(j - vec3(.0410, -.0600, -.0060), vec3(.0060, .0300, .0110))); return min(d, w); }
+      #endif
       #ifdef VERT_AO
         varying float vAo;
       #endif
@@ -137,7 +198,7 @@ export function surface(mat, opts = {}) {
       ${o.head || ''}`)
       .replace('#include <map_fragment>', (o.map || '#include <map_fragment>') + '\n' + FRAG_MAP)
       .replace('#include <roughnessmap_fragment>', o.rough || '#include <roughnessmap_fragment>').replace('#include <metalnessmap_fragment>', (o.metal || '#include <metalnessmap_fragment>') + '\n' + FRAG_ROUGH)
-      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : ''))
+      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : '') + (o.slime ? '\nnormal = normalize(normal + (viewMatrix * vec4(gWobble, 0.)).xyz * .55);' : ''))
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n' + GRID)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
       #ifdef VERT_AO
@@ -148,12 +209,12 @@ export function surface(mat, opts = {}) {
       .replace('#include <opaque_fragment>', FRAG_OUT + (o.out || '') + '\nif (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e5)) outgoingLight = vec3(0.);\n#include <opaque_fragment>');
     if (o.patch) o.patch(s);
   };
-  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, o.key || '']); mat.customProgramCacheKey = () => key; return mat;
+  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.key || '']); mat.customProgramCacheKey = () => key; return mat;
 }
 surface.gridTex = 1;
 
 /** The usual material of a loaded model. */
 export function modelMaterial(m, opts = {}) {
-  const T = m.tex, e = T.emissive, M = new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: opts.metalness ?? 1, roughness: opts.roughness ?? 1, emissiveMap: e || null, emissive: e ? '#fff' : '#000', emissiveIntensity: e ? opts.glow ?? 3 : 0, alphaTest: m.cutout ? .5 : 0, side: opts.flesh ? THREE.DoubleSide : THREE.FrontSide });
-  M.envMapIntensity = opts.env ?? 1; return surface(M, { ao: !!m.geo.attributes.ao, ...opts });
+  const T = m.tex, e = T.emissive, M = new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: opts.metalness ?? 1, roughness: opts.roughness ?? 1, emissiveMap: e || null, emissive: e ? '#fff' : '#000', emissiveIntensity: e ? opts.glow ?? 3 : 0, alphaTest: m.cutout ? .5 : 0, side: opts.flesh || m.open ? THREE.DoubleSide : THREE.FrontSide });
+  M.envMapIntensity = opts.env ?? 1; return surface(M, { ao: !!m.geo.attributes.ao, open: m.open && !opts.flesh, ...opts });   // open: a skin that was cut apart (tools/forge/part.py) shows its inside, dark
 }

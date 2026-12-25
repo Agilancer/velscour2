@@ -8,12 +8,12 @@ Read these before changing anything, in this order. They are short on purpose, a
 
 1. [`docs/DIRECTIVE.md`](docs/DIRECTIVE.md): what the owner asked for, in their words; the order of work; how each kind of thing is added; when it is done.
 2. [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md): what the game looks, moves, sounds and reads like.
-3. The one that covers your task: [`FORGE.md`](docs/FORGE.md) (models) · [`SKILLS.md`](docs/SKILLS.md) (how a skill looks) · [`ENGINE.md`](docs/ENGINE.md) (code) ·
+3. The one that covers your task: [`FORGE.md`](docs/FORGE.md) (models) · [`SKILLS.md`](docs/SKILLS.md) (how a skill looks) · [`ENGINE.md`](docs/ENGINE.md) (code) · [`SYSTEMS.md`](docs/SYSTEMS.md) (numbers, Nights, Vigil, tree, bodies) · [`RESEARCH.md`](docs/RESEARCH.md) (why) ·
    [`BESTIARY.md`](docs/BESTIARY.md) (enemies) · [`critics/BRIEF.md`](docs/critics/BRIEF.md) (the three critics) · [`STATUS.md`](docs/STATUS.md) (what is done, what is next).
 
 ## Ten rules nobody breaks
 
-1. **Three critics on every model.** All three give 8 or more and APPROVE, on record in `docs/critics/`, or it does not ship.
+1. **Three critics on every model.** All three give 8 or more and APPROVE, on record in `docs/critics/`. What fails is fixed until it passes, never quietly dropped.
 2. **The first game is the source.** Every class, foe, townsperson, area and scenario starts from its Velscour version.
 3. **No two skills share an effect, an animation or a sound.** `node tools/tests/unique.mjs --all` must say 0.
 4. **Everything solid is a real 3D model.** No billboard characters, no flat props, no placeholder boxes in a finished area.
@@ -31,8 +31,16 @@ python3 -m http.server 8123                       # from the repo root, then htt
 node tools/tests/syntax.mjs                       # seconds: every module parses, every import exists
 node tools/tests/world.mjs                        # every area and scenario of the first game has a home
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
+node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any
 node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
+python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
+node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself
+/opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
+node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
+node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree
+node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian
+node tools/review/judge.js out paladin mourner    # what the critics see: looks, walk, run, every deed in eight moments
 node tools/tests/play.js class=paladin secs=60 shots=10,40 size=390x844    # plays the game, takes pictures
 ```
 `?go&class=paladin&lvl=12&seed=3&q=high` starts straight in an area. `window.APP` is the running game (`APP.G` the area, `APP.G.hero` the hero).

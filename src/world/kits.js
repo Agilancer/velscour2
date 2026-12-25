@@ -6,7 +6,7 @@ const lamp = (y, l, x = 0, z = 0) => ({ y, l, x, z });
 const at = (o, u, v) => [o.cx + (o.long === 'x' ? u : v), o.cz + (o.long === 'x' ? v : u)];                 // along the room and across it
 
 const temple = {
-  name: 'temple', first: 'altar', last: 'sanctum', side: 6, grid: 6, path: [10, 13], floors: ['flags', 'dirt', 'mosaic'], brick: 'ashlar', drop: 'ashlar',
+  name: 'temple', first: 'altar', last: 'sanctum', side: 6, grid: 6, path: [10, 13], floors: ['flags', 'dirt', 'mosaic'], brick: 'ashlar', rail: 'merlon',
   rooms: ['nave', 'crypt', 'cloister', 'bells', 'font', 'ossuary', 'library', 'organ', 'saints', 'nave'],
   walls: [{ m: 't_wall_plain', w: 5, cut: true }, { m: 't_wall_arcade', w: 2.6 }, { m: 't_wall_niche', w: 1.6 }, { m: 't_wall_relief', w: 1.6, rooms: ['saints', 'organ'] }, { m: 't_wall_skulls', w: 1.4, rooms: ['ossuary', 'crypt'], glow: { c: [1, .5, .2], p: 7, r: 5, flick: .2, soft: .8 } }, { m: 't_wall_window', w: 1.5, rooms: ['nave', 'organ'], glow: { c: [1, .16, .07], p: 24, r: 9, flick: .05, soft: .35, halo: 1.6 } }],
   posts: [['t_buttress', 5], ['t_column', 2], ['t_column_roots', 1.4], ['t_column_skulls', 1]], postsBroken: ['t_column_broken', 't_column_stump', 't_column_broken'],

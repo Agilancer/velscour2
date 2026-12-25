@@ -62,7 +62,7 @@ def gather(name, r):
     for i, b in enumerate(b0): W[:, bn.index(b)] = W0[:, i]
     for q in 'LR': i, j = bn.index('foot' + q), bn.index('shin' + q); k1 = np.clip((V[:, 1] - at['foot' + q][1] - .01 * s) / (.05 * s), 0, 1); W[:, j] += W[:, i] * k1; W[:, i] *= 1 - k1      # a trouser leg goes with the shin, not with the foot
     I.fingers(V, bn, at, W); cl, _ = I.skirt(V, bn, at, W, s, m['F'])
-    if cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]; W /= W.sum(1, keepdims=True)
+    if cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]; lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True)
     F, _ = whole(V, F, .0004); F = fewer(V, F, 15000, .02) if len(F) > 16500 else F; add = r.get('add', ()); UV = m['UV'] % 1.0000001; B, O, H = paper(m, S if not add else 768); sheets = (np.zeros((S, S, 3), np.float32), np.zeros((S, S, 3), np.float32), np.full((S, S, 3), .5, np.float32)); kind = np.zeros(len(V))
     for a, b in zip(sheets, (B, O, H)): a[:b.shape[0], :b.shape[1]] = b
     if add: UV = UV * .75

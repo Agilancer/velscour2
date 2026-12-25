@@ -74,6 +74,11 @@ $PY tools/pets/wings.py minion_guardian                              # wings tha
 The body is cut into small cubes and each bone warms the flesh round it; heat goes through flesh and never through air, so a thigh does not pull the belly. Four bones to a point at most, smoothed. Loose things (straps, plates, small feathers) go whole with one bone.
 Run it on a model that has no skeleton yet, or on one it made itself: it writes the bones anew each time.
 
+## Relief: after every model you build or repaint
+
+`/opt/bl/venv/bin/python tools/forge/relief.py --add <names...>` (all of them: no names, a minute). It measures which way up the creases of the normal map are and lists those whose tangents disagree in `assets/models/relief.json`; the game turns them while
+loading. Without it a sculpted body shows its facets, black slits and ridges where creases should be: that was most of what looked janky in the foes. `--check` says which listed models have changed since. Pieces painted by `touch*.py` turn their own tangents.
+
 ## Looking
 
 ```bash
@@ -82,3 +87,21 @@ tools/review/sheets.sh outdir hymn_husk mourner                      # the criti
 node tools/review/rack.js out.png "m=w_nail_mace,w_king_wand&cols=4" # weapons side by side
 tools/review/wear.sh                                                 # armour on different bodies
 ```
+
+## One skin that should be several: `tools/forge/part.sh <names...>`
+A generated body is a single shell: boot fused with hem, calf with kilt, left leg with right. Bent, it stretches into webs and sails, and the shin thins to a stick. Run this **last** on every new body or suit (6 to 10 names at a time).
+`webs.mjs` measures the tears in motion; `part.py grip` decides which one thing each point belongs to (looking out from the middle of the limb: the first skin you see is the leg, what lies behind it is cloth; below the knee a calf goes with the shin);
+`part.py cut` opens what still spans two things, `mend.py` softens within one thing, `part.py crumbs` glues loose scraps to what they touch. The model's generator gets a star, and the material then shows the inside of a cut dark (`OPEN` in surface.js).
+Look at legs in the walk and the run afterwards. Uncut models are the only sound starting point: keep them, never cut twice. `PART_BLIND=1` leaves colour out of the vote.
+
+## The last hand: paint, scars, and things only this one wears
+
+`tools/forge/touch.py` with its recipes in `tools/forge/touchbook.py` finishes the twenty suits the heroes start in. It runs **after** `part.sh`, takes the painter's own sheet at full size (2048, from the raw model: `MESHY_RAW=<folder>`), and lays everything on by place on the body, never by place on the sheet: dye, dirt, scars, war paint, blood, glowing cracks and eyes. It may be run as often as one likes. `t.bolt(...)` puts one of our own shapes (`bolts.py`) on a joint: a crown, horns on a shoulder, a crow, a ring of moons. `--view <prefix>` draws each hero from the front, the back and close to the face: look at every one of them.
+
+What the critics taught us, so that nobody learns it again:
+- One big calm colour, one loud small one. A loud colour in more than two places is confetti on a phone.
+- A mask ends where the cloth ends. A dye that fades out over a shoulder looks sprayed on.
+- Beards, throats and buckles are not cloth. Look at them after every dye.
+- A thing bolted on must grow out of something: horns out of a plate, a crow on a shoulder. What hovers is taken for a mistake.
+
+`tools/forge/backs.py` gives every shield a back of its own (boards or hide, an iron band, a strap for the arm, a grip for the hand) and cuts the mirrored crest away. Once for each shield, on a shield that has none yet.

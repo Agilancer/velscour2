@@ -27,6 +27,14 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Randomness** that shapes the world uses `rng(seed)`; `Math.random` is only for sparks.
 - **Saves**: when a field is added, old saves must still load. Give it a default where it is read.
 - **Effects must end.** `looks.js` counts what is left behind.
+- **Only what is seen is drawn.** `stage.sight` (`src/render/sight.js`) knows what is in the picture (`sees`) and what throws its shadow into it (`casts`), and fits the moon's shadow to the ground on the screen. Whatever chooses by it puts a job into
+  `stage.sight.jobs`. The herds of props and the bodies do. A body that is `away` steps at half the pace and skips its bones; `root.visible` stays yours to set.
+- **The game starts before everything is here.** `buildArea` and `Game.load` fetch what stands within thirty metres of the start; the rest comes while the hero walks (`Game.stream`), and what must be done to it is cut into small `chores`, 2.5 ms a step.
+  So: ask `wardrobe.has(kind)` before you make a body. `?whole` in the address fetches everything first; tests and pictures use it.
+- **Limbs** are runs of one sorted list of triangles (`cutGeo`): taking one off copies nothing.
+- **Way finding** (`nav.field`) settles each cell once, about 2 ms. Do not call it every step.
+- **Zoom** is `app.zoomBy(k)` (pinch, wheel, trackpad), kept in the options between .22 and 1.5. **Outlines** are one picture pixel, drawn round the silhouette from a mask (`src/render/outline.js`).
+- **Relief.** Generated models have normal maps with green pointing down, sculpted ones with green pointing up. `assets/models/relief.json` says whose tangents are turned at load (see FORGE.md).
 
 ## Pets and servants
 
@@ -48,6 +56,11 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | `play.js class= secs= shots= size= q= lvl= seed=` | steps the clock as fast as it goes; reports kills, health, errors; pictures land in `tools/tests/out` |
 | `bal.sh [minutes] [seed]` | all twenty classes on auto-play, three browsers at once |
 | `title.js`, `worldmap.js` | the way in, and the map |
+| `walls.mjs [seeds]` | a wall, low wall or fence on every edge, posts at the ends, no holes, nobody can walk in |
+| `town.js` | Herrington Hollow: shut all round, every keeper reached and traded with, the visit ends by itself |
+| `perf.js class= q= secs= n= lvl= [prof=step]` | what a picture costs: draws, triangles, memory, megabytes fetched, script per step, and who takes it |
+| `grips.js` | everything that is held is in a hand |
+| `tools/review/arch.js <out> places= at=corner,bridge,way,room dark=1` | the walls and floors alone, in plain light |
 | `tools/review/skills.sh <class>` | film strips of every skill |
 
 Pictures at `q=high` are drawn without a graphics card in the cloud and take seconds each: take few, take them alone, and never judge speed by them.

@@ -76,7 +76,7 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0.; vec2 gGoreN = vec2(0.);
 
 const FRAG_ROUGH = /* glsl */`
 #ifdef USE_GORE
-  roughnessFactor = mix(roughnessFactor, mix(.34, .07, gWet), gGore); metalnessFactor *= 1. - gGore;
+  roughnessFactor = mix(roughnessFactor, mix(.42, .17, gWet), gGore); metalnessFactor *= 1. - gGore;
 #endif
 #ifdef USE_WOUNDS
   roughnessFactor = mix(roughnessFactor, .22, gWet * .85); metalnessFactor *= 1. - gWet * .85; roughnessFactor = mix(roughnessFactor, .25, gHoar); metalnessFactor *= 1. - gHoar;
@@ -84,6 +84,9 @@ const FRAG_ROUGH = /* glsl */`
 `;
 
 const FRAG_OUT = /* glsl */`
+#ifdef USE_GORE
+  outgoingLight -= max(vec3(0.), reflectedLight.directSpecular - vec3(.55, .32, .30)) * .82 * gGore;
+#endif
 #ifdef USE_WOUNDS
   { vec3 vv = normalize(vViewPosition); float fr = pow(1. - max(0., dot(normal, vv)), 3.); outgoingLight += uRim * uRimK * fr * (.35 + .65 * max(0., vWN.y * .5 + .5));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
@@ -93,7 +96,7 @@ const FRAG_OUT = /* glsl */`
 /** opts: grid (lights per cell / 4, default 1), gore, wounds, fade, ground, ao (vertex shade), glow (emissive strength), flesh, wrap */
 export function surface(mat, opts = {}) {
   const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
-  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 } });
+  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 } });
   if (o.uniforms) Object.assign(own, o.uniforms);
   const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1;
   mat.userData.u = own; mat.onBeforeCompile = (s) => {

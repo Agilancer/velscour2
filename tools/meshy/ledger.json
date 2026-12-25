@@ -2570,42 +2570,42 @@
  "l_amulet": {
   "model": {
    "credits": 15,
-   "id": "01a2ab42-e8f2-717f-add9-de33b511844f",
+   "id": "01a2ab42-76d7-7416-8432-57ec9be1512f",
    "status": "SUCCEEDED"
   }
  },
  "l_gold_pile": {
   "model": {
    "credits": 15,
-   "id": "01a2ab42-76d7-7416-8432-57ec9be1512f",
+   "id": "01a2ab42-e8ef-73b4-a23b-a71f1e52e26a",
    "status": "SUCCEEDED"
   }
  },
  "l_life_flask": {
   "model": {
    "credits": 15,
-   "id": "01a2ab42-76bf-72dd-8540-2581965bbc06",
+   "id": "01a2ab42-e8f2-717f-add9-de33b511844f",
    "status": "SUCCEEDED"
   }
  },
  "l_mana_flask": {
   "model": {
    "credits": 15,
-   "id": "01a2ab42-dc7b-7247-b146-606abcf523b5",
+   "id": "01a2ab42-76bf-72dd-8540-2581965bbc06",
    "status": "SUCCEEDED"
   }
  },
  "l_ring": {
   "model": {
    "credits": 15,
-   "id": "01a2ab42-e8ef-73b4-a23b-a71f1e52e26a",
+   "id": "01a2ab42-f027-75ee-89f2-2d8c9474cb8c",
    "status": "SUCCEEDED"
   }
  },
  "l_scroll": {
   "model": {
    "credits": 15,
-   "id": "01a2ab42-f027-75ee-89f2-2d8c9474cb8c",
+   "id": "01a2ab42-dc7b-7247-b146-606abcf523b5",
    "status": "SUCCEEDED"
   }
  },

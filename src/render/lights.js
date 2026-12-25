@@ -12,7 +12,7 @@ export class Lights {
   }
   /** {x, y, z, r: reach in metres, c: [r,g,b], p: power, flick: 0..1, life: seconds or none, ease} returns the light; change it freely, remove() it when done. */
   add(o) { const l = { x: 0, y: 1, z: 0, r: 6, c: [1, 1, 1], p: 10, flick: 0, soft: 1, seed: Math.random() * 99, life: 0, t: 0, ...o }; this.all.add(l); return l; }
-  flash(x, y, z, c, p = 30, r = 7, life = .25) { return this.add({ x, y, z, c, p, r, life }); }
+  flash(x, y, z, c, p = 30, r = 7, life = .25) { return this.add({ x, y, z, c, p, r, life, halo: .22 }); }
   remove(l) { this.all.delete(l); }
   clear() { this.all.clear(); }
   update(dt, cx, cz) {

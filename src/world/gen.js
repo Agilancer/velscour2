@@ -27,6 +27,13 @@ export class Nav {
   down(f, x, z, out) { const { w } = this, i = this.i(x, z); out.x = out.z = 0; if (i < 0) return 1e9; const N = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]; let best = f[i], bx = 0, bz = 0; for (const [a, b] of N) { const j = i + a + b * w; if (f[j] === undefined || !this.g[j]) continue; if (a && b && (!this.g[i + a] || !this.g[i + b * w])) continue; if (f[j] < best) { best = f[j]; bx = a; bz = b; } } const l = Math.hypot(bx, bz) || 1; out.x = bx / l; out.z = bz / l; return f[i]; }
 }
 
+/** The line from a cell to a room that goes through the fewest standing things. */
+function lane(nav, bare, from, o) {
+  const { w, g } = nav, D = new Float32Array(g.length).fill(1e9), was = new Int32Array(g.length).fill(-1), B = [[from], []]; D[from] = 0; let end = -1, turn = 0; const inside = (i) => { const x = (i % w + .5) * CELL / U, z = (Math.floor(i / w) + .5) * CELL / U; return Math.abs(x - o.x - o.w / 2) < o.w * .28 && Math.abs(z - o.y - o.h / 2) < o.h * .28 && g[i]; };
+  while (B[turn].length && end < 0) { const L = B[turn]; B[1 - turn] ||= []; for (let a = 0; a < L.length && end < 0; a++) { const i = L[a]; if (inside(i)) { end = i; break; } for (const k of [1, -1, w, -w]) { const j = i + k; if (!bare[j]) continue; const d = D[i] + (g[j] ? 0 : 1); if (d < D[j]) { D[j] = d; was[j] = i; (d > D[i] ? B[1 - turn] : L).push(j); } } } L.length = 0; turn = 1 - turn; }
+  const P = []; for (let i = end; i >= 0; i = was[i]) P.push([(i % w + .5) * CELL, (Math.floor(i / w) + .5) * CELL]); return P;
+}
+
 export function generate(area, seed = 1, kitName) {
   const r = rng(seed * 7919 + 13), kit = KITS[kitName || area.kit] || KITS.temple, G = kit.grid || 5, S = 7, W = G * S + 2, H = W, tile = new Int16Array(W * H).fill(-1), at = (i, j) => (i < 0 || j < 0 || i >= W || j >= H ? -1 : tile[j * W + i]), rooms = [], used = new Map(), key = (a, b) => a + ',' + b;
   // ---- the way through: from the corner nearest the camera to the far one, with a wander in it
@@ -53,6 +60,7 @@ export function generate(area, seed = 1, kitName) {
   const nav = new Nav(W * K, H * K), g = nav.g, pad = .55; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { if (!floor(i, j)) continue; for (let v = 0; v < K; v++) for (let u = 0; u < K; u++) { const fx = (u + .5) * CELL, fz = (v + .5) * CELL, L = !floor(i - 1, j) && fx < pad + .15, Rr = !floor(i + 1, j) && fx > U - pad, T = !floor(i, j - 1) && fz < pad + .15, B = !floor(i, j + 1) && fz > U - pad; if (!(L || Rr || T || B)) g[(j * K + v) * nav.w + i * K + u] = 1; } }
   const block = (x, z, rad) => { for (let q = Math.floor((z - rad) / CELL); q <= (z + rad) / CELL; q++) for (let p = Math.floor((x - rad) / CELL); p <= (x + rad) / CELL; p++) if (Math.hypot((p + .5) * CELL - x, (q + .5) * CELL - z) < rad && p >= 0 && q >= 0 && p < nav.w && q < nav.h) g[q * nav.w + p] = 0; };
   for (const p of posts) block(p.x, p.z, .75);
+  const bare = g.slice();
   // ---- props, lights, packs
   const props = [], lights = [], taken = [], packs = [], marks = [], zones = [], chests = [], breaks = [];
   const A = { r, U, rooms, nav, props, lights, marks, zones, kit,
@@ -67,6 +75,12 @@ export function generate(area, seed = 1, kitName) {
   for (const w of walls) { const fx = w.d === 0 ? 1 : 0, fz = 1 - fx; if (w.glow) lights.push({ x: w.x + fx * 1.4, y: 2.6, z: w.z + fz * 1.4, ...w.glow }); else if (w.cut > 8 && (w.i * 3 + w.j * 5) % 7 < 3 && kit.torch) { props.push({ m: kit.torch.m, x: w.x + fx * .32, z: w.z + fz * .32, y: 1.55, yaw: w.yaw, s: 1.1, flat: true }); lights.push({ x: w.x + fx * .62, y: 2.7, z: w.z + fz * .62, ...kit.torch.l, fire: 1 }); } }
   // things to smash, chests
   for (const o of rooms) { if (o.role === 'boss') continue; const n = r.int(2, 5); for (let k = 0; k < n; k++) { const b0 = props.length; A.scatter(o, kit.breaks, 1, { r: .5, solid: 0, edge: 3.2, breakable: true }); if (props.length > b0 && r.chance(.6)) { const p = props[b0]; for (let e = 0; e < r.int(1, 3); e++) A.put(r.pick(kit.breaks), p.x + r.range(-1.1, 1.1), p.z + r.range(-1.1, 1.1), { r: .38, solid: 0, breakable: true }); } } if (o.role === 'side' || r.chance(.3)) A.wall(o, kit.chest, 1, { r: .8, solid: .7, chest: true, off: 1.3, s: 1 }); }
+  // nothing may bar the way: where a room cannot be reached, whatever stands on the shortest line to it is taken out again
+  const first = nav.free(rooms[0].cx + 1.5, rooms[0].cz + 1.5); for (let go = 0; go < 24; go++) {
+    const F = nav.field(first.x, first.z), shut = rooms.find((o) => { let a = 0, n = 0; for (let z = o.y * U + 1; z < (o.y + o.h) * U; z += 1) for (let x = o.x * U + 1; x < (o.x + o.w) * U; x += 1) { const i = nav.i(x, z); if (bare[i]) { n++; if (F[i] < 1e8) a++; } } return a < n * .4; }); if (!shut) break;
+    const way = lane(nav, bare, nav.i(first.x, first.z), shut), out = new Set(props.filter((p) => p.solid && way.some(([x, z]) => Math.hypot(x - p.x, z - p.z) < p.solid + .55))); if (!out.size) break;
+    for (let k = props.length - 1; k >= 0; k--) if (out.has(props[k])) props.splice(k, 1); for (let k = lights.length - 1; k >= 0; k--) if (out.has(lights[k].prop)) lights.splice(k, 1); g.set(bare); for (const p of props) if (p.solid) block(p.x, p.z, p.solid);
+  }
   for (const f of ['props']) for (const p of props) if (p.breakable) breaks.push(p); else if (p.chest) chests.push(p);
   const start = nav.free(rooms[0].cx + 1.5, rooms[0].cz + 1.5), boss = rooms[path.length - 1], end = nav.free(boss.cx, boss.cz);
   // who waits where: more and worse the deeper in

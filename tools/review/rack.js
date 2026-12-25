@@ -1,0 +1,3 @@
+// node tools/review/rack.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
+const { open } = require('../tests/lib.js');
+(async () => { const [out, q] = process.argv.slice(2), o = await open({ viewport: { width: 2000, height: 1400 } }); o.page.on('pageerror', (e) => console.log('ERR', e.message)); await o.page.goto(`${o.url}tools/review/rack.html?${q}`); await o.page.waitForFunction('window.READY', null, { timeout: 80000 }).catch(() => console.log('not ready')); await (await o.page.$('canvas')).screenshot({ path: out }); console.log('wrote', out); await o.close(); })();

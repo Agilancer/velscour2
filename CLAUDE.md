@@ -1,0 +1,39 @@
+# VELSCOUR 2: read this first, every session
+
+An auto-play, isometric, grimdark action RPG in full 3D, played in the browser on **phone (portrait and landscape) and PC**.
+Diablo II, Diablo III and Path of Exile are the bar. Plain JavaScript ES modules + three.js (vendored), **no build step**.
+It is always written **Velscour 2**, never "II".
+
+Read these before changing anything, in this order. They are short on purpose, and they are binding:
+
+1. [`docs/DIRECTIVE.md`](docs/DIRECTIVE.md): what the owner asked for, in their words; the order of work; how each kind of thing is added; when it is done.
+2. [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md): what the game looks, moves, sounds and reads like.
+3. The one that covers your task: [`FORGE.md`](docs/FORGE.md) (models) · [`SKILLS.md`](docs/SKILLS.md) (how a skill looks) · [`ENGINE.md`](docs/ENGINE.md) (code) ·
+   [`BESTIARY.md`](docs/BESTIARY.md) (enemies) · [`critics/BRIEF.md`](docs/critics/BRIEF.md) (the three critics) · [`STATUS.md`](docs/STATUS.md) (what is done, what is next).
+
+## Ten rules nobody breaks
+
+1. **Three critics on every model.** All three give 8 or more and APPROVE, on record in `docs/critics/`, or it does not ship.
+2. **The first game is the source.** Every class, foe, townsperson, area and scenario starts from its Velscour version.
+3. **No two skills share an effect, an animation or a sound.** `node tools/tests/unique.mjs --all` must say 0.
+4. **Everything solid is a real 3D model.** No billboard characters, no flat props, no placeholder boxes in a finished area.
+5. **Blood and gibs always.** Every kill leaves something on the floor. Never tone the gore down.
+6. **Phone first.** Every screen is checked at 390x844, 844x390 and 1280x720 before it is called done.
+7. **It plays itself, well.** Auto-play must finish any area without help; the player may take over at any moment.
+8. **Nothing is bought twice.** Every Meshy task goes through `tools/meshy/meshy.py` and its ledger. Never print or commit a key, token or signed link.
+9. **Look at it.** No visual change is finished until its author has seen it in a picture taken from the game.
+10. **Say what is true.** A failed test, a skipped check or a rejected model is reported as exactly that.
+
+## Run and test
+
+```bash
+python3 -m http.server 8123                       # from the repo root, then http://localhost:8123
+node tools/tests/syntax.mjs                       # seconds: every module parses, every import exists
+node tools/tests/world.mjs                        # every area and scenario of the first game has a home
+node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
+node tools/tests/unique.mjs --all                 # no two skills alike
+node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
+node tools/tests/play.js class=paladin secs=60 shots=10,40 size=390x844    # plays the game, takes pictures
+```
+`?go&class=paladin&lvl=12&seed=3&q=high` starts straight in an area. `window.APP` is the running game (`APP.G` the area, `APP.G.hero` the hero).
+Chromium and Playwright are preinstalled in cloud containers: `chromium.launch()` just works; never install another.

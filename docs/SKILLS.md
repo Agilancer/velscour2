@@ -87,6 +87,22 @@ What makes it good:
 `snd: {wind, cast, land, hit}` and `s.say([...])`. A sound is a list of `[name, volume, pitch, delay]` with the names in `src/audio/audio.js`, `['~tone', volume, from Hz, to Hz, seconds, wave, delay]`
 and `['~hiss', volume, from, to, seconds, sharpness, delay]`. Layer two to four so the skill has a voice of its own. Volumes: .2 to 1. Hits of fast skills under .6.
 
+## The signature and the great stroke
+
+A finished book also exports the two things a class is known for. They are looks like any other and must be the best two in the book: nobody forgets the iron wheel or the stone angel.
+
+```js
+export const signature = {            // what fills while they fight and then happens by itself (game/signatures.js decides what it does)
+  pal, snd,
+  worn(s) { ... return (dt, t, n, need) => {} },   // what the hero wears of it: n of need are full. Everything with life 0 stays while they wear it
+  mark(s, x, z, r, lead), land(s, x, z, r), field(s, f), hit(s, u, h),
+};
+export const ultimate = { pal, snd, clip, mark(s, x, z, r, lead), land(s, x, z, r), hit(s, u, h) };   // lead is .76: a gesture, a second of dread, and the end of them
+```
+
+`s.statue(model, x, y, z, size, life, tick, {yaw, out})` puts a whole painted model in the world (name it in the book's `models`; `t_`, `beast_`, `kn_` and `minion_` models are taken as they are).
+Film them with `node tools/review/skills.js class=<class> skills=signs zoom=1.15`.
+
 ## The voices
 
 Each class owns its materials. Do not borrow another's; if two skills of different classes want the same picture, the one whose voice it is keeps it.

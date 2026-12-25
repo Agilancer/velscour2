@@ -5,6 +5,7 @@ import { CLASS_SKILLS, SKILLS, MAX_RANK, baseDamage, weaponPart, manaCost, coold
 import { SLOTS, SUITS, makeItem, score } from '../data/items.js';
 import { KIT_HANDS } from '../data/hands.js';
 import { SIG, ULT } from './signatures.js';
+import { greatOf } from '../skills/books.js';
 import { EL } from '../data/elements.js';
 
 const rnd = (a, b) => a + (b - a) * Math.random(), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -58,7 +59,7 @@ export class Hero extends Unit {
     if (!k || this.dead || this.busy > 0 || this.stun > 0 || !this.ready(k)) return false; const G = this.G, L = Math.max(1, this.rank(k)), as = this.as; this.mp -= manaCost(k, L); const cd = cooldown(k) * this.cdr; if (cd) { this.cds[k.id] = cd; (this.cdm ||= {})[k.id] = cd; } this.busy = G.caster.start(this, k, L, x, z, target); this.vx *= .3; this.vz *= .3; this.S.cast?.(this, k, G); if (!k.m.free && this.S.per === 'cast') this.charge(1, k); this.fought = 0; return true;
   }
   charge(n, k, x, z) { if (this.sig.busy) return; this.sig.n = Math.min(this.S.need, this.sig.n + n); if (k) this.S.mark?.(this, k); if (this.sig.n >= this.S.need && !this.sig.wait) { this.sig.wait = true; this.G.after(.35, () => { this.sig.wait = false; if (this.dead) return; const t = this.G.toughest(this, 10); if (!t && !this.S.any) return; this.sig.n = 0; this.G.banner(this.S.name, EL[this.S.el].css, .9); this.S.go(this, this.G, t || this); }); } }
-  ult() { if (this.smite < 100 || this.dead) return false; const G = this.G, t = G.crowd(this, 9) || this; this.smite = 0; this.busy = .9; this.safe = 1.2; this.body.rig.play('raise', { fade: .06, speed: .9 }) || this.body.rig.play('cast'); this.face(t.x, t.z); G.ultimate(this, this.U, t); return true; }
+  ult() { if (this.smite < 100 || this.dead) return false; const G = this.G, t = G.crowd(this, 9) || this; this.smite = 0; this.busy = .9; this.safe = 1.2; { const L = greatOf(this.cls), R = this.body.rig; if (L?.clip) { R.learn('great', L.clip); R.play('great', { fade: .06 }); this.busy = Math.max(.9, L.clip.dur * .9); } else R.play('raise', { fade: .06, speed: .9 }) || R.play('cast'); } this.face(t.x, t.z); G.ultimate(this, this.U, t); return true; }
   flask() { const s = this.save; if (s.flasks <= 0 || this.flaskT > 0 || this.hp >= this.hpMax * .95) return false; s.flasks--; this.flaskT = 4; const G = this.G; G.every(1.4, .14, () => G.mend(this, this.hpMax * .055, true)); G.vfx.heal(this); G.sound('drink', this.x, this.z, .6); this.body.rig.play('drink', { fade: .1 }); return true; }
   think(dt) {
     const G = this.G, s = this.save; for (const k in this.cds) this.cds[k] -= dt; this.busy -= dt; this.flaskT -= dt; if (this.dead) return; this.hp = Math.min(this.hpMax, this.hp + this.regen * dt); this.mp = Math.min(this.mpMax, this.mp + this.mregen * dt); this.fought = (this.fought || 0) + dt; this.S.tick?.(this, dt, G); if (this.S.fade && this.sig.n && this.fought > this.S.fade) this.sig.n = 0; const C = this.changed; if (this.cls !== 'slime_lord') this.scale += ((C ? 1.25 : 1) - this.scale) * Math.min(1, dt * 5); if (C && (C.t -= dt) <= 0) { this.changed = null; this.body.tint([0, 0, 0]); } const cap = this.whirl > 0 ? .9 : 1; if (this.push) { const p = this.push; G.nav.move(this, p.x * dt, p.z * dt); p.x *= Math.exp(-8 * dt); p.z *= Math.exp(-8 * dt); if (Math.hypot(p.x, p.z) < .3) this.push = null; }

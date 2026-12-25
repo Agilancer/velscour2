@@ -3,13 +3,16 @@
     python tools/forge/graft.py [name ...] [--out DIR]      recipes are in RECIPES; run from the repo root, costs nothing
 
 A part: from (model), keep (f(V) > 0 is kept, cut cleanly), size (one number or x, y, z), turn (degrees x, y, z), at (where its origin goes; may start with a bone's name), bend (f(V) -> V),
-paint (f(base 0..1, orm 0..1) -> base, orm, glow or None), bone (creatures: which bone carries it)."""
+paint (f(base 0..1, orm 0..1) -> base, orm, glow or None), bone (creatures: which bone carries it).
+Or a binding that closes a join: wrap ('leather' or 'bronze', from tools/borrow/tiles), y (the height it goes round), h (how tall), near (only what is this close to the axis counts for its girth)."""
 import math, os, sys
 import numpy as np
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [ROOT, os.path.join(ROOT, 'tools', 'meshy')]
 from tools.forge import forge as FG
 import intake as I
+sys.path.append(os.path.join(ROOT, 'tools', 'borrow'))
+from finish import levels
 
 lum = lambda b: b @ [.30, .59, .11]
 def turn(d):
@@ -29,26 +32,32 @@ def glowing(f, c, lo=.55, hi=.9):
     return g
 keepit = lambda b, o: (b, o, None)
 IVORY = ramp([.10, .06, .04], [.46, .36, .25], [.86, .79, .66]); JET = metal(ramp([.014, .013, .016], [.085, .080, .088], [.42, .40, .42]), .85, .32); GILT = metal(ramp([.09, .04, .01], [.55, .33, .09], [.98, .76, .36]), 1, .3); BLOODY = ramp([.05, .004, .004], [.30, .02, .02], [.70, .14, .10]); VERDIGRIS = metal(ramp([.02, .06, .05], [.12, .32, .27], [.55, .74, .60]), .6, .5); PALE = ramp([.05, .05, .06], [.34, .33, .33], [.78, .76, .72])
-TALLOW = ramp([.07, .035, .02], [.42, .30, .18], [.93, .84, .66]); RIME = ramp([.02, .035, .05], [.20, .32, .40], [.72, .88, .95])
+OLD = metal(ramp([.022, .026, .022], [.17, .185, .145], [.60, .60, .48]), .6, .5); TALLOW = ramp([.07, .035, .02], [.42, .30, .18], [.93, .84, .66]); RIME = ramp([.02, .035, .05], [.20, .32, .40], [.72, .88, .95])
 above = lambda y: (lambda V: V[:, 1] - y); below = lambda y: (lambda V: y - V[:, 1])
 
 def bow(k): return lambda V: V + np.column_stack([-k * np.maximum(0, V[:, 1]) ** 2, 0 * V[:, 0], 0 * V[:, 0]])
 
 RECIPES = {
-    'w_viper_katana': [dict(f='w_oni_katana', keep=below(.215), paint=JET), dict(f='w_venom_dagger', keep=above(.075), size=(.85, 2.55, .9), at=(0, -.05, 0), bend=bow(.10))],
-    'w_reaper_kama': [dict(f='w_night_katana', keep=below(.13), size=(1, 1.5, 1)), dict(f='w_bone_wand', keep=above(-.02), size=(1.1, 1.15, 1.1), at=(0, .16, 0), paint=JET), dict(f='w_bone_scythe', keep=above(.80), size=.66, at=(.035, -.13, 0), paint=BLOODY)],
-    'w_king_wand': [dict(f='w_ink_wand', keep=below(.36)), dict(f='w_crown_skull', size=.62, at=(0, .43, 0), paint=GILT)],
-    'w_spine_sceptre': [dict(f='w_bone_wand', keep=below(.10), paint=JET), dict(f='g_gib_spine', keep=below(.21), size=(1.15, 1.5, 1.15), at=(0, .05, 0), paint=IVORY), dict(f='w_soul_orb', size=.62, at=(0, .43, 0))],
-    'w_lantern_crook': [dict(f='w_ivory_crook', paint=JET), dict(f='w_moth_lantern', size=.95, at=(-.10, .47, 0))],
-    'w_bear_totem': [dict(f='w_mask_staff', keep=below(.35)), dict(f='w_bear_idol', size=.95, at=(0, .50, 0)), dict(f='w_antler_staff', keep=above(.28), size=(1, .75, 1), at=(0, .42, 0), paint=IVORY)],
-    'w_wyrm_rapier': [dict(f='w_glass_rapier', keep=below(.27), paint=GILT), dict(f='w_kris_dagger', keep=above(.09), size=(.72, 2.6, 1), at=(0, -.09, 0), paint=glowing(BLOODY, (1, .05, .03), .72, .97))],
-    'w_eclipse_wand': [dict(f='w_orrery_wand', keep=below(.27), paint=VERDIGRIS), dict(f='w_ring_staff', keep=above(.50), size=(1.05, .95, 1.05), at=(0, -.24, 0), paint=GILT), dict(f='w_eclipse_orb', keep=above(-.045), size=.5, at=(0, .47, 0))],
+    'w_king_wand': [dict(f='w_ink_wand', keep=below(.36)), dict(f='w_crown_skull', size=.62, at=(0, .43, 0), paint=GILT), dict(wrap='leather', y=.352, h=.045, near=.022)],
+    'w_spine_sceptre': [dict(f='w_bone_wand', keep=below(.10), paint=JET), dict(f='g_gib_spine', keep=below(.21), size=(1.15, 1.5, 1.15), at=(0, .05, 0), paint=IVORY), dict(f='w_soul_orb', size=.62, at=(0, .43, 0)), dict(wrap='leather', y=.09, h=.05), dict(wrap='bronze', y=.355, h=.03)],
+    # slim blades out of great ones: shrunk, never stretched, so the paint stays sharp
+    'w_ribsaw_katana': [dict(f='w_night_katana', keep=below(.205)), dict(f='w_rib_blade', keep=above(.42), size=(.55, .62, .7), at=(0, -.058, 0)), dict(wrap='bronze', y=.208, h=.022)],
+    'w_drowned_katana': [dict(f='w_moon_katana', keep=below(.205), paint=OLD), dict(f='w_drowned_blade', keep=above(.44), size=(.36, .62, .55), at=(0, -.068, 0), bend=bow(.06)), dict(wrap='bronze', y=.208, h=.022)],
+    'w_briar_rapier': [dict(f='w_blood_rapier', keep=below(.215)), dict(f='w_thorn_lance', keep=above(.42), size=(.36, .45, .36), at=(0, .01, 0)), dict(wrap='leather', y=.205, h=.03, near=.03)],
+    'w_horn_rapier': [dict(f='w_rose_rapier', keep=below(.215)), dict(f='w_siege_lance', keep=above(.42), size=(.30, .45, .30), at=(0, .01, 0), paint=IVORY), dict(wrap='bronze', y=.208, h=.022, near=.03)],
+    'w_knell_staff': [dict(f='w_lotus_staff', keep=lambda V: np.minimum(.50 - V[:, 1], .045 - np.abs(V[:, 0]))), dict(f='w_gravebell_mace', keep=above(.445), size=.95, at=(0, .06, 0)), dict(wrap='leather', y=.47, h=.09, near=.05)],
+    'w_idol_totem': [dict(f='w_turquoise_staff', keep=lambda V: np.minimum(.40 - V[:, 1], .052 - np.abs(V[:, 0]))), dict(f='w_mask_idol', size=1.05, at=(0, .60, 0)), dict(wrap='leather', y=.375, h=.07)],
+    'w_fang_chain': [dict(f='w_nunchaku', keep=lambda V: np.maximum(-V[:, 0] + .012, V[:, 1] - .165)), dict(f='w_serrated_dagger', turn=(0, 0, 180), at=(.052, .115, 0))],
+    'w_viper_chain': [dict(f='w_nunchaku', keep=above(.165)), *[dict(f='w_venom_dagger', turn=(0, a, 180), at=(x, .115, 0)) for x, a in ((-.052, 0), (.052, 180))]],
+    'w_death_bell': [dict(f='w_gravebell_mace', keep=above(.445), size=2.0, at=(0, -1.22, 0))],
+    'w_marrow_drum': [dict(f='w_war_drum', size=(.56, .92, .56), paint=ramp([.06, .035, .025], [.40, .29, .19], [.84, .75, .60])), *[dict(f='g_gib_skull', keep=above(.0), size=.80, turn=(0, a, 0), at=(math.sin(math.radians(a)) * .17, -.10, math.cos(math.radians(a)) * .17), paint=IVORY) for a in (0, 120, 240)]],
+    'w_skull_lantern': [dict(f='w_plague_lantern', keep=above(.085), size=1.12, at=(0, -.028, 0)), dict(f='w_crown_skull', size=(.86, .80, .86), at=(0, -.005, 0), paint=glowing(TALLOW, (.42, .30, .03), .90, .999)), dict(f='w_plague_lantern', keep=below(-.125), size=1.08, at=(0, .028, 0))],
+    'w_spirit_post': [dict(f='w_mask_staff', keep=above(.32), size=(1.05, .62, 1.05), at=(0, -.40, 0)), dict(f='w_antler_staff', keep=lambda V: np.minimum(V[:, 1] - .60, 9), size=.66, at=(0, -.30, 0), paint=IVORY), dict(wrap='bronze', y=-.198, h=.022, near=.14)],
+    'w_armillary_orb': [dict(f='w_star_orb', keep=lambda V: np.linalg.norm(V, axis=1) - .088), dict(f='w_crown_skull', size=.52, at=(0, .0, 0), paint=IVORY)],
     # for the other hand, and for the Gunner
-    'w_vesper_skull': [dict(f='w_crown_skull', keep=below(.055), paint=TALLOW), dict(f='w_iron_candelabra', keep=above(.735), size=(.92, .86, 1.6), at=(0, -.60, .0), paint=TALLOW), dict(f='w_iron_candelabra', keep=above(.735), size=(.62, .70, 1.1), turn=(0, 90, 0), at=(0, -.47, .0), paint=TALLOW)],
+    'w_vesper_skull': [dict(f='w_crown_skull', keep=below(.055), paint=TALLOW), dict(f='w_iron_candelabra', keep=above(.735), size=(.66, .86, 1.3), at=(0, -.605, .0), paint=TALLOW), dict(f='w_iron_candelabra', keep=above(.735), size=(.50, .70, .9), turn=(0, 90, 0), at=(0, -.475, .0), paint=TALLOW)],
     'w_rime_skull': [dict(f='w_crown_skull', paint=RIME), dict(f='w_frost_skull', keep=lambda V: np.minimum(V[:, 1] + .01, np.abs(V[:, 0]) - .052), size=(1.15, 1.1, 1.1), at=(0, .015, -.01))],
     'w_heart_jar': [dict(f='w_eye_jar', paint=glowing(ramp([.02, .005, .005], [.16, .012, .014], [.44, .05, .04], [.80, .62, .48]), (.50, .03, .02), .80, .99))],
-    'w_sickle_chain': [dict(f='w_nunchaku', keep=lambda V: -V[:, 0] + .012, at=(.05, 0, 0), paint=JET), dict(f='w_bone_scythe', keep=above(.80), size=.52, at=(.02, -.26, 0), paint=BLOODY)],
-    'w_marrow_chucks': [dict(f='w_nunchaku', paint=IVORY), *[dict(f='g_gib_skull', keep=above(.125), size=.72, turn=(180, 0, 0), at=(s * .043, -.205, 0), paint=IVORY) for s in (-1, 1)]],
     'w_hydra_pistol': [dict(f='w_dragon_pistol', keep=below(.13)), *[dict(f='w_dragon_pistol', keep=above(.115), size=(.80, .92, .80), turn=(0, 0, a), at=(-math.sin(math.radians(a)) * -.02, .01, 0)) for a in (13, -13)]],
 }
 HEAD = 'head'
@@ -60,12 +69,16 @@ RECIPES |= {
 
 def graft(name, parts):
     n = len(parts); side = 2 if n > 1 else 1; P = 512; looks = {}; order = []                      # parts that share a model and its paint share a cell of the sheet
+    wraps = [p for p in parts if 'wrap' in p]; parts = [p for p in parts if 'wrap' not in p]
     for p in parts:
         k = (p['f'], id(p.get('paint')));
         if k not in order: order.append(k); looks[k] = p
-    cols = 1 if len(order) == 1 else 2; rows = (len(order) + cols - 1) // cols; first = I.load(os.path.join(ROOT, 'assets', 'models', parts[0]['f'] + '.glb')); skin = first['names'] is not None; P = 1024 if skin else 512; HP = P // 2 if skin else 256
+    order += list(dict.fromkeys(('wrap', w['wrap']) for w in wraps)); cols = 1 if len(order) == 1 else 2; rows = (len(order) + cols - 1) // cols; first = I.load(os.path.join(ROOT, 'assets', 'models', parts[0]['f'] + '.glb')); skin = first['names'] is not None; P = 1024 if skin else 512; HP = P // 2 if skin else 256
     base = Image.new('RGB', (cols * P, rows * P)); norm = Image.new('RGB', (cols * P, rows * P), (128, 128, 255)); orm = Image.new('RGB', (cols * HP, rows * HP), (255, 200, 0)); emi = Image.new('RGB', (cols * HP, rows * HP)); lit = False
     for i, k in enumerate(order):
+        if k[0] == 'wrap':
+            im = Image.open(os.path.join(ROOT, 'tools', 'borrow', 'tiles', k[1] + '.webp')).convert('RGB').resize((P, P), Image.LANCZOS); g = np.array(im).astype(float) / 255; l = lum(g); gy, gx = np.gradient(l); n = np.dstack([-gx * 2.2, -gy * 2.2, np.ones_like(l)]); n /= np.linalg.norm(n, axis=-1, keepdims=True); c, r = i % cols, i // cols
+            shade = .62 + .38 * np.abs(np.sin(np.linspace(0, np.pi * 4, P)))[:, None, None]; base.paste(Image.fromarray((np.clip(g * shade * (.62 if k[1] == 'bronze' else .85), 0, 1) * 255).astype(np.uint8)), (c * P, r * P)); norm.paste(Image.fromarray(((n * .5 + .5) * 255).astype(np.uint8)), (c * P, r * P)); orm.paste((225, 118 if k[1] == 'bronze' else 170, 190 if k[1] == 'bronze' else 0), (c * HP, r * HP, (c + 1) * HP, (r + 1) * HP)); continue
         p = looks[k]; m = I.load(os.path.join(ROOT, 'assets', 'models', p['f'] + '.glb')); G, mat = m['G'], m['mat']; tex = lambda t: G.g['textures'][t['index']]['extensions']['EXT_texture_webp']['source']
         def img(t): v = G.g['bufferViews'][G.g['images'][tex(t)]['bufferView']]; o = v.get('byteOffset', 0); import io; return Image.open(io.BytesIO(G.b[o:o + v['byteLength']])).convert('RGB')
         pb = mat['pbrMetallicRoughness']; b = np.array(img(pb['baseColorTexture']).resize((P, P), Image.LANCZOS)) / 255; o = np.array(img(pb['metallicRoughnessTexture']).resize((P, P), Image.BILINEAR)) / 255; b, o, e = p.get('paint', keepit)(b, o); c, r = i % cols, i // cols; I8 = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
@@ -87,7 +100,12 @@ def graft(name, parts):
             V = V @ R.T + t; N = N @ R.T
         c = order.index((p['f'], id(p.get('paint')))); e = .5 / P; uv = np.clip(UV, e, 1 - e); UV = np.column_stack([(uv[:, 0] + c % cols) / cols, (uv[:, 1] + c // cols) / rows]); N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9)
         VV.append(V); NN.append(N); UU.append(UV); FF.append(F + o); WW.append(W); RR.append(reg[:, 0]); o += len(V)
-    V, N, UV, F, W, R = map(np.concatenate, (VV, NN, UU, FF, WW, RR)); F, L = I.lods(V, F, (.42, .16)); T = dict(base=(base, 82), orm=(orm, 78), normal=(norm, 84)); T |= dict(emissive=(emi, 86)) if lit else {}
+    for w in wraps:                                                       # as wide as what it goes round, wound four times
+        A = np.concatenate(VV); T_ = A[np.concatenate(FF)]; e = np.concatenate([T_[:, [0, 1]], T_[:, [1, 2]], T_[:, [2, 0]]]); d = e[:, :, 1] - w['y']; e = e[d[:, 0] * d[:, 1] < 0]; d = e[:, :, 1] - w['y']; t = (d[:, 0] / (d[:, 0] - d[:, 1]))[:, None]; q = (e[:, 0] * (1 - t) + e[:, 1] * t)[:, [0, 2]]; q = q[np.hypot(*(q - np.median(q, 0)).T) < w.get('near', .05)]; lo, hi = q.min(0), q.max(0); c = (lo + hi) / 2; rx, rz = (hi - lo) / 2 * .98 + .0025
+        S, H_ = 14, 13; a = np.arange(S + 1) / S * 2 * np.pi; v = np.linspace(0, 1, H_); a, v = np.meshgrid(a, v); k = 1 + .10 * np.abs(np.sin(v * np.pi * 4 + a * .5)) - .10 * (np.abs(v * 2 - 1) > .99); P3 = np.stack([c[0] + np.cos(a) * rx * k, w['y'] + (v - .5) * w['h'] + np.sin(a) * .002, c[1] + np.sin(a) * rz * k], -1).reshape(-1, 3); n = np.stack([np.cos(a) / rx, 0 * a, np.sin(a) / rz], -1).reshape(-1, 3)
+        i, j = np.meshgrid(np.arange(H_ - 1), np.arange(S), indexing='ij'); b = (i * (S + 1) + j).reshape(-1); f = np.concatenate([np.column_stack([b, b + S + 1, b + 1]), np.column_stack([b + 1, b + S + 1, b + S + 2])]); cell = order.index(('wrap', w['wrap'])); uu = np.column_stack([a.reshape(-1) / (2 * np.pi) * .96 + .02, v.reshape(-1) * .96 + .02])
+        VV.append(P3); NN.append(n / np.linalg.norm(n, axis=1, keepdims=True)); UU.append(np.column_stack([(uu[:, 0] + cell % cols) / cols, (uu[:, 1] + cell // cols) / rows])); FF.append(f + o); q = np.zeros((len(P3), len(bn))); q[:, 0] = 1; WW.append(q); RR.append(np.full(len(P3), -1.)); o += len(P3)
+    V, N, UV, F, W, R = map(np.concatenate, (VV, NN, UU, FF, WW, RR)); F, L = I.lods(V, F, (.42, .16)) if skin else levels(V, F); T = dict(base=(base, 82), orm=(orm, 78), normal=(norm, 84)); T |= dict(emissive=(emi, 86)) if lit else {}
     par = I.PLANTREE if skin else {'root': None}; pts = {}
     if skin:
         for q in first['G'].g['nodes']:

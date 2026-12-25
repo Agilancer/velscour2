@@ -1,0 +1,29 @@
+# The bestiary
+
+Every foe comes from the first game (`velscour/src/data/horrorsroster.js` and its sheets). Each has a shape nobody else has, one job in the fight, and one thing only it does.
+
+## The Ruined Temple: a congregation that never went home
+
+Four hundred years ago the choir sang the last mass while the roof came down. Nobody told them it was over.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Hymn Husk** `hymn_husk` | The back row of the choir, dried to leather, ribs open like organ pipes. | crowd | They *start singing* when they see you; a pack is a chord. | A limping lope that breaks into a sprint, head thrown back. |
+| **Black Tongue** `black_tongue` | A soloist whose iron crown was fused on so he would keep looking at the page. | grabber | The tongue: a 4 m lash that drags you in. | Hunched, slow, the tongue swinging a beat behind. |
+| **Mandible Chanter** `mandible_chanter` | A cantor whose head opened into one upturned jaw. | shooter | Sings visible rings of sound; keeps its distance. | Stately, small bells on the arms, bowl of teeth to heaven. |
+| **Wax Priest** `wax_priest` | The deacon who minded the candles and is now under them. | area denial | Throws burning wax that stays on the floor. | Shuffles, dripping; the flames on his shoulders lag. |
+| **Bell Acolyte** `bell_acolyte` | The ringer. The bells are on his own ribs. | herald | A toll that makes the whole pack faster: kill him first. | Stooped, every step rings. |
+| **Cantilever Hand** `cantilever_hand` | A mason who was built into the wall and pulled himself out, arm first. | bruiser | A stone fist that knocks you across the room. | Drags the arm; the arm decides where he goes. |
+| **Wicker Porter** `wicker_porter` | Carried the parish dead. Still has them. | bomb | Runs at you and *bursts*. | Quick little steps under a load that sloshes. |
+| **Mourner** `mourner` | Hired to weep. Her back is a hollow where the spine shows. | hunter | A wail that slows; she vanishes and is behind you. | Still, still, still, then very fast. |
+| **Inward Crown** `inward_crown` | Crowned by the crowd; the spikes point in. | elite | Leaps from eight metres; its bite bleeds. | On its knuckles, like something that was once a man. |
+| **The God Under the Lintel** `lintel_god` | The saint they built the church on. *It holds the roof up. It would like to stop.* | guardian | Breathes the dead air out of its chest; brings the ceiling down; calls the choir. | One step at a time. The floor knows. |
+
+## Rules for new ones
+
+- **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.
+- **The outline test:** all foes of one area in black, 80 pixels high, side by side. Anyone can name each.
+- **Jobs:** a pack mixes at least two. Crowd, grabber, shooter, denier, herald, bruiser, bomb, hunter, shield, summoner, thief. No area with fewer than six.
+- **A tell:** every attack that hurts is announced for at least 0.4 seconds, by body first, sound second, floor mark third.
+- **The dead look:** two deaths of its own, plus coming apart (its regions must cut cleanly), plus what fire, frost and poison leave of it.
+- **Marked ones** (champions) wear their mark as light and stuff on the body, not only a name.

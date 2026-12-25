@@ -53,7 +53,7 @@ export class Stage {
     const d = this.moonDir; ball(M.moon, 14, d.x * 12, d.y * 12, d.z * 12, 1.7); ball('#ff9040', 7, 11, 1.5, 7, 1.3); ball('#ff7a30', 5, -8, 1, 11, 1.2); ball(M.sky, 5, 6, 8, -9, 3); this.pm ||= new THREE.PMREMGenerator(this.R); const old = this.envRT; this.envRT = this.pm.fromScene(s, .03, .1, 40); this.S.environment = this.envRT.texture; this.S.environmentIntensity = M.env; old?.dispose(); s.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
   }
   /** Shake the ground (0..1), at a place: far away is felt less. */
-  quake(k, x, z) { if (x !== undefined) k *= clamp(1.25 - Math.hypot(x - this.at.x, z - this.at.z) / 16); this.shake = Math.min(1, Math.max(this.shake, k)); }
+  quake(k, x, z) { k *= this.shaky ?? 1; if (x !== undefined) k *= clamp(1.25 - Math.hypot(x - this.at.x, z - this.at.z) / 16); this.shake = Math.min(1, Math.max(this.shake, k)); }
   /** Where a point of the screen (css pixels) meets the floor. */
   ground(px, py, y = 0, out = new THREE.Vector3()) { out.set(px / this.w * 2 - 1, 1 - py / this.h * 2, .5).unproject(this.C).sub(this.C.position); const k = (y - this.C.position.y) / out.y; return out.multiplyScalar(k).add(this.C.position); }
   screen(x, y, z, out = {}) { const v = this._v ||= new THREE.Vector3(); v.set(x, y, z).project(this.C); out.x = (v.x + 1) / 2 * this.w; out.y = (1 - v.y) / 2 * this.h; out.off = v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.15; return out; }

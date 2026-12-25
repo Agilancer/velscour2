@@ -3,11 +3,13 @@
 import * as THREE from 'three';
 import { CLASS_SKILLS } from '../data/skills.js';
 import { cutGeo } from '../game/body.js';
-const LOOKS = new Map(), HAVE = ['paladin'], asked = {};
+const LOOKS = new Map(), SIGNS = {}, HAVE = ['paladin', 'dragoon', 'necromancer', 'ranger'], asked = {};
 /** Fetch a class's looks: done before the class is dressed. */
-export const openBook = (cls, G) => (asked[cls] ||= HAVE.includes(cls) ? import(`./${cls}.js`).then(async (m) => { bind(cls, m.default); if (G) await Promise.all((m.models || []).map((n) => G.wardrobe.fetch(['w_' + n]).then(() => G.fx.f.model('glb:' + n, solid(G.wardrobe.ready['w_' + n]))).catch(() => {}))); }) : Promise.resolve());
+export const openBook = (cls, G) => (asked[cls] ||= HAVE.includes(cls) ? import(`./${cls}.js`).then(async (m) => { bind(cls, m.default); SIGNS[cls] = { signature: m.signature, ultimate: m.ultimate }; if (G) await Promise.all((m.models || []).map((n) => { const f = /^(t|beast|kn|minion)_/.test(n) ? n : 'w_' + n; return G.wardrobe.fetch([f]).then(() => G.fx.f.model('glb:' + n, solid(G.wardrobe.ready[f]))).catch(() => {}); })); }) : Promise.resolve());
 export function bind(cls, book) { for (const k of CLASS_SKILLS[cls]) if (book[k.name]) LOOKS.set(k.id, book[k.name]); }
 export const lookOf = (k) => LOOKS.get(k.id);
+/** How a class's signature and its great stroke look: `export const signature`, `export const ultimate` in its book (see docs/SKILLS.md). */
+export const signOf = (cls) => SIGNS[cls]?.signature, greatOf = (cls) => SIGNS[cls]?.ultimate;
 /** The bare geometry of a loaded model, a metre high, its foot at the origin. */
 function solid(model) {
   const g = cutGeo(model, 255, 1), P = g.attributes.position, N = g.attributes.normal, n = P.count, p = new Float32Array(n * 3), q = new Float32Array(n * 3), o = new THREE.BufferGeometry(); let lo = 1e9, hi = -1e9; for (let i = 0; i < n; i++) { const y = P.getY(i); if (y < lo) lo = y; if (y > hi) hi = y; } const s = 1 / (hi - lo);

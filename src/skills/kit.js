@@ -43,6 +43,11 @@ export class Show {
   // ---- parts. o.p picks another pair of the palette.
   /** A solid: see render/shapes.js and render/forms.js for its names, matters and manners. */
   form(shape, x, y, z, s = 1, o = {}) { return this.keep(this.G.fx.f, this.G.fx.f.add({ shape, x, y, z, s, ...this.col(o.p || 0), ...o })); }
+  /** A whole model with its own paint (it must be in the book's `models`): life seconds, then it burns away. Move it with tick(k, dt, t); k has x y z s pitch yaw roll. */
+  statue(name, x, y, z, s, life, tick, o = {}) {
+    const G = this.G, m = G.prop(name), k = { x, y, z, s, pitch: 0, yaw: 0, roll: 0, ...o }; if (!m) return k; const u = m.material.userData.u; u.uTint.value.setRGB(0, 0, 0); u.uGone.value = 0; u.uEdge.value.setRGB(...this.a); (G.loose ||= new Set()).add(m); m.rotation.order = 'YXZ';
+    const put = () => { m.position.set(k.x, k.y, k.z); m.rotation.set(k.pitch, k.yaw, k.roll); m.scale.setScalar(k.s); }; put(); G.during(life, (dt, t) => { tick?.(k, dt, t); put(); u.uGone.value = clamp((t - life + (k.out ?? .9)) / (k.out ?? .9)); }, () => { G.loose.delete(m); G.unprop(name, m); }); return k;
+  }
   /** The path of a blade; stands round the caster unless told otherwise. */
   arc(mat, o = {}) { const c = this.c; return this.G.fx.a.add({ x: c.x, y: 1, z: c.z, yaw: c.yaw, mat, ...this.col(o.p || 0), ...o }); }
   /** A sign on the ground. */

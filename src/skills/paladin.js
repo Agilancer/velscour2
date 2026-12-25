@@ -2,7 +2,54 @@
 import { K, P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 const gold = P('#ffc45a', 2.6, '#7a3206', .9), pale = P('#fff0cc', 2.4, '#8a6a34', .8), ruby = P('#ff4a30', 2.4, '#5a0608', .9), blue = P('#6a9cff', 2.2, '#0c1c5c', 1), iron = P('#ffb060', 1.6, '#4a443e', .9), brass = P('#ffd890', 1.8, '#a06a22', .9), ember = P('#ff8a2c', 3, '#7a1404', .9), dawn = P('#ff9a7a', 2.4, '#7a1e4c', .8), black = P('#ffb648', 2.8, '#120a06', 1), frost = P('#a8dcff', 2.2, '#17406e', 1), storm = P('#a8b8ff', 3, '#20247c', 1), marble = P('#ffe6b0', 2, '#8c8276', 1), crimson = P('#ff5040', 1.7, '#8a0c10', 1), wax = P('#ffdf9a', 2.4, '#b89a68', .8);
 const steel = P('#ffe2ac', 2.2, '#9a9aa6', 1), HALF = Math.PI / 2;
-export const models = ['worldend_hammer', 'judgement_mace', 'saint_sword', 'executioner', 'gate_shield', 'cathedral_shield', 'sun_mace'];
+export const models = ['t_angel_statue', 'worldend_hammer', 'judgement_mace', 'saint_sword', 'executioner', 'gate_shield', 'cathedral_shield', 'sun_mace'];
+
+/** Seven prayers light seven candles on the iron wheel over his head. Then the chains let go. */
+export const signature = {
+  pal: [ember, iron, wax, gold], snd: { land: [['slam', 1.2, .55], ['gate', .9, .5], ['bell', .7, .5], ['~hiss', .5, 1400, 300, 1.1, .8, .1]], hit: [['block', .4, .6]] },
+  worn(s) {
+    const c = s.c, at = { x: c.x, y: 2.4, z: c.z }, lit = []; let was = 0, spin = 0, seen = .001, wheel = null; const l = s.lamp(c.x, 2.4, c.z, 0, 3.6); s.v = s.hand('R').clone();
+    wheel = s.form('corona', at.x, at.y, at.z, .72, { p: 1, mat: 'metal', d: [.085, .072, .062], life: 0, in: .5, how: 'fade', out: .12 });
+    return (dt, t, n, need) => {
+      const h = c.body.at('head', s.v), k = Math.min(1, dt * 9); at.x += (h.x - at.x) * k; at.z += (h.z - at.z) * k; at.y += (h.y + .44 - at.y) * k; if (n < was) { seen = .001; lit.length = 0; } seen = Math.min(1, seen + dt * 1.6); if (n > was) for (let i = was; i < n; i++) { const a = i / 7 * TAU + spin; s.bits(T.ember, at.x + Math.cos(a) * .36, at.y + .22, at.z + Math.sin(a) * .36, 5, { v: [.4, 1.4], g: 4, s: [.012, .03], life: [.3, .6] }); s.say([['chime', .16, .7 + i * .09]], c.x, c.z); } was = n;
+      spin += dt * (.35 + n * .10); wheel.x = at.x; wheel.y = at.y + (1 - seen) * 1.4; wheel.z = at.z; wheel.yaw = -spin; wheel.a = seen; wheel.pitch = clamp((at.z - h.z) * .5, -.3, .3); wheel.roll = clamp((h.x - at.x) * .5, -.3, .3); l.x = at.x; l.y = at.y + .3; l.z = at.z; l.p = n * 1.5 * (.9 + .1 * Math.sin(t * 21));
+      for (let i = 0; i < n; i++) if (Math.random() < .5) { const a = i / 7 * TAU + spin; s.one(pick([21, 22, 23, 24]), at.x + Math.cos(a) * .36, wheel.y + .25, at.z + Math.sin(a) * .36, { s: .10, s1: .05, vy: .3, a: .95, life: .12, rot: 0 }); }
+    };
+  },
+  mark(s, x, z, r, lead) {
+    s.sigil(x, z, r, { p: 1, rings: 2, n: 7, fill: 'none', band: 'teeth', life: lead + .1, in: lead * .8, how: 'close', c: [.9, .22, .05] }); const big = s.form('corona', x, 9, z, r * 1.9, { p: 1, mat: 'metal', d: [.10, .085, .072], life: 1.5, in: .08, how: 'fade', out: .4, bye: 'burn', yaw: rnd(0, 6), pitch: .10, tick: (k, u, dt, t) => { const e = clamp(t / lead); k.y = lerp(10, .55, e * e * e); k.pitch = t > lead ? Math.sin((t - lead) * 17) * .07 * Math.exp(-(t - lead) * 4) : .16 * (1 - e); k.yaw += dt * (t > lead ? 0 : .9); } }), l = s.lamp(x, 8, z, 40, 9, lead + 1.2);
+    s.during(lead, () => { l.y = big.y + .6; for (let i = 0; i < 7; i++) { const a = i / 7 * TAU - big.yaw; s.one(pick([21, 22, 23, 24]), x + Math.cos(a) * r * .95, big.y + r * .62, z + Math.sin(a) * r * .95, { s: .55, s1: .15, vy: 2, a: .9, life: .22, rot: 0 }); } });
+    for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .5; s.strand('chain', .11, (u) => [x + Math.cos(a) * r * .5 * (1 - u), big.y + r * .9 + u * 9, z + Math.sin(a) * r * .5 * (1 - u)], { p: 1, life: lead, in: .05, out: .15 }); }
+  },
+  land(s, x, z, r) {
+    s.quake(1, x, z); s.wave(x, z, 1.2, .8, .55); s.light(x, 1.4, z, 90, r * 2.6, .45); s.sigil(x, z, r * 1.25, { rings: 0, fill: 'cracks', life: 5, in: .06, out: 2, c: mul(ember.c, .7), d: [.012, .01, .008] }); s.dust(x, .2, z, 18, { flat: true, r: [r * .7, r], v: [2, 7] }); s.chips(x, .1, z, 30, { flat: true, r: [r * .6, r], v: [3, 9] });
+    s.ring(7, (a) => { const X = x + Math.cos(a) * r * .95, Z = z + Math.sin(a) * r * .95; s.bits([21, 22, 23, 24], X, .3, Z, 9, { v: [.5, 2.5], up: 2.2, s: [.25, .6], s1: .05, life: [.3, .8] }); s.bits(T.gob, X, .5, Z, 6, { p: 2, add: 0, lit: 1, c: [.75, .55, .30], v: [2, 5], up: 1, g: 12, land: 2, s: [.05, .13], life: 1.6 }); });
+    for (let i = 0; i < 3; i++) { const a = rnd(0, TAU), b = a + rnd(1.2, 2.2); s.strand('chain', .12, (u, t) => [x + lerp(Math.cos(a) * r * .4, Math.cos(b) * r * 1.3, u) , .08 + Math.max(0, 2.6 * (1 - t * 2.6)) * Math.sin(u * 3.1) + .05 * Math.sin(u * 9), z + lerp(Math.sin(a) * r * .4, Math.sin(b) * r * 1.3, u) + Math.sin(u * 7 + i) * .35], { p: 1, life: 2.4, in: .02, out: .8 }); }
+  },
+  field(s, f) {
+    const C = []; s.ring(7, (a, i) => { const X = f.x + Math.cos(a) * f.r * .92, Z = f.z + Math.sin(a) * f.r * .92; s.form('candle', X, 0, Z, [1.3, rnd(1.1, 1.7), 1.3], { p: 2, mat: 'flesh', c: [.6, .34, .12], d: [.62, .46, .26], life: 0, in: .3, how: 'rise', out: .5, bye: 'rise', wait: i * .04 }); C.push([X, Z]); }); s.sigil(f.x, f.z, f.r, { p: 3, n: 7, st: 3, rings: 2, band: 'runes', fill: 'none', life: 0, in: .5, out: .6, spin: .25, c: [1.1, .42, .08], d: [.10, .025, .006] }); const l = s.lamp(f.x, .9, f.z, 16, f.r * 1.6, 0, { flick: .3 });
+    return () => { for (const [X, Z] of C) if (Math.random() < .30) s.one(pick([21, 22, 23, 24]), X, 1.45, Z, { s: .17, s1: .05, vy: .8, a: .85, life: .3, rot: rnd(-.2, .2) }); };
+  },
+  hit(s, u, h) { s.gush(h.x, h.y, h.z, h.dot ? 2 : 16, { v: [3, 8], up: 1.2 }); s.bits(T.ember, h.x, h.y, h.z, h.dot ? 3 : 10, { v: [2, 5], g: 8, land: 3, s: [.02, .05] }); },
+};
+/** The roof opens and one of the stone angels lets go. It has been looking down at them for four hundred years. */
+export const ultimate = {
+  pal: [pale, marble, gold], snd: { cast: [['~tone', .5, 55, 41, 1.0, 'sawtooth'], ['wind', .9, .5], ['choir', .5, .8]], land: [['slam', 1.5, .38], ['gate', 1, .35], ['bell', .8, .35], ['~hiss', .7, 900, 120, 1.6, .7, .05]] },
+  clip: K(1.35, [[.30, 'whoosh'], [.70, 'cast']], [[.34, { chest: [-22, 0, 0], spine: [-10, 0, 0], arms: [.55, .82, .10], fores: [.10, .98, .10], hands: [-.1, .98, .1], root: [0, .06, -.02], head: [-34, 0, 0], neck: [-14, 0, 0], jaw: [10, 0, 0] }, 'o'], [.60, { chest: [-26, 0, 0], arms: [.62, .78, .06], root: [0, .09, -.04], head: [-38, 0, 0] }], [.74, { chest: [40, 0, 0], spine: [16, 0, 0], arms: [.40, -.72, .55], fores: [.05, -.86, .50], hands: [0, -1, .1], root: [0, -.56, .08], kL: [.05, 0, .34], kR: [.05, .08, -.40], head: [4, 0, 0], neck: [6, 0, 0], jaw: [26, 0, 0] }, 'i'], [1.10, { chest: [36, 0, 0], root: [0, -.54, .08], head: [-4, 0, 0] }]]),
+  mark(s, x, z, r, lead) {
+    s.sigil(x, z, r * 1.05, { rings: 0, band: 'none', fill: 'pool', life: lead + .3, in: lead, how: 'fade', c: [.02, .02, .03], d: [.004, .004, .006], a: .8 }); s.beam('pillar', [x, 0, z], [x, 16, z], r * .55, { k: .16, life: lead + .35, p: 0 });
+    const g = s.statue('t_angel_statue', x, 15, z, 2.1, 4.6, (k, dt, t) => { const e = clamp(t / lead); k.y = lerp(15, -.3, e * e * e); k.roll = t > lead ? .05 * Math.sin((t - lead) * 13) * Math.exp(-(t - lead) * 3.4) + .05 * clamp((t - lead) * 2) : .10 * (1 - e); }, { yaw: Math.PI / 4, out: 1 });
+    s.during(lead, () => { for (let i = 0; i < 3; i++) { const [a, b] = s.spot(x, z, r * .5); s.one(T.feather, a, g.y + rnd(2, 6), b, { p: 0, vy: 3, s: .22, s1: .1, a: .8, life: .5, spin: 4, rot: rnd(0, 6) }); } });
+  },
+  land(s, x, z, r) {
+    s.light(x, 3, z, 46, r * 2, .4); s.sigil(x, z, r * 1.5, { rings: 0, fill: 'cracks', life: 7, in: .05, out: 2.5, c: mul(gold.c, .8), d: [.012, .01, .009] }); for (let i = 0; i < 3; i++) s.sigil(x, z, r, { y: .06 + i * .5, wait: i * .05, rings: 1, band: 'none', life: .55, in: .02, to: 1.9, how: 'fade', c: mul(pale.c, .7 - i * .18) });
+    s.ring(14, (a, i) => { const d = r * rnd(.55, 1.05), k = rnd(.35, .95); s.form('boulder', x + Math.cos(a) * d * .4, .3, z + Math.sin(a) * d * .4, k * .55, { p: 1, mat: 'stone', d: [.26, .24, .21], c: [.5, .34, .14], v: [Math.cos(a) * rnd(3, 7), rnd(5, 10), Math.sin(a) * rnd(3, 7)], g: 17, spin: [rnd(-6, 6), rnd(-6, 6), 3], land: k * .22, life: 3.4, in: 0, out: .7 }); });
+    s.dust(x, .3, z, 26, { flat: true, r: [r * .5, r], v: [3, 9], s: [.4, .8], s1: [1.1, 2], a: [.15, .35], c: [.09, .08, .07] }); s.chips(x, .2, z, 50, { v: [4, 13], up: 1.8, s: [.05, .16] }); s.bits(T.feather, x, 3, z, 40, { p: 0, v: [1, 5], up: 1.4, g: .8, d: 1.2, s: [.12, .26], life: [1.4, 2.8], spin: 3, a: .8, c: [1.1, .95, .7] });
+    s.after(.5, () => { s.ring(2, (a, i) => { const X = x + (i ? .22 : -.22); s.one(T.flare, X, 6.1, z + .5, { s: .5, s1: .3, life: 1.8, a: .8, p: 2 }); }); s.light(x, 5, z, 30, 9, 1.6); });
+    s.after(3.6, () => { s.chips(x, 1.5, z, 40, { r: [0, 1.2], h: [0, 4], v: [.5, 3], s: [.05, .18] }); s.dust(x, .6, z, 16, { r: [0, 1.6], h: [0, 3], v: [.5, 2] }); });
+  },
+  hit(s, u, h) { s.gush(h.x, h.y, h.z, 26, { v: [4, 12], up: 1.8 }); s.pool(u.x, u.z, 2.4, .95); },
+};
 
 export default {
   // ================================================================================================ Holy Wrath

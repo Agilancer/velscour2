@@ -1,0 +1,69 @@
+# Making models
+
+There are three ways to a model. Try them in this order.
+
+| Way | For | Cost |
+|---|---|---|
+| **Graft** `tools/forge/graft.py` | new weapons, shields, off-hands and creatures cut and joined from models we already have | nothing |
+| **Borrow** `tools/borrow/bring.py` | models of the sister games `bm` and `velscourtactics`, overhauled until they belong here | nothing |
+| **Meshy** `tools/meshy/meshy.py` | heroes, armour sets, foes, people, anything that must be exactly itself | credits |
+
+The Forge itself (`tools/forge/sdf.py`, `forge.py`, `mats.py`, `parts.py`) sculpts from pure numbers. It made the title and still makes simple shapes, and `forge.py` is the exporter all three ways use.
+
+## Before anything: `. tools/meshy/env.sh`
+
+It sets `$PY` (a Python with numpy, Pillow, trimesh), `$MESHY_RAW` and `$MESHY_REF`. It must be sourced in the **same command** that uses `$PY`.
+
+## Meshy
+
+1. Describe it in `tools/meshy/assets.py`: route, source picture (the first game's sprite), height in metres, triangles, one paragraph of plain description. No names, no gory words, nothing about the project.
+2. `$PY tools/meshy/meshy.py concept <name>`: views are painted from the sprite. **Look at them** (`sheet.py`). Wrong concept, wrong model: fix the words now, it is the cheap moment.
+3. `$PY tools/meshy/meshy.py model <name>`, then `rig <name>` for anything with limbs. `all <name...>` does what is still missing, side by side.
+4. `$PY tools/meshy/intake.py <name>` turns the download into `assets/models/<name>.glb`.
+
+| Route | Stages | Credits |
+|---|---|---|
+| hero, foe | three views, sculpt, rig | 47 |
+| set, folk | one view, smart topology, rig | 29–32 |
+| thing (one of six on a sheet) | shared sheet, smart topology | 16.5 |
+| house | | 24 |
+| beast on four legs | | 27 |
+
+`meshy.py cost` prints what was spent on what. `ledger.json` is the memory of every paid task: it is written **before** waiting, a task in it is only ever waited on again, never re-bought.
+If a create ends without an answer, find out what happened to it; do not send it again. Raw downloads stay out of git; they can be fetched again from the ledger.
+
+## Budgets
+
+| | Triangles | Textures | File |
+|---|---|---|---|
+| hero, armour set | 14–16k | 1024 | 1.5 MB |
+| foe | 14–16k | 1024 | 1.8 MB |
+| guardian | 26k | 1024 (2048 if it fills the screen) | 2.5 MB |
+| hand-held | 5.3k | 512 | 0.25 MB |
+| wall, statue, big prop | 3–6k | 1024 | 0.6 MB |
+
+Three pictures each: colour, normal, and ORM (occlusion, roughness, metal), all WebP. `extras.lods` holds coarser index ranges.
+
+## The body plan
+
+Everyone on two legs has the same 47 bones, translation only, facing +Z, left is +X: `hips spine chest neck head jaw`, `arm fore hand fing tip` L/R, `thigh shin foot` L/R, and chains for cloth (`cp*` cloak, `tb*` tabard, `sk*` skirt).
+Points to hang things on: `head chest back handL handR`. `intake.py` closes the hands into fists, cuts armour into six pieces with generous overlaps, and marks regions so `gibs.js` can take a body apart.
+
+## Grafting
+
+A recipe in `RECIPES`: parts, each `from` a finished model, with what to `keep`, how to size, turn, bend and paint it, and `wrap` bindings to hide the join. Joins are the art: a collar, a leather binding, a rivet ring. Never a bare intersection.
+No two grafts may share both their head and their haft.
+
+## Borrowing
+
+Never as it is. `recipes.py` says what was taken and what was done; `finish.py` gives it our materials, `measure.py` and `tell.py` print what still gives it away.
+The rule is in [`critics/BRIEF.md`](critics/BRIEF.md): if a critic can pick it out of a line-up, it is out. Children's bodies are never borrowed, in any state.
+
+## Looking
+
+```bash
+node tools/review/shot.js out.png "m=hymn_husk&yaws=20,200"          # one model; &clip=atk&t=.3 poses it, &view=clay takes its colour away
+tools/review/sheets.sh outdir hymn_husk mourner                      # the critics' sheets
+node tools/review/rack.js out.png "m=w_nail_mace,w_king_wand&cols=4" # weapons side by side
+tools/review/wear.sh                                                 # armour on different bodies
+```

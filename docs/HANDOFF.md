@@ -1,0 +1,302 @@
+# Handoff: how to go on with Velscour 2 as if nobody had left
+
+For the Claude session that takes over, on another account and another machine. Everything needed is in this repository; what is not is named in section 12 with the way to get it back.
+**The look, the rules and the owner's words are in the other document: [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md). Read it from end to end. It binds.**
+
+| Section | |
+|---|---|
+| [1](#1-the-first-hour) | The first hour: what to do, in order |
+| [2](#2-what-this-is-in-numbers) | What this is, in numbers |
+| [3](#3-the-owner) | The owner: how they work, what they have allowed, what they have ruled out |
+| [4](#4-the-machine) | The machine: environment, network, accounts, limits |
+| [5](#5-one-working-day) | One working day: change, look, test, commit, merge |
+| [6](#6-the-tools) | Every tool, what it is for, how it is called |
+| [7](#7-the-code) | The code: how a picture and a second of play come about |
+| [8](#8-making-things) | Making things: areas, foes, suits, weapons, skills, pets, interface |
+| [9](#9-helpers-and-critics) | Helpers and critics: how the work is divided |
+| [10](#10-where-everything-stands) | Where everything stands, part by part, and the next step of each |
+| [11](#11-the-list-of-known-faults) | The list of known faults |
+| [12](#12-what-is-not-in-the-repository) | What is not in the repository |
+| [13](#13-traps) | Traps: what cost hours, so that it costs you none |
+| [14](#14-what-was-on-the-table) | What was on the table at the moment of handing over |
+| [15](#15-the-road-to-ten-out-of-ten) | The road to ten out of ten |
+
+---
+
+## 1. The first hour
+
+1. **Attach the repositories.** The work is in `Agilancer/velscour2`. The first game and its sisters are read-only reference: `Agilancer/velscour`, `Agilancer/bm`, `Agilancer/velscourtactics`. In a cloud session: `add_repo` for each (push access only for `velscour2`). If GitHub refuses, the owner connects it in their Claude settings; say exactly which repository.
+2. **Read**, in this order: `CLAUDE.md` · [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md) · this page · [`ENGINE.md`](ENGINE.md) · [`SYSTEMS.md`](SYSTEMS.md) · then whatever covers your task ([`FORGE.md`](FORGE.md) models, [`SKILLS.md`](SKILLS.md) skill looks, [`BESTIARY.md`](BESTIARY.md) foes, [`RESEARCH.md`](RESEARCH.md) why).
+3. **Set up the machine**: `bash tools/setup.sh` (Python with Blender's module, the Meshy CLI, the three reference checkouts). Three minutes.
+4. **Meshy, only when you need to buy or fetch a model**: `meshy auth login --format json` prints a link and a code; give both to the owner word for word and keep waiting on that same command. It must be **the owner's own Meshy account**, or the ledger's task ids mean nothing. Then `bash tools/setup.sh models` brings the raw sheets of the twenty first suits back, free of charge.
+5. **See the game**: `python3 -m http.server 8123`, then `node tools/tests/play.js class=paladin secs=30 shots=10,25 size=390x844` and open the pictures in `tools/tests/out`. Then `node tools/review/ui.js /tmp/ui size=390x844` for every screen.
+6. **Prove it is whole**: the quick tests of section 5. If something fails on a clean checkout, that comes first.
+7. **Make your branch** (the one your session was given; never push to `main`), read section 14, and go on with section 10 from the top.
+
+**A first message the owner can paste into the new account:**
+
+> You are taking over my game Velscour 2 (repo Agilancer/velscour2). Read CLAUDE.md, then docs/STYLE_DIRECTIVE.md and docs/HANDOFF.md completely, and do "The first hour" in the handoff. Reference repos, read only: Agilancer/velscour, Agilancer/bm, Agilancer/velscourtactics. Then keep working through section 10 in order, the way the documents describe: three critics on every model, nothing removed, everything fixed until it works, and push a PR and merge every once in a while. You may use the Meshy credits on my account for this game.
+
+## 2. What this is, in numbers
+
+A grimdark isometric action RPG in full 3D that plays itself, in the browser, on phones both ways up and on PCs. Plain JavaScript modules and three.js r188 (vendored), **no build step**: what is in the repository is what runs. GitHub Pages is switched on for the repository; the address should be `https://agilancer.github.io/velscour2/` (nobody has been able to open it from a cloud machine: the network there refuses it).
+
+| | |
+|---|---|
+| Heroes | 20 classes, 36 skills each (4 trees of 9), 720 skill looks, none like another |
+| Suits | 180, nine per class, each of six interchangeable pieces that fit every body |
+| Weapons, shields, off-hands | about 150 |
+| Foes | 74 kinds, 11 of them guardians of the first ten places and of the train |
+| Animals, pets, servants | 17 beasts with their own rigs, walking servants of the summoners |
+| Places | 235 on the map in 13 lands; **11 can be played** plus the town: Ruined Temple, Gallows Road, Weeping Orchard, Charnel Vaults, Skull-Lined Catacombs, Moonlit Necropolis, Desecrated Cathedral, Fungal Grotto, the Iron Express (a train), Infernal Forge, Frozen Ossuary, and Herrington Hollow |
+| Systems | one giant passive tree (a flayed god, pinned with nails), 80 builds, 60 relics, set gifts, Nights with 16 Laws, the Vigil (things to do while watching), a town with eleven traders |
+| Models | about 720 GLB files, 566 MB of assets; a start fetches about 41 MB |
+| Meshy | 12,600 credits spent on 577 things; 389 were left on 25 December 2026 |
+| Merged so far | pull requests 1 to 7, and the one that carries this page |
+
+## 3. The owner
+
+- **Writes short, often in capitals, from a phone**, and may send a message while you work. A newer message wins over an older one. Typing slips are common ("rat" = "rest", "enemt" = "enemy"): take the sense. They like to see pictures and files.
+- **Wants it to go on.** "Keep going!" "Continue." Do not stop to ask what you can decide; decide, say it in a line, go on. Ask only when it is their money, their account or a true fork in the road.
+- **Reads status lines, not essays.** One or two plain sentences now and then: what works now, what comes next. No file names unless asked.
+- Every word of theirs that shapes the game is in [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md), section 1. When they add a wish, add it there in the same commit.
+
+**Allowed, standing:** all Meshy credits for this game; opening pull requests and merging them "every once and a while"; taking models from `bm` and `velscourtactics` (always overhauled); kitbashing and changing Meshy's models; many helpers side by side.
+
+**Ruled out by them:** "II" instead of "2"; removing what does not work ("DONT REMOVE IT, FIX IT TIL IT WORKS"); shared or similar effects, animations or skills; the two files *All_together.fbx* and *Humans_Master.fbx* ("Don't use them") and *HeroRigKit.zip* ("Ignore that").
+
+**Rules that protect them, always:**
+- Their name, e-mail, account names and other personal details go nowhere: not into the repository (**it is public**), not into prompts for Meshy, not into web searches, not into any request to another service.
+- No keys, tokens, signed download links or credential files are printed, pasted or committed. Never ask for a key or a password in the chat; the Meshy sign-in is a link and a code.
+- Prompts to Meshy carry no names (game, characters, owner) and no gory words: "dark red stains", not "blood"; the gore is painted afterwards by our own tools.
+- No model identifiers of any AI in the repository: write "every Claude session".
+- The Mixamo recordings the owner downloaded may be used **converted** in a game, not handed on: the FBX files never go into the repository, only `assets/motion/*.bin`.
+- No sexual content; children's bodies are never borrowed or hurt; say plainly what failed or was not checked.
+
+## 4. The machine
+
+- A Claude cloud container: 4 cores, about 15 GB of memory, no graphics card, Node 22, Python 3.13, Chromium with Playwright **already installed** (`chromium.launch()` just works; never `playwright install`). It is thrown away when idle: **what is not pushed is gone**.
+- **No graphics card** means a picture takes 0.3 to 6 seconds. Script time per step can be measured; frames per second cannot. Never judge speed by how long a screenshot took.
+- At most three browsers at once, two if helpers are working. Pictures at `q=high` alone. Every browser script inside `timeout 170`. A run over a minute goes to the background.
+- **Network:** GitHub, npm, PyPI, `api.meshy.ai`, `assets.meshy.ai` and `www.meshy.ai` were reachable (the last three because the owner allowed them in the environment: a new environment needs them again); `agilancer.github.io`, `docs.meshy.ai`, most game wikis and Mixamo were not. The environment's owner can allow hosts. Worth asking for once, near the end of a piece of work: `agilancer.github.io` (to see the page served), and for research `maxroll.gg`, `www.poewiki.net`, `poedb.tw`, `www.gamedeveloper.com`, `arxiv.org`.
+- **GitHub:** only the REST side works (`gh api`); `gh pr` does not. The commands are in section 5.
+- Python: `/opt/bl/venv/bin/python` has bpy, scipy, numba, xatlas, scikit-image; the system's `python3` has Pillow and numpy. `. tools/meshy/env.sh` sets `$PY`, `$MESHY_RAW`, `$MESHY_REF` and must be in the **same command** that uses them.
+- Paths: the reference repositories are looked for in `/home/user/agilancer/<name>` (or `$VELSCOUR`, `$SISTERS`).
+
+## 5. One working day
+
+**Change** small and whole. **Look** at it in the game. **Test.** **Commit.** Every few pieces, a pull request, merged.
+
+```bash
+# seconds, no browser: after every change
+node tools/tests/syntax.mjs                      # every module parses, every import exists: must say 0 faults
+node tools/tests/unique.mjs --all                # must say 0 alike
+node tools/tests/world.mjs                       # the map and the first game's places
+node tools/tests/area.mjs 20                     # areas can be walked (no number: hundreds)
+node tools/tests/walls.mjs 4                     # walls wherever walls belong
+node tools/tests/scale.mjs; node tools/tests/tree.mjs; node tools/tests/builds.mjs      # only if numbers changed
+. tools/meshy/env.sh; python3 tools/tests/skins.py                                      # only if a GLB changed
+/opt/bl/venv/bin/python tools/forge/relief.py --check                                   # only if a GLB changed
+
+# a browser, half a minute to two: before a commit that touches play or picture
+node tools/tests/play.js class=paladin secs=40 shots=10,35 size=390x844          # errors must be 0; then open the pictures
+node tools/tests/looks.js paladin                # if a skill look or an effect changed
+node tools/tests/town.js                         # if the town, a shop or a panel changed
+node tools/tests/vigil.js                        # if src/live changed
+node tools/tests/fight.js levels=10,60           # if a fight, a number or a guardian changed
+node tools/tests/perf.js class=paladin q=mid     # if the renderer, a kit or loading changed: compare draws, triangles, megabytes with STATUS.md
+node tools/review/ui.js /tmp/ui size=390x844     # if css/ or src/ui changed; also 844x390 and 1280x720
+```
+
+Run the ones that do not depend on each other side by side in one call. Before a release also: `bash tools/tests/bal.sh` (all twenty classes), `pets.mjs`, `webs.mjs`, `grips.js`, `title.js`, `worldmap.js`.
+
+**Commit** messages are one sentence a player would understand ("Walls wherever a wall belongs: parapets, balustrades ..."), then the attribution lines your session was given.
+
+```bash
+git push -u origin <your branch>
+gh api repos/Agilancer/velscour2/pulls -f title="..." -f head=<your branch> -f base=main -F body=@/tmp/pr.md --jq .number
+gh api -X PUT repos/Agilancer/velscour2/pulls/<n>/merge -f merge_method=merge --jq '.merged, .sha'
+git fetch -q origin main && git merge --ff-only origin/main          # go on from there; the next work gets a new pull request
+```
+
+If a push is refused because the branch has moved: `git fetch origin <branch> && git merge --no-edit FETCH_HEAD`, never force. Do not commit a helper's half-finished files: `git status` first, add by name.
+**Afterwards** bring `STATUS.md` and sections 10, 11 and 14 of this page up to date. They are the only memory there is.
+
+## 6. The tools
+
+Everything is started from the root of the repository. Each file begins with a comment that says how it is called; that comment is the truth if this table is not.
+
+### Seeing (`tools/review`)
+| Tool | For |
+|---|---|
+| `judge.js <out> <model or class> ... [suit=] [clips=a,b\|none] [hands=1]` | **What the critics see**: four sides, face, game camera, phone size, walk, run, every deed in eight moments |
+| `court.py <in> <court> <names>` | cuts those sheets in two for the critics |
+| `lineup.js <out.jpg> "m=a,b,c&cols=4"` | several models standing beside each other in the game's light: the neighbour test |
+| `shot.js`, `sheets.sh`, `rack.js` | one model from any side, posed or as clay; plain studio sheets; weapons side by side |
+| `film.js <out> <model> "walk:.25,run@:.5,swing1:.3"` | a strip of moments, to judge a movement |
+| `ui.js <out> size=390x844 [only=fight,ask,boss,bag,skills,tree,map,options,shop,dead,title,hall]` | every screen of the interface; `tools/ui/sheet.py` puts them side by side |
+| `survey.js <out> places [size] [whole]` | places as a player sees them, near, usual, far |
+| `arch.js <out> places= at=corner,bridge,way,room dark=1` | walls and floors alone, in plain light |
+| `area_shot.js`, `skills.sh <class> [zoom]`, `skills.js`, `fx.js`, `forms.js` | rooms; film strips of every skill; blasts and rings; every solid spell part |
+| `wear.sh`, `icons.js`, `vermin.js`, `horns.js`, `title.js` | suits on different bodies; button pictures; animals of the Vigil; horns; the title sculpture |
+
+### Testing (`tools/tests`): section 5, and
+`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
+
+### Making (`tools/forge`, `tools/meshy`, `tools/borrow`, `tools/pets`, `tools/motion`, `tools/tree`, `tools/ui`)
+| Tool | For |
+|---|---|
+| `meshy/meshy.py concept\|model\|rig\|all\|cost\|fetch <names>` | everything that costs credits, through `ledger.json`. `fetch` only downloads what has been paid for |
+| `meshy/assets.py` | what each Meshy model is: route, source picture, size, description |
+| `meshy/intake.py <names>` | raw download to game model: 47 bones, fists, six pieces, regions, WebP |
+| `forge/part.sh <names>` | cuts one fused skin apart (boot from hem, leg from leg). Last step of every new body, once |
+| `forge/armourer.py`, `suitbook.py`, `bolts.py` | new suits out of old ones: recipes and the shapes bolted on |
+| `forge/touch.py` with `touchbook.py`, `touchhand.py`, `touchbolts.py`; `touchthing.py` | the painter's last hand over the heroes' first suits and over held things |
+| `forge/graft.py` | new weapons, shields and creatures out of parts of our own models |
+| `forge/backs.py` | the back of a shield |
+| `forge/relief.py [--add names] [--check]` | which normal maps are upside down. **After every model you build or repaint** |
+| `forge/relod.py`, `mend.py`, `stretch.py`, `hands.py` | far levels made again; softer weights where skin tears; two finders |
+| `forge/build.py`, `sdf.py`, `mats.py`, `parts.py`, `logo.py`, `fxatlas.py` | sculpting from pure numbers: the title, simple shapes, the two effect sheets |
+| `borrow/bring.py`, `monsters.py`, `props.py`, `finish.py`, `measure.py`, `tell.py` | models of the sister games, made over until nobody can pick them out |
+| `pets/bones.py`, `rig.py`, `wings.py`, `look.py` | skeletons for animals |
+| `motion/read.py`, `pack.py` | recorded motion (FBX) into `assets/motion/*.bin` |
+| `tree/bake.mjs`, `god.py` | the great tree's layout and its picture |
+| `ui/frames.py`, `pack.py`, `faces.js` | the sculpted frames of the interface; the twenty portraits |
+| `setup.sh` | a fresh machine |
+
+```bash
+/opt/bl/venv/bin/python tools/ui/frames.py /tmp/frames 72        # all twelve pieces, about four minutes; a name at the end draws only that one
+python3 tools/ui/pack.py /tmp/frames                             # -> assets/ui/frame/*.webp
+```
+
+## 7. The code
+
+[`ENGINE.md`](ENGINE.md) says what lives where and names the rules. In motion:
+
+- **Start:** `index.html` → `src/main.js` (`App`): title (`ui/title.js`, a sculpture that bleeds) → the hall of twenty (`hall()`) → `enter()` → `G.load(save)`. Saves are in `localStorage`, key `velscour2.1`: `heroes[class]` with level, gear, bag, ranks, nails, `at` (place), `done` (guardians fallen), and `opts`.
+- **An area:** `world/gen.js` `generate(kit, seed)` gives numbers only: rooms, ways, props, lamps, packs, start, end. `world/kits.js` and `lands.js` say what a place is made of, `edges.js` what stands on every edge, `moods.js` its light, `build.js` puts it on the screen, instanced and streamed. The town is laid by hand (`town.js`), the train too (`train.js`, `cars.js`, `carriage.js`, `rails.js`). Which places are open and in what order: `data/places.js`.
+- **A step** (`Game.update(dt)`, 1/30 to 1/60 s): the hero thinks (`Hero.think`, auto-play) or obeys the stick, everybody ticks (`unit.js`), skills do their work (`cast.js`, by *kind*: melee, proj, beam, zone, summon ...), blows land (`hurt`, `kill`), flesh comes apart (`body.js`, `gibs.js`), loot, laws, the Vigil, the town or the train take their turn.
+- **A skill** is three things: data (`data/skilldata.js`: `Name|kind|element|fx|mods`), work (`cast.js`), and a look (`skills/<class>.js`: gesture, solids, arcs, sigils, light, sound).
+- **A body** is one skinned mesh with 47 bones. `anim/heroes.js` layers COMMON < style < school < OWN (`own_a.js`, `own_b.js`); `creatures.js` for foes, `brood.js` for the train's; `rig.js` keeps feet on the floor, cloth hanging, hands on the haft; `motion.js` plays the recordings; `cuts.js` names the cuts.
+- **A picture** (`render/stage.js`): what is seen is chosen (`sight.js`), a light grid, a moon shadow fitted to the screen, a blood map, then fog, bloom, grade (`post.js`), outlines (`outline.js`).
+- **The interface** (`ui/hud.js` with `vigilhud.js` and `shop.js` mixed in): `Hud.open(what)` shows a panel (`bagP`, `skillsP`, `optionsP`, `treeP`, `mapP`, `bookP`, `shopP`), `Hud.words()` draws names, loot labels and numbers on a canvas over the picture, `Hud.frame()` the rest. Styles: `css/game.css` (all), `vigil.css`, `hollow.css`, `worldmap.css`.
+
+**In the address:** `?go` straight into an area · `class=` · `lvl=` · `seed=` · `q=low|mid|high` · `area=<id>` · `night=<n>` · `laws=<id>.<id>` · `build=` · `foes=` · `whole` fetches everything first (tests and pictures).
+**In the console:** `APP` the app, `APP.G` the running game, `APP.G.hero`, `APP.stage`, `APP.G.hud.open('bag')`, `APP.hold = true` stops the clock so that a script can step it: `G.update(1/30); G.stage.age(1/30); G.stage.render(1/30)`.
+
+**Style of the code:** dense, one idea a line, long lines, a comment at the top that says what the file is for in plain words, comments that say *why*. No frameworks, no new libraries. Match the neighbours.
+
+## 8. Making things
+
+The recipes are in [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md), section 5; the details in [`FORGE.md`](FORGE.md) and [`SKILLS.md`](SKILLS.md). What to try first:
+
+1. **Kitbash** (free): suits by `armourer.py`, weapons by `graft.py`, props by `borrow/props.py` or in Blender's module with our own ground textures.
+2. **Borrow** (free): `bm` and `velscourtactics`, overhauled, shown to the critics in a blind line-up.
+3. **Meshy** (credits): what must be exactly itself. Look at the concept picture before paying for the model. A figure costs about 47 credits, a suit or townsperson 29 to 32, a thing 16.5. With 389 left that is eight guardians or two dozen things: spend them on **guardians, engines and faces**, kitbash the rest.
+
+**A new body, from nothing to the game:** `assets.py` entry → `concept` → look → `model` → `rig` → `intake.py` → `part.sh` → `relief.py --add` → `skins.py` → numbers in `data/foes.js` → body language in `anim/creatures.js` → voice in `audio/audio.js` → `BESTIARY.md` → packs in the kit → `judge.js` → three critics → fix → again.
+
+**A new land:** kit, mood, floors (Meshy `grounds.py`, or painted from what is here), walls in `lands.js`, edges in `edges.js`, six kinds of foe and a guardian, a line in `places.js` and in `WAY`, a song (root, mode, beat, lead, drone, drum: `audio/score.js` plays it), then `area.mjs`, `walls.mjs`, `survey.js`, auto-play on three seeds.
+
+## 9. Helpers and critics
+
+Work that does not depend on other work goes to helpers (the Agent tool), three or four at a time, each **owning its files**. A helper knows only its brief. A good brief has: the owner's words, what to read, what to build in numbered pieces, whose files are whose, the limits of machine and money, how to look at the result, the tests, "do not commit", and the shape of the report. Patterns: [`briefs/train.md`](briefs/train.md), [`briefs/animator.md`](briefs/animator.md), [`briefs/critics.md`](briefs/critics.md).
+Check what comes back: read the diff, run the tests, open the pictures. Then commit it yourself.
+
+**The three critics** (character artist, creature animator, technical art lead) judge pictures only and never see each other's notes. How a round is held, word for word: [`briefs/critics.md`](briefs/critics.md); scale and rules: [`critics/BRIEF.md`](critics/BRIEF.md); verdicts so far: `critics/round2`, `critics/round3`.
+
+## 10. Where everything stands
+
+In the order in which to go on.
+
+### 10.1 The interface (being rebuilt; the owner asked for it twice)
+**Done:** the sculpted frames, the portraits, fight screen, questions, bag with the living hero and a comparison line by line, skills with chains between what needs what, settings, shop rows, the book's cards, hall of heroes with faces. **Look at it at three sizes and finish it:** the great tree's and the map's own controls, the title's loading bar, guardian bar with a living guardian, the death screen, the doors after a guardian, the town at 1280x720; the Vampire's skills still have drawn drops with letters instead of painted icons (rule: icons are painted or photographed); then three critics on the pictures of all screens.
+
+### 10.2 The heroes (rule 1 is open: three of twenty have all three votes)
+Round 3: animator 14 of 20 approved, technical art 9, artist 4. **Totem Master, Lancer and Gunner passed all three**; the other seventeen are not far away (6.5 to 8.5). **Since then** the relief of the sculpted parts was turned the right way up and the painter has gone through the artist's list ([`briefs/painter_state.md`](briefs/painter_state.md), if it is there), so **all old sheets are out of date**. Next: finish what is left of `critics/round3/heroes_animator.md` (section 11 below has the short list), shoot all twenty again, round 4.
+
+### 10.3 The train, the Iron Express
+Can be walked and fought through; state, traps and next steps in [`briefs/train_state.md`](briefs/train_state.md) (written by its builder), the wish list in [`briefs/train.md`](briefs/train.md). Then the airship, the siege, the climb, the great hunt, one after the other. First game: `docs/AIRSHIP_3D.md`, `SKY_BATTLE.md`, `ENDLESS_SIEGE.md`, `SHEER_DROPS.md`, `SERPENTINE_TOWER.md`, `GREAT_HUNT.md` in the `velscour` repository; where each lives now: `src/data/legacy.js`.
+
+### 10.4 Foes and beasts
+All have skeletons, recorded or written motion, two attacks and two deaths of their own. **Not judged** since the cloth, arms and relief were repaired. Shoot 74 foes and 17 beasts, three critics, cure, repeat. Then suits (180, never judged), pets and servants, weapons round 2 (17 of 188 passed the first), props and walls, spells.
+
+### 10.5 The engine
+Down from 1,139 to about 270 thousand triangles and from 188 to about 120 draws in a fight at `mid`; the game starts after 41 MB; way finding three times as fast; only what is seen is drawn. **Open, worth most first:** normal and ORM pictures at half size on `low` and `mid` (textures are 215 MB, the likeliest reason for a phone to give up); ground textures at 512 for phones; steps that still take 60 to 100 ms now and then on a busy machine (`spike.js` names them: a kill with gore, a streak, the collector); fewer shader programs (45); a service worker that keeps what was fetched; a 30-pictures-a-second option for the battery; lower limits in `perf.js` so that it fails when somebody makes it worse. **Nobody has measured it on a real phone**: ask the owner how it runs on theirs, and for the frame rate if they can see one.
+
+### 10.6 The Vigil, second batch (designed, nothing written)
+- **The Unseen Hand** (`src/live/hand.js`): kills fill up to three charges; press and flick on a foe and a giant hand (`t_reaching_hand`) throws it; champions are held and crushed, guardians get a slap.
+- **The Bookmaker** (`wager.js`, figure `npc_gamble`): appears before a pack or a guardian and takes a bet, ×2 to ×5.
+- **A talking severed head on the belt** (`heads.js`): comments, warns, lies.
+- A line for each guardian's place instead of "The roof is quiet" everywhere (`places.js`).
+- Further: ultimates drawn with a finger, bargains with seven dead gods, dying words, woodcut photographs, a chalice, a gallery of dead gods, taps that goad or mark, a hero who learns from how the player plays, shards for the open wounds of the tree.
+
+### 10.7 Numbers, fights, builds
+Hold from level 1 to 100 on paper and in `fight.js` (0 to 4 flasks, no deaths at 1, 10, 30, 60, 100). Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
+
+### 10.8 Sound
+Every skill has its own phrase, every land its own song, every foe a voice. **Nobody has ever heard any of it**: a cloud machine has no ears. Ask the owner what is too loud, too much or missing.
+
+### 10.9 Content
+224 places of the map are not built. The next lands follow the road of `world.js` (areas marked `*` first).
+
+## 11. The list of known faults
+
+**Heroes, from the critics:** the Rogue's right dagger 20 to 25 degrees further outwards (`own_a.js` rogue `hR`); arms that do not swing in the walk (Gunner, Rogue, Vampire, Dragon Knight, Ninja); Gunner's first two and Vampire's second blow come from the arm alone; long things across the own face (Carrion Witch, Totem Master, Ranger in the guard, Gunner in the cast); what falls from dead hands falls too slowly; Necromancer's walk .60 → .72 s, Death Knight's run .73 → .65, Ninja and Vampire's walk .93 s; feet still slide a little (Necromancer, Wizard, Ranger, Monk, Paladin); cloth or a wing stands over the corpse (Dragoon); the hurt clips to back, left and right are shared; the Totem Master's left hand.
+**The Ranger's bow is not seen in her hand** while she stands or runs (`arms.js`, how a bow is held; `rose_bow` sits beside the hand, `antler_bow` 26 cm off; `grips.js`); the string does not bend and no arrow lies on it.
+**Effects:** big flat orange crescents near the camera in a few Paladin skills; Inferno Beam's puffs; Dancing Rune Weapon and Dark Runeweapon use the same blade model; `seal()` is written four times in four books; the ring of auras and totems is shared by several classes; `cast.js` does not call `land` for walls; eleven shapes of Slime Lord and Wizard have more than 500 triangles.
+**Places:** hard-edged polygons near the necropolis statues; the forge's orange cracks end in nothing here and there; the gatehouse of Herrington Hollow is ragged where it is cut open; few props are used twice in town.
+**Foes:** the slime jar's inside; the bear's paw sinks at death; deer do not graze; the Wicker Porter's arms are fused; the Black Tongue's tongue; the Inward Crown slides in the run; the Lintel God is hazy; the Thorn Midwife's red leaves are too bright; the rat is too cute.
+**Suits:** loose strips when running on Reef King, Black Sun, Borrowed Hands; a few webs left (`webs.mjs`).
+**Text:** the generator field of some GLBs says "Velscour II": put it right when a file is packed again.
+
+## 12. What is not in the repository
+
+| | Where it was | How to get it back |
+|---|---|---|
+| Meshy's raw models (8 GB) | the first machine | `meshy.py fetch <names>`, free, with the owner's Meshy account. Tried on 25 December 2026: the files are the same to the byte. Meshy may not keep them for ever: **fetch what you need before you need it** |
+| Suits before `part.sh` cut them | the first machine | `fetch`, then `intake.py`; for kitbashed suits `armourer.py` |
+| Mixamo recordings (16 packs) | uploaded by the owner | not needed: the motion is in `assets/motion`. For more, the owner downloads packs from Mixamo and uploads them; `motion/read.py`, `pack.py`. Never into the repository |
+| Critics' sheets | thrown away | `judge.js` makes them in minutes, and the old ones are out of date |
+| The first game and its sisters | GitHub | `tools/setup.sh` |
+
+## 13. Traps
+
+- **Measure before you turn everything.** 697 models "had their normal maps upside down". Measured patch by patch, 494 were right and 206 were not. The tool knows; do not flip by hand.
+- **`part.sh` once, `touch.py` from the raw sheet.** Never cut a body twice. Without the raw sheet `touch.py` takes the painted one, and then must not run twice.
+- **`env.sh` in the same command** as the Python that needs it, or it quietly uses other folders.
+- **The system's `python3` has no scipy.** Use `/opt/bl/venv/bin/python`.
+- **A create at Meshy that ends without an answer is not sent again.** `ledger.json` marks it `unknown`: find out first.
+- **Two materials with the same `key` share a shader.** The second one looks like the first and nobody knows why.
+- **`G.build` may be gone in the middle of a loop** when a script steps the game across the end of an area: check it.
+- **Fixed waiting times in tests lie** on a busy machine: wait for `window.READY` and for `APP.G.live`.
+- **`* { transition-duration }` in a test page** makes *every* property move, and hidden things linger in the picture. Use `transition: none`.
+- **`border-image` is painted over nothing with `z-index: -1` in the same element**: what the frame should cover goes inside, the frame on `::after`.
+- **A `position: absolute` child with a `z-index`** climbs over the panel if its parent makes no layer of its own.
+- **Phones ask for pictures at three to a point**: check small text and thin lines at `dpr=3` at least once.
+- **Things made one by one look good; side by side they do not.** Line-up, always.
+- **A critic who is told what was meant sees what was meant.** Pictures only.
+- **Do not run several heavy things and then believe the clock.** `spike.js` and `perf.js` on a quiet machine.
+- **Helpers edit the same tree.** `git diff` before a shared file, never reformat, never `git checkout` a file you did not change.
+
+## 14. What was on the table
+
+Kept up to date with each merge; the last entry is the newest.
+
+- **25 December 2026, evening.** Pull request 7 merged (zoom, one-pixel outlines, walls everywhere, a lighter engine, Herrington Hollow, relief the right way up). After it: the interface (10.1), the painter's pass over the heroes (10.2) and the train (10.3) were being worked on side by side. What of them is finished is merged with this page or right after it; `git log` tells which.
+- Known and next in the interface: in the bag, effects of the fight must stop hanging in the air and the hero must turn to face the player; in the book the notice "Settled" must not take the frame of the debts.
+
+## 15. The road to ten out of ten
+
+What stands between this and the best game of its kind, in the order of what a player would notice:
+
+1. **Every hero, foe, suit, pet and spell with three approvals.** Nothing else shows as much.
+2. **It runs smoothly on the owner's phone** and does not grow hot.
+3. **An interface that could be sold on its own**, every screen, three sizes.
+4. **The train as the scene people film**, then one scenario of each kind.
+5. **Guardians worth watching**: a fight that has a beginning, a turn and an end, different for each, still good on Night 10.
+6. **The Vigil's second batch**, so that a watcher's hands always have something odd to do.
+7. **Sound that somebody has listened to.**
+8. **More lands**, each finished to the standard of the first ten, never half of one.
+9. A first quarter of an hour that teaches without a word: first kill, first drop, first nail, first guardian, first walk home.
+10. Then, and only then, polish by watching: put the phone on the table for an hour and write down every moment that is dull, ugly or unclear.

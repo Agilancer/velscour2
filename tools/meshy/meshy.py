@@ -5,6 +5,7 @@
     python tools/meshy/meshy.py rig hymn_husk              bones and weights
     python tools/meshy/meshy.py all hymn_husk mourner      every stage each asset still needs, side by side
     python tools/meshy/meshy.py cost                       what each asset has cost
+    python tools/meshy/meshy.py fetch paladin_pilgrim      brings back the raw files of what has been paid for (free: it can only download, never create)
 
 What to make is in assets.py. Raw downloads go to $MESHY_RAW (big, not committed); intake.py turns them into game models."""
 import fcntl, json, os, subprocess, sys, threading, time
@@ -68,6 +69,15 @@ if __name__ == '__main__':
         tot = 0
         for n, s in ledger().items(): c = sum(v.get('credits') or 0 for v in s.values()); tot += c; say(f'{c:5d}  {n}  ' + ' '.join(f"{k}:{v.get('credits')}" for k, v in s.items()))
         say(f'{tot:5d}  total'); sys.exit()
+    if cmd == 'fetch':
+        def back(n):                                                     # on a new machine: the raw model and the rigged one, which touch.py, part.sh and intake.py start from
+            for st in ('model', 'rig2'):
+                e = ledger().get(n, {}).get(st, {}); out = os.path.join(RAW, n, st + '.glb')
+                if not e.get('id') or e.get('status') != 'SUCCEEDED': say(f'{n}/{st}: not in the ledger'); continue
+                if os.path.exists(out): say(f'{n}/{st}: here already'); continue
+                os.makedirs(os.path.dirname(out), exist_ok=True); fl = (cli('download', e['id'], '--list').get('result') or {}).get('files') or []; K = [f.get('key') for f in fl]; k = next((q for q in K if q in ('model_urls.glb', 'rigged_character_glb_url')), None)
+                r = cli('download', e['id'], '--asset', k, '-o', out, '--workspace', RAW) if k else {}; say(f"{n}/{st}: {'fetched' if r.get('ok') else 'could not: ' + str((r.get('error') or {}).get('message') or K)}")
+        with ThreadPoolExecutor(4) as ex: list(ex.map(back, names)); sys.exit()
     names = list(assets.SHEETS) if cmd == 'sheet' and names == ['@all'] else [n for w in names for n in ([k for k, a in assets.A.items() if a['route'] == w[1:] or a.get('cls') == w[1:]] if w[0] == '@' else [w])]
     def one(n):
         try: assets.build(n, cmd, run, ledger)

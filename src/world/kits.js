@@ -1,5 +1,5 @@
 // What an area is built from: its walls, posts, lamps, breakable things, rooms and packs. To add a kind of area, add a kit here (and its models);
-// gen.js lays it out, build.js puts it on the screen. See docs/DIRECTIVE.md, "A new area".
+// gen.js lays it out, build.js puts it on the screen. See docs/STYLE_DIRECTIVE.md, "A new area".
 import { LANDS } from './lands.js';
 const FIRE = { c: [1, .42, .12], p: 26, r: 9, flick: .32, soft: .55 }, CANDLE = { c: [1, .52, .2], p: 9, r: 5.5, flick: .2, soft: .8 }, RED = { c: [1, .10, .05], p: 20, r: 8, flick: .1, soft: .5 }, TAU = Math.PI * 2;
 const lamp = (y, l, x = 0, z = 0) => ({ y, l, x, z });

@@ -4,12 +4,14 @@ An auto-play, isometric, grimdark action RPG in full 3D, played in the browser o
 Diablo II, Diablo III and Path of Exile are the bar. Plain JavaScript ES modules + three.js (vendored), **no build step**.
 It is always written **Velscour 2**, never "II".
 
-Read these before changing anything, in this order. They are short on purpose, and they are binding:
+Read these before changing anything, in this order. They are binding:
 
-1. [`docs/DIRECTIVE.md`](docs/DIRECTIVE.md): what the owner asked for, in their words; the order of work; how each kind of thing is added; when it is done.
-2. [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md): what the game looks, moves, sounds and reads like.
+1. [`docs/STYLE_DIRECTIVE.md`](docs/STYLE_DIRECTIVE.md): the style guide and the directive in one: what the owner asked for, in their words; the order of work; how each kind of thing is added; when it is done; what the game looks, moves, sounds and reads like; what the critics taught us.
+2. [`docs/HANDOFF.md`](docs/HANDOFF.md): how to go on as if nobody had left: the first hour on a new machine or account, the daily commands, every tool, where each part stands, the known faults, the traps.
 3. The one that covers your task: [`FORGE.md`](docs/FORGE.md) (models) · [`SKILLS.md`](docs/SKILLS.md) (how a skill looks) · [`ENGINE.md`](docs/ENGINE.md) (code) · [`SYSTEMS.md`](docs/SYSTEMS.md) (numbers, Nights, Vigil, tree, bodies) · [`RESEARCH.md`](docs/RESEARCH.md) (why) ·
-   [`BESTIARY.md`](docs/BESTIARY.md) (enemies) · [`critics/BRIEF.md`](docs/critics/BRIEF.md) (the three critics) · [`STATUS.md`](docs/STATUS.md) (what is done, what is next).
+   [`BESTIARY.md`](docs/BESTIARY.md) (enemies) · [`critics/BRIEF.md`](docs/critics/BRIEF.md) (the three critics) · [`briefs/`](docs/briefs) (briefs for helpers: critics, animator, train) · [`STATUS.md`](docs/STATUS.md) (what is done, what is next).
+
+A fresh machine: `bash tools/setup.sh`. **At the end of every piece of work bring `STATUS.md` and sections 10, 11 and 14 of `HANDOFF.md` up to date**: they are the only memory there is.
 
 ## Ten rules nobody breaks
 
@@ -40,6 +42,7 @@ node tools/tests/town.js                          # Herrington Hollow: shut all 
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian
+node tools/review/ui.js out size=390x844           # every screen of the interface, as a picture
 node tools/review/judge.js out paladin mourner    # what the critics see: looks, walk, run, every deed in eight moments
 node tools/tests/play.js class=paladin secs=60 shots=10,40 size=390x844    # plays the game, takes pictures
 ```

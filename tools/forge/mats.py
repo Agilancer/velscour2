@@ -2,7 +2,7 @@
 
 Colours come only from the Velscour style lock's ramps (dark -> light, sRGB). A painter reads the exact surface
 (occlusion, curvature, slope, noise) and answers with albedo, roughness, metalness and light. Shared by every model, so
-steel is the same steel on the Paladin, on a knight and on a coffin nail. See docs/STYLE_GUIDE.md section 4.
+steel is the same steel on the Paladin, on a knight and on a coffin nail. See docs/STYLE_DIRECTIVE.md, "Surfaces".
 """
 import numpy as np
 

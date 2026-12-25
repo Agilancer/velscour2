@@ -171,18 +171,20 @@ def ambient(V, N, F, s):
     return np.clip(1.12 - a * 1.35, .12, 1)
 
 
-def thin(V, F, keep, err):
-    """Fewer triangles over the same vertices."""
+def thin(V, F, n, err):
+    """Fewer triangles over the same vertices; seams stay where they are."""
     import meshoptimizer as mo
-    I = np.ascontiguousarray(F.reshape(-1).astype(np.uint32)); P = np.ascontiguousarray(V.astype(np.float32)); out = np.zeros_like(I); n = mo.simplify(out, I, P, target_index_count=max(36, int(len(I) * keep) // 3 * 3), target_error=err)
-    if n > len(I) * keep * 1.5: n2 = mo.simplify_sloppy(out2 := np.zeros_like(I), I, P, target_index_count=max(36, int(len(I) * keep) // 3 * 3), target_error=err * 2); (out, n) = (out2, n2) if n2 > 60 else (out, n)
-    return out[:n].reshape(-1, 3).astype(int)
+    I = np.ascontiguousarray(F.reshape(-1).astype(np.uint32)); P = np.ascontiguousarray(V.astype(np.float32)); out = np.zeros_like(I); k = mo.simplify(out, I, P, target_index_count=max(36, int(n) * 3), target_error=err); return out[:k].reshape(-1, 3).astype(int)
 
 
 def lods(V, F, keeps):
-    I = [F]; R = [[0, 3 * len(F)]]
-    for k in keeps: q = thin(V, F, k, .04); R.append([R[-1][0] + R[-1][1], 3 * len(q)]); I.append(q)
-    return np.concatenate(I), R
+    """Far levels that keep their paint: never the sloppy kind, which pulls triangles from one patch of the sheet to another. No lighter without tearing: the nearer one again."""
+    L, R = [F], [[0, 3 * len(F)]]
+    for k in keeps:
+        q = thin(V, F, len(F) * k, .05); q = q if len(q) else F
+        if len(q) > .93 * len(L[-1]): R.append(list(R[-1])); continue
+        R.append([R[-1][0] + R[-1][1], 3 * len(q)]); L.append(q)
+    return np.concatenate(L), R
 
 
 # where a hand takes hold, as a share of the length from the bottom; everything else stands on the ground or hangs in the hand by its middle
@@ -195,7 +197,7 @@ def thing(name, a):
     if name[0] == 'w':
         if kind in GRIP: g = GRIP[kind]; y = g * H; b = np.abs(V[:, 1] - y) < .05 * H; c = V[b][:, [0, 2]].mean(0) if b.sum() > 8 else np.zeros(2); V = V - [c[0], y, c[1]] if kind not in ('bow', 'lute', 'rang') else V - [0, y, 0]
         else: V = V - [0, H / 2, 0]
-    big = kind in ('t_wall', 't_gate', 't_column', 't_statue') or a['route'] == 'house' or name in ('t_organ', 't_altar', 'h_well', 'h_statue_founder'); size = 1024 if big else 512; A = ambient(V, N, F, max(.35, H / 1.8)) if name[0] != 'w' else None
+    big = kind.startswith('t_wall') or kind in ('t_gate', 't_column', 't_statue') or a['route'] == 'house' or name in ('t_organ', 't_altar', 'h_well', 'h_statue_founder'); size = 1024 if big else 512; A = ambient(V, N, F, max(.35, H / 1.8)) if name[0] != 'w' else None
     F, L = lods(V, F, (.4, .14)); T = textures(m, size); write(name, V, N, UV, F, np.ones((len(V), 1)), ['root'], {'root': np.zeros(3)}, T, height=round(float(H), 3), parents={'root': None}, ao=A, lods=L, kind=kind, box=[[round(float(x), 3) for x in V.min(0)], [round(float(x), 3) for x in V.max(0)]])
 
 
@@ -228,7 +230,7 @@ def body(name, a, stage='rig2', size=None):
     A = ambient(V, N, F, s)[:, None]; M = [V, N, UV, W, A]
     if worn:                                                            # everything twice: as made, and at a third of the triangles for phones and shadows
         F, cuts = slots(M, F, bn, at, s, None); extra['cuts'] = cuts; extra['whole'] = [0, 3 * len(m['F'])]; I = [F]; o = 3 * len(F); low = {}
-        for c, (a0, n0) in [('whole', extra['whole']), *cuts.items()]: q = thin(M[0], F[a0 // 3:(a0 + n0) // 3], .36, .03); low[c] = [o, 3 * len(q)]; o += 3 * len(q); I.append(q)
+        for c, (a0, n0) in [('whole', extra['whole']), *cuts.items()]: q = thin(M[0], F[a0 // 3:(a0 + n0) // 3], n0 * .12, .03); low[c] = [o, 3 * len(q)]; o += 3 * len(q); I.append(q)
         F = np.concatenate(I); extra['wholeLow'] = low.pop('whole'); extra['cutsLow'] = low
     else: F, extra['lods'] = lods(V, F, (.42, .16))
     V, N, UV, W, A = M; N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9)

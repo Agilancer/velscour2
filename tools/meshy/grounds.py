@@ -19,6 +19,18 @@ G = {  # name: (picture, metres across, relief, roughness, metal)
  'cobble': ('Medieval village street of rounded grey cobblestones packed closely, damp dark earth and thin moss between them.' + FLAT, 2.6, 1.2, .62),
  'grass': ('Short dark green autumn grass with trodden mud patches and a few fallen brown leaves.' + FLAT, 3.0, .8, .94),
  'flesh': ('Raw dark red flesh and sinew with pale fat, stringy muscle fibres and thin purple veins, wet.' + FLAT, 1.0, 1.0, .34),
+ 'leaves': ('Dark forest floor of wet brown and black fallen oak leaves over mud, thin twisting tree roots, small stones and a little moss.' + FLAT, 3.0, 1.1, .80),
+ 'mud': ('Thick wet black swamp mud with shallow puddles, footprints, dead reeds and small stones.' + FLAT, 3.0, 1.0, .40),
+ 'snow': ('Trodden old snow with frozen footprints, patches of dark ice, frost crystals and a few dark stones showing through.' + FLAT, 3.4, .8, .62),
+ 'ice': ('Thick dark blue-grey lake ice with long white cracks, trapped bubbles and thin drifted snow.' + FLAT, 4.0, .5, .16),
+ 'bones': ('Floor paved with old yellowed long bones and skulls set tightly side by side in dark mortar, worn flat and polished by feet.' + FLAT, 2.0, 1.3, .60),
+ 'basalt': ('Black volcanic basalt ground of cracked hexagonal column tops with thin glowing orange lava cracks and grey ash.' + FLAT, 3.0, 1.2, .78),
+ 'iron': ('Old blackened riveted iron floor plates with diamond tread, rust, oil stains and a few round drain grates.' + FLAT, 3.2, .7, .46),
+ 'planks': ('Old dark grey-brown weathered oak floor planks with gaps, iron nails, splinters and stains.' + FLAT, 2.4, .8, .74),
+ 'marble': ('Ancient cathedral floor of large black and bone white polished marble squares set as a diamond checkerboard, cracked, chipped and stained, thin tarnished brass inlay between them.' + FLAT, 4.0, .4, .28),
+ 'mycelium': ('Damp dark cave soil covered with a pale branching web of white fungus threads, tiny mushrooms and wet black stones.' + FLAT, 2.6, 1.0, .66),
+ 'sand': ('Wind rippled ochre desert sand with half buried broken sandstone tiles and small stones.' + FLAT, 3.4, .8, .90),
+ 'graves': ('Old churchyard ground of thin dead grass, dark earth, moss and flat weathered grave slabs with worn unreadable carving, sunk at different angles.' + FLAT, 4.0, 1.0, .86),
 }
 
 

@@ -18,8 +18,8 @@ const FS = `uniform sampler2D tDepth; uniform vec3 uC; uniform vec4 uP; uniform 
   gl_FragColor = vec4(uC, hid ? .72 : 1.);
 #endif
 }`;
-export const KINDS = { me: ['The hero', [1, .84, .5]], foes: ['Enemies', [1, .13, .07]], elites: ['Champions and gods', [1, .5, .04]], pets: ['Pets and servants', [.2, 1, .62]], loot: ['Loot', [1, 1, 1]] };
-export const USUAL = { me: 1, foes: 0, elites: 1, pets: 1, loot: 0 };
+export const KINDS = { me: ['The hero', [1, .84, .5]], foes: ['Enemies', [1, .13, .07]], elites: ['Champions and gods', [1, .5, .04]], pets: ['Pets and servants', [.2, 1, .62]], loot: ['Loot', [1, 1, 1]], vermin: ['Vermin', [1, .84, .3]] };
+export const USUAL = { me: 1, foes: 0, elites: 1, pets: 1, loot: 0, vermin: 2 };
 
 export class Outline {
   constructor() { this.mask = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.S = new THREE.Scene(); this.S.matrixWorldAutoUpdate = false; this.mats = {}; this.list = []; this.kept = []; this.px = new THREE.Vector4(1, 1, 1, 100); this.want = { ...USUAL }; this.depth = { value: null }; this.on = false; }

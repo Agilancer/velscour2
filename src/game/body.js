@@ -43,6 +43,8 @@ export class Body {
   material(m) { const f = this.mats[0]?.userData.u, mat = modelMaterial(m, { wounds: true, wrap: true, uniforms: f }); this.mats.push(mat); return mat; }
   set(k, v) { const u = this.u[k]; if (u.value?.set && typeof v === 'object') u.value.set(...v); else if (u.value?.setRGB) u.value.setRGB(...v); else u.value = v; }
   tint(c, k = 1) { this.u.uTint.value.setRGB(c[0] * k, c[1] * k, c[2] * k); }
+  /** Another skin over the whole of it (src/live/coats.js): colour, how much, how much of a metal, how rough. Nothing: its own again. */
+  coat(c) { const u = this.u; if (!c) { u.uCoat.value.w = 0; return; } u.uCoat.value.set(...c.c, c.k ?? .9); u.uCoat2.value.set(...(c.c2 || c.c), c.c2 ? c.k2 ?? 1 : 0); u.uCoatM.value.set(c.metal ?? 0, c.rough ?? .8, 1.5 / this.height); }
   flash(c = [1.6, 1.3, 1.1], a = .7) { this.u.uFlash.value.set(c[0], c[1], c[2], a); }
   /** Dress a hero: worn = {slot: suit model}. */
   dress(worn) { const O = this.outfit; O.worn = {}; for (const s in worn) if (worn[s]) O.worn[s] = worn[s]; O.apply(); O.each((k) => { shadowLow(k); k.castShadow = k.receiveShadow = true; }); }
@@ -55,7 +57,7 @@ export class Body {
   /** Tear a hole: which bone, from which side (world direction the blow came along), how wide. */
   wound(bone, dx, dz, r) { const R = this.rig, i = R?.id[bone]; if (i === undefined) return; const c = Math.cos(this.st.yaw), s = Math.sin(this.st.yaw), lx = -(dx * c - dz * s), lz = -(dx * s + dz * c), w = this.u.uWound.value[this.w++ % 4], k = this.height * .055; w.set(R.rw[i * 3] + lx * k + (Math.random() - .5) * .1, R.rw[i * 3 + 1] + (Math.random() - .2) * .16, R.rw[i * 3 + 2] + lz * k, r); }
   /** Make everything whole again. */
-  heal() { const u = this.u; for (const w of u.uWound.value) w.set(0, 0, 0, 0); u.uBlood.value = u.uIce.value = u.uGone.value = 0; u.uFlash.value.w = 0; u.uTint.value.setRGB(0, 0, 0); u.uEdge.value.setRGB(1, .25, .04); u.uRimK.value = 1.5; this.mask = 255; const M = this.o.mesh; M.visible = true; if (!this.outfit) { M.geometry = cutGeo(this.model, 255, this.lod); M.material = this.mats[0]; } if (this.rig) { this.rig.layers.length = 0; this.rig.k.fill(0); this.rig.sc.fill(1); this.rig.spr.forEach((s) => (s.on = false)); this.rig.moveW = this.rig.run = 0; this.rig.st.yaw0 = undefined; } this.fled = false; }
+  heal() { const u = this.u; for (const w of u.uWound.value) w.set(0, 0, 0, 0); u.uBlood.value = u.uIce.value = u.uGone.value = 0; u.uFlash.value.w = 0; u.uTint.value.setRGB(0, 0, 0); u.uEdge.value.setRGB(1, .25, .04); u.uRimK.value = 1.5; u.uCoat.value.w = 0; this.mask = 255; const M = this.o.mesh; M.visible = true; if (!this.outfit) { M.geometry = cutGeo(this.model, 255, this.lod); M.material = this.mats[0]; } if (this.rig) { this.rig.layers.length = 0; this.rig.k.fill(0); this.rig.sc.fill(1); this.rig.spr.forEach((s) => (s.on = false)); this.rig.moveW = this.rig.run = 0; this.rig.st.yaw0 = undefined; } this.fled = false; }
   get flesh() { if (!this._f) { const m = this._f = modelMaterial(this.model, { wounds: true, flesh: true, uniforms: this.u }); this.mats.push(m); } return this._f; }
   /** Take regions off; returns loose pieces for Gibs, still where they were. */
   sever(mask) {

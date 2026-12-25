@@ -10,8 +10,8 @@ const NL = 14;
 
 export class Post {
   constructor(R, q) {
-    this.R = R; this.q = q; this.lines = new Outline(q.msaa ? 4 : 0); const HF = { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-    this.main = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: q.msaa, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }); this.fog = new THREE.WebGLRenderTarget(4, 4, HF); this.chain = Array.from({ length: q.bloom }, () => new THREE.WebGLRenderTarget(4, 4, HF)); this.up = Array.from({ length: q.bloom - 1 }, () => new THREE.WebGLRenderTarget(4, 4, HF));
+    this.R = R; this.q = q; this.lines = new Outline(q.msaa ? 4 : 0); const thin = q.name !== 'high' && R.extensions.has('EXT_color_buffer_float') ? { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat } : { type: THREE.HalfFloatType }, HF = { ...thin, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+    this.main = new THREE.WebGLRenderTarget(4, 4, { ...thin, samples: q.msaa, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }); this.fog = new THREE.WebGLRenderTarget(4, 4, { ...HF, type: THREE.HalfFloatType, format: THREE.RGBAFormat }); this.chain = Array.from({ length: q.bloom }, () => new THREE.WebGLRenderTarget(4, 4, HF)); this.up = Array.from({ length: q.bloom - 1 }, () => new THREE.WebGLRenderTarget(4, 4, HF));
     this.L = Array.from({ length: NL }, () => new THREE.Vector4()); this.C = Array.from({ length: NL }, () => new THREE.Vector4()); this.W = Array.from({ length: 4 }, () => new THREE.Vector4()); this.waves = [];
     const v3 = () => ({ value: new THREE.Vector3() });
     this.mFog = pass(`uniform sampler2D tDepth, tNoise; uniform mat4 uInv; uniform vec3 uEye, uHero, uFogC, uLow, uMoon, uMoonC; uniform vec4 uL[${NL}], uC[${NL}]; uniform vec4 uF; uniform float uTime; uniform int uN;

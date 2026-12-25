@@ -2,7 +2,7 @@
 // The sheet of the vermin book (assets/ui/vermin.webp, 6 by 4) is made with: node tools/review/vermin.js assets/ui/vermin.webp 160
 const { open } = require('../tests/lib'), fs = require('fs'), [, , out = 'vermin.png', cell = 300, ids = '', at = 1.2] = process.argv;
 (async () => {
-  const o = await open({ viewport: { width: 600, height: 600 }, dpr: 1 }), P = o.page; await P.goto(`${o.url}?go&class=paladin&seed=3&q=high`); await P.waitForFunction(() => window.APP && APP.G && APP.G.live, null, { timeout: 180000 });
+  const o = await open({ viewport: { width: 600, height: 600 }, dpr: 1 }), P = o.page; await P.goto(`${o.url}?go&whole&class=paladin&seed=3&q=high`); await P.waitForFunction(() => window.APP && APP.G && APP.G.live, null, { timeout: 180000 });
   const url = await P.evaluate(async ([cell, ids, at, webp]) => {
     APP.hold = true; const F = APP.stage.post.mFog.uniforms; F.uLow.value.setRGB(.004, .003, .004); F.uF.value.w = F.uF.value.y = F.uF.value.z = 0; const { SPECIES } = await import('./src/live/species.js'), G = APP.G, V = G.vigil.vermin, st = G.stage, L = SPECIES.filter((s) => !ids || ids.split(',').includes(s.id)), cols = ids ? Math.min(4, L.length) : 6, c = document.createElement('canvas'); c.width = cell * cols; c.height = cell * Math.ceil(L.length / cols); const x = c.getContext('2d'); G.pose = true; G.foes.length = 0; G.packs.forEach((p) => (p.up = true)); const h = G.hero, lamp = [{ x: 1.6, z: 1.8, y: 2.2, p: 26, r: 6, c: [1, .82, .6] }, { x: -1.9, z: -.6, y: 1.2, p: 14, r: 6, c: [.5, .65, 1] }].map((l) => st.lights.add({ ...l, x: h.x + l.x, z: h.z + l.z, halo: 0 }));
     for (let i = 0; i < L.length; i++) {

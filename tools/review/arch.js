@@ -2,7 +2,7 @@
 //   node tools/review/arch.js <outdir> [places=a,b] [seed=3] [at=corner,bridge,room] [zoom=1.5] [size=900x640] [dark=1: the game's own light]
 const { open } = require('../tests/lib'), path = require('path'), fs = require('fs'); const [,, dir, ...R] = process.argv, a = Object.fromEntries(R.map((s) => s.split('='))), [w, h] = (a.size || '900x640').split('x').map(Number); fs.mkdirSync(dir, { recursive: true });
 (async () => {
-  const o = await open({ viewport: { width: w, height: h } }), P = o.page, first = (a.places || 'ruined_temple').split(',')[0]; await P.goto(`${o.url}?go&class=paladin&seed=${a.seed || 3}&q=mid&area=${first}`); await P.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 100000 });
+  const o = await open({ viewport: { width: w, height: h } }), P = o.page, first = (a.places || 'ruined_temple').split(',')[0]; await P.goto(`${o.url}?go&whole&class=paladin&seed=${a.seed || 3}&q=mid&area=${first}`); await P.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 100000 });
   for (const pl of (a.places || 'ruined_temple').split(',')) {
     const spots = await P.evaluate(async ([pl, seed, first, dark]) => {
       const G = APP.G, st = G.stage; APP.hold = true; document.querySelector('#ui').style.display = 'none'; if (pl !== first) await G.load(G.hero.save, { seed, area: pl }); for (const f of G.foes.slice()) f.body.root.visible = false; G.packs.length = 0; G.hero.body.root.visible = false; if (!dark) { st.moon.intensity = 2.6; st.hemi.intensity = 2.2; st.hemi.groundColor.set('#6a6a70'); st.hemi.color.set('#aab4c8'); const F = st.post.mFog.uniforms.uF.value; F.set(.01, 0, .06, 90); st.post.mOut.uniforms.uExp.value = 1.25; }

@@ -5,7 +5,7 @@ const { open } = require('./lib'); const a = Object.fromEntries(process.argv.sli
 (async () => {
   const o = await open({ viewport: { width: 390, height: 844 } }), P = o.page; let bad = 0;
   for (const c of (a.classes || 'paladin').split(',')) {
-    await P.goto(`${o.url}?go&class=${c}&seed=${a.seed || 3}&q=low&lvl=${a.lvl || 12}${a.area ? '&area=' + a.area : ''}`); await P.waitForFunction(() => window.APP && APP.G && APP.G.live, null, { timeout: 180000 });
+    await P.goto(`${o.url}?go&whole&class=${c}&seed=${a.seed || 3}&q=low&lvl=${a.lvl || 12}${a.area ? '&area=' + a.area : ''}`); await P.waitForFunction(() => window.APP && APP.G && APP.G.live, null, { timeout: 180000 });
     const r = await P.evaluate(async ([S, tap]) => {
       APP.hold = true; const G = APP.G, V = G.vigil, N = { n: 0 }, add = (k) => { N[k] = (N[k] || 0) + 1; }, emit = V.emit.bind(V), ask = V.ask.bind(V), note = V.note.bind(V), call = V.vermin.call.bind(V.vermin), slain = G.fallen.bind(G); const seen = {}; let gold = G.hero.save.gold, xp = G.hero.save.xp, lv = G.hero.save.lvl, died = 0, areas = 1, moments = [], last = 0; const mark = (k) => { add(k); moments.push(+(G.t - last).toFixed(1)); last = G.t; };
       V.emit = (e, q) => { if (['possess', 'execute', 'parry', 'break', 'stood', 'fell', 'candle', 'maw', 'bitten', 'revenge', 'chest', 'pray', 'soul', 'vermin'].includes(e)) (e === 'soul' ? add : mark)(e); return emit(e, q); }; V.ask = (q) => { mark('ask ' + q.id); return ask(q); }; V.vermin.call = async (id) => { const k = await call(id); if (k) { mark('crossing'); seen[k.S.id] = (seen[k.S.id] || 0) + 1; } return k; }; G.fallen = (...q) => { died++; return slain(...q); };

@@ -4,14 +4,15 @@ import { WORLD, surface } from './surface.js';
 import { Lights } from './lights.js';
 import { Gore, SPLAT } from './gore.js';
 import { Post } from './post.js';
+import { Sight } from './sight.js';
 import { Particles, Marks, Beams, Trails, T, M, B } from './fx.js';
 import { Forms, Arcs, Sigils, Strands } from './forms.js';
 import { clamp, lerp, wob } from '../core/math.js';
 
-// how much a device can take. `auto` picks one and moves down a step if the frame rate sinks.
+// how much a device can take. lazy: the moon's shadows are drawn for every second picture. `auto` picks one and moves down a step if the frame rate sinks.
 export const QUALITY = {
-  low: { name: 'low', px: .8, max: 1.0, msaa: 0, bloom: 4, fog: 4, shadow: 1024, grid: 1, parts: 900, amount: .45, tex: 512, gore: 1024, lod: 1, foes: 26 },
-  mid: { name: 'mid', px: 1, max: 1.35, msaa: 2, bloom: 5, fog: 4, shadow: 1024, grid: 1, parts: 1600, amount: .7, tex: 512, gore: 1024, lod: 1, foes: 38 },
+  low: { name: 'low', lazy: true, px: .8, max: 1.0, msaa: 0, bloom: 4, fog: 4, shadow: 1024, grid: 1, parts: 900, amount: .45, tex: 512, gore: 1024, lod: 1, foes: 26 },
+  mid: { name: 'mid', lazy: true, px: 1, max: 1.35, msaa: 2, bloom: 5, fog: 4, shadow: 1024, grid: 1, parts: 1600, amount: .7, tex: 512, gore: 1024, lod: 1, foes: 38 },
   high: { name: 'high', px: 1, max: 1.6, msaa: 4, bloom: 6, fog: 3, shadow: 2048, grid: 2, parts: 3200, amount: 1, tex: 1024, gore: 2048, lod: 0, foes: 52 },
 };
 /** Phones begin with the fine picture; main.js lowers its size while it is too slow, and `slow` remembers a phone for which even that was too much. */
@@ -31,7 +32,7 @@ export class Stage {
   constructor(canvas, quality) {
     this.Q = QUALITY[quality] || QUALITY.high; const Q = this.Q, R = this.R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false;
     surface.gridTex = Q.grid; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(27, 1, 3, 90); this.yaw = Math.PI / 4; this.pitch = .90; this.zoom = 1; this.at = new THREE.Vector3(); this.shake = 0; this.kick = new THREE.Vector3(); this.t = 0; this.hurt = 0; this.slow = 1; this.aim = new THREE.Vector3(); this.punch = 0;
-    WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); this.post = new Post(R, Q);
+    this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); this.post = new Post(R, Q);
     const moon = this.moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(Q.shadow, Q.shadow); const c = moon.shadow.camera; c.near = 1; c.far = 60; c.left = c.bottom = -17; c.right = c.top = 17; moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 2.4; this.S.add(moon, moon.target); this.moonDir = new THREE.Vector3(-.45, .8, -.28).normalize();
     this.hemi = new THREE.HemisphereLight('#37456a', '#1a1210', .55); this.S.add(this.hemi); this.S.matrixWorldAutoUpdate = true; addEventListener('resize', this.fit = () => this.size()); this.size();
   }
@@ -53,6 +54,8 @@ export class Stage {
     const s = new THREE.Scene(), ball = (c, k, x, y, z, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) })); m.position.set(x, y, z); s.add(m); }; s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { a: { value: new THREE.Color(M.sky) }, b: { value: new THREE.Color(M.ground) } }, vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform vec3 a, b; varying vec3 p; void main(){ float y = normalize(p).y; gl_FragColor = vec4(mix(b * .5, a * 1.5, smoothstep(-.15, .6, y)) , 1.); }' })));
     const d = this.moonDir; ball(M.moon, 14, d.x * 12, d.y * 12, d.z * 12, 1.7); ball('#ff9040', 7, 11, 1.5, 7, 1.3); ball('#ff7a30', 5, -8, 1, 11, 1.2); ball(M.sky, 5, 6, 8, -9, 3); this.pm ||= new THREE.PMREMGenerator(this.R); const old = this.envRT; this.envRT = this.pm.fromScene(s, .03, .1, 40); this.S.environment = this.envRT.texture; this.S.environmentIntensity = M.env; old?.dispose(); s.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
   }
+  /** Build the programs a new thing needs without stopping the game; resolves when they are there. */
+  ready(o) { const R = this.R, was = R.getRenderTarget(); R.setRenderTarget(this.post.main); let p; try { p = R.compileAsync(o, this.C, this.S); } catch { p = Promise.resolve(); } R.setRenderTarget(was); return p.catch(() => {}); }
   /** Shake the ground (0..1), at a place: far away is felt less. */
   quake(k, x, z) { k *= this.shaky ?? 1; if (x !== undefined) k *= clamp(1.25 - Math.hypot(x - this.at.x, z - this.at.z) / 16); this.shake = Math.min(1, Math.max(this.shake, k)); }
   /** Where a point of the screen (css pixels) meets the floor. */
@@ -61,7 +64,7 @@ export class Stage {
   look(dt) {
     const C = this.C, t = this.t, k = this.shake * this.shake, f = this.aim; this.at.lerp(f, 1 - Math.exp(-7 * dt)); this.shake = Math.max(0, this.shake - dt * 1.7); this.punch *= Math.exp(-6 * dt); const d = this.dist * this.zoom * (1 - this.punch * .06), cp = Math.cos(this.pitch), sx = wob(t * 31) * k * .55, sy = wob(t * 37 + 9) * k * .55, a = this.at;
     C.position.set(a.x + Math.sin(this.yaw) * cp * d + sx, a.y + Math.sin(this.pitch) * d + sy, a.z + Math.cos(this.yaw) * cp * d + sx * .5); C.lookAt(a.x + sx * .6, a.y + .9 + sy * .6, a.z); const J = this.rock; if (J) { C.position.x += J.x; C.position.y += J.y; C.rotateZ(J.r); } C.updateMatrixWorld(); WORLD.uEye.value.copy(C.position);
-    const sh = this.moon.shadow, u = 34 / sh.mapSize.x, m = this.moon, q = this._q ||= new THREE.Quaternion(), v = this._w ||= new THREE.Vector3(); m.position.copy(this.moonDir).multiplyScalar(30); m.target.position.set(0, 0, 0); q.setFromRotationMatrix(new THREE.Matrix4().lookAt(m.position, m.target.position, new THREE.Vector3(0, 1, 0))); v.set(a.x - Math.sin(this.yaw) * 2, 0, a.z - Math.cos(this.yaw) * 2).applyQuaternion(q.clone().invert()); v.x = Math.round(v.x / u) * u; v.y = Math.round(v.y / u) * u; v.applyQuaternion(q); m.position.add(v); m.target.position.copy(v); m.updateMatrixWorld(); m.target.updateMatrixWorld();
+    this.sight.look(C, this.moonDir); this.sight.fit(this.moon, C, this.moonDir, a);
   }
   /** Move every light, stain and spark on by dt, without drawing. */
   age(dt) {
@@ -72,6 +75,6 @@ export class Stage {
     WORLD.uHero.value.set(x, y, z); const v = this._s ||= new THREE.Vector3(), e = this.R.domElement; const w = v.set(x, y + 1, z).applyMatrix4(this.C.matrixWorldInverse).z * -1; v.set(x, y + 1, z).project(this.C); WORLD.uSeen.value.set((v.x * .5 + .5) * e.width, (v.y * .5 + .5) * e.height, 1.2 * this.C.projectionMatrix.elements[5] / w * e.height / 2, w);
   }
   render(dt) {
-    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt);
+    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt);
   }
 }

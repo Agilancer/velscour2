@@ -1,0 +1,142 @@
+// What Herrington Hollow buys, sells and does to people who hold still. Only numbers: the panels are in ui/shop.js, the people in live/folk.js.
+// A whole place, killed to the last body and its loot sold, brings in about PLACE times goldOf(level). Every price is a share of that, so it means the same at level 1 and at level 100,
+// and the best way to a better sword is always to go and take one from somebody. All of it lives in save.hollow (who came, what is on the shelves) and in save.gear, bag, shards, wounds, boons.
+import { rng } from '../core/math.js';
+import { SLOTS, RARITY, AFFIX, makeItem, amount, worth } from '../data/items.js';
+import { goldOf, xpFor, TOP } from '../data/scale.js';
+import { SHARD, RELICS } from '../data/relics.js';
+import { BY } from '../data/tree.js';
+import { sayStat } from '../data/power.js';
+import { PLACES, WAY, HOME, fallen, onward, open } from '../data/places.js';
+import { LAWS, LAW, pays, lawsOf } from '../data/nights.js';
+import { CLASS_SKILLS } from '../data/skills.js';
+import { GROUP } from '../data/power.js';
+import { gain } from './sheet.js';
+import { buildOf } from './outfitting.js';
+
+export const PLACE = 1000, MOST_UP = 20, MOST_FLASKS = 9;
+const ARMOUR = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'], NICE = { helm: 'helm', shoulders: 'shoulders', chest: 'chest', gloves: 'gloves', legs: 'legs', boots: 'boots', weapon: 'weapon', offhand: 'off hand', ring: 'ring', amulet: 'amulet' }, sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+/** A price: so many parts of what a place pays at this level. */
+export const cost = (lvl, share) => Math.max(1, Math.round(PLACE * share * goldOf(lvl)));
+export const hollow = (s) => (s.hollow ||= { visits: 0, runs: 0 });
+
+// ------------------------------------------------------------------------------------------- coming and going
+/** Told of every area that is entered (game.js, load): what was bought for one place is spent when that place is left. */
+export function passing(s, place, times) {
+  const H = hollow(s); if (place.town) return; const key = place.id + '|' + times; if (H.key !== key) { H.key = key; H.runs++; H.left = place.id; H.at = times; H.fresh = true; } if (s.boons?.length) { for (const b of s.boons) b.in ??= key; s.boons = s.boons.filter((b) => b.in === key); }
+}
+/** A hero walks through the gate. Everything that is renewed is renewed here, once for every place that was tried since. */
+export function arrived(s) {
+  const H = hollow(s); s.shards ||= []; if (H.fresh || !H.visits) { H.fresh = false; H.visits++; H.won = !!H.left && (fallen(s)[H.left] || 0) > (H.at || 0); H.died = H.fell || 0; H.fell = 0; H.seed = (H.runs * 7919 + s.lvl * 31 + s.cls.length * 7 + H.visits * 104729) >>> 0; H.gone = {}; s.boons = []; } H.gone ||= {}; H.left ||= null; return H;
+}
+/** Is it time to go home? The reason, for whoever is choosing a door. */
+export function homeward(s) { const H = hollow(s); return !H.visits ? 'You have never been. They have heard of you' : owed(s) ? 'The captain owes you money' : s.bag.length >= 14 ? 'The bag is full of other people' : s.flasks < 3 ? 'You are nearly out of flasks' : s.gold > cost(s.lvl, 1.2) ? 'There is gold in your purse, and there are people for that' : ''; }
+/** Where the portal goes when nobody says. */
+export function leaving(s) { const H = hollow(s), d = H.deed; if (d && !d.done && PLACES[d.id] && open(s, d.id)) return d.id; return H.left ? (H.won ? onward(H.left) : H.left) : WAY.filter((id) => open(s, id)).pop() || WAY[0]; }
+/** The Laws of a place with the one that was agreed to on top, if this is the place it was agreed for. */
+export const agreed = (s, id, n) => { const d = s.hollow?.deed; return d && d.id === id && d.n === (fallen(s)[id] || 0) && d.law ? [...new Set([...lawsOf(id, n).map((l) => l.id), d.law])] : null; };
+
+// ------------------------------------------------------------------------------------------- Garrick and Stevie: things to wear
+const stockOf = (s, who) => { const H = hollow(s), k = who + H.seed; if (stockOf.k !== k + s.cls) { stockOf.k = k + s.cls; stockOf.all = {}; } return (stockOf.all[who] ||= (who === 'weapons' ? ['weapon', 'weapon', 'offhand', 'offhand', 'ring', 'amulet'] : [...ARMOUR, 'chest', 'helm'].slice(0, 8)).map((slot, i) => { const r = rng(H.seed + i * 977 + (who === 'weapons' ? 5 : 50021)), it = makeItem(r, { cls: s.cls, lvl: Math.max(1, (H.lvl ??= s.lvl)), slot, rarity: r.weighted([0, 1, 2, 3, 4], (q) => [0, 40, 40, s.lvl >= 3 ? 18 : 0, s.lvl >= 12 ? 3 : 0][q]) }); it.lot = who + i; return it; })); };
+/** What lies on the counter, without what has been sold. */
+export function stock(s, who) { const H = hollow(s); if (H.lvlAt !== H.seed) { H.lvlAt = H.seed; H.lvl = s.lvl; stockOf.k = null; } return stockOf(s, who).filter((it) => !H.gone[it.lot]); }
+export const priceOf = (it) => cost(it.lvl, [.05, .12, .30, .62, 1.5, 4, 9][it.q] * ({ weapon: 1.25, ring: .9, amulet: 1.1 }[it.slot] || 1));
+const pay = (s, n) => { if (s.gold < n) return false; s.gold -= n; return true; };
+export function buy(s, it) { if (!pay(s, priceOf(it))) return null; hollow(s).gone[it.lot] = 1; const own = { ...it }; delete own.lot; return own; }
+/** What is better than what is worn stays, and so does whatever has a name of its own. */
+export function junk(s, better) { return s.bag.filter((it) => !(better(it) > .01 || it.q >= 5 || it.kept)); }
+export function sell(s, L) { let n = 0; for (const it of L) { const i = s.bag.indexOf(it); if (i < 0) continue; s.bag.splice(i, 1); n += worth(it) + (it.up ? Math.round(raiseCost({ ...it, up: it.up - 1 }) * .35) : 0); } s.gold += n; return n; }
+
+// ------------------------------------------------------------------------------------------- Homunculus: +1
+export const raiseCost = (it) => cost(it.lvl, .045 * 1.21 ** (it.up || 0) * (it.slot === 'weapon' ? 1.5 : 1)), raisable = (it) => !!it && !!(it.dmg || it.armor);
+export function raise(s, it) { if (!raisable(it) || (it.up || 0) >= MOST_UP || !pay(s, raiseCost(it))) return false; it.up = (it.up || 0) + 1; return true; }
+
+// ------------------------------------------------------------------------------------------- Lily Belle: one property for another
+export const bendCost = (it) => cost(it.lvl, .09 * (1 + .35 * (it.bent?.n || 0)) * (1 + it.q * .12));
+/** What may be given up: after the first time it must always be the same one. */
+export const loosens = (it) => (it?.roll ? Object.keys(it.roll).filter((k) => it.stats[k] !== undefined && (!it.bent || it.bent.k === k)) : []);
+/** Pays, and puts two things on the table. Nothing changes until one of the three is taken: the old one counts. */
+export function bend(s, it, k, r = Math.random) { if (!loosens(it).includes(k) || !pay(s, bendCost(it))) return null; const L = Object.keys(AFFIX).filter((q) => q !== k && !(q in it.roll) && (!AFFIX[q][4] || AFFIX[q][4].includes(it.slot))), two = []; while (two.length < 2 && L.length) { const q = L.splice(Math.floor(r() * L.length), 1)[0], u = Math.round((.25 + .75 * r()) * 100) / 100; two.push({ k: q, u, v: amount(q, u, it.lvl, it.q) }); } it.bent = { k, n: (it.bent?.n || 0) + 1 }; return two; }
+export function take(it, k, o) { const v = amount(k, it.roll[k], it.lvl, it.q), left = (it.stats[k] || 0) - v; if (left > .05) it.stats[k] = Math.round(left * 10) / 10; else delete it.stats[k]; delete it.roll[k]; it.roll[o.k] = o.u; it.stats[o.k] = Math.round(((it.stats[o.k] || 0) + o.v) * 10) / 10; it.bent = { ...it.bent, k: o.k }; return it; }
+
+// ------------------------------------------------------------------------------------------- Wren: flasks, and what lasts for one place
+export const BREWS = [
+  { id: 'grave', name: 'Grave Tea', text: 'lifeP+10 regenP+.3', line: 'It warms the parts that are still yours.' }, { id: 'wasp', name: 'Bottled Wasp', text: 'as+7 speed+5', line: 'Do not chew.' }, { id: 'widow', name: 'Widow\'s Milk', text: 'dot+22 ail+18', line: 'She was not a widow until she served it.' }, { id: 'saint', name: 'Water off a Saint', text: 'res+9 ward+7', line: 'He was in it for a week.' }, { id: 'red', name: 'The Red One', text: 'dmg+18 leech+.5', line: 'Red for blood. She did not say whose.' },
+  { id: 'owl', name: 'Owl Broth', text: 'crit+4 critD+18', line: 'You will see in the dark. It will see you.' }, { id: 'clay', name: 'Clay Beer', text: 'armorP+24 thornP+30', line: 'It sets.' }, { id: 'magpie', name: 'Magpie Cordial', text: 'find+20 gold+20', line: 'Everything looks like yours.' }, { id: 'clock', name: 'Tincture of Tuesday', text: 'cdr+7 mregenP+25', line: 'Some of it has already happened.' },
+];
+const three = (s, L, salt) => { const r = rng(hollow(s).seed + salt); return r.shuffle(L.slice()).slice(0, 3); };
+export const brews = (s) => three(s, BREWS, 11), brewCost = (s) => cost(s.lvl, .14), flaskCost = (s) => cost(s.lvl, .022);
+export const has = (s, kind) => (s.boons || []).find((b) => b.kind === kind);
+/** One of each kind at a time. It begins with the next place and ends when that place is left. */
+function boon(s, kind, b) { s.boons = (s.boons || []).filter((q) => q.kind !== kind); s.boons.push({ kind, id: b.id, name: b.name, text: b.text }); return true; }
+export const brew = (s, b) => pay(s, brewCost(s)) && boon(s, 'brew', b);
+export function flask(s) { if (s.flasks >= MOST_FLASKS || !pay(s, flaskCost(s))) return false; s.flasks++; return true; }
+
+// ------------------------------------------------------------------------------------------- Sister Halla: a song for the road
+export const SONGS = [
+  { id: 'water', name: 'As the Water Rose', text: 'ward+9 wardR+20', line: 'For holding your breath.' }, { id: 'forty', name: 'Forty Went Down', text: 'xp+8 dmg+8', line: 'It has forty verses. You will not need them all.' }, { id: 'bells', name: 'The Hollow Bells', text: 'ult+15 sig+15', line: 'They ring when nobody pulls. It is about manners.' }, { id: 'lull', name: 'Lullaby for a Large Man', text: '[boss] dmg+20', line: 'He was very tall. They sang him to sleep, and then they ran.' }, { id: 'home', name: 'The Long Way Home', text: 'speed+6 evade+4', line: 'It is mostly walking.' }, { id: 'candle', name: 'One Candle Each', text: '[low] reduce+16 regenP+1', line: 'You sing it last.' },
+];
+export const songs = (s) => three(s, SONGS, 23), songCost = (s) => cost(s.lvl, .06), song = (s, b) => pay(s, songCost(s)) && boon(s, 'song', b);
+
+// ------------------------------------------------------------------------------------------- Zafir and Jamie: shards, and the wounds they go in
+const STATS = Object.keys(SHARD.roll), RANK = ['', 'Chipped', 'Whole', 'Singing', 'Screaming'], n1 = (v) => Math.round(v * 10) / 10;
+/** A small thing from somebody holy. Rank 1 to 4: so many amounts, the last of them larger. What the class can use comes up more often. */
+export function shard(r, cls, rank, keep = []) { const mine = new Set(CLASS_SKILLS[cls].flatMap((k) => [GROUP[k.kind], k.el])), fit = (k) => (mine.has(k) ? 3 : /^(hand|missile|ground|round|line|step|call|word|phys|holy|fire|cold|light|poison|shadow|arcane|blood|acid)$/.test(k) ? .25 : 1.2), L = keep.slice(0, rank); while (L.length < rank) { const k = r.weighted(STATS.filter((q) => !L.includes(q)), fit); L.push(k); } const text = L.map((k) => `${k}+${n1(SHARD.roll[k][0] + (SHARD.roll[k][1] - SHARD.roll[k][0]) * r.range(.2, 1) * (.7 + rank * .1))}`).join(' '); return { id: Math.floor(r.range(1e6, 9e8)), r: rank, name: `${r.pick(SHARD.noun)} ${r.pick(SHARD.of)}`, text }; }
+export const rankName = (q) => RANK[q.r || 1], shardCost = (s, q) => cost(s.lvl, .16 * 2.4 ** ((q?.r || 1) - 1)), joinCost = (s, r) => cost(s.lvl, .08 * r), setCost = (s) => cost(s.lvl, .03);
+export const shards = (s) => { const H = hollow(s), r = rng(H.seed + 77); return [1, 1, 1, s.lvl > 20 ? 2 : 1].map((k, i) => ({ ...shard(r, s.cls, k), lot: 'shard' + i })).filter((q) => !H.gone[q.lot]); };
+export function buyShard(s, q) { if (s.shards.length >= 24 || !pay(s, shardCost(s, q))) return false; hollow(s).gone[q.lot] = 1; const o = { ...q }; delete o.lot; s.shards.push(o); return true; }
+/** Ranks of which three lie in the pouch. */
+export const joins = (s) => [1, 2, 3].filter((r) => s.shards.filter((q) => q.r === r).length >= 3);
+export function join(s, r) { const L = s.shards.filter((q) => q.r === r).slice(0, 3); if (L.length < 3 || !pay(s, joinCost(s, r))) return null; s.shards = s.shards.filter((q) => !L.includes(q)); const R = rng(L[0].id), keep = R.shuffle([...new Set(L.flatMap((q) => q.text.split(' ').map((w) => w.split('+')[0])))]), o = shard(R, s.cls, r + 1, keep); s.shards.push(o); return o; }
+/** The open wounds of the tree that this hero has driven a nail through. */
+export const wounds = (s) => (s.nails || []).filter((id) => BY[id]?.kind === 'wound').map((id) => ({ id, it: s.wounds?.[id] || null }));
+export function set(s, id, q) { if (!wounds(s).some((w) => w.id === id) || !s.shards.includes(q) || !pay(s, setCost(s))) return false; const old = s.wounds[id]; s.shards.splice(s.shards.indexOf(q), 1); if (old?.text) s.shards.push(old); s.wounds[id] = q; return true; }
+export function pry(s, id) { const q = s.wounds?.[id]; if (!q || !pay(s, setCost(s))) return false; delete s.wounds[id]; if (q.text) s.shards.push(q); return true; }
+/** The best of what is in the pouch for what lies open: into the empty ones first, then over whatever is worse. */
+export function fill(s) { let n = 0; for (const w of wounds(s)) { const b = s.shards.slice().sort((a, c) => c.r - a.r)[0]; if (b && (!w.it || (w.it.text && (w.it.r || 1) < b.r)) && set(s, w.id, b)) n++; } return n; }
+export const words = (text) => text.split(';').flatMap((part) => { const m = /^\s*\[(\w+)\]\s*(.*)$/.exec(part), end = m ? { boss: ' against guardians', low: ' when nearly dead' }[m[1]] || '' : ''; return (m ? m[2] : part.trim()).split(/\s+/).map((w) => { const q = /^([a-zA-Z.]+)([+-].*)$/.exec(w); return sayStat(q[1], +q[2]) + end; }); });
+
+// ------------------------------------------------------------------------------------------- Fortunato: a sack with something in it
+export const riskCost = (s, slot) => cost(s.lvl, .11 * ({ weapon: 1.4, ring: 1.5, amulet: 1.7 }[slot] || 1));
+export function risk(s, slot, r = rng((Math.random() * 1e9) | 0)) { if (!pay(s, riskCost(s, slot))) return null; return makeItem(r, { cls: s.cls, lvl: s.lvl, slot, find: 60, min: 1 }); }
+/** What he says when the sack is open. */
+export const verdict = (q) => ['A sock. A noble sock!', 'It was humming, I swear.', 'You see? Fortune has a type.', 'I should have looked inside first.', 'Take it. Go. Before I weep.', 'No. NO. That was my retirement.', 'I never want to see your face again. Come back tomorrow.'][q] || '';
+
+// ------------------------------------------------------------------------------------------- Captain Vane: paid to go where it is worse
+/** Three contracts: a place that is open, perhaps a Law to walk under, and what it pays once its guardian lies down. */
+export function deeds(s) {
+  const H = hollow(s), r = rng(H.seed + 5), far = WAY.filter((id) => open(s, id)), next = leaving({ ...s, hollow: { ...H, deed: null } }), last = far.slice(-4), L = [next, ...r.shuffle(last.filter((id) => id !== next))].slice(0, 3); while (L.length < 3) L.push(next);
+  return L.map((id, i) => { const law = i === 0 ? null : r.pick(LAWS.filter((l) => l.from <= 2 + s.lvl / 12)), k = i === 0 ? .22 : .42; return { id, n: fallen(s)[id] || 0, law: law?.id || null, pay: cost(Math.min(s.lvl, PLACES[id].level + 3 * (fallen(s)[id] || 0) + 6), k), item: i > 0 ? 3 : 2 }; });
+}
+export const lawOf = (d) => (d.law ? LAW[d.law] : null), lawPays = (d) => (d.law ? pays(LAW[d.law].pay) : '');
+export function sign(s, d) { hollow(s).deed = { ...d }; return true; }
+/** Has it been done since? Then it is paid, once. */
+export const owed = (s) => { const d = hollow(s).deed; return d && (fallen(s)[d.id] || 0) > d.n ? d : null; };
+export function collect(s, r = rng((Math.random() * 1e9) | 0)) { const d = owed(s); if (!d) return null; hollow(s).deed = null; s.gold += d.pay; return { gold: d.pay, id: d.id, it: makeItem(r, { cls: s.cls, lvl: s.lvl, min: d.item, find: 40 }) }; }
+
+// ------------------------------------------------------------------------------------------- Malakor: other coin
+/** Each takes something that is not gold. once: only one a visit. */
+export const BARGAINS = [
+  { id: 'blood', name: 'Blood, on account', line: 'He takes it now. You will feel it later, for a whole place.', takes: () => '15% of your life, for the next place', gives: () => '14% more damage there', can: () => '', go: (s) => boon(s, 'bargain', { id: 'blood', name: 'Blood, on account', text: 'lifeP-15 more.dmg+14' }) && { boon: true } },
+  { id: 'horn', name: 'A horn, sawn off', line: 'It was growing there anyway. He uses a small saw, and hums.', takes: () => '40 of the crown of horns', gives: () => 'a whole shard: two amounts', can: (s, G) => ((G?.v ?? s.vigil?.horns ?? 0) < 40 ? 'Nothing is growing on you yet. Kill more.' : ''), go: (s, G, r) => { if (G) { G.v -= 40; G.vig.s.horns = G.v; } const q = shard(r, s.cls, 2); s.shards.push(q); return { shard: q }; } },
+  { id: 'years', name: 'Something you learnt', line: 'He touches your forehead, and you forget a street you grew up in.', takes: (s) => (s.lvl >= TOP ? '4 scars' : 'a quarter of a level of experience'), gives: () => 'a legend with something wrong with it', can: (s) => (s.lvl < 5 ? 'You have not learnt anything worth taking. Come back at level 5.' : s.lvl >= TOP ? (s.scars < 4 ? 'You need 4 scars.' : '') : s.xp < xpFor(s.lvl) * .25 ? 'You have only just learnt it. Bring a quarter of a level.' : ''), go: (s, G, r) => {
+    if (s.lvl >= TOP) s.scars -= 4; else s.xp -= Math.round(xpFor(s.lvl) * .25); let it = null; for (let i = 0; i < 40 && !it?.power; i++) it = makeItem(r, { cls: s.cls, lvl: s.lvl, rarity: 4 }); const bad = r.pick(['res', 'speed', 'find', 'life'].filter((k) => it.stats[k] === undefined)); it.stats[bad] = -amount(bad, 1, it.lvl, it.q); it.name = 'Wrong ' + it.name.replace(/^\S+ /, ''); it.wrong = bad; return { it }; } },
+];
+export function bargain(s, b, horns, r = rng((Math.random() * 1e9) | 0)) { const H = hollow(s); if (H.gone['deal.' + b.id] || b.can(s, horns)) return null; H.gone['deal.' + b.id] = 1; return b.go(s, horns, r); }
+
+// ------------------------------------------------------------------------------------------- a hero alone
+/** Business in the order the street runs: [{who, line, go() -> what they say, secs}]. At most four stops, and never none: three quarters of a minute, and most of it is walking. */
+export function errands(s, H, hero) {
+  const L = [], G = hero, better = (it) => (G ? G.better(it) : gain(s, G?.C, it, undefined, buildOf(s)?.suits)), add = (who, w, go, o = {}) => L.push({ who, w, go, ...o }), rich = () => s.gold / cost(s.lvl, 1), some = (n) => (n === 1 ? 'one thing' : n < 5 ? 'a few things' : n < 14 ? 'an armful' : 'a cartload'), worn = () => SLOTS.map((k) => s.gear[k]).filter(raisable);
+  const say = (...q) => q[H.visits % q.length];                         // the same errand is not told in the same words twice running
+  const shop = (who) => () => { const n = junk(s, better), got = sell(s, n); let line = got ? say(`Sold ${some(n.length)} that used to belong to people.`, `${got} gold for ${some(n.length)}. Some of it was still warm.`, `Rid of ${some(n.length)}. My back thanks me.`) : null; const o = stock(s, who).map((it) => [better(it), it]).filter(([v, it]) => v > .04 && priceOf(it) <= s.gold * .6).sort((a, b) => b[0] - a[0])[0]; if (o) { const it = buy(s, o[1]); G.take(it); line = `${it.name}. ${say('It was cheaper than dying.', 'It fits. That worries me.', 'The last owner was my size.')}`; } return line || 'Nothing here for me. I touched everything.'; };
+  if (owed(s)) add('captain', 100, () => { const o = collect(s); G.take(o.it); H.deed = null; const d = deeds(s)[0]; sign(s, d); return `Paid for ${PLACES[o.id].name.replace(/^The /, 'the ')}. ${say('The next one is worse.', 'He moved a pin.', 'He asked about his men. I looked at the map.')}`; }, { snd: 'coin' }); else if (!H.deed) add('captain', 40, () => { const L = deeds(s), d = L[H.runs % 3 === 2 && L[1].id !== L[0].id ? 1 : 0]; sign(s, d); return `${PLACES[d.id].name}, then. ${say('I have signed for it.', 'He wished me luck. He has not much left.', 'He did not ask me to come back.')}`; }, { snd: 'ui' });
+  if (s.bag.length > 3 || H.visits < 3) add(H.runs % 2 ? 'weapons' : 'armor', 30 + s.bag.length * 2, shop(H.runs % 2 ? 'weapons' : 'armor'));
+  if (worn().some((it) => (it.up || 0) < MOST_UP && raiseCost(it) < s.gold * .3)) add('upgrade', 36 + Math.min(20, rich() * 8), () => { let n = 0, first = null; const budget = s.gold * .45; let spent = 0; for (let i = 0; i < 12; i++) { const it = worn().filter((q) => (q.up || 0) < MOST_UP && q.lvl > s.lvl * .7 - 2).sort((a, b) => raiseCost(a) / (a.slot === 'weapon' ? 3 : 1) - raiseCost(b) / (b.slot === 'weapon' ? 3 : 1))[0]; if (!it) break; const c = raiseCost(it); if (spent + c > budget || !raise(s, it)) break; spent += c; n++; first ||= it; } G.refresh(); return n ? (n === 1 ? `Plus ${first.up} on the ${NICE[first.slot]}. He blessed it. I asked him not to.` : say(`He hit my things ${n} times. They are better. He is happy.`, `${n} blows, ${n} blessings. I am deaf in one ear.`, `${n} times under the hammer. He counted aloud, and wrong.`)) : 'He offered to bless me. I kept my boots on.'; }, { snd: 'metal' });
+  if (s.flasks < 7) add('alchemist', 34 + (7 - s.flasks) * 4, () => { let n = 0; while (s.flasks < MOST_FLASKS && flaskCost(s) < s.gold * .2 && flask(s)) n++; if (rich() > .8 && !has(s, 'brew')) { const b = brews(s)[0]; if (brew(s, b)) { G.refresh(); return `${n ? `${n === 1 ? 'One flask' : n + ' flasks'} and` : 'Only'} the ${b.name.replace(/^The /, '')}. ${say('It moved.', 'It has a skin on it.', 'She said not to read the label.')}`; } } return n ? `${n === 1 ? 'One flask' : n + ' flasks'}. ${say('The red kind.', 'Still warm.', 'She winked. I wish she had not.')}` : 'She let me smell it. That was free.'; }, { snd: 'potion' });
+  if (s.shards.length && wounds(s).some((w) => !w.it)) add('socket', 50, () => { const n = fill(s); G.refresh(); return n ? say('There is a tooth in me now. Not one of mine. It helps.', 'He set it, and dusted me.', 'It is in. It twitches when I lie.') : 'We looked at the hole together.'; }, { snd: 'squelch' }); else if (rich() > 1.4 && wounds(s).some((w) => !w.it)) add('gems', 32, () => { const q = shards(s).sort((a, b) => b.r - a.r)[0]; return q && buyShard(s, q) ? `A ${q.name}. I did not ask how.` : 'He showed me a stone. It cried.'; }, { snd: 'chime' });
+  if (rich() > 1.1 && !has(s, 'song')) add('chorus', 26, () => { const b = songs(s)[0]; song(s, b); G.refresh(); return `${b.name}. ${say('I will hum it at them.', 'It is stuck in my head, with the rest.', 'She sang. Something under the well joined in.')}`; }, { snd: 'chime', secs: 8 }); if (rich() > 3) add('gamble', 24, () => { const it = risk(s, 'weapon'); if (!it) return 'He closed the sack.'; G.take(it); return it.q > 2 ? `${it.name}! Out of a sack!` : 'It was a sack. With a smaller sack in it.'; });
+  if (!L.some((q) => q.who === 'chorus') && L.length < 3) add('chorus', 10, () => 'I stood and listened. Nobody bit me.', { secs: 8, snd: null }); if (L.length < 2) add('upgrade', 5, () => 'He told me about the Light. At length.', { snd: 'metal' });
+  const ROAD = ['upgrade', 'chorus', 'armor', 'gamble', 'socket', 'gems', 'weapons', 'captain', 'alchemist', 'enchant', 'infernal'], top = L.sort((a, b) => b.w - a.w).slice(0, 4); return top.sort((a, b) => ROAD.indexOf(a.who) - ROAD.indexOf(b.who));
+}
+export { NICE, HOME, RELICS, RARITY };

@@ -4,7 +4,7 @@
 
 A part: from (model), keep (f(V) > 0 is kept, cut cleanly), size (one number or x, y, z), turn (degrees x, y, z), at (where its origin goes; may start with a bone's name), bend (f(V) -> V),
 paint (f(base 0..1, orm 0..1) -> base, orm, glow or None), bone (creatures: which bone carries it)."""
-import os, sys
+import math, os, sys
 import numpy as np
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [ROOT, os.path.join(ROOT, 'tools', 'meshy')]
@@ -28,7 +28,8 @@ def glowing(f, c, lo=.55, hi=.9):
     def g(b, o): l = lum(b); q = np.clip((l - np.quantile(l, lo)) / (np.quantile(l, hi) - np.quantile(l, lo) + 1e-6), 0, 1)[..., None] ** 1.6; b, o, _ = f(b, o); return b, o, q * np.array(c)
     return g
 keepit = lambda b, o: (b, o, None)
-IVORY = ramp([.10, .06, .04], [.46, .36, .25], [.86, .79, .66]); JET = metal(ramp([.008, .008, .012], [.05, .05, .065], [.30, .30, .36]), .85, .32); GILT = metal(ramp([.09, .04, .01], [.55, .33, .09], [.98, .76, .36]), 1, .3); BLOODY = ramp([.05, .004, .004], [.30, .02, .02], [.70, .14, .10]); VERDIGRIS = metal(ramp([.02, .06, .05], [.12, .32, .27], [.55, .74, .60]), .6, .5); PALE = ramp([.05, .05, .06], [.34, .33, .33], [.78, .76, .72])
+IVORY = ramp([.10, .06, .04], [.46, .36, .25], [.86, .79, .66]); JET = metal(ramp([.014, .013, .016], [.085, .080, .088], [.42, .40, .42]), .85, .32); GILT = metal(ramp([.09, .04, .01], [.55, .33, .09], [.98, .76, .36]), 1, .3); BLOODY = ramp([.05, .004, .004], [.30, .02, .02], [.70, .14, .10]); VERDIGRIS = metal(ramp([.02, .06, .05], [.12, .32, .27], [.55, .74, .60]), .6, .5); PALE = ramp([.05, .05, .06], [.34, .33, .33], [.78, .76, .72])
+TALLOW = ramp([.07, .035, .02], [.42, .30, .18], [.93, .84, .66]); RIME = ramp([.02, .035, .05], [.20, .32, .40], [.72, .88, .95])
 above = lambda y: (lambda V: V[:, 1] - y); below = lambda y: (lambda V: y - V[:, 1])
 
 def bow(k): return lambda V: V + np.column_stack([-k * np.maximum(0, V[:, 1]) ** 2, 0 * V[:, 0], 0 * V[:, 0]])
@@ -42,6 +43,13 @@ RECIPES = {
     'w_bear_totem': [dict(f='w_mask_staff', keep=below(.35)), dict(f='w_bear_idol', size=.95, at=(0, .50, 0)), dict(f='w_antler_staff', keep=above(.28), size=(1, .75, 1), at=(0, .42, 0), paint=IVORY)],
     'w_wyrm_rapier': [dict(f='w_glass_rapier', keep=below(.27), paint=GILT), dict(f='w_kris_dagger', keep=above(.09), size=(.72, 2.6, 1), at=(0, -.09, 0), paint=glowing(BLOODY, (1, .05, .03), .72, .97))],
     'w_eclipse_wand': [dict(f='w_orrery_wand', keep=below(.27), paint=VERDIGRIS), dict(f='w_ring_staff', keep=above(.50), size=(1.05, .95, 1.05), at=(0, -.24, 0), paint=GILT), dict(f='w_eclipse_orb', keep=above(-.045), size=.5, at=(0, .47, 0))],
+    # for the other hand, and for the Gunner
+    'w_vesper_skull': [dict(f='w_crown_skull', keep=below(.055), paint=TALLOW), dict(f='w_iron_candelabra', keep=above(.735), size=(.92, .86, 1.6), at=(0, -.60, .0), paint=TALLOW), dict(f='w_iron_candelabra', keep=above(.735), size=(.62, .70, 1.1), turn=(0, 90, 0), at=(0, -.47, .0), paint=TALLOW)],
+    'w_rime_skull': [dict(f='w_crown_skull', paint=RIME), dict(f='w_frost_skull', keep=lambda V: np.minimum(V[:, 1] + .01, np.abs(V[:, 0]) - .052), size=(1.15, 1.1, 1.1), at=(0, .015, -.01))],
+    'w_heart_jar': [dict(f='w_eye_jar', paint=glowing(ramp([.02, .005, .005], [.16, .012, .014], [.44, .05, .04], [.80, .62, .48]), (.50, .03, .02), .80, .99))],
+    'w_sickle_chain': [dict(f='w_nunchaku', keep=lambda V: -V[:, 0] + .012, at=(.05, 0, 0), paint=JET), dict(f='w_bone_scythe', keep=above(.80), size=.52, at=(.02, -.26, 0), paint=BLOODY)],
+    'w_marrow_chucks': [dict(f='w_nunchaku', paint=IVORY), *[dict(f='g_gib_skull', keep=above(.125), size=.72, turn=(180, 0, 0), at=(s * .043, -.205, 0), paint=IVORY) for s in (-1, 1)]],
+    'w_hydra_pistol': [dict(f='w_dragon_pistol', keep=below(.13)), *[dict(f='w_dragon_pistol', keep=above(.115), size=(.80, .92, .80), turn=(0, 0, a), at=(-math.sin(math.radians(a)) * -.02, .01, 0)) for a in (13, -13)]],
 }
 HEAD = 'head'
 RECIPES |= {

@@ -27,6 +27,17 @@ RAMP = {
     # added for 3D: the dead of the temple
     'flesh': '#14040a #330a10 #5c141a #8a2626 #b44a3e #d88670',          # flayed muscle
     'pallor': '#120f0d #2b2520 #4f463b #7a6d5d #a59681 #cbbfa8',          # bloodless skin, the khaki grey of the Dungeon Horrors
+    'skin_mid': '#1c0e0a #42231a #6a3c28 #93583c #b87a56 #d2996f',      # the Dragoon
+    'skin_light': '#24120d #55301f #8c5038 #b8785a #dca484 #eec2a4',    # the Lancer
+    'hair_black': '#050407 #0c0a0f #17131a #262029 #3c3440',
+    'hair_brown': '#0f0805 #22130b #3d2414 #5e3a21 #865a36',
+    'wine': '#12060a #2a0c14 #4a1420 #6e1e2a #962c34 #c04848',
+    'slate': '#0c1018 #18202e #26344a #384c6a #56709a #88a2c4',
+    'ochre': '#1c1206 #3e280c #6a4614 #97681c #c08e2e #e0b85a',
+    'copper': '#1a0c08 #3e1c10 #6e3418 #9c5026 #c87840 #ecb080',
+    'linen': '#1c1812 #40372a #6e614c #9c8c70 #c6b698 #ebe0c8',
+    'enamel': '#22222a #4c4c54 #86847e #bcb6a6 #e2dccb #faf6ea',
+    'lacquer': '#120406 #30080c #5a1014 #8a1c1e #b83830 #e08060',
     'wax': '#2a1c0c #59401c #967238 #c8a45c #e8d090 #fbf0cc',
     'stone': '#0f1013 #1d1f25 #33353c #4f5058 #73726f #9c978b #c4bda9',  # temple limestone, cold in shadow and warm in light
     'verd_stone': '#0c100e #18211c #2a372e #415041 #62705a #8a9478',

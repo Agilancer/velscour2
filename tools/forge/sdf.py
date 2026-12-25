@@ -224,8 +224,9 @@ def at(a, c=(0, 0, 0), rt=None, s=1.0):
     """Place a part: rotate, uniformly scale, then move it to c."""
     R = _R(rt); mid = (a.lo + a.hi) / 2 * s; h = (a.hi - a.lo) / 2 * s
     lo, hi = _obb(np.array(c, float) + R @ mid, R, h)
-    n = Node([(XF, 0, 0, [*c, *R.flatten(), s], None)] + a.code + [(POP, 1, 0, [s], None)], lo, hi)
-    return n
+    k = 1.0
+    if not np.allclose(R @ R.T, np.eye(3), atol=1e-4): k = float(np.linalg.svd(R, compute_uv=False).min()); R = np.linalg.inv(R).T      # a stretch: distances shrink by the tightest axis
+    return Node([(XF, 0, 0, [*c, *R.flatten(), s], None)] + a.code + [(POP, 1, 0, [s * k], None)], lo, hi)
 
 
 def mirror(a):

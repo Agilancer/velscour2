@@ -117,13 +117,13 @@ class Model:
         self.bn = list(bones); self.solids = []; self.sheets = []; self.points = {}; self.ao_dist = ao_dist; self.H = height
         self.extras = {}
 
-    def solid(self, name, node, bind, tris=2000, vox=0.006, scale=1.0, smooth=6, cull=True, ao=True, region=None):
+    def solid(self, name, node, bind, tris=2000, vox=0.006, scale=1.0, smooth=6, cull=True, ao=True, region=None, slot='body'):
         """bind: one bone name (rigid) or a list of bone names (automatic smooth weights)."""
-        self.solids.append(dict(name=name, node=node, bind=bind, tris=tris, vox=vox, scale=scale, smooth=smooth, cull=cull, ao=ao, region=region))
+        self.solids.append(dict(name=name, node=node, bind=bind, tris=tris, vox=vox, scale=scale, smooth=smooth, cull=cull, ao=ao, region=region, slot=slot))
 
-    def sheet(self, name, pts, weights, mat, thick=0.006, scale=1.0, back=0.5, closed=False, region=None, flip=False):
+    def sheet(self, name, pts, weights, mat, thick=0.006, scale=1.0, back=0.5, closed=False, region=None, flip=False, slot='body'):
         """Cloth: pts is (nu, nv, 3); weights(u, v) -> {bone: w}; mat = index of a material whose painter reads c.su, c.sv."""
-        self.sheets.append(dict(name=name, pts=np.asarray(pts, float), weights=weights, mat=mat, thick=thick, scale=scale, back=back, closed=closed, region=region, flip=flip))
+        self.sheets.append(dict(name=name, pts=np.asarray(pts, float), weights=weights, mat=mat, thick=thick, scale=scale, back=back, closed=closed, region=region, flip=flip, slot=slot))
 
     def point(self, name, bone, at): self.points[name] = (bone, tuple(at))
 
@@ -176,7 +176,7 @@ class Model:
             if isinstance(s['bind'], str):
                 w = np.zeros((len(v), len(self.bn))); w[:, self.bn.index(s['bind'])] = 1
             else: w = self._weights_auto(v, f, s['bind'], s['smooth'])
-            parts.append(dict(name=s['name'], v=v, f=f, n=n, w=w, scale=s['scale'], prog=prog, sheet=None, region=s['region']))
+            parts.append(dict(name=s['name'], v=v, f=f, n=n, w=w, scale=s['scale'], prog=prog, sheet=None, region=s['region'], slot=s['slot']))
             log(f"  {self.name}.{s['name']}: {raw} -> {len(f)} tris")
         for s in self.sheets: parts += self._sheet(s)
 
@@ -194,7 +194,7 @@ class Model:
             V.append(p['v'][vm]); N.append(p['n'][vm]); W.append(p['w'][vm]); UV.append(uv.astype(float))
             F.append(ind.astype(np.int64) + base); PID.append(np.full(len(ind), i)); base += len(vm)
             SU.append(p['sheet'][vm] if p['sheet'] is not None else np.zeros((len(vm), 2)))
-            REG.append(np.full(len(vm), -1 if not p['region'] else REGIONS.index(p['region'])))
+            REG.append(np.column_stack([np.full(len(vm), -1 if not p['region'] else REGIONS.index(p['region'])), np.full(len(vm), SLOTS.index(p['slot']))]))
         V, N, W, UV, F, PID, SU, REG = (np.concatenate(a) for a in (V, N, W, UV, F, PID, SU, REG))
         N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
         T = self._tangents(V, N, UV, F)
@@ -298,7 +298,7 @@ class Model:
             if sc == 0: continue
             P = (g + n * side * s['thick'] / 2).reshape(-1, 3); nn = (n * side).reshape(-1, 3)
             ff = f if (np.einsum('ij,ij->i', tri_normals(P, f), nn[f[:, 0]]).mean() > 0) else f[:, ::-1]
-            out.append(dict(name=s['name'], v=P, f=ff, n=nn, w=W, scale=sc, prog=None, sheet=suv, mat=s['mat'], region=s['region']))
+            out.append(dict(name=s['name'], v=P, f=ff, n=nn, w=W, scale=sc, prog=None, sheet=suv, mat=s['mat'], region=s['region'], slot=s['slot']))
         return out
 
     @staticmethod
@@ -320,7 +320,7 @@ class Model:
         top = np.argsort(-W, 1)[:, :4]; w4 = np.take_along_axis(W, top, 1); w4 /= w4.sum(1, keepdims=True)
         w8 = np.floor(w4 * 255 + .5).astype(int); w8[:, 0] += 255 - w8.sum(1)
         reg = np.array([REGIONS.index(self._region(b)) for b in self.bn])[top[:, 0]]
-        reg = np.where(REG >= 0, REG, reg)
+        reg = np.where(REG[:, 0] >= 0, REG[:, 0], reg)
         bin_ = bytearray(); views = []; acc = []
 
         def add(a, ctype, atype, norm=False, target=34962, mm=False, stride=None):
@@ -341,6 +341,7 @@ class Model:
         if not rigid:
             attr['JOINTS_0'] = add(top.astype(np.uint8), 5121, 'VEC4'); attr['WEIGHTS_0'] = add(w8.astype(np.uint8), 5121, 'VEC4', True)
             r4 = np.zeros((len(V), 4), np.uint8); r4[:, 0] = reg; attr['_REGION'] = add(r4, 5121, 'SCALAR', stride=4)
+            if REG[:, 1].any(): r5 = np.zeros((len(V), 4), np.uint8); r5[:, 0] = REG[:, 1]; attr['_SLOT'] = add(r5, 5121, 'SCALAR', stride=4)
         big = len(V) > 65535
         idx = add(F.reshape(-1).astype(np.uint32 if big else np.uint16), 5125 if big else 5123, 'SCALAR', target=34963)
         g = dict(asset=dict(version='2.0', generator='Velscour II Forge'), extensionsUsed=['EXT_texture_webp', 'KHR_mesh_quantization'],
@@ -374,7 +375,7 @@ class Model:
             for i, b in enumerate(self.bn): ibm[i, 3, :3] = -np.array(self.bones[b]['at'])
             g['skins'] = [dict(joints=[2 + i for i in range(len(self.bn))], inverseBindMatrices=add(ibm.reshape(len(self.bn), 16), 5126, 'MAT4', target=None), skeleton=2)]
             g['nodes'] = nodes
-        g['nodes'][0]['extras'] = dict(height=self.H, regions=REGIONS, tris=len(F), **self.extras)
+        g['nodes'][0]['extras'] = dict(height=self.H, regions=REGIONS, **(dict(slots=SLOTS) if REG[:, 1].any() else {}), tris=len(F), **self.extras)
         while len(bin_) % 4: bin_.append(0)
         g['bufferViews'] = views; g['accessors'] = acc; g['buffers'] = [dict(byteLength=len(bin_))]
         js = json.dumps(g, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
@@ -385,6 +386,7 @@ class Model:
         log(f'  wrote {os.path.relpath(path, ROOT)} ({os.path.getsize(path) / 1024:.0f} KB, {len(F)} tris, {len(self.bn)} bones)')
 
 
+SLOTS = ['body', 'head', 'hair', 'torso', 'hands', 'arms', 'thighs', 'feet', 'helm', 'chest', 'shoulders', 'gloves', 'legs', 'boots', 'back', 'tail']          # what a vertex is worn as (heroes)
 REGIONS = ['torso', 'head', 'armL', 'armR', 'legL', 'legR', 'gear', 'extra']
 
 

@@ -61,8 +61,11 @@ export class Stage {
     C.position.set(a.x + Math.sin(this.yaw) * cp * d + sx, a.y + Math.sin(this.pitch) * d + sy, a.z + Math.cos(this.yaw) * cp * d + sx * .5); C.lookAt(a.x + sx * .6, a.y + .9 + sy * .6, a.z); C.updateMatrixWorld(); WORLD.uEye.value.copy(C.position);
     const sh = this.moon.shadow, u = 34 / sh.mapSize.x, m = this.moon, q = this._q ||= new THREE.Quaternion(), v = this._w ||= new THREE.Vector3(); m.position.copy(this.moonDir).multiplyScalar(30); m.target.position.set(0, 0, 0); q.setFromRotationMatrix(new THREE.Matrix4().lookAt(m.position, m.target.position, new THREE.Vector3(0, 1, 0))); v.set(a.x - Math.sin(this.yaw) * 2, 0, a.z - Math.cos(this.yaw) * 2).applyQuaternion(q.clone().invert()); v.x = Math.round(v.x / u) * u; v.y = Math.round(v.y / u) * u; v.applyQuaternion(q); m.position.add(v); m.target.position.copy(v); m.updateMatrixWorld(); m.target.updateMatrixWorld();
   }
+  /** Move every light, stain and spark on by dt, without drawing. */
+  age(dt) {
+    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, this.at.x, this.at.z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt); this.hurt *= Math.exp(-3.4 * dt);
+  }
   render(dt) {
-    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, this.at.x, this.at.z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt);
-    const O = this.post.mOut.uniforms; this.hurt *= Math.exp(-3.4 * dt); O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); this.post.render(this.S, this.C, this.lights, dt);
+    this.age(dt); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); this.post.render(this.S, this.C, this.lights, dt);
   }
 }

@@ -9,6 +9,7 @@ import { cutGeo } from './body.js';
 import { modelMaterial } from '../render/surface.js';
 import { T, M, B } from '../render/fx.js';
 import { Show } from '../skills/kit.js';
+import { gestureOf } from '../skills/gestures.js';
 import { lookOf } from '../skills/books.js';
 
 const rnd = (a, b) => a + (b - a) * Math.random(), TAU = Math.PI * 2, mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k], wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -29,14 +30,14 @@ export class Caster {
   }
   /** Start a skill at a point. Returns how long the caster is busy. */
   start(c, k, L, x, z, target) {
-    const G = this.G, R = c.body.rig, H = G.power(c, k, L), as = c.as || 1, look = lookOf(k); if (look) return this.perform(c, k, L, H, look, x, z, target); let name = this.clip(c, k); if (name === 'whirl1') { R.play('whirl', { fade: .04, speed: 1.2 * as, loop: false }); G.after(.12 / as, () => this[k.kind](c, k, L, H, x, z, target)); G.sound('whoosh', c.x, c.z, .8); return .42 / as; }
-    if (!R.clips[name]) name = 'cast'; const C = R.clips[name], ev = C.ev.find((e) => MOMENT.has(e[1])), long = LONG.has(k.kind), sp = long ? 1 : as * (k.kind === 'melee' || k.kind === 'proj' ? 1.12 : 1), at = long && k.kind !== 'beam' ? .02 : (ev ? ev[0] : .15) / sp; c.face(x, z);
-    if (k.kind !== 'whirl' && k.kind !== 'beam') R.play(name, { speed: sp, fade: .06 }); else R.play(name, { loop: true }); if (k.el !== 'phys' && k.kind !== 'melee') { const p = c.body.at('handR', DV); G.vfx.gather(p.x, p.y, p.z, k.el, k.row ? 1.2 : .8); } if (k.kind === 'melee') { c.trail(EL[k.el].c, C.dur / sp); G.sound('whoosh', c.x, c.z, .55); } G.after(at, () => { if (!c.dead) this[k.kind](c, k, L, H, x, z, target); });
-    const busy = { leap: .8, dash: .34 * (k.m.n || 1), blink: .28, whirl: k.m.dur || 2, beam: Math.min(1.6, k.m.dur || .7) + .1 }[k.kind]; return busy ?? Math.min(C.dur * .82, at * 2 + .12) / (long ? 1 : 1);
+    const G = this.G, R = c.body.rig, H = G.power(c, k, L), as = c.as || 1, look = lookOf(k); if (look) return this.perform(c, k, L, H, look, x, z, target); let name = this.clip(c, k); const own = c.hero && gestureOf(c.cls, k, null, R.def.clips[name]); if (own) { const n = c.turnOf ||= {}, i = n[k.id] = ((n[k.id] ?? -1) + 1) % own.length; R.learn(name = k.id + '#' + i, own[i]); } if (name === 'whirl1') { R.play('whirl', { fade: .04, speed: 1.2 * as, loop: false }); G.after(.12 / as, () => this[k.kind](c, k, L, H, x, z, target)); G.sound('whoosh', c.x, c.z, .8); return .42 / as; }
+    if (!R.clips[name]) name = 'cast'; const C = R.clips[name], ev = C.ev.find((e) => MOMENT.has(e[1])), long = LONG.has(k.kind), sp = long ? 1 : as * (k.kind === 'melee' || k.kind === 'proj' ? 1.12 : 1), at = long && k.kind !== 'beam' && !own ? .02 : (ev ? ev[0] : .15) / sp; c.face(x, z);
+    if (own || (k.kind !== 'whirl' && k.kind !== 'beam')) R.play(name, { speed: sp, fade: .06 }); else R.play(name, { loop: true }); if (k.el !== 'phys' && k.kind !== 'melee') { const p = c.body.at('handR', DV); G.vfx.gather(p.x, p.y, p.z, k.el, k.row ? 1.2 : .8); } if (k.kind === 'melee') { c.trail(EL[k.el].c, C.dur / sp); G.sound('whoosh', c.x, c.z, .55); } G.after(at, () => { if (!c.dead) this[k.kind](c, k, L, H, x, z, target); });
+    const busy = { leap: at + .72, dash: at + .32 * (k.m.n || 1), blink: at + .24, whirl: at + (k.m.dur || 2), beam: Math.min(1.6, k.m.dur || .7) + .1 }[k.kind]; return busy ?? Math.min(C.dur * .82, at * 2 + .12) / (long ? 1 : 1);
   }
   /** The same for a skill with a look of its own: its gesture, its sounds, its moments. A skill with several gestures (clips) takes them in turn. */
   perform(c, k, L, H, look, x, z, target) {
-    const G = this.G, R = c.body.rig, s = new Show(G, c, k, look, L), n = c.turnOf ||= {}, i = look.clips ? (n[k.id] = ((n[k.id] ?? -1) + 1) % look.clips.length) : 0, name = k.id + (i ? '#' + i : ''), C = R.learn(name, look.clips ? look.clips[i] : look.clip), as = c.as || 1, long = LONG.has(k.kind), ev = C.ev.find((e) => MOMENT.has(e[1])), sp = long ? 1 : as * (look.speed || (k.kind === 'melee' || k.kind === 'proj' ? 1.1 : 1)), at = (ev ? ev[0] : .15) / sp; H.s = s; s.turn = i; s.x = x; s.z = z; s.H = H; c.face(x, z);
+    const G = this.G, R = c.body.rig, s = new Show(G, c, k, look, L), n = c.turnOf ||= {}, all = (c.hero && gestureOf(c.cls, k, look)) || look.clips || [look.clip], i = all.length > 1 ? (n[k.id] = ((n[k.id] ?? -1) + 1) % all.length) : 0, name = k.id + (i ? '#' + i : ''), C = R.learn(name, all[i]), as = c.as || 1, long = LONG.has(k.kind), ev = C.ev.find((e) => MOMENT.has(e[1])), sp = long ? 1 : as * (look.speed || (k.kind === 'melee' || k.kind === 'proj' ? 1.1 : 1)), at = (ev ? ev[0] : .15) / sp; H.s = s; s.turn = i; s.x = x; s.z = z; s.H = H; c.face(x, z);
     R.play(name, { speed: sp, fade: C.fade ?? .06, loop: C.loop }); if (look.snd?.wind) s.say(look.snd.wind, c.x, c.z); look.wind?.(s); if (look.trail !== false && (look.trail || k.kind === 'melee')) c.trail((look.trail || s.p[0]).c || look.trail, C.loop ? 1 : C.dur / sp);
     G.after(at, () => { if (c.dead) return; if (look.snd?.cast) s.say(look.snd.cast, c.x, c.z); look.cast?.(s, x, z); this[k.kind](c, k, L, H, x, z, target); });
     const busy = { leap: at + (look.air || .5) + .22, dash: at + (look.go || .24) * (k.m.n || 1) + .08, blink: at + .24, whirl: at + (k.m.dur || 2), beam: at + Math.min(1.6, k.m.dur || .6) }[k.kind]; return busy ?? Math.min(C.dur / sp * .86, at * 1.9 + .14);

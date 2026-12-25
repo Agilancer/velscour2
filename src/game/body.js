@@ -7,6 +7,8 @@ import { Rig } from '../anim/rig.js';
 import { CREATURES } from '../anim/creatures.js';
 import { HEROES, FOLK } from '../anim/heroes.js';
 import { arm } from '../anim/arms.js';
+import { need, setsOf } from '../anim/motion.js';
+import { setsFor } from '../skills/gestures.js';
 import { KIT_HANDS } from '../data/hands.js';
 
 export const REG = { torso: 1, head: 2, armL: 4, armR: 8, legL: 16, legR: 32, gear: 64, extra: 128, all: 255 };
@@ -62,13 +64,13 @@ export class Body {
 
 export class Wardrobe {                                                       // where bodies come from and go back to
   constructor(stage) { this.stage = stage; this.free = {}; this.ready = {}; }
-  async fetch(names) { await Promise.all(names.map(async (n) => { this.ready[n] ||= await load(n); })); }
+  async fetch(names) { await Promise.all(names.map(async (n) => { const [g] = await Promise.all([this.ready[n] || load(n), CREATURES[n] && need(setsOf(CREATURES[n]))]); this.ready[n] ||= g; })); }
   has(n) { return !!this.ready[n]; }
   take(name, def, opts = {}) { const L = this.free[name] ||= [], b = L.pop() || new Body(name, this.ready[name], def || CREATURES[name] || FOLK, { lod: opts.lod ?? Math.min(2, this.stage.Q.lod + 1), ...opts }); b.heal(); this.stage.S.add(b.root); b.root.visible = true; return b; }
   give(b) { b.root.removeFromParent(); (this.free[b.name] ||= []).push(b); }
   /** A hero in full dress. gear: {helm: item...}; items name a class and a suit. */
   async hero(cls, gear = {}) {
-    const { SUITS } = await import('../data/items.js'), own = `${cls}_${SUITS[cls][0]}`, K = KIT_HANDS[cls], names = [own]; for (const s in gear) if (gear[s]?.suit) names.push(`${gear[s].cls}_${gear[s].suit}`); await this.fetch(names); const b = new Body(own, this.ready[own], HEROES[cls], { lod: this.stage.Q.lod ? 1 : 0, outfit: true }); b.cls = cls; b.u.uRimK.value = 2.1; await this.dress(b, gear); return b;
+    const { SUITS } = await import('../data/items.js'), own = `${cls}_${SUITS[cls][0]}`, K = KIT_HANDS[cls], names = [own]; for (const s in gear) if (gear[s]?.suit) names.push(`${gear[s].cls}_${gear[s].suit}`); await Promise.all([this.fetch(names), need([...setsOf(HEROES[cls]), ...setsFor(cls)])]); const b = new Body(own, this.ready[own], HEROES[cls], { lod: this.stage.Q.lod ? 1 : 0, outfit: true }); b.cls = cls; b.u.uRimK.value = 2.1; await this.dress(b, gear); return b;
   }
   async dress(b, gear) {
     const K = KIT_HANDS[b.cls], worn = {}, need = []; for (const s of ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots']) if (gear[s]?.suit) need.push(`${gear[s].cls}_${gear[s].suit}`); const w = gear.weapon?.model || K.show[0], off = K.twin ? gear.offhand?.model || w : gear.offhand?.model || K.show[1], back = K.back ? gear.offhand?.model || K.show[2] : null; for (const n of [w, K.back || K.mainKind === 'lute' ? null : off, back]) if (n) need.push('w_' + n); await this.fetch(need).catch(() => {});

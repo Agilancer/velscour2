@@ -1,6 +1,7 @@
 // Every creature's body language: stance, gait, what dangles, and its action clips. Channels are explained in rig.js.
 // Clip events: 'hit' lands the blow, 'cast' lets the spell go, 'whoosh' starts a swing; the game listens for them.
 import { wob, clamp, TAU } from '../core/math.js';
+import { cut, splice, lay, reel, SMALL, DEATHS } from './cuts.js';
 
 const cloth = (bones, o = {}) => ({ bones, stiff: 7, grav: 9, drag: 3.2, len: .28, ...o });
 
@@ -170,3 +171,27 @@ export const lintel_god = {
 export const SKIRT = [cloth(['sk0a', 'sk0b', 'sk0c'], { wall: 'front', pad: .085 }), cloth(['sk1a', 'sk1b', 'sk1c'], { leg: 'L', wall: 'front', pad: .05 }), cloth(['sk2a', 'sk2b', 'sk2c'], { leg: 'L', stiff: 7 }), cloth(['sk3a', 'sk3b', 'sk3c'], { wall: 'back', pad: .05 }), cloth(['sk4a', 'sk4b', 'sk4c'], { wall: 'back', pad: .10, wind: 1.4 }), cloth(['sk5a', 'sk5b', 'sk5c'], { wall: 'back', pad: .05 }), cloth(['sk6a', 'sk6b', 'sk6c'], { leg: 'R', stiff: 7 }), cloth(['sk7a', 'sk7b', 'sk7c'], { leg: 'R', wall: 'front', pad: .05 })];
 export const CREATURES = { paladin, hymn_husk, black_tongue, mandible_chanter, wax_priest, bell_acolyte, cantilever_hand, wicker_porter, mourner, inward_crown, lintel_god, vampire_horror };
 for (const k in CREATURES) CREATURES[k].chains = SKIRT;
+
+// ------------------------------------------------------------------------------------------------ what real bodies lend them (motion.js, cuts.js)
+// go: how it stands, walks, runs. keep: what stays its own (0 recorded, 1 written; standing, walking, running). do: [the cut, its moment, the channels of the
+// written clip that are laid over it, more]. The sounds and moments of the written clip stay.
+const BODY = ['chest', 'spine', 'neck', 'head'], WAYS = (w, r = w) => ({ walk: { f: w }, run: { f: r } });
+const LIVES = {
+  hymn_husk: { go: { idle: 'dead/idle', ...WAYS('dead/walk', 'dead/run'), add: { head: [-12, 0, 0], neck: [-6, 0, 0] }, fidget: 0 }, do: { atk: ['claw', .4, ['jaw', 'head']], atk2: ['~gather+maul', .5, ['jaw', 'head']] } },
+  black_tongue: { go: { idle: '~beast/idle', ...WAYS('~dead/walk', '~axe/unarmed-run-forward'), keep: { neck: .7, head: .7 }, add: { chest: [14, 0, 0], neck: [8, 0, 0] } }, do: { atk: ['bite+wail', .5, [...BODY, 'jaw', 'tng1', 'tng2', 'tng3', 'tng4', 'tng5', 'tng6']] } },
+  mandible_chanter: { go: { idle: 'magic/idle3', ...WAYS('magic/walk-forward'), keep: { neck: .8, head: .8, arms: .4 }, rest: .7 }, do: { cast: ['uplift', .62, ['jaw', 'head', 'neck', 'chest'], { dur: .9, slow: .5 }], atk: ['veil+shove', .46, ['jaw']] } },
+  wax_priest: { go: { idle: '~dead/idle', ...WAYS('~dead/walk'), keep: { right: 1, head: .4 }, add: { chest: [8, 0, 0] }, rest: .7 }, do: { cast: ['~scoop+~heave', .6, ['jaw', 'aR', 'fR', 'hR']], atk: ['brood+pommel', .5, []] } },
+  bell_acolyte: { go: { idle: 'beast/idle', ...WAYS('beast/walking'), keep: { right: [.5, .6, .5], hR: .8 }, add: { chest: [12, 0, 0], head: [-6, 0, 0] } }, do: { atk: ['cleave', .56, []], cast: ['thump', .6, ['hR']] } },
+  cantilever_hand: { go: { idle: 'beast/breathing-idle', ...WAYS('~dead/walk', '~axe/unarmed-walk-forward'), keep: { right: 1, chest: .5, spine: .5 } }, do: { atk: ['uplift+chop', .78, ['aR', 'fR', 'hR', 'jaw', 'chest', 'hips']], atk2: ['gyre', .62, ['aR', 'fR', 'hR', 'jaw']] } },
+  wicker_porter: { go: { idle: 'plain/idleb', ...WAYS('axe/unarmed-walk-forward', 'axe/unarmed-run-forward'), keep: { arms: .9, fores: .9, hands: .8, chest: .5 } }, do: { atk: ['stomp', .46, ['cage', 'arms', 'fores']], fuse: ['hunch', 1.05, ['cage', 'jaw', 'arms', 'fores', 'head']] } },
+  mourner: { go: { idle: 'magic/idle4', ...WAYS('magic/walk-forward', 'dead/run'), keep: { arms: [1, .9, 0], fores: [1, .9, 0], hands: [1, .9, .1], head: [.7, .6, 0], neck: [.7, .6, 0] }, rest: .5 }, do: { scream: ['scream', .5, ['jaw']], atk: ['~toss+rake', .42, ['jaw']] } },
+  inward_crown: { go: { idle: '~beast/idle2', ...WAYS('beast/walking', 'dead/running-crawl'), add: { chest: [10, 0, 0] } }, do: { atk: ['~claw+hook', .42, []], atk2: ['rake', .5, []], leap: ['smash', .8, ['jaw'], { flat: true, full: true }] } },
+  lintel_god: { go: { idle: 'beast/breathing-idle', ...WAYS('beast/walking'), keep: { head: .3 }, rest: .7 }, do: { atk: ['~rake', .98, ['jaw', 'lintel', 'ribL', 'ribR', 'heart']], atk2: ['maul', .84, ['jaw', 'lintel', 'ribL', 'ribR', 'heart']], slam: ['crown+quake', 1.12, ['jaw', 'lintel', 'ribL', 'ribR', 'heart']], breathe: ['hunch+roar', 1.3, ['jaw', 'lintel', 'ribL', 'ribR', 'heart', 'chest', 'head'], { slow: .18, dur: 1.9 }] } },
+  vampire_horror: { go: { idle: 'beast/idle2', ...WAYS('beast/walking', 'beast/run'), add: { chest: [8, 0, 0] } }, do: { swing1: ['rake', .34, []], swing2: ['~maul', .32, []], swing3: ['hook+claw', .42, []], leap: ['smash', .8, [], { flat: true, full: true }], roar: ['roar', .3, []], raise: ['flex', .3, []], slam: ['maul+quake', .3, []] } },
+};
+const FALLS = Object.keys(DEATHS);
+Object.entries(LIVES).forEach(([k, { go, do: does }], n) => {
+  const C = CREATURES[k], W = C.clips; C.moves = { ...go }; if (go.fidget === 0) delete C.moves.fidget;
+  for (const q in does) { const [how, at, own, o = {}] = does[q], g = how.split('+'), b = g[g.length - 1], op = { at, mir: b[0] === '~', mir1: g[0][0] === '~', ...o }, bare = (x) => x.replace('~', ''); W[q] = lay(g.length > 1 ? splice(bare(g[0]), bare(b), op) : cut(bare(b), op), W[q], own, true); }
+  if (C === lintel_god) return; Object.assign(W, { hurt: reel(n % 2 ? 'axe/react-large-gut' : 'magic/react-large-from-front', .08, .8, 1.7), hurt2: reel(n % 3 ? 'sword/impact2' : 'great/impact3', .05, .75, 1.7), ...SMALL }); for (const f of ['dieB', 'dieF', 'dieS']) { const mine = FALLS.filter((x) => x.startsWith(f)); for (const x of Object.keys(W)) if (x.startsWith(f)) delete W[x]; mine.forEach((x, i) => { if (i === n % mine.length || i === (n * 2 + 1) % mine.length) W[x === mine[n % mine.length] ? f : f + '2'] = DEATHS[x]; }); }
+});

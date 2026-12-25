@@ -191,7 +191,7 @@ GRIP = dict(mace_a=.16, mace_b=.16, sword=.09, greatsword=.13, axe=.16, spear=.4
 
 def thing(name, a):
     """A thing without bones: a weapon held at its grip, a shield or orb by its middle, a piece of the world standing on the ground."""
-    m = load(os.path.join(RAW, name, 'model.glb')); V, N, UV, F = m['V'], m['N'], m['UV'], m['F']; lo, hi = V.min(0), V.max(0); k = a['size'] / (hi[1] - lo[1]); kind = a['kind']; V = (V - np.array([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2])) * k; H = a['size']
+    m = load(os.path.join(RAW, name, 'model.glb')); V, N, UV, F = m['V'], m['N'], m['UV'], m['F']; lo, hi = V.min(0), V.max(0); k = a['size'] / (hi[1] - lo[1]); kind = a.get('kind', a['route']); V = (V - np.array([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2])) * k; H = a['size']
     if name[0] == 'w':
         if kind in GRIP: g = GRIP[kind]; y = g * H; b = np.abs(V[:, 1] - y) < .05 * H; c = V[b][:, [0, 2]].mean(0) if b.sum() > 8 else np.zeros(2); V = V - [c[0], y, c[1]] if kind not in ('bow', 'lute', 'rang') else V - [0, y, 0]
         else: V = V - [0, H / 2, 0]

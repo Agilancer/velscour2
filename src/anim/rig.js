@@ -9,7 +9,7 @@
 //   sh                     [yaw, pitch, roll] of the shield, measured from the chest
 //   gr                     [left hand, right hand, -] 1 = planted on the ground (crawlers)
 import * as THREE from 'three';
-import { qMul, qInvMul, qEuler, qArc, qPart, qRot, qBasis, EASE, clamp, lerp, sstep, wob, TAU, DEG } from '../core/math.js';
+import { qSet, qMul, qInvMul, qEuler, qArc, qPart, qRot, qBasis, EASE, clamp, lerp, sstep, wob, TAU, DEG } from '../core/math.js';
 
 const EUL = 0, DIR = 1, LOWER = new Set(['root', 'kL', 'kR', 'hips']);
 const T = new Float64Array(64);                       // scratch
@@ -40,7 +40,7 @@ export class Rig {
     for (const s of 'LR') {
       const h = w('thigh' + s), k = w('shin' + s), f = w('foot' + s), a = w('arm' + s), e = w('fore' + s), hd = w('hand' + s), pt = model.points['hand' + s], sg = s === 'L' ? 1 : -1;
       if (h) this.leg[s] = this.limb(h, k, f);
-      if (a) { const tip = pt ? [hd[0] + pt.pos[0], hd[1] + pt.pos[1], hd[2] + pt.pos[2]] : [hd[0] + (hd[0] - e[0]) * .3, hd[1] + (hd[1] - e[1]) * .3, hd[2] + (hd[2] - e[2]) * .3]; const wd = def.weapon && def.weapon[s]; this.armR[s] = { a: dir(a, e), f: dir(e, hd), h: wd ? dir([0, 0, 0], [wd[0] * sg, wd[1], wd[2]]) : dir(hd, tip), ik: def.quad ? this.limb(a, e, hd) : null }; }
+      if (a) { const tip = pt ? [hd[0] + pt.pos[0], hd[1] + pt.pos[1], hd[2] + pt.pos[2]] : [hd[0] + (hd[0] - e[0]) * .3, hd[1] + (hd[1] - e[1]) * .3, hd[2] + (hd[2] - e[2]) * .3]; const wd = def.weapon && def.weapon[s]; this.armR[s] = { a: dir(a, e), f: dir(e, hd), h: wd ? dir([0, 0, 0], [wd[0] * sg, wd[1], wd[2]]) : dir(hd, tip), ik: this.limb(a, e, hd), hip: tip }; }
     }
     this.legLen = this.leg.L ? this.leg.L.l1 + this.leg.L.l2 : 1;
     // channels
@@ -175,10 +175,21 @@ export class Rig {
       if (sj >= 0) this.dangle(this.spr[sj], i, p, dt, st, cy, sy, sc, ft);
       if (p < 0) for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; else qMul(wq, q, wq, p * 4, lq, q);
     }
+    if (this.holds) for (const h of this.holds) this.hold(h);
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
     const s = this.st; s.x = st.x; s.y = st.y || 0; s.z = st.z; s.yaw = st.yaw; s.scale = sc; const r = this.o.root; r.position.set(st.x, st.y || 0, st.z); r.rotation.y = st.yaw; r.scale.setScalar(sc);
     if (this.chestI !== undefined) { qEuler(T, 32, cur[ci.sh * 3 + 1], cur[ci.sh * 3], cur[ci.sh * 3 + 2]); qMul(T, 36, wq, this.chestI * 4, T, 32); this.shield.set(T[36], T[37], T[38], T[39]); }
+  }
+
+  /** A second hand on something: bends the arm so that the palm meets a point (creature's frame), after everything else is posed. h: {s: 'L'|'R', at(out) fills x y z, w: 0..1, dir: which way the fingers lie, or none} */
+  hold(h) {
+    const { wp, wq, lq, rp, par, id } = this, A = this.armR[h.s]; if (!A || !(h.w > .01)) return; const a = id['arm' + h.s], f = id['fore' + h.s], b = id['hand' + h.s], p = par[a], sg = h.s === 'L' ? 1 : -1, O = h.o ||= new Float64Array(3), J = h.j ||= new Float64Array(16); h.at(O);
+    const pl = [A.hip[0] - A.ik.f[0], A.hip[1] - A.ik.f[1], A.hip[2] - A.ik.f[2]], len = Math.hypot(...pl); let dx = O[0] - wp[f * 3], dy = O[1] - wp[f * 3 + 1], dz = O[2] - wp[f * 3 + 2]; const L = Math.hypot(dx, dy, dz) || 1; O[0] -= dx / L * len * .8; O[1] -= dy / L * len * .8; O[2] -= dz / L * len * .8;         // the wrist stops short of the grip
+    this.reach(J, 0, A.ik, wp[a * 3], wp[a * 3 + 1], wp[a * 3 + 2], O[0], O[1], O[2], sg * .75, -.8, -.25);
+    const mixq = (i, w, j) => { T[0] = lq[i * 4]; T[1] = lq[i * 4 + 1]; T[2] = lq[i * 4 + 2]; T[3] = lq[i * 4 + 3]; if (w < 0) qSet(T, 4, 0, 0, 0, 1); else qInvMul(T, 4, wq, w * 4, J, j); mix4(T, 0, T, 4, h.w); for (let c = 0; c < 4; c++) lq[i * 4 + c] = T[c]; qMul(wq, i * 4, wq, par[i] * 4, lq, i * 4); };
+    const place = (i) => { const q = par[i]; qRot(wp, i * 3, wq, q * 4, rp[i * 3], rp[i * 3 + 1], rp[i * 3 + 2]); for (let c = 0; c < 3; c++) wp[i * 3 + c] += wp[q * 3 + c]; };
+    mixq(a, p, 0); place(f); mixq(f, a, 4); place(b); mixq(b, -1, 0); for (const k of ['fing', 'tip']) { const i = id[k + h.s]; if (i === undefined) break; place(i); qMul(wq, i * 4, wq, par[i] * 4, lq, i * 4); }
   }
 
   armDir(s, sg) { const c = this.ci['a' + s] * 3, A = this.armR[s].a, cur = this.cur; T[28] = cur[c] * sg; T[29] = cur[c + 1]; T[30] = cur[c + 2]; unit3(T, 28); qArc(T, 12, A[0], A[1], A[2], T[28], T[29], T[30]); }

@@ -12,7 +12,7 @@
 // A creature with `moves` stands and goes as real bodies did (motion.js): recorded idling and walking lie under everything else, a clip may be made of recorded
 // moves itself (`parts`, see cuts.js), and each channel is handed over between what was recorded and what is written here (cw: 0 recorded, 1 written).
 import * as THREE from 'three';
-import { sample, blend, move, perform, BONE, P as MP, KN, SIZE, REST } from './motion.js';
+import { sample, blend, move, perform, memory, turn, BONE, P as MP, KN, SIZE, REST } from './motion.js';
 import { qSet, qMul, qInvMul, qEuler, qArc, qPart, qRot, qBasis, EASE, clamp, lerp, sstep, wob, TAU, DEG } from '../core/math.js';
 
 const EUL = 0, DIR = 1, LOWER = new Set(['root', 'kL', 'kR', 'hips']);
@@ -72,7 +72,7 @@ export class Rig {
 
   /** What recorded motion needs to know of this skeleton: which bone is which, and how each arm lay when it was made. */
   record(B, w, dir) {
-    const n = this.n, V = this.V = { M: new Float64Array(SIZE), R: new Float64Array(60), fix: new Float64Array(24), of: new Int8Array(n).fill(-1), up: new Int8Array(n).fill(-1), c: new Int16Array(n), idle: null, on: false, k: 1 }; for (const b in BONE) { const i = this.id[b]; if (i !== undefined) { V.of[i] = BONE[b]; V.c[i] = this.ci[CH[b]]; } }
+    const n = this.n, V = this.V = { M: new Float64Array(SIZE), R: new Float64Array(60), fix: new Float64Array(24), of: new Int8Array(n).fill(-1), up: new Int8Array(n).fill(-1), c: new Int16Array(n), idle: null, on: false, k: 1, mi: memory(), mw: memory(), md: memory(), mb: memory(n) }; for (const b in BONE) { const i = this.id[b]; if (i !== undefined) { V.of[i] = BONE[b]; V.c[i] = this.ci[CH[b]]; } }
     for (let i = 0; i < n; i++) { let p = this.par[i]; while (p >= 0 && V.of[p] < 0) p = this.par[p]; V.up[i] = p < 0 ? -1 : V.of[p]; }
     for (const s of 'LR') { const A = this.armR[s]; if (!A) continue; const q = s === 'L' ? 0 : 1, f = w('fing' + s), h = w('hand' + s), hand = f ? dir(h, f) : A.f; let z = [0, 0, 1], a = [q ? -1 : 1, 0, 0]; [A.a, A.f, hand].forEach((d, j) => { qArc(T, 0, ...a, ...d); qRot(T, 4, T, 0, ...z); z = [T[4], T[5], T[6]]; a = d; this.frameQ(T, 8, ...d, ...z); for (let c = 0; c < 3; c++) V.fix[(j * 2 + q) * 4 + c] = -T[8 + c]; V.fix[(j * 2 + q) * 4 + 3] = T[11]; }); }
     V.sh = new Float64Array(8); for (const [j, k] of [[0, 2], [4, 4]]) { for (let c = 0; c < 4; c++) T[c] = V.fix[k * 4 + c] * (c < 3 ? -1 : 1); qMul(V.sh, j, T, 0, SHIELD, 0); }                    // the shield against the forearm, and against the hand
@@ -84,11 +84,11 @@ export class Rig {
   /** Standing and going, as recorded, into V.M. */
   under(W, dt, ph, mw, run, fx, fz, k) {
     const V = this.V, M = V.M, D = this.def.moves; let I = V.idle; if (!I) I = V.idle = { m: W.idle[0], t: Math.random() * W.idle[0].dur, was: null, k: 0 }; I.t += dt * (D.rest || 1);
-    if (I.t >= I.m.dur) { I.t %= I.m.dur; const n = W.idle.length > 1 ? (I.m !== W.idle[0] ? W.idle[0] : Math.random() < (D.fidget ?? .3) ? W.idle[1 + Math.floor(Math.random() * (W.idle.length - 1))] : I.m) : I.m; if (n !== I.m) { I.was = I.m; I.wt = I.t; I.k = 1; I.m = n; I.t = 0; } }
-    sample(I.m, I.t, M); if (I.was) { I.k -= dt / .5; if (I.k <= 0) I.was = null; else { I.wt = (I.wt + dt) % I.was.dur; blend(M, sample(I.was, I.wt, MA), I.k * I.k * (3 - 2 * I.k)); } } if (mw < .002) return;
+    if (I.t >= I.m.dur) { I.t %= I.m.dur; const n = W.idle.length > 1 ? (I.m !== W.idle[0] ? W.idle[0] : Math.random() < (D.fidget ?? .3) ? W.idle[1 + Math.floor(Math.random() * (W.idle.length - 1))] : I.m) : I.m; if (n !== I.m) { I.was = I.m; I.wt = I.t; I.k = 1; V.mi.on.fill(0); I.m = n; I.t = 0; } }
+    sample(I.m, I.t, M); if (I.was) { I.k -= dt / .5; if (I.k <= 0) I.was = null; else { I.wt = (I.wt + dt) % I.was.dur; const e = I.k * I.k * (3 - 2 * I.k); blend(M, sample(I.was, I.wt, MA), e, e, V.mi); } } if (mw < .002) return;
     const ax = Math.abs(fx), az = Math.abs(fz), u = ax / (ax + az || 1), z = fz < 0 ? 'b' : 'f', x = fx > 0 ? 'l' : 'r'; let got = 0;
     const put = (m, w) => { if (w < .01) return; sample(m, ph * m.dur, got ? MA : MB); got += w; if (got > w) blend(MB, MA, w / got); }; for (const [g, w] of [[W.walk, 1 - run], [W.run, run]]) { put(g[z], w * (1 - u)); put(g[x], w * u); }
-    if (k < .99) for (let q = 0; q < 2; q++) { const i = MP + 3 + q * 3; MB[i] = lerp(REST[3 + q * 3], MB[i], k); MB[i + 2] *= k; } blend(M, MB, mw);
+    if (k < .99) for (let q = 0; q < 2; q++) { const i = MP + 3 + q * 3; MB[i] = lerp(REST[3 + q * 3], MB[i], k); MB[i + 2] *= k; } blend(M, MB, mw, mw, V.mw);
   }
 
   limb(h, k, f) {
@@ -152,7 +152,7 @@ export class Rig {
     }
     for (const L of this.layers) {
       const C = L.c, w0 = L.w * (L.out !== null ? clamp(L.out / L.ow) : 1), ww = w0 * w0 * (3 - 2 * w0);
-      if (C.parts && V && perform(C, Math.min(L.t, C.dur), MA, MC)) { const lw = C.full ? ww : ww * (1 - mw * .9); blend(this.V.M, MA, ww, lw); for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) cw[c] *= 1 - (this.lower[c] ? lw : ww); }
+      if (C.parts && V && perform(C, Math.min(L.t, C.dur), MA, MC, L.m2 ||= memory())) { const lw = C.full ? ww : ww * (1 - mw * .9); blend(this.V.M, MA, ww, lw, L.m1 ||= memory()); for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) cw[c] *= 1 - (this.lower[c] ? lw : ww); }
       for (const k of C.tracks) {
         let w = this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww; if (w <= 0) continue; if (V) { const o = cw[k.c]; cw[k.c] = o + (1 - o) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
         const dirn = this.kind[k.c] === DIR; let a = 0;
@@ -187,7 +187,7 @@ export class Rig {
     const PL = this.plus, cw = this.cw, V = this.V?.on ? this.V : null, M = V?.M, R = V?.R, cy = Math.cos(st.yaw), sy = Math.sin(st.yaw); let rx = cur[ci.root * 3] * LL, ry = cur[ci.root * 3 + 1] * LL, rz = cur[ci.root * 3 + 2] * LL, drop = 0; const hi = id.hips, eu = (o, i, c) => qEuler(o, i, cur[c * 3] + PL[c * 3], cur[c * 3 + 1] + PL[c * 3 + 1], cur[c * 3 + 2] + PL[c * 3 + 2]);
     eu(T, 0, ci.hips); if (V) {                                       // hand the recorded pose over to this skeleton
       for (let c = 0; c < 60; c++) R[c] = M[c]; for (let k = 0; k < 6; k++) qMul(R, (7 + k) * 4, M, (7 + k) * 4, V.fix, k * 4);
-      const w = cw[ci.root], a = ci.root * 3; rx = lerp(M[MP] * LL, rx, w) + PL[a] * LL; ry = lerp((M[MP + 1] - REST[1]) * LL, ry, w) + PL[a + 1] * LL; rz = lerp(M[MP + 2] * LL, rz, w) + PL[a + 2] * LL; const c = ci.hips * 3; qEuler(T, 4, PL[c], PL[c + 1], PL[c + 2]); qMul(T, 8, R, 0, T, 4); mix4(T, 8, T, 0, cw[ci.hips]); for (let q = 0; q < 4; q++) T[q] = T[8 + q];
+      const w = cw[ci.root], a = ci.root * 3; rx = lerp(M[MP] * LL, rx, w) + PL[a] * LL; ry = lerp((M[MP + 1] - REST[1]) * LL, ry, w) + PL[a + 1] * LL; rz = lerp(M[MP + 2] * LL, rz, w) + PL[a + 2] * LL; const c = ci.hips * 3; qEuler(T, 4, PL[c], PL[c + 1], PL[c + 2]); qMul(T, 8, R, 0, T, 4); turn(T, 8, T, 0, cw[ci.hips], V.mb, hi); for (let q = 0; q < 4; q++) T[q] = T[8 + q];
     }
     for (let q = 0; q < 2; q++) { const s = 'LR'[q], L = this.leg[s]; if (!L) continue; const o = ft[q], k = ci['k' + s] * 3, sg = q ? -1 : 1; this.foot(s, g, o); o[0] += L.f[0] + cur[k] * LL * sg; o[1] += L.f[1] + cur[k + 1] * LL; o[2] += L.f[2] + cur[k + 2] * LL; o[1] += Math.max(0, Math.sin(Math.max(0, o[3]) * DEG)) * L.f[1] * .9; o[3] += clamp(cur[k + 1] * 60, 0, 40); if (V) { const w = cw[ci['k' + s]], m = MP + 3 + q * 3; for (let c = 0; c < 3; c++) o[c] = lerp(L.f[c] + (M[m + c] - REST[3 + q * 3 + c]) * LL, o[c], w); } }
     if (this.leg.L && !st.air) for (let q = 0; q < 2; q++) { const L = this.leg['LR'[q]], o = ft[q]; qRot(T, 4, T, 0, L.h[0] - rw[hi * 3], L.h[1] - rw[hi * 3 + 1], L.h[2] - rw[hi * 3 + 2]); const hx = rw[hi * 3] + rx + T[4], hy = rw[hi * 3 + 1] + ry + T[5], hz = rw[hi * 3 + 2] + rz + T[6], hd2 = (o[0] - hx) ** 2 + (o[2] - hz) ** 2, m = (L.l1 + L.l2) * .985, v = Math.sqrt(Math.max(.01, m * m - hd2)); drop = Math.max(drop, hy - o[1] - v); }
@@ -214,7 +214,7 @@ export class Rig {
         }
       } else if (sj < 0) { lq[q] = lq[q + 1] = lq[q + 2] = 0; lq[q + 3] = 1; }
       if (V && i !== hi && V.of[i] >= 0 && V.of[i] < 13 && cw[V.c[i]] < .999) {                                                      // as it was recorded, against the bone it hangs from; whatever is added to that bone carries it along
-        const m = V.of[i], u = V.up[i]; if (u < 0) for (let c = 0; c < 4; c++) T[8 + c] = R[m * 4 + c]; else qInvMul(T, 8, R, u * 4, R, m * 4); if (m < 5) { const c = V.c[i] * 3; qEuler(T, 12, PL[c], PL[c + 1], PL[c + 2]); qMul(T, 16, T, 8, T, 12); mix4(lq, q, T, 16, 1 - cw[V.c[i]]); } else mix4(lq, q, T, 8, 1 - cw[V.c[i]]);
+        const m = V.of[i], u = V.up[i]; if (u < 0) for (let c = 0; c < 4; c++) T[8 + c] = R[m * 4 + c]; else qInvMul(T, 8, R, u * 4, R, m * 4); if (m < 5) { const c = V.c[i] * 3; qEuler(T, 12, PL[c], PL[c + 1], PL[c + 2]); qMul(T, 16, T, 8, T, 12); turn(lq, q, T, 16, 1 - cw[V.c[i]], V.mb, i); } else turn(lq, q, T, 8, 1 - cw[V.c[i]], V.mb, i);
       } else if (V && kd[0] === 'p') { const s = kd[6], m = s === 'L' ? 7 : 8; qInvMul(T, 8, R, 8, R, m * 4); qPart(T, 12, T, 8, .5); mix4(lq, q, T, 12, 1 - cw[ci['a' + s]]); }
       if (sj >= 0) this.dangle(this.spr[sj], i, p, dt, st, cy, sy, sc, ft);
       if (p < 0) for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; else qMul(wq, q, wq, p * 4, lq, q);

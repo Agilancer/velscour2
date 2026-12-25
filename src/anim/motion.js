@@ -34,11 +34,19 @@ export function sample(m, t, o) {
   if (mi) { o[P] *= -1; o[TR] *= -1; for (let k = 0; k < 3; k++) { const s = k ? 1 : -1, x = o[P + 3 + k], y = o[KN + k]; o[P + 3 + k] = o[P + 6 + k] * s; o[P + 6 + k] = x * s; o[KN + k] = o[KN + 3 + k] * s; o[KN + 3 + k] = y * s; } } return o;
 }
 /** A clip made of cuts, at a moment, into o (x: room to work in). False when the recording is not there. */
-export function perform(C, t, o, x) {
-  const L = C.parts; let i = 0; while (i < L.length - 1 && t >= L[i].t1) i++; const p = L[i]; if (!(p.m ||= move(p.mo))) return false; const at = (q, u) => Math.min(q.m.dur, q.from + Math.max(0, u - q.t0) * q.rate); sample(p.m, at(p, t), o);
-  if (p.mix && t < p.t0 + p.mix && i) { const q = L[i - 1]; if (q.m ||= move(q.mo)) { const w = 1 - (t - p.t0) / p.mix; blend(o, sample(q.m, at(q, t), x), w * w * (3 - 2 * w)); } }
+export function perform(C, t, o, x, m) {
+  const L = C.parts; let i = 0; while (i < L.length - 1 && t >= L[i].t1) i++; if (m && m.i !== i) { m.i = i; m.on.fill(0); } const p = L[i]; if (!(p.m ||= move(p.mo))) return false; const at = (q, u) => Math.min(q.m.dur, q.from + Math.max(0, u - q.t0) * q.rate); sample(p.m, at(p, t), o);
+  if (p.mix && t < p.t0 + p.mix && i) { const q = L[i - 1]; if (q.m ||= move(q.mo)) { const w = 1 - (t - p.t0) / p.mix; const e = w * w * (3 - 2 * w); blend(o, sample(q.m, at(q, t), x), e, e, m); } }
   if (C.flat) { const l = Math.max(0, Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7])); o[P + 1] -= l; o[P + 4] -= l; o[P + 7] -= l; } return true;
 }
-const turn = (a, b, i, w) => { const d = a[i] * b[i] + a[i + 1] * b[i + 1] + a[i + 2] * b[i + 2] + a[i + 3] * b[i + 3] < 0 ? -w : w, v = 1 - w; let l = 0; for (let c = 0; c < 4; c++) { a[i + c] = a[i + c] * v + b[i + c] * d; l += a[i + c] ** 2; } l = 1 / Math.sqrt(l || 1); for (let c = 0; c < 4; c++) a[i + c] *= l; };
-/** Bring pose a towards b: the upper body by w, hips and legs by lw. */
-export function blend(a, b, w, lw = w) { if (w > 0) for (const k of UP) turn(a, b, k * 4, w); if (lw > 0) { for (const k of LOW) turn(a, b, k * 4, lw); for (let k = P; k < SIZE; k++) a[k] += (b[k] - a[k]) * lw; } return a; }
+/** What a blend must remember: which way round each limb is on its way. Two poses that pass the half-turn against one another would whip round otherwise. */
+export const memory = (n = N) => ({ q: new Float64Array(n * 4), on: new Uint8Array(n) });
+/** Turn a (at i) towards b (at j) by w, at an even pace, the way it was already going (k: whose turn, in m). */
+export function turn(a, i, b, j, w, m, k) {
+  const ax = a[i], ay = a[i + 1], az = a[i + 2], aw = a[i + 3], bx = b[j], by = b[j + 1], bz = b[j + 2], bw = b[j + 3]; let x = aw * bx - ax * bw - ay * bz + az * by, y = aw * by + ax * bz - ay * bw - az * bx, z = aw * bz - ax * by + ay * bx - az * bw, c = aw * bw + ax * bx + ay * by + az * bz;
+  let neg = c < 0; if (m) { const q = m.q, o = k * 4; if (m.on[k] && w > .002 && w < .998) { neg = q[o] * x + q[o + 1] * y + q[o + 2] * z + q[o + 3] * c < 0; if ((neg ? -c : c) < -.75) neg = !neg; } m.on[k] = 1; const g = neg ? -1 : 1; q[o] = x * g; q[o + 1] = y * g; q[o + 2] = z * g; q[o + 3] = c * g; }
+  if (neg) { x = -x; y = -y; z = -z; c = -c; } const s = Math.sqrt(x * x + y * y + z * z); if (s < 1e-6) return; const h = Math.atan2(s, c) * w, f = Math.sin(h) / s, cw = Math.cos(h); x *= f; y *= f; z *= f;
+  const ox = aw * x + ax * cw + ay * z - az * y, oy = aw * y - ax * z + ay * cw + az * x, oz = aw * z + ax * y - ay * x + az * cw, ow = aw * cw - ax * x - ay * y - az * z, l = 1 / Math.sqrt(ox * ox + oy * oy + oz * oz + ow * ow); a[i] = ox * l; a[i + 1] = oy * l; a[i + 2] = oz * l; a[i + 3] = ow * l;
+}
+/** Bring pose a towards b: the upper body by w, hips and legs by lw. m: what this blend remembers. */
+export function blend(a, b, w, lw = w, m = null) { if (w > 0) for (const k of UP) turn(a, k * 4, b, k * 4, w, m, k); if (lw > 0) { for (const k of LOW) turn(a, k * 4, b, k * 4, lw, m, k); for (let k = P; k < SIZE; k++) a[k] += (b[k] - a[k]) * lw; } return a; }

@@ -1,0 +1,8 @@
+node_modules/
+tools/tests/out/
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+.DS_Store
+node_modules

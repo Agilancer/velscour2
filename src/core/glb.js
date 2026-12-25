@@ -1,0 +1,78 @@
+// Loads the Forge's models (tools/forge/): one mesh, one skeleton of translation-only bones, WebP textures.
+// Small on purpose: it reads exactly what the Forge writes, so the game needs no loader library.
+import * as THREE from 'three';
+
+const TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
+const SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+const cache = new Map();
+
+async function bitmap(blob, max) {
+  const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  if (!max || im.width <= max) return im;
+  const small = await createImageBitmap(im, { resizeWidth: max, resizeHeight: max, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  im.close(); return small;
+}
+
+function texture(im, srgb, aniso) {
+  const t = new THREE.Texture(im);
+  t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = aniso || 1; t.needsUpdate = true;
+  return t;
+}
+
+/** maxTex: textures larger than this are shrunk while loading (phones). */
+export function loadGLB(url, { maxTex = 0, aniso = 4 } = {}) {
+  if (!cache.has(url)) cache.set(url, read(url, maxTex, aniso));
+  return cache.get(url);
+}
+
+async function read(url, maxTex, aniso) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  const buf = await res.arrayBuffer(), dv = new DataView(buf), n = dv.getUint32(12, true);
+  const g = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), bin = 20 + n + 8;
+  const view = (i) => { const v = g.bufferViews[i]; return [bin + (v.byteOffset || 0), v.byteLength, v.byteStride]; };
+  const attr = (i) => {
+    const a = g.accessors[i], T = TYPES[a.componentType], k = SIZE[a.type], [o, len, stride] = view(a.bufferView);
+    if (stride && stride !== k * T.BYTES_PER_ELEMENT) {           // padded attributes are packed tight
+      const src = new T(buf, o, len / T.BYTES_PER_ELEMENT), s = stride / T.BYTES_PER_ELEMENT, out = new T(a.count * k);
+      for (let j = 0; j < a.count; j++) for (let c = 0; c < k; c++) out[j * k + c] = src[j * s + c];
+      return new THREE.BufferAttribute(out, k, !!a.normalized);
+    }
+    return new THREE.BufferAttribute(new T(buf, o, a.count * k), k, !!a.normalized);
+  };
+  const prim = g.meshes[0].primitives[0], geo = new THREE.BufferGeometry(), A = prim.attributes;
+  const NAMES = { POSITION: 'position', NORMAL: 'normal', TANGENT: 'tangent', TEXCOORD_0: 'uv', JOINTS_0: 'skinIndex', WEIGHTS_0: 'skinWeight', _REGION: 'region' };
+  for (const k in A) geo.setAttribute(NAMES[k], attr(A[k]));
+  geo.setIndex(attr(prim.indices));
+  const mn = g.accessors[A.POSITION].min, mx = g.accessors[A.POSITION].max;
+  geo.boundingBox = new THREE.Box3(new THREE.Vector3(...mn), new THREE.Vector3(...mx)); geo.boundingSphere = geo.boundingBox.getBoundingSphere(new THREE.Sphere());
+  const m = g.materials[0], ti = { base: m.pbrMetallicRoughness.baseColorTexture, normal: m.normalTexture, orm: m.occlusionTexture, emissive: m.emissiveTexture }, tex = {};
+  await Promise.all(Object.keys(ti).filter((k) => ti[k]).map(async (k) => {
+    const im = g.images[g.textures[ti[k].index].extensions.EXT_texture_webp.source], [o, len] = view(im.bufferView);
+    tex[k] = texture(await bitmap(new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), k === 'emissive' ? maxTex / 2 : maxTex), k === 'base' || k === 'emissive', aniso);
+  }));
+  const bones = [], points = {}, extras = g.nodes[0].extras || {};
+  if (g.skins) {
+    const J = g.skins[0].joints, at = new Map(J.map((j, i) => [j, i])), parent = new Map();
+    g.nodes.forEach((nd, i) => (nd.children || []).forEach((c) => parent.set(c, i)));
+    for (const j of J) bones.push({ name: g.nodes[j].name, parent: at.has(parent.get(j)) ? at.get(parent.get(j)) : -1, pos: g.nodes[j].translation });
+    g.nodes.forEach((nd, i) => { if (nd.name && nd.name[0] === '@') points[nd.name.slice(1)] = { bone: at.get(parent.get(i)), pos: nd.translation }; });
+  }
+  return { url, geo, bones, points, tex, extras, cutout: m.alphaMode === 'MASK', height: extras.height || 1.8 };
+}
+
+/** A posable copy: a SkinnedMesh sharing the geometry, with its own bones. */
+export function instance(model, material) {
+  if (!model.bones.length) { const mesh = new THREE.Mesh(model.geo, material); return { root: mesh, mesh, bones: [], byName: {}, points: {} }; }
+  const bones = model.bones.map((b) => { const o = new THREE.Bone(); o.name = b.name; o.position.fromArray(b.pos); return o; });
+  const root = new THREE.Group();
+  model.bones.forEach((b, i) => (b.parent < 0 ? root : bones[b.parent]).add(bones[i]));
+  const points = {};
+  for (const k in model.points) { const p = new THREE.Object3D(); p.position.fromArray(model.points[k].pos); bones[model.points[k].bone].add(p); points[k] = p; }
+  if (!model.inverses) { root.updateMatrixWorld(true); model.inverses = bones.map((b) => b.matrixWorld.clone().invert()); }
+  const mesh = new THREE.SkinnedMesh(model.geo, material);
+  mesh.bind(new THREE.Skeleton(bones, model.inverses), new THREE.Matrix4());
+  root.add(mesh); mesh.frustumCulled = false;
+  return { root, mesh, bones, byName: Object.fromEntries(bones.map((b) => [b.name, b])), points };
+}

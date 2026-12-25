@@ -1,0 +1,24 @@
+// Shared by every headless script: a static server on a free port and a Chromium page with WebGL.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '../..');
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+exports.ROOT = ROOT;
+exports.OUT = path.join(__dirname, 'out');
+fs.mkdirSync(exports.OUT, { recursive: true });
+exports.serve = () => new Promise((ok) => {
+  const s = http.createServer((q, r) => {
+    const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); const p = f.endsWith(path.sep) || !path.extname(f) ? path.join(f, 'index.html') : f;
+    if (!p.startsWith(ROOT)) { r.writeHead(403); return r.end(); }
+    fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(e ? '' : d); });
+  }).listen(0, () => ok({ url: `http://localhost:${s.address().port}/`, close: () => s.close() }));
+});
+exports.open = async (opts = {}) => {
+  const srv = await exports.serve();
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+  const cx = await b.newContext({ viewport: opts.viewport || { width: 1280, height: 720 }, deviceScaleFactor: opts.dpr || 1, hasTouch: !!opts.touch, isMobile: !!opts.touch });
+  const page = await cx.newPage(), errors = [];
+  page.on('pageerror', (e) => { errors.push(String(e.stack || e)); console.log('PAGE ERROR', String(e.stack || e).slice(0, 600)); });
+  page.on('console', (m) => { if (m.type() === 'error' || opts.verbose) { errors.push(m.text()); console.log('CONSOLE', m.text().slice(0, 900)); } });
+  return { page, url: srv.url, errors, cx, close: async () => { await b.close(); srv.close(); } };
+};

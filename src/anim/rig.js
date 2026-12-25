@@ -38,6 +38,7 @@ function compile(clip, rig) {
 export class Rig {
   /** inst from glb.instance(); def from creatures.js */
   constructor(inst, def, model) {
+    this.tall = model?.height || 1.8;
     this.o = inst; this.def = def; const B = model.bones, n = this.n = B.length; this.par = B.map((b) => b.parent); this.id = Object.fromEntries(B.map((b, i) => [b.name, i]));
     this.rp = new Float64Array(n * 3); this.rw = new Float64Array(n * 3); this.lq = new Float64Array(n * 4); this.wq = new Float64Array(n * 4); this.wp = new Float64Array(n * 3); this.sc = new Float64Array(n).fill(1);
     B.forEach((b, i) => { for (let k = 0; k < 3; k++) { this.rp[i * 3 + k] = b.pos[k]; this.rw[i * 3 + k] = b.pos[k] + (b.parent < 0 ? 0 : this.rw[b.parent * 3 + k]); } });
@@ -238,7 +239,10 @@ export class Rig {
       if (sj >= 0) this.dangle(this.spr[sj], i, p, dt, st, cy, sy, sc, ft);
       if (p < 0) for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; else qMul(wq, q, wq, p * 4, lq, q);
     }
+    if (this.shy) for (const h of this.shy) this.clearFace(h, dt);
     if (this.holds) for (const h of this.holds) this.hold(h);
+    if (this.palm) this.offer(this.palm);
+    const F = this.falling(); if (F || this.sink) this.limp(F, dt);
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
     const s = this.st; s.x = st.x; s.y = st.y || 0; s.z = st.z; s.yaw = st.yaw; s.scale = sc; const r = this.o.root; r.position.set(st.x, st.y || 0, st.z); r.rotation.y = st.yaw; r.scale.setScalar(sc);
@@ -249,10 +253,49 @@ export class Rig {
   hold(h) {
     const { wp, wq, lq, rp, par, id } = this, A = this.armR[h.s]; if (!A || !(h.w > .01)) return; const a = id['arm' + h.s], f = id['fore' + h.s], b = id['hand' + h.s], p = par[a], sg = h.s === 'L' ? 1 : -1, O = h.o ||= new Float64Array(3), J = h.j ||= new Float64Array(16); h.at(O);
     const pl = [A.hip[0] - A.ik.f[0], A.hip[1] - A.ik.f[1], A.hip[2] - A.ik.f[2]], len = Math.hypot(...pl); let dx = O[0] - wp[f * 3], dy = O[1] - wp[f * 3 + 1], dz = O[2] - wp[f * 3 + 2]; const L = Math.hypot(dx, dy, dz) || 1; O[0] -= dx / L * len * .8; O[1] -= dy / L * len * .8; O[2] -= dz / L * len * .8;         // the wrist stops short of the grip
+    if (h.pull) {                                                                                         // too far for this arm: the other one bends until both reach
+      const max = (A.ik.l1 + A.ik.l2) * .965, B = this.armR[h.s === 'L' ? 'R' : 'L'], o = h.s === 'L' ? 'R' : 'L'; let ex = O[0] - wp[a * 3], ey = O[1] - wp[a * 3 + 1], ez = O[2] - wp[a * 3 + 2]; const d = Math.hypot(ex, ey, ez), over = d - max;
+      if (over > 0 && B) { const k = over / d * 1.06, j = id['hand' + o], u = id['arm' + o], e = id['fore' + o], keep = [wq[j * 4], wq[j * 4 + 1], wq[j * 4 + 2], wq[j * 4 + 3]], so = -sg; ex *= k; ey *= k; ez *= k; this.reach(J, 0, B.ik, wp[u * 3], wp[u * 3 + 1], wp[u * 3 + 2], wp[j * 3] - ex, wp[j * 3 + 1] - ey, wp[j * 3 + 2] - ez, so * .75, -.8, -.25);
+        for (let c = 0; c < 4; c++) wq[u * 4 + c] = J[c]; qInvMul(lq, u * 4, wq, par[u] * 4, wq, u * 4); this.follow(u); for (let c = 0; c < 4; c++) wq[e * 4 + c] = J[4 + c]; qInvMul(lq, e * 4, wq, par[e] * 4, wq, e * 4); this.follow(e); for (let c = 0; c < 4; c++) wq[j * 4 + c] = keep[c]; qInvMul(lq, j * 4, wq, par[j] * 4, wq, j * 4); this.follow(j);
+        h.at(O); dx = O[0] - wp[f * 3]; dy = O[1] - wp[f * 3 + 1]; dz = O[2] - wp[f * 3 + 2]; const m = Math.hypot(dx, dy, dz) || 1; O[0] -= dx / m * len * .8; O[1] -= dy / m * len * .8; O[2] -= dz / m * len * .8; } }
     this.reach(J, 0, A.ik, wp[a * 3], wp[a * 3 + 1], wp[a * 3 + 2], O[0], O[1], O[2], sg * .75, -.8, -.25);
     const mixq = (i, w, j) => { T[0] = lq[i * 4]; T[1] = lq[i * 4 + 1]; T[2] = lq[i * 4 + 2]; T[3] = lq[i * 4 + 3]; if (w < 0) qSet(T, 4, 0, 0, 0, 1); else qInvMul(T, 4, wq, w * 4, J, j); mix4(T, 0, T, 4, h.w); for (let c = 0; c < 4; c++) lq[i * 4 + c] = T[c]; qMul(wq, i * 4, wq, par[i] * 4, lq, i * 4); };
     const place = (i) => { const q = par[i]; qRot(wp, i * 3, wq, q * 4, rp[i * 3], rp[i * 3 + 1], rp[i * 3 + 2]); for (let c = 0; c < 3; c++) wp[i * 3 + c] += wp[q * 3 + c]; };
     mixq(a, p, 0); place(f); mixq(f, a, 4); place(b); mixq(b, -1, 0); for (const k of ['fing', 'tip']) { const i = id[k + h.s]; if (i === undefined) break; place(i); qMul(wq, i * 4, wq, par[i] * 4, lq, i * 4); }
+  }
+
+  /** Nobody carries a blade across his own eyes: a haft that would pass before the face is turned out of the way in the fist. h: {s, u: which way it points in the hand's own frame, p: where it is held, len, r}. Not during a blow. */
+  clearFace(h, dt) {
+    const { wp, wq, lq, par, id } = this, j = id['hand' + h.s], c = id.head; if (j === undefined || c === undefined) return; const L = this.layers[this.layers.length - 1], busy = L && L.out === null && !/^(guard|hurt|idle)/.test(L.name || ''); h.k = (h.k ?? 1) + ((busy ? 0 : 1) - (h.k ?? 1)) * (1 - Math.exp(-9 * dt)); if (h.k < .02) return;
+    const sz = this.tall / 1.8; qRot(T, 0, wq, j * 4, ...h.u); const u = [T[0], T[1], T[2]]; qRot(T, 0, wq, j * 4, ...h.p); const p = [wp[j * 3] + T[0], wp[j * 3 + 1] + T[1], wp[j * 3 + 2] + T[2]]; qRot(T, 0, wq, c * 4, 0, .09 * sz, .03 * sz); const v = [wp[c * 3] + T[0] - p[0], wp[c * 3 + 1] + T[1] - p[1], wp[c * 3 + 2] + T[2] - p[2]], d = Math.hypot(...v) || 1, t = v[0] * u[0] + v[1] * u[1] + v[2] * u[2];
+    const R = (h.r + .15) * sz; if (t <= 0 || t > h.len + R || d < R * .6) return; const off = Math.sqrt(Math.max(0, d * d - t * t)), a = Math.atan2(off, t), want = Math.asin(Math.min(.9, R / d)); if (a >= want) return;
+    const f = this.id.chest * 4; qRot(T, 0, wq, f, h.s === 'L' ? 1 : -1, 0, .35); const w = [u[0] + T[0] * .22, u[1] + T[1] * .22, u[2] + T[2] * .22], x = [v[1] * w[2] - v[2] * w[1], v[2] * w[0] - v[0] * w[2], v[0] * w[1] - v[1] * w[0]], l = Math.hypot(...x) || 1, q = Math.min(.8, want - a) * h.k / 2, s = Math.sin(q) / l;
+    T[4] = x[0] * s; T[5] = x[1] * s; T[6] = x[2] * s; T[7] = Math.cos(q); for (let i = 0; i < 4; i++) T[8 + i] = wq[j * 4 + i]; qMul(wq, j * 4, T, 4, T, 8); qInvMul(lq, j * 4, wq, par[j] * 4, wq, j * 4); this.follow(j);
+  }
+  /** The open hand under something that hovers or rests on it: palm up, fingers forward, never bent further than a wrist goes. */
+  offer(h) {
+    const { wp, wq, lq, rp, rw, par, id } = this, b = id['hand' + h.s], f = id['fing' + h.s], e = par[b]; if (f === undefined || !(h.w > .01)) return; const v = (P, i, j) => { let x = P[j * 3] - P[i * 3], y = P[j * 3 + 1] - P[i * 3 + 1], z = P[j * 3 + 2] - P[i * 3 + 2]; const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+    const r = h.r ||= v(rw, b, f), d = r[1], n0 = [r[0] * d, r[1] * d - 1, r[2] * d], u = v(wp, e, b), a = [u[0] * .75 + h.to[0], u[1] * .30 + h.to[1], u[2] * .75 + h.to[2]], l = Math.hypot(...a) || 1; for (let c = 0; c < 3; c++) a[c] /= l; h.a = a; const t = a[1], n1 = [-a[0] * t, 1 - a[1] * t, -a[2] * t];
+    this.frameQ(T, 4, ...r, ...n0); qSetInv(T, 8, T, 4); this.frameQ(T, 4, ...a, ...n1); qMul(T, 12, T, 4, T, 8); mix4(wq, b * 4, T, 12, h.w); qInvMul(lq, b * 4, wq, e * 4, wq, b * 4); this.follow(b);
+  }
+  /** Everything that hangs from a bone goes along with it. */
+  follow(b) { const { n, par, wp, wq, lq, rp } = this, on = this.on || (this.on = new Uint8Array(n)); on.fill(0); on[b] = 1; for (let i = b + 1; i < n; i++) { const p = par[i]; if (p < 0 || !on[p]) continue; on[i] = 1; const s = this.sc[p]; qRot(wp, i * 3, wq, p * 4, rp[i * 3] * s, rp[i * 3 + 1] * s, rp[i * 3 + 2] * s); for (let c = 0; c < 3; c++) wp[i * 3 + c] += wp[p * 3 + c]; qMul(wq, i * 4, wq, p * 4, lq, i * 4); } }
+
+  /** Is it going down for good, and how far has it got: 0 when the knees give, 1 when it is all weight. */
+  falling() { const L = this.layers[this.layers.length - 1]; if (!L || !L.hold || L.out !== null || !L.name?.startsWith('die') || this.leg.L === undefined || this.def.quad) return 0; const e = L.c.ev.find((v) => v[1] === 'fall'), t = e ? e[0] : L.c.dur * .6; return clamp((L.t - t * .45) / Math.max(.3, t * .85)); }
+  /** The dead have no strength: shins, arms and hands sink until something holds them, and what is lowest lies ON the floor, not over it. */
+  limp(k, dt) {
+    const { wp, wq, lq, id, par } = this, sz = (this.tall || 1.8) / 1.8, lie = (a, b, r, w) => {
+      const i = id[a], j = id[b]; if (i === undefined || j === undefined || !(w > .01)) return; const x = wp[j * 3] - wp[i * 3], y = wp[j * 3 + 1] - wp[i * 3 + 1], z = wp[j * 3 + 2] - wp[i * 3 + 2], l = Math.hypot(x, y, z); if (l < 1e-3) return; const g = this.low + r * sz; let v = (g - wp[i * 3 + 1]) / l; if (v * l >= y && wp[j * 3 + 1] >= g - .004) return; v = clamp(v, -.985, .985); let hx = x, hz = z, h = Math.hypot(hx, hz);
+      if (h < l * .35) { const p = par[i]; hx += (wp[i * 3] - wp[p * 3]) * .8; hz += (wp[i * 3 + 2] - wp[p * 3 + 2]) * .8; h = Math.hypot(hx, hz); if (h < 1e-3) return; } const m = Math.sqrt(1 - v * v) / h; qArc(T, 16, x / l, y / l, z / l, hx * m, v, hz * m); const c = Math.min(1, w); for (let q = 0; q < 3; q++) T[16 + q] *= c; T[19] = 1 - (1 - T[19]) * c; const L = Math.hypot(T[16], T[17], T[18], T[19]); for (let q = 0; q < 4; q++) T[16 + q] /= L;
+      for (let q = 0; q < 4; q++) T[20 + q] = wq[i * 4 + q]; qMul(wq, i * 4, T, 16, T, 20); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); };
+    const R = [['head', .10], ['chest', .13], ['hips', .12], ['neck', .08], ['handL', .035], ['handR', .035], ['foreL', .05], ['foreR', .05], ['shinL', .06], ['shinR', .06], ['footL', .06], ['footR', .06], ['toeL', .02], ['toeR', .02]], low = () => { let m = 9; for (const [b, r] of R) if (id[b] !== undefined) m = Math.min(m, wp[id[b] * 3 + 1] - r * sz); return m; };
+    const all = (d) => { if (d) for (let i = 0; i < this.n; i++) wp[i * 3 + 1] += d; };
+    if (!(k > 0)) { this.sink = 0; return; } const w = k * k * (3 - 2 * k), hip = id.hips * 3 + 1, was = this.sink || 0; all(was); this.low = 0;
+    const want = lerp(-low() * Math.min(1, k * 4), .12 * sz - wp[hip], w * w), d = want * (dt > 0 ? 1 - Math.exp(-26 * dt) : 1); all(d); this.sink = was + d;           // the hips go to the floor, and the rest of him is laid down from there
+    if (w > .02) {
+      lie(id.spine !== undefined ? 'spine' : 'hips', 'chest', .13, w); lie('neck', 'head', .10, w); for (const s of 'LR') { const kn = wp[id['shin' + s] * 3 + 1]; lie('thigh' + s, 'shin' + s, kn > .34 * sz ? .30 : .07, w); lie('shin' + s, 'foot' + s, .06, w); lie('arm' + s, 'fore' + s, .05, w * .9); lie('fore' + s, 'hand' + s, .04, w); }
+    }
   }
 
   armDir(s, sg) { const c = this.ci['a' + s] * 3, A = this.armR[s].a, cur = this.cur; T[28] = cur[c] * sg; T[29] = cur[c + 1]; T[30] = cur[c + 2]; unit3(T, 28); qArc(T, 12, A[0], A[1], A[2], T[28], T[29], T[30]); }

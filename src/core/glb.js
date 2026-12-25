@@ -59,7 +59,7 @@ async function read(url, maxTex, aniso) {
     for (const j of J) bones.push({ name: g.nodes[j].name, parent: at.has(parent.get(j)) ? at.get(parent.get(j)) : -1, pos: g.nodes[j].translation });
     g.nodes.forEach((nd, i) => { if (nd.name && nd.name[0] === '@') points[nd.name.slice(1)] = { bone: at.get(parent.get(i)), pos: nd.translation }; });
   }
-  return { url, geo, bones, points, tex, extras, cutout: m.alphaMode === 'MASK', height: extras.height || 1.8 };
+  return { url, geo, bones, points, tex, extras, cutout: m.alphaMode === 'MASK', open: /\*$/.test(g.asset?.generator || ''), height: extras.height || 1.8 };
 }
 
 /** A posable copy: a SkinnedMesh sharing the geometry, with its own bones. */

@@ -12,7 +12,7 @@ export const WORLD = {
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
   tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) },
-  uRim: { value: new THREE.Color(.10, .14, .26) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
+  uRim: { value: new THREE.Color(.13, .15, .20) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
 };
 
 const COMMON = /* glsl */`
@@ -93,18 +93,22 @@ if (uCoat.a > 0.) {                                                             
   #endif
 }
 #endif
+#ifdef OPEN
+  if (!gl_FrontFacing) { diffuseColor.rgb *= .30; }
+#endif
 `;
 
 const FRAG_ROUGH = /* glsl */`
-#ifdef SLIME
-  roughnessFactor = mix(roughnessFactor, .10, gSlime); metalnessFactor *= 1. - gSlime;
-#endif
 #ifdef USE_GORE
   roughnessFactor = mix(roughnessFactor, mix(.42, .17, gWet), gGore); metalnessFactor *= 1. - gGore;
 #endif
 #ifdef USE_WOUNDS
+  { float soft = 1. - smoothstep(.22, .62, metalnessFactor); roughnessFactor = mix(max(roughnessFactor, .30), .80 + .16 * roughnessFactor, soft); }    // wool, hair, leather and wood do not shine; only metal, wounds and what is wet do
   roughnessFactor = mix(roughnessFactor, mix(.86, uCoatM.y * (.65 + .6 * roughnessFactor), gRub), gCoat); metalnessFactor = mix(metalnessFactor, uCoatM.x * gRub, gCoat);
   roughnessFactor = mix(roughnessFactor, .22, gWet * .85); metalnessFactor *= 1. - gWet * .85; roughnessFactor = mix(roughnessFactor, .25, gHoar); metalnessFactor *= 1. - gHoar;
+#endif
+#ifdef SLIME
+  roughnessFactor = mix(roughnessFactor, .10, gSlime); metalnessFactor *= 1. - gSlime;
 #endif
 `;
 
@@ -118,7 +122,8 @@ const FRAG_OUT = /* glsl */`
 #endif
 #ifdef USE_WOUNDS
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp * vec3(1., .42, .38), vec3(.26, .075, .062)) + vec3(.85, .58, .52) * smoothstep(1.8, 9., l) * .55; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
-  { vec3 vv = normalize(vViewPosition); float nv = dot(normal, vv), fr = pow(1. - abs(nv), 3.) * smoothstep(-.4, .02, nv); outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.35 + .65 * max(0., vWN.y * .5 + .5));
+  { vec3 vv = normalize(vViewPosition); float nv = dot(normalize(vNormal), vv), fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35);      // along the outline of the body, not along every fold of its cloth
+    outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * smoothstep(-.1, .8, vWN.y));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif
 `;
@@ -129,7 +134,7 @@ export function surface(mat, opts = {}) {
   if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) } });
   if (o.uniforms) Object.assign(own, o.uniforms);
   if (o.slime) own.uSkull = { value: new THREE.Vector3(0, o.slime, 0) };
-  const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1;
+  const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
   mat.userData.u = own; mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, WORLD, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
@@ -181,12 +186,12 @@ export function surface(mat, opts = {}) {
       .replace('#include <opaque_fragment>', FRAG_OUT + (o.out || '') + '\nif (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e5)) outgoingLight = vec3(0.);\n#include <opaque_fragment>');
     if (o.patch) o.patch(s);
   };
-  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, o.key || '']); mat.customProgramCacheKey = () => key; return mat;
+  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.key || '']); mat.customProgramCacheKey = () => key; return mat;
 }
 surface.gridTex = 1;
 
 /** The usual material of a loaded model. */
 export function modelMaterial(m, opts = {}) {
-  const T = m.tex, e = T.emissive, M = new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: opts.metalness ?? 1, roughness: opts.roughness ?? 1, emissiveMap: e || null, emissive: e ? '#fff' : '#000', emissiveIntensity: e ? opts.glow ?? 3 : 0, alphaTest: m.cutout ? .5 : 0, side: opts.flesh ? THREE.DoubleSide : THREE.FrontSide });
-  M.envMapIntensity = opts.env ?? 1; return surface(M, { ao: !!m.geo.attributes.ao, ...opts });
+  const T = m.tex, e = T.emissive, M = new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: opts.metalness ?? 1, roughness: opts.roughness ?? 1, emissiveMap: e || null, emissive: e ? '#fff' : '#000', emissiveIntensity: e ? opts.glow ?? 3 : 0, alphaTest: m.cutout ? .5 : 0, side: opts.flesh || m.open ? THREE.DoubleSide : THREE.FrontSide });
+  M.envMapIntensity = opts.env ?? 1; return surface(M, { ao: !!m.geo.attributes.ao, open: m.open && !opts.flesh, ...opts });   // open: a skin that was cut apart (tools/forge/part.py) shows its inside, dark
 }

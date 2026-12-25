@@ -15,6 +15,7 @@ A recipe:
   blood 0..1, mud 0..1, scuff 0..1 (bare edges), rust 0..1, frost / moss / wax 0..1: what has happened to it; dust (LOOK, 0..1): a powder that has settled; cracks (glowing LOOK, 0..1): light in the cracks of it; tiles (LOOK of the thread, size in metres): small plates sewn together
   lace  {slot: (LOOK of the threads, LOOK of what is behind[, how much lighter counts as thread, .02])}: a net or lace painted on that piece, told apart dot by dot
   fur   dict(of=[suits], look= a LOOK or several, hem=, dirt=, flow=(bone, offset)): the pale pelt of those suits, and anything of ours in those LOOKs, painted anew as long hair; light at the tips, dark at the roots, dirty up to `hem` metres above the road; it hangs down, or grows away from `flow`
+  shave {slot: (height, lean)}: that piece is cut off so many metres above its joint (plus lean times the way to the front), because a hat of ours sits there
   body  the suit whose bones it hangs on (else the chest's). A suit that takes the place of an old one of the same name reads the old one from tools/forge/source/
   A LOOK that shines (cinder, soul, flame ...) may be a dye too: then the embroidery glows.
   No suit comes out over 28,500 triangles: what is too much is thinned out of the armour, never out of what was bolted on. Scraps that touch nothing are dropped, and those that touch something are made to move with it; it says how many.
@@ -61,10 +62,13 @@ def normals(V, F, hard=.45):
     return out / (np.linalg.norm(out, axis=1, keepdims=True) + 1e-12)
 def shape(name, part=None, **k):
     """One of bolts.py's shapes, or one of its parts: points, normals, paint coordinates, triangles, and where its paint would lie if it were cut out and pressed flat, in its own metres."""
-    M = SHAPES[name](**k); L = M if isinstance(M, list) else [M]; V, U, F = L[part or 0]; A = V[F[:, 1]] - V[F[:, 0]]; F = F[np.linalg.norm(np.cross(A, V[F[:, 2]] - V[F[:, 0]]), axis=1) > 1e-9]; N = normals(V, F, .96 if name in bolts.FACET else .45); K = np.column_stack([F.ravel(), np.round(N * 400).astype(int)]); _, i, q = np.unique(K, axis=0, return_index=True, return_inverse=True); q = np.asarray(q).reshape(-1, 3); src = F.ravel()[i]
+    M = SHAPES[name](**k); L = M if isinstance(M, list) else [M]; V, U, F = L[part or 0]; whole = np.ptp(np.concatenate([m[0] for m in (L[:1] if name == 'candle' else L)]), 0).max()
+    a, b = U[F[:, 1]] - U[F[:, 0]], U[F[:, 2]] - U[F[:, 0]]; back = a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0] < 0   # front and back drawn on one spot would spoil each other's shade: the back gets paint of its own
+    if .02 < back.mean() < .98: F = F + len(V) * back[:, None]; V, U = np.concatenate([V, V]), np.concatenate([U, U])
+    A = V[F[:, 1]] - V[F[:, 0]]; F = F[np.linalg.norm(np.cross(A, V[F[:, 2]] - V[F[:, 0]]), axis=1) > 1e-9]; N = normals(V, F, .96 if name in bolts.FACET else .45); K = np.column_stack([F.ravel(), np.round(N * 400).astype(int)]); _, i, q = np.unique(K, axis=0, return_index=True, return_inverse=True); q = np.asarray(q).reshape(-1, 3); src = F.ravel()[i]
     e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); c = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(V), len(V))), directed=False)[1]; l = np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1); d = np.abs(U[e[:, 0]] - U[e[:, 1]]) + 1e-9; X = np.zeros_like(U); lab = {}
     for j in range(2): w = d[:, j] ** 2 * (d[:, j] > 2 * d[:, 1 - j]); t = np.bincount(c[e[:, 0]], w * l / d[:, j], c.max() + 1); b = np.bincount(c[e[:, 0]], w, c.max() + 1); X[:, j] = U[:, j] * np.where(b > 0, t / np.maximum(b, 1e-12), .05)[c]
-    X[:, 0] += np.unique(c, return_inverse=True)[1] * 7.; return V[src], N[i], U[src], q, X[src], np.ptp(np.concatenate([m[0] for m in (L[:1] if name == 'candle' else L)]), 0).max()
+    X[:, 0] += np.unique(c, return_inverse=True)[1] * 7.; return V[src], N[i], U[src], q, X[src], whole
 
 
 GRAIN = dict(wood='wood oak reed rope sack bone ivory horn paper', stone='rubble marble slate soil ash verdigris rust coral moss charcoal bronze', silk='white silk linen wine navy violet teal cardinal indigo canvas ochre sand feather', horn='')
@@ -204,6 +208,9 @@ def make(name, r):
                 for q in L:
                     k = W[:, [bn.index(x) for x in ([q] if b in at and b != 'arm' else [q, *(['clav' + q[-1]] if b == 'arm' else [])])]].sum(1) if b != 'arm' else (o[:, 0] * (1 if q[-1] == 'L' else -1) > 0) * np.clip(1 - W[:, [bn.index(x + q[-1]) for x in ('hand', 'fing', 'tip')]].sum(1), 0, 1); V += k[:, None] * (o - at[q]) * (np.array(g, float) - 1)
             own = slot in r.get('dye_at', {}) or slot in r.get('lace', {}); parts.append(dict(slot=slot, src=f, V=V, N=N, UV=m['UV'] % 1.0000001, F=F, W=W, den=1., kind=0, sheet=f + '@' + slot if own else f))
+    for slot, (h, lean) in r.get('shave', {}).items():                         # what would stick out through a hat
+        for p in parts:
+            if p['slot'] == slot and p.get('host', 1): M = [p['V'], p['N'], p['UV'], p['W']]; q = (p['V'] - at[AT[slot]]) / s; p['F'] = I.clip(M, p['F'], h + lean * q[:, 2] - q[:, 1]); p['V'], p['N'], p['UV'], p['W'] = M
     gone = loose(parts, s)
     sheets = {f: tuple(np.asarray(a) for a in paper(get(f.split('@')[0]), S)) for f in dict.fromkeys(p['sheet'] for p in parts)}
     dense = float(np.median([density(p['V'], p['UV'], p['F']) for p in parts]))   # how finely the armour itself is painted: what is bolted on follows it

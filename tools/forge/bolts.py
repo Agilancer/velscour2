@@ -299,11 +299,12 @@ def tophat(r=.30, h=.62, dent=1, **k):
 
 
 # ------------------------------------------------------------------------------------------------ bard
-def capbells(n=3, l=.72, **k):
+def capbells(n=3, l=.72, cap=1, **k):
     """A fool's cap: soft horns, a bell on each. [cloth, second cloth, bells]"""
     A, B, C = [], [], []
     for i in range(n):
         a = math.radians(90 + 360 / n * i + (0 if n % 2 else 180 / n)); t = np.linspace(0, 1, 14); th = -.15 + 2.75 * t ** .9; out = np.cumsum(np.r_[0, np.sin(th[1:])]) / 13 * l * 1.15; up = np.cumsum(np.r_[0, np.cos(th[1:])]) / 13 * l * 1.05; P = np.column_stack([np.cos(a) * (out + .05), up, np.sin(a) * (out + .05)]); R = .155 * (1 - t) ** .75 * (1 + .05 * np.cos(t * 30)) + .020; (A if i % 2 == 0 else B).append(tube(P, R, 9)); C.append(put(jingle(), P[-1] + [0, -.050, 0], size=.13))
+    if cap: A.append(put(lathe([(.315, -.02), (.330, .06), (.305, .17), (.225, .28), (.11, .345), (1e-4, .36)], 22), (0, -.10, 0))); t = np.linspace(0, TAU, 45); B.append(tube(np.column_stack([np.cos(t) * .325, -.10 + .012 * np.sin(t * 7), np.sin(t) * .325]), .050 * (1 + .10 * np.cos(t * 22)), 8))
     return [many(A), many(B or A[:1]), many(C)] if B else [many(A), many(C)]
 def jingle(**k): return many([ball(.5, n=9, m=6), ring(.50, .055, 9, 3, rot=(90, 0, 0)), ring(.13, .05, 6, 3, (0, .56, 0)), put(slab([(-.36, -.045), (.36, -.045), (.36, .045), (-.36, .045)], .05, .2), (0, -.28, .42), (38, 0, 0))])
 def ruffbells(n=10, r=.5, drop=.30, **k):

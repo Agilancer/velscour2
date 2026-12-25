@@ -130,7 +130,7 @@ export class Beams {
 }
 
 // ------------------------------------------------------------------------------------------------ trails
-const SEG = 20;
+const SEG = 40;
 export class Trails {
   constructor(cap = 14) {
     this.cap = cap; this.all = []; const n = cap * SEG * 2, g = this.g = new THREE.BufferGeometry(); this.p = new THREE.BufferAttribute(new Float32Array(n * 3), 3); this.c = new THREE.BufferAttribute(new Float32Array(n * 4), 4); this.u = new THREE.BufferAttribute(new Float32Array(n * 2), 2); for (const a of [this.p, this.c, this.u]) a.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', this.p); g.setAttribute('col', this.c); g.setAttribute('uv', this.u);
@@ -139,7 +139,11 @@ export class Trails {
       fragmentShader: 'uniform sampler2D tNoise; uniform float uTime; varying vec4 c; varying vec2 u; void main(){ if (c.a < .003) discard; float s = texture2D(tNoise, vec2(u.x * .35 - uTime * .4, u.y * 1.3)).r; float k = smoothstep(0., .35, u.y) * (.35 + 1.1 * smoothstep(.35, .75, s)) + smoothstep(.12, 0., abs(u.y - .94)) * 1.5; float a = c.a * (1. - u.x) * k; gl_FragColor = vec4(c.rgb * a, a * .15); }' })); this.mesh.frustumCulled = false; this.mesh.renderOrder = 21;
   }
   start(c, keep = .16) { const t = { c, keep, pts: [], open: true, a: 1 }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(t); return t; }
-  push(t, a, b) { t.pts.unshift([a.x, a.y, a.z, b.x, b.y, b.z, 0]); if (t.pts.length > SEG) t.pts.pop(); }
+  /** A new place of the blade. Between two places the hilt goes straight and the blade turns, so a slow phone still draws a round cut. */
+  push(t, a, b, dt = 1 / 60) {
+    const o = t.pts[0], q = [a.x, a.y, a.z, b.x, b.y, b.z, 0]; if (o) { const ax = o[3] - o[0], ay = o[4] - o[1], az = o[5] - o[2], bx = b.x - a.x, by = b.y - a.y, bz = b.z - a.z, la = Math.hypot(ax, ay, az) || 1, lb = Math.hypot(bx, by, bz) || 1, th = Math.acos(Math.max(-1, Math.min(1, (ax * bx + ay * by + az * bz) / la / lb))), n = Math.min(9, Math.ceil(th / .16)); if (th < 2.9) for (let i = 1; i < n; i++) { const u = i / n, s = Math.sin(th) || 1, A = Math.sin((1 - u) * th) / s / la, B = Math.sin(u * th) / s / lb, l = la + (lb - la) * u, x = o[0] + (a.x - o[0]) * u, y = o[1] + (a.y - o[1]) * u, z = o[2] + (a.z - o[2]) * u; t.pts.unshift([x, y, z, x + (ax * A + bx * B) * l, y + (ay * A + by * B) * l, z + (az * A + bz * B) * l, dt * (1 - u)]); } }
+    t.pts.unshift(q); while (t.pts.length > SEG) t.pts.pop();
+  }
   update(dt) {
     const P = this.p.array, C = this.c.array, U = this.u.array; C.fill(0); this.all = this.all.filter((t) => { for (const p of t.pts) p[6] += dt; while (t.pts.length && t.pts[t.pts.length - 1][6] > t.keep) t.pts.pop(); return t.open || t.pts.length; });
     this.all.forEach((t, k) => { for (let i = 0; i < SEG; i++) { const p = t.pts[Math.min(i, t.pts.length - 1)]; if (!p) continue; const o = (k * SEG + i) * 2, e = p[6] / t.keep; P.set(p.slice(0, 6), o * 3); for (let s = 0; s < 2; s++) { C.set([t.c[0], t.c[1], t.c[2], i < t.pts.length ? t.a : 0], (o + s) * 4); U[(o + s) * 2] = e; U[(o + s) * 2 + 1] = s; } } }); this.p.needsUpdate = this.c.needsUpdate = this.u.needsUpdate = true; this.g.setDrawRange(0, this.all.length * (SEG - 1) * 6);

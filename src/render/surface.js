@@ -75,8 +75,9 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1., gSli
       vec3 p = ro + rd * t; vec2 h = vec2(.0016, 0.);
       if (d < .004) {
         vec3 n = normalize(vec3(drowned(p + h.xyy) - d, drowned(p + h.yxy) - d, drowned(p + h.yyx) - d) + 1e-6); float lit = .20 + .95 * max(0., dot(n, vec3(.32, .74, .59))), old = n1(p.xy * 11. + p.z * 7.), pit = n1(p.zy * 47. + p.x * 31.), hol = smoothstep(.0, .010, drowned(p + n * .012));
-        float mouth = smoothstep(-.056, -.062, p.y) * smoothstep(-.098, -.090, p.y) * step(.030, p.z), gap = max(smoothstep(.34, .48, abs(fract(atan(p.x, p.z + .012) * 17.) - .5)), smoothstep(.0035, .0010, abs(p.y + .0765 + .010 * uGape)));
-        vec3 ivory = mix(vec3(.50, .47, .30), vec3(.21, .17, .075), smoothstep(.40, .75, old)) * (.70 + .55 * pit); ivory = mix(ivory, vec3(.60, .55, .36), mouth * .6) * (1. - mouth * gap * .90); ivory *= lit * (.10 + .90 * hol) * .82;
+        float mouth = smoothstep(-.056, -.062, p.y) * smoothstep(-.098, -.090, p.y) * step(.030, p.z), bite = -.0765 - .010 * uGape, upr = step(bite, p.y), ta = atan(p.x, p.z + .012) * 4.6 + (upr > .5 ? 0. : .45), ti = floor(ta), th = fract(sin(ti * 12.9 + upr * 4.7) * 43.7), al = upr > .5 ? (-.0575 - p.y) / (-.0575 - bite) : (p.y + .0965) / (bite + .0965);   // nine long teeth above, nine below, each its own length, a black gap between, and two are gone
+        float gap = max(smoothstep(-.05, .03, abs(fract(ta) - .5 + (th - .5) * .10) - mix(.45, .27, al * al)), smoothstep(-.06, .04, al - .70 - .30 * th)); if ((upr > .5 && ti == 1.) || (upr < .5 && ti == -2.)) gap = 1.;
+        vec3 ivory = mix(vec3(.50, .47, .30), vec3(.21, .17, .075), smoothstep(.40, .75, old)) * (.70 + .55 * pit); ivory = mix(ivory, mix(vec3(.26, .16, .06), vec3(.66, .60, .40), smoothstep(.05, .55, al)), mouth * .8) * (1. - mouth * gap * .94); ivory *= lit * (.10 + .90 * hol) * .82;
         bone = exp(-max(0., t - .012) * 17.); front = 1.; body = mix(body, ivory, bone * .94); }
       float e2 = 9.; for (int k = 0; k < 2; k++) { vec3 o = vec3(k == 0 ? .0285 : -.0285, .000, .040) - ro; float s = dot(o, rd); if (s > 0. && s < t + .012) e2 = min(e2, length(o - rd * s)); } gEye = .75 * exp(-e2 * e2 * 52000.) + .05 * exp(-e2 * e2 * 2600.); }
     gBone = bone * gSlime;
@@ -115,13 +116,14 @@ const FRAG_ROUGH = /* glsl */`
   roughnessFactor = mix(roughnessFactor, .22, gWet * .85); metalnessFactor *= 1. - gWet * .85; roughnessFactor = mix(roughnessFactor, .25, gHoar); metalnessFactor *= 1. - gHoar;
 #endif
 #ifdef SLIME
-  roughnessFactor = mix(roughnessFactor, .10, gSlime); metalnessFactor *= 1. - gSlime;
+  roughnessFactor = mix(roughnessFactor, .24, gSlime); metalnessFactor *= 1. - gSlime;
 #endif
 `;
 
 const FRAG_OUT = /* glsl */`
 #ifdef SLIME
-  { float nv = abs(dot(normal, normalize(vViewPosition))), thin = pow(1. - nv, 2.2), lit = min(1., dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, vec3(.33)) * 7. + .30); outgoingLight += gSlime * (vec3(.010, .150, .330) * thin * mix(1.5, .5, gBone) * lit + vec3(.004, .030, .055) * (.5 + gWobble.x)); outgoingLight += gSlime * gEye * vec3(1.2, 4.2, 5.2) * (.82 + .18 * sin(uTime * 5.3)); }   // the edges let the light through, and the eyes have their own
+  { float nv = abs(dot(normal, normalize(vViewPosition))), thin = pow(1. - nv, 2.2), lit = min(1., dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, vec3(.33)) * 7. + .30); { vec3 a = reflectedLight.indirectSpecular, b = reflectedLight.directSpecular; outgoingLight -= gSlime * (a * .74 + max(b - vec3(.22, .30, .34), 0.) * .82); }      // he is wet, not a mirror: one broad gleam, no picture of the sky on his crown
+    outgoingLight += gSlime * (vec3(.006, .110, .220) * thin * mix(1.3, .5, gBone) * lit + vec3(.004, .030, .055) * (.5 + gWobble.x)); outgoingLight += gSlime * gEye * vec3(1.2, 4.2, 5.2) * (.82 + .18 * sin(uTime * 5.3)); }   // the edges let the light through, and the eyes have their own
 #endif
 #ifdef USE_GORE
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)), rip = n1(vW.xz * 2.3 + vW.y) * .6 + n1(vW.xz * 7.7) * .4;                 // blood shines in edges and beads, never as a white sheet
@@ -129,7 +131,7 @@ const FRAG_OUT = /* glsl */`
 #endif
 #ifdef USE_WOUNDS
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp * vec3(1., .42, .38), vec3(.26, .075, .062)) + vec3(.85, .58, .52) * smoothstep(1.8, 9., l) * .55; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
-  { vec3 vv = normalize(vViewPosition); float nv = dot(normalize(vNormal), vv), fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35);      // along the outline of the body, not along every fold of its cloth
+  { vec3 vv = normalize(vViewPosition); float nv = dot(normalize(vNormal), vv), ng = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), vv)), fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35) * (1. - smoothstep(.28, .66, ng));      // along the outline of the body, not along every fold of its cloth or lock of its hair: there the face itself looks at us, only its bent normal does not
     outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * smoothstep(-.1, .8, vWN.y));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif

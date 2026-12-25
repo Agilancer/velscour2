@@ -140,7 +140,7 @@ export const OWN_A = {
   boomerang_knight: {
     stance: { chest: [2, -20, 0], hips: [0, -14, 0], neck: [2, 8, 0], head: [2, 10, 0], aR: [-.29, -.14, .95], fR: [-.48, .07, .87], hR: [.82, -.38, -.42], aL: [.53, -.51, .68], fL: [.02, .52, .86], hL: [-.05, -.5, -.86] },
     runPose: { arms: [.42, -.86, -.10], fores: [-.10, .30, .95], hands: [.42, .10, -.90] },
-    gait: { bob: 1.7, twist: 1.1, armSwing: .42, lean: 4, runLean: 14 }, moves: { idle: ['plain/idleb', 'plain/idle2'], walk: { f: 'plain/walking', b: 'bow/walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, run: { f: 'plain/running', b: 'bow/run-back', l: 'bow/run-left', r: 'bow/run-right' }, keep: { arms: [1, .8, .6], hands: 1, fores: [1, .9, .7], chest: .4 }, rest: 1.5 },
+    gait: { bob: 1.7, twist: 1.1, armSwing: .42, lean: 4, runLean: 14 }, moves: { idle: ['plain/idleb', 'plain/idle2'], walk: { f: 'plain/walking', b: 'bow/walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, run: { f: 'plain/running', b: 'bow/run-back', l: 'bow/run-left', r: 'bow/run-right' }, keep: { arms: [1, .12, .10], hands: [1, .1, .1], fores: [1, .2, .2], chest: .4 }, rest: 1.5 },
     clips: {
       swing1: clip(.46, hit(.17, .08), [
         [.08, { root: [.03, -.09, -.02], hips: [2, 10, 2], spine: [4, 4, 0], chest: [6, 10, 0], neck: [0, -6, 0], head: [-6, -14, 0], kL: [.02, 0, .04], kR: [.03, 0, -.06], aR: [.09, -.14, .99], fR: [-.65, .71, .26], hR: [.6, -.33, -.73], aL: [.83, -.3, -.47], fL: [.61, -.16, .78], hL: [.24, -.19, -.95] }],

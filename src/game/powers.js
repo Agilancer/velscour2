@@ -81,7 +81,7 @@ export class Powers {
   safe(c, a) { const h = this.h; h.safe = Math.max(h.safe, a); h.G.fx.m.add({ type: M.ring, x: h.x, z: h.z, r: 1.5, c: [2, 1.8, 1.2], life: .5 }); }
   smite(c, a) { const h = this.h; h.smite = Math.min(100, h.smite + a * h.o.ult); }
   sig(c, a) { this.h.charge(a); }
-  coin(c, a) { const u = c.u || this.h, G = this.h.G; G.loot.drop(u.x, u.z, { gold: Math.round(rnd(4, 11) * (1 + G.lvl * .3) * a) }); }
+  coin(c, a) { const u = c.u || this.h, G = this.h.G; G.loot.drop(u.x, u.z, { gold: G.loot.coins(4, 11, G.lvl, a) }); }
   tear(c, a) { const u = c.u || this.h, G = this.h.G; if (this.tears.length > 9) return; this.tears.push({ x: u.x, z: u.z, a, t: 0, m: G.fx.m.add({ type: M.blob, x: u.x, z: u.z, r: .5, c: [2.4, .10, .06], life: 0, add: .8 }) }); }
   raise(c, a) { const u = c.u, G = this.h.G; if (!u?.kind || u.F?.boss || G.allies.length > 9 || G.t < this.rise) return; this.rise = G.t + 1; const id = 'risen_' + u.kind; MINIONS[id] ||= [u.kind, 'shadow', u.F?.heavy ? 'heavy' : u.F?.keeps ? 'shoot' : 'melee', 'walk']; const v = this.basic(.8), x = u.x, z = u.z; G.after(.6, () => { G.vfx.m.add({ type: M.circle, x, z, r: 1.3, c: [.4, 1.4, .7], life: 1.1 }); const b = G.ally(this.h, id, x, z, { c: this.h, el: 'shadow', d: [v * .85, v * 1.15], crit: this.h.crit, critD: this.h.critD, m: {} }, { max: 4, dur: a, key: 'risen' }); if (b) b.risen = true; }); }
   spikes(c, a) { const h = this.h, v = Math.max(h.thorns, this.basic(.25)) * a / 100; if (this.F.has('mirror') && Math.random() * 100 < h.crit) return this.spines(v * (1 + h.critD / 100)); this.spines(v); }

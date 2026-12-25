@@ -37,15 +37,15 @@ const LIN = 'vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }';
 
 function groundMaterial(T, scale, area, k, bump = 1) {
   return surface(new THREE.MeshStandardMaterial({ color: '#fff', roughness: 1, metalness: 0 }), { gore: true, ground: true, key: 'ground', uniforms: { tA: { value: T[0] }, tAn: { value: T[1] }, tB: { value: T[2] }, tBn: { value: T[3] }, tI: { value: T[4] }, tIn: { value: T[5] }, tArea: WORLD.tArea, uArea: WORLD.uArea, uS: { value: new THREE.Vector4(...scale, k) }, uB: { value: bump } },
-    head: `uniform sampler2D tA, tAn, tB, tBn, tI, tIn, tArea; uniform vec4 uArea, uS; uniform float uB; vec4 gN; float gAo, gPud; ${LIN}`,
+    head: `uniform sampler2D tA, tAn, tB, tBn, tI, tIn, tArea; uniform vec4 uArea, uS; uniform float uB; vec4 gN; float gAo, gPud, gDamp; ${LIN}`,
     map: `{ vec2 p = vW.xz; vec4 ar = texture2D(tArea, p * uArea.xy); float big = n1(p * .031), mix2 = smoothstep(.44, .56, n1(p * .043 + .37)); vec2 pa = p / uS.x, pr = vec2(p.y, -p.x) / uS.x + .37;
       vec4 a = texture2D(tA, pa), an = texture2D(tAn, pa); vec4 a2 = texture2D(tA, pr), an2 = texture2D(tAn, pr); an2.xy = vec2(1. - an2.y, an2.x); mix2 = smoothstep(.35, .65, mix2 + (a2.a - a.a) * .5); a = mix(a, a2, mix2); an = mix(an, an2, mix2);
       vec4 b = texture2D(tB, p / uS.y), bn = texture2D(tBn, p / uS.y), c = texture2D(tI, p / uS.z), cn = texture2D(tIn, p / uS.z);
       float kc = smoothstep(.35, .65, ar.b * 1.2 - .1 + (c.a - a.a) * .35), kb = smoothstep(.42, .62, ar.g * 1.25 - .12 + (b.a - mix(a.a, c.a, kc)) * .45); vec4 q = mix(mix(a, c, kc), b, kb); gN = mix(mix(an, cn, kc), bn, kb); gAo = ar.r * (.55 + .45 * gN.a);
-      vec3 col = lin(q.rgb) * uS.w * (.72 + .6 * big); gPud = smoothstep(.30, .46, ar.a * uWet * 1.5 - q.a * .20 + (n1(p * .11) - .5) * .30); col *= mix(1., .42, gPud); col *= mix(.5, 1., ar.r); diffuseColor.rgb = col; }`,
-    rough: 'float roughnessFactor = mix(max(gN.z, .50), .09, gPud); roughnessFactor = mix(roughnessFactor, roughnessFactor * .74, uWet * .6);', metal: 'float metalnessFactor = 0.;',
-    normal: 'vec2 nn = (gN.xy * 2. - 1.) * uB * (1. - smoothstep(0., .35, gPud)); if (gPud > .1) nn += (vec2(n1(vW.xz * .045 + uTime * .006), n1(vW.xz * .045 - uTime * .006 + .5)) - .5) * .10 * gPud; normal = normalize((viewMatrix * vec4(normalize(vec3(nn.x, 1., -nn.y)), 0.)).xyz);',
-    aoFrag: 'reflectedLight.indirectDiffuse *= gAo; reflectedLight.indirectSpecular *= mix(gAo, 1., gPud); reflectedLight.directDiffuse *= mix(.55, 1., gAo);' });
+      vec3 col = lin(q.rgb) * uS.w * (.72 + .6 * big); float hw = ar.a * uWet * 1.5 - q.a * .46 + .12 + (n1(p * .11) - .5) * .34; gPud = smoothstep(.32, .40, hw); gDamp = smoothstep(.10, .34, hw); col *= mix(1., .55, gDamp) * mix(1., .62, gPud); col *= mix(.5, 1., ar.r); diffuseColor.rgb = col; }`,
+    rough: 'float roughnessFactor = mix(mix(max(gN.z, .50), .34, gDamp * .7), .10, gPud); roughnessFactor = mix(roughnessFactor, roughnessFactor * .74, uWet * .6);', metal: 'float metalnessFactor = 0.;',
+    normal: 'vec2 nn = (gN.xy * 2. - 1.) * uB * (1. - smoothstep(0., .35, gPud)); if (gPud > .05) nn += ((vec2(n1(vW.xz * .045 + uTime * .006), n1(vW.xz * .045 - uTime * .006 + .5)) - .5) * .16 + (vec2(n1(vW.xz * .31 + uTime * vec2(.021, .013)), n1(vW.zx * .33 - uTime * vec2(.017, .023))) - .5) * .22) * gPud; normal = normalize((viewMatrix * vec4(normalize(vec3(nn.x, 1., -nn.y)), 0.)).xyz);',
+    aoFrag: 'reflectedLight.indirectDiffuse *= gAo; reflectedLight.indirectSpecular *= mix(gAo, 1., gPud); reflectedLight.directDiffuse *= mix(.55, 1., gAo); if (gPud > 0.) { vec3 sp = reflectedLight.directSpecular; reflectedLight.directSpecular = sp / (1. + max(sp.r, max(sp.g, sp.b)) * 2.2 * gPud); reflectedLight.indirectSpecular *= 1. - .45 * gPud; }' });
 }
 /** Masonry without uvs: the picture is laid on from the side the face looks to. */
 export function brickMaterial(C, N, scale, k = 1, opts = {}) {

@@ -1,0 +1,44 @@
+# What the genre teaches, and what we do about it
+
+Studied: Diablo III, Diablo IV, Diablo Immortal, Path of Exile, Path of Exile 2, and the scholarly work on game feel, suspense, idle games and watching.
+The full notes with every source: [`research/combat.md`](research/combat.md) · [`research/builds.md`](research/builds.md) · [`research/engagement.md`](research/engagement.md).
+
+**How far to trust it.** The notes rest on the summaries a web search returns. No page was read in full and no video was watched: this environment does not reach those
+sites, and it cannot watch video. Directions are safe to build on. Check an exact number of another game before quoting it anywhere. Every rule below is **our decision**.
+
+## Fights
+
+| What they teach | What we do |
+|---|---|
+| Freeze on impact, sound that fits and a steady camera carry the weight of a hit; both no feedback and extreme feedback make a game worse | Freeze only the two who meet, never the whole crowd; big shakes are for finishers, champions and guardians. An effect never hides the hero (`thin()` and `uVeil` in the renderer) |
+| A threat must be read from its outline alone | Outline test for every foe (`BESTIARY.md`); at most four marks on a champion, and each mark is one effect that can be seen |
+| Path of Exile bundled hidden effects into one mark and had to take it out again | One mark, one effect. Marks have a kind (space, control, defence, denial, tempo), one of a kind on a foe, and some pairs are forbidden |
+| Players hate what turns their build off (no resource, no healing, no range) | Nothing in the game switches a stat off. It may halve it, inside a circle that can be seen |
+| Guardians are worth watching when the pose tells what is coming, the arena is wrecked at the end, and a phase changes how they look | Three phases; tells of .5 s and more, 2 s when the whole floor is meant; no death from full life except by a named ultimate; a second bar that breaks into 4 s of open flesh |
+| Nobody publishes how long a foe should live | Ours: common 0.3 to 1 s, bruiser 2 to 4 s, champion 10 to 20 s, guardian 1 to 2 min. `scale.mjs` and `balance.js` hold them there up to the last Night |
+
+## Builds
+
+| What they teach | What we do |
+|---|---|
+| The great keystones are a rule change with a price: they forbid something, and so say what to build around | Nails and Stigmata of the Flayed God always take something away. Five Stigmata at most |
+| Position is identity: anyone can reach anything, distance is the price | One tree, twenty places to begin, bridges between neighbours |
+| Dead roads of +10 are hated; so is paying to change your mind | A road nail always gives something the class can use; undoing is free |
+| "Huge, but an illusion of freedom" | 80 builds are played by a machine at level 60; the best may not be more than a few times faster than the worst |
+| Diablo III's sets multiplied one skill by thousands and so ended choice | Two pieces: a new verb. Four: a converter. Six: a rule changed, within 15% of a good mixed outfit. Relics and suits speak the same language as the tree |
+| Endless paragon is a treadmill; numbers nobody can read are noise | Every curve in one file (`src/data/scale.js`), short numbers everywhere, a level 25 rare beats a level 10 mythic |
+
+## A game that plays itself
+
+| What they teach | What we do |
+|---|---|
+| Close, uncertain fights are enjoyed more than safe ones, even by people who feel less able in them | A fight that is never in doubt is the worst thing to watch: foes live long enough to be seen, the hero drinks, the last stand is real |
+| Suspense comes from what the watcher knows and the hero does not | Skulls on the map before the hero sees them, sealed things behind walls, a hunter with your old sword |
+| Too rare is dull and too often is noise; no study gives an interval, whoever quotes one is guessing | Our ladder: a kill every 1 to 3 s · a spike every 10 to 20 s · a decision every 45 to 90 s · a set piece every 3 to 5 min · an oddity every 15 to 30 min. Every timer wanders by 40%, and quiet follows a peak |
+| The peak and the end are what is remembered | An area ends on its guardian and a fountain of loot, never in a corridor |
+| Idle games work when leaving and returning are both allowed | Just watching earns everything. Taking part earns 15 to 30% more, never a thing that cannot be had otherwise |
+| Watching should teach | The hero tells what it is doing; hold a skill to see why it was chosen; the tree shows what a nail did in the last fight |
+
+## What we do not take
+
+Energy, timers that wait for money, daily chores, loot nobody looks at, a wall that only another set opens, one-shots from off the screen, and glowing floors under everything.

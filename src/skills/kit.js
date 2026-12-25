@@ -22,6 +22,7 @@
 import * as THREE from 'three';
 import { T, M, B } from '../render/fx.js';
 import { SPLAT } from '../render/gore.js';
+import { loud, calm } from './noise.js';
 export { T, M, B };
 export const TAU = Math.PI * 2, rnd = (a, b) => a + (b - a) * Math.random(), pick = (l) => l[(Math.random() * l.length) | 0], mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k], clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => 1 - (1 - t) ** 3;
 const lin = (v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
@@ -51,7 +52,7 @@ export class Show {
   /** The path of a blade; stands round the caster unless told otherwise. */
   arc(mat, o = {}) { const c = this.c; return this.G.fx.a.add({ x: c.x, y: 1, z: c.z, yaw: c.yaw, mat, ...this.col(o.p || 0), ...o }); }
   /** A sign on the ground. */
-  sigil(x, z, r, o = {}) { return this.keep(this.G.fx.s, this.G.fx.s.add({ x, z, r, ...this.col(o.p || 0), ...o })); }
+  sigil(x, z, r, o = {}) { return calm(this, this.keep(this.G.fx.s, this.G.fx.s.add({ x, z, r, ...this.col(o.p || 0), ...o }))); }
   /** A ribbon along at(u, t) -> [x, y, z]. */
   strand(mat, w, at, o = {}) { return this.keep(this.G.fx.r, this.G.fx.r.add({ mat, w, at, ...this.col(o.p || 0), ...o })); }
   /** Sprites: n of tile t (a number or list) from a point. Glowing in the bright colour unless o says otherwise. */
@@ -71,7 +72,7 @@ export class Show {
   wave(x, z, k = .5, r = .3, life = .45, y = .8) { this.G.stage.post.wave(x, y, z, k, r, life); }
   quake(k, x = this.c.x, z = this.c.z) { this.G.stage.quake(k, x, z); }
   /** A sound made of several: ['bell', volume, pitch, delay], ['~tone', v, from Hz, to Hz, seconds, wave, delay], ['~hiss', v, from, to, seconds, sharpness, delay]. */
-  say(list, x = this.c.x, z = this.c.z, v = 1) { this.G.phrase(list, x, z, v); }
+  say(list, x = this.c.x, z = this.c.z, v = 1) { this.G.phrase(loud(list), x, z, v); }
 
   // ---- places
   hand(w = 'R') { const v = this.c.body.at('hand' + w, this['v' + w] ||= new THREE.Vector3()); return v; }

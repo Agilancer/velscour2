@@ -14,7 +14,8 @@ export const QUALITY = {
   mid: { name: 'mid', px: 1, max: 1.35, msaa: 2, bloom: 5, fog: 4, shadow: 1024, grid: 1, parts: 1600, amount: .7, tex: 512, gore: 1024, lod: 1, foes: 28 },
   high: { name: 'high', px: 1, max: 1.6, msaa: 4, bloom: 6, fog: 3, shadow: 2048, grid: 2, parts: 3200, amount: 1, tex: 1024, gore: 2048, lod: 0, foes: 40 },
 };
-export function guessQuality() { const phone = matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent); return phone ? ((navigator.hardwareConcurrency || 4) >= 6 ? 'mid' : 'low') : 'high'; }
+/** Phones begin with the fine picture; main.js lowers its size while it is too slow, and `slow` remembers a phone for which even that was too much. */
+export function guessQuality(slow) { const phone = matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent), weak = (navigator.hardwareConcurrency || 4) < 3 || (navigator.deviceMemory || 4) < 3; return phone ? (slow || weak ? 'low' : 'mid') : slow ? 'mid' : 'high'; }
 
 const image = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(url)); i.src = url; });
 export async function texture(url, { srgb = false, aniso = 4, repeat = true, max = 0 } = {}) {
@@ -66,7 +67,11 @@ export class Stage {
   age(dt) {
     this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, this.at.x, this.at.z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); this.hurt *= Math.exp(-3.4 * dt);
   }
+  /** Where the hero is: walls open before them, fire thins before them (surface.js, fx.js), and the mist knows how near the eye is. */
+  watch(x, y, z) {
+    WORLD.uHero.value.set(x, y, z); const v = this._s ||= new THREE.Vector3(), e = this.R.domElement; const w = v.set(x, y + 1, z).applyMatrix4(this.C.matrixWorldInverse).z * -1; v.set(x, y + 1, z).project(this.C); WORLD.uSeen.value.set((v.x * .5 + .5) * e.width, (v.y * .5 + .5) * e.height, 1.2 * this.C.projectionMatrix.elements[5] / w * e.height / 2, w);
+  }
   render(dt) {
-    this.age(dt); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt);
+    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt);
   }
 }

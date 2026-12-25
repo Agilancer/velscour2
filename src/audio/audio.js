@@ -10,6 +10,8 @@ const FILES = {                                                                /
 const ALIAS = { poison_cast: 'water', poison_boom: 'water', poison_hit: 'squelch', blood_cast: 'water', blood_boom: 'gib', blood_hit: 'squelch', light_cast: 'zap', light_hit: 'zap', holy_cast: 'chime', arcane_cast: 'chime', arcane_hit: 'chime', shadow_cast: 'curse', shadow_hit: 'curse', hit_cast: 'whoosh', phys_hit: 'hit', blink: 'curse', catch: 'throw', drop: 'coin', fall: 'dig' };
 const GAP = { whoosh: .05, hit: .05, squelch: .06, step: .12, coin: .05, gib: .06, dig: .1, slam: .08, zap: .06, chime: .08, curse: .08 };
 
+/** Whether a name makes a sound at all (tools/tests/unique.mjs asks it for every skill). */
+export const heard = (n) => !!(FILES[n] || MADE[n] || FILES[ALIAS[n]] || MADE[ALIAS[n]] || n[0] === '~');
 export class Audio {
   /** Where we are: its air, and the music that goes with it. */
   land(P) { if (this.place === P) return; this.place = P; if (this.ac) this.air(); if (this.want === 'land' || this.want === 'boss') this.music(this.want); }

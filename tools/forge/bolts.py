@@ -196,16 +196,16 @@ def drumring(n=7, a0=-35, a1=215, r=.42, size=.27, **k):
     A, B, C = [], [], [ring(r, .022, 40, 7, a0=a0 - 8, a1=a1 + 8)]
     for i in range(n): a = math.radians(a0 + (a1 - a0) * i / (n - 1)); x, y, z = drum(.5, .55, 6); at = (math.cos(a) * r, math.sin(a) * r, 0); A.append(put(x, at, size=size)); B.append(put(y, at, size=size)); C.append(put(z, at, size=size))
     return [many(A), many(B), many(C)]
-def skep(n=8, **k):
+def skep(n=7, **k):
     """A beehive of straw rope, honey at its door. [straw, honey]"""
     p = [(.05, 0)]
     for i in range(n): y0, y1 = .92 * i / n, .92 * (i + 1) / n; f = lambda y: .36 * (1 - max(0, (y - .22) / .74) ** 2.3) ** .5 * (1 - .16 * max(0, .22 - y) / .22); q0, q1 = f(y0), f(y1); w = .92 / n; p += [(q0 * .96, y0 + w * .06), (q0 * .5 + q1 * .5 + .030, y0 + w * .36), (q0 * .5 + q1 * .5 + .030, y0 + w * .64), (q1 * .96 + .004, y0 + w * .94)]
     r = np.random.default_rng(3); drip = [put(tube([(0, .02, 0), (0, 0, .01), (0, -h * .6, .02), (0, -h, .018), (0, -h - .035, .012)], [.008, .034, .020, .028, .002], 7), (x, .20, .355), size=1) for x, h in ((-.07, .10), (-.02, .19), (.05, .13), (.09, .06))]
-    return [many([lathe(p + [(1e-4, .955)], 18), ring(.045, .016, 12, 5, (0, .97, 0))]), many([put(ball(.095, squash=.85), (0, .25, .30))] + drip)]
+    return [many([lathe(p + [(1e-4, .955)], 15), ring(.045, .016, 12, 5, (0, .97, 0))]), many([put(ball(.095, squash=.85), (0, .25, .30))] + drip)]
 def comb(n=7, seed=2, **k):
     """A piece of honeycomb. [wax, honey]"""
     P = [(0, 0), (1, 0), (-1, 0), (.5, .87), (-.5, .87), (.5, -.87), (-.5, -.87), (1.5, .87), (-1.5, -.87), (0, 1.74), (1, 1.74), (0, -1.74)][:n]; A, B = [], []
-    for i, (x, y) in enumerate(P): d = .24 + .06 * math.sin(i * 2.2); at = (x * .245, y * .245 + .45, 0); A.append(put(lathe([(.135, -.03), (.142, d), (.115, d), (.105, .05)], 6), at, (90, 30, 0))); B.append(put(lathe([(.112, 0), (.110, d * .72), (.05, d * .80), (1e-4, d * .82)], 6), at, (90, 30, 0)))
+    for i, (x, y) in enumerate(P): d = .12 + .045 * math.sin(i * 2.2); at = (x * .245, y * .245, 0); A.append(put(lathe([(.135, -.03), (.142, d), (.115, d), (.105, .05)], 6), at, (90, 30, 0))); B.append(put(lathe([(.112, 0), (.110, d * .72), (.05, d * .80), (1e-4, d * .82)], 6), at, (90, 30, 0)))
     return [many(A), many(B)]
 def menhir(seed=1, w=.34, d=.22, runes=5, **k):
     """A standing stone, cut signs in its face. [stone, signs]"""
@@ -222,15 +222,15 @@ def menhir(seed=1, w=.34, d=.22, runes=5, **k):
 def flag(w=.62, h=1.0, seed=2, pole=1.55, **k):
     """A torn banner hanging from a crossed staff. [cloth, staff, point, sign]"""
     r = np.random.default_rng(seed); e = r.uniform(.62, 1.02, 9); W = lambda x, y: .045 * math.sin(x * 7 + y * 3) * (.3 + y) + .05 * y * y; f = lambda u, v: ((u - .5) * w * (1 - .06 * v), pole - .20 - v * h * np.interp(u, np.linspace(0, 1, 9), e), W(u, v) - .015); y0 = pole - .185
-    return [sheet(f, 8, 10, .008), many([rod((0, 0, -.03), (0, pole, -.03), .020, .016, 7), rod((-w * .56, y0, -.012), (w * .56, y0, -.012), .014, n=6), ball(.026, (w * .57, y0, -.012), 7, 5), ball(.026, (-w * .57, y0, -.012), 7, 5)] + [ring(.022, .006, 9, 4, ((i / 4 - .5) * w * .9, y0 - .004, -.012), (0, 90, 0)) for i in range(5)]), many([put(slab([(-.02, 0), (.02, 0), (.055, .09), (0, .24), (-.055, .09)], .03, .4), (0, pole - .01, -.03)), ball(.030, (0, pole, -.03), 8, 5)]), many([sheet(lambda a, b, o=o, c=c, z=z: np.array(f(.5 + (a - b) * c, .36 + o + (a + b - 1) * c * .62)) + [0, 0, z], 6, 6, .004) for o, c in ((0, .27), (.33, .10)) for z in (.010, -.012)])]
+    return [sheet(f, 8, 10, .008), many([rod((0, 0, -.03), (0, pole, -.03), .020, .016, 7), rod((-w * .56, y0, -.012), (w * .56, y0, -.012), .014, n=6), ball(.026, (w * .57, y0, -.012), 7, 5), ball(.026, (-w * .57, y0, -.012), 7, 5)] + [ring(.022, .006, 9, 4, ((i / 4 - .5) * w * .9, y0 - .004, -.012), (0, 90, 0)) for i in range(5)]), many([put(slab([(-.02, 0), (.02, 0), (.055, .09), (0, .24), (-.055, .09)], .03, .4), (0, pole - .01, -.03)), ball(.030, (0, pole, -.03), 8, 5)]), many([sheet(lambda a, b, o=o, c=c, z=z: np.array(f(.5 + (a - b) * c, .36 + o + (a + b - 1) * c * .62)) + [0, 0, z], 6, 6, .004) for o, c in ((0, .27), (.33, .10)) for z in (.017, -.019)])]
 def cage(bars=9, hoops=3, r0=.5, h=.85, dome=.35, gap=0, bar=.024, **k):
     """Iron hoops and bars, as they bolt over graves; gap: degrees left open at the front. [iron]"""
-    a0, a1 = 90 + gap / 2, 450 - gap / 2; A = np.radians(np.linspace(a0, a1, bars + (1 if gap else 0) if not gap else bars)); A = A if gap else A[:-1]; prof = lambda t: (r0 * (1 if t < 1 - dome else max(.06, 1 - ((t - 1 + dome) / dome) ** 2.2)), h * t); L = [wire([(math.cos(q) * prof(t)[0], prof(t)[1], math.sin(q) * prof(t)[0]) for t in np.linspace(0, 1, 11)], bar, 6) for q in A]
-    for i in range(hoops): t = (i + .15) / hoops * (1 - dome * .75); R, y = prof(t); L.append(put(tube(np.column_stack([np.cos(q := np.radians(np.linspace(a0, a1, 33))) * R, np.sin(q) * R, 0 * q]), bar * 1.25, 6, flat=1.5), (0, y, 0), (90, 0, 0), [1, 1, 1])) if 0 else L.append(tube(np.column_stack([np.cos(np.radians(np.linspace(a0, a1, 33))) * R, np.full(33, y), np.sin(np.radians(np.linspace(a0, a1, 33))) * R]), bar * 1.2, 6)); L += [stud(bar * 1.9, (math.cos(q) * R, y, math.sin(q) * R), (math.cos(q), 0, math.sin(q))) for q in A]
+    a0, a1 = 90 + gap / 2, 450 - gap / 2; A = np.radians(np.linspace(a0, a1, bars + (1 if gap else 0) if not gap else bars)); A = A if gap else A[:-1]; prof = lambda t: (r0 * (1 if t < 1 - dome or dome < .01 else max(.06, 1 - ((t - 1 + dome) / dome) ** 2.2)), h * t); L = [wire([(math.cos(q) * prof(t)[0], prof(t)[1], math.sin(q) * prof(t)[0]) for t in (np.linspace(0, 1, 9) if dome > .01 else (0, 1))], bar, 5) for q in A]
+    for i in range(hoops): t = (i + .15) / hoops * (1 - dome * .75); R, y = prof(t); L.append(tube(np.column_stack([np.cos(np.radians(np.linspace(a0, a1, 25))) * R, np.full(25, y), np.sin(np.radians(np.linspace(a0, a1, 25))) * R]), bar * 1.2, 5)); L += [stud(bar * 1.9, (math.cos(q) * R, y, math.sin(q) * R), (math.cos(q), 0, math.sin(q))) for q in A]
     return many(L)
 def boss(rings=3, studs=8, **k):
     """A shield of the old bronze kind: rings beaten round a boss. [bronze]"""
-    p = [(.46, -.02), (.50, 0), (.49, .025)]
+    p = [(1e-4, -.02), (.46, -.02), (.50, 0), (.49, .025)]
     for i in range(rings): r = .46 - .11 * i; p += [(r, .012 + .02 * i), (r - .028, .040 + .02 * i), (r - .056, .012 + .02 * i)]
     q = p[-1][0]; return many([put(lathe(p + [(q * .8, .055), (q * .74, .10), (q * .45, .145), (1e-4, .16)], 30), rot=(90, 0, 0))] + [stud(.030, (math.cos(a) * .405, math.sin(a) * .405, .030)) for a in np.arange(studs) * TAU / studs])
 
@@ -241,12 +241,12 @@ def moons(n=9, r=.5, a0=-10, a1=190, size=.105, **k):
     A, B = [], [ring(r, .010, 48, 6, a0=a0 - 4, a1=a1 + 4)]
     for i in range(n):
         a = math.radians(a0 + (a1 - a0) * i / (n - 1)); f = max(.14, 1 - abs(i / (n - 1) * 2 - 1)); s = size * (.72 + .42 * f); t = np.linspace(-math.pi / 2, math.pi / 2, 13); lim = np.column_stack([np.cos(t), np.sin(t)]); inn = np.column_stack([-np.cos(t) * (2 * f - 1), np.sin(t)]); side = 1 if i <= (n - 1) / 2 else -1
-        o = np.concatenate([lim, inn[::-1][1:-1]]) * s * [side, 1]; at = (math.cos(a) * r, math.sin(a) * r, 0); A.append(put(board(o, .030, .008) if f < .97 else put(lathe([(s, -.012), (s * 1.02, 0), (s * .92, .022), (1e-4, .034)], 22), rot=(90, 0, 0)), at)); B.append(ring(s * 1.10, .007, 14, 4, at))
+        o = np.concatenate([lim, inn[::-1][1:-1]]) * s * [side, 1]; at = (math.cos(a) * r, math.sin(a) * r, 0); A.append(put(board(o, .030, .008) if f < .97 else put(lathe([(1e-4, -.030), (s * .92, -.020), (s * 1.02, 0), (s * .92, .022), (1e-4, .034)], 22), rot=(90, 0, 0)), at)); B.append(ring(s * 1.10, .007, 14, 4, at))
     return [many(A), many(B)]
 def dial(hour=11, minute=0, **k):
     """A clock's face. [rim and marks, face, hands]"""
     M = [put(slab([(-.018, 0), (.018, 0), (.012, .10), (-.012, .10)] if i % 3 else [(-.030, -.01), (.030, -.01), (.020, .12), (-.020, .12)], .03, .3), (math.sin(a) * .335, math.cos(a) * .335, .026), (0, 0, -math.degrees(a))) for i in range(12) for a in [i / 12 * TAU]]; H = lambda deg, l, w: put(slab([(-w, -.08), (w, -.08), (w * .7, l * .55), (w * 2.2, l * .70), (0, l), (-w * 2.2, l * .70), (-w * .7, l * .55)], .022, .3), (0, 0, .048), (0, 0, -deg))
-    return [many([put(lathe([(.44, -.03), (.50, -.02), (.51, .015), (.485, .045), (.455, .045), (.445, .02)], 36), rot=(90, 0, 0)), ring(.30, .007, 36, 4, (0, 0, .024))] + M), put(lathe([(.45, -.028), (.45, .012), (1e-4, .022)], 36), rot=(90, 0, 0)), many([H(hour * 30 + minute / 2, .24, .017), H(minute * 6, .38, .012), ball(.030, (0, 0, .052), 8, 5)])]
+    return [many([put(lathe([(.44, -.03), (.50, -.02), (.51, .015), (.485, .045), (.455, .045), (.445, .02)], 36), rot=(90, 0, 0)), ring(.30, .009, 30, 4, (0, 0, .030))] + M), put(lathe([(1e-4, -.030), (.45, -.028), (.45, .012), (1e-4, .022)], 36), rot=(90, 0, 0)), many([H(hour * 30 + minute / 2, .24, .017), H(minute * 6, .38, .012), ball(.030, (0, 0, .052), 8, 5)])]
 def gear(teeth=12, spokes=5, d=.10, **k):
     """A wheel out of a clock. [brass]"""
     o = [(math.cos(a) * r, math.sin(a) * r) for i in range(teeth) for a, r in [((i + q) / teeth * TAU, .5 if .2 < q < .7 else .425) for q in (.02, .22, .55, .68)]]; n = len(o); c = [(math.cos(i / n * TAU) * .335, math.sin(i / n * TAU) * .335) for i in range(n)]; V, U, F = [], [], []; O, C = np.array(o), np.array(c); z = d / 2
@@ -258,11 +258,26 @@ def scope(**k):
 
 
 # ------------------------------------------------------------------------------------------------ carrion witch
-def tuft(n=26, spread_=46, seed=6, l=1, **k):
+def mino(tiers=3, seed=3, gap=70, r=.23, y=.46, flare=.17, grow=.10, **k):
+    """A rain cape of straw, in courses, open in front (+Z): from the neck at y .5 down to -.5. [straw, cord]"""
+    g = np.random.default_rng(seed); L = []
+    for t in range(tiers):
+        y0, r0 = y - .24 * t, r + grow * t; n = int(12 + 50 * r) + 5 * t
+        for i in range(n):
+            a = math.radians(90 + gap / 2 + (360 - gap) * (i + .5 * (t % 2)) / (n - 1 + .5 * (t % 2))) + g.uniform(-.03, .03); h = g.uniform(.38, .50); w = r0 * TAU / n * 1.55; d = np.array([math.cos(a) * 1.18, 0, math.sin(a) * .92]); q = np.array([-math.sin(a), 0, math.cos(a)]) * (1 if i % 2 else 1)
+            f = lambda u, v, d=d, q=q, h=h, w=w, i=i: d * (r0 + flare * v ** .8 + .012 * (i % 2) + .010 * t) + q * (u - .5) * w * (1.0 - .62 * v ** 3) + np.array([0, y0 - h * v, 0]) - d * .05 * (2 * u - 1) ** 2 * .3
+            L.append(sheet(f, 2, 4, .007))
+    a = np.radians(np.linspace(90 + gap / 2, 450 - gap / 2, 25)); return [many(L), tube(np.column_stack([np.cos(a) * r * 1.07, 0 * a + y + .015, np.sin(a) * r * .87]), .020, 6)]
+def tuft(n=19, spread_=46, seed=6, l=1, **k):
     """A handful of straw. [straw]"""
     r = np.random.default_rng(seed); L = []
     for i in range(n): a, q = i * 2.4, spread_ * (i / n) ** .6; h = r.uniform(.6, 1.05) * l; b = r.uniform(.05, .30); L.append(put(tube([(0, 0, 0), (0, h * .4, b * .10), (0, h * .75, b * .45), (0, h, b)], [.022, .020, .015, .003], 4), (0, 0, 0), (0, 0, 0))); m = L[-1]; L[-1] = (m[0] @ turn((q, 0, 0)).T @ turn((0, math.degrees(a), 0)).T, m[1], m[2])
     return many(L)
+def crow(open_=0, **k):
+    """A crow, sitting; +Z is the way it looks. [feathers, beak and legs]"""
+    P = np.array([(0, .36, -.50), (0, .40, -.30), (0, .44, -.12), (0, .52, .06), (0, .62, .16), (0, .74, .20), (0, .84, .23), (0, .88, .27), (0, .86, .34)]); A = [tube(P, [.012, .060, .125, .150, .125, .085, .092, .078, .020], 9)]; F = lambda l, w: slab([(-.030, 0), (.030, 0), (w, l * .55), (.012, l), (-w, l * .60)], .022, .4)
+    for s in (1, -1): A += [put(F(.52 - .07 * i, .062), (s * (.115 + .012 * i), .56 - .045 * i, .06 - .05 * i), (-112 + 7 * i, 0, 0), 1) for i in range(4)] if not open_ else [put(F(.62 - .06 * i, .070), (s * .08, .56, .05 - .05 * i), (-20, 0, -s * (62 + 13 * i))) for i in range(5)]
+    A += [put(F(.40, .055), (x, .42, -.26), (-100, x * 190, 0)) for x in (-.05, 0, .05)]; return [many(A), many([tube([(0, .87, .32), (0, .86, .42), (0, .82, .52)], [.042, .032, .002], 6, flat=1.3)] + [rod((s * .06, .42, .05), (s * .07, 0, .08), .016, .012, 5) for s in (1, -1)] + [rod((s * .07, .01, .02), (s * .07, .01, .20), .014, .006, 5) for s in (1, -1)])]
 def yoke(l=1.0, seed=2, **k):
     """A rough pole lashed across. [wood, rope]"""
     x = np.linspace(-.5, .5, 9) * l; r = np.random.default_rng(seed); P = np.column_stack([x, r.normal(0, .008, 9) + .02 * np.abs(x), r.normal(0, .008, 9)]); return [wire(P, .032 * r.uniform(.86, 1.12, 9), 7), many([ring(.040, .012, 12, 5, (q + o, .01, 0), (0, 90, 12 * (i % 2) - 6)) for q in (-.13, .13) for i, o in enumerate((-.03, -.01, .01, .03))])]
@@ -334,6 +349,24 @@ def shells(n=6, seed=2, **k):
 
 
 # ------------------------------------------------------------------------------------------------ boomerang knight
+def rang(**k):
+    """One boomerang. [metal]"""
+    t = np.linspace(-1, 1, 13); c = lambda q, w: (q * .40, .30 - .42 * abs(q) ** 1.4 + w); o = [(c(q, 0)[0] * 1.0, c(q, .125 * (1 - abs(q) ** 4 * .8))[1]) for q in t] + [(c(q, 0)[0] * .93, c(q, -.085 * (1 - abs(q) ** 4 * .8))[1]) for q in t[::-1]]; return board(o, .040, .016)
+def rangs(n=4, spread_=96, **k):
+    """A rack of them on one side, opened like a swallow's wing. [metal, straps]"""
+    A = []; m = rang(); m = (m[0] - [-.33, -.05, 0], m[1], m[2])
+    for i in range(n): a = 78 - spread_ * i / max(1, n - 1); A.append(put(put(m, rot=(0, 0, 20), size=.95 - .07 * i), (0, 0, -.028 * i), (0, 0, a - 30)))
+    return [many(A), many([rod((0, -.02, .05), (0, .02, -.028 * n - .02), .040, n=8), put(lathe([(.07, 0), (.06, .02), (1e-4, .03)], 10), (0, -.005, .05), (90, 0, 0))])]
+def turban(n=5, **k):
+    """Cloth wound round and round a head. [cloth, second cloth, jewel]"""
+    A, B = [], []
+    for i in range(n): t = i / (n - 1); r = .40 * (1 - .40 * t ** 1.6); a = np.linspace(0, TAU, 27); w = .13 * (1 - .15 * t); P = np.column_stack([np.cos(a) * r, .10 + .36 * t + .09 * np.cos(a * 1 + i * 2.6), np.sin(a) * r * 1.08]); (A if i % 2 == 0 else B).append(tube(P, w * (1 + .10 * np.cos(a * 5 + i)), 8, ridge=.10))
+    return [many(A + [put(ball(.27, squash=.6), (0, .52, 0))]), many(B)]
+def streamers(n=2, l=1., w=.13, seed=1, **k):
+    """Long strips of cloth, blown out behind. [cloth]"""
+    L = []
+    for i in range(n): s = (i - (n - 1) / 2) * 2 / max(1, n - 1) if n > 1 else 0; f = lambda u, v, s=s, i=i: (s * (.05 + .26 * v) + (u - .5) * w * (1 - .35 * v) + .05 * math.sin(v * 6 + i * 2), -v * l * (.86 + .1 * (i % 2)) + .04 * math.sin(u * 4 + v * 5), -.10 * math.sin(v * 2.4) - .14 * v + .05 * math.sin(v * 9 + i * 1.7 + u)); L.append(sheet(f, 3, 13, .006))
+    return many(L)
 def sails(n=4, w=.17, turn_=22, torn=1, **k):
     """The four sails of a mill. [frame, canvas, hub]"""
     A, B = [], []; g = np.random.default_rng(3)
@@ -343,6 +376,36 @@ def sails(n=4, w=.17, turn_=22, torn=1, **k):
 
 
 # ------------------------------------------------------------------------------------------------ lancer
+def heater(**k):
+    """A tourney shield, quartered. [field, second field, rim and boss]"""
+    y = np.linspace(0, 1, 9); half = lambda s: [(0, .5)] + [(s * .40 * (1 - max(0, (q - .35) / .65) ** 2.1), .5 - q) for q in y]; f = lambda x: .10 * (1 - (x / .40) ** 2); A, B = [], []
+    def leaf(s, y0, y1): w = lambda v: .40 * (1 - max(0, (v - .35) / .65) ** 2.1); g = lambda u, v: (lambda q: (s * u * w(q), .5 - q, f(u * w(q))))(y0 + (y1 - y0) * v); m = sheet(g, 5, 6, .024); return m if s > 0 else (m[0], m[1], m[2][:, ::-1])
+    A += [leaf(1, 0, .45), leaf(-1, .45, 1)]; B += [leaf(-1, 0, .45), leaf(1, .45, 1)]; w = lambda q: .40 * (1 - max(0, (q - .35) / .65) ** 2.1); q = np.linspace(0, 1, 15); R = [(s * w(v), .5 - v, f(w(v))) for s, V in ((1, q), (-1, q[::-1])) for v in V] + [(w(0), .5, f(w(0)))]
+    return [many(A), many(B), many([wire(R, .020, 5), put(lathe([(.075, 0), (.060, .03), (.030, .055), (1e-4, .060)], 12), (0, .05, .10), (90, 0, 0)), wire([(0, .5 - v, .108) for v in np.linspace(0, .98, 7)], .012, 4), wire([(x, .05, f(x) + .010) for x in np.linspace(-.39, .39, 9)], .012, 4)])]
+def solid(f, lo, hi, h, tris):
+    """One skin round everything f calls inside (less than nought), thinned and unwrapped: for things that grew and were not built."""
+    from skimage.measure import marching_cubes; import xatlas; from monsters import fewer
+    ax = [np.arange(a, b + h, h) for a, b in zip(lo, hi)]; D = f(*np.meshgrid(*ax, indexing='ij')); V, F, _, _ = marching_cubes(D, 0, spacing=(h,) * 3); V = V + lo; F = F[:, ::-1].astype(int); c = V[F]
+    if (np.cross(c[:, 0], c[:, 1]) * c[:, 2]).sum() < 0: F = F[:, ::-1]
+    F = fewer(V, F, tris, .02); u = np.unique(F); mp = np.full(len(V), -1); mp[u] = np.arange(len(u)); V, F = V[u], mp[F]; vm, I, U = xatlas.parametrize(V.astype(np.float32), F.astype(np.uint32)); V, F, U = V[vm.astype(int)], I.astype(int), np.asarray(U, float)
+    a = np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1).sum(); e, g = U[F[:, 1]] - U[F[:, 0]], U[F[:, 2]] - U[F[:, 0]]; return V, U * (a / np.abs(e[:, 0] * g[:, 1] - e[:, 1] * g[:, 0]).sum()) ** .5, F
+def bearhood(seed=3, **k):
+    """The upper half of a white bear's head, worn as a hood; in metres, from the joint of the wearer's head. [fur, nose and sockets, teeth, gums]"""
+    g = np.random.default_rng(seed); smin = lambda a, b, k=.035: (lambda h: b * (1 - h) + a * h - k * h * (1 - h))(np.clip(.5 + .5 * (b - a) / k, 0, 1)); smax = lambda a, b, k=.015: -smin(-a, -b, k)
+    def f(x, y, z):
+        X = np.abs(x); egg = lambda c, r, x=X: (lambda q: (q - 1) * min(r))(np.sqrt(((x - c[0]) / r[0]) ** 2 + ((y - c[1]) / r[1]) ** 2 + ((z - c[2]) / r[2]) ** 2))
+        d = egg((0, .188, -.030), (.160, .132, .178)); d = smin(d, egg((0, .226, .070), (.112, .076, .090))); t = np.clip((z - .10) / .13, 0, 1.); d = smin(d, np.sqrt((X * .86) ** 2 + ((y - (.220 - .012 * t)) * 1.06) ** 2 + (z - .10 - .13 * t) ** 2) - (.080 - .016 * t), .03)
+        d = smin(d, egg((.054, .268, .112), (.034, .024, .040)), .02); d = smin(d, egg((.108, .130, .015), (.056, .100, .105))); d = smin(d, egg((0, .055, -.125), (.140, .180, .085))); d = smin(d, egg((.132, .035, -.045), (.040, .130, .090)))
+        e = egg((.122, .296, -.050), (.046, .046, .024)); e = smax(e, -egg((.124, .300, -.020), (.029, .030, .017)), .008); d = smin(d, e, .016); d = smax(d, -egg((.062, .244, .158), (.021, .015, .024)), .010)
+        d = d + .0055 * np.sin(X * 95 + 2.2 * np.sin(z * 31) + 9 * y) * np.sin(z * 27 + 40 * y + 5 * X) * np.clip((.20 - z) / .1, .15, 1) * np.clip((.275 - y) / .05, .1, 1)
+        d = smax(d, -egg((0, .085, -.005), (.138, .165, .190))); d = smax(d, -np.maximum(.030 - z, y - (.168 + .10 * np.clip(.10 - z, 0, .1))), .012); d = smax(d, -egg((0, .150, .180), (.044, .034, .082)), .008)
+        return smax(d, -(y + .100 + .020 * np.sin(x * 70 + z * 60)), .01)
+    A = [solid(f, (-.20, -.15, -.24), (.20, .39, .36), .0075, 3000)]
+    for i in range(46):                                                       # locks along the hem and down the nape
+        r = i % 3; a = math.radians(-128 + 256 * (i + .5) / 46) + g.uniform(-.05, .05); q = np.array([math.sin(a), 0, -math.cos(a)]); l = g.uniform(.085, .135); o = q * [.150 + .012 * r, 0, .175 + .014 * r] + [0, .015 + .030 * r + g.uniform(-.035, .035), -.025]; w = np.array([math.cos(a), 0, math.sin(a)]); A.append(sheet(lambda u, v, o=o, q=q, w=w, l=l: o + q * (.030 * math.sin(v * 2.2) + .008 * (1 - (2 * u - 1) ** 2)) + w * (u - .5) * .050 * (1 - v ** 1.6) + np.array([0, -l * v, 0]) + w * .012 * math.sin(v * 3 + o[0] * 40), 2, 4, .006))
+    N = [put(ball(.034, squash=.74, n=12, m=6), (0, .228, .286), size=[1.15, 1, .8]), *[ball(.0145, (s * .062, .243, .146), 8, 6) for s in (1, -1)]]; tooth = lambda x, y, z, l, r, b=10: put(tube([(0, 0, 0), (0, l * .5, 0), (0, l, 0)], [r, r * .72, .0012], 6), (x, y, z), (180 + b, 0, 0))
+    T = [tooth(s * .037, .180, .252, .060, .0105, 12) for s in (1, -1)] + [tooth(x, .176, .278 - abs(x) * .40, .022, .0060, 4) for x in (-.021, -.007, .007, .021)] + [tooth(s * (.047 + .008 * i), .176, .222 - .030 * i, .024 - .002 * i, .0085, 0) for s in (1, -1) for i in range(4)]
+    return [many(A), many(N), many(T), put(ball(1, n=12, m=6), (0, .188, .180), size=[.050, .012, .086])]
 def crest(n=13, a0=-70, a1=80, **k):
     """A tourney crest: a comb of feathers fore and aft, held in a gilt band. [feathers, second feathers, band]"""
     A, B = [], []
@@ -352,8 +415,8 @@ def rosewin(n=12, **k):
     """A round church window. [lead, glass, second glass, light]"""
     L = [ring(.485, .026, 36, 6, flat=1.3), ring(.30, .014, 24, 4), ring(.12, .016, 16, 4), ring(.045, .012, 10, 4)]; G, H = [], []
     for i in range(n):
-        a = i / n * TAU; c, s = math.cos(a), math.sin(a); L.append(rod((c * .115, s * .115, 0), (c * .30, s * .30, 0), .009, n=5)); b = a + math.pi / n; L.append(ring(.074, .010, 11, 4, (math.cos(b) * .385, math.sin(b) * .385, 0))); L.append(rod((c * .30, s * .30, 0), (c * .475, s * .475, 0), .008, n=4)); P = lambda r, q: (math.cos(q) * r, math.sin(q) * r); (G if i % 2 else H).append(board([P(.125, a + .05), P(.292, a + .035), P(.292, a + TAU / n - .035), P(.125, a + TAU / n - .05)], .014, .003)); (H if i % 2 else G).append(put(lathe([(.066, -.006), (.066, .004), (1e-4, .012)], 12), (math.cos(b) * .385, math.sin(b) * .385, 0), (90, 0, 0)))
-    return [many(L), many(G), many(H), put(lathe([(.11, -.004), (.11, .004), (1e-4, .010)], 16), rot=(90, 0, 0))]
+        a = i / n * TAU; c, s = math.cos(a), math.sin(a); L.append(rod((c * .115, s * .115, 0), (c * .30, s * .30, 0), .009, n=5)); b = a + math.pi / n; L.append(ring(.074, .010, 11, 4, (math.cos(b) * .385, math.sin(b) * .385, 0))); L.append(rod((c * .30, s * .30, 0), (c * .475, s * .475, 0), .008, n=4)); P = lambda r, q: (math.cos(q) * r, math.sin(q) * r); (G if i % 2 else H).append(board([P(.125, a + .05), P(.292, a + .035), P(.292, a + TAU / n - .035), P(.125, a + TAU / n - .05)], .014, .003)); (H if i % 2 else G).append(put(lathe([(1e-4, -.010), (.066, -.006), (.066, .004), (1e-4, .012)], 12), (math.cos(b) * .385, math.sin(b) * .385, 0), (90, 0, 0)))
+    return [many(L), many(G), many(H), put(lathe([(1e-4, -.010), (.11, -.004), (.11, .004), (1e-4, .010)], 16), rot=(90, 0, 0))]
 def door(open_=0, planks=4, **k):
     """One leaf of a church door, hinge at x = 0. [oak, iron]"""
     w = .46; top = lambda x: .62 + .36 * math.sin(min(1, x / w + .0) * math.pi / 2) ** .8; P = []
@@ -362,6 +425,9 @@ def door(open_=0, planks=4, **k):
 
 
 # ------------------------------------------------------------------------------------------------ dragon knight, gunner
+def ridge(n=6, l=.62, bend=.8, **k):
+    """Spines down the middle of a back, the longest at the shoulders; -Z is outwards. [horn]"""
+    return many([put(horn(bend, .13), (0, l * (.5 - i / (n - 1)), 0), (-58 - 5 * i, 0, 0), l * (.40 - .040 * i)) for i in range(n)])
 def crag(n=6, seed=4, **k):
     """Splintered rock with fire in the cracks. [rock, fire]"""
     g = np.random.default_rng(seed); A, B = [], []
@@ -417,6 +483,9 @@ def knives(n=9, spread_=150, l=1, **k):
     K = slab([(-.030, .30), (.030, .30), (.062, .52), (.040, .80), (0, 1.), (-.040, .80), (-.062, .52)], .030, .5); H = many([rod((0, .02, 0), (0, .30, 0), .024, .020, 6), ball(.034, (0, .0, 0), 7, 5), box(.13, .026, .040, (0, .30, 0))]); A, B = [], []
     for i in range(n): a = spread_ / 2 - spread_ * i / max(1, n - 1); z = .02 * (i % 2); s = 1 - .10 * abs(i / max(1, n - 1) * 2 - 1); q = turn((0, 0, a)) @ np.array([0, .05, z]); A.append(put(K, q, (0, 0, a), s)); B.append(put(H, q, (0, 0, a), s))
     return [many(A), many(B)]
+def hoop(n=6, l=.13, **k):
+    """A rat-catcher's pole: a hoop on top, cords hanging from it. [wood, iron and cord]"""
+    a = np.arange(n) * TAU / n + .3; r = .22; return [many([rod((0, 0, 0), (0, 1., 0), .020, .016, 8), put(ball(.034, squash=1.2), (0, 1.01, 0))]), many([ring(r, .011, 24, 5, (0, .86, 0), (0, 0, 0)), *[rod((0, .95, 0), (math.cos(q) * r, .86, math.sin(q) * r), .006, n=4) for q in a[::2]], *[rod((math.cos(q) * r, .86, math.sin(q) * r), (math.cos(q) * r, .86 - l, math.sin(q) * r), .005, n=4) for q in a]])]
 def snare(n=5, **k):
     """A rat-catcher's pole with its loops. [wood, wire]"""
     return [rod((-.5, 0, 0), (.5, 0, 0), .022, .018, 7), many([ring(.045, .007, 12, 4, (x, -.05, 0), (0, 90, 0)) for x in np.linspace(-.44, .44, n)])]
@@ -455,8 +524,8 @@ def coffin(**k):
     o = np.array([(-.13, 0), (.13, 0), (.235, .72), (.12, 1.), (-.12, 1.), (-.235, .72)]); c = o.mean(0) + [0, .08]; return [many([put(board(o, .20, .014), (0, 0, 0)), put(board(c + (o - c) * [1.09, 1.035], .045, .012), (0, 0, -.105)), put(board(c + (o - c) * [.80, .90], .030, .010), (0, 0, -.138))]), many([ring(.045, .009, 12, 5, (s * (.150 + .09 * y / .72 * .9 + .018), y, -.01), (0, 90, 0)) for s in (1, -1) for y in (.26, .58)] + [stud(.016, (x * 1.0, y, -.125), (0, 0, -1)) for x, y in ((-.12, .03), (.12, .03), (-.215, .70), (.215, .70), (-.115, .96), (.115, .96), (-.165, .36), (.165, .36))]), many([box(.036, .46, .022, (0, .60, -.158)), box(.20, .036, .022, (0, .70, -.158))])]
 def mirror(n=36, **k):
     """An oval looking-glass in a frame of leaves. [silver, glass]"""
-    a = np.linspace(0, TAU, n + 1); O = np.column_stack([np.cos(a) * .34, np.sin(a) * .47, 0 * a]); L = [tube(O, .030 * (1 + .20 * np.cos(a * 12)), 8), tube(O * .90, .012, 6)]; L += [put(slab([(-.040, 0), (.040, 0), (.058, .05), (0, .15), (-.058, .05)], .03, .4), (math.cos(q) * .355, math.sin(q) * .485, 0), (0, 0, math.degrees(math.atan2(math.sin(q) * .34, math.cos(q) * .47)) - 90), 1.0 if i % 3 else 1.5) for i, q in enumerate(np.arange(18) / 18 * TAU + math.pi / 2)]; return [many(L), put(lathe([(.45, -.012), (.45, 0), (1e-4, .010)], 32), rot=(90, 0, 0), size=[.72, 1, 1]) if 0 else (lambda m: (m[0] * [.70, 1, 1], m[1], m[2]))(put(lathe([(.45, -.012), (.45, 0), (1e-4, .010)], 32), rot=(90, 0, 0)))]
+    a = np.linspace(0, TAU, n + 1); O = np.column_stack([np.cos(a) * .34, np.sin(a) * .47, 0 * a]); L = [tube(O, .030 * (1 + .20 * np.cos(a * 12)), 8), tube(O * .90, .012, 6)]; L += [put(slab([(-.040, 0), (.040, 0), (.058, .05), (0, .15), (-.058, .05)], .03, .4), (math.cos(q) * .355, math.sin(q) * .485, 0), (0, 0, math.degrees(math.atan2(math.sin(q) * .34, math.cos(q) * .47)) - 90), 1.0 if i % 3 else 1.5) for i, q in enumerate(np.arange(18) / 18 * TAU + math.pi / 2)]; return [many(L), put(lathe([(1e-4, -.016), (.45, -.012), (.45, 0), (1e-4, .010)], 32), rot=(90, 0, 0), size=[.72, 1, 1]) if 0 else (lambda m: (m[0] * [.70, 1, 1], m[1], m[2]))(put(lathe([(1e-4, -.016), (.45, -.012), (.45, 0), (1e-4, .010)], 32), rot=(90, 0, 0)))]
 
 
-SHAPES = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and k not in ('stud', 'tube', 'slab', 'ears', 'board', 'lathe', 'sheet', 'many', 'put', 'flip', 'rod', 'wire', 'box', 'sway', 'candles', 'turn', 'sheet_beam', 'catch')}
+SHAPES = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and k not in ('stud', 'tube', 'slab', 'ears', 'board', 'lathe', 'sheet', 'many', 'put', 'flip', 'rod', 'wire', 'box', 'sway', 'candles', 'turn', 'sheet_beam', 'catch', 'solid')}
 FACET = ('gem', 'crystals', 'crag')

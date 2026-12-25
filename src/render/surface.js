@@ -12,7 +12,7 @@ export const WORLD = {
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
   tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) },
-  uRim: { value: new THREE.Color(.10, .14, .26) }, uWarp: { value: 0 },
+  uRim: { value: new THREE.Color(.10, .14, .26) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
 };
 
 const COMMON = /* glsl */`
@@ -57,9 +57,9 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0.; vec2 gGoreN = vec2(0.);
   float e = n1(vW.xz * .9 + vW.y * .37) * .55 + n1(vW.xz * 3.1) * .25; a = smoothstep(.10 + e * .34, .34 + e * .42, a);
   gGore = a; gWet = a * (.35 + .65 * g.g);
   #ifdef GROUND
-    float p = uGore.y * 1.3; gGoreN = vec2(texture2D(tGore, gu + vec2(p, 0.)).r - g.r, texture2D(tGore, gu + vec2(0., p)).r - g.r) * 1.4;
+    float p = uGore.y * 1.3; gGoreN = vec2(texture2D(tGore, gu + vec2(p, 0.)).r - g.r, texture2D(tGore, gu + vec2(0., p)).r - g.r) * 2.6 + (vec2(n1(vW.xz * .52), n1(vW.zx * .47 + .3)) - .5) * .30 * g.r;      // it stands a little proud of the stone, and its skin is never flat
   #endif
-  diffuseColor.rgb = mix(diffuseColor.rgb, uBloodCol * (.55 + .6 * g.g) * (.7 + .5 * diffuseColor.r), a * .96); }
+  float lay = n1(vW.xz * .21) * .62 + n1(vW.xz * .83 + .4) * .38, deep = smoothstep(.30, .86, g.r * (.42 + 1.05 * lay)) * (.35 + .65 * up); vec3 bl = mix(vec3(.085, .016, .009), uBloodCol, smoothstep(.15, .75, g.g)) * mix(1.05, .20, deep) * (.72 + .5 * diffuseColor.r) * (.8 + .5 * n1(vW.xz * 1.7)); diffuseColor.rgb = mix(diffuseColor.rgb, bl, a * mix(.80, .985, deep)); }      // thin at the rim, where the stone shows through; nearly black where it stands deep; brown when it is old
 #endif
 #ifdef USE_WOUNDS
 { float nz = n1(vP.xy * 1.7 + vP.z * .9), nf = n1(vP.zy * 6.1 + vP.x * 2.3), w = 0.;
@@ -90,7 +90,7 @@ const FRAG_OUT = /* glsl */`
     vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(2.2, 9., l) * smoothstep(.62, .76, rip) * .55; vec3 sky = reflectedLight.indirectSpecular; float sl = max(sky.r, max(sky.g, sky.b)); vec3 still = vec3(.115, .0125, .0100) * min(1., sl * 1.6) + vec3(.52, .36, .33) * smoothstep(.10, .55, sl) * smoothstep(.66, .80, rip) * .30; outgoingLight += (keep - sp + still - sky) * gGore + vec3(.050, .0016, .0012) * gGore; }                 // and stays red whatever colour the lamps are
 #endif
 #ifdef USE_WOUNDS
-  { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp, vec3(.20, .040, .034)) + vec3(.80, .50, .45) * smoothstep(3., 12., l) * .35; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
+  { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp * vec3(1., .42, .38), vec3(.26, .075, .062)) + vec3(.85, .58, .52) * smoothstep(1.8, 9., l) * .55; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
   { vec3 vv = normalize(vViewPosition); float nv = dot(normal, vv), fr = pow(1. - abs(nv), 3.) * smoothstep(-.4, .02, nv); outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.35 + .65 * max(0., vWN.y * .5 + .5));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif

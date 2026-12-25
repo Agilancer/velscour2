@@ -4,6 +4,7 @@ import { modelMaterial, surface } from '../render/surface.js';
 import { subset } from '../core/outfit.js';
 import { cutGeo, load } from './body.js';
 import { RARITY, makeItem } from '../data/items.js';
+import { goldOf } from '../data/scale.js';
 import { T, B, M } from '../render/fx.js';
 
 const rnd = (a, b) => a + (b - a) * Math.random(), pick = (l) => l[(Math.random() * l.length) | 0];
@@ -27,16 +28,19 @@ export class Loot {
   drop(x, z, it) {
     const G = this.G, a = rnd(0, 6.28), d = rnd(.5, 1.9), p = G.nav.free(x + Math.cos(a) * d, z + Math.sin(a) * d, 3) || { x, z }, o = { it, x, z, y: .7, x0: x, z0: z, x1: p.x, z1: p.z, t: 0, a: rnd(0, 6.28), g: null, want: true }; this.all.push(o); this.figure(it).then((g) => { if (!g || o.gone) return; o.g = g; G.stage.S.add(g); }); return o;
   }
+  /** How much gold, and how good the gear: what the hero is worth to fortune, and what this Night pays. */
+  coins(a, b, lvl, k = 1) { const G = this.G; return Math.max(1, Math.round(rnd(a, b) * goldOf(lvl) * k * (G.hero.o?.gold || 1) * (G.night?.gold || 1))); }
+  get find() { const G = this.G; return (G.hero.o?.find || 0) + (G.night?.find || 0); }
   /** What a body leaves behind. */
   from(u) {
-    const G = this.G, h = G.hero, F = u.F, lvl = u.lvl, R = G.rnd, find = h.find; if (Math.random() < (F.boss || u.champion ? 1 : .17)) this.drop(u.x, u.z, { gold: Math.round(rnd(4, 11) * (1 + lvl * .3) * (F.boss ? 14 : u.champion ? 5 : 1)) }); if (Math.random() < (F.boss ? 1 : u.champion ? .5 : .035)) this.drop(u.x, u.z, { flask: 1 });
+    const G = this.G, h = G.hero, F = u.F, lvl = u.lvl, R = G.rnd, find = this.find; if (Math.random() < (F.boss || u.champion ? 1 : .17)) this.drop(u.x, u.z, { gold: this.coins(4, 11, lvl, F.boss ? 14 : u.champion ? 5 : 1) }); if (Math.random() < (F.boss ? 1 : u.champion ? .5 : .035)) this.drop(u.x, u.z, { flask: 1 });
     const n = F.boss ? 7 : u.champion ? (u.name ? 3 : 1) : Math.random() < .055 * (1 + find / 100) ? 1 : 0; for (let i = 0; i < n; i++) G.after(F.boss ? .2 + i * .16 : i * .1, () => { const it = makeItem(R, { cls: h.save.cls, lvl, find, min: F.boss ? (i === 0 ? 4 : 2) : u.champion ? (i === 0 ? 2 : 1) : 0 }); this.drop(u.x, u.z, it); });
   }
-  chest(x, z, lvl) { const G = this.G, h = G.hero; for (let i = 0; i < 3; i++) G.after(.35 + i * .14, () => this.drop(x, z, i === 0 ? { gold: Math.round(rnd(12, 30) * (1 + lvl * .3)) } : makeItem(G.rnd, { cls: h.save.cls, lvl, find: h.find, min: i === 1 ? 1 : 0 }))); }
+  chest(x, z, lvl) { const G = this.G, h = G.hero; for (let i = 0; i < 3; i++) G.after(.35 + i * .14, () => this.drop(x, z, i === 0 ? { gold: this.coins(12, 30, lvl) } : makeItem(G.rnd, { cls: h.save.cls, lvl, find: this.find, min: i === 1 ? 1 : 0 }))); }
   /** Something worth walking to. */
   want(h, r = 11) { let b = null, m = r; for (const o of this.all) { if (o.t < .8 || !o.want) continue; const d = Math.hypot(o.x - h.x, o.z - h.z); if (d < m) { m = d; b = o; } } return b; }
   take(o) {
-    const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam, .3); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); if (it.gold) { h.save.gold += it.gold; G.float(o.x, 1, o.z, `+${it.gold}`, '#ffd76a', 13); G.sound('coin', o.x, o.z, .5); return; } if (it.flask) { h.save.flasks = Math.min(9, h.save.flasks + 1); G.sound('potion', o.x, o.z, .5); G.float(o.x, 1.2, o.z, 'Flask', '#ff6a6a', 13); return; }
+    const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam, .3); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); h.pow?.fire('orb', {}); if (it.gold) { h.save.gold += it.gold; G.float(o.x, 1, o.z, `+${it.gold}`, '#ffd76a', 13); G.sound('coin', o.x, o.z, .5); return; } if (it.flask) { h.save.flasks = Math.min(9, h.save.flasks + 1); G.sound('potion', o.x, o.z, .5); G.float(o.x, 1.2, o.z, 'Flask', '#ff6a6a', 13); return; }
     const on = h.take(it), Q = RARITY[it.q]; G.hud?.got(it, on); G.sound(it.q > 3 ? 'legend' : 'pickup', o.x, o.z, .6); G.fx.p.burst(o.x, .4, o.z, { n: 8 + it.q * 4, v: [.5, 2], vy: [.5, 2], s: [.04, .10], c: Q.c, life: [.4, .9], t: T.mote });
   }
   update(dt) {

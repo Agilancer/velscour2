@@ -24,7 +24,7 @@ const gallows = {
   name: 'gallows', first: 'milestone', last: 'crossroads', side: 5, grid: 6, path: [9, 12], span: [4, 5], wide: 1, floors: ['leaves', 'mud', 'cobble'], scale: [4.5, 4, 3], brick: 'cliff', bright: 1.5, mote: [.5, .55, .6],
   rooms: ['gibbets', 'wreck', 'toll', 'camp', 'pikes', 'bell', 'gibbets', 'hanged'], walls: [], posts: [], postsBroken: [], breaks: ['t_crate', 't_barrel', 'h_sacks', 'h_hay_bale'], chest: 't_chest', road: 1, lamps: LAMPS,
   wayside: { every: 8.5, off: 3.1, r: .7, solid: .3, of: [['h_lamp_post', 4], ['p_bellpost', .8], ['h_signpost', 1], ['p_cairn', 1.4], ['h_fence', 2], ['p_leashpost', .7], ['t_hanging_cage', 1.6]] },
-  open: { veil: .10, back: [['h_dead_tree', 3, [.9, 1.3], 2.3, .5], ['h_oak_crooked', 4, [.9, 1.35], 2.8, .9], ['p_raventree', .5, [.9, 1.1], 2.6, .8], ['p_crag_b', .7, [.5, .9], 1.6, .8], ['p_rock_b', 1.6, [.8, 1.3], 1.1, .9], ['p_briar', 1.6, [.7, 1], 1.7, 1.2], ['p_bramble_a', 1.6, [.9, 1.2], 1.4, 1]], front: [['p_tuft_a', 5, [1, 1.7], .35, .1], ['p_tuft_b', 4, [1, 1.6], .5, .1], ['p_bramble_b', 1.2, [.7, 1], .9, .6], ['p_rock_a', 1, [.6, 1], .8, .6], ['p_rock_c', 1.6, [.7, 1.2], .6, .5]], deep: [['h_oak_crooked', 4, [1, 1.5], 2.8, .9], ['h_dead_tree', 4, [1, 1.5], 2.4, .5], ['h_pine', 2, [.9, 1.3], 2.4, .6], ['p_rock_b', 1, [1, 1.6], 1.3, 1]], earth: (x, z, n) => s(.46, .62, n) },
+  open: { rail: [['h_low_wall', 2, 1], ['h_fence', 2, 1.28]], veil: .10, back: [['h_dead_tree', 3, [.9, 1.3], 2.3, .5], ['h_oak_crooked', 4, [.9, 1.35], 2.8, .9], ['p_raventree', .5, [.9, 1.1], 2.6, .8], ['p_crag_b', .7, [.5, .9], 1.6, .8], ['p_rock_b', 1.6, [.8, 1.3], 1.1, .9], ['p_briar', 1.6, [.7, 1], 1.7, 1.2], ['p_bramble_a', 1.6, [.9, 1.2], 1.4, 1]], front: [['p_tuft_a', 5, [1, 1.7], .35, .1], ['p_tuft_b', 4, [1, 1.6], .5, .1], ['p_bramble_b', 1.2, [.7, 1], .9, .6], ['p_rock_a', 1, [.6, 1], .8, .6], ['p_rock_c', 1.6, [.7, 1.2], .6, .5]], deep: [['h_oak_crooked', 4, [1, 1.5], 2.8, .9], ['h_dead_tree', 4, [1, 1.5], 2.4, .5], ['h_pine', 2, [.9, 1.3], 2.4, .6], ['p_rock_b', 1, [1, 1.6], 1.3, 1]], earth: (x, z, n) => s(.46, .62, n) },
   packs: [{ w: 5, of: [['hookjaw', 5, 7]] }, { w: 3, of: [['hookjaw', 3, 4], ['red_bailiff', 1, 2]] }, { w: 2.6, of: [['flayed_watchman', 2, 3], ['hookjaw', 2, 3]] }, { w: 2.4, from: .15, of: [['rope_piper', 1, 2], ['flayed_watchman', 1, 2]] }, { w: 2.4, from: .25, of: [['hook_pallbearer', 2, 2], ['rope_piper', 1, 1]] }, { w: 1.6, from: .4, of: [['wicker_porter', 2, 3], ['hook_pallbearer', 1, 1]] }, { w: 1.5, from: .5, of: [['red_bailiff', 3, 4]] }],
   inlay: (rm, X, Z, n, D, R) => 1 - s(1.1, 1.9, R + (n - .5) * 1.4), earth: (rm, X, Z, n, D) => s(.52, .66, n + (rm?.kind === 'camp' || rm?.kind === 'pikes' ? .10 : 0)),
   dress: {
@@ -42,10 +42,10 @@ const gallows = {
 
 // ------------------------------------------------------------------------------------------------ the Weeping Orchard: apple trees planted in people
 const orchard = {
-  name: 'orchard', first: 'stile', last: 'heartwood', side: 5, grid: 6, path: [9, 12], span: [4, 6], wide: 1, floors: ['grass', 'mud', 'leaves'], scale: [4.5, 4, 4.5], brick: 'cliff', bright: 1.7, mote: [.9, .7, .2], mood: 'orchard',
+  name: 'orchard', first: 'stile', last: 'heartwood', side: 5, grid: 6, path: [9, 12], span: [4, 6], wide: 1, floors: ['grass', 'mud', 'leaves'], scale: [4.5, 4, 4.5], brick: 'cliff', rail: 'hex', railScale: 9, railBright: 2.1, bright: 1.7, mote: [.9, .7, .2], mood: 'orchard',
   rooms: ['trees', 'press', 'apiary', 'mandrakes', 'cellar', 'dovecote', 'trees', 'maze', 'scarecrow'], walls: [], posts: [], postsBroken: [], breaks: ['t_barrel', 'h_sacks', 't_clay_jar', 't_crate'], chest: 't_chest', road: 1, lamps: LAMPS,
   wayside: { every: 7, off: 2.8, r: .7, solid: .3, of: [['h_fence', 5], ['h_lamp_post', 2], ['h_low_wall', 2], ['p_flowers', 1.2], ['h_thorn_bush', 1.4], ['p_mandrake', .8], ['h_trough', .5]] },
-  open: { veil: .10, back: [['h_oak_crooked', 2.6, [.6, .9], 2.2, .8], ['t_wall_hedge', 1.3, [.8, 1], 2.6, 1.9], ['h_willow', 1.6, [.8, 1.1], 2.4, .7], ['h_birch', 1.4, [.8, 1.1], 1.8, .5], ['p_bramble_a', 2.4, [.9, 1.3], 1.4, 1], ['h_thorn_bush', 2.4, [.9, 1.4], 1.1, .8], ['p_briar', 1.4, [.7, 1], 1.7, 1.2]], front: [['p_wheat', 5, [.8, 1.25], .45, .1], ['p_tuft_b', 5, [1.1, 1.8], .45, .1], ['p_tuft_a', 4, [1.2, 1.8], .35, .1], ['p_flowers', .7, [.7, 1], .8, .5], ['h_thorn_bush', .8, [.7, 1], .9, .7]], deep: [['h_oak_crooked', 4, [.9, 1.3], 2.6, .8], ['h_willow', 3, [1, 1.4], 2.6, .7], ['h_birch', 2, [1, 1.4], 2, .5], ['p_briar', 1.4, [.9, 1.3], 1.8, 1.2]], earth: (x, z, n) => s(.56, .68, n) },
+  open: { rail: [['h_fence', 2, 1.28], ['h_low_wall', 2, 1]], veil: .10, back: [['h_oak_crooked', 2.6, [.6, .9], 2.2, .8], ['t_wall_hedge', 1.3, [.8, 1], 2.6, 1.9], ['h_willow', 1.6, [.8, 1.1], 2.4, .7], ['h_birch', 1.4, [.8, 1.1], 1.8, .5], ['p_bramble_a', 2.4, [.9, 1.3], 1.4, 1], ['h_thorn_bush', 2.4, [.9, 1.4], 1.1, .8], ['p_briar', 1.4, [.7, 1], 1.7, 1.2]], front: [['p_wheat', 5, [.8, 1.25], .45, .1], ['p_tuft_b', 5, [1.1, 1.8], .45, .1], ['p_tuft_a', 4, [1.2, 1.8], .35, .1], ['p_flowers', .7, [.7, 1], .8, .5], ['h_thorn_bush', .8, [.7, 1], .9, .7]], deep: [['h_oak_crooked', 4, [.9, 1.3], 2.6, .8], ['h_willow', 3, [1, 1.4], 2.6, .7], ['h_birch', 2, [1, 1.4], 2, .5], ['p_briar', 1.4, [.9, 1.3], 1.8, 1.2]], earth: (x, z, n) => s(.56, .68, n) },
   packs: [{ w: 5, of: [['graft_man', 5, 7]] }, { w: 3, of: [['root_crawler', 3, 4], ['graft_man', 2, 3]] }, { w: 2.6, of: [['thorn_midwife', 1, 1], ['graft_man', 4, 5]] }, { w: 2.2, from: .15, of: [['pruner', 2, 3], ['graft_man', 1, 3]] }, { w: 2, from: .3, of: [['press_brute', 1, 2], ['root_crawler', 2, 3]] }, { w: 1.8, from: .4, of: [['thorn_midwife', 2, 2], ['press_brute', 1, 1], ['pruner', 1, 1]] }, { w: 1.4, from: .5, of: [['wicker_porter', 2, 3], ['root_crawler', 2, 3]] }],
   inlay: (rm, X, Z, n, D, R) => Math.max(1 - s(1.2, 2.2, R), rm?.kind === 'trees' ? .8 * s(.5, .7, n) : 0), earth: (rm, X, Z, n, D) => s(.58, .70, n + (rm?.kind === 'press' || rm?.kind === 'mandrakes' ? .14 : 0)),
   dress: {
@@ -64,7 +64,7 @@ const orchard = {
 
 // ------------------------------------------------------------------------------------------------ the Charnel Vaults: the dead, sorted by an owner who is still sorting
 const charnel = {
-  name: 'charnel', first: 'stair', last: 'loomhall', side: 7, grid: 6, path: [10, 13], span: [3, 6], wide: .55, floors: ['flags', 'bones', 'planks'], scale: [4, 3.4, 3], brick: 'ashlar', bright: 1.5, mote: [.75, .7, .6],
+  name: 'charnel', first: 'stair', last: 'loomhall', side: 7, grid: 6, path: [10, 13], span: [3, 6], wide: .55, floors: ['flags', 'bones', 'planks'], scale: [4, 3.4, 3], brick: 'ashlar', rail: 'coping', bright: 1.5, mote: [.75, .7, .6],
   rooms: ['shelves', 'caskets', 'loom', 'tally', 'ossuary', 'embalm', 'shelves', 'mourning'], pillar: 't_column_skulls', heaps: ['t_bone_pile', 't_rubble_a'],
   walls: [{ m: 't_wall_coffins', w: 4 }, { m: 't_wall_plain', w: 2.6, cut: true }, { m: 't_wall_bones', w: 2.4, rooms: ['ossuary', 'loom'] }, { m: 't_wall_niche', w: 2 }, { m: 't_wall_skulls', w: .8, rooms: ['ossuary'], glow: L([1, .5, .2], 7, 5, { flick: .2 }) }],
   posts: [['t_buttress', 4], ['t_column_skulls', 2.4], ['t_column', 1]], postsBroken: ['t_column_broken', 't_column_stump'], torch: { m: 't_wall_torch', l: { ...FIRE, c: [1, .55, .22], p: 20 } }, breaks: ['t_urn', 'p_urns', 't_clay_jar', 't_crate'], chest: 't_chest', lamps: LAMPS,
@@ -85,7 +85,7 @@ const charnel = {
 
 // ------------------------------------------------------------------------------------------------ the Skull-Lined Catacombs: an army nobody told to lie down
 const catacombs = {
-  name: 'catacombs', first: 'landing', last: 'barrow', side: 8, grid: 7, path: [12, 16], span: [3, 4], wide: .42, floors: ['graves', 'dirt', 'bones'], scale: [4, 3.4, 3], brick: 'cliff', drop: 'cliff', bright: 1.5, mote: [.4, .8, .7],
+  name: 'catacombs', first: 'landing', last: 'barrow', side: 8, grid: 7, path: [12, 16], span: [3, 4], wide: .42, floors: ['graves', 'dirt', 'bones'], scale: [4, 3.4, 3], brick: 'ashlar', rail: 'coping', bright: 1.5, mote: [.4, .8, .7],
   rooms: ['ferry', 'armoury', 'pit', 'tombs', 'candles', 'warband', 'tombs', 'idol'], pillar: 'p_crag_b', heaps: ['t_bone_pile', 'p_rock_c'],
   walls: [{ m: 't_wall_skulls', w: 5, glow: L([.25, .95, .72], 7, 5) }, { m: 't_wall_rock', w: 3 }, { m: 't_wall_bones', w: 3 }, { m: 't_wall_root', w: 1.1 }],
   posts: [['t_column_skulls', 4], ['p_stal_a', 2.2], ['t_column_roots', 1.4]], postsBroken: ['p_stal_b', 't_column_broken'], torch: { m: 't_wall_torch', l: { ...FIRE, p: 17 } }, breaks: ['t_urn', 't_clay_jar', 'p_urns', 't_offering_box'], chest: 't_chest', lamps: { ...LAMPS, t_brazier: [lamp(1.55, L([.18, .95, .68], 32, 10, { flick: .22 }))] },
@@ -109,7 +109,7 @@ const necropolis = {
   name: 'necropolis', first: 'lychgate', last: 'moonpit', side: 5, grid: 6, path: [9, 12], span: [4, 6], wide: 1, floors: ['grass', 'graves', 'cobble'], scale: [4.5, 4, 3], brick: 'ashlar', bright: 1.8, mote: [.45, .6, 1],
   rooms: ['graves', 'mausoleum', 'angels', 'charon', 'graves', 'vigil', 'poets', 'open'], walls: [], posts: [], postsBroken: [], breaks: ['t_urn', 'p_urns', 't_offering_box', 't_clay_jar'], chest: 't_chest', road: 1, lamps: { ...LAMPS, h_lamp_post: [lamp(2.7, L([.42, .62, 1], 24, 9, { halo: 1.2 }))] },
   wayside: { every: 6.5, off: 2.9, r: .7, solid: .35, of: [['t_gravestone', 5], ['h_lamp_post', 2.4], ['h_low_wall', 2], ['t_urn', 1], ['t_weeper_statue', .8], ['p_flowers', 1]] },
-  open: { veil: .10, back: [['t_wall_mausoleum', 2, [.72, .86], 2.5, 1.9], ['h_dead_tree', 1.8, [.8, 1.2], 2.2, .5], ['h_willow', 1.6, [.9, 1.2], 2.4, .7], ['t_angel_statue', 1, [1, 1.35], 1.2, .8], ['t_column_broken', 1, [.8, 1], .9, .6], ['t_gravestone', 4, [.9, 1.4], .9, .5], ['t_wall_hedge', .7, [.7, .9], 2.5, 1.8]], front: [['t_gravestone', 3, [.7, 1.1], .8, .5], ['p_tuft_a', 5, [1, 1.6], .35, .1], ['p_tuft_b', 4, [1, 1.6], .5, .1], ['h_low_wall', .8, [.8, 1], 1.2, .9], ['p_rock_c', 1, [.6, 1], .6, .5]], deep: [['h_dead_tree', 3, [1, 1.5], 2.4, .5], ['h_willow', 2, [1, 1.4], 2.6, .7], ['t_wall_mausoleum', 1.6, [.8, 1], 2.7, 1.9], ['t_gravestone', 5, [1, 1.6], 1, .5], ['t_angel_statue', 1, [1.2, 1.7], 1.4, .8]], earth: (x, z, n) => s(.54, .66, n) },
+  open: { rail: 'iron', veil: .10, back: [['t_wall_mausoleum', 2, [.72, .86], 2.5, 1.9], ['h_dead_tree', 1.8, [.8, 1.2], 2.2, .5], ['h_willow', 1.6, [.9, 1.2], 2.4, .7], ['t_angel_statue', 1, [1, 1.35], 1.2, .8], ['t_column_broken', 1, [.8, 1], .9, .6], ['t_gravestone', 4, [.9, 1.4], .9, .5], ['t_wall_hedge', .7, [.7, .9], 2.5, 1.8]], front: [['t_gravestone', 3, [.7, 1.1], .8, .5], ['p_tuft_a', 5, [1, 1.6], .35, .1], ['p_tuft_b', 4, [1, 1.6], .5, .1], ['h_low_wall', .8, [.8, 1], 1.2, .9], ['p_rock_c', 1, [.6, 1], .6, .5]], deep: [['h_dead_tree', 3, [1, 1.5], 2.4, .5], ['h_willow', 2, [1, 1.4], 2.6, .7], ['t_wall_mausoleum', 1.6, [.8, 1], 2.7, 1.9], ['t_gravestone', 5, [1, 1.6], 1, .5], ['t_angel_statue', 1, [1.2, 1.7], 1.4, .8]], earth: (x, z, n) => s(.54, .66, n) },
   packs: [{ w: 4, of: [['night_wraith', 4, 5]] }, { w: 3, of: [['mourner', 3, 4], ['night_wraith', 1, 2]] }, { w: 2.8, of: [['tomb_shield', 1, 2], ['night_wraith', 2, 3]] }, { w: 2.4, from: .1, of: [['talon_monk', 3, 4]] }, { w: 2.2, from: .2, of: [['pale_dowager', 1, 2], ['tomb_shield', 1, 2]] }, { w: 2, from: .3, of: [['grave_lord', 1, 1], ['talon_monk', 2, 2]] }, { w: 1.4, from: .5, of: [['grave_lord', 2, 2], ['pale_dowager', 1, 1]] }],
   inlay: (rm, X, Z, n, D, R) => Math.max(1 - s(1.5, 2.1, R + (n - .5)), rm?.kind === 'moonpit' && Math.hypot(X - rm.cx, Z - rm.cz) < 8 + n * 2 ? 1 : 0), earth: (rm, X, Z, n, D) => s(.54, .66, n + (rm?.kind === 'graves' || rm?.kind === 'open' ? .08 : 0)),
   dress: {
@@ -127,7 +127,7 @@ const necropolis = {
 
 // ------------------------------------------------------------------------------------------------ the Desecrated Cathedral: the windows show your own death, in good colours
 const cathedral = {
-  name: 'cathedral', first: 'porch', last: 'chancel', side: 6, grid: 6, path: [10, 13], span: [4, 6], wide: .9, floors: ['marble', 'flags', 'mosaic'], scale: [5, 4, 3], brick: 'ashlar', bright: .62, mote: [1, .7, .3],
+  name: 'cathedral', first: 'porch', last: 'chancel', side: 6, grid: 6, path: [10, 13], span: [4, 6], wide: .9, floors: ['marble', 'flags', 'mosaic'], scale: [5, 4, 3], brick: 'ashlar', rail: 'baluster', railBright: 2.3, bright: .62, mote: [1, .7, .3],
   rooms: ['nave', 'choir', 'chapel', 'baptistery', 'nave', 'reliquary', 'organ', 'confession', 'feast'],
   walls: [{ m: 't_wall_rose', w: 3.4, glow: L([1, .14, .24], 24, 9, { flick: .04, soft: .35, halo: 1.8 }) }, { m: 't_wall_arcade', w: 4 }, { m: 't_wall_window', w: 2, glow: L([.95, .16, .10], 24, 9, { flick: .05, soft: .35, halo: 1.6 }) }, { m: 't_wall_relief', w: 1.8 }, { m: 't_wall_niche', w: 1.2 }],
   posts: [['t_column', 5], ['t_buttress', 3]], postsBroken: ['t_column_broken', 't_column'], torch: { m: 't_wall_torch', l: { ...CANDLE, p: 18, r: 8, fire: 1 } }, breaks: ['t_urn', 't_offering_box', 't_clay_jar', 't_crate'], chest: 't_chest', lamps: LAMPS,
@@ -149,7 +149,7 @@ const cathedral = {
 
 // ------------------------------------------------------------------------------------------------ the Fungal Grotto: blue light, soft floors, and a wedding dress made of gills
 const fungal = {
-  name: 'fungal', first: 'mouth', last: 'bridal', side: 6, grid: 6, path: [9, 12], span: [3, 6], wide: .7, floors: ['mud', 'mycelium', 'bones'], scale: [4, 3.6, 3], brick: 'cliff', bright: 1.3, bump: .4, mote: [.2, 1.2, .9],
+  name: 'fungal', first: 'mouth', last: 'bridal', side: 6, grid: 6, path: [9, 12], span: [3, 6], wide: .7, floors: ['mud', 'mycelium', 'bones'], scale: [4, 3.6, 3], brick: 'cliff', rail: 'rock', bright: 1.3, bump: .4, mote: [.2, 1.2, .9],
   rooms: ['caps', 'brood', 'still', 'eggs', 'roots', 'pool', 'caps', 'hearts'], pillar: 'p_crag_a', heaps: ['p_rock_c', 'p_stal_b'],
   walls: [{ m: 't_wall_fungus', w: 5, glow: { ...TEAL, p: 8, r: 5.5 } }, { m: 't_wall_rock', w: 3.4 }, { m: 't_wall_root', w: 2.6 }], posts: [['p_stal_a', 5], ['p_crag_b', 1.2], ['t_column_roots', .8]], postsBroken: ['p_stal_b', 'p_stal_a'],
   torch: null, breaks: ['p_broodsac', 't_clay_jar', 't_urn', 'p_urns'], chest: 't_chest', lamps: { ...LAMPS, p_stal_b: undefined },
@@ -170,7 +170,7 @@ const fungal = {
 
 // ------------------------------------------------------------------------------------------------ the Infernal Forge: they make weapons out of the losers
 const forge = {
-  name: 'forge', first: 'gatehouse', last: 'anvil', side: 6, grid: 6, path: [10, 13], span: [4, 6], wide: .45, floors: ['basalt', 'iron', 'iron'], scale: [4.5, 4, 3.2], brick: 'cliff', bright: 1.7, mote: [3, .7, .1],
+  name: 'forge', first: 'gatehouse', last: 'anvil', side: 6, grid: 6, path: [10, 13], span: [4, 6], wide: .45, floors: ['basalt', 'iron', 'iron'], scale: [4.5, 4, 3.2], brick: 'cliff', rail: 'hex', railScale: 9, railBright: 2.1, bright: 1.7, mote: [3, .7, .1],
   rooms: ['smelter', 'track', 'anvils', 'gears', 'roast', 'armour', 'smelter', 'kennel'], pillar: 'p_crag_b', heaps: ['p_ash_a', 'p_rock_c'],
   walls: [{ m: 't_wall_foundry', w: 4.6, glow: { ...EMBER, p: 20, r: 8 } }, { m: 't_wall_basalt', w: 4, glow: { ...EMBER, p: 12, r: 6 } }, { m: 't_wall_rock', w: 1.4 }], posts: [['p_ash_crag', 3], ['t_buttress', 3], ['t_column_broken', .8]], postsBroken: ['p_ash_a', 'p_basalt'],
   torch: { m: 't_wall_torch', l: { ...FIRE, p: 30 } }, breaks: ['t_crate', 't_barrel', 'p_oil', 'h_sacks'], chest: 't_chest', lamps: LAMPS,
@@ -191,7 +191,7 @@ const forge = {
 
 // ------------------------------------------------------------------------------------------------ the Frozen Ossuary: the dead are kept fresh here, for later
 const frozen = {
-  name: 'frozen', first: 'thaw', last: 'mere', side: 6, grid: 6, path: [10, 13], span: [3, 6], wide: .6, floors: ['snow', 'ice', 'graves'], scale: [4.5, 5, 3.6], brick: 'cliff', bright: .88, mote: [.7, .95, 1.3],
+  name: 'frozen', first: 'thaw', last: 'mere', side: 6, grid: 6, path: [10, 13], span: [3, 6], wide: .6, floors: ['snow', 'ice', 'graves'], scale: [4.5, 5, 3.6], brick: 'ashlar', rail: 'merlon', snow: true, bright: .88, mote: [.7, .95, 1.3],
   rooms: ['pantry', 'fangs', 'mirrors', 'antlers', 'whales', 'larder', 'pantry', 'chapel'], pillar: 'p_ice_crag', heaps: ['p_snow_a', 'p_ice_b'],
   walls: [{ m: 't_wall_frozen', w: 4, glow: { ...ICE, p: 9, r: 6 } }, { m: 't_wall_ice', w: 4, glow: { ...ICE, p: 12, r: 6.5 } }, { m: 't_wall_bones', w: 2 }], posts: [['p_ice_a', 5], ['p_ice_crag', 1.4], ['p_snow_b', 1.6]], postsBroken: ['p_ice_b', 'p_snow_a'],
   torch: { m: 't_wall_torch', l: L([.35, .65, 1], 16, 8, { flick: .2 }) }, breaks: ['t_urn', 'p_urns', 't_crate', 't_clay_jar'], chest: 't_chest', lamps: LAMPS,

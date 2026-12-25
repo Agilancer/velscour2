@@ -31,6 +31,7 @@ python3 -m http.server 8123                       # from the repo root, then htt
 node tools/tests/syntax.mjs                       # seconds: every module parses, every import exists
 node tools/tests/world.mjs                        # every area and scenario of the first game has a home
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
+node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any
 node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)

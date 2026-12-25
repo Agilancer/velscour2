@@ -1,0 +1,77 @@
+// A body on the stage: model, rig, clothes, what it holds, and everything that can happen to flesh. Bodies are pooled: a dead husk becomes the next one.
+import * as THREE from 'three';
+import { loadGLB, instance } from '../core/glb.js';
+import { modelMaterial, surface } from '../render/surface.js';
+import { Outfit, subset } from '../core/outfit.js';
+import { Rig } from '../anim/rig.js';
+import { CREATURES } from '../anim/creatures.js';
+import { HEROES, FOLK } from '../anim/heroes.js';
+import { arm } from '../anim/arms.js';
+import { KIT_HANDS } from '../data/hands.js';
+
+export const REG = { torso: 1, head: 2, armL: 4, armR: 8, legL: 16, legR: 32, gear: 64, extra: 128, all: 255 };
+const V = THREE.Vector3, v1 = new V(), v2 = new V(), m4 = new THREE.Matrix4();
+export const ASSETS = { base: '', tex: 1024, lod: 0 };
+export const load = (n) => loadGLB(`${ASSETS.base}assets/models/${n}.glb`, { maxTex: ASSETS.tex, aniso: 2 });
+
+/** The triangles of some regions of a model at some level of detail; shares the vertices. */
+export function cutGeo(model, mask, lod = 0) {
+  const c = model.geos ||= {}, key = mask + ':' + lod; if (c[key]) return c[key]; const G = model.geo, I = G.index.array, X = model.extras, [a, n] = X.lods ? X.lods[Math.min(lod, 2)] : (lod && X.wholeLow) || X.whole || [0, I.length], g = new THREE.BufferGeometry(); for (const k in G.attributes) g.setAttribute(k, G.attributes[k]); g.boundingBox = G.boundingBox; g.boundingSphere = G.boundingSphere;
+  if (mask === 255) { g.setIndex(G.index); g.setDrawRange(a, n); g.lod = [a, n]; g.low = X.lods ? X.lods[2] : X.wholeLow || [a, n]; } else { const R = G.attributes.region.array, S = G.attributes.region.itemSize, out = []; for (let i = a; i < a + n; i += 3) { const x = R[I[i] * S], y = R[I[i + 1] * S], z = R[I[i + 2] * S], r = y === z ? y : x; if (mask & (1 << r)) out.push(I[i], I[i + 1], I[i + 2]); } g.setIndex(new THREE.BufferAttribute(new I.constructor(out), 1)); g.lod = [0, out.length]; g.low = g.lod; }
+  return (c[key] = g);
+}
+/** Where each region's middle is in the rest pose, how big it is, and the bone that carries it. */
+function regions(model) {
+  if (model.regs) return model.regs; const G = model.geo, R = G.attributes.region, P = G.attributes.position, J = G.attributes.skinIndex, W = G.attributes.skinWeight, out = Array.from({ length: 8 }, () => ({ n: 0, c: new V(), w: {}, r: 0 })); for (let i = 0; i < P.count; i += 3) { const o = out[R.array[i * R.itemSize]]; if (!o) continue; o.n++; o.c.x += P.getX(i); o.c.y += P.getY(i); o.c.z += P.getZ(i); const j = J.array[i * 4]; o.w[j] = (o.w[j] || 0) + W.getX(i); }
+  for (const o of out) if (o.n) { o.c.divideScalar(o.n); let b = 0, m = -1; for (const j in o.w) if (o.w[j] > m) { m = o.w[j]; b = +j; } o.bone = b; } for (let i = 0; i < P.count; i += 7) { const o = out[R.array[i * R.itemSize]]; if (o?.n) o.r = Math.max(o.r, Math.min(.5, v1.fromBufferAttribute(P, i).distanceTo(o.c) * .55)); } return (model.regs = out);
+}
+const shadowLow = (m) => { m.onBeforeShadow = function (R, o, c, s, g) { if (g.low) g.setDrawRange(g.low[0], g.low[1]); }; m.onAfterShadow = function (R, o, c, s, g) { if (g.lod) g.setDrawRange(g.lod[0], g.lod[1]); }; };
+
+export class Body {
+  constructor(name, model, def, { lod = 0, outfit = false } = {}) {
+    this.name = name; this.model = model; this.def = def; this.lod = lod; this.mats = []; this.mask = 255; const mat = this.material(model); this.o = instance(model, mat); const M = this.o.mesh; M.castShadow = M.receiveShadow = true; this.root = this.o.root; this.u = mat.userData.u;
+    if (outfit) this.outfit = new Outfit(this.o, model, (m) => this.material(m), lod > 0); if (!outfit) M.geometry = cutGeo(model, 255, lod); shadowLow(M);
+    if (model.bones.length > 1) this.rig = new Rig(this.o, def, model); this.height = model.height; this.st = { x: 0, y: 0, z: 0, yaw: 0, scale: 1, vx: 0, vz: 0, look: null }; this.w = 0; this.hands = {};
+  }
+  material(m) { const f = this.mats[0]?.userData.u, mat = modelMaterial(m, { wounds: true, wrap: true, uniforms: f }); this.mats.push(mat); return mat; }
+  set(k, v) { const u = this.u[k]; if (u.value?.set && typeof v === 'object') u.value.set(...v); else if (u.value?.setRGB) u.value.setRGB(...v); else u.value = v; }
+  tint(c, k = 1) { this.u.uTint.value.setRGB(c[0] * k, c[1] * k, c[2] * k); }
+  flash(c = [1.6, 1.3, 1.1], a = .7) { this.u.uFlash.value.set(c[0], c[1], c[2], a); }
+  /** Dress a hero: worn = {slot: suit model}. */
+  dress(worn) { const O = this.outfit; O.worn = {}; for (const s in worn) if (worn[s]) O.worn[s] = worn[s]; O.apply(); O.each((k) => { shadowLow(k); k.castShadow = k.receiveShadow = true; }); }
+  /** Put models in hands: {R, L, back}: {model, scale}. */
+  hold(h, kind) { for (const k in this.hands) this.hands[k]?.removeFromParent(); this.hands = {}; for (const k in h) { if (!h[k]) continue; const g = h[k].model, m = new THREE.Mesh(cutGeo(g, 255, this.lod), this.material(g)); shadowLow(m); m.scale.setScalar(h[k].scale || 1); m.castShadow = m.receiveShadow = true; m.userData.top = g.geo.boundingBox.max.y; m.userData.g = g; this.hands[k] = m; } this.arms = arm(this.o, this.rig, this.hands, kind); return this; }
+  /** Two points of the blade in the world, for its trail. */
+  blade(side, a, b) { const m = this.hands[side] || this.hands.R; if (!m) return false; m.updateWorldMatrix(true, false); const t = m.userData.top; a.set(0, t * .45, 0).applyMatrix4(m.matrixWorld); b.set(0, t, 0).applyMatrix4(m.matrixWorld); return true; }
+  update(dt) { const f = this.u.uFlash.value; if (f.w > 0) f.w = Math.max(0, f.w - dt * 7); if (this.rig) { this.rig.update(dt, this.st); if (this.arms) this.arms.update(dt); } else { const s = this.st; this.root.position.set(s.x, s.y, s.z); this.root.rotation.set(s.pitch || 0, s.yaw, s.roll || 0, 'YXZ'); this.root.scale.setScalar(s.scale); } }
+  at(bone, out = new V()) { return this.rig ? this.rig.at(bone, out) : out.set(this.st.x, this.st.y + this.height * .5 * this.st.scale, this.st.z); }
+  /** Tear a hole: which bone, from which side (world direction the blow came along), how wide. */
+  wound(bone, dx, dz, r) { const R = this.rig, i = R?.id[bone]; if (i === undefined) return; const c = Math.cos(this.st.yaw), s = Math.sin(this.st.yaw), lx = -(dx * c - dz * s), lz = -(dx * s + dz * c), w = this.u.uWound.value[this.w++ % 4], k = this.height * .055; w.set(R.rw[i * 3] + lx * k + (Math.random() - .5) * .1, R.rw[i * 3 + 1] + (Math.random() - .2) * .16, R.rw[i * 3 + 2] + lz * k, r); }
+  /** Make everything whole again. */
+  heal() { const u = this.u; for (const w of u.uWound.value) w.set(0, 0, 0, 0); u.uBlood.value = u.uIce.value = u.uGone.value = 0; u.uFlash.value.w = 0; u.uTint.value.setRGB(0, 0, 0); u.uEdge.value.setRGB(1, .25, .04); u.uRimK.value = 1.5; this.mask = 255; const M = this.o.mesh; M.visible = true; if (!this.outfit) { M.geometry = cutGeo(this.model, 255, this.lod); M.material = this.mats[0]; } if (this.rig) { this.rig.layers.length = 0; this.rig.k.fill(0); this.rig.sc.fill(1); this.rig.spr.forEach((s) => (s.on = false)); this.rig.moveW = this.rig.run = 0; this.rig.st.yaw0 = undefined; } this.fled = false; }
+  get flesh() { if (!this._f) { const m = this._f = modelMaterial(this.model, { wounds: true, flesh: true, uniforms: this.u }); this.mats.push(m); } return this._f; }
+  /** Take regions off; returns loose pieces for Gibs, still where they were. */
+  sever(mask) {
+    const out = [], regs = regions(this.model); mask &= this.mask; this.root.updateMatrixWorld(true); const sk = this.o.mesh.skeleton;
+    for (let i = 0; i < 8; i++) { if (!(mask & (1 << i)) || !regs[i].n) continue; const g = cutGeo(this.model, 1 << i, Math.min(2, this.lod + 1)); if (g.index.count < 12) continue; const m = new THREE.SkinnedMesh(g, this.flesh); m.bindMode = 'detached'; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true; m.matrixAutoUpdate = false; const c = regs[i].c.clone().applyMatrix4(sk.boneInverses[regs[i].bone]).applyMatrix4(sk.bones[regs[i].bone].matrixWorld); out.push({ mesh: m, c, r: Math.max(.08, regs[i].r * .5) * this.st.scale, region: i, own: null }); }
+    this.mask &= ~mask; if (!this.mask || mask === 255) this.o.mesh.visible = false; else { this.o.mesh.geometry = cutGeo(this.model, this.mask, this.lod); this.o.mesh.material = this.flesh; } return out;
+  }
+  /** The skeleton as it is now, so that a limb keeps its pose while the rest of the body goes on falling. */
+  freeze(pieces) { const sk = this.o.mesh.skeleton; sk.update(); const f = new THREE.Skeleton(sk.bones, sk.boneInverses); f.update(); f.update = () => {}; for (const p of pieces) { p.mesh.skeleton = f; p.own = f; } return pieces; }
+}
+
+export class Wardrobe {                                                       // where bodies come from and go back to
+  constructor(stage) { this.stage = stage; this.free = {}; this.ready = {}; }
+  async fetch(names) { await Promise.all(names.map(async (n) => { this.ready[n] ||= await load(n); })); }
+  has(n) { return !!this.ready[n]; }
+  take(name, def, opts = {}) { const L = this.free[name] ||= [], b = L.pop() || new Body(name, this.ready[name], def || CREATURES[name] || FOLK, { lod: opts.lod ?? Math.min(2, this.stage.Q.lod + 1), ...opts }); b.heal(); this.stage.S.add(b.root); b.root.visible = true; return b; }
+  give(b) { b.root.removeFromParent(); (this.free[b.name] ||= []).push(b); }
+  /** A hero in full dress. gear: {helm: item...}; items name a class and a suit. */
+  async hero(cls, gear = {}) {
+    const { SUITS } = await import('../data/items.js'), own = `${cls}_${SUITS[cls][0]}`, K = KIT_HANDS[cls], names = [own]; for (const s in gear) if (gear[s]?.suit) names.push(`${gear[s].cls}_${gear[s].suit}`); await this.fetch(names); const b = new Body(own, this.ready[own], HEROES[cls], { lod: this.stage.Q.lod ? 1 : 0, outfit: true }); b.cls = cls; b.u.uRimK.value = 2.1; await this.dress(b, gear); return b;
+  }
+  async dress(b, gear) {
+    const K = KIT_HANDS[b.cls], worn = {}, need = []; for (const s of ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots']) if (gear[s]?.suit) need.push(`${gear[s].cls}_${gear[s].suit}`); const w = gear.weapon?.model || K.show[0], off = K.twin ? gear.offhand?.model || w : gear.offhand?.model || K.show[1], back = K.back ? gear.offhand?.model || K.show[2] : null; for (const n of [w, K.back || K.mainKind === 'lute' ? null : off, back]) if (n) need.push('w_' + n); await this.fetch(need).catch(() => {});
+    for (const s in gear) if (gear[s]?.suit) worn[s] = this.ready[`${gear[s].cls}_${gear[s].suit}`]; b.dress(worn); const g = (n, scale) => (n && this.ready['w_' + n] ? { model: this.ready['w_' + n], scale } : null); b.hold({ R: g(w, K.scale), L: K.back || K.mainKind === 'lute' ? null : g(off, K.scaleL ?? (K.twin ? K.scale : 1)), back: g(back, 1) }, K.off); return b;
+  }
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#17171b;position:relative}canvas{display:block}b{position:absolute;color:#fff;font:600 13px system-ui;text-shadow:0 0 3px #000,0 0 3px #000}</style>
+<script type="importmap">{"imports":{"three":"/ext/velscourtactics/vendor/three/three.module.js"}}</script>
+<script type="module">
+// Models of the sister repos as they are, before anything is taken: ?m=url,url&cell=230x260&cols=8&yaw=-25
+import * as THREE from 'three'; import { GLTFLoader } from '/ext/velscourtactics/vendor/three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), M = q.get('m').split(','), [w, h] = (q.get('cell') || '230x260').split('x').map(Number), cols = +(q.get('cols') || 8), rows = Math.ceil(M.length / cols), yaw = +(q.get('yaw') || -25) * Math.PI / 180;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(w * cols, h * rows); document.body.append(R.domElement); R.setScissorTest(true); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.25;
+const E = new THREE.Scene(), ball = (c, k, s, ...p) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: 2 })); m.position.set(...p); E.add(m); }; ball('#1b1d26', 1, 14, 0, 0, 0); ball('#c4d2ee', 9, 2.6, -6, 5, 3); ball('#ffa050', 11, 1.8, 6, 1, 5); ball('#7ea2ff', 6, 2, 3, 4, -7);
+const S = new THREE.Scene(); S.background = new THREE.Color('#1c1c21'); S.environment = new THREE.PMREMGenerator(R).fromScene(E, .03).texture; for (const [c, k, ...p] of [['#ffe6c4', 2.6, 2.5, 4, 4], ['#8fb0ff', 2.4, -3, 3, -4]]) { const l = new THREE.DirectionalLight(c, k); l.position.set(...p); S.add(l); }
+const C = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 400), L = new GLTFLoader(); window.BAD = [];
+for (let i = 0; i < M.length; i++) {
+  const x = i % cols * w, y = (rows - 1 - (i / cols | 0)) * h, t = document.createElement('b'); t.textContent = M[i].split('/').pop().replace('.glb', ''); t.style.left = x + 5 + 'px'; t.style.top = (i / cols | 0) * h + 4 + 'px'; document.body.append(t);
+  try {
+    const g = await L.loadAsync(M[i]), G = new THREE.Group(); G.add(g.scene); G.rotation.set(.18, yaw, 0, 'XYZ'); S.add(G); const c = g.animations.find((a) => a.name === 'idle'); if (c) { const X = new THREE.AnimationMixer(g.scene); X.clipAction(c).play(); X.update(.1); } G.updateMatrixWorld(true);
+    const B = new THREE.Box3(), v = new THREE.Vector3(); g.scene.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; if (o.isSkinnedMesh) o.skeleton.update(); const P = o.geometry.attributes.position; for (let k = 0; k < P.count; k += 7) { o.getVertexPosition(k, v); B.expandByPoint(v.applyMatrix4(o.matrixWorld)); } });
+    const c0 = B.getCenter(new THREE.Vector3()), s = B.getSize(new THREE.Vector3()), H = Math.max(s.y, s.x * h / w) / 2 * 1.06; C.top = H; C.bottom = -H; C.right = H * w / h; C.left = -C.right; C.far = s.z * 4 + 40; C.position.set(c0.x, c0.y, c0.z + s.z * 2 + 10); C.updateProjectionMatrix();
+    R.setViewport(x, y, w, h); R.setScissor(x, y, w, h); R.render(S, C); S.remove(G); G.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) o.material[k]?.dispose(); } });
+  } catch (e) { BAD.push(M[i] + ' ' + e.message); }
+}
+window.READY = true;
+</script>

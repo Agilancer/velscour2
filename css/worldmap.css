@@ -1,0 +1,73 @@
+/* The world map screen (src/ui/worldmap.js). Every size is in px against a phone; the painting scales, the type does not. */
+@font-face { font-family: 'Grenze Gotisch'; font-weight: 600; font-display: swap; src: url(../assets/fonts/grenze-gotisch-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Cinzel; font-weight: 700; font-display: swap; src: url(../assets/fonts/cinzel-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; font-display: swap; src: url(../assets/fonts/alegreya-sans-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; font-display: swap; src: url(../assets/fonts/alegreya-sans-latin-700-normal.woff2) format('woff2'); }
+.wm { --tone: #d9a441; --ink: #f0e2c6; --dim: #b9a68a; --bone: #ffe9b8; --plate: #0d0807; --edge: #6b4a28;
+  position: absolute; inset: 0; overflow: hidden; background: #050303; color: var(--ink); font: 17px/1.42 'Alegreya Sans', 'Segoe UI', sans-serif; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.wm * { box-sizing: border-box; min-width: 0; }
+.wm [hidden] { display: none !important; }
+.wm button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+.wm :focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+.wm-view { position: absolute; inset: 0; touch-action: none; cursor: grab; } .wm-view.drag { cursor: grabbing; }
+.wm-sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.wm-sheet img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.wm-sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wm-fx, .wm-shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wm-shade { background: radial-gradient(ellipse 88% 86% at 50% 50%, transparent 58%, rgba(4,2,2,.62) 100%), linear-gradient(#050302 34px, #05030299 70px, transparent 124px); }
+.wm-veil { position: absolute; inset: 0; background: #050302; opacity: 0; pointer-events: none; transition: opacity .32s ease; } .wm-veil.on { opacity: 1; }
+/* roads: a dark bed, a gold line, and light travelling along it */
+.wm .bed { fill: none; stroke: #120804; stroke-opacity: .72; stroke-linecap: round; stroke-linejoin: round; } .wm .gold { fill: none; stroke: #f3c566; filter: drop-shadow(0 0 4px #ffb43c); stroke-linecap: round; stroke-linejoin: round; }
+.wm .run { fill: none; stroke: #fff4cf; stroke-linecap: round; animation: wm-run 2.6s linear infinite; } .wm .side { fill: none; stroke: #f0dcb4; stroke-opacity: .74; stroke-linecap: round; }
+@keyframes wm-run { to { stroke-dashoffset: -100; } }
+/* pins */
+.wm-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; }
+.wm-pin > button { position: absolute; width: 46px; height: 46px; left: -23px; top: -23px; display: grid; place-items: center; }
+.wm-pin svg { position: static; width: 34px; height: 34px; overflow: visible; filter: drop-shadow(0 2px 3px #000) drop-shadow(0 0 7px #000a); transition: transform .16s ease; }
+.wm-pin .seat { fill: #140b08; stroke: #c99f5b; stroke-width: 1.5; } .wm-pin .mark { fill: none; stroke: #f6dfae; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .wm-pin .mark.f { fill: #f6dfae; stroke: none; }
+.wm-pin.side svg { width: 27px; height: 27px; } .wm-pin.side .seat { stroke: #8d7350; }
+.wm-pin.town .seat { fill: #4a2c08; stroke: #ffd98c; } .wm-pin.arena .seat { fill: #5c0b08; stroke: #ff9a6b; } .wm-pin.arena svg { width: 42px; height: 42px; } .wm-pin.secret .seat { fill: #1b1030; stroke: #b890ff; stroke-dasharray: 3 2.4; }
+.wm-pin.ship .seat, .wm-pin.train .seat { fill: #0b2733; stroke: #7fd0e6; }
+.wm-pin b { position: absolute; top: 15px; left: 0; transform: translateX(-50%); font: 700 13px/1.12 Cinzel, Georgia, serif; text-align: center; width: max-content; max-width: 150px; color: #fff1d0; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 5px #000, 0 0 12px #000; pointer-events: none; text-wrap: balance; transition: opacity .15s; }
+.wm-pin.side b { font-size: 12px; color: #e2d0ae; top: 12px; } .wm-pin.arena b { top: 20px; color: #ffc3a3; } .wm-pin.mute b { opacity: 0; } .wm-pin.off { opacity: .22; }
+.wm-pin.on { z-index: 5; } .wm-pin.on svg { transform: scale(1.28); } .wm-pin.on b { opacity: 1; } .wm-pin.on::before { content: ''; position: absolute; width: 74px; height: 74px; left: -37px; top: -37px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--tone) 80%, transparent), transparent 66%); animation: wm-pulse 1.7s ease-in-out infinite; }
+@keyframes wm-pulse { 50% { transform: scale(1.3); opacity: .5; } }
+/* the lands on the continent */
+.wm-land { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; }
+.wm-land > button { position: absolute; transform: translate(-50%, -50%); padding: 7px 14px 8px; min-height: 46px; text-align: center; width: max-content; max-width: 172px; }
+.wm-land > button::before { content: ''; position: absolute; inset: -14px -26px; z-index: -1; background: radial-gradient(ellipse closest-side, #050202e6 20%, #05020299 55%, transparent); }
+.wm-land b { display: block; font: 600 25px/1 'Grenze Gotisch', Cinzel, serif; color: color-mix(in srgb, var(--tone) 52%, #fff6df); text-shadow: 0 2px 6px #000, 0 0 18px color-mix(in srgb, var(--tone) 60%, transparent); }
+.wm-land small { display: block; font: 700 13px/1.25 'Alegreya Sans', sans-serif; color: #ecd9b6; text-shadow: 0 1px 4px #000; }
+.wm-land > button:hover b { color: #fff; }
+/* top bar */
+.wm-top { position: absolute; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left)); display: flex; gap: 10px; align-items: flex-start; pointer-events: none; z-index: 6; }
+.wm-top > * { pointer-events: auto; }
+.wm-name { flex: 1; pointer-events: none; } .wm-name h1 { margin: 0; font: 600 clamp(27px, 7.4vmin, 46px)/.95 'Grenze Gotisch', Cinzel, serif; color: color-mix(in srgb, var(--tone) 40%, #fff4d8); text-shadow: 0 2px 10px #000, 0 0 26px color-mix(in srgb, var(--tone) 45%, transparent); }
+.wm-name p { margin: 4px 0 0; font-size: 15px; line-height: 1.25; color: #e6d3b1; text-shadow: 0 1px 4px #000, 0 0 8px #000; }
+.wm-b { height: 44px; min-width: 44px; padding: 0 13px !important; border: 1px solid var(--edge) !important; border-radius: 3px; background: linear-gradient(#2a1811f2, #110a07f2) !important; box-shadow: inset 0 1px 0 #ffdf9a26, 0 3px 10px #000a; font: 700 14px/1 Cinzel, serif !important; color: #f4dfb3 !important; display: inline-grid; place-items: center; white-space: nowrap; }
+.wm-b:hover { border-color: #c99f5b !important; } .wm-b svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* the card: a panel at the right on wide screens, a sheet at the foot on tall ones */
+.wm-card { position: absolute; z-index: 7; right: calc(14px + env(safe-area-inset-right)); top: calc(74px + env(safe-area-inset-top)); bottom: calc(14px + env(safe-area-inset-bottom)); width: min(364px, 44vw); display: flex; flex-direction: column; pointer-events: none; }
+.wm-plate { pointer-events: auto; max-height: 100%; display: flex; flex-direction: column; border: 1px solid var(--edge); border-radius: 4px; background: linear-gradient(170deg, color-mix(in srgb, var(--tone) 17%, #140c09f5), #0b0706f7 44%); box-shadow: 0 14px 44px #000c, inset 0 0 0 3px #0006, inset 0 1px 0 #ffdf9a33; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.wm-plate.gone { transform: translateX(26px); opacity: 0; pointer-events: none; }
+.wm-body { overflow-y: auto; overscroll-behavior: contain; padding: 15px 17px 16px; -webkit-mask: linear-gradient(#000 calc(100% - 22px), transparent); mask: linear-gradient(#000 calc(100% - 22px), transparent); touch-action: pan-y; }
+.wm-body h2 { margin: 0 34px 1px 0; font: 600 29px/1 'Grenze Gotisch', Cinzel, serif; color: #fff0cb; text-wrap: balance; } .wm-body .kind { margin: 0 0 9px; font-weight: 700; color: color-mix(in srgb, var(--tone) 66%, #fff); font-size: 15px; }
+.wm-body p { margin: 0 0 10px; } .wm-body dl { margin: 0 0 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; font-size: 16px; line-height: 1.3; } .wm-body dt { color: var(--dim); } .wm-body dd { margin: 0; color: #f7ead0; } .wm-body dd.lord { color: #ff9d7e; font-weight: 700; }
+.wm-body h3 { margin: 4px 0 4px; font: 700 14px/1.2 Cinzel, serif; color: #e8c98c; } .wm-body ul { margin: 0 0 10px; padding: 0; list-style: none; font-size: 16px; line-height: 1.32; } .wm-body li { padding: 2px 0; } .wm-body li i { font-style: normal; color: var(--dim); }
+.wm-body li button { text-align: left; color: #ffe3a6; text-decoration: underline; text-decoration-color: #ffe3a655; text-underline-offset: 3px; min-height: 30px; }
+.wm-foot { display: flex; gap: 8px; padding: 9px 12px 12px; } .wm-foot .wm-b { flex: 1 1 auto; padding: 0 9px !important; } .wm-foot .go { background: linear-gradient(#7c1a10, #3b0a07) !important; border-color: #d98a5a !important; color: #fff0cf !important; }
+.wm-x { position: absolute !important; right: 6px; top: 6px; width: 42px; height: 42px; display: grid; place-items: center; color: #d8c096 !important; } .wm-x svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+/* finding a place */
+.wm-find { position: absolute; z-index: 9; inset: 0; background: #080403; display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left)); }
+.wm-find .bar { display: flex; gap: 8px; max-width: 860px; width: 100%; margin: 0 auto 8px; } .wm-find input { flex: 1; height: 46px; font: 17px 'Alegreya Sans', sans-serif; color: #fff0cf; background: #1a100c; border: 1px solid var(--edge); border-radius: 3px; padding: 0 13px; } .wm-find input::placeholder { color: #a8947a; }
+.wm-chips { display: flex; gap: 6px; overflow-x: auto; max-width: 860px; width: 100%; margin: 0 auto 8px; padding-bottom: 5px; scrollbar-width: none; } .wm-chips .wm-b { flex: none; height: 40px; font-size: 13px !important; } .wm-chips .on { background: linear-gradient(#7c1a10, #3b0a07) !important; border-color: #d98a5a !important; }
+.wm-list { overflow-y: auto; flex: 1; max-width: 860px; width: 100%; margin: 0 auto; padding-bottom: 30px; touch-action: pan-y; } .wm-list button { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 8px 6px; border-bottom: 1px solid #3a281a; min-height: 52px; } .wm-list button:hover { background: #ffffff0a; }
+.wm-list b { display: block; font: 700 16px/1.2 Cinzel, serif; color: #ffe9bf; } .wm-list span { display: block; font-size: 15px; line-height: 1.25; color: #c3b090; } .wm-list em { font-style: normal; font-weight: 700; color: #ecd9b6; font-size: 15px; } .wm-list svg { width: 30px; height: 30px; } .wm-list .seat { fill: #1c100b; stroke: #a98350; stroke-width: 1.5; } .wm-list .mark { fill: none; stroke: #f6dfae; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .wm-list .mark.f { fill: #f6dfae; stroke: none; }
+.wm-list p { color: var(--dim); }
+.wm-zoom { position: absolute; z-index: 6; left: calc(14px + env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 7px; }
+@media (orientation: portrait) and (max-width: 760px) {
+  .wm-card { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 56%; } .wm-plate { border-width: 1px 0 0; border-radius: 12px 12px 0 0; max-height: min(56dvh, 480px); padding-bottom: env(safe-area-inset-bottom); } .wm-plate.gone { transform: translateY(40px); }
+  .wm-zoom { display: none; } .wm-pin b { font-size: 12.5px; max-width: 124px; } .wm-land b { font-size: 23px; }
+}
+@media (max-height: 480px) { .wm-card { top: calc(8px + env(safe-area-inset-top)); bottom: calc(8px + env(safe-area-inset-bottom)); width: min(340px, 43vw); } .wm-body { padding: 11px 14px 4px; } .wm-body h2 { font-size: 25px; } .wm.carded .wm-top { right: calc(min(340px, 43vw) + 14px); } .wm-name p { font-size: 14px; } .wm-zoom { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wm *, .wm *::before { animation: none !important; transition: none !important; } }

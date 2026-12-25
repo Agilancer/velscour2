@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#17171b}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js"}}</script>
+<script type="module">
+// Many models side by side, each as big as it will go.  ?m=path,path&cell=360x620&cols=4&yaw=-25     (paths from assets/models, without .glb)
+import * as THREE from 'three'; import { loadGLB, instance } from '../../src/core/glb.js';
+const q = new URLSearchParams(location.search), M = q.get('m').split(','), [w, h] = (q.get('cell') || '360x620').split('x').map(Number), cols = +(q.get('cols') || M.length), rows = Math.ceil(M.length / cols), yaw = +(q.get('yaw') || -25) * Math.PI / 180, roll = +(q.get('roll') || 0) * Math.PI / 180;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(+(q.get('dpr') || 1)); R.setSize(w * cols, h * rows); document.body.append(R.domElement); R.setScissorTest(true); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.2;
+const E = new THREE.Scene(), ball = (c, k, s, ...p) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: 2 })); m.position.set(...p); E.add(m); }; ball('#1b1d26', 1, 14, 0, 0, 0); ball('#c4d2ee', 9, 2.6, -6, 5, 3); ball('#ffa050', 11, 1.8, 6, 1, 5); ball('#7ea2ff', 6, 2, 3, 4, -7);
+const S = new THREE.Scene(); S.background = new THREE.Color('#1c1c21'); S.environment = new THREE.PMREMGenerator(R).fromScene(E, .03).texture; S.environmentIntensity = .9; for (const [c, k, ...p] of [['#ffe6c4', 2.6, 2.5, 4, 4], ['#8fb0ff', 2.4, -3, 3, -4]]) { const l = new THREE.DirectionalLight(c, k); l.position.set(...p); S.add(l); }
+const C = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 60);
+for (let i = 0; i < M.length; i++) {
+  const g = await loadGLB(`../../assets/models/${M[i]}.glb`), T = g.tex, o = instance(g, new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: 1, roughness: 1, emissiveMap: T.emissive || null, emissive: T.emissive ? '#fff' : '#000', emissiveIntensity: 2.6, side: 2 })), G = new THREE.Group(); G.add(o.root || o); G.rotation.set(.12, yaw, roll, 'ZXY'); S.add(G); G.updateMatrixWorld(true);
+  const P = g.geo.attributes.position, v = new THREE.Vector3(), B = new THREE.Box3(); for (let k = 0; k < P.count; k += 3) B.expandByPoint(v.fromBufferAttribute(P, k).applyMatrix4(G.matrixWorld)); const c = B.getCenter(new THREE.Vector3()), s = B.getSize(new THREE.Vector3()), H = Math.max(s.y, s.x * h / w) / 2 * 1.08; C.top = H; C.bottom = -H; C.right = H * w / h; C.left = -C.right; C.position.set(c.x, c.y, c.z + 20); C.updateProjectionMatrix();
+  const x = i % cols * w, y = (rows - 1 - (i / cols | 0)) * h; R.setViewport(x, y, w, h); R.setScissor(x, y, w, h); R.render(S, C); S.remove(G);
+}
+window.READY = true;
+</script>

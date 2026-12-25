@@ -1,0 +1,3 @@
+// node tools/review/forms.js <outdir> "what=shapes&page=0" "what=mats" …      sheets of every spell part
+const { open } = require('../tests/lib.js'), path = require('path');
+(async () => { const [dir, ...qs] = process.argv.slice(2); require('fs').mkdirSync(dir, { recursive: true }); const o = await open({ viewport: { width: 1500, height: 900 } }); for (const q of qs) { await o.page.goto(`${o.url}tools/review/forms.html?${q}`); await o.page.waitForFunction('window.READY', null, { timeout: 90000 }).catch(() => console.log('not ready')); await o.page.screenshot({ path: path.join(dir, q.replace(/[^a-z0-9]+/gi, '_') + '.png') }); } console.log(qs.length, 'sheets, errors', o.errors.length); await o.close(); })();

@@ -1,2 +1,10 @@
-# velscour2
-VELSCOUR 2
+# VELSCOUR 2
+
+A grimdark isometric action RPG that plays itself, in full 3D, in the browser: phone (portrait and landscape) and PC.
+Twenty classes, a world of 235 areas rolled anew every time, and a great deal of blood.
+
+```bash
+python3 -m http.server 8123     # then open http://localhost:8123
+```
+
+Working on it? Start with [CLAUDE.md](CLAUDE.md). What is finished and what is not: [docs/STATUS.md](docs/STATUS.md).

@@ -1,0 +1,153 @@
+// Every solid thing in the world is drawn with three.js's physical material, patched here. One patch, switched by options:
+//   grid      dozens of moving lights: a 2 m grid over the view says which few reach each pixel (render/lights.js)
+//   gore      blood lies on it where it lies on the ground under it (render/gore.js)
+//   wounds    creatures: open wounds, blood soaked in, frost, burning, the flash of a blow, dissolving
+//   fade      scenery between the camera and the hero melts into dots
+//   ground    the floor: three surfaces blended by the area map, puddles, moisture
+// The numbers in WORLD are shared by every material; they change once a frame.
+import * as THREE from 'three';
+
+export const WORLD = {
+  tGrid: { value: null }, tLights: { value: null }, uGrid: { value: new THREE.Vector4(0, 0, 32, 2) },      // corner x, z; cells; cell size
+  tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
+  tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
+  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) },
+  uRim: { value: new THREE.Color(.10, .14, .26) }, uWarp: { value: 0 },
+};
+
+const COMMON = /* glsl */`
+uniform highp sampler2D tGrid, tLights; uniform sampler2D tGore, tNoise; uniform vec4 uGrid, uGore; uniform float uTime, uFade, uWet; uniform vec3 uHero, uEye, uBloodCol, uRim;
+varying vec3 vW; varying vec3 vWN;
+float n1(vec2 p) { return texture2D(tNoise, p).r; }
+float bayer(vec2 p) { ivec2 q = ivec2(p) & 3; int i = q.x + q.y * 4; const float b[16] = float[16](0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.); return (b[i] + .5) / 16.; }
+`;
+
+const GRID = /* glsl */`
+#ifdef USE_GRID
+{ vec2 gc = (vW.xz - uGrid.xy) / uGrid.w; 
+  if (gc.x >= 0. && gc.y >= 0. && gc.x < uGrid.z && gc.y < uGrid.z) {
+    IncidentLight pl; pl.visible = true;
+    for (int k = 0; k < GRID_TEX; k++) {
+      vec4 ids = floor(texelFetch(tGrid, ivec2(int(gc.x), int(gc.y) + k * int(uGrid.z)), 0) * 255. + .5);
+      for (int j = 0; j < 4; j++) {
+        int id = int(ids[j]); if (id == 0) break;
+        vec4 a = texelFetch(tLights, ivec2(id - 1, 0), 0), b = texelFetch(tLights, ivec2(id - 1, 1), 0); vec3 d = a.xyz - vW; float r2 = dot(d, d), q = r2 * a.w * a.w; if (q >= 1.) continue;       // a.w = 1 / radius
+        float w = 1. - q; pl.color = b.rgb * (w * w / (1. + r2 * b.w)); vec3 L = d / sqrt(max(r2, 1e-4)); pl.direction = normalize((viewMatrix * vec4(L, 0.)).xyz);
+        #ifdef WRAP_LIGHT
+          float nl = dot(L, normalize(vWN)); reflectedLight.indirectDiffuse += pl.color * diffuseColor.rgb * max(0., .5 - abs(nl)) * .22;      // a little bleeds round the edge of living things
+        #endif
+        RE_Direct(pl, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);
+      }
+    }
+  }
+}
+#endif
+`;
+
+const FRAG_MAP = /* glsl */`
+float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0.; vec2 gGoreN = vec2(0.);
+#ifdef USE_FADE
+{ vec3 toE = uEye - uHero; float L = length(toE); vec3 u = toE / L, q = vW - uHero - vec3(0., 1., 0.); float t = dot(q, u); 
+  if (t > .9 && vW.y > .55) { float d = length(q - u * t), k = smoothstep(2.6, 1.5, d) * smoothstep(.9, 2.2, t) * uFade * smoothstep(.5, 1.3, vW.y); if (k * .9 > bayer(gl_FragCoord.xy)) discard; } }
+#endif
+#ifdef USE_GORE
+{ vec3 wn = normalize(vWN); float up = smoothstep(.15, .7, wn.y), h = max(0., vW.y); vec2 q = vW.xz + wn.xz * (.12 + .35 * (1. - up)); vec2 gu = q / uGore.x;
+  vec4 g = texture2D(tGore, gu); float side = (1. - up) * smoothstep(1.7, .1, h + n1(vW.xz * .4 + vW.y * .13) * .9), a = g.r * mix(side * .85, 1., up) * smoothstep(2.6, .4, h); 
+  float e = n1(vW.xz * .9 + vW.y * .37) * .55 + n1(vW.xz * 3.1) * .25; a = smoothstep(.10 + e * .34, .34 + e * .42, a);
+  gGore = a; gWet = a * (.35 + .65 * g.g);
+  #ifdef GROUND
+    float p = uGore.y * 1.3; gGoreN = vec2(texture2D(tGore, gu + vec2(p, 0.)).r - g.r, texture2D(tGore, gu + vec2(0., p)).r - g.r) * 1.4;
+  #endif
+  diffuseColor.rgb = mix(diffuseColor.rgb, uBloodCol * (.55 + .6 * g.g) * (.7 + .5 * diffuseColor.r), a * .96); }
+#endif
+#ifdef USE_WOUNDS
+{ float nz = n1(vP.xy * 1.7 + vP.z * .9), nf = n1(vP.zy * 6.1 + vP.x * 2.3), w = 0.;
+  for (int i = 0; i < 4; i++) { float d = length(vP - uWound[i].xyz) / max(uWound[i].w, 1e-3); w = max(w, uWound[i].w > 0. ? smoothstep(1., .55, d + (nz - .5) * .9) : 0.); }
+  float soak = smoothstep(1. - uBlood * .95, 1.18 - uBlood * .75, nz * .72 + nf * .34 + max(0., .35 - vP.y * .16) * uBlood);
+  vec3 meat = mix(vec3(.20, .008, .006), vec3(.46, .05, .035), nf) * (.55 + .8 * nz); diffuseColor.rgb = mix(diffuseColor.rgb, meat, w); diffuseColor.rgb = mix(diffuseColor.rgb, uBloodCol * (.7 + nf * .7), soak * .88 * (1. - w)); gWet = max(w, soak); gGore = w;
+  gHoar = uIce * smoothstep(.2, .75, nz * .6 + nf * .3 + uIce * .5); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42, .68, .92) * (.6 + .5 * nf), gHoar * .8);
+  if (uGone > 0.) { float k = nz * .7 + nf * .3 - uGone * 1.15 + .02; if (k < 0.) discard; gGlow = smoothstep(.10, 0., k); }
+  #ifdef USE_FLESH
+    if (!gl_FrontFacing) { diffuseColor.rgb = meat * 1.15; gGore = 1.; gWet = 1.; }
+  #endif
+}
+#endif
+`;
+
+const FRAG_ROUGH = /* glsl */`
+#ifdef USE_GORE
+  roughnessFactor = mix(roughnessFactor, mix(.42, .17, gWet), gGore); metalnessFactor *= 1. - gGore;
+#endif
+#ifdef USE_WOUNDS
+  roughnessFactor = mix(roughnessFactor, .22, gWet * .85); metalnessFactor *= 1. - gWet * .85; roughnessFactor = mix(roughnessFactor, .25, gHoar); metalnessFactor *= 1. - gHoar;
+#endif
+`;
+
+const FRAG_OUT = /* glsl */`
+#ifdef USE_GORE
+  { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)), rip = n1(vW.xz * 2.3 + vW.y) * .6 + n1(vW.xz * 7.7) * .4;                 // blood shines in edges and beads, never as a white sheet
+    vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(1.2, 5., l) * smoothstep(.60, .74, rip) * .85; outgoingLight += (keep - sp) * gGore; }
+#endif
+#ifdef USE_WOUNDS
+  { vec3 vv = normalize(vViewPosition); float fr = pow(1. - max(0., dot(normal, vv)), 3.); outgoingLight += uRim * uRimK * fr * (.35 + .65 * max(0., vWN.y * .5 + .5));
+    outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
+#endif
+`;
+
+/** opts: grid (lights per cell / 4, default 1), gore, wounds, fade, ground, ao (vertex shade), glow (emissive strength), flesh, wrap */
+export function surface(mat, opts = {}) {
+  const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
+  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 } });
+  if (o.uniforms) Object.assign(own, o.uniforms);
+  const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1;
+  mat.userData.u = own; mat.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, WORLD, own);
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+      varying vec3 vW; varying vec3 vWN; varying vec3 vP;
+      #ifdef VERT_AO
+        attribute float ao; varying float vAo;
+      #endif
+      ${o.vertHead || ''}`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+      vP = position;
+      #ifdef VERT_AO
+        vAo = ao;
+      #endif
+      ${o.vert || ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>
+      { vec4 wq = vec4(transformed, 1.); vec3 wn = objectNormal;
+        #ifdef USE_INSTANCING
+          wq = instanceMatrix * wq; wn = mat3(instanceMatrix) * wn;
+        #endif
+        vW = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; }`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${COMMON}
+      varying vec3 vP;
+      #ifdef VERT_AO
+        varying float vAo;
+      #endif
+      #ifdef USE_WOUNDS
+        uniform vec4 uWound[4]; uniform vec4 uFlash; uniform float uBlood, uIce, uGone, uRimK; uniform vec3 uTint, uEdge;
+      #endif
+      ${o.head || ''}`)
+      .replace('#include <map_fragment>', (o.map || '#include <map_fragment>') + '\n' + FRAG_MAP)
+      .replace('#include <roughnessmap_fragment>', o.rough || '#include <roughnessmap_fragment>').replace('#include <metalnessmap_fragment>', (o.metal || '#include <metalnessmap_fragment>') + '\n' + FRAG_ROUGH)
+      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : ''))
+      .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n' + GRID)
+      .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+      #ifdef VERT_AO
+        { float av = mix(1., vAo, .85); reflectedLight.indirectDiffuse *= av * av; reflectedLight.indirectSpecular *= av; reflectedLight.directDiffuse *= mix(.45, 1., av); reflectedLight.directSpecular *= mix(.4, 1., av); }
+      #endif
+      ${o.aoFrag || ''}`)
+      .replace('#include <emissivemap_fragment>', o.emissive || '#include <emissivemap_fragment>')
+      .replace('#include <opaque_fragment>', FRAG_OUT + (o.out || '') + '\n#include <opaque_fragment>');
+    if (o.patch) o.patch(s);
+  };
+  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, o.key || '']); mat.customProgramCacheKey = () => key; return mat;
+}
+surface.gridTex = 1;
+
+/** The usual material of a loaded model. */
+export function modelMaterial(m, opts = {}) {
+  const T = m.tex, e = T.emissive, M = new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: opts.metalness ?? 1, roughness: opts.roughness ?? 1, emissiveMap: e || null, emissive: e ? '#fff' : '#000', emissiveIntensity: e ? opts.glow ?? 3 : 0, alphaTest: m.cutout ? .5 : 0, side: opts.flesh ? THREE.DoubleSide : THREE.FrontSide });
+  M.envMapIntensity = opts.env ?? 1; return surface(M, { ao: !!m.geo.attributes.ao, ...opts });
+}

@@ -5,6 +5,7 @@
 // null: the skill keeps the gesture written in its book. No two skills of the game may have the same one: tools/tests/unique.mjs looks.
 import { CLASS_SKILLS } from '../data/skills.js';
 import { CUTS, cut, splice, chain, lay } from '../anim/cuts.js';
+import { HEROES } from '../anim/heroes.js';
 
 const BOOK = {
   paladin: { "Crusader's Charge": 'thump+boot@.2', Condemn: 'flex+burst@.4', 'Seraph Wings': 'exalt+spring@.26', 'Holy Bolt': ['scoop+fling@.2', '~flick@.15', 'veil+pommel@.22'], 'Blessed Hammer': 'twirl@.27', Consecration: 'cleave+kneel@.38', 'Fist of the Heavens': 'beckon@.32', 'Judgment Beam': 'gather+lance@.3=1.5', Sanctuary: 'exalt+quake@.42', 'Purifying Nova': 'gather+burst@.34', "Heaven's Fury": 'beckon+heave@.32', 'Apocalypse of Light': 'scoop+crown@.55', Smite: ['~hew@.2', '~pommel@.19'], 'Holy Shield': 'vow@.34', 'Blessed Shield': 'bash@.24', Fanaticism: 'warcry@.4', Conviction: 'toss+shove@.36', 'Holy Freeze Aura': 'veil+exalt@.38', 'Guardian Angel': 'uplift@.5', 'Bastion of Faith': 'thump@.4', Zeal: 'first>second>third', Vengeance: 'pommel+chop@.3', 'Holy Fire Blade': 'fell@.27', Sweep: 'undertow@.3', Inquisition: 'hurl@.36', 'Blade Barrage': 'heave+fling@.26', 'Final Judgment': 'gyre+cleave@.46', Crusade: 'cleave+roar@.5', Dawnblade: ['hew@.18', 'reap@.18', 'lowcut@.19'], Lightwell: 'quake@.42', 'Radiant Cascade': '~fling@.24', 'Solar Hammer': 'uplift+chop@.44', 'Beacon of Valor': 'vow+exalt@.42', 'Falling Sword': 'crush^', 'Wings of Judgment': 'veil+burst@.42', 'Avatar of Dawn': 'gather+flex@.6' },
@@ -34,6 +35,8 @@ export function read(s, air = .5, base = null) {
   const L = q[q.length - 1], strip = (x) => x.replace('~', ''), one = q.length === 1; if (up) { o.flat = true; o.full = true; } if (one) o.mir = L[0] === '~'; else { o.mir = L[0] === '~'; o.mir1 = q[0][0] === '~'; }
   const c = one ? cut(strip(L), o) : splice(strip(q[0]), strip(L), o); if (up) c.ev = [[.1, 'jump'], [Math.max(.2, air - .1), 'whoosh']]; return c;
 }
+/** The plain blow of every class is struck with the three blows its own animator gave it (swing1 to swing3 in anim/own_a.js, own_b.js), one after another. */
+export const PLAIN = { paladin: 'Smite', ranger: 'Quick Shot', wizard: 'Fireball', necromancer: 'Bone Spear', barbarian: 'Bash', dragoon: 'Lance Jab', totem_master: 'Elemental Shock', death_knight: 'Frost Strike', arcane_sorcerer: 'Star Missiles', carrion_witch: 'Rot Bolt', bard: 'Plucked Note', slime_lord: 'Slime Ball', boomerang_knight: 'Cross Cut', lancer: 'Lance Thrust', dragon_knight: 'Dragon Fang Strike', gunner: 'Burst Fire', monk: 'Fist of Fury', rogue: 'Sinister Strike', ninja: 'Crescent Cut', vampire: 'Riposte' };
 const made = {}, used = new Set(['=lance', '=drive', '=roar']);
 for (const c in BOOK) for (const n in BOOK[c]) for (const g of [BOOK[c][n]].flat()) if (g) used.add(g.replace(/[@=^].*$/, ''));
 for (const c in FREE) for (const g of FREE[c] || []) used.add(g.replace(/[@=^!]|\d*\.\d+/g, ''));
@@ -50,7 +53,7 @@ const FULL = ['paladin', 'ranger', 'necromancer', 'dragoon'];
 export const wordsOf = (cls) => (FULL.includes(cls) ? BOOK[cls] : (made['?' + cls] ||= { ...invent(cls), ...BOOK[cls] }));
 /** The recorded clips of a skill, or null when it keeps the written ones. */
 export function gestureOf(cls, k, look, base) {
-  const id = cls + ':' + k.id; if (id in made) return made[id]; const w = wordsOf(cls)?.[k.name]; if (!w) return (made[id] = null);
+  const id = cls + ':' + k.id; if (id in made) return made[id]; if (PLAIN[cls] === k.name) { const C = HEROES[cls].clips, L = ['swing1', 'swing2', 'swing3'].map((n) => C[n]).filter(Boolean); if (L.length) return (made[id] = L); } const w = wordsOf(cls)?.[k.name]; if (!w) return (made[id] = null);
   const own = look?.clips || (look?.clip ? [look.clip] : []); return (made[id] = [w].flat().map((g, i) => (g ? read(g, look?.air || .5, base) : own[i % own.length])).filter(Boolean));
 }
 /** Every set of recordings a class needs, so that they are there before it fights. */

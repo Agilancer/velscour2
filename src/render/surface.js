@@ -68,13 +68,19 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1., gSli
     vec3 q = vP + vec3(0., uTime * .010, 0.); float a1 = n1(q.xy * 9. + q.z * 7.), a2 = n1(q.zy * 23. + q.x * 17.), a3 = n1(q.xz * 41. + q.y * 57.), murk = a1 * .55 + a2 * .30 + a3 * .15;
     vec3 body = mix(vec3(.0025, .012, .030), vec3(.006, .085, .170), smoothstep(.28, .72, murk)); body = mix(body, vec3(.030, .060, .022), smoothstep(.62, .80, a2) * .55);   // ink, then water, then pond
     float strand = smoothstep(.055, .0, abs(n1(vec2(q.x * 30. + q.z * 26., q.y * 5.)) - .5)); body = mix(body, vec3(.085, .006, .010), strand * .75);                        // what is left of his veins
-    vec2 e = vec2(abs(vP.x - uSkull.x), vP.y - uSkull.y); float front = smoothstep(.05, .55, vN0.z) * step(uSkull.y - .16, vP.y), wob = (a2 - .5) * .010;
-    float cran = 1. - smoothstep(.066, .092, length(vec2(e.x, (e.y - .012) * .82)) + wob), jaw = 1. - smoothstep(.040, .060, length(vec2(e.x, (e.y + .078) * .95)) + wob), bone = max(cran, jaw) * smoothstep(-.35, .35, vN0.z + .15);
-    float sock = 1. - smoothstep(.0175, .0265, length(vec2(e.x - .0335, (e.y + .002) * 1.1)) + wob * .5), nose = (1. - smoothstep(.004, .010, e.x + max(0., -(e.y + .036)) * -.35)) * smoothstep(-.060, -.054, e.y) * smoothstep(-.026, -.036, e.y), cheek = (1. - smoothstep(.010, .022, length(vec2(e.x - .056, e.y + .064)))) * .8;
-    float teeth = smoothstep(-.104, -.099, e.y) * smoothstep(-.070, -.075, e.y) * (1. - smoothstep(.026, .034, e.x)), gaps = max(smoothstep(.30, .5, abs(fract(vP.x * 105.) - .5)), smoothstep(.0022, .0008, abs(e.y + .087)));
-    vec3 ivory = vec3(.40, .46, .36) * (.55 + .8 * a2) * mix(1., .55, smoothstep(.55, .75, a1)); ivory = mix(ivory, vec3(.62, .58, .38), teeth * .7); ivory *= 1. - teeth * gaps * .92; ivory *= 1. - max(max(sock, nose), cheek) * front * .97;
-    body = mix(body, ivory, bone * front * .80); gBone = bone * front * gSlime; gEye = (1. - smoothstep(.0025, .0100, length(vec2(e.x - .0335, e.y + .001)))) * front;
-    float bub = smoothstep(.80, .86, n1(vP.xy * 62. + vP.z * 40. + vec2(0., -uTime * .55))) * (1. - bone * front * .7); body += vec3(.02, .10, .14) * bub;
+    vec3 ro = vP - uSkull, rd = normalize(vRd); float bone = 0., front = 0.;
+    if (dot(ro, ro) < .040 && ro.y > -.14) {                                    // the drowned man's skull is really in there: the eye goes in through the slime until it strikes bone
+      float t = .004, d = 1.; for (int i = 0; i < 22; i++) { d = drowned(ro + rd * t); if (d < .0012 || t > .21) break; t += max(d * .85, .0016); }
+      vec3 p = ro + rd * t; vec2 h = vec2(.0016, 0.);
+      if (d < .004) {
+        vec3 n = normalize(vec3(drowned(p + h.xyy) - d, drowned(p + h.yxy) - d, drowned(p + h.yyx) - d) + 1e-6); float lit = .20 + .95 * max(0., dot(n, vec3(.32, .74, .59))), old = n1(p.xy * 11. + p.z * 7.), pit = n1(p.zy * 47. + p.x * 31.), hol = smoothstep(.0, .010, drowned(p + n * .012));
+        float mouth = smoothstep(-.056, -.062, p.y) * smoothstep(-.098, -.090, p.y) * step(.030, p.z), gap = max(smoothstep(.34, .48, abs(fract(atan(p.x, p.z + .012) * 17.) - .5)), smoothstep(.0035, .0010, abs(p.y + .0765 + .010 * uGape)));
+        vec3 ivory = mix(vec3(.50, .47, .30), vec3(.21, .17, .075), smoothstep(.40, .75, old)) * (.70 + .55 * pit); ivory = mix(ivory, vec3(.60, .55, .36), mouth * .6) * (1. - mouth * gap * .90); ivory *= lit * (.10 + .90 * hol) * .82;
+        bone = exp(-max(0., t - .012) * 17.); front = 1.; body = mix(body, ivory, bone * .94); }
+      float e2 = 9.; for (int k = 0; k < 2; k++) { vec3 o = vec3(k == 0 ? .0285 : -.0285, .000, .040) - ro; float s = dot(o, rd); if (s > 0. && s < t + .012) e2 = min(e2, length(o - rd * s)); } gEye = .75 * exp(-e2 * e2 * 52000.) + .05 * exp(-e2 * e2 * 2600.); }
+    gBone = bone * gSlime;
+    { vec3 m = ro + rd * .022; float grit = smoothstep(.74, .80, n1(m.xy * 38. + m.z * 29.)) * (1. - bone); body = mix(body, vec3(.030, .020, .010), grit * .7); }      // leaves, grit, what a ditch has in it, a finger deep
+    float bub = smoothstep(.80, .86, n1(vP.xy * 62. + vP.z * 40. + vec2(0., -uTime * .55))) * (1. - bone * .7); body += vec3(.012, .055, .075) * bub;
     diffuseColor.rgb = mix(diffuseColor.rgb, body, gSlime); gWobble = vec3(a1 - .5, a2 - .5, a3 - .5) * gSlime;
   } }
 #endif
@@ -133,14 +139,14 @@ export function surface(mat, opts = {}) {
   const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
   if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) } });
   if (o.uniforms) Object.assign(own, o.uniforms);
-  if (o.slime) own.uSkull = { value: new THREE.Vector3(0, o.slime, 0) };
+  if (o.slime) own.uSkull = { value: o.slime.isVector3 ? o.slime : new THREE.Vector3(.004, o.slime, .012) };
   const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
   mat.userData.u = own; mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, WORLD, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       varying vec3 vW; varying vec3 vWN; varying vec3 vP;
       #ifdef SLIME
-        varying vec3 vN0;
+        varying vec3 vN0, vRd;
       #endif
       #ifdef VERT_AO
         attribute float ao; varying float vAo;
@@ -160,11 +166,25 @@ export function surface(mat, opts = {}) {
         #ifdef USE_INSTANCING
           wq = instanceMatrix * wq; wn = mat3(instanceMatrix) * wn;
         #endif
-        vW = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; }`);
+        vW = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; }
+      #ifdef SLIME
+        vRd = (vW - cameraPosition) * mat3(modelMatrix);
+        #ifdef USE_SKINNING
+          vRd = vRd * mat3(skinMatrix);                                         // the way the eye looks, as the body sees it that has not moved
+        #endif
+      #endif`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${COMMON}
       varying vec3 vP;
       #ifdef SLIME
-        varying vec3 vN0; uniform vec3 uSkull;
+        varying vec3 vN0, vRd; uniform vec3 uSkull;
+        #define uGape (.5 + .5 * sin(uTime * .9) * sin(uTime * .37 + 1.))
+        float egg(vec3 p, vec3 r) { float k = length(p / r); return k * (k - 1.) / max(length(p / (r * r)), 1e-4); }
+        float cup(float a, float b, float k) { float h = clamp(.5 + .5 * (b - a) / k, 0., 1.); return mix(b, a, h) - k * h * (1. - h); }
+        /** A skull, in metres from between its eyes, looking along +z. Its jaw hangs, and now and then it says something. */
+        float drowned(vec3 p) { p = p * 1.07 + vec3(0., 0., .006);
+          float x = abs(p.x); vec3 q = vec3(x, p.yz); float d = egg(q - vec3(0., .034, -.018), vec3(.0600, .0600, .0760)); d = cup(d, egg(q - vec3(0., -.026, .026), vec3(.0390, .0460, .0400)), .016); d = cup(d, egg(q - vec3(.0390, -.026, .030), vec3(.0170, .0085, .0270)), .010); d = cup(d, egg(q - vec3(.0240, .0200, .0540), vec3(.0230, .0070, .0110)), .008);
+          d = -cup(-d, egg(q - vec3(.0285, -.0010, .0560), vec3(.0205, .0185, .0330)), .004); d = -cup(-d, max(egg(vec3(x, p.y + .038, p.z - .062), vec3(.0125, .0190, .0260)), x * .8 + p.y * .5 + .0095), .002); d = -cup(-d, egg(q - vec3(.0420, -.048, .034), vec3(.0120, .0150, .0220)), .006);
+          vec3 j = q; float g = uGape * .22; j.y += .012 * uGape; j.yz += vec2(-g, g) * (q.zy - vec2(-.010, -.040)) * vec2(.35, .0); float w = max(egg(j - vec3(0., -.0900, .0180), vec3(.0430, .0170, .0500)), -egg(j - vec3(0., -.0860, .0000), vec3(.0310, .0300, .0480))); w = min(w, egg(j - vec3(.0410, -.0600, -.0060), vec3(.0060, .0300, .0110))); return min(d, w); }
       #endif
       #ifdef VERT_AO
         varying float vAo;

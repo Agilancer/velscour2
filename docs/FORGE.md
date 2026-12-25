@@ -88,3 +88,15 @@ A generated body is a single shell: boot fused with hem, calf with kilt, left le
 `webs.mjs` measures the tears in motion; `part.py grip` decides which one thing each point belongs to (looking out from the middle of the limb: the first skin you see is the leg, what lies behind it is cloth; below the knee a calf goes with the shin);
 `part.py cut` opens what still spans two things, `mend.py` softens within one thing, `part.py crumbs` glues loose scraps to what they touch. The model's generator gets a star, and the material then shows the inside of a cut dark (`OPEN` in surface.js).
 Look at legs in the walk and the run afterwards. Uncut models are the only sound starting point: keep them, never cut twice. `PART_BLIND=1` leaves colour out of the vote.
+
+## The last hand: paint, scars, and things only this one wears
+
+`tools/forge/touch.py` with its recipes in `tools/forge/touchbook.py` finishes the twenty suits the heroes start in. It runs **after** `part.sh`, takes the painter's own sheet at full size (2048, from the raw model: `MESHY_RAW=<folder>`), and lays everything on by place on the body, never by place on the sheet: dye, dirt, scars, war paint, blood, glowing cracks and eyes. It may be run as often as one likes. `t.bolt(...)` puts one of our own shapes (`bolts.py`) on a joint: a crown, horns on a shoulder, a crow, a ring of moons. `--view <prefix>` draws each hero from the front, the back and close to the face: look at every one of them.
+
+What the critics taught us, so that nobody learns it again:
+- One big calm colour, one loud small one. A loud colour in more than two places is confetti on a phone.
+- A mask ends where the cloth ends. A dye that fades out over a shoulder looks sprayed on.
+- Beards, throats and buckles are not cloth. Look at them after every dye.
+- A thing bolted on must grow out of something: horns out of a plate, a crow on a shoulder. What hovers is taken for a mistake.
+
+`tools/forge/backs.py` gives every shield a back of its own (boards or hide, an iron band, a strap for the arm, a grip for the hand) and cuts the mirrored crest away. Once for each shield, on a shield that has none yet.

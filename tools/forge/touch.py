@@ -21,7 +21,7 @@ step = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, np
 class Body:
     """One hero, spread out: for every dot of the sheet, where on the body it lies (P, metres), which way it looks (N), whose bone moves it (w) and which piece it belongs to."""
     def __init__(s, n):
-        s.n = n; s.G = Glb(os.path.join(OUT, n + '.glb')); b = s.G.body(); s.bn, s.at0, ex = b['bn'], b['at'], b['ex']; a = b['prim']['attributes']; V, F, W = b['V'], b['F'], b['W']; NV = s.G.view(a['NORMAL']).astype(float)[:, :3]; UV = s.G.view(a['TEXCOORD_0']).astype(float); s.V, s.F, s.UV, s.NV = V, F, UV, NV
+        s.n = n; s.G = Glb(os.path.join(OUT, n + '.glb')); s.new = {}; s.things = []; s.strip(); b = s.G.body(); s.bn, s.at0, ex = b['bn'], b['at'], b['ex']; a = b['prim']['attributes']; V, F, W = b['V'], b['F'], b['W']; NV = s.G.view(a['NORMAL']).astype(float)[:, :3]; UV = s.G.view(a['TEXCOORD_0']).astype(float); s.V, s.F, s.UV, s.NV = V, F, UV, NV
         W = W / np.maximum(W.sum(1, keepdims=True), 1e-9); A, s.m = raster(UV % 1.0000001, F, np.column_stack([V, NV]).astype(float), S); s.P, s.N = A[..., :3].astype(np.float32), A[..., 3:6].astype(np.float32); s.N /= np.linalg.norm(s.N, axis=-1, keepdims=True) + 1e-9
         s.W = W; s._w = {}; s.at = {k: s.at0[i] for i, k in enumerate(s.bn)}; s.k = ex.get('neck', s.at['neck'][1]) / 1.5; s.slots = {}
         sl = np.full((len(F), 3), -1.); o = 0
@@ -31,6 +31,53 @@ class Body:
         if s.raw: R = I.Glb(raw); mt = R.g['materials'][0]; pb = mt['pbrMetallicRoughness']; pic = lambda t: np.asarray(R.image(t).convert('RGB').resize((S, S), Image.LANCZOS), np.float32) / 255; s.B, s.O, s.H = pic(pb['baseColorTexture']), pic(pb['metallicRoughnessTexture']), pic(mt['normalTexture'])
         else: s.B, s.O, s.H = (np.asarray(s.pic(k).convert('RGB').resize((S, S), Image.LANCZOS), np.float32) / 255 for k in ('base', 'orm', 'normal'))
         s.O = s.O.copy(); s.O[..., 0] = np.asarray(s.pic('orm').convert('RGB').resize((S, S)), np.float32)[..., 0] / 255; s.E = np.zeros_like(s.B); s.B0 = s.B.copy(); s.hue0, s.sat0 = s.hue, s.sat
+    # ---- arrays in and out of the file
+    def prim(s): return next(p for m in s.G.g['meshes'] for p in m['primitives'])
+    def extras(s): return next(n['extras'] for n in s.G.g['nodes'] if 'extras' in n)
+    def rows(s, k): a = s.G.g['accessors'][k]; return s.G.view(k, True).copy()
+    def lay(s, k, x):
+        """Another table for an accessor: same kind of numbers, any length."""
+        a = s.G.g['accessors'][k]; v = s.G.g['bufferViews'][a['bufferView']]; st = v.get('byteStride'); x = np.ascontiguousarray(x); a['count'] = len(x) if a['type'] != 'SCALAR' or x.ndim > 1 else x.size
+        if st and st != x.dtype.itemsize * x.shape[1]: z = np.zeros((len(x), st), np.uint8); z[:, :x.dtype.itemsize * x.shape[1]] = np.frombuffer(x.tobytes(), np.uint8).reshape(len(x), -1); s.new[a['bufferView']] = z.tobytes()
+        else: s.new[a['bufferView']] = x.tobytes()
+        if 'min' in a: a['min'], a['max'] = [float(q) for q in x.min(0)], [float(q) for q in x.max(0)]
+    def ranges(s): ex = s.extras(); return [('whole', None), *[('cuts', k) for k in ex['cuts']], *([('wholeLow', None)] if 'wholeLow' in ex else []), *[('cutsLow', k) for k in ex.get('cutsLow', {})]]
+    def index(s, change):
+        """The triangles again, range by range: change(kind, piece, triangles) -> triangles."""
+        ex, pr = s.extras(), s.prim(); F = s.rows(pr['indices']).reshape(-1, 3); out, o = [], 0
+        for k, q in s.ranges(): a, c = ex[k] if q is None else ex[k][q]; f = change(k, q, F[a // 3:(a + c) // 3]).astype(F.dtype); r = [o, 3 * len(f)]; o += 3 * len(f); out.append(f); (ex.__setitem__(k, r) if q is None else ex[k].__setitem__(q, r))
+        s.lay(pr['indices'], np.concatenate(out).reshape(-1, 1)); s.G.g['accessors'][pr['indices']]['count'] = o; ex['tris'] = o // 3
+    def strip(s):
+        """What an earlier hand has bolted on comes off again."""
+        n = s.extras().pop('own', None)
+        if n is None: return
+        s.index(lambda k, q, f: f[(f < n).all(1)]); [s.lay(i, s.rows(i)[:n]) for i in s.prim()['attributes'].values()]; s.write()
+    def bolt(s, slot, thing, bone, at, turn, size, look, part=None, hold=None, stretch=(1, 1, 1), both=False, **k):
+        """A thing of ours (bolts.py) on the body: at: from the joint, metres for a body of ordinary size (x outwards when bone ends in *: both sides); turn: degrees about x, y, z; size: its longest side."""
+        import armourer as A
+        for q in ('LR' if both or bone.endswith('*') else ' '):
+            for i, lk in enumerate(look if isinstance(look, tuple) else (look,)):
+                V, N, U, F, X, whole = A.shape(thing, i if isinstance(look, tuple) else part, **k); sg = -1 if q == 'R' else 1; b = bone.replace('*', q); z = np.array(stretch, float); V = V * z * size * s.k / whole; N = N / z; R = A.turn(turn); V, N = V @ R.T, N @ R.T; V = V + np.array(at, float) * s.k
+                if sg < 0: V, N, F = V * [-1, 1, 1], N * [-1, 1, 1], F[:, ::-1]
+                s.things.append(dict(slot=slot, V=V + s.at[b], N=N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9), U=U / max(1, np.ceil(U.max() - 1e-6)), F=F, bone=s.bn.index(hold.replace('*', q) if hold else b), look=lk))
+        return s
+    def fasten(s):
+        """All bolted things into the tables; each stuff gets a square of the sheet that nobody paints on."""
+        if not s.things: return
+        import armourer as A; A.LOOK.setdefault('amethyst', ((.20, .065, .40), 0, .10)); A.GLOW.setdefault('amethyst', ((.50, .14, 1.), .10))
+        looks = list(dict.fromkeys(t['look'] for t in s.things)); free = nd.distance_transform_cdt(np.pad(~s.m, 1), 'chessboard')[1:-1, 1:-1].astype(int); spot = {}
+        for L in looks:
+            y, x = np.unravel_index(free.argmax(), free.shape); r = int(min(free[y, x] - 3, 66)); r = max(r, 6); spot[L] = (x, y, r); B, O, H = (np.asarray(Image.fromarray((np.clip(c, 0, 1) * 255).astype(np.uint8)).resize((2 * r, 2 * r), Image.LANCZOS), np.float32) / 255 for c in A.paint_of(L)); w = np.s_[y - r:y + r, x - r:x + r]; h = B.shape
+            s.B[w], s.O[w], s.H[w] = B, O, H; s.m[w] = True; Y, X = np.ogrid[:S, :S]; free = np.minimum(free, np.maximum(np.maximum(np.abs(Y - y), np.abs(X - x)) - r, 0))
+            if L in A.GLOW: s.E[w] = np.array(A.GLOW[L][0]) * min(1, A.GLOW[L][1])
+        s._o = None; del s._o; at = s.prim()['attributes']; n0 = len(s.V); T = {k: [s.rows(i)] for k, i in at.items()}; add = {}; o = n0; kind = lambda k: T[k][0].dtype
+        for t in s.things:
+            n = len(t['V']); x, y, r = spot[t['look']]; uv = (np.array([x - r + 2, y - r + 2]) + np.clip(t['U'], 0, 1) * (2 * r - 4)) / S; add.setdefault(t['slot'], []).append(t['F'] + o); o += n; T['POSITION'].append(t['V'].astype(np.float32)); T['NORMAL'].append(np.round(t['N'] * 127).astype(np.int8)); T['TEXCOORD_0'].append(np.round(uv * 65535).astype(np.uint16))
+            g = np.cross(t['N'], [.31, .87, .38]); g /= np.linalg.norm(g, axis=1, keepdims=True) + 1e-9; T['TANGENT'].append(np.column_stack([np.round(g * 127), np.full(n, 127)]).astype(np.int8)); J = np.zeros((n, 4), kind('JOINTS_0')); J[:, 0] = t['bone']; W = np.zeros((n, 4), kind('WEIGHTS_0')); W[:, 0] = np.iinfo(W.dtype).max if W.dtype.kind == 'u' else 1; T['JOINTS_0'].append(J); T['WEIGHTS_0'].append(W)
+            near = cKDTree(s.V).query(t['V'].mean(0))[1]; T['_REGION'].append(np.repeat(T['_REGION'][0][near:near + 1], n, 0)); h = t['V'] @ np.array([0, 1., 0]); T['_AO'].append(np.round((.55 + .45 * np.clip((h - h.min()) / (np.ptp(h) * .35 + 1e-6), 0, 1)) * 255).astype(np.uint8)[:, None])
+        for k, i in at.items(): s.lay(i, np.concatenate(T[k]))
+        for k in add: add[k] = np.concatenate(add[k])
+        every = np.concatenate(list(add.values())); s.index(lambda k, q, f: np.concatenate([f, every if q is None else add.get(q, every[:0])])); s.extras()['own'] = n0; s.V = np.concatenate([s.V, *[t['V'] for t in s.things]]); s.NV = np.concatenate([s.NV, *[t['N'] for t in s.things]]); s.UV = np.concatenate([s.UV, (np.concatenate(T['TEXCOORD_0'][1:]) / 65535.)]); s.F = np.concatenate([s.F, every])
     def pic(s, name): i = next(i for i in s.G.g['images'] if i.get('name') == name); v = s.G.g['bufferViews'][i['bufferView']]; o = v.get('byteOffset', 0); return Image.open(io.BytesIO(bytes(s.G.b[o:o + v['byteLength']])))
     # ---- where
     def w(s, *bones):
@@ -99,14 +146,14 @@ class Body:
         return s
     def done(s, view=None, q=(84, 82)):
         """Sheets back into the .glb: colour at full size, relief at half, the rest at a quarter."""
-        from bring import raster as _; m = s.m; fill = lambda a: np.where(m[..., None], a, a[tuple(s.out())]); g_ = lambda a: np.clip(fill(a), 0, 1); B = g_(s.B); half = lambda a, z: Image.fromarray((a * 255 + .5).astype(np.uint8)).resize((z, z), Image.LANCZOS); T = dict(base=(half(B, S), q[0]), normal=(half(g_(s.H), S // 2), q[1]), orm=(half(g_(s.O), S // 4), 80))
+        s.fasten(); m = s.m; fill = lambda a: np.where(m[..., None], a, a[tuple(s.out())]); g_ = lambda a: np.clip(fill(a), 0, 1); B = g_(s.B); half = lambda a, z: Image.fromarray((a * 255 + .5).astype(np.uint8)).resize((z, z), Image.LANCZOS); T = dict(base=(half(B, S), q[0]), normal=(half(g_(s.H), S // 2), q[1]), orm=(half(g_(s.O), S // 4), 80))
         if s.E.max() > .05: T['emissive'] = (half(np.clip(s.E, 0, 1), S // 2), 84)
         s.put(T); print(f"{s.n}: {os.path.getsize(s.G.path) // 1024} KB" + ('' if s.raw else ' (no raw sheet)'), flush=True); return B
     def out(s):
         if not hasattr(s, '_o'): s._o = nd.distance_transform_edt(~s.m, return_distances=False, return_indices=True)
         return s._o
     def put(s, T):
-        g = s.G.g; im = {i.get('name'): i for i in g['images']}; new = {}
+        g = s.G.g; im = {i.get('name'): i for i in g['images']}
         for k, (p, q) in T.items():
             f = io.BytesIO(); p.save(f, 'WEBP', quality=q, method=5)
             if k not in im:
@@ -114,11 +161,13 @@ class Body:
                 if 'source' in t: t['source'] = j
                 for e in (t.get('extensions') or {}).values(): e['source'] = j
                 mt = g['materials'][0]; mt['emissiveTexture'] = dict(index=len(g['textures']) - 1); mt['emissiveFactor'] = [1, 1, 1]
-            new[im[k]['bufferView']] = f.getvalue()
-        b = bytearray()
+            s.new[im[k]['bufferView']] = f.getvalue()
+        s.write()
+    def write(s):
+        g = s.G.g; b = bytearray()
         for i, v in enumerate(g['bufferViews']):
-            d = new.get(i) or bytes(s.G.b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]); b += b'\0' * (-len(b) % 4); v['byteOffset'], v['byteLength'] = len(b), len(d); b += d
-        b += b'\0' * (-len(b) % 4); g['buffers'][0]['byteLength'] = len(b); j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); open(s.G.path, 'wb').write(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(b), len(j), 0x4E4F534A) + j + struct.pack('<II', len(b), 0x004E4942) + bytes(b))
+            d = s.new.get(i) or bytes(s.G.b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]); b += b'\0' * (-len(b) % 4); v['byteOffset'], v['byteLength'] = len(b), len(d); b += d
+        b += b'\0' * (-len(b) % 4); g['buffers'][0]['byteLength'] = len(b); j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); open(s.G.path, 'wb').write(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(b), len(j), 0x4E4F534A) + j + struct.pack('<II', len(b), 0x004E4942) + bytes(b)); s.G.b = b; s.new = {}
     # ---- a quick look, without the game
     def shot(s, B, yaw=0, px=520, box=None):
         a = math.radians(yaw); X = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]]); P, n = s.V @ X.T, s.NV @ X.T; x0, x1, y0, y1 = box or (-.95 * s.k, .95 * s.k, -.03, 1.87 * s.k); f = px / (y1 - y0); q = np.stack([(P[:, 0] - x0) * f, (y1 - P[:, 1]) * f], 1) * 2; t = s.F[np.argsort(P[s.F][:, :, 2].mean(1))]; c = s.UV[t].mean(1) % 1; C = B[np.clip((c[:, 1] * S).astype(int), 0, S - 1), np.clip((c[:, 0] * S).astype(int), 0, S - 1)]; e = n[t].mean(1); e /= np.linalg.norm(e, axis=1, keepdims=True) + 1e-9; L = .42 + .58 * np.clip(e @ np.array([.3, .6, .74]), 0, 1); C = (np.clip(C * L[:, None], 0, 1) ** .9 * 255).astype(int); im = Image.new('RGB', (int((x1 - x0) * f) * 2, px * 2), (58, 58, 64)); d = ImageDraw.Draw(im)
@@ -150,4 +199,4 @@ def job(a):
 if __name__ == '__main__':
     import touchbook; from concurrent.futures import ProcessPoolExecutor; a = sys.argv[1:]; view = None
     if '--view' in a: i = a.index('--view'); view = a[i + 1]; del a[i:i + 2]
-    with ProcessPoolExecutor(int(os.environ.get('JOBS', 2))) as ex: list(ex.map(job, [(n, view) for n in (a or touchbook.BOOK)]))
+    with ProcessPoolExecutor(int(os.environ.get('JOBS', 2))) as ex: L = {n: ex.submit(job, (n, view)) for n in (a or touchbook.BOOK)}; bad = [f'{n}: {type(f.exception()).__name__} {f.exception()}' for n, f in L.items() if f.exception()]; print('\n'.join(bad) or 'all done'); sys.exit(len(bad))

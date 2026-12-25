@@ -178,7 +178,7 @@ export const TREE4 = {
     'Hemorrhage|melee|blood|slash|free wc=1 cleave bleed cp=1',
     'Crimson Tempest|nova|blood|blood|fin r=1.4 bleed rog=tempest',
     'Blood Dance|whirl|blood|spin|dur=2.2 bleed cp=1',
-    'Exsanguinate|strike|blood|blood|n=5 rog=exsang cd=4',
+    'Open the Vein|strike|blood|blood|n=5 rog=exsang cd=4',
     'Blade Vortex|orbit|phys|dagger3|n=5 dur=6 cd=7',
     'Crimson Vial|heal|blood|light|amt=22 cd=10',
     'Thousand Cuts|aoe|blood|slash|n=9 r=1.3 dur=1.6 bleed rog=cuts cd=5',

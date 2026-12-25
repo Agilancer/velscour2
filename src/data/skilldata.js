@@ -72,12 +72,12 @@ export const SKILLDATA = {
     // Tree 2: Traps & Tricks (Mechanical Demolitions & Stealth)
     [
       'Spike Trap|trap|phys|spike|n=2 bleed',
-      'Caltrops|zone|phys|spike|r=1.1 dur=6 slow',
+      'Bramble Bed|zone|phys|spike|r=1.1 dur=6 slow',
       'Smoke Screen|curse|shadow|smoke|curse=slow,weaken r=1.3 at=self cd=8',
       'Explosive Trap|trap|fire|fire|n=3 burn',
       'Decoy|summon|phys|scarecrow|sum=scarecrow max=1 dur=15 cd=14',
       'Lightning Pylon|summon|light|tesla|sum=sentry max=2 dur=15 cd=8',
-      'Shadow Step|blink|shadow|smoke|range=1.3 nova cd=2',
+      'Dusk Stride|blink|shadow|smoke|range=1.3 nova cd=2',
       'Cluster Minefield|trap|fire|mine|n=6 r=1.5 cd=5',
       'Death Machine|summon|fire|tesla|sum=deathsentry max=2 dur=18 cd=15',
     ],
@@ -131,7 +131,7 @@ export const SKILLDATA = {
       'Bone Prison|wall|phys|bone|ring block dur=6 cd=6',
       'Bone Spirit|proj|shadow|skull|home dmg=2 cd=1.5',
       'Bone Storm|orbit|phys|bone|n=8 dur=7 cd=9',
-      'Exsanguinate|nova|blood|blood|r=2.2 n=2 dmg=2 leech cd=8',
+      'Blood Tithe|nova|blood|blood|r=2.2 n=2 dmg=2 leech cd=8',
     ],
     // Tree 1: Summoning (The Undead Horde & Constructs)
     [
@@ -218,7 +218,7 @@ export const SKILLDATA = {
       'Spearstep|dash|phys|charge|range=1.4 dmg=1.35 cd=2 weave',
       'Lance Flurry|melee|phys|thrust|n=6 dmg=0.55 range=1.35',
       'Lance Barrier|orbit|phys|spear|n=5 dur=6 cd=8',
-      'Spear Rain|rain|phys|javelin|n=18 r=1.6 cd=4',
+      'Dragonfall Javelins|rain|phys|javelin|n=18 r=1.6 cd=4',
       'Gungnir|proj|light|spear|pierce dmg=2.8 cd=3',
     ],
     // Tree 1: Sky Dive (Aerial Supremacy & Plunges)
@@ -239,9 +239,9 @@ export const SKILLDATA = {
       'Wyrm Scale|buff|fire|shield|buff=armor,res amt=35 dur=28 cd=28',
       'Blood Pact|buff|blood|aura|buff=as,leech amt=28 dur=18 cd=24',
       'Wyvern Familiar|summon|fire|dragon|sum=wyvern max=1 dur=22 cd=18',
-      'Draconic Roar|curse|fire|shout|curse=amp,fear at=self r=1.5',
+      'Wyrmfear Bellow|curse|fire|shout|curse=amp,fear at=self r=1.5',
       'Flame Lash|melee|fire|slash|arc=200 burn knock',
-      'Wyrm Coil|orbit|fire|dragon|n=3 dur=8 burn cd=10',
+      'Serpent Escort|orbit|fire|dragon|n=3 dur=8 burn cd=10',
       'Bloodfire Nova|nova|blood|fire|r=2 leech burn cd=5',
       'Dragonsoul|buff|fire|transform|transform buff=dmg,armor,res amt=50 dur=18 cd=50',
     ],
@@ -290,7 +290,7 @@ export const SKILLDATA = {
       'Storm Lattice|chain|light|lightning|n=5 lattice', // a crackling web strung between every foe in reach
       'Primal Stomp|nova|phys|shock|stun knock r=1.3 cd=3',
       'Lava Burst|proj|fire|fireball|exp burn dmg=1.6',
-      'Thunderstorm|summon|light|cloud|sum=stormcloud max=1 dur=15 cd=14',
+      'Weeping Sky|summon|light|cloud|sum=stormcloud max=1 dur=15 cd=14',
       'Thunderhead|aoe|light|thunderhead|r=1.9 delay=1.1 stun cd=4', // a storm cloud gathers, then one great forked strike
       'Earthen Wall|wall|phys|earth|block dur=7 cd=6',
       'Avatar of Storms|buff|light|transform|transform buff=dmg,as,cdr amt=45 dur=16 cd=45',
@@ -319,7 +319,7 @@ export const SKILLDATA = {
       'Dark Transformation|summon|poison|abomination|sum=abomination max=1 cd=24',
       'Defile|zone|shadow|void|r=1.75 dur=8 cd=8',
       'Summon Gargoyle|summon|shadow|wraith|sum=wraith n=2 dur=18 cd=22',
-      'Army of the Dead|summon|shadow|ghoul|sum=ghoul n=6 dur=15 cd=40',
+      'Host of the Damned|summon|shadow|ghoul|sum=ghoul n=6 dur=15 cd=40',
     ],
     // Tree 2: Blood (Vampirism, Armor & Bone Barriers)
     [
@@ -376,7 +376,7 @@ export const SKILLDATA = {
     // Tree 0: Plague (Insects, Rot & Poison Miasma)
     [
       'Rot Bolt|proj|poison|blob|free wc=0.65 poison',
-      'Plague Cloud|zone|poison|poison|r=1.25 dur=5 poison',
+      'Fly-Blown Fog|zone|poison|poison|r=1.25 dur=5 poison',
       'Corpse Burst|corpse|poison|plague|n=3 r=1.25 poison',
       'Locust Swarm|cyclone|poison|locust|n=2 dur=5 poison',
       'Pestilent Spray|beam|poison|breath|cone dur=1.6 poison',
@@ -438,7 +438,7 @@ export const SKILLDATA = {
     // Tree 2: Trickery (Stage Magic, Illusions & Pyrotechnics)
     [
       'Fan of Notes|proj|phys|n_e|n=6 spread=45 bleed',
-      'Smoke Screen|curse|shadow|smoke|curse=slow,weaken r=1.3 at=self note=re',
+      'House Lights Down|curse|shadow|smoke|curse=slow,weaken r=1.3 at=self note=re',
       'Pyrotechnics|aoe|fire|firework|n=4 r=0.95 dur=1 burn note=q',
       'Dancing Notes|orbit|phys|n_e2|n=4 dur=8 cd=8',
       'Mirror Images|summon|arcane|clone|sum=clone n=3 dur=15 cd=18 note=e2',
@@ -552,7 +552,7 @@ export const SKILLDATA = {
     // Tree 2: Knight Order (Banners, Knights & Chivalry)
     [
       'Squire Knight|summon|phys|knight|sum=kn_squire n=1 max=1 grow',
-      'Rallying Cry|heal|holy|light|amt=24 party cd=12',
+      'Bread and Banner|heal|holy|light|amt=24 party cd=12',
       'War Banner|summon|holy|banner|sum=banner dur=20 cd=20',
       'Knight Captain|summon|holy|knight|sum=kn_captain max=1 cd=20',
       'Hold the Line|buff|phys|shield|buff=armor,res amt=35 party dur=20 cd=28',
@@ -672,7 +672,7 @@ export const SKILLDATA = {
       'Tiger Roar|nova|phys|shock|r=1.35 slow stun cd=4',
       'Fiery Ascent|leap|fire|charge|r=1.45 dmg=1.55 burn',
       'Inferno Palm|aoe|fire|explosion|r=1.8 dmg=2.2 burn cd=4',
-      'Dragon Tempest|cyclone|fire|wind|n=3 dur=5 burn cd=6',
+      'Nine-Dragon Gale|cyclone|fire|wind|n=3 dur=5 burn cd=6',
       'Cataclysmic Dragon Slam|aoe|fire|meteor|r=2.4 dmg=3 burn cd=7',
     ],
   ],
@@ -695,7 +695,7 @@ export const SKILLDATA = {
     [
       'Shadowstrike|dash|shadow|smoke|range=1.1 cp=1 rog=shadowstrike',
       'Stealth|buff|shadow|smoke|buff=speed amt=25 dur=8 cd=12 rog=stealth',
-      'Smoke Bomb|curse|shadow|smoke|curse=slow,weaken r=1.4 at=self cd=10 rog=smoke',
+      'Choke Powder|curse|shadow|smoke|curse=slow,weaken r=1.4 at=self cd=10 rog=smoke',
       'Cheap Shot|melee|phys|smash|stun dmg=0.9 cp=2 cd=3',
       'Shadowstep|blink|shadow|smoke|range=1.3 nova cd=2',
       'Shadow Dance|buff|shadow|aura|buff=as,crit amt=30 dur=10 cd=30 rog=dance',
@@ -712,7 +712,7 @@ export const SKILLDATA = {
       'Poisoned Volley|proj|poison|dagger3|n=5 spread=40 poison cp=1',
       'Fangs of the Earth|aoe|blood|dagger3|r=1.4 dmg=1.5 bleed rog=fangs cd=3',
       'Between the Eyes|proj|phys|dagger3|fin pierce stun dmg=1.5 spd=2 r=1.5 cd=2',
-      'Blade Flurry|buff|phys|aura|buff=as,dmg amt=30 dur=12 cd=26 rog=flurry',
+      'Razor Trance|buff|phys|aura|buff=as,dmg amt=30 dur=12 cd=26 rog=flurry',
       "Executioner's Blade|aoe|blood|dagger3|fin r=2.3 dmg=2.4 bleed rog=giant cd=8",
     ],
   ],

@@ -86,3 +86,30 @@ What makes it good:
 
 `snd: {wind, cast, land, hit}` and `s.say([...])`. A sound is a list of `[name, volume, pitch, delay]` with the names in `src/audio/audio.js`, `['~tone', volume, from Hz, to Hz, seconds, wave, delay]`
 and `['~hiss', volume, from, to, seconds, sharpness, delay]`. Layer two to four so the skill has a voice of its own. Volumes: .2 to 1. Hits of fast skills under .6.
+
+## The voices
+
+Each class owns its materials. Do not borrow another's; if two skills of different classes want the same picture, the one whose voice it is keeps it.
+
+| class | made of | hues |
+|---|---|---|
+| paladin | stained glass, church iron, bells, candle wax, lilies, old blood | burnt gold, ivory, ruby and window blue |
+| ranger | green wood, antler, horn, hounds and owls, thorn and briar, pitfalls, fletching, moonlight on arrowheads | moss, amber, moon silver |
+| wizard | maps set alight: contour lines, compasses, brass dividers, burning vellum, furnaces, icebergs, weather charts | furnace orange, glacier blue, storm white |
+| necromancer | an archive: drawers, ledgers, toe tags, ribs, femurs, coffin lids, grave damp | corpse green, bone, ink black |
+| barbarian | hide drums, meat hooks, pit dust, split stone, steam of breath, teeth, war paint | ochre, charcoal, raw red |
+| dragoon | meteor iron, wyvern wings, contrails, spears dropped from cloud height, brass and wind | copper, dusk blue, afterburn |
+| totem_master | carved cedar faces, river stones, thunderheads, masks, bark, ancestors' smoke | turquoise, cedar red, lightning teal |
+| death_knight | black ice, grave steel, shackles, torn standards, sarcophagi, runes cut in frost | pale cyan on black, dead violet |
+| arcane_sorcerer | a brass orrery: planets, rings, star charts, eclipses, lenses, falling clockwork | magenta, deep indigo, brass |
+| carrion_witch | crows, flies, thread and needles, hex dolls, toadstools, pus, nests | sick yellow-green, crow black, bruise |
+| bard | the theatre: staves, strings, masks, limelight, velvet curtains, trapdoors, torn sheet music | rose, gilt, stage black |
+| slime_lord | jelly, bubbles, broken jars, swallowed bones, hands that are not hands | azure, lagoon, candy red inside |
+| boomerang_knight | turning steel, falcons, sashes in the wind, dust devils, sharpened coins | jade, mint, polished steel |
+| lancer | a fortress: gates, portcullises, battlements, arrow slits, siege light | electrum, slate, white fire |
+| dragon_knight | scales, an open forge, dragon jaws and wings, slag, chimneys | crimson, molten yellow, soot |
+| gunner | powder smoke, brass cases, fuses, blueprints, cogs, wire, red-hot barrels | muzzle orange, gunmetal, signal red |
+| monk | prayer beads, lotus, brush and ink, gongs, tiger and dragon, incense | saffron, ink, jade green |
+| rogue | razors, red silk thread, cards and coins, venom vials, doors in the dark | wine red, black, poison green in drops |
+| ninja | paper screens, brush strokes, crescent moon, cherry petals, straw dolls, wire | violet, paper white, one red |
+| vampire | the communion cup, black roses, bats, coffins, lace, mirrors, blood in every state | arterial red, black, old lace |

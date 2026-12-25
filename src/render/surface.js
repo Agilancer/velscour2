@@ -46,7 +46,7 @@ const GRID = /* glsl */`
 `;
 
 const FRAG_MAP = /* glsl */`
-float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0.; vec2 gGoreN = vec2(0.);
+float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1.; vec2 gGoreN = vec2(0.);
 #ifdef USE_FADE
 { vec3 toE = uEye - uHero; float L = length(toE); vec3 u = toE / L, q = vW - uHero - vec3(0., 1., 0.); float t = dot(q, u); 
   if (t > .9 && vW.y > .55) { float d = length(q - u * t), k = smoothstep(2.6, 1.5, d) * smoothstep(.9, 2.2, t) * uFade * smoothstep(.5, 1.3, vW.y); if (k * .9 > bayer(gl_FragCoord.xy)) discard; } }
@@ -62,6 +62,9 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0.; vec2 gGoreN = vec2(0.);
   float lay = n1(vW.xz * .21) * .62 + n1(vW.xz * .83 + .4) * .38, deep = smoothstep(.30, .86, g.r * (.42 + 1.05 * lay)) * (.35 + .65 * up); vec3 bl = mix(vec3(.085, .016, .009), uBloodCol, smoothstep(.15, .75, g.g)) * mix(1.05, .20, deep) * (.72 + .5 * diffuseColor.r) * (.8 + .5 * n1(vW.xz * 1.7)); diffuseColor.rgb = mix(diffuseColor.rgb, bl, a * mix(.80, .985, deep)); }      // thin at the rim, where the stone shows through; nearly black where it stands deep; brown when it is old
 #endif
 #ifdef USE_WOUNDS
+if (uCoat.a > 0.) {                                                              // another skin over the same shape: gilt, verdigris, wax, char. Where a hand would rub it is one colour, in the hollows and underneath another, and what was carved still shows
+  vec3 q = vP * uCoatM.z; float l0 = dot(diffuseColor.rgb, vec3(.30, .55, .15)), a1 = n1(q.xy * .9 + q.z * .7), a2 = n1(q.zy * 3.1 + q.x * 2.3), a3 = n1(q.xz * 9.7 + q.y * 7.1); gRub = mix(1., smoothstep(.36, .62, a1 * .50 + a2 * .34 + a3 * .16 + vWN.y * .07), uCoat2.a);
+  gCoat = uCoat.a * mix(1., .86, a3); diffuseColor.rgb = mix(diffuseColor.rgb, mix(uCoat2.rgb, uCoat.rgb, gRub) * (.22 + 1.35 * sqrt(l0)) * (.78 + .44 * a2), gCoat); }
 { float nz = n1(vP.xy * 1.7 + vP.z * .9), nf = n1(vP.zy * 6.1 + vP.x * 2.3), w = 0.;
   for (int i = 0; i < 4; i++) { float d = length(vP - uWound[i].xyz) / max(uWound[i].w, 1e-3); w = max(w, uWound[i].w > 0. ? smoothstep(1., .55, d + (nz - .5) * .9) : 0.); }
   float soak = smoothstep(1. - uBlood * .95, 1.18 - uBlood * .75, nz * .72 + nf * .34 + max(0., .35 - vP.y * .16) * uBlood);
@@ -80,6 +83,7 @@ const FRAG_ROUGH = /* glsl */`
   roughnessFactor = mix(roughnessFactor, mix(.42, .17, gWet), gGore); metalnessFactor *= 1. - gGore;
 #endif
 #ifdef USE_WOUNDS
+  roughnessFactor = mix(roughnessFactor, mix(.86, uCoatM.y * (.65 + .6 * roughnessFactor), gRub), gCoat); metalnessFactor = mix(metalnessFactor, uCoatM.x * gRub, gCoat);
   roughnessFactor = mix(roughnessFactor, .22, gWet * .85); metalnessFactor *= 1. - gWet * .85; roughnessFactor = mix(roughnessFactor, .25, gHoar); metalnessFactor *= 1. - gHoar;
 #endif
 `;
@@ -99,7 +103,7 @@ const FRAG_OUT = /* glsl */`
 /** opts: grid (lights per cell / 4, default 1), gore, wounds, fade, ground, ao (vertex shade), glow (emissive strength), flesh, wrap */
 export function surface(mat, opts = {}) {
   const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
-  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 } });
+  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) } });
   if (o.uniforms) Object.assign(own, o.uniforms);
   const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1;
   mat.userData.u = own; mat.onBeforeCompile = (s) => {
@@ -128,7 +132,7 @@ export function surface(mat, opts = {}) {
         varying float vAo;
       #endif
       #ifdef USE_WOUNDS
-        uniform vec4 uWound[4]; uniform vec4 uFlash; uniform float uBlood, uIce, uGone, uRimK; uniform vec3 uTint, uEdge;
+        uniform vec4 uWound[4]; uniform vec4 uFlash, uCoat, uCoat2; uniform vec3 uCoatM; uniform float uBlood, uIce, uGone, uRimK; uniform vec3 uTint, uEdge;
       #endif
       ${o.head || ''}`)
       .replace('#include <map_fragment>', (o.map || '#include <map_fragment>') + '\n' + FRAG_MAP)

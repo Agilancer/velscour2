@@ -36,12 +36,14 @@ export class Loot {
     const G = this.G, h = G.hero, F = u.F, lvl = u.lvl, R = G.rnd, find = this.find; if (Math.random() < (F.boss || u.champion ? 1 : .17)) this.drop(u.x, u.z, { gold: this.coins(4, 11, lvl, F.boss ? 14 : u.champion ? 5 : 1) }); if (Math.random() < (F.boss ? 1 : u.champion ? .5 : .035)) this.drop(u.x, u.z, { flask: 1 });
     const n = F.boss ? 7 : u.champion ? (u.name ? 3 : 1) : Math.random() < .055 * (1 + find / 100) ? 1 : 0; for (let i = 0; i < n; i++) G.after(F.boss ? .2 + i * .16 : i * .1, () => { const it = makeItem(R, { cls: h.save.cls, lvl, find, min: F.boss ? (i === 0 ? 4 : 2) : u.champion ? (i === 0 ? 2 : 1) : 0 }); this.drop(u.x, u.z, it); });
   }
+  /** What was owed for a last blow, a seventh candle, an old grudge. */
+  extra(u, i = 0) { const G = this.G; this.drop(u.x, u.z, makeItem(G.rnd, { cls: G.hero.save.cls, lvl: u.lvl, find: this.find + 40, min: u.F?.boss ? 5 - Math.min(2, i) : 3 })); }
   chest(x, z, lvl) { const G = this.G, h = G.hero; for (let i = 0; i < 3; i++) G.after(.35 + i * .14, () => this.drop(x, z, i === 0 ? { gold: this.coins(12, 30, lvl) } : makeItem(G.rnd, { cls: h.save.cls, lvl, find: this.find, min: i === 1 ? 1 : 0 }))); }
   /** Something worth walking to. */
   want(h, r = 11) { let b = null, m = r; for (const o of this.all) { if (o.t < .8 || !o.want) continue; const d = Math.hypot(o.x - h.x, o.z - h.z); if (d < m) { m = d; b = o; } } return b; }
   take(o) {
-    const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam, .3); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); h.pow?.fire('orb', {}); if (it.gold) { h.save.gold += it.gold; G.float(o.x, 1, o.z, `+${it.gold}`, '#ffd76a', 13); G.sound('coin', o.x, o.z, .5); return; } if (it.flask) { h.save.flasks = Math.min(9, h.save.flasks + 1); G.sound('potion', o.x, o.z, .5); G.float(o.x, 1.2, o.z, 'Flask', '#ff6a6a', 13); return; }
-    const on = h.take(it), Q = RARITY[it.q]; G.hud?.got(it, on); G.sound(it.q > 3 ? 'legend' : 'pickup', o.x, o.z, .6); G.fx.p.burst(o.x, .4, o.z, { n: 8 + it.q * 4, v: [.5, 2], vy: [.5, 2], s: [.04, .10], c: Q.c, life: [.4, .9], t: T.mote });
+    const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam, .3); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); h.pow?.fire('orb', {}); if (it.gold) { G.vigil.emit('gold', o); h.save.gold += it.gold; G.float(o.x, 1, o.z, `+${it.gold}`, '#ffd76a', 13); G.sound('coin', o.x, o.z, .5); return; } if (it.flask) { h.save.flasks = Math.min(9, h.save.flasks + 1); G.sound('potion', o.x, o.z, .5); G.float(o.x, 1.2, o.z, 'Flask', '#ff6a6a', 13); return; }
+    const on = h.take(it), Q = RARITY[it.q]; G.vigil.emit('item', { q: it.q, worn: on }); G.hud?.got(it, on); G.sound(it.q > 3 ? 'legend' : 'pickup', o.x, o.z, .6); G.fx.p.burst(o.x, .4, o.z, { n: 8 + it.q * 4, v: [.5, 2], vy: [.5, 2], s: [.04, .10], c: Q.c, life: [.4, .9], t: T.mote });
   }
   update(dt) {
     const G = this.G, h = G.hero; for (let i = this.all.length - 1; i >= 0; i--) {

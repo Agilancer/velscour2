@@ -34,7 +34,7 @@ export class Powers {
     let k = ''; for (const w of this.P.self) k += w.if.every((q2) => c.has(q2)) ? 1 : 0; for (const p of this.P.perSelf) k += '.' + (p.if.every((q2) => c.has(q2)) ? Math.min(p.max, this.n[p.of] || 0) : 0); for (const r of this.rush) k += `,${r.stat}${r.k}`; if (this.eaten) k += this.eaten.mark; const was = this.key; this.key = k; return k !== was;
   }
   /** What sheet() needs to know of this moment. */
-  live() { const R = {}; for (const r of this.rush) R[r.stat] = (R[r.stat] || 0) + r.amt * r.k; if (this.eaten) for (const k in EATEN[this.eaten.mark]) R[k] = (R[k] || 0) + EATEN[this.eaten.mark][k]; if (this.F.has('glutton') && this.h.flaskT > 2.4) R['more.dmg'] = (R['more.dmg'] || 0) + 35; return { on: this.on, count: (w) => this.n[w] || 0, rush: R, bless: this.h.blessings }; }
+  live() { const R = { ...this.h.G.vigil?.stats }; for (const r of this.rush) R[r.stat] = (R[r.stat] || 0) + r.amt * r.k; if (this.eaten) for (const k in EATEN[this.eaten.mark]) R[k] = (R[k] || 0) + EATEN[this.eaten.mark][k]; if (this.F.has('glutton') && this.h.flaskT > 2.4) R['more.dmg'] = (R['more.dmg'] || 0) + 35; return { on: this.on, count: (w) => this.n[w] || 0, rush: R, bless: this.h.blessings }; }
   /** What holds against this one enemy: multiplies the blow, adds to its luck. */
   against(u, H) {
     const P = this.P, h = this.h, o = h.o; let inc = 0, more = 1, crit = 0, critD = 0, exec = o.exec, leech = 0; const boss = u.F?.boss || u.champion, k = H.k?.kind ? H.k : null, G = k ? GROUP[k.kind] : null, el = H.el;

@@ -11,7 +11,7 @@ export const WORLD = {
   tGrid: { value: null }, tLights: { value: null }, uGrid: { value: new THREE.Vector4(0, 0, 32, 2) },      // corner x, z; cells; cell size
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
-  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.27, .008, .006) },
+  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) },
   uRim: { value: new THREE.Color(.10, .14, .26) }, uWarp: { value: 0 },
 };
 
@@ -85,7 +85,8 @@ const FRAG_ROUGH = /* glsl */`
 
 const FRAG_OUT = /* glsl */`
 #ifdef USE_GORE
-  outgoingLight -= max(vec3(0.), reflectedLight.directSpecular - vec3(.55, .32, .30)) * .82 * gGore;
+  { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)), rip = n1(vW.xz * 2.3 + vW.y) * .6 + n1(vW.xz * 7.7) * .4;                 // blood shines in edges and beads, never as a white sheet
+    vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(1.2, 5., l) * smoothstep(.60, .74, rip) * .85; outgoingLight += (keep - sp) * gGore; }
 #endif
 #ifdef USE_WOUNDS
   { vec3 vv = normalize(vViewPosition); float fr = pow(1. - max(0., dot(normal, vv)), 3.); outgoingLight += uRim * uRimK * fr * (.35 + .65 * max(0., vWN.y * .5 + .5));

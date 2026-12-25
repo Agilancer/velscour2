@@ -1,0 +1,26 @@
+// A flame on every candle. The wicks are found on the model itself: the highest points with nothing higher close by.
+import * as THREE from 'three';
+import { WORLD } from '../render/surface.js';
+import { premul, quadGeo, send } from '../render/fx.js';
+export const CANDLES = { t_candelabra: [9, .13], t_chandelier: [10, .13], t_skull_candles: [9, .13], t_candle_floor: [9, .13], t_wall_skulls: [8, .12], t_altar: [6, .13] };   // how many at most, how tall a flame
+
+/** The tips of a model's candles: [[x, y, z] ...]. */
+export function wicks(geo, box, most) {
+  const P = geo.attributes.position, lo = box[0][1] + (box[1][1] - box[0][1]) * .16, V = []; for (let i = 0; i < P.count; i++) if (P.getY(i) > lo) V.push([P.getX(i), P.getY(i), P.getZ(i)]); V.sort((a, b) => b[1] - a[1]); const wide = Math.max(box[1][0] - box[0][0], box[1][2] - box[0][2]), R = Math.max(.055, wide * .045), cell = new Map(), key = (x, z) => Math.floor(x / R) + ',' + Math.floor(z / R), out = [];
+  for (const v of V) { let top = true; const a = Math.floor(v[0] / R), b = Math.floor(v[2] / R); for (let i = -1; i < 2 && top; i++) for (let j = -1; j < 2 && top; j++) for (const w of cell.get((a + i) + ',' + (b + j)) || []) if ((w[0] - v[0]) ** 2 + (w[2] - v[2]) ** 2 < R * R) { top = false; break; } const k = key(v[0], v[2]); (cell.get(k) || cell.set(k, []).get(k)).push(v); if (top) { const s = V.filter((w) => w[1] > v[1] - R * .9 && (w[0] - v[0]) ** 2 + (w[2] - v[2]) ** 2 < R * R * .5).length; if (s > 2 && s < 260) out.push(v); } if (out.length >= most) break; }
+  return out;
+}
+export class Wicks {
+  constructor(scene, cap = 420) {
+    this.cap = cap; this.q = quadGeo({ a: 4, b: 2 }, cap); this.n = 0;
+    this.mesh = new THREE.Mesh(this.q.g, new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul,
+      vertexShader: 'attribute vec4 a; attribute vec2 b; varying vec2 u; varying float S; uniform float uTime; void main(){ vec2 p = position.xy; u = p; S = b.x; vec3 r = normalize(vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0])), up = normalize(mix(vec3(0., 1., 0.), vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]), .55)); float h = a.w; vec3 w = a.xyz + r * p.x * h * .95 + up * (p.y + .50) * h * .80; w -= normalize(a.xyz - cameraPosition) * .06; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); }',
+      fragmentShader: `precision highp float; uniform sampler2D tNoise; uniform float uTime; varying vec2 u; varying float S;
+        void main(){ float y = (u.y + 1.) * .5, n = texture2D(tNoise, vec2(S, uTime * .55 + S)).r - .5, m = texture2D(tNoise, vec2(S * 3. + y * .10, uTime * .9)).r - .5; float x = u.x + (n * .55 + m * .5) * y * y * 1.1, t = clamp((y - .16) / (.72 + n * .28), 0., 1.), w = .24 * sqrt(max(0., t * 1.6)) * pow(1. - t, .62) * 1.7; float f = smoothstep(w, w * .35, abs(x)) * step(.001, t) * step(t, .999), core = smoothstep(w * .75, 0., abs(x)) * f;
+          vec3 c = mix(vec3(1.9, .62, .10), vec3(2.6, 1.75, .75), core) * f * (.75 + .5 * smoothstep(.1, .5, t)); c = mix(c, vec3(.12, .20, .75) * f, smoothstep(.22, .04, t) * .7); float g = exp(-dot(vec2(x, y - .45) * vec2(1.5, 1.7), vec2(x, y - .45) * vec2(1.5, 1.7)) * 5.) * smoothstep(1., .72, max(abs(u.x), abs(u.y))); c += vec3(.55, .22, .06) * g * (.55 + n * .5); gl_FragColor = vec4(c, f * .35); }` }));
+    this.mesh.frustumCulled = false; this.mesh.renderOrder = 8; scene.add(this.mesh);
+  }
+  begin() { this.n = 0; } end() { send(this.q, this.n); this.mesh.visible = this.n > 0; }
+  /** One flame; M is the prop's matrix (16 numbers), p the wick on the model, h the height of the flame. */
+  put(M, p, h, seed) { if (this.n >= this.cap) return; const A = this.q.buf.array, o = this.n++ * this.q.n; A[o] = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]; A[o + 1] = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]; A[o + 2] = M[2] * p[0] + M[6] * p[1] + M[10] * p[2] + M[14]; A[o + 3] = h * Math.hypot(M[4], M[5], M[6]); A[o + 4] = seed; A[o + 5] = 0; }
+}

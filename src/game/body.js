@@ -5,6 +5,8 @@ import { modelMaterial, surface } from '../render/surface.js';
 import { Outfit, subset } from '../core/outfit.js';
 import { Rig } from '../anim/rig.js';
 import { CREATURES } from '../anim/creatures.js';
+import { BEASTS, rigOf } from '../anim/beasts.js';
+import { SERVANTS } from '../anim/servants.js';
 import { HEROES, FOLK } from '../anim/heroes.js';
 import { arm } from '../anim/arms.js';
 import { need, setsOf } from '../anim/motion.js';
@@ -15,6 +17,9 @@ export const REG = { torso: 1, head: 2, armL: 4, armR: 8, legL: 16, legR: 32, ge
 const V = THREE.Vector3, v1 = new V(), v2 = new V(), m4 = new THREE.Matrix4();
 export const ASSETS = { base: '', tex: 1024, lod: 0 };
 export const load = (n) => loadGLB(`${ASSETS.base}assets/models/${n}.glb`, { maxTex: ASSETS.tex, aniso: 2 });
+
+/** What a summoned body lives by: animals have rigs of their own kind, servants the ordinary one with more laid over it. */
+export const petOf = (name) => BEASTS[name] || SERVANTS[name];
 
 /** The triangles of some regions of a model at some level of detail; shares the vertices. */
 export function cutGeo(model, mask, lod = 0) {
@@ -33,7 +38,7 @@ export class Body {
   constructor(name, model, def, { lod = 0, outfit = false } = {}) {
     this.name = name; this.model = model; this.def = def; this.lod = lod; this.mats = []; this.mask = 255; const mat = this.material(model); this.o = instance(model, mat); const M = this.o.mesh; M.castShadow = M.receiveShadow = true; this.root = this.o.root; this.u = mat.userData.u;
     if (outfit) this.outfit = new Outfit(this.o, model, (m) => this.material(m), lod > 0); if (!outfit) M.geometry = cutGeo(model, 255, lod); shadowLow(M);
-    if (model.bones.length > 1) this.rig = new Rig(this.o, def, model); this.height = model.height; this.st = { x: 0, y: 0, z: 0, yaw: 0, scale: 1, vx: 0, vz: 0, look: null }; this.w = 0; this.hands = {};
+    if (model.bones.length > 1) this.rig = def.kind ? rigOf(this.o, def, model) : new Rig(this.o, def, model); this.height = model.height; this.st = { x: 0, y: 0, z: 0, yaw: 0, scale: 1, vx: 0, vz: 0, look: null }; this.w = 0; this.hands = {};
   }
   material(m) { const f = this.mats[0]?.userData.u, mat = modelMaterial(m, { wounds: true, wrap: true, uniforms: f }); this.mats.push(mat); return mat; }
   set(k, v) { const u = this.u[k]; if (u.value?.set && typeof v === 'object') u.value.set(...v); else if (u.value?.setRGB) u.value.setRGB(...v); else u.value = v; }
@@ -64,9 +69,9 @@ export class Body {
 
 export class Wardrobe {                                                       // where bodies come from and go back to
   constructor(stage) { this.stage = stage; this.free = {}; this.ready = {}; }
-  async fetch(names) { await Promise.all(names.map(async (n) => { const [g] = await Promise.all([this.ready[n] || load(n), CREATURES[n] && need(setsOf(CREATURES[n]))]); this.ready[n] ||= g; })); }
+  async fetch(names) { await Promise.all(names.map(async (n) => { const [g] = await Promise.all([this.ready[n] || load(n), (SERVANTS[n] || CREATURES[n]) && need(setsOf(SERVANTS[n] || CREATURES[n]))]); this.ready[n] ||= g; })); }
   has(n) { return !!this.ready[n]; }
-  take(name, def, opts = {}) { const L = this.free[name] ||= [], b = L.pop() || new Body(name, this.ready[name], def || CREATURES[name] || FOLK, { lod: opts.lod ?? Math.min(2, this.stage.Q.lod + 1), ...opts }); b.heal(); this.stage.S.add(b.root); b.root.visible = true; return b; }
+  take(name, def, opts = {}) { const L = this.free[name] ||= [], b = L.pop() || new Body(name, this.ready[name], petOf(name) || def || CREATURES[name] || FOLK, { lod: opts.lod ?? Math.min(2, this.stage.Q.lod + 1), ...opts }); b.heal(); this.stage.S.add(b.root); b.root.visible = true; return b; }
   give(b) { b.root.removeFromParent(); (this.free[b.name] ||= []).push(b); }
   /** A hero in full dress. gear: {helm: item...}; items name a class and a suit. */
   async hero(cls, gear = {}) {

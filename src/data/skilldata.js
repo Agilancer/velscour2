@@ -176,7 +176,7 @@ export const SKILLDATA = {
       'Bash|melee|phys|smash|free wc=1.1 knock',
       'Frenzy|melee|phys|slash|n=3 dmg=0.72',
       'Furious Charge|dash|phys|charge|range=1.6 knock',
-      'Whirlwind|whirl|phys|blade|dur=12 r=1.45 suck=0.4',
+      'Whirlwind|whirl|phys|blade|dur=3.4 r=1.45 suck=0.4',
       'Cleave|melee|phys|slash|cleave arc=200 dmg=1.35',
       'Double Throw|proj|phys|axe|n=2 spread=16 ret pierce',
       'Executioner|melee|blood|slash|dmg=3 bleed cd=2',

@@ -1,4 +1,22 @@
 // Light and air of each kind of place. Numbers are explained in render/stage.js, `mood`.
 export const MOODS = {
   temple: { moon: '#b7c8ff', moonK: 2.3, dir: [-.42, .8, -.34], sky: '#56679a', ground: '#3a241c', hemi: 1.5, env: 1.0, fog: [.022, .028, .046], low: [.085, .016, .011], mist: 1.4, thick: .11, deep: .10, far: 29, exp: 1.45, back: '#120404', wet: .5, tint: [1.05, 1, .93], shade: [.93, .98, 1.08] },
+  // storm light on wet leaves; the only warm thing on the road is a lamp, and it is not for you
+  gallows: { moon: '#c3d2ea', moonK: 3.6, dir: [-.5, .74, -.30], sky: '#5d7288', ground: '#2a231a', hemi: 2.3, env: .9, fog: [.030, .036, .044], low: [.030, .034, .036], mist: 1.7, thick: .13, deep: .10, far: 27, exp: 1.5, back: '#07090b', wet: .85, tint: [1.0, 1, .96], shade: [.90, .98, 1.08], sat: 1.04, con: 1.10, rim: [.12, .16, .24] },
+  // the last hour of a rotten summer
+  orchard: { moon: '#ffc06a', moonK: 4.6, dir: [-.70, .52, -.28], sky: '#a07a50', ground: '#3a3218', hemi: 2.0, env: 1.0, fog: [.052, .036, .014], low: [.050, .040, .012], mist: 1.5, thick: .13, deep: .09, far: 29, exp: 1.35, back: '#0f0a03', wet: .4, tint: [1.08, 1, .84], shade: [.92, 1.02, .98], sat: 1.12, con: 1.08, rim: [.26, .17, .06] },
+  // dust, tallow and bone: brown dark with small warm lights
+  charnel: { moon: '#d8ceb8', moonK: 1.9, dir: [-.36, .86, -.30], sky: '#665c50', ground: '#2c2016', hemi: 1.35, env: .85, fog: [.034, .029, .022], low: [.050, .040, .028], mist: 1.5, thick: .13, deep: .11, far: 27, exp: 1.5, back: '#0a0704', wet: .25, tint: [1.06, 1, .88], shade: [1.0, .97, .98], sat: 1.0, con: 1.10, rim: [.18, .15, .11] },
+  // corpse light: green flames on wet stone
+  catacombs: { moon: '#8fd8c8', moonK: 1.7, dir: [-.40, .84, -.32], sky: '#2f5a56', ground: '#1a1a12', hemi: 1.35, env: .8, fog: [.012, .032, .028], low: [.008, .060, .048], mist: 1.7, thick: .15, deep: .12, far: 26, exp: 1.55, back: '#020807', wet: .7, tint: [.98, 1.03, .94], shade: [.86, 1.02, 1.04], sat: 1.10, con: 1.10, rim: [.05, .20, .16] },
+  // a moon much too near: hard silver, long shadows
+  necropolis: { moon: '#cfe0ff', moonK: 3.8, dir: [-.62, .62, -.34], sky: '#5670b4', ground: '#222838', hemi: 2.2, env: 1.1, fog: [.022, .034, .070], low: [.050, .070, .120], mist: 1.7, thick: .14, deep: .09, far: 30, exp: 1.3, back: '#04060f', wet: .45, tint: [1.0, 1.0, 1.02], shade: [.84, .94, 1.18], sat: 1.06, con: 1.12, rim: [.16, .24, .46] },
+  // red and violet glass on white marble, gold leaf on all of it
+  cathedral: { moon: '#ffd9b0', moonK: 2.0, dir: [-.44, .80, -.30], sky: '#6a4a78', ground: '#3a2018', hemi: 1.3, env: 1.2, fog: [.040, .020, .034], low: [.100, .020, .030], mist: 1.2, thick: .10, deep: .10, far: 30, exp: 1.35, back: '#0c0309', wet: .45, tint: [1.07, .99, .92], shade: [1.0, .92, 1.10], sat: 1.14, con: 1.08, rim: [.26, .12, .22] },
+  // light that grows
+  fungal: { moon: '#7fe8d8', moonK: 1.5, dir: [-.36, .86, -.30], sky: '#2a5f74', ground: '#33183a', hemi: 1.5, env: .9, fog: [.010, .034, .042], low: [.050, .016, .070], mist: 1.8, thick: .15, deep: .11, far: 26, exp: 1.55, back: '#020609', wet: .35, tint: [.98, 1.02, 1.0], shade: [.90, .98, 1.12], sat: 1.22, con: 1.08, rim: [.05, .26, .24] },
+  // lit from below by the work
+  forge: { moon: '#8fa6e8', moonK: 2.6, dir: [-.40, .84, -.30], sky: '#4a5a8a', ground: '#7a2608', hemi: 1.6, env: 1.1, fog: [.060, .020, .008], low: [.200, .046, .008], mist: 1.5, thick: .12, deep: .12, far: 27, exp: 1.45, back: '#100300', wet: .1, tint: [1.06, 1, .90], shade: [.96, .95, 1.08], sat: 1.04, con: 1.12, rim: [.42, .15, .04], heat: .5 },
+  // no smell, no sound, and every colour gone to blue
+  frozen: { moon: '#d6ecff', moonK: 2.7, dir: [-.48, .78, -.32], sky: '#5a86b8', ground: '#263648', hemi: 1.35, env: 1.15, fog: [.050, .076, .112], low: [.090, .130, .180], mist: 1.5, thick: .13, deep: .09, far: 28, exp: 1.15, back: '#050a12', wet: .55, tint: [.98, 1.0, 1.04], shade: [.86, .97, 1.16], sat: 1.02, con: 1.10, rim: [.20, .34, .52] },
 };

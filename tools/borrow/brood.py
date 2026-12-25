@@ -23,7 +23,7 @@ BROOD = {
     'casket_hand': dict(f='court_sexton', h=1.84, light=1.1, build={'fore': (1.08, 1.12), 'hand': 1.25, 'head': .95}, land=('dust', .26), flay=.10, blood=.5, add=[H('w_pilgrim_hammer', 1.25)]),
     'loom_doll': dict(f='dawn_dollmaker', h=1.88, sat=.8, land=('web', .22), blood=.5, build={'fore': (.92, 1.18), 'hand': (1, 1.35), 'shin': (.92, 1.08)}),
     'shelf_breaker': dict(f='bone_golem', h=2.55, build={'arm': 1.12, 'fore': 1.28, 'hand': 1.4, 'head': .88, 'thigh': .95}, land=('dust', .16), blood=.55),
-    'bone_matron': dict(f='legend_seamstress', h=3.0, build={'arm': (1, 1.2), 'fore': (1, 1.28), 'hand': (1.1, 1.45), 'neck': (1, 1.5), 'spine': (1, 1.1)}, land=('web', .20), blood=.7, add=[(LM + 'whalebone', 'chest', (0, -.30, -.16), (-30, 90, 0), 1.55, 2200, (.34, 1.01)), (LM + 'silkloom', 'chest', (-.38, -.05, -.18), (0, 0, 14), 1.1, 1400)]),
+    'bone_matron': dict(f='legend_seamstress', h=3.0, build={'arm': (1, 1.2), 'fore': (1, 1.28), 'hand': (1.1, 1.45), 'neck': (1, 1.5), 'spine': (1, 1.1)}, land=('web', .20), blood=.7, add=[('^w_bone_scythe', 'chest', (.03 * q, y, -.06), (0, 90, -q * z), l, 1500) for q in (1, -1) for y, z, l in ((.10, 28, 1.75), (-.10, 66, 1.6))]),
     # ---- the Skull-Lined Catacombs: an army nobody told to lie down
     'grave_pike': dict(f='pike_wight', h=1.95, land=('dust', .16), blood=.4, build={'shin': (1, 1.05), 'fore': (1.05, 1.05)}, add=[H('w_trident_spear', 2.2)]),
     'spine_lancer': dict(f='spine_lancer', h=2.0, light=1.1, land=('dust', .12), blood=.5, build={'fore': (1.1, 1.1), 'hand': 1.15}, add=[H('w_thorn_lance', 2.3)]),
@@ -37,7 +37,7 @@ BROOD = {
     'night_wraith': dict(f='dawn_gault', h=2.05, light=1.0, land=('ash', .12), blood=.35, build={'arm': (.9, 1.14), 'fore': (.9, 1.24), 'hand': (1.05, 1.4), 'shin': (.9, 1.1)}),
     'tomb_shield': dict(f='dawn_tombshield', h=1.98, sat=.7, land=('moss', .18), blood=.4, build={'chest': 1.1, 'fore': 1.1}, add=[('t_gravestone', 'foreL', (.02, -.42, .12), (0, 14, 0), 1.05, .6), H('w_gravebell_mace', .95)]),
     'talon_monk': dict(f='talon_monk', h=1.9, sat=.7, light=.95, build={'neck': (1, 1.4), 'fore': (.95, 1.15), 'hand': (1.1, 1.35), 'shin': (.92, 1.1)}, land=('moss', .10), blood=.6),
-    'mortheus': dict(f='legend_sleepless', h=3.5, sat=.7, light=1.0, build={'arm': (1, 1.12), 'fore': (1.05, 1.2), 'hand': (1.15, 1.4), 'neck': (1, 1.3)}, land=('web', .12), blood=.5, add=[H('w_bone_scythe', 3.1), ('t_angel_statue', 'chest', (0, -.55, -.26), (14, 0, 0), 1.7, .22)]),
+    'mortheus': dict(f='legend_sleepless', h=3.5, sat=.7, light=1.0, build={'arm': (1, 1.12), 'fore': (1.05, 1.2), 'hand': (1.15, 1.4), 'neck': (1, 1.3)}, land=('web', .12), blood=.5, add=[H('w_bone_scythe', 3.1), ('t_angel_statue', 'chest', (0, -.62, -.20), (-6, 0, 0), 2.15, 5200, (.24, 1.01))]),
     # ---- the Desecrated Cathedral: the clergy that stayed
     'censer_cantor': dict(f='court_cantor', h=1.96, sat=.8, light=.94, land=('wax', .12), blood=.45, build={'neck': (1, 1.35), 'fore': (1, 1.1)}, add=[H('w_censer', 1.0, 'R', (180, 0, 0))]),
     'tallow_vicar': dict(f='dawn_vicar', h=1.98, sat=.8, land=('wax', .28), blood=.45, build={'head': 1.05, 'hand': 1.12}, add=[H('w_iron_candelabra', 1.9)]),

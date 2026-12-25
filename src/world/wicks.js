@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { WORLD } from '../render/surface.js';
 import { premul, quadGeo, send } from '../render/fx.js';
-export const CANDLES = { t_candelabra: [9, .13], t_chandelier: [10, .13], t_skull_candles: [9, .13], t_candle_floor: [9, .13], t_wall_skulls: [8, .12], t_altar: [6, .13] };   // how many at most, how tall a flame
+export const CANDLES = { t_candelabra: [9, .13], t_chandelier: [10, .13], t_skull_candles: [9, .13], t_candle_floor: [9, .13], t_wall_skulls: [8, .12], t_altar: [6, .13], p_candle: [9, .14], p_cake: [9, .12] };   // how many at most, how tall a flame
 
 /** The tips of a model's candles: [[x, y, z] ...]. */
 export function wicks(geo, box, most) {

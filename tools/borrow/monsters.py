@@ -60,14 +60,15 @@ def gather(name, r):
     c = np.array([at['hips'][0], lo, (at['footL'][2] + at['footR'][2]) / 2]); V = (V - c) * k; at = {b: (p - c) * k for b, p in at.items()}; V, at = built(V, b0, at, W0, r, k); low = V[:, 1].min(); V = V - [0, low, 0]; at = {b: p - [0, low, 0] for b, p in at.items()}; F = m['F']; s = at['neck'][1] / 1.5
     bn = list(I.PLAN); W = np.zeros((len(V), len(bn)))
     for i, b in enumerate(b0): W[:, bn.index(b)] = W0[:, i]
-    I.fingers(V, bn, at, W); cl, _ = I.skirt(V, bn, at, W, s)
+    for q in 'LR': i, j = bn.index('foot' + q), bn.index('shin' + q); k1 = np.clip((V[:, 1] - at['foot' + q][1] - .01 * s) / (.05 * s), 0, 1); W[:, j] += W[:, i] * k1; W[:, i] *= 1 - k1      # a trouser leg goes with the shin, not with the foot
+    I.fingers(V, bn, at, W); cl, _ = I.skirt(V, bn, at, W, s, m['F'])
     if cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]; W /= W.sum(1, keepdims=True)
     F, _ = whole(V, F, .0004); F = fewer(V, F, 15000, .02) if len(F) > 16500 else F; add = r.get('add', ()); UV = m['UV'] % 1.0000001; B, O, H = paper(m, S if not add else 768); sheets = (np.zeros((S, S, 3), np.float32), np.zeros((S, S, 3), np.float32), np.full((S, S, 3), .5, np.float32)); kind = np.zeros(len(V))
     for a, b in zip(sheets, (B, O, H)): a[:b.shape[0], :b.shape[1]] = b
     if add: UV = UV * .75
     M = [(V, N, UV, F, W, kind)]; cells = [(768, 0), (768, 256), (768, 512), (768, 768), (0, 768), (256, 768), (512, 768)]; seen = {}
     for a in add:
-        f, bone, pos, trn, size, share, part = (*a, None, None)[:7]; q = fetch(f); v, n, u, g = q['V'], q['N'], q['UV'] % 1.0000001, q['F']; ex = next((z['extras'] for z in q['G'].g['nodes'] if 'extras' in z), {}); L = ex.get('lods'); g = g[:L[0][1] // 3] if L else g; held = f.startswith('w_')
+        f, bone, pos, trn, size, share, part = (*a, None, None)[:7]; root = f[0] == '^'; f = f.lstrip('^'); q = fetch(f); v, n, u, g = q['V'], q['N'], q['UV'] % 1.0000001, q['F']; ex = next((z['extras'] for z in q['G'].g['nodes'] if 'extras' in z), {}); L = ex.get('lods'); g = g[:L[0][1] // 3] if L else g; held = f.startswith('w_') and not root
         if part: y = (v[:, 1] - v[:, 1].min()) / np.ptp(v[:, 1]); g = g[((y[g] > part[0]) & (y[g] < part[1])).all(1)]
         if share: g = fewer(v, g, int(share if share > 1 else len(g) * share), .02)
         use = np.unique(g); mp = np.full(len(v), -1); mp[use] = np.arange(len(use)); v, n, u, g = v[use], n[use], u[use], mp[g]

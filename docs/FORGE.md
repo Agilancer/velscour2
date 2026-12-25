@@ -59,6 +59,21 @@ No two grafts may share both their head and their haft.
 Never as it is. `recipes.py` says what was taken and what was done; `finish.py` gives it our materials, `measure.py` and `tell.py` print what still gives it away.
 The rule is in [`critics/BRIEF.md`](critics/BRIEF.md): if a critic can pick it out of a line-up, it is out. Children's bodies are never borrowed, in any state.
 
+## Skeletons for animals
+
+`tools/pets/bones.py` holds one short description per animal: where its joints are, in metres. `rig.py` turns it into bones and weights and writes them into the GLB; the mesh and its paint are not touched.
+
+```bash
+. tools/meshy/env.sh
+$PY tools/pets/look.py beast_wolf out.png side,front                 # a ruler: flat views with a grid, to read joints off
+$PY tools/pets/rig.py beast_wolf                                     # no name: all of them
+$PY tools/pets/look.py beast_wolf out.png "" "" weights              # what each bone holds, by colour
+$PY tools/pets/wings.py minion_guardian                              # wings that were bound to the arms get bones of their own
+```
+
+The body is cut into small cubes and each bone warms the flesh round it; heat goes through flesh and never through air, so a thigh does not pull the belly. Four bones to a point at most, smoothed. Loose things (straps, plates, small feathers) go whole with one bone.
+Run it on a model that has no skeleton yet, or on one it made itself: it writes the bones anew each time.
+
 ## Looking
 
 ```bash

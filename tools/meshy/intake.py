@@ -99,7 +99,7 @@ def fingers(V, bn, at, W):
         W[:, k] = w * (1 - f1); W[:, bn.index('fing' + s)] = w * f1 * (1 - f2); W[:, bn.index('tip' + s)] = w * f2
 
 
-def skirt(V, bn, at, W, s):
+def skirt(V, bn, at, W, s, F=None):
     """Whatever hangs below the hips away from the legs is cloth: eight chains round the waist carry it. Returns how much of each vertex is cloth."""
     hp = at['hips']; legs = np.full(len(V), 9.); r = np.full(len(V), 9.); low = min(at['footL'][1], at['footR'][1])
     for q in 'LR':
@@ -108,6 +108,11 @@ def skirt(V, bn, at, W, s):
         d = np.linalg.norm((V - at['foot' + q]) * [1, .8, .62], axis=1) - .1 * s; legs = np.minimum(legs, d)
     arm = W[:, [bn.index(b + q) for q in 'LR' for b in ('arm', 'fore', 'hand', 'fing', 'tip')]].sum(1); top = hp[1] - .035 * s; ang = np.arctan2(V[:, 0] - hp[0], V[:, 2] - hp[2]) / (2 * np.pi / SK) % SK
     c = sst(-.005 * s, .045 * s, legs) * sst(top, top - .13 * s, V[:, 1]) * (1 - sst(.2, .5, arm)) * sst(low + .02 * s, low + .10 * s, V[:, 1] + np.maximum(0, legs) * .6)
+    if F is not None:                                                     # cloth hangs from the waist: spikes, plates and bones that stand off a leg do not
+        from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+        _, w = np.unique(np.round(V / (.004 * s)).astype(int), axis=0, return_inverse=True); w = w.ravel(); on = c > .2; f = F[on[F].all(1)]; e = w[np.concatenate([f[:, [0, 1]], f[:, [1, 2]]])]; n = w.max() + 1
+        g = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (n, n)), directed=False)[1][w]; hi, lo, m = np.full(n, -9.), np.full(n, 9.), np.zeros(n); np.maximum.at(hi, g[on], V[on, 1]); np.minimum.at(lo, g[on], V[on, 1]); np.add.at(m, g[on], 1)
+        ok = (hi > top - .15 * s) & (hi - lo > .16 * s) & (m > 24); c = c * ok[g]
     rad = np.hypot(V[:, 0] - hp[0], V[:, 2] - hp[2]); H = [top, hp[1] - .30 * s, hp[1] - .58 * s, max(low + .06 * s, hp[1] - .86 * s)]
     for i in range(SK):
         a = i * 2 * np.pi / SK; u = np.array([np.sin(a), 0, np.cos(a)]); near = np.abs((ang - i + SK / 2) % SK - SK / 2) < .6; rr = []

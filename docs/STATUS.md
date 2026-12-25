@@ -24,7 +24,7 @@ From level 1 the Paladin clears the temple alone in about five and a half minute
 - Borrowed weapons (sister games) are **not in the game**: the critics could still pick them out. Their second overhaul (`tools/borrow/finish.py`) was interrupted and has not been judged.
 - Sound has been checked for errors, not by ear. Frame rate has not been measured on a real phone.
 - First load of an area is about 44 MB.
-- Herrington Hollow: 24 houses' models and its people exist, the town does not.
+- Herrington Hollow: the models of 16 houses, 36 pieces of furniture and 58 of its people are made; the town itself is not built.
 
 ## Next
 

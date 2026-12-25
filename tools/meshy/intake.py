@@ -99,7 +99,7 @@ def fingers(V, bn, at, W):
         W[:, k] = w * (1 - f1); W[:, bn.index('fing' + s)] = w * f1 * (1 - f2); W[:, bn.index('tip' + s)] = w * f2
 
 
-def skirt(V, bn, at, W, s):
+def skirt(V, bn, at, W, s, F=None):
     """Whatever hangs below the hips away from the legs is cloth: eight chains round the waist carry it. Returns how much of each vertex is cloth."""
     hp = at['hips']; legs = np.full(len(V), 9.); r = np.full(len(V), 9.); low = min(at['footL'][1], at['footR'][1])
     for q in 'LR':
@@ -108,6 +108,11 @@ def skirt(V, bn, at, W, s):
         d = np.linalg.norm((V - at['foot' + q]) * [1, .8, .62], axis=1) - .1 * s; legs = np.minimum(legs, d)
     arm = W[:, [bn.index(b + q) for q in 'LR' for b in ('arm', 'fore', 'hand', 'fing', 'tip')]].sum(1); top = hp[1] - .035 * s; ang = np.arctan2(V[:, 0] - hp[0], V[:, 2] - hp[2]) / (2 * np.pi / SK) % SK
     c = sst(-.005 * s, .045 * s, legs) * sst(top, top - .13 * s, V[:, 1]) * (1 - sst(.2, .5, arm)) * sst(low + .02 * s, low + .10 * s, V[:, 1] + np.maximum(0, legs) * .6)
+    if F is not None:                                                     # cloth hangs from the waist: spikes, plates and bones that stand off a leg do not
+        from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+        _, w = np.unique(np.round(V / (.004 * s)).astype(int), axis=0, return_inverse=True); w = w.ravel(); on = c > .2; f = F[on[F].all(1)]; e = w[np.concatenate([f[:, [0, 1]], f[:, [1, 2]]])]; n = w.max() + 1
+        g = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (n, n)), directed=False)[1][w]; hi, lo, m = np.full(n, -9.), np.full(n, 9.), np.zeros(n); np.maximum.at(hi, g[on], V[on, 1]); np.minimum.at(lo, g[on], V[on, 1]); np.add.at(m, g[on], 1)
+        ok = (hi > top - .15 * s) & (hi - lo > .16 * s) & (m > 24); c = c * ok[g]
     rad = np.hypot(V[:, 0] - hp[0], V[:, 2] - hp[2]); H = [top, hp[1] - .30 * s, hp[1] - .58 * s, max(low + .06 * s, hp[1] - .86 * s)]
     for i in range(SK):
         a = i * 2 * np.pi / SK; u = np.array([np.sin(a), 0, np.cos(a)]); near = np.abs((ang - i + SK / 2) % SK - SK / 2) < .6; rr = []
@@ -171,18 +176,20 @@ def ambient(V, N, F, s):
     return np.clip(1.12 - a * 1.35, .12, 1)
 
 
-def thin(V, F, keep, err):
-    """Fewer triangles over the same vertices."""
+def thin(V, F, n, err):
+    """Fewer triangles over the same vertices; seams stay where they are."""
     import meshoptimizer as mo
-    I = np.ascontiguousarray(F.reshape(-1).astype(np.uint32)); P = np.ascontiguousarray(V.astype(np.float32)); out = np.zeros_like(I); n = mo.simplify(out, I, P, target_index_count=max(36, int(len(I) * keep) // 3 * 3), target_error=err)
-    if n > len(I) * keep * 1.5: n2 = mo.simplify_sloppy(out2 := np.zeros_like(I), I, P, target_index_count=max(36, int(len(I) * keep) // 3 * 3), target_error=err * 2); (out, n) = (out2, n2) if n2 > 60 else (out, n)
-    return out[:n].reshape(-1, 3).astype(int)
+    I = np.ascontiguousarray(F.reshape(-1).astype(np.uint32)); P = np.ascontiguousarray(V.astype(np.float32)); out = np.zeros_like(I); k = mo.simplify(out, I, P, target_index_count=max(36, int(n) * 3), target_error=err); return out[:k].reshape(-1, 3).astype(int)
 
 
 def lods(V, F, keeps):
-    I = [F]; R = [[0, 3 * len(F)]]
-    for k in keeps: q = thin(V, F, k, .04); R.append([R[-1][0] + R[-1][1], 3 * len(q)]); I.append(q)
-    return np.concatenate(I), R
+    """Far levels that keep their paint: never the sloppy kind, which pulls triangles from one patch of the sheet to another. No lighter without tearing: the nearer one again."""
+    L, R = [F], [[0, 3 * len(F)]]
+    for k in keeps:
+        q = thin(V, F, len(F) * k, .05); q = q if len(q) else F
+        if len(q) > .93 * len(L[-1]): R.append(list(R[-1])); continue
+        R.append([R[-1][0] + R[-1][1], 3 * len(q)]); L.append(q)
+    return np.concatenate(L), R
 
 
 # where a hand takes hold, as a share of the length from the bottom; everything else stands on the ground or hangs in the hand by its middle
@@ -195,7 +202,7 @@ def thing(name, a):
     if name[0] == 'w':
         if kind in GRIP: g = GRIP[kind]; y = g * H; b = np.abs(V[:, 1] - y) < .05 * H; c = V[b][:, [0, 2]].mean(0) if b.sum() > 8 else np.zeros(2); V = V - [c[0], y, c[1]] if kind not in ('bow', 'lute', 'rang') else V - [0, y, 0]
         else: V = V - [0, H / 2, 0]
-    big = kind in ('t_wall', 't_gate', 't_column', 't_statue') or a['route'] == 'house' or name in ('t_organ', 't_altar', 'h_well', 'h_statue_founder'); size = 1024 if big else 512; A = ambient(V, N, F, max(.35, H / 1.8)) if name[0] != 'w' else None
+    big = kind.startswith('t_wall') or kind in ('t_gate', 't_column', 't_statue') or a['route'] == 'house' or name in ('t_organ', 't_altar', 'h_well', 'h_statue_founder'); size = 1024 if big else 512; A = ambient(V, N, F, max(.35, H / 1.8)) if name[0] != 'w' else None
     F, L = lods(V, F, (.4, .14)); T = textures(m, size); write(name, V, N, UV, F, np.ones((len(V), 1)), ['root'], {'root': np.zeros(3)}, T, height=round(float(H), 3), parents={'root': None}, ao=A, lods=L, kind=kind, box=[[round(float(x), 3) for x in V.min(0)], [round(float(x), 3) for x in V.max(0)]])
 
 
@@ -228,7 +235,7 @@ def body(name, a, stage='rig2', size=None):
     A = ambient(V, N, F, s)[:, None]; M = [V, N, UV, W, A]
     if worn:                                                            # everything twice: as made, and at a third of the triangles for phones and shadows
         F, cuts = slots(M, F, bn, at, s, None); extra['cuts'] = cuts; extra['whole'] = [0, 3 * len(m['F'])]; I = [F]; o = 3 * len(F); low = {}
-        for c, (a0, n0) in [('whole', extra['whole']), *cuts.items()]: q = thin(M[0], F[a0 // 3:(a0 + n0) // 3], .36, .03); low[c] = [o, 3 * len(q)]; o += 3 * len(q); I.append(q)
+        for c, (a0, n0) in [('whole', extra['whole']), *cuts.items()]: q = thin(M[0], F[a0 // 3:(a0 + n0) // 3], n0 * .12, .03); low[c] = [o, 3 * len(q)]; o += 3 * len(q); I.append(q)
         F = np.concatenate(I); extra['wholeLow'] = low.pop('whole'); extra['cutsLow'] = low
     else: F, extra['lods'] = lods(V, F, (.42, .16))
     V, N, UV, W, A = M; N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9)

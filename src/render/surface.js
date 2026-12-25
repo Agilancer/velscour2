@@ -86,7 +86,7 @@ const FRAG_ROUGH = /* glsl */`
 const FRAG_OUT = /* glsl */`
 #ifdef USE_GORE
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)), rip = n1(vW.xz * 2.3 + vW.y) * .6 + n1(vW.xz * 7.7) * .4;                 // blood shines in edges and beads, never as a white sheet
-    vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(1.2, 5., l) * smoothstep(.60, .74, rip) * .85; outgoingLight += (keep - sp) * gGore; }
+    vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(2.2, 9., l) * smoothstep(.62, .76, rip) * .55; vec3 sky = reflectedLight.indirectSpecular; float sl = max(sky.r, max(sky.g, sky.b)); vec3 still = vec3(.115, .0125, .0100) * min(1., sl * 1.6) + vec3(.52, .36, .33) * smoothstep(.10, .55, sl) * smoothstep(.66, .80, rip) * .30; outgoingLight += (keep - sp + still - sky) * gGore + vec3(.050, .0016, .0012) * gGore; }                 // and stays red whatever colour the lamps are
 #endif
 #ifdef USE_WOUNDS
   { vec3 vv = normalize(vViewPosition); float nv = dot(normal, vv), fr = pow(1. - abs(nv), 3.) * smoothstep(-.4, .02, nv); outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.35 + .65 * max(0., vWN.y * .5 + .5));
@@ -139,7 +139,7 @@ export function surface(mat, opts = {}) {
       #endif
       ${o.aoFrag || ''}`)
       .replace('#include <emissivemap_fragment>', o.emissive || '#include <emissivemap_fragment>')
-      .replace('#include <opaque_fragment>', FRAG_OUT + (o.out || '') + '\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', FRAG_OUT + (o.out || '') + '\nif (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e5)) outgoingLight = vec3(0.);\n#include <opaque_fragment>');
     if (o.patch) o.patch(s);
   };
   const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, o.key || '']); mat.customProgramCacheKey = () => key; return mat;

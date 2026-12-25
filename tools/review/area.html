@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf8"><style>body{margin:0;background:#000;overflow:hidden}</style><canvas id="c"></canvas>
 <script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js"}}</script>
 <script type="module">
-import { Stage } from '../../src/render/stage.js'; import { generate } from '../../src/world/gen.js'; import { buildArea } from '../../src/world/build.js'; import { MOODS } from '../../src/world/moods.js';
-const q = new URLSearchParams(location.search), st = new Stage(document.getElementById('c'), q.get('q') || 'high'); await st.load('../../'); window.st = st; st.mood(MOODS.temple); const A = window.A = generate({ kit: 'temple' }, +(q.get('seed') || 3)); const B = window.B = await buildArea(A, st, '../../');
-window.me = st.lights.add({ c: [1, .82, .62], p: 9, r: 9, soft: .35, halo: 0, y: 3 });
-window.go = (x, z, n = 4) => { me.x = x + 1; me.z = z + 1; st.at.set(x, 0, z); st.aim.copy(st.at); for (let i = 0; i < n; i++) { B.update(.05, x, z); st.render(.05); } return [st.R.info.render.calls, st.R.info.render.triangles]; };
+import { Stage } from '../../src/render/stage.js'; import { generate } from '../../src/world/gen.js'; import { buildArea } from '../../src/world/build.js'; import { MOODS } from '../../src/world/moods.js'; import { PLACES } from '../../src/data/places.js'; import { Weather } from '../../src/render/weather.js';
+const q = new URLSearchParams(location.search), st = new Stage(document.getElementById('c'), q.get('q') || 'high'); await st.load('../../'); window.st = st; const kit = q.get('kit') || 'temple'; st.mood(MOODS[kit]); const A = window.A = generate({ kit }, +(q.get('seed') || 3)); const B = window.B = await buildArea(A, st, '../../');
+const sky = new Weather(st, Object.values(PLACES).find((p) => p.kit === kit)?.sky); window.me = st.lights.add({ c: [1, .82, .62], p: 9, r: 9, soft: .35, halo: 0, y: 3 });
+window.go = (x, z, n = 4) => { me.x = x + 1; me.z = z + 1; st.at.set(x, 0, z); st.aim.copy(st.at); for (let i = 0; i < n; i++) { B.update(.05, x, z); sky.update(.05, x, z); st.render(.05); } return [st.R.info.render.calls, st.R.info.render.triangles]; };
 window.READY = true;
 </script>

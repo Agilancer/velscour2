@@ -2,6 +2,7 @@
 // Clip events: 'hit' lands the blow, 'cast' lets the spell go, 'whoosh' starts a swing; the game listens for them.
 import { wob, clamp, TAU } from '../core/math.js';
 import { cut, splice, lay, reel, SMALL, DEATHS } from './cuts.js';
+import { broodOf } from './brood.js';
 
 const cloth = (bones, o = {}) => ({ bones, stiff: 7, grav: 9, drag: 3.2, len: .28, ...o });
 
@@ -131,7 +132,7 @@ export const mourner = {
   chains: [cloth(['hair1', 'hair2', 'hair3'], { stiff: 3, grav: 10, drag: 1.9, len: .33, wind: 2 }), cloth(['gwn1', 'gwn2', 'gwn3'], { stiff: 3, grav: 6, drag: 1.7, len: .26, wind: 1.4 })],
   pose(r, st, dt, add) { const q = 1 - r.run, s = Math.max(0, wob(r.t * .8 + r.seed)) * q, k = Math.sin(r.t * 13) * s; add('chest', k * 4 + 3 * s, 0, 0); add('head', k * 5, 0, 0); add('clavL' in r.ci ? 'clavL' : 'neck', k * 2, 0, 0); },
   clips: { ...stag, ...rise,
-    scream: { dur: 1.35, ev: [[.35, 'scream']], keys: [[.30, { chest: [20, 0, 0], head: [16, 0, 0], root: [0, -.10, 0] }], [.44, { chest: [-34, 0, 0], spine: [-14, 0, 0], neck: [-20, 0, 0], head: [-34, 0, 0], jaw: [60, 0, 0], arms: [.92, -.15, -.10], fores: [.70, .50, .50], hands: [.4, .7, .6], root: [0, .05, 0] }, 'e'], [.75, { head: [-34, 10, 6], chest: [-32, 0, 0] }], [1.1, { head: [-30, -10, -6], chest: [-26, 0, 0], jaw: [50, 0, 0] }]] },
+    scream: { dur: 1.48, ev: [[.48, 'scream']], keys: [[0.43, { chest: [20, 0, 0], head: [16, 0, 0], root: [0, -.10, 0] }], [0.57, { chest: [-34, 0, 0], spine: [-14, 0, 0], neck: [-20, 0, 0], head: [-34, 0, 0], jaw: [60, 0, 0], arms: [.92, -.15, -.10], fores: [.70, .50, .50], hands: [.4, .7, .6], root: [0, .05, 0] }, 'e'], [0.88, { head: [-34, 10, 6], chest: [-32, 0, 0] }], [1.23, { head: [-30, -10, -6], chest: [-26, 0, 0], jaw: [50, 0, 0] }]] },
     atk: { dur: .66, ev: [[.20, 'whoosh'], [.32, 'hit']], keys: [[.18, { chest: [-16, -20, 0], arms: [.60, .75, .10], fores: [.20, .95, .10], hands: [.1, .8, .5], neck: [-10, 0, 0], head: [-20, 0, 0], jaw: [50, 0, 0], root: [0, .02, -.08] }], [.32, { chest: [40, 14, 0], arms: [.10, -.30, .95], fores: [-.05, -.70, .70], hands: [0, -.9, .4], head: [-24, 0, 0], jaw: [50, 0, 0], root: [0, -.14, .20], kL: [0, 0, .26] }, 'i'], [.48, { chest: [42, 14, 0] }]] } },
 };
 
@@ -190,8 +191,13 @@ const LIVES = {
   vampire_horror: { go: { idle: 'beast/idle2', ...WAYS('beast/walking', 'beast/run'), add: { chest: [8, 0, 0] } }, do: { swing1: ['rake', .34, []], swing2: ['~maul', .32, []], swing3: ['hook+claw', .42, []], leap: ['smash', .8, [], { flat: true, full: true }], roar: ['roar', .3, []], raise: ['flex', .3, []], slam: ['maul+quake', .3, []] } },
 };
 const FALLS = Object.keys(DEATHS);
+/** How a body winces and the two or three ways it goes down: each its own pick of the recordings. */
+function common(W, n) {
+  Object.assign(W, { hurt: reel(n % 2 ? 'axe/react-large-gut' : 'magic/react-large-from-front', .08, .8, 1.7), hurt2: reel(n % 3 ? 'sword/impact2' : 'great/impact3', .05, .75, 1.7), ...SMALL }); for (const f of ['dieB', 'dieF', 'dieS']) { const mine = FALLS.filter((x) => x.startsWith(f)); for (const x of Object.keys(W)) if (x.startsWith(f)) delete W[x]; mine.forEach((x, i) => { if (i === n % mine.length || i === (n * 2 + 1) % mine.length) W[x === mine[n % mine.length] ? f : f + '2'] = DEATHS[x]; }); }
+}
 Object.entries(LIVES).forEach(([k, { go, do: does }], n) => {
   const C = CREATURES[k], W = C.clips; C.moves = { ...go }; if (go.fidget === 0) delete C.moves.fidget;
   for (const q in does) { const [how, at, own, o = {}] = does[q], g = how.split('+'), b = g[g.length - 1], op = { at, mir: b[0] === '~', mir1: g[0][0] === '~', ...o }, bare = (x) => x.replace('~', ''); W[q] = lay(g.length > 1 ? splice(bare(g[0]), bare(b), op) : cut(bare(b), op), W[q], own, true); }
-  if (C === lintel_god) return; Object.assign(W, { hurt: reel(n % 2 ? 'axe/react-large-gut' : 'magic/react-large-from-front', .08, .8, 1.7), hurt2: reel(n % 3 ? 'sword/impact2' : 'great/impact3', .05, .75, 1.7), ...SMALL }); for (const f of ['dieB', 'dieF', 'dieS']) { const mine = FALLS.filter((x) => x.startsWith(f)); for (const x of Object.keys(W)) if (x.startsWith(f)) delete W[x]; mine.forEach((x, i) => { if (i === n % mine.length || i === (n * 2 + 1) % mine.length) W[x === mine[n % mine.length] ? f : f + '2'] = DEATHS[x]; }); }
+  if (C !== lintel_god) common(W, n);
 });
+Object.assign(CREATURES, broodOf(SKIRT, (k, W, n) => { common(W, n + 3); W.rise = rise.rise; }));

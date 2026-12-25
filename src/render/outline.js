@@ -1,16 +1,17 @@
 // Outlines: a bright line round whoever the player wants to keep an eye on, drawn through walls and columns. Each kind (the hero, foes, champions, pets, loot)
 // is off, shown only where something stands in front of it, or always there. Bodies are drawn once more as flat patches of colour into a small picture of their
 // own (`mask`); post.js draws the line where a patch ends. rgb: the colour, where the line is wanted; a: 1 nothing inside, .72 behind something (a faint fill).
+// Behind something is what lies nearer than the front of the whole body (uB: its middle and its reach), so that a broad back never counts as hiding its own belly.
 import * as THREE from 'three';
 
 const VS = `#include <common>
 #include <skinning_pars_vertex>
-varying float vZ; void main(){ 
+uniform vec4 uB; varying float vZ; void main(){ 
 #include <skinbase_vertex>
 #include <begin_vertex>
 #include <skinning_vertex>
-  vec4 q = modelViewMatrix * vec4(transformed, 1.); vZ = q.z; gl_Position = projectionMatrix * q; }`;
-const FS = `uniform sampler2D tDepth; uniform vec3 uC; uniform vec4 uP; varying float vZ; void main(){ float d = texture2D(tDepth, gl_FragCoord.xy * uP.xy).r, z = uP.z * uP.w / ((uP.w - uP.z) * d - uP.w); bool hid = z > vZ + .55;
+  vec4 q = modelViewMatrix * vec4(transformed, 1.); vec4 m = modelViewMatrix * vec4(uB.xyz, 1.); vZ = max(q.z, m.z + uB.w * .75 * length(modelViewMatrix[0].xyz)); gl_Position = projectionMatrix * q; }`;
+const FS = `uniform sampler2D tDepth; uniform vec3 uC; uniform vec4 uP; uniform vec4 uB; varying float vZ; void main(){ float d = texture2D(tDepth, gl_FragCoord.xy * uP.xy).r, z = uP.z * uP.w / ((uP.w - uP.z) * d - uP.w); bool hid = z > vZ + .3;
 #ifdef SHY
   gl_FragColor = hid ? vec4(uC, .72) : vec4(0., 0., 0., 1.);
 #else
@@ -23,13 +24,13 @@ export const USUAL = { me: 1, foes: 0, elites: 1, pets: 1, loot: 0 };
 export class Outline {
   constructor() { this.mask = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.S = new THREE.Scene(); this.S.matrixWorldAutoUpdate = false; this.mats = {}; this.list = []; this.kept = []; this.px = new THREE.Vector4(1, 1, 1, 100); this.want = { ...USUAL }; this.depth = { value: null }; this.on = false; }
   size(w, h) { this.mask.setSize(w, h); this.px.x = 1 / w; this.px.y = 1 / h; }
-  mat(c, shy, skin) { const k = `${shy}${skin}${c.map((v) => Math.round(v * 20)).join()}`; return (this.mats[k] ||= new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { tDepth: this.depth, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px } }, defines: shy ? { SHY: 1 } : {}, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
+  mat(c, shy, skin, b) { const k = `${shy}${skin}${b.radius.toFixed(2)}${b.center.y.toFixed(2)}${c.map((v) => Math.round(v * 20)).join()}`; return (this.mats[k] ||= new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { tDepth: this.depth, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } }, defines: shy ? { SHY: 1 } : {}, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
   /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own. */
   add(kind, root, c = KINDS[kind][1]) { const w = this.want[kind]; if (w && root) this.list.push(root, w === 1, c); }
   /** Draw the patches; true if there are any. */
   draw(R, C, depth) {
     const L = this.list, ch = this.S.children; if (!L.length) return (this.on = false); this.depth.value = depth; this.px.z = C.near; this.px.w = C.far; ch.length = 0; let n = 0;
-    for (let i = 0; i < L.length; i += 3) L[i].traverseVisible((o) => { if (!o.isMesh || !o.material?.userData?.u || o.userData.noLine) return; const g = o.geometry; this.kept.push(o, o.material, g); o.material = this.mat(L[i + 2], L[i + 1], o.isSkinnedMesh); if (g.low) g.setDrawRange(g.low[0], g.low[1]); ch.push(o); n++; });
+    for (let i = 0; i < L.length; i += 3) L[i].traverseVisible((o) => { if (!o.isMesh || !o.material?.userData?.u || o.userData.noLine) return; const g = o.geometry; this.kept.push(o, o.material, g); o.material = this.mat(L[i + 2], L[i + 1], o.isSkinnedMesh, g.boundingSphere || (g.computeBoundingSphere(), g.boundingSphere)); if (g.low) g.setDrawRange(g.low[0], g.low[1]); ch.push(o); n++; });
     L.length = 0; const a = R.getClearAlpha(), K = this.kept; if (n) { R.setRenderTarget(this.mask); R.setClearAlpha(0); R.clear(); R.render(this.S, C); R.setClearAlpha(a); } for (let i = 0; i < K.length; i += 3) { K[i].material = K[i + 1]; const g = K[i + 2]; if (g.low && g.lod) g.setDrawRange(g.lod[0], g.lod[1]); } K.length = 0; ch.length = 0; return (this.on = n > 0);
   }
 }

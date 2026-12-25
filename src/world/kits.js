@@ -1,5 +1,6 @@
 // What an area is built from: its walls, posts, lamps, breakable things, rooms and packs. To add a kind of area, add a kit here (and its models);
 // gen.js lays it out, build.js puts it on the screen. See docs/DIRECTIVE.md, "A new area".
+import { LANDS } from './lands.js';
 const FIRE = { c: [1, .42, .12], p: 26, r: 9, flick: .32, soft: .55 }, CANDLE = { c: [1, .52, .2], p: 9, r: 5.5, flick: .2, soft: .8 }, RED = { c: [1, .10, .05], p: 20, r: 8, flick: .1, soft: .5 }, TAU = Math.PI * 2;
 const lamp = (y, l, x = 0, z = 0) => ({ y, l, x, z });
 const at = (o, u, v) => [o.cx + (o.long === 'x' ? u : v), o.cz + (o.long === 'x' ? v : u)];                 // along the room and across it
@@ -33,4 +34,4 @@ const temple = {
     sanctum(o, A) { A.put('t_portal_arch', o.x * A.U + 3, o.y * A.U + 3, { r: 2.6, solid: 1.8, yaw: Math.PI / 4, s: 1.25, force: true, portal: true }); A.light(o.x * A.U + 4, 3, o.y * A.U + 4, { ...RED, p: 44, r: 14, halo: 1.8 }); for (let k = 0; k < 10; k++) { const a = k * TAU / 10 + .3, x = o.cx + Math.cos(a) * 11, z = o.cz + Math.sin(a) * 11; A.put(k % 2 ? 't_brazier' : 't_skull_candles', x, z, { r: .7, solid: .5 }); } for (const [x, z] of [[-9.5, 2], [2, -9.5], [9, -8], [-8, 9]]) A.put(A.r.pick(['t_reaching_hand', 't_saint_statue', 't_column_broken', 't_fallen_head']), o.cx + x, o.cz + z, { r: 1.4, solid: .9, s: 1.15 }); A.marks.push({ type: 0, x: o.cx, z: o.cz, r: 8.2, c: [.8, .07, .03], a: .8 }); },
   },
 };
-export const KITS = { temple };
+export const KITS = { temple, ...LANDS };

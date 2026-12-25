@@ -1,0 +1,42 @@
+// What falls out of them: gold, flasks, and gear that lies on the floor as itself, a helm as a helm and a sword as a sword, under a column of its own light.
+import * as THREE from 'three';
+import { modelMaterial } from '../render/surface.js';
+import { subset } from '../core/outfit.js';
+import { cutGeo, load } from './body.js';
+import { RARITY, makeItem } from '../data/items.js';
+import { T, B, M } from '../render/fx.js';
+
+const rnd = (a, b) => a + (b - a) * Math.random(), pick = (l) => l[(Math.random() * l.length) | 0];
+export class Loot {
+  constructor(G) { this.G = G; this.all = []; this.mats = new Map(); }
+  mat(m) { if (!this.mats.has(m)) this.mats.set(m, modelMaterial(m, { wounds: true })); return this.mats.get(m); }
+  /** The thing itself, lying down, its middle at the origin. */
+  async figure(it) {
+    let m, geo; try { if (it.suit) { m = await load(`${it.cls}_${it.suit}`); geo = subset(m, [it.slot], true); } else { m = await load(it.gold ? 'l_gold_pile' : it.flask ? 'l_life_flask' : it.slot === 'ring' || it.slot === 'amulet' ? 'l_' + it.slot : 'w_' + it.model); geo = cutGeo(m, 255, 2); } } catch { return null; }
+    const o = new THREE.Mesh(geo, this.mat(m)), P = geo.attributes.position, I = geo.index.array, [a, n] = geo.lod || [0, I.length], b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = a; i < a + n; i += 7) b.expandByPoint(v.fromBufferAttribute(P, I[i])); const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), g = new THREE.Group(); o.position.set(-c.x, -c.y, -c.z); g.add(o); o.castShadow = true; o.receiveShadow = true; g.userData.lie = it.slot === 'weapon' || (s.y > 1.1 && !it.gold); g.userData.h = g.userData.lie ? Math.min(s.x, s.z) / 2 + .03 : s.y / 2; g.scale.setScalar(it.slot === 'ring' || it.slot === 'amulet' ? 1.5 : it.gold ? .8 : it.flask ? 1.3 : it.suit ? 1.1 : 1); return g;
+  }
+  drop(x, z, it) {
+    const G = this.G, a = rnd(0, 6.28), d = rnd(.5, 1.9), p = G.nav.free(x + Math.cos(a) * d, z + Math.sin(a) * d, 3) || { x, z }, o = { it, x, z, y: .7, x0: x, z0: z, x1: p.x, z1: p.z, t: 0, a: rnd(0, 6.28), g: null, want: true }; this.all.push(o); this.figure(it).then((g) => { if (!g || o.gone) return; o.g = g; G.stage.S.add(g); }); return o;
+  }
+  /** What a body leaves behind. */
+  from(u) {
+    const G = this.G, h = G.hero, F = u.F, lvl = u.lvl, R = G.rnd, find = h.find; if (Math.random() < (F.boss || u.champion ? 1 : .17)) this.drop(u.x, u.z, { gold: Math.round(rnd(4, 11) * (1 + lvl * .3) * (F.boss ? 14 : u.champion ? 5 : 1)) }); if (Math.random() < (F.boss ? 1 : u.champion ? .5 : .035)) this.drop(u.x, u.z, { flask: 1 });
+    const n = F.boss ? 7 : u.champion ? (u.name ? 3 : 1) : Math.random() < .055 * (1 + find / 100) ? 1 : 0; for (let i = 0; i < n; i++) G.after(F.boss ? .2 + i * .16 : i * .1, () => { const it = makeItem(R, { cls: h.save.cls, lvl, find, min: F.boss ? (i === 0 ? 4 : 2) : u.champion ? (i === 0 ? 2 : 1) : 0 }); this.drop(u.x, u.z, it); });
+  }
+  chest(x, z, lvl) { const G = this.G, h = G.hero; for (let i = 0; i < 3; i++) G.after(.35 + i * .14, () => this.drop(x, z, i === 0 ? { gold: Math.round(rnd(12, 30) * (1 + lvl * .3)) } : makeItem(G.rnd, { cls: h.save.cls, lvl, find: h.find, min: i === 1 ? 1 : 0 }))); }
+  /** Something worth walking to. */
+  want(h, r = 11) { let b = null, m = r; for (const o of this.all) { if (o.t < .8 || !o.want) continue; const d = Math.hypot(o.x - h.x, o.z - h.z); if (d < m) { m = d; b = o; } } return b; }
+  take(o) {
+    const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam, .3); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); if (it.gold) { h.save.gold += it.gold; G.float(o.x, 1, o.z, `+${it.gold}`, '#ffd76a', 13); G.sound('coin', o.x, o.z, .5); return; } if (it.flask) { h.save.flasks = Math.min(9, h.save.flasks + 1); G.sound('potion', o.x, o.z, .5); G.float(o.x, 1.2, o.z, 'Flask', '#ff6a6a', 13); return; }
+    const on = h.take(it), Q = RARITY[it.q]; G.hud?.got(it, on); G.sound(it.q > 3 ? 'legend' : 'pickup', o.x, o.z, .6); G.fx.p.burst(o.x, .4, o.z, { n: 8 + it.q * 4, v: [.5, 2], vy: [.5, 2], s: [.04, .10], c: Q.c, life: [.4, .9], t: T.mote });
+  }
+  update(dt) {
+    const G = this.G, h = G.hero; for (let i = this.all.length - 1; i >= 0; i--) {
+      const o = this.all[i], it = o.it, q = RARITY[it.q || 0]; o.t += dt; const u = Math.min(1, o.t / .55); o.x = o.x0 + (o.x1 - o.x0) * u; o.z = o.z0 + (o.z1 - o.z0) * u; const hop = Math.sin(u * Math.PI) * 1.8; if (o.g) { const g = o.g, lie = g.userData.lie; g.position.set(o.x, g.userData.h * g.scale.x + hop, o.z); g.rotation.set(lie ? Math.PI / 2 * u : 0, o.a + (u < 1 ? u * 9 : 0), lie ? o.a : (1 - u) * 5); }
+      if (u >= 1 && !o.down) { o.down = true; const gear = !it.gold && !it.flask; if (gear) { G.sound(it.q > 3 ? 'legend_drop' : 'drop', o.x, o.z, it.q > 3 ? 1 : .4); if (it.q > 0) { o.beam = G.fx.b.add({ type: B.pillar, a: [o.x, 0, o.z], b: [o.x, 3 + it.q * 1.3, o.z], w: .14 + it.q * .06, c: q.c, k: .5 + it.q * .08, life: 0 }); o.mark = G.fx.m.add({ type: it.q > 3 ? M.star : M.blob, x: o.x, z: o.z, r: .5 + it.q * .12, c: q.c, a: .8, life: 0, add: 1 }); } if (it.q > 2) o.l = G.stage.lights.add({ x: o.x, z: o.z, y: .8, c: q.c.map((v) => v / 4), p: 8 + it.q * 3, r: 4 }); if (it.q > 3) { G.stage.post.wave(o.x, .6, o.z, .4, .4, .5); G.fx.m.add({ type: M.ring, x: o.x, z: o.z, r: 3, c: q.c, life: .8 }); } } }
+      if (o.down && it.q > 2 && Math.random() < dt * 9) G.fx.p.one({ x: o.x + rnd(-.3, .3), y: rnd(0, .5), z: o.z + rnd(-.3, .3), vy: rnd(.6, 1.8), s: .05, c: q.c, life: 1, t: T.mote, weak: true });
+      const d = Math.hypot(h.x - o.x, h.z - o.z); if (o.down && !h.dead) { if (it.gold && d < 3.2) { const k = Math.min(1, dt * 9 / d); o.x1 += (h.x - o.x1) * k * 3; o.z1 += (h.z - o.z1) * k * 3; } if (d < (it.gold ? .8 : 1.35)) this.take(o); } if (o.t > 160 || o.gone) { if (!o.gone) { o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); } this.all.splice(i, 1); }
+    }
+  }
+  clear() { for (const o of this.all) { o.gone = true; o.g?.removeFromParent(); if (o.l) this.G.stage.lights.remove(o.l); if (o.beam) this.G.fx.b.remove(o.beam); if (o.mark) this.G.fx.m.remove(o.mark); } this.all.length = 0; }
+}

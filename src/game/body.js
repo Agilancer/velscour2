@@ -30,7 +30,7 @@ const shadowLow = (m) => { m.onBeforeShadow = function (R, o, c, s, g) { if (g.l
 export class Body {
   constructor(name, model, def, { lod = 0, outfit = false } = {}) {
     this.name = name; this.model = model; this.def = def; this.lod = lod; this.mats = []; this.mask = 255; const mat = this.material(model); this.o = instance(model, mat); const M = this.o.mesh; M.castShadow = M.receiveShadow = true; this.root = this.o.root; this.u = mat.userData.u;
-    if (outfit) this.outfit = new Outfit(this.o, model, (m) => this.material(m)); if (!outfit) M.geometry = cutGeo(model, 255, lod); shadowLow(M);
+    if (outfit) this.outfit = new Outfit(this.o, model, (m) => this.material(m), lod > 0); if (!outfit) M.geometry = cutGeo(model, 255, lod); shadowLow(M);
     if (model.bones.length > 1) this.rig = new Rig(this.o, def, model); this.height = model.height; this.st = { x: 0, y: 0, z: 0, yaw: 0, scale: 1, vx: 0, vz: 0, look: null }; this.w = 0; this.hands = {};
   }
   material(m) { const f = this.mats[0]?.userData.u, mat = modelMaterial(m, { wounds: true, wrap: true, uniforms: f }); this.mats.push(mat); return mat; }

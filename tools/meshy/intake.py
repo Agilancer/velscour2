@@ -243,7 +243,7 @@ def job(n):
 if __name__ == '__main__':
     import assets
     from concurrent.futures import ProcessPoolExecutor
-    N = [n for w in sys.argv[1:] for n in ([k for k, v in assets.A.items() if v['route'] == w[1:]] if w[0] == '@' else [w])]; N = [n for n in N if assets.A[n]['route'] != 'beast' and os.path.exists(os.path.join(RAW, n, 'rig2.glb' if assets.A[n]['route'] in ('hero', 'set', 'folk', 'foe') else 'model.glb'))]
+    N = [n for w in sys.argv[1:] for n in ([k for k, v in assets.A.items() if v['route'] == w[1:]] if w[0] == '@' else [w])]; N = [n for n in N if os.path.exists(os.path.join(RAW, n, 'rig2.glb' if assets.A[n]['route'] in ('hero', 'set', 'folk', 'foe') else 'model.glb'))]
     if os.environ.get('NEW'): N = [n for n in N if not os.path.exists(os.path.join('assets/models', n + '.glb'))]
     if len(N) == 1: job(N[0])
     else:

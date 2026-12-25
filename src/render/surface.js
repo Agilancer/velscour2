@@ -89,7 +89,7 @@ const FRAG_OUT = /* glsl */`
     vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(1.2, 5., l) * smoothstep(.60, .74, rip) * .85; outgoingLight += (keep - sp) * gGore; }
 #endif
 #ifdef USE_WOUNDS
-  { vec3 vv = normalize(vViewPosition); float fr = pow(1. - max(0., dot(normal, vv)), 3.); outgoingLight += uRim * uRimK * fr * (.35 + .65 * max(0., vWN.y * .5 + .5));
+  { vec3 vv = normalize(vViewPosition); float nv = dot(normal, vv), fr = pow(1. - abs(nv), 3.) * smoothstep(-.4, .02, nv); outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.35 + .65 * max(0., vWN.y * .5 + .5));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif
 `;

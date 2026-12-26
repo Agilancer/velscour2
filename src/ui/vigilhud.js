@@ -10,7 +10,7 @@ const $ = (s, e = document) => e.querySelector(s), el = (t, c, h) => { const e =
 /** Debts whose picture goes by another name. */
 const SIGNED = { last: 'blow', parry: 'turn' };
 /** Where a creature's picture is on the sheet (tools/review/vermin.js makes it). */
-const pic = (i, dim) => `background-image:url(assets/ui/vermin.webp);background-size:600% 400%;background-position:${(i % 6) * 20}% ${(i / 6 | 0) * 100 / 3}%${dim ? ';filter:brightness(0) opacity(.55)' : ''}`;
+const pic = (i, dim) => `background-image:url(assets/ui/vermin.webp);background-size:600% 400%;background-position:${(i % 6) * 20}% ${(i / 6 | 0) * 100 / 3}%${dim ? ';filter:grayscale(1) sepia(.5) brightness(1.15);mix-blend-mode:lighten' : ''}`;
 
 export const VigilHud = {
   /** Called once, when the HUD is made. */

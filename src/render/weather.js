@@ -14,6 +14,10 @@ export const SKY = {
   cinders: { n: 260, v: [13, -.25, .6], sway: .5, s: [.012, .030], how: 2, c: [4.4, 1.3, .2], a: 1, add: 1, high: 9 },
   petals: { n: 130, v: [.55, -.48, .40], sway: 1.5, s: [.035, .075], how: 3, c: [.42, .37, .32], a: 1, add: 0, high: 9 },
   gale: { n: 1300, v: [21, -15, 3], sway: 0, s: [.010, .42], how: 0, c: [.42, .52, .66], a: .34, add: .35, high: 13, bolt: [3, 9] },
+  spindrift: { n: 240, v: [-9, -.35, .5], sway: .5, s: [.010, .026], how: 2, c: [3.0, 1.25, .55], a: .55, add: 1, high: 9 },                                       // the four winds of the Sky Lanes: everything goes back along the ship
+  squall: { n: 1300, v: [-15, -14, 2], sway: 0, s: [.010, .42], how: 0, c: [.42, .54, .68], a: .32, add: .35, high: 13, bolt: [4, 10] },
+  blizzard: { n: 1300, v: [-13, -2.6, 1.4], sway: .7, s: [.018, .050], how: 1, c: [.85, .95, 1.15], a: .85, add: .15, high: 11 },
+  ashfall: { n: 520, v: [-6, 1.3, .6], sway: .7, s: [.012, .036], how: 2, c: [4.2, 1.0, .14], a: 1, add: 1, high: 10 },
   mist: { n: 170, v: [.25, -.10, .12], sway: .7, s: [.012, .030], how: 2, c: [.55, .85, 2.0], a: .7, add: 1, high: 8 },
 };
 export class Weather {

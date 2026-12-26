@@ -14,7 +14,7 @@ export const put = (a, b) => ({ x: X0 + a, z: Z0 + b }), back = (x, z) => ({ a: 
 /** Half the width of the deck inside the bulwark. */
 export const beam = (a) => (a < 4 ? 6.1 + .9 * Math.sin(Math.max(0, a) / 4 * Math.PI / 2) : a < FC ? HB : HB * Math.max(.09, 1 - ((a - FC) / 12.6) ** 2.1));
 /** Weather, and what it does to whoever stands on deck. sky: what falls (render/weather.js); mood: world/moods.js; peril: its own danger (live/skyship.js). */
-export const WEATHERS = { dusk: { sky: 'spindrift', mood: 'skylanes', peril: 'gust' }, storm: { sky: 'squall', mood: 'skystorm', peril: 'bolt' }, blizzard: { sky: 'blizzard', mood: 'skysnow', peril: 'frost' }, ash: { sky: 'embers', mood: 'skyash', peril: 'ember' } };
+export const WEATHERS = { dusk: { sky: 'spindrift', mood: 'skylanes', peril: 'gust' }, storm: { sky: 'squall', mood: 'skystorm', peril: 'bolt' }, blizzard: { sky: 'blizzard', mood: 'skysnow', peril: 'frost' }, ash: { sky: 'ashfall', mood: 'skyash', peril: 'ember' } };
 /** Where a boat lies alongside (a, at the far rail), and how each kind of boat is built and manned: how long, how wide, how high her deck stands over ours, how many she carries. */
 export const DOCKS = [15.5, 23.5, 31], GAP = 1.7;
 export const BOATS = { sloop: { L: 11, w: 1.5, y: 1.5, n: 5, name: 'a gasbag sloop' }, cutter: { L: 11.5, w: 1.3, y: 1.1, n: 4, name: 'a harpoon cutter' }, hauler: { L: 13, w: 2.0, y: 1.7, n: 7, name: 'a grapple hauler' }, gig: { L: 8, w: 1.2, y: 1.2, n: 0, name: 'a gig under a white flag' } };

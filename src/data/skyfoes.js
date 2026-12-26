@@ -3,7 +3,7 @@
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } });
 const strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
-const captain = (name, title, voice, o, ruse) => foe(name, 520, 15, .62, 3.0, 190, voice, { title, heavy: 1, blood: 1.5, chief: true, ...o }, [
+const captain = (name, title, voice, o, ruse) => foe(name, 150, 14, .62, 3.0, 60, voice, { title, heavy: 1, blood: 1.5, chief: true, ...o }, [
   strike('ruse', 0, 16, 11, 'ruse', { kind: ruse }, { below: .82 }), strike('swing', 3.5, 13, 9, 'swing', { l: 12, w: 1.0 }), strike('pistol', 3, 13, 4.6, 'pistol', { l: 14, w: .30 }), strike('flourish', 0, 4.6, 5.2, 'flourish', { n: 3, l: 3.0 }), blow('atk', 2.7, 110, 1.7, { knock: 3, bleed: true })]);
 export const SKYFOES = {
   ap_boarder: foe('Hook Boarder', 44, 9, .44, 3.3, 12, 'raider', { runs: .75, blood: 1.2 }, [strike('grapple', 3.4, 8, 8, 'grapple', { r: 1.45 }), blow('atk', 2.1, 90, 1.35, { bleed: true }), blow('atk2', 2.2, 70, 2.3, { knock: 4 })]),

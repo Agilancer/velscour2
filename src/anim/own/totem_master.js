@@ -1,11 +1,12 @@
 import { act, hit, cast, late } from './kit.js';
-import { on, plain, stand } from './line.js';
+import { aloft, on, plain, stand } from './line.js';
 
 // ---- The totem master: a heavy priest with a tree for a third leg. He leans on the pole, back round, the idol held up so that it looks at you before he does; he stamps, mows and fells like a woodsman and never waves a wand.
 // Told by the floor (see line.js): [outwards, up, forwards] for arms, pole and idol, [pitch, yaw, roll] for hips, back and eyes. The pole is held in the middle: .9 m of it hang below the fist, so a fist at .9 m stands it on the stones.
 const S = { hips: [6, -18, -3], spine: [18, 6, 4], chest: [8, 8, 2], look: [-8, 4, 0], root: [-.02, -.21, .02], kL: [.06, 0, .20], kR: [.10, 0, -.14],
   aR: [.52, -.80, .30], fR: [.16, -.68, .71], hR: [.10, .95, -.31], aL: [.44, -.76, .48], fL: [-.16, .56, .81], hL: [0, 1, .06] };
 const L = plain(S, {}, true);
+const A = aloft(S, { hips: [0, 1.313, .006], L: { h: [.182, 1.185, .006], f: [.320, .200, 0] }, R: { h: [-.176, 1.188, .006], f: [-.310, .199, 0] } }, {}, true);          // this skeleton, for what leaves the floor or turns right round on it
 
 // what his deeds are put together from: where the pole is, where the idol is, what the back does
 const PLANT = { aR: S.aR, fR: S.fR, hR: S.hR }, STAND = { aR: [.50, -.20, .84], fR: [.10, .20, .97], hR: [.04, 1, -.02] }, LIFT = { aR: [.50, .30, .80], fR: [.08, .90, .44], hR: [.05, .99, .08] }, SKYR = { aR: [.60, .78, .14], fR: [.30, .94, .10], hR: [.24, .96, .06] },
@@ -14,8 +15,8 @@ const PLANT = { aR: S.aR, fR: S.fR, hR: S.hR }, STAND = { aR: [.50, -.20, .84], 
 
 export default {
   stance: stand(S, true),
-  runPose: { aR: [.54, -.74, .40], fR: [.10, .30, .95], hR: [.12, .90, .42], aL: [.46, -.80, -.10], fL: [-.40, .10, .91], hL: [0, .9, .44] },
-  gait: { step: 1.02, leap: 1.13, carry: { L: [8, 12], R: [10, 9], turn: [10, 7], late: .09, nod: [2, 2] }, armSwing: .10, twist: .8, sway: 1.6, lean: 4, runLean: 24 }, moves: { idle: ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], walk: { f: 'axe/unarmed-walk-forward', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'axe/unarmed-run-forward', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { hips: [.88, 0, 0], spine: [.8, .4, .2], chest: [.8, .3, .2], neck: [.8, .5, .4], head: [.6, .5, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: 1, left: 1 }, rest: .8 },
+  runPose: { aR: [.62, -.70, .34], fR: [.10, .30, .95], hR: [.12, .90, .42], aL: [.46, -.80, -.10], fL: [-.40, .10, .91], hL: [0, .9, .44] },
+  gait: { step: 1.02, leap: 1.06, carry: { L: [8, 12], R: [10, 9], turn: [10, 7], late: .09, nod: [2, 2] }, armSwing: .10, twist: .8, sway: 1.6, lean: 4, runLean: 13 }, moves: { idle: ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], walk: { f: 'axe/unarmed-walk-forward', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { hips: [.88, 0, 0], spine: [.8, .4, .5], chest: [.8, .3, .5], neck: [.8, .5, .4], head: [.6, .5, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: 1, left: 1 }, rest: .8 },
   clips: {
     // the pole goes ahead like a ram, the god is held tight to the belt
     dash: L(.38, [[.02, 'whoosh']], [
@@ -25,24 +26,24 @@ export default {
     // the stamp: knee and pole go up together and come down together; the stones answer
     swing1: L(.82, hit(.31, .12), [
       [.17, { root: [-.05, .0, -.06], kL: [.08, .44, .26], hips: [-4, -26, -4], spine: [4, 4, 0], chest: [-6, 0, 0], look: [8, 2, 0], aR: [.50, .10, .86], fR: [.06, .84, .54], hR: [.04, .99, .10], aL: [.60, -.74, -.30], fL: [.10, -.10, .99], hL: [0, .9, .4] }],
-      [.31, { root: [0, -.40, .16], kL: [.10, 0, .44], kR: [.10, 0, -.20], hips: [14, -4, 0], spine: [26, 10, 0], chest: [16, 12, 0], look: [6, 0, 0], aR: [.34, -.44, .84], fR: [.04, -.24, .97], hR: [.02, .99, .08], aL: [.66, -.70, -.20], fL: [-.50, .0, .86], hL: [0, .9, .4] }, 'i'],
-      [.42, { root: [0, -.34, .14], kL: [.10, 0, .44], look: [-6, 0, 0], chest: [10, 12, 0], fR: [.04, -.14, .99], hR: [.04, .99, -.04] }],
+      [.31, { root: [0, -.52, .16], kL: [.10, 0, .44], kR: [.10, 0, -.20], hips: [14, -4, 0], spine: [26, 10, 0], chest: [16, 12, 0], look: [6, 0, 0], aR: [.34, -.44, .84], fR: [.04, -.24, .97], hR: [.02, .74, .67], aL: [.66, -.70, -.20], fL: [-.50, .0, .86], hL: [0, .9, .4] }, 'i'],
+      [.43, { root: [0, -.48, .15], kL: [.10, 0, .44], look: [-8, 0, 0], chest: [14, 14, 0], fR: [.04, -.20, .99], hR: [.02, .70, .71] }],
       [.56, { root: [0, -.28, .10], kL: [.10, 0, .44], hips: [8, -10, 0] }]], { full: true }),
     // the scythe: the right foot comes through, the tree mows from hip to hip, and he walks out of the turn behind it
     swing2: L(.92, hit(.35, .13), [
       [.17, { root: [-.05, -.20, -.10], hips: [8, -54, -4], spine: [16, -10, 0], chest: [8, -22, 0], look: [4, 6, 0], aR: [.86, -.30, -.42], fR: [.70, .04, -.70], hR: [.56, .10, -.82], aL: [.50, -.86, .10], fL: [-.76, -.10, .64], hL: [0, .8, .6] }],
       [.27, { root: [0, -.16, .10], kR: [.14, .12, .10], hips: [8, -20, 0], aR: [.96, -.24, .10], fR: [.92, -.08, .38], hR: [.98, -.04, .20] }],
-      [.35, { root: [.02, -.26, .22], kR: [.12, 0, .42], hips: [12, 22, 4], spine: [20, 14, 0], chest: [10, 20, 0], look: [6, -2, 0], aR: [.50, -.40, .77], fR: [.20, -.10, .97], hR: [.30, -.10, .95], aL: [.60, -.76, -.24], fL: [-.60, -.20, .77] }],
-      [.45, { root: [.05, -.28, .24], kR: [.12, 0, .42], hips: [12, 46, 6], chest: [10, 32, 0], look: [4, -10, 0], aR: [-.20, -.36, .91], fR: [-.80, .0, .60], hR: [-.94, .10, .32] }],
+      [.35, { root: [.02, -.26, .22], kR: [.12, 0, .42], hips: [12, 22, 4], spine: [20, 14, 0], chest: [10, 20, 0], look: [6, -2, 0], aR: [.50, -.40, .77], fR: [.20, -.10, .97], hR: [.30, -.10, .95], aL: [.10, -.60, .80], fL: [-.60, -.10, .80], hL: [-.2, .8, .5] }],
+      [.45, { root: [.05, -.28, .24], kR: [.12, 0, .42], hips: [12, 46, 6], chest: [10, 32, 0], look: [4, -10, 0], aR: [-.20, -.36, .91], fR: [-.80, .0, .60], hR: [-.94, .10, .32], aL: [.60, -.60, .50], fL: [-.30, .10, .94] }],
       [.58, { root: [.03, -.18, .16], kR: [.12, 0, .42], hips: [8, 30, 2], chest: [8, 22, 0], look: [2, -4, 0], aR: [.10, -.30, .95], fR: [-.30, .30, .90], hR: [-.50, .80, .34] }],
       [.72, { root: [0, -.10, .06], kR: [.13, .10, .08], hips: [6, 0, 0], aR: [.44, -.50, .74], fR: [.10, .10, .99], hR: [.0, 1, .04], aL: [.46, -.80, .36], fL: [-.30, .30, .90] }]]),
     // the felling: the tree goes up over the shoulder, stands there for a breath, and falls
     swing3: L(1.04, hit(.44, .16), [
       [.16, { root: [0, -.18, -.08], hips: [2, -30, -4], spine: [10, 0, 0], chest: [0, -8, 0], look: [-4, 4, 0], aR: [.70, .10, .70], fR: [.30, .90, .30], hR: [.26, .94, -.20], aL: [.60, -.70, .40], fL: [-.40, .10, .91] }],
-      [.31, { root: [-.03, -.02, -.12], kL: [.08, .16, .34], hips: [-8, -36, -4], spine: [-6, 0, 0], chest: [-14, -10, 0], look: [6, 4, 0], aR: [.44, .88, -.10], fR: [.16, .80, -.56], hR: [.20, .50, -.84], aL: [.56, -.10, .82], fL: [-.10, .50, .86], hL: [0, .9, -.2] }],
+      [.31, { root: [-.03, -.02, -.12], kL: [.08, .16, .34], hips: [-8, -36, -4], spine: [-6, 0, 0], chest: [-14, -10, 0], look: [6, 4, 0], aR: [.62, .76, -.12], fR: [.30, .78, -.55], hR: [.20, .50, -.84], aL: [.56, -.10, .82], fL: [-.10, .50, .86], hL: [0, .9, -.2] }],
       [.385, { root: [0, -.20, .16], kL: [.09, .10, .56], hips: [6, -18, 0], aR: [.40, .62, .60], fR: [.08, .62, .50], hR: [.10, .66, .30] }],
-      [.44, { root: [.0, -.50, .34], kL: [.10, 0, .66], kR: [.12, .02, -.34], hips: [22, 2, 0], spine: [30, 10, 0], chest: [20, 12, 0], look: [16, 0, 0], aR: [.26, -.36, .90], fR: [.02, -.56, .83], hR: [.02, -.42, .91], aL: [.70, -.60, -.40], fL: [-.56, -.20, .80], hL: [0, .8, .6] }],
-      [.56, { root: [.0, -.47, .32], kL: [.10, 0, .66], hips: [20, 4, 0], look: [4, 0, 0], hR: [.06, -.34, .94], aL: [.72, -.62, -.30] }],
+      [.44, { root: [.0, -.50, .34], kL: [.10, 0, .66], kR: [.12, .02, -.34], hips: [22, 2, 0], spine: [30, 10, 0], chest: [20, 12, 0], look: [16, 0, 0], aR: [.26, -.36, .90], fR: [.02, -.56, .83], hR: [.02, -.42, .91], aL: [.24, -.60, .76], fL: [-.64, -.24, .74], hL: [-.2, .8, .5] }],
+      [.56, { root: [.0, -.47, .32], kL: [.10, 0, .66], hips: [20, 4, 0], look: [4, 0, 0], hR: [.06, -.34, .94], aL: [.30, -.62, .72] }],
       [.74, { root: [.0, -.30, .16], kL: [.08, .05, .44], hips: [12, -10, 0], spine: [24, 6, 0], chest: [10, 6, 0], look: [4, 2, 0], aR: [.60, -.66, .44], fR: [.36, -.20, .91], hR: [.34, .60, .72], aL: [.50, -.80, .20], fL: [-.30, .20, .93] }],
       [.90, { root: [-.01, -.14, .04], kL: [.06, 0, .22], hR: [.16, .97, .16] }]], { full: true }),
     // he shows it to the sky: idol up at arm's length, all his weight hanging on the pole
@@ -55,8 +56,8 @@ export default {
     throw: L(.74, cast(.26, .1, 'throw'), [
       [.14, { root: [-.05, -.18, -.06], hips: [6, 12, 0], spine: [18, 16, 0], chest: [10, 24, 0], look: [2, -8, 0], aL: [.50, -.62, -.60], fL: [.40, -.70, -.58], hL: [.2, .8, -.5], hR: [.10, .97, -.20] }],
       [.26, { root: [-.02, -.14, .20], kL: [.08, 0, .46], hips: [8, -26, 0], spine: [14, -4, 0], chest: [6, -20, 0], look: [-2, 0, 0], aL: [.30, -.10, .95], fL: [.04, .30, .95], hL: [0, .7, .7], aR: [.70, -.70, -.10], fR: [.40, -.60, .69], hR: [.20, .95, -.24] }],
-      [.38, { root: [-.02, -.12, .22], kL: [.08, 0, .46], hips: [6, -34, 0], chest: [2, -26, 0], look: [-8, 0, 0], aL: [.24, .60, .76], fL: [-.10, .84, .53], hL: [0, .9, -.3] }],
-      [.54, { root: [-.02, -.12, .10], kL: [.07, .05, .30], aL: [.50, -.30, .80], fL: [-.10, .66, .74] }]], { gone: { L: [.26, .52] } }),
+      [.38, { root: [-.02, -.12, .22], kL: [.08, 0, .46], hips: [6, -34, 0], chest: [2, -26, 0], look: [-8, 0, 0], aL: [.50, -.36, .80], fL: [.20, .20, .96], hL: [0, .9, .3] }],
+      [.54, { root: [-.02, -.12, .10], kL: [.07, .05, .30], aL: [.50, -.60, .62], fL: [.0, .30, .94] }]], { gone: { L: [.26, .52] } }),
     // the tree across his breast, under the chin, the other forearm behind it; he sinks and is shoved back a hand
     guard: L(.50, [], [
       [.08, { root: [0, -.26, .02], hips: [10, -8, 0], spine: [24, 4, 0], chest: [12, 4, 0], look: [6, 0, 0], aR: [.60, -.50, .62], fR: [-.10, .24, .96], hR: [-.86, .46, .20], aL: [.40, -.60, .70], fL: [-.36, .20, .91], hL: [-.3, .9, .2] }],
@@ -138,39 +139,79 @@ export default {
       [.80, { still: 1, spine: [30, 4, -4], look: [50, -6, -12] }], [1.0, { still: 1, root: [-.10, -.32, .10], hips: [18, -10, -10], hR: [.24, .95, .18], look: [58, -6, -20] }],
       [1.16, { root: [.0, -.06, .0], hips: [2, -16, 0], spine: [8, 6, 0], chest: [-4, 6, 0], look: [-12, 6, 0], hR: [.06, .99, -.08], aL: [.70, -.40, .60], fL: [.0, .60, .80], hL: [0, .98, .1] }],
       [1.50, { look: [0, 40, 0], root: [-.02, -.12, .02] }], [1.95, { look: [2, -36, 0], hL: [-.2, .95, .1] }]], { fade: .05, out: .3 }),
+    // the hill gets up: a long squat, off both feet with the pole under his arm like a mast, knees up, and down flat on both soles so that everything he hangs with rattles
+    leap: A(1.06, [[.16, 'jump'], [.66, 'hit']], [
+      [.13, { root: [0, -.62, -.04], kL: [.08, 0, .20], kR: [.12, 0, -.06], hips: [30, -10, 0], spine: [34, 4, 0], chest: [12, 4, 0], look: [-14, 0, 0], aR: [.60, -.16, .74], fR: [.22, .30, .93], hR: [.10, .97, .16], aL: [.60, -.70, -.40], fL: [.30, -.60, .30], hL: [.2, .9, .2] }],
+      [.27, { root: [0, .04, .04], lL: [.10, -.86, -.20], lR: [.12, -.90, -.10], hips: [2, -6, 0], spine: [2, 4, 0], chest: [-12, 4, 0], look: [-20, 0, 0], aR: [.60, .30, .70], fR: [.30, .70, .60], hR: [.10, .97, -.20], aL: [.80, .30, .40], fL: [.60, .70, .30], hL: [.2, .97, 0] }],
+      [.44, { lL: [.34, -.34, .50, 10], lR: [.34, -.34, .50, 10], hips: [20, 0, 0], spine: [26, 4, 0], chest: [8, 4, 0], look: [10, 0, 0], aR: [.60, .10, .70], fR: [.20, .50, .80], hR: [.04, .99, .10] }],
+      [.61, { still: 1, lL: [.26, -.78, .30, 0], lR: [.26, -.78, .20, 0], hips: [10, 0, 0] }],
+      [.69, { root: [0, -.66, .02], kL: [.20, 0, .24], kR: [.24, 0, .0], hips: [30, 0, 0], spine: [36, 4, 0], chest: [14, 4, 0], look: [-10, 0, 0], aR: [.54, .18, .82], fR: [.12, .40, .91], hR: [.04, .99, .06], aL: [.80, -.50, .20], fL: [.40, -.10, .90], hL: [.1, .95, .2] }],
+      [.84, { still: 1, root: [0, -.52, .02], hips: [22, -6, 0], look: [-14, 0, 0] }]], { full: true }),
+    // the maypole: the tree laid out level on one side, the little god on the other to hold the balance, and he stamps round under them, one knee up at every half turn
+    whirl: Object.assign(L(.84, [], [
+      [.01, { root: [.03, -.18, 0], kL: [.10, 0, .14], kR: [.12, .30, .10], hips: [8, 0, 5], spine: [14, 6, 3], chest: [6, 10, 3], look: [6, 26, 0], aR: [.92, .10, .20], fR: [.94, .14, .20], hR: [.97, .16, .10], aL: [.90, -.30, .10], fL: [.86, .20, .30], hL: [.3, .94, 0] }],
+      [.21, { root: [0, -.38, 0], kL: [.14, .0, .06], kR: [.16, .0, -.06], hips: [16, 0, 0], aR: [.92, -.16, .20], fR: [.96, -.10, .20], hR: [.98, .0, .10], aL: [.92, .0, .10], fL: [.84, .40, .20] }],
+      [.42, { root: [-.03, -.18, 0], kL: [.12, .30, .10], kR: [.12, 0, -.10], hips: [8, 0, -5], spine: [14, 6, -3], chest: [6, 10, -3], look: [4, 26, 0], aR: [.90, -.34, .20], fR: [.94, -.24, .20], hR: [.97, -.14, .10], aL: [.88, .34, .10], fL: [.60, .76, .10] }],
+      [.63, { root: [0, -.38, 0], kL: [.14, .0, .06], kR: [.16, .0, -.06], hips: [16, 0, 0], aR: [.92, -.16, .20], fR: [.96, -.10, .20], hR: [.98, .0, .10], aL: [.92, .0, .10], fL: [.84, .40, .20] }],
+      [.84, { root: [.03, -.18, 0], kL: [.10, 0, .14], kR: [.12, .30, .10], hips: [8, 0, 5], spine: [14, 6, 3], chest: [6, 10, 3], look: [6, 26, 0], aR: [.92, .10, .20], fR: [.94, .14, .20], hR: [.97, .16, .10], aL: [.90, -.30, .10], fL: [.86, .20, .30], hL: [.3, .94, 0] }]], { loop: true, hold: true, slide: true, full: true, fade: .12, lead: 0 }), { hold: false }),
+    // the idol speaks, he only holds it: at every word it kicks him in the shoulder, and he sets the pole behind him and leans in again
+    channel: Object.assign(L(.86, [[.10, 'cast']], [
+      [.01, { root: [0, -.30, .14], kL: [.08, 0, .44], kR: [.12, 0, -.30], hips: [12, -22, 0], spine: [24, 4, 0], chest: [8, 0, 0], look: [0, 6, 0], aR: [.60, -.70, -.10], fR: [.40, -.60, .30], hR: [.20, .90, .40], ...SHOW }],
+      [.21, { root: [0, -.34, -.02], hips: [4, -34, 0], spine: [16, 0, 0], chest: [-4, -10, 0], look: [6, 4, 0], aL: [.40, .16, .86], fL: [-.20, .40, .90], hL: [0, .99, -.10] }],
+      [.43, { root: [0, -.34, .18], hips: [14, -18, 0], spine: [26, 6, 0], chest: [10, 2, 0], look: [-2, -6, 0], ...SHOW, aL: [.20, -.10, .97] }], [.64, { root: [0, -.38, -.04], hips: [2, -36, 0], spine: [14, 0, 0], chest: [-6, -12, 0], look: [6, 10, 0], aL: [.50, .10, .84], fL: [-.20, .50, .84], hL: [.10, .99, -.10] }],
+      [.86, { root: [0, -.30, .14], kL: [.08, 0, .44], kR: [.12, 0, -.30], hips: [12, -22, 0], spine: [24, 4, 0], chest: [8, 0, 0], look: [0, 6, 0], aR: [.60, -.70, -.10], fR: [.40, -.60, .30], hR: [.20, .90, .40], ...SHOW }]], { loop: true, hold: true, fade: .10, lead: 0 }), { hold: false }),
   },  // every deed is something one does with a tree and a small god
   skills: {
-    // he sets it down like a child, looks whether it stands, and takes the next one from his belt
-    'Elemental Totem': L(1.05, cast(.42, .2), [
-      [.18, { root: [0, -.20, .06], look: [16, 4, 0], aL: [.40, -.40, .82], fL: [-.16, .30, .94], ...STAND }], [.42, { ...KNEEL, look: [20, 14, 0], aL: [.44, -.70, .60], fL: [.0, -.70, .72], hL: [0, 1, 0], ...STAND, aR: [.44, .10, .89], fR: [.06, .40, .92] }],
-      [.60, { still: 1, look: [26, 22, 6], aL: [.60, -.80, .10], fL: [-.50, -.30, .80] }], [.80, { root: [-.01, -.26, .03], ...PLANT }]], { full: true, gone: { L: [.42, .84] } }),
+    // he goes down on one knee by the pole and presses the little one into the earth with his flat weight; it does not want to; he leans on it again, and draws the hand away slowly, to see whether it stands
+    'Elemental Totem': A(1.40, cast(.42, .2), [
+      [.20, { root: [-.03, -.18, -.02], hips: [2, -4, -4], spine: [10, 4, -2], chest: [-2, 4, 0], look: [20, 16, 0], ...PLANT, aL: [.50, -.20, .70], fL: [-.40, .70, .60], hL: [0, 1, 0] }],
+      [.42, { root: [-.06, -.78, .12], kL: [.12, 0, .46], kR: [.14, .02, -.26, 55], hips: [30, -20, -8], spine: [38, 2, -8], chest: [20, -10, -6], look: [34, 6, 0], aR: [.60, .16, .74], fR: [.20, .62, .74], hR: [.10, .99, -.02], aL: [.24, -.80, .56], fL: [.04, -.80, .60], hL: [.0, .98, .18] }],
+      [.56, { still: 1, root: [-.04, -.70, .10], hips: [24, -20, -4], look: [20, 6, 0] }], [.70, { still: 1, root: [-.07, -.82, .14], hips: [32, -22, -10], look: [36, 6, 0] }],
+      [.92, { aR: [.56, .0, .80], fR: [.20, .34, .90], root: [-.02, -.62, .04], hips: [18, -14, -4], spine: [28, 4, -4], chest: [8, 0, 0], look: [26, 14, 12], aL: [.44, -.70, .56], fL: [.10, -.40, .92], hL: [0, .8, .6] }],
+      [1.12, { root: [-.02, -.34, .03], kL: [.08, 0, .30], kR: [.12, 0, -.18], hips: [10, -16, -3], spine: [22, 6, 2], chest: [8, 6, 0], look: [10, 10, 0], aR: [.52, -.44, .72], fR: [.14, -.36, .91], hR: S.hR, aL: [.44, -.74, .50], fL: [-.10, .20, .97], hL: [0, .97, .2] }]]),
     // poured out: the idol is a jug
     'Healing Stream Totem': L(1.05, cast(.42, .2), [
       [.20, { root: [-.05, -.10, .02], hips: [0, -14, -4], look: [-4, 14, 0], chest: [-4, 6, -4], aL: [.80, .30, .50], fL: [.40, .80, .40], hL: [.2, .97, 0] }], [.42, { root: [-.03, -.20, .04], look: [18, 6, 0], spine: [22, 6, 0], aL: [.50, .06, .86], fL: [.10, .10, .99], hL: [-.40, -.40, .82] }], [.66, { still: 1, look: [20, -10, 0], chest: [8, -10, 0], aL: [.10, .0, .99], fL: [-.40, .10, .91], hL: [-.50, -.50, .70] }]]),
-    // three furrows drawn towards himself, and the foot on the last of them
-    'Stoneclaw Totem': L(1.0, cast(.42, .16), [
-      [.15, { root: [0, -.30, .16], hips: [16, 0, 0], spine: [26, 10, 0], chest: [12, 14, 0], look: [18, 0, 0], aR: [.30, -.20, .93], fR: [.06, -.10, .99], hR: [.06, .80, -.60], ...BELT, kL: [.10, 0, .44] }], [.29, { root: [0, -.26, -.12], kL: [.10, .24, .30], hips: [4, -40, 0], chest: [4, -10, 0], aR: [.60, -.70, -.20], fR: [.20, -.10, .97], hR: [.10, .86, -.50] }],
-      [.42, { root: [0, -.42, .14], kL: [.14, 0, .42], hips: [16, -6, 0], spine: [28, 8, 0], look: [10, 0, 0], ...STAND, aR: [.46, -.40, .79] }], [.60, { still: 1, root: [0, -.36, .12], look: [-2, 0, 0] }]], { full: true }),
+    // he stands up straight to it: the pole goes down over his shoulder like a post into a hole, and then the empty claw of the left hand rakes three furrows up out of the ground
+    'Stoneclaw Totem': L(1.25, cast(.42, .16), [
+      [.22, { root: [.0, .02, -.08], kL: [.06, .0, .24], hips: [-8, -34, 0], spine: [0, 0, 0], chest: [-14, -8, 0], look: [6, 6, 0], aR: [.60, .76, -.20], fR: [.20, .96, -.10], hR: [.10, .96, .24], aL: [.50, -.60, .60], fL: [-.20, .20, .96], hL: [0, 1, 0] }],
+      [.42, { root: [.02, -.16, .10], kL: [.08, 0, .34], hips: [10, -4, 0], spine: [20, 6, 0], chest: [6, 6, 0], look: [18, 4, 0], aR: [.50, -.20, .84], fR: [.10, -.10, .99], hR: [.0, .97, .22], aL: [.60, -.80, .10], fL: [.20, -.90, .40], hL: [.2, .2, .96] }],
+      [.56, { still: 1, root: [-.06, -.40, .10], hips: [20, 6, -10], spine: [34, 10, -8], chest: [10, 10, -6], look: [24, 20, 0], aR: [.50, .06, .86], fR: [.10, .20, .97], aL: [.40, -.90, .30], fL: [.10, -.94, .34] }],
+      [.76, { still: 1, root: [-.02, -.04, -.04], hips: [-4, 0, 4], spine: [4, 6, 4], chest: [-12, 16, 4], look: [-14, 20, 0], aR: [.50, -.30, .80], fR: [.10, .0, .99], aL: [.80, .50, .40], fL: [.50, .86, .10], hL: [.3, .9, -.3] }], [.92, { still: 1, root: [-.02, -.10, .0], look: [-6, 14, 0], aL: [.74, .26, .60] }]]),
     // the idol goes round his head on a long arm till the wind has hold of it
     'Windfury Totem': L(1.0, cast(.42, .2), [
       [.12, { root: [0, -.24, .0], ...BELT, aL: [.70, -.60, -.30], fL: [.50, -.20, .60], look: [0, 10, 0] }], [.22, { root: [-.03, -.08, .04], look: [-10, 0, 0], chest: [-4, -10, 0], aL: [.60, .70, .60], fL: [.30, .50, .82], hL: [.2, .6, .76] }], [.31, { aL: [.20, .97, .20], fL: [-.76, .40, .40], hL: [-.8, .5, .3], chest: [-6, -4, 0] }], [.37, { aL: [.50, .86, -.10], fL: [.10, .60, -.80], hL: [.1, .5, -.85], chest: [-8, 10, 0] }],
       [.44, { root: [-.03, -.02, .08], look: [-24, 6, 0], chest: [-10, 8, 0], ...SKYL, aL: [.60, .80, .10], fL: [.50, .86, .10], hL: [.5, .86, .1] }], [.66, { still: 1, look: [-28, 10, 0], hL: [.3, .95, .1] }]]),
-    // set down, and then hammered in with the pole
-    'Earthbind Totem': L(1.05, [[.20, 'whoosh'], [.42, 'cast']], [
-      [.16, { ...SQUAT, look: [24, 10, 0], aL: [.40, -.70, .60], fL: [-.10, -.80, .60], hL: [0, 1, 0], aR: [.60, -.30, .74], fR: [.20, .60, .77], hR: [.10, .99, .0] }], [.29, { ...ERECT, root: [0, -.04, -.02], look: [20, 6, 0], ...LIFT, aR: [.46, .70, .54], ...BELT }], [.42, { ...SQUAT, root: [0, -.52, .16], look: [22, 4, 0], aR: [.30, -.30, .91], fR: [-.06, .0, 1], hR: [-.04, 1, .04], ...BELT }], [.52, { still: 1, root: [0, -.44, .14], hR: [.02, .99, -.06] }], [.62, { still: 1, root: [0, -.50, .15], hR: [-.02, 1, .02] }]], { gone: { L: [.20, .80] } }),
-    // everything he has planted comes home into his arm
-    'Totemic Recall': L(.88, cast(.37, .16), [
-      [.17, { ...ERECT, root: [0, -.10, .12], look: [-6, 0, 0], aL: [.86, .0, .50], fL: [.70, .10, .70], hL: [.6, .7, .3], aR: [.86, -.10, .50], fR: [.70, .10, .70], hR: [.70, .70, .10] }], [.37, { ...SQUAT, root: [0, -.30, -.10], look: [30, 10, 0], aL: [.40, -.90, .16], fL: [-.86, .30, .40], hL: [-.4, .9, .1], aR: [.40, -.84, .36], fR: [-.60, .20, .78], hR: [-.20, .97, .10] }], [.54, { still: 1, root: [0, -.24, -.08], look: [22, 4, 0] }], [.70, { aL: [.70, -.70, .40], fL: [.10, .20, .97], hL: [.10, .90, .40] }]]),
+    // down on one knee, the tree across them all like a yoke; both fists on it, and he presses, and what stood up under it lies down again
+    'Earthbind Totem': A(1.35, [[.20, 'whoosh'], [.42, 'cast']], [
+      [.06, { aR: [.84, -.44, .30], fR: [.56, .0, .83], hR: [.30, .94, .10] }], [.18, { root: [0, -.12, -.02], hips: [-4, -10, 0], spine: [6, 4, 0], chest: [-6, 4, 0], look: [4, 0, 0], aR: [.60, .20, .76], fR: [.10, .50, .86], hR: [-.86, .40, .30], aL: [.60, .10, .80], fL: [-.10, .50, .86], hL: [0, 1, 0] }],
+      [.42, { root: [0, -.80, .06], kL: [.10, 0, .44], kR: [.10, .04, -.30, 60], hips: [26, -4, 0], spine: [36, 4, 0], chest: [18, 2, 0], look: [18, 0, 0], aR: [.50, -.76, .50], fR: [.06, -.50, .86], hR: [-.99, .04, .10], aL: [.46, -.80, .50], fL: [-.10, -.46, .88], hL: [-.6, .8, 0] }],
+      [.56, { still: 1, root: [0, -.72, .02], look: [6, 0, 0], hips: [20, -4, 0] }], [.70, { still: 1, root: [.03, -.84, .08], look: [16, 0, 0], hips: [30, -4, 6], hR: [-.98, -.08, .10] }], [.86, { still: 1, root: [-.03, -.80, .06], hips: [26, -4, -6], look: [-6, 0, 0], hR: [-.98, .14, .10] }],
+      [1.08, { root: [0, -.34, .04], kL: [.08, 0, .34], kR: [.10, 0, -.18], hips: [10, -14, 0], spine: [24, 6, 0], chest: [10, 6, 0], look: [-4, 4, 0], aR: [.50, -.50, .70], fR: [.10, -.10, .99], hR: [-.30, .90, .20], aL: [.44, -.70, .56], fL: [-.20, .30, .90], hL: [0, 1, 0] }]]),
+    // everything he has planted comes home into his arm: he whistles them in with the idol held out low, and folds them against his ribs, and his back goes round over them
+    'Totemic Recall': L(1.05, cast(.37, .16), [
+      [.17, { root: [-.05, -.26, .16], kL: [.08, 0, .44], hips: [12, -40, 0], spine: [18, -4, 0], chest: [2, -14, 0], look: [-4, 20, 0], aL: [.60, -.40, .70], fL: [.50, .0, .86], hL: [.5, .5, .7], aR: [.80, -.50, -.20], fR: [.60, -.30, .70], hR: [.30, .94, -.10] }],
+      [.37, { root: [.04, -.24, -.12], kR: [.12, 0, -.34], hips: [2, 12, 0], spine: [20, 12, 0], chest: [10, 16, 0], look: [30, -14, 0], aL: [.50, -.84, .10], fL: [-.90, .10, .40], hL: [-.3, .94, .1], aR: [.86, -.46, .20], fR: [.40, -.10, .90], hR: [.36, .92, -.10] }],
+      [.52, { still: 1, root: [.03, -.38, -.08], hips: [12, 8, 0], spine: [30, 10, 0], look: [36, -10, 0] }], [.70, { still: 1, root: [.02, -.22, -.04], hips: [2, -4, 0], spine: [14, 8, 0], chest: [-4, 10, 0], look: [-8, 6, 0] }]]),
     // he stirs the ground like a kettle and pulls the ladle out
     'Magma Totem': L(1.05, cast(.44, .2), [
       [.12, { ...SQUAT, look: [20, 0, 0], ...BELT, aR: [.50, -.30, .80], fR: [.30, -.20, .93], hR: [-.20, .90, -.36] }], [.21, { still: 1, hR: [-.10, .90, .40], hips: [16, -20, 4], fR: [.10, -.20, .97] }], [.29, { still: 1, hR: [.36, .90, .16], hips: [16, -10, -4], fR: [-.10, -.10, .99] }], [.35, { still: 1, hR: [.10, .92, -.36], fR: [.20, -.20, .95] }],
       [.46, { ...ERECT, root: [0, -.08, -.06], look: [6, 0, 0], ...LIFT, aR: [.56, .40, .72], hR: [.10, .90, -.40], ...BELT }], [.64, { still: 1, look: [10, 6, 0], hR: [.14, .97, -.20] }]]),
-    // small god and big god are knocked together, and hold
-    'Spirit Link Totem': L(1.0, cast(.42, .2), [
-      [.22, { ...ERECT, root: [0, -.16, .0], look: [0, 0, 0], aL: [.90, -.20, .36], fL: [.70, .50, .50], hL: [.4, .9, 0], aR: [.90, -.30, .30], fR: [.76, .20, .60], hR: [.40, .90, .0] }], [.42, { root: [0, -.24, .06], hips: [8, -14, 0], spine: [22, 6, 0], chest: [8, 4, 0], look: [14, 0, 0], aL: [.30, -.40, .86], fL: [-.60, .40, .70], hL: [-.3, .95, 0], aR: [.40, -.50, .76], fR: [-.40, .10, .91], hR: [-.12, .99, .0] }], [.52, { still: 1, look: [2, 0, 0], root: [0, -.20, .04], aL: [.36, -.40, .84] }], [.70, { still: 1, look: [-6, 0, 0], root: [0, -.22, .05] }]]),
-    // the tree is laid across the sky: a lintel on two arms
-    'Grand Pantheon Totem': L(1.20, cast(.44, .22), [
-      [.20, { ...SQUAT, look: [10, 0, 0], aR: [.50, -.60, .62], fR: [-.20, .0, .98], hR: [-.90, .30, .20], aL: [.50, -.70, .50], fL: [-.20, .10, .97] }], [.44, { ...ERECT, look: [-24, 0, 0], aR: [.50, .84, .20], fR: [-.14, .96, .20], hR: [-.98, .16, .0], aL: [.60, .78, .16], fL: [.30, .94, .10], hL: [0, 1, 0] }], [.80, { still: 1, root: [0, -.06, .06], look: [-20, 0, 0], hR: [-.98, .06, .0] }]]),
+    // small god and big god are wound up behind his two hips, knocked together before him, and spring apart from the knock; and then he holds them brow to brow
+    'Spirit Link Totem': L(1.20, cast(.42, .2), [
+      [.22, { root: [0, -.04, -.10], hips: [-8, 0, 0], spine: [0, 4, 0], chest: [-16, 4, 0], look: [4, 0, 0], aL: [.90, -.30, -.24], fL: [.84, .30, .20], hL: [.5, .86, 0], aR: [.92, -.30, -.20], fR: [.90, .10, .30], hR: [.60, .80, .0] }],
+      [.42, { root: [0, -.40, .14], kL: [.08, 0, .40], hips: [16, -10, 0], spine: [28, 6, 0], chest: [10, 2, 0], look: [10, 0, 0], aL: [.30, -.30, .90], fL: [-.56, .20, .80], hL: [-.40, .9, 0], aR: [.46, -.40, .80], fR: [-.30, .0, .95], hR: [-.24, .97, .06] }],
+      [.52, { still: 1, root: [0, -.30, .02], hips: [6, -10, 0], chest: [-4, 2, 0], look: [-2, 0, 0], aL: [.70, -.20, .70], fL: [.10, .40, .90], hL: [.3, .95, 0], aR: [.80, -.30, .56], fR: [.40, .10, .90], hR: [.34, .94, .0] }],
+      [.72, { still: 1, root: [0, -.40, .10], hips: [16, -10, 0], spine: [26, 6, 0], chest: [6, 2, 0], look: [12, 0, 0], aL: [.36, -.40, .84], fL: [-.40, .30, .86], hL: [-.20, .97, 0], aR: [.56, -.44, .70], fR: [-.10, .06, .99], hR: [-.10, .99, .04] }], [.90, { still: 1, root: [0, -.30, .06], look: [-4, 0, 0], chest: [0, 4, 0] }]]),
+    // a lintel on two arms: he heaves the tree over his head like the beam of a gate, his knees give, he heaves again, and then the whole pantheon is stood on its foot before them with one blow
+    'Grand Pantheon Totem': A(1.95, [[.22, 'whoosh'], [.44, 'cast']], [
+      [.06, { aR: [.84, -.44, .30], fR: [.56, .0, .83], hR: [.30, .94, .10], root: [0, -.26, .02], hips: [10, -14, 0] }], [.20, { root: [0, -.60, .02], kL: [.14, 0, .20], kR: [.18, 0, -.10], hips: [26, 0, 0], spine: [34, 4, 0], chest: [14, 0, 0], look: [6, 0, 0], aR: [.60, -.74, .30], fR: [.20, -.60, .76], hR: [-.90, .06, .40], aL: [.60, -.74, .30], fL: [.10, -.60, .80], hL: [0, 1, 0] }],
+      [.46, { root: [0, -.02, .02], kL: [.14, 0, .16, 20], kR: [.18, 0, -.08, 20], hips: [-8, 0, 0], spine: [-4, 2, 0], chest: [-14, 0, 0], look: [-30, 0, 0], aR: [.50, .84, .20], fR: [.16, .97, .16], hR: [-.98, .10, .10], aL: [.54, .82, .20], fL: [.14, .98, .16], hL: [0, .99, .1] }],
+      [.66, { still: 1, root: [.05, -.24, .0], kL: [.14, 0, .16, 0], kR: [.18, 0, -.08, 0], hips: [2, 0, 8], spine: [6, 2, 4], look: [-20, 0, 0], hR: [-.96, -.20, .10], aR: [.64, .74, .20], aL: [.60, .74, .20] }],
+      [.90, { still: 1, root: [-.02, .04, .02], kL: [.14, 0, .16, 30], kR: [.18, 0, -.08, 30], hips: [-10, 0, -4], spine: [-6, 2, -2], chest: [-18, 0, 0], look: [-36, 0, 0], hR: [-.97, .16, .10], aR: [.40, .90, .16], aL: [.46, .87, .16] }],
+      [1.08, { root: [0, .02, -.06], hips: [-10, -24, 0], spine: [-4, 0, 0], chest: [-16, -4, 0], look: [-10, 4, 0], aR: [.50, .84, .20], fR: [.20, .94, .10], hR: [-.10, .96, -.20], aL: [.60, .20, .76], fL: [.10, .60, .80], kL: [.10, .24, .40] }],
+      [1.24, { root: [0, -.66, .20], kL: [.14, 0, .54], kR: [.18, 0, -.24, 30], hips: [30, 0, 0], spine: [34, 6, 0], chest: [16, 6, 0], look: [-4, 0, 0], aR: [.44, .20, .88], fR: [.0, .48, .87], hR: [.0, .99, .10], aL: [.40, -.56, .74], fL: [-.40, -.20, .90], hL: [0, 1, 0] }],
+      [1.42, { still: 1, root: [0, -.56, .18], look: [-16, 0, 0] }], [1.66, { root: [0, -.22, .06], kL: [.08, 0, .28], kR: [.12, 0, -.16], hips: [6, -14, 0], spine: [16, 6, 0], chest: [4, 8, 0], look: [-10, 4, 0], aR: [.52, -.50, .66], fR: [.12, -.20, .96], hR: [.06, .99, .0], aL: [.44, -.70, .56], fL: [-.20, .40, .88] }]]),
     // one hand on the ground, he sniffs; then the throat goes up
     'Spirit Wolf': L(1.10, [[.42, 'cast'], [.46, 'roar']], [
       [.24, { ...KNEEL, spine: [36, 6, 0], chest: [24, 6, 0], look: [44, 10, 0], aL: [.44, -.76, .48], fL: [.0, -.90, .44], hL: [0, .9, .4], aR: [.40, .14, .90], fR: [.0, .40, .92], hR: [.06, .99, .0] }], [.44, { still: 1, spine: [8, 6, 0], chest: [-8, 6, 0], hips: [2, -14, 0], look: [-44, 0, 0], aL: [.60, -.76, -.20], fL: [.30, -.90, .30] }], [.72, { still: 1, look: [-40, 10, 6], spine: [6, 6, 0] }]], { full: true }),
@@ -185,9 +226,12 @@ export default {
     'Hex': L(.90, [[.14, 'whoosh'], [.34, 'cast']], [
       [.12, { root: [-.05, -.24, -.10], hips: [4, 16, -6], spine: [14, 12, -4], chest: [2, 24, 0], look: [4, -8, 24], aL: [.70, -.30, .30], fL: [-.60, .76, .10], hL: [-.4, .9, -.3], ...PLANT }], [.20, { root: [-.03, -.26, .18], kL: [.08, 0, .46], hips: [12, -26, 0], spine: [24, 0, 0], chest: [8, -10, 0], look: [2, 0, 26], ...SHOW }],
       [.27, { still: 1, root: [-.05, -.18, .08], chest: [0, 6, 0], aL: [.50, .10, .80], fL: [-.40, .84, .36], hL: [.4, .9, -.2] }], [.35, { still: 1, root: [-.03, -.30, .22], chest: [10, -16, 0], look: [2, 0, -24], ...SHOW, aL: [.20, -.16, .96] }], [.43, { still: 1, root: [-.05, -.18, .10], chest: [0, 6, 0], aL: [.60, .10, .74], fL: [-.40, .84, .36], hL: [-.4, .9, -.2] }], [.51, { still: 1, root: [-.03, -.27, .20], chest: [8, -12, 0], look: [2, 0, 24], ...SHOW, aL: [.40, .10, .91] }], [.68, { root: [-.02, -.20, .08], kL: [.07, .05, .30] }]]),
-    // a bow before one who is older, and a place made for him at his side
-    'Ancestral Guardian': L(1.15, cast(.44, .24), [
-      [.24, { root: [0, -.16, -.10], hips: [26, -14, 0], spine: [34, 4, 0], chest: [18, 4, 0], look: [54, 0, 0], ...STAND, aR: [.44, .10, .90], ...BELT, aL: [.40, -.80, .44], fL: [-.80, .20, .56] }], [.44, { ...ERECT, root: [-.05, -.06, -.04], hips: [-2, -36, 0], look: [-6, -30, 0], ...STAND, aL: [.90, .0, .40], fL: [.80, .16, .56], hL: [.3, .9, .1] }], [.78, { still: 1, look: [-2, 10, 0], aL: [.86, -.10, .50] }]]),
+    // a bow before one who is older; he makes room, sweeps the floor before him with the flat of his arm, and bows again, not so deep: now they are two
+    'Ancestral Guardian': L(1.55, cast(.44, .24), [
+      [.24, { root: [0, -.20, -.10], hips: [28, -14, 0], spine: [36, 4, 0], chest: [18, 4, 0], look: [58, 0, 0], ...STAND, aR: [.44, .10, .90], ...BELT, aL: [.40, -.80, .44], fL: [-.80, .20, .56] }],
+      [.44, { ...ERECT, root: [-.05, -.06, -.04], hips: [-2, -36, 0], look: [-6, -30, 0], ...STAND, aL: [.60, .20, .76], fL: [.10, .50, .86], hL: [.3, .9, .1] }],
+      [.66, { still: 1, root: [.06, -.20, -.06], kR: [.20, 0, -.20], hips: [4, 10, 4], spine: [12, 8, 4], chest: [0, 20, 0], look: [10, 40, 0], aL: [.96, -.16, .10], fL: [.94, -.10, .30], hL: [.5, .8, .1] }],
+      [.92, { still: 1, root: [.06, -.24, -.04], hips: [18, 12, 4], spine: [26, 8, 2], chest: [8, 14, 0], look: [30, 36, 0], aL: [.80, -.50, .30], fL: [.50, -.20, .84] }], [1.16, { still: 1, root: [.02, -.16, .0], hips: [2, -10, 0], spine: [10, 6, 0], chest: [-2, 8, 0], look: [-10, 10, 0], aL: [.50, -.70, .48], fL: [-.16, .50, .84], hL: [0, 1, 0] }]]),
     // a step into somebody who is not there
     'Spirit Walk': L(.72, [[.08, 'whoosh'], [.22, 'cast']], [
       [.10, { root: [0, -.26, -.10], hips: [10, -30, 0], look: [12, 0, 0], ...BELT }], [.22, { root: [0, -.12, .30], kL: [.06, .10, .56], kR: [.10, .04, -.40], hips: [16, 0, 0], spine: [26, 8, 0], chest: [4, 10, 0], look: [-14, 0, 0], aR: [.70, -.50, -.50], fR: [.50, -.20, -.80], hR: [.10, .70, -.70], ...SHOW }], [.40, { root: [0, -.20, .10], kL: [.06, 0, .36], look: [0, 0, 0], hips: [8, -14, 0], ...PLANT }]]),
@@ -198,10 +242,17 @@ export default {
     'Spirit Bear': L(1.10, [[.30, 'roar'], [.42, 'cast']], [
       [.24, { ...ERECT, root: [0, .02, -.06], look: [-10, 0, 0], aR: [.90, .40, .10], fR: [.50, .86, .10], hR: [.60, .76, -.20], aL: [.90, .40, .10], fL: [.50, .86, .10], hL: [.4, .9, .1] }], [.32, { still: 1, root: [0, .04, -.02], look: [-20, 0, 6] }],
       [.43, { ...SQUAT, root: [0, -.50, .26], kL: [.12, 0, .56], hips: [24, -6, 0], spine: [34, 6, 0], look: [4, 0, 0], aR: [.50, -.30, .82], fR: [.10, -.36, .93], hR: [.50, .60, .62], aL: [.50, -.40, .77], fL: [.0, -.60, .80], hL: [0, .7, .7] }], [.62, { still: 1, root: [0, -.46, .24], look: [-14, 0, -6] }]], { full: true }),
-    // he knocks: to the left, to the right, before him; and waits who comes
-    'Council of Elders': L(1.20, [[.16, 'whoosh'], [.30, 'whoosh'], [.44, 'cast']], [
-      [.08, { ...LIFT, fR: [.08, .50, .86], aR: [.50, -.20, .84] }], [.16, { root: [0, -.26, .04], hips: [8, 14, 0], chest: [8, 20, 0], look: [6, 50, 0], aR: [-.10, -.50, .86], fR: [-.40, -.30, .87], hR: [.0, 1, .04], ...BELT }], [.23, { still: 1, root: [0, -.10, .02], hips: [6, -20, 0], chest: [4, -4, 0], look: [0, 0, 0], aR: [.60, -.20, .78], fR: [.40, .30, .86] }], [.30, { still: 1, root: [0, -.26, .0], hips: [8, -46, 0], chest: [8, -10, 0], look: [6, -54, 0], aR: [.94, -.30, .10], fR: [.80, -.40, .44], hR: [.06, .99, .0] }],
-      [.37, { still: 1, root: [0, -.08, .04], hips: [4, -18, 0], look: [0, -10, 0], aR: [.50, .0, .86], fR: [.10, .60, .79] }], [.44, { root: [0, -.34, .12], hips: [14, -8, 0], spine: [26, 8, 0], chest: [12, 8, 0], look: [10, 0, 0], ...STAND, aR: [.40, -.46, .79], fR: [.04, -.10, .99], ...BELT }], [.76, { still: 1, root: [0, -.24, .06], look: [-10, 0, 0], chest: [4, 8, 0] }]]),
+    // to the four winds: at every quarter he stamps, holds the little one out to them, and turns on; when he has been all round it is not he alone who stands there
+    'Council of Elders': A(2.10, [[.16, 'whoosh'], [.44, 'cast']], [
+      [.16, { root: [0, .0, .0], kL: [.0, 0, .10], lR: [.20, -.46, .50, 10], hips: [-4, -4, 0], spine: [6, 4, 0], chest: [-6, 4, 0], look: [-4, 0, 0], aR: [.50, .10, .84], fR: [.10, .60, .78], hR: [.0, .99, .06], aL: [.44, -.70, .50], fL: [-.40, .50, .76], hL: [0, 1, 0] }],
+      [.32, { root: [0, -.30, .06], lL: [.16, -.66, .20, 0], lR: [.18, -.66, .10, 0], hips: [10, 0, 0], spine: [22, 4, 0], chest: [8, 2, 0], look: [6, 0, 0], own: 1, aR: [.50, -.60, .60], fR: [.10, -.02, .99], hR: [.0, .95, -.30], aL: [.16, .06, .98], fL: [.0, .20, .98], hL: [0, .9, -.4] }],
+      [.52, { root: [0, -.04, .0], lL: [.14, -.88, .10, 0], lR: [.20, -.40, .50, 10], hips: [-4, 80, 0], spine: [6, 4, 0], chest: [-6, 4, 0], look: [0, 90, 0], own: 1, aR: [.50, .10, .84], fR: [.10, .50, .86], hR: [.0, .99, .0], aL: [.60, -.50, .60], fL: [-.50, .50, .70], hL: [0, 1, 0] }],
+      [.66, { root: [0, -.32, .0], lL: [.16, -.64, .20, 0], lR: [.18, -.64, .10, 0], hips: [10, 90, 0], spine: [22, 4, 0], chest: [8, 2, 0], look: [6, 92, 0], own: 1, aR: [.50, -.60, .60], fR: [.10, -.02, .99], hR: [.0, .95, -.30], aL: [.16, .06, .98], fL: [.0, .20, .98], hL: [0, .9, -.4] }],
+      [.84, { root: [0, -.04, .0], lL: [.14, -.88, .10, 0], lR: [.20, -.40, .50, 10], hips: [-4, 170, 0], spine: [6, 4, 0], chest: [-6, 4, 0], look: [0, 180, 0], own: 1, aR: [.50, .10, .84], fR: [.10, .50, .86], hR: [.0, .99, .0], aL: [.60, -.50, .60], fL: [-.50, .50, .70], hL: [0, 1, 0] }],
+      [.98, { root: [0, -.34, .0], lL: [.16, -.62, .20, 0], lR: [.18, -.62, .10, 0], hips: [10, 180, 0], spine: [22, 4, 0], chest: [8, 2, 0], look: [6, 182, 0], own: 1, aR: [.50, -.60, .60], fR: [.10, -.02, .99], hR: [.0, .95, -.30], aL: [.16, .06, .98], fL: [.0, .20, .98], hL: [0, .9, -.4] }],
+      [1.18, { root: [0, -.04, .0], lL: [.14, -.88, .10, 0], lR: [.20, -.40, .50, 10], hips: [-4, 280, 0], spine: [6, 4, 0], chest: [-6, 4, 0], look: [0, 290, 0], own: 1, aR: [.50, .10, .84], fR: [.10, .50, .86], hR: [.0, .99, .0], aL: [.60, -.50, .60], fL: [-.50, .50, .70], hL: [0, 1, 0] }],
+      [1.40, { root: [0, -.40, .06], kL: [.16, 0, .30], kR: [.22, 0, -.10], hips: [14, 350, 0], spine: [26, 6, 0], chest: [10, 6, 0], look: [-6, 360, 0], own: 0, aR: [.60, -.50, .60], fR: [.20, -.30, .92], hR: [.04, .99, .06], aL: [.20, .30, .92], fL: [.0, .50, .86], hL: [0, .99, .1] }],
+      [1.62, { root: [0, -.02, .04], kL: [.10, 0, .24], kR: [.14, 0, -.12], hips: [-6, 346, 0], spine: [0, 6, 0], chest: [-14, 8, 0], look: [-24, 360, 0], aR: [.60, -.30, .74], fR: [.20, .10, .97], aL: [.50, .80, .30], fL: [.20, .96, .20], hL: [.1, .99, .1] }], [1.82, { still: 1, root: [0, -.10, .03], look: [-12, 362, 0], aL: [.60, .40, .66] }]]),
     // from the clouds to them: the pole reaches up, hooks something and pulls it down
     'Storm Lattice': L(.80, cast(.26, .12), [
       [.13, { ...ERECT, look: [-20, 0, 0], ...SKYR, hR: [.10, .96, .26], ...BELT }], [.26, { root: [0, -.34, .16], hips: [12, -4, 0], spine: [24, 10, 0], chest: [10, 14, 0], look: [2, 0, 0], aR: [.30, .0, .95], fR: [.10, -.10, .99], hR: [.06, .50, .86], ...SHOW }], [.38, { still: 1, root: [0, -.31, .15], hR: [.0, .42, .90], hL: [.3, .9, .3] }]]),
@@ -220,15 +271,25 @@ export default {
     // the pole is a lever: its foot goes under the stones and he hangs himself on the other end
     'Earthen Wall': L(1.10, cast(.44, .2), [
       [.18, { root: [0, -.20, .14], hips: [12, -10, 0], look: [14, 0, 0], ...BELT, aR: [.40, .10, .91], fR: [.06, .20, .98], hR: [.0, .80, -.60] }], [.32, { still: 1, root: [0, -.30, .16], hR: [.0, .86, -.50] }], [.44, { root: [0, -.40, -.26], hips: [-2, -24, 0], spine: [10, 6, 0], chest: [-4, 6, 0], look: [4, 0, 0], ...BELT, aR: [.50, -.50, .70], fR: [.10, -.20, .97], hR: [.10, .40, -.91] }], [.68, { still: 1, root: [0, -.44, -.30], look: [-10, 0, 0], hR: [.10, .30, -.95] }]]),
-    // he draws himself up by the pole, hand over hand, till he is as tall as it
-    'Avatar of Storms': L(1.20, cast(.44, .2), [
-      [.18, { ...SQUAT, look: [34, 0, 0], ...STAND, ...BELT }], [.31, { root: [0, -.16, .0], hips: [2, -14, 0], spine: [12, 6, 0], chest: [0, 4, 0], look: [0, 0, 0], ...STAND, aR: [.46, .30, .84], fR: [.0, .70, .71], aL: [.70, -.40, .59], fL: [.30, .40, .86] }], [.44, { ...ERECT, root: [0, .04, .08], look: [-30, 0, 0], ...SKYR, hR: [.04, .99, .10], aL: [.96, .20, .20], fL: [.90, .40, .20], hL: [.4, .9, .0] }], [.84, { still: 1, look: [-20, 10, 6], root: [0, .01, .08], hR: [.12, .99, .06], aL: [.94, .30, .16] }]]),
+    // he takes hold of the weather with both hands: flung open on his toes, and it goes through him from the pole to the idol, once, twice, a third time that lifts him, and he throws what is left of it at his own feet
+    'Avatar of Storms': A(1.90, [[.24, 'whoosh'], [.44, 'cast']], [
+      [.20, { root: [.04, -.46, -.04], kL: [.10, 0, .24], kR: [.16, 0, -.16], hips: [14, -40, 0], spine: [28, -4, 0], chest: [12, -14, 0], look: [16, 20, 0], aR: [.80, -.50, -.20], fR: [.76, -.30, -.40], hR: [.80, .50, -.30], aL: [.30, -.80, .50], fL: [-.60, -.20, .76], hL: [0, 1, 0] }],
+      [.44, { root: [0, .02, .02], kL: [.10, 0, .16, 30], kR: [.14, 0, -.08, 30], hips: [-10, -10, 0], spine: [-6, 4, 0], chest: [-20, 4, 0], look: [-34, 0, 0], aR: [.92, .34, .06], fR: [.84, .52, .10], hR: [.24, .96, .06], aL: [.92, .34, .10], fL: [.86, .48, .16], hL: [.2, .97, 0] }],
+      [.58, { still: 1, root: [.05, -.14, .0], hips: [2, -26, 8], spine: [6, -4, 6], chest: [-8, -16, 6], look: [-10, -30, 10], aR: [.90, .0, .40], fR: [.70, .60, .40], hR: [.30, .90, .30], aL: [.90, .40, -.20], fL: [.90, .40, -.10] }],
+      [.72, { still: 1, root: [-.05, -.06, .02], hips: [-6, 16, -8], spine: [-2, 8, -6], chest: [-18, 20, -6], look: [-26, 34, -10], aR: [.90, .40, -.20], fR: [.80, .60, -.10], hR: [.40, .90, -.20], aL: [.90, .0, .40], fL: [.70, .50, .50] }],
+      [.90, { root: [0, .26, .02], lL: [.20, -.76, -.40, 60], lR: [.24, -.70, -.46, 60], hips: [-16, 0, 0], spine: [-14, 4, 0], chest: [-26, 0, 0], look: [-50, 0, 0], aR: [.90, .44, -.10], fR: [.80, .60, -.06], hR: [.30, .95, .0], aL: [.90, .44, -.10], fL: [.80, .60, -.06], hL: [.2, .97, 0] }],
+      [1.04, { still: 1, root: [0, .30, .02], look: [-44, 0, 6], chest: [-22, 0, 4] }],
+      [1.22, { root: [0, -.68, .10], kL: [.18, 0, .30], kR: [.22, 0, -.06], hips: [34, 0, 0], spine: [36, 4, 0], chest: [18, 2, 0], look: [4, 0, 0], aR: [.60, .24, .76], fR: [.30, .50, .81], hR: [.10, .99, .10], aL: [.60, -.70, .40], fL: [.20, -.86, .46], hL: [.1, .6, .8] }],
+      [1.40, { still: 1, root: [0, -.58, .08], look: [-12, 10, 0] }], [1.66, { root: [0, -.24, .03], kL: [.08, 0, .22], kR: [.12, 0, -.14], hips: [8, -16, -2], spine: [20, 6, 2], chest: [8, 8, 2], look: [-8, 4, 0], aR: [.52, -.70, .40], fR: [.16, -.50, .84], hR: [.08, .97, -.16], aL: [.46, -.76, .44], fL: [-.14, .40, .90] }]]),
     // the idol is dropped into the belt and the flat hand goes through them
     'Ghostpalm Strike': L(.72, hit(.24, .12), [
       [.12, { root: [0, -.24, -.12], hips: [6, 16, 0], spine: [18, 14, 0], chest: [8, 22, 0], look: [4, -10, 0], aL: [.60, -.70, -.40], fL: [-.30, .30, .90], hL: [0, 1, 0], aR: [.54, -.64, .54], fR: [.16, -.40, .90], hR: [.12, .96, -.22] }], [.24, { root: [-.02, -.30, .30], kL: [.06, 0, .62], hips: [14, -40, 0], spine: [20, -4, 0], chest: [6, -22, 0], look: [0, 4, 0], aL: [.14, -.10, .98], fL: [.0, .06, .99], hL: [0, 1, .1], aR: [.70, -.64, -.30], fR: [.40, -.40, .82], hR: [.20, .90, -.36] }], [.34, { still: 1, root: [-.02, -.32, .33], chest: [8, -28, 0] }], [.46, { root: [-.02, -.24, .12], kL: [.06, .05, .36] }]], { gone: { L: [.10, .56] } }),
-    // he blows it off the idol's head like a feather
-    'Wisp Bolt': L(.80, cast(.24, .1), [
-      [.13, { root: [-.04, -.10, -.16], hips: [-4, -4, -4], spine: [2, 10, 0], chest: [-16, 16, 0], look: [-20, 6, 0], aL: [.44, -.30, .84], fL: [-.50, .80, .33], hL: [-.1, 1, 0] }], [.24, { root: [-.02, -.30, .22], kL: [.08, 0, .50], hips: [16, -30, 0], spine: [32, 0, 0], chest: [18, -6, 0], look: [4, 8, 0], aL: [.34, -.20, .92], fL: [-.16, .50, .85], hL: [0, .9, .44], aR: [.54, -.60, .59], fR: [.16, -.36, .92] }], [.38, { still: 1, root: [-.02, -.26, .20], look: [-6, 6, 0], hL: [0, 1, 0], aL: [.40, .10, .91], fL: [-.04, .74, .67] }], [.54, { root: [-.02, -.20, .08], kL: [.07, .05, .30] }]]),
+    // he fills his chest, bends right over the little one lying on his palm, and blows it off into their faces; the pole swings out behind him to hold the balance and one foot leaves the ground
+    'Wisp Bolt': A(.84, cast(.24, .1), [
+      [.12, { root: [0, .0, -.12], hips: [-10, 0, 0], spine: [-2, 6, 0], chest: [-22, 4, 0], look: [-24, 0, 0], aR: [.70, -.66, .30], fR: [.30, -.30, .90], hR: [.20, .96, .20], aL: [.30, -.66, .66], fL: [-.40, .50, .76], hL: [0, .4, .9] }],
+      [.24, { root: [0, -.30, .30], kL: [.06, 0, .44], lR: [.16, -.60, -.70, 40], hips: [34, -8, 0], spine: [28, 4, 0], chest: [6, 0, 0], look: [-10, 0, 0], aR: [.80, -.20, -.50], fR: [.84, .10, -.40], hR: [.70, .60, -.30], aL: [.30, -.50, .80], fL: [-.20, .10, .97], hL: [0, .1, .99] }],
+      [.38, { still: 1, root: [0, -.24, .28], hips: [28, -8, 0], look: [-20, 0, 0], aL: [.44, -.30, .84], fL: [.04, .20, .97] }],
+      [.56, { root: [0, -.22, .10], kL: [.07, .0, .32], kR: [.12, .04, -.16], hips: [10, -14, 0], spine: [20, 6, 0], chest: [6, 8, 0], look: [-6, 4, 0], ...PLANT, aL: [.44, -.70, .54], fL: [-.16, .40, .90], hL: [0, .9, .4] }]]),
     // over the pole as over a ditch
     'Ancestral Step': L(.78, [[.10, 'whoosh'], [.22, 'jump']], [
       [.10, { ...SQUAT, look: [4, 0, 0], ...STAND, aR: [.44, -.30, .85], ...BELT }], [.24, { root: [0, .16, .22], kL: [.06, .44, .44], kR: [.10, .24, -.20], hips: [-4, -20, 0], spine: [8, 6, 0], chest: [-6, 6, 0], look: [6, 0, 0], aR: [.44, -.40, .80], fR: [.10, -.60, .79], hR: [.10, .90, -.40], aL: [.86, .0, .50], fL: [.70, .50, .50] }], [.42, { root: [0, -.40, .16], kL: [.08, 0, .40], kR: [.10, 0, -.14], hips: [14, -14, 0], ...PLANT, aR: [.52, -.40, .75] }]], { full: true }),
@@ -250,8 +311,22 @@ export default {
     // two hands' worth of anger: over the left shoulder and slantwise into the ground
     'Ancestral Wrath': L(1.0, hit(.38, .18), [
       [.19, { root: [.04, -.14, -.10], hips: [0, 24, 0], spine: [8, 14, 0], chest: [-6, 26, 0], look: [2, -14, 0], aR: [-.20, .60, .78], fR: [-.70, .70, .10], hR: [-.60, .60, -.54], ...BELT }], [.30, { aR: [.20, .60, .78], fR: [-.10, .70, .70], hR: [-.20, .80, .56], hips: [8, 0, 0], root: [0, -.20, .10] }], [.38, { root: [0, -.48, .26], kL: [.12, 0, .56], hips: [22, -34, 0], spine: [30, -2, 0], chest: [16, -12, 0], look: [14, 8, 0], aR: [.66, -.30, .69], fR: [.40, -.50, .77], hR: [.44, -.36, .82], ...BELT }], [.50, { still: 1, root: [0, -.45, .24], look: [0, 6, 0], hR: [.48, -.28, .83] }], [.70, { root: [0, -.28, .08], kL: [.08, .05, .36], hips: [10, -24, 0], hR: [.30, .76, .57], fR: [.20, .0, .97] }]], { full: true }),
-    // he lets the ground go: heels up, the pole hangs from his hand and no longer carries him
-    'Astral Ascendance': L(1.25, cast(.44, .26), [
-      [.20, { ...SQUAT, root: [0, -.30, .02], look: [30, 0, 0], ...PLANT, aR: [.52, -.56, .64], fR: [.14, -.34, .93], ...BELT }], [.44, { ...ERECT, root: [0, .04, .06], kL: [.03, .03, .10], kR: [.05, .03, -.06], hips: [-8, -10, 0], look: [-34, 0, 0], aR: [.90, -.10, .30], fR: [.80, .30, .50], hR: [.10, .99, .0], aL: [.90, -.10, .30], fL: [.80, .30, .50], hL: [0, 1, 0] }], [.88, { still: 1, root: [0, .10, .06], kL: [.03, .08, .10], kR: [.05, .08, -.06], look: [-40, 0, 0], aR: [.92, .20, .24], aL: [.92, .20, .24], fR: [.80, .50, .30], fL: [.80, .50, .30] }]], { full: true }),
+    // both hands on the planted tree, brow against it; then his head goes back and his feet let go of the ground, and he streams from the shaft like a flag, once up, once down, once higher, till it sets him on his knee
+    'Astral Ascendance': A(2.40, [[.18, 'whoosh'], [.44, 'cast']], [
+      [.06, { aR: [.66, -.60, .44], fR: [.30, -.20, .93], hR: [.16, .98, -.10] }], [.18, { root: [0, -.30, .10], kL: [.08, 0, .26], kR: [.12, 0, -.06], hips: [14, -6, 0], spine: [24, 2, 0], chest: [10, 0, 0], look: [36, 0, 0], aR: [.46, -.16, .87], fR: [-.26, .30, .90], hR: [.06, .99, .06], aL: [.34, -.36, .90], fL: [-.50, .0, .86], hL: [-.3, .95, 0] }],
+      [.46, { root: [0, -.14, -.16], lL: [.08, -.80, -.56, 60], lR: [.08, -.64, -.74, 60], hips: [34, 0, 0], spine: [4, 2, 0], chest: [-14, 0, 0], look: [-40, 0, 0], aR: [.40, -.30, .87], fR: [-.10, -.36, .93], hR: [.0, .99, .0], aL: [.36, -.40, .84], fL: [-.40, -.30, .86], hL: [-.3, .95, 0] }],
+      [.76, { still: 1, root: [.02, .0, -.40], hips: [52, 10, 0], spine: [-4, 2, 0], chest: [-20, 0, 0], look: [-34, 6, 0], lL: [.02, -.46, -.88, 70], lR: [.04, -.62, -.78, 70], aR: [.34, -.56, .76], fR: [.0, -.84, .54], aL: [.34, -.30, .89], fL: [-.30, -.36, .88] }],
+      [1.02, { still: 1, root: [-.02, -.12, -.34], hips: [42, -8, 0], look: [-24, -8, 0], lL: [.04, -.72, -.69, 70], lR: [.02, -.54, -.84, 70], fR: [.0, -.80, .60], fL: [-.30, -.40, .86] }],
+      [1.32, { still: 1, root: [.0, .06, -.46], hips: [62, 12, 0], chest: [-26, 0, 0], look: [-46, 0, 0], lL: [.02, -.26, -.96, 70], lR: [.04, -.40, -.91, 70], fR: [.0, -.86, .50], fL: [-.30, -.60, .74] }],
+      [1.54, { root: [0, -.34, -.10], lL: [.10, -.76, .20, 20], lR: [.12, -.60, -.40, 30], hips: [24, 0, 0], spine: [14, 2, 0], chest: [-4, 0, 0], look: [-4, 0, 0], aR: [.40, -.10, .90], fR: [-.10, .0, .99], aL: [.40, -.30, .86], fL: [-.40, .0, .90] }],
+      [1.66, { root: [0, -.72, .06], kL: [.10, 0, .40], kR: [.14, .02, -.26, 60], hips: [20, -6, 0], spine: [30, 4, 0], chest: [14, 2, 0], look: [30, 0, 0], aR: [.44, .14, .88], fR: [-.10, .34, .93], hR: [.02, .99, .06], aL: [.40, -.60, .70], fL: [-.40, .0, .90] }],
+      [1.84, { still: 1, root: [0, -.64, .05], look: [-8, 0, 0], spine: [22, 4, 0] }], [2.10, { root: [0, -.24, .03], kL: [.07, 0, .24], kR: [.11, 0, -.14], hips: [6, -16, -2], spine: [18, 6, 3], chest: [6, 8, 2], look: [-10, 4, 0], aR: [.50, -.60, .60], fR: [.10, -.30, .95], hR: [.06, .98, -.10], aL: [.44, -.74, .48], fL: [-.18, .40, .88] }]]),
+    // the pole goes into the ground slantwise ahead of him, and he puts his back behind it; at every shudder it throws him up, and he stands on it again with both feet
+    'Thunderroot': L(1.75, [[.14, 'whoosh'], [.30, 'cast']], [
+      [.08, { aR: [.88, -.10, .30], fR: [.70, .30, .64], hR: [.40, .90, .16] }], [.18, { root: [0, -.08, -.14], kL: [.08, 0, .30], hips: [-6, -34, 0], spine: [4, 0, 0], chest: [-10, -8, 0], look: [2, 6, 0], aR: [.80, .50, .10], fR: [.60, .74, .10], hR: [.30, -.60, .70], aL: [.60, .10, .76], fL: [.10, .60, .78], hL: [0, 1, 0] }],
+      [.31, { root: [0, -.44, .20], kL: [.10, 0, .58], kR: [.14, 0, -.40], hips: [20, -14, 0], spine: [30, 4, 0], chest: [10, 4, 0], look: [-6, 0, 0], aR: [.74, -.20, .62], fR: [.40, -.10, .90], hR: [.10, -.66, .74], aL: [.36, -.40, .84], fL: [-.40, .10, .90], hL: [-.2, .97, 0] }],
+      [.50, { still: 1, root: [0, -.30, .10], hips: [10, -22, 0], spine: [22, 2, 0], chest: [0, 0, 0], look: [0, 6, 0], aR: [.78, .0, .60], hR: [.12, -.60, .79] }], [.68, { still: 1, root: [0, -.48, .24], hips: [22, -10, 0], spine: [32, 4, 0], chest: [12, 6, 0], look: [-8, -6, 0], aR: [.74, -.24, .60], hR: [.06, -.68, .72] }],
+      [.87, { still: 1, root: [.03, -.32, .10], hips: [10, -24, 4], spine: [22, 2, 0], chest: [0, -2, 0], look: [0, -6, 0], aR: [.78, .04, .60], hR: [.14, -.58, .80] }], [1.05, { still: 1, root: [.0, -.50, .26], hips: [24, -8, 0], spine: [32, 4, 0], chest: [12, 6, 0], look: [-10, 4, 0], aR: [.74, -.24, .60], hR: [.06, -.68, .72] }],
+      [1.24, { still: 1, root: [-.03, -.34, .12], hips: [12, -22, -4], spine: [24, 2, 0], chest: [2, 0, 0], look: [-2, 6, 0], aR: [.78, .0, .60], hR: [.12, -.60, .79] }], [1.44, { root: [0, -.26, .06], kL: [.08, 0, .34], kR: [.12, 0, -.22], hips: [6, -18, 0], spine: [18, 6, 0], chest: [4, 8, 0], look: [-6, 4, 0], aR: [.76, -.30, .56], fR: [.50, .20, .80], hR: [.70, .60, .30], aL: [.44, -.70, .50], fL: [-.20, .40, .88], hL: [0, 1, 0] }]], { strain: 9 }),
   },
 };

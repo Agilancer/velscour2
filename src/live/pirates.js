@@ -13,12 +13,12 @@ const deed = (s) => { const [w, at] = s.split('@'), g = w.split('+'), bare = (q)
 const ARM = { R: [0, .04, .999] }, go = (idle, walk, run, o = {}) => ({ idle, walk: { f: walk }, run: { f: run }, ...o });
 /** kind: the model, whose falling and wincing it borrows, how it walks, its coat, what it carries. */
 export const WHO = {
-  ap_boarder: { m: 'rail_raider', of: 'rail_raider', go: go(['sword/crouching', 'axe/idle'], 'axe/walk-forward', 'axe/run-forward', { fidget: .3, rest: 1.1, add: { chest: [9, 0, 0] } }), gear: ['cutlass', 'coil'], arm: 1, coat: { c: [.050, .066, .092], c2: [.20, .15, .10], k: .58, k2: .6, metal: .05, rough: .8 } },
-  ap_glider: { m: 'roof_runner', of: 'roof_runner', gear: ['wings', 'talon'], arm: 1, coat: { c: [.16, .030, .026], c2: [.10, .075, .06], k: .45, k2: .5, metal: 0, rough: .85 } },
-  ap_monkey: { m: 'hookjaw', of: 'hookjaw', gear: ['keg'], scale: .94, coat: { c: [.20, .13, .085], c2: [.07, .05, .042], k: .55, k2: .7, metal: 0, rough: .7 } },
-  ap_whaler: { m: 'barbarian_whalejaw', of: 'grave_pike', go: go('great/idle5', 'great/walk', 'great/run', { add: { chest: [6, 0, 0] } }), scale: 1.16, gear: ['harpoon', 'reel'], arm: 1, coat: { c: [.060, .078, .088], c2: [.30, .27, .22], k: .35, k2: .4, metal: .2, rough: .7 } },
+  ap_boarder: { m: 'rail_raider', of: 'rail_raider', go: go(['sword/crouching', 'axe/idle'], 'axe/walk-forward', 'axe/run-forward', { fidget: .3, rest: 1.1, add: { chest: [9, 0, 0] } }), gear: ['cutlass', 'coil'], arm: 1, coat: { c: [.105, .150, .235], c2: [.38, .27, .16], k: .62, k2: .6, metal: .05, rough: .8 } },
+  ap_glider: { m: 'roof_runner', of: 'roof_runner', gear: ['wings', 'talon'], arm: 1, coat: { c: [.34, .055, .042], c2: [.24, .17, .12], k: .60, k2: .5, metal: 0, rough: .85 } },
+  ap_monkey: { m: 'hookjaw', of: 'hookjaw', gear: ['keg'], scale: .94, coat: { c: [.36, .24, .15], c2: [.14, .10, .08], k: .55, k2: .7, metal: 0, rough: .7 } },
+  ap_whaler: { m: 'barbarian_whalejaw', of: 'grave_pike', go: go('great/idle5', 'great/walk', 'great/run', { add: { chest: [6, 0, 0] } }), scale: 1.16, gear: ['harpoon', 'reel'], arm: 1, coat: { c: [.15, .21, .24], c2: [.44, .39, .31], k: .52, k2: .4, metal: .2, rough: .7 } },
   ap_flamer: { m: 'gunner_brassboiler', of: 'casket_hand', go: go('great/idle', 'great/walk', 'great/run', { add: { chest: [8, 0, 0] } }), scale: 1.12, gear: ['torch'], arm: 1, coat: { c: [.075, .052, .040], c2: [.30, .12, .045], k: .55, k2: .6, metal: .5, rough: .55 } },
-  ap_ringer: { m: 'bell_acolyte', of: 'bell_acolyte', gear: ['gong'], scale: 1.06, coat: { c: [.12, .13, .15], c2: [.30, .27, .22], k: .5, k2: .5, metal: 0, rough: .85 } },
+  ap_ringer: { m: 'bell_acolyte', of: 'bell_acolyte', gear: ['gong'], scale: 1.06, coat: { c: [.24, .27, .32], c2: [.48, .42, .32], k: .55, k2: .5, metal: 0, rough: .85 } },
   ap_rook: { m: 'rogue_magpie', of: 'casket_hand', go: go('sword/crouching', 'magic/walk-forward', 'magic/run-forward', { add: { chest: [2, 0, 0] } }), scale: 1.24, gear: ['rapier', 'pistol'], arm: 1 },
   ap_bosun: { m: 'barbarian_prizefighter', of: 'casket_hand', go: go('axe/idle', 'axe/walk-forward', 'axe/run-forward', { add: { chest: [6, 0, 0] } }), scale: 1.28, gear: ['axe', 'pistol'], arm: 1 },
   ap_stoker: { m: 'ember_stoker', of: 'casket_hand', go: go('axe/idle-looking2', 'beast/walking', 'axe/run-forward', { add: { chest: [6, 0, 0] } }), scale: 1.42, gear: ['shovel', 'pistol'], arm: 1 },
@@ -63,7 +63,7 @@ const made = {};
 export const piece = (g) => (made[g] ||= (() => { const S = new Mason(g.length * 7), o = SHOP[g](S); return { ...o, g: geometry(S.lit()) }; })());
 /** Give a body what its kind carries; done once for each body, they are pooled. */
 export function dress(b, kind, paint) {
-  const w = WHO[kind]; if (w?.coat) b.coat(w.coat); else if (kind === 'ap_crow') b.coat({ c: [.020, .024, .034], c2: [.06, .07, .10], k: .5, k2: .5, metal: .1, rough: .5 }); if (!w) return; if (b.ap) { for (const m of b.ap) m.visible = true; return; } b.ap = [];
+  const w = WHO[kind]; if (w?.coat) b.coat(w.coat); else if (kind === 'ap_crow') b.coat({ c: [.050, .062, .095], c2: [.13, .15, .21], k: .6, k2: .5, metal: .1, rough: .5 }); if (!w) return; if (b.ap) { for (const m of b.ap) m.visible = true; return; } b.ap = [];
   for (const g of w.gear || []) { const P = piece(g), m = new THREE.Mesh(P.g, paint); m.castShadow = true; m.receiveShadow = true; m.quaternion.setFromUnitVectors(UP, new V(...P.dir).normalize()); const on = P.bone ? b.o.byName[P.bone] || b.root : b.root, p = P.bone === 'handR' ? b.model.points.handR?.pos : null; if (P.k) m.scale.setScalar(P.k); if (P.at) m.position.set(...P.at); else if (p) m.position.set(...p); on.add(m); m.userData.g = g; b.ap.push(m); }
 }
 /** Dead hands hold nothing: what they carried goes over and lies there for a while; or it goes past the rail with him. */

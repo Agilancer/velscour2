@@ -99,6 +99,24 @@ class Hand:
         gset = set(map(tuple, F[cut])); gone = lambda g: np.array([tuple(x) in gset for x in g.tolist()], bool) if len(gset) else np.zeros(len(g), bool); print(s.n, 'sewn:', c, 'rags,', int(cut.sum()), 'hairs cut'); i = np.flatnonzero(mv)
         if len(i) or len(gset): s.rebind(i, W2[i], gone) if len(i) else (s.index(lambda k, q, f: f[~gone(f.astype(int))]), setattr(s, 'F', s.F[~gone(s.F)]), s.write())
         return s
+    def adrift(s, big=250, far=.8, least=5., most=60):
+        """The test is a walk: the body is bent into steps, a run and swinging coat tails. A sliver that is drawn out there to more than twice its length is cut. What then hangs in the air falls off if it is small (under `least` centimetres), and is sewn stiffly to the nearest whole cloth if it is a rag. Whole: `big` triangles or more."""
+        import stretch as St
+        X_, B = (1, 0, 0), s.G.body(); n = len(s.W); k = 100 / s.k; sk = [b for b in s.bn if b.startswith('sk') and b[-1] in 'ab']; PO = {q: dict(v) for q, v in St.POSES.items() if q != 'reach'}; PO['run'] = dict(thighL=(X_, -62), shinL=(X_, 80), thighR=(X_, 35), shinR=(X_, 30)); PO['run2'] = dict(thighR=(X_, -62), shinR=(X_, 80), thighL=(X_, 35), shinL=(X_, 30)); PO['fore'] = {**PO['stride'], **{b: (X_, 16) for b in sk}}; PO['back'] = {**PO['astride'], **{b: (X_, -14) for b in sk}}; B['V'] = B['V'][:n]; B['W'] = s.W; X = B['V'] * k; P = [St.bend(B, p) * k for p in PO.values()]; bolt = lambda f: (f >= n).any(1)
+        def web(f):
+            f = np.asarray(f).astype(int); ok = ~bolt(f); g = f[ok]; o = np.zeros(len(f), bool); E = ((0, 1), (1, 2), (2, 0)); D = lambda V: np.stack([np.linalg.norm(V[g[:, a]] - V[g[:, b]], axis=1) for a, b in E], 1); L0 = D(X); a = .5 * np.linalg.norm(np.cross(X[g[:, 1]] - X[g[:, 0]], X[g[:, 2]] - X[g[:, 0]]), axis=1); z = np.zeros(len(g), bool)
+            for V in P: L = D(V); z |= ((L > L0 * 2.2) & (L - L0 > 3.)).any(1)
+            o[ok] = z & ((a < 1.1) | (a / np.maximum(L0.max(1), 1e-6) < .22)); return o
+        cut = web(s.F); F = s.F[~cut & ~bolt(s.F)]; key = np.unique(np.round(X * 200).astype(int), axis=0, return_inverse=True)[1].ravel(); m = key.max() + 1; f = key[F]; e = np.concatenate([f[:, :2], f[:, 1:]]); lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(m, m)), directed=False)[1][key]; num = np.bincount(lab[F[:, 0]], minlength=lab.max() + 1); used = np.zeros(n, bool); used[F.ravel()] = True; whole = used & (num[lab] >= big); who = np.flatnonzero(whole); T = [cKDTree(V[whole]) for V in (X, *P)]; bad = np.zeros(n, bool); W2 = s.W.copy(); mv = np.zeros(n, bool); c = [0, 0]
+        for q in np.unique(lab[used & ~whole]):
+            i = np.flatnonzero((lab == q) & used); gap = [t.query(V[i])[0].min() for t, V in zip(T, (X, *P))]; size = np.ptp(X[i], axis=0).max()
+            if max(gap) < far: continue
+            if size < least and num[q] <= 16: bad[i] = True; c[0] += 1
+            elif num[q] <= most and gap[0] < 6 and max(gap) > 1.4: r, j = T[0].query(X[i]); W2[i] = s.W[who[j[r.argmin()]]]; mv[i] = True; c[1] += 1
+        gone = lambda f: (lambda f: web(f) | (~bolt(f) & bad[np.minimum(f, n - 1)].all(1)))(np.asarray(f).astype(int)); print(s.n, 'adrift:', int(cut.sum()), 'webs cut,', c[0], 'splinters off,', c[1], 'rags sewn'); i = np.flatnonzero(mv)
+        if len(i): return s.rebind(i, W2[i], gone)
+        if cut.any() or bad.any(): s.index(lambda k, q, f: f[~gone(f)]); s.F = s.F[~gone(s.F)]; s.write()
+        return s
     def torn(s, y, wild=1.4):
         """Cloth that hangs from an arm and from the hips at once is cut at the height y: each half goes with its own side, and both end in rags."""
         n = len(s.W); col_ = lambda f: s.W[:, [i for i, b in enumerate(s.bn) if f(b)]].sum(1); up = [i for i, b in enumerate(s.bn) if b[:-1] in ARM]; lo = [i for i, b in enumerate(s.bn) if b == 'hips' or b[:-1] in ('thigh', 'shin', 'foot') or b.startswith('sk')]; a, l = s.W[:, up].sum(1), s.W[:, lo].sum(1); X = s.V[:n] / s.k * 100; w = s.weld; mix = (np.minimum(a, l) > .03) & (X[:, 1] < y + 14) & (X[:, 1] > y - 40); line = y + wild * np.sin(X[:, 0] * 2.9 + X[:, 2] * 1.7) + wild * .6 * np.sin(X[:, 0] * 6.1 - X[:, 2] * 4.3); top = X[:, 1] > line; W = s.W.copy(); W[np.ix_(mix & top, lo)] = 0; W[np.ix_(mix & ~top, up)] = 0; W /= np.maximum(W.sum(1, keepdims=True), 1e-9); a2, l2 = W[:, up].sum(1) > .5, W[:, lo].sum(1) > .5; box = (X[:, 1] < y + 16) & (X[:, 1] > y - 60); gone = lambda f: (lambda g: box[g].any(1) & a2[g].any(1) & l2[g].any(1))(np.minimum(f, n - 1)) & (f < n).all(1); print(s.n, 'torn:', int(mix.sum()), 'points', int(gone(s.F).sum()), 'triangles'); i = np.flatnonzero(mix); return s.rebind(i, W[i], gone)
@@ -214,8 +232,8 @@ class Hand:
         t = s.F[np.maximum(I, 0)]; uv = s.UV[t[..., 0]] * (1 - U - V)[..., None] + s.UV[t[..., 1]] * U[..., None] + s.UV[t[..., 2]] * V[..., None]; S = len(a); u = np.clip((uv % 1 * S).astype(int), 0, S - 1); return a[u[..., 1], u[..., 0]]
     def ruler(s, B, yaw, box, px=10, pitch=0, grid=5, path=None):
         Z, I, U, V = s.look(yaw, pitch, box, px); c = s._flat(I, U, V, B); t = s.F[np.maximum(I, 0)]; n = (s.NV[t[..., 0]] * (1 - U - V)[..., None] + s.NV[t[..., 1]] * U[..., None] + s.NV[t[..., 2]] * V[..., None]) @ view(yaw, pitch).T; n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9; L = .55 + .6 * np.clip(n @ np.array([-.35, .45, .82]), 0, 1); im = np.where((I >= 0)[..., None], np.clip(c * L[..., None], 0, 1) ** .72, .20); im = Image.fromarray((im * 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA'); x0, x1, y0, y1 = box; fo = ImageFont.load_default(max(11, int(px * .9) if px < 24 else 20))
-        for x in np.arange(math.ceil(x0 / grid) * grid, x1, grid): d.line([((x - x0) * px, 0), ((x - x0) * px, im.height)], fill=(255, 255, 0, 80 if x else 170)); d.text(((x - x0) * px + 2, 2), f'{x:g}', fill=(255, 255, 0, 255), font=fo)
-        for y in np.arange(math.ceil(y0 / grid) * grid, y1, grid): d.line([(0, (y1 - y) * px), (im.width, (y1 - y) * px)], fill=(0, 255, 255, 80)); d.text((2, (y1 - y) * px + 1), f'{y:g}', fill=(0, 255, 255, 255), font=fo)
+        for x in np.arange(math.ceil(x0 / grid) * grid, x1, grid) if grid < 900 else (): d.line([((x - x0) * px, 0), ((x - x0) * px, im.height)], fill=(255, 255, 0, 80 if x else 170)); d.text(((x - x0) * px + 2, 2), f'{x:g}', fill=(255, 255, 0, 255), font=fo)
+        for y in np.arange(math.ceil(y0 / grid) * grid, y1, grid) if grid < 900 else (): d.line([(0, (y1 - y) * px), (im.width, (y1 - y) * px)], fill=(0, 255, 255, 80)); d.text((2, (y1 - y) * px + 1), f'{y:g}', fill=(0, 255, 255, 255), font=fo)
         if path: im.save(path, quality=92)
         return im
 

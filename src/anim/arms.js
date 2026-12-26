@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { strung } from './bow.js';
 
-const V = THREE.Vector3, tmp = new V(), neck = new V(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), UP = new V(0, 1, 0);
+const V = THREE.Vector3, tmp = new V(), tmp2 = new V(), neck = new V(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), UP = new V(0, 1, 0);
 const HAFTS = new WeakMap(), PALMS = new WeakMap(), mid2 = (a, k) => { a.sort((x, y) => x - y); const n = a.length - 1; return a[Math.round(n * k)]; };
 /** Where the middle of a haft is at the height y, and how thick it is there: a bow's wood stands a hand before its string, a flail has two sticks. The model is cut across at three heights; of the pieces that gives, the stoutest is held (of two alike, the one in front). */
 export function haft(g, y = 0) {
@@ -39,6 +39,11 @@ function front(g, x, y) {
   let M = FRONTS.get(g); const b = g.geo.boundingBox, N = 12, sx = (b.max.x - b.min.x) / N, sy = (b.max.y - b.min.y) / N; if (!M) { M = new Float32Array(N * N).fill(-9); const P = g.geo.attributes.position, I = g.geo.index; for (let f = 0; f < I.count; f += 3) { let X = 0, Y = 0, Z = 0; for (let k = 0; k < 3; k++) { const i = I.getX(f + k); X += P.getX(i) / 3; Y += P.getY(i) / 3; Z += P.getZ(i) / 3; } const c = Math.min(N - 1, ((X - b.min.x) / sx) | 0) + Math.min(N - 1, ((Y - b.min.y) / sy) | 0) * N; M[c] = Math.max(M[c], Z); } FRONTS.set(g, M); }
   let z = 9; const cx = Math.floor((x - b.min.x) / sx), cy = Math.floor((y - b.min.y) / sy); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const X = cx + i, Y = cy + j; if (X < 0 || Y < 0 || X >= N || Y >= N) continue; const v = M[X + Y * N]; if (v > -8) z = Math.min(z, v); } return z > 8 ? b.max.z : z;
 }
+/** A shield is strapped to the forearm: whatever the arm does, its elbow never comes out through the face. A disc that would stand across the arm the wrong way round turns until it lies along it. f, h: elbow and fist, all in the creature's frame. */
+const s1 = new V(), s2 = new V(), s3 = new V(), SLANT = .22;
+function strap(q, f, h) {
+  s1.copy(h).sub(f).normalize(); s2.set(0, 0, 1).applyQuaternion(q); const c = s2.dot(s1); if (c >= -SLANT) return; s3.copy(s2).addScaledVector(s1, -c); const l = s3.length(); tmp2.set(.5, .2, .85).addScaledVector(s1, -(s1.x * .5 + s1.y * .2 + s1.z * .85)); s3.addScaledVector(tmp2, (1 - l) * .6).normalize().multiplyScalar(Math.sqrt(1 - SLANT * SLANT)).addScaledVector(s1, -SLANT); q.premultiply(q1.setFromUnitVectors(s2, s3)).normalize();
+}
 /** How each kind of thing lies in the off hand: hover (over the open palm), rest (on it), lie (a book, on its back, open to the reader), grip (in the fist, that far up its height), hang (from the fist). */
 const HOW = { tome: ['lie', .008], sutra: ['lie', .004], orb: ['hover', .045], skull: ['rest', 0], frost: ['rest', 0], jar: ['rest', 0], drum: ['rest', 0], bomb: ['rest', 0], chalice: ['grip', .30], idol: ['grip', .34], lantern: ['hang', 0] };
 /** hold = {R: mesh, L: mesh, back: mesh}, meshes already scaled. Returns {update(rig, dt)}. */
@@ -68,7 +73,7 @@ export function arm(o, rig, hold, kind, what) {
       }
       const L = hold.L; if (!L) return; const b = L.userData.g.geo.boundingBox, s = L.scale.y;
       if (left === 'shield') {                                                 // along the forearm, and as far out as the fist and the elbow need to stay behind the boards
-        local(o.points.handL, tmp); L.quaternion.copy(rig.shield); const f = o.byName.foreL.getWorldPosition(new V()), h = tmp.clone(); root.worldToLocal(f); tmp.lerp(f, .35); q1.copy(L.quaternion).invert(); let out = .075; for (const [p, fat] of [[h, .058], [f, .05]]) { neck.copy(p).sub(tmp).applyQuaternion(q1); out = Math.max(out, neck.z + fat - front(L.userData.g, neck.x / L.scale.x, neck.y / s) * L.scale.z); } S.out = S.out === undefined ? out : S.out + (Math.min(out, .19) - S.out) * (1 - Math.exp(-14 * dt)); L.position.copy(tmp).add(neck.set(0, 0, S.out).applyQuaternion(L.quaternion));
+        local(o.points.handL, tmp); L.quaternion.copy(rig.shield); const f = o.byName.foreL.getWorldPosition(new V()), h = tmp.clone(); root.worldToLocal(f); strap(L.quaternion, f, h); tmp.lerp(f, .35); q1.copy(L.quaternion).invert(); let out = .075; for (const [p, fat] of [[h, .058], [f, .05]]) { neck.copy(p).sub(tmp).applyQuaternion(q1); out = Math.max(out, neck.z + fat - front(L.userData.g, neck.x / L.scale.x, neck.y / s) * L.scale.z); } S.out = S.out === undefined ? out : S.out + (Math.min(out, .19) - S.out) * (1 - Math.exp(-14 * dt)); L.position.copy(tmp).add(neck.set(0, 0, S.out).applyQuaternion(L.quaternion));
       } else if (left === 'float' && how === 'grip') {                          // upright in the fist whatever the arm does, held by its stem
         const h = L.parent; h.getWorldQuaternion(q1).invert(); root.getWorldQuaternion(q2); q2.premultiply(q1); L.quaternion.slerp(q2, 1 - Math.exp(-16 * dt)); L.position.copy(S.at).sub(tmp.copy(S.mid).applyQuaternion(L.quaternion));
       } else if (left === 'float' && how !== 'hang') {                          // on the open palm: it goes where the palm goes, only its tilt comes after

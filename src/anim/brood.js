@@ -100,7 +100,7 @@ const WHO = {
 };
 // Thornwood Barrow (anim/vale.js), in the words of this file; w: how heavy, feel: what it is made of
 const VALE_IS = { barrow_wight: { w: 1, feel: 'lax', steel: 1 }, thorn_hound: { w: 0, feel: 'lithe' }, briar_knight: { w: 1, feel: 'iron', steel: 1 }, veil_maid: { w: 0, feel: 'ghost' }, cup_bearer: { w: 1, feel: 'loose' }, thicket_man: { w: 2, feel: 'heavy' }, barrow_bridegroom: { w: 2, feel: 'iron', steel: 1 } };
-for (const k in VALE_WHO) { const [gait, moves, does] = VALE_WHO[k]; WHO[k] = [VALE_IS[k], moves, gait, {}, Object.fromEntries(Object.entries(does).map(([q, v]) => [q, v.replace('+', '>')]))]; }
+for (const k in VALE_WHO) { const [{ walk, runAt, ...gait }, moves, does] = VALE_WHO[k]; WHO[k] = [VALE_IS[k], moves, gait, {}, Object.fromEntries(Object.entries(does).map(([q, v]) => [q, v.replace('+', '>')]))]; }
 Object.assign(DIE, VALE_DIE);
 export const DEEDS = Object.fromEntries(Object.entries(WHO).map(([k, w]) => [k, w[4]]));
 /** The creature definitions, made from the lines above. `common(k, W, n)` gives a body the wincing, the ways of falling, and the climb out of the ground. */

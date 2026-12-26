@@ -10,6 +10,7 @@ import inspect as I_
 import touch as T_
 from touchhand import Dab
 cm = 100.
+UP = dict(w_dragon_sword=(1.45, .025), w_night_katana=(1.15, .024), w_black_dagger=(1.20, .026), w_skull_orb=(1.42, .012), w_executioner=(1.14, .006))      # the game shows dark metal darker than it is painted: what was a black bar in the hand comes up as a whole at the very end (times, plus)
 class Thing(Dab):
     """A model of ours laid out flat: q.P in centimetres; q.C, q.R, q.M, q.H as in touchhand.Dab, C, R and M already hold the old paint, H is laid over the old relief."""
     def __init__(s, n, S=1024):
@@ -23,7 +24,7 @@ class Thing(Dab):
         s.R, s.M = O[..., 1].copy(), O[..., 2].copy(); s.C0 = s.C.copy(); s.L0 = s.C @ LUM; h = s.C; r, g, b = (h[..., i] for i in range(3)); s.hue = (np.degrees(np.arctan2(1.7320508 * (g - b), 2 * r - g - b)) + 180) % 360 - 180; s.sat = (h.max(-1) - h.min(-1)) / (h.max(-1) + .02)
     def wide(s, a, r): w = nd.gaussian_filter(s.m.astype(np.float32), r) + 1e-6; return nd.gaussian_filter(a * s.m, r) / w
     def done(s, size=512, q=84, shift=None, tall=1):
-        C, _, H, _ = super().done(); j = nd.distance_transform_edt(~s.m, return_distances=False, return_indices=True); H = H * 2 - 1; G = s.H0 * 2 - 1; N = np.dstack([G[..., 0] + H[..., 0], G[..., 1] + H[..., 1], G[..., 2]]); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9; C = C[tuple(j)]; ao = Image.open(io.BytesIO(s.raw('orm'))).convert('RGB').resize((s.S, s.S)); O = np.dstack([np.asarray(ao, np.float32)[..., 0] / 255, np.clip(s.R, 0, 1)[tuple(j)], np.clip(s.M, 0, 1)[tuple(j)]]); im = lambda a, z: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).resize((z, int(z * tall)), Image.LANCZOS)
+        C, _, H, _ = super().done(); a, b = UP.get(s.name, (1, 0)); C = np.clip(C * a + b, 0, 1); j = nd.distance_transform_edt(~s.m, return_distances=False, return_indices=True); H = H * 2 - 1; G = s.H0 * 2 - 1; N = np.dstack([G[..., 0] + H[..., 0], G[..., 1] + H[..., 1], G[..., 2]]); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9; C = C[tuple(j)]; ao = Image.open(io.BytesIO(s.raw('orm'))).convert('RGB').resize((s.S, s.S)); O = np.dstack([np.asarray(ao, np.float32)[..., 0] / 255, np.clip(s.R, 0, 1)[tuple(j)], np.clip(s.M, 0, 1)[tuple(j)]]); im = lambda a, z: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).resize((z, int(z * tall)), Image.LANCZOS)
         if s.E.max() > .02: s.put(dict(emissive=(im(s.E, 256), 82)))
         for k, p, qq in (('base', im(C, size), q), ('normal', im(N * .5 + .5, 512), 82), ('orm', im(O, 256), 80)): f = io.BytesIO(); p.save(f, 'WEBP', quality=qq, method=5); s.new[next(i for i in s.G.g['images'] if i.get('name') == k)['bufferView']] = f.getvalue()
         a = s.G.g['accessors']

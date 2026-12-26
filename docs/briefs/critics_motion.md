@@ -10,7 +10,7 @@ node tools/review/bench.mjs $OUT/line $H line=1                                 
 node tools/review/bench.mjs $OUT/ways $H rows=stand,cam,ways z=1.2                  # stance, walk, run: side, front, back, game camera
 node tools/review/bench.mjs $OUT/blows $H rows=deeds clips=swing1,swing2,swing3,cast,throw,guard top=1 z=1.2
 node tools/review/bench.mjs $OUT/falls $H rows=deeds clips=hurt,hurt2,hurtB,hurtL,hurtR,die z=1.2
-node tools/review/bench.mjs $OUT/hands $H rows=hands z=1.2                          # both hands from near by: standing, going, in every blow
+node tools/review/bench.mjs $OUT/hands $H rows=hands,fists z=1.2                          # both hands from near by: standing, going, in every blow
 node tools/review/bench.mjs $OUT/skills $H rows=deeds skills=0-35                   # every skill's gesture
 node tools/review/judge.js $OUT/game $H rows=stand,cam,ways,deeds clips=swing1,cast,die           # the same in the game's own light
 node tools/tests/acting.mjs > $OUT/numbers.txt; node tools/tests/motion.mjs > $OUT/feet.txt; node tools/tests/wrists.mjs all=1 > $OUT/wrists.txt; node tools/tests/twins.mjs > $OUT/twins.txt

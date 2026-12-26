@@ -5,6 +5,7 @@ import { EL } from '../data/elements.js';
 import { railStrikes } from './express.js';
 import { valeStrikes } from './vale.js';
 import { siegeStrikes } from './siegedeeds.js';
+import { skyStrikes } from './skydeeds.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[(Math.random() * l.length) | 0], mul = (c, k) => c.map((v) => v * k), WARN = [2.7, .3, .12];
 const ahead = (f, l) => [f.x + Math.sin(f.yaw) * l, f.z + Math.cos(f.yaw) * l], line = (f, l, w, lead, yaw = f.yaw) => f.G.warn({ type: M.line, x: f.x + Math.sin(yaw) * l / 2, z: f.z + Math.cos(yaw) * l / 2, yaw, w, l: l / 2, c: WARN, a: .75, life: lead, fout: .05 }), spot = (f, x, z, r, life, c = WARN) => f.G.warn({ type: M.warn, x, z, r, c, a: .8, life, fout: .05 });
 const dust = (G, x, z, n = 8, k = 1) => G.vfx.p.burst(x, .1, z, { n, flat: true, r: [0, .5 * k], vy: [1, 4], v: .9 * k, s: [.1, .3], s1: .6, c: [.10, .085, .07], a: .6, life: [.4, .9], t: [1, 2, 3], add: 0, g: 2, d: 1.5, lit: 1 });
@@ -63,6 +64,7 @@ export const STRIKES = {
 };
 Object.assign(STRIKES, valeStrikes({ ahead, line, spot, dust, boom, at, live, erupt }));                                      // Thornwood Barrow too
 Object.assign(STRIKES, siegeStrikes({ ahead, line, spot, dust, boom, at, live }));                                             // the castles
+Object.assign(STRIKES, skyStrikes({ ahead, line, spot, dust, boom, at, live }));                                                // the Sky Lanes
 Object.assign(STRIKES, railStrikes({ ahead, line, spot, dust, boom, shot, at, live }));                                      // the Iron Express has its own
 export const foretell = (f, A, lead, t) => { const [k, S] = A.strike; STRIKES[k].warn(f, S, lead, t); };
 export const strike = (f, A, H) => { const [k, S] = A.strike; STRIKES[k].go(f, S, H, f.tgt || f.G.hero); };

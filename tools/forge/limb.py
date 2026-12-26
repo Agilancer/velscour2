@@ -128,7 +128,8 @@ def load(n):
 
 
 # behind, above: where the load is; top: what is higher goes; tilt in degrees, down and near in metres; x, wide: where a strap runs and how broad; centre: of the chest (y, z); arc: from low on the back over the shoulder to the belt; uv: a calm spot of leather on his own sheet (u, v, size)
-LOADS = dict(third_pallbearer=dict(behind=-.12, above=2.25, top=3.80, tilt=-8, down=.24, near=.17, x=.25, wide=.085, centre=(2.45, .05), arc=(205, -35), steps=31, uv=(.80, .77, .045, .20)))
+LOADS = dict(third_pallbearer=dict(behind=-.12, above=2.25, top=3.80, tilt=-8, down=.24, near=.17, x=.25, wide=.085, centre=(2.45, .05), arc=(205, -35), steps=31, uv=(.80, .77, .045, .20)),
+             kneeling_reliquary=dict(behind=-.12, above=2.50, top=9, tilt=17, down=.34, near=.06, x=.23, wide=.095, centre=(2.55, .10), arc=(205, -35), steps=31, uv=(.268, .117, .046, .034)))                                # his sheet is full: the leather lies where the shrine's underside was, which nobody sees any more
 
 
 LEGS = dict(rime_bones=dict(side='R', knee=(-.18, .587, -.15), ankle=(-.19, .178, -.41), foot=(0, -.78, .62), thick=(.15, .10), below=.60, toes=(0, .006, -.045)))     # where the leg truly bends; how far from its line it reaches at hip and knee; below that height everything on its side is leg; how far the loose toes are pushed home

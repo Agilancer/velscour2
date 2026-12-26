@@ -7,6 +7,7 @@
 import { PLACES, WAY, HOME, onward, open, fallen, baseOf } from '../data/places.js';
 import { homeward } from '../game/trade.js';
 import { lawsOf, payOf, pays } from '../data/nights.js';
+import { night } from '../data/scale.js';
 import { Vermin } from './vermin.js';
 import { Souls, Brink, Parry, Beat, Nemesis } from './fight.js';
 import { Horns } from './horns.js';
@@ -37,13 +38,17 @@ export class Vigil {
   // ------------------------------------------------------------------------------------------- questions
   /** { id, title, css, sec, usual, options: [{ name, line, css, go }] }: put to the player for some seconds; unanswered, the usual one is taken. */
   ask(q) { const h = this.G.hero, m = this.mood.ask; if (m === 0 || (m === 1 && q.id !== 'horns' && !q.must)) { q.options[q.usual || 0].go(); return; } this.asks.push(q); if (!this.now) this.put(); return h; }
-  put() { const q = this.now = this.asks.shift() || null; if (q) { q.left = q.sec; q.at = 0; } this.G.hud?.ask?.(q); }
+  put() { if (this.hush) return; const q = this.now = this.asks.shift() || null; if (q) { q.left = q.sec; q.at = 0; } this.G.hud?.ask?.(q); }
+  /** No question while a guardian rises, in the first twelve seconds of his fight, or while a great call stands on the screen. */
+  get hush() { const G = this.G; return !!(G.boss && !G.boss.dead && G.t - (G.bossAt || 0) < 12) || G.t - (G.calledAt ?? -9) < 2.4; }
+  /** He comes, and whatever was being asked is over: the usual answer, except from what stands at the door. It waits. */
+  hushed() { const q = this.now; if (!q) return; if (q.id === 'horns') { this.now = null; this.asks.unshift(q); this.G.hud?.ask?.(null); } else this.answer(q.usual || 0, false); }
   answer(i, byHand = true) { const q = this.now; if (!q) return; if (byHand) this.act(); const o = q.options[i]; this.now = null; this.G.hud?.asked?.(q, i, byHand); if (this.asks.length) this.G.after(.4, () => !this.now && this.put()); o.go(); }
   /** What the guardian leaves is three doors. On, again, or somewhere it should not lead. */
   doors() {
-    const G = this.G, s = G.hero.save, at = G.place.id, D = fallen(s), say = (id, n) => { const L = lawsOf(id, n), p = payOf(L); return n < 2 ? `Level ${baseOf(s, id)}. It has no Laws yet` : `Night ${n}. ${L.map((l) => l.name).join(', ')}. ${pays(p)}`; }, next = onward(at), opt = (id, late, o) => ({ ...o, line: say(id, (D[id] || 0) + 1 + late), go: () => { G.chosen = { id, late }; } });
-    const L = [opt(next, 0, { name: PLACES[next].name, css: '#ffd98a' }), opt(at, 0, { name: 'Down again', css: '#ff7a5a' })], far = WAY.filter((id) => id !== at && id !== next && open(s, id)); if (far.length) { const id = far[(Math.random() * far.length) | 0]; L.push(opt(id, 2, { name: 'The wrong door', css: '#b48cff' })); L[2].line = `${PLACES[id].name}, two Nights too late. ${pays(payOf(lawsOf(id, (D[id] || 0) + 3)))}`; }
-    L.push({ name: 'Home, to the Hollow', css: '#ffc46a', line: homeward(s) || 'Light in the windows, and somebody to complain to', go: () => { G.chosen = { id: HOME }; } }); this.ask({ id: 'doors', must: true, title: L.length > 3 ? 'Four doors' : 'Three doors', css: '#ffb48a', sec: 9, usual: homeward(s) ? L.length - 1 : 0, options: L });
+    const G = this.G, s = G.hero.save, at = G.place.id, D = fallen(s), next = onward(at), opt = (id, late, o) => { const n = (D[id] || 0) + 1 + late, L = lawsOf(id, n); return { place: id, line: `${n > 1 ? `Night ${n}, level` : 'Level'} ${night(baseOf(s, id), n).lvl}`, pay: L.length ? pays(payOf(L)) : 'Pays the usual', say: L.length ? `${L.length > 1 ? 'Laws' : 'Law'}: ${L.map((l) => l.name).join(', ')}` : 'No Laws', go: () => { G.chosen = { id, late }; }, ...o }; };
+    const L = [opt(next, 0, { name: PLACES[next].name, css: '#ffd98a' }), opt(at, 0, { name: 'Down again', css: '#ff7a5a' })], far = WAY.filter((id) => id !== at && id !== next && open(s, id)); if (far.length) { const id = far[(Math.random() * far.length) | 0]; L.push(opt(id, 2, { name: 'The wrong door', css: '#b48cff' })); L[2].say = `${PLACES[id].name}, two Nights early. ${L[2].say}`; }
+    const w = homeward(s); L.push({ name: 'Home, to the Hollow', css: '#ffc46a', place: HOME, line: 'No enemies', pay: 'Smiths, trade, a bed', say: w || 'Light in the windows, and somebody to complain to', go: () => { G.chosen = { id: HOME }; } }); this.ask({ id: 'doors', must: true, title: L.length > 3 ? 'Four doors' : 'Three doors', css: '#ffb48a', sec: 15, usual: w ? L.length - 1 : 0, options: L });
   }
   // ------------------------------------------------------------------------------------------- words
   note(title, line, kind, id) { this.G.hud?.note?.(title, line, kind, id); }
@@ -51,7 +56,7 @@ export class Vigil {
   hint(id, text, now) { const T = this.s.told; if ((this.now && !now) || (T[id] || 0) >= 2 || (!now && this.G.t - (this.hintT ?? -99) < 7)) return; if (this.lastHint === id && this.G.t - this.hintT < 40) return; this.hintT = this.G.t; this.lastHint = id; T[id] = (T[id] || 0) + 1; this.G.hud?.hint?.(text); }
   fresh() { this.G.hud?.pips?.(); }
   // ------------------------------------------------------------------------------------------- every frame
-  update(dt, real) { if (!this.ready || !this.G.live) return; this.idle += real; this.beatOf.update(dt, real); this.vermin.update(dt); this.souls.update(dt, real); this.brink.update(dt); this.parry.update(dt); this.horns.update(dt); this.candles.update(dt); this.nemesis.update(); this.hand.update(dt, real); this.wager.update(dt); const q = this.now; if (q && !this.beatOf.on) { q.at += real; q.left -= real; if (q.left <= 0) this.answer(q.usual || 0, false); } }
+  update(dt, real) { if (!this.ready || !this.G.live) return; this.idle += real; this.beatOf.update(dt, real); this.vermin.update(dt); this.souls.update(dt, real); this.brink.update(dt); this.parry.update(dt); this.horns.update(dt); this.candles.update(dt); this.nemesis.update(); this.hand.update(dt, real); this.wager.update(dt); const q = this.now; if (!q && this.asks.length && !this.hush) this.put(); if (q && !this.beatOf.on && !this.G.hero.dead && !this.held) { q.at += real; q.left -= real; if (q.left <= 0) this.answer(q.usual || 0, false); } }
   outlines(o) { this.vermin.outlines(o); }
   // ------------------------------------------------------------------------------------------- a finger
   /** true: it meant something here, and the hero is not to walk there. */

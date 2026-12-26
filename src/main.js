@@ -1,6 +1,7 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
 import { Stage, guessQuality } from './render/stage.js';
 import { USUAL } from './render/outline.js';
+import { WORLD } from './render/surface.js';
 import { Audio } from './audio/audio.js';
 import { Game } from './game/game.js';
 import { newSave, furnish } from './game/hero.js';
@@ -54,7 +55,7 @@ class App {
   // ------------------------------------------------------------------------------------------- camera moods
   /** Portrait light for the hall and the doll: high and warm from the camera's left, a colder edge from behind. */
   lamps(on) { const L = this.stage.lights, h = on === 'shop' ? this.G.town.tagged : this.G.hero; for (const l of this.lit || []) L.remove(l); this.lit = null; if (!on || !h) return; const y = this.stage.yaw, f = (a, d, e) => ({ x: h.x + Math.sin(y + a) * d, y: e, z: h.z + Math.cos(y + a) * d, halo: 0 }); this.lit = [L.add({ ...f(-.62, 2.5, 2.9), r: 6.5, c: [1, .80, .56], p: 26, flick: .08 }), L.add({ ...f(.85, 2.7, 1.5), r: 5.5, c: [1, .62, .36], p: 9, flick: .12 }), L.add({ ...f(2.7, 2.2, 2.7), r: 5, c: [.45, .62, 1], p: 16 })]; }
-  look(k, now) { if ((k === 'doll') !== !!this.alone) this.solo(k === 'doll'); this.lamps(k); this.view = k; this.G.pose = !!k; if (now) this.vk = null; }
+  look(k, now) { WORLD.uFade.value = k === 'doll' ? 3 : 1; /* close up, a wall before the hero goes altogether: the tenth of it that stays in a fight would be a grid of dots */ if ((k === 'doll') !== !!this.alone) this.solo(k === 'doll'); this.lamps(k); this.view = k; this.G.pose = !!k; if (now) this.vk = null; }
   /** For the bag the hero turns to the player and stands alone: whoever crowds them, and what hung in the air when the clock stopped, waits outside the picture. */
   solo(on) { const G = this.G, h = G.hero, st = this.stage, F = st.fx; if (!on) { for (const o of this.alone.gone) o.visible = true; for (const m of this.alone.air) m.layers.set(0); h.yaw = this.alone.yaw; this.alone = null; return; } const gone = [], hide = (o) => { if (o?.visible) { o.visible = false; gone.push(o); } }; for (const u of [...G.foes, ...G.allies]) if (Math.hypot(u.x - h.x, u.z - h.z) < 14) hide(u.body?.root); for (const c of G.vigil.vermin.all) for (const b of c.bodies) hide(b.root); for (const o of [...G.loot.all.map((l) => l.g), G.vigil.souls.mesh, ...(G.vigil.hand.out || []), G.vigil.wager.man?.b.root]) hide(o); const air = [...['p', 'm', 'b', 't', 'a', 's', 'r'].map((k) => F[k].mesh), ...[...F.f.sets.values()].map((s) => s.m)]; for (const m of air) m.layers.set(31); this.alone = { gone, air, yaw: h.yaw }; h.yaw = st.yaw; }
   camera(dt) {

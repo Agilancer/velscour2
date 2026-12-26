@@ -101,6 +101,8 @@ export const ultimate = { pal, snd, clip, mark(s, x, z, r, lead), land(s, x, z, 
 ```
 
 `s.statue(model, x, y, z, size, life, tick, {yaw, out})` puts a whole painted model in the world (name it in the book's `models`; `t_`, `beast_`, `kn_` and `minion_` models are taken as they are).
+In a great stroke the game runs at a third of its speed for the first .45 s, but forms, arcs and strands count real seconds: the blow at `lead` falls about 1.05 s after the gesture begins. `const C = s.clock(lead, more)` counts with the game; a `tick` that has to meet the blow reads `C.t`. `s.keepSeen(x, z, r, y, sec)` draws every foe's warning on top of what a look has spread over the floor.
+A signature may have a `clip` too (Ranger, Necromancer, Dragoon): `act()` in `game/signatures.js` plays it and holds the hero until the moment it names.
 Film them with `node tools/review/skills.js class=<class> skills=signs zoom=1.15`.
 
 ## The voices

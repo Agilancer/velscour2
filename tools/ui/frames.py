@@ -134,9 +134,32 @@ def boss():                                                                    #
         for u, a in ((.10, .5), (-.04, .95), (.10, -.5), (-.04, -.95)): spike((s * (3.10 + u), math.copysign(.12, a), .04), (0 if s > 0 else math.pi) + s * a, .28, .05, 'iron')
     shoot('boss', 1440, 144, 0, 3.6)
 
+def rail():                                                                    # a small rail for gauges and sliders: a trough between two wires, held at both ends
+    for s in (-1, 1): bar((0, s * .235, 0), (5.7, .085, .16), 'iron', .03); bar((0, s * .180, .05), (5.6, .020, .05), 'brass', .006)
+    for s in (-1, 1): bar((s * 2.84, 0, .04), (.20, .60, .24), 'iron', .06); ball((s * 2.84, 0, .17), .085, 'brass', .7); spike((s * 2.92, 0, .03), 0 if s > 0 else math.pi, .22, .075, 'iron')
+    shoot('rail', 960, 104, 0, 3.2)
+def cell(): frame('cell', 1, 1, .066, lambda sx, sy, W, H, t: (bar((sx * (W - t * .9), sy * (H - t * .9), t * .3), (t * 2.1, t * 2.1, t * .9), 'iron', t * .25, math.pi / 4), ball((sx * (W - t * .9), sy * (H - t * .9), t * .85), t * .42, 'brass', .7)), 224)
+def tag():                                                                     # a slip of black iron with a hook at the left and a torn right end: blessings, short notes
+    bar((-.10, 0, -.05), (4.9, .84, .10), 'plate', .02)
+    for s in (-1, 1): bar((-.10, s * .43, .02), (5.0, .075, .15), 'iron', .025)
+    bar((-2.52, 0, .05), (.20, .98, .24), 'iron', .06); ball((-2.52, 0, .20), .095, 'brass', .7)
+    for i, (y, L) in enumerate(((.36, .30), (.13, .52), (-.12, .38), (-.35, .24))): spike((2.28, y, .0), 0, L, .125, 'plate' if i % 2 else 'iron', 4)
+    shoot('tag', 960, 192, 0, 2.9)
+def link():                                                                    # two and a half links of a chain that repeats upward: 1 across, 2 high
+    for y in (-1.5, -.5, .5, 1.5):
+        if round(y * 2) % 4 in (1, -3): curve([(math.cos(a) * .25, y + math.sin(a) * .66, 0) for a in [i / 20 * math.tau for i in range(21)]], .085, 'iron', None)
+        else: bar((0, y, .05), (.15, 1.24, .22), 'iron', .06); bar((0, y, .16), (.05, .9, .06), 'iron', .02)
+    s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = 128, 256; s.camera.data.sensor_fit = 'VERTICAL'; shoot('link', 128, 256, 0, 1.0)
+def place():                                                                   # the seal of a place on the map: a thorned coin with a hollow for its sign or its number
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.66, depth=.12, location=(0, 0, -.10)); give(bpy.context.object, 'plate'); ring(.68, .095, 'iron', 0, .9); ring(.585, .022, 'brass', .04)
+    for i in range(8): a = i / 8 * math.tau + math.pi / 2; spike((math.cos(a) * .72, math.sin(a) * .72, 0), a, .27 if i % 2 == 0 else .15, .085 if i % 2 == 0 else .06, 'brass' if i % 2 == 0 else 'iron', 4)
+    shoot('place', 192, 192, 0, 1.03)
+def nub():                                                                     # what the finger pulls along a rail: a nail's square head
+    bar((0, 0, 0), (1.22, 1.22, .34), 'iron', .10, math.pi / 4); bar((0, 0, .16), (.74, .74, .24), 'brass', .09, math.pi / 4); ball((0, 0, .26), .16, 'red', .8); shoot('nub', 160, 160, 0, 1.0)
+
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); e = os.environ; SK = tuple(float(v) for v in e.get('SK', '-80,10,0').split(',')); HD = tuple(float(v) for v in e.get('HD', '-74,24,0').split(','))
-    for f in (orb_life, orb_mana, ult, mini, seal, slot, panel, card, btn, chip, rule, boss):
+    for f in (orb_life, orb_mana, ult, mini, seal, slot, panel, card, btn, chip, rule, boss, rail, cell, tag, link, place, nub):
         if ONLY and f.__name__ not in ONLY: continue
         M.clear(); clean(); f()

@@ -1,14 +1,22 @@
 # Thornwick Motte: where it stands
 
-Kept by whoever builds the first siege (the brief is [`siege.md`](siege.md), and it is still binding in full). **It cannot be played. It was stopped at its beginning, by order, after the reading, the design and the layout.** Nothing in the game knows of it: no hook in `game.js`, `places.js`, `moods.js`, `kits.js` or anywhere else. No picture of it has ever been taken. What is marked "reckoned" below was worked out on paper and has not been seen.
+Kept by whoever works on the first siege (the brief is [`siege.md`](siege.md), and it is still binding in full). **It can be played from the bell to the dawn, on auto-play and by hand, and it is a stop on the road: after the Skull-Lined Catacombs, before the Moonlit Necropolis.** Address for a look: `?go&class=paladin&lvl=20&area=hollow_bastion`.
 
-**Credits spent: 0** of the 110 allowed. No task was started, so the ledger has nothing of this place.
+**Credits spent: 0** of the 110 allowed. Nothing was bought: every body is one of older lands in another coat, everything else is made by code. **No critic has seen any of it: rule 1 is open for the castle, the company and the Marshal.**
 
-## What is in the tree (used by nothing yet)
-| File | What it is | State |
-|---|---|---|
-| `src/world/siege.js` | `laySiege(seed, plan)`: the whole castle in numbers, the same shape as `layTrain` gives; `rise(u, v)` the lie of the land; `put`/`back` between the castle's frame and the world; `open(nav, breach, on)` opens or shuts the hole in the wall | done, checked by the test below; never drawn |
-| `tools/tests/siege.mjs` | 200 seeds: the same twice, every spot within reach, every model exists, nobody gets out except by the gateway (and by the hole, once it is there). Any word after it prints the yard as a map | ok, 0 problems |
+## What is in the tree
+| File | What it is |
+|---|---|
+| `src/world/siege.js` | the castle in numbers: `laySiege(seed)`, `rise(u, v)`, `put`/`back` between the castle's frame and the world, `open(nav, breach, on)` |
+| `src/world/ramparts.js` | the castle to look at: walls, towers, gate, grille, ram, ladders, trebuchets, burnt village, sky, hills, ground; `plug` is the piece of wall that falls |
+| `src/world/host.js` | the army: near men (160 low, 300 mid, 420 high) from real skeletons baked into a picture, only those in sight are sent; behind them 520 to 1,150 simpler ones |
+| `src/live/siege.js` | the night: class `Siege`, assaults, gate, people, seals, Marshal, dawn, where the eye goes (`look`, `shot`), whom auto-play goes for (`errand`, `call`) |
+| `src/live/company.js` | who wears what, what they carry (`SHOP`), and who is fetched when (`NEEDS`, `called`) |
+| `src/data/siegefoes.js`, `src/game/siegedeeds.js` | numbers and movements; the blows |
+| `tools/tests/siege.mjs` | 200 castles: the same twice, all within reach, no way out but the gateway; the company's movements and strikes belong to nobody else |
+| `tools/tests/night.js` | plays a whole night on auto-play without help, says what happened, takes pictures; its head says how |
+
+Hooks elsewhere are one line each: `game.js` (`load`, `errand`, `preyOf`, `update`, zoom, the portal 14 s after the guardian so that the dawn is seen), `hero.js`, `unit.js`, `vigil.js`, `strikes.js`, `foes.js`, `places.js`, `moods.js`, `audio.js`, `score.js`, `post.js` (`uAir`: less haze before the sky), `stage.js` (`yard`: the blood stays where it was spilt while the eye wanders), `rails.js` and `build.js` (one picture book for train and castle; a picture the floor has already fetched is not fetched again).
 
 ## The design
 
@@ -31,18 +39,10 @@ The castle has its own axes, turned an eighth: `u` to the right of the screen, `
 
 **The gate must not have a roof.** A gatehouse 7 m high hides the 6 m of ground behind it, which is where the ram stands (reckoned at 50 degrees). So: two towers, one heavy beam between them with the pulleys, an iron grille one sees through, the two oak leaves hanging open inside it. `t_portcullis` and `house_gatehouse` are closed boxes and do not serve; build the gate in the joiner's shop.
 
-### What to build it from
-- **Walls, towers, gate, near wall, coffins, beds, cook pot, stakes, trebuchets, siege towers, burnt village**: `Shop` and `MAT` of `src/world/carriage.js`, drawn as `src/world/rails.js` draws the cars. `bind`, `joinery`, `geometry`, `glow` there are not exported yet; give `bind` a list of pictures and throw the old book away when another is asked for (one book is about 44 MB).
-- **Two faults to expect.** (1) `Shop` leaves out faces its fixed `EYE` [.44, .78, .44] cannot see. In the castle's frame the eye is (0, .79, .61) and both sides (±u) show near the edges of the picture: make a subclass with its own `face` and `rod`. Do not build in world axes instead: the picture is laid on by the main axis of the face, and at 45 degrees that tears. (2) `shade()` has a grid the size of a railway car; the yard needs one of about 40 x 9 x 34 m at .25.
-- **Ground**: one net in the frame with `rise(u, v)`, .5 m squares in the yard, own material that blends cobble, mud, grass and ash by point; `gore: true`.
-- **The army**: real skeletons, not dolls. `minion_skeleton` has 1,044 triangles at its coarsest level (`grave_pike`, `casket_hand` are of the same build), so 300 are about 0.3 million, one draw for each body. Bake 16 moments of the walk and 12 of `dieB` from the Rig into a float picture (points across, moments down, places and normals) and let the card read it. Pikes, torches, torn banners: further instanced meshes with the same places. A share per figure decides who is still there as the night goes on. `C.far` is 90: raise it for the wide view and put it back.
-- **Furniture** goes through `A.props` and `buildArea` as everywhere; `laySiege` lists it already. `p_siegebeast` is a wolf's head on wheels and makes a fine head for the ram; `p_mantlet` a tower shield of 2.2 m; `t_banner_stand` the banner; `h_cauldron` boils green and is no pitch kettle. `p_ramking` is a seated statue, not a ram.
-- **Look** (`G.stage.pitch`, `.zoom`, `.aim`): when the bell rings the camera sinks and looks over the wall at the whole army for four seconds, then comes back; the same at dawn. In a fight it aims 3 to 4 m further up the picture than usual. `pitch` is read every frame, so it can simply be moved; `game.js` sets `aim` after `update`, so that needs a hook.
-
 ### The gate
-Strength 100. Above 40 it is iron: one sees and strikes through the bars, nobody passes. The cells stay walkable (so sight, missiles and the walking lines go through) and the siege itself holds each side back at v -0.6 and -1.9. At 40 the iron is torn out, the villagers slam the oak shut (solid) and that is hacked at; at 0 it bursts and the way is open. In a breath the villagers bring it back to at least 40. The hero never gets past v -4: "the field belongs to them".
+Strength 100. Above 40 it is iron: one sees and strikes through the bars, nobody passes. At 40 the iron is torn out and the villagers slam the oak shut; at 0 it bursts and the way is open. In a breath the villagers mend. It has no roof on purpose: a roof hides the ground on which the ram stands.
 
-### The night, step by step
+### The night, step by step (as designed; what differs in the game is said below)
 0. **Bell** (about 10 s): lid falls shut, bell, the army comes up over the edge, the camera sinks and rises again, faces at the chapel windows.
 1. **Seven assaults of eight**, 25 to 45 s, with 5 to 8 s of breath in which villagers carry bread, mend, ring. The order is rolled in `laySiege` (`TIMES` says how early and late each may come).
    - `ram`: wolf-headed ram under a roof of shields, six pushers; a blow every 4 s takes 12 from the gate. Kill the pushers through the bars. Tell: the ram is drawn back and the dust falls from the beam.
@@ -61,49 +61,46 @@ Strength 100. Above 40 it is iron: one sees and strikes through the bars, nobody
 
 **Auto-play**: go to the worst place first. Order: a foe at the chapel door, a ladder that stands, a sapper, the priest, the ram, then the post. Some slack in the choice, or he runs to and fro. Never beyond the gate.
 
-### The Unburied Company
-No body has been made or bought. The names are proposals; `laySiege` names stand-ins out of older lands so that the night can be played first.
+**What differs:** the priest walks in through the shut gate. Nothing reaches the Quiet One until the gate opens to her. On a slow line the breath lasts until the bodies of the next assault are there (`mustered`). The villagers come while the bell already rings.
 
-| Foe | Body from what there is | Job | Deed nobody else has |
-|---|---|---|---|
-| Pikeman | `minion_skeleton` with `w_siege_lance` drawn long | front rank, strikes through the bars | *brace*: plants the pike for 1.6 s; a told line 4.6 m long throws back whoever runs onto it |
-| Pavise-bearer | `casket_hand` behind `p_mantlet` | others walk behind him | *wall*: those up to 2.5 m behind him take 70% less; when he dies the shield falls forward onto a told spot |
-| Sapper | `kiln_husk` or `rail_raider`, painted anew, `t_barrel` on his back | ignores the hero, goes for gate and wall | *mine*: sets the keg down, 3 s of fuse; killed on the way, it goes off where he falls |
-| Drummer | `minion_skeleton` with `w_war_drum` before his belly | stands back | *step*: a ring on every beat, all within 8 m quicker; on the fourth beat they all strike together |
-| Crossbowman | any thin body; **there is no crossbow among the weapons**, make one with the forge | kneels at 9 m | *rank*: three kneel in a row and loose together down told lanes |
-| Banner | `t_banner_stand` on the back of a `grave_pike` body | must fall first | *stand up*: whoever falls within 6 m gets up once, after 3 s, as long as the banner stands |
-| What climbs | bought (below), stand-in `root_crawler` | well and ladders | *haul*: takes hold and drags the hero towards the well |
-| Rider | bought steed, rider from a `spine_lancer` body | only in the charge | *ride through*: a lane from the gate to the chapel and back |
-| The quiet one | `mourner`, coat almost white | alone | *knock* |
-
-`minion_skeleton` is also the necromancer's servant, so give the soldiers a coat (`Body.coat`) or another helmet. A foe's model file bears the foe's name: either `graft.py` a new file, or let `load` in `game/body.js` look a name up in a table.
+The company itself: [`BESTIARY.md`](../BESTIARY.md), "Thornwick Motte".
 
 ### The guardian: the Split-Plate Marshal
-Armour split from crown to hip, something else standing inside it. About 2,700 life, 31 a blow, `boss: 1, heavy: 9`, like his neighbours in `data/brood.js`. He walks through the broken gate; a banner of flame goes out behind him.
+Armour split from crown to hip, something else standing inside it. 2,400 life, 27 a blow, under most of his neighbours, because he comes after seven assaults, `boss: 1, heavy: 9`, like his neighbours in `data/brood.js`. He walks through the broken gate; a banner of flame goes out behind him.
 1. **He gives orders** (life 100 to 66%): *volley* (arm up, then down: a grid of told circles from beyond the wall, one row left free), *ram* (he strikes the ground twice: a told lane from the nearest wall, the ram's head comes through it), sweeping blow. Tell: the arm points at where it will come from.
 2. **He plants the banner** (66 to 33%): the dead stand up again round it until it is thrown down (it has life of its own; auto-play goes for it first). *Close*: the two halves of the plate shut on whoever stands before him. Tell: they open wide and light falls out for .9 s.
 3. **The plate falls off** (under 33%): what stood inside comes out, thin, quick, much too long; leaps from half to half of the empty armour, which stands and still strikes where he left it. Tell: the armour's visor turns first.
 
-Then dawn. He needs a model of his own and a `DIE` entry.
+Then dawn. He wears `death_knight_coffinlid` at twice its size, cut in two by the shader (`sunder`), with a `night_wraith` inside; a model of his own is on the wish list.
 
-## Files and hooks still to write
-- Own files: `src/world/ramparts.js` (castle, gate states, breach, engines, village), `src/world/host.js` (the army), `src/live/siege.js` (class `Siege`: `begin`, `clear`, `update`, `errand`, `eye`, `look`, `prey`, `call`, `tap`, `draw`), `src/data/siegefoes.js`, `src/anim/siegefoes.js`, `src/game/siegedeeds.js`.
-- `game.js`, as for the train: import; `load()` `place.siege ? laySiege(seed, place.siege)`; `this.siege = place.siege ? await new Siege(this).begin() : null`; `clear()`; first lines of `errand` and `preyOf`; `update()`; the zoom factor; one call after `st.aim.set`. `A.boss` lies out of reach on purpose, so `bossUp` never fires by itself: call it when the night says so, and mind that it puts him at `A.boss.cx`.
-- `hero.js`, first line of `auto` after the dodge: `const C = G.siege?.call(this, dt); if (C) return C;`, or he fights at the gate while they eat the villagers. `unit.js` `think`: `this.road || G.field`, so that a foe can walk to the chapel instead of to the hero.
-- `vigil.js`: one link in `tap` and one in `draw`. `anim/creatures.js` and `data/foes.js`: one line each, as for `BROOD`; `broodOf` reads `BROOD` itself and needs a parameter.
-- `moods.js` `motte`; a voice and a song (one bell, one drum) in `audio.js` and `score.js`, neither of which has been read yet; `BESTIARY.md`.
-- `places.js`, between `skull_catacombs` and `moonlit_necropolis` (the order of the lines is the order of the road): `hollow_bastion: { kit: 'motte', siege: {}, guardian: ..., rise: ..., still: ... }`. The map (`atlas.js`, `world.js`) has the place already. **Only when the night can be won**, for it bars the way to the Necropolis.
-- Tests: add the castle to `area.mjs` and `walls.mjs` (the checks are in `tools/tests/siege.mjs`), a `ride.js` that can run it.
+## What was measured (26 December 2026)
+Auto-play from the bell to the dawn, hero 20 against foes 20, nobody helping, 0 errors in every run. A night takes five to seven minutes.
 
-## Order of work
-Place with walls, gate and auto-play holding it with old foes; the army; the assaults one by one; the new foes; the guardian; dawn; touch deeds; polish and tests. After each, a line here.
+| Class, seed | Night | People left | Fell | Fell with the Marshal at 2,400 life, 27 a blow (as he is now) |
+|---|---|---|---|---|
+| Paladin 5 | 384 s | 97 | 1 | 1 (441 s, 77 people) |
+| Ranger 6 | 462 s | 99 | 3 | 5 (450 s, 97 people) |
+| Wizard 8 | 420 s | 97 | 3 | 1 (378 s, 97 people) |
 
-## Money, when it goes on
-110 credits at most for this place. Marshal 44 to 47, the steed 27, what climbs 29: 100 to 103. Everything else from what there is.
+Nearly all falls are in the guardian's fight. Making him lighter (from 2,750 and 29) did not show in three nights: seven falls before, seven after. Before the last merge the Barbarian, the Necromancer and the Monk reached the dawn too (0, 0 and 0 falls). Whoever falls gets up by himself and the night goes on.
 
-## Open
-- Which gable of `house_chapel` has the door, and whether its yaw in `laySiege` is right: look at it first.
-- Whether an upright phone at zoom 1.25 shows wall and army together; if not, more `eye`, a lower `pitch`, or a lower wall.
-- Whether the chapel hides the fight at its door (it is 8.8 m high there; `fade` may be enough).
-- Nothing measured yet: the limits are 1.2 million triangles and 350 draws at "low" with the army in sight.
-- Three critics for every new model, as always.
+Triangles and draws of single pictures: low at 844x390 370 to 620 thousand and 32 to 148 draws; mid at the two phone sizes 200 to 800 thousand and 40 to 219; high at 1280x720 0.56 to 1.08 million and 41 to 177. The brief allows 1.2 million and 350 at low with the army in sight. `perf.js` after 45 s of night: low 406 thousand, 102 draws, 162 MB of textures; mid 474 thousand, 107 draws; high 798 thousand, 209 draws. Script: about 1 ms for a step in the middle, 10 to 16 at the 95th percentile.
+
+## Not good yet, and not checked
+- **The Marshal is hard on whoever fights from afar:** see the falls above; the fight can take over two minutes. More than three nights are needed before turning his numbers again.
+- A whole night with pictures does not fit into 150 seconds of `night.js` on a busy machine; endings were photographed in nights that begin with the Marshal.
+- **No critics' round** on the castle, the company or the Marshal.
+- **Nobody has listened** to it; the sounds were only checked for errors.
+- **No real phone.** The frame rate is unknown; the numbers above come from a machine without a graphics card.
+- **Fetching on low:** 46.5 MB before the first step where `perf.js` allows 45. `perf.js budget=1` fails on that one line.
+- By hand only the three seals and walking were tried, at three sizes, by a script. Nobody has played a whole night by hand.
+- The stones' assault is seldom seen at its best: at the gate the eye looks down the road and the bodies fly in from above the picture.
+- Bodies are borrowed: the rider's steed is a stag in a dead coat, what climbs is the root crawler. In the crowd it holds, close up it shows.
+- The great battle is outside: with the grille down much of the fight is seen through bars, and in landscape its far end lies under the strip of the night.
+- With 844x390 the hero stands close above the round button when he holds the gate.
+
+## Wish list (nothing ordered)
+Worded for `tools/meshy/meshy.py`, one at a time, three critics each:
+1. **The Marshal** (44 to 47 credits): "full plate armour of a giant medieval marshal, split open from crown to hip along a ragged seam, hollow and dark inside, the two halves held by torn straps, soot-black steel with rust at the edges, tattered burnt surcoat, A-pose, empty hands".
+2. **The steed** (27): "dead warhorse, skin drawn tight over ribs, torn caparison of faded red cloth, broken barding on neck and chest, standing, legs apart".
+3. **What climbs** (29): "drowned man grown too long, four thin arms, pond weed and mud, swollen pale skin, no eyes, wide jaw, A-pose".

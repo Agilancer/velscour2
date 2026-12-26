@@ -30,6 +30,7 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "Make sure it's a **'2' and not a 'II'**."
 - "Make sure the animations are **SIGNIFICANTLY better** than they were. Make sure you **critic the shit out of these models**!!!" "Excellent 3D art backed by **3 critics who are veteran videogame 3D model editors and animators**."
 - "**NO JANKY LOOKING MODELS ALLOWED!!!**" "**DONT REMOVE IT, FIX IT TIL IT WORKS.**" Nothing is taken out because it failed; it is worked on until it passes.
+- "Work **only on the animations, rigging and poses** of the characters! I want the **3 critics with 30 years experience in videogame model design, model animation, and character art design** to give detailed feedback which you will use to **iterate until they approve**."
 - "Make sure all the **pets** have proper rigging and animations too." "All the spells and abilities top notch."
 - "**Make new stuff or kitbash stuff** to make new areas and additional armor sets! We need **TONS OF CONTENT** too!!!"
 - "An option to add **highlights** around enemies and the player, pets, etc."
@@ -42,11 +43,13 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "Triple check all the architecture and make sure there's **always walls where there should be walls**."
 - "How to make the perfect Diablo style action RPG but still make it **extremely unique** and stands out in the genre with its amazing graphics, gameplay, and unique spells." "Make this game insanely fun **both to play and watch** while auto play."
 - "Make sure the title screen has a new **3D logo** ... Have the 3D model **dripping with blood and gruesome**."
+- "Redesign the title screen a bit. Remove the arms coming up out of the blood, and have **blood dripping from the Velscour 2 models into the pool of blood below**." "If you want to put the arms back in, just make them **look cooler**, especially the one on the left. It looked **floppy and bad**." (So: arms only with real bones, tendons and a task; nothing limp on the title.)
 - "First, build me out a **map of the game** with all the different areas you think should exist."
 - "Be sure to write a length hand off document that explains **EXACTLY how to continue** working on this game." "Make sure you put the **tools and instructions on the repo** as well."
 
 - "Be sure to write **precise** handoff documents and style guides/directives and have them on/baked into the repo so that **every Claude account working on the game does the same consistent work both design and art style wise**." "For character, ability design, level asset design, level texture design, level layout design, etc. **each has a style guide/document/directive**." (They are in `docs/style/`.)
 - "Please **don't use the Star of David**." "**Replace it with a cool new symbol!**" (No six-pointed star anywhere, however it is drawn. The new symbol is the **Nailed Eye**: `M.circle` in `src/render/fx.js`.)
+- "Make sure that brooch is **actually round on the model**." (What is meant to be round, a brooch, a clasp, a buckle, a shield boss, has a round edge in the model, at least 24 corners, not a round picture on a lump.)
 
 If a later message from the owner changes one of these, change it here in the same commit.
 
@@ -287,6 +290,7 @@ What the critics (twenty years each of characters, creatures, technical art) sai
 - **Upper third first.** The camera sees head, shoulders, weapon, cloak. Put the idea there, make it a tenth too big, and leave the rest quiet.
 - **A thing bolted on must grow out of something**: horns out of a plate, a crow on a shoulder, wings out of the back's straps. Same texel density as the body, 24 or more segments on rounds, a bevel, a second tone, a visible root. What hovers is taken for a mistake.
 - **One skin that should be several** is the great fault of generated bodies: boot fused with hem, calf with kilt. `tools/forge/part.sh` runs last on every new body. Look at the legs in the walk and the run afterwards.
+- **Whole at the level the game draws**: `resheet.py --survey`. A phone shows the third level; torn far levels were the other half of what looked "janky" in the foes.
 - **Relief the right way up**: `relief.py --add` after every build. Creases lit inside out look like facets and black slits, and were most of what looked "janky" in the foes.
 - **Faces are looked at from arm's length** in the hall of heroes: eyes level, seams blended by hand, no stains on beard and throat, hair roughness .75 without blue mirror edges.
 - A mannequin in the gear is never the hero. If the first game's identity is lost (headgear, colour, weapon, mood), it is a REJECT however good it looks.
@@ -302,6 +306,11 @@ What the critics (twenty years each of characters, creatures, technical art) sai
 - After the first contact with the ground a body is limp: gravity in world space, limits off, clamped to the floor. On the knees, the lowest point touches the ground in every frame.
 - What a dead hand drops falls with real gravity, one bounce, and lies flat.
 - Long things stay out of a cone of 20 cm round the face for longer than .15 s.
+
+- Both arms flung up and held says nothing: at most two skills of a hero may do it. The greatest skill has the greatest gesture, and the name of a skill is a promise the body keeps.
+- Nothing stands still for longer than .3 s, neither after a hit nor in a beam nor in a whirl.
+- The dead do not stir. What has come down stays where it fell.
+- No hand turns more than 60 degrees from one picture to the next.
 
 ## Cloth
 - Front flaps stop at 25 to 30 degrees, sides and back at 45 to 50. Double the damping you think right. The wind of running pushes back, never up. A tail has at least three bends and comes to rest.

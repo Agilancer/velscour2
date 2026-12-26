@@ -68,7 +68,7 @@ export class Stage {
   }
   /** Move every light, stain and spark on by dt, without drawing. */
   age(dt) {
-    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, this.at.x, this.at.z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); this.hurt *= Math.exp(-3.4 * dt);
+    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, (this.yard || this.at).x, (this.yard || this.at).z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); this.hurt *= Math.exp(-3.4 * dt);
   }
   /** Where the hero is: walls open before them, fire thins before them (surface.js, fx.js), and the mist knows how near the eye is. */
   watch(x, y, z) {

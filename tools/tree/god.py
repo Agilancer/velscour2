@@ -1,6 +1,6 @@
 # Paints the Flayed God that the great tree is nailed to: a relief, built strand by strand (bone, muscle, sinew, feather, iron), then lit.
 # Its limbs lie where the tree's parts lie (src/data/god.js), so the picture and the points always agree. Everything here is our own work: no picture is read in.
-#   python tools/tree/god.py out.webp [width]        1040 wide for a look, 2080 for the game
+#   python tools/tree/god.py out.webp [width]        1040 wide for a look; 4160 for the game (6 GB, 3 minutes): assets/ui/god.webp and its four quarters god_0..3.webp
 import sys, numpy as np
 from scipy import ndimage as nd
 from PIL import Image
@@ -188,3 +188,6 @@ sm = noise((H, W), 210 * k, 6, 33); vig = np.clip(1.15 - np.hypot(X / 610, (Y - 
 depth = np.clip((Zs + 95) / 75, 0, 1)[..., None]; L = L * (.42 + .58 * depth) + back; B = nd.gaussian_filter(np.clip(L - .62, 0, 3), (9 * k, 9 * k, 0)); L = (L + B * .5) * (.35 + .65 * vig)[..., None]
 L = L * .74; O = L * (2.51 * L + .03) / (L * (2.43 * L + .59) + .14); O = np.clip(O, 0, 1) ** (1 / 1.95); g = O.mean(-1, keepdims=True); O = g + (O - g) * .94; O += (np.random.default_rng(2).random((H, W, 1)) - .5) * .018
 Image.fromarray((np.clip(O, 0, 1) * 255).astype(np.uint8)).save(sys.argv[1], quality=86, method=6)
+if W > 2080 and sys.argv[1].endswith('.webp'):                                          # the game's own: one picture without steps in its edges, and four quarters twice as fine for close up (<name>_0..3)
+    a = Image.fromarray((np.clip(O, 0, 1) * 255).astype(np.uint8)); a.resize((W // 2, H // 2), Image.LANCZOS).save(sys.argv[1], quality=84, method=6); s = nd.gaussian_filter(np.clip(O, 0, 1), (1.1, 1.1, 0)); a = Image.fromarray((s * 255).astype(np.uint8))
+    for i in range(4): x, y = i % 2 * W // 2, i // 2 * H // 2; a.crop((x, y, x + W // 2, y + H // 2)).save(sys.argv[1].replace('.webp', f'_{i}.webp'), quality=76, method=6)

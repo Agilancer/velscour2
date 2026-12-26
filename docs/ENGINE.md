@@ -12,7 +12,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | `src/skills` | one book per class: what each skill **looks** like. See [`SKILLS.md`](SKILLS.md) |
 | `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames |
 | `src/data` | classes, skills, foes, items, the world, and `legacy.js`: everything the first game had |
-| `src/ui` | `hud.js`, `title.js`, `worldmap.js`, icons |
+| `src/ui` | `hud.js`, `title.js` (the way in: its own small renderer, thrown away afterwards), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
 | `src/audio` | samples and synthesis; a skill's sound is a `phrase` |
 
 ## Things worth knowing
@@ -35,6 +35,25 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Way finding** (`nav.field`) settles each cell once, about 2 ms. Do not call it every step.
 - **Zoom** is `app.zoomBy(k)` (pinch, wheel, trackpad), kept in the options between .22 and 1.5. **Outlines** are one picture pixel, drawn round the silhouette from a mask (`src/render/outline.js`).
 - **Relief.** Generated models have normal maps with green pointing down, sculpted ones with green pointing up. `assets/models/relief.json` says whose tangents are turned at load (see FORGE.md).
+
+## How a hero moves
+
+One file for each hero, `src/anim/own/<class>.js`: `stance, runPose, gait, moves, tempo, grip2, clips, skills`. Helpers in `own/kit.js`; `poses.js`, `flow.js`, `line.js`, `face.js` belong to a few heroes each. What `skills` names there goes before the machine-made gestures of `src/skills/gestures.js`.
+The order in which `rig.js` works in a step: recording and written keys are mixed → feet are put on the floor → `draw` (the first arm bends so that the second reaches the haft) → `wrist` (see below) → `clearFace`, `roundHead` (what is held goes round the head, never through it), `wrist` again and `aside` (if it is still too near, the whole arm goes aside from the shoulder and the wrist stays as it is) → `clearBody` (the same for trunk and thighs: haft and butt end go round the body, `inside.mjs`; not with two hands on the haft) → `hold` (the second hand) → `offer` (the open palm) → `limp` (the dead sink until something holds them, and then lie still) → `sinew` (the turn of a hand is spread over wrist, elbow and shoulder; where the elbow would be wrung further than skin bears, the upper arm takes the rest, and an arm that must turn over does so in three or four pictures: `elbows.mjs`; foes: `wring`) → `steady`, `whip` (no joint faster than 38 degrees a sixtieth, no hand faster than 52) → `again` (round the head once more, if an arm was held back) → `regrip` (then the second hand once more onto the haft as it is, each part of the arm first its way, then its turn: `hafts.mjs`, `whips.mjs`).
+
+**Wrists.** A pose says where a WEAPON points (`hR`, `hL`), not how the hand lies. `wrist(s)` turns the fist about the haft until it is in line with its forearm. What is missing then is given, in this order, by the weapon lying aslant in the fist (`LEAN`), the wrist (`SIDE`), the forearm (`MOVE`), and last by the direction of the weapon. Where the forearm would be wrung further than a forearm turns (`TURN`), `swivel` lifts or lowers the elbow; the hand stays where it is. `rig.fists` (set in `arms.js`) says what each fist is for: `grip` a haft, `strap` a shield, `free` an open hand, `null` the second hand on a haft. So a pose that asks for the impossible gets the nearest possible one, and `wrists.mjs` counts what is left: 1147 of 1210 movements before this was there, 0 now.
+
+**Grip.** What is held lies IN the fist. `haft(g, y)` in `arms.js` looks for the thickest solid core of a thing at the height of the grip and asks above and below whether it goes on: a haft does, a ribbon, a compass on a string or a cage beside it does not (before, the middle of everything was taken and the shaft stood up to 5 cm beside the hand). `fit()` in `fist.js` then tries bends of the fingers and places of the haft in the palm, and takes the pair that leaves the smallest gap in the ring of palm and fingers; the answer is `rig.close[s]`, by which every finger key of that hand is multiplied, so a pose goes on saying "closed" (`fist(74, 85)`) and a thick club and a thin rapier are both held. The second hand of a two-handed weapon never goes below the end of the haft (`under`). `hafts.mjs` measures all 114 weapons; `bench.mjs rows=fists` shows them. A shield has two straps on its back (`backs.py`); `bars()` finds them and the narrow one is laid in the fist, the broad one over the forearm; a round shield (`DISC`) turns until both fit, one with a top and a bottom keeps its heading. In a quick blow `steady` holds the first arm back, so the haft is not where the second hand was laid: `regrip` (rig.js) lays it on once more, no quicker than an arm is.
+
+**The dead.** `limp()` lays the body down; `cheek()` lays the skull on the floor and turns the face out from under it, 78 degrees of neck and no more. Enemies have a `limp()` of their own in `foes_rig.js`, which measures their skin. In `game/body.js` `letGo` throws what was held outwards, `tumble` lets it fall flat, `shove` pushes it out from under the body as that comes down. `fallen.mjs` measures all of it.
+
+| A clip may carry | |
+|---|---|
+| `ev` | `[[seconds, 'hit' \| 'cast' \| 'draw' \| 'jump' \| 'whoosh' \| 'fall' ...]]`: when the damage falls, the arrow leaves, the body lands |
+| `home` | from this second on the body flows back into its stance. Set by itself for every gesture that is not held |
+| `strain` | from this second on a held beam pushes back at him who holds it: he leans in, gives way, catches himself |
+| `hold`, `full`, `flat`, `gone` | stays at the end; takes the whole body; feet flat; the weapon is out of the hand |
+| `gait.step`, `leap`, `carry` | length of a stride walking and running; how far each arm swings from the shoulder, how far the shoulders turn, how late the forearm follows |
 
 ## Pets and servants
 

@@ -38,6 +38,9 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 ## Interface
 - **S** Orbs, sculpted iron and bone, `Cinzel` and `Grenze Gotisch`: the genre's own furniture, made by us in 3D and photographed. Flat boxes with gold lines were thrown out after the owner said the interface "really needs work".
 - **S** Panels hide the world behind them: readable, and the battery rests.
+- **O** Blood drips from the title into the pool below it. **S** It is alive, not sculpted (`src/ui/bleed.js`): it gathers, sags, lets go, falls straight while the word leans, and the pool is a small wave equation that answers every drop. A stream never reaches the pool whole: a rope that touches the floor reads as a pole on which the name stands.
+- **O** The arms may be on the title only if they are not limp. **S** They have a task: two of them haul the thorned ring down, with a breath before the pull, a catch, a trembling hold and a slow way back. Word, ring, 2, heart and arms each move for themselves (`uPt` in `src/ui/title.js`); one stiff board has no weight.
+- **S** On an upright phone the 2, the ring and the arms stand 1.28 times larger under the same word (`BIG` in `tools/forge/logo.py`): the word fills the width, and below it there is room.
 - **S** Auto-play picks gear, nails and skills unless the player turns *Choose for me* off.
 
 ## Words and papers

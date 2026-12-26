@@ -99,5 +99,7 @@ model → src/data/foes.js (or your land's own file, registered as brood.js is) 
 - [ ] Two deaths, a stagger, a voice you know with your eyes shut
 - [ ] Its own pieces and fluid on the floor
 - [ ] In a pack of six on a phone the hero can still be seen
+- [ ] What is stiff (cage, beam, bells, collar, crown) hangs on one bone: `hold.py`; `webs.mjs` under 400 cm² at the worst moment
+- [ ] `resheet.py --survey`: at most 1% gone at the second level, 2% at the third. The player never sees the finest one
 - [ ] `paint.py`, `skins.py`, `relief.py --check`, `motion.mjs` clean
 - [ ] Three approvals on record

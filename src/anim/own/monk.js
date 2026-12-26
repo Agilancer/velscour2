@@ -1,5 +1,6 @@
 import { O3, act, deed as plain } from './kit.js';
 import { deed } from './flow.js';
+import { made, ramp, line } from './made.js';
 
 // monk: a post driven into the ground: heels under him, back like a wall, the staff laid along the arm behind his shoulder and one open palm before his belly; he moves only when it hurts somebody
 const MO = { aR: [.42, -.90, -.10], fR: [.44, -.74, -.50], hR: [.24, .93, -.28], aL: [.58, -.81, .04], fL: [.26, -.16, .95], hL: [0, .8, .6], hips: [0, -8, 0], spine: [-1, 0, 0], chest: [-3, 4, 0] }, mo = deed(MO, .035), sit = plain(MO), CAT = { root: [-.03, -.22, -.16], kL: [.02, 0, .08], kR: [.05, 0, -.12] }, KNEEL = { root: [0, -.52, .04], kL: [.05, 0, .30], kR: [.05, .05, -.34] }, SIT = { root: [0, -.80, -.14], kL: [.08, .08, .10], kR: [.10, .08, .10] };
@@ -7,6 +8,12 @@ const MO = { aR: [.42, -.90, -.10], fR: [.44, -.74, -.50], hR: [.24, .93, -.28],
 const KICK = (at, mo = 'sword/kick', o = {}) => ({ parts: act(mo, at).parts, full: true, ...o });
 // how he plants himself: drawn back on the hind leg; the left knee forward; both knees wide, as on a horse
 const BACK = { root: [-.05, -.16, -.10], kL: [.03, 0, .10], kR: [.08, 0, -.14] }, BOW = { root: [.03, -.28, .18], kL: [.05, 0, .36], kR: [.06, 0, -.16] }, HORSE = { root: [0, -.32, 0], kL: [.24, 0, .06], kR: [.24, 0, -.04] };
+// a side kick that was thrown once, straight ahead: he stands on its heel and is turned a whole round with the leg out
+const CRANE = made('great/kick2', .92, line([[0, .10], [.17, .50], [.27, .63], [.60, .63], [.74, 1.10], [.92, 1.62]]), (o, t, b) => {
+  const k = ramp(t, .02, .22) * (1 - ramp(t, .70, .92)), w = ramp(t, .20, .29) * (1 - ramp(t, .60, .69)); b.go(o, -.22 * k, 0, -.60 * k);
+  if (w > 0) { const F = [o[60] + .06, o[61] - .04, o[62] + 1.10], N = [-1, .1, 0]; for (let c = 0; c < 3; c++) { o[63 + c] += (F[c] - o[63 + c]) * w; o[71 + c] += (N[c] - o[71 + c]) * w; } }
+  b.turn(o, [0, 360 * ramp(t, .18, .62), 0], [o[66], 0, o[68]]);
+});
 export default {
   stance: { ...MO, neck: O3, head: [3, 4, 0], kL: [.01, 0, .05], kR: [.02, 0, -.03], root: [0, -.05, 0] },
   runPose: { aR: [.40, -.88, -.24], fR: [.36, -.60, -.70], hR: [.16, .60, -.78], aL: [.44, -.86, .26], fL: [.10, -.20, .97], chest: [0, 0, 0] },
@@ -179,12 +186,13 @@ export default {
       [.16, { root: [0, .05, -.04], kL: [.04, .05, .10], kR: [.06, .06, -.04], hips: [-6, -10, 0], spine: [-6, -6, 0], chest: [-10, -14, 0], aL: [.34, .86, .10], fL: [.16, .96, -.10], aR: [.60, -.70, -.40], fR: [.40, -.40, -.80], hR: [.50, .50, -.70] }],
       [.28, { root: [0, -.44, .12], kL: [.20, 0, .24], kR: [.22, 0, -.10], hips: [18, 6, 0], spine: [12, 6, 0], chest: [18, 14, 0], aL: [.16, -.64, .75], fL: [.06, -.50, .86], aR: [.80, .10, -.60], fR: [.70, .30, -.64], hR: [.36, .70, -.60] }, 'l'],
       [.46, { root: [0, -.48, .13], hips: [20, 8, 0], chest: [21, 17, 0], hR: [.34, .76, -.54] }, 'o']], { full: true }),
-    // a crane that turns on one leg with both wings out
-    'Spinning Crane Kick': mo(.92, [[.12, 'whoosh'], [.34, 'cast']], [
-      [.14, { aR: [.70, .10, .40], fR: [.60, .30, .70], hR: [.80, .50, .20], aL: [.80, .20, .30], fL: [.60, .50, .60] }],
-      [.34, { aR: [.96, .20, -.10], fR: [.96, .26, -.10], hR: [.97, .10, -.20], aL: [.96, .24, -.06], fL: [.90, .40, .10] }],
-      [.56, { aR: [.94, .06, .30], fR: [.90, .20, .36], hR: [.90, .30, .30], aL: [.94, .06, .20], fL: [.80, .30, .50] }],
-      [.72, { aR: [.60, -.70, .20], fR: [.50, -.40, .70], hR: [.30, .94, 0], aL: [.70, -.60, .20], fL: [.40, 0, .90] }]], KICK([[0, .75], [.34, 1.08], [.56, 1.30], [.92, 1.85]], 'great/high-spin-attack', { fade: .22, out: .2 })),
+    // a crane that turns on one leg: the heel goes out to the side as high as his hip and stays there a whole round, the staff on the other side of him to keep it up
+    'Spinning Crane Kick': mo(.92, [[.12, 'whoosh'], [.34, 'cast'], [.48, 'whoosh']], [
+      [.14, { aR: [.60, -.40, .50], fR: [.40, .10, .86], hR: [.60, .60, .30], aL: [.60, -.40, .60], fL: [-.30, .30, .90] }],
+      [.28, { aR: [.96, .16, -.10], fR: [.96, .20, -.10], hR: [.60, .76, -.20], aL: [.90, .30, .20], fL: [.70, .60, .30] }],
+      [.44, { aR: [.96, .28, .10], fR: [.94, .34, .06], hR: [.70, .70, .10], aL: [.94, .10, .10], fL: [.90, .24, .30] }],
+      [.60, { aR: [.92, .06, .30], fR: [.90, .20, .36], hR: [.50, .84, .10], aL: [.94, -.06, .20], fL: [.80, .20, .50] }],
+      [.76, { aR: [.60, -.70, .20], fR: [.50, -.40, .70], hR: [.30, .94, 0], aL: [.70, -.60, .20], fL: [.40, 0, .90] }]], { parts: [CRANE], full: true, fade: .10, out: .2 }),
     // hardly a blow: he is there, two fingers, and he has turned away before the other knows it
     'Quivering Palm': mo(1.02, [[.18, 'whoosh'], [.31, 'hit']], [
       [.17, { ...CAT, hips: [0, -20, 0], spine: [0, -8, 0], chest: [-2, -24, 0], aL: [.50, -.40, .40], fL: [-.20, .70, .66], aR: [.60, -.74, -.30], fR: [.40, -.60, -.70], hR: [.30, .20, -.93] }],

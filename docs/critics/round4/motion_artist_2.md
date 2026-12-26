@@ -22,3 +22,21 @@ Works: light on his feet, chest open, winged lance held off the body; the outlin
 5. [should] Twin Thrust .34 to .60 and Spiral Lance .29 to .55: the follow-through stays in the same picture for a quarter of a second → let the lance sink another 10 degrees and start the way back at .45.
 Skills: none senseless. Alike: the landings of Jump, Dragon Dive and Triune Spearfall (same crouch, same lance across the floor on the right).
 
+### totem_master: 8 APPROVE
+Works: the heavy crouch behind the pole, cape like a hill, small idol held out before him: a shaman with something old in his hands, from every side and at any size; he leans on the pole in the walk and carries it like a ram in the run, the sweep and the overhead blow put the whole back into it, and the fall to the knees and on to the face is the best death of the six.
+1. [should] swing1, .28 to .77: he stamps the foot of the pole down and the carved head stays up in the air; from .36 on it is his stance again, so at 120 pixels the first blow of three hardly happens → tip the head of the pole 40 degrees at the target on the stamp (.28), knees 10 cm lower, and hold that lean until .42.
+2. [should] Thunderroot, .80 to 1.40: he stands on one leg for more than half a second, the left foot hangs a hand's breadth above the floor behind him while he pushes with all his weight → set the toes down from .50 on, heel up, 60 cm behind the other foot.
+3. [should] Elemental Totem, Stoneclaw Totem, Earthbind Totem, Council of Elders: from .43 on the same picture, pole planted on his right, head down, crouched, only the depth differs → give each another left hand: idol pressed to the earth, claw raked upward, fist pulled to the belly, idol shown to all four sides.
+4. [should] Grand Pantheon Totem, Ancestral Guardian, Council of Elders, Avatar of Storms: frozen for .33 to .40 s → slow breath and a tremble of 2 degrees in the raised pole.
+Skills: none senseless or broken. Alike: Avatar of Storms and Astral Ascendance (crouch, then both arms spread, pole up on the right, idol out on the left).
+
+### carrion_witch: 8 APPROVE
+Works: hump, crook and hanging lantern: one reads a witch before one sees a detail; the long, low, creeping stride with the lantern held out in front is a character of its own, the crook drags behind her in the run, the lantern swings late and heavy, and lifting it above the head is the clearest spell of the group. The stiff strip between sleeve and hip is gone.
+1. [should] Blood Hex .24 (for .12 s), Withering Hex .40 to .59, Witchlight Zone .10, Blood Moon Hex .15 to .21: the shaft of the crook lies right across mouth and neck and cuts them → keep the right hand 25 cm further out from the shoulder in these keys, or lead the shaft over the crown; Withering Hex first, there it stays for .30 s.
+2. [should] walk and run from the side, stand from her right: a bundle of rags hangs from the back of the shoulder, thick at the top, narrow at the hip and split into fingers at its end: a limp third arm → weight it to the chest and let the cloth chain press it to the back, or shorten it by half.
+3. [should] swing1, .24 to .36, game camera: after the blow the crook lies across the nape like a yoke and its end comes out over the far shoulder → end the sweep with the hand 20 cm lower and further out, the shaft pointing past the hip.
+4. [should] die, 1.38 to 2.42: she ends as one round heap in which neither head nor limb can be found, with stiff black strands standing up from it → let the right arm slide forward along the crook until 1.4 and turn the head out to the side; let the strands sink by 1.9.
+5. [should] stand and walk from behind: the narrow strip at the right hip consists of three pieces with air between them → weight the pieces to one chain, or cut the lower two.
+6. [should] Pandemic, Fly-Blown Fog, Raven Familiar, Grave Moon Rising, Witchlight Zone: they stop in the middle of a crouch or turn, a tenth of a second before the end of the clip there is no way back yet → let the last .15 s move toward the stance.
+Skills: none senseless. Alike: Night Wings, Nevermore, Unkindness, Eclipse of Wings and Locust Swarm (both arms spread, crook up on the right, lantern out on the left); in the last frame of the open wings they cannot be told apart.
+

@@ -43,3 +43,36 @@ Works: the old must is cured: the front strips hang and trail with the thigh in 
 3. [should] Blood Drain 0.39 to 1.57: more than a second in one pose, the head and hips do not move while he drinks → chest swells 6 degrees twice, skull hand closes slowly, front knee gives 5 cm.
 4. [should] die 1.38 to the end: chest and head lie, the rump stays up 40 cm on tucked knees → let the hips roll to his left and sink 20 cm between 1.4 and 1.7.
 5. [should] Bone Armor and Bone Spirit 0.09 to 0.22: the same first fifth of a second (both arms flung up) → Bone Spirit: draw the skull to the mouth instead.
+
+### vampire: 8.5 APPROVE
+Works: a fencer and a lord, and nobody else's body: the long proud stride with the cup carried level, the thrust with the cup held high (swing1 0.19), swing2 that now turns hips, chest and coat with the cut (0.07 to 0.23), swing3 as one full turn that ends in a low lunge with both feet down and the point at the foe; the coat opens like a fan; the last sip in the fall (0.37), then the sword drops from his hand (0.92) and the face stays in sight: four of the five old points are cured. Pool of Communion, Lunge of the Duke, Last Supper, Thousand Thorns and Butcher of Angels are read at one look.
+1. [should] Waltz 0.36 to 2.24: one pose for almost two seconds, sword level, cup up, both feet flat side by side, while the game turns him three times: a statue on a turntable; the heels the pose is meant to lift are not seen to lift → either dance: two steps to a turn, weight from foot to foot, 6 cm rise and fall, hips 15 degrees ahead of the shoulders; or be the figure on a musical box and mean it: up on the toes of one foot, the other foot at the knee, the turn in small ticks.
+2. [should] Bat Swarm 0.24 to 0.45: he thrusts the pommel at the foe, the blade points back past his own hip (the Wizard's gesture with the staff) → turn the blade round in the wrist (180 degrees, 0.12 to 0.22), or let the cup do it: left arm flung forward, sword low behind him.
+3. [should] Eclipse of the House 0.43 to 0.56: the sword hand is behind his back and the blade comes out in front of the belt, as if he had run himself through → sword arm 40 degrees out to the right, point down and back.
+4. [should] die 0.92 to the end: the whole fall takes 0.3 s, then the chest and head stay propped 25 to 30 cm over the floor on the bent right arm, stiff until 2.3 → a knee gives at 0.85, floor at 1.30; the arm slips away at 1.45, shoulder and head sink down by 1.65.
+5. [should] STILL guard 0.07 to 0.26: only the right arm works, the trunk stands upright, the feet do not stir and the cup far out to the left leaves the body open → weight 12 cm back on the rear leg, right shoulder forward (chest 30 degrees), cup drawn in behind the hip.
+6. [should] Claw Wave 0.42 to 0.54: after the hit the arm is wound across the body with the blade behind the head and half his back to the foe; nothing has clawed the ground → end low: right hand at knee height out to the right, chest 30 degrees forward, three rakes with the wrist.
+7. [should] Exsanguinate 0.38 to 0.55 / Undying 0.47 to 0.69: one end pose (sword upright before him, cup forward); Pool of Communion / Undying 0.10 to 0.25 and Thick Blood / Eclipse of the House 0.09 to 0.23: one draw each → Undying: head back, cup to the mouth, sword point on the floor.
+8. [should] Chains of the Host 0.33 to 0.46, The Horror 0.67: the blade lies across his own throat and collar → hand 20 cm lower and further out, point past the shoulder.
+
+## Across all of them
+1. Twins inside one book: the draw is new, but from the hit to the end two skills stand in one pose (necromancer six pairs; wizard, death_knight, dragon_knight and paladin about three each; vampire one). The end pose is what the eye keeps → before a gesture is given out twice, change the end: other foot in front, other height of the hips (at least 20 cm), other line of the weapon (at least 60 degrees).
+2. The wrong end of the weapon at the foe: wizard Lightning Bolt (a must), Glacial Spike, Prism Bolt, Meteor, Singularity Lens; vampire Bat Swarm. All come from gestures made with a stick or an empty hand → a test at the hit: angle between hand-to-tip and the line to the foe; over 90 degrees in anything that shoots or stabs is looked at.
+3. The same gestures go round among the heroes (list below): the knight, the drake's man and the vampire share one breath, the three casters share five. One at a time nobody sees it, in a party of auto-players they do → each class gets its own spine and head on top: wizard stiff and upright, necromancer hunched with the head low, vampire hips forward and chin up, 10 to 15 degrees are enough.
+4. Weapon, shield or cup before the own face, or the blade across the own throat: paladin Crusade, death_knight hurt2 and hurtB and Vampiric Blood, dragon_knight Dragon Heart and Prism Breath, vampire Chains of the Host and The Horror → limit for every clip: nothing held closer than 18 cm to the middle of the head for more than two pictures, unless he drinks.
+5. Long skills hold their breath: Prism Breath, Fire Breath, Blood Drain, Lightning Bolt and Waltz stand for one to two seconds in one pose → anything held longer than 0.6 s needs a slow second movement: chest 4 to 6 degrees, front knee 4 to 5 cm, about one breath a second.
+6. The second hurt is the weakest of the set (wizard, necromancer): arms only, the trunk gives 5 cm and seen from above nothing has hit them → chest first (15 to 20 degrees by 0.08), the arms follow 0.04 to 0.06 s later.
+7. The dead do not lie down to the end: necromancer's rump, vampire's chest on his arm; dragon_knight waits a quarter of a second before he falls → a last settling of 0.2 to 0.3 s after the landing in every death, in which the highest joint sinks by a third.
+8. Better than last time in all six: feet hold the ground (slide 0.01 m/s at most in the walk, 0.04 in the run), no limb turns more than 60 degrees from one frame to the next, trunks take part in the blows, and every walk can be told from the others by its outline.
+
+## Alike
+- paladin Crusade (0.68 to 0.92) / dragon_knight Dragon Heart (0.57 to 0.77) / vampire The Horror (0.46 to 0.77): arm across the chest, then opened low
+- wizard Fire Wall / necromancer Bone Prison and Army of the Dead / vampire Thralls (all 0.58): one knee, weapon to the floor, to the hair
+- wizard Glacial Spike and Prism Bolt / vampire Bat Swarm (0.24 to 0.45): weapon back to front under the shoulder
+- necromancer Blood Nova and Poison Nova / vampire Screech (about 0.50): arms spread
+- wizard Combustion / necromancer Raise Skeleton / vampire Midnight Mass (0.33 to 0.48): arms wide, then the squat
+- wizard Archon Form and Wrath of the Sky / necromancer Revive and Pyre Inquisitor: both hands up
+- wizard Summon Hydra / vampire Coffin Lid (0.50): hands crossed over the head
+- necromancer Skeletal Mage and Skeletal Stormcaller (0.55) / vampire Red Rain (0.57 to 0.78): one arm up, the other at the belt
+- death_knight Anti-Magic Shell / Host of the Damned / Dancing Rune Weapon; dragon_knight True Dragon Form / Elder Red Drake / Draconic Roar: see their blocks
+- Not alike, on purpose looked for: the walks, the runs, the three blows and the deaths of the six; no two of them can be mixed up.

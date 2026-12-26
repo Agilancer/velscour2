@@ -99,15 +99,21 @@ class Hand:
         gset = set(map(tuple, F[cut])); gone = lambda g: np.array([tuple(x) in gset for x in g.tolist()], bool) if len(gset) else np.zeros(len(g), bool); print(s.n, 'sewn:', c, 'rags,', int(cut.sum()), 'hairs cut'); i = np.flatnonzero(mv)
         if len(i) or len(gset): s.rebind(i, W2[i], gone) if len(i) else (s.index(lambda k, q, f: f[~gone(f.astype(int))]), setattr(s, 'F', s.F[~gone(s.F)]), s.write())
         return s
-    def adrift(s, big=250, far=.8, least=5., most=60):
+    @staticmethod
+    def steps():
+        """Poses for a body with rags: the four of stretch.py without the reach, a run, coat tails before and behind, and the deep lunge in which the heavy ones stand."""
+        import stretch as St; X, Z = (1, 0, 0), (0, 0, 1); rv = lambda a, b: ((a / math.hypot(a, b), 0, b / math.hypot(a, b)), math.hypot(a, b)); sk = [f'sk{i}{c}' for i in range(12) for c in 'ab']; P = {q: dict(v) for q, v in St.POSES.items() if q != 'reach'}; P['run'] = dict(thighL=(X, -62), shinL=(X, 80), thighR=(X, 35), shinR=(X, 30)); P['run2'] = dict(thighR=(X, -62), shinR=(X, 80), thighL=(X, 35), shinL=(X, 30)); P['fore'] = {**P['stride'], **{b: (X, 16) for b in sk}}; P['back'] = {**P['astride'], **{b: (X, -14) for b in sk}}; P['lunge'] = dict(thighL=rv(-72, 26), shinL=(X, 66), thighR=rv(40, -30), shinR=(X, 24)); P['lunge2'] = dict(thighR=rv(-72, -26), shinR=(X, 66), thighL=rv(40, 30), shinL=(X, 24)); return P
+    def adrift(s, big=250, far=.8, least=5., most=60, pull=2.2, more=3., fine=1.1):
         """The test is a walk: the body is bent into steps, a run and swinging coat tails. A sliver that is drawn out there to more than twice its length is cut. What then hangs in the air falls off if it is small (under `least` centimetres), and is sewn stiffly to the nearest whole cloth if it is a rag. Whole: `big` triangles or more."""
         import stretch as St
-        X_, B = (1, 0, 0), s.G.body(); n = len(s.W); k = 100 / s.k; sk = [b for b in s.bn if b.startswith('sk') and b[-1] in 'ab']; PO = {q: dict(v) for q, v in St.POSES.items() if q != 'reach'}; PO['run'] = dict(thighL=(X_, -62), shinL=(X_, 80), thighR=(X_, 35), shinR=(X_, 30)); PO['run2'] = dict(thighR=(X_, -62), shinR=(X_, 80), thighL=(X_, 35), shinL=(X_, 30)); PO['fore'] = {**PO['stride'], **{b: (X_, 16) for b in sk}}; PO['back'] = {**PO['astride'], **{b: (X_, -14) for b in sk}}; B['V'] = B['V'][:n]; B['W'] = s.W; X = B['V'] * k; P = [St.bend(B, p) * k for p in PO.values()]; bolt = lambda f: (f >= n).any(1)
+        B = s.G.body(); n = len(s.W); k = 100 / s.k; PO = s.steps(); B['V'] = B['V'][:n]; B['W'] = s.W; X = B['V'] * k; P = [St.bend(B, p) * k for p in PO.values()]; bolt = lambda f: (f >= n).any(1)
         def web(f):
             f = np.asarray(f).astype(int); ok = ~bolt(f); g = f[ok]; o = np.zeros(len(f), bool); E = ((0, 1), (1, 2), (2, 0)); D = lambda V: np.stack([np.linalg.norm(V[g[:, a]] - V[g[:, b]], axis=1) for a, b in E], 1); L0 = D(X); a = .5 * np.linalg.norm(np.cross(X[g[:, 1]] - X[g[:, 0]], X[g[:, 2]] - X[g[:, 0]]), axis=1); z = np.zeros(len(g), bool)
-            for V in P: L = D(V); z |= ((L > L0 * 2.2) & (L - L0 > 3.)).any(1)
-            o[ok] = z & ((a < 1.1) | (a / np.maximum(L0.max(1), 1e-6) < .22)); return o
-        cut = web(s.F); F = s.F[~cut & ~bolt(s.F)]; key = np.unique(np.round(X * 200).astype(int), axis=0, return_inverse=True)[1].ravel(); m = key.max() + 1; f = key[F]; e = np.concatenate([f[:, :2], f[:, 1:]]); lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(m, m)), directed=False)[1][key]; num = np.bincount(lab[F[:, 0]], minlength=lab.max() + 1); used = np.zeros(n, bool); used[F.ravel()] = True; whole = used & (num[lab] >= big); who = np.flatnonzero(whole); T = [cKDTree(V[whole]) for V in (X, *P)]; bad = np.zeros(n, bool); W2 = s.W.copy(); mv = np.zeros(n, bool); c = [0, 0]
+            for V in P: L = D(V); z |= ((L > L0 * pull) & (L - L0 > more)).any(1)
+            o[ok] = z & ((a < fine) | (a / np.maximum(L0.max(1), 1e-6) < .22 * fine / 1.1)); return o
+        cut = web(s.F)
+        if cut.any(): y = X[s.F[cut]].mean(1); print('   where:', [tuple(v) for v in y[np.argsort(-y[:, 1])][:12].round(0).astype(int).tolist()])
+        F = s.F[~cut & ~bolt(s.F)]; key = np.unique(np.round(X * 200).astype(int), axis=0, return_inverse=True)[1].ravel(); m = key.max() + 1; f = key[F]; e = np.concatenate([f[:, :2], f[:, 1:]]); lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(m, m)), directed=False)[1][key]; num = np.bincount(lab[F[:, 0]], minlength=lab.max() + 1); used = np.zeros(n, bool); used[F.ravel()] = True; whole = used & (num[lab] >= big); who = np.flatnonzero(whole); T = [cKDTree(V[whole]) for V in (X, *P)]; bad = np.zeros(n, bool); W2 = s.W.copy(); mv = np.zeros(n, bool); c = [0, 0]
         for q in np.unique(lab[used & ~whole]):
             i = np.flatnonzero((lab == q) & used); gap = [t.query(V[i])[0].min() for t, V in zip(T, (X, *P))]; size = np.ptp(X[i], axis=0).max()
             if max(gap) < far: continue

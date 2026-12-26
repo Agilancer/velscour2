@@ -212,7 +212,7 @@ def dragon_wings(t):
 # ------------------------------------------------------------------------------------------------ the witch's crow
 def crow(t, x=19.0, z=1.0):
     """He sits in her feathers to the ankles, wings folded, head turned to whoever is looking."""
-    k = t.k * .01; X = t.F[t.F.max(1) < len(t.W)]; h = np.nanmedian(hits(t.V, X, [np.array([x + a, 175, z + b]) * k for a, b in ((0, 0), (1.5, 1), (-1.5, 1), (0, -1.5))], [(0, -1, 0)] * 4, far=False)); foot = np.array([x * k, 175 * k - h - .5 * k, z * k]); p = lambda *a: np.array(a, float); turn_ = math.radians(26); look = math.radians(30); L = []
+    k = t.k * .01; X = t.F[t.F.max(1) < len(t.W)]; h = np.nanmedian(hits(t.V, X, [np.array([x + a, 175, z + b]) * k for a, b in ((0, 0), (1.5, 1), (-1.5, 1), (0, -1.5))], [(0, -1, 0)] * 4, far=False)); foot = np.array([x * k, 175 * k - h - 3.0 * k, z * k]); p = lambda *a: np.array(a, float); turn_ = math.radians(26); look = math.radians(30); L = []
     def head(P): P = P.copy(); w = step(P[:, 1], 11.5, 15)[:, None]; c, s = math.cos(look), math.sin(look); Q = P - [0, 0, 5]; return P * (1 - w) + (np.column_stack([Q[:, 0] * c + Q[:, 2] * s, Q[:, 1], -Q[:, 0] * s + Q[:, 2] * c]) + [0, 0, 5]) * w
     path = p([0, 5.6, -11], [0, 6.4, -8.5], [0, 7.3, -5], [0, 8.3, -1.2], [0, 10.0, 2.2], [0, 12.4, 4.2], [0, 14.6, 5.0], [0, 16.4, 5.9], [0, 16.8, 7.5], [0, 16.5, 8.9]); body = tube(path, [.5, 1.9, 3.3, 4.3, 4.35, 3.35, 2.75, 2.75, 2.15, 1.2], 9, up=(1, 0, 0), flat=.92); body = (head(body[0]), body[1], body[2]); beak = tube(p([0, 16.55, 8.3], [0, 16.6, 9.8], [0, 16.2, 11.6], [0, 15.0, 13.1]), [1.25, 1.0, .68, .04], 6, up=(1, 0, 0), flat=1.05); beak = (head(beak[0]), beak[1], beak[2])
     g = np.random.default_rng(3); wings = []

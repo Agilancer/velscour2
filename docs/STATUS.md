@@ -10,7 +10,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 | Part | State |
 |---|---|
 | Twenty classes | All playable, 36 skills each, every one with its own look, gesture and sound (`unique.mjs --all` says 0). Own blows, falls, guards and walks (`src/anim/own/<class>.js`) |
-| Hero models | Critics' round 3 (`critics/round3/`): animator approves 14 of 20, technical art 9, artist 4. **Totem Master, Lancer and Gunner had all three votes**. All twenty repainted and their motion mended since; no critic has seen that yet, round 4 is next |
+| Hero models | Critics' round 4 (`critics/round4/`): artist approves 17 of 20, technical lead 18 of 20 (round 3: 4 and 9). Open there: Death Knight, Dragoon, Slime Lord. The black steps round every outline and the flashing insides of coats are cured for everybody; the paint points that are left are being worked off, then round 5 |
 | Armour | 180 suits of six interchangeable pieces, nine for each class, 61 of them kitbashed (`tools/forge/armourer.py`, `suitbook.py`). Not judged yet |
 | Weapons, shields, off-hands | About 150. One round of critics: 17 of 188 had all three votes |
 | Foes, beasts, pets | All with skeletons and recorded or written motion; every skin cut apart where it was fused. Not judged since |
@@ -28,7 +28,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 
 ## Not done, and known
 
-- **Rule 1 is open** for everything that ships: three heroes of twenty have all three votes; foes, suits, props, areas, pets and spells have not had their round.
+- **Rule 1 is open** for everything that ships: two of the three critics approve 17 and 18 of the twenty heroes, the animator's round is under way; foes, suits, props, areas, pets and spells have not had their round.
 - **Ranger, Necromancer and Dragoon** have neither a signature nor a great stroke of their own yet: rule 3 is broken there, and `unique.mjs` does not notice.
 - 41 of 719 models have more triangles than their guide allows (`paint.py`).
 - Sound has been checked for errors, not by ear. Frame rate has not been measured on a real phone. Whether the page is served has not been seen from here.
@@ -36,7 +36,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 - The aura and totem ring is shared by several classes; `cast.js` does not call `land` for walls.
 - The gatehouse of Herrington Hollow looks ragged where it is cut open for the camera.
 - The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. Siege: designed, its layout written and tested, nothing to be seen yet (`briefs/siege_state.md`). Airship: brief written. Climb, hunt: on the map, not built.
-- The interface is new (sculpted frames, portraits, the living hero in the bag); no critic has seen it yet. On its side, a question can lie across the Rampage counter.
+- The interface is new (sculpted frames, portraits, the living hero in the bag); all fourteen screens have been looked at in three sizes, no critic has seen it yet.
 
 ## Next
 

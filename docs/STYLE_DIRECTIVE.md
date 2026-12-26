@@ -2,6 +2,7 @@
 
 One page for everything a Claude session needs to build **Velscour 2** the way it has been built so far. **Part one** is the directive: what the owner wants, the order of work, how each kind of thing is added, when it is done.
 **Part two** is the style guide: what the game looks, moves, sounds and reads like, with the numbers. **Part three** is what twenty rejected heroes and three rounds of critics taught us.
+**Each craft has its own guide, with numbers, tables and a checklist: [`style/README.md`](style/README.md)** (characters, enemies, animation, abilities, gear, level assets, level textures, level layout, light and colour, gore and effects, interface, sound, words, game design). This page is what they have in common; where it is less exact than the guide, the guide holds. Pictures of the standard: [`look/README.md`](look/README.md).
 How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](HANDOFF.md). The name is always **Velscour 2**, never "II".
 
 - [Part one: the directive](#part-one-the-directive): 1 the owner's words · 2 the game · 3 the order · 4 the method · 5 how each thing is added · 6 done · 7 money and safety
@@ -44,6 +45,8 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "First, build me out a **map of the game** with all the different areas you think should exist."
 - "Be sure to write a length hand off document that explains **EXACTLY how to continue** working on this game." "Make sure you put the **tools and instructions on the repo** as well."
 
+- "Be sure to write **precise** handoff documents and style guides/directives and have them on/baked into the repo so that **every Claude account working on the game does the same consistent work both design and art style wise**." "For character, ability design, level asset design, level texture design, level layout design, etc. **each has a style guide/document/directive**." (They are in `docs/style/`.)
+
 If a later message from the owner changes one of these, change it here in the same commit.
 
 ## 2. What the game is
@@ -82,6 +85,8 @@ Work that does not depend on other work runs side by side (several agents, each 
 A cloud machine has 4 cores: three browsers at once is the limit, and pictures at `q=high` are taken alone.
 
 ## 5. How each thing is added
+
+The steps; what it must look and feel like is in the guide of the craft ([`style/README.md`](style/README.md)).
 
 ### A new area
 1. **Mood** in `src/world/moods.js`: moon, sky, fog, low mist, exposure, tint. Decide the *one* light idea first (part two, "Light").
@@ -132,6 +137,7 @@ Part two, "The interface". Then `node tools/review/ui.js <outdir> size=390x844`,
 | Class | 36 skills, signature, forms; auto-play lives through an area at its level within the pace of the others (`bal.sh`) |
 | Area | 200 seeds walkable; three watched to the end; 60 frames a second on a good phone at `mid`, 30 on an old one at `low` |
 | Screen | 390x844, 844x390, 1280x720; every button 44 px or more; nothing under a notch or a thumb |
+| Anything | the checklist at the end of its guide in `docs/style/`, point by point |
 | Release | all tests, no console errors, a five-minute watch on each phone shape, `STATUS.md` true |
 
 ## 7. Money and safety
@@ -190,7 +196,7 @@ The look has a name: **Grim Nocturne**. A church at three in the morning, after 
 
 - **Read from above.** The camera looks down 52 degrees through a long lens (27°) from 22 metres or more, so everything is drawn almost without perspective, as in the old games. Shoulders, heads, weapons and cloaks are the character; shins are not. Exaggerate the top third by a tenth.
 - One big idea, two supporting ones, then rest for the eye. If everything is detailed, nothing is.
-- Heroes stand 1.75–2.0 m, broad and grounded. Common foes about the same, thinner. Heavies 2.4–3 m. Guardians 4.5 m and over.
+- Heroes stand 1.75–2.0 m, broad and grounded. Common foes about the same, thinner. Heavies 2.4–3 m. Guardians 3 to 4.7 m, a head taller than anything else in the place.
 - **Faces.** Eyes level, both the same size, looking the same way; a jaw, a real nose, lips that close; no melted ears; skin with pores and dirt, not plastic. Every hero's face is checked at arm's length, from the front and both three-quarters. The Paladin's twice.
 - Weapons are 15% bigger than life and have a story: the nail that crucified him, the bell that would not stop.
 

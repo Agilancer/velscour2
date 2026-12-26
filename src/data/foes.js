@@ -1,6 +1,7 @@
 // Who waits in the dark. Numbers are for level 1 and grow with the area (game/unit.js). `do` lists attacks, tried in order: clip, range [least, most],
 // cooldown, and what happens on the clip's hit or cast. Movement and clips: anim/creatures.js. The ten of the Ruined Temple are told in docs/BESTIARY.md.
 import { BROOD } from './brood.js';
+import { VALE } from './vale.js';
 export const FOES = {
   hymn_husk: { name: 'Hymn Husk', hp: 26, dmg: 6, r: .42, speed: 3.3, xp: 6, runs: .55, blood: 1, voice: 'husk', do: [{ clip: ['atk', 'atk2'], range: [0, 1.5], cd: 1.1, hit: { arc: 80, r: 1.8 } }] },
   black_tongue: { name: 'Black Tongue', hp: 46, dmg: 9, r: .45, speed: 2.5, xp: 11, blood: .8, voice: 'wet', do: [{ clip: 'atk', range: [0, 3.6], cd: 2.4, lash: { l: 4.2, w: .5, el: 'shadow', pull: true } }] },
@@ -13,7 +14,7 @@ export const FOES = {
   inward_crown: { name: 'Inward Crown', hp: 105, dmg: 17, r: .55, speed: 4.2, xp: 32, runs: 1, blood: 1.6, voice: 'growl', do: [{ clip: 'leap', range: [3, 8], cd: 5, leap: { r: 1.9, knock: 4 } }, { clip: 'atk2', range: [0, 1.8], cd: 3.4, hit: { arc: 90, r: 2, bleed: true } }, { clip: 'atk', range: [0, 1.8], cd: 1.1, hit: { arc: 100, r: 2 } }] },
   lintel_god: { name: 'The God Under the Lintel', title: 'It holds the roof up. It would like to stop.', hp: 2600, dmg: 34, r: 1.5, speed: 2.0, xp: 900, boss: 1, heavy: 9, blood: 3, voice: 'god', do: [{ clip: 'breathe', range: [2, 11], cd: 13, breath: { l: 10, arc: 42, el: 'shadow' } }, { clip: 'slam', range: [0, 5], cd: 7, slam: { r: 4.4, ahead: 2.8, knock: 9, rocks: 7 } }, { clip: 'atk2', range: [0, 4.6], cd: 4, hit: { arc: 200, r: 5, knock: 7 } }, { clip: 'atk', range: [0, 4.4], cd: 2.6, slam: { r: 2.6, ahead: 3.0, knock: 6 } }] },
 };
-Object.assign(FOES, BROOD);                                                      // the other lands: data/brood.js
+Object.assign(FOES, BROOD, VALE);                                                      // the other lands: data/brood.js
 /** What the marked ones carry. */
 export const MARKS = {
   burning: { name: 'Burning', el: 'fire', dmg: 1.15 }, frozen: { name: 'Hoarfrost', el: 'cold', hp: 1.2 }, storm: { name: 'Stormtouched', el: 'light', dmg: 1.1 }, vampiric: { name: 'Vampiric', el: 'blood', hp: 1.1 }, swift: { name: 'Frenzied', el: 'phys', speed: 1.45, as: 1.35 }, colossal: { name: 'Colossal', el: 'phys', hp: 1.6, dmg: 1.25, scale: 1.22 }, plagued: { name: 'Plagued', el: 'poison', dmg: 1.05 }, haunted: { name: 'Haunted', el: 'shadow', hp: 1.1 },

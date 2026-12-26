@@ -2,6 +2,8 @@
 // recordings (motion.js) with what is theirs laid over it, `do` of cuts (cuts.js): "wind-up+blow@seconds", ~ for the other hand.
 import { cut, splice, take } from './cuts.js';
 import { BROOD } from '../data/brood.js';
+import { VALE } from '../data/vale.js';
+import { VALE_WHO, VALE_DIE } from './vale.js';
 const go = (idle, walk, run, o = {}) => ({ idle, walk: { f: walk }, run: { f: run }, ...o }), ARM = { R: [0, .04, .999] };
 const HOLD = { jet: 1, drain: 1, sweep: 1, whirl: 1, charge: 1, guard: 1 };                    // an attack that goes on: the body holds its shape as long as it lasts
 /** "gather+maul@.6" as a clip whose moment is the attack's. */
@@ -89,12 +91,13 @@ const WHO = {
   snow_blind: [G(1.5, 4.6, { twitch: .5, weave: .12 }), go('beast/idle', 'dead/walk', 'dead/run', { over: { walk: 'beast/walking', w: .55 }, limp: .05, add: { head: [-18, 0, 10] } }), { drift: 'maul+shove@.72', howl: 'roar@.8', atk: '~smash+~rake@.56', atk2: 'claw+~maul@.56' }],
   ice_bride: [G(1.3, 7, { sway: 1.2, bob: .2 }), go('magic/idle3', 'plain/walking', 'magic/run-forward', { rest: .35, add: { neck: [10, 0, 0], head: [8, 0, -8] } }), { spires: 'kneel+uplift@1.05', breath: 'gather+scream@1.0', ice: 'burst+quake@.95', vows: 'crown+twirl@1.0', call: 'exalt@1.05', kiss: 'beckon+gather@.95', icefall: 'flex+exalt@1.05', atk2: 'scoop+~rake@.92', atk: 'veil+~round@.88' }],
 };
+Object.assign(WHO, VALE_WHO); Object.assign(DIE, VALE_DIE);                                       // Thornwood Barrow: anim/vale.js
 const SPELL = { slapback: 'claw', draw: 'nock' };
 export const DEEDS = Object.fromEntries(Object.entries(WHO).map(([k, w]) => [k, w[2]]));
 /** The creature definitions, made from the lines above. `common(k, W, n)` gives a body the wincing, the ways of falling, and the climb out of the ground. */
 export function broodOf(chains, common) {
   const out = {}; Object.entries(WHO).forEach(([k, [gait, moves, does, armed]], n) => {
-    const F = BROOD[k], clips = {}, of = (q) => F.do.find((A) => [A.clip].flat().includes(q)); for (const q in does) clips[q] = deed(does[q].replace(/slapback|draw(?=\+)/g, (x) => SPELL[x]), of(q)); common(k, clips, n);
+    const F = BROOD[k] || VALE[k], clips = {}, of = (q) => F.do.find((A) => [A.clip].flat().includes(q)); for (const q in does) clips[q] = deed(does[q].replace(/slapback|draw(?=\+)/g, (x) => SPELL[x]), of(q)); common(k, clips, n);
     if (DIE[k]) { const [m, a, b, at] = DIE[k], r = .72; clips.die = take(m, a, b, { rate: r, hold: true, full: true, fade: .15, ev: [[.15, 'roar'], [(at - a) * .6 / r, 'quake'], [(at - a) / r, 'boom'], [(at - a) / r + .3, 'quake']] }); }
     out[k] = { gait, moves, stance: { arms: [.36, -.9, .2], fores: [.1, -.5, .85] }, runPose: {}, extra: [], chains, clips, ...(armed ? { weapon: ARM } : {}) };
   }); return out;

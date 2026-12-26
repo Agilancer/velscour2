@@ -6,10 +6,14 @@ It is always written **Velscour 2**, never "II".
 
 Read these before changing anything, in this order. They are binding:
 
+0. New here, or back after a break: the skill **`start`** (`.claude/skills/start/SKILL.md`) is the first quarter of an hour, step by step.
 1. [`docs/STYLE_DIRECTIVE.md`](docs/STYLE_DIRECTIVE.md): the style guide and the directive in one: what the owner asked for, in their words; the order of work; how each kind of thing is added; when it is done; what the game looks, moves, sounds and reads like; what the critics taught us.
 2. [`docs/HANDOFF.md`](docs/HANDOFF.md): how to go on as if nobody had left: the first hour on a new machine or account, the daily commands, every tool, where each part stands, the known faults, the traps.
-3. The one that covers your task: [`FORGE.md`](docs/FORGE.md) (models) · [`SKILLS.md`](docs/SKILLS.md) (how a skill looks) · [`ENGINE.md`](docs/ENGINE.md) (code) · [`SYSTEMS.md`](docs/SYSTEMS.md) (numbers, Nights, Vigil, tree, bodies) · [`RESEARCH.md`](docs/RESEARCH.md) (why) ·
+3. **The style guide of the craft you are about to practise**: [`docs/style/`](docs/style/README.md) has one each for characters, enemies, animation, abilities, gear, level assets, level textures, level layout, light and colour, gore and effects, interface, sound, words, game design. Every one has numbers, tables of who has what, right and wrong, and a checklist. **Open it before you make anything; go through its checklist before you show the result.** What the game looks like today, to hold new work against: [`docs/look/`](docs/look/README.md). Why things are as they are: [`docs/DECISIONS.md`](docs/DECISIONS.md).
+4. The one that covers your task: [`FORGE.md`](docs/FORGE.md) (models) · [`SKILLS.md`](docs/SKILLS.md) (how a skill looks) · [`ENGINE.md`](docs/ENGINE.md) (code) · [`SYSTEMS.md`](docs/SYSTEMS.md) (numbers, Nights, Vigil, tree, bodies) · [`RESEARCH.md`](docs/RESEARCH.md) (why) ·
    [`BESTIARY.md`](docs/BESTIARY.md) (enemies) · [`critics/BRIEF.md`](docs/critics/BRIEF.md) (the three critics) · [`briefs/`](docs/briefs) (briefs for helpers: critics, animator, train) · [`STATUS.md`](docs/STATUS.md) (what is done, what is next).
+
+Ready-made ways of working (they load by themselves): `.claude/skills` has `start`, `new-foe`, `new-land`, `new-scenario`, `new-skill-book`, `new-armour`, `critics-round`, `ui-screen`, `ship`; `.claude/agents` has the three critics.
 
 A fresh machine: `bash tools/setup.sh`. **At the end of every piece of work bring `STATUS.md` and sections 10, 11 and 14 of `HANDOFF.md` up to date**: they are the only memory there is.
 
@@ -31,6 +35,7 @@ A fresh machine: `bash tools/setup.sh`. **At the end of every piece of work brin
 ```bash
 python3 -m http.server 8123                       # from the repo root, then http://localhost:8123
 node tools/tests/syntax.mjs                       # seconds: every module parses, every import exists
+node tools/tests/style.mjs                        # seconds: colours, faces, words, links between the papers, weight
 node tools/tests/world.mjs                        # every area and scenario of the first game has a home
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
 node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any
@@ -38,6 +43,7 @@ node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself
+. tools/meshy/env.sh; $PY tools/tests/paint.py <model>      # is it as dark, dull, rough and light on triangles as its kind? No name: all of them, a minute
 /opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree

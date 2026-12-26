@@ -6,9 +6,10 @@ When something large changes, take the picture again with the command beside it,
 | Picture | Shows | Look for | Made with |
 |---|---|---|---|
 | [`heroes_1.jpg`](heroes_1.jpg), [`heroes_2.jpg`](heroes_2.jpg) | the twenty heroes in their first suit | twenty outlines, one light colour each, dark ground, wear | `tools/review/lineup.js` |
-| [`foes_1.jpg`](foes_1.jpg), [`foes_2.jpg`](foes_2.jpg) | the 63 common kinds, in the order of `src/data/foes.js` | first row: the Ruined Temple, the standard for horror. Later rows are plainer; that is the direction to improve in | `lineup.js` |
-| [`guardians.jpg`](guardians.jpg) | the eleven guardians | one shape nobody forgets | `lineup.js` |
-| [`lands_portrait.jpg`](lands_portrait.jpg) | eleven places on an upright phone | each has its own ground colour, light and air | `tools/review/survey.js` |
+| [`foes_1.jpg`](foes_1.jpg), [`foes_2.jpg`](foes_2.jpg) | 63 of the 69 common kinds, in the order of `src/data/foes.js` (Thornwood Barrow's six are in `barrow.jpg`) | first row: the Ruined Temple, the standard for horror. Later rows are plainer; that is the direction to improve in | `lineup.js` |
+| [`guardians.jpg`](guardians.jpg) | eleven guardians (the twelfth is in `barrow.jpg`) | one shape nobody forgets | `lineup.js` |
+| [`lands_portrait.jpg`](lands_portrait.jpg) | eleven of the twelve places on an upright phone | each has its own ground colour, light and air | `tools/review/survey.js` |
+| [`barrow.jpg`](barrow.jpg) | Thornwood Barrow, the newest place, and its people | a torn wedding gown on thorns; seven bodies made without a single credit (the last figure is the Mourner of the temple, as a neighbour) | `survey.js`, `lineup.js` |
 | [`great_strokes.jpg`](great_strokes.jpg) | for each class: the signature (upper) and the great stroke (lower), at one moment | seventeen classes have a scene of their own; **Ranger, Necromancer and Dragoon still have the old common star** ([`../HANDOFF.md`](../HANDOFF.md), section 11) | `tools/review/skills.js class=<class> skills=signs out=<dir>` |
 | [`interface.jpg`](interface.jpg) | the screens, upright and on their side | iron frames, one red button, free middle | `tools/review/ui.js`, `tools/ui/sheet.py` |
 | [`bands.json`](bands.json) | how dark, dull, rough and heavy approved models of each kind are | the numbers `paint.py` compares with | `. tools/meshy/env.sh; $PY tools/tests/paint.py --write` |

@@ -35,6 +35,7 @@ One line in `src/data/places.js`: `song: { root, mode, beat, lead, often, drone,
 |---|---|---|---|---|
 | gallows_road | 73.4 | fiddle | reed | .46 |
 | weeping_orchard | 82.4 | box | strings | .52 |
+| thornwood_barrow | 65.4 | lyre | reed | .58 |
 | charnel_vaults | 61.7 | bones | choir | .40 |
 | skull_catacombs | 55.0 | horn | choir | .38 |
 | moonlit_necropolis | 69.3 | glass | strings | .60 |
@@ -46,7 +47,7 @@ One line in `src/data/places.js`: `song: { root, mode, beat, lead, often, drone,
 | herrington_hollow | 73.4 | voice | strings | .74 |
 | ruined_temple | | a recording, *stone_room_reverberation* | | |
 
-Leads there are: fiddle, box, bones, horn, glass, organ, drops, steam, anvil, voice. Drones: reed, strings, choir, glow, engine, wind. A new land deserves a new lead: ten lines in `lead()`.
+Leads there are: fiddle, box, lyre, bones, horn, glass, organ, drops, steam, anvil, voice. Drones: reed, strings, choir, glow, engine, wind. A new land deserves a new lead: ten lines in `lead()`.
 Modes are dark (a lowered second or sixth, or whole tones for what is not of this world). `often` .16 to .40: the lead mostly says nothing. A bed of air (`beds`) at .18 to .55 lies under it.
 
 ## Rules

@@ -9,7 +9,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.join(ROOT, 'tools', 'borrow')); import measure
 DIR, BANDS = os.path.join(ROOT, 'assets', 'models'), os.path.join(ROOT, 'docs', 'look', 'bands.json')
 HERO = 'paladin ranger wizard necromancer barbarian dragoon totem_master death_knight arcane_sorcerer carrion_witch bard slime_lord boomerang_knight lancer dragon_knight gunner monk rogue ninja vampire'.split()
-BOSS = 'lintel_god third_pallbearer orchard_skin bone_matron kneeling_reliquary mortheus hollow_abbot spore_bride express_chief hammer_itself ice_bride'.split()
+BOSS = 'lintel_god third_pallbearer orchard_skin bone_matron kneeling_reliquary mortheus hollow_abbot spore_bride express_chief hammer_itself ice_bride barrow_bridegroom'.split()
 MOST = dict(suit=26000, foe=21000, guardian=27000, beast=9000, weapon=8000, person=14000, wall=11000, prop=9000)                    # triangles nobody may go over
 
 

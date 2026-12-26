@@ -3,8 +3,8 @@ Round pieces are cut square, bars lose the empty rows above and below, everythin
 import sys, os
 from PIL import Image, ImageEnhance, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '../../assets/ui/frame'); os.makedirs(OUT, exist_ok=True)
-SIZE = dict(orb_life=(512, 512), orb_mana=(512, 512), ult=(400, 400), mini=(400, 400), seal=(168, 168), slot=(200, 200), panel=(448, 448), card=(240, 240), btn=(300, 100), chip=(240, 80), rule=(720, 96), boss=(1080, 108))
-LIFT = dict(panel=1.12, card=1.15, chip=1.1, mini=1.12)
+SIZE = dict(orb_life=(512, 512), orb_mana=(512, 512), ult=(400, 400), mini=(400, 400), seal=(168, 168), slot=(200, 200), panel=(448, 448), card=(240, 240), btn=(300, 100), chip=(240, 80), rule=(720, 96), boss=(1080, 108), rail=(720, 78), cell=(168, 168), tag=(480, 96), link=(48, 96), place=(132, 132), nub=(108, 108))
+LIFT = dict(panel=1.12, card=1.15, chip=1.1, tag=1.15, cell=1.1, mini=1.12)
 total = 0
 for n, s in SIZE.items():
     f = os.path.join(sys.argv[1], n + '.png')

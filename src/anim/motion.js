@@ -37,8 +37,10 @@ export function sample(m, t, o) {
 export function perform(C, t, o, x, m) {
   const L = C.parts; let i = 0; while (i < L.length - 1 && t >= L[i].t1) i++; if (m && m.i !== i) { m.i = i; m.on.fill(0); } const p = L[i]; if (!(p.m ||= move(p.mo))) return false; const at = (q, u) => Math.min(q.till ?? q.m.dur, q.from + Math.max(0, u - q.t0) * q.rate); sample(p.m, at(p, t), o);
   if (p.mix && t < p.t0 + p.mix && i) { const q = L[i - 1]; if (q.m ||= move(q.mo)) { const w = 1 - (t - p.t0) / p.mix; const e = w * w * (3 - 2 * w); blend(o, sample(q.m, at(q, t), x), e, e, m); } }
-  if (C.flat) { const l = Math.max(0, Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7])); o[P + 1] -= l; o[P + 4] -= l; o[P + 7] -= l; } return true;
+  if (C.flat) { const l = Math.max(0, Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7])); o[P + 1] -= l; o[P + 4] -= l; o[P + 7] -= l; } if (C.turn) spin(o, C.turn, t); return true;
 }
+/** The whole of a recorded pose turned about the vertical through where it stands, feet and all. K: [second, degrees to its left]...: so that a blow that was struck past a camera lands on the one in front (own_foes.js). */
+function spin(o, K, t) { let i = 0; while (i < K.length - 1 && t >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], u = b ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0, d = (a[1] + (b ? (b[1] - a[1]) * u * u * (3 - 2 * u) : 0)) * Math.PI / 180; if (!d) return; const c = Math.cos(d), s = Math.sin(d), q = Math.sin(d / 2), w = Math.cos(d / 2); for (let k = 0; k < N * 4; k += 4) { const x = o[k], y = o[k + 1], z = o[k + 2], v = o[k + 3]; o[k] = w * x + q * z; o[k + 1] = w * y + q * v; o[k + 2] = w * z - q * x; o[k + 3] = w * v - q * y; } for (const k of [P, P + 3, P + 6, KN, KN + 3]) { const x = o[k], z = o[k + 2]; o[k] = x * c + z * s; o[k + 2] = z * c - x * s; } }
 /** What a blend must remember: which way round each limb is on its way. Two poses that pass the half-turn against one another would whip round otherwise. */
 export const memory = (n = N) => ({ q: new Float64Array(n * 4), on: new Uint8Array(n) });
 /** Turn a (at i) towards b (at j) by w, at an even pace, the way it was already going (k: whose turn, in m; up: what it hangs from, whose way it takes when it sets out). */

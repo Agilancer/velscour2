@@ -1,5 +1,7 @@
 # The animator's bench: what is cured, what is open, how to go on
 
+> **Out of date since round 5 of the critics.** All twenty heroes have been animated again since; where they stand is in HANDOFF 10.2 and `docs/critics/round5`. Kept for what it says about shared code and traps.
+
 Work: the points about **movement** from round three (`docs/critics/round3/heroes_animator.md`) on the twenty heroes, the bow and its string, what dead hands drop, two enemies with a jump cut.
 **No critic has seen this state.** What is written here was measured in the running rig or looked at in pictures of the game's renderer, and it says which. The next step is a new round: `node tools/review/judge.js <outdir> <class>… clips=walk,run,swing1,swing2,swing3,cast,throw,guard,hurt,hurtB,hurtL,hurtR,die`, then `docs/critics/BRIEF.md`.
 

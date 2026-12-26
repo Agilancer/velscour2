@@ -17,6 +17,7 @@ The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the 
 | Smallest blow | shoulders turn 12 degrees, hips 5, the front foot takes part |
 | Arms in the walk | swing 8 to 15 degrees over the held pose; a shield arm does not pump |
 | Any joint | under 60 degrees from one picture to the next at 30 a second (`motion.mjs` counts the turns over it) |
+| A hand against its forearm | bent towards palm or back at most 70 degrees, towards thumb or little finger 30, the forearm wrung against the hand 45 (`wrists.mjs`, must be 0). Fist, wrist and forearm read as one line; what is held may lie aslant in the fist, a real one does too |
 | Out of the face | nothing long inside a cone of 20 cm round the face for more than .15 s |
 | Idle | breath 3.5 to 6 s; every 6 to 12 s something small that only this one does |
 | Hurt | .25 to .5 s, never breaks an attack that has been told; four directions |
@@ -50,10 +51,12 @@ Recorded motion (`assets/motion/*.bin`) for weight and walks; keys over it for t
 ```bash
 node tools/review/judge.js /tmp/look paladin clips=swing1,swing2,swing3     # eight moments of each, with times
 node tools/review/film.js  /tmp/look wolf "walk:.25,run@:.5,swing1:.3"      # a strip
+node tools/review/bench.mjs /tmp/look paladin rows=hands                    # both hands from near by: standing, going, in every blow
+node tools/tests/wrists.mjs; node tools/tests/twins.mjs; node tools/tests/faces.mjs     # broken wrists; skills that look alike; a weapon in the face
 node tools/tests/motion.mjs; node tools/tests/grips.js; node tools/tests/webs.mjs; node tools/tests/pets.mjs only=wolf
 ```
 
-Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); what is open: [`../briefs/animator_state.md`](../briefs/animator_state.md).
+Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); where the heroes stand: HANDOFF 10.2 and the last round in [`../critics`](../critics).
 
 ## Right and wrong
 
@@ -67,8 +70,9 @@ Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); wh
 ## Checklist
 
 - [ ] Eight moments of every clip looked at from the game camera; the hip leads, the feet hold
+- [ ] **Both hands enlarged, in the stance and in every blow** (`rows=hands`): no bent wrist, the fist closes round what it holds, the elbow goes where an elbow goes. In round 4 the makers and all three critics missed that nearly every wrist was broken; the owner saw it at first sight
 - [ ] Contact picture alone tells what was hit and how hard
 - [ ] Walk forward, back, left, right, and the turn; at walking and at running speed
 - [ ] The three heaviest suits of the class: nothing goes through the body
 - [ ] The corpse: on the floor, not in it, not over it, from two sides
-- [ ] `unique.mjs --all` 0, `motion.mjs` no more turns over 60 than before, `grips.js` 0 wrong
+- [ ] `unique.mjs --all` 0, `wrists.mjs` 0, `twins.mjs` 0, `motion.mjs` no more turns over 60 than before, `grips.js` 0 wrong

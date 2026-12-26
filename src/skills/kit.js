@@ -40,6 +40,8 @@ export class Show {
   /** Everything of this show that has no end of its own ends now. */
   end(out = .35) { for (const [s, k] of this.own) s.remove(k, out); this.own.length = 0; this.over = true; }
   after(t, f) { this.G.after(t, f); } during(t, f, d) { this.G.during(t, f, d); } every(t, n, f, d) { this.G.every(t, n, f, d); }
+  /** A clock that goes with the game and not with the picture. A great stroke holds time back, but forms count real seconds: whatever has to be ready at the blow reads this one. t seconds, over once `sec` have passed; it goes on for `more`. */
+  clock(sec, more = 0) { const C = { t: 0, over: false }; this.during(sec + more, (dt, t) => { C.t = t; C.over = t >= sec; }, () => { C.t = sec + more; C.over = true; }); return C; }
 
   // ---- parts. o.p picks another pair of the palette.
   /** A solid: see render/shapes.js and render/forms.js for its names, matters and manners. */

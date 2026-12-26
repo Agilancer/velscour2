@@ -35,6 +35,7 @@ function compile(clip, rig) {
   return { ...clip, dur: clip.dur || clip.keys[clip.keys.length - 1][0], tracks: tr, ev: clip.ev || [] };
 }
 
+const GRIP = 8;                                                        // a second hand lets go and takes hold again within an eighth of a second, never from one picture to the next
 export class Rig {
   /** inst from glb.instance(); def from creatures.js */
   constructor(inst, def, model) {
@@ -252,9 +253,9 @@ export class Rig {
       if (sj >= 0) this.dangle(this.spr[sj], i, p, dt, st, cy, sy, sc, ft);
       if (p < 0) for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; else qMul(wq, q, wq, p * 4, lq, q);
     }
-    if (this.holds) for (const h of this.holds) if (h.pull) this.draw(h);
+    if (this.holds) for (const h of this.holds) if (h.pull) this.draw(h, dt);
     if (this.shy) for (const h of this.shy) { this.clearFace(h, dt); this.roundHead(h, dt); }
-    if (this.holds) for (const h of this.holds) this.hold(h);
+    if (this.holds) for (const h of this.holds) this.hold(h, dt);
     if (this.palm) this.offer(this.palm);
     const F = this.fell = this.falling(), top = this.layers[this.layers.length - 1], down = top && top.hold && top.out === null && top.name?.startsWith('die') && this.leg.L !== undefined && !this.def.quad ? clamp(top.t / .35 - .4) : 0; if (F || down || this.sink) this.limp(F, dt, down);
     this.wdt = dt; this.wring('L'); this.wring('R'); this.steady(dt);
@@ -265,18 +266,18 @@ export class Rig {
   }
 
   /** The haft is too far for the second hand: the first one bends until both reach. But a weapon flung wide is not hauled back across the chest for it, then the second hand lets go. */
-  draw(h) {
+  draw(h, dt = 0) {
     const { wp, wq, lq, par, id } = this, A = this.armR[h.s], o = h.s === 'L' ? 'R' : 'L', B = this.armR[o]; if (!A || !B || !(h.w > .01)) return; const a = id['arm' + h.s], f = id['fore' + h.s], sg = h.s === 'L' ? 1 : -1, O = h.o ||= new Float64Array(3), J = h.j ||= new Float64Array(16); h.at(O);
     const len = Math.hypot(A.hip[0] - A.ik.f[0], A.hip[1] - A.ik.f[1], A.hip[2] - A.ik.f[2]), dx = O[0] - wp[f * 3], dy = O[1] - wp[f * 3 + 1], dz = O[2] - wp[f * 3 + 2], L = Math.hypot(dx, dy, dz) || 1; O[0] -= dx / L * len * .8; O[1] -= dy / L * len * .8; O[2] -= dz / L * len * .8;
-    const max = (A.ik.l1 + A.ik.l2) * .965, ex = O[0] - wp[a * 3], ey = O[1] - wp[a * 3 + 1], ez = O[2] - wp[a * 3 + 2], d = Math.hypot(ex, ey, ez), over = d - max; if (over <= 0) return; const k = over / d * 1.06 * h.w * (1 - clamp((over - .16) / .16)); if (k < 1e-4) return;
+    const max = (A.ik.l1 + A.ik.l2) * .965, ex = O[0] - wp[a * 3], ey = O[1] - wp[a * 3 + 1], ez = O[2] - wp[a * 3 + 2], d = Math.hypot(ex, ey, ez), over = d - max; const k1 = over <= 0 ? 0 : over / d * 1.06 * h.w * (1 - clamp((over - .16) / .16)), k0 = h.k ?? k1, k = h.k = dt > 0 ? k0 + clamp((k1 - k0) / (GRIP * .3 * dt), -1, 1) * GRIP * .3 * dt : k1; if (k < 1e-4) return;
     const j = id['hand' + o], u = id['arm' + o], e = id['fore' + o], keep = [wq[j * 4], wq[j * 4 + 1], wq[j * 4 + 2], wq[j * 4 + 3]]; this.reach(J, 0, B.ik, wp[u * 3], wp[u * 3 + 1], wp[u * 3 + 2], wp[j * 3] - ex * k, wp[j * 3 + 1] - ey * k, wp[j * 3 + 2] - ez * k, -sg * .75, -.8, -.25);
     for (let c = 0; c < 4; c++) wq[u * 4 + c] = J[c]; qInvMul(lq, u * 4, wq, par[u] * 4, wq, u * 4); this.follow(u); for (let c = 0; c < 4; c++) wq[e * 4 + c] = J[4 + c]; qInvMul(lq, e * 4, wq, par[e] * 4, wq, e * 4); this.follow(e); for (let c = 0; c < 4; c++) wq[j * 4 + c] = keep[c]; qInvMul(lq, j * 4, wq, par[j] * 4, wq, j * 4); this.follow(j);
   }
   /** A second hand on something: bends the arm so that the palm meets a point (creature's frame), after everything else is posed. h: {s: 'L'|'R', at(out) fills x y z, w: 0..1, dir: which way the fingers lie, or none} */
-  hold(h) {
+  hold(h, dt = 0) {
     const { wp, wq, lq, rp, par, id } = this, A = this.armR[h.s]; if (!A || !(h.w > .01)) return; const a = id['arm' + h.s], f = id['fore' + h.s], b = id['hand' + h.s], p = par[a], sg = h.s === 'L' ? 1 : -1, O = h.o ||= new Float64Array(3), J = h.j ||= new Float64Array(16); h.at(O);
     const pl = [A.hip[0] - A.ik.f[0], A.hip[1] - A.ik.f[1], A.hip[2] - A.ik.f[2]], len = Math.hypot(...pl); let dx = O[0] - wp[f * 3], dy = O[1] - wp[f * 3 + 1], dz = O[2] - wp[f * 3 + 2]; const L = Math.hypot(dx, dy, dz) || 1; O[0] -= dx / L * len * .8; O[1] -= dy / L * len * .8; O[2] -= dz / L * len * .8;         // the wrist stops short of the grip
-    let W = h.w; if (h.pull) { const d = Math.hypot(O[0] - wp[a * 3], O[1] - wp[a * 3 + 1], O[2] - wp[a * 3 + 2]) - (A.ik.l1 + A.ik.l2) * .965; W *= 1 - clamp((d - .05) / .14); if (W < .01) return; }          // what cannot be reached is let go
+    let W = h.w; if (h.pull) { const d = Math.hypot(O[0] - wp[a * 3], O[1] - wp[a * 3 + 1], O[2] - wp[a * 3 + 2]) - (A.ik.l1 + A.ik.l2) * .965; W *= 1 - clamp((d - .05) / .14); const m = GRIP * dt, w0 = h.W ?? W; W = h.W = dt > 0 ? w0 + clamp(W - w0, -m, m) : W; if (W < .01) return; }          // what cannot be reached is let go
     this.reach(J, 0, A.ik, wp[a * 3], wp[a * 3 + 1], wp[a * 3 + 2], O[0], O[1], O[2], sg * .75, -.8, -.25);
     if (h.axis && h.v) {                                                                                  // the hollow of the fist on the haft, the thumb towards its head: the hand turns first, then the wrist goes where that wants it
       const u = h.axis(), G = this.rw, r = h.r ||= [0, 1, 2].map((c) => G[id['fing' + h.s] * 3 + c] - G[b * 3 + c]), d0 = h.d0 ||= [0, 1, 2].map((c) => G[b * 3 + c] - G[f * 3 + c]), at = [0, 0, 0]; h.at(at);
@@ -320,6 +321,17 @@ export class Rig {
   steady(dt) {
     const { lq, n } = this, H = this.held ||= new Float64Array(n * 4), was = this.heldOn; this.heldOn = true; if (!was || !(dt > 0)) { H.set(lq); return; } const most = Math.cos(Math.min(1.4, 40 * Math.min(dt, .05)) / 2);
     for (let i = 0; i < n; i++) { if (this.sprOf[i] >= 0) continue; const q = i * 4; let d = H[q] * lq[q] + H[q + 1] * lq[q + 1] + H[q + 2] * lq[q + 2] + H[q + 3] * lq[q + 3]; const sg = d < 0 ? -1 : 1; d *= sg; if (d < most) { const a = Math.acos(Math.min(1, d)), b = Math.acos(most), sn = Math.sin(a), k0 = Math.sin(a - b) / sn, k1 = Math.sin(b) / sn * sg; for (let c = 0; c < 4; c++) lq[q + c] = H[q + c] * k0 + lq[q + c] * k1; } for (let c = 0; c < 4; c++) H[q + c] = lq[q + c]; }
+    if (!this.def.quad) { this.whip('L', dt); this.whip('R', dt); }
+  }
+  /** Shoulder, elbow and wrist each within their limit still add up to a whip: the forearm and the hand as a whole, seen from the chest, are held to 52 degrees a sixtieth. */
+  whip(s, dt) {
+    const { lq, par, id, held: H } = this, a = id['arm' + s], f = id['fore' + s], b = id['hand' + s]; if (a === undefined || f === undefined || b === undefined || this.chestI === undefined) return; const M = this.lash ||= { L: null, R: null }, old = M[s], W = M[s] ||= new Float64Array(8), half = Math.min(1.5, 54 * Math.min(dt, .05)) / 2, most = Math.cos(half);
+    qSet(T, 20, lq[a * 4], lq[a * 4 + 1], lq[a * 4 + 2], lq[a * 4 + 3]); for (let i = par[a], g = 0; i >= 0 && i !== this.chestI && g < 4; i = par[i], g++) { qMul(T, 24, lq, i * 4, T, 20); for (let c = 0; c < 4; c++) T[20 + c] = T[24 + c]; }
+    for (let j = 0; j < 2; j++) {
+      const q = (j ? b : f) * 4, o = j * 4; qMul(T, 24, T, 20, lq, q); let d = 0; if (old) for (let c = 0; c < 4; c++) d += W[o + c] * T[24 + c]; const sg = d < 0 ? -1 : 1; d = Math.min(1, d * sg);
+      if (old && d < most) { const an = Math.acos(d), sn = Math.sin(an), k0 = Math.sin(an - half) / sn, k1 = Math.sin(half) / sn * sg; for (let c = 0; c < 4; c++) T[24 + c] = W[o + c] * k0 + T[24 + c] * k1; qInvMul(T, 28, T, 20, T, 24); for (let c = 0; c < 4; c++) H[q + c] = lq[q + c] = T[28 + c]; }
+      for (let c = 0; c < 4; c++) W[o + c] = T[20 + c] = T[24 + c];
+    }
   }
   wring(s) {
     const { lq, rp, id } = this, b = id['hand' + s], f = id['fore' + s], a = id['arm' + s]; if (b === undefined || a === undefined || this.def.quad) return; const W = this.wrung ||= { L: [0, 0], R: [0, 0] }, w = W[s], unit = (i) => { const x = rp[i * 3], y = rp[i * 3 + 1], z = rp[i * 3 + 2], l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; }, D = (this.ax ||= {})[s] ||= [unit(b), unit(f)];

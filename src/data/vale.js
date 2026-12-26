@@ -23,7 +23,7 @@ Object.assign(VALE, {
   kobold_digger: foe('Kobold Digger', 60, 12, .44, 3.2, 20, 'kobold', { runs: .8, blood: .9 }, [strike('dig', 2.6, 11, 7.5, 'burrow', { v: 8.5, r: 1.7 }), blow('atk', 2.2, 80, 1.4, { bleed: true }), blow('atk2', 2.2, 60, 2.3, { knock: 3 })]),
   lost_pilgrim: foe('Lost Pilgrim', 88, 11, .44, 2, 21, 'pilgrim', { blood: .6 }, [strike('light', 2, 11, 8.5, 'wisp', { n: 2, v: 3.5, dur: 5.5, r: 1.35 }), blow('atk', 2.5, 100, 2), blow('atk2', 2.4, 150, 3, { knock: 5 })]),
   den_mother: foe('Den Mother', 235, 21, .82, 3.3, 50, 'mother', { heavy: 1, runs: 1, blood: 1.6 }, [strike('hunt', 1, 14, 11, 'hunt', { r: 17, l: 9, n: 2, of: ['moor_wolf'] }), leap('pounce', 3.2, 7.5, 7.5, 1.9, 7), blow('atk2', 2.7, 90, 3, { bleed: true, knock: 4 }), blow('atk', 2.9, 130, 1.9, { bleed: true })]),
-  old_tuskfather: foe('Old Tuskfather', 3500, 34, 1.45, 2.6, 960, 'tusk', { title: 'Seven parishes have hunted him. He has brought three of the hunters back.', boss: 1, heavy: 9, blood: 3, glow: ['blood', .3] }, [
+  old_tuskfather: foe('Old Tuskfather', 4400, 34, 1.45, 2.6, 960, 'tusk', { title: 'Seven parishes have hunted him. He has brought three of the hunters back.', boss: 1, heavy: 9, blood: 3, glow: ['blood', .3] }, [
     strike('ridden', 1, 16, 8.5, 'spearfall', { n: 4, r: 1.15, prop: 'v_boarspear' }, { below: .33 }), strike('plough', 2, 13, 9, 'plough', { l: 12, n: 9, r: 1.25, stay: 3.6 }, { below: .66 }), strike('charge', 3.4, 22, 9.5, 'stampede', { v: 14, l: 26, w: 1.5, stun: 2.7 }), strike('kick', 0, 3, 6.5, 'backhoof', { r: 3.4, arc: 100 }),
     { clip: 'atk2', range: [0, 3.4], cd: 4.8, slam: { r: 2.9, ahead: 2, knock: 7 } }, blow('atk', 4.6, 120, 2.6, { knock: 7, bleed: true })]),
 });

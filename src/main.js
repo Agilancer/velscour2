@@ -12,6 +12,7 @@ import { ultIcon, faceIcon } from './ui/icons.js';
 import { rng, clamp, lerp, sstep } from './core/math.js';
 import { Title } from './ui/title.js';
 import { PLACES, WAY, onward, open, placeOf, fallen } from './data/places.js';
+import { leaving } from './game/trade.js';
 
 const $ = (s, e = document) => e.querySelector(s), KEY = 'velscour2.1', Q = new URLSearchParams(location.search), wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 const store = (() => { let d; try { d = JSON.parse(localStorage.getItem(KEY)); } catch { /* private mode */ } return d && d.heroes ? d : { last: 'paladin', heroes: {}, opts: {} }; })();
@@ -47,7 +48,7 @@ class App {
   /** To another place: through the portal a guardian leaves behind, or straight across the map. */
   async travel(id, late = 0) { const G = this.G, s = G.hero.save, P = PLACES[id]; if (this.going || !P) return; this.going = true; s.at = id; s.depth = 1 + Object.values(fallen(s)).reduce((a, b) => a + b, 0); s.flasks = Math.max(3, s.flasks); this.keep(); this.hud.fade(true, P.name); await wait(.7); G.live = false; G.late = late; await G.load(s, {}); G.late = 0; G.live = true; this.audio.land(G.place); this.audio.music('land'); this.hud.bind(G); await wait(.25); this.hud.fade(false); this.going = false; this.arrive(); }
   pause(on, view) { this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
-  worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; import('./ui/worldmap.js').then((m) => { m.openWorldMap(host, { here, area: here, onClose: close, shut: (id) => (!PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First clear ${PLACES[WAY[WAY.indexOf(id) - 1]].name.replace(/^The /, 'the ')}`), onTravel: (id) => { close(); this.travel(id); } }); }); }
+  worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? leaving(s) : onward(here); import('./ui/worldmap.js').then((m) => { m.openWorldMap(host, { here, area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || PLACES[id].town ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => (!PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First clear ${PLACES[WAY[WAY.indexOf(id) - 1]].name.replace(/^The /, 'the ')}`), onTravel: (id) => { close(); this.travel(id); } }); }); }
   // ------------------------------------------------------------------------------------------- camera moods
   /** Portrait light for the hall and the doll: high and warm from the camera's left, a colder edge from behind. */
   lamps(on) { const L = this.stage.lights, h = on === 'shop' ? this.G.town.tagged : this.G.hero; for (const l of this.lit || []) L.remove(l); this.lit = null; if (!on || !h) return; const y = this.stage.yaw, f = (a, d, e) => ({ x: h.x + Math.sin(y + a) * d, y: e, z: h.z + Math.cos(y + a) * d, halo: 0 }); this.lit = [L.add({ ...f(-.62, 2.5, 2.9), r: 6.5, c: [1, .80, .56], p: 26, flick: .08 }), L.add({ ...f(.85, 2.7, 1.5), r: 5.5, c: [1, .62, .36], p: 9, flick: .12 }), L.add({ ...f(2.7, 2.2, 2.7), r: 5, c: [.45, .62, 1], p: 16 })]; }

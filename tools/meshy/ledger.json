@@ -2719,7 +2719,7 @@
    "status": "SUCCEEDED"
   }
  },
- "l_amulet": {
+ "l_mana_flask": {
   "model": {
    "credits": 15,
    "id": "01a2ab42-76d7-7416-8432-57ec9be1512f",
@@ -2740,7 +2740,7 @@
    "status": "SUCCEEDED"
   }
  },
- "l_mana_flask": {
+ "l_amulet": {
   "model": {
    "credits": 15,
    "id": "01a2ab42-76bf-72dd-8540-2581965bbc06",

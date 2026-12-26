@@ -1,6 +1,6 @@
 // The Reckoning: nine small debts to be settled in a place, three by three. A row paid in full, any way it runs, pays back; all nine pay back well.
 import { makeItem } from '../data/items.js';
-import { xpFor, TOP } from '../data/scale.js';
+import { xpFor, TOP, goldOf, short } from '../data/scale.js';
 
 /** [id, what it says (# is the number), how many, the event, whether this one counts (what it is about, the game), how much it adds] · lvl: not before this night or level */
 export const DEBTS = [
@@ -10,7 +10,15 @@ export const DEBTS = [
   ['last', 'Call the last blow # times', 2, 'execute'], ['candle', 'Light # black candles', 3, 'candle', (n, G, d) => { d.n = Math.max(d.n, n); return 0; }], ['horns', 'Let something in', 1, 'possess'], ['guest', 'Kill # while it is in you', 20, 'kill', (o, G) => G.hero.possessed > 0], ['ult', 'Strike the great stroke # times', 2, 'ult'], ['many', 'Hit # with one great stroke', 6, 'ultend', (n, G, d) => { d.n = Math.max(d.n, n); return 0; }], ['sig', 'Use your signature # times', 8, 'sig'],
   ['throw', 'Throw # of them', 3, 'hand'], ['bet', 'Win a bet', 1, 'betwon'], ['god', 'Kill the guardian', 1, 'boss'], ['break', 'Break the guardian', 1, 'break'], ['parry', 'Turn its blow aside', 1, 'parry'], ['fast', 'Kill the guardian in 80 seconds', 1, 'boss', (o) => o.sec <= 80], ['nodie', 'Reach the guardian without dying', 1, 'bossup', (o, G, d, R) => !R.fell], ['dry', 'Drink nothing before the guardian', 1, 'bossup', (o, G, d, R) => !R.drank], ['find', 'Find something rare', 1, 'item', (it) => it.q >= 3], ['worn', 'Wear # better things', 2, 'item', (it) => it.worn], ['gold', 'Pick up # heaps of gold', 14, 'gold'], ['maw', 'Feed a chest, and be thanked', 1, 'maw', (n) => n > 1],
 ];
-const BY = Object.fromEntries(DEBTS.map((d) => [d[0], d])), ROWS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const BY = Object.fromEntries(DEBTS.map((d) => [d[0], d]));
+/** How the ones are done that a hero does not do by simply fighting on. */
+const HOW = {
+  kill2: 'They must all die within a moment of each other.', close: 'Your life below four tenths, and still killing.', full: 'Five seconds without being hit before each of them.', ally: 'What you raise, call or tame must strike the last blow.', streak: 'Never more than a second and a half between two dead.',
+  souls: 'Pale faces rise from the dead. Draw a finger through them.', chain: 'One long stroke of the finger, through six of them.', vermin: 'Small things run across the picture. Tap them.', pet: 'Cats and the pale doe are not hunted. Tap one that comes by.', urns: 'Pots, crates and barrels break when somebody fights beside them.', chest: 'They stand off the straight way. Auto-play goes to them.', pray: 'There is a shrine somewhere here. Walk to it.',
+  last: 'A marked one goes down on its knees. Tap it.', candle: 'Black candles stand along the way. Tap them.', horns: 'The crown fills with the dead. When it is full, something asks.', guest: 'Let something in first. It stays for some twenty seconds.', ult: 'It fills with kills. Tap it, or leave it to auto-play.', many: 'Strike when they stand close together.', sig: 'It fills as you fight, and goes off by itself.', throw: 'Press on an enemy, drag it, let go. The dead pay for each throw.',
+  bet: 'The Bookmaker comes before some of the fights.', break: 'Strike it and turn its blows until the bar under its life is full.', parry: 'Tap the guardian as the ring closes on it.', fast: 'The clock starts when it rises.', find: 'Rare is blue, or better.', worn: 'Leave “Wear what is better” on, or put them on yourself.', maw: 'Some chests ask for more time. Give it to them once, then take what they have.',
+};
+export const ROWS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 /** What only a hand can do: never more than three of nine, or a watcher would never see it settled. */
 const HAND = new Set(['souls', 'chain', 'vermin', 'pet', 'last', 'candle', 'parry', 'maw', 'throw', 'bet']);
 
@@ -20,6 +28,9 @@ export class Reckoning {
   begin() {
     const L = DEBTS.filter((d) => d[0] !== 'pray' || this.G.A.props.some((p) => p.shrine || p.m === 't_shrine')).filter((d) => d[0] !== 'chest' && d[0] !== 'maw' || this.G.A.props.filter((p) => p.chest).length > 1).sort(() => Math.random() - .5), hand = L.filter((d) => HAND.has(d[0])).slice(0, 3), rest = L.filter((d) => !HAND.has(d[0])).slice(0, 9 - hand.length), all = [...hand, ...rest].sort(() => Math.random() - .5); this.cells = all.map((d) => ({ id: d[0], of: d[2], n: 0 })); this.rows.clear(); this.fell = this.drank = false; this.paid = false; this.vig.fresh();
   }
+  how(c) { return HOW[c.id] || 'It comes by itself, as long as you fight.'; }
+  /** What the next row and what all nine pay, in words: the same sums as in row() and settle(). */
+  worth() { const G = this.G, n = this.rows.size + 1, g = goldOf(G.lvl) * (G.hero.o?.gold || 1) * (G.night?.gold || 1); return { row: `${short(Math.round(24 * g))} to ${short(Math.round(54 * g))} gold, 3% of a level and ${n % 2 ? `one thing, ${n > 2 ? 'epic' : 'rare'} or better` : 'a flask'}`, nine: `Three things of level ${G.lvl + 2}: one legendary, two epic, or better` }; }
   text(c) { return BY[c.id][1].replace('#', c.of); }
   on(ev, o) { if (ev === 'fell') this.fell = true; if (ev === 'flask' && !this.G.boss) this.drank = true; for (const c of this.cells) { if (c.done) continue; const d = BY[c.id]; if (d[3] !== ev) continue; const v = d[4] ? d[4](o, this.G, c, this) : 1; if (v) c.n += typeof v === 'number' ? v : 1; if (c.n >= c.of) this.settle(c); } }
   settle(c) {

@@ -71,7 +71,7 @@ Few-line hooks in shared files: `gen.js` (rails with three kinds and more; `kit.
 
 ### Tests and pictures
 
-All on 26 December 2026, after merging main (pull requests 13 to 15):
+All on 26 December 2026, after merging main (pull requests 13 to 17):
 
 - `syntax`, `style`, `unique --all` (0 alike among 769 gestures), `world`, `area`, `walls` (4048 sides of the moor walked, no hole), `three`, `pets`, `skins.py` (804 models), `relief.py --check`: pass.
 - `paint.py`: the seven bodies are like their kind. It has something to say about 14 of the `v_*` things (it measures them against foes): birches and cage cart light, `v_kill` loud, `v_inn` without a strong colour, peat and heather chalky. Left as they are.

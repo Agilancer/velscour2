@@ -60,6 +60,26 @@ The road was given up, and what came down to it has divided the moor between its
 | **The Turnkey** `turnkey` | *Locked every door on this train. Remembers which of them screamed.* | lieutenant | Drops a cage over you; swings the key ring. | Every step shakes the bars. |
 | **The Chief of the Express** `express_chief` | *The train has not stopped in ninety years.* | guardian | Fights with the train: burning lanes, brakes, steam, the furnace door. | Like something that is bolted down and walks anyway. |
 
+## Thornwick Motte: the Unburied Company
+
+They laid siege to this castle once and lost, and nobody was left to bury them. So the siege has not ended. No body of theirs is new: each is a body of older lands in another coat, with things of its own in its hands (`src/live/company.js`); movements in `DEEDS` of `src/data/siegefoes.js`, blows in `src/game/siegedeeds.js`. No critic has judged any of them.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Levy of the Dead** `uc_footman` | Farmers who were promised a day's pay. | crowd | One in three goes for the chapel door and not for you. | In step, until they see the gate. |
+| **Unburied Pikeman** `uc_pikeman` | The front rank. It has kept its place. | crowd | Plants the pike: whoever runs onto it is thrown back. | Bent behind four metres of ash wood. |
+| **Pavise-Bearer** `uc_pavise` | Carries a door that belonged to somebody. | wall | Pushes with it, and whoever walks close behind him takes less. | Slow, shoulder first. |
+| **Sapper** `uc_sapper` | Never learned to run without a keg. | bomb | Sets it down, and it goes off; killed on the way, it goes off there. | Crouched, in a hurry. |
+| **Drummer** `uc_drummer` | The step of the whole company. | herald | Four beats, a ring on each; whoever hears them is quicker, and the fourth is the strongest. | Leaning back from the drum. |
+| **Crossbowman** `uc_crossbow` | Has three bolts left. It has had three for a long time. | shooter | Up to three loose together, each down a told line. | Upright, careful. |
+| **Standard of the Unburied** `uc_banner` | Holds up what they died for. | must fall first | Whoever falls near it gets up again. | As one walks in a procession. |
+| **What Climbs** `uc_climber` | It was in the moat. | hunter | Comes up ladders and out of the well; takes hold and drags. | On all fours, wet. |
+| **Thrown Corpse** `uc_burning` | Ammunition. | area denial | Comes over the wall burning; every third one gets up and holds on. | Without looking. |
+| **Chaplain of the Unburied** `uc_priest` | Buried nobody, and is sorry. | caller | Reads, and those who died in the yard stand up. | Walks in through the shut gate. |
+| **Dead Rider** `uc_rider` | Horse and man stopped at the same moment. | charger | Rides down a told lane, turns at the chapel; thrown off, he goes on on foot. | At a gallop. |
+| **The Quiet One** `uc_quiet` | Nobody in the company knows her. | another kind of fear | Does not fight. Knocks three times; nothing reaches her until the gate opens. Every wound sets her down somewhere else, nearer the chapel. | As if there were time. |
+| **The Split-Plate Marshal** `uc_marshal` | *Cut in half at the first siege.* | guardian | Orders stones and the ram; plants his colours; shuts his own armour on you. Under a third of his life what is inside comes out, and the plate goes on striking alone. | One step, and the yard hears it. |
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

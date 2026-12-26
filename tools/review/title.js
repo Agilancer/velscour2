@@ -1,3 +1,3 @@
-// node tools/review/title.js <out.png> <width> <height> "t=6&look=.5,.2&low&alpha"       the title screen's sculpture at a moment
+// node tools/review/title.js <out.png> <width> <height> "t=6&look=.5,.2&low&alpha&bare"       (bare: without the hands) the title screen's sculpture at a moment
 const { open } = require('../tests/lib.js');
 (async () => { const [out, w, h, q = ''] = process.argv.slice(2), dpr = +(/dpr=([\d.]+)/.exec(q)?.[1] || 1), o = await open({ viewport: { width: +w, height: +h }, dpr }); await o.page.goto(`${o.url}tools/review/title.html?${q}`); await o.page.waitForFunction('window.READY', null, { timeout: 90000 }).catch(() => console.log('not ready')); await o.page.screenshot({ path: out, omitBackground: /alpha/.test(q) }); console.log(out, 'errors', o.errors.length); await o.close(); })();

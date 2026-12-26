@@ -15,4 +15,4 @@ const P = {
   breach: 'tessariels_keep 18 68|map_of_ash 49 45|veilscar_march 21 53|elder_dragons 56 77|abyssal_rifts 93 91|altar_of_heresy 86 48|hunt_board 80 82|hall_of_lords 21 8|world_eater 60 7|unbound 92 8',
 };
 export const AT = {};
-for (const row of Object.values(P)) for (const s of row.split('|')) { const [id, x, y] = s.split(' '); AT[id] = [+x, +y]; }
+for (const [land, row] of Object.entries(P)) for (const s of row.split('|')) { const [id, x, y] = s.split(' '); AT[id] = [+x, +y, land]; }

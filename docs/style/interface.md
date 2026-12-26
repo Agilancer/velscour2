@@ -9,7 +9,7 @@
 | Name | Value | For |
 |---|---|---|
 | `--ink` | `#efe0c4` | text |
-| `--dim` | `#ab967c` | what matters less |
+| `--dim` | `#ab967c` | what matters less, on near-black only; on an iron plate `#cdb893` |
 | `--gold` | `#d9a441` | names, chosen things, money |
 | `--bone` | `#ffe9b8` | titles, focus ring |
 | `--edge` | `#5a3d22` | thin lines |
@@ -34,7 +34,8 @@ Nothing one reads under 13 px; a number in a badge or on the map may have 11 or 
 ## The pieces
 
 `assets/ui/frame/*.webp`, rendered from real geometry (`tools/ui/frames.py`), all under the same lamps:
-`orb_life` horned skull and ribs · `orb_mana` a stone saint with wings · `ult` ring of nails · `mini` the map's ring · `seal` every round button · `slot` every skill and worn thing · `panel` · `card` · `btn` red: does it · `chip` dark: also possible · `rule` the skull ornament under a title · `boss`.
+`orb_life` horned skull and ribs · `orb_mana` a stone saint with wings · `ult` ring of nails · `mini` the map's ring · `seal` every round button · `slot` every skill and worn thing · `panel` · `card` · `btn` red: does it · `chip` dark: also possible · `rule` the skull ornament under a title · `boss` · `rail` a trough for what fills up or slides · `nub` the nail in it · `cell` a place in the bag · `tag` a blessing · `link` the chain between two things that belong together · `place` the seal of a place on the map.
+**Frame and ground fit:** the ground ends in the middle of the rail. So the border is half as wide as the drawn frame (`border: 5px` with `border-image-width: 10px`) and the ground is `padding-box`; only a panel that fills the screen may have `border-box`.
 A new control uses one of these. If it truly needs another, add it to `frames.py` with the same materials, run `pack.py`, and look at it at a fifth of its size.
 
 ## Where things are
@@ -45,21 +46,29 @@ A new control uses one of these. If it truly needs another, add it to `frames.py
 | Skills | two rows of three between them | three, the great one, three |
 | The great skill | above them, in the middle | in the middle of the row |
 | Flask, Auto | over the orbs | left and right of the row |
-| Map | top right, its buttons in a column under it | top right, its buttons in a row beside it |
+| Map | top right, its buttons in a column under it; two columns under 720 px of height | top right, four buttons in a row beside it, two under it |
 | Hero | top left: face, name, two gauges | the same |
 | Guardian's bar | top middle | the same |
 | Loot, notices | left edge, three at most | the same |
-| A choice that waits | lower third, over the great skill, goes by itself | the same |
+| A choice that waits | lower third, over the great skill, goes by itself; the picture moves up while it stands there | the same |
 
 **The middle third of the picture is always free.** Words over the picture never lie on each other. A call ("The Ruined Temple") stands in the upper quarter and is gone in 3 s.
 The thumb rests bottom left (stick) and bottom right (skills): nothing else to press there.
 
+## Questions
+
+What asks looks different from what tells: bone letters on a dark ribbon that is joined to its cards. The card that will be taken if nobody answers says so, "Else this 7", and only this card has a clock. Cards take no press in their first .35 s. The clock stands still while a finger is down or the hero is dead. No question while a guardian rises, in the first 12 s of his fight, or while a call is up (`vigil.hush`).
+
 ## Panels
 
+- **The frame stands still, a box inside it (`.in`) scrolls.** `hud.flow()` gives the box `.more` and `.up`, and it fades over 24 px where there is more. What acts (footers, switches, the one red button) is pinned below it. Nothing is ever cut through by the iron.
+- What cannot be done says why, and when it can: "The next comes at level 31", "First clear the Ruined Temple". A dead button without a word is a fault.
+- **A desk** (from 1100 px wide and 640 high, `hud.desk`): type one step larger, what is folded away on a phone lies open, the chosen thing is shown large.
 - A panel hides what is behind it (`#ui.reading`). Title in the middle over the ornament, gold left, close right, always at the same spot. Close with the button, with a tap outside, with Escape, with the browser's back.
 - **Every choice says:** what it is · what it does, in numbers · what changes against now, line by line, green and red · what it costs. One red button that says exactly what will happen ("Wear it", never "OK").
 - Lists scroll, panels do not jump. What was open is open again.
-- The bag: the hero stands alive between five things on the left and five on the right.
+- The bag: the hero stands alive between five things on the left and five on the right. It opens on the best improvement; what is new has a red dot, what is better has its number.
+- The map opens on the next place of the road. A nail: done. A gold ring: open. Dull iron and a lock: not yet. The hero's face stands where they are.
 
 ## Touch, keys, eyes
 
@@ -78,17 +87,20 @@ Things and faces are photographs of the real models (`tools/review/icons.js`, `t
 | "Drains all who stand near" | "Applies a lifesteal aura debuff" |
 | A gauge named by what it is (*Halo*) | A bar without a name; a raw key such as `dot` |
 | One thing asks at a time | Three cards, a banner and a tooltip at once |
+| "Sell 14 for 3,210 gold", and 5 s to take it back | "Sell the rest" |
 
 ## Checks
 
 ```bash
-for s in 390x844 844x390 1280x720; do node tools/review/ui.js /tmp/ui_$s size=$s; done     # every screen; tools/ui/sheet.py lays them side by side
+for s in 390x844 390x664 844x390 1280x720; do node tools/review/ui.js /tmp/ui_$s size=$s; done     # every screen; tools/ui/sheet.py lays them side by side
 node tools/tests/style.mjs                                                                 # colours, faces, small type, words
 ```
 
+`ui.js` also measures: words and buttons that lie on each other, are cut, stand on the iron or off the screen, or are too small or too close for a thumb. It must say 0; what is so on purpose stands in its list `MEANT`, with the reason.
+
 ## Checklist
 
-- [ ] All three sizes looked at, with the longest name and the largest number
+- [ ] All four sizes looked at, with the longest name and the largest number
 - [ ] Nothing under a notch, a thumb, or another word
 - [ ] What happens at zero, at full, at level 100, with an empty bag
 - [ ] Everything can be undone or says that it cannot

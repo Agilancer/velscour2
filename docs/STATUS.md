@@ -10,12 +10,13 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 | Part | State |
 |---|---|
 | Twenty classes | All playable, 36 skills each, every one with its own look, gesture and sound (`unique.mjs --all` says 0). Own blows, falls, guards and walks (`own_a.js`, `own_b.js`) |
-| Hero models | Critics' round 3 (`critics/round3/`): animator approves 14 of 20, technical art 9, artist 4. **Totem Master, Lancer and Gunner have all three votes**; round 4 is next, with new sheets |
+| Hero models | Critics' round 3 (`critics/round3/`): animator approves 14 of 20, technical art 9, artist 4. **Totem Master, Lancer and Gunner had all three votes**. All twenty repainted and their motion mended since; no critic has seen that yet, round 4 is next |
 | Armour | 180 suits of six interchangeable pieces, nine for each class, 61 of them kitbashed (`tools/forge/armourer.py`, `suitbook.py`). Not judged yet |
 | Weapons, shields, off-hands | About 150. One round of critics: 17 of 188 had all three votes |
 | Foes, beasts, pets | All with skeletons and recorded or written motion; every skin cut apart where it was fused. Not judged since |
 | Numbers | Hold from level 1 to 100 and past it on Nights (`scale.mjs`, `builds.mjs`) |
-| Things to do | The Vigil, the Laws, the Duel ([`SYSTEMS.md`](SYSTEMS.md)) |
+| Things to do | The Vigil (now with the Unseen Hand that throws enemies, and the Bookmaker), the Laws, the Duel ([`SYSTEMS.md`](SYSTEMS.md)) |
+| Staying alive on auto | The Forge no longer kills those who fight from afar over and over; the Arcane Sorcerer is the weakest left (4 deaths in four minutes there) |
 | Tree, builds, relics | One giant tree, 80 builds (four per class), 60 relics |
 | Highlights | An option for foes, hero, pets and loot, colour and strength |
 | Title | Sculpted, bleeding, "2" |
@@ -30,7 +31,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 - Big flat orange crescents close to the camera in a few Paladin skills; hard edges near necropolis statues; the forge's cracks end in nothing here and there.
 - The aura and totem ring is shared by several classes; `cast.js` does not call `land` for walls.
 - The gatehouse of Herrington Hollow looks ragged where it is cut open for the camera.
-- The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. Airship, siege, climb, hunt: on the map, not built.
+- The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. Airship and siege: briefs written, not built. Climb, hunt: on the map, not built.
 - The interface is new (sculpted frames, portraits, the living hero in the bag); no critic has seen it yet.
 
 ## Next

@@ -35,7 +35,7 @@ export function sample(m, t, o) {
 }
 /** A clip made of cuts, at a moment, into o (x: room to work in). False when the recording is not there. */
 export function perform(C, t, o, x, m) {
-  const L = C.parts; let i = 0; while (i < L.length - 1 && t >= L[i].t1) i++; if (m && m.i !== i) { m.i = i; m.on.fill(0); } const p = L[i]; if (!(p.m ||= move(p.mo))) return false; const at = (q, u) => Math.min(q.m.dur, q.from + Math.max(0, u - q.t0) * q.rate); sample(p.m, at(p, t), o);
+  const L = C.parts; let i = 0; while (i < L.length - 1 && t >= L[i].t1) i++; if (m && m.i !== i) { m.i = i; m.on.fill(0); } const p = L[i]; if (!(p.m ||= move(p.mo))) return false; const at = (q, u) => Math.min(q.till ?? q.m.dur, q.from + Math.max(0, u - q.t0) * q.rate); sample(p.m, at(p, t), o);
   if (p.mix && t < p.t0 + p.mix && i) { const q = L[i - 1]; if (q.m ||= move(q.mo)) { const w = 1 - (t - p.t0) / p.mix; const e = w * w * (3 - 2 * w); blend(o, sample(q.m, at(q, t), x), e, e, m); } }
   if (C.flat) { const l = Math.max(0, Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7])); o[P + 1] -= l; o[P + 4] -= l; o[P + 7] -= l; } return true;
 }

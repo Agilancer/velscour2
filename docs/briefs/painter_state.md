@@ -1,6 +1,6 @@
 # The painter's bench: what is cured, what is open, how to go on
 
-Work: the points about **paint, faces and bolted-on parts** from round three (`docs/critics/round3/heroes_artist.md`, `heroes_techart.md`, `heroes_animator.md`) on the twenty suits the heroes start in, and three weapons. How things are held, wrung wrists, cloth that flies up and blue-white shine on linings belong to the animation and the shader, not to this bench.
+Work: the points about **paint, faces and bolted-on parts** from round three (`docs/critics/round3/heroes_artist.md`, `heroes_techart.md`, `heroes_animator.md`) on the twenty suits the heroes start in, and nine of their weapons. How things are held, wrung wrists, cloth that flies up and blue-white shine on linings belong to the animation and the shader, not to this bench.
 **No critic has seen this state.** Every score below is the painter's own, from enlarged pictures of the game renderer. The next step for the approval is a new round: `node tools/review/judge.js <outdir> <class>… clips=none`, then `docs/critics/BRIEF.md`.
 
 ## Hero by hero
@@ -13,24 +13,24 @@ Work: the points about **paint, faces and bolted-on parts** from round three (`d
 | dragon_knight (`…_scalesmith`) | bare sooty arms, brown leather, copper scales, wider tabard, ribbed horns and thorns in iron feet, line in the face gone; 1,440 triangles of bolts | 9 | the shield hides face and body in the front view (pose) |
 | slime_lord (`…_runaway`) | broken crown of beaten old gold, sunk into the brow; 1,476 | 9 | teeth were done in the shader |
 | arcane_sorcerer (`…_orrerykeeper`) | seven moons on rods from the shoulders, cut stone in a gold setting, violet and plum coat, brown leather; 1,488 | 9 | backs of the moons plain and dark; hair strands at the ears pale |
-| death_knight (`…_honourguard`) + `w_frost_skull` | wolf skull solid old bone, horn thorns in rusty feet, thin broken cracks; 960 | 9 | armour is still the darkest of the twenty (critic: pauldrons and shins two steps lighter) |
+| death_knight (`…_honourguard`) + `w_frost_skull` | wolf skull solid old bone, horn thorns in rusty feet, thin broken cracks; 960 | 9 | armour is still among the darkest of the twenty (critic: pauldrons and shins two steps lighter) |
 | dragoon (`…_cliffporter`) | wings with bone fingers, claws, veins, tears; leather harness; 1,436 | 8.5 | white lock is bright |
-| carrion_witch (`…_crowwife`) | web between right sleeve and hip cut and re-weighted; feathered crow that sits; ash hair, throat, lips and cheeks; about 560 | 8.5 | the crow is very dark in low light |
-| boomerang_knight (`…_falconer`) | gold new-moon brooch, glove edges and fingers, ear slivers; 290 | 8.5 | in the standing pose the boomerang and the fist cover the brooch from in front |
+| carrion_witch (`…_crowwife`) | web between right sleeve and hip cut and re-weighted; feathered crow that sits; ash hair, throat, lips and cheeks; about 560; the crow has a rim of blue-black sheen | 8.5 | |
+| boomerang_knight (`…_falconer`) | gold new-moon brooch on the scarf, clear of fist and boomerang; glove edges and fingers, ear slivers; 290 | 8.5 | |
 | barbarian (`…_pitborn`) + `w_pit_axe` | fur with dark roots, yellow-grey tips, old blood; axe helve dark leather, wound grip, blood on the blade | 8.5 | |
 | paladin (`…_pilgrim`) | slot in the mouth filled, real lips, beard over the edges, smooth jaw; blue cloth dull; 35 loose triangles gone | 8.5 | |
 | monk (`…_mendicant`) | round skull (finer skin over the crown), stubble, six burns, scars, brows hair by hair; 504 | 9 | |
 | bard (`…_tragedian`) | cloak dyed oxblood, dull, mud at the hem | 8.5 | one fold behind the left shoulder still lights up bright red |
-| gunner (`…_powdermaster`) + `w_powder_pistol` | red a third darker, pouches and belts brown leather, knuckles dull; pistol: steel barrel, brass only on fittings, soot | 8 | drops of hair on the forehead; belts and pouches still blotchy near by; knuckles still catch four lights; muzzle of the left pistol shines blue-white; pistols read nearly black at a distance |
-| lancer (`…_gatewarden`), totem_master (`…_carver`), vampire (`…_communicant`), wizard (`…_cartographer`), necromancer (`…_archivist`) | **nothing: not touched in this round** | – | see below |
+| gunner (`…_powdermaster`) + `w_powder_pistol` | red a third darker, coat and trousers grey down to their hems (the brown used to begin at a ruler-straight line at 57 cm), belts, pouches and bandolier one calm brown leather, knuckles dull iron, no more drops of hair on the brow; pistol: lighter barrel, brass on the fittings, readable from the game camera | 8.5 | seen straight from in front the muzzle of the left pistol is still pale, though it is painted as soot: that light comes from the shader; plain grey under-panels show at the hip from the side |
+| lancer (`…_gatewarden`) + `w_gate_shield` | soot on the scarf, brown wool seat, loose rags sewn on; shield: straight iron rim on the back, planks straight, band ends iron | 8.5 | a few small dark flakes between the thighs from behind; the seat is dark |
+| totem_master (`…_carver`) + `w_mask_staff`, `w_mask_idol` | grey shards at the waist gone, bark strips and brown inside, chalky cheeks, all rough; staff: 113 strips end in splinters; idol: a lid of end grain, no longer a tube | 8.5 | the red band over the eyes glows a little (the critics approved it) |
+| vampire (`…_communicant`) + `w_blood_rapier`, `w_silver_chalice` | legs readable, mud, dull lining, threads gone; rapier straight with a needle point, thicker guard; blood deep, dark at the rim, one wet light | 8.5 | |
+| wizard (`…_cartographer`) + `w_map_tome` | skirt is a dark map with coasts and dirt, no pale shiny panels; the compass rose of the book glows faintly blue | 8.5 | |
+| necromancer (`…_archivist`) | round crown, dull violet-black cloth, shard at the left cuff gone, rags sewn on | 8.5 | |
 
-### Open, not begun
-- **lancer:** tail behind is one plain grey sheet (ochre, dirt, torn hem); scarf too clean; shield: wavy black outline on the back, bright squares where the bands cross the rim; inner thighs end below the skirt with daylight.
-- **totem_master:** bare grey-white piece of the cape under the right elbow (bark strips, brown inside); two flat planks over the carved faces of the pole; white cheek paint glows; small totem is an open tube from above.
-- **vampire:** legs plain dark tubes (silver thorn, mud); coat lining (black-red, roughness .9); rapier point bent like a hook; threads hang loose under the guard.
-- **wizard:** skirt panels large, plain, pale and shiny: carry map lines and dirt over them, roughness .85, a third darker.
-- **necromancer:** outline of the bald crown is a polygon: `TB.swell` as in the monk's recipe; inside of the coat tail (black-violet, roughness .9); long black blade on the left cuff.
-- **All twenty:** trousers and boots about 15% lighter where they are nearly black. Not begun. Idea: one function `after(t)` in `touchbook.py`, called in `touch.py` after the recipe.
+**All twenty** get `after(t)` from `touchbook.py` at the end of their recipe: near-black trousers and boots about a sixth lighter in the middle tones, hair slivers cut, loose rags sewn to the nearest cloth, specks dropped.
+
+**File sizes** (KB, before round three -> now): paladin 2317 -> 2447, monk 2141 -> 2299, boomerang knight 2419 -> 2455, necromancer 2472 -> 2669; the rest within about 150. `t.quality = (colour, relief)` in a recipe sets the WebP quality; 66 is the lowest that still looked clean.
 
 ## How to run it, and in which order
 
@@ -38,7 +38,7 @@ Work: the points about **paint, faces and bolted-on parts** from round three (`d
 cd <repo>; . tools/meshy/env.sh                                    # gives $PY and $MESHY_RAW
 tools/forge/part.sh <suit>                                         # only for a NEW model, once, before everything else
 $PY tools/forge/touch.py <suit>...                                 # suits;   always give names: without one it repaints all twenty
-$PY tools/forge/touchthing.py w_frost_skull w_pit_axe w_powder_pistol   # weapons
+$PY tools/forge/touchthing.py <weapon>...                          # weapons; the nine names are in BOOK at its foot
 $PY tools/forge/relief.py --add <every model just written>; $PY tools/forge/relief.py --check    # each time: it knows a file by its length
 $PY tools/tests/skins.py; node tools/tests/syntax.mjs
 ```
@@ -48,11 +48,11 @@ To look first:
 
 | File | What is in it |
 |---|---|
-| `touchbook.py` | one recipe for each suit, `BOOK[suit](t)` |
+| `touchbook.py` | one recipe for each suit, `BOOK[suit](t)`; `after(t)` for all; `leather(t, mask, colour, blood, seed)` |
 | `touch.py` | `Body`: the sheet spread over the body; reads, bakes and writes the .glb |
-| `touchhand.py` | the hand tools: masks by place, cuts, wounds, moving points, welding, mounting |
+| `touchhand.py` | the hand tools: masks by place, cuts, wounds, moving points, welding, mounting; `torn` (webs between sleeve and hip), `sew` (hair slivers, loose rags), `crumbs` (specks that turn into threads when he moves) |
 | `touchbolts.py` | bolted-on shapes and their paint, `swell` (rounder skin over a coarse part) |
-| `touchthing.py` | the three weapons |
+| `touchthing.py` | the nine weapons; `shaped(f)` changes the form of a weapon once |
 
 Limits: at most 1,500 triangles of bolts a hero; sheets stay 2048 (weapons 768); the size of a .glb stays near what it was.
 
@@ -65,7 +65,9 @@ Limits: at most 1,500 triangles of bolts a hero; sheets stay 2048 (weapons 768);
 - `part.sh` on a suit that was cut already. Never.
 - Do not remove `extras.relief`: `src/core/glb.js` turns only files without it, and would turn the relief wrong.
 
-**One way** (a second run does no harm, but only an older .glb from git brings it back): splinters dropped by `shed`, the web cut and re-weighted by `torn` (carrion witch), the turned relief, the shrunk sheet.
+**One way** (a second run does no harm, but only an older .glb from git brings it back): splinters dropped by `shed`, webs cut and re-weighted by `torn` (carrion witch, totem master, necromancer), what `sew` and `crumbs` cut or re-weighted (all twenty), the new form of a weapon (`extras.shape = 1`: rapier, shield, staff, idol), the turned relief, the shrunk sheet. To try other numbers in one of these, put the older .glb back first.
+
+The back of the gate shield has no raw sheet: `touchthing.py` keeps the lower fifth of its sheet as it is in the .glb, so each run packs that part once more. Do not run it for fun. (Tried on 26 December: a second run of the seven new ones moved no point and left the colour as it was; the roughness sheet drifts by about half a hundredth.)
 
 ## Where the untouched sources are
 
@@ -77,5 +79,6 @@ Limits: at most 1,500 triangles of bolts a hero; sheets stay 2048 (weapons 768);
 ## Learned the hard way
 - Never dye by a mask that fades: end it at the seam (`t.cut`), and look at beard, throat and buckles after every dye.
 - Read places off the ruler picture; do not guess them.
+- The parts (`t.on('boots')`, `t.on('legs')`) are cut at a flat plane and bone weights end just as straight. A dye that follows them leaves a ruler line across the cloth: let the colour of the raw sheet draw the border (`t.sat0`), as in the gunner's recipe.
 - Creases, brows and stubble need about half the strength that looks right on the sheet.
 - Look in the game renderer near and far: a thing that is right near by can be a black hole from the game camera (crow, pistols).

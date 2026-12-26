@@ -43,7 +43,7 @@ class Herd {
 
 Herd.eye = null; Herd.late = [];
 
-const TEX = new Map(), tex = (k, w, Q, base) => { const u = `${base}assets/tex/${k}_${w}.webp`; if (!TEX.has(u)) TEX.set(u, texture(u, { srgb: false, aniso: 4, max: Q.tex < 1024 ? Q.tex : 0 })); return TEX.get(u); };
+export const TEX = new Map(); const tex = (k, w, Q, base) => { const u = `${base}assets/tex/${k}_${w}.webp`; if (!TEX.has(u)) TEX.set(u, texture(u, { srgb: false, aniso: 4, max: Q.tex < 1024 ? Q.tex : 0 })); return TEX.get(u); };
 const LIN = 'vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }';
 
 function groundMaterial(T, scale, area, k, bump = 1) {

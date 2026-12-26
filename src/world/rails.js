@@ -8,6 +8,7 @@ import { loadGLB } from '../core/glb.js';
 import { groundMap } from './gen.js';
 import { Shop, MAT as M, shade } from './carriage.js';
 import { AXIS, FRONT } from './train.js';
+import { TEX } from './build.js';
 import { clamp } from '../core/math.js';
 
 const LIN = 'vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }', FAR = 1e6, B = [0, 0, 1], UP = [0, 1, 0], range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -17,7 +18,8 @@ const BOOK = [['planks', 0], ['iron', 0], ['flags', 1], ['planks', 2], ['dirt', 
 let book = null;
 /** One book is open at a time (some forty megabytes on the card): asked for another list of pictures, the old one is thrown away. */
 export async function bind(st, base, list = BOOK) {
-  if (book?.list === list) return book; if (book) { book.C.dispose(); book.N.dispose(); book.rt.forEach((t) => t.dispose()); book = null; } const BOOK = list, Q = st.Q, R = st.R, small = Q.tex < 1024, pics = {}; await Promise.all([...new Set(BOOK.map((b) => b[0]))].map(async (k) => { pics[k] = await Promise.all(['c', 'n'].map((w) => texture(`${base}assets/tex/${k}_${w}.webp`, { max: 512, aniso: 1 }))); }));
+  if (book?.list === list) return book; if (book) { book.C.dispose(); book.N.dispose(); book.rt.forEach((t) => t.dispose()); book = null; } const BOOK = list, Q = st.Q, R = st.R, small = Q.tex < 1024, pics = {}, own = [];          // what the floor of the place has already fetched is not fetched again
+  await Promise.all([...new Set(BOOK.map((b) => b[0]))].map(async (k) => { pics[k] = await Promise.all(['c', 'n'].map((w) => { const u = `${base}assets/tex/${k}_${w}.webp`; return TEX.get(u) || texture(u, { max: 512, aniso: 1 }).then((t) => { own.push(t); return t; }); })); }));
   const make = (s) => { const t = new THREE.WebGLArrayRenderTarget(s, s, BOOK.length, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: small ? 2 : 4 }); t.texture.wrapS = t.texture.wrapT = THREE.RepeatWrapping; t.texture.anisotropy = small ? 2 : 4; return t; }, C = make(512), N = make(small ? 256 : 512);
   const mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: { tC: { value: null }, tN: { value: null }, tNoise: WORLD.tNoise, uHow: { value: 0 }, uOut: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: `precision highp float; uniform sampler2D tC, tN, tNoise; uniform float uHow, uOut; varying vec2 u;
     float n(vec2 p){ return texture2D(tNoise, p).r; }
@@ -28,7 +30,7 @@ export async function bind(st, base, list = BOOK) {
       else if (uHow > 3.5) { vec4 s = vec4(0.), t = vec4(0.); for (int i = 0; i < 32; i++) { vec2 q = u + vec2((float(i) - 15.5) / 32. * .42, 0.); s += texture2D(tC, q); t += texture2D(tN, q); } c = s / 32.; k = t / 32.; c.rgb = mix(c.rgb, c.rgb * (.55 + .9 * c.a), .5); }
       gl_FragColor = uOut < .5 ? c : k; }` }), tri = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat), S = new THREE.Scene(), cam = new THREE.Camera(), was = R.getRenderTarget(); tri.frustumCulled = false; S.add(tri);
   for (const [o, T] of [[0, C], [1, N]]) { mat.uniforms.uOut.value = o; T.texture.mipmapsAutoUpdate = false; BOOK.forEach(([k, how], i) => { mat.uniforms.tC.value = pics[k][0]; mat.uniforms.tN.value = pics[k][1]; mat.uniforms.uHow.value = how; if (i === BOOK.length - 1) T.texture.mipmapsAutoUpdate = true; R.setRenderTarget(T, i); R.render(S, cam); }); }
-  R.setRenderTarget(was); tri.geometry.dispose(); mat.dispose(); for (const p of Object.values(pics)) for (const t of p) t.dispose(); return (book = { C: C.texture, N: N.texture, list, rt: [C, N] });
+  R.setRenderTarget(was); tri.geometry.dispose(); mat.dispose(); for (const t of own) t.dispose(); return (book = { C: C.texture, N: N.texture, list, rt: [C, N] });
 }
 
 // ------------------------------------------------------------------------------------------------ the lie of the land

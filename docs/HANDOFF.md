@@ -141,7 +141,7 @@ Everything is started from the root of the repository. Each file begins with a c
 | `wear.sh`, `icons.js`, `vermin.js`, `horns.js`, `title.js` | suits on different bodies; button pictures; animals of the Vigil; horns; the title sculpture |
 
 ### Testing (`tools/tests`): section 5, and
-`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
+`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
 
 ### Making (`tools/forge`, `tools/meshy`, `tools/borrow`, `tools/pets`, `tools/motion`, `tools/tree`, `tools/ui`)
 | Tool | For |
@@ -210,7 +210,7 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 In the order in which to go on.
 
 ### 10.1 The interface (being rebuilt; the owner asked for it twice)
-**Done:** the sculpted frames, the portraits, fight screen, questions, bag with the living hero and a comparison line by line, skills with chains between what needs what, settings, shop rows, the book's cards, hall of heroes with faces. **Look at it at three sizes and finish it:** the great tree's and the map's own controls, the title's loading bar, guardian bar with a living guardian, the death screen, the doors after a guardian, the town at 1280x720; the Vampire's skills still have drawn drops with letters instead of painted icons (rule: icons are painted or photographed); then three critics on the pictures of all screens.
+**Done and looked at in three sizes:** the sculpted frames, the portraits, fight screen, questions, bag with the living hero and a comparison line by line, skills with chains between what needs what, settings, shop, tree, map, death screen, hall of heroes with faces. **Still to look at:** the guardian bar with a living guardian, the doors after a guardian, the book; the Vampire's skills still have drawn drops with letters instead of painted icons (rule: icons are painted or photographed); then three critics on the pictures of all screens.
 
 ### 10.2 The heroes (rule 1 is open: three of twenty have all three votes)
 Round 3: animator 14 of 20 approved, technical art 9, artist 4. **Totem Master, Lancer and Gunner passed all three**; the other seventeen are not far away (6.5 to 8.5). **Since then** the relief of the sculpted parts was turned the right way up and the painter has gone through the artist's list ([`briefs/painter_state.md`](briefs/painter_state.md), if it is there), so **all old sheets are out of date**. Next: finish what is left of `critics/round3/heroes_animator.md` (section 11 below has the short list), shoot all twenty again, round 4.
@@ -222,7 +222,7 @@ Can be walked and fought through; state, traps and next steps in [`briefs/train_
 All have skeletons, recorded or written motion, two attacks and two deaths of their own. **Not judged** since the cloth, arms and relief were repaired. Shoot 74 foes and 17 beasts, three critics, cure, repeat. Then suits (180, never judged), pets and servants, weapons round 2 (17 of 188 passed the first), props and walls, spells.
 
 ### 10.5 The engine
-Down from 1,139 to about 270 thousand triangles and from 188 to about 120 draws in a fight at `mid`; the game starts after 41 MB; way finding three times as fast; only what is seen is drawn. **Open, worth most first:** normal and ORM pictures at half size on `low` and `mid` (textures are 215 MB, the likeliest reason for a phone to give up); ground textures at 512 for phones; steps that still take 60 to 100 ms now and then on a busy machine (`spike.js` names them: a kill with gore, a streak, the collector); fewer shader programs (45); a service worker that keeps what was fetched; a 30-pictures-a-second option for the battery; lower limits in `perf.js` so that it fails when somebody makes it worse. **Nobody has measured it on a real phone**: ask the owner how it runs on theirs, and for the frame rate if they can see one.
+Down from 1,139 to about 270 thousand triangles and from 188 to about 120 draws in a fight at `mid`; the game starts after 41 MB; way finding three times as fast; only what is seen is drawn. Textures went from 215 to 172 MB on `low` and `mid` (creases of things and all ORM pictures at half size, `cap` in `core/glb.js`); `sw.js` keeps what was fetched, so a later visit fetches 5 MB instead of 38 and starts without a network too (`shelf.js`); Settings has a 30-pictures-a-second choice for the battery; panels no longer draw the world behind them. **Open, worth most first:** GPU-compressed textures (KTX2/Basis with the transcoder vendored: a quarter of the memory, but every sheet must be packed again); ground textures at 512 for phones; steps that still take 60 to 100 ms now and then on a busy machine (`spike.js` names them: a kill with gore, a streak, the collector); fewer shader programs (45); lower limits in `perf.js` so that it fails when somebody makes it worse. **Nobody has measured it on a real phone**: ask the owner how it runs on theirs, and for the frame rate if they can see one.
 
 ### 10.6 The Vigil, second batch (designed, nothing written)
 - **The Unseen Hand** (`src/live/hand.js`): kills fill up to three charges; press and flick on a foe and a giant hand (`t_reaching_hand`) throws it; champions are held and crushed, guardians get a slap.
@@ -284,7 +284,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 Kept up to date with each merge; the last entry is the newest.
 
 - **25 December 2026, evening.** Pull request 7 merged (zoom, one-pixel outlines, walls everywhere, a lighter engine, Herrington Hollow, relief the right way up). After it: the interface (10.1), the painter's pass over the heroes (10.2) and the train (10.3) were being worked on side by side. What of them is finished is merged with this page or right after it; `git log` tells which.
-- Known and next in the interface: in the bag, effects of the fight must stop hanging in the air and the hero must turn to face the player; in the book the notice "Settled" must not take the frame of the debts.
+- **26 December 2026.** Merged: the new interface, fifteen repainted heroes, the Iron Express from end to end, the shelf (`sw.js`). Being worked on: the last five heroes' paint and the gunner (`briefs/painter_state.md`), the animator's open points of round 3 (`briefs/animator_state.md`).
 
 ## 15. The road to ten out of ten
 

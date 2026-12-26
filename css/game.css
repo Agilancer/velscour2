@@ -77,3 +77,5 @@ input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; hei
 @media (orientation: landscape) { .gt-card { right: calc(10px + var(--sr)); top: calc(66px + var(--st)); width: min(37vw, 360px); max-height: calc(100% - 78px - var(--st) - var(--sb)); } }
 @media (orientation: portrait) { .gt-card { left: 8px; right: 8px; bottom: calc(8px + var(--sb)); max-height: 46%; } .gt-name h2 { font-size: 25px; } .gt-b.wide span { display: none; } .gt-side { left: auto; right: 10px; } }
 @media (orientation: landscape) and (max-height: 520px) { .gt-side { grid-template-columns: repeat(4, 44px); bottom: calc(8px + var(--sb)); left: calc(180px + var(--sl)); } .gt-card { top: calc(60px + var(--st)); max-height: calc(100% - 68px - var(--st) - var(--sb)); } }
+/* a desk has room: the deeds grow with it */
+@media (min-width: 1100px) and (min-height: 640px) { .node .ic { width: 78px; height: 78px; } .node { font-size: 15px; } .node em:not(:empty) { top: 62px; left: calc(50% + 24px); } .tier { padding: 12px 0 20px; } .tier small { line-height: 78px; } .panel h2 { font-size: 26px; } .grid { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); } }

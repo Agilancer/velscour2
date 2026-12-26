@@ -131,5 +131,39 @@ def load(n):
 LOADS = dict(third_pallbearer=dict(behind=-.12, above=2.25, top=3.80, tilt=-8, down=.24, near=.17, x=.25, wide=.085, centre=(2.45, .05), arc=(205, -35), steps=31, uv=(.80, .77, .045, .20)))
 
 
+LEGS = dict(rime_bones=dict(side='R', knee=(-.18, .587, -.15), ankle=(-.19, .178, -.41), foot=(0, -.78, .62), thick=(.15, .10), below=.60, toes=(0, .006, -.045)))     # where the leg truly bends; how far from its line it reaches at hip and knee; below that height everything on its side is leg; how far the loose toes are pushed home
+
+
+def ramp(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+
+def leg(n):
+    """A leg that was sculpted in the middle of a step while its bones stand under the hip: the skirt's bones took it for cloth, and the foot walked alone. It is set where its bones are, and hangs on thigh, shin and foot."""
+    path = os.path.join(OUT, n + '.glb'); j, b = opened(path); ex = next(x['extras'] for x in j['nodes'] if 'extras' in x)
+    if ex.get('legs'): return f'{n}: stands on its bones already'
+    k = LEGS[n]; q = k['side']; B = Glb(path).body(); bn, pos, W, V = B['bn'], B['at'], B['W'], B['V']; p = j['meshes'][0]['primitives'][0]; at = {c: acc(j, b, i).copy() for c, i in p['attributes'].items()}; ix = [bn.index(c + q) for c in ('thigh', 'shin', 'foot')]; hip, K1, A1 = (pos[i] for i in ix); K0, A0 = np.array(k['knee']), np.array(k['ankle']); sgn = np.sign(hip[0])
+    u, v, w = unit(K0 - hip), unit(A0 - K0), unit(np.array(k['foot'], float)); t = (V - hip) @ u / np.linalg.norm(K0 - hip); far = np.linalg.norm(V - hip - np.outer((V - hip) @ u, u), axis=1); mine = (V[:, 0] * sgn > .02) & (np.abs(V[:, 0]) < .46) & ((V[:, 1] < k['below']) | ((t > -.05) & (t < 1.1) & (far < k['thick'][0] + (k['thick'][1] - k['thick'][0]) * np.clip(t, 0, 1))))
+    th = ramp(t, -.1, .3); th[V[:, 1] < k['below']] = 1; sh = ramp((V - K0) @ unit(u + v), -.05, .05) * (V[:, 1] < k['below'] + .1); ft = ramp((V - A0) @ unit(v + w), -.035, .035) * (V[:, 1] < A0[1] + .1); S = np.column_stack([th * (1 - sh), sh * (1 - ft), sh * ft]); S[~mine] = 0
+    def turn(a, z, c, d): e, f = unit(z - a), unit(d - c); return onto(e, f) @ (np.eye(3) + (np.linalg.norm(d - c) / np.linalg.norm(z - a) - 1) * np.outer(e, e)), onto(e, f)
+    M1, R1 = turn(hip, K0, hip, K1); M2, R2 = turn(K0, A0, K1, A1); new = [hip + (V - hip) @ M1.T, K1 + (V - K0) @ M2.T, A1 + (V - A0)]; o = 1 - S.sum(1); P = V * o[:, None] + sum(x * S[:, [i]] for i, x in enumerate(new))
+    I = acc(j, b, p['indices']).reshape(-1, 3).astype(int); _, one = np.unique(np.round(V / 5e-4).astype(int), axis=0, return_inverse=True); one = one.reshape(-1); from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components; G = one[I]; N = one.max() + 1; _, lab = connected_components(coo_matrix((np.ones(2 * len(G)), (np.r_[G[:, 0], G[:, 1]], np.r_[G[:, 1], G[:, 2]])), (N, N)), directed=False); lab = lab[one]
+    toes = np.zeros(len(V), bool)
+    for c in np.unique(lab[mine & (V[:, 1] < .06)]):
+        m = lab == c
+        if V[m][:, 1].max() < .16: toes |= m
+    P[toes] = (A1 + V - A0)[toes] + np.array(k['toes']); S[toes] = (0, 0, 1); o[toes] = 0
+    for c in ('NORMAL', 'TANGENT'):
+        if c in at: x = at[c]; e = x[:, :3].astype(float); y = e * o[:, None] + e @ R1.T * S[:, [0]] + e @ R2.T * S[:, [1]] + e * S[:, [2]]; y *= (np.linalg.norm(e, axis=1) / np.maximum(np.linalg.norm(y, axis=1), 1e-9))[:, None]; x[:, :3] = np.round(y) if x.dtype.kind in 'iu' else y
+    X = W * o[:, None]
+    for i, c in enumerate(ix): X[:, c] += S[:, i]
+    m = S.sum(1) > 0; hang = [i for i, c in enumerate(bn) if c.startswith('sk')]; rest = X[:, hang].sum(1) * m; X[np.ix_(m, hang)] = 0; X[:, bn.index('hips')] += rest; top = np.argsort(-X, 1)[:, :4]; tw = np.take_along_axis(X, top, 1); tw /= np.maximum(tw.sum(1, keepdims=True), 1e-9); J_, W_ = at['JOINTS_0'], at['WEIGHTS_0']; full = np.iinfo(W_.dtype).max if W_.dtype.kind in 'iu' else 1; r = tw[m] * full
+    if full > 1: r = np.floor(r); r[:, 0] += full - r.sum(1)
+    J_[m] = 0; W_[m] = 0; J_[np.ix_(m, range(4))] = top[m]; W_[np.ix_(m, range(4))] = r; at['POSITION'] = P.astype(at['POSITION'].dtype)
+    R = ex['lods']; I = I.reshape(-1); st = {}; levels = []
+    for r in R:
+        if tuple(r) not in st: st[tuple(r)] = sum(map(len, levels)); levels.append(I[r[0]:r[0] + r[1]])
+    write(path, j, b, at, levels, dict(lods=[[st[tuple(r)], r[1]] for r in R], legs=1)); return f'{n}: {int(m.sum())} points of the leg set on its bones, {int(toes.sum())} of them loose toes, at most {np.linalg.norm(P - V, axis=1).max():.2f} m'
+
+
 if __name__ == '__main__':
-    for n in sys.argv[1:]: print(load(n) if n in LOADS else limb(n))
+    for n in sys.argv[1:]: print(load(n) if n in LOADS else leg(n) if n in LEGS else limb(n))

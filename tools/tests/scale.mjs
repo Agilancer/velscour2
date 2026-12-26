@@ -1,8 +1,9 @@
 // Plays every class to the top on paper: a hero of each level, dressed as such heroes are, nailed as the planner nails them, against enemies of that level.
 //   node tools/tests/scale.mjs            the table and the verdict       v=1  every class
 // kill: seconds one hero's ordinary round of skills needs for one ordinary enemy; stand: ordinary blows of one enemy the hero can take, all told.
-import { ORDER, CLASSES } from '../../src/data/classes.js'; import { SLOTS, SUITS, makeItem } from '../../src/data/items.js'; import { CLASS_SKILLS, SKILLS } from '../../src/data/skills.js'; import { rng } from '../../src/core/math.js';
-import { sheet, blow, tune, rankOf, waitOf, compile, sources, standing } from '../../src/game/sheet.js'; import { drive } from '../../src/game/nails.js'; import { foeLife, foeBite, guardOf, night, toil, temper } from '../../src/data/scale.js'; import { spendOn, slotsFor, furnish, plain } from '../../src/game/outfitting.js';
+import './three.mjs';
+const { ORDER, CLASSES } = await import('../../src/data/classes.js'); const { SLOTS, SUITS, makeItem } = await import('../../src/data/items.js'); const { CLASS_SKILLS, SKILLS } = await import('../../src/data/skills.js'); const { rng } = await import('../../src/core/math.js');
+const { sheet, blow, tune, rankOf, waitOf, compile, sources, standing } = await import('../../src/game/sheet.js'); const { drive } = await import('../../src/game/nails.js'); const { foeLife, foeBite, guardOf, night, toil, temper } = await import('../../src/data/scale.js'); const { spendOn, slotsFor, furnish, plain } = await import('../../src/game/outfitting.js');
 const V = process.argv.includes('v=1'), LV = [1, 5, 10, 20, 30, 45, 60, 80, 100], bad = [], T = {};
 export function paper(c, l, seed = 1, N) {
   const s = plain(c); furnish(s, rng(seed * 97 + l), l); spendOn(s); slotsFor(s); s.done = Object.fromEntries(Array.from({ length: Math.min(21, Math.round(l / 5)) }, (_, i) => ['p' + i, 1])); drive(s); const o = sheet(s, CLASSES[c], compile(sources(s))), foe = N?.lvl || l, one = (k) => { const [a, b] = blow(o, tune(o, k), rankOf(s, o, k) || 1); return (a + b) / 2; }; let dps = one(SKILLS[s.basic]) * o.as * .8; for (const id of s.slots) { const k = SKILLS[id]; if (k && !['buff', 'heal', 'curse'].includes(k.kind)) dps += one(k) * Math.min(.5, 1 / (waitOf(o, k) + 2.5)); }

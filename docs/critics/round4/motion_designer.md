@@ -1,0 +1,100 @@
+# Round 4, motion: Critic 1, the Model Designer
+
+Judged: rigging, poses, animation of barbarian, rogue, boomerang_knight, monk, ninja, ranger, gunner, slime_lord. Nothing else. Times are those under the pictures.
+
+### barbarian: 8.5 APPROVE
+Works: shoulders and mantle hold in every pose, even with both arms straight up; wrists run on in the line of the forearm; wide stance on two separate legs, both axes outside the outline from every side; the blows go through hip, chest, arm; the fall is cured: he sits down hard first (0.86), then lies, arms spread, axes flat.
+1. [should] skills 13 Battle Command and 35 Avatar of Carnage: from 0.31 to the end the same pictures (arms round the head, low crouch, axes spread at 0.45 to 0.66); only the wind-up differs → Avatar: end upright, chest out, both axes crossed over the head and torn apart, hold there.
+2. [should] skills 14 Grim Ward and 33 Axe Rain: from the cast on (0.41, 0.43) both stand with both axes straight up over the head, legs alike, for 0.4 s → Grim Ward: drive the axe downward into the floor with a knee bent beside it (a totem is planted), leave the sky to Axe Rain.
+3. [should] walk, back view 0.37 to 0.46, run, back view 0.29 to 0.35 (side view 0.17): STILL the head of the left axe slides down along the calf, no air between them → left wrist 12 degrees outward (roll) while the arm is in front, or upper arm 6 degrees further off the trunk.
+4. [should] skill 17 Undying Rage 0.46 to 0.99: the axe head lies against ear and hair, 7 cm from the middle of the head, the haft goes through the mantle → fist 15 cm forward and 10 cm out, haft leaning over the shoulder from outside. The same for 15 Rallying Cry at 0.76 to 0.80 (6 cm).
+5. [should] skill 26 Worldsplitter 0.53 to 0.72: bent so far that the fists are at the floor in front of the toes and both axes are gone in the ground to the grip → hands 25 cm higher, only the blades buried.
+
+### rogue: 8.5 APPROVE
+Works: the old must is cured: both blades lie free in the fist, thumb side, well outside sleeve and hip, from every side; wrists straight, shoulders do not pinch; knees and boots clean in the deepest step; the arms swing now; the roll of Shadowstrike and the hop of Backstab are real, whole-body moves; the fall forward from the knees is right, the boots lie on the floor.
+1. [should] throw, skill 18 Throwing Knife, 20 Ricochet Blade and cast, 0.18 to 0.34: one and the same picture (left arm out to the side with its dagger up, right fist at chest or belly, right knee pulled in) → Ricochet flat sidearm from the hip with the left arm folded at the back; Throwing Knife overhand with the left arm pointing at the foe.
+2. [should] throw 0.20 to 0.33: the throwing arm stops at the shoulder with the elbow at a right angle the moment the knife leaves; it stands there for three pictures → let the arm run through: hand open, at 0.26 across the body down to the left hip, right shoulder 20 degrees further round.
+3. [should] skill 29 Blood Dance 0.36 to 2.52: nine pictures of one held pose, both hands together low in front; the turning alone has to carry it → arms open at every half turn (hands 40 cm apart to full spread), one knee drawn in.
+4. [should] skill 7 Vendetta 0.38 to 0.82: feet together, arms crossed on the chest, the daggers vanish in the trunk; the outline is a post → feet 40 cm apart, elbows out, blades crossed 20 cm before the chest.
+5. [should] skill 26 Executioner's Blade 0.33 (12 cm), 24 Between the Eyes 0.13 and 15 Marked for Death 0.33 (13 cm): blade before the face → 10 cm further out.
+
+### boomerang_knight: 8 APPROVE
+Works: both old musts are cured: the front flap and the back panel hang and lag, nothing curls up or stands off any more; the arms swing from the shoulder in walk and run (60 to 107 degrees) and the wood lies along the outside of the forearm, the head is free from every side; fists close round one limb and stay there; in the fall he loses his balance once and lands on his back.
+1. [should] skills 23 Tempest Dash and 34 Tempest Sovereign: from 0.22/0.25 to the end the same picture by picture (back turned, right arm swept past the hip and up), only the wind-up differs → Sovereign: keep him facing the foe, both arms out level and one boomerang turning over the head.
+2. [should] skills 12 Blade Barrier and 30 Gale Barrier: from the cast on (0.40, 0.43) one and the same (turned aside, head back, both boomerangs hanging before the thigh) → Gale Barrier: wide stance to the front, both boomerangs crossed before the chest as a wall, then pushed apart.
+3. [should] skills 2 Chakram, 5 Ricochet Rang, Curved Boomerang c, from 0.25 to 0.50: all end with the left arm out, its boomerang upright, right fist at the chest → let the left arm go down behind the back in one, let the right arm run through to the left knee in another.
+4. [should] run, front view 0.06 to 0.17: the left boomerang covers the whole trunk from collar to knee, one limb across both thighs → at the front end of the swing turn the left wrist 35 degrees outward so that the wood stays beside the hip.
+5. [should] walk, back view 0.42 to 0.58: the upper limb lies on the shoulder blade and dips into the feathers of the mantle → 8 cm further out (upper arm 7 degrees off the trunk).
+6. [should] guard 0.07: the right boomerang comes in across mouth and eye, and from 0.16 to 0.25 both hang at the belly and guard nothing → bring it in under the chin and hold both crossed at the breastbone.
+7. [should] skirt, walk from behind 0.50, stance from the side: STILL teal tassels hang in the air below the crotch with nothing between them and the cloth → weight them to the last bone of the nearest strip and close the gap with a cord, or delete them.
+
+### monk: 8.5 APPROVE
+Works: every old must is cured: the left wrist is whole, sleeve, bandage and hand go on in one line; the book is at breast height and off the face; the skirt lies on the thighs in the deepest step of the run and trails behind; the kick of swing3 is a kick (sole to the foe at 0.19 to 0.27, standing leg straight, both arms out as a balance pole); staff blows are gripped in the middle and swept from the hip; the cross-legged end is still the best fall here.
+1. [should] skill 5 Spinning Crane Kick, all ten pictures: nobody kicks. He turns with arms spread, the free leg is folded behind the skirt and not seen → at 0.31 thigh level to the side, knee straight, held through the turn to 0.58, arms as they are.
+2. [should] skills 4 Iron Palm, 11 Radiant Bell, 14 Spirit Chains, 34 Heavenly Palm at 0.11 to 0.31: the left hand goes up beside the skull and the book lies flat on or before the crown like a hat; at Iron Palm 0.19 and Spirit Chains 0.23 it hides the brow → hand 25 cm further out to the side, never over the head.
+3. [should] book in the stance (side and front): it rests on the wrist with one edge and leans up over the fingers, a wedge of air as wide as a finger between cover and palm → lower it 3 cm and lay it flat on palm and fingers, thumb over the edge.
+4. [should] skill 21 Breath of the Wyrm 0.47 to 1.47: one bent pose for a second, face to the ground, the staff stands behind the neck; a breath that goes into the floor → chest up 25 degrees, chin forward, the lotus head levelled at the foe.
+5. [should] skill 25 Nine-Dragon Gale 0.63: staff 10 cm from the temple → 15 cm out.
+6. [should] skill 6 Quivering Palm 0.24 to 0.44: the lotus stands exactly behind the skull like a crown → staff leaned 15 degrees outward.
+
+### ninja: 8 APPROVE
+Works: the low stance with the sword over the head is the best outline of the eight from the game's camera; the pale scarf tails that stood up in the run are gone, everything on the back stays down; run is a real sprint, trunk level, sword trailing; swing2 is a full turn on one foot with the free leg out, swing3 a cut along the floor from a deep squat: three blows, three heights; the fall is cured: he folds over his knees, the sword leaves the hand on the floor and lies.
+1. [should] skill 27 Nunchaku Flurry (0.12 to 0.46), 30 Dragon Flail (all), throw 0.19: STILL both sticks lie side by side along the forearm with the chain standing off as a loop, in every picture of every clip. A flail that never opens → at each whoosh turn the free stick 120 to 180 degrees about the chain so that the two are in one line at the hit, back beside the arm after.
+2. [should] skill 33 Lightning Kick: the leg is out at 0.45 to 0.56, at the hit (0.62 to 0.66) he already squats on both feet, and the sole is at floor height → leg at hip height and held through 0.64, land at 0.75.
+3. [should] skills 20 Kunai Burst 0.26 to 0.38 and 31 Art of the Inferno 0.20: sticks and forearm cover the whole face from the front → fist 20 cm to the left of the head.
+4. [should] walk: STILL both arms are carried like a load (hand path 6 and 9 cm, the other seven 19 to 50), at 0.18 to 0.46 the guard touches the brow in the side view → upper arm 12 degrees higher, 8 degrees of swing against the step in the left arm, 5 in the sword's tip, half a beat late.
+5. [should] skills 18 Shuriken, 25 Poison Darts, 31 Inferno, 13 Shadow Bind, 32 Piercing Void: after the cast the same crouch, sword up behind, left arm down in front → one of them standing upright (blowpipe at the mouth for Poison Darts), one kneeling.
+6. [should] skill 35 True Dragon Technique 0.42 to 0.78: the greatest skill of the tree is four equal pictures of a small huddle, elbows closed → let the sword sink from the ear to a level thrust while the dragon goes out.
+7. [should] guard 0.16 to 0.29, game camera: the blade lies across the own shin and nothing stands before the chest → hand 20 cm forward and up, blade crossing the sternum.
+
+### ranger: 7.5 REJECT
+Works: the first old must is cured: the bow sits in the fist, wrap between thumb and fingers, from four sides and in the walk. The draw is a draw now: arrow on the string, string bent to the cheek, gone at the release; three shots of three heights (upright, kneeling and canted, level at the hip); bow and trunk lean together in the run and the bow trails clear of the knees; cloak falls quietly.
+1. [must] die 1.38 to 2.42: STILL. At 1.38 she lies flat, both legs long. Then the far leg pulls itself up: knee off the floor at 1.64, at 1.90 a triangle, at 2.42 the shin stands upright and the knee with its cloth is 39 cm high (the highest thing on the corpse), near shin and boot lift as well; and it goes on moving after the clip has ended (2.10). For a second after the fall the dead woman draws up her legs, and stays so → keep the leg pose of 1.38 as the last one: both thighs and shins FK from 1.30 to the end, knee bend 10 and 25 degrees, feet fallen outward, no foot target after 1.2, last key = 1.45. (The cloth spike of last round is gone.)
+2. [should] skills 3 Guided Arrow (0.24 to 0.46), 7 Windrunner (0.53 to 0.72), 29 Constellation Shot (0.30 to 0.48): the same picture, right hand waving up, bow hanging at the left hip. Two of them are arrows and no arrow is drawn → Guided Arrow and Constellation Shot get the draw of swing1 from other heights (over the shoulder; from the knee), the wave stays with Windrunner.
+3. [should] skills 13 Great Bear (0.48 to 0.82), 17 Avatar of the Wild (0.63 to 0.91), 31 Solar Flare (0.33 to 0.43), 23 Lightning Pylon (0.13 to 0.24), 16 Ghost Stampede (0.12 to 0.33): both arms up in a V, bow in the left, five times → Great Bear: from the crouch forward, arms like paws; Solar Flare: bow before the chest and torn sideways.
+4. [should] skill 28 Lunar Flare 0.21 to 0.85: a beam of 0.6 s out of five equal pictures, bow held away to the side and not aimed → draw and hold at full draw, 3 cm of shake in the string hand, let go at the end.
+5. [should] release hand, swing1 0.33 to 0.39, Starlight Arrow 0.22, Black Hole 0.41: after the shot the arm goes straight up over the head like a greeting → let it open backward, hand behind the ear at shoulder height, elbow level.
+6. [should] skill 8 Arrow Storm 0.40 to 0.52: left arm and bow stand before the face and the bow bends over the head like an umbrella; skill 20 Smoke Screen 0.33 to 0.56: the bow cuts the face in two → 15 cm out to the left.
+7. [should] guard: a bow held level before the belly, right arm hanging, feet untouched → half a step back, right hand on the upper limb, bow pushed out 25 cm.
+
+### gunner: 8 APPROVE
+Works: easy, loaded stance, one pistol up and one low, the outline is his from every side; walk with a real counter-swing (66 and 65 degrees) while both muzzles stay readable; the coat tails trail and no longer fly out level; three shots of the row are told apart at the game's camera (right arm out, across the body with the left, both up after the double shot), recoil runs to the shoulder; in the fall he now sinks on both knees, arches back and lets the pistols go: he is carried at every moment.
+1. [should] skills 16 Rocket Barrage (0.24 to 0.66), 33 Drone Swarm Pod (0.38 to 0.71), 23 Overclock (0.49 to 0.83), 18 Gun Turret 0.48, 21 Tesla Coil 0.58: one pose five times, both pistols up in a V → Barrage: kneeling, pistols crossed over the shoulder; Swarm: one arm only, thrown from below; Overclock: both muzzles down, chest out.
+2. [should] skills 1 Shotgun Blast (0.26 to 0.56), 27 Heavy Shell (0.25 to 0.54), 12 Rocket Launcher (0.19 to 0.59), 32 Rail Shot (0.13 to 0.93): two pistols pressed before the belly, elbows bent, almost the same outline; the barrels point at the viewer's knee and vanish before the coat → Rocket Launcher over the right shoulder, Rail Shot one arm long and eye behind the barrel, only Shotgun Blast stays at the hip.
+3. [should] skill 7 Minigun Fury 0.18 to 1.17: one second of the same picture, right hand behind the hip, shaking a few centimetres → sweep the trunk 25 degrees from left to right and back, weight from foot to foot.
+4. [should] die 1.12 to 2.42: the far leg lies with the knee up (26 cm) and slides out long by itself, on after the end of the clip (2.10), until the boot rests on the pistol → out by 1.45, then still; pistol 25 cm further away.
+5. [should] skill 28 Incendiary Shell 0.24 and 20 Repair Kit 0.38, 31 Cryo Shell 0.35: pistol, fist or forearm before the face → 12 cm lower.
+6. [should] skill 17 Tactical Nuke 0.80 to 0.95 lays both pistols on the own skull like a yoke → arms crossed 10 cm above the hair, as 34 Saturation Bombing does it at 0.82.
+7. [should] swing1, swing2: STILL nothing below the belt answers the shot (hip 34 and 40 degrees come from the turn, both soles stay) → front knee gives 6 degrees at the shot, back heel lifts 4 cm until 0.25.
+
+### slime_lord: 8 APPROVE
+Works: the jar rides on the flat left hand in every clip and has its own weight: it lags in the run, swings out as the counterweight of the mace; three honest mace blows (across, up from the knee, down from full height with the knees going under at 0.43), each with wind-up and rest; the cloth strips hang and trail now, none stands up to the belt in the run; hurt keeps mace and jar apart; the fall sinks on one knee, then the side, and nothing floats any more.
+1. [should] skills 7 Acid Geyser (0.33 to 0.52), 8 Primordial Flood (0.42 to 0.66), 32 Jelly Rampart (0.40 to 0.64), 35 Primordial Singularity (0.50 to 0.95), 15 Ooze Titan (0.72 to 0.98): mace up right, jar up left, five times the same picture → Flood: pour the jar out at knee height in a half circle; Rampart: mace level before the chest, pushed forward; the high pose stays with Singularity.
+2. [should] skills 6 Viscous Orbs 0.38, 10 Mitosis 0.42, 24 Spike Mutation 0.41, 28 Cell Split 0.38: both arms out to the sides at the cast, one picture four times → Mitosis: hands together and torn apart low; Spike Mutation: curled up, then chest thrown out, arms behind the back.
+3. [should] skill 5 Sludge Beam 0.33 to 2.08: 1.7 s without a change, jar held out, mace on the ground → he must lean against the push: trunk 10 degrees back, jar arm shaking 2 to 3 cm, a step back at 1.2.
+4. [should] guard 0.12 to 0.22: the head of the mace lies on collar and jar lid, one lump; swing1 0.49 to 0.58: the shaft passes over the jar and the head touches the glass → left hand 15 cm down and back in both.
+5. [should] skill 2 Ooze Wave 0.33 to 0.53: folded up, the right arm behind the back, hand on the own knee, the mace stands behind the shoulder: no wave in it → left palm flat along the floor from right to left, arm long.
+6. [should] stance, game camera, 1st, 5th, 6th and 7th: STILL a small closed clump, the mace hidden behind the leg → right hand 20 cm out, head of the mace beside the boot, not behind it.
+7. [should] walk 0.42 to 0.58, side view: STILL one violet scrap flies behind the knee without a thread to the skirt → weight it to the strip above or delete it.
+8. [should] skills 11 Sap Mender (0.38 to 0.73) and 13 Frost Sage (0.41 to 0.77): the same stoop over the jar with the mace low at the right → Frost Sage upright, jar at the level of the eyes.
+
+## Across all of them
+1. [must for the ranger, should for the gunner] The dead go on moving their legs: ranger 1.38 to 2.42 (knee rises to 39 cm), gunner 1.12 to 2.42 (leg slides out), both on after the end of the clip → no foot target and no new leg key after the body has landed (fall time + 0.25 s); check: no bone but cloth moves more than 1 cm after that.
+2. [should] Skills that differ only in the wind-up. Every hero has some that are one picture from the cast on (list below) → rule for the checker: compare the pose at the cast and 0.15 s after it, not the whole clip; less than 25 degrees of mean difference over trunk, arms and legs = twin.
+3. [should] "Both arms up in a V" is the answer to every summon, buff, nova and rain: ranger 5 times, gunner 5, slime_lord 5 → one V a hero, the rest get other levels: hand on the floor, hands torn apart at the belly, one arm, kneeling.
+4. [should] Long skills are one held picture: Sludge Beam 1.7 s, Minigun Fury 1.0 s, Lunar Flare 0.6 s, Breath of the Wyrm 1.0 s, Blood Dance 2.2 s, Bladestorm Dance 2.1 s → every hold over 0.4 s needs a second pose to travel to (trunk 10 degrees, weight on the other foot) and 2 to 3 cm of shake.
+5. [should] In the leaps the legs stand as on the floor while the body is in the air: barbarian Leap Attack 0.15 to 0.59, rogue Death from Above 0.15 to 0.50, monk Fiery Ascent 0.29 to 0.53. Ninja (Backflip Scatter 0.23 to 0.43) and boomerang_knight show how: knees drawn up, soles free → thighs 60 degrees up, shins hanging, from 0.05 after the jump until 0.08 before the hit.
+6. [should] Kicks and flails that are only named: monk Spinning Crane Kick, ninja Lightning Kick and Nunchaku Flurry → the part that hits must be the furthest point of the outline at the hit.
+7. [should] What is held passes the face within 17 cm in 27 of 449 movements, 14 of them the barbarian's; most last one picture. Fists before the face count as well (gunner, ninja, monk's book).
+8. [should] Loose scraps between the legs (boomerang_knight, slime_lord) → no island of cloth without a neighbour of the same bone within 2 cm.
+
+## Alike
+- barbarian: 13 Battle Command = 35 Avatar of Carnage; 14 Grim Ward = 33 Axe Rain
+- rogue: throw = 18 Throwing Knife = 20 Ricochet Blade = cast
+- boomerang_knight: 12 Blade Barrier = 30 Gale Barrier; 23 Tempest Dash = 34 Tempest Sovereign; 2 Chakram = 5 Ricochet Rang
+- monk: swing3 = 18 Dragon Strike = 1 Flying Kick (the kick, arms spread)
+- ninja: no true pair; 18 Shuriken and 31 Art of the Inferno come close after the cast (same crouch, sword up behind)
+- ranger: 3 Guided Arrow = 7 Windrunner = 29 Constellation Shot; 13 Great Bear = 17 Avatar of the Wild = 31 Solar Flare
+- gunner: 16 Rocket Barrage = 33 Drone Swarm Pod = 23 Overclock; 1 Shotgun Blast = 27 Heavy Shell = 32 Rail Shot
+- slime_lord: 8 Primordial Flood = 32 Jelly Rampart = 35 Primordial Singularity; 6 Viscous Orbs = 10 Mitosis = 24 Spike Mutation = 28 Cell Split
+- between heroes: barbarian 12 War Cry = rogue 28 Crimson Tempest (same length 0.83, same marks, same pose 0.44 to 0.69: turned aside, chin up, arms hanging), and boomerang_knight 12 and 30 end in it too

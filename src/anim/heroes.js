@@ -6,8 +6,7 @@
 import { paladin, SKIRT } from './creatures.js';
 import { wob } from '../core/math.js';
 import { cut, splice, take, reel, fall, SMALL, clip, fist } from './cuts.js';
-import { OWN_A } from './own_a.js';
-import { OWN_B } from './own_b.js';
+import { OWN } from './own/all.js';
 
 const FING = ['fingL', 'tipL', 'fingR', 'tipR'];
 const GRIP = { R: [.02, .14, .99], L: [.02, .14, .99] };
@@ -67,7 +66,7 @@ export const STYLES = {
   staff: { weapon: GRIP, left: 'float', stance: { ...base, aR: [.46, -.80, .30], fR: [.10, .05, .99], hR: [.03, .99, .06], ...OFF, ...fist(12, 74) }, runPose: { aR: [.55, -.70, .15], fR: [.15, .02, .98], hR: [.10, .85, .50], aL: [.45, -.75, .35], fL: [-.05, .25, .96] }, clips: { swing1: WAND.swing1, swing2: WAND.swing2, swing3: clip(.62, [[.12, 'whoosh'], [.27, 'cast']], [[.14, { chest: [-14, 0, 0], aR: [.28, .92, .1], fR: [0, .96, .2], hR: [0, 1, 0], root: [0, .05, 0] }], [.28, { chest: [24, 0, 0], spine: [8, 0, 0], aR: [.12, -.50, .85], fR: [0, -.35, .93], hR: [0, .98, .18], root: [0, -.20, .08], kL: [.03, 0, .22] }, 'i'], [.45, { chest: [20, 0, 0] }]]) } },
   twin: { weapon: GRIP, left: 'twin', stance: { ...base, chest: [8, -6, 0], arms: [.46, -.86, -.02], fores: [.16, -.10, .97], hands: [.24, .62, .74], ...fist(74, 74) }, runPose: { arms: [.60, -.66, -.42], fores: [.40, -.45, .75], hands: [.5, .4, .5] }, clips: DUAL },
   great: { weapon: GRIP, left: 'both', grip2: -.22, stance: { ...base, chest: [6, 14, 0], hips: [0, 8, 0], aR: [.26, -.90, .28], fR: [-.36, -.02, .92], hR: [.42, .80, .42], ...fist(76, 76) }, runPose: { aR: [.40, -.80, .05], fR: [-.10, .10, .98], hR: [.55, .80, -.10] }, clips: TWO },
-  bow: { weapon: { L: GRIP.L, R: GRIP.R }, left: 'bow', stance: { ...base, chest: [2, -18, 0], aL: [.44, -.84, .22], fL: [.10, -.30, .94], hL: [-.30, .90, .30], aR: [.40, -.90, .05], fR: [.05, -.40, .90], ...fist(74, 34) }, runPose: { aL: [.60, -.70, .05], fL: [.30, -.30, .90], hL: [.3, .5, .8], aR: [.5, -.8, -.2] }, clips: SHOOT },
+  bow: { weapon: { L: GRIP.L, R: GRIP.R }, left: 'bow', stance: { ...base, chest: [2, -18, 0], aL: [.44, -.84, .22], fL: [.10, -.30, .94], hL: [-.30, .90, .30], aR: [.40, -.90, .05], fR: [.05, -.40, .90], ...fist(74, 15) }, runPose: { aL: [.60, -.70, .05], fL: [.30, -.30, .90], hL: [.3, .5, .8], aR: [.5, -.8, -.2] }, clips: SHOOT },
   guns: { weapon: GRIP, left: 'twin', stance: { ...base, arms: [.34, -.90, .14], fores: [.02, -.05, .99], hands: [.06, .30, .95], ...fist(70, 70) }, runPose: { arms: [.45, -.80, -.15], fores: [.10, .30, .94], hands: [.05, .80, .60] }, clips: GUNS },
   lute: { weapon: GRIP, left: 'lute', stance: { ...base, chest: [2, 0, 0], aR: [.52, -.80, .15], fR: [-.62, -.10, .78], hR: [-.7, -.1, .7], aL: [.50, -.70, .50], fL: [.2, .5, .8], ...fist(50, 38) }, clips: LUTE },
   fists: { weapon: GRIP, left: 'float', stance: { ...base, chest: [6, -18, 0], hips: [0, -12, 0], aR: [.36, -.86, .24], fR: [-.10, .10, .98], hR: [.10, .90, .42], aL: [.30, -.60, .72], fL: [-.20, .55, .80], hL: [0, .8, .6], kL: [.02, 0, .20], kR: [.04, 0, -.18], ...fist(40, 74) }, clips: FISTS },
@@ -123,9 +122,8 @@ const MOVES = {
   totem_master: { idle: ['axe/unarmed-idle-looking2', 'beast/breathing-idle'], ...BARE, over: { run: 'axe/unarmed-run-forward' }, keep: { right: [1, 1, .9], hL: .6 }, add: { chest: [3, 0, 0] } },
   slime_lord: { idle: ['beast/breathing-idle', 'beast/idle'], ...BRUTE, keep: { hR: .5, hL: .5 }, rest: .9 },
 };
-// OWN[class] = { stance, runPose, gait, moves, clips, grip2, tempo }: each laid over what the style and the school give (own_a.js, own_b.js).
-const OWN = { ...OWN_A, ...OWN_B };
-export const HEROES = Object.fromEntries(Object.entries(CLASS).map(([k, [s, gait, o = {}]]) => { const S = STYLES[s], W = OWN[k] || {}; return [k, { style: s, left: S.left, grip2: W.grip2 ?? S.grip2, weapon: S.weapon, tempo: W.tempo || 1, gait: { ...gait, ...W.gait }, stance: { ...S.stance, ...W.stance }, runPose: { ...S.runPose, ...W.runPose }, chains: SKIRT, extra: FING, clips: { ...COMMON, ...PLAIN_DO, ...S.clips, ...SCHOOL[FIGHTS[k] || 'magic'], ...W.clips }, moves: { ...MOVES[k], ...W.moves }, ...o }]; }));
+// OWN[class] = { stance, runPose, gait, moves, clips, grip2, tempo, skills: { 'Name of the skill': clip, [clips] or the words of gestures.js }, signs: { signature, great } }: each laid over what the style and the school give (own/<class>.js, one file each).
+export const HEROES = Object.fromEntries(Object.entries(CLASS).map(([k, [s, gait, o = {}]]) => { const S = STYLES[s], W = OWN[k] || {}; return [k, { style: s, left: S.left, grip2: W.grip2 ?? S.grip2, weapon: S.weapon, tempo: W.tempo || 1, skills: W.skills, signs: W.signs, gait: { ...gait, ...W.gait }, stance: { ...S.stance, ...W.stance }, runPose: { ...S.runPose, ...W.runPose }, chains: SKIRT, extra: FING, clips: { ...COMMON, ...PLAIN_DO, ...S.clips, ...SCHOOL[FIGHTS[k] || 'magic'], ...W.clips }, moves: { ...MOVES[k], ...W.moves }, ...o }]; }));
 /** Townsfolk and anyone else who carries nothing. */
 export const FOLK = { tempo: .9, gait: G({ walk: 1.2, runAt: 3.4, armSwing: .34, sway: 1.4 }), stance: { arms: [.24, -.96, .06], fores: [.04, -.86, .46], hands: [-.05, -.85, .5], ...fist(26, 26) }, chains: SKIRT, extra: FING, clips: { ...COMMON,
   talk: { dur: 2.6, loop: true, fade: .3, keys: [[0, { aR: [.30, -.86, .36], fR: [-.10, .10, .98] }], [.6, { aR: [.42, -.70, .50], fR: [.10, .40, .90], chest: [3, 6, 0], head: [2, 6, 0] }], [1.3, { aR: [.28, -.84, .40], fR: [-.20, .15, .96], head: [6, -4, 0] }], [1.9, { aL: [.42, -.72, .46], fL: [.10, .35, .92], aR: [.30, -.90, .20], head: [-2, 4, 4] }], [2.6, { aL: [.24, -.96, .06], fL: [.04, -.86, .46], aR: [.30, -.86, .36], fR: [-.10, .10, .98], chest: [0, 0, 0], head: [0, 0, 0] }]] },

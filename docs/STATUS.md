@@ -13,7 +13,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Hero models | **All twenty approved by all three critics in what they do**: poses, walks, blows, falls, hands (round 6, `critics/round6/`, 8 to 9) and the forty signs (round 7, `critics/round7/`, 8 to 9). Paint: round 4 (`critics/round4/`) approved 17 and 18 of 20; open there Death Knight, Dragoon, Slime Lord, repainted since and not judged again |
 | Armour | 180 suits of six interchangeable pieces, nine for each class, 61 of them kitbashed (`tools/forge/armourer.py`, `suitbook.py`). Not judged yet |
 | Rings and amulets | Seven of each, sculpted, chosen by rarity. Seen as pictures and on the floor of the game; no critic has judged them |
-| Interface | Critics' round 1: the title passes, the other screens do not yet (5.5 to 7.5); cures under way, then round 2 |
+| Interface | Critics' round 1: the title passes, the others did not pass (5.5 to 7.5, one 8 each for settings and shop); the cures are in, round 2 is due |
 | Weapons, shields, off-hands | About 150. One round of critics: 17 of 188 had all three votes |
 | Foes, beasts, pets | All with skeletons and recorded or written motion. Critics' round 2 on the first 22 (`critics/foes/`): artist approves 4, technical lead 6, the animator waits for the new motion. Since then the stiff loads of those 22 no longer stretch, seen by nobody but their maker. The next 20 have had their first round: artist 8 approvals, technical lead 3; six of them have been cured of the worst (a censer that hung from nothing, candles that did not burn, a shrine that floated, three faces that were lumps). Motion under way, then paint. 57 more wait for their first round |
 | Numbers | Hold from level 1 to 100 and past it on Nights (`scale.mjs`, `builds.mjs`) |
@@ -40,7 +40,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 - The aura and totem ring is shared by several classes; `cast.js` does not call `land` for walls.
 - The gatehouse of Herrington Hollow looks ragged where it is cut open for the camera.
 - The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. The siege, Thornwick Motte, can be played from the bell to the dawn; what it still lacks is in `briefs/siege_state.md`. The airship, the Sky Lanes, can be flown from the tower to the tower; what it still lacks is in `briefs/airship_state.md`. Climb, hunt: on the map, not built.
-- The interface is new (sculpted frames, portraits, the living hero in the bag); all fourteen screens have been looked at in three sizes, no critic has seen it yet.
+- The interface: fourteen screens. Three critics judged them once (`critics/interface/round1_*.md`: only the title passed); what they asked for has been cured and is measured by `tools/review/ui.js` at four sizes. Round 2 has not been held, so nothing but the title is approved.
 
 ## Next
 

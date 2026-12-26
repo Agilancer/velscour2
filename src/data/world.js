@@ -20,7 +20,7 @@ const LANDS = [
   sky: 'Black pines, wet slate, lantern gold. It is always an hour after sunset.', light: 'Candlelight that dies when you step out of it; stained glass throwing coloured pools on wet flagstones.',
   story: 'You wake on an altar you were meant to die on. Below the temple something has started to breathe, and the last town above the abyss is running out of candles.',
   kits: 'temple, forest road, charnel vault, barracks, farmland, moonlit tombs', areas: `
-*ruined_temple | The Ruined Temple | ruin | M | | The Breathing Lintel God | hymn husks, black-tongue choristers, wax priests, bell acolytes | Where the game begins. The choir died four hundred years ago and has not missed a service since.
+*ruined_temple | The Ruined Temple | ruin | M | | The God Under the Lintel | hymn husks, black-tongue choristers, wax priests, bell acolytes | Where your road begins. The choir died four hundred years ago and has not missed a service since.
 *herrington_hollow | Herrington Hollow | town | L | | | | The last town above the abyss: ten shops, nearly sixty people with names, three cats, three dogs, and a portal nobody will stand beside.
 *gallows_road | Gallows Road | wild | M | | The Third Pallbearer | pallbearers of hooks, crows, road bandits | Nine miles of oaks, and every one has a tenant. Some of them turn their heads as you pass.
 crowfield | Crowfield | wild | M | gallows_road | The Scarecrow Wedding | scarecrows, crow swarms, plough ghouls | The harvest came in screaming. The scarecrows have been arranged in pairs, facing an altar of straw.

@@ -42,6 +42,7 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "Triple check all the architecture and make sure there's **always walls where there should be walls**."
 - "How to make the perfect Diablo style action RPG but still make it **extremely unique** and stands out in the genre with its amazing graphics, gameplay, and unique spells." "Make this game insanely fun **both to play and watch** while auto play."
 - "Make sure the title screen has a new **3D logo** ... Have the 3D model **dripping with blood and gruesome**."
+- "Redesign the title screen a bit. Remove the arms coming up out of the blood, and have **blood dripping from the Velscour 2 models into the pool of blood below**." "If you want to put the arms back in, just make them **look cooler**, especially the one on the left. It looked **floppy and bad**." (So: arms only with real bones, tendons and a task; nothing limp on the title.)
 - "First, build me out a **map of the game** with all the different areas you think should exist."
 - "Be sure to write a length hand off document that explains **EXACTLY how to continue** working on this game." "Make sure you put the **tools and instructions on the repo** as well."
 

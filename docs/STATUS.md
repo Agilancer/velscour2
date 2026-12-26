@@ -23,7 +23,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 | Guides | One for each craft in [`style/`](style/README.md) with numbers and checklists, reference pictures in [`look/`](look/README.md), ready-made ways of working in `.claude/skills`, the critics in `.claude/agents`; `paint.py` and `style.mjs` check against them |
 | Tree, builds, relics | One giant tree, 80 builds (four per class), 60 relics |
 | Highlights | An option for foes, hero, pets and loot, colour and strength |
-| Title | Sculpted, bleeding, "2" |
+| Title | Sculpted, "2", with a heart that beats and an eye that looks; its blood gathers, falls and splashes in the pool, two flayed arms haul the ring of thorns down. Critics' round 3 (`critics/title/round3/`): 8.5, 8 and 8.5, three times APPROVE |
 | Herrington Hollow | Built, peopled, trading, shut all round (`town.js`) |
 | Walls | Every edge of every land has one (`walls.mjs`) |
 | What a picture costs (phone, a fight) | About 270 thousand triangles and 110 to 130 draws, from 1,139 thousand and 188; starts after 41 MB instead of 52. Phone frame rate still unmeasured |

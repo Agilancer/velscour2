@@ -10,6 +10,8 @@ export const MOODS = {
   charnel: { moon: '#d8ceb8', moonK: 1.9, dir: [-.36, .86, -.30], sky: '#665c50', ground: '#2c2016', hemi: 1.35, env: .85, fog: [.034, .029, .022], low: [.050, .040, .028], mist: 1.5, thick: .13, deep: .11, far: 27, exp: 1.5, back: '#0a0704', wet: .25, tint: [1.06, 1, .88], shade: [1.0, .97, .98], sat: 1.0, con: 1.10, rim: [.18, .15, .11] },
   // corpse light: green flames on wet stone
   catacombs: { moon: '#8fd8c8', moonK: 1.7, dir: [-.40, .84, -.32], sky: '#2f5a56', ground: '#1a1a12', hemi: 1.35, env: .8, fog: [.012, .032, .028], low: [.008, .060, .048], mist: 1.7, thick: .15, deep: .12, far: 26, exp: 1.55, back: '#020807', wet: .7, tint: [.98, 1.03, .94], shade: [.86, 1.02, 1.04], sat: 1.10, con: 1.10, rim: [.05, .20, .16] },
+  // a clear cold night with somebody else's fires all along the bottom of it
+  motte: { moon: '#b4c6ee', moonK: 3.0, dir: [-.67, .72, .18], sky: '#4c5b80', ground: '#3c2a1c', hemi: 3.6, env: 1.8, fog: [.040, .030, .030], low: [.085, .044, .026], mist: 1.0, thick: .05, deep: .010, far: 46, exp: 1.75, back: '#070608', wet: .55, tint: [1.06, 1, .92], shade: [.88, .96, 1.12], sat: 1.06, con: 1.12, rim: [.16, .20, .34] },
   // a moon much too near: hard silver, long shadows
   necropolis: { moon: '#cfe0ff', moonK: 3.8, dir: [-.62, .62, -.34], sky: '#5670b4', ground: '#222838', hemi: 2.2, env: 1.1, fog: [.022, .034, .070], low: [.050, .070, .120], mist: 1.7, thick: .14, deep: .09, far: 30, exp: 1.3, back: '#04060f', wet: .45, tint: [1.0, 1.0, 1.02], shade: [.84, .94, 1.18], sat: 1.06, con: 1.12, rim: [.16, .24, .46] },
   // red and violet glass on white marble, gold leaf on all of it

@@ -66,6 +66,22 @@ They laid siege to this castle once and lost, and nobody was left to bury them. 
 | **The Quiet One** `uc_quiet` | Nobody in the company knows her. | another kind of fear | Does not fight. Knocks three times; nothing reaches her until the gate opens. Every wound sets her down somewhere else, nearer the chapel. | As if there were time. |
 | **The Split-Plate Marshal** `uc_marshal` | *Cut in half at the first siege.* | guardian | Orders stones and the ram; plants his colours; shuts his own armour on you. Under a third of his life what is inside comes out, and the plate goes on striking alone. | One step, and the yard hears it. |
 
+## The Sky Lanes: the crews of the Red Sky
+
+They come by boat, on ropes and on wings, and whoever goes over the rail is gone with all he carried. No body here is new either (`src/live/pirates.js`); numbers and movements in `src/data/skyfoes.js`, deeds in `src/game/skydeeds.js`.
+
+| | Job | What only they do |
+|---|---|---|
+| **Hook Boarder** `ap_boarder` | crowd | Throws his hook and comes after it. |
+| **Rag Glider** `ap_glider` | hunter | Dives along a line, drops a squib on the way out. |
+| **Storm Crow** `ap_crow` | hunter | Carries burning things and lets them fall. |
+| **Powder Monkey** `ap_monkey` | bomb | Runs up with a lit keg on his back. |
+| **Sky Whaler** `ap_whaler` | grabber | A harpoon on a rope: what it hits is pulled in. |
+| **Flue Burner** `ap_flamer` | denier | A long breath of fire in a cone, turned slowly. |
+| **Boat Caller** `ap_ringer` | summoner | Rings, and more climb over the rail. |
+| **Captain Vane, Bosun Halfpint, Stoker Grue** `ap_rook`, `ap_bosun`, `ap_stoker` | lieutenant | One to a tale: swings in on a rope, a pistol, and a ruse of his own. |
+| **The Red Sky Reckoner** `ap_reckoner` | guardian | Has the flagship fire for him; cuts a rope and the ship falls; takes the wheel and she heels. |
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

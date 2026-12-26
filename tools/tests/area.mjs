@@ -2,6 +2,7 @@
 import { generate } from '../../src/world/gen.js';
 import { KITS } from '../../src/world/kits.js';
 import { layTrain } from '../../src/world/train.js';
+import { layShip, LEN } from '../../src/world/skyship.js';
 let bad = 0; const n = +process.argv[2] || 60;
 for (const kit in KITS) { const S = { rooms: 0, packs: 0, props: 0, lights: 0, walls: 0, way: 0, floor: 0 }; let t = Date.now();
   for (let s = 1; s <= n; s++) { const A = generate({ kit }, s), fail = (m) => { bad++; console.log(kit, 'seed', s, m); }; if (!A.start || !A.end) { fail('no start or end'); continue; } if (!(A.length < 1e8)) fail('the guardian cannot be reached'); if (A.length < 90) fail(`too short: ${A.length | 0} m`); if (A.packs.length < 10) fail(`only ${A.packs.length} packs`);
@@ -14,4 +15,6 @@ for (const kit in KITS) { const S = { rooms: 0, packs: 0, props: 0, lights: 0, w
   for (const c of T.cars) { let k = 0; for (let x = c.x0 + .75; x < c.x1; x += .5) for (let z = 14; z < 22; z += .5) k += A.reach[A.nav.i(x, z)] < 1e8 ? 1 : 0; if (k < 120) fail(`${c.kind} has no room to fight in (${k})`); if (c.S.P.some((v) => !Number.isFinite(v))) fail(`${c.kind} has a broken corner`); if (c.S.tris > 8000) fail(`${c.kind} is too heavy: ${c.S.tris}`); S.tris += c.S.tris; }
   for (const p of A.packs) if (!(A.reach[A.nav.i(p.x, p.z)] < 1e8) || !p.mix) fail(`a pack in car ${p.car} is shut in or empty`); const B = layTrain(s); if (B.train.order.join() !== O.join() || B.length !== A.length) fail('the same seed gave another train'); S.packs += A.packs.length; S.props += A.props.length; S.lights += A.lights.length; S.way += A.length; }
   console.log('train', Object.entries(S).map(([k, v]) => `${k} ${(v / m).toFixed(0)}`).join('  '), `${((Date.now() - t) / m / 2).toFixed(0)} ms each`); }
+// The ship of the Sky Lanes is laid by hand as well: here only that one deck in many seeds is open from the wheel to the bow; everything else about her is in ship.mjs.
+{ let least = 1e9; for (let s = 1; s <= Math.ceil(n / 2); s++) { const A = layShip(s), P = A.ship.spots; for (const k in P) for (const q of [P[k]].flat()) if (q.x !== undefined && k !== 'irons' && k !== 'vents' && !(A.reach[A.nav.i(q.x, q.z)] < 1e8)) { bad++; console.log('ship seed', s, k, 'is out of reach'); } let c = 0; for (const v of A.nav.g) c += v; least = Math.min(least, c / 4); } console.log(`ship  ${LEN} metres, never less than ${least | 0} square metres to stand on`); }
 console.log(bad ? `${bad} problems` : 'ok'); process.exit(bad ? 1 : 0);

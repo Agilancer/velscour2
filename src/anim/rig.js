@@ -35,6 +35,7 @@ function compile(clip, rig) {
   return { ...clip, dur: clip.dur || clip.keys[clip.keys.length - 1][0], tracks: tr, ev: clip.ev || [] };
 }
 
+const LEAN = [.40, .20], SIDE = [.46, .36], FLEX = .95, TURN = 1.4, MOVE = .42, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }, off = (v, n) => { const d = dot(v, n); return [v[0] - n[0] * d, v[1] - n[1] * d, v[2] - n[2] * d]; };          // what an arm can do, in radians (wrist): along the arm or towards the thumb
 const GRIP = 8;                                                        // a second hand lets go and takes hold again within an eighth of a second, never from one picture to the next
 export class Rig {
   /** inst from glb.instance(); def from creatures.js */
@@ -254,11 +255,13 @@ export class Rig {
       if (p < 0) for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; else qMul(wq, q, wq, p * 4, lq, q);
     }
     if (this.holds) for (const h of this.holds) if (h.pull) this.draw(h, dt);
-    if (this.shy) for (const h of this.shy) { this.clearFace(h, dt); this.roundHead(h, dt); }
+    if (this.fists) { this.wrist('R', true, dt); this.wrist('L', true, dt); }
+    if (this.shy) for (const h of this.shy) { this.clearFace(h, dt); this.roundHead(h, dt); if (this.fists) { this.wrist(h.s, false); this.aside(h); } }
     if (this.holds) for (const h of this.holds) this.hold(h, dt);
-    if (this.palm) this.offer(this.palm);
+    if (this.fists && !(this.fell > .5) && !this.def.quad) for (const s of ['L', 'R']) if (!this.fists[s] && this.armR[s]) this.ease(s, .95, .56);
+    if (this.palm) this.offer(this.palm, dt);
     const F = this.fell = this.falling(), top = this.layers[this.layers.length - 1], down = top && top.hold && top.out === null && top.name?.startsWith('die') && this.leg.L !== undefined && !this.def.quad ? clamp(top.t / .35 - .4) : 0; if (F || down || this.sink) this.limp(F, dt, down);
-    this.wdt = dt; this.wring('L'); this.wring('R'); this.steady(dt);
+    this.wdt = dt; if (this.fists) { this.sinew('L'); this.sinew('R'); } else { this.wring('L'); this.wring('R'); } this.late = false; this.steady(dt); if (this.late && this.fists && this.shy) this.again();
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
     const s = this.st; s.x = st.x; s.y = st.y || 0; s.z = st.z; s.yaw = st.yaw; s.scale = sc; const r = this.o.root; r.position.set(st.x, st.y || 0, st.z); r.rotation.y = st.yaw; r.scale.setScalar(sc);
@@ -281,7 +284,8 @@ export class Rig {
     this.reach(J, 0, A.ik, wp[a * 3], wp[a * 3 + 1], wp[a * 3 + 2], O[0], O[1], O[2], sg * .75, -.8, -.25);
     if (h.axis && h.v) {                                                                                  // the hollow of the fist on the haft, the thumb towards its head: the hand turns first, then the wrist goes where that wants it
       const u = h.axis(), G = this.rw, r = h.r ||= [0, 1, 2].map((c) => G[id['fing' + h.s] * 3 + c] - G[b * 3 + c]), d0 = h.d0 ||= [0, 1, 2].map((c) => G[b * 3 + c] - G[f * 3 + c]), at = [0, 0, 0]; h.at(at);
-      for (let k = 0; k < 3; k++) { qRot(T, 0, J, 4, ...d0); const l = Math.hypot(T[0], T[1], T[2]) || 1, d = (T[0] * u[0] + T[1] * u[1] + T[2] * u[2]) / l * .72, x = [T[0] / l - u[0] * d, T[1] / l - u[1] * d, T[2] / l - u[2] * d]; this.frameQ(T, 4, ...x, ...u); this.frameQ(T, 8, ...r, 0, 0, 1); qSetInv(T, 12, T, 8); qMul(J, 8, T, 4, T, 12); qRot(T, 0, J, 8, h.v.x, h.v.y, h.v.z); this.reach(J, 0, A.ik, wp[a * 3], wp[a * 3 + 1], wp[a * 3 + 2], at[0] - T[0], at[1] - T[1], at[2] - T[2], sg * .75, -.8, -.25); }
+      for (let k = 0; k < 3; k++) { qRot(T, 0, J, 4, ...d0); const l = Math.hypot(T[0], T[1], T[2]) || 1, d = (T[0] * u[0] + T[1] * u[1] + T[2] * u[2]) / l * .72, x = [T[0] / l - u[0] * d, T[1] / l - u[1] * d, T[2] / l - u[2] * d]; this.frameQ(T, 4, ...x, ...u); this.frameQ(T, 8, ...r, 0, 0, 1); qSetInv(T, 12, T, 8); qMul(J, 8, T, 4, T, 12); qRot(T, 0, J, 8, h.v.x, h.v.y, h.v.z); const lam = h.lam || 0; this.reach(J, 0, A.ik, wp[a * 3], wp[a * 3 + 1], wp[a * 3 + 2], at[0] - T[0], at[1] - T[1], at[2] - T[2], sg * .75 + u[0] * lam, -.8 + u[1] * lam, -.25 + u[2] * lam); }
+      qRot(T, 0, J, 4, ...d0); const lie = (T[0] * u[0] + T[1] * u[1] + T[2] * u[2]) / (Math.hypot(...d0) || 1), to = clamp((h.lam || 0) * .9 + Math.sign(lie) * Math.max(0, Math.abs(lie) - .5) * 3, -2.4, 2.4), m = 12 * dt; h.lam = dt > 0 ? (h.lam || 0) + clamp(to - (h.lam || 0), -m, m) : to;          // a forearm that lies along the haft cannot close a fist on it: the elbow goes where it comes across
     }
     const mixq = (i, w, j) => { T[0] = lq[i * 4]; T[1] = lq[i * 4 + 1]; T[2] = lq[i * 4 + 2]; T[3] = lq[i * 4 + 3]; if (w < 0) qSet(T, 4, 0, 0, 0, 1); else qInvMul(T, 4, wq, w * 4, J, j); mix4(T, 0, T, 4, W); for (let c = 0; c < 4; c++) lq[i * 4 + c] = T[c]; qMul(wq, i * 4, wq, par[i] * 4, lq, i * 4); };
     const place = (i) => { const q = par[i]; qRot(wp, i * 3, wq, q * 4, rp[i * 3], rp[i * 3 + 1], rp[i * 3 + 2]); for (let c = 0; c < 3; c++) wp[i * 3 + c] += wp[q * 3 + c]; };
@@ -310,18 +314,85 @@ export class Rig {
     const z = look(), d2 = Math.hypot(z[0], z[1], z[2]), lever = z[3], want = lever > .12 * sz ? Math.min(.75, Math.max(0, R - d2) / lever) * k : 0; h.q = (h.q || 0) + (want - (h.q || 0)) * (1 - Math.exp(-(want > (h.q || 0) ? 60 : 16) * dt)); if (h.q < .002) return;          // what the arm cannot give the wrist does
     const u = [T[0], T[1], T[2]], x = [u[1] * N[2] - u[2] * N[1], u[2] * N[0] - u[0] * N[2], u[0] * N[1] - u[1] * N[0]], xl = Math.hypot(...x); if (xl < .05) return; const sn = Math.sin(h.q / 2) / xl; T[20] = x[0] * sn; T[21] = x[1] * sn; T[22] = x[2] * sn; T[23] = Math.cos(h.q / 2); for (let i = 0; i < 4; i++) T[24 + i] = wq[j * 4 + i]; qMul(wq, j * 4, T, 20, T, 24); qInvMul(lq, j * 4, wq, par[j] * 4, wq, j * 4); this.follow(j);
   }
+  /** The wrist has had its say and what is held still passes too near the head: then the whole arm goes aside from the shoulder, elbow, wrist and weapon as they are. */
+  aside(h) {
+    const { wp, wq, lq, par, id } = this, j = id['hand' + h.s], c = id.head, a = id['arm' + h.s], k = 1 - (h.k ?? 1); if (!h.u || j === undefined || c === undefined || a === undefined || this.def.quad || this.fell > .1) return; const sz = this.tall / 1.8, R = (.152 + .02 * k + Math.min(.1, h.r)) * sz, N = h.n;
+    for (let g = 0; g < 2; g++) {
+      qRot(T, 0, wq, j * 4, ...h.u); qRot(T, 4, wq, j * 4, ...h.p); qRot(T, 8, wq, c * 4, 0, .09 * sz, .03 * sz); const u = [T[0], T[1], T[2]], p = [0, 1, 2].map((i) => wp[j * 3 + i] + T[4 + i]), m = [0, 1, 2].map((i) => p[i] - wp[c * 3 + i] - T[8 + i]), t = clamp(-dot(m, u), -(h.back || 0), h.len), v = m.map((x, i) => x + u[i] * t), d = Math.hypot(...v); if (d >= R) return;
+      let n = N && Math.hypot(...N) > .5 ? off(N, u) : off(v, u), l = Math.hypot(...n); if (l < .05) { n = v; l = d || 1; } n = n.map((x) => x / l); const vn = dot(v, n), go = Math.sqrt(vn * vn + R * R - d * d) - vn, at = [0, 1, 2].map((i) => p[i] + u[i] * t - wp[a * 3 + i]), x = cross(at, n), xl = Math.hypot(...x); if (xl < .05) return;
+      const q = Math.min(.55, go / xl) / 2, sn = Math.sin(q) / xl; T[20] = x[0] * sn; T[21] = x[1] * sn; T[22] = x[2] * sn; T[23] = Math.cos(q); for (let i = 0; i < 4; i++) T[24 + i] = wq[a * 4 + i]; qMul(wq, a * 4, T, 20, T, 24); qInvMul(lq, a * 4, wq, par[a] * 4, wq, a * 4); this.follow(a);
+    }
+  }
   /** The open hand under something that hovers or rests on it: palm up, fingers forward, never bent further than a wrist goes. */
-  offer(h) {
+  offer(h, dt = 0) {
     const { wp, wq, lq, rp, rw, par, id } = this, b = id['hand' + h.s], f = id['fing' + h.s], e = par[b]; if (f === undefined || !(h.w > .01)) return; const v = (P, i, j) => { let x = P[j * 3] - P[i * 3], y = P[j * 3 + 1] - P[i * 3 + 1], z = P[j * 3 + 2] - P[i * 3 + 2]; const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
     const r = h.r ||= v(rw, b, f), d = r[1], n0 = [r[0] * d, r[1] * d - 1, r[2] * d], u = v(wp, e, b), a = [u[0] * .75 + h.to[0], u[1] * .30 + h.to[1], u[2] * .75 + h.to[2]], l = Math.hypot(...a) || 1; for (let c = 0; c < 3; c++) a[c] /= l; h.a = a; const t = a[1], n1 = [-a[0] * t, 1 - a[1] * t, -a[2] * t];
     this.frameQ(T, 4, ...r, ...n0); qSetInv(T, 8, T, 4); this.frameQ(T, 4, ...a, ...n1); qMul(T, 12, T, 4, T, 8); mix4(wq, b * 4, T, 12, h.w); qInvMul(lq, b * 4, wq, e * 4, wq, b * 4); this.follow(b);
+    if (this.fists && this.armR[h.s] && !(this.fell > .5)) { const t = this.armR[h.s].thumb ||= unit(off([0, 0, 1], this.armR[h.s].f)); (this.cuff ||= {})[h.s] ||= {}; qRot(T, 0, wq, b * 4, ...t); this.swivel(h.s, [T[0], T[1], T[2]], dt); this.ease(h.s, .8, .42); }
   }
   /** A hand is not turned at the wrist, the whole forearm turns with it. What the pose asks of the wrist alone is shared out evenly between wrist and elbow, a part of it to the shoulder; only the skin sees this, everything is where it was. */
+  /** A wrist is not a ball joint. The fist is turned about what it holds until it lies in line with its forearm; what is missing then the weapon gives, lying aslant in the fist (LEAN), the wrist itself (SIDE), the forearm, which moves over (MOVE), and only
+   *  the rest is taken from where the weapon points. Where the forearm would have to be wrung further than it turns (TURN), the elbow is lifted or lowered. first: straight from the pose; else after something has pushed the weapon aside. fists[s]: 'grip' a haft, 'strap' a shield, 'free' an open hand. */
+  wrist(s, first, dt = 0) {
+    const { wp, wq, lq, par, id } = this, A = this.armR[s], b = id['hand' + s], e = id['fore' + s], u = id['arm' + s], how = this.fists[s]; if (!A || !how || b === undefined || this.def.quad || this.fell > .5) return;
+    const C = (this.cuff ||= {})[s] ||= (() => { const m = cross(A.h, A.f), l = Math.hypot(...m); return { th: Math.acos(clamp(dot(A.h, A.f), -1, 1)), m: l > .05 ? m.map((x) => x / l) : null, lean: 0 }; })(); if (!C.m) return; if (first) C.lean = 0;
+    const at = (i) => [wp[i * 3], wp[i * 3 + 1], wp[i * 3 + 2]], rot = (q, v) => { qRot(T, 0, wq, q * 4, v[0], v[1], v[2]); return [T[0], T[1], T[2]]; }, by = (i, n, t) => { const h = Math.sin(t / 2); T[4] = n[0] * h; T[5] = n[1] * h; T[6] = n[2] * h; T[7] = Math.cos(t / 2); for (let c = 0; c < 4; c++) T[8 + c] = wq[i * 4 + c]; qMul(wq, i * 4, T, 4, T, 8); }, set = (i) => { qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); }, keep = () => [wq[b * 4], wq[b * 4 + 1], wq[b * 4 + 2], wq[b * 4 + 3]], back = (k) => { for (let c = 0; c < 4; c++) wq[b * 4 + c] = k[c]; set(b); };
+    const grip = how === 'grip', spin = (v, n, t) => { const c = Math.cos(t), q = Math.sin(t), d = dot(v, n) * (1 - c), x = cross(n, v); return [0, 1, 2].map((i) => v[i] * c + x[i] * q + n[i] * d); };
+    if (!grip) { const L = this.layers[this.layers.length - 1], at0 = L && L.out === null ? FLEX : .38; C.fx = dt > 0 && C.fx !== undefined ? C.fx + (at0 - C.fx) * (1 - Math.exp(-(at0 > C.fx ? 18 : 7) * dt)) : at0; this.ease(s, how === 'strap' ? .14 : C.fx, how === 'strap' ? .14 : .44 * (.4 + .6 * C.fx / FLEX)); return; }          // an open hand at rest hangs; it bends far only when it does something
+    if (C.lean) by(b, rot(b, C.m), C.lean);                                      // back to where the weapon points, as the pose has it: it lies straight in the fist again
+    let U = rot(b, A.h);
+    for (let pass = 0; pass < 2; pass++) {
+      const a = unit(sub(at(b), at(e))), D = rot(b, A.f), p = off(D, U), q = off(a, U), lp = Math.hypot(...p), lq2 = Math.hypot(...q); if (lp > .02 && lq2 > .02) {
+        let f = Math.atan2(dot(cross(p, q), U), dot(p, q)); const g = Math.abs(f), stay = Math.min(g * .15, .16); f = Math.sign(f) * (g - stay); by(b, U, f * sstep(0, .3, lq2)); }
+      if (pass || !first) break;
+      if (!this.swivel(s, U, dt)) break; U = rot(b, A.h);
+    }
+    const a = unit(sub(at(b), at(e))), D1 = rot(b, A.f), sk = 1 - sstep(0, .3, Math.hypot(...cross(U, a))), N = cross(U, a).map((x, i) => x - cross(D1, a)[i] * sk), nl = Math.hypot(...N); if (nl < .01) { set(b); return; } for (let c = 0; c < 3; c++) N[c] /= nl;
+    let dev = C.th - Math.acos(clamp(dot(U, a), -1, 1)); const sg = Math.sign(dev) || 1, m = sg > 0 ? 0 : 1; dev = Math.abs(dev); const L0 = this.fists.lean?.[s] ? LEAN[m] : 0, W0 = SIDE[m], lean = Math.min(dev * L0 / (L0 + W0), L0), w = Math.min(dev - lean, W0); let left = dev - lean - w;
+    if (left > .002) { const go = Math.min(left * .7, MOVE), k = keep(); by(e, N, sg * go); set(e); back(k); left -= go; }
+    if (left > .002) by(b, N, -sg * left);                                     // what is still missing the weapon itself gives way
+    if (L0) by(b, N, -sg * lean); C.lean = sg * lean; set(b); if (L0) this.fists.lean[s](C.lean); this.ease(s, .6, .54);
+  }
+  /** Where thumb and forearm would have to be wrung against each other further than they turn, the elbow goes round the line from shoulder to hand: out and up when the thumb must look down, in to the ribs when the palm must look up. The hand stays where it is, turned as it is. */
+  swivel(s, U, dt) {
+    const { wp, wq, lq, par, id } = this, b = id['hand' + s], e = id['fore' + s], u = id['arm' + s], C = this.cuff[s], at = (i) => [wp[i * 3], wp[i * 3 + 1], wp[i * 3 + 2]], a = unit(sub(at(b), at(e))), up = off(sub(at(e), at(u)), a).map((x) => -x), Th = off(U, a), l0 = Math.hypot(...up), l1 = Math.hypot(...Th); let want = 0;
+    const tau = l0 > .02 && l1 > .05 ? Math.atan2(dot(cross(up, Th), a), dot(up, Th)) : 0, ab = Math.abs(tau); if (ab > 2.5 && C.way && Math.sign(tau) !== C.way) want = C.way * (Math.PI * 2 - ab - TURN); else { want = Math.sign(tau) * Math.max(0, ab - TURN); C.way = ab > 1.8 ? Math.sign(tau) : 0; } want = Math.sign(want) * Math.min(1.25, Math.abs(want)) * sstep(.05, .14, l0) * sstep(.1, .4, l1);
+    if (Math.abs(want) > .001) { const c = this.chestI, S = at(u), n = unit(sub(at(b), S)), E = sub(at(e), S), out = [T[0], T[1], T[2]]; qRot(T, 0, wq, c * 4, s === 'L' ? 1 : -1, 0, 0); for (let i = 0; i < 3; i++) out[i] = T[i]; const least = .205 * this.tall / 1.8, side = (t) => { const h = Math.cos(t), q = Math.sin(t), d = dot(E, n) * (1 - h), x = cross(n, E); return dot([0, 1, 2].map((i) => S[i] + E[i] * h + x[i] * q + n[i] * d - wp[c * 3 + i]), out); }, here = Math.min(side(0), least); for (let k = 0; k < 6 && side(want) < here - .002; k++) want *= .8; }
+    const m = 9 * dt; C.sw = dt > 0 && C.sw !== undefined ? C.sw + Math.max(-m, Math.min(m, want - C.sw)) : want; const t = C.sw; if (Math.abs(t) < .003) return false;
+    const S = at(u), H = at(b), n = unit(sub(H, S)), keep = [0, 1, 2, 3].map((c) => wq[b * 4 + c]), h = Math.sin(t / 2); for (const i of [u, e]) { T[4] = n[0] * h; T[5] = n[1] * h; T[6] = n[2] * h; T[7] = Math.cos(t / 2); for (let c = 0; c < 4; c++) T[8 + c] = wq[i * 4 + c]; if (i === u) qMul(T, 16, T, 4, T, 8); else qMul(T, 20, T, 4, T, 8); }
+    const set = (i, o) => { for (let c = 0; c < 4; c++) wq[i * 4 + c] = T[o + c]; qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); }; set(u, 16); set(e, 20); for (let c = 0; c < 4; c++) T[24 + c] = keep[c]; set(b, 24); return true;
+  }
+  /** Whatever is still asked of a wrist beyond what it can do (fx: towards palm and back of the hand, sd: towards thumb and little finger) it does not do. */
+  ease(s, fx, sd) {
+    const { wp, wq, lq, par, id } = this, A = this.armR[s], b = id['hand' + s], e = id['fore' + s], v = (q, x) => { qRot(T, 0, wq, q * 4, x[0], x[1], x[2]); return [T[0], T[1], T[2]]; }, a = unit([wp[b * 3] - wp[e * 3], wp[b * 3 + 1] - wp[e * 3 + 1], wp[b * 3 + 2] - wp[e * 3 + 2]]), D = v(b, A.f), t = unit(off(v(b, Math.abs(dot(A.h, A.f)) > .9 ? [0, 0, 1] : A.h), D)), g = Math.acos(clamp(dot(D, a), -1, 1)); if (g < .02) return;
+    let x = cross(D, a), l = Math.hypot(...x); if (l < .02) { x = t; l = 1; } x = x.map((c) => c / l); const i = dot(x, t) / fx, j = dot(x, cross(D, t)) / sd, most = 1 / Math.max(1e-3, Math.hypot(i, j)) * (1 - sstep(2.3, 3.0, g)); if (g <= most) return;
+    const h = (g - most) / 2; T[4] = x[0] * Math.sin(h); T[5] = x[1] * Math.sin(h); T[6] = x[2] * Math.sin(h); T[7] = Math.cos(h); for (let c = 0; c < 4; c++) T[8 + c] = wq[b * 4 + c]; qMul(wq, b * 4, T, 4, T, 8); qInvMul(lq, b * 4, wq, par[b] * 4, wq, b * 4); this.follow(b);
+  }
+  /** The turn of a hand is spread over the whole arm as in a body: the crook of the elbow looks where the arm bends to (a straight arm turns in the shoulder instead), the forearm turns between elbow and wrist, and the wrist itself keeps only a little of it. Only the skin sees this: elbow, hand and weapon stay where they are. */
+  sinew(s) {
+    const { wp, wq, lq, par, id } = this, A = this.armR[s], b = id['hand' + s], e = id['fore' + s], u = id['arm' + s]; if (!A || b === undefined || u === undefined || this.chestI === undefined) return; const M = (this.turned ||= {})[s] ||= [0, 0, 0], Z = (this.pit ||= {})[s] ||= [unit(off([0, 0, 1], A.a)), unit(off([0, 0, 1], A.f))], m = this.wdt * 46, dir1 = (i, j) => unit([wp[i * 3] - wp[j * 3], wp[i * 3 + 1] - wp[j * 3 + 1], wp[i * 3 + 2] - wp[j * 3 + 2]]);
+    const v = (Q, o, x) => { qRot(T, 0, Q, o, x[0], x[1], x[2]); return [T[0], T[1], T[2]]; }, ang = (p, q, n) => Math.atan2(dot(cross(p, q), n), dot(p, q)), to = (x, y, w) => { let d = w - y; if (x) { while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; } return M[2] ? y + Math.max(-m, Math.min(m, d)) : w; }, arc = (x, y, o) => qArc(T, o, x[0], x[1], x[2], y[0], y[1], y[2]), roll = (n, t, o) => { const h = Math.sin(t / 2); T[o] = n[0] * h; T[o + 1] = n[1] * h; T[o + 2] = n[2] * h; T[o + 3] = Math.cos(t / 2); }, put = (i, o) => { for (let c = 0; c < 4; c++) wq[i * 4 + c] = T[o + c]; qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); };
+    const au = dir1(e, u), a = dir1(b, e), hand = [wq[b * 4], wq[b * 4 + 1], wq[b * 4 + 2], wq[b * 4 + 3]], F0 = off(a, au), bent = Math.hypot(...F0), D0 = v(wq, b * 4, A.f), Z1 = v(wq, b * 4, Z[1]); arc(D0, a, 48); const Th = unit(off(v(T, 48, Z1), a)); arc(a, au, 48); const Tu = v(T, 48, Th), ch = this.chestI * 4;
+    const ca = v(wq, ch, A.a); arc(ca, au, 52); qMul(T, 56, T, 52, wq, ch); const p0 = unit(off(v(T, 56, Z[0]), au)), k = sstep(.14, .5, bent); let f = k > 0 ? ang(Tu, unit(F0), au) : 0; f *= k; const P = ang(p0, Tu, au); let rho = P + f; while (rho > Math.PI) rho -= Math.PI * 2; while (rho < -Math.PI) rho += Math.PI * 2; rho = Math.sign(rho) * Math.min(Math.abs(rho), 1.35) * (1 - sstep(2.5, 3.1, Math.abs(rho))); M[0] = to(0, M[0], rho);
+    roll(au, M[0], 60); qMul(T, 36, T, 60, T, 56); put(u, 36); arc(v(T, 36, A.f), a, 48); qMul(T, 40, T, 48, T, 36); const pf = unit(off(v(T, 40, Z[1]), a)); const tau = ang(pf, Th, a), own = tau - Math.sign(tau) * Math.min(Math.abs(tau) * .3, .45); M[1] = to(1, M[1], own); M[2] = 1; let rest = tau - M[1]; while (rest > Math.PI) rest -= Math.PI * 2; while (rest < -Math.PI) rest += Math.PI * 2; if (Math.abs(rest) > .75) M[1] += rest - Math.sign(rest) * .75;          // however quick the hand, the wrist never waits for the forearm longer than that
+    if (M[1] > Math.PI) M[1] -= Math.PI * 2; if (M[1] < -Math.PI) M[1] += Math.PI * 2;
+    roll(a, M[1], 60); qMul(T, 44, T, 60, T, 40); put(e, 44); for (let c = 0; c < 4; c++) wq[b * 4 + c] = hand[c]; qInvMul(lq, b * 4, wq, par[b] * 4, wq, b * 4); this.follow(b);
+  }
   /** No joint turns faster than a body can: what would be a cut between two pictures becomes a very quick movement. Cloth and hair have their own springs. */
   steady(dt) {
+    if (this.lash) for (const s of ['L', 'R']) if (this.lash[s]) ((this.lashed ||= {})[s] ||= new Float64Array(8)).set(this.lash[s]);
     const { lq, n } = this, H = this.held ||= new Float64Array(n * 4), was = this.heldOn; this.heldOn = true; if (!was || !(dt > 0)) { H.set(lq); return; } const most = Math.cos(Math.min(1.4, 40 * Math.min(dt, .05)) / 2);
-    for (let i = 0; i < n; i++) { if (this.sprOf[i] >= 0) continue; const q = i * 4; let d = H[q] * lq[q] + H[q + 1] * lq[q + 1] + H[q + 2] * lq[q + 2] + H[q + 3] * lq[q + 3]; const sg = d < 0 ? -1 : 1; d *= sg; if (d < most) { const a = Math.acos(Math.min(1, d)), b = Math.acos(most), sn = Math.sin(a), k0 = Math.sin(a - b) / sn, k1 = Math.sin(b) / sn * sg; for (let c = 0; c < 4; c++) lq[q + c] = H[q + c] * k0 + lq[q + c] * k1; } for (let c = 0; c < 4; c++) H[q + c] = lq[q + c]; }
+    for (let i = 0; i < n; i++) { if (this.sprOf[i] >= 0) continue; const q = i * 4; let d = H[q] * lq[q] + H[q + 1] * lq[q + 1] + H[q + 2] * lq[q + 2] + H[q + 3] * lq[q + 3]; const sg = d < 0 ? -1 : 1; d *= sg; if (d < most) { this.late = true; const a = Math.acos(Math.min(1, d)), b = Math.acos(most), sn = Math.sin(a), k0 = Math.sin(a - b) / sn, k1 = Math.sin(b) / sn * sg; for (let c = 0; c < 4; c++) lq[q + c] = H[q + c] * k0 + lq[q + c] * k1; } for (let c = 0; c < 4; c++) H[q + c] = lq[q + c]; }
     if (!this.def.quad) { this.whip('L', dt); this.whip('R', dt); }
+  }
+  /** An arm that was held back is not where it was meant to be: once more round the head from where it is now. */
+  again() {
+    const { n, par, wp, wq, lq, rp, id, held: H } = this; for (let i = 0; i < n; i++) { const p = par[i], q = i * 4; if (p < 0) { for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; continue; } const s = this.sc[p]; qRot(wp, i * 3, wq, p * 4, rp[i * 3] * s, rp[i * 3 + 1] * s, rp[i * 3 + 2] * s); for (let c = 0; c < 3; c++) wp[i * 3 + c] += wp[p * 3 + c]; qMul(wq, q, wq, p * 4, lq, q); }
+    for (const h of this.shy) {
+      const a = id['arm' + h.s], W = this.lash?.[h.s], O = this.lashed?.[h.s], a4 = a * 4; if (a === undefined || !W) continue; const was = [0, 1, 2, 3].map((c) => lq[a4 + c]); this.aside(h); const now = [0, 1, 2, 3].map((c) => lq[a4 + c]);
+      const quick = () => { let m = 1; for (const [k, o] of [['fore', 0], ['hand', 4]]) { qInvMul(T, 28, wq, this.chestI * 4, wq, id[k + h.s] * 4); m = Math.min(m, Math.abs(O[o] * T[28] + O[o + 1] * T[29] + O[o + 2] * T[30] + O[o + 3] * T[31])); } return m; }, most = Math.cos(Math.min(1.5, 57 * Math.min(this.wdt, .05)) / 2);
+      if (O && now.some((x, c) => Math.abs(x - was[c]) > 1e-6)) for (const t of [1, .7, .4, .2, 0]) { if (t < 1) { for (let c = 0; c < 4; c++) { T[c] = was[c]; T[4 + c] = now[c]; } mix4(T, 0, T, 4, t); for (let c = 0; c < 4; c++) lq[a4 + c] = T[c]; qMul(wq, a4, wq, par[a] * 4, lq, a4); this.follow(a); } if (quick() >= most) break; }          // but no quicker than an arm is
+       for (let c = 0; c < 4; c++) H[a * 4 + c] = lq[a * 4 + c]; qInvMul(W, 0, wq, this.chestI * 4, wq, id['fore' + h.s] * 4); qInvMul(W, 4, wq, this.chestI * 4, wq, id['hand' + h.s] * 4); }
   }
   /** Shoulder, elbow and wrist each within their limit still add up to a whip: the forearm and the hand as a whole, seen from the chest, are held to 52 degrees a sixtieth. */
   whip(s, dt) {
@@ -329,7 +400,7 @@ export class Rig {
     qSet(T, 20, lq[a * 4], lq[a * 4 + 1], lq[a * 4 + 2], lq[a * 4 + 3]); for (let i = par[a], g = 0; i >= 0 && i !== this.chestI && g < 4; i = par[i], g++) { qMul(T, 24, lq, i * 4, T, 20); for (let c = 0; c < 4; c++) T[20 + c] = T[24 + c]; }
     for (let j = 0; j < 2; j++) {
       const q = (j ? b : f) * 4, o = j * 4; qMul(T, 24, T, 20, lq, q); let d = 0; if (old) for (let c = 0; c < 4; c++) d += W[o + c] * T[24 + c]; const sg = d < 0 ? -1 : 1; d = Math.min(1, d * sg);
-      if (old && d < most) { const an = Math.acos(d), sn = Math.sin(an), k0 = Math.sin(an - half) / sn, k1 = Math.sin(half) / sn * sg; for (let c = 0; c < 4; c++) T[24 + c] = W[o + c] * k0 + T[24 + c] * k1; qInvMul(T, 28, T, 20, T, 24); for (let c = 0; c < 4; c++) H[q + c] = lq[q + c] = T[28 + c]; }
+      if (old && d < most) { this.late = true; const an = Math.acos(d), sn = Math.sin(an), k0 = Math.sin(an - half) / sn, k1 = Math.sin(half) / sn * sg; for (let c = 0; c < 4; c++) T[24 + c] = W[o + c] * k0 + T[24 + c] * k1; qInvMul(T, 28, T, 20, T, 24); for (let c = 0; c < 4; c++) H[q + c] = lq[q + c] = T[28 + c]; }
       for (let c = 0; c < 4; c++) W[o + c] = T[20 + c] = T[24 + c];
     }
   }

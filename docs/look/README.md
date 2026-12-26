@@ -10,7 +10,7 @@ When something large changes, take the picture again with the command beside it,
 | [`guardians.jpg`](guardians.jpg) | eleven guardians (the twelfth is in `barrow.jpg`) | one shape nobody forgets | `lineup.js` |
 | [`lands_portrait.jpg`](lands_portrait.jpg) | eleven of the twelve places on an upright phone | each has its own ground colour, light and air | `tools/review/survey.js` |
 | [`barrow.jpg`](barrow.jpg) | Thornwood Barrow, the newest place, and its people | a torn wedding gown on thorns; seven bodies made without a single credit (the last figure is the Mourner of the temple, as a neighbour) | `survey.js`, `lineup.js` |
-| [`great_strokes.jpg`](great_strokes.jpg) | for each class: the signature (upper) and the great stroke (lower), at one moment | seventeen classes have a scene of their own; **Ranger, Necromancer and Dragoon still share one mark, the Nailed Eye, in three colours; they need a scene each** ([`../HANDOFF.md`](../HANDOFF.md), section 11) | `tools/review/skills.js class=<class> skills=signs out=<dir>` |
+| [`great_strokes.jpg`](great_strokes.jpg) | for each class: the signature (upper) and the great stroke (lower), at one moment | every class has a scene of its own. Ranger, Necromancer and Dragoon are newer than the rest and shown at their best moment, the others .8 s in: some of those have hardly begun there | `tools/review/skills.js class=<class> skills=signs out=<dir>` |
 | [`interface.jpg`](interface.jpg) | the screens, upright and on their side | iron frames, one red button, free middle | `tools/review/ui.js`, `tools/ui/sheet.py` |
 | [`bands.json`](bands.json) | how dark, dull, rough and heavy approved models of each kind are | the numbers `paint.py` compares with | `. tools/meshy/env.sh; $PY tools/tests/paint.py --write` |
 

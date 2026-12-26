@@ -21,6 +21,8 @@ export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id,
 export const WAY = Object.keys(P);
 /** The one place nobody is killed in: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. */
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
+/** Reached by its address only, until the night can be won. */
+PLACES.hollow_bastion = { id: 'hollow_bastion', name: AREAS.hollow_bastion.name, level: AREAS.hollow_bastion.level, about: AREAS.hollow_bastion.about, kit: 'motte', siege: {}, guardian: 'uc_marshal', sky: 'mist', beds: { 'amb/forest_night_storm': .30, 'amb/torch_loop': .25 }, song: { root: 61.7, mode: [0, 2, 3, 5, 7, 8, 10], beat: .50, lead: 'toll', often: .07, drone: 'wind', drum: 'x.......x..o....', bass: [0, 0, -4, -2] }, rise: 'He has come to see why it takes so long', still: 'The field lies down' };
 export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
 /** How often this hero has thrown down the guardian of a place. `done` came with the second place, so older heroes carry their temples in `depth`. */

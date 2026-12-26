@@ -1,0 +1,16 @@
+// What stands on which card. of: [model, { r: turned (pitch, yaw, roll in degrees), s: size, at: where }], '!id' are the horns of a demon. The order here is the order on the sheet: add at the end, never in between.
+const flask = ['l_life_flask', { r: [0, 0, 0] }], sk = (x, y, z, r = 0, s = 1) => ['g_gib_skull', { r: [0, r, 0], s, at: [x, y, z] }];
+const head = ['g_gib_skull', { s: .47, at: [0, -.055, .005], r: [-4, 0, 0] }], demon = (id, under) => ({ of: [head, ['!' + id]], fix: .27, up: .155, yaw: -16, pitch: 8, under, cold: .9 });
+export const SIGNS = {
+  // bets
+  quick: { of: [['p_grandclock']] }, clean: { of: [['w_light_shield', { r: [0, 20, 0] }]] }, dry: { of: [['l_life_flask', { r: [0, 0, 160] }]] }, thirst: { of: [flask] }, grave: { of: [['t_gravestone']] }, three: { of: [sk(-.55, -.2, 0, 20), sk(.55, -.2, 0, -20), sk(0, .55, -.2)] }, last: { of: [['w_crown_skull']] }, first: { of: [['w_executioner', { r: [0, 20, -40] }]] },
+  hand: { of: [['t_reaching_hand']] }, turn: { of: [['w_gate_shield', { r: [0, 20, 8] }]] }, keep: { of: [['h_sacks']] }, chest: { of: [['t_chest']], pitch: 18 }, take: { of: [['l_gold_pile']], pitch: 20 },
+  // debts
+  kill: { of: [sk(0, 0, 0)] }, kill2: { of: [['w_pit_axe', { r: [0, 20, -40] }]] }, gib: { of: [['g_gib_guts']], pitch: 40 }, maim: { of: [['g_gib_ribs']], pitch: 24 }, ash: { of: [['p_watchfire']] }, shatter: { of: [['p_ice_a']] }, champ: { of: [['w_wyrmhead_shield', { r: [0, 18, 0] }]] }, close: { of: [['g_gib_heart']], pitch: 24 }, full: { of: [['w_saint_shield', { r: [0, 20, 0] }]] }, ally: { of: [['beast_dog_hound', { r: [0, -40, 0] }]] }, streak: { of: [['g_gib_spine', { r: [0, 30, 35] }]] },
+  souls: { of: [['w_soul_orb']] }, chain: { of: [['w_bone_scythe', { r: [0, 0, -38] }]] }, vermin: { of: [['beast_rat', { r: [0, -45, 0] }]] }, pet: { of: [['beast_cat_black', { r: [0, -35, 0] }]] }, urns: { of: [['t_urn']] }, pray: { of: [['t_shrine']] }, blow: { of: [['w_judgement_mace', { r: [0, 20, -40] }]] }, candle: { of: [['p_candle']] }, horns: demon('big', '#ff4a20'), guest: { of: [['w_mask_idol']] },
+  ult: { of: [['w_worldend_hammer', { r: [0, 20, -40] }]] }, many: { of: [['t_bone_pile']], pitch: 24 }, sig: { of: [['l_ring', { r: [0, 20, 0] }]] }, throw: { of: [['t_barrel', { r: [0, 0, 35] }]] }, bet: { of: [['w_eye_jar']] }, god: { of: [['t_fallen_head']] }, break: { of: [['t_column_broken']] }, fast: { of: [['w_hourglass_blade', { r: [0, 20, -40] }]] }, nodie: { of: [['t_sarcophagus']], pitch: 24 }, find: { of: [['l_widows_eye', { r: [0, 20, 0] }]] }, worn: { of: [['h_armour_stand']] }, gold: { of: [['l_gold_pile']], pitch: 20 }, maw: { of: [['t_chest', { r: [0, 30, 0] }]], pitch: 10 },
+  // what is paid
+  row: { of: [['l_gold_pile', { s: 1, at: [0, -.3, 0] }], ['l_life_flask', { s: .8, at: [.35, .25, -.3] }]], pitch: 16 }, nine: { of: [['l_wyrm_mouth', { r: [0, 20, 0] }]] },
+  // the twelve
+  d_hunger: demon('hunger', '#ff1a10'), d_bell: demon('bell', '#ffc040'), d_moths: demon('moths', '#ff7a20'), d_twin: demon('twin', '#8a50ff'), d_winter: demon('winter', '#60b8ff'), d_clerk: demon('clerk', '#90d030'), d_coin: demon('coin', '#ffc040'), d_idiot: demon('idiot', '#8aa8ff'), d_arm: demon('arm', '#c060ff'), d_clock: demon('clock', '#b0e040'), d_big: demon('big', '#d8a070'), d_rain: demon('rain', '#ff1a10'),
+};

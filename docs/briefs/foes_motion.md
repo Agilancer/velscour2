@@ -20,3 +20,38 @@
 
 ## When it is done
 `unique.mjs --all` 0; `motion.mjs` not worse; `grips.js` 0 wrong; `syntax`, `style`, `play.js`; sheets with `judge.js` of all 22, looked at by yourself first, then all three critics. What fails is worked on again, never taken out.
+
+## Where it stands
+
+Everything below is in `src/anim/own_foes.js`, laid over the common moves of `creatures.js`, `brood.js` and `foes_moves.js`. The files of the models are untouched: weapons are seated in the fist when a body is built.
+
+**For all 81 foes:** hurts from four sides by seven builds instead of two folds; rises by build, guardians their own; the face turned to the victim round the blow (`gaze`) and never further down than `eyes` degrees while standing, going and being hit; blows turned so that hand and chest go at the victim (`AIM`, measured); the breast to the front in every stance (`STAND`); a closed fist round whatever is held (`fist`), the blade turned into the line of the forearm at the hit as far as a wrist bends (60 degrees).
+
+"Seen" means in the sheet of `judge.js` or `bench.mjs`; "measured" by `motion.mjs`, `wrists.mjs`. **No critic has judged any of this yet.**
+
+| foe | cured | still open |
+|---|---|---|
+| Hymn Husk | tell from the first moment, blow falls on the victim, end sags; own hurt (seen) | |
+| Black Tongue | head up 30 degrees, lash with the mouth foremost, second blow, hurt without the fold (seen) | the tongue has no bones of its own |
+| Mandible Chanter | sings with open arms and chest, bells swing in the walk (seen) | |
+| Wax Priest | shuffles, stiff hurt like a candle, one push with both hands (seen) | the hurt is modest |
+| Bell Acolyte | ringer's pull with three swings, staggers under the load, shoulders turn 17 degrees each way (seen, measured) | arms cannot go higher than 48 degrees without tearing the skin, so the pull is told by the knees; quiet from .7 to 1.6 s |
+| Cantilever Hand | heave, late fist, lands before the front foot; stone arm stays down when hit (seen) | the arm holds .3 s after `atk2` |
+| Wicker Porter | quick little steps, stamp with both knees, fuse trembles faster and faster (seen) | walk slides 6 to 8 cm a second (measured) |
+| Mourner | both hands out of the hair, wail with the face up, thrown backwards (seen) | |
+| Inward Crown | tell, both blows end facing the victim (seen) | feet drag in the crawl: .74 in `motion.mjs`, it is a crawl on hands |
+| Lintel God | breath with both feet down, stagger with two tries to rise, shoulders 18 degrees instead of 34, comes to rest flat behind his stone (seen, measured) | he hardly winces: rule for guardians |
+| Hook Pallbearer | staff in the fist, casts and hauls, both hands on the staff, own hurt, head up (seen) | upper arm rolls 77 degrees in one picture at the end of `atk2` |
+| Rope Piper | arm out at the hit, hauls the rope hand over hand, shoulders answer the step (seen) | |
+| Hookjaw | hook in the fist, feet forward in the walk, feet no longer jump (seen) | |
+| Red Bailiff | barrel level at the shot, arm drawn back after the writ, kick as it was (seen) | |
+| Flayed Watchman | charge behind the levelled lance, lantern swings three times, lance pulled back after the blow (seen) | |
+| Third Pallbearer | sword in the fist, long raise before the blow, shout with both feet down, rise of 3 s on his sword (seen) | |
+| Graft Man | raised arm is the tell, then rakes down; flick at the throw (seen) | |
+| Root Crawler | crawls on all fours in walk and run with the face up, strikes from the crawl, one arm gives way when hit, knees no longer spin (seen, measured) | |
+| Thorn Midwife | hop, then a slash at breast height; snaps backwards when hit (seen) | |
+| Press Brute | axe in the fist, throws with both arms at the victim, rear foot stays down (seen) | upper arm rolls 93 degrees in one picture at the throw |
+| Pruner | one full turn with the blade out, faces the victim before and after (seen) | |
+| Orchard Under the Skin | charge on his feet, birth on one knee and one hand, death in stages with the crown above the floor, own rise (seen) | |
+
+**The next twenty** (artist and technical lead, round 1b): Casket Hand, Slag Bone (blade twice as stout in the hand), Bog Crown, Shroud Warden, Grave Pike, Grave Lord, Spine Lancer, Mortheus: fists closed, weapon in the palm. Spine Lancer, Mortheus, Kneeling Reliquary, Candle Lich, Pale Dowager, Shelf Breaker, Bone Tallyman, Shroud Warden: 12 to 20 degrees higher, also when hit. Loom Doll faces the front. Tomb Shield turns the clean face of the stone to the enemy (`plate`). Tallow Vicar stands upright with his candles up. Seen on the bench.

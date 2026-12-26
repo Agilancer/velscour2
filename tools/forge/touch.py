@@ -2,8 +2,8 @@
 
     . tools/meshy/env.sh; MESHY_RAW=<folder of raw models> $PY tools/forge/touch.py [names...] [--view out.jpg]      all twenty without a name; recipes: tools/forge/touchbook.py
 
-It changes only the pictures inside assets/models/<name>.glb, never the skin or the skeleton, and starts from the raw sheet every time, so it may be run as often as one likes and after part.sh.
-Without the raw model it takes the sheet that is in the .glb, twice the size: then it must not be run twice."""
+It starts from the raw sheet every time, so it may be run as often as one likes, after part.sh. Most recipes change only the pictures; some also bolt things on, press a few points into shape, cut a web or drop loose splinters (what of that can be undone: docs/briefs/painter_state.md).
+Without the raw model it takes the sheet that is in the .glb, twice the size; on a suit that is painted already it then stops. After it: tools/forge/relief.py --add <names>."""
 import io, json, math, os, struct, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -30,6 +30,7 @@ class Body(Hand):
         full = s.G.view(b['prim']['indices']).reshape(-1, 3).astype(int); T = np.concatenate([full[x // 3:(x + c) // 3] for x, c in ex['cuts'].values()]); ids = np.concatenate([np.full(c // 3, i) for i, (x, c) in enumerate(ex['cuts'].values())]); U = UV[T].reshape(-1, 2) % 1.0000001; z, hit = raster(U, np.arange(len(U)).reshape(-1, 3), np.repeat(ids, 3)[:, None].astype(float), S); s.piece = np.where(hit, np.round(z[..., 0]), -1).astype(np.int8)
         raw = os.path.join(os.environ.get('MESHY_RAW', 'meshy_raw'), n, 'rig2.glb'); s.raw = os.path.exists(raw); g = s.G.g
         if s.raw: R = I.Glb(raw); mt = R.g['materials'][0]; pb = mt['pbrMetallicRoughness']; small = lambda p: p if rm == 1 else (lambda q: (q.paste(p.resize((int(round(S * rm)),) * 2, Image.LANCZOS)), q)[1])(Image.new('RGB', (S, S))); pic = lambda t: np.asarray(small(R.image(t).convert('RGB').resize((S, S), Image.LANCZOS)), np.float32) / 255; s.B, s.O, s.H = pic(pb['baseColorTexture']), pic(pb['metallicRoughnessTexture']), pic(mt['normalTexture'])
+        elif not read and s.pic('base').width >= S and not os.environ.get('TWICE'): raise RuntimeError(f'{n} is painted already and its raw sheet {raw} is not here: it would be painted twice (docs/briefs/painter_state.md says where it comes from; TWICE=1 does it all the same)')
         else: s.B, s.O, s.H = (np.asarray(s.pic(k).convert('RGB').resize((S, S), Image.LANCZOS), np.float32) / 255 for k in ('base', 'orm', 'normal'))
         s.O = s.O.copy(); s.O[..., 0] = np.asarray(s.pic('orm').convert('RGB').resize((S, S)), np.float32)[..., 0] / 255; s.E = np.zeros_like(s.B); s.B0 = s.B.copy(); s.hue0, s.sat0 = s.hue, s.sat
     # ---- arrays in and out of the file
@@ -77,7 +78,7 @@ class Body(Hand):
             n = len(t['V'])
             if 'uv' in t: uv = t['uv']
             else: x, y, r = spot[t['look']]; uv = (np.array([x - r + 2, y - r + 2]) + np.clip(t['U'], 0, 1) * (2 * r - 4)) / S
-             add.setdefault(t['slot'], []).append(t['F'] + o); o += n; T['POSITION'].append(t['V'].astype(np.float32)); T['NORMAL'].append(np.round(t['N'] * 127).astype(np.int8)); T['TEXCOORD_0'].append(np.round(uv * 65535).astype(np.uint16))
+            add.setdefault(t['slot'], []).append(t['F'] + o); o += n; T['POSITION'].append(t['V'].astype(np.float32)); T['NORMAL'].append(np.round(t['N'] * 127).astype(np.int8)); T['TEXCOORD_0'].append(np.round(uv * 65535).astype(np.uint16))
             g = np.cross(t['N'], [.31, .87, .38]); g /= np.linalg.norm(g, axis=1, keepdims=True) + 1e-9; T['TANGENT'].append(np.round(t['tan'] * 127).astype(np.int8) if 'tan' in t else np.column_stack([np.round(g * 127), np.full(n, 127)]).astype(np.int8)); J = np.zeros((n, 4), kind('JOINTS_0')); J[:, 0] = t['bone']; W = np.zeros((n, 4), kind('WEIGHTS_0')); W[:, 0] = np.iinfo(W.dtype).max if W.dtype.kind == 'u' else 1
             if 'like' in t: J, W = T['JOINTS_0'][0][t['like']], T['WEIGHTS_0'][0][t['like']]
             T['JOINTS_0'].append(J); T['WEIGHTS_0'].append(W)

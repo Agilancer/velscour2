@@ -21,13 +21,14 @@ function texture(im, srgb, aniso) {
   return t;
 }
 
-/** maxTex: textures larger than this are shrunk while loading (phones). */
-export function loadGLB(url, { maxTex = 0, aniso = 4 } = {}) {
-  if (!cache.has(url)) cache.set(url, read(url, maxTex, aniso));
+/** maxTex: textures larger than this are shrunk while loading (phones). There the creases of things (crease: 2) and what shines (always) are kept at half that: on a phone nobody can tell, and it is a third of all the memory on the card. */
+export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1 } = {}) {
+  if (!cache.has(url)) cache.set(url, read(url, maxTex, aniso, crease));
   return cache.get(url);
 }
 
-async function read(url, maxTex, aniso) {
+async function read(url, maxTex, aniso, crease) {
+  const few = maxTex && maxTex <= 512, cap = { base: maxTex, normal: few ? maxTex / crease : maxTex, orm: few ? maxTex / 2 : maxTex, emissive: maxTex / 2 };
   const at = url.lastIndexOf('/') + 1; relief ||= fetch(`${url.slice(0, at)}relief.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const [res, flips] = await Promise.all([fetch(url), relief]);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
@@ -53,7 +54,7 @@ async function read(url, maxTex, aniso) {
   const m = g.materials[0], ti = { base: m.pbrMetallicRoughness.baseColorTexture, normal: m.normalTexture, orm: m.occlusionTexture, emissive: m.emissiveTexture }, tex = {};
   await Promise.all(Object.keys(ti).filter((k) => ti[k]).map(async (k) => {
     const im = g.images[g.textures[ti[k].index].extensions.EXT_texture_webp.source], [o, len] = view(im.bufferView);
-    tex[k] = texture(await bitmap(new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), k === 'emissive' ? maxTex / 2 : maxTex), k === 'base' || k === 'emissive', aniso);
+    tex[k] = texture(await bitmap(new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), cap[k]), k === 'base' || k === 'emissive', aniso);
   }));
   const bones = [], points = {}, extras = g.nodes[0].extras || {};
   if (g.skins) {

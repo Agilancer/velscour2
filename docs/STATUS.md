@@ -31,7 +31,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 - The aura and totem ring is shared by several classes; `cast.js` does not call `land` for walls.
 - The gatehouse of Herrington Hollow looks ragged where it is cut open for the camera.
 - The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. Airship, siege, climb, hunt: on the map, not built.
-- The interface is being rebuilt with sculpted frames; not every screen has it yet, and no critic has seen it.
+- The interface is new (sculpted frames, portraits, the living hero in the bag); no critic has seen it yet.
 
 ## Next
 

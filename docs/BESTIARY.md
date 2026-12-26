@@ -19,6 +19,19 @@ Four hundred years ago the choir sang the last mass while the roof came down. No
 | **Inward Crown** `inward_crown` | Crowned by the crowd; the spikes point in. | elite | Leaps from eight metres; its bite bleeds. | On its knuckles, like something that was once a man. |
 | **The God Under the Lintel** `lintel_god` | The saint they built the church on. *It holds the roof up. It would like to stop.* | guardian | Breathes the dead air out of its chest; brings the ceiling down; calls the choir. | One step at a time. The floor knows. |
 
+## The Iron Express: everybody aboard has a job
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Rail Raider** `rail_raider` | Rides alongside, robs what moves. The hat stays on. | crowd | Rolls a burning powder keg down the car. | Leans into the wind even indoors. |
+| **Roof Runner** `roof_runner` | Hare-eared hood, goggles, hobnails. Nobody pays them to be up there. | hunter | Goes up over the ribs and comes down where you stand; only the shadow tells. | Low and sideways, then very fast. |
+| **Coal Wraith** `coal_wraith` | What the coal was before it was coal. | crowd | Seeps into the floor and rises out of it burning. | Bent, long-armed, on thin legs. |
+| **Ember Stoker** `ember_stoker` | Carries the fire on their back so that the engine never waits. | bruiser | Throws a shovelful along the car; the floor burns for it. | Heavy, under a load. |
+| **Dead Letter** `dead_letter` | Post that nobody came for. It came itself. | shooter | Posts itself straight through you, and throws sealed envelopes at your feet. | Hands first. |
+| **Ticket Conductor** `ticket_conductor` | Punches tickets, and those without one. | denier | A row of punch holes that walks after you; changes places with you. | Stiff, polite, sudden. |
+| **The Turnkey** `turnkey` | *Locked every door on this train. Remembers which of them screamed.* | lieutenant | Drops a cage over you; swings the key ring. | Every step shakes the bars. |
+| **The Chief of the Express** `express_chief` | *The train has not stopped in ninety years.* | guardian | Fights with the train: burning lanes, brakes, steam, the furnace door. | Like something that is bolted down and walks anyway. |
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

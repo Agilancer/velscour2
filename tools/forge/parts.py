@@ -122,7 +122,7 @@ def ribs(c, w, h, dp, n, r, m, tilt=18, gap=28, rt=None, squash=(1, .55), sternu
     return at(union(*out, k=r * .6), c, rt)
 
 
-def spine(pts, r, m, n=12, spike=1.0, back=(0, 0, -1)):
+def spine(pts, r, m, n=12, spike=1.0, back=(0, 0, -1), join=.3):
     """Vertebrae along a polyline, each with a spur pointing `back` (a vector, or a function of 0..1)."""
     P = np.array(pts, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; s /= s[-1]; out = []
     for i in range(n):
@@ -130,7 +130,7 @@ def spine(pts, r, m, n=12, spike=1.0, back=(0, 0, -1)):
         b = unit(back(t) if callable(back) else back); g = .75 + .5 * math.sin(math.pi * min(1, t * 1.1)); d = unit(q); sd = np.cross(d, b)
         out.append(union(ell(p, (r * g, r * .72 * g, r * g), aim(d), m), cone(p + b * r * .5, p + b * r * (1.3 + spike) * g - d * r * .4, r * .42 * g, r * .14, m),
                          cone(p + sd * r * .6, p + sd * r * 1.7 * g, r * .32, r * .16, m), cone(p - sd * r * .6, p - sd * r * 1.7 * g, r * .32, r * .16, m), k=r * .35))
-    return union(*out, k=r * .3)
+    return union(*out, k=r * join)
 
 
 def torso(hip, chest, w, m, lean=.5, dp=.62, belly=0.0, k=.05, hipw=.8):

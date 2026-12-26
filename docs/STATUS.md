@@ -31,7 +31,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 ## Not done, and known
 
 - **Rule 1 is open** for everything that ships: two of the three critics approve 17 and 18 of the twenty heroes, the animator's round is under way; foes, suits, props, areas, pets and spells have not had their round.
-- **Signatures and great strokes:** all twenty classes have both, Ranger, Necromancer and Dragoon since the last. `unique.mjs` compares them now and prints 13 debts of nine other classes at every run (seven look like a skill of their own class, five borrow a gesture, one asks for a shape that does not exist); 25 signs have no gesture of their own. No critic has judged any of them.
+- **Signatures and great strokes:** all twenty classes have both, and no two scenes look alike, nor like a skill (`unique.mjs --all` fails if they do). Five great strokes still move like another skill and 25 signs have no gesture in their book; the animators have them. No critic has judged any of them.
 - 41 of 719 models have more triangles than their guide allows (`paint.py`).
 - Sound has been checked for errors, not by ear. Frame rate has not been measured on a real phone. Whether the page is served has not been seen from here.
 - Big flat orange crescents close to the camera in a few Paladin skills; hard edges near necropolis statues; the forge's cracks end in nothing here and there.

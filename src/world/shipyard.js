@@ -163,7 +163,7 @@ const stay = (S, s) => { S.box(-.3, 0, -.3, .3, .42, .3, IRON, .05, 1.6); S.turn
 export function ironclad(T, seed) { const S = new Mason(seed); deck(S); bulwark(S, T); fittings(S, T); carriages(S, T); cathedral(S); shade(S, 0, [-9.5, -.6, -10, 58, 15, 20]); const n = S.C.length; flank(S, T); outworks(S); for (let i = n + 3; i < S.C.length; i += 4) S.C[i] = .95; return S; }
 
 export class Yard {
-  constructor(st, A) { this.st = st; this.A = A; this.T = A.ship; this.S = new THREE.Group(); this.S.position.set(X0, 0, Z0); this.mats = []; this.junk = []; this.slip = {}; const L = this.T.weather === 'blizzard' ? [.46, .52, .60, 1] : this.T.weather === 'ash' ? [.060, .054, .052, .8] : [0, 0, 0, 0]; this.own = { uLies: { value: new THREE.Vector4(...L) } }; this.veil = { value: 0 }; }
+  constructor(st, A) { this.st = st; this.A = A; this.T = A.ship; this.S = new THREE.Group(); this.S.position.set(X0, 0, Z0); this.mats = []; this.junk = []; this.slip = {}; const L = this.T.weather === 'blizzard' ? [.27, .325, .41, 1] : this.T.weather === 'ash' ? [.060, .054, .052, .8] : [0, 0, 0, 0]; this.own = { uLies: { value: new THREE.Vector4(...L) } }; this.veil = { value: 0 }; }
   mesh(g, m, o = {}) { const q = new THREE.Mesh(g, m); q.castShadow = o.cast !== false; q.receiveShadow = true; if (o.far) q.frustumCulled = false; (o.on || this.S).add(q); return q; }
   shape(k, fn) { return (this.slip[k] ||= (() => { const g = geometry(fn(new Mason(this.A.seed + k.length))); this.junk.push(g); return g; })()); }
   async load(base) {

@@ -262,7 +262,7 @@ export class Rig {
     if (this.fists && !(this.fell > .5) && !this.def.quad) for (const s of ['L', 'R']) if (!this.fists[s] && this.armR[s]) this.ease(s, .95, .56);
     if (this.palm) this.offer(this.palm, dt);
     const F = this.fell = this.falling(), top = this.layers[this.layers.length - 1], down = top && top.hold && top.out === null && top.name?.startsWith('die') && this.leg.L !== undefined && !this.def.quad ? clamp(top.t / .35 - .4) : 0; if (F || down || this.sink) this.limp(F, dt, down);
-    this.wdt = dt; if (this.fists) { this.sinew('L'); this.sinew('R'); } else { if (!this.def.quad && !(this.fell > .5)) for (const s of ['L', 'R']) if (this.armR[s] && id['hand' + s] !== undefined) this.ease(s, 1, .5); this.wring('L'); this.wring('R'); } this.late = false; this.steady(dt); if (this.late && this.fists && this.shy) this.again();
+    this.wdt = dt; if (this.fists) { this.sinew('L'); this.sinew('R'); } else { if (!this.def.quad && !(this.fell > .5)) for (const s of ['L', 'R']) if (this.armR[s] && id['hand' + s] !== undefined) this.ease(s, 1, .5); this.wring('L'); this.wring('R'); } this.late = false; this.steady(dt); if (this.late && this.fists && this.shy) this.again(); if (this.late && this.holds) for (const h of this.holds) if (h.pull && (h.W ?? h.w) > .3) this.regrip(h, dt);
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
     const s = this.st; s.x = st.x; s.y = st.y || 0; s.z = st.z; s.yaw = st.yaw; s.scale = sc; const r = this.o.root; r.position.set(st.x, st.y || 0, st.z); r.rotation.y = st.yaw; r.scale.setScalar(sc);
@@ -281,7 +281,7 @@ export class Rig {
   hold(h, dt = 0) {
     const { wp, wq, lq, rp, par, id } = this, A = this.armR[h.s]; if (!A || !(h.w > .01)) return; const a = id['arm' + h.s], f = id['fore' + h.s], b = id['hand' + h.s], p = par[a], sg = h.s === 'L' ? 1 : -1, O = h.o ||= new Float64Array(3), J = h.j ||= new Float64Array(16); h.at(O);
     const pl = [A.hip[0] - A.ik.f[0], A.hip[1] - A.ik.f[1], A.hip[2] - A.ik.f[2]], len = Math.hypot(...pl); let dx = O[0] - wp[f * 3], dy = O[1] - wp[f * 3 + 1], dz = O[2] - wp[f * 3 + 2]; const L = Math.hypot(dx, dy, dz) || 1; O[0] -= dx / L * len * .8; O[1] -= dy / L * len * .8; O[2] -= dz / L * len * .8;         // the wrist stops short of the grip
-    let W = h.w; if (h.pull) { const d = Math.hypot(O[0] - wp[a * 3], O[1] - wp[a * 3 + 1], O[2] - wp[a * 3 + 2]) - (A.ik.l1 + A.ik.l2) * .965; W *= 1 - clamp((d - .05) / .14); const m = GRIP * dt, w0 = h.W ?? W; W = h.W = dt > 0 ? w0 + clamp(W - w0, -m, m) : W; if (W < .01) return; }          // what cannot be reached is let go
+    let W = h.w; if (h.pull && h.keep) W = h.W ?? W; else if (h.pull) { const d = Math.hypot(O[0] - wp[a * 3], O[1] - wp[a * 3 + 1], O[2] - wp[a * 3 + 2]) - (A.ik.l1 + A.ik.l2) * .965; W *= 1 - clamp((d - .05) / .14); const m = GRIP * dt, w0 = h.W ?? W; W = h.W = dt > 0 ? w0 + clamp(W - w0, -m, m) : W; if (W < .01) return; }          // what cannot be reached is let go
     this.reach(J, 0, A.ik, wp[a * 3], wp[a * 3 + 1], wp[a * 3 + 2], O[0], O[1], O[2], sg * .75, -.8, -.25);
     if (h.axis && h.v) {                                                                                  // the hollow of the fist on the haft, the thumb towards its head: the hand turns first, then the wrist goes where that wants it
       const u = h.axis(), G = this.rw, r = h.r ||= [0, 1, 2].map((c) => G[id['fing' + h.s] * 3 + c] - G[b * 3 + c]), d0 = h.d0 ||= [0, 1, 2].map((c) => G[b * 3 + c] - G[f * 3 + c]), at = [0, 0, 0]; h.at(at);
@@ -382,7 +382,7 @@ export class Rig {
   /** No joint turns faster than a body can: what would be a cut between two pictures becomes a very quick movement. Cloth and hair have their own springs. */
   steady(dt) {
     if (this.lash) for (const s of ['L', 'R']) if (this.lash[s]) ((this.lashed ||= {})[s] ||= new Float64Array(8)).set(this.lash[s]);
-    const { lq, n } = this, H = this.held ||= new Float64Array(n * 4), was = this.heldOn; this.heldOn = true; if (!was || !(dt > 0)) { H.set(lq); return; } const most = Math.cos(Math.min(1.4, 40 * Math.min(dt, .05)) / 2);
+    const { lq, n } = this, H = this.held ||= new Float64Array(n * 4), was = this.heldOn; if (this.holds) (this.before ||= new Float64Array(n * 4)).set(H); this.heldOn = true; if (!was || !(dt > 0)) { H.set(lq); return; } const most = Math.cos(Math.min(1.4, 40 * Math.min(dt, .05)) / 2);
     for (let i = 0; i < n; i++) { if (this.sprOf[i] >= 0) continue; const q = i * 4; let d = H[q] * lq[q] + H[q + 1] * lq[q + 1] + H[q + 2] * lq[q + 2] + H[q + 3] * lq[q + 3]; const sg = d < 0 ? -1 : 1; d *= sg; if (d < most) { this.late = true; const a = Math.acos(Math.min(1, d)), b = Math.acos(most), sn = Math.sin(a), k0 = Math.sin(a - b) / sn, k1 = Math.sin(b) / sn * sg; for (let c = 0; c < 4; c++) lq[q + c] = H[q + c] * k0 + lq[q + c] * k1; } for (let c = 0; c < 4; c++) H[q + c] = lq[q + c]; }
     if (!this.def.quad) { this.whip('L', dt); this.whip('R', dt); }
   }
@@ -394,6 +394,18 @@ export class Rig {
       const quick = () => { let m = 1; for (const [k, o] of [['fore', 0], ['hand', 4]]) { qInvMul(T, 28, wq, this.chestI * 4, wq, id[k + h.s] * 4); m = Math.min(m, Math.abs(O[o] * T[28] + O[o + 1] * T[29] + O[o + 2] * T[30] + O[o + 3] * T[31])); } return m; }, most = Math.cos(Math.min(1.5, 57 * Math.min(this.wdt, .05)) / 2);
       if (O && now.some((x, c) => Math.abs(x - was[c]) > 1e-6)) for (const t of [1, .7, .4, .2, 0]) { if (t < 1) { for (let c = 0; c < 4; c++) { T[c] = was[c]; T[4 + c] = now[c]; } mix4(T, 0, T, 4, t); for (let c = 0; c < 4; c++) lq[a4 + c] = T[c]; qMul(wq, a4, wq, par[a] * 4, lq, a4); this.follow(a); } if (quick() >= most) break; }          // but no quicker than an arm is
        for (let c = 0; c < 4; c++) H[a * 4 + c] = lq[a * 4 + c]; qInvMul(W, 0, wq, this.chestI * 4, wq, id['fore' + h.s] * 4); qInvMul(W, 4, wq, this.chestI * 4, wq, id['hand' + h.s] * 4); }
+  }
+  /** The first hand was held back in a quick blow (steady), so the haft is not where the second hand was laid: once more onto the haft as it is, and that arm too no quicker than an arm is. */
+  regrip(h, dt) {
+    const { n, par, wp, wq, lq, rp, id, held: H } = this, P = this.before; if (!P || !(dt > 0)) return; const L = ['arm', 'fore', 'hand'].map((k) => id[k + h.s]); if (L.some((i) => i === undefined)) return;
+    for (let i = 0; i < n; i++) { const p = par[i], q = i * 4; if (p < 0) { for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; continue; } const s = this.sc[p]; qRot(wp, i * 3, wq, p * 4, rp[i * 3] * s, rp[i * 3 + 1] * s, rp[i * 3 + 2] * s); for (let c = 0; c < 3; c++) wp[i * 3 + c] += wp[p * 3 + c]; qMul(wq, q, wq, p * 4, lq, q); }
+    const lam = h.lam, keep = h.W; h.keep = true; this.hold(h, 0); h.keep = false; h.lam = lam; h.W = keep; if (this.fists) this.sinew(h.s); const b = Math.min(1.4, 57 * Math.min(dt, .05)) / 2;
+    const [a, f, w] = L, goal = [0, 1, 2].map((c) => wp[w * 3 + c]), slow = (i, b) => { const q = i * 4, most = Math.cos(b); let d = 0; for (let c = 0; c < 4; c++) d += P[q + c] * lq[q + c]; const sg = d < 0 ? -1 : 1; d = Math.min(1, d * sg); if (d < most) { const a = Math.acos(d), sn = Math.sin(a), k0 = Math.sin(a - b) / sn, k1 = Math.sin(b) / sn * sg; for (let c = 0; c < 4; c++) lq[q + c] = P[q + c] * k0 + lq[q + c] * k1; } qMul(wq, q, wq, par[i] * 4, lq, q); this.follow(i); };
+    for (const i of L) slow(i, b);
+    // held back like that the arm is late, mostly because it still has to roll: what is missing of the way itself it goes without rolling
+    const aim = (i) => { const x = [0, 1, 2].map((c) => wp[w * 3 + c] - wp[i * 3 + c]), y = [0, 1, 2].map((c) => goal[c] - wp[i * 3 + c]), l = Math.hypot(...x) || 1, m = Math.hypot(...y) || 1; qArc(T, 48, x[0] / l, x[1] / l, x[2] / l, y[0] / m, y[1] / m, y[2] / m); qMul(T, 52, T, 48, wq, i * 4); for (let c = 0; c < 4; c++) wq[i * 4 + c] = T[52 + c]; qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); slow(i, 62.5 * Math.min(dt, .05) / 2); };
+    for (let k = 0; k < 4 && Math.hypot(wp[w * 3] - goal[0], wp[w * 3 + 1] - goal[1], wp[w * 3 + 2] - goal[2]) > .015; k++) { aim(f); aim(a); } for (const i of L) for (let c = 0; c < 4; c++) H[i * 4 + c] = lq[i * 4 + c];
+    this.follow(L[0]); const W = this.lash?.[h.s]; if (W) { qInvMul(W, 0, wq, this.chestI * 4, wq, L[1] * 4); qInvMul(W, 4, wq, this.chestI * 4, wq, L[2] * 4); }
   }
   /** Shoulder, elbow and wrist each within their limit still add up to a whip: the forearm and the hand as a whole, seen from the chest, are held to 52 degrees a sixtieth. */
   whip(s, dt) {

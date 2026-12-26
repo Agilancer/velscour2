@@ -44,3 +44,53 @@ Works: the spear through the back of the dead man is cured, it lies flat before 
 4. [should] die, at the end: one shoulder wing lies across the back of the head, the other stands straight up like a flag → turn both wing bones 60 degrees back and down from 1.30 on, so that they lie on the back.
 5. [should] Twin Thrust 0.35 to 0.43: STILL the second thrust goes down to the height of the shin → tip 40 cm higher at 0.35, at the height of the belt.
 Skills: none senseless, frozen or broken; no twins any more.
+
+### death_knight: 8 APPROVE
+Hands: right hand: the red grip runs through the ring of the gauntlet, fingers closed round it in every picture, wrist straight, the torn hand of the run is whole again; left hand: closed, wrist straight, but it sits so low that the pommel is half INSIDE the fist and finger plates come through the ball, see 1.
+Works: run is cured (head up, eyes to the front, trunk at 35 degrees, sword low behind); in death the sword lies flat beside him, the face is open, and the horned skull breaks off his belt and rolls: the best detail of the group; Host of the Damned, Raise Ghoul, Blood Strike and Apocalyptic Runeblade kneel or stand with the face to be seen; the blade no longer goes up before his face in swing2 and swing3.
+1. [should] stance, walk, run: left fist round the pommel instead of the grip, while a hand's breadth of grip is free under the guard → both hands 5 cm up towards the guard, the pommel hangs free below the little finger.
+2. [should] walk 0.08 to 0.25, run 0.27 to 0.40, Raise Ghoul 0.34, Runic Shield 0.38: STILL, for the third time, thin black rods between the thighs, in the run a whole bent frame of wire: strips of the inner cloth seen on edge → all points of that piece to the pelvis alone, or take the strip out.
+3. [should] Defile 0.24: on the way round the sword goes under his left arm and through his own trunk (pommel behind the left shoulder, point out before the right hip) → arc over the head, or 40 cm further out in front.
+4. [should] Purgatory 0.35 to 0.63: the flat of the blade lies on brow and crown and cuts the top of the head → both fists 20 cm higher; Dark Runeweapon 0.31 and Soul Reaper 0.72: the guard stands on the crown like a second pair of horns → fists 20 cm to the right.
+5. [should] STILL only crown and back after the chop: swing1 0.43 to 0.63, slam 0.46 to 0.56, leap 0.63 to 0.72, cast 0.42 to 0.61, Glacial Advance 0.39 to 0.62, Dark Runeweapon 0.49 to 0.77 → neck and head 30 degrees up while the chest still goes down.
+6. [should] raise 0.43 to 0.63: both fists and the grip before the face → pommel 20 cm lower, at the breast.
+7. [should] Gorefiend's Grasp 0.40 to 0.58: the broad blade covers half the face → 15 cm further to the right.
+Skills: none senseless or frozen; Rune Tap is STILL the bare cast (see Alike).
+
+### barbarian: 8 APPROVE
+Hands: both hafts run through the ring of the fist, the carved butt comes out below the little finger, fingers round it, both wrists straight in stance, walk, run and blows; STILL a loose triangle of skin (the thumb) stands off above the fist and the fingers are splintery from a hand's breadth.
+Works: weight in every deed, hips lead the axes; the walk is cured (both axe heads well outside the boots from behind and from above); the bare cast has no axe before the mouth any more; in death the axes fly apart, lie flat, one on each side, and the face is turned out; five hurts with five directions; Seismic Step, Boulder Toss, Grim Ward and Blood Howl are bodies of their own.
+1. [should] walk 0.28 to 0.46, run 0.23 to 0.53 from the front: the bare LEFT elbow is pinched: the upper arm runs out into a thin neck, behind it the end of the forearm stands as a round knob with a fold in it. Same thing as dragon_knight's right one, a little milder → upper arm 30 degrees about its own length (elbow outward), the forearm by as much less, and the ring of points at the elbow half and half between both bones.
+2. [should] Avalanche 0.40: the haft of the left axe stands exactly before the face at the very blow → left fist 20 cm outward; 0.52 to 0.76: STILL a heap of fur without a face, and at 0.52 the right axe head sits in his own front boot → neck back 30 degrees, right axe 25 cm further to the right.
+3. [should] Avatar of Carnage 1.71: after the crossing the left haft goes down through the middle of the face → the left arm comes down on the outside, beside the shoulder.
+4. [should] Bash b (swing2) 0.84: STILL bent to the floor, chin on the chest, only hair and fur → neck back 25 degrees from 0.75 on.
+5. [should] thumbs: see above → thumb joint 20 degrees towards the haft, that triangle to the hand alone.
+6. [should] run 0.12 to 0.17 from behind: the left axe passes before the shin and its head lies on the boot → fist 8 cm further out in these two keys.
+Skills: Taunt 0.38 to 0.71 stands almost still for .3 s, a man showing his axes rather than taunting → beat both hafts together once, or beckon with the right one. Bloodlust, Taunt and the end of Undying Rage: see Alike.
+
+### rogue: 9 APPROVE
+Hands: the best of the group again: the grip runs through the ring, four bare fingers lie over it, wrists straight in all forty pictures, elbows and sleeves keep their thickness; the hands sit at the very end of the grip, though, and the spike of the pommel comes out between ring and little finger.
+Works: all but one of the seven points are cured: Shadowstrike is a low dash and no headstand; both arms work in the run, the right elbow is bent; the left dagger of Executioner's Blade is held behind the hip, fist to be seen; Vendetta and Night of Knives show the face; both daggers lie flat, one on each side, the cheek on the floor. Death from Above, Secret Technique (floor and up again) and Fan of Knives (both hands truly empty) are the best pictures of the group.
+1. [should] both hands: the pommel in the fist, see above, while 5 cm of grip are free under the guard → 3 cm up towards the guard.
+2. [should] cast 0.18 to 0.29 and Ricochet Blade 0.22 to 0.35: STILL one picture (left arm out with the dagger up, right knee pulled in, right fist low) → in Ricochet Blade the left arm folded behind the back.
+3. [should] Shadowstrike 0.32 to 0.41 is the bare dash 0.09 to 0.24 → left dagger low along the thigh, trunk 20 degrees lower.
+4. [should] Cloak of Shadows 0.63 to 1.10: half a second of the same crouch, face in the left shoulder, and Shadow Dance 1.24 to 1.63 back and crown to the viewer → eyes over the forearm to the enemy, as in Stealth.
+Skills: none senseless, broken or frozen; Stealth may hold its crouch.
+
+## Across all of them
+No must in the group. The owner's fault is cured: in seven heroes and both hands the haft now goes through the ring of palm and fingers, the wrists are straight, and what the dead let go lies flat beside them. What is left, worst first:
+1. Bare elbows wrung or pinched (dragon_knight right in stance, channel and walk; barbarian left in walk and run): the turning which used to sit in the wrist now sits in the elbow → turn the upper arm so that the elbow points outward, share the rest along the forearm.
+2. Shield or disc turned level or on edge at the throat cuts chin, neck or the whole outline of the body: paladin Seraph Wings, dragon_knight Wyrm Coil and Dragon Fear, dragoon Spear Vortex → 20 to 35 cm out to the left; a board never crosses the line from chin to belt.
+3. Own weapon on the head or through the trunk: death_knight Defile, Purgatory, Dark Runeweapon, Soul Reaper; dragon_knight Draconic Roar, Dragon Leap; barbarian Avalanche, Avatar of Carnage → every arc over the head 20 cm higher or to the side. Let the number for the face count crown and guard too, not only the tip.
+4. Board or disc before the own head in deeds which are no guard: lancer Prismatic Lance and walk, paladin leap, dragoon Thousandfold Impalement and Gungnir → upper edge at the collar bone.
+5. The head falls with the chest after a chop: death_knight in six clips, barbarian in two → neck and head 25 to 30 degrees up as soon as the weapon is down, one rule for all heavy blows.
+6. Hands on the wrong place of the grip: death_knight and rogue have the pommel in the fist with room under the guard, dragon_knight's left fist stands beside the band → 3 to 5 cm along the grip.
+7. The arm swings with the leg of its own side in the run: paladin 138 degrees, dragon_knight 105, death_knight 177 (0 is right) → a shield arm or a two-handed grip is held still against the trunk, not swung.
+8. Cloth seen on edge as black rods between the thighs (death_knight) → to the pelvis or out.
+
+## Alike
+- lancer: Tower Shield = Spear Wall = Shield Wall, and the ends of Bastion of Ten and Holy Bastion: one crouch behind the board, lance level over the edge. Give each its own: standing tall behind it, kneeling with the lance planted, the board slammed forward by the shoulder.
+- death_knight: Rune Tap 0.32 to 0.61 = cast 0.42 to 0.61: sword planted at the right, both hands on the pommel, head on the arms. For Rune Tap one hand on the runes of the blade, head up.
+- barbarian: Bloodlust 0.40 to 0.64 = Taunt 0.38 to 0.71 = Undying Rage 0.88 to 1.17: upright on wide legs, both arms held out low, axes level, third round running. Undying Rage begins with a body of its own (0.33 to 0.61) and should stay in it; Bloodlust could draw the blade along the own forearm.
+- rogue: cast 0.18 to 0.29 = Ricochet Blade 0.22 to 0.35; Shadowstrike 0.32 to 0.41 = dash 0.09 to 0.24.
+- paladin, dragon_knight, dragoon: no twins. The numbers find no pair within any hero (0 of 630 each); the pairs above are what the eye takes for the same.

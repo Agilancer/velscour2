@@ -200,7 +200,7 @@ The recipes are in [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md), section 5; the de
 
 ## 9. Helpers and critics
 
-Work that does not depend on other work goes to helpers (the Agent tool), three or four at a time, each **owning its files**. A helper knows only its brief. A good brief has: the owner's words, what to read, what to build in numbered pieces, whose files are whose, the limits of machine and money, how to look at the result, the tests, "do not commit", and the shape of the report. Patterns: [`briefs/train.md`](briefs/train.md), [`briefs/animator.md`](briefs/animator.md), [`briefs/critics.md`](briefs/critics.md).
+Work that does not depend on other work goes to helpers (the Agent tool), three or four at a time, each **owning its files**. A helper knows only its brief. A good brief has: the owner's words, what to read, what to build in numbered pieces, whose files are whose, the limits of machine and money, how to look at the result, the tests, "do not commit", and the shape of the report. Patterns: [`briefs/train.md`](briefs/train.md), [`briefs/lands.md`](briefs/lands.md) (ordinary places), [`briefs/animator.md`](briefs/animator.md), [`briefs/critics.md`](briefs/critics.md).
 Check what comes back: read the diff, run the tests, open the pictures. Then commit it yourself.
 
 **The three critics** (character artist, creature animator, technical art lead) judge pictures only and never see each other's notes. How a round is held, word for word: [`briefs/critics.md`](briefs/critics.md); scale and rules: [`critics/BRIEF.md`](critics/BRIEF.md); verdicts so far: `critics/round2`, `critics/round3`.

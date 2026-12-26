@@ -5,7 +5,7 @@ When something large changes, take the picture again with the command beside it,
 
 | Picture | Shows | Look for | Made with |
 |---|---|---|---|
-| [`heroes_1.jpg`](heroes_1.jpg), [`heroes_2.jpg`](heroes_2.jpg) | the twenty heroes in their first suit | twenty outlines, one light colour each, dark ground, wear | `tools/review/lineup.js` |
+| [`heroes_1.jpg`](heroes_1.jpg), [`heroes_2.jpg`](heroes_2.jpg) | the twenty heroes in their first suit | twenty outlines, one light colour each, dark ground, wear | `tools/review/judge.js <dir> <class> rows=stand,cam z=1.5`, the first picture from the game's camera and the back put together |
 | [`foes_1.jpg`](foes_1.jpg), [`foes_2.jpg`](foes_2.jpg) | 63 of the 69 common kinds, in the order of `src/data/foes.js` (Thornwood Barrow's six are in `barrow.jpg`) | first row: the Ruined Temple, the standard for horror. Later rows are plainer; that is the direction to improve in | `lineup.js` |
 | [`guardians.jpg`](guardians.jpg) | eleven guardians (the twelfth is in `barrow.jpg`) | one shape nobody forgets | `lineup.js` |
 | [`lands_portrait.jpg`](lands_portrait.jpg) | eleven of the twelve places on an upright phone | each has its own ground colour, light and air | `tools/review/survey.js` |

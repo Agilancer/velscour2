@@ -2,7 +2,7 @@
 
 The brief is [`lands.md`](lands.md). This page is what is true on 26 December 2026. What was not run or not looked at is under "Not done".
 
-**The Barrow is registered in `places.js`, after the Weeping Orchard, and auto-play walks it to the end. The Forsaken Wilds and Crowfield are not begun.**
+**The Barrow and the Forsaken Wilds are registered in `places.js`, after the Weeping Orchard, and auto-play walks both to the end. Crowfield is not begun.**
 See it: `?go&class=paladin&lvl=6&seed=3&q=high&area=thornwood_barrow`.
 Meshy credits spent on all three: **0**. Everything is built from our own shapes, the sister games' bark, stone and cloth, and grafts.
 **No critic has seen any of the new models** (rule 1 is open for all of them): the seven bodies and everything called `v_*`.
@@ -48,15 +48,40 @@ Looked at in pictures from the game: the gown, kingstone, procession, stones, mo
 7. Borrowed bodies to be told apart: the cup-bearer has the body of two of the guests (on purpose: some guests get up), the maid that of a third.
 8. A hero who had cleared the Orchard but not yet the Charnel Vaults must now clear the Barrow first (`open` in `places.js` asks for the place before).
 
-## 2. The Forsaken Wilds: not begun, only designed
+## 2. The Forsaken Wilds
 
-`forsaken_wilds`, level 5, XL. "Open moor and broken farmsteads, a dozen ways across, and packs that hunt by sound."
+`forsaken_wilds`, level 5, XL, on the road after the Barrow. Open moor under the last low moon: straw-coloured heath with heather and black turf, bog water, a gravel road the heath is taking back.
+See it: `?go&class=paladin&lvl=6&seed=3&q=high&area=forsaken_wilds`. **No critic has seen the new models yet**; their court sheets are made with `judge.js` and `court.py`.
 
-- **Ground**: heath, dead birches, bog, a burnt inn, a gibbet, goblin palisades, a kobold dig, a pilgrims' camp with the fire still burning. Open kit, `wide: 1`, larger `span` and `grid`, rooms that run into each other. Edges: crag, water, thicket.
-- **Foes, all from free bodies of bm** (`/home/user/agilancer/bm/assets/monsters/tripo`): goblin drummer (`goblin_green_1`: his drum hurries the pack, he runs away), goblin sapper (`goblin_green_2`, has a pack on its back: throws it and it burns), kobold digger (`kobold_1` or `kobold_armored_1`: comes up out of the ground behind you), lost pilgrim (`possessed_man_1`, already a guest and the cup-bearer in the Barrow: change him), den mother (`werewolf_brown`), moor wolf (`quill_hound`, `chain_mastiff`).
-- **Four legs are missing**: no four-legged foe exists yet. `quill_hound`, `chain_mastiff` and `legend_gorehorn` need a rig by `tools/pets/bones.py` and `rig.py`, and `cutGeo` wants a `region` attribute. Solve this first: wolf and guardian hang on it.
-- **Only here**: the howl. A wolf that is not killed within some seconds calls the next pack, and one hears from where.
-- **Guardian, Old Tuskfather**: a boar the size of a cottage, a whole hunting party still stuck in his back. One: charges that end in a wall and leave him stunned. Two: he tears up the ground, and the hunters' spears fall out and can be thrown back. Three: the hunt in his back wakes. First game: `huntlands.js` (`tuskfather`), art `armored_boar_patriarch`. The body is about 27 credits (four-legged beast); look at `p_boar` and the bm landmark `boar` first.
+- **Rooms**: waymark (a guide stone whose hand points out onto the moor), inn (the great thing: the Last Lamp, burnt, barred from outside), wheel (thieves on cartwheels, 5.8 m up), warcamp (palisade, war drum, a cage on wheels), dig (a shaft that is still being dug), den, pilgrims (seven staves, seven pairs of shoes, and the fire still burning), bog (somebody tied to the bog oak), tors, farm, birches, wallow (the guardian: his oak, without bark up to twice a man's height). Every edge has a dry wall, a hurdle or a reed bank.
+- **Only here, the howl** (`src/live/wilds.js`): a wolf left alive for 3 to 5 seconds (sooner when it smells its own kind's blood) sits back and calls. Kill or stun it within a second and it is "cut short"; otherwise three more come out of a named place ("Something answers, from the burnt inn"), five times in one walk at most.
+- **Foes**: moor_wolf (four legs: the crowd, and the howl), goblin_drummer (hurries the others, runs away), goblin_sapper (satchel on a burning string; the string on his back goes on burning when he is dead, against both sides), kobold_digger (into the ground, up behind you), lost_pilgrim (two lights that look for you), den_mother (sends every wolf that hears her; pounces).
+- **Guardian old_tuskfather**, a boar of 3.3 m with three hunters and eight spears in his back: one, a charge that goes on until it meets something and leaves him stunned; below 66 % he ploughs the ground and five spears fall out: stand by one and it is thrown back (auto-play fetches them, `Wilds.fetch`, one line in `hero.js`); below 33 % the hunters wake and throw as well. He has more life the more levels the hero has over the place (16 % for each), so that he does not fall in half a minute.
+- **Song**: root 92.5, a flute (new lead), wind. **Sky**: chaff (new in `weather.js`). **Voices**: wolf, goblin, kobold, pilgrim, mother, tusk; **sounds** drum, fuse, snort, howl (`audio.js`).
+
+| File | Holds |
+|---|---|
+| `src/world/wilds.js` | the kit: rooms, rails, lamps, packs |
+| `src/data/vale.js`, `src/anim/vale.js` (last block each), `src/game/wilds.js` | the people: numbers, motion of the two-legged, deeds |
+| `src/anim/wilds.js` | the motion of the wolf and the boar (`Quad`) |
+| `src/live/wilds.js` | the howl, the spears, the strings |
+| `tools/borrow/wildbook.py`, `wildfoes.py`, `heath.py` | the recipes of the `v_*` things, of the seven bodies, of the three floors (`heath`, `fen`, `track`) |
+
+Few-line hooks in shared files: `gen.js` (rails with three kinds and more; `kit.water` is told the room), `kits.js`, `moods.js`, `places.js`, `wicks.js`, `strikes.js`, `creatures.js`, `beasts.js` (exports its pieces), `audio.js`, `score.js`, `weather.js`, `game.js`, `hero.js`.
+
+### Tests and pictures
+
+@@TESTS@@
+
+### Not done, in this order
+
+1. **The three critics** for the seven bodies and the `v_*` things.
+2. Nobody has listened to the voices, the howl or the flute.
+3. `src/anim/vale.js`: the comment behind each two-legged foe is its line in `VALE_IS` when foes are built by the new `foes_rig.js`.
+4. `judge.js` cuts long beasts off at the side; the sheets of the wolf and the boar were made with a copy that stands further back and has stronger lamps.
+5. The goblins, the kobold and the pilgrim are the only two-legged ones whose legs were lifted out of black (`lifted` in `wildfoes.py`); the Barrow's people have not had that.
+6. Wolves standing round a hero who does not move bite in one heap: four bodies on one spot.
+7. The inn stands at the top of the picture in landscape: from the middle of its room one sees the hall and the hearth, not the roof beams.
 
 ## 3. Crowfield: not begun, only designed
 

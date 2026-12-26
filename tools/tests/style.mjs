@@ -22,6 +22,11 @@ for (const f of texts) if (f !== 'tools/tests/style.mjs') {
   if (/\b(sk-[A-Za-z0-9]{20,}|msy_[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{20,})/.test(s) || /X-Amz-Signature=|[?&]Signature=[A-Za-z0-9%]{20,}/.test(s)) say(f, 'looks like a key or a signed link');
 }
 
+// ---- the six-pointed star: not in this game, however it is drawn (n points, st apart: 6 and 2 are two crossed triangles; 9 and 3, 12 and 4 hold the same figure)
+for (const f of walk('src', /\.js$/)) { const s = read(f), line = (i) => s.slice(0, i).split('\n').length;
+  for (const m of s.matchAll(/\bn: ?(\d+), ?st: ?(\d+)/g)) { const n = +m[1], st = +m[2]; if (n > 3 && (3 * st) % n === 0 && st % n) say(`${f}:${line(m.index)}`, `n: ${n}, st: ${st} draws the six-pointed star`); }
+  for (const m of s.matchAll(/poly\(\s*-?\w+\s*,\s*3\./g)) if (/poly\(\s*-/.test(s.slice(m.index, m.index + 160))) say(`${f}:${line(m.index)}`, 'two triangles laid across each other draw the six-pointed star'); }
+
 // ---- papers: every link leads somewhere, every tool that is named exists
 for (const f of texts.filter((f) => f.endsWith('.md') && !/^docs\/(critics|research)\//.test(f))) {
   const s = read(f).replace(/`[^`\n]*`/g, (q) => (q.includes('](') ? '' : q));

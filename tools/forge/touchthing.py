@@ -100,8 +100,8 @@ def dragon_sword(q):
 
 def lotus_staff(q):
     """Altar brass that nobody has polished for years: dark and a little green in the depth of the petals, rubbed only where his hand and the wind go."""
-    x, y, z = (q.P[..., i] for i in range(3)); r = np.hypot(x, z); metal_ = np.maximum(step(q.M, .3, .55), step(y, 41.5, 42.5)); n, f, big = q.n(.35, 1), q.n(2.2, 2, 2), q.n(.12, 3); t = tarnish(q, metal_, (.052, .034, .017), (.285, .188, .080), (.560, .410, .205), .34, .80, .54, .55); V = q.V[np.unique(q.F)] * cm; Y = np.arange(66, 90, 1.5); R = np.array([np.hypot(*V[np.abs(V[:, 1] - a) < 1.5][:, [0, 2]].T).max() if (np.abs(V[:, 1] - a) < 1.5).any() else 1 for a in Y]); inn = step(y, 66, 68) * (1 - step(r / np.interp(y, Y, R), .45, .85)); low = step(y, 65, 66) * (1 - step(y, 68, 76)); deep = np.clip(np.maximum(inn, .75 * low) * (1 - .55 * t) + .25 * step(n, .1, .4) * step(y, 58, 62), 0, 1)
-    q.over(metal_ * deep * .62, (.060, .048, .028), .80, .25); q.over(metal_ * deep * step(big + .6 * n + .3 * f, -.06, .22) * .58, np.array((.105, .150, .105)) * (1 + .8 * f)[..., None], .88, .05); q.done()
+    x, y, z = (q.P[..., i] for i in range(3)); r = np.hypot(x, z); metal_ = np.maximum(step(q.M, .3, .55), step(y, 41.5, 42.5)); n, f, big = q.n(.35, 1), q.n(2.2, 2, 2), q.n(.12, 3); t = tarnish(q, metal_, (.110, .074, .036), (.440, .300, .128), (.780, .585, .300), .30, .74, .50, .36, .45); V = q.V[np.unique(q.F)] * cm; Y = np.arange(66, 90, 1.5); R = np.array([np.hypot(*V[np.abs(V[:, 1] - a) < 1.5][:, [0, 2]].T).max() if (np.abs(V[:, 1] - a) < 1.5).any() else 1 for a in Y]); inn = step(y, 66, 68) * (1 - step(r / np.interp(y, Y, R), .45, .85)); low = step(y, 65, 66) * (1 - step(y, 68, 76)); deep = np.clip(np.maximum(inn, .75 * low) * (1 - .55 * t) + .25 * step(n, .1, .4) * step(y, 58, 62), 0, 1)
+    q.over(metal_ * deep * .50, (.060, .048, .028), .80, .25); q.over(metal_ * deep * step(big + .6 * n + .3 * f, -.06, .22) * .58, np.array((.105, .150, .105)) * (1 + .8 * f)[..., None], .88, .05); q.done()
 
 
 def skull_orb(q):

@@ -21,15 +21,15 @@ export const BOATS = { sloop: { L: 11, w: 1.5, y: 1.5, n: 5, name: 'a gasbag slo
 /** Her flagship when she lies alongside: her near rail at this b, as long as we are and a head higher. */
 export const FLAG = { b: -HB - 3.6, L: 46, w: 7.4, y: 1.5 };
 /** Who has to be dressed in time (data/skyfoes.js). They all come over the rail, so no pack has a weight and none waits on deck. */
-const CREW = ['ap_boarder', 'ap_glider', 'ap_crow', 'ap_monkey', 'ap_whaler', 'ap_flamer', 'ap_ringer', 'ap_captain'].map((k) => ({ w: 0, of: [[k, 1, 1]] }));
+const CREW = [['ap_boarder', 6], ['ap_glider', 3], ['ap_crow', 5], ['ap_monkey', 3], ['ap_whaler', 2], ['ap_flamer', 2], ['ap_ringer', 1]].map(([k, n]) => ({ w: 0, of: [[k, 1, n]] }));
 export const LANES = { name: 'lanes', floors: ['planks', 'planks', 'planks'], scale: [4, 4, 4], brick: 'iron', bright: 1.4, bump: 1, mote: [1.1, .55, .30], packs: CREW, lamps: LAMPS, glow: {}, rooms: [], walls: [], posts: [], open: { earth: () => 0 }, inlay: () => 0, earth: () => 0 };
 /** The acts of a flight, in order; which act has which boats is rolled below. */
 export const ACTS = ['aloft', 'boats', 'cloud', 'captain', 'parley', 'duel', 'hooks', 'reckoner', 'mooring'];
 
 /** plan: { kit, tale (id), sky (weather), acts (for the tests) }. */
 export function layShip(seed = 1, plan = {}) {
-  const r = rng(seed * 9173 + 41), kit = plan.kit || LANES, W = 17, H = 9, nav = new Nav(W * K, H * K), g = nav.g, m = r.chance(.5) ? 1 : -1;                                  // m: which way round the waist is stowed
-  const props = [], lights = [], zones = [], breaks = [], shut = [], tale = TALES.find((t) => t.id === plan.tale) || r.pick(TALES), weather = plan.sky || (r.chance(.28) ? 'blizzard' : tale.sky);
+  const r = rng(seed * 9173 + 41),  W = 17, H = 9, nav = new Nav(W * K, H * K), g = nav.g, m = r.chance(.5) ? 1 : -1;                                  // m: which way round the waist is stowed
+  const props = [], lights = [], zones = [], breaks = [], shut = [], tale = TALES.find((t) => t.id === plan.tale) || r.pick(TALES), weather = plan.sky || (r.chance(.28) ? 'blizzard' : tale.sky), kit = plan.kit || { ...LANES, packs: [...CREW, { w: 0, of: [[tale.captain.look, 1, 1]] }] };
   // ---- what stands on deck. Boxes are [a0, b0, a1, b1], rounds [a, b, radius]
   const wheel = { a: 5.4, b: 0 }, capstan = { a: 37.6, b: 0 }, chaser = { a: 42.2, b: 0 }, hatches = [{ a0: 16.2 + r.range(-.4, .4), w: 1.55, l: 3.6 }, { a0: 26.4 + r.range(-.4, .4), w: 1.35, l: 2.8 }], posts = [13.4, 32.4], guns = [], rails = [];
   shut.push([wheel.a, wheel.b, .95], [capstan.a, capstan.b, 1.15], [chaser.a - 1.2, -.75, chaser.a + 1.6, .75]); for (const h of hatches) shut.push([h.a0 - .1, -h.w - .1, h.a0 + h.l + .1, h.w + .1]); for (const a of posts) shut.push([a, 0, .5]);

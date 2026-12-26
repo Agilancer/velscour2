@@ -22,6 +22,8 @@ export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id,
 export const WAY = Object.keys(P);
 /** The one place nobody is killed in: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. */
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
+/** On the building slip: can be flown with ?area=sky_lanes, not yet a stop on the road (world/skyship.js, live/skyship.js). */
+PLACES.sky_lanes = { id: 'sky_lanes', name: AREAS.sky_lanes.name, level: AREAS.sky_lanes.level, about: AREAS.sky_lanes.about, kit: 'lanes', ship: {}, guardian: 'ap_reckoner', sky: 'mist', beds: { 'amb/sea_storm': .30 }, song: { root: 55.0, mode: [0, 2, 3, 5, 7, 8, 10], beat: .42, lead: 'horn', often: .16, drone: 'wind', drum: 'x..x..o.x..x.oo.', bass: [0, -4, -2, 3] }, rise: 'He keeps an account of every ship. Yours is due', still: 'The sky is empty' };
 export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
 /** How often this hero has thrown down the guardian of a place. `done` came with the second place, so older heroes carry their temples in `depth`. */

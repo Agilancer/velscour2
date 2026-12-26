@@ -1,8 +1,8 @@
 // Pictures for buttons. Skills: the painted sheets of the first game (9 across, 4 trees down). Things: photographed from their own models by tools/review/icons.js.
 import { WEAPONS } from '../data/hands.js';
-import { SUITS, SLOTS, RARITY } from '../data/items.js';
+import { SUITS, SLOTS, RARITY, JEWELS } from '../data/items.js';
 import { ORDER } from '../data/classes.js';
-export const THINGS = [...new Set(Object.values(WEAPONS).flat()), 'ring', 'amulet', 'life_flask', 'gold_pile'], THING_COLS = 12;
+export const THINGS = [...new Set(Object.values(WEAPONS).flat()), ...JEWELS.ring, ...JEWELS.amulet, 'life_flask', 'gold_pile'], THING_COLS = 12;
 const at = (el, url, cols, rows, c, r) => { el.style.backgroundImage = `url(${url})`; el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`; el.style.backgroundPosition = `${cols > 1 ? c / (cols - 1) * 100 : 0}% ${rows > 1 ? r / (rows - 1) * 100 : 0}%`; };
 /** The Vampire is the one new class: tools/ui/spells.js photographed the skills in the game itself. */
 export const skillIcon = (el, k) => at(el, `assets/ui/skills/${k.cls}.webp`, 9, 4, k.i, k.tree);

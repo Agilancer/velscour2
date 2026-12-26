@@ -22,6 +22,8 @@
 4. Which hand fits which class is `KIT_HANDS` in `src/data/hands.js`. A class's weapons belong to one family; its materials are the class's (`SKILLS.md`).
 5. A better one is **more itself**, not more spiky: worn → mended → whole → a relic of somebody. Glow only from Legendary up, one small place, in the class's hue.
 
+6. **Rings and amulets** (`JEWELS` in `src/data/items.js`, seven of each, plainest first; sculpted for nothing in `tools/forge/models/jewels.py`) were something else too: a coffin nail, a knuckle bound with wire, a gaoler's key, somebody's teeth; a noose, wolf's fangs, a cracked bell, a saint's finger, a coffin whose lid has moved. Built a third of a metre high, so that they show on a phone's floor; wires and links at least 4 mm thick at that size. Bone is yellow and dirty, never white. A new one: a function in that file, its name in `JEWELS`, then `node tools/review/icons.js things`.
+
 Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* over the palm (skull, orb, tome), *hang* (lantern), *cup* (chalice). What floats is at most 10 cm late and never before the head.
 
 ## Rarity, the same everywhere

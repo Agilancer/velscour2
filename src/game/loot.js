@@ -22,7 +22,7 @@ export class Loot {
   /** The thing itself, lying down, its middle at the origin. */
   async figure(it) {
     if (it.gold) { const g = new THREE.Group(), o = coins(it.gold); o.castShadow = o.receiveShadow = true; g.add(o); g.userData.lie = false; g.userData.h = .01; return g; }
-    let m, geo; try { if (it.suit) { m = await load(`${it.cls}_${it.suit}`); geo = subset(m, [it.slot], true); } else { m = await load(it.gold ? 'l_gold_pile' : it.flask ? 'l_life_flask' : it.slot === 'ring' || it.slot === 'amulet' ? 'l_' + it.slot : 'w_' + it.model); geo = cutGeo(m, 255, 2); } } catch { return null; }
+    let m, geo; try { if (it.suit) { m = await load(`${it.cls}_${it.suit}`); geo = subset(m, [it.slot], true); } else { m = await load(it.gold ? 'l_gold_pile' : it.flask ? 'l_life_flask' : it.slot === 'ring' || it.slot === 'amulet' ? 'l_' + it.model : 'w_' + it.model); geo = cutGeo(m, 255, 2); } } catch { return null; }
     const o = new THREE.Mesh(geo, this.mat(m)), P = geo.attributes.position, I = geo.index.array, [a, n] = geo.lod || [0, I.length], b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = a; i < a + n; i += 7) b.expandByPoint(v.fromBufferAttribute(P, I[i])); const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), g = new THREE.Group(); o.position.set(-c.x, -c.y, -c.z); g.add(o); o.castShadow = true; o.receiveShadow = true; g.userData.lie = it.slot === 'weapon' || (s.y > 1.1 && !it.gold); g.userData.h = g.userData.lie ? Math.min(s.x, s.z) / 2 + .03 : s.y / 2; const want = it.slot === 'ring' ? .34 : it.slot === 'amulet' ? .46 : it.gold ? .6 : it.flask ? .46 : 0; g.scale.setScalar(want ? want / Math.max(s.x, s.y, s.z) : it.suit ? 1.15 : 1.1); return g;
   }
   drop(x, z, it) {

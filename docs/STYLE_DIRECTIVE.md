@@ -47,6 +47,7 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "Be sure to write a length hand off document that explains **EXACTLY how to continue** working on this game." "Make sure you put the **tools and instructions on the repo** as well."
 
 - "Be sure to write **precise** handoff documents and style guides/directives and have them on/baked into the repo so that **every Claude account working on the game does the same consistent work both design and art style wise**." "For character, ability design, level asset design, level texture design, level layout design, etc. **each has a style guide/document/directive**." (They are in `docs/style/`.)
+- "Please **don't use the Star of David**." "**Replace it with a cool new symbol!**" (No six-pointed star anywhere, however it is drawn. The new symbol is the **Nailed Eye**: `M.circle` in `src/render/fx.js`.)
 
 If a later message from the owner changes one of these, change it here in the same commit.
 

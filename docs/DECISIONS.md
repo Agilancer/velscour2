@@ -10,6 +10,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** "2", never Roman numerals.
 - **O** What fails is repaired until it works, never removed.
 - **O** Gore is never toned down.
+- **O** No six-pointed star anywhere: no two crossed triangles, on a floor, a spell, a suit, a wall or an icon. `style.mjs` looks for it in the code; pictures and models are looked at.
+- **S** The mark of the game is the **Nailed Eye**: a slit eye, held open by seven nails, weeping, in a crown of briar. It is `M.circle`; it lies on the sanctum floor and under what is called up. It takes its eye and its thorns from the title.
 - **S** 13 lands, 235 areas, one road through them (`src/data/world.js`). Scenarios (train, siege, airship, climb, hunt) are places on that map, not modes.
 - **S** Difficulty is *Nights*: the same place again with higher numbers **and** Laws that change what happens. Numbers alone are not a new fight.
 - **S** Death costs a Grudge and half a minute, no walk, no loss: a game one watches must not punish watching.

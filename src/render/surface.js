@@ -125,6 +125,11 @@ const FRAG_ROUGH = /* glsl */`
 #endif
 `;
 
+/** A rag is so thin that both its sides share their points, and what is averaged there may look out at the back: a lamp behind it then shines through as if off polished steel, or the cloth is black. Such a normal is folded over to our side of its own face. */
+const FRAG_TURN = /* glsl */`
+{ vec3 own = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); float off = dot(normal, own); if (off < 0.) normal -= 2. * off * own; }
+`;
+
 const FRAG_OUT = /* glsl */`
 #ifdef SLIME
   { float nv = abs(dot(normal, normalize(vViewPosition))), thin = pow(1. - nv, 2.2), lit = min(1., dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, vec3(.33)) * 7. + .30); { vec3 a = reflectedLight.indirectSpecular, b = reflectedLight.directSpecular; outgoingLight -= gSlime * (a * .74 + max(b - vec3(.22, .30, .34) * (1. - .72 * gDome), 0.) * mix(.82, .96, gDome)); }      // he is wet, not a mirror: one broad gleam, no picture of the sky on his crown
@@ -207,7 +212,7 @@ export function surface(mat, opts = {}) {
       ${o.head || ''}`)
       .replace('#include <map_fragment>', (o.map || '#include <map_fragment>') + '\n' + FRAG_MAP)
       .replace('#include <roughnessmap_fragment>', o.rough || '#include <roughnessmap_fragment>').replace('#include <metalnessmap_fragment>', (o.metal || '#include <metalnessmap_fragment>') + '\n' + FRAG_ROUGH)
-      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : '') + (o.slime ? '\nnormal = normalize(normal + (viewMatrix * vec4(gWobble, 0.)).xyz * .55);' : ''))
+      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.wounds ? FRAG_TURN : '') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : '') + (o.slime ? '\nnormal = normalize(normal + (viewMatrix * vec4(gWobble, 0.)).xyz * .55);' : ''))
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n' + GRID)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
       #ifdef VERT_AO

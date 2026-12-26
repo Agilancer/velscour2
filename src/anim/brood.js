@@ -102,6 +102,7 @@ const WHO = {
 const VALE_IS = { barrow_wight: { w: 1, feel: 'lax', steel: 1 }, thorn_hound: { w: 0, feel: 'lithe' }, briar_knight: { w: 1, feel: 'iron', steel: 1 }, veil_maid: { w: 0, feel: 'ghost' }, cup_bearer: { w: 1, feel: 'loose' }, thicket_man: { w: 2, feel: 'heavy' }, barrow_bridegroom: { w: 2, feel: 'iron', steel: 1 },
   goblin_drummer: { w: 1, feel: 'loose', steel: 1 }, goblin_sapper: { w: 0, feel: 'loose' }, kobold_digger: { w: 0, feel: 'lithe', steel: 1 }, lost_pilgrim: { w: 1, feel: 'lax', steel: 1 }, den_mother: { w: 2, feel: 'heavy' } };                     // the Forsaken Wilds
 for (const k in VALE_WHO) { const [{ walk, runAt, ...gait }, moves, does] = VALE_WHO[k]; WHO[k] = [VALE_IS[k], moves, gait, {}, Object.fromEntries(Object.entries(does).map(([q, v]) => [q, v.replace('+', '>')]))]; }
+WHO.lost_pilgrim[1].keep = keepR(0, .96, .92); WHO.lost_pilgrim[3] = R([.40, -.62, .66], [.10, .10, .99], [.02, .985, .16]);          // he walks behind his light: the crook upright, as one carries a crook
 Object.assign(DIE, VALE_DIE);
 export const DEEDS = Object.fromEntries(Object.entries(WHO).map(([k, w]) => [k, w[4]]));
 /** The creature definitions, made from the lines above. `common(k, W, n)` gives a body the wincing, the ways of falling, and the climb out of the ground. */

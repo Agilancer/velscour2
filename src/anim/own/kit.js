@@ -22,3 +22,5 @@ export const deed = (S, P) => (dur, ev, keys, o = {}) => { const at = {}, K = P 
 /** A turn on the heel out of a recording, quicker than cut() lets a body spin: from a, struck at h, let go at b. */
 export const whirl = (mo, a, h, b, rate, back, o = {}) => { const at = Math.round((h - a) / rate * 1000) / 1000, end = Math.round((at + (b - h) / back) * 1000) / 1000; return { parts: [{ mo, from: a, rate, t0: 0, t1: at }, { mo, from: h, rate: back, t0: at, t1: end, same: true }], dur: end, ev: [[Math.max(.02, at - .1), 'whoosh'], [at, 'hit']], out: .16, fade: .06, ...o }; };
 export const HOOK = { fingR: [0, 0, 62], tipR: [0, 0, 74] }, OPEN = { fingR: [0, 0, 6], tipR: [0, 0, 6] };
+/** A clip whose poses are worked out the first time somebody plays it: the game loads twenty heroes and plays one. */
+export const late = (c, keys) => { let K; return Object.defineProperty(c, 'keys', { enumerable: true, configurable: true, get: () => (K ||= keys()) }); };

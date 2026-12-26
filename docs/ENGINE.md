@@ -12,7 +12,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | `src/skills` | one book per class: what each skill **looks** like. See [`SKILLS.md`](SKILLS.md) |
 | `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames |
 | `src/data` | classes, skills, foes, items, the world, and `legacy.js`: everything the first game had |
-| `src/ui` | `hud.js`, `title.js`, `worldmap.js`, icons |
+| `src/ui` | `hud.js`, `title.js` (the way in: its own small renderer, thrown away afterwards), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
 | `src/audio` | samples and synthesis; a skill's sound is a `phrase` |
 
 ## Things worth knowing

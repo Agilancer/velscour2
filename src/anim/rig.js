@@ -173,7 +173,8 @@ export class Rig {
       L.w = Math.min(1, L.w + dt / L.fade); if (L.out !== null) { L.out -= dt; L.ow = L.ow ?? Math.max(.02, L.out + dt); if (L.out <= 0) this.layers.splice(q, 1); }
     }
     for (const L of this.layers) {
-      const C = L.c, w0 = L.w * (L.out !== null ? clamp(L.out / L.ow) : 1), ww = w0 * w0 * (3 - 2 * w0);
+      const C = L.c, w0 = L.w * (L.out !== null ? clamp(L.out / L.ow) : 1) * (C.home === undefined || L.t < C.home ? 1 : 1 - .82 * sstep(C.home, Math.max(C.dur, C.home + .16), L.t)),          // home: from here on the body is on its way back, long before the clip is over
+        ww = w0 * w0 * (3 - 2 * w0);
       if (C.parts && V && perform(C, Math.min(L.t, C.dur), MA, MC, L.m2 ||= memory())) {
         const lw = C.full ? ww : ww * (1 - mw * .9), W = 1 - (1 - Y.has) * (1 - ww); blend(Y.M, MA, 0, lw, L.m1 ||= memory()); if (Y.has < .001) Y.S.set(MA); else if (W > 0) blend(Y.S, MA, ww / W, ww / W, L.m3 ||= memory()); Y.has = W; Y.low = 1 - (1 - Y.low) * (1 - lw);
         for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) { const w = this.lower[c] ? lw : ww; cw[c] *= 1 - w; Y.sw[c] = 1 - (1 - Y.sw[c]) * (1 - w); Y.tw[c] *= 1 - w; }
@@ -185,6 +186,11 @@ export class Rig {
         for (let c = 0; c < 3; c++) { const v0 = k.v[j * 3 + c], v = j < n - 1 ? v0 + (k.v[j * 3 + 3 + c] - v0) * a : v0; T[c] = v; }
         if (dirn) { unit3(cur, i); unit3(T, 0); for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); } else if (k.c === ci.sh || k.c === ci.gr) for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); else { const lo = this.lower[k.c] || k.c === ci.chest || k.c === ci.spine ? 1 : 1; for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], this.base[i + c] + T[c], w * lo); }
       }
+    }
+    // ---- a beam that is held (strain: from which second of the clip): the body leans into it, is pushed back, catches itself again, trembles; it never stands like a photograph
+    const H = this.layers[this.layers.length - 1]; if (H && H.c.strain !== undefined && H.t > H.c.strain) {
+      const e = H.t - H.c.strain, q = clamp(e / .22) * (H.hold ? 1 : clamp((H.c.dur - H.t) / .16 + .1)) * H.w, s = e * 5.2 + this.seed, sag = Math.sin(e * 3.4) * .5 + .5 * Math.sin(e * 7.7 + 1), jit = wob(t * 23) * .5 + wob(t * 31 + 5) * .35;
+      plus('hips', sag * 1.6 * q, Math.sin(s) * 2.2 * q, 0); plus('spine', (sag * 2.4 + jit * .8) * q, Math.sin(s + .5) * 1.6 * q, 0); plus('chest', (sag * 3 + jit * 1.6) * q, (Math.sin(s + 1) * 2.6 + jit) * q, Math.sin(s * .7) * 1.4 * q); plus('neck', -sag * 2 * q, -Math.sin(s + 1) * 1.6 * q, 0); plus('head', (-sag * 2.6 + jit * 1.2) * q, -Math.sin(s + 1.2) * 2 * q, 0); plus('root', 0, -.018 * (1 + sag) * q, (-.03 * sag - .012) * q);
     }
     // ---- recoil
     const K = this.k; for (let c = 0; c < 2; c++) { K[c + 3] += (-K[c] * 190 - K[c + 3] * 17) * dt; K[c] += K[c + 3] * dt; K[c] = clamp(K[c], -46, 46); }

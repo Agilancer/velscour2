@@ -10,7 +10,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Part | State |
 |---|---|
 | Twenty classes | All playable, 36 skills each, every one with its own look, gesture and sound (`unique.mjs --all` says 0). Own blows, falls, guards and walks (`src/anim/own/<class>.js`) |
-| Hero models | Critics' round 4 (`critics/round4/`): artist approves 17 of 20, technical lead 18 of 20 (round 3: 4 and 9). Open there: Death Knight, Dragoon, Slime Lord. The black steps round every outline and the flashing insides of coats are cured for everybody; the paint points that are left are being worked off, then round 5 |
+| Hero models | **All twenty approved by all three critics in what they do**: poses, walks, blows, falls, hands (round 6, `critics/round6/`, 8 to 9) and the forty signs (round 7, `critics/round7/`, 8 to 9). Paint: round 4 (`critics/round4/`) approved 17 and 18 of 20; open there Death Knight, Dragoon, Slime Lord, repainted since and not judged again |
 | Armour | 180 suits of six interchangeable pieces, nine for each class, 61 of them kitbashed (`tools/forge/armourer.py`, `suitbook.py`). Not judged yet |
 | Rings and amulets | Seven of each, sculpted, chosen by rarity. Seen as pictures and on the floor of the game; no critic has judged them |
 | Interface | Critics' round 1: the title passes, the other screens do not yet (5.5 to 7.5); cures under way, then round 2 |
@@ -31,8 +31,8 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 
 ## Not done, and known
 
-- **Rule 1 is open** for everything that ships: two of the three critics approve 17 and 18 of the twenty heroes, the animator's round is under way; suits, props, areas, pets and spells have not had their round. **Foes, round 1, first 22:** artist 2, technical lead 6, animator 0. Their worst common fault, torn far levels, is cured for 133 models (`resheet.py`); 11 of 180 suits still lose more than 3% of their skin on a phone (Ranger's Owl Hour 11%); 77 foes and beasts are still to be judged.
-- **Signatures and great strokes:** all twenty classes have both, and no two scenes look alike, nor like a skill (`unique.mjs --all` fails if they do). Five great strokes still move like another skill and 25 signs have no gesture in their book; the animators have them. No critic has judged any of them.
+- **Rule 1 is met by the motion of the twenty heroes and by their signs; it is open for the rest that ships**: the paint of three heroes, suits, props, areas, pets and spells have not had their round. **Foes, round 1, first 22:** artist 2, technical lead 6, animator 0. Their worst common fault, torn far levels, is cured for 133 models (`resheet.py`); 11 of 180 suits still lose more than 3% of their skin on a phone (Ranger's Owl Hour 11%); 77 foes and beasts are still to be judged.
+- **Signatures and great strokes:** all twenty classes have both, a scene and a movement of their own for each; no two look or move alike, nor like a skill (`unique.mjs --all` fails if they do; nothing is owed any more). The movements have three approvals each (round 7); the effects round them have been judged by no critic.
 - 41 of 719 models have more triangles than their guide allows (`paint.py`).
 - Sound has been checked for errors, not by ear. Frame rate has not been measured on a real phone. Whether the page is served has not been seen from here.
 - Big flat orange crescents close to the camera in a few Paladin skills; hard edges near necropolis statues; the forge's cracks end in nothing here and there.

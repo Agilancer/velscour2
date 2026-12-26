@@ -136,6 +136,7 @@ const FRAG_OUT = /* glsl */`
 #endif
 #ifdef USE_WOUNDS
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp * vec3(1., .42, .38), vec3(.26, .075, .062)) + vec3(.85, .58, .52) * smoothstep(1.8, 9., l) * .55; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
+  { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); if (l > 1.1) outgoingLight -= sp * (1. - (1.1 + .45 * (1. - exp((1.1 - l) * .5))) / l) * (1. - gWet) * (1. - gSlime); }      // an edge that tips into the light shines like steel, not like a lamp
   { vec3 vv = normalize(vViewPosition); float nv = dot(normalize(vNormal), vv), ng = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), vv)), fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35) * (1. - smoothstep(.28, .66, ng));      // along the outline of the body, not along every fold of its cloth or lock of its hair: there the face itself looks at us, only its bent normal does not
     #ifdef OPEN
       if (!gl_FrontFacing) { fr = 0.; outgoingLight -= reflectedLight.indirectSpecular * .8; }

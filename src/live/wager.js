@@ -5,7 +5,7 @@ import { makeItem } from '../data/items.js';
 import { goldOf, short } from '../data/scale.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[(Math.random() * l.length) | 0], hyp = Math.hypot, ME = 'npc_gamble';
-const HELLO = ['Somebody dies in there. Care to be exact?', 'I have the dead at two to one. They have you at the same', 'No offence, but I brought a sack', 'It is not personal. It is arithmetic', 'They have asked me not to talk to you', 'You look well. That shortens the odds'];
+const HELLO = ['Somebody dies in there. Care to be exact?', 'The dead stand at two to one. So do you', 'No offence, but I brought a sack', 'It is not personal. It is arithmetic', 'They have asked me not to talk to you', 'You look well. That shortens the odds'];
 const WON = ['He pays, and counts it twice', 'He pays. His eye does something', 'He pays, and writes your name down', 'He pays, and asks how your mother is'], LOST = ['He takes it, and is sorry for your loss', 'He takes it. He was already holding the bag', 'He takes it, and leaves you a button', 'He takes it. The house has a new roof'];
 /** What may be bet on: tag and name, what it says, what it pays, when it is offered (F: the fight), and how it is judged: true won, false lost, undefined not yet; `end` when all is over. */
 const BETS = {

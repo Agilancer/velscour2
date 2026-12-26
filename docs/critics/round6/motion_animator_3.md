@@ -1,0 +1,35 @@
+# Round 6, the Animator: wizard, necromancer, carrion_witch, arcane_sorcerer, bard, vampire, boomerang_knight
+
+Seen: line, hands, ways, blows, moves, falls, dead, skills, game, and the lists of numbers. Every fault below was looked at enlarged. "STILL" = already said in round 5.
+
+### wizard: 8.5 APPROVE
+Hands: whole. The staff stands inside the ring of palm and fingers, three finger ends come round it on the far side, nothing stands beside the hand; the hand carries on the forearm with a small bend standing, walking, running and in all five blows (over the shaft in swing1 0.23, over the head in cast 0.19 and throw 0.13); the book lies on the open left hand from below, elbow at the ribs.
+Works: of the old points five are cured: the staff no longer stands in the book in Archon Form and Wrath of the Sky, Combustion, Static Field and Chromatic Wave now go back to the stance by themselves, Singularity Lens pushes the book out over leant staff, Blizzard keeps clear of the face; hurt, hurtB, hurtL and hurtR fold him each from its own side; Fire Wall and Ice Wall go all the way to the floor, Spectral Blades is a real turn with a stride.
+1. [should] die 0.92 to 2.05: the staff falls from upright to flat with its star under the book (1.21) and then glides a full metre along its own length, out from under his head to his right (1.49 beneath the head, 1.77 at the hand, 2.05 beyond it), as if pulled by a string → let it tip over to his right from 0.92, foot first, and lie where it lands by 1.30; push it aside before the fall, not after.
+2. [should] walk 0.64 to 0.00: STILL the foot of the staff tips inwards and the right leg walks through it (before the shin at 0.64, behind the knee at 0.73 and 0.82) → from 0.55 to 0.05 turn the staff 15 degrees outwards in the fist, its foot 20 cm outside the boot.
+3. [should] swing1 and throw 0.25 to 0.37: from the hit on one and the same picture (staff level over the forearm, trunk bowed, book held out left), cast 0.33 to 0.47 is near it; only the drawing back tells them apart → throw: let the staff whip on down to the left knee and the book go behind the hip; swing1 as it is.
+4. [should] hurt2 0.08 to 0.33: STILL the staff stands like a post beside a man who takes a blow → head of the staff 25 degrees back with the chest, .04 s late.
+5. [should] whirl 0.17 to 0.62: a cross of two arms with the feet stepping underneath → book in on the first half, out on the second, head ahead of the turn.
+Skills: none senseless, frozen or broken; no twins.
+
+### necromancer: 8.5 APPROVE
+Hands: whole. Four fingers go round the bone and the pommel stands out below the little finger, the forearm runs straight into the fist in all pictures; the skull lies on the upturned left hand: the wrist goes on nearly in line with the forearm and it is the fingers that fold up round the skull, so it reads as carrying, also in the run.
+Works: the creeping walk and the long low run stay his own; cast from the floor to full height (0.17 to 0.33) and swing3 from the toes into the squat are the best weight in the group; Ghoul Horde now stays low and calls with an open hand, Blood Nova and Bone Armor come back to the stance, Blood Drain swallows (0.89 to 1.23): four old points cured; Coffin Guard, Army of the Dead, Reaper King and Dark Pact are deeds of a whole body.
+1. [should] great stroke 0.78 to 1.55 and signature 0.88 to 1.23: by the numbers (faces.txt) not a bone moves for .77 and .35 s until the clip is over; the only two frozen poses of the group (no picture of them in the sheets) → breath of 3 cm in the chest, skull hand sinking, last .2 s back to the stance.
+2. [should] die 1.38 to the end: two thin black strips of the skirt stand straight up behind the rump, about 30 cm over the floor, after everything else lies → floor limit for the last two bones of that strip, or let them fall by 1.60.
+3. [should] swing2 0.24 to 0.36: STILL past the foe, now by some 60 degrees, and there it hangs for .1 s → brake at 30 degrees past the line by 0.24, the rest into elbow and wrist.
+4. [should] Life Tap 0.38 to 0.55 and Plague Spear 0.26 to 0.48: the same end (bone low right, skull high left, trunk bowed) → Life Tap: skull drawn in to the mouth instead of held out.
+5. [should] Skeletal Mage 0.34 to 0.54, Corpse Explosion 0.32 to 0.46 and Amplify Damage 0.35 to 0.42: bone up over the head to the front, skull before the belly, three times → Skeletal Mage: skull forward and up, bone behind the hip.
+6. [should] Dark Pact 0.37 to 0.80: a loose scrap of the back skirt hangs alone between the spread shins → swing that strip 20 cm further back.
+Skills: none senseless or broken; no true twins.
+
+### carrion_witch: 8 APPROVE
+Hands: whole. The crooked staff lies in the bend of the right hand, back of the hand and knuckles close over it from outside, the finger ends stop at its far edge (it is thick, one more joint of closing would do no harm); the forearm runs into the fist without a kink, also in swing1 0.21 and throw 0.23; the left arm is held out, the ring of the lantern goes round the fingers, the wrist falls as under a weight; no elbow turns the wrong way.
+Works: the staff is still set down and lifted like a stick by one who needs it, the run leans behind the crook; Feather Blades is a flick with a wide step now and no longer Pandemic; Carrion Grubs shakes the lantern out over the floor, Puppeteer lets it dance at eye height, Witchlight Zone sweeps: the old "nobody sees a deed" is cured for all three; Hive Mother and Effigy Totem go down with the whole body; hurts throw the lantern wide and it comes back late.
+1. [should] swing1 0.24 to 0.36: STILL, only lower: the shaft goes into the belly in front and comes out at the back behind the left shoulder, for .12 s in her commonest blow; from above it passes for a staff carried behind the back, that is all that saves it → brake 30 degrees past the line, elbow bent 40 degrees, foot of the staff out under the right armpit.
+2. [should] guard 0.11 to 0.29: the foot of the staff is stuck through the lantern, in at the top left, out at the right → lantern hand 25 cm further back behind the hip, or the staff 20 degrees steeper.
+3. [should] swing2 0.33 to 0.38: STILL the lantern swings into her own staff, the shaft stands behind its glass at 0.33 and comes out below it at 0.38 → staff arm opens 20 degrees to the right from 0.20.
+4. [should] die 1.90 to 2.42: STILL a strip of the skirt lies stiff as a blade in the air over her back → floor limit for the last bone of that strip.
+5. [should] Voodoo Doll 0.29 to 0.38, Raven Familiar 0.45, hurt 0.06 to 0.15: the foot of the staff crosses the left shin and stands in the boot → pivot in the fist so that the foot stays outside the right boot.
+6. [should] Moon Moths 0.17 to 0.47 and Nevermore 0.39 to 0.87: upright, lantern before the breast, staff at the side; from above hardly to be told from her stance → Moon Moths: blow over the lantern, trunk 25 degrees forward, a step; Nevermore: staff struck on the floor on the beat.
+Skills: none senseless, frozen or broken; no twins.

@@ -1,0 +1,24 @@
+# Round 6, the Character Artist: wizard, necromancer, carrion_witch, arcane_sorcerer, bard, vampire, boomerang_knight
+
+Only rigging, poses and animation. The hands were looked at first, enlarged three to five times; every fault named here was confirmed on a crop. Left and right are the hero's own. STILL = said in round five and not cured.
+
+### wizard: 9 APPROVE
+Hands: right: the staff runs inside the ring of palm and fingers, four fingers round one side and the thumb round the other, in stand, walk, run and all ten blow pictures; hand, bracer and forearm one line, the strongest bend about 45 degrees where the staff lies level (swing1 .23), natural; left: open palm under the book, thumb at its edge, forearm straight. Nothing beside the hand, nothing through it.
+Works: tall old man, star on one side, book on the other, read from all eight sides at 120 pixels; walk and run keep both signs clear of the body. Four of the five points of round 5 are cured: Wrath of the Sky (staff upright, book hand down) and Archon Form (star held out over the foe) are two pictures, Singularity Lens now thrusts the book out behind a turned chest, Chromatic Wave and Combustion go home, Ice Armor is one full circle over the crown. Death on his knees by the staff, face on its cheek, the book before his hand: the best of the seven.
+1. [should] Meteor (5) .45, Frost Nova (10) .43, Combustion (1) .39, Prismatic Refractor (28) .27, Flame Wave (3) .63, Charged Bolt (18) .25: six times bent to the right, star on the floor beside the right foot, book held out to the left; at 120 pixels one picture → keep it for Meteor and Refractor; Frost Nova: butt struck down between the feet with both arms close, then the chest thrown open; Combustion: staff pulled back to the hip, book hand clenched forward; Charged Bolt: star level at hip height, three flicks of the wrist.
+2. [should] Spectral Blades (29) .83 to 1.00: the clip ends doubled up over the staff with only hair to see, the star on the floor behind his left foot → last key at .88, .12 s home with the chest up.
+3. [should] guard .12 to .22, seen from the front: the star's wheel lies on his forehead (12 to 15 cm) → right hand 15 cm further forward, so that the wheel stands before the breast and he looks over it.
+4. [should] Fire Wall (2) .49 to .77: crown of the head and hump, no face, for .3 s → chest up 20 degrees, neck back by 25, eyes along the wall.
+Skills: none senseless, none frozen, none broken.
+
+### necromancer: 8.5 APPROVE
+Hands: right: cured; the sceptre goes through the closed ring of the fingers, thumb on the other side, the ornate butt stands two fingers out of the little finger's end; seen whole in stand, walk, run, all blows and from six sides; wrist under 35 degrees; left: the skull sits in the hollow of the palm with the fingers up its jaw, forearm straight, nothing wrung.
+Works: he creeps, skull carried before him like a lamp, head thrust forward; nobody else walks so. Skeletal Mage and Revive are now two deeds (Revive lifts the skull slowly out of the dust), Plague Spear ends stretched at the foe, Blood Nova goes home, Coffin Guard with the lifted knee and Stormcaller with the skull at the sky are the best of the book. He folds up over his face when he dies.
+1. [should] die, the last picture: the head of the sceptre lies inside the dropped skull, a skull on a stick, seen from the game's camera and from the side → let the sceptre fall 30 cm further out and turned 40 degrees, or roll the skull half a turn more.
+2. [should] die from 1.38: a black strip of the coat stands up in the air behind the hip, about 25 cm, thin as a feather → pin the last two links of that chain to the floor from 1.40.
+3. [should] Bone Spirit (6) .31 to .58: STILL head, skull and right fist are one heap and the sceptre is gone behind the trunk; nobody sees that he lets something go → at .32 left arm stretched to the foe with the skull on the palm, sceptre arm out behind, chest 15 degrees higher.
+4. [should] Skeletal Reaver (27) .35 to .66: STILL bent so deep that only hump and crown are seen, and the right arm covers the brow → neck back by 25 degrees, right fist beside the ear instead of before it.
+5. [should] swing1 .08 to .21, game camera: STILL the sceptre comes out of his mouth like a pipe (walk and run are cured) → drawing back, right hand 15 cm further to the right and 10 cm lower.
+6. [should] stance and walk, game camera from the front: STILL the skull lies before his left thigh in the same brown and is lost → left hand 12 cm further out to the side and 8 cm higher; the arm of the run is right.
+7. [should] great stroke: stands dead still from .77 to 1.55 (numbers; signature .35 s) → let chest and skull sink 4 cm and rise again, coat trailing.
+8. [should] Dark Pact (12) .58 to .80: under the raised hem a black scrap hangs free beside the right knee → shorten that chain by one link.

@@ -11,6 +11,7 @@ from scipy import ndimage as nd
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
+step = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, np.float32) - a) / (b - a), 0, 1))
 LUM = np.array([.30, .59, .11]); ARM = ('arm', 'fore', 'hand', 'fing', 'tip'); ROOM = .94
 
 
@@ -76,6 +77,14 @@ class Hand:
         J[i], Q[i] = o.astype(J.dtype), z.astype(Q.dtype); s.lay(a['JOINTS_0'], J); s.lay(a['WEIGHTS_0'], Q); s.W = s.W.copy(); s.W[i] = W / W.sum(1, keepdims=True); s._w = {}
         if gone is not None: s.index(lambda k, q, f: f[~gone(f.astype(int))]); s.F = s.F[~gone(s.F)]
         s.write(); return s
+    def skull(s, chin=None, jaw=1.4, deep=8.5):
+        """The rig hung chin, beard and half the cheeks on neck and collarbones: he turned his head and the mouth stayed behind. Above the line from the chin to the corner of the jaw everything that belongs to the head goes with the head; below it, within a good centimetre, back to what it was. chin: centimetres over the joint of the head, else found where the face, going down, falls back by 1.6; before `adrift`."""
+        n = len(s.W); X = s.V[:n] / s.k * 100 - s.at['head'] / s.k * 100; b = s.bn.index('head'); hw = s.W[:, b]; own = s.pick(s.on('helm'))[:n] > .5; F = s.F[(s.F.max(1) < n)]; F = F[own[F].all(1) & (hw[F].max(1) > .05)]; r = np.random.default_rng(1); T = np.repeat(F, 40, 0); u = r.random((len(T), 3)); u /= u.sum(1, keepdims=True); p = (X[T] * u[..., None]).sum(1); p = p[np.abs(p[:, 0]) < 1.6]
+        zf = lambda y: max(p[np.abs(p[:, 1] - y) < .2, 2], default=-99); top = np.median([zf(y) for y in np.arange(5., 9., .4)]); chin = next((y for y in np.arange(7., -3., -.2) if zf(y) < min(zf(y + 1.), zf(y + 1.6)) - 1.6), 1.) - .2 if chin is None else chin
+        w = s.weld[:n]; fl = s.pick(s.flesh())[:n]; g = np.zeros(s._ring.shape[0]); np.maximum.at(g, w, np.maximum(own, (fl > .25) & (X[:, 2] > top - 13))); deg = np.maximum(np.asarray(s._ring.sum(1)).ravel(), 1)
+        for _ in range(4): g = np.maximum(g, s._ring @ g / deg > .5)                                                              # the cut between head and chest runs through the beard: what lies among skin is skin
+        a = step(X[:, 1] - np.interp(X[:, 2], [top - 14, top - deep, top - 2], [chin + 5.5, chin + jaw, chin]), -1.3, .1) * g[w] * np.maximum(step(hw, .10, .35), fl) * (1 - step(np.abs(X[:, 0]), 8.6, 10.)); m = np.zeros(len(g)); np.maximum.at(m, w, a); a = m[w]; i = np.where((a > .02) & (hw < .995))[0]; W = s.W[i] * (1 - a[i])[:, None]; W[:, b] += a[i]
+        print(s.n, f'skull: chin at {chin:.1f},', len(i), 'points,', int((hw[i] < .8).sum()), 'of them hung elsewhere'); s.rebind(i, W); return s
     def shed(s, *spots):
         """Splinters that touch nothing and hang in the air: every small piece of skin whose middle lies at such a spot (x, y, z in centimetres, how near) falls off."""
         n = len(s.W); X = s.V[:n] / s.k * 100; F = s.F[s.F.max(1) < n]; p = cKDTree(X).query_pairs(.1, output_type='ndarray'); e = np.concatenate([F[:, :2], F[:, 1:], p]); lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)[1]; bad = np.zeros(n, bool)
@@ -181,10 +190,10 @@ class Hand:
         """Painted light is taken down to `top`; what is darker stays."""
         l = s.B @ LUM; f = np.where(l > top, (top / np.maximum(l, 1e-3)) ** k, 1); s.B = s.B * (1 + np.clip(a, 0, 1) * (f - 1))[..., None]; return s
     # ---- things of ours, with a paint of their own
-    def mount(s, slot, mesh, bone, paint, at=(0, 0, 0), turn=(0, 0, 0), size=1., den=1., both=False, hold=None, world=False, hard=.45, bind=None, ao=None):
+    def mount(s, slot, mesh, bone, paint, at=(0, 0, 0), turn=(0, 0, 0), size=1., den=1., both=False, hold=None, world=False, hard=.45, bind=None, ao=None, chart=130.):
         """A shape bolted on: mesh (points, own coordinates, triangles), or a list of them (parts 0, 1, 2 ...). paint(q) draws it: q.P where on the shape (metres), q.N which way, q.U its own coordinates, q.part, q.cx how much of an edge it is; it fills q.C, q.R, q.M, q.H (relief in millimetres), q.E.
-        bone 'arm*': both sides, mirrored. world: the points are places on this very body. bind='skin': it goes with the skin it lies on; a list of places, one for each part: that part goes stiffly with the skin at that place. ao(points): shade."""
-        s.pieces.append(dict(slot=slot, mesh=mesh if isinstance(mesh, list) else [mesh], bone=bone, paint=paint, at=at, turn=turn, size=size, den=den, both=both, hold=hold, world=world, hard=hard, bind=bind, ao=ao)); return s
+        bone 'arm*': both sides, mirrored. world: the points are places on this very body. bind='skin': it goes with the skin it lies on; a list of places, one for each part: that part goes stiffly with the skin at that place. ao(points): shade. chart: the biggest cut of its paint, in dots; on a sheet that is packed with crumbs there is no bare place for a big one."""
+        s.pieces.append(dict(slot=slot, mesh=mesh if isinstance(mesh, list) else [mesh], bone=bone, paint=paint, at=at, turn=turn, size=size, den=den, both=both, hold=hold, world=world, hard=hard, bind=bind, ao=ao, chart=chart)); return s
     def rivet(s):
         import xatlas, armourer as A
         from bring import raster
@@ -192,13 +201,15 @@ class Hand:
         S = len(s.B); f = s.V[s.F]; u = s.UV[s.F]; area = np.linalg.norm(np.cross(f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]), axis=1).sum(); ua = np.abs((u[:, 1, 0] - u[:, 0, 0]) * (u[:, 2, 1] - u[:, 0, 1]) - (u[:, 1, 1] - u[:, 0, 1]) * (u[:, 2, 0] - u[:, 0, 0])).sum(); dens = (ua / area) ** .5 * S; todo = []
         for p in s.pieces:
             M = p['mesh']; V = np.concatenate([m[0] for m in M]); U = np.concatenate([m[1] for m in M]); o = np.cumsum([0] + [len(m[0]) for m in M]); F = np.concatenate([m[2] + o[i] for i, m in enumerate(M)]); part = np.repeat(np.arange(len(M)), np.diff(o)); fp = part[F[:, 0]]; ok = np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1) > 1e-11; F, fp = F[ok], fp[ok]; z = (1 if p['world'] else p['size'] * s.k); V = V * z
-            N = A.normals(V, F, p['hard']); at = xatlas.Atlas(); at.add_mesh((V * dens * p['den']).astype(np.float32), F.astype(np.uint32)); c = xatlas.ChartOptions(); c.max_chart_area = 130. * 130; c.max_iterations = 2; q = xatlas.PackOptions(); q.padding = 5; q.texels_per_unit = 1.; q.rotate_charts_to_axis = True; q.max_chart_size = 400; at.generate(chart_options=c, pack_options=q); vm, f2, uv = at.get_mesh(0); vm, f2 = vm.astype(int), f2.astype(int); w, h = at.width, at.height
+            N = A.normals(V, F, p['hard']); at = xatlas.Atlas(); at.add_mesh((V * dens * p['den']).astype(np.float32), F.astype(np.uint32)); c = xatlas.ChartOptions(); c.max_chart_area = p['chart'] ** 2; c.max_iterations = 2; q = xatlas.PackOptions(); q.padding = 5; q.texels_per_unit = 1.; q.rotate_charts_to_axis = True; q.max_chart_size = 400; at.generate(chart_options=c, pack_options=q); vm, f2, uv = at.get_mesh(0); vm, f2 = vm.astype(int), f2.astype(int); w, h = at.width, at.height
             turnd = ~(vm[f2] == F).all(1)
             if turnd.any(): raise RuntimeError('the unwrapper turned a triangle')
             K = np.column_stack([f2.ravel(), np.round(N * 300).astype(int)]); _, i, inv = np.unique(K, axis=0, return_index=True, return_inverse=True); f3 = np.asarray(inv).reshape(-1, 3); src = vm[f2.ravel()[i]]; n = N[i]; px = np.asarray(uv, float)[f2.ravel()[i]] * [w, h]
             e = np.concatenate([f2[:, [0, 1]], f2[:, [1, 2]]]); ch = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(vm), len(vm))), directed=False)[1][f2.ravel()[i]]; ch = np.unique(ch, return_inverse=True)[1]
             wd = np.unique(np.round(V * 2e4).astype(int), axis=0, return_inverse=True)[1].ravel(); g = wd[F]; ee = np.concatenate([g[:, [0, 1]], g[:, [1, 2]], g[:, [2, 0]]]); m = wd.max() + 1; X = np.stack([np.bincount(wd, V[:, j], m) for j in range(3)], 1) / np.bincount(wd, minlength=m)[:, None]; fn = np.cross(X[g[:, 1]] - X[g[:, 0]], X[g[:, 2]] - X[g[:, 0]]); vn = np.zeros((m, 3)); [np.add.at(vn, g[:, j], fn) for j in range(3)]; vn /= np.linalg.norm(vn, axis=1, keepdims=True) + 1e-12; d = X[ee[:, 0]] - X[ee[:, 1]]; d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-12; cx = np.bincount(ee[:, 0], (d * vn[ee[:, 0]]).sum(1), m) + np.bincount(ee[:, 1], (-d * vn[ee[:, 1]]).sum(1), m); cx /= np.maximum(np.bincount(ee[:, 0], minlength=m) + np.bincount(ee[:, 1], minlength=m), 1)
             todo.append(dict(p=p, V=V[src], N=n, U=U[src], part=part[src], F=f3, px=px, ch=ch, w=w, h=h, cx=cx[wd][src], z=z))
+        if getattr(s, 'sunk', None) is not None:                                                                              # points that lie hidden under a new clasp: their place on the sheet is free again, in every range of the triangles
+            s.src = s.B.copy(), s.O.copy(); L = []; s.index(lambda k, q, f: (L.append(f.astype(int)), f)[1]); f = np.unique(np.concatenate(L), axis=0); f = f[(f < len(s.sunk)).all(1)]; f = f[~s.sunk[f].all(1)]; s.m = s.m & raster(s.UV % 1.0000001, f, np.zeros((len(s.UV), 1)), S)[1]
         # every small cut of paint finds a place that is still bare
         busy = nd.binary_dilation(s.m, iterations=2); L = sorted(((i, c) for i, t in enumerate(todo) for c in range(t['ch'].max() + 1)), key=lambda q: -np.ptp(todo[q[0]]['px'][todo[q[0]]['ch'] == q[1]], 0).max()); lost = 0
         for t in todo: t['uv'] = np.zeros_like(t['px']); t['lay'] = {}

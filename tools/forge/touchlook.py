@@ -15,10 +15,10 @@ import touch, touchbook
 
 
 def posed(s):
-    """POSE=stride (or astride, reach, wide, run, run2, fore, back, lunge, lunge2: Hand.steps in touchhand.py): the same body in a step, so that one sees which rag flies up."""
+    """POSE=stride (or astride, reach, wide, run, run2, fore, back, lunge, lunge2: Hand.steps in touchhand.py; look, look2, nod: the head alone): the same body in a step, so that one sees which rag flies up."""
     import stretch; k = os.environ.get('POSE'); n = len(getattr(s, 'W', ()))
     if not k or not n: return s
-    G = s.G.body(); G['V'] = s.V[:len(G['V'])]; M = s.V.copy(); M[:len(G['V'])] = stretch.bend(G, {**stretch.POSES, **s.steps()}[k]); s.V = M; f = M[s.F]; N = np.zeros_like(M); q = np.cross(f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]); [np.add.at(N, s.F[:, i], q) for i in range(3)]; s.NV = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12); return s
+    G = s.G.body(); G['V'] = s.V[:len(G['V'])]; M = s.V.copy(); M[:len(G['V'])] = stretch.bend(G, {**stretch.POSES, **s.steps(), 'look': dict(head=((0, 1, 0), 45)), 'look2': dict(head=((0, 1, 0), -45)), 'nod': dict(head=((1, 0, 0), 30))}[k]); s.V = M; f = M[s.F]; N = np.zeros_like(M); q = np.cross(f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]); [np.add.at(N, s.F[:, i], q) for i in range(3)]; s.NV = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12); return s
 def rulers(s, B, L, out):
     I = []; posed(s)
     for l in L: v = [float(x) for x in l.split(',')]; I.append(s.ruler(B, v[0], v[1:5], v[5], v[6] if len(v) > 6 else 0, v[7] if len(v) > 7 else 5))

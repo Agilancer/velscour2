@@ -9,9 +9,9 @@ const HAFTS = new WeakMap(), PALMS = new WeakMap(), mid2 = (a, k) => { a.sort((x
 /** Where the middle of a haft is at the height y, and how thick it is there: a bow's wood stands a hand before its string, a flail has two sticks. The model is cut across at three heights; of the pieces that gives, the stoutest is held (of two alike, the one in front). */
 export function haft(g, y = 0) {
   let c = HAFTS.get(g); if (!c) HAFTS.set(g, c = {}); const key = y.toFixed(3); if (c[key]) return c[key];
-  const b = g.geo.boundingBox; if (b) y = Math.max(b.min.y + .015, Math.min(b.max.y - .015, y)); const near = [-.022, 0, .022].map((d) => cores(g, y + d)), far = [-.13, -.09, -.05, .05, .09, .13].map((d) => cores(g, y + d)), P = near.flat(); if (!P.length) return (c[key] = { x: 0, z: 0, r: .016 });
+  const b = g.geo.boundingBox; if (b) y = Math.max(b.min.y + .015, Math.min(b.max.y - .015, y)); const near = [-.022, 0, .022].map((d) => cores(g, y + d)), far = [-.30, -.21, -.13, -.09, -.05, .05, .09, .13, .21, .30].map((d) => cores(g, y + d)), P = near.flat(); if (!P.length) return (c[key] = { x: 0, z: 0, r: .016 });
   const like = (p, q) => Math.hypot(p.x - q.x, p.z - q.z) < .012 + p.r * .5 && q.r > p.r * .45 && q.r < p.r * 2.2, rate = (p) => { let s = Math.min(p.r, .03) * 18 - Math.max(0, p.r - .045) * 60 - Math.max(0, p.x) * 8;          // of two alike the one in front
-    for (const L of near) if (L.some((q) => like(p, q))) s += 1; for (const L of far) if (L.some((q) => like(p, q))) s += .5; return s; };
+    for (const L of near) if (L.some((q) => like(p, q))) s += 1; for (const L of far) if (L.some((q) => like(p, q))) s += .8; return s; };          // a haft goes on, a trinket does not
   let best = null, top = -99; for (const p of P) { const s = rate(p); if (s > top) { top = s; best = p; } } const B = P.filter((p) => like(best, p)), of = (k) => B.reduce((s, p) => s + p[k], 0) / B.length; return (c[key] = { x: of('x'), z: of('z'), r: Math.min(.034, of('w')) });
 }
 /** The thick places of a slice through a thing at height h: middle, the greatest circle that fits in (r) and half the breadth of what lies round it (w). A ribbon tied to a haft is thin, so it never counts as the haft. */

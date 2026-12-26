@@ -24,3 +24,5 @@ export const whirl = (mo, a, h, b, rate, back, o = {}) => { const at = Math.roun
 export const HOOK = { fingR: [0, 0, 62], tipR: [0, 0, 74] }, OPEN = { fingR: [0, 0, 6], tipR: [0, 0, 6] };
 /** A clip whose poses are worked out the first time somebody plays it: the game loads twenty heroes and plays one. */
 export const late = (c, keys) => { let K; return Object.defineProperty(c, 'keys', { enumerable: true, configurable: true, get: () => (K ||= keys()) }); };
+/** How somebody stands when nothing happens (docs/style/posing.md): A for a while, then the weight goes over to B (only what changes), rests there and comes back; T seconds the round. Trunk, head, feet: so much MORE than the stance has; arms: where they point. */
+export const poise = (T, A, B = {}) => { const Z = { ...A, ...B }; return { dur: T, keys: [[0, A], [D(T * .40), A], [D(T * .56), Z], [D(T * .84), Z], [T, A]] }; };

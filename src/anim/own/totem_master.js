@@ -1,4 +1,4 @@
-import { act, hit, cast, late } from './kit.js';
+import { act, hit, cast, late, poise } from './kit.js';
 import { aloft, on, plain, stand } from './line.js';
 
 // ---- The totem master: a heavy priest with a tree for a third leg. He leans on the pole, back round, the idol held up so that it looks at you before he does; he stamps, mows and fells like a woodsman and never waves a wand.
@@ -14,6 +14,8 @@ const PLANT = { aR: S.aR, fR: S.fR, hR: S.hR }, STAND = { aR: [.50, -.20, .84], 
   SQUAT = { root: [0, -.42, .02], hips: [16, -12, 0], spine: [30, 4, 0], chest: [14, 4, 0] }, ERECT = { root: [0, -.02, .06], hips: [-6, -10, 0], spine: [0, 4, 0], chest: [-12, 4, 0] }, KNEEL = { root: [0, -.60, .08], kL: [.10, 0, .42], kR: [.14, .08, -.28], hips: [12, -14, 0], spine: [28, 6, 0], chest: [16, 6, 0] };
 
 export default {
+  // the pole carries a third of him
+  poise: poise(10.2, { root: [-.13, -.01, .03], hips: [0, -4, -7], spine: [0, 0, 2], chest: [-2, 3, 7], neck: [-2, 0, 0], head: [-4, 0, -9], kL: [.06, 0, .05] }, { root: [-.07, -.03, 0], hips: [0, -2, -4], chest: [1, 6, 4], head: [-3, -10, -3] }),
   stance: stand(S, true),
   runPose: { aR: [.62, -.70, .34], fR: [.10, .30, .95], hR: [.12, .90, .42], aL: [.60, -.72, .24], fL: [-.18, .10, .98], hL: [0, .9, .44] },
   gait: { step: 1.02, leap: 1.06, carry: { L: [8, 12], R: [7, 9], turn: [10, 7], late: .09, nod: [2, 2] }, armSwing: .10, twist: .8, sway: 1.6, lean: 4, runLean: 13 }, moves: { idle: ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], walk: { f: 'axe/unarmed-walk-forward', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { hips: [.88, 0, 0], spine: [.8, .4, .5], chest: [.8, .3, .5], neck: [.8, .5, .4], head: [.6, .5, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: 1, left: 1 }, rest: .8 },

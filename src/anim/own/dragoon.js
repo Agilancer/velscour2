@@ -1,4 +1,4 @@
-import { act, hit, cast, late } from './kit.js';
+import { act, hit, cast, late, poise } from './kit.js';
 import { aloft, on, plain, stand } from './line.js';
 
 // ---- The dragoon: a bird of prey with a spear. Side on, weight on the back leg, chin high, the spear swept back past the right shoulder like a wing and the little shield held out before him; no blow without a hop, and every one ends with a spring back.
@@ -9,6 +9,8 @@ const L = plain(S, {}, true);
 const J = { hips: [0, 1.303, 0], L: { h: [.151, 1.177, 0], f: [.242, .191, -.032] }, R: { h: [-.148, 1.176, 0], f: [-.242, .191, .032] } }, A = aloft(S, J, {}, true);         // this skeleton, for what leaves the floor
 
 export default {
+  // the hind leg bent like a spring, the wing on that side lower
+  poise: poise(7.2, { root: [-.14, -.03, -.05], hips: [0, -3, -9], spine: [0, 1, 4], chest: [-3, 3, 7], neck: [0, -2, 0], head: [-1, 0, -7], kL: [.03, 0, .09] }, { root: [-.08, .005, .01], hips: [0, -2, -5], chest: [0, 3, 4], head: [0, -10, 0] }),
   stance: stand(S, true),
   runPose: { aR: [.46, -.80, -.36], fR: [.40, -.06, .90], hR: [.28, .50, .84], aL: [.50, -.70, .50], fL: [-.20, .30, .93], sh: [-10, 0, 4], neck: [-6, 0, 0], head: [-7, 0, 0] },
   gait: { carry: { L: [10, 12], R: [6, 5], turn: [10, 2], late: .08, nod: [1, 1] }, armSwing: .12, twist: .5, bob: 2.0, lean: 0, runLean: 20 }, moves: { idle: ['plain/idle', 'plain/idle3'], walk: { f: 'plain/walkingb', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right' }, run: { f: 'plain/runningb', b: 'bow/run-back', l: 'bow/run-left', r: 'bow/run-right' }, keep: { hips: [.88, 0, 0], spine: [.8, .25, .5], chest: [.8, .2, .55], neck: [.8, .4, .3], head: [.7, .5, .3], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: 1, right: 1, sh: 1 }, rest: 1.1 },

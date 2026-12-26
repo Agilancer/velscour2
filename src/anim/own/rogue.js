@@ -1,4 +1,4 @@
-import { clip, act } from './kit.js';
+import { clip, act, poise } from './kit.js';
 import { aloft, plain } from './line.js';
 
 // the knife: knees lead, one blade out before the ribs, the other turned back along the outside of the forearm; short stabs, always a step nearer
@@ -8,6 +8,8 @@ const SO = { hips: [10, -40, 0], spine: [21, 0, -6], chest: [4, 0, -4], look: [1
 const A = aloft(SO, { hips: [0, 1.293, .039], L: { h: [.139, 1.18, .039], f: [.28, .215, -.057] }, R: { h: [-.145, 1.18, .039], f: [-.286, .214, .057] } }), L = plain(SO);
 
 export default {
+  // over the front foot, the knees like springs, one shoulder before the other
+  poise: poise(5.6, { root: [.20, -.03, .08], hips: [0, 6, 7], spine: [0, -4, -3], chest: [-2, -12, -3], head: [-7, 9, 6], aL: [.74, -.64, .06], fL: [.60, .16, .78], hL: [.92, .28, .26] }, { root: [.13, 0, .03], hips: [0, 3, 4], chest: [-2, -7, 0], head: [-7, -8, 3] }),
   stance: {hips: [0, 0, 0], chest: [4, 10, 0], root: [0, -.1, 0], aL: [.51, -.83, -.24], fL: [.4, .38, .83], hL: [.75, .45, .48], aR: [.75, -.42, .51], fR: [-.27, -.35, .9], hR: [.63, -.14, .76]},
   runPose: {aR: [.50, -.82, -.10], fR: [.24, .0, .97], hR: [.80, .24, .30], aL: [.6, -.74, .24], fL: [.34, .16, .92], hL: [.52, .28, .81]},
   gait: {carry: {L: [16, 24], R: [16, 26], turn: [8, 6]}, crouch: .02, armSwing: .1, runLean: 24},

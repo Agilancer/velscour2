@@ -1,4 +1,4 @@
-import { O3, act, home } from './kit.js';
+import { O3, act, home, poise } from './kit.js';
 import { facing } from './face.js';
 
 // vampire: one black column with the heels together: he stands as people stand who have been painted; the foil hangs from two fingers, the cup is carried as if there were guests; he strikes from the hips and the feet like a dancer, and the back above them never bends for anybody
@@ -12,6 +12,8 @@ const WALTZ = [
   [{ chest: [-6, 20, -7], aR: [.94, .10, .10], fR: [.95, .16, .10], hR: [.97, .20, .0], aL: [.86, .30, .40], fL: [.60, .70, .40] }, { chest: [0, 26, 0], aR: [.90, -.40, .10], fR: [.80, -.20, .56], hR: [.80, .10, .59], aL: [.92, -.10, .36], fL: [.76, .36, .54] }, { chest: [-6, -22, 8], aR: [.40, -.60, .69], fR: [-.50, .30, .81], hR: [-.60, .74, .30], aL: [.56, -.70, .44], fL: [-.20, .20, .96] }, { chest: [0, -26, 0], aR: [.44, -.66, .60], fR: [-.40, .14, .90], hR: [-.60, .56, .57], aL: [.60, -.76, .26], fL: [-.10, .10, .99] }],
   [{ chest: [-6, 22, -7], aR: [.80, -.20, -.56], fR: [.80, -.10, -.59], hR: [.82, .0, -.56], aL: [.60, .16, .78], fL: [.26, .60, .75] }, { chest: [0, 26, 0], aR: [.80, -.36, -.47], fR: [.78, -.40, -.48], hR: [.80, -.20, -.56], aL: [.60, -.30, .74], fL: [.30, .20, .93] }, { chest: [-6, -22, 8], aR: [.46, -.54, .70], fR: [-.36, .40, .84], hR: [-.50, .82, .26], aL: [.90, .10, .42], fL: [.70, .60, .38] }, { chest: [0, -26, 0], aR: [.60, -.66, .44], fR: [.0, .0, .99], hR: [.0, .30, .95], aL: [.84, -.40, .36], fL: [.60, .20, .77] }]];
 export default {
+  // the line of beauty, on purpose: one hip, the other shoulder, the chin over everybody
+  poise: poise(11.5, { root: [.15, 0, -.03], hips: [-2, 14, 10], spine: [-3, -7, -8], chest: [-5, -16, -9], neck: [-3, 5, 4], head: [-3, 6, 8], kR: [.08, 0, .06], aL: [.80, -.58, .14], fL: [.80, .16, .58] }, { root: [.09, 0, 0], hips: [0, 10, 6], chest: [-4, -12, -6], head: [-4, 14, 3] }),
   stance: ST,
   runPose: { aR: [.50, -.84, -.22], fR: [.40, -.80, -.44], hR: [.30, -.40, -.86], aL: [.66, -.70, .30], fL: [.44, .34, .83], chest: [2, 0, 0], head: [-2, 0, 0] },
   // he promenades: the hips lead, the shoulders answer, the cup rises and sinks over it as if on water

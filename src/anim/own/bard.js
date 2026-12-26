@@ -1,4 +1,4 @@
-import { fall, O3, deed, late } from './kit.js';
+import { fall, O3, deed, late, poise } from './kit.js';
 
 // bard: he plays to the back row: hip out, head up and on one side, never still between two beats; the whole man is the instrument, the lute only makes it loud.
 // The lute hangs on his breast and the left hand never leaves its neck; so what the lute does, the back and the hips do. The right hand lives at the strings (STR), strikes them from above (UP) through to below (DN), lies flat on the belly of the lute (LAP), or is given to the house.
@@ -8,6 +8,8 @@ const BA = { ...STR, aL: [.50, -.70, .50], fL: [.20, .50, .80], hL: [0, .8, .6] 
 // a death that is too quick in the middle: from second a to second b of the recording it goes at the rate r
 const slow = (c, a, b, r) => { const p = c.parts[0], t = (a - p.from) / p.rate, u = t + (b - a) / r, n = (v) => Math.round(v * 1000) / 1000; return { ...c, dur: n(c.dur + u - t - (b - a) / p.rate), parts: [{ ...p, t1: n(t) }, { mo: p.mo, from: a, rate: r, t0: n(t), t1: n(u) }, { mo: p.mo, from: b, rate: p.rate, t0: n(u), t1: n(c.dur + u - t - (b - a) / p.rate) }] }; };
 export default {
+  // he hears something and his hip goes with it
+  poise: poise(5.2, { root: [.03, 0, 0], hips: [0, 5, 4], spine: [0, -2, -3], chest: [0, -6, -3], head: [0, 2, 5], kR: [.03, 0, .04] }, { root: [-.02, -.015, 0], hips: [0, 10, -1], spine: [0, -4, 1], chest: [-2, -12, 2], head: [4, 12, -11] }),
   stance: { ...BA, hips: [-2, 10, 7], spine: [-4, -4, -6], chest: [-4, -8, -3], neck: [-2, -4, 4], head: [2, -8, 8], kL: [.01, 0, -.04], kR: [.07, 0, .14], root: [.06, -.01, 0] },
   gait: { step: 1.02, armSwing: 0, carry: { R: [1.2, .5], turn: [15, 0] }, walk: 2.1, lean: -2, runLean: 26, bob: 1.9, twist: 1.5, weave: .07, sway: 2.2, breath: 2.6, breathe: .8 },
   moves: { idle: ['plain/idle3'], walk: { f: 'plain/walking', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.8, 0, 0], spine: [.9, .4, .3], chest: [1, .7, .5], neck: [.9, .6, .4], head: [.8, .6, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: 1, right: 1 }, add: {}, rest: 1.3 },

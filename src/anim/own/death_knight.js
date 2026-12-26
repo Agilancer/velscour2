@@ -1,4 +1,4 @@
-import { act, hit, cast, clip } from './kit.js';
+import { act, hit, cast, clip, poise } from './kit.js';
 /* the signs: how they stand */
 import { plain } from './line.js';
 // how he stands, told by the floor: only his two signs are written that way
@@ -8,6 +8,8 @@ const S = { hips: [7, -51, 4], spine: [18, 9, -5], chest: [-8, 6, -4], look: [21
 
 // the weight of the sword: it lies back on his shoulder; both hands never leave it, the blade falls low and drags him after it
 export default {
+  // who carries so much iron on the right pushes his hip out to the left under it
+  poise: poise(10, { root: [.27, -.03, .08], hips: [-3, -4, 7], spine: [-3, 0, -4], chest: [-6, 3, -4], neck: [-3, 0, 0], head: [-8, 0, 7], kR: [.06, 0, -.03] }, { root: [.20, -.03, .05], hips: [0, -2, 5], chest: [-3, 4, -2], head: [-6, -6, 3] }),
   stance: { aR: [0.76, -0.08, 0.64], fR: [-0.77, 0.53, 0.34], hR: [0.39, 0.27, -0.88] }, runPose: { aR: [0.54, -0.57, 0.62], fR: [0.28, -0.48, 0.83], hR: [0.86, -0.5, 0.12], spine: [-10, 0, 0], chest: [-8, 0, 0], neck: [-10, 0, 0], head: [-8, 0, 0] }, grip2: -.22,
   gait: { step: .82, leap: .93, carry: { R: [4, 5], turn: [9, 7], late: .11, hand: .8 }, twist: .5, lean: 5, runLean: 15, bob: 1.3 }, moves: { idle: ['axe/idle', 'great/idle4'], run: { f: 'bow/run-forward', b: 'great/run', l: 'great/strafe3', r: 'great/strafe4' }, over: undefined, keep: { right: 1, spine: [0, 0, .6], chest: [0, 0, .6], neck: [0, 0, .6], head: [0, 0, .5] }, add: { spine: [4, 0, 0], neck: [6, 0, 0] }, rest: .6, fidget: .25, limp: .035 },
   clips: {

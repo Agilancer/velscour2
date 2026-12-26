@@ -1,4 +1,4 @@
-import { O3, act, deed as plain } from './kit.js';
+import { O3, act, deed as plain, poise } from './kit.js';
 import { deed } from './flow.js';
 import { made, ramp, line } from './made.js';
 import { REST } from '../motion.js';
@@ -22,6 +22,8 @@ const FLYING = made('great/kick2', .86, line([[0, .10], [.16, .34], [.24, .56], 
   if (up < 1) for (const i of [64, 67]) o[i] = Math.max(o[i], REST[i - 60]);
 });
 export default {
+  // the only one who stands on both feet alike, like a post: he sinks a finger's breadth with his breath and rises again
+  poise: poise(10.8, { root: [0, -.004, 0] }, { root: [0, -.018, 0], chest: [-1.5, 0, 0] }),
   stance: { ...MO, neck: O3, head: [3, 4, 0], kL: [.01, 0, .05], kR: [.02, 0, -.03], root: [0, -.05, 0] },
   runPose: { aR: [.66, -.72, -.22], fR: [.62, -.50, -.60], hR: [.50, .62, -.60], aL: [.44, -.86, .26], fL: [.10, -.20, .97], chest: [0, 0, 0] },
   gait: { step: 1, carry: { L: [11, 13], R: [11, 12], turn: [24, 6], late: .10, hand: .3 }, walk: 2.2, lean: 0, runLean: 5, bob: .5, twist: .4, weave: 0, sway: .3, armSwing: .03, breathe: .8, breath: 5.4 },

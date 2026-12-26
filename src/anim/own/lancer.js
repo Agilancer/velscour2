@@ -1,4 +1,4 @@
-import { act, hit, cast, late } from './kit.js';
+import { act, hit, cast, late, poise } from './kit.js';
 import { aloft, on, plain, stand } from './line.js';
 
 // ---- The lancer: a wall that walks. The door never leaves his front, he looks over its edge; the lance lies couched under the arm and is driven by the back foot, never swung.
@@ -15,6 +15,8 @@ const COUCH = { aR: S.aR, fR: S.fR, hR: S.hR }, BACK = { aR: [.55, -.02, -.84], 
 const FIRST = Object.fromEntries(['aR', 'fR', 'hR', 'aL', 'fL', 'sh'].map((c) => [c, stand(S)[c]]));          // his arms as he stands: the fall begins out of them
 
 export default {
+  // behind the wall, pushed into the front knee
+  poise: poise(8.2, { root: [.05, -.01, .05], hips: [0, -3, 4], spine: [0, 0, -2], chest: [-2, 4, -2], neck: [-2, 0, 0], head: [-4, 0, 4] }, { root: [.01, .02, -.02], hips: [0, -2, 2], chest: [0, 3, 0], head: [-4, 10, 0] }),
   stance: stand(S),
   runPose: { aR: [.73, -.64, .23], fR: [-.59, -.53, .61], hR: [.12, .58, .80], aL: [.66, -.80, .10], fL: [.18, -.10, .98], sh: [6, 6, 84] },
   gait: { step: .95, leap: 1.0, carry: { L: [6, 7], R: [10, 10], turn: [9, 6], late: .10, nod: [1.5, 1.5] }, armSwing: .04, twist: .35, lean: 2, runLean: 7, bob: 1.4 },

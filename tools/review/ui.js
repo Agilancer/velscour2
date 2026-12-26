@@ -22,6 +22,7 @@ const boxes = (thumb) => {
 const MEANT = [
   [/^(on each other|close): .*"Drink a flask"/, 'the orb of life is a second, larger place to drink from; what lies over its rim comes first, and the flask has a seal of its own'],
   [/^on the iron: .* of \.usual$/, 'the tag "Else this" hangs on the lower rail of its card'],
+  [/^on the iron: "1 more" of \.owed$/, 'the tag of the debt that would close a row hangs on its rail'],
 ];
 let wrong = 0;
 (async () => {

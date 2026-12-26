@@ -39,6 +39,8 @@ export function layShip(seed = 1, plan = {}) {
   // cargo lashed down in the waist, on the two sides of the way; what is not lashed down can be broken
   for (const [a, b] of [[12.6, m * 5.4], [12.7, m * 4.2], [22.6, -m * 2.9], [33, -m * 5.3], [33, -m * 4.1], [36.2, m * 4.6], [24.1, m * 3.4], [9.8, m * 5.2], [9.6, -m * 5.4], [39.2, -m * 3.1]]) if (r.chance(.8)) stow(r.pick(['t_barrel', 't_crate']), a + r.range(-.25, .25), b + r.range(-.25, .25), r.range(0, 360), { brk: true });
   for (const [a, b, q] of [[8, 1, .8], [15, 3, 1.1], [21.5, -3.5, 1.3], [23.5, 4, .7], [31, 2.5, 1], [36, -2, .8]]) zones.push({ type: 'blood', ...put(a + r.range(-.8, .8), b + r.range(-.6, .6)), r: q });
+  // under the bowsprit, a woman who has seen every sunset since the ship was laid down
+  { const p = stow('t_angel_statue', LEN + 1.75, 0, 90, { y: -2.3, solid: 0, s: 1.25 }); p.rx = .30; }
   // ---- the walking grid: the whole deck inside the bulwark, less what stands on it
   const inside = (a, b, k = .42) => a > .5 && a < LEN - 1.6 && Math.abs(b) < beam(a) - k; for (let q = 0; q < nav.h; q++) for (let p = 0; p < nav.w; p++) { const { a, b } = back((p + .5) * CELL, (q + .5) * CELL); if (inside(a, b) && !shut.some((s) => (s.length === 3 ? Math.hypot(a - s[0], b - s[1]) < s[2] : a > s[0] && a < s[2] && b > s[1] && b < s[3]))) g[q * nav.w + p] = 1; }
   const at = (a, b) => { const p = put(a, b); return nav.free(p.x, p.z, 6); }, start = at(2.6, .9), post = at(22.4, 1.2), reach = nav.field(start.x, start.z); for (let i = 0; i < g.length; i++) if (g[i] && reach[i] > 1e8) g[i] = 0; widen(nav);

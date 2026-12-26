@@ -16,14 +16,13 @@ const P = {
   iron_express: { kit: 'express', train: {}, guardian: 'express_chief', sky: 'cinders', beds: { 'amb/cave_storm': .18 }, song: { root: 58.3, mode: [0, 2, 3, 5, 6, 7, 10], beat: .30, lead: 'steam', often: .16, drone: 'engine', drum: 'x.oo..x.oo..x.oo', bass: [0, 0, -2, 3], wheels: 1 }, rise: 'He has let go of the regulator', still: 'The engine is yours' },
   infernal_forge: { kit: 'forge', guardian: 'hammer_itself', sky: 'embers', beds: { 'amb/torch_loop': .45, 'amb/cave_storm': .30 }, song: { root: 49.0, mode: [0, 1, 3, 5, 6, 7, 10], beat: .33, lead: 'anvil', often: .26, drone: 'engine', drum: 'x.x.x.oxx.x.o.x.', bass: [0, 0, 3, 1] }, rise: 'Nobody is holding it' },
   frozen_ossuary: { kit: 'frozen', guardian: 'ice_bride', sky: 'snow', beds: { 'amb/sea_storm': .28 }, song: { root: 87.3, mode: [0, 2, 3, 7, 8, 11], beat: .66, lead: 'glass', often: .20, drone: 'wind', drum: 'x...........o...', bass: [0, -4, 3, -5] }, rise: 'Something under the ice has turned over' },
+  sky_lanes: { kit: 'lanes', ship: {}, guardian: 'ap_reckoner', sky: 'mist', beds: { 'amb/sea_storm': .30 }, song: { root: 55.0, mode: [0, 2, 3, 5, 7, 8, 10], beat: .42, lead: 'horn', often: .16, drone: 'wind', drum: 'x..x..o.x..x.oo.', bass: [0, -4, -2, 3] }, rise: 'He keeps an account of every ship. Yours is due', still: 'The sky is empty' },
 };
 export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id, { id, name: AREAS[id].name, level: AREAS[id].level, about: AREAS[id].about, ...p }]));
 /** The order they are walked in until the rest of the road is open. */
 export const WAY = Object.keys(P);
 /** The one place nobody is killed in: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. */
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
-/** On the building slip: can be flown with ?area=sky_lanes, not yet a stop on the road (world/skyship.js, live/skyship.js). */
-PLACES.sky_lanes = { id: 'sky_lanes', name: AREAS.sky_lanes.name, level: AREAS.sky_lanes.level, about: AREAS.sky_lanes.about, kit: 'lanes', ship: {}, guardian: 'ap_reckoner', sky: 'mist', beds: { 'amb/sea_storm': .30 }, song: { root: 55.0, mode: [0, 2, 3, 5, 7, 8, 10], beat: .42, lead: 'horn', often: .16, drone: 'wind', drum: 'x..x..o.x..x.oo.', bass: [0, -4, -2, 3] }, rise: 'He keeps an account of every ship. Yours is due', still: 'The sky is empty' };
 export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
 /** How often this hero has thrown down the guardian of a place. `done` came with the second place, so older heroes carry their temples in `depth`. */

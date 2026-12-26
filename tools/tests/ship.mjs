@@ -1,6 +1,6 @@
 // The deck of the Sky Lanes, laid out without a screen: the same twice, every spot within reach, nobody past the bulwark, room to fight, boats that do not lie in one another, and every tale told to its end.
 //   node tools/tests/ship.mjs            [map: any word prints the deck]   the layout is src/world/skyship.js; the flight itself is played through by tools/tests/flight.js
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 const { layShip, back, put, beam, LEN, HB, DOCKS, BOATS, WEATHERS } = await import('../../src/world/skyship.js'), { TALES } = await import('../../src/data/skytales.js');
 let bad = 0; const fail = (s, w) => { bad++; if (bad < 15) console.log('seed', s, w); }, t = Date.now(), N = 200, tally = {}; let least = 1e9;
 for (let s = 1; s <= N; s++) { const A = layShip(s), S = A.ship, n = A.nav, F = S.flight; const k = S.tale.id + ' ' + S.weather; tally[k] = (tally[k] || 0) + 1; const ok = (p) => p && A.reach[n.i(p.x, p.z)] < 1e8;
@@ -14,6 +14,9 @@ for (let s = 1; s <= N; s++) { const A = layShip(s), S = A.ship, n = A.nav, F = 
   for (const L of [F.boats, F.cloud]) { if (new Set(L.map((b) => b.dock)).size !== L.length) fail(s, 'two boats at one dock'); for (const b of L) if (!BOATS[b.kind] || !b.crew.length || b.crew.length > BOATS[b.kind].n) fail(s, `${b.kind} with ${b.crew.length} aboard`); }
   const B = layShip(s); if (JSON.stringify(B.ship.flight) !== JSON.stringify(F) || B.ship.tale !== S.tale || B.props.length !== A.props.length || B.length !== A.length) fail(s, 'not the same twice'); }
 for (const T of TALES) { for (const k of ['name', 'ship', 'under', 'arrive', 'threat', 'victory']) if (!T[k]) fail(T.id, 'nothing said for ' + k); if (!WEATHERS[T.sky]) fail(T.id, 'no such weather'); for (const [w, l] of [...T.parley, ...T.twist]) if (!/^(he|you)$/.test(w) || !l || l.length > 105) fail(T.id, `line too long or nobody says it (${l?.length}): ${l}`); }
+// no wind-up with its blow belongs to two of them, or to anybody else in the game; and whoever strikes has a movement for it
+{ const src = new URL('../../src/', import.meta.url), all = (d) => readdirSync(new URL(d, src), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? all(d + e.name + '/') : e.name.endsWith('.js') ? [d + e.name] : [])), PAIR = /'(~?[a-z0-9]+\+~?[a-z0-9]+)@/g, of = (f) => [...readFileSync(new URL(f, src), 'utf8').matchAll(PAIR)].map((m) => m[1].replaceAll('~', '')), own = of('data/skyfoes.js'), rest = new Set(all('').filter((f) => f !== 'data/skyfoes.js').flatMap(of)); for (const p of own) { if (rest.has(p)) fail('deed', p + ' is somebody else\'s'); if (own.filter((q) => q === p).length > 1) fail('deed', p + ' twice'); }
+  const { SKYFOES, DEEDS } = await import('../../src/data/skyfoes.js'); for (const k in SKYFOES) for (const d of SKYFOES[k].do) if (k !== 'ap_crow' && !DEEDS[k]?.[d.clip || d.id || d[0]]) fail(k, 'no movement for ' + JSON.stringify(d).slice(0, 80)); }
 console.log(tally, 'at least', least, 'square metres;', bad ? bad + ' problems' : 'ok', N, 'seeds', ((Date.now() - t) / N / 2).toFixed(1), 'ms each');
 if (process.argv[2]) { const A = layShip(+process.argv[2] || 1); for (let b = -7.25; b < 7.5; b += .5) { let l = ''; for (let a = -.75; a < 46.5; a += .5) l += A.nav.ok(put(a, b).x, put(a, b).z) ? '.' : '#'; console.log(b.toFixed(1).padStart(5), l); } }
 process.exit(bad ? 1 : 0);

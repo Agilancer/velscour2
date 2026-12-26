@@ -3,9 +3,9 @@
 The brief is [`lands.md`](lands.md). This page is what is true on 26 December 2026. What was not run or not looked at is under "Not done".
 
 **The Barrow and the Forsaken Wilds are registered in `places.js`, after the Weeping Orchard, and auto-play walks both to the end. Crowfield is not begun.**
-See it: `?go&class=paladin&lvl=6&seed=3&q=high&area=thornwood_barrow`.
+See them: `?go&class=paladin&lvl=6&seed=3&q=high&area=thornwood_barrow`, or `area=forsaken_wilds`.
 Meshy credits spent on all three: **0**. Everything is built from our own shapes, the sister games' bark, stone and cloth, and grafts.
-**No critic has seen any of the new models** (rule 1 is open for all of them): the seven bodies and everything called `v_*`.
+**No critic has seen any of the new models** (rule 1 is open for all of them): the seven bodies of each place and everything called `v_*`.
 
 ## 1. Thornwood Barrow
 
@@ -71,7 +71,15 @@ Few-line hooks in shared files: `gen.js` (rails with three kinds and more; `kit.
 
 ### Tests and pictures
 
-@@TESTS@@
+All on 26 December 2026, after merging main (pull requests 13 to 15):
+
+- `syntax`, `style`, `unique --all` (0 alike among 769 gestures), `world`, `area`, `walls` (4048 sides of the moor walked, no hole), `three`, `pets`, `skins.py` (804 models), `relief.py --check`: pass.
+- `paint.py`: the seven bodies are like their kind. It has something to say about 14 of the `v_*` things (it measures them against foes): birches and cage cart light, `v_kill` loud, `v_inn` without a strong colour, peat and heather chalky. Left as they are.
+- **Whole walks by auto-play, level 6, guardian included**: Paladin, Wizard and Barbarian, seeds 3, 7 and 11, all nine to the end, no error, no death, 416 to 596 s, guardian 47 to 98 s. After `resheet.py` three of them again (one of each class, one at each size): 407 to 526 s, guardian 51 to 99 s, 2 to 5 howls.
+- `motion.mjs`, slide walk/run and worst turn a frame: goblin_drummer .00/.14, 42; goblin_sapper .00/.01, 55; kobold_digger .00/.03, 66 (2 over 60, in `atk2`); lost_pilgrim .49/.07, 68 (1 over 60, in `side`); den_mother .03/.24, 41. The wolf and the boar are not measured by it.
+- `perf.js` at `mid`, a quiet moment with 20 foes asleep: 84 draws, 149k triangles, 34 MB before the first step. **A full fight was not measured after the last changes**; an early one had 192 draws, over the 140 allowed.
+- Far levels: `tools/forge/resheet.py` over the seven bodies and the solid `v_*` things. Reeds, hurdle, heather and bracken still thin out at the third level.
+- `stuck.js` was not run.
 
 ### Not done, in this order
 
@@ -98,3 +106,7 @@ Few-line hooks in shared files: `gen.js` (rails with three kinds and more; `kit.
 - Their rest poses differ (arms out, arms down): pose them by direction, `('to', x, y, z)`, not by angle.
 - The first game's thorn wood: `velscour/src/data/biomes.js` line 121; `biomerooms.js` lines 99 and 185 (Barrow Graves, Barrow King's Tomb, Bramble Grove, Wolf Den, Druid Circle).
 - `area_shot.js` does not wait for a kit's late models: rooms look empty in its pictures. Pictures of rooms are to be taken from the game with `?whole`.
+- Four-legged foes: bones by `tools/pets/bones.py`, motion as a `Quad` in `src/anim/wilds.js`, registered in `creatures.js`. Crowfield's beasts can go the same way.
+- Blades of grass whose front and back share corners come out black: their normals cancel. `Heap.add` in `wildbook.py` gives each blade a back of its own.
+- Run `resheet.py` on every new body before the sheets are made: a phone draws foes at the third level, and plain thinning tore ears, straps and spears off (27 % of the sapper's skin, 21 % of the wolf's). Then `relief.py --add`.
+- A guardian whose life fits level 5 falls in half a minute at the end of a whole walk, because the hero has grown to 14 by then.

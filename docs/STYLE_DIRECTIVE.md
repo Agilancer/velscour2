@@ -30,6 +30,7 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "Make sure it's a **'2' and not a 'II'**."
 - "Make sure the animations are **SIGNIFICANTLY better** than they were. Make sure you **critic the shit out of these models**!!!" "Excellent 3D art backed by **3 critics who are veteran videogame 3D model editors and animators**."
 - "**NO JANKY LOOKING MODELS ALLOWED!!!**" "**DONT REMOVE IT, FIX IT TIL IT WORKS.**" Nothing is taken out because it failed; it is worked on until it passes.
+- "Work **only on the animations, rigging and poses** of the characters! I want the **3 critics with 30 years experience in videogame model design, model animation, and character art design** to give detailed feedback which you will use to **iterate until they approve**."
 - "Make sure all the **pets** have proper rigging and animations too." "All the spells and abilities top notch."
 - "**Make new stuff or kitbash stuff** to make new areas and additional armor sets! We need **TONS OF CONTENT** too!!!"
 - "An option to add **highlights** around enemies and the player, pets, etc."
@@ -48,6 +49,7 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 
 - "Be sure to write **precise** handoff documents and style guides/directives and have them on/baked into the repo so that **every Claude account working on the game does the same consistent work both design and art style wise**." "For character, ability design, level asset design, level texture design, level layout design, etc. **each has a style guide/document/directive**." (They are in `docs/style/`.)
 - "Please **don't use the Star of David**." "**Replace it with a cool new symbol!**" (No six-pointed star anywhere, however it is drawn. The new symbol is the **Nailed Eye**: `M.circle` in `src/render/fx.js`.)
+- "Make sure that brooch is **actually round on the model**." (What is meant to be round, a brooch, a clasp, a buckle, a shield boss, has a round edge in the model, at least 24 corners, not a round picture on a lump.)
 
 If a later message from the owner changes one of these, change it here in the same commit.
 
@@ -304,6 +306,11 @@ What the critics (twenty years each of characters, creatures, technical art) sai
 - After the first contact with the ground a body is limp: gravity in world space, limits off, clamped to the floor. On the knees, the lowest point touches the ground in every frame.
 - What a dead hand drops falls with real gravity, one bounce, and lies flat.
 - Long things stay out of a cone of 20 cm round the face for longer than .15 s.
+
+- Both arms flung up and held says nothing: at most two skills of a hero may do it. The greatest skill has the greatest gesture, and the name of a skill is a promise the body keeps.
+- Nothing stands still for longer than .3 s, neither after a hit nor in a beam nor in a whirl.
+- The dead do not stir. What has come down stays where it fell.
+- No hand turns more than 60 degrees from one picture to the next.
 
 ## Cloth
 - Front flaps stop at 25 to 30 degrees, sides and back at 45 to 50. Double the damping you think right. The wind of running pushes back, never up. A tail has at least three bends and comes to rest.

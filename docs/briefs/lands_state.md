@@ -85,7 +85,7 @@ All on 26 December 2026, after merging main (pull requests 13 to 17):
 
 1. **The three critics** for the seven bodies and the `v_*` things.
 2. Nobody has listened to the voices, the howl or the flute.
-3. `src/anim/vale.js`: the comment behind each two-legged foe is its line in `VALE_IS` when foes are built by the new `foes_rig.js`.
+3. The motion critic has not seen the five two-legged ones in the new builder (`foes_rig.js`); they have no `stand` of their own there yet.
 4. `judge.js` cuts long beasts off at the side; the sheets of the wolf and the boar were made with a copy that stands further back and has stronger lamps.
 5. The goblins, the kobold and the pilgrim are the only two-legged ones whose legs were lifted out of black (`lifted` in `wildfoes.py`); the Barrow's people have not had that.
 6. Wolves standing round a hero who does not move bite in one heap: four bodies on one spot.

@@ -7,7 +7,7 @@
 //   more: {chest: [[second, [pitch, yaw, roll], ease]...]}      laid ON TOP of whatever the body does: a jolt, a heave
 //   live: [[channel, [pitch, yaw, roll], times a second, from, to, how much it grows]...]      a tremble, a breath: nothing stands still for long
 //   beat: [[channel, [x, y, z], times a round, how late (rounds), in the run]...]      what answers the step in the walk; late = later than the foot; 0 times a round = there for as long as it walks
-//   runs: [[channel, [x, y, z]]...]      added while it runs
+//   runs: [[channel, [x, y, z]]...]      added while it runs. lift: the face that many degrees further up. stiff: where shoulders, elbows, neck and head stop, see tether()
 //   fist: {R: {way, bend, deep, turn}}      a hand that holds something: see seat()
 //   line: {clip: [[second, how much]...]}      at the blow the hand turns until what it holds lies along the forearm: see along()
 import { FOES } from '../data/foes.js';
@@ -197,6 +197,11 @@ const RISES = {
     [0, { root: [0, -1.32, -.10], hips: [38, 0, 0], spine: [16, 0, 0], chest: [34, 0, 0], neck: [20, 0, 0], head: [20, 0, 0], arms: [.70, -.62, .35], fores: [.10, -.55, .80], hands: [0, -.5, .85], feet: [.05, -1.2, 0] }], [.40 * q, { root: [0, -.94, -.06], hips: [42, 0, -6 * s], chest: [32, 0, 6 * s], head: [18, 0, 0], arms: [.85, -.30, .42], fores: [.12, -.75, .64], feet: [.08, -.85, 0] }, 'o'], [.62 * q, { root: [0, -.98, -.05], hips: [44, 0, 5 * s], chest: [34, 0, -5 * s] }],
     [.95 * q, { root: [.03 * s, -.60, .02], hips: [38, 8 * s, 0], chest: [24, 0, 0], neck: [-14, 0, 0], head: [-24, 0, 0], arms: [.66, -.66, .48], fores: [.05, -.95, .30], hands: [0, -.6, .8], [k]: [.14, 0, .34], [m]: [.10, -.42, -.22] }, 'o'], [1.16 * q, { root: [.03 * s, -.64, .03], hips: [40, 8 * s, 0], chest: [28, 0, 0], head: [-18, 0, 0] }],
     [1.50 * q, { root: [0, -.24, .02], hips: [22, 0, 0], chest: [18, 0, 0], head: [-24, 0, 0], neck: [-12, 0, 0], arms: [.60, -.74, .34], fores: [.1, -.8, .55], hands: [0, -.6, .8], [k]: [.12, 0, .22], [m]: [.10, 0, -.18] }, 'o'], [1.72 * q, { root: [0, -.10, 0], hips: [8, 0, 0], spine: [4, 0, 0], chest: [10, 0, 0], head: [-6, 0, 0], neck: [-4, 0, 0] }]]); },
+  // a guardian: slow, in three stages, and it falls back once. from: how it lies; up: what it does when it is up (keys for the last second); s: which side
+  throne: ({ s = 1, dur = 3.0, lie = {}, mid = {}, up = {}, roar = true } = {}) => { const [k, m] = s > 0 ? ['kL', 'kR'] : ['kR', 'kL'], q = dur / 3; return from(dur, [
+    [0, { root: [0, -1.05, -.06], hips: [30, 0, 0], chest: [34, 0, 0], eyes: [34, 0, 0], arms: [.55, -.62, .56], fores: [0, -.75, .66], hands: [0, -.4, .9], [k]: [.10, .02, .26], [m]: [.10, 0, -.24], ...lie }], [.46 * q, { root: [.05 * s, -.78, 0], hips: [34, 6 * s, 0], chest: [30, 8 * s, 6 * s], eyes: [26, 0, 6 * s] }], [.80 * q, { root: [.03 * s, -.84, .02], chest: [38, 6 * s, 8 * s], eyes: [36, 0, 8 * s] }],
+    [1.32 * q, { root: [-.05 * s, -.44, .05], hips: [28, -8 * s, 0], chest: [26, -10 * s, -5 * s], eyes: [14, 0, -6 * s], arms: [.58, -.72, .38], fores: [.05, -.88, .47], hands: [0, -.6, .8], [k]: [.13, 0, .34], [m]: [.12, .03, -.32], ...mid }], [1.62 * q, { root: [-.05 * s, -.50, .05], chest: [32, -8 * s, -5 * s], eyes: [22, 0, -6 * s] }], [2.02 * q, { root: [.04 * s, -.18, 0], hips: [14, 0, 0], chest: [20, 0, 8 * s], eyes: [6, 0, 6 * s], [m]: [.13, .05, .02] }],
+    [2.40 * q, { root: [0, .02, -.05], hips: [-4, 0, 0], chest: [-10, 0, 0], eyes: [-12, 0, 0], arms: [.70, -.62, .20], fores: [.3, -.4, .87], hands: [.2, -.1, .95], [k]: [.12, 0, .08], [m]: [.12, 0, -.08], ...up }], [2.68 * q, { root: [0, -.05, 0], hips: O, chest: [4, 0, 0], eyes: O }]], { ev: [[.05, 'burst'], [.78 * q, 'quake'], [2.04 * q, 'quake'], ...(roar ? [[2.38 * q, 'roar']] : [])], home: 2.66 * q, lag: .8 }); },
   // those who float, lead or sing: no hand helps; they are drawn up by the back of the neck, everything hanging, and only then does the head wake
   plank: ({ s = 1, dur = 1.75 } = {}) => { const q = dur / 1.75; return from(dur, [
     [0, { root: [0, -1.55, -.04], hips: [-6, 14 * s, 0], spine: O, chest: [4, 0, 0], neck: [30, 0, 0], head: [38, 0, 16 * s], arms: [.16, -.98, .10], fores: [.02, -.98, .18], hands: [0, -.98, .2], feet: [0, -1.5, 0] }], [.50 * q, { root: [0, -.95, -.05], hips: [-9, 8 * s, 0], chest: [6, 0, 4 * s], head: [40, 0, 12 * s], feet: [0, -.95, 0] }], [.95 * q, { root: [0, -.36, -.06], hips: [-10, -4 * s, 0], chest: [4, 0, -5 * s], neck: [32, 0, 0], head: [42, 6 * s, 6 * s], arms: [.22, -.96, .06], fores: [.05, -.97, .22], hands: [0, -.96, .25], feet: [0, -.34, -.02] }],
@@ -320,7 +325,7 @@ export const OWN_FOES = {
     barrel: as('barrel', [[.24, { root: [0, -.34, .02], hips: [22, 0, 0], chest: [28, 0, 0], eyes: [10, 0, 0], arms: [.36, -.66, .68], fores: [-.40, -.55, .72], hands: [-.3, -.2, .9], kL: [.14, 0, .10], kR: [.14, 0, -.10] }], [.56, { root: [0, -.10, -.14], hips: [-8, 0, 0], chest: [-14, 0, 0], eyes: [-4, 0, 0], arms: [.55, -.30, .78], fores: [-.20, .80, .55], hands: [-.1, .9, .4] }], [.68, { root: [0, -.20, -.18], hips: [-6, 0, 0], chest: [-18, 0, 0], arms: [.60, -.20, .70], fores: [-.15, .88, .40] }], [.80, { root: [0, -.04, .22], hips: [12, 0, 0], chest: [10, 0, 0], eyes: [-4, 0, 0], arms: [.30, .20, .93], fores: [.04, .24, .97], hands: [.1, .4, .9], kL: [.12, 0, .32], kR: [.13, 0, -.22] }, 'i'], [.92, { root: [0, -.12, .32], hips: [16, 0, 0], chest: [22, 0, 0], arms: [.34, -.16, .93], fores: [.05, -.20, .98], kR: [.12, .10, .02] }], [1.10, { root: [-.05, -.18, .34], hips: [10, 4, 0], chest: [18, 6, 0], eyes: [4, 0, 0], arms: [.55, -.62, .52], fores: [.2, -.6, .75], kR: [.14, 0, .46], kL: [.12, 0, .16] }, 'i'], [1.36, { root: [0, -.08, .12], hips: [4, 0, 0], chest: [8, 0, 0], kR: [.12, 0, .18], kL: [.12, 0, .06] }]], { full: true, home: 1.34, line: 0 }),
     // two hands low from the left hip, up through him: the front foot is down before the axe arrives
     atk2: as('atk2', [[.20, { root: [.06, -.20, -.08], hips: [10, 26, 0], chest: [18, 44, 0], eyes: [2, 0, 0], aR: [-.42, -.55, .72], fR: [-.72, -.55, .35], hR: [-.85, -.45, -.25], aL: [.50, -.80, .10], fL: [.20, -.60, .70], kL: [.14, 0, .04], kR: [.14, 0, -.14] }, 'o'], [.42, { root: [.08, -.26, -.10], hips: [12, 34, 0], chest: [20, 56, 0], hR: [-.80, -.35, -.50], kL: [.13, .08, .24] }], [.52, { root: [.02, -.22, .10], hips: [12, 14, 0], chest: [14, 24, 0], kL: [.12, 0, .44] }, 'i'], [.62, { root: [-.02, -.12, .24], hips: [6, -6, 0], chest: [6, -10, 0], eyes: [0, 0, 0], aR: [.10, .05, .99], fR: [.05, .10, .98], hR: [.02, .18, .98], aL: [.45, -.50, .70], fL: [.1, -.2, .9], kR: [.14, 0, -.16] }, 'i'], [.74, { root: [-.05, -.03, .22], hips: [-2, -18, 0], chest: [-10, -30, 0], eyes: [-8, 0, 0], aR: [.66, .62, .40], fR: [.55, .80, .20], hR: [.60, .75, -.25] }, 'o'], [.88, { root: [-.02, -.08, .12], hips: [2, -8, 0], chest: [2, -16, 0], aR: [.70, -.10, .55], fR: [.4, .1, .9], hR: [.5, .5, .6] }]], { home: .86 }) } },
-  pruner: { fist: { R: { stay: true }, L: { stay: true } }, hurts: ['stiff', { s: -1, k: 1.25, w: 1.6 }], rise: ['claw', { s: -1, dur: 1.6 }], moves: { add: { spine: [4, 0, 0], neck: [-10, 0, 6], head: [-16, 0, 0] } }, beat: [['chest', [0, 6, 3], 1, .05], ['head', [0, 0, 5], 1, .16]], clips: {
+  pruner: { fist: { R: { stay: true }, L: { stay: true } }, hurts: ['stiff', { s: -1, k: 1.25, w: 1.6 }], rise: ['claw', { s: -1, dur: 1.6 }], moves: { add: { spine: [4, 0, 0], neck: [-10, 0, 6], head: [-16, 0, 0] } }, beat: [['chest', [0, 9, 3], 1, .55], ['head', [0, 0, 5], 1, .16]], clips: {
     // drawn back past the hip; one whole round of hips and blade; and he is looking at you again
     whirl: act('great/high-spin-attack', [[0, .0], [.40, .10], [.56, .42], [1.08, 1.30], [1.66, 1.72], [2.24, 1.86]], [[.33, 'whoosh'], [.62, 'cast']], { full: true, turn: [[0, 22], [.40, -36], [.62, -10], [1.08, -34], [1.4, -34], [2.24, 10]], more: { chest: [[0, O], [.38, [6, -14, 0]], [.60, [4, 0, 0]], [1.05, O], [1.4, [6, 0, 0]], [2.0, O]] } }) } },
   orchard_skin: { stiff: [0, 0, 24, 30], hurts: ['guard', { s: 1, k: 1.8, w: 1.2 }], swing: [6, 7, 9, .12], sway: [['chest', [1.6, 0, 1], .20], ['hips', [0, 0, 1], .20, 1.4]], beat: [['chest', [0, 4, 4], 1, .1], ['root', [0, -.02, 0], 2]], moves: { add: { chest: [12, 0, 0], neck: [-4, 0, 0], head: [-18, 0, 0] } }, clips: {
@@ -342,6 +347,66 @@ export const OWN_FOES = {
       [.80, { root: [-.05, -.50, .05], hips: [22, -8, -5], chest: [28, -12, -8], eyes: [26, 0, -10], aL: [.70, -.68, .10], fL: [.30, -.85, .40], aR: [.60, -.78, .10], fR: [.20, -.85, .45], hands: [.1, -.8, .55], kL: [.14, 0, .34], kR: [.14, .02, -.34] }, 'i'], [.98, { root: [-.05, -.46, .05], chest: [24, -10, -6], eyes: [20, 0, -6] }], [1.42, { root: [-.04, -.62, .10], hips: [42, -6, -4], chest: [36, 4, -4], eyes: [34, 0, 4], aR: [.36, -.80, .48], fR: [0, -.95, .30], hR: [0, -.35, .93], aL: [.78, -.60, .20], fL: [.35, -.80, .48], kL: [.14, 0, .30], kR: [.14, .02, -.40] }, 'i'],
       [1.56, { root: [-.04, -.66, .10], chest: [40, 4, -4] }], [1.86, { root: [-.05, -.60, .08], chest: [24, 2, -6], eyes: [2, 0, 10] }], [2.10, { root: [.08, -.74, .16], hips: [64, 8, 10], chest: [24, 10, 14], eyes: [58, 0, 14], aR: [.62, -.20, .75], fR: [.30, -.30, .90], hR: [.2, -.1, .97], aL: [.80, -.52, .30], fL: [.45, -.75, .45], hL: [.3, -.4, .85], kL: [.16, .02, .10], kR: [.15, .02, -.46] }, 'i'], [2.30, { root: [.08, -.70, .16], chest: [18, 10, 14] }, 'o'], [2.52, { root: [.10, -.76, .16], hips: [66, 10, 16], chest: [24, 10, 18], eyes: [64, 0, 20] }, 'i'], [3.3, { root: [.10, -.78, .16], chest: [27, 10, 20], eyes: [70, 0, 24] }]], { full: true, hold: true, lag: .8, fade: .10, live: [['chest', [2.5, 0, 1.5], 1.1, 2.6, 4.2]] }),
     rise: (W) => from(3.6, [[0, { root: [0, -1.02, -.06], hips: [40, 0, 0], chest: [30, 0, 0], eyes: [30, 0, 0], arms: [.70, -.60, .40], fores: [.4, .2, .9], hands: [.3, .6, .7], kL: [.12, .02, .24], kR: [.12, 0, -.20] }], [.50, { root: [.04, -.80, -.02], chest: [22, 0, 10], eyes: [20, 0, 14] }], [.90, { root: [-.04, -.72, 0], chest: [22, 0, -12], eyes: [18, 0, -16], arms: [.72, -.30, .62], fores: [.1, -.70, .70] }], [1.40, { root: [.04, -.52, .04], hips: [34, 0, 0], chest: [40, 6, 8], eyes: [34, 0, 6], arms: [.45, -.66, .60], fores: [.02, -.92, .38], hands: [0, -.4, .9], kL: [.13, 0, .34], kR: [.12, .02, -.34] }], [1.85, { root: [.04, -.46, .04], chest: [34, 4, 4], eyes: [26, 0, 4] }], [2.30, { root: [-.05, -.20, 0], hips: [16, 0, 0], chest: [24, 0, -10], eyes: [8, 0, -10], arms: [.62, -.74, .24], fores: [.1, -.7, .7], kR: [.13, .06, .06] }], [2.52, { root: [-.05, -.24, .02], chest: [28, 0, -8], kR: [.14, 0, .12] }, 'i'], [2.95, { root: [0, .02, -.06], hips: [-4, 0, 0], chest: [-14, 0, 0], eyes: [-22, 0, 0], arms: [.86, -.35, .10], fores: [.5, .2, .8], hands: [.5, .6, .6] }], [3.22, { root: [0, -.06, 0], hips: O, chest: [6, 0, 0], eyes: O }]], { ev: [[.05, 'burst'], [1.38, 'quake'], [2.52, 'quake'], [2.92, 'roar']], home: 3.2, lag: .8, live: [['chest', [2, 0, 2], 6, .1, 1.2]] }) } },
+  // ---- the other lands: by build and by trade (which way they are thrown, how they come up, what they hold; `lift`: the face that much further up)
+  shroud_warden: { fist: { R: { way: 'fist' } }, hurts: ['stiff', { s: 1, k: 1.1, w: 1.4 }], rise: ['plank', { s: 1, dur: 1.7 }], lift: 20, beat: [['chest', [0, 9, 3], 1, .53], ['head', [0, -6, 0], 1, .58], ['hR', [0, .10, .06], 2, .15]], swing: [7, 8, 0, .10] },
+  bone_tallyman: { hurts: ['whip', { s: 1, k: 1.15, w: 1 }], rise: ['claw', { s: -1, dur: 1.6 }], lift: 14, swing: [8, 9, 10, .09] },
+  casket_hand: { fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: -1, k: 1.3 }], rise: ['heave', { s: 1, dur: 1.75 }], beat: [['chest', [0, 8, 4], 1, .09], ['root', [0, -.02, 0], 2]] },
+  loom_doll: { hurts: ['whip', { s: -1, k: 2, w: 1.1 }], rise: ['plank', { s: -1, dur: 1.35 }], swing: [14, 16, 20, .14] },
+  shelf_breaker: { hurts: ['load', { s: 1, k: 1.1, w: .8 }], rise: ['heave', { s: -1, dur: 2.1 }], swing: [6, 7, 8, .10] },
+  bone_matron: { hurts: ['guard', { s: 1, k: 1.8 }], rise: ['throne', { s: 1, dur: 2.9, lie: { arms: [.95, -.20, .30], fores: [.30, -.90, .30] }, up: { arms: [.92, .30, .25], fores: [-.40, .70, .60], hands: [-.6, .4, .7] } }], lift: 18, beat: [['chest', [0, 6, 9], 1, .1], ['hips', [0, 0, -5]], ['head', [0, -4, -7], 1, .2]], swing: [9, 12, 14, .14] },
+  grave_pike: { fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: 1, k: 1.3, w: .9 }], rise: ['claw', { s: -1, dur: 1.65 }], beat: [['chest', [0, 10, 0], 1, .02], ['spine', [2, 3, 3]], ['head', [0, -7, 0], 1, .06], ['hR', [0, .08, .05], 2, .1]] },
+  spine_lancer: { fist: { R: { way: 'fist' } }, hurts: ['light', { s: -1, k: .8 }], rise: ['claw', { s: -1, dur: 1.45 }], beat: [['chest', [0, 9, 3], 1, .03, .3], ['head', [0, -6, 0], 1, .08, .3]] },
+  slag_bone: { fist: { R: { way: 'fist' } }, hurts: ['light', { s: 1, k: 1.2, w: 1.2 }], rise: ['claw', { s: -1, dur: 1.4 }], beat: [['chest', [0, 12, 0], 1, .02], ['head', [0, -8, 0], 1, .06]], swing: [7, 8, 0, .06, .6] },
+  candle_lich: { hurts: ['stiff', { s: -1, k: .9, w: 1.8 }], rise: ['plank', { s: 1, dur: 1.9 }], lift: 18, swing: [10, 12, 14, .11], beat: [['chest', [0, 5, 6], 1, .1], ['head', [0, -3, -8], 1, .22]] },
+  bog_crown: { fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: -1, k: 1.1, w: 1.3 }], rise: ['heave', { s: 1, dur: 2.0 }], lift: 8, beat: [['chest', [0, 9, -5], 1, .56], ['chest', [3, 0, 0], 2, .2], ['root', [.02, 0, 0]], ['head', [0, -5, 6], 1, .16]] },
+  kneeling_reliquary: { hurts: ['guard', { s: -1, k: 1.4, w: 1.2 }], rise: ['throne', { s: -1, dur: 3.5, lie: { root: [0, -.92, 0], hips: [20, 0, 0], arms: [.24, -.55, .80], fores: [-.55, .60, .58], hands: [-.3, .9, .2] }, mid: { arms: [.40, -.80, .45] }, up: { chest: [4, 0, 0], eyes: [-8, 0, 0], arms: [.50, -.60, .62], fores: [-.40, .50, .76] }, roar: false }], lift: 20, swing: [5, 6, 7, .12] },
+  grave_lord: { fist: { R: { way: 'fist' } }, hurts: ['stiff', { s: 1, k: .8, w: .9 }], rise: ['plank', { s: -1, dur: 1.55 }], beat: [['chest', [0, 7, -3], 1, .05, .5], ['head', [0, -5, 0], 1, .1]], swing: [5, 6, 0, .07, .5] },
+  pale_dowager: { hurts: ['stiff', { s: -1, k: 1.3, w: 1.5 }], rise: ['plank', { s: 1, dur: 1.95 }], swing: [6, 8, 12, .12] },
+  night_wraith: { hurts: ['whip', { s: 1, k: 1.2, w: 1.3 }], rise: ['drag', { s: 1, dur: 1.25 }], swing: [8, 10, 12, .10, .6], beat: [['chest', [0, 7, 5], 1, .1, .4], ['neck', [0, 0, -7], 1, .22]] },
+  tomb_shield: { home: { guard: .72 }, fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: 1, k: 1.3, w: .8 }], rise: ['heave', { s: -1, dur: 1.85 }], beat: [['chest', [0, 6, 3], 1, .07], ['head', [0, -4, 0], 1, .12]], swing: [4, 5, 0, .08] },
+  talon_monk: { hurts: ['light', { s: -1, k: 1.35, w: 1.2 }], rise: ['claw', { s: 1, dur: 1.2 }], swing: [8, 8, 10, .08], beat: [['chest', [0, 8, 0], 1, .02, .4], ['head', [4, 0, 0], 2, .1]] },
+  mortheus: { fist: { R: { way: 'fist' } }, hurts: ['guard', { s: -1, k: 1.5, w: 1.3 }], rise: ['throne', { s: 1, dur: 3.2, lie: { aR: [.45, .20, .86], fR: [0, .40, .92], hR: [0, .96, .25] }, mid: { aR: [.55, -.10, .82], fR: [0, .20, .98], hR: [0, .97, .20], aL: [.60, -.72, .34], fL: [.05, -.9, .4] }, up: { aR: [.70, .05, .60], fR: [.10, .55, .83], hR: [0, .98, .15], aL: [.80, -.40, -.10], fL: [.35, .1, .93] } }], lift: 24, beat: [['chest', [4, 6, 5], 1, .12], ['head', [-4, -4, -6], 1, .24], ['aL', [0, .10, .12], 1, .1], ['hR', [.05, 0, .10], 1, .2]] },
+  censer_cantor: { fist: { R: { stay: true } }, hurts: ['light', { s: 1, k: .9, w: .7 }], rise: ['plank', { s: -1, dur: 1.65 }], swing: [8, 8, 0, .10], beat: [['chest', [0, 6, 4], 1, .07], ['hR', [0, .05, .26], 1, .3], ['head', [0, -4, -5], 1, .18]] },
+  tallow_vicar: { fist: { R: { way: 'fist' } }, hurts: ['stiff', { s: -1, k: 2.1, w: 1.3 }], rise: ['heave', { s: 1, dur: 1.8 }], lift: 8 },
+  incense_deacon: { fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: -1, k: 1.4, w: 1.1 }], rise: ['claw', { s: -1, dur: 1.6 }], lift: 10, beat: [['chest', [0, 8, 0], 1, .05], ['head', [0, -5, 4], 1, .12]], swing: [7, 7, 0, .07] },
+  red_cardinal: { fist: { R: { way: 'fist' } }, hurts: ['stiff', { s: 1, k: .9, w: .7 }], rise: ['plank', { s: 1, dur: 1.85 }], lift: 8, beat: [['chest', [0, 6, 0], 1, .05], ['head', [0, -4, 3], 1, .11]] },
+  glass_apostle: { hurts: ['stiff', { s: 1, k: 1.5, w: .6 }], rise: ['plank', { s: -1, dur: 1.8 }], swing: [11, 13, 14, .13], beat: [['chest', [0, 7, 0], 1, .05], ['neck', [0, 0, 6], 1, .2]] },
+  cleaver_saint: { fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: 1, k: 1.5, w: 1.4 }], rise: ['heave', { s: -1, dur: 1.9 }] },
+  hollow_abbot: { fist: { R: { way: 'fist' }, L: { stay: true } }, hurts: ['guard', { s: 1, k: 1.3, w: .8 }], rise: ['throne', { s: -1, dur: 3.3, lie: { aR: [.45, .10, .88], fR: [0, .35, .93], hR: [0, .97, .20], aL: [.30, -.60, .74], fL: [-.4, -.5, .76], hL: [0, -.95, .3] }, mid: { aR: [.55, -.15, .82], fR: [0, .15, .98], hR: [0, .98, .15] }, up: { aR: [.62, -.05, .70], fR: [.10, .35, .93], hR: [0, .99, .10], aL: [.50, .20, .84], fL: [.15, .30, .94], hL: [0, -.98, .15] } }], lift: 24, beat: [['chest', [0, 9, 4], 1, .04], ['head', [0, -6, 5], 1, .12], ['aL', [0, .05, .16], 1, .5]], swing: [6, 7, 0, .11] },
+  truffle_man: { hurts: ['load', { s: -1, k: .9, w: 1.2 }], rise: ['claw', { s: 1, dur: 1.45 }], swing: [10, 10, 10, .10] },
+  spore_midwife: { hurts: ['load', { s: 1, k: .8, w: 1.4 }], rise: ['plank', { s: 1, dur: 1.75 }], swing: [12, 13, 15, .12], beat: [['chest', [0, 4, 6], 1, .1], ['hips', [0, 0, -4]], ['head', [0, 0, -6], 1, .25]] },
+  cordyceps_keeper: { hurts: ['whip', { s: -1, k: 1, w: 1.5 }], rise: ['drag', { s: 1, dur: 1.55 }], swing: [9, 10, 14, .13] },
+  spore_bloat: { hurts: ['load', { s: 1, k: 1.3 }], rise: ['heave', { s: 1, dur: 1.65 }], swing: [10, 9, 8, .08] },
+  veil_spinner: { hurts: ['light', { s: 1, k: 1.15, w: 1 }], rise: ['drag', { s: -1, dur: 1.45 }], swing: [10, 12, 14, .11] },
+  spore_bride: { fist: { L: { stay: true } }, hurts: ['guard', { s: 1, k: 2, w: 1.1 }], rise: ['throne', { s: 1, dur: 3.1, lie: { hips: [10, 0, 0], chest: [16, 0, 0], eyes: [46, 0, 14], arms: [.40, -.88, .20] }, mid: { arms: [.70, -.50, .45] }, up: { arms: [.94, .10, .25], fores: [.70, .60, .40], hands: [.5, .8, .3], chest: [-14, 0, 0], eyes: [-20, 0, 8] } }], lift: 12 },
+  rail_raider: { hurts: ['light', { s: -1, k: 1.1, w: .9 }], rise: ['claw', { s: 1, dur: 1.4 }], swing: [8, 8, 8, .08] },
+  roof_runner: { hurts: ['crawl', { s: 1, k: .8 }], rise: ['claw', { s: -1, dur: 1.15 }], moves: { walk: { f: '~plain/walkingb' }, over: { walk: 'magic/crouch-walk-forward', w: .7 } }, swing: [15, 14, 13, .09, .5], beat: [['chest', [3, 9, 0], 1, 0, .5], ['head', [0, -6, 0], 1, .05]] },
+  coal_wraith: { hurts: ['crawl', { s: -1, k: .9, w: 1.3 }], rise: ['drag', { s: 1, dur: 1.4 }], swing: [8, 9, 12, .10, .5] },
+  ember_stoker: { hurts: ['heavy', { s: 1, k: 1.6 }], rise: ['heave', { s: 1, dur: 2.0 }], swing: [7, 8, 8, .10] },
+  dead_letter: { hurts: ['whip', { s: 1, k: 1.1, w: 1 }], rise: ['plank', { s: -1, dur: 1.55 }], lift: 12, swing: [10, 12, 18, .13] },
+  ticket_conductor: { hurts: ['stiff', { s: 1, k: 1.2, w: 1.2 }], rise: ['plank', { s: -1, dur: 1.7 }], lift: 18, swing: [6, 6, 8, .08] },
+  turnkey: { hurts: ['heavy', { s: -1, k: 1.6, w: .9 }], rise: ['heave', { s: -1, dur: 2.0 }], swing: [7, 7, 9, .10] },
+  express_chief: { hurts: ['guard', { s: -1, k: 1.7, w: .9 }], rise: ['throne', { s: 1, dur: 3.0, lie: { arms: [.80, -.40, .45], fores: [.05, -.95, .30] }, up: { arms: [.72, -.10, -.40], fores: [-.55, -.10, .82], hands: [-.6, 0, .8], chest: [-16, 0, 0] } }], swing: [6, 6, 7, .10] },
+  forge_knight: { fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: 1, k: 1.05, w: .7 }], rise: ['heave', { s: 1, dur: 1.75 }], beat: [['chest', [2, 11, 0], 1], ['spine', [0, 4, 0]], ['head', [0, -9, 0], 1, .05]] },
+  slag_giant: { hurts: ['heavy', { s: -1, k: 1.25, w: .9 }], rise: ['heave', { s: 1, dur: 2.2 }], swing: [6, 8, 9, .12] },
+  kiln_husk: { hurts: ['whip', { s: -1, k: .9, w: 1 }], rise: ['drag', { s: -1, dur: 1.35 }], swing: [9, 9, 12, .10] },
+  bellows_priest: { fist: { R: { way: 'line' } }, hurts: ['load', { s: -1, k: .75, w: .8 }], rise: ['claw', { s: 1, dur: 1.6 }], swing: [10, 11, 0, .09], beat: [['chest', [0, 9, 5], 1, .06], ['head', [0, -6, -4], 1, .15]] },
+  grate_belly: { hurts: ['load', { s: 1, k: 1, w: .7 }], rise: ['heave', { s: -1, dur: 1.95 }], swing: [7, 7, 8, .10] },
+  cinder_widow: { hurts: ['light', { s: 1, k: 1.3, w: 1.1 }], rise: ['plank', { s: 1, dur: 1.5 }], swing: [9, 11, 16, .13] },
+  hammer_itself: { fist: { R: { way: 'fist' } }, hurts: ['guard', { s: 1, k: 1.2, w: 1 }], rise: ['throne', { s: -1, dur: 3.6, lie: { root: [0, -1.0, .06], hips: [36, 0, 0], aR: [.55, -.60, .58], fR: [.05, -.80, .60], hR: [0, .20, .98] }, mid: { aR: [.52, -.60, .60], fR: [.05, -.75, .66], hR: [0, .05, .99], aL: [.40, -.70, .60], fL: [-.40, -.70, .60] }, up: { aR: [.60, -.55, .45], fR: [.10, .10, .99], hR: [0, .85, .52], aL: [.75, -.50, .10] } }], swing: [8, 8, 0, .11], beat: [['chest', [3, 0, 6], 1, .14], ['root', [0, -.02, 0], 2, .05]] },
+  rime_bones: { fist: { R: { way: 'fist' } }, hurts: ['stiff', { s: -1, k: 1.1, w: 1.1 }], rise: ['claw', { s: 1, dur: 1.55 }] },
+  breath_thief: { hurts: ['whip', { s: 1, k: 1, w: 1.45 }], rise: ['plank', { s: -1, dur: 1.4 }], swing: [10, 12, 16, .13], beat: [['chest', [0, 6, -6], 1, .12, .5], ['head', [0, 0, 9], 1, .26]] },
+  frost_lich: { fist: { L: { stay: true } }, hurts: ['stiff', { s: -1, k: .8, w: .8 }], rise: ['plank', { s: 1, dur: 2.05 }], lift: 8, swing: [10, 10, 11, .10], beat: [['chest', [0, 6, -4], 1, .14], ['head', [3, -4, 5], 1, .28]] },
+  ice_ibex: { hurts: ['crawl', { s: 1, k: 1, w: .7 }], rise: ['heave', { s: 1, dur: 1.7 }], lift: 14, swing: [8, 8, 8, .10] },
+  snow_blind: { hurts: ['heavy', { s: 1, k: 1.35, w: 1.5 }], rise: ['heave', { s: -1, dur: 1.8 }], swing: [9, 9, 10, .11, .5] },
+  ice_bride: { hurts: ['guard', { s: -1, k: 1.9, w: 1.4 }], rise: ['throne', { s: -1, dur: 3.3, lie: { hips: [6, 0, 0], chest: [8, 0, 0], eyes: [40, 0, -16], arms: [.22, -.85, .40], fores: [-.50, .20, .84], hands: [-.4, .7, .5] }, mid: { arms: [.30, -.85, .40], fores: [-.45, .10, .88] }, up: { arms: [.60, .10, .80], fores: [.25, .40, .88], hands: [.2, .8, .5], chest: [-6, 0, 0], eyes: [-6, 0, 0] }, roar: false }], lift: 16 },
+  barrow_wight: { fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: -1, k: 1.1, w: .8 }], rise: ['claw', { s: 1, dur: 1.65 }] },
+  thorn_hound: { hurts: ['crawl', { s: -1, k: 1.2 }], rise: ['drag', { s: 1, dur: 1.2 }] },
+  briar_knight: { fist: { R: { way: 'fist' } }, hurts: ['heavy', { s: 1, k: .95, w: .7 }], rise: ['heave', { s: -1, dur: 1.9 }], beat: [['chest', [0, 7, 5], 1, .57], ['root', [0, -.015, 0], 2], ['head', [0, -4, -4], 1, .64]] },
+  veil_maid: { hurts: ['light', { s: -1, k: 1, w: 1.5 }], rise: ['plank', { s: -1, dur: 1.6 }], swing: [11, 14, 17, .15], beat: [['chest', [0, 7, 4], 1, .08], ['neck', [0, 0, -6], 1, .22]] },
+  cup_bearer: { fist: { R: { stay: true } }, hurts: ['light', { s: 1, k: 1.5, w: 1.2 }], rise: ['plank', { s: 1, dur: 1.65 }], swing: [6, 7, 0, .10] },
+  thicket_man: { hurts: ['heavy', { s: 1, k: .8, w: 1.2 }], rise: ['heave', { s: 1, dur: 2.25 }], swing: [7, 9, 11, .13] },
+  barrow_bridegroom: { fist: { R: { way: 'fist' } }, hurts: ['guard', { s: 1, k: 1.6, w: 1.2 }], rise: ['throne', { s: 1, dur: 3.4, lie: { aR: [.42, .15, .88], fR: [0, .35, .93], hR: [0, .97, .22] }, mid: { aR: [.52, -.12, .84], fR: [0, .20, .98], hR: [0, .98, .18] }, up: { aR: [.62, -.45, .55], fR: [.10, .30, .95], hR: [0, .96, .25], aL: [.10, -.60, .78], fL: [-.80, .30, .50], hL: [-.8, .4, .3] } }], lift: 10, beat: [['chest', [0, 5, 4], 1, .12], ['head', [0, 0, -7], 1, .25]] },
 };
 
 /** Lays all this over the creatures (last line of creatures.js). */
@@ -352,12 +417,56 @@ const LATE = {
   lintel_god: { atk: 0.44 },
   red_bailiff: { atk: 0.12 },
   press_brute: { atk: 0.17 },
+  bone_tallyman: { atk: 0.27 },
+  bone_matron: { atk2: 0.43, atk: 0.15 },
+  grave_pike: { atk: 0.07, atk2: 0.12 },
+  candle_lich: { atk: 0.43 },
+  grave_lord: { atk: 0.16 },
+  pale_dowager: { atk: 0.23 },
+  night_wraith: { atk: 0.07 },
+  red_cardinal: { atk: 0.06 },
+  glass_apostle: { atk: 0.14 },
+  spore_midwife: { atk: 0.08 },
+  cordyceps_keeper: { atk: 0.27 },
+  veil_spinner: { atk: 0.06 },
+  spore_bride: { atk: 0.06 },
+  rail_raider: { atk2: 0.14 },
+  roof_runner: { atk: 0.2, atk2: 0.21 },
+  coal_wraith: { atk: 0.09, atk2: 0.23 },
+  ticket_conductor: { atk: 0.08 },
+  express_chief: { atk: 0.43 },
+  slag_giant: { atk2: 0.36 },
+  bellows_priest: { atk: 0.12 },
+  grate_belly: { atk: 0.31 },
+  cinder_widow: { atk: 0.21 },
+  rime_bones: { atk2: 0.34 },
+  breath_thief: { atk: 0.21 },
+  frost_lich: { atk: 0.11 },
+  ice_ibex: { atk: 0.27 },
+  snow_blind: { atk: 0.27 },
+  ice_bride: { atk2: 0.43, atk: 0.12 },
+  barrow_wight: { atk: 0.17 },
+  briar_knight: { atk: 0.1 },
+  veil_maid: { atk: 0.13, atk2: 0.25 },
+  cup_bearer: { atk: 0.16, atk2: 0.1 },
+  barrow_bridegroom: { atk: 0.07 },
 };
 /** A recorded deed does not stand and wait for its end: a breath after its last moment it goes home, through the foe's own way of standing. t: from when (else .42 s after the last moment). */
 function homeward(c, D, t) {
   const e = c.ev.filter((v) => !/whoosh/.test(v[1])).pop(), I = D.moves?.idle, mo = Array.isArray(I) ? I[0] : I; if (!e || !mo || c.hold || c.loop) return c; t ??= Math.min(e[0] + .42, Math.max(e[0] + .2, c.dur - .36)); if (c.dur - t < .26) return c; const P = c.parts.filter((p) => p.t0 < t).map((p) => (p.t1 > t ? { ...p, t1: t } : p));
   return { ...c, parts: [...P, { mo, from: .3, rate: .8, t0: D3(t), t1: c.dur, mix: Math.min(.55, c.dur - t) }], back: D3(t) };
 }
+/** A strike that goes on (game/strikes.js: jet, drain, sweep, whirl, guard, charge) is gone on with: the body does not come home before it is over, and while it lasts it works: it is thrown back by what it breathes, it hauls at what it drinks, it braces behind its shield. n: no two of them in the same time. */
+const GOES = {
+  jet: (e, to, h, s) => ({ more: { chest: [[e - .05, O], [e + .12, [-6, 0, 0], 'o'], [e + .4, [5, 3 * s, 0]], [to - .25, [10, -3 * s, 0]], [to, O]], root: [[e, O], [e + .1, [0, 0, -.05], 'o'], [to - .25, [0, -.03, .04]], [to, O]] }, live: [['chest', [1.6, 0, 1], 7.5 * h, e, to], ['head', [2, 1.5, 0], 5.6 * h, e, to]] }),
+  drain: (e, to, h, s) => ({ more: { hips: [[e, O], [e + .3, [-3, 0, 0]], [to - .3, [-6, 0, 0]], [to, O]] }, live: [['chest', [5, 4 * s, 0], 1.15 * h, e, to, .3], ['aL', [0, .08, -.16], 1.15 * h, e + .05, to, .3], ['aR', [0, .06, -.13], 1.15 * h, e + .12, to, .3], ['head', [-5, 0, 4 * s], 1.15 * h, e + .16, to, .4], ['fingL', [14, 0, 0], 2.3 * h, e, to]] }),
+  sweep: (e, to, h, s) => ({ more: { chest: [[e, O], [e + .15, [-5, 0, 0], 'o'], [to - .25, [7, 0, 4 * s]], [to, O]] }, live: [['chest', [1.8, 0, 1.4], 6.2 * h, e, to], ['head', [1.4, 0, 2], 4.4 * h, e, to], ['root', [0, -.012, 0], 1.4 * h, e, to]] }),
+  whirl: (e, to, h, s) => ({ more: { chest: [[e, O], [e + .2, [8, 0, 7 * s]], [to - .3, [10, 0, -5 * s]], [to, O]] }, live: [['chest', [0, 0, 6], 1.9 * h, e, to], ['root', [0, -.03, 0], 1.9 * h, e + .1, to], ['aL', [0, .14, 0], 1.9 * h, e + .1, to], ['aR', [0, .12, 0], 1.9 * h, e + .05, to]] }),
+  guard: (e, to, h, s) => ({ more: { root: [[e, O], [e + .2, [0, -.05, -.02]], [to - .25, [0, -.06, -.01]], [to, O]] }, live: [['chest', [2.6, 0, 0], .9 * h, e, to], ['head', [-1.5, 6 * s, 0], .55 * h, e, to], ['root', [.012, 0, 0], .7 * h, e, to]] }),
+  charge: (e, to, h) => ({ live: [['chest', [2, 0, 2], 4.8 * h, e, to], ['head', [-2, 0, 0], 4.8 * h, e + .05, to]] }),
+};
+const going = (k, q) => { const A = FOES[k]?.do?.find((x) => [x.clip].flat().includes(q)), S = A?.strike; return S && GOES[S[0]] ? S[0] : null; };
+function lasting(c, kind, n) { const e = c.ev.filter((v) => !/whoosh/.test(v[1])).pop()[0], G = GOES[kind](e, c.dur, .84 + .32 * ((n * .618) % 1), n % 2 ? 1 : -1); return { ...c, more: { ...G.more, ...c.more }, live: [...(c.live || []), ...G.live] }; }
 /** The same recording with its moment sooner by d seconds; as long as before. */
 function sooner(c, d) {
   const E = c.ev.filter((e) => e[1] === 'hit'), h = E[E.length - 1][0], m = h + d, a = m / h, b = (c.dur - m) / (c.dur - h), P = []; if (m >= c.dur - .05 || m <= .1) return c; const at = (t) => D3(t <= m ? t / a : h + (t - m) / b);
@@ -373,20 +482,78 @@ const AIM = {
   lintel_god: { atk: [[0.05, -43], [0.32, 7], [0.65, 2], [0.9, -59], [1.28, -59], [1.85, 0]] },
   rope_piper: { crows: [[0.05, 30], [0.23, 15], [0.46, 14], [0.62, 0], [1.42, 0]] },
   red_bailiff: { atk: [[0, -10]] },
-  third_pallbearer: { hook: [[0.05, -48], [0.33, -31], [0.92, -48], [1.3, -48], [1.87, 0]], crows: [[0, 14]], atk2: [[0.05, -16], [0.92, -16], [1.12, -26], [1.3, -25], [1.87, 0]], atk: [[0.05, -246], [0.3, -118], [0.61, -107], [0.84, -122], [0.92, -104], [1.04, -65], [1.79, 0]] },
   graft_man: { atk2: [[0.05, 63], [0.36, 48], [0.56, 87], [0.74, 78], [1.31, 0]] },
   press_brute: { atk: [[0.05, -42], [1.12, -42], [1.69, 0]] },
   pruner: { whirl: [[0.05, -44], [0.41, -51], [0.62, -79], [0.92, -79], [1.49, 0]], atk: [[0.05, -28], [0.82, -28], [1.39, 0]] },
+  shroud_warden: { blink: [[0.05, 14], [0.42, 14], [1.18, 0]], atk: [[0.05, -20], [0.17, -20], [0.42, -39], [0.5, -20], [0.8, -20], [1.34, 0]] },
+  bone_tallyman: { count: [[0.05, 57], [0.8, 55], [0.98, 21]], beads: [[0.05, 45], [0.18, 22], [0.37, 43], [0.48, 40], [0.68, 51], [0.86, 45], [1.43, 0]], atk: [[0.05, 9], [0.16, 2], [0.4, 9], [1.35, 0]] },
+  casket_hand: { lid: [[0.05, -22], [0.15, -14], [0.36, -38], [0.74, -38], [1.31, 0]], atk: [[0.05, -31], [0.62, -35], [1.15, 0]], atk2: [[0.05, -24], [0.18, -34], [0.36, -68], [0.54, -68], [0.66, -92], [0.84, -89]] },
+  loom_doll: { thread: [[0.05, 55], [0.2, 6], [0.4, 6], [0.52, 20], [0.6, 6], [1.33, 0]], needles: [[0.05, -109], [0.17, -24], [0.34, 0], [0.44, 6], [0.64, 0], [0.93, -36]], atk: [[0.05, -98], [0.4, -98], [0.52, -117], [0.7, -98]] },
+  shelf_breaker: { bones: [[0.05, 70], [1.15, 70], [1.72, 0]] },
+  bone_matron: { thread: [[0.05, 9], [0.31, 15], [0.63, 40], [0.87, 10], [1.82, 0]], needles: [[0.05, -9], [0.28, -43], [0.56, -1], [1.72, 0]], drain: [[0.05, 10], [0.82, 10], [1.77, 0]], blink: [[0.05, 14], [0.52, 14], [1.4, 0]], atk2: [[0.05, 62], [0.3, 55], [0.61, 7], [0.84, 54], [0.92, 62], [1.22, 62], [1.79, 0]], atk: [[0, 9]] },
+  grave_pike: { atk2: [[0.05, -220], [0.2, -58], [0.4, -1], [1.47, 0]] },
+  spine_lancer: { atk: [[0.05, -48], [0.18, -64], [0.46, -73], [0.54, -48], [0.66, -30], [1.24, 0]] },
+  slag_bone: { shards: [[0.05, 14], [0.54, 14], [1.27, 0]], atk: [[0.05, -24], [0.15, -13], [0.36, -35], [0.56, -39], [1.09, 0]], atk2: [[0.05, -46], [0.6, -46], [1.13, 0]] },
+  candle_lich: { flames: [[0.05, 0], [0.24, 14], [0.48, 11], [0.64, 0], [1.41, 0]] },
+  bog_crown: { atk2: [[0.05, 0], [0.7, 0], [0.82, -31], [1.43, 0]], atk: [[0.05, -13], [0.2, 14], [0.41, 10], [0.54, 16], [0.62, -13], [0.74, -43], [0.92, -21], [1.41, 0]] },
+  kneeling_reliquary: { lights: [[0.05, 44], [1.4, 44], [1.97, 0]], atk2: [[0.05, -26], [1.4, -29], [1.97, 0]], call: [[0.05, 4], [0.33, 24], [0.66, 2], [1.87, 0]], atk: [[0.05, -8], [0.33, 3], [0.66, -24], [1.3, -28], [1.79, 0]] },
+  grave_lord: { draw: [[0.05, -38], [0.84, -38], [1.37, 0]], crescent: [[0.05, -13], [0.74, -13], [0.92, 9], [0.99, 24], [1.06, 29]], atk: [[0.05, 50], [0.18, 50], [0.36, 34], [0.46, 50], [0.66, 50], [1.22, 0]] },
+  pale_dowager: { drain: [[0.05, 10], [1.59, 0]], fan: [[0.05, -43], [0.9, -43], [1.42, 0]], atk: [[0.05, -62], [0.17, -62], [0.33, 4], [0.42, -15], [0.5, -62], [0.62, -69], [1.16, 0]] },
+  night_wraith: { atk2: [[0.05, -62], [0.42, -62], [0.8, -76], [1.25, 0]], atk: [[0.05, -51], [0.13, -64], [0.52, -64], [1.08, 0]] },
+  tomb_shield: { guard: [[0.05, -33], [0.15, -33], [0.3, -50], [0.38, -48], [0.46, -33], [0.76, -33], [1.33, 0]], atk: [[0.05, -19], [0.18, -45], [0.36, -65], [0.46, -85], [0.54, -85], [0.66, -99], [1.21, 0]] },
+  talon_monk: { atk: [[0.05, 78], [0.44, 78], [0.56, 110], [1.23, 0]], atk2: [[0, 46], [0.42, 46], [0.55, 10], [1.07, 0]], atk3: [[0.05, 62], [0.13, 62], [0.26, 42], [0.32, 58], [0.52, 75], [1.05, 0]] },
+  mortheus: { whirl: [[0.05, -28], [0.31, 7], [0.63, -48], [1.25, -48], [1.82, 0]], blink: [[0.05, -14], [0.52, -14], [1.4, 0]], scythes: [[0.05, 70], [0.31, 63], [0.63, 125], [1.07, 125], [1.67, 0]], name: [[0.05, 10], [0.87, 10], [1.82, 0]], mow: [[0.05, -29], [0.33, -60], [0.66, -29], [1.3, -29], [1.87, 0]], atk2: [[0.05, -236], [0.3, -90], [0.61, -68], [0.84, -76], [0.92, -25], [1.04, -1], [1.22, -10], [1.79, 0]], atk: [[0.05, -62], [0.57, -62], [0.78, -83], [0.86, -62], [1.16, -62], [1.73, 0]] },
+  censer_cantor: { smoke: [[0.05, -7], [0.22, -21], [0.45, -58], [0.6, -70], [0.98, -70], [1.51, 0]], note: [[0.05, 9], [0.4, 9], [0.52, 23], [0.6, 9], [1.33, 0]], atk: [[0.05, -220], [0.18, -127], [0.36, -99], [0.46, -41], [0.84, -41]] },
+  tallow_vicar: { drip: [[0.05, 49], [0.24, 0], [1.38, 0]], atk: [[0.05, 76], [0.2, 24], [0.52, 0], [0.72, -53], [1.33, 0]] },
+  incense_deacon: { breathe: [[0.05, -26], [1, -26], [1.57, 0]], atk: [[0.05, -24], [0.17, -24], [0.42, -54], [0.5, -69], [0.8, -91], [1.37, 0]], atk2: [[0.05, 22], [0.17, 22], [0.34, 12], [0.44, 22], [0.64, 22], [0.96, 42]] },
+  red_cardinal: { absolve: [[0.05, 44], [1.05, 44], [1.62, 0]], kneel: [[0.05, 31], [0.26, 0], [1.59, 0]], atk: [[0.05, 28], [0.18, -1], [1.43, 0]] },
+  glass_apostle: { atk: [[0.05, 43], [0.16, 1], [0.32, 66], [0.6, 66], [1.13, 0]] },
+  cleaver_saint: { atk: [[0.05, -63], [0.62, -67], [0.74, -83], [1.06, -83]] },
+  hollow_abbot: { censer: [[0.05, -70], [1.3, -70], [1.87, 0]], hymn: [[0.05, 82], [0.33, 59], [0.66, 125], [1.3, 125], [1.76, 0]], chandelier: [[0.05, 20], [1.35, 20], [1.92, 0]], atk2: [[0.05, -16], [0.33, -63], [0.66, -16], [0.92, -16], [1.12, -26], [1.3, -25], [1.86, 0]], atk: [[0.05, -18], [1.16, -18], [1.73, 0]] },
+  truffle_man: { atk: [[0.05, 26], [0.17, -12], [0.42, 22], [0.62, 35], [1.37, 0]] },
+  spore_midwife: { spit: [[0.05, 9], [0.4, 9], [0.52, 23], [0.6, 9], [1.33, 0]], atk: [[0.05, -51], [0.17, -57], [0.62, -57], [1.15, 0]] },
+  cordyceps_keeper: { atk: [[0.05, -30], [0.16, -2], [0.32, -3], [0.4, -48], [0.48, -74], [0.78, -74], [1.35, 0]] },
+  veil_spinner: { veil: [[0.05, 43], [0.9, 43], [1.42, 0]], lash: [[0.05, 50], [0.34, 51], [0.44, 64], [0.52, 50], [0.64, 46], [1.26, 0]], atk: [[0.05, 0], [0.14, 21], [0.34, -55], [0.84, -55]] },
+  spore_bride: { toll: [[0.05, 3], [0.33, -39], [1.3, -39], [1.87, 0]], spores: [[0.05, 0], [0.31, -43], [0.63, 0], [1.79, 0]], breath: [[0.05, 21], [0.33, 0], [1.87, 0]], swarm: [[0.05, 125], [0.92, 125], [1.12, 130], [1.3, 125], [1.87, 0]], ringspell: [[0.05, 43], [0.36, 2], [1.97, 0]], atk2: [[0.05, 69], [0.87, 69], [1.25, 76], [1.72, 0]], atk: [[0, -14]] },
+  rail_raider: { atk: [[0.05, 62], [0.38, 62], [0.58, 72], [1.16, 0]], atk2: [[0.05, -10], [1.13, 0]] },
+  roof_runner: { over: [[0.05, 21], [0.54, 21], [1.11, 0]], atk: [[0.05, -31], [0.14, -39], [0.28, 9], [0.34, -2], [0.42, -63], [0.54, -72], [1.07, 0]], atk2: [[0.05, 60], [0.15, 38], [0.29, -10], [0.44, 60], [0.56, 72], [1.09, 0]] },
+  coal_wraith: { atk: [[0.05, -25], [0.15, 3], [0.3, -52], [0.38, -60], [0.58, -60], [1.11, 0]], atk2: [[0.05, 62], [0.17, 62], [0.33, -4], [0.42, 15], [0.5, 62], [0.62, 69], [1.16, 0]] },
+  ember_stoker: { shovel: [[0.05, -253], [0.3, -97], [0.61, -69], [1.22, -69], [1.79, 0]], atk: [[0.05, -28], [1.14, -28], [1.71, 0]], atk2: [[0.05, 0], [0.6, 0], [0.98, 19]] },
+  dead_letter: { post: [[0.05, 14], [0.54, 14], [1.27, 0]], sealed: [[0.05, 0], [0.2, 43], [0.4, 0], [1.25, 0]], atk: [[0.05, 62], [0.17, -3], [0.33, 10], [0.42, 62], [0.8, 76], [1.25, 0]] },
+  ticket_conductor: { punch: [[0.05, -23], [0.22, -24], [0.44, -37], [0.78, -37], [0.96, -24], [1.53, 0]], change: [[0.05, 101], [0.24, 107], [0.48, 124], [0.84, 127], [1.37, 0]] },
+  turnkey: { cage: [[0.05, -58], [1.25, -76], [1.72, 0]], ring: [[0.05, 0], [0.85, 0], [0.97, -19], [1.5, 0]], call: [[0.05, 20], [1.2, 20], [1.77, 0]], atk: [[0.05, -29], [0.53, 16], [0.72, -29], [1.1, -29], [1.67, 0]] },
+  express_chief: { call: [[0.05, -26], [1.35, -26], [1.92, 0]], brake: [[0.05, -35], [0.33, -63], [1.3, -70], [1.87, 0]], door: [[0.05, 0], [0.35, 43], [0.69, 0], [1.92, 0]], volley: [[0.05, -16], [1.02, -16], [1.22, -24], [1.4, -23], [1.97, 0]], atk2: [[0.05, -37], [0.35, -57], [0.69, -59], [1.17, -74], [1.35, -73], [1.89, 0]], atk: [[0.05, 62], [0.3, 62], [0.61, 7], [0.84, 54], [0.92, 62], [1.22, 62], [1.79, 0]] },
+  forge_knight: { charge: [[0.05, -59], [1, -60], [1.57, 0]], atk2: [[0.05, -49], [0.58, -49], [0.7, -80], [0.88, -100], [1.38, 0]], atk: [[0.05, -27], [0.18, -63], [0.37, -27], [0.56, -27], [0.68, -50], [0.96, -66]] },
+  slag_giant: { atk2: [[0.05, 43], [0.24, -4], [0.48, 11], [0.64, 61], [1.02, 62], [1.59, 0]] },
+  kiln_husk: { atk: [[0.05, 30], [0.15, 30], [0.29, 16], [0.36, 30], [0.56, 36], [1.09, 0]], atk2: [[0.05, -32], [0.29, 16], [0.36, -61], [0.44, -61], [0.56, -75], [1.11, 0]] },
+  bellows_priest: { atk: [[0.05, 10], [1.27, 0]] },
+  grate_belly: { coals: [[0.05, -36], [0.26, -10], [0.53, -70], [1.1, -70], [1.67, 0]], atk: [[0.05, 53], [0.21, 64], [0.42, 6], [0.56, 48], [0.64, 64], [0.76, 69], [0.94, 64], [1.45, 0]] },
+  cinder_widow: { embers: [[0.05, -14], [0.4, -27], [0.52, -43], [0.9, -43], [1.42, 0]], atk: [[0.05, 60], [0.29, -9], [0.36, 19], [0.44, 60], [0.56, 72], [1.09, 0]] },
+  hammer_itself: { atk2: [[0.05, -31], [1.4, -31], [1.96, 0]], ringing: [[0.05, -38], [0.36, -65], [0.73, -64], [1.4, -76], [1.97, 0]], anvils: [[0.05, 22], [1.3, 22], [1.87, 0]], call: [[0.05, 22], [1.35, 22], [1.92, 0]], atk: [[0.05, 0], [0.31, 0], [0.63, -73], [0.87, 0], [1.07, 0], [1.39, 16]] },
+  rime_bones: { atk: [[0.05, -10], [0.17, -11], [0.33, -31], [0.42, -54], [0.62, -85], [1.15, 0]], atk2: [[0.05, 65], [0.15, -5], [0.3, 77], [0.58, 77], [1.11, 0]], atk3: [[0.05, -17], [0.42, -29], [0.62, -29], [1.15, 0]] },
+  breath_thief: { atk: [[0.05, 60], [0.15, 60], [0.29, -8], [0.36, 19], [0.44, 60], [0.56, 72], [1.09, 0]] },
+  ice_ibex: { atk2: [[0.05, -29], [1.08, -29], [1.65, 0]], atk: [[0.05, 61], [0.18, 59], [0.37, 1], [0.48, 35], [0.56, 68], [0.68, 70], [1.28, 0]] },
+  snow_blind: { drift: [[0.05, 10], [0.48, 10], [0.64, 18], [0.72, 10], [1.58, 0]], howl: [[0.05, -26], [1.1, -26], [1.67, 0]], atk: [[0.05, -60], [0.18, -58], [0.37, -1], [0.48, -35], [0.56, -68], [0.68, -70], [1.28, 0]], atk2: [[0.05, 30], [0.68, 31], [1.26, 0]] },
+  ice_bride: { vows: [[0.05, 101], [0.33, 69], [0.66, 125], [1.3, 125], [1.76, 0]], atk2: [[0.05, -7], [0.3, -33], [0.61, -7], [0.84, -54], [0.92, -62], [1.22, -62], [1.79, 0]], atk: [[0, -16]] },
+  barrow_wight: { atk: [[0.05, 58], [0.17, 58], [0.33, 44], [0.42, 58], [0.62, 58], [1.15, 0]], atk2: [[0.05, -202], [0.18, -63], [0.54, -63], [0.66, -84], [0.84, -80]] },
+  thorn_hound: { atk: [[0.05, -43], [0.14, -61], [0.42, -61], [0.54, -72], [1.07, 0]], atk2: [[0.05, -29], [0.62, -32], [1.15, 0]] },
+  briar_knight: { atk2: [[0.05, 0], [0.8, 1], [0.98, 11]] },
+  veil_maid: { atk: [[0, 65]], atk2: [[0.05, 65], [0.17, 65], [0.34, -1], [0.44, 20], [0.52, 65], [0.64, 70], [1.2, 0]] },
+  cup_bearer: { toast: [[0.05, 63], [0.26, 0], [1.65, 0]], atk: [[0.05, 51], [0.17, -12], [1.17, 0]], atk2: [[0.05, 64], [0.17, 0], [0.33, 24], [0.42, 0], [1.15, 0]] },
+  thicket_man: { atk2: [[0.05, 0], [0.24, 0], [0.48, 61], [0.64, 0], [0.84, -2], [1.02, -18]] },
+  barrow_bridegroom: { hand: [[0.05, 10], [1.02, 10], [1.97, 0]], bouquet: [[0.05, -27], [0.31, 15], [0.63, -2], [0.87, -70], [1.25, -70], [1.82, 0]], atk: [[0.05, -52], [1.18, -52], [1.68, 0]] },
+  third_pallbearer: { hook: [[0.05, -48], [0.33, -31], [0.92, -48], [1.3, -48], [1.87, 0]], crows: [[0, 14]], atk2: [[0.05, -16], [0.92, -16], [1.12, -26], [1.3, -25], [1.87, 0]] },
 };
 /** Something long in the right hand is carried clear of the floor while the body climbs: that arm has keys of its own. */
 const held = (c, arm) => { if (!arm) return c; for (const [, v] of c.keys) for (const [n, l, r] of [['arms', 'aL', 'aR'], ['fores', 'fL', 'fR'], ['hands', 'hL', 'hR']]) { if (v[n]) { v[l] = v[n]; delete v[n]; } delete v[r]; } c.keys.push(...arm); return c; };
 export function ownFoes(C) {
+  let n = 0;
   for (const k in OWN_FOES) {
-    const D = C[k], X = OWN_FOES[k]; if (!D) continue; const { clips, pose, hurts, rise, moves, gaitOf, stays = [], ...rest } = X; Object.assign(D, rest); if (FOES[k]) D.speed = FOES[k].speed * (FOES[k].runs ? 1 : .62); D.stiff ??= [0, 0, 34, 44]; if (gaitOf) D.gait = { ...D.gait, ...gaitOf }; if (moves) D.moves = { ...D.moves, ...moves }; D.extra = [...new Set([...(D.extra || []), ...Object.keys(X.fist || {}).flatMap((s) => ['fing' + s, 'tip' + s])])];
+    const D = C[k], X = OWN_FOES[k]; n++; if (!D) continue; const { clips, pose, hurts, rise, moves, gaitOf, stays = [], lift, ...rest } = X; Object.assign(D, rest); if (FOES[k]) D.speed = FOES[k].speed * (FOES[k].runs ? 1 : .62); D.stiff ??= [0, 0, 34, 44]; if (gaitOf) D.gait = { ...D.gait, ...gaitOf }; if (moves) D.moves = { ...D.moves, ...moves }; if (lift && D.moves) { const a = D.moves.add || {}; D.moves = { ...D.moves, add: { ...a, neck: plus(a.neck || O, [-lift * .45, 0, 0]), head: plus(a.head || O, [-lift * .55, 0, 0]) } }; } D.extra = [...new Set([...(D.extra || []), ...Object.keys(X.fist || {}).flatMap((s) => ['fing' + s, 'tip' + s])])];
     const all = { ...clips }; if (rise && !all.rise) all.rise = held(RISES[rise[0]](rise[1]), rise[1]?.arm); if (hurts) { delete D.clips.hurt2; Object.assign(all, HURTS[hurts[0]](hurts[1])); }
     for (const q in all) { const c = typeof all[q] === 'function' ? all[q](D.clips) : all[q]; if (c) { const had = q in D.clips; D.clips[q] = made(c, D); if (!had && /^atk/.test(q)) D.clips = { ...Object.fromEntries(Object.entries(D.clips).filter(([n]) => !/^(hurt|die|rise)/.test(n))), ...D.clips }; } else delete D.clips[q]; }
     for (const q in LATE[k] || {}) if (D.clips[q]?.parts) D.clips[q] = sooner(D.clips[q], LATE[k][q]);
-    for (const q in D.clips) if (D.clips[q]?.parts && !/^(hurt|die|rise|stagger)/.test(q) && !stays.includes(q)) D.clips[q] = homeward(D.clips[q], D, X.home?.[q]);
+    for (const q in D.clips) if (D.clips[q]?.parts && !/^(hurt|die|rise|stagger)/.test(q) && !stays.includes(q)) { const on = going(k, q); D.clips[q] = on ? lasting(X.home?.[q] ? homeward(D.clips[q], D, X.home[q]) : D.clips[q], on, n) : homeward(D.clips[q], D, X.home?.[q]); }
     for (const q in AIM[k] || {}) if (D.clips[q]?.parts && !D.clips[q].turn) D.clips[q] = { ...D.clips[q], turn: AIM[k][q] };
     const was = D.pose; D.pose = (r, st, dt, add) => { lively(r, dt, add); was?.(r, st, dt, add); pose?.(r, st, dt, add); };
   }

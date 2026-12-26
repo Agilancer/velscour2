@@ -129,6 +129,8 @@ export class Arcs {
 }
 
 // ------------------------------------------------------------------------------------------------ sigils
+/** Would n points, st apart, draw triangles laid over each other? 6 and 2 are the Star of David, which the owner does not want anywhere in the game; 12 and 4 hold it twice. */
+export const crossed = (n, st) => n > 3 && (3 * st) % n === 0 && st % n !== 0;
 export class Sigils {
   constructor(tex, cap = 72) {
     this.all = []; this.cap = cap; this.q = quadGeo({ a: 4, x: 4, y: 4, c: 4, d: 4, k: 4, l: 4, m: 4 }, cap); this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime, tex: { value: tex } }, ...premul, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10,
@@ -156,7 +158,7 @@ export class Sigils {
   }
   /** o: x y z, r, yaw, tilt, roll; n points of the star and st how many it skips; pet petals; rings 0..4; spokes; band, fill (names), em emblem (tile of fx.webp);
    *  spin; c, d, a, cov how much its filling hides; life, in, how: 'grow' | 'sweep' | 'close' | 'fade'; to: size at the end. */
-  add(o) { const k = { x: 0, y: .05, z: 0, r: 2, yaw: 0, tilt: 0, roll: 0, n: 0, st: 1, pet: 0, rings: 1, spokes: 0, band: 'none', fill: 'none', em: -1, spin: .2, c: [1, 1, 1], d: [.2, .2, .2], a: 1, cov: 1, life: 1, in: .2, out: .3, how: 'grow', t: 0, seed: R() * 9, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
+  add(o) { const k = { x: 0, y: .05, z: 0, r: 2, yaw: 0, tilt: 0, roll: 0, n: 0, st: 1, pet: 0, rings: 1, spokes: 0, band: 'none', fill: 'none', em: -1, spin: .2, c: [1, 1, 1], d: [.2, .2, .2], a: 1, cov: 1, life: 1, in: .2, out: .3, how: 'grow', t: 0, seed: R() * 9, ...o }; if (crossed(k.n, k.st)) k.n++; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, out = .25) { if (k && !k.gone) { k.gone = true; k.life = k.t + out; k.out = out; } }
   update(dt) {
     const A = this.q.buf.array; let j = 0, n = 0; this.all = this.all.filter((k) => { k.t += dt; if (k.wait) { if (k.t < k.wait) return true; k.t -= k.wait; k.wait = 0; } return !(k.life && k.t >= k.life); });

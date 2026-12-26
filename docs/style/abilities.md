@@ -54,6 +54,7 @@ Do not write a number of damage anywhere else. `pow=` in `skilldata.js` evens a 
 | particles round the body for a blessing | something worn: a halo of nails, a bell on the back, a second shadow |
 | an orange flash | a shape in the first picture, then soot |
 | the same with another colour | another verb |
+| a star in a circle | **never the six-pointed star** (two crossed triangles: `n: 6, st: 2`; `style.mjs` fails on it), and no star at all when nothing better was thought of. A floor sign is made of the class's own things: keys, nails, teeth, petals, eyes. The common mark is the **Nailed Eye** (`M.circle`) and belongs to nobody's skill |
 
 ## Sound
 

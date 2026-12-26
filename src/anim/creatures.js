@@ -3,6 +3,7 @@
 import { wob, clamp, TAU } from '../core/math.js';
 import { cut, splice, lay, reel, SMALL, DEATHS } from './cuts.js';
 import { broodOf } from './brood.js';
+import { WILD_BEASTS } from './wilds.js';
 
 const cloth = (bones, o = {}) => ({ bones, stiff: 7, grav: 9, drag: 3.2, len: .28, ...o });
 
@@ -201,3 +202,4 @@ Object.entries(LIVES).forEach(([k, { go, do: does }], n) => {
   if (C !== lintel_god) common(W, n);
 });
 Object.assign(CREATURES, broodOf(SKIRT, (k, W, n) => { common(W, n + 3); W.rise = rise.rise; }));
+Object.assign(CREATURES, WILD_BEASTS);                                                        // on four legs: they have a rig of another kind

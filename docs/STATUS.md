@@ -16,7 +16,8 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 | Foes, beasts, pets | All with skeletons and recorded or written motion; every skin cut apart where it was fused. Not judged since |
 | Numbers | Hold from level 1 to 100 and past it on Nights (`scale.mjs`, `builds.mjs`) |
 | Things to do | The Vigil (now with the Unseen Hand that throws enemies, and the Bookmaker), the Laws, the Duel ([`SYSTEMS.md`](SYSTEMS.md)) |
-| Staying alive on auto | The Forge no longer kills those who fight from afar over and over; the Arcane Sorcerer is the weakest left (4 deaths in four minutes there) |
+| Staying alive on auto | The Forge no longer kills those who fight from afar over and over; the Arcane Sorcerer, once the weakest, goes through the whole Forge at its own level (45) with 2 deaths |
+| Guides | One for each craft in [`style/`](style/README.md) with numbers and checklists, reference pictures in [`look/`](look/README.md), ready-made ways of working in `.claude/skills`, the critics in `.claude/agents`; `paint.py` and `style.mjs` check against them |
 | Tree, builds, relics | One giant tree, 80 builds (four per class), 60 relics |
 | Highlights | An option for foes, hero, pets and loot, colour and strength |
 | Title | Sculpted, bleeding, "2" |
@@ -27,12 +28,14 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 ## Not done, and known
 
 - **Rule 1 is open** for everything that ships: three heroes of twenty have all three votes; foes, suits, props, areas, pets and spells have not had their round.
+- **Ranger, Necromancer and Dragoon** have neither a signature nor a great stroke of their own yet: rule 3 is broken there, and `unique.mjs` does not notice.
+- 41 of 719 models have more triangles than their guide allows (`paint.py`).
 - Sound has been checked for errors, not by ear. Frame rate has not been measured on a real phone. Whether the page is served has not been seen from here.
 - Big flat orange crescents close to the camera in a few Paladin skills; hard edges near necropolis statues; the forge's cracks end in nothing here and there.
 - The aura and totem ring is shared by several classes; `cast.js` does not call `land` for walls.
 - The gatehouse of Herrington Hollow looks ragged where it is cut open for the camera.
-- The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. Airship and siege: briefs written, not built. Climb, hunt: on the map, not built.
-- The interface is new (sculpted frames, portraits, the living hero in the bag); no critic has seen it yet.
+- The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. Siege: designed, its layout written and tested, nothing to be seen yet (`briefs/siege_state.md`). Airship: brief written. Climb, hunt: on the map, not built.
+- The interface is new (sculpted frames, portraits, the living hero in the bag); no critic has seen it yet. On its side, a question can lie across the Rampage counter.
 
 ## Next
 

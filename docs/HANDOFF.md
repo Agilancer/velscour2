@@ -34,9 +34,7 @@ For the Claude session that takes over, on another account and another machine. 
 6. **Prove it is whole**: the quick tests of section 5. If something fails on a clean checkout, that comes first.
 7. **Make your branch** (the one your session was given; never push to `main`), read section 14, and go on with section 10 from the top.
 
-**A first message the owner can paste into the new account:**
-
-> You are taking over my game Velscour 2 (repo Agilancer/velscour2). Read CLAUDE.md, then docs/STYLE_DIRECTIVE.md, docs/HANDOFF.md and docs/style/README.md completely, look at the pictures in docs/look, and do "The first hour" in the handoff. Before you make anything, open the style guide of that craft in docs/style and go through its checklist before you call it done. Reference repos, read only: Agilancer/velscour, Agilancer/bm, Agilancer/velscourtactics. Then keep working through section 10 in order, the way the documents describe: three critics on every model, nothing removed, everything fixed until it works, and push a PR and merge every once in a while. You may use the Meshy credits on my account for this game.
+**The message with which the owner starts the new account** is in [`HANDOFF_PROMPT.md`](HANDOFF_PROMPT.md). Keep it true.
 
 ## 2. What this is, in numbers
 
@@ -53,7 +51,7 @@ A grimdark isometric action RPG in full 3D that plays itself, in the browser, on
 | Systems | one giant passive tree (a flayed god, pinned with nails), 80 builds, 60 relics, set gifts, Nights with 16 Laws, the Vigil (things to do while watching), a town with eleven traders |
 | Models | about 720 GLB files, 566 MB of assets; a start fetches about 41 MB |
 | Meshy | 12,600 credits spent on 577 things; 389 were left on 25 December 2026 |
-| Merged so far | pull requests 1 to 7, and the one that carries this page |
+| Merged so far | pull requests 1 to 11 |
 
 ## 3. The owner
 
@@ -212,6 +210,15 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 In the order in which to go on.
 
+### 10.0 Begin here
+**Everything was brought to a stop on 26 December 2026 at the owner's word: papers first, then merge, then a pause.** No helper is running, nothing is half merged. In this order:
+1. **Critics' round 4 on the twenty heroes** (10.2). Nothing shows as much, and nobody has judged the new paint and the mended motion.
+2. **Signature and great stroke for Ranger, Necromancer and Dragoon** (rule 3 is broken there, see section 11): three scenes, one evening, skill `new-skill-book`.
+3. **The siege** (10.3): design, layout and test are there; begin at "order of work" in its state file.
+4. **Lands** (10.9): [`briefs/lands_state.md`](briefs/lands_state.md) says how far the Hollow Vale's next places are.
+5. Then 10.1 (critics on the interface), 10.4, and the rest from the top.
+Three or four of these can go to helpers side by side; they do not share files.
+
 ### 10.1 The interface (being rebuilt; the owner asked for it twice)
 **Done and looked at in three sizes:** the sculpted frames, the portraits, fight screen, questions, bag with the living hero and a comparison line by line, skills with chains between what needs what, settings, shop, tree, map, death screen, hall of heroes with faces. **Still to look at:** the guardian bar with a living guardian, the doors after a guardian, the book; the Vampire's skills still have drawn drops with letters instead of painted icons (rule: icons are painted or photographed); then three critics on the pictures of all screens.
 
@@ -219,7 +226,7 @@ In the order in which to go on.
 Round 3: animator 14 of 20 approved, technical art 9, artist 4; **Totem Master, Lancer and Gunner passed all three**. **Since then** the relief was turned the right way up, all twenty have been painted again and the animator's list has been worked off. What each has now and what is still open: [`briefs/painter_state.md`](briefs/painter_state.md), [`briefs/animator_state.md`](briefs/animator_state.md). **No critic has seen this state and all old sheets are out of date.** Next: shoot all twenty again (`judge.js`), round 4 (`briefs/critics.md`), cure, repeat.
 
 ### 10.3 The train, the Iron Express
-Can be walked and fought through; state, traps and next steps in [`briefs/train_state.md`](briefs/train_state.md) (written by its builder), the wish list in [`briefs/train.md`](briefs/train.md). Then the siege and the airship: their briefs are written ([`briefs/siege.md`](briefs/siege.md), [`briefs/airship.md`](briefs/airship.md)) and can be given to a builder as they are; then the climb and the great hunt. First game: `docs/AIRSHIP_3D.md`, `SKY_BATTLE.md`, `ENDLESS_SIEGE.md`, `SHEER_DROPS.md`, `SERPENTINE_TOWER.md`, `GREAT_HUNT.md` in the `velscour` repository; where each lives now: `src/data/legacy.js`.
+Can be walked and fought through; state, traps and next steps in [`briefs/train_state.md`](briefs/train_state.md) (written by its builder), the wish list in [`briefs/train.md`](briefs/train.md). **The siege, Thornwick Motte:** begun, cannot be played, nothing in the game knows of it. Brief [`briefs/siege.md`](briefs/siege.md), and in [`briefs/siege_state.md`](briefs/siege_state.md) the whole design (frame turned by an eighth, gate, seven assaults, army as instanced real skeletons, camera), what to build it from, the faults to expect, the order of work. `src/world/siege.js` has the layout, `tools/tests/siege.mjs` tests it; no credits spent of 110. **The airship:** brief [`briefs/airship.md`](briefs/airship.md), nothing built. Then the climb, the great hunt and the sister trains: write the brief first. First game: `docs/AIRSHIP_3D.md`, `SKY_BATTLE.md`, `ENDLESS_SIEGE.md`, `SHEER_DROPS.md`, `SERPENTINE_TOWER.md`, `GREAT_HUNT.md` in the `velscour` repository; where each lives now: `src/data/legacy.js`.
 
 ### 10.4 Foes and beasts
 All have skeletons, recorded or written motion, two attacks and two deaths of their own. **Not judged** since the cloth, arms and relief were repaired. Shoot 74 foes and 17 beasts, three critics, cure, repeat. Then suits (180, never judged), pets and servants, weapons round 2 (17 of 188 passed the first), props and walls, spells.
@@ -234,7 +241,7 @@ Down from 1,139 to about 270 thousand triangles and from 188 to about 120 draws 
 - Further: ultimates drawn with a finger, bargains with seven dead gods, dying words, woodcut photographs, a chalice, a gallery of dead gods, taps that goad or mark, a hero who learns from how the player plays, shards for the open wounds of the tree.
 
 ### 10.7 Numbers, fights, builds
-Hold from level 1 to 100 on paper and in `fight.js`. **The Infernal Forge used to kill whoever fights from afar** (a level 11 Ranger died 56 times and never finished). After taking turns, true shapes for dodging, breath between fights and the Grudge: Ranger 0, Wizard 1, Necromancer 0, Gunner 1, Totem Master 1, **Arcane Sorcerer still 4** in about 230 seconds. Those runs were stopped by the clock, not by the guardian: whole areas to the end (`bal.sh`) are due again. Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
+Hold from level 1 to 100 on paper and in `fight.js`. **The Infernal Forge used to kill whoever fights from afar** (a level 11 Ranger died 56 times and never finished). After taking turns, true shapes for dodging, breath between fights and the Grudge: Ranger 0, Wizard 1, Necromancer 0, Gunner 1, Totem Master 1, Arcane Sorcerer 4 at level 11 in about 230 seconds, all of these below the Forge's own level. **At its true level (45) the Arcane Sorcerer went through the whole area and its guardian with 2 deaths.** Whole areas to the end for all twenty classes (`bal.sh`) are due again. Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
 
 ### 10.8 Sound
 Every skill has its own phrase, every land its own song, every foe a voice. **Nobody has ever heard any of it**: a cloud machine has no ears. Ask the owner what is too loud, too much or missing.
@@ -246,10 +253,12 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **Heroes:** corpses lie 5 to 37 cm in the floor, 21 of 180 have something standing half a metre high; the Dragoon's wings sink when he falls; only Barbarian, Ninja and Vampire walk in the tempo of the style guide (1.0 to 1.15 s), the Necromancer at .79; turns of more than 60 degrees in a picture in the Ranger's and the Boomerang Knight's throw, in `leap`, in the Necromancer's fall; Slime Lord, Death Knight and Barbarian still hold long things across their own face; ten classes share the hurt clips to back, left and right; the Monk's kick looks like a knee from the front.
 **Paint:** the Gunner's left muzzle is pale from straight in front and plain grey shows under the coat at the hip; a few dark flakes between the Lancer's thighs from behind; one fold of the Bard's cloak lights up red; the Death Knight is among the darkest.
-**Effects:** big flat orange crescents near the camera in a few Paladin skills; Inferno Beam's puffs; Dancing Rune Weapon and Dark Runeweapon use the same blade model; `seal()` is written four times in four books; the ring of auras and totems is shared by several classes; `cast.js` does not call `land` for walls; eleven shapes of Slime Lord and Wizard have more than 500 triangles.
+**Effects: Ranger, Necromancer and Dragoon have no `signature` and no `ultimate` of their own in their books** (`src/skills/`): their great strokes fall back on `src/game/signatures.js` with the same star on the floor in three colours (see `look/great_strokes.jpg`). `unique.mjs --all` does not see it, because it only compares what is in the books: teach it to ask for both exports. Also: big flat orange crescents near the camera in a few Paladin skills; Inferno Beam's puffs; Dancing Rune Weapon and Dark Runeweapon use the same blade model; `seal()` is written four times in four books; the ring of auras and totems is shared by several classes; `cast.js` does not call `land` for walls; eleven shapes of Slime Lord and Wizard have more than 500 triangles.
 **Places:** hard-edged polygons near the necropolis statues; the forge's orange cracks end in nothing here and there; the gatehouse of Herrington Hollow is ragged where it is cut open; few props are used twice in town.
 **Foes:** the slime jar's inside; the bear's paw sinks at death; deer do not graze; the Wicker Porter's arms are fused; the Black Tongue's tongue; the Inward Crown slides in the run; the Lintel God is hazy; the Thorn Midwife's red leaves are too bright; the rat is too cute.
 **Suits:** loose strips when running on Reef King, Black Sun, Borrowed Hands; a few webs left (`webs.mjs`).
+**Weight (`paint.py`, all 719 models):** 41 have more triangles in their finest version than their guide allows: 30-odd suits with 26 to 28.5 thousand instead of 26 (which: run it), `flayed_watchman` 22.9 instead of 21, `t_wall_hedge` 16.3 instead of 11, `x_boiler` 25.7 and `x_furnace_face` 14 instead of 9, three shields just over 8. Phones draw the second version, so this costs loading, not frames. Another 147 stand at the edge of what is usual for their kind in colour or brightness.
+**Interface:** on its side, a question's title runs through the Rampage counter (`look/interface.jpg`, right, third row).
 **Text:** the generator field of some GLBs says "Velscour II": put it right when a file is packed again.
 
 ## 12. What is not in the repository
@@ -288,6 +297,7 @@ Kept up to date with each merge; the last entry is the newest.
 - **25 December 2026, evening.** Pull request 7 merged (zoom, one-pixel outlines, walls everywhere, a lighter engine, Herrington Hollow, relief the right way up). After it: the interface (10.1), the painter's pass over the heroes (10.2) and the train (10.3) were being worked on side by side. What of them is finished is merged with this page or right after it; `git log` tells which.
 - **26 December 2026.** Merged: the new interface, fifteen repainted heroes, the Iron Express from end to end, the shelf (`sw.js`). Being worked on: the last five heroes' paint and the gunner (`briefs/painter_state.md`), the animator's open points of round 3 (`briefs/animator_state.md`).
 - **26 December 2026, later.** Pull request 10: all twenty heroes repainted, the animator's list, auto-play that stays alive from afar, the Unseen Hand and the Bookmaker, briefs for the siege and the airship. Next on the table: round 4 of the critics on the heroes, the siege, the airship.
+- **26 December 2026, last.** Pull request 11, at the owner's word "finish up what you're working on, push PR and merge, then write one final handoff prompt for the other account to pickup, then pause": the style guides of all crafts (`docs/style`), reference pictures (`docs/look`), `DECISIONS.md`, skills and critics that load by themselves (`.claude`), `paint.py`, `style.mjs`, the siege's design and layout, what there is of Thornwood Barrow. **Nothing is running.** Go on with 10.0.
 
 ## 15. The road to ten out of ten
 

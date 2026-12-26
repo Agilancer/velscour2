@@ -6,7 +6,7 @@ You are a senior game animator with thirty years in action RPGs. Your heroes mus
 Scope: **animation, rigging and poses only.** No paint, no models, no effects, no interface.
 
 ## Read first
-CLAUDE.md; docs/STYLE_DIRECTIVE.md, the part on motion; docs/critics/round3/heroes_animator.md: your heroes' entries (that is your work list) and "Across all of them"; the entries of your heroes in heroes_artist.md and heroes_techart.md where they speak of stance, motion, hands or cloth.
+CLAUDE.md; docs/STYLE_DIRECTIVE.md, the part on motion; the newest docs/critics/round<N>/motion_*.md: your heroes' entries (that is your work list) and "Across all of them".
 Code: the head of src/anim/rig.js (channels, `foot`, `gait`, `carry`), src/anim/cuts.js, src/anim/heroes.js (COMMON < STYLES < SCHOOL < OWN), src/anim/own/kit.js (helpers) and **your own files: src/anim/own/<class>.js**. Write in these and nowhere else.
 Other animators work in the same folder at the same time. After every edit run `node --check src/anim/own/<class>.js`: a broken file stops everybody. Something wrong in shared code (rig.js, arms.js, body.js, cuts.js, heroes.js, kit.js): do not touch it, put it in your report, or tell the lead at once if it blocks you.
 
@@ -14,6 +14,9 @@ Other animators work in the same folder at the same time. After every edit run `
 `stance, runPose, gait, moves, tempo, grip2, clips, skills`. In short:
 - `clips`: swing1, swing2, swing3, cast, throw, guard, hurt, hurt2, hurtB, hurtL, hurtR, die, and what is still borrowed from COMMON or the style and therefore the same for several classes: drink, roar, raise, slam, push, pray, wake. Every hero gets his own.
 - `skills: { 'Name of the skill': clip | [clip, clip] | 'words of gestures.js' }`: the gesture of one skill, before anything src/skills/gestures.js says. The gestures there are two recordings stuck together by a machine: some fit, some are senseless, some jump more than 60 degrees in a frame.
+- Keys stand in the order of time. Whole poses are worked out lazily (`late(clip, () => keys)` of `own/kit.js`); a hero's file loads in under ten milliseconds.
+- A gesture goes home by itself (`home`), a long beam pushes by itself (`strain`): set them yourself only where you want it otherwise. Nothing stands still for more than .3 s.
+- At most two skills of a hero throw both arms up. The greatest skill has the greatest gesture. The name is a promise: a kick kicks, a dive dives, a totem is planted.
 - An event decides when the damage falls: a blow says 'hit', a wand, gun, bow or lute 'cast' (a bow first 'draw': the arrow is on the string from 'draw' to 'cast'), a leap 'jump'. Keep the kind the clip had.
 - `gait.step` / `leap`: length of a walking / running stride. `gait.carry = { L: [walk, run], R: [walk, run], turn: [walk, run], late, hand, nod }`: degrees by which each arm swings from the shoulder against the leg of its side, and the shoulders against the hips; the forearm and the hand follow later.
 
@@ -35,6 +38,10 @@ Other animators work in the same folder at the same time. After every edit run `
 $LOOK node tools/review/bench.mjs <out> <class> rows=deeds clips=swing1,swing2,swing3            # side=1 also from the side, top=1 also from the game camera, a=-30 looks past a shield, wide=2 for long spears, n=14 more moments
 $LOOK node tools/review/bench.mjs <out> <class> rows=stand,cam,ways                              # stance, walk and run from four sides; a field of the floor is half a metre
 $LOOK node tools/review/bench.mjs <out> <class> rows=deeds skills=0-11                           # the gestures of skills
+```
+```bash
+node tools/review/studio.mjs <class> <out> clips=leap,dash skills=0-11       # without a browser, three seconds: for the work itself
+node tools/tests/faces.mjs <class> [all=1]                                    # without a browser, one second a hero: weapon in the face, hands that jump, poses that freeze
 ```
 Every browser job goes through the queue, three seats for everybody: `LOOK=<path of look.sh>`; one job at a time, never `playwright` or a browser without it.
 ```bash

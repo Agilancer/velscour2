@@ -133,6 +133,9 @@ Everything is started from the root of the repository. Each file begins with a c
 | `court.py <in> <court> <names>` | cuts those sheets in two for the critics |
 | `lineup.js <out.jpg> "m=a,b,c&cols=4"` | several models standing beside each other in the game's light: the neighbour test |
 | `shot.js`, `sheets.sh`, `rack.js` | one model from any side, posed or as clay; plain studio sheets; weapons side by side |
+| `bench.mjs <out> <class\|foe\|beast> ... [rows=stand,cam,ways,deeds] [clips=] [skills=0-35] [side=1] [top=1] [line=1]` | **The animator's bench**: the same bodies and weapons under a plain lamp, a hero in fifteen seconds, the way of the weapon's tip drawn in, the moment of the hit framed; `line=1` puts all heroes side by side with their black outlines |
+| `studio.mjs <class> <out> [clips=] [skills=]` | the same without a browser, in three seconds, for work on a pose |
+| `scene.mjs <out> <class> ...` | a real fight in the game, every second frame |
 | `film.js <out> <model> "walk:.25,run@:.5,swing1:.3"` | a strip of moments, to judge a movement |
 | `ui.js <out> size=390x844 [only=fight,ask,boss,bag,skills,tree,map,options,shop,dead,title,hall]` | every screen of the interface; `tools/ui/sheet.py` puts them side by side |
 | `survey.js <out> places [size] [whole]` | places as a player sees them, near, usual, far |
@@ -141,7 +144,7 @@ Everything is started from the root of the repository. Each file begins with a c
 | `wear.sh`, `icons.js`, `vermin.js`, `horns.js`, `title.js` | suits on different bodies; button pictures; animals of the Vigil; horns; the title sculpture |
 
 ### Testing (`tools/tests`): section 5, and
-`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
+`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `faces.mjs [heroes] [all=1]` (every movement of every hero, 1,130 of them, in ten seconds without a browser: how near the weapon comes to the face, the quickest turn of a hand, how long a pose stands frozen) · `acting.mjs` (how much chest, hips and arms do) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
 
 ### Making (`tools/forge`, `tools/meshy`, `tools/borrow`, `tools/pets`, `tools/motion`, `tools/tree`, `tools/ui`)
 | Tool | For |
@@ -277,6 +280,11 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 - **Things made one by one look good; side by side they do not.** Line-up, always.
 - **A critic who is told what was meant sees what was meant.** Pictures only.
 - **Do not run several heavy things and then believe the clock.** `spike.js` and `perf.js` on a quiet machine.
+- **Some recordings go backwards** (`sword/run2`, `sword/walk2`), `dead/walk` limps on the spot, `plain/crouched-sneaking-left` and `-right` are swapped. `motion.mjs` shows it as sliding.
+- **`keys` must stand in the order of time.** The rig sorts nothing, and `unique.mjs` compares them in the order of the file: 54 false alarms once.
+- **`node --check` does not see a wrong import.** `tools/tests/syntax.mjs` does.
+- **Poses worked out while a file loads cost the start of the game**: twenty heroes took 382 ms. `late()` in `own/kit.js` works them out when the clip is first played.
+- **A limit for each joint is not a limit for the arm**: shoulder, elbow and wrist add up. `whip()` in `rig.js` holds the hand as a whole.
 - **Helpers edit the same tree.** `git diff` before a shared file, never reformat, never `git checkout` a file you did not change.
 
 ## 14. What was on the table

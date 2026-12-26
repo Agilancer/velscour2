@@ -36,6 +36,19 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Zoom** is `app.zoomBy(k)` (pinch, wheel, trackpad), kept in the options between .22 and 1.5. **Outlines** are one picture pixel, drawn round the silhouette from a mask (`src/render/outline.js`).
 - **Relief.** Generated models have normal maps with green pointing down, sculpted ones with green pointing up. `assets/models/relief.json` says whose tangents are turned at load (see FORGE.md).
 
+## How a hero moves
+
+One file for each hero, `src/anim/own/<class>.js`: `stance, runPose, gait, moves, tempo, grip2, clips, skills`. Helpers in `own/kit.js`; `poses.js`, `flow.js`, `line.js`, `face.js` belong to a few heroes each. What `skills` names there goes before the machine-made gestures of `src/skills/gestures.js`.
+The order in which `rig.js` works in a step: recording and written keys are mixed → feet are put on the floor → `draw` (the first arm bends so that the second reaches the haft) → `roundHead`, `clearFace` (what is held goes round the head, never through it) → `hold` (the second hand) → `limp` (the dead sink until something holds them, and then lie still) → `wring` (forearm turns with the hand) → `steady`, `whip` (no joint faster than 38 degrees a sixtieth, no hand faster than 52).
+
+| A clip may carry | |
+|---|---|
+| `ev` | `[[seconds, 'hit' \| 'cast' \| 'draw' \| 'jump' \| 'whoosh' \| 'fall' ...]]`: when the damage falls, the arrow leaves, the body lands |
+| `home` | from this second on the body flows back into its stance. Set by itself for every gesture that is not held |
+| `strain` | from this second on a held beam pushes back at him who holds it: he leans in, gives way, catches himself |
+| `hold`, `full`, `flat`, `gone` | stays at the end; takes the whole body; feet flat; the weapon is out of the hand |
+| `gait.step`, `leap`, `carry` | length of a stride walking and running; how far each arm swings from the shoulder, how far the shoulders turn, how late the forearm follows |
+
 ## Pets and servants
 
 - **Three rigs, one face.** `petOf(model)` in `body.js` looks in `BEASTS` (`beasts.js`, `oddbeasts.js`) and `SERVANTS` (`servants.js`); a definition with a `kind` brings its own rig class. All of them answer to

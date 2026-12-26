@@ -2,12 +2,12 @@ import { act, fist } from './kit.js';
 import { acts, limbs } from './poses.js';
 
 // a heavy drop that remembers being a man: everything sags to the right, the mace hangs near the floor, the jar is carried like a child. He starts late, cannot stop, and what is loose in him arrives after the rest and swings back twice
-const SL = { hips: [0, -8, 0], chest: [2, -6, 0], head: [2, 6, 0], kL: [.02, 0, .10], kR: [.04, 0, -.10], aR: [.62, -.78, -.06], fR: [.56, -.80, .20], hR: [.52, -.66, .54], aL: [.36, -.88, .28], fL: [-.16, .10, .98], hL: [0, .3, .95], ...fist(12, 74) };
+const SL = { hips: [0, -8, 0], chest: [2, -6, 0], head: [2, 6, 0], kL: [.02, 0, .10], kR: [.04, 0, -.10], aR: [.74, -.66, .06], fR: [.72, -.62, .32], hR: [.64, -.42, .64], aL: [.36, -.88, .28], fL: [-.16, .10, .98], hL: [0, .3, .95], ...fist(12, 74) };
 const SAG = { hips: [0, 0, -3], spine: [9, 0, 4], chest: [7, 0, 3], neck: [4, 0, 0], head: [-12, 0, -5], root: [0, -.05, 0] };      // this lies on top of all he does
 const sl = acts({ ...SL, ...Object.fromEntries(Object.entries(SAG).map(([k, v]) => [k, v.map((x, i) => x + (SL[k]?.[i] || 0))])) }, limbs([0, 1.448, -.029], [[.041, 1.486, -.031], [.203, 1.486, -.031], [.284, 1.262, -.044], [.41, 1.063, -.004], [.445, .981, .016]], [[-.042, 1.498, -.031], [-.211, 1.498, -.032], [-.313, 1.275, -.044], [-.431, 1.067, -.005], [-.462, .981, .016]]));
 /** The jar in the left hand: where the hand is, in metres from between the shoulders. */
 const jar = (x, y, z) => ({ to: [x, y, z], pole: [.9, -.5, -.3], h: [0, .3, .95] });
-const NEST = jar(.27, -.28, .34), AWAY = jar(.46, -.30, .06), LOW = [[-.66, -.74, -.12], [-.60, -.78, .02], [-.56, -.78, .28]], DRAG = [[-.62, -.74, -.26], [-.52, -.76, -.38], [-.36, -.74, -.56]];      // the jar in the crook of the arm; held out of harm's way; the mace hanging; the mace dragged behind
+const NEST = jar(.27, -.28, .34), AWAY = jar(.46, -.30, .06), LOW = [[-.74, -.65, -.14], [-.72, -.69, .11], [-.64, -.60, .48]], DRAG = [[-.62, -.74, -.26], [-.52, -.76, -.38], [-.36, -.74, -.56]];      // the jar in the crook of the arm; held out of harm's way; the mace hanging; the mace dragged behind
 export default {
   stance: SL, runPose: { aR: [.66, -.70, -.26], fR: [.60, -.74, .30], hR: [.62, -.50, .60], aL: [.34, -.84, .40], fL: [-.20, .16, .97] },
   gait: { step: .95, carry: { L: [8, 8], R: [13, 11], turn: [9, 4] }, armSwing: .14, sway: 2, bob: 1.5, twist: 1.1, lean: 8, runLean: 14 }, moves: { idle: ['dead/idle', 'beast/breathing-idle'], walk: { f: 'axe/walk-forward', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'magic/run-forward', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .7, .6], left: [.9, .9, .8] }, add: SAG, rest: .7, limp: .03 },
@@ -57,11 +57,11 @@ export default {
       [.35, { hips: [6, 10, 0], chest: [16, 26, -4], root: [.01, -.22, .13], R: [[-.44, -.30, .85], [-.30, .10, .95], [-.10, -.10, .99]] }, 'l'],
       [.50, { hips: [6, 0, -3], chest: [22, 6, 6], look: [4, 0, -6], root: [-.04, -.20, .08], R: [[-.50, -.70, .50], [-.30, -.60, .74], [-.10, -.70, .70]], L: NEST }],
       [.68, { hips: [2, -8, 0], chest: [12, -8, -2], look: [0, 0, 2], root: [.01, -.10, .02], kL: [.03, 0, .18], R: LOW }]]),
-    // he does not guard himself. He guards the jar: it goes down behind his hip, the shoulder goes in front of it, the mace across, out at arm's length
+    // he does not guard himself. He guards the jar: it goes back behind his shoulder, the shoulder goes in front of it, and the haft of the mace is laid slantwise across his breast with the head standing before that shoulder; he gives half a step
     guard: sl(.50, [], [
-      [.09, { hips: [4, 18, 0], chest: [20, 42, 0], look: [6, -4, 0], root: [.02, -.16, -.06], kL: [.05, 0, .10], kR: [.09, 0, .02], R: { to: [-.12, -.20, .48], pole: [-.9, -.2, 0], h: [-.86, .16, .48] }, L: jar(.44, -.46, -.12) }, 'o'],
-      [.18, { hips: [8, 26, 0], chest: [32, 52, 4], look: [18, -10, 6], root: [.03, -.30, -.15], kL: [.05, 0, .02], R: { to: [-.10, -.24, .42], pole: [-.9, -.2, 0], h: [-.90, .20, .38] }, L: jar(.40, -.50, -.20) }, 'o'],
-      [.31, { hips: [3, 6, -2], chest: [18, 20, -6], look: [4, 0, -4], root: [-.02, -.17, -.06], R: { to: [-.24, -.20, .42], pole: [-.9, -.3, 0], h: [-.70, -.20, .68] }, L: NEST }]]),
+      [.09, { hips: [4, 14, 0], chest: [14, 30, 0], look: [6, 0, 0], root: [.02, -.16, -.10], kL: [.06, .06, -.06], kR: [.09, 0, .04], R: { to: [-.22, -.14, .44], pole: [-.9, -.4, 0], h: [.82, .54, .24] }, L: jar(.48, -.36, -.12) }, 'o'],
+      [.19, { hips: [8, 22, 0], chest: [26, 40, 4], look: [16, -4, 4], root: [.03, -.32, -.22], kL: [.06, 0, -.28], kR: [.10, 0, .06], R: { to: [-.20, -.15, .36], pole: [-.9, -.3, 0], h: [.84, .52, .16] }, L: jar(.44, -.42, -.20) }, 'o'],
+      [.33, { hips: [3, 4, -2], chest: [16, 12, -4], look: [4, 0, -4], root: [-.02, -.18, -.10], kL: [.04, .05, -.04], kR: [.06, 0, -.06], R: { to: [-.30, -.24, .42], pole: [-.9, -.3, 0], h: [.30, .50, .80] }, L: jar(.40, -.32, .12) }]]),
     // the blow goes in and nothing happens; then the head snaps back, much too late, and both arms fold round the jar before he knows what for
     hurt: sl(.56, [], [
       [.05, { hips: [-6, -14, 3], chest: [-16, -22, 6], look: [14, -4, 0], root: [-.04, -.05, -.14], kR: [.07, .03, -.24], R: [[-.80, -.56, .20], [-.60, -.60, .52], [-.50, -.50, .70]], L: jar(.32, -.26, .30) }, 'o'],
@@ -176,15 +176,15 @@ export default {
       [.50, { hips: [6, -12, 2], chest: [28, -16, 4], look: [6, 0, 0], root: [-.03, -.32, .04], R: { to: [-.10, -.36, .42], pole: [-.9, -.2, -.2], h: [.30, -.60, .74] }, L: jar(.18, -.32, .44) }, 's'],
       [.76, { hips: [-4, -10, -2], chest: [2, -12, -4], look: [-8, 0, 0], root: [-.03, -.13, -.06], R: { to: [-.16, -.20, .42], pole: [-.9, -.1, -.2], h: [.20, -.50, .84] }, L: jar(.20, -.10, .46) }, 's'],
       [1, { hips: [4, -8, 2], chest: [22, -8, 3], look: [2, 0, 0], root: [0, -.26, .02], R: { to: [-.10, -.32, .44], pole: [-.9, -.2, -.2], h: [.30, -.60, .74] }, L: jar(.18, -.26, .46) }, 's']], { loop: true, stay: true, fade: .14 }) },
-    // the knees go, the head goes after them; the jar and the mace fall out of his hands and he lies down round himself on his side
-    die: act('great/death2', [[0, .05], [.42, .55], [.84, 1.05], [1.12, 1.45], [1.38, 1.74], [2.0, 2.55]], [[1.18, 'fall']], { hold: true, full: true, fade: .12, keys: [[.22, { aL: [.80, -.58, .10], fL: [.44, -.50, .74], aR: [.70, -.70, -.10], fR: [.50, -.80, .30], hR: [.40, -.80, .40] }], [.55, { aL: [.76, -.64, .06], fL: [.56, -.74, .36], aR: [.62, -.78, .06], fR: [.40, -.90, .16], hR: [.40, -.60, .70] }], [.80, { aL: [.66, -.74, .20], fL: [.44, -.80, .40], aR: [.56, -.82, .14], fR: [.30, -.90, .30], hR: [.30, -.50, .80] }], [1.25, { aL: [.44, -.40, .80], fL: [-.10, -.30, .94], aR: [.10, -.50, .86], fR: [-.30, -.60, .74] }]] }),
+    // the knees go, the head goes after them; the jar and the mace fall out of his hands and he lies down round himself, and rolls on to his back with his face to the sky
+    die: act('great/death2', [[0, .05], [.42, .55], [.84, 1.05], [1.12, 1.45], [1.38, 1.74], [2.0, 2.55]], [[1.18, 'fall']], { hold: true, full: true, fade: .12, late: { neck: 1.12, head: 1.20 }, keys: [[.22, { aL: [.80, -.58, .10], fL: [.44, -.50, .74], aR: [.70, -.70, -.10], fR: [.50, -.80, .30], hR: [.40, -.80, .40] }], [.55, { aL: [.76, -.64, .06], fL: [.56, -.74, .36], aR: [.62, -.78, .06], fR: [.40, -.90, .16], hR: [.40, -.60, .70] }], [.80, { aL: [.66, -.74, .20], fL: [.44, -.80, .40], aR: [.56, -.82, .14], fR: [.30, -.90, .30], hR: [.30, -.50, .80] }], [1.20, { neck: [-4, 0, 0], head: [4, -2, 0] }], [1.25, { aL: [.44, -.40, .80], fL: [-.10, -.30, .94], aR: [.10, -.50, .86], fR: [-.30, -.60, .74] }], [1.62, { neck: [-4, -7, 0], head: [2, -12, 4] }, 's']] }),
   },
   skills: {
-    // down on one knee beside the place, the arm with the jar as long as it will go, the mace out behind him so that he does not go in after it; and he jogs it until it slops over
+    // down on one knee beside the place, the arm with the jar as long as it will go, the head of the mace set on the ground and the haft in his fist like a stick, so that he does not go in after it; and he jogs it until it slops over
     'Slime Pool': sl(1.04, [[.20, 'whoosh'], [.40, 'cast']], [
-      [.18, { hips: [2, -20, 3], chest: [6, -30, 8], look: [16, 0, 0], root: [.02, -.12, -.03], kL: [.06, 0, .18], L: jar(.44, -.04, .30), R: [[-.80, -.56, .10], [-.60, -.70, .40], [-.40, -.60, .70]] }],
-      [.40, { hips: [20, -34, -8], chest: [58, -52, -16], look: [40, -10, 0], root: [.10, -.58, .06], kL: [.12, 0, .36], kR: [.10, .10, -.34], L: { to: [.40, -.44, .46], pole: [.9, .3, -.1], h: [0, .3, .95] }, R: [[-.80, -.10, -.60], [-.80, .10, -.60], [-.70, .20, -.70]] }, 's'],
-      [.49, { chest: [52, -50, -12], root: [.09, -.53, .05], L: { to: [.42, -.35, .46], pole: [.9, .3, -.1], h: [0, .3, .95] } }, 's'], [.57, { chest: [60, -54, -18], root: [.11, -.60, .07], L: { to: [.40, -.46, .46], pole: [.9, .3, -.1], h: [0, .3, .95] } }, 's'], [.65, { chest: [50, -48, -12], root: [.08, -.50, .04], L: { to: [.42, -.34, .44], pole: [.9, .3, -.1], h: [0, .3, .95] } }, 's'],
+      [.18, { hips: [2, -14, 3], chest: [6, -18, 8], look: [16, 0, 0], root: [.02, -.12, -.03], kL: [.06, 0, .18], L: jar(.44, -.04, .30), R: [[-.80, -.56, .20], [-.66, -.60, .44], [-.40, -.86, .30]] }],
+      [.40, { hips: [18, -8, -6], chest: [50, -8, -12], look: [40, 8, 0], root: [.10, -.58, .06], kL: [.12, 0, .36], kR: [.10, .10, -.34], L: { to: [.40, -.40, .46], pole: [.9, .3, -.1], h: [0, .3, .95] }, R: { to: [-.48, -.24, .20], pole: [-.8, .3, -.4], h: [-.16, -.98, .10] } }, 's'],
+      [.49, { chest: [44, -6, -8], root: [.09, -.53, .05], L: { to: [.42, -.30, .46], pole: [.9, .3, -.1], h: [0, .3, .95] }, R: { to: [-.48, -.29, .20], pole: [-.8, .3, -.4], h: [-.16, -.98, .10] } }, 's'], [.57, { chest: [54, -10, -14], root: [.11, -.60, .07], L: { to: [.40, -.44, .46], pole: [.9, .3, -.1], h: [0, .3, .95] }, R: { to: [-.48, -.22, .20], pole: [-.8, .3, -.4], h: [-.16, -.98, .10] } }, 's'], [.65, { chest: [42, -4, -8], root: [.08, -.50, .04], L: { to: [.42, -.30, .44], pole: [.9, .3, -.1], h: [0, .3, .95] }, R: { to: [-.48, -.31, .20], pole: [-.8, .3, -.4], h: [-.16, -.98, .10] } }, 's'],
       [.86, { hips: [2, -8, -2], chest: [16, -8, 3], look: [6, 6, 0], root: [-.02, -.14, .02], kL: [.03, 0, .16], kR: [.05, 0, -.12], L: NEST, R: LOW }, 's']]),
     // he puts the mace flat on the floor behind him and shoves with it as with a broom, two long shoves with the whole of his weight, and the floor goes off in front of it
     'Ooze Wave': sl(1.04, [[.19, 'whoosh'], [.38, 'cast']], [
@@ -210,15 +210,15 @@ export default {
       [.54, { hips: [10, -12, 0], chest: [28, -22, 0], look: [10, 0, 0], root: [-.05, -.32, .03], R: { to: [-.38, -.14, .46], pole: [-.9, -.1, 0], h: [-.1, .4, .9] }, L: jar(.36, -.30, .32) }, 's'],
       [.64, { hips: [14, -16, 0], chest: [38, -30, 0], look: [12, 0, 0], root: [-.07, -.42, .04], R: { to: [-.42, -.42, .42], pole: [-.9, -.1, 0], h: [-.1, .1, .99] } }, 'l'],
       [.80, { hips: [2, -10, -3], chest: [14, -12, 4], look: [0, 10, 0], root: [-.04, -.14, -.02], kL: [.04, 0, .11], kR: [.06, 0, -.11], R: LOW, L: NEST }, 's']]),
-    // it comes from a long way down. Both arms round the jar, a swallow the wrong way round, and out with it, at them; and it kicks: his back leg pushes, the jar bucks in his arms, and still it moves him a step
+    // it comes from a long way down. Both arms round the jar, a swallow the wrong way round, and out with it, at them. It comes in heaves: each time he hauls the jar in to his belly, winds up from the hip and throws it out again with the whole trunk behind it, to the left, to the right, always lower, and the last of them shoves him back a step
     'Sludge Beam': sl(2.40, [[.14, 'whoosh'], [.30, 'cast']], [
       [.14, { hips: [8, -26, 0], chest: [30, -38, 0], look: [14, 0, 0], root: [-.02, -.30, -.12], kL: [.07, 0, .18], kR: [.10, 0, -.22], R: { to: [-.06, -.36, .28], pole: [-.9, -.2, -.3], h: [.30, -.80, .50] }, L: jar(.20, -.36, .26) }],
-      [.30, { hips: [2, -2, 0], chest: [6, 0, 0], look: [-2, 0, 0], root: [0, -.30, .12], kL: [.11, 0, .44], kR: [.12, .04, -.32], R: { to: [-.08, -.18, .54], pole: [-.9, -.3, 0], h: [.10, -.96, .20] }, L: jar(.16, -.08, .60), jaw: [30, 0, 0] }, 's'],
-      ...[...Array(11)].map((_, i) => { const t = .46 + i * .155, u = i % 3, back = i > 5 ? 1 : 0, push = u === 0 ? 1 : u === 1 ? -.4 : -1, r = i % 2 ? 1 : -1; return [t, { hips: [-3 + push * 9, r * 5, r * 2], chest: [-9 + push * 17, r * 9, -r * 5], look: [-2 - push * 3, 0, r * 4], root: [r * .02, -.32 - push * .07, .02 + push * .10 - back * .20], kL: [.11, 0, back ? .22 : .44], kR: [.13, 0, back ? -.54 : -.32], jaw: [24 + r * 5, 0, 0], R: { to: [-.10 + r * .02, -.20 + r * .05, .48 + push * .05], pole: [-.9, -.3, 0], h: [.10 + r * .24, -.93, .16 - push * .20] }, L: jar(.16 + r * .03, -.10 + r * .05, .54 + push * .05) }, 's']; }),
+      [.30, { hips: [2, -2, 0], chest: [6, 0, 0], look: [-2, 0, 0], root: [0, -.30, .12], kL: [.11, 0, .44], kR: [.12, .04, -.32], R: { to: [-.10, -.24, .52], pole: [-.9, -.3, 0], h: [.10, -.96, .20] }, L: jar(.16, -.12, .60), jaw: [30, 0, 0] }, 's'],
+      ...[[.50, -1, -.18, 14, .9, 0], [.70, 1, -.34, 18, 1, 0], [.92, -1, -.20, -16, 1, 0], [1.12, 1, -.42, -20, 1.1, 0], [1.34, -1, -.24, 18, 1.1, 0], [1.54, 1, -.52, 22, 1.2, 0], [1.76, -1, -.28, -14, 1.2, 1], [1.98, 1, -.58, -10, 1.3, 1]].map(([t, out, y, w, k, b]) => [t, { hips: [out > 0 ? 9 * k : -7 * k, w * .5, w * .12], chest: [out > 0 ? 24 * k : -17 * k, w, -w * .3], look: [out > 0 ? 6 : -8, w * .4, w * .2], root: [w * .004, y, (out > 0 ? .16 : -.10) - b * .20], kL: [.11, b && out < 0 ? .06 : 0, b ? .22 : .44], kR: [.13, 0, b ? -.54 : -.32], jaw: [out > 0 ? 30 : 12, 0, 0], R: { to: out > 0 ? [-.14 + w * .004, -.26, .52] : [-.20, -.36, .26], pole: [-.9, -.3, -.2], h: out > 0 ? [.10 + w * .01, -.80, .56] : [-.10, -.96, -.10] }, L: jar((out > 0 ? .15 : .24) + w * .004, out > 0 ? -.12 : -.32, out > 0 ? .60 : .34) }, 's']),
       [2.18, { hips: [8, -8, -2], chest: [32, -10, 3], look: [34, 0, 0], root: [0, -.30, -.10], kL: [.06, 0, .10], kR: [.08, 0, -.28], jaw: [4, 0, 0], R: LOW, L: jar(.26, -.36, .34) }, 's']], { strain: 99 }),
-    // he takes the jar in both arms and stirs with himself, from the hips, round and round, wider every time, until what is in it comes over the edge and stays up in the air
+    // he takes the jar out in front of him on the flat of his hand and stirs with himself: the jar goes round in a level circle, he goes round against it from the hips, and what is in it comes over the edge and stays up in the air
     'Viscous Orbs': sl(1.00, [[.11, 'whoosh'], [.34, 'cast']], [
-      ...[[.09, 0, .7], [.175, 1, 1.1], [.26, 2, 1.4], [.345, 3, 1.6], [.44, 4, 1.6], [.55, 5, 1.3], [.67, 6, .8]].map(([t, i, k]) => { const a = i * 1.5, s = Math.sin(a), c = Math.cos(a); return [t, { hips: [-c * 14 * k, -8 - s * 10, s * 12 * k], chest: [10 + c * 24 * k, -8 + s * 20 * k, -s * 20 * k], look: [6, 0, s * 8], root: [s * .13 * k, -.26 - c * .10, -c * .10 * k], kL: [.22, 0, .08], kR: [.24, 0, -.08], R: { to: [-.12 - s * .03, -.32, .34 + c * .06], pole: [-.9, -.2, -.3], h: [-.20 - s * .3, -.80, .50] }, L: jar(.20 + s * .06, -.26, .36 + c * .08) }, i ? 'l' : 's']; }),
+      ...[[.09, 0, .7], [.175, 1, 1.1], [.26, 2, 1.4], [.345, 3, 1.6], [.44, 4, 1.6], [.55, 5, 1.3], [.67, 6, .8]].map(([t, i, k]) => { const a = i * 1.5, s = Math.sin(a), c = Math.cos(a), q = Math.min(1, k * .8); return [t, { hips: [-c * 14 * k, -8 - s * 10, s * 12 * k], chest: [10 + c * 22 * k, -8 + s * 20 * k, -s * 20 * k], look: [6, 0, s * 8], root: [-s * .05 * k, -.26 - c * .08, -c * .04 * k], kL: [.22, 0, .08], kR: [.24, 0, -.08], R: { to: [-.30 - s * .06, -.34, .26 - c * .06], pole: [-.9, -.2, -.3], h: [-.60 - s * .3, -.70, .40] }, L: jar(.22 + s * .20 * q, -.22, .42 + c * .18 * q) }, i ? 'l' : 's']; }),
       [.82, { hips: [2, -10, 0], chest: [14, -10, 3], look: [0, 0, 6], root: [-.02, -.12, 0], kL: [.05, 0, .10], kR: [.07, 0, -.10], R: LOW, L: NEST }, 's']], { full: true }),
     // he puts his ear to the floor; he knows that rattle. Up on one knee, the mace upside down in his fist, and he stabs the crust with it; and gets himself out of the way, sideways, his back to it, the jar in his lap
     'Acid Geyser': sl(1.02, [[.16, 'whoosh'], [.32, 'cast']], [
@@ -240,10 +240,10 @@ export default {
       [1.08, { hips: [10, 26, 4], chest: [34, 46, 8], look: [10, 10, 0], root: [.16, -.42, .10], kL: [.30, 0, .20], kR: [.06, 0, .10], L: jar(.44, -.34, .30) }, 's'],
       [1.26, { hips: [0, 0, -4], chest: [6, 0, -8], look: [-6, 0, 0], root: [.04, -.12, .06], kL: [.12, 0, .20], kR: [.06, 0, -.06], R: DRAG, L: AWAY }, 's'],
       [1.44, { hips: [2, -8, 0], chest: [16, -8, 3], look: [2, 0, 3], root: [0, -.14, .02], kL: [.05, 0, .12], kR: [.06, 0, -.10], R: LOW, L: NEST }, 's']], { full: true }),
-    // a bubble, a gulp, and there is one more of him: spat out at his feet like a cherry stone
+    // a bubble, a gulp, and there is one more of him: his fist goes round his own belly to help it up, and it is spat out at his feet like a cherry stone
     'Spawn Slimeling': sl(1.02, [[.21, 'whoosh'], [.42, 'cast']], [
-      [.18, { hips: [-5, -8, 0], chest: [-14, -8, 0], look: [-6, 0, 0], root: [0, -.02, -.05], R: [[-.80, -.50, .30], [-.60, -.60, .54], [-.50, -.60, .60]], L: AWAY, jaw: [4, 0, 0] }],
-      [.29, { hips: [-9, -8, 0], chest: [-24, -8, 3], look: [16, 0, 0], root: [0, .02, -.07], jaw: [0, 0, 0] }, 's'],
+      [.18, { hips: [-5, -8, 0], chest: [-14, -8, 0], look: [-6, 0, 0], root: [0, -.02, -.05], R: { to: [-.16, -.34, .30], pole: [-.9, -.1, -.3], h: [-.50, -.80, .34] }, L: AWAY, jaw: [4, 0, 0] }],
+      [.29, { hips: [-9, -8, 0], chest: [-24, -8, 3], look: [16, 0, 0], root: [0, .02, -.07], R: { to: [-.14, -.20, .28], pole: [-.9, .1, -.3], h: [-.50, -.80, .34] }, jaw: [0, 0, 0] }, 's'],
       [.36, { hips: [6, -8, 0], chest: [18, -6, 0], look: [10, 0, 0], root: [0, -.16, .08], jaw: [20, 0, 0] }, 'l'],
       [.42, { hips: [14, -8, 0], chest: [46, -4, 0], look: [18, 0, 0], root: [0, -.32, .13], kL: [.05, 0, .30], R: [[-.84, -.40, -.30], [-.70, -.60, -.30], [-.60, -.60, -.50]], jaw: [30, 0, 0] }, 'l'],
       [.62, { hips: [12, -8, -2], chest: [38, 4, 6], look: [22, 6, 12], root: [-.02, -.30, .08], jaw: [6, 0, 0], L: jar(.44, -.30, .14), R: DRAG }, 's'],
@@ -274,14 +274,14 @@ export default {
       [.57, { hips: [-9, -8, 0], chest: [-16, -8, 0], look: [-16, 0, 0], root: [0, .06, .05], R: [[-.84, -.30, -.40], [-.76, -.50, -.40], [-.70, -.50, -.50]], L: jar(.52, -.16, 0), jaw: [28, 0, 0] }, 's'],
       [.78, { hips: [2, -8, -2], chest: [18, 0, 3], look: [16, 8, 0], root: [-.02, -.14, 0], R: { to: [-.08, .02, .36], pole: [-.9, -.2, .2], h: [-.70, -.50, .40] }, L: NEST, jaw: [2, 0, 0] }],
       [.94, { chest: [14, -6, 0], look: [4, 0, 0], root: [0, -.10, 0], R: LOW }]]),
-    // he holds it up before his eyes, straight as a post for once, fills himself, and breathes on the glass as one breathes on a window: once, long, and it is white
+    // he takes it out to his left side, fills himself, bends down over the lid with the mace gone back behind him for a counterweight, and breathes on it as one breathes on a window: once, long, from one rim to the other, and it is white
     'Frost Sage': sl(1.26, [[.21, 'whoosh'], [.42, 'cast']], [
-      [.19, { hips: [-5, -14, 0], chest: [-14, -18, 0], look: [-4, 4, 0], root: [-.02, .03, -.07], kL: [.04, 0, .12], kR: [.05, 0, -.14], L: { to: [.18, .10, .50], pole: [.9, -.6, 0], h: [0, .3, .95] }, R: LOW }],
-      [.33, { hips: [-7, -14, 0], chest: [-22, -18, 0], look: [-8, 4, 0], root: [-.02, .05, -.10], L: { to: [.18, .13, .52], pole: [.9, -.6, 0], h: [0, .3, .95] }, R: [[-.80, -.56, -.10], [-.70, -.70, .10], [-.60, -.70, .40]] }, 's'],
-      [.43, { hips: [2, -10, 0], chest: [6, -8, 0], look: [6, 8, 0], root: [0, -.03, .05], kL: [.04, 0, .22], L: { to: [.16, .12, .60], pole: [.9, -.6, 0], h: [0, .3, .95] }, jaw: [16, 0, 0] }, 's'],
-      [.62, { hips: [4, -4, 0], chest: [12, 6, 0], look: [8, 14, 0], root: [.02, -.06, .08], L: { to: [.22, .10, .58], pole: [.9, -.6, 0], h: [0, .3, .95] }, jaw: [18, 0, 0] }, 's'],
-      [.80, { hips: [5, -14, 0], chest: [16, -22, 0], look: [8, -6, 0], root: [-.02, -.09, .08], L: { to: [.06, .10, .58], pole: [.9, -.6, 0], h: [0, .3, .95] }, jaw: [14, 0, 0] }, 's'],
-      [1.00, { hips: [-2, -10, -2], chest: [0, -12, 4], look: [-6, 0, 6], root: [-.02, -.04, 0], kL: [.03, 0, .12], L: jar(.32, -.14, .42), R: LOW, jaw: [0, 0, 0] }, 's'],
+      [.19, { hips: [-4, -8, 0], chest: [-12, -4, -3], look: [-10, 10, 0], root: [-.02, .02, -.07], kL: [.05, 0, .14], kR: [.05, 0, -.14], L: jar(.38, -.30, .28), R: LOW }],
+      [.32, { hips: [-7, -4, 0], chest: [-20, 6, -5], look: [-18, 20, -4], root: [-.02, .05, -.10], L: jar(.38, -.28, .34), R: [[-.80, -.56, -.10], [-.70, -.70, .10], [-.60, -.70, .40]] }, 's'],
+      [.43, { hips: [10, 4, 0], chest: [32, 14, 6], look: [30, 22, 4], root: [.02, -.18, .06], kL: [.06, 0, .26], kR: [.06, 0, -.16], L: jar(.32, -.36, .46), R: DRAG, jaw: [16, 0, 0] }, 's'],
+      [.62, { hips: [12, 8, 2], chest: [38, 22, 9], look: [34, 34, 8], root: [.03, -.23, .08], L: jar(.38, -.38, .44), jaw: [20, 0, 0] }, 's'],
+      [.82, { hips: [10, -2, 0], chest: [34, 4, 4], look: [32, 10, -4], root: [.01, -.19, .08], L: jar(.26, -.36, .50), jaw: [14, 0, 0] }, 's'],
+      [1.00, { hips: [-2, -10, -2], chest: [0, -12, 4], look: [-6, 0, 6], root: [-.02, -.04, 0], kL: [.03, 0, .12], kR: [.05, 0, -.12], L: jar(.36, -.24, .40), R: LOW, jaw: [0, 0, 0] }, 's'],
       [1.13, { hips: [1, -8, 0], chest: [12, -8, 0], look: [0, 0, 0], root: [0, -.10, 0], L: NEST }, 's']]),
     // he has learned to use a fork: he stabs, looks at it, and puts it in whole
     'Cannibalize': sl(1.16, [[.20, 'whoosh'], [.40, 'cast']], [
@@ -361,11 +361,13 @@ export default {
       [.40, { hips: [10, -8, 0], chest: [38, -6, 0], look: [18, 0, 0], root: [0, -.34, .14], R: { to: [-.04, -.30, .40], pole: [-.9, -.2, 0], h: [.90, 0, .40] }, L: { to: [.18, -.28, .38], pole: [.9, -.2, 0], h: [0, .3, .95] }, jaw: [0, 0, 0] }, 's'],
       ...[[.49, 1], [.57, -1], [.65, 1], [.73, -1]].map(([t, r]) => [t, { hips: [r > 0 ? -2 : 6, -8, 0], chest: [r > 0 ? 10 : 24, -8, r * 3], look: [r > 0 ? -8 : 12, 0, -r * 4], root: [0, r > 0 ? -.10 : -.20, .06] }, 's']),
       [.82, { hips: [2, -8, 0], chest: [14, -8, 0], look: [2, 0, 0], root: [0, -.12, .02], kL: [.03, 0, .16], kR: [.05, 0, -.10], R: LOW, L: NEST }, 's']]),
-    // chin on the jar, arms round it, and over: once round over the neck and the back like a barrel down cellar steps, and out of it on to his feet and on
-    'Rolling Blob': act('plain/falling-to-roll', [[0, .15], [.09, .26], [.24, .62], [.38, .95], [.54, 1.16], [.82, 1.56]], [[.08, 'whoosh'], [.24, 'hit']], { full: true, fade: .06, keys: [
-      [.08, { aL: [.34, -.60, .72], fL: [-.40, -.10, .90], aR: [.40, -.60, .70], fR: [-.60, -.20, .76], hR: [-.60, -.66, .44], chest: [16, 0, 0], neck: [16, 0, 0] }],
-      [.38, { aL: [.34, -.60, .72], fL: [-.40, -.10, .90], aR: [.40, -.60, .70], fR: [-.60, -.20, .76], hR: [-.60, -.66, .44], chest: [14, 0, 0], neck: [14, 0, 0] }, 'l'],
-      [.56, { aL: [.50, -.70, .40], fL: [-.10, 0, .99], aR: [.70, -.66, .10], fR: [.50, -.80, .30], hR: [.50, -.60, .60], chest: [10, 0, 0] }, 's']] }),
+    // chin on the jar, arms round it, and over: once round over the neck and the back like a barrel down cellar steps, and out of it on to his feet, head up first and the rest of him square behind it
+    'Rolling Blob': act('plain/falling-to-roll', [[0, .15], [.09, .26], [.24, .62], [.38, .95], [.54, 1.16], [.84, 1.56]], [[.08, 'whoosh'], [.24, 'hit']], { full: true, fade: .06, home: .60, late: { hips: .52, spine: .50, chest: .48, neck: .42, head: .40 }, keys: [
+      [.08, { aL: [.34, -.60, .72], fL: [-.40, -.10, .90], aR: [.40, -.60, .70], fR: [-.60, -.20, .76], hR: [-.60, -.66, .44] }],
+      [.38, { aL: [.34, -.60, .72], fL: [-.40, -.10, .90], aR: [.40, -.60, .70], fR: [-.60, -.20, .76], hR: [-.60, -.66, .44] }, 'l'],
+      [.46, { hips: [14, 0, 0], spine: [6, 0, 0], chest: [8, 0, 0], neck: [-10, 0, 0], head: [-14, 0, 0] }],
+      [.56, { aL: [.50, -.70, .40], fL: [-.10, 0, .99], aR: [.70, -.66, .10], fR: [.60, -.74, .30], hR: [.56, -.50, .66] }, 's'],
+      [.74, { hips: [4, 0, 0], spine: [2, 0, 0], chest: [4, 0, 0], neck: [-4, 0, 0], head: [-6, 0, 0] }, 's']] }),
     // he winds himself round it, small, smaller, shaking; and every point he has ever swallowed goes out through his front at once: the chest bursts forward and up, the arms are blown away behind his back, and he is stood on his toes by it
     'Spike Mutation': sl(1.00, [[.18, 'whoosh'], [.36, 'cast']], [
       [.17, { hips: [14, -8, 0], chest: [54, -10, 0], look: [50, 0, 0], root: [0, -.46, -.04], kL: [.02, 0, .04], kR: [.03, 0, -.06], R: { to: [-.12, -.34, .26], pole: [-.9, -.3, -.2], h: [-.60, -.76, -.16] }, L: { to: [.14, -.34, .28], pole: [.8, -.4, .3], h: [0, .3, .95] } }],
@@ -441,13 +443,13 @@ export default {
       [.52, { hips: [6, -12, 3], chest: [26, -14, -6], look: [-2, 0, 6], root: [.02, -.32, -.30], kL: [.10, 0, .02], kR: [.11, 0, -.46], R: [[-.86, -.30, .40], [-.74, -.40, .54], [-.60, -.40, .70]], L: jar(.44, -.28, .14) }, 's'],
       [.68, { hips: [2, -8, -2], chest: [16, -8, 5], look: [0, 0, -5], root: [-.02, -.18, -.22], kR: [.09, 0, -.36] }, 's'],
       [.84, { hips: [1, -8, 0], chest: [12, -8, 0], look: [0, 0, 0], root: [0, -.11, -.08], kL: [.04, 0, .08], kR: [.06, 0, -.18], R: LOW, L: NEST }]]),
-    // he draws it first: the head of the mace scrapes a half circle over the floor, from behind the left boot round to the right; then he gets both hands under it and heaves it up in front of him as one heaves a gate off its hinges, to the chest and no further, and sets his shoulder against it
+    // he draws it first: the head of the mace scrapes a half circle over the floor, from behind the left boot round to the right; then he heaves the bar up in front of him as one heaves a gate off its hinges, the jar well out at his left side, and sets the bar and the shoulder behind it against the wall, again and again
     'Jelly Rampart': sl(1.34, [[.21, 'whoosh'], [.42, 'cast']], [
-      [.14, { hips: [14, 18, 0], chest: [46, 40, 0], look: [20, 0, 0], root: [.06, -.42, 0], kL: [.14, 0, .12], kR: [.12, 0, -.12], R: [[.10, -.60, .80], [.40, -.70, .60], [.60, -.56, .56]], L: jar(.46, -.30, .02) }],
+      [.14, { hips: [14, 18, 0], chest: [46, 40, 0], look: [20, 0, 0], root: [.06, -.42, 0], kL: [.14, 0, .12], kR: [.12, 0, -.12], R: [[.10, -.60, .80], [.40, -.70, .60], [.60, -.56, .56]], L: jar(.50, -.30, -.02) }],
       [.29, { hips: [18, -14, 0], chest: [54, -28, 0], look: [16, 0, 0], root: [-.06, -.50, .02], kL: [.16, 0, .16], kR: [.18, 0, -.12], R: [[-.60, -.60, .52], [-.70, -.60, .40], [-.76, -.50, .40]] }, 'l'],
-      [.35, { hips: [20, -10, 0], chest: [58, -16, 0], look: [14, 0, 0], root: [0, -.56, .06], R: { to: [-.28, -.48, .44], pole: [-.9, .2, -.2], h: [.96, -.10, .20] }, L: { to: [.34, -.48, .40], pole: [.9, .2, -.2], h: [0, .3, .95] } }, 'l'],
-      [.47, { hips: [-3, -8, 0], chest: [-8, -8, 0], look: [-4, 0, 0], root: [0, -.10, -.04], R: { to: [-.32, -.10, .52], pole: [-.9, .1, 0], h: [.96, .06, .20] }, L: { to: [.36, -.12, .50], pole: [.9, .1, 0], h: [0, .3, .95] } }, 's'],
-      ...[[.62, 1], [.74, -1], [.86, 1], [.96, -1]].map(([t, r]) => [t, { hips: [r > 0 ? 14 : 8, -24, 0], chest: [r > 0 ? 34 : 24, -44, r * 3], look: [0, 0, r * 4], root: [r * .02, r > 0 ? -.40 : -.30, r > 0 ? .16 : .08], kL: [.10, 0, .40], kR: [.12, .04, -.36], R: { to: [-.26, -.16, r > 0 ? .50 : .44], pole: [-.9, .1, 0], h: [.80, .50, .20] }, L: { to: [.30, -.18, r > 0 ? .50 : .44], pole: [.9, .1, 0], h: [0, .3, .95] } }, 's']),
+      [.35, { hips: [20, -10, 0], chest: [56, -10, 0], look: [14, 0, 0], root: [0, -.56, .06], R: { to: [-.32, -.46, .50], pole: [-.9, .2, -.2], h: [.90, -.10, .42] }, L: jar(.52, -.40, .10) }, 'l'],
+      [.47, { hips: [-3, -8, 0], chest: [-8, -6, 0], look: [-4, 0, 0], root: [0, -.10, -.04], R: { to: [-.34, -.10, .50], pole: [-.9, .1, 0], h: [.90, .22, .38] }, L: jar(.54, -.32, .14) }, 's'],
+      ...[[.62, 1], [.74, -1], [.86, 1], [.96, -1]].map(([t, r]) => [t, { hips: [r > 0 ? 14 : 8, -18, 0], chest: [r > 0 ? 32 : 20, -26, r * 3], look: [0, 0, r * 4], root: [r * .02, r > 0 ? -.40 : -.28, r > 0 ? .18 : .06], kL: [.10, 0, .40], kR: [.12, .04, -.36], R: { to: [-.34, -.16, r > 0 ? .52 : .42], pole: [-.9, .1, 0], h: [.86, .36, .38] }, L: jar(.54, -.36, r > 0 ? .18 : .10) }, 's']),
       [1.14, { hips: [2, -8, 0], chest: [14, -8, 0], look: [0, 0, 0], root: [0, -.14, 0], kL: [.05, 0, .12], kR: [.06, 0, -.12], R: LOW, L: NEST }, 's']], { full: true }),
     // it rains what lived here first: he rings for it, up on his toes at the rope, and hangs his whole weight on it
     'Primeval Downpour': sl(1.24, [[.23, 'whoosh'], [.44, 'hit']], [

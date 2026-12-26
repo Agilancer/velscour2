@@ -16,7 +16,7 @@ export const SIEGEFOES = {
   uc_priest: foe('Chaplain of the Unburied', 210, 12, .5, 1.8, 60, 'choir', { keeps: 5, blood: .7, glow: ['cold', .4] }, [strike('raise', 0, 30, 2.8, 'raise', { n: 4 }), blow('atk', 2, 100, 2.6, { knock: 6 })]),
   uc_rider: foe('Dead Rider', 135, 15, .72, 4.6, 40, 'iron', { heavy: 1, runs: 1, blood: 1.4 }, [strike('ride', 3.2, 17, 2.6, 'ride', { l: 15, w: 1.0, v: 14 }), blow('atk', 2.4, 120, 1.9, { knock: 6 })]),
   uc_quiet: foe('The Quiet One', 260, 1, .42, 1.55, 90, 'whisper', { blood: .4, glow: ['cold', .5] }, [strike('knock', 0, 1.4, 1.2, 'knock', {})]),
-  uc_marshal: foe('The Split-Plate Marshal', 2750, 29, 1.15, 2.3, 820, 'iron', { title: 'Cut in half at the first siege', boss: 1, heavy: 9, blood: 2.2, glow: ['fire', .4] }, [
+  uc_marshal: foe('The Split-Plate Marshal', 2400, 27, 1.15, 2.3, 820, 'iron', { title: 'Cut in half at the first siege', boss: 1, heavy: 9, blood: 2.2, glow: ['fire', .4] }, [
     strike('spring', 2, 13, 5.2, 'spring', { r: 1.9 }, { below: .33 }), strike('flay', 0, 4, 6.5, 'flay', { n: 5, r: 3.1 }, { below: .33 }),
     strike('close', 0, 3.8, 9, 'close', { r: 4, arc: 110 }, { below: .66 }), strike('plant', 0, 16, 40, 'plant', {}, { below: .66 }),
     strike('volley', 0, 16, 13, 'volley', { r: 1.12, wait: 1.35 }), strike('ram', 2, 16, 10.5, 'ram', { w: 1.35, wait: 1.15, l: 13 }), blow('atk2', 4.6, 170, 4.2, { knock: 6 }), blow('atk', 4.4, 120, 2.6, { knock: 5, bleed: true })]),

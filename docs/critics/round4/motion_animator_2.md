@@ -43,3 +43,41 @@ Works: the lantern hangs from the fingers in every blow, hurt and skill now, it 
 6. [should] Withering Hex 0.40 to 0.59 and Raven Familiar 0.55 to 0.70 end with the staff slanting across her own chest and chin and stop there; Blood Hex has it 8 cm from the face at 0.25 → staff to the outside, last .12 s towards the stance.
 7. [should] run: feet slip by 0.17 m/s, and the staff points its foot at the enemy like a lance with the crook behind → stride 3 % longer; staff trailing or upright in the crook of the arm.
 
+### arcane_sorcerer: 8 APPROVE
+Works: the wand draws long clean arcs, the orb hand always has its own task; swing3 now rises on the toes (0.18 to 0.26) and falls into the knees at 0.34, real weight; swing2 bends the whole body over the wand; hurts throw head and arms first and the feet stay put; walk and run stand on the floor without any slip; the death staggers, sits down on the heels, loses the wand and goes over backwards to lie flat, the coat corner no longer stands like a tent (cured).
+1. [should] Accretion Disk 0.31 to 0.57: a turn that stops half way: at the hit (0.36) he shows the enemy his back and the clip ends there, the way back is left to the blend → full 360° of hips, 0.10 to 0.50, hit when the face comes round, last .12 s in the stance.
+2. [should] Zodiac Wheel 0.29 to 0.62 is Celestial Mirror 0.33 to 0.72 again: wand up beside the shoulder, same step, both hands folded with the orb before the face, only the wind-up differs → Zodiac Wheel: arms out wide, wand drawing one large circle over the head, hips turning with it.
+3. [should] Moonfall and Ursa Major are twins (arms in a V 0.17 to 0.53, squat at 0.78, both 1.24 s), Cosmic Ascension 0.38 to 0.73 and Big Bang 0.47 to 0.79 nearly so → Ursa Major: one fist drawn up from the floor with a step, body leaning back; Big Bang: from a ball (knees 60°, chin on the chest) to a star.
+4. [should] swing1 0.17 to 0.33: STILL the wand flies 70 to 110° past the enemy to his right and stays there, and cast 0.28 to 0.41 is the same idea (wand up, orb forward), so two of the four commonest deeds look alike → swing1: the wand's tip stops on the line to the enemy at 0.17, chest 25° less turned, front foot 15 cm forward.
+5. [should] Constellation 0.29 to 0.56: head and chest look 70° away from the enemy at the hit → neck back to the target, chest 30°.
+6. [should] run: both arms stand stretched out before and behind like a fencer's for the whole round, only the chest moves them → elbows 30° more bent, wand hand 15 cm up and down with the step, orb arriving 0.04 s late.
+7. [should] die 1.12 to the end: the orb lies inside the left upper arm → it leaves the hand at 0.95 and rolls 30 cm away from the palm; Neutron Star 0.47 to 0.73: the ring of moons cuts through the bent head → give its bone 60 % of the neck's bend.
+
+### bard: 8 APPROVE
+Works: the pale sash hangs and swings with the thighs now, 25 to 30° at the most in walk and run (the old "must" is cured); the left hand sits on the neck of the lute with the head beyond it (cured); he walks and runs playing, feet stand without slip; swing1 strikes from over the shoulder and bows into the chord, swing3 drops on both knees at 0.29, throws the arm up and gets up again: the best blow of the group; the hurts double him over or throw the head back; a death on a stage, both arms up at 0.86, then flat, the lute beside him.
+1. [should] nine skills live in two poses. Fist up beside the head, feet in the stance: Ballad of Valor 0.40 to 0.88, Chorus of Spirits 0.39 to 0.75, Backup Singers 0.28 to 0.52, Rock Legend 0.42 to 0.78. Right arm stretched out sideways, hand at eye height: Magnum Opus 0.38 to 0.85, Echo 0.38 to 0.65, Mirror Images 0.38 to 0.85, Dancing Notes 0.41 to 0.68, Mic Drop 0.14 to 0.68 → keep one of each; Chorus: lute held up with both hands; Backup Singers: beckons over the left and the right shoulder with half a turn; Rock Legend: on the knees or one foot up on a box; Echo: hand behind the ear, leaning in; Magnum Opus: the full bow of a conductor, both arms.
+2. [should] Mic Drop 0.30 to 0.68: only the fingers open; from the game's camera he stands .5 s with his arm out and nothing drops → the arm snaps 40 cm down at 0.36, the shoulder goes with it, he turns 60° away.
+3. [should] throw 0.22 to 0.33: the right arm flies 90° past the enemy to his right and back → the open hand ends on the line to the enemy, chest 40° less turned.
+4. [should] die 1.12: STILL the cape lies over chest and head like a tent while he lands on his back → pin the cape's bones under the back from 0.95 (limit: not in front of the shoulder line).
+5. [should] Bright Note 0.14 to 0.20: right thigh and shin turn 76° within one frame, the leg jumps into the new stance → foot off the floor at 0.12, down at 0.22, the turn spread over six frames.
+6. [should] Bladestorm Waltz, the whole 3.8 s: the game turns him, but the feet stay side by side in the stance, a figure on a turntable → a crossing step on every "one", 25 cm, heel up on two and three.
+7. [should] run: the trunk stands upright at 5.3 m/s and the right hand hangs with a bent wrist before the lute (0.12 to 0.29) → 8 to 10° of lean from the hips, wrist straight, fingers on the strings.
+8. [should] swing2 and cast, both feet nailed down, and both end with the right arm up → cast: front foot 20 cm forward at 0.20, the hand opens to the enemy at chest height.
+
+## Across all of them
+1. Summons, blessings and songs stop in one common picture, arms spread or one arm up: totem_master 2, carrion_witch 4, arcane_sorcerer 4, bard 9 skills. The wind-ups are different, the held poses are not, and the held pose is what is seen → give every skill its own held silhouette: height of the hips, turn of the hips, where the hands end; two skills of one hero must differ in two of the three.
+2. The legs watch: in most casts and in several plain blows both feet stay in the stance and only the arms work → at least one weight shift of 8 cm or a step of 20 cm before the hit.
+3. The spare direction: weapon or hand flies 60 to 110° past the enemy and rests there (dragoon Twin Thrust, arcane_sorcerer swing1, bard throw, totem_master Thunderroot) → the tip stops on the line for .06 s, the rest goes into the elbow.
+4. Held poses without any motion for .32 to .40 s: lancer five, totem_master four, dragoon two → 2 to 3° of chest, 1.5 cm of hips, cloth and head late.
+5. Clips that end in the pose and leave the way back to the blend: dragoon Sunfall Lance, arcane_sorcerer Accretion Disk, carrion_witch Withering Hex and Raven Familiar → the last .12 s go back to the stance.
+6. What is carried in the run: the long weapons of lancer and dragoon wag or stand on a stretched arm, the sorcerer's arms are fixed before and behind; only the totem_master's pole is carried by the body → elbow at the ribs, shaft under the arm.
+7. Things and cloth in the death: lantern through the floor (carrion_witch 0.60), orb in the arm (arcane_sorcerer), cape over the head (bard 1.12), skirt through the shield (lancer 0.07) → one common rule: from the first touch of the floor everything held has a floor limit and lets go of the hand.
+8. Feet: arcane_sorcerer, bard and dragoon stand; lancer 0.25, carrion_witch 0.17 and totem_master 0.10 m/s still slip in the run.
+
+## Alike
+- bard: Ballad of Valor / Chorus of Spirits / Backup Singers / Rock Legend; Magnum Opus / Echo / Mirror Images / Dancing Notes / Mic Drop.
+- arcane_sorcerer: Celestial Mirror / Zodiac Wheel (the same from the hit on); Moonfall / Ursa Major; Cosmic Ascension / Big Bang; swing1 / cast.
+- carrion_witch: Locust Swarm / Night Wings / Unkindness / Nevermore.
+- totem_master: Avatar of Storms / Astral Ascendance; Elemental Totem / Earthbind Totem / Stoneclaw Totem.
+- lancer: Bread and Banner / Knights of the Round / Spear Rain.
+- dragoon: Spiral Lance / Gungnir (the held end).

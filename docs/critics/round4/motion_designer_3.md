@@ -40,3 +40,42 @@ Works: the left wrist is whole now from every side (the bracer goes on into the 
 6. [should] Flame Wave and Inferno Beam, swing1 and Chain Lightning 0.23: four times the same lunge (staff pointing low, book held out behind) → Inferno Beam with both hands on the staff, book on the belt or under the arm.
 7. [should] hurtR 0.12 to 0.23, guard 0.12 to 0.27: the star ring goes through the chin → staff 12 cm further from the body.
 Skills: senseless by the wrong end: Lightning Bolt, Glacial Spike, Prism Bolt, Meteor, Singularity Lens. Frozen or broken: none. Good: Fire Wall, Combustion, Static Field, Spectral Blades (a real sequence of three), Teleport, Ice Wall.
+
+### necromancer: 7 REJECT
+Works: the three old musts are cured: left wrist is whole from the side and from behind, the skull sits on the spread fingers and stays there until it rolls out of the hand in the fall, the stiff coat strip ahead of the hip is gone; bent back and bent knees are an outline nobody else has; both arms go up to full height without tearing the shoulder (Revive); swing1, swing2, swing3 are three different blows; die is the best of the six (he sinks round the skull, bone and skull roll away).
+1. [must] seven pairs of skills hold one and the same pose from the hit on: Blood Nova 0.36 to 0.62 = Poison Nova 0.39 to 0.69 (arms like a cross); Revive 0.48 to 0.74 = Pyre Inquisitor 0.42 to 0.72; Skeletal Mage 0.38 to 0.82 = Skeletal Stormcaller 0.38 to 0.82; Bone Prison 0.40 to 0.86 = Army of the Dead 0.57 to 1.22; Coffin Guard 0.45 to 0.79 = Grave Warband 0.52 to 0.90; Dark Pact 0.37 to 0.80 = Pestilence Aura 0.43 to 0.84; Bone Spirit 0.36 to 0.62 = Decrepify 0.40 to 0.70. Only the wind-up differs, and that is over in 0.3 s → keep the first of each pair, new hit and hold for the second: Poison Nova: bent double, skull held low, mouth open, arms back; Pyre Inquisitor: bone drawn down the breast like a blade, skull before the belly; Stormcaller: skull (not bone) up, bone pointing to the ground; Army of the Dead: both knees on the ground, both fists down, head thrown back at 0.8; Grave Warband: bone stamped down upright, skull swung out over the field; Pestilence Aura: standing, skull turned round the body in a circle; Decrepify: bone finger pointed, left hand closing slowly.
+2. [should] stance, walk and run from the game camera: STILL the head hangs so far forward that only the bald top is seen, from five of eight sides a ball without a face → 15 to 20 degrees up in neck and head, the bend stays in the upper back.
+3. [should] Mend Bones 0.42 to 0.61, Corpse Explosion 0.38 to 0.49, Chained Jailer 0.52 to 0.76: the skull is held flat before his own face for .2 to .3 s, two heads in one → skull 20 cm to the left or at breast height.
+4. [should] walk side 0.00 to 0.18 and 0.46, walk back 0.28 and 0.37, run front 0.17: flakes of the back flap hang on nothing (a dark one at the hollow of the knee, a long one beside the right hip) → bind them to the strip next to them or cut them out.
+5. [should] run, front 0.12 to 0.23: the skull is carried before chin and mouth in every step → left hand 15 cm lower and out over the hip.
+6. [should] guard 0.12 to 0.31: the bone lies level behind brow and ear, in the front view it goes in at one side of the head and comes out at the other → fist 15 cm ahead of the face, bone before the brow.
+7. [should] Raise Skeleton 0.40 to 0.63 and Skeletal Reaver 0.42 to 0.61: the same deep crouch, bone low on the right → Reaver on one knee, body turned away, bone behind him like a scythe.
+Skills: twins see point 1 (fourteen of thirty-five). Frozen, broken or senseless: none. Good: Blood Drain, Unholy Command, Summon Golem, Doom, Lich Form, Reaper King.
+
+### vampire: 8 APPROVE
+Works: the cleanest body of the six: shoulders, elbows and both wrists hold their form from every side, sleeve and glove meet without a gap, fist closed round the stem of the goblet and round the grip; upright, narrow, long steps: nobody else walks like that; the old points are cured: right arm swings in the run, coat tails stay below the hip, swing1 is a real lunge, swing2 turns the trunk, swing3 goes on through a deep step and not on one leg, he lies flat with the face seen, sword and goblet leave the hands.
+1. [should] Waltz 0.36 to 2.24: one stiff pose for 1.9 s with both feet flat side by side, while the game turns the whole figure: a doll on a turntable → two steps per turn (left foot crosses behind, weight on the ball), sword hand 15 cm up and down once per turn, trunk 10 degrees into the turn.
+2. [should] Exsanguinate 0.38 to 0.55 and Undying 0.47 to 0.69: the same salute (sword upright before the face, goblet against the hilt), only the step differs → Undying: goblet to the mouth, head back, sword arm hanging down behind; it is a heal, let him drink.
+3. [should] Eclipse of the House 0.36 to 0.56 and Mist Step 0.25 to 0.53: the sword hand is behind the back, the blade comes out in front at the breast: seen from his left he is run through by his own sword → hand 20 cm further out from the hip, or blade along the back, point down.
+4. [should] die 0.92 to 1.21: from upright, both feet standing, to flat on the side in .29 s, like a felled board → 0.15 s more, right knee gives way first, hip lands before the shoulder.
+5. [should] cast 0.31 to 0.44: the goblet stands before the whole face in the front view → 15 cm to the left, rim at the height of the chin.
+6. [should] STILL the last hand's breadth of the blade bends round like the crook of a walking stick, in stance, walk and guard 0.17 the first thing one sees of the outline → straighten the tip (bend at most 15 degrees).
+7. [should] stance, walk front and back: single flakes hang free beside the right knee and at the hem on the left → bind or cut out.
+Skills: Waltz frozen (point 1), Exsanguinate and Undying near twins (point 2); the same wind-up opens Eclipse of the House and Thick Blood (0.09 to 0.23) and Pool of Communion and Undying (0.10 to 0.26). Senseless or broken: none. Good: Pool of Communion, Last Supper, Silver Edge, Coffin Lid, Butcher of Angels, The Final Bow.
+
+## Across all of them
+1. Twins inside one class are the main fault of this round: death_knight (three holds), wizard (three pairs), necromancer (seven pairs). A skill has its own wind-up but takes its hit and hold from a small common stock. What one sees at game distance is the hit and the hold → the rule must be: no two skills of one hero share the pose from the hit to the end; a check by numbers can measure it (hands, head and hip at the hit and 0.15 s after it).
+2. Own weapon through or into own body: death_knight's great sword in his shoulder at rest, paladin's mace haft through the shield, dragon_knight's blade behind or through the shield in the skills, vampire's blade before the breast from a hand behind the back.
+3. The common clips do not know which end of the thing is the front: the wizard aims with the foot of the staff in five skills and in the throw.
+4. Things held before the face in a pose that is kept: Summon Hydra, Mend Bones, Corpse Explosion, Prism Breath, Fire Aura, cast of the vampire. In a wind-up it may pass; in a hold the head must be free.
+5. Loose flakes of cloth on threads between or beside the legs: paladin, death_knight, wizard, necromancer, vampire.
+6. Falls are now each hero's own, but two (dragon_knight 0.80 to 1.03, vampire 0.92 to 1.21) go from standing to flat too fast for their weight.
+7. Cured everywhere: wrists that shrank to a thread, hands beside the thing they hold (but for the dragon_knight's shield band), arms like boards in the run, coat tails flying to the shoulder, feet sliding.
+
+## Alike
+- Heroes among themselves: no pair. Each has its own stance, walk, run and fall.
+- death_knight: Anti-Magic Shell = Dancing Rune Weapon = Host of the Damned.
+- wizard: Glacial Spike = Prism Bolt; Frozen Orb = Prismatic Refractor; Meteor = Singularity Lens.
+- necromancer: Blood Nova = Poison Nova; Revive = Pyre Inquisitor; Skeletal Mage = Skeletal Stormcaller; Bone Prison = Army of the Dead; Coffin Guard = Grave Warband; Dark Pact = Pestilence Aura; Bone Spirit = Decrepify.
+- vampire: Exsanguinate and Undying nearly.
+- Between classes the same stock shows too: Screech (vampire) = Blood Nova (necromancer); Bat Swarm (vampire) = Glacial Spike (wizard); Thralls (vampire) = Bone Prison (necromancer).

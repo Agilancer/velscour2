@@ -70,8 +70,8 @@ def v_birch_b(): return birch('v_birch_b', 317, 6.6, -.11, 1)
 def v_heather():
     """A cushion of it, gone over: violet that has started to be brown."""
     q = Heap(321); g = q.g
-    for i in range(3): x, z = (0, 0) if not i else (math.cos(i * 2.6) * .30, math.sin(i * 2.6) * .28); r = .34 - .06 * i; q.add(*field(lambda u, v: (x + math.cos(u * TAU) * r * math.sin(v * 1.57) * (1 + .18 * nz(u * 5, v * 3, i + 1.)), -.05 + .20 * r / .4 * math.cos(v * 1.57) ** .8, z + math.sin(u * TAU) * r * math.sin(v * 1.57) * (1 + .18 * nz(u * 5, v * 3, i + 4.))), 12, 5), 'twig')
-    q.fringe(lambda t: ((lambda a, r: ((math.cos(a) * r + (.18 if t > .5 else -.1), .15 * (1 - r * r * 3) + .01, math.sin(a) * r * .9), (math.cos(a) * r * 1.6, .4, math.sin(a) * r * 1.6)))(t * TAU * 11, g.random() ** .5 * .46)), 360, .24, 'heather', w=.012); tussock(q, (.34, 0, -.3), 14, .40); return q.bake('v_heather', dict(sat=.8, light=.95, blood=0, land=('dust', .03)), leafy=1, out=512)
+    for i in range(3): x, z = (0, 0) if not i else (math.cos(i * 2.6) * .30, math.sin(i * 2.6) * .28); r = .34 - .06 * i; q.add(*field(lambda u, v: (x + math.cos(u * TAU) * r * math.sin(v * 1.57) * (1 + .18 * nz(u * 5, v * 3, i + 1.)), -.06 + .13 * r / .4 * math.cos(v * 1.57) ** .8, z + math.sin(u * TAU) * r * math.sin(v * 1.57) * (1 + .18 * nz(u * 5, v * 3, i + 4.))), 12, 5), 'heather')
+    q.fringe(lambda t: ((lambda a, r: ((math.cos(a) * r + (.18 if t > .5 else -.1), .15 * (1 - r * r * 3) + .01, math.sin(a) * r * .9), (math.cos(a) * r * 1.6, .4, math.sin(a) * r * 1.6)))(t * TAU * 11, g.random() ** .5 * .46)), 440, .22, 'heather', w=.012); tussock(q, (.34, 0, -.3), 14, .40); return q.bake('v_heather', dict(sat=.8, light=.95, blood=0, land=('dust', .03)), leafy=1, out=512)
 @thing
 def v_bracken():
     """Ferns, the colour of a fox, broken over by the first frost."""

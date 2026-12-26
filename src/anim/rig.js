@@ -257,7 +257,7 @@ export class Rig {
     }
     if (this.holds) for (const h of this.holds) if (h.pull) this.draw(h, dt);
     if (this.fists) { this.wrist('R', true, dt); this.wrist('L', true, dt); }
-    if (this.shy) for (const h of this.shy) { this.clearFace(h, dt); this.roundHead(h, dt); if (this.fists) { this.wrist(h.s, false); this.aside(h); } }
+    if (this.shy) for (const h of this.shy) { this.clearFace(h, dt); this.roundHead(h, dt); if (this.fists) { this.wrist(h.s, false); this.aside(h); if (!this.holds?.some((x) => x.pull)) this.clearBody(h, dt); } }
     if (this.holds) for (const h of this.holds) this.hold(h, dt);
     if (this.fists && !(this.fell > .5) && !this.def.quad) for (const s of ['L', 'R']) if (!this.fists[s] && this.armR[s]) this.ease(s, .95, .56);
     if (this.palm) this.offer(this.palm, dt);
@@ -323,6 +323,17 @@ export class Rig {
       let n = N && Math.hypot(...N) > .5 ? off(N, u) : off(v, u), l = Math.hypot(...n); if (l < .05) { n = v; l = d || 1; } n = n.map((x) => x / l); const vn = dot(v, n), go = Math.sqrt(vn * vn + R * R - d * d) - vn, at = [0, 1, 2].map((i) => p[i] + u[i] * t - wp[a * 3 + i]), x = cross(at, n), xl = Math.hypot(...x); if (xl < .05) return;
       const q = Math.min(.55, go / xl) / 2, sn = Math.sin(q) / xl; T[20] = x[0] * sn; T[21] = x[1] * sn; T[22] = x[2] * sn; T[23] = Math.cos(q); for (let i = 0; i < 4; i++) T[24 + i] = wq[a * 4 + i]; qMul(wq, a * 4, T, 20, T, 24); qInvMul(lq, a * 4, wq, par[a] * 4, wq, a * 4); this.follow(a);
     }
+  }
+  /** Nor does a staff go through its own man: haft and butt end keep clear of trunk and thighs. The whole arm gives way from the shoulder by the few centimetres that are missing, so the wrist stays as it is; it begins a little before the body is touched. */
+  clearBody(h, dt) {
+    const { wp, wq, lq, par, id } = this, j = id['hand' + h.s], a = id['arm' + h.s]; if (!h.u || j === undefined || a === undefined || this.def.quad || this.chestI === undefined) return; const sz = this.tall / 1.8, G = h.g ||= [0, 0, 0], at = (i) => [wp[i * 3], wp[i * 3 + 1], wp[i * 3 + 2]], side = h.s === 'L' ? 1 : -1, w = [0, 0, 0];
+    if (!(this.fell > .1)) { qRot(T, 0, wq, j * 4, ...h.u); const u = [T[0], T[1], T[2]]; qRot(T, 0, wq, j * 4, ...h.p); const p = [0, 1, 2].map((i) => wp[j * 3 + i] + T[i]), S = at(a);
+      for (const [n0, n1, R, out, fore] of this.bulk ||= [['hips', 'neck', .135, 1, .5], ['thighL', 'shinL', .08, .6, .5], ['thighR', 'shinR', .08, .6, .5]]) {
+        const i0 = id[n0], i1 = id[n1]; if (i0 === undefined || i1 === undefined) continue; const A = at(i0), v = sub(at(i1), A), m = sub(p, A), B = dot(u, v), C = dot(v, v) || 1, D = dot(u, m), E = dot(v, m), den = C - B * B; let l = den > 1e-5 ? (B * E - C * D) / den : 0; const near = l > 0 ? .14 : -.14; l = clamp(l, -(h.back || 0), h.len); if (Math.abs(l) < .14) l = Math.abs(near) > (near > 0 ? h.len : h.back || 0) ? 0 : near; if (!l) continue;
+        const t = clamp((E + B * l) / C), e = [0, 1, 2].map((i) => m[i] + u[i] * l - v[i] * t), d = Math.hypot(...e), full = (R + .035) * sz; if (d >= full) { if (h.way) h.way[n0] = null; continue; }
+        qRot(T, 0, wq, this.chestI * 4, side * out, 0, fore); const old = h.way?.[n0], n = off([0, 1, 2].map((i) => e[i] + T[i] * .03 + (old ? old[i] * .05 : 0)), u), nl = Math.hypot(...n); if (nl < 1e-3) continue; for (let i = 0; i < 3; i++) n[i] /= nl; (h.way ||= {})[n0] = n;          // it goes out on the side it came from
+        const want = full * .98 - dot(e, n), x = cross([0, 1, 2].map((i) => p[i] + u[i] * l - S[i]), n), xl = Math.hypot(...x); if (want <= 0 || xl < .12) continue; const g = Math.min(.42, want / xl) * Math.min(1, (full - d) / (.035 * sz)) / xl; for (let i = 0; i < 3; i++) w[i] += x[i] * g; } }
+    const k = 1 - Math.exp(-(Math.hypot(...w) > Math.hypot(...G) ? 48 : 13) * dt); for (let i = 0; i < 3; i++) G[i] += (w[i] - G[i]) * k; const g = Math.min(.45, Math.hypot(...G)); if (g < .002) return; const n = unit(G), sn = Math.sin(g / 2); T[20] = n[0] * sn; T[21] = n[1] * sn; T[22] = n[2] * sn; T[23] = Math.cos(g / 2); for (let i = 0; i < 4; i++) T[24 + i] = wq[a * 4 + i]; qMul(wq, a * 4, T, 20, T, 24); qInvMul(lq, a * 4, wq, par[a] * 4, wq, a * 4); this.follow(a);
   }
   /** The open hand under something that hovers or rests on it: palm up, fingers forward, never bent further than a wrist goes. */
   offer(h, dt = 0) {

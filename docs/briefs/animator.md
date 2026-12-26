@@ -45,6 +45,7 @@ node tools/review/studio.mjs <class> <out> clips=leap,dash skills=0-11       # w
 $LOOK node tools/review/bench.mjs <out> <class> rows=hands,fists                # both hands from near by, and cut free of the body so that one sees the haft in the fist, standing, going and in the blows. LOOK AT THEM: broken wrists went unseen for four rounds
 node tools/tests/wrists.mjs <class>                                           # hands bent or wrung further than a hand goes: 0
 node tools/tests/hafts.mjs <class>; node tools/tests/fallen.mjs <class>        # weapon beside the fist: 0; head or things of the dead in the floor or under the body: 0
+node tools/tests/whips.mjs <class>; node tools/tests/elbows.mjs <class>; node tools/tests/inside.mjs <class>        # arms that flicker, elbows wrung to a thread, a weapon through his own body: 0
 node tools/tests/twins.mjs <class> [lim=13]                                   # skills that show the same picture from the hit on
 node tools/tests/faces.mjs <class> [all=1]                                    # without a browser, one second a hero: weapon in the face, hands that jump, poses that freeze
 ```

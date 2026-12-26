@@ -47,7 +47,7 @@ HUNG = drape(spine=(20, 0, -10), chest=(12, 0, -8), neck=(-24, 0, -14), head=(-2
 DRY = lambda c: c * [1.05, .92, .70]
 def bristle(c):
     """It was blue ice once: a hide of dark bristle, a hoary mane, tusks the colour of old piano keys."""
-    l = c @ np.array([.30, .59, .11]); w = np.clip((l - .52) / .25, 0, 1) * np.clip(1 - (c.max(-1) - c.min(-1)) * 3.2, 0, 1); d = l[..., None] ** 1.35 * [.80, .56, .36]; return d * (1 - w[..., None]) + (l[..., None] * [.86, .78, .60]) * w[..., None]
+    l = c @ np.array([.30, .59, .11]); w = np.clip((l - .52) / .25, 0, 1) * np.clip(1 - (c.max(-1) - c.min(-1)) * 3.2, 0, 1); d = (.055 + .945 * l[..., None] ** 1.35) * [.80, .56, .36]; return d * (1 - w[..., None]) + (l[..., None] * [.86, .78, .60]) * w[..., None]
 def standing(V):
     """It was cast in the middle of a stride: both forelegs brought under the shoulder, and the tail cut down from a dragon's to a dog's."""
     V = V.copy(); k = np.clip((.62 - V[:, 1]), 0, 1) * np.clip((V[:, 2] - .20) / .10, 0, 1) * np.clip(np.abs(V[:, 0]) / .05, 0, 1) * np.sign(V[:, 0]); V[:, 2] -= .29 * k; t = np.clip(-.36 - V[:, 2], 0, 9); V[:, 2] += t * .50; return V

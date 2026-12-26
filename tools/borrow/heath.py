@@ -22,7 +22,7 @@ def heath():
     return grass * (1 - k) + heather * k
 def fen():
     """Peat, and black water standing in it; moss the colour of old brass round the edge."""
-    a = pic('fen_1'); l = a @ LUM; n = blot(11, 60); w = step(n, .35, .62); rim = step(n, .02, .30) * (1 - w); peat = tint(a, (.030, .022, .018), (.225, .168, .108), .95); moss = tint(a, (.075, .062, .026), (.40, .335, .135), .9); c = peat * (1 - rim[..., None] * .75) + moss * rim[..., None] * .75; c = c * (1 - w[..., None]) + (np.array([.030, .029, .031]) + (l[..., None] - l.mean()) * .06) * w[..., None]
+    a = pic('fen_1'); l = a @ LUM; n = blot(11, 60); w = step(n, .85, 1.35) * .92; rim = step(n, .30, .95) * (1 - w) * (.55 + .45 * step(blot(12, 14), -.4, .8)); peat = tint(a, (.030, .022, .018), (.225, .168, .108), .95); moss = tint(a, (.060, .052, .026), (.285, .245, .120), .95); c = peat * (1 - rim[..., None] * .75) + moss * rim[..., None] * .75; c = c * (1 - w[..., None]) + (np.array([.030, .029, .031]) + (l[..., None] - l.mean()) * .06) * w[..., None]
     return np.clip(c, 0, 1), w
 def track():
     """The road nobody mends: gravel pressed into clay, the weeds coming up between."""

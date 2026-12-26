@@ -26,7 +26,8 @@ export const STRIKES = {
   /** Everywhere at once, but thinly. */
   ring: { warn(f, S, lead) { f.G.vfx.gather(f.x, 1.6 * f.scale, f.z, S.el, 1.4); }, go(f, S, H) { const G = f.G, n = S.n || 10; for (let w = 0; w < (S.waves || 1); w++) G.after(w * (S.gap || .42), () => { if (!live(f)) return; G.sound('shriek', f.x, f.z, .5); for (let i = 0; i < n; i++) shot(f, H, S, (i + w * .5) / n * TAU + (S.turn || 0) * w); }); } },
   /** A handful of them, spread. */
-  fan: { warn(f, S, lead) { f.G.vfx.gather(f.x, 1.5 * f.scale, f.z, S.el, .8); }, go(f, S, H, t) { const n = S.n || 3, a = at(f, t); for (let w = 0; w < (S.waves || 1); w++) f.G.after(w * .22, () => { if (live(f)) for (let i = 0; i < n; i++) shot(f, H, S, a + (n > 1 ? (i / (n - 1) - .5) * (S.arc || 40) * Math.PI / 180 : 0), .8); }); f.G.sound('shriek', f.x, f.z, .5); } },
+  // bolts so close together that all of them hit are worth less apiece
+  fan: { warn(f, S, lead) { f.G.vfx.gather(f.x, 1.5 * f.scale, f.z, S.el, .8); }, go(f, S, H, t) { const n = S.n || 3, a = at(f, t), k = .8 * Math.max(.38, Math.min(1, (S.arc || 40) / Math.max(1, n - 1) / 9)); for (let w = 0; w < (S.waves || 1); w++) f.G.after(w * .22, () => { if (live(f)) for (let i = 0; i < n; i++) shot(f, H, S, a + (n > 1 ? (i / (n - 1) - .5) * (S.arc || 40) * Math.PI / 180 : 0), k); }); f.G.sound('shriek', f.x, f.z, .5); } },
   /** Ground that is no longer yours to stand on. */
   zone: { warn(f, S, lead, t) { f.loop = [t.x + rnd(-.6, .6), t.z + rnd(-.6, .6)]; }, go(f, S, H) { const G = f.G, [x, z] = f.loop, el = S.el; spot(f, x, z, S.r, .7, mul(EL[el].c, .7)); G.after(.7, () => { G.vfx.nova(x, z, S.r, el, .6); if (S.prop) erupt(G, S.prop, x, z, S.s || .6, S.dur, .1); G.caster.patch(f, x, z, S.r, el, S.dur, H(.34, { el, m: S.m || {} })); }); } },
   /** More of them. */

@@ -1,5 +1,5 @@
 // Thornwick Motte: not a place to walk through but a night to stand through. A small stone castle on a mound, one good gate, a hundred people behind the hero's back.
-// NOT USED YET: nothing imports this file. The layout is done and checked; what is seen and what happens still has to be written (docs/briefs/siege_state.md).
+// Drawn by world/ramparts.js, played by live/siege.js; the design is docs/briefs/siege.md.
 // The castle has a frame of its own, turned an eighth towards the eye: u runs to the right of the picture, v towards the player, and the gate is at u = v = 0. So the
 // gate looks straight at us and what comes up the road comes straight down the picture, also on a phone held upright. `put(u, v)` says where that is in the world.
 // Numbers only, no graphics; gives the same kind of thing as gen.js `generate` and train.js `layTrain`.
@@ -16,8 +16,8 @@ export const HU = 16.6, DV = 25.6, GATE = 2.05, THICK = 2.6, WALK = 4.3, BARS = 
 export function rise(u, v) {
   const e = Math.max(0, -v - 6.5, Math.abs(u) - 22, v - 29.5); if (!e) return 0; const road = clamp((Math.abs(u) - 2.6) / 4), k = clamp(e / (18 - 5 * road)), s = k * k * (3 - 2 * k), far = Math.max(0, -v - 34); return -6.4 * s - .35 * Math.sin(u * .21 + v * .13) * s * road + Math.sin(u * .07 + 1.3) * .8 * clamp(far / 20) + far * .05;
 }
-/** Who has to be dressed in time. Stand-ins out of the lands before, until the Unburied Company has bodies of its own. */
-const COMPANY = [['casket_hand', 4, 6], ['grave_pike', 3, 4], ['tomb_shield', 1, 2], ['slag_bone', 3, 5], ['candle_lich', 1, 1], ['root_crawler', 3, 4], ['spine_lancer', 2, 3], ['night_wraith', 1, 1]].map((q) => ({ w: 0, of: [q] }));
+/** Who has to be dressed in time: the Unburied Company (data/siegefoes.js). None of them stands in the yard when the hero comes, so no pack has a weight. */
+const COMPANY = ['uc_footman', 'uc_pikeman', 'uc_pavise', 'uc_sapper', 'uc_drummer', 'uc_crossbow', 'uc_banner', 'uc_climber', 'uc_burning', 'uc_priest', 'uc_rider', 'uc_quiet'].map((k) => ({ w: 0, of: [[k, 1, 1]] }));
 export const MOTTE = { name: 'motte', floors: ['cobble', 'mud', 'flags'], scale: [3.4, 4, 3], brick: 'ashlar', bright: 1.5, bump: 1, mote: [1.2, .55, .16], packs: COMPANY, lamps: LAMPS, glow: {}, rooms: [], walls: [], posts: [], open: { earth: () => 0 }, inlay: () => 0, earth: () => 0 };
 /** The assaults of a night, and when each may come: [earliest, latest place in the order]. */
 export const TIMES = { ram: [0, 2], ladders: [0, 4], breach: [2, 5], stones: [1, 5], well: [1, 5], priest: [3, 6], charge: [4, 6], quiet: [2, 5] };
@@ -48,7 +48,8 @@ export function laySiege(seed = 1, plan = {}) {
   const c = put(0, 11), room = { id: 0, kind: 'yard', x: Math.floor(c.x / U) - 4, y: Math.floor(c.z / U) - 4, w: 9, h: 9, cx: c.x, cz: c.z, role: 'start', links: [], depth: 0, name: 'The Yard' }, field = { ...room, id: 1, kind: 'field', role: 'boss', links: [room], depth: 1, name: 'The Field', cx: 1e5, cz: 1e5 }; room.links.push(field);       // the guardian's room is out of reach on purpose: the night brings him, not the hero's feet
   let order = plan.order; if (!order) for (let t = 0; t < 4000 && !order; t++) { const O = r.shuffle(Object.keys(TIMES)).slice(0, plan.many || 7); if (O.every((k, i) => i >= TIMES[k][0] && i <= TIMES[k][1])) order = O; }
   const spots = { post, door: at(door.u, door.v), well: at(well.u + m * .2, well.v - 1.9), gate: { ...put(0, BARS), r: .5 }, hole: at(breach.u, 2.4), out: put(0, -21), end: at(0, 13), hatch: put(stair.u, stair.v) }, ground = (x, z) => { const { u, v } = back(x, z); return v > -30 && Math.abs(u) < 26; };
-  return { kit, seed, W, H, U, tile, at: T, floor: (i, j) => T(i, j) >= 0, land: () => false, roads: [], open: true, scenery: [], rooms: [room, field], walls: [], posts: [], fronts: [], props, lights, marks: [], zones, chests: [], breaks, packs: [], start, end: spots.end, boss: { ...field }, nav, reach, path: [room], length: reach[nav.i(post.x, post.z)], ground, siege: { m, breach, fallen, ladders, well, chapel, door, stair, works, beds, pot, order, spots, weather: r.pick(['mist', 'rain', 'snow']), inside, way, road } };
+  const weather = r.pick(['mist', 'rain', 'snow']);
+  return { kit, seed, W, H, U, tile, at: T, sky: { mist: 'mist', rain: 'storm', snow: 'snow' }[weather], floor: (i, j) => T(i, j) >= 0, land: () => false, roads: [], open: true, scenery: [], rooms: [room, field], walls: [], posts: [], fronts: [], props, lights, marks: [], zones, chests: [], breaks, packs: [], start, end: spots.end, boss: { ...field }, nav, reach, path: [room], length: reach[nav.i(post.x, post.z)], ground, siege: { m, breach, fallen, ladders, well, chapel, door, stair, works, beds, pot, order, spots, weather, inside, way, road } };
 }
 /** The hole in the wall is there, or it is not. */
 export function open(nav, breach, on) { for (const i of breach.cells) nav.g[i] = on ? 1 : 0; widen(nav); }

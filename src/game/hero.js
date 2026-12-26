@@ -89,6 +89,7 @@ export class Hero extends Unit {
     const G = this.G, s = this.save; if (this.hp < this.hpMax * .42) this.flask(); if (this.busy > 0 && !(this.whirl > 0)) return null;
     // out of the way of what is about to land
     const D = G.danger(this.x, this.z, .5); if (D && this.safe <= 0 && D.left < .95 && D.left > .05) { const w = this.aside(D); if (w) { this.dodging = .25; return w; } }
+    const C = G.siege?.call(this, dt); if (C !== undefined) return C;                                                 // where the wall needs him
     const near = G.around(this, this.x, this.z, 12).filter((u) => !u.asleep || this.dist(u) < 8.5);
     // badly hurt, nobody awake: a breath before the next door, never more than seven seconds of it
     if (this.pauseT > 0 && !near.some((u) => !u.asleep)) { this.pauseT -= dt; this.stopped = true; return null; } this.pauseT = 0;

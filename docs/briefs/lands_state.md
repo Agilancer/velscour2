@@ -71,12 +71,13 @@ Few-line hooks in shared files: `gen.js` (rails with three kinds and more; `kit.
 
 ### Tests and pictures
 
-All on 26 December 2026, after merging main (pull requests 13 to 17):
+All on 26 December 2026, after merging main (pull requests 13 to 20):
 
-- `syntax`, `style`, `unique --all` (0 alike among 769 gestures), `world`, `area`, `walls` (4048 sides of the moor walked, no hole), `three`, `pets`, `skins.py` (804 models), `relief.py --check`: pass.
+- `syntax`, `style`, `unique --all` (0 alike among 770 gestures), `world`, `area`, `walls` (4048 sides of the moor walked, no hole), `three`, `pets`, `skins.py` (804 models), `relief.py --check`: pass.
 - `paint.py`: the seven bodies are like their kind. It has something to say about 14 of the `v_*` things (it measures them against foes): birches and cage cart light, `v_kill` loud, `v_inn` without a strong colour, peat and heather chalky. Left as they are.
-- **Whole walks by auto-play, level 6, guardian included**: Paladin, Wizard and Barbarian, seeds 3, 7 and 11, all nine to the end, no error, no death, 416 to 596 s, guardian 47 to 98 s. After `resheet.py` three of them again (one of each class, one at each size): 407 to 526 s, guardian 51 to 99 s, 2 to 5 howls.
-- `motion.mjs`, slide walk/run and worst turn a frame: goblin_drummer .00/.14, 42; goblin_sapper .00/.01, 55; kobold_digger .00/.03, 66 (2 over 60, in `atk2`); lost_pilgrim .49/.07, 68 (1 over 60, in `side`); den_mother .03/.24, 41. The wolf and the boar are not measured by it.
+- **Whole walks by auto-play, level 6, guardian included.** Before the last merge Paladin, Wizard and Barbarian with seeds 3, 7 and 11: eight of nine to the end; Wizard 7 was cut off by the clock of the test. On the merged state three walks, one of each class (Barbarian 3, Wizard 7, Paladin 11), all to the end without an error, 443 to 644 s, guardian 47 to 117 s, two deaths of the Wizard.
+- **A freeze, found and cured**: once in some fifteen fights a charge carried Old Tuskfather out of the ring and further than the guardians' map of the way reaches (26 m), and he and the hero waited for each other for ever; or a blow threw the hero into a corner without a way out while auto-play kept sending him to a spear. Now he has a map of his own and comes back running (`Wilds.seek`), and a spear nobody gets nearer to is forgotten for five seconds (`Wilds.fetch`). About 390 full fights in a row since, three classes, none frozen; he is away for up to 20 s in roughly one of a hundred.
+- `motion.mjs` in the new builder, slide walk/run and worst turn a frame: goblin_drummer .02/.03, 53; goblin_sapper .00/.04, 49; kobold_digger .00/.06, 57; lost_pilgrim .15/.35, 57; den_mother .16/.32, 39; none over 60. The wolf and the boar are not measured by it.
 - `perf.js` at `mid`, a quiet moment with 20 foes asleep: 84 draws, 149k triangles, 34 MB before the first step. **A full fight was not measured after the last changes**; an early one had 192 draws, over the 140 allowed.
 - Far levels: `tools/forge/resheet.py` over the seven bodies and the solid `v_*` things. Reeds, hurdle, heather and bracken still thin out at the third level.
 - `stuck.js` was not run.
@@ -85,7 +86,7 @@ All on 26 December 2026, after merging main (pull requests 13 to 17):
 
 1. **The three critics** for the seven bodies and the `v_*` things.
 2. Nobody has listened to the voices, the howl or the flute.
-3. The motion critic has not seen the five two-legged ones in the new builder (`foes_rig.js`); they have no `stand` of their own there yet.
+3. The motion critic has not seen the five two-legged ones in the new builder (`foes_rig.js`); only the pilgrim has a way of his own to hold what he carries (`brood.js`, below `VALE_IS`).
 4. `judge.js` cuts long beasts off at the side; the sheets of the wolf and the boar were made with a copy that stands further back and has stronger lamps.
 5. The goblins, the kobold and the pilgrim are the only two-legged ones whose legs were lifted out of black (`lifted` in `wildfoes.py`); the Barrow's people have not had that.
 6. Wolves standing round a hero who does not move bite in one heap: four bodies on one spot.
@@ -110,3 +111,4 @@ All on 26 December 2026, after merging main (pull requests 13 to 17):
 - Blades of grass whose front and back share corners come out black: their normals cancel. `Heap.add` in `wildbook.py` gives each blade a back of its own.
 - Run `resheet.py` on every new body before the sheets are made: a phone draws foes at the third level, and plain thinning tore ears, straps and spears off (27 % of the sapper's skin, 21 % of the wolf's). Then `relief.py --add`.
 - A guardian whose life fits level 5 falls in half a minute at the end of a whole walk, because the hero has grown to 14 by then.
+- `beasts.js` lends its pieces to `src/anim/wilds.js` by the list `MAKE`. When a name in it is changed, git sees no conflict and `syntax.mjs` says nothing, but the game does not start: `pets.mjs` and one walk on the moor find it.

@@ -12,6 +12,8 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 | Twenty classes | All playable, 36 skills each, every one with its own look, gesture and sound (`unique.mjs --all` says 0). Own blows, falls, guards and walks (`own_a.js`, `own_b.js`) |
 | Hero models | Critics' round 4 (`critics/round4/`): artist approves 17 of 20, technical lead 18 of 20 (round 3: 4 and 9). Open there: Death Knight, Dragoon, Slime Lord. The black steps round every outline and the flashing insides of coats are cured for everybody; the paint points that are left are being worked off, then round 5 |
 | Armour | 180 suits of six interchangeable pieces, nine for each class, 61 of them kitbashed (`tools/forge/armourer.py`, `suitbook.py`). Not judged yet |
+| Rings and amulets | Seven of each, sculpted, chosen by rarity. Seen as pictures and on the floor of the game; no critic has judged them |
+| Interface | Critics' round 1: the title passes, the other screens do not yet (5.5 to 7.5); cures under way, then round 2 |
 | Weapons, shields, off-hands | About 150. One round of critics: 17 of 188 had all three votes |
 | Foes, beasts, pets | All with skeletons and recorded or written motion; every skin cut apart where it was fused. Not judged since |
 | Numbers | Hold from level 1 to 100 and past it on Nights (`scale.mjs`, `builds.mjs`) |

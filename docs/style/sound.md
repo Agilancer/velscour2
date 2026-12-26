@@ -1,0 +1,63 @@
+# Sound and music
+
+**The rule in a line:** close, dry, heavy, a little out of tune; everything has a voice that is only its own, and silence is part of the mix.
+
+A Claude session cannot hear. So: build by the rules below, compare with what exists (`unique.mjs` compares the recipes of all skills), check that nothing throws, and **say in the report that nobody has listened**. The owner's ears decide.
+
+## The words
+
+`src/audio/audio.js` holds the recordings (`FILES`), the instruments made in the browser (`MADE`), the voices of the foes (`VOICES`); `src/audio/score.js` plays the music from a few numbers per place.
+A sound is a list of layers `[name, volume, pitch, delay]`, plus `['~tone', volume, from Hz, to Hz, seconds, wave, delay]` and `['~hiss', volume, from, to, seconds, sharpness, delay]`.
+
+## Numbers
+
+| | Value |
+|---|---|
+| Layers | two to four: **what it is made of** + what it does + where it lands |
+| Volume | hit of a quick skill under .6; ordinary .5 to .8; great blow .9 to 1.2, one a second at most |
+| Length | blow .1 to .3 s, spell .4 to 1.2 s, ultimate to 2.5 s |
+| Weight | something under 120 Hz in every heavy blow (`slam` pitched to .55) |
+| The same sound again | not within .05 to .12 s (`GAP`), pitch wanders by 5 to 15% |
+| Distance | a foe over 26 m away is silent; what is off to the side sounds from there |
+| Music under a fight | drums rise with `heat`; the lead speaks less |
+
+## Who sounds like what
+
+- **Classes** sound of their materials (table in [`../SKILLS.md`](../SKILLS.md)): Paladin bells, iron, choir breath · Ranger wood, gut string, wing · Wizard paper, furnace, brass · Necromancer drawers, bone, damp · Barbarian hide drum, stone, breath · Dragoon wind, falling metal · Totem Master wood knock, thunder · Death Knight ice, chain · Arcane Sorcerer glass, clockwork · Carrion Witch crows, flies, thread · Bard the strings themselves, a slow clap · Slime Lord bubble, jar · Boomerang Knight whirr and catch · Lancer gate, portcullis · Dragon Knight forge, wing · Gunner powder, brass on stone · Monk gong, bead, palm · Rogue silk, razor · Ninja paper, one breath · Vampire a cup, a heart, a harpsichord with missing strings.
+- **A foe announces itself by ear before it is seen.** Four sounds at least: sees you, attacks, hurt, dies. The Hymn Husks are a chord; a new kind has its own interval, or none.
+- **Interface**: iron, wood, parchment; short and quiet; a coin is a coin. No synthetic beeps.
+
+## A place's song
+
+One line in `src/data/places.js`: `song: { root, mode, beat, lead, often, drone, drum, bass }`. **No two places share lead, mode, beat and drone.**
+
+| Place | Root Hz | Lead | Drone | Beat s |
+|---|---|---|---|---|
+| gallows_road | 73.4 | fiddle | reed | .46 |
+| weeping_orchard | 82.4 | box | strings | .52 |
+| thornwood_barrow | 65.4 | lyre | reed | .58 |
+| charnel_vaults | 61.7 | bones | choir | .40 |
+| skull_catacombs | 55.0 | horn | choir | .38 |
+| moonlit_necropolis | 69.3 | glass | strings | .60 |
+| desecrated_cathedral | 65.4 | organ | choir | .55 |
+| fungal_grotto | 77.8 | drops | glow | .50 |
+| iron_express | 58.3 | steam | engine | .30 |
+| infernal_forge | 49.0 | anvil | engine | .33 |
+| frozen_ossuary | 87.3 | glass | wind | .66 |
+| herrington_hollow | 73.4 | voice | strings | .74 |
+| ruined_temple | | a recording, *stone_room_reverberation* | | |
+
+Leads there are: fiddle, box, lyre, bones, horn, glass, organ, drops, steam, anvil, voice. Drones: reed, strings, choir, glow, engine, wind. A new land deserves a new lead: ten lines in `lead()`.
+Modes are dark (a lowered second or sixth, or whole tones for what is not of this world). `often` .16 to .40: the lead mostly says nothing. A bed of air (`beds`) at .18 to .55 lies under it.
+
+## Rules
+
+1. Between packs one hears wax drip. Do not fill it.
+2. Meat, not cartoon squelch. Bells not quite in tune. Choirs that are not well.
+3. The three things one must hear in any noise: a guardian's great blow being told, the hero nearly dead, a great find.
+4. Every volume goes through master, music, effects; a tab in the background is silent.
+5. Recordings only from what is in `assets/audio` or free to use, with the source noted in `docs/HANDOFF.md`.
+
+## Checks
+
+`node tools/tests/unique.mjs --all` (0 alike) · `node tools/tests/looks.js <class>` (a name that does not exist is a fault) · `play.js` (0 errors).

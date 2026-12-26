@@ -37,7 +37,7 @@ export function cut(name, o = {}) {
 /** The wind-up of one cut and the release of another. */
 export function splice(wind, blow, o = {}) {
   const [m1, a1, h1, , k1] = CUTS[wind], [m2, a2, h2, b2, kind] = CUTS[blow], top = h1 - Math.min(.16, (h1 - a1) * .4), whirls = SPIN.has(blow), at = whirls ? Math.max(o.at || .34, .3) : o.at || .34, w = D(Math.max(.03, Math.min(at * (whirls ? .4 : .58), at - .13))), a0 = Math.max(a1, top - w * (SPIN.has(wind) ? 2 : 4.5)), in2 = h2 - (whirls ? Math.min((h2 - a2) * .9, (at - w) * 2) : Math.min(.24, (h2 - a2) * .62)), r1 = (top - a0) / w, r2 = (h2 - in2) / (at - w), back = o.slow || o.after || Math.min(r2, 1.7), ev = o.as || EVENT[kind] || 'hit';
-  return tidy({ parts: [{ mo: flip(m1, o.mir1 ?? o.mir), from: a0, rate: r1, t0: 0, t1: w }, { mo: flip(m2, o.mir), from: in2, rate: r2, t0: w, t1: at, mix: Math.min(.12, at - w) }, { mo: flip(m2, o.mir), from: h2, rate: back, t0: at, t1: at + (o.dur ? o.dur : (b2 - h2) / back), same: true }], ev: [[D(Math.max(.01, w - .03)), k1 === 'call' ? 'roar' : 'whoosh'], [D(at), ev]] }, kind, o);
+  return tidy({ parts: [{ mo: flip(m1, o.mir1 ?? o.mir), from: a0, rate: r1, t0: 0, t1: w }, { mo: flip(m2, o.mir), from: in2, rate: r2, t0: w, t1: at, mix: Math.min(Math.max(.12, Math.min(.26, (at - w) * .6)), at - w) }, { mo: flip(m2, o.mir), from: h2, rate: back, t0: at, t1: at + (o.dur ? o.dur : (b2 - h2) / back), same: true }], ev: [[D(Math.max(.01, w - .03)), k1 === 'call' ? 'roar' : 'whoosh'], [D(at), ev]] }, kind, o);
 }
 /** Cuts one after another without a pause: a chain of blows. */
 export function chain(list, o = {}) { const P = [], ev = []; let t = 0; list.forEach((n, i) => { const c = typeof n === 'string' ? cut(n, { rate: o.rate || 1.7 }) : n, last = i === list.length - 1, len = last ? c.dur : c.ev[1][0] + (o.gap ?? .13); for (const p of c.parts) if (p.t0 < len) P.push({ ...p, t0: p.t0 + t, t1: Math.min(len, p.t1) + t, mix: p.t0 === 0 && i ? .13 : p.mix }); for (const e of c.ev) ev.push([D(e[0] + t), i && e[1] !== 'whoosh' ? 'whoosh' : e[1]]); t += len; }); return { parts: P, dur: D(t), ev, out: .2, fade: o.fade ?? .1, ...(o.more || {}) }; }
@@ -51,7 +51,11 @@ export function lay(c, was, own, sound) {
 export const take = (mo, from, to, o = {}) => ({ parts: [{ mo, from, rate: o.rate || 1, t0: 0, t1: D((to - from) / (o.rate || 1)) }], dur: D((to - from) / (o.rate || 1)), ev: o.ev || [], out: o.out ?? .22, fade: o.fade ?? .07, ...(o.full ? { full: true } : {}), ...(o.hold ? { hold: true } : {}), ...(o.loop ? { loop: true } : {}), ...(o.keep ? { keep: o.keep } : {}), ...(o.keys ? { keys: o.keys } : {}) });
 // How a body takes a blow and how it dies; which way it was hit decides (game.js: wince, topple).
 export const reel = (m, a, b, r = 1.5) => take(m, a, b, { rate: r, out: .2, fade: .09 });
-export const fall = (m, a, b, at, o) => take(m, a, b, { rate: Math.max(1, (b - a) / 2.1), hold: true, full: true, fade: .08, ev: [[at / Math.max(1, (b - a) / 2.1), 'fall']], ...o });
+const TEAR = { 'dead/dying': [2.1, 2.2] };                                                      // where a recording is torn: from, to, in its own seconds; it is mended over four tenths of a second
+export const fall = (m, a, b, at, o) => {
+  const r = Math.max(1, (b - a) / 2.1), c = take(m, a, b, { rate: r, hold: true, full: true, fade: .08, ev: [[at / r, 'fall']], ...o }), J = TEAR[m.replace('~', '')];
+  if (J && a < J[0] && b > J[1]) { const t = D((J[0] - a) / r); c.dur = D(t + (b - J[1]) / r); c.parts = [{ ...c.parts[0], t1: t, till: J[0] }, { mo: m, from: J[1], rate: r, t0: t, t1: c.dur, mix: .4 }]; } return c;
+};
 export const SMALL = { hurtB: reel('magic/react-small-from-back', .05, .75), hurtL: reel('magic/react-small-from-left', .05, .75), hurtR: reel('magic/react-small-from-right', .05, .7) };
 export const DEATHS = {
   dieB: fall('bow/death-backward1', .1, 3.0, 1.5), dieB2: fall('magic/react-death-backward', .15, 3.4, 1.9), dieB3: fall('dead/death', .1, 2.9, 1.4), dieB4: fall('great/death', .05, 2.35, 1.5),

@@ -19,6 +19,20 @@ Four hundred years ago the choir sang the last mass while the roof came down. No
 | **Inward Crown** `inward_crown` | Crowned by the crowd; the spikes point in. | elite | Leaps from eight metres; its bite bleeds. | On its knuckles, like something that was once a man. |
 | **The God Under the Lintel** `lintel_god` | The saint they built the church on. *It holds the roof up. It would like to stop.* | guardian | Breathes the dead air out of its chest; brings the ceiling down; calls the choir. | One step at a time. The floor knows. |
 
+## Thornwood Barrow: a wedding party that was closed in with the king
+
+He was buried with his guests, and not all of them were dead. The thorns grew in through the roof and have held them upright ever since. No critic has seen these models yet.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Barrow Wight** `barrow_wight` | His men-at-arms, down to the bone and still in their crowns of office. | crowd | Plants the blade: briars come up in a ring round your feet and close. | One hip drops at every step, the head a beat behind. |
+| **Thorn Hound** `thorn_hound` | The king's hounds, let in to keep him company. They learnt to stand. | grabber | Takes hold and goes backwards with you, to where the others are. | On its knuckles, nose down. |
+| **Briar Knight** `briar_knight` | Rode in the wedding procession. Carries his own gravestone for a shield. | shield | Lowers the lance; where he has ridden, a hedge stands. | Behind the stone, one shoulder first. |
+| **Veiled Maid** `veil_maid` | A bridesmaid. The veil has grown to the face. | shooter | Her veil leaves her and comes after you by itself; under it everybody finds you. | Small quiet steps, head bowed. |
+| **Cup-Bearer** `cup_bearer` | Has been pouring since the door was shut. Smiles. | herald | Toasts the bride: the others heal and hurry, and the rest of the cup goes over you. | A host's walk, a little drunk. |
+| **Thicket Man** `thicket_man` | Nobody was invited by that name. | bruiser | Ploughs three rows towards you, and they come up at once. | Stooped under what grows on his back. |
+| **The Barrow Bridegroom** `barrow_bridegroom` | *The table is laid. He has kept her chair for nine hundred years.* | guardian | Raises an aisle and comes down it; the ring that closes; holds out his hand and draws you to him. | A groom's pace, slow, so as not to miss her step. |
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

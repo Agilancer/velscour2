@@ -30,5 +30,5 @@ if __name__ == '__main__':
     what, n, *a = sys.argv[1:]; n = next((k for k in touchbook.BOOK if k.startswith(n)), n)
     if what == 'loose': loose(n)
     elif what == 'map': s = touch.Body(n, read=True); rulers(s, s.B if a[1] == 'raw' else np.asarray(s.pic('base').convert('RGB').resize((touch.S,) * 2), np.float32) / 255, a[2:], a[0])
-    elif what == 'try': touch.Body.dry = True; s = touch.Body(n); touchbook.BOOK[n](s); s.fasten(); rulers(s, np.clip(s.B, 0, 1), a[1:], a[0])
+    elif what == 'try': touch.Body.dry = True; s = touch.Body(n); touchbook.BOOK[n](s); touchbook.after(s); s.fasten(); rulers(s, np.clip(s.B, 0, 1), a[1:], a[0])
     else: sys.exit(__doc__)

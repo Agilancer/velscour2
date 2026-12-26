@@ -29,7 +29,7 @@ function compile(clip, rig) {
     const mir = name === 'arms' || name === 'fores' || name === 'hands' || name === 'feet';          // both sides at once
     for (const ch of mir ? { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'], feet: ['kL', 'kR'] }[name] : [name]) {
       const c = rig.ci[ch]; if (c === undefined) continue;
-      let k = tr.find((x) => x.c === c); if (!k) tr.push(k = { c, t: [], v: [], e: [] }); const p = pose[name]; k.t.push(t); k.v.push(...(typeof p === 'number' ? [p, 0, 0] : p)); k.e.push(EASE[ease]);
+      let k = tr.find((x) => x.c === c); if (!k) tr.push(k = { c, t: [], v: [], e: [], at: clip.late?.[ch] ?? clip.late?.[name], to: clip.soon?.[ch] ?? clip.soon?.[name] }); const p = pose[name]; k.t.push(t); k.v.push(...(typeof p === 'number' ? [p, 0, 0] : p)); k.e.push(EASE[ease]);
     }
   }
   return { ...clip, dur: clip.dur || clip.keys[clip.keys.length - 1][0], tracks: tr, ev: clip.ev || [] };
@@ -125,12 +125,12 @@ export class Rig {
   /** A clip of its own, learnt the first time it is used. */
   learn(name, clip) { return (this.clips[name] ||= compile(clip, this)); }
   play(name, { speed = 1, fade = .09, hold = false, at = 0, loop } = {}) {
-    const c = this.clips[name]; if (!c) return null; for (const l of this.layers) l.out = Math.min(l.out ?? 9, fade * 1.6);
+    const c = this.clips[name]; if (!c) return null; this.stop(fade * 1.6);
     const L = { c, name, t: at, w: 0, speed, fade: c.fade ?? fade, out: null, hold: hold || c.hold, loop: loop ?? c.loop, e: 0 }; this.layers.push(L); return L;
   }
   /** One of several clips of a kind: hurt, hurt2, hurt3. */
   one(name) { const L = (this.kinds ||= {})[name] ||= Object.keys(this.clips).filter((k) => k.replace(/\d+$/, '') === name); return L[Math.floor(Math.random() * L.length)] || null; }
-  stop(fade = .15) { for (const l of this.layers) l.out = Math.min(l.out ?? 9, fade); }
+  stop(fade = .15) { for (const l of this.layers) { if (l.out === null) l.out = fade; else if (fade < l.out) { if (l.ow) l.ow *= fade / l.out; l.out = fade; } } }          // one that is already on its way out goes quicker from where it is, it does not jump
   playing(name) { const l = this.layers[this.layers.length - 1]; return l && l.out === null && (!name || l.name === name) ? l : null; }
   /** Shove the upper body: direction in the world, strength in degrees. */
   kick(dx, dz, s) { const c = Math.cos(this.st.yaw), n = Math.sin(this.st.yaw); this.k[3] += (dx * n + dz * c) * s * 14; this.k[4] += (dx * c - dz * n) * s * 14; }
@@ -181,7 +181,7 @@ export class Rig {
         for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) { const w = this.lower[c] ? lw : ww; cw[c] *= 1 - w; Y.sw[c] = 1 - (1 - Y.sw[c]) * (1 - w); Y.tw[c] *= 1 - w; }
       }
       for (const k of C.tracks) {
-        let w = this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww; if (w <= 0) continue; if (V) { const o = cw[k.c]; cw[k.c] = o + (1 - o) * w; Y.tw[k.c] += (1 - Y.tw[k.c]) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
+        let w = (this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww) * (k.at === undefined ? 1 : sstep(k.at, k.at + .3, L.t)) * (k.to === undefined ? 1 : 1 - sstep(k.to, k.to + .3, L.t)); if (w <= 0) continue; if (V) { const o = cw[k.c]; cw[k.c] = o + (1 - o) * w; Y.tw[k.c] += (1 - Y.tw[k.c]) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
         const dirn = this.kind[k.c] === DIR; let a = 0;
         if (j < n - 1 && L.t > k.t[j]) a = k.e[j + 1]((L.t - k.t[j]) / (k.t[j + 1] - k.t[j]));
         for (let c = 0; c < 3; c++) { const v0 = k.v[j * 3 + c], v = j < n - 1 ? v0 + (k.v[j * 3 + 3 + c] - v0) * a : v0; T[c] = v; }
@@ -353,10 +353,14 @@ export class Rig {
       if (L) { const d = clamp(L[0] * X + L[1] * Y + L[2] * Z, -1, 1), an = Math.acos(d), mx = (w > .85 ? 2.6 : lerp(16, 1.1, Math.min(1, w) ** 1.5)) * dt; if (an > mx) { let ax = X - L[0] * d, ay = Y - L[1] * d, az = Z - L[2] * d; const q = Math.hypot(ax, ay, az) || 1, s = Math.sin(mx) / q, k = Math.cos(mx); X = L[0] * k + ax * s; Y = L[1] * k + ay * s; Z = L[2] * k + az * s; } }      // what lies has come to rest: it does not change its mind from one moment to the next
       laid[a] = [X, Y, Z]; if (wp[i * 3 + 1] + Y * l < this.low + r * sz * .5) { const v2 = clamp((this.low + r * sz * .5 - wp[i * 3 + 1]) / l, -.985, .985), h = Math.hypot(X, Z) || 1, m = Math.sqrt(1 - v2 * v2) / h; X *= m; Z *= m; Y = v2; }
       qArc(T, 16, x / l, y / l, z / l, X, Y, Z); for (let q = 0; q < 4; q++) T[20 + q] = wq[i * 4 + q]; qMul(wq, i * 4, T, 16, T, 20); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); };
-    const R = [['head', .10], ['chest', .13], ['hips', .12], ['neck', .08], ['handL', .035], ['handR', .035], ['foreL', .05], ['foreR', .05], ['shinL', .06], ['shinR', .06], ['footL', .06], ['footR', .06], ['toeL', .02], ['toeR', .02]], low = () => { let m = 9; for (const [b, r] of R) if (id[b] !== undefined) m = Math.min(m, wp[id[b] * 3 + 1] - r * sz); return m; };
+    const R = [['head', .10], ['chest', .13], ['hips', .12], ['neck', .08], ['handL', .035], ['handR', .035], ['foreL', .05], ['foreR', .05], ['shinL', .06], ['shinR', .06], ['footL', .045], ['footR', .045], ['toeL', .02], ['toeR', .02]], low = () => { let m = 9; for (const [b, r] of R) if (id[b] !== undefined) m = Math.min(m, wp[id[b] * 3 + 1] - r * sz); for (const b of ['footL', 'footR']) { const i = id[b], h = i === undefined ? 0 : this.rw[i * 3 + 1]; if (h > 0) for (const z of [-.05, .13]) { qRot(T, 24, wq, i * 4, 0, 1, 0); if (T[25] < .72) break; qRot(T, 24, wq, i * 4, 0, -h, z * sz); m = Math.min(m, wp[i * 3 + 1] + T[25]); } } return m; };          // a foot that stands has its sole on the floor, not its ankle
     const all = (d) => { if (d) for (let i = 0; i < this.n; i++) wp[i * 3 + 1] += d; };
     if (!(k > 0) && !g) { this.sink = 0; this.laid = this.prop = null; return; } const w = k * k * (3 - 2 * k), hip = id.hips * 3 + 1, was = this.sink || 0; all(was); this.low = 0;
     const lw = low(), want = lerp(-lw * Math.max(Math.min(1, k * 4), lw > 0 ? g : 0), .12 * sz - wp[hip], w * w), d = want * (dt > 0 ? 1 - Math.exp(-26 * dt) : 1); all(d); this.sink = was + d;           // the hips go to the floor, and the rest of him is laid down from there
+    for (const s of 'LR') {                                                                                 // on his knees the toes do not stand in the floor: the foot is stretched back along the shin until it lies
+      const i = id['foot' + s], n = id['shin' + s]; if (i === undefined || n === undefined) continue; const h = this.rw[i * 3 + 1], room = wp[i * 3 + 1] - .015; qRot(T, 24, wq, i * 4, 0, -h * .8, .13 * sz); if (T[25] >= -room) continue; const l = Math.hypot(T[24], T[25], T[26]), a = [T[24] / l, T[25] / l, T[26] / l]; let b = [0, 1, 2].map((c) => wp[i * 3 + c] - wp[n * 3 + c]); const m = Math.hypot(...b) || 1; b = b.map((v) => v / m); if (b[1] < -.75) continue; if (b[1] * l < -room) b[1] = -Math.max(0, room) / l;
+      let u = 0, c = a; for (let q = 0; q < 8 && c[1] * l < -Math.max(0, room); q++) { u += .125; c = a.map((v, e) => v + (b[e] - v) * u); const w = Math.hypot(...c) || 1; c = c.map((v) => v / w); } qArc(T, 16, a[0], a[1], a[2], c[0], c[1], c[2]); for (let q = 0; q < 4; q++) T[20 + q] = wq[i * 4 + q]; qMul(wq, i * 4, T, 16, T, 20); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i);
+    }
     if (w > .02) {
       lie(id.spine !== undefined ? 'spine' : 'hips', 'chest', .13, w); lie('neck', 'head', .10, w); for (const s of 'LR') { const kn = wp[id['shin' + s] * 3 + 1], P = this.prop ||= {}; if (P[s] === undefined && w > .8) P[s] = kn > .34 * sz; lie('thigh' + s, 'shin' + s, (P[s] ?? kn > .34 * sz) ? .30 : .07, w); lie('shin' + s, 'foot' + s, .06, w); lie('arm' + s, 'fore' + s, .05, w * .9); lie('fore' + s, 'hand' + s, .04, w); }
     }
@@ -372,7 +376,7 @@ export class Rig {
     const ox = wp[i * 3], oy = wp[i * 3 + 1], oz = wp[i * 3 + 2], L = S.L, wx = (x, z) => st.x + (x * cy + z * sy) * sc, wz = (x, z) => st.z + (z * cy - x * sy) * sc, P = S.p, Q = S.q, bx = wx(ox, oz), by = (st.y || 0) + oy * sc, bz = wz(ox, oz);
     const dx = T[4] * cy + T[6] * sy, dy = T[5], dz = T[6] * cy - T[4] * sy, LS = L * sc;
     if (!S.on || (P[0] - bx) ** 2 + (P[1] - by) ** 2 + (P[2] - bz) ** 2 > (LS * 3 + .5) ** 2) { S.on = true; P[0] = Q[0] = bx + dx * LS; P[1] = Q[1] = by + dy * LS; P[2] = Q[2] = bz + dz * LS; }
-    const fell = this.fell || 0, sk = S.k * (1 - .9 * fell), h = Math.min(dt, .034), dr = Math.exp(-S.d * (S.hem ? 1.8 : 1) * h), w = wob(this.t * .9 + S.i * .13) * S.wind;
+    const fell = this.fell || 0, sk = S.k * (1 - .9 * fell), h = Math.min(dt, .034), dr = Math.exp(-S.d * (S.hem ? 2.6 : 1) * h), w = wob(this.t * .9 + S.i * .13) * S.wind;
     for (let c = 0; c < 3; c++) { const v = (P[c] - Q[c]) * dr, f = c === 0 ? dx * sk * LS + w * .35 : c === 1 ? dy * sk * LS - S.g * (1 + fell) * LS : dz * sk * LS + w * .2; Q[c] = P[c]; P[c] += v + f * h * 1.0 * (h * 14); }
     const fix = () => { let ex = P[0] - bx, ey = P[1] - by, ez = P[2] - bz; const l = Math.hypot(ex, ey, ez) || 1; P[0] = bx + ex / l * LS; P[1] = by + ey / l * LS; P[2] = bz + ez / l * LS; }; fix();
     let mx = ((P[0] - st.x) * cy - (P[2] - st.z) * sy) / sc, my = (P[1] - (st.y || 0)) / sc, mz = ((P[0] - st.x) * sy + (P[2] - st.z) * cy) / sc;
@@ -382,7 +386,7 @@ export class Rig {
     }
     if (S.hem && fell < .3) {                                       // a hem hangs. In front it never stands out further than this, at the sides and behind a little more; only a raised thigh lifts what lies on it
       const ex = mx - ox, ey = my - oy, ez = mz - oz, r = Math.hypot(ex, ez), a = Math.atan2(r, -ey), f = r > 1e-5 ? ez / r : 0, H = HEM[S.j] || HEM[2]; let lim = lerp(H[1], f > 0 ? H[0] : H[2], f * f); lim = Math.max(lim, Math.min(S.lie + .10, .85));
-      if (S.on1) { const t = this.id['thigh' + S.on1] * 3, k = this.id['shin' + S.on1] * 3, tz = wp[k + 2] - wp[t + 2], ty = wp[t + 1] - wp[k + 1]; if (tz * f > 0) lim = Math.max(lim, Math.min(1.2, Math.atan2(Math.abs(tz), ty) + .12) * Math.abs(f)); }
+      if (S.on1) { const t = this.id['thigh' + S.on1] * 3, k = this.id['shin' + S.on1] * 3, tz = wp[k + 2] - wp[t + 2], ty = wp[t + 1] - wp[k + 1]; if (tz * f > 0) lim = Math.max(lim, Math.min(f > 0 ? .72 : 1.0, Math.atan2(Math.abs(tz), ty) + .12) * Math.abs(f)); }
       if (a > lim) { const q = Math.sin(lim) * L / (r || 1), e = 1 - Math.exp(-30 * h) * .5; mx = lerp(mx, ox + ex * q, e); mz = lerp(mz, oz + ez * q, e); my = lerp(my, oy - Math.cos(lim) * L, e); P[0] = wx(mx, mz); P[1] = (st.y || 0) + my * sc; P[2] = wz(mx, mz); for (let c = 0; c < 3; c++) Q[c] += (P[c] - Q[c]) * .35; }
     }
     if (fell > .3) for (let k = 0; k < 4; k++) {                      // on the dead it lies on what is beneath it: over a thigh, over a shin, the rest on the floor
@@ -396,7 +400,7 @@ export class Rig {
   at(name, v = new THREE.Vector3()) { const i = (this.id[name] ?? 0) * 3, s = this.st, c = Math.cos(s.yaw), n = Math.sin(s.yaw), x = this.wp[i] * s.scale, z = this.wp[i + 2] * s.scale; return v.set(s.x + x * c + z * n, s.y + this.wp[i + 1] * s.scale, s.z + z * c - x * n); }
 }
 
-const HEM = [[.42, .50, .56], [.56, .68, .80], [.66, .80, .94]];         // how far the three joints of a hem may stand from hanging, in radians: in front, at the side, behind
+const HEM = [[.34, .46, .54], [.44, .60, .76], [.50, .72, .88]];         // how far the three joints of a hem may stand from hanging, in radians: in front, at the side, behind
 const IDQ = new Float64Array([0, 0, 0, 1]), T0 = new Float64Array(4);
 function qSetInv(o, i, a, j) { o[i] = -a[j]; o[i + 1] = -a[j + 1]; o[i + 2] = -a[j + 2]; o[i + 3] = a[j + 3]; }
 function qInvRot(o, i, q, j, x, y, z) { T[60] = -q[j]; T[61] = -q[j + 1]; T[62] = -q[j + 2]; T[63] = q[j + 3]; qRot(o, i, T, 60, x, y, z); }

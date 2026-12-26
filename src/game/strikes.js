@@ -3,6 +3,7 @@
 import { T, M, B } from '../render/fx.js';
 import { EL } from '../data/elements.js';
 import { railStrikes } from './express.js';
+import { valeStrikes } from './vale.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[(Math.random() * l.length) | 0], mul = (c, k) => c.map((v) => v * k), WARN = [2.7, .3, .12];
 const ahead = (f, l) => [f.x + Math.sin(f.yaw) * l, f.z + Math.cos(f.yaw) * l], line = (f, l, w, lead, yaw = f.yaw) => f.G.warn({ type: M.line, x: f.x + Math.sin(yaw) * l / 2, z: f.z + Math.cos(yaw) * l / 2, yaw, w, l: l / 2, c: WARN, a: .75, life: lead, fout: .05 }), spot = (f, x, z, r, life, c = WARN) => f.G.warn({ type: M.warn, x, z, r, c, a: .8, life, fout: .05 });
 const dust = (G, x, z, n = 8, k = 1) => G.vfx.p.burst(x, .1, z, { n, flat: true, r: [0, .5 * k], vy: [1, 4], v: .9 * k, s: [.1, .3], s1: .6, c: [.10, .085, .07], a: .6, life: [.4, .9], t: [1, 2, 3], add: 0, g: 2, d: 1.5, lit: 1 });
@@ -26,7 +27,8 @@ export const STRIKES = {
   /** Everywhere at once, but thinly. */
   ring: { warn(f, S, lead) { f.G.vfx.gather(f.x, 1.6 * f.scale, f.z, S.el, 1.4); }, go(f, S, H) { const G = f.G, n = S.n || 10; for (let w = 0; w < (S.waves || 1); w++) G.after(w * (S.gap || .42), () => { if (!live(f)) return; G.sound('shriek', f.x, f.z, .5); for (let i = 0; i < n; i++) shot(f, H, S, (i + w * .5) / n * TAU + (S.turn || 0) * w); }); } },
   /** A handful of them, spread. */
-  fan: { warn(f, S, lead) { f.G.vfx.gather(f.x, 1.5 * f.scale, f.z, S.el, .8); }, go(f, S, H, t) { const n = S.n || 3, a = at(f, t); for (let w = 0; w < (S.waves || 1); w++) f.G.after(w * .22, () => { if (live(f)) for (let i = 0; i < n; i++) shot(f, H, S, a + (n > 1 ? (i / (n - 1) - .5) * (S.arc || 40) * Math.PI / 180 : 0), .8); }); f.G.sound('shriek', f.x, f.z, .5); } },
+  // bolts so close together that all of them hit are worth less apiece
+  fan: { warn(f, S, lead) { f.G.vfx.gather(f.x, 1.5 * f.scale, f.z, S.el, .8); }, go(f, S, H, t) { const n = S.n || 3, a = at(f, t), k = .8 * Math.max(.38, Math.min(1, (S.arc || 40) / Math.max(1, n - 1) / 9)); for (let w = 0; w < (S.waves || 1); w++) f.G.after(w * .22, () => { if (live(f)) for (let i = 0; i < n; i++) shot(f, H, S, a + (n > 1 ? (i / (n - 1) - .5) * (S.arc || 40) * Math.PI / 180 : 0), k); }); f.G.sound('shriek', f.x, f.z, .5); } },
   /** Ground that is no longer yours to stand on. */
   zone: { warn(f, S, lead, t) { f.loop = [t.x + rnd(-.6, .6), t.z + rnd(-.6, .6)]; }, go(f, S, H) { const G = f.G, [x, z] = f.loop, el = S.el; spot(f, x, z, S.r, .7, mul(EL[el].c, .7)); G.after(.7, () => { G.vfx.nova(x, z, S.r, el, .6); if (S.prop) erupt(G, S.prop, x, z, S.s || .6, S.dur, .1); G.caster.patch(f, x, z, S.r, el, S.dur, H(.34, { el, m: S.m || {} })); }); } },
   /** More of them. */
@@ -58,6 +60,7 @@ export const STRIKES = {
   /** A fall of them out of the dark. */
   rain: { warn(f, S) { f.G.voice(f, 'roar'); }, go(f, S, H, t) { const G = f.G; for (let i = 0; i < (S.n || 5); i++) G.after(i * .17, () => { const p = G.nav.free(t.x + rnd(-1, 1) * (S.wide || 4) * (i ? 1 : 0), t.z + rnd(-1, 1) * (S.wide || 4) * (i ? 1 : 0), 2); if (!p) return; const m = S.prop && G.prop(S.prop); spot(f, p.x, p.z, S.r || 1.4, .95); if (m) { m.scale.setScalar(S.s || 1); m.rotation.set(rnd(0, 3), rnd(0, 6), rnd(0, 3)); G.during(.95, (dt, w) => { const u = Math.max(0, (w - .35) / .6); m.position.set(p.x, 13 * (1 - u * u) + .2, p.z); m.rotation.x += dt * 5; }, () => { G.unprop(S.prop, m); }); G.after(.95, () => boom(f, H, p.x, p.z, S.r || 1.4, S.el || 'phys', .9, { knock: 3, m: S.m || {} })); } else G.after(.3, () => G.vfx.meteor(p.x, p.z, S.r || 1.4, S.el || 'fire', 0, () => boom(f, H, p.x, p.z, S.r || 1.4, S.el || 'fire', .9, { m: S.m || {} }))); }); } },
 };
+Object.assign(STRIKES, valeStrikes({ ahead, line, spot, dust, boom, at, live, erupt }));                                      // Thornwood Barrow too
 Object.assign(STRIKES, railStrikes({ ahead, line, spot, dust, boom, shot, at, live }));                                      // the Iron Express has its own
 export const foretell = (f, A, lead, t) => { const [k, S] = A.strike; STRIKES[k].warn(f, S, lead, t); };
 export const strike = (f, A, H) => { const [k, S] = A.strike; STRIKES[k].go(f, S, H, f.tgt || f.G.hero); };

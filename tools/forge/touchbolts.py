@@ -238,6 +238,7 @@ def crow(t, x=19.0, z=1.0):
         thr = bo * step(y, .48, .54) * (1 - step(y, .74, .80)); hk = q.n(160, 9, 2, (1, .22, 1), 1); q.over(thr * step(hk, .5, .68) * .55, (.095, .110, .125), .5, 0); q.H += thr * hk * .8
         be = (q.part == 1).astype(np.float32); q.over(be, np.array((.085, .078, .072)) * (1 + 1.2 * n + .6 * f)[..., None], .38, 0); q.over(be * step(q.cx, .1, .35) * .5, (.26, .24, .21), .3, 0); q.over(be * (1 - step(y, .10, .30)) * .75, (.028, .028, .032), .7, 0); my = (1 - step(np.abs(np.abs(a - .5) - .25), .012, .035)) * be * (1 - step(y, .8, .95)); q.over(my * .0, (.02, .015, .015)); q.H -= .0 * my
         q.over(lg * step(y, .45, .62) + toe, np.array((.105, .098, .090)) * (1 + .8 * n + .6 * np.sign(np.sin(y * 60)) * .25)[..., None], .6, 0); q.over(toe * step(y, .68, .8), (.028, .025, .024), .35, 0)
+        rim = bo | wi | ta; side = step(np.abs(q.N[..., 1]), -.1, .75); q.over(rim * step(tone, .55, .95) * (.30 + .40 * side), np.array((.088, .125, .200)) * (1 + .6 * f + .5 * n)[..., None], .34, .12); q.over(ed * rim * .55, (.270, .330, .420), .40, .05)
         for e in eye: D = np.linalg.norm(P - e, axis=-1) / k; q.over((bo | be.astype(bool)) * (1 - step(D, .78, 1.02)), (.018, .017, .020), .6, 0); q.over(bo * (1 - step(D, .52, .66)), (.80, .78, .62), .12, 0); q.over(bo * (1 - step(D, .20, .30)), (.010, .010, .012), .06, 0)
     t.mount('shoulders', M, 'armL', paint, world=True, hold='clavL', den=1.7, hard=.45, ao=lambda P: np.clip(.70 + .3 * (P[:, 1] - P[:, 1].min()) / .06, 0, 1))
 
@@ -251,9 +252,9 @@ def fists(t, edge, skin=(.62, .42, .32), hem=(.105, .072, .048), thumb=None):
 
 
 # ------------------------------------------------------------------------------------------------ the falconer's brooch
-def moon_brooch(t, y=147.2):
+def moon_brooch(t, y=147.2, x0=0.):
     """A new moon of beaten old gold, pinned through the braided collar in front: horns up, a boss with his four-armed wheel where it is thickest."""
-    k = t.k * .01; X = t.F[t.F.max(1) < len(t.W)]; z = lambda x, yy: np.nan_to_num(hits(t.V, X, [np.array([x * k, yy * k, 40 * k])], [(0, 0, -1)], far=False), nan=99 * k)[0]; back = max(40 * k - z(x, yy) for x in (-3, 0, 3) for yy in (y - 1.2, y, y + 1.2)); o = np.array([0, y * k, back + .55 * k]); a = np.radians(np.linspace(-222, 42, 13)); r = 4.15; s = np.linspace(-1, 1, 13); w = np.maximum(1.32 * (1 - np.abs(s) ** 2.1), .07); up = 1.25 * np.sin(np.pi * (s * .5 + .5)); rows = []
+    k = t.k * .01; X = t.F[t.F.max(1) < len(t.W)]; z = lambda x, yy: np.nan_to_num(hits(t.V, X, [np.array([(x + x0) * k, yy * k, 40 * k])], [(0, 0, -1)], far=False), nan=99 * k)[0]; back = max(40 * k - z(x, yy) for x in (-3, 0, 3) for yy in (y - 1.2, y, y + 1.2)); o = np.array([x0 * k, y * k, back + .55 * k]); a = np.radians(np.linspace(-222, 42, 13)); r = 4.15; s = np.linspace(-1, 1, 13); w = np.maximum(1.32 * (1 - np.abs(s) ** 2.1), .07); up = 1.25 * np.sin(np.pi * (s * .5 + .5)); rows = []
     for dr, dz in ((-1.0, -.05), (-.96, .30), (-.10, .82), (.96, .30), (1.0, -.05), (0, -.45), (-1.0, -.05)): R_ = r + dr * w; rows.append(np.column_stack([np.cos(a) * R_, np.sin(a) * R_ * .96 + 1.0, dz * np.minimum(w, 1) + .25 * s * s * 1.6]) * k + o)
     V, U, F = grid(np.stack(rows)); fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); front = V[F].mean(1)[:, 2] > o[2] + .4 * k; F = F[:, ::-1] if fn[front, 2].sum() < 0 else F; print('moon', 'turned' if fn[front, 2].sum() < 0 else 'right'); moon = (V, U, F); c = o + np.array([0, (1.0 - r * .96), .55]) * k; boss = disc(c, np.array([1., 0, 0]), np.array([0, 1., 0]), np.array([0, 0, 1.]), 1.75 * k, 14, [(0, .52 * k), (.95 * k, .46 * k), (1.18 * k, .62 * k), (1.62 * k, .58 * k), (1.75 * k, .20 * k), (1.70 * k, -.5 * k)]); b0 = np.array([-3.5, .9, .30]) * k + o; pin = tube(np.array([b0 + np.array([x, .34 * x * 0, 0]) * k for x in (0, 3.5, 7.0)]), [.26 * k, .30 * k, .26 * k], 5, up=(0, 0, 1))
     def paint(q):

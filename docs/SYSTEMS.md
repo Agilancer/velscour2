@@ -5,6 +5,7 @@ How the big moving parts of the game work together, so that nobody builds one tw
 ## Numbers (`src/data/scale.js`)
 Every number that grows with level comes from here, nothing grows by hand elsewhere. `usual(l)` is what a well-kept hero has at level l, `par(l)` what he deals; foes' life follows `par`, their bite follows `bite`,
 armour counts against the *foe's* level (`guardOf`). So an ordinary fight lasts as long at 90 as at 9, and good gear is felt as being ahead of the curve.
+Foes' life grows by `temper` on top, so that early fights are short and late ones are not. A champion has 4.6 times the life of its kind (2.6 when three come together).
 Check: `node tools/tests/scale.mjs` (curves), `tools/tests/balance.js` / `bal.sh` (real play).
 
 ## Nights and Laws (`src/data/nights.js`, `src/game/laws.js`)
@@ -15,9 +16,11 @@ A new Law: a line in LAWS, its work in laws.js, `not` for what it must not meet,
 ## The Duel (`game.js` `duel()`)
 Against a guardian: half as much again for whoever dares to stand within 2.3 m, and it **hardens** against a skill that lands again and again (fades in seconds), so a rotation beats one button. `DUEL` in scale.js evens out the classes.
 Goal: 60 to 110 seconds at any level, on any Night, for all twenty.
+Whoever dies carries a **Grudge**: for half a minute after getting up, more damage dealt and less taken, a step more for every further death in the same place (`fallen()`, `revive()`), so auto-play never stands before a wall.
+Those who fight from afar step out of what is drawn on the floor (`under()` knows lanes, wedges and rings), give ground when they are crowded, and get their breath back before the next pack (`escape`, `aside`, `wayOut` in hero.js). Why somebody dies: `node tools/tests/how.js`.
 
 ## The Horde
-How many come at once follows `horde(l)`; foes of a pack spread, wait and take turns; many small ones are worth one big one in experience (`u.many`).
+How many come at once follows `horde(l)`; foes of a pack spread, wait and take turns (`turn()` in game.js: three ordinary ones strike at a time, four round somebody who fights with a blade, one more from Night 7 on); many small ones are worth one big one in experience (`u.many`).
 
 ## The Vigil (`src/live/`)
 What there is to do for somebody who only watches. Nothing is needed, nothing is lost by leaving it alone, whoever joins in gets a little more; the hero does a fair part by himself.
@@ -28,6 +31,8 @@ A small thing every ten or twenty seconds, a choice every minute, something odd 
 | Souls, the last blow, the parry, the stopped heart, the one that got away (`fight.js`) | in the fight itself |
 | Horns (`horns.js`) | twelve want to come in; one grows out of the hero's head and does as it does for a while |
 | Black candles, the chest that chews (`rites.js`) | things that stand and wait |
+| The Unseen Hand (`hand.js`) | every 24 dead pay for one grab, three at most; press on an enemy, drag it through the others, let it fly. Heavy ones hang low, guardians are slapped. Left alone with three, it helps itself |
+| The Bookmaker (`wager.js`) | stands before a fight and offers two bets on how it will go (ten kinds); every fifth bet won pays a thing instead of gold |
 | The Reckoning (`reckoning.js`) | nine small debts to a place, paid in rows |
 How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`.
 

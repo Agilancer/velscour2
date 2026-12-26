@@ -5,7 +5,9 @@ import { take } from './cuts.js';
 import { strike } from './foes_moves.js';
 import { Foe } from './foes_rig.js';
 import { BROOD } from '../data/brood.js';
+import { VALE } from '../data/vale.js';
 import { FOES } from '../data/foes.js';
+import { VALE_WHO, VALE_DIE } from './vale.js';
 const ARM = { R: [0, .04, .999] }, HOLD = { jet: 1, drain: 1, sweep: 1, whirl: 1, charge: 1, guard: 1 };          // an attack that goes on: the body holds its shape as long as it lasts
 const TOIL = { jet: { hz: 9, a: 7, push: 5 }, drain: { hz: 5, a: 5, push: -4 }, sweep: { hz: 7, a: 3, push: 4 }, charge: { hz: 15, a: 5, push: 10 }, guard: { hz: 4, a: 2 }, whirl: { hz: 8, a: 3 } };
 /** "gather>maul@.6/1.5" as a clip whose moment is the attack's. */
@@ -96,11 +98,15 @@ const WHO = {
   snow_blind: [{ w: 2, feel: 'fat' }, go('beast/idle', 'beast/walking', 'beast/run', { limp: .05, add: { hips: [6, 0, 0], chest: [10, 0, 0], neck: [6, 0, 0], head: [-18, 0, 10] }, keep: { ...keepL(0, .85, .3) } }), { step: .96, twitch: .5, weave: .16, carry: { L: [10, 10], turn: [16, 14], late: .15 } }, L([.40, -.34, .86], [.10, -.26, .96], [0, -.7, .7]), { drift: 'shove@.72/1.49', howl: 'roar@.8/1.91', atk: '~hook@.56/1.19', atk2: '~rake@.56/1.17' }],
   ice_bride: [{ w: 1, feel: 'calm' }, go('magic/idle3', 'plain/walking', '', { rest: .35, add: { spine: [-3, 0, 0], neck: [10, 0, 0], head: [8, 0, -8] }, keep: keep2(0, .96) }), { step: .84, sway: 1.2, bob: .2, twist: 1.4, carry: { L: [3, 3], R: [3, 3], turn: [6, 6], late: .12 } }, { ...L([.24, -.90, .36], [-.58, -.10, .80], [-.4, .5, .7]), ...R([.24, -.90, .36], [-.58, -.04, .80], [-.4, .6, .7]) }, { spires: 'kneel@1.05/2.34', breath: 'scream@1.0/3.32', ice: 'burst@.95/1.83', vows: 'clap>twirl@1.0/1.67', call: 'exalt@1.05/2.64', kiss: 'beckon@.95/3.87', icefall: 'twirl>uplift@1.05/2.13', atk2: '~rake@.92/1.96', atk: '~round@.88/1.79' }],
 };
+// Thornwood Barrow (anim/vale.js), in the words of this file; w: how heavy, feel: what it is made of
+const VALE_IS = { barrow_wight: { w: 1, feel: 'lax', steel: 1 }, thorn_hound: { w: 0, feel: 'lithe' }, briar_knight: { w: 1, feel: 'iron', steel: 1 }, veil_maid: { w: 0, feel: 'ghost' }, cup_bearer: { w: 1, feel: 'loose' }, thicket_man: { w: 2, feel: 'heavy' }, barrow_bridegroom: { w: 2, feel: 'iron', steel: 1 } };
+for (const k in VALE_WHO) { const [gait, moves, does] = VALE_WHO[k]; WHO[k] = [VALE_IS[k], moves, gait, {}, Object.fromEntries(Object.entries(does).map(([q, v]) => [q, v.replace('+', '>')]))]; }
+Object.assign(DIE, VALE_DIE);
 export const DEEDS = Object.fromEntries(Object.entries(WHO).map(([k, w]) => [k, w[4]]));
 /** The creature definitions, made from the lines above. `common(k, W, n)` gives a body the wincing, the ways of falling, and the climb out of the ground. */
 export function broodOf(chains, common) {
   const out = {}; Object.entries(WHO).forEach(([k, [is, moves, gait, stand, does]], n) => {
-    const F = BROOD[k], sp = FOES[k]?.speed || 2.4, clips = {}, of = (q) => F.do.find((A) => [A.clip].flat().includes(q)); for (const q in does) clips[q] = deed(does[q], of(q), is.w); common(k, clips, n, is);
+    const F = BROOD[k] || VALE[k], sp = FOES[k]?.speed || 2.4, clips = {}, of = (q) => F.do.find((A) => [A.clip].flat().includes(q)); for (const q in does) clips[q] = deed(does[q], of(q), is.w); common(k, clips, n, is);
     if (DIE[k]) { const [m, a, b, at] = DIE[k], r = .72; clips.die = take(m, a, b, { rate: r, hold: true, full: true, fade: .15, ev: [[.15, 'roar'], [(at - a) * .6 / r, 'quake'], [(at - a) / r, 'boom'], [(at - a) / r + .3, 'quake']] }); }
     out[k] = { kind: Foe, level: is.level ?? .9, gait: { walk: +(sp * .62).toFixed(2), runAt: FOES[k]?.runs ? +(sp * .9).toFixed(2) : 9, armSwing: .3, lean: 6, runLean: 14, lift: .12, runLift: .28, weave: .04, ...gait }, moves, stance: { arms: [.36, -.9, .2], fores: [.1, -.5, .85], ...stand }, runPose: {}, extra: [], chains, clips, feel: is.feel, ...(is.drift ? { drift: is.drift } : {}), ...(is.grip ? { grip: is.grip } : {}), ...(is.steel ? { weapon: ARM } : {}) };
   }); return out;

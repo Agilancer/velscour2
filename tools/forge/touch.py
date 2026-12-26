@@ -154,7 +154,7 @@ class Body(Hand):
         return s
     def done(s, view=None, q=(84, 82)):
         """Sheets back into the .glb: colour at full size, relief at half, the rest at a quarter."""
-        s.reshape(); s.fasten(); m = s.m; fill = lambda a: np.where(m[..., None], a, a[tuple(s.out())]); g_ = lambda a: np.clip(fill(a), 0, 1); B = g_(s.B); half = lambda a, z: Image.fromarray((a * 255 + .5).astype(np.uint8)).resize((z, z), Image.LANCZOS); T = dict(base=(half(B, S), q[0]), normal=(half(g_(s.H), S // 2), q[1]), orm=(half(g_(s.O), S // 4), 80))
+        s.reshape(); s.fasten(); m = s.m; fill = lambda a: np.where(m[..., None], a, a[tuple(s.out())]); g_ = lambda a: np.clip(fill(a), 0, 1); B = g_(s.B); half = lambda a, z: Image.fromarray((a * 255 + .5).astype(np.uint8)).resize((z, z), Image.LANCZOS); q = getattr(s, 'quality', q); T = dict(base=(half(B, S), q[0]), normal=(half(g_(s.H), S // 2), q[1]), orm=(half(g_(s.O), S // 4), 80))
         if s.E.max() > .05 or any(i.get('name') == 'emissive' for i in s.G.g['images']): T['emissive'] = (half(np.clip(s.E, 0, 1), S // 2), 84)
         s.put(T); print(f"{s.n}: {os.path.getsize(s.G.path) // 1024} KB" + ('' if s.raw else ' (no raw sheet)'), flush=True); return B
     def out(s):
@@ -198,7 +198,7 @@ def close(s, B, yaw=0, px=360, R=.17):
 
 
 def job(a):
-    n, view = a; import touchbook; s = Body(n); touchbook.BOOK[n](s); B = s.done()
+    n, view = a; import touchbook; s = Body(n); touchbook.BOOK[n](s); touchbook.after(s); B = s.done()
     if view:
         box = (-.52 * s.k, .52 * s.k, -.03, 1.87 * s.k); L = [s.shot(B, 0, 360, box), s.shot(B, 180, 360, box), close(s, B, 0), close(s, B, 38)]; im = Image.new('RGB', (sum(x.width for x in L), 360)); [(im.paste(p, (sum(q.width for q in L[:i]), 0))) for i, p in enumerate(L)]; im.save(f'{view}_{n}.jpg', quality=88)
     return n

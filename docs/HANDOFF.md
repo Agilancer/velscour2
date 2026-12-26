@@ -2,6 +2,7 @@
 
 For the Claude session that takes over, on another account and another machine. Everything needed is in this repository; what is not is named in section 12 with the way to get it back.
 **The look, the rules and the owner's words are in the other document: [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md). Read it from end to end. It binds.**
+**Each craft has its own exact guide in [`style/`](style/README.md)**: numbers, tables, right and wrong, a checklist. Open the one you need before you make anything. Pictures of the standard: [`look/`](look/README.md). Why things are so: [`DECISIONS.md`](DECISIONS.md).
 
 | Section | |
 |---|---|
@@ -26,16 +27,14 @@ For the Claude session that takes over, on another account and another machine. 
 ## 1. The first hour
 
 1. **Attach the repositories.** The work is in `Agilancer/velscour2`. The first game and its sisters are read-only reference: `Agilancer/velscour`, `Agilancer/bm`, `Agilancer/velscourtactics`. In a cloud session: `add_repo` for each (push access only for `velscour2`). If GitHub refuses, the owner connects it in their Claude settings; say exactly which repository.
-2. **Read**, in this order: `CLAUDE.md` · [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md) · this page · [`ENGINE.md`](ENGINE.md) · [`SYSTEMS.md`](SYSTEMS.md) · then whatever covers your task ([`FORGE.md`](FORGE.md) models, [`SKILLS.md`](SKILLS.md) skill looks, [`BESTIARY.md`](BESTIARY.md) foes, [`RESEARCH.md`](RESEARCH.md) why).
+2. **Read**, in this order: `CLAUDE.md` · [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md) · this page · [`style/README.md`](style/README.md) and the guides of your task · the pictures in [`look/`](look/README.md) · [`ENGINE.md`](ENGINE.md) · [`SYSTEMS.md`](SYSTEMS.md) · then whatever covers your task ([`FORGE.md`](FORGE.md) models, [`SKILLS.md`](SKILLS.md) skill looks, [`BESTIARY.md`](BESTIARY.md) foes, [`RESEARCH.md`](RESEARCH.md) why).
 3. **Set up the machine**: `bash tools/setup.sh` (Python with Blender's module, the Meshy CLI, the three reference checkouts). Three minutes.
 4. **Meshy, only when you need to buy or fetch a model**: `meshy auth login --format json` prints a link and a code; give both to the owner word for word and keep waiting on that same command. It must be **the owner's own Meshy account**, or the ledger's task ids mean nothing. Then `bash tools/setup.sh models` brings the raw sheets of the twenty first suits back, free of charge.
 5. **See the game**: `python3 -m http.server 8123`, then `node tools/tests/play.js class=paladin secs=30 shots=10,25 size=390x844` and open the pictures in `tools/tests/out`. Then `node tools/review/ui.js /tmp/ui size=390x844` for every screen.
 6. **Prove it is whole**: the quick tests of section 5. If something fails on a clean checkout, that comes first.
 7. **Make your branch** (the one your session was given; never push to `main`), read section 14, and go on with section 10 from the top.
 
-**A first message the owner can paste into the new account:**
-
-> You are taking over my game Velscour 2 (repo Agilancer/velscour2). Read CLAUDE.md, then docs/STYLE_DIRECTIVE.md and docs/HANDOFF.md completely, and do "The first hour" in the handoff. Reference repos, read only: Agilancer/velscour, Agilancer/bm, Agilancer/velscourtactics. Then keep working through section 10 in order, the way the documents describe: three critics on every model, nothing removed, everything fixed until it works, and push a PR and merge every once in a while. You may use the Meshy credits on my account for this game.
+**The message with which the owner starts the new account** is in [`HANDOFF_PROMPT.md`](HANDOFF_PROMPT.md). Keep it true.
 
 ## 2. What this is, in numbers
 
@@ -46,13 +45,13 @@ A grimdark isometric action RPG in full 3D that plays itself, in the browser, on
 | Heroes | 20 classes, 36 skills each (4 trees of 9), 720 skill looks, none like another |
 | Suits | 180, nine per class, each of six interchangeable pieces that fit every body |
 | Weapons, shields, off-hands | about 150 |
-| Foes | 74 kinds, 11 of them guardians of the first ten places and of the train |
+| Foes | 81 kinds, 12 of them guardians |
 | Animals, pets, servants | 17 beasts with their own rigs, walking servants of the summoners |
-| Places | 235 on the map in 13 lands; **11 can be played** plus the town: Ruined Temple, Gallows Road, Weeping Orchard, Charnel Vaults, Skull-Lined Catacombs, Moonlit Necropolis, Desecrated Cathedral, Fungal Grotto, the Iron Express (a train), Infernal Forge, Frozen Ossuary, and Herrington Hollow |
+| Places | 235 on the map in 13 lands; **12 can be played** plus the town: Ruined Temple, Gallows Road, Weeping Orchard, Thornwood Barrow, Charnel Vaults, Skull-Lined Catacombs, Moonlit Necropolis, Desecrated Cathedral, Fungal Grotto, the Iron Express (a train), Infernal Forge, Frozen Ossuary, and Herrington Hollow |
 | Systems | one giant passive tree (a flayed god, pinned with nails), 80 builds, 60 relics, set gifts, Nights with 16 Laws, the Vigil (things to do while watching), a town with eleven traders |
-| Models | about 720 GLB files, 566 MB of assets; a start fetches about 41 MB |
+| Models | about 750 GLB files, 566 MB of assets; a start fetches about 41 MB |
 | Meshy | 12,600 credits spent on 577 things; 389 were left on 25 December 2026 |
-| Merged so far | pull requests 1 to 7, and the one that carries this page |
+| Merged so far | pull requests 1 to 11 |
 
 ## 3. The owner
 
@@ -91,19 +90,21 @@ A grimdark isometric action RPG in full 3D that plays itself, in the browser, on
 # seconds, no browser: after every change
 node tools/tests/syntax.mjs                      # every module parses, every import exists: must say 0 faults
 node tools/tests/unique.mjs --all                # must say 0 alike
+node tools/tests/style.mjs                       # colours, faces, small type, forbidden words, dead links, keys, weight: must say ok
 node tools/tests/world.mjs                       # the map and the first game's places
 node tools/tests/area.mjs 20                     # areas can be walked (no number: hundreds)
 node tools/tests/walls.mjs 4                     # walls wherever walls belong
 node tools/tests/scale.mjs; node tools/tests/tree.mjs; node tools/tests/builds.mjs      # only if numbers changed
 . tools/meshy/env.sh; python3 tools/tests/skins.py                                      # only if a GLB changed
 /opt/bl/venv/bin/python tools/forge/relief.py --check                                   # only if a GLB changed
+. tools/meshy/env.sh; $PY tools/tests/paint.py <model>                                  # only if a GLB changed: dark, dull, rough, light enough for its kind?
 
 # a browser, half a minute to two: before a commit that touches play or picture
 node tools/tests/play.js class=paladin secs=40 shots=10,35 size=390x844          # errors must be 0; then open the pictures
 node tools/tests/looks.js paladin                # if a skill look or an effect changed
 node tools/tests/town.js                         # if the town, a shop or a panel changed
 node tools/tests/vigil.js                        # if src/live changed
-node tools/tests/fight.js levels=10,60           # if a fight, a number or a guardian changed
+node tools/tests/fight.js lvls=10,60           # if a fight, a number or a guardian changed
 node tools/tests/perf.js class=paladin q=mid     # if the renderer, a kit or loading changed: compare draws, triangles, megabytes with STATUS.md
 node tools/review/ui.js /tmp/ui size=390x844     # if css/ or src/ui changed; also 844x390 and 1280x720
 ```
@@ -144,7 +145,7 @@ Everything is started from the root of the repository. Each file begins with a c
 | `wear.sh`, `icons.js`, `vermin.js`, `horns.js`, `title.js` | suits on different bodies; button pictures; animals of the Vigil; horns; the title sculpture |
 
 ### Testing (`tools/tests`): section 5, and
-`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `faces.mjs [heroes] [all=1]` (every movement of every hero, 1,130 of them, in ten seconds without a browser: how near the weapon comes to the face, the quickest turn of a hand, how long a pose stands frozen) · `acting.mjs` (how much chest, hips and arms do) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
+`paint.py [model] [--write]` (measures brightness, colour, redness, roughness and triangles of a model against approved ones of its kind in `docs/look/bands.json`; all of them take a minute) · `style.mjs` (the papers and the interface against the guides) · `siege.mjs` (the castle's layout on 200 seeds) · `motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `faces.mjs [heroes] [all=1]` (every movement of every hero, 1,130 of them, in ten seconds without a browser: how near the weapon comes to the face, the quickest turn of a hand, how long a pose stands frozen) · `acting.mjs` (how much chest, hips and arms do) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `how.js class= secs= lvl= area=` (why a hero dies: who, with what, from where) · `stuck.js` (where auto-play stands still) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
 
 ### Making (`tools/forge`, `tools/meshy`, `tools/borrow`, `tools/pets`, `tools/motion`, `tools/tree`, `tools/ui`)
 | Tool | For |
@@ -203,54 +204,64 @@ The recipes are in [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md), section 5; the de
 
 ## 9. Helpers and critics
 
-Work that does not depend on other work goes to helpers (the Agent tool), three or four at a time, each **owning its files**. A helper knows only its brief. A good brief has: the owner's words, what to read, what to build in numbered pieces, whose files are whose, the limits of machine and money, how to look at the result, the tests, "do not commit", and the shape of the report. Patterns: [`briefs/train.md`](briefs/train.md), [`briefs/animator.md`](briefs/animator.md), [`briefs/critics.md`](briefs/critics.md).
+Work that does not depend on other work goes to helpers (the Agent tool), three or four at a time, each **owning its files**. A helper knows only its brief. A good brief has: the owner's words, what to read, what to build in numbered pieces, whose files are whose, the limits of machine and money, how to look at the result, the tests, "do not commit", and the shape of the report. Patterns: [`briefs/train.md`](briefs/train.md), [`briefs/lands.md`](briefs/lands.md) (ordinary places), [`briefs/animator.md`](briefs/animator.md), [`briefs/critics.md`](briefs/critics.md). Ready-made ways of working load by themselves: `.claude/skills` (`start`, `new-foe`, `new-land`, `new-scenario`, `new-skill-book`, `new-armour`, `critics-round`, `ui-screen`, `ship`). Tell a helper which guide in `style/` is its own: it has not read it.
 Check what comes back: read the diff, run the tests, open the pictures. Then commit it yourself.
 
-**The three critics** (character artist, creature animator, technical art lead) judge pictures only and never see each other's notes. How a round is held, word for word: [`briefs/critics.md`](briefs/critics.md); scale and rules: [`critics/BRIEF.md`](critics/BRIEF.md); verdicts so far: `critics/round2`, `critics/round3`.
+**The three critics** (`character-artist`, `creature-animator`, `technical-art-lead`, ready in `.claude/agents`) judge pictures only and never see each other's notes. How a round is held, word for word: [`briefs/critics.md`](briefs/critics.md); scale and rules: [`critics/BRIEF.md`](critics/BRIEF.md); verdicts so far: `critics/round2`, `critics/round3`.
 
 ## 10. Where everything stands
 
 In the order in which to go on.
 
+### 10.0 Begin here
+**Everything was brought to a stop on 26 December 2026 at the owner's word: papers first, then merge, then a pause.** No helper is running, nothing is half merged. In this order:
+1. **Critics' round 4 on the twenty heroes** (10.2). Nothing shows as much, and nobody has judged the new paint and the mended motion.
+2. **Signature and great stroke for Ranger, Necromancer and Dragoon** (rule 3 is broken there, see section 11): three scenes, one evening, skill `new-skill-book`.
+3. **The siege** (10.3): design, layout and test are there; begin at "order of work" in its state file.
+4. **Lands** (10.9): [`briefs/lands_state.md`](briefs/lands_state.md) says how far the Hollow Vale's next places are.
+5. Then 10.1 (critics on the interface), 10.4, and the rest from the top.
+Three or four of these can go to helpers side by side; they do not share files.
+
 ### 10.1 The interface (being rebuilt; the owner asked for it twice)
 **Done and looked at in three sizes:** the sculpted frames, the portraits, fight screen, questions, bag with the living hero and a comparison line by line, skills with chains between what needs what, settings, shop, tree, map, death screen, hall of heroes with faces. **Still to look at:** the guardian bar with a living guardian, the doors after a guardian, the book; the Vampire's skills still have drawn drops with letters instead of painted icons (rule: icons are painted or photographed); then three critics on the pictures of all screens.
 
-### 10.2 The heroes (rule 1 is open: three of twenty have all three votes)
-Round 3: animator 14 of 20 approved, technical art 9, artist 4. **Totem Master, Lancer and Gunner passed all three**; the other seventeen are not far away (6.5 to 8.5). **Since then** the relief of the sculpted parts was turned the right way up and the painter has gone through the artist's list ([`briefs/painter_state.md`](briefs/painter_state.md), if it is there), so **all old sheets are out of date**. Next: finish what is left of `critics/round3/heroes_animator.md` (section 11 below has the short list), shoot all twenty again, round 4.
+### 10.2 The heroes (rule 1 is open: three of twenty had all three votes in round 3)
+Round 3: animator 14 of 20 approved, technical art 9, artist 4; **Totem Master, Lancer and Gunner passed all three**. **Since then** the relief was turned the right way up, all twenty have been painted again and the animator's list has been worked off. What each has now and what is still open: [`briefs/painter_state.md`](briefs/painter_state.md), [`briefs/animator_state.md`](briefs/animator_state.md). **No critic has seen this state and all old sheets are out of date.** Next: shoot all twenty again (`judge.js`), round 4 (`briefs/critics.md`), cure, repeat.
 
 ### 10.3 The train, the Iron Express
-Can be walked and fought through; state, traps and next steps in [`briefs/train_state.md`](briefs/train_state.md) (written by its builder), the wish list in [`briefs/train.md`](briefs/train.md). Then the airship, the siege, the climb, the great hunt, one after the other. First game: `docs/AIRSHIP_3D.md`, `SKY_BATTLE.md`, `ENDLESS_SIEGE.md`, `SHEER_DROPS.md`, `SERPENTINE_TOWER.md`, `GREAT_HUNT.md` in the `velscour` repository; where each lives now: `src/data/legacy.js`.
+Can be walked and fought through; state, traps and next steps in [`briefs/train_state.md`](briefs/train_state.md) (written by its builder), the wish list in [`briefs/train.md`](briefs/train.md). **The siege, Thornwick Motte:** begun, cannot be played, nothing in the game knows of it. Brief [`briefs/siege.md`](briefs/siege.md), and in [`briefs/siege_state.md`](briefs/siege_state.md) the whole design (frame turned by an eighth, gate, seven assaults, army as instanced real skeletons, camera), what to build it from, the faults to expect, the order of work. `src/world/siege.js` has the layout, `tools/tests/siege.mjs` tests it; no credits spent of 110. **The airship:** brief [`briefs/airship.md`](briefs/airship.md), nothing built. Then the climb, the great hunt and the sister trains: write the brief first. First game: `docs/AIRSHIP_3D.md`, `SKY_BATTLE.md`, `ENDLESS_SIEGE.md`, `SHEER_DROPS.md`, `SERPENTINE_TOWER.md`, `GREAT_HUNT.md` in the `velscour` repository; where each lives now: `src/data/legacy.js`.
 
 ### 10.4 Foes and beasts
-All have skeletons, recorded or written motion, two attacks and two deaths of their own. **Not judged** since the cloth, arms and relief were repaired. Shoot 74 foes and 17 beasts, three critics, cure, repeat. Then suits (180, never judged), pets and servants, weapons round 2 (17 of 188 passed the first), props and walls, spells.
+All have skeletons, recorded or written motion, two attacks and two deaths of their own. **Not judged** since the cloth, arms and relief were repaired. Shoot 81 foes and 17 beasts, three critics, cure, repeat. Then suits (180, never judged), pets and servants, weapons round 2 (17 of 188 passed the first), props and walls, spells.
 
 ### 10.5 The engine
 Down from 1,139 to about 270 thousand triangles and from 188 to about 120 draws in a fight at `mid`; the game starts after 41 MB; way finding three times as fast; only what is seen is drawn. Textures went from 215 to 172 MB on `low` and `mid` (creases of things and all ORM pictures at half size, `cap` in `core/glb.js`); `sw.js` keeps what was fetched, so a later visit fetches 5 MB instead of 38 and starts without a network too (`shelf.js`); Settings has a 30-pictures-a-second choice for the battery; panels no longer draw the world behind them. **Open, worth most first:** GPU-compressed textures (KTX2/Basis with the transcoder vendored: a quarter of the memory, but every sheet must be packed again); ground textures at 512 for phones; steps that still take 60 to 100 ms now and then on a busy machine (`spike.js` names them: a kill with gore, a streak, the collector); fewer shader programs (45); lower limits in `perf.js` so that it fails when somebody makes it worse. **Nobody has measured it on a real phone**: ask the owner how it runs on theirs, and for the frame rate if they can see one.
 
-### 10.6 The Vigil, second batch (designed, nothing written)
-- **The Unseen Hand** (`src/live/hand.js`): kills fill up to three charges; press and flick on a foe and a giant hand (`t_reaching_hand`) throws it; champions are held and crushed, guardians get a slap.
-- **The Bookmaker** (`wager.js`, figure `npc_gamble`): appears before a pack or a guardian and takes a bet, ×2 to ×5.
+### 10.6 The Vigil, second batch
+**Done:** the Unseen Hand (`src/live/hand.js`) and the Bookmaker (`src/live/wager.js`), see SYSTEMS.md. Looked at on a phone held upright only. **Designed, not written:**
 - **A talking severed head on the belt** (`heads.js`): comments, warns, lies.
 - A line for each guardian's place instead of "The roof is quiet" everywhere (`places.js`).
 - Further: ultimates drawn with a finger, bargains with seven dead gods, dying words, woodcut photographs, a chalice, a gallery of dead gods, taps that goad or mark, a hero who learns from how the player plays, shards for the open wounds of the tree.
 
 ### 10.7 Numbers, fights, builds
-Hold from level 1 to 100 on paper and in `fight.js` (0 to 4 flasks, no deaths at 1, 10, 30, 60, 100). Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
+Hold from level 1 to 100 on paper and in `fight.js`. **The Infernal Forge used to kill whoever fights from afar** (a level 11 Ranger died 56 times and never finished). After taking turns, true shapes for dodging, breath between fights and the Grudge: Ranger 0, Wizard 1, Necromancer 0, Gunner 1, Totem Master 1, Arcane Sorcerer 4 at level 11 in about 230 seconds, all of these below the Forge's own level. **At its true level (45) the Arcane Sorcerer went through the whole area and its guardian with 2 deaths.** Whole areas to the end for all twenty classes (`bal.sh`) are due again. Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
 
 ### 10.8 Sound
 Every skill has its own phrase, every land its own song, every foe a voice. **Nobody has ever heard any of it**: a cloud machine has no ears. Ask the owner what is too loud, too much or missing.
 
 ### 10.9 Content
-224 places of the map are not built. The next lands follow the road of `world.js` (areas marked `*` first).
+**Thornwood Barrow** is new and can be played to the end; its open points (critics, pictures of every deed, triangles, a guardian who falls too soon) are in [`briefs/lands_state.md`](briefs/lands_state.md), together with the finished designs of the **Forsaken Wilds** and **Crowfield**: build those two next. They need the first four-legged foes: rig by `tools/pets`. 223 places of the map are not built; the next ones follow the road of `world.js` (areas marked `*` first).
 
 ## 11. The list of known faults
 
-**Heroes, from the critics:** the Rogue's right dagger 20 to 25 degrees further outwards (`own/rogue.js` `hR`); arms that do not swing in the walk (Gunner, Rogue, Vampire, Dragon Knight, Ninja); Gunner's first two and Vampire's second blow come from the arm alone; long things across the own face (Carrion Witch, Totem Master, Ranger in the guard, Gunner in the cast); what falls from dead hands falls too slowly; Necromancer's walk .60 → .72 s, Death Knight's run .73 → .65, Ninja and Vampire's walk .93 s; feet still slide a little (Necromancer, Wizard, Ranger, Monk, Paladin); cloth or a wing stands over the corpse (Dragoon); the hurt clips to back, left and right are shared; the Totem Master's left hand.
-**The Ranger's bow is not seen in her hand** while she stands or runs (`arms.js`, how a bow is held; `rose_bow` sits beside the hand, `antler_bow` 26 cm off; `grips.js`); the string does not bend and no arrow lies on it.
-**Effects:** big flat orange crescents near the camera in a few Paladin skills; Inferno Beam's puffs; Dancing Rune Weapon and Dark Runeweapon use the same blade model; `seal()` is written four times in four books; the ring of auras and totems is shared by several classes; `cast.js` does not call `land` for walls; eleven shapes of Slime Lord and Wizard have more than 500 triangles.
-**Places:** hard-edged polygons near the necropolis statues; the forge's orange cracks end in nothing here and there; the gatehouse of Herrington Hollow is ragged where it is cut open; few props are used twice in town.
+**Heroes, before the animators' round 4** (see 10.2 for what is left of it): corpses lie 5 to 37 cm in the floor, 21 of 180 have something standing half a metre high; the Dragoon's wings sink when he falls; only Barbarian, Ninja and Vampire walk in the tempo of the style guide (1.0 to 1.15 s), the Necromancer at .79; turns of more than 60 degrees in a picture in the Ranger's and the Boomerang Knight's throw, in `leap`, in the Necromancer's fall; Slime Lord, Death Knight and Barbarian still hold long things across their own face; ten classes share the hurt clips to back, left and right; the Monk's kick looks like a knee from the front.
+**Paint:** the Gunner's left muzzle is pale from straight in front and plain grey shows under the coat at the hip; a few dark flakes between the Lancer's thighs from behind; one fold of the Bard's cloak lights up red; the Death Knight is among the darkest.
+**Effects: Ranger, Necromancer and Dragoon have no `signature` and no `ultimate` of their own in their books** (`src/skills/`): their great strokes fall back on `src/game/signatures.js` with the same star on the floor in three colours (see `look/great_strokes.jpg`). `unique.mjs --all` does not see it, because it only compares what is in the books: teach it to ask for both exports. Also: big flat orange crescents near the camera in a few Paladin skills; Inferno Beam's puffs; Dancing Rune Weapon and Dark Runeweapon use the same blade model; `seal()` is written four times in four books; the ring of auras and totems is shared by several classes; `cast.js` does not call `land` for walls; eleven shapes of Slime Lord and Wizard have more than 500 triangles.
+**Places:** the `mud` floor is smooth (roughness .40) and turns to foil under a strong moon: use `dirt`, or paint it duller; hard-edged polygons near the necropolis statues; the forge's orange cracks end in nothing here and there; the gatehouse of Herrington Hollow is ragged where it is cut open; few props are used twice in town.
 **Foes:** the slime jar's inside; the bear's paw sinks at death; deer do not graze; the Wicker Porter's arms are fused; the Black Tongue's tongue; the Inward Crown slides in the run; the Lintel God is hazy; the Thorn Midwife's red leaves are too bright; the rat is too cute.
 **Suits:** loose strips when running on Reef King, Black Sun, Borrowed Hands; a few webs left (`webs.mjs`).
+**Weight (`paint.py`, all 719 models):** 41 have more triangles in their finest version than their guide allows: 30-odd suits with 26 to 28.5 thousand instead of 26 (which: run it), `flayed_watchman` 22.9 instead of 21, `t_wall_hedge` 16.3 instead of 11, `x_boiler` 25.7 and `x_furnace_face` 14 instead of 9, three shields just over 8. Phones draw the second version, so this costs loading, not frames. Another 147 stand at the edge of what is usual for their kind in colour or brightness.
+**Interface:** on its side, a question's title runs through the Rampage counter (`look/interface.jpg`, right, third row).
 **Text:** the generator field of some GLBs says "Velscour II": put it right when a file is packed again.
 
 ## 12. What is not in the repository
@@ -293,6 +304,8 @@ Kept up to date with each merge; the last entry is the newest.
 
 - **25 December 2026, evening.** Pull request 7 merged (zoom, one-pixel outlines, walls everywhere, a lighter engine, Herrington Hollow, relief the right way up). After it: the interface (10.1), the painter's pass over the heroes (10.2) and the train (10.3) were being worked on side by side. What of them is finished is merged with this page or right after it; `git log` tells which.
 - **26 December 2026.** Merged: the new interface, fifteen repainted heroes, the Iron Express from end to end, the shelf (`sw.js`). Being worked on: the last five heroes' paint and the gunner (`briefs/painter_state.md`), the animator's open points of round 3 (`briefs/animator_state.md`).
+- **26 December 2026, later.** Pull request 10: all twenty heroes repainted, the animator's list, auto-play that stays alive from afar, the Unseen Hand and the Bookmaker, briefs for the siege and the airship. Next on the table: round 4 of the critics on the heroes, the siege, the airship.
+- **26 December 2026, last.** Pull request 11, at the owner's word "finish up what you're working on, push PR and merge, then write one final handoff prompt for the other account to pickup, then pause": the style guides of all crafts (`docs/style`), reference pictures (`docs/look`), `DECISIONS.md`, skills and critics that load by themselves (`.claude`), `paint.py`, `style.mjs`, the siege's design and layout, Thornwood Barrow, the twelfth place. **Nothing is running.** Go on with 10.0.
 
 ## 15. The road to ten out of ten
 

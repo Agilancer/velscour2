@@ -1,0 +1,66 @@
+# Weapons, shields, off-hands, items, relics
+
+**The rule in a line:** everything one can hold was something else first (a nail, a bell, a gate, a jaw), and one sees it from the game camera.
+
+## Numbers
+
+| | Value |
+|---|---|
+| Triangles | 3,000 to 5,300 near; a shield to 8,000 |
+| Paint | 512 px (768 for what a hero starts with); .2 MB, most .3 |
+| Lightness, middle of the sheet | .20 to .50; steel never white, blade edge a thin lighter line only |
+| Roughness, middle | .35 to .60 |
+| Size | 15% bigger than life: mace .85 m, sword 1.05, great sword 1.55, staff 1.8, spear 2.1, dagger .42, kite shield .95 high, tower shield 1.26 |
+| Thickness | nothing thinner than 1.4 cm across the flat: on a phone a thinner line is one grey pixel. `STOUT` in `src/data/hands.js` makes them stouter in the hand |
+| Origin | upright, the grip at 0,0,0; blade along +Y, edge to −X; a shield faces +Z, its grip at 0,0,0 |
+
+## Design
+
+1. **What was it?** *The nail that crucified him. The bell that would not stop. The door of the house.* If the name says it, the shape shows it (`gravebell_mace`, `portcullis_shield`, `whalejaw`).
+2. **One idea at the far end** (head of the mace, boss of the shield, tip of the staff); the haft is quiet: wood, leather, wire.
+3. **Told apart by outline** from the other weapons of its kind: put them side by side with `tools/review/rack.js`.
+4. Which hand fits which class is `KIT_HANDS` in `src/data/hands.js`. A class's weapons belong to one family; its materials are the class's (`SKILLS.md`).
+5. A better one is **more itself**, not more spiky: worn → mended → whole → a relic of somebody. Glow only from Legendary up, one small place, in the class's hue.
+
+Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* over the palm (skull, orb, tome), *hang* (lantern), *cup* (chalice). What floats is at most 10 cm late and never before the head.
+
+## Rarity, the same everywhere
+
+| | Colour | How many lines | From level |
+|---|---|---|---|
+| Common | `#d8d4cc` | 1 | 1 |
+| Uncommon | `#4fd65a` | 2 | 1 |
+| Rare | `#4f8dff` | 3 | 1 |
+| Epic | `#b45cff` | 4 | 3 |
+| Legendary | `#ff9a2a` | 5 | 5 |
+| Mythic | `#ff4058` | 6 | 12 |
+| Abyssal | `#20e0ff` | 7 | 20 |
+
+Nothing else in the world uses these seven as a beam or a flat light on the floor. On the floor: a beam of light in the colour, a label, its own sound from Epic up; what is below what is worn is picked up without a word.
+
+## Items, sets, relics
+
+- **A name** is a feeling + a thing + a tail: *Cruel Hauberk of the Ninth Bell* (`BEFORE`, `WORD`, `TAIL` in `items.js`). New words must fit all three places.
+- **A suit's gift** (`src/data/suits.js`): two pieces a new verb, four a converter, six a rule changed; within 15% of a good mixed outfit.
+- **A relic** (`src/data/relics.js`) changes *how a skill works*, in one sentence a player can repeat to a friend, and has one line of story.
+- Numbers come from `AFFIX` and `scale.js`. A level 25 rare beats a level 10 mythic.
+- Every powerful thing says its price.
+
+## How it is made
+
+```bash
+$PY tools/forge/graft.py ...           # cut and join from the weapons there are: costs nothing, try it first
+$PY tools/forge/touchthing.py <name>   # paint, soot, wire, blood on the head
+. tools/meshy/env.sh; $PY tools/tests/paint.py w_<name>
+node tools/review/rack.js /tmp/rack.jpg <kind>;  node tools/review/icons.js      # beside its kin; its photograph for the bag
+node tools/tests/grips.js                                                        # in the palm in every clip, both hands where there are two
+```
+Then: `hands.js` (which list), `items.js` (its name), critics.
+
+## Checklist
+
+- [ ] From the game camera on a phone one can say what it is
+- [ ] Stands next to its kin and is not one of them
+- [ ] Head, grip, back and underside are all painted
+- [ ] In the hand: standing, walking, the three blows, the guard, on the back or at the belt
+- [ ] The icon is taken from the model, on the dark ground, lit like the others

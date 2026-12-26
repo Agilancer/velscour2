@@ -2,6 +2,7 @@
 // whoever joins in gets a little more (docs/RESEARCH.md: a small thing every ten or twenty seconds, a choice every minute, something odd now and then, never on the clock).
 //   vermin.js  what runs across the picture     fight.js  souls, the last blow, the parry, the stopped heart, the one that got away
 //   horns.js   the twelve who want to come in   rites.js  black candles, the chest that chews        reckoning.js  nine debts to a place
+//   hand.js    the hand on the glass            wager.js  the Bookmaker
 // The game calls: begin (a place is ready), clear (it is left), update, emit (something happened), tap and drag (a finger), draw (over the picture, on the HUD's canvas).
 import { PLACES, WAY, HOME, onward, open, fallen, baseOf } from '../data/places.js';
 import { homeward } from '../game/trade.js';
@@ -11,11 +12,13 @@ import { Souls, Brink, Parry, Beat, Nemesis } from './fight.js';
 import { Horns } from './horns.js';
 import { Candles, Maw } from './rites.js';
 import { Reckoning } from './reckoning.js';
+import { Hand } from './hand.js';
+import { Wager } from './wager.js';
 import { SPECIES, stepOf } from './species.js';
 import { sayStat } from '../data/power.js';
 
 export class Vigil {
-  constructor(G) { this.G = G; this.idle = 99; this.asks = []; this.now = null; this.mood = { ask: 2, vermin: 2 }; this.stats = {}; this.vermin = new Vermin(this); this.souls = new Souls(this); this.brink = new Brink(this); this.parry = new Parry(this); this.beatOf = new Beat(this); this.nemesis = new Nemesis(this); this.horns = new Horns(this); this.candles = new Candles(this); this.maw = new Maw(this); this.debts = new Reckoning(this); this.parts = [this.vermin, this.souls, this.brink, this.parry, this.beatOf, this.nemesis, this.horns, this.candles, this.debts]; }
+  constructor(G) { this.G = G; this.idle = 99; this.asks = []; this.now = null; this.mood = { ask: 2, vermin: 2 }; this.stats = {}; this.vermin = new Vermin(this); this.souls = new Souls(this); this.brink = new Brink(this); this.parry = new Parry(this); this.beatOf = new Beat(this); this.nemesis = new Nemesis(this); this.horns = new Horns(this); this.candles = new Candles(this); this.maw = new Maw(this); this.debts = new Reckoning(this); this.hand = new Hand(this); this.wager = new Wager(this); this.parts = [this.hand, this.wager, this.vermin, this.souls, this.brink, this.parry, this.beatOf, this.nemesis, this.horns, this.candles, this.debts]; }
   /** What is remembered, in the hero's own save. */
   get s() { const v = this.G.hero.save; const s = (v.vigil ||= {}); s.book ||= {}; s.told ||= {}; return s; }
   /** A time that is never twice the same: ±40%. */
@@ -29,8 +32,8 @@ export class Vigil {
   weigh() { const S = this.stats = {}, b = this.s.book; for (const q of SPECIES) { const n = Math.max(0, stepOf(b[q.id] || 0) - 1); if (n) S[q.keep[0]] = (S[q.keep[0]] || 0) + q.keep[1] * n; } this.G.hero.recalc?.(); }
   keepOf(S, k = 1) { return sayStat(S.keep[0], S.keep[1] * k); }
   // ------------------------------------------------------------------------------------------- what happens
-  emit(ev, o) { this.debts.on(ev, o); }
-  kill(u, H, way) { if (!this.ready) return; const G = this.G; this.souls.kill(u, H); this.horns.kill(u, H); this.nemesis.kill(u); this.lately = (this.lately || []).filter((t) => G.t - t < .6); this.lately.push(G.t); this.emit('burst', this.lately.length); this.emit('kill', { u, H, way }); if (u.owes) for (let i = 0; i < u.owes; i++) G.after(.3 + i * .15, () => G.loot.extra(u, i)); }
+  emit(ev, o) { this.debts.on(ev, o); this.wager.on(ev, o); }
+  kill(u, H, way) { if (!this.ready) return; const G = this.G; this.souls.kill(u, H); this.hand.kill(u); this.horns.kill(u, H); this.nemesis.kill(u); this.lately = (this.lately || []).filter((t) => G.t - t < .6); this.lately.push(G.t); this.emit('burst', this.lately.length); this.emit('kill', { u, H, way }); if (u.owes) for (let i = 0; i < u.owes; i++) G.after(.3 + i * .15, () => G.loot.extra(u, i)); }
   // ------------------------------------------------------------------------------------------- questions
   /** { id, title, css, sec, usual, options: [{ name, line, css, go }] }: put to the player for some seconds; unanswered, the usual one is taken. */
   ask(q) { const h = this.G.hero, m = this.mood.ask; if (m === 0 || (m === 1 && q.id !== 'horns' && !q.must)) { q.options[q.usual || 0].go(); return; } this.asks.push(q); if (!this.now) this.put(); return h; }
@@ -48,13 +51,13 @@ export class Vigil {
   hint(id, text, now) { const T = this.s.told; if ((this.now && !now) || (T[id] || 0) >= 2 || (!now && this.G.t - (this.hintT ?? -99) < 7)) return; if (this.lastHint === id && this.G.t - this.hintT < 40) return; this.hintT = this.G.t; this.lastHint = id; T[id] = (T[id] || 0) + 1; this.G.hud?.hint?.(text); }
   fresh() { this.G.hud?.pips?.(); }
   // ------------------------------------------------------------------------------------------- every frame
-  update(dt, real) { if (!this.ready || !this.G.live) return; this.idle += real; this.beatOf.update(dt, real); this.vermin.update(dt); this.souls.update(dt, real); this.brink.update(dt); this.parry.update(dt); this.horns.update(dt); this.candles.update(dt); this.nemesis.update(); const q = this.now; if (q && !this.beatOf.on) { q.at += real; q.left -= real; if (q.left <= 0) this.answer(q.usual || 0, false); } }
+  update(dt, real) { if (!this.ready || !this.G.live) return; this.idle += real; this.beatOf.update(dt, real); this.vermin.update(dt); this.souls.update(dt, real); this.brink.update(dt); this.parry.update(dt); this.horns.update(dt); this.candles.update(dt); this.nemesis.update(); this.hand.update(dt, real); this.wager.update(dt); const q = this.now; if (q && !this.beatOf.on) { q.at += real; q.left -= real; if (q.left <= 0) this.answer(q.usual || 0, false); } }
   outlines(o) { this.vermin.outlines(o); }
   // ------------------------------------------------------------------------------------------- a finger
   /** true: it meant something here, and the hero is not to walk there. */
-  tap(px, py) { if (!this.ready || !this.G.live) return false; if (this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
-  drag(px, py) { if (!this.ready) return false; if (this.lx !== undefined) { const n = Math.min(8, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 26)); for (let i = 1; i <= n; i++) if (this.souls.touch(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 34)) this.act(); } this.lx = px; this.ly = py; return !!this.drags; }
-  drop() { this.drags = false; this.lx = undefined; }
+  tap(px, py) { if (!this.ready || !this.G.live) return false; if (this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.hand.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
+  drag(px, py) { if (!this.ready) return false; if (this.hand.drag(px, py)) { this.act(); return true; } if (this.lx !== undefined) { const n = Math.min(8, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 26)); for (let i = 1; i <= n; i++) if (this.souls.touch(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 34)) this.act(); } this.lx = px; this.ly = py; return !!this.drags; }
+  drop() { this.hand.drop(); this.drags = false; this.lx = undefined; }
   /** Over the picture, in CSS pixels. */
-  draw(x, st, w, h) { if (!this.ready) return; this.brink.draw(x, st); this.parry.draw(x, st); this.beatOf.draw(x, st, w, h); }
+  draw(x, st, w, h) { if (!this.ready) return; this.hand.draw(x, st); this.brink.draw(x, st); this.parry.draw(x, st); this.beatOf.draw(x, st, w, h); }
 }

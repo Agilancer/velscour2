@@ -24,7 +24,7 @@ ROUND = dict(                                                                # c
 
 def after(t):
     """What all twenty get at the very end: trousers and boots that are nearly black come up by about 15% in their middle tones (folds and seams stay dark, the hue stays); on a phone the legs were one black block. And the specks that turn into threads when he moves are gone."""
-    [TB.clasp(t, *q[:3], **q[3]) for q in ROUND.get(t.n, ())]; t.skull(getattr(t, 'chin', None)); t.sew(getattr(t, 'rags', 108)); t.crumbs(); t.adrift(**getattr(t, 'web', {})); l = t.wide(t.l, 7); a = np.maximum(step(t.w('thigh', 'shin', 'foot'), .35, .7) * t.on('legs', 'boots'), t.on('boots')) * (1 - step(l, .20, .33)) * step(t.l, .035, .085) * (1 - t.w('hand', 'fing', 'tip', 'fore')); a = t.soft(a, 1.5)
+    [TB.clasp(t, *q[:3], **q[3]) for q in ROUND.get(t.n, ())]; t.skull(getattr(t, 'chin', None)); t.n in ('necromancer_archivist',) and t.apart(); t.sew(getattr(t, 'rags', 108)); t.crumbs(); t.adrift(**getattr(t, 'web', {})); l = t.wide(t.l, 7); a = np.maximum(step(t.w('thigh', 'shin', 'foot'), .35, .7) * t.on('legs', 'boots'), t.on('boots')) * (1 - step(l, .20, .33)) * step(t.l, .035, .085) * (1 - t.w('hand', 'fing', 'tip', 'fore')); a = t.soft(a, 1.5)
     t.B = np.clip(t.B * (1 + .19 * a)[..., None] + np.array([.012, .011, .010], np.float32) * a[..., None], 0, 1); t.O[..., 1] += (np.maximum(t.O[..., 1], .72) - t.O[..., 1]) * a * cloth(t); getattr(t, 'crown', lambda: dull(t))()
 
 

@@ -1,6 +1,6 @@
 // The castle of Thornwick Motte, laid out without a screen: the same twice, every spot within reach, nobody out by anything but the gateway (and, once the wall is down, the hole).
 //   node tools/tests/siege.mjs            [map: any word prints the yard]  the layout is src/world/siege.js, drawn by world/ramparts.js, played by live/siege.js; the night itself is played through by tools/tests/night.js. Also: no two of the company move or strike alike, nor like the brood
-import { existsSync, readFileSync } from 'node:fs';
+import '../review/bare.mjs'; import { existsSync, readFileSync } from 'node:fs';
 const { laySiege, open, back, HU, DV, OUT } = await import('../../src/world/siege.js');
 let bad = 0; const tally = {}, fail = (s, w) => { bad++; if (bad < 15) console.log('seed', s, w); }, t = Date.now(), N = 200;
 for (let s = 1; s <= N; s++) { const A = laySiege(s), S = A.siege, n = A.nav; if (!S.order || S.order.length !== 7 || new Set(S.order).size !== 7) { fail(s, 'order'); continue; } S.order.forEach((k, i) => ((tally[k] ||= Array(7).fill(0))[i]++));

@@ -2,5 +2,5 @@
 <script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js"}}</script>
 <script type="module">
 import { Title } from '../../src/ui/title.js'; const q = new URLSearchParams(location.search); if (q.has('alpha')) document.body.style.background = 'transparent'; const T = window.T = new Title(document.querySelector('#c'), { base: '../../', low: q.has('low'), alpha: q.has('alpha'), dpr: +(q.get('dpr') || 1) });
-try { await T.load(); T.still = q.has('still'); if (q.has('look')) T.watch(...q.get('look').split(',').map(Number)); const n = +(q.get('t') || 6) * 30; for (let i = 0; i < n; i++) { T.update(1 / 30); if (q.has('look')) T.look.t = 2; } T.render(); } catch (e) { console.error(e.stack); } window.READY = true;
+try { await T.load(); if (q.has('bare')) { const g = T.M.geometry; g.setDrawRange(0, g.index.count - (q.has('low') ? 3000 : 8000) * 3); }  /* the hands are its last piece */ T.still = q.has('still'); if (q.has('look')) T.watch(...q.get('look').split(',').map(Number)); const n = +(q.get('t') || 6) * 30; for (let i = 0; i < n; i++) { T.update(1 / 30); if (q.has('look')) T.look.t = 2; } T.render(); } catch (e) { console.error(e.stack); } window.READY = true;
 </script>

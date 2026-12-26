@@ -35,7 +35,7 @@ export function read(s, air = .5, base = null) {
   const L = q[q.length - 1], strip = (x) => x.replace('~', ''), one = q.length === 1; if (up) { o.flat = true; o.full = true; } if (one) o.mir = L[0] === '~'; else { o.mir = L[0] === '~'; o.mir1 = q[0][0] === '~'; }
   const c = one ? cut(strip(L), o) : splice(strip(q[0]), strip(L), o); if (up) c.ev = [[.1, 'jump'], [Math.max(.2, air - .1), 'whoosh']]; return c;
 }
-/** The plain blow of every class is struck with the three blows its own animator gave it (swing1 to swing3 in anim/own_a.js, own_b.js), one after another. */
+/** The plain blow of every class is struck with the three blows its own animator gave it (swing1 to swing3 in anim/own/<class>.js), one after another. */
 export const PLAIN = { paladin: 'Smite', ranger: 'Quick Shot', wizard: 'Fireball', necromancer: 'Bone Spear', barbarian: 'Bash', dragoon: 'Lance Jab', totem_master: 'Elemental Shock', death_knight: 'Frost Strike', arcane_sorcerer: 'Star Missiles', carrion_witch: 'Rot Bolt', bard: 'Plucked Note', slime_lord: 'Slime Ball', boomerang_knight: 'Cross Cut', lancer: 'Lance Thrust', dragon_knight: 'Dragon Fang Strike', gunner: 'Burst Fire', monk: 'Fist of Fury', rogue: 'Sinister Strike', ninja: 'Crescent Cut', vampire: 'Riposte' };
 const made = {}, used = new Set(['=lance', '=drive', '=roar']);
 for (const c in BOOK) for (const n in BOOK[c]) for (const g of [BOOK[c][n]].flat()) if (g) used.add(g.replace(/[@=^].*$/, ''));
@@ -53,8 +53,8 @@ const FULL = ['paladin', 'ranger', 'necromancer', 'dragoon'];
 export const wordsOf = (cls) => (FULL.includes(cls) ? BOOK[cls] : (made['?' + cls] ||= { ...invent(cls), ...BOOK[cls] }));
 /** The recorded clips of a skill, or null when it keeps the written ones. */
 export function gestureOf(cls, k, look, base) {
-  const id = cls + ':' + k.id; if (id in made) return made[id]; if (PLAIN[cls] === k.name) { const C = HEROES[cls].clips, L = ['swing1', 'swing2', 'swing3'].map((n) => C[n]).filter(Boolean); if (L.length) return (made[id] = L); } const w = wordsOf(cls)?.[k.name]; if (!w) return (made[id] = null);
-  const own = look?.clips || (look?.clip ? [look.clip] : []); return (made[id] = [w].flat().map((g, i) => (g ? read(g, look?.air || .5, base) : own[i % own.length])).filter(Boolean));
+  const id = cls + ':' + k.id; if (id in made) return made[id]; if (PLAIN[cls] === k.name) { const C = HEROES[cls].clips, L = ['swing1', 'swing2', 'swing3'].map((n) => C[n]).filter(Boolean); if (L.length) return (made[id] = L); } const w = HEROES[cls].skills?.[k.name] || wordsOf(cls)?.[k.name]; if (!w) return (made[id] = null);
+  const own = look?.clips || (look?.clip ? [look.clip] : []); return (made[id] = [w].flat().map((g, i) => (g ? (typeof g === 'string' ? read(g, look?.air || .5, base) : g) : own[i % own.length])).filter(Boolean));
 }
 /** Every set of recordings a class needs, so that they are there before it fights. */
-export function setsFor(cls) { const S = new Set(), eat = (s) => { for (const n of s.replace(/@.*$|!/g, '').split(/[+>^]/)) { const c = CUTS[n.replace('~', '')]; if (c) S.add(c[0].replace('~', '').split('/')[0]); } }; const W = wordsOf(cls); for (const n in W) for (const g of [W[n]].flat()) if (g) eat(g); return [...S]; }
+export function setsFor(cls) { const S = new Set(), eat = (s) => { for (const n of s.replace(/@.*$|!/g, '').split(/[+>^]/)) { const c = CUTS[n.replace('~', '')]; if (c) S.add(c[0].replace('~', '').split('/')[0]); } }; const W = { ...wordsOf(cls), ...HEROES[cls].skills }; for (const n in W) for (const g of [W[n]].flat()) if (typeof g === 'string') eat(g); else for (const p of g?.parts || []) S.add(p.mo.replace('~', '').split('/')[0]); return [...S]; }

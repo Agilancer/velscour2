@@ -1,0 +1,24 @@
+// What the heroes' own files (one per class, beside this one) share: how a deed is written, never what it looks like.
+// Channels: rig.js. cut, splice, chain, take, reel, fall, lay: cuts.js. `clip(dur, ev, keys, o)` writes one by hand.
+import { take, reel, fall, clip, fist, cut } from '../cuts.js';
+export { take, reel, fall, clip, fist, cut };
+
+export const D = (v) => Math.round(v * 1000) / 1000;
+/** A recording played at a pace of our own. at: [[second of the clip, second of the recording, then if another recording takes over here: its name, where the last one had got to, how long they melt]...]; the wind-up can be held back, the blow quick, the way home slow or backwards. */
+export function act(mo, at, ev, o = {}) {
+  const parts = []; at.forEach(([t, s, to, , mix], i) => { const n = at[i + 1]; if (to) mo = to; if (n) parts.push({ mo, from: s, rate: D(((n[2] ? n[3] ?? s + (n[0] - t) : n[1]) - s) / (n[0] - t)), t0: t, t1: n[0], ...(i && !to ? { same: true } : {}), ...(i && to ? { mix: mix || .1 } : {}) }); });
+  return { parts, dur: at[at.length - 1][0], ev, out: .2, fade: .12, ...o };
+}
+export const hit = (t, w = .12) => [[D(Math.max(.02, t - w)), 'whoosh'], [t, 'hit']], cast = (t, w = .1, n = 'cast') => [[D(Math.max(.02, t - w)), 'whoosh'], [t, n]];
+
+export const O3 = [0, 0, 0], ARMS = ['aL', 'fL', 'hL', 'aR', 'fR', 'hR'], LIMB = /^([afh][LR]|arms|fores|hands)$/;
+/** Where an arm points when it was written for a straight back and the back is bent forward by p degrees. */
+export const tip = (p, v) => { const a = p * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [v[0], v[1] * c + v[2] * s, v[2] * c - v[1] * s]; };
+export const bent = (p, S) => Object.fromEntries(Object.entries(S).map(([k, v]) => [k, LIMB.test(k) ? tip(p, v) : v]));
+/** The way home: every joint back to how this body stands, so that no blow ends in a statue. */
+export const home = (S) => ({ chest: O3, spine: O3, hips: O3, neck: O3, head: O3, root: O3, kL: O3, kR: O3, ...Object.fromEntries(ARMS.map((k) => [k, S[k]])) });
+/** A deed by hand that sets out from the stance (fade: how long the first pose takes) and goes back to it by its end. P: how far this back is bent as it stands; then all arms are written for a straight one. */
+export const deed = (S, P) => (dur, ev, keys, o = {}) => { const at = {}, K = P === undefined ? keys : keys.map(([t, v, e]) => { let p = P; for (const c of ['hips', 'spine', 'chest']) p += (at[c] = v[c]?.[0] ?? at[c] ?? 0); return [t, bent(p, v), e]; }); return clip(dur, ev, o.hold ? K : [...K, [dur, home(S)]], { fade: .1, out: .14, ...o }); };
+/** A turn on the heel out of a recording, quicker than cut() lets a body spin: from a, struck at h, let go at b. */
+export const whirl = (mo, a, h, b, rate, back, o = {}) => { const at = Math.round((h - a) / rate * 1000) / 1000, end = Math.round((at + (b - h) / back) * 1000) / 1000; return { parts: [{ mo, from: a, rate, t0: 0, t1: at }, { mo, from: h, rate: back, t0: at, t1: end, same: true }], dur: end, ev: [[Math.max(.02, at - .1), 'whoosh'], [at, 'hit']], out: .16, fade: .06, ...o }; };
+export const HOOK = { fingR: [0, 0, 62], tipR: [0, 0, 74] }, OPEN = { fingR: [0, 0, 6], tipR: [0, 0, 6] };

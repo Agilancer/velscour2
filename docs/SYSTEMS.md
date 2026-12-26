@@ -41,6 +41,6 @@ about 50 seconds in all, and leaves by the portal. Way in: the door "Home, to th
 each with the way through the tree, the skills and the gear that make it). Auto-play spends points along the chosen build. Check: `tools/tests/tree.mjs`, `builds.mjs`.
 
 ## Bodies (`src/anim/`)
-`heroes.js` puts a hero together: COMMON < style < school < **OWN** (`own_a.js`, `own_b.js`: what this class does that nobody else does; add there first).
+`heroes.js` puts a hero together: COMMON < style < school < **OWN** (`own/<class>.js`: what this class does that nobody else does; add there first).
 `rig.js` does what no clip needs to know: feet stay, cloth hangs, both hands stay on a great sword (`hold`), the palm turns up under what hovers (`offer`), a haft does not cross the face (`clearFace`), the dead sink until the floor holds them (`falling`, `limp`).
 `body.js` lets dead hands go (`letGo`, `tumble`). A clip called `die*` needs an event `'fall'`: that is when the weight comes down.

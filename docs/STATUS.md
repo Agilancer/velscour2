@@ -9,7 +9,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 
 | Part | State |
 |---|---|
-| Twenty classes | All playable, 36 skills each, every one with its own look, gesture and sound (`unique.mjs --all` says 0). Own blows, falls, guards and walks (`own_a.js`, `own_b.js`) |
+| Twenty classes | All playable, 36 skills each, every one with its own look, gesture and sound (`unique.mjs --all` says 0). Own blows, falls, guards and walks (`src/anim/own/<class>.js`) |
 | Hero models | Critics' round 3 (`critics/round3/`): animator approves 14 of 20, technical art 9, artist 4. **Totem Master, Lancer and Gunner have all three votes**; round 4 is next, with new sheets |
 | Armour | 180 suits of six interchangeable pieces, nine for each class, 61 of them kitbashed (`tools/forge/armourer.py`, `suitbook.py`). Not judged yet |
 | Weapons, shields, off-hands | About 150. One round of critics: 17 of 188 had all three votes |

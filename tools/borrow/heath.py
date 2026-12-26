@@ -17,16 +17,16 @@ def out(k, a, relief, rough, wet=None):
     Image.fromarray((np.dstack([c, h]) * 255).astype(np.uint8), 'RGBA').save(os.path.join(ROOT, f'assets/tex/{k}_c.webp'), quality=84, method=5, exact=True); Image.fromarray((np.dstack([nx * q * .5 + .5, ny * q * .5 + .5, r, ao]) * 255).astype(np.uint8), 'RGBA').save(os.path.join(ROOT, f'assets/tex/{k}_n.webp'), quality=86, method=5, exact=True); print(k, 'made', np.round(c.mean((0, 1)), 3), 'light', round(float((c @ LUM).mean()), 3), flush=True)
 def heath():
     """Bent grass bleached to straw, the black turf it stands in, and heather in cushions: brown wood, violet where it still flowers."""
-    a, b = pic('p2/p2_dead_grass'), pic('p2/p2_straw_ground', 1); la = a @ LUM; lb = b @ LUM; la = la / la.std() * .5; lb = lb / lb.std() * .5; m = step(la - la.mean() + blot(3, 40) * .35, -.2, .5)[..., None]; grass = tint(a, (.085, .066, .046), (.46, .39, .255), .85) * m + tint(b, (.10, .077, .05), (.60, .50, .315), 1.05) * (1 - m)
-    r = np.random.default_rng(5); n = blot(8, 46); k = step(n, .62, 1.0); fleck = g(r.normal(size=(S, S)), 1.7); fleck = fleck / fleck.std(); wood = tint(a, (.05, .032, .034), (.235, .165, .155), .9); bell = step(fleck, 1.0, 1.7)[..., None]; heather = wood * (1 - bell * .85) + np.array([.40, .225, .33]) * bell * .85; k = k[..., None] * .9
-    return grass * (1 - k) + heather * k
+    a, b = pic('p2/p2_dead_grass'), pic('p2/p2_straw_ground', 1); la = a @ LUM; lb = b @ LUM; la = la / la.std() * .5; lb = lb / lb.std() * .5; m = step(la - la.mean() + blot(3, 40) * .35, -.2, .5)[..., None]; grass = tint(a, (.085, .066, .046), (.425, .375, .270), .85) * m + tint(b, (.10, .077, .05), (.545, .475, .335), 1.05) * (1 - m)
+    r = np.random.default_rng(5); n = blot(8, 62); k = step(n, .95, 1.6); fleck = g(r.normal(size=(S, S)), 1.7); fleck = fleck / fleck.std(); wood = tint(a, (.05, .036, .032), (.225, .165, .135), .9); bell = step(fleck, 1.0, 1.7)[..., None]; heather = wood * (1 - bell * .85) + np.array([.31, .20, .235]) * bell * .85; k = k[..., None] * .62; turf = tint(a, (.040, .036, .026), (.250, .220, .135), .95); t = step(blot(17, 110) + (la - la.mean()) * .6, -.1, 1.5)[..., None] * .8
+    grass = grass * (1 - t) + turf * t; return grass * (1 - k) + heather * k
 def fen():
     """Peat, and black water standing in it; moss the colour of old brass round the edge."""
     a = pic('fen_1'); l = a @ LUM; n = blot(11, 60); w = step(n, .85, 1.35) * .92; rim = step(n, .30, .95) * (1 - w) * (.55 + .45 * step(blot(12, 14), -.4, .8)); peat = tint(a, (.030, .022, .018), (.225, .168, .108), .95); moss = tint(a, (.060, .052, .026), (.285, .245, .120), .95); c = peat * (1 - rim[..., None] * .75) + moss * rim[..., None] * .75; c = c * (1 - w[..., None]) + (np.array([.030, .029, .031]) + (l[..., None] - l.mean()) * .06) * w[..., None]
     return np.clip(c, 0, 1), w
 def track():
     """The road nobody mends: gravel pressed into clay, the weeds coming up between."""
-    a, b = pic('road_gravel'), pic('dirt_1', 1); m = step(blot(21, 34) + (a @ LUM - (a @ LUM).mean()) * 4, -.35, .55)[..., None]; c = tint(a, (.10, .086, .072), (.50, .455, .385), 1.05) * m + tint(b, (.072, .054, .042), (.315, .243, .178)) * (1 - m); r = np.random.default_rng(7); f = g(r.normal(size=(S, S)), 1.3); f = step(f / f.std(), 1.7, 2.3) * step(blot(24, 30), .3, .9); return c * (1 - f[..., None] * .7) + np.array([.42, .36, .21]) * f[..., None] * .7
+    a, b = pic('road_gravel'), pic('dirt_1', 1); m = step(blot(21, 34) + (a @ LUM - (a @ LUM).mean()) * 4, -.35, .55)[..., None]; c = tint(a, (.070, .056, .044), (.300, .250, .195), 1.05) * m + tint(b, (.055, .041, .032), (.215, .160, .118)) * (1 - m); r = np.random.default_rng(7); f = g(r.normal(size=(S, S)), 1.3); f = step(f / f.std(), 1.7, 2.3) * step(blot(24, 30), .3, .9); return c * (1 - f[..., None] * .7) + np.array([.34, .29, .17]) * f[..., None] * .7
 if __name__ == '__main__':
     for n in sys.argv[1:] or ('heath', 'fen', 'track'):
         if n == 'heath': out('heath', heath(), 1.05, .95)

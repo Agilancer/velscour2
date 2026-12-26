@@ -5,7 +5,14 @@ from vale import STUFF, TEX, EXT, soiled, grain, Heap, B, spline, field, block, 
 from tools.forge.sdf import noise_points
 from valebook import thing, nz, DEAD, M, rags, torn
 P2 = EXT + '/bm/assets/game/tex/p2/p2_'
-STUFF.update(hide=(P2 + 'hessian_c.webp', .5, (.72, .58, .44), .8, 0), wool=(P2 + 'wool_blanket_c.webp', .9, (.80, .72, .60), .92, 0), char=(P2 + 'char_planks_c.webp', 1.1, (.62, .58, .56), .9, 0), daub=(P2 + 'sooty_plaster_c.webp', 1.8, (.80, .74, .62), .92, 0), peat=(TEX + 'dirt_1_c.webp', .9, (.34, .33, .20), .95, 0), tor=(P2 + 'granite_cliff_c.webp', 2.6, (1.05, 1.0, .92), .9, 0), ash=(TEX + 'bark_3_c.webp', .7, (.70, .74, .78), .85, 0), heather=((.225, .135, .165), 1, (1, 1, 1), .95, 0), twig=((.17, .115, .085), 1, (1, 1, 1), .9, 0), fernleaf=((.33, .185, .085), 1, (1, 1, 1), .9, 0), bent=((.66, .57, .36), 1, (1, 1, 1), .92, 0), cotton=((.86, .84, .76), 1, (1, 1, 1), .95, 0), rust=((.24, .12, .065), 1, (1, 1, 1), .72, .35), skin=((.60, .47, .31), 1, (1, 1, 1), .7, 0), ember=((1., .34, .06), 1, (1, 1, 1), .6, 0), tar=((.045, .038, .034), 1, (1, 1, 1), .42, 0), reed=((.60, .52, .31), 1, (1, 1, 1), .9, 0), foam=((.10, .10, .11), 1, (1, 1, 1), .25, 0))
+STUFF.update(hide=(P2 + 'hessian_c.webp', .5, (.72, .58, .44), .8, 0), wool=(P2 + 'wool_blanket_c.webp', .9, (.80, .72, .60), .92, 0), char=(P2 + 'char_planks_c.webp', 1.1, (.62, .58, .56), .9, 0), daub=(P2 + 'sooty_plaster_c.webp', 1.8, (.80, .74, .62), .92, 0), peat=(TEX + 'dirt_1_c.webp', .9, (.34, .33, .20), .95, 0), tor=(P2 + 'granite_cliff_c.webp', 2.6, (1.05, 1.0, .92), .9, 0), ash=(TEX + 'bark_3_c.webp', .7, (.70, .74, .78), .85, 0), heather=((.205, .130, .140), 1, (1, 1, 1), .95, 0), twig=((.17, .115, .085), 1, (1, 1, 1), .9, 0), pelt=(P2 + 'hessian_c.webp', .8, (.36, .25, .175), .92, 0), raw=(TEX + 'dirt_1_c.webp', .6, (.62, .15, .11), .5, 0), fernleaf=((.215, .135, .075), 1, (1, 1, 1), .9, 0), bent=((.66, .57, .36), 1, (1, 1, 1), .92, 0), cotton=((.86, .84, .76), 1, (1, 1, 1), .95, 0), rust=((.24, .12, .065), 1, (1, 1, 1), .72, .35), skin=((.60, .47, .31), 1, (1, 1, 1), .7, 0), ember=((1., .34, .06), 1, (1, 1, 1), .6, 0), tar=((.045, .038, .034), 1, (1, 1, 1), .42, 0), reed=((.60, .52, .31), 1, (1, 1, 1), .9, 0), foam=((.10, .10, .11), 1, (1, 1, 1), .25, 0))
+LEAFY = {'heather', 'fernleaf', 'bent', 'cotton', 'reed', 'blade', 'leaf', 'red', 'hide', 'wool'}
+class Heap(Heap):
+    def add(self, V, F, stuff, uv=None):
+        """A blade and its back have corners of their own: shared, the two sides cancel each other out and the thing is lit from nowhere, that is black."""
+        F = np.asarray(F, int); h = len(F) // 2
+        if stuff in LEAFY and uv is None and h and len(F) == 2 * h and np.array_equal(np.sort(F[:h], 1), np.sort(F[h:], 1)): super().add(V, F[:h], stuff); return super().add(V, F[h:], stuff)
+        return super().add(V, F, stuff, uv)
 WILD = dict(land=('dust', .10), sat=.85, blood=.12)
 
 # ------------------------------------------------------------------------------------------------ what is carried, thrown, and left sticking in things
@@ -314,10 +321,12 @@ def v_tuskoak():
 @thing
 def v_kill():
     """A cow, or it was one. They started at the soft end."""
-    q = Heap(491); g = q.g; S0 = [(-1.15, .30, .05), (-.6, .42, 0), (0, .46, -.03), (.55, .42, 0), (.95, .34, .12)]; P = limb(q, S0, .07, .05, 'bone', 7, 4, .02)
-    for i in range(8): x = -.62 + i * .17; [q.mesh(B.tube(spline([(x, .44, 0), (x - .02, .40 + .16, s * .28), (x - .04, .22, s * .50), (x - .02, .02, s * .36)], 3), np.linspace(.024, .012, 10), 5), 'bone') for s in (-1, 1) if not (s > 0 and i in (3, 6))]
-    v, t = field(lambda u, w: (-1.15 + u * 1.6, .06 + .44 * math.sin(w * 2.0) * (1 - .3 * u) + .05 * nz(u * 7, w * 7), -.62 + w * .62), 12, 7); t = torn(v, t, lambda c: nz(c[0] * 3, c[1] * 3, c[2] * 3) < .20); q.add(v, t, 'hide'); q.add(v, t[:, ::-1], 'red'); skull(q, (1.35, .20, .28), .34, 70, 1); [q.mesh(B.tube([(1.30, .36, .28 + s * .10), (1.24, .46, .28 + s * .30), (1.34, .62, .28 + s * .36)], [.040, .030, .005], 6), 'bone') for s in (-1, 1)]
-    [q.mesh(B.tube([(x, .12, z), (x + .35 * d, .10, z + .35), (x + .2 * d, .05, z + .62)], [.050, .038, .044], 6), 'hide') for x, z, d in ((-1.0, .2, -1), (.7, .25, 1))]; crow(q, (-.15, .47, -.02), 120); crow(q, (.9, .04, .95), 250); [q.stone(4910 + _, .26 * g.uniform(.6, 1.3), .07, .20, stuff='red', tris=40, cuts=5, rough=.12, at=(g.normal() * .6, -.01, .35 + g.normal() * .3), rot=(0, g.uniform(0, 360), 0)) for _ in range(9)]
+    q = Heap(491); g = q.g; R = lambda u: .44 * max(.02, math.sin(math.pi * (.10 + .80 * u))) ** .55 * (1 + .10 * math.sin(u * 9)); A = lambda w: 1.15 + w * 4.5                       # she lies on her side: hide all round, open along the belly, the ribs standing in the gap
+    v, t = field(lambda u, w: (-1.15 + u * 1.85, .30 + R(u) * math.sin(A(w)) * .82 + .02 * nz(u * 7, w * 7), R(u) * math.cos(A(w)) * 1.15 + .03 * nz(u * 6, w * 6, 3.)), 18, 14); t = torn(v, t, lambda c: c[2] < .14 or nz(c[0] * 4, c[1] * 4, c[2] * 4) < .30); q.add(v, t, 'pelt'); q.add(v * [1, .97, .97], t[:, ::-1], 'raw')
+    for i in range(9): u = .12 + i * .085; r = R(u) * .95; x = -1.15 + u * 1.85; e = 1.75 if i not in (3, 6) else .8; q.mesh(B.tube([(x + .03 * k, .30 + r * math.sin(a) * .84, r * math.cos(a) * 1.12) for k, a in enumerate(np.linspace(-.95, -.95 + e * 1.25, 8))], np.linspace(.026, .013, 8), 5), 'bone')
+    [q.stone(4950 + i, .30, .14, .22, stuff='raw', tris=60, cuts=6, rough=.1, at=(-.7 + i * .33, .16, .02 + .05 * g.normal())) for i in range(4)]; limb(q, [(.66, .40, -.02), (.92, .44, .06), (1.18, .30, .22)], .17, .11, 'pelt', 8, 4, .02); limb(q, [(-1.08, .34, 0), (-1.4, .20, .1), (-1.62, .03, .3)], .035, .015, 'pelt', 5, 4)
+    skull(q, (1.35, .20, .28), .34, 70, 1); [q.mesh(B.tube([(1.30, .36, .28 + s * .10), (1.24, .46, .28 + s * .30), (1.34, .62, .28 + s * .36)], [.040, .030, .005], 6), 'bone') for s in (-1, 1)]
+    [q.mesh(B.tube([(x, .12, z), (x + .35 * d, .10, z + .35), (x + .2 * d, .05, z + .62)], [.060, .042, .046], 6), 'pelt') for x, z, d in ((-1.0, .2, -1), (.55, .3, 1))]; crow(q, (-.15, .585, -.10), 120); crow(q, (.9, .04, .95), 250); [q.stone(4910 + _, .26 * g.uniform(.6, 1.3), .07, .20, stuff='raw', tris=40, cuts=5, rough=.12, at=(g.normal() * .6, -.01, .35 + g.normal() * .3), rot=(0, g.uniform(0, 360), 0)) for _ in range(9)]
     return q.bake('v_kill', dict(WILD, blood=1.0, light=1.0), out=512)
 
 # ------------------------------------------------------------------------------------------------ what they wear

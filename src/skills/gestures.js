@@ -33,7 +33,7 @@ const HELD = ['aL', 'fL', 'hL', 'aR', 'fR', 'hR', 'sh', 'gr'];
 export function read(s, air = .5, base = null) {
   if (s[0] === '!') { const c = read(s.slice(1), air); c.keep = HELD; return base ? lay(c, base, HELD) : c; } if (s.includes('>')) return chain(s.split('>')); let m = /^(.*?)(\^)?(?:@([\d.]+))?(?:=([\d.]+))?$/.exec(s), [, n, up, at, hold] = m, q = n.split('+'), o = { at: up ? air + .1 : at ? +at : undefined }; if (hold) { o.slow = .14; o.dur = +hold; }
   const L = q[q.length - 1], strip = (x) => x.replace('~', ''), one = q.length === 1; if (up) { o.flat = true; o.full = true; } if (one) o.mir = L[0] === '~'; else { o.mir = L[0] === '~'; o.mir1 = q[0][0] === '~'; }
-  const c = one ? cut(strip(L), o) : splice(strip(q[0]), strip(L), o); if (up) c.ev = [[.1, 'jump'], [Math.max(.2, air - .1), 'whoosh']]; if (hold) c.strain = c.ev.at(-1)[0] + .05; else if (!up) c.home = c.ev.at(-1)[0] + ({ call: .42, open: .30, raise: .30, ground: .26, pull: .26 }[c.kind] || .18); return c;
+  const c = one ? cut(strip(L), o) : splice(strip(q[0]), strip(L), o); if (up) { c.ev = [[.1, 'jump'], [Math.max(.2, air - .1), 'whoosh']]; c.home = air + .28; } if (hold) c.strain = c.ev.at(-1)[0] + .05; return c;
 }
 /** The plain blow of every class is struck with the three blows its own animator gave it (swing1 to swing3 in anim/own/<class>.js), one after another. */
 export const PLAIN = { paladin: 'Smite', ranger: 'Quick Shot', wizard: 'Fireball', necromancer: 'Bone Spear', barbarian: 'Bash', dragoon: 'Lance Jab', totem_master: 'Elemental Shock', death_knight: 'Frost Strike', arcane_sorcerer: 'Star Missiles', carrion_witch: 'Rot Bolt', bard: 'Plucked Note', slime_lord: 'Slime Ball', boomerang_knight: 'Cross Cut', lancer: 'Lance Thrust', dragon_knight: 'Dragon Fang Strike', gunner: 'Burst Fire', monk: 'Fist of Fury', rogue: 'Sinister Strike', ninja: 'Crescent Cut', vampire: 'Riposte' };
@@ -51,10 +51,12 @@ function invent(cls) {
 const FULL = ['paladin', 'ranger', 'necromancer', 'dragoon'];
 /** Chosen by hand above, or invented where nobody chose: a class whose book is new may name only the skills that need a gesture of their own. */
 export const wordsOf = (cls) => (FULL.includes(cls) ? BOOK[cls] : (made['?' + cls] ||= { ...invent(cls), ...BOOK[cls] }));
-/** The recorded clips of a skill, or null when it keeps the written ones. */
+/** No deed ends as a statue: a beam strains against what it lets out (rig.js), and a gesture out of a skill book, which only says how it begins, goes home by itself. */
+const alive = (c, k, L, book) => { if (!c?.ev?.length || c.hold || c.loop || c.strain !== undefined || c.home !== undefined) return c; const t = Math.max(c.ev.at(-1)[0], k.kind === 'leap' ? (c.ev.find((e) => e[1] === 'jump')?.[0] || .1) + (L?.air || .5) : 0); if (k.kind === 'beam' && c.dur - t > .5) c.strain = t + .08; else if (book && k.kind !== 'whirl' && c.dur - t > .4) c.home = t + .28; return c; };
+/** The clips of a skill: chosen in the hero's own file, recorded, or those of its book; null when nobody has any. */
 export function gestureOf(cls, k, look, base) {
-  const id = cls + ':' + k.id; if (id in made) return made[id]; if (PLAIN[cls] === k.name) { const C = HEROES[cls].clips, L = ['swing1', 'swing2', 'swing3'].map((n) => C[n]).filter(Boolean); if (L.length) return (made[id] = L); } const w = HEROES[cls].skills?.[k.name] || wordsOf(cls)?.[k.name]; if (!w) return (made[id] = null);
-  const own = look?.clips || (look?.clip ? [look.clip] : []); return (made[id] = [w].flat().map((g, i) => (g ? (typeof g === 'string' ? read(g, look?.air || .5, base) : g) : own[i % own.length])).filter(Boolean));
+  const id = cls + ':' + k.id; if (id in made) return made[id]; if (PLAIN[cls] === k.name) { const C = HEROES[cls].clips, L = ['swing1', 'swing2', 'swing3'].map((n) => C[n]).filter(Boolean); if (L.length) return (made[id] = L); } const w = HEROES[cls].skills?.[k.name] || wordsOf(cls)?.[k.name]; const own = (look?.clips || (look?.clip ? [look.clip] : [])).map((c) => alive(c, k, look, true)); if (!w) return own.length ? own : null;
+  return (made[id] = [w].flat().map((g, i) => (g ? (typeof g === 'string' ? read(g, look?.air || .5, base) : alive(g, k, look)) : own[i % own.length])).filter(Boolean));
 }
 /** Every set of recordings a class needs, so that they are there before it fights. */
 export function setsFor(cls) { const S = new Set(), eat = (s) => { for (const n of s.replace(/@.*$|!/g, '').split(/[+>^]/)) { const c = CUTS[n.replace('~', '')]; if (c) S.add(c[0].replace('~', '').split('/')[0]); } }; const W = { ...wordsOf(cls), ...HEROES[cls].skills }; for (const n in W) for (const g of [W[n]].flat()) if (typeof g === 'string') eat(g); else for (const p of g?.parts || []) S.add(p.mo.replace('~', '').split('/')[0]); return [...S]; }

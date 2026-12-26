@@ -15,7 +15,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Rings and amulets | Seven of each, sculpted, chosen by rarity. Seen as pictures and on the floor of the game; no critic has judged them |
 | Interface | Critics' round 1: the title passes, the other screens do not yet (5.5 to 7.5); cures under way, then round 2 |
 | Weapons, shields, off-hands | About 150. One round of critics: 17 of 188 had all three votes |
-| Foes, beasts, pets | All with skeletons and recorded or written motion; every skin cut apart where it was fused. Not judged since |
+| Foes, beasts, pets | All with skeletons and recorded or written motion. Critics' round 2 on the first 22 (`critics/foes/`): artist approves 4, technical lead 6, the animator waits for the new motion. Since then the stiff loads of those 22 no longer stretch, seen by nobody but their maker; paint and motion under way. 77 more have not had a round with whole models |
 | Numbers | Hold from level 1 to 100 and past it on Nights (`scale.mjs`, `builds.mjs`) |
 | Things to do | The Vigil (now with the Unseen Hand that throws enemies, and the Bookmaker), the Laws, the Duel ([`SYSTEMS.md`](SYSTEMS.md)) |
 | Staying alive on auto | The Forge no longer kills those who fight from afar over and over; the Arcane Sorcerer, once the weakest, goes through the whole Forge at its own level (45) with 2 deaths |

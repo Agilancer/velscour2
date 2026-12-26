@@ -141,7 +141,7 @@ Everything is started from the root of the repository. Each file begins with a c
 | `wear.sh`, `icons.js`, `vermin.js`, `horns.js`, `title.js` | suits on different bodies; button pictures; animals of the Vigil; horns; the title sculpture |
 
 ### Testing (`tools/tests`): section 5, and
-`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
+`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `how.js class= secs= lvl= area=` (why a hero dies: who, with what, from where) · `stuck.js` (where auto-play stands still) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
 
 ### Making (`tools/forge`, `tools/meshy`, `tools/borrow`, `tools/pets`, `tools/motion`, `tools/tree`, `tools/ui`)
 | Tool | For |
@@ -212,11 +212,11 @@ In the order in which to go on.
 ### 10.1 The interface (being rebuilt; the owner asked for it twice)
 **Done and looked at in three sizes:** the sculpted frames, the portraits, fight screen, questions, bag with the living hero and a comparison line by line, skills with chains between what needs what, settings, shop, tree, map, death screen, hall of heroes with faces. **Still to look at:** the guardian bar with a living guardian, the doors after a guardian, the book; the Vampire's skills still have drawn drops with letters instead of painted icons (rule: icons are painted or photographed); then three critics on the pictures of all screens.
 
-### 10.2 The heroes (rule 1 is open: three of twenty have all three votes)
-Round 3: animator 14 of 20 approved, technical art 9, artist 4. **Totem Master, Lancer and Gunner passed all three**; the other seventeen are not far away (6.5 to 8.5). **Since then** the relief of the sculpted parts was turned the right way up and the painter has gone through the artist's list ([`briefs/painter_state.md`](briefs/painter_state.md), if it is there), so **all old sheets are out of date**. Next: finish what is left of `critics/round3/heroes_animator.md` (section 11 below has the short list), shoot all twenty again, round 4.
+### 10.2 The heroes (rule 1 is open: three of twenty had all three votes in round 3)
+Round 3: animator 14 of 20 approved, technical art 9, artist 4; **Totem Master, Lancer and Gunner passed all three**. **Since then** the relief was turned the right way up, all twenty have been painted again and the animator's list has been worked off. What each has now and what is still open: [`briefs/painter_state.md`](briefs/painter_state.md), [`briefs/animator_state.md`](briefs/animator_state.md). **No critic has seen this state and all old sheets are out of date.** Next: shoot all twenty again (`judge.js`), round 4 (`briefs/critics.md`), cure, repeat.
 
 ### 10.3 The train, the Iron Express
-Can be walked and fought through; state, traps and next steps in [`briefs/train_state.md`](briefs/train_state.md) (written by its builder), the wish list in [`briefs/train.md`](briefs/train.md). Then the airship, the siege, the climb, the great hunt, one after the other. First game: `docs/AIRSHIP_3D.md`, `SKY_BATTLE.md`, `ENDLESS_SIEGE.md`, `SHEER_DROPS.md`, `SERPENTINE_TOWER.md`, `GREAT_HUNT.md` in the `velscour` repository; where each lives now: `src/data/legacy.js`.
+Can be walked and fought through; state, traps and next steps in [`briefs/train_state.md`](briefs/train_state.md) (written by its builder), the wish list in [`briefs/train.md`](briefs/train.md). Then the siege and the airship: their briefs are written ([`briefs/siege.md`](briefs/siege.md), [`briefs/airship.md`](briefs/airship.md)) and can be given to a builder as they are; then the climb and the great hunt. First game: `docs/AIRSHIP_3D.md`, `SKY_BATTLE.md`, `ENDLESS_SIEGE.md`, `SHEER_DROPS.md`, `SERPENTINE_TOWER.md`, `GREAT_HUNT.md` in the `velscour` repository; where each lives now: `src/data/legacy.js`.
 
 ### 10.4 Foes and beasts
 All have skeletons, recorded or written motion, two attacks and two deaths of their own. **Not judged** since the cloth, arms and relief were repaired. Shoot 74 foes and 17 beasts, three critics, cure, repeat. Then suits (180, never judged), pets and servants, weapons round 2 (17 of 188 passed the first), props and walls, spells.
@@ -224,15 +224,14 @@ All have skeletons, recorded or written motion, two attacks and two deaths of th
 ### 10.5 The engine
 Down from 1,139 to about 270 thousand triangles and from 188 to about 120 draws in a fight at `mid`; the game starts after 41 MB; way finding three times as fast; only what is seen is drawn. Textures went from 215 to 172 MB on `low` and `mid` (creases of things and all ORM pictures at half size, `cap` in `core/glb.js`); `sw.js` keeps what was fetched, so a later visit fetches 5 MB instead of 38 and starts without a network too (`shelf.js`); Settings has a 30-pictures-a-second choice for the battery; panels no longer draw the world behind them. **Open, worth most first:** GPU-compressed textures (KTX2/Basis with the transcoder vendored: a quarter of the memory, but every sheet must be packed again); ground textures at 512 for phones; steps that still take 60 to 100 ms now and then on a busy machine (`spike.js` names them: a kill with gore, a streak, the collector); fewer shader programs (45); lower limits in `perf.js` so that it fails when somebody makes it worse. **Nobody has measured it on a real phone**: ask the owner how it runs on theirs, and for the frame rate if they can see one.
 
-### 10.6 The Vigil, second batch (designed, nothing written)
-- **The Unseen Hand** (`src/live/hand.js`): kills fill up to three charges; press and flick on a foe and a giant hand (`t_reaching_hand`) throws it; champions are held and crushed, guardians get a slap.
-- **The Bookmaker** (`wager.js`, figure `npc_gamble`): appears before a pack or a guardian and takes a bet, ×2 to ×5.
+### 10.6 The Vigil, second batch
+**Done:** the Unseen Hand (`src/live/hand.js`) and the Bookmaker (`src/live/wager.js`), see SYSTEMS.md. Looked at on a phone held upright only. **Designed, not written:**
 - **A talking severed head on the belt** (`heads.js`): comments, warns, lies.
 - A line for each guardian's place instead of "The roof is quiet" everywhere (`places.js`).
 - Further: ultimates drawn with a finger, bargains with seven dead gods, dying words, woodcut photographs, a chalice, a gallery of dead gods, taps that goad or mark, a hero who learns from how the player plays, shards for the open wounds of the tree.
 
 ### 10.7 Numbers, fights, builds
-Hold from level 1 to 100 on paper and in `fight.js` (0 to 4 flasks, no deaths at 1, 10, 30, 60, 100). Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
+Hold from level 1 to 100 on paper and in `fight.js`. **The Infernal Forge used to kill whoever fights from afar** (a level 11 Ranger died 56 times and never finished). After taking turns, true shapes for dodging, breath between fights and the Grudge: Ranger 0, Wizard 1, Necromancer 0, Gunner 1, Totem Master 1, **Arcane Sorcerer still 4** in about 230 seconds. Those runs were stopped by the clock, not by the guardian: whole areas to the end (`bal.sh`) are due again. Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
 
 ### 10.8 Sound
 Every skill has its own phrase, every land its own song, every foe a voice. **Nobody has ever heard any of it**: a cloud machine has no ears. Ask the owner what is too loud, too much or missing.
@@ -242,8 +241,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
-**Heroes, from the critics:** the Rogue's right dagger 20 to 25 degrees further outwards (`own_a.js` rogue `hR`); arms that do not swing in the walk (Gunner, Rogue, Vampire, Dragon Knight, Ninja); Gunner's first two and Vampire's second blow come from the arm alone; long things across the own face (Carrion Witch, Totem Master, Ranger in the guard, Gunner in the cast); what falls from dead hands falls too slowly; Necromancer's walk .60 → .72 s, Death Knight's run .73 → .65, Ninja and Vampire's walk .93 s; feet still slide a little (Necromancer, Wizard, Ranger, Monk, Paladin); cloth or a wing stands over the corpse (Dragoon); the hurt clips to back, left and right are shared; the Totem Master's left hand.
-**The Ranger's bow is not seen in her hand** while she stands or runs (`arms.js`, how a bow is held; `rose_bow` sits beside the hand, `antler_bow` 26 cm off; `grips.js`); the string does not bend and no arrow lies on it.
+**Heroes:** corpses lie 5 to 37 cm in the floor, 21 of 180 have something standing half a metre high; the Dragoon's wings sink when he falls; only Barbarian, Ninja and Vampire walk in the tempo of the style guide (1.0 to 1.15 s), the Necromancer at .79; turns of more than 60 degrees in a picture in the Ranger's and the Boomerang Knight's throw, in `leap`, in the Necromancer's fall; Slime Lord, Death Knight and Barbarian still hold long things across their own face; ten classes share the hurt clips to back, left and right; the Monk's kick looks like a knee from the front.
+**Paint:** the Gunner's left muzzle is pale from straight in front and plain grey shows under the coat at the hip; a few dark flakes between the Lancer's thighs from behind; one fold of the Bard's cloak lights up red; the Death Knight is among the darkest.
 **Effects:** big flat orange crescents near the camera in a few Paladin skills; Inferno Beam's puffs; Dancing Rune Weapon and Dark Runeweapon use the same blade model; `seal()` is written four times in four books; the ring of auras and totems is shared by several classes; `cast.js` does not call `land` for walls; eleven shapes of Slime Lord and Wizard have more than 500 triangles.
 **Places:** hard-edged polygons near the necropolis statues; the forge's orange cracks end in nothing here and there; the gatehouse of Herrington Hollow is ragged where it is cut open; few props are used twice in town.
 **Foes:** the slime jar's inside; the bear's paw sinks at death; deer do not graze; the Wicker Porter's arms are fused; the Black Tongue's tongue; the Inward Crown slides in the run; the Lintel God is hazy; the Thorn Midwife's red leaves are too bright; the rat is too cute.
@@ -285,6 +284,7 @@ Kept up to date with each merge; the last entry is the newest.
 
 - **25 December 2026, evening.** Pull request 7 merged (zoom, one-pixel outlines, walls everywhere, a lighter engine, Herrington Hollow, relief the right way up). After it: the interface (10.1), the painter's pass over the heroes (10.2) and the train (10.3) were being worked on side by side. What of them is finished is merged with this page or right after it; `git log` tells which.
 - **26 December 2026.** Merged: the new interface, fifteen repainted heroes, the Iron Express from end to end, the shelf (`sw.js`). Being worked on: the last five heroes' paint and the gunner (`briefs/painter_state.md`), the animator's open points of round 3 (`briefs/animator_state.md`).
+- **26 December 2026, later.** Pull request 10: all twenty heroes repainted, the animator's list, auto-play that stays alive from afar, the Unseen Hand and the Bookmaker, briefs for the siege and the airship. Next on the table: round 4 of the critics on the heroes, the siege, the airship.
 
 ## 15. The road to ten out of ten
 

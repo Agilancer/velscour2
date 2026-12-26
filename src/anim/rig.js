@@ -29,7 +29,7 @@ function compile(clip, rig) {
     const mir = name === 'arms' || name === 'fores' || name === 'hands' || name === 'feet';          // both sides at once
     for (const ch of mir ? { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'], feet: ['kL', 'kR'] }[name] : [name]) {
       const c = rig.ci[ch]; if (c === undefined) continue;
-      let k = tr.find((x) => x.c === c); if (!k) tr.push(k = { c, t: [], v: [], e: [] }); const p = pose[name]; k.t.push(t); k.v.push(...(typeof p === 'number' ? [p, 0, 0] : p)); k.e.push(EASE[ease]);
+      let k = tr.find((x) => x.c === c); if (!k) tr.push(k = { c, t: [], v: [], e: [], at: clip.late?.[ch] ?? clip.late?.[name], to: clip.soon?.[ch] ?? clip.soon?.[name] }); const p = pose[name]; k.t.push(t); k.v.push(...(typeof p === 'number' ? [p, 0, 0] : p)); k.e.push(EASE[ease]);
     }
   }
   return { ...clip, dur: clip.dur || clip.keys[clip.keys.length - 1][0], tracks: tr, ev: clip.ev || [] };
@@ -92,7 +92,7 @@ export class Rig {
     sample(I.m, I.t, M); if (I.was) { I.k -= dt / .5; if (I.k <= 0) I.was = null; else { I.wt = (I.wt + dt) % I.was.dur; const e = I.k * I.k * (3 - 2 * I.k); blend(M, sample(I.was, I.wt, MA), e, e, V.mi); } } if (mw < .002) return;
     const ax = Math.abs(fx), az = Math.abs(fz), u = ax / (ax + az || 1), z = fz < 0 ? 'b' : 'f', x = fx > 0 ? 'l' : 'r'; let got = 0;
     const put = (m, w, o) => { if (w < .01) return; const A = got ? MA : MB; sample(m, ph * m.dur, A); if (o) blend(A, sample(o, o.go ? ph * o.dur : (this.t * (D.over.rate || 1)) % o.dur, MC), D.over.w ?? 1, 0); got += w; if (got > w) blend(MB, MA, w / got); }; for (const [g, w, o] of [[W.walk, 1 - run, W.owalk], [W.run, run, W.orun]]) { put(g[z], w * (1 - u), o); put(g[x], w * u, o); }
-    for (let q = 0; q < 2; q++) { MB[MP + 3 + q * 3] *= 1 + (long - 1) * u; MB[MP + 5 + q * 3] *= 1 + (long - 1) * (1 - u); } MB[MP + 1] -= Math.max(0, long - 1) * .09; if (D.limp) { const s = Math.sin(ph * TAU); MB[MP + 1] -= D.limp * Math.max(0, s); MB[MP] -= D.limp * .5 * s; }
+    for (let q = 0; q < 2; q++) { MB[MP + 3 + q * 3] *= 1 + (long - 1) * u; MB[MP + 5 + q * 3] *= 1 + (long - 1) * (1 - u); } if (D.low) for (let q = 0; q < 2; q++) { const i = MP + 4 + q * 3; MB[i] = REST[4 + q * 3] + (MB[i] - REST[4 + q * 3]) * lerp(D.low, 1, run); } MB[MP + 1] -= Math.max(0, long - 1) * .09; if (D.limp) { const s = Math.sin(ph * TAU); MB[MP + 1] -= D.limp * Math.max(0, s); MB[MP] -= D.limp * .5 * s; }
     if (k < .99) for (let q = 0; q < 2; q++) { const i = MP + 3 + q * 3; MB[i] = lerp(REST[3 + q * 3], MB[i], k); MB[i + 2] *= k; } blend(M, MB, mw, mw, V.mw);
   }
 
@@ -101,8 +101,9 @@ export class Rig {
     const M = this.V.M, s = this.now, sc = s.scale || 1, LL = this.legLen, c = Math.cos(s.yaw), n = Math.sin(s.yaw), F = this.soles ||= [0, 1].map(() => ({ on: -1, x: 0, z: 0, X: 0, Z: 0 })), out = 1 - Math.exp(-13 * dt);
     F.forEach((f, q) => {
       const L = this.leg['LR'[q]], m = MP + 3 + q * 3, r = (q ? BONE.footR : BONE.footL) * 4; if (!L) return; qRot(SO, 0, M, r, 0, -L.f[1], -.05); qRot(SO, 3, M, r, 0, -L.f[1], .13); const j = SO[1] < SO[4] ? 0 : 1, ax = L.f[0] + (M[m] - REST[3 + q * 3]) * LL + SO[j * 3], ay = L.f[1] + (M[m + 1] - REST[4 + q * 3]) * LL + SO[j * 3 + 1], az = L.f[2] + (M[m + 2] - REST[5 + q * 3]) * LL + SO[j * 3 + 2];
-      const wx = s.x + (ax * c + az * n) * sc, wz = s.z + (az * c - ax * n) * sc, fast = f.j === j ? Math.hypot(wx - f.wx, wz - f.wz) / Math.max(dt, 1e-4) : 9; f.j = j; f.wx = wx; f.wz = wz; const put = (x, z) => { f.X = s.x + (x * c + z * n) * sc; f.Z = s.z + (z * c - x * n) * sc; }; if (mw < .3 || ay > .045 || dt <= 0 || (f.on < 0 && ay > .02 && fast > .45 * Math.hypot(s.vx, s.vz) + .1) /* still on its way */) f.on = -1; else { if (f.on !== j) { f.on = j; put(ax + f.x, az + f.z); } const dx = (f.X - s.x) / sc, dz = (f.Z - s.z) / sc, x = dx * c - dz * n - ax, z = dx * n + dz * c - az; if (Math.hypot(x, z) > LL * .3) f.on = -1; else { f.x = x; f.z = z; } }
-      if (f.on < 0) { f.x -= f.x * out; f.z -= f.z * out; } M[m] += f.x / LL; M[m + 2] += f.z / LL;
+      const wx = s.x + (ax * c + az * n) * sc, wz = s.z + (az * c - ax * n) * sc, fast = f.j === j ? Math.hypot(wx - f.wx, wz - f.wz) / Math.max(dt, 1e-4) : 9; f.j = j; f.wx = wx; f.wz = wz; const put = (x, z) => { f.X = s.x + (x * c + z * n) * sc; f.Z = s.z + (z * c - x * n) * sc; }; if (mw < .3 || ay > .045 || dt <= 0 || (f.on < 0 && fast > (ay > .02 ? .45 : .7) * Math.hypot(s.vx, s.vz) + .1) /* still on its way, however low it skims */) f.on = -1; else { if (f.on !== j) { f.on = j; put(ax + f.x, az + f.z); } const dx = (f.X - s.x) / sc, dz = (f.Z - s.z) / sc, x = dx * c - dz * n - ax, z = dx * n + dz * c - az; if (Math.hypot(x, z) > LL * .3) f.on = -1; else { f.x = x; f.z = z; } }
+      if (f.on < 0) { f.x -= f.x * out; f.z -= f.z * out; } f.up = (f.up || 0) + ((f.on < 0 && mw > .3 && fast < 9 && fast > .6 * Math.hypot(s.vx, s.vz) + .2 ? Math.max(0, .042 - ay) : 0) - (f.up || 0)) * (1 - Math.exp(-28 * dt)); M[m + 1] += f.up / LL;        // a foot on its way clears the floor by three fingers
+      M[m] += f.x / LL; M[m + 2] += f.z / LL;
     });
   }
 
@@ -122,12 +123,12 @@ export class Rig {
   /** A clip of its own, learnt the first time it is used. */
   learn(name, clip) { return (this.clips[name] ||= compile(clip, this)); }
   play(name, { speed = 1, fade = .09, hold = false, at = 0, loop } = {}) {
-    const c = this.clips[name]; if (!c) return null; for (const l of this.layers) l.out = Math.min(l.out ?? 9, fade * 1.6);
+    const c = this.clips[name]; if (!c) return null; this.stop(fade * 1.6);
     const L = { c, name, t: at, w: 0, speed, fade: c.fade ?? fade, out: null, hold: hold || c.hold, loop: loop ?? c.loop, e: 0 }; this.layers.push(L); return L;
   }
   /** One of several clips of a kind: hurt, hurt2, hurt3. */
   one(name) { const L = (this.kinds ||= {})[name] ||= Object.keys(this.clips).filter((k) => k.replace(/\d+$/, '') === name); return L[Math.floor(Math.random() * L.length)] || null; }
-  stop(fade = .15) { for (const l of this.layers) l.out = Math.min(l.out ?? 9, fade); }
+  stop(fade = .15) { for (const l of this.layers) { if (l.out === null) l.out = fade; else if (fade < l.out) { if (l.ow) l.ow *= fade / l.out; l.out = fade; } } }          // one that is already on its way out goes quicker from where it is, it does not jump
   playing(name) { const l = this.layers[this.layers.length - 1]; return l && l.out === null && (!name || l.name === name) ? l : null; }
   /** Shove the upper body: direction in the world, strength in degrees. */
   kick(dx, dz, s) { const c = Math.cos(this.st.yaw), n = Math.sin(this.st.yaw); this.k[3] += (dx * n + dz * c) * s * 14; this.k[4] += (dx * c - dz * n) * s * 14; }
@@ -138,7 +139,7 @@ export class Rig {
     // ---- how it moves, in its own frame
     const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), vx = ((st.vx || 0) * cy - (st.vz || 0) * sy) / sc, vz = ((st.vx || 0) * sy + (st.vz || 0) * cy) / sc; let sp = Math.hypot(vx, vz); const yawv = this.st.yaw0 === undefined || dt <= 0 ? 0 : Math.atan2(Math.sin(st.yaw - this.st.yaw0), Math.cos(st.yaw - this.st.yaw0)) / dt, turn = Math.abs(yawv); this.st.yaw0 = st.yaw; const eff = Math.max(sp, Math.min(1.2, turn * .10));
     const Y = this.V, V = Y && this.ways(), PL = this.plus, cw = this.cw; PL.fill(0); this.moveW += (clamp(eff / (G.walk * .45)) - this.moveW) * (1 - Math.exp(-12 * dt)); this.run += (sstep(G.walk * 1.05, G.runAt || G.walk * 2.4, sp) - this.run) * (1 - Math.exp(-8 * dt)); const mw = this.moveW, run = this.run;
-    const wy = this.way ||= [0, 1], wk = 1 - Math.exp(-16 * Math.max(dt, .001)); if (sp > .05) { wy[0] += (vx / sp - wy[0]) * (mw < .1 ? 1 : wk); wy[1] += (vz / sp - wy[1]) * (mw < .1 ? 1 : wk); } const fx = sp > .05 ? wy[0] : 0, fz = sp > .05 ? wy[1] : 1, len = V ? this.stride(V, fx, fz, run) : 0, long = this.long = V ? (this.long || 1) + (clamp(Math.pow(Math.max(.05, eff / LL / this.pace(V, fz, run, len)), .42), .72, 1.34) * lerp(G.step ?? .9, 1, run) - (this.long || 1)) * wk : 1, stride = LL * (V ? len * long : lerp(G.stride || 1.5, G.runStride || 3.0, run)), duty = lerp(G.duty || .62, G.runDuty || .40, run), wasPh = this.ph; this.ph = (this.ph + eff * dt / stride) % 1; const ph = this.ph;
+    const wy = this.way ||= [0, 1], wk = 1 - Math.exp(-16 * Math.max(dt, .001)); if (sp > .05) { wy[0] += (vx / sp - wy[0]) * (mw < .1 ? 1 : wk); wy[1] += (vz / sp - wy[1]) * (mw < .1 ? 1 : wk); } const fx = sp > .05 ? wy[0] : 0, fz = sp > .05 ? wy[1] : 1, len = V ? this.stride(V, fx, fz, run) : 0, long = this.long = V ? (this.long || 1) + (clamp(Math.pow(Math.max(.05, eff / LL / this.pace(V, fz, run, len)), .42), .72, 1.34) * lerp(G.step ?? 1, G.runStep ?? 1, run) - (this.long || 1)) * wk : 1, stride = LL * (V ? len * long : lerp(G.stride || 1.5, G.runStride || 3.0, run)), duty = lerp(G.duty || .62, G.runDuty || .40, run), wasPh = this.ph; this.ph = (this.ph + eff * dt / stride) % 1; const ph = this.ph;
     cur.set(this.base); if (V) { this.under(V, dt, ph, mw, run, fx, fz, eff > .01 ? clamp(sp / eff) : 0, long); this.now = st; this.plant(dt, mw); if (D.moves.limp) { const s = Math.sin(ph * TAU) * mw, a = D.moves.limp * 90; this.plus[ci.hips * 3 + 2] += a * s; this.plus[ci.chest * 3 + 2] -= a * 1.3 * s; this.plus[ci.chest * 3] += a * Math.max(0, s); } cw.fill(0); const K = D.moves.keep; for (const c in K || {}) { const v = K[c], w = typeof v === 'number' ? v : lerp(v[0], lerp(v[1], v[2] ?? v[1], run), mw); for (const q of { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'], left: ['aL', 'fL', 'hL'], right: ['aR', 'fR', 'hR'] }[c] || [c]) if (ci[q] !== undefined) cw[ci[q]] = w; } this.V.on = true; Y.U.set(Y.M); Y.kw.set(cw); Y.sw.fill(0); Y.tw.fill(0); Y.has = Y.low = 0; } else { cw.fill(1); if (this.V) this.V.on = false; }
     const add = (c, x, y, z) => { const i = ci[c] * 3; cur[i] += x; cur[i + 1] += y; cur[i + 2] += z; };
     const plus = (c, x, y, z) => { const i = ci[c] * 3; PL[i] += x; PL[i + 1] += y; PL[i + 2] += z; }; if (V && D.moves.add) for (const c in D.moves.add) plus(c, ...D.moves.add[c]);
@@ -153,8 +154,9 @@ export class Rig {
     const s1 = Math.sin(ph * TAU), c1 = Math.cos(ph * TAU), s2 = Math.sin(ph * TAU * 2), lp = G.limp || 0, am = mw * (1 + (G.armSwing ?? .3));
     add('root', -s1 * (G.weave ?? .05) * mw, mw * lerp(-.02 + .03 * -Math.cos(ph * TAU * 2 + .6), -.05 + .07 * -Math.cos(ph * TAU * 2 + 1.1), run) * (G.bob ?? 1) - lp * .06 * mw * Math.max(0, s1), 0);
     const lean = (G.lean ?? 4) * mw + (G.runLean ?? 14) * run; add('hips', lean * .4 * fz, c1 * 7 * mw * (G.twist ?? 1), lp * 5 * s1 * mw + s1 * 3 * mw); add('spine', lean * .3 * fz, 0, -fx * lean * .4); add('chest', lean * .5 * fz + s2 * 2 * mw * (G.bob ?? 1), -c1 * 13 * mw * (G.twist ?? 1), lp * -6 * s1 * mw); add('neck', -lean * .5 * fz, c1 * 3 * mw, 0); add('head', -lean * .4 * fz - s2 * 2 * mw, c1 * 3 * mw, (G.loll || 0) * s1 * mw);
-    const as = (G.armSwing ?? .3) * mw * (1 + run); add('aL', 0, as * .15, -c1 * as); add('aR', 0, as * .15, c1 * as); add('fL', 0, run * .4 * as, run * .5 - c1 * as * .7); add('fR', 0, run * .4 * as, run * .5 * (D.weapon ? .2 : 1) + c1 * as * .7);
-    if (D.runPose && run > .01) for (const c in D.runPose) { const i = ci[c] * 3, v = D.runPose[c]; for (let k = 0; k < 3; k++) cur[i + k] = this.kind[ci[c]] === DIR ? lerp(cur[i + k], v[k] + (c[0] === 'a' ? (k === 2 ? (c[1] === 'L' ? -c1 : c1) * as * .6 : 0) : 0), run) : cur[i + k] + v[k] * run; }
+    const as = (G.armSwing ?? .3) * mw * (1 + run); add('aL', 0, as * .15, -c1 * as); add('aR', 0, as * .15, c1 * as); add('fL', 0, run * .4 * as - c1 * as * .55, run * .5 - c1 * as * .7); add('fR', 0, run * .4 * as + c1 * as * .55, run * .5 * (D.weapon ? .2 : 1) + c1 * as * .7);
+    if (G.cane !== undefined) add('hR', 0, 0, -c1 * .30 * mw * (1 - run));                                             // a staff to walk with is set down before him and left behind
+    if (D.runPose && run > .01) for (const c in D.runPose) { const i = ci[c] * 3, v = D.runPose[c]; for (let k = 0; k < 3; k++) cur[i + k] = this.kind[ci[c]] === DIR ? lerp(cur[i + k], v[k] + (k === 2 && c[0] === 'a' ? .6 : k === 1 && c[0] === 'f' ? .5 : k === 1 && c[0] === 'h' ? .25 : 0) * (c[1] === 'L' ? -c1 : c1) * as, run) : cur[i + k] + v[k] * run; }
     if (st.look !== null && st.look !== undefined) { const a = Math.atan2(Math.sin(st.look - st.yaw), Math.cos(st.look - st.yaw)), m = Math.abs(a) > 2.2 ? 0 : clamp(a, -1.1, 1.1) / DEG; this.look += (m - this.look) * (1 - Math.exp(-7 * dt)); } else this.look *= Math.exp(-4 * dt);
     if (!D.noLook) { plus('chest', 0, this.look * .22, 0); plus('neck', 0, this.look * .30, 0); plus('head', 0, this.look * .36, 0); }
     if (D.pose) D.pose(this, st, dt, add);
@@ -172,7 +174,7 @@ export class Rig {
         for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) { const w = this.lower[c] ? lw : ww; cw[c] *= 1 - w; Y.sw[c] = 1 - (1 - Y.sw[c]) * (1 - w); Y.tw[c] *= 1 - w; }
       }
       for (const k of C.tracks) {
-        let w = this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww; if (w <= 0) continue; if (V) { const o = cw[k.c]; cw[k.c] = o + (1 - o) * w; Y.tw[k.c] += (1 - Y.tw[k.c]) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
+        let w = (this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww) * (k.at === undefined ? 1 : sstep(k.at, k.at + .3, L.t)) * (k.to === undefined ? 1 : 1 - sstep(k.to, k.to + .3, L.t)); if (w <= 0) continue; if (V) { const o = cw[k.c]; cw[k.c] = o + (1 - o) * w; Y.tw[k.c] += (1 - Y.tw[k.c]) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
         const dirn = this.kind[k.c] === DIR; let a = 0;
         if (j < n - 1 && L.t > k.t[j]) a = k.e[j + 1]((L.t - k.t[j]) / (k.t[j + 1] - k.t[j]));
         for (let c = 0; c < 3; c++) { const v0 = k.v[j * 3 + c], v = j < n - 1 ? v0 + (k.v[j * 3 + 3 + c] - v0) * a : v0; T[c] = v; }
@@ -208,7 +210,9 @@ export class Rig {
       const w = cw[ci.root], a = ci.root * 3; rx = lerp(M[MP] * LL, rx, w) + PL[a] * LL; ry = lerp((M[MP + 1] - REST[1]) * LL, ry, w) + PL[a + 1] * LL; rz = lerp(M[MP + 2] * LL, rz, w) + PL[a + 2] * LL; const c = ci.hips * 3; qEuler(T, 4, PL[c], PL[c + 1], PL[c + 2]); qMul(T, 8, M, 0, T, 4); turn(T, 8, T, 0, cw[ci.hips], V.mb, hi); for (let q = 0; q < 4; q++) T[q] = T[8 + q];
     }
     for (let q = 0; q < 2; q++) { const s = 'LR'[q], L = this.leg[s]; if (!L) continue; const o = ft[q], k = ci['k' + s] * 3, sg = q ? -1 : 1; this.foot(s, g, o); o[0] += L.f[0] + cur[k] * LL * sg; o[1] += L.f[1] + cur[k + 1] * LL; o[2] += L.f[2] + cur[k + 2] * LL; o[1] += Math.max(0, Math.sin(Math.max(0, o[3]) * DEG)) * L.f[1] * .9; o[3] += clamp(cur[k + 1] * 60, 0, 40); if (V) { const w = cw[ci['k' + s]], m = MP + 3 + q * 3; for (let c = 0; c < 3; c++) o[c] = lerp(L.f[c] + (M[m + c] - REST[3 + q * 3 + c]) * LL, o[c], w); } }
-    if (this.leg.L && !st.air) for (let q = 0; q < 2; q++) { const L = this.leg['LR'[q]], o = ft[q]; qRot(T, 4, T, 0, L.h[0] - rw[hi * 3], L.h[1] - rw[hi * 3 + 1], L.h[2] - rw[hi * 3 + 2]); const hx = rw[hi * 3] + rx + T[4], hy = rw[hi * 3 + 1] + ry + T[5], hz = rw[hi * 3 + 2] + rz + T[6], hd2 = (o[0] - hx) ** 2 + (o[2] - hz) ** 2, m = (L.l1 + L.l2) * .985, v = Math.sqrt(Math.max(.01, m * m - hd2)); drop = Math.max(drop, hy - o[1] - v); }
+    if (this.leg.L && !st.air) for (let q = 0; q < 2; q++) { const L = this.leg['LR'[q]], o = ft[q]; qRot(T, 4, T, 0, L.h[0] - rw[hi * 3], L.h[1] - rw[hi * 3 + 1], L.h[2] - rw[hi * 3 + 2]); const hx = rw[hi * 3] + rx + T[4], hy = rw[hi * 3 + 1] + ry + T[5], hz = rw[hi * 3 + 2] + rz + T[6], m = (L.l1 + L.l2) * .985, f = V && g.mw > .3 && this.soles?.[q]; let hd2 = (o[0] - hx) ** 2 + (o[2] - hz) ** 2;
+      if (f) { const far = Math.sqrt(Math.max(.01, m * m - (hy - LL * .035 - o[1]) ** 2)), d = Math.sqrt(hd2); if (d > far) { if (d > far * 1.06) f.on = -1; if (f.on < 0) { const k = far / d - 1, a = (o[0] - hx) * k, b = (o[2] - hz) * k; o[0] += a; o[2] += b; f.x += a; f.z += b; hd2 = far * far; } } }          // a step no longer than the leg: rather a shorter one than hips that dive after the foot
+      const v = Math.sqrt(Math.max(.01, m * m - hd2)); drop = Math.max(drop, hy - o[1] - v); }
     drop = Math.min(drop, LL * .4); for (let c = 0; c < 4; c++) T0[c] = T[c];
     for (let i = 0; i < n; i++) {
       const p = par[i], q = i * 4, ec = this.eul[i], sj = this.sprOf[i], kd = this.kindOf[i];
@@ -308,10 +312,14 @@ export class Rig {
       if (L) { const d = clamp(L[0] * X + L[1] * Y + L[2] * Z, -1, 1), an = Math.acos(d), mx = lerp(16, 1.1, Math.min(1, w) ** 1.5) * dt; if (an > mx) { let ax = X - L[0] * d, ay = Y - L[1] * d, az = Z - L[2] * d; const q = Math.hypot(ax, ay, az) || 1, s = Math.sin(mx) / q, k = Math.cos(mx); X = L[0] * k + ax * s; Y = L[1] * k + ay * s; Z = L[2] * k + az * s; } }      // what lies has come to rest: it does not change its mind from one moment to the next
       laid[a] = [X, Y, Z]; if (wp[i * 3 + 1] + Y * l < this.low + r * sz * .5) { const v2 = clamp((this.low + r * sz * .5 - wp[i * 3 + 1]) / l, -.985, .985), h = Math.hypot(X, Z) || 1, m = Math.sqrt(1 - v2 * v2) / h; X *= m; Z *= m; Y = v2; }
       qArc(T, 16, x / l, y / l, z / l, X, Y, Z); for (let q = 0; q < 4; q++) T[20 + q] = wq[i * 4 + q]; qMul(wq, i * 4, T, 16, T, 20); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); };
-    const R = [['head', .10], ['chest', .13], ['hips', .12], ['neck', .08], ['handL', .035], ['handR', .035], ['foreL', .05], ['foreR', .05], ['shinL', .06], ['shinR', .06], ['footL', .06], ['footR', .06], ['toeL', .02], ['toeR', .02]], low = () => { let m = 9; for (const [b, r] of R) if (id[b] !== undefined) m = Math.min(m, wp[id[b] * 3 + 1] - r * sz); return m; };
+    const R = [['head', .10], ['chest', .13], ['hips', .12], ['neck', .08], ['handL', .035], ['handR', .035], ['foreL', .05], ['foreR', .05], ['shinL', .06], ['shinR', .06], ['footL', .045], ['footR', .045], ['toeL', .02], ['toeR', .02]], low = () => { let m = 9; for (const [b, r] of R) if (id[b] !== undefined) m = Math.min(m, wp[id[b] * 3 + 1] - r * sz); for (const b of ['footL', 'footR']) { const i = id[b], h = i === undefined ? 0 : this.rw[i * 3 + 1]; if (h > 0) for (const z of [-.05, .13]) { qRot(T, 24, wq, i * 4, 0, 1, 0); if (T[25] < .72) break; qRot(T, 24, wq, i * 4, 0, -h, z * sz); m = Math.min(m, wp[i * 3 + 1] + T[25]); } } return m; };          // a foot that stands has its sole on the floor, not its ankle
     const all = (d) => { if (d) for (let i = 0; i < this.n; i++) wp[i * 3 + 1] += d; };
     if (!(k > 0) && !g) { this.sink = 0; this.laid = null; return; } const w = k * k * (3 - 2 * k), hip = id.hips * 3 + 1, was = this.sink || 0; all(was); this.low = 0;
     const lw = low(), want = lerp(-lw * Math.max(Math.min(1, k * 4), lw > 0 ? g : 0), .12 * sz - wp[hip], w * w), d = want * (dt > 0 ? 1 - Math.exp(-26 * dt) : 1); all(d); this.sink = was + d;           // the hips go to the floor, and the rest of him is laid down from there
+    for (const s of 'LR') {                                                                                 // on his knees the toes do not stand in the floor: the foot is stretched back along the shin until it lies
+      const i = id['foot' + s], n = id['shin' + s]; if (i === undefined || n === undefined) continue; const h = this.rw[i * 3 + 1], room = wp[i * 3 + 1] - .015; qRot(T, 24, wq, i * 4, 0, -h * .8, .13 * sz); if (T[25] >= -room) continue; const l = Math.hypot(T[24], T[25], T[26]), a = [T[24] / l, T[25] / l, T[26] / l]; let b = [0, 1, 2].map((c) => wp[i * 3 + c] - wp[n * 3 + c]); const m = Math.hypot(...b) || 1; b = b.map((v) => v / m); if (b[1] < -.75) continue; if (b[1] * l < -room) b[1] = -Math.max(0, room) / l;
+      let u = 0, c = a; for (let q = 0; q < 8 && c[1] * l < -Math.max(0, room); q++) { u += .125; c = a.map((v, e) => v + (b[e] - v) * u); const w = Math.hypot(...c) || 1; c = c.map((v) => v / w); } qArc(T, 16, a[0], a[1], a[2], c[0], c[1], c[2]); for (let q = 0; q < 4; q++) T[20 + q] = wq[i * 4 + q]; qMul(wq, i * 4, T, 16, T, 20); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i);
+    }
     if (w > .02) {
       lie(id.spine !== undefined ? 'spine' : 'hips', 'chest', .13, w); lie('neck', 'head', .10, w); for (const s of 'LR') { const kn = wp[id['shin' + s] * 3 + 1]; lie('thigh' + s, 'shin' + s, kn > .34 * sz ? .30 : .07, w); lie('shin' + s, 'foot' + s, .06, w); lie('arm' + s, 'fore' + s, .05, w * .9); lie('fore' + s, 'hand' + s, .04, w); }
     }
@@ -327,7 +335,7 @@ export class Rig {
     const ox = wp[i * 3], oy = wp[i * 3 + 1], oz = wp[i * 3 + 2], L = S.L, wx = (x, z) => st.x + (x * cy + z * sy) * sc, wz = (x, z) => st.z + (z * cy - x * sy) * sc, P = S.p, Q = S.q, bx = wx(ox, oz), by = (st.y || 0) + oy * sc, bz = wz(ox, oz);
     const dx = T[4] * cy + T[6] * sy, dy = T[5], dz = T[6] * cy - T[4] * sy, LS = L * sc;
     if (!S.on || (P[0] - bx) ** 2 + (P[1] - by) ** 2 + (P[2] - bz) ** 2 > (LS * 3 + .5) ** 2) { S.on = true; P[0] = Q[0] = bx + dx * LS; P[1] = Q[1] = by + dy * LS; P[2] = Q[2] = bz + dz * LS; }
-    const fell = this.fell || 0, sk = S.k * (1 - .9 * fell), h = Math.min(dt, .034), dr = Math.exp(-S.d * (S.hem ? 1.8 : 1) * h), w = wob(this.t * .9 + S.i * .13) * S.wind;
+    const fell = this.fell || 0, sk = S.k * (1 - .9 * fell), h = Math.min(dt, .034), dr = Math.exp(-S.d * (S.hem ? 2.6 : 1) * h), w = wob(this.t * .9 + S.i * .13) * S.wind;
     for (let c = 0; c < 3; c++) { const v = (P[c] - Q[c]) * dr, f = c === 0 ? dx * sk * LS + w * .35 : c === 1 ? dy * sk * LS - S.g * (1 + fell) * LS : dz * sk * LS + w * .2; Q[c] = P[c]; P[c] += v + f * h * 1.0 * (h * 14); }
     const fix = () => { let ex = P[0] - bx, ey = P[1] - by, ez = P[2] - bz; const l = Math.hypot(ex, ey, ez) || 1; P[0] = bx + ex / l * LS; P[1] = by + ey / l * LS; P[2] = bz + ez / l * LS; }; fix();
     let mx = ((P[0] - st.x) * cy - (P[2] - st.z) * sy) / sc, my = (P[1] - (st.y || 0)) / sc, mz = ((P[0] - st.x) * sy + (P[2] - st.z) * cy) / sc;
@@ -337,7 +345,7 @@ export class Rig {
     }
     if (S.hem && fell < .3) {                                       // a hem hangs. In front it never stands out further than this, at the sides and behind a little more; only a raised thigh lifts what lies on it
       const ex = mx - ox, ey = my - oy, ez = mz - oz, r = Math.hypot(ex, ez), a = Math.atan2(r, -ey), f = r > 1e-5 ? ez / r : 0, H = HEM[S.j] || HEM[2]; let lim = lerp(H[1], f > 0 ? H[0] : H[2], f * f); lim = Math.max(lim, Math.min(S.lie + .10, .85));
-      if (S.on1) { const t = this.id['thigh' + S.on1] * 3, k = this.id['shin' + S.on1] * 3, tz = wp[k + 2] - wp[t + 2], ty = wp[t + 1] - wp[k + 1]; if (tz * f > 0) lim = Math.max(lim, Math.min(1.2, Math.atan2(Math.abs(tz), ty) + .12) * Math.abs(f)); }
+      if (S.on1) { const t = this.id['thigh' + S.on1] * 3, k = this.id['shin' + S.on1] * 3, tz = wp[k + 2] - wp[t + 2], ty = wp[t + 1] - wp[k + 1]; if (tz * f > 0) lim = Math.max(lim, Math.min(f > 0 ? .72 : 1.0, Math.atan2(Math.abs(tz), ty) + .12) * Math.abs(f)); }
       if (a > lim) { const q = Math.sin(lim) * L / (r || 1), e = 1 - Math.exp(-30 * h) * .5; mx = lerp(mx, ox + ex * q, e); mz = lerp(mz, oz + ez * q, e); my = lerp(my, oy - Math.cos(lim) * L, e); P[0] = wx(mx, mz); P[1] = (st.y || 0) + my * sc; P[2] = wz(mx, mz); for (let c = 0; c < 3; c++) Q[c] += (P[c] - Q[c]) * .35; }
     }
     if (my < .015) { my = .015; P[1] = (st.y || 0) + my * sc; }
@@ -348,7 +356,7 @@ export class Rig {
   at(name, v = new THREE.Vector3()) { const i = (this.id[name] ?? 0) * 3, s = this.st, c = Math.cos(s.yaw), n = Math.sin(s.yaw), x = this.wp[i] * s.scale, z = this.wp[i + 2] * s.scale; return v.set(s.x + x * c + z * n, s.y + this.wp[i + 1] * s.scale, s.z + z * c - x * n); }
 }
 
-const HEM = [[.42, .50, .56], [.56, .68, .80], [.66, .80, .94]];         // how far the three joints of a hem may stand from hanging, in radians: in front, at the side, behind
+const HEM = [[.34, .46, .54], [.44, .60, .76], [.50, .72, .88]];         // how far the three joints of a hem may stand from hanging, in radians: in front, at the side, behind
 const IDQ = new Float64Array([0, 0, 0, 1]), T0 = new Float64Array(4);
 function qSetInv(o, i, a, j) { o[i] = -a[j]; o[i + 1] = -a[j + 1]; o[i + 2] = -a[j + 2]; o[i + 3] = a[j + 3]; }
 function qInvRot(o, i, q, j, x, y, z) { T[60] = -q[j]; T[61] = -q[j + 1]; T[62] = -q[j + 2]; T[63] = q[j + 3]; qRot(o, i, T, 60, x, y, z); }

@@ -98,9 +98,9 @@ function tether(r) {
   }
   for (const [i, a] of [[2, 'neck'], [3, 'head']]) { const m = A[i], j = id[a]; if (!m || j === undefined) continue; const w = Math.min(1, Math.abs(lq[j * 4 + 3])), g = 2 * Math.acos(w) / DEG; if (g <= m) continue; const to = (m + m * .25 * (1 - Math.exp(-(g - m) / (m * .25)))) * DEG / 2, k = Math.sin(to) / Math.sqrt(1 - w * w) * Math.sign(lq[j * 4 + 3] || 1); for (let q = 0; q < 3; q++) lq[j * 4 + q] *= k; lq[j * 4 + 3] = Math.cos(to); qMul(wq, j * 4, wq, par[j] * 4, lq, j * 4); r.follow(j); }
 }
-/** Whoever walks looks where it is going, whoever stands looks at the one it stands before: what a recorded walk turns the face aside beyond ten degrees, a recorded idling beyond twenty-four, neck and head give back (the tilt stays as it is). */
+/** Whoever walks looks where it is going, whoever stands looks at the one it stands before: what a recorded walk turns the face aside beyond ten degrees, a recorded idling beyond fourteen, neck and head give back (the tilt stays as it is). */
 function ahead(r, w) {
-  if (w < .02) return; const { wq, lq, par, id } = r, free = 24 - 14 * r.moveW; for (const [n, k] of [['neck', .5], ['head', 1]]) { const h = id[n]; if (h === undefined) continue; qRot(S1, 0, wq, h * 4, 0, 0, 1); const y = Math.atan2(S1[0], S1[2]) / DEG, a = Math.abs(S1[1]) > .92 ? 0 : -Math.sign(y) * Math.min(60, Math.max(0, Math.abs(y) - free)) * w * k * DEG / 2; if (Math.abs(a) < .002) continue; S1[4] = 0; S1[5] = Math.sin(a); S1[6] = 0; S1[7] = Math.cos(a); for (let c = 0; c < 4; c++) S1[8 + c] = wq[h * 4 + c]; qMul(wq, h * 4, S1, 4, S1, 8); qInvMul(lq, h * 4, wq, par[h] * 4, wq, h * 4); r.follow(h); }
+  if (w < .02) return; const { wq, lq, par, id } = r, free = 14 - 4 * r.moveW; for (const [n, k] of [['neck', .5], ['head', 1]]) { const h = id[n]; if (h === undefined) continue; qRot(S1, 0, wq, h * 4, 0, 0, 1); const y = Math.atan2(S1[0], S1[2]) / DEG, a = Math.abs(S1[1]) > .92 ? 0 : -Math.sign(y) * Math.min(90, Math.max(0, Math.abs(y) - free)) * w * k * DEG / 2; if (Math.abs(a) < .002) continue; S1[4] = 0; S1[5] = Math.sin(a); S1[6] = 0; S1[7] = Math.cos(a); for (let c = 0; c < 4; c++) S1[8 + c] = wq[h * 4 + c]; qMul(wq, h * 4, S1, 4, S1, 8); qInvMul(lq, h * 4, wq, par[h] * 4, wq, h * 4); r.follow(h); }
 }
 /** A recorded blow was struck at somebody beside the camera: from .3 s before it lands until .4 s after it neck and head are turned to the victim, straight ahead and a man high. def.gaze: how much of the way (.85). */
 function gaze(r) {
@@ -454,7 +454,7 @@ const LATE = {
 /** A recorded deed does not stand and wait for its end: a breath after its last moment it goes home, through the foe's own way of standing. t: from when (else .42 s after the last moment). */
 function homeward(c, D, t) {
   const e = c.ev.filter((v) => !/whoosh/.test(v[1])).pop(), I = D.moves?.idle, mo = Array.isArray(I) ? I[0] : I; if (!e || !mo || c.hold || c.loop) return c; t ??= Math.min(e[0] + .42, Math.max(e[0] + .2, c.dur - .36)); if (c.dur - t < .26) return c; const P = c.parts.filter((p) => p.t0 < t).map((p) => (p.t1 > t ? { ...p, t1: t } : p));
-  return { ...c, parts: [...P, { mo, from: .3, rate: .8, t0: D3(t), t1: c.dur, mix: Math.min(.55, c.dur - t) }], back: D3(t) };
+  return { ...c, parts: [...P, { mo, from: .3, rate: Math.min(.8, D.moves.rest || 1), t0: D3(t), t1: c.dur, mix: Math.min(.55, c.dur - t) }], back: D3(t) };
 }
 /** A strike that goes on (game/strikes.js: jet, drain, sweep, whirl, guard, charge) is gone on with: the body does not come home before it is over, and while it lasts it works: it is thrown back by what it breathes, it hauls at what it drinks, it braces behind its shield. n: no two of them in the same time. */
 const GOES = {
@@ -544,12 +544,20 @@ const AIM = {
   barrow_bridegroom: { hand: [[0.05, 10], [1.02, 10], [1.97, 0]], bouquet: [[0.05, -27], [0.31, 15], [0.63, -2], [0.87, -70], [1.25, -70], [1.82, 0]], atk: [[0.05, -52], [1.18, -52], [1.68, 0]] },
   third_pallbearer: { hook: [[0.05, -48], [0.33, -31], [0.92, -48], [1.3, -48], [1.87, 0]], crows: [[0, 14]], atk2: [[0.05, -16], [0.92, -16], [1.12, -26], [1.3, -25], [1.87, 0]] },
 };
+/** How the recordings of standing are used by foes (motion.js, move): the bodies that lent them stood with a shoulder, one even with the back to the camera, some look far about or are only the way into a crouch that jumps back to its start twice a second. Here all of them stand with the breast to the hero (within thirty degrees), and of each only the seconds that can be gone on with. */
+const STAND = {
+  'magic/idle': '@30', 'magic/idle2': '@-10:2.9-4.4', 'magic/idle3': '@30', 'magic/idle4': '@30:0-2.9', 'magic/crouch-idle': '@16', 'axe/idle': '@14', 'axe/idle-looking1': '@14', 'axe/idle-looking2': '@14', 'axe/crouch-idle': '@18', 'axe/block-idle': '@10',
+  'plain/idle2': '@14', 'plain/idle3': '@8:2.4-3.5', 'plain/idle4': '@150', 'plain/idle5': '@150', 'plain/idleb': '@6:3.2-4.7', 'bow/idle1': '@34', 'bow/idle-03-examine': '@30', 'great/idle2': '@0:2.2-4', 'great/idle5': '@0:5.9-9.8', 'great/blocking': '@-58:.36-.5',
+  'sword/idle2': '@10:.6-2.4', 'sword/idle3': '@26:6.9-9.5', 'sword/idle4': '@20', 'sword/block-idle': '@30', 'sword/crouch-idle': '@8', 'sword/crouch-block-idle': '@30', 'sword/crouching': '@8:.34-.5', 'sword/crouching2': '@8:.4-.6',
+};
+const standing = (I) => (Array.isArray(I) ? I.map(standing) : I.includes('@') ? I : I[0] === '~' ? I + (STAND[I.slice(1)] || '').replace(/^@(-?\d+)/, (_, d) => '@' + -d) : I + (STAND[I] || ''));
 /** Something long in the right hand is carried clear of the floor while the body climbs: that arm has keys of its own. */
 const held = (c, arm) => { if (!arm) return c; for (const [, v] of c.keys) for (const [n, l, r] of [['arms', 'aL', 'aR'], ['fores', 'fL', 'fR'], ['hands', 'hL', 'hR']]) { if (v[n]) { v[l] = v[n]; delete v[n]; } delete v[r]; } c.keys.push(...arm); return c; };
 export function ownFoes(C) {
   let n = 0;
   for (const k in OWN_FOES) {
     const D = C[k], X = OWN_FOES[k]; n++; if (!D) continue; const { clips, pose, hurts, rise, moves, gaitOf, stays = [], lift, ...rest } = X; Object.assign(D, rest); if (FOES[k]) D.speed = FOES[k].speed * (FOES[k].runs ? 1 : .62); D.stiff ??= [0, 0, 34, 44]; if (gaitOf) D.gait = { ...D.gait, ...gaitOf }; if (moves) D.moves = { ...D.moves, ...moves }; if (lift && D.moves) { const a = D.moves.add || {}; D.moves = { ...D.moves, add: { ...a, neck: plus(a.neck || O, [-lift * .45, 0, 0]), head: plus(a.head || O, [-lift * .55, 0, 0]) } }; } D.extra = [...new Set([...(D.extra || []), ...Object.keys(X.fist || {}).flatMap((s) => ['fing' + s, 'tip' + s])])];
+    if (D.moves?.idle) D.moves = { ...D.moves, idle: standing(D.moves.idle), ...(/crouching|blocking/.test(D.moves.idle) ? { rest: .14 } : {}) };
     const all = { ...clips }; if (rise && !all.rise) all.rise = held(RISES[rise[0]](rise[1]), rise[1]?.arm); if (hurts) { delete D.clips.hurt2; Object.assign(all, HURTS[hurts[0]](hurts[1])); }
     for (const q in all) { const c = typeof all[q] === 'function' ? all[q](D.clips) : all[q]; if (c) { const had = q in D.clips; D.clips[q] = made(c, D); if (!had && /^atk/.test(q)) D.clips = { ...Object.fromEntries(Object.entries(D.clips).filter(([n]) => !/^(hurt|die|rise)/.test(n))), ...D.clips }; } else delete D.clips[q]; }
     for (const q in LATE[k] || {}) if (D.clips[q]?.parts) D.clips[q] = sooner(D.clips[q], LATE[k][q]);

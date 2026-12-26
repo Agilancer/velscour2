@@ -15,8 +15,8 @@ export function open(name, buf) {
 }
 /** Load sets of moves; a set that cannot be had is done without. */
 export const need = (names) => Promise.all([...new Set(names)].map((n) => (wait[n] ||= (globalThis.fetch ? fetch(HOME + n + '.bin').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))).then((b) => open(n, b)) : Promise.reject(new Error('no fetch'))).catch((e) => { console.warn('motion', n, e.message); delete wait[n]; }))));
-/** 'set/name', or '~set/name' mirrored; null while its set is not there. */
-export function move(ref) { const m = moves[ref]; if (m || ref[0] !== '~') return m || null; const a = moves[ref.slice(1)]; return a ? (moves[ref] = { ...a, name: ref, mir: true, go: a.go && [-a.go[0], a.go[1]] }) : null; }
+/** 'set/name', or '~set/name' mirrored; null while its set is not there. A way of standing may be written 'set/name@20:3.3-4.6': turned 20 degrees to its left, and only those seconds of it, there and back (past its end it goes on from its beginning). */
+export function move(ref) { const m = moves[ref]; if (m) return m; const w = /^(.+)@(-?\d+)(?::([\d.]+)-([\d.]+))?$/.exec(ref); if (w) { const a = move(w[1]), s = w[3] && [+w[3], +w[4]]; return a && (moves[ref] = { ...a, name: ref, aim: [[0, +w[2]]], len: a.dur, ...(s ? { span: s, dur: (s[1] - s[0]) * 2 } : {}) }); } if (ref[0] !== '~') return null; const a = moves[ref.slice(1)]; return a ? (moves[ref] = { ...a, name: ref, mir: true, go: a.go && [-a.go[0], a.go[1]] }) : null; }
 export const names = (s) => Object.keys(sets[s] || {});
 /** Every set a creature's motion comes from. */
 export function setsOf(def) { const S = new Set(), eat = (v) => { if (typeof v === 'string') { const m = /^~?([a-z]+)\//.exec(v); if (m) S.add(m[1]); } else if (v && typeof v === 'object') Object.values(v).forEach(eat); }; if (def?.moves) { const { idle, walk, run, over } = def.moves; eat(idle); eat(walk); eat(run); eat(over); } for (const k in def?.clips || {}) for (const p of def.clips[k].parts || []) eat(p.mo); return [...S]; }
@@ -24,14 +24,14 @@ export function setsOf(def) { const S = new Set(), eat = (v) => { if (typeof v =
 const PAIR = [0, 1, 2, 3, 4, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13];
 /** The pose of a move at a moment (seconds), into o. */
 export function sample(m, t, o) {
-  const f = Math.max(0, Math.min(m.f[m.k - 1], t * FPS)); let a = 0, b = m.k - 1; while (b - a > 1) { const c = (a + b) >> 1; if (m.f[c] <= f) a = c; else b = c; }
+  if (m.span) t = (m.span[0] + (m.span[1] - m.span[0]) * (.5 - .5 * Math.cos(t / m.dur * Math.PI * 2))) % m.len; const f = Math.max(0, Math.min(m.f[m.k - 1], t * FPS)); let a = 0, b = m.k - 1; while (b - a > 1) { const c = (a + b) >> 1; if (m.f[c] <= f) a = c; else b = c; }
   const u = m.k > 1 ? Math.min(1, (f - m.f[a]) / (m.f[b] - m.f[a])) : 0, D = m.d, i0 = a * W, i1 = b * W, S = 1 / 32767, mi = m.mir, g = mi ? -1 : 1;
   for (let k = 0; k < N; k++) {
     const p = i0 + k * 3, q = i1 + k * 3, o4 = (mi ? PAIR[k] : k) * 4, ax = D[p] * S, ay = D[p + 1] * S, az = D[p + 2] * S, aw = Math.sqrt(Math.max(0, 1 - ax * ax - ay * ay - az * az)); let bx = D[q] * S, by = D[q + 1] * S, bz = D[q + 2] * S, bw = Math.sqrt(Math.max(0, 1 - bx * bx - by * by - bz * bz));
     const s = ax * bx + ay * by + az * bz + aw * bw < 0 ? -u : u, v = 1 - u, x = ax * v + bx * s, y = (ay * v + by * s) * g, z = (az * v + bz * s) * g, w = aw * v + bw * s, l = 1 / Math.sqrt(x * x + y * y + z * z + w * w); o[o4] = x * l; o[o4 + 1] = y * l; o[o4 + 2] = z * l; o[o4 + 3] = w * l;
   }
   const L = (j, s) => (D[i0 + j] * (1 - u) + D[i1 + j] * u) * s; for (let k = 0; k < 11; k++) o[P + k] = L(45 + k, 1 / 4096); for (let k = 0; k < 6; k++) o[KN + k] = L(56 + k, 1 / 16384);
-  if (mi) { o[P] *= -1; o[TR] *= -1; for (let k = 0; k < 3; k++) { const s = k ? 1 : -1, x = o[P + 3 + k], y = o[KN + k]; o[P + 3 + k] = o[P + 6 + k] * s; o[P + 6 + k] = x * s; o[KN + k] = o[KN + 3 + k] * s; o[KN + 3 + k] = y * s; } } return o;
+  if (mi) { o[P] *= -1; o[TR] *= -1; for (let k = 0; k < 3; k++) { const s = k ? 1 : -1, x = o[P + 3 + k], y = o[KN + k]; o[P + 3 + k] = o[P + 6 + k] * s; o[P + 6 + k] = x * s; o[KN + k] = o[KN + 3 + k] * s; o[KN + 3 + k] = y * s; } } if (m.aim) spin(o, m.aim, 0); return o;
 }
 /** A clip made of cuts, at a moment, into o (x: room to work in). False when the recording is not there. */
 export function perform(C, t, o, x, m) {

@@ -125,6 +125,11 @@ const FRAG_ROUGH = /* glsl */`
 #endif
 `;
 
+/** A rag is so thin that both its sides share their points, and what is averaged there may look out at the back: a lamp behind it then shines through as if off polished steel, or the cloth is black. Such a normal is folded over to our side of its own face. */
+const FRAG_TURN = /* glsl */`
+{ vec3 own = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); float off = dot(normal, own); if (off < 0.) normal -= 2. * off * own; }
+`;
+
 const FRAG_OUT = /* glsl */`
 #ifdef SLIME
   { float nv = abs(dot(normal, normalize(vViewPosition))), thin = pow(1. - nv, 2.2), lit = min(1., dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, vec3(.33)) * 7. + .30); { vec3 a = reflectedLight.indirectSpecular, b = reflectedLight.directSpecular; outgoingLight -= gSlime * (a * .74 + max(b - vec3(.22, .30, .34) * (1. - .72 * gDome), 0.) * mix(.82, .96, gDome)); }      // he is wet, not a mirror: one broad gleam, no picture of the sky on his crown
@@ -139,7 +144,7 @@ const FRAG_OUT = /* glsl */`
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); if (l > 1.1) outgoingLight -= sp * (1. - (1.1 + .45 * (1. - exp((1.1 - l) * .5))) / l) * (1. - gWet) * (1. - gSlime); }      // an edge that tips into the light shines like steel, not like a lamp
   { vec3 vv = normalize(vViewPosition); float nv = dot(normalize(vNormal), vv), ng = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), vv)), fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35) * (1. - smoothstep(.28, .66, ng));      // along the outline of the body, not along every fold of its cloth or lock of its hair: there the face itself looks at us, only its bent normal does not
     #ifdef OPEN
-      if (!gl_FrontFacing) { fr = 0.; outgoingLight -= reflectedLight.indirectSpecular * .8; }
+      if (!gl_FrontFacing) { fr = 0.; outgoingLight = max(outgoingLight - reflectedLight.indirectSpecular - reflectedLight.directSpecular, 0.) * .8; }      // the inside of a rag has no shine of its own
     #endif
     outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * smoothstep(-.1, .8, vWN.y));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
@@ -207,7 +212,7 @@ export function surface(mat, opts = {}) {
       ${o.head || ''}`)
       .replace('#include <map_fragment>', (o.map || '#include <map_fragment>') + '\n' + FRAG_MAP)
       .replace('#include <roughnessmap_fragment>', o.rough || '#include <roughnessmap_fragment>').replace('#include <metalnessmap_fragment>', (o.metal || '#include <metalnessmap_fragment>') + '\n' + FRAG_ROUGH)
-      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : '') + (o.slime ? '\nnormal = normalize(normal + (viewMatrix * vec4(gWobble, 0.)).xyz * .55);' : ''))
+      .replace('#include <normal_fragment_maps>', (o.normal || '#include <normal_fragment_maps>') + (o.wounds ? FRAG_TURN : '') + (o.ground ? '\nnormal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vWN), 0.)).xyz), gGore * .75)); normal = normalize(normal + (viewMatrix * vec4(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : '') + (o.slime ? '\nnormal = normalize(normal + (viewMatrix * vec4(gWobble, 0.)).xyz * .55);' : ''))
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n' + GRID)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
       #ifdef VERT_AO

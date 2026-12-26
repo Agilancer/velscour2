@@ -2,7 +2,7 @@
 
 **The rule in a line:** the weight goes over before the foot moves, the hip strikes before the hand, the blow stops on contact, and nobody else in the game moves like this one.
 
-The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the top of `src/anim/rig.js` and `cuts.js`; the order in which a hero is put together: COMMON < style < school < **OWN** (`own_a.js`, `own_b.js`). Write what belongs to one class into OWN.
+The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the top of `src/anim/rig.js` and `cuts.js`; the order in which a hero is put together: COMMON < style < school < **OWN** (`own/<class>.js`, one file a hero). Write what belongs to one class there; `ENGINE.md` ("How a hero moves") says what a clip may carry.
 
 ## Numbers
 
@@ -17,6 +17,9 @@ The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the 
 | Smallest blow | shoulders turn 12 degrees, hips 5, the front foot takes part |
 | Arms in the walk | swing 8 to 15 degrees over the held pose; a shield arm does not pump |
 | Any joint | under 60 degrees from one picture to the next at 30 a second (`motion.mjs` counts the turns over it) |
+| A hand against its forearm | bent towards palm or back at most 70 degrees, towards thumb or little finger 30, the forearm wrung against the hand 45 (`wrists.mjs`, must be 0). Fist, wrist and forearm read as one line; what is held may lie aslant in the fist, a real one does too |
+| A fist round its haft | the widest gap in the ring of palm and fingers 135 degrees, a thumb's breadth is 90 (`hafts.mjs`, must be 0 beside the fist). An empty hand at rest hangs open: `fist(74, 15)`, never half a claw |
+| The dead | skull on the floor, not in it; the face turned out so that it is seen from above; what they held lies flat beside them, nothing under or in the body, nothing further than 1.9 m (`fallen.mjs`, must be 0) |
 | Out of the face | nothing long inside a cone of 20 cm round the face for more than .15 s |
 | Idle | breath 3.5 to 6 s; every 6 to 12 s something small that only this one does |
 | Hurt | .25 to .5 s, never breaks an attack that has been told; four directions |
@@ -41,6 +44,19 @@ Paladin the shield · Ranger the arrowhead · Wizard the staff · Necromancer th
 9. A leap has a crouch before it and knees that give after it. A landing without a give has no weight.
 10. A turn on the spot steps; it does not spin.
 
+## The signature and the great stroke
+
+The two movements a player waits for. What three critics learned from forty of them (`docs/critics/round7`):
+
+1. **One picture that belongs to this hero alone**, at the moment of the blow (`cast` in the clip; the damage falls there), wide enough to be read from above at 120 pixels.
+2. **The face, or what the head wears, is seen from 50 degrees above in the picture of the blow or in the two after it.** The neck gives back half of what the back bends.
+3. **What is planted stays planted**: the point of a spear, a blade, a palm moves less than 3 cm until it is torn out; the body goes round it. Hips, knee, hand and point that are meant to be on the floor are on it by number (0 to 3 cm), and nothing that is held goes under it.
+4. **Down in one or two pictures, up slowly.** From a full squat never under .25 s, chest over the foot before the hips rise, a hand or a knee pays for it.
+5. **The last blow of a series has the widest outline.** Few large beats, one clearly the strongest; many even small ones look like a tremble.
+6. **A held pose goes on**: it sinks, breathes, strains. Two like pictures after a blow are a puppet.
+
+They stand in `signs: { signature, great }` of `src/anim/own/<class>.js`; `signed()` in `signatures.js` holds the hero until his last blow has fallen.
+
 ## Recorded or by hand?
 
 Recorded motion (`assets/motion/*.bin`) for weight and walks; keys over it for the idea and the timing. Neither alone is good enough: a raw recording is slow and ordinary, hand keys alone are a puppet. The original recordings never go into the repository, only the converted `.bin` (`tools/motion/pack.py`).
@@ -50,10 +66,14 @@ Recorded motion (`assets/motion/*.bin`) for weight and walks; keys over it for t
 ```bash
 node tools/review/judge.js /tmp/look paladin clips=swing1,swing2,swing3     # eight moments of each, with times
 node tools/review/film.js  /tmp/look wolf "walk:.25,run@:.5,swing1:.3"      # a strip
+node tools/review/bench.mjs /tmp/look paladin rows=hands                    # both hands from near by: standing, going, in every blow
+node tools/tests/wrists.mjs; node tools/tests/twins.mjs; node tools/tests/faces.mjs     # broken wrists; skills that look alike; a weapon in the face
+node tools/tests/hafts.mjs; node tools/tests/fallen.mjs                                 # a weapon beside the fist; how the dead and their things lie
+node tools/tests/whips.mjs; node tools/tests/elbows.mjs; node tools/tests/inside.mjs    # an arm that flickers; an elbow wrung to a thread; a weapon through the own body
 node tools/tests/motion.mjs; node tools/tests/grips.js; node tools/tests/webs.mjs; node tools/tests/pets.mjs only=wolf
 ```
 
-Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); what is open: [`../briefs/animator_state.md`](../briefs/animator_state.md).
+Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); where the heroes stand: HANDOFF 10.2 and the last round in [`../critics`](../critics).
 
 ## Right and wrong
 
@@ -67,8 +87,9 @@ Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); wh
 ## Checklist
 
 - [ ] Eight moments of every clip looked at from the game camera; the hip leads, the feet hold
+- [ ] **Both hands enlarged, in the stance and in every blow** (`rows=hands,fists`): no bent wrist, the fist closes round what it holds, the elbow goes where an elbow goes. In round 4 the makers and all three critics missed that nearly every wrist was broken; the owner saw it at first sight
 - [ ] Contact picture alone tells what was hit and how hard
 - [ ] Walk forward, back, left, right, and the turn; at walking and at running speed
 - [ ] The three heaviest suits of the class: nothing goes through the body
 - [ ] The corpse: on the floor, not in it, not over it, from two sides
-- [ ] `unique.mjs --all` 0, `motion.mjs` no more turns over 60 than before, `grips.js` 0 wrong
+- [ ] `unique.mjs --all` 0, `wrists.mjs` 0, `hafts.mjs` 0, `fallen.mjs` 0, `whips.mjs` 0, `elbows.mjs` 0, `inside.mjs` 0, `twins.mjs` 0, `motion.mjs` no more turns over 60 than before, `grips.js` 0 wrong

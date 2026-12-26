@@ -106,6 +106,7 @@ New sets are made first by **grafting our own parts** (`tools/forge/armourer.py`
 - [ ] The face: front and both three-quarters
 - [ ] Walk and run: nothing stretches between the legs, no cloth through the knee, no boots grown into the hem
 - [ ] Back view: cloak, straps, no holes, no open mesh
+- [ ] What is meant to be round is round on the model: brooch, clasp, buckle and boss have a rim of 24 corners or more, never a round picture on a lump; spokes are eight, never six
 - [ ] The six pieces worn by three other heroes (`tools/review/wear.sh`)
 - [ ] `paint.py` says nothing, or you know why not
 - [ ] Stands between two approved heroes (`lineup.js`) and the eye does not stop on it for the wrong reason

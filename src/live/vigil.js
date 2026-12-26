@@ -18,6 +18,9 @@ import { Wager } from './wager.js';
 import { SPECIES, stepOf } from './species.js';
 import { sayStat } from '../data/power.js';
 
+/** What can be taught at any time, and therefore not while a guardian lives. */
+const LESSONS = new Set(['bet', 'candle', 'hand', 'maw']);
+
 export class Vigil {
   constructor(G) { this.G = G; this.idle = 99; this.asks = []; this.now = null; this.mood = { ask: 2, vermin: 2 }; this.stats = {}; this.vermin = new Vermin(this); this.souls = new Souls(this); this.brink = new Brink(this); this.parry = new Parry(this); this.beatOf = new Beat(this); this.nemesis = new Nemesis(this); this.horns = new Horns(this); this.candles = new Candles(this); this.maw = new Maw(this); this.debts = new Reckoning(this); this.hand = new Hand(this); this.wager = new Wager(this); this.parts = [this.hand, this.wager, this.vermin, this.souls, this.brink, this.parry, this.beatOf, this.nemesis, this.horns, this.candles, this.debts]; }
   /** What is remembered, in the hero's own save. */
@@ -42,7 +45,7 @@ export class Vigil {
   /** No question while a guardian rises, in the first twelve seconds of his fight, or while a great call stands on the screen. */
   get hush() { const G = this.G; return !!(G.boss && !G.boss.dead && G.t - (G.bossAt || 0) < 12) || G.t - (G.calledAt ?? -9) < 2.4; }
   /** He comes, and whatever was being asked is over: the usual answer, except from what stands at the door. It waits. */
-  hushed() { const q = this.now; if (!q) return; if (q.id === 'horns') { this.now = null; this.asks.unshift(q); this.G.hud?.ask?.(null); } else this.answer(q.usual || 0, false); }
+  hushed() { this.G.hud?.hint?.(''); const q = this.now; if (!q) return; if (q.id === 'horns') { this.now = null; this.asks.unshift(q); this.G.hud?.ask?.(null); } else this.answer(q.usual || 0, false); }
   answer(i, byHand = true) { const q = this.now; if (!q) return; if (byHand) this.act(); const o = q.options[i]; this.now = null; this.G.hud?.asked?.(q, i, byHand); if (this.asks.length) this.G.after(.4, () => !this.now && this.put()); o.go(); }
   /** What the guardian leaves is three doors. On, again, or somewhere it should not lead. */
   doors() {
@@ -53,7 +56,7 @@ export class Vigil {
   // ------------------------------------------------------------------------------------------- words
   note(title, line, kind, id) { this.G.hud?.note?.(title, line, kind, id); }
   /** Said once, the first time it could be of use, and once more if nothing came of it. */
-  hint(id, text, now) { const T = this.s.told; if ((this.now && !now) || (T[id] || 0) >= 2 || (!now && this.G.t - (this.hintT ?? -99) < 7)) return; if (this.lastHint === id && this.G.t - this.hintT < 40) return; this.hintT = this.G.t; this.lastHint = id; T[id] = (T[id] || 0) + 1; this.G.hud?.hint?.(text); }
+  hint(id, text, now) { const T = this.s.told, B = this.G.boss; if (B && !B.dead && LESSONS.has(id)) return; if ((this.now && !now) || (T[id] || 0) >= 2 || (!now && this.G.t - (this.hintT ?? -99) < 7)) return; if (this.lastHint === id && this.G.t - this.hintT < 40) return; this.hintT = this.G.t; this.lastHint = id; T[id] = (T[id] || 0) + 1; this.G.hud?.hint?.(text); }
   fresh() { this.G.hud?.pips?.(); }
   // ------------------------------------------------------------------------------------------- every frame
   update(dt, real) { if (!this.ready || !this.G.live) return; this.idle += real; this.beatOf.update(dt, real); this.vermin.update(dt); this.souls.update(dt, real); this.brink.update(dt); this.parry.update(dt); this.horns.update(dt); this.candles.update(dt); this.nemesis.update(); this.hand.update(dt, real); this.wager.update(dt); const q = this.now; if (!q && this.asks.length && !this.hush) this.put(); if (q && !this.beatOf.on && !this.G.hero.dead && !this.held) { q.at += real; q.left -= real; if (q.left <= 0) this.answer(q.usual || 0, false); } }

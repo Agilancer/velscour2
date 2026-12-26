@@ -57,7 +57,7 @@ The thumb rests bottom left (stick) and bottom right (skills): nothing else to p
 
 ## Questions
 
-What asks looks different from what tells: bone letters on a dark ribbon that is joined to its cards. The card that will be taken if nobody answers says so, "Else this 7", and only this card has a clock. Cards take no press in their first .35 s. The clock stands still while a finger is down or the hero is dead. No question while a guardian rises, in the first 12 s of his fight, or while a call is up (`vigil.hush`). No choice without a picture: a sign of 40 px or more over the words (`signIcon`, `placeIcon`), and where there is no height for it, the picture lies under them at two fifths of its light (the doors on a phone held sideways).
+What asks looks different from what tells: bone letters on a dark ribbon that is joined to its cards. The card that will be taken if nobody answers says so, "Else this 7", and only this card has a clock. Cards take no press in their first .35 s. The clock stands still while a finger is down or the hero is dead. No question while a guardian rises, in the first 12 s of his fight, or while a call is up (`vigil.hush`). While a guardian lives nothing is taught that is not about him (`LESSONS` in `vigil.js`). The portal takes nobody through while the doors still ask (`game.choosing`). No choice without a picture: a sign of 40 px or more over the words (`signIcon`, `placeIcon`), and where there is no height for it, the picture lies under them at two fifths of its light (the doors on a phone held sideways).
 
 ## Panels
 

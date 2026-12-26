@@ -13,7 +13,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Hero models | **All twenty approved by all three critics in what they do**: poses, walks, blows, falls, hands (round 6, `critics/round6/`, 8 to 9) and the forty signs (round 7, `critics/round7/`, 8 to 9). Paint: round 4 (`critics/round4/`) approved 17 and 18 of 20; open there Death Knight, Dragoon, Slime Lord, repainted since and not judged again |
 | Armour | 180 suits of six interchangeable pieces, nine for each class, 61 of them kitbashed (`tools/forge/armourer.py`, `suitbook.py`). Not judged yet |
 | Rings and amulets | Seven of each, sculpted, chosen by rarity. Seen as pictures and on the floor of the game; no critic has judged them |
-| Interface | Critics' round 1: the title passes, the other screens do not yet (5.5 to 7.5); cures under way, then round 2 |
+| Interface | Critics' round 1: the title passes, the others did not pass (5.5 to 7.5, one 8 each for settings and shop); the cures are in, round 2 is due |
 | Weapons, shields, off-hands | About 150. One round of critics: 17 of 188 had all three votes |
 | Foes, beasts, pets | All with skeletons and recorded or written motion. Critics' round 2 on the first 22 (`critics/foes/`): artist approves 4, technical lead 6, the animator waits for the new motion. Since then the stiff loads of those 22 no longer stretch, seen by nobody but their maker; paint and motion under way. 77 more have not had a round with whole models |
 | Numbers | Hold from level 1 to 100 and past it on Nights (`scale.mjs`, `builds.mjs`) |

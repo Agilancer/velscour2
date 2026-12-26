@@ -340,7 +340,7 @@ Kept up to date with each merge; the last entry is the newest.
 - **26 December 2026, the siege.** Thornwick Motte can be played: castle, army, eight assaults, thirteen of the Unburied Company, the Split-Plate Marshal, the dawn; a stop on the road after the Catacombs. Next there: the critics, ears, a real phone, the wish list.
 - **26 December 2026, the heroes move.** Seven rounds of critics on motion, poses and hands: all twenty heroes and their forty signs are approved by all three. Clips are written one file a hero (`own/`), wrists, elbows, grips and what is held are solved every picture, nine new tests. The foes' motion is the next work of this kind: [`briefs/foes_motion.md`](briefs/foes_motion.md).
 - **26 December 2026, night.** Pull request 18: stiff things on the first 22 foes no longer stretch, the Wicker Porter has shoulders, folds that looked at their own back are lit from the right side; round 2 of the artist and the technical lead on record; the brief for the foes' paint; what Tripo can and cannot do from here. Correction to pull request 16: "the inside of a rag no longer shines blue-white" was only partly true; most of those patches are front faces **painted as metal** and go to the painter.
-- **26 December 2026, the interface after round 1.** Every [must] of the three critics that is code, layout, words or colour is cured (10.1); the check in `ui.js` is new; round 2 is due.
+- **26 December 2026, the interface after round 1.** Every [must] of the three critics that is code, layout, words or colour is cured (10.1), except the colour of the flayed god's flesh, which is part of his picture; the check in `ui.js` is new; round 2 is due.
 
 ## 15. The road to ten out of ten
 

@@ -1,0 +1,18 @@
+# What the game looks like today
+
+Pictures to hold new work against. All were taken from the game's own renderer. They show what **is**, faults and all; what it should be is in [`../style/`](../style/README.md).
+When something large changes, take the picture again with the command beside it, in the same size, and replace the file. Nothing here is loaded by the game.
+
+| Picture | Shows | Look for | Made with |
+|---|---|---|---|
+| [`heroes_1.jpg`](heroes_1.jpg), [`heroes_2.jpg`](heroes_2.jpg) | the twenty heroes in their first suit | twenty outlines, one light colour each, dark ground, wear | `tools/review/lineup.js` |
+| [`foes_1.jpg`](foes_1.jpg), [`foes_2.jpg`](foes_2.jpg) | the 63 common kinds, in the order of `src/data/foes.js` | first row: the Ruined Temple, the standard for horror. Later rows are plainer; that is the direction to improve in | `lineup.js` |
+| [`guardians.jpg`](guardians.jpg) | the eleven guardians | one shape nobody forgets | `lineup.js` |
+| [`lands_portrait.jpg`](lands_portrait.jpg) | eleven places on an upright phone | each has its own ground colour, light and air | `tools/review/survey.js` |
+| [`great_strokes.jpg`](great_strokes.jpg) | for each class: the signature (upper) and the great stroke (lower), at one moment | seventeen classes have a scene of their own; **Ranger, Necromancer and Dragoon still have the old common star** ([`../HANDOFF.md`](../HANDOFF.md), section 11) | `tools/review/skills.js class=<class> skills=signs out=<dir>` |
+| [`interface.jpg`](interface.jpg) | the screens, upright and on their side | iron frames, one red button, free middle | `tools/review/ui.js`, `tools/ui/sheet.py` |
+| [`bands.json`](bands.json) | how dark, dull, rough and heavy approved models of each kind are | the numbers `paint.py` compares with | `. tools/meshy/env.sh; $PY tools/tests/paint.py --write` |
+
+```bash
+node tools/review/lineup.js /tmp/x.jpg "m=hymn_husk,wax_priest,my_new_foe,mourner&cols=4"     # the neighbour test: put the new one between two old ones
+```

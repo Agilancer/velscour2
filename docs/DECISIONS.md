@@ -1,0 +1,43 @@
+# Decisions
+
+Why things are as they are, so that nobody undoes one by accident. One line each, newest at the bottom of its part. To change one: say so to the owner if it is theirs, write the new line, strike the old one through.
+**O** = the owner decided. **S** = a session decided; it may be changed for a better reason than the one given.
+
+## What the game is
+- **O** From area to area, each rolled from a seed. No endless dungeon.
+- **O** Plays itself; the player may join in at any time. Phone first, both ways up.
+- **O** Every class, foe, place and scenario begins from its version in the first game; the Vampire is the one new class.
+- **O** "2", never Roman numerals.
+- **O** What fails is repaired until it works, never removed.
+- **O** Gore is never toned down.
+- **S** 13 lands, 235 areas, one road through them (`src/data/world.js`). Scenarios (train, siege, airship, climb, hunt) are places on that map, not modes.
+- **S** Difficulty is *Nights*: the same place again with higher numbers **and** Laws that change what happens. Numbers alone are not a new fight.
+- **S** Death costs a Grudge and half a minute, no walk, no loss: a game one watches must not punish watching.
+- **S** Nothing is sold for money, nothing waits for a clock.
+
+## Making things
+- **O** All Meshy credits may be used; three critics on every model; sister repositories `bm` and `velscourtactics` may be used, made over until nobody can pick them out.
+- **O** Two uploaded FBX files and the rig kit are not to be used. The Mixamo packs are used, **converted only** (`assets/motion/*.bin`): the originals may not lie in a public repository.
+- **S** Meshy's *smart topology* at about 6,000 to 26,000 triangles, painted afterwards by hand-written painters (`touch*.py`): raw textures are too bright, too even and too red.
+- **S** One skeleton of 47 bones for everybody on two legs, so that a suit fits any body and a motion any wearer.
+- **S** Six pieces a suit, cut by region out of one skin, no seams to hide.
+- **S** Kitbash first, buy second: 61 suits, a third of the weapons, the whole train cost nothing.
+- **S** Relief (normal maps) is measured, not believed: many arrive upside down (`relief.py`).
+
+## Engine
+- **S** No build step, no framework, three.js in the repository: any session can change anything within a minute and the owner can host it anywhere.
+- **S** One light grid instead of the renderer's lights: a hundred lamps cost what five did.
+- **S** One blood map over the whole floor instead of decals: it never runs out.
+- **S** Skill looks are words of a small language (`src/skills/kit.js`), so that 720 of them can be written, measured and told apart.
+- **S** Only what is seen is drawn, only what is near is animated; the far levels of a model are made by us, not by the engine.
+- **S** Outlines are one pixel round the silhouette, drawn from ids after the picture (**O** asked for exactly that).
+- **S** The camera stands at a 50 degree angle, turned 45, and does not turn. Rooms, stairs, props and walls are built for that view.
+
+## Interface
+- **S** Orbs, sculpted iron and bone, `Cinzel` and `Grenze Gotisch`: the genre's own furniture, made by us in 3D and photographed. Flat boxes with gold lines were thrown out after the owner said the interface "really needs work".
+- **S** Panels hide the world behind them: readable, and the battery rests.
+- **S** Auto-play picks gear, nails and skills unless the player turns *Choose for me* off.
+
+## Words and papers
+- **S** One guide per craft in `docs/style/`, one state file per large job in `docs/briefs/*_state.md`, one list of what is next (`HANDOFF.md`, 10), one of what is wrong (`HANDOFF.md`, 11).
+- **S** Nothing in the repository names a model of any AI, the owner's person or an account: the repository is public.

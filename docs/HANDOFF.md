@@ -2,6 +2,7 @@
 
 For the Claude session that takes over, on another account and another machine. Everything needed is in this repository; what is not is named in section 12 with the way to get it back.
 **The look, the rules and the owner's words are in the other document: [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md). Read it from end to end. It binds.**
+**Each craft has its own exact guide in [`style/`](style/README.md)**: numbers, tables, right and wrong, a checklist. Open the one you need before you make anything. Pictures of the standard: [`look/`](look/README.md). Why things are so: [`DECISIONS.md`](DECISIONS.md).
 
 | Section | |
 |---|---|
@@ -26,7 +27,7 @@ For the Claude session that takes over, on another account and another machine. 
 ## 1. The first hour
 
 1. **Attach the repositories.** The work is in `Agilancer/velscour2`. The first game and its sisters are read-only reference: `Agilancer/velscour`, `Agilancer/bm`, `Agilancer/velscourtactics`. In a cloud session: `add_repo` for each (push access only for `velscour2`). If GitHub refuses, the owner connects it in their Claude settings; say exactly which repository.
-2. **Read**, in this order: `CLAUDE.md` · [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md) · this page · [`ENGINE.md`](ENGINE.md) · [`SYSTEMS.md`](SYSTEMS.md) · then whatever covers your task ([`FORGE.md`](FORGE.md) models, [`SKILLS.md`](SKILLS.md) skill looks, [`BESTIARY.md`](BESTIARY.md) foes, [`RESEARCH.md`](RESEARCH.md) why).
+2. **Read**, in this order: `CLAUDE.md` · [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md) · this page · [`style/README.md`](style/README.md) and the guides of your task · the pictures in [`look/`](look/README.md) · [`ENGINE.md`](ENGINE.md) · [`SYSTEMS.md`](SYSTEMS.md) · then whatever covers your task ([`FORGE.md`](FORGE.md) models, [`SKILLS.md`](SKILLS.md) skill looks, [`BESTIARY.md`](BESTIARY.md) foes, [`RESEARCH.md`](RESEARCH.md) why).
 3. **Set up the machine**: `bash tools/setup.sh` (Python with Blender's module, the Meshy CLI, the three reference checkouts). Three minutes.
 4. **Meshy, only when you need to buy or fetch a model**: `meshy auth login --format json` prints a link and a code; give both to the owner word for word and keep waiting on that same command. It must be **the owner's own Meshy account**, or the ledger's task ids mean nothing. Then `bash tools/setup.sh models` brings the raw sheets of the twenty first suits back, free of charge.
 5. **See the game**: `python3 -m http.server 8123`, then `node tools/tests/play.js class=paladin secs=30 shots=10,25 size=390x844` and open the pictures in `tools/tests/out`. Then `node tools/review/ui.js /tmp/ui size=390x844` for every screen.
@@ -35,7 +36,7 @@ For the Claude session that takes over, on another account and another machine. 
 
 **A first message the owner can paste into the new account:**
 
-> You are taking over my game Velscour 2 (repo Agilancer/velscour2). Read CLAUDE.md, then docs/STYLE_DIRECTIVE.md and docs/HANDOFF.md completely, and do "The first hour" in the handoff. Reference repos, read only: Agilancer/velscour, Agilancer/bm, Agilancer/velscourtactics. Then keep working through section 10 in order, the way the documents describe: three critics on every model, nothing removed, everything fixed until it works, and push a PR and merge every once in a while. You may use the Meshy credits on my account for this game.
+> You are taking over my game Velscour 2 (repo Agilancer/velscour2). Read CLAUDE.md, then docs/STYLE_DIRECTIVE.md, docs/HANDOFF.md and docs/style/README.md completely, look at the pictures in docs/look, and do "The first hour" in the handoff. Before you make anything, open the style guide of that craft in docs/style and go through its checklist before you call it done. Reference repos, read only: Agilancer/velscour, Agilancer/bm, Agilancer/velscourtactics. Then keep working through section 10 in order, the way the documents describe: three critics on every model, nothing removed, everything fixed until it works, and push a PR and merge every once in a while. You may use the Meshy credits on my account for this game.
 
 ## 2. What this is, in numbers
 
@@ -91,19 +92,21 @@ A grimdark isometric action RPG in full 3D that plays itself, in the browser, on
 # seconds, no browser: after every change
 node tools/tests/syntax.mjs                      # every module parses, every import exists: must say 0 faults
 node tools/tests/unique.mjs --all                # must say 0 alike
+node tools/tests/style.mjs                       # colours, faces, small type, forbidden words, dead links, keys, weight: must say ok
 node tools/tests/world.mjs                       # the map and the first game's places
 node tools/tests/area.mjs 20                     # areas can be walked (no number: hundreds)
 node tools/tests/walls.mjs 4                     # walls wherever walls belong
 node tools/tests/scale.mjs; node tools/tests/tree.mjs; node tools/tests/builds.mjs      # only if numbers changed
 . tools/meshy/env.sh; python3 tools/tests/skins.py                                      # only if a GLB changed
 /opt/bl/venv/bin/python tools/forge/relief.py --check                                   # only if a GLB changed
+. tools/meshy/env.sh; $PY tools/tests/paint.py <model>                                  # only if a GLB changed: dark, dull, rough, light enough for its kind?
 
 # a browser, half a minute to two: before a commit that touches play or picture
 node tools/tests/play.js class=paladin secs=40 shots=10,35 size=390x844          # errors must be 0; then open the pictures
 node tools/tests/looks.js paladin                # if a skill look or an effect changed
 node tools/tests/town.js                         # if the town, a shop or a panel changed
 node tools/tests/vigil.js                        # if src/live changed
-node tools/tests/fight.js levels=10,60           # if a fight, a number or a guardian changed
+node tools/tests/fight.js lvls=10,60           # if a fight, a number or a guardian changed
 node tools/tests/perf.js class=paladin q=mid     # if the renderer, a kit or loading changed: compare draws, triangles, megabytes with STATUS.md
 node tools/review/ui.js /tmp/ui size=390x844     # if css/ or src/ui changed; also 844x390 and 1280x720
 ```
@@ -141,7 +144,7 @@ Everything is started from the root of the repository. Each file begins with a c
 | `wear.sh`, `icons.js`, `vermin.js`, `horns.js`, `title.js` | suits on different bodies; button pictures; animals of the Vigil; horns; the title sculpture |
 
 ### Testing (`tools/tests`): section 5, and
-`motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `how.js class= secs= lvl= area=` (why a hero dies: who, with what, from where) · `stuck.js` (where auto-play stands still) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
+`paint.py [model] [--write]` (measures brightness, colour, redness, roughness and triangles of a model against approved ones of its kind in `docs/look/bands.json`; all of them take a minute) · `style.mjs` (the papers and the interface against the guides) · `siege.mjs` (the castle's layout on 200 seeds) · `motion.mjs`, `pets.mjs` (sliding, jumps, sinking) · `webs.mjs` (skin that tears) · `grips.js` (is the thing in the hand) · `how.js class= secs= lvl= area=` (why a hero dies: who, with what, from where) · `stuck.js` (where auto-play stands still) · `spike.js <class> <secs> <lvl>` (which steps are slow and who in them) · `shelf.js` (what a second visit fetches, and whether it starts without a network) · `ride.js` (the train to its end, alone) · `look.js` (stills of the train) · `balance.js`, `bal.sh` (whole areas on auto-play) · `lib.js` (server and browser for your own scripts: `const { open } = require('../tests/lib')`).
 
 ### Making (`tools/forge`, `tools/meshy`, `tools/borrow`, `tools/pets`, `tools/motion`, `tools/tree`, `tools/ui`)
 | Tool | For |
@@ -200,10 +203,10 @@ The recipes are in [`STYLE_DIRECTIVE.md`](STYLE_DIRECTIVE.md), section 5; the de
 
 ## 9. Helpers and critics
 
-Work that does not depend on other work goes to helpers (the Agent tool), three or four at a time, each **owning its files**. A helper knows only its brief. A good brief has: the owner's words, what to read, what to build in numbered pieces, whose files are whose, the limits of machine and money, how to look at the result, the tests, "do not commit", and the shape of the report. Patterns: [`briefs/train.md`](briefs/train.md), [`briefs/lands.md`](briefs/lands.md) (ordinary places), [`briefs/animator.md`](briefs/animator.md), [`briefs/critics.md`](briefs/critics.md).
+Work that does not depend on other work goes to helpers (the Agent tool), three or four at a time, each **owning its files**. A helper knows only its brief. A good brief has: the owner's words, what to read, what to build in numbered pieces, whose files are whose, the limits of machine and money, how to look at the result, the tests, "do not commit", and the shape of the report. Patterns: [`briefs/train.md`](briefs/train.md), [`briefs/lands.md`](briefs/lands.md) (ordinary places), [`briefs/animator.md`](briefs/animator.md), [`briefs/critics.md`](briefs/critics.md). Ready-made ways of working load by themselves: `.claude/skills` (`start`, `new-foe`, `new-land`, `new-scenario`, `new-skill-book`, `new-armour`, `critics-round`, `ui-screen`, `ship`). Tell a helper which guide in `style/` is its own: it has not read it.
 Check what comes back: read the diff, run the tests, open the pictures. Then commit it yourself.
 
-**The three critics** (character artist, creature animator, technical art lead) judge pictures only and never see each other's notes. How a round is held, word for word: [`briefs/critics.md`](briefs/critics.md); scale and rules: [`critics/BRIEF.md`](critics/BRIEF.md); verdicts so far: `critics/round2`, `critics/round3`.
+**The three critics** (`character-artist`, `creature-animator`, `technical-art-lead`, ready in `.claude/agents`) judge pictures only and never see each other's notes. How a round is held, word for word: [`briefs/critics.md`](briefs/critics.md); scale and rules: [`critics/BRIEF.md`](critics/BRIEF.md); verdicts so far: `critics/round2`, `critics/round3`.
 
 ## 10. Where everything stands
 

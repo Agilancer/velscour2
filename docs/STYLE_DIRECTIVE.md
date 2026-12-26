@@ -288,6 +288,7 @@ What the critics (twenty years each of characters, creatures, technical art) sai
 - **Upper third first.** The camera sees head, shoulders, weapon, cloak. Put the idea there, make it a tenth too big, and leave the rest quiet.
 - **A thing bolted on must grow out of something**: horns out of a plate, a crow on a shoulder, wings out of the back's straps. Same texel density as the body, 24 or more segments on rounds, a bevel, a second tone, a visible root. What hovers is taken for a mistake.
 - **One skin that should be several** is the great fault of generated bodies: boot fused with hem, calf with kilt. `tools/forge/part.sh` runs last on every new body. Look at the legs in the walk and the run afterwards.
+- **Whole at the level the game draws**: `resheet.py --survey`. A phone shows the third level; torn far levels were the other half of what looked "janky" in the foes.
 - **Relief the right way up**: `relief.py --add` after every build. Creases lit inside out look like facets and black slits, and were most of what looked "janky" in the foes.
 - **Faces are looked at from arm's length** in the hall of heroes: eyes level, seams blended by hand, no stains on beard and throat, hair roughness .75 without blue mirror edges.
 - A mannequin in the gear is never the hero. If the first game's identity is lost (headgear, colour, weapon, mood), it is a REJECT however good it looks.

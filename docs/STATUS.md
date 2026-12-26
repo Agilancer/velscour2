@@ -30,7 +30,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 
 ## Not done, and known
 
-- **Rule 1 is open** for everything that ships: two of the three critics approve 17 and 18 of the twenty heroes, the animator's round is under way; foes, suits, props, areas, pets and spells have not had their round.
+- **Rule 1 is open** for everything that ships: two of the three critics approve 17 and 18 of the twenty heroes, the animator's round is under way; suits, props, areas, pets and spells have not had their round. **Foes, round 1, first 22:** artist 2, technical lead 6, animator 0. Their worst common fault, torn far levels, is cured for 133 models (`resheet.py`); 11 of 180 suits still lose more than 3% of their skin on a phone (Ranger's Owl Hour 11%); 77 foes and beasts are still to be judged.
 - **Signatures and great strokes:** all twenty classes have both, Ranger, Necromancer and Dragoon since the last. `unique.mjs` compares them now and prints 13 debts of nine other classes at every run (seven look like a skill of their own class, five borrow a gesture, one asks for a shape that does not exist); 25 signs have no gesture of their own. No critic has judged any of them.
 - 41 of 719 models have more triangles than their guide allows (`paint.py`).
 - Sound has been checked for errors, not by ear. Frame rate has not been measured on a real phone. Whether the page is served has not been seen from here.

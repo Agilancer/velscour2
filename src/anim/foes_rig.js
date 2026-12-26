@@ -50,6 +50,7 @@ export class Foe extends Rig {
   constructor(inst, def, model) {
     const own = def.pose; super(inst, { ...def, pose: (r, st, dt, add) => { own?.(r, st, dt, add); r.give(st, dt); } }, model); this.sz = this.tall / 1.8; this.G3 = girth(model, this.id, this.rw, this.sz); const F = typeof def.feel === 'string' ? FEEL[def.feel] : { ...FEEL[def.feel?.of || 'lithe'], ...def.feel }; this.F = F || FEEL.lithe;
     this.sp1 = PARTS.map(() => new Float64Array(6)); this.vy = 0; this.aloft = 0; this.stepped = 0; const W = this.steel = this.G3.handR?.steel; if (W && def.weapon) { this.shy = [{}]; if (def.grip && this.armR.L) { const g = this.rw, i = this.id.handL * 3, f = (this.id.fingL ?? this.id.handL) * 3, H = { s: 'L', w: 0, pull: def.grip.pull ?? true, at: (O) => { const b = this.id.handR, t = def.grip.at * this.sz; qRot(Q, 0, this.wq, b * 4, W.at[0] + W.u[0] * t, W.at[1] + W.u[1] * t, W.at[2] + W.u[2] * t); for (let c = 0; c < 3; c++) O[c] = this.wp[b * 3 + c] + Q[c]; }, axis: () => { qRot(Q, 0, this.wq, this.id.handR * 4, ...W.u); return [Q[0], Q[1], Q[2]]; }, v: { x: (g[f] - g[i]) * .7, y: (g[f + 1] - g[i + 1]) * .7, z: (g[f + 2] - g[i + 2]) * .7 } }; this.two = H; this.holds = [H]; } }
+    if (!def.quad && this.armR.L && this.armR.R) this.fists = { R: W && def.weapon ? 'grip' : 'free', L: this.two ? null : 'free', lean: {} };          // their hands are hands too (rig.js: wrist)
   }
 
   update(dt, st) {
@@ -89,6 +90,9 @@ export class Foe extends Rig {
 
   /** Long arms stop at the floor: first the elbow gives, then the shoulder. */
   wring(s) { this.paw(s); super.wring(s); }
+  sinew(s) { this.paw(s); super.sinew(s); }
+  /** A claw may hang however it likes, but it does not break either. */
+  wrist(s, first, dt) { if (this.fists[s] === 'free') { if (first) this.ease(s, 1.0, .5); } else super.wrist(s, first, dt); }
   paw(s) {
     const { id, wp, wq, lq, par, G3, sz } = this, h = id['hand' + s]; if (h !== undefined && this.fell < .1) { const W = s === 'R' && this.shy && this.steel; if (W) qRot(Q, 0, wq, h * 4, ...W.at); let need = W ? .045 * sz - wp[h * 3 + 1] - Math.min(Q[1], -.03 * sz) : .01 * sz - wp[h * 3 + 1] - Math.max(this.depth('hand' + s), -.55 * sz); for (const n of ['fore', 'arm']) { const i = id[n + s]; if (!(need > .004) || i === undefined) break; const x = wp[h * 3] - wp[i * 3], y = wp[h * 3 + 1] - wp[i * 3 + 1], z = wp[h * 3 + 2] - wp[i * 3 + 2], l = Math.hypot(x, y, z), m0 = Math.hypot(x, z), a0 = Math.asin(clamp(y / l, -1, 1)), a = clamp(Math.asin(clamp((y + need) / l, -.97, .97)) - a0, 0, 1.3) / 2, k = Math.sin(a), y0 = wp[h * 3 + 1], lean = clamp(1 - m0 / l / .5); if (lean > 0) qRot(Q, 0, wq, id.chest * 4, s === 'L' ? .4 : -.4, 1, 1); const X = x / l + (lean ? Q[0] * lean * .4 : 0), Z = z / l + (lean ? Q[2] * lean * .4 : 0), m = Math.hypot(X, Z) || 1e-6; Q[4] = -Z / m * k; Q[5] = 0; Q[6] = X / m * k;          /* an arm that hangs straight down gives forwards */ Q[7] = Math.cos(a); for (let c = 0; c < 4; c++) Q[8 + c] = wq[i * 4 + c]; qMul(wq, i * 4, Q, 4, Q, 8); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); need -= wp[h * 3 + 1] - y0; } }
   }
@@ -104,7 +108,7 @@ export class Foe extends Rig {
       if (!X) break; if (deep && X[0] * A[0] + X[1] * A[1] + X[2] * A[2] < 0) X = X.map((v) => -v); h.a = X; const l = Math.hypot(...X) || 1, x = X[0] / l * n, y = X[1] / l * n, z = X[2] / l * n; turn(V[1] * z - V[2] * y, V[2] * x - V[0] * z, V[0] * y - V[1] * x, Math.min(1.1, Math.atan(worst) * 1.05));
     } if (!bent) { A[0] *= .8; A[1] *= .8; A[2] *= .8; }
     aim(); const low = .025 * sz, tip = V[4] + V[1] * W.len, end = V[4] - V[1] * W.back, up = (len, sg) => { const v = clamp((low - V[4]) / len, -.98, .98) * sg, now = Math.asin(clamp(V[1], -1, 1)), a = Math.asin(v) - now; turn(-V[2], 0, V[0], a); }; if (tip < low && tip <= end) up(W.len, 1); else if (end < low) up(W.back, -1);
-    if (bent) { qInvMul(lq, q, wq, par[b] * 4, wq, q); this.follow(b); }
+    if (bent) { qInvMul(lq, q, wq, par[b] * 4, wq, q); this.follow(b); if (this.fists) this.wrist('R', false); }
   }
 
   /** How far the skin of a bone hangs under its joint, as it is turned now. */

@@ -216,12 +216,13 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 In the order in which to go on.
 
 ### 10.0 Begin here
-**Everything was brought to a stop on 26 December 2026 at the owner's word: papers first, then merge, then a pause.** No helper is running, nothing is half merged. In this order:
-1. **Critics' round 4 on the twenty heroes** (10.2). Nothing shows as much, and nobody has judged the new paint and the mended motion.
-2. **Signature and great stroke: every class has a scene that looks like nothing else in the game**, looked at in films and in fights on a phone held upright, judged by no critic. What is left of rule 3: five great strokes that MOVE like another skill (the animators have them, `unique.mjs --all` prints them; section 11).
-3. **The siege** (10.3) can be played to its end. Next there: a round of the critics on the castle, the company and the Marshal, then its wish list.
-4. **Lands** (10.9): [`briefs/lands_state.md`](briefs/lands_state.md) says how far the Hollow Vale's next places are.
-5. Then 10.1 (critics on the interface), 10.4, and the rest from the top.
+**State of 26 December 2026, evening.** Several helpers are at work side by side, each on a branch of its own (`work/...`, on the machine only until they are merged); what is merged is in `main`, what they left in writing is in the state files under [`briefs/`](briefs). If you come to a fresh machine, nothing of an unmerged branch is there: begin again from the state file. In this order:
+1. **The twenty heroes** (10.2): the session on animation has three approvals for all of them in its rounds 6 and 7 on `claude/sweet-meitner-lg0coe`; when that is merged, new sheets with the new paint and one look by all three.
+2. **Signature and great stroke: every class has a scene that looks like nothing else in the game**, looked at in films and in fights on a phone held upright, judged by no critic. What is left of rule 3: five great strokes that MOVE like another skill (the animation session has gestures for them; when they are in, `OWED` in `unique.mjs` is empty).
+3. **The siege** (10.3) can be played to its end. Next there: a round of the critics on the castle, the company and the Marshal, then its wish list. **The airship** is being built after it ([`briefs/airship.md`](briefs/airship.md)).
+4. **Lands** (10.9): Forsaken Wilds is nearly done, Crowfield is next ([`briefs/lands_state.md`](briefs/lands_state.md)).
+5. **Foes** (10.4): round 2 on the first 22 with whole models, then 77 more; their motion after [`briefs/foes_motion.md`](briefs/foes_motion.md), their paint after the critics' lists.
+6. Then 10.1 (round 2 on the interface), the 11 suits that are still torn on a phone, and the rest from the top.
 Three or four of these can go to helpers side by side; they do not share files.
 
 ### 10.1 The interface (being rebuilt; the owner asked for it twice)

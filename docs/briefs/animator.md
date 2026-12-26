@@ -30,6 +30,12 @@ Other animators work in the same folder at the same time. After every edit run `
 - No clip shared with another class, nor a mirrored or retimed twin of one.
 
 ## Look, measure, look again
+**Work with bench.mjs**: the same rigs and weapons under a plain lamp, a whole hero in about 15 seconds, with the way of the weapon's tip drawn in and the moment of the hit framed. judge.js (the game's own picture, minutes when the machine is busy) is for the last look only.
+```bash
+$LOOK node tools/review/bench.mjs <out> <class> rows=deeds clips=swing1,swing2,swing3            # side=1 also from the side, top=1 also from the game camera, a=-30 looks past a shield, wide=2 for long spears, n=14 more moments
+$LOOK node tools/review/bench.mjs <out> <class> rows=stand,cam,ways                              # stance, walk and run from four sides; a field of the floor is half a metre
+$LOOK node tools/review/bench.mjs <out> <class> rows=deeds skills=0-11                           # the gestures of skills
+```
 Every browser job goes through the queue, three seats for everybody: `LOOK=<path of look.sh>`; one job at a time, never `playwright` or a browser without it.
 ```bash
 $LOOK node tools/review/judge.js <out> <class> rows=deeds clips=swing1,swing2,swing3 z=1.4       # a few rows per picture: a tall sheet is shrunk until you see nothing

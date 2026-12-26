@@ -43,7 +43,8 @@ function seat(o, rig, s, mesh, y = 0) {
 function hook(mesh) {
   const g = mesh.userData.g, k = mesh.scale; if (!g.hook) {
     const P = g.geo.attributes.position, b = g.geo.boundingBox, e = new V(b.max.x, b.min.y, 0), d = new V(0, b.max.y, 0).sub(e), l = d.length(); d.normalize(); const mid = (t) => { const m = new V(); let n = 0; for (let i = 0; i < P.count; i++) { tmp.fromBufferAttribute(P, i); if (tmp.x < 0) continue; const a = tmp.clone().sub(e).dot(d) / l; if (Math.abs(a - t) < .07) { m.add(tmp); n++; } } return n ? m.multiplyScalar(1 / n) : e.clone().addScaledVector(d, l * t); };
-    const a = mid(.14), at = mid(.27), c = mid(.44); g.hook = { at, up: c.sub(a).setZ(0).normalize(), len: l * .75 }; }
+    const a = mid(.1), at = mid(.17), c = mid(.44), up = c.sub(a).setZ(0).normalize(), W = [9, -9], Z = [9, -9], side = new V(up.y, -up.x, 0); for (let i = 0; i < P.count; i++) { tmp.fromBufferAttribute(P, i); if (tmp.x < 0 || Math.abs(tmp2.copy(tmp).sub(e).dot(d) / l - .17) > .05) continue; const w = tmp2.copy(tmp).sub(at).dot(side); W[0] = Math.min(W[0], w); W[1] = Math.max(W[1], w); Z[0] = Math.min(Z[0], tmp.z); Z[1] = Math.max(Z[1], tmp.z); }
+    if (W[1] > W[0]) { at.addScaledVector(side, (W[0] + W[1]) / 2); at.z = (Z[0] + Z[1]) / 2; } g.hook = { at, up, len: l * .85 }; }          // the middle of the board, not of its corners: those stand thicker on the carved side
   const { at, up, len } = g.hook, u = up.clone().multiply(k).normalize(); mesh.quaternion.multiply(q1.setFromUnitVectors(u, UP)); mesh.userData.q0 = mesh.quaternion.clone(); mesh.userData.p0 = mesh.position.clone(); mesh.userData.at0 = at; mesh.position.sub(tmp.copy(at).multiply(k).applyQuaternion(mesh.quaternion)); mesh.userData.up = u; mesh.userData.len = len * k.y;
 }
 const FRONTS = new WeakMap();

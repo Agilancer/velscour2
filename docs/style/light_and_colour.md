@@ -44,6 +44,7 @@ One sentence before any number. Then a mood in `src/world/moods.js`:
 | gallows | storm light on wet leaves; the only warm thing is a lamp, and it is not for you | `#c3d2ea` 3.6 | `#5d7288` / `#2a231a` | 1.5 | 27 |
 | orchard | the last hour of a rotten summer | `#ffb070` 4.9 | `#6c6f86` / `#3a2c1c` | 1.6 | 30 |
 | barrow | a wedding nobody came to, under a grey-green moon; warm light only at the laid table | `#bfe0c8` 4.4 | `#66806f` / `#2c3222` | 1.6 | 30 |
+| wilds | the last low moon over dead straw: long amber light, blue shadows, and every lamp stands beside something that went wrong | `#ffe2a2` 4.9 | `#7a80a8` / `#463a2c` | 1.6 | 34 |
 | charnel | dust, tallow and bone: brown dark with small warm lights | `#d8ceb8` 1.9 | `#665c50` / `#2c2016` | 1.5 | 27 |
 | catacombs | corpse light: green flames on wet stone | `#8fd8c8` 1.7 | `#2f5a56` / `#1a1a12` | 1.55 | 26 |
 | necropolis | a moon much too near: hard silver, long shadows | `#cfe0ff` 3.8 | `#5670b4` / `#222838` | 1.3 | 30 |

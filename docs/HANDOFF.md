@@ -45,9 +45,9 @@ A grimdark isometric action RPG in full 3D that plays itself, in the browser, on
 | Heroes | 20 classes, 36 skills each (4 trees of 9), 720 skill looks, none like another |
 | Suits | 180, nine per class, each of six interchangeable pieces that fit every body |
 | Weapons, shields, off-hands | about 150 |
-| Foes | 81 kinds, 12 of them guardians |
+| Foes | 88 kinds, 13 of them guardians |
 | Animals, pets, servants | 17 beasts with their own rigs, walking servants of the summoners |
-| Places | 235 on the map in 13 lands; **12 can be played** plus the town: Ruined Temple, Gallows Road, Weeping Orchard, Thornwood Barrow, Charnel Vaults, Skull-Lined Catacombs, Moonlit Necropolis, Desecrated Cathedral, Fungal Grotto, the Iron Express (a train), Infernal Forge, Frozen Ossuary, and Herrington Hollow |
+| Places | 235 on the map in 13 lands; **13 can be played** plus the town: Ruined Temple, Gallows Road, Weeping Orchard, Thornwood Barrow, Forsaken Wilds, Charnel Vaults, Skull-Lined Catacombs, Moonlit Necropolis, Desecrated Cathedral, Fungal Grotto, the Iron Express (a train), Infernal Forge, Frozen Ossuary, and Herrington Hollow |
 | Systems | one giant passive tree (a flayed god, pinned with nails), 80 builds, 60 relics, set gifts, Nights with 16 Laws, the Vigil (things to do while watching), a town with eleven traders |
 | Models | about 750 GLB files, 566 MB of assets; a start fetches about 41 MB |
 | Meshy | 12,600 credits spent on 577 things; 389 were left on 25 December 2026 |
@@ -247,7 +247,7 @@ Hold from level 1 to 100 on paper and in `fight.js`. **The Infernal Forge used t
 Every skill has its own phrase, every land its own song, every foe a voice. **Nobody has ever heard any of it**: a cloud machine has no ears. Ask the owner what is too loud, too much or missing.
 
 ### 10.9 Content
-**Thornwood Barrow** is new and can be played to the end; its open points (critics, pictures of every deed, triangles, a guardian who falls too soon) are in [`briefs/lands_state.md`](briefs/lands_state.md), together with the finished designs of the **Forsaken Wilds** and **Crowfield**: build those two next. They need the first four-legged foes: rig by `tools/pets`. 223 places of the map are not built; the next ones follow the road of `world.js` (areas marked `*` first).
+**Thornwood Barrow** is new and can be played to the end; its open points (critics, pictures of every deed, triangles, a guardian who falls too soon) are in [`briefs/lands_state.md`](briefs/lands_state.md), together with those of the **Forsaken Wilds** (new as well, played to the end; critics are missing there too) and the finished design of **Crowfield**: build that next. Four-legged foes exist now (`tools/borrow/wildfoes.py`, `src/anim/wilds.js`): a new one is a recipe and a line. 222 places of the map are not built; the next ones follow the road of `world.js` (areas marked `*` first).
 
 ## 11. The list of known faults
 

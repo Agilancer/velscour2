@@ -4,8 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
-The way in (title, hall of twenty heroes), a map of 13 lands, and **twelve of its 235 areas**, each rolled from a seed and walked through on auto-play: the Ruined Temple, Gallows Road, the Weeping Orchard, Thornwood Barrow, the Charnel Vaults,
-the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the Fungal Grotto, the Iron Express (a train at full speed), the Infernal Forge, the Frozen Ossuary, and the town. 81 kinds of foe, 12 of them guardians. After a guardian: go on, or stay for the next Night.
+The way in (title, hall of twenty heroes), a map of 13 lands, and **thirteen of its 235 areas**, each rolled from a seed and walked through on auto-play: the Ruined Temple, Gallows Road, the Weeping Orchard, Thornwood Barrow, the Forsaken Wilds, the Charnel Vaults,
+the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the Fungal Grotto, the Iron Express (a train at full speed), the Infernal Forge, the Frozen Ossuary, and the town. 88 kinds of foe, 13 of them guardians. After a guardian: go on, or stay for the next Night.
 
 | Part | State |
 |---|---|
@@ -18,6 +18,7 @@ the Skull-Lined Catacombs, the Moonlit Necropolis, the Desecrated Cathedral, the
 | Things to do | The Vigil (now with the Unseen Hand that throws enemies, and the Bookmaker), the Laws, the Duel ([`SYSTEMS.md`](SYSTEMS.md)) |
 | Staying alive on auto | The Forge no longer kills those who fight from afar over and over; the Arcane Sorcerer, once the weakest, goes through the whole Forge at its own level (45) with 2 deaths |
 | Thornwood Barrow | New: a thorn wood and the inside of a burial mound, six foes, the Barrow Bridegroom, thorns that close behind you. Played to the end by three classes without an error; no critic has seen its models, most of its deeds were seen only in the fight, 472 thousand triangles in a crowd where the guide wants 320 ([`briefs/lands_state.md`](briefs/lands_state.md)) |
+| Forsaken Wilds | New: open moor with a burnt inn, a goblin camp, a dig, a den, a bog and an empty pilgrims' camp; six foes and Old Tuskfather, the first ones on four legs; wolves that howl for the next pack, spears one throws back. Nine whole walks (three classes, three seeds) without an error; no critic has seen it ([`briefs/lands_state.md`](briefs/lands_state.md)) |
 | Guides | One for each craft in [`style/`](style/README.md) with numbers and checklists, reference pictures in [`look/`](look/README.md), ready-made ways of working in `.claude/skills`, the critics in `.claude/agents`; `paint.py` and `style.mjs` check against them |
 | Tree, builds, relics | One giant tree, 80 builds (four per class), 60 relics |
 | Highlights | An option for foes, hero, pets and loot, colour and strength |

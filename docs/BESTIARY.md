@@ -33,6 +33,20 @@ He was buried with his guests, and not all of them were dead. The thorns grew in
 | **Thicket Man** `thicket_man` | Nobody was invited by that name. | bruiser | Ploughs three rows towards you, and they come up at once. | Stooped under what grows on his back. |
 | **The Barrow Bridegroom** `barrow_bridegroom` | *The table is laid. He has kept her chair for nine hundred years.* | guardian | Raises an aisle and comes down it; the ring that closes; holds out his hand and draws you to him. | A groom's pace, slow, so as not to miss her step. |
 
+## The Forsaken Wilds: everybody here hunts by ear
+
+The road was given up, and what came down to it has divided the moor between itself. The first foes on four legs are here. No critic has seen these models yet.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Moor Wolf** `moor_wolf` | Three winters without a sheep. On four legs. | crowd | Left alive for some seconds it **howls**: the next pack comes, and you are told from which place. Leaps before that. | Nose down, shoulders working, a hand's breadth above the grass. |
+| **Goblin Drummer** `goblin_drummer` | The drum is bigger than he is. So is the skull on his pole. | herald | Drums: everybody in the ring hurries and hits harder. Then he runs away. | Behind the drum, knees out. |
+| **Goblin Sapper** `goblin_sapper` | Owns nothing that does not burn, and carries all of it. | bomb | Throws a satchel with a burning string. Kill him, and the string on his back goes on burning: against both sides. | Bent under the load, on his toes. |
+| **Kobold Digger** `kobold_digger` | A candle on the head, a pick, clay to the knees. | hunter | Goes into the ground and comes up behind you. | On its haunches, tail along the floor. |
+| **Lost Pilgrim** `lost_pilgrim` | Set out for the shrine and is still walking. The lantern leads him. | shooter | Lifts the lantern: two lights leave it and look for you, slowly. | Hangs from his own staff. |
+| **Den Mother** `den_mother` | Stands up when one of hers has been killed. Wears the ones that did not live. | summoner | Says "hunt", and every wolf that hears it comes from where it stands; if there is none, two come. Pounces. | Upright, because it hurts more people that way. |
+| **Old Tuskfather** `old_tuskfather` | *Seven parishes have hunted him. He has brought three of the hunters back.* | guardian | A charge that ends in a wall and leaves him stunned; tears up the ground until the spears fall out of him, and they can be thrown back; then the hunt on his back opens its eyes. | Four legs and three dead men; they swing after him. |
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

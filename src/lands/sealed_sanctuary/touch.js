@@ -2,8 +2,8 @@
 // All of it is set right after the pose is made. It hangs on the rig's `holds` as the rest of anim/own_foes.js does, once for each body. Points are in the creature's own space: x to its left, z where it looks.
 import { qArc, qEuler, qMul, qInvMul, qRot, clamp, sstep, EASE } from '../../core/math.js';
 const Q = new Float64Array(40), J = new Float64Array(16), DOWN = [-.75, -.8, -.25], sub = (a, b) => a.map((v, c) => v - b[c]), len = (a) => Math.hypot(...a) || 1, unit = (a) => { const l = len(a); return a.map((v) => v / l); }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-/** fn(rig, seconds) runs after every pose. Called from the creature's own `pose`, which knows the time. */
-export const after = (r, dt, fn) => { r.beat1 = dt; if (r.touch) return; r.touch = true; (r.holds ||= []).push({ s: 'R', get w() { if (!(r.fell > .5)) fn(r, r.beat1); else for (const b in r.off || {}) if (r.off[b]) home(r, +b); return 0; } }); };
+/** fn(rig, seconds) runs after every pose, and once it dies dead(rig, its layer) in its stead, the last time when the body has sunk to the floor. Called from the creature's own `pose`, which knows the time. */
+export const after = (r, dt, fn, dead = null) => { r.beat1 = dt; if (r.touch) return; r.touch = true; if (dead) { const sinks = r.limp; r.limp = (...a) => { sinks.apply(r, a); const d = doing(r, /^die/); if (d) dead(r, d, r.beat1); }; } (r.holds ||= []).push({ s: 'R', get w() { const d = dead && doing(r, /^die/); if (d) dead(r, d, r.beat1); else if (!(r.fell > .5)) fn(r, r.beat1); else for (const b in r.off || {}) if (r.off[b]) home(r, +b); return 0; } }); };
 const home = (r, b) => { r.off[b] = 0; r.o.bones[b].position.set(r.rp[b * 3], r.rp[b * 3 + 1], r.rp[b * 3 + 2]); };
 /** The deed that is on top, if its name fits, and how much of it there is. */
 export const doing = (r, n) => { const L = r.layers.at(-1); return L && n.test(L.name) ? L : null; };

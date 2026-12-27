@@ -10,7 +10,7 @@
 //   song           root 46.2, one breath over the rim of a wet glass a long way off (`breath`), a choir that is almost not there, and rests in which one hears oneself
 import { ground } from './ground.js';
 const TAU = Math.PI * 2, D45 = Math.PI / 4, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-const L = (c, p, r, o = {}) => ({ c, p, r, flick: 0, soft: 1, ...o }), WAX = L([1, .70, .40], 17, 7.6), CUP = L([1, .70, .40], 8, 4.6), SKIN = L([.98, .84, .62], 17, 8.4, { halo: .8 });
+const L = (c, p, r, o = {}) => ({ c, p, r, flick: 0, soft: 1, ...o }), WAX = L([1, .70, .40], 17, 7.6, { halo: .30 }), CUP = L([1, .70, .40], 8, 4.6, { halo: .26 }), SKIN = L([.98, .84, .62], 17, 8.4, { halo: .35 });
 const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), gore = (o, A, x, z, r = 1.5) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r });
 const set = (o, A, m, x, z, f = {}) => A.put(m, o.cx + x, o.cz + z, { yaw: D45, r: 1, solid: .6, ...f });                                              // measured from the middle, facing whoever comes up from the camera's side
 const TREE = { r: .55, solid: .32 }, HEAP = { r: .55, solid: .35 };

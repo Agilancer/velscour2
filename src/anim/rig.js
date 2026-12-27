@@ -536,7 +536,7 @@ export class Rig {
     if (fell > .3) for (let k = 0; k < 4; k++) {                      // on the dead it lies on what is beneath it: over a thigh, over a shin, the rest on the floor
       const c = 'LR'[k & 1], A = this.id[(k < 2 ? 'thigh' : 'shin') + c] * 3, B = this.id[(k < 2 ? 'shin' : 'foot') + c] * 3; if (!(A >= 0 && B >= 0)) continue; const ux = wp[B] - wp[A], uz = wp[B + 2] - wp[A + 2], u = clamp(((mx - wp[A]) * ux + (mz - wp[A + 2]) * uz) / (ux * ux + uz * uz + 1e-5)), r = (k < 2 ? .085 : .06) * this.legLen / .85, d = Math.hypot(mx - wp[A] - ux * u, mz - wp[A + 2] - uz * u); if (d < r) { const top = lerp(wp[A + 1], wp[B + 1], u) + Math.sqrt(r * r - d * d); if (my < top && my > top - r * 2.2) { my = Math.min(top, my + 1.3 * h); P[1] = (st.y || 0) + my * sc; Q[1] = P[1]; } }
     }
-    if (my < .015) { my = .015; P[1] = (st.y || 0) + my * sc; }
+    const sunk = .015 - (fell > .3 ? this.sink || 0 : 0); if (my < sunk) { my = sunk; P[1] = (st.y || 0) + my * sc; }          // the dead sink after this has been reckoned (limp): their cloth stays above the floor by as much
     T[8] = mx - ox; T[9] = my - oy; T[10] = mz - oz; unit3(T, 8); qInvRot(T, 12, wq, p * 4, T[8], T[9], T[10]); qArc(lq, q, S.v[0], S.v[1], S.v[2], T[12], T[13], T[14]);
   }
 

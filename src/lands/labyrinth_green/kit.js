@@ -8,7 +8,7 @@ export const hedge = kit({
   name: 'labyrinth_green', country: 'walled', floors: 'hedge_a hedge_b hedge_c', across: [4, 4, 4], bright: 1.6, mote: '#e8e090',
   inlay: 'patches 1.2', earth: 'runner 1.5 + edges .5', brick: 'hedge_b', rail: 'baluster',
   walls: 'v_hedge_wall_a:4 v_hedge_wall_b:1.6 v_hedge_wall_c:1', posts: 'v_hedge_post_a v_hedge_post_b', stubs: 'v_hedge_stub', low: 'v_hedge_low', beyond: 'v_hedge_far_a:2 v_hedge_far_b', weeds: 'v_hedge_daisy:3 v_hedge_clip',
-  small: 'v_hedge_pot:3 v_hedge_skep:1.4 v_hedge_barrow:1.2 v_hedge_can:1.6 v_hedge_cloche:1.8', bits: 'v_hedge_clip:4 v_hedge_daisy:3 g_gib_meat g_gib_guts',
+  small: 'v_hedge_pot:3 v_hedge_skep:1.4 v_hedge_barrow:1.2 v_hedge_can:1.6 v_hedge_cloche:1.8 h_bench:.6', bits: 'v_hedge_clip:4 v_hedge_daisy:3 g_gib_meat g_gib_guts',
   lamps: { stand: ['v_hedge_lamp_a', 1.75, 'GOLD', { p: 15, r: 7.5 }], wall: ['v_hedge_lamp_b', .5, '#ffcf7a'], as: 'GOLD' }, glow: { v_hedge_lamp_a: ['warm', .45, .75, 7], v_hedge_lamp_b: ['warm', .45, .75, 6], v_hedge_skep: ['warm', .5, .8, 4] },
   sizes: { v_hedge_great: 3.3, v_hedge_cut: 1.9, v_hedge_tea: 2.4, v_hedge_fount: 2.4, v_hedge_bed: 1.1, v_hedge_block: 1.75, v_hedge_knight: .8, v_hedge_low: 1.0, v_hedge_clip: .5, v_hedge_daisy: .4, v_hedge_barrow: .8 },
   first: ['gate', { end: 'v_hedge_knight', side: 'v_hedge_bed' }], last: ['arena', { of: 'v_hedge_great', ring: 'v_hedge_knight:2 v_hedge_bed', many: 10, glow: 'GOLD', floor: 'inlay', also: noon(0, 0, 3.6) }],

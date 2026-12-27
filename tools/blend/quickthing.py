@@ -77,7 +77,7 @@ class Quick(Thing):
 
     def loose(s, near=None):
         """What hangs in the air: a piece, or several that hold only on to each other, near neither the ground nor the rest."""
-        near = near or .035 * s.r.get('scale', 1.) ** 2; V, F, _ = many([(p['V'], p['F'], None) for p in s.P]); own = np.concatenate([np.full(len(p['F']), i) for i, p in enumerate(s.P)]); T = on(V, F).tree; up = list(range(len(s.P)))
+        near = near or .11 * s.r.get('scale', 1.) ** 2; V, F, _ = many([(p['V'], p['F'], None) for p in s.P]); own = np.concatenate([np.full(len(p['F']), i) for i, p in enumerate(s.P)]); T = on(V, F).tree; up = list(range(len(s.P)))
         def top(i):
             while up[i] != i: up[i] = up[up[i]]; i = up[i]
             return i

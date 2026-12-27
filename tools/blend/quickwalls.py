@@ -473,7 +473,7 @@ def h_crack(T, x):
     """a crack from the top to the foot, stones fallen out of it"""
     g = T.g; P = snake(g, (x - .3, T.h * .98, 0), (x + .4, T.h * g.uniform(.05, .35), 0), 8, .8); r = np.interp(np.linspace(0, 1, 8), [0, .3, 1], [.17, .10, .02]); L, R_ = [], []
     for p, q in zip(P, r): z = T.out(p[0], p[1]) + .025; L.append((p[0] - q, p[1], z)); R_.append((p[0] + q * .8, p[1], z))
-    V = np.clip(np.array(L + R_), (T.x0 + .02, 0, -1), (T.x1 - .02, 9, 2)); T.add((V, np.array([f for i in range(7) for f in ((i, i + 1, i + 9), (i, i + 9, i + 8))]), None), T.st('pit')); [T.add(rough(p + (g.choice([-1, 1]) * (q + .05), 0, T.out(p[0], p[1]) + .02), .09, g, 0, .3), T.c(0, 1.1)) for p, q in zip(P, r)]
+    V = np.clip(np.array(L + R_), (T.x0 + .02, 0, -1), (T.x1 - .02, 9, 2)); T.add((V, np.array([f for i in range(7) for f in ((i, i + 1, i + 9), (i, i + 9, i + 8))]), None), T.st('pit')); [T.add(m, T.c(0, 1.1)) for m in [rough((p[0] + g.choice([-1, 1]) * (q + .05), p[1], T.out(p[0], p[1])), .09, g, 0, .3) for p, q in zip(P, r)]]
 @into(HAS)
 def h_banner(T, x):
     """a long banner on a bar: banner='brocade#6a2428'"""

@@ -236,6 +236,12 @@ export class Rig {
     qRot(T, 48, T, o, 0, 0, 1); const nx = T[48], ny = T[49], nz = T[50], l = Math.sqrt(Math.max(0, 1 - ny * ny)); if (l < .25) return; qRot(T, 52, T, o, 0, 1, 0); const wx = -nx * ny / l, wy = l, wz = -nz * ny / l, c = T[52] * wx + T[53] * wy + T[54] * wz, s = (T[53] * wz - T[54] * wy) * nx + (T[54] * wx - T[52] * wz) * ny + (T[52] * wy - T[53] * wx) * nz, a = Math.atan2(s, c), m = p.most * DEG, w = sstep(.25, .6, l) * (1 - sstep(1.9, 2.7, Math.abs(a))), t = Math.max(-m, Math.min(m, a * p.by)) * w, h = Math.sin(t / 2);
     T[56] = nx * h; T[57] = ny * h; T[58] = nz * h; T[59] = Math.cos(t / 2); for (let i = 0; i < 4; i++) T[60 + i] = T[o + i]; qMul(T, o, T, 56, T, 60);
   }
+  /** The shield makes way for the weapon in time: a clip's `ward` (tools/motion/ward.mjs works it out: [first second, then out and up in degrees, 25 a second]) turns the whole shield arm in its shoulder, out about the chest's upright and up about its breadth, on top of whatever moves it. */
+  ward() {
+    let a = 0, b = 0; for (const L of this.layers) { const W = L.c.ward; if (!W) continue; const n = (W.length - 1) / 2, x = (L.t - W[0]) * 25; if (x <= 0 || x >= n - 1) continue; const i = Math.floor(x), f = x - i, w = sstep(0, 1, L.w) * (L.out !== null ? sstep(0, 1, L.out / L.ow) : 1); a += lerp(W[1 + i * 2], W[3 + i * 2], f) * w; b += lerp(W[2 + i * 2], W[4 + i * 2], f) * w; }
+    if (Math.abs(a) + Math.abs(b) < .05) return false; const { wq, lq, par } = this, u = this.id.armL, c = this.chestI * 4, Q = this.wardQ ||= new Float64Array(4); qEuler(T, 0, -b, a, 0); qMul(T, 4, wq, c, T, 0); qSetInv(T, 8, wq, c); qMul(Q, 0, T, 4, T, 8);
+    for (let k = 0; k < 4; k++) T[12 + k] = wq[u * 4 + k]; qMul(wq, u * 4, Q, 0, T, 12); qInvMul(lq, u * 4, wq, par[u] * 4, wq, u * 4); this.follow(u); return true;
+  }
   /** Two bones reaching for a point. Writes world rotations of both into (o,i) and (o,i+4). */
   reach(o, i, limb, hx, hy, hz, tx, ty, tz, px, py, pz) {
     let dx = tx - hx, dy = ty - hy, dz = tz - hz, d = Math.hypot(dx, dy, dz) || 1e-4; const mx = (limb.l1 + limb.l2) * .998, mn = Math.abs(limb.l1 - limb.l2) * 1.02 + .01, D = clamp(d, mn, mx); dx /= d; dy /= d; dz /= d;
@@ -290,6 +296,7 @@ export class Rig {
       if (sj >= 0) this.dangle(this.spr[sj], i, p, dt, st, cy, sy, sc, ft);
       if (p < 0) for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; else qMul(wq, q, wq, p * 4, lq, q);
     }
+    this.warded = this.def.moves?.ward ? this.ward() : false;
     if (this.holds) for (const h of this.holds) if (h.pull) this.draw(h, dt);
     if (this.fists) { this.wrist('R', true, dt); this.wrist('L', true, dt); }
     if (this.shy) for (const h of this.shy) { this.clearFace(h, dt); this.roundHead(h, dt); if (this.fists) { this.wrist(h.s, false); this.aside(h); if (!this.holds?.some((x) => x.pull)) this.clearBody(h, dt); } }
@@ -301,7 +308,7 @@ export class Rig {
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
     const s = this.st; s.x = st.x; s.y = st.y || 0; s.z = st.z; s.yaw = st.yaw; s.scale = sc; const r = this.o.root; r.position.set(st.x, st.y || 0, st.z); r.rotation.y = st.yaw; r.scale.setScalar(sc);
-    if (this.chestI !== undefined) { qEuler(T, 32, cur[ci.sh * 3 + 1], cur[ci.sh * 3], cur[ci.sh * 3 + 2]); qMul(T, 36, wq, this.chestI * 4, T, 32); if (V && id.handL !== undefined) { qMul(T, 40, wq, id.foreL * 4, V.sh, 0); qMul(T, 44, wq, id.handL * 4, V.sh, 4); mix4(T, 40, T, 44, .5); if (this.def.moves?.plumb) this.plumb(40, this.def.moves.plumb); mix4(T, 36, T, 40, 1 - Math.max(cw[ci.sh], cw[ci.fL])); } this.shield.set(T[36], T[37], T[38], T[39]); }
+    if (this.chestI !== undefined) { qEuler(T, 32, cur[ci.sh * 3 + 1], cur[ci.sh * 3], cur[ci.sh * 3 + 2]); qMul(T, 36, wq, this.chestI * 4, T, 32); if (this.warded) { for (let c = 0; c < 4; c++) T[32 + c] = T[36 + c]; qMul(T, 36, this.wardQ, 0, T, 32); } if (V && id.handL !== undefined) { qMul(T, 40, wq, id.foreL * 4, V.sh, 0); qMul(T, 44, wq, id.handL * 4, V.sh, 4); mix4(T, 40, T, 44, .5); if (this.def.moves?.plumb) this.plumb(40, this.def.moves.plumb); mix4(T, 36, T, 40, 1 - Math.max(cw[ci.sh], cw[ci.fL])); } this.shield.set(T[36], T[37], T[38], T[39]); }
   }
 
   /** The haft is too far for the second hand: the first one bends until both reach. But a weapon flung wide is not hauled back across the chest for it, then the second hand lets go. */

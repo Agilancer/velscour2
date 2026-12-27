@@ -20,9 +20,10 @@ HERO = dict(
     (r'block', dict(carry=.06)),
     (r'power_up|casting_2', dict(carry=.04, gaze=20)),
     (r'impact', dict(back=(14, .6), gaze=24, carry=.06)),
-    (r'^run', dict(back=(8, .3), carry=.10)),
-    (r'^(walk|strafe|idle|turn)', dict(back=(3, .35), gaze=9, carry=.14, lift=.6)),
-    (r'^(attack|slash)', dict(back=(9, .5), gaze=20, carry=.08, lift=.45)),
+    (r'^run', dict(back=(4, .15), gaze=2, carry=.10)),                                      # the game looks down on him from fifty degrees: whoever leans into the run shows his hood
+    (r'^(walk|strafe)', dict(back=(2, .15), gaze=2, carry=.14, lift=.6)),
+    (r'^(idle|turn)', dict(back=(3, .35), gaze=9, carry=.14, lift=.6)),
+    (r'^(attack|slash)', dict(back=(7, .35), gaze=8, carry=.08, lift=.45)),
   ]))
 
 def qn(q): return q / np.linalg.norm(q, axis=-1, keepdims=True)

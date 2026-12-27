@@ -23,7 +23,14 @@ const CH = { hips: 'hips', spine: 'spine', chest: 'chest', neck: 'neck', head: '
 const unit3 = (a, i) => { const l = Math.hypot(a[i], a[i + 1], a[i + 2]) || 1; a[i] /= l; a[i + 1] /= l; a[i + 2] /= l; return l; };
 
 /** Turn a readable clip into tracks. keys: [time, {channel: [a,b,c]}, ease]. ev: [time, name]. */
+// [pitch, yaw, roll]: every direction has two ways of being written (the other is [180 - pitch, yaw + 180, roll + 180]), and each of them any number of turns apart. T becomes the one nearest to where the thing is now;
+// a shield that is led from the one to the other as if they were two directions turns a somersault in his fist.
+function nearest(T, cur, i) {
+  let a = 0, b = 0; const O = [180 - T[0], T[1] + 180, T[2] + 180]; for (let c = 0; c < 3; c++) { T[c] += 360 * Math.round((cur[i + c] - T[c]) / 360); O[c] += 360 * Math.round((cur[i + c] - O[c]) / 360); a += Math.abs(T[c] - cur[i + c]); b += Math.abs(O[c] - cur[i + c]); }
+  if (b < a) for (let c = 0; c < 3; c++) T[c] = O[c];
+}
 function compile(clip, rig) {
+  if (rig.def.soft && clip.home > clip.dur - .12) clip = { ...clip, home: undefined };          // sets out for home when it is all but over: too late to be a way, the stand would snatch the weapon. The soft end does it instead
   const tr = [];
   for (const [t, pose, ease = 's'] of clip.keys || []) for (const name in pose) {
     const mir = name === 'arms' || name === 'fores' || name === 'hands' || name === 'feet';          // both sides at once
@@ -60,7 +67,7 @@ export class Rig {
     for (const c in def.stance || {}) { const L = { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'] }[c] || [c]; for (const q of L) if (this.ci[q] !== undefined) { this.base.set(def.stance[c], this.ci[q] * 3); if (this.kind[this.ci[q]] === DIR) unit3(this.base, this.ci[q] * 3); } }
     if (def.quad) this.base.set([1, 1, 0], this.ci.gr * 3);
     this.eul = new Int16Array(n).fill(-1); for (const c of ['hips', 'spine', 'chest', 'neck', 'head', 'jaw', ...ex]) if (this.id[c] !== undefined) this.eul[this.id[c]] = this.ci[c];
-    this.clips = {}; for (const k in def.clips) this.clips[k] = compile(def.clips[k], this);
+    this.clips = {}; for (const k in def.clips) this.clips[k] = compile(def.clips[k], this); this.calm = def.poise ? compile(def.poise, this) : null;
     // springs: one entry per bone of every chain
     this.spr = []; const kids = B.map(() => -1); B.forEach((b, i) => { if (b.parent >= 0 && kids[b.parent] < 0) kids[b.parent] = i; });
     for (const c of def.chains || []) c.bones.forEach((nm, j) => {
@@ -92,7 +99,11 @@ export class Rig {
   under(W, dt, ph, mw, run, fx, fz, k, long) {
     const V = this.V, M = V.M, D = this.def.moves; let I = V.idle; if (!I) I = V.idle = { m: W.idle[0], t: Math.random() * W.idle[0].dur, was: null, k: 0 }; I.t += dt * (D.rest || 1);
     if (I.t >= I.m.dur) { I.t %= I.m.dur; const n = W.idle.length > 1 ? (I.m !== W.idle[0] ? W.idle[0] : Math.random() < (D.fidget ?? .3) ? W.idle[1 + Math.floor(Math.random() * (W.idle.length - 1))] : I.m) : I.m; if (n !== I.m) { I.was = I.m; I.wt = I.t; I.k = 1; V.mi.on.fill(0); I.m = n; I.t = 0; } }
-    sample(I.m, I.t, M); if (I.was) { I.k -= dt / .5; if (I.k <= 0) I.was = null; else { I.wt = (I.wt + dt) % I.was.dur; const e = I.k * I.k * (3 - 2 * I.k); blend(M, sample(I.was, I.wt, MA), e, e, V.mi); } } if (mw < .002) return;
+    sample(I.m, I.t, M); if (I.was) {                      // from one way of standing to the next: the feet do not slide across, they take a step each, one after the other
+      I.k -= dt / (I.far > .05 ? .72 : .5); if (I.k <= 0) { I.was = null; I.far = 0; } else {
+        I.wt = (I.wt + dt) % I.was.dur; const e = I.k * I.k * (3 - 2 * I.k), G = I.foot ||= new Float64Array(6); for (let c = 0; c < 6; c++) G[c] = M[MP + 3 + c]; sample(I.was, I.wt, MA); let far = 0; for (let q = 0; q < 2; q++) far = Math.max(far, Math.hypot(MA[MP + 3 + q * 3] - G[q * 3], MA[MP + 5 + q * 3] - G[q * 3 + 2])); I.far = Math.max(I.far || 0, far); const old = I.old ||= new Float64Array(6); for (let c = 0; c < 6; c++) old[c] = MA[MP + 3 + c]; blend(M, MA, e, e, V.mi);
+        if (I.far > .05) for (let q = 0; q < 2; q++) { const u = clamp(q ? I.k * 2 : I.k * 2 - 1), f = u * u * (3 - 2 * u), i = MP + 3 + q * 3; for (let c = 0; c < 3; c++) M[i + c] = lerp(G[q * 3 + c], old[q * 3 + c], f); M[i + 1] += Math.sin(Math.PI * f) * Math.min(.10, Math.hypot(old[q * 3] - G[q * 3], old[q * 3 + 2] - G[q * 3 + 2]) * .5); }
+      } } if (mw < .002) return;
     const ax = Math.abs(fx), az = Math.abs(fz), u = ax / (ax + az || 1), z = fz < 0 ? 'b' : 'f', x = fx > 0 ? 'l' : 'r'; let got = 0;
     const put = (m, w, o, way) => { if (w < .01) return; const A = got ? MA : MB; sample(m, (way && m.go[1] * way < 0 ? 1 - ph : ph) * m.dur, A); if (o) blend(A, sample(o, o.go ? ph * o.dur : (this.t * (D.over.rate || 1)) % o.dur, MC), D.over.w ?? 1, 0); got += w; if (got > w) blend(MB, MA, w / got); }; for (const [g, w, o] of [[W.walk, 1 - run, W.owalk], [W.run, run, W.orun]]) { put(g[z], w * (1 - u), o, fz < 0 ? -1 : 1); put(g[x], w * u, o); }
     for (let q = 0; q < 2; q++) { MB[MP + 3 + q * 3] *= 1 + (long - 1) * u; MB[MP + 5 + q * 3] *= 1 + (long - 1) * (1 - u); } MB[MP + 1] -= Math.max(0, long - 1) * .09; if (D.limp) { const s = Math.sin(ph * TAU); MB[MP + 1] -= D.limp * Math.max(0, s); MB[MP] -= D.limp * .5 * s; }
@@ -132,6 +143,13 @@ export class Rig {
   /** One of several clips of a kind: hurt, hurt2, hurt3. */
   one(name) { const L = (this.kinds ||= {})[name] ||= Object.keys(this.clips).filter((k) => k.replace(/\d+$/, '') === name); return L[Math.floor(Math.random() * L.length)] || null; }
   stop(fade = .15) { for (const l of this.layers) { if (l.out === null) l.out = fade; else if (fade < l.out) { if (l.ow) l.ow *= fade / l.out; l.out = fade; } } }          // one that is already on its way out goes quicker from where it is, it does not jump
+  /** How somebody stands when nothing happens (def.poise, a slow loop of keys): the weight on one leg, hips against shoulders, and over again. It lies under everything: a step or a blow takes it away, and it comes back when they are over.
+   *  Trunk, head and feet: so much more than the stance and the recording give; arms (aL fL hL ...): where they point. */
+  poise(t, mw) {
+    const C = this.calm; this.poised = 0; if (!C) return; let w = 1 - mw; for (const L of this.layers) w *= 1 - L.w * (L.out !== null ? clamp(L.out / (L.ow ?? Math.max(.02, L.out))) : 1) * (L.c.home === undefined || L.t < L.c.home ? 1 : 1 - sstep(L.c.home, Math.max(L.c.dur, L.c.home + .16), L.t)); if (C.back) { const dt = clamp(t - (this.pT ?? t), 0, .05); this.pT = t; w = this.pW = Math.min(w, (this.pW ?? w) + dt / C.back); } w = w * w * (3 - 2 * w); if (w < .002) return; this.poised = w; const { cur, cw, plus: PL } = this, at = (t + this.seed) % C.dur;
+    for (const k of C.tracks) { const n = k.t.length, i = k.c * 3, o = cw[k.c]; let j = 0; while (j < n - 1 && at >= k.t[j + 1]) j++; const a = j < n - 1 && at > k.t[j] ? k.e[j + 1]((at - k.t[j]) / (k.t[j + 1] - k.t[j])) : 0; for (let c = 0; c < 3; c++) { const v = k.v[j * 3 + c]; T[c] = j < n - 1 ? v + (k.v[j * 3 + 3 + c] - v) * a : v; }
+      if (this.kind[k.c] === EUL) { for (let c = 0; c < 3; c++) PL[i + c] += T[c] * w; continue; } cw[k.c] = o + (1 - o) * w; const u = w / cw[k.c]; unit3(cur, i); unit3(T, 0); for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], u); }
+  }
   playing(name) { const l = this.layers[this.layers.length - 1]; return l && l.out === null && (!name || l.name === name) ? l : null; }
   /** Shove the upper body: direction in the world, strength in degrees. */
   kick(dx, dz, s) { const c = Math.cos(this.st.yaw), n = Math.sin(this.st.yaw); this.k[3] += (dx * n + dz * c) * s * 14; this.k[4] += (dx * c - dz * n) * s * 14; }
@@ -143,7 +161,7 @@ export class Rig {
     const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), vx = ((st.vx || 0) * cy - (st.vz || 0) * sy) / sc, vz = ((st.vx || 0) * sy + (st.vz || 0) * cy) / sc; let sp = Math.hypot(vx, vz); const yawv = this.st.yaw0 === undefined || dt <= 0 ? 0 : Math.atan2(Math.sin(st.yaw - this.st.yaw0), Math.cos(st.yaw - this.st.yaw0)) / dt, turn = Math.abs(yawv); this.st.yaw0 = st.yaw; const eff = Math.max(sp, Math.min(1.2, turn * .10));
     const Y = this.V, V = Y && this.ways(), PL = this.plus, cw = this.cw; PL.fill(0); this.moveW += (clamp(eff / (G.walk * .45)) - this.moveW) * (1 - Math.exp(-12 * dt)); this.run += (sstep(G.walk * 1.05, G.runAt || G.walk * 2.4, sp) - this.run) * (1 - Math.exp(-8 * dt)); const mw = this.moveW, run = this.run;
     const wy = this.way ||= [0, 1], wk = 1 - Math.exp(-16 * Math.max(dt, .001)); if (sp > .05) { wy[0] += (vx / sp - wy[0]) * (mw < .1 ? 1 : wk); wy[1] += (vz / sp - wy[1]) * (mw < .1 ? 1 : wk); } const fx = sp > .05 ? wy[0] : 0, fz = sp > .05 ? wy[1] : 1, len = V ? this.stride(V, fx, fz, run) : 0, long = this.long = V ? (this.long || 1) + (clamp(Math.pow(Math.max(.05, eff / LL / this.pace(V, fz, run, len)), .42), .72, 1.34) * lerp(G.step ?? .9, G.leap ?? 1, run) - (this.long || 1)) * wk : 1, stride = LL * (V ? len * long : lerp(G.stride || 1.5, G.runStride || 3.0, run)), duty = lerp(G.duty || .62, G.runDuty || .40, run), wasPh = this.ph; this.ph = (this.ph + eff * dt / stride) % 1; const ph = this.ph;
-    cur.set(this.base); if (V) { this.under(V, dt, ph, mw, run, fx, fz, eff > .01 ? clamp(sp / eff) : 0, long); this.now = st; this.plant(dt, mw); if (D.moves.limp) { const s = Math.sin(ph * TAU) * mw, a = D.moves.limp * 90; this.plus[ci.hips * 3 + 2] += a * s; this.plus[ci.chest * 3 + 2] -= a * 1.3 * s; this.plus[ci.chest * 3] += a * Math.max(0, s); } cw.fill(0); const K = D.moves.keep; for (const c in K || {}) { const v = K[c], w = typeof v === 'number' ? v : lerp(v[0], lerp(v[1], v[2] ?? v[1], run), mw); for (const q of { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'], left: ['aL', 'fL', 'hL'], right: ['aR', 'fR', 'hR'] }[c] || [c]) if (ci[q] !== undefined) cw[ci[q]] = w; } this.V.on = true; Y.U.set(Y.M); Y.kw.set(cw); Y.sw.fill(0); Y.tw.fill(0); Y.has = Y.low = 0; } else { cw.fill(1); if (this.V) this.V.on = false; }
+    cur.set(this.base); if (V) { this.under(V, dt, ph, mw, run, fx, fz, eff > .01 ? clamp(sp / eff) : 0, long); this.now = st; this.plant(dt, mw); if (D.moves.limp) { const s = Math.sin(ph * TAU) * mw, a = D.moves.limp * 90; this.plus[ci.hips * 3 + 2] += a * s; this.plus[ci.chest * 3 + 2] -= a * 1.3 * s; this.plus[ci.chest * 3] += a * Math.max(0, s); } cw.fill(0); const K = D.moves.keep; for (const c in K || {}) { const v = K[c], w = typeof v === 'number' ? v : lerp(v[0], lerp(v[1], v[2] ?? v[1], run), mw); for (const q of { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'], left: ['aL', 'fL', 'hL'], right: ['aR', 'fR', 'hR'] }[c] || [c]) if (ci[q] !== undefined) cw[ci[q]] = w; } this.poise(t, mw); this.V.on = true; Y.U.set(Y.M); Y.kw.set(cw); Y.sw.fill(0); Y.tw.fill(0); Y.has = Y.low = 0; } else { cw.fill(1); this.poise(t, mw); if (this.V) this.V.on = false; }
     const add = (c, x, y, z) => { const i = ci[c] * 3; cur[i] += x; cur[i + 1] += y; cur[i + 2] += z; };
     const plus = (c, x, y, z) => { const i = ci[c] * 3; PL[i] += x; PL[i + 1] += y; PL[i + 2] += z; }; if (V && D.moves.add) for (const c in D.moves.add) plus(c, ...D.moves.add[c]);
     if (V && dt > 0) {                                                 // a body has weight: it leans into starting, stopping and turning
@@ -171,7 +189,8 @@ export class Rig {
     for (let q = this.layers.length - 1; q >= 0; q--) {
       const L = this.layers[q], pt = L.t; L.t += dt * L.speed; const C = L.c;
       if (L.out === null) for (const e of C.ev) if (e[0] >= pt && e[0] < L.t) this.events.push(e[1]);
-      if (C.loop && L.loop !== false && L.t >= C.dur) L.t %= C.dur; else if (L.t >= C.dur && !L.hold && L.out === null) L.out = C.out ?? .2;
+      if (C.loop && L.loop !== false && L.t >= C.dur) L.t %= C.dur; else if (L.t >= C.dur && !L.hold && L.out === null) L.out = Math.max(C.out ?? .2, D.soft || 0);          // soft: a hero whose weapon is so long that a short way home is a snap (own/<class>.js)
+     
       L.w = Math.min(1, L.w + dt / L.fade); if (L.out !== null) { L.out -= dt; L.ow = L.ow ?? Math.max(.02, L.out + dt); if (L.out <= 0) this.layers.splice(q, 1); }
     }
     for (const L of this.layers) {
@@ -186,7 +205,8 @@ export class Rig {
         const dirn = this.kind[k.c] === DIR; let a = 0;
         if (j < n - 1 && L.t > k.t[j]) a = k.e[j + 1]((L.t - k.t[j]) / (k.t[j + 1] - k.t[j]));
         for (let c = 0; c < 3; c++) { const v0 = k.v[j * 3 + c], v = j < n - 1 ? v0 + (k.v[j * 3 + 3 + c] - v0) * a : v0; T[c] = v; }
-        if (dirn) { unit3(cur, i); unit3(T, 0); for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); } else if (k.c === ci.sh || k.c === ci.gr) for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); else { const lo = this.lower[k.c] || k.c === ci.chest || k.c === ci.spine ? 1 : 1; for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], this.base[i + c] + T[c], w * lo); }
+        if (dirn) { unit3(cur, i); unit3(T, 0); for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); } else if (k.c === ci.sh || k.c === ci.gr) { if (w < 1) nearest(T, cur, i); for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); }
+        else { const lo = this.lower[k.c] || k.c === ci.chest || k.c === ci.spine ? 1 : 1; for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], this.base[i + c] + T[c], w * lo); }
       }
     }
     // ---- a beam that is held (strain: from which second of the clip): the body leans into it, is pushed back, catches itself again, trembles; it never stands like a photograph
@@ -197,6 +217,10 @@ export class Rig {
     // ---- recoil
     const K = this.k; for (let c = 0; c < 2; c++) { K[c + 3] += (-K[c] * 190 - K[c + 3] * 17) * dt; K[c] += K[c + 3] * dt; K[c] = clamp(K[c], -46, 46); }
     if (Math.abs(K[0]) + Math.abs(K[1]) > .05) { plus('spine', K[0] * .35, 0, -K[1] * .35); plus('chest', K[0] * .5, K[1] * .3, -K[1] * .5); plus('neck', K[0] * .4, 0, -K[1] * .4); plus('head', K[0] * .8, 0, -K[1] * .8); plus('hips', K[0] * .12, 0, -K[1] * .12); }
+    if (D.style && this.id.head !== undefined) {                      // eyes up: seen from fifty degrees above, somebody who looks further down than 22 degrees is a crown without a face; the neck gives back what the back bends, no more than a neck can (the nose at most 52 degrees over the chest)
+      const Q = this.wq, dn = (i) => Math.asin(clamp(-2 * (Q[i * 4 + 1] * Q[i * 4 + 2] - Q[i * 4 + 3] * Q[i * 4]), -1, 1)) / DEG, e = this.eyes || 0, L = this.layers[this.layers.length - 1], nose = dn(this.id.head) + e, want = L && /^(die|wake|pray|drink)/.test(L.name) ? 0 : clamp(Math.min(nose - 22, 52 - (dn(this.id.chest) - nose)), 0, 24);
+      this.eyes = e + clamp((want - e) * (1 - Math.exp(-14 * dt)), -150 * dt, 150 * dt); if (this.eyes > .05) { plus('neck', -this.eyes * .45, 0, 0); plus('head', -this.eyes * .55, 0, 0); }
+    }
     this.solve(dt, st, { ph, duty, stride, mw, run, fx, fz, lp }); if (st.still) return;
     const f0 = (wasPh + 0) % 1, f1 = ph; if (mw > .5) { if (f1 < f0) this.events.push('stepL'); if (f0 < .5 && f1 >= .5) this.events.push('stepR'); }
   }
@@ -223,9 +247,9 @@ export class Rig {
       for (const [A, B] of [[R, V.U], [V.RS, V.S]]) { if (A === V.RS && V.has < .001) break; for (let c = 0; c < 60; c++) A[c] = B[c]; for (let k = 0; k < 6; k++) qMul(A, (7 + k) * 4, B, (7 + k) * 4, V.fix, k * 4); } if (V.has > .001) { const A = V.RS; for (let c = 0; c < 4; c++) { T[c + 8] = A[c]; A[c] = M[c]; } turn(A, 0, T, 8, Math.min(1, V.low / V.has), V.mh, 0); }            // the torso keeps its aim while the legs run on beneath it
       const w = cw[ci.root], a = ci.root * 3; rx = lerp(M[MP] * LL, rx, w) + PL[a] * LL; ry = lerp((M[MP + 1] - REST[1]) * LL, ry, w) + PL[a + 1] * LL; rz = lerp(M[MP + 2] * LL, rz, w) + PL[a + 2] * LL; const c = ci.hips * 3; qEuler(T, 4, PL[c], PL[c + 1], PL[c + 2]); qMul(T, 8, M, 0, T, 4); turn(T, 8, T, 0, cw[ci.hips], V.mb, hi); for (let q = 0; q < 4; q++) T[q] = T[8 + q];
     }
-    for (let q = 0; q < 2; q++) { const s = 'LR'[q], L = this.leg[s]; if (!L) continue; const o = ft[q], k = ci['k' + s] * 3, sg = q ? -1 : 1; this.foot(s, g, o); o[0] += L.f[0] + cur[k] * LL * sg; o[1] += L.f[1] + cur[k + 1] * LL; o[2] += L.f[2] + cur[k + 2] * LL; o[1] += Math.max(0, Math.sin(Math.max(0, o[3]) * DEG)) * L.f[1] * .9; o[3] += clamp(cur[k + 1] * 60, 0, 40); if (V) { const w = cw[ci['k' + s]], m = MP + 3 + q * 3; for (let c = 0; c < 3; c++) o[c] = lerp(L.f[c] + (M[m + c] - REST[3 + q * 3 + c]) * LL, o[c], w); } }
+    for (let q = 0; q < 2; q++) { const s = 'LR'[q], L = this.leg[s]; if (!L) continue; const o = ft[q], k = ci['k' + s] * 3, sg = q ? -1 : 1; this.foot(s, g, o); o[0] += L.f[0] + cur[k] * LL * sg; o[1] += L.f[1] + cur[k + 1] * LL; o[2] += L.f[2] + cur[k + 2] * LL; o[1] += Math.max(0, Math.sin(Math.max(0, o[3]) * DEG)) * L.f[1] * .9; o[3] += clamp(cur[k + 1] * 60, 0, 40); if (V) { const w = cw[ci['k' + s]], m = MP + 3 + q * 3; for (let c = 0; c < 3; c++) o[c] = lerp(L.f[c] + (M[m + c] - REST[3 + q * 3 + c]) * LL, o[c], w); } o[0] += PL[k] * LL * sg; o[1] += PL[k + 1] * LL; o[2] += PL[k + 2] * LL; }
     if (this.leg.L && !st.air) for (let q = 0; q < 2; q++) { const L = this.leg['LR'[q]], o = ft[q]; qRot(T, 4, T, 0, L.h[0] - rw[hi * 3], L.h[1] - rw[hi * 3 + 1], L.h[2] - rw[hi * 3 + 2]); const hx = rw[hi * 3] + rx + T[4], hy = rw[hi * 3 + 1] + ry + T[5], hz = rw[hi * 3 + 2] + rz + T[6], hd2 = (o[0] - hx) ** 2 + (o[2] - hz) ** 2, m = (L.l1 + L.l2) * .985, v = Math.sqrt(Math.max(.01, m * m - hd2)), back = (o[0] - hx) * g.fx + (o[2] - hz) * g.fz < 0, need = this.need[q] = hy - o[1] - v; drop = Math.max(drop, Math.min(need, LL * lerp(.4, back ? .035 : .1, g.mw))); }
-    drop = Math.min(drop, LL * .4); this.dropped = drop; for (let q = 0; q < 2; q++) { const e = this.leg.L && !st.air ? clamp(this.need[q] - drop, 0, LL * .3) * g.mw : 0; if (e > 1e-4) { ft[q][1] += e; this.toe[q] = Math.asin(Math.min(.85, e / (LL * .2))) / DEG; } else this.toe[q] = 0; } for (let c = 0; c < 4; c++) T0[c] = T[c];          // a long stride does not pull the hips down: the foot left behind rolls up on its toes instead
+    drop = Math.min(drop, LL * .4); this.dropped = drop; for (let q = 0; q < 2; q++) { const e = this.leg.L && !st.air ? clamp(this.need[q] - drop, 0, LL * .3) * g.mw : 0; if (e > 1e-4) { ft[q][1] += e; this.toe[q] = Math.asin(Math.min(.85, e / (LL * .2))) / DEG; } else this.toe[q] = 0; const up = this.leg.L && !st.air && this.poised && this.calm.heel?.[q] * this.poised; if (up > .1) { ft[q][1] += Math.sin(up * DEG) * LL * .2; this.toe[q] += up; } } for (let c = 0; c < 4; c++) T0[c] = T[c];          // a long stride does not pull the hips down: the foot left behind rolls up on its toes instead
     for (let i = 0; i < n; i++) {
       const p = par[i], q = i * 4, ec = this.eul[i], sj = this.sprOf[i], kd = this.kindOf[i];
       // position first: it depends only on the parent

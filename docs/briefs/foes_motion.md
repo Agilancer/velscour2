@@ -2,9 +2,9 @@
 
 **Why:** critics' round 1, the animator: 0 of 22 ([verdicts](../critics/foes/round1_animator.md)). The heroes went the same way from 2 of 20 to 20 of 20: every one got clips of their own. Now the foes.
 
-**Read first:** [`style/animation.md`](../style/animation.md), [`style/enemies.md`](../style/enemies.md), the verdicts, `src/anim/own_a.js` and `own_b.js` (how the heroes were cured: `act(recording, moments, events, keys)`), `src/anim/cuts.js`, `creatures.js`, `brood.js`.
+**Read first:** [`style/animation.md`](../style/animation.md), [`style/enemies.md`](../style/enemies.md), the verdicts, `src/anim/own/<class>.js` (how the heroes were cured: `act(recording, moments, events, keys)`), `src/anim/cuts.js`, `creatures.js`, `brood.js`.
 
-**Whose is what:** foes, beasts and pets are yours. `rig.js`, `own_*.js`, `heroes.js`, `arms.js`, `fist.js`, `bow.js` belong to the heroes' animation session: ask before you change a line there, or put what you need behind a flag in the foe's own table. New clips go into a file of their own (`src/anim/own_foes.js`), one block per foe, so that nobody's work collides.
+**Whose is what:** foes, beasts and pets are yours. `rig.js`, `own/*.js`, `heroes.js`, `arms.js`, `fist.js`, `bow.js` belong to the heroes' animation session: ask before you change a line there, or put what you need behind a flag in the foe's own table. New clips go into a file of their own (`src/anim/own_foes.js`), one block per foe, so that nobody's work collides.
 
 ## In this order (one cause, many faults)
 

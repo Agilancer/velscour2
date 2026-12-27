@@ -13,6 +13,12 @@ import { teach } from '../audio/audio.js';
 /** kit -> its folder. One line for each. */
 export const LATER = {
   crowfield: () => import('./crowfield/index.js'),
+  altar: () => import('./altar_beneath/index.js'),
+  barracks: () => import('./barracks/index.js'),
+  drownmill: () => import('./drownmill/index.js'),
+  sealed_sanctuary: () => import('./sealed_sanctuary/index.js'),
+  hanging_ossuary: () => import('./hanging_ossuary/index.js'),
+  bellfounders_yard: () => import('./bellfounders_yard/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */

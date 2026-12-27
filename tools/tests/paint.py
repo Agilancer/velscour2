@@ -9,13 +9,15 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.join(ROOT, 'tools', 'borrow')); import measure
 DIR, BANDS = os.path.join(ROOT, 'assets', 'models'), os.path.join(ROOT, 'docs', 'look', 'bands.json')
 HERO = 'paladin ranger wizard necromancer barbarian dragoon totem_master death_knight arcane_sorcerer carrion_witch bard slime_lord boomerang_knight lancer dragon_knight gunner monk rogue ninja vampire'.split()
-BOSS = 'lintel_god third_pallbearer orchard_skin bone_matron kneeling_reliquary mortheus hollow_abbot spore_bride express_chief hammer_itself ice_bride barrow_bridegroom old_tuskfather'.split()
+BOSS = 'lintel_god third_pallbearer orchard_skin bone_matron kneeling_reliquary mortheus hollow_abbot spore_bride express_chief hammer_itself ice_bride barrow_bridegroom old_tuskfather coffin_sexton toll_keeper last_trumpeter meat_altar'.split()
+BOSS += ['mill_miller']
 MOST = dict(suit=26000, foe=21000, guardian=27000, beast=9000, weapon=8000, person=14000, wall=11000, prop=9000)                    # triangles nobody may go over
 
 
 def kind(n):
     if any(n.startswith(h + '_') for h in HERO): return 'suit'
     if n in BOSS: return 'guardian'
+    if n.startswith('v_'): return 'wall' if '_wall' in n else 'prop'          # what belongs to one land alone
     for p, k in (('w_', 'weapon'), ('beast_', 'beast'), ('minion_', 'beast'), ('folk_', 'person'), ('npc_', 'person'), ('t_wall', 'wall'), ('t_', 'prop'), ('p_', 'prop'), ('h_', 'prop'), ('x_', 'prop'), ('house_', 'house'), ('g_', 'gib'), ('l_', 'loot')):
         if n.startswith(p): return k
     return 'foe'

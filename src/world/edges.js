@@ -2,6 +2,7 @@
 //   merlon    a parapet with teeth, some of them knocked out        coping    a parapet under a run of long capstones, with piers
 //   baluster  a stone balustrade                                    rock      a ridge of living rock
 //   turf      dry stone under a hill's own grass, which falls away outside (kit.railIn: the kind for what lies within the hill)
+//   gum       a lip of gum with worn teeth in it, some of them gone; it runs down into the dark by itself
 //   hex       broken basalt columns                                 iron      railings on a plinth, round a burial ground (open country: no foundations)
 // Never a gap: where a stretch has fallen, its stump and its rubble still stand. Below, the foundations go down into the dark. Cut into blocks of 24 m, so that
 // what is out of sight is not drawn.
@@ -37,7 +38,7 @@ const whole = (x, z) => sstep(.74, .66, noise2(x * .21 + 40, z * .21 + 9));
 
 const RAILS = {
   coping(C, f, r, low) {
-    const H = low ? .46 : .74; body(C, f, r, H, .5); let u = -h; while (u < h - .02) { const w = Math.min(h - u, r.range(.9, 1.45)), x = f.x + f.tx * (u + w / 2), z = f.z + f.tz * (u + w / 2); if (whole(x, z) > .55) { const y = H + r.range(-.012, .012); C.box(f, u + .012, u + w - .012, -.40, .20, y, y + .13, .035); } u += w; }
+    const H = low ? .46 : .74; body(C, f, r, H, .5); let u = -h; while (u < h - .02) { const w = Math.min(h - u, r.range(.9, 1.45)), x = f.x + f.tx * (u + w / 2), z = f.z + f.tz * (u + w / 2); if (whole(x, z) > .55) { const y = H + r.range(-.012, .012), q = C.worn ? r() : 1; if (q > .30) C.box(f, u + .012, u + w - .012, -.40, .20, y, y + .13, .035); else if (q > .20) { const v = r.pick([-.09, .08]); C.box(f, u + .03, u + w - .05, -.40 + v, .20 + v, y, y + .13, .04); } else if (q > .07) { const k = u + w * r.range(.35, .65); C.box(f, u + .012, k - .02, -.40, .20, y, y + .13, .055); C.box(f, k + .03, u + w - .012, -.36, .17, y - .015, y + .10, .06); } } u += w; }          // kit.worn: here and there one has slipped, one has cracked across, one is gone
   },
   merlon(C, f, r, low) {
     if (low) return RAILS.coping(C, f, r, low); const H = .56; body(C, f, r, H, .5); for (let k = 0; k < 4; k++) { const u = -h + k + .16, w = .68, k2 = whole(f.x + f.tx * (u + .34), f.z + f.tz * (u + .34)); if (k2 < .4) continue; const t = r.chance(.16) ? r.range(.10, .22) : .40 + r.range(-.02, .02); C.box(f, u, u + w, -.30, .10, H - .01, H + t, .01); if (t > .3) C.box(f, u - .04, u + w + .04, -.35, .15, H + t, H + t + .09, .05); }
@@ -53,6 +54,11 @@ const RAILS = {
   turf(C, f, r, low) {
     const P = [[-.58, -.12], [-.54, .34], [-.46, .60], [-.22, .74], [.30, .70], [.95, .36], [1.6, -.5], [2.3, -2.2], [2.9, -5.5], [3.3, -14]], line = (x, z) => .86 + .34 * noise2(x * .7 + 5, z * .7 + 2) + .12 * noise2(x * 2.3, z * 2.3 + 8);
     C.sheet(12, P.length - 1, (i, j) => { const u = h - i / 12 * U, a = Math.floor(j), b = Math.min(P.length - 1, a + 1), t = j - a, v = lerp(P[a][0], P[b][0], t), y = lerp(P[a][1], P[b][1], t), x = f.x + f.tx * u + f.nx * v, z = f.z + f.tz * u + f.nz * v, k = (N3(x * 1.4, y * 1.4, z * 1.4) - .5) * .26 + (N3(x * 4.6, y * 4.6, z * 4.6) - .5) * (y > 0 && v < -.4 ? .16 : .07), d = v < -.3 ? .4 : 1; return [x + f.nx * k * d, y > 0 ? y * line(f.x + f.tx * u, f.z + f.tz * u) + k * .3 : y, z + f.nz * k * d]; });
+  },
+  gum(C, f, r, low) {
+    const P = [[-.60, -.12], [-.55, .22], [-.44, .62], [-.24, .96], [.02, 1], [.26, .74], [.42, .1], [.52, -1.4], [.8, -6], [1.2, -14]], hi = low ? .40 : .62, n = 5, gap = U / n, out = (u) => whole(f.x + f.tx * u, f.z + f.tz * u) < .5;      // the lip stands higher between two teeth, and has sunk in where they are gone
+    C.sheet(20, P.length - 1, (i, j) => { const u = h - i / 20 * U, a = Math.min(P.length - 1, Math.floor(j)), b = Math.min(P.length - 1, a + 1), t = j - a, v = lerp(P[a][0], P[b][0], t), y = lerp(P[a][1], P[b][1], t), x = f.x + f.tx * u, z = f.z + f.tz * u, H = hi * (.86 + .34 * noise2(x * .8 + 4, z * .8 + 1)) + .055 * Math.cos((u + h) / gap * 6.28318), k = (N3((x + f.nx * v) * 1.5, y * 1.5, (z + f.nz * v) * 1.5) - .5) * (y < .05 && v < 0 ? .06 : .20); return [x + f.nx * (v + k), y > 0 ? y * H + k * .15 : y, z + f.nz * (v + k)]; });
+    for (let k = 0; k < n; k++) { const u = -h + (k + .5) * gap, x = f.x + f.tx * u - f.nx * .12, z = f.z + f.tz * u - f.nz * .12, H = hi * (.86 + .34 * noise2(x * .8 + 4, z * .8 + 1)); if (out(u)) { if (r.chance(.5)) C.prism(x, z, .13, .1, H + r.range(.02, .07), 5, r() * 6, r.range(-.5, .5), r.range(-.5, .5), .8); continue; } const R = r.range(.25, .30), T = H + (low ? .10 : r.range(.20, .32)), ax = r.range(-.16, .16), az = r.range(-.16, .16), Q = [[.80, .1], [1, .72], [.90, .96], [.56, 1], [0, .93]]; C.sheet(8, 4, (i, j) => { const a = -i / 8 * 6.28318, q = Math.min(4, Math.floor(j)), p = Q[q], w = Q[Math.min(4, q + 1)], t = j - q, m = lerp(p[0], w[0], t) * R * (1 + .14 * Math.cos(a * 4 + .8)), c = Math.cos(a), e = Math.sin(a); return [x + c * m, T * lerp(p[1], w[1], t) + (c * ax + e * az) * m, z + e * m]; }); }      // a molar, worn hollow
   },
   iron(C, f, r, low, B) {
     C.box(f, -h, h, -.16, .16, -.2, .30, .03); const q = whole(f.x + 3, f.z + 3) > .4, lean = q ? 0 : r.range(-.16, .16); for (const y of [.46, 1.18]) B.box(f, -h, h, -.018 + lean * y, .018 + lean * y, y, y + .045);
@@ -72,18 +78,21 @@ const ENDS = {
   boulder(C, f, r, low) { const R = low ? .5 : .72, H = low ? .55 : r.range(.85, 1.35); C.sheet(10, 6, (i, j) => { const a = -i / 10 * 6.28318, t = Math.min(1, j / 6), q = Math.cos(t * 1.57) ** .6, c = Math.cos(a), s = Math.sin(a), n = 1 + (N3(f.x + c * 1.4, t * 3, f.z + s * 1.4) - .5) * .7; return [f.x - f.nx * .1 + c * R * q * n, -.3 + (H + .3) * Math.sin(t * 1.57) * (.8 + .4 * noise2(f.x, f.z)), f.z - f.nz * .1 + s * R * q * n]; }); },
   stack(C, f, r, low) { for (let k = 0; k < 7; k++) { const a = k * 1.0472, q = k === 6 ? 0 : .5; C.prism(f.x + Math.cos(a) * q - f.nx * .05, f.z + Math.sin(a) * q - f.nz * .05, .30, -14, (low ? .5 : 1) * (k === 6 ? r.range(1.4, 1.9) : r.range(.6, 1.4)), 6, .5236, r.range(-.3, .3), r.range(-.3, .3), .96); } },
 };
-const END = { iron: ['pier', 1.42],  coping: ['pier', 1.02], merlon: ['pier', 1.16], baluster: ['pier', 1.06], rock: ['boulder'], turf: ['boulder'], hex: ['stack'] };
+const END = { iron: ['pier', 1.42],  coping: ['pier', 1.02], merlon: ['pier', 1.16], baluster: ['pier', 1.06], rock: ['boulder'], turf: ['boulder'], gum: ['boulder'], hex: ['stack'] };
+
+/** Those that have no masonry: they go down into the dark in one piece and want no pier along a straight run. */
+const SELF = new Set(['rock', 'hex', 'turf', 'gum']);
 
 /** Every low wall of an area, as geometry in blocks. */
 export function edges(A, seed) {
-  const r = rng(seed + 5), blocks = new Map(), kind0 = railOf(A.kit), clay = (x, z, w = '') => { const k = w + Math.floor(x / BLOCK) + ',' + Math.floor(z / BLOCK); if (!blocks.has(k)) blocks.set(k, new Clay()); return blocks.get(k); }, frame = (x, z, d) => { const f = { x, z, nx: d === 0 ? -1 : d === 2 ? 1 : 0, nz: d === 1 ? -1 : d === 3 ? 1 : 0 }; f.tx = f.nz; f.tz = -f.nx; return f; }, joints = new Map();
+  const r = rng(seed + 5), blocks = new Map(), kind0 = railOf(A.kit), clay = (x, z, w = '') => { const k = w + Math.floor(x / BLOCK) + ',' + Math.floor(z / BLOCK); if (!blocks.has(k)) blocks.set(k, Object.assign(new Clay(), { worn: A.kit.worn })); return blocks.get(k); }, frame = (x, z, d) => { const f = { x, z, nx: d === 0 ? -1 : d === 2 ? 1 : 0, nz: d === 1 ? -1 : d === 3 ? 1 : 0 }; f.tx = f.nz; f.tz = -f.nx; return f; }, joints = new Map();
   for (const e of A.fronts) {
     const f = frame(e.x, e.z, e.d), C = clay(e.x, e.z), low = !!e.bridge, kind = e.inner ? A.kit.railIn : kind0; RAILS[kind](C, f, r, low, kind === 'iron' ? clay(e.x, e.z, 'iron') : null);
-    if (e.d > 1 && !e.open && kind !== 'rock' && kind !== 'hex' && kind !== 'turf') { const p = (u, v, y) => [f.x + f.tx * u + f.nx * v, y, f.z + f.tz * u + f.nz * v]; C.quad(p(-h, .7, -14), p(h, .7, -14), p(h, .1, -.2), p(-h, .1, -.2), [f.nx * .99, .05, f.nz * .99]); for (const u of [-1, 1]) C.box(f, u - .34, u + .34, 0, .42, -14, r.range(-1.1, -.7), .1); for (let k = 0; k < 3; k++) { const u = r.range(-h, h - 1), y = -r.range(.8, 4); C.box(f, u, u + r.range(.5, 1), 0, r.range(.25, .4), y - .4, y); } }
+    if (e.d > 1 && !e.open && !SELF.has(kind)) { const p = (u, v, y) => [f.x + f.tx * u + f.nx * v, y, f.z + f.tz * u + f.nz * v]; C.quad(p(-h, .7, -14), p(h, .7, -14), p(h, .1, -.2), p(-h, .1, -.2), [f.nx * .99, .05, f.nz * .99]); for (const u of [-1, 1]) C.box(f, u - .34, u + .34, 0, .42, -14, r.range(-1.1, -.7), .1); for (let k = 0; k < 3; k++) { const u = r.range(-h, h - 1), y = -r.range(.8, 4); C.box(f, u, u + r.range(.5, 1), 0, r.range(.25, .4), y - .4, y); } }
     for (const s of [-1, 1]) { const x = e.x + f.tx * h * s, z = e.z + f.tz * h * s, k = x + '|' + z, j = joints.get(k); if (j) j.n.push([e.d, low]); else joints.set(k, { x, z, n: [[e.d, low]] }); }
   }
   // a pier or a boulder at every end and corner, and now and then along a straight run
   const kind = A.kit.railIn || kind0, [what, top] = END[kind], posts = new Set(A.posts.map((p) => `${Math.round(p.x)}|${Math.round(p.z)}`)); let n = 0;
-  for (const j of joints.values()) { const straight = j.n.length === 2 && j.n[0][0] === j.n[1][0], tall = posts.has(`${j.x}|${j.z}`); if (tall || (straight && (kind === 'rock' || kind === 'hex' || kind === 'turf' || (j.x + j.z) / U % 2))) continue; const d = j.n[0][0]; n++; ENDS[what](clay(j.x, j.z), frame(j.x, j.z, d), r, A.open ? 'open' : j.n.every((q) => q[1]), top); }
+  for (const j of joints.values()) { const straight = j.n.length === 2 && j.n[0][0] === j.n[1][0], tall = posts.has(`${j.x}|${j.z}`); if (tall || (straight && (SELF.has(kind) || (j.x + j.z) / U % 2))) continue; const d = j.n[0][0]; n++; ENDS[what](clay(j.x, j.z), frame(j.x, j.z, d), r, A.open ? 'open' : j.n.every((q) => q[1]), top); }
   return { list: [...blocks].map(([k, c]) => { const g = c.geometry(); g.userData.iron = k.startsWith('iron'); return g; }), kind: kind0, ends: n, joints };
 }

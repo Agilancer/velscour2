@@ -73,7 +73,7 @@ export class Rig {
     this.spr = []; const kids = B.map(() => -1); B.forEach((b, i) => { if (b.parent >= 0 && kids[b.parent] < 0) kids[b.parent] = i; });
     for (const c of def.chains || []) c.bones.forEach((nm, j) => {
       const i = this.id[nm]; if (i === undefined) return; const nx = c.bones[j + 1] !== undefined ? this.id[c.bones[j + 1]] : -1, v = nx >= 0 ? [this.rp[nx * 3], this.rp[nx * 3 + 1], this.rp[nx * 3 + 2]] : c.tip || [0, -(c.len || .25), 0], L = Math.hypot(...v);
-      this.spr.push({ i, nm, L, v: v.map((x) => x / L), p: new Float64Array(3), q: new Float64Array(3), k: (c.stiff ?? 6) * (c.taper ? 1 - j * c.taper : 1), g: c.grav ?? 9, d: c.drag ?? 3, wall: c.wall, pad: c.pad || .06, wind: c.wind ?? 1, leg: j === 0 ? c.leg : null, on1: c.leg, j, hem: /^sk\d/.test(nm), lie: Math.atan2(Math.hypot(v[0], v[2]), -v[1]) });
+      this.spr.push({ i, nm, L, v: v.map((x) => x / L), p: new Float64Array(3), q: new Float64Array(3), k: (c.stiff ?? 6) * (c.taper ? 1 - j * c.taper : 1), g: c.grav ?? 9, d: c.drag ?? 3, wall: c.wall, pad: c.pad || .06, wind: c.wind ?? 1, low: c.low || 0, leg: j === 0 ? c.leg : null, on1: c.leg, j, hem: /^sk\d/.test(nm), lie: Math.atan2(Math.hypot(v[0], v[2]), -v[1]) });
     });
     this.sprOf = new Int16Array(n).fill(-1); this.spr.forEach((s, j) => (this.sprOf[s.i] = j));
     this.kindOf = B.map((b) => { const m = /^(clav|arm|fore|hand|pauld|thigh|shin|foot)([LR])$/.exec(b.name); return m ? m[1] + ':' + m[2] : ''; });
@@ -378,7 +378,7 @@ export class Rig {
     if (this.holds) for (const h of this.holds) this.hold(h, dt);
     if (this.fists && !(this.fell > .5) && !this.def.quad) for (const s of ['L', 'R']) if (!this.fists[s] && this.armR[s]) this.ease(s, .95, .56);
     if (this.palm) this.offer(this.palm, dt);
-    const F = this.fell = this.falling(), top = this.layers[this.layers.length - 1], down = top && top.hold && top.out === null && top.name?.startsWith('die') && this.leg.L !== undefined && !this.def.quad ? clamp(top.t / .35 - .4) : 0; if (F || down || this.sink) this.limp(F, dt, down);
+    const F = this.fell = this.falling(), top = this.layers[this.layers.length - 1], down = top && top.hold && top.out === null && top.name?.startsWith('die') && this.leg.L !== undefined && !this.def.quad ? clamp(top.t / .35 - .4) : 0; if (F || down || this.sink) this.limp(F, dt, down); if (F) this.drag(F);
     this.wdt = dt; if (this.fists) { this.sinew('L'); this.sinew('R'); } else { if (!this.def.quad && !(this.fell > .5)) for (const s of ['L', 'R']) if (this.armR[s] && id['hand' + s] !== undefined) this.ease(s, 1, .5); this.wring('L'); this.wring('R'); } this.late = false; this.steady(dt); if (this.late && this.fists && this.shy) this.again(); if (this.late && this.holds) for (const h of this.holds) if (h.pull && (h.W ?? h.w) > .3) this.regrip(h, dt);
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
@@ -591,6 +591,9 @@ export class Rig {
     }
   }
 
+  /** What is thick and hangs on a chain (spring option low) lies on the floor beside the dead, each link where the one before it ends; w: how far down he is. */
+  drag(w) { const { wp, wq, lq, par } = this; for (const S of this.spr) { if (!S.low) continue; const i = S.i; qRot(T, 24, wq, i * 4, S.v[0], S.v[1], S.v[2]); let x = T[24], y = T[25], z = T[26], h = Math.hypot(x, z); if (h < .05) { x = .05; h = Math.hypot(x, z); } const v = lerp(y, clamp((S.low - wp[i * 3 + 1]) / S.L, -.985, .985), w), m = Math.sqrt(1 - v * v) / h; qArc(T, 16, T[24], y, T[26], x * m, v, z * m); for (let q = 0; q < 4; q++) T[20 + q] = wq[i * 4 + q]; qMul(wq, i * 4, T, 16, T, 20); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); } }
+
   /** The head of the dead: the skull lies ON the floor (before, only the joint of the neck did and the crown went down through the earth), and who lies on his belly has turned a cheek to it. A neck turns 78 degrees and no further. */
   cheek(w, dt) {
     const { wp, wq, lq, id, par } = this, i = id.head, c = id.chest; if (i === undefined || c === undefined) return; const sz = (this.tall || 1.8) / 1.8, L = this.laid, turn = (x, y, z, a) => { const l = Math.hypot(x, y, z); if (l < 1e-6) return; const n = Math.sin(a / 2) / l; T[20] = x * n; T[21] = y * n; T[22] = z * n; T[23] = Math.cos(a / 2); qMul(T, 16, T, 20, T, 16); }; for (let q = 0; q < 4; q++) T[16 + q] = wq[i * 4 + q];
@@ -636,7 +639,9 @@ export class Rig {
     if (fell > .3) for (let k = 0; k < 4; k++) {                      // on the dead it lies on what is beneath it: over a thigh, over a shin, the rest on the floor
       const c = 'LR'[k & 1], A = this.id[(k < 2 ? 'thigh' : 'shin') + c] * 3, B = this.id[(k < 2 ? 'shin' : 'foot') + c] * 3; if (!(A >= 0 && B >= 0)) continue; const ux = wp[B] - wp[A], uz = wp[B + 2] - wp[A + 2], u = clamp(((mx - wp[A]) * ux + (mz - wp[A + 2]) * uz) / (ux * ux + uz * uz + 1e-5)), r = (k < 2 ? .085 : .06) * this.legLen / .85, d = Math.hypot(mx - wp[A] - ux * u, mz - wp[A + 2] - uz * u); if (d < r) { const top = lerp(wp[A + 1], wp[B + 1], u) + Math.sqrt(r * r - d * d); if (my < top && my > top - r * 2.2) { my = Math.min(top, my + 1.3 * h); P[1] = (st.y || 0) + my * sc; Q[1] = P[1]; } }
     }
-    if (my < .015) { my = .015; P[1] = (st.y || 0) + my * sc; }
+    if (S.hem && this.def.round && fell > .03) { const H = wp[this.id.hips * 3 + 1], K = Math.max(wp[this.id.shinL * 3 + 1] || 0, wp[this.id.shinR * 3 + 1] || 0), top = Math.max(H, K) + .05; if (my > top) { my = lerp(my, top, 1 - Math.exp(-30 * h)); P[1] = (st.y || 0) + my * sc; Q[1] = P[1]; } }          // a skirt that goes round its legs does not fly higher than hip and knee when somebody falls in it
+    if (S.low && my < S.low) { my = S.low; const r = Math.hypot(mx - ox, mz - oz), f = Math.sqrt(Math.max(0, L * L - (my - oy) ** 2)); if (r > 1e-4) { mx = ox + (mx - ox) * f / r; mz = oz + (mz - oz) * f / r; } else mz = oz + f; P[0] = wx(mx, mz); P[1] = (st.y || 0) + my * sc; P[2] = wz(mx, mz); }          // something thick (a weight on a chain, low: half its thickness) lies on the floor and drags; it does not go through
+    const sunk = .015 - (fell > .3 ? this.sink || 0 : 0); if (my < sunk) { my = sunk; P[1] = (st.y || 0) + my * sc; }          // the dead sink after this has been reckoned (limp): their cloth stays above the floor by as much
     T[8] = mx - ox; T[9] = my - oy; T[10] = mz - oz; unit3(T, 8); qInvRot(T, 12, wq, p * 4, T[8], T[9], T[10]); qArc(lq, q, S.v[0], S.v[1], S.v[2], T[12], T[13], T[14]);
   }
 

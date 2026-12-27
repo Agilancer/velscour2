@@ -65,6 +65,151 @@ The harvest came in screaming, and it has not stopped working since. Ten kinds t
 | **Turnip Jack** `turnip_jack` | Three heads on the belt, one on the neck, and he is not particular which. | artillery | Bowls his own head: it hops three times and lights the field at every hop; then he puts on the next. | Knees high, like somebody who has been taught to dance by a stork. |
 | **The Scarecrow Wedding** `straw_groom` `straw_bride` `straw_parson` | *They have kept you a seat.* | guardian | **Three bodies and one life.** One comes down from the pole while the other two watch, and they change over; under two thirds all three come down; at the last third there is one left, with the straw of the others in him. | The groom mows. The bride glides. The parson counts his steps. |
 
+## The Abandoned Barracks: a garrison that was never stood down
+
+The order to stand easy never came. They have eaten the horses, then the powder, then the drummers, and at five every morning they still fall in, by number, in line. One regiment and one cloth; what each trade has made of the man in it is how one tells them apart. Ten kinds and a guardian that are met nowhere else, and one thing that none of them can help: **roll call**. About twice a minute a drum, a number read out, and everybody within fifteen paces stops where he is, heels together, for two breaths; then they come on in step, all at once. Those two breaths are yours. But sometimes the number belongs to one of those who have been standing along the wall since the first winter, and he steps out of the ice.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Rank and File** `rank_and_file` | Number seventeen, and both his neighbours. The musket has not left the shoulder since November, and by now it cannot. | crowd | One length of iron along one straight line: the bayonet reaches almost four paces, and what it opens bleeds. | At the shoulder while he marches, at the hip when he charges; there is nothing in between. |
+| **Quiver-Rib Deserter** `quiver_deserter` | They shot him with bows, to save powder. He took it as an issue of arrows. | shooter | Takes a shaft **out of his own side** and sends it back down a lane as long as the square. There is always one more in there. Keeps six paces off. | Low, never straight on, like somebody who has been shot at from behind. |
+| **Pike-Tendon Mutineer** `pike_mutineer` | Hanged with his pike still in his hand, for as long as it took. The rope made his neck longer, and the pike went on up the arm. | grabber | The arm goes out as far as an arm goes, and then the pike slides on through it: whoever is on it at five paces **is brought back with it**. | The pike upright, as if every room had a door; the head follows a little late. |
+| **Belly Drummer** `belly_drummer` | The drums were eaten in the second winter. The regiment had to be drummed on something. | herald | A roll: up to three who can hear it step out, half as fast again, for four seconds. And one stroke with all of himself that goes through your boots and throws you down. | Cannot walk without beating time to it. Everything that hangs on him comes a little later. |
+| **Welded Bullies** `welded_bullies` | Two provosts, one breastplate, put on hot. The one in front sees. The one behind is blind, and shouts the orders. | bruiser | **About turn:** first he who sees strikes across his front, and when you have stepped behind them, he who does not see goes all the way round. | Two men in one plate do not bend. The step is short, and the rear head listens. |
+| **Regimental Sawbones** `field_surgeon` | One saw, one block, no spirits. He has kept the needle clean. | healer | Goes to whichever of them has most missing, kneels, and sews: **four stitches, each a ninth of a life**. Hurt him while he does it and the thread breaks. The saw is for you. | A stork: the knee up to the belt, held there while the head thinks about it, and down as if the floor were wet. |
+| **Gun and Crew** `gun_crew` | The horses had been eaten and the wheels burnt, so the crew was put to it. All three are still serving her. | artillery | Loads with what comes away from the man at the side: a ball of ice and somebody goes up, and one sees for a second where it will come down. **The ice stays there**, and slows. | As a caterpillar goes, on seven arms and legs, from the last boot to the first hand. The brass stays level. |
+| **Sewn Lancer** `sewn_lancer` | He would not dismount for the roast. They sewed him on, and then they sewed her up. | charger | A lane as long as a street, the lance down, and both of them along it. They cannot stop and they cannot turn: they go past, and round in a bow, and that is how long you have. | She canters. What was sewn on to her finds out afterwards. |
+| **Colour Sergeant** `colour_sergeant` | The colours must not touch the ground. They were mounted where they could not. | shield | Plants the colours, and himself with them, for the pole goes down his spine. **Whoever of his men stands under them takes little more than half**, for four seconds. He himself is not covered: move him, stun him or fell him, and it is over. Alone, he brings all twelve feet of the pole down over his own head, and under the end of it one sees stars. | The slow march: nothing of his back bends, and the pole answers every step. |
+| **Last Grenadier** `last_grenadier` | Told to keep his powder dry. There was one place left that was. | bomb | Five grenades sewn in under his skin. When he sees you he lights the match between his teeth; then he tears one out and throws it high, to where you are. Dead, **he has still got the rest**: for one breath nothing happens, then it can be heard, and the more he had left, the wider it goes. Be quicker than the match, and he is a dead man and no more. | Arms held off his sides and feet apart, like somebody carrying eggs. |
+| **The Last Trumpeter at Muster** `last_trumpeter` | *He was never told.* | guardian | The trumpet has grown out through his throat. One note in **three waves**, each a little further round than the last: walk against the turn of it. **Reveille:** four men get up out of the frost, dressed by the right, and wait for the word. From two thirds, **the charge:** four lanes of hooves with nobody on them, then four across; between two of them there is room for one who stands still. From one third, **the retreat:** he draws in what he has blown out for a hundred years, the snow, his men and you, and lets it go. | Chin up, for it cannot come down; the mace is put to the ground with every second step. |
+
+### Where it stands: playable, not approved
+
+It can be walked from end to end and the guardian can be beaten. **No critic has approved it as it is now.** At the first showing (round 18, `docs/critics/round18/abandoned_barracks_*.md`) five of twelve passed with all three: `rank_and_file`, `belly_drummer`, `field_surgeon`, `gun_crew`, `last_trumpeter`. Since then every body, the floors, the posts and the walls have been rebuilt or painted anew, and a verdict holds only for what was looked at. So all twelve have to be shown again.
+
+Done since that showing, and seen only by those who did it: one washed-out blue for the whole regiment, plain breeches, frost no longer on faces and feet, heels that belong to the boot; both floors darker; wall band slate blue; posts without mirrored patches; the mutineer's kick; the sergeant upright under his colours, and his fall on to his back; coat, belly and falls of the two in one plate; the lancer's reins and the way she goes down.
+
+Open, and the critics' pass begins here:
+
+- **the land**: no boot prints at all now (as models of their own they could not be seen; before, they were a wallpaper), only a beaten track from door to door; the patches on the posts still look nearly black in the cold light; the row of boots is still black; three or four corners stand inside one another where a low wall turns; `v_barr_ball` too pale, with the old digits; `v_barr_wall_coats` (5.7k) and `v_barr_colours` (11.0k) over their triangles; board of names, coping and the stall's gut not looked at from near by; how far men stand off from the floor not measured.
+- `quiver_deserter`: **must** the feathers are flat red cards; **must** a scrap of cloth hangs beside the left cuff; the bowstring does not follow the hand.
+- `last_grenadier`: **must** the boot is a stiff pipe to over the knee, and the bent leg ends in it as a pale disc; **must** a dark red lump hangs behind his back.
+- `colour_sergeant`: his fall forward and to the side ends on his knees, propped on the pole; signal red of sash and flag.
+- `pike_mutineer`, `belly_drummer`: rope, pike and drum stand stiff when they are dead; the drummer's cords stand off the sleeve. `lying.js` has the means (`press`, `laid`), unused.
+- `welded_bullies`: the mallet can end up to 40 cm under the floor; one lies on top of the other in three falls; the blind man's arms do not swing.
+- `sewn_lancer`: neck 23 cm over the floor after the fall forward; the jaw comes through the cheek in the blow; breaks the wrist in the charge (`wrists.mjs`).
+- `gun_crew`: wheel or muzzle stays in the air in two falls; hands, match and the lower man's head as at the showing.
+- `field_surgeon`: bare shoulder ball, apron too smooth over the knee, ends upright against the crate.
+- `rank_and_file`: gets up as if pushed through the floor; the shako has a saw edge; four soldiers share their falls.
+- `last_trumpeter`: the mace is never put to the ground in the walk, whatever the table says; cape and plume stiff when he is dead; in landscape he stands behind his own name.
+- **what it costs**: at `q=low` over the budget: 184 to 193 MB of textures where 170 are allowed, 45 to 48 MB fetched where 45 are (Crowfield and the Yard are over it as well); at `q=mid` within it: 337 to 364 thousand triangles and 183 to 230 draws, where 320 and 140 are the aim.
+
+## Drownmill: the wheel has not noticed
+
+The river went, and the mill went on. First everybody in the Vale brought their corn, and when there was none they brought what there was. Eight kinds and a miller. **The flour is the enemy that belongs to nobody**: most of them leave it in the air, it slows whoever breathes it, and a spark sends it up, one cloud after the other. It does not ask who lit it. Dishes of burning fat stand about, every fire spell will do, and a millstone strikes sparks.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Flour Ghast** `mill_ghast` | What was left in the stones when they stopped to be dressed. Open in front, and white all through. | crowd | Throws itself open in your face; when you can see again it stands **behind you**. | Hands ahead, as one walks in a cloud. |
+| **Sack Man** `mill_sackman` | He was tied in to be delivered. Nobody has come for him, so he goes himself. | bomb | Cannot strike, so he falls on people. Dead, he bursts, and what was in him hangs there and **waits for a light**. | Two thin legs under a great deal of sack. |
+| **Miller's Hand** `mill_flathand` | His arm went between the stones on a Tuesday. It came out longer. | bruiser | Lays it flat on the floor, all four metres and a half; who stands beside it is thrown up. | Drags it behind him like washing. |
+| **Bolting Maid** `mill_sieve` | Her head is in the sieve. She has looked through it for so long that it has grown in. | artillery | Sifts over the place where you stand: flour first, then teeth. | Stiff, the hoop always level. |
+| **Sluice Keeper** `mill_sluicer` | Told to keep the gate shut. He has it on, and there is still somebody behind it. | denier | Pulls the gate up, and **the river comes**, the one that is not there: ten metres of it. | Heels first, the gate before him like a tray. |
+| **Stoneneck** `mill_stoneneck` | For witchcraft, or for short weight. They let go of him at the weir; he got up when the water had gone. | heavy | Bows. The stone strikes, and the floor hands it on to whoever thought he stood well. | From one leg to the other, never upright and never down. |
+| **Mud Eel** `mill_eel` | It ate what came down the river, and kept the arms. | ambusher | Goes into the mud where it lies; a ridge comes after you, and stops. | Slides. The arms only steer. |
+| **Sunday Batch** `mill_loaf` | Three old carters in one tin, beards and all, and somebody has already had a slice. | grabber | **Rises**: warm dough over everything near it, and dough does not let go of a boot. | On four arms, none of them its own. |
+| **The Miller's Second Mouth** `mill_miller` | *The first one says grace.* | guardian | The second one is in his belly, with a stone turning in it. He **rolls it out** along the floor and it comes home through whatever is white; hungry, he draws in flour, his own people and you, and gives the flour back as fire; at the end he fills the hall with it and brings the stones together. | Leans back to open, bows to shut. The small head is not asked. |
+
+## The Sealed Sanctuary: whoever sealed it did so from the inside
+
+A house of scribes, bricked up by themselves so that what they had written should not get out. The ink got out. Seven kinds that are met nowhere else, all of them ivory, linen and vellum against black, with one red between them: sealing wax. The quietest place of the game. And the ink **keeps a copy**: whoever dies at the rim of a pool is written down in it and gets up once more, black and wet, with half the life; then the pool is dry. Drag them onto the stone before you finish them.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Ink-Faced Hermit** `ink_hermit` | He drank it so that nobody could read it. It has filled the place where his face was. | common | Bows, and pours his face out at your feet. | Hands folded, upright; the head stays bowed over what must not be spilled. |
+| **Six-Quill Scribe** `quill_scribe` | Written on from head to foot. When there was no skin left he began on the floor. | shooter | Draws a line across the room with a hand of pens, and what stands on the line is struck out. | Bent over his board, sideways, looking for the light. |
+| **Door Servitor** `door_servitor` | They walled the door up with him in it. He took the door along, and some of the wall. | bruiser | Sets the door down, and lets it fall on you. | Behind his door. One sees two feet and, in the grille, a face. |
+| **Light-Eater** `light_eater` | A sister who put the candles out by mouth, every night, for forty years. | caster | Snuffs you: whoever stands before her when she breathes in burns, and she is the brighter for it. | Slowly, with her throat lit from within. |
+| **Seal-Bearer** `seal_bearer` | He carried the wax. Then it was found that he had heard too much. | heavy | Seals the floor: three stamps, each where you are going, and the wax holds your feet. | Like somebody who carries a full pot on his neck. He does. |
+| **Keeper of Tongues** `tongue_librarian` | They gave them up freely, he says, and he can tell you which is whose. | grabber | Seven metres of tongue, out of the longest jar. | Stooping under the shelf, the hook first. |
+| **Bookworm** `book_worm` | Everything that was ever taken out of the books, bound. | hunter | Opens and throws its leaves; every leaf cuts. | A book that goes like a snake, the boards rattling. |
+| **The Saint Beneath the Black Stair** `stair_saint` | *It was told to hold this up for an hour.* | guardian | **Two carriages.** Folded, on its knuckles, the steps on its back level as steps should be: it sweeps the floor and lays a hand on you, and the next eight steps come up out of the ground. Under two thirds it stands up, for the first time, and lets the stair fall, all forty, round and round. At the last third it takes out of its mouth what was put there, and reads it to you, and what it names gets up out of the ink. | Folded it goes on four; the hand goes with the foot of the other side. Upright it does not know how. |
+
+**Where it stands (27 December 2026): playable from end to end, not approved.** The critics have seen it twice (round 17: [artist](critics/round17/sealed_sanctuary_artist.md), [animator](critics/round17/sealed_sanctuary_animator.md), [technical art](critics/round17/sealed_sanctuary_techart.md)). Marks of the second showing, of three critics each:
+
+| | Artist | Animator | Technical art | 8 from all three |
+|---|---|---|---|---|
+| Ink-Faced Hermit | 7.5 | 8 | 8 | no |
+| Six-Quill Scribe | 7.5 | 7.5 | 8 | no |
+| Door Servitor | 7 | 7 | 7 | no |
+| Light-Eater | 8 | 8.5 | 8.5 | yes, but rebuilt since |
+| Seal-Bearer | 7 | 7.5 | 8 | no |
+| Keeper of Tongues | 7.5 | 7.5 | 8 | no |
+| Bookworm | 8 | 8 | 8 | yes |
+| The Saint Beneath the Black Stair | 8 | 7.5 | 7.5 | no |
+| the place itself | 7.5 | not judged | 8 | no |
+
+A mark holds only for the model they saw. Every body but the Bookworm has been rebuilt since, so only his marks still count: **the critics' pass starts with a third showing of the other seven bodies and of the place.**
+
+Changed since the second showing, seen by nobody but the one who did it: wider robes with quiet folds; fists that close round the staff and the seal; rack, cauldron and halo that come off the dead; a servitor who leans on his door instead of standing in it, and whose knock has a blow; dark pools that mirror at a third; no dust within a step of the ink; a stair of worn slate; a cold edge round the copies.
+
+Open:
+- Door Servitor: where he takes hold of the door and lets go of it (`inkdoor`), fingers are up to 18 cm in the wood for a moment; when he falls forward (`dieF`, 1.77 s) the hammer goes 47 cm through the door that lies there.
+- `rise` of the Keeper of Tongues and of the Servitor begins with parts of them up to a metre under the floor.
+- The place: brown flecks on the low walls, niche saints and sitting monks without folds or fingers, blank bright capitals, bricks behind the plaster that go black.
+- Pens too white, the hermit and the scribe back in their stand too fast (.14 and .19 s).
+- Card memory at low quality is 208 MB (aim 170; Crowfield is over it too). At middle: 222 MB, 85 to 102 draws, 124 to 187 thousand triangles.
+- The Saint has 6000 life. Timed twice like that: 63 and 76 s, a Paladin on auto-play. Not with other heroes.
+- Nobody has listened to the song and the voices.
+- The pictures the critics had were drawn by the processor. On a real graphics card the floor was black until 27 December (one picture too many in its shader); rooms, foes, phone and guardian have been looked at on a real card since, the moves have not.
+
+## The Hanging Ossuary: who was let down
+
+When the vaults were full they let the dead down into the shaft on chains, and when that was full they began to walk on them. Eight kinds that are met nowhere else, and the man at the winch. There is no ground: everybody here came down on a rope or comes up on one.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Rope Climber** `rope_climber` | He was alive when they let him down. He has been on his way up ever since. | crowd | Comes over the edge hook by hook; throws the iron and **pulls himself to you**. | Hand over hand, as if the floor were a rope as well. |
+| **Hanged One** `hanged_one` | His rope is made fast so far up that nobody has seen to what. | skirmisher | Is hauled back until it creaks, and let go: **once through you, and once more on the way back**. | Never touches the floor. The rope goes first, he lags behind it. |
+| **Coffin Crab** `coffin_crab` | A family of six, one box. They have agreed on a direction. | ambusher | Lies among the coffins until you are past, then comes down over you **and shuts**. | Six arms out of the cracks, sideways when it likes. |
+| **Shroud Ray** `shroud_ray` | Eleven shrouds sewn into one, and something that has learned to breathe with it. | flyer | Lays itself over the place where you were, as one lays it over the dead. While it lies there every blow counts for more. | It sails; the hem does the work. |
+| **Knot Woman** `knot_woman` | She tied the feet of all of them. She has eight more ropes than hands. | grabber | Lays a loop on the floor, waits with her ear on the cord, **and pulls**. | The ropes walk and she is carried. |
+| **Bone Lamplighter** `bone_lamplighter` | Someone has to go round before dark. It is always before dark. | caster | Sets the wick to the boards: a row of flames runs to you; lifts it, and whoever is out there comes faster. | As somebody goes who has to be round in time. |
+| **Counterweight** `counterweight` | They needed something to pull the other way; they had stones, and they had a big man. | heavy | **His own chain snatches him up out of the picture**, and lets him go where the shadow stopped. Dead, the stones roll out of him. | The iron goes ahead, he comes after it. |
+| **The Ripened** `ripened` | Let down lean in the autumn. There is a point at which they are ready; it does not last. | bomb | Half dead he swells, holds it with both hands, **and bursts**. Some lie in the coffins of the floor. | Everything on him arrives a little later than he does. |
+| **The Coffin-Rope Sexton** `coffin_sexton` | *He lets them down, and he hauls them up.* | guardian | Coffins on told circles, a gaff under the arm, somebody in his box on a chain; from two thirds he **hauls the ripe ones up through the floor**; at the last third he **cuts the ropes**, and everything slides. | He has all the time there is. The right hand feels its way, the left carries somebody. |
+## The Bellfounder's Yard: the twelfth toll
+
+They cast bells here with the ringer inside, for the tone. Eleven came out well. Eight kinds that are met nowhere else, a guardian who is still counting, and bells that strike by themselves: whoever stands under one is shaken, whichever side he is on, and you may strike them yourself.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Slag Man** `slag_man` | He skimmed the furnace until it had skimmed him. A crust, with the bronze still running under it. | crowd | Pours: a thread of bronze over the floor that stays hot. Dead, **he runs out**. | As one walks on a crust that may give. |
+| **Rung Man** `rung_man` | Cast to the waist into his own bell. The bell has done the walking since. | heavy | Strikes himself, three times, a ring for each. Dead, he rings once more. | The bell goes on its rim, one side and then the other; he goes along on top. |
+| **Eleventh Harper** `eleventh_harper` | The ropes of the eleventh toll grew through her. She has learned to play them. | shooter | Plucks a string across the yard; throws a noose of bell rope. | Upright, drifting, every rope a little late. |
+| **Hung Clapper** `hung_clapper` | Hung up by the feet in a bell too small for a tongue of iron. He walks on his hands now. | charger | Swings: the whole man goes over, and the bell on his feet lands where you were. | On his hands, the bell nodding above him. |
+| **Lost Wax** `lost_wax` | The first of every casting is wax and is melted out. She did not run out all the way. | artillery | Melts into the floor and **stands up again somewhere else**; flings what drips off her. | She does not step. She flows, and the rest comes after. |
+| **Tongue Cutter** `tongue_cutter` | A bell that sounds wrong has its tongue taken out. So had everybody who said so. | ambusher | In with the long tongs open, shut, and **back with a piece of you**. He looks at it. | Fast, bent, on his toes, the tongs held out behind him. |
+| **Wire Hound** `wire_hound` | The core of a mould is wire and clay and horse hair. This one was made in the shape of the yard dog, round the yard dog. | hunter | Shakes itself: the clay flies off in shards, and what is left is faster. | On four legs, one wire too short. |
+| **Cope Bearer** `cope_bearer` | Carries his half of the mould. The other half has not come back. | bruiser | Claps his half down over you. For a breath **you are the casting**, and then it is poured. | Bent under it, wide, one step at a time. |
+| **The Keeper of the Twelfth Toll** `toll_keeper` | *He has got as far as eleven.* | guardian | **One sees on his wheel how far he is.** He strikes his own bells and those that hang in the room answer; under two thirds he pulls, and the bells come down; at the last third he counts the floor round, eleven strokes, and the twelfth place he keeps for you: it is the only safe one. | Upright, slowly, as one goes who carries something that must not touch the door posts. |
+
+## The Altar Beneath the Meat: the congregation
+
+The last place on the Long Road of the Hollow Vale. The chapel is swallowed, and one walks down its throat. Everything breathes in one rhythm, and the rhythm is quicker the nearer one comes. Eight kinds that are met nowhere else, all of them pilgrims once, and the thing they came to. **Only here**: with every great beat of the heart the blisters in the floor swell, and whoever still stands on one when it bursts is thrown, guests and hosts alike.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Tooth Pilgrim** `tooth_pilgrim` | He came to be healed of his back. It has been opened for him. | crowd | Bows as one bows before an altar; what stands open on his back comes over his head and shuts on you. | A little lame. The jaw behind him works with his step. |
+| **Kneeler** `kneeler` | Knelt until the knees were gone, and then the legs. | grabber | Drags itself up to you by its arms, and draws you up to it by the floor. | On two arms, the stumps behind, never in a hurry. |
+| **Hand of Hands** `hand_of_hands` | Everybody who ever laid a hand on the stone. | hunter | Runs on its fingers, leaps, and closes. | Like a spider that remembers being a hand. |
+| **Gut Thurifer** `gut_thurifer` | He swings the censer. It used to be further in. | bruiser | Turns twice round with it at the end of its own gut: stand close, or stand far. | It goes ahead; he is what it pulls along. |
+| **Font Belly** `font_belly` | They needed something to bless with. | artillery | Tips the bowl: a fan of bile, and the floor stays slippery with it. | Leaning back, both hands under it, not to spill. |
+| **Veil of Skin** `veil_of_skin` | Somebody folded it, very neatly. | ambusher | Hangs under the vault like a cloth **until you walk under it**; then it is about you, and you see nothing but it. | It does not walk. It is let down. |
+| **Shut-Mouthed Cantor** `shut_cantor` | He was told to be quiet, and he has been. | shooter | Sings through a sewn mouth: teeth come up out of the floor where you are about to be. | Small steps, hands folded, the pipes on his back in time. |
+| **Deacon of Three** `stitched_deacon` | One of them was not dead when they were sewn together, and he does the talking. | heavy | Six arms, three blows, one after another, each from another side. | Three heads that cannot agree, two legs that must. |
+| **The Altar Beneath the Meat** `meat_altar` | *It was fed. Now it is hungry.* | guardian, lord of the Vale | **It never leaves its place, and nobody leaves it.** Bites at whoever stands before the slab, licks the floor, sends arms up through it, and lets the tide of blood out along the grooves: stand between them. At two thirds the doors open, and what looks out has been behind them all the time: get out of its sight, behind anything that stands. At one third the heart lies bare, and the floor beats with it. | It breathes. The slab is its lip. |
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

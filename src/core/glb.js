@@ -1,6 +1,7 @@
 // Loads the Forge's models (tools/forge/): one mesh, one skeleton of translation-only bones, WebP textures.
 // Small on purpose: it reads exactly what the Forge writes, so the game needs no loader library.
 import * as THREE from 'three';
+import { GPU } from '../render/gpu.js';
 
 const TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
 const SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
@@ -21,6 +22,8 @@ function scheduled(job) {
 }
 let relief, snips;                                                                    // assets/models/relief.json (tools/forge/relief.py): whose creases are drawn the other way up
 
+/** WebGPU takes a single number for each point only as 32 bits: a byte of shade (`ao`) becomes a float there, with the same meaning. */
+const wide = (a) => { if (!GPU.on || a.itemSize !== 1 || a.array.BYTES_PER_ELEMENT === 4) return a; const k = a.normalized ? 1 / (2 ** (8 * a.array.BYTES_PER_ELEMENT) - 1) : 1; return new THREE.BufferAttribute(Float32Array.from(a.array, (v) => v * k), 1); };
 export async function bitmap(blob, max) {
   const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   if (!max || Math.max(im.width, im.height) <= max) return im;
@@ -91,7 +94,7 @@ async function read(url, maxTex, aniso, crease, prop) {
   };
   const prim = g.meshes[0].primitives[0], geo = new THREE.BufferGeometry(), A = prim.attributes;
   const NAMES = { POSITION: 'position', NORMAL: 'normal', TANGENT: 'tangent', TEXCOORD_0: 'uv', JOINTS_0: 'skinIndex', WEIGHTS_0: 'skinWeight', _REGION: 'region', _SLOT: 'slot', _AO: 'ao' };
-  for (const k in A) geo.setAttribute(NAMES[k], attr(A[k]));
+  for (const k in A) geo.setAttribute(NAMES[k], wide(attr(A[k])));
   const turn = flips[url.slice(at, -4)]; if (turn && turn[0] === buf.byteLength && geo.attributes.tangent) { const t = geo.attributes.tangent.array, f = (a, n) => { for (let i = a * 4 + 3, e = (a + n) * 4; i < e; i += 4) t[i] = -t[i]; }; if (turn.length < 2) f(0, t.length / 4); else for (let i = 1; i < turn.length; i += 2) f(turn[i], turn[i + 1]); }
   geo.setIndex(attr(prim.indices));
   const cut = cuts[url.slice(at, -4)]; if (cut && cut[0] === buf.byteLength) { const I = geo.index.array, S = new Set(), key = (a, b, c) => (a < b && a < c ? a * 4294967296 + b * 65536 + c : b < c ? b * 4294967296 + c * 65536 + a : c * 4294967296 + a * 65536 + b); for (let i = 1; i < cut.length; i += 3) S.add(key(cut[i], cut[i + 1], cut[i + 2])); for (let i = 0; i < I.length; i += 3) if (S.has(key(I[i], I[i + 1], I[i + 2]))) I[i + 1] = I[i + 2] = I[i]; }

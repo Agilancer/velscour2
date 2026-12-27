@@ -1,0 +1,157 @@
+// The twin of surface.js: three's physical node material with the same patch, in WGSL. Read surface.js for what each line is for; the names are the same.
+// Where the GLSL is one text with holes in it, this is four functions that three calls at the same four moments, and a light of its own:
+//   pre     before the light: what the thing is painted with (blood on it, wounds, a coat, the fade before the hero)
+//   rm      roughness and metalness     nrm   the normal     fin   after the light: shade, what blood, wet flesh and the rim do to what came back
+//   Grid    the lamps of the light grid (render/lights.js), each through three's own physical model, then the knee
+// What one of them finds and a later one needs (gGore, gWet ...) stands in private globals of the shader, as it does in the GLSL.
+//
+// Whoever hands surface() pieces of GLSL (map, rough, normal ...) hands it their twins beside them, as `gpu`:
+//   gpu: { head: 'var<private> gN: vec4f; fn mine(...) ...',          what the pieces share: globals and functions
+//          map, rough, metal, normal, ao, emissive, out: '...',        the pieces, in WGSL, at the same places
+//          vary: { vExt: (t) => node },                                what is worked out for each point and wanted for each pixel (t: three/tsl)
+//          pos: (t, at) => node }                                      where the point goes, if not where it is (in the thing's own space)
+// The pieces write to these names:  diffuse (vec3f), alpha | r, m | n (the normal, in view space) | dd, id, ds, sky (light come back: direct and
+// indirect diffuse, direct specular, mirrored sky), emissive | o (what leaves). They read these: vW, vWN, vP, pv (view position), vn, fc (the pixel),
+// front, uTime, uFade, uWet, uHero, uEye, view (the camera's matrix), every uniform they were given in `uniforms` by its own name (a texture t comes
+// with its sampler t_s), and every name in `vary`. Short forms: N(p) noise, T(t, uv) a texture, TL(t, uv, lod) one level of it, ss(a, b, x) smoothstep.
+// One set of nodes is made for each kind of patch (the `key` of surface.js) and shared by every material of that kind; what belongs to one material
+// (its wounds, its pictures) is read from `material.userData.u` while it is drawn.
+import * as T from 'three/webgpu';
+import * as tsl from 'three/tsl';
+import { LIB, node, tex } from './lib.js';
+import { WORLD } from '../surface.js';
+
+const { wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute } = tsl;
+
+const n1 = wgslFn('fn n1(t: texture_2d<f32>, s: sampler, p: vec2f) -> f32 { return textureSample(t, s, p).r; }');
+const gore = wgslFn('fn gore(t: texture_2d<f32>, s: sampler, p: vec2f) -> vec4f { return textureSample(t, s, vec2f(p.x, 1. - p.y)); }');      // the blood map is a rendered picture
+const bayer = wgslFn('fn bayer(p: vec2f) -> f32 { let q = vec2i(p) & vec2i(3); var b = array<f32, 16>(0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.); return (b[q.x + q.y * 4] + .5) / 16.; }');
+const max3 = wgslFn('fn max3(c: vec3f) -> f32 { return max(c.r, max(c.g, c.b)); }');
+const lin = wgslFn('fn lin(c: vec3f) -> vec3f { return pow(c, vec3f(2.2)); }');
+const GLOBALS = code('var<private> gGore: f32; var<private> gWet: f32; var<private> gHoar: f32; var<private> gGlow: f32; var<private> gCoat: f32; var<private> gRub: f32; var<private> gGoreN: vec2f;');
+/** N(p) reads the noise, G(p) the blood, T(t, uv) a texture: written short, as in the GLSL. */
+const short = (s) => s.replace(/\bN\(/g, 'n1(tNoise, tNoise_s, ').replace(/\bG\(/g, 'gore(tGore, tGore_s, ').replace(/\bT\((\w+),/g, 'textureSample($1, $1_s,').replace(/\bTL\((\w+),/g, 'textureSampleLevel($1, $1_s,');
+
+const STD = 'vW: vec3f, vWN: vec3f, vP: vec3f, pv: vec3f, vn: vec3f, fc: vec2f, front: bool, view: mat4x4f, tGore: texture_2d<f32>, tGore_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, uGore: vec4f, uTime: f32, uFade: f32, uWet: f32, uHero: vec3f, uEye: vec3f, uBloodCol: vec3f, uBloodK: f32, uRim: vec3f, uLift: vec3f, w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, uBlood: f32, uIce: f32, uGone: f32, uCoat: vec4f, uCoat2: vec4f, uCoatM: vec3f, uFlash: vec4f, uTint: vec3f, uEdge: vec3f, uRimK: f32';
+
+const PRE = (o, g, more) => `fn pre(base: vec4f, ${STD}${more}) -> vec4f {
+  var diffuse = base.rgb; var alpha = base.a; gGore = 0.; gWet = 0.; gHoar = 0.; gGlow = 0.; gCoat = 0.; gRub = 1.; gGoreN = vec2f(0.);
+${g.map || ''}
+${o.fade ? `{ let toE = uEye - uHero; let L = length(toE); let u = toE / L; let q = vW - uHero - vec3f(0., 1., 0.); let t = dot(q, u);
+  ${g.roof || ''}
+  if (t > .9 && vW.y > .55) { let d = length(q - u * t); let k = ss(2.6, 1.5, d) * ss(.9, 2.2, t) * uFade * ss(.5, 1.3, vW.y); if (k * .9 > bayer(fc)) { discard; } } }` : ''}
+${o.gore ? `{ let wn = normalize(vWN); let up = ss(.15, .7, wn.y); let h = max(0., vW.y); let q = vW.xz + wn.xz * (.12 + .35 * (1. - up)); let gu = q / uGore.x;
+  let g = G(gu); let side = (1. - up) * ss(1.7, .1, h + N(vW.xz * .4 + vW.y * .13) * .9); var a = g.r * mix(side * .85, 1., up) * ss(2.6, .4, h);
+  let dn = max(0., -vW.y - .06); if (dn > 0.) { let al = vec2f(vW.x + vW.z, vW.x - vW.z) * 1.7; a *= ss(.10, -.04, dn / (.25 + 2.4 * pow(N(al), 2.)) - .9) * mix(1., .0, up * step(.5, dn)); }
+  let e = N(vW.xz * .9 + vW.y * .37) * .55 + N(vW.xz * 3.1) * .25; a = ss(.10 + e * .34, .34 + e * .42, a);
+  gGore = a; gWet = a * (.35 + .65 * g.g);
+  ${o.ground ? 'let p = uGore.y * 1.3; gGoreN = vec2f(G(gu + vec2f(p, 0.)).r - g.r, G(gu + vec2f(0., p)).r - g.r) * 2.6 + (vec2f(N(vW.xz * .52), N(vW.zx * .47 + .3)) - .5) * .30 * g.r;' : ''}
+  let lay = N(vW.xz * .21) * .62 + N(vW.xz * .83 + .4) * .38; let deep = ss(.30, .86, g.r * (.42 + 1.05 * lay)) * (.35 + .65 * up); let bl = mix(vec3f(.085, .016, .009), uBloodCol, ss(.15, .75, g.g)) * mix(1.05, .20, deep) * (.72 + .5 * diffuse.r) * (.8 + .5 * N(vW.xz * 1.7)); diffuse = mix(diffuse, bl, a * mix(.80, .985, deep)); }` : ''}
+${o.wounds ? `if (uCoat.a > 0.) {
+  let q = vP * uCoatM.z; let l0 = dot(diffuse, vec3f(.30, .55, .15)); let a1 = N(q.xy * .9 + q.z * .7); let a2 = N(q.zy * 3.1 + q.x * 2.3); let a3 = N(q.xz * 9.7 + q.y * 7.1); gRub = mix(1., ss(.36, .62, a1 * .50 + a2 * .34 + a3 * .16 + vWN.y * .07), uCoat2.a);
+  gCoat = uCoat.a * mix(1., .86, a3); diffuse = mix(diffuse, mix(uCoat2.rgb, uCoat.rgb, gRub) * (.22 + 1.35 * sqrt(l0)) * (.78 + .44 * a2), gCoat); }
+{ let nz = N(vP.xy * 1.7 + vP.z * .9); let nf = N(vP.zy * 6.1 + vP.x * 2.3); var w = 0.; var W = array<vec4f, 4>(w0, w1, w2, w3);
+  for (var i = 0; i < 4; i++) { if (W[i].w > 0.) { let d = length(vP - W[i].xyz) / max(W[i].w, 1e-3); w = max(w, ss(1., .55, d + (nz - .5) * .9)); } }
+  let soak = ss(1. - uBlood * .95, 1.18 - uBlood * .75, nz * .72 + nf * .34 + max(0., .35 - vP.y * .16) * uBlood);
+  let meat = mix(vec3f(.20, .008, .006), vec3f(.46, .05, .035), nf) * (.55 + .8 * nz); diffuse = mix(diffuse, meat, w); let was = dot(diffuse, vec3f(.33)); let run = N(vec2f(vP.x * 9. + vP.z * 7., vP.y * 1.3)); diffuse = mix(diffuse, uBloodCol * (.10 + .26 * nf + .55 * min(was, .5)) * mix(.40, 1.1, ss(.35, .7, run)), soak * .86 * (1. - w)); gWet = max(w, soak * (.45 + .4 * ss(.4, .7, run))); gGore = w;
+  gHoar = uIce * ss(.2, .75, nz * .6 + nf * .3 + uIce * .5); diffuse = mix(diffuse, vec3f(.42, .68, .92) * (.6 + .5 * nf), gHoar * .8);
+  if (uGone > 0.) { let k = nz * .7 + nf * .3 - uGone * 1.15 + .02; if (k < 0.) { discard; } gGlow = ss(.10, 0., k); }
+  ${o.flesh ? 'if (!front) { diffuse = meat * 1.15; gGore = 1.; gWet = 1.; }' : ''}
+}` : ''}
+${o.open ? 'if (!front) { diffuse = diffuse * .40 + vec3f(.0060, .0052, .0046); }' : ''}
+  return vec4f(diffuse, alpha); }`;
+
+const RM = (o, g, more) => `fn rm(r0: f32, m0: f32, ${STD}${more}) -> vec2f { var r = r0; var m = m0;
+${g.rough || ''}
+${g.metal || ''}
+${o.gore ? 'r = mix(r, mix(.42, .17, gWet), gGore); m *= 1. - gGore;' : ''}
+${o.wounds ? `{ let soft = 1. - ss(.22, .62, m); r = mix(max(r, .30), .80 + .16 * r, soft); }
+  r = mix(r, mix(.86, uCoatM.y * (.65 + .6 * r), gRub), gCoat); m = mix(m, uCoatM.x * gRub, gCoat);
+  r = mix(r, .22, gWet * .85); m *= 1. - gWet * .85; r = mix(r, .25, gHoar); m *= 1. - gHoar;` : ''}
+${o.open ? 'if (!front) { r = .94; m = 0.; }' : ''}
+  return vec2f(r, m); }`;
+
+const NRM = (o, g, more) => `fn nrm(n0: vec3f, ${STD}${more}) -> vec3f { var n = n0;
+${g.normal || ''}
+${o.wounds ? '{ let own = -normalize(cross(dpdx(pv), dpdy(pv))); let off = dot(n, own); if (off < 0.) { n -= 2. * off * own; } }' : ''}
+${o.ground ? 'n = normalize(mix(n, normalize((view * vec4f(normalize(vWN), 0.)).xyz), gGore * .75)); n = normalize(n + (view * vec4f(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : ''}
+  return n; }`;
+
+const FIN = (o, g, more) => `fn fin(dd0: vec3f, id0: vec3f, ds0: vec3f, sky0: vec3f, emissive0: vec3f, diffuse: vec3f, vAo: f32, ${STD}${more}) -> vec3f {
+  var dd = dd0; var id = id0; var ds = ds0; var sky = sky0; var emissive = emissive0;
+${o.ao ? '{ let av = mix(1., vAo, .85); id *= av * av; sky *= av; dd *= mix(.45, 1., av); ds *= mix(.4, 1., av); }' : ''}
+${g.ao || ''}
+${g.emissive || ''}
+  var o = dd + id + ds + sky + emissive; let l = max3(ds);
+${o.gore ? `{ let rip = N(vW.xz * 2.3 + vW.y) * .6 + N(vW.xz * 7.7) * .4;
+    let keep = min(ds, vec3f(.16, .030, .026)) + vec3f(.95, .62, .56) * ss(2.2, 9., l) * ss(.62, .76, rip) * .55; let sl = max3(sky); let still = vec3f(.115, .0125, .0100) * min(1., sl * 1.6) + vec3f(.52, .36, .33) * ss(.10, .55, sl) * ss(.66, .80, rip) * .30; o += (keep - ds + still - sky) * gGore + vec3f(.050, .0016, .0012) * gGore;
+    ${o.wounds ? '' : 'o *= mix(1., uBloodK, gGore);'} }
+  ${o.ground ? '' : 'if (uBloodK < 1.) { let red = ss(4., 8., diffuse.r / max(.003, max(diffuse.g, diffuse.b))) * ss(.015, .05, diffuse.r) * (1. - gGore); o = max(o - (sky + ds * .6) * red, vec3f(0.)) * mix(vec3f(1.), vec3f(1.25, .55, .40), red); }'}` : ''}
+${o.wounds ? `{ let keep = min(ds * vec3f(1., .42, .38), vec3f(.26, .075, .062)) + vec3f(.85, .58, .52) * ss(1.8, 9., l) * .55; o += (keep - ds - sky * vec3f(.45, .80, .82)) * gWet; }
+  if (l > 1.1) { o -= ds * (1. - (1.1 + .45 * (1. - exp((1.1 - l) * .5))) / l) * (1. - gWet); }
+  { let vv = normalize(-pv); let nv = dot(normalize(vn), vv); let ng = abs(dot(normalize(cross(dpdx(pv), dpdy(pv))), vv)); var fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35) * (1. - ss(.28, .66, ng));
+    ${o.open ? 'if (!front) { fr = 0.; o = max(o - sky - ds, vec3f(0.)) * .8; }' : ''}
+    o += uLift * min(1., uRimK) * (.62 + .38 * vWN.y) * (1. - gWet * .5);
+    o += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * ss(-.1, .8, vWN.y));
+    o += uTint * (fr * 1.6 + .12); o += uEdge * gGlow * 6.; o = mix(o, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }` : ''}
+${g.out || ''}
+  if (!(o.r + o.g + o.b < 1e5)) { o = vec3f(0.); } return o; }`;
+
+const mine = (name, type, i) => materialReference('userData.u.' + name + '.value' + (i === undefined ? '' : '.' + i), type);
+const TYPE = (v) => typeof v === 'number' ? ['f32', 'float'] : v.isVector2 ? ['vec2f', 'vec2'] : v.isVector3 ? ['vec3f', 'vec3'] : v.isColor ? ['vec3f', 'color'] : v.isVector4 ? ['vec4f', 'vec4'] : v.isMatrix4 ? ['mat4x4f', 'mat4'] : v.isMatrix3 ? ['mat3x3f', 'mat3'] : null;
+
+/** The lamps of the grid: every pixel looks at its own cell. */
+class Grid extends T.LightingNode {
+  constructor(tiers, wrap, vWN) { super(); this.tiers = tiers; this.wrap = wrap; this.vWN = vWN; }
+  setup(builder) {
+    const R = builder.context.reflectedLight, tG = node(WORLD.tGrid), tL = node(WORLD.tLights), uGrid = node(WORLD.uGrid), gc = positionWorld.xz.sub(uGrid.xy).div(uGrid.w).toVar(), wn = this.vWN.normalize().toVar();
+    If(gc.x.greaterThanEqual(0).and(gc.y.greaterThanEqual(0)).and(gc.x.lessThan(uGrid.z)).and(gc.y.lessThan(uGrid.z)), () => {
+      const d0 = vec3(R.directDiffuse).toVar(), s0 = vec3(R.directSpecular).toVar(), Es = float(0).toVar();
+      Loop(this.tiers, ({ i: k }) => {
+        const ids = tG.load(ivec2(int(gc.x), int(gc.y).add(k.mul(int(uGrid.z))))).mul(255).add(.5).floor().toVar();
+        Loop(4, ({ i: j }) => {
+          const id = int(ids.element(j)).toVar(); If(id.equal(0), () => { Break(); });
+          const a = tL.load(ivec2(id.sub(1), 0)).toVar(), b = tL.load(ivec2(id.sub(1), 1)).toVar(), d = a.xyz.sub(positionWorld).toVar(), r2 = d.dot(d).toVar(), q = r2.mul(a.w).mul(a.w).toVar();
+          If(q.lessThan(1), () => {                                                                       // a.w = 1 / radius
+            const w = q.oneMinus(), col = b.rgb.mul(w.mul(w).div(r2.mul(b.w).add(1))).toVar(), L = d.div(r2.max(1e-4).sqrt()).toVar(), nl = L.dot(wn).toVar();
+            Es.addAssign(max(col.r, max(col.g, col.b)).mul(nl.max(0)));
+            if (this.wrap) R.indirectDiffuse.addAssign(col.mul(diffuseColor.rgb).mul(float(.5).sub(nl.abs()).max(0)).mul(.22));
+            builder.lightsNode.setupDirectLight(builder, this, { lightDirection: cameraViewMatrix.mul(vec4(L, 0)).xyz.normalize(), lightColor: col });
+          });
+        });
+      });
+      const knee = float(1).div(Es.sub(2.2).max(0).mul(.20).add(1)).toVar(); R.directDiffuse.assign(mix(d0, R.directDiffuse, knee)); R.directSpecular.assign(mix(s0, R.directSpecular, knee.sqrt()));
+    });
+  }
+}
+
+/** three's physical model, and after it what surface.js does after it. */
+class Model extends T.PhysicalLightingModel {
+  constructor(k) { super(); this.k = k; }
+  finish(builder) { super.finish(builder); const { k } = this, C = builder.context, R = C.reflectedLight; C.outgoingLight.assign(k.fin({ dd0: R.directDiffuse, id0: R.indirectDiffuse, ds0: R.directSpecular, sky0: R.indirectSpecular, emissive0: materialEmissive, diffuse: diffuseColor.rgb, vAo: k.ao, ...k.args })); }
+}
+
+const KINDS = new Map(), OWED = new Set(), HOOKS = ['map', 'rough', 'metal', 'normal', 'aoFrag', 'emissive', 'out', 'vert', 'vertHead', 'head', 'patch'];
+function kind(key, o, U) {
+  let k = KINDS.get(key); if (k) return k; const g = o.gpu || {}, vWN = varying(modelWorldMatrix.mul(vec4(normalLocal, 0)).xyz, 'vWN');
+  if (!o.gpu && HOOKS.some((h) => o[h]) && !OWED.has(key)) { OWED.add(key); console.warn('WebGPU: no twin yet for the surface "' + key + '" (' + HOOKS.filter((h) => o[h]).join(', ') + ')'); }
+  const args = { vW: positionWorld, vWN, vP: varying(positionGeometry, 'vP'), pv: positionView, vn: normalViewGeometry, fc: screenCoordinate.xy, front: frontFacing, view: cameraViewMatrix, ...tex('tGore', WORLD.tGore), ...tex('tNoise', WORLD.tNoise) };
+  for (const n of ['uGore', 'uTime', 'uFade', 'uWet', 'uHero', 'uEye', 'uBloodCol', 'uBloodK', 'uRim', 'uLift']) args[n] = node(WORLD[n]);
+  Object.assign(args, o.wounds ? { w0: mine('uWound', 'vec4', 0), w1: mine('uWound', 'vec4', 1), w2: mine('uWound', 'vec4', 2), w3: mine('uWound', 'vec4', 3), uBlood: mine('uBlood', 'float'), uIce: mine('uIce', 'float'), uGone: mine('uGone', 'float'), uCoat: mine('uCoat', 'vec4'), uCoat2: mine('uCoat2', 'vec4'), uCoatM: mine('uCoatM', 'vec3'), uFlash: mine('uFlash', 'vec4'), uTint: mine('uTint', 'color'), uEdge: mine('uEdge', 'color'), uRimK: mine('uRimK', 'float') }
+    : { w0: vec4(0), w1: vec4(0), w2: vec4(0), w3: vec4(0), uBlood: float(0), uIce: float(0), uGone: float(0), uCoat: vec4(0), uCoat2: vec4(0), uCoatM: vec3(0, 1, 3), uFlash: vec4(0), uTint: vec3(0), uEdge: vec3(0), uRimK: float(1) });
+  let more = '';                                                              // what this kind was given beyond the usual: its uniforms by their own names, and what it works out for each point
+  if (o.gpu) for (const n in U) { if (n in args || n === 'uWound') continue; const h = U[n], v = h.value, w = WORLD[n] === h; if (v === null || v?.isTexture) { const t = w ? node(h) : mine(n, 'texture'); args[n] = t; args[n + '_s'] = sampler(t); more += `, ${n}: texture_2d<f32>, ${n}_s: sampler`; } else { const ty = TYPE(v); if (!ty) continue; args[n] = w ? node(h) : mine(n, ty[1]); more += `, ${n}: ${ty[0]}`; } }
+  for (const n in g.vary || {}) { const v = g.vary[n](tsl, args); args[n] = v; more += `, ${n}: ${v.wgsl || 'vec4f'}`; }
+  const inc = [...LIB, n1, gore, bayer, max3, lin, GLOBALS, ...(g.head ? [code(short(g.head))] : [])], fn = (src) => wgslFn(short(src), inc);
+  const P = fn(PRE(o, g, more))({ base: materialColor, ...args }).toVar('surfP'), rm = fn(RM(o, g, more))({ r0: materialRoughness, m0: materialMetalness, ...args }).toVar('surfRM');
+  k = { o, args, colorNode: P, roughnessNode: rm.x, metalnessNode: rm.y, normalNode: o.wounds || o.ground || g.normal ? fn(NRM(o, g, more))({ n0: materialNormal, ...args }) : null, positionNode: g.pos ? g.pos(tsl, args) : null, fin: fn(FIN(o, g, more)), ao: o.ao ? varying(attribute('ao', 'float'), 'vAo') : float(1), grid: o.grid ? new Grid(o.grid, o.wrap, vWN) : null };
+  KINDS.set(key, k); return k;
+}
+
+/** Called by surface() in place of its onBeforeCompile. The material stays the plain one the game made; three makes the node material from it and takes these with it. */
+export function surface(mat, o, key) {
+  const k = kind(key, o, mat.userData.u); mat.colorNode = k.colorNode; mat.roughnessNode = k.roughnessNode; mat.metalnessNode = k.metalnessNode; if (k.normalNode) mat.normalNode = k.normalNode; if (k.positionNode) mat.positionNode = k.positionNode; mat.emissiveNode = vec3(0);      // what glows is added in `fin`, where the GLSL has it
+  mat.setupLightingModel = () => new Model(k);
+  if (k.grid) mat.setupMaterialLightings = function (builder) { const a = T.MeshStandardNodeMaterial.prototype.setupMaterialLightings.call(this, builder); a.push(k.grid); return a; };
+  return mat;
+}

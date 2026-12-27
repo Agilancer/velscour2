@@ -7,7 +7,7 @@ const a = Object.fromEntries(process.argv.slice(2).map((s) => [s.slice(0, s.inde
   for (const gpu of a.only ? [a.only] : ['webgl', 'webgpu']) {
     const o = await open({ viewport: { width: w, height: h }, touch: h > w, quiet: true }), P = o.page, said = new Map(); P.removeAllListeners('console'); P.removeAllListeners('pageerror');
     const note = (s) => { s = s.replace(/localhost:\d+/g, '').slice(0, +(a.len || 700)); said.set(s, (said.get(s) || 0) + 1); }; P.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') note(m.text()); }); P.on('pageerror', (e) => note('PAGE ERROR ' + String(e.stack || e)));
-    await P.goto(`${o.url}?go&whole&class=${a.class || 'paladin'}&seed=${a.seed || 3}&q=${a.q || 'mid'}&gpu=${gpu}${a.lvl ? '&lvl=' + a.lvl : ''}${a.area ? '&area=' + a.area : ''}`);
+    await P.goto(`${o.url}?go&whole&class=${a.class || 'paladin'}&seed=${a.seed || 3}&q=${a.q || 'mid'}&gpu=${gpu}${a.q2 ? "&" + a.q2 : ""}${a.lvl ? '&lvl=' + a.lvl : ''}${a.area ? '&area=' + a.area : ''}`);
     for (let i = 0; i < 400; i++) { if (await P.evaluate(() => window.READY || window.FAILED)) break; await new Promise((r) => setTimeout(r, 250)); }
     const bad = await P.evaluate(() => window.FAILED); if (bad) note('FAILED ' + bad); else {
       await P.waitForFunction(() => APP.G.live, null, { timeout: 30000 }).catch(() => note('never live')); await P.evaluate(() => { APP.hold = true; });

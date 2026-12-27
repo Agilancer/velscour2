@@ -6,6 +6,7 @@
 //   ground    the floor: three surfaces blended by the area map, puddles, moisture
 // The numbers in WORLD are shared by every material; they change once a frame.
 import * as THREE from 'three';
+import { GPU } from './gpu.js';
 
 export const WORLD = {
   tGrid: { value: null }, tLights: { value: null }, uGrid: { value: new THREE.Vector4(0, 0, 32, 2) },      // corner x, z; cells; cell size
@@ -170,7 +171,9 @@ export function surface(mat, opts = {}) {
   if (o.uniforms) Object.assign(own, o.uniforms);
   if (o.slime) own.uSkull = { value: o.slime.isVector3 ? o.slime : new THREE.Vector3(.004, o.slime, .012) };
   const D = mat.defines = { ...(mat.defines || {}), ...(o.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
-  mat.userData.u = own; mat.onBeforeCompile = (s) => {
+  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.key || '']); mat.customProgramCacheKey = () => key;
+  mat.userData.u = own; if (GPU.on) return GPU.surface(mat, o, key);
+  mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, WORLD, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       varying vec3 vW; varying vec3 vWN; varying vec3 vP;
@@ -235,7 +238,7 @@ export function surface(mat, opts = {}) {
       .replace('#include <opaque_fragment>', FRAG_OUT + (o.out || '') + '\nif (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e5)) outgoingLight = vec3(0.);\n#include <opaque_fragment>');
     if (o.patch) o.patch(s);
   };
-  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.key || '']); mat.customProgramCacheKey = () => key; return mat;
+  return mat;
 }
 surface.gridTex = 1;
 

@@ -9,7 +9,7 @@ export class Sight {
   constructor() { this.P = new Float32Array(24); this.D = new THREE.Vector3(0, 1, 0); this.on = false; this.hx = this.hy = 0; this.jobs = new Set(); }
   /** After the camera has been put in its place. D: towards the moon. */
   look(C, D) {
-    C.matrixWorldInverse.copy(C.matrixWorld).invert(); F.setFromProjectionMatrix(M.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse)); F.planes.forEach((p, i) => { const o = i * 4; this.P[o] = p.normal.x; this.P[o + 1] = p.normal.y; this.P[o + 2] = p.normal.z; this.P[o + 3] = p.constant; }); this.D.copy(D); this.on = true; for (const j of this.jobs) j(C);
+    C.matrixWorldInverse.copy(C.matrixWorld).invert(); F.setFromProjectionMatrix(M.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse), C.coordinateSystem, C.reversedDepth);      /* under WebGPU depth runs 0..1: the near side lies elsewhere in the matrix */ F.planes.forEach((p, i) => { const o = i * 4; this.P[o] = p.normal.x; this.P[o + 1] = p.normal.y; this.P[o + 2] = p.normal.z; this.P[o + 3] = p.constant; }); this.D.copy(D); this.on = true; for (const j of this.jobs) j(C);
   }
   /** Is any of this ball in the picture? */
   sees(x, y, z, r) { if (!this.on) return true; const P = this.P; for (let i = 0; i < 24; i += 4) if (P[i] * x + P[i + 1] * y + P[i + 2] * z + P[i + 3] < -r) return false; return true; }

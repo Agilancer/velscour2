@@ -267,6 +267,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**WebGPU (branch `claude/webgpu-renderer`, begun).** `src/render/gpu.js` chooses once, before the stage is built: `?gpu=webgpu` and a working adapter and device give three's `WebGPURenderer`; everything else, and every failure, gives the WebGL2 renderer the game always had. `vendor/three/` has `three.webgpu.js`, `three.nodes.js`, `three.tsl.js` (r188), fetched only when WebGPU draws. Twins live in `src/render/gpu/`: `lib.js` (the node behind a `{ value }` holder, so both renderers read the same uniforms), `post.js`, `surface.js` (its head says how a caller hands over WGSL beside its GLSL, as `gpu: { head, map, rough, metal, normal, ao, emissive, out, vary, pos }`). `node tools/review/twin.js` takes the same moment on both. What is owed: STATUS.md.
+
 In the order in which to go on.
 
 ### 10.0 Begin here
@@ -366,6 +368,9 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+- **WebGPU: the hero is not drawn once the game clock runs** (his weapons still throw shadows; while the clock stands he is drawn rightly). Not the frustum of `sight.js`, which was wrong under WebGPU and is cured (it now says which depth convention the camera has).
+- **WebGPU traps met so far:** the headless shell has no `dxcompiler.dll`: `tools/tests/lib.js` starts it with `--disable-dawn-features=use_dxc`, or no device is given. three falls back to a WebGL2 of its own without saying why: `gpu/index.js` makes the device itself and forbids that. A single number for each point must be 32 bits (`wide()` in `core/glb.js`; never the index). A rendered picture has its first row at the top (`rt()`, `gore()` turn v over). Depth runs 0..1.
+
 **Physical phones.** Real-device memory pressure, sustained frame rate and heat remain unmeasured. Test a long trip on iOS Safari and Android, including backgrounding, rotation, inventory and a return to town. A browser process killed by the OS cannot receive a WebGL restoration event. The last successful save is the recovery point. Transient ground stains reset when graphics return.
 
 **Heroes:** what is left of their motion stands in 10.2.
@@ -436,6 +441,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+- **WebGPU with WebGL2 as the fallback** (the owner asked for it; they chose to keep today's renderer untouched as fallback and default, and to build WebGPU beside it behind `?gpu=webgpu` until its pictures match). First find why the hero vanishes, then the herds' twin in `build.js`, then the effects file by file; merge main (stairs and storeys, `render/lift.js`) before going on.
 
 Kept up to date with each merge; the last entry is the newest.
 

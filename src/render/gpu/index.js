@@ -9,6 +9,7 @@ import * as T from 'three/webgpu';
 import * as tsl from 'three/tsl';
 import { node } from './lib.js';
 import { post } from './post.js';
+import { surface } from './surface.js';
 
 export async function renderer(canvas) {
   const WANT = ['core-features-and-limits', 'float32-filterable', 'rg11b10ufloat-renderable', 'depth-clip-control', 'clip-distances', 'indirect-first-instance', 'texture-compression-bc', 'texture-compression-etc2', 'texture-compression-astc'];      // not everything the card offers: some of it (16 bit floats in shaders) wants a compiler of its own that is not always there, and then no device is given at all
@@ -20,4 +21,4 @@ export async function renderer(canvas) {
 /** What metal mirrors is taken from a ball of sky: the twin of the one in stage.js. */
 const sky = (M) => { const m = new T.NodeMaterial(); m.side = T.BackSide; const a = new T.Color(M.sky), b = new T.Color(M.ground); m.fragmentNode = tsl.vec4(tsl.mix(tsl.vec3(b.r, b.g, b.b).mul(.5), tsl.vec3(a.r, a.g, a.b).mul(1.5), tsl.smoothstep(-.15, .6, tsl.positionLocal.normalize().y)), 1); return m; };
 
-export const KIT = { T, tsl, node, pass: post, sky };
+export const KIT = { T, tsl, node, pass: post, sky, surface };

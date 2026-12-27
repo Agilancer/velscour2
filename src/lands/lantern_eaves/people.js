@@ -36,6 +36,6 @@ export const PEOPLE = {
 };
 /** How those with bodies of their own go and stand. */
 export const MOVES = {
-  v_rest_corvin: { gait: 'stride', idle: 'weary', R: 'lantern', weight: 0 }, v_rest_mabbe: { gait: 'burden', idle: 'weary', L: 'jar', R: 'ladle', weight: 2, skirt: 1 }, v_rest_ysolde: { gait: 'glide', idle: 'weary', R: 'candle', weight: 0, skirt: 1 }, v_rest_pike: { gait: 'stride', idle: 'watch', R: 'hook', weight: 1 },
+  v_rest_corvin: { gait: 'stride', idle: 'twitch', R: 'lantern', weight: 0 }, v_rest_mabbe: { gait: 'burden', idle: 'weary', L: 'jar', R: 'ladle', weight: 2, skirt: 1 }, v_rest_ysolde: { gait: 'glide', idle: 'twitch', R: 'candle', weight: 0, skirt: 1 }, v_rest_pike: { gait: 'stride', idle: 'twitch', R: 'hook', weight: 1 },
   v_rest_garrick: { gait: 'lurch', idle: 'proud', R: 'knife', weight: 2 }, v_rest_wren: { gait: 'stride', idle: 'twitch', R: 'staff', weight: 0 }, v_rest_jen: { gait: 'totter', idle: 'weary', R: 'crook', weight: 0, skirt: 1 },
 };

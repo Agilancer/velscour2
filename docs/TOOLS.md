@@ -2122,6 +2122,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/drownmill_beasts.py`
 - `tools/blend/drownmill_folk.py`
 - `tools/blend/ears.py`
+- `tools/blend/fairy_ring.py`
 - `tools/blend/far.py`
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
@@ -2135,9 +2136,12 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
 - `tools/blend/labyrinth_green.py`
+- `tools/blend/lantern_eaves.py`
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
+- `tools/blend/moth_cathedral.py`
+- `tools/blend/ninth_bell.py`
 - `tools/blend/ossuary_ground.py`
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
@@ -2157,6 +2161,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/stuffs_crowfield.py`
 - `tools/blend/stuffs_ossuary.py`
 - `tools/blend/stuffs_sealed.py`
+- `tools/blend/sunscorch_oasis.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/wear.py`

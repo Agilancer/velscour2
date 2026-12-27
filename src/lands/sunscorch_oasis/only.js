@@ -14,7 +14,7 @@ export class Third {
   tapped(e) { const k = this.k, p = this.well, st = this.G.stage; if (!k || k.on !== 'stay' || !p) return; const q = st.screen(p.x, 1.4 + this.up, p.z, {}), s = innerWidth / st.w; if (hyp(q.x * s - e.clientX, q.y * s - e.clientY) < 90 && hyp(this.G.hero.x - p.x, this.G.hero.z - p.z) < 9) this.deal(); }
   begin() { const G = this.G, p = this.well; this.k = { on: 'up', t: 0, tooth: 0 }; this.held = []; for (const q of G.town.all) if (q.body?.rig && !q.sits && q.k !== 'beast' && !q.shopping && hyp(q.x - p.x, q.z - p.z) < 19) { q.busy = true; q.vx = q.vz = 0; q.held = 12; q.yaw = Math.atan2(q.x - p.x, q.z - p.z) + rnd(-.3, .3); this.held.push(q); } const near = this.held.filter((q) => hyp(q.x - G.hero.x, q.z - G.hero.z) < 11)[0]; if (near) G.town.say(near, SEEN[this.n % SEEN.length]); }
   /** What the hero can best do without: the plainest thing he carries, and never one that is worth having. */
-  spare() { const s = this.G.hero.save; return s.bag.filter((it) => it.q <= 2 && !it.power).sort((a, b) => a.q - b.q || score(a) - score(b))[0] || null; }
+  spare() { const s = this.G.hero.save; return s.bag.filter((it) => it.q <= 2 && !it.power && !it.kept).sort((a, b) => a.q - b.q || score(a) - score(b))[0] || null; }
   deal() {
     const G = this.G, h = G.hero, s = h.save, H = hollow(s), p = this.well, k = this.k, y = 2.1; k.on = 'down'; k.t = 0; const old = s.well; let said = GIVEN;
     if (old && old.at !== H.visits) { const it = makeItem(G.rnd || Math.random, { cls: s.cls, lvl: s.lvl, find: 50, min: Math.min(4, (old.q || 0) + 1) }), on = h.take(it); G.hud?.got(it, on); G.float(p.x, y + .7, p.z, it.name, RARITY[it.q].css, 17); G.sound('coin', p.x, p.z, .7); s.well = null; said = GOT; h.refresh?.(); }

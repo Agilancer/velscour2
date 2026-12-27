@@ -172,18 +172,60 @@ def corn(g, l=.42, nod=.10, r=.0128, long=.125, leaf=False, beard=4):
     for i in range(beard): t = g.uniform(.35, .98); a = g.uniform(0, TAU); c = P[-1] + e * long * t; o = s * math.cos(a) + u * math.sin(a); x = np.cross(e, o); b = c + (e * g.uniform(.9, 1.3) + o * g.uniform(.12, .42)) * long * g.uniform(.55, .95); L.append(backed(np.array([c + x * .0016, c - x * .0016, b]), np.array([(0, 1, 2)]), np.array([(.10, .03), (.112, .03), (.106, .002)])))
     if leaf: b, q = P[1] + (P[2] - P[1]) * .3, unit([g.choice([-1, 1]) * .9, .55, .1]); x = unit(np.cross(q, [0, 0, 1.])); K = [b, b + q * .09 + UP * .025, b + q * .17 - UP * .015, b + q * .22 - UP * .085]; V = np.array([k + z * x * h for k, h in zip(K, (.004, .010, .007, .0005)) for z in (-1, 1)]); L.append(backed(V, K_, np.array([(.094 + .024 * (j % 2), .060 - .014 * (j // 2)) for j in range(8)])))
     return many(L)
+def fatear(T_, R):
+    """What stands in for an ear when one is too far away to count its grains: one long, of four sides, growing upwards."""
+    V, U = [], []
+    for t, k in zip(T_, R): [(V.append((math.cos(a) * k, t, math.sin(a) * k)), U.append((.002 + .086 * j / 4, .118 - .112 * min(1, t)))) for j, a in enumerate(np.linspace(0, TAU, 5))]
+    V = np.array(V); G = grid(None, 4, len(T_) - 1); G = G[np.linalg.norm(np.cross(V[G[:, 1]] - V[G[:, 0]], V[G[:, 2]] - V[G[:, 0]]), axis=1) > 1e-7]; N = normals(V, G); return V, G if (V * [1, 0, 1] * N).sum() > 0 else G[:, ::-1], np.array(U)
+def tufts(T, L, stuffs, fat=1.8, each=4):
+    """The same corn for the coarser levels: the ears of L (foot, where the ear begins, which way it goes, how long, how thick, bone, red) stand where they stood, each as fat as a phone needs it, four to a stem. Two kinds of ear, the coarser one for the last level."""
+    first = {}; n0 = len(T.P); rods = {}
+    def rod(V0, V1, r0, r1, v0, v1):                                          # three sides; to a point if r1 is 0
+        d = unit(V1 - V0); u = unit(np.cross(d, [.31, .2, .93])); v = np.cross(d, u); A = np.arange(4) / 3 * TAU; P = np.array([c + (u * math.cos(a) + v * math.sin(a)) * r for c, r in ((V0, r0), (V1, r1)) for a in A]); U = np.array([(.095 + .022 * (j % 2), .1185 - .110 * q) for q in (v0, v1) for j in range(4)]); G = grid(None, 3, 1); G = G if r1 > 0 else G[:3]; m = np.cross(P[G[0, 1]] - P[G[0, 0]], P[G[0, 2]] - P[G[0, 0]]); return P, G if m @ (P[0] - V0) > 0 else G[:, ::-1], U
+    for bone in dict.fromkeys(q[5] for q in L):
+        left = [q for q in L if q[5] == bone]
+        while left:
+            mid = np.mean([q[1] for q in left], 0); left.sort(key=lambda q: -np.linalg.norm(q[1] - mid)); a = left.pop(0); left.sort(key=lambda q: np.linalg.norm(q[1] - a[1])); m = each if len(left) != each else each - 1; S_ = [a] + left[:m - 1]; left = left[m - 1:]
+            foot, top = np.mean([q[0] for q in S_], 0), np.mean([q[1] for q in S_], 0); fork = foot + (top - foot) * .52; w = fat * a[4]; rods.setdefault(bone, []).append(rod(foot, fork, w * .62, w * .44, .22, .62)) if len(S_) > 1 else None
+            for c, b, d, l, r, _, red in S_:
+                rods.setdefault(bone, []).append(rod(fork if len(S_) > 1 else c, b + d * l * .15, w * .36, 0, .5, 1.)); d = unit(d); s = unit(np.cross(d, T.g.normal(size=3))); R = np.array([s, d, np.cross(s, d)]).T; at_ = b - d * l * (fat - 1) * .38
+                for k, (level, ear) in enumerate((('1!', ((0, .27, .68, 1.18), (0, 1., .70, 0))), ('2!', ((0, .36, 1.12), (0, 1., 0))))):
+                    e = fatear(*ear); size = np.array([r * fat * 1.12, l * fat, r * fat * 1.12]); key = (red, k)
+                    if key not in first: first[key] = (local(T, (e[0] * size, e[1], e[2]), stuffs[red], R, at_, bone), size)
+                    else: i, z = first[key]; twin(T, i, R, at_, bone); q = T.P[i]['loc'][0]; T.P[-1]['V'] = (q / z * size) @ R.T + at_
+                    T.P[-1]['far'] = level
+    for b, m in rods.items(): T.add(many(m), stuffs[0], bone=b); T.P[-1]['far'] = '12!'
+    return len(T.P) - n0
+def cuff(T, on_, c, d, turns, w=.0125, bone='hips', stuff='rope', sides=7, reach=.4):
+    """What stands in at a distance for a cord wound round something (T.girdle): one ridged ring, a hill for every turn."""
+    d = unit(d); R = towards([0, 1, 0], d); tree = on_.tree; c = np.array(c, float); m = max(1, round(turns)); Y = np.r_[0, np.arange(.5, 2 * m, 1.) / 2, m]; H_ = np.r_[.1, [1.55 if i % 2 == 0 else .75 for i in range(2 * m)][:len(Y) - 2], .1]; V, U = [], []
+    for y, k in zip(Y, H_):
+        for j, a in enumerate(np.linspace(0, TAU, sides + 1)):
+            e = R @ np.array([math.sin(a), 0, math.cos(a)]); o = c + d * (y - m / 2) * w * 2.1; h = tree.ray_cast(Vector(o + e * reach), Vector(-e))[0]; r = reach - (Vector(o + e * reach) - h).length if h else .03; V.append(o + e * (r + w * k)); U.append((y * w * 2.1, a * .05))
+    V = np.array(V); F = grid(None, sides, len(Y) - 1); N = normals(V, F); F = F if (N * (V - c - d * ((V - c) @ d)[:, None])).sum() > 0 else F[:, ::-1]; T.add((V, F, np.array(U)), stuff, bone=bone); T.far('12')
+def sleeve(T, ask, a, b, t, r, bone, seed=1, sides=10, torn=.46, stuff='gleanshift', inside='gleaninside', folds=.0065):
+    """Half a sleeve that no longer hangs on anything: tight where it begins, at the shoulder, wider and in rags where it ends, t of the way to the elbow."""
+    d = unit(b - a); L = np.linalg.norm(b - a); u = unit(np.cross(d, [.1, .2, 1.])); v = np.cross(d, u); g = np.random.default_rng(seed); kn = np.sort(g.uniform(0, TAU, sides // 2)); kv = g.uniform(-1, 1, sides // 2) * .5 + np.where(np.arange(sides // 2) % 2, .5, -.5)
+    def cloth_(nu, nv):
+        A = np.linspace(0, TAU, nu + 1); V, U = [], []; e = t * (1 + torn * np.interp(A, np.r_[kn - TAU, kn, kn + TAU], np.tile(kv, 3)))
+        for j in range(nv + 1):
+            q = j / nv; s = .02 + (e - .02) * q
+            for i, x in enumerate(A):
+                o = u * math.cos(x) + v * math.sin(x); c = a + d * L * s[i]; h = ask.tree.ray_cast(Vector(c + o * .16), Vector(-o), .16)[0]; w = .16 - (Vector(c + o * .16) - h).length if h else 0; free = sst(.05, .55, q); w = max(w + .0045, 0) * (1 - free) + max(w + .006, r * (1 - .10 * q)) * free; w += folds * free * (math.sin(4 * x + 5 * q + seed) + .6 * math.sin(7 * x - 9 * q)) + .004 * math.sin(q * 21 + 2 * math.sin(x)) * math.exp(-((q - .35) / .3) ** 2); V.append(c + o * w); U.append((x * r, L * s[i]))
+        V = np.array(V); V[nu::nu + 1] = V[::nu + 1]; F = grid(None, nu, nv); N = normals(V, F); mid_ = a + d * L * t * .5; return V, F if (N * (V - mid_ - d * ((V - mid_) @ d)[:, None])).sum() > 0 else F[:, ::-1], np.array(U)
+    V, F, U = cloth_(sides, 5); X, G, _ = cloth_(72, 40); X = X + normals(X, G) * (.0022 * nz(X, 34, seed))[:, None]; T.add((V, F, U), stuff, bone=bone, fine=(X, normals(X, G))); N = normals(V, F); T.add((V - N * .0055, F[:, ::-1], None), inside, bone=bone); T.far('012!', len(T.P) - 2)
 def ragged(C, a, b, t, r, bone, n, g, wall=.007):
     """A sleeve or a trouser leg that is torn off at the share t of the way from a to b: teeth of cloth, and hollow."""
     d = unit(b - a); X = a + (b - a) * t; u = unit(np.cross(d, [.2, .1, 1.])); v = np.cross(d, u); C.cap(X + d * .022, b + d * .16, r * 1.7, r * 1.7, .004, -1, bone); C.cap(X - d * .060, X + d * .2, r - wall, r - wall * .4, .004, -1, bone)
     for i in range(n): z = (i + g.uniform(-.3, .3)) / n * TAU; w = g.uniform(.008, .017); C.egg(X + (u * math.cos(z) + v * math.sin(z)) * r + d * .020, np.array([w, g.uniform(.022, .062), w]), np.array([u, d, v]), .003, -1, bone)
 def scytheblade(T, b, d, u, bone, l=.86, bow=.24, w=.088):
     """The iron of a scythe where a hand was: a rib along its back, a beard at the heel, an edge somebody still whets. It bows the way u looks; so does the edge."""
-    n = np.cross(d, u); V, E, S_ = [], [], []; m = 11; g = T.g
+    n = np.cross(d, u); V, E, S_ = [], [], []; m = 13; g = T.g
     for i, t in enumerate(np.linspace(0, 1, m)):
-        c = b - d * .02 + d * l * 1.02 * t + u * bow * t * t; y = unit(u * .95 - d * (.5 * t)); k = w * (1 - t ** 2.4) * (1 - .30 * math.exp(-(t / .05) ** 2)) + .003; nick = g.uniform(0, .004) if 0 < i < m - 1 else 0; z = min(.014, k * .5)
+        c = b - d * .02 + d * l * 1.02 * t + u * bow * t * t; y = unit(u * .95 - d * (.5 * t)); k = w * np.interp(t, (0, .10, .42, .62, .74, .86, .94, 1), (.72, .98, .86, 1.12, 1.30, 1.12, .66, 0)) + .003; nick = g.uniform(0, .005) if 0 < i < m - 1 else 0; z = min(.030, k * .5)
         V += [c - y * .006 + n * .006, c - y * .006 - n * .006, c + y * .006 - n * .0032, c + y * (k - z) - n * .0014, c + y * (k - nick), c + y * (k - z) + n * .0014, c + y * .006 + n * .0032]; E.append(c + y * (k - .004)); S_.append(c)
     V = np.array(V); Q = [f for i in range(m - 1) for j in range(7) for a, c in ((7 * i + j, 7 * i + (j + 1) % 7),) for f in ((a, c, a + 7), (c, c + 7, a + 7))] + [(0, j, j + 1) for j in range(1, 6)] + [(7 * m - 7, 7 * m - 7 + j + 1, 7 * m - 7 + j) for j in range(1, 6)]; F_ = np.array(Q); N = normals(V, F_); F_ = F_ if ((V - np.repeat(np.array(S_), 7, 0)) * N).sum() > 0 else F_[:, ::-1]; T.add((V, F_, None), 'oldiron', bone=bone)
-    for i in range(m - 1): T.spot(E[i], .0085, (.56, .55, .52), .95, .24, E[i + 1])
+    for i in range(m - 1): y = unit(E[i] - S_[i]); T.spot(E[i] - y * .009, .0175, (.62, .61, .57), .97, .24, E[i + 1] - unit(E[i + 1] - S_[i + 1]) * .009)
     T.spot(S_[0] + u * .03, .055, (.17, .085, .045), .7, .8, S_[1] + u * .03); return E, S_
 
 
@@ -193,54 +235,65 @@ def gleaner():
     T = Thing('gleaner', 76, body=1, sat=.62, light=.92, look=(.055, .108, .200, .36, .52), blood=0, height=1.72, fingers=0, land=('mud', .0)); g = T.g; at = T.at = joints(1.72, .92, 1.34, .92, .55, .26, ahead=.10); at['head'] = at['head'] + [0, -.06, .06]; k = at['neck'][1] / 1.56
     def more(C, q):                                                       # a back that has been bent for so long that every bone of it stands out
         for i in range(12): y = 1.05 + .040 * i; C.on('spine' if y < 1.22 else 'chest').egg(q(0, y, -.104 - .020 * math.sin(np.clip((y - 1.1) / .4, 0, 1) * math.pi)), np.array([.012, .0125, .014]) * k, None, .006)
-    q = man(T, at, wide=.92, deep=.94, gaunt=1., bulk=.86, neck=.95, tris=4500, stuff='pallor', seed=9, head=dict(mouth=.62, gaunt=1., nose=.80, long=1.06, ears=(1, 1), jaw=.92, R=tilt(46), up=.030, ahead=.085), hands={'L': None, 'R': None}, feet=dict(claw=.4, long=1.08), rough=1.4, extra=more); V, F = q.V, q.F; ask = on(V, F); p, kk, mo = q.head; o = mo * .034
-    # what she went out in: a shift without sleeves to speak of, a skirt made of a sack
-    n0 = len(T.spots); bo = garb(T, at, 'burlap', trunk=(.012, .012, .016), arms=(.055, .054, .053), rest=(.1, 1.), wide=.96, deep=1.02, tris=1400, seed=5, folds=.009, extra=lambda C, q: [*[ragged(C, at['arm' + x], at['fore' + x], .58 if x == 'L' else .40, .053, 'arm' + x, 9, g) for x in 'LR'], C.egg(q(0, 1.60, .02), (.085, .10, .10), q.R(1.6), .01, -1, 'chest'), C.egg(q(0, .90, 0), (.30, .055, .30), q.R(.9), .006, -1, 'hips')])
-    del T.spots[n0:]; [T.spot(at['arm' + x] + (at['fore' + x] - at['arm' + x]) * (t - .12), .046, (.045, .034, .030), .85, .95, at['arm' + x] + (at['fore' + x] - at['arm' + x]) * (t - .06)) for x, t in (('L', .55), ('R', .37))]
-    skirt_of(T, at, 'sack', 11, tris=1400, long=.66, r=.146, flare=1.60, torn=.95, nu=36, nv=14)
-    both = many([(V, F, None), (bo[0], bo[1], None)])[:2]; T.girdle([both], q(0, .985, 0), q.R(.98)[1], turns=2.3, w=.011, off=.55, bone='hips', tail=.22, start=.6)
+    q = man(T, at, wide=.92, deep=.94, gaunt=1., bulk=.86, neck=.95, tris=4500, stuff='gleanskin', seed=9, head=dict(mouth=.62, gaunt=1., nose=.80, long=1.06, ears=(1, 1), jaw=.92, R=tilt(46), up=.030, ahead=.085), hands={'L': None, 'R': None}, feet=dict(claw=.4, long=1.08), rough=1.4, extra=more); V, F = q.V, q.F; ask = on(V, F); p, kk, mo = q.head; o = mo * .034; T.P[0]['dear'] = np.min([np.linalg.norm(V - at[b + x], axis=1) for b in ('fore', 'arm') for x in 'LR'], 0) < .050 * k          # her elbows stay elbows, and her shoulders round
+    # what she went out in: a shift with nothing left of its back, half a sleeve on each arm, a skirt made of a sack
+    n0 = len(T.spots); bo = garb(T, at, 'gleanshift', trunk=(.012, .012, .016), wide=.96, deep=1.02, tris=900, seed=5, folds=.009, extra=lambda C, q: [C.egg(q(0, 1.60, .02), (.085, .10, .10), q.R(1.6), .01, -1, 'chest'), C.egg(q(0, 1.475, -.130), np.array([.158, .150, .118]) * k, q.R(1.475), .008, -1, 'chest'), *[C.egg(q(s * .205, 1.50, -.01), np.array([.060, .085, .095]) * k, None, .006, -1, 'chest') for s in (-1, 1)], C.egg(q(0, .90, 0), (.30, .055, .30), q.R(.9), .006, -1, 'hips')])
+    del T.spots[n0:]; [sleeve(T, ask, at['arm' + x], at['fore' + x], t, .047, 'arm' + x, s) for x, t, s in (('L', .66, 4), ('R', .52, 7))]
+    skirt_of(T, at, 'gleanskirt', 11, tris=1400, long=.70, r=.146, flare=1.66, torn=1.25, nu=44, nv=16); in_, out_ = T.P[-2:]; in_['stuff'] = 'gleaninside'; out_['fine'], in_['fine'] = (in_['fine'][0] - in_['fine'][1] * .006, -in_['fine'][1]), None          # of the two sheets the second is the one outside
+    a, b = fewer(out_['V'], out_['F'], 170); n_ = normals(a, b); T.far('0', len(T.P) - 2); T.add((a, b, None), 'gleanskirt', bone='*'); T.add((a - n_ * .013, b[:, ::-1], None), 'gleaninside', bone='*'); T.far('12!', len(T.P) - 2)          # at a distance both are cut from one piece: thinned one by one, the dark side came through the other
+    for w in T.P[-4:]:                                                      # it goes with both thighs, and what hangs over the knee a little with the shin; nothing of it is left behind on the hips alone
+        v = w['V'] - at['hips']; a = sst(-.02, -.24, v[:, 1]) * .82; l = sst(-.085, .085, v[:, 0]); z = sst(.06, -.10, w['V'][:, 1] - at['shinL'][1]) * .35; w['W'] = np.column_stack([1 - a, a * l * (1 - z), a * (1 - l) * (1 - z), a * l * z, a * (1 - l) * z]); w['names'] = ['hips', 'thighL', 'thighR', 'shinL', 'shinR']; w['bone'] = '*'
+    both = many([(V, F, None), (bo[0], bo[1], None)])[:2]; r0 = len(T.P); T.girdle([both], q(0, .985, 0), q.R(.98)[1], turns=2.3, w=.011, off=.55, bone='hips', tail=.22, start=.6); [T.far('0', j, j + 1) for j in range(r0, len(T.P)) if len(T.P[j]['F']) > 150]; cuff(T, on(*both), q(0, .985, 0), q.R(.98)[1], 2, .012, 'hips', sides=12)
     # what grows on her: the mat of roots on her back, the roots that went on looking
-    C = Clay(.007); C.on('chest'); C.egg(q(0, 1.36, -.105), np.array([.125, .150, .052]) * k, q.R(1.36), .04); C.on('spine'); C.egg(q(0, 1.16, -.095), np.array([.105, .130, .050]) * k, q.R(1.16), .04); C.on('hips'); C.egg(q(0, 1.00, -.085), np.array([.10, .07, .045]) * k, q.R(1.0), .04)
-    mv, mf, mn = C.skin(lambda V, N: .012 * nz(V, 16, 3) + .006 * nz(V, 45, 4)); a, b = fewer(mv, mf, 320); T.add((a, b, None), 'rootmat', bone='*', fine=(mv, mn), W=C.weights(a, .03)); mat = on(a, b)
+    C = Clay(.007); C.on('chest'); C.egg(q(0, 1.315, -.105), np.array([.122, .122, .052]) * k, q.R(1.315), .04); C.on('spine'); C.egg(q(0, 1.16, -.095), np.array([.105, .130, .050]) * k, q.R(1.16), .04); C.on('hips'); C.egg(q(0, 1.00, -.085), np.array([.10, .07, .045]) * k, q.R(1.0), .04)
+    mv, mf, mn = C.skin(lambda V, N: .012 * nz(V, 16, 3) + .006 * nz(V, 45, 4)); a, b = fewer(mv, mf, 320); T.add((a, b, None), 'rootmat', bone='*', fine=(mv, mn), W=C.weights(a, .03)); T.far('0'); mat = on(a, b)
     for s, y, way in ((1, 1.44, ((.10, 1.52, -.03), (.12, 1.47, .07), (.10, 1.36, .12))), (-1, 1.46, ((-.09, 1.53, -.03), (-.10, 1.50, .07), (-.13, 1.40, .12), (-.10, 1.28, .12))), (1, 1.28, ((.15, 1.25, -.02), (.14, 1.18, .08), (.08, 1.14, .13))), (-1, 1.22, ((-.14, 1.20, -.02), (-.12, 1.10, .09)))):
         R = lay(*both, spline([q(s * .06, y, -.14)] + [q(*c) for c in way], 3), .002); T.add(tube(R, np.linspace(.0085, .0025, len(R)), 4), 'rootmat', bone='*'); held(T, q.C)
     for s in (1, -1): R = lay(V, F, spline([q(s * .03, 1.56, -.07), p(s * .045, -.06, -.07), p(s * .085, -.02, -.03), p(s * .080, .025, .030), p(s * .052, .040, .066)][:5 if s > 0 else 4], 3), .0015); T.add(tube(R, np.linspace(.0070, .0016, len(R)), 4), 'rootmat', bone='head')
     # the corn: every stalk is one of nine
-    E = [(corn(g, l=l, nod=n, long=e, leaf=f), s) for l, n, e, f, s in ((.44, .06, .13, 0, 'blight'), (.50, .12, .12, 0, 'blight'), (.38, .16, .115, 1, 'blight'), (.46, .20, .13, 0, 'blight'), (.34, .05, .11, 1, 'blight'), (.52, .09, .135, 0, 'blight'), (.30, .12, .105, 0, 'blight'), (.42, .10, .125, 0, 'blightred'), (.36, .18, .12, 0, 'blightred'))]; first = [None] * len(E)
+    KINDS = ((.44, .06, .13, 0, 'blight'), (.50, .12, .12, 0, 'blight'), (.38, .16, .115, 1, 'blight'), (.46, .20, .13, 0, 'blight'), (.34, .05, .11, 1, 'blight'), (.52, .09, .135, 0, 'blight'), (.30, .12, .105, 0, 'blight'), (.42, .10, .125, 0, 'blightred'), (.36, .18, .12, 0, 'blightred')); E = [(corn(g, l=l, nod=n, long=e, leaf=f), s) for l, n, e, f, s in KINDS]; first = [None] * len(E); LEN = [z[:3] for z in KINDS]; sizes = [1.] * len(E); corn0 = len(T.P)
+    grown = []                                                              # every ear: what stands in for it at a distance has to know
     def plant(c, d, side, bone, i, s=1.):
-        d = unit(d); f = np.asarray(side, float); f = unit(f - d * (f @ d)); R = np.array([np.cross(d, f), d, f]).T
-        if first[i] is None: first[i] = local(T, tuple(np.asarray(x) * (s if j == 0 else 1) for j, x in enumerate(E[i][0])), E[i][1], R, c, bone)
-        else: twin(T, first[i], R, c, bone, s)
+        s = min(s, 1.08); d = unit(d); f = np.asarray(side, float); f = unit(f - d * (f @ d)); R = np.array([np.cross(d, f), d, f]).T
+        if first[i] is None: first[i] = local(T, tuple(np.asarray(x) * (s if j == 0 else 1) for j, x in enumerate(E[i][0])), E[i][1], R, c, bone); sizes[i] = s; k_ = s
+        else: twin(T, first[i], R, c, bone, s); k_ = s * sizes[i]
+        l, nod, e = LEN[i]; b = np.array([0, l, nod]) * k_; z = unit(np.array([0, l * .5, nod * .81])); grown.append((np.asarray(c, float), c + R @ b, R @ unit(z * .5 + unit(z + np.array([0, -.25, .25]) * nod * 4)), e * k_, .0128 * min(1.1, k_), bone, int(i > 6)))
     # it goes along with her a beat late, in six sheaves, each on a bone of its own at its roots (hng1 to hng3 over the shoulders, hng4 and hng5 over the loins, hng6 low down)
     T.more = {f'hng{i + 1}': (b, tuple(mat(q(math.sin(a) * .26, y, -.02 - math.cos(a) * .24))[0])) for i, (b, y, a) in enumerate((('chest', 1.38, .78), ('chest', 1.40, 0), ('chest', 1.38, -.78), ('spine', 1.19, .62), ('spine', 1.19, -.62), ('hips', 1.03, 0)))}
     sheaf = lambda y, a: ('hng1' if a > .36 else 'hng3' if a < -.36 else 'hng2') if y > 1.30 else ('hng4' if a > 0 else 'hng5') if y > 1.08 else 'hng6'
     n = 150
     for j in range(n):
-        t = ((j * .6180339887) % 1.) ** .9; a = (((j * .7548776662) % 1.) * 2 - 1); y = .985 + .47 * t; a = a * (1.25 - .25 * t); c, m = mat(q(math.sin(a) * .26, y, -.02 - math.cos(a) * .24)); T_, B_ = q.R(y)[1], -q.R(y)[2]; mid = math.cos(a)
+        t = ((j * .6180339887) % 1.) ** .9; a = (((j * .7548776662) % 1.) * 2 - 1); y = .975 + .425 * t; a = a * (1.25 - .25 * t); c, m = mat(q(math.sin(a) * .26, y, -.02 - math.cos(a) * .24)); T_, B_ = q.R(y)[1], -q.R(y)[2]; mid = math.cos(a)
         lean = np.interp(t, (0, .35, .75, 1), (-.95, -.35, -.10, -.42)); d = B_ * (.55 + .65 * mid) + np.array([math.sin(a) * .95, 0, 0]) + T_ * lean + g.normal(0, .15, 3); i = int(g.choice(9, p=[.13, .13, .12, .13, .11, .12, .13, .08, .05])); plant(c - m * .012, d, unit(np.array([math.sin(a) * .8, 0, 0]) + T_ * lean * 1.4 + g.normal(0, .5, 3)), sheaf(y, a), i, g.uniform(.82, 1.22) * (.74 + .34 * mid) * (.86 if t > .9 else 1.))
     for s in (1, -1):
         for t in (.02, .10, .22, .36, .50, .62): c, m = ask(at['arm' + 'RL'[s > 0]] * (1 - t) + at['fore' + 'RL'[s > 0]] * t + [0, .05, -.10]); [plant(c - m * .008, m + np.array([s * .25, -.10, -.35]) + g.normal(0, .25, 3), g.normal(size=3), 'arm' + 'RL'[s > 0], int(g.choice([2, 4, 6, 6, 8])), g.uniform(.45, .72)) for _ in range(1 + (t < .3))]
-    T.straw(q(0, 1.28, -.15), -q.R(1.28)[2] - q.R(1.28)[1] * .3, 46, .30, .0062, stuff='shade', bone='chest', open_=.55, droop=.0, r=.075, seg=2); T.straw(q(0, 1.08, -.13), -q.R(1.08)[2] - q.R(1.08)[1] * .6, 30, .28, .0062, stuff='shade', bone='spine', open_=.55, droop=.0, r=.065, seg=2)
+    T.far('0', corn0); tufts(T, grown, ('goldear', 'goldred'))          # at a distance: all the ears, fat, four to a stem, out of one dark heap
+    C = Clay(.011); C.on('chest').egg(q(0, 1.285, -.155), np.array([.145, .120, .120]) * k, q.R(1.285), .05); C.on('spine').egg(q(0, 1.140, -.175), np.array([.160, .130, .150]) * k, q.R(1.14), .05); C.on('hips').egg(q(0, 1.00, -.140), np.array([.125, .085, .105]) * k, q.R(1.0), .05); cv, cf, cn = C.skin(lambda V, N: .034 * nz(V, 13, 8) + .016 * nz(V, 30, 9)); a, b = fewer(cv, cf, 190); T.add((a, b, None), 'corncore', bone='*', fine=(cv, cn), W=C.weights(a, .04)); T.far('12!')
+    shade0 = len(T.P); T.straw(q(0, 1.28, -.15), -q.R(1.28)[2] - q.R(1.28)[1] * .3, 46, .30, .0062, stuff='shade', bone='chest', open_=.55, droop=.0, r=.075, seg=2); T.straw(q(0, 1.08, -.13), -q.R(1.08)[2] - q.R(1.08)[1] * .6, 30, .28, .0062, stuff='shade', bone='spine', open_=.55, droop=.0, r=.065, seg=2); T.far('0', shade0)
     # the kerchief, what is left of the face under it, and what grows out of that
     C = Clay(.0040); C.on('head'); X = np.array([unit(p(*e) - p(0, 0, 0)) for e in np.eye(3) * .1]); C.egg(p(0, .024, -.014), np.array([.0835, .092, .104]) * kk, X, .02); C.cap(p(0, -.030, -.040), p(0, -.105, -.050), .066 * kk, .058 * kk, .03); C.path([p(-.070, .000, .030), p(-.060, -.070, .020), p(0, -.112 - o, .034), p(.060, -.070, .020), p(.070, .0, .030)], [.012, .010, .009, .010, .012], .012, n=4)
     C.egg(p(0, -.046, .108), np.array([.0635, .092, .092]) * kk, X, .006, -1); C.egg(p(0, .02, -.010), np.array([.0775, .086, .098]) * kk, X, .002, -1); C.cap(p(0, -.03, -.040), p(0, -.2, -.055), .060 * kk, .054 * kk, .004, -1); C.egg(p(.055, .085, .010), np.array([.030, .026, .042]) * kk, X, .004, -1)
     for i in range(12): z = math.pi + (i - 5.5) * .30; C.egg(p(math.sin(z) * .068, -.104 + .012 * math.sin(i * 5.), -.045 + math.cos(z) * .062), np.array([.010, .024 + .010 * (i % 3), .010]) * kk, X, .003, -1)
     kv, kf, kn = C.skin(lambda V, N: .0042 * nz(V, 17, 21) - .0045 * np.abs(nz(V * [1, .6, 1], 13, 23)) + .0012 * nz(V, 70, 24)); a, b = fewer(kv, kf, 700); T.add((a, b, None), 'linen', bone='head', fine=(kv, kn)); [T.spot(p(x, y, z), .075, (.40, .335, .245), .62, .92) for x, y, z in ((.07, .05, -.02), (-.07, .05, -.02), (0, .10, -.02), (.0, .02, -.10), (.06, -.06, -.02), (-.06, -.06, -.02), (0, -.12, .02))]; T.rope([p(-.012, -.112 - o, .044), p(-.030, -.140 - o, .052), p(-.034, -.185 - o, .040)], .0045, 'head', 'linen', 4, 2); T.rope([p(.010, -.112 - o, .044), p(.022, -.150 - o, .054), p(.018, -.172 - o, .050)], .0045, 'head', 'linen', 4, 2); T.add(lump(.010 * kk, g, p(0, -.114 - o, .044), .2, 1), 'linen', bone='head')
     teeth(T, p, kk, mo, n=8, gone_=.25, long=1.15); T.stitches([p(-.046, -.004, .084), p(-.030, -.004, .092), p(-.015, -.004, .092)], ask, 5, .020 * kk, .0022 * kk, bone='head', slant=.3)
-    for x, d_, i, z in ((-.010, (-.35, -.55, .9), 6, .52), (.012, (.45, -.35, .9), 4, .44), (.002, (.05, -.9, .8), 8, .50)): plant(p(x, -.060 - o * .5, .050), p(*(np.array(d_) * .1)) - p(0, 0, 0), g.normal(size=3), 'head', i, z)
+    for x, d_, i, z in ((-.010, (-.35, -.55, .9), 6, .52), (.012, (.45, -.35, .9), 4, .44), (.002, (.05, -.9, .8), 8, .50)): plant(p(x, -.060 - o * .5, .050), p(*(np.array(d_) * .1)) - p(0, 0, 0), g.normal(size=3), 'head', i, z); T.far('012!')
     T.straw(p(0, -.062 - o * .5, .060), p(0, -.05, .09) - p(0, 0, 0), 7, .13, .0040, stuff='stalk', bone='head', open_=.35, droop=.5, r=.012)
     # two blades, and the rope that keeps them on
     for x in 'LR':
-        h, e = at['hand' + x], at['fore' + x]; d = unit(h - e); s = 1 if x == 'L' else -1; n_ = unit(np.cross(d, [s * .2, .3, 1.])); u = unit(np.cross(n_, d)); u = u if u[2] > 0 else -u; L, S_ = scytheblade(T, h - d * .015, d, u, 'hand' + x)
+        h, e = at['hand' + x], at['fore' + x]; d = unit(h - e); s = 1 if x == 'L' else -1; n_ = unit(np.cross(d, [s * .2, .3, 1.])); u = unit(np.cross(n_, d)); u = u if u[2] > 0 else -u; r0 = len(T.P); L, S_ = scytheblade(T, h - d * .015, d, u, 'hand' + x); T.far('012!', r0)
         T.add(tube([h - d * .150 - u * .036, h - d * .06 - u * .034, h - d * .005 - u * .006], [.010, .012, .010], 5, flat=.7), 'oldiron', bone='hand' + x)
-        for t, w in ((.50, 2.2), (.66, 3.2), (.86, 4.2)): T.girdle([(V, F)], e + (h - e) * t, d, turns=w, w=.0125, off=.6, n=10, bone='fore' + x, tail=.09 if w > 3 else 0, start=t * 9)
+        for t, w in ((.50, 2.2), (.66, 3.2), (.86, 4.2)): r0 = len(T.P); T.girdle([(V, F)], e + (h - e) * t, d, turns=w, w=.0125, off=.6, n=10, bone='fore' + x, tail=.09 if w > 3 else 0, start=t * 9); T.far('0', r0, r0 + 1); cuff(T, ask, e + (h - e) * t, d, w, .013, 'fore' + x, reach=.12)
         gore(T, ask, h - d * .012, .036, d, 5, .10, 8); [T.spot(S_[i] + u * .035, .030 - .003 * j, (.20, .020, .014) if j < 2 else CLOT, .85, .35, S_[i + 1] + u * .05) for j, i in enumerate((5, 6, 7) if x == 'R' else (2, 3))]
     # ---- paint
     livid(T, at, k, col=(.30, .20, .18), much=.40, soil=(.25, .195, .142)); caked(T, at, .55); T.spot(p(0, 0, .02), .125, (.60, .52, .41), .55, .62); down = unit([0, -.35, 1.])
     T.spot(p(.030, .000, .078), .0190, (.060, .030, .032), .85, .55); T.spot(p(-.030, -.002, .076), .017, (.26, .12, .10), .6, .5); T.spot(p(.030, -.004, .079), .0095, (.55, .52, .42), 1., .16); T.spot(p(.027, -.004, .082), .0034, (.05, .03, .03), .8, .2)
     for s in (-1, 1): c = p(s * .028, -.066 - o * .5, .082); gore(T, ask, c, .012, (0, -1, .1), 3, .07, 3)
     T.spot(p(0, -.062 - o * .5, .070), .026, (.09, .018, .016), .85, .35); m_ = on(a, b); T.spot(p(.055, .085, .010), .030, (.20, .035, .026), .75, .5); T.spot(p(.060, .090, .005), .014, CLOT, .8, .35); T.spot(m_(p(.070, .055, -.01))[0], .022, (.24, .06, .04), .6, .7, m_(p(.075, -.01, -.02))[0]); T.spot(m_(p(.0, .11, -.06))[0], .05, (.30, .22, .13), .5, .9)
-    for x in np.linspace(-1, 1, 7): T.spot(q(x * .15, 1.50 - .05 * x * x, -.11), .040, (.17, .125, .092), .60, .9)
+    PALE = (.60, .52, .41)                                                    # head, neck and back are one light line; the rest of her is earth
+    for y in np.linspace(1.36, 1.62, 6): T.spot(q(0, y, -.11), .062, PALE, .62, .66)
+    for s in (-1, 1): T.spot(q(s * .055, 1.46, -.13), .055, PALE, .62, .66, q(s * .155, 1.50, -.09)); T.spot(at['arm' + 'RL'[s > 0]], .055, PALE, .50, .66); T.spot(at['fore' + 'RL'[s > 0]], .040, PALE, .62, .62); T.spot(at['fore' + 'RL'[s > 0]] + [0, .012, -.012], .015, (.27, .10, .075), .60, .5)
+    for i in range(7): T.spot(q(0, 1.395 + .035 * i, -.115), .012, (.34, .22, .165), .50, .6, q(0, 1.402 + .035 * i, -.115))
+    for x in np.linspace(-1, 1, 5): T.spot(q(x * .12, 1.392 - .02 * x * x, -.13), .022, (.17, .050, .036), .72, .55)          # where it has grown out of her
     for x, y, z, r in ((.14, 1.42, -.10, .035), (-.13, 1.38, -.10, .040), (.13, 1.14, -.05, .035), (-.12, 1.05, -.04, .035), (.05, 1.50, -.10, .035), (-.06, 1.52, -.08, .030)): c = both[0][np.argmin(((both[0] - q(x, y, z)) ** 2).sum(1))]; gore(T, on(*both), c, r, down, 4, .16, 6)
     hp = at['hips']; T.spot(hp + [.03, -.16, .15], .08, (.12, .035, .026), .7, .7, hp + [.05, -.40, .19]); T.spot(hp + [-.10, -.50, .05], .10, MUD, .75, .95, hp + [.10, -.52, -.05]); T.spot(hp + [0, -.55, .12], .08, MUD, .7, .95); T.spot(hp + [-.10, -.22, -.14], .06, (.13, .030, .022), .7, .7, hp + [-.11, -.42, -.18])
     return T
@@ -283,9 +336,9 @@ def hired_man():
         C.path([q(.012, 1.56, .150), q(.020, 1.40, .165), q(.012, 1.22, .160), q(.022, 1.04, .165)], [.052 * k, .060 * k, .044 * k, .062 * k], .012, op=-1, bone='chest', n=4); C.egg(q(0, 1.60, .02), np.array([.072, .070, .075]) * k, q.R(1.6), .010, -1, 'chest'); C.egg(q(0, .885, 0), (.34, .060, .32), q.R(.9), .006, -1, 'hips')
         for s in (-1, 1): C.on('chest').path([q(s * .070, 1.565, .070), q(s * .085, 1.47, .118), q(s * .066, 1.34, .142)], [.013 * k, .017 * k, .010 * k], .008, n=3)
         C.on('spine').egg(q(-.115, 1.10, .105), np.array([.044, .046, .015]) * k, q.R(1.1), .008); C.egg(q(-.115, 1.155, .118), np.array([.038, .010, .014]) * k, q.R(1.1), .003, -1); [C.egg(X, (.030, .040, .030), None, .004, -1, b) for X, b in ((at['foreL'] + [.0, -.055, .02], 'foreL'), (at['armR'] * .45 + at['foreR'] * .55 + [0, .050, .045], 'armR'))]
-    coat = garb(T, at, 'polecoat', trunk=(.020, .034, .036), arms=(.076, .070, .066), wide=1.10, deep=1.05, rest=(.90, 1.), tris=2200, seed=6, folds=.0065, extra=opened)
+    coat = garb(T, at, 'polecoat', trunk=(.020, .034, .036), arms=(.076, .070, .066), wide=1.10, deep=1.05, rest=(.90, 1.), tris=2200, seed=6, folds=.0065, extra=opened); coat_ = T.P[-1]
     skirt_of(T, at, 'polecoat', 17, tris=1500, long=.74, r=.178, flare=2.05, torn=.85, nu=44, nv=16, top=.09, wind=((.4, 0, -.5), 4)); p = T.P[-1]; m = p['V'][p['F']].mean(1) - at['hips']; an = np.abs(np.arctan2(m[:, 0] - .02, m[:, 2])); keep = (an > .50 + .35 * np.clip(-m[:, 1] / .6, 0, 1) + .10 * np.sin(m[:, 1] * 38)) & ~((an > 3.02) & (m[:, 1] < -.24)); p['F'] = p['F'][keep]
-    T.girdle([coat, shirt, (p['V'], p['F'])], q(0, 1.035, 0), q.R(1.0)[1], turns=2.2, w=.013, off=.5, bone='*', tail=.24, start=.5, n=20); [held(T, C, j) for j in (-4, -3, -2, -1) if T.P[j]['stuff'] == 'rope']
+    belted(T, [T.P[0], coat_, p], q(0, 1.035, 0), q.R(1.0)[1], turns=2.2, w=.0125, tight=.07, tail=.24, start=.5, bones=list(IN.TREE))
     # half a pair of trousers with a leg in it; the other half ends in the stake he stood on
     for x in 'RL':
         A, B = at['thigh' + x], at['shin' + x]; n1 = len(T.spots); garb(T, at, 'poletrousers', legs=(.098, .084, .078), legsides=x, rest=(1., .92 if x == 'R' else .10), tris=850 if x == 'R' else 380, seed=8, folds=.0060, extra=lambda C, q: (C.egg(q(.055 * (1 if x == 'L' else -1), .955, -.015), np.array([.098, .090, .108]) * k, q.R(.95), .05, 1, 'hips'), x == 'L' and ragged(C, A, B, .80, .088, 'thighL', 9, g)))

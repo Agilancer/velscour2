@@ -63,10 +63,11 @@ def lantern(T, c, k=1., pane='barr_pane', post=None):
 def button(T, p, n=(0, 0, 1), r=.014): p, n = np.array(p, float), unit(n); return T.add(tube([p - n * .006, p + n * .009], [r, r * .7], 5), 'barr_brass')
 def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth=.6, gaunt=.8, eyes=.0), drop=1.42, tris=(1100, 900, 500, 260), hang=0., lean=0., hands=True, boots=True, cap=False, stuff='pallor', number_=None, bend=None, skirt=.50, belts=True):
     """One of the garrison as a thing among things: at attention, arms down his sides. bend(at): what has been done to his joints. Gives back the numbers of his parts, for again()."""
-    n0 = len(T.P); at = joints(1.80, 1., 1.02, 1., drop, lean)
+    n0, s0 = len(T.P), len(T.spots); at = joints(1.80, 1., 1.02, 1., drop, lean)
     for q in 'LR': at['foot' + q] = at['foot' + q] * [.55, 1, 1]; at['shin' + q] = at['shin' + q] * [.78, 1, 1]
     if hang: at['head'] = at['neck'] + unit([hang, .62, .55]) * .13; [at.__setitem__('foot' + q, at['foot' + q] + np.array([0, -.03, .03])) for q in 'LR']
     if bend: bend(at)
+    lift = 1.80 / 1.9 * 1.56 - at['neck'][1] if bend else 0.; [at.__setitem__(b, at[b] + UP * lift) for b in at]          # flesh.man takes his size from how high his neck is: whoever sits or rides is made standing-high and put down afterwards
     man(T, at, gaunt=.75, head=head, hands=dict(curl=.35) if hands else None, feet=None, tris=tris[0], stuff=stuff, seed=seed, cell=.0075, claws=.0); garb(T, at, legs, legs=(.108, .085, .078), seed=seed + 1, tris=tris[2], cell=.010, folds=.012)
     v, f = garb(T, at, coat, trunk=(.036, .050, .062), arms=(.082, .072, .062), seed=seed + 2, tris=tris[1], cell=.010, folds=.012, extra=lambda C, q: [C.on('hips'), C.path([q(0, 1.05, .01), q(0, .80, .01), q(0, .62, .02)], [.165, .185, .205], .04) if 0 else C.cap(q(0, 1.02, .0), q(0, skirt + .06, .01), .148, .186, .05) if skirt else None])
     if skirt and coat:                                                      # it falls straight, in folds, and ends in an edge
@@ -78,9 +79,11 @@ def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth
     if coat:
         c, u = at['neck'], unit(at['head'] - at['neck']); c = c - u * .035; T.add(tube([c - u * .010 + Z * .008, c + u * .022 + Z * .006, c + u * .058 + Z * .004], [.076, .070, .067], 9, False), legs)
         if belts: ask = on(v, f); F0 = at['neck'][1] / 1.56; [band(T, v, f, [np.array([s * .115, 1.50 * F0, .16 + at['chest'][2]]), np.array([s * .075, 1.38 * F0, .24 + at['chest'][2]]), np.array([.0, 1.24 * F0, .24 + at['chest'][2]]), np.array([-s * .070, 1.12 * F0, .24 + at['spine'][2]]), np.array([-s * .130, 1.00 * F0, .20 + at['spine'][2]])], w=.056, t=.008, stuff='barr_chalk', off=.013, k=2) for s in (-1, 1)]
-    if boots: [shoe(T, at, q, tris=tris[3], tall=.26, r=.066) for q in 'LR']
+    if boots:
+        for q in 'LR': m = len(T.P); up = UP * (at['foot' + q][1] - .095) if bend else UP * 0; shoe(T, {b: v - up for b, v in at.items()}, q, tris=tris[3], tall=.26, r=.066); move(T, m, len(T.P), up)
     for y in (1.44, 1.24, 1.04) if tris[1] < 600 else (1.44, 1.34, 1.24, 1.14, 1.04):
         for x in (-.055, .055): p, n = on(v, f)(np.array([x, y * at['neck'][1] / 1.56, .4])); button(T, p, n)
+    if lift: move(T, n0, len(T.P), UP * -lift); T.spots[s0:] = [[*(np.array(z[:3]) - UP * lift), *(np.array(z[3:6]) - UP * lift), *z[6:]] for z in T.spots[s0:]]; [at.__setitem__(b, at[b] - UP * lift) for b in at]
     return n0, len(T.P), at
 def move(T, a, b, at=(0, 0, 0), rot=(0, 0, 0), about=(0, 0, 0)):
     """Takes parts from where they were made to where they belong."""

@@ -875,6 +875,13 @@ Things that break, in the game itself: a finger breaks what it touches, at once;
   node tools/tests/smash.js look=t_crate,t_urn out=<folder> size=390x844 [area=] [zoom=] [near=1: the eye on the thing, no interface]    pictures of a thing: before, .1, .3, .8 and 3 seconds after the finger
 ```
 
+### `tools/tests/some.mjs`
+
+```text
+Only some lands, for the tests that go through all of them: LANDS=black_wood,charcoal_camp node tools/tests/walls.mjs 3        (kits, as in src/lands/bring.js). Without LANDS: every one, as ever.
+Whoever has only built a land need not wait for two hundred others; whoever has touched the engine (src/world, src/lands/quick*) must test them all.
+```
+
 ### `tools/tests/speaks.js`
 
 ```text
@@ -1054,7 +1061,7 @@ The map screen on a desktop and on a phone both ways: every land opens, every pl
 Things that break (src/live/cut.js, src/data/brittle.js, src/world/gen.js), without a browser, in seconds:
   1. every model of the table cuts: its skin is there before and after within 1%, no piece is half of it, none is empty, every number is one, and the triangles stay within bounds
   2. every land has at least eight kinds of them and its rooms ten to twenty-five, a stack here and there, and one can still walk
-  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200]
+  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200] [part=1/3]   LANDS=black_wood: only that one (some.mjs)
 ```
 
 ### `tools/tests/wreckcost.js`
@@ -2104,6 +2111,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellfounders_yard_folk.py`
 - `tools/blend/bellgrounds.py`
 - `tools/blend/black_wood.py`
+- `tools/blend/charcoal_camp.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
@@ -2126,6 +2134,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/hides.py`
 - `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
+- `tools/blend/labyrinth_green.py`
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`

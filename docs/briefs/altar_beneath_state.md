@@ -23,16 +23,18 @@ Touched for it and used by others too: `surface.js` (`uBreath`, `uFill`), `stage
 
 ## 2. What was run after the last merge
 
-No faults: syntax, style, world, unique (`--all`: 0 alike), walls, area (20, all three thirds), wreck, skins (1077 models), relief `--check`, `paint.py` for the nine bodies (it notes: kneeler and stitched_deacon have very dark darks, the veil hardly any colour).
+No faults: syntax, style, world, unique (`--all`: 0 alike), walls, area (20, all three thirds), wreck, skins (1177 models), relief `--check`, `paint.py` for the nine bodies (it notes: kneeler and stitched_deacon have very dark darks, the veil hardly any colour).
 
 | Whole walk on auto-play, 390x844, from level 6 | seconds | deaths | the guardian |
 |---|---|---|---|
 | barbarian, seed 4 | 305 | 2 | 98 s |
 | wizard, seed 6 | 420 | 0 | 141 s |
+| paladin, seed 3 | 261 | 0 | 112 s |
+| paladin, seed 5 | 341 | 0 | 91 s |
 
-0 errors in both, nobody stood still. The guardian by itself, before the last merge: paladin 90 s, barbarian 88, wizard 126, monk 60; asked for were 80 to 110, so **the wizard takes too long and the monk is too quick**.
+0 errors in all four, nobody stood still. Only the last one was walked with the Barracks merged in; the barbarian and the wizard before Drownmill and the Barracks. The guardian by itself, before the last merge: paladin 90 s, barbarian 88, wizard 126, monk 60; asked for were 80 to 110, so **the wizard takes too long and the monk is too quick**.
 
-A picture at `mid`: 185 draws, 354 thousand triangles, 47 MB before the first step. **That is over the aim** (140 and 320), well under the limit (330 and 700).
+A picture at `mid`, three runs of `perf.js`: 81, 112 and 185 draws, 208, 200 and 354 thousand triangles, 47 MB before the first step. **The dearest is over the aim** (140 and 320), all are under the limit (330 and 700).
 
 Not run: `survey.js` in the three sizes, five classes on five seeds after the last change. The voices were never listened to.
 

@@ -146,13 +146,14 @@ Everything is started from the root of the repository. Each file begins with a c
 | `studio.mjs <class> <out> [clips=] [skills=]` | the same without a browser, in three seconds, for work on a pose |
 | `scene.mjs <out> <class> ...` | a real fight in the game, every second frame |
 | `film.js <out> <model> "walk:.25,run@:.5,swing1:.3"` | a strip of moments, to judge a movement |
-| `ui.js <out> size=390x844 [only=fight,ask,boss,stagger,dead,doors,bag,skills,tree,map,options,book,row,shop,title,hall]` | every screen of the interface, and a check of every word and button on it (cut, on each other, too small, too near, under drawn iron); `tools/ui/sheet.py` puts them side by side |
+| `ui.js <out> size=390x844 [only=fight,ask,level,boss,stagger,dead,doors,bag,skills,tree,map,options,book,row,shop,title,hall]` | every screen of the interface, and a check of every word and button on it (cut, on each other, too small, too near, under drawn iron); `tools/ui/sheet.py` puts them side by side |
 | `survey.js <out> places [size] [whole]` | places as a player sees them, near, usual, far |
 | `arch.js <out> places= at=corner,bridge,way,room dark=1` | walls and floors alone, in plain light |
 | `area_shot.js`, `skills.sh <class> [zoom]`, `skills.js`, `fx.js`, `forms.js` | rooms; film strips of every skill; blasts and rings; every solid spell part |
 | `wear.sh`, `icons.js`, `vermin.js`, `horns.js`, `title.js` | suits on different bodies; button pictures; animals of the Vigil; horns; the title sculpture |
 | `photos.js out.png [paladin_reliquary:chest sun_mace ...]` | the large pictures of things as bag and shop take them, beside the small ones |
 | `bag.js <out> <size> [class=] [states=]`, `hall.js <out> <size> <class,class>` | the bag in all its states with the living hero; the hall with whoever is named |
+| `speaks.js <out> size= moods= at=.20,1.2,said,end.3 line="a\|b" still=1` | Velscour at a rise: every mood at every moment, and whether his words lie on a button, a gauge or outside the picture |
 | `ui_all.sh <out>`, `skillcards.js`, `debts.js` | every screen at four sizes, two browsers at a time; the skills' card with points to spend; every debt's name measured on its card |
 | `drive.js <out> &` | a page of the game that stays open and does what the shell sends it: for trying one thing after another without loading anew |
 | `breaks.sh <folder> <area> t_crate,t_urn` | things breaking, close by: before the finger, .1, .3, .8 and 3 s after |
@@ -199,6 +200,7 @@ New since 27 December 2026: `first.js <out> <class>` (somebody new: title, hall,
 | `motion/read.py`, `pack.py` | recorded motion (FBX) into `assets/motion/*.bin` |
 | `tree/bake.mjs`, `god.py` | the great tree's layout and its picture |
 | `ui/frames.py`, `pack.py`, `faces.js` | the sculpted frames of the interface; the twenty portraits |
+| `ui/eye.py` | Velscour's nailed eye, twelve steps from shut to torn open, and its ball (Blender 5; how to run it stands at its head) |
 | `forge/title_arms.py`, `forge/title_ruin.py` | the two arms of the title: cut from the Barbarian's model, closed round the iron, then ruined (tables `BONE`, `STUMP`, `BOILS`, `SPIKES`). About 20 seconds. **Run it before `logo.py`**, which hangs the chain and the drops on what it wrote. Needs numpy, scipy, Pillow |
 | `ui/logo.sh` | the small picture of the title in the hall of heroes, taken from the living sculpture without its arms; run it after every change of the title |
 | `ui/signs.js` (what is on it: `signs.mjs`), `spells.js`, `spells.py`, `clean.py` | small pictures photographed from our own models: bets, debts, prizes and demons (`assets/ui/signs.webp`, `signIcon`); a class's skill buttons; loose scraps taken out of the pictures of clothes |

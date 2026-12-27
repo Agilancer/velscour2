@@ -48,6 +48,10 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** A thing is tried on by touching it, and one list says what would change. Two windows with numbers side by side were what the owner called illogical.
 - **O** The logo never lies over the hero. **S** Not by moving it, but by giving it a place of its own in the grid and measuring the hero into the window that is left (`core/measure.js`).
 
+- **O** Velscour comments on every rise with one of 1,500 new lines, random, none tied to a level, shown "in a really cool way". **S** He is an eye because he sits at the top of the castle and can only watch, and the Nailed Eye is his sign already (title, marks on the floor). It opens by force: nailed, not magical. **S** Six moods, as in the first game, because the same joke in the same voice is dead by the tenth level; a deck of 250 rounds deals every line once before any comes again, and the place in it is saved.
+- **S** Two parts with a silence between them, the second in the colour of the mood: over a fight the eye needs to know where the joke is.
+- **S** The word level stands on the plate and nowhere else: the lines stay true at every rise and can be shuffled for ever.
+
 ## Things that break, and the smith
 - **O** Tons of things that break, with physics; a finger always breaks them, the hero alone does it rarely; good things and goods for the crafts fall out and fly into the bag. **S** One blow in four breaks what it happens to hit, and now and then the hero turns aside for one thing: it is there for the hands, and it must look like life, not like cleaning.
 - **S** The pieces are cut out of the model itself by a program (`src/live/cut.js`), once a land needs them: 98 models sculpted broken by hand would have cost weeks and forty megabytes, and a new thing now breaks with one line in a table.

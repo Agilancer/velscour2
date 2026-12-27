@@ -34,7 +34,7 @@ Nothing one reads under 13 px; a number in a badge or on the map may have 11 or 
 ## The pieces
 
 `assets/ui/frame/*.webp`, rendered from real geometry (`tools/ui/frames.py`), all under the same lamps:
-`orb_life` horned skull and ribs · `orb_mana` a stone saint with wings · `ult` ring of nails · `mini` the map's ring · `seal` every round button · `slot` every skill and worn thing · `panel` · `card` · `btn` red: does it · `chip` dark: also possible · `rule` the skull ornament under a title · `boss` · `rail` a trough for what fills up or slides · `nub` the nail in it · `cell` a place in the bag · `tag` a blessing · `link` the chain between two things that belong together · `place` the seal of a place on the map.
+`orb_life` horned skull and ribs · `orb_mana` a stone saint with wings · `ult` ring of nails · `mini` the map's ring · `seal` every round button · `slot` every skill and worn thing · `panel` · `card` · `btn` red: does it · `chip` dark: also possible · `rule` the skull ornament under a title · `boss` · `rail` a trough for what fills up or slides · `nub` the nail in it · `cell` a place in the bag · `tag` · `eye`, `eye_ball` Velscour's own eye in twelve steps from shut to torn open (`tools/ui/eye.py`) a blessing · `link` the chain between two things that belong together · `place` the seal of a place on the map.
 **Frame and ground fit:** the ground ends in the middle of the rail. So the border is half as wide as the drawn frame (`border: 5px` with `border-image-width: 10px`) and the ground is `padding-box`; only a panel that fills the screen may have `border-box`.
 A new control uses one of these. If it truly needs another, add it to `frames.py` with the same materials, run `pack.py`, and look at it at a fifth of its size.
 
@@ -55,6 +55,18 @@ A new control uses one of these. If it truly needs another, add it to `frames.py
 **The middle third of the picture is always free.** Words over the picture never lie on each other. A call ("The Ruined Temple") stands in the upper quarter and is gone in 3 s.
 The thumb rests bottom left (stick) and bottom right (skills): nothing else to press there.
 **A guardian comes, one voice at a time:** his name and bar at 0 s; his call at 1.2 s directly under the bar, never over his body (while he rises the picture stands him lower); the sentence about him when the call has gone; what he has learnt at 4.5 s; debts that he settles by coming, after 4 s.
+
+## Velscour speaks
+
+At every rise (`src/ui/velscour.js`, `css/velscour.css`): the Nailed Eye falls into the upper part of the picture, seven nails pull the lids open in three tugs, the eye behaves as his mood does, the level stands on a plate under it, the line is written below, and at the end the words run down the glass and the eye tears shut. Four to seven seconds.
+
+- **Place:** upright under the hero's block, left of the buttons; sideways between the hero's block and the buttons; under the guardian's bar when there is one, smaller. Never over the hero's body, a gauge or a button (`tools/review/speaks.js` measures it).
+- **The page lays the words out, the canvas draws them.** So they wrap, scale and are read aloud like any text, and may still drip.
+- **One voice at a time:** he waits for a question, an open panel, the dead, a guardian's first seven seconds and another call (three seconds at most). While he speaks nobody asks (`vigil.hush`), and labels and numbers keep off his words (`lord.keep`).
+- **Several rises at once** are answered one after another, each long enough to be read.
+- **The great I of `Grenze Gotisch` looks like a D.** It is drawn with the small l; the reader for the blind gets the true words.
+- **No red ring or star on the floor for it:** red on the floor means run.
+- **Reduced motion:** eye and words fade in and out, nothing falls, trembles or melts.
 
 ## Questions
 

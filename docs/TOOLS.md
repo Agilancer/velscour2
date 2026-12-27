@@ -359,6 +359,13 @@ A job: n its name; do: code run once in the page (G the area, S the driver, at('
 secs: how long to let it run; cam: [x, y, z, distance, which way the camera stands (degrees, 45 is the game's), how high it looks from] or none for the game's own camera; hero: where the hero stands; nohero, alone: without the hero, without the others; ui: with the interface; eval: what to print.
 ```
 
+### `tools/review/speaks.js`
+
+```text
+Velscour speaks: pictures of him in every mood and at every moment, taken from the game.   node tools/review/speaks.js <outdir> [size=390x844] [moods=dread,mock,cheer,rage,unhinged,sulk] [at=.12,.5,1.1,2.2,4,end] [line="one part|the other"] [class=paladin] [lvl=30] [dpr=2] [still=1] [brief=1: the short form, when the last line is less than 45 s old]
+at: seconds after he begins; 'said' is the moment the last letter stands (said.5: half a second later), 'end' half way through his going (end.1: a tenth of a second into it), 'home' when all is gone. Writes <mood>_<size>_<n>.png and prints what lies wrong: words outside the picture, on the hero's face and gauges, on the buttons, too slow a frame.
+```
+
 ### `tools/review/studio.mjs`
 
 ```text
@@ -403,7 +410,7 @@ looks: three screens whole and close; moves: a drop's life, a splash, a haul of 
 ```text
 Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1]
 The four sizes: 390x844, 390x664 (a small phone, or a browser with its bars), 844x390, 1280x720
-fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, title
+fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, title
 ```
 
 ### `tools/review/ui_all.sh`
@@ -754,6 +761,13 @@ Things that break, in the game itself: a finger breaks what it touches, at once;
   node tools/tests/smash.js look=t_crate,t_urn out=<folder> size=390x844 [area=] [zoom=] [near=1: the eye on the thing, no interface]    pictures of a thing: before, .1, .3, .8 and 3 seconds after the finger
 ```
 
+### `tools/tests/speaks.js`
+
+```text
+A real rise, in the real game: does Velscour come, once for every level, with a new line each time, and does he wait when he should?   node tools/tests/speaks.js [size=390x844] [class=paladin]
+Experience is given to the hero as a kill gives it. Checked: every rise brings one line and its level on the plate; three at once come one after another; he waits for a question, an open panel, a living guardian; a line cut short before anybody could read it is said again; a phone turned while he speaks; every one of the 1,500 lines fits in three rows; he can be told to hold his tongue; a scar counts as a rise; the deck is remembered when the page is closed; the canvas is empty and nothing is left on the page when he is gone; he can speak with sound on without a fault.
+```
+
 ### `tools/tests/spike.js`
 
 ```text
@@ -785,6 +799,13 @@ Faults make it fail; "known" are old sins with a place in this list: take one ou
 
 ```text
 Every module, really parsed: `node --check` lets module syntax errors through in a .js file. Also: every relative import must exist and export what is asked of it.
+```
+
+### `tools/tests/taunts.mjs`
+
+```text
+What Velscour says at a rise (src/data/taunts.js): exactly 1,500 lines, all different, all true at any level, all short enough for a phone; and the deck deals every one before any comes again.
+node tools/tests/taunts.mjs [old=<path to src/data/taunts.js of the first game>]: with old= also that none of them, nor anything near it, was said there.
 ```
 
 ### `tools/tests/three.mjs`
@@ -1745,6 +1766,18 @@ Its limbs lie where the tree's parts lie (src/data/god.js), so the picture and t
 ```text
 Cleans the photographs of armour (assets/ui/items/<class>.webp, six pieces across): loose scraps go, what is black on black gets light from behind.
 $PY tools/ui/clean.py [sheet.webp ...]      tools/review/icons.js calls it after every sheet of armour.
+```
+
+### `tools/ui/eye.py`
+
+```text
+The Nailed Eye that opens when Velscour speaks (src/ui/velscour.js): a crown of briar, seven nails, and the lids they drag apart, sculpted in Blender under the lamps of frames.py.
+
+  /opt/bl/venv/bin/python tools/ui/eye.py <outdir> [samples] [frames...]          or, where Blender itself is installed:   blender -b -P tools/ui/eye.py -- <outdir> [samples] [frames...]
+  python3 tools/ui/eye.py pack <outdir>                                            lays them out: assets/ui/frame/eye.webp (lids, shut to open) and eye_ball.webp (left the white, right the iris)
+
+Frames: 0 (sewn shut) to 11 (torn open), and 'ball'. The slit, the one light on the eye and the colour of the mood are drawn by the page. The picture reaches from -1.5 to 1.5 across and -1.25 to 1.25 up.
+The white fills the whole opening and hardly moves; the iris alone travels, or the eye slides about behind its mask like a coin.
 ```
 
 ### `tools/ui/faces.html`

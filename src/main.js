@@ -1,5 +1,6 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
 import { Stage, guessQuality } from './render/stage.js';
+import { pick } from './render/gpu.js';
 import { USUAL } from './render/outline.js';
 import { WORLD } from './render/surface.js';
 import { Audio } from './audio/audio.js';
@@ -39,6 +40,7 @@ class App {
       if (document.hidden) { stop(); this.keep(); }
       else { this.resetTime = true; st.fit(); }
     });
+    if (st.gpu) st.R.onDeviceLost = () => { this.recovering = true; stop(); this.keep(); st.lost = true; this.notice('Graphics interrupted. Reload to go on.'); };      // a WebGPU device that is gone does not come back by itself: what was reached is kept, and the reload finds it
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault(); this.recovering = true; stop();
       if (this.opts.quality === 'auto') store.slow = true;
@@ -71,7 +73,7 @@ class App {
     this.notice('The game could not continue. Reload to try again.');
   }
   async start() {
-    const canvas = $('#c'), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.stage = new Stage(canvas, q); this.lifecycle(canvas);
+    const canvas = $('#c'), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.gpu = await pick(canvas, Q.get('gpu')); this.stage = new Stage(canvas, q); this.lifecycle(canvas);
     const front = Q.has('go') ? null : this.front();
     this.stage.post.lines.want = { ...USUAL, ...(q === 'low' ? { foes: 0, elites: 0, pets: 0 } : {}), ...this.opts.lines }; this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.room = new Chamber(this.stage, ''); this.hud = new Hud($('#ui'), this); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.whole = Q.has('whole'); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => { if (G.town?.leave()) return; const d = G.chosen || { id: onward(G.place.id) }; G.chosen = null; this.travel(d.id, d.late); }; G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
     const cls = CLASSES[Q.get('class')] ? Q.get('class') : CLASSES[store.last] ? store.last : 'paladin', sv = this.save(cls); if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !store.heroes[cls]) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick);
@@ -79,7 +81,7 @@ class App {
       if (this.resetTime) { this.resetTime = false; last = now; return; }
       if (this.opts.pace === 30 && now - last < 28) return; const dt = (now - last) / 1000; last = now; this.frame(Math.max(.001, Math.min(.1, dt)));
     };
-    if (!this.stage.lost) this.stage.R.compile(this.stage.S, this.stage.C); requestAnimationFrame(tick);
+    if (!this.stage.lost) { if (this.stage.gpu) await this.stage.R.compileAsync(this.stage.S, this.stage.C).catch(() => {}); else this.stage.R.compile(this.stage.S, this.stage.C); } requestAnimationFrame(tick);
     if (!front) { $('#boot').remove(); await this.enter(); if (!this.failed) window.READY = true; } else { this.hold = true; this.room.build().catch(() => {}); /* while the title bleeds, so that the hall stands when it goes */ window.READY = true; await front(); this.hold = false; await this.hall(); $('#boot').classList.add('done'); setTimeout(() => { const t = this.title; this.title = null; t?.dispose(); $('#boot')?.remove(); }, 950); }
   }
   /** The title is up before anything else is: it bleeds while the temple is built. Gives back what to wait on once the game is ready: somebody touching it. */

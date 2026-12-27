@@ -5,6 +5,7 @@
 Every part lies on one sheet; its stuff is laid on from three sides, or along the part where it knows its own length; a finer surface under it becomes light and shade (normal map); then the same coat as
 every borrowed monster has (tools/borrow/monsters.py): lightness of our own, relief, land, blood. A body's weights: a part hangs on its bone, or, where it says nothing, on the bones it lies by."""
 import os, sys, math, ast
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')                          # several bodies are baked side by side: threads that wait for each other cost a third of the time
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [ROOT, os.path.join(ROOT, 'tools', 'meshy'), os.path.join(ROOT, 'tools', 'borrow')]
 from PIL import Image
@@ -66,6 +67,11 @@ def own_stuffs():
             if w in W: have.update(W[w])
 own_stuffs()
 _pic = {}
+def given(r):
+    """Stuffs a book gives on the spot (quickbody.py): recipe key `stuffs`, {name: (like which one of ours, its colour or None, its roughness or None)}. The picture stays, its middle becomes that colour."""
+    for n, (b, c, ro) in r.pop('stuffs', {}).items():
+        f, tile, tint, rough, metal = STUFF[b]; f, tint = (f, tint) if c is None else (tuple(c), one) if isinstance(f, tuple) else (f, tuple(np.array(c) / pic(f).mean((0, 1)))); STUFF[n] = (f, tile, tint, rough if ro is None else ro, metal)
+        for D in (CLOTH, LAY): D.pop(n, None); b in D and D.update({n: D[b]})
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
     k, wide = k if isinstance(k, tuple) else (k, 1.); n = lambda f, st, sd, kind=0, o=3: noise_points(np.ascontiguousarray(p * np.array(st, float)), kind, float(f), float(sd), o); side = (1 - np.abs(nn[:, 1:2] / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)))[:, 0]
@@ -203,7 +209,7 @@ def by_bones(V, at, bn, s):
 
 def body(name, d, r):
     # r['more']: bones a man has not got, for what hangs on him (name: whose child it is); where they are says T.at
-    S = 1024; at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
+    S = int(r.get('out', 1024)); at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
     for q in 'LR':
         v = at['hand' + q] - at['fore' + q]; v = v / np.linalg.norm(v); at.setdefault('fing' + q, at['hand' + q] + v * .10 * s); at.setdefault('tip' + q, at['hand' + q] + v * .15 * s)
     V, N, UV, F, ps, sh = sheets(d, S); more = {str(b): str(k) or None for b, k in zip(d['mb'], d['mk'])} if 'mb' in d else {}; at.update({b: p.astype(float) for b, p in zip(more, d['mp'])} if more else {}); long = r.get('more') or {}; more.update({b: q[0] for b, q in long.items()}); at.update({b: np.array(q[1], float) for b, q in long.items()}); kin = {**I.PLANTREE, **more}; bn = list(I.PLAN) + list(more); W = np.zeros((len(V), len(bn))); own = np.zeros(len(V), bool); free = np.zeros(len(V), bool); much = np.ones(len(V)); bone = [str(b).replace('fing', 'hand').rstrip('!') if r.get('fingers', 1) else str(b).rstrip('!') for b in d['bone']]; held = np.isin(ps, [i for i in range(int(d['n'])) if str(d['bone'][i]).endswith('!')]); kind = np.zeros(len(V))          # 'handR!': what a hand holds, as stiff as it is, however far it reaches
@@ -237,7 +243,7 @@ def body(name, d, r):
 
 def creature(name, d, r):
     """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by."""
-    S = r.get('sheet', 1024); monsters.S = S; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
+    S = int(r.get('sheet', r.get('out', 1024))); monsters.S = S; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
     kid = {b: next((c for c in bn if kin[c] == b), None) for b in bn}
     for i in range(int(d['n'])):
         m = ps == i; b = str(d['bone'][i])
@@ -258,7 +264,7 @@ def creature(name, d, r):
 
 def job(f, out=None):
     if out: FG.OUT = out
-    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); n = os.path.basename(f)[:-4]; return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
+    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); given(r); n = os.path.basename(f)[:-4]; return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
 if __name__ == '__main__':
     a = sys.argv[1:]; J = 4; out = None
     for k in ('--out', '--jobs'):

@@ -51,11 +51,10 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** A thing is tried on by touching it, and one list says what would change. Two windows with numbers side by side were what the owner called illogical.
 - **O** The logo never lies over the hero. **S** Not by moving it, but by giving it a place of its own in the grid and measuring the hero into the window that is left (`core/measure.js`).
 
-<<<<<<< HEAD
 - **O** Velscour comments on every rise with one of 1,500 new lines, random, none tied to a level, shown "in a really cool way". **S** He is an eye because he sits at the top of the castle and can only watch, and the Nailed Eye is his sign already (title, marks on the floor). It opens by force: nailed, not magical. **S** Six moods, as in the first game, because the same joke in the same voice is dead by the tenth level; a deck of 250 rounds deals every line once before any comes again, and the place in it is saved. **S** He keeps silent while a guardian lives and says it afterwards: two voices at once are none, and the guardian's bar needs the room.
 - **S** Two parts with a silence between them, the second in the colour of the mood: over a fight the eye needs to know where the joke is.
 - **S** The word level stands on the plate and nowhere else: the lines stay true at every rise and can be shuffled for ever.
-=======
+
 ## How the Paladin moves
 - **O** All of him afresh, out of one pack of sword and shield, fitted to his body; his skeleton may be changed for it. **S** So he has a set of his own (`assets/motion/paladin.bin`): what is bent to his shoulders and his shield would be wrong on anybody else.
 - **O** (27 December 2026) Free recordings may join that one pack where it has nothing to give: Mesh2Motion, CC0, brought on to his bones with Rokoko in Blender. **S** Eight moves and no more: four plain blows, a guard, a hurt, a second death, the ram of the charge. They lie in a set of their own (`assets/motion/rokoko.bin`), any hero may take from it, and being CC0 they may stand in a public repository.
@@ -71,7 +70,6 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Running, he carries the mace over his shoulder, not upright as the recording has it: before the breast it is gold on cream, and from above he had nothing in his hand.
 - **S** His old approvals (rounds 6 to 9) do not count for the new motion. The other nineteen keep theirs: every new rule of the rig acts only for those who ask for it.
 - **O** When he is not in combat, the weapon is on his hip and the shield on his back. **S** So it will be with every fighter, each thing in a place of its own; the Paladin first. Drawing never holds up a blow: a foe who comes suddenly is struck, not waited for.
->>>>>>> origin/main
 
 ## Things that break, and the smith
 - **O** Tons of things that break, with physics; a finger always breaks them, the hero alone does it rarely; good things and goods for the crafts fall out and fly into the bag. **S** One blow in four breaks what it happens to hit, and now and then the hero turns aside for one thing: it is there for the hands, and it must look like life, not like cleaning.

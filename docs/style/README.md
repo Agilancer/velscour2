@@ -8,6 +8,7 @@ Every Claude session that works on Velscour 2 builds from these pages, so that w
 | a hero, an armour set, a person of the town | [`characters.md`](characters.md) | three critics, `paint.py`, `skins.py` |
 | an enemy, a champion, a guardian, a beast, a pet | [`enemies.md`](enemies.md) | three critics, `paint.py`, `pets.mjs` |
 | how anybody moves | [`animation.md`](animation.md) | the animator critic, `motion.mjs`, `grips.js` |
+| how anybody stands; the picture of a blow | [`posing.md`](posing.md) | `poses.mjs`, all three critics, the black shape at the size of a phone |
 | a skill, a spell, a signature, an ultimate | [`abilities.md`](abilities.md) | `unique.mjs`, `looks.js`, your eyes |
 | a weapon, a shield, an off-hand, an item, a relic | [`gear.md`](gear.md) | the artist critic, `grips.js`, `scale.mjs` |
 | a wall, a post, a prop, a house, a statue | [`level_assets.md`](level_assets.md) | `paint.py`, `arch.js`, the neighbour test |

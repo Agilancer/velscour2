@@ -1,4 +1,4 @@
-import { act, hit, cast, clip } from './kit.js';
+import { act, hit, cast, clip, poise } from './kit.js';
 /* the signs: how they stand */
 import { plain } from './line.js';
 // how she stands, told by the floor: only her two signs are written that way
@@ -8,9 +8,12 @@ const S = { hips: [10, -39, 8], spine: [36, 13, -13], chest: [3, -2, -1], look: 
 
 // low and fierce: she goes bent forward behind the horned rim, the sword trails behind her like a tail: a rake up from under, a hook of the shield, then a full turn close to the ground that whips the tail across
 export default {
+  // a beast before the leap: over the front foot, the horns first
+  soft: .36,          // no deed gives the body back to the stand faster than this
+  poise: poise(6, { root: [.27, -.10, .20], hips: [0, -4, 4], spine: [0, 0, -2], chest: [-3, 4, -2], neck: [-2, 0, 0], head: [-2, -3, 8] }, { root: [.20, -.07, .12], hips: [0, -1, 2], chest: [-1, 2, 0], head: [-5, 8, 3] }),
   stance: { aR: [0.72, -0.52, 0.45], fR: [0.45, -0.66, 0.6], hR: [0.88, -0.41, 0.23], aL: [0.84, -0.47, 0.25], fL: [0.66, -0.09, 0.75], sh: [66, -28, -25] },
   runPose: { aR: [0.68, -0.73, -0.02], fR: [0.38, -0.31, 0.87], hR: [0.29, -0.95, -0.15], aL: [0.32, 0.06, 0.95], fL: [-0.31, 0.37, 0.87], sh: [-28, -14, 9] },
-  gait: { carry: { L: [5, 5], R: [10, 8], turn: [7, 0] }, armSwing: .10, crouch: .16, lean: 9, runLean: 20, twist: 1.1 }, moves: { idle: ['sword/crouch-idle', 'axe/crouch-idle'], walk: { f: 'magic/walk-forward', b: 'axe/walk-back', l: 'magic/crouch-walk-left', r: 'magic/crouch-walk-right' }, run: { f: 'dead/run', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, over: undefined, keep: { left: 1, right: 1, sh: 1, root: [.55, 0, 0], chest: [0, .5, 0], spine: [0, .5, 0] }, add: { spine: [4, 0, 0], chest: [2, 0, 0], neck: [-8, 0, 0], head: [-9, 0, 0], root: [0, -.03, 0] }, rest: 1.1 },
+  gait: { carry: { L: [5, 5], R: [10, 8], turn: [7, 0] }, armSwing: .10, crouch: .16, lean: 9, runLean: 20, twist: 1.1 }, moves: { idle: ['axe/crouch-idle'], walk: { f: 'magic/walk-forward', b: 'axe/walk-back', l: 'magic/crouch-walk-left', r: 'magic/crouch-walk-right' }, run: { f: 'dead/run', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, over: undefined, keep: { left: 1, right: 1, sh: 1, root: [.55, 0, 0], chest: [0, .5, 0], spine: [0, .5, 0] }, add: { spine: [4, 0, 0], chest: [2, 0, 0], neck: [-8, 0, 0], head: [-9, 0, 0], root: [0, -.03, 0] }, rest: 1.1 },
   clips: {
 /* swing1 */
     swing1: act('axe/backhand', [[0, .52], [.15, .84], [.25, 1.03], [.31, 1.10], [.38, 1.15], [.44, .2, 'sword/crouch-idle', 1.17, .2], [.68, .6]], hit(.25), { keys: [[.13, { aL: [.60, -.60, .40], fL: [-.10, .10, .98], sh: [0, 0, 10] }], [.26, { aL: [.40, -.80, .30], fL: [-.40, .10, .90], sh: [16, 6, 0] }], [.68, { aL: [.93, -.15, .33], fL: [-.37, .93, -.03], sh: [28, -51, -21] }]] }),
@@ -32,9 +35,9 @@ export default {
       [0.34, { root: [0.03, -0.6, 0.22], hips: [19, -3, 8], spine: [40, 23, -13], chest: [4, 23, -2], neck: [-7, -8, 0], head: [-38, -11, -8], kL: [0.14, 0, 0.84], kR: [0.04, 0.04, 0.01], aR: [0.71, -0.37, 0.6], fR: [-0.26, 0.92, 0.28], hR: [0.2, 0.79, 0.58], aL: [0.57, 0.05, 0.82], fL: [0.44, -0.4, -0.8], hL: [0.44, -0.4, -0.8], sh: [4, -65, -34] }, 'l'],
       [0.41, { root: [0.07, -0.58, 0.22], hips: [17, 23, 6], spine: [38, 33, -15], chest: [2, 35, -4], neck: [-5, -22, 0], head: [-34, -35, -8], kL: [0.14, 0, 0.84], kR: [-0.04, 0.08, 0.24], aR: [0.11, -0.44, 0.89], fR: [-0.3, 0.95, -0.01], hR: [-0.24, 0.7, 0.67], aL: [0.08, 0.34, 0.94], fL: [0.85, -0.23, -0.47], hL: [0.85, -0.23, -0.47], sh: [-8, -60, -18] }, 'l'],
       [0.54, { root: [0.07, -0.5, 0.2], hips: [15, 31, 6], spine: [34, 35, -15], chest: [-2, 39, -4], neck: [-3, -26, 0], head: [-32, -41, -8], kL: [0.14, 0, 0.84], kR: [-0.04, 0, 0.32], aR: [-0.87, -0.14, 0.47], fR: [-0.14, 0.99, -0.07], hR: [-0.83, 0.4, 0.39], aL: [0.22, 0.31, 0.92], fL: [0.82, 0.23, -0.53], hL: [0.82, 0.23, -0.53], sh: [-7, -50, -16] }, 'o'],
-      [0.7, { root: [0.03, -0.42, 0.12], hips: [11, -5, 8], spine: [30, 15, -13], chest: [-2, 19, -2], neck: [-3, 0, 0], head: [-26, -11, -8], kL: [0.15, 0, 0.73], kR: [0.03, 0.08, 0.11], aR: [0.53, -0.3, 0.79], fR: [-0.62, 0.77, -0.12], hR: [-0.03, 0.97, 0.23], aL: [0.76, -0.63, -0.16], fL: [-0.25, 0.63, 0.74], hL: [-0.25, 0.63, 0.74], sh: [23, -44, -25] }, 's'],
-      [0.84, { root: [0.01, -0.38, 0.05], hips: [9, -21, 8], spine: [30, 15, -13], chest: [-2, 11, -2], neck: [-3, 0, 0], head: [-24, 1, -8], kL: [0.16, 0.03, 0.58], kR: [0.05, 0, 0], aR: [0.18, -0.9, 0.4], fR: [0.75, 0.63, 0.2], hR: [0.92, 0.31, 0.24], aL: [0.85, -0.52, 0.08], fL: [-0.09, 0.48, 0.87], hL: [-0.09, 0.48, 0.87], sh: [34, -44, -26] }, 's'],
-      [0.96, { root: [0.01, -0.4, 0], hips: [9, -25, 8], spine: [32, 13, -13], chest: [-2, 9, -2], neck: [-3, 0, 0], head: [-24, 3, -8], kL: [0.17, 0, 0.52], kR: [0.06, 0.05, 0], aR: [0.72, -0.52, 0.45], fR: [0.45, -0.66, 0.6], hR: [0.88, -0.41, 0.23], aL: [0.84, -0.47, 0.25], fL: [0.66, -0.09, 0.75], hL: [0, 0, 0], sh: [66, -28, -25] }]], { fade: 0.12 }),
+      [0.7, { root: [0.03, -0.42, 0.12], hips: [11, -5, 8], spine: [30, 15, -13], chest: [-2, 19, -2], neck: [-3, 0, 0], head: [-26, -11, -8], kL: [0.15, 0, 0.73], kR: [0.03, 0.08, 0.11], aR: [0.56, -0.34, 0.75], fR: [-0.4, 0.62, 0.67], hR: [0.1, 0.88, 0.46], aL: [0.76, -0.63, -0.16], fL: [-0.25, 0.63, 0.74], hL: [-0.25, 0.63, 0.74], sh: [23, -44, -25] }, 's'],
+      [0.84, { root: [0.01, -0.38, 0.05], hips: [9, -21, 8], spine: [30, 15, -13], chest: [-2, 11, -2], neck: [-3, 0, 0], head: [-24, 1, -8], kL: [0.16, 0.03, 0.58], kR: [0.05, 0, 0], aL: [0.85, -0.52, 0.08], fL: [-0.09, 0.48, 0.87], hL: [-0.09, 0.48, 0.87], sh: [34, -44, -26] }, 's'],
+      [0.96, { root: [0.01, -0.4, 0], hips: [9, -25, 8], spine: [32, 13, -13], chest: [-2, 9, -2], neck: [-3, 0, 0], head: [-24, 3, -8], kL: [0.17, 0, 0.52], kR: [0.06, 0.05, 0], aR: [0.72, -0.52, 0.45], fR: [0.45, -0.66, 0.6], hR: [0.88, -0.41, 0.23], aL: [0.84, -0.47, 0.25], fL: [0.66, -0.09, 0.75], hL: [0, 0, 0], sh: [66, -28, -25] }]], { fade: 0.12, out: .24 }),
     /* cast */
     // she breathes in until she stands up straight, then the head shoots forward on the long neck of her back and both arms go behind her like wings
     cast: clip(0.74, [[0.13, 'whoosh'], [0.26, 'cast']], [

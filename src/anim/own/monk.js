@@ -1,4 +1,4 @@
-import { O3, act, deed as plain } from './kit.js';
+import { O3, act, deed as plain, poise } from './kit.js';
 import { deed } from './flow.js';
 import { made, ramp, line } from './made.js';
 import { REST } from '../motion.js';
@@ -22,10 +22,13 @@ const FLYING = made('great/kick2', .86, line([[0, .10], [.16, .34], [.24, .56], 
   if (up < 1) for (const i of [64, 67]) o[i] = Math.max(o[i], REST[i - 60]);
 });
 export default {
+  // the only one who stands on both feet alike, like a post: he sinks a finger's breadth with his breath and rises again
+  soft: .36,          // no deed gives the body back to the stand faster than this
+  poise: poise(10.8, { root: [0, -.004, 0], aR: [.44, -.89, .12], fR: [.32, -.12, .94], hR: [0, 1, .04], aL: [.32, -.93, -.18], fL: [-.74, -.04, .67], hL: [-.8, .4, .45] }, { root: [0, -.018, 0], chest: [-1.5, 0, 0] }, null, .36),
   stance: { ...MO, neck: O3, head: [3, 4, 0], kL: [.01, 0, .05], kR: [.02, 0, -.03], root: [0, -.05, 0] },
   runPose: { aR: [.66, -.72, -.22], fR: [.62, -.50, -.60], hR: [.50, .62, -.60], aL: [.44, -.86, .26], fL: [.10, -.20, .97], chest: [0, 0, 0] },
-  gait: { step: 1, carry: { L: [11, 13], R: [11, 12], turn: [24, 6], late: .10, hand: .3 }, walk: 2.2, lean: 0, runLean: 5, bob: .5, twist: .4, weave: 0, sway: .3, armSwing: .03, breathe: .8, breath: 5.4 },
-  moves: { idle: ['plain/idle4', 'plain/idle'], walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
+  gait: { step: 1, carry: { L: [11, 13], R: [11, 12], turn: [24, 6], late: .10, hand: .3 }, walk: 2.2, lean: 0, runLean: 5, bob: .5, twist: .4, weave: 0, sway: .3, armSwing: .03, breathe: .8, breath: 1.16 },
+  moves: { idle: ['plain/idle4'], walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
   clips: {
     // the broom, there and back, at the height of their knees and then of their ribs, with the whole of him sitting under it; and before they have fallen, the open hand with the book on it
     swing1: mo(.70, [[.08, 'whoosh'], [.175, 'hit']], [
@@ -51,7 +54,7 @@ export default {
       [.20, { aR: [.74, -.62, .14], fR: [.74, -.44, .40], hR: [.10, .95, .28], aL: [.54, -.80, -.30], fL: [.20, -.20, .95] }],
       [.34, { aR: [.76, -.62, .08], fR: [.76, -.44, .34], hR: [.16, .93, .32], aL: [.60, -.76, -.36], fL: [.30, -.06, .94] }],
       [.52, { aR: [.66, -.70, .16], fR: [.60, -.40, .66], hR: [.10, .98, .12], aL: [.56, -.80, -.10], fL: [.30, -.05, .95] }],
-      [.64, { aR: [.52, -.80, .10], fR: [.40, -.50, .70], hR: [.14, .98, -.04] }]], KICK([[0, .20], [.20, .53], [.34, .66], [.80, 1.22]])),
+      [.64, { aR: [.52, -.80, .10], fR: [.40, -.50, .70], hR: [.14, .98, -.04] }]], KICK([[0, .20], [.20, .53], [.34, .66], [.80, 1.22]], undefined, { out: .36 })),
     // the palm is drawn back to the hip with the whole shoulder behind it; then he steps, the staff goes away behind him, and the open hand goes out, slowly at the end, as one opens a door somebody sleeps behind
     cast: mo(.74, [[.12, 'whoosh'], [.26, 'cast']], [
       [.14, { root: [-.04, -.10, -.12], kL: [.02, 0, .02], kR: [.06, 0, -.08], hips: [0, 18, 0], spine: [0, 6, 0], chest: [-4, 26, 0], aL: [.70, -.66, -.28], fL: [.36, .30, .88], aR: [.50, -.50, .60], fR: [.44, .0, .90], hR: [.10, .99, .10] }],
@@ -325,7 +328,7 @@ export default {
       [.12, { aR: [.70, -.60, .36], fR: [.60, -.10, .80], hR: [.20, .97, .10], aL: [.40, -.40, .80], fL: [-.30, .40, .86] }],
       [.18, { aR: [.80, -.56, -.16], fR: [.80, -.50, -.30], hR: [.40, .90, -.14] }], [.24, { aR: [.60, -.70, -.40], fR: [.50, -.60, -.60], hR: [.97, -.20, .10], aL: [.46, -.66, -.60], fL: [.06, -.98, .10] }],
       [.38, { aR: [.64, -.70, -.34], fR: [.54, -.66, -.50], hR: [.96, -.26, .04], aL: [.50, -.70, -.50], fL: [.14, -.98, .0] }],
-      [.54, { aR: [.54, -.80, .10], fR: [.44, -.50, .70], hR: [.50, .84, .10], aL: [.50, -.76, .40], fL: [.10, .0, .99] }]], KICK([[0, .28], [.10, .42], [.24, .60], [.38, .68], [.52, .84], [.74, 1.14]], 'bow/melee-kick')),
+      [.54, { aR: [.54, -.80, .10], fR: [.44, -.50, .70], hR: [.50, .84, .10], aL: [.50, -.76, .40], fL: [.10, .0, .99] }]], KICK([[0, .28], [.10, .42], [.24, .60], [.38, .68], [.52, .84], [.74, 1.14]], 'bow/melee-kick', { out: .36 })),
     // on all fours for a blink; then as long as he is, hands first
     'Tiger Pounce': mo(.84, [[.10, 'whoosh'], [.24, 'jump']], [
       [.18, { root: [0, -.54, -.16], kL: [.14, 0, .06], kR: [.14, .04, -.20], hips: [40, 0, 0], spine: [12, 0, 0], chest: [4, 0, 0], neck: [-14, 0, 0], head: [-34, 0, 0], aL: [.44, -.80, .50], fL: [.10, -.70, .70], aR: [.50, -.76, .40], fR: [.40, -.50, .76], hR: [.86, .16, .40] }],
@@ -376,7 +379,7 @@ export default {
       [.14, { aR: [.74, .40, .50], fR: [.50, .70, .50], hR: [.80, .30, .50], aL: [.80, -.50, .20], fL: [.60, -.10, .76] }],
       [.34, { aR: [.50, .86, .06], fR: [.34, .94, .02], hR: [.94, -.10, .30], aL: [.94, -.20, -.20], fL: [.90, .20, .30] }],
       [.58, { aR: [.48, .87, .06], fR: [.32, .94, .04], hR: [.80, -.26, -.54], aL: [.90, -.30, .10], fL: [.70, .20, .60] }],
-      [.76, { aR: [.94, .20, .20], fR: [.90, .36, .20], hR: [.66, .56, -.50], aL: [.60, -.70, .20], fL: [.30, 0, .94] }]], KICK([[0, .72], [.34, 1.06], [.60, 1.40], [.98, 1.76]], 'axe/360-high', { fade: .22, out: .22 })),
+      [.76, { aR: [.94, .20, .20], fR: [.90, .36, .20], hR: [.66, .56, -.50], aL: [.60, -.70, .20], fL: [.30, 0, .94] }]], KICK([[0, .72], [.34, 1.06], [.60, 1.40], [.98, 1.76]], 'axe/360-high', { fade: .22, home: .60, out: .30 })),
     // everything he has goes up, stays there while they look at it, and is let fall
     'Cataclysmic Dragon Slam': mo(1.40, [[.20, 'whoosh'], [.42, 'cast'], [.80, 'whoosh']], [
       [.20, { root: [-.02, -.36, -.06], kL: [.08, 0, .14], kR: [.14, 0, -.16], hips: [18, -20, 0], spine: [10, -8, 0], chest: [14, -26, 0], aR: [.50, -.80, -.20], fR: [.30, -.80, -.40], hR: [.30, -.20, -.93], aL: [.30, -.60, .70], fL: [.0, -.20, .96] }],

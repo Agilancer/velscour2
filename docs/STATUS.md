@@ -10,7 +10,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Part | State |
 |---|---|
 | Twenty classes | All playable, 36 skills each, every one with its own look, gesture and sound (`unique.mjs --all` says 0). Own blows, falls, guards and walks (`src/anim/own/<class>.js`) |
-| Hero models | **All twenty approved by all three critics in what they do**: poses, walks, blows, falls, hands (round 6, `critics/round6/`, 8 to 9) and the forty signs (round 7, `critics/round7/`, 8 to 9). Paint: round 4 (`critics/round4/`) approved 17 and 18 of 20; open there Death Knight, Dragoon, Slime Lord, repainted since and not judged again |
+| Hero models | **All twenty approved by all three critics in what they do**: poses, walks, blows, falls, hands (round 6, `critics/round6/`, 8 to 9) and the forty signs (round 7, `critics/round7/`, 8 to 9). **How they stand** was done anew after a study of the craft (`style/posing.md`) and approved by all three (rounds 8 and 9, `critics/round9/`, 8 to 8.5); what is left is listed in HANDOFF 10.2b. Paint: round 4 (`critics/round4/`) approved 17 and 18 of 20; open there Death Knight, Dragoon, Slime Lord, repainted since and not judged again |
 | Armour | 180 suits of six interchangeable pieces, nine for each class, 61 of them kitbashed (`tools/forge/armourer.py`, `suitbook.py`). Not judged yet |
 | Rings and amulets | Seven of each, sculpted, chosen by rarity. Seen as pictures and on the floor of the game; no critic has judged them |
 | Interface | Critics' round 1: the title passes, the other screens do not yet (5.5 to 7.5); cures under way, then round 2 |

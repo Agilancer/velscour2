@@ -953,7 +953,16 @@ The way in, as a player meets it: the title while loading, the tap, the hall. no
 ```text
 Herrington Hollow, tried the way a player would: every panel opened and used at levels 1, 40 and 100, then a visit nobody steers, from the gate to the portal.
 Before that its walls: water is poured into the square, and none of it may get out except by the road.
-  node tools/tests/town.js [levels=1,40,100] [class=paladin] [size=390x844]
+With area=<town> the same for any other town (lands/quicktown.js): its own keepers, its own people, and what shuts it is the end of its ground.
+  node tools/tests/town.js [area=herrington_hollow] [levels=1,40,100] [class=paladin] [size=390x844]
+```
+
+### `tools/tests/towns.mjs`
+
+```text
+Towns out of words (lands/quicktown.js), without a picture: every plan with every dial at its ends, and every town that is in the game, over several seeds.
+  node tools/tests/towns.mjs [name of a plan or a town] [draw=1]
+Asked of each: is it shut all round? can everybody be reached, and every keeper within 25 s at a walk? does one pass the great thing? does any house stand between the eye and whoever keeps it? does every keeper have a house? is it like no other plan?
 ```
 
 ### `tools/tests/tree.mjs`
@@ -2081,6 +2090,8 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
+- `tools/blend/bake.py`
+- `tools/blend/bake.py`
 - `tools/blend/barr_ground.py`
 - `tools/blend/barr_mounts.py`
 - `tools/blend/barr_rank.py`
@@ -2123,6 +2134,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
 - `tools/blend/quickground.py`
+- `tools/blend/quickhouse.py`
 - `tools/blend/quickparts.py`
 - `tools/blend/quickplace.py`
 - `tools/blend/quicksmall.py`
@@ -2131,6 +2143,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
+- `tools/blend/stiltwick.py`
 - `tools/blend/stuffs_altar.py`
 - `tools/blend/stuffs_barracks.py`
 - `tools/blend/stuffs_crowfield.py`

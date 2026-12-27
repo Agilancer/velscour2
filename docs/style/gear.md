@@ -28,7 +28,7 @@ Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* o
 
 ## Stowed: where it is when nobody fights
 
-The owner: "Make sure when he's not in combat, he's stowing his weapon on his hip and his shield on his back." It is being built right now, for the Paladin first; how it is done: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).
+The owner: "Make sure when he's not in combat, he's stowing his weapon on his hip and his shield on his back." The Paladin is the first who does it; how it is done, word for word for the next hero: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).
 
 1. **Whoever is at peace has his hands free.** What he fights with hangs on him, where one would really carry it. It is never gone: one sees it from the game's camera.
 2. **Drawn when an enemy is near**, put away when the last one is down and nobody is coming.
@@ -38,7 +38,7 @@ The owner: "Make sure when he's not in combat, he's stowing his weapon on his hi
 
 | Who | Weapon | Shield | State |
 |---|---|---|---|
-| Paladin | on the hip | on the back | **not yet** |
+| Paladin | on the left hip, head behind the thigh, left hand on the grip | on the back, face outwards, rim at the nape, foot to his right | done, `stowed.mjs` |
 | the other nineteen | one line for each, before it is built. Whoever leans on what he holds (staff, pole, crook) is a question of its own | | not begun |
 
 ## Rarity, the same everywhere

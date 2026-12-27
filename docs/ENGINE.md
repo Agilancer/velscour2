@@ -88,7 +88,7 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 
 **A set of recordings for one hero** (`assets/motion/<name>.bin`, made by `fit.py` and `pack.py`) is loaded because his file names it, `'<name>/walk'`. The name is small letters only: `setsOf` in `motion.js` does not see one with an underscore or a number in it.
 
-**At peace** (weapons stowed, hands free): how the rig does it: **not yet**, it is being built for the Paladin right now.
+**At peace** (weapons stowed, hands free): `peace` in the hero's file is a second stand, step and set of recordings. `rig.change(easy, how)` goes over (`'deed'`: a clip with `turns` hides it; `'now'`: at once; nothing: in haste, the body melts over in .3 s while both ways of going run on together, `ebb()`); `rig.settle()` leads `rig.away.R` and `.L` from 0 (in the hand) to 1 (on hip and back); `hip()`, `back()` and `stow()` in `arms.js` hang things there; `Body.peace(on, now)` is the wish, `Hero.wary()` has it. Any deed but `stow` and `fetch` played at peace puts the weapons into his hands within .1 s. All words: [`briefs/paladin_state.md`](briefs/paladin_state.md), "At peace: stowed".
 
 ## Pets and servants
 

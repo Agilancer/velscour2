@@ -104,7 +104,7 @@ Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); wh
 - [ ] What the hand holds enlarged too: right way up, a finger round it, not through a palm. The Gunner's pistol was upside down for a whole round
 - [ ] A minute of standing: `feet.mjs` without a `!` (no boot skates, no staff wanders, nobody pants)
 - [ ] The way home after every blow: `home.mjs` without a `!`; no sheet shows it
-- [ ] Every deed against the three blows and the two signs, from the hit on, by eye: no two end alike. `twins.mjs` sees only the first form of a skill, and the plain blows only with `clips=1`
+- [ ] Every deed against the three blows and the two signs, from the hit on, by eye: no two end alike. `twins.mjs` takes in every form of a skill, the plain blows and the signs, but not how a shield or a book is turned
 - [ ] The picture of the event of every deed that hurts: the weapon is there
 - [ ] Running, from the game's camera, from all sides: what he holds is seen, and so is his face
 - [ ] At peace: stowed, and nothing of it in the body or the cloak

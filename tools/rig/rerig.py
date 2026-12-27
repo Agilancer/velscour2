@@ -2,8 +2,8 @@
 Universal Animation Library, a body made to be moved by recordings (only its weights are used, none of its motion). Paint, far levels, the cuts of a suit and the cloth of a skirt stay as they are.
    py tools/rig/rerig.py fit  <joints.json> <model>...                 where the joints belong, measured on the body (writes nothing into the models)
    blender -b --factory-startup --python tools/rig/mannequin.py -- <UAL1_Standard.glb> <joints.json> <mannequin.npz>
-   py tools/rig/rerig.py skin <joints.json> <mannequin.npz> [out folder] [from=folder]   the new skeleton and weights into assets/models/<model>.glb (or into the folder). from=: the models as they were
-       before the first time (their old weights say what is calf and what is coat): git show <commit>:assets/models/<model>.glb
+   py tools/rig/rerig.py skin <joints.json> <mannequin.npz> [out folder] [from=folder] [only=model,model]   the new skeleton and weights into assets/models/<model>.glb (or into the folder). from=: the models as they were
+       before the first time (their old weights say what is calf and what is coat): git show <commit>:assets/models/<model>.glb. What one suit needs and the others do not stands in SUIT
    py tools/rig/rerig.py line <mannequin.npz> <model>...   breeches under a coat: where a suit has no trousers above the thigh, one looks through the man at the first long step
    py tools/rig/rerig.py look <model>...                   does every point under the knee hang on its own shin, and does the leg stay under the belt?
 What `fit` does, and why:
@@ -13,6 +13,8 @@ What `fit` does, and why:
 import sys, os, json
 import numpy as np
 from scipy.spatial import cKDTree
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glb
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/models')
@@ -86,6 +88,62 @@ def seat(P, X, w, own, arm):
         k, h = own.index('thigh' + s), own.index('hips'); most = np.interp(P[:, 1] - X['thigh' + s][1], *SEAT); more = np.maximum(w[:, k] - most * w.sum(1), 0) * ~arm; w[:, k] -= more; w[:, h] += more
     return w
 
+# What was wrong with ONE suit and what is done about it there (docs/critics/round10). A suit that is not named here is built as ever: each of these rules, tried on all nine, made some other suit worse.
+#   ride    how much of the upper arm's hold on the plates of the shoulder stays with the arm; the rest rides on the collar bone, so that a plate with candles does not lie down when the arm goes up
+#   sleeve  a hanging sleeve: how much of its tail stays behind at the upper arm when the forearm goes up, and how much of its length past the wrist it keeps
+#   flap    cloth that reaches behind the knee goes with the thigh.  hem: no strip of a skirt hangs from the wrong end.  hang: small things are stiff and go with what they are fixed to
+SUIT = {'paladin_bluewindow': dict(flap=1, hem=1, hang=1), 'paladin_candlemartyr': dict(ride=.67, hem=1, hang=1), 'paladin_cathedral': dict(sleeve=(.4, .55)), 'paladin_ossuarian': dict(hem=1)}
+def ease(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)          # 0 at a, 1 at b
+def off(P, *way, on=0.):
+    """How far each point is from a chain of joints; on: so much of the last piece's length further than its end."""
+    best = np.full(len(P), 9.)
+    for i, (a, b) in enumerate(zip(way, way[1:])): d = b - a; t = np.clip((P - a) @ d / (d @ d), 0, 1 + on * (i == len(way) - 2)); best = np.minimum(best, np.linalg.norm(P - a - np.outer(t, d), axis=1))
+    return best
+
+def flap(P, X, w, own):
+    """Whatever hangs far from the leg is cloth, not calf: a tasset that reaches behind the knee stays one piece with its thigh and does not kick with the shin."""
+    for s in 'LR':
+        th, sh, ft = (own.index(k + s) for k in ('thigh', 'shin', 'foot')); far = ease(off(P, X['thigh' + s], X['shin' + s], X['foot' + s]), .13, .18) * (P[:, 1] > X['foot' + s][1] + .12); more = w[:, [sh, ft]] * far[:, None]; w[:, [sh, ft]] -= more; w[:, th] += more.sum(1)
+    return w
+
+def parts(f, n):
+    """Which piece each point belongs to; f: triangles over n points."""
+    return connected_components(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (n, n)), directed=False)[1]
+
+def sleeve(P, X, w, own, arm, inv, f, tail, short):
+    """A wide sleeve hangs on the forearm, never on the fist, and falls back towards the elbow when the arm goes up. Beyond the wrist cloth and hand are two pieces: the one round the bones of the hand is the hand. short: how much of its length past the wrist the tail keeps."""
+    Q = np.zeros((inv.max() + 1, 3)); Q[inv] = P; A = np.zeros(len(Q), bool); A[inv] = arm
+    for s in 'LR':
+        e, h, k, t = (X[q + s] for q in ('fore', 'hand', 'fing', 'tip')); i = {q: own.index(q + s) for q in ('arm', 'fore', 'hand', 'fing', 'tip')}; l = h - e; u = (Q - e) @ l / (l @ l); q = A & (Q[:, 0] * X['arm' + s][0] > 0); past = q & (u > .8); g = parts(f[past[f].all(1)], len(Q)); near = off(Q, h, k, t, on=1.); cloth = np.zeros(len(Q))
+        for c in np.unique(g[past]): r = past & (g == c); cloth[r] = np.median(near[r]) > .08
+        lone = past & (np.bincount(g, minlength=len(Q))[g] < 3); cloth[lone] = (near[lone] > .08)                 # corners of triangles that reach back over the line
+        cloth = np.maximum(cloth, ease(off(Q, e, h), .055, .075) * (q & (u > .1) & (u <= .8))); c = cloth[inv]; palm = [i['hand'], i['fing'], i['tip']]; more = w[:, palm] * c[:, None]; w[:, palm] -= more; w[:, i['fore']] += more.sum(1)
+        back = tail * c * ease(u[inv], .2, 1.); more = w[:, i['fore']] * back; w[:, i['fore']] -= more; w[:, i['arm']] += more; P -= np.outer(c * np.maximum(u[inv] - .9, 0) * (1 - short), l)
+    return w
+
+def hem(P, X, full, names):
+    """A skirt hangs from the belt. Many a narrow strip had been given to one link of its chain from top to bottom, often to the lowest: its upper end came loose with every step. No point may hang further down the chain than its height says, but for a third of a link."""
+    ya, yb, yc = (X['sk0' + c][1] for c in 'abc'); most = ease(-P[:, 1], -yb - .06, -yb + .06) + ease(-P[:, 1], -yc - .06, -yc + .06) + .35
+    for k in range(8):
+        i = [names.index(f'sk{k}{c}') for c in 'abc']; t = full[:, i].sum(1); l = (full[:, i[1]] + 2 * full[:, i[2]]) / np.maximum(t, 1e-9); low = l > most + 1e-6; l = np.minimum(l, most)
+        full[low, i[0]] = (t * np.maximum(1 - l, 0))[low]; full[low, i[1]] = (t * (1 - abs(1 - l)))[low]; full[low, i[2]] = (t * np.maximum(l - 1, 0))[low]
+    return full
+
+def hang(Q, G, f, small=.20):
+    """Small things do not bend: a candle, a buckle, a leaf, a tassel is one piece and goes with what it is fixed to, the nearest first, so that a tassel hangs on its cord, the cord on its ring and the ring on the breastplate.
+    Q, G: every place once, and who holds it; f: the triangles between them."""
+    g = parts(f, len(Q)); n = g.max() + 1; S = np.concatenate([Q, Q[f].mean(1)] + [(Q[f[:, a]] + Q[f[:, b]]) / 2 for a, b in ((0, 1), (1, 2), (2, 0))]); SG = np.concatenate([G, G[f].mean(1)] + [(G[f[:, a]] + G[f[:, b]]) / 2 for a, b in ((0, 1), (1, 2), (2, 0))]); who = np.concatenate([g] + [g[f[:, 0]]] * 4)
+    lo, hi = np.full((n, 3), 9.), np.full((n, 3), -9.); np.minimum.at(lo, g, Q); np.maximum.at(hi, g, Q); d = hi - lo; loose = (d.max(1) < small) | ((d[:, 1] < .30) & (np.maximum(d[:, 0], d[:, 2]) < .07)); held = np.where(~loose[who])[0]; mine = {k: np.where(who == k)[0] for k in np.where(loose)[0]}
+    def reach(k, ids, tree):                                                              # what touches holds; else a thing rather hangs by its upper end from something over it than stands on what is a little nearer below
+        p = S[mine[k]]; r, i = tree.query(p); q = S[ids[i]]; c = r + np.where(r < .006, 0, .02 * (p[:, 1] < hi[k, 1] - .3 * d[k, 1]) + .03 * (q[:, 1] < p[:, 1] - .3 * r)); j = c.argmin(); return c[j], r[j], q[j], ids
+    tree = cKDTree(S[held]); near = {k: reach(k, held, tree) for k in mine}
+    while near:
+        k = min(near, key=lambda o: near[o][0]); c, r, q, ids = near.pop(k); own = mine[k]
+        SG[own] = SG[ids[np.linalg.norm(S[ids] - q, axis=1) < .010]].mean(0) if r < .06 else SG[own].mean(0); tree = cKDTree(S[own])
+        for o in near:
+            if np.maximum(lo[o] - hi[k], lo[k] - hi[o]).max() < near[o][0]: near[o] = min(near[o], reach(o, own, tree), key=lambda z: z[0])
+    return SG[:len(Q)]
+
 def weights(m, X, V, F, W, names):
     """The hero's skin hung on his bones by the mannequin's weights: every point takes those of the nearest place on the mannequin's skin, in the same part of the body."""
     own = [n for n in m['names'] if not n.startswith('sk')]; T = np.zeros((len(names), len(own)))
@@ -108,10 +166,19 @@ def weights(m, X, V, F, W, names):
     whole = m['N'][0].get('extras', {}).get('whole'); I = I[whole[0]:whole[0] + whole[1]] if whole else I; f = inv[I].reshape(-1, 3); e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); e = np.unique(np.concatenate([e, e[:, ::-1]]), axis=0)
     G = np.zeros((n, len(own))); cnt = np.bincount(inv, minlength=n)[:, None]; np.add.at(G, inv, out); G /= np.maximum(cnt, 1); deg = np.bincount(e[:, 0], minlength=n)[:, None]
     for _ in range(4): A = np.zeros_like(G); np.add.at(A, e[:, 0], G[e[:, 1]]); G = np.where(deg > 0, G * .5 + A / np.maximum(deg, 1) * .5, G)
-    out = G[inv]; out /= np.maximum(out.sum(1, keepdims=True), 1e-9); out = seat(P, X, out, own, np.isin(R, [reg.index('armL'), reg.index('armR')]) if R is not None else np.zeros(len(P), bool))
+    arm = np.isin(R, [reg.index('armL'), reg.index('armR')]) if R is not None else np.zeros(len(P), bool); mine = SUIT.get(m['N'][0]['name'], {})
+    every = glb.get(m['j'], m['b'], m['j']['meshes'][0]['primitives'][0]['indices']).ravel().astype(np.int64); tri = inv[every].reshape(-1, 3); tri = tri[(tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])]             # every triangle of every level
+    out = G[inv]; out /= np.maximum(out.sum(1, keepdims=True), 1e-9); out = seat(P, X, out, own, arm)
+    if 'flap' in mine: out = flap(P, X, out, own)
+    if 'sleeve' in mine: out = sleeve(P, X, out, own, arm, inv, tri, *mine['sleeve'])
+    if 'ride' in mine:                                                                    # the plates of the shoulder slot, not the sleeve in it: that one goes on down the forearm
+        on = np.zeros(len(P)); g = parts(tri, n)[inv]; [on.__setitem__(every[c['shoulders'][0]:sum(c['shoulders'])], 1) for c in (m['N'][0]['extras'][k] for k in ('cuts', 'cutsLow'))]
+        for s in 'LR': a, c = own.index('arm' + s), own.index('clav' + s); plate = (np.bincount(g, out[:, own.index('fore' + s)]) / np.maximum(np.bincount(g), 1) < .05)[g]; more = out[:, a] * on * plate * (1 - mine['ride']); out[:, a] -= more; out[:, c] += more
     # the cloth of a skirt swings on its own chain of bones as before: that share stays, the body takes the rest
     cloth = old[:, sk].sum(1, keepdims=True)
     full[:, [m['names'].index(k) for k in own]] = out * (1 - cloth); full[:, sk] = old[:, sk]
+    if 'hem' in mine and sk.any(): full = hem(P, m['world'], full, m['names'])
+    if 'hang' in mine: H = np.zeros((n, full.shape[1])); H[inv] = full; Q = np.zeros((n, 3)); Q[inv] = P; full = hang(Q, H, tri)[inv]
     i4 = np.argsort(-full, 1)[:, :4]; w4 = np.take_along_axis(full, i4, 1); w4 /= w4.sum(1, keepdims=True); q = np.floor(w4 * 255 + .5).astype(int); q[:, 0] += 255 - q.sum(1); i4[q == 0] = 0
     return i4, q
 
@@ -122,7 +189,7 @@ def write(m, X, J4, W4, f):
         p = m['par'].get(i); n['translation'] = [round(float(v), 6) for v in (W[n['name']] - (W[N[p]['name']] if p not in (None, 0) else 0))]
     sk = j['skins'][0]; ib = np.tile(np.eye(4, dtype='f4'), (len(sk['joints']), 1, 1))
     for k, i in enumerate(sk['joints']): ib[k, 3, :3] = -W[N[i]['name']]
-    glb.put(j, b, sk['inverseBindMatrices'], ib.reshape(-1, 16)); glb.put(j, b, m['at']['JOINTS_0'], J4); glb.put(j, b, m['at']['WEIGHTS_0'], W4); glb.save(f, j, b)
+    glb.put(j, b, sk['inverseBindMatrices'], ib.reshape(-1, 16)); glb.put(j, b, m['at']['POSITION'], m['P']); glb.put(j, b, m['at']['JOINTS_0'], J4); glb.put(j, b, m['at']['WEIGHTS_0'], W4); glb.save(f, j, b)
 
 def grow(m, new, faces):
     """More skin for a model: `new` = one array for every attribute, `faces` counts from 0 within it. They join the whole man and the cut of the legs, near and far; every other range moves along."""
@@ -182,7 +249,7 @@ def look(m):
     return lost, away
 
 if __name__ == '__main__':
-    cmd, jf = sys.argv[1], sys.argv[2]; frm = next((a[5:] for a in sys.argv if a.startswith('from=')), HERE); sys.argv = [a for a in sys.argv if not a.startswith('from=')]
+    cmd, jf = sys.argv[1], sys.argv[2]; frm = next((a[5:] for a in sys.argv if a.startswith('from=')), HERE); only = next((a[5:].split(',') for a in sys.argv if a.startswith('only=')), None); sys.argv = [a for a in sys.argv if not a.startswith(('from=', 'only='))]
     if cmd == 'look':
         bad = 0
         for name in sys.argv[2:]: l, a = look(read(f'{HERE}/{name}.glb')); bad += l + a; print(f'{name:24} under the knee on something else: {l:4}   over the hip with the thigh: {a:4}')
@@ -199,5 +266,6 @@ if __name__ == '__main__':
     elif cmd == 'skin':
         Z = np.load(sys.argv[3]); to = sys.argv[4] if len(sys.argv) > 4 else HERE; names = [str(n) for n in Z['names']]
         for name, J in json.load(open(jf)).items():
+            if only and name not in only: continue
             m = read(f'{frm}/{name}.glb'); X = {k: np.array(v) for k, v in J.items()}; i4, w4 = weights(m, X, Z['V_' + name].astype(float), Z['F'], Z['W'].astype(float), names); write(m, X, i4, w4, f'{to}/{name}.glb')
             held = np.bincount(i4.ravel(), w4.ravel() / 255., len(m['names'])); print(f"{name:24} " + ' '.join(f"{n} {h:.0f}" for n, h in zip(m['names'], held) if not n.startswith('sk')))

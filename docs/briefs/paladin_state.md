@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | What round 10 called a must | every point worked on (table below). No critic has seen a cure |
-| Stowed at peace (mace on the hip, shield on the back) | **not yet**: being built right now |
+| Stowed at peace (mace on the hip, shield on the back) | built, tested in 109 ways of being dressed, seen in the game; judged for the first time in round 11 |
 | All body tests on the finished man | **not yet**. The last reading, before the stowing, is under "Tested" |
 | Before and after shown to the owner, as he is now | **not yet** |
 | Round 11 | **not yet** |
@@ -17,7 +17,7 @@
 Whatever waits for a result is marked with these two words in bold, here, in `STATUS.md`, `HANDOFF.md` (10.2c), `STYLE_DIRECTIVE.md`, `ENGINE.md` and `style/gear.md`: `grep -rn "[*]not yet[*]" docs` finds every place.
 
 ## What there is
-- **One man, one pack.** Every stand, step, blow, fall, skill and sign of the Paladin in a fight is cut from the recordings of *Pro Sword and Shield*. No recording from any other pack is left in it. They lie in a set of his own, `assets/motion/paladin.bin`, fitted to his body. (For the time of peace, with free hands, recordings from other packs are being fitted; which ones: **not yet**.)
+- **One man, one pack.** Every stand, step, blow, fall, skill and sign of the Paladin in a fight is cut from the recordings of *Pro Sword and Shield*. No recording from any other pack is left in it. They lie in a set of his own, `assets/motion/paladin.bin`, fitted to his body. For the time of peace, with free hands, that pack has nothing; there he goes by `rest` (Pro Longbow, unarmed idle 01), `rest2` (Pro Melee Axe, unarmed idle looking), `stroll` and `jog` (Action Adventure, walking and running), `stroll-b` (Pro Melee Axe, unarmed walk back), `stroll-l` and `stroll-r` (Locomotion, strafe walking). They lie in the same set. `overback` and `overback2` (a hand to the back, a hand over the shoulder) lie there unused, for the next hero who carries something on his back.
 - **His skeleton** was put right in all nine suits: joints in the middle of the limbs they turn, left and right alike, spine and chest where a back bends. The skin was hung on it anew, twice: the second time after round 10. Three suits (Pilgrim, Dawnguard, Candlemartyr) have breeches under the coat, 420 triangles.
 - **His own file** `src/anim/own/paladin.js` was written from an empty page. The old one is in git before commit 7ce6927.
 - **Before and after**, side by side in two armouries, same move, same camera, same moment: `node tools/review/compare.mjs`, then http://localhost:8131.
@@ -119,10 +119,32 @@ The rig's new ones act only for those who ask for them; `keep` and `gait.carry` 
 | `live: [from, to, strength]` | `U()` in his file | a held pose sinks, breathes and strains |
 
 ## At peace: stowed
-The owner: "Make sure when he's not in combat, he's stowing his weapon on his hip and his shield on his back." The rule for everybody is in [`gear.md`](../style/gear.md) ("Stowed"), what it asks of the stand in [`posing.md`](../style/posing.md) ("At peace"). He is the first; it is being built right now.
+The owner: "Make sure when he's not in combat, he's stowing his weapon on his hip and his shield on his back." The rule for everybody is in [`gear.md`](../style/gear.md) ("Stowed"), what it asks of the stand in [`posing.md`](../style/posing.md) ("At peace"). He is the first.
 
-- How it is built, and the words for the next hero: **not yet**.
-- A test for what is stowed: **not yet**. `door.mjs`, `inside.mjs`, `hafts.mjs` and `poses.mjs` measure what is **in the hand**; none of them sees a mace in the thigh or a shield in the cloak.
+**Two ways of being, one man.** `peace` in the hero's file is a second set of everything that says how he stands and goes: `stance`, `poise`, `gait`, `moves` (recordings of their own). The rig holds both and changes from one to the other (`change()` in `rig.js`) in one of three ways: under a deed (`stow`, `fetch`: the deed hides it), at once (`now`: nobody has looked yet), or in haste (any other deed is played while he is at peace: weapon and shield are in his hands within a tenth of a second, the body melts over in three tenths). The same foot is ahead in both, so nobody sees the change in the step.
+
+**The words, for the next hero:**
+
+| Word | Where | What it does |
+|---|---|---|
+| `peace: { stance, poise, gait, moves }` | his file | how he stands and goes with free hands. What is not named stays as in the fight |
+| `peace.hip: { at: [y, z], way: [y, z] }` | his file | where the grip hangs, seen from the bone of the hips, and which way the haft goes from there. How far out it hangs nobody writes: it is reckoned from the clothes |
+| `peace.back: { y, roll }` | his file | how far below the chest's own point the middle of the shield hangs, and how far its foot swings to his right. Distance and pitch are reckoned |
+| `turns: t` | a clip | at that second the body underneath goes over into the other way of being. A clip without it, played at peace, means haste |
+| `stows: { R: [from, to], L: [from, to] }` | a clip | from when to when each thing goes from the hand to its place |
+| `fetches: { … }` | a clip | the same, back into the hand |
+| `null` for a channel in a key; `rec(t, 'L', 'R')` in `kit.js` | any clip | until then the limb belongs to the recording, and goes over on the way to the next key that names it. Without it the first key of an arm holds from the first moment, however late it stands |
+
+**When he does it** (`wary()` in `hero.js`): he takes them up when somebody awake is within 16 m or asleep within 14, when a guardian stands, or when he strikes; he puts them away 2.5 seconds after the last blow, with nobody near for half a second. In Herrington Hollow and in the hall always. On the doll in the bag he keeps them in his hands: there one looks at the gear.
+
+**What is reckoned** (`hip()` and `back()` in `arms.js`), for whatever he wears at that moment and once for each change of clothes: every point of the cloth beside the haft pushes it outwards, and what goes with the thigh counts wherever the thigh may swing it; every point of the back under the boards pushes the shield off, with more room for coat tails (they blow about), for shoulders (they roll) and for a head thrown back; its foot may stand off, its head may not; a helmet that reaches back sends it lower down. Both hang on straps: they come a little after the body.
+
+**The hand on the mace.** The left hand lies on the grip while he stands, walks and runs. It is not only fine to look at: hanging free, the arm swung through the haft at every step, in every suit.
+
+**The test:** `node tools/tests/stowed.mjs` (16 seconds, no browser): nine suits with every mace and every shield, and 28 mixtures with other heroes' armour; standing, walking, running; how fast he draws and whether a blow finds his hand empty. In the game, three lands, 450 seconds: 562 blows, none with the mace anywhere but in his hand.
+
+**What it taught.** The bone that is drawn is not always where the rig says: a hand that turns very fast is held back for some frames, so whatever hangs on another bone and is moved by the hand must ask the drawn bone. And a heel kicked up behind him is behind the shield, not in it: only a leg that goes from one side of the boards to the other goes through them.
+
 - To be looked at: from behind and from both sides, standing, walking, running and in the turn; all nine suits (the cloak of the Pilgrim lies where the shield goes); every shield he can carry; the way from the hand to the hip and back; and a foe who comes suddenly: the first blow may not wait.
 
 ## Tested

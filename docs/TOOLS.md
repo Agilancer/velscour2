@@ -71,7 +71,7 @@ The game's bodies without a browser: node builds a whole hero, skeleton, weapons
 
 ```text
 The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
-  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
@@ -589,8 +589,9 @@ Why the hero dies: plays a place alone and prints, for every death, the last sec
 ### `tools/tests/inside.mjs`
 
 ```text
-Does what a hero holds run through his own body? The haft as a line from end to end against the bones as rounded sticks: the arm that holds it, trunk, head, thighs. Every blow, deed, skill and sign of every hero, 60 pictures a second, no browser, half a minute.
-  node tools/tests/inside.mjs [heroes] [v=1: the worst of each] [at=.05: how many seconds are allowed]
+Does what a hero holds run through his own body? The haft as a line from end to end against the bones as rounded sticks: the arm that holds it, trunk, head, thighs. Every clip he has (getting up and dying too), every skill and sign and the way home after it, standing, walking and running, 60 pictures a second, no browser, a quarter of a minute for all twenty.
+  node tools/tests/inside.mjs [heroes] [v=1: all of them, not the worst five] [at=.05: how many seconds are allowed]          the shield on the other arm: door.mjs
+Not judged: what is no longer in the hand. The dying let go of it (where it falls: fallen.mjs), a throw sends it off (`gone`), and whoever puts it away has it on his hip.
 ```
 
 ### `tools/tests/lib.js`
@@ -754,6 +755,13 @@ Things that break, in the game itself: a finger breaks what it touches, at once;
 Which steps of the game take too long, and who in them: node tools/tests/spike.js <class> <seconds> <level>     (measure on a machine that does nothing else)
 ```
 
+### `tools/tests/stowed.mjs`
+
+```text
+What is put away, does it hang where it should? A hero whose weapon hangs at the hip and whose shield hangs on the back when nobody is about (own/<class>.js, peace), in every suit, with every weapon and every shield he can carry and in mixed suits, while he stands, walks and runs. No browser, about half a minute.
+  node tools/tests/stowed.mjs [heroes] [v=1: say every one]        IN HIM: the haft lies more than 2 cm under cloth or steel; THROUGH: something of him comes more than 3 cm out of the front of the shield (8 cm where he wears another class's armour: a chest piece with nine fox tails on its back leaves no room for any shield); OFF: the shield hangs more than 9 cm off his back; ARM: his own arm goes through the haft; SHIELD: the haft goes through the shield; GOES BY: how the change is made is wrong (a blow finds his hand empty, or he never comes to rest)
+```
+
 ### `tools/tests/strewn.mjs`
 
 ```text
@@ -811,9 +819,13 @@ The Flayed God must be sound: baked as drawn, all of one piece, every word of it
 ### `tools/tests/twins.mjs`
 
 ```text
-Do two skills of one hero end in the same picture? unique.mjs compares what is written down; this plays every skill without a browser and compares what is SEEN from the hit on (0 to .32 s after it):
-where head, chest, hips, elbows, hands, knees, feet and the far end of the weapon are, seen from the hero. Printed: the pairs nearer than `lim` centimetres to each other, the nearest first.
-  node tools/tests/twins.mjs [necromancer wizard ...] [lim=11] [clips=1: the blows and the common deeds too]      about 3 s a hero, four at a time
+Do two deeds of one hero end in the same picture? unique.mjs compares what is written down; this plays every deed without a browser and compares what is SEEN from the hit on (0 to .32 s after it):
+where head, chest, hips, elbows, hands, knees, feet and the far end of the weapon are, seen from the hero. Every deed against every other one: plain blows, common deeds, skills with all their variants, signature and great stroke.
+The hit is written down by hand and often a little beside the stroke, so one of the two may begin up to .12 s later; but then only while both are far from the stand (twice `lim`): on the way home everybody is alike.
+Printed: the pairs nearer than `lim` centimetres to each other, the nearest first; those are doubles, and the test fails. Only told: relatives (variants of one skill, the three plain blows), and which poses are nearest at the blow itself.
+  node tools/tests/twins.mjs [necromancer wizard ...] [lim=14] [v=1: the nearly alike too (4 cm more), and for every deed the pose at the blow that is nearest to its own]      about 2 s a hero, four at a time
+Why 14: of the pairs three critics called doubles in the Paladin of round 10 (3b68d6c) and wanted cured, the farthest lies at 13.3 (Guardian Angel = great stroke) and the first at 3.5 (signature = third swing); at 17 begin those where half the picture is another one (Crusade = Beacon of Valor: both hold the mace up).
+Not seen: the later blows of a chain (only its first hit; the later ones are told of at the blow itself), which way a shield, a book or a jar in the left hand is turned (only where the hand is), and whether two heroes are alike.
 ```
 
 ### `tools/tests/unique.mjs`
@@ -1695,6 +1707,8 @@ the ribs, a blow that met in the middle passes to one side. And a recorded fight
   gaze     the nose is not lower than `gaze` degrees under the horizon (a soft limit)
   hands    each hand goes where it was AGAINST THE BREASTBONE (not against its shoulder) when it is in front of the body, and keeps its distance from the shoulder when it is out to the side;
            a straight arm stays straight. `carry` lowers the hand that wears the shield by so many metres: his covers a man from chin to knee, the mannequin had a buckler's size in mind
+  clear    (left, right) a free hand hangs and swings no nearer to the middle of the breast than so many metres: past pouches, belt and coat; a little nearer where it swings forward
+  behind   a hand that goes behind his back goes round it: so many metres behind the line of the shoulders, not through coat and hood
   lift     the hips rise by this share of what they had sunk; not where he kneels, jumps or falls, and never further than the legs reach
 CLIPS changes any of these for single recordings: the first line that fits counts.
 ```

@@ -21,8 +21,10 @@ export const LATER = {
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
   gallows_oak: () => import('./gallows_oak/index.js'),
+  charcoal_camp: () => import('./charcoal_camp/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
   black_wood: () => import('./black_wood/index.js'),
+  labyrinth_green: () => import('./labyrinth_green/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */

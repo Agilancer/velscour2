@@ -364,7 +364,7 @@ def basket(T, c, rot, r=.55):
 @make
 def v_guests():
     """The guests. They were stuffed for the occasion and set down in the front row."""
-    T = Thing('v_guests', 54, sat=.92, light=1.10, blood=.12, out=1024, keeps=(.5, .26)); g = T.g; a, b = bale(T, (-.62, 0, 0), (0, 3, 0), (1.15, .46, .58), fuzz=18); T.again(a, b, (1.2, 0, .03), (0, 184, 0), about=(-.62, 0, 0))
+    T = Thing('v_guests', 54, sat=.86, light=1.0, blood=.12, look=HUSHED, out=1024, keeps=(.5, .26)); g = T.g; a, b = bale(T, (-.62, 0, 0), (0, 3, 0), (1.15, .46, .58), fuzz=18); T.again(a, b, (1.2, 0, .03), (0, 184, 0), about=(-.62, 0, 0))
     for i, (x, dress, hd, st) in enumerate(((-.78, 0, 'hat', 'dark'), (-.05, 1, 'cloth', 'blue'), (.72, 0, None, 'burlap'))): sitter(T, (x, .46, -.02), st, dress, hd, i)
     return T
 def sitter(T, p, stuff, dress, head, i):
@@ -414,6 +414,7 @@ def v_burnstook():
     corn(T, (-.30, -.02, .62), (-.22, .92, .34), .16, n=30, l=.15, foot=12); corn(T, (.62, .12, .46), (-.10, .20, .86), .15, n=24, l=.15, foot=10)      # two that it has not got to yet
     for i in range(60): a = g.uniform(0, TAU); y = g.uniform(.10, 1.02); r = .54 - .42 * y; p = np.array([math.sin(a) * r, y, math.cos(a) * r]); q = p + np.array([-math.sin(a) * .06, g.uniform(.10, .24), -math.cos(a) * .06]) + g.normal(0, .02, 3); T.spot(p, g.uniform(.006, .013), (1., .30, .05), 1, .6, q)
     T.spot((-.26, .9, .4), .16, (.018, .014, .012), .95, .95); V, F, U = lathe([(.02, .10), (.30, .075), (.55, .035), (.80, -.02)], 16); V[:, [0, 2]] *= (1 + .16 * nz(V * [1, 0, 1], 2.4, 7))[:, None]; V[16::17] = V[::17]; T.add((V, F, None), 'ash'); [T.spot((math.sin(a) * r, .05, math.cos(a) * r), .07, (.22, .215, .19), .7, .95) for a, r in ((.5, .6), (2.2, .66), (3.6, .6), (5., .68))]; return T
+HUSHED = (.150, .190, .265, .365, .46)          # how light the stuffed ones are painted: neither black nor white, so that what moves is louder than what only stands there
 def scare(T, sex, seed, arms=(.05, -.05), tilt=0., pole=True, hatted=True, at=None, x=0.):
     """A scarecrow that is only that: the clothes of somebody, on a cross."""
     from wear import garb, sackface; from folk import joints, hat; g = T.g; at = at or joints(1.86, 1.0, 1.1, 1.0, .04); n0 = len(T.P); s0 = len(T.spots); at = {b: np.array(v, float) for b, v in at.items()}
@@ -424,7 +425,7 @@ def scare(T, sex, seed, arms=(.05, -.05), tilt=0., pole=True, hatted=True, at=No
     shirt = T.P[a]
     if sex == 'm': coat(T, at, 'weeds', long=.50, open_=.16, r=(.225, .235), body=(shirt['V'], shirt['F']), torn=.55, seed=seed, flare=1.45, tris=1000, nu=26, nv=16, frames=24, collar=False)
     else: skirt_of(T, at, 'blue', seed, 900, r=.20, flare=1.75)
-    girded(T, [w for w in T.P[a:] if w['stuff'] in ('burlap', 'linen', 'blue', 'weeds')][:3], (0, 1.09, 0), (0, 1, .04), turns=2.2, w=.013, tail=.22, n=18)
+    from wear import belted; belted(T, [w for w in T.P[a:] if w['stuff'] in ('burlap', 'linen', 'blue', 'weeds')][:3], (0, 1.09, 0), (0, 1, .04), turns=2.2, w=.0125, tight=.08, tail=.22)
     for q in 'LR': d = unit(at['hand' + q] - at['fore' + q]); T.straw(at['hand' + q] - d * .05, d + [0, -.15, 0], 18, .26, .011, open_=.33, droop=.45, r=.03); sex == 'm' and T.straw(at['foot' + q] + [0, .05, 0], (0, -1, 0), 14, .22, .011, open_=.35, r=.03)
     T.straw(at['neck'] + [0, .02, .03], (0, 1, .2), 16, .17, .010, open_=.85, droop=.7, r=.04); c = at['head'] + [0, .055, .02]; R = turn(((14, -8, 0), (18, 10, 0))[sex == 'f']).T if 0 else turn((16 if sex == 'm' else 12, -10 if seed % 2 else 14, 9 if seed % 3 else -12)).T; p = lambda x_, y, z: c + np.array([x_, y, z]) @ R * 1.06
     ask = sackface(T, p, 1.06, holes=((.034, .006, .098, .018), (-.035, .000, .098, .022)), stuff='sack', seed=seed, tris=640, bone=None); [T.spot(p(s * .034, .0, .074), .021, (.028, .018, .014), 1, .95) for s in (-1, 1)]; P = [ask(p(x_, -.052 - .016 * (1 - (x_ / .05) ** 2) * (1 if sex == 'm' else -1), .16))[0] for x_ in np.linspace(-.05, .05, 6)]; T.spot(P[0], .007, (.05, .03, .02), .9, .9, P[2]); T.spot(P[2], .007, (.05, .03, .02), .9, .9, P[5]); T.stitches(P, ask, 6, .034, .004)
@@ -441,9 +442,9 @@ def skirt_of(T, at, stuff, seed, tris=1400, long=.86, r=.17, flare=2.1, bone=Non
         for i in range(nu + 1): t, a = j / nv, i / nu * TAU; q = r * (1 + (flare - 1) * t ** .8) * (1 + .05 * math.sin(a * 7 + seed) * t) + bump * max(0, -math.cos(a)) * math.sin(min(1, t * 3) * 1.57); V.append((hp[0] + math.sin(a) * q * k, hp[1] + top * k - long * k * t, hp[2] + math.cos(a) * q * .86 * k)); U.append((a * r * 1.6, t * long))
     V, U = np.array(V), np.array(U); F = grid(None, nu, nv); W = np.concatenate([V[:0], V]); w = np.arange(len(V)); w[nu::nu + 1] = w[::nu + 1]; F = w[F]; row = np.repeat(np.arange(nv + 1), nu + 1) / nv; V = fall(V, F, np.where(row < .08, 1., .16 - .12 * row), [], frames, stiff=8, heavy=.3, bend=.2, wind=wind); V[nu::nu + 1] = V[::nu + 1]; ii = np.tile(np.arange(nu + 1), nv + 1) / nu; e = 1 - torn * (.4 + .6 * nz(np.column_stack([np.cos(ii * TAU) * 1.6, np.sin(ii * TAU) * 1.6, ii * 0 + seed]), 1.4, seed)) * (.35 + .65 * np.sin(ii * 41) ** 2); u, f = hem(V, F, row <= np.maximum(e, .4)); v, uv = V[u], U[u]; n = normals(v, f); a, b = thin(v, f, tris // (2 if T.r.get('body') else 1)); from mathutils.kdtree import KDTree; K = KDTree(len(v)); [K.insert(Vector(p), i) for i, p in enumerate(v)]; K.balance(); uv = uv[[K.find(Vector(p))[1] for p in a]]; T.add((a, b, uv), stuff, fine=(v, n), bone=bone); T.r.get('body') and T.add((a - normals(a, b) * .006, b[:, ::-1], uv), stuff, bone=bone)
 @make
-def v_scare_m(): T = Thing('v_scare_m', 57, sat=.92, light=1.10, blood=.12, keeps=(.55, .3)); scare(T, 'm', 4); return T
+def v_scare_m(): T = Thing('v_scare_m', 57, sat=.86, light=1.0, blood=.12, look=HUSHED, keeps=(.55, .3)); scare(T, 'm', 4); return T
 @make
-def v_scare_f(): T = Thing('v_scare_f', 58, sat=.92, light=1.12, blood=.12, keeps=(.55, .3)); scare(T, 'f', 9); return T
+def v_scare_f(): T = Thing('v_scare_f', 58, sat=.86, light=1.0, blood=.12, look=HUSHED, keeps=(.55, .3)); scare(T, 'f', 9); return T
 @make
 def v_wheat_b():
     """Corn that something has lain down in, and poppies where it lay."""
@@ -481,7 +482,7 @@ def v_creel():
 @make
 def v_couple():
     """Hand in hand. It took four nails."""
-    T = Thing('v_couple', 63, sat=.92, light=1.08, blood=.12, out=1024, keeps=(.55, .3)); scare(T, 'm', 14, x=-.80); scare(T, 'f', 21, x=.80); T.coil((0, 1.535, -.12), (1, 0, 0), .062, 4, .014)
+    T = Thing('v_couple', 63, sat=.86, light=1.0, blood=.12, look=HUSHED, out=1024, keeps=(.55, .3)); scare(T, 'm', 14, x=-.80); scare(T, 'f', 21, x=.80); T.coil((0, 1.535, -.12), (1, 0, 0), .062, 4, .014)
     for x, y in ((-.12, .02), (.10, -.03), (-.04, -.05), (.14, .04)): T.add(tube([(x, 1.535 + y, -.10), (x + .01, 1.54 + y, .02), (x + .012, 1.542 + y, .024)], [.007, .006, .014], 6), 'rust')
     T.spot((0, 1.54, -.08), .11, (.193, .017, .005), .9, .5, (.02, 1.50, -.05)); return T
 def frame(u, h=(.3, .2, 1.)): u = unit(u); s = unit(np.cross(u, h if abs(unit(h) @ u) < .95 else (1., 0, .1))); return u, s, np.cross(u, s)
@@ -516,6 +517,18 @@ def v_ash():
     for i in range(18): a, r = g.uniform(0, TAU), g.uniform(.10, .60); c, n = ask((math.sin(a) * r, .2, math.cos(a) * r)); d = unit(n + g.normal(0, .5, 3)); T.add(tube([c - d * .02, c + d * g.uniform(.05, .15)], [.008, .003], 4), 'coal')
     for i in range(5): a, r = g.uniform(0, TAU), g.uniform(.2, .55); c, n = ask((math.sin(a) * r, .2, math.cos(a) * r)); q = g.uniform(0, TAU); d = np.array([math.cos(q), .1, math.sin(q)]); T.add(tube([c - d * .12, c - d * .09, c + d * .09, c + d * .12], [.019, .010, .010, .020], 5), 'oldbone')
     c, n = ask((.16, .2, .10)); skull(T, c + [0, .02, 0], .10, (20, 40, -24), jaw=False, stuff='oldbone', tris=300); return T
+@make
+def v_stub():
+    """What the scythe leaves: a hand's breadth of hollow stalk, three rows of it, leaning the way they were cut. kit.js sets it on the rows that are painted on the ground."""
+    T = Thing('v_stub', 77, sat=.86, light=1.32, blood=.04, out=256, keeps=(.75, .55)); g = T.g; V, F, I = [], [], []
+    for z in (-.46, 0, .46):
+        for i in range(12):
+            if g.random() < .16: continue
+            x = -.60 + 1.2 * (i + g.uniform(-.35, .35)) / 11; c = np.array([x, -.01, z + g.normal(0, .035)]); h = g.uniform(.05, .115); d = np.array([g.normal(.10, .16), 1, g.normal(.24, .16)]); r = g.uniform(.0095, .0145); a0 = g.uniform(0, TAU); j = len(V)
+            for y in (0, 1): V += [c + d * h * y + np.array([math.cos(a0 + k * TAU / 4) * r, (y * k % 2) * .010, math.sin(a0 + k * TAU / 4) * r]) for k in range(4)]
+            F += [t for k in range(4) for m in ((k + 1) % 4,) for t in ((j + k, j + 4 + k, j + m), (j + m, j + 4 + k, j + 4 + m))]; I += [(j + 4, j + 6, j + 5), (j + 4, j + 7, j + 6)]
+            if g.random() < .5: e = len(V); q = g.uniform(0, TAU); b = np.array([math.cos(q), 0, math.sin(q)]); V += [c + UP * .014, c + b * .012 + UP * .02 + [0, .006, 0], c + b * g.uniform(.10, .20) + UP * .012]; F += [(e, e + 1, e + 2), (e, e + 2, e + 1)]
+    V = np.array(V); T.add((V, np.array(F), None), 'stalk'); T.add((V.copy(), np.array(I), None), 'ends'); return T
 @make
 def v_wisp():
     """Straw that fell off the last cart: a handful, some ears in it, and nobody bent down for them."""
@@ -677,7 +690,7 @@ def v_maypole():
     for s, st in ((0, 'linen'), (math.pi, 'oxblood')): P = np.array([(math.sin(a + s) * r, y, math.cos(a + s) * r) for a, r, y in zip(np.linspace(0, TAU * 7, 64), np.linspace(.156, .108, 64), np.linspace(.5, 5.4, 64))]); d = np.array([0, .085, 0]); V = np.concatenate([np.stack([p - d, p + d]) for p in P]); F = np.array([t for i in range(63) for t in ((2 * i, 2 * i + 2, 2 * i + 1), (2 * i + 1, 2 * i + 2, 2 * i + 3))]); c = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]); T.add((V, F if c @ (V[0] * [1, 0, 1]) > 0 else F[:, ::-1], np.column_stack([np.repeat(np.arange(64) * .16, 2), np.tile([0, .17], 64)])), st)
     n0 = len(T.P); wheel(T, (.02, 5.42, 0), .88, (90, 0, 0), 8, 1); garland(T, [(.02 + math.sin(a) * .94, 5.42, math.cos(a) * .94) for a in np.linspace(0, TAU, 17)], .115, 64, .24, every=6)
     for i in range(7):                                                      # one ribbon for each of the seven that stand round it (kit.js puts them on the same circle)
-        a = 2.2 + i * TAU / 7; e = np.array([math.cos(a), 0, math.sin(a)]); p = e * .96 + [0, 5.34, 0]; q = e * 2.52 + [0, 1.62, 0]; m = p + (q - p) * .5 + [0, -.42, 0] + np.array([-e[2], 0, e[0]]) * g.uniform(-.2, .2); ribbon(T, [p, p + (m - p) * .5 + [0, -.05, 0], m, m + (q - m) * .5 + [0, -.10, 0], q], .115, 'linen' if i % 2 else 'oxblood', .35); w = np.array([-e[2], 0, e[0]]); T.add(tube([q + w * math.sin(b) * .13 + e * (1 - math.cos(b)) * .13 - UP * .02 for b in np.linspace(0, TAU, 13)], .020, 5), 'linen' if i % 2 else 'oxblood')
+        a = 2.2 + i * TAU / 7; e = np.array([math.cos(a), 0, math.sin(a)]); p = e * .96 + [0, 5.34, 0]; w = np.array([-e[2], 0, e[0]]); q = e * 2.755 + w * .80 + [0, 1.555, 0]; m = p + (q - p) * .5 + [0, -.42, 0] + np.array([-e[2], 0, e[0]]) * g.uniform(-.2, .2); ribbon(T, [p, p + (m - p) * .5 + [0, -.05, 0], m, m + (q - m) * .5 + [0, -.10, 0], q], .125, 'linen' if i % 2 else 'oxblood', .10); [T.add(tube([q + UP * (math.sin(b) * .062 + .02) + e * math.cos(b) * .062 + w * (.018 * k_ + .006 * b) for b in np.linspace(0, TAU, 11)], .015, 5), 'linen' if i % 2 else 'oxblood') for k_ in (-1, 1)]          # and it is knotted round a wrist
     corn(T, (.02, H - .75, 0), (.02, H + .62, 0), .24, n=56, l=.34, foot=20, fat=1.1)
     for i in range(4): a = i * TAU / 4 + .5; e = np.array([math.sin(a), 0, math.cos(a)]); T.rope([e * .60 + [0, 5.36, 0], e * .62 + [0, 4.92, 0]], .012, n=5, k=1); skull(T, e * .62 + [0, 4.80, 0], .13, (14, math.degrees(a), g.uniform(-14, 14)), tris=360)
     V, F, U = lathe([(.18, .34), (.42, .26), (.78, .10), (1.10, -.04)], 16); V[:, [0, 2]] *= (1 + .16 * nz(V * [1, 0, 1], 2, 7))[:, None]; V[16::17] = V[::17]; T.add((V, F, None), 'chaffed'); [T.spot((math.sin(a) * .15, y, math.cos(a) * .15), .10, (.210, .020, .006), .8, .86, (math.sin(a) * .17, y - l, math.cos(a) * .17)) for a, y, l in ((.3, 1.7, 1.2), (1.2, 1.3, .9), (5.6, 1.5, 1.2))]; T.spot((.1, .3, .3), .30, (.210, .020, .006), .8, .8); return T

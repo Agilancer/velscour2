@@ -1,4 +1,4 @@
-import { fall, O3, deed, late } from './kit.js';
+import { fall, O3, deed, late, poise } from './kit.js';
 import { aloft } from './line.js';
 
 // arcane_sorcerer: he conducts: chin up, chest out, feet like a dancer's; one long line from the orb held high on the left to the wand held low on the right, and every spell turns that line over
@@ -7,6 +7,8 @@ const AS = { aL: [.93, -.36, .06], fL: [.80, .26, .54], hL: [0, .5, .8], aR: [.5
 const AF = { hips: [0, -18, 3], spine: [-4, -2, 0], chest: [-6, 2, -5], look: [-9, 0, 0], root: [.01, .01, -.02], kL: [-.03, 0, .12], kR: [-.01, 0, -.05], aL: [.83, -.38, .40], fL: [.62, .32, .72], hL: [-.20, .63, .67], aR: [.58, -.79, -.19], fR: [.76, -.47, .45], hR: [.88, -.27, .39] };
 const af = aloft(AF, { hips: [0, 1.310, -.019], L: { h: [.152, 1.182, -.019], f: [.259, .193, .006] }, R: { h: [-.152, 1.182, -.019], f: [-.259, .193, -.006] } }, {}, true);
 export default {
+  // light on one leg, the shoulder of the hand that leads comes forward
+  poise: poise(8.4, { root: [-.17, 0, -.05], hips: [2, -4, -13], spine: [4, 2, 6], chest: [2, 11, 13], neck: [-3, -3, 0], head: [-4, -6, -9], kL: [.06, 0, .06] }, { root: [-.11, .006, -.02], hips: [1, -2, -9], chest: [1, 8, 9], head: [-6, 8, -3] }),
   stance: { ...AS, hips: [0, -18, 3], spine: [-4, -2, 0], chest: [-6, 2, -5], neck: [0, 6, 0], head: [0, 12, 2], kL: [-.03, 0, .12], kR: [-.01, 0, -.05], root: [.01, .01, -.02] },
   runPose: { aR: [.62, -.64, -.46], fR: [.56, -.78, -.28], hR: [.54, -.06, -.84], aL: [.92, -.38, .06], fL: [.80, .10, .59], chest: [2, 0, 0] },
   gait: { step: 1.0, carry: { L: [5, 8], R: [13, 16], turn: [22, 7], late: .09 }, walk: 2.2, lean: -2, runLean: 10, bob: 1.1, twist: .6, weave: .02, armSwing: .08 },

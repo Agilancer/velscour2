@@ -1,4 +1,4 @@
-import { act, hit, cast, late } from './kit.js';
+import { act, hit, cast, late, poise } from './kit.js';
 import { aloft, on, plain, stand } from './line.js';
 
 // ---- The totem master: a heavy priest with a tree for a third leg. He leans on the pole, back round, the idol held up so that it looks at you before he does; he stamps, mows and fells like a woodsman and never waves a wand.
@@ -14,6 +14,9 @@ const PLANT = { aR: S.aR, fR: S.fR, hR: S.hR }, STAND = { aR: [.50, -.20, .84], 
   SQUAT = { root: [0, -.42, .02], hips: [16, -12, 0], spine: [30, 4, 0], chest: [14, 4, 0] }, ERECT = { root: [0, -.02, .06], hips: [-6, -10, 0], spine: [0, 4, 0], chest: [-12, 4, 0] }, KNEEL = { root: [0, -.60, .08], kL: [.10, 0, .42], kR: [.14, .08, -.28], hips: [12, -14, 0], spine: [28, 6, 0], chest: [16, 6, 0] };
 
 export default {
+  // the pole carries a third of him
+  soft: .36,          // no deed gives the body back to the stand faster than this
+  poise: poise(10.2, { root: [-.13, -.01, .03], hips: [0, -4, -7], spine: [0, 0, 2], chest: [-2, 3, 7], neck: [-2, 0, 0], head: [-4, 0, -9], kL: [.06, 0, .05], aL: [.40, -.91, .10], fL: [.42, .70, .58] }, { root: [-.07, -.03, 0], hips: [0, -2, -4], chest: [1, 6, 4], head: [-3, -10, -3] }, null, .36),
   stance: stand(S, true),
   runPose: { aR: [.62, -.70, .34], fR: [.10, .30, .95], hR: [.12, .90, .42], aL: [.60, -.72, .24], fL: [-.18, .10, .98], hL: [0, .9, .44] },
   gait: { step: 1.02, leap: 1.06, carry: { L: [8, 12], R: [7, 9], turn: [10, 7], late: .09, nod: [2, 2] }, armSwing: .10, twist: .8, sway: 1.6, lean: 4, runLean: 13 }, moves: { idle: ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], walk: { f: 'axe/unarmed-walk-forward', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { hips: [.88, 0, 0], spine: [.8, .4, .5], chest: [.8, .3, .5], neck: [.8, .5, .4], head: [.6, .5, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: 1, left: 1 }, rest: .8 },
@@ -178,19 +181,21 @@ export default {
       [1.12, { root: [-.05, -.16, -.22], kL: [.08, 0, .20, 0], kR: [.16, 0, -.40, 0], hips: [-4, -22, 0], spine: [2, 2, 0], chest: [-10, 2, 0], look: [-40, 10, 0], aR: [.60, -.50, .62], fR: [.20, -.20, .96], hR: [.06, .99, .10], aL: [.50, -.10, .86], fL: [.20, .60, .77], hL: [0, .96, .2] }],
       [1.28, { root: [-.03, -.24, -.10], kL: [.08, 0, .20], kR: [.16, 0, -.40], hips: [4, -20, -2], spine: [12, 6, 2], chest: [2, 8, 2], look: [-4, 6, -8], aR: [.52, -.68, .50], fR: [.16, -.44, .88], hR: [.08, .98, -.10], aL: [.46, -.66, .60], fL: [-.12, .40, .90], hL: [0, 1, .06] }],
       [1.40, { kR: [.14, .07, -.28, 0] }]], { full: true }),
-    // the floor has a mouth and he shows it how: the tree is the upper jaw and the little god the lower. He gapes, further than he is made for, till the tree hangs behind his neck; and bites, over a long leg, with a leap, till wood knocks on wood a hand above the stones. Then he chews, half as wide and from the other side, and shakes his head with it
-    great: A(1.78, [[.22, 'whoosh'], [.64, 'whoosh'], [.76, 'cast'], [1.12, 'whoosh']], [
-      [.16, { root: [.02, -.40, .10], kL: [.06, 0, .24], hips: [18, -8, 0], spine: [26, 4, 0], chest: [12, 4, 0], look: [12, 0, 0], aR: [.64, -.44, .62], fR: [.30, -.10, .95], hR: [.06, .90, .44], aL: [.40, -.70, .60], fL: [-.10, -.20, .97], hL: [0, .98, .2] }],
-      [.38, { root: [-.04, -.16, -.22], kL: [.06, 0, .30], kR: [.16, 0, -.34], hips: [-12, -26, 0], spine: [-8, 2, 0], chest: [-18, -4, 0], look: [-24, 10, 0], aR: [.66, .66, .20], fR: [.40, .90, -.14], hR: [.10, .70, -.70], aL: [.34, -.70, .62], fL: [.04, -.72, .70], hL: [0, .7, .7] }],
-      [.60, { still: 1, root: [-.05, -.34, -.34], kL: [.06, .10, .34], kR: [.16, 0, -.40], hips: [-16, -30, 0], spine: [-12, 2, 0], chest: [-24, -4, 0], look: [-34, 10, 0], aR: [.60, .78, .0], fR: [.40, .86, -.32], hR: [.10, .34, -.93] }],
-      [.68, { root: [-.01, .10, .10], kL: [.06, .30, .50], lR: [.10, -.86, -.40, 50], hips: [10, -20, 0], spine: [8, 2, 0], chest: [0, -2, 0], look: [-4, 4, 0], aR: [.56, .60, .56], fR: [.30, .76, .56], hR: [.06, .90, .40], aL: [.30, -.50, .80], fL: [.0, -.70, .70] }],
-      [.76, { root: [.0, -.60, .34], kL: [.10, 0, .86], kR: [.18, 0, -.50, 34], hips: [32, -16, 0], spine: [20, 4, 0], chest: [4, 4, 0], look: [-34, 0, 0], aR: [.44, -.44, .78], fR: [-.06, -.40, .91], hR: [-.34, -.10, .93], aL: [-.06, -.60, .80], fL: [-.56, -.30, .77], hL: [0, .97, .24] }, 'l'],
-      [.90, { still: 1, root: [.0, -.68, .40], hips: [38, -12, 4], look: [-40, 0, 8], kR: [.18, 0, -.50, 40] }],
-      [1.05, { still: 1, root: [-.04, -.38, .16], kR: [.18, 0, -.50, 24], hips: [12, -2, -4], spine: [8, 12, 0], chest: [-4, 14, -6], look: [-26, 20, 14], aR: [.40, .16, .90], fR: [.0, .56, .83], hR: [-.40, .86, .30], aL: [.60, -.74, .30], fL: [.30, -.66, .69] }],
-      [1.18, { still: 1, root: [.05, -.48, .26], kR: [.18, 0, -.50, 30], hips: [22, 4, 6], spine: [16, 6, 4], chest: [6, 2, 4], look: [-26, 12, -20], aR: [.12, -.30, .95], fR: [-.52, -.20, .83], hR: [-.50, -.12, .86], aL: [-.20, -.36, .91], fL: [-.70, -.14, .70], hL: [0, .97, .24] }],
-      [1.32, { kL: [.08, .08, .56], kR: [.18, 0, -.50, 10], aR: [.72, -.24, .65], fR: [.44, -.10, .89], hR: [-.10, .60, .79] }],
-      [1.46, { root: [-.02, -.30, .02], kL: [.07, .0, .26], kR: [.18, 0, -.50, 0], hips: [10, -18, -2], spine: [20, 6, 2], chest: [6, 8, 2], look: [-8, 4, 0], aR: [.54, -.46, .70], fR: [.14, -.10, .98], hR: [.06, .96, .20], aL: [.44, -.72, .52], fL: [-.18, .30, .93], hL: [0, 1, .06] }],
-      [1.62, { kR: [.15, .08, -.32, 0] }]], { full: true }),
+    // he fetches a cedar out of the ground and opens it like a book: down with bent knees and up on to his toes, till it stands; the sky does the splitting; and he has both fists in the crack before it has cooled, pole in the one and idol in the
+    // other, the brow against the wood, and tears it apart, arms out, breast out, one leg far behind, till both halves lie. Then he puts his own face where the others open their eyes, and shouts with them
+    great: A(1.78, [[.16, 'whoosh'], [.58, 'whoosh'], [.76, 'cast'], [1.02, 'whoosh']], [
+      [.11, { root: [.0, -.46, .06], kL: [.12, 0, .28], kR: [.16, 0, -.16], hips: [20, -8, 0], spine: [32, 2, 0], chest: [14, 2, 0], look: [16, 0, 0], aR: [.50, -.72, .48], fR: [.24, -.50, .83], hR: [.86, .42, .30], aL: [.40, -.80, .44], fL: [-.08, -.64, .76], hL: [0, .8, .6] }],
+      [.27, { root: [.0, .05, -.05], kL: [.10, 0, .26, 28], kR: [.13, 0, -.14, 28], hips: [-8, -4, 0], spine: [-2, 0, 0], chest: [-14, 0, 0], look: [-30, 0, 0], aR: [.50, .78, .38], fR: [.22, .94, .26], hR: [.16, .98, .08], aL: [.46, .82, .34], fL: [.20, .94, .26], hL: [0, .98, .2] }],
+      [.40, { still: 1, root: [.0, .02, -.10], hips: [-11, -4, 0], look: [-34, 0, 0] }],
+      [.50, { root: [.0, -.34, .24], kL: [.10, 0, .60], kR: [.15, 0, -.26, 16], hips: [14, -4, 0], spine: [15, 2, 0], chest: [4, 0, 0], look: [-4, 0, 0], aR: [.20, -.16, .97], fR: [-.14, .16, .98], hR: [.14, .98, .12], aL: [.36, -.22, .90], fL: [.10, .20, .97], hL: [0, .98, .2] }, 'i'],
+      [.58, { still: 1, root: [.0, -.42, .26], hips: [18, -4, 0], look: [0, 0, 0], aR: [.34, -.20, .92], aL: [.44, -.24, .87] }],
+      [.68, { kR: [.18, .05, -.40, 10] }],
+      [.76, { root: [.0, -.40, -.10], kL: [.12, 0, .60], kR: [.18, 0, -.52, 20], hips: [-4, -4, 0], spine: [2, 0, 0], chest: [-20, 0, 0], look: [-16, 0, 0], aR: [.94, .14, .32], fR: [.92, .24, .30], hR: [.44, .88, .16], aL: [.94, .14, .32], fL: [.92, .24, .30], hL: [.3, .94, .1] }, 'i'],
+      [.90, { still: 1, root: [.0, -.50, -.16], chest: [-28, 0, 0], look: [-22, 0, 0], aR: [.96, -.02, -.28], fR: [.95, .12, -.28], hR: [.56, .82, -.10], aL: [.96, -.02, -.28], fL: [.95, .12, -.28], hL: [.4, .9, 0] }],
+      [1.06, { root: [.0, -.44, .26], kR: [.18, 0, -.52, 34], hips: [20, -4, 0], spine: [18, 0, 0], chest: [-8, 0, 0], look: [-12, 0, 8], aR: [.90, -.26, -.36], fR: [.90, .06, -.42], hR: [.50, .86, -.10], aL: [.90, -.26, -.36], fL: [.88, .16, -.44] }],
+      [1.22, { still: 1, root: [-.03, -.50, .30], hips: [23, 6, -3], look: [-14, 8, -10] }],
+      [1.40, { root: [-.01, -.28, .08], kL: [.07, .08, .32], kR: [.18, 0, -.50, 16], hips: [12, -10, -2], spine: [22, 4, 2], chest: [6, 6, 2], look: [-4, 4, 0], aR: [.66, -.56, .50], fR: [.26, -.20, .94], hR: [.14, .98, .10], aL: [.60, -.70, .38], fL: [.10, .30, .95], hL: [0, 1, .06] }],
+      [1.56, { kL: [.06, 0, .20], kR: [.15, .08, -.34, 0] }]], { full: true }),
   },
   skills: {
     // he goes down on one knee by the pole and presses the little one into the earth with his flat weight; it does not want to; he leans on it again, and draws the hand away slowly, to see whether it stands

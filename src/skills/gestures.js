@@ -53,10 +53,10 @@ const FULL = ['paladin', 'ranger', 'necromancer', 'dragoon'];
 export const wordsOf = (cls) => (FULL.includes(cls) ? BOOK[cls] : (made['?' + cls] ||= { ...invent(cls), ...BOOK[cls] }));
 /** No deed ends as a statue: a beam strains against what it lets out (rig.js), and a gesture out of a skill book, which only says how it begins, goes home by itself. */
 const alive = (c, k, L, book) => { if (!c?.ev?.length || c.hold || c.loop || c.strain !== undefined || c.home !== undefined) return c; const t = Math.max(c.ev.at(-1)[0], k.kind === 'leap' ? (c.ev.find((e) => e[1] === 'jump')?.[0] || .1) + (L?.air || .5) : 0); if (k.kind === 'beam' && c.dur - t > .5) c.strain = t + .08; else if (book && k.kind !== 'whirl' && c.dur - t > .4) c.home = t + .28; return c; };
-/** The clips of a skill: chosen in the hero's own file, recorded, or those of its book; null when nobody has any. */
+/** The clips of a skill: chosen in the hero's own file (a clip, words, or { word, keys, dur, ... }: words with something laid on top), recorded, or those of its book; null when nobody has any. */
 export function gestureOf(cls, k, look, base) {
   const id = cls + ':' + k.id; if (id in made) return made[id]; if (PLAIN[cls] === k.name) { const C = HEROES[cls].clips, L = ['swing1', 'swing2', 'swing3'].map((n) => C[n]).filter(Boolean); if (L.length) return (made[id] = L); } const w = HEROES[cls].skills?.[k.name] || wordsOf(cls)?.[k.name]; const own = (look?.clips || (look?.clip ? [look.clip] : [])).map((c) => alive(c, k, look, true)); if (!w) return own.length ? own : null;
-  return (made[id] = [w].flat().map((g, i) => (g ? (typeof g === 'string' ? read(g, look?.air || .5, base) : alive(g, k, look)) : own[i % own.length])).filter(Boolean));
+  return (made[id] = [w].flat().map((g, i) => (g ? (typeof g === 'string' ? read(g, look?.air || .5, base) : g.word ? { ...read(g.word, look?.air || .5, base), ...g } : alive(g, k, look)) : own[i % own.length])).filter(Boolean));
 }
 /** The gesture of a class's two signs, `signature` or `great` (the great stroke): its own animator's (signs in anim/own/<class>.js), or the `clip` its book has for it; null when nobody has any. */
 export function signGesture(cls, which, look) { const id = cls + ':sign:' + which; if (id in made) return made[id]; const w = HEROES[cls].signs?.[which], k = { kind: 'aoe' }, c = typeof w === 'string' ? alive(read(w), k) : w || (look?.clip ? alive(look.clip, k, look, true) : null); return (made[id] = c); }

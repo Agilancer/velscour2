@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
 const SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
 const cache = new Map();
-let relief;                                                                    // assets/models/relief.json (tools/forge/relief.py): whose creases are drawn the other way up
+let relief, snips;                                                                    // assets/models/relief.json (tools/forge/relief.py): whose creases are drawn the other way up
 
 async function bitmap(blob, max) {
   const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
@@ -31,7 +31,8 @@ export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1, own = false } 
 async function read(url, maxTex, aniso, crease) {
   const few = maxTex && maxTex <= 512, cap = { base: maxTex, normal: few ? maxTex / crease : maxTex, orm: few ? maxTex / 2 : maxTex, emissive: maxTex / 2 };
   const at = url.lastIndexOf('/') + 1; relief ||= fetch(`${url.slice(0, at)}relief.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const [res, flips] = await Promise.all([fetch(url), relief]);
+  snips ||= fetch(`${url.slice(0, at)}snips.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));       // whose sleeve was baked on to his hip: the scraps between the two are left out (tools/tests/webs.mjs snip=1)
+  const [res, flips, cuts] = await Promise.all([fetch(url), relief, snips]);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   const buf = await res.arrayBuffer(), dv = new DataView(buf), n = dv.getUint32(12, true);
   const g = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), bin = 20 + n + 8;
@@ -50,6 +51,7 @@ async function read(url, maxTex, aniso, crease) {
   for (const k in A) geo.setAttribute(NAMES[k], attr(A[k]));
   const turn = flips[url.slice(at, -4)]; if (turn && turn[0] === buf.byteLength && geo.attributes.tangent) { const t = geo.attributes.tangent.array, f = (a, n) => { for (let i = a * 4 + 3, e = (a + n) * 4; i < e; i += 4) t[i] = -t[i]; }; if (turn.length < 2) f(0, t.length / 4); else for (let i = 1; i < turn.length; i += 2) f(turn[i], turn[i + 1]); }
   geo.setIndex(attr(prim.indices));
+  const cut = cuts[url.slice(at, -4)]; if (cut && cut[0] === buf.byteLength) { const I = geo.index.array, S = new Set(), key = (a, b, c) => (a < b && a < c ? a * 4294967296 + b * 65536 + c : b < c ? b * 4294967296 + c * 65536 + a : c * 4294967296 + a * 65536 + b); for (let i = 1; i < cut.length; i += 3) S.add(key(cut[i], cut[i + 1], cut[i + 2])); for (let i = 0; i < I.length; i += 3) if (S.has(key(I[i], I[i + 1], I[i + 2]))) I[i + 1] = I[i + 2] = I[i]; }
   const mn = g.accessors[A.POSITION].min, mx = g.accessors[A.POSITION].max;
   geo.boundingBox = new THREE.Box3(new THREE.Vector3(...mn), new THREE.Vector3(...mx)); geo.boundingSphere = geo.boundingBox.getBoundingSphere(new THREE.Sphere());
   const m = g.materials[0], ti = { base: m.pbrMetallicRoughness.baseColorTexture, normal: m.normalTexture, orm: m.occlusionTexture, emissive: m.emissiveTexture }, tex = {};

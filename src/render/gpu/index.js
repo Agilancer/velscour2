@@ -9,7 +9,7 @@ import * as T from 'three/webgpu';
 import * as tsl from 'three/tsl';
 import { node } from './lib.js';
 import { post } from './post.js';
-import { surface } from './surface.js';
+import { surface, lifted } from './surface.js';
 import { shade } from './shade.js';
 import { outline } from './outline.js';
 
@@ -23,4 +23,4 @@ export async function renderer(canvas) {
 /** What metal mirrors is taken from a ball of sky: the twin of the one in stage.js. */
 const sky = (M) => { const m = new T.NodeMaterial(); m.side = T.BackSide; const a = new T.Color(M.sky), b = new T.Color(M.ground); m.fragmentNode = tsl.vec4(tsl.mix(tsl.vec3(b.r, b.g, b.b).mul(.5), tsl.vec3(a.r, a.g, a.b).mul(1.5), tsl.smoothstep(-.15, .6, tsl.positionLocal.normalize().y)), 1); return m; };
 
-export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline };
+export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted };

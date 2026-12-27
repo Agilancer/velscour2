@@ -40,6 +40,7 @@ class App {
       if (document.hidden) { stop(); this.keep(); }
       else { this.resetTime = true; st.fit(); }
     });
+    if (st.gpu) st.R.onDeviceLost = () => { this.recovering = true; stop(); this.keep(); st.lost = true; this.notice('Graphics interrupted. Reload to go on.'); };      // a WebGPU device that is gone does not come back by itself: what was reached is kept, and the reload finds it
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault(); this.recovering = true; stop();
       if (this.opts.quality === 'auto') store.slow = true;

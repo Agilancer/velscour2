@@ -3,6 +3,7 @@
 // texture), and the camera rides on it with the hero. So nothing that walks, strikes, burns or bleeds has to know about stairs, and all of it follows them.
 //   where the heights come from: world/heights.js        who asks: surface.js (everything solid), fx.js and forms.js (everything that glows), stage.js (the camera, the finger)
 import * as THREE from 'three';
+import { GPU } from './gpu.js';
 
 const none = new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAFormat, THREE.HalfFloatType); none.needsUpdate = true;
 /** tUp: height, slope along x, slope along z, half a step (0 where no stairs are). uUp: 1 / metres across, 1 / metres deep, on, how high the hero stands. */
@@ -31,6 +32,7 @@ THREE.Frustum.prototype.intersectsSphere = function (s) { if (!LIFT.on || this.f
 
 /** A material of three.js itself (no `surface`): the whole thing goes up by the height of the ground under its foot. */
 export function lifted(mat) {
+  if (GPU.on) return GPU.lifted(mat);
   const was = mat.onBeforeCompile, key = mat.customProgramCacheKey?.() || ''; mat.onBeforeCompile = (s, r) => { was?.call(mat, s, r); Object.assign(s.uniforms, UP); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${UPGLSL}`).replace('#include <project_vertex>', `#include <project_vertex>
       { vec4 uo = vec4(0., 0., 0., 1.);
         #ifdef USE_INSTANCING

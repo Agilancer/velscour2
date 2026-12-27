@@ -20,6 +20,7 @@ export const LATER = {
   sealed_sanctuary: () => import('./sealed_sanctuary/index.js'),
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
+  gallows_oak: () => import('./gallows_oak/index.js'),
   charcoal_camp: () => import('./charcoal_camp/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
   plague_sewers: () => import('./plague_sewers/index.js'),

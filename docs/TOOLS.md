@@ -4,6 +4,13 @@ Written by `python3 tools/index.py` from the words at the head of each file; do 
 
 ## At the top (`tools`)
 
+### `tools/glb.mjs`
+
+```text
+The models of the game for tools that run in node: import { readGLB } from '../glb.mjs'; const { g, get } = readGLB('assets/models/bone_matron.glb'); get('POSITION'), get('indices'): tables, packed on the disk or not.
+g is the JSON (nodes, extras with the ranges, accessors with count, min, max), picture(i) the bytes of the i-th picture. The python tools have tools/forge/glb.py.
+```
+
 ### `tools/index.py`
 
 ```text
@@ -19,7 +26,7 @@ Run it after a tool is added or its head is changed. The words belong in the too
 A quick place from its book to its pictures (docs/briefs/quick_land.md): one command, and it says what is wrong.
   node tools/quick.mjs <land> [build] [check] [walk] [show] [names=a,b | all] [out=dir] [look=people,deeds]        without a step: all four, one after the other
     build   in Blender and with the painter whatever in tools/blend/<land>.py has changed since last time (names=: just these; all: everything), then the creases (relief.py)
-    check   syntax, style, world, unique, wreck, walls, area, heights, relief, skins and weight, side by side; only what fails is printed
+    check   syntax, style, world, unique, wreck, walls, area, heights, acts, relief, skins and weight, side by side; only what fails is printed
     walk    two heroes from the gate to the guardian on auto-play at the level of the place
     show    rooms.jpg, people.jpg, phone.jpg, deeds.jpg, boss.jpg and what a picture costs
 BLENDER, PY and SISTERS as in tools/blend/make.sh. JOBS: how many at once (4).
@@ -397,6 +404,13 @@ A job: n its name; do: code run once in the page (G the area, S the driver, at('
 secs: how long to let it run; cam: [x, y, z, distance, which way the camera stands (degrees, 45 is the game's), how high it looks from] or none for the game's own camera; hero: where the hero stands; nohero, alone: without the hero, without the others; ui: with the interface; eval: what to print.
 ```
 
+### `tools/review/speaks.js`
+
+```text
+Velscour speaks: pictures of him in every mood and at every moment, taken from the game.   node tools/review/speaks.js <outdir> [size=390x844] [moods=dread,mock,cheer,rage,unhinged,sulk] [at=.12,.5,1.1,2.2,4,end] [line="one part|the other"] [class=paladin] [lvl=30] [dpr=2] [still=1] [brief=1: the short form, when the last line is less than 45 s old]
+at: seconds after he begins; 'said' is the moment the last letter stands (said.5: half a second later), 'end' half way through his going (end.1: a tenth of a second into it), 'home' when all is gone. Writes <mood>_<size>_<n>.png and prints what lies wrong: words outside the picture, on the hero's face and gauges, on the buttons, too slow a frame.
+```
+
 ### `tools/review/studio.mjs`
 
 ```text
@@ -441,7 +455,7 @@ looks: three screens whole and close; moves: a drop's life, a splash, a haul of 
 ```text
 Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1]
 The four sizes: 390x844, 390x664 (a small phone, or a browser with its bars), 844x390, 1280x720
-fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, title
+fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, title
 ```
 
 ### `tools/review/ui_all.sh`
@@ -480,6 +494,15 @@ does a falling body hang over the floor, what still stands up from the dead.   n
                opp: how far each arm is from going with the opposite leg, degrees of a round (0 is right, 180 is a camel); -- where the arm hardly moves
   deeds        chest, hip: how far they turn (all three axes) · go: how far the hips travel, cm · step: the wider foot · still: the longest pause, s · face: nearest to the head, cm
   die          over: the widest gap between the lowest skin and the floor once the knees give, cm (and when) · up: what stands highest over the floor at the end · drop: when the last thing lies still
+```
+
+### `tools/tests/acts.mjs`
+
+```text
+What was made out of the words of src/lands/quick.js holds together, in every land at once, without a browser. Seconds.
+  node tools/tests/acts.mjs             all lands          node tools/tests/acts.mjs fen_mother        one of them, and everything it is said to be too much like
+Songs: no two places share lead, mode, beat and drone, whether the song stands in data/places.js or in the land's own index.js, and every lead and drone exists. Deeds: no two of a land are the same in shape and matter (a mistake), or in one of shape, matter and rhythm (said, not counted);
+each is told .6 s before; whoever has one has the clip for it. Foes: every deed and every voice is there, the numbers are those of level 1. Rules and voices: they can be made.
 ```
 
 ### `tools/tests/area.mjs`
@@ -770,6 +793,30 @@ How well does a hero pose? What docs/style/posing.md asks for, measured without 
   node tools/tests/poses.mjs [heroes] [blows=1: the picture of the hit in every blow too] [faces=1: who looks at the floor after a blow, a skill, a sign] [v=1: both hands and the worst side] [try="{keys:[...]}": another poise than the written one]      about 2 s a hero
 ```
 
+### `tools/tests/quickacts.js`
+
+```text
+What quick deeds look like (src/lands/quick.js): a foe does one after another to the hero in a real land, and there is a sheet of three pictures of each: told, the moment, after.
+  node tools/tests/quickacts.js                                 24 deeds that show every shape once with another matter
+  node tools/tests/quickacts.js land=fen_mother                 every quick deed of a land (its folder in src/lands), by the foe who has it
+  node tools/tests/quickacts.js one='{"shape":"line","of":"roots","n":3}'      one that is only an idea yet; several: [{...},{...}]
+  shapes=1: every shape in one matter (of=ice); matters=1: every matter in one shape (shape=spot)
+  area=forsaken_wilds  foe=<kind>  size=560x420  at=.6,.1,.55 (share of the warning, seconds after the blow, seconds after that)  out=quickacts  rows=6  boss=1  zoom=1  steep=1 (on the stairs: area=moonlit_necropolis)
+  dodge=5: no pictures; each deed so many times at a hero who only stands there and at one whom auto-play leads: how often it finds each of them
+Sheets go to tools/tests/out/<out>_1.png ... It ends with 1 if anything threw or a deed told less than .6 s before.
+```
+
+### `tools/tests/quickrules.js`
+
+```text
+What the ready rules of src/lands/quick.js do, and whether auto-play knows them: each of them is laid over a real land for some seconds, with foes about, and played. A line for each; then once more without the fight, for a sheet of three pictures.
+  node tools/tests/quickrules.js                              every kind there is, each of another matter
+  node tools/tests/quickrules.js land=fen_mother              the rule of a land (its `only`), as it stands
+  node tools/tests/quickrules.js one='{"kind":"wave","of":"brine","every":12}'        one that is only an idea yet; several: [{...},{...}]
+  area=forsaken_wilds  class=paladin  secs=34 (of the game, for each)  size=560x420  out=quickrules  rows=6  seed=3  lvl=20  steep=1 (on the stairs: area=moonlit_necropolis)
+hits: how often the rule itself struck the hero; still: the longest he stood on one spot with nobody near; led: how many seconds auto-play was on its way because of the rule. It ends with 1 if anything threw or he stood still for more than 9 s.
+```
+
 ### `tools/tests/ride.js`
 
 ```text
@@ -828,6 +875,13 @@ Things that break, in the game itself: a finger breaks what it touches, at once;
   node tools/tests/smash.js look=t_crate,t_urn out=<folder> size=390x844 [area=] [zoom=] [near=1: the eye on the thing, no interface]    pictures of a thing: before, .1, .3, .8 and 3 seconds after the finger
 ```
 
+### `tools/tests/speaks.js`
+
+```text
+A real rise, in the real game: does Velscour come, once for every level, with a new line each time, and does he wait when he should?   node tools/tests/speaks.js [size=390x844] [class=paladin]
+Experience is given to the hero as a kill gives it. Checked: every rise brings one line and its level on the plate; three at once come one after another; he waits for a question, an open panel, a living guardian; a line cut short before anybody could read it is said again; a phone turned while he speaks; every one of the 1,500 lines fits in three rows; he can be told to hold his tongue; a scar counts as a rise; the deck is remembered when the page is closed; the canvas is empty and nothing is left on the page when he is gone; he can speak with sound on without a fault.
+```
+
 ### `tools/tests/spike.js`
 
 ```text
@@ -873,6 +927,13 @@ Faults make it fail; "known" are old sins with a place in this list: take one ou
 
 ```text
 Every module, really parsed: `node --check` lets module syntax errors through in a .js file. Also: every relative import must exist and export what is asked of it.
+```
+
+### `tools/tests/taunts.mjs`
+
+```text
+What Velscour says at a rise (src/data/taunts.js): exactly 1,500 lines, all different, all true at any level, all short enough for a phone; and the deck deals every one before any comes again.
+node tools/tests/taunts.mjs [old=<path to src/data/taunts.js of the first game>]: with old= also that none of them, nor anything near it, was said there.
 ```
 
 ### `tools/tests/three.mjs`
@@ -1118,6 +1179,24 @@ Paints the two effect sheets from nothing but numbers.
    assets/tex/splat.webp   4 x 4 tiles of 256: drops, sprays, bursts, pools, smears, footprints (height of the blood)
 ```
 
+### `tools/forge/glb.py`
+
+```text
+The models of the game on the disk: GLB as ever, but the geometry lies in one small packed block. Every tool opens a model with read() and saves it with write(), and never needs to know.
+
+    import glb; b = glb.read('assets/models/bone_matron.glb')      the bytes of a plain GLB, packed or not on the disk
+    glb.write(path, b)                                              packs and saves (pack=False: saves as it is)
+
+What is packed how (the game's half is src/core/unpack.js, a node tool's is tools/glb.mjs; the three must agree to the last bit):
+  The JSON chunk stays readable; its accessors keep count, type, min and max and lose their bufferView. "VELSCOUR_pack" in its extensions says where the block is and how it is cut up. Pictures are not touched.
+  Places  one grid for all three axes, 0.2 mm for bodies (so nothing moves by more than 0.1), finer for small things, up to 0.6 mm for buildings. Points in the same place are one place with several "wedges": half of all points of a model lie on a seam of the sheet.
+  Triangles  are not listed but walked: from an open edge to the triangle beyond it, one of seven words each (nothing there / a new place / the next or the last place along the border / one named by number / later, it lies across a seam /
+          the same triangle as in an earlier range). A range (a level, a piece of a suit) keeps its own triangles; their order inside it is new, and better for the graphics card than it was.
+  Numbers  are foretold from what is known and only the difference is kept: a place from the triangle before it (the fourth corner of a parallelogram), its spot on the sheet from the shape of the triangle, the normal from the faces round it, the tangent from sheet and places
+          (nine in ten need nothing at all), weights from the two neighbours.
+  All that is zipped, table by table.
+```
+
 ### `tools/forge/graft.py`
 
 ```text
@@ -1219,6 +1298,23 @@ What critics found in the sculpt of a foe, mended: python tools/forge/mend.py na
 Afterwards tools/forge/relief.py --add <name>, relief.py --check, tools/tests/skins.py, and a look at it (tools/review/judge.js).
 ```
 
+### `tools/forge/pack.py`
+
+```text
+Packs the models of the game (how: glb.py). New ones are born packed (bake.py, forge.py, every tool that saves one); this is for those that come from elsewhere, and for looking after them.
+
+  $PY tools/forge/pack.py --all            packs every model in assets/models that is not packed yet, side by side; folds in what relief.json (creases the other way up) and snips.json (scraps to leave out) say about it, and takes the lines out
+  $PY tools/forge/pack.py a b c            only these
+  $PY tools/forge/pack.py --check          fails if a model in assets/models is not packed or a list still has something to say about one
+  $PY tools/forge/pack.py --again [names]  packs once more what is packed (after a change in glb.py)
+  ... --jobs 4                             how many side by side (6; each wants some hundred MB)
+  after a merge: take the models and the lists of the other side, then --all
+  $PY tools/forge/pack.py --plain a x.glb  the model a as a plain GLB, for a program that knows nothing of us
+  $PY tools/forge/pack.py --prove [names]  packs into the air and says how far anything has moved; writes nothing
+
+Every model is unpacked again and laid beside the old one, point by point, before it is saved: another triangle, a crease turned over, a place 0.1 mm off (0.3 for what is big), a tenth of a dot on the sheet, two degrees of a normal, and it stays as it was.
+```
+
 ### `tools/forge/part.py`
 
 ```text
@@ -1247,16 +1343,17 @@ The Forge, part 4: anatomy and dress. Builders that return SDF trees, shared by 
 Which way up is the relief of a model? Generated models keep their normal maps with green pointing down the picture, sculpted ones with green pointing up,
 and suits put together from both hold both. The game needs the tangents to agree with the map, patch by patch, or every crease is lit as a ridge.
 
-  . tools/meshy/env.sh; /opt/bl/venv/bin/python tools/forge/relief.py            measures (needs scipy) every model and writes assets/models/relief.json: for each that disagrees, the vertices to turn
-  ... tools/forge/relief.py --add a b c    measures only these and puts them into the list (after building or repainting a model)
+  . tools/meshy/env.sh; /opt/bl/venv/bin/python tools/forge/relief.py            measures (needs scipy) every model and turns what disagrees, in the file itself
+  ... tools/forge/relief.py --add a b c    measures only these and turns them (after building or repainting a model)
   ... tools/forge/relief.py a b c      says what it finds on these, writes nothing
-  ... tools/forge/relief.py --check    quick: every listed model still has the length it was measured at
+  ... tools/forge/relief.py --check    quick: every model that is still on the old list has the length it was measured at
 
 Three witnesses, patch by patch (a patch is a piece of the picture that hangs together):
   facets  a baked map leans the way the triangles under it lean
   curl    a map that comes from a real height closes round every little square, one way up only
   light   creases are painted darker than edges
-The models themselves stay as they are; src/core/glb.js turns the listed vertices while loading. A model whose length has changed since is left alone and has to be measured again.
+Once the models stayed as they were and assets/models/relief.json said which vertices the game had to turn while loading; since they are packed (glb.py) the turning is done in the file, and the list holds only what another
+branch brings along unpacked: pack.py turns it for good and takes the line out. A listed model whose length has changed since is left alone and has to be measured again.
 ```
 
 ### `tools/forge/relod.py`
@@ -1895,6 +1992,18 @@ Cleans the photographs of armour (assets/ui/items/<class>.webp, six pieces acros
 $PY tools/ui/clean.py [sheet.webp ...]      tools/review/icons.js calls it after every sheet of armour.
 ```
 
+### `tools/ui/eye.py`
+
+```text
+The Nailed Eye that opens when Velscour speaks (src/ui/velscour.js): a crown of briar, seven nails, and the lids they drag apart, sculpted in Blender under the lamps of frames.py.
+
+  /opt/bl/venv/bin/python tools/ui/eye.py <outdir> [samples] [frames...]          or, where Blender itself is installed:   blender -b -P tools/ui/eye.py -- <outdir> [samples] [frames...]
+  python3 tools/ui/eye.py pack <outdir>                                            lays them out: assets/ui/frame/eye.webp (lids, shut to open) and eye_ball.webp (left the white, right the iris)
+
+Frames: 0 (sewn shut) to 11 (torn open), and 'ball'. The slit, the one light on the eye, the flesh in its corners and the colour of the mood are drawn by the page. The picture reaches from -1.5 to 1.5 across and -1.25 to 1.25 up.
+The white fills the whole opening and hardly moves; the iris alone travels, or the eye slides about behind its mask like a coin.
+```
+
 ### `tools/ui/faces.html`
 
 ```text
@@ -1981,6 +2090,8 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
+- `tools/blend/bake.py`
+- `tools/blend/bake.py`
 - `tools/blend/barr_ground.py`
 - `tools/blend/barr_mounts.py`
 - `tools/blend/barr_rank.py`
@@ -2019,6 +2130,9 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
 - `tools/blend/ossuary_ground.py`
+- `tools/blend/quickbeast.py`
+- `tools/blend/quickbody.py`
+- `tools/blend/quickground.py`
 - `tools/blend/quickhouse.py`
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`

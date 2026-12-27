@@ -10,10 +10,11 @@ import glob, io, json, os, struct, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from concurrent.futures import ProcessPoolExecutor
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb as G
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def sheets(p):
     """The colour sheets of a model."""
-    b = open(p, 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); bs = 28 + l; used = set()
+    b = G.read(p); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); bs = 28 + l; used = set()
     for m in j.get('materials', []):
         t = m.get('pbrMetallicRoughness', {}).get('baseColorTexture')
         if t:

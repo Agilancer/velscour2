@@ -16,6 +16,7 @@ import fast_simplification
 import xatlas
 from . import sdf
 from .sdf import Program, noise_points, ao_points, JIT
+from . import glb
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'assets', 'models')
@@ -381,9 +382,7 @@ class Model:
         g['bufferViews'] = views; g['accessors'] = acc; g['buffers'] = [dict(byteLength=len(bin_))]
         js = json.dumps(g, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
         os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, self.name + '.glb')
-        with open(path, 'wb') as fh:
-            fh.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_)))
-            fh.write(struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(bin_), 0x004E4942) + bytes(bin_))
+        glb.write(path, struct.pack('<5I', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_), len(js), 0x4E4F534A) + js + struct.pack('<II', len(bin_), 0x004E4942) + bytes(bin_))          # packed at once
         log(f'  wrote {os.path.basename(path)} ({os.path.getsize(path) / 1024:.0f} KB, {len(F)} tris, {len(self.bn)} bones)')
 
 

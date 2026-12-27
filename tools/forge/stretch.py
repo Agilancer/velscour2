@@ -2,13 +2,14 @@
 Every body is bent into strides, reaches and a crouch with its own weights; a triangle counts as a web when one of its sides grows by more than 2.6 times and 6 cm.
 Prints how many square centimetres (at rest) of each body do that, in which pose, and between which bones. Nothing is changed; tools/forge/mend.py mends."""
 import os, sys, json, struct, numpy as np
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.path.join(ROOT, 'assets', 'models')
 CT = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32, 5120: np.int8, 5122: np.int16}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 
 
 class Glb:
     def __init__(s, path):
-        b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; s.g = json.loads(b[20:20 + n]); o = 20 + n; s.b = bytearray(b[o + 8:o + 8 + struct.unpack('<I', b[o:o + 4])[0]]); s.path = path
+        b = glb.read(path); n = struct.unpack('<I', b[12:16])[0]; s.g = json.loads(b[20:20 + n]); o = 20 + n; s.b = bytearray(b[o + 8:o + 8 + struct.unpack('<I', b[o:o + 4])[0]]); s.path = path
     def view(s, i, raw=False):
         a = s.g['accessors'][i]; v = s.g['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); t = CT[a['componentType']]; c = NC[a['type']]; z = np.dtype(t).itemsize; st = v.get('byteStride') or z * c
         x = np.lib.stride_tricks.as_strided(np.frombuffer(s.b, t, offset=o, count=1 if st != z * c else a['count'] * c), (a['count'], c), (st, z), writeable=False) if st != z * c else np.frombuffer(s.b, t, a['count'] * c, o).reshape(a['count'], c)

@@ -112,7 +112,7 @@ def tress(T, p, d, L, r=.012, n=3, stuff='hair', bone='head', seed=1, out=.35, m
 @make
 def eleventh_harper():
     """She had the smallest bell and eleven ropes to look after, and she tied all of them to one frame, to have her other hand free. Now the frame is tied to her."""
-    T = Thing('eleventh_harper', 103, body=1, sat=.70, light=1.10, blood=.17, height=2.34); g = T.g; at = T.at = joints(1.92, .90, 1.12, 1.03, .50, .05, ahead=.04); at['head'] = at['head'] + [-.03, -.01, .015]
+    T = Thing('eleventh_harper', 103, body=1, sat=.74, light=1.26, blood=.17, height=2.34); g = T.g; at = T.at = joints(1.92, .90, 1.12, 1.03, .50, .05, ahead=.04); at['head'] = at['head'] + [-.03, -.01, .015]
     q = man(T, at, wide=.88, deep=.94, gaunt=.86, bulk=.86, breast=.35, tris=5200, head=dict(mouth=.75, gaunt=.85, nose=.75, jaw=.88, long=1.08), hands={'L': dict(curl=.75, long=1.1), 'R': dict(curl=.22, long=1.45, splay=.16)}, feet=None, claws=.006); aged(T, at, elbows='LR'); p = q.p; Ch, k = at['chest'], at['neck'][1] / 1.56
     # a gown the colour of old rope; what was red of it is where the ropes have rubbed
     v, f = garb(T, at, 'ropecloth', trunk=(.018, .020, .034), arms=(.060, .050, .066), rest=(.62, 1.), seed=4, folds=.009, tris=2400); C_, h = at['hips'], at['hips'][1]; nu, nv = 40, 14; V, U = [], []
@@ -131,7 +131,7 @@ def eleventh_harper():
     T.add(tube(spline([X(.02, .98), C_ + [.17, .12, .06], C_ + [.05, .10, .16]], 3), .016, 6), 'bellrope', bone='chest>hips')
     # what the ropes have done to her eyes, and long hair, grey
     for y, r in ((.012, .001), (-.008, .003)): T.add(tube([p(math.sin(x) * (.083 + r), y + .008 * math.sin(2 * x), math.cos(x) * (.098 + r) - .006) for x in np.linspace(0, TAU, 18)], .011, 6), 'bellrope', bone='head')
-    for i, a in enumerate(np.linspace(1.15, 5.13, 13)): tress(T, p(math.sin(a) * .066, .068, math.cos(a) * .080 - .012), p(math.sin(a), .1, math.cos(a)) - p(0, 0, 0), .40 if abs(a - math.pi) < 1 else .30, .013, 2, 'grey', 'head' if i % 2 else 'head', seed=i, out=.22)
+    for i, a in enumerate(np.linspace(1.15, 5.13, 13)): tress(T, p(math.sin(a) * .066, .068, math.cos(a) * .080 - .012), p(math.sin(a), .1, math.cos(a)) - p(0, 0, 0), .40 if abs(a - math.pi) < 1 else .24, .013, 2, 'grey', 'head', seed=i, out=.22)
     C = Clay(.0045); C.on('head'); C.egg(p(0, .050, -.022), V3(.080, .070, .092), None, .01); V, F, n = C.skin(lambda V, N: .005 * np.sin(np.arctan2(V[:, 0] - at['head'][0], V[:, 2]) * 24 + 2 * nz(V, 9, 2)) + .003 * nz(V, 30, 3)); m = V[:, 1] > p(0, .034, 0)[1] - .05 * (V[:, 2] < at['head'][2]); u, F2 = hem(V, F, m); a, b = fewer(V[u], F2, 420); T.add((a, b, None), 'grey', bone='head', fine=(V[u], n[u]))
     T.spot(p(0, -.07, .080), .022, (.035, .010, .010), .95, .6); T.spot(p(-.02, -.03, .10), .02, GORE, .8, .4, p(-.03, -.10, .08)); T.spot(at['handR'] + unit(at['handR'] - at['foreR']) * .16, .05, GORE, .85, .4); T.spot(C_ + [.05, -.62, .22], .10, (.11, .05, .04), .5, .8, C_ + [0, -.9, .25]); [T.spot(C_ + [math.sin(a) * .28, -.80, math.cos(a) * .26], .13, (.10, .095, .075), .6, .9, C_ + [math.sin(a) * .34, -.95, math.cos(a) * .30]) for a in np.linspace(0, TAU, 9)[:-1]]; return T
 

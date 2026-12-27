@@ -9,7 +9,7 @@ Read these before changing anything, in this order. They are binding:
 0. New here, or back after a break: the skill **`start`** (`.claude/skills/start/SKILL.md`) is the first quarter of an hour, step by step.
 1. [`docs/STYLE_DIRECTIVE.md`](docs/STYLE_DIRECTIVE.md): the style guide and the directive in one: what the owner asked for, in their words; the order of work; how each kind of thing is added; when it is done; what the game looks, moves, sounds and reads like; what the critics taught us.
 2. [`docs/HANDOFF.md`](docs/HANDOFF.md): how to go on as if nobody had left: the first hour on a new machine or account, the daily commands, every tool, where each part stands, the known faults, the traps.
-3. **The style guide of the craft you are about to practise**: [`docs/style/`](docs/style/README.md) has one each for characters, enemies, animation, abilities, gear, level assets, level textures, level layout, light and colour, gore and effects, interface, sound, words, game design. Every one has numbers, tables of who has what, right and wrong, and a checklist. **Open it before you make anything; go through its checklist before you show the result.** What the game looks like today, to hold new work against: [`docs/look/`](docs/look/README.md). Why things are as they are: [`docs/DECISIONS.md`](docs/DECISIONS.md).
+3. **The style guide of the craft you are about to practise**: [`docs/style/`](docs/style/README.md) has one each for characters, enemies, animation, posing, abilities, gear, level assets, level textures, level layout, light and colour, gore and effects, interface, sound, words, game design. Every one has numbers, tables of who has what, right and wrong, and a checklist. **Open it before you make anything; go through its checklist before you show the result.** What the game looks like today, to hold new work against: [`docs/look/`](docs/look/README.md). Why things are as they are: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 4. The one that covers your task: [`FORGE.md`](docs/FORGE.md) (models) · [`SKILLS.md`](docs/SKILLS.md) (how a skill looks) · [`ENGINE.md`](docs/ENGINE.md) (code) · [`SYSTEMS.md`](docs/SYSTEMS.md) (numbers, Nights, Vigil, tree, bodies) · [`RESEARCH.md`](docs/RESEARCH.md) (why) ·
    [`BESTIARY.md`](docs/BESTIARY.md) (enemies) · [`critics/BRIEF.md`](docs/critics/BRIEF.md) (the three critics) · [`briefs/`](docs/briefs) (briefs for helpers: critics, animator, train) · [`STATUS.md`](docs/STATUS.md) (what is done, what is next).
 
@@ -40,6 +40,9 @@ node tools/tests/world.mjs                        # every area and scenario of t
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
 node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any
 node tools/tests/unique.mjs --all                 # no two skills alike
+node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
+node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
+node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself

@@ -1,11 +1,13 @@
-import { act, bent, fist } from './kit.js';
+import { act, bent, fist, poise } from './kit.js';
 import { acts, limbs } from './poses.js';
 
 // ranger: side on to what she hunts, bow low and ahead of her, weight on the back foot; everything she does goes along one line, from the back heel to the arrowhead
-const RA = { hips: [0, -34, 0], chest: [2, -18, 0], head: [2, 6, 0], kL: [0, 0, .20], kR: [.02, 0, -.20], root: [0, -.05, -.03], aL: [.80, -.60, .10], fL: [.04, -.40, .92], hL: [-.22, .92, .32], aR: [.36, -.90, -.10], fR: [.10, -.50, .86], hR: [0, .80, .60], ...fist(74, 2) };
+const RA = { hips: [0, -34, 0], chest: [2, -18, 0], head: [2, 6, 0], kL: [0, 0, .20], kR: [.02, 0, -.20], root: [0, -.05, -.03], aL: [.80, -.60, .10], fL: [.04, -.40, .92], hL: [-.22, .92, .32], aR: [.36, -.90, -.10], fR: [.10, -.50, .86], hR: [0, .80, .60], ...fist(74, 12) };
 const ra = acts(RA, limbs([0, 1.362, -.013], [[.035, 1.405, -.016], [.177, 1.405, -.006], [.261, 1.186, -.032], [.403, .975, .011], [.431, .913, .022]], [[-.035, 1.401, -.013], [-.173, 1.401, .002], [-.277, 1.171, -.024], [-.399, .959, .032], [-.427, .902, .043]]));
 const PULL = 92, FREE = 4, LOW = [[.60, -.74, .26], [.34, -.52, .78], [.02, .86, .50]], AWAY = [[.70, -.62, -.36], [.70, -.68, .20], [.16, .44, .88]], BACK = [[.66, -.74, .12], [.44, -.70, .56], [-.04, .40, .92]];                                                                        // three fingers hooked round the string, the same hand once it is gone; the bow at rest before the front knee, swept back out of the way of the other arm, and on its way home: the upper limb goes round ahead of her, no higher than her breast, so that it does not go across her face
 export default {
+  // one hip out over the front foot, the bow's side
+  poise: poise(8.6, { root: [.16, 0, 0], hips: [0, -8, 9], spine: [0, 2, -6], chest: [-4, 6, -7], neck: [0, -2, 0], head: [-6, -4, 7], kR: [.05, 0, -.04] }, { root: [.10, 0, -.02], hips: [0, -5, 6], chest: [-3, 4, -4], head: [-5, 12, 2] }),
   stance: RA,
   runPose: { spine: [-10, 0, 0], chest: [-15, 18, 0], ...bent(23, { aL: [.66, -.72, -.20], fL: [.08, -.46, .88], hL: [.24, .10, .96], aR: [.50, -.76, -.40], fR: [.20, -.34, .92], hR: [0, .60, .80] }) },
   gait: { step: 1.04, carry: { L: [7, 14], R: [15, 13], turn: [8, 3] }, walk: 2.2, crouch: .04, armSwing: .14 },

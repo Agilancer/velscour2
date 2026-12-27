@@ -39,6 +39,10 @@ sites, and it cannot watch video. Directions are safe to build on. Check an exac
 | Idle games work when leaving and returning are both allowed | Just watching earns everything. Taking part earns 15 to 30% more, never a thing that cannot be had otherwise |
 | Watching should teach | The hero tells what it is doing; hold a skill to see why it was chosen; the tree shows what a nail did in the last fight |
 
+## How a body is posed
+
+Twenty texts (Path of Exile's animators, Dota 2, League of Legends, Cooper, four papers of expressive motion, workshop articles, the old masters' contrapposto) were read on 26 December 2026 and tried on all twenty heroes: weight on one leg, hips against shoulders, one line from the foot to the head, the face up to a camera that looks down, the weapon beside the body and never in front of it. What we took from each, with links, numbers and what could not be read: [`style/posing.md`](style/posing.md).
+
 ## What we do not take
 
 Energy, timers that wait for money, daily chores, loot nobody looks at, a wall that only another set opens, one-shots from off the screen, and glowing floors under everything.

@@ -1,4 +1,4 @@
-import { act, hit, cast, clip } from './kit.js';
+import { act, hit, cast, clip, poise } from './kit.js';
 /* the signs: how they stand */
 import { plain } from './line.js';
 // how he stands, told by the floor: only his two signs are written that way
@@ -8,8 +8,11 @@ const S = { hips: [7, -51, 4], spine: [18, 9, -5], chest: [-8, 6, -4], look: [21
 
 // the weight of the sword: it lies back on his shoulder; both hands never leave it, the blade falls low and drags him after it
 export default {
+  // who carries so much iron on the right pushes his hip out to the left under it
+  soft: .36,          // no deed gives the body back to the stand faster than this
+  poise: poise(10, { root: [.27, -.03, .08], hips: [-3, -4, 7], spine: [-3, 0, -4], chest: [-6, 3, -4], neck: [-3, 0, 0], head: [-8, 0, 7], kR: [.06, .012, -.03] }, { root: [.20, -.03, .05], hips: [0, -2, 5], chest: [-3, 4, -2], head: [-6, -6, 3] }),
   stance: { aR: [0.76, -0.08, 0.64], fR: [-0.77, 0.53, 0.34], hR: [0.39, 0.27, -0.88] }, runPose: { aR: [0.54, -0.57, 0.62], fR: [0.28, -0.48, 0.83], hR: [0.86, -0.5, 0.12], spine: [-10, 0, 0], chest: [-8, 0, 0], neck: [-10, 0, 0], head: [-8, 0, 0] }, grip2: -.22,
-  gait: { step: .82, leap: .93, carry: { R: [4, 5], turn: [9, 7], late: .11, hand: .8 }, twist: .5, lean: 5, runLean: 15, bob: 1.3 }, moves: { idle: ['axe/idle', 'great/idle4'], run: { f: 'bow/run-forward', b: 'great/run', l: 'great/strafe3', r: 'great/strafe4' }, over: undefined, keep: { right: 1, spine: [0, 0, .6], chest: [0, 0, .6], neck: [0, 0, .6], head: [0, 0, .5] }, add: { spine: [4, 0, 0], neck: [6, 0, 0] }, rest: .6, fidget: .25, limp: .035 },
+  gait: { step: .82, leap: .93, carry: { R: [4, 5], turn: [9, 7], late: .11, hand: .8 }, twist: .5, lean: 5, runLean: 15, bob: 1.3 }, moves: { idle: ['axe/idle'], run: { f: 'bow/run-forward', b: 'great/run', l: 'great/strafe3', r: 'great/strafe4' }, over: undefined, keep: { right: 1, spine: [0, 0, .6], chest: [0, 0, .6], neck: [0, 0, .6], head: [0, 0, .5] }, add: { spine: [4, 0, 0], neck: [6, 0, 0] }, rest: .6, fidget: .25, limp: .035 },
   clips: {
     /* swing1 */
     // the headsman: he sinks back under the slab, the hips haul it over the shoulder, it comes down past the foe into the floor and has to be wrenched out
@@ -231,6 +234,8 @@ export default {
     /* end of clips */
   },
   skills: {
+    // he scoops the rot up from the ground; and then the blade goes up over his head and back on to the shoulder, and does not jump there
+    'Defile': { word: 'hopb+~scoop@0.40', dur: 1.04, home: undefined, late: { aR: .60, fR: .60, hR: .60 }, keys: [[.60, { aR: [.20, -.30, .93], fR: [-.60, .10, .79], hR: [-.90, .30, .30] }], [.80, { aR: [.50, .05, .86], fR: [-.60, .60, .52], hR: [-.40, .90, .16] }], [1.02, { aR: [.76, -.08, .64], fR: [-.77, .53, .34], hR: [.39, .27, -.88] }]] },
     // the smith’s mate: he lays his own blade over the anvil, level, and holds it there while something nobody sees strikes three times; at every blow it jumps in his fists, and he keeps his eyes on it
     'Dark Runeweapon': L(1.56, [[.24, 'whoosh'], [.42, 'cast']], [
       [.20, { root: [0, -.08, -.06], hips: [2, -40, 2], spine: [4, 8, -2], chest: [-16, 2, -2], look: [-4, 0, 0], aR: [.60, .20, .78], fR: [-.50, .70, .51], hR: [.0, .94, .34], kL: [.12, .04, .46], kR: [.12, 0, -.30] }],

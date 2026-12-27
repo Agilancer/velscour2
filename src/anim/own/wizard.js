@@ -1,4 +1,4 @@
-import { O3, bent, act } from './kit.js';
+import { O3, bent, act, poise } from './kit.js';
 import { made, line } from './made.js';
 import { facing } from './face.js';
 import { splice, chain } from '../cuts.js';
@@ -11,6 +11,9 @@ const over = (dur, ev, keys, o) => Object.assign(wi(dur, ev, keys, { ...o, hold:
 // One whole turn on his heels, and the last step of it stands: the foot he goes round on stays where it was put, and all of him goes ahead over it
 const ROUND = made('sword/attack2', .72, line([[0, .04], [.15, .13], [.46, .60], [.54, .66], [.80, .84]]), (() => { const z = line([[0, 0], [.26, 0], [.36, -.13], [.42, -.13], [.48, -.01], [.55, .12], [.62, .24], [.72, .42]]); const x = line([[0, 0], [.44, 0], [.60, .125], [.72, .20]]); return (o, t, b) => b.go(o, x(t), 0, z(t)); })());
 export default {
+  // he hangs a little on his staff, the brow already at the next page
+  soft: .36,          // no deed gives the body back to the stand faster than this
+  poise: poise(9, { root: [-.11, -.01, .03], hips: [0, -7, -8], spine: [-1, 2, 5], chest: [-3, 9, 9], neck: [-5, 0, 0], head: [-9, -5, -8], kL: [.03, 0, .02] }, { root: [-.05, 0, .01], hips: [0, -4, -5], chest: [0, 6, 5], head: [-4, 9, -2] }),
   stance: ST,
   runPose: { aR: [.50, -.84, -.10], fR: [.20, -.34, .92], hR: [.24, .50, -.83], aL: [.34, -.80, .40], fL: [-.20, .24, .95] },
   // the staff walks too: it is set down beside the left heel, he goes past it, and it is fetched along behind the right one
@@ -433,7 +436,7 @@ export default {
       [1.47, { hips: [-1, -6, 0], spine: [0, -2, 0], chest: [0, -4, 0], eye: [-10, 0, 0], root: [-.01, -.05, .0], kL: [.05, .05, .04], kR: [.14, 0, -.12], aR: [.52, -.34, .78], fR: [.24, .10, .96] }, 's'],
       [1.54, { kL: O3, kR: [.05, .05, -.05] }, 's'],
       [1.60, { hips: O3, spine: O3, chest: O3, eye: O3, root: O3, kR: O3, aR: WI.aR, fR: WI.fR, hR: WI.hR, aL: WI.aL, fL: WI.fL }, 's']],
-    { parts: [ROUND], full: true, fade: .08, out: .16, late: { hips: .60, root: .60, kL: .60, kR: .60 } }),
+    { parts: [ROUND], full: true, fade: .08, out: .3, late: { hips: .60, root: .60, kL: .60, kR: .60 } }),
     // Supernova. He asks it to look: the star of the staff held up to it, the book open on the other side to show it where, and he goes on growing after it, up on his toes and over to that side; and it does; and then all of it goes in, and so does he: book on the breast, staff across it, the head down between his shoulders, smaller and smaller round the knees, trembling; and at the end of it neither of them can hold it any longer. It flings him open, arms straight out and the face to the sky, and off his feet, and he comes down two paces back, on one knee, on the staff
     great: wi(1.82, [[.12, 'whoosh'], [.40, 'whoosh'], [.75, 'cast']], [
       [.10, { hips: [4, 0, 0], spine: [8, 0, 0], chest: [14, 0, 0], eye: [26, 0, 0], root: [0, -.20, .0], kL: [.04, 0, .06], kR: [.05, 0, -.04], aR: [.50, -.80, .30], fR: [.10, -.50, .86], hR: [.0, .99, .10], aL: [.50, -.80, .30], fL: [.10, -.30, .95], hL: PAGE }],

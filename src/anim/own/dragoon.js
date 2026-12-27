@@ -1,4 +1,4 @@
-import { act, hit, cast, late } from './kit.js';
+import { act, hit, cast, late, poise } from './kit.js';
 import { aloft, on, plain, stand } from './line.js';
 
 // ---- The dragoon: a bird of prey with a spear. Side on, weight on the back leg, chin high, the spear swept back past the right shoulder like a wing and the little shield held out before him; no blow without a hop, and every one ends with a spring back.
@@ -9,6 +9,9 @@ const L = plain(S, {}, true);
 const J = { hips: [0, 1.303, 0], L: { h: [.151, 1.177, 0], f: [.242, .191, -.032] }, R: { h: [-.148, 1.176, 0], f: [-.242, .191, .032] } }, A = aloft(S, J, {}, true);         // this skeleton, for what leaves the floor
 
 export default {
+  // the hind leg bent like a spring, the wing on that side lower
+  soft: .36,          // no deed gives the body back to the stand faster than this
+  poise: poise(7.2, { root: [-.14, -.03, -.05], hips: [0, -3, -9], spine: [0, 1, 4], chest: [-3, 3, 7], neck: [0, -2, 0], head: [-1, 0, -7], kL: [.03, 0, .09] }, { root: [-.08, .005, .01], hips: [0, -2, -5], chest: [0, 3, 4], head: [0, -10, 0] }),
   stance: stand(S, true),
   runPose: { aR: [.46, -.80, -.36], fR: [.40, -.06, .90], hR: [.28, .50, .84], aL: [.50, -.70, .50], fL: [-.20, .30, .93], sh: [-10, 0, 4], neck: [-6, 0, 0], head: [-7, 0, 0] },
   gait: { carry: { L: [10, 12], R: [6, 5], turn: [10, 2], late: .08, nod: [1, 1] }, armSwing: .12, twist: .5, bob: 2.0, lean: 0, runLean: 20 }, moves: { idle: ['plain/idle', 'plain/idle3'], walk: { f: 'plain/walkingb', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right' }, run: { f: 'plain/runningb', b: 'bow/run-back', l: 'bow/run-left', r: 'bow/run-right' }, keep: { hips: [.88, 0, 0], spine: [.8, .25, .5], chest: [.8, .2, .55], neck: [.8, .4, .3], head: [.7, .5, .3], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: 1, right: 1, sh: 1 }, rest: 1.1 },
@@ -303,7 +306,8 @@ export default {
       [1.00, { still: 1, lL: [.66, -.46, .24, 0], lR: [.66, -.46, .24, 0], hips: [16, 0, 0] }],
       [1.12, { root: [0, -.62, .04], kL: [.40, 0, .24], kR: [.40, 0, .14], hips: [34, 0, 0], spine: [34, 0, 0], chest: [18, 0, 0], look: [16, 0, 0], aR: [.40, -.40, .82], fR: [-.24, -.20, .95], hR: [.0, -.88, .46], aL: [.86, -.40, .20], fL: [.70, -.40, .56], sh: [-84, 0, 20] }],
       [1.26, { still: 1, root: [.08, -.54, .04], hips: [26, 12, 8], hR: [.24, -.86, .44], look: [-10, 0, 0] }], [1.40, { still: 1, root: [-.08, -.58, .04], hips: [32, -12, -8], hR: [-.20, -.86, .46], look: [-6, 0, 0] }],
-      [1.58, { root: [0, .0, -.06], kL: [.10, 0, .24], kR: [.12, 0, -.20], hips: [-8, -20, 0], spine: [-8, 6, 0], chest: [-16, 10, 0], look: [-20, 0, 0], aR: [.92, .10, .26], fR: [.84, .44, .30], hR: [.74, .62, .26], aL: [.80, -.50, .10], fL: [.70, -.40, .50], sh: [-60, 0, 0] }]]),
+      [1.58, { root: [0, .0, -.06], kL: [.10, 0, .24], kR: [.12, 0, -.20], hips: [-8, -20, 0], spine: [-8, 6, 0], chest: [-16, 10, 0], look: [-20, 0, 0], aR: [.92, .10, .26], fR: [.84, .44, .30], hR: [.74, .62, .26], aL: [.80, -.50, .10], fL: [.70, -.40, .50], sh: [-46, 0, 0] }],
+      [1.80, { root: S.root, kL: S.kL, kR: S.kR, hips: S.hips, spine: S.spine, chest: S.chest, look: S.look, aR: S.aR, fR: S.fR, hR: S.hR, aL: S.aL, fL: S.fL, sh: S.sh }]]),
     // he puts the lance through the sun and goes over with it like one of its own spokes: a wheel, arms and legs wide, and the wheel comes down on them
     'Sunfall Lance': A(1.38, [[.14, 'jump'], [.88, 'hit']], [
       [.11, { root: [.06, -.44, .0], kL: [.10, 0, .20], kR: [.14, 0, -.10], hips: [6, -10, 14], spine: [8, 0, 10], chest: [2, 0, 8], look: [-10, 0, 0], aR: [.60, -.80, .0], fR: [.70, -.60, .30], hR: [.96, -.10, .20], aL: [.80, .30, .30], fL: [.60, .76, .20], sh: [-60, -40, 0] }],
@@ -433,7 +437,7 @@ export default {
       [.64, { root: [0, .20, .20], lL: [.04, -.76, .34, 40], lR: [.06, -.90, -.36, 60], hips: [18, -20, 0], spine: [-6, 4, 0], chest: [-20, 6, 0], look: [-8, 0, 0], aR: [.72, -.56, -.42], fR: [.74, -.44, -.52], hR: [.70, -.16, -.70], aL: [.72, -.56, -.42], fL: [.74, -.44, -.52], sh: [-120, 20, 0] }],
       [.80, { root: [0, -.32, .12], kL: [.0, 0, .36], kR: [.05, 0, -.32], hips: [16, -24, 0], spine: [12, 4, 0], chest: [0, 8, 0], aR: [.86, -.10, -.30], fR: [.84, .30, -.20], hR: [.70, .70, -.20], aL: [.86, -.10, -.10], fL: [.80, .40, .10], sh: [-90, 0, 0] }],
       [.98, { root: [0, -.02, .0], kR: [.05, 0, -.26, 20], hips: [-4, -28, 0], spine: [-2, 4, 0], chest: [-12, 8, 0], look: [-12, 0, 0], aR: [.70, .64, -.20], fR: [.54, .82, -.10], hR: [.44, .88, -.14], aL: [.70, .64, -.10], fL: [.54, .82, .10], sh: [-80, -20, 0] }],
-      [1.16, { root: [0, -.40, .16], kL: [.0, 0, .46], hips: [24, -20, 0], spine: [16, 4, 0], chest: [6, 8, 0], look: [4, 0, 0], aR: [.66, -.56, .40], fR: [.44, -.40, .80], hR: [.36, -.10, .92], aL: [.76, -.56, .20], fL: [.60, -.40, .70], sh: [-60, -34, 0] }]]),
+      [1.16, { root: [0, -.40, .16], kL: [.0, 0, .46], hips: [24, -20, 0], spine: [16, 4, 0], chest: [6, 8, 0], look: [4, 0, 0], aR: [.66, -.56, .40], fR: [.44, -.40, .80], hR: [.36, -.10, .92], aL: [.76, -.56, .20], fL: [.60, -.40, .70], sh: [-60, -34, 0] }]], { out: .3 }),
     // Skyfall Dive. He does not land, he strikes: head first, the whole man one line above his spear, and there he stands for a breath, upside down on his own fist, soles to the sky; the legs come apart,
     // the elbow gives, the weight tips back with the knees drawn up, and he swings down behind the shaft on to his heels. The point does not stir from its hole till he tears it out of the stones
     great: A(1.90, [[.05, 'jump'], [.58, 'whoosh'], [.74, 'cast'], [1.34, 'whoosh']], [
@@ -450,6 +454,6 @@ export default {
       [1.16, { root: [0, -.48, -.70], kL: [.10, 0, -.34], kR: [.16, 0, -.92, 45], hips: [30, 4, 0], spine: [16, 4, 0], chest: [4, 6, 0], look: [-2, 0, 0], own: 0, aR: [.531, -.627, .57], fR: [-.198, .71, .676], hR: [-.16, -.95, .26], aL: [.90, .10, -.20], fL: [.84, .50, -.10], sh: [-100, 0, 0] }], [1.185, { own: 0, aR: [.535, -.552, .639], fR: [-.192, .739, .645] }], [1.21, { own: 0, aR: [.552, -.519, .652], fR: [-.187, .77, .61] }], [1.235, { own: 0, aR: [.564, -.492, .664], fR: [-.191, .795, .576] }], [1.26, { own: 0, aR: [.576, -.479, .662], fR: [-.192, .814, .548] }], [1.285, { own: 0, aR: [.585, -.531, .613], fR: [-.212, .829, .517] }],
       [1.30, { still: 1, root: [0, -.57, -.68], hips: [32, 4, 0], look: [-18, 0, 0], own: 0, hR: [-.16, -.94, .30], aL: [.80, -.20, .30], fL: [.50, .0, .86] }], [1.31, { own: 0, aR: [.526, -.803, .281], fR: [-.339, .783, .521] }],
       [1.42, { root: [0, -.10, -.42], kL: [.05, .12, -.10], kR: [.10, 0, -.96, 30], hips: [-8, -34, 0], spine: [-6, 4, 0], chest: [-14, 4, 0], look: [-8, 0, 0], aR: [.80, .42, .36], fR: [.62, .70, .28], hR: [.60, -.20, .74], aL: [.60, -.60, .40], fL: [.20, .0, .97], sh: [-30, 0, 0] }],
-      [1.54, { root: [0, -.20, -.14], kL: [.0, 0, .25], kR: [.08, .06, -.60, 20], hips: [4, -30, 0], aR: [.80, .10, .16], fR: [.62, .76, .10], hR: [.60, .70, .30] }], [1.68, { root: [0, -.14, -.06], kR: [.05, 0, -.24], hips: [0, -30, 0], aR: [.66, -.50, .0], fR: [.56, .60, .50], hR: [.56, .80, -.10] }]]),
+      [1.54, { root: [0, -.20, -.14], kL: [.0, 0, .25], kR: [.08, .06, -.60, 20], hips: [4, -30, 0], aR: [.80, .10, .16], fR: [.62, .76, .10], hR: [.60, .70, .30] }], [1.68, { root: [0, -.14, -.06], kR: [.05, 0, -.24], hips: [0, -30, 0], aR: [.66, -.50, .0], fR: [.56, .60, .50], hR: [.56, .80, -.10] }]], { out: .3 }),
   },
 };

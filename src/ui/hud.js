@@ -46,7 +46,7 @@ export class Hud {
     if (this.w === innerWidth && this.h === innerHeight && this.dpr === d) return;
     this.w = innerWidth; this.h = innerHeight; this.desk = this.w >= 1100 && this.h >= 640; this.tall = this.w < this.h ? 2 : 0; this.dpr = d; this.over.width = this.w * d; this.over.height = this.h * d; }
   bind(G) { this.G = G; G.hud = this; this.lord.ready(); this.haul = this.lean = null; if (this.app.opts.mood) Object.assign(G.vigil.mood, this.app.opts.mood); this.ask(G.vigil.now); this.pips(); this.dirty(); }
-  show(on) { this.play.hidden = !on; }
+  show(on) { this.play.hidden = !on; if (!on) $('.call', this.root).innerHTML = ''; }          // what was called out in the game is not heard in the hall
   dirty() { this.stale = true; }
   fade(on, text = '') { const f = $('.fade', this.root); f.classList.toggle('on', on); f.textContent = text; }
   // ------------------------------------------------------------------------------------------- words on the screen

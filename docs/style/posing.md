@@ -107,12 +107,26 @@ The critics of round 8 found no broken wrist on forty hands, and five faults in 
 | The Boomerang Knight had no face | held high, the wood stood before it from in front | under the collar bone and out |
 | Monk and Wizard were one man | same staff, same book, same height, same side | one of the two gives way: a thing held *in* against one held *out* |
 | The crook, the pole and the staffs wandered over the floor | the foot of the staff hung from a hand that sways | `arms.js`, `S.pin`: where it has been set down it stays, and it turns in the fist |
+| The Paladin's mace went through his shield | the man in the recording had no shield as tall as a door | the shield arm swings clear before the weapon comes and shuts behind it: `ward.mjs` works it out, `door.mjs` tests it |
+| The running Paladin had no mace | upright before the breast it is gold on cream, and from above it covers chin and mouth | over the shoulder, its head a hand's breadth outside and behind |
+| Hiding behind the shield he had no mace either | it stood behind the shield or at his ear | beside him, a hand's breadth further out, seen past the rim |
+| On the way home the shield wiped across his throat | it was led home by the shortest way | first down and out, then in |
 
 **The way home belongs to the pose.** The further the stand lies from where the blows end, the harder the arms are snatched back into it, and no sheet shows it. Give `poise` its fifth value (.36) and run `home.mjs`; tip of the weapon 11 m/s and hand 5 are the limits, 2 to 8 and 1 to 4 are good.
 
 **Cloth has a memory of the pose it was baked in.** Before an arm is lifted far from the body, look under it from behind: what was never seen has never been painted, it is black. The Totem Master's elbow came down to the ribs for that; the idol stands as high as before.
 
 **A lean backwards is a fall.** Pushing the Arcane Sorcerer's curve until the number was green tipped him over his heels. The curve may go to the side or forwards; whoever stands behind his own feet needs something that holds him.
+
+## At peace
+
+**The rule in a line:** when nobody is there to be struck, the weapon hangs on him and his hands are free ([`gear.md`](gear.md), "Stowed"; the owner asked for it). The Paladin is the first; how far it is stands there.
+
+- The table of the twenty above is how they stand **ready to fight**. At peace each has a second stand, and it is the same man with the tension let out.
+- **An empty hand has a job or it hangs.** Now there are two of them: never two arms held as if something were still in them.
+- The outline changes: the shield is seen from behind and the mace from the side. He must still be known at the size of a phone, from in front too.
+- The way from one stand to the other is a movement like any other, with a hand that goes to the hip and a shield that comes from the back. It is cut short at once when a blow is due.
+- `poses.mjs` measures what is in the hand. What is stowed is looked at, from four sides.
 
 ## A blow is three pictures
 
@@ -148,11 +162,12 @@ The critics of round 8 found no broken wrist on forty hands, and five faults in 
 - [ ] As a black shape at the size of a phone: who is it, where does he look, what does he hold?
 - [ ] `poses.mjs` without a `!`.
 - [ ] Both hands enlarged: fist, wrist, forearm one line; the haft inside the fist.
-- [ ] Feet: both on the floor, toes a little out, knees over toes; `feet.mjs` without a `!`.
+- [ ] Feet: both on the floor, toes a little out, knees over toes; `feet.mjs` without a `!`; as wide as a man stands (26 to 60 cm across, `stance.mjs`), looked at bare, without what he carries (`bare=1`).
 - [ ] `home.mjs` without a `!`: nothing snaps into the stand after a blow.
 - [ ] From behind, with every arm where the pose puts it: no black under it.
 - [ ] What is held: right way up? A finger to be seen round it? Whose double is it at the size of a phone?
 - [ ] From the front at eye level nothing covers the face either.
+- [ ] At peace: the second stand, with everything stowed, looked at from four sides.
 - [ ] The round of the shift looked at once from first to last: no jump where it closes.
 - [ ] `wrists hafts elbows inside whips` 0; `play.js` in three sizes, pictures looked at.
 
@@ -182,6 +197,6 @@ Read in full or nearly so on 26 December 2026:
 
 ## Still open
 
-- The poses of *walking and running* follow the recordings; `poise` does not touch them. The same four questions (weight, against, face, weapon beside) could be asked of the passing picture of every stride.
+- The poses of *walking and running* follow the recordings; `poise` does not touch them. The same four questions (weight, against, face, weapon beside) could be asked of the passing picture of every stride. For the Paladin two critics asked them in round 10, and he failed on face and weapon; since then his right arm and his shield keep their own pose over the recording (`moves.keep`). For the other nineteen nobody has asked.
 - The twenty have been measured without gear of other sets. A wider shield or a longer sword changes "seen beside the body" by a few points.
 - Foes have no `poise`. The rule is the same; `def.poise` works for any rig that has these channels, but nobody has tried it on one.

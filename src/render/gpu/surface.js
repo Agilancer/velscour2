@@ -9,7 +9,10 @@
 //   gpu: { head: 'var<private> gN: vec4f; fn mine(...) ...',          what the pieces share: globals and functions
 //          map, rough, metal, normal, ao, emissive, out: '...',        the pieces, in WGSL, at the same places
 //          vary: { vExt: (t) => node },                                what is worked out for each point and wanted for each pixel (t: three/tsl)
-//          pos: (t, at) => node }                                      where the point goes, if not where it is (in the thing's own space)
+//          attrs: { ext: 'vec4' },                                     what each point (or each copy) brings along beyond the usual
+//          vert: '...',                                                where the point goes, if not where it is: writes `transformed`, in the thing's own space, before copies are set out.
+//                                                                      Reads position, the attrs, inst (the matrix of this copy; of one thing alone: nothing), modelMatrix, uTime, uHero, uEye, uUp, uBreath, its uniforms (no pictures)
+//          up: (t, at) => node }                                       where its foot stands (xz), if not where its own middle is
 // The pieces write to these names:  diffuse (vec3f), alpha | r, m | n (the normal, in view space) | dd, id, ds, sky (light come back: direct and
 // indirect diffuse, direct specular, mirrored sky), emissive | o (what leaves). They read these: vW, vWN, vP, pv (view position), vn, fc (the pixel),
 // front, uTime, uFade, uWet, uHero, uEye, view (the camera's matrix), every uniform they were given in `uniforms` by its own name (a texture t comes
@@ -24,7 +27,7 @@ import { LIB, upOf, node, tex } from './lib.js';
 import { WORLD } from '../surface.js';
 import { UP } from '../lift.js';
 
-const { wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute } = tsl;
+const { nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute } = tsl;
 
 const n1 = wgslFn('fn n1(t: texture_2d<f32>, s: sampler, p: vec2f) -> f32 { return textureSample(t, s, p).r; }');
 const gore = wgslFn('fn gore(t: texture_2d<f32>, s: sampler, p: vec2f) -> vec4f { return textureSample(t, s, vec2f(p.x, 1. - p.y)); }');      // the blood map is a rendered picture
@@ -104,6 +107,17 @@ const VUP = wgslFn('fn vUpOf(tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f, w
 const mine = (name, type, i) => materialReference('userData.u.' + name + '.value' + (i === undefined ? '' : '.' + i), type);
 const TYPE = (v) => typeof v === 'number' ? ['f32', 'float'] : v.isVector2 ? ['vec2f', 'vec2'] : v.isVector3 ? ['vec3f', 'vec3'] : v.isColor ? ['vec3f', 'color'] : v.isVector4 ? ['vec4f', 'vec4'] : v.isMatrix4 ? ['mat4x4f', 'mat4'] : v.isMatrix3 ? ['mat3x3f', 'mat3'] : null;
 
+/** The matrix of this copy of a thing that is drawn many times at once (three keeps its own to itself); of a thing alone: nothing. One for each herd, found when its shader is built. */
+const INST = new WeakMap();
+class Inst extends T.Node {
+  constructor() { super('mat4'); }
+  setup(builder) {
+    const o = builder.object, im = o.isInstancedMesh && o.instanceMatrix; if (!im) return mat4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1); let n = INST.get(im); if (n) return n; const count = Math.max(im.count, 1);
+    if (count * 64 <= builder.getUniformBufferLimit()) n = buffer(im.array, 'mat4', count).element(instanceIndex); else { const f = im.usage === T.DynamicDrawUsage ? instancedDynamicBufferAttribute : instancedBufferAttribute; n = mat4(...[0, 4, 8, 12].map((at) => f(new T.InterleavedBufferAttribute(im, 4, at)))); }
+    INST.set(im, n); return n;
+  }
+}
+
 /** The lamps of the grid: every pixel looks at its own cell. */
 class Grid extends T.LightingNode {
   constructor(tiers, wrap, vWN) { super(); this.tiers = tiers; this.wrap = wrap; this.vWN = vWN; }
@@ -140,16 +154,21 @@ function kind(key, o, U) {
   let k = KINDS.get(key); if (k) return k; const g = o.gpu || {}, vWN = varying(modelWorldMatrix.mul(vec4(normalLocal, 0)).xyz, 'vWN');
   if (!o.gpu && HOOKS.some((h) => o[h]) && !OWED.has(key)) { OWED.add(key); console.warn('WebGPU: no twin yet for the surface "' + key + '" (' + HOOKS.filter((h) => o[h]).join(', ') + ')'); }
   const args = { vW: positionWorld, vWN, vP: varying(positionGeometry, 'vP'), pv: positionView, vn: normalViewGeometry, fc: screenCoordinate.xy, front: frontFacing, view: cameraViewMatrix, ...tex('tGore', WORLD.tGore), ...tex('tNoise', WORLD.tNoise) };
-  { const foot = modelWorldMatrix.mul(vec4(0, 0, 0, 1)).xz, own = attribute('up', 'vec3'); args.uUp = node(UP.uUp); args.vUp = varying(o.up === 'own' ? own.x.add(own.yz.dot(positionWorld.xz.sub(foot))) : VUP({ ...tex('tUp', UP.tUp), uUp: args.uUp, w: positionWorld.xz, f: g.up ? g.up(tsl, args) : foot }), 'vUp'); }
+  const inst = nodeObject(new Inst()); args.LIB = LIB; args.inst = inst;
+  { const foot = modelWorldMatrix.mul(inst.mul(vec4(0, 0, 0, 1))).xz, own = attribute('up', 'vec3'); args.uUp = node(UP.uUp); args.vUp = varying(o.up === 'own' ? own.x.add(own.yz.dot(positionWorld.xz.sub(foot))) : VUP({ ...tex('tUp', UP.tUp), uUp: args.uUp, w: positionWorld.xz, f: g.up ? g.up(tsl, args) : foot }), 'vUp'); }
   for (const n of ['uGore', 'uTime', 'uFade', 'uWet', 'uHero', 'uEye', 'uBloodCol', 'uBloodK', 'uRim', 'uLift']) args[n] = node(WORLD[n]);
   Object.assign(args, o.wounds ? { w0: mine('uWound', 'vec4', 0), w1: mine('uWound', 'vec4', 1), w2: mine('uWound', 'vec4', 2), w3: mine('uWound', 'vec4', 3), uBlood: mine('uBlood', 'float'), uIce: mine('uIce', 'float'), uGone: mine('uGone', 'float'), uCoat: mine('uCoat', 'vec4'), uCoat2: mine('uCoat2', 'vec4'), uCoatM: mine('uCoatM', 'vec3'), uFlash: mine('uFlash', 'vec4'), uTint: mine('uTint', 'color'), uEdge: mine('uEdge', 'color'), uRimK: mine('uRimK', 'float') }
     : { w0: vec4(0), w1: vec4(0), w2: vec4(0), w3: vec4(0), uBlood: float(0), uIce: float(0), uGone: float(0), uCoat: vec4(0), uCoat2: vec4(0), uCoatM: vec3(0, 1, 3), uFlash: vec4(0), uTint: vec3(0), uEdge: vec3(0), uRimK: float(1) });
-  let more = '';                                                              // what this kind was given beyond the usual: its uniforms by their own names, and what it works out for each point
-  if (o.gpu) for (const n in U) { if (n in args || n === 'uWound') continue; const h = U[n], v = h.value, w = WORLD[n] === h; if (v === null || v?.isTexture) { const t = w ? node(h) : mine(n, 'texture'); args[n] = t; args[n + '_s'] = sampler(t); more += `, ${n}: texture_2d<f32>, ${n}_s: sampler`; } else { const ty = TYPE(v); if (!ty) continue; args[n] = w ? node(h) : mine(n, ty[1]); more += `, ${n}: ${ty[0]}`; } }
+  let more = '', moreV = ''; const argsV = {};                                                              // what this kind was given beyond the usual: its uniforms by their own names, and what it works out for each point
+  if (o.gpu) for (const n in U) { if (n in args || n === 'uWound') continue; const h = U[n], v = h.value, w = WORLD[n] === h; if (v === null || v?.isTexture) { const t = w ? node(h) : mine(n, 'texture'); args[n] = t; args[n + '_s'] = sampler(t); more += `, ${n}: texture_2d<f32>, ${n}_s: sampler`; } else { const ty = TYPE(v); if (!ty) continue; args[n] = argsV[n] = w ? node(h) : mine(n, ty[1]); more += `, ${n}: ${ty[0]}`; moreV += `, ${n}: ${ty[0]}`; } }
   for (const n in g.vary || {}) { const v = g.vary[n](tsl, args); args[n] = v; more += `, ${n}: ${v.wgsl || 'vec4f'}`; }
+  delete args.LIB; delete args.inst; let pos = g.pos ? g.pos(tsl, args) : null;
+  if (g.vert) { let ap = ''; const aa = {}, WG = { float: 'f32', vec2: 'vec2f', vec3: 'vec3f', vec4: 'vec4f' }; for (const n in g.attrs || {}) { ap += `, ${n}: ${WG[g.attrs[n]]}`; aa[n] = attribute(n, g.attrs[n]); }
+    const moved = wgslFn(`fn moved(position: vec3f, inst: mat4x4f, modelMatrix: mat4x4f, uTime: f32, uHero: vec3f, uEye: vec3f, uUp: vec4f, uBreath: vec4f${ap}${moreV}) -> vec3f { var transformed = position;\n{ ${g.vert} }\n  return transformed; }`, [...LIB, ...(g.head ? [code(short(g.head))] : [])])({ position: positionGeometry, inst, modelMatrix: modelWorldMatrix, uTime: args.uTime, uHero: args.uHero, uEye: args.uEye, uUp: args.uUp, uBreath: node(WORLD.uBreath), ...aa, ...argsV });
+    pos = positionLocal.add(mat3(inst).mul(moved.sub(positionGeometry))); }
   const inc = [...LIB, n1, gore, bayer, max3, lin, GLOBALS, ...(g.head ? [code(short(g.head))] : [])], fn = (src) => wgslFn(short(src), inc);
   const P = fn(PRE(o, g, more))({ base: materialColor, ...args }).toVar('surfP'), rm = fn(RM(o, g, more))({ r0: materialRoughness, m0: materialMetalness, ...args }).toVar('surfRM');
-  k = { o, args, colorNode: P, roughnessNode: rm.x, metalnessNode: rm.y, normalNode: o.wounds || o.ground || g.normal ? fn(NRM(o, g, more))({ n0: materialNormal, ...args }) : null, positionNode: g.pos ? g.pos(tsl, args) : null, lift: () => modelViewMatrix.mul(positionLocal).xyz.add(mat3(cameraViewMatrix).mul(vec3(0, args.vUp, 0))), fin: fn(FIN(o, g, more)), ao: o.ao ? varying(attribute('ao', 'float'), 'vAo') : float(1), grid: o.grid ? new Grid(o.grid, o.wrap, vWN) : null };
+  k = { o, args, colorNode: P, roughnessNode: rm.x, metalnessNode: rm.y, normalNode: o.wounds || o.ground || g.normal ? fn(NRM(o, g, more))({ n0: materialNormal, ...args }) : null, positionNode: pos, lift: () => modelViewMatrix.mul(positionLocal).xyz.add(mat3(cameraViewMatrix).mul(vec3(0, args.vUp, 0))), fin: fn(FIN(o, g, more)), ao: o.ao ? varying(attribute('ao', 'float'), 'vAo') : float(1), grid: o.grid ? new Grid(o.grid, o.wrap, vWN) : null };
   KINDS.set(key, k); return k;
 }
 

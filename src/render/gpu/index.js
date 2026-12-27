@@ -14,7 +14,7 @@ import { shade } from './shade.js';
 
 export async function renderer(canvas) {
   const WANT = ['core-features-and-limits', 'float32-filterable', 'rg11b10ufloat-renderable', 'depth-clip-control', 'clip-distances', 'indirect-first-instance', 'texture-compression-bc', 'texture-compression-etc2', 'texture-compression-astc'];      // not everything the card offers: some of it (16 bit floats in shaders) wants a compiler of its own that is not always there, and then no device is given at all
-  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), device = await adapter.requestDevice({ requiredFeatures: WANT.filter((f) => adapter.features.has(f)) });
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), device = await adapter.requestDevice({ requiredFeatures: WANT.filter((f) => adapter.features.has(f)), requiredLimits: { maxVertexBuffers: adapter.limits.maxVertexBuffers, maxVertexAttributes: adapter.limits.maxVertexAttributes } });      // a herd of many has eleven buffers for each point; eight are promised, most cards give more
   const R = new T.WebGPURenderer({ canvas, device, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R._getFallback = null;      // three would quietly go on with a WebGL2 of its own; ours is the better one, and the reason is worth knowing
   await R.init(); return R;
 }

@@ -52,7 +52,7 @@ def given(r):
     """Stuffs a book gives on the spot (quickbody.py): recipe key `stuffs`, {name: (like which one of ours, its colour or None, its roughness or None)}. The picture stays, its middle becomes that colour."""
     for n, (b, c, ro) in r.pop('stuffs', {}).items():
         f, tile, tint, rough, metal = STUFF[b]; f, tint = (f, tint) if c is None else (tuple(c), one) if isinstance(f, tuple) else (f, tuple(np.array(c) / pic(f).mean((0, 1)))); STUFF[n] = (f, tile, tint, rough if ro is None else ro, metal)
-        for D in (CLOTH, LAY): b in D and D.update({n: D[b]})
+        for D in (CLOTH, LAY): D.pop(n, None); b in D and D.update({n: D[b]})
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
     n = lambda f, st, sd, kind=0, o=3: noise_points(np.ascontiguousarray(p * np.array(st, float)), kind, float(f), float(sd), o); side = (1 - np.abs(nn[:, 1:2] / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)))[:, 0]

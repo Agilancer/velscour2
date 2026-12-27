@@ -11,10 +11,10 @@ THE WORDS (anything not said is chosen by the name, so that no two are alike; ev
           who:   bare gape noseless eyeless toothy old fat brute long jawless split skull | stag ram goat ox boar wolf horse crow heron fish (bones; with a skin: ('goat', 'hide')) | bundle lantern cage bell candle stump none
           wears: hood cowl veil sack wraps blindfold helm kettle hat tallhat beak crown spikes thorns mask bonnet mitre hair horns antlers halo bucket   overgrown by: coral fungus roots
  wears    from the inside out: breeches shirt boots clogs greaves gown robe skirt coat greatcoat frock apron tabard rags loin wraps bracers shawl cape cloak furs straw leaves kelp mail plate pauldrons ribs chains belt cord sash baldric stole keys skulls hooks
- R, L     axe greataxe spear trident pitchfork sickle scythe sword broken greatsword mace flail hammer maul pick hook staff crook lantern torch censer book bow crossbow net oar shovel saw cleaver knife club banner bell bucket skull chain candle stake ladle | wheel door round tower (on the forearm) | claws
- back     pack sticks stakes barrel cage coffin branches wings skinwings quiver banner candles roots hive bell door wheel corpse spears furnace basket gravestone skulls
+ R, L     axe greataxe spear trident pitchfork sickle scythe sword broken greatsword mace flail hammer maul pick hook staff crook lantern torch censer book bow crossbow net oar shovel saw cleaver knife club banner bell bucket skull chain candle stake ladle halberd rake broom anchor candelabra jar key femur whip head scales | wheel door round tower (on the forearm) | claws
+ back     (one, or a list of them) pack sticks stakes barrel cage coffin branches wings skinwings quiver banner candles roots hive bell door wheel corpse spears furnace basket gravestone skulls
  grows    (what, where, how many[, how big]): fungus crystal barnacle thorn root candle nail feather arrow icicle spur moss coral boil eye tooth shard   where: head shoulders back chest arms hands belly legs all
- skin     a stuff, or a colour. blood 0 to 1. Anything else a Thing's recipe knows (land, light, sat, glow ...) goes straight through.
+ skin     a stuff, or a colour. blood 0 to 1. (What cloth is not named is one of three or four quiet ones, by the name; weathered wood and iron are dark by themselves.) Anything else a Thing's recipe knows (land, light, sat, glow ...) goes straight through.
  STUFFS   wherever a stuff is named: a name of bake.py ('ashwool'), a colour of its own ((.12, .05, .04)), a colour and how rough it is (((.12, .05, .04), .8)), or like which stuff in what colour (('oxblood', (.05, .09, .08))). ('gown', stuff, dict(long=.7)) gives a garment its own numbers.
  extra    lambda T, at, q: ...   own handiwork before it is painted. q(x, y, z): a place on the trunk of a man of 1.90; q.p(x, y, z): one on the head; q.k: his size; q.ask(p): the nearest place on what he has on so far, and which way it looks; q.stuff(x): a stuff given on the spot; q.hung: what is in his hands is made standing up, see held()
 What a hand holds is made upright (y towards its business end, z its edge, 0 where the hand is) and laid across the palm; the game closes the fist (src/anim/quickfolk.js says so by itself when told `holds`)."""
@@ -26,6 +26,7 @@ from wear import garb, belted, shoe, shawl, wing, plume, crowhead
 from folk import coat, frock, hat
 TREE, V3 = list(IN.TREE), lambda *p: np.array(p, float)
 GORE, DRY, SOOT, SOIL, HOT = (.15, .016, .012), (.075, .016, .012), (.03, .027, .024), (.085, .062, .045), (1., .62, .20)
+GREY, STEEL = ('grey', (.200, .172, .140), .93), ('iron', (.165, .158, .150), .52)                                         # weathered wood and beaten iron, dark enough to let a face be the light spot
 BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f
 side = lambda q: 1 if q == 'L' else -1
@@ -38,7 +39,9 @@ class Who:
     def n(s, tris): return int(tris * s.fat)
     def stuff(s, x, base='dun'):
         """A stuff of bake.py by its name, or one made on the spot."""
-        if x is None: return base
+        if isinstance(base, list): base = base[(zlib.crc32(s.T.name.encode()) + len(s.T.P)) % len(base)]                    # one of several, by his name
+        if x is None: return base if isinstance(base, str) else s.stuff(base)
+        base = base if isinstance(base, str) else base[0]
         if isinstance(x, str): return x
         x = list(x); c = ro = None
         if isinstance(x[0], str): base = x.pop(0)
@@ -66,6 +69,9 @@ class Who:
     def hit(s, o, d, far_=2.):
         """What one meets first who comes from outside towards o along -d: the place, and which way it looks. None: nothing there."""
         d = unit(d); o = np.asarray(o, float); h = s.ask.tree.ray_cast(Vector(o + d * far_), Vector(-d), far_ * 1.2); return (np.array(h[0]), np.array(h[1])) if h[0] else (None, None)
+    def flank(s, y, d):
+        """The trunk seen from the side; an arm that hangs before it is not meant."""
+        c = s.q(0, y, 0); d = unit(d); h, n = s.hit(c, d); return (h, n) if h is not None and np.linalg.norm(h - c) < (.215 * s.wide + .12 * s.belly + .06 * max(0, s.bulk - 1)) * s.k else s.ask(c + d * .14 * s.wide * s.k)
     def back(s, x, y): p = s.q(x, y, 0); h, n = s.hit(p, (0, .1, -1)); return h if h is not None else s.q(x, y, -.13)
     def front(s, x, y): p = s.q(x, y, 0); h, n = s.hit(p, (0, 0, 1)); return h if h is not None else s.q(x, y, .13)
 
@@ -84,11 +90,14 @@ def plate(P, t=.012, o=(0, 0, 0), x=(0, 0, 1), y=(0, 1, 0), mid=None):
 def outline(a, wid, n=8): return [(x + w / 2, y) for x, y, w in a] + [(x - w / 2, y) for x, y, w in a[::-1]]
 def ring(b, c, d, w, stuff, n=14, off=.004, t=.005, bone='*', a0=0, a1=360, reach=.7, W=None, slack=0., over=None):
     """A strap or a bandage that lies on whatever is there: once round c, across d (or from a0 to a1 degrees)."""
-    A = on(*many([(v, f, None) for v, f in over])[:2]).tree if over else b.ask.tree; d = unit(d); R = towards([0, 1, 0], d); c = np.asarray(c, float); X, last = [], .1
+    A = on(*many([(v, f, None) for v, f in over])[:2]).tree if over else b.ask.tree; d = unit(d); R = towards([0, 1, 0], d); c = np.asarray(c, float); X, last, RR = [], .1, []
     for i in range(n + 1):
         a = math.radians(a0 + (a1 - a0) * i / n); e = R @ V3(math.sin(a), 0, math.cos(a)); L = []
         for y in (-.5, 0, .5): h = A.ray_cast(Vector(c + d * y * w + e * reach), Vector(-e), reach)[0]; L.append(reach - (Vector(c + d * y * w + e * reach) - h).length if h else np.nan)
-        r = np.nanmax(L) if not np.all(np.isnan(L)) else last; last = r; [X.append(c + d * y * w * (1 + .10 * math.sin(i * 2.1 + y)) + e * (r + off + z) - UP * slack * .5 * (1 + math.cos(a))) for y, z in ((-.5, -.003), (-.36, t), (.36, t), (.5, -.003))]
+        last = np.nanmax(L) if not np.all(np.isnan(L)) else last; RR.append(last)
+    far_ = 1.75 * np.median(RR) if abs(a1 - a0) >= 360 else 9.                                    # what is twice as far away as the rest is an arm that hangs beside him
+    for i, r in enumerate(RR):
+        r = min(r, far_); a = math.radians(a0 + (a1 - a0) * i / n); e = R @ V3(math.sin(a), 0, math.cos(a)); [X.append(c + d * y * w * (1 + .10 * math.sin(i * 2.1 + y)) + e * (r + off + z) - UP * slack * .5 * (1 + math.cos(a))) for y, z in ((-.5, -.003), (-.36, t), (.36, t), (.5, -.003))]
     X = np.array(X); full = abs(a1 - a0) >= 360
     if full: X[-4:] = X[:4]
     r = X.reshape(n + 1, 4, 3); q = r.copy(); q[1:-1] = r[1:-1] * .6 + (r[:-2] + r[2:]) * .2; X = q.reshape(-1, 3); F = grid(None, 3, n); F = F if (normals(X, F) * (X - c)).sum() > 0 else F[:, ::-1]; U = np.array([(i / n * TAU * .15, y * w) for i in range(n + 1) for y in (0, .1, .9, 1)]); m = (X, F, U) if full else backed(X, F, U); b.T.add(m, stuff, bone=bone, W=None if W is None else W(m[0])); return X
@@ -282,7 +291,7 @@ def h_coral(b, stuff, o): b.own['coral'] = stuff; grown(b, 'coral', o.get('n', 9
 def h_fungus(b, stuff, o): b.own['fungus'] = stuff; grown(b, 'fungus', o.get('n', 12), size=o.get('size', 1.1))
 @worn
 def h_roots(b, stuff, o): b.own['root'] = stuff; grown(b, 'root', o.get('n', 12), size=o.get('size', 1.2))
-HEADSTUFF = dict(hood='brown', cowl='dark', veil='mourning', sack='sack', wraps='oldlinen', blindfold='rags', helm='blackiron', kettle='iron', hat='dark', tallhat='dark', beak='apron', crown='oldgilt', spikes='blackiron', thorns='twig', mask='oldbone', bonnet='oldlinen', mitre='oxblood', hair='weeds', horns='horn', antlers='obone', halo='oldgilt', bucket='grey', coral='coral', fungus='fungus', roots='root', skull='skullbone', stump='bark', bundle='rags', lantern='blackiron', cage='rust', bell='oldbronze', candle='tallow', **{q: 'skullbone' for q in BEAST})
+HEADSTUFF = dict(hood='brown', cowl='dark', veil='mourning', sack='sack', wraps='oldlinen', blindfold='rags', helm='blackiron', kettle=STEEL, hat='dark', tallhat='dark', beak='apron', crown='oldgilt', spikes='blackiron', thorns='twig', mask='oldbone', bonnet='oldlinen', mitre=('oxblood', (.140, .030, .024)), hair='weeds', horns='horn', antlers='obone', halo='oldgilt', bucket=GREY, coral='coral', fungus='fungus', roots='bark', skull='skullbone', stump='bark', bundle='rags', lantern='blackiron', cage='rust', bell='oldbronze', candle='tallow', **{q: 'skullbone' for q in BEAST})
 
 
 # ------------------------------------------------------------------------------------------------ small things that are used in more than one place
@@ -306,7 +315,7 @@ def links(b, P, r=.022, w=.0062, bone=None, stuff='rust'):
 
 
 # ------------------------------------------------------------------------------------------------ what they have on
-WEAR, WEARSTUFF = {}, dict(breeches='brown', shirt='linen', boots='boots', clogs='grey', greaves='iron', gown='mourning', robe='habit', skirt='dun', coat='dark', greatcoat='dark', frock='brown', apron='apron', tabard='oxblood', rags='rags', loin='rags', wraps='oldlinen', bracers='hide', shawl='madder', cape='dark', cloak='pitch', furs='hide', straw='straw', leaves='weeds', kelp='weeds', mail='blackiron', plate='iron', pauldrons='iron', ribs='oldbone', chains='rust', belt='hide', cord='cord', sash='madder', baldric='hide', stole='oxblood', keys='brass', skulls='skullbone', hooks='rust')
+WEAR, WEARSTUFF = {}, dict(breeches=[('brown', (.066, .050, .036)), ('dun', (.075, .070, .058)), ('brown', (.044, .043, .046)), ('brown', (.058, .056, .036))], shirt=['linen', 'feedsack', ('linen', (.20, .185, .150)), ('linen', (.13, .14, .135))], boots='boots', clogs=GREY, greaves=STEEL, gown='mourning', robe=['habit', ('habit', (.085, .072, .056)), ('habit', (.060, .030, .028))], skirt=['dun', ('dun', (.085, .060, .045)), 'dark'], coat=['dark', ('dark', (.060, .062, .050)), ('brown', (.080, .054, .036))], greatcoat=['dark', ('dark', (.046, .052, .060)), ('brown', (.070, .052, .038))], frock=[('brown', (.095, .072, .050)), 'dun', ('brown', (.070, .074, .062))], apron='apron', tabard=[('oxblood', (.125, .026, .022)), ('oxblood', (.040, .055, .062)), ('oxblood', (.100, .070, .024))], rags='rags', loin='rags', wraps='oldlinen', bracers='hide', shawl='madder', cape='dark', cloak='pitch', furs='hide', straw='straw', leaves='weeds', kelp='weeds', mail='blackiron', plate=STEEL, pauldrons=STEEL, ribs='oldbone', chains='rust', belt='hide', cord='cord', sash='madder', baldric='hide', stole=[('oxblood', (.125, .026, .022)), ('oxblood', (.110, .082, .030))], keys='brass', skulls='skullbone', hooks='rust')
 def wear(f): WEAR[f.__name__[2:]] = f; return f
 def cloth_of(b, st, trunk, arms, o, legs=None, tris=900, **k):
     """A garment cut to him, humps and bellies too."""
@@ -339,7 +348,7 @@ def skirt(b, st, o, a0=0., long=.80, flare=1.8, tris=950, top=.10):
     """Cloth that is tied at the waist: only what falls."""
     T, at, k, g = b.T, b.at, b.k, b.g; h = at['hips']; long = o.get('long', long); flare = o.get('flare', flare); nu, nv = 32, 12; V, U = [], []; y0 = h[1] + top * k; A = np.linspace(a0, TAU - a0, nu + 1); R = []
     for a in A: d = V3(math.sin(a), 0, math.cos(a)); x, _ = b.hit(h + UP * top * k, d); R.append((float((x - h) @ d) if x is not None else .15 * k) + .010 * k)
-    R = np.array(R); f_ = o.get('folds', 9)
+    R = np.minimum(R, (.205 * b.wide + .10 * b.belly + .06 * max(0, b.bulk - 1)) * k); f_ = o.get('folds', 9)                                   # a hand that hangs beside the hip is not the hip
     for j in range(nv + 1): t = j / nv; r = R * (1 + (flare - 1) * t ** .8) * (1 + .07 * np.sin(A * f_ + b.seed) * sst(0, .4, t)); [(V.append((h[0] + math.sin(a) * q, y0 - long * k * t, h[2] + math.cos(a) * q * .94)), U.append((a * .22 * k, t * long * k))) for a, q in zip(A, r)]
     V, U = np.array(V), np.array(U); F = grid(None, nu, nv); row = np.repeat(np.arange(nv + 1), nu + 1) / nv; ii = np.tile(np.arange(nu + 1), nv + 1) / nu; V = V + g.normal(0, .004, V.shape) * (row > .1)[:, None]; V[nu::nu + 1] = V[::nu + 1] if a0 == 0 else V[nu::nu + 1]; e = 1 - o.get('torn', .35) * (.4 + .6 * nz(np.column_stack([ii * 7, ii * 0, ii * 0 + b.seed]), 1.4, b.seed)) * (.35 + .65 * np.sin(ii * 41 + b.seed) ** 2); u, f = hem(V, F, row <= np.maximum(e, .3)); v, uv = V[u], U[u]; n = normals(v, f); f = f if (n * (v - h) * [1, 0, 1]).sum() > 0 else f[:, ::-1]; drape(b, v, f, uv, st, tris, o, hang=True); b.skirted = y0 - long * k; [T.spot([math.sin(a) * .30, b.skirted + .02, math.cos(a) * .28], .12, SOIL, g.uniform(.35, .65), .95, [math.sin(a) * .30, b.skirted + .12, math.cos(a) * .28]) for a in np.linspace(0, TAU, 8)[:-1]]
 def drape(b, v, f, uv, st, tris, o, hang=False, bone='*', W=None, off=.007):
@@ -414,7 +423,7 @@ def w_wraps(b, st, o):
 def w_bracers(b, st, o):
     for q in b.arms: a, e = b.at['fore' + q], b.at['hand' + q]; [ring(b, a + (e - a) * t, unit(e - a), .075 * b.k, st, 9, bone='fore' + q, reach=.16 * b.k, t=.007, off=.005) for t in (.42, .66, .86)]
 @wear
-def w_shawl(b, st, o, front=.32, back=.42, torn=.4): b.own.setdefault('collar', 1); n0 = len(b.T.P); v, f = shawl(b.T, b.at, st, b.seed + n0, front=o.get('front', front), back=o.get('back', back), over=b.over(6), tris=b.n(o.get('tris', 760)), frames=20, torn=o.get('torn', torn), neck=.088, nu=34, nv=12, k=b.k, lining=b.stuff(o.get('lining'), 'pit'), bone='*' if 0 else 'chest', W=lambda V: weigh(V, 'chest', *[('arm' + q, .75 * sst(.17 * b.k, .30 * b.k, side(q) * V[:, 0]) * (V[:, 1] < b.at['arm' + q][1] + .12 * b.k)) for q in b.arms])); b.lay(v, f); b.layers[-1] = (v, f, n0, False)
+def w_shawl(b, st, o, front=.32, back=.42, torn=.4): b.own.setdefault('collar', 1); n0 = len(b.T.P); v, f = shawl(b.T, b.at, st, b.seed + n0, front=o.get('front', front), back=o.get('back', back), over=b.over(6), tris=b.n(o.get('tris', 760)), frames=20, torn=o.get('torn', torn), neck=.088, nu=34, nv=12, k=b.k, lining=b.stuff(o.get('lining'), 'pit'), bone='chest', W=lambda V: weigh(V, 'chest', *[('arm' + q, .75 * sst(.17 * b.k, .30 * b.k, side(q) * V[:, 0]) * (V[:, 1] < b.at['arm' + q][1] + .12 * b.k)) for q in b.arms])); b.lay(v, f); b.layers[-1] = (v, f, n0, False)
 @wear
 def w_cape(b, st, o): w_shawl(b, st, {'front': .30, 'back': .62, 'tris': 900, 'torn': .25, **o})
 @wear
@@ -460,7 +469,7 @@ def w_mail(b, st, o):
 @wear
 def w_plate(b, st, o):
     """A breastplate and a back, beaten to a ridge, with straps under the arms."""
-    k = b.k; q = b.q; C = Clay(.0068 * k); C.on('chest'); w, d = b.wide * k, b.deep * k; C.egg(q(0, 1.34, .004), V3(.176 * w, .180 * k, .140 * d + .04 * b.belly * k), q.R(1.34), .02); C.egg(q(0, 1.18, .006), V3(.150 * w, .120 * k, .122 * d + .07 * b.belly * k), q.R(1.18), .03); C.cap(q(0, 1.42, .110), q(0, 1.12, .125 + .08 * b.belly), .020 * k, .030 * k, .03); b.hump and C.egg(q(0, 1.45, -.10 - .06 * b.hump), V3(.150, .13, .09 + .07 * b.hump) * k, None, .04); [C.cap(q(s * .16, 1.47, 0), q(s * .34, 1.40, 0), .080 * k, .10 * k, .008, -1) for s in (-1, 1)]; C.cap(q(0, 1.52, .01), q(0, 1.66, .02), .098 * k, .13 * k, .008, -1); C.egg(q(0, 1.0, 0), V3(.3, .085, .3) * k, None, .006, -1); C.egg(q(0, 1.30, .0), V3(.150 * w, .24 * k, .112 * d + .04 * b.belly * k), q.R(1.3), .004, -1)
+    k = b.k; q = b.q; C = Clay(.0068 * k); C.on('chest'); m_ = 1 + .26 * max(0, b.bulk - 1); w, d = b.wide * k * m_, b.deep * k * m_; C.egg(q(0, 1.34, .004), V3(.176 * w, .180 * k, .140 * d + .04 * b.belly * k), q.R(1.34), .02); C.egg(q(0, 1.18, .006), V3(.150 * w, .120 * k, .122 * d + .07 * b.belly * k), q.R(1.18), .03); C.cap(q(0, 1.42, .110), q(0, 1.12, .125 + .08 * b.belly), .020 * k, .030 * k, .03); b.hump and C.egg(q(0, 1.45, -.10 - .06 * b.hump), V3(.150, .13, .09 + .07 * b.hump) * k, None, .04); [C.cap(q(s * .16, 1.47, 0), q(s * .34, 1.40, 0), .080 * k, .10 * k, .008, -1) for s in (-1, 1)]; C.cap(q(0, 1.52, .01), q(0, 1.66, .02), .098 * k, .13 * k, .008, -1); C.egg(q(0, 1.0, 0), V3(.3, .085, .3) * k, None, .006, -1); C.egg(q(0, 1.30, .0), V3(.150 * w, .24 * k, .112 * d + .04 * b.belly * k), q.R(1.3), .004, -1)
     v, f = clayed(b, C, st, 760, 'chest', lambda V, N: .0035 * nz(V, 9, b.seed) - .004 * np.abs(nz(V, 16, 4))); b.lay(v, f); g = b.g; [b.T.spot(b.front(g.uniform(-.1, .1), g.uniform(1.15, 1.42)), g.uniform(.02, .05), (.10, .045, .022), .7, .9) for _ in range(5)]; tr = o.get('trim'); tr and [ring(b, q(0, y, 0), q.R(y)[1], .018 * k, tr, 16, bone='chest') for y in (1.10, 1.24)]; b.T.spot(b.front(-.06, 1.30), .07, GORE, .7 * b.blood, .35, b.front(-.05, 1.14))
 @wear
 def w_pauldrons(b, st, o):
@@ -474,7 +483,7 @@ def w_pauldrons(b, st, o):
 @wear
 def w_ribs(b, st, o):
     """Somebody else's ribs, worn over the own."""
-    k = b.k; [tubes(b, [b.back(s * .03, y + .02) - V3(0, 0, .010), b.hit(b.q(0, y, 0), (s, 0, -.25))[0] + V3(s * .014, 0, 0), b.hit(b.q(0, y - .03, 0), (s * .8, 0, .8))[0] + V3(s * .010, 0, .010), b.front(s * .035, y - .05) + V3(0, 0, .014)], V3(.011, .012, .011, .007) * k, st, 'chest', 5, 3) for s in (-1, 1) for y in (1.44, 1.38, 1.32, 1.26, 1.20) if b.hit(b.q(0, y, 0), (s, 0, -.25))[0] is not None]; [b.T.add(lump(.021 * k, b.g, b.back(0, y) - V3(0, 0, .010), .15, 1), st, bone='chest') for y in np.linspace(1.16, 1.50, 6)]; b.T.spot(b.front(0, 1.3), .06, DRY, .7, .6)
+    k = b.k; [tubes(b, [b.back(s * .03, y + .02) - V3(0, 0, .010), b.flank(y, (s, 0, -.25))[0] + V3(s * .014, 0, 0), b.flank(y - .03, (s * .8, 0, .8))[0] + V3(s * .010, 0, .010), b.front(s * .035, y - .05) + V3(0, 0, .014)], V3(.011, .012, .011, .007) * k, st, 'chest', 5, 3) for s in (-1, 1) for y in (1.44, 1.38, 1.32, 1.26, 1.20) if b.flank(y, (s, 0, -.25))[0] is not None]; [b.T.add(lump(.021 * k, b.g, b.back(0, y) - V3(0, 0, .010), .15, 1), st, bone='chest') for y in np.linspace(1.16, 1.50, 6)]; b.T.spot(b.front(0, 1.3), .06, DRY, .7, .6)
 @wear
 def w_chains(b, st, o):
     k = b.k
@@ -482,11 +491,11 @@ def w_chains(b, st, o):
     for q in b.arms: h, a = b.at['hand' + q], b.at['fore' + q]; d = unit(h - a); b.T.add(tube([h - d * .035 * k + V3(0, math.sin(t), math.cos(t)) * .048 * k for t in np.linspace(0, TAU, 9)], .011 * k, 5, cap=False), st, bone='fore' + q); links(b, [h - d * .035 * k - UP * .05 * k, h - d * .03 * k - UP * .24 * k], .023 * k, .0066 * k, 'fore' + q, st)
 def waist(b, y=1.045): return b.q(0, y, 0)
 @wear
-def w_belt(b, st, o): X = ring(b, waist(b, o.get('at', 1.05)), (0, 1, .04), .046 * b.k, st, 20, t=.008); f = X[X[:, 2].argmax()]; T = b.T; k = b.k; T.add(tube([f + V3(x, y, .008) * k for x, y in ((-.026, -.028), (.026, -.028), (.026, .028), (-.026, .028), (-.026, -.028))], .0065 * k, 4), o.get('buckle', 'brass'), bone='hips'); [T.P[i].update(bone='spine>hips' if 0 else '*') for i in (-1,)]; b.hung_from(o.get('hangs', b.g.choice(['pouch', 'knife', 'both'])))
+def w_belt(b, st, o): X = ring(b, waist(b, o.get('at', 1.05)), (0, 1, .04), .046 * b.k, st, 20, t=.008); f = X[X[:, 2].argmax()]; T = b.T; k = b.k; T.add(tube([f + V3(x, y, .008) * k for x, y in ((-.026, -.028), (.026, -.028), (.026, .028), (-.026, .028), (-.026, -.028))], .0065 * k, 4), o.get('buckle', 'brass'), bone='hips'); [T.P[i].update(bone='*') for i in (-1,)]; b.hung_from(o.get('hangs', b.g.choice(['pouch', 'knife', 'both'])))
 def hung_from(b, what):
     k = b.k; s = b.g.choice([-1, 1])
-    if what in ('pouch', 'both'): p, n = b.hit(waist(b, .99), (s * .8, 0, .6)); b.T.add(put(lump(.052 * k, b.g, (0, 0, 0), .15, 1), p + n * .035 * k - UP * .02 * k, (0, 0, 0), (1, 1.2, .8)), 'hide', bone='hips')
-    if what in ('knife', 'both'): p, n = b.hit(waist(b, .99), (-s * .9, 0, .35)); d = unit(V3(0, -1, -.25)); tubes(b, [p + n * .025 - d * .10 * k, p + n * .025 + d * .02 * k], .012 * k, 'oak', 'hips', 5, 1); tubes(b, [p + n * .028 + d * .02 * k, p + n * .032 + d * .20 * k], V3(.020, .009) * k, 'hide', 'hips', 5, 1, flat=.5)
+    if what in ('pouch', 'both'): p, n = b.flank(.99, (s * .8, 0, .6)); b.T.add(put(lump(.052 * k, b.g, (0, 0, 0), .15, 1), p + n * .035 * k - UP * .02 * k, (0, 0, 0), (1, 1.2, .8)), 'hide', bone='hips')
+    if what in ('knife', 'both'): p, n = b.flank(.99, (-s * .9, 0, .35)); d = unit(V3(0, -1, -.25)); tubes(b, [p + n * .025 - d * .10 * k, p + n * .025 + d * .02 * k], .012 * k, 'oak', 'hips', 5, 1); tubes(b, [p + n * .028 + d * .02 * k, p + n * .032 + d * .20 * k], V3(.020, .009) * k, 'hide', 'hips', 5, 1, flat=.5)
 Who.hung_from = hung_from
 @wear
 def w_cord(b, st, o):
@@ -572,7 +581,7 @@ def t_staff(b, st, o):
     """A stick, and on top of it: skull, crystal, bell, candle, ring, claw, wheel."""
     k = b.k; top = o.get('top', b.g.choice(['skull', 'crystal', 'ring', 'claw', 'candle'])); P = [V3(b.g.normal(0, .014), y, b.g.normal(0, .014)) for y in np.linspace(-.80, .78, 7)]; b.T.add(tube(np.array(P) * k, V3(.017, .016, .018, .017, .019, .018, .024) * k, 6), st if st != 'honed' else 'bark'); e = P[-1] * k
     if top == 'skull': skullet(b, e + UP * .055 * k, (0, 0, 1), .070 * k, None)
-    if top == 'crystal': [b.T.add(tube([e - UP * .02, e + d * l * .75 * k, e + d * l * k], V3(.020, .024, .001) * k, 5), b.own.get('crystal', 'glass'), bone=None) for d, l in ((UP, .20), (unit(V3(.4, 1, .2)), .13), (unit(V3(-.3, 1, -.4)), .12))]; [tubes(b, [e - UP * .03 * k, e + V3(math.sin(a) * .05, .05, math.cos(a) * .05) * k, e + V3(math.sin(a) * .035, .12, math.cos(a) * .035) * k], V3(.012, .009, .003) * k, 'bark', None, 4, 2) for a in (0, 2.1, 4.2)]
+    if top == 'crystal': [b.T.add(tube([e - UP * .02, e + d * l * .75 * k, e + d * l * k], V3(.020, .024, .001) * k, 5), b.own.get('crystal') or b.stuff((.16, .42, .46, .18), 'nail'), bone=None) for d, l in ((UP, .20), (unit(V3(.4, 1, .2)), .13), (unit(V3(-.3, 1, -.4)), .12))]; [tubes(b, [e - UP * .03 * k, e + V3(math.sin(a) * .05, .05, math.cos(a) * .05) * k, e + V3(math.sin(a) * .035, .12, math.cos(a) * .035) * k], V3(.012, .009, .003) * k, 'bark', None, 4, 2) for a in (0, 2.1, 4.2)]
     if top == 'ring': b.T.add(tube([e + V3(0, .11 + math.cos(a) * .10, math.sin(a) * .10) * k for a in np.linspace(0, TAU, 13)], .010 * k, 5, cap=False), o.get('metal', 'oldgilt')); [links(b, [e + V3(0, .03, z) * k, e + V3(0, -.10, z * 1.1) * k], .014 * k, .004 * k, None, o.get('metal', 'oldgilt')) for z in (-.07, .07)]
     if top == 'claw': [tubes(b, [e - UP * .03 * k, e + V3(math.sin(a) * .07, .05, math.cos(a) * .07) * k, e + V3(math.sin(a) * .075, .13, math.cos(a) * .075) * k, e + V3(math.sin(a) * .03, .19, math.cos(a) * .03) * k], V3(.014, .012, .009, .001) * k, o.get('metal', 'obone'), None, 5, 2) for a in np.linspace(0, TAU, 5)[:-1]]
     if top == 'candle': b.T.add(put(lathe([(.02, -.01), (.06, .0), (.062, .012), (.001, .012)], 8), e, (0, 0, 0), k), 'rust'); [taper_(b, e + V3(x, .01, z) * k, .017 * k, h * k, None) for x, z, h in ((0, .025, .11), (.03, -.015, .07), (-.03, -.012, .09))]
@@ -610,7 +619,7 @@ def t_net(b, st, o):
         [b.T.add(tube([V3(math.sin(a) * q * (1 + .2 * math.sin(a * 3 + y * 9)), -y + .02 * math.sin(a * 5), math.cos(a) * q * (1 + .2 * math.cos(a * 4))) * k for a in np.linspace(0, TAU, 12)], .006 * k, 3, cap=False), 'hemp') for y, q in ((.16, .045), (.28, .068), (.40, .090), (.52, .108), (.64, .122))]
     hang_down(b, f)
 @hold()
-def t_oar(b, st, o): st = 'grey' if st == 'honed' else st; haft(b, -.72, .60, .0185, st); blade(b, [(.018, .56), (.070, .68), (.078, 1.0), (.060, 1.10), (-.030, 1.12), (-.074, 1.02), (-.070, .68), (-.018, .56)], .034, st); b.T.spot(V3(0, .9, 0) * b.k, .10 * b.k, DRY, .6, .6)
+def t_oar(b, st, o): st = b.stuff(GREY) if st == 'honed' else st; haft(b, -.72, .60, .0185, st); blade(b, [(.018, .56), (.070, .68), (.078, 1.0), (.060, 1.10), (-.030, 1.12), (-.074, 1.02), (-.070, .68), (-.018, .56)], .034, st); b.T.spot(V3(0, .9, 0) * b.k, .10 * b.k, DRY, .6, .6)
 @hold()
 def t_shovel(b, st, o): k = b.k; haft(b, -.62, .66, .0175); tubes(b, [V3(0, -.63, z) * k for z in (-.065, 0, .065)], .014 * k, 'oak', None, 5, 1); X = np.array([V3(-.028 * (1 - u * u) + .02 * max(0, t - .7), .62 + .30 * t, u * (.095 - .05 * max(0, t - .55) * 1.6)) for t in np.linspace(0, 1, 6) for u in np.linspace(-1, 1, 6)]) * k; b.T.add(cloth(X, grid(None, 5, 5), None, .004 * k), st if st != 'honed' else 'iron'); [b.T.spot(V3(0, .84, z) * k, .07 * k, SOIL, .8, .95) for z in (-.04, .04)]; bloody(b, .9, .03, .05)
 @hold()
@@ -627,7 +636,7 @@ def banner(b, c, bone, st, lo, hi, w=.42, l=.62, sign=None, back=0., R=np.eye(3)
 def t_bell(b, st, o): k = b.k; haft(b, -.06, .06, .016); hang_down(b, lambda: bell(b, V3(0, -.05, 0) * k, .085 * k * o.get('size', 1.), .16 * k * o.get('size', 1.), None, 'brass' if st == 'honed' else st))
 @hold()
 def t_bucket(b, st, o):
-    k = b.k; st = 'grey' if st == 'honed' else st
+    k = b.k; st = b.stuff(GREY) if st == 'honed' else st
     def f(): turned(b, [(r * k, y * k) for r, y in ((.001, -.42), (.088, -.42), (.118, -.17))], st, V3(0, 0, 0), 12, None, bone=None); [b.T.add(tube([V3(math.sin(a) * r, y, math.cos(a) * r) * k for a in np.linspace(0, TAU, 13)], .006 * k, 4, cap=False), 'rust') for y, r in ((-.37, .096), (-.21, .115))]; b.T.add((lambda m: (m[0] * k, m[1], m[2]))(lathe([(.108, -.21), (.001, -.205)], 12)), b.stuff(o.get('full'), 'raw')); tubes(b, [V3(0, -.18, -.115) * k, V3(0, -.06, -.08) * k, V3(0, 0, 0), V3(0, -.06, .08) * k, V3(0, -.18, .115) * k], .006 * k, 'rust', None, 4, 2)
     hang_down(b, f)
 @hold()
@@ -648,6 +657,43 @@ def t_ladle(b, st, o): k = b.k; haft(b, -.40, .66, .0165, 'blackiron'); b.T.add(
 def t_claws(b, st, o):
     """Four blades on a bar over the knuckles."""
     k = b.k; [blade(b, [(z - .012, .0), (z + .012, .0), (z + .020, .16), (z + .002, .34), (z - .004, .16)], .010, st, (0, .02, 0)) for z in (-.05, -.017, .017, .05)]; tubes(b, [V3(0, 0, -.07) * k, V3(0, 0, .07) * k], .013 * k, 'blackiron', None, 5, 1)
+@hold()
+def t_halberd(b, st, o): haft(b, -.74, .82); blade(b, [(.016, .60), (.055, .585), (.150, .52), (.185, .60), (.190, .69), (.160, .80), (.060, .725), (.016, .72)], .020, st, mid=(.05, .66)); blade(b, [(-.016, .62), (-.070, .66), (-.150, .60), (-.085, .71), (-.016, .72)], .016, st); blade(b, [(-.020, .80), (.020, .80), (.016, .92), (0, 1.10), (-.016, .92)], .018, st); edge(b, [(.150, .53), (.187, .62), (.160, .79)]); lash(b, .52); bloody(b, .66, .13, .08)
+@hold()
+def t_rake(b, st, o): haft(b, -.66, .80, st='greypole'); k = b.k; b.T.add(beam(V3(0, .80, -.19) * k, V3(0, .80, .19) * k, .030 * k, .034 * k, b.g, 0, .003), 'oak'); [tubes(b, [V3(0, .80, z) * k, V3(.055, .79, z * 1.03) * k, V3(.115, .765, z * 1.06) * k], V3(.009, .007, .001) * k, 'rust' if st == 'honed' else st, None, 4, 1) for z in np.linspace(-.17, .17, 8)]; bloody(b, .79, .06, .10)
+@hold()
+def t_broom(b, st, o): haft(b, -.60, .72, st='greypole'); b.T.add(blades(V3(0, .68, 0) * b.k, UP, b.g, 26, .40 * b.k, .011 * b.k, open_=.20, droop=.05, r=.03 * b.k), 'twig'); lash(b, .72, .040, 'cord', 4)
+@hold()
+def t_anchor(b, st, o):
+    k = b.k; st = 'rust' if st == 'honed' else st; haft(b, -.56, .74, .022, 'blackiron'); A = [math.radians(a) for a in (-68, -40, 0, 40, 68)]; tubes(b, [V3(0, .30 + .46 * math.cos(a), .40 * math.sin(a)) * k for a in A], V3(.016, .028, .036, .028, .016) * k, st, None, 6, 3); [blade(b, [(s * .34, .40), (s * .47, .40), (s * .395, .60), (s * .30, .54)], .030, st) for s in (-1, 1)]; b.T.add(beam(V3(-.18, .02, 0) * k + UP * .10 * k, V3(.18, .02, 0) * k + UP * .10 * k, .036 * k, .036 * k, b.g, 0, .003), 'oak'); links(b, [V3(0, -.54, 0) * k, V3(0, -.60, .10) * k, V3(0, -.74, .13) * k], .022 * k, .006 * k, None, 'rust'); bloody(b, .60, .25, .10)
+@hold()
+def t_candelabra(b, st, o):
+    k = b.k; st = 'oldgilt' if st == 'honed' else st; haft(b, -.30, .30, .0135, st, end=False); [(tubes(b, [V3(0, .20, 0) * k, V3(0, .19, z * .6) * k, V3(0, .28, z) * k, V3(0, .32, z) * k], .009 * k, st, None, 5, 2) if z else None, b.T.add((lambda m: ((m[0] + V3(0, .31, z)) * k, m[1], m[2]))(lathe([(.010, .0), (.036, .010), (.038, .022), (.001, .018)], 8)), st), taper_(b, V3(0, .325, z) * k, .016 * k, h * k, None)) for z, h in ((-.13, .10), (0, .15), (.13, .07))]; b.T.add((lambda m: (m[0] * k, m[1], m[2]))(lathe([(.001, -.33), (.075, -.33), (.060, -.31), (.014, -.28)], 9)), st)
+@hold()
+def t_jar(b, st, o):
+    k = b.k; st = b.stuff((.21, .125, .075, .7), 'husk') if st == 'honed' else st
+    def f(): turned(b, [(x * k, y * k) for x, y in ((.001, -.34), (.060, -.34), (.105, -.24), (.098, -.15), (.052, -.10), (.060, -.075))], st, V3(0, 0, 0), 12, None, bone=None); b.T.add((lambda m: (m[0] * k, m[1], m[2]))(lathe([(.056, -.085), (.001, -.080)], 10)), b.stuff(o.get('full'), 'raw')); tubes(b, [V3(0, -.09, -.058) * k, V3(0, .0, -.03) * k, V3(0, .0, .03) * k, V3(0, -.09, .058) * k], .006 * k, 'cord', None, 4, 2); [b.T.spot(V3(math.sin(a) * .06, -.09, math.cos(a) * .06) * k, .02 * k, GORE, .9, .3, V3(math.sin(a) * .105, -.09 - l, math.cos(a) * .105) * k) for a, l in ((.3, .16), (1.5, .08), (3.4, .20))]
+    hang_down(b, f)
+@hold()
+def t_key(b, st, o): k = b.k; st = 'rust' if st == 'honed' else st; haft(b, -.16, .52, .018, st); b.T.add(tube([V3(0, -.24 + math.cos(a) * .085, math.sin(a) * .085) * k for a in np.linspace(0, TAU, 13)], .015 * k, 5, cap=False), st); blade(b, [(.012, .34), (.120, .34), (.120, .385), (.075, .385), (.075, .42), (.135, .42), (.135, .50), (.012, .50)], .026, st, mid=(.05, .42)); bloody(b, .46, .10, .06)
+@hold()
+def t_femur(b, st, o): k = b.k; st = 'obone' if st == 'honed' else st; b.T.add(tube([V3(b.g.normal(0, .004), y, .02 * math.sin(y * 3)) * k for y in (-.16, -.08, .1, .3, .42, .47)], V3(.027, .019, .018, .021, .030, .034) * k, 7), st); [b.T.add(lump(r * k, b.g, V3(0, y, z) * k, .12, 1), st) for y, z, r in ((.49, .015, .036), (.485, .065, .032), (-.17, -.005, .026), (-.165, -.035, .024))]; bloody(b, .46, .04, .08)
+@hold()
+def t_whip(b, st, o): k = b.k; haft(b, -.14, .16, .0165, 'hide'); a = np.linspace(0, 1, 10); hang_down(b, lambda: tubes(b, [V3(.05 * math.sin(t * 9), .10 + .08 * math.sin(t * 3.1) - 1.0 * t ** 1.3, .05 + .26 * t + .06 * math.sin(t * 8)) * k for t in a], np.linspace(.013, .003, 10) * k, 'hide' if st == 'honed' else st, None, 4, 2))
+@hold()
+def t_head(b, st, o):
+    """Somebody else's, by the hair."""
+    k = b.k
+    def f(): C = Clay(.0062 * k); C.on('head'); face(C, V3(0, -.27, 0) * k, k * .92, None, gaunt=.9, mouth=.9, jaw=1.); v, f_ = fewer(*C.skin()[:2], 300); b.T.add((v, f_, None), 'pallor'); [tubes(b, [V3(0, .03, 0), V3(math.sin(a) * .03, -.10, math.cos(a) * .03) * k, V3(math.sin(a) * .070, -.20, math.cos(a) * .078) * k], V3(.007, .011, .006) * k, 'dark', None, 3, 1) for a in np.linspace(0, TAU, 8)[:-1]]; b.T.spot(V3(0, -.39, -.01) * k, .07 * k, GORE, 1, .3); [b.T.spot(V3(s * .029, -.27, .075) * k, .015 * k, (.03, .02, .02), 1, .8) for s in (-1, 1)]; b.T.spot(V3(0, -.325, .075) * k, .017 * k, (.05, .012, .01), .9, .5); [b.T.add(tube([V3(x, -.36, z) * k, V3(x * 1.2, -.40 - l, z) * k], V3(.010, .002) * k, 4), 'raw') for x, z, l in ((0, -.02, .10), (.022, 0, .05), (-.02, .01, .07))]
+    hang_down(b, f)
+@hold()
+def t_scales(b, st, o):
+    k = b.k; st = 'oldgilt' if st == 'honed' else st
+    def f():
+        t = b.g.uniform(.05, .11); b.T.add(tube([V3(0, .04, 0) * k, V3(0, -.12, 0) * k], .009 * k, 5), st); b.T.add(tube([V3(0, -.10 - t * z / .2, z) * k for z in (-.20, 0, .20)], V3(.006, .012, .006) * k, 5), st)
+        for z in (-.20, .20): y = -.10 - t * z / .2; [tubes(b, [V3(0, y, z) * k, V3(math.sin(a) * .07, y - .20, z + math.cos(a) * .07) * k], .0032 * k, 'blackiron', None, 3, 1) for a in (0, 2.1, 4.2)]; b.T.add((lambda m: ((m[0] + V3(0, y - .20, z)) * k, m[1], m[2]))(lathe([(.001, -.028), (.05, -.018), (.075, .004), (.070, .004), (.001, -.012)], 9)), st)
+        b.T.add(lump(.036 * k, b.g, V3(0, -.10 - t - .19, .20) * k, .2, 1), 'raw'); b.T.add(lump(.018 * k, b.g, V3(0, -.10 + t - .20, -.20) * k, .3, 1), 'crow')
+    hang_down(b, f)
 def wheel(b, c, r, axis, bone, spokes=7, broken=0, st='oak'):
     """A cart's wheel: rim, hub, spokes, an iron tyre."""
     R = towards([0, 1, 0], unit(axis)); g = b.g; P = [c + R @ V3(math.sin(a), 0, math.cos(a)) * r for a in np.linspace(0, TAU, 19)]; b.T.add(tube(P, r * .085, 5, cap=False), st, bone=bone); b.T.add(tube([c + R @ V3(math.sin(a), 0, math.cos(a)) * r * 1.075 for a in np.linspace(0, TAU, 19)], r * .032, 4, cap=False), 'rust', bone=bone); b.T.add(tube([c + R @ V3(0, y, 0) * r for y in (-.17, 0, .17)], V3(.12, .16, .12) * r, 7), st, bone=bone); [b.T.add(tube([c, c + R @ V3(math.sin(a), 0, math.cos(a)) * r * (.5 if i < broken else .98)], V3(.055, .045) * r, 4), st, bone=bone) for i, a in enumerate(np.linspace(0, TAU, spokes + 1)[:-1])]
@@ -661,7 +707,7 @@ def s_round(b, f, bone, st, o):
 @onarm
 def s_tower(b, f, bone, st, o): W, H = .46, .98; st = 'planks' if st == 'honed' else st; boards(b, W, H, 5, f, st, bone, .024, .05); [b.T.add(tube([f(x, y, .024 - .05 * (x / W * 2) ** 2) for x in np.linspace(-W / 2, W / 2, 5)], .017 * b.k, 4, flat=.5), o.get('trim', 'rust'), bone=bone) for y in (-.33, 0, .33)]; b.T.add(tube([f(0, 0, .02), f(0, 0, .06), f(0, 0, .10)], V3(.075, .060, .010) * b.k, 8), o.get('trim', 'rust'), bone=bone); b.T.spot(f(.05, .2, .03), .1, GORE, .6, .4, f(.06, -.1, .03))
 @onarm
-def s_door(b, f, bone, st, o): W, H = .52, 1.06; st = 'grey' if st == 'honed' else st; boards(b, W, H, 4, f, st, bone, .030, 0); [boards(b, W * .96, .085, 1, lambda x, y, z, q=q: f(x, y + q, z + .026), st, bone, .024) for q in (-.32, .32)]; b.T.add(tube([f(.17 + math.sin(a) * .045, -.02 + math.cos(a) * .045, .035) for a in np.linspace(0, TAU, 9)], .008 * b.k, 4, cap=False), 'rust', bone=bone); [b.T.add(tube([f(-W / 2, q, .042), f(-.02, q, .042)], V3(.018, .010) * b.k, 4, flat=.4), 'rust', bone=bone) for q in (-.32, .32)]; b.T.spot(f(-.05, .1, .03), .12, DRY, .6, .6, f(-.05, -.2, .03))
+def s_door(b, f, bone, st, o): W, H = .52, 1.06; st = b.stuff(GREY) if st == 'honed' else st; boards(b, W, H, 4, f, st, bone, .030, 0); [boards(b, W * .96, .085, 1, lambda x, y, z, q=q: f(x, y + q, z + .026), st, bone, .024) for q in (-.32, .32)]; b.T.add(tube([f(.17 + math.sin(a) * .045, -.02 + math.cos(a) * .045, .035) for a in np.linspace(0, TAU, 9)], .008 * b.k, 4, cap=False), 'rust', bone=bone); [b.T.add(tube([f(-W / 2, q, .042), f(-.02, q, .042)], V3(.018, .010) * b.k, 4, flat=.4), 'rust', bone=bone) for q in (-.32, .32)]; b.T.spot(f(-.05, .1, .03), .12, DRY, .6, .6, f(-.05, -.2, .03))
 @onarm
 def s_wheel(b, f, bone, st, o): wheel(b, f(0, 0, .03), .34 * b.k * o.get('size', 1.), f(0, 0, 1) - f(0, 0, 0), bone, 7, 2)
 
@@ -686,7 +732,7 @@ def onfore(b, q, name, st, o):
 # ------------------------------------------------------------------------------------------------ what they carry on the back
 BACK = {}
 def carry(f): BACK[f.__name__[2:]] = f; return f
-def straps(b, st='hide', wide=.036): [b.strap([b.back(s * .085, 1.12), b.back(s * .10, 1.40), b.q(s * .125, 1.545, .0), b.front(s * .115, 1.38), b.hit(b.q(0, 1.20, 0), (s, 0, .25))[0] if b.hit(b.q(0, 1.20, 0), (s, 0, .25))[0] is not None else b.front(s * .12, 1.2)], wide, st) for s in (-1, 1)]
+def straps(b, st='hide', wide=.036): [b.strap([b.back(s * .085, 1.12), b.back(s * .10, 1.40), b.q(s * .125, 1.545, .0), b.front(s * .115, 1.38), b.q(s * .140, 1.21, .055)], wide, st) for s in (-1, 1)]
 @carry
 def b_pack(b, st, o):
     straps(b); k = b.k; g = b.g; z = min(b.back(0, y)[2] for y in (1.2, 1.35, 1.45)); C = Clay(.008); c = V3(0, b.q(0, 1.30, 0)[1], z - .10 * k); C.egg(c, V3(.165, .19, .125) * k, None, .02); C.egg(c - V3(0, .10, 0) * k, V3(.155, .12, .125) * k, None, .04); C.egg(c + V3(.02, .20, .0) * k, V3(.075, .05, .07) * k, None, .03); v, f = clayed(b, C, 'sack' if st is None else st, 420, 'chest', lambda V, N: .010 * nz(V, 8, b.seed) - .010 * np.abs(nz(V, 6, 3))); b.lay(v, f); T = b.T; r = tube([c + V3(x, .245, .0) * k for x in (-.23, -.2, 0, .2, .23)], V3(.045, .062, .064, .062, .045) * k, 9, shape=lambda a, i: 1 + .05 * math.sin(a * 5 + i)); T.add(r, 'madder', bone='chest'); [T.coil(c + V3(x, .245, 0) * k, (1, 0, 0), .066 * k, 1.2, .008 * k, bone='chest', n=8) for x in (-.12, .12)]; ring(b, c, UP, .02 * k, 'hide', 12, bone='chest', over=[(v, f)]); T.add((lambda m: (m[0] * k + c + V3(.17, -.10, -.02) * k, m[1], m[2]))(lathe([(.001, -.06), (.05, -.05), (.058, .0), (.05, .02), (.046, .018)], 9)), 'copper', bone='chest'); [tubes(b, [c + V3(-.15 + .02 * i, -.15, -.06) * k, c + V3(-.20 - .03 * i, .42 + .06 * i, -.05) * k], .011 * k, 'greypole', 'chest', 5, 1) for i in range(2)]
@@ -712,10 +758,10 @@ def b_barrel(b, st, o):
 @carry
 def b_cage(b, st, o):
     """With something in it that is not dead yet."""
-    straps(b); k = b.k; z = min(b.back(0, y)[2] for y in (1.12, 1.3, 1.45)); c = V3(0, b.q(0, 1.38, 0)[1], z - .165 * k); r, h = .145, .24; st = st or 'rust'; [b.T.add(tube([c + V3(math.sin(a) * r, -h, math.cos(a) * r) * k, c + V3(math.sin(a) * r, h * .6, math.cos(a) * r) * k, c + V3(math.sin(a) * r * .55, h * 1.05, math.cos(a) * r * .55) * k, c + V3(0, h * 1.2, 0) * k], .0070 * k, 4), st, bone='chest') for a in np.linspace(0, TAU, 9)[:-1]]; [b.T.add(tube([c + V3(math.sin(a) * r, y, math.cos(a) * r) * k for a in np.linspace(0, TAU, 13)], .009 * k, 4, cap=False), st, bone='chest') for y in (-h, h * .55)]; b.T.add((lambda m: (m[0] * k + c, m[1], m[2]))(lathe([(.001, -h - .01), (r, -h - .01), (r, -h + .008), (.001, -h + .01)], 10)), 'grey', bone='chest'); w = o.get('holds', b.g.choice(['skull', 'heart', 'lamp'])); skullet(b, c - V3(0, .12, 0) * k, (.3, .3, -1), .095 * k, 'chest') if w == 'skull' else lamp(b, c - V3(0, .2, 0) * k, .06 * k, .22 * k, 'chest') if w == 'lamp' else (b.T.add(put(lump(.085 * k, b.g, (0, 0, 0), .22, 2), c - V3(0, .10, 0) * k, (0, 0, 20), (.9, 1.2, .9)), 'raw', bone='chest'), [tubes(b, [c - V3(0, .02, 0) * k, c + V3(x, .08, z_) * k, c + V3(x * 1.8, .14, z_) * k], V3(.016, .012, .008) * k, 'gut', 'chest', 5, 2) for x, z_ in ((.04, .02), (-.04, -.02))])
+    straps(b); k = b.k; z = min(b.back(0, y)[2] for y in (1.12, 1.3, 1.45)); c = V3(0, b.q(0, 1.38, 0)[1], z - .165 * k); r, h = .145, .24; st = st or 'rust'; [b.T.add(tube([c + V3(math.sin(a) * r, -h, math.cos(a) * r) * k, c + V3(math.sin(a) * r, h * .6, math.cos(a) * r) * k, c + V3(math.sin(a) * r * .55, h * 1.05, math.cos(a) * r * .55) * k, c + V3(0, h * 1.2, 0) * k], .0070 * k, 4), st, bone='chest') for a in np.linspace(0, TAU, 9)[:-1]]; [b.T.add(tube([c + V3(math.sin(a) * r, y, math.cos(a) * r) * k for a in np.linspace(0, TAU, 13)], .009 * k, 4, cap=False), st, bone='chest') for y in (-h, h * .55)]; b.T.add((lambda m: (m[0] * k + c, m[1], m[2]))(lathe([(.001, -h - .01), (r, -h - .01), (r, -h + .008), (.001, -h + .01)], 10)), b.stuff(GREY), bone='chest'); w = o.get('holds', b.g.choice(['skull', 'heart', 'lamp'])); skullet(b, c - V3(0, .12, 0) * k, (.3, .3, -1), .095 * k, 'chest') if w == 'skull' else lamp(b, c - V3(0, .2, 0) * k, .06 * k, .22 * k, 'chest') if w == 'lamp' else (b.T.add(put(lump(.085 * k, b.g, (0, 0, 0), .22, 2), c - V3(0, .10, 0) * k, (0, 0, 20), (.9, 1.2, .9)), 'raw', bone='chest'), [tubes(b, [c - V3(0, .02, 0) * k, c + V3(x, .08, z_) * k, c + V3(x * 1.8, .14, z_) * k], V3(.016, .012, .008) * k, 'gut', 'chest', 5, 2) for x, z_ in ((.04, .02), (-.04, -.02))])
 @carry
 def b_coffin(b, st, o):
-    straps(b, 'cord', .03); k = b.k; z = min(b.back(0, y)[2] for y in (1.0, 1.2, 1.35, 1.45)); c = V3(0, b.q(0, 1.24, 0)[1], z - .13 * k); W = [(-.62, .115), (.18, .205), (.55, .135)]; tl = turn((0, 0, o.get('tilt', b.g.uniform(-14, 14)))); X = np.array([V3(s * w, y, d) @ tl.T for d in (-.105, .105) for s, L in ((1, W), (-1, W[::-1])) for y, w in L]) * k + c; n = 6; F = [(i, (i + 1) % n, (i + 1) % n + n) for i in range(n)] + [(i, (i + 1) % n + n, i + n) for i in range(n)] + [(0, i + 1, i) for i in range(1, n - 1)] + [(n, n + i, n + i + 1) for i in range(1, n - 1)]; F = np.array(F); F = F if (np.cross(X[F[0, 1]] - X[F[0, 0]], X[F[0, 2]] - X[F[0, 0]]) @ (X[F[0]].mean(0) - c)) > 0 else F[:, ::-1]; a = np.cross(X[F[:, 1]] - X[F[:, 0]], X[F[:, 2]] - X[F[:, 0]]); bad = ((X[F].mean(1) - c) * a).sum(1) < 0; F[bad] = F[bad][:, ::-1]; st = st or 'grey'; b.T.add((X, F, None), st, bone='chest'); b.lay(X, F)
+    straps(b, 'cord', .03); k = b.k; z = min(b.back(0, y)[2] for y in (1.0, 1.2, 1.35, 1.45)); c = V3(0, b.q(0, 1.24, 0)[1], z - .13 * k); W = [(-.62, .115), (.18, .205), (.55, .135)]; tl = turn((0, 0, o.get('tilt', b.g.uniform(-14, 14)))); X = np.array([V3(s * w, y, d) @ tl.T for d in (-.105, .105) for s, L in ((1, W), (-1, W[::-1])) for y, w in L]) * k + c; n = 6; F = [(i, (i + 1) % n, (i + 1) % n + n) for i in range(n)] + [(i, (i + 1) % n + n, i + n) for i in range(n)] + [(0, i + 1, i) for i in range(1, n - 1)] + [(n, n + i, n + i + 1) for i in range(1, n - 1)]; F = np.array(F); F = F if (np.cross(X[F[0, 1]] - X[F[0, 0]], X[F[0, 2]] - X[F[0, 0]]) @ (X[F[0]].mean(0) - c)) > 0 else F[:, ::-1]; a = np.cross(X[F[:, 1]] - X[F[:, 0]], X[F[:, 2]] - X[F[:, 0]]); bad = ((X[F].mean(1) - c) * a).sum(1) < 0; F[bad] = F[bad][:, ::-1]; st = st or b.stuff(GREY); b.T.add((X, F, None), st, bone='chest'); b.lay(X, F)
     f = lambda x, y, z_: c + (V3(x, y, z_) @ tl.T) * k; P = [(.125, -.63), (.215, .18), (.145, .56), (-.145, .56), (-.215, .18), (-.125, -.63), (.125, -.63)]; b.T.add(tube([f(x, y, -.112) for x, y in P], .014 * k, 4), st, bone='chest'); [b.T.add(tube([f(x0, y0, -.120), f(x1, y1, -.120)], .013 * k, 4, flat=.5), 'blackiron', bone='chest') for x0, y0, x1, y1 in ((0, -.35, 0, .42), (-.10, .20, .10, .20))]; [b.T.coil(f(0, y, 0), tl[:, 1], (.20 * k, .125 * k) if y > 0 else (.165 * k, .125 * k), 1.1, .010 * k, bone='chest', n=12) for y in (-.22, .30)]; [tubes(b, [f(.05 * i - .07, .50, -.02), f(.05 * i - .08, .60, -.05), f(.05 * i - .08, .60, -.115)], V3(.011, .010, .007) * k, b.skin, 'chest', 4, 2) for i in range(4)] if o.get('fingers', True) else None
 def twiggy(b, a, d, l, r, st, bone, n=3, deep=2):
     """A branch, and what grows from it."""
@@ -744,19 +790,19 @@ def b_banner(b, st, o): e = b.back(.0, 1.20) - V3(0, 0, .03); straps(b); ring(b,
 @carry
 def b_candles(b, st, o):
     """An altar that has got up: a board across the shoulders, and what burns on it."""
-    k, g = b.k, b.g; y = b.q(0, 1.56, 0)[1] + .02 * k; z = b.at['neck'][2] - .13 * k; f = lambda x, y_, z_: V3(x, y + z_ + .0, z - y_) * 1; w = .68 * k; V = [(x, dy, dz) for x in (-w / 2, w / 2) for dy, dz in ((0, -.05 * k), (0, .05 * k), (.03 * k, .05 * k), (.03 * k, -.05 * k))]; b.T.add(beam(V3(-w / 2, y, z), V3(w / 2, y, z), .11 * k, .034 * k, g, .006, .008), st or 'grey', bone='chest'); [taper_(b, V3(x * k, y + .015 * k, z + g.normal(0, .018)), g.uniform(.015, .026) * k, g.uniform(.07, .22) * k, 'chest') for x in np.linspace(-.29, .29, o.get('n', 7)) + g.normal(0, .012, o.get('n', 7))]; [tubes(b, [V3(s * .15 * k, y - .01, z), b.front(s * .13, 1.44) + V3(0, 0, .01), b.hit(b.q(0, 1.24, 0), (s, 0, .1))[0] if b.hit(b.q(0, 1.24, 0), (s, 0, .1))[0] is not None else b.front(s * .1, 1.2)], .010 * k, 'cord', 'chest', 5, 3) for s in (-1, 1)]; tubes(b, [V3(0, y, z), b.back(0, 1.48) + V3(0, 0, .02)], .02 * k, 'grey', 'chest', 5, 1)
+    k, g = b.k, b.g; y = b.q(0, 1.56, 0)[1] + .02 * k; z = b.at['neck'][2] - .13 * k; f = lambda x, y_, z_: V3(x, y + z_ + .0, z - y_) * 1; w = .68 * k; V = [(x, dy, dz) for x in (-w / 2, w / 2) for dy, dz in ((0, -.05 * k), (0, .05 * k), (.03 * k, .05 * k), (.03 * k, -.05 * k))]; b.T.add(beam(V3(-w / 2, y, z), V3(w / 2, y, z), .11 * k, .034 * k, g, .006, .008), st or b.stuff(GREY), bone='chest'); [taper_(b, V3(x * k, y + .015 * k, z + g.normal(0, .018)), g.uniform(.015, .026) * k, g.uniform(.07, .22) * k, 'chest') for x in np.linspace(-.29, .29, o.get('n', 7)) + g.normal(0, .012, o.get('n', 7))]; [tubes(b, [V3(s * .15 * k, y - .01, z), b.front(s * .13, 1.44) + V3(0, 0, .01), b.q(s * .150, 1.24, .02)], .010 * k, 'cord', 'chest', 5, 3) for s in (-1, 1)]; tubes(b, [V3(0, y, z), b.back(0, 1.48) + V3(0, 0, .02)], .02 * k, b.stuff(GREY), 'chest', 5, 1)
 @carry
 def b_roots(b, st, o):
     g, k = b.g, b.k
-    for i in range(o.get('n', 9)): e = b.back(g.uniform(-.12, .12), g.uniform(1.0, 1.48)); d = unit(V3(g.normal(0, .8), g.uniform(-.3, .9), -1)); l = g.uniform(.25, .5) * k; tubes(b, [e + V3(0, 0, .02), e + d * l * .4, e + d * l * .7 + V3(g.normal(0, .1), -.06, 0) * k, e + d * l * .9 + V3(g.normal(0, .15), -.22, 0) * k, e + d * l * .8 + V3(g.normal(0, .15), -.34, .04) * k], V3(.028, .022, .016, .010, .002) * k, st or 'root', 'chest', 5, 2)
+    for i in range(o.get('n', 9)): e = b.back(g.uniform(-.12, .12), g.uniform(1.0, 1.48)); d = unit(V3(g.normal(0, .8), g.uniform(-.3, .9), -1)); l = g.uniform(.25, .5) * k; tubes(b, [e + V3(0, 0, .02), e + d * l * .4, e + d * l * .7 + V3(g.normal(0, .1), -.06, 0) * k, e + d * l * .9 + V3(g.normal(0, .15), -.22, 0) * k, e + d * l * .8 + V3(g.normal(0, .15), -.34, .04) * k], V3(.028, .022, .016, .010, .002) * k, st or 'bark', 'chest', 5, 2)
 @carry
 def b_hive(b, st, o):
     """Paper, spit and holes; it hums."""
-    k, g = b.k, b.g; z = b.back(0, 1.36)[2]; C = Clay(.0085); C.on('chest'); c = V3(0, b.q(0, 1.40, 0)[1], z - .06 * k); C.egg(c, V3(.19, .24, .16) * k, None, .02); C.egg(c + V3(.10, .17, .03) * k, V3(.12, .12, .11) * k, None, .04); C.egg(c + V3(-.11, -.12, .02) * k, V3(.12, .14, .12) * k, None, .04); H = [(c + V3(math.sin(a) * .15 * q, y, -.13 * math.cos(a * .8)) * k, r * k) for a, y, r, q in ((.1, .06, .036, 1), (.8, -.05, .026, 1), (-.7, .02, .028, 1), (-.2, -.13, .030, 1), (.5, .17, .024, 1), (-.9, .15, .020, .9))]; [C.egg(p, r, None, .010, -1) for p, r in H]; v, f = clayed(b, C, st or 'husk', 620, 'chest', lambda V, N: .009 * np.abs(np.sin(V[:, 1] * 75 + 4 * nz(V, 7, b.seed))) - .004); b.lay(v, f); [b.T.spot(p, r * 1.15, (.05, .026, .014), .95, .8) for p, r in H]; [b.T.spot(p - UP * r * .6, r * .7, (.55, .28, .05), .8, .25, p - UP * (r + g.uniform(.05, .16))) for p, r in H]
+    k, g = b.k, b.g; z = b.back(0, 1.36)[2]; C = Clay(.0085); C.on('chest'); c = V3(0, b.q(0, 1.40, 0)[1], z - .06 * k); C.egg(c, V3(.19, .24, .16) * k, None, .02); C.egg(c + V3(.10, .17, .03) * k, V3(.12, .12, .11) * k, None, .04); C.egg(c + V3(-.11, -.12, .02) * k, V3(.12, .14, .12) * k, None, .04); H = [(c + V3(math.sin(a) * .15 * q, y, -.13 * math.cos(a * .8)) * k, r * k) for a, y, r, q in ((.1, .06, .036, 1), (.8, -.05, .026, 1), (-.7, .02, .028, 1), (-.2, -.13, .030, 1), (.5, .17, .024, 1), (-.9, .15, .020, .9))]; [C.egg(p, r, None, .010, -1) for p, r in H]; v, f = clayed(b, C, st or b.stuff(('husk', (.32, .25, .155), .95)), 620, 'chest', lambda V, N: .009 * np.abs(np.sin(V[:, 1] * 75 + 4 * nz(V, 7, b.seed))) - .004); b.lay(v, f); [b.T.spot(p, r * 1.15, (.05, .026, .014), .95, .8) for p, r in H]; [b.T.spot(p - UP * r * .6, r * .7, (.55, .28, .05), .8, .25, p - UP * (r + g.uniform(.05, .16))) for p, r in H]
 @carry
 def b_bell(b, st, o): k = b.k; straps(b, 'cord', .04); z = min(b.back(0, y)[2] for y in (1.05, 1.25, 1.45)); bell(b, V3(0, b.q(0, 1.60, 0)[1], z - .20 * k), .20 * k * o.get('size', 1.), .42 * k * o.get('size', 1.), 'chest', st or 'oldbronze', turn((-8, 0, 7))); tubes(b, [V3(0, b.q(0, 1.60, 0)[1] + .02 * k, z - .20 * k), b.q(0, 1.56, -.06)], .018 * k, 'cord', 'chest', 5, 1)
 @carry
-def b_door(b, st, o): straps(b, 'cord', .035); k = b.k; z = min(b.back(0, y)[2] for y in (.95, 1.15, 1.35, 1.48)) - .035 * k; R = turn((-3, 0, b.g.uniform(-7, 7))); s_door(b, lambda x, y, z_: V3(0, b.q(0, 1.26, 0)[1], z) + R @ (V3(-x, y, -z_) * k), 'chest', st or 'grey', o)
+def b_door(b, st, o): straps(b, 'cord', .035); k = b.k; z = min(b.back(0, y)[2] for y in (.95, 1.15, 1.35, 1.48)) - .035 * k; R = turn((-3, 0, b.g.uniform(-7, 7))); s_door(b, lambda x, y, z_: V3(0, b.q(0, 1.26, 0)[1], z) + R @ (V3(-x, y, -z_) * k), 'chest', st or b.stuff(GREY), o)
 @carry
 def b_wheel(b, st, o):
     """Broken on it, and got up with it."""
@@ -790,6 +836,10 @@ def region(b, where):
     if w == 'chest': return q(g.uniform(-.13, .13), g.uniform(1.20, 1.48), 0), unit(V3(g.normal(0, .35), g.normal(.1, .2), 1)), 'chest'
     if w == 'belly': return q(g.uniform(-.09, .09), g.uniform(1.0, 1.18), 0), unit(V3(g.normal(0, .5), g.normal(0, .2), 1)), 'spine'
     s = g.choice(list(b.arms if w in ('arms', 'hands') else b.legs) or ['L']); A, B, n = ((at['arm' + s], at['fore' + s], 'arm' + s) if g.random() > .5 else (at['fore' + s], at['hand' + s], 'fore' + s)) if w == 'arms' else (at['hand' + s], at['hand' + s] + unit(at['hand' + s] - at['fore' + s]) * .08 * k, 'hand' + s) if w == 'hands' else (at['thigh' + s], at['shin' + s], 'thigh' + s) if g.random() > .5 else (at['shin' + s], at['foot' + s], 'shin' + s); return A + (B - A) * g.uniform(.1, .95), unit(V3(g.normal(0, .5) + side(s) * .4, g.uniform(-.1, 1) if w != 'legs' else .1, g.normal(0, .8))), n
+def word(D, n, what):
+    """The maker of this name, or all the names there are."""
+    if n not in D: raise SystemExit(f'quickbody: {what} knows no "{n}", only: ' + ' '.join(sorted(D)))
+    return D[n]
 GROW = {}
 def grows_(f): GROW[f.__name__[2:]] = f; return f
 @grows_
@@ -802,7 +852,7 @@ def g_barnacle(b, p, n, z, bn, st): r = .024 * z; R = towards([0, 1, 0], n); m =
 @grows_
 def g_thorn(b, p, n, z, bn, st): d = unit(n + b.g.normal(0, .25, 3)); l = .11 * z * b.g.uniform(.6, 1.3); tubes(b, [p - d * .012, p + d * l * .5, p + d * l + UP * .02 * z], [.013 * z, .008 * z, .0006], st or 'twig', bn, 4, 1)
 @grows_
-def g_root(b, p, n, z, bn, st): g = b.g; l = .22 * z * g.uniform(.6, 1.3); s = unit(np.cross(n, UP) + 1e-3) * g.choice([-1, 1]); tubes(b, [p - n * .02, p + n * .03 * z + s * l * .2, p + n * .035 * z + s * l * .55 - UP * l * .2, p + n * .02 * z + s * l * .7 - UP * l * .55, p + n * .035 * z + s * l * .8 - UP * l * .9], np.array([.017, .014, .011, .007, .001]) * z, st or 'root', bn, 4, 2)
+def g_root(b, p, n, z, bn, st): g = b.g; l = .22 * z * g.uniform(.6, 1.3); s = unit(np.cross(n, UP) + 1e-3) * g.choice([-1, 1]); tubes(b, [p - n * .02, p + n * .03 * z + s * l * .2, p + n * .035 * z + s * l * .55 - UP * l * .2, p + n * .02 * z + s * l * .7 - UP * l * .55, p + n * .035 * z + s * l * .8 - UP * l * .9], np.array([.017, .014, .011, .007, .001]) * z, st or 'bark', bn, 4, 2)
 @grows_
 def g_candle(b, p, n, z, bn, st):
     if st: b.own['candle'] = st
@@ -846,7 +896,7 @@ def grow(b, what, where, n, size=1., st=None):
     for i in pick:
         p, m, bn = c[i]; L = [l for l in b.layers if l[2] >= 0 and b.T.P[l[2]].get('W') is not None and 'names' not in b.T.P[l[2]]]
         if L and bn != 'head': k = min(L, key=lambda l: np.linalg.norm(b.T.P[l[2]]['V'] - p, axis=1).min()); q = b.T.P[k[2]]; w = q['W'][np.linalg.norm(q['V'] - p, axis=1).argmin()]; bn = TREE[int(np.argmax(w))] if len(w) == len(TREE) and w.sum() > .5 else bn
-        GROW[what](b, p, m, size * b.k * b.g.uniform(.8, 1.25), bn, st)
+        word(GROW, what, 'grows')(b, p, m, size * b.k * b.g.uniform(.8, 1.25), bn, st)
 
 
 # ------------------------------------------------------------------------------------------------ putting it together
@@ -915,21 +965,21 @@ def body(name, tall=None, wide=None, deep=1., gaunt=None, bulk=1., belly=0., bre
         h = (h, None, {}) if isinstance(h, str) else (*h, {}) if len(h) == 2 and not isinstance(h[1], dict) else (h[0], None, h[1]) if len(h) == 2 else h
         for i, w in enumerate(h[0].split('+')): todo.append((w, h[1] if len(h[0].split('+')) == 1 or i == 0 else None, h[2]))
     if todo[0][0] not in WHO: todo.insert(0, ('gape' if todo[0][0] in ('veil', 'cowl') else 'bare', None, {}))
-    put_ = lambda w, st, o: WHO[w](b, b.stuff(st, skin if w in FACE else HEADSTUFF.get(w, skin)), o); w, st, o = todo[0]; put_(w, st, o); q.p = b.p
+    put_ = lambda w, st, o: word(WHO, w, 'head')(b, b.stuff(st, skin if w in FACE else HEADSTUFF.get(w, skin)), o); w, st, o = todo[0]; put_(w, st, o); q.p = b.p
     late = [t for t in todo[1:] if t[0] in ('hood', 'cowl', 'veil', 'coral', 'fungus', 'roots')]
     for w, st, o in todo[1:]:
-        if (w, st, o) not in late: WORN[w](b, b.stuff(st, HEADSTUFF.get(w, 'hide')), o)
+        if (w, st, o) not in late: word(WORN, w, 'head')(b, b.stuff(st, HEADSTUFF.get(w, 'hide')), o)
     # what he has on, from the inside out
     for w in wears:
-        w = [w] if isinstance(w, str) else list(w); n = w.pop(0); o = w.pop() if w and isinstance(w[-1], dict) else {}; x = w if len(w) > 1 else w[0] if w else None; WEAR[n](b, b.stuff(x, WEARSTUFF.get(n, 'dun')), o)
-    for w, st, o in late: WORN[w](b, b.stuff(st, HEADSTUFF.get(w, 'hide')), o)
+        w = [w] if isinstance(w, str) else list(w); n = w.pop(0); o = w.pop() if w and isinstance(w[-1], dict) else {}; x = w if len(w) > 1 else w[0] if w else None; word(WEAR, n, 'wears')(b, b.stuff(x, WEARSTUFF.get(n, 'dun')), o)
+    for w, st, o in late: word(WORN, w, 'head')(b, b.stuff(st, HEADSTUFF.get(w, 'hide')), o)
     first = len(T.P)
-    for w in [back] if isinstance(back, (str, tuple)) else back or []: w = [w] if isinstance(w, str) else list(w); n = w.pop(0); o = w.pop() if w and isinstance(w[-1], dict) else {}; BACK[n](b, None if not w else b.stuff(w if len(w) > 1 else w[0], 'oak'), o)
+    for w in [back] if isinstance(back, (str, tuple)) else back or []: w = [w] if isinstance(w, str) else list(w); n = w.pop(0); o = w.pop() if w and isinstance(w[-1], dict) else {}; word(BACK, n, 'back')(b, None if not w else b.stuff(w if len(w) > 1 else w[0], 'oak'), o)
     for G_ in grows: G_ = list(G_); st = b.stuff(G_.pop(), 'nail') if len(G_) > 3 and not isinstance(G_[-1], (int, float)) else None; grow(b, *G_, st=st)
     for s in 'RL':
         w = hold_[s]
         if not w: continue
-        w = [w] if isinstance(w, str) else list(w); n = w.pop(0); o = w.pop() if w and isinstance(w[-1], dict) else {}; st = b.stuff(w if len(w) > 1 else w[0], 'honed') if w else 'honed'; onfore(b, s, n, st, o) if n in ONARM else held(b, s, lambda: HOLD[n](b, st, o))
+        w = [w] if isinstance(w, str) else list(w); n = w.pop(0); o = w.pop() if w and isinstance(w[-1], dict) else {}; st = b.stuff(w if len(w) > 1 else w[0], 'honed') if w else 'honed'; onfore(b, s, n, st, o) if n in ONARM else held(b, s, lambda: word(HOLD, n, 'a hand')(b, st, o))
     cover(b)
     # blood: where somebody has been hit, and down from there; on the hands; on whatever is over the mouth
     for i in range(int(round(blood * 6))): a = g.normal(0, 1.1); y = g.uniform(1.02, 1.46); p, n = b.hit(q(0, y, 0), (math.sin(a), 0, math.cos(a))); p is not None and [T.spot(p + V3(x, 0, 0) * k, w * k, GORE if i % 2 else DRY, .85, .4, p + V3(x * 1.4, -l, 0) * k) for x, w, l in ((0, g.uniform(.03, .055), .03), (.012, .016, g.uniform(.1, .22)), (-.018, .011, g.uniform(.06, .16)))]

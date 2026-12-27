@@ -914,6 +914,13 @@ Every body walks, runs and strikes. A triangle is a web while one of its sides i
 when that was, and between which bones. calm=1: only the twelve seconds of a hero who stands still, which the player looks at longest. low=1: the same for the far level. snip=1 adds the scraps that hold a sleeve or a hand to a hip or a leg to assets/models/snips.json, and the loader (core/glb.js) leaves them out: once without and once with low=1, one process at a time. LOOK at the suit from behind with and without its line (judge.js suit=...): a wider rule once cut every stretched scrap, the numbers were lovely, and the Totem Master's coat had a black hole under the arm. out= keeps the corners of every such triangle, for tools/forge/mend.py. Fails if a body shows more than `min`.
 ```
 
+### `tools/tests/weight.mjs`
+
+```text
+Has what he holds a weight, and has he? Two things no other test asks: (1) is the weapon snatched home, inside the blow, after it has struck: the speed of its far end from .12 s after the last hit to the end of the way home; (2) does he fall quicker than things fall: the speed of hips, breast and head in every death against a free fall from the highest place each has been in. 120 pictures a second, no browser.
+  node tools/tests/weight.mjs [heroes: all] [most=34: metres a second for the way home; a skill 44] [fall=1.75: times a free fall] [skills=1: his skills and signs too] [v=1: all of them]          five seconds a hero. The approved Paladin: 5 to 33, and 1.3 to 1.7. The cure: an earlier `home` with a longer `out` and `soft`; for a death, the keys between standing and knees further apart
+```
+
 ### `tools/tests/whips.mjs`
 
 ```text
@@ -1943,6 +1950,5 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/wear.py`
 - `tools/rig/glb.py`
 - `tools/rig/glove.py`
-- `tools/rig/hold.py`
 - `tools/rig/mannequin.py`
 - `tools/rig/rerig.py`

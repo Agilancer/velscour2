@@ -25,7 +25,7 @@ const inn = (A, X, Z) => A.inside(Math.floor(X / 4), Math.floor(Z / 4));
 const back = (o, A, want, need) => Math.max(1.4, Math.min(want, half(o, A) - need));
 export const drownmill = (LAMPS) => ({
   name: 'drownmill', first: 'landing', last: 'grindfloor', side: 3, grid: 6, path: [9, 10], span: [4, 6], wide: 1, within: .5, inside: ['stonefloor', 'hoppers', 'bolting', 'bakehouse', 'sackloft', 'chutes'], mouth: 'v_mill_gate', railIn: 'coping', snow: [.62, .60, .54],
-  floors: ['millmud', 'flour', 'millboard'], scale: [4.6, 4.4, 3.6], brick: 'cliff', sharp: ['v_mill_house', 'v_mill_wheel', 'v_mill_stones', 'v_mill_oven', 'v_mill_hopper'], bright: 1.75, mote: [1.0, .96, .84], breaks: ['v_mill_sack', 't_barrel', 'h_sacks', 't_crate'], chest: 't_chest', road: 1, pillar: 'v_mill_post',
+  floors: ['millmud', 'flour', 'millboard'], scale: [4.6, 4.4, 3.6], brick: 'cliff', sharp: ['v_mill_house', 'v_mill_stones'], bright: 1.75, mote: [1.0, .96, .84], breaks: ['v_mill_sack', 't_barrel', 'h_sacks', 't_crate'], chest: 't_chest', road: 1, pillar: 'v_mill_post',
   rooms: ['race', 'ferry', 'weir', 'sluice', 'stonefloor', 'hoppers', 'bolting', 'bakehouse', 'sackloft', 'chutes'], posts: [['v_mill_post', 3], ['v_mill_post_b', 1.3]], postsBroken: ['v_mill_post'],
   walls: [{ m: 'v_mill_wall_a', w: 3.4 }, { m: 'v_mill_wall_b', w: 2.2 }, { m: 'v_mill_wall_c', w: 1.5 }, { m: 'v_mill_wall_d', w: 1.5 }],
   lamps: { ...LAMPS, v_mill_lantern: [{ y: 2.05, l: BILE, x: .59, z: -.26 }], v_mill_eeljar: [{ y: .95, l: EEL, x: .33, z: .26 }], v_mill_dish: [{ y: 1.3, l: FAT, x: 0, z: 0 }], v_mill_oven: [{ y: 1.5, l: OVEN, x: 1.1, z: 1.1 }] },

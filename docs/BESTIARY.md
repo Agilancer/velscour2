@@ -276,6 +276,24 @@ What stands there: spun walls with openings for whoever flies, a window that is 
 
 **Left out, for the critics' pass**: the dust nuns, the thieves of wings, and that a pupa opens and something is in it. **Known to be wrong**: in a crowd the priests look like a heap of brown wings, and what one sees of them is what they send; the choir is taken for a rock until it sings; a barbarian on auto-play died six times on one walk, four of them in the nave, because he stands in what the priests leave lying (in the Black Wood he does no better); the guardian stood between 52 and 106 seconds, by how many the synod had called; on the steps the silk is as bright as skin. *No critic has seen this place.*
 
+## The Elder Heartwood: everything it ate
+
+*A red chamber the size of a cathedral, ribbed in roots, in time with your own pulse.* The last place of the Dark Forest on the road, and a short one: one is inside a living tree. Underfoot is grain cut across, one block beside the other, with the years in each; the walls are ribs of root, and they breathe; in all of it runs sap, and it shines with every beat: lamps, walls, everything at once. **Only here: sever the roots, then face what they fed.** In the rooms on the way a root as thick as an ox comes down out of the dark. Once it is quiet, whoever stands before it cuts it, in four strokes. Every root that is cut heals him a little, makes the heart of the whole place beat faster, and is missing from what waits at the end; every one that is left goes on feeding him. Five kinds, put together out of what the forest has eaten by somebody who had only heard of people, and two guardians, of whom one is inside the other; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Graftling** `v_heart_graft` | One arm was a stag's leg, the other is a branch, and the head has been put on the way it lay. | crowd | **The branch goes into the floor and comes up in three places.** | Limps after his own arm. |
+| **Three Who Agree** `v_heart_choir` | They came together and were to stay together. | caster | **Three mouths, one note**, and it goes round them, five times gold. | Glides upon roots, taller than anybody. |
+| **Rootling** `v_heart_grub` | It was a hand; now it is all hand. | small, many | **Jumps, and closes.** | On its fingers, in fits. |
+| **Burl** `v_heart_burl` | Where a tree has swallowed something it grows a knot. This one swallowed a wedding. | heavy | **Comes rolling**, guests and all. | Rolls. |
+| **The Wrong Stag** `v_heart_hart` | The hind part is right. Where the neck should be is what was lying nearest. | hunter | **Takes an antler off and throws it after you**, and it knows where you live. | Like a stag that has to think of its hands. |
+| **The Heartwood Warden** `v_heart_warden` | *He came to cut it down, and they have come to an arrangement.* | guardian, first act | **Fells**, from above, once, eleven metres long; strikes himself, and what falls about is not blood; from two thirds on kneels, and **a wall of roots** stands up. | Marches under the tree that grows out of his back. |
+| **The Witch of the Wood** `v_heart_witch` | *It was not him who swung the axe.* When he is on his knees something takes hold of his ribs from inside. | guardian, second act | **Lets her hair down** in four directions; draws **a thread of sap** across the room; from two thirds on has some hands left over and sends them; in the last third **the floor opens its mouth** a little. | Glides, four arms, on a skirt of roots. |
+
+What stands there: the heart, eight metres high in its cage of roots, open on the side one comes from; a cart with its horse, sunk in old sap; the bench on which she puts together what comes in; a slice of the trunk with what it had in each year; tears of sap for lamps, with something in them. The steps are roots with sap at their edges.
+
+Left out of its card: three of the eight kinds. No critic has seen this place.
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

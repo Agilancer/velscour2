@@ -26,6 +26,9 @@ STUFF.update(pit=((.030, .024, .022), 1, one, 1., 0), tooth=((.52, .44, .28), 1,
 STUFF.update(crow=((.040, .044, .060), 1, one, .48, 0), vane=(OWN + 'vane_c.webp', .30, one, .50, 0), horn=((.30, .27, .235), 1, one, .42, 0), crowseye=((.42, .36, .16), 1, one, .16, 0), raw=((.43, .285, .275), 1, one, .55, 0), gape=((.62, .50, .24), 1, one, .5, 0), throat=((.40, .045, .040), 1, one, .30, 0), fire1=((1., .80, .34), 1, one, .6, 0), fire2=((1., .40, .07), 1, one, .6, 0), fire3=((.42, .07, .02), 1, one, .8, 0))
 # the Altar Beneath the Meat: what lives is liver violet, grey rose and tallow; the stone is cold; red is only what has just been spilt
 STUFF.update(flank=(OWN + 'flank_c.webp', 2.8, one, .52, 0), gum=(OWN + 'gum_c.webp', 1.8, one, .42, 0), rugae=(OWN + 'rugae_c.webp', .8, one, .40, 0), liver=(OWN + 'flank_c.webp', 1.8, (.66, .62, .78), .36, 0), tallow=((.545, .468, .335), 1, one, .58, 0), taper=((.640, .560, .400), 1, one, .55, 0), vein=((.150, .098, .165), 1, one, .38, 0), chapel=(P2 + 'bone_plaster_c.webp', 1.5, (.50, .600, .565), .90, 0), flagstone=(P2 + 'bone_plaster_c.webp', 1.9, (.42, .515, .480), .90, 0), molar=((.470, .418, .318), 1, one, .40, 0), cartilage=((.420, .386, .340), 1, one, .46, 0), oldbone=((.400, .345, .245), 1, one, .72, 0), bile=((.330, .335, .075), 1, one, .16, 0), eyewhite=((.470, .490, .480), 1, one, .14, 0), iris=((.10, .42, .95), 1, one, .12, 0), pupil=((.012, .014, .022), 1, one, .10, 0), gilt=((.420, .310, .130), 1, one, .46, .80), pew=(P2 + 'black_panelling_c.webp', 1.2, (1.05, .92, .84), .70, 0), tanned=(OWN + 'skin_c.webp', .85, (.74, .66, .58), .72, 0), cope=(P2 + 'thorn_brocade_c.webp', .6, (.62, .66, .72), .86, 0), shed=((.300, .022, .018), 1, one, .24, 0), maw=((.052, .022, .030), 1, one, .60, 0))
+# its pilgrims and its clergy (altarfolk.py): undyed wool, a blue-green and a rust that have faded, church linen
+STUFF.update(wool=(P2 + 'wool_blanket_c.webp', 1., (1.95, 1.84, 1.56), .95, 0), lip=(OWN + 'gum_c.webp', .9, (.98, .98, .74), .42, 0), palate=(OWN + 'gum_c.webp', 1.1, (.78, .52, .50), .34, 0), verdigris=(P2 + 'wool_blanket_c.webp', .9, (.52, .70, .66), .95, 0), russet=(P2 + 'wool_blanket_c.webp', .9, (.98, .56, .36), .95, 0), linen=(P2 + 'hessian_c.webp', .30, (1.42, 1.36, 1.18), .93, 0)); CLOTH.update(wool=1.1, verdigris=1.1, russet=1.1, linen=.8)
+STUFF.update(ashlar=(P2 + 'bone_plaster_c.webp', 1.5, (.385, .470, .440), .90, 0), capstone=(P2 + 'bone_plaster_c.webp', 1.9, (.350, .435, .405), .90, 0), bluevein=((.215, .160, .235), 1, one, .40, 0), pale=(OWN + 'skin_c.webp', .85, (.92, .86, .76), .72, 0), sinew=((.360, .300, .265), 1, one, .48, 0), waxwork=((.560, .470, .325), 1, one, .50, 0), jarclay=((.300, .270, .225), 1, one, .85, 0), lead=((.170, .180, .190), 1, one, .55, .60), phial=((.150, .185, .130), 1, one, .16, 0))
 _pic = {}
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
@@ -117,17 +120,23 @@ def body(name, d, r):
     S = 1024; at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
     for q in 'LR':
         v = at['hand' + q] - at['fore' + q]; v = v / np.linalg.norm(v); at.setdefault('fing' + q, at['hand' + q] + v * .10 * s); at.setdefault('tip' + q, at['hand' + q] + v * .15 * s)
-    V, N, UV, F, ps, sh = sheets(d, S); bn = list(I.PLAN); W = np.zeros((len(V), len(bn))); bone = [str(b).replace('fing', 'hand') if r.get('fingers', 1) else str(b) for b in d['bone']]; kind = np.zeros(len(V))
+    more = r.get('more') or {}; at.update({b: np.array(v[1], float) for b, v in more.items()}); kin = {**I.PLANTREE, **{b: v[0] for b, v in more.items()}}                    # bones a man does not have: {bone: (whose child, where, its end)}; altarfolk.py: limbs()
+    V, N, UV, F, ps, sh = sheets(d, S); bn = list(I.PLAN) + list(more); W = np.zeros((len(V), len(bn))); bone = [str(b).replace('fing', 'hand') if r.get('fingers', 1) else str(b) for b in d['bone']]; kind = np.zeros(len(V))
     from scipy.spatial import cKDTree
     for i in range(int(d['n'])):
         m = ps == i
         if not m.any(): continue
-        if f'W{i}' in d: q = d[f'W{i}']; _, j = cKDTree(d[f'V{i}']).query(V[m]); W[np.ix_(np.where(m)[0], range(q.shape[1]))] = q[j]; names = [str(x) for x in d['wn']] if 'wn' in d else list(I.TREE); assert q.shape[1] == len(names)
+        if '+' in bone[i]:                                                # 'chest+trap+gut1': only these, by the weights that came along (a column for each) or by how near each is
+            c = bone[i].split('+'); j = [bn.index(b) for b in c]
+            if f'W{i}' in d: _, k = cKDTree(d[f'V{i}']).query(V[m]); w = d[f'W{i}'][k]
+            else: w = 1 / (np.column_stack([I.seg(V[m], at[b], more[b][2] if b in more else at[next((x for x in c if kin.get(x) == b), 'tip' + b[-1] if b[:-1] == 'hand' else b)] + 1e-4)[0] for b in c]) / s + .012) ** 5; w[w < w.max(1, keepdims=True) * .06] = 0
+            W[np.ix_(np.where(m)[0], j)] = w / np.maximum(w.sum(1, keepdims=True), 1e-9)
+        elif f'W{i}' in d: q = d[f'W{i}']; _, j = cKDTree(d[f'V{i}']).query(V[m]); W[np.ix_(np.where(m)[0], range(q.shape[1]))] = q[j]; names = [str(x) for x in d['wn']] if 'wn' in d else list(I.TREE); assert q.shape[1] == len(names)
         elif bone[i] == '' or bone[i] == '*': W[m] = by_bones(V[m], at, bn, s)
         elif '>' in bone[i]:                                              # 'chest>hips': from one bone to the other, along the way between them
             a, b = bone[i].split('>'); k = I.sst(.15, .85, np.clip((V[m] - at[a]) @ (at[b] - at[a]) / ((at[b] - at[a]) @ (at[b] - at[a])), 0, 1)); W[m, bn.index(a)] = 1 - k; W[m, bn.index(b)] = k
         else: W[m, bn.index(bone[i])] = 1
-        kind[m] = 0 if bone[i] in ('', '*') else .6
+        kind[m] = 0 if bone[i] in ('', '*') or '+' in bone[i] else .6
     assert (W.sum(1) > 1e-6).all(), 'no bone: ' + str({(str(d['stuff'][i]), bone[i]) for i in ps[W.sum(1) < 1e-6]})
     if r.get('fingers', 1): I.fingers(V, bn, at, W)
     W[np.isnan(W)] = 0
@@ -135,7 +144,8 @@ def body(name, d, r):
     if r.get('skirt', 1): cl, _ = I.skirt(V, bn, at, W, s, F)
     if cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]
     lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = I.lods(V, F, (.42, .16)); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
-    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents=I.PLANTREE, ao=ao, lods=L, regions_of={b: 'arm' + b[-1] for b in I.FINGERS}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
+    def part(b): return part(more[b][0]) if b in more else 'arm' + b[-1] if b in I.FINGERS else I.REG(b)
+    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents=kin, ao=ao, lods=L, regions_of={b: part(b) for b in (*I.FINGERS, *more)}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
 
 
 def creature(name, d, r):
@@ -145,7 +155,8 @@ def creature(name, d, r):
     for i in range(int(d['n'])):
         m = ps == i; b = str(d['bone'][i])
         if not m.any(): continue
-        if b in ('', '*'): D = np.column_stack([I.seg(V[m], at[q], tips.get(q, at[kid[q]] if kid[q] else at[q] + [0, .01, 0]))[0] for q in bn]); w = 1 / (D / s + .012) ** 5; w[w < w.max(1, keepdims=True) * .06] = 0; W[m] = w / w.sum(1, keepdims=True)
+        if f'W{i}' in d: from scipy.spatial import cKDTree; q = d[f'W{i}']; W[m] = q[cKDTree(d[f'V{i}']).query(V[m])[1]]                   # the clay knows whose each point is (flesh.Clay.weights with the names of these bones)
+        elif b in ('', '*'): D = np.column_stack([I.seg(V[m], at[q], tips.get(q, at[kid[q]] if kid[q] else at[q] + [0, .01, 0]))[0] for q in bn]); w = 1 / (D / s + .012) ** 5; w[w < w.max(1, keepdims=True) * .06] = 0; W[m] = w / w.sum(1, keepdims=True)
         elif '>' in b: a, e = b.split('>'); k = I.sst(.15, .85, np.clip((V[m] - at[a]) @ (at[e] - at[a]) / ((at[e] - at[a]) @ (at[e] - at[a])), 0, 1)); W[m, bn.index(a)] = 1 - k; W[m, bn.index(e)] = k
         else: W[m, bn.index(b)] = 1
         kind[m] = 0 if b in ('', '*') else .6

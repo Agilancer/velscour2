@@ -15,7 +15,9 @@ export const premul = { transparent: true, depthWrite: false, blending: THREE.Cu
 /** Whatever burns between the eye and the hero is thinned where it would hide them: a fire may be as tall as a house, but one always sees who stands in it. */
 export const thin = (mat, k = .74) => { mat.uniforms.uSeen = WORLD.uSeen; const f = mat.fragmentShader, i = f.lastIndexOf('}'); mat.fragmentShader = f.slice(0, i).replace('void main(){', 'uniform vec4 uSeen; float seen(){ vec2 d = (gl_FragCoord.xy - uSeen.xy) / uSeen.z; return 1. - ' + k.toFixed(2) + ' * smoothstep(1.3, .5, length(d * vec2(1.12, .86))) * smoothstep(.2, 1., uSeen.w - 1. / gl_FragCoord.w); }\nvoid main(){') + ' gl_FragColor *= seen(); }'; return mat; };
 export const quadGeo = (attrs, cap) => { const g = new THREE.InstancedBufferGeometry(), out = {}; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); let n = 0; for (const k in attrs) n += attrs[k]; const buf = new THREE.InstancedInterleavedBuffer(new Float32Array(n * cap), n); buf.setUsage(THREE.DynamicDrawUsage); let o = 0; for (const k in attrs) { g.setAttribute(k, new THREE.InterleavedBufferAttribute(buf, attrs[k], o)); o += attrs[k]; } g.instanceCount = 0; return { g, buf, n }; };
-export const send = (q, n) => { q.g.instanceCount = n; q.buf.clearUpdateRanges(); if (n) { q.buf.addUpdateRange(0, n * q.n); q.buf.needsUpdate = true; } };
+// Upload only the live prefix, in components. Several simulation steps may pass before the next draw.
+export function sendRange(buf, count) { if (!count) return; buf.clearUpdateRanges(); buf.addUpdateRange(0, count); buf.needsUpdate = true; }
+export const send = (q, n) => { q.g.instanceCount = n; sendRange(q.buf, n * q.n); };
 export const LIT = 'uniform highp sampler2D tGrid, tLights; uniform vec4 uGrid; vec3 lamp(vec3 w){ vec3 s = vec3(0.); vec2 c = (w.xz - uGrid.xy) / uGrid.w; if (c.x < 0. || c.y < 0. || c.x >= uGrid.z || c.y >= uGrid.z) return s; vec4 q = floor(texelFetch(tGrid, ivec2(c), 0) * 255. + .5); for (int j = 0; j < 4; j++) { int i = int(q[j]); if (i == 0) break; vec4 a = texelFetch(tLights, ivec2(i - 1, 0), 0), b = texelFetch(tLights, ivec2(i - 1, 1), 0); vec3 d = a.xyz - w; float r2 = dot(d, d), k = max(0., 1. - r2 * a.w * a.w); s += b.rgb * k * k / (1. + r2 * b.w); } return s * .16; }';
 
 // ------------------------------------------------------------------------------------------------ particles
@@ -37,9 +39,11 @@ export class Particles {
   }
   /** Many at once. o.n of them; ranges as [from, to]; o.r how far round the point; o.v speed; o.dir [x,y,z] with o.cone 0..1 */
   burst(x, y, z, o) {
-    const p = (v, d) => (v === undefined ? d : Array.isArray(v) ? rnd(v[0], v[1]) : v), n = o.n * (o.exact ? 1 : Particles.amount); for (let k = 0; k < n; k++) {
+    const p = (v, d) => (v === undefined ? d : Array.isArray(v) ? rnd(v[0], v[1]) : v), n = o.n * (o.exact ? 1 : Particles.amount), q = { ...o }; // one() copies the numbers straight into P
+    for (let k = 0; k < n; k++) {
       if (n - k < 1 && R() > n - k) break; let dx = rnd(-1, 1), dy = rnd(-1, 1), dz = rnd(-1, 1); const l = Math.hypot(dx, dy, dz) || 1; dx /= l; dy /= l; dz /= l; if (o.dir) { const w = o.cone ?? .35; dx = o.dir[0] + dx * w; dy = o.dir[1] + dy * w; dz = o.dir[2] + dz * w; } else if (o.up) dy = Math.abs(dy) * o.up; const v = p(o.v, 1), r = p(o.r, 0), a = R() * 6.28, C = o.cs ? o.cs[R() * o.cs.length | 0] : o.c;
-      this.one({ ...o, x: x + (o.flat ? Math.cos(a) * r : dx * r), y: y + (o.flat ? p(o.h, 0) : Math.max(-y + .03, dy * r)), z: z + (o.flat ? Math.sin(a) * r : dz * r), vx: dx * v + (o.vx || 0), vy: dy * v + p(o.vy, 0), vz: dz * v + (o.vz || 0), s: p(o.s, .1), s1: o.s1 === undefined ? undefined : p(o.s1), life: p(o.life, 1), t: Array.isArray(o.t) ? o.t[R() * o.t.length | 0] : o.t, c: C, spin: o.spin ? rnd(-o.spin, o.spin) : 0, a: p(o.a, 1) });
+      q.x = x + (o.flat ? Math.cos(a) * r : dx * r); q.y = y + (o.flat ? p(o.h, 0) : Math.max(-y + .03, dy * r)); q.z = z + (o.flat ? Math.sin(a) * r : dz * r);
+      q.vx = dx * v + (o.vx || 0); q.vy = dy * v + p(o.vy, 0); q.vz = dz * v + (o.vz || 0); q.s = p(o.s, .1); q.s1 = o.s1 === undefined ? undefined : p(o.s1); q.life = p(o.life, 1); q.t = Array.isArray(o.t) ? o.t[R() * o.t.length | 0] : o.t; q.c = C; q.spin = o.spin ? rnd(-o.spin, o.spin) : 0; q.a = p(o.a, 1); this.one(q);
     }
   }
   update(dt) {
@@ -157,7 +161,20 @@ export class Trails {
     t.pts.unshift(q); while (t.pts.length > SEG) t.pts.pop();
   }
   update(dt) {
-    const P = this.p.array, C = this.c.array, U = this.u.array; C.fill(0); this.all = this.all.filter((t) => { for (const p of t.pts) p[6] += dt; while (t.pts.length && t.pts[t.pts.length - 1][6] > t.keep) t.pts.pop(); return t.open || t.pts.length; });
-    this.all.forEach((t, k) => { for (let i = 0; i < SEG; i++) { const p = t.pts[Math.min(i, t.pts.length - 1)]; if (!p) continue; const o = (k * SEG + i) * 2, e = p[6] / t.keep; P.set(p.slice(0, 6), o * 3); for (let s = 0; s < 2; s++) { C.set([t.c[0], t.c[1], t.c[2], i < t.pts.length ? t.a : 0], (o + s) * 4); U[(o + s) * 2] = e; U[(o + s) * 2 + 1] = s; } } }); this.p.needsUpdate = this.c.needsUpdate = this.u.needsUpdate = true; this.g.setDrawRange(0, this.all.length * (SEG - 1) * 6);
+    const L = this.all; let w = 0, n = 0, last = 0;
+    for (const t of L) {
+      const pts = t.pts; for (const p of pts) p[6] += dt; while (pts.length && pts[pts.length - 1][6] > t.keep) pts.pop();
+      if (t.open || pts.length) L[w++] = t; if (pts.length < 2) continue;
+      // The index has a fixed stride per blade. Collapse unused triangles onto the last edge.
+      for (let i = 0; i < SEG; i++) {
+        const p = pts[Math.min(i, pts.length - 1)], o = (n * SEG + i) * 2, e = p[6] / t.keep, a = i < pts.length ? t.a : 0;
+        this.p.setXYZ(o, p[0], p[1], p[2]); this.p.setXYZ(o + 1, p[3], p[4], p[5]);
+        for (let s = 0; s < 2; s++) { this.c.setXYZW(o + s, t.c[0], t.c[1], t.c[2], a); this.u.setXY(o + s, e, s); }
+      }
+      last = pts.length; n++;
+    }
+    L.length = w; const vertices = n ? ((n - 1) * SEG + last) * 2 : 0;
+    sendRange(this.p, vertices * 3); sendRange(this.c, vertices * 4); sendRange(this.u, vertices * 2);
+    this.g.setDrawRange(0, (vertices / 2 - n) * 6); this.mesh.visible = n > 0;
   }
 }

@@ -23,7 +23,9 @@ export class Loot {
   /** The thing itself, lying down, its middle at the origin. */
   async figure(it) {
     if (it.gold) { const g = new THREE.Group(), o = heapOf(it.gold); o.castShadow = o.receiveShadow = true; g.add(o); g.userData.lie = false; g.userData.h = .01; return g; }
+    const mats = this.mats;
     let m, geo; try { if (it.suit) { m = await load(`${it.cls}_${it.suit}`); geo = subset(m, [it.slot], true); } else { m = await load(it.gold ? 'l_gold_pile' : it.flask ? 'l_life_flask' : it.slot === 'ring' || it.slot === 'amulet' ? 'l_' + it.model : 'w_' + it.model); geo = cutGeo(m, 255, 2); } } catch { return null; }
+    if (mats !== this.mats) return null;
     const o = new THREE.Mesh(geo, this.mat(m, it.slot === 'ring' || it.slot === 'amulet')), P = geo.attributes.position, I = geo.index.array, [a, n] = geo.lod || [0, I.length], b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = a; i < a + n; i += 7) b.expandByPoint(v.fromBufferAttribute(P, I[i])); const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), g = new THREE.Group(); o.position.set(-c.x, -c.y, -c.z); g.add(o); o.castShadow = true; o.receiveShadow = true; g.userData.lie = it.slot === 'weapon' || (s.y > 1.1 && !it.gold); g.userData.h = g.userData.lie ? Math.min(s.x, s.z) / 2 + .03 : s.y / 2; const want = it.slot === 'ring' ? .34 : it.slot === 'amulet' ? .46 : it.gold ? .6 : it.flask ? .46 : 0; g.scale.setScalar(want ? want / Math.max(s.x, s.y, s.z) : it.suit ? 1.15 : 1.1); return g;
   }
   drop(x, z, it) {
@@ -54,5 +56,5 @@ export class Loot {
       const d = Math.hypot(h.x - o.x, h.z - o.z); if (o.down && !h.dead) { if (it.gold && d < 3.2) { const k = Math.min(1, dt * 9 / d); o.x1 += (h.x - o.x1) * k * 3; o.z1 += (h.z - o.z1) * k * 3; } if (d < (it.gold ? .8 : 1.35)) this.take(o); } if (o.t > 160 || o.gone) { if (!o.gone) { o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); } this.all.splice(i, 1); }
     }
   }
-  clear() { for (const o of this.all) { o.gone = true; o.g?.removeFromParent(); if (o.l) this.G.stage.lights.remove(o.l); if (o.beam) this.G.fx.b.remove(o.beam); if (o.mark) this.G.fx.m.remove(o.mark); } this.all.length = 0; }
+  clear() { for (const o of this.all) { o.gone = true; o.g?.removeFromParent(); if (o.l) this.G.stage.lights.remove(o.l); if (o.beam) this.G.fx.b.remove(o.beam); if (o.mark) this.G.fx.m.remove(o.mark); } this.all.length = 0; for (const mat of this.mats.values()) mat.dispose(); this.mats = new Map(); }
 }

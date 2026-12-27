@@ -16,7 +16,11 @@ export class Gibs {
   burst(body, dx, dz, k, mask = 255, done) {
     const P = body.sever(mask); if (mask !== 255) body.freeze(P); const set = { n: P.length, done, body }; if (!P.length) { done?.(); return; } const C = body.at('chest', new V());
     for (const p of P) { const o = a.copy(p.c).sub(C); o.y *= .4; const l = o.length() || 1; this.add(p, { v: new V(o.x / l * rnd(1, 3.4) * k + dx * rnd(1.5, 5) * k, rnd(2.2, 5.6) * Math.sqrt(k) + (p.region === 1 ? 1.6 : 0), o.z / l * rnd(1, 3.4) * k + dz * rnd(1.5, 5) * k), w: new V(rnd(-9, 9), rnd(-7, 7), rnd(-9, 9)), set, life: rnd(9, 14) }); }
-    while (this.parts.length > this.cap) { let old = null; for (const x of this.parts) if (!x.end && (!old || x.t > old.t)) old = x; if (!old) break; old.life = Math.min(old.life, old.t + .1); old.end = true; }
+    // Parts are appended in birth order. Fade the excess once, keeping the newest hit.
+    for (let i = this.parts.length - this.cap - 1; i >= 0; i--) {
+      const old = this.parts[i]; if (old.end) break;
+      old.life = Math.min(old.life, old.t + .1); old.end = true;
+    }
   }
   /** Loose lumps of meat. */
   meat(x, y, z, n, dx, dz, k = 1) { if (!this.lump.length) return; n = Math.round(n * this.G.stage.Q.amount); for (let i = 0; i < n; i++) { const L = this.lump[Math.random() < .62 ? 0 : 1 + (Math.random() * (this.lump.length - 1) | 0)] || this.lump[0]; if (L.L.length >= 34) L.L.shift(); L.L.push({ p: new V(x + rnd(-.2, .2), y + rnd(-.3, .4), z + rnd(-.2, .2)), v: new V(dx * rnd(1, 6) * k + rnd(-2.6, 2.6) * k, rnd(2.4, 7) * Math.sqrt(k), dz * rnd(1, 6) * k + rnd(-2.6, 2.6) * k), w: new V(rnd(-12, 12), rnd(-12, 12), rnd(-12, 12)), q: new Q().random(), s: rnd(.45, 1), r: .06, t: 0, life: rnd(8, 15), wet: 1 }); } }
@@ -37,5 +41,14 @@ export class Gibs {
     for (const { k, L } of this.lump) { let n = 0; for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; this.fall(o, dt); if (o.t > o.life || o.p.y < -10) { L.splice(i, 1); continue; } const s = o.s * Math.min(1, (o.life - o.t) * 1.5); m.compose(o.p, o.q, a.set(s, s, s)); k.setMatrixAt(n++, m); } k.count = n; k.visible = n > 0; k.instanceMatrix.needsUpdate = true; }
     for (let i = this.jets.length - 1; i >= 0; i--) { const j = this.jets[i]; j.t += dt; if (j.t > j.sec) { this.jets.splice(i, 1); continue; } const beat = Math.max(0, Math.sin(j.t * 15)) ** 1.5 * (1 - j.t / j.sec); j.e += dt * 170 * beat * j.k * G.stage.Q.amount; if (j.e < 1) continue; j.body.at(j.bone, a); while (j.e > 1) { j.e--; G.fx.p.one({ x: a.x, y: a.y, z: a.z, vx: rnd(-1.2, 1.2), vy: rnd(2.2, 4.8) * j.up * (.4 + beat), vz: rnd(-1.2, 1.2), s: rnd(.025, .075), c: [.42, .014, .012], a: 1, life: 1.4, t: Math.random() < .8 ? T.drop : T.gob, add: 0, g: 11, land: 2, st: 1.8, lit: 1 }); } }
   }
-  clear() { for (const o of this.parts) o.mesh.removeFromParent(); this.parts.length = 0; this.jets.length = 0; for (const l of this.lump) l.L.length = 0; }
+  clear() {
+    const frozen = new Set();
+    for (const o of this.parts) {
+      o.mesh.removeFromParent();
+      if (o.mesh.skeleton !== o.set.body.o.mesh.skeleton) frozen.add(o.mesh.skeleton);
+    }
+    for (const sk of frozen) sk.dispose();
+    this.parts.length = this.jets.length = 0;
+    for (const l of this.lump) l.k.count = l.L.length = 0;
+  }
 }

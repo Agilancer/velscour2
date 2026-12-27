@@ -38,6 +38,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Herrington Hollow | Built, peopled, trading, shut all round (`town.js`) |
 | Walls | Every edge of every land has one (`walls.mjs`) |
 | What a picture costs (phone, a fight) | About 270 thousand triangles and 110 to 130 draws, from 1,139 thousand and 188; starts after 41 MB instead of 52. Phone frame rate still unmeasured |
+| Mobile stability | Repeated travel now releases land assets. In the seeded low-quality Chromium test, estimated live bitmap data on return to the Temple fell from 336 to 103 MiB. Combat and inventory both recovered after forced WebGL resets. Physical iOS and Android testing remains open |
 
 ## Not done, and known
 

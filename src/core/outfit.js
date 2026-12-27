@@ -15,7 +15,7 @@ export function subset(model, slots, low = false) {
 const NEXT = (n) => { const s = n.slice(-1), k = n.slice(0, -1); return { arm: 'fore', fore: 'hand', hand: 'fing', fing: 'tip', thigh: 'shin', shin: 'foot' }[k] ? { arm: 'fore', fore: 'hand', hand: 'fing', fing: 'tip', thigh: 'shin', shin: 'foot' }[k] + s : /^sk\d[ab]$/.test(n) ? k + (s === 'a' ? 'b' : 'c') : null; };
 /** Bind matrices that hang `suit` on the bones of `wearer`: limbs are turned from the suit's rest pose to the wearer's, and scaled to size. */
 function fit(wearer, suit) {
-  const c = (wearer.fits ||= new Map()); if (c.has(suit)) return c.get(suit);
+  const c = (wearer.fits ||= new WeakMap()); if (c.has(suit)) return c.get(suit);
   const world = (m) => { const P = []; m.bones.forEach((b, i) => { P[i] = new THREE.Vector3(...b.pos); if (b.parent >= 0) P[i].add(P[b.parent]); }); return P; }, A = world(wearer), B = world(suit), ib = Object.fromEntries(suit.bones.map((b, i) => [b.name, i])), ia = Object.fromEntries(wearer.bones.map((b, i) => [b.name, i])), s = (suit.extras.neck || 1) / (wearer.extras.neck || 1), q = new THREE.Quaternion(), out = [], sc = new THREE.Vector3(s, s, s);
   suit.bones.forEach((b, i) => { let n = b.name, x = NEXT(n); if (/^tip/.test(n)) { x = n; n = 'fing' + n.slice(-1); } else if (/^sk\dc$/.test(n)) { x = n; n = n.slice(0, -1) + 'b'; } q.identity(); if (x) q.setFromUnitVectors(A[ia[x]].clone().sub(A[ia[n]]).normalize(), B[ib[x]].clone().sub(B[ib[n]]).normalize()); out.push(new THREE.Matrix4().compose(B[i], q, sc).invert()); });
   c.set(suit, out); return out;

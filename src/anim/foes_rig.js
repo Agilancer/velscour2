@@ -13,7 +13,7 @@ const DIR = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (con
 
 /** How thick a model is: for every bone the outermost points of what hangs on it, for every limb its radius, for the hands what they hold. Measured once. */
 function girth(model, id, rw, sz) {
-  if (model.girth) return model.girth; const P = model.geo.attributes.position, J = model.geo.attributes.skinIndex, K = model.geo.attributes.skinWeight, B = model.bones, S = {}, own = B.map((b, i) => { let k = i; if (/^sk\d/.test(b.name)) return null; while (k >= 0 && !MAJOR.test(B[k].name)) k = B[k].parent; return k < 0 ? null : B[k].name; }); if (!J) return (model.girth = S);
+  if (model.girth) return model.girth; const P = model.geo.attributes.position, J = model.geo.attributes.skinIndex, K = model.geo.attributes.skinWeight, B = model.bones, S = {}, own = B.map((b, i) => { let k = i; if (/^(sk|hng)\d/.test(b.name)) return null; while (k >= 0 && !MAJOR.test(B[k].name)) k = B[k].parent; return k < 0 ? null : B[k].name; }); if (!J) return (model.girth = S);
   for (const k of new Set(own)) if (k) S[k] = { far: DIR.map(() => [-9, 0, 0, 0]), rad: [], pts: /^hand/.test(k) ? [] : null };
   const step = P.count > 9000 ? 2 : 1; for (let i = 0; i < P.count; i += step) {
     let j = J.getX(i), w = K.getX(i); if (w < .5) { const w2 = K.getY(i); if (w2 > w) { w = w2; j = J.getY(i); } } const k = own[j]; if (!k || w < .4) continue; const b = id[k] * 3, x = P.getX(i) - rw[b], y = P.getY(i) - rw[b + 1], z = P.getZ(i) - rw[b + 2], s = S[k];

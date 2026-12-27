@@ -10,7 +10,7 @@ let relief, snips;                                                              
 async function bitmap(blob, max) {
   const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   if (!max || im.width <= max) return im;
-  const small = await createImageBitmap(im, { resizeWidth: max, resizeHeight: max, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const small = await createImageBitmap(im, { resizeWidth: max, resizeHeight: Math.round(max * im.height / im.width), resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   im.close(); return small;
 }
 

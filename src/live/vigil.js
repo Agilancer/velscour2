@@ -55,9 +55,9 @@ export class Vigil {
   outlines(o) { this.vermin.outlines(o); }
   // ------------------------------------------------------------------------------------------- a finger
   /** true: it meant something here, and the hero is not to walk there. */
-  tap(px, py) { if (!this.ready || !this.G.live) return false; if (this.G.siege?.tap(px, py) || this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.hand.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
+  tap(px, py) { if (!this.ready || !this.G.live) return false; if ((this.G.siege || this.G.ship)?.tap(px, py) || this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.hand.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
   drag(px, py) { if (!this.ready) return false; if (this.hand.drag(px, py)) { this.act(); return true; } if (this.lx !== undefined) { const n = Math.min(8, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 26)); for (let i = 1; i <= n; i++) if (this.souls.touch(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 34)) this.act(); } this.lx = px; this.ly = py; return !!this.drags; }
   drop() { this.hand.drop(); this.drags = false; this.lx = undefined; }
   /** Over the picture, in CSS pixels. */
-  draw(x, st, w, h) { if (!this.ready) return; this.G.siege?.draw(x, st, w, h); this.hand.draw(x, st); this.brink.draw(x, st); this.parry.draw(x, st); this.beatOf.draw(x, st, w, h); }
+  draw(x, st, w, h) { if (!this.ready) return; (this.G.siege || this.G.ship)?.draw(x, st, w, h); this.hand.draw(x, st); this.brink.draw(x, st); this.parry.draw(x, st); this.beatOf.draw(x, st, w, h); }
 }

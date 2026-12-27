@@ -61,7 +61,7 @@ Strength 100. Above 40 it is iron: one sees and strikes through the bars, nobody
 
 **Auto-play**: go to the worst place first. Order: a foe at the chapel door, a ladder that stands, a sapper, the priest, the ram, then the post. Some slack in the choice, or he runs to and fro. Never beyond the gate.
 
-**What differs:** the priest walks in through the shut gate. Nothing reaches the Quiet One until the gate opens to her. On a slow line the breath lasts until the bodies of the next assault are there (`mustered`). The villagers come while the bell already rings.
+**What differs:** the priest walks in through the shut gate. Nothing reaches the Quiet One until the gate opens to her. On a slow line the breath lasts until the bodies of the next assault are there (`mustered`). The villagers, the ram's head and everybody of the later assaults are fetched while the bell already rings (43.0 MB before the first step on low, 45 allowed). The thrown dead shriek before they are seen, throw a shadow over the yard and come in low from the side.
 
 The company itself: [`BESTIARY.md`](../BESTIARY.md), "Thornwick Motte".
 
@@ -92,12 +92,9 @@ Triangles and draws of single pictures: low at 844x390 370 to 620 thousand and 3
 - **No critics' round** on the castle, the company or the Marshal.
 - **Nobody has listened** to it; the sounds were only checked for errors.
 - **No real phone.** The frame rate is unknown; the numbers above come from a machine without a graphics card.
-- **Fetching on low:** 46.5 MB before the first step where `perf.js` allows 45. `perf.js budget=1` fails on that one line.
 - By hand only the three seals and walking were tried, at three sizes, by a script. Nobody has played a whole night by hand.
-- The stones' assault is seldom seen at its best: at the gate the eye looks down the road and the bodies fly in from above the picture.
 - Bodies are borrowed: the rider's steed is a stag in a dead coat, what climbs is the root crawler. In the crowd it holds, close up it shows.
 - The great battle is outside: with the grille down much of the fight is seen through bars, and in landscape its far end lies under the strip of the night.
-- With 844x390 the hero stands close above the round button when he holds the gate.
 
 ## Wish list (nothing ordered)
 Worded for `tools/meshy/meshy.py`, one at a time, three critics each:

@@ -205,18 +205,18 @@ def mill_stoneneck():
     """They used to do it at the weir, for witchcraft or for short weight: a stone about the neck, and down. The river has gone and he has got up. He cannot stand straight and he cannot lie down."""
     T = body('mill_stoneneck', 106, 1.92, sat=.66, light=.94, blood=.42, land=('flour', .12)); at = T.at = joints(1.96, 1.22, 1.04, .96, .52, .06, ahead=.08); g = T.g; k = at['neck'][1] / 1.56
     q = man(T, at, wide=1.18, deep=1.10, gaunt=.35, bulk=1.24, belly=.75, tris=7200, stuff='pallor', head=dict(mouth=.55, nose=.8, eyes=1.2, gaunt=.30, jaw=1.0, brow=.8, ears=(1, 1), long=.98, up=.085), hands=dict(curl=.12, splay=.22, thick=1.25), feet=dict(toes=1.1), seed=41, extra=lambda C, q: gape(C, q, .028, (1.5, 1.5))); P = lambda x, y, z: np.asarray(q(x, y, z), float)
-    c = at['neck'] + [0, .000, .030]; ax = unit([.05, 1, .20]); a0 = len(T.P); millstone(T, c, .60, .18, axis=ax, stuff='wetstone')
-    for q_ in T.P[a0:]: q_['bone'] = 'chest'
+    c = at['neck'] + [0, .000, .030]; T.more = {'hngstone': ('chest', c)}; ax = unit([.05, 1, .20]); a0 = len(T.P); millstone(T, c, .60, .18, axis=ax, stuff='wetstone')
+    for q_ in T.P[a0:]: q_['bone'] = 'hngstone'
     v, f = garb(T, at, 'dark', trunk=None, legs=(.128, .098, .092), wide=1.18, rest=(1, .55), seed=11, folds=.013, tris=2500, extra=seat_(at, k, 1.10, 1.10)); tuck(T, q, [(v, f)], .50, 1.02); belted(T, [T.P[-1]], P(0, .955, 0), (0, 1, 0), .014, 2.4, tail=.26, tight=.17, bones=TREE)
     R = towards([0, 1, 0], ax); e = lambda a, r, y: c + R @ np.array([math.sin(a) * r, y, math.cos(a) * r])                                      # tied on crosswise, so that he could not slip it
-    for a in (.7, 2.3, 3.9, 5.5): T.rope([e(a, .13, .095), e(a, .36, .105), e(a + .04, .60, .095), e(a + .05, .628, 0), e(a + .06, .60, -.095), e(a + .1, .26, -.12)], .016, bone='chest')
-    T.rope([e(.7, .13, .10), e(1.5, .135, .12), e(2.3, .13, .10), e(3.1, .135, .12), e(3.9, .13, .10), e(4.7, .135, .12), e(5.5, .13, .10), e(6.2, .135, .12), e(6.98, .13, .10)], .018, bone='chest')
-    T.add(tube([e(0, .0, .1) * 0 + e(a, .150 + .018 * math.sin(a * 3), .096) for a in np.linspace(0, TAU, 17)], .034, 6, flat=.6), 'flour', bone='chest')
+    for a in (.7, 2.3, 3.9, 5.5): T.rope([e(a, .13, .095), e(a, .36, .105), e(a + .04, .60, .095), e(a + .05, .628, 0), e(a + .06, .60, -.095), e(a + .1, .26, -.12)], .016, bone='hngstone')
+    T.rope([e(.7, .13, .10), e(1.5, .135, .12), e(2.3, .13, .10), e(3.1, .135, .12), e(3.9, .13, .10), e(4.7, .135, .12), e(5.5, .13, .10), e(6.2, .135, .12), e(6.98, .13, .10)], .018, bone='hngstone')
+    T.add(tube([e(0, .0, .1) * 0 + e(a, .150 + .018 * math.sin(a * 3), .096) for a in np.linspace(0, TAU, 17)], .034, 6, flat=.6), 'flour', bone='hngstone')
     for i in range(10):                                                     # the furrows of it are white, the rest is stone
-        b = i / 10 * TAU + .56; Q_ = [e(b + .10 * t + .02 * math.sin(i * 7 + t * 5), .175 + .385 * t, .095) for t in np.linspace(0, g.uniform(.86, 1.), 7)]; T.add(tube(Q_, np.array([.010, .014, .013, .017, .015, .018, .008]) * g.uniform(.85, 1.2), 5, flat=.45), 'flour', bone='chest')
-        b += .30; Q_ = [e(b + .05 * t, .36 + .20 * t, .100) for t in np.linspace(0, 1, 4)]; i % 3 and T.add(tube(Q_, [.005, .010, .011, .005], 5, flat=.4), 'flour', bone='chest')
-    for i in range(5): a = math.pi + (i - 2) * .5; T.add(tube([e(a, .50, .092), e(a + .02, .612, .080), e(a + .03, .622, -.05)], [.006, .013, .012], 4, flat=.4), 'weeds', bone='chest'); weed(T, e(a + .03, .620, -.05), g.uniform(.15, .42), (0, 0, 0), .013, bone='chest')
-    for a, r, w in ((math.pi - .5, .43, .085), (math.pi + .15, .47, .10), (math.pi + .75, .42, .07), (2.0, .50, .045)): T.add(lump((w * 1.3, .020, w), g, e(a, r, .092), .16, 3), 'flour', bone='chest')
+        b = i / 10 * TAU + .56; Q_ = [e(b + .10 * t + .02 * math.sin(i * 7 + t * 5), .175 + .385 * t, .095) for t in np.linspace(0, g.uniform(.86, 1.), 7)]; T.add(tube(Q_, np.array([.010, .014, .013, .017, .015, .018, .008]) * g.uniform(.85, 1.2), 5, flat=.45), 'flour', bone='hngstone')
+        b += .30; Q_ = [e(b + .05 * t, .36 + .20 * t, .100) for t in np.linspace(0, 1, 4)]; i % 3 and T.add(tube(Q_, [.005, .010, .011, .005], 5, flat=.4), 'flour', bone='hngstone')
+    for i in range(5): a = math.pi + (i - 2) * .5; T.add(tube([e(a, .50, .092), e(a + .02, .612, .080), e(a + .03, .622, -.05)], [.006, .013, .012], 4, flat=.4), 'weeds', bone='hngstone'); weed(T, e(a + .03, .620, -.05), g.uniform(.15, .42), (0, 0, 0), .013, bone='hngstone')
+    for a, r, w in ((math.pi - .5, .43, .085), (math.pi + .15, .47, .10), (math.pi + .75, .42, .07), (2.0, .50, .045)): T.add(lump((w * 1.3, .020, w), g, e(a, r, .092), .16, 3), 'flour', bone='hngstone')
     bare(T, c, c + ax * .02, .70, 1.); bare(T, P(0, 1.12, .20), P(0, .98, .20), .20, 1.); bare(T, P(0, 1.2, -.12), P(0, .95, -.12), .20, 1.); [bare(T, at['thigh' + s], at['foot' + s], .20, .9) for s in 'LR']
     T.add(tube(spline([q.p(0, -.066, .058), q.p(.004, -.074, .098), q.p(.010, -.098, .112), q.p(.014, -.128, .106)], 3), [.014, .017, .019, .019, .018, .018, .016, .014, .011, .005], 7, flat=.6), 'offal', bone='head'); T.spot(q.p(0, 0, .02), .10, (.17, .085, .125), .55, .5, q.p(0, -.05, .04)); T.spot(q.p(0, -.068, .05), .030, (.05, .014, .014), 1., .3)          # who hangs like that has his tongue out
    

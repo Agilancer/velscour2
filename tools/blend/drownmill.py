@@ -8,14 +8,15 @@ from wear import *
 from crowfield import skull
 BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f
-def wood(name, seed, **k): return Thing(name, seed, **{**dict(sat=.55, light=.66, hue=((.97, .99, 1.05), .40), blood=.10, land=('flour', .11), out=512), **k})
+def wood(name, seed, **k): return Thing(name, seed, **{**dict(sat=.55, light=.96, hue=((.97, .99, 1.05), .40), blood=.10, land=('flour', .11), out=512), **k})
 FL = 'flour'
 
 
 # ------------------------------------------------------------------------------------------------ flour: how it lies
-def ridge(T, P, w=.2, h=.06, seed=0, step=.24, stuff=FL):
+def ridge(T, P, w=.2, h=.06, seed=0, step=.16, stuff=FL, holes=True):
     """What has settled along the top of something: P the line, w how wide, h how deep. It thins out to nothing at both ends and has slipped here and there."""
     P = np.array(P, float); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; m = max(3, int(L[-1] / step)); t = np.linspace(0, L[-1], m + 1); Q = np.column_stack([np.interp(t, L, P[:, k]) for k in range(3)]); d = np.gradient(Q, axis=0); s = np.cross(d, UP); s /= np.linalg.norm(s, axis=1, keepdims=True) + 1e-9; e = np.minimum(1, np.minimum(np.arange(m + 1), m - np.arange(m + 1)) / 1.6) ** .7; k = e * (.62 + .55 * (nz(Q * [1, 0, 1], 2.4, seed + 3) * .5 + .5)); o = nz(Q, 3.1, seed + 9) * w * .10; V, U = [], []
+    if holes: k = k * np.array([float(sst(-.02, .16, math.sin(a * 2.3 + seed * 1.9) * .5 + math.sin(a * 5.1 + seed) * .32 + .16)) for a in t]) - .001; k = np.where(k < .03, -.6, k)
     for i in range(m + 1):
         for x, y in ((-.5, -.12), (-.30, .66), (.02, 1), (.32, .62), (.5, -.12)): V.append(Q[i] + s[i] * (x * w * (.55 + .5 * k[i]) + o[i]) + UP * (y * h * k[i] - .004)); U.append((t[i], x * w))
     return T.add((np.array(V), grid(None, 4, m)[:, ::-1], np.array(U)), stuff)
@@ -26,14 +27,15 @@ def heap(T, c, r=.5, h=.3, seed=0, n=18, rings=5, deep=1., stuff=FL, back=None):
     V, U = [c + UP * h * .86], [(0, 0)]
     for j in range(1, rings + 1):
         t = j / rings
-        for i in range(n): a = i / n * TAU; d = np.array([math.sin(a), 0, math.cos(a) * deep]); q = float(nz([d * 1.7 + seed], 1.1, seed)[0]); k = r * t * (1 + t * (.20 * q + .11 * math.sin(a * 3 + seed * 1.7) + .07 * math.sin(a * 5 + seed * 2.9))); y = h * ((1 - t) ** 1.1 * (1 + .22 * float(nz([d * t * 3 + 5], 1.4, seed + 1)[0])) if j < rings else -.07); p = c + d * k + UP * y; V.append(p if back is None else p - unit(back) * max(0, (p - c) @ unit(back))); U.append((k * math.sin(a), k * math.cos(a)))
+        for i in range(n): a = i / n * TAU; d = np.array([math.sin(a), 0, math.cos(a) * deep]); q = float(nz([d * 1.7 + seed], 1.1, seed)[0]); k = r * t * (1 + t * (.20 * q + .11 * math.sin(a * 3 + seed * 1.7) + .07 * math.sin(a * 5 + seed * 2.9))); y = h * ((1 - t) ** 1.55 * (1 + .22 * float(nz([d * t * 3 + 5], 1.4, seed + 1)[0])) if j < rings else -.012); p = c + d * k + UP * y; V.append(p if back is None else p - unit(back) * max(0, (p - c) @ unit(back))); U.append((k * math.sin(a), k * math.cos(a)))
     F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
     for j in range(rings - 1):
         for i in range(n): a, b = 1 + j * n + i, 1 + j * n + (i + 1) % n; F += [(a, a + n, b), (b, a + n, b + n)]
     m = T.add((np.array(V), np.array(F), np.array(U)), stuff); T.r.setdefault('whole', []).append(len(T.P) - 1); return m
 def fallen(T, a, b, w=.10, stuff=FL, n=4):
-    """A thread of it that is still coming down, thin and in strands."""
-    a, b = np.array(a, float), np.array(b, float); return [T.add(tube([a + [x * w, 0, z * w], a * .6 + b * .4 + [x * w * .8, 0, z * w * .8], b + [x * w * 1.5, 0, z * w * 1.5]], [w * .32, w * .26, w * .5], 5, cap=False), stuff) for x, z in ((0, 0), (.6, .3), (-.5, .4))[:n]]
+    """What is still coming down: one white stream, ragged, narrow where it leaves and wide where it lands."""
+    a, b = np.array(a, float), np.array(b, float); m = 11; P = [a + (b - a) * t + np.array([math.sin(t * 9), 0, math.cos(t * 7)]) * w * .16 for t in np.linspace(0, 1, m)]
+    return T.add(tube(P, [w * (.42 + .75 * t ** 1.6) for t in np.linspace(0, 1, m)], 9, cap=False, shape=lambda q, i: 1 + .20 * math.sin(3 * q + i * .7) + .16 * math.sin(5 * q - i * 1.1) + .12 * math.sin(2 * q + i * 1.9)), stuff)
 
 
 # ------------------------------------------------------------------------------------------------ carpentry
@@ -52,7 +54,7 @@ def cladding(T, x0, x1, y0, y1, z=0., wide=.29, gaps=.10, stuff='tarplank', lean
     g = T.g; y = y0; i = 0
     while y < y1 - .1:
         w = wide * g.uniform(.86, 1.12); a = x0 + (g.uniform(.1, .7) if g.random() < gaps else 0); b = x1 - (g.uniform(.1, .7) if g.random() < gaps else 0); t = g.normal(0, .010)
-        if i not in skip: T.add(board((a, y + w * .46 + t, z), (b, y + w * .46 - t, z + g.normal(0, .008)), w * 1.10, .035, g, n=(0, -.14 - lean, 1), ragged=.05, warp=.008), stuff)
+        if i not in skip: T.add(board((a, y + w * .46 + t, z), (b, y + w * .46 - t, z + g.normal(0, .008)), w * 1.10, .035, g, n=(0, .14 + lean, 1), ragged=.05, warp=.008), stuff)          # the lower edge is the outer one, as rain wants it: nothing lies on a wall like that
         y += w; i += 1
     T.add((np.array([(x0, y0, z - .07), (x1, y0, z - .07), (x1, y1, z - .07), (x0, y1, z - .07)]), np.array([(0, 1, 2), (0, 2, 3)]), None), 'pit')
 def ring(T, R, z, w=.20, d=.14, n=28, stuff='tarbeam', c=(0, 0), seed=0):
@@ -100,27 +102,28 @@ def frame(T, mid=True, brace=1, w=4.6, h=4.95):
 @make
 def v_mill_wall_a():
     """The common wall. Somebody has counted the sacks on it, and then the days, and then only cut."""
-    T = wood('v_mill_wall_a', 21); g = T.g; cladding(T, -2.2, 2.2, .28, 4.7, .0, skip=(9,)); frame(T, brace=1); timber(T, (-2.2, 2.36, .10), (2.2, 2.42, .10), .24, .22, .10)
+    T = wood('v_mill_wall_a', 21, land=('flour', .05), look=(.075, .11, .20, .33, .46)); g = T.g; cladding(T, -2.2, 2.2, .28, 4.7, .0, skip=(9,)); frame(T, brace=1); timber(T, (-2.2, 2.36, .10), (2.2, 2.42, .10), .24, .22, .10)
     for i in range(23): x = -1.75 + (i % 12) * .125; y = 1.72 - (i // 12) * .30; T.add(put(lump(1., g, sub=1), (x, y, .055), (0, 0, g.uniform(-12, 12) if i % 5 else 62), (.011, .085 if i % 5 else .19, .012)), FL)
     P = [(1.0, 2.24, .20), (.98, 1.9, .22), (1.0, 1.62, .23)]; T.rope(P, .014); T.add(lathe([(.02, .30), (.10, .28), (.115, .15), (.10, .03), (.02, .0)], 10), 'iron', (1.0, 1.32, .24), (14, 0, 8)); T.beam((1.0, 1.55, .24), (1.02, 1.66, .24), .03, .03, 'tarplank'); heap(T, (-1.3, 0, .22), .60, .34, 3, back=(0, 0, -1)); heap(T, (1.55, 0, .22), .42, .20, 4, back=(0, 0, -1))
     T.spot((-.6, 1.3, .06), .30, (.17, .02, .015), .85, .4, (-.55, .55, .06)); return T
 @make
 def v_mill_wall_b():
     """A bin wall: the floor above comes down through the chute, day and night. One of the sacks has been put on the shelf by mistake; it has hands."""
-    T = wood('v_mill_wall_b', 22); g = T.g; cladding(T, -2.2, 2.2, .28, 4.7, -.05, gaps=.05); frame(T, mid=False, brace=0)
+    T = wood('v_mill_wall_b', 22, land=('flour', .05), look=(.075, .11, .20, .33, .46)); g = T.g; cladding(T, -2.2, 2.2, .28, 4.7, -.05, gaps=.05); frame(T, mid=False, brace=0)
     for y in (1.35, 2.75): T.add(board((-2.1, y, .24), (2.1, y + .02, .24), .52, .06, g, n=(0, 1, .04), ragged=.03), 'tarplank'); ridge(T, [(-2.05, y + .03, .28), (2.05, y + .05, .28)], .44, .07, int(y * 10)); [T.beam((x, y - .42, .04), (x, y - .03, .42), .09, .10, 'tarbeam', seg=.5) for x in (-1.6, 0, 1.6)]
     for x, y, k, r in ((-1.55, 1.40, 1., 4), (-.95, 1.40, .86, -8), (.95, 1.40, .95, 6), (-1.25, 2.80, .92, 3), (1.35, 2.80, 1.02, -5)): bag(T, (x, y, .26), .27 * k, .66 * k, (0, g.uniform(0, 90), r), int(x * 10 + y))
     T.add(tube([(-.33, 4.95, .22), (-.28, 3.9, .26), (-.12, 3.25, .30)], [.24, .22, .17], 4, cap=False, twist=0), 'tarplank'); fallen(T, (-.12, 3.24, .30), (-.10, .75, .34), .09); heap(T, (-.10, 0, .40), .85, .80, 7, n=20, back=(0, 0, -1)); T.coil((-.28, 3.9, .26), (0, 1, 0), .26, 2, .018)
     hang = [(.12, 1.42, .48), (.14, 1.24, .56), (.15, 1.02, .57)]; T.add(tube(hang, [.034, .030, .024], 7), 'pallor'); [T.add(tube([(.15 + i * .018 - .03, 1.04, .57), (.15 + i * .022 - .036, .93, .59), (.15 + i * .020 - .034, .86, .575)], [.010, .009, .006], 5), 'pallor') for i in range(4)]; T.spot((.12, 1.42, .5), .16, (.18, .02, .015), .9, .35, (.14, .95, .57)); return T
 def bag(T, p, r=.30, h=.75, rot=(0, 0, 0), seed=1, stuff='sack', tied=True, soft=1.):
     """A sack, filled, tied, and settled on its own weight: a fat foot, a waist where the cord goes, ears."""
-    g = np.random.default_rng(seed + 50); P = [(.02, 0), (r * .80, .0), (r * 1.02, h * .10), (r * 1.06, h * .30), (r * .98, h * .55), (r * .74, h * .74), (r * .30, h * .84), (r * .26, h * .87), (r * .44, h * .97), (r * .36, h * 1.0), (.02, h * .93)]; V, F, U = lathe(P, 14); a = np.arctan2(V[:, 0], V[:, 2]); y = V[:, 1] / h; q = 1 + .10 * np.sin(a * 2 + g.uniform(0, 6)) * soft + .06 * np.sin(a * 5 + y * 4 + seed) + .10 * nz(V, 4 / r * .3, seed); k = 1 - .16 * np.abs(np.sin(a * 6)) * sst(.5, .85, y); V = V * np.column_stack([q * k, np.ones(len(V)), q * k * .92]); m = put((V, F, U), p, rot); T.add(m, stuff)
+    g = np.random.default_rng(seed + 50); P = [(.02, 0), (r * .80, .0), (r * 1.02, h * .10), (r * 1.06, h * .30), (r * .98, h * .55), (r * .74, h * .74), (r * .30, h * .84), (r * .26, h * .87), (r * .44, h * .97), (r * .36, h * 1.0), (.02, h * .93)]; V, F, U = lathe(P, 14); a = np.arctan2(V[:, 0], V[:, 2]); y = V[:, 1] / h; q = 1 + .10 * np.sin(a * 2 + g.uniform(0, 6)) * soft + .06 * np.sin(a * 5 + y * 4 + seed) + .10 * nz(V, 4 / r * .3, seed); k = 1 - .16 * np.abs(np.sin(a * 6)) * sst(.5, .85, y); V = V * np.column_stack([q * k, np.ones(len(V)), q * k * .92]); up = sst(.80, 1.0, y); b = g.uniform(0, TAU); V[:, 0] += math.sin(b) * up * r * .34; V[:, 2] += math.cos(b) * up * r * .34; V[:, 1] -= up * h * .07; e = g.uniform(0, TAU); V *= 1 - .20 * np.exp(-(((a - e + math.pi) % TAU - math.pi) / .55) ** 2 - ((y - .38) / .22) ** 2)[:, None] * [1, 0, 1]; m = put((V, F, U), p, rot); T.add(m, stuff)
+    for w in (-1, 1): d = np.array([math.cos(b), 0, -math.sin(b)]) * w; c = d * r * .92 + UP * h * .055; T.add(put(tube([c - d * r * .20, c + d * r * .14, c + d * r * .34 - UP * h * .02], [r * .23, r * .15, r * .05], 6, flat=.7), p, rot), stuff)
     if tied: T.add(put(tube([(math.sin(b) * r * .30, h * .855 + b * .002, math.cos(b) * r * .28) for b in np.linspace(0, TAU * 1.6, 16)], .012, 5), p, rot), 'rope')
     return m
 @make
 def v_mill_wall_c():
     """The works behind the wall: a face wheel as tall as two men, its cogs whatever was hard enough. It is oiled."""
-    T = wood('v_mill_wall_c', 23, blood=.16); g = T.g; cladding(T, -2.2, 2.2, .28, 4.7, -.16, gaps=.0, wide=.36); frame(T, mid=False, brace=0); c = (-.45, 2.35)
+    T = wood('v_mill_wall_c', 23, blood=.16, land=('flour', .05), look=(.075, .11, .20, .33, .46)); g = T.g; cladding(T, -2.2, 2.2, .28, 4.7, -.16, gaps=.0, wide=.36); frame(T, mid=False, brace=0); c = (-.45, 2.35)
     ring(T, 1.55, .10, .30, .16, 24, c=c); ring(T, 1.02, .10, .14, .10, 20, c=c, seed=2)
     for k in range(4): a = k * math.pi / 4 + .2; d = np.array([math.sin(a), math.cos(a), 0]) * 1.5; T.beam(np.array([*c, .06]) - d, np.array([*c, .06]) + d, .19, .12, 'tarbeam', seg=1.5, up=(0, 0, 1))
     for i in range(28): a = i / 28 * TAU; o = np.array([math.sin(a), math.cos(a), 0]); p = np.array([*c, .16]) + o * 1.57; T.add(tube([p, p + [0, 0, .10] + o * .01, p + [0, 0, .20] + o * .02], [.048, .036, .042], 6), 'bone' if i % 4 else 'tooth')
@@ -134,14 +137,14 @@ def v_mill_wall_c():
 @make
 def v_mill_wall_d():
     """A window with horn for glass. There is light in the next house, and there is no next house."""
-    T = wood('v_mill_wall_d', 24, glow=((1., .82, .16), .20, .85)); g = T.g; cladding(T, -2.2, -.88, .28, 4.7, .0, gaps=.0); cladding(T, .88, 2.2, .28, 4.7, .0, gaps=.0); cladding(T, -.9, .9, .28, 1.75, .0, gaps=.0); cladding(T, -.9, .9, 3.75, 4.7, .0, gaps=.0); frame(T, mid=False, brace=0)
+    T = wood('v_mill_wall_d', 24, glow=((1., .82, .16), .20, .85), land=('flour', .05), look=(.075, .11, .20, .33, .46)); g = T.g; cladding(T, -2.2, -.88, .28, 4.7, .0, gaps=.0); cladding(T, .88, 2.2, .28, 4.7, .0, gaps=.0); cladding(T, -.9, .9, .28, 1.75, .0, gaps=.0); cladding(T, -.9, .9, 3.75, 4.7, .0, gaps=.0); frame(T, mid=False, brace=0)
     timber(T, (-1.15, 1.75, .10), (1.15, 1.75, .10), .34, .20, .10); timber(T, (-1.1, 3.75, .08), (1.1, 3.75, .08), .26, .22, .07)
     for x in (-.94, 0, .94): T.beam((x, 1.8, .07), (x, 3.7, .07), .16 if x else .09, .17 if x else .10, 'tarbeam')
     for y in (2.42, 3.06): T.beam((-.9, y, .07), (.9, y, .07), .06, .07, 'tarbeam')
     for i in (-1, 1):
         for j in range(3): x, y = i * .45, 2.11 + j * .64; V = np.array([(x - .39, y - .27, .02), (x + .39, y - .27, .02), (x + .39, y + .27, .02), (x - .39, y + .27, .02), (x + .03, y, .05)]); T.add((V, np.array([(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]), None), 'bile' if (i, j) != (1, 0) else 'pit')
     # somebody standing in it, very still
-    P = [(-.30, 0), (-.33, .42), (-.27, .60), (-.09, .70), (-.075, .78), (-.12, .86), (-.13, .98), (-.07, 1.08), (.02, 1.10), (.09, 1.05), (.12, .95), (.09, .84), (.05, .77), (.07, .69), (.22, .58), (.28, .38), (.27, 0)]; V = [(-.43, 2.25, .10)] + [(x - .43, 1.86 + y * .98, .10) for x, y in P]; T.add((np.array(V), np.array([(0, i + 1, i + 2) for i in range(len(P) - 1)])[:, ::-1], None), 'black')
+    y_ = np.array([0, .30, .46, .60, .66, .70, .76, .80, .88, .98, 1.06, 1.10]); l_ = np.array([-.30, -.33, -.32, -.27, -.17, -.09, -.07, -.09, -.12, -.12, -.07, -.01]); r_ = np.array([.27, .29, .28, .22, .15, .08, .06, .08, .11, .11, .07, .03]); V = np.array([(x - .43, 1.86 + y * .98, .10) for y, a, b in zip(y_, l_, r_) for x in (a, b)]); T.add((V, np.array([t for i in range(11) for t in ((2 * i, 2 * i + 1, 2 * i + 3), (2 * i, 2 * i + 3, 2 * i + 2))]), None), 'black')
     for s in (-1, 1): T.add(board((s * 1.36, 1.84, .16), (s * 1.42, 3.68, .20), .62, .045, g, n=(s * .25, 0, 1), warp=.012), 'tarplank'); [strap(T, (s * 1.08, y, .20), (s * 1.62, y + .02, .22)) for y in (2.15, 3.3)]
     ridge(T, [(-1.0, 1.86, .18), (1.0, 1.86, .18)], .24, .12, 3); heap(T, (1.2, 0, .2), .6, .36, 11, back=(0, 0, -1)); return T
 @make
@@ -176,10 +179,10 @@ def v_mill_piles():
 @make
 def v_mill_bank():
     """The river's own bank, cut under by a hundred springs: roots, stones, mussels, and whoever was buried too near the edge."""
-    T = wood('v_mill_bank', 28, land=('flour', .26), light=.62); g = T.g; L = [lump((.62, g.uniform(.46, .74), g.uniform(.42, .62)), g, (x, g.uniform(.20, .36), -.24 + g.normal(0, .12)), .34, 3) for x in np.linspace(-1.95, 1.95, 7)] + [lump((.34, .22, .3), g, (x, .05, .24), .3, 2) for x in (-1.3, .3, 1.6)]
+    T = wood('v_mill_bank', 28, land=('flour', .20), light=.92); g = T.g; L = [lump((.62, g.uniform(.46, .74), g.uniform(.42, .62)), g, (x, g.uniform(.20, .36), -.24 + g.normal(0, .12)), .34, 3) for x in np.linspace(-1.95, 1.95, 7)] + [lump((.34, .22, .3), g, (x, .05, .24), .3, 2) for x in (-1.3, .3, 1.6)]
     m, f = meld(L, .05, 3, 1500, lambda V, N: .05 * nz(V, 3, 2) - .05 * sst(.5, .2, V[:, 1]) * (V[:, 2] > 0), lambda V, N: .012 * nz(V, 14, 4)); T.add(m, 'clod', fine=f)
     for i in range(9): x = g.uniform(-2, 2); y = g.uniform(.45, .75); P = [(x, y, .05), (x + g.normal(0, .1), y - .05, .34), (x + g.normal(0, .2), y - .30, .46), (x + g.normal(0, .3), y - .62, .50)]; T.add(tube(spline(P, 2), np.linspace(.040, .010, 7), 5), 'briar')
-    ask = on(*m[:2]); [ridge(T, [np.array(ask((x0 + (x1 - x0) * t, 1.4, z))[0]) - [0, .02, 0] for t in np.linspace(0, 1, 5)], w, .13, i) for i, (x0, x1, z, w) in enumerate(((-2.2, -.7, -.22, .85), (-.9, .9, -.30, .95), (.6, 2.2, -.20, .85), (-1.5, -.2, .05, .4), (.8, 1.9, .06, .4)))]; [T.add(put(lump((.05, .022, .085), g, sub=1), (g.uniform(-1.9, 1.9), g.uniform(.06, .3), g.uniform(.36, .5)), (g.uniform(-40, 40), g.uniform(0, 180), 30)), 'slime') for _ in range(9)]
+    ask = on(*m[:2]); top_ = lambda x, z: np.array(ask((x, 1.4, z))[0], float); [ridge(T, [top_(x0 + (x1 - x0) * t, z + .05 * math.sin(t * 7 + i)) - [0, .015, 0] for t in np.linspace(0, 1, 7)], w, .055, i) for i, (x0, x1, z, w) in enumerate(((-2.1, -.9, -.30, .42), (-.5, .8, -.36, .46), (1.0, 2.1, -.26, .40)))]; [T.add(put(lump((g.uniform(.10, .19), .10, g.uniform(.09, .16)), g, sub=2, rough=.22), top_(x, z) - [0, .02, 0], (0, g.uniform(0, 90), g.uniform(-12, 12))), 'grist') for x, z in ((-1.75, -.05), (-.95, -.12), (-.15, -.05), (.62, -.10), (1.5, .0), (.95, -.42))]; [T.straw(top_(x, -.16) - [0, .03, 0], (g.normal(0, .2), 1, g.normal(.2, .2)), 7, .34, .014, 'reed', open_=.4, droop=.5, r=.05) for x in (-1.4, -.62, .25, 1.15, 1.85)]; [T.add(put(lump((.05, .022, .085), g, sub=1), (g.uniform(-1.9, 1.9), g.uniform(.06, .3), g.uniform(.36, .5)), (g.uniform(-40, 40), g.uniform(0, 180), 30)), 'slime') for _ in range(9)]
     skull(T, (-.62, .40, .36), .11, (4, -20, 14), tris=280); [T.add(tube([(-.35 + i * .07, .46 - i * .02, .30), (-.33 + i * .07, .40 - i * .02, .44), (-.38 + i * .07, .28 - i * .02, .46)], .014, 5), 'bone') for i in range(5)]; T.add(tube([(.9, .5, .15), (1.02, .56, .44), (1.10, .80, .55)], [.036, .030, .022], 6), 'pallor'); [T.add(tube([(1.10 + i * .018 - .03, .79, .55), (1.11 + i * .035 - .05, .90, .56), (1.12 + i * .03 - .045, .96, .60)], [.010, .009, .005], 4), 'pallor') for i in range(4)]
     for x in (-1.7, 1.85): heap(T, (x, -.02, .30), .5, .18, int(x * 7), back=(0, 0, -1)); 
     return T
@@ -263,11 +266,18 @@ def v_mill_gate():
 
 
 # ------------------------------------------------------------------------------------------------ the works
-def limbs(T, P, r, stuff='pallor'): return T.add(tube(spline(P, 3), np.linspace(r, r * .55, (len(P) - 1) * 3 + 1), 7), stuff)
-def grasp(T, p, d, k=1., stuff='pallor', up=UP, n=5):
-    """A hand with what is left of an arm behind it: the palm at p, reaching along d."""
-    d = unit(d); s = unit(np.cross(up, d)); u = np.cross(d, s); p = np.array(p, float); T.add(put(lump((.040 * k, .020 * k, .050 * k), T.g, sub=2), (0, 0, 0)), stuff) if 0 else None; R = np.column_stack([s, u, d]); m = lump((.040 * k, .019 * k, .048 * k), T.g, sub=1); T.add((m[0] @ R.T + p, m[1], None), stuff)
-    for i in range(n): x = (i - (n - 1) / 2) * .021 * k if i < 4 else .055 * k; b = p + s * x + d * (.04 if i < 4 else .0) * k; c = T.g.uniform(.2, .9); T.add(tube([b, b + d * .045 * k + s * x * .5 + u * .012 * k, b + d * (.085 - .02 * c) * k + s * x * .8 - u * .030 * c * k, b + d * (.105 - .05 * c) * k + s * x - u * .062 * c * k], [.0105 * k, .0095 * k, .008 * k, .005 * k], 5), stuff)
+def limbs(T, P, r, stuff='pallor'):
+    """An arm: the line it takes, and how thick it is. The hand that grasp() puts at its end is one skin with it."""
+    T.arm_ = (np.array(P, float), r, stuff)
+    if stuff == 'bone': T.add(tube(spline(P, 3), np.linspace(r, r * .55, (len(P) - 1) * 3 + 1), 7), stuff); T.arm_ = None
+def grasp(T, p, d, k=1., stuff='pallor', tris=560):
+    """The palm at p, reaching along d. With no arm laid out before it, it comes out of whatever it lies in."""
+    p, d = np.array(p, float), unit(d); g = T.g; k = k * .96; C = Clay(.0056); h = p - d * .050 * k; A = getattr(T, 'arm_', None); T.arm_ = None
+    P, r = (A[0], A[1] * .92) if A else (np.array([h - d * .26 * k, h - d * .14 * k]), .042 * k); P = np.array([*P, h]) if np.linalg.norm(P[-1] - h) > .05 else np.array([*P[:-1], h]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; L /= L[-1]; n = 3 * (len(P) - 1) + 1; Q = np.array(spline(P, 3)); C.on('all')
+    R = np.interp(np.linspace(0, 1, len(Q)), [0, .22, .42, .52, .68, .92, 1], np.array([1.05, 1.12, .82, .84, .92, .60, .54]) * r)          # the upper arm, the elbow, what is left of the forearm, the wrist
+    for i in range(len(Q) - 1): C.cap(Q[i], Q[i + 1], R[i], R[i + 1], .008)
+    m = len(Q) // 2; C.egg(Q[m], (r * .92,) * 3, None, .012); back = h - Q[-2]; hand(C, {'foreL': h - unit(unit(back) * .35 + d) * .1, 'handL': h}, 'L', k * 1.05, g.uniform(.25, .75), .22, .3, thick=1.05)
+    V, F, _ = C.skin(lambda V, N: .0020 * nz(V, 22, 4) + .0010 * nz(V, 60, 5)); v, f = fewer(V, F, tris + (260 if A else 0)); return T.add((v, f, None), stuff, fine=(V, _))
 @make
 def v_mill_stones():
     """A pair of stones on their hurst, running. They have been set to grind until the hopper is empty, and the hopper is seen to."""
@@ -292,7 +302,7 @@ def v_mill_stones():
 @make
 def v_mill_runner():
     """A stone that has been taken off to be dressed, and stands against its own weight. It has been used for more than corn."""
-    T = wood('v_mill_runner', 42, light=.62, blood=.25, land=('flour', .16)); millstone(T, (0, .80, 0), .82, .26, axis=(0, -.30, 1)); T.beam((-.7, .06, .30), (.7, .05, .34), .16, .14, 'tarbeam', seg=.7); T.beam((.3, 0, -.75), (.12, 1.05, -.12), .13, .13, 'tarbeam', seg=.6); heap(T, (-.3, 0, .25), .62, .22, 4); heap(T, (.5, 0, -.2), .5, .18, 5); ridge(T, [(math.sin(a) * .80, .80 + math.cos(a) * .80, -.10 + .0 * a) for a in np.linspace(-.8, .8, 7)], .22, .07, 3); T.spot((.1, .9, .16), .3, (.20, .02, .015), .95, .4, (.15, .3, .3)); return T
+    T = wood('v_mill_runner', 42, light=.62, blood=.25, land=('flour', .16)); millstone(T, (0, .80, 0), .82, .26, axis=(0, -.30, 1)); T.beam((-.7, .06, .30), (.7, .05, .34), .16, .14, 'tarbeam', seg=.7); T.beam((.3, 0, -.75), (.12, 1.05, -.12), .13, .13, 'tarbeam', seg=.6); heap(T, (-.3, 0, .25), .62, .22, 4); heap(T, (.5, 0, -.2), .5, .18, 5); n_ = unit([0, -.30, 1]); u_ = unit(UP - n_ * (UP @ n_)); ridge(T, [np.array([math.sin(a) * .82, .80, 0]) + u_ * math.cos(a) * .82 for a in np.linspace(-.7, .7, 9)], .20, .06, 3); T.spot((.1, .9, .16), .3, (.20, .02, .015), .95, .4, (.15, .3, .3)); return T
 @make
 def v_mill_hopper():
     """The great hopper. Everything goes in here first: he is not particular about sizes. What does not go through is in the drift below."""
@@ -309,7 +319,7 @@ def v_mill_hopper():
     # one who is still trying to get out over the edge, one who has got as far as the outside
     limbs(T, [(.7, top - .1, 1.1), (.76, top + .36, 1.35), (.80, top + .22, 1.66), (.82, top - .16, 1.70)], .058); grasp(T, (.82, top - .28, 1.71), (.05, -1, .08), 1.3); limbs(T, [(-.35, top - .1, 1.2), (-.42, top + .28, 1.42), (-.50, top + .16, 1.68)], .055); grasp(T, (-.53, top + .06, 1.74), (-.1, -.8, .5), 1.3)
     T.add(tube([(0, low - .1, 0), (.05, low - .75, .25), (.10, 1.05, .62)], [.30, .24, .20], 4, cap=False), 'tarplank'); fallen(T, (.10, 1.06, .62), (.12, .75, .72), .12); heap(T, (.10, 0, .75), 1.35, .95, 8, n=24); heap(T, (-1.2, 0, -.4), .8, .35, 9)
-    for i in range(16): a, r = g.uniform(-1.4, 1.4), g.uniform(.5, 1.25); T.add(put(lump((.04, .06, .035), g, sub=1), (.1 + math.sin(a) * r, .95 * (1 - r / 1.35) ** 1.1 + .03, .75 + math.cos(a) * r), (g.uniform(-80, 80), g.uniform(0, 180), 0)), 'tooth')
+    for i in range(16): a, r = g.uniform(-1.4, 1.4), g.uniform(.5, 1.25); T.add(put(lump((.04, .06, .035), g, sub=1), (.1 + math.sin(a) * r, .95 * max(0, 1 - r / .98) ** 1.1 + .02, .75 + math.cos(a) * r), (g.uniform(-80, 80), g.uniform(0, 180), 0)), 'tooth')
     grasp(T, (.62, .46, 1.12), (.2, 1, .1), 1.2); [T.spot(R_, .4, (.20, .02, .015), .9, .35, np.array(R_) - [0, 1.3, .5]) for R_ in ((.8, top - .1, 1.6), (-.4, top, 1.6), (1.5, top - .2, -.4))]; return T
 @make
 def v_mill_bolter():
@@ -338,13 +348,14 @@ def v_mill_bolter():
 @make
 def v_mill_sack():
     """A sack. It has been filled with something that has not finished."""
-    T = Thing('v_mill_sack', 45, sat=.60, light=1.22, blood=.55, land=('flour', .16), out=512, keeps=(.5, .25)); g = T.g; r = .33
+    T = Thing('v_mill_sack', 45, sat=.60, light=1.0, blood=.55, land=('flour', .10), bare=[(0, .55, 0, 0, .95, 0, .5, .75)], out=512, keeps=(.5, .25)); g = T.g; r = .33
     y = np.r_[0., 0., .03, .10, .18, np.arange(.23, .72, .026), .75, .79, .83]; k = np.interp(y, [0, .025, .10, .28, .50, .66, .78, .83], [.90, .97, 1.08, 1.12, 1.0, .82, .52, .33]) * r; k[0] = .01; t = np.linspace(-1, 1, 41); b = np.sign(t) * np.abs(t) ** 1.7 * math.pi; a = np.tile(b, len(y)); V = np.column_stack([np.sin(a) * np.repeat(k, 41), np.repeat(y, 41), np.cos(a) * np.repeat(k, 41)]); U = np.column_stack([a * r, V[:, 1]]); F = grid(None, 40, len(y) - 1); q = np.hypot(V[:, 0], V[:, 2]); q = q * (1 + .07 * np.sin(a * 2 + 1) + .05 * nz(V, 5, 3) - .10 * np.abs(np.sin(a * 6)) * sst(.55, .82, V[:, 1]))
     bump = lambda x, h, w, l, o, tilt=0.: o * np.exp(-((((a * r * 1.05 - x) * math.cos(tilt) + (V[:, 1] - h) * math.sin(tilt)) / w) ** 2 + (((V[:, 1] - h) * math.cos(tilt) - (a * r * 1.05 - x) * math.sin(tilt)) / l) ** 2) ** 1.5)          # whoever is in it has turned the face to where the air was, and pushes
     q += bump(-.05, .555, .082, .115, .075) + bump(-.05, .62, .060, .020, .022) + bump(-.05, .565, .018, .035, .034) - bump(-.082, .590, .020, .017, .040) - bump(-.018, .590, .020, .017, .040) - bump(-.05, .492, .028, .026, .055)
     for x, h, m in ((.19, .40, 1), (-.27, .33, -1)): q += bump(x, h, .040, .046, .050) + sum(bump(x + (i - 1.5) * .027 * 1.1, h + .088 - .008 * abs(i - 1.4), .0125, .046, .046, -.10 * (i - 1.5)) for i in range(4)) + bump(x - m * .062, h + .012, .014, .034, .040, m * .7)
     V = np.column_stack([np.sin(a) * q, V[:, 1], np.cos(a) * q * .96]); V[40::41] = V[0::41]; T.add((V, F, U), 'sack')
-    V, F, U = lathe([(r * .32, .82), (r * .27, .87), (r * .44, .97), (r * .52, 1.03), (r * .30, .98)], 14); a = np.arctan2(V[:, 0], V[:, 2]); V = V * (1 - .22 * np.abs(np.sin(a * 5)) * sst(.86, .97, V[:, 1]))[:, None] * [1, 0, 1] + V * [0, 1, 0]; T.add((V, F, U), 'sack'); T.coil((0, .875, 0), (0, 1, 0), r * .29, 2.4, .013); T.rope([(.09, .88, .02), (.14, .80, .10), (.13, .66, .20)], .009)
+    for w in (-1, 1): c = np.array([w * r * .92, .05, .06 * w]); T.add(tube([c - [w * .06, 0, 0], c + [w * .05, -.005, .02], c + [w * .115, -.02, .03]], [.075, .050, .016], 7, flat=.7), 'sack')
+    V, F, U = lathe([(r * .32, .82), (r * .27, .87), (r * .44, .97), (r * .52, 1.03), (r * .30, .98)], 14); a = np.arctan2(V[:, 0], V[:, 2]); V = V * (1 - .22 * np.abs(np.sin(a * 5)) * sst(.86, .97, V[:, 1]))[:, None] * [1, 0, 1] + V * [0, 1, 0]; V[:, 2] -= .9 * np.clip(V[:, 1] - .87, 0, 1); V[:, 1] -= .30 * np.clip(-V[:, 2] - .06, 0, 1); T.add((V, F, U), 'sack'); T.coil((0, .875, 0), (0, 1, 0), r * .29, 2.4, .013); T.rope([(.09, .88, .02), (.14, .80, .10), (.13, .66, .20)], .009)
     heap(T, (.05, 0, .05), .56, .10, 3, n=20); T.spot((-.05, .49, .34), .05, (.24, .02, .015), .95, .4, (-.05, .30, .38)); T.spot((.05, .14, .36), .15, (.20, .02, .015), .9, .4, (.05, .02, .36)); return T
 @make
 def v_mill_sacks():
@@ -359,7 +370,7 @@ def v_mill_chute():
     for k in range(4): R = turn((0, 45 + k * 90, 0)); o = R @ [0, 0, .30]; T.add(board(q[0] + o, q[1] + o * .95, .62, .05, g, n=R @ [0, 0, 1]), 'tarplank'); T.add(board(q[1] + o * .95, q[2] + o * .72, .54, .05, g, n=R @ [0, 0, 1]), 'tarplank')
     for p, s in ((q[0] * .5 + q[1] * .5, .50), (q[1], .48), (q[2] * .85 + q[1] * .15, .40)): [T.beam(p + turn((0, 45 + k * 90, 0)) @ [-s, 0, s * .78], p + turn((0, 45 + k * 90, 0)) @ [s, 0, s * .78], .09, .09, 'tarbeam', seg=1) for k in range(4)]
     for x, z in ((.85, -.55), (-.55, .85)): T.beam((x, 0, z), (x * .5, 3.0, z * .5), .2, .2, 'tarbeam', seg=1); T.beam((x * 1.1, .9, z * 1.1), (x * .4, 2.6, z * .4), .1, .12, 'tarbeam', seg=1)
-    fallen(T, q[2] + [0, .05, 0], (.05, .9, .05), .16); heap(T, (0, 0, 0), 1.35, 1.05, 12, n=24, rings=6); heap(T, (.9, 0, .9), .6, .25, 3); grasp(T, (.42, .62, .42), (.15, 1, .2), 1.25); limbs(T, [(.36, .35, .36), (.42, .60, .42)], .045); skull(T, (-.35, .62, .62), .12, (-30, -20, 14), tris=280); return T
+    fallen(T, q[2] + [0, .05, 0], (.05, .9, .05), .16); heap(T, (0, 0, 0), 1.35, 1.05, 12, n=24, rings=6); heap(T, (.9, 0, .9), .6, .25, 3); limbs(T, [(.32, .15, .32), (.38, .40, .38)], .045); grasp(T, (.42, .62, .42), (.15, 1, .2), 1.25); skull(T, (-.35, .62, .62), .12, (-30, -20, 14), tris=280); return T
 
 
 # ------------------------------------------------------------------------------------------------ the kitchen
@@ -376,6 +387,8 @@ def v_mill_oven():
     L = [lump((1.75, 1.45, 1.35), g, (0, 1.35, -.25), .05, 4), lump((1.7, .55, 1.3), g, (0, .4, -.2), .05, 3), lump((.62, .95, .55), g, (-.25, 3.1, -.55), .06, 3), lump((.45, .8, .42), g, (-.28, 4.0, -.6), .06, 3)]; hole = lambda V: 1.3 * np.exp(-((np.abs(V[:, 0]) / .60) ** 4 + (np.clip(np.abs(V[:, 1] - 1.42) - .10, 0, 9) / .44) ** 4)) * sst(.45, .75, V[:, 2])
     m, f = meld(L, .06, 4, 2600, lambda V, N: .04 * nz(V, 3, 2), lambda V, N: .02 * nz(V, 9, 4) - .02 * np.abs(nz(V, 5, 8))); V = m[0].copy(); V[:, 2] -= hole(V) * 1.15; T.add((V, m[1], None), 'daub')
     for i in range(13): a = -math.pi * .5 + math.pi * (i / 12) ; p = np.array([math.sin(a) * .74, 1.40 + math.cos(a) * .66, 1.02]); T.add(put(beam((0, -.17, 0), (0, .17, 0), .19, .34, g, nick=.012), p, (0, 0, -math.degrees(a))), 'grist')
+    for j in range(9):
+        y, w = 2.62 + j * .245, .56 - .022 * j; [T.add(put(beam((-w * .98, 0, 0), (w * .98, 0, 0), .16, .225, g, nick=.020, seg=.35), np.array([-.26, y, -.56]) + turn((0, q * 90 + 3 * (j % 2), 0)) @ [.05 * (-1) ** (j + q), 0, w * .84], (0, q * 90 + 3 * (j % 2), g.normal(0, 1.2))), 'grist') for q in range(4)]
     timber(T, (-1.15, .92, 1.02), (1.15, .92, 1.02), .34, .16, .05, stuff='grist'); T.add(put(lump((.52, .34, .3), g, sub=2), (0, 1.12, .34)), 'char')
     for i in range(9): x = g.uniform(-.42, .42); T.add(put(lump((.10, .07, .09), g, sub=1), (x, 1.10 + g.uniform(0, .12), .52 + g.uniform(-.1, .16)), (0, g.uniform(0, 90), 0)), 'ember')
     V = np.array([(-.58, .98, .10), (.58, .98, .10), (.58, 1.75, .02), (0, 2.02, .0), (-.58, 1.75, .02)]); T.add((V, np.array([(0, 1, 2), (0, 2, 3), (0, 3, 4)]), None), 'fire2')
@@ -425,8 +438,8 @@ def v_mill_eeljar():
     T = Thing('v_mill_eeljar', 55, sat=1., light=.62, blood=.05, land=('flour', .08), out=512, glow=((.16, .55, 1.), .16, 1.2)); g = T.g; T.pole((-.05, -.15, 0), (.0, 1.30, 0), .075, .06, 'tarbeam'); T.beam((-.02, 1.25, -.05), (.05, 1.32, .42), .11, .10, 'tarbeam', seg=.3); c = np.array([.05, .92, .42]); T.coil(c + [0, .36, 0], (0, 1, 0), .06, 2, .012); T.rope([c + [0, .36, 0], c + [0, .40, .0]], .014, k=1)
     T.add(lathe([(.0, -.26), (.13, -.25), (.19, -.14), (.20, .02), (.16, .16), (.09, .23), (.085, .28), (.11, .31)], 12), 'cold', c)
     for i in range(3):
-        a0 = i * 2.1; P = [c + np.array([math.sin(a0 + t * 4.5) * .205, -.20 + .13 * i + t * .20, math.cos(a0 + t * 4.5) * .205]) for t in np.linspace(0, 1, 10)]; T.add(tube(P, [.008, .018, .024, .026, .026, .026, .025, .026, .028, .012], 5), 'eelskin')
-    T.add(put(lathe([(.0, .02), (.12, .015), (.125, -.02), (.0, -.03)], 10), c + [0, .33, 0]), 'tarplank'); heap(T, (0, 0, .02), .4, .15, 5); return T
+        a0 = i * 2.1; P = [c + np.array([math.sin(a0 + t * 4.5) * .205, -.20 + .13 * i + t * .20, math.cos(a0 + t * 4.5) * .205]) for t in np.linspace(0, 1, 10)]; T.add(tube(P, [.008, .018, .026, .029, .029, .029, .028, .029, .031, .012], 5), 'eelback'); T.add(tube([c + (np.array(q) - c) * [1.13, 1, 1.13] for q in P[2:9]], .0055, 4), 'cold')
+    T.spot(c + [0, .24, 0], .17, (.012, .040, .062), .95, .15); T.spot(c + [-.10, -.02, -.12], .11, (.010, .06, .12), .8, .15, c + [.12, .10, -.12]); T.add(put(lathe([(.0, .02), (.12, .015), (.125, -.02), (.0, -.03)], 10), c + [0, .33, 0]), 'tarplank'); heap(T, (0, 0, .02), .4, .15, 5); return T
 @make
 def v_mill_dish():
     """A dish of tallow on three legs. Naked fire, in a mill. Everybody who has worked here has been told."""
@@ -479,7 +492,7 @@ def v_mill_trap():
 def v_mill_weir():
     """The eel weir: stakes across the bed, traps hung up on them to dry, and the last catch, by the feet."""
     T = wood('v_mill_weir', 63, out=1024, light=.70, blood=.35, scale=1.4, land=('flour', .10)); g = T.g; X = (-2.1, -1.05, .05, 1.1, 2.15)
-    for i, x in enumerate(X): h = (3.0, 3.5, 3.35, 3.6, 2.7)[i]; T.pole((x, -.2, 0), (x + g.normal(0, .08), h, g.normal(0, .06)), .095, .075, 'tarbeam'); T.add(put(lump((.09, .05, .09), g, sub=1), (x, h + .02, 0)), 'flour'); T.pole((x, 1.2, .02), (x + .1, -.1, .85), .055, .05, 'tarbeam')
+    for i, x in enumerate(X): h = (3.0, 3.5, 3.35, 3.6, 2.7)[i]; e = np.array([x + g.normal(0, .08), h, g.normal(0, .06)]); T.pole((x, -.2, 0), e, .095, .075, 'tarbeam'); T.add(put(lump((.078, .036, .078), g, sub=2, rough=.15), e), 'flour'); T.pole((x, 1.2, .02), (x + .1, -.1, .85), .055, .05, 'tarbeam')
     timber(T, (-2.4, 2.55, .06), (2.4, 2.62, .06), .13, .13, .06); T.beam((-2.3, 1.25, .08), (2.3, 1.2, .08), .11, .10, 'tarbeam', seg=1)
     for k in range(7): T.add(tube([(-2.2 + j * .5, .14 + k * .125, .05 * (-1) ** (j + k) + .02) for j in range(10)], .021, 4), 'reed')
     n0 = len(T.P)
@@ -523,10 +536,40 @@ def v_mill_reeds():
 @make
 def v_mill_drift():
     """A drift. It is warm if one puts a hand in; one should not."""
-    T = Thing('v_mill_drift', 67, sat=.6, grit=.12, land=('flour', .20), light=1.25, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.05, .42, 7, n=22, deep=.8); heap(T, (.7, 0, .35), .55, .22, 8, n=16); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r * .74, .42 * (1 - r) + .02, math.cos(a) * r * .59), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
+    T = Thing('v_mill_drift', 67, sat=.45, grit=.12, land=('flour', .20), light=1.45, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.45, .36, 7, n=26, deep=.8); heap(T, (.75, 0, .35), .80, .20, 8, n=18); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r * .74, .42 * (1 - r) + .02, math.cos(a) * r * .59), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
 @make
 def v_mill_quern():
     """The stone he grinds with, by itself: half a metre from the middle to the rim, facing ahead. It sits in his belly and turns; now and then it goes for a walk (src/lands/drownmill/deeds.js)."""
     T = wood('v_mill_quern', 71, light=.95, blood=.75, land=('flour', .22)); g = T.g; millstone(T, (0, 0, 0), .5, .17, axis=(0, 0, 1), eye=.10)
     for a in (.4, 1.45, 2.5, 3.5, 4.6, 5.7): p = np.array([math.sin(a), math.cos(a), 0]); T.add(tube([p * .505 + [0, 0, -.08], p * .52, p * .505 + [0, 0, .08]], [.014, .018, .014], 4), 'iron')
     [T.add(lump((.05, .035, .022), g, (math.sin(a) * r, math.cos(a) * r, .105), .3, 1), 'raw') for a, r in ((.9, .28), (2.8, .36), (4.2, .22), (5.3, .40))]; T.spot((0, 0, .1), .20, (.17, .014, .010), .9, .3); T.spot((.2, -.25, .1), .22, (.17, .014, .010), .85, .35, (.36, -.30, .02)); return T
+@make
+def v_mill_bed():
+    """The bedstone of the last floor, seven metres from the eye to the rim: blue granite in six pieces, cramped with iron. The furrows run the way he walks. What lies in them has been trodden grey, except out there where nobody gets to."""
+    T = Thing('v_mill_bed', 72, sat=.8, light=.62, look=(.07, .10, .17, .27, .40), hue=((.80, .94, 1.16), .60), blood=.10, land=('flour', .0), out=1024, S=1024, scale=3., grit=.5, keeps=(.75, .5)); g = T.g; W = TAU / 6; top, low = .034, .012; r0, r1 = .62, 7.0
+    fur = [(.30 + .235 * i, 3.4 * (i % 2) + .0) for i in range(4)]; o = lambda q, a, y: np.array([math.sin(a) * q, y, math.cos(a) * q]); lean = lambda q: .30 * (1 - q / r1); a0 = len(T.P)
+    # one piece: lands and furrows in turn, from the joint to the next joint; a furrow is as wide outside as inside, a land is not
+    edge = [0.]; w_ = .115
+    for i in range(4): edge += [(i + .62) / 4 * W, (i + .62) / 4 * W]
+    edge.append(W); R = [r0, 1.3, 2.2, 3.2, 4.2, 5.2, 6.2, r1]
+    def strip(fa, fb, ya, yb, stuff='grist', from_=0):
+        V, U = [], []
+        for q in R[from_:]: V += [o(q, fa(q), ya), o(q, fb(q), yb)]; U += [(q, fa(q) * q), (q, fb(q) * q)]
+        n = len(V) // 2; F = np.array([t for i in range(n - 1) for t in ((2 * i, 2 * i + 2, 2 * i + 1), (2 * i + 1, 2 * i + 2, 2 * i + 3))]); V = np.array(V); nn = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]])[1]; T.add((V, F if nn > 0 else F[:, ::-1], np.array(U)), stuff)
+    side = lambda i, e: (lambda q: edge[2 * i + 1] + lean(q) * (0 if i < 0 else 1) + e * w_ / q)
+    first = lambda q: .012 / q + lean(q); last = lambda q: W - .012 / q + lean(q)
+    for i in range(5): strip(first if i == 0 else side(i - 1, 1), last if i == 4 else side(i, -1), top, top)
+    for i in range(4): strip(side(i, -1), side(i, -.25), top, low); strip(side(i, -.25), side(i, .8), low, low + .004); strip(side(i, .8), side(i, 1), low + .004, top)
+    for q in np.arange(1.0, 6.9, .33):                                      # the mason's pick went across the way the corn goes
+        for a in np.arange(.03, W, .16 / q + .02): b = a + lean(q) + g.normal(0, .02); T.spots.append([*o(q + g.normal(0, .06), b, top), *o(q + g.normal(0, .06) + .02, b + .07 / q, top), .020, .10, .115, .14, .55, .9]) if g.random() < .5 else None
+    a1 = len(T.P)
+    for k in range(1, 6): T.again(a0, a1, rot=(0, math.degrees(k * W), 0))
+    for k in range(6):
+        for q in (2.4, 5.6): a = k * W + lean(q); c = o(q, a, top + .004); s_ = np.array([math.cos(a), 0, -math.sin(a)]); T.beam(c - s_ * .20, c + s_ * .20, .055, .016, 'iron', seg=.3, nick=.003); [T.beam(c + s_ * .19 * e - unit(c * [1, 0, 1]) * .07, c + s_ * .19 * e + unit(c * [1, 0, 1]) * .07, .055, .016, 'iron', seg=.2, nick=.003) for e in (-1, 1)]
+        # what is in the furrows: thick outside, trodden to nothing towards the eye
+        for i in range(4):
+            q0 = g.uniform(2.6, 4.8) if g.random() < .8 else 5.9; L = np.arange(q0, 6.95, .26); mid = side(i, .28); ridge(T, [o(q, mid(q) + k * W, low + .010) for q in L], .26, .046, int(k * 7 + i), step=.24, holes=g.random() < .6)
+    # the eye, with the spindle that has worn it, and the rim with a side to it
+    T.add(lathe([(.0, .02), (.30, .02), (.34, .075), (.50, .085), (.62, .036)], 22), 'grist'); T.add(tube([(0, 0, 0), (0, .13, 0)], .12, 8), 'iron')
+    for k in range(18): a = k * TAU / 18; b = a + TAU / 18 - .012; V = np.array([o(q, a + (b - a) * j / 2, y) for j in range(3) for q, y in ((r1, .012), (r1 + .02, .115), (r1 + .10, .135), (r1 + .34, .13), (r1 + .40, .09), (r1 + .41, -.02))]); F = grid(None, 5, 2); nn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])[:, 1].sum(); T.add((V, F if nn > 0 else F[:, ::-1], None), 'grist'); k % 3 == 1 and ridge(T, [o(r1 + .22, a + (b - a) * t, .13) for t in np.linspace(.05, .95, 6)], .26, .035, k)
+    [T.spot(o(q, a, top), r, (.13, .012, .010), .75, .4, o(q + .5, a + .05, top)) for q, a, r in ((2.6, .7, .34), (3.9, 2.4, .42), (1.9, 3.9, .30), (4.6, 5.2, .38))]; return T

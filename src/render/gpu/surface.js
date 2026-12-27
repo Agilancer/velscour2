@@ -138,7 +138,7 @@ ${g.out || ''}
   if (!(o.r + o.g + o.b < 1e5)) { o = vec3f(0.); } return o; }`;
 
 const VUP = wgslFn('fn vUpOf(tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f, w: vec2f, f: vec2f) -> f32 { let uh = upOf(tUp, tUp_s, uUp, f); return uh.x + dot(clamp(w - f, vec2f(-1.2), vec2f(1.2)), uh.yz); }', [upOf]);
-const mine = (name, type, i) => materialReference('userData.u.' + name + '.value' + (i === undefined ? '' : '.' + i), type);
+const mine = (name, type, i) => reference('material.userData.u.' + name + '.value' + (i === undefined ? '' : '.' + i), type);      // from the thing's own material, not from the one that is drawing: the shadow's pass draws with a material of its own and takes our points along
 const TYPE = (v) => typeof v === 'number' ? ['f32', 'float'] : v.isVector2 ? ['vec2f', 'vec2'] : v.isVector3 ? ['vec3f', 'vec3'] : v.isColor ? ['vec3f', 'color'] : v.isVector4 ? ['vec4f', 'vec4'] : v.isMatrix4 ? ['mat4x4f', 'mat4'] : v.isMatrix3 ? ['mat3x3f', 'mat3'] : null;
 
 /** The matrix of this copy of a thing that is drawn many times at once (three keeps its own to itself); of a thing alone: nothing. One for each herd, found when its shader is built. */

@@ -34,12 +34,13 @@ At every level Demon Lord Velscour says one line (`src/data/taunts.js`): **exact
 
 - **He** sits in a chair at the top of a hundred floors, cannot come down, and has never met you. Vain, petty, lonely, very old, well read; his mood turns from one sentence to the next. What you have just killed was his: staff, livestock, relations.
 - **Two parts, a pause between them:** `what he begins with|what he meant`. Each at most 38 letters. The turn is short and its last word is the joke. *"I clapped|It was a moth."* *"Nothing is the matter|It is only everyone I know."*
+- **He is for adults.** The owner: "Crude and dark humor are encouraged", "Army of Darkness style humor too". Swagger, insults with craftsmanship, slapstick gore, bodily functions, old rude words where they are aimed (the strongest one rarely). A line that is merely nice is a weak line. **Never:** children or animals and sex, rape, a joke whose butt is a real people, faith, sex, orientation or disability, telling the one who plays to kill themselves, a line out of a film.
 - **The moods:** *dread* cold, quiet, a promise · *mock* one eyebrow · *cheer* a proud host with a knife behind his back · *rage* he fails at being terrifying · *unhinged* a logic of its own, followed to the end, never a random thing · *sulk* nobody came.
 - **It answers you:** you are stronger than a breath ago. A third of the lines and more say so; the rest is his household.
 - **True at any rise, the first or the hundredth, for any hero.** Never the word level, no number, nothing that says early or late (*already, finally, again*), no class, weapon, sex, place, hour or weather. Nobody is supposed to have hair, a coat or sleeves. He is *you*, now and then *the exile*.
 - **Not twice:** no joke told again with other nouns, no turn used twice (the test looks), at most three beginnings alike in a mood.
 - Worn out, leave them alone: saluting generals, doormats, portraits, hat stands, the flat bell, detached shadows, the tailor who measures you.
-- A new batch goes before three readers (one with an ear for comedy, one who knows these rules, one who plays on a phone) and is cut by a fifth before it goes in.
+- **A new line goes before four comedy writers** who laugh at different things: the deadpan, the filthy one, the absurdist, the one with the swagger. Each gives it 1 to 5 for being FUNNY; **one 1 or 2 from any of them and it is out**. Who writes a line does not vote on it.
 
 ## Descriptions
 

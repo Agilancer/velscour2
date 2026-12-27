@@ -21,7 +21,7 @@ const alive = (rm) => Math.min(1, .16 + (rm?.depth ?? 2) * .11 + (rm?.role === '
 export const HALL = 7;
 export const altar = (LAMPS) => ({
   name: 'altar', first: 'throat', last: 'altar', side: 2, grid: 4, path: [6, 8], span: [4, 5], wide: .8, hall: [HALL, HALL], throne: 8.6,
-  floors: ['altar_flag', 'altar_liver', 'altar_tongue'], scale: [4.4, 4.0, 3.6], brick: 'ashlar', rail: 'coping', railBright: 1.1, bright: 1.75, bump: 1, mote: [.95, .72, .42], pillar: 'v_altar_trunk', heaps: ['t_rubble_a', 't_rubble_b'],
+  floors: ['altar_flag', 'altar_liver', 'altar_tongue'], scale: [4.4, 4.0, 3.6], brick: 'altar_liver', rail: 'gum', railScale: 3.4, railBright: 2.0, bright: 1.75, bump: 1, mote: [.95, .72, .42], pillar: 'v_altar_trunk', heaps: ['t_rubble_a', 't_rubble_b'],
   rooms: ['vestry', 'font', 'pews', 'choir', 'reliquary', 'organ', 'ribs', 'veins', 'offerings', 'confession'],
   // how far each thing moves when the place draws breath, in metres: + out of the wall, - round its own middle
   alive: { floor: .030, v_altar_flank: .13, v_altar_teeth: .09, v_altar_lids: .07, v_altar_hides: .06, v_altar_mouths: .07, v_altar_guts: .11, v_altar_ashlar: .035, v_altar_vertebra: -.02, v_altar_waxpost: -.012, v_altar_stomach: -.07, v_altar_trunk: -.035, v_altar_choir: -.03, v_altar_cyst: -.02, v_altar_box: -.04 },

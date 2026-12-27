@@ -6,11 +6,13 @@ const { walk, trot, gallop, K, struck, about, shake, tail } = MAKE;
 const go = (idle, walk, run, o = {}) => ({ idle, walk: { f: walk }, run: { f: run }, ...o }), G = (w, runAt, o = {}) => ({ walk: w, runAt, stride: 1.5, runStride: 2.6, armSwing: .3, lean: 6, runLean: 14, lift: .12, runLift: .28, weave: .04, ...o });
 export const YARD_WHO = {
   slag_man: [G(1.15, 6, { limp: .24, bob: 1.3, sway: .8 }), go('great/idle2', 'plain/walkingb', 'great/run', { limp: .10, rest: .5, add: { spine: [3, 0, 5], chest: [7, 0, 7], neck: [0, 0, -6], head: [-3, 0, -7] } }), { atk: 'heave+~maul@.62', atk2: 'hack+sweep@.70' }],
+  eleventh_harper: [G(1.1, 7, { bob: .3, sway: .8, weave: .10 }), go('magic/idle3', 'magic/walk-forward', 'magic/run-forward', { over: { walk: 'dead/walk', w: .30 }, rest: .7, add: { spine: [-3, 0, 0], chest: [5, 0, 0], neck: [6, 0, -7], head: [2, 0, -9] }, keep: { arms: [1, 1, .9], fores: [1, 1, .9], hands: [1, 1, 1] } }), {}],
+  hung_clapper: [G(1.35, 5, { bob: 1.5, sway: 1.6, weave: .16, twitch: .3 }), go('plain/idle2', 'plain/walkingb', 'plain/running', { rest: .8, add: {}, keep: { arms: [1, 1, 1], fores: [1, 1, 1], hands: [1, 1, 1] } }), {}],
 };
 export const YARD_DIE = {};
 /** How heavy, and what they are made of (brood.js). */
-export const YARD_IS = { slag_man: { w: 1, feel: 'heavy', steel: 1 } };
-export const YARD_FALLS = { slag_man: 'B2 B,F5 F,S2' };
+export const YARD_IS = { slag_man: { w: 1, feel: 'heavy', steel: 1 }, eleventh_harper: { w: 0, feel: 'calm' }, hung_clapper: { w: 1, feel: 'loose', hangs: ['L', 'R'].map((q) => ({ bones: ['arm' + q, 'fore' + q, 'hand' + q], stiff: 1.2, grav: 11, drag: 1.7, len: .16, wind: .2, wall: true })) } };
+export const YARD_FALLS = { slag_man: 'B2 B,F5 F,S2', eleventh_harper: 'B4 B3,F4 F2,S S3', hung_clapper: 'B B2,F2 F,S2 S' };
 /** What only one of them does: how it takes a blow, how it comes up, how its breath goes, and the one deed that has its name on it. */
 export const YARD_OWN = {
   slag_man: { fist: { R: { way: 'fist' } }, hurts: ['load', { s: 1, k: 1.15 }], rise: ['heave', { s: 1, dur: 1.9 }], beat: [['chest', [3, 0, 3], .05], ['hips', [0, 0, 3], 0]], clips: {
@@ -21,6 +23,57 @@ export const YARD_OWN = {
       [.98, { root: [-.02, -.13, .12], hips: [6, 12, 0], spine: [12, 12, 2], chest: [22, 16, 5], eyes: [12, 0, 0], aR: [.30, -.62, .72], fR: [.02, -.90, .42], hR: [.02, -.22, .97], aL: [.92, -.10, -.35], fL: [.80, -.42, .30], hL: [.6, -.7, .3], kL: [.02, 0, .12] }, 'i'],
       [1.18, { root: [-.03, -.17, .16], hips: [8, 16, 0], spine: [15, 15, 2], chest: [27, 20, 6], eyes: [16, 0, 0], aR: [.34, -.66, .66], fR: [.04, -.95, .28], hR: [-.12, -.48, .87], aL: [.94, -.02, -.34], fL: [.84, -.36, .28], hL: [.6, -.7, .3] }, 'o'],
       [1.45, { root: [0, -.09, .06], hips: [3, 4, 0], spine: [6, 4, 0], chest: [12, 6, 2], eyes: [5, 0, 0], aR: [.44, -.62, .60], fR: [.10, -.55, .82], hR: [.06, .20, .97] }]] } } },
+  /** She stands to her frame as one stands to a loom; the left hand keeps it from falling, the right one is never quite off the ropes. */
+  eleventh_harper: { stance: { aL: [.30, -.93, .20], fL: [-.20, .10, .97], hL: [-.10, .55, .83], aR: [.42, -.72, .55], fR: [-.50, .42, .76], hR: [-.62, .40, .68] }, hurts: ['crawl', { s: -1, k: 1.0 }], rise: ['drag', { s: 1, dur: 1.8 }], sway: [['chest', [2, 5, 4], .19], ['head', [3, 7, 6], .27, .5]], beat: [['chest', [0, 0, 4], 0], ['head', [0, 6, 5], .3]], clips: {
+    // eleven ropes: the hand goes up to the shortest, stays there as long as a breath lasts, and comes down over all of them; then, on the way back, up again over those it had left out
+    pluck: { dur: 2.0, own: true, ev: [[.70, 'whoosh'], [.86, 'cast']], keys: [
+      [.30, { root: [-.02, .01, -.06], hips: [0, 6, 0], spine: [-4, 6, 2], chest: [-7, 10, 4], eyes: [-4, 6, -12], aR: [.62, .10, .72], fR: [-.10, .86, .50], hR: [-.35, .80, .48], aL: [.36, -.88, .30], fL: [-.12, .24, .96] }],
+      [.70, { root: [-.03, .02, -.10], hips: [0, 9, 1], spine: [-6, 9, 3], chest: [-11, 15, 6], eyes: [-9, 8, -18], aR: [.60, .42, .66], fR: [-.06, .96, .26], hR: [-.30, .92, .20], aL: [.40, -.86, .32], fL: [-.10, .30, .95] }],
+      [.86, { root: [.02, -.05, .10], hips: [2, -8, 0], spine: [6, -8, -2], chest: [14, -14, -5], eyes: [8, -4, 8], aR: [.52, -.74, .42], fR: [-.42, -.52, .74], hR: [-.66, -.62, .40], aL: [.34, -.90, .24], fL: [-.18, .06, .98] }, 'i'],
+      [1.02, { root: [.03, -.07, .12], hips: [3, -11, 0], spine: [7, -11, -3], chest: [17, -19, -6], eyes: [12, -6, 12], aR: [.66, -.72, .20], fR: [-.10, -.80, .58], hR: [-.40, -.86, .30] }, 'o'],
+      [1.26, { root: [0, -.01, 0], hips: [0, 4, 0], spine: [-2, 4, 1], chest: [-3, 7, 3], eyes: [0, 4, -8], aR: [.60, .05, .78], fR: [-.24, .84, .48], hR: [-.50, .76, .40] }, 'i'],
+      [1.55, { root: [0, 0, 0], hips: [0, 2, 0], chest: [0, 3, 1], eyes: [0, 2, -6], aR: [.50, -.40, .74], fR: [-.42, .60, .68], hR: [-.60, .52, .60] }]] },
+    // one of the ropes she lets go of, and it knows whose neck it was made for
+    noose: { dur: 1.65, own: true, ev: [[.60, 'whoosh'], [.74, 'cast']], keys: [
+      [.28, { root: [.02, -.03, -.05], hips: [0, -14, 0], spine: [2, -14, 0], chest: [6, -22, 0], eyes: [2, 10, 6], aR: [.50, -.60, -.55], fR: [.10, -.30, -.92], hR: [-.20, -.10, -.95] }],
+      [.60, { root: [.03, -.06, -.10], hips: [0, -19, 0], spine: [2, -19, 0], chest: [8, -30, 0], eyes: [2, 14, 9], aR: [.62, -.30, -.72], fR: [.20, .20, -.95], hR: [-.05, .30, -.90] }],
+      [.74, { root: [-.02, -.03, .14], hips: [2, 14, 0], spine: [6, 14, 0], chest: [12, 24, 0], eyes: [4, -4, -4], aR: [.24, .10, .97], fR: [.02, .20, .98], hR: [0, .05, .99] }, 'i'],
+      [.92, { root: [-.02, -.04, .16], hips: [3, 17, 0], spine: [7, 17, 0], chest: [15, 29, 0], eyes: [6, -6, -6], aR: [.18, .02, .98], fR: [-.06, .10, .99], hR: [-.10, -.30, .95] }, 'o'],
+      [1.18, { root: [.02, -.04, -.10], hips: [-4, -8, 0], spine: [-4, -8, 0], chest: [-6, -12, 0], eyes: [4, 4, 6], aR: [.52, -.72, -.10], fR: [.02, -.10, .98], hR: [-.10, .20, .96] }, 'i']] },
+    // the frame is as heavy as she is, and it has two ends
+    atk: { dur: 1.35, own: true, ev: [[.44, 'whoosh'], [.56, 'hit']], keys: [
+      [.24, { root: [.04, -.04, -.10], hips: [0, 16, -2], spine: [-4, 14, -3], chest: [-8, 24, -8], eyes: [0, -8, 6], aL: [.50, -.55, .66], fL: [-.10, .50, .86], aR: [.60, -.60, .52], fR: [-.40, .30, .86] }],
+      [.44, { root: [.06, -.07, -.15], hips: [0, 22, -3], spine: [-6, 19, -4], chest: [-11, 32, -11], eyes: [0, -12, 8], aL: [.55, -.42, .72], fL: [-.06, .60, .80], aR: [.66, -.50, .56], fR: [-.36, .40, .84] }],
+      [.56, { root: [-.03, -.10, .20], hips: [6, -16, 4], spine: [12, -16, 5], chest: [28, -26, 12], eyes: [10, 6, -6], aL: [.30, -.70, .64], fL: [-.30, -.10, .94], aR: [.48, -.74, .46], fR: [-.50, .0, .86] }, 'i'],
+      [.72, { root: [-.04, -.12, .22], hips: [7, -21, 5], spine: [14, -21, 6], chest: [32, -34, 14], eyes: [14, 8, -8], aL: [.26, -.76, .58], fL: [-.34, -.18, .92], aR: [.46, -.78, .40], fR: [-.50, -.10, .84] }, 'o'],
+      [1.0, { root: [0, -.03, .04], hips: [2, -5, 0], spine: [3, -5, 0], chest: [8, -8, 3], eyes: [4, 2, -4] }]] } } },
+  /** His hands are his feet and his feet are up there in the iron. Whatever he does the bell does a moment later, and more of it. */
+  hung_clapper: { flat: .9, hurts: ['light', { s: 1, k: 1.2, w: 1.3 }], rise: ['heave', { s: -1, dur: 1.6 }], sway: [['chest', [5, 0, 6], .42], ['spine', [2, 0, 3], .42, .2]], beat: [['spine', [0, 0, 5], .05], ['chest', [4, 0, 11], .22], ['hips', [0, 0, -3], 0]], runs: [['chest', [9, 0, 0]]], clips: {
+    // he swings himself: back, forth, further back; then his hands let go of the floor
+    swing: { dur: 2.1, own: true, full: true, ev: [[.50, 'whoosh'], [.72, 'jump']], keys: [
+      [.20, { root: [0, -.10, -.10], hips: [-6, 0, 0], spine: [-7, 0, 0], chest: [-14, 0, 3], eyes: [6, 0, 0] }],
+      [.40, { root: [0, -.06, .10], hips: [6, 0, 0], spine: [7, 0, 0], chest: [15, 0, -3], eyes: [-4, 0, 0] }],
+      [.62, { root: [0, -.30, -.20], hips: [-10, 0, 0], spine: [-10, 0, 0], chest: [-25, 0, 4], eyes: [10, 0, 0], kL: [.05, 0, .04], kR: [.05, 0, .04] }],
+      [.76, { root: [0, .16, .16], hips: [12, 0, 0], spine: [10, 0, 0], chest: [22, 0, 0], eyes: [-10, 0, 0], kL: [.02, .16, -.24], kR: [.02, .16, -.20] }, 'i'],
+      [1.00, { root: [0, .22, .08], hips: [4, 0, 0], spine: [2, 0, 0], chest: [2, 0, 0], eyes: [0, 0, 0], kL: [.18, .52, .10], kR: [.18, .52, .06] }, 'o'],
+      [1.20, { root: [0, -.62, .02], hips: [-2, 0, 0], spine: [-2, 0, 0], chest: [-4, 0, 0], eyes: [6, 0, 0], kL: [.26, 0, .08], kR: [.26, 0, .02] }, 'i'],
+      [1.34, { root: [0, -.66, .02], hips: [2, 0, 2], spine: [2, 0, 3], chest: [5, 0, 6], eyes: [6, 0, 0], kL: [.27, 0, .10], kR: [.27, 0, .02] }, 'o'],
+      [1.50, { root: [0, -.60, .02], hips: [-1, 0, -2], spine: [-2, 0, -2], chest: [-4, 0, -5], eyes: [4, 0, 0], kL: [.24, 0, .08], kR: [.24, 0, .02] }],
+      [1.80, { root: [0, -.16, 0], hips: [0, 0, 1], chest: [2, 0, 3], kL: [.06, 0, .03], kR: [.06, 0, 0] }]] },
+    // the rim, from the side: he turns on one hand
+    atk: { dur: 1.3, own: true, ev: [[.42, 'whoosh'], [.54, 'hit']], keys: [
+      [.24, { root: [.06, -.08, -.08], hips: [-4, -24, 6], spine: [-4, -12, 6], chest: [-10, -16, 14], eyes: [4, 14, 0], kR: [.10, 0, -.10] }],
+      [.42, { root: [.09, -.12, -.12], hips: [-6, -33, 8], spine: [-6, -16, 8], chest: [-14, -22, 20], eyes: [4, 20, 0], kR: [.14, .02, -.16] }],
+      [.54, { root: [-.05, -.06, .16], hips: [8, 24, -8], spine: [10, 14, -8], chest: [26, 18, -20], eyes: [2, -10, 0], kR: [.05, .05, .22] }, 'i'],
+      [.68, { root: [-.07, -.09, .18], hips: [9, 32, -10], spine: [12, 18, -10], chest: [30, 24, -25], eyes: [4, -16, 0], kR: [.05, 0, .26] }, 'o'],
+      [.95, { root: [0, -.03, .04], hips: [2, 8, -2], spine: [2, 4, 0], chest: [4, 5, 4], kR: [.02, 0, .06] }]] },
+    // the hooks: down goes the bell on one side, round goes the chain on the other
+    atk2: { dur: 1.55, own: true, ev: [[.54, 'whoosh'], [.70, 'hit']], keys: [
+      [.30, { root: [-.05, -.06, -.04], hips: [0, 30, -4], spine: [0, 18, -4], chest: [-4, 24, -12], eyes: [0, -16, 0], kL: [.06, 0, -.08] }],
+      [.54, { root: [-.08, -.10, -.06], hips: [0, 44, -6], spine: [0, 26, -6], chest: [-6, 36, -17], eyes: [0, -26, 0], kL: [.10, .02, -.12] }],
+      [.70, { root: [.04, -.02, .10], hips: [4, -40, 6], spine: [4, -26, 8], chest: [10, -40, 18], eyes: [0, 20, 0], kL: [.04, .10, .20] }, 'i'],
+      [.86, { root: [.05, -.05, .11], hips: [4, -58, 7], spine: [4, -34, 9], chest: [10, -56, 21], eyes: [0, 32, 0], kL: [.06, 0, .22] }, 'o'],
+      [1.18, { root: [.02, -.02, .04], hips: [0, -20, 2], spine: [0, -10, 2], chest: [2, -14, 4], eyes: [0, 10, 0], kL: [.02, 0, .08] }]] } } },
 };
 
 // ------------------------------------------------------------------------------------------------ the rung man: a bell that walks on its rim, and somebody growing out of the top of it

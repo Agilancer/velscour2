@@ -52,8 +52,8 @@ class Thing:
         """`base`: rows of colour (0..1), laid on the spot from top to bottom; the relief there is flat."""
         from PIL import Image
         for what in ('base', 'normal', 'orm'):
-            i = s.sheet(what); old = s.image(i); im = Image.open(io.BytesIO(old)); a = np.asarray(im).copy(); H, W = a.shape[:2]; x0, x1 = int((spot[0] - .004) * W), int((spot[0] + spot[2] + .004) * W); y0, y1 = int(spot[1] * H), int((spot[1] + spot[3]) * H); t = np.clip((np.arange(y0 - 4, y1 + 4) - y0) / (y1 - y0), 0, 1); B = np.array(base, float)
-            rows = np.stack([np.interp(t, np.linspace(0, 1, len(B)), B[:, c]) for c in range(3)], 1) if what == 'base' else np.tile((.5, .5, 1.) if what == 'normal' else (1., rough, metal), (len(t), 1)); a[y0 - 4:y1 + 4, x0:x1, :3] = np.clip(rows * 255, 0, 255)[:, None]
+            i = s.sheet(what); old = s.image(i); im = Image.open(io.BytesIO(old)); a = np.asarray(im).copy(); H, W = a.shape[:2]; x0, x1 = int((spot[0] - .004) * W), int((spot[0] + spot[2] + .004) * W); y0, y1 = int(spot[1] * H), int((spot[1] + spot[3]) * H); ya, yb = max(y0 - 4, 0), min(y1 + 4, H); t = np.clip((np.arange(ya, yb) - y0) / (y1 - y0), 0, 1); B = np.array(base, float)
+            rows = np.stack([np.interp(t, np.linspace(0, 1, len(B)), B[:, c]) for c in range(3)], 1) if what == 'base' else np.tile((.5, .5, 1.) if what == 'normal' else (1., rough, metal), (len(t), 1)); a[ya:yb, x0:x1, :3] = np.clip(rows * 255, 0, 255)[:, None]
             for qual in (92, 88, 84, 80, 76, 72):
                 f = io.BytesIO(); Image.fromarray(a, im.mode).save(f, 'WEBP', quality=qual, method=5, exact=True)
                 if f.tell() < len(old) * 1.05: break

@@ -103,7 +103,7 @@ def rung_man():
     # the tongue: an iron pear on a stem, in his right hand, as long as his arm
     h = J['handR'] + unit(J['handR'] - J['foreR']) * .072 + V3(.012, -.010, .0); d = unit([.10, .42, .90]); T.add(tube([h + d * t for t in (-.26, -.1, .1, .42, .50, .60, .68, .74, .80)], [.030, .021, .021, .024, .058, .088, .082, .048, .030], 10), 'oldbronze', bone='handR'); T.add(tube([h - d * .26 + V3(0, math.cos(x), math.sin(x)) * .045 for x in np.linspace(0, TAU, 10)], .013, 5), 'oldbronze', bone='handR'); T.spot(h + d * .64, .10, GORE, .85, .35); T.spot(h + d * .76, .06, (.42, .30, .12), .7, .3)
     for s in 'LR': e, w = J['fore' + s], J['hand' + s]; T.spot(w, .05, (.16, .10, .12), .5, .6, w + unit(w - e) * .15); T.spot(e, .045, (.26, .11, .08), .5, .6)
-    T.spot(J['chest'] + [0, -.10, .12], .13, (.26, .10, .08), .45, .5); T.spot(J['hips'] + [0, .10, .11], .12, GORE, .7, .4); T.r['points'] = {'head': ('head', J['head'] + [0, .08, .02]), 'chest': ('chest', J['chest'] + [0, .05, .12]), 'back': ('chest', J['chest'] - [0, 0, .14]), 'handL': ('handL', T.tips['handL']), 'handR': ('handR', h + d * .6)}; return T
+    T.spot(J['chest'] + [0, -.10, .12], .13, (.26, .10, .08), .45, .5); T.spot(J['hips'] + [0, .10, .11], .12, GORE, .7, .4); T.r['points'] = {'head': ('head', J['head'] + [0, .08, .02]), 'chest': ('chest', J['chest'] + [0, .05, .12]), 'back': ('chest', J['chest'] - [0, 0, .14]), 'handL': ('handL', T.tips['handL']), 'handR': ('handR', h + d * .6)}; [q.update(W=None) for q in T.P]; return T
 
 def tress(T, p, d, L, r=.012, n=3, stuff='hair', bone='head', seed=1, out=.35, m=4):
     """Hair as it is when nobody has washed it for a year: ropes that end in points."""

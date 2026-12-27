@@ -57,7 +57,7 @@ kindOfRoom(o, A) {
 ## Edges
 
 **Every edge of every floor ends in something with thickness**: wall, parapet, fence, rock, thicket, water with a bank, a drop with a kerb. Posts at every joint, corners closed. Below a hall the foundations go down into the dark. Fallen stretches keep their stump and their rubble.
-The kit names it: `rail` = merlon, coping, baluster, rock, hex, iron; a new land may write its own in `edges.js`. What stands beyond is `drop` or `open.deep`: never nothing.
+The kit names it: `rail` = merlon, coping, baluster, rock, hex, iron; a new land may write its own in `edges.js`. What stands beyond is `drop`, `open.deep`, or, in a walled place, `beyond` (what lies below the wall: model, weight, size, how far down): never nothing.
 
 ## Long places and hand-made places
 

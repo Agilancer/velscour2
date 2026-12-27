@@ -10,4 +10,8 @@ export const MILL = {
   mill_stoneneck: foe('Stoneneck', 224, 25, .70, 1.9, 46, 'millstrangle', { heavy: 1.5, blood: 1.4 }, [strike('millbow', 0, 3.6, 6.5, 'millbow', { r: 1.7, ring: 4.2 }), blow('atk', 2.7, 130, 2.3, { knock: 6 })]),
   mill_eel: foe('Mud Eel', 60, 12, .46, 4.2, 20, 'milleel', { runs: 1, blood: 1.1 }, [strike('dive', 2.8, 11, 7, 'millslide', { r: 1.5, v: 8.5 }), { clip: 'atk2', range: [0, 2.2], cd: 4.4, hit: { arc: 300, r: 2.6, knock: 5 } }, blow('atk', 2.5, 60, 1.35, { bleed: true })]),
   mill_loaf: foe('Sunday Batch', 152, 15, .84, 2.3, 36, 'milldough', { heavy: 1.2, blood: 1.2 }, [strike('proof', 0, 4.4, 7.5, 'millrise', { r: 2.9 }), blow('atk2', 2.7, 130, 1.9), blow('atk', 2.8, 90, 2.6, { knock: 4 })]),
+  // ---- he whom all the others are left over from
+  mill_miller: foe('The Miller\'s Second Mouth', 5400, 30, 1.12, 2.2, 880, 'miller', { title: 'The first one says grace', boss: 1, tall: 1.40, heavy: 9, blood: 2.4 }, [
+    strike('millgorge', 0, 10, 14, 'millgorge', { r: 9, bite: 3.5, arc: 130, dur: 2.2, l: 7 }, { below: .66 }), strike('millfill', 0, 12, 19, 'millfill', { dur: 2.3 }, { below: .33 }), strike('millroll', 2, 12, 8.5, 'millroll', { l: 11, v: 8.5, w: .62, prop: 'v_mill_quern' }),
+    strike('millcast', 2.2, 11, 7, 'millcast', { n: 3, r: 1.7 }), { clip: 'atk2', range: [0, 3.8], cd: 5, slam: { r: 2.5, ahead: 2.5, knock: 7 } }, blow('atk', 4.4, 170, 2.5, { knock: 5 })]),
 };

@@ -5,10 +5,10 @@ const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), AXLE = 4.7
 export class Drownmill {
   constructor(G) {
     this.G = G; G.flour = this; this.clouds = []; this.t = 0; this.puffT = 0; this.wait = 4; this.tick = 0; this.lit = 0; this.dishes = G.A.props.filter((p) => p.m === 'v_mill_dish'); this.chutes = G.A.props.filter((p) => p.m === 'v_mill_chute').map((p) => ({ p, next: rnd(3, 9) }));
-    this.wheels = G.A.props.filter((p) => p.wheel).map((p) => ({ p, a: rnd(0, TAU), v: TURN, next: rnd(1, 3), men: null })); if (this.wheels.length) G.wardrobe.fetch(['v_mill_wheel', 'v_mill_drowned']).catch(() => {}); const was = G.hurt; this.was = Object.hasOwn(G, 'hurt') ? was : null;                    // whatever burns sets fire to what hangs about it
+    this.wheels = G.A.props.filter((p) => p.wheel).map((p) => ({ p, a: rnd(0, TAU), v: TURN, next: rnd(1, 3), men: null })); if (this.wheels.length) G.wardrobe.fetch(['v_mill_wheel', 'v_mill_drowned']).catch(() => {}); G.wardrobe.fetch(['v_mill_quern']).catch(() => {}); const was = G.hurt; this.was = Object.hasOwn(G, 'hurt') ? was : null;                    // whatever burns sets fire to what hangs about it
     G.hurt = (u, H, dx, dz) => { if (H?.el === 'fire' && !H.flour && u) this.spark(u.x, u.z, H.c); return was.call(G, u, H, dx, dz); };
   }
-  clear() { const G = this.G; if (this.was) G.hurt = this.was; else delete G.hurt; for (const w of this.wheels) this.drop(w); this.clouds.length = 0; G.flour = null; }
+  clear() { const G = this.G; if (this.was) G.hurt = this.was; else delete G.hurt; for (const w of this.wheels) this.drop(w); this.empty(); this.clouds.length = 0; G.flour = null; }
   // ---- the wheel
   /** Somebody has come near: the wheel that stands in the house is put away, and one that turns takes its place. */
   hang(w) {
@@ -23,6 +23,21 @@ export class Drownmill {
       if (Math.random() < dt * .5) G.fx.p.one({ x: q.m.position.x, y: Y + y - 2 * S, z: q.m.position.z, vy: -1, s: .05, c: [.10, .14, .20], a: .9, life: .9, t: T.drop, g: 9, add: 0 }); }
     if ((w.next -= dt) < 0) { w.next = rnd(2.2, 3.4); G.sound('mill_wheel', p.x, p.z, .55, rnd(.8, 1.05)); }
   }
+  // ---- the miller
+  /** The stone in his belly is his own, but it turns: slowly while he walks, fast while he eats. */
+  miller(dt) {
+    const G = this.G, g = G.boss; if (!g || g.kind !== 'mill_miller') { if (this.fed) this.empty(); return; } let W = this.fed; if (!W || W.g !== g) { this.empty(); if (!G.wardrobe.ready.v_mill_quern) { if (!this.asked) { this.asked = true; G.wardrobe.fetch(['v_mill_quern']).catch(() => {}); } return; }
+      const b = g.body.o.mesh.skeleton.bones[g.body.rig.id.spine], m = G.prop('v_mill_quern'); if (!b || !m) return; b.add(m); m.position.set(0, .010, .275); m.scale.setScalar(.369); m.rotation.order = 'XYZ'; W = this.fed = { g, m, a: 0, v: 0, phase: 0, next: 1 }; g.stone = m; }
+    if (g.dead) { if (!W.off) { W.off = 1; this.away(W); } return; } const act = g.busy > .05 ? g.act?.clip : '', v = act === 'millgorge' ? 15 : act === 'millfill' ? 18 : act === 'call' || act === 'millroll' ? 9 : 1.6; W.v += (v - W.v) * Math.min(1, dt * 3); W.a += W.v * dt; W.m.rotation.set(-.522, 0, W.a);
+    if ((W.next -= dt * W.v) < 0) { W.next = 7; if (!g.asleep && G.boss) G.sound('mill_grind', g.x, g.z, .22, rnd(.8, 1)); }
+    const k = g.phase || 0; if (k > W.phase) { W.phase = k; G.banner(k === 1 ? 'The other mouth is hungry' : 'He grinds what is left', k === 1 ? '#ffd98a' : '#ff9a7a', 1);
+      // somebody has to be eaten: they come out of the flour when he calls, and are sorry they did
+      for (let i = 0; i < 2 + k; i++) { const a = rnd(0, TAU), p = G.nav.free(g.x + Math.sin(a) * 6.5, g.z + Math.cos(a) * 6.5, 3); if (!p) continue; G.after(.7 + i * .25, () => { if (g.dead) return; this.add(p.x, p.z, 1.3, .8, g); G.sound('mill_puff', p.x, p.z, .7); const u = G.spawn(k === 2 && i === 0 && G.wardrobe.has('mill_sackman') ? 'mill_sackman' : 'mill_ghast', p.x, p.z, g.lvl, { asleep: false, pack: g.pack }); u.meal = true; }); } }
+  }
+  /** He is dead: it goes on without him for a little way, and lies down. */
+  away(W) { const G = this.G, m = W.m, g = W.g; m.updateWorldMatrix(true, false); const v = m.getWorldPosition(m.position.clone()), S = .369 * g.scale, a = g.yaw + rnd(-.5, .5), s = Math.sin(a), c = Math.cos(a), R = .5 * S; m.removeFromParent(); G.stage.S.add(m); m.scale.setScalar(S); m.rotation.order = 'YXZ'; let x = v.x, y = v.y, z = v.z, vy = 1.5, d = 0, t = 0, on = 0; G.sound('mill_stone', x, z, 1); W.loose = true;
+    G.during(4.2, (dt) => { t += dt; if (this.fed !== W) return; const q = Math.max(0, 2.6 - t * .95); if (y > R || vy > 0) { vy -= 12 * dt; y = Math.max(R, y + vy * dt); if (y <= R && vy < -1) { vy = -vy * .3; if (!on) { on = 1; G.sound('mill_thud', x, z, .9); G.stage.quake(.3, x, z); } } } const nx = x + s * q * dt, nz = z + c * q * dt; if (G.nav.ok(nx, nz)) { x = nx; z = nz; d += q * dt; } const f = Math.min(1, Math.max(0, (t - 2.5) / .7)), lean = f * f * 1.53; if (f >= 1 && on === 1) { on = 2; G.sound('mill_stone', x, z, .8); G.stage.quake(.25, x, z); } m.position.set(x, y * Math.cos(lean) + .07 * S * Math.sin(lean) + .02, z); m.rotation.set(lean, a + Math.PI / 2, d / R); }); }
+  empty() { const W = this.fed; if (!W) return; this.fed = null; W.g.stone = null; this.G.unprop('v_mill_quern', W.m); }
   // ---- flour in the air
   /** Here it hangs now: r how wide, d how thick (0 to 1). */
   add(x, z, r, d = .6, by = null) {
@@ -46,7 +61,7 @@ export class Drownmill {
     for (const q of this.clouds) if (q !== c && !q.fuse && Math.hypot(q.x - x, q.z - z) < q.r + r + .5) this.light(q, c.lit, .22 + Math.random() * .12);
   }
   update(dt) {
-    const G = this.G, h = G.hero, C = this.clouds; this.t += dt; for (const w of this.wheels) this.turnWheel(w, dt); this.fallen();
+    const G = this.G, h = G.hero, C = this.clouds; this.t += dt; for (const w of this.wheels) this.turnWheel(w, dt); this.fallen(); this.miller(dt);
     for (let i = C.length - 1; i >= 0; i--) {
       const c = C[i]; c.t += dt; if (c.fuse > 0) { c.fuse -= dt; if (Math.random() < dt * 60) { const a = rnd(0, TAU), q = rnd(0, c.r); G.fx.p.one({ x: c.x + Math.cos(a) * q, y: rnd(.3, 1.7), z: c.z + Math.sin(a) * q, vy: rnd(.4, 1.4), s: rnd(.10, .3), s1: .05, c: [3.6, 2.0, .6], a: .9, life: .22, t: T.flame }); } if (c.fuse <= 0) { C.splice(i, 1); this.blow(c); } continue; }
       if (c.t > HOLD * .35) c.d -= dt / HOLD; if (c.d <= .04) { C.splice(i, 1); continue; } if (Math.hypot(c.x - h.x, c.z - h.z) > 17) continue;

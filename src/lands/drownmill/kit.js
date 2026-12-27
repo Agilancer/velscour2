@@ -26,7 +26,8 @@ export const drownmill = (LAMPS) => ({
     back: [['v_mill_willow', 2.6, [.85, 1.15], 2.0, .6], ['v_mill_reeds', 3, [1, 1.35], .9, .2], ['v_mill_drift', 1.4, [1, 1.5], 1.2, .2], ['h_dead_tree', .4, [.9, 1.1], 2.3, .5]],
     front: [['v_mill_reeds', 3.4, [.6, .85], .8, .1], ['v_mill_drift', 1.6, [.8, 1.1], 1, .1], ['p_rock_c', .7, [.7, 1.1], .6, .5]],
     deep: [['v_mill_willow', 4, [1, 1.4], 2.2, .6], ['v_mill_reeds', 3, [1.1, 1.6], 1, .2], ['v_mill_weir', .22, [.9, 1.1], 3, 1.5], ['v_mill_boat', .10, [.8, 1], 3.4, 2], ['h_dead_tree', .6, [1, 1.3], 2.3, .5]], earth: (x, z, n) => s(.38, .60, n) },
-  packs: [{ w: 3, of: [['mill_ghast', 3, 4], ['mill_sackman', 1, 2]] }, { w: 2, of: [['mill_flathand', 1, 1], ['mill_ghast', 2, 3]] }, { w: 2, of: [['mill_sackman', 2, 3], ['mill_flathand', 0, 1]] }],
+  packs: [{ w: 3, of: [['mill_ghast', 3, 4], ['mill_sackman', 1, 2]] }, { w: 2, of: [['mill_flathand', 1, 1], ['mill_ghast', 2, 3]] }, { w: 2, of: [['mill_eel', 3, 4]] }, { w: 1.6, of: [['mill_sieve', 1, 2], ['mill_sackman', 2, 3]] }, { w: 1.4, of: [['mill_sluicer', 1, 1], ['mill_eel', 1, 2], ['mill_ghast', 0, 1]] },
+    { w: 1.3, of: [['mill_stoneneck', 1, 1], ['mill_ghast', 2, 2]] }, { w: 1.3, of: [['mill_loaf', 1, 1], ['mill_sieve', 0, 1], ['mill_sackman', 1, 2]] }],
   // boards laid over the mud wherever one had to walk, and nothing but boards in the mill. The flour lies where the draught has put it: long tongues of it across the way, clear floor between them, and deep against whatever stands
   inlay: (rm, X, Z, n, D, R, A) => (inn(A, X, Z) ? 1 : (1 - s(.75, 1.15, R + (n - .5) * .9)) * s(.26, .36, n)),
   earth: (rm, X, Z, n, D, A) => {

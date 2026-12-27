@@ -1,6 +1,7 @@
 """Drownmill: black oak that has never dried, and on every ledge of it the flour. The river has gone; the wheel has not noticed. (atelier.py has the words, flesh.py and wear.py the bodies.)
 Everything here is as dark as wet wood or as white as flour, with nothing in between but what bleeds; what gives light is the yellow of bile, or, down in the bed, the blue of eels."""
 from atelier import *
+import atelier as A_
 from folk import *
 from flesh import *
 from wear import *
@@ -59,6 +60,9 @@ def ring(T, R, z, w=.20, d=.14, n=28, stuff='tarbeam', c=(0, 0), seed=0):
         a = i / n * TAU; o = np.array([math.sin(a), math.cos(a), 0]); k = 1 + (.012 if i // 4 % 2 else -.012); 
         for x, q in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2), (-w / 2, -d / 2)): V.append(np.array([c[0], c[1], z + q]) + o * (R * k + x)); U.append((a * R, x + q))
     V = np.array(V); V[-5:] = V[:5]; return T.add((V, grid(None, 4, n), np.array(U)), stuff)
+def lathe(p, n=14, arc=1.):
+    """Turned, and its outside is outside, whichever way the outline was drawn."""
+    V, F, U = A_.lathe(p, n, arc); r, y = np.array([*p, (0, p[-1][1]), (0, p[0][1])], float).T; return V, F if (r * np.roll(y, -1) - np.roll(r, -1) * y).sum() > 0 else F[:, ::-1], U
 def millstone(T, c, r=.75, h=.22, axis=(0, 1, 0), dress=True, eye=.13, bone=None, stuff='grist', worn=.0):
     """French burr, dressed by somebody who knew how: furrows from the eye to the skirt, and what sits in them now."""
     g = T.g; R = towards([0, 1, 0], axis); c = np.array(c, float); n = 26; P = [(eye, h * .5 - .03), (eye + .03, h * .5), (r * .55, h * .5 + .012), (r - .03, h * .5), (r, h * .5 - .035), (r * 1.012, 0), (r, -h * .5 + .03), (r - .03, -h * .5), (eye + .03, -h * .5), (eye, -h * .5 + .03), (eye, h * .5 - .03)]; V, F, U = lathe(P, n); a = np.arctan2(V[:, 0], V[:, 2]); q = np.hypot(V[:, 0], V[:, 2]); V = V * (1 + (.02 * nz(V, 5, 3) + worn * np.clip(nz(V, 1.3, 8), 0, 1) * (q > r * .8))[:, None] * [1, 0, 1]); T.add((V @ R.T + c, F, U), stuff, bone=bone)
@@ -518,3 +522,9 @@ def v_mill_reeds():
 def v_mill_drift():
     """A drift. It is warm if one puts a hand in; one should not."""
     T = Thing('v_mill_drift', 67, sat=.6, grit=.35, light=1.25, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.05, .42, 7, n=22, deep=.8); heap(T, (.7, 0, .35), .55, .22, 8, n=16); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r, .42 * (1 - r) + .02, math.cos(a) * r * .8), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
+@make
+def v_mill_quern():
+    """The stone he grinds with, by itself: half a metre from the middle to the rim, facing ahead. It sits in his belly and turns; now and then it goes for a walk (src/lands/drownmill/deeds.js)."""
+    T = wood('v_mill_quern', 71, light=.95, blood=.75, land=('flour', .22)); g = T.g; millstone(T, (0, 0, 0), .5, .17, axis=(0, 0, 1), eye=.10)
+    for a in (.4, 1.45, 2.5, 3.5, 4.6, 5.7): p = np.array([math.sin(a), math.cos(a), 0]); T.add(tube([p * .505 + [0, 0, -.08], p * .52, p * .505 + [0, 0, .08]], [.014, .018, .014], 4), 'iron')
+    [T.add(lump((.05, .035, .022), g, (math.sin(a) * r, math.cos(a) * r, .105), .3, 1), 'raw') for a, r in ((.9, .28), (2.8, .36), (4.2, .22), (5.3, .40))]; T.spot((0, 0, .1), .20, (.17, .014, .010), .9, .3); T.spot((.2, -.25, .1), .22, (.17, .014, .010), .85, .35, (.36, -.30, .02)); return T

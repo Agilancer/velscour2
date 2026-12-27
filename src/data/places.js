@@ -1,6 +1,7 @@
 // The places of the map (data/world.js) that can be walked today: which kit builds them, who rules them, what falls from their sky, how they sound.
 // To open another: write its kit (world/lands.js) and its light (world/moods.js), then add a line here and to WAY. tools/tests/area.mjs checks the rest.
 import { AREAS } from './world.js';
+import { LAIRS } from './lairs.js';
 /** song: root in Hz, mode (semitones), beat (seconds a step), lead (see audio/score.js), how often it speaks, what drones, drum (x hit, o soft, . rest), bass line of the drone. */
 const P = {
   ruined_temple: { kit: 'temple', guardian: 'lintel_god', beds: { 'amb/cave': .35 }, file: 'music/stone_room_reverberation', rise: 'The choir finds its note', fall: 'The Ruined Temple' },
@@ -33,6 +34,8 @@ export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id,
 export const WAY = Object.keys(P);
 /** The first of the places nobody is killed in, and the one everybody goes home to: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. Any other town stands in P like every place, with `town: true` and no guardian (lands/quicktown.js): the road goes through it. */
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
+/** The lairs (data/lairs.js): not on the road, met through a quest, with a script of their own (lands/lairs). */
+for (const id in LAIRS) PLACES[id] = { id, lair: true, ...LAIRS[id] };
 export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
 /** The next place somebody has to be killed in. */

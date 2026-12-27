@@ -308,6 +308,23 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## The Trial Glades: twelve trials, five of them waiting
+
+The middle of the Dark Forest. *Twelve trials, five of them waiting each time.* Between the glades it is dark, a narrow way of slabs, a jar with a light in it now and then; and every clearing has a light of its own, seen through the trunks long before one is in it: silver, moss gold, violet, the red of briars, corpse light, and one that has none but four lamps. When one steps in, the light of the whole picture goes over into that of the glade. **Only here: the trials.** Each says its name and one line, and has one prize: *Wolf Moon* (while the moon lies in the well they run faster; put it out), *the Druid Circle* (touch the stone that shines, three times; every one strikes round itself), *the Fey Ring* (step in, and stay), *Creeping Thorns* (they come up where you stand; tear out the hearts), *the Effigies* (burn them), *the Lantern Vigil* (it gets dark; stay with the lamps). Whoever passes one is healed, hits harder until the end of the place, and one more lamp burns on the tree in the last glade. Auto-play stands them when he is well and walks on when he is not. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Moon Wolf** `v_trial_wolf` | There is hardly anything of it but legs, teeth and light. | hunter | Goes through you as a **streak of light**. | High on its legs, starting and stopping. |
+| **Walking Druid Stone** `v_trial_walker` | It has had enough of standing. | heavy | **Counts**, and wherever it counts something comes up, in a spiral. | Wading, one leg after the other. |
+| **Withy Man** `v_trial_wicker` | An effigy that has come down from its pole. There is still room inside; there is somebody inside. | bruiser | **Does not move as long as one looks at him**, and is nearer every time one looks again. Throws a withy round you and pulls. | As if on strings, bells on his horns. |
+| **Fey Rider** `v_trial_rider` | As long as a forearm, on a hare as large as a dog. They are not here for you; you are in the way. | hunter | Where they have ridden, **mushrooms come up in a curve**, and one had better not step on them. | In leaps, head down. |
+| **The Weigher** `v_trial_scale` | In one pan lies a heart. What he puts into the other you will see. | caster | **Changes places with you**, and then it tips. | Glides, upright, blindfold. |
+| **The Moon-Eyed Alpha** `v_trial_alpha` | *There is no moon in the sky tonight. Look into its face.* A wolf as high as a door, pale; one eye is an eye. | guardian | **Looks along the ground** from one side to the other; **is a light for a moment, and then on you**. From two thirds on it **sings, and the pack comes**; in the last third it **shuts the eye**, and it is safe only close to it. | Slowly, head low. It has seen you already. |
+
+What stands there: trees that lean over the clearings as those do who want to see how it ends, with bells and red ribbons on them; two of them knotted into the gate; the well with a moon in it, the ring of stones that count along, rings of mushrooms with a small table laid, men of withies on poles, hearts in cages of briar; and the lamp tree, seven metres, five lamps. The steps are standing stones laid down, faces upwards.
+
+**Left out, for the critics' pass**: six of the twelve trials (egg brood, witch lights, the weighing, the drum, the mirror pond, silence: eggs, drum and weigher are there, their rules are not), the drummer, one's own reflection, and the Alpha's two companions. **Known to be wrong**: the shafts of light end in an edge where they meet the floor; on an upright phone the lamps of the tree are over the top of the picture when one stands under it; auto-play nearly always faces whom it fights, so that one sees best with one's own hands what the withy men do; a picture costs more here than in the other quick places (about 170 draws at the middle setting). *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

@@ -24,7 +24,10 @@ export const LATER = {
   stiltwick: () => import('./stiltwick/index.js'),
   black_wood: () => import('./black_wood/index.js'),
   antler_court: () => import('./antler_court/index.js'),
+  moth_cathedral: () => import('./moth_cathedral/index.js'),
+  stag_kings_barrow: () => import('./stag_kings_barrow/index.js'),
   labyrinth_green: () => import('./labyrinth_green/index.js'),
+  fairy_ring: () => import('./fairy_ring/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */

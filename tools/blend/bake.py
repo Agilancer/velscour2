@@ -68,9 +68,10 @@ def own_stuffs():
 own_stuffs()
 _pic = {}
 def given(r):
-    """Stuffs a book gives on the spot (quickbody.py): recipe key `stuffs`, {name: (like which one of ours, its colour or None, its roughness or None)}. The picture stays, its middle becomes that colour."""
-    for n, (b, c, ro) in r.pop('stuffs', {}).items():
-        f, tile, tint, rough, metal = STUFF[b]; f, tint = (f, tint) if c is None else (tuple(c), one) if isinstance(f, tuple) else (f, tuple(np.array(c) / pic(f).mean((0, 1)))); STUFF[n] = (f, tile, tint, rough if ro is None else ro, metal)
+    """Stuffs a book gives on the spot (quickbody.py, quickbeast.py): recipe key `stuffs`, {name: (like which one of ours, its colour or None, its roughness or None)}. The picture stays, its middle becomes that colour."""
+    for n, v in r.pop('stuffs', {}).items():
+        if len(v) > 3: STUFF[n] = (STUFF[v[0]][0] if isinstance(v[0], str) and v[0] in STUFF else v[0], *v[1:]); continue          # quickbeast.py: (picture, or a stuff whose picture it takes, metres to a tile, tint, roughness, metal)
+        b, c, ro = v; f, tile, tint, rough, metal = STUFF[b]; f, tint = (f, tint) if c is None else (tuple(c), one) if isinstance(f, tuple) else (f, tuple(np.array(c) / pic(f).mean((0, 1)))); STUFF[n] = (f, tile, tint, rough if ro is None else ro, metal)
         for D in (CLOTH, LAY): D.pop(n, None); b in D and D.update({n: D[b]})
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
@@ -242,7 +243,7 @@ def body(name, d, r):
 
 
 def creature(name, d, r):
-    """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by."""
+    """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by. Recipe: S, how big its sheet goes into the game (768 for a foe of a quick place), and web, how finely it is packed (82); stuffs, colours mixed on the spot: {name: (picture, a stuff whose picture it takes, or a colour, metres to a tile, tint, roughness, metal)}."""
     S = int(r.get('sheet', r.get('out', 1024))); monsters.S = S; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
     kid = {b: next((c for c in bn if kin[c] == b), None) for b in bn}
     for i in range(int(d['n'])):
@@ -258,13 +259,22 @@ def creature(name, d, r):
         if q in 'LR' and b[:-1] in ('clav', 'arm', 'fore', 'hand', 'paw'): return 'arm' + q
         if q in 'LR' and b[:-1] in ('thigh', 'shin', 'hock', 'foot'): return 'leg' + q
         return 'head' if b[:3] in ('hea', 'jaw', 'ear') or b == 'neck2' else 'torso'
-    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, {'chest': at['breast'], **at} if 'breast' in at else at, s, sh, q, S); F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
+    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, {'chest': at['breast'] if 'breast' in at else at[bn[0]], **at}, s, sh, q, int(q.get('S', S))); T = {k: (im, min(w, q.get('web', 99))) for k, (im, w) in T.items()}; F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
     I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 
+def sane(n, d, r, tris=150000, far=30., cells=1.2e8):
+    """Refuses, before anything is reckoned, what would eat the machine: far too many triangles, a stray vertex, or a scale much too small for the length of the body. The grid that says how shut in a point is (intake.ambient) has cells of a fiftieth of the scale: a rope of four metres whose highest bone lies 5 cm up asks for 3.7 thousand million of them, 30 GB."""
+    P = [d[f'V{i}'] for i in range(int(d['n'])) if len(d[f'V{i}'])]; lo, hi = np.min([v.min(0) for v in P], 0), np.max([v.max(0) for v in P], 0); m = sum(len(d[f'F{i}']) for i in range(int(d['n']))); box = hi - lo
+    if not (np.isfinite(lo).all() and np.isfinite(hi).all()): raise ValueError(f'{n}: a vertex that is no number')
+    if m > tris: raise ValueError(f'{n}: {m} triangles, more than {tris}')
+    if box.max() > far: raise ValueError(f'{n}: {np.round(box, 1).tolist()} m, more than {far:.0f} m: a stray vertex?')
+    if 'kin' in d or 'joints' in d:
+        s = (r.get('scale') or float(d['jp'][:, 1].max())) if 'kin' in d else float(d['jp'][[str(b) for b in d['joints']].index('neck'), 1]) / 1.5; c = float(np.prod((box + .6) / (.02 * max(s, 1e-4))))
+        if c > cells: raise ValueError(f'{n}: a grid of {c / 1e6:.0f} million cells: scale {s:.3f} is much too small for a body of {box.max():.1f} m; give its recipe a scale (about a sixth of its length)')
 def job(f, out=None):
     if out: FG.OUT = out
-    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); given(r); n = os.path.basename(f)[:-4]; return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
+    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); given(r); n = os.path.basename(f)[:-4]; sane(n, d, r); return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
 if __name__ == '__main__':
     a = sys.argv[1:]; J = 4; out = None
     for k in ('--out', '--jobs'):
@@ -274,7 +284,7 @@ if __name__ == '__main__':
     else:
         from concurrent.futures import ProcessPoolExecutor, as_completed
         with ProcessPoolExecutor(min(J, len(L))) as ex:
-            for q in as_completed({ex.submit(job, f, out): f for f in L}): print(q.result() if not q.exception() else ('BROKE', repr(q.exception())[:400]), flush=True)
+            for q in as_completed(D := {ex.submit(job, f, out): f for f in L}): print(q.result() if not q.exception() else ('BROKE', os.path.basename(D[q]), repr(q.exception())[:400]), flush=True)
     if out is None:                                                       # which way up its relief is, at once: a model that is only looked at after a second command has been forgotten is lit inside out, patch by patch
         import subprocess, tempfile, time, zlib
         lock = os.path.join(tempfile.gettempdir(), 'relief_%08x' % zlib.crc32(ROOT.encode())); t0 = time.time()

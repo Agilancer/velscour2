@@ -676,6 +676,7 @@ def p_trunk(T, h, r, torn):
     g = T.g; k = g.uniform(0, 6); i = 0 if T.word(0) in ('bark', 'pinebark', 'root') else 1 if len(T.slots) > 1 and T.word(1) in ('root', 'bark') else 0; P = [(0, -.06, 0), (.02, .3, 0), (.05, 1.2, .03), (g.normal(0, .1), h * .6, g.normal(0, .1)), (g.normal(0, .15), h, g.normal(0, .15))]; T.add(tube(P, r * np.array([1.35, 1.0, .82, .76, .82 if not torn else .8]), 11, shape=lambda a, j: 1 + .13 * np.cos(5 * a + k) * (1.7 if j < 2 else .7)), T.c(i))
     for a in np.arange(6) / 6 * TAU + k: d = A3(math.cos(a), 0, math.sin(a)); limb(T, [d * r * .6 + (0, .5, 0), d * r * 1.3 + (0, .16, 0), d * r * g.uniform(1.7, 2.1) + (0, .01, 0)], r * .28, .03, T.c(i, .92), 5, 2)
     if torn: T.add(blades(np.array([(math.cos(a) * r * .6, h - .1, math.sin(a) * r * .6) for a in g.uniform(0, 6.3, 30)]), g.normal(0, .15, (30, 3)) + (0, 1, 0), g, 30, .5, .10), T.c(i, 1.35)); return
+    [T.add(prism((math.cos(a) * r * .42, h - .25, math.sin(a) * r * .42), (math.cos(a) * .12, 1, math.sin(a) * .12), r * g.uniform(.22, .36), g.uniform(.5, 1.25), g, 4, .75), T.c(i, g.uniform(.9, 1.3))) for a in np.arange(5) * 1.26 + k]          # it broke, nobody sawed it: from above one sees splinters, not a table
     for a in np.arange(5) / 5 * TAU + k * 2: d = A3(math.cos(a), 0, math.sin(a)); y = h * g.uniform(.72, .98); P = [d * r * .4 + (0, y, 0), d * 1.0 + (0, y + .5, 0), d * g.uniform(1.4, 2.0) + (g.normal(0, .2), y + g.uniform(.6, 1.3), g.normal(0, .2))]; limb(T, P, r * .30, .04, T.c(i), 5, 2); g.uniform() < .8 and limb(T, [P[1], P[1] + d * .3 + (0, .5, .1), P[1] + d * .4 + (0, 1.0, .3)], r * .14, .02, T.c(i), 4, 2)
 @post
 def p_crag(T, h, r, torn):
@@ -760,7 +761,9 @@ def whose(name, kind, form, what, D):
     f = form or (kind if kind in D else WALL[kind][what] if kind in WALL else exit(f'{name}: nothing here is called {kind}. There are: ' + ' '.join(D) + '; or a wall: ' + ' '.join(WALL))); f in D or exit(f'{name}: nothing here is called {f}. There are: ' + ' '.join(D))
     k = kind if kind in WALL and not (kind in HOME[what] and kind == f) else HOME[what].get(f) or next((q for q in WALL if WALL[q][what] == f), 'rock'); return WALL[k], f, k
 def post_(name, kind, colours='', of='', form=None, high=None, thick=None, torn=0, seed=None, tris=2200, out=512, over='', extra=None, **dials):
-    W, f, kind = whose(name, kind, form, 'post', POST); T = Quick(name, W['slots'].replace('mortar_', 'shade').replace('glow_', 'silk'), colours, of, seed, tris, out, over=over, **{**W['dials'], **dials}); h = high or (T.g.uniform(5.4, 5.9) if not torn else T.g.uniform(1.5, 2.5)); r = (thick or 1.12) / 2; ready(T, kind, -r, r, h, 0); T.top = lambda x: h; POST[f](T, h, r, torn); extra and extra(T, None, T); [T.spot((math.cos(a) * r, .1, math.sin(a) * r), .35, rgb('#1c1a16'), .5, .8) for a in np.arange(5)]; return T
+    W, f, kind = whose(name, kind, form, 'post', POST); T = Quick(name, W['slots'].replace('mortar_', 'shade').replace('glow_', 'silk'), colours, of, seed, tris, out, over=over, **{**W['dials'], **dials}); h = high or (T.g.uniform(5.4, 5.9) if not torn else T.g.uniform(1.5, 2.5)); r = (thick or 1.12) / 2; ready(T, kind, -r, r, h, 0); T.top = lambda x: h; POST[f](T, h, r, torn); up = T.ends()[1][1]
+    if not torn and not high and up > 6: [p['V'].__imul__((1, 5.9 / up, 1)) for p in T.P]          # with its cap it is no higher than the walls want it
+    extra and extra(T, None, T); [T.spot((math.cos(a) * r, .1, math.sin(a) * r), .35, rgb('#1c1a16'), .5, .8) for a in np.arange(5)]; return T
 
 # ------------------------------------------------------------------------------------------------ low walls, 2 m long, seen from both sides
 def low_(f): LOW[f.__name__[2:]] = f; return f
@@ -878,7 +881,9 @@ def tree_(T, at, h, r, bark, leaf=None, n=6, spread_=.40, lean=.05, twigs=True, 
         t = bare + (1 - bare) * (j + .5) / n * .95; p = np.array([np.interp(t, np.linspace(0, 1, len(Q)), Q[:, c]) for c in range(3)]); a = j * 2.4 + k; l = h * spread_ * (1.15 - .6 * t) * g.uniform(.8, 1.2); d = A3(math.cos(a), .45, math.sin(a)); e = p + d * l; m = p + d * l * .5 + (0, -.05 * l, 0); limb(T, [p, m, e], r * .40 * (1.2 - t), r * .07, bark, 5, 2); tips.append(e)
         if twigs: [limb(T, [m + (e - m) * u, m + (e - m) * u + A3(math.cos(a + s), .5, math.sin(a + s)) * l * .3, m + (e - m) * u + A3(math.cos(a + s * 1.3), .8, math.sin(a + s * 1.3)) * l * .5], r * .14, r * .03, bark, 4, 1) for u, s in ((.1, .9), (.55, -.9))]
         if hang: [drape(T, m + (e - m) * u, m + (e - m) * (u + .35), hang * g.uniform(.5, 1.2), T.st(T.d.get('hangs', 'moss#4a5034')), None, 1.5, .05, .7, 5, 3, (d[2], 0, -d[0])) for u in (.05, .55)]
-    if leaf: [T.add(wob(lump(h * .15 * g.uniform(.8, 1.3), g, p + (0, h * .03, 0), .12, 1), g, .06, 3), leaf) for p in [*tips, Q[-1]]]
+    if leaf:          # cushions, flatter than high, torn at their edge by single leaves: no balls on sticks
+        for p in [*tips, *[(q + Q[-2]) / 2 for q in tips[1::2]], Q[-1]]:
+            k_ = h * g.uniform(.085, .14); m = wob(lump((k_ * 1.35, k_ * .72, k_ * 1.2), g, p + (g.normal(0, .1) * k_, k_ * .2, g.normal(0, .1) * k_), .22, 1), g, .10 * k_, 5 / k_ * .3); T.add(m, leaf); at_ = m[0][g.integers(0, len(m[0]), 24)]; T.add(blades(at_, (at_ - p) * (1, .5, 1) / k_ + (0, -.35, 0) + g.normal(0, .25, (24, 3)), g, 24, k_ * .7, k_ * .15), leaf)
     return Q, tips
 @far_
 def b_masts(T):
@@ -909,8 +914,8 @@ def b_coral(T): g = T.g; b_crags(T); [staghorn(T, (x, g.uniform(4, 8), z), unit(
 @far_
 def b_chimneys(T):
     """chimneys and tanks of a works, one with fire on it"""
-    g = T.g; q = T.st('glow#ff8030', shine=1.)
-    for k, (x, h, r) in enumerate(((-4, g.uniform(9, 13), .8), (-1, g.uniform(12, 16), 1.0), (3.6, g.uniform(7, 10), .7))): z = g.uniform(-1, 1); ring_wall(T, 0, r * 1.25, 0, h, 10, .66, (x, z)); T.add(tube([(x, h - .1, z), (x, h + .5, z)], r * 1.0, 10), T.c(1)); [T.add(tube([(x, y, z), (x, y + .2, z)], r * 1.3 * (1 - .34 * y / h), 10), T.c(1)) for y in np.arange(2, h, 2.6)]; k == 1 and T.add(tube([(x, h + .45, z), (x, h + .52, z)], r * .8, 10), q)
+    g = T.g; q = T.st('glow#b04818', shine=.45)
+    for k, (x, h, r) in enumerate(((-4, g.uniform(9, 13), .8), (-1, g.uniform(12, 16), 1.0), (3.6, g.uniform(7, 10), .7))): z = g.uniform(-1, 1); ring_wall(T, 0, r * 1.25, 0, h, 10, .66, (x, z)); T.add(put(lathe([(r * .9, h - .1), (r * 1.06, h + .1), (r * 1.06, h + .5), (r * .76, h + .5), (r * .68, h)], 12), (x, 0, z)), T.c(1)); T.add(put(dome(r * .72, .01, 12, 1), (x, h + .06, z)), T.st('pit')); [T.add(tube([(x, y, z), (x, y + .2, z)], r * 1.3 * (1 - .34 * y / h), 10), T.c(1)) for y in np.arange(2, h, 2.6)]; k == 1 and T.add(put(dome(r * .42, .08, 9, 2), (x, h + .06, z)), q)          # fire far down: from above a bright lid would be a yellow plate
     T.add(put(dome(2.4, 1.6, 12, 3), (1.2, 4.2, .6)), T.c(0, 1.1)); T.add(tube([(1.2, 0, .6), (1.2, 4.3, .6)], 2.4, 12), T.c(0)); T.add(tube([(1.2, 5.2, .6), (1.2, 7, .6), (-1, 7.4, 0)], .3, 6), T.c(1))
 @far_
 def b_tents(T):

@@ -15,11 +15,19 @@ OF = dict(
     cloth=('OWN:linen', .8, .92, 0, '#7a7062', .5), linen=('OWN:linen', .7, .90, 0, '#a8a08c', .3), wool=('OWN:wool', .62, .95, 0, '#5a4c44', .7), canvas=('P2:hessian', .7, .94, 0, '#8c7c5e', .6), sack=('P2:hessian', .6, .95, 0, '#8a7450', .6), stripes=('P2:awning_canvas', 1.6, .92, 0, '#8a6a58', .3), brocade=('P2:thorn_brocade', .5, .82, 0, '#6a2c30', .4), silk=(None, 1, .40, 0, '#7a7488'), tapestry=('P2:tapestry_hunt', 2.9, .94, 0, '#4a4430'), war=('P2:tapestry_war', 2.9, .94, 0, '#5a3a32'), carpet=('P2:thorn_brocade', .8, .96, 0, '#5a2a2c'),
     paper=('OWN:vellum', .9, .88, 0, '#a89878'), script=('OWN:script', .62, .86, 0, '#a09070'), books=('P2:book_spines', 1.35, .78, 0, '#5a4434'), glass=('P2:leaded_glass', 1.2, .22, 0, '#4a6460'), clear=(None, 1, .10, 0, '#5c7470'), wax=('OWN:suet', .6, .42, 0, '#b8a478'), rope=('P2:hessian', .16, .95, 0, '#8a7654'), twine=(None, 1, .95, 0, '#3c3022'), coral=('OWN:rugae', .55, .70, 0, '#a8584c'), shell=('OWN:ivory', .6, .40, 0, '#a89c94'), barnacle=(None, 1, .90, 0, '#8a8878'), clay=('TEX:dirt_2', 1.3, .80, 0, '#8a5638'), pot=('OWN:suet', .9, .62, 0, '#7a4e34'), tar=(None, 1, .40, 0, '#1a181a'), water=(None, 1, .08, 0, '#1c262a'), slime=(None, 1, .20, 0, '#4a5a30'),
     pit=(None, 1, 1., 0, '#0a090a'), shade=(None, 1, .95, 0, '#17151a'), glow=(None, 1, .50, 0, '#ffb050'))
+LIVELY = {'tapestry', 'war', 'books', 'stripes', 'tilework', 'glass', 'carpet', 'brocade', 'script', 'copper', 'rust', 'meat'}          # whose own colours are what one wants to see
 UPRIGHT = {'oak', 'char', 'panel', 'board_'}                               # the picture's grain stands: boards want it lying
+OVER = dict(salt=('#c8bfb0', .90), snow=('#c4ccd8', .84), sand=('#a88c5c', .96), soot=('#1e1c1c', .92), rust=('#5e3422', .92), blood=('#4a100c', .34), chalk=('#c0bcb0', .95), meal=('#b8a888', .97), soil=('#3a2e22', .94), leaves=('#5e4426', .90))
+def lies(name, over):
+    """over='salt .4': what lies on whatever looks up, and how much of it (0 to 1); a word, or '#hex .4'."""
+    if not over: return {}
+    w, k = (over.split() + ['.4'])[:2]
+    if w in ('moss', 'frost', 'ash', 'ember', 'wax', 'dust', 'spore', 'web', 'mud'): return dict(land=(w, float(k)))
+    c, ro = (w, .92) if w[0] == '#' else OVER.get(w) or exit(f'{name}: nothing lies there called {w}. There are: moss frost ash ember wax dust spore web mud ' + ' '.join(OVER) + ", or '#hex'"); return dict(land=('dust', float(k)), lies=(rgb(c), ro))
 class Quick(Thing):
     """A thing that is told what it is made of by words. s.c(0), s.c(1) ...: the stuffs of its kind in their order; s.st('oak#4a3a2c'): any other."""
     def __init__(s, name, slots='', colours='', of='', seed=None, tris=900, out=384, body=0, over='', blood=.10, light=1., **more):
-        n = zlib.crc32(name.encode()); super().__init__(name, (seed or n) % 99991 + 1, S=1024, out=out, true=.86, sat=1.0, blood=blood, web=80, mix={}, light=light, body=body, relief=.9, **({'land': (over.split()[0], float((over.split() + ['.4'])[1]))} if over else {})); s.r.pop('body') if not body else None; s.r['two'] = 1; global SIDES; import atelier; atelier.SIDES = 1
+        n = zlib.crc32(name.encode()); super().__init__(name, (seed or n) % 99991 + 1, S=1024, out=out, true=.86, sat=1.0, blood=blood, web=74, mix={}, light=light, body=body, relief=.9, **lies(name, over)); s.r.pop('body') if not body else None; s.r['two'] = 1; global SIDES; import atelier; atelier.SIDES = 1
         s.g = np.random.default_rng((seed or n) % 2 ** 31); s.most = tris; s.d = more; s.burns, s.wick, s.reach, s.brk = None, [], None, None; w = of.split() if isinstance(of, str) else list(of); c = colours.split() if isinstance(colours, str) else list(colours); d = slots.split(); s.slots = []
         for i in range(max(len(d), len(w))):
             a = (w[i] if i < len(w) and w[i] != '.' else d[i]); b, _, h = a.partition('#'); dh = d[i].partition('#')[2] if i < len(d) and b == d[i].partition('#')[0] else ''; k = h or (c[i].lstrip('#') if i < len(c) and c[i] != '.' else '') or dh; s.slots.append((b, k))
@@ -28,7 +36,7 @@ class Quick(Thing):
         """'oak', 'oak#4a3a2c': gives back the name it has in this thing's own list."""
         b, _, h = w.partition('#')
         if b not in OF: raise SystemExit(f'{s.name}: no stuff called {b}. There are: ' + ' '.join(sorted(OF)))
-        f = OF[b]; h = h or f[4].lstrip('#'); n = 'q_' + b + '_' + h + (f'_{shine}' if shine else '') + (f'_{rough}' if rough is not None else ''); s.r['mix'].setdefault(n, dict(pic=f[0], c=rgb(h), tile=tile or f[1], rough=f[2] if rough is None else rough, metal=f[3] if metal is None else metal, cloth=f[5] if len(f) > 5 else 0, up=b in UPRIGHT, shine=shine or (1. if b == 'glow' else 0))); return n
+        f = OF[b]; h = h or f[4].lstrip('#'); n = 'q_' + b + '_' + h + (f'_{shine}' if shine else '') + (f'_{rough}' if rough is not None else ''); s.r['mix'].setdefault(n, dict(pic=f[0], c=rgb(h), tile=tile or f[1], rough=f[2] if rough is None else rough, metal=f[3] if metal is None else metal, cloth=f[5] if len(f) > 5 else 0, up=b in UPRIGHT, quiet=0 if b in LIVELY else .8, shine=shine or (1. if b == 'glow' else 0))); return n
     def c(s, i, other=None):
         """The stuff in this place of the kind's list; other: one more like it, in another shade (1: as it is)."""
         b, h = s.slots[min(i, len(s.slots) - 1)]; h = h or OF[b][4].lstrip('#')
@@ -160,6 +168,7 @@ def drape(T, a, b, h, stuff, lining=None, folds=5, deep=.07, torn=.0, nu=12, nv=
     V, U = np.array(V), np.array(U); F = grid(None, nu, nv)[:, ::-1]; m = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]); F = F if m @ n > 0 else F[:, ::-1]; T.add((V, F, U), stuff); T.add((V - n * .012, F[:, ::-1], U), lining or stuff); return V
 def person(T, at=(0, 0, 0), h=1.8, stuff=None, face=None, yaw=0., bow=.0, arms='folded', n=10, base=0., wings=False, head=True, robe=1.):
     """Somebody in a long coat, as stone or wood or wax has him: from the hem up, shoulders, bowed head. 200 triangles. arms: folded, praying, open, down, sword."""
+    bow = min(bow / 40, 1.) if bow > 1 else bow          # 0 to 1, or degrees
     k = h / 1.8; m = T.mark(); P = [(.30 * robe, 0), (.27 * robe, .10), (.215, .62), (.185, .98), (.205, 1.20), (.235, 1.40), (.13, 1.50), (.065, 1.55)]; g = T.g; V, F, U = lathe(P, n); a = np.arctan2(V[:, 0], V[:, 2]); V = V * np.column_stack([1 + .0 * a, a * 0 + 1, a * 0 + 1]); f = 1 + .11 * np.sin(a * 5 + g.uniform(0, 6)) * np.clip(1.1 - V[:, 1], 0, 1); V = V * np.column_stack([f * np.where(V[:, 1] > 1.1, 1.08, 1.), f * 0 + 1, f * np.where(V[:, 1] > 1.1, .66, .86)]); V[:, 2] += bow * np.clip(V[:, 1] - .8, 0, 1) ** 1.5; T.add((V, F, None), stuff)
     c = A3(0, 1.665, .035 + bow * .8)
     if head: T.add(lump((.092, .125, .108), g, c, .05, 1), face or stuff); T.add(put(dome(.125, .17, 8, 2), c + (0, -.03, -.035), (-12, 0, 0)), stuff)

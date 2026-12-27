@@ -25,7 +25,7 @@ def i_tree(T, p, k, hangs):
     g = T.g; n = int(T.dial('arms', g.integers(4, 7))); L = [(p, 1.)]; tiers = int(T.dial('tiers', g.integers(1, 3)))
     for t in range(tiers):
         r = (.42 - .14 * t) * k; y = p[1] - .10 * k + .20 * t * k
-        for a in np.arange(n - t) / (n - t) * TAU + t * .5: d = A3(math.cos(a), 0, math.sin(a)); e = A3(p[0], y, p[2]) + d * r; rod(T, [A3(p[0], y - .12 * k, p[2]), A3(p[0], y - .20 * k, p[2]) + d * r * .6, e + (0, -.03, 0)], .016 * k, 0, 5, 2); L.append((e, g.uniform(.6, 1.1)))
+        for a in np.arange(n - t) / (n - t) * TAU + t * .5: d = A3(math.cos(a), 0, math.sin(a)); e = A3(p[0], y, p[2]) + d * r; rod(T, [A3(p[0], y - .12 * k, p[2]), A3(p[0], y - .20 * k, p[2]) + d * r * .6, e + (0, -.03, 0)], .016 * k, 0, 4, 1); L.append((e, g.uniform(.6, 1.1)))
     rod(T, [p - (0, .35 * k, 0), p + (0, .12 * k * tiers, 0)], .022 * k, 0); L[0] = (p + (0, .12 * k * tiers, 0), 1.2)
     for e, s in L: h = .17 * k * s; T.add(put(lathe([(.02, 0), (.062, .02)], 6), e, (0, 0, 0), k), T.c(0)); T.add(tube([e, e + (0, h, 0)], [.034 * k, .023 * k], 5), T.c(1)); T.lit(e + (0, h + .02, 0), T.light, flame=.13 * k)
     T.burns = [round(float(p[1] + .25 * k), 2), T.light, 0, round(float(p[0]), 2), round(float(p[2]), 2)]

@@ -14,7 +14,7 @@
     python tools/blend/quickplace.py <book> [name ...] [--out DIR] [--raw DIR]        paints the floors, builds the models without a window, paints those, and writes src/lands/<land>/things.js: where every lamp burns, how wide a thing is, how it breaks (quickkit.js reads it)
     python tools/blend/quickplace.py words                                            every word there is, from the code itself
 
-WHAT EVERY LINE UNDERSTANDS. colours: '#hex #hex ...' in the order of the kind's stuffs (a dot leaves one as it is); of: other stuffs in the same order ('basalt . rust'); seed: another throw of the dice (nothing said: from the name); over='moss .5': something lies on whatever looks up (moss snow ash sand soot dust ...); extra=lambda T, at, q: T.add(...): your own handiwork on it.
+WHAT EVERY LINE UNDERSTANDS. colours: '#hex #hex ...' in the order of the kind's stuffs (a dot leaves one as it is); of: other stuffs in the same order ('basalt . rust'); seed: another throw of the dice (nothing said: from the name); over='moss .5': something lies on whatever looks up (moss frost snow ash salt sand soot dust soil leaves mud rust blood chalk meal web spore wax ember, or '#hex'); extra=lambda T, at, q: T.add(...): your own handiwork on it.
 Any STUFF may carry a colour, 'oak#4a3a2c':
     stone: granite limestone stone sandstone rock basalt slate obsidian brick oldbrick ashlar marble rubble glaze tilework        earth: plaster daub lime mud sand salt ash snow frost ice coal        wood: oak beam board char panel pole bark pinebark root twig wicker shingle driftwood
     green: moss leaf leafs reed straw thatch grass weed fungus        metal: iron blackiron rust brass bronze copper patina silver gold lead steel        body: bone skulls tooth horn meat skin fat hide fur feather hair nail        cloth: cloth linen wool canvas sack stripes brocade silk tapestry war carpet
@@ -81,7 +81,7 @@ def things(raw, names, was=None):
         s = q.get('sort') or ''
         if s.startswith('lamp'): lamps.setdefault(s.split()[1], []).append(n)
         elif s in D: D[s].append(n)
-        if 'lamp' in q: y, c, p, x, z = q['lamp']; shine[n] = [y, q.get('light') or c, p, *((x, z) if x or z else ())]
+        if 'lamp' in q and s != 'walls': y, c, p, x, z = q['lamp']; shine[n] = [y, q.get('light') or c, p, *((x, z) if x or z else ())]          # a lit window gives its light in the paint: a wall stands forty times
         if 'wick' in q: wicks[n] = [min(len(q['wick']), 6), round(q.get('high', .13), 3), q['wick'], *([.6] if q.get('high', 0) > .3 else [])]
         if s in ('thing', 'trees', 'small', 'stubs', 'posts') or s.startswith('lamp'): sizes[n] = q['r']
         if 'brk' in q: b = q['brk']; o = b[-1] if isinstance(b[-1], dict) else {}; brittle[n] = [b[0], b[1], *(b[2:4] if len(b) > 4 else (min(.95, q['r']), round(q['h'] * .97, 2))), *([o] if o else [])]
@@ -99,7 +99,7 @@ def main(a):
     if not B: sys.exit('Where is Blender? Say so in the variable BLENDER')
     run = lambda *q: subprocess.run([B, '-b', '--factory-startup', *q], cwd=root, capture_output=True, text=True, encoding='utf-8', errors='replace')
     if a[0] == 'words':
-        r = run('--python-expr', f"import sys; sys.path.insert(0, {here!r}); import quickparts as Q, quickthing as T; print('WORDS'); [print(k + ': ' + ' '.join(D)) for k, D in dict(stuffs=T.OF, walls=Q.WALL, has=Q.HAS, crowns=Q.CROWN, feet=Q.FOOT, posts=Q.POST, low=Q.LOW, beyond=Q.FAR, stairs=Q.STAIR, lamps=Q.HEAD, stands=Q.STAND, small=Q.SMALL, parts=Q.PART).items()]"); print(r.stdout[r.stdout.find('WORDS') + 6:].split('Blender quit')[0] or r.stderr[-800:]); return
+        r = run('--python-expr', f"import sys; sys.path.insert(0, {here!r}); import quickparts as Q, quickthing as T; print('WORDS'); [print(k + ': ' + ' '.join(D)) for k, D in dict(stuffs=T.OF, over=[*'moss frost ash ember wax dust spore web mud'.split(), *T.OVER], walls=Q.WALL, has=Q.HAS, crowns=Q.CROWN, feet=Q.FOOT, posts=Q.POST, low=Q.LOW, beyond=Q.FAR, stairs=Q.STAIR, lamps=Q.HEAD, stands=Q.STAND, small=Q.SMALL, parts=Q.PART).items()]"); print(r.stdout[r.stdout.find('WORDS') + 6:].split('Blender quit')[0] or r.stderr[-800:]); return
     book, want = a[0], a[1:]; raw = os.path.abspath(o.get('--raw') or os.path.join(os.environ.get('OUT') or tempfile.gettempdir(), 'blend', book)); os.makedirs(raw, exist_ok=True); t = time.time(); env = {**os.environ, 'PYTHONIOENCODING': 'utf-8'}
     subprocess.run([sys.executable, os.path.join(here, 'quickground.py'), book, *want], cwd=root, env=env)          # says so itself if none of them is a floor
     r = run('-P', os.path.join(here, 'run.py'), '--', book, raw, *(want or ['?'])) if want else run('-P', os.path.join(here, 'run.py'), '--', book, raw); L = [x for x in (r.stdout + r.stderr).splitlines() if any(k in x for k in ('MADE', 'BAD ', 'LOOSE', 'HEAVY', 'steps that', 'Error', 'no ', 'line '))]; print('\n'.join(x[:200] for x in L)); made = [os.path.basename(x.split()[1].rstrip(':')) for x in L if x.startswith('MADE')]; print(f'{len(made)} built in {time.time() - t:.0f} s', flush=True)

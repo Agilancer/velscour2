@@ -2,11 +2,11 @@
 // The rule of the town is never explained: everybody is half deaf, talks with their hands and answers the question before last; every few minutes one shift hands the ropes to the next, and for ONE BREATH nothing rings. Then one hears the other bell, higher up, that nobody hung, and everybody looks at his shoes. What that breath is used for:
 //   to die in (p_matthis) · to be married in (p_change) · to say half a sentence in (p_goats) · to confess in (p_confess) · to say sorry in, and at last to be answered (p_sorry) · to ring the town's own dead in (p_half) · to bury a man in who has no name left (p_breath, the best scene of the book). What was never said at all lies in the cellar (p_quiet).
 // Chains: p_own > p_lining > p_breath (Leonard Hobday, who got out on another man's courage) · p_suitor > p_hook > p_cousin (the seamstress; see below) · p_spelling > p_jam (the list) · p_confess > p_boots (the ear drops) · p_change > p_quarter, p_sorry.
-// Who has to do with whom: Jorun and Piet Aske are married across a rope. Berta Kolb is married to Number Seven, who is dead. Benedikt Greel and Ketil Rowe have not spoken since Benedikt's wife died, whom both of them loved. Anders Holm shouts at Odile, who hears every word. Theodora Quill is the sister of Quill in the Hollow (and cousin to O. Quill in Blackwick, who does not write); Lotte is hers.
-//   Wystan Ironhand is Garrick's son who wanted to be a poet. Hedda Rye is Bess the baker's aunt. Signe Frost is Halvard's sister, and has a dog of that name. Eugenia Voss owes everybody rent. Mordecai Tode sells what her sort left behind. Griselda Rook has made the town deaf, for its own good; Brother Hush is the only one who has been told, and he takes the drops. Alma Frome knits, and does not know what her son was.
+// Who has to do with whom: Jorun and Piet Aske are married across a rope. Berta Kolb is married to Number Seven, who is dead. Benedikt Greel and Ketil Rowe have not spoken since Benedikt's wife died, whom both of them loved. Anders Berg shouts at Odile, who hears every word. Theodora Quill is the sister of Quill in the Hollow (and cousin to O. Quill in Blackwick, who does not write); Lotte is hers.
+//   Wystan Ironhand is Garrick's son who wanted to be a poet, and wrapped axes badly (h_poem in the Hollow; he does not know whether anybody ever looked). Hedda Rye is Bess the baker's aunt. Signe Frost is Halvard's sister, and has a dog of that name. Eugenia Voss owes everybody rent. Mordecai Tode sells what her sort left behind. Griselda Stoll has made the town deaf, for its own good; Brother Hush is the only one who has been told, and he takes the drops. Alma Frome knits, and does not know what her son was.
 // FOLK_LISANDRA. Three quests in which she mends, and nothing else. Everybody sees her young and very beautiful by day and old by night; the hero sees it the other way about; she finds that restful. There is a coat behind her on the door that she does not finish, and a cousin who answers at length. Nobody in this book may work out who she is, and no line may help them: that belongs to chapter 7 (docs/STORY.md 5).
 // Flags for others:
-//   coyle_breath is not one: hobday_breath / hobday_rung   how the man was buried who got down from the cart. In Phobos, Candle Street 33, over the chandler, there might be somebody who knew what he was called. Then nobody should say it aloud: his friend has got used to the breath.
+//   hobday_breath / hobday_rung   how the man was buried who got down from the cart. In Phobos, Candle Street 33, over the chandler, there might be somebody who knew what he was called. Then nobody should say it aloud: his friend has got used to the breath.
 //   clerk_spelled   the dead clerk of the registry lies down (Phobos: his register, and one entry in it with the e missing).
 //   voss_key        a key labelled "scullery, Tilly", and bars on the window (Phobos, Dukes' Row: whoever climbed out, or did not).
 //   rye_sisters     Bess in the Hollow gets a silver coin in her flour once a month now.
@@ -20,12 +20,12 @@ export const PEOPLE = {
   folk_lisandra: { name: 'Lisandra', job: 'Mends coats', look: 'by day, for the hero, a very old, very straight woman with a needle in her collar; by lamplight a young one of whom one would remember nothing but the eyes. For everybody else the other way about. One coat hangs behind her on the door, always the same one', k: 'worker', act: ['weave', 'weave2'], model: 'folk_agnes', say: ['Elbows first, hearts later. Elbows are quicker.', 'Everybody comes back for a coat. One only has to wait.', 'I was engaged once. It went on rather.'] },
   leonard_hobday: { name: 'Leonard Hobday', job: 'Got out of Phobos. Will not sit', look: 'thin man of fifty in a coarse coat too wide for him, stands on one leg and then on the other, gives way to everybody, one hand behind his ear', k: 'worker', act: ['listen', 'stand'], model: 'folk_tomas', say: ['After you. No, please. I have had my turn.', 'I always stand. Sitting down does not agree with me.'] },
   cecily_orrell: { name: 'Cecily Orrell', job: 'Reader of the lists', look: 'woman of forty-five, ink on her lips, a scarf wound three times round a lost voice, breadcrumbs on the lectern', k: 'worker', act: ['read'], model: 'folk_ottilie', say: ['Do I look tired? It is only the light. And the names.', 'I have lost my voice twice. Nobody noticed. They watch my lips.', 'Do not lean on the list. The last one left a ring.'] },
-  wystan_ironhand: { name: 'Wystan Ironhand', job: 'One line for each of the dead', look: 'the shoulders of a smith and a very small pencil, ink on the knuckles, an axe by his chair with shavings of paper on it', k: 'worker', act: ['read', 'despair'], model: 'folk_ulf', say: ['"Kept bees." That took me a week.', '"Owed nobody." They all want that one.', 'Garrick Ironhand is my father. He says I am short with people. Quite right.'] },
+  wystan_ironhand: { name: 'Wystan Ironhand', job: 'One line for each of the dead', look: 'the shoulders of a smith and a very small pencil, ink on the knuckles, an axe by his chair with shavings of paper on it', k: 'worker', act: ['read', 'despair'], model: 'folk_ulf', say: ['"Kept bees." That took me a week.', '"Owed nobody." They all want that one.', 'Garrick Ironhand is my father. He says I am short with people. Quite right.', 'That axe turns in the hand. It is meant to. Somebody might look why.'] },
   hedda_rye: { name: 'Hedda Rye', job: 'Baker of funeral cakes', look: 'woman of sixty-five with the face of Bess the baker, thirty years on and no smile; coins sewn into the hem of her apron', k: 'worker', act: ['knead'], model: 'folk_bess', say: ['Caraway. Yes, again. You did not know them, so do not complain.', 'My sister gave hers away. Look where it got her.', 'A penny. Two for heroes. Do not pull that face.'] },
   benedikt_greel: { name: 'Benedikt Greel', job: 'Bell founder', look: 'broad man of sixty, one half of his beard burnt off, hums the note of whatever he looks at', k: 'worker', act: ['hammer2', 'polish'], model: 'npc_smith', is: 'npc_weapons', say: ['Bells and blades are one bronze. It depends what you want to hear.', 'A bell is honest. You hit it, and it says so.', 'Ketil says it is the tongue. Ketil would.'] },
   ketil_rowe: { name: 'Ketil Rowe', job: 'Tongue wright', look: 'long man of sixty with a wooden mallet that he talks with, answers the question before last', k: 'worker', act: ['chip', 'stand'], model: 'npc_weapons', is: 'npc_upgrade', say: ['On Monday. No, that was what the last one asked.', 'Benedikt makes a very fine pot. It is I who makes it talk.', 'I have made sixty tongues. Not one of them ever contradicted me.'] },
-  odile_holm: { name: 'Odile Holm', job: 'Felt maker. Stops ears', look: 'woman of fifty, wool in her hair, an amused mouth, cups her hand to her ear a little late', k: 'merchant', act: ['knead', 'talk'], model: 'folk_marta', is: 'npc_armor', say: ['WHAT? Oh. Plugs. A penny the pair.', 'Two plugs, a penny. They keep out everything but the wind.', 'People say the oddest things in front of me.'] },
-  anders_holm: { name: 'Anders Holm', job: 'Shovels roofs. Paid by the roof', look: 'broad man of fifty-five, red ears, a wooden shovel, a ladder over his shoulder that sweeps the square when he turns round', k: 'worker', act: ['chop', 'point'], model: 'folk_gorm', say: ['I CLEAR IT. IT TOLLS. IT SLIDES. I CLEAR IT.', 'MIND YOUR HEAD! That was meant for the last one.'] },
+  odile_berg: { name: 'Odile Berg', job: 'Felt maker. Stops ears', look: 'woman of fifty, wool in her hair, an amused mouth, cups her hand to her ear a little late', k: 'merchant', act: ['knead', 'talk'], model: 'folk_marta', is: 'npc_armor', say: ['WHAT? Oh. Plugs. A penny the pair.', 'Two plugs, a penny. They keep out everything but the wind.', 'People say the oddest things in front of me.'] },
+  anders_berg: { name: 'Anders Berg', job: 'Shovels roofs. Paid by the roof', look: 'broad man of fifty-five, red ears, a wooden shovel, a ladder over his shoulder that sweeps the square when he turns round', k: 'worker', act: ['chop', 'point'], model: 'folk_gorm', say: ['I CLEAR IT. IT TOLLS. IT SLIDES. I CLEAR IT.', 'MIND YOUR HEAD! That was meant for the last one.'] },
   arne_lank: { name: 'Arne Lank', job: 'Guide. Rope by the metre', look: 'wiry man of forty, coils of rope on both shoulders and one empty hook at his belt, looks up before he answers', k: 'worker', act: ['weave2', 'stand'], model: 'folk_finn', say: ['The mountain is no trouble. It is the last four metres.', 'They do not like me in the inn. I drink outside. There is a view.'] },
   theodora_quill: { name: 'Theodora Quill', job: 'Candle maker. Keeps the time', look: 'woman of thirty-eight, wax to the elbows, measures everything with her forefinger, also people', k: 'worker', act: ['dip'], model: 'folk_greta', is: 'npc_enchant', say: ['Half a finger of candle, that is how long you have been standing there.', 'My brother in the Hollow makes them smaller every year. I make them burn.', 'Nobody here can hear a clock strike. So they look at me.'] },
   signe_frost: { name: 'Signe Frost', job: 'Sledge dogs, and what goes up', look: 'woman of forty-five in furs, whistles through two fingers out of habit, does not look round', k: 'worker', act: ['stand', 'stamp'], model: 'folk_rowena', say: ['HALVARD! Down! Not my brother. My brother never came when he was called.', 'I name the dogs after people who have left. One likes to shout it.', 'He writes that he does not feel the cold. I know what that means.'] },
@@ -43,8 +43,8 @@ export const PEOPLE = {
   gudrun_tamm: { name: 'Gudrun Tamm', job: 'Goats with wooden bells', look: 'woman of forty in a goatskin, and above it a new blue hat', k: 'worker', act: ['stand', 'wave'], model: 'folk_ilse', say: ['That one is Madam. She has eaten a hymn.', 'They have wooden bells. The real ones are all in use.'] },
   emil_sauer: { name: 'Emil Sauer', job: 'Cooper, slow of speech', look: 'large, slow man of forty-two, shavings in his beard, breathes in before he speaks as if he were going to dive', k: 'worker', act: ['hammer2', 'stand'], model: 'folk_perrin', say: ['I am a man of few words. They take their time.', 'There is something on my roof again. I can feel it chewing.'] },
   valentin_reck: { name: 'Valentin Reck', job: 'Number Thirty-one', look: 'handsome young man of twenty-four with an armful of firewood, sorted; hair combed with water that has frozen', k: 'worker', act: ['stand', 'lift'], model: 'folk_rowan', say: ['I stack it by size. It is a language, if one looks.', 'Number Thirty-one is mine. Listen. No, that was Thirty.'] },
-  griselda_rook: { name: 'Griselda Rook', job: 'Ear drops, coughs, chilblains', look: 'brisk woman of sixty with a tray of small brown bottles, watches one\'s mouth and not one\'s eyes, writes so hard that the pen goes through', k: 'merchant', act: ['stir2', 'pick'], model: 'npc_alchemist', is: 'npc_alchemist', say: ['Drops, every evening, both ears. It is for your own good.', 'Look at me when you talk. No, closer. I read lips.', 'It stings because it works.'] },
-  henrik_rook: { name: 'Henrik Rook', job: 'Was gone for an afternoon', look: 'barefoot, delighted man of ninety in the coat of a man of fifty, draws mountains in the air with one arm', k: 'old', act: ['talk', 'point'], model: 'folk_zebulon', say: ['I WAS ONLY GONE FOR THE AFTERNOON!', 'She nods in all the right places.'] },
+  griselda_stoll: { name: 'Griselda Stoll', job: 'Ear drops, coughs, chilblains', look: 'brisk woman of sixty with a tray of small brown bottles, watches one\'s mouth and not one\'s eyes, writes so hard that the pen goes through', k: 'merchant', act: ['stir2', 'pick'], model: 'npc_alchemist', is: 'npc_alchemist', say: ['Drops, every evening, both ears. It is for your own good.', 'Look at me when you talk. No, closer. I read lips.', 'It stings because it works.'] },
+  henrik_stoll: { name: 'Henrik Stoll', job: 'Was gone for an afternoon', look: 'barefoot, delighted man of ninety in the coat of a man of fifty, draws mountains in the air with one arm', k: 'old', act: ['talk', 'point'], model: 'folk_zebulon', say: ['I WAS ONLY GONE FOR THE AFTERNOON!', 'She nods in all the right places.'] },
   thora_lind: { name: 'Thora Lind', job: 'Going south', look: 'woman of eighty-four in a hat with cherries on it, gloves buttoned, bag on her knees', k: 'old', act: ['sit', 'wave'], model: 'folk_hilda', say: ['I have had my share. I can count loaves as well as anybody.', 'The cat is called Bishop. He answers to nothing.'] },
   alma_frome: { name: 'Alma Frome', job: 'Knits gloves for the ringers', look: 'tiny woman of eighty with a ball of black wool in her pocket that unrolls behind her', k: 'old', act: ['weave2'], model: 'folk_bramble', say: ['Hold out your hands. I knit for all the ringers. Nobody should be cold.', 'My boy has a good position in Phobos. With the state.'] },
   // ---- on the road
@@ -81,7 +81,7 @@ export const QUESTS = [
   // ============================================================================================================ Bellmourn
   // A wife wants to know what her husband does with his dinner, because he died on his rope at Candlemas and nobody has told him.  Leaves: one straightens somebody's collar.  A love story in dumplings.
   // True: he has known it all along, and did not like to say so to her.  Believed: he has not noticed.
-  { id: 'p_matthis', name: 'Nobody Has Told Matthis', by: 'berta_kolb', at: 'bellmourn',
+  { id: 'p_matthis', name: 'It Is Always Dumplings', by: 'berta_kolb', at: 'bellmourn',
     offer: ['Number Seven, by the pillar. That is my husband. He died at Candlemas.', 'He was on the rope at the time, and he did not stop.', 'We have not mentioned it. He takes things hard.', 'But I should like him home. Would you see what he does with his dinner?'],
     yes: 'I will look at his dinner.', no: 'That is for you to tell him.',
     steps: [
@@ -160,9 +160,9 @@ export const QUESTS = [
     offer: ['The night shift has four coats between ten. They take turns being cold.', 'There is a barracks down in the Vale with a whole wall of them.', 'On hooks. The owners said that they would only be a moment.', 'Would you bring me three? And see how they were mended. I like to know.'],
     yes: 'I will fetch them.', no: 'They may come back for them.',
     steps: [
-      { do: 'slay', foe: 'shroud_warden', at: 'abandoned_barracks', where: 'side', name: 'The Cloakroom Sentry', size: 1.4, trait: 'shell', rise: 'No ticket, no coat. I am wearing them so that none gets lost.', fall: 'Mind the lining.', label: 'Get past whoever minds the coats' },
+      { do: 'slay', foe: 'shroud_warden', at: 'abandoned_barracks', where: 'side', name: 'The Cloakroom Sentry', size: 1.4, trait: 'tether', rise: 'No ticket, no coat. I said that I would not leave the hooks.', fall: 'Mind the lining.', label: 'Get past whoever minds the coats' },
       { do: 'follow', at: 'abandoned_barracks', label: 'Take down three good coats: {n} of {of}', signs: [['v_barr_wall_coats', 'A sergeant\'s. Both elbows done by somebody who was cross with him.'], ['v_barr_bunks', 'A boy\'s, let out twice. There is still an inch in the hem.'], ['v_barr_racks', 'A captain\'s. Shot through the chest. The hole has been mended.']] } ],
-    end: [['hero', 'Somebody mended this after he was shot.'], 'Naturally. So that he looked looked after.', 'Not the one on the door. That one is not finished.', 'I unpick it on Fridays.'], home: true,
+    end: [['hero', 'Somebody mended this after he was shot.'], 'Naturally. One does not send them off with a hole.', 'Not the one on the door. That one is not finished.', 'I unpick it on Fridays.'], home: true,
     pay: { gold: 1, xp: 1.5, thing: { name: 'Looked After', slot: 'chest', text: 'Somebody has mended the hole where it went in. She used the good thread.' } },
     who: 'corvin_sloane', hour: 'Nights. I have a coat now, every night.', after: ['That is your own stitching. I can tell. You pull too hard.'], book: 'Three ringers have coats. The fourth, on the seamstress\'s door, is still not finished.' },
 
@@ -180,16 +180,16 @@ export const QUESTS = [
 
   // A man who shouts all day has saved six winters for a silver ear trumpet, because his wife is stone deaf.  Leaves: warm ears.  A comedy of a good marriage.
   // True: she hears perfectly, sells the plugs and does not wear them, and knows that he will stop if he finds out.  Believed: she misses what he says to her.
-  { id: 'p_horn', name: 'Say That Again', by: 'anders_holm', at: 'bellmourn',
+  { id: 'p_horn', name: 'Say That Again', by: 'anders_berg', at: 'bellmourn',
     offer: ['SPEAK UP! No, never mind, I do the talking.', 'My wife is stone deaf. You have seen her. The felt shop.', 'Six winters of roofs I have saved. A silver ear trumpet, from the south!', 'It was on the goods train. So were the robbers. WOULD YOU?'],
     yes: 'I will find your parcel.', no: 'Shout a little louder.',
     steps: [
       { do: 'kill', n: 15, at: ['coldharbour', 'iron_express'], label: 'Ask the raiders for a parcel: {n} of {of}', then: [['it', 'Silver, in straw. Six winters of roofs, and it weighs nothing.']] },
-      { do: 'meet', who: 'odile_holm', at: 'bellmourn', label: 'Take it to Odile Holm', lines: ['Oh, no. Put it away. Quick, he is coming down the ladder.', 'I hear perfectly well. I sell the plugs. I do not wear them.', 'All day he talks to my back, because he thinks that I cannot hear.', 'If he finds out, he will stop.'] },
-      { do: 'listen', who: ['anders_holm', 'odile_holm'], at: 'bellmourn', label: 'Watch her try it', lines: [['anders_holm', 'I SAID: A NECK LIKE A SWAN.'], ['odile_holm', 'It is no use, Anders. Once more?'], ['anders_holm', 'A NECK! LIKE A SWAN!'], ['odile_holm', 'Nearly.']] } ],
+      { do: 'meet', who: 'odile_berg', at: 'bellmourn', label: 'Take it to Odile Berg', lines: ['Oh, no. Put it away. Quick, he is coming down the ladder.', 'I hear perfectly well. I sell the plugs. I do not wear them.', 'All day he talks to my back, because he thinks that I cannot hear.', 'If he finds out, he will stop.'] },
+      { do: 'listen', who: ['anders_berg', 'odile_berg'], at: 'bellmourn', label: 'Watch her try it', lines: [['anders_berg', 'I SAID: A NECK LIKE A SWAN.'], ['odile_berg', 'It is no use, Anders. Once more?'], ['anders_berg', 'A NECK! LIKE A SWAN!'], ['odile_berg', 'Nearly.']] } ],
     end: ['A swindle, that trumpet. I have to say everything three times.', 'I do not mind. She seems to like the company.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'Ear Trumpet, Faulty', slot: 'offhand', text: 'There is nothing wrong with it. She has stuffed it with the best felt in the shop.' } },
-    hour: 'After it has snowed. Before it slides again.', after: ['A VOICE LIKE A SLEDGE, I SAID! No. That came out wrong.'], book: 'Odile Holm says that the trumpet is no use at all. He has to say everything three times.' },
+    hour: 'After it has snowed. Before it slides again.', after: ['A VOICE LIKE A SLEDGE, I SAID! No. That came out wrong.'], book: 'Odile Berg says that the trumpet is no use at all. He has to say everything three times.' },
 
   // Somebody pushes corrections to the list of the dead under the barred gate, from the wrong side, and leaves one out because he is an interested party.  Leaves: one spells one's own name, slowly.  A very small ghost story.
   // True: he is dead himself, he kept the register, and one does not correct one's own entry.  Believed: a pedant with too much time.
@@ -202,7 +202,7 @@ export const QUESTS = [
       { do: 'stay', who: 'aldous_pewsey', where: 'gate', sec: 12, label: 'Stand with him while it is read', lines: [['it', 'She reads it slowly. She has underlined the e.'], 'That is it. That is really very', ['it', 'A hat in the snow, and a pencil, freshly sharpened.']] } ],
     end: [['cecily_orrell', 'I have his pencil now. I am almost afraid of it.'], ['cecily_orrell', 'On the back of the sheet he had put: and page 214, when convenient.']],
     pay: { gold: 1, xp: 1.5, thing: { name: 'The Eighteenth Correction', slot: 'amulet', text: 'A single letter, cut out of a page with great care. It is an e.' } },
-    who: 'cecily_orrell', hour: 'While the ink dries. Up here that takes half the night.', book: 'Seventeen people in Phobos have turned over. The eighteenth was the clerk.' },
+    who: 'cecily_orrell', hour: 'While the ink dries. Up here that takes half the night.', after: [['cecily_orrell', 'With a y. I say them under my breath first, now.']], book: 'Seventeen people in Phobos have turned over. The eighteenth was the clerk.' },
 
   // The reader once had breakfast on the list, two pages stuck together, and the people on them have got up.  Leaves: one laughs with one's hand over one's mouth.  A farce with twenty-two dead in it.
   // True: the Bell-Warden has done the same, with quince.  Believed: Cecily is the only one who ever made a mistake here.
@@ -211,7 +211,7 @@ export const QUESTS = [
     yes: 'Read. I will hold them.', no: 'Tell the Warden first.',
     steps: [
       { do: 'hold', who: 'cecily_orrell', sec: 50, of: ['rime_bones', 'snow_blind'], at: 'frozen_ossuary', where: 'far', label: 'Keep them off her while she reads', lines: ['I shall be quick. Each one lies down when he is called.', 'Fourteen! Mr Harker, I have DONE you, do lie down!', 'That is twenty-two. No. There is one under the jam.'] },
-      { do: 'slay', foe: 'snow_blind', name: 'Whoever Is under the Jam', at: 'frozen_ossuary', where: 'far', trait: 'hides', rise: 'Down here. You had your thumb on me.', fall: 'It was plum, then.', label: 'See to the one she could not read' } ],
+      { do: 'slay', foe: 'snow_blind', name: 'Whoever Is under the Jam', at: 'frozen_ossuary', where: 'far', trait: 'runs', rise: 'You had your thumb on me quite long enough. I am off.', fall: 'It was plum, then.', label: 'See to the one she could not read' } ],
     end: ['I have told Ingrith. I thought it was only right.', 'She went quite white, and asked: which jam?', 'Hers was quince.'], home: true,
     pay: { gold: 1.5, xp: 1.5, thing: { name: 'Page Two Hundred and Fourteen', slot: 'offhand', text: 'It comes open with a small sound. Twenty-two people have asked her to eat somewhere else.' } },
     who: 'ingrith_hallow', hour: 'Breakfast. Standing up. Nowhere near the book.', after: ['I take my bread out to the goats now. It is safer.'], book: 'Twenty-two people in Phobos were called a little late. Nobody in Bellmourn will say where the quince is.' },
@@ -219,7 +219,7 @@ export const QUESTS = [
   // A ringer once slept on his feet for a quarter of an hour, and nothing happened; he wants somebody to find that something did.  Leaves: one is asked what one would want to know oneself.  A detective story whose client should not have hired anybody.
   // True: every door in the street stood open that night, and one person went out: his father.  Believed: nothing happened, and so all of it is for nothing.
   { id: 'p_quarter', name: 'Nothing Happened', by: 'corvin_sloane', at: 'bellmourn', need: { done: ['p_change'], lvl: 49 },
-    offer: ['Tie that tighter. I must not be able to let go.', 'I did, once. I slept on my feet, for a quarter of an hour.', 'It was quite still. And nothing happened. I have never told a soul.', 'There must have been something. Would you look? Else what are we doing?'],
+    offer: ['Tie that tighter. I must not be able to let go.', 'I did, once. I slept on my feet, for a quarter of an hour.', 'It was quite still. And nothing happened. I have kept that to myself.', 'There must have been something. Would you look? Else what are we doing?'],
     yes: 'I will look.', no: 'Then be glad.',
     steps: [
       { do: 'follow', label: 'Find out what happened: {n} of {of}', signs: [['h_gate_post', 'The bar on the gate is new. The old one had been lifted off, gently.'], ['v_ink_desk', 'A diary on the sill: this morning every door in the street stood open.'], ['h_notice_board', 'The inn\'s book, that night: nobody came in. It is underlined.'], ['t_gravestone', 'Bruno Sloane, sixty. Went out that night in his nightshirt, and froze.']] },
@@ -249,11 +249,11 @@ export const QUESTS = [
   // A bell founder has secretly cast a small bell for the town's own dead, who never get one, and it has no tongue, because he and the tongue wright do not speak.  Leaves: one good clear note, and it goes on for some time.  A tale of two craftsmen.
   // True: the other one made the tongue in the same week, for the same woman, and had nothing to put it in.  Believed: they quarrel about bells.
   { id: 'p_half', name: 'Half a Bell', by: 'benedikt_greel', at: 'bellmourn', need: { lvl: 48 },
-    offer: ['Sixty bells for Phobos. When one of us goes, there is a sledge and a blanket.', 'So I have cast one for our own. Small. Nobody knows.', 'It has no tongue. Ketil makes those, and Ketil and I do not speak.', 'There may be one lying in the yard where I learnt. Would you look?'],
+    offer: ['Sixty bells for Phobos. For one of us, a sledge and a blanket.', 'I have cast a small one for our own. For Else first. My wife.', 'It has no tongue. Ketil makes those, and Ketil and I do not speak.', 'There may be one lying in the yard where I learnt. Would you look?'],
     yes: 'I will look in the yard.', no: 'Speak to Ketil.',
     steps: [
       { do: 'find', what: 'v_bell_tongues', at: 'bellfounders_yard', where: 'side', as: 'turn', label: 'Look for a small tongue in the yard', lines: ['None of them is small enough. One of them has teeth in it.'] },
-      { do: 'meet', who: 'ketil_rowe', at: 'bellmourn', label: 'Ask Ketil Rowe after all', lines: ['What does he want with a small one?', ['hero', 'It is for the town\'s own. It is for Else.'], 'This drawer. I made it the week she died. I had nothing to put it in.'] },
+      { do: 'meet', who: 'ketil_rowe', at: 'bellmourn', label: 'Ask Ketil Rowe after all', lines: ['What does he want with a small one?', ['hero', 'It is for Else.'], 'This drawer. I made it the week she died.', 'I had nothing to put it in.'] },
       { do: 'stay', who: 'benedikt_greel', at: 'bellmourn', sec: 12, label: 'Stand by when the sixty stop', lines: [['it', 'The sixty stop. A very small bell says one thing.'], ['ketil_rowe', 'That is her.'], 'That is my bell.'] } ],
     end: ['It fits. I never gave him the measure.', 'He still says that it is the tongue.'], home: true,
     pay: { gold: 1, xp: 1.5, thing: { name: 'A Yoke for Two', slot: 'shoulders', text: 'Bell founders carry on the left, tongue wrights on the right. Until last week it had been two yokes.' } },
@@ -267,7 +267,7 @@ export const QUESTS = [
     steps: [
       { do: 'find', what: 'v_mill_sacks', at: 'drownmill', where: 'side', as: 'open', label: 'Look at the sacks for Bellmourn', lines: ['In chalk, on the last one: for my sister. She must not know.'] },
       { do: 'meet', who: 'folk_bess', at: 'herrington_hollow', label: 'Ask Bess the baker about the chalk', lines: ['That is my mother\'s hand. She did the sacks until she died.', 'There was never a coin in the house. We thought it was the heroes.', 'I have an aunt? Does she use caraway? Mother cried at caraway.'] } ],
-    end: ['Her. I told everybody that she was a fool with money.', 'Twenty years I told them. I had it in my apron.', 'Sit. Eat. Heroes eat free.', 'Do not tell anybody.'], home: true,
+    end: ['Her. I told everybody that she was a fool with money.', 'Twenty years I told them. I had it in my apron.', 'Sit. Eat. Heroes eat free.'], home: true,
     pay: { gold: 1.5, xp: 1, thing: { name: 'A Coin from the Flour', slot: 'ring', text: 'Silver. She broke a tooth on the first one, and complained to the miller.' } },
     hour: 'Four in the morning. The ovens like company.', after: ['Caraway or caraway? For you, nothing. Take it before I think.'], book: 'Once a month Bess the baker finds a silver coin in her flour. She has an idea who it is.' },
 
@@ -278,7 +278,8 @@ export const QUESTS = [
     yes: 'I will get you the rest.', no: 'Ask the goats.',
     steps: [
       { do: 'stay', who: 'emil_sauer', sec: 12, label: 'Stand beside Emil Sauer at the change', lines: [['it', 'The bells stop.'], 'Gudrun, I have been meaning to ask you', ['it', 'The bells begin again. From here one can hear him finish.'], 'whether those are your goats on my roof.'] },
-      { do: 'meet', who: 'gudrun_tamm', label: 'Tell her the rest of it', lines: [['hero', 'Your goats are on his roof.'], 'I see.', 'It is a nice hat, though.'] } ],
+      { do: 'meet', who: 'gudrun_tamm', label: 'Tell her the rest of it', lines: [['hero', 'Your goats are on his roof.'], 'I see.', 'It is a nice hat, though.'] },
+      { do: 'wait', places: 1, label: 'Give him time to find a ladder' } ],
     end: ['I have answered. It fits, if one is quick: come up and get them.', 'It took him until Friday to find the ladder.', 'He is still up there. The goats are showing him the view.'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Hat Bought Too Early', slot: 'helm', text: 'Blue, with a feather. A goat has had the feather. He says that it looks better.' } },
     hour: 'Milking. He holds the lantern.', after: ['He has mended the ladder. Nobody asked him to.'], book: 'Emil Sauer and Gudrun Tamm are married. It was done in one breath. He said yes before he was asked.' },
@@ -286,7 +287,7 @@ export const QUESTS = [
   // A guide whom nobody drinks with, because they say that he cut his partner's rope, wants the rope back.  Leaves: silence on a good ledge.  A trial with one exhibit.
   // True: it was cut from below, by the other man, to save him; and he would sooner they went on thinking the worst of him than that of a dead man who gave up.  Believed: he does not remember, or says so.
   { id: 'p_rope', name: 'He Would Like It Back', by: 'arne_lank', at: 'bellmourn', need: { lvl: 48 }, flag: 'rope_below',
-    offer: ['Rope, by the metre. I should like it back.', ['hero', 'Do people come back?'], 'The rope does, mostly.', 'One never did. It has a red thread in it, and my partner on it.', 'They say that I cut it. Would you fetch it? I cannot swear I did not.'],
+    offer: ['Rope, by the metre. I should like it back.', ['hero', 'Do people come back?'], 'The rope does, mostly.', 'One never did. A red thread in it, and my partner on it.', 'They say that I cut it. I cannot remember. Would you look?'],
     yes: 'I will bring you the rope.', no: 'Some things stay lost.',
     steps: [
       { do: 'follow', at: ['mountainside', 'frozen_ossuary'], label: 'Follow the two climbers', signs: [['p_cairn', 'Two cups, set upside down. They had stopped for tea.'], ['v_oss_stay', 'An iron in the rock. The knot on it has held for eight years.'], ['v_oss_rope', 'The rope. A red thread. The end is a clean cut.'], ['t_bone_pile', 'A man at the bottom. The knife is in his own hand.']] } ],
@@ -294,10 +295,10 @@ export const QUESTS = [
     pay: { gold: 1, xp: 1.5, thing: { name: 'Nine Metres, Red Thread', slot: 'legs', text: 'A climbing harness, cut through above the buckle. He had tested the other man\'s knot first.' } },
     hour: 'First light. One sees then what one is holding on to.', after: ['Rope, by the metre. Keep it, if you like.'], book: 'Arne Lank no longer asks for his rope back. In Bellmourn they still say that he cut it. He lets them.' },
 
-  // An innkeeper lets a cellar without bells by the hour, and since Monday it is taken and nobody comes out.  Leaves: ringing ears.  A horror story about good intentions.
+  // An innkeeper lets a cellar without bells by the hour, and for a week now it has been taken and nobody comes out.  Leaves: ringing ears.  A horror story about good intentions.
   // True: people went down there to say something, and did not; what they left unsaid has filled the room.  Believed: a guest is ill, or dead. (Waits for the lair: see the top.)
   { id: 'p_quiet', name: 'The Quiet Room', by: 'rosamund_orpen', at: 'bellmourn', need: { lvl: 50 }, flag: 'quiet_room_open',
-    offer: ['I let a cellar, nine doors down. No bells. A silver an hour.', 'People go there to say things. They come up and have not said them.', 'Since Monday it is taken. The silver lies there, and nobody comes out.', 'I knocked. It did not make a sound. Would you go down?'],
+    offer: ['I let a cellar, nine doors down. No bells. A silver an hour.', 'People go there to say things. They come up and have not said them.', 'It has been taken for a week. The silver lies there. Nobody comes out.', 'I knocked. It did not make a sound. Would you go down?'],
     yes: 'I will see who is in there.', no: 'Nobody, paying? Keep him.',
     steps: [
       { do: 'follow', label: 'Go down behind the nine doors', signs: [['v_lantern', 'The first door. One can still hear the bells, and a cart.'], ['v_lantern', 'The fifth door. One can hear one\'s own boots, and one\'s collar.'], ['v_lantern', 'The ninth door. You say something. It does not arrive.']] },
@@ -316,7 +317,7 @@ export const QUESTS = [
       { do: 'stay', who: 'lotte_quill', sec: 14, label: 'Hold her up under the big bell', lines: [['it', 'The bells stop. All round the square one hears it, very low.'], 'THAT IS ALL RIGHT!', ['it', 'Sixty ropes, and nobody picks one up. One breath. Two.'], ['ingrith_hallow', 'Ring.']] } ],
     end: [['lotte_quill', 'Did I do it wrong? They are all crying.'], ['lotte_quill', 'I got a cake. It is caraway.']],
     pay: { gold: 1, xp: 2, thing: { name: 'That Is All Right', slot: 'offhand', text: 'A copybook. Under the last line somebody with a large hand has written, very small: thank you.' } },
-    who: 'theodora_quill', hour: 'When she is asleep. That is never before nine.', book: 'Once a week Lotte is lifted up and tells them that it is all right. It holds for about a day.' },
+    who: 'theodora_quill', hour: 'When she is asleep. That is never before nine.', after: [['lotte_quill', 'They still say it. I have to go up again on Monday.']], book: 'Once a week Lotte is lifted up and tells them that it is all right. It holds for about a day.' },
 
   // A lady has lived out of her trunks for eleven years because they are leaving on Monday, and wants one of them back that was sold.  Leaves: one hears a small key turn. A terrible one, in good gloves.  A comedy of manners with a scullery in it.
   // True: they locked the maid in when they left, to save the silver, and forgot.  Believed: a snob who cannot admit that she is poor. She is that, too.
@@ -336,7 +337,7 @@ export const QUESTS = [
     offer: ['Would you sit in my box for an hour? I am quite deaf.', 'I have not heard a confession since the second winter.', 'I give everybody three prayers. It seemed about right.', 'But one of them comes every Friday, and weeps. I ought to know.'],
     yes: 'I will sit in the box.', no: 'I have enough of my own.',
     steps: [
-      { do: 'listen', who: ['hedda_rye', 'griselda_rook'], label: 'Hear confession, one breath at a time', lines: [['hedda_rye', 'I loathe caraway, Father. I have always loathed it.'], ['it', 'A man\'s voice: I hit my rope one night, for being heavy.'], ['griselda_rook', 'It was never the bells, Father. It is my ear drops.'], ['griselda_rook', 'The first winter they heard the other one, and five of them went up.'], ['griselda_rook', 'Nobody has gone since. And nobody can hear me say so.']] } ],
+      { do: 'listen', who: ['hedda_rye', 'griselda_stoll'], label: 'Hear confession, one breath at a time', lines: [['hedda_rye', 'I loathe caraway, Father. I have always loathed it.'], ['it', 'A man\'s voice: I skipped one. He had been my landlord.'], ['griselda_stoll', 'It was never the bells, Father. It is my ear drops.'], ['griselda_stoll', 'The first winter they heard the other one, and five of them went up.'], ['griselda_stoll', 'Nobody has gone since. And nobody can hear me say so.']] } ],
     end: ['Well? Is it very bad?', ['hero', 'It is the drops.'], 'The drops? Every evening, thank you. They do me a world of good.', 'So. Three prayers?'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'Both Ears, Every Evening', slot: 'amulet', text: 'A little brown bottle. She writes the labels herself, and presses very hard.' } },
     hour: 'Vespers. I shall not hear anybody coming, but I shall be there.', after: ['She was here again. I gave her four. I had a feeling.'], book: 'The whole town is deaf, and it is not the bells. One person knows, and tells it every Friday to a deaf man.' },
@@ -347,11 +348,11 @@ export const QUESTS = [
     offer: ['"Coming down. Boots too heavy. Put the soup on. H."', '"P.S. It is only a bell. I do not see what the fuss is about."'],
     yes: 'Find out whose soup.', no: 'Stand them by the wall.',
     steps: [
-      { do: 'meet', who: 'griselda_rook', label: 'Ask who is expecting anybody', lines: ['That is Henrik. He went up in the first winter, to see who was ringing.', 'Last year it was his hat. Before that the scarf. Always the same note.', 'He throws off what is heavy. He thinks that it is still that afternoon.', 'This is the last thing he had on. I had better peel something.'] },
+      { do: 'meet', who: 'griselda_stoll', label: 'Ask who is expecting anybody', lines: ['That is Henrik. He went up in the first winter, to see who was ringing.', 'Last year it was his hat. Before that the scarf. Always the same note.', 'He throws off what is heavy. He thinks that it is still that afternoon.', 'This is the last thing he had on. I had better peel something.'] },
       { do: 'wait', places: 2, label: 'Wait. Somebody is coming down' } ],
-    end: [['griselda_rook', 'He went up at fifty. He has come down ninety.'], ['griselda_rook', 'He says that he was gone for one afternoon. He talks and talks.'], ['griselda_rook', 'I take my own drops. It would not have been fair otherwise.'], ['griselda_rook', 'So I sit there, and watch him say it.']],
+    end: [['griselda_stoll', 'He went up at fifty. He has come down ninety.'], ['griselda_stoll', 'He says that he was gone for one afternoon. He talks and talks.'], ['griselda_stoll', 'I take my own drops. It would not have been fair otherwise.'], ['griselda_stoll', 'So I sit there, and watch him say it.']],
     pay: { gold: 1.5, xp: 1.5, thing: { name: 'Too Heavy to Come Home In', slot: 'boots', text: 'They walked down by themselves. He came after them in his socks, and asked what there was.' } },
-    who: 'griselda_rook', hour: 'Evenings. He talks, and I look out of the window.', book: 'Henrik Rook came down for his supper. His wife has not heard a word of it. She says that he looks well.' },
+    who: 'griselda_stoll', hour: 'Evenings. He talks, and I look out of the window.', after: [['griselda_stoll', 'I think he is telling me about the view. He does this with his arm.']], book: 'Henrik Stoll came down for his supper. His wife has not heard a word of it. She says that he looks well.' },
 
   // An old woman in a hat with cherries on it waits for the sledge that is to take her south, to her sister.  Leaves: one puts down one's spoon. The hardest choice of the book.  A departure.
   // True: there is no south. When bread is short the old ones have themselves driven to the ice, and everybody has always known it, and nobody has ever said so.  Believed, or agreed: she is going on a journey.
@@ -390,7 +391,7 @@ export const QUESTS = [
       { do: 'letter', from: 'The Clerk of Drawers, under remarks', hand: 'neat', on: [['it', 'In the desk lie a pillow, aired, and his book.']], text: 'Drawer three hundred and twelve. A quiet tenant. Comes in cold, goes out by the front. I have changed the pillow each time. I asked once how it is done, and was told: one gets up. I have tried this. I have tried it every morning for two hundred years. I do not grudge it. It is only that one would like to have been shown.' } ],
     end: [['it', 'You write it in for him, under remarks. Discharged.']],
     pay: { gold: 1, xp: 1, thing: { name: 'One Pillow, Hardly Used', slot: 'shoulders', text: 'Down, in a clean slip. He changed it every time you left.' } },
-    who: 'signe_frost', hour: 'When I have unloaded. There is nobody to sign for them now.', book: 'The drawers of the ossuary no longer add up. One of them is empty, and so is the chair at the desk.' },
+    who: 'signe_frost', hour: 'When I have unloaded. There is nobody to sign for them now.', after: [['it', 'The ticket is still on its nail. The ink has faded.']], book: 'The drawers of the ossuary no longer add up. One of them is empty, and so is the chair at the desk.' },
 
   // A woman of sixty-eight combs the hair of a husband of twenty-four every Sunday, and wants him carried out to her fire so that he can catch up.  Leaves: quite still. One of the three best.  A love story in one evening.
   // True: out by the fire he will grow old, and then go; she knows it, she has brought no more wood than for that.  Believed: she wants to say goodbye.
@@ -407,12 +408,12 @@ export const QUESTS = [
   // The night watchman reads to the dead because they lie awake, and the book breaks off with the captain on a cliff.  Leaves: one sleeps well.  A bedtime story for four thousand.
   // True: whoever wrote it is lying on the top shelf, and has been listening.  Believed: nobody knows how it goes on.
   { id: 'p_captain', name: 'What Became of the Captain', by: 'ebbe_lund', at: 'frozen_ossuary',
-    offer: ['Do not slam that. They have only just settled.', 'They lie awake, so I read to them. One chapter a night.', 'But the book breaks off, with the captain on a cliff. I make it up now.', 'I have run dry, and they are knocking. Would you bring me three things?'],
+    offer: ['Do not slam that. They have only just settled.', 'They lie awake, so I read to them. One chapter a night.', 'But the book breaks off, with the captain on a cliff. I invent.', 'I have run dry, and they are knocking. Could you find me something?'],
     yes: 'I will see what lies about.', no: 'Let him fall off.',
     steps: [
       { do: 'find', what: 'v_oss_bundle', n: 3, as: 'take', label: 'Find something for the story: {n} of {of}', lines: ['A boot, the left. It has been danced in.', 'A spoon with a bite out of it.', 'A door. Only the door.'] },
       { do: 'stay', who: 'ebbe_lund', where: 'gate', sec: 15, label: 'Listen to tonight\'s chapter', lines: ['So he had one boot, and nothing to eat but the spoon.', 'And there on the cliff stood a door.', ['it', 'The knocking has stopped. All along the shelves they are listening.'], 'He opened it. It was the kitchen at home. Good night.'] } ],
-    end: ['They knocked until morning. That is how they clap.', 'All but one, top shelf. So I had a look at his ticket.', 'He wrote it. He says that it was meant to be a window.'],
+    end: ['Listen to them knock. That is how they clap.', 'All but one, top shelf. Let me have a look at his ticket.', 'He wrote it. He says that it was meant to be a window.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Volume Forty, Unfinished', slot: 'offhand', text: 'It breaks off in the middle of a sentence. On the page after that somebody has breathed: window.' } },
     hour: 'After the last chapter. They will not let me go before.', after: ['It is a window now. He knocks as loudly as anybody.'], book: 'The captain got home, through a window. By demand, he has set out again.' },
 
@@ -426,7 +427,7 @@ export const QUESTS = [
       { do: 'find', what: 'p_flowers', where: 'end', as: 'lay', label: 'Lay them in her hand', lines: ['There is a ring on it. There is one on the man beside her.'], then: [['it', 'His place card says: best man.']] } ],
     end: [['hero', 'She had them in her hand.'], ['it', 'It is true, as far as it goes.']],
     pay: { gold: 1, xp: 1, thing: { name: 'Never Past the Gate', slot: 'boots', text: 'Good boots, polished for the day. The soles are like new.' } },
-    who: 'ebbe_lund', hour: 'After I have shut the gate. I sit with the groom. He is no trouble.', book: 'Casimir is still standing at the gate with his hand held out. He has been told that she had them.' },
+    who: 'ebbe_lund', hour: 'After I have shut the gate. I sit with the groom. He is no trouble.', after: [['it', 'The flowers are gone. He holds his hand as if they were not.']], book: 'Casimir is still standing at the gate with his hand held out. He has been told that she had them.' },
 
   // In there a breath freezes and the last word stays in it; a man wants his wife's, whom he left on the step while he saw to the mule.  Leaves: one looks where one puts one's feet, and thinks of somebody.  A love story of three words.
   // True: it is what she said to him every day of his life, and what she died of.  Believed: it will be something for him to keep.
@@ -464,7 +465,7 @@ export const QUESTS = [
       { do: 'find', what: 't_urn', where: 'end', as: 'turn', label: 'Turn her round, so that she can see', lines: ['The cloud has gone. One sees as far as Bellmourn.'] } ],
     end: [['it', 'He sits beside her, out of the wind, with his hat in his hand.'], ['it', 'You sign the book for them. View excellent.']],
     pay: { gold: 1.5, xp: 1.5, thing: { name: 'Heavier Than When We Married', slot: 'shoulders', text: 'A carrying frame with one strap worn through. He had padded it on her side.' } },
-    who: 'arne_lank', hour: 'Whenever somebody signs out at the bottom. I check the book.', book: 'Mr and Mrs Rudge are at the top, out of the wind. In the book at the bottom it says: view excellent.' },
+    who: 'arne_lank', hour: 'Whenever somebody signs out at the bottom. I check the book.', after: [['it', 'Somebody has written underneath: they seem very happy.']], book: 'Mr and Mrs Rudge are at the top, out of the wind. In the book at the bottom it says: view excellent.' },
 
   // Two ladies who were each the first on the Summit thirty years ago have spoken of nothing else since, and want the flag.  Leaves: one drinks one's tea.  A comedy of rank.
   // True: a porter was there before either, to put the kettle on, and they left him to pack up.  Believed: one of them is lying.
@@ -479,12 +480,13 @@ export const QUESTS = [
 
   // A coachman whose great-grandfather was told to wait at the back door of a palace would like to be allowed to go home.  Leaves: one is happy, and does a sum in one's head.  A fairy tale with an inheritance.
   // True: she only went back for her bag, ninety years ago, and she takes him for the one who waited. He lets her.  Believed: nobody is coming.
-  { id: 'p_wait', name: 'They Said to Wait', by: 'lorenz_pohl', at: 'everfrost_palace',
+  { id: 'p_wait', name: 'Two Horses, Back Door', by: 'lorenz_pohl', at: 'everfrost_palace',
     offer: ['My great-grandfather was told to wait. Back door, two horses.', 'Nobody said for how long.', 'Four of us have sat on this box. I would like to go home.', 'Somebody in a grey cloak. Would you see if she is coming?'],
     yes: 'I will see if she is coming.', no: 'A little longer.',
     steps: [
       { do: 'hold', who: 'minna_voigt', where: 'far', sec: 40, label: 'Stay with her until her feet wake up', lines: ['I only went back for my bag. Is the coach still there?', 'Are they still at the waltz? They will not have missed me.', 'There. That is the left foot.'] },
-      { do: 'lead', who: 'minna_voigt', where: 'far', to: 'gate', label: 'Bring Minna Voigt to the back door', lines: { up: 'He said midnight. Is it past?', on: ['Do not tell him that I nearly stayed.', 'He has a crooked nose. You will like him.'], fear: 'I have given NOTICE!', out: 'You waited.' } } ],
+      { do: 'lead', who: 'minna_voigt', where: 'far', to: 'gate', label: 'Bring Minna Voigt to the back door', lines: { up: 'He said midnight. Is it past?', on: ['Do not tell him that I nearly stayed.', 'He has a crooked nose. You will like him.'], fear: 'I have given NOTICE!', out: 'You waited.' } },
+      { do: 'wait', places: 1, label: 'Let them drive' } ],
     end: ['I have his nose. So I said: yes.', 'By the bridge she was very old. She never let go of my sleeve.', 'We got there a little after midnight.'],
     pay: { gold: 1.5, xp: 1.5, thing: { name: 'Grey Gloves, for Travelling', slot: 'gloves', text: 'A maid\'s, hardly worn. She had been saving them.' } },
     hour: 'Midnight. It runs in the family.', after: ['I still sit up here sometimes. It is only a bench now.'], book: 'Lorenz Pohl has taken the horses out. His son wants to be a baker.' },
@@ -507,11 +509,11 @@ export const QUESTS = [
     offer: ['On the collar it says: Bo.', 'It has sat a hollow into the snow.', 'It does not turn round when one speaks to it.'],
     yes: 'Come along, then.', no: 'Leave it sitting.',
     steps: [
-      { do: 'lead', who: 'bo', where: 'gate', to: 'end', label: 'Go up the pass with Bo', lines: { up: [['it', 'It looks round once, to see whether this is allowed.']], on: [['it', 'It has stopped. It has smelt a glove.'], ['it', 'It is walking faster.']], fear: [['it', 'It does not bark. It has learnt that here.']], out: [['it', 'It has sat down in front of the broken snow, and waits.']] } },
+      { do: 'lead', who: 'bo', where: 'gate', to: 'end', label: 'Go up the pass with Bo', lines: { up: [['it', 'It looks round once, to see whether this is allowed.']], on: [['it', 'It has stopped. It has smelt a glove.'], ['it', 'It is walking faster.']], fear: 'It does not bark. It has learnt that here.', out: [['it', 'It has sat down in front of the broken snow, and waits.']] } },
       { do: 'stay', who: 'alwin_spratt', where: 'end', sec: 14, label: 'See who is sitting in the snow', lines: [['it', 'A small old man, hand over his mouth. He looks up at the mountain.'], 'Bo.', ['it', 'It has not heard. It is deaf. It comes from Bellmourn.'], ['it', 'But it has seen him.']] } ],
-    end: [['alwin_spratt', 'I called the whole morning. It has never heard a word of mine.'], ['alwin_spratt', 'I knew that. One calls all the same.']],
+    end: [['alwin_spratt', 'I called the whole morning. It has never once heard me.'], ['alwin_spratt', 'I knew that. One calls all the same.']],
     pay: { gold: 1.5, xp: 1.5, thing: { name: 'The Whistle He Dropped', slot: 'amulet', text: 'He had whistled first. When that did no good he raised his voice.' } },
-    who: 'alwin_spratt', hour: 'Feeding time. I shall not call. Look out of the window.', book: 'Bo and Alwin Spratt live at the foot of the pass. When supper is ready, he waves.' },
+    who: 'alwin_spratt', hour: 'Feeding time. I shall not call. Keep an eye on the gate.', after: [['it', 'It looks at your hands now, and not at the mountain.']], book: 'Bo and Alwin Spratt live at the foot of the pass. When supper is ready, he waves.' },
 
   // A woman has brought nineteen slates to a monastery where nobody may speak, one from her son for every Easter, and wants somebody to read them to her.  Leaves: one would give anything to be nineteen slates earlier. One of the three best.  A tale about not being able to read.
   // True: on the first one stands: please come and fetch me.  Believed: he is well. (She says it to people. She does not say that she believes it.)
@@ -521,7 +523,7 @@ export const QUESTS = [
     steps: [
       { do: 'find', what: 'v_oss_board', n: 3, where: 'gate', as: 'read', label: 'Read the slates: {n} of {of}', lines: ['The first. A child\'s letters. "Please come and fetch me."', 'The tenth. He writes well by now. "I am still here."', 'This Easter. "I suppose that you cannot read."'], then: ['Well? Is he well?', ['hero', 'He would like to come home.']] },
       { do: 'lead', who: 'peter_lamm', where: 'far', to: 'gate', label: 'Bring Peter Lamm to the gate', lines: { up: '"Is it Easter?"', on: ['"Is she very old?"', '"I had this one ready."'], fear: '"BEHIND YOU."', out: [['it', 'He wipes the slate clean, and gives it to her.']] } } ],
-    end: ['He has quite a deep voice. I was listening for a small one.', 'I am learning to read. He says not to start with the slates.'],
+    end: ['He has quite a deep voice. I was listening for a small one.', 'I shall learn to read now. He says not to start with the slates.'],
     pay: { gold: 1.5, xp: 2, thing: { name: 'I Am Still Here', slot: 'offhand', text: 'A slate, wiped nineteen times. One can still read every one.' } },
     hour: 'Easter. I always keep that free.', after: ['We have got as far as M. He says it is for milk.'], book: 'Peter Lamm is home. Nineteen slates hang in the kitchen with their faces to the wall.' },
 ];

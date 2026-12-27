@@ -98,13 +98,13 @@ export const QUESTS = [
     pay: { gold: 1, xp: 1, thing: { name: 'A Boiled Sweet', slot: 'amulet', text: 'Peppermint, and a little handbag. It lasts for as long as one does not complain.' } },
     hour: 'The small hours. I am up with the wheel in any case.', after: ['She says that you have lost weight. She has known you for an hour.'], book: 'Mother Ennet is on the road to Phobos, to lie down in a grave that she has paid for. She has packed for a week.' },
 
-  // An old winchman asks somebody to hold a chain for a moment, goes round the corner, and does not come back.  Leaves: a cold hand on the neck.  A ghost story without a ghost.
+  // An old winchman asks somebody to hold a chain for a moment, and then stands there and does nothing at all.  Leaves: a cold hand on the neck.  A ghost story without a ghost.
   // True: there is nobody under the bell. He left a lad on a chain like that, in Phobos, and has to know how long a person holds on.  Believed: a bell is about to fall on somebody.  Goes on in c_moment.
   { id: 'c_pin', name: 'Take Hold of This', by: 'wynn_hallard', at: 'bellfounders_yard',
     offer: ['You have hands. Good. Take hold of this chain.', 'There is a bell on the end of it, and a man under the bell.', 'The pin has dropped out. I will get another.', 'It will only be a moment.'],
     yes: 'I have got it.', no: 'Find somebody stronger.',
     steps: [
-      { do: 'hold', what: 'v_bell_hung', where: 'gate', sec: 60, label: 'Hold the chain. Only a moment', lines: [['it', 'He goes round the corner. He does not hurry.'], ['it', 'One can see one of his boots. It does not move.'], ['it', 'He has been standing there the whole time. He was watching your hands.']],
+      { do: 'hold', what: 'v_bell_hung', where: 'gate', sec: 60, label: 'Hold the chain. Only a moment', lines: [['it', 'He looks about him for a pin. He does not hurry.'], ['it', 'He has stopped looking. He is only standing there.'], ['it', 'He never looked for it. He was watching your hands the whole time.']],
         then: ['You did not let go.', ['hero', 'You said a moment.'], 'There is nobody under it. I had to see how long a person holds.', 'I left a lad on a chain once. In Phobos. Only for a moment.'] },
       { do: 'take', what: 'a winch pin', n: 1, rate: .3, label: 'A pin that fits a winch in Phobos', on: ['They cast the pins for it here. One of these will have it on him.'] } ],
     end: ['That is it. I could find the hole for it in the dark.', 'All these years I have told myself that he let go.', 'I will go on ahead. I am slow.'],
@@ -118,7 +118,7 @@ export const QUESTS = [
     yes: 'I will lie down.', no: 'I would mind.',
     steps: [
       { do: 'stay', who: 'ysolt_fane', where: 'gate', sec: 16, label: 'Lie down where she saw you dead', lines: [['ysolt_fane', 'In mine, please. It was this coat.'], ['ysolt_fane', 'Arms out. Rather more as if you had fallen.'], ['hero', 'The coat is too small for me.'], ['ysolt_fane', 'Yes. I was hoping that you would not say so.']] },
-      { do: 'slay', foe: 'breath_thief', name: 'The One Sent to Fetch Her', title: 'punctual', where: 'side', with: 'rime_bones:3', trait: 'hides', rise: 'Do not get up.', fall: 'But it was the right coat.', label: 'Get up. Somebody has come for the coat' } ],
+      { do: 'slay', foe: 'breath_thief', name: 'The One Sent to Fetch Her', title: 'punctual', where: 'gate', with: 'rime_bones:3', trait: 'grows', rise: 'Do not get up. I collect whatever lies down.', fall: 'But it was the right coat.', label: 'Get up. Somebody has come for the coat' } ],
     end: ['It was me. I have seen it every night since I was six.', 'You looked like somebody who could get up again.', 'Now I cannot see a thing. What is for supper? Do not say.'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Ring, Seen Too Early', slot: 'ring', text: 'She saw you wearing it years ago and never knew where you had it from. So she has given it to you.' } },
     hour: 'Breakfast. I have never yet been surprised at breakfast.', after: ['Good morning! I had no idea that it would be you.', 'Somebody came round that corner just now. I was astonished.'], book: 'Ysolt Fane walks into doors. She has never been so happy.' },

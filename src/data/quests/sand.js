@@ -33,7 +33,7 @@ export const PEOPLE = {
   // ---- the man who was sent
   directly: { name: 'Directly', job: 'Sent by somebody', look: 'old servant, thin and very upright, white gloves gone grey, a cushion under one arm, a small lunch tied up with string, a folded paper in the breast pocket; he dusts a thing before he sits on it', k: 'old', act: ['stand', 'peer2'],
     say: ['Forgive me. You would not happen to be waiting for somebody?', 'It was only to be the hour. One is so sorry to be late.'], model: 'folk_perrin' },
-  sentry_lowe: { name: 'Sentry Lowe', job: 'Has not been relieved', look: 'dead soldier in a kettle helmet, hoarfrost on the brim, at attention more from habit than from muscle', k: 'guard', act: ['stand'],
+  sentry_lowe: { name: 'Sentry Lowe', job: 'Has not been relieved', look: 'dead soldier in a kettle helmet, candle wax on the brim, at attention more from habit than from muscle', k: 'guard', act: ['stand'],
     say: ['Nobody passes. Nobody has tried.', 'I could do with a sit.'], model: 'folk_gorm' },
   // ---- from the sand, and met elsewhere
   micah_trestle: { name: 'Micah Trestle', job: 'Lays tables', look: 'big shy man of forty with a folding table on his back like a shell, a napkin over one shoulder; he combs his beard before he speaks', k: 'worker', act: ['sit', 'despair'],
@@ -156,13 +156,13 @@ export const QUESTS = [
   // A man who hires out shade wants back a parasol that was hired for an afternoon, forty years ago.  Leaves: silence.  A farce that walks into a tragedy and takes its hat off.
   // True: she has held it over her son ever since, who is set in amber with half a word in his mouth and a tooth in his back; the sun would let him out, and he would live for one breath.  Believed: an old woman owes a greedy man money.
   // Both ends counted it has 25 lines, of which one hears 18 or 19: the second end is a scene and could not be shorter.
-  // The block with the boy in it wants building, as a set piece of the Amber Wastes, and she beside it (col_winnow); until then she stands there alone with her parasol.
+  // The block with the boy in it (col_winnow) wants building, as a set piece near the way in to the Amber Wastes, and she beside it; until then a block of ice stands in for it.
   { id: 's_parasol', name: 'Forty Years of Shade', by: 'basil_noon', at: 'sunscorch_oasis', need: { lvl: 26 },
     offer: ['You are standing in two coppers of shade. Go on, I am not counting.', 'A woman took one of my parasols to the Amber. For the afternoon.', 'That was forty years ago. With interest, she owes me the town.', 'Fetch the parasol. For the town I can wait.'],
     yes: 'I will fetch the parasol.', no: 'Let her keep it.',
     steps: [
-      { do: 'meet', who: 'ada_winnow', at: 'amber_wastes', where: 'way', label: 'Find the parasol, in the Amber Wastes', lines: [['ada_winnow', 'Not there. You are letting the sun on him.'], ['it', 'In the amber stands a boy, arms out, his mouth wide open.'], ['ada_winnow', 'He is nineteen. He has been nineteen for forty years.'], ['ada_winnow', 'He was shouting to me. The word is Mother, or it is Move.']] },
-      { do: 'hold', who: 'ada_winnow', sec: 45, label: 'Hold the shade over him until evening', lines: [['ada_winnow', 'Take the pole. The sun has gone round.'], ['ada_winnow', 'Keep their hammers off him!'], ['ada_winnow', 'There. That is another day.']] },
+      { do: 'meet', who: 'ada_winnow', at: 'amber_wastes', where: 'gate', label: 'Find the parasol, in the Amber Wastes', lines: [['ada_winnow', 'Not there. You are letting the sun on him.'], ['it', 'In the amber stands a boy, arms out, his mouth wide open.'], ['ada_winnow', 'He is nineteen. He has been nineteen for forty years.'], ['ada_winnow', 'He was shouting to me. The word is Mother, or it is Move.']] },
+      { do: 'hold', what: 'p_ice_b', where: 'gate', sec: 45, label: 'Hold the shade over him until evening', lines: [['ada_winnow', 'Take the pole. The sun has gone round.'], ['ada_winnow', 'Keep their hammers off him!'], ['ada_winnow', 'There. That is another day.']] },
       { do: 'choose', title: 'She is seventy. The sun is not.', lines: [['ada_winnow', 'My arms are going. I have until spring, perhaps.'], ['ada_winnow', 'If he comes out he has one breath. I have seen his back.']], opts: [
         { name: 'Keep the shade up', line: 'He stays nineteen. Somebody will have to hold it after her.', usual: true, flag: 'amber_kept', say: [['ada_winnow', 'Then I shall not know which word it was.'], ['ada_winnow', 'Well. I have got used to both.']] },
         { name: 'Take it down', line: 'He will finish the word. There will not be many more.', flag: 'amber_down', say: [['it', 'It runs off him like honey, and he draws his breath.'], ['col_winnow', 'Move!'], ['col_winnow', 'Did she get away? There was a woman here.'], ['ada_winnow', 'She did. She is quite safe.']], end: ['She brought it back herself. I charged her for the afternoon.', 'One copper. She had it ready.'], hour: 'Afternoons. My arms are free.', book: 'Ada Winnow has moved, as she was told. She lives by the second well now, and sits in the sun.' } ] } ],
@@ -248,19 +248,19 @@ export const QUESTS = [
     pay: { gold: 1, xp: 1, thing: { name: 'For the Bread', slot: 'ring', text: 'A goblin tooth, left on a plate by somebody who had eaten the bread. It was the only thing that they had on them.' } },
     flag: 'table_north', hour: 'Evenings. I always cook for one too many.', after: ['She has moved the pepper over, so that I can sit.'], book: 'There is a second stool behind the spices in Herrington Hollow. Now and then the well there gets a table, and is quieter for it.' },
 
-  // On an old barracks wall stands a sentry box with a cushion in it. Whoever sits down is taken for somebody else.  Leaves: one has met a gentleman, and is worried about him.  A comedy of errands; the first of three.
+  // Beside a stair that was sealed from the inside stands a sentry box with a cushion in it. Whoever sits down is taken for somebody else.  Leaves: one has met a gentleman, and is worried about him.  A comedy of errands; the first of three.
   // True: he was sent to relieve one man for one hour, lost the street, and relieves everybody he meets instead; a dead sentry can go at last.  Believed: a mad old man with a card.
   // For the last land: this is the first person in the game who says what the hero is climbing towards, and nobody can know it: "You are sitting. Then it is you."
-  { id: 's_directly', name: 'Back Directly', by: { thing: 'v_barr_sentrybox', where: 'side', line: 'A sentry box with a cushion in it, and a card: back directly.' }, at: 'abandoned_barracks', need: { lvl: 6 },
+  { id: 's_directly', name: 'Back Directly', by: { thing: 'v_barr_sentrybox', where: 'side', line: 'A sentry box with a cushion in it, and a card: back directly.' }, at: 'sealed_sanctuary', need: { lvl: 6 },
     offer: ['The cushion has been dusted. Beside it is a lunch, tied up with string.'],
     yes: 'Sit down and wait.', no: 'Walk on.',
     steps: [
       { do: 'stay', who: 'directly', where: 'side', sec: 22, label: 'Sit on the cushion', lines: [['directly', 'You are sitting. Then it is you. I have come to relieve you.'], ['hero', 'I only sat down.'], ['directly', 'Ah. It is never the gentleman. One always hopes.'], ['directly', 'They wrote to him: my man will be with you, Directly. That is me.'], ['directly', 'I am to sit for him an hour. The street has rubbed off.']] },
-      { do: 'find', what: 'v_barr_roster', where: 'way', as: 'read', label: 'Put him on the roster', on: [['directly', 'A sentry here will not be relieved. One is not on the roster.']], lines: ['Under relief it says nothing. It says so for every night since the war.'], then: [['hero', 'I have written you in.']] },
+      { do: 'find', what: 'v_barr_roster', where: 'way', as: 'read', label: 'Put him on the roster', on: [['directly', 'A sentry here will not be relieved. One is not on the roster.']], lines: ['Under relief it says nothing. It says so since the door was sealed.'], then: [['hero', 'I have written you in.']] },
       { do: 'listen', who: ['sentry_lowe', 'directly'], where: 'way', label: 'See the sentry relieved', lines: [['sentry_lowe', 'Who goes there?'], ['directly', 'Your relief. If it is convenient.'], ['sentry_lowe', 'So I can go?'], ['sentry_lowe', 'There was something that I was going to do.']], then: [['it', 'He goes six steps, sits down, and is a good belt and some bones.']] } ],
     end: [['directly', 'I stood his hour, and swept out the box.'], ['directly', 'There is always somebody waiting. It is only never the right one.']],
     pay: { gold: 1, xp: 1, thing: { name: 'A Whistle, Never Blown', slot: 'amulet', text: 'He was to blow it if his relief did not come. He had not liked to make a fuss.' } },
-    flag: 'directly_sent', who: 'directly', hour: 'One hour. It is what I was engaged for.', after: [['it', 'The cushion has gone. The box has been swept.']], book: 'The sentry in the Barracks has been relieved. The man who did it is still looking for the right address.' },
+    flag: 'directly_sent', who: 'directly', hour: 'One hour. It is what I was engaged for.', after: [['it', 'The cushion has gone. The box has been swept.']], book: 'The sentry on the Black Stair has been relieved. The man who did it is still looking for the right address.' },
 
   // An astronomer has drawn everywhere the hero has walked, and it is very nearly a goose.  Leaves: one looks up, on the way home.  A quarrel between two old scholars, and then something else.
   // True: it is a hand, and it is waving; at whoever is looking; and in thirty years nothing up there has ever waved at him.  Believed: it is a joke about a goose.
@@ -347,7 +347,7 @@ export const QUESTS = [
     offer: ['...and six. Quickly. I have until the next one.', 'Somebody has to count. I have never dared to see what happens otherwise.', '...and seven. I have not slept since the spring.', 'Can you count?'],
     yes: 'I can count.', no: 'Not today.',
     steps: [
-      { do: 'hold', who: 'perkin_dozen', sec: 45, where: 'way', label: 'Count for him while he sleeps', lines: ['...and eight. Yours. Not so loud.', 'Mm. Carry one. Mm.', 'What? Where are we?'], then: [['hero', 'I lost it when they came.'], ['it', 'The ring went out under the glass without you. Every time.']] },
+      { do: 'hold', what: 'h_sacks', sec: 45, where: 'gate', label: 'Count for him while he sleeps', lines: [['perkin_dozen', '...and eight. Yours. Not so loud.'], ['perkin_dozen', 'Mm. Carry one. Mm.'], ['perkin_dozen', 'What? Where are we?']], then: [['hero', 'I lost it when they came.'], ['it', 'The ring went out under the glass without you. Every time.']] },
       { do: 'choose', title: 'He wants the number', lines: [['perkin_dozen', 'The number. Quick, the next one is coming.']], opts: [
         { name: 'Say a number', line: 'He goes on counting. He will not sleep again.', usual: true, flag: 'perkin_counts', say: [['perkin_dozen', 'That is one more than I should have said. You are good.'], ['perkin_dozen', '...and thirty.']] },
         { name: 'It went on by itself', line: 'He can stop. He could have stopped long ago.', flag: 'perkin_told', say: [['perkin_dozen', 'By itself.'], ['perkin_dozen', 'The whole time?'], ['perkin_dozen', 'Then what was I for?']], end: ['I lay down and listened. It was doing very well without me.', 'I count birds now. There are none. It is restful.'], hour: 'Whenever you like. But I shall not count it.', book: 'Perkin Dozen sleeps nine hours. When he wakes he goes and looks at it, as one looks in on a child.' } ] } ],

@@ -11,12 +11,15 @@ export class Actor {
   }
   /** What the hands do. */
   turnTo(act) { const R = this.body?.rig; this.now = act; if (!R) return; const c = POSES[act] ? act : null; if (!c || act === 'stand') return R.stop(.4); if (!R.playing(c)) R.play(c, { fade: .35, speed: rnd(.92, 1.06), at: Math.random() * (R.clips[c]?.dur || 1) }); }
+  /** Is not to be seen for a while: somebody else is wearing them (steps.js: duel). */
+  hide(on = true) { this.hidden = on; if (this.body) this.body.root.visible = !on; }
   /** Goes after the hero from now on, or stays where they are. */
   follow(on = true) { this.with = on; this.turnTo('stand'); this.hx = this.hz = null; }
   update(dt) {
-    const b = this.body, G = this.G, h = G.hero; if (!b) return; const s = b.st, dx = h.x - this.x, dz = h.z - this.z, d = hyp(dx, dz) || .01; let vx = 0, vz = 0, face = null; this.greet -= dt;
+    const b = this.body, G = this.G, h = G.hero; if (!b || this.hidden) { if (b) b.root.visible = false; return; } const s = b.st, dx = h.x - this.x, dz = h.z - this.z, d = hyp(dx, dz) || .01; let vx = 0, vz = 0, face = null; this.greet -= dt;
     if (this.with) {
       if (d > 15) { const p = G.nav.free(h.x - Math.sin(h.yaw) * 5, h.z - Math.cos(h.yaw) * 5, 4) || h; this.x = p.x; this.z = p.z; } else if (d > (this.going ? 1.9 : 2.8)) { this.going = true; const o = this.o ||= { x: 0, z: 0 }; if (G.nav.clear(this.x, this.z, h.x, h.z) || !G.field) { o.x = dx / d; o.z = dz / d; } else G.nav.down(G.field, this.x, this.z, o); const v = Math.min(h.speed * 1.08, 1.2 + (d - 1.5) * 1.6); vx = o.x * v; vz = o.z * v; } else { this.going = false; face = Math.atan2(dx, dz); }
+    } else if (this.goes) { const q = this.goes, ex = q.x - this.x, ez = q.z - this.z, l = hyp(ex, ez); if (l < .3) this.goes = null; else { const o = this.o ||= { x: 0, z: 0 }; if (G.nav.clear(this.x, this.z, q.x, q.z)) { o.x = ex / l; o.z = ez / l; } else { q.f ||= G.nav.field(q.x, q.z); G.nav.down(q.f, this.x, this.z, o); } const v = Math.min(1.7, .4 + l); vx = o.x * v; vz = o.z * v; if (this.now !== 'stand') this.turnTo('stand'); }
     } else if (d < 1.0 && !this.set) { vx = -dx / d * 1.6 + dz / d * .5; vz = -dz / d * 1.6 - dx / d * .5; } else { face = this.Q.talk?.cast?.has(this.id) && d < 9 ? Math.atan2(dx, dz) : this.faces ? Math.atan2(this.faces.x - this.x, this.faces.z - this.z) : this.hy; if (!this.held && (this.wait -= dt) < 0 && this.act.length) { this.i = (this.i + 1) % this.act.length; this.wait = rnd(7, 15); this.turnTo(this.act[this.i]); } }
     const e = 1 - Math.exp(-8 * dt); this.vx += (vx - this.vx) * e; this.vz += (vz - this.vz) * e; const sp = hyp(this.vx, this.vz); if (sp > .04) G.nav.move(this, this.vx * dt, this.vz * dt); if (sp > .4) face = Math.atan2(this.vx, this.vz); if (face !== null) this.yaw += wrap(face - this.yaw) * (1 - Math.exp(-6 * dt)); s.look = d < 6.5 && !h.dead && !/kneel|pray2/.test(this.now || '') ? Math.atan2(dx, dz) : null; s.x = this.x; s.z = this.z; s.yaw = this.yaw; s.vx = this.vx; s.vz = this.vz; b.update(dt);
   }

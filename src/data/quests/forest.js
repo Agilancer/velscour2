@@ -178,7 +178,7 @@ export const QUESTS = [
   // ================================================================================ the Fungal Grotto: what can be done there today
   // Two sisters have quarrelled for sixty years, and since Friday one of them agrees.  Leaves: one laughs aloud at a gravestone.  A comedy about a death.
   // Believed: something has got into Constance and must come out.  True: it is all that still holds her up. She may be pleasant for years, or be herself for as long as a kettle takes.  Who disagrees about it: everybody who has ever sat beside a bed.
-  { id: 'f_agree', name: 'My Sister Agrees With Me', by: 'prudence_ott', at: 'fungal_grotto',
+  { id: 'f_agree', name: 'My Sister Agrees', by: 'prudence_ott', at: 'fungal_grotto',
     offer: ['My sister has been agreeing with me since Friday.', ['constance_ott', 'Quite right, dear.'], 'Sixty years of no. This morning I told her the moon was cheese.', 'Something has got in at her ear. Find it. Or get me one too.'],
     yes: 'Let me see the ear.', no: 'She seems content.',
     steps: [

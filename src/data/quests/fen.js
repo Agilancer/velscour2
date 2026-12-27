@@ -35,7 +35,7 @@ export const PEOPLE = {
   florian_tuck: { name: 'Florian Tuck', job: 'Holds doors', k: 'old', look: 'man of seventy-seven, very upright, in the jacket of a page, let out three times; one hand always on some door', model: 'folk_zebulon',
     say: ['Mind the step. I have my foot against it.', 'It is no trouble. I am standing here anyway.'] },
   // ---- on the road
-  dinah_crane: { name: 'Dinah Crane', job: 'From Low Mercy', k: 'worker', look: 'woman of forty, barefoot, raw red hands, a coil of rope worn like a shawl', model: 'folk_maeve',
+  dinah_crane: { name: 'Dinah Crane', job: 'From Low Mercy', k: 'worker', look: 'woman of forty, barefoot, raw red hands, a coil of rope worn like a shawl', model: 'folk_marta',
     say: ['Somebody has tied that very badly.', 'I sleep well. I always ask people whether they do.'] },
   keziah_stork: { name: 'Keziah Stork', job: 'Laundress', k: 'worker', look: 'woman of fifty-five built like a barn door, the left arm bare and red, the right sleeve pinned up with a clothes peg', model: 'folk_bess',
     say: ['I can do most things with the one. Not clapping.', 'Give me that shirt. No, now.'] },
@@ -101,9 +101,8 @@ export const QUESTS = [
     yes: 'I will put it out.', no: 'Not tonight.',
     steps: [
       { do: 'follow', at: 'sunken_village', label: 'Find her house in Low Mercy', signs: [['h_signpost', 'Mercy Street. There is moss on it, and a heron.'], ['t_arch_door', 'A red door, locked twice. She did the door.'], ['v_mill_dish', 'A saucer on the step. She did the cat.'], ['v_mill_house', 'The shutters are hooked. There is no light behind them.']] },
-      { do: 'find', what: 'v_barr_lantern', where: 'side', as: 'take', label: 'Find the lamp', lines: ['On the table a lamp. Beside it a hat, put down for a moment.'], then: [['hero', 'It is cold.'], ['it', 'The window that is lit is the one next door.']] },
-      { do: 'give', at: 'stiltwick', who: 'maren_lamplight', what: 'the lamp', label: 'Take Maren Lamplight her lamp', lines: ['It is heavy. It is full.', 'Then it was out.'] } ],
-    end: ['So that is Peg Furlong\'s window. Twelve years, over Peg Furlong.', 'He will have stood there up to the knee and said: that woman.', 'He had a lovely way of saying it.'],
+      { do: 'find', what: 'v_barr_lantern', where: 'side', as: 'take', label: 'Find the lamp', lines: ['On the table a lamp. Beside it a hat, put down for a moment.'], then: [['hero', 'It is cold.'], ['it', 'The window that is lit is the one next door.']] } ],
+    end: ['It is heavy. It is full.', 'Then it was out.', 'So that is Peg Furlong\'s window. Twelve years, over Peg Furlong.', 'He will have stood there up to the knee and said: that woman.', 'He had a lovely way of saying it.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'A Full Lamp', slot: 'offhand', text: 'Trimmed, wiped, and turned down for the night. She had done everything, and then she said one thing more.' } },
     hour: 'From midnight. I have got used to being awake.', after: ['Door, shutters, cat, lamp. I did all four.'],
     book: 'Maren Lamplight sleeps with her face to the wall now. She has sent Peg Furlong a bill for the oil.' },
@@ -128,9 +127,9 @@ export const QUESTS = [
     yes: 'Turn round.', no: 'I have no stamps.',
     steps: [
       { do: 'letter', from: 'The label on a parcel', hand: 'neat', text: 'To Miss Aud Penny, wherever she has got to. From her father. This side up. Across it, in red ink: Refused. And under that in pencil, one below the other, in the same hand as the red: Keep. Keep. Keep. Keep. There are fourteen of them.' },
-      { do: 'meet', who: 'postmistress_aud', label: 'Ask at the counter who writes: keep', lines: ['Next. If it is about the parcel, the parcel stays where it is.', 'He went off when I was nine. He was going to send for me.', 'Then one morning he is on the counter with string round him. He sent himself.', ['hero', 'He does not know that it is you.'], 'He has never asked. He says: thank you, miss.'] },
+      { do: 'meet', who: 'postmistress_aud', label: 'Ask at the counter who writes: keep', lines: ['Next. If it is about the parcel, the parcel stays where it is.', 'He went off when I was nine. He was going to send for me.', 'One morning he is on the counter with string round him. He sent himself.', ['hero', 'He does not know that it is you.'], 'He has never asked. He says: thank you, miss.'] },
       { do: 'find', what: 'v_barr_desk', as: 'turn', label: 'Turn the brass plate on the counter round', lines: ['It was facing the wall. A. Penny, Postmistress.'] } ],
-    end: ['It says Penny. I said to her: what a coincidence.', 'She put down the soup, came round the counter, and stamped me. Delivered.', 'She has not said a word yet. She used the good ink.'],
+    end: ['It says Penny. I said to her: what a coincidence.', 'She put down the soup, came round the counter, and stamped me. Delivered.', 'She has not said a word yet. She used the good ink.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'A Stamp: Refused', slot: 'ring', text: 'It prints very clearly. She gave it away, and said that she had only ever needed it the once.' } },
     hour: 'Between the posts. I am used to standing.', after: ['I am allowed behind the counter now. This side up.'],
     book: 'Septimus Penny was fourteen years in the post. The distance was four yards.' },
@@ -244,7 +243,7 @@ export const QUESTS = [
     offer: [['wat_dibble', 'Six feet, and dry. Put your hand down. Dry! One could cry.'], ['wat_dibble', 'I dig for Mourncross, down in the Fen. I am here on my holidays.'], ['wat_dibble', 'Nobody has died in my parish for eleven years. One gets out of practice.'], ['wat_dibble', 'You have so many here. Might I do one?']],
     yes: 'I will find you one.', no: 'They are all taken.',
     steps: [
-      { do: 'slay', foe: 'grave_lord', name: 'Sir Aubrey, Never Laid Straight', rise: 'They put me in on my side.', fall: 'A little deeper, if you would.', trait: 'polite', where: 'far', label: 'Find somebody who wants doing again' },
+      { do: 'slay', foe: 'tomb_shield', name: 'Sir Aubrey, Never Laid Straight', rise: 'They put me in on my side.', fall: 'A little deeper, if you would.', trait: 'hides', where: 'far', label: 'Find somebody who wants doing again' },
       { do: 'hold', who: 'wat_dibble', where: 'far', sec: 40, label: 'Keep them off him while he digs', lines: ['No hurry. It is the corners that people notice.', 'It stays where one puts it! The earth! It just stays!', 'There. Good night, sir. That was a pleasure.'] } ],
     end: [['wat_dibble', 'I keep four hundred ready at home. I bail them out every morning.'], ['wat_dibble', 'One is for my wife. Every evening she asks: is it dry yet?'], ['wat_dibble', 'I tell her: not quite. It is the driest hole in the Fen.']],
     pay: { gold: 1, xp: 1, thing: { name: 'A Twist of Dry Earth', slot: 'offhand', text: 'He weighed out two papers of it, like tea. The other one is for his wife, to look at.' } },
@@ -261,8 +260,8 @@ export const QUESTS = [
       { do: 'find', at: ['flooded_crypts', 'charnel_vaults'], what: 'v_ink_stack', where: 'side', n: 3, as: 'read', label: 'Look in the harvest rolls: {n} of {of}', lines: ['Barley: sixty loads. One man given. He had only just moved here.', 'Barley: seventy loads. One man given, as last year.', 'Barley: ninety loads. One given. We no longer write down who.'], then: [['it', 'There are fifty-eight rolls. It was never once a bad year.']] },
       { do: 'meet', at: 'forsaken_wilds', who: 'peat_man', where: 'side', label: 'Go back to the man in the peat', lines: ['There you are. I had not gone anywhere.'] },
       { do: 'choose', title: 'Was it a good year?', opts: [
-        { name: 'It was a good year.', line: 'It is true. It is all that he asked.', usual: true, say: ['Was it? Then that is all right.', 'They were very nice about it. They gave me supper.'] },
-        { name: 'Good. So they did it again.', line: 'There were fifty-seven more.', flag: 'n_told_peat', say: ['Again?', 'But I said yes. So that it would be done with.'],
+        { name: 'It was a good year.', line: 'It is true. It is all that he asked.', usual: true, say: [['peat_man', 'Was it? Then that is all right.'], ['peat_man', 'They were very nice about it. They gave me supper.']] },
+        { name: 'Good. So they did it again.', line: 'There were fifty-seven more.', flag: 'n_told_peat', say: [['peat_man', 'Again?'], ['peat_man', 'But I said yes. So that it would be done with.']],
           steps: [{ do: 'lead', who: 'peat_man', to: 'gate', label: 'Walk with him as far as the gate', lines: { up: 'Which way do they lie? I am no weight. I have been dried.', on: ['Each of them will think that it was only him.'], fear: 'Do not mind me. I have had mine.', out: 'I can find it from here. It is downhill, and wet.' } }],
           end: [['peat_man', 'I shall begin with the last. They did not even write him down.']], hour: 'Winter nights. There are a good many of us to sit up.', book: 'A brown man goes through the bogs of the Fen at night, from one to the next, and sits with each of them for a while.' } ] } ],
     end: [['it', 'He has pulled the turf up to his chin. He is smiling.']],
@@ -307,7 +306,7 @@ export const QUESTS = [
       { do: 'choose', title: 'It says what she has', lines: [['it', 'On the back: women lie on the far side, behind the wall.']], opts: [
         { name: 'Put it back', line: 'She gets the bed. Nobody will treat her.', usual: true, say: ['It is a good bed. One can hear him complain.'] },
         { name: 'Hand it in', line: 'She will be looked after, behind the wall.', say: ['So you can read.', 'They say the wall is very nice.'], end: ['Tell him to pull up the blanket. I cannot reach.'], hour: 'Any time. They have taken my knitting.', book: 'Dorcas knocks on the wall every evening, twice. He knocks once. He was never quick.' } ] } ],
-    end: ['Tell him to pull up the blanket. He will not hear it from me.'],
+    end: ['Tell him to pull up the blanket. He will not hear it from me.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'Left Sock, Unfinished', slot: 'boots', text: 'She has been on the heel for eleven years. While it is not done, he cannot very well go.' } },
     hour: 'Nights. One of us is always awake.', after: ['He asked who you were. I said: the weather.'],
     book: 'There are two in the window now. Neither is getting any better.' },

@@ -3,6 +3,8 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+/** A real graphics card draws where there is one (Windows: ANGLE on Direct3D 11); GL=soft: the processor draws, as in a container in the cloud. */
+const GL = process.platform === 'win32' && process.env.GL !== 'soft' ? ['--use-angle=d3d11', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 exports.ROOT = ROOT;
 exports.OUT = path.join(__dirname, 'out');
 fs.mkdirSync(exports.OUT, { recursive: true });
@@ -15,7 +17,7 @@ exports.serve = () => new Promise((ok) => {
 });
 exports.open = async (opts = {}) => {
   const srv = await exports.serve();
-  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+  const b = await chromium.launch({ args: [...GL, '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const cx = await b.newContext({ viewport: opts.viewport || { width: 1280, height: 720 }, deviceScaleFactor: opts.dpr || 1, hasTouch: !!opts.touch, isMobile: !!opts.touch });
   const page = await cx.newPage(), errors = [];
   page.on('pageerror', (e) => { errors.push(String(e.stack || e)); console.log('PAGE ERROR', String(e.stack || e).slice(0, 600)); });

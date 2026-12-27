@@ -28,6 +28,7 @@ export class Score {
   lead(k, t, f, v, beat) {
     const c = this.A.ac; if (k === 'glass') { this.sine(t, f * 2, .085 * v, 3.4); this.sine(t, f * 5.43, .022 * v, 1.6); this.sine(t, f * 2.006, .06 * v, 3.8); }
     else if (k === 'box') { this.sine(t, f * 2, .11 * v, 1.5); this.sine(t, f * 8.1, .028 * v, .35); if (Math.random() < .3) this.sine(t + beat * .5, f * 2 * .985, .07 * v, 1.2); }
+    else if (k === 'tubes') { const n = Math.floor(R(1, 3.4)); for (let j = 0; j < n; j++) { const at = t + j * beat * .5, w = v * (1 - j * .28), g = f * 2 * (j ? st([3, 7, -5][j - 1] || 0) : 1); for (const [m, a, l] of [[1, .085, 3.0], [2.76, .034, 1.5], [5.40, .016, .8], [1.004, .045, 3.3]]) this.sine(at, g * m, a * w, l); this.puff(at, g * 4.4, 14, .13 * w, .035); } }                 // bronze tubes on a frame, struck with a wooden mallet: two or three, falling
     else if (k === 'bones') { this.puff(t, f * 5, 26, .75 * v, .09); this.puff(t + .055, f * 7.4, 30, .45 * v, .06); this.sine(t, f * 2, .05 * v, .18, 0, 'triangle'); }
     else if (k === 'lyre') { this.puff(t, f * 6, 8, .16 * v, .03); this.sine(t, f * 2, .10 * v, 1.9, 0, 'triangle'); this.sine(t, f * 4.01, .035 * v, .9); this.sine(t, f * 1.005, .05 * v, 1.3); if (Math.random() < .4) this.sine(t + beat * .5, f * 3, .05 * v, 1.2, 0, 'triangle'); }                                              // gut strings on a frame of bone
     else if (k === 'flute') {                                                    // a wing bone with four holes; more breath in it than note

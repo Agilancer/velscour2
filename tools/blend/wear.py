@@ -5,7 +5,7 @@ from folk import *
 from flesh import *
 
 
-def garb(T, at, stuff, trunk=None, arms=None, legs=None, wide=1., deep=1., folds=.010, cell=.0065, tris=2600, seed=1, hollow=.06, soft=.022, extra=None, fine=.0035, wall=.011, sides='LR', legsides='LR', rest=(1., 1.), dark=(.030, .024, .022), hem_=None):
+def garb(T, at, stuff, trunk=None, arms=None, legs=None, wide=1., deep=1., folds=.010, cell=.0065, tris=2600, seed=1, hollow=.06, soft=.022, extra=None, fine=.0035, wall=.011, sides='LR', legsides='LR', rest=(1., 1.), dark=(.030, .024, .022), hem_=None, crease=.85):
     """A garment in one piece. trunk: (chest, waist, hips) how much wider than somebody thin (metres), or None; arms: (shoulder, elbow, cuff) radius; legs: (hip, knee, cuff) radius; rest: how much of the lower arm and of the lower leg it covers. Gives back (points, triangles) for what lies on it."""
     C = Clay(cell); q = Frame(at, wide, deep); k = q.k; g = np.random.default_rng(seed); ends, J = [], []
     if trunk:
@@ -17,7 +17,7 @@ def garb(T, at, stuff, trunk=None, arms=None, legs=None, wide=1., deep=1., folds
     if extra: extra(C, q)
     def rough(V, N):
         n = nz(V * [1, .55, 1], 9, seed); h = folds * (.55 * n - .9 * np.abs(nz(V * [1, .7, 1], 6.5, seed + 3)) + .35)
-        for p, d, r in J: t = (V - p) @ d; w = np.exp(-(np.linalg.norm(V - p, axis=1) / (r * 1.7)) ** 2); h += folds * .85 * w * np.sin(t * 105 + 5 * nz(V, 6, seed + 5)) * np.clip(.5 + .9 * nz(V, 5.5, seed + 6), 0, 1.2)
+        for p, d, r in J: t = (V - p) @ d; w = np.exp(-(np.linalg.norm(V - p, axis=1) / (r * 1.7)) ** 2); h += folds * crease * w * np.sin(t * 105 + 5 * nz(V, 6, seed + 5)) * np.clip(.5 + .9 * nz(V, 5.5, seed + 6), 0, 1.2)
         return h + fine * nz(V, 38, seed + 7, 2)
     V, F, n = C.skin(rough); v, f = fewer(V, F, tris); T.add((v, f, None), stuff, bone='*', fine=(V, n), W=C.weights(v, soft)); T.P[-1]['full'] = (V, F)
     for X, d, r in ends: T.spot(X - d * (hollow * .9), r * .84, dark, 1., .98, X - d * .012); T.spot(X, r * 1.25, (.075, .058, .046), .45, .95)
@@ -64,8 +64,9 @@ def shoe(T, at, q, stuff='boots', tall=.20, r=.052, toe=.055, long=.225, out_=.1
     if open_: C.egg(g(0, y + toe * .22, long * 1.02), np.array([.034 * wide, toe * .22, .050]) * k, I, .006, -1)
     n = lambda V, N: .0022 * nz(V, 26, seed) - .0030 * np.exp(-(((V - g(0, 0, long * .50)) @ f + .012 * nz(V, 9, seed)) / .006) ** 2) * (V[:, 1] > y + .02) - .0022 * np.exp(-(((V - g(0, 0, long * .40)) @ f) / .005) ** 2) * (V[:, 1] > y + .02) - .0026 * np.exp(-((V[:, 1] - y - .062) / .004) ** 2) * ((V - g(0, 0, .02)) @ f < 0) + .0010 * nz(V, 70, seed + 1, 2)
     V, F, N = C.skin(n); v, fc = fewer(V, F, tris); T.add((v, fc, None), stuff, bone='*', fine=(V, N), W=C.weights(v, .014)); T.P[-1]['full'] = (V, F); T.spot(top - d * .066 * k, r * .80 * k, (.030, .024, .022), 1, .98, top - d * .012 * k)
-    a = np.linspace(0, TAU, 19)[:-1]; W = lambda t: (.040 + .010 * math.sin(max(0, math.cos(t)) * 1.5)) * wide; b_ = (long * 1.0 + .070) / 2; L = [(math.sin(t) * W(t) * 1.01 * (1 - .14 * max(0, -math.cos(t))), long - b_ + math.cos(t) * b_) for t in a]; V = np.array([g(u, z, w) for z in (0, .013) for u, w in L] + [g(0, 0, long * .44), g(0, .013, long * .44)]); m = 18; F = [t for i in range(m) for j in [(i + 1) % m] for t in ((i, j, i + m), (j, j + m, i + m), (2 * m, j, i), (2 * m + 1, i + m, j + m))]; F = np.array(F); c = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]); F = F if c @ (V[0] - V[2 * m]) > 0 else F[:, ::-1]; V[:, 1] += heel * k - .004
-    T.add((V, F, None), sole, bone='foot' + q); T.add(board(g(0, heel * .5 + .003, -.060), g(0, heel * .5 + .003, .004), .062 * wide * k, (heel + .006) * k, T.g, UP, 0, 0), sole, bone='foot' + q); T.spot(g(0, 0, .0), .07 * k, (.085, .062, .045), .8, .95, g(0, 0, long * .9)); return v, fc
+    # the sole reaches back under the heel: a block that stands behind it hangs in the air
+    a = np.linspace(0, TAU, 19)[:-1]; W = lambda t: (.040 + .010 * math.sin(max(0, math.cos(t)) * 1.5)) * wide; mid, half_ = (long - .074) / 2, (long + .074) / 2; L = [(math.sin(t) * W(t) * 1.01, mid + math.cos(t) * half_) for t in a]; V = np.array([g(u, z, w) for z in (0, .013) for u, w in L] + [g(0, 0, mid), g(0, .013, mid)]); m = 18; F = [t for i in range(m) for j in [(i + 1) % m] for t in ((i, j, i + m), (j, j + m, i + m), (2 * m, j, i), (2 * m + 1, i + m, j + m))]; F = np.array(F); c = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]); F = F if c @ (V[0] - V[2 * m]) > 0 else F[:, ::-1]; V[:, 1] += heel * k - .004
+    T.add((V, F, None), sole, bone='foot' + q); T.add(board(g(0, heel * .5 + .002, -.069), g(0, heel * .5 + .002, .004), .066 * wide * k, heel * k + .003, T.g, UP, 0, 0), sole, bone='foot' + q); T.spot(g(0, 0, .0), .07 * k, (.085, .062, .045), .8, .95, g(0, 0, long * .9)); return v, fc
 
 
 def strawhand(T, at, q, k=1., grip=None, n=5, l=.15, stuff='straw', loose=14):

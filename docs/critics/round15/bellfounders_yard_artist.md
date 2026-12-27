@@ -1,0 +1,108 @@
+# Round 15, The Bellfounder's Yard: the character artist
+
+### slag_man: 7.5 REJECT
+Works: the one huge slag arm against the bare thin one, and the glowing ladle held far out, are read at 60 pixels from every side; the running seam down the arm is a real idea.
+1. [must] left foot, standing and in every step of the walk: the slag foot is a smooth round disc with a stem, lathed, dark and clean: from the game camera and in the walk it is a sink plunger → break the outline into an uneven spill (three or four tongues of different length, the longest forward), give it the lumpy surface and the verdigris of the arm, let the slag climb the shin to the knee in runs, and flatten the disc to a third of its height.
+2. [must] throat and left side of the head: the skin ends in ragged saw-teeth in front of the slag, with a black star-shaped hole in the middle of the neck and a strip of pale skin standing alone → close the neck (bridge the open edge into the slag, or push a collar of crust 3 cm over it) and paint the seam scorched black-red.
+3. [must] right shoulder: a pink cap lies over the upper arm with its own free edge, and an open hole gapes under it at the armpit → weld the cap to arm and chest, share the weights between shoulder and upper arm over 8 cm, paint it in the skin's own colour, not in pink.
+4. [should] top of the slag shoulder: the paint is drawn out into long smooth streaks between the spikes while the arm beside it is lumpy → project the arm's paint from above on that patch, and give it the same relief.
+5. [should] apron from the side: the front flap is dragged out between the thighs into a blurred, smeared fan → give the flap its own strip of paint and hang it from the belt, not from both thighs.
+6. [should] the two shoulder spikes are flat leaves, all the same shape: seen from behind they are cat's ears → make them broken crust, three sizes, square in section, one snapped off.
+
+### rung_man: 6.5 REJECT
+Works: a man growing out of the crown of a walking bell is the best idea of the land, and the outline says it at once, standing, walking and dying.
+1. [must] the collar round his waist: a pale pink ring with a dozen equal, round, dark red dots at equal distances. At phone size it is the loudest thing on him and it is a cake frill → no ring and no dots: let the bronze run up onto the belly in uneven tongues, skin blistered and burnt black where it touches, blood in three or four runs of different length down the bell, the longest to its middle.
+2. [must] waist: he is not cast in, he stands in a hole that is too wide; from the game camera one looks past him on both sides into a black bell → close the crown up to the skin (fill the ring, sink it 4 cm into the belly), and keep the belly loop on the bell's bone so that the gap cannot open when he bends.
+3. [must] face: eyes are four black pen strokes each, the mouth is a soft black smudge under the nose, the jaw hangs apart as a second chin, and the two yellow strips beside the cheeks are dog's ears → cut real sockets and a real mouth (dark because deep), stitches as short raised thread that crosses the closed lid, jaw joined at the cheek with torn skin, and the strips either gone or grown out of the ears as run bronze.
+4. [should] broken foot of the bell: the hole has straight, stepped edges and no thickness, it looks cut out of paper → give the edge 4 cm of metal, bright on the break, and round the steps into a crack that runs up.
+5. [should] skin: head, shoulders and back glow cream-white from above, brighter than anything else in the yard → darken the upper faces by a quarter, soot on skull and shoulders, green runs of verdigris on the forearms where he leans on the bell.
+6. [should] the hammer's head is a smooth club of red-brown with a yellow tip, neither wood, bone nor bronze → decide: a bronze clapper with a flat of bright metal where it strikes.
+
+### eleventh_harper: 6.5 REJECT
+Works: the harp is the outline, tall and green, and nobody else in the land has it; ropes coming out of the back and red strings among brown ones are right.
+1. [must] skirt, all sides: the lower half is the same weave dragged sideways into long smears, there is a black tear in it, and pale blue-grey panels stick out behind it like another garment → new projection for the skirt (down the cloth, not round it), inside of the cloth = outside times .4, and the panels sewn into the skirt or taken away.
+2. [must] skirt in walk and run: it is tied to the two legs, folds in at the knee like a wrung cloth, and the skin of the knee comes through as a pink spot → weight it to the hips and to its own chain of bones, legs at most .3 below the knee, and push the legs in by 3 cm under the cloth.
+3. [must] seen from the front by the game camera she is one brown lump: hair, sleeves, rope, dress and strings have one value → the dress a third darker, face and hands a little paler than now, hair nearly black, so that head, two hands and harp are four things.
+4. [should] the ropes that leave her elbow and back are pipes bent at sharp corners, from above a coat hanger → at least 10 segments on each bend, let them sag, and fray the ends.
+5. [should] jaw piece at the foot of the harp: near white and smooth, plastic beside the rest → yellow-grey bone, brown in the hollows, old blood round the teeth.
+6. [should] small bells and amber beads crowd the neck of the harp in front of her eyes → keep two, move the rest to the far end, so that the face is seen.
+
+### hung_clapper: 7 REJECT
+Works: a bell that runs on two human hands with hair hanging between them: funny for half a second and then not at all; the hands are good, the tipped blow at 0.55 s shows the whole man and is excellent.
+1. [must] the feet on the crown: two short stubs with a knob and a fork, no toes, no heel, no sole; near they are corks or giraffes' heads, and from the front game camera they are two pale ovals in a green dome, that is, the eyes of a frog → real feet half as large again, soles up, toes spread and black, ankles crossed and wired to one another so that they are one shape and never a pair of eyes; paint them grey-blue, no longer the brightest thing on him.
+2. [must] crown bars: bent bars with four hard corners which stand on the bell without a joint; the red flesh between them ends in slabs with straight edges → rounds of 10 segments, a bead of metal at each foot, flesh swollen over the bars in place of the slabs.
+3. [should] from the game camera one sees bell and one dark hand, no man: skin and hair go down to black → lift arms and back of the head by a quarter, and tear the broken side of the rim 20 cm higher so that ribs and face are seen from above.
+4. [should] hair: a row of stiff black spikes of one length, a comb → a dozen strands of three lengths, stuck together in wet clumps, two of them over the face.
+5. [should] chains at rest lie half inside the metal of the bell → lift them 3 cm off the wall, one eye-bolt with a rust run at each root.
+
+### lost_wax: 7 REJECT
+Works: the outline is the most original of the land: sprues as branches, a pouring cup for a crown, nails through her, arms that drip; sinking and rising hands first is splendid.
+1. [must] trunk: dark brown, blotched, dry and with vertical furrows: it is bark, and with the branches above it every phone will say "tree" → wax: the pale yellow-grey of the arms down to the floor, long smooth runs that overlap, a warm light through the thin edges, roughness .35 to .45 with a skin of dust only on top faces; brown only where soot got into the runs.
+2. [must] foot, from the game camera: a ring of grey-brown boulders, darker than she is, the base of a pewter figure → a flat pool: no lump over 4 cm, a thin bright rim, colour as the trunk, one or two tongues that run ahead.
+3. [must] when she strikes (0.64 to 0.94 s) and is hurt, the pool vanishes under the floor and the trunk ends in a clean straight cut → keep the pool on its own bone at floor height, whatever the hips do.
+4. [should] pouring cup: closed by a flat lid, blue-grey or black according to the light, a tin → sink the surface 6 cm, make it wax with a skin and a wick of blood in the middle, rim uneven.
+5. [should] the drips along the arms all have one length and one distance, a comb → three lengths, thicker towards the elbow, two of them grown together.
+6. [should] the meat between the ribs is one flat red with white bars → darker towards the inside, wet, and the ribs in the colour of the wax.
+
+### tongue_cutter: 6.5 REJECT
+Works: bent double behind tongs as long as himself, thin arms, a wide brown back; the tongs with something in their beak are read at once.
+1. [must] both boots: the heel is a loose black block which hangs 2 to 3 cm under the boot with daylight between them, in the stand from three sides → close it: move the block up into the sole, one bone for both, and set the heel down on the floor.
+2. [must] apron: at the hip it is brown-red colour painted onto the trousers with a ragged edge, in the middle a real flap which fans out in smears, and between them a hard step → one piece of leather, cut from the belt to over the knee with a thickness of 1 cm, trousers clean beneath it, its own paint, stiff.
+3. [must] hood and mantle: two smooth balls grown into one another, evenly rust-brown with soft round spots: a mushroom, and from the game camera that is all there is of him → folds that start at the throat, a seam over the skull, a torn hem that lies on the shoulders, and a stiff leather of one dark colour with scorched edges in place of the spots.
+4. [must] tongues on chest and belt: flat strips in pure loud red, all alike: neckties → rounded, thick at the root, grey-violet and brown for the old ones, one single fresh one that is wet and red.
+5. [should] face: a pale oval set flat into the hood, with a square of wire standing before the mouth without touching anything → push the hood's edge 2 cm forward over the brow so that it throws a shadow, and bend the gag round the jaw to the straps.
+6. [should] what the tongs hold stands up from them pale and pointed, from above a lit candle → lay it down over the beak, limp, dark red, dripping.
+
+### wire_hound: 8 APPROVE
+Works: cracked loam on a wire cage with a small bell where the heart was: material, reason and outline all say the same thing; the empty waist, the wire tail and the long jaw hold from every side and at phone size, and it is a dog in the walk, the leap and the fall.
+1. [should] front legs, from the front: the upper leg is a clay lump that stands beside the chest without anything holding it → two loops of wire from the cage through the head of each shoulder, and clay smeared over half the joint.
+2. [should] paws: smooth oval pebbles, all four alike, with claws stuck into the front → press them flat, toes out of bent wire ends, clay left on one or two paws only.
+3. [should] entrails in the waist: one smooth glossy red sausage → two or three loops of different thickness, dark brown-red, one of them pulled through the mesh and dried.
+4. [should] ears as long as the skull: with the head down it is a hare for a moment → shorten by a third, one bent over.
+5. [should] wire collar and ear wires near: square bars with hard corners → 6 sides and a twist, as the legs already have it.
+
+### cope_bearer: 7 REJECT
+Works: the half mould on the bent back is an outline nobody else has; the clap (0.80 to 1.17 s) and the lying down under it (1.16 to 1.50 s) are the best deed of the land; the back is heavy and readable from behind.
+1. [must] the shell stands on nothing: of the two rods in his shoulders one runs to the edge, the other ends free in the air before the dark inside, near and from the game camera; in the lying blow and in rising the rod points past the shell → lead both rods 5 cm into the wall, give each a socket of loam and an iron plate where it enters, and hang rods and shell on one bone.
+2. [must] the bone letters on the back can be read on a phone, and they read PAT PAT → a founder's inscription as a mould has it: sunk, running all round between two bands, mirror-written, dark in the grooves; or no letters at all.
+3. [must] three skulls: near white, brighter than anything else in the yard, one model three times at the same height and distance → sink them into the loam to the cheekbones, yellow-grey with clay in the sockets, two of them only prints (hollow faces), one turned on its side.
+4. [must] head: the skull-cap is cut off above the brow with a see-through dark slit all round, the jaw is a bare hoop that hangs below the mouth, and there is a black hole in the crease of the hump → close brow to cap with a band of torn scalp, bring the jaw up 3 cm with skin at both corners of the mouth, close the hole in the hump.
+5. [should] below the knee: a stack of black rings, a stick, a black foot; the heaviest man of the land stands on wire → calves half as thick again, brown-black burnt skin in place of black, rings of three sizes sunk in the flesh.
+6. [should] shell and trousers: the shell's cracks are round cobbles, paving stones; the trousers a blurred yellow fur; the blood on the rim is a rectangle → straw and hair in the loam, cracks that start at the iron bands; coarse cloth caked with clay from the knees up; the stain with a ragged edge that follows the slope.
+
+### toll_keeper: 7 REJECT
+Works: the wheel of eleven bells and an empty hook behind a thin upright old man is a guardian's outline and tells the whole joke; gold run from shut eyes; bells for shoulders; the ruin under the fallen wheel is a fine last picture.
+1. [must] hem of the skirt: dark splinters and bits of rope hang in the air beside both knees, up to 15 cm from the nearest strand, in the stand from three sides and in the walk → every fray must start on a strand: delete what has no root, and shape the ends out of the strand itself.
+2. [must] bells on the wheel: they point outwards from the rim like funnels, no strap, no pin, some with daylight between bell and wheel → a yoke and a bolt for each, and let them hang (their own weight, mouth down, swinging); then one also sees that he has stopped when they stop. The empty twelfth place stays a hook, in dark iron, no longer in sealing-wax red.
+3. [must] skirt: even stripes of bright red and pale cream from belt to knee: a circus tent, and the most colourful thing in the land → one dark colour for two thirds of the strands (oxblood nearly black), rope in dirty brown, three or four strands only in bright red and wet, different lengths, thicker towards the front.
+4. [must] in his own room he is not the subject: pale brown in the yellow haze of the spilt gold, darker than the pool behind him and duller than the hero's fur → put his light on him (a cold rim from behind-left, the hall's haze a third thinner within 6 m of him), and make the gold in eyes and hammer glow a little.
+5. [should] boots: the same loose heel blocks as on another man of the yard → close them against the sole. The beard: flat leaves with a hard edge → strands of run wax that hang from the chin and stick to the chest; the red and white strip under it is a necktie, make it a real tongue, or leave it out.
+6. [should] when he hauls and counts, the ripple in the air is laid over his own body and stirs man and wheel into a brown whirl → start it a metre and a half in front of him, a third as strong.
+
+### rooms: 7 REJECT
+Works: every room is a sentence (a man weighed against a bell, eleven rope ends with hands still on them, graves with a bell on a string, the dial with the twelfth place); green metal against warm light on black is a land of its own; walls, copper copings and the roofs behind them close the picture on all sides.
+1. [must] kneelers, furnace, pits, twelfth and every room with the gutter wall: the poured gold is one flat pale lemon yellow with straight, cut edges: paper stuck on the picture, and on the wall a neon tube. It is the brightest thing in most rooms → a hot core only in the middle (pale), then orange, then dark red towards the rim, a grey-black skin with cracks that drifts on it, a rounded uneven edge of cooled metal 3 to 5 cm wide; shift the glow from lemon to forge orange and halve its halo.
+2. [must] twelfth: the spill lies straight behind the place where the guardian rises, and its haze lies over him; beside it a smooth grey boulder covers the dial's rim, and slabs of plaster stand round the bell with edges like cut card → move the spill two metres to the side or let it cool to embers when he rises, the heap off the dial, the slabs broken with thickness, straw and lath in the break.
+3. [must] kneelers: eight times the same body in the same pose at the same distance, square to the camera; it reads as copied, not as cast → three poses, one with the head broken off, one fallen over, one mould still half closed, one pallet empty with the print of the knees; turn each by 10 to 25 degrees.
+4. [should] tuning, waxroom, scales, kneelers: the floor of broken slabs has black joints of the same strength everywhere and is as light as the people on it; feet and small things sink in → joints a third weaker, slabs a fifth darker, wear and dust along the way people walked.
+5. [should] most rooms: one thing at the top, two or three splashes in the empty middle, all of the same red from edge to edge → thick pools nearly black in the middle, drag marks that lead from the blood to the thing that did it.
+6. [should] tuning, scales, waxroom, gate: the standing lanterns throw a wide pool of light, but their glass is grey and dead → light the glass and the inside of the hood.
+
+### props: 6.5 REJECT
+Works: gate, hung, frame, big, scale, pit, furnace, ore, ropes, grave, grave_b, barrow, pigs, pots, core, dial, tongues, wall_brick, wall_kiln, post_pier, post_flue and post_derrick are built things with a foot, a weight and a use, and stand up beside what the game has. The ones below fail.
+1. [must] split, ladle, twelfth, wall_channel, launder and the pouring thread on pit: the gold as said under rooms; on split and pit it runs in straight pieces with corners, on wall_channel it falls as a bent bright wire with a gap in it → round, sagging streams that thicken where they land, a splash and a crust at the foot, no gap.
+2. [must] bench: a tub half as wide as the table, with a shining yellow rim, pink-red liquid with a white star in its middle, and smooth red pods sticking out over the edge: a bowl of peppers → tub two thirds as large, rim dull and stained, liquid nearly black-red with one narrow highlight (mend the shading at the centre point), five or six real tongues, limp over the edge; dull the tuning forks.
+3. [must] waxrack: under the hanging bodies lie pale flat pieces with straight edges, the middle one is a mere triangle, because the floor swallows the rest → raise the drips 2 cm, thicken the middle, round the rim, one mound per body, with a drip hanging above each.
+4. [must] kneel_b: a smooth black man with two shining white eyes under a dark hood: a famous helmet, and the opposite of what the room tells → eyes as holes with one thread of gold run out, skin of bronze with casting seams, sprues and patches of clay still stuck to it.
+5. [must] scrap: curved green pieces with yellow edges in a little heap: from the game camera a cabbage, and it lies in five rooms → pieces of a bell one can recognise: a piece of rim with the bead, a crown with two loops, breaks thick (4 cm), grey-gold only on the freshest one.
+6. [should] vat: a flat white lid with a stain and a skull printed on it → skin with wrinkles towards the rim, the face and one hand half out of it. wall_moulds, wall_scaffold: the boards are pale, blurred and ribbed like tin → sharper wood grain, darker by a quarter. wall_brick: the pale arch stones stand off the wall like teeth → the brick's own dirt on them. lantern: see rooms.
+
+## Across all of them
+1. What is poured is not metal: gold on people, props and walls is one flat yellow without core, skin or rim. One material for all of it (pale core, orange, dark red, cracked black skin, slow drift) mends ladle, foot, hammer, gutter, spill and split bell at once.
+2. The place where two things meet is left open: neck against slag, belly against bell, loose heels under boots, rods that end in the air, bells beside their wheel, frays beside their skirt, a shoulder beside its chest. Go round every joint of every model once: it overlaps by 2 to 5 cm, or it has a visible fastening.
+3. Cloth and skins are dragged: skirt of the harper, aprons of slag man and cutter, top of the slag shoulder, boards of two walls. Wherever paint is stretched more than twice, lay it on anew, and let cloth hang from the waist, not from the thighs.
+4. Even rows: dots round a waist, stripes round a skirt, three equal skulls, drips and hair like combs, eight equal kneelers. Nothing in this yard was measured: three sizes, uneven gaps, one missing.
+5. Accidental jokes at phone size: a plunger, a frog's eyes, a cake frill, cat's ears, a famous helmet, PAT PAT, neckties, a cabbage. Look at each thing at 60 pixels and ask somebody what it is before it is shown again.
+6. Faces are the weakest part of every man: sockets and mouths are painted smudges, jaws hang as separate hoops. Cut them into the form, close the corners of the mouth, and keep the dark for what is deep.
+7. Skin is the same pale orange on five of nine and turns cream-white under the top light, while feet and hands fall to black. Give each its trade: soot, verdigris, wax, clay; upper faces a quarter darker, black parts lifted to dark brown.
+8. Loose tongues, entrails and ribbons are smooth, evenly red strips. Flesh here is old: brown and violet, thick at the root, wet only where it is fresh.

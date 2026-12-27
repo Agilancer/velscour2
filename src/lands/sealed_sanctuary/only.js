@@ -31,7 +31,7 @@ export class Sanctuary {
   read(f) { const G = this.G, n = G.foes.filter((u) => u.blot && !u.dead).length; if (n > 1) return; const p = this.pools.filter((q) => !q.dry && Math.hypot(q.x - f.x, q.z - f.z) < 15).sort((a, b) => Math.hypot(a.x - G.hero.x, a.z - G.hero.z) - Math.hypot(b.x - G.hero.x, b.z - G.hero.z))[0]; if (p) this.copy(p, Math.random() < .5 ? 'ink_hermit' : 'quill_scribe', f.lvl, f.x, f.z, f.pack); }
   saint(dt) {
     const G = this.G; for (const f of G.foes) if (f.blot && !f.dead) this.drip(f); const g = G.boss; if (!g || g.kind !== 'stair_saint') { if (!g) this.stands = 0; return; } const R = g.body.rig; R.fold = (g.phase || 0) >= 1 && !g.dead ? 0 : 1; const h = G.hero, X = h.x - g.x, Z = h.z - g.z, d = Math.hypot(X, Z), k = (1.35 - d) * Math.min(1, dt * 8); if (!g.dead && !h.dead && d < 1.35) { const a = d > .05 ? Math.atan2(X, Z) : g.yaw; G.nav.move(h, Math.sin(a) * k, Math.cos(a) * k); }          // nobody walks through it
-    if (!g.hexes.amp && !g.hexes.mark && !(g.amp > 0)) g.amp = R.fold ? -50 : 0;          // folded it is stairs, and a blade slides off stairs
+    if (!g.hexes.amp && !g.hexes.mark && !(g.amp > 0)) g.amp = R.fold ? -45 : 0;          // folded it is stairs, and a blade slides off stairs
    
     if ((g.phase || 0) !== this.stands) { this.stands = g.phase || 0; if (this.stands === 1) { g.busy = Math.max(g.busy, 2.0); G.banner('It gets up', '#e8dcc0', 1); hear(G, 'inkstand', g.x, g.z); G.vfx.p.burst(g.x, 1.6, g.z, { n: 26, up: 1, v: [1, 5], r: .7, s: [.06, .18], cs: [[.02, .02, .025], [.30, .27, .22]], life: [.7, 1.4], t: T.splinter, add: 0, lit: 1, g: 9, land: 2, spin: 9 }); } else if (this.stands === 2) G.banner('It has something to read to you', '#e8dcc0', 1); }
   }

@@ -12,7 +12,8 @@ export const WORLD = {
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
   tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) },
-  uRim: { value: new THREE.Color(.13, .15, .20) }, uWarp: { value: 0 }, uBreath: { value: new THREE.Vector4() }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
+  uRim: { value: new THREE.Color(.13, .15, .20) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
+  uBreath: { value: new THREE.Vector4() },                                                                 // a place that breathes: where in the breath it is, how hard its heart has just struck, and where that heart lies (world/build.js, `alive`)
 };
 
 const COMMON = /* glsl */`

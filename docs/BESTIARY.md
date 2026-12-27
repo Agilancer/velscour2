@@ -260,6 +260,23 @@ What stands there: spun walls with openings for whoever flies, a window that is 
 
 **Left out, for the critics' pass**: the dust nuns, the thieves of wings, and that a pupa opens and something is in it. **Known to be wrong**: in a crowd the priests look like a heap of brown wings, and what one sees of them is what they send; the choir is taken for a rock until it sings; a barbarian on auto-play died six times on one walk, four of them in the nave, because he stands in what the priests leave lying (in the Black Wood he does no better); the guardian stood between 52 and 106 seconds, by how many the synod had called; on the steps the silk is as bright as skin. *No critic has seen this place.*
 
+## The Hollow King's Barrow: everything here belongs to somebody
+
+The fourth place of the Dark Forest, and a secret one. *A grave with a door handle on the inside.* They dragged a ship up here, put in everything a king needs, and everybody, and heaped the hill over it; the boards have held in some places and in others the hill has come in, and it still does, a thread at a time. **No lamp is lit and no flame burns**: what light there is comes from the gold. **Only here: grave goods.** In every room there stands a piece that belonged to somebody. Whoever lifts it (or breaks it) has it: gold, now and then a thing to wear, and for forty breaths the luck that lay in it, a sword arm, a horse, an eye. But its owner lies beside it and has only been asleep. Each further piece is worth more, and who gets up for it is worse; and he at the end has counted them, and strikes the harder for each. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **House Guard** `v_king_guard` | He is one half of a wall. The other half stands next to him. | guard | Pushes, and **a wall of bronze comes on** without him and shoves you before it. | In step, shield first. |
+| **Axe Bearer** `v_king_axe` | On his helmet there is a boar, on his belt there are the last three. | bruiser | **Once round with the whole of the haft**: whoever stands close to him stands well. | Prowls, and leans on it when he waits. |
+| **Cup Woman** `v_king_cup` | She has gone round with it once an evening, for nine hundred years. | healer | **Another round for everybody**: gold runs over to whoever is hurt, and he is whole again. | As if she must not spill anything. |
+| **One Grave, Two** `v_king_rider` | It was a narrow one, and they have grown together. | runner | Comes **nine metres in a straight line**, both of them. | At a walk, and then not at all at a walk. |
+| **Hound of Wire** `v_king_hound` | They did not want to kill the dog. So they made one. | swarm | **Leaps, and is made of wire**; all of it is sharp. | Low, quick, with its head aslant. |
+| **The Hollow King** `v_king_hollow` | *A mask, a mantle, a sword, and nothing in between.* The antlers belong to the mask. | guardian | **One sword, three ways** it might have gone. **Calls in what he is owed**: every coin comes to him, and you with them. From two thirds on he bids the guard **to the oars**. In the last third he **changes the mantle with you**: where it hung, there are you. | As if there were nobody in it. |
+
+What stands there: the side of the ship with the hill coming in between the strakes; the bank with three shields in it; one who sits in the wall with coins on his eyes; carved posts, and a stem with a serpent's head; a hall set for a feast, with a guest who has stayed; a waggon, a bridled horse that knelt down for it, a hoard with an arm in it; a wall of shields with one gap. Round about the ribs of others that nobody dug for. At the end the ship itself, eight metres, full to the gunwale. The stair is a gangway between shields.
+
+**Left out, for the critics' pass**: the skald and the smith; that a piece can be put back. **Known to be wrong**: in the full light of three lamps the haze is thick and everything goes one shade of gold; seen from above the Axe Bearer is a brown pelt with a burning face, and nobody will find the boar on his helmet; the serpents of the avenue stand before the hero when he walks behind them, and are dotted out; on auto-play he lifts every piece as soon as it is quiet, so only a player really decides; the rider has 5,900 triangles where 4,900 are allowed. *No critic has seen this place.*
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

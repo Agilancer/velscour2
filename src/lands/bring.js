@@ -24,6 +24,7 @@ export const LATER = {
   stiltwick: () => import('./stiltwick/index.js'),
   black_wood: () => import('./black_wood/index.js'),
   moth_cathedral: () => import('./moth_cathedral/index.js'),
+  stag_kings_barrow: () => import('./stag_kings_barrow/index.js'),
   labyrinth_green: () => import('./labyrinth_green/index.js'),
 };
 const here = {};

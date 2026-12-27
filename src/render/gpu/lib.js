@@ -5,7 +5,8 @@ import * as tsl from 'three/tsl';
 const { uniform, uniformArray, texture, sampler, wgslFn } = tsl;
 const BLANK = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); BLANK.needsUpdate = true;
 
-/** The node behind one of the game's `{ value }` holders, made once; from then on the holder's value IS the node's. type: 'int' where the shader wants one. */
+/** The node behind one of the game's `{ value }` holders, made once; from then on the holder's value IS the node's. type: 'int' where the shader wants one.
+ * A holder that already has a `node` keeps it: forms.js hands in holders whose node is a varying or the camera's place, to get more into the pixels than three vec4f. */
 export function node(h, type) {
   if (h.node) return h.node; const v = h.value, list = Array.isArray(v), n = h.node = list ? uniformArray(v) : v === null || v?.isTexture ? texture(v || BLANK) : type ? uniform(v, type) : uniform(v);
   if (!list) Object.defineProperty(h, 'value', { get: () => n.value, set: (x) => { n.value = x ?? (n.isTextureNode ? BLANK : x); } }); return n;

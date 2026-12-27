@@ -108,6 +108,7 @@ node tools/tests/heights.mjs                     # stairs and storeys: no step t
 node tools/tests/scale.mjs; node tools/tests/tree.mjs; node tools/tests/builds.mjs      # only if numbers changed
 . tools/meshy/env.sh; python3 tools/tests/skins.py                                      # only if a GLB changed
 /opt/bl/venv/bin/python tools/forge/relief.py --check                                   # only if a GLB changed
+. tools/meshy/env.sh; $PY tools/forge/pack.py --check                                   # every model lies packed; --all packs what does not (after every merge that brings models)
 . tools/meshy/env.sh; $PY tools/tests/paint.py <model>                                  # only if a GLB changed: dark, dull, rough, light enough for its kind?
 
 # a browser, half a minute to two: before a commit that touches play or picture
@@ -196,6 +197,7 @@ New since 27 December 2026: `first.js <out> <class>` (somebody new: title, hall,
 | `forge/sixstar.py [names] [--out hits.jpg]` | looks for six-pointed stars in painted sheets; the owner wants none. `--test` says how far it can be trusted: it found 18 of 24 it had painted itself |
 | `borrow/smith.py`, `smithclips.mjs`, `smithy.py` | Homunculus, his clips and his yard, made again from the sister game |
 | `motion/foes.mjs stand\|wander\|tip\|turn\|skid\|fall <foe>` | how a foe moves, in numbers and without a browser |
+| `forge/pack.py [names\|--all\|--check]`, `forge/glb.py` | **the packed form of the models** (766 MB became 335): how it is written, proved and read; what to do after a merge is in FORGE.md, "Packed" |
 | `forge/relief.py [--add names] [--check]` | which normal maps are upside down. **After every model you build or repaint** |
 | `forge/resheet.py [--survey] [--again] names` | **whole far levels.** Foes are never drawn at their finest level: on the best setting at the second, on a phone at the third; the thinning may not cut through a seam of the paint, so on models with many small patches it tore what was left. Gives such a model two levels thinned without seams, each with patches of its own on the same sheet; costs nothing. After painting on such a model (`ownfar` in its extras): `--again`. Then `relief.py --add` |
 | `forge/relod.py`, `mend.py`, `stretch.py`, `hands.py` | far levels made again; softer weights where skin tears; two finders |

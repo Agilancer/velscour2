@@ -4,6 +4,13 @@ Written by `python3 tools/index.py` from the words at the head of each file; do 
 
 ## At the top (`tools`)
 
+### `tools/glb.mjs`
+
+```text
+The models of the game for tools that run in node: import { readGLB } from '../glb.mjs'; const { g, get } = readGLB('assets/models/bone_matron.glb'); get('POSITION'), get('indices'): tables, packed on the disk or not.
+g is the JSON (nodes, extras with the ranges, accessors with count, min, max), picture(i) the bytes of the i-th picture. The python tools have tools/forge/glb.py.
+```
+
 ### `tools/index.py`
 
 ```text
@@ -1142,6 +1149,24 @@ Paints the two effect sheets from nothing but numbers.
    assets/tex/splat.webp   4 x 4 tiles of 256: drops, sprays, bursts, pools, smears, footprints (height of the blood)
 ```
 
+### `tools/forge/glb.py`
+
+```text
+The models of the game on the disk: GLB as ever, but the geometry lies in one small packed block. Every tool opens a model with read() and saves it with write(), and never needs to know.
+
+    import glb; b = glb.read('assets/models/bone_matron.glb')      the bytes of a plain GLB, packed or not on the disk
+    glb.write(path, b)                                              packs and saves (pack=False: saves as it is)
+
+What is packed how (the game's half is src/core/unpack.js, a node tool's is tools/glb.mjs; the three must agree to the last bit):
+  The JSON chunk stays readable; its accessors keep count, type, min and max and lose their bufferView. "VELSCOUR_pack" in its extensions says where the block is and how it is cut up. Pictures are not touched.
+  Places  one grid for all three axes, 0.2 mm for bodies (so nothing moves by more than 0.1), finer for small things, up to 0.6 mm for buildings. Points in the same place are one place with several "wedges": half of all points of a model lie on a seam of the sheet.
+  Triangles  are not listed but walked: from an open edge to the triangle beyond it, one of seven words each (nothing there / a new place / the next or the last place along the border / one named by number / later, it lies across a seam /
+          the same triangle as in an earlier range). A range (a level, a piece of a suit) keeps its own triangles; their order inside it is new, and better for the graphics card than it was.
+  Numbers  are foretold from what is known and only the difference is kept: a place from the triangle before it (the fourth corner of a parallelogram), its spot on the sheet from the shape of the triangle, the normal from the faces round it, the tangent from sheet and places
+          (nine in ten need nothing at all), weights from the two neighbours.
+  All that is zipped, table by table.
+```
+
 ### `tools/forge/graft.py`
 
 ```text
@@ -1243,6 +1268,23 @@ What critics found in the sculpt of a foe, mended: python tools/forge/mend.py na
 Afterwards tools/forge/relief.py --add <name>, relief.py --check, tools/tests/skins.py, and a look at it (tools/review/judge.js).
 ```
 
+### `tools/forge/pack.py`
+
+```text
+Packs the models of the game (how: glb.py). New ones are born packed (bake.py, forge.py, every tool that saves one); this is for those that come from elsewhere, and for looking after them.
+
+  $PY tools/forge/pack.py --all            packs every model in assets/models that is not packed yet, side by side; folds in what relief.json (creases the other way up) and snips.json (scraps to leave out) say about it, and takes the lines out
+  $PY tools/forge/pack.py a b c            only these
+  $PY tools/forge/pack.py --check          fails if a model in assets/models is not packed or a list still has something to say about one
+  $PY tools/forge/pack.py --again [names]  packs once more what is packed (after a change in glb.py)
+  ... --jobs 4                             how many side by side (6; each wants some hundred MB)
+  after a merge: take the models and the lists of the other side, then --all
+  $PY tools/forge/pack.py --plain a x.glb  the model a as a plain GLB, for a program that knows nothing of us
+  $PY tools/forge/pack.py --prove [names]  packs into the air and says how far anything has moved; writes nothing
+
+Every model is unpacked again and laid beside the old one, point by point, before it is saved: another triangle, a crease turned over, a place 0.1 mm off (0.3 for what is big), a tenth of a dot on the sheet, two degrees of a normal, and it stays as it was.
+```
+
 ### `tools/forge/part.py`
 
 ```text
@@ -1271,16 +1313,17 @@ The Forge, part 4: anatomy and dress. Builders that return SDF trees, shared by 
 Which way up is the relief of a model? Generated models keep their normal maps with green pointing down the picture, sculpted ones with green pointing up,
 and suits put together from both hold both. The game needs the tangents to agree with the map, patch by patch, or every crease is lit as a ridge.
 
-  . tools/meshy/env.sh; /opt/bl/venv/bin/python tools/forge/relief.py            measures (needs scipy) every model and writes assets/models/relief.json: for each that disagrees, the vertices to turn
-  ... tools/forge/relief.py --add a b c    measures only these and puts them into the list (after building or repainting a model)
+  . tools/meshy/env.sh; /opt/bl/venv/bin/python tools/forge/relief.py            measures (needs scipy) every model and turns what disagrees, in the file itself
+  ... tools/forge/relief.py --add a b c    measures only these and turns them (after building or repainting a model)
   ... tools/forge/relief.py a b c      says what it finds on these, writes nothing
-  ... tools/forge/relief.py --check    quick: every listed model still has the length it was measured at
+  ... tools/forge/relief.py --check    quick: every model that is still on the old list has the length it was measured at
 
 Three witnesses, patch by patch (a patch is a piece of the picture that hangs together):
   facets  a baked map leans the way the triangles under it lean
   curl    a map that comes from a real height closes round every little square, one way up only
   light   creases are painted darker than edges
-The models themselves stay as they are; src/core/glb.js turns the listed vertices while loading. A model whose length has changed since is left alone and has to be measured again.
+Once the models stayed as they were and assets/models/relief.json said which vertices the game had to turn while loading; since they are packed (glb.py) the turning is done in the file, and the list holds only what another
+branch brings along unpacked: pack.py turns it for good and takes the line out. A listed model whose length has changed since is left alone and has to be measured again.
 ```
 
 ### `tools/forge/relod.py`

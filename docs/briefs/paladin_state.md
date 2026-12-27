@@ -4,15 +4,15 @@
 
 ## Where it stands
 
-**He is approved in what he does**, since round 13 of the critics, 27 December 2026: [animator](../critics/round13/motion_animator.md) 8, [model designer](../critics/round13/motion_designer.md) 8, [character artist](../critics/round13/motion_artist.md) 8, three times APPROVE and no must. Rounds 10, 11 and 12 had sent him back. The approvals of rounds 6 to 9 were given to the old motion and do not count for him; the other nineteen keep theirs.
+**He is approved in what he does**, since round 13 of the critics, and again, with the wishes of that round cured, in round 14, 27 December 2026: [animator](../critics/round14/motion_animator.md) 8, [model designer](../critics/round14/motion_designer.md) 8.5, [character artist](../critics/round14/motion_artist.md) 8, three times APPROVE and no must. Rounds 10, 11 and 12 had sent him back. The approvals of rounds 6 to 9 were given to the old motion and do not count for him; the other nineteen keep theirs.
 
 | | |
 |---|---|
 | Musts of rounds 10, 11 and 12 | all cured, seen by all three |
-| Stowed at peace (mace on the hip, shield on the back) | built, tested in 109 ways of being dressed, seen in the game; seen in all nine suits in round 13. Three ways of being dressed still hang the shield wrong (`stowed.mjs`; HANDOFF 11) |
+| Stowed at peace (mace on the hip, shield on the back) | built, tested in 109 ways of being dressed, seen in the game; seen in all nine suits in round 13; no way of being dressed hangs the shield wrong any more |
 | All body tests on the finished man | done, "Tested" |
 | Before and after | `node tools/review/compare.mjs`, http://localhost:8131 |
-| What the critics would still like | "Round 13", below: shoulds, none keeps him from the game |
+| What the critics would still like | "Round 14", below: shoulds, none keeps him from the game |
 
 ## What there is
 - **One man, one pack, and eight guests.** Every stand, step, blow, fall, skill and sign of the Paladin in a fight is cut from the recordings of *Pro Sword and Shield*, but for eight moves that came in at the owner's word ("The free moves", below). They lie in a set of his own, `assets/motion/paladin.bin`, fitted to his body. For the time of peace, with free hands, that pack has nothing; there he goes by `rest` (Pro Longbow, unarmed idle 01), `rest2` (Pro Melee Axe, unarmed idle looking), `stroll` and `jog` (Action Adventure, walking and running), `stroll-b` (Pro Melee Axe, unarmed walk back), `stroll-l` and `stroll-r` (Locomotion, strafe walking). They lie in the same set. `overback` and `overback2` (a hand to the back, a hand over the shoulder) lie there unused, for the next hero who carries something on his back.
@@ -98,6 +98,25 @@ No must. What they still wished for was taken up at the owner's word ("Yes, cure
 | Crusader's Charge runs on after he has arrived | the last step is the ram |
 
 **What rounds 12 and 13 taught.** The arm in the shield came with a cure, the straps across the forearm, and a dozen tests went on saying 0: every new rule needs a test for what it may break. And the sheets lied once: `judge.js` put a suit on him without hanging the weapons anew, and the shield was half under a coat. It dresses him as the game does now.
+
+## Round 14: 8, 8.5, 8, approved with the wishes cured
+
+No must. All three say that his legs are right: "Do not make them narrower." What they would still like, worst first:
+
+| Wish | State |
+|---|---|
+| `die`: from 1.62 on the head sinks behind the collar again (all three) | **cured after the verdict**, `pillow` .12 instead of .07: the skull stays 23 cm over the floor, 74 of 100 of the head seen from the feet; seen by its maker only |
+| the seams between the plain blows | **the sheet was wrong**: it played each blow to its end, the game begins the next at hit x 1.9 + .15 s, which is where the critics asked for the cut. `bench.mjs chain=1` keeps the game's time now; on that sheet no blow goes home first |
+| `stow` .89 to 1.02: the shield jumps half a metre from the outstretched hand to the back; `fetch` .17: the mace hangs beside the fist | open: the hand behind the left shoulder by .96, and only there the change |
+| bowed heads are a dark hole in the scarf from above: Falling Sword .66, Seraph Wings .41, Final Judgment .64, Crusader's Charge b .68, Vengeance .23 | open: neck and head 20 to 25 degrees up |
+| the coat tail stands out behind him while he stands still: Judgment Beam, Holy Shield, `hurt3`, Fist of the Heavens | open: the tail takes back the pitch of the hips |
+| `swing3` (Smite c) and Fist of the Heavens from the game camera: the shield covers the mace | open: shield 20 cm to his left; right fist 20 cm out |
+| Fist of the Heavens is like Lightwell in outline; Heaven's Fury like Beacon of Valor and Avatar of Dawn | open; `twins.mjs` measures bones, not outlines |
+| `die2` 1.01: the head dips once | open |
+| the fingers of the left hand lie open on the grip | open, third round running |
+| the dark fold at the left hip is too clean; a dark spike under the knee in `swing4` | open |
+
+**What it taught.** A sheet is a claim about the game: when a critic says the same twice and the game does not do it, look at how the sheet is made.
 
 ## The way for the next hero
 
@@ -204,7 +223,7 @@ The owner: "Make sure when he's not in combat, he's stowing his weapon on his hi
 - To be looked at: from behind and from both sides, standing, walking, running and in the turn; all nine suits (the cloak of the Pilgrim lies where the shield goes); every shield he can carry; the way from the hand to the hip and back; and a foe who comes suddenly: the first blow may not wait.
 
 ## Tested
-The readings on the finished man, the one the critics approved, stand in [`HANDOFF.md`](../HANDOFF.md), 10.2c. This older table was read on 27 December after round 10, before the stowing; it says what each must be.
+The readings on the finished man, the one of round 14, stand in [`HANDOFF.md`](../HANDOFF.md), 10.2c. This older table was read on 27 December after round 10, before the stowing; it says what each must be.
 
 | Test | Must be | Reading |
 |---|---|---|
@@ -220,7 +239,7 @@ The readings on the finished man, the one the critics approved, stand in [`HANDO
 | `acting.mjs only=paladin`, `motion.mjs only=paladin`, `webs.mjs only=paladin_`, `grips.js`, `looks.js paladin`, `play.js` | see their heads | not run |
 
 ## Open
-1. The shoulds of round 13, worst first: above.
+1. The shoulds of round 14, worst first: above.
 2. What is left over from round 10: under the table of musts.
 3. Done: `twins.mjs` looks at every form of a skill, at the plain blows and the signs.
 4. Points under the knee that hang on another bone (`rerig.py look`): Black Sun 125, Candlemartyr 95, Cathedral 40, Blue Window 25, Seraph 24. Looked at in 18 moments each: only ragged hems, no fault seen.

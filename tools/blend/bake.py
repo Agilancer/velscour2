@@ -29,6 +29,8 @@ CLOTH.update(linen2=1., cere=1.1)
 STUFF.update(shroud=((.50, .45, .375), 1, one, .93, 0), shroudin=((.185, .130, .115), 1, one, .92, 0), laidout=(OWN + 'skin_c.webp', .85, (.52, .56, .54), .62, 0), hung=(OWN + 'skin_c.webp', .85, (.60, .56, .52), .62, 0), tongue=((.085, .040, .055), 1, one, .30, 0), eyeball=((.46, .36, .28), 1, one, .16, 0), shirting=(P2 + 'wool_blanket_c.webp', .40, (.80, .72, .60), .95, 0), broad=(P2 + 'wool_blanket_c.webp', .50, (.62, .56, .62), .95, 0), shoeleather=((.060, .046, .040), 1, one, .48, 0), honed=((.30, .30, .315), 1, one, .30, .8)); CLOTH.update(broad=1., shirting=1., shroud=1.1, shroudin=1.)          # those who swing there (tools/blend/hanging_beasts.py)
 STUFF.update(corpse=(OWN + 'skin_c.webp', .85, (.60, .69, .80), .60, 0), drowned=(OWN + 'skin_c.webp', .85, (.64, .74, .80), .58, 0), grime=(P2 + 'hessian_c.webp', .42, (.50, .43, .36), .90, 0), wool=(P2 + 'wool_blanket_c.webp', .8, (.52, .46, .60), .93, 0), felt=(P2 + 'wool_blanket_c.webp', .5, (.30, .27, .34), .88, 0), hone=((.40, .41, .44), 1, one, .36, .85), cord=(P2 + 'hessian_c.webp', .26, (.94, .84, .68), .91, 0), oldcord=(P2 + 'hessian_c.webp', .26, (.72, .64, .51), .90, 0), winding=((.325, .305, .275), 1, one, .93, 0), thigh=((.62, .545, .415), 1, one, .70, 0), knuckle=((.30, .255, .185), 1, one, .72, 0))          # its climbers (tools/blend/hanging_folk.py)
 CLOTH.update(grime=1.1, wool=1.1, winding=1.2)
+STUFF.update(tallowskin=(OWN + 'skin_c.webp', 1.1, (.74, .74, .76), .52, 0), ripe=(OWN + 'skin_c.webp', .8, (.56, .66, .58), .42, 0), blister=((.36, .30, .20), 1, one, .30, 0), funeral=(P2 + 'wool_blanket_c.webp', 1.1, (.40, .36, .50), .90, 0), velvet=(P2 + 'wool_blanket_c.webp', .9, (.50, .22, .26), .86, 0), apron=((.155, .105, .075), 1, one, .62, 0), stone=((.24, .235, .25), 1, one, .9, 0), castiron=((.130, .125, .140), 1, one, .60, .5))          # its sexton (tools/blend/hanging_sexton.py)
+CLOTH.update(funeral=1.2, velvet=1.2)
 _pic = {}
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
@@ -117,10 +119,11 @@ def by_bones(V, at, bn, s):
 
 
 def body(name, d, r):
+    # r['more']: bones a man has not got, for what hangs on him (name: whose child it is); where they are says T.at
     S = 1024; at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
     for q in 'LR':
         v = at['hand' + q] - at['fore' + q]; v = v / np.linalg.norm(v); at.setdefault('fing' + q, at['hand' + q] + v * .10 * s); at.setdefault('tip' + q, at['hand' + q] + v * .15 * s)
-    V, N, UV, F, ps, sh = sheets(d, S); bn = list(I.PLAN); W = np.zeros((len(V), len(bn))); bone = [str(b).replace('fing', 'hand') if r.get('fingers', 1) else str(b) for b in d['bone']]; kind = np.zeros(len(V))
+    V, N, UV, F, ps, sh = sheets(d, S); bn = list(I.PLAN) + list(r.get('more', {})); W = np.zeros((len(V), len(bn))); bone = [str(b).replace('fing', 'hand') if r.get('fingers', 1) else str(b) for b in d['bone']]; kind = np.zeros(len(V))
     from scipy.spatial import cKDTree
     for i in range(int(d['n'])):
         m = ps == i
@@ -138,7 +141,7 @@ def body(name, d, r):
     if r.get('skirt', 1): cl, _ = I.skirt(V, bn, at, W, s, F)
     if cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]
     lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = I.lods(V, F, (.42, .16)); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
-    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents=I.PLANTREE, ao=ao, lods=L, regions_of={b: 'arm' + b[-1] for b in I.FINGERS}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
+    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **r.get('more', {})}, ao=ao, lods=L, regions_of={b: 'arm' + b[-1] for b in I.FINGERS}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
 
 
 def creature(name, d, r):

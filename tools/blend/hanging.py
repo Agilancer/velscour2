@@ -19,7 +19,7 @@ def link(a, b, w, r, up, n=8, k=3):
     for i in range(m):
         t = unit(P[(i + 1) % m] - P[i - 1]); u = unit(np.cross(t, np.cross(d, s))); v = np.cross(t, u); V += [P[i] + (u * math.cos(x) + v * math.sin(x)) * r for x in np.arange(k) / k * TAU]
     for i in range(m):
-        for j in range(k): p, q, x, y = i * k + j, i * k + (j + 1) % k, (i + 1) % m * k + j, (i + 1) % m * k + (j + 1) % k; F += [(p, x, q), (q, x, y)]
+        for j in range(k): p, q, x, y = i * k + j, i * k + (j + 1) % k, (i + 1) % m * k + j, (i + 1) % m * k + (j + 1) % k; F += [(p, q, x), (q, y, x)]
     return np.array(V), np.array(F), None
 def chain(T, P, l=.24, w=.13, r=.020, stuff='rust', bone=None, k=3, n=8, sag=0.):
     """A chain along points, or between two of them and hanging in the middle by sag."""
@@ -34,13 +34,13 @@ def prism(O, y0, y1, bevel=0., drop=0.):
     """A flat thing with this outline (x, z) between two heights, its upper edge taken off."""
     O = np.array(O, float); n = len(O); c = O.mean(0); q = [np.column_stack([O[:, 0], np.full(n, y), O[:, 1]]) for y in (y0, y1 - drop)]
     if bevel: I = c + (O - c) * (1 - bevel / np.linalg.norm(O - c, axis=1, keepdims=True)); q.append(np.column_stack([I[:, 0], np.full(n, y1), I[:, 1]]))
-    V = np.vstack(q); m = len(q); F = [(i + k * n, i + (k + 1) * n, (i + 1) % n + k * n) for k in range(m - 1) for i in range(n)] + [((i + 1) % n + k * n, i + (k + 1) * n, (i + 1) % n + (k + 1) * n) for k in range(m - 1) for i in range(n)] + [((m - 1) * n, (m - 1) * n + i + 1, (m - 1) * n + i) for i in range(1, n - 1)] + [(0, i, i + 1) for i in range(1, n - 1)]; return V, np.array(F)[:, ::-1], None
+    V = np.vstack(q); m = len(q); F = [(i + k * n, i + (k + 1) * n, (i + 1) % n + k * n) for k in range(m - 1) for i in range(n)] + [((i + 1) % n + k * n, i + (k + 1) * n, (i + 1) % n + (k + 1) * n) for k in range(m - 1) for i in range(n)] + [((m - 1) * n, (m - 1) * n + i + 1, (m - 1) * n + i) for i in range(1, n - 1)] + [(0, i, i + 1) for i in range(1, n - 1)]; return V, np.array(F), None
 def coffin(T, at=(0, 0, 0), rot=(0, 0, 0), l=2.0, w=.62, h=.42, stuff='pine', lid='pine', shut=True, slide=0., bone=None, handles=True, inside='pit', bands=0, flare=1.06, mark=False):
     """Six sides and a lid. It lies along z, head at -z, on y = 0; shut=False: open, and one sees in. Gives back how to find a place on it."""
     g = T.g; R = turn(rot); at = np.array(at, float); q = lambda V: np.asarray(V, float) @ R.T + at; O = np.array(HEX) * [w * .835, l / 2]; add = lambda m, s: T.add((q(m[0]), m[1], None), s, bone=bone); t = .028
     B = np.vstack([np.column_stack([O[:, 0] * k, np.full(6, y), O[:, 1] * (1 + (k - 1) * .3)]) for k, y in ((1, 0), (flare, h))]); F = [(i, (i + 1) % 6, i + 6) for i in range(6)] + [((i + 1) % 6, (i + 1) % 6 + 6, i + 6) for i in range(6)] + [(0, i + 1, i) for i in range(1, 5)]; add((B, np.array(F)[:, ::-1]), stuff)
     if not shut:
-        I = np.vstack([np.column_stack([O[:, 0] * k * .90, np.full(6, y), O[:, 1] * .965]) for k, y in ((flare, h), (1, .04))]); F = [(i, i + 6, (i + 1) % 6) for i in range(6)] + [((i + 1) % 6, i + 6, (i + 1) % 6 + 6) for i in range(6)] + [(6, 6 + i, 7 + i) for i in range(1, 5)]; add((I, np.array(F)[:, ::-1]), inside); E = np.vstack([np.column_stack([O[:, 0] * flare, np.full(6, h), O[:, 1] * 1.018]), np.column_stack([O[:, 0] * flare * .90, np.full(6, h + .004), O[:, 1] * .965])]); add((E, np.array([(i, (i + 1) % 6, i + 6) for i in range(6)] + [((i + 1) % 6, (i + 1) % 6 + 6, i + 6) for i in range(6)])[:, ::-1]), stuff)
+        I = np.vstack([np.column_stack([O[:, 0] * k * .90, np.full(6, y), O[:, 1] * .965]) for k, y in ((flare, h), (1, .04))]); F = [(i, i + 6, (i + 1) % 6) for i in range(6)] + [((i + 1) % 6, i + 6, (i + 1) % 6 + 6) for i in range(6)] + [(6, 6 + i, 7 + i) for i in range(1, 5)]; F = np.array(F); c = I[F].mean(1); n = np.cross(I[F[:, 1]] - I[F[:, 0]], I[F[:, 2]] - I[F[:, 0]]); F[(n * (c - [0, h * .7, 0])).sum(1) > 0] = F[(n * (c - [0, h * .7, 0])).sum(1) > 0][:, ::-1]; add((I, F), inside); E = np.vstack([np.column_stack([O[:, 0] * flare, np.full(6, h), O[:, 1] * 1.018]), np.column_stack([O[:, 0] * flare * .90, np.full(6, h + .004), O[:, 1] * .965])]); add((E, np.array([(i, (i + 1) % 6, i + 6) for i in range(6)] + [((i + 1) % 6, (i + 1) % 6 + 6, i + 6) for i in range(6)])[:, ::-1]), stuff)
     if lid: m = prism(O * flare * 1.05, h, h + .075, .085, .035); a = math.radians(slide * 14); X = m[0] @ turn((0, slide * 14, 0)).T + [slide * w * .5, .004, slide * .06]; add((X, m[1]), lid)
     if lid and mark: [add(prism([(-.022, -.72 * l / 2), (.022, -.72 * l / 2), (.022, .25 * l / 2), (-.022, .25 * l / 2)], h + .073, h + .088), 'rust'), add(prism([(-.13, -.44 * l / 2), (.13, -.44 * l / 2), (.13, -.40 * l / 2), (-.13, -.40 * l / 2)], h + .073, h + .089), 'rust')]
     if handles:
@@ -54,6 +54,9 @@ def longbone(T, a, b, r=.018, bone=None, stuff='obone'):
 def tag(T, p, l=.09, bone=None, yaw=None):
     """What hangs from a toe: a slip with a number, on a thread."""
     g = T.g; a = g.uniform(0, TAU) if yaw is None else yaw; s = V3(math.cos(a), 0, math.sin(a)) * .032; p = np.asarray(p, float); q = p - UP * .05; T.add(tube([p + UP * .01, q + UP * .004], .003, 3), 'twine', bone=bone); T.add(backed(np.array([q - s, q + s, q + s * .95 - UP * l, q - s * 1.05 - UP * l * .94]), np.array([(0, 2, 1), (0, 3, 2)])), 'paper', bone=bone)
+def put_in(T, n0, M, at):
+    """Turns and shifts everything that was added since part n0."""
+    for p in T.P[n0:]: p['V'] = p['V'] @ np.asarray(M).T + np.asarray(at, float)
 def wrapped(T, a, b, r=.17, stuff='linen2', bone=None, seed=1, tris=520, ties=5, bend=0., feet=True):
     """Somebody in a shroud, corded from the ankles to the neck. a: the feet, b: the crown of the head."""
     a, b = np.asarray(a, float), np.asarray(b, float); g = T.g; L = np.linalg.norm(b - a); R = towards([0, 1, 0], b - a); y = lambda t: t * L; K = [(.02, .42, .55), (.09, .46, .50), (.25, .58, .54), (.42, .78, .66), (.52, .92, .70), (.62, .84, .68), (.72, 1.0, .72), (.79, 1.02, .68), (.845, .62, .56), (.875, .52, .54), (.93, .64, .74), (.985, .42, .52)]; P = [V3(math.sin(t * 3.1) * bend, y(t), .05 * L * bend * math.sin(t * 6)) for t, _, _ in K]
@@ -93,7 +96,7 @@ def v_oss_rope():
         if k in (0, 3): l = g.uniform(.24, .40); longbone(T, (x, y - .06, .03), (x + g.normal(0, .03), y - .06 - l, .03 + g.normal(0, .02)), .013)
         elif k == 1: [T.add(lump((.026, .017, .024), g, (x + g.normal(0, .006), y - .075 - .040 * j, .03), .2, 1), 'obone') for j in range(6)]; T.add(tube([(x, y - .05, .03), (x, y - .30, .03)], .006, 3), 'twine')
         elif k == 2: tag(T, (x, y - .02, .03), .11); tag(T, (x + .05, y + .015, .03), .09)
-        else: T.add(put(lathe([(.010, .085), (.030, .075), (.038, .03), (.052, 0), (.040, .004), (.001, .05)], 8), (x, y - .145, .03)), 'rust'); T.add(lump(.014, g, (x, y - .165, .03), .1, 1), 'rust')
+        else: T.add(put(lathe([(.001, .05), (.040, .004), (.052, 0), (.038, .03), (.030, .075), (.010, .085)], 8), (x, y - .145, .03)), 'rust'); T.add(lump(.014, g, (x, y - .165, .03), .1, 1), 'rust')
     rag(T, (.95, at(.95) + .0, -.01), .42, .55, seed=4, stuff='cere'); T.spot((-.7, .85, .03), .10, BLOOD, .7, .5, (-.35, .80, .03)); return T
 @make
 def v_oss_chainrail():
@@ -122,7 +125,7 @@ def v_oss_lids():
         l = (1.96, 2.16, 1.84, 2.08, 1.90, 1.76)[i]; w = (.60, .66, .60, .66, .60, .54)[i]; s = ('pine', 'tarred', 'limed', 'planks', 'pine', 'grey')[i]; open_ = i == 3; R = (90 + g.uniform(-7, -3), 180 + g.uniform(-5, 5), 0)          # stood on its feet: z runs down, the lid looks out
         q = coffin(T, (0, 0, 0), (0, 0, 0), l, w, .34, s, None if open_ else s, not open_, handles=i % 2 == 0, mark=i in (0, 4)); n = [k for k, p in enumerate(T.P) if p.get('new') is None]; new = [p for p in T.P if p.get('new') is None]; M = turn((-90 + 6, 0, 0)) @ turn((0, 180, 0)) if False else None
         for p in new:                                                      # lying along z, head at -z -> standing, head up, lid to +z
-            V = p['V']; W = np.column_stack([-V[:, 0], -V[:, 2] + l / 2, V[:, 1]]); a = math.radians(g.uniform(4, 5)); W = W @ turn((-5, (-4, 3, -2, 0, 5, -6)[i], (1, -1.5, 1, 0, -1, 2)[i])).T + [x, 0, -.38]; p['V'] = W; p['new'] = 0
+            V = p['V']; W = np.column_stack([V[:, 0], -V[:, 2] + l / 2, V[:, 1]]); a = math.radians(g.uniform(4, 5)); W = W @ turn((-5, (-4, 3, -2, 0, 5, -6)[i], (1, -1.5, 1, 0, -1, 2)[i])).T + [x, 0, -.38]; p['V'] = W; p['new'] = 0
     # who is at the door
     wrapped(T, (.38, .06, -.22), (.40, 1.84, -.30), .19, 'cere', seed=5, tris=400, ties=4); skull(T, (.39, 1.74, -.13), .125, (24, -10, 9), stuff='obone', tris=420); arm(T, (.66, 1.28, -.10), (.25, -.35, 1), 0, .50, 'pallor'); arm(T, (.10, 1.10, -.10), (-.35, -.2, 1), 160, .46, 'pallor')
     for y, z in ((1.42, -.02), (.62, .035)): T.rope([(-2.02, y, z - .05)] + [(x + k * .2, y - .02 * abs(k) + g.normal(0, .012), z + (.02 if i != 3 else .06)) for i, x in enumerate(X) for k in (-1, 1)] + [(2.02, y, z - .05)], .022, stuff='hemp', k=2, n=5)
@@ -231,7 +234,7 @@ def v_oss_hung_b():
     T = Thing('v_oss_hung_b', 132, sat=.95, light=1.05, blood=.2, scale=2.2, keeps=(.5, .22)); g = T.g
     for i, (y, s, l) in enumerate(((.1, 'tarred', 1.95), (2.75, 'pine', 2.1), (5.5, 'limed', 1.9))):
         n0 = len(T.P); coffin(T, (0, 0, 0), (0, 0, 0), l, .62, .40, s, s if i != 1 else None, i != 1, bands=2 if i != 1 else 0, handles=i == 0); a = math.radians((20, 130, 250)[i])
-        for p in T.P[n0:]: V = p['V']; p['V'] = np.column_stack([-V[:, 0], -V[:, 2] + l / 2, V[:, 1] - .2]) @ turn((0, (20, -40, 65)[i], (3, -4, 2)[i])).T + [0, y, 0]
+        for p in T.P[n0:]: V = p['V']; p['V'] = np.column_stack([V[:, 0], -V[:, 2] + l / 2, V[:, 1] - .2]) @ turn((0, (20, -40, 65)[i], (3, -4, 2)[i])).T + [0, y, 0]
         chain(T, [(0, y + l - .06, 0), (0, y + 2.75 if i < 2 else 14, 0)], .32, .17, .026, n=6)
         if i == 1: R = turn((0, -40, -4)); q = lambda p: np.array(p, float) @ R.T + [0, y, 0]; wrapped(T, q((0, .08, .02)), q((0, 1.95, .02)), .18, 'linen2', seed=8, ties=5); skull(T, q((0, 1.80, .16)), .11, (20, -40, 8), stuff='obone', tris=300)
     return T
@@ -367,7 +370,7 @@ def v_oss_tub():
 def v_oss_lids_heap():
     """Lids that did not fit, leaning on one another. Every one has been tried on."""
     T = Thing('v_oss_lids_heap', 165, sat=.95, light=1.0, blood=.12, scale=1.2); g = T.g; T.beam((-.9, 0, -.42), (-.85, 1.6, -.44), .12, .11, 'gallow'); T.beam((.9, 0, -.42), (.85, 1.6, -.44), .12, .11, 'gallow'); T.beam((-1.05, 1.30, -.42), (1.05, 1.30, -.42), .11, .10, 'gallow')
-    for i, (x, t, l, st) in enumerate(((-.52, 3, 1.98, 'pine'), (.46, -5, 2.10, 'tarred'), (.02, 1, 1.86, 'limed'), (-.34, 8, 1.92, 'planks'), (.50, -10, 1.74, 'grey'))): n0 = len(T.P); T.add(prism(np.array(HEX) * [.56, l / 2], 0, .075, .085, .035), st); (i % 2 == 0) and T.beam((-.10, .085, -.40), (.10, .085, -.40), .09, .02, 'rust', bow=0, twist=0); M = lambda V: np.column_stack([-V[:, 0], -V[:, 2] + l / 2, V[:, 1]]); a = 12 + 1.2 * i; [p.__setitem__('V', M(p['V']) @ turn((-a, 0, t)).T + [x, .0, .04 + .115 * i]) for p in T.P[n0:]]
+    for i, (x, t, l, st) in enumerate(((-.52, 3, 1.98, 'pine'), (.46, -5, 2.10, 'tarred'), (.02, 1, 1.86, 'limed'), (-.34, 8, 1.92, 'planks'), (.50, -10, 1.74, 'grey'))): n0 = len(T.P); T.add(prism(np.array(HEX) * [.56, l / 2], 0, .075, .085, .035), st); (i % 2 == 0) and T.beam((-.10, .085, -.40), (.10, .085, -.40), .09, .02, 'rust', bow=0, twist=0); M = lambda V: np.column_stack([V[:, 0], -V[:, 2] + l / 2, V[:, 1]]); a = 12 + 1.2 * i; [p.__setitem__('V', M(p['V']) @ turn((-a, 0, t)).T + [x, .0, .04 + .115 * i]) for p in T.P[n0:]]
     T.add(tube(sag((-.9, 1.1, .3), (.9, 1.1, .3), .08), .018, 4), 'hemp') if False else None; tag(T, (-.30, 1.2, .37), .14, yaw=.1); return T
 @make
 def v_oss_sleeper():

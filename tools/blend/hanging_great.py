@@ -16,9 +16,6 @@ def folds(m, k, top, n=9):
     """Pleats into a turned skirt: deep at the hem, gone at the waist."""
     V = m[0].copy(); a = np.arctan2(V[:, 2], V[:, 0]); y0 = V[:, 1].min(); w = np.clip((top - V[:, 1]) / (top - y0), 0, 1) ** .8 * k * (np.cos(a * n + 1.3 * np.sin(a * 2)) + .4 * np.cos(a * (n + 4) + 1)); V[:, 0] += np.cos(a) * w; V[:, 2] += np.sin(a) * w; return V, m[1], m[2]
 def pin(T, p, d, r=.05, l=.10, stuff='nightiron'): d = unit(np.asarray(d, float)); p = np.asarray(p, float); T.add(tube([p, p + d * l * .7, p + d * l], [r, r, r * .55], 6), stuff)
-def put_in(T, n0, M, at):
-    """Turns and shifts everything that was added since part n0."""
-    for p in T.P[n0:]: p['V'] = p['V'] @ np.asarray(M).T + np.asarray(at, float)
 
 
 # ------------------------------------------------------------------------------------------------ the hoist
@@ -206,8 +203,8 @@ def v_oss_mast():
     """A spar with a crow's nest: a coffin on end, somebody in it who is to call out if he sees the bottom."""
     T = Thing('v_oss_mast', 217, sat=.95, light=1.05, blood=.2, S=1024, out=512, scale=1.5); g = T.g; T.beam((0, -.05, 0), (.03, 5.1, 0), .24, .23, 'gallow', seg=.8, split=.5, bow=.006); [T.beam((c * .1, .75, s * .1), (c * .75, .02, s * .75), .13, .12, 'gallow', seg=.5) for c, s in ((1, 0), (-1, 0), (0, 1), (0, -1))]; T.beam((-.85, 2.45, .02), (.85, 2.45, .02), .16, .15, 'gallow', seg=.7); lashing(T, (.015, 2.45, 0), UP, (.17, .17), 5, .024); T.beam((-.55, 4.75, .02), (.55, 4.75, .02), .12, .11, 'gallow', seg=.7)
     n0 = len(T.P); coffin(T, (0, 0, 0), (0, 0, 0), 2.05, .74, .40, 'limed', None, False, handles=False)
-    for p in T.P[n0:]: V = p['V']; p['V'] = np.column_stack([-V[:, 0], -V[:, 2] + 1.02, V[:, 1]]) + [0, 2.52, .10]
-    wrapped(T, (0, 2.60, .30), (.02, 4.42, .30), .20, 'cere', seed=2, ties=4, tris=400); skull(T, (.02, 4.28, .48), .13, (34, 14, 6), stuff='obone', tris=460); arm(T, (.26, 3.75, .40), (.5, .15, 1), 0, .60, 'pallor'); T.add(tube([(-.40, 2.45, .10), (-.42, 2.1, .12), (-.40, 1.9, .12)], .010, 3), 'hemp'); T.add(lathe([(.001, .30), (.06, .29), (.10, .22), (.13, .10), (.19, 0), (.15, .01), (.09, .12), (.001, .24)], 10), 'rust', (-.40, 1.60, .12)); T.add(lump(.030, g, (-.40, 1.60, .12), .1, 1), 'nightiron')
+    for p in T.P[n0:]: V = p['V']; p['V'] = np.column_stack([V[:, 0], -V[:, 2] + 1.02, V[:, 1]]) + [0, 2.52, .10]
+    wrapped(T, (0, 2.60, .30), (.02, 4.42, .30), .20, 'cere', seed=2, ties=4, tris=400); skull(T, (.02, 4.28, .48), .13, (34, 14, 6), stuff='obone', tris=460); arm(T, (.26, 3.75, .40), (.5, .15, 1), 0, .60, 'pallor'); T.add(tube([(-.40, 2.45, .10), (-.42, 2.1, .12), (-.40, 1.9, .12)], .010, 3), 'hemp'); T.add(lathe([(.001, .24), (.09, .12), (.15, .01), (.19, 0), (.13, .10), (.10, .22), (.06, .29), (.001, .30)], 10), 'rust', (-.40, 1.60, .12)); T.add(lump(.030, g, (-.40, 1.60, .12), .1, 1), 'nightiron')
     for s in (-1, 1): T.rope([(s * .84, 2.45, .02), (s * .45, 3.7, .0), (s * .04, 5.0, 0)], .020, stuff='hemp', k=1, n=5); T.rope(sag((s * .80, 2.40, .04), (s * .10, .9, .13), .12), .018, stuff='hemp', k=1, n=5)
     tallow(T, (.03, 5.10, 0), .05, .24); [tag(T, (.10 + .10 * i, 2.36, .12), .14) for i in range(4)]; T.spot((0, 3.6, .4), .22, BLOOD, .8, .4, (0, 2.8, .4)); return T
 @make
@@ -219,11 +216,11 @@ def v_oss_lastcoffin():
         a, b = O[i], O[(i + 1) % 6]; T.beam((a[0], .955, a[1]), (b[0], .955, b[1]), .13, .06, 'nightiron', bow=0, seg=9, twist=0); [T.add(lump(.035, g, (a[0] + (b[0] - a[0]) * t, 1.0, a[1] + (b[1] - a[1]) * t), 0, 1), 'rust') for t in np.linspace(.08, .92, max(3, int(np.hypot(*(b - a)) / .32)))]; T.beam((a[0] / 1.06, .02, a[1]), (a[0], .93, a[1]), .10, .10, 'nightiron', bow=0, seg=9)
     for z in (-1.5, -.6, .4, 1.4): k = np.interp(z / (l / 2), [-1, -.46, 1], [.36, .60, .33]) * w * .835 * .93; T.beam((-k * .86, .10, z), (k * .86, .10, z), .16, .06, 'planks', bow=0, seg=9)          # what he leant on
     [T.rope([(s * .30, .16, -1.4), (s * .36, .20, 0), (s * .22, .16, 1.6)], .03, stuff='hemp', k=1, n=5) for s in (-1, 1)]; rag(T, (0, .2, 0), .1, .1, seed=1) if False else None
-    for p in T.P[n0:]: V = p['V']; p['V'] = np.column_stack([-V[:, 0], -V[:, 2] + l / 2, V[:, 1] - .5]) @ turn((-6, 0, 0)).T + [0, .62, -.15]
+    for p in T.P[n0:]: V = p['V']; p['V'] = np.column_stack([V[:, 0], -V[:, 2] + l / 2, V[:, 1] - .5]) @ turn((-6, 0, 0)).T + [0, .62, -.15]
     for s in (-1, 1): T.beam((s * 1.62, -.4, -.35), (s * 1.50, 6.2, -.45), .30, .28, 'gallow', seg=.9, split=.6, bow=.005); T.beam((s * 1.60, 1.2, -.35), (s * 2.5, .02, .35), .18, .16, 'gallow', seg=.8); chain(T, [(s * .95, 3.75, .10), (s * 1.42, 5.9, -.42)], .32, .17, .030, n=6); chain(T, [(s * .52, .95, .15), (s * 1.45, 1.9, -.25)], .30, .16, .027, n=6); chain(T, [(s * 1.50, 6.1, -.45), (s * 1.52, 14, -.5)], .42, .22, .038, n=6); lashing(T, (s * 1.50, 5.72, -.44), UP, (.18, .17), 6, .030)
     T.beam((-1.95, 6.05, -.45), (1.95, 6.05, -.45), .30, .28, 'gallow', seg=.9); [skull(T, (x, 6.40, -.42), .19, (16, a, b), stuff='obone', tris=360) for x, a, b in ((-.75, 14, -6), (0, 0, 4), (.78, -18, 6))]; [tallow(T, (x, 6.20, -.36), .05, h) for x, h in ((-1.15, .22), (-.38, .34), (.40, .26), (1.16, .30))]
     # the lid, stood beside it, with the measure on it: a stroke for every year
     n0 = len(T.P); m = prism(np.array(HEX) * [w * .92, l / 2], 0, .13, .13, .06); T.add(m, 'tarred'); [T.beam((-.30, .15, z), (.30, .15, z), .055, .04, 'rust', bow=0, twist=0) for z in np.arange(-1.5, 1.6, .24)]; T.beam((0, .15, -1.75), (0, .15, 1.75), .07, .05, 'rust', bow=0, twist=0, seg=9)
-    for p in T.P[n0:]: V = p['V']; p['V'] = np.column_stack([-V[:, 0], -V[:, 2] + l / 2, V[:, 1]]) @ turn((-9, 0, 0)).T @ turn((0, 24, 0)).T + [-2.55, .02, -.05]
+    for p in T.P[n0:]: V = p['V']; p['V'] = np.column_stack([V[:, 0], -V[:, 2] + l / 2, V[:, 1]]) @ turn((-9, 0, 0)).T @ turn((0, 24, 0)).T + [-2.55, .02, -.05]
     for i, (x, z) in enumerate(((-.62, .75), (-.35, .95), (.10, 1.0), (.48, .85), (.72, .70))): tallow(T, (x, 0, z), .045, (.18, .30, .14, .36, .22)[i])
     [skull(T, (x, .13, z), .13, (0, a, 5), stuff='obone', tris=260) for x, z, a in ((.95, .55, -20), (-.98, .60, 30))]; T.spot((0, 2.4, 0), .5, BLOOD, .6, .4, (0, .9, .1)); return T

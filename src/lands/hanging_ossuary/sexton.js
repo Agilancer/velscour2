@@ -26,7 +26,7 @@ const loin = (b, len) => loose(b, { len, stiff: 11, drag: 7, wind: .15 });
 export const is = {
   counterweight: { w: 2, feel: 'fat', hangs: [loose('L', { len: .55, drag: 1.3, low: .17 }), loose('R', { len: .55, drag: 1.3, low: .17 }), loose('B', { len: .30, drag: 5, grav: 24, stiff: 1.5 }), loin('J', .30), loin('K', .33)] },
   ripened: { w: 0, feel: 'fat', hangs: [loose('L', { len: .22, drag: 6, grav: 9 }), loin('J', .22), loin('K', .27)] },
-  coffin_sexton: { w: 2, feel: 'heavy', steel: 1, hangs: [loose('L', { len: .9, drag: 1.5, low: .22 }), loose('C', { len: .3, drag: 2.2, grav: 12 })] },
+  coffin_sexton: { w: 2, feel: 'heavy', steel: 1, round: .12, hangs: [loose('L', { len: .9, drag: 1.5, low: .22 }), loose('C', { len: .3, drag: 2.2, grav: 12 })] },
 };
 export const falls = { counterweight: 'B B3,F5 F4,S2', ripened: 'B2 B4,F F4,S3 S', coffin_sexton: 'B B3,F3,S2' };
 export const beasts = {};

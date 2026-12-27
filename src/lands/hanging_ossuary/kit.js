@@ -10,7 +10,7 @@
 //   The song          root 51.9, a rope under strain (`saw`) over the wind, slower than anywhere
 // There is no ground here and nothing under it: slung.js hangs the floors, drop.js paints how deep it is.
 const TAU = Math.PI * 2, D45 = Math.PI / 4, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-const L = (c, p, r, o = {}) => ({ c, p, r, flick: .15, soft: .7, ...o }), WAX = L([1, .60, .26], 15, 7.5), LANTERN = L([1, .56, .20], 21, 9), GREAT = L([1, .60, .27], 40, 13);
+const L = (c, p, r, o = {}) => ({ c, p, r, flick: .15, soft: .7, ...o }), WAX = L([1, .60, .26], 15, 7.5, { halo: .17 }), LANTERN = L([1, .56, .20], 21, 9, { halo: .20 }), GREAT = L([1, .60, .27], 40, 13, { halo: .22 });
 const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), pool = (o, A, r = 1.8, x = 0, z = 0) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r });
 const set = (o, A, m, x, z, f = {}) => A.put(m, o.cx + x, o.cz + z, { yaw: D45, r: 1, solid: .6, ...f });                                              // measured from the middle, facing whoever comes up from the camera's side
 const LAMP = { r: .6, solid: .35 }, LOW = { r: .8, solid: .5 };
@@ -24,6 +24,7 @@ export const hanging = (LAMPS) => ({
   lamps: { ...LAMPS, v_oss_lamp: [{ y: 2.05, l: LANTERN, x: .32, z: .32 }], v_oss_candles: [{ y: 1.0, l: WAX, x: 0, z: 0 }], v_oss_chandelier: [{ y: 2.6, l: GREAT, x: 0, z: 0 }], v_oss_desk: [{ y: 1.75, l: { ...WAX, p: 12, r: 6 }, x: .5, z: 0 }], v_oss_cradle: [{ y: 1.6, l: { ...WAX, p: 11, r: 6 }, x: 0, z: .9 }] },
   wayside: { every: 9, off: 1.5, r: .6, solid: .3, of: [['v_oss_lamp', 3], ['v_oss_candles', 1.6]] },
   // what swings, and how: how high it is tied, how loosely
+  faint: ['v_oss_hung_a', 'v_oss_hung_b', 'v_oss_hung_c', 'v_oss_eave_a', 'v_oss_eave_b', 'v_oss_stay', 'v_oss_net', 'v_oss_haul'],          // what hangs over nothing throws no shadow on anything
   swing: { v_oss_hung_a: [14, 1], v_oss_hung_b: [14, .8], v_oss_hung_c: [14, 1.1], v_oss_eave_a: [-.4, 1.2], v_oss_eave_b: [-.4, 1.1], v_oss_chandelier: [14, .7], v_oss_skins: [2.9, .35], v_oss_sail: [5, .22] },
   open: { drop: {
     dark: [.045, .036, .125], mist: [.105, .090, .250], high: [.30, .255, .60], lamp: [1.15, .47, .11], gain: 1, wheel: 'hoist', hoist: 'hoist', holes: { chandelier: 1, bellpull: 1 }, nibble: .42,

@@ -15,9 +15,9 @@ def sheet(name, tiles, cols, w, h):
 
 im('desk').save(O + '/desktop_1.jpg', quality=94); im('desk_1').save(O + '/desktop_2.jpg', quality=94); im('side').save(O + '/phone_side.jpg', quality=94)
 sheet('phone_upright', [(im('up'), None, '390x844, 5.0 s'), (im('up_1'), None, '390x844, 8.5 s')], 2, 780, 1688)
-D = im('desk'); sheet('close', [(D, (.08, .12, .38, .52), 'V E L'), (D, (.38, .02, .66, .40), 'skull, S C O'), (D, (.62, .10, .90, .50), 'U R'), (D, (.39, .37, .60, .82), 'the 2'), (D, (.30, .58, .42, .86), 'left arm'), (D, (.57, .58, .69, .86), 'right arm'), (D, (.05, .72, .45, 1), 'pool, left'), (D, (.55, .72, .95, 1), 'pool, right'), (im('side'), None, 'phone on its side, real size'), ], 3, 860, 620)
+D = im('desk'); sheet('close', [(D, (.08, .12, .38, .52), 'V E L'), (D, (.38, .02, .66, .40), 'skull, S C O'), (D, (.62, .10, .90, .50), 'U R'), (D, (.39, .37, .60, .82), 'the 2'), (D, (.300, .57, .425, .90), 'left arm'), (D, (.585, .57, .715, .90), 'right arm'), (D, (.05, .72, .45, 1), 'pool, left'), (D, (.55, .72, .95, 1), 'pool, right'), (im('side'), None, 'phone on its side, real size'), ], 3, 860, 620)
 f = lambda n, i: im(n if i == 0 else f'{n}_{i}')
 sheet('moves_drops_left', [(f('drop', i), (.06, .33, .36, .92), f'{4 + i * .1:.1f} s') for i in range(32)], 8, 300, 332)
 sheet('moves_drops_right', [(f('drop', i), (.66, .33, .90, .92), f'{4 + i * .1:.1f} s') for i in range(32)], 8, 300, 415)
-sheet('moves_haul', [(f('haul', i), (.28, .02, .70, .92), f'{2 + i * .0667:.2f} s') for i in range(32)], 8, 330, 398)
+sheet('moves_haul', [(f('haul', i), (.22, .02, .78, .92), f'{2 + i * .0667:.2f} s') for i in range(32)], 8, 330, 398)
 sheet('moves_tap', [(f('tap', i), (0, .22, 1, .62), f'tap + {max(0, i * .134):.2f} s') for i in range(16)], 8, 380, 330)

@@ -9,7 +9,7 @@
 //   Guardian          the Keeper of the Twelfth Toll. One: he counts. Two: he lets the bells down. Three: he has got to eleven.
 //   Song              struck bronze tubes over the sound of a glass being rubbed; a beat that counts to eleven and leaves the twelfth out
 const D45 = Math.PI / 4, TAU = Math.PI * 2, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-const L = (c, p, r, o = {}) => ({ c, p, r, flick: .12, soft: .8, ...o }), POUR = L([1, .62, .27], 20, 7.5, { halo: .8 }), LADLE = L([1, .60, .25], 22, 8.5, { flick: .22, halo: 1 }), STUB = L([1, .58, .25], 13, 6.5);
+const L = (c, p, r, o = {}) => ({ c, p, r, flick: .12, soft: .8, ...o }), POUR = L([1, .56, .20], 18, 6.4, { halo: .30 }), LADLE = L([1, .55, .20], 19, 7.2, { flick: .22, halo: .34 }), STUB = L([1, .56, .22], 12, 5.6, { halo: .3 });
 const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), pool = (o, A, r = 1.8, x = 0, z = 0) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r });
 const set = (o, A, m, x, z, f = {}) => A.put(m, o.cx + x, o.cz + z, { yaw: D45, r: 1, solid: .6, ...f });                                              // measured from the middle, facing whoever comes up from the camera's side
 const STAND = { r: 1.3, solid: .5 }, LAMP = { r: .7, solid: .4 }, BIG = { force: true };
@@ -26,7 +26,7 @@ export const bellyard = (LAMPS) => ({
   posts: [['v_bell_post_pier', 4], ['v_bell_post_derrick', 1.6], ['v_bell_post_flue', 1.4]], postsBroken: ['v_bell_post_stub'], torch: { m: 'v_bell_sconce', l: { ...LADLE, p: 20, r: 7.5 } },
   lamps: { ...LAMPS, v_bell_lantern: [{ y: 2.1, l: STUB, x: .05, z: .44 }], v_bell_ladle: [{ y: 1.3, l: LADLE }], v_bell_split: [{ y: .8, l: { ...POUR, p: 15 }, x: .1, z: .6 }], v_bell_launder: [{ y: 1.0, l: { ...POUR, p: 12, r: 6 } }], v_bell_furnace: [{ y: 1.3, l: { ...POUR, p: 32, r: 10 }, x: .45, z: 1.9 }], v_bell_pit: [{ y: 2.5, l: { ...POUR, p: 26, r: 9 }, x: .3, z: .5 }], v_bell_kneel_b: [{ y: 1.2, l: { ...POUR, p: 7, r: 4 }, x: 0, z: .6 }] },
   packs: [{ w: 4, of: [['slag_man', 2, 3], ['hung_clapper', 1, 1]] }, { w: 4, of: [['tongue_cutter', 2, 3], ['wire_hound', 1, 2]] }, { w: 3, of: [['wire_hound', 3, 4]] }, { w: 3, of: [['lost_wax', 1, 2], ['slag_man', 1, 2]] }, { w: 3, of: [['eleventh_harper', 1, 2], ['rung_man', 1, 1]] }, { w: 3, of: [['hung_clapper', 2, 3], ['eleventh_harper', 1, 1]] }, { w: 2, of: [['cope_bearer', 1, 1], ['tongue_cutter', 1, 2]] }, { w: 2, of: [['rung_man', 1, 2], ['lost_wax', 1, 1]] }],
-  glow: Object.fromEntries(['v_bell_roofs', 'v_bell_kiln', 'v_bell_wall_channel', 'v_bell_wall_kiln', 'v_bell_twelfth', 'v_bell_ladle', 'v_bell_split', 'v_bell_launder', 'v_bell_furnace', 'v_bell_pit', 'v_bell_sconce', 'v_bell_lantern'].map((m) => [m, ['warm', .60, .80, 1.7]])),
+  glow: Object.fromEntries(['v_bell_roofs', 'v_bell_kiln', 'v_bell_sconce'].map((m) => [m, ['warm', .70, .92, 1.1]])),
   // loam where they mould and pour wax, black sand where they cast, and round every pit; the paths between are trodden loam
   inlay: (rm, X, Z, n, D, R) => (rm ? { kneelers: 1, waxroom: 1, tuning: .9, scales: .6 }[rm.kind] || 0 : 0) * s(.8, 1.9, D + n) + (rm ? 0 : (1 - s(1.0, 1.9, R + (n - .5) * 1.6)) * .8),
   earth: (rm, X, Z, n, D) => (rm ? { pits: 1, furnace: .7, oreyard: .8, twelfth: 1, graves: .9 }[rm.kind] || 0 : 0) * s(1.0, 2.4, D + n * 1.4) || s(.60, .74, n), water: () => 0,

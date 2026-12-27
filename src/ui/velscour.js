@@ -39,8 +39,8 @@ export class Velscour {
   get on() { return !!this.now; }
   /** The hero has risen; what the plate says of it. There is a line owed. If he has been told to hold his tongue, the level is called out as it used to be. */
   rise(plate) { if (this.hud.app.opts.silent) this.hud.banner(plate, '#ffe6a8', 1.4); else this.due.push({ plate }); }
-  /** One voice at a time: not over a question, a living guardian, another call, or the dead. He can wait. A call that never ends (a siege) is not waited for longer than three seconds. */
-  may(dt) { const H = this.hud, G = H.G; if (H.what || H.askQ || G.hero.dead || !G.live || (G.boss && !G.boss.dead) || this.root.classList.contains('bossed')) return false; this.held = (this.held || 0) + dt; return this.held > 3 || performance.now() > (H.callT || 0) + 200; }
+  /** One voice at a time: not over a question, a living guardian, another call, or the dead. He can wait. Nor while the picture still stands aside for a question that has just been answered: the hero would be under his eye. A call that never ends (a siege) is not waited for longer than three seconds. */
+  may(dt) { const H = this.hud, G = H.G; if (H.what || H.askQ || G.hero.dead || !G.live || (G.boss && !G.boss.dead) || this.root.classList.contains('bossed')) return false; this.held = (this.held || 0) + dt; return this.held > 3 || (!H.lean && performance.now() > (H.callT || 0) + 200); }
   frame(dt) {
     if (!this.now) { if (!this.due.length || !this.may(dt)) return; this.held = 0; const o = this.due.shift(); this.begin(o.plate, o.said); }
     const N = this.now, G = this.hud.G; if (this.turned) { this.turned = false; if (N.going) return this.stop(); this.lay(N); } if (N.fresh) { N.fresh = false; dt = Math.min(dt, .02); } N.t += dt; N.n = (N.n || 0) + 1;

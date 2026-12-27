@@ -122,6 +122,6 @@ export class Stage {
   }
   render(dt) {
     if (this.lost) return;
-    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt);
+    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); this.lights.cluster?.run(); this.post.render(this.S, this.C, this.lights, dt);
   }
 }

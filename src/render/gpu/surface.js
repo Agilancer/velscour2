@@ -26,6 +26,7 @@ import * as tsl from 'three/tsl';
 import { LIB, upOf, node, tex } from './lib.js';
 import { WORLD } from '../surface.js';
 import { UP } from '../lift.js';
+import { LAMPS, ROW } from './cluster.js';
 
 const { normalView, transpose, cameraPosition, reference, referenceBuffer, nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute } = tsl;
 
@@ -168,18 +169,21 @@ class Grid extends T.LightingNode {
     const R = builder.context.reflectedLight, tG = node(WORLD.tGrid), tL = node(WORLD.tLights), uGrid = node(WORLD.uGrid), gc = positionWorld.xz.sub(uGrid.xy).div(uGrid.w).toVar(), wn = this.vWN.normalize().toVar();
     If(gc.x.greaterThanEqual(0).and(gc.y.greaterThanEqual(0)).and(gc.x.lessThan(uGrid.z)).and(gc.y.lessThan(uGrid.z)), () => {
       const d0 = vec3(R.directDiffuse).toVar(), s0 = vec3(R.directSpecular).toVar(), Es = float(0).toVar();
-      Loop(this.tiers, ({ i: k }) => {
-        const ids = tG.load(ivec2(int(gc.x), int(gc.y).add(k.mul(int(uGrid.z))))).mul(255).add(.5).floor().toVar();
-        Loop(4, ({ i: j }) => {
-          const id = int(ids.element(j)).toVar(); If(id.equal(0), () => { Break(); });
-          const a = tL.load(ivec2(id.sub(1), 0)).toVar(), b = tL.load(ivec2(id.sub(1), 1)).toVar(), d = a.xyz.sub(positionWorld).toVar(), r2 = d.dot(d).toVar(), q = r2.mul(a.w).mul(a.w).toVar();
-          If(q.lessThan(1), () => {                                                                       // a.w = 1 / radius
-            const w = q.oneMinus(), col = b.rgb.mul(w.mul(w).div(r2.mul(b.w).add(1))).toVar(), L = d.div(r2.max(1e-4).sqrt()).toVar(), nl = L.dot(wn).toVar();
-            Es.addAssign(max(col.r, max(col.g, col.b)).mul(nl.max(0)));
-            if (this.wrap) R.indirectDiffuse.addAssign(col.mul(diffuseColor.rgb).mul(float(.5).sub(nl.abs()).max(0)).mul(.22));
-            builder.lightsNode.setupDirectLight(builder, this, { lightDirection: cameraViewMatrix.mul(vec4(L, 0)).xyz.normalize(), lightColor: col });
-          });
+      const one = (a, b, own) => {
+        const d = a.xyz.sub(positionWorld).toVar(), r2 = d.dot(d).toVar(), q = r2.mul(a.w).mul(a.w).toVar();
+        If(q.lessThan(1), () => {                                                                         // a.w = 1 / radius
+          const w = q.oneMinus(), col = b.rgb.mul(w.mul(w).div(r2.mul(b.w).add(1))).toVar(), L = d.div(r2.max(1e-4).sqrt()).toVar(), nl = L.dot(wn).toVar();
+          Es.addAssign(max(col.r, max(col.g, col.b)).mul(nl.max(0)));
+          if (this.wrap) R.indirectDiffuse.addAssign(col.mul(diffuseColor.rgb).mul(float(.5).sub(nl.abs()).max(0)).mul(.22));
+          builder.lightsNode.setupDirectLight(builder, this, { lightDirection: cameraViewMatrix.mul(vec4(L, 0)).xyz.normalize(), lightColor: col });
         });
+      };
+      if (LAMPS.on) {                                                                                     // the card has sorted them (cluster.js): all of this cell
+        const o = int(gc.y).mul(int(uGrid.z)).add(int(gc.x)).mul(LAMPS.cap + 1).toVar(), n = int(LAMPS.cells.element(o)).toVar();
+        Loop(n, ({ i: j }) => { const i = int(LAMPS.cells.element(o.add(j).add(1))).mul(ROW).toVar(); one(LAMPS.lamps.element(i).toVar(), LAMPS.lamps.element(i.add(1)).toVar(), i); });
+      } else Loop(this.tiers, ({ i: k }) => {
+        const ids = tG.load(ivec2(int(gc.x), int(gc.y).add(k.mul(int(uGrid.z))))).mul(255).add(.5).floor().toVar();
+        Loop(4, ({ i: j }) => { const id = int(ids.element(j)).toVar(); If(id.equal(0), () => { Break(); }); one(tL.load(ivec2(id.sub(1), 0)).toVar(), tL.load(ivec2(id.sub(1), 1)).toVar(), id); });
       });
       const knee = float(1).div(Es.sub(2.2).max(0).mul(.20).add(1)).toVar(); R.directDiffuse.assign(mix(d0, R.directDiffuse, knee)); R.directSpecular.assign(mix(s0, R.directSpecular, knee.sqrt()));
     });

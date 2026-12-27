@@ -46,6 +46,10 @@ export function put(r, n, p, turn, w = 1) {
 }
 /** The same, turned as it is. */
 export const move = (r, n, p) => put(r, n, p, null, 1);
+/** What is worn on the back holds the hips off the floor too, once somebody lies on it: P are points of it, seen from the bone. Said once of each model. */
+export const stout = (r, n, P) => { const g = r.G3?.[n]; if (!g || g.stout) return; g.stout = true; g.p = [...g.p, ...P.flat()]; };
+/** The hand of the dead turns until the lowest of the points P (of what it holds, in the hand's space) lies on the floor; e: along what is held. */
+export const flop = (r, n, P, e, w = 1) => { const b = r.id[n], L = len(e); for (let k = 0; k < 3; k++) { let m = 9; for (const p of P) m = Math.min(m, spot(r, n, p)[1]); if (Math.abs(m - .004) < .003) return; const v = unit(way(r, n, e)); look(r, b, e, [v[0], Math.max(-.9, v[1] - (m - .004) / L), v[2]], w); } };
 /** The weapon of the right hand looks where it was modelled to look, whatever the list of everybody's weapons says (rig.js: armR.h). Before the first pose. */
 export const haft = (r, v = null) => { if (r.hafted) return; r.hafted = true; const u = v || r.steel?.u; if (u && r.armR.R) r.armR.R.h = unit([...u]); };
 /** Four ways of being hit that are one's own. b, f, l, r: [root, hips, spine, chest, neck, head] at the worst moment, struck from the front, from behind, from his left, from his right; feet: which foot catches it. */

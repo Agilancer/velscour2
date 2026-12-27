@@ -6,7 +6,7 @@
 //   raw     the colour inside, linear   heavy  how little a blow moves it   hop  how much it bounces   rub  how soon it stops sliding   tumble  how fast it spins
 //   burst   how hard it flies apart by itself   dust  colour of what hangs in the air   chips  small bits that fly beside the pieces: [how many, colour, size]   snd  its own sound (audio.js)
 export const MATTER = {
-  wood: { grain: 3.6, thick: .030, raw: [.19, .115, .058], heavy: 1, hop: .24, rub: 5.5, tumble: 7, burst: 1.5, dust: [.085, .066, .046], chips: [14, [.30, .19, .10], .07, 'splinter'], snd: 'brk_wood' },
+  wood: { grain: 3.6, thick: .030, raw: [.27, .165, .085], heavy: 1, hop: .24, rub: 5.5, tumble: 7, burst: 1.5, dust: [.085, .066, .046], chips: [14, [.30, .19, .10], .07, 'splinter'], snd: 'brk_wood' },
   clay: { grain: 1, thick: .020, fine: .05, raw: [.27, .105, .052], heavy: .9, hop: .20, rub: 4.5, tumble: 9, burst: 1.7, dust: [.12, .072, .046], chips: [12, [.30, .13, .07], .035, 'chunk'], snd: 'brk_clay' },
   glass: { grain: 1.5, thick: .010, fine: .07, raw: [.10, .19, .17], heavy: .8, hop: .30, rub: 2.6, tumble: 11, burst: 2.2, dust: [.05, .07, .07], chips: [26, [1.0, 1.6, 1.5], .035, 'splinter'], snd: 'brk_glass' },
   stone: { grain: 1, thick: 0, deep: .42, raw: [.155, .148, .135], heavy: 1.9, hop: .10, rub: 8, tumble: 3.2, burst: .9, dust: [.105, .10, .092], chips: [12, [.20, .19, .17], .055, 'chunk'], snd: 'brk_stone' },

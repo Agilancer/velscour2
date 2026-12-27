@@ -19,6 +19,8 @@ export const has = (s, id) => s.goods?.[id] || 0;
 export function gain(s, id, n = 1) { if (!GOODS[id]) return 0; const P = (s.goods ||= {}); return (P[id] = Math.min(MOST, (P[id] || 0) + n)); }
 export const needs = (craft) => RECIPE[craft], enough = (s, craft) => Object.entries(RECIPE[craft]).every(([id, n]) => has(s, id) >= n);
 export function spend(s, craft) { if (!enough(s, craft)) return false; for (const [id, n] of Object.entries(RECIPE[craft])) { s.goods[id] -= n; if (s.goods[id] <= 0) delete s.goods[id]; } return true; }
+/** How often what is there would do. */
+export const times = (s, craft) => Math.min(...Object.entries(RECIPE[craft]).map(([id, n]) => Math.floor(has(s, id) / n)));
 /** "3 coffin nails and a hangman's resin" */
 export const says = (craft) => Object.entries(RECIPE[craft]).map(([id, n]) => `${n} ${GOODS[id].name.toLowerCase()}`).join(', ');
 /** Everything that is there, for whoever wants to show it. */

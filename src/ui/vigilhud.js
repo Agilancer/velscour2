@@ -5,6 +5,7 @@ import { SPECIES, STEPS, stepOf } from '../live/species.js';
 import { DEMONS } from '../live/horns.js';
 import { EL } from '../data/elements.js';
 import { signIcon, placeIcon } from './icons.js';
+import { GOODS } from '../data/goods.js';
 
 const $ = (s, e = document) => e.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }, esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /** Debts whose picture goes by another name. */
@@ -27,7 +28,7 @@ export const VigilHud = {
   told() { const L = this.later || []; this.later = null; for (const f of L.slice(-3)) f(); },
   /** One was taken: it stays a moment longer than the others. */
   asked(q, i, byHand) { this.askBox = this.lean = null; this.root.classList.remove('asking'); const a = $('.vask', this.root); this.askQ = null; this.told(); a.classList.add('done'); a.querySelectorAll('button')[i]?.classList.add('taken'); if (!byHand) a.classList.add('self'); clearTimeout(this.askT); this.askT = setTimeout(() => { a.hidden = true; }, byHand ? 380 : 900); },
-  note(title, line, kind, id) { if (this.askQ) return void (this.later ||= []).push(() => this.note(title, line, kind, id)); const f = $('.feed', this.root), i = id ? SPECIES.findIndex((s) => s.id === id) : -1, r = el('div', `got note ${kind}`, `<i class="ic"${i >= 0 ? ` style="${pic(i)}"` : ''}></i><span><b>${esc(title)}</b><small>${esc(line)}</small></span>`); f.append(r); while (f.children.length > 3) f.firstChild.remove(); setTimeout(() => r.classList.add('out'), 3600); setTimeout(() => r.remove(), 4100); },
+  note(title, line, kind, id) { if (this.askQ) return void (this.later ||= []).push(() => this.note(title, line, kind, id)); const f = $('.feed', this.root), i = id ? SPECIES.findIndex((s) => s.id === id) : -1, g = kind === 'goods' && GOODS[id], r = el('div', `got note ${kind}`, `<i class="ic"${i >= 0 ? ` style="${pic(i)}"` : g ? ` style="color:${g.css}"` : ''}>${g ? `<svg viewBox="0 0 24 24">${g.icon}</svg>` : ''}</i><span><b>${esc(title)}</b><small>${esc(line)}</small></span>`); f.append(r); while (f.children.length > 3) f.firstChild.remove(); setTimeout(() => r.classList.add('out'), 3600); setTimeout(() => r.remove(), 4100); },
   /** What is on the Bookmaker's tray. */
   bet(b, won) { const g = $('.gauge.bet', this.root); clearTimeout(this.betT); if (b) { g.hidden = false; g.className = 'gauge bet'; this.text($('span', g), b.t.tag || `In ${b.F.sec} seconds`); $('i', g).style.width = '100%'; return; } g.classList.add(won ? 'won' : 'lost'); this.betT = setTimeout(() => { g.hidden = true; }, 1600); },
   /** What holds here, read out on the way in. */

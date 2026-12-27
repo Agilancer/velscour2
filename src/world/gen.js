@@ -56,6 +56,14 @@ export function strew(A, list, { rooms, posts, props, taken, at, W, H, line, ope
   for (const e of r.shuffle(E.filter((q) => q[3] >= 1000)).slice(0, 26)) if (r.chance(.5)) { const [x, z] = along(e, open && !inside(e[0], e[1]) ? 1.3 : e[2] < 2 ? .85 : 1.2, r.range(-1.6, 1.6)); heap(x, z, r.int(1, 3), undefined, small); }                                   // beside the roads
 }
 
+/** The same for the places that are laid by hand (train, ship, siege, town): n heaps where `spot` says, as long as `ok(u, v, radius)` finds room; `set` puts one down and gives it back. */
+export function scatter(r, list, n, spot, ok, set) {
+  const L = list.split(' ').map((q) => { const [m, w] = q.split(':'); return [m, +w || 1]; }), one = (l) => r.weighted(l, (q) => q[1])[0], low = L.filter(([m]) => BRITTLE[m][2] < .5), put = (m, u, v) => { const [, , rad, h, k] = BRITTLE[m], s = r.range(.9, 1.06); if (!ok(u, v, rad * s)) return null; const p = set(m, u, v, { s, solid: Math.min(.8, rad * s * .72) }); if (k.top && r.chance(.45)) { const t = one(low); if (BRITTLE[t][2] <= rad * 1.15) set(t, u + r.range(-.06, .06), v + r.range(-.06, .06), { s: r.range(.84, .96), y: (p.y || 0) + h * s - .015, solid: 0 }).on = p; } return p; };
+  for (let t = 0, k = 0; t < n * 7 && k < n; t++) { const [u, v] = spot(), m = one(L); if (!put(m, u, v)) continue; k++; for (let q = 0, c = r.int(0, 3); q < c * 2 && c; q++) { const m2 = one(low), d = BRITTLE[m][2] + BRITTLE[m2][2] + r.range(0, .14), a = r.range(0, 6.283); if (put(m2, u + Math.cos(a) * d, v + Math.sin(a) * d)) c--; } }
+}
+/** Marks what of a hand-laid place breaks. free: whether this one may. */
+export const brittle = (props, breaks, free = () => true) => { for (const p of props) if (BRITTLE[p.m] && !p.shrine && !p.portal && !p.chest && !p.breakable && free(p)) { p.breakable = true; breaks.push(p); } };
+
 export function generate(area, seed = 1, kitName) {
   const r = rng(seed * 7919 + 13), kit = KITS[kitName || area.kit] || KITS.temple, G = kit.grid || 5, S = 7, W = G * S + 2, H = W, tile = new Int16Array(W * H).fill(-1), at = (i, j) => (i < 0 || j < 0 || i >= W || j >= H ? -1 : tile[j * W + i]), rooms = [], open = kit.open, big = kit.span || [3, 6], used = new Map(), roads = [], rims = [], key = (a, b) => a + ',' + b;
   // ---- the way through: from the corner nearest the camera to the far one, with a wander in it

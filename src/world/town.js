@@ -4,6 +4,7 @@
 import { rng, clamp, noise2 } from '../core/math.js';
 import { Nav, U, CELL, K, scatter, brittle } from './gen.js';
 import { LAMPS } from './lands.js';
+import { NEW_SMITH, STATIONS, YARD, SOLID } from '../data/smithy.js';
 
 const N = 18, SIZE = N * U, D = Math.PI / 180, s = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, L = (c, p, r, o = {}) => ({ c, p, r, flick: .08, soft: .7, ...o });
 const WARM = [1, .56, .20], AMBER = [1, .47, .14], FIRE = L([1, .42, .12], 34, 10.5, { flick: .32, soft: .55, fire: 2 }), WAX = L([1, .52, .2], 12, 6, { flick: .2 }), PURPLE = [.62, .22, 1], RED = [1, .13, .06];
@@ -53,8 +54,8 @@ export const HOLLOW = {
 const THINGS = [
   // ---- the gate: a toll nobody has collected since the war
   ['p_watchfire', 56.6, 41.4, 20, { solid: .5 }], ['p_cart', 55.6, 48.3, 196, { solid: 1 }], ['h_sacks', 53.3, 48.4, 40, { solid: .5 }], ['t_barrel', 57.2, 47.3, 10, { solid: .35 }], ['t_barrel', 57.9, 48.2, 70, { s: .92, solid: .35 }], ['h_signpost', 68.4, 41.2, 60, { solid: .3 }], ['p_bonecart', 69.2, 47.2, 8, { solid: 1 }], ['t_banner_stand', 57.3, 45.9, 80], ['t_rubble_b', 64.6, 37.4, 30, { solid: .8 }], ['p_scaffold', 65.2, 36.4, 10, { s: .9, solid: 1 }], ['h_lamp_post', 57.2, 40.2, 135, { solid: .25 }], ['h_lamp_post', 67.4, 46.4, 90, { solid: .25 }], ['p_pikes', 60.4, 36.2, 90, { solid: .6 }],
-  // ---- the smithy: hammer and faith
-  ['h_anvil', 53.9, 40.8, 30, { s: 1.05, solid: .5 }], ['h_forge', 50.9, 40.0, 24, { s: .95, solid: .8 }], ['h_grindstone', 56.6, 39.4, -30, { solid: .5, skip: 0 }], ['h_barrel_swords', 49.3, 41.4, 0, { solid: .35 }], ['h_firewood', 48.0, 39.6, 80, { solid: .6 }], ['h_trough', 55.7, 41.6, 95, { s: .7, solid: .5 }], 
+  // ---- the smithy: hammer and faith. Where he works is measured to the hand (data/smithy.js); only the wood and the barrel are anybody's guess
+  ...(NEW_SMITH ? [...YARD, ['h_barrel_swords', 48.0, 42.3, 0, { solid: .35 }], ['h_firewood', 47.9, 37.9, 80, { solid: .6 }]] : [['h_anvil', 53.9, 40.8, 30, { s: 1.05, solid: .5 }], ['h_forge', 50.9, 40.0, 24, { s: .95, solid: .8 }], ['h_grindstone', 56.6, 39.4, -30, { solid: .5, skip: 0 }], ['h_barrel_swords', 49.3, 41.4, 0, { solid: .35 }], ['h_firewood', 48.0, 39.6, 80, { solid: .6 }]]), ['h_trough', 55.7, 41.6, 95, { s: .7, solid: .5 }], 
   // ---- the square
   ['h_statue_founder', 36.4, 37, 45, { s: 1.18, solid: 1.25 }], ['t_candle_floor', 37.6, 38.6, 0], ['t_candle_floor', 38.1, 37.9, 70], ['t_skull_candles', 36.7, 39.0, 40], ['h_well', 30.6, 43.0, 40, { s: 1.12, solid: 1 }], ['h_bench', 33.2, 40.9, 220, { solid: .5, seat: 1 }], ['h_bench', 40.4, 36.2, 60, { solid: .5, seat: 1 }],
   ['h_stall_red', 28.2, 38.6, 90, { s: 1.08, solid: .9 }], ['t_crate', 27.6, 40.5, 20, { solid: .35 }], ['h_stall_blue', 46.6, 33.2, 42, { s: 1.08, solid: .9 }], ['h_sacks', 48.2, 34.8, 0, { solid: .5 }], ['p_urns', 48.4, 33.2, 30, { s: .85, solid: .5 }], ['h_stall_red', 33.6, 47.6, 28, { s: 1.05, solid: .9 }], ['h_crates_town', 31.4, 48.6, 10, { solid: .7 }], ['h_flower_cart', 37.4, 47.8, 16, { solid: .8 }], ['p_butcher', 40.6, 47.6, 70, { s: .95, solid: .7 }], ['p_cooper', 44.6, 48.4, 10, { solid: .6 }], ['h_notice_board', 26.0, 31.6, 62, { s: 1.05, solid: .6 }],
@@ -88,7 +89,7 @@ const THINGS = [
 ];
 /** Who keeps a shop, where they stand, which way they look, and where whoever wants something of them stands. */
 export const KEEPERS = {
-  upgrade: { x: 53.2, z: 40.0, yaw: 20, at: [54.6, 42.8] }, weapons: { x: 26.6, z: 34.9, yaw: 80, at: [28.3, 36.4] }, armor: { x: 34.2, z: 29.1, yaw: 14, at: [34.6, 31.0] }, gems: { x: 26.8, z: 42.9, yaw: 80, at: [28.4, 44.6] }, enchant: { x: 27.0, z: 20.2, yaw: 24, at: [27.3, 22.4] }, alchemist: { x: 20.9, z: 25.8, yaw: 40, at: [23.4, 28.2] },
+  upgrade: { ...(NEW_SMITH ? { x: STATIONS.front.x, z: STATIONS.front.z, yaw: 46 } : { x: 53.2, z: 40.0, yaw: 20 }), at: [54.6, 42.8] }, weapons: { x: 26.6, z: 34.9, yaw: 80, at: [28.3, 36.4] }, armor: { x: 34.2, z: 29.1, yaw: 14, at: [34.6, 31.0] }, gems: { x: 26.8, z: 42.9, yaw: 80, at: [28.4, 44.6] }, enchant: { x: 27.0, z: 20.2, yaw: 24, at: [27.3, 22.4] }, alchemist: { x: 20.9, z: 25.8, yaw: 40, at: [23.4, 28.2] },
   socket: { x: 35.6, z: 59.2, yaw: 10, at: [35.6, 61.2] }, gamble: { x: 42.6, z: 60.5, yaw: 30, at: [42.6, 62.6] }, captain: { x: 26.9, z: 27.6, yaw: 45, at: [27.4, 30.2] }, chorus: { x: 44.3, z: 29.7, yaw: 10, at: [44.6, 31.4] }, infernal: { x: 18.2, z: 12.2, yaw: 50, at: [18.6, 14.4] },
 };
 
@@ -107,6 +108,7 @@ export function layTown(seed = 1) {
     for (const [u, v, hu, hv] of o.b) { const [X, Z] = put(u, v), R = Math.hypot(hu, hv) * k + 1; for (let q = Math.floor((Z - R) / CELL); q <= (Z + R) / CELL; q++) for (let p = Math.floor((X - R) / CELL); p <= (X + R) / CELL; p++) { if (p < 0 || q < 0 || p >= nav.w || q >= nav.h) continue; const dx = (p + .5) * CELL - X, dz = (q + .5) * CELL - Z; if (Math.abs(dx * c - dz * n) < hu * k + .3 && Math.abs(dx * n + dz * c) < hv * k + .3) g[q * nav.w + p] = 0; } }
     for (const [u, y, v, col, p, R] of o.l) { const [X, Z] = put(u, v); lights.push({ x: X, y: y * k, z: Z, ...L(col, p, R * (k > 1.4 ? .8 * k : 1), { halo: 0 }) }); } for (const [u, y, v] of o.c) { const [X, Z] = put(u, v); smoke.push([X, y * k + .1, Z]); }
   }
+  if (NEW_SMITH) for (const [x, z, R] of SOLID) block(x, z, R);
   // ---- things
   const seats = [], soft = []; for (const [m, x, z, deg, o = {}] of THINGS) {
     const p = { m, x, z, y: o.y || 0, yaw: deg * D, s: o.s || 1, far: 4, solid: o.solid || 0 }; props.push(p); if (p.solid) if (LOOSE.test(m) && !p.y) soft.push(p); else block(x, z, p.solid + .12); if (o.seat) for (const u of [-.36, .36]) seats.push({ x: x + Math.cos(p.yaw) * u * p.s, z: z - Math.sin(p.yaw) * u * p.s, yaw: p.yaw, y: .02 }); const Q = LAMPS[m]; if (Q && !/^p_still|^h_heresy|waypoint/.test(m)) for (const q of Q) { const c = Math.cos(p.yaw), n = Math.sin(p.yaw), u = m === 'h_lamp_post' ? -.42 : q.x || 0; lights.push({ x: x + u * c * p.s, y: p.y + q.y * p.s, z: z - u * n * p.s, ...q.l, ...(m === 'h_lamp_post' ? { p: 27, r: 10, c: WARM, halo: .8 } : {}), prop: p }); }

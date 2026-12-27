@@ -11,7 +11,7 @@ What is packed how (the game's half is src/core/unpack.js, a node tool's is tool
   Numbers  are foretold from what is known and only the difference is kept: a place from the triangle before it (the fourth corner of a parallelogram), its spot on the sheet from the shape of the triangle, the normal from the faces round it, the tangent from sheet and places
           (nine in ten need nothing at all), weights from the two neighbours.
   All that is zipped, table by table."""
-import json, os, struct, sys, zlib
+import json, os, re, struct, sys, zlib
 import numpy as np
 
 NAME = 'VELSCOUR_pack'; NRM = 96; TAN = 256; CT = {5120: 'i1', 5121: 'u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
@@ -205,7 +205,12 @@ def deflate(parts):
     all_ = b''.join(d for d, _ in out); return b'\x78\xda' + b''.join(n for _, n in out) + b'\x03\x00' + struct.pack('>I', zlib.adler32(all_))
 
 
-def step_of(size, body): return max(min(size / 8192, .0002 if body else min(.0006, max(.0002, size / 10000))), size / 65000) or 1e-6
+def held(j): e = next((n['extras'] for n in j.get('nodes', ()) if 'extras' in n), {}); return not j.get('skins') and bool(re.match(r'(?!prop|house|beast|[a-z]_)[a-z]', e.get('kind') or ''))
+
+
+def step_of(size, body, held=False):
+    """How fine the grid is, in metres. What is held is laid on the finest there is: the game looks for the haft in a slice through it (anim/arms.js), and of two places alike to a hair another one won."""
+    return max(0 if held else min(size / 8192, .0002 if body else min(.0006, max(.0002, size / 10000))), size / 65000) or 1e-6
 
 
 def squeeze(b, turn=None, snip=None, trace=None):
@@ -213,12 +218,14 @@ def squeeze(b, turn=None, snip=None, trace=None):
     j, B = split(b); m = j['meshes']; p = m[0]['primitives'][0]; at = p['attributes']; J = j['accessors']
     if len(m) != 1 or len(m[0]['primitives']) != 1 or 'indices' not in p or not {'POSITION', 'NORMAL', 'TANGENT', 'TEXCOORD_0'} <= set(at) or any(k not in KNOWN or (J[i]['componentType'], NC[J[i]['type']]) != KNOWN[k] for k, i in at.items()): raise ValueError('not a model of the Forge')
     G = {k: table(j, B, i) for k, i in at.items()}; I = table(j, B, p['indices']).ravel().astype(np.int64); ex = next((n['extras'] for n in j['nodes'] if 'extras' in n), {}); V = G['POSITION'].astype(np.float64); body = 'JOINTS_0' in at
+    for k in ('_REGION', '_SLOT', '_AO'):                                                       # a table that stops short of the last points (straps put on later): what is missing hangs on the trunk, in full light
+        if k in G and len(G[k]) < len(V): G[k] = np.concatenate([G[k], np.full((len(V) - len(G[k]), 1), 255 if k == '_AO' else 0, G[k].dtype)])
     if turn is not None:
         t = G['TANGENT']
         for a, n in ([(0, len(t))] if not len(turn) else zip(turn[::2], turn[1::2])): t[a:a + n, 3] = -t[a:a + n, 3]
     sp = spans(ex); ends = sorted({0, len(I), *[a for _, (a, _) in sp], *[a + n for _, (a, n) in sp]})
     if snip is not None and len(snip): S = np.array(snip).reshape(-1, 3); one = lambda T: (lambda r: np.stack([T[np.arange(len(T)), (r + k) % 3] for k in range(3)], 1))(T.argmin(1)); K = lambda T: (lambda q: (q[:, 0] << 34) + (q[:, 1] << 17) + q[:, 2])(one(T)); T = I.reshape(-1, 3); T[np.isin(K(T), K(S))] = 0
-    lo = V.min(0); step = step_of(float((V.max(0) - lo).max()), body); Q = np.floor((V - lo) / step + .5).astype(np.int64)
+    lo = V.min(0); step = step_of(float((V.max(0) - lo).max()), body, held(j)); Q = np.floor((V - lo) / step + .5).astype(np.int64)
     im = j['images'][j['textures'][j['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']]['extensions']['EXT_texture_webp']['source']]; v = j['bufferViews'][im['bufferView']]; wide = webp_width(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]); bits = min(14, max(11, int(np.ceil(np.log2(wide * 5))))); top = (1 << bits) - 1
     U = np.floor(G['TEXCOORD_0'].astype(np.float64) * top / 65535 + .5).astype(np.int64)
     # points that are alike in everything are one
@@ -235,7 +242,7 @@ def squeeze(b, turn=None, snip=None, trace=None):
         b0 = np.where(ks[go][:, None], unit(np.where(ks[go][:, None], dec[tw[go]], (0, 0, 1)).astype(float)), n0[go]); t, s = frame(b0); x, y, z = [(N[go] * k).sum(1) for k in (t, s, b0)]; l = np.abs(x) + np.abs(y) + np.abs(z); x, y = x / l, y / l; f = z < 0; x, y = np.where(f, (1 - np.abs(y)) * np.where(x < 0, -1, 1), x), np.where(f, (1 - np.abs(x)) * np.where(y < 0, -1, 1), y)
         r[go] = np.floor(np.stack([x, y], 1) * NRM + .5).astype(np.int64); dec[go] = turned(b0, r[go, 0], r[go, 1]); done[go] = True; go = np.flatnonzero(~done & ks & done[tw])
     R.update({'nrm%d' % k: by(zig(r[np.minimum(c, 2) == k])) for k in range(3)})
-    tg = G['TANGENT'][oV].astype(np.float64); t, s = along(Q, U, T, VP, dec); an = np.arctan2((tg[:, :3] * s).sum(1), (tg[:, :3] * t).sum(1)); an[(tg[:, :3] ** 2).sum(1) < 3600] = 0; an = np.floor(an / (2 * np.pi) * TAN + .5).astype(np.int64); R['tan'] = by(zig((an + TAN // 2) % TAN - TAN // 2))
+    tg = G['TANGENT'][oV].astype(np.float64); t, s = along(Q, U, T, VP, dec); an = np.arctan2((tg[:, :3] * s).sum(1), (tg[:, :3] * t).sum(1)); an[(tg[:, :3] ** 2).sum(1) < 100] = 0; an = np.floor(an / (2 * np.pi) * TAN + .5).astype(np.int64); R['tan'] = by(zig((an + TAN // 2) % TAN - TAN // 2))
     prev = np.maximum(np.arange(n) - 1, 0); sg = tg[:, 3] < 0; R['sign'] = by(sg ^ np.where(np.arange(n) > 0, sg[np.where(a >= 0, a, prev)], False)); like = np.where(c > 0, tw, np.where(a >= 0, a, prev)); ab = (c == 0) & (a >= 0) & (b_ >= 0)
     if body:
         W = G['WEIGHTS_0'][oV].astype(np.int64); K = np.where(W > 0, G['JOINTS_0'][oV].astype(np.int64), 255); i = np.argsort(K, 1, kind='stable'); K, W = np.take_along_axis(K, i, 1), np.take_along_axis(W, i, 1)

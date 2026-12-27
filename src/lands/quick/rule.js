@@ -6,6 +6,7 @@ import { instruments } from '../../audio/audio.js';
 import { foeBite } from '../../data/scale.js';
 import { matter, burst, hang, stain, fleck, glow, noises, hash, rnd, mul, mix, TAU } from './matter.js';
 import { solid } from './solids.js';
+import { beast } from './beast.js';
 const WARM = '#ffd98a', IRE = '#ff9a7a', CALM = '#a9d8b4', hyp = Math.hypot, near = (a, b, r) => (a.x - b.x) ** 2 + (a.z - b.z) ** 2 < r * r, DARK = [.010, .008, .012], within = (L, u, k = 1) => L.some((s) => near(s, u, s.r * k + (u.hero ? .1 : 0)));
 
 /** What every part has. o: its row; X: what it is made of; dial: a number of its own out of its name. */
@@ -210,6 +211,8 @@ const KIND = {
     clear() { this.ear(1, .2); super.clear(); }
   },
 };
+/** What is hunted shows itself on the way (beast.js). */
+KIND.beast = beast(Part, Clock);
 export const RULES = Object.keys(KIND);
 /**
  * rule({ name: { kind, of, says: [...], ... } }, { stages, more, own }).

@@ -292,6 +292,22 @@ They come by boat, on ropes and on wings, and whoever goes over the rail is gone
 | **Captain Vane, Bosun Halfpint, Stoker Grue** `ap_rook`, `ap_bosun`, `ap_stoker` | lieutenant | One to a tale: swings in on a rope, a pistol, and a ruse of his own. |
 | **The Red Sky Reckoner** `ap_reckoner` | guardian | Has the flagship fire for him; cuts a rope and the ship falls; takes the wheel and she heels. |
 
+## The Charcoal Burners' Camp: well fed
+
+A clearing in the Dark Forest that nobody has aired for a hundred years. *The kilns are breathing. They have been well fed.* Lanes between firewood stacked as high as two men and turfed over, soot and pale ash underfoot, a lid of smoke instead of a sky; and in all this black the only colour is the fire one sees through the cracks. At the end stands the mother kiln, seven metres, with a door like a mouth, and it is open. **Only here: smoke.** Every kiln has a vent; whoever walks up to one while he is hunted kicks it open, and it pours out along the ground, thick and slow. In it nobody sees far: they are slow and strike beside, he hits harder because he knows where they were, and it is as dark for him as for them. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Soot Carrier** `v_char_carrier` | A back with a basket on it, and the basket glows. Nobody has told him that he may put it down. | crowd | Bends, and the **coals run after you along the ground**, round one corner and past you, and lie there. | Bent double under the load, small steps. |
+| **Stoker** `v_char_stoker` | Long and thin, and his face has been too close to the door for years. | bruiser | Three furrows with the **rake, out, and the same three home again**, with you in them. | Prowling, the rake dragged behind him. |
+| **Kiln Golem** `v_char_golem` | A kiln that got up. It has a door in its belly, and there is still somebody in there. | heavy | **Opens the door.** | Lurches from one leg to the other; the lid claps. |
+| **Bellows Lung** `v_char_bellows` | They needed a bellows, and he had a chest. | caster | Lets out everything he has at once: a **wall of smoke that comes on** and takes you with it. | As if on strings; between two breaths he hangs. |
+| **Ember Hen** `v_char_hen` | They kept hens, for the eggs. The hens slept on the kiln, because it is warm there. | swarm | Lays **one more, and it is hot**. | In bursts, never where one strikes. |
+| **Mother Cinderhand** `v_char_cinderhand` | *She has put them in with this hand, and with this hand she takes them out.* An old woman in an apron, with firewood and somebody on her back, and one arm of charred wood as long as she is. | guardian | **The hand comes down**, and what is under it goes on burning; reaches into the apron and **throws what she has got hold of**. From two thirds on she **draws others out of the kiln**, in the last third the **kiln draws breath**, and everything slides to her. | Wading, on a poker; the hand trails. |
+
+What stands there: walls of cordwood in which some ends are not wood, soot-black trunks for posts, the kiln that glows, a stack that is just being laid (the long ones first, then the short ones, then the turf), huts of sods, hen coops, chopping blocks, tar. The steps are planks on logs.
+
+**Left out, for the critics' pass**: a pit saw and a cart on the way in; a lid of smoke that one sees from beneath; the hens on the roofs. **Known to be wrong**: it is a dark place, and in an opened vent's smoke a phone shows little but outlines; the great kiln's mouth is half out of the picture on an upright phone when one stands close to it. *No critic has seen this place.*
 ## Stiltwick: what knocks is answered
 
 A town, not a fight: nobody here is a foe. Six decks on legs over black water, joined by bridges and stairs, and in the water lie yellow stars that the sky does not have. Every door is red, everything is tarred up to the tide line, rails are oars, and in the middle stands the tide post with its lamps. Under the boards something knocks, two to five times. Everybody stops, whoever stands nearest stamps the same number back, and trade goes on. The hero may do it himself: tap the ring on the boards before they do.

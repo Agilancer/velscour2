@@ -348,7 +348,7 @@ def v_barr_arms():
 @make
 def v_barr_gun():
     """A six-pounder. When the shot ran out they were told to use what they had."""
-    T = Thing('v_barr_gun', 553, sat=1.05, light=1.08, blood=.10, land=FROST, S=1024, out=1024, scale=1.5); g = T.g; A = np.array([0, .74, .10])
+    T = Thing('v_barr_gun', 553, sat=.80, light=1.08, blood=.10, land=FROST, S=1024, out=1024, scale=1.5); g = T.g; A = np.array([0, .74, .10])
     for q in (-1, 1):
         x = q * .66
         for (r0, r1, w, st) in ((.60, .685, .050, 'barr_door'), (.685, .710, .054, 'barr_iron')): V, F, U = lathe([(r0, -w), (r1, -w), (r1, w), (r0, w), (r0, -w)], 18); T.add((V @ turn((0, 0, 90)).T + [x, A[1], A[2]], F, U), st)

@@ -292,6 +292,43 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## Lanternrest: a lantern goes out
+
+A town, not a fight. Decks of brown boards round the last oak of the Dark Forest; in the oak hangs the Mother Lantern, and on her panes the Great Hunt rides round and round as a shadow. One comes in at the top and goes down by log stairs. The light is amber and comes out of lanterns, hundreds of them, on posts, on strings and over the gulf; the ground far below is dark. Now and then one lantern goes out: until it burns again nobody says a word, and far below something pale opens its eyes. Whoever lights it is paid for it; the hero does it himself when he is the nearest.
+
+| Who | Trade |
+|---|---|
+| Seven of their own body | five keepers and two of the folk: `v_rest_corvin`, `mabbe`, `ysolde`, `pike`, `garrick`; `wren`, `jen` |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters) and `tools/blend/lantern_eaves.py`; between Stiltwick and the Black Wood.
+
+Known to be wrong: the Mother Lantern with her stump weighs more than the guide allows (9,600 triangles). **No critic has seen this place.**
+
+## Sunscorch Oasis: a third for the wheel
+
+A town, not a fight. A round market on pale sand at noon, over it striped sails that are seen only as the shade they throw. In the middle a water wheel that turns by itself. When a bucket comes up with nothing in it, everybody looks away, and the plainest thing in the hero's bag is gone, or a coin; the next time he comes there is something better in the bucket.
+
+| Who | Trade |
+|---|---|
+| Six of their own body | the keepers `v_awn_quench`, `ibb` (on stilts), `lensman`, `sawney`, `moll`, `ossa` |
+| Two of their own body | the folk `v_awn_vessel` and `dyer`; the dog and the camel are its own too |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters, ramps for stairs) and `tools/blend/sunscorch_oasis.py`. **No critic has seen this place.**
+
+## Ninth Bell Harbour: the ninth is for them
+
+A town, not a fight. Three streets of limewash on a black rock: in at the top beside the light, down to the quay where the Dawnwake lies. A green lamp turns over the roofs and its light runs along the walls. Eight bells hang under the gallery; the ninth hangs under water and rings by itself, and then the drowned have leave: for a minute they come up over the edge of the quay and shop, polite, in wet coin. One of them sells a shard of two amounts for half of what it costs on land.
+
+| Who | Trade |
+|---|---|
+| Five of their own body | the keepers `v_quay_wick`, `hatch`, `tongue`, `ink`, `plumb` |
+| Four of their own body | the folk `v_quay_lay` (walks backwards) and `dawn`; the drowned `late` and `wed`; the seals are its own too |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters) and `tools/blend/ninth_bell.py`. **No critic has seen this place.**
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

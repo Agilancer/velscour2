@@ -21,6 +21,9 @@ export const LATER = {
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
+  lantern_eaves: () => import('./lantern_eaves/index.js'),
+  sunscorch_oasis: () => import('./sunscorch_oasis/index.js'),
+  ninth_bell: () => import('./ninth_bell/index.js'),
   black_wood: () => import('./black_wood/index.js'),
 };
 const here = {};

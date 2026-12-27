@@ -69,6 +69,8 @@ A town has no kit, no foes and no guardian. Whoever has walked into it has opene
 4. **Its own thing.** One small habit that no other town has (Stiltwick: what knocks is answered), in `only.js`.
 5. **Registered.** `LATER` in `src/lands/bring.js`, `P` and `WAY` in `src/data/places.js` with `town: true`.
    Quests hang on people by town and id (`npc_<trade>`, `folk_<key>` out of `people.js`): once a town is merged, its keys in `people.js` stay as they are.
+   Words a town need not use, all told in the head of `quicktown.js`: `hang` (what hangs over the ground), `smoke`, `spin` (a part that turns), `swing`, `unseen` (only its shade is drawn), `fixed` (scenery in one certain place, a ship), `climb: 'ramp'`, `a+b` in `stand` (two models as one thing), and for people `at: '<something in stand>'`, `with`, `out` (not there until `only.js` calls him), `back` (goes backwards).
+   At least four keepers and two of the folk get bodies of their own (`tools/blend/quickbody.py`). The great thing has to be in the first picture on a phone: sink its foot under the ground until its head is at the height of the eye.
 6. **Tested.** `node tools/tests/towns.mjs <town>` (shut all round, every keeper within 25 s, nobody hidden behind a house, the way passes the great thing), then `node tools/tests/town.js area=<town>` (every trade pressed and paid, the visit by itself, the way out). Then look: gate, great thing, the far corner, the portal, at 390x844, 844x390 and 1280x720.
 
 What a house weighs: 1,000 to 2,300 triangles, 97 to 150 KB as baked, 56 to 72 KB once packed (`tools/forge/pack.py`). It is drawn whole at `mid` as well, since the coarser level tore clapboards into wedges.

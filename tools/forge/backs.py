@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [ROOT, os.path.join(ROOT, 'tools', 'forge')]
-from stretch import Glb, OUT
+from stretch import Glb, OUT, glb as P
 OAK = (.300, .200, .125)
 STUFF = dict(scale=((.215, .085, .060), 0), wyrmhead=((.195, .070, .055), 0), feather=((.225, .215, .205), 1), jade=((.150, .170, .135), 1), saint=((.300, .270, .225), 1), starpall=((.120, .125, .175), 0), worldend=((.120, .110, .108), 1), light=((.345, .290, .215), 1), sunburst=((.330, .215, .110), 1))      # colour, boards (1) or hide (0)
 
@@ -95,7 +95,7 @@ def one(name):
         w = p.width; q = Image.new('RGB', (w, w * 5 // 4)); q.paste(p, (0, 0)); q.paste(Image.fromarray((new[k] * 255).astype(np.uint8)).resize((w, w // 4), Image.LANCZOS), (0, w)); b = io.BytesIO(); q.save(b, 'WEBP', quality=dict(base=84, orm=78, normal=84)[k], method=5); vw[pics[k]['bufferView']] = b.getvalue()
     B = bytearray()
     for i, v in enumerate(g['bufferViews']): d = vw.get(i) or bytes(G.b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]); B += b'\0' * (-len(B) % 4); v['byteOffset'], v['byteLength'] = len(B), len(d); B += d
-    B += b'\0' * (-len(B) % 4); g['buffers'][0]['byteLength'] = len(B); j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); open(G.path, 'wb').write(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(B), len(j), 0x4E4F534A) + j + struct.pack('<II', len(B), 0x004E4942) + bytes(B)); return f'{name}: {ex["lods"][0][1] // 3} triangles, {os.path.getsize(G.path) // 1024} KB'
+    B += b'\0' * (-len(B) % 4); g['buffers'][0]['byteLength'] = len(B); j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); P.write(G.path, struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(B), len(j), 0x4E4F534A) + j + struct.pack('<II', len(B), 0x004E4942) + bytes(B)); return f'{name}: {ex["lods"][0][1] // 3} triangles, {os.path.getsize(G.path) // 1024} KB'
 
 
 if __name__ == '__main__':

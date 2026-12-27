@@ -5,7 +5,7 @@ import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from relod import opened, acc
-from stretch import Glb, OUT
+from stretch import Glb, OUT, glb
 LIMBS = dict(wicker_porter=[('foreL', 'handL', 'armL', 'foreL', 1.15, 1.45), ('foreR', 'handR', 'armR', 'foreR', 1.15, 1.45)])     # from, to; onto, to; how thick at the shoulder and at the elbow
 
 
@@ -22,7 +22,7 @@ def write(path, j, b, at, levels, extra, pics={}):
         if i not in used: v = j['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0); J['accessors'][i]['bufferView'] = put(b[o:o + v['byteLength']], **{k: v[k] for k in ('byteStride', 'target') if k in v})
     for i, q in enumerate(j['images']): v = j['bufferViews'][q['bufferView']]; o = v.get('byteOffset', 0); J['images'][i]['bufferView'] = put(pics.get(i) or b[o:o + v['byteLength']])
     next(x['extras'] for x in J['nodes'] if 'extras' in x).update(extra); body.extend(b'\0' * (-len(body) % 4)); J['bufferViews'] = views; J['buffers'][0]['byteLength'] = len(body); h = json.dumps(J, separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4)
-    open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(h) + len(body)) + struct.pack('<I4s', len(h), b'JSON') + h + struct.pack('<I4s', len(body), b'BIN\0') + body)
+    glb.write(path, struct.pack('<4sII', b'glTF', 2, 28 + len(h) + len(body)) + struct.pack('<I4s', len(h), b'JSON') + h + struct.pack('<I4s', len(body), b'BIN\0') + body)
 
 
 def unit(v): return v / max(np.linalg.norm(v), 1e-9)

@@ -305,7 +305,7 @@ export class Siege {
   }
   // ------------------------------------------------------------------------------------------- on the glass
   sealsAt(w, h) { const s = Math.min(w, h) < 500 ? 23 : 26, L = this.G.hud?.left, x = w > h && !L ? w - s - 14 : s + (L || 9), y = w > h ? h * (L ? .31 : .42) : h * .385; const d = s * 2.35, row = this.G.hud?.lined; /* a stick that stands high leaves no room for a column */ return ['bars', 'pitch', 'folk'].map((k, i) => row ? [k, x + i * d, y, s] : [k, x, y + i * d, s]); }
-  over(px, py) { const st = this.G.stage; return this.G.live && this.stage !== 'dawn' && this.stage !== 'bell' && this.sealsAt(st.w, st.h).some(([, x, y, s]) => hyp(px - x, py - y) < s * 1.25); }
+  onSeal(px, py) { const st = this.G.stage; return this.G.live && this.stage !== 'dawn' && this.stage !== 'bell' && this.sealsAt(st.w, st.h).some(([, x, y, s]) => hyp(px - x, py - y) < s * 1.25); }
   order(k) { return k === 'bars' ? this.portcullis() : k === 'pitch' ? this.kettle() : this.muster(); }
   /** The same from a controller: left, up, right on its cross. */
   bid(i) { return this.stage !== 'dawn' && this.stage !== 'bell' && this.order(['bars', 'pitch', 'folk'][i]); }

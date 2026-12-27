@@ -17,7 +17,7 @@ export class Focus {
   free(e) { const on = (n, r) => { const p = mid(r), t = document.elementFromPoint(p.x, p.y); return !!t && (n.contains(t) || t.contains(n) && t !== document.body && !t.matches('#ui, .panel')); }, r = e.getBoundingClientRect(), s = e.parentElement.closest(SCROLL), q = s?.getBoundingClientRect(), p = mid(r); return q && (p.y < q.top + 4 || p.y > q.bottom - 4 || p.x < q.left || p.x > q.right) ? on(s, q) : on(e, r); }
   list(root) { return [...root.querySelectorAll(WHAT)].filter((e) => this.seen(e) && this.free(e)); }
   /** Where one begins: with the first thing inside, not with the way out. */
-  first(root) { const L = this.list(root); return L.find((e) => e.hasAttribute('aria-current') && e.closest('.in') && !e.closest('header, .tabs, .segs')) || L.find((e) => e.closest('.in') && !e.closest('header')) || L.find((e) => !e.matches('.x')) || L[0]; }
+  first(root) { const L = this.list(root); return L.find((e) => e.matches('.on, [aria-current]') && !e.closest('header, .tabs, .segs')) || L.find((e) => e.closest('.in') && !e.closest('header')) || L.find((e) => !e.matches('.x')) || L[0]; }
   take(e, quiet) { if (!e) return; this.e = e; this.went = performance.now(); e.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); if (!quiet) this.hud.app.audio.play('ui', .25); }
   /** One step: the nearest thing that way, and rather straight ahead than aslant. */
   go(root, dx, dy) {

@@ -48,6 +48,8 @@ export class Outline {
   mat(c, shy, skin, b, map) { const k = `${shy}${skin}${map ? map.id : ''}${shy ? b.radius.toFixed(2) + b.center.y.toFixed(2) : ''}${c.map((v) => Math.round(v * 20)).join()}`; return (this.mats[k] ||= new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { ...UP, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } }, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
   /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own. */
   add(kind, root, c = KINDS[kind][1]) { const w = this.want[kind]; if (w && root) this.list.push(root, w === 1, c); }
+  /** The one a finger chose: a line in plain sight, whatever the settings say about its kind. */
+  mark(root, c) { this.list.push(root, false, c); }
   /** Draw the patches; true if there are any. */
   draw(R, C, depth) {
     const L = this.list, ch = this.S.children; if (!L.length) return (this.on = false); this.depth.value = depth; this.px.z = C.near; this.px.w = C.far; ch.length = 0; let n = 0;

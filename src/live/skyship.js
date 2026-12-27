@@ -247,7 +247,7 @@ export class Flight {
   }
   // ------------------------------------------------------------------------------------------- on the glass
   sealAt(w, h) { const s = Math.min(w, h) < 500 ? 24 : 27, L = this.G.hud?.left; return [w > h && !L ? w - s - 14 : s + (L || 9), w > h ? h * (L ? .31 : .42) : h * .385, s]; }
-  over(px, py) { const st = this.G.stage, [x, y, s] = this.sealAt(st.w, st.h); return this.G.live && this.act !== 'aloft' && this.act !== 'mooring' && hyp(px - x, py - y) < s * 1.25; }
+  onSeal(px, py) { const st = this.G.stage, [x, y, s] = this.sealAt(st.w, st.h); return this.G.live && this.act !== 'aloft' && this.act !== 'mooring' && hyp(px - x, py - y) < s * 1.25; }
   /** From a controller: any way on its cross. */
   bid() { if (this.act === 'parley' && this.eyeOn && this.line >= 0) { this.lineT = Math.min(this.lineT, .05); return true; } return this.act !== 'aloft' && this.act !== 'mooring' && this.battery(); }
   tap(px, py) { if (!this.G.live) return false; if (this.act === 'parley' && this.eyeOn && this.line >= 0) { this.lineT = Math.min(this.lineT, .05); return true; } if (this.act === 'aloft' || this.act === 'mooring') return false; const st = this.G.stage, [x, y, s] = this.sealAt(st.w, st.h); if (hyp(px - x, py - y) < s * 1.25) { this.G.audio?.play('ui', this.battery() ? .9 : .3); return true; } return false; }

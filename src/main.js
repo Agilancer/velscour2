@@ -197,7 +197,7 @@ class App {
   /** Where the hero may stand on the screen: `#hall .window` or the middle of the doll, in css pixels. */
   window() { const e = $(this.view === 'hall' ? '#hall .window' : '#ui .stand .window'), r = e?.getBoundingClientRect(); return r?.width > 20 && r.height > 20 ? r : null; }
   /** Upright with two sticks the block below is taller: the hero stands higher, most of all on a short phone, and does not sink into it while a guardian rises. */
-  raised(y, low) { return y < 0 ? (low ? .05 : -.05) : Math.max(y, low ? .10 : .03); }
+  raised(y, low) { return (y < 0 ? (low ? .05 : -.05) : Math.max(y, low ? .10 : .03)) + (this.G.siege || this.G.ship ? .07 : 0); /* a siege looks out over the wall, a ship over the rail, and both leave him low in the picture */ }
   camera(dt) {
     const st = this.stage, tall = st.w < st.h, shop = this.view === 'shop' && this.G.town, h = shop ? shop.tagged : this.G.hero, W = this.alone ? this.window() : null; let V;
     if (W) {                                                                  // as large as the window allows, whoever it is and whatever they hold

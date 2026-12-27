@@ -15,6 +15,7 @@ const PLANT = { aR: S.aR, fR: S.fR, hR: S.hR }, STAND = { aR: [.50, -.20, .84], 
 
 export default {
   // the pole carries a third of him
+  soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(10.2, { root: [-.13, -.01, .03], hips: [0, -4, -7], spine: [0, 0, 2], chest: [-2, 3, 7], neck: [-2, 0, 0], head: [-4, 0, -9], kL: [.06, 0, .05], aL: [.40, -.91, .10], fL: [.42, .70, .58] }, { root: [-.07, -.03, 0], hips: [0, -2, -4], chest: [1, 6, 4], head: [-3, -10, -3] }, null, .36),
   stance: stand(S, true),
   runPose: { aR: [.62, -.70, .34], fR: [.10, .30, .95], hR: [.12, .90, .42], aL: [.60, -.72, .24], fL: [-.18, .10, .98], hL: [0, .9, .44] },

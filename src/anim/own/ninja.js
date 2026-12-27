@@ -25,6 +25,7 @@ const A = aloft(SO, { hips: [0, 1.293, -.009], L: { h: [.154, 1.173, -.009], f: 
 
 export default {
   // he does not move; only the front foot weighs a little more or less
+  soft: .3,          // no deed gives the body back to the stand faster than this
   poise: poise(12, { root: [-.05, -.01, -.02], hips: [0, -2, -7], spine: [0, 0, 2], chest: [0, 2, 4], head: [0, 0, -2], kR: [0, -.019, 0] }, { root: [.03, -.03, .03], hips: [0, 0, 0], chest: [0, 0, 0], head: [0, -7, 0] }, [0, 27]),
   stance: { ...NI, neck: [-4, 24, 0], head: [-18, 36, 0], kL: [-.02, 0, .30], kR: [.04, 0, -.30], root: [-.05, -.26, -.10] },
   runPose: { ...bent(86, { aR: [.44, -.20, -.88], fR: [.34, -.16, -.93], hR: [.22, .06, -.97], aL: [.76, -.64, .0], fL: [.46, .0, .89], hL: [-.10, .55, .83] }), spine: [18, 0, 0], chest: [26, 14, 0], neck: [-14, -10, 0], head: [-34, -20, 0] },

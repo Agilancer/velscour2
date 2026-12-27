@@ -106,3 +106,52 @@ The test is right about what it looks at: it agrees with my own measurements for
 2. one boot in the air: "over" takes the lower of the two (Ninja 19 mm: 1).
 3. the real sole: three stiff points under the ankle instead of the skinned boot (Gunner -6, Paladin and Slime Lord -4 mm shown as 0).
 4. a boot more than 8 mm up may slide as it likes; steps are counted and never flagged.
+
+## Second showing
+
+**What was judged:** the working tree of 23:54 (the same `src` as commit `044599f`) and the sheets of the second showing. **How:** as before, with my own scripts: seven clips a hero after the end, then all 1,148 movements of all twenty; strips of my own that go on past the end of the deed. "Before" is the tree of the first showing, "old" is `55b517b`. Wrists, elbows, hafts and `inside.mjs` still 0; `feet.mjs` without a "!".
+
+### monk: 8.5 APPROVE
+The must is cured. After all three blows, cast, throw and both signs the lotus goes 7.6 to 8.2 m/s at most (18.8 before), the hand 3.1 to 4.4 (7.0), spread over .2 s; on the strip one sees him set the staff down and not have it snatched from him. The staff's foot slips under 1 cm, the boots not at all. Coming to a halt from a run is as it was (9 to 10 m/s in all twelve phases of the step).
+1. [should] Nine-Dragon Gale, .05 to .20 s after the end: the recording leaves him turned 60 degrees to his right with the staff behind his back, and it whips round him, 1.2 m at 31 m/s, hand 9.8 (old: 16). The only movement of his 57 that still snaps for good. Not a must: one skill, and it is the tail of a whirl -> `{ fade: .22, home: .60, out: .30 }`. A longer `out` alone makes it worse (47). Tested and looked at: 1.8 m/s after the end, the staff comes down inside the gesture at 15.
+2. [should] Dragon Strike, .03 to .11 s after the end: 18.7 m/s (old: 28) -> `KICK(..., 'bow/melee-kick', { out: .36 })`. Tested: 8.5.
+
+### What the soft return and the longer fades did
+- **monk, necromancer, vampire, totem_master:** no harm found. Boots slide on the way home exactly as far as before (0 to 14 cm), soles 0 mm, no wrist changed. Staff foot of the Totem Master: 2 cm after blows. After his signature it is still set down with one jerk of 13 cm; that is old. The Witch was rightly left out: her crook stays within 1.6 cm.
+- **necromancer, great move:** 9.9 m/s, the highest of the four, and it is under the limit. [should] `out` .16 to .36, tested 8.1.
+- **dragoon, both signs:** 19 to 9. Sound. The lance goes plumb for a moment and leans back again; that can be read as a man settling his grip.
+- **wizard, signature:** 12.6 to 7. Sound, the boots go home at 1.6 and not 2.7 m/s.
+- **ninja, second blow:** 13 to 5.7. Sound, he sinks into the crouch instead of being dropped into it.
+- **lancer, third blow and great move:** lance 5. Sound. [should] third blow, .06 to .22 s after the end: the tall shield leans over to 25 degrees and rights itself again. Old, but over 15 degrees it now lasts .15 s and not .07. The angles of the shield are at rest by then; it is the trunk that unwinds under it -> hold the shield upright against the floor while the blow fades, or leave it. I have no tested cure: neither `home` nor another `out` takes it away.
+- **dragon_knight, third blow, new way home:** sound. The sword goes round before him once and one way, the knee comes up out of the lunge first, nothing passes through shield or leg. Better than the three bursts.
+
+### One line each
+- **paladin: 8.5 APPROVE.** Better: the left knee works between 20 and 35, soles 0 to -2 mm, he waits and no longer props himself up.
+- **ninja: 8.5 APPROVE.** Better: the ball of the right foot is down (4 mm), heel up, the crouch loaded.
+- **slime_lord: 8.5 APPROVE.** Better: both soles within 1 mm.
+- **gunner: 8.5 APPROVE.** Better: left sole -1 to +1 mm. Nothing left.
+- **vampire: 8.5 APPROVE.** Better: blade home at 4 m/s (12.9).
+- **totem_master: 8 APPROVE.** New left arm: better. Elbow at the ribs, forearm carries, wrist bent 36 to 38 (was 41), the idol sits on the heel of the hand beside his head and is clear in all four game cameras. The cape closes the gap.
+- **necromancer 8, ranger 8:** wand and open hand whole on the crops; the approvals stand.
+- **rogue, signature: 8 APPROVE.** Better: toe .8 cm in the floor (3.8), the breast runs on through the hold.
+- **rogue, great: 8.5 APPROVE.** Better: she lands on her hand (3 to 9 cm over the floor), hips 8.2 m/s (10.3), toe 1.3 cm (5), and the look over the shoulder can now be found.
+- **vampire, great: 8.5 APPROVE.** Better: never both boots off the floor. He breathes in standing on something.
+- **totem_master, great: 8 APPROVE.** Better: the right foot steps (4 cm up, no slide between .60 and .80), the idol no longer hides behind the arms.
+- **paladin, swing1: 8 APPROVE.** Unchanged.
+
+**Nothing has got worse. All twenty stands and all five moves stand approved.**
+
+### `home.mjs`
+Right in what it measures: within .5 m/s of mine for all twenty. Limits 11 and 5 are looser than the 8 and 4 I named; I can live with them, barbarian (10.3) and death_knight (10.3) sit just under. It is blind to:
+1. **50 of 57 movements a hero.** It plays seven. Skills, `hurt*`, `guard`, `leap`, `dash` are not in it. My sweep over all 1,148 finds 48 whose right hand's weapon goes home faster than 11 m/s, and 14 for the left hand.
+2. **the left hand's load**: shields, second axe, boomerang. Only `hands.R` is measured.
+3. **turning on the spot**: a shield that turns over in the fist moves its ends less than it turns. Measure degrees a frame too, limit 15.
+4. **what starts before the end**: clips with `home` go home earlier. Measure from `home`, or from .1 s before the end.
+5. the way from a deed into a step, and halting. I measured halting: no fault.
+
+### Found on the way: old, not part of this round, but worse than what I rejected the Monk for
+None of this comes from the new stands; all of it is the same in `55b517b`. It does not touch the approvals above, which are for the stands and the five moves. It is the next piece of work.
+1. [must, wherever the lancer's movements are judged next] **lancer, `hurtL` and Sweeping Cleave, .01 to .12 s after the end: the tower shield turns a somersault.** Every time he is hit from the left. It lies flat before his knees at .62 and shows its edge at .63, 119 degrees in one frame; seen from the front and from the game camera. The same in dragoon's Gungnir and Dragonfall (156 degrees in a frame, by number). Cause: `sh` is mixed as plain angles, the clip ends at yaw -269 and the stand is at +91, the same direction one whole turn apart -> `rig.js`, line 200, for `ci.sh`: mix towards `T[c] + 360 * Math.round((cur[i + c] - T[c]) / 360)` instead of `T[c]`. Tested: `hurtL` and Sweeping Cleave 2 degrees a frame at most, Gungnir 14. Dragonfall still turns over and needs a key of its own.
+2. [should] weapons that fly home at the speed of a blow, all after skills: death_knight Defile 62 m/s (looked at: from the floor to over the shoulder in four frames) and Blood Strike 28, dragon_knight Dragonflight Swarm 62, Wyrm Coil 45, Dragon Tempest 26, Dragon Wings 25, paladin Dawnblade 42 to 46. All but Dragon Wings have a `home` that begins .04 to .11 s before their end, which leaves the stand no time -> drop `home` and give `out: .36`. Tested: Dawnblade 41 to 13, Dragonflight Swarm 62 to 20; Defile stays at 52 and needs a key on the way up.
+3. [should] dragoon: 27 of 57 movements bring the lance home at 19 m/s -> `out: .3` for all he does, not only for the signs. Tested on Twin Thrust: 9.
+4. [should] boomerang_knight, both signs, left hand: 14 m/s -> `out: .3`. Tested on the great move: 6.9.

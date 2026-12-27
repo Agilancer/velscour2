@@ -16,6 +16,7 @@ const FIRST = Object.fromEntries(['aR', 'fR', 'hR', 'aL', 'fL', 'sh'].map((c) =>
 
 export default {
   // behind the wall, pushed into the front knee
+  soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(8.2, { root: [.08, -.01, .05], hips: [0, -3, 5], spine: [0, 0, -2], chest: [-2, 4, -2], neck: [-2, 0, 0], head: [-4, 0, 4] }, { root: [-.01, .02, -.02], hips: [0, -2, 1], chest: [0, 3, 0], head: [-4, 10, 0] }),
   stance: stand(S),
   runPose: { aR: [.73, -.64, .23], fR: [-.59, -.53, .61], hR: [.12, .58, .80], aL: [.66, -.80, .10], fL: [.18, -.10, .98], sh: [6, 6, 84] },

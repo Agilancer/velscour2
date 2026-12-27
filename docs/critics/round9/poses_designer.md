@@ -126,3 +126,45 @@ None of the three keeps a hero from 8.
 2. Things with a face still show the camera their lid: idol and skull -> tip them back by 25 to 35 degrees.
 3. What is held stands before the body in the body's own colour: right pistol (gunner), neck of the lute (bard), head of the mace (paladin), jar (slime_lord) -> .08 to .15 m further out.
 4. Fist and handle do not quite meet: rapier (vampire), shield bar (dragon_knight), book (monk) -> 3 to 8 cm.
+
+# Second showing
+
+Judged from the new sheets beside those I judged last, the four sheets in signs/, and my own renders: the third blow of the dragon_knight and the landing of the rogue at finer steps, and the suits with and without the cut. `feet.mjs` on the nine: .000 to .007 m/s, staffs 0 to 1 cm. `wrists.mjs` on dragon_knight, rogue, totem_master, vampire, ranger: no movement breaks a wrist.
+
+**All twenty approvals stand. All moves shown stand approved. No new must.**
+
+## I have to correct myself
+Above I wrote "Holes: none that come from the cut". That was wrong. Compared again, larger:
+- totem_master: the cut had torn him open under the right shoulder and above the right hip, and had made the black patch under the left arm larger. I had put the shards and the patch down to the model alone.
+- bard, back view: a gap of about 4 x 8 cm with daylight at the right edge of the cape. Without the cut it is half as large.
+- ranger, back view: a hole of about 2 x 3 cm through the green cape beside the right armpit. Without the cut it is not there.
+The last two are still in. They are small, seen at eye level from behind only, not in the game camera: [should], and no mark changes.
+
+## The heroes
+- **totem_master: better, 8 stands.** The idol stands free of head and body in every game camera, also in the first, where it lay on the body before; the torn right side is whole again. Not all is gone, as the paper says:
+  1. [should] side view and game camera from his right: the smooth grey sheet between right sleeve and hip, about 25 cm wide, is back as it was in round 8 -> give its vertices to spine and hips, in a soft fall over 15 cm; do not cut it.
+  2. [should] back view and game camera from behind: under the left arm a black strip is left, about 5 cm wide, less than half of what it was -> paint it feather brown.
+  3. [should] STILL: from above the idol shows its hollow top -> tip it back by 25 to 35 degrees.
+- **paladin: same, 8.5 stands.** The knee works a little more. STILL the mace lies on the cream cloth from behind right.
+- **ninja: slightly better, 8.5 stands.** The ball of the right foot is down, heel up, the ankle is whole.
+- **vampire: same, 8.5 stands.** STILL a hand's breadth of bare grip.
+- **necromancer: better, 8 stands.** The bone is flatter and stands free of the coat. STILL crumbs at the right hip, STILL the skull shows its crown.
+- **ranger: better, 8 stands.** The hook is gone, the hand hangs loose. The hole in the cape: see above.
+- **monk: same, 8.5 stands.** The staff is plumb. STILL about 3 cm of air between fingers and book.
+- **slime_lord: same, 8.5 stands.** Soles level. STILL jar behind the head from his right.
+- **gunner: same, 8.5 stands.** Soles level. STILL the right pistol before the coat at phone size from the front.
+
+## The moves
+- **rogue, signature: better, 8.5 APPROVE.** At .31 the elbow is out and the blade hangs free: no lump any more.
+- **rogue, great stroke: better, 8.5 stands.** She lands low and wide with one hand at the floor; the blade in it passes in front of the boot, not through it.
+- **vampire, great stroke: same, 8.5 stands.** He stands on the front foot in the bow.
+- **totem_master, great stroke: better, 8 stands.** At .49 and .64 the idol is beside the face, not before it.
+- **dragon_knight, third blow: 8 APPROVE (new to me).** One wide cut from high right to low left, shield thrown back for it, and the same way home; read at once from the game camera. On the way home (.62 to .68) the blade stays in front of shin and shield.
+
+## The new rule of the cut
+**The rule is sound.** Only what ties an arm to a hip or leg and tears by more than 6 cm: it no longer opens a coat from inside. All 31 lists fit their files, no line is written twice, the largest piece set free is 2.5 cm2, and `style.mjs` now fails when a suit was built anew. My three points are cured. Cloud Step and Plague Bell drawn with and without: no hole from it. Their stiff boards of cape are still there and are a matter of weights.
+
+**But the list is not what the rule says.** I read the strongest bone of every corner: 311 of the 488 scraps do not tie an arm to a hip or leg, 305 of them on the first suits, which kept their old lists (carrion_witch 189 of 189, death_knight 15 of 15, dragoon 10 of 17, bard 11 of 54). I compared fifteen first suits with and without the cut: holes only on bard and ranger. On the carrion_witch the old list is needed, it takes a black spike off her left hip. So keep them, but:
+1. [should] ranger: take out the six lines at the back of the right armpit (middle of the triangle, model at rest: x -.21 to -.14, y 1.05 to 1.20, z behind -.10). Tried, standing: the hole is gone and no sheet comes back.
+2. [should] bard: take out the 27 lines at the right above y 1.06 (x beyond -.15). Tried, standing: the gap is half as large and no sheet comes back. Look at both in the run before it is kept.
+3. [should] say in FORGE.md that the first suits carry hand-kept lists from the wider rule, or the next one who reads it will trust a rule that did not make them. `snip=1` adds to an old list and never takes away.

@@ -9,6 +9,7 @@ const S = { hips: [2, -12, -1], spine: [8, 6, 2], chest: [-12, 4, 1], look: [6, 
 // upright and slow: the mace rests on his shoulder, the shield hangs before him like a church door; every blow is one great hammer blow
 export default {
   // he waits behind the shield: the weight on the hind leg, the chest carried high
+  soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(9.5, { root: [-.13, -.09, -.04], hips: [-3, -8, -8], spine: [-2, 2, 5], chest: [-6, 10, 8], neck: [0, -4, 0], head: [-4, -6, -5], kL: [.02, 0, .02], aL: [.54, -.80, .24], fL: [-.18, -.42, .89] }, { root: [-.07, 0, .01], hips: [-2, -5, -5], chest: [-4, 7, 5], head: [-4, -14, -2] }),
   stance: { aR: [.46, -.88, .06], fR: [.10, .66, .74], hR: [.30, .60, -.75], aL: [.36, -.82, .40], fL: [-.42, -.20, .88], sh: [10, -18, 2], kL: [.02, 0, .10], kR: [.05, 0, -.10] },
   runPose: { aR: [0.61, -0.73, -0.29], fR: [0.18, -0.24, 0.95], hR: [0.27, 0.53, -0.8], aL: [-0.18, -0.45, 0.87], fL: [-0.48, -0.28, 0.83], sh: [13, -29, -3], spine: [5, 0, 0], chest: [5, 0, 0], neck: [-4, 0, 0], head: [-5, 0, 0] },

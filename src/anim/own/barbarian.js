@@ -10,6 +10,7 @@ const both = (a, f, h) => ({ aR: a, aL: a, fR: f, fL: f, hR: h, hL: h });
 
 export default {
   // he would rather have begun already: over the front foot, chin out
+  soft: .3,          // no deed gives the body back to the stand faster than this
   poise: poise(8, { root: [.18, -.03, .12], hips: [0, 10, 8], spine: [-3, -6, -5], chest: [-6, -20, -8], neck: [-6, 6, 0], head: [-10, 10, 6], kL: [.02, 0, .10], kR: [0, .006, 0] }, { root: [.11, -.05, .05], hips: [0, 4, 5], chest: [-4, -12, -6], head: [-10, -4, 0] }),
   stance: {aR: [.65, -.65, .4], fR: [.5, -.63, .6], hR: [.9, -.12, .41], aL: [.59, -.68, .44], fL: [.42, -.65, .63], hL: [.71, -.7, .09]},
   runPose: {aR: [.80, -.57, .2], fR: [.66, -.60, .45], hR: [.7, -.62, .3], aL: [.80, -.57, .16], fL: [.42, -.7, .56], hL: [.74, -.66, 0]},

@@ -10,6 +10,7 @@ const J = { hips: [0, 1.303, 0], L: { h: [.151, 1.177, 0], f: [.242, .191, -.032
 
 export default {
   // the hind leg bent like a spring, the wing on that side lower
+  soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(7.2, { root: [-.14, -.03, -.05], hips: [0, -3, -9], spine: [0, 1, 4], chest: [-3, 3, 7], neck: [0, -2, 0], head: [-1, 0, -7], kL: [.03, 0, .09] }, { root: [-.08, .005, .01], hips: [0, -2, -5], chest: [0, 3, 4], head: [0, -10, 0] }),
   stance: stand(S, true),
   runPose: { aR: [.46, -.80, -.36], fR: [.40, -.06, .90], hR: [.28, .50, .84], aL: [.50, -.70, .50], fL: [-.20, .30, .93], sh: [-10, 0, 4], neck: [-6, 0, 0], head: [-7, 0, 0] },
@@ -305,7 +306,8 @@ export default {
       [1.00, { still: 1, lL: [.66, -.46, .24, 0], lR: [.66, -.46, .24, 0], hips: [16, 0, 0] }],
       [1.12, { root: [0, -.62, .04], kL: [.40, 0, .24], kR: [.40, 0, .14], hips: [34, 0, 0], spine: [34, 0, 0], chest: [18, 0, 0], look: [16, 0, 0], aR: [.40, -.40, .82], fR: [-.24, -.20, .95], hR: [.0, -.88, .46], aL: [.86, -.40, .20], fL: [.70, -.40, .56], sh: [-84, 0, 20] }],
       [1.26, { still: 1, root: [.08, -.54, .04], hips: [26, 12, 8], hR: [.24, -.86, .44], look: [-10, 0, 0] }], [1.40, { still: 1, root: [-.08, -.58, .04], hips: [32, -12, -8], hR: [-.20, -.86, .46], look: [-6, 0, 0] }],
-      [1.58, { root: [0, .0, -.06], kL: [.10, 0, .24], kR: [.12, 0, -.20], hips: [-8, -20, 0], spine: [-8, 6, 0], chest: [-16, 10, 0], look: [-20, 0, 0], aR: [.92, .10, .26], fR: [.84, .44, .30], hR: [.74, .62, .26], aL: [.80, -.50, .10], fL: [.70, -.40, .50], sh: [-60, 0, 0] }]]),
+      [1.58, { root: [0, .0, -.06], kL: [.10, 0, .24], kR: [.12, 0, -.20], hips: [-8, -20, 0], spine: [-8, 6, 0], chest: [-16, 10, 0], look: [-20, 0, 0], aR: [.92, .10, .26], fR: [.84, .44, .30], hR: [.74, .62, .26], aL: [.80, -.50, .10], fL: [.70, -.40, .50], sh: [-46, 0, 0] }],
+      [1.80, { root: S.root, kL: S.kL, kR: S.kR, hips: S.hips, spine: S.spine, chest: S.chest, look: S.look, aR: S.aR, fR: S.fR, hR: S.hR, aL: S.aL, fL: S.fL, sh: S.sh }]]),
     // he puts the lance through the sun and goes over with it like one of its own spokes: a wheel, arms and legs wide, and the wheel comes down on them
     'Sunfall Lance': A(1.38, [[.14, 'jump'], [.88, 'hit']], [
       [.11, { root: [.06, -.44, .0], kL: [.10, 0, .20], kR: [.14, 0, -.10], hips: [6, -10, 14], spine: [8, 0, 10], chest: [2, 0, 8], look: [-10, 0, 0], aR: [.60, -.80, .0], fR: [.70, -.60, .30], hR: [.96, -.10, .20], aL: [.80, .30, .30], fL: [.60, .76, .20], sh: [-60, -40, 0] }],

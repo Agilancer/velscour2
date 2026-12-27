@@ -23,7 +23,14 @@ const CH = { hips: 'hips', spine: 'spine', chest: 'chest', neck: 'neck', head: '
 const unit3 = (a, i) => { const l = Math.hypot(a[i], a[i + 1], a[i + 2]) || 1; a[i] /= l; a[i + 1] /= l; a[i + 2] /= l; return l; };
 
 /** Turn a readable clip into tracks. keys: [time, {channel: [a,b,c]}, ease]. ev: [time, name]. */
+// [pitch, yaw, roll]: every direction has two ways of being written (the other is [180 - pitch, yaw + 180, roll + 180]), and each of them any number of turns apart. T becomes the one nearest to where the thing is now;
+// a shield that is led from the one to the other as if they were two directions turns a somersault in his fist.
+function nearest(T, cur, i) {
+  let a = 0, b = 0; const O = [180 - T[0], T[1] + 180, T[2] + 180]; for (let c = 0; c < 3; c++) { T[c] += 360 * Math.round((cur[i + c] - T[c]) / 360); O[c] += 360 * Math.round((cur[i + c] - O[c]) / 360); a += Math.abs(T[c] - cur[i + c]); b += Math.abs(O[c] - cur[i + c]); }
+  if (b < a) for (let c = 0; c < 3; c++) T[c] = O[c];
+}
 function compile(clip, rig) {
+  if (rig.def.soft && clip.home > clip.dur - .12) clip = { ...clip, home: undefined };          // sets out for home when it is all but over: too late to be a way, the stand would snatch the weapon. The soft end does it instead
   const tr = [];
   for (const [t, pose, ease = 's'] of clip.keys || []) for (const name in pose) {
     const mir = name === 'arms' || name === 'fores' || name === 'hands' || name === 'feet';          // both sides at once
@@ -182,7 +189,8 @@ export class Rig {
     for (let q = this.layers.length - 1; q >= 0; q--) {
       const L = this.layers[q], pt = L.t; L.t += dt * L.speed; const C = L.c;
       if (L.out === null) for (const e of C.ev) if (e[0] >= pt && e[0] < L.t) this.events.push(e[1]);
-      if (C.loop && L.loop !== false && L.t >= C.dur) L.t %= C.dur; else if (L.t >= C.dur && !L.hold && L.out === null) L.out = C.out ?? .2;
+      if (C.loop && L.loop !== false && L.t >= C.dur) L.t %= C.dur; else if (L.t >= C.dur && !L.hold && L.out === null) L.out = Math.max(C.out ?? .2, D.soft || 0);          // soft: a hero whose weapon is so long that a short way home is a snap (own/<class>.js)
+     
       L.w = Math.min(1, L.w + dt / L.fade); if (L.out !== null) { L.out -= dt; L.ow = L.ow ?? Math.max(.02, L.out + dt); if (L.out <= 0) this.layers.splice(q, 1); }
     }
     for (const L of this.layers) {
@@ -197,7 +205,8 @@ export class Rig {
         const dirn = this.kind[k.c] === DIR; let a = 0;
         if (j < n - 1 && L.t > k.t[j]) a = k.e[j + 1]((L.t - k.t[j]) / (k.t[j + 1] - k.t[j]));
         for (let c = 0; c < 3; c++) { const v0 = k.v[j * 3 + c], v = j < n - 1 ? v0 + (k.v[j * 3 + 3 + c] - v0) * a : v0; T[c] = v; }
-        if (dirn) { unit3(cur, i); unit3(T, 0); for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); } else if (k.c === ci.sh || k.c === ci.gr) for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); else { const lo = this.lower[k.c] || k.c === ci.chest || k.c === ci.spine ? 1 : 1; for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], this.base[i + c] + T[c], w * lo); }
+        if (dirn) { unit3(cur, i); unit3(T, 0); for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); } else if (k.c === ci.sh || k.c === ci.gr) { if (w < 1) nearest(T, cur, i); for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], T[c], w); }
+        else { const lo = this.lower[k.c] || k.c === ci.chest || k.c === ci.spine ? 1 : 1; for (let c = 0; c < 3; c++) cur[i + c] = lerp(cur[i + c], this.base[i + c] + T[c], w * lo); }
       }
     }
     // ---- a beam that is held (strain: from which second of the clip): the body leans into it, is pushed back, catches itself again, trembles; it never stands like a photograph

@@ -12,6 +12,7 @@ const over = (dur, ev, keys, o) => Object.assign(wi(dur, ev, keys, { ...o, hold:
 const ROUND = made('sword/attack2', .72, line([[0, .04], [.15, .13], [.46, .60], [.54, .66], [.80, .84]]), (() => { const z = line([[0, 0], [.26, 0], [.36, -.13], [.42, -.13], [.48, -.01], [.55, .12], [.62, .24], [.72, .42]]); const x = line([[0, 0], [.44, 0], [.60, .125], [.72, .20]]); return (o, t, b) => b.go(o, x(t), 0, z(t)); })());
 export default {
   // he hangs a little on his staff, the brow already at the next page
+  soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(9, { root: [-.11, -.01, .03], hips: [0, -7, -8], spine: [-1, 2, 5], chest: [-3, 9, 9], neck: [-5, 0, 0], head: [-9, -5, -8], kL: [.03, 0, .02] }, { root: [-.05, 0, .01], hips: [0, -4, -5], chest: [0, 6, 5], head: [-4, 9, -2] }),
   stance: ST,
   runPose: { aR: [.50, -.84, -.10], fR: [.20, -.34, .92], hR: [.24, .50, -.83], aL: [.34, -.80, .40], fL: [-.20, .24, .95] },

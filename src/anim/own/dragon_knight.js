@@ -9,6 +9,7 @@ const S = { hips: [10, -39, 8], spine: [36, 13, -13], chest: [3, -2, -1], look: 
 // low and fierce: she goes bent forward behind the horned rim, the sword trails behind her like a tail: a rake up from under, a hook of the shield, then a full turn close to the ground that whips the tail across
 export default {
   // a beast before the leap: over the front foot, the horns first
+  soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(6, { root: [.27, -.10, .20], hips: [0, -4, 4], spine: [0, 0, -2], chest: [-3, 4, -2], neck: [-2, 0, 0], head: [-2, -3, 8] }, { root: [.20, -.07, .12], hips: [0, -1, 2], chest: [-1, 2, 0], head: [-5, 8, 3] }),
   stance: { aR: [0.72, -0.52, 0.45], fR: [0.45, -0.66, 0.6], hR: [0.88, -0.41, 0.23], aL: [0.84, -0.47, 0.25], fL: [0.66, -0.09, 0.75], sh: [66, -28, -25] },
   runPose: { aR: [0.68, -0.73, -0.02], fR: [0.38, -0.31, 0.87], hR: [0.29, -0.95, -0.15], aL: [0.32, 0.06, 0.95], fL: [-0.31, 0.37, 0.87], sh: [-28, -14, 9] },

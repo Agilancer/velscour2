@@ -2,7 +2,7 @@
 from atelier import *
 from folk import *
 from flesh import *
-from crowbeasts import four
+from folk import four
 from drownmill import grasp
 BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f

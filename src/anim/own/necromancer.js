@@ -21,7 +21,7 @@ const HAUL = (() => {
 })();
 export default {
   // drawn back on the far leg, head aslant like a crow over something that still moves
-  poise: poise(8.8, { root: [.15, -.02, -.08], hips: [0, 7, 9], spine: [3, -5, -5], chest: [3, -10, -10], neck: [-2, 4, 4], head: [-2, 7, 13], kR: [.05, 0, .08] }, { root: [.10, 0, -.03], hips: [0, 4, 6], chest: [4, -6, -5], head: [2, -6, 3] }),
+  poise: poise(8.8, { root: [.15, -.02, -.08], hips: [0, 7, 9], spine: [3, -5, -5], chest: [3, -10, -10], neck: [-7, 4, 4], head: [-9, 7, 13], kR: [.05, 0, .08], fR: [.44, -.06, .90], hR: [.54, .10, .84] }, { root: [.10, 0, -.03], hips: [0, 4, 6], chest: [4, -6, -5], head: [-5, -6, 3] }, null, .36),
   stance: ST,
   runPose: { ...bent(44, { aR: [.36, -.80, -.48], fR: [.06, -.06, .99], hR: [0, .10, .99], aL: [.60, -.76, .30], fL: [.30, .06, .95] }), neck: [6, 0, 0] },
   // a creep: short steps on bent knees, the soles hardly leave the floor, the neck goes ahead and nods as a heron's does, the shoulders roll slowly over it

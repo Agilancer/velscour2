@@ -10,7 +10,7 @@ const reap = (a, h) => { const s = Math.sin(a * Math.PI / 180), c = Math.cos(a *
 const hand = (C, F) => { const k = []; for (let i = 0; i < F.length; i += 2) k.push([F[i], { fingR: [0, 0, F[i + 1] - 74], tipR: [0, 0, (F[i + 1] - 74) * 1.15] }]); const d = Object.getOwnPropertyDescriptor(C, 'keys'); return late(C, () => [...(d.get ? d.get.call(C) : d.value), ...k].sort((a, b) => a[0] - b[0])); };
 export default {
   // on the front foot, looking along his arm
-  poise: poise(6.8, { root: [.19, -.01, .08], hips: [0, 3, 8], spine: [0, -1, -4], chest: [-2, -3, -6], head: [-9, 2, 6] }, { root: [.13, -.02, .01], hips: [0, 5, 5], chest: [0, -2, -1], head: [-8, -8, 2] }),
+  poise: poise(6.8, { root: [.19, -.01, .08], hips: [0, 3, 8], spine: [0, -1, -4], chest: [-2, -3, -6], head: [-9, 2, 6], aL: [.80, -.60, .10], fL: [.52, .08, .85], hL: [.82, .57, .0] }, { root: [.13, -.02, .01], hips: [0, 5, 5], chest: [0, -2, -1], head: [-8, -8, 2] }),
   stance: {hips: [2, -16, 0], spine: [3, -8, 0], chest: [4, -16, 0], neck: [0, 14, 0], head: [-2, 20, 0], root: [0, -.09, -.03], kL: [.05, 0, .26], kR: [.08, 0, -.24], aL: [.7, -.63, .35], fL: [.23, .28, .93], hL: [.64, .77, .01], aR: [.72, -.69, .1], fR: [.39, -.16, .91], hR: [.95, .2, -.23]},
   runPose: {aL: [.76, -.64, .08], aR: [.66, -.72, -.08], fL: [.88, -.08, .47], fR: [.5, -.2, .84]},
   gait: {step: .97, carry: {L: [15, 0], R: [15, 0], turn: [3, 0]}, bob: 1.7, twist: 1.1, armSwing: .42, lean: 4, runLean: 14},

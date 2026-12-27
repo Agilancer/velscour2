@@ -2,7 +2,7 @@ import { fall, O3, deed, late, poise } from './kit.js';
 
 // bard: he plays to the back row: hip out, head up and on one side, never still between two beats; the whole man is the instrument, the lute only makes it loud.
 // The lute hangs on his breast and the left hand never leaves its neck; so what the lute does, the back and the hips do. The right hand lives at the strings (STR), strikes them from above (UP) through to below (DN), lies flat on the belly of the lute (LAP), or is given to the house.
-const STR = { aR: [.51, -.55, .66], fR: [-.82, -.25, .52], hR: [-.67, .72, -.15] }, UP = { aR: [.55, -.57, .61], fR: [-.79, -.13, .60], hR: [-.72, .66, -.20] }, DN = { aR: [.41, -.56, .72], fR: [-.77, -.40, .50], hR: [-.60, .79, -.10] }, LAP = { aR: [.42, -.59, .69], fR: [-.88, -.19, .44], hR: [-.60, .78, -.15] },
+const STR = { aR: [.51, -.55, .66], fR: [-.64, -.42, .64], hR: [-.67, .72, -.15] }, UP = { aR: [.55, -.57, .61], fR: [-.62, -.30, .72], hR: [-.72, .66, -.20] }, DN = { aR: [.41, -.56, .72], fR: [-.58, -.56, .59], hR: [-.60, .79, -.10] }, LAP = { aR: [.42, -.59, .69], fR: [-.70, -.36, .62], hR: [-.60, .78, -.15] },
   HI = { aR: [.66, -.42, .62], fR: [-.70, .28, .66], hR: [-.72, .60, -.36] }, LO = { aR: [.44, -.50, .75], fR: [-.60, -.60, .53], hR: [-.60, .79, .10] };          // UP and DN: a stroke from the wrist; HI and LO: one from the shoulder. The forearm lies over the upper rim of the lute in all of them
 const BA = { ...STR, aL: [.50, -.70, .50], fL: [.20, .50, .80], hL: [0, .8, .6] }, ba0 = deed(BA), ba = (dur, ev, rows, o) => late(ba0(dur, ev, [], o), () => ba0(dur, ev, rows(), o).keys);
 // a death that is too quick in the middle: from second a to second b of the recording it goes at the rate r
@@ -11,7 +11,7 @@ export default {
   // he hears something and his hip goes with it
   poise: poise(5.2, { root: [.03, 0, 0], hips: [0, 5, 4], spine: [0, -2, -3], chest: [0, -6, -3], head: [0, 2, 5], kR: [.03, 0, .04] }, { root: [-.02, -.015, 0], hips: [0, 10, -1], spine: [0, -4, 1], chest: [-2, -12, 2], head: [4, 12, -11] }),
   stance: { ...BA, hips: [-2, 10, 7], spine: [-4, -4, -6], chest: [-4, -8, -3], neck: [-2, -4, 4], head: [2, -8, 8], kL: [.01, 0, -.04], kR: [.07, 0, .14], root: [.06, -.01, 0] },
-  gait: { step: 1.02, armSwing: 0, carry: { R: [1.2, .5], turn: [15, 0] }, walk: 2.1, lean: -2, runLean: 26, bob: 1.9, twist: 1.5, weave: .07, sway: 2.2, breath: 2.6, breathe: .8 },
+  gait: { step: 1.02, armSwing: 0, carry: { R: [1.2, .5], turn: [15, 0] }, walk: 2.1, lean: -2, runLean: 26, bob: 1.9, twist: 1.5, weave: .07, sway: 2.2, breath: 1.5, breathe: .8 },
   moves: { idle: ['plain/idle3'], walk: { f: 'plain/walking', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.8, 0, 0], spine: [.9, .4, .3], chest: [1, .7, .5], neck: [.9, .6, .4], head: [.8, .6, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: 1, right: 1 }, add: {}, rest: 1.3 },
   clips: {
     // the chord: the foot comes up, the arm goes over, and both come down on the beat; the neck of the lute jumps, and he nods to the beat after

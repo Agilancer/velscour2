@@ -20,6 +20,7 @@ Other animators work in the same folder at the same time. After every edit run `
 - A gesture goes home by itself (`home`), a long beam pushes by itself (`strain`): set them yourself only where you want it otherwise. Nothing stands still for more than .3 s.
 - At most two skills of a hero throw both arms up. The greatest skill has the greatest gesture. The name is a promise: a kick kicks, a dive dives, a totem is planted.
 - An event decides when the damage falls: a blow says 'hit', a wand, gun, bow or lute 'cast' (a bow first 'draw': the arrow is on the string from 'draw' to 'cast'), a leap 'jump'. Keep the kind the clip had.
+- `moves.idle`: **one** recording; the variety of standing is `poise`, and the boots stay where they are (`node tools/tests/feet.mjs <hero>`: no `!`). `gait.breath` is a speed: 6.28 divided by seconds.
 - `gait.step` / `leap`: length of a walking / running stride. `gait.carry = { L: [walk, run], R: [walk, run], turn: [walk, run], late, hand, nod }`: degrees by which each arm swings from the shoulder against the leg of its side, and the shoulders against the hips; the forearm and the hand follow later.
 
 ## What a good one looks like (the critics measure this)

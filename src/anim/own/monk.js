@@ -23,11 +23,11 @@ const FLYING = made('great/kick2', .86, line([[0, .10], [.16, .34], [.24, .56], 
 });
 export default {
   // the only one who stands on both feet alike, like a post: he sinks a finger's breadth with his breath and rises again
-  poise: poise(10.8, { root: [0, -.004, 0] }, { root: [0, -.018, 0], chest: [-1.5, 0, 0] }),
+  poise: poise(10.8, { root: [0, -.004, 0], aR: [.44, -.89, .12], fR: [.32, -.12, .94], hR: [0, 1, .04], aL: [.32, -.93, -.18], fL: [-.74, -.04, .67], hL: [-.8, .4, .45] }, { root: [0, -.018, 0], chest: [-1.5, 0, 0] }, null, .36),
   stance: { ...MO, neck: O3, head: [3, 4, 0], kL: [.01, 0, .05], kR: [.02, 0, -.03], root: [0, -.05, 0] },
   runPose: { aR: [.66, -.72, -.22], fR: [.62, -.50, -.60], hR: [.50, .62, -.60], aL: [.44, -.86, .26], fL: [.10, -.20, .97], chest: [0, 0, 0] },
-  gait: { step: 1, carry: { L: [11, 13], R: [11, 12], turn: [24, 6], late: .10, hand: .3 }, walk: 2.2, lean: 0, runLean: 5, bob: .5, twist: .4, weave: 0, sway: .3, armSwing: .03, breathe: .8, breath: 5.4 },
-  moves: { idle: ['plain/idle4', 'plain/idle'], walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
+  gait: { step: 1, carry: { L: [11, 13], R: [11, 12], turn: [24, 6], late: .10, hand: .3 }, walk: 2.2, lean: 0, runLean: 5, bob: .5, twist: .4, weave: 0, sway: .3, armSwing: .03, breathe: .8, breath: 1.16 },
+  moves: { idle: ['plain/idle4'], walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
   clips: {
     // the broom, there and back, at the height of their knees and then of their ribs, with the whole of him sitting under it; and before they have fallen, the open hand with the book on it
     swing1: mo(.70, [[.08, 'whoosh'], [.175, 'hit']], [
@@ -53,7 +53,7 @@ export default {
       [.20, { aR: [.74, -.62, .14], fR: [.74, -.44, .40], hR: [.10, .95, .28], aL: [.54, -.80, -.30], fL: [.20, -.20, .95] }],
       [.34, { aR: [.76, -.62, .08], fR: [.76, -.44, .34], hR: [.16, .93, .32], aL: [.60, -.76, -.36], fL: [.30, -.06, .94] }],
       [.52, { aR: [.66, -.70, .16], fR: [.60, -.40, .66], hR: [.10, .98, .12], aL: [.56, -.80, -.10], fL: [.30, -.05, .95] }],
-      [.64, { aR: [.52, -.80, .10], fR: [.40, -.50, .70], hR: [.14, .98, -.04] }]], KICK([[0, .20], [.20, .53], [.34, .66], [.80, 1.22]])),
+      [.64, { aR: [.52, -.80, .10], fR: [.40, -.50, .70], hR: [.14, .98, -.04] }]], KICK([[0, .20], [.20, .53], [.34, .66], [.80, 1.22]], undefined, { out: .36 })),
     // the palm is drawn back to the hip with the whole shoulder behind it; then he steps, the staff goes away behind him, and the open hand goes out, slowly at the end, as one opens a door somebody sleeps behind
     cast: mo(.74, [[.12, 'whoosh'], [.26, 'cast']], [
       [.14, { root: [-.04, -.10, -.12], kL: [.02, 0, .02], kR: [.06, 0, -.08], hips: [0, 18, 0], spine: [0, 6, 0], chest: [-4, 26, 0], aL: [.70, -.66, -.28], fL: [.36, .30, .88], aR: [.50, -.50, .60], fR: [.44, .0, .90], hR: [.10, .99, .10] }],

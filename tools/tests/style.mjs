@@ -40,6 +40,9 @@ const LIMIT = { glb: 3.2, webp: 1.6, jpg: 1.2, png: 1.2, mp3: 6, bin: 4 };      
 for (const f of walk('assets', /\.(glb|webp|jpg|png|mp3|bin)$/)) { const mb = statSync(join(ROOT, f)).size / 1048576, l = LIMIT[f.split('.').pop()]; if (mb > l) known.push(`${f} ${mb.toFixed(1)} MB (${l})`); }
 for (const f of walk('docs', /\.(jpg|png|webp)$/)) if (statSync(join(ROOT, f)).size > 1.3 * 1048576) say(f, 'a picture in the papers over 1.3 MB');
 
+// ---- the cloth cuts (webs.mjs snip=1) name corners by number: a model that was built anew has others, and the loader leaves its line aside without a word
+for (const [m, L] of Object.entries(JSON.parse(read('assets/models/snips.json')))) { const f = `assets/models/${m}.glb`; if (!existsSync(join(ROOT, f)) || statSync(join(ROOT, f)).size !== L[0]) say('assets/models/snips.json', `${m} was built anew, its cut no longer counts: node tools/tests/webs.mjs only=${m} snip=1, or take the line out`); }
+
 if (known.length) console.log(`large files, to be made smaller some day (${known.length}):\n  ` + known.slice(0, 12).join('\n  '));
 if (bad.length) console.log('FAULTS\n  ' + bad.slice(0, 60).join('\n  '));
 console.log(bad.length ? `${bad.length} faults in ${texts.length} files` : `ok: colours, faces, words, links, weight (${texts.length} files)`); process.exit(bad.length ? 1 : 0);

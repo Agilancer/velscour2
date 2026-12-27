@@ -27,6 +27,9 @@ What `node tools/tests/poses.mjs` measures without a browser in ten seconds. A `
 | **weapon** seen beside the body, mean of eight sides | 45 % or more | Beside the trunk it is an outline, before the trunk it is a colour |
 | **other** hand's thing, the same | 30 % or more | A shield, book, cup or lamp is half of who somebody is |
 | Shift of weight | one round 5 to 12 s; it rests four tenths of the time at each end | Slower is heavier or calmer; the two ends differ by 2 to 6 % of the leg's length and 3 to 15 degrees of the head |
+| Boots | a sole on the floor slides at most .10 m/s, sinks at most 12 mm (`feet.mjs`, a minute of standing) | One boot that skates undoes everything above it. **One recording to stand in for each hero**: every change to a second one moves the feet |
+| Foot of a staff | wanders at most 5 cm (`feet.mjs`) | He leans on it. A staff that slides over the floor is held up by nothing |
+| Breath | 10 to 17 a minute, 4 to 6 seconds each (`feet.mjs`, "bobs") | `gait.breath` is a speed, not seconds: 6.28 divided by the seconds you want. The Monk had 5.4 in it and panted 50 times a minute |
 | Hands | at most 70 degrees against the forearm (`wrists.mjs`, 0) | A sharply bent wrist reads as crippled, a straight one as wooden: strong, a little curved |
 
 **One hero is allowed to stand evenly: the Monk.** A symmetrical pose says rest and balance. Because nineteen others lean, he is the still one at a glance; give a second hero an even stance and both lose it. **The lute** is let off the 45 %: it lies on the Bard's belly by its nature.
@@ -59,11 +62,11 @@ Each line is one idea; the code is the line `poise:` in `src/anim/own/<class>.js
 | Barbarian | left | he would rather have begun already: over the front foot, chin out, an axe on either side |
 | Rogue | front (left) | knees like springs, one shoulder before the other, both blades clear of the body |
 | Ranger | front (left) | one hip out, the bow's side to the viewer |
-| Monk | both | like a post; he sinks a finger's breadth with his breath and rises again |
-| Gunner | hind (right) | a man at a bar: one hip out, the head aslant, a pistol up and one out |
+| Monk | both | like a post; three uprights, legs, back and staff, the book in before the belly; he sinks a finger's breadth with his breath and rises again |
+| Gunner | hind (right) | a man at a bar: one hip out, the head aslant, one pistol at the sky and one at the floor |
 | Lancer | front (left) | behind the wall, pushed into the front knee |
-| Totem Master | pole side (right) | the pole carries a third of him |
-| Vampire | front (left) | the line of beauty on purpose: hip, other shoulder, chin over everybody; the cup held away from the face |
+| Totem Master | pole side (right) | the pole carries a third of him; the idol stands on his open hand and sees you first |
+| Vampire | front (left) | the line of beauty on purpose: hip, other shoulder, chin over everybody; the cup held out as if to a guest, the blade slanting out behind the hip |
 | Wizard | staff side (right) | he hangs a little on his staff, the brow already at the next page |
 | Necromancer | left | drawn back on the far leg, head aslant like a crow over something that still moves |
 | Death Knight | front (left) | so much iron on the right pushes the hip out to the left under it |
@@ -74,22 +77,42 @@ Each line is one idea; the code is the line `poise:` in `src/anim/own/<class>.js
 | Slime Lord | hind (right) | he sags on one leg, belly first, the mace hangs out to the side |
 | Carrion Witch | crook side (right) | both hands' worth of her hangs on the crook |
 | Boomerang Knight | front (left) | on the front foot, looking along his arm |
-| Arcane Sorcerer | left | light on one leg, the shoulder of the hand that leads comes forward |
+| Arcane Sorcerer | right | light on one leg, the shoulder of the hand that leads comes forward; on the other leg than the Vampire, who was his double |
 
 ## How it is made
 
 1. **Write the idea as one sentence** before any number. No sentence, no pose.
 2. **Sketch with numbers**, without touching the file: `node tools/tests/poses.mjs rogue v=1 try="{ dur: 6, keys: [[0, { root: [.2, 0, 0], hips: [0, 6, 7] }]] }"`.
-3. **Write it**: `poise: poise(T, A, B)` in `own/<class>.js` (`poise` comes from `own/kit.js`). `A` is held for four tenths of `T`, then the weight goes over to `B` (only what changes), rests and comes back. T differs from hero to hero, so that no two breathe together.
+3. **Write it**: `poise: poise(T, A, B)` in `own/<class>.js` (`poise` comes from `own/kit.js`). `A` is held for four tenths of `T`, then the weight goes over to `B` (only what changes), rests and comes back. T differs from hero to hero, so that no two breathe together. The hips start and arrive a twentieth of T before the back, neck and head as much after it (`poise()` in `kit.js` does that by itself).
    - `root: [left, up, forward]` in leg lengths, `hips spine chest neck head: [pitch (+ forward), yaw (+ left), roll]`, `kL kR` move a foot: all these are **added** to the stance and to the recording that plays under it.
    - `aL fL hL aR fR hR: [outward, up, forward]` are directions and **replace** what was there.
+   - A fourth argument, `[left, right]` in degrees, lifts a heel and leaves the ball of the foot down: `poise(12, A, B, [0, 27])`, the Ninja. Whoever pushes the knee far over the toes needs it, or the shin bends like rubber over a flat boot.
    - **The signs that everybody gets wrong**: weight on the *left* leg is root x **+**, hips roll **+**, spine and chest roll **-**, head roll **+**. Weight on the *right* leg is all of it the other way round.
 4. **Measure**: `poses.mjs <hero> v=1`. `worst` is the worst of the eight sides: it may be 0 (something is always behind him once), the mean may not.
 5. **Look at it**: `node tools/review/judge.js <dir> <hero> rows=stand,cam z=1.5` (the game's own light; the small picture at the end is the true size) and `node tools/review/bench.mjs <dir> <hero> rows=calm` (one round of the shift, also as a black shape). **Then enlarge both hands.** The owner found a wrung wrist on a screenshot that a whole round of critics had passed.
-6. `wrists.mjs`, `hafts.mjs`, `elbows.mjs`, `inside.mjs`, `whips.mjs` for that hero: must be 0.
+6. `wrists.mjs`, `hafts.mjs`, `elbows.mjs`, `inside.mjs`, `whips.mjs` for that hero: must be 0. `feet.mjs <hero>`: no `!`. `webs.mjs only=<hero>_ calm=1`: how much cloth is torn between sleeve and hip in this new pose.
 
 **Where it sits in the rig** (`rig.js`, `poise()`): the lowest layer. It weighs 1 when he stands and nothing plays, a step or a clip takes it away smoothly and it comes back after. It never fights a blow; so a blow must be good by itself.
 **Eyes up** (`rig.js`, just before `solve`): whenever a hero's nose points more than 22 degrees under the horizon, neck and head give back up to 24 degrees, never bending the neck further than it goes. Not in `die`, `wake`, `pray`, `drink`. It is a net, not an excuse: a blow that needs it all the time bends the back too far.
+
+## What a hand holds
+
+The critics of round 8 found no broken wrist on forty hands, and five faults in what the hands *held*. No number had told us; look for these first:
+
+| Fault | Why it happens | Cure |
+|---|---|---|
+| The Gunner's pistol was upside down | the rig turns a fist about what it holds until it lies in line with the forearm. Aim the barrel *sideways* off the forearm, and "in line" is a quarter or half a turn away | `h` may differ from `f` upwards (by 10 to 15 degrees), hardly outwards. Move the whole arm outwards instead |
+| The Totem Master's hand was inside his idol | a thing thicker than a haft in a closed fist | what is thicker than a wrist stands on the open palm: `HOW` in `src/anim/arms.js`, `rest`, not `grip` |
+| The Bard had no lute | brown on brown, before the belly, the neck behind his own forearm | body of the lute out past the hip, neck steep across the breast, both forearms beside it |
+| The Boomerang Knight had no face | held high, the wood stood before it from in front | under the collar bone and out |
+| Monk and Wizard were one man | same staff, same book, same height, same side | one of the two gives way: a thing held *in* against one held *out* |
+| The crook, the pole and the staffs wandered over the floor | the foot of the staff hung from a hand that sways | `arms.js`, `S.pin`: where it has been set down it stays, and it turns in the fist |
+
+**The way home belongs to the pose.** The further the stand lies from where the blows end, the harder the arms are snatched back into it, and no sheet shows it. Give `poise` its fifth value (.36) and run `home.mjs`; tip of the weapon 11 m/s and hand 5 are the limits, 2 to 8 and 1 to 4 are good.
+
+**Cloth has a memory of the pose it was baked in.** Before an arm is lifted far from the body, look under it from behind: what was never seen has never been painted, it is black. The Totem Master's elbow came down to the ribs for that; the idol stands as high as before.
+
+**A lean backwards is a fall.** Pushing the Arcane Sorcerer's curve until the number was green tipped him over his heels. The curve may go to the side or forwards; whoever stands behind his own feet needs something that holds him.
 
 ## A blow is three pictures
 
@@ -115,6 +138,7 @@ Each line is one idea; the code is the line `poise:` in `src/anim/own/<class>.js
 | The cup, the shield, the bow before the face | a hand's breadth aside, so that the face stays free from in front too |
 | The hip pushed out and the shoulders pushed with it: he falls | the shoulders come back over the foot |
 | A sway like a pendulum | rest, go over, rest, come back |
+| Two or three recordings to stand in, "for variety" | one, and `poise` over it: that is the variety, and the boots stay |
 | Everybody's round is six seconds | 5 for the restless, 12 for the still |
 | Pushing a pose until the numbers are green | the numbers say what is broken, the picture says what is good |
 
@@ -124,7 +148,10 @@ Each line is one idea; the code is the line `poise:` in `src/anim/own/<class>.js
 - [ ] As a black shape at the size of a phone: who is it, where does he look, what does he hold?
 - [ ] `poses.mjs` without a `!`.
 - [ ] Both hands enlarged: fist, wrist, forearm one line; the haft inside the fist.
-- [ ] Feet: both on the floor, toes a little out, knees over toes.
+- [ ] Feet: both on the floor, toes a little out, knees over toes; `feet.mjs` without a `!`.
+- [ ] `home.mjs` without a `!`: nothing snaps into the stand after a blow.
+- [ ] From behind, with every arm where the pose puts it: no black under it.
+- [ ] What is held: right way up? A finger to be seen round it? Whose double is it at the size of a phone?
 - [ ] From the front at eye level nothing covers the face either.
 - [ ] The round of the shift looked at once from first to last: no jump where it closes.
 - [ ] `wrists hafts elbows inside whips` 0; `play.js` in three sizes, pictures looked at.

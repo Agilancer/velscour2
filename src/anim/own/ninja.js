@@ -25,7 +25,7 @@ const A = aloft(SO, { hips: [0, 1.293, -.009], L: { h: [.154, 1.173, -.009], f: 
 
 export default {
   // he does not move; only the front foot weighs a little more or less
-  poise: poise(12, { root: [-.02, -.01, -.02], hips: [0, -2, -3], chest: [0, 2, 2] }, { root: [.02, -.03, .03], hips: [0, 0, 0], chest: [0, 0, 0], head: [0, -7, 0] }),
+  poise: poise(12, { root: [-.05, -.01, -.02], hips: [0, -2, -7], spine: [0, 0, 2], chest: [0, 2, 4], head: [0, 0, -2], kR: [0, -.019, 0] }, { root: [.03, -.03, .03], hips: [0, 0, 0], chest: [0, 0, 0], head: [0, -7, 0] }, [0, 27]),
   stance: { ...NI, neck: [-4, 24, 0], head: [-18, 36, 0], kL: [-.02, 0, .30], kR: [.04, 0, -.30], root: [-.05, -.26, -.10] },
   runPose: { ...bent(86, { aR: [.44, -.20, -.88], fR: [.34, -.16, -.93], hR: [.22, .06, -.97], aL: [.76, -.64, .0], fL: [.46, .0, .89], hL: [-.10, .55, .83] }), spine: [18, 0, 0], chest: [26, 14, 0], neck: [-14, -10, 0], head: [-34, -20, 0] },
   gait: { carry: { L: [24, 34], R: [17, 15], turn: [22, 0], late: .10, hand: .8, nod: [2, 2] }, walk: 1.8, runAt: 4.2, lean: 6, runLean: 20, bob: .3, twist: .5, crouch: .22, runCrouch: .18, armSwing: .04, weave: 0 },
@@ -41,7 +41,7 @@ export default {
     swing2: ni(.56, [[.08, 'whoosh'], [.22, 'hit']], [
       [.10, { aR: [.66, .0, .60], fR: [.0, .50, .80], hR: [-.30, .20, .90], aL: [.50, -.60, .60], fL: [.0, -.10, .99] }],
       [.22, { aR: [.80, .04, .60], fR: [.86, .06, .50], hR: [.80, .10, .60], aL: [.70, -.40, -.60], fL: [.50, -.30, -.80] }],
-      [.34, { aR: [.92, .14, -.20], fR: [.90, .30, -.20], hR: [.76, .60, -.20], aL: [.60, -.60, .30], fL: [.30, .0, .95] }]], OVER('sword/attack2', [[0, .0], [.08, .16], [.22, .56], [.56, 1.16]], { fade: .10 })),
+      [.34, { aR: [.92, .14, -.20], fR: [.90, .30, -.20], hR: [.76, .60, -.20], aL: [.60, -.60, .30], fL: [.30, .0, .95] }]], OVER('sword/attack2', [[0, .0], [.08, .16], [.22, .56], [.56, 1.16]], { fade: .10, out: .3 })),
     // under everything: down on one hand, the blade a hand's breadth over the stones from his right heel to his left
     swing3: ni(.52, [[.08, 'whoosh'], [.17, 'hit']], [
       [.09, { root: [-.02, -.34, -.06], kL: [.04, 0, -.10], kR: [.10, 0, -.02], hips: [16, 10, 0], spine: [10, 0, 0], chest: [12, -4, 0], aR: [.80, -.50, -.20], fR: [.84, -.34, -.40], hR: [.66, -.10, -.74], aL: [.30, -.94, .16], fL: [.10, -.97, .20] }],

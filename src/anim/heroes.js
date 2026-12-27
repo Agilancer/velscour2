@@ -73,6 +73,7 @@ export const STYLES = {
   duel: { weapon: GRIP, left: 'float', stance: { ...base, chest: [0, -26, 0], hips: [0, -20, 0], aR: [.30, -.72, .60], fR: [.05, .05, .99], hR: [0, .22, .97], aL: [.55, -.72, -.10], fL: [-.10, .50, .85], neck: [0, 12, 0], head: [0, 14, 0], kL: [.02, 0, .04], kR: [.03, 0, -.04], ...fist(14, 74) }, runPose: { aR: [.45, -.80, -.25], fR: [.20, -.50, .82], hR: [.2, -.3, .9] }, clips: { swing1: THRUST, swing2: P.swing2, swing3: P.swing1 } },
   iai: { weapon: GRIP, left: 'hand', stance: { ...base, chest: [8, -20, 0], aR: [.42, -.80, .20], fR: [-.10, -.10, .98], hR: [.55, .10, .80], aL: [.42, -.86, -.05], fL: [.1, -.5, .85], ...fist(70, 74) }, runPose: { aR: [.42, -.86, -.36], fR: [.34, -.72, -.60], hR: [.4, -.2, -.88], aL: [.42, -.86, -.36], fL: [.30, -.74, -.60], chest: [10, 0, 0] }, clips: { swing1: P.swing1, swing2: P.swing2, swing3: P.swing3 } },
 };
+// breath is a speed, not seconds: 6.28 divided by the seconds one breath lasts (1.8 is 3.5 s, .9 is 7 s); above 2.2 he pants (feet.mjs)
 const G = (o) => ({ walk: 1.6, runAt: 4.4, stride: 1.6, runStride: 3.1, armSwing: .24, lean: 3, runLean: 14, crouch: .03, lift: .12, runLift: .28, twist: .9, weave: .04, breath: 1.8, breathe: 1.1, ...o });
 const HEAVY = { twist: .8, weave: .05, runStride: 2.9, armSwing: .16, bob: 1.15 }, SLY = { crouch: .10, lean: 8, runLean: 24, weave: .03, bob: .7, armSwing: .2 }, REGAL = { lean: 0, runLean: 9, weave: .03, bob: .8, twist: .7 };
 /** class -> how it holds its weapon, its gait, small corrections */

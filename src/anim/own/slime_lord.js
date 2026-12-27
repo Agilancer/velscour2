@@ -30,9 +30,9 @@ const RISE = Object.assign(made('beast/breathing-idle', .72, () => 0, (() => {
 })()), { t0: 1.0, t1: 1.70, mix: .05 });
 export default {
   // he sags on one leg, belly first
-  poise: poise(9.8, { root: [-.16, -.03, .04], hips: [-8, 5, -3], spine: [-4, -3, 4], chest: [7, -7, 8], neck: [-4, 0, -4], head: [-10, 5, -10], kL: [.05, 0, .04], aR: [.88, -.44, .16], fR: [.80, -.40, .44], hR: [.76, .02, .64] }, { root: [-.10, 0, 0], hips: [-5, 3, 1], chest: [5, -5, 4], head: [0, -10, 5] }),
+  poise: poise(9.8, { root: [-.16, -.03, .04], hips: [-8, 5, -3], spine: [-4, -3, 4], chest: [7, -7, 8], neck: [-4, 0, -4], head: [-10, 5, -10], kL: [.05, .004, .04], kR: [0, -.004, 0], aR: [.88, -.44, .16], fR: [.80, -.40, .44], hR: [.76, .02, .64] }, { root: [-.10, 0, 0], hips: [-5, 3, 1], chest: [5, -5, 4], head: [0, -10, 5] }),
   stance: SL, runPose: { aR: [.64, -.72, -.26], fR: [.54, -.82, .06], hR: [.46, -.86, -.06], aL: [.34, -.84, .40], fL: [-.20, .16, .97] },
-  gait: { step: .95, carry: { L: [8, 8], R: [13, 11], turn: [9, 4] }, armSwing: .14, sway: 2, bob: 1.5, twist: 1.1, lean: 8, runLean: 14 }, moves: { idle: ['dead/idle', 'beast/breathing-idle'], walk: { f: 'axe/walk-forward', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'magic/run-forward', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .7, .6], left: [.9, .9, .8] }, add: SAG, rest: .7, limp: .03 },
+  gait: { step: .95, carry: { L: [8, 8], R: [13, 11], turn: [9, 4] }, armSwing: .14, sway: 2, bob: 1.5, twist: 1.1, lean: 8, runLean: 14 }, moves: { idle: ['dead/idle'], walk: { f: 'axe/walk-forward', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'magic/run-forward', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .7, .6], left: [.9, .9, .8] }, add: SAG, rest: .7, limp: .03 },
   clips: {
     // a wet sack on a rope: the belly goes first, the shoulder is pulled after it, the mace last of all, low and flat; and then it pulls him round further than he meant to go
     swing1: sl(.92, [[.23, 'whoosh'], [.37, 'hit']], [

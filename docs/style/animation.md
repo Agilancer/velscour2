@@ -23,7 +23,7 @@ The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the 
 | A fist round its haft | the widest gap in the ring of palm and fingers 135 degrees, a thumb's breadth is 90 (`hafts.mjs`, must be 0 beside the fist). An empty hand at rest hangs open: `fist(74, 15)`, never half a claw |
 | The dead | skull on the floor, not in it; the face turned out so that it is seen from above; what they held lies flat beside them, nothing under or in the body, nothing further than 1.9 m (`fallen.mjs`, must be 0) |
 | Out of the face | nothing long inside a cone of 20 cm round the face for more than .15 s |
-| Idle | breath 3.5 to 6 s; every 6 to 12 s something small that only this one does |
+| Idle | one recording and `poise` over it ([`posing.md`](posing.md)); soles still (`feet.mjs`); breath 3.5 to 6 s; every 6 to 12 s something small that only this one does |
 | Hurt | .25 to .5 s, never breaks an attack that has been told; four directions |
 | Death | something gives first (knee, hip, neck), weight goes over, lands with the event `'fall'`, one settle, still by 2 s; lies on the floor, nothing in it or over it |
 | Cloth | front flaps to 25 or 30 degrees, sides and back to 45 or 50; twice the damping you think right; comes to rest |
@@ -90,8 +90,12 @@ Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); wh
 
 - [ ] Eight moments of every clip looked at from the game camera; the hip leads, the feet hold
 - [ ] **Both hands enlarged, in the stance and in every blow** (`rows=hands,fists`): no bent wrist, the fist closes round what it holds, the elbow goes where an elbow goes. In round 4 the makers and all three critics missed that nearly every wrist was broken; the owner saw it at first sight
+- [ ] What the hand holds enlarged too: right way up, a finger round it, not through a palm. The Gunner's pistol was upside down for a whole round
+- [ ] A minute of standing: `feet.mjs` without a `!` (no boot skates, no staff wanders, nobody pants)
+- [ ] The way home after every blow: `home.mjs` without a `!`; no sheet shows it
 - [ ] Contact picture alone tells what was hit and how hard
 - [ ] Walk forward, back, left, right, and the turn; at walking and at running speed
 - [ ] The three heaviest suits of the class: nothing goes through the body
+- [ ] A signature or great stroke whose scene has changed: the body acts the new scene, not the old one (`signs_live.js` shows both together)
 - [ ] The corpse: on the floor, not in it, not over it, from two sides
 - [ ] `unique.mjs --all` 0, `wrists.mjs` 0, `hafts.mjs` 0, `fallen.mjs` 0, `whips.mjs` 0, `elbows.mjs` 0, `inside.mjs` 0, `twins.mjs` 0, `motion.mjs` no more turns over 60 than before, `grips.js` 0 wrong

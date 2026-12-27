@@ -11,7 +11,7 @@ const at = (up, left = 0) => { const a = up * Math.PI / 180, b = left * Math.PI 
 const SKY = [[-.62, -.76, .20], [-.20, .60, .78], [-.10, .96, .26]], HIP = [[.52, -.84, -.12], [.20, -.36, .92], [.10, -.10, .99]], LOWR = [[-.56, -.82, .06], [-.20, -.40, .90], [-.10, -.20, .97]];      // the right one at the sky, the left one at the hip; the right one let down
 export default {
   // a man at a bar: one hip out, the head aslant
-  poise: poise(7.8, { root: [-.09, 0, -.03], hips: [-4, -8, -8], spine: [-2, 2, 5], chest: [-4, 9, 9], neck: [0, -4, 0], head: [0, -8, -11], kL: [.07, 0, .06], aL: [.62, -.77, -.02], fL: [.42, -.28, .86], hL: [.70, -.26, .66] }, { root: [-.04, 0, 0], hips: [-2, -5, -5], chest: [-2, 7, 5], head: [0, 12, -3] }),
+  poise: poise(7.8, { root: [-.09, 0, -.03], hips: [-4, -8, -8], spine: [-2, 2, 5], chest: [-4, 9, 9], neck: [0, -4, 0], head: [0, -8, -11], kL: [.07, .005, .02], aL: [.62, -.78, -.06], fL: [.30, -.58, .76], hL: [.30, -.44, .85], aR: [.78, -.62, .06] }, { root: [-.04, 0, 0], hips: [-2, -5, -5], chest: [-2, 7, 5], head: [0, 12, -3] }),
   stance: GU,
   runPose: { spine: [-10, 0, 0], chest: [-14, -10, 0], ...bent(20, { aR: [.44, -.70, .56], fR: [.02, .52, .85], hR: [.06, .90, .42], aL: [.60, -.76, -.24], fL: [.36, -.36, .86], hL: [.32, -.14, .94] }) },
   gait: { step: 1.04, carry: { L: [15, 16], R: [14, 8], turn: [12, 2], hand: 1.3 }, walk: 2.2, lean: 0, bob: 1.3, twist: 1.3, sway: .7, armSwing: .16 },

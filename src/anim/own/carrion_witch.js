@@ -4,7 +4,7 @@ import { O3, bent, deed, late, poise } from './kit.js';
 const CW = bent(44, { aR: [.67, -.68, -.05], fR: [.57, -.54, .36], hR: [.31, .90, -.16], aL: [.40, -.62, .68], fL: [.02, .04, .99], hL: [0, .8, .6] }), cw0 = deed(CW, 44), cw = (dur, ev, rows, o) => late(cw0(dur, ev, [], o), () => cw0(dur, ev, rows(), o).keys), PL = { aR: [.67, -.68, -.05], fR: [.57, -.54, .36], hR: [.31, .90, -.16] };
 export default {
   // both hands' worth of her hangs on the crook
-  poise: poise(9.2, { root: [-.12, -.01, .02], hips: [0, 0, -7], spine: [0, -4, 4], chest: [0, -8, 8], head: [-5, 9, -10], kL: [.05, 0, .04] }, { root: [-.07, -.02, 0], hips: [0, 0, -4], chest: [2, 0, 4], head: [-2, -8, 3] }),
+  poise: poise(9.2, { root: [-.15, -.01, .02], hips: [0, 0, -7], spine: [0, -4, 4], chest: [0, -8, 5], neck: [-8, 2, 0], head: [-12, 12, -10], kL: [.05, 0, .04] }, { root: [-.07, -.02, 0], hips: [0, 0, -4], chest: [2, 0, 4], head: [-9, -6, 0] }),
   stance: { ...CW, hips: [10, 8, -5], spine: [14, 0, 4], chest: [20, -6, 5], neck: [4, 0, -4], head: [-40, 6, -8], kL: [.03, 0, .20], kR: [.02, 0, -.18], root: [-.04, -.13, -.04] },
   runPose: { ...bent(48, { aR: [.62, -.66, .42], fR: [.50, -.10, .86], hR: [.20, .72, .66], aL: [.50, -.56, .66], fL: [.14, .06, .98] }) },
   // the left hip is the bad one: that foot is put far out and rolled over with a dip, the crook goes down beside it, and the good one only just comes up level

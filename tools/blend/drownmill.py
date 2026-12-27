@@ -536,7 +536,7 @@ def v_mill_reeds():
 @make
 def v_mill_drift():
     """A drift. It is warm if one puts a hand in; one should not."""
-    T = Thing('v_mill_drift', 67, sat=.45, grit=.12, land=('flour', .20), light=1.25, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.45, .36, 7, n=26, deep=.8); heap(T, (.75, 0, .35), .80, .20, 8, n=18); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r * .74, .42 * (1 - r) + .02, math.cos(a) * r * .59), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
+    T = Thing('v_mill_drift', 67, sat=.45, grit=.12, land=('flour', .20), light=1.0, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.45, .36, 7, n=26, deep=.8); heap(T, (.75, 0, .35), .80, .20, 8, n=18); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r * .74, .42 * (1 - r) + .02, math.cos(a) * r * .59), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
 @make
 def v_mill_quern():
     """The stone he grinds with, by itself: half a metre from the middle to the rim, facing ahead. It sits in his belly and turns; now and then it goes for a walk (src/lands/drownmill/deeds.js)."""

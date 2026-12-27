@@ -31,7 +31,7 @@ const inn = (A, X, Z) => A.inside(Math.floor(X / 4), Math.floor(Z / 4));
 /** How far back something as big as a house may stand in this room. */
 const back = (o, A, want, need) => Math.max(1.4, Math.min(want, half(o, A) - need));
 export const drownmill = (LAMPS) => ({
-  name: 'drownmill', first: 'landing', last: 'grindfloor', side: 3, grid: 6, path: [9, 10], span: [4, 6], wide: 1, within: .5, inside: ['stonefloor', 'hoppers', 'bolting', 'bakehouse', 'sackloft', 'chutes'], mouth: 'v_mill_gate', railIn: 'coping', snow: [.62, .60, .54],
+  name: 'drownmill', first: 'landing', last: 'grindfloor', side: 3, grid: 6, path: [9, 10], span: [4, 6], wide: 1, within: .5, inside: ['stonefloor', 'hoppers', 'bolting', 'bakehouse', 'sackloft', 'chutes'], mouth: 'v_mill_gate', railIn: 'coping', railBright: .9, snow: [.50, .48, .43],
   floors: ['millmud', 'flour', 'millboard'], scale: [4.6, 4.4, 3.6], brick: 'cliff', sharp: ['v_mill_house', 'v_mill_stones'], soft: .34, wicks: { v_mill_dish: [3, .62, [[0, 1.20, .02, 1.5], [.13, 1.19, -.07, 1], [-.11, 1.19, -.08, .8]], 1.1], v_mill_oven: [4, .55, [[-.22, 1.14, .50, 1], [.05, 1.14, .46, 1.5], [.25, 1.14, .52, .8], [-.02, 1.16, .62, 1.1]], .8] }, bright: 1.75, mote: [1.0, .96, .84], breaks: ['v_mill_sack', 't_barrel', 'h_sacks', 't_crate'], chest: 't_chest', road: 1, pillar: 'v_mill_post',
   rooms: ['race', 'ferry', 'weir', 'sluice', 'stonefloor', 'hoppers', 'bolting', 'bakehouse', 'sackloft', 'chutes'], posts: [['v_mill_post', 3], ['v_mill_post_b', 1.3]], postsBroken: ['v_mill_post'],
   walls: [{ m: 'v_mill_wall_a', w: 3.4 }, { m: 'v_mill_wall_b', w: 2.2 }, { m: 'v_mill_wall_c', w: 1.5 }, { m: 'v_mill_wall_d', w: 1.5 }],

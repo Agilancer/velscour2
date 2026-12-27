@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { GPU } from './gpu.js';
 
-const none = new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAFormat, THREE.HalfFloatType); none.needsUpdate = true;
+const none = new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAFormat, THREE.HalfFloatType); none.magFilter = none.minFilter = THREE.LinearFilter; none.needsUpdate = true;      // as the real one is: under WebGPU a picture that is read point by point has no sampler, and every shader here asks for one
 /** tUp: height, slope along x, slope along z, half a step (0 where no stairs are). uUp: 1 / metres across, 1 / metres deep, on, how high the hero stands. */
 export const UP = { tUp: { value: none }, uUp: { value: new THREE.Vector4(1, 1, 0, 0) } };
 /** For a vertex shader that knows where its thing stands in the flat world: `p.y += upAt(p.xz)`. */

@@ -6,7 +6,7 @@ if (!A.includes('one=1') && list.length > 3) { const code = await Promise.all([0
 const roll = (q, x) => Math.abs(((114.592 * Math.atan2(q.x * x[0] + q.y * x[1] + q.z * x[2], q.w) + 540) % 360) - 180); let bad = 0;
 for (const c of list) {
   const b = await hero(c), R = b.rig, B = b.o.byName, L = Object.keys(R.clips).filter((k) => !/die|idle|dance/.test(k)); for (const w of ['signature', 'great']) { const C = signGesture(c, w); if (C) { R.learn('sign ' + w, C); L.push('sign ' + w); } }
-  for (const k of CLASS_SKILLS[c]) (gestureOf(c, k, null, R.clips.cast) || []).forEach((C, i) => { const n = k.name + (i ? ' ' + 'abc'[i] : ''); R.learn(n, C); L.push(n); });
+  for (const k of CLASS_SKILLS[c]) (gestureOf(c, k, null, R.clips.cast) || []).forEach((C, i) => { const n = k.name + (i ? ' ' + 'abcdefgh'[i] : ''); R.learn(n, C); L.push(n); });
   const out = []; let all = 0, over = 0; for (const n of L) { R.layers.length = 0; for (let i = 0; i < 40; i++) b.update(1 / 60); R.play(n, { fade: .06 }); const W = { L: [0, 0, 0, 0], R: [0, 0, 0, 0] }; for (let t = 1 / 60; t < R.clips[n].dur; t += 1 / 60) { b.update(1 / 60); for (const s of 'LR') { const e = roll(B['fore' + s].quaternion, R.armR[s].f), w = W[s]; all++; if (e > w[0]) { w[0] = e; w[1] = t; } if (e > LIM) { over++; w[2] = Math.max(w[2], ++w[3]); } else w[3] = 0; } } for (const s of 'LR') out.push([W[s][2], `${n} ${s} ${W[s][0].toFixed(0)} at ${W[s][1].toFixed(2)}, ${(W[s][2] / 60).toFixed(2)} s`]); }
   out.sort((x, y) => y[0] - x[0]); const f = out.filter((o) => o[0] > 9); bad += f.length; console.log(`${c.padEnd(17)} ${f.length} of ${L.length} wring an elbow, beyond ${LIM} for ${(100 * over / all).toFixed(1)}% of the time  ${(A.includes('v=1') ? out.slice(0, 6) : f).map((o) => o[1]).join(' | ')}`);
 }

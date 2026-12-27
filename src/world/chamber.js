@@ -4,8 +4,7 @@ import * as THREE from 'three';
 import { surface, modelMaterial } from '../render/surface.js';
 import { loadGLB } from '../core/glb.js';
 import { cutGeo } from '../game/body.js';
-import { brickMaterial, glowOf, TEX } from './build.js';
-import { texture } from '../render/stage.js';
+import { brickMaterial, glowOf, tile } from './build.js';
 import { CANDLES, Wicks, wicks } from './wicks.js';
 
 export const AT = { x: -160, z: -160 };
@@ -26,7 +25,7 @@ export class Chamber {
   /** Once, when it is first wanted. */
   build() {
     return (this.made ||= (async () => {
-      const st = this.st, Q = st.Q, B = this.base, g = this.g, tex = (k, w) => { const u = `${B}assets/tex/${k}_${w}.webp`; if (!TEX.has(u)) TEX.set(u, texture(u, { aniso: 4, max: Q.tex < 1024 ? Q.tex : 0 })); return TEX.get(u); }, [ac, an, mc, mn] = await Promise.all([tex('ashlar', 'c'), tex('ashlar', 'n'), tex('flags', 'c'), tex('flags', 'n')]);
+      const st = this.st, Q = st.Q, B = this.base, g = this.g, tex = (k, w) => tile(k, w, Q, B, true), [ac, an, mc, mn] = await Promise.all([tex('ashlar', 'c'), tex('ashlar', 'n'), tex('flags', 'c'), tex('flags', 'n')]);
       g.position.set(AT.x, 0, AT.z); g.rotation.y = st.yaw; const put = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
       // the floor, and two steps up to where one stands
       const stone = brickMaterial(ac, an, 3.2, 1.5, { key: 'round' }), flags = brickMaterial(mc, mn, 3.6, 1.25, { key: 'round' }); put(new THREE.CircleGeometry(11, 40).rotateX(-Math.PI / 2), flags, 0, -.34, 0); const step = (r, y0, y1) => new THREE.LatheGeometry([[0, y1], [r - .05, y1], [r - .012, y1 - .014], [r, y1 - .05], [r, y1 - .10], [r - .035, y1 - .115], [r - .035, y0]].map((p) => new THREE.Vector2(...p)).reverse(), 64); put(step(1.95, -.34, -.17), stone); put(step(1.46, -.17, 0), stone);
@@ -36,10 +35,10 @@ export class Chamber {
       // two long cloths, dyed in the same colour, eaten away below
       this.dye = surface(new THREE.MeshStandardMaterial({ color: '#7a1410', roughness: .92, metalness: 0, side: THREE.DoubleSide }), { key: 'dyed', vert: CLOTH, vertHead: 'uniform float uTime;', map: '{ vec2 u = vMapUvC; float n = texture2D(tNoise, u * vec2(.9, .5)).r, e = texture2D(tNoise, vec2(u.x * 1.7, .37)).g; if (u.y > .80 + (e - .3) * .38 || n > .80 && u.y > .45) discard; float hem = smoothstep(.40, .47, abs(u.x - .5)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.30, .18, .06), hem * .75) * (.45 + .8 * n) * (1. - .55 * u.y); }', head: 'varying vec2 vMapUvC;', patch: (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vMapUvC;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvMapUvC = vec2(uv.x, 1. - uv.y);').replace('float cy = uv.y', 'float cy = 1. - uv.y'); } });
       for (const s of [-1, 1]) { const m = put(new THREE.PlaneGeometry(1.15, 4.3, 14, 26), this.dye, s * 2.36, 2.75, -3.72); m.rotation.y = -s * .12; put(new THREE.CylinderGeometry(.028, .028, 1.42, 8).rotateZ(Math.PI / 2), iron, s * 2.36, 4.9, -3.75).rotation.y = -s * .12; }
-      const names = [...new Set(SET.map((q) => q[0]).filter(Boolean))], M = {}; await Promise.all(names.map(async (n) => { M[n] = await loadGLB(`${B}assets/models/${n}.glb`, { maxTex: Q.tex, aniso: 2, crease: 2 }).catch(() => null); })); const mats = {}, W = new Wicks(new THREE.Group(), 160); W.begin(); g.updateMatrixWorld(true);
+      const names = [...new Set(SET.map((q) => q[0]).filter(Boolean))], M = {}; await Promise.all(names.map(async (n) => { M[n] = await loadGLB(`${B}assets/models/${n}.glb`, { maxTex: Q.tex, aniso: 2, crease: 2, persistent: true }).catch(() => null); })); const mats = {}, W = new Wicks(new THREE.Group(), 160); W.begin(); g.updateMatrixWorld(true);
       for (const [n, x, z, yaw, s, y] of SET) { const q = M[n]; if (!q) continue; const m = put(cutGeo(q, 255, Math.min(2, Q.lod)), mats[n] ||= glowOf(modelMaterial, q, n, n === 't_wall_rose' ? .26 : 1), x, y, z); m.rotation.y = yaw; m.scale.setScalar(s); m.updateMatrixWorld(true); const c = CANDLES[n]; if (c) { q.geo.computeBoundingBox(); const b = q.geo.boundingBox; for (const [i, tip] of wicks(q.geo, [b.min.toArray(), b.max.toArray()], c[0]).entries()) W.put(m.matrixWorld.elements, tip, c[1], (x + 9) * .7 + z + i * .37); } }
       W.end(); W.mesh.removeFromParent(); g.add(W.mesh); /* the flames are reckoned in the world already */ st.S.add(g); return this;
-    })());
+    })().catch((e) => { this.made = null; throw e; }));
   }
   /** Into the round, or out of it. `st.yard` keeps the stains of the land where they are while the eye is elsewhere. */
   show(on) {

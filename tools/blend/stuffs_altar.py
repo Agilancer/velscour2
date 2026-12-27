@@ -24,4 +24,4 @@ def lay(STUFF, CLOTH, P2):
 STUFFS.update(throatskin=(os.path.join(OWN, '../../../assets/tex/altar_tongue_c.webp'), 5.0, (1.06, 1.0, 1.02), .36, 0))          # the floor of the throat, for what comes up out of it (altarrooms.py: lip)
 STUFFS.update(sunkflag=(P2 + 'bone_plaster_c.webp', 1.1, (.150, .186, .178), .85, 0))          # flags that have been lifted and stand in the wet
 STUFFS.update(throatvein=(os.path.join(OWN, '../../../assets/tex/altar_tongue_c.webp'), 3.0, (.60, .52, .72), .30, 0))
-STUFFS.update(flankviolet=(OWN + 'flank_c.webp', 3.6, (.92, .82, 1.12), .46, 0), gumviolet=(OWN + 'gum_c.webp', 2.2, (.92, .82, 1.10), .42, 0))          # the walls (altar.py): liver, not brown
+STUFFS.update(flankviolet=(OWN + 'flank_c.webp', 3.6, (.94, .87, .98), .46, 0), gumviolet=(OWN + 'gum_c.webp', 2.2, (.93, .86, .96), .42, 0))          # the walls (altar.py): liver, not brown

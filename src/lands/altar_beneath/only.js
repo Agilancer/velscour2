@@ -37,7 +37,7 @@ export class AltarBeneath {
     for (let i = this.set.length - 1; i >= 0; i--) { const q = this.set[i]; q.t += dt; let to; if (!q.go) to = .9 * Math.min(1, q.t / q.lead) + .06 * S(this.t * 38 + i); else to = q.t < .13 ? 2.2 : 0; q.s += (to - q.s) * (1 - Math.exp(-(q.go ? 24 : 9) * dt)); this.hot(q, q.go ? 0 : clamp(q.t / q.lead), dt); if (q.m) { q.m.scale.set(1, Math.max(.02, q.s), 1); q.m.position.y = -.10 - (q.go && q.t > .3 ? (q.t - .3) * .6 : 0); } if (q.go && q.t > .7) { if (q.m) G.unprop(SW, q.m); this.set.splice(i, 1); } }
   }
   /** Liver as long as it sleeps. Only in the breath before it bursts does it go thin and pink, and something lights it from below. */
-  hot(p, k, dt) { p.h = (p.h || 0) + (k - (p.h || 0)) * (1 - Math.exp(-14 * dt)); const m = p.m?.material, q = p.h * p.h; if (!m) return; m.color.setRGB(1 + 1.3 * q, 1 + .55 * q, 1 + .45 * q); m.emissive.setRGB(.34 * q, .060 * q, .040 * q); m.emissiveIntensity = 1; }
+  hot(p, k, dt) { p.h = (p.h || 0) + (k - (p.h || 0)) * (1 - Math.exp(-14 * dt)); const m = p.m?.material, q = p.h * p.h; if (!m) return; m.color.setRGB(1 + 1.7 * q, 1 + .75 * q, 1 + .6 * q); m.emissive.setRGB(.11 * q, .020 * q, .014 * q); m.emissiveIntensity = 1; }
   // ---- what the altar does with the floor of its own room (deeds.js: altarheart)
   /** Every other flag, like a board: round 0 these, round 1 the others. */
   marks(f, n, lead) { const G = this.G; [4.9, 7.7, 10.5, 13.3].forEach((d, i) => { const m = i + 3; for (let j = 0; j < m; j++) { if ((i + j + n) % 2) continue; const a = f.yaw + ((j + .5) / m - .5) * 2.1, x = f.x + S(a) * d, z = f.z + C(a) * d; if (!G.nav.ok(x, z)) continue; const o = G.prop(SW); if (o) { o.position.set(x, -.1, z); o.rotation.set(0, a, 0); o.scale.set(1, .02, 1); } this.set.push({ x, z, m: o, s: .02, t: 0, lead, go: false, n }); G.warn({ type: M.warn, x, z, r: 1.5, c: [2.7, .3, .12], a: .8, life: lead, fout: .05 }); } }); }
@@ -57,7 +57,7 @@ export class AltarBeneath {
    */
   look(st) {
     const B = this.G.boss, h = this.G.hero; if (B?.kind !== LORD || this.G.over) { this.eye = 1; return; } const s = S(st.yaw), c = C(st.yaw), x = B.x - h.x, z = B.z - h.z, d = Math.max(1, -(x * s + z * c)), l = x * c - z * s, [most, least, a, b, p, q, u, v] = st.C.aspect < 1 ? [57, 37, 3.32, 19, .1244, .57, .177, 5.17] : st.h < 520 ? [48, 28, 2.56, 15.3, .160, .53, .231, 5.46] : [48, 28, 2.58, 16, .1244, .57, .264, 5.63];
-    const need = Math.min(most, Math.max(least, a * d + b)), low = p * need - q, high = d - u * need + v, k = low + (high - low) * (low > high ? .5 : .7), r = l * .5 - (st.C.aspect > 1 && st.h < 520 ? .16 * need : 0); this.eye = need / (st.dist * 1.12); st.aim.x = h.x - s * k + c * r; st.aim.z = h.z - c * k - s * r;
+    const need = Math.min(most, Math.max(least, a * d + b, st.C.aspect < 1 ? Math.abs(l) * 5 + 12 : 0)), low = p * need - q, high = d - u * need + v, k = low + (high - low) * (low > high ? .5 : .7), r = l * .5 - (st.C.aspect > 1 && st.h < 520 ? .16 * need : 0); this.eye = need / (st.dist * 1.12); st.aim.x = h.x - s * k + c * r; st.aim.z = h.z - c * k - s * r;
   }
   // ---- the way in, and the altar itself
   gate() { const G = this.G, s = G.A.start, h = G.hero; if (this.shut || Math.hypot(h.x - s.x, h.z - s.z) < 7) return; this.shut = true; G.sound('slam', s.x, s.z, 1, .7); G.sound('squelch', s.x, s.z, 1, .6); G.stage.quake(.5, h.x, h.z); this.pulse = 1; G.after(.5, () => G.banner('It has swallowed', '#ffb8a0', .9)); }

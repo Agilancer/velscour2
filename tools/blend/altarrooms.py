@@ -349,7 +349,7 @@ def v_altar_arm():
 @make
 def v_altar_swell():
     """The floor takes a breath before it does this. Who listens has time to step aside. Drawn at full height (.62): asleep only.js lets it down to half of that."""
-    T = Thing('v_altar_swell', 122, **{**PROP, 'keeps': (.86, .40), 'light': 1.12}); g = T.g; rs = np.array([0, .26, .52, .76, .95, 1.08, 1.17, 1.25, 1.36]); ys = np.array([.62, .605, .545, .43, .29, .165, .085, .055, -.03]); n = 24; hi = lambda r_: float(np.interp(r_, rs, ys)); V = [(0, .62, 0)]
+    T = Thing('v_altar_swell', 122, **{**PROP, 'keeps': (.86, .40), 'light': .74}); g = T.g; rs = np.array([0, .26, .52, .76, .95, 1.08, 1.17, 1.25, 1.36]); ys = np.array([.62, .605, .545, .43, .29, .165, .085, .055, -.03]); n = 24; hi = lambda r_: float(np.interp(r_, rs, ys)); V = [(0, .62, 0)]
     for j, (r, y) in enumerate(zip(rs[1:], ys[1:])):
         foot_ = max(0, j - 3) / 4
         for a in np.linspace(0, TAU, n + 1)[:-1]: w = 1 + .055 * math.sin(a * 3 + 1) + .030 * math.sin(a * 5 + 2) + foot_ * .060 * math.sin(a * 12); V.append((math.sin(a) * r * w, y + .012 * math.sin(a * 2 + r * 5) + foot_ * .042 * math.cos(a * 12) * (j < 7), math.cos(a) * r * w))                 # taut above, gathered like a cloth at its foot

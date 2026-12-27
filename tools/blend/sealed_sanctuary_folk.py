@@ -101,7 +101,7 @@ def ink_hermit():
                 X = []
                 for t in np.linspace(t0, t1, 7): i = t * (B.shape[0] - 1); i0 = min(int(i), B.shape[0] - 2); row = B[i0] * (1 - i + i0) + B[i0 + 1] * (i - i0); s = np.clip((x + .010 * math.sin(t * 17) + .1075) / .215 * (B.shape[1] - 1), 0, B.shape[1] - 1.001); X.append(row[int(s)] * (1 - s % 1) + row[int(s) + 1] * (s % 1) + [0, 0, .004])
                 T.spot(X[0], r * 1.5, (.022, .021, .026), 1, .35, X[3]); T.spot(X[3], r, (.022, .021, .026), 1, .35, X[6]); m = tube(X, np.array([1., .9, .7, .6, .6, .9, .2]) * r * .42, 5, flat=.5); T.add(m, 'jet', bone='*', W=as_worn(T, ih, m[0]))
-    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=2.2, w=.0125, sag=.03, tail=.40, start=.35, bone='spine'); tied(T, n1, ih)
+    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=2.2, w=.0125, sag=.02, off=.15, tail=.40, start=.35, bone='spine'); tied(T, n1, ih)
     # what he writes with now: both arms in it to the elbow; bare feet, black from the floor
     for s in 'LR': h, e = at['hand' + s], at['fore' + s]; T.spot(h, .10, (.022, .021, .026), 1, .28, h + unit(h - e) * .20); T.spot(e + (h - e) * .60, .060, (.03, .028, .032), .85, .5); drops(T, [h + unit(h - e) * x - UP * .03 + V3(0, 0, z) for x, z in ((.10, .01), (.15, -.02))], bone='hand' + s, l=(.03, .10), r=.005)
     C = Clay(.0046); [foot(C, at, s, 1., long=1.15) or 0 for s in 'LR']; [C.cap(at['foot' + s], at['foot' + s] * .75 + at['shin' + s] * .25, .026, .030, .02, bone='shin' + s) for s in 'LR']; V, F, N = C.skin(lambda V, N: .0012 * nz(V, 40, 2)); v, f = fewer(V, F, 900); T.add((v, f, None), 'pallor2', bone='*', fine=(V, N), W=C.weights(v)); T.P[-1]['full'] = (V, F)
@@ -129,7 +129,7 @@ def quill_scribe():
     def lid(C, q): k = q.head[1]; p = q.head[0]; C.egg(p(0, .105, -.012), (.056, .046, .072), R, .006, -1)
     q = man(T, at, gaunt=1., bulk=.84, hump=.12, wide=.95, stuff='written', head=dict(up=.066, ahead=.03, mouth=.05, nose=1.25, gaunt=1., eyes=.7, brow=1.25, jaw=1.1, long=1.08, R=R), hands={'L': dict(curl=.62, splay=.10, long=1.12, thick=.9), 'R': dict(drop=(0, 1, 2, 3), thick=1.25, long=.5)}, feet=dict(long=1.2), claws=.006, tris=6800, extra=lid); p = q.p; body = T.P[0]['full']
     # what is in there is not his any more
-    lens(T, p(0, .083, -.012), np.array([R[0], -R[2], R[1]]), .0560, .0720, 'jet'); [quill(T, p(x, .105, z), (dx, -1, dz), .36 * l, .026, 'head', n=(dz, .2, 1)) for x, z, dx, dz, l in ((.022, -.03, -.25, .32, 1.), (-.020, -.020, .30, .20, .86), (.004, -.055, .06, .52, 1.12))]
+    lens(T, p(0, .083, -.012), np.array([R[0], -R[2], R[1]]), .0560, .0720, 'jet', dome=.22); T.spot(p(0, .083, -.012), .085, (.030, .027, .034), 1, .82); [quill(T, p(x, .105, z), (dx, -1, dz), .36 * l, .026, 'head', n=(dz, .2, 1)) for x, z, dx, dz, l in ((.022, -.03, -.25, .32, 1.), (-.020, -.020, .30, .20, .86), (.004, -.055, .06, .52, 1.12))]
     drops(T, [p(math.sin(a) * .066, .062 - .010 * math.cos(a), -.012 + math.cos(a) * .080) for a in (-1.2, -.5, .25, .9, 1.7, 2.6)], bone='head', l=(.04, .11), r=.0060); T.spot(p(0, .078, .055), .040, (.020, .019, .024), 1, .2, p(.012, .010, .09)); T.spot(p(-.05, .06, .04), .026, (.020, .019, .024), 1, .2, p(-.066, -.05, .02))
     for s in (-1, 1): T.spot(p(s * .030, -.001, .080), .017, (.62, .57, .46), .9, .2); T.spot(p(s * .030, -.002, .090), .0062, (.012, .012, .014), 1, .15); T.spot(p(s * .030, -.016, .078), .016, (.17, .05, .05), .5, .5)
     # six quills on the right hand, each let into the bone and bound
@@ -325,7 +325,7 @@ def light_eater():
             T.add(tube([b - w * .03, b, (b + e1) / 2 + g.normal(0, .003, 3), e1 - w * .004, e1], [.0125, .0135, .0120, .0110, .0065], 7), 'tallow', bone='hand' + s); T.add(tube([e1 - w * .004, e1 + w * .018 + u * .003], [.0026, .0018], 4), 'wick', bone='hand' + s); T.spot(e1, .013, (.05, .035, .03), .9, .6); drops(T, [b + w * l * g.uniform(.2, .8) - u * .010], 'tallow', 'hand' + s, (.02, .055), .0055)
         T.spot(h + d * .06, .045, (.60, .52, .36), .8, .4)
     # what is left of the psalms
-    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=1.2, w=.011, sag=.02, start=.35, bone='hips'); tied(T, n1, ih); o = at['spine'] + V3(.115, -.10, .125)
+    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=1.2, w=.011, sag=.012, off=.12, start=.35, bone='hips'); tied(T, n1, ih); o = at['spine'] + V3(.115, -.10, .125)
     for i in range(6): b = o + V3(-.020 * i + .02, -.035 - .03 * (i % 3), .012 * (i % 2)); l = .07 + .035 * ((i * 7) % 4) / 3; T.add(tube([b, b - UP * l * .5, b - UP * l], [.0105, .0115, .0100], 7), 'tallow', bone='hips'); T.add(tube([b + UP * .035, b - UP * .001], [.0022, .0024], 4), 'wick', bone='hips')
     drops(T, [p(x, -.150 - .02 * abs(x) * 10, .072) for x in (-.020, .0, .018)], 'tallow', 'head', (.05, .14), .0065); feet(T, at, 700)
     T.r['points'] = {'mouth': ('head', tuple(p(0, -.09, .10))), 'head': ('head', tuple(p(0, .0, .03))), 'throat': ('neck', tuple(N0 + V3(0, .04, .06)))}; return T
@@ -395,7 +395,7 @@ def tongue_librarian():
     v, f = habit(T, at, 'habit', trunk=(.020, .028, .034), arms=(.058, .056, .125), rest=.66, skirt=(.116, .132, .176), seed=11, wide=.88, pleats=9, cut=[(at['neck'] + [0, .03, .06], (.080, .10, .10))], tris=3000); ih = len(T.P) - 1; strip(T, 0, ih, near=.045, keep=('handL', 'handR', 'neck')); full = T.P[ih]['full']
     P = hang(T, *full, 0, at['chest'][1] + .10, .26, 1, .23, 'inked', seed=3, n=13); T.P[-1]['W'] = as_worn(T, ih, T.P[-1]['V']); T.P[-1]['cloth'] = True
     C = Clay(.0048); C.on('head'); C.egg(p(0, .046, -.018), (.090, .082, .106), R, .01); C.egg(p(0, -.035, .02), (.12, .070, .16), R, .006, -1); C.egg(p(0, .030, .105), (.070, .036, .050), R, .010, -1); clayed(T, C, 'inked', 500, lambda V, N: .003 * nz(V, 24, 2), bone='head')
-    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=1.2, w=.012, sag=.02, tail=.30, start=-.4, bone='hips'); tied(T, n1, ih); T.add(tube([at['hips'] + V3(-.03 + .05 * math.sin(a), -.10 + .05 * math.cos(a), .175) for a in np.linspace(0, TAU, 14)], .0055, 5), 'rust', bone='hips')
+    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=1.2, w=.012, sag=.012, off=.12, tail=.30, start=-.4, bone='hips'); tied(T, n1, ih); T.add(tube([at['hips'] + V3(-.03 + .05 * math.sin(a), -.10 + .05 * math.cos(a), .175) for a in np.linspace(0, TAU, 14)], .0055, 5), 'rust', bone='hips')
     for i in range(5): a = 2.2 + i * .42; o = at['hips'] + V3(-.03 + .05 * math.sin(a), -.10 + .05 * math.cos(a), .18); T.add(tube([o, o - UP * .10], .0050, 5), 'rust', bone='hips'); T.add(board(o - UP * .10 + V3(0, 0, -.001), o - UP * .075, .024, .006, g, V3(0, 0, 1), 0, 0), 'rust', bone='hips')
     # the library: a rack on her back, five shelves of it, every jar with somebody's last word
     o = at['chest'] + V3(0, .06, -.245); W, D, H = .46, .17, .92; y0, y1 = o[1] - H * .62, o[1] + H * .46; n0 = len(T.P)
@@ -473,7 +473,7 @@ def stair_saint():
     # round the loins what was left of the altar cloth, written over on both sides
     v, f = habit(T, at, 'habit', trunk=(.02, .024, .030), skirt=(.112, .128, .178), low=1.02, folds=.034, pleats=9, seed=13, wide=.98, top=False, tris=1900, sides='', cell=.0095); ih = len(T.P) - 1; full = T.P[ih]['full']
     for z, x, y1, w in ((1, .02, .44, .30), (-1, -.04, .60, .30)): P = hang(T, *full, x, at['hips'][1] + .06, y1, z, w, 'script', seed=5 + z, n=11, torn=.09, taper=.15); T.P[-1]['W'] = as_worn(T, ih, T.P[-1]['V']); T.P[-1]['cloth'] = True
-    n1 = len(T.P); T.girdle([full], at['hips'] + V3(0, .12, 0), (0, 1, .06), turns=2.2, w=.020, sag=.05, tail=.62, start=.5, bone='hips'); tied(T, n1, ih)
+    n1 = len(T.P); T.girdle([full], at['hips'] + V3(0, .12, 0), (0, 1, .06), turns=2.2, w=.020, sag=.04, off=.2, tail=.62, start=.5, bone='hips'); tied(T, n1, ih)
     # black to the elbows and the knees, and going on from there under the skin
     BLK = (.019, .018, .023)
     for s in 'LR':

@@ -23,6 +23,6 @@ export const court = kit({
     grown: ['ruin', { of: 'v_court_low v_court_stub', end: 'v_court_table', floor: 'earth', also: wild(14) }],                                                                     // here the wood has won
     vault: ['avenue', { of: 'v_court_vault', end: TREES, tall: true, floor: 'inlay', also: wild(5) }],
   },
-  packs: 'v_court_courtier 3-5; v_court_hound 3; v_court_courtier 2-3 + v_court_lady 1; v_court_dance 1-2 + v_court_courtier 1-2; v_court_knight 1 + v_court_hound 2-3; v_court_dance 2; v_court_lady 1-2 + v_court_hound 2; v_court_knight 1-2 + v_court_courtier 2',
+  packs: 'v_court_courtier 3-4; v_court_hound 2-3; v_court_courtier 2-3 + v_court_lady 1; v_court_dance 1-2 + v_court_courtier 1-2; v_court_knight 1 + v_court_hound 2-3; v_court_dance 2; v_court_lady 1-2 + v_court_hound 2; v_court_knight 1-2 + v_court_courtier 2',
   stair: 'v_court_stair', heights: { stairs: 'ashlar', stone: 'court_a', climb: .9, most: 2, stage: .6 },
 });

@@ -14,12 +14,12 @@ export const DEEDS = acts({
   court_gaze: { shape: 'beam', of: 'light', l: 8.5, w: .8, sweep: 210, dur: 2.8, tell: 1.4, dmg: .8, clip: 'gaze', c: [1.5, 1.2, .62], d: [.5, .36, .12] },                                            // forty candles in one look, and it goes round the hall
 });
 export const FOES = foes({
-  v_court_courtier: { name: 'Bone Courtier', role: 'grunt', acts: ['court_bow'], voice: 'court_courtier', hits: ['atk', 'atk2'] },
+  v_court_courtier: { name: 'Bone Courtier', role: 'grunt', acts: ['court_bow'], blow: .75, voice: 'court_courtier', hits: ['atk', 'atk2'] },
   v_court_knight: { name: 'Stag Knight', role: 'heavy', acts: ['court_bound'], voice: 'court_knight', r: .74, tall: 1.05 },
-  v_court_hound: { name: 'Veiled Hound', role: 'runner', acts: ['court_course'], voice: 'court_hound', r: .55, life: 1.1 },
+  v_court_hound: { name: 'Veiled Hound', role: 'runner', acts: ['court_course'], blow: .62, voice: 'court_hound', r: .55, life: 1.1 },
   v_court_lady: { name: 'Lady of the Scent', role: 'caster', acts: ['court_scent'], voice: 'court_lady', r: .72, life: 1.1, pace: .9 },
   v_court_dance: { name: 'Dancing Couple', role: 'bruiser', acts: ['court_waltz'], voice: 'court_dance', r: .66, life: 1.1 },
-  v_court_hart: { name: 'The Hart in the High Seat', title: 'He was the quarry once. Then he was asked to sit', role: 'guardian', acts: ['court_charge', 'court_drip', 'court_decree', 'court_pack', 'court_gaze'], stages: [0, 0, 1, 1, 2], tall: 1.5, r: 1.25, voice: 'court_hart', stands: 24 },
+  v_court_hart: { name: 'The Hart in the High Seat', title: 'He was the quarry once. Then he was asked to sit', role: 'guardian', acts: ['court_charge', 'court_drip', 'court_decree', 'court_pack', 'court_gaze'], stages: [0, 0, 1, 1, 2], tall: 1.5, r: 1.25, voice: 'court_hart', stands: 30 },
 }, DEEDS);
 // ---- by hand: the bow before the thrust, the couple's turn, and the king's own: he tosses his candles, he sits, he looks round
 const O = [0, 0, 0], HART = [0, 30, -14];

@@ -104,19 +104,22 @@ export class Marks {
     this.all = []; this.cap = cap; this.q = quadGeo({ a: 3, x: 3, y: 3, col: 4, m: 4 }, cap, 8); this.mat = new THREE.ShaderMaterial({ uniforms: { ...UP, tNoise: WORLD.tNoise, uTime: WORLD.uTime, uFill: WORLD.uFill }, ...premul, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
       vertexShader: UPGLSL + 'attribute vec3 a, x, y; attribute vec4 col, m; varying vec2 u; varying vec4 c; varying vec4 vm; varying vec2 sz; void main(){ u = position.xy; c = col; vm = m; sz = vec2(length(x), length(y)); vec3 w = a + x * position.x + y * position.y; vec4 h = upOf(abs(x.y) + abs(y.y) < .02 * (sz.x + sz.y) ? w.xz : a.xz); w.y += h.x + h.w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); }'.replaceAll('vm', 'm_').replace('m_ = m;', 'm_ = m;'), fragmentShader: MARK_FS.replace('varying vec4 m;', 'varying vec4 m_;').replace('void main(){', 'void main(){ vec4 m = m_;').replace('varying vec3 lit;', '') });
     this.mesh = new THREE.Mesh(this.q.g, this.mat); this.mesh.frustumCulled = false; this.mesh.renderOrder = 10;
+    // what is wider than eight metres (a tide, a long lane) is cut three times as finely where there are stairs, or it would sink into them between two cuts; it lies under the rest
+    this.wide = quadGeo({ a: 3, x: 3, y: 3, col: 4, m: 4 }, 40, 24); const w = this.broad = new THREE.Mesh(this.wide.g, this.mat); w.frustumCulled = false; w.renderOrder = 9.9; w.visible = false; this.mesh.add(w);
   }
   /** o: type, x, y, z, r radius (or w, l half sizes), yaw, tilt, roll, c colour, a strength, life (0: until removed), grow: size at the end, add. Its clock `p` runs 0..1 unless given. */
   add(o) { const k = { type: 0, y: .04, yaw: 0, tilt: 0, roll: 0, c: [1, 1, 1], a: 1, life: 1, t: 0, add: 1, seed: R() * 10, fin: .08, fout: .35, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, fade = .25) { if (k && !k.dead) { k.life = k.t + fade; k.fout = 1; k.dead = true; k.t0 = k.t; } }
   update(dt) {
-    const A = this.q.buf.array; let j = 0, n = 0; this.all = this.all.filter((k) => { k.t += dt; return !(k.life && k.t >= k.life) && !k.gone; }); this.all.sort((a, b) => a.add - b.add);
+    const A0 = this.q.buf.array, A1 = this.wide.buf.array; let j0 = 0, n = 0, j1 = 0, n1 = 0; this.all = this.all.filter((k) => { k.t += dt; return !(k.life && k.t >= k.life) && !k.gone; }); this.all.sort((a, b) => a.add - b.add);
     for (const k of this.all) {
       const f = k.life ? k.t / k.life : 0, g = k.grow ? 1 + (k.grow - 1) * (1 - (1 - f) ** 2) : 1, rx = (k.w ?? k.r) * g, ry = (k.l ?? k.r) * g, cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), ct = Math.cos(k.tilt), sn = Math.sin(k.tilt), cr = Math.cos(k.roll), sr = Math.sin(k.roll);
       // flat on the ground: x runs to the right of its facing, y forwards; tilt lifts the front edge, roll the side
       const X = [cy * cr + sy * sn * sr, -sr * ct * -1, -sy * cr + cy * sn * sr], Y = [sy * ct, sn, cy * ct]; let al = k.a * Math.min(1, k.fin ? k.t / k.fin : 1); if (k.life) { const e = 1 - f; if (e < k.fout) al *= e / k.fout; } if (k.follow) { k.x = k.follow.x; k.z = k.follow.z; }
-      A[j++] = k.x; A[j++] = k.y; A[j++] = k.z; A[j++] = X[0] * rx; A[j++] = X[1] * rx; A[j++] = X[2] * rx; A[j++] = Y[0] * ry; A[j++] = Y[1] * ry; A[j++] = Y[2] * ry; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = al; A[j++] = k.type; A[j++] = k.p ?? (k.life ? f : Math.min(1, k.t)); A[j++] = k.add; A[j++] = k.seed; n++;
+      const far = LIFT.on && n1 < 40 && Math.max(rx, ry) > 4, A = far ? A1 : A0; let j = far ? j1 : j0;
+      A[j++] = k.x; A[j++] = k.y; A[j++] = k.z; A[j++] = X[0] * rx; A[j++] = X[1] * rx; A[j++] = X[2] * rx; A[j++] = Y[0] * ry; A[j++] = Y[1] * ry; A[j++] = Y[2] * ry; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = al; A[j++] = k.type; A[j++] = k.p ?? (k.life ? f : Math.min(1, k.t)); A[j++] = k.add; A[j++] = k.seed; if (far) { j1 = j; n1++; } else { j0 = j; n++; }
     }
-    send(this.q, n);
+    send(this.q, n); this.broad.visible = n1 > 0; send(this.wide, n1);
   }
   clear() { this.all.length = 0; }
 }

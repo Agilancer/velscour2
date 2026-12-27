@@ -47,6 +47,24 @@ import stuffs_sealed; STUFF.update({k: (STUFF[v[0]][0], *v[1:]) if v[0] in STUFF
 import stuffs_ossuary; STUFF.update(stuffs_ossuary.STUFFS); CLOTH.update(stuffs_ossuary.CLOTHS)          # the Hanging Ossuary
 LAY, UPRIGHT = stuffs_ossuary.LAY, stuffs_ossuary.UPRIGHT          # stuffs that are rope wherever they run along a tube: strands, how deep between them; pictures of wood whose grain stands upright (all others lie, as boards and beams want it)
 import stuffs_altar; stuffs_altar.lay(STUFF, CLOTH, P2)
+def own_stuffs():
+    """The stuffs of all other lands, so that none of them has to be written in here: every stuffs_<land>.py beside this file, and every book of its own accord: `STUFFS = dict(xx_bark=(OWN + 'patina_c.webp', 1.2, (.8, .8, .7), .9, 0), xx_wet=('xx_bark', 1.2, one, .3, 0))` and `CLOTHS = dict(xx_veil=.4)` at the edge of
+    tools/blend/<land>.py (also LAY and UPRIGHT). A book is only read, not run: these lines may use OWN, P2, TEX, LAID, ROOT, EXT, os and one. A name that is taken already stays what it was, and that is said."""
+    import ast, glob; here = os.path.dirname(os.path.abspath(__file__))
+    for f in sorted(glob.glob(os.path.join(here, '*.py'))):
+        n = os.path.basename(f)[:-3]; t = open(f, encoding='utf8').read()
+        if n == 'bake' or n in sys.modules or not any(('\n' + t).find('\n' + w) >= 0 for w in ('STUFFS', 'CLOTHS')): continue
+        W = dict(OWN=OWN, P2=P2, TEX=TEX, LAID=LAID, ROOT=ROOT, EXT=EXT, os=os, one=one)
+        for q in ast.parse(t).body:
+            names = [getattr(x, 'id', '') for x in q.targets] if isinstance(q, ast.Assign) else [getattr(getattr(q.value.func, 'value', 0), 'id', '')] if isinstance(q, ast.Expr) and isinstance(q.value, ast.Call) else []          # STUFFS = ..., or STUFFS.update(...)
+            if set(names) & {'STUFFS', 'CLOTHS', 'LAY', 'UPRIGHT'}: exec(compile(ast.Module([q], []), f, 'exec'), W)
+        for k, v in W.get('STUFFS', {}).items():
+            if k in STUFF: print(f'{n}: there is a stuff called {k} already; it stays as it was', file=sys.stderr); continue
+            STUFF[k] = (STUFF[v[0]][0], *v[1:]) if isinstance(v[0], str) and v[0] in STUFF else v
+        for k, v in W.get('CLOTHS', {}).items(): CLOTH.setdefault(k, v)
+        for have, w in ((LAY, 'LAY'), (UPRIGHT, 'UPRIGHT')):
+            if w in W: have.update(W[w])
+own_stuffs()
 _pic = {}
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""

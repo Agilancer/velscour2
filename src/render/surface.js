@@ -11,8 +11,9 @@ export const WORLD = {
   tGrid: { value: null }, tLights: { value: null }, uGrid: { value: new THREE.Vector4(0, 0, 32, 2) },      // corner x, z; cells; cell size
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
-  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) }, uBloodK: { value: 1 }, uLift: { value: new THREE.Color(0, 0, 0) },
+  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) }, uBloodK: { value: 1 }, uLift: { value: new THREE.Color(0, 0, 0) }, uFill: { value: 1 },
   uRim: { value: new THREE.Color(.13, .15, .20) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
+  uBreath: { value: new THREE.Vector4() },                                                                 // a place that breathes: where in the breath it is, how hard its heart has just struck, and where that heart lies (world/build.js, `alive`)
 };
 
 const COMMON = /* glsl */`
@@ -156,7 +157,7 @@ const FRAG_OUT = /* glsl */`
     #ifdef OPEN
       if (!gl_FrontFacing) { fr = 0.; outgoingLight = max(outgoingLight - reflectedLight.indirectSpecular - reflectedLight.directSpecular, 0.) * .8; }      // the inside of a rag has no shine of its own
     #endif
-    outgoingLight += uLift * (.62 + .38 * vWN.y) * (1. - gWet * .5);      // a black coat is never quite black where there is a sky (a mood says so: lift)
+    outgoingLight += uLift * min(1., uRimK) * (.62 + .38 * vWN.y) * (1. - gWet * .5);      // a black coat is never quite black where there is a sky (a mood says so: lift)
     outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * smoothstep(-.1, .8, vWN.y));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif

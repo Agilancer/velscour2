@@ -46,6 +46,7 @@ STUFF.update(tarbeam=(P2 + 'adzed_beam_c.webp', 1.1, (.40, .40, .44), .42, 0), t
 import stuffs_sealed; STUFF.update({k: (STUFF[v[0]][0], *v[1:]) if v[0] in STUFF else v for k, v in stuffs_sealed.STUFFS.items()})
 import stuffs_ossuary; STUFF.update(stuffs_ossuary.STUFFS); CLOTH.update(stuffs_ossuary.CLOTHS)          # the Hanging Ossuary
 LAY, UPRIGHT = stuffs_ossuary.LAY, stuffs_ossuary.UPRIGHT          # stuffs that are rope wherever they run along a tube: strands, how deep between them; pictures of wood whose grain stands upright (all others lie, as boards and beams want it)
+import stuffs_altar; stuffs_altar.lay(STUFF, CLOTH, P2)
 def own_stuffs():
     """The stuffs of all other lands, so that none of them has to be written in here: every stuffs_<land>.py beside this file, and every book of its own accord: `STUFFS = dict(xx_bark=(OWN + 'patina_c.webp', 1.2, (.8, .8, .7), .9, 0), xx_wet=('xx_bark', 1.2, one, .3, 0))` and `CLOTHS = dict(xx_veil=.4)` at the edge of
     tools/blend/<land>.py (also LAY and UPRIGHT). A book is only read, not run: these lines may use OWN, P2, TEX, LAID, ROOT, EXT, os and one. A name that is taken already stays what it was, and that is said."""
@@ -67,8 +68,8 @@ own_stuffs()
 _pic = {}
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
-    n = lambda f, st, sd, kind=0, o=3: noise_points(np.ascontiguousarray(p * np.array(st, float)), kind, float(f), float(sd), o); side = (1 - np.abs(nn[:, 1:2] / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)))[:, 0]
-    a = n(6.5, (1, .20, 1), 3) * 1.5 * (.4 + .6 * side); b = n(13, (1, .55, 1), 5) * 1.1; e = np.abs(n(9, (1, .75, 1), 8)) * 2.; f = np.clip(e, 0, .5) * 2 - .75; h = np.clip(a * .75 + b * .55 + f * .42, -1.2, 1.2) * k; big = n(2.6, (1, 1, 1), 11) * 1.6
+    k, wide = k if isinstance(k, tuple) else (k, 1.); n = lambda f, st, sd, kind=0, o=3: noise_points(np.ascontiguousarray(p * np.array(st, float)), kind, float(f), float(sd), o); side = (1 - np.abs(nn[:, 1:2] / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)))[:, 0]
+    a = n(6.5, (1, .20, 1), 3) * 1.5 * (.4 + .6 * side); b = n(13, (1, .55, 1), 5) * 1.1; e = np.abs(n(9, (1, .75, 1), 8)) * 2.; f = np.clip(e, 0, .5) * 2 - .75; h = np.clip(a * .75 + b * .55 + f * .42, -1.2, 1.2) * k; big = n(2.6, (1, 1, 1), 11) * 1.6 * wide
     m = np.exp(h * .50 + np.clip(big, -.8, .8) * .26); pale = np.clip(h * .55 + big * .5 - .12, 0, .55); return m, pale
 def pic(p):
     if p not in _pic: _pic[p] = np.asarray(Image.open(p).convert('RGB').resize((768, 768), Image.LANCZOS)).astype(np.float32) / 255
@@ -205,12 +206,17 @@ def body(name, d, r):
     S = 1024; at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
     for q in 'LR':
         v = at['hand' + q] - at['fore' + q]; v = v / np.linalg.norm(v); at.setdefault('fing' + q, at['hand' + q] + v * .10 * s); at.setdefault('tip' + q, at['hand' + q] + v * .15 * s)
-    V, N, UV, F, ps, sh = sheets(d, S); more = {str(b): str(k) or None for b, k in zip(d['mb'], d['mk'])} if 'mb' in d else {}; at.update({b: p.astype(float) for b, p in zip(more, d['mp'])} if more else {}); bn = list(I.PLAN) + list(more); W = np.zeros((len(V), len(bn))); own = np.zeros(len(V), bool); free = np.zeros(len(V), bool); much = np.ones(len(V)); bone = [str(b).replace('fing', 'hand').rstrip('!') if r.get('fingers', 1) else str(b).rstrip('!') for b in d['bone']]; held = np.isin(ps, [i for i in range(int(d['n'])) if str(d['bone'][i]).endswith('!')]); kind = np.zeros(len(V))          # 'handR!': what a hand holds, as stiff as it is, however far it reaches
+    V, N, UV, F, ps, sh = sheets(d, S); more = {str(b): str(k) or None for b, k in zip(d['mb'], d['mk'])} if 'mb' in d else {}; at.update({b: p.astype(float) for b, p in zip(more, d['mp'])} if more else {}); long = r.get('more') or {}; more.update({b: q[0] for b, q in long.items()}); at.update({b: np.array(q[1], float) for b, q in long.items()}); kin = {**I.PLANTREE, **more}; bn = list(I.PLAN) + list(more); W = np.zeros((len(V), len(bn))); own = np.zeros(len(V), bool); free = np.zeros(len(V), bool); much = np.ones(len(V)); bone = [str(b).replace('fing', 'hand').rstrip('!') if r.get('fingers', 1) else str(b).rstrip('!') for b in d['bone']]; held = np.isin(ps, [i for i in range(int(d['n'])) if str(d['bone'][i]).endswith('!')]); kind = np.zeros(len(V))          # 'handR!': what a hand holds, as stiff as it is, however far it reaches
     from scipy.spatial import cKDTree
     for i in range(int(d['n'])):
         m = ps == i
         if not m.any(): continue
-        if f'W{i}' in d: q = d[f'W{i}']; _, j = cKDTree(d[f'V{i}']).query(V[m]); names = [str(x) for x in d[f'N{i}']] if f'N{i}' in d else [str(x) for x in d['wn']] if 'wn' in d else list(I.TREE) + (list(more) if q.shape[1] > len(I.TREE) else []); assert q.shape[1] == len(names); W[np.ix_(np.where(m)[0], [bn.index(x) for x in names])] = q[j]; own[m] = q.shape[1] > len(I.TREE) or f'N{i}' in d
+        if '+' in bone[i]:                                                # 'chest+trap+gut1': only these, by the weights that came along (a column for each) or by how near each is. long: bones of which one knows where they end (altarfolk.py: limbs)
+            c = bone[i].split('+'); j = [bn.index(b) for b in c]; own[m] = any(b in more for b in c)
+            if f'W{i}' in d: _, k = cKDTree(d[f'V{i}']).query(V[m]); w = d[f'W{i}'][k]
+            else: w = 1 / (np.column_stack([I.seg(V[m], at[b], long[b][2] if b in long else at[next((x for x in c if kin.get(x) == b), 'tip' + b[-1] if b[:-1] == 'hand' else b)] + 1e-4)[0] for b in c]) / s + .012) ** 5; w[w < w.max(1, keepdims=True) * .06] = 0
+            W[np.ix_(np.where(m)[0], j)] = w / np.maximum(w.sum(1, keepdims=True), 1e-9); continue
+        elif f'W{i}' in d: q = d[f'W{i}']; _, j = cKDTree(d[f'V{i}']).query(V[m]); names = [str(x) for x in d[f'N{i}']] if f'N{i}' in d else [str(x) for x in d['wn']] if 'wn' in d else list(I.TREE) + (list(more) if q.shape[1] > len(I.TREE) else []); assert q.shape[1] == len(names); W[np.ix_(np.where(m)[0], [bn.index(x) for x in names])] = q[j]; own[m] = q.shape[1] > len(I.TREE) or f'N{i}' in d
         elif bone[i] == '' or bone[i] == '*': W[m] = by_bones(V[m], at, bn, s)
         elif '>' in bone[i]:                                              # 'chest>hips': from one bone to the other, along the way between them
             a, b = bone[i].split('>'); k = I.sst(.15, .85, np.clip((V[m] - at[a]) @ (at[b] - at[a]) / ((at[b] - at[a]) @ (at[b] - at[a])), 0, 1)); W[m, bn.index(a)] = 1 - k; W[m, bn.index(b)] = k
@@ -225,12 +231,13 @@ def body(name, d, r):
     if r.get('skirt', 1): u = np.flatnonzero(~own); mp = np.full(len(V), -1); mp[u] = np.arange(len(u)); w = W[u]; cl[u] = I.skirt(V[u], bn, at, w, s, mp[F[(~own)[F].all(1)]], free[u])[0]; W[u] = W[u] * (1 - much[u])[:, None] + w * much[u][:, None]          # what hangs on bones of its own is nobody's skirt; nor is a chain that a book has hung on the skirt's own bones (sk3a, sk3b, sk3c)
     if cl.mean() < .012 and not W[own][:, [i for i, b in enumerate(bn) if b[:2] == 'sk']].any(): keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]
     lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F, say=say); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
-    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **more}, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={**{b: 'arm' + b[-1] for b in I.FINGERS}, **{b: 'arm' + k[-1] for b, k in more.items() if k and k[:-1] == 'hand'}}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
+    part = lambda b: part(more[b]) if b in more else 'arm' + b[-1] if b in I.FINGERS else I.REG(b)
+    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **more}, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={**{b: 'arm' + b[-1] for b in I.FINGERS}, **{b: 'arm' + k[-1] for b, k in more.items() if k and k[:-1] == 'hand'}, **{b: part(b) for b in long}}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
 
 
 def creature(name, d, r):
     """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by."""
-    S = 1024; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
+    S = r.get('sheet', 1024); monsters.S = S; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
     kid = {b: next((c for c in bn if kin[c] == b), None) for b in bn}
     for i in range(int(d['n'])):
         m = ps == i; b = str(d['bone'][i])
@@ -245,7 +252,7 @@ def creature(name, d, r):
         if q in 'LR' and b[:-1] in ('clav', 'arm', 'fore', 'hand', 'paw'): return 'arm' + q
         if q in 'LR' and b[:-1] in ('thigh', 'shin', 'hock', 'foot'): return 'leg' + q
         return 'head' if b[:3] in ('hea', 'jaw', 'ear') or b == 'neck2' else 'torso'
-    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
+    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, {'chest': at['breast'], **at} if 'breast' in at else at, s, sh, q, S); F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
     I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 

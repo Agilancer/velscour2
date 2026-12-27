@@ -9,7 +9,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.join(ROOT, 'tools', 'borrow')); import measure
 DIR, BANDS = os.path.join(ROOT, 'assets', 'models'), os.path.join(ROOT, 'docs', 'look', 'bands.json')
 HERO = 'paladin ranger wizard necromancer barbarian dragoon totem_master death_knight arcane_sorcerer carrion_witch bard slime_lord boomerang_knight lancer dragon_knight gunner monk rogue ninja vampire'.split()
-BOSS = 'lintel_god third_pallbearer orchard_skin bone_matron kneeling_reliquary mortheus hollow_abbot spore_bride express_chief hammer_itself ice_bride barrow_bridegroom old_tuskfather coffin_sexton toll_keeper last_trumpeter'.split()
+BOSS = 'lintel_god third_pallbearer orchard_skin bone_matron kneeling_reliquary mortheus hollow_abbot spore_bride express_chief hammer_itself ice_bride barrow_bridegroom old_tuskfather coffin_sexton toll_keeper last_trumpeter meat_altar'.split()
 BOSS += ['mill_miller']
 # and whoever a land in src/lands says is one: a line with boss: 1, or role: 'guardian'
 BOSS += [n for f in glob.glob(os.path.join(ROOT, 'src', 'lands', '*', '*.js')) if os.path.basename(os.path.dirname(f)) != 'quick' for n in re.findall(r"(?m)^\s*([a-z][a-z0-9_]*): (?:foe\(|\{)(?=.*(?:\bboss: 1\b|role: 'guardian'))", open(f, encoding='utf8').read())]

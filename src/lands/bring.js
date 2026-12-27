@@ -14,6 +14,7 @@ import { teach, instruments } from '../audio/audio.js';
 /** kit -> its folder. One line for each. */
 export const LATER = {
   crowfield: () => import('./crowfield/index.js'),
+  altar: () => import('./altar_beneath/index.js'),
   barracks: () => import('./barracks/index.js'),
   drownmill: () => import('./drownmill/index.js'),
   sealed_sanctuary: () => import('./sealed_sanctuary/index.js'),

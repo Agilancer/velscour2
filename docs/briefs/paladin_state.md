@@ -1,42 +1,151 @@
-# The Paladin's motion, made afresh: what was done, and how to do the same for the next hero
+# The Paladin's motion, made afresh: where it stands, and how to do the same for the other nineteen
 
-26 December 2026. The owner's words are in [`STYLE_DIRECTIVE.md`](../STYLE_DIRECTIVE.md), section 1: start completely fresh with his animations, use the sword and shield pack for him, change his rigging where it is needed, make the animations fit his body, let the critics judge until they approve, and take notes, because the same will be done for others. This page is those notes.
+27 December 2026. The owner's words are in [`STYLE_DIRECTIVE.md`](../STYLE_DIRECTIVE.md), section 1: start completely fresh with his animations, use the sword and shield pack for him, change his rigging where it is needed, make the animations fit his body, show before and after, let the critics judge until they approve, and take notes, because the same will be done for others. And, newest: when he is not in combat, the weapon hangs on his hip and the shield on his back. This page is those notes.
+
+## Where it stands
+
+**He is not approved.** Round 10 of the critics ([animator](../critics/round10/motion_animator.md) 7, [model designer](../critics/round10/motion_designer.md) 7, [character artist](../critics/round10/motion_artist.md) 7.5) sent him back. The approvals of rounds 6 to 9 were given to the old motion and no longer count for him; the other nineteen keep theirs, nothing of theirs was changed.
+
+| | |
+|---|---|
+| What round 10 called a must | every point worked on (table below). No critic has seen a cure |
+| Stowed at peace (mace on the hip, shield on the back) | **not yet**: being built right now |
+| All body tests on the finished man | **not yet**. The last reading, before the stowing, is under "Tested" |
+| Before and after shown to the owner, as he is now | **not yet** |
+| Round 11 | **not yet** |
+
+Whatever waits for a result is marked with these two words in bold, here, in `STATUS.md`, `HANDOFF.md` (10.2c), `STYLE_DIRECTIVE.md`, `ENGINE.md` and `style/gear.md`: `grep -rn "[*]not yet[*]" docs` finds every place.
 
 ## What there is
-- **One man, one pack.** Every stand, step, blow, fall, skill and sign of the Paladin (75 moves) is cut from the recordings of *Pro Sword and Shield*. No recording from any other pack is left in him. They lie in a set of his own, `assets/motion/paladin.bin` (238 KB, 49 recordings), fitted to his body.
-- **His skeleton** was put right in all nine suits: joints in the middle of the limbs they turn, left and right alike, spine and chest where a back bends. The skin was hung on it anew.
+- **One man, one pack.** Every stand, step, blow, fall, skill and sign of the Paladin in a fight is cut from the recordings of *Pro Sword and Shield*. No recording from any other pack is left in it. They lie in a set of his own, `assets/motion/paladin.bin`, fitted to his body. (For the time of peace, with free hands, recordings from other packs are being fitted; which ones: **not yet**.)
+- **His skeleton** was put right in all nine suits: joints in the middle of the limbs they turn, left and right alike, spine and chest where a back bends. The skin was hung on it anew, twice: the second time after round 10. Three suits (Pilgrim, Dawnguard, Candlemartyr) have breeches under the coat, 420 triangles.
 - **His own file** `src/anim/own/paladin.js` was written from an empty page. The old one is in git before commit 7ce6927.
 - **Before and after**, side by side in two armouries, same move, same camera, same moment: `node tools/review/compare.mjs`, then http://localhost:8131.
 
 Other heroes and some foes still use recordings of the same pack out of the older set `sword.bin` (Lancer, Monk, Ninja, Wizard, Dragon Knight). `unique.mjs` and `twins.mjs` say that none of their moves looks like one of his.
 
-## The way, step by step
-1. **Read** the FBX files into plain numbers (in Blender): `$PY -I tools/motion/read.py <folder of packs> <npz>`. The FBX files never go into the repository.
-2. **Look at every recording** before a word is written: what is in it, at which second. `node tools/motion/say.mjs <class> <set/name@second>` says a moment in the words of the hero's file. Write the good seconds down; half of a deed is choosing them.
-3. **Look at the skeleton in the body.** If elbows, knees or shoulders sit beside the limb they turn, mend that first (`tools/rig/rerig.py fit`, `mannequin.py`, `rerig.py skin`): no recording looks right on a crooked joint. Then `skins.py`, `poses.mjs`, `elbows.mjs`.
-4. **Fit** the recordings to the body: a new entry in `HERO` in `tools/motion/fit.py`. It straightens the back, lifts the hips and the nose, and puts the hands where they were against the breastbone. Then `pack.py`; add the set to `SETS` and `OWN` there.
-5. **Write the file**, stand first, then walk and run, then the three blows, then the rest. A deed is `U('recording', [[second of the deed, second of the recording], ...], events, options)`. The wind-up is shortened but seen, the blow quick, the way home slow.
-6. **Let the shield make way**: `node tools/motion/ward.mjs <class>`, after every change of a deed. Only for those who carry a shield.
-7. **All body tests side by side**, then the sheets, then the game, then the critics.
+## Round 10: the musts of all three, and what became of each
 
-## What was learnt (true for everybody)
+*Done* means: changed, by its maker. Whether it is good, round 11 will say.
+
+| | What was wrong | Who said it | What was done |
+|---|---|---|---|
+| 1 | the backs of both calves pulled out into flat sails, standing, walking and running; Cathedral, Dawnguard and Seraph too | animator | done: all nine suits hung anew from the untouched models, and the old weights say what is calf (below, "The skin"). `rerig.py look` finds no point under the knee on a wrong bone in Pilgrim, Dawnguard and Reliquary, and some in Black Sun (125), Cathedral (40), Candlemartyr (33), Seraph (24), Blue Window (3), Ossuarian (1), read at commit ad98118: whether one sees them, nobody has looked |
+| 2 | no left hip: the trouser leg ends in a ragged edge, and one sees the floor through him | designer | done: the thigh hands the trousers over to the hips (`SEAT`), and breeches where there was nothing inside. `look`: 0 in all nine |
+| 3 | walking and running, the mace lies before breast and face and the shield shows its edge: from the game's camera no mace, no sun, no Paladin | artist, designer; animator as a should | done: running, the mace lies over the shoulder (`SHOULDER`), the right arm is held (`keep.right`), the breast turns half as far (`calm`), the hips do not bounce (`level`) |
+| 4 | Dawnblade 2 and 3, Zeal: the damage falls while the mace is still behind his head, or when it has long passed | animator | done: the recording runs so that the mace is before him at the moment of the hit |
+| 5 | the signature ends as the third plain blow | animator, artist | done: from the fall on another recording; both feet down, the mace level over the head like a bar and pulled down before him |
+| 6 | the great stroke ends as Guardian Angel, and hits nothing | animator, artist | done: the mace goes into the stones before him and stays there with his weight on it. Guardian Angel kneels with the mace upright beside the knee; Wings of Judgment begins when he already rises |
+| 7 | Vengeance is the first plain blow | artist; designer as a should | done: he takes one on the shield and answers from below, mace high on the left at the end, up on his toes |
+| 8 | Purifying Nova is the first Dawnblade | artist | done: both arms level out to the sides, and he turns on |
+| 9 | Crusader's Charge skates on one flat boot, `dash` too | animator; designer as a should | done: the steps of the run are under him in both |
+| 10 | getting up (`wake`), the mace goes through the shield for .8 s, and no test looked | designer | done: he gets up over the shield side, the mace out beside him. `ward.mjs` and `door.mjs` look at `wake` now, and `inside.mjs` is being taught to |
+| 11 | struck from in front (`hurt`), the neck breaks | designer; animator as a should | done: neck and head are held against it, the breast takes its share |
+
+**The shoulds.** Worked on as well: the hit of the third blow and of `slam`, `throw`, `cast`, both guards, the hurts from behind and from the left, `leap`, `roar`, `drink`, `smite`, `charge`; Holy Bolt, Inquisition, Conviction, Fanaticism, Beacon of Valor, Crusade, Bastion of Faith, Solar Hammer, Holy Freeze Aura, Consecration, Condemn, Heaven's Fury, Final Judgment.
+**Left over, of the skin** (designer): the wide sleeve of Cathedral, the strip in the air behind Blue Window's thigh, the shoulder plate of Candlemartyr that turns with the arm, the stiff box of trouser under a bent knee. `rerig.py` is being taught about sleeves, tassets, hems and small hanging things right now; what became of it: **not yet**.
+**Left over, of the motion:** the left fist stands before the strap and not round it (animator, artist); `raise` and `channel` hold the same pose (designer).
+
+## The way for the next hero
+
+It is meant to be a day's work. In this order; each step has a test that says when it is done. Everything named `$O` lies **outside the repository**.
+
+**You need:** the recordings as FBX files (the owner uploads them; they never go into the repository), the male mannequin of the Universal Animation Library (`UAL1_Standard.glb`; not in the repository either, only its weights are used), Blender, and Python with numpy, scipy, Pillow and fast-simplification.
+
+1. **Keep the untouched models.** Before anything else, all suits of the hero as they are: `git show <commit>:assets/models/<model>.glb > $O/<model>.glb`. For the Paladin that commit is 1093887. Everything later is built from these.
+2. **Read** the FBX files into plain numbers (in Blender): `$PY -I tools/motion/read.py <folder of packs> $O/npz`. The folder of a pack must be called `<Name>_Pack`; the name goes into `fit.py`.
+3. **Look at every recording** before a word is written: what is in it, at which second. `node tools/motion/say.mjs <class> <set/name@second>` says a moment in the words of the hero's file. Write the good seconds down; half of a deed is choosing them. Give every deed its own stretch now, on paper, and its own ending.
+4. **Look at the skeleton in the body.** If elbows, knees or shoulders sit beside the limb they turn, mend that first: no recording looks right on a crooked joint.
+   ```bash
+   python3 tools/rig/rerig.py fit $O/joints.json <model> <model> ...                      # once, on the untouched models; keep the file
+   blender -b --factory-startup --python tools/rig/mannequin.py -- UAL1_Standard.glb $O/joints.json $O/man.npz
+   python3 tools/rig/rerig.py skin $O/joints.json $O/man.npz from=$O                      # skeleton and skin into assets/models
+   python3 tools/rig/rerig.py look <model> <model> ...                                    # the way it should be: 0 and 0
+   python3 tools/rig/rerig.py line $O/man.npz <model>                                     # breeches, only where one looks into the man at a long step
+   ```
+   `fit` reads `assets/models` and not `from=`: on a model that has been rebuilt it would move the joints a second time. Then `skins.py`, `relief.py --check`, `poses.mjs`, `elbows.mjs`; walk and run from **both** sides, in every suit. A suit named in `assets/models/snips.json` loses its cut when it is rebuilt: `style.mjs` says so.
+5. **Fit** the recordings to the body: a new entry in `HERO` in `tools/motion/fit.py`; begin with the Paladin's numbers. It straightens the back, lifts the hips and the nose, and puts the hands where they were against the breastbone. Then `pack.py`; add the set to `SETS` and `OWN` there. **The name of a set is small letters only**: the game reads `dragonknight/walk`, it does not see `dragon_knight/walk`. Nothing else has to be told: the game loads the sets a hero's file names.
+6. **Write the file**, from an empty page: stand first, then walk and run, then the three blows, then the rest. One sentence for each deed before any number. A deed is `U('recording', [[second of the deed, second of the recording], ...], events, options)`. The wind-up is shortened but seen, the blow quick, the way home slow. For a shield: the three little poses below, before the first blow is written.
+7. **Let the shield make way**: `node tools/motion/ward.mjs <class>`, **after every change of a deed**, then `door.mjs <class>`: 0. Only for those who carry a shield. Without it the old way out is played over the new deed.
+8. **All body tests side by side** (table "Tested"), then the sheets (`bench.mjs`, `rows=ways`, `hands`, `deeds`), then `compare.mjs`, then the game, then the critics ([`critics_motion.md`](critics_motion.md)).
+9. **Look at his doubles by eye**, sheet beside sheet: every skill from the hit on against the three blows and against the two signs. The test did not see them (below).
+
+**What is known of the Lancer**, for whoever takes him: nine suits; his moves are cut from five sets (`sword`, `great`, `bow`, `axe`, `magic`); which pack he gets is not decided. His lance goes through his own shield in 3 of 70 deeds: Shield Slam (.27 s), Shield Throw (.10), Ironclad Juggernaut (.08). His sentence is *a wall that walks: the shield never leaves his front, the lance is driven, never swung*: a shield swung as wide as the Paladin's would break it. His back already carries a portcullis.
+
+## The skin (true for every body)
+- **The labels of the regions lie.** They were painted from outside, and the backs of the calves were called "torso". So they took the weights of the pelvis and hung on it like sails. **The old weights decide**: what hung on a shin before is shin.
+- **Trousers hang on a belt.** What is near the belt may not go with the thigh, or the hip opens when the leg goes back. The thigh hands the cloth over to the hips along a curve: 18 cm under the joint it may keep all of it, at the joint seven tenths, 12 cm over it about a quarter (`SEAT`, `seat()` in `rerig.py`).
+- **Where the model has no cloth inside, one looks through the man.** Breeches are drawn in from the mannequin until they lie 8 mm under everything the suit has there, in the darkest dull cloth of his own legs (`lining()`, 420 triangles). Once per model.
+- **Always from the untouched originals**, never on top of a model that has been rebuilt: the second time the old weights are the first cure's, and they no longer say what is calf and what is coat.
+- **Look from both sides.** The shield hides his left, and the sheets of the other eight suits showed walk and run from the right only: whether their left hip was open too, the designer could not say.
+
+## The motion (true for everybody)
 - **Turns are not places.** A recording made by a slim man puts the hands of a broad one somewhere else. The shield hung beside the ribs until the hands were fitted against the breastbone, not against the shoulder.
-- **The camera looks down fifty degrees.** What looks heroic from the front (a deep crouch, the chin down) is a hood on a heap from up there. Walk and run may not lean; at the blow the chest comes up 10 degrees and the nose 14 (`up()` in his file).
+- **The camera looks down fifty degrees.** A recorded knight stoops and leans. What looks heroic from the front (a deep crouch, the chin down) is from up there a hood without a face. Walk and run may not lean; at the blow the chest comes up 10 degrees and the nose 14 (`up()` in his file).
 - **A fighter in a studio looks past his enemy.** He stands sideways and his head goes with him. `gaze` in the rig gives back what the recording turns away.
 - **A thing in the hand is not in the recording.** The mannequin had no shield as tall as a door: in 24 of 75 moves the mace went through it. Nobody saw it on the small sheets; a test did (`tools/tests/door.mjs`). Whatever a hero holds needs a test of its own before the critics come.
+- **A test that leaves something out says so nowhere.** `door.mjs` left out `wake`, and there the mace was in the shield for .8 s. Read what a test skips before you believe its 0.
+- **Three little poses end most quarrels between weapon and shield.** They stand at the head of his file; take the idea, not the numbers:
+
+  | | What | When |
+  |---|---|---|
+  | `OPEN` | the shield swung wide like a door | from the wind-up until the weapon has passed |
+  | `LOW` | the shield down and out | first thing on the way home from an open breast, so that its edge never goes across the throat |
+  | `ASIDE` | the weapon beside him, upright | while he hides behind the shield: it is seen, and it is out of the way |
+
+- **Running, the mace lies over the shoulder** (`SHOULDER`), its head a hand's breadth outside and behind. Upright before the breast it is gold on cream, and he has nothing in his hand. He is seen running more than doing anything else: judge that picture first.
 - **A shield hangs in its straps.** Forearms slope, shields should not: `plumb` turns it towards upright.
+- **A double comes from using one stretch of a recording for two deeds**, however differently they are written on top. What is held after the hit is what the eye keeps. **Give each deed an ending of its own.** `unique.mjs` compares what is written down; `twins.mjs` what is seen, but only the first form of a skill, and the plain blows only with `clips=1`. `twins.mjs` said 0 when the artist found four.
+- **The hit is where the weapon is**, not where the count says. In Dawnblade and Zeal the damage fell beside the stroke. Look at the picture of the event for every deed.
 - **The last picture before the stand gives a deed away.** If the weapon is snatched home, the deed needs `home: <second>` and a longer `out`. `home.mjs all=1` finds them.
 - **A pose that is held goes on.** One frame held for half a second is a statue: `live: [from, to, strength]` lets him sink, breathe and strain.
-- **Two deeds from one stretch of a recording are twins**, however differently they are written on top: `unique.mjs` counts the recorded part only.
+- **Whoever travels has steps under him.** A recording that creeps while the body crosses metres is a man on a skate.
 
-## The rules the rig got (each only for those who ask for it, in `moves`)
-| Word | What it does |
-|---|---|
-| `plumb: { by, most }` | the hanging shield turns towards upright, by a share, never more than so many degrees |
-| `gaze: { by, most }` | neck and head give back what the recording looks away from straight ahead; not in a spin, a fall, or a clip that says `away` |
-| `ward: true` | the shield arm makes way for the weapon as worked out in `<class>_ward.js`; `warded()` in `kit.js` hangs it on the deeds |
+## The words that matter here
+The rig's new ones act only for those who ask for them; `keep` and `gait.carry` are older and everybody's. Where they sit in the order of a step: [`ENGINE.md`](../ENGINE.md), "How a hero moves".
+
+| Word | Where | What it does |
+|---|---|---|
+| `plumb: { by, most }` | `moves` | the hanging shield turns towards upright, by a share, never more than so many degrees |
+| `gaze: { by, most, up }` | `moves` | neck and head give back what the recording looks away from straight ahead; the chin goes no higher than `up` degrees over the horizon. Not in a spin, a fall, or a clip that says `away` |
+| `chin: 26` | a clip | how high he may look while this one plays: for a clip that calls to heaven |
+| `ward: true` | `moves` | the shield arm makes way for the weapon as worked out in `<class>_ward.js`; `warded()` in `kit.js` hangs it on the deeds |
+| `level: [k, sink]` | `moves` | the hips do not bounce in the walk: only the share `k` of their up and down is left, and they go `sink` leg lengths lower. His: `[.1, .04]`. Not in the run |
+| `keep: { right: [0, .80, .92] }` | `moves` | the share of his **own pose** over the recording: standing, walking, running. For `left`, `right`, `sh` and any other channel; one number means the same in all three |
+| `carry: { R: [7, 9] }` | `gait` | how many degrees the arm swings, **always a pair: walking, running** (`L`, `R`, `turn`, `nod`). A single number gives NaN, and the head vanishes. Only `late` and `hand` are single numbers |
+| `carry: .14` | `fit.py` | something else again: how many metres lower the hand with the shield goes than in the recording |
+| `calm: .5` | `fit.py` | the breast turns only so much of what it turned in the recording; for the run |
+| `lift: .85` | `fit.py` | how much of what the hips had sunk is given back |
+| `live: [from, to, strength]` | `U()` in his file | a held pose sinks, breathes and strains |
+
+## At peace: stowed
+The owner: "Make sure when he's not in combat, he's stowing his weapon on his hip and his shield on his back." The rule for everybody is in [`gear.md`](../style/gear.md) ("Stowed"), what it asks of the stand in [`posing.md`](../style/posing.md) ("At peace"). He is the first; it is being built right now.
+
+- How it is built, and the words for the next hero: **not yet**.
+- A test for what is stowed: **not yet**. `door.mjs`, `inside.mjs`, `hafts.mjs` and `poses.mjs` measure what is **in the hand**; none of them sees a mace in the thigh or a shield in the cloak.
+- To be looked at: from behind and from both sides, standing, walking, running and in the turn; all nine suits (the cloak of the Pilgrim lies where the shield goes); every shield he can carry; the way from the hand to the hip and back; and a foe who comes suddenly: the first blow may not wait.
 
 ## Tested
-See the table at the end of this page; it is brought up to date after every round.
+Read on 27 December, after the cures and **before the stowing**.
+
+| Test | Must be | Reading |
+|---|---|---|
+| `syntax.mjs` | 0 | 0 |
+| `unique.mjs --all` | 0 | 0 of 769 |
+| `twins.mjs paladin` | 0 | 0 of 703 pairs. With `clips=1` one: the skill Smite, which is the plain blow |
+| `door.mjs paladin` | 0 | 0 of 76 |
+| `inside.mjs paladin` | 0 | 0 of 69, by the test as it was then: without `wake` |
+| `wrists.mjs`, `hafts.mjs`, `elbows.mjs`, `whips.mjs`, `fallen.mjs` | 0 | 0 each |
+| `poses.mjs`, `feet.mjs`, `home.mjs all=1` | no `!` | none; quickest way home 7.2 m/s (Condemn), limit 11 |
+| `faces.mjs` | nothing long near the head | 6 of 61 within 17 cm, for .02 to .05 s |
+| `skins.py`, `relief.py --check` | ok | ok |
+| `acting.mjs only=paladin`, `motion.mjs only=paladin`, `webs.mjs only=paladin_`, `grips.js`, `looks.js paladin`, `play.js` | see their heads | not run |
+
+All of them on the finished man, with the stowing in: **not yet**.
 
 ## Open
+1. The stowing, then the tests, then round 11.
+2. What is left over from round 10: under the table of musts.
+3. `twins.mjs` should look at every form of a skill, and at the plain blows without being told (the animator asked for it).
+4. The points under the knee that still hang on another bone, in six suits: `rerig.py look` again when the skins are built the next time.
+5. Then the next hero.

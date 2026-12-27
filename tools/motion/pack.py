@@ -5,7 +5,7 @@ import numpy as np, sys, os, glob, json, re, struct, hashlib
 SETS = dict(sword='Pro_Sword_and_Shield Lite_Sword_and_Shield', great='Great_Sword', bow='Pro_Longbow Longbow_Locomotion Lite_Longbow', magic='Pro_Magic Magic_Spell Magic_Locomotion Lite_Magic', axe='Pro_Melee_Axe', beast='Creature Creature_NPC', dead='Scary_Zombie', plain='Locomotion Action_Adventure', paladin='Paladin')
 OWN = {'paladin'}                                                                        # sets one hero has for himself, fitted to his body (fit.py): turns on the spot stay in, and fewer pictures are left out, for he is looked at from near by
 SKIP = re.compile(r'turn|cover|aim_walk|fall_a|falling_idle|crouch_to|land_to|jump_running_landing')
-LOOP = re.compile(r'idle|walk|run(?!_forward_stop|_to|_jump)|strafe|crawl|sneak|sprint|biting_2$')
+LOOP = re.compile(r'^(rest|stroll|jog)[_.]|idle|walk|run(?!_forward_stop|_to|_jump)|strafe|crawl|sneak|sprint|biting_2$')
 LYING = re.compile(r'death|dying')
 fps = 30
 

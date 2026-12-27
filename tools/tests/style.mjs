@@ -3,7 +3,7 @@
 import { fileURLToPath } from 'node:url'; import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, normalize } from 'node:path';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)), bad = [], known = [], say = (f, t) => bad.push(`${f}: ${t}`), read = (f) => readFileSync(join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
-const walk = (d, ok, out = []) => { for (const e of readdirSync(join(ROOT, d), { withFileTypes: true })) { const p = d ? d + '/' + e.name : e.name; if (/node_modules|\/lib\/|^\.git$|vendor|\/out$/.test(p)) continue; if (e.isDirectory()) walk(p, ok, out); else if (ok.test(p)) out.push(p); } return out; };
+const walk = (d, ok, out = []) => { for (const e of readdirSync(join(ROOT, d), { withFileTypes: true })) { const p = d ? d + '/' + e.name : e.name; if (/node_modules|\/lib\/|^\.claude\/worktrees|^\.git$|vendor|\/out$/.test(p)) continue; if (e.isDirectory()) walk(p, ok, out); else if (ok.test(p)) out.push(p); } return out; };
 
 // ---- interface: faces, small type, loud colours
 const css = read('css/game.css'), FACES = /Grenze Gotisch|Cinzel|Alegreya Sans|Alegreya|inherit|serif|sans-serif|var\(/;

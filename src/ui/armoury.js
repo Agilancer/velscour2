@@ -114,7 +114,7 @@ class Armoury {
   learn(b, cls, book, signs) {
     const R = b.rig, M = this.moves = {}, G = this.groups = {}, group = (k, name) => (G[k] = { name, list: [] }), add = (g, id, o) => { M[id] = o; G[g].list.push(id); }, jump = (c, L, high) => { const e = c.ev?.find((v) => v[1] === 'jump'); return { at: e ? e[0] : .1, air: L?.air || .5, high: L?.high || high }; };
     group('ways', 'Walk'); for (const k in WAYS) add('ways', k, { name: WAYS[k][0], way: WAYS[k] }); group('fight', 'Fight'); group('hurt', 'Hurt');
-    for (const [g, T] of [['fight', FIGHT], ['hurt', HURT]]) for (const k in T) if (R.clips[k]) add(g, k, { name: T[k], clips: [k], jump: k === 'leap' ? { at: .1, air: .5, high: 2.2 } : null }); for (const k in R.clips) if (!M[k] && !/^idle/.test(k)) add('fight', k, { name: nice(k), clips: [k] });
+    for (const [g, T] of [['fight', FIGHT], ['hurt', HURT]]) for (const k in T) if (R.clips[k]) add(g, k, { name: T[k], clips: [k], jump: k === 'leap' ? { at: .1, air: .5, high: 2.2 } : null }); if (b.def.peace) { group('peace', 'At peace'); for (const k of ['stand', 'walk', 'run']) add('peace', 'easy_' + k, { name: WAYS[k][0], way: WAYS[k], easy: true }); for (const [k, n] of [['stow', 'Put away'], ['fetch', 'Take up']]) add('peace', k, { name: n, clips: [k], easy: k === 'fetch' }); } for (const k in R.clips) if (!M[k] && !/^idle/.test(k)) add('fight', k, { name: nice(k), clips: [k] });
     CLASSES[cls].trees.forEach((n, i) => group('t' + i, n)); CLASS_SKILLS[cls].forEach((k, i) => { const L = book[k.name], C = gestureOf(cls, k, L, b.def.clips.cast) || []; if (!C.length) return; const id = 'k' + i; add('t' + k.tree, id, { name: k.name, draw: (e) => skillIcon(e, k), jump: k.kind === 'leap' ? jump(C[0], L, 2.2) : null, clips: C.map((c, j) => { R.learn(`${id}.${j}`, c); return `${id}.${j}`; }) }); });
     group('great', 'Great ones'); for (const [id, w, L, name] of [['signature', 'signature', signs.signature, SIG[cls]?.name], ['great', 'great', signs.ultimate, ULT[cls]?.name]]) { const c = signGesture(cls, w, L); if (!c) continue; R.learn(id, c); add('great', id, { name: name || nice(id), clips: [id], draw: id === 'great' ? (e) => ultIcon(e, cls) : null, jump: c.ev?.some((e) => e[1] === 'jump') ? jump(c, L, 1.2) : null }); }
     for (const k in G) if (!G[k].list.length) delete G[k]; if (!G[this.group]) this.group = 'ways'; this.order = Object.values(G).flatMap((g) => g.list);
@@ -125,7 +125,7 @@ class Armoury {
   long() { const c = this.body && this.clip(); return c ? (c.loop ? 2.4 : c.dur || 1) + (/^die/.test(this.at.move) ? 1.4 : TAIL) : 0; }
   go(id, turn = 0) { this.at.move = id; this.turn = turn; this.begin(); this.title(); this.note(); }
   begin() {
-    const b = this.body, m = this.move, s = b.st; if (!m) return; this.t = 0; this.ended = false; b.pickUp(); if (b.rig.layers.some((l) => l.name.startsWith('die'))) b.heal(); s.y = 0; const w = m.way; s.vx = w ? w[1] : 0; s.vz = w ? w[2] : 0; if (w) { b.rig.stop(.2); return; }
+    const b = this.body, m = this.move, s = b.st; if (!m) return; this.t = 0; this.ended = false; b.pickUp(); if (b.rig.layers.some((l) => l.name.startsWith('die'))) b.heal(); s.y = 0; const w = m.way; s.vx = w ? w[1] : 0; s.vz = w ? w[2] : 0; if (b.def.peace && b.rig.easy !== !!m.easy) b.peace(!!m.easy, true); if (m.clips?.some((k) => b.rig.clips[k]?.turns !== undefined)) b.calm = undefined; if (w) { b.rig.stop(.2); return; }
     b.rig.play(m.clips[this.turn % m.clips.length], { fade: .09, hold: /^die/.test(this.at.move) });
   }
   /** One small step of time. */

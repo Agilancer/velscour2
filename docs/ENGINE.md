@@ -71,6 +71,24 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 | `strain` | from this second on a held beam pushes back at him who holds it: he leans in, gives way, catches himself |
 | `hold`, `full`, `flat`, `gone` | stays at the end; takes the whole body; feet flat; the weapon is out of the hand |
 | `gait.step`, `leap`, `carry` | length of a stride walking and running; how far each arm swings from the shoulder, how far the shoulders turn, how late the forearm follows |
+| `chin` | how many degrees over the horizon he may look while it plays (see `gaze`) |
+| `ward` | how the shield makes way for the weapon: written by `tools/motion/ward.mjs`, hung on the deeds by `warded()` in `own/kit.js` |
+
+**What `moves` may ask for** (each acts only for the hero who asks; first built for the Paladin):
+
+| Word | What it does | Where in a step |
+|---|---|---|
+| `keep: { right: [0, .8, .92] }` | the share of the hero's own pose over the recording: standing, walking, running; one number means the same in all three. `left`, `right`, `arms`, `sh` or any channel | with the mixing |
+| `level: [k, sink]` | in the walk the hips keep only the share `k` of their up and down and go `sink` leg lengths lower; gone in the run | on the recording of the walk, before the feet are put down |
+| `gaze: { by, most, up }` | neck and head give back what a recording looks away from straight ahead; the chin stays under `up` degrees, or under the clip's `chin` | before "eyes up" |
+| `ward: true` | the whole shield arm turns in its shoulder as the clip's `ward` says, on top of whatever moves it | after the body stands, before `draw` and `wrist` |
+| `plumb: { by, most }` | a tall shield turns in its straps towards upright | last, when the shield is laid on the arm |
+
+**`gait.carry` wants pairs**, `[walking, running]`, for `L`, `R`, `turn` and `nod`. A single number there gives NaN, and the head vanishes; only `late` and `hand` are single numbers. (`carry` in `tools/motion/fit.py` is something else: metres by which the hand with the shield is lowered.)
+
+**A set of recordings for one hero** (`assets/motion/<name>.bin`, made by `fit.py` and `pack.py`) is loaded because his file names it, `'<name>/walk'`. The name is small letters only: `setsOf` in `motion.js` does not see one with an underscore or a number in it.
+
+**At peace** (weapons stowed, hands free): how the rig does it: **not yet**, it is being built for the Paladin right now.
 
 ## Pets and servants
 

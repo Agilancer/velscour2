@@ -7,6 +7,8 @@ the ribs, a blow that met in the middle passes to one side. And a recorded fight
   gaze     the nose is not lower than `gaze` degrees under the horizon (a soft limit)
   hands    each hand goes where it was AGAINST THE BREASTBONE (not against its shoulder) when it is in front of the body, and keeps its distance from the shoulder when it is out to the side;
            a straight arm stays straight. `carry` lowers the hand that wears the shield by so many metres: his covers a man from chin to knee, the mannequin had a buckler's size in mind
+  clear    (left, right) a free hand hangs and swings no nearer to the middle of the breast than so many metres: past pouches, belt and coat; a little nearer where it swings forward
+  behind   a hand that goes behind his back goes round it: so many metres behind the line of the shoulders, not through coat and hood
   lift     the hips rise by this share of what they had sunk; not where he kneels, jumps or falls, and never further than the legs reach
 CLIPS changes any of these for single recordings: the first line that fits counts."""
 import numpy as np, sys, os, glob, re
@@ -14,6 +16,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../
 MAN = dict(shoulder=.152, arm=.278, fore=.283)                                            # the mannequin of the packs, in metres
 HERO = dict(
   paladin=dict(pack='Paladin', body='paladin_pilgrim paladin_dawnguard paladin_cathedral paladin_seraph paladin_blacksun', std=dict(back=(7, .45), gaze=13, carry=.12, lift=.5, follow=.5), clips=[
+    # at peace, hands free, what he carries stowed on hip and back: out of other packs (rest, rest2, stroll.., jog, overback..)
+    (r'^rest', dict(back=(2, .3), gaze=2, carry=0, lift=.6, clear=(.37, .37))),
+    (r'^stroll', dict(back=(2, .3), gaze=2, carry=0, lift=.5, clear=(.40, .39))),
+    (r'^jog', dict(back=(5, .3), gaze=2, carry=0, clear=(.38, .37))),
+    (r'^overback', dict(back=(6, .4), gaze=8, carry=0, behind=.25)),
     (r'death', dict(back=(90, 1), gaze=90, carry=0, lift=0)),
     (r'casting(_1)?$', dict(back=(12, .6), gaze=40, carry=.04, lift=.3)),                 # he kneels to pray: the knee stays on the ground
     (r'crouch', dict(back=(9, .5), carry=.03, lift=.25)),
@@ -35,6 +42,7 @@ def arc(a, b): a, b = unit(a), unit(b); return qn(np.concatenate([np.cross(a, b)
 def about(axis, ang): return np.concatenate([axis * np.sin(ang / 2)[..., None], np.cos(ang / 2)[..., None]], -1)
 def part(q, t): q = q * np.where(q[..., 3:] < 0, -1, 1); l = np.linalg.norm(q[..., :3], axis=-1); a = 2 * np.arctan2(l, q[..., 3]); return about(q[..., :3] / np.maximum(l, 1e-9)[..., None], a * t)
 def step(x, a, b): u = np.clip((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u)
+def swell(x, s=.03): return s * np.log1p(np.exp(np.clip(x / s, -40, 40)))                    # nothing below 0, x above, and no corner between
 def smooth(a, s): n = int(s * 3) + 1; k = np.exp(-.5 * (np.arange(-n, n + 1) / s) ** 2); k /= k.sum(); return np.convolve(np.pad(a, n, mode='edge'), k, 'valid')
 Y = np.array([0, 1., 0])
 
@@ -65,6 +73,8 @@ def fit(z, H, o):
         for b in (7, 9, 11): q[:, b + s] = mul(F, q[:, b + s])
         A = rot(q[:, 7 + s], Y); B = rot(q[:, 9 + s], Y); C = inv(q[:, 2]); a, b = rot(C, A), rot(C, B); el = a * MAN['arm']; ha = el + b * MAN['fore']; e = np.linalg.norm(ha, axis=1) / (MAN['arm'] + MAN['fore'])
         out = ha[:, 0] * sg + MAN['shoulder']; r = (l1 + l2) / (MAN['arm'] + MAN['fore']); t = np.stack([(out + (sho - MAN['shoulder']) * step(out, .02, .46)) * sg, ha[:, 1] * r, ha[:, 2] * r], 1)
+        if o.get('clear'): x = t[:, 0] * sg; t[:, 0] += sg * step(-ha[:, 1], .10, .34) * swell(o['clear'][s] - .35 * np.clip(ha[:, 2] - .10, 0, .3) - x)
+        if o.get('behind'): x = t[:, 0] * sg; t[:, 2] -= step(-x, -.44, -.14) * step(-t[:, 2], -.10, .03) * swell(t[:, 2] + o['behind'])
         if s == 0: t[:, 1] -= o['carry'] * step(t[:, 1], -.42, -.22) * step(e, 1.0, .86)
         v = t - [sho * sg, 0, 0]; L = np.linalg.norm(v, axis=1); keep = np.maximum(L, (e - .02) * (l1 + l2) * step(e, .84, .95)); keep = np.clip(keep, .34 * (l1 + l2), .992 * (l1 + l2)); v = unit(v) * keep[:, None]; far.append(np.linalg.norm(v - (ha * r), axis=1).max())
         d = unit(v); pole = el - (el * unit(ha)).sum(1, keepdims=True) * unit(ha) + np.array([sg * .010, -.016, -.006]); pole = unit(pole - (pole * d).sum(1, keepdims=True) * d); c = (l1 * l1 - l2 * l2 + keep ** 2) / (2 * keep); h = np.sqrt(np.maximum(l1 * l1 - c * c, 0)); E = d * c[:, None] + pole * h[:, None]

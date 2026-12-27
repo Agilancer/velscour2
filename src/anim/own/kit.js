@@ -11,6 +11,8 @@ export function act(mo, at, ev, o = {}) {
 }
 export const hit = (t, w = .12) => [[D(Math.max(.02, t - w)), 'whoosh'], [t, 'hit']], cast = (t, w = .1, n = 'cast') => [[D(Math.max(.02, t - w)), 'whoosh'], [t, n]];
 
+/** Up to this second the recording has these limbs, and hands them over on the way to the next key that names them. rec(.4, 'L', 'R'): both arms, shield and weapon hand with them. */
+export const rec = (t, ...of) => [t, Object.fromEntries(of.flatMap((k) => ({ L: ['aL', 'fL', 'sh'], R: ['aR', 'fR', 'hR'] }[k] || [k])).map((k) => [k, null]))];
 export const O3 = [0, 0, 0], ARMS = ['aL', 'fL', 'hL', 'aR', 'fR', 'hR'], LIMB = /^([afh][LR]|arms|fores|hands)$/;
 /** Where an arm points when it was written for a straight back and the back is bent forward by p degrees. */
 export const tip = (p, v) => { const a = p * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [v[0], v[1] * c + v[2] * s, v[2] * c - v[1] * s]; };

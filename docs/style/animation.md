@@ -45,6 +45,10 @@ Paladin the shield · Ranger the arrowhead · Wizard the staff · Necromancer th
 8. After the first contact with the ground a dead body is limp. What a dead hand drops falls with real gravity, bounces once, lies flat.
 9. A leap has a crouch before it and knees that give after it. A landing without a give has no weight.
 10. A turn on the spot steps; it does not spin.
+11. **Every deed has an ending of its own.** What is held after the hit is what the eye keeps. Two deeds cut from the same seconds of the same recording are one deed, whatever was written on top.
+12. **The damage falls where the weapon is.** In the picture of the event the weapon is before him and at the foe, not behind his head and not long past.
+13. Whoever travels has steps under him: a dash or a charge is a run or a leap, never one boot that is pushed over the floor.
+14. **At peace the weapons are stowed** ([`gear.md`](gear.md), "Stowed"): standing, walking and running with free hands is a way of moving of its own, not the fight with the weapon left out. Drawing never holds up a blow. The Paladin is the first; how far it is stands there.
 
 ## The signature and the great stroke
 
@@ -64,6 +68,10 @@ They stand in `signs: { signature, great }` of `src/anim/own/<class>.js`; `signe
 Recorded motion (`assets/motion/*.bin`) for weight and walks; keys over it for the idea and the timing. Neither alone is good enough: a raw recording is slow and ordinary, hand keys alone are a puppet. The original recordings never go into the repository, only the converted `.bin` (`tools/motion/pack.py`).
 
 **A recording is fitted to the body before it is used.** It was made by a slim man with empty hands, or with a stick for a sword. On broader shoulders the same turns put the hands somewhere else, and nobody told him how large the shield is. `tools/motion/fit.py` puts the hands back where they were against the breastbone, straightens the back and lifts the hips for a camera that looks down fifty degrees. First done for the Paladin; the way, step by step, for the next hero: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).
+
+**A recorded fighter stoops and leans.** From a camera that looks down fifty degrees that is a hood without a face. The back is straightened before the recording is packed, and at the blow chest and nose come up once more.
+
+**Weapon and shield quarrel, and three little poses settle it:** the shield swung wide like a door before the blow; down and out first on the way home, never edge-on across the throat; and the weapon beside him, seen, while he hides behind the shield. What is left `ward.mjs` works out, **after every change of a deed**.
 
 ## How it is made
 
@@ -96,10 +104,14 @@ Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); wh
 - [ ] What the hand holds enlarged too: right way up, a finger round it, not through a palm. The Gunner's pistol was upside down for a whole round
 - [ ] A minute of standing: `feet.mjs` without a `!` (no boot skates, no staff wanders, nobody pants)
 - [ ] The way home after every blow: `home.mjs` without a `!`; no sheet shows it
+- [ ] Every deed against the three blows and the two signs, from the hit on, by eye: no two end alike. `twins.mjs` sees only the first form of a skill, and the plain blows only with `clips=1`
+- [ ] The picture of the event of every deed that hurts: the weapon is there
+- [ ] Running, from the game's camera, from all sides: what he holds is seen, and so is his face
+- [ ] At peace: stowed, and nothing of it in the body or the cloak
 - [ ] Whoever has a shield: `door.mjs` 0. In 24 of 75 moves the Paladin's mace went through his own, and no eye had seen it on the sheets
 - [ ] Contact picture alone tells what was hit and how hard
 - [ ] Walk forward, back, left, right, and the turn; at walking and at running speed
 - [ ] The three heaviest suits of the class: nothing goes through the body
 - [ ] A signature or great stroke whose scene has changed: the body acts the new scene, not the old one (`signs_live.js` shows both together)
 - [ ] The corpse: on the floor, not in it, not over it, from two sides
-- [ ] `unique.mjs --all` 0, `wrists.mjs` 0, `hafts.mjs` 0, `fallen.mjs` 0, `whips.mjs` 0, `elbows.mjs` 0, `inside.mjs` 0, `twins.mjs` 0, `motion.mjs` no more turns over 60 than before, `grips.js` 0 wrong
+- [ ] `unique.mjs --all` 0, `wrists.mjs` 0, `hafts.mjs` 0, `fallen.mjs` 0, `whips.mjs` 0, `elbows.mjs` 0, `inside.mjs` 0, `twins.mjs` 0, `motion.mjs` no more turns over 60 than before, `grips.js` 0 wrong (`acting.mjs` and `motion.mjs` take the name as `only=<class>`; without it they measure everybody)

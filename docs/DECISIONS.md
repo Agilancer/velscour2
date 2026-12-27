@@ -53,6 +53,11 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** The recordings are fitted before they are packed, not while the game runs: it costs a phone nothing, and what is wrong can be looked at.
 - **S** The shield's way round the mace is worked out beforehand too (`ward.mjs`). A rule that acts in the moment of the blow would always come too late: an arm needs a tenth of a second to open a door.
 - **S** His skin was hung on the new joints by the weights of a mannequin made for recordings of this kind; paint, cuts and cloth stayed.
+- **S** What is calf and what is coat is decided by the old weights, not by the painted regions: these called his calves "torso". So every suit is built from its untouched model, however often it is done.
+- **S** Where a coat had nothing under it, breeches are drawn in from the mannequin: 420 triangles and no new paint, against a hole one looks through at every long step.
+- **S** Running, he carries the mace over his shoulder, not upright as the recording has it: before the breast it is gold on cream, and from above he had nothing in his hand.
+- **S** His old approvals (rounds 6 to 9) do not count for the new motion. The other nineteen keep theirs: every new rule of the rig acts only for those who ask for it.
+- **O** When he is not in combat, the weapon is on his hip and the shield on his back. **S** So it will be with every fighter, each thing in a place of its own; the Paladin first. Drawing never holds up a blow: a foe who comes suddenly is struck, not waited for.
 
 ## Things that break, and the smith
 - **O** Tons of things that break, with physics; a finger always breaks them, the hero alone does it rarely; good things and goods for the crafts fall out and fly into the bag. **S** One blow in four breaks what it happens to hit, and now and then the hero turns aside for one thing: it is there for the hands, and it must look like life, not like cleaning.

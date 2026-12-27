@@ -1,6 +1,8 @@
 // Homunculus at work: where he stands for each thing, how large each thing is, how his hands hold what he holds, where it lies when he does not, and where the moving parts are at any moment. Numbers only, no graphics.
 // Three read it, and so they cannot disagree: live/smithy.js, which lives his day; tools/borrow/smithclips.mjs, which bends his arms until every tool meets what it is for; tools/borrow/smithy.py, which builds the tools and the yard.
 // A station has a frame of its own: he stands at its origin and looks along +z, his left is +x. All lengths are his (he was made 1.74 m tall); the town multiplies them by K.
+/** THE ONE SWITCH. false: the Hollow has its old smith and its old yard. true: the man from the sister game (npc_smith.glb), his day (live/smithy.js) and his yard. `?smith=1` in the address turns it on for one visit, to look at him. docs/briefs/smith_state.md says what is still to be seen to before it is thrown. */
+export const NEW_SMITH = false || /[?&]smith=1/.test(globalThis.location?.search || '');
 export const K = 1.08, D = Math.PI / 180;
 /** In the town: where he stands and which way he looks (0: +z, 90: +x). The hearth, the anvil and the wheel are the models that stood here before him: [model, size, dx, dz from where he stands, how it is turned against him]. */
 export const STATIONS = {
@@ -38,12 +40,19 @@ export const BACK = ry(Math.PI), SHUT = Math.asin(.1 / FIRE.long);
 /** The moving parts in their station's frame, for how far the rope is pulled (0 to 1), the wheel's turn and the axe's sway [sideways, about its chain]. */
 export const machines = (pump, spin, sway) => {
   const rock = pump * FIRE.stroke, lever = qmul(BACK, rx(-rock)), end = (z, x = 0) => { const p = qrot(lever, [x, 0, z]); return p.map((v, i) => v + FIRE.pivot[i]); };
-  return { board: { q: qmul(BACK, rx(-(SHUT + Math.asin(FIRE.link * Math.sin(rock) / FIRE.long)))), t: FIRE.hinge }, lever: { q: lever, t: FIRE.pivot }, pull: { q: BACK, t: end(-FIRE.pull, -FIRE.reach) }, link: { q: BACK, t: end(FIRE.link) }, wheel: { q: rx(spin), t: [0, WHEEL.axle, WHEEL.off] }, axe: { q: qmul(rz(sway[0]), ry(sway[1])), t: [0, RACK.hook, RACK.off] } };
+  return { base: { q: BACK, t: FIRE.hinge }, board: { q: qmul(BACK, rx(-(SHUT + Math.asin(FIRE.link * Math.sin(rock) / FIRE.long)))), t: FIRE.hinge }, lever: { q: lever, t: FIRE.pivot }, pull: { q: BACK, t: end(-FIRE.pull, -FIRE.reach) }, link: { q: BACK, t: end(FIRE.link) }, wheel: { q: rx(spin), t: [0, WHEEL.axle, WHEEL.off] }, axe: { q: qmul(rz(sway[0]), ry(sway[1])), t: [0, RACK.hook, RACK.off] } };
 };
 /** Where the grip on the rope is, in the fire's frame: what his hand follows. */
 export const pullGrip = (pump) => { const a = pump * FIRE.stroke; return [FIRE.pivot[0] + FIRE.reach, FIRE.pivot[1] - FIRE.pull * Math.sin(a) - FIRE.rope, FIRE.pivot[2] + FIRE.pull * Math.cos(a)]; };
 /** Which station's frame each part of the kit moves in. */
-export const HOME = { yard: 'fire', board: 'fire', lever: 'fire', pull: 'fire', link: 'fire', wheel: 'wheel', axe: 'axe', hammer: 'anvil', tongs: 'fire', blade: 'bench', file: 'bench' };
+export const HOME = { yard: 'fire', base: 'fire', board: 'fire', lever: 'fire', pull: 'fire', link: 'fire', wheel: 'wheel', axe: 'axe', hammer: 'anvil', tongs: 'fire', blade: 'bench', file: 'bench' };
 /** A point, or a frame, of a station in the town. */
 export const place = (st, [x, y, z]) => { const c = Math.cos(st.yaw), s = Math.sin(st.yaw); return [st.x + (x * c + z * s) * K, y * K, st.z + (z * c - x * s) * K]; };
 export const placed = (st, f) => ({ q: qmul(ry(st.yaw), f.q), t: place(st, f.t) });
+const deg = (a) => Math.round(a / D * 100) / 100, stand = (m, at, p, turn, o) => { const [x, , z] = place(STATIONS[at], p); return [m, Math.round(x * 1000) / 1000, Math.round(z * 1000) / 1000, deg(STATIONS[at].yaw) + turn, o]; };
+/** What stands still in the yard, for world/town.js: [model, x, z, which way, {s, solid}]. The hearth and the anvil are the ones this town had; a kit's worth of new things keeps the wood and the iron of the old. */
+export const YARD = [
+  stand('h_forge', 'fire', [.14, 0, 1.154], 180, { s: 1.25, solid: .95 }), ['h_anvil', STATIONS.anvil.x + FORGE.off * K - .05, STATIONS.anvil.z, 270, { s: 1.011, solid: .42 }], stand('h_smith_tub', 'tub', [0, 0, TUB.off], 30, { solid: .34 }), stand('h_smith_bench', 'bench', [0, 0, BENCH.off], 0, { solid: .45 }), stand('h_smith_wheel', 'wheel', [0, 0, WHEEL.off], 0, { solid: .38 }), stand('h_smith_rack', 'axe', [0, 0, RACK.off], 0, { solid: .5 }),
+];
+/** What nobody walks through and one round is too few for: [x, z, how far round]. */
+export const SOLID = [['fire', .95, 1.2, .55], ['fire', -.70, 1.2, .55], ['fire', FIRE.hinge[0], .30, .28], ['fire', FIRE.hinge[0] - .05, -.05, .30], ['fire', FIRE.hinge[0] - .05, -.42, .30], ['bench', -.75, BENCH.off, .42], ['bench', .75, BENCH.off, .42], ['axe', -.80, .62, .40], ['axe', .80, .62, .40]].map(([at, x, z, R]) => { const p = place(STATIONS[at], [x, 0, z]); return [p[0], p[2], R]; });

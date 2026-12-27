@@ -1,6 +1,6 @@
 """Homunculus the Proud out of the sister game, whole: his own body, his own skeleton with every finger, his own paint, set into this game's format.
 
-    . tools/meshy/env.sh; $PY tools/borrow/smith.py <the sister game's folder> [--out DIR]        writes assets/models/npc_upgrade.glb; then relief.py --add npc_upgrade
+    . tools/meshy/env.sh; $PY tools/borrow/smith.py <the sister game's folder> [--out DIR]        writes assets/models/npc_smith.glb; then relief.py --add npc_smith
 
 The folder is only read. What is done to him: his bones lose their turns (a bone here is a place, never an angle: tools/borrow/smithclips.mjs turns his work the same way), three levels, a sheet of occlusion, roughness and metal of our own,
 and the paint is put right where it was wrong: the lamp somebody painted on the crown of his head is taken off (it was lilac, and from our camera the crown is most of what one sees of him), his skin is one brown from crown to knuckle, and the scarf is pink enough to be pink by candlelight."""
@@ -68,7 +68,7 @@ def main(bm, out=None):
     tex = paint(d, V, N, UV, F, W, bn); F, L = I.lods(V, F, (.46, .18)); reg = {b: I.REG(b) if I.REG(b) != 'torso' or b[:-1] == 'toe' else 'arm' + b[-1] if b[-2:-1].isdigit() else 'torso' for b in bn} | {b: 'leg' + b[-1] for b in bn if b.startswith(('toe', 'tiptoe'))}
     pts = {'head': ('head', at['head'] + (0, .10, 0)), 'chest': ('chest', at['chest'] + (0, .05, .12)), 'back': ('chest', at['chest'] + (0, .06, -.14)), **{'hand' + q: ('hand' + q, at['hand' + q] * .3 + at['middle1' + q] * .7) for q in 'LR'}}
     order = sorted(bn, key=lambda b: (lambda f, b: f(f, b))(lambda f, b: 0 if par.get(b) is None else 1 + f(f, par[b]), b)); W = W[:, [bn.index(b) for b in order]]
-    M = FG.Model('npc_upgrade', FG.bones({b: (par.get(b), tuple(at[b]), tuple(at[b]), .1, reg[b]) for b in order}), 1024, height=1.74); M.extras.update(lods=L, neck=1.452, cloth=0., cls=None); M.ao = I.ambient(V, N, F, 1.)
+    M = FG.Model('npc_smith', FG.bones({b: (par.get(b), tuple(at[b]), tuple(at[b]), .1, reg[b]) for b in order}), 1024, height=1.74); M.extras.update(lods=L, neck=1.452, cloth=0., cls=None); M.ao = I.ambient(V, N, F, 1.)
     for k, (b, p) in pts.items(): M.point(k, b, p)
     R = np.full((len(V), 2), -1); R[:, 1] = 0; M._export(V, N, M._tangents(V, N, UV, F[:L[0][1] // 3]), UV, F, W, R, tex, False)
 

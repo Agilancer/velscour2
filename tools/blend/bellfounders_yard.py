@@ -88,12 +88,13 @@ def v_bell_twelfth():
     for k in range(3): a = k * math.pi / 3; e = A3(math.sin(a), 0, math.cos(a)); T.add(tube([W(*(e * x + UP * y)) for x, y in ((.30, 1.47), (.29, 1.68), (.15, 1.82), (-.15, 1.82), (-.29, 1.68), (-.30, 1.47))], .16, 7), 'greenbell')
     # what has not gone cold: it still comes down the low side, thin, and spreads over the lip
     dn = unit(-UP - d * (-UP @ d)); s_ = np.cross(d, dn); O = W(0, 0, 0); V = []
-    for i, y in enumerate(np.linspace(1.30, .02, 15)):
-        w = (.045 + .16 * (1 - y / 1.3) ** 3) * (1 + .35 * math.sin(i * 1.7)); r_ = np.interp(y, [q[1] for q in BORE[::-1]], [q[0] for q in BORE[::-1]]) - .012; e = .10 * math.sin(i * .8)
+    for i, y in enumerate(np.linspace(1.30, .02, 29)):
+        w = (.045 + .16 * (1 - y / 1.3) ** 3) * (1 + .22 * math.sin(i * .85) + .10 * math.sin(i * 2.1)); r_ = np.interp(y, [q[1] for q in BORE[::-1]], [q[0] for q in BORE[::-1]]) - .012; e = .10 * math.sin(i * .4)
         for x in (-w - .02, -w * .5, w * .5, w + .02): V.append(O + (dn * math.cos(x + e) + s_ * math.sin(x + e)) * R * (r_ - (.012 if abs(x) < w else -.02)) - d * y * R)
-    T.add((np.array(V), grid(None, 3, 14)[:, ::-1], None), 'molten')
+    T.add((np.array(V), grid(None, 3, 28)[:, ::-1], None), 'molten')
     for x, L in ((-.13, .8), (.02, 1.5), (.17, .5)): p = O + (dn * math.cos(x) + s_ * math.sin(x)) * R; T.add(tube(spline([p - d * .10 - dn * .22, p + d * .10 - dn * .05, p + d * .16 + dn * .10, A3(p[0] + .2 * x, .09, p[2] + .34), A3(p[0] + x, .05, p[2] + .8 + L * .5)], 3), np.linspace(.10, .075, 13), 6, flat=.8), 'molten')
-    T.add(lathe([(1.0, 0), (.82, .06), (.4, .085), (.001, .09)], 16), 'molten', A3(O[0] + dn[0] * R + .10, .02, O[2] + dn[2] * R + 1.55), (0, 20, 0), (1.05, .8, .62))
+    V, F, U = lathe([(1.0, 0), (.90, .05), (.6, .08), (.001, .09)], 44); a = np.arctan2(V[:, 0], V[:, 2]); k = 1 + .13 * np.sin(a * 3 + 1) + .09 * np.sin(a * 5 + 2.2) + .05 * np.sin(a * 9); V = V * np.column_stack([k, k * 0 + 1, k]); pl = A3(O[0] + dn[0] * R + .10, .02, O[2] + dn[2] * R + 1.55); T.add((V, F, U), 'molten', pl, (0, 20, 0), (1.10, .8, .70))
+    for a, q, r in ((.5, 1.35, .20), (1.3, 1.62, .11), (-.7, 1.45, .15), (2.4, 1.30, .13), (-1.9, 1.38, .17)): T.add(lathe([(1., 0), (.8, .10), (.001, .15)], 14), 'molten', pl + A3(math.sin(a) * q, 0, math.cos(a) * q * .72), (0, a * 50, 0), (r, .35, r * .8))
     # whoever is in it: they have got as far as the rim, and hold on to it from inside
     for i, x in enumerate((-2.72, -2.36, -1.92, -1.50, -1.08, .98, 1.40, 1.72, 2.18, 2.52, 3.02)): o = dn * math.cos(x) + s_ * math.sin(x); y = g.normal(0, .10); reach(T, [(.03, .17, -.62 - .1 * y), (.10 * (-1) ** i, .185, -.33), (.0, .078, -.035)], O + o * R * .955 - d * .03, frame3(d + s_ * y * .5, -o), 3.0 * g.uniform(.92, 1.08), 'oldbronze' if i % 3 else 'bronze', tris=260, curl=1.25, splay=.3, long=1.25)
     # and one that got both arms and his face out before it set

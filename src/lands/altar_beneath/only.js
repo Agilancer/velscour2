@@ -50,8 +50,15 @@ export class AltarBeneath {
     const G = this.G, st = G.stage, to = Math.max(this.dark, this.phase >= 1 ? .30 : 0); this.dim += (to - this.dim) * (1 - Math.exp(-5 * dt)); this.sky ||= [st.moon.intensity, st.hemi.intensity]; st.moon.intensity = this.sky[0] * (1 - .62 * this.dim); st.hemi.intensity = this.sky[1] * (1 - .40 * this.dim);
     if (this.dim < .01 && !this.was.size) return; for (const l of G.stage.lights.all) { if (!(l.c[0] > l.c[2] * 1.7) || l === G.lamp || l === G.boss?.lamp) continue; const w = this.was.get(l); if (w === undefined || Math.abs(l.p - w.q) > .01) this.was.set(l, { p: l.p, q: l.p }); const e = this.was.get(l); l.p = e.q = e.p * (1 - .82 * this.dim); } if (this.dim < .01 && to === 0) { for (const [l, e] of this.was) l.p = e.p; this.was.clear(); }
   }
-  /** Where one looks in this fight: at the hero, but never without the altar. */
-  look(st) { const B = this.G.boss, h = this.G.hero, on = B?.kind === LORD && !this.G.over; if (!on) { this.eye = 1; return; } const x = B.x - h.x, z = B.z - h.z, d = Math.hypot(x, z) || 1, wide = Math.max(0, Math.min(1, (st.C.aspect - .8) / .9)), k = Math.min(5.4, d * .46) / d; this.eye = 1.18 + .26 * wide + Math.max(0, Math.min(.20, (d - 8) * .03)); st.aim.x = h.x + x * k; st.aim.z = h.z + z * k; }
+  /**
+   * Where one looks in this fight: so that its eyes stand under its name and the hero above the skills, however far apart the two are (as far as 48 m off lying down, 57 standing up: further, and nobody is anybody any more).
+   * Worked out for a pitch of .90 and an angle of 27 degrees: `need` is how far off the eye has to be, `k` how far in front of the hero it looks; more than `low` and he stands under the skills, less than `high` and its head is behind its name.
+   * On a phone that lies down the name hangs left of the middle: there the altar stands to the right of it, and nothing is written across its face.
+   */
+  look(st) {
+    const B = this.G.boss, h = this.G.hero; if (B?.kind !== LORD || this.G.over) { this.eye = 1; return; } const s = S(st.yaw), c = C(st.yaw), x = B.x - h.x, z = B.z - h.z, d = Math.max(1, -(x * s + z * c)), l = x * c - z * s, [most, least, a, b, p, q, u, v] = st.C.aspect < 1 ? [57, 37, 3.32, 19, .1244, .57, .177, 5.17] : st.h < 520 ? [48, 28, 2.56, 15.3, .160, .53, .231, 5.46] : [48, 28, 2.58, 16, .1244, .57, .264, 5.63];
+    const need = Math.min(most, Math.max(least, a * d + b)), low = p * need - q, high = d - u * need + v, k = low + (high - low) * (low > high ? .5 : .7), r = l * .5 - (st.C.aspect > 1 && st.h < 520 ? .16 * need : 0); this.eye = need / (st.dist * 1.12); st.aim.x = h.x - s * k + c * r; st.aim.z = h.z - c * k - s * r;
+  }
   // ---- the way in, and the altar itself
   gate() { const G = this.G, s = G.A.start, h = G.hero; if (this.shut || Math.hypot(h.x - s.x, h.z - s.z) < 7) return; this.shut = true; G.sound('slam', s.x, s.z, 1, .7); G.sound('squelch', s.x, s.z, 1, .6); G.stage.quake(.5, h.x, h.z); this.pulse = 1; G.after(.5, () => G.banner('It has swallowed', '#ffb8a0', .9)); }
   beast() { const B = this.G.boss; return B?.kind === LORD ? B.body : this.body; }

@@ -72,5 +72,5 @@ samp:is([data-b=dl], [data-b=dr], [data-b=du], [data-b=dd]) { --b: 0deg; } samp:
 /* ---- the settings */
 .pads { margin: 2px 0 0; display: grid; gap: 1px; } .pads div { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 10px; min-height: 29px; border-bottom: 1px solid #2a1a12; } .pads dt { display: flex; gap: 4px; justify-content: flex-start; } .pads dd { font-weight: 400; color: #d8c4a0; } .pads samp { position: static !important; transform: none !important; } .pads samp:is([data-b=ls], [data-b=rs]) { min-width: 18px; height: 18px; font-size: 11px; }
 /* the choices for the hands show what they choose */
-.holds .pick button svg { display: block; width: 46px; height: 24px; margin: 1px auto 3px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .holds .pick button svg .f { fill: currentColor; stroke: none; }
+.holds .pick button svg { display: block; width: 46px; height: 24px; margin: 1px auto 2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .holds .pick button svg .f { fill: currentColor; stroke: none; }
 @media (prefers-reduced-motion: reduce) { .knob, .held:not(.stick), .stick { transition: none; } }

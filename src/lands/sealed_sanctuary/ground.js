@@ -4,9 +4,11 @@
 import * as THREE from 'three';
 const N = 4, C = 5, W = 6, YAW = Math.PI / 4, PITCH = .90, ALONG = [-Math.SQRT1_2, -Math.SQRT1_2], SLOPE = Math.tan(PITCH);          // ALONG: away from the eye, over the floor
 const vecs = (n) => ({ value: Array.from({ length: n }, () => new THREE.Vector4(0, 0, 0, 0)) });
-const HEAD = `uniform sampler2D tD, tDn, tMir; uniform vec4 uPool[${N}], uCan[${C}], uWho[${W}], uRoom[3]; uniform float uDry[${N}]; float gInk = 0.;`;
+const HEAD = `uniform sampler2D tD, tMir; uniform vec4 uPool[${N}], uCan[${C}], uWho[${W}], uRoom[3]; uniform float uDry[${N}]; float gInk = 0.;`;
+// Pictures: every floor uses 14 of the 16 that a phone's card can hold in one go; this one may add two and not one more (with three the whole floor was black on a real card, and the processor that draws the tests never said so).
+// So the boards have no picture of their relief: it is read off the height that lies in the fourth channel of their colour.
 // boards: a rectangle to each of the rooms that have them, its edge broken where the flags begin
-const MIX = `{ float kd = 0.; for (int i = 0; i < 3; i++) { vec2 e = abs(p - uRoom[i].xy) - uRoom[i].zw; kd = max(kd, smoothstep(.10, -.10, max(e.x, e.y) + (n1(p * .21) - .5) * .5)); } if (kd > .001) { vec2 pd = p.yx * vec2(1., -1.) / 3.1; q = mix(q, texture2D(tD, pd), kd); vec4 dn = texture2D(tDn, pd); dn.xy = vec2(1. - dn.y, dn.x); gN = mix(gN, dn, kd); } }`;
+const MIX = `{ float kd = 0.; for (int i = 0; i < 3; i++) { vec2 e = abs(p - uRoom[i].xy) - uRoom[i].zw; kd = max(kd, smoothstep(.10, -.10, max(e.x, e.y) + (n1(p * .21) - .5) * .5)); } if (kd > .001) { vec2 pd = p.yx * vec2(1., -1.) / 3.1; vec4 dc = texture2D(tD, pd); float hx = texture2D(tD, pd + vec2(0., -.0026)).a, hz = texture2D(tD, pd + vec2(.0026, 0.)).a; q = mix(q, dc, kd); gN = mix(gN, vec4(clamp(vec2(dc.a - hx, hz - dc.a) * 1.6, -.5, .5) + .5, .66, .45 + .55 * smoothstep(.10, .55, dc.a)), kd); } }`;
 const COL = `{
   float w0 = ar.a + (n1(p * .47) - .5) * .16 + (n1(p * 1.9) - .5) * .05, dry = 0.; vec3 mir = vec3(0.); gPud = 0.; gDamp = 0.;
   if (w0 > .10) {
@@ -39,7 +41,7 @@ class Glass {
 }
 /** kit.ground: called while the area is built. */
 export async function ground({ A, Q, stage, get }) {
-  const [d, dn] = await get('inkboard'), glass = new Glass(stage.R, Q.tex < 1024 ? 128 : 256), U = { tD: { value: d }, tDn: { value: dn }, tMir: { value: glass.rt.texture }, uPool: vecs(N), uCan: vecs(C), uWho: vecs(W), uRoom: vecs(3), uDry: { value: new Array(N).fill(0) } };
+  const [d] = await get('inkboard'), glass = new Glass(stage.R, Q.tex < 1024 ? 128 : 256), U = { tD: { value: d }, tMir: { value: glass.rt.texture }, uPool: vecs(N), uCan: vecs(C), uWho: vecs(W), uRoom: vecs(3), uDry: { value: new Array(N).fill(0) } };
   A.rooms.filter((r) => r.planks).slice(0, 3).forEach((r, i) => U.uRoom.value[i].set(r.cx, r.cz, r.w * A.U / 2 - .5, r.h * A.U / 2 - .5)); const slots = new Array(N).fill(null), cans = A.lights.filter((l) => !l.fire && l.y < 3.4); let t = 0, turn = 0, near = []; const pools = A.rooms.flatMap((r) => r.ink || []);
   return {
     key: 'inked', uniforms: U, head: HEAD, mix: MIX, col: COL, ao: AO, dispose: () => glass.dispose(),

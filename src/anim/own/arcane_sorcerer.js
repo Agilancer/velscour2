@@ -2,7 +2,10 @@ import { fall, O3, act, deed, late, poise, rec } from './kit.js';
 import { aloft } from './line.js';
 
 // arcane_sorcerer: he conducts: chin up, chest out, feet like a dancer's; one long line from the orb held high on the left to the wand held low on the right, and every spell turns that line over
-const AS = { aL: [.93, -.36, .06], fL: [.80, .26, .54], hL: [0, .5, .8], aR: [.58, -.80, -.14], fR: [.56, -.60, .57], hR: [.70, -.40, .59] }, as0 = deed(AS), as = (dur, ev, rows, o) => late(as0(dur, ev, [], o), () => as0(dur, ev, rows(), o).keys);
+const AS = { aL: [.93, -.36, .06], fL: [.80, .26, .54], hL: [0, .5, .8], aR: [.58, -.80, -.14], fR: [.56, -.60, .57], hR: [.70, -.40, .59] }, as0 = deed(AS);
+// whoever conducts does not look at his boots: where he bends in a deed, his chin is ten degrees further up from the blow on, and he is seen from above
+const up = (dur, ev, rows) => { const hit = ev.find((e) => /^(cast|hit|throw|jump)/.test(e[1]))?.[0] ?? 99, at = {}; return rows.map(([t, v, e]) => { let p = 0; for (const c of ['hips', 'spine', 'chest']) p += at[c] = v[c]?.[0] ?? at[c] ?? 0; return t >= hit - .03 && t < dur - .14 && v.head && p > 4 ? [t, { ...v, head: [v.head[0] - 10, v.head[1], v.head[2]] }, e] : [t, v, e]; }); };
+const as = (dur, ev, rows, o) => late(as0(dur, ev, [], o), () => as0(dur, ev, up(dur, ev, rows()), o).keys);
 // for the one great turn he makes: the same stance as the floor sees it, and this skeleton (line.js: aloft)
 const AF = { hips: [0, -18, 3], spine: [-4, -2, 0], chest: [-6, 2, -5], look: [-9, 0, 0], root: [.01, .01, -.02], kL: [-.03, 0, .12], kR: [-.01, 0, -.05], aL: [.83, -.38, .40], fL: [.62, .32, .72], hL: [-.20, .63, .67], aR: [.58, -.79, -.19], fR: [.76, -.47, .45], hR: [.88, -.27, .39] };
 const af = aloft(AF, { hips: [0, 1.310, -.019], L: { h: [.152, 1.182, -.019], f: [.259, .193, .006] }, R: { h: [-.152, 1.182, -.019], f: [-.259, .193, -.006] } }, {}, true);
@@ -10,11 +13,11 @@ const af = aloft(AF, { hips: [0, 1.310, -.019], L: { h: [.152, 1.182, -.019], f:
 const U = (mo, at, ev, { keys, ...o } = {}) => { const c = act('arcanesorcerer/' + mo, at, ev, { out: .30, fade: .08, ...o }); return keys ? late(c, keys) : c; };
 export default {
   // light on one leg, the shoulder of the hand that leads comes forward
-  poise: poise(8.4, { root: [-.20, 0, .01], hips: [2, -4, -14], spine: [-3, 2, 11], chest: [-5, 11, 15], neck: [-3, -3, 0], head: [-4, -6, -11], kL: [.06, 0, .06] }, { root: [-.15, .006, .02], hips: [1, -2, -11], spine: [-3, 2, 8], chest: [1, 8, 12], head: [-6, 8, -6] }),
+  poise: poise(8.4, { root: [-.225, 0, .01], hips: [2, -4, -16], spine: [-3, 2, 12], chest: [-6, 11, 17], neck: [-3, -3, 0], head: [-4, -6, -11], kL: [.06, 0, .06] }, { root: [-.15, .006, .02], hips: [1, -2, -11], spine: [-3, 2, 8], chest: [1, 8, 12], head: [-6, 8, -6] }),
   stance: { ...AS, hips: [0, -18, 3], spine: [-4, -2, 0], chest: [-6, 2, -5], neck: [0, 6, 0], head: [-10, 12, 2], kL: [-.03, 0, .12], kR: [-.01, 0, -.05], root: [.01, .01, -.02] },
   runPose: { aR: [.62, -.64, -.46], fR: [.56, -.78, -.28], hR: [.54, -.06, -.84], aL: [.92, -.38, .06], fL: [.80, .10, .59], chest: [2, 0, 0] },
   gait: { step: 1.0, carry: { L: [5, 8], R: [13, 16], turn: [22, 7], late: .09 }, walk: 2.2, lean: -2, runLean: 10, bob: 1.1, twist: .6, weave: .02, armSwing: .08 },
-  moves: { gaze: { by: .7, most: 40, up: 26 }, idle: ['magic/idle2'], walk: { f: 'plain/walkingb', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.8, 0, 0], spine: [.8, .4, 0], chest: [.8, .5, .2], neck: [.8, .5, .2], head: [.6, .5, .2], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.9, .9, .9], right: [.9, .9, .9] }, add: { chest: [-3, 0, 0], head: [-10, 0, 0] }, rest: .9 },
+  moves: { gaze: { by: .7, most: 40, up: 30, low: 18, nape: 26, flinch: 6 }, idle: ['magic/idle2'], walk: { f: 'plain/walkingb', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.8, 0, 0], spine: [.8, .4, 0], chest: [.8, .5, .2], neck: [.8, .5, .2], head: [.6, .5, .2], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.9, .9, .9], right: [.9, .9, .9] }, add: { chest: [-3, 0, 0], head: [-10, 0, 0] }, rest: .9 },
   clips: {
     // the upbeat: he winds himself up round the left hip, and hip, shoulder and wrist go off one after the other like a whip, out along the line with a step under them; the wand stays on them while the note sounds, and is drawn back past the hip
     swing1: as(.56, [[.08, 'whoosh'], [.185, 'cast']], () => [
@@ -32,15 +35,16 @@ export default {
       [.235, { hips: [4, 34, 0], spine: [2, 8, 0], chest: [4, 14, -4], neck: [-2, -14, 0], head: [-8, -36, 0], root: [-.02, -.33, .26], kL: O3, kR: [.02, 0, .56], aR: [.84, -.14, .53], fR: [.84, -.02, .54], hR: [.82, .06, .57], aL: [.90, .20, -.20], fL: [.90, .42, -.10] }, 'l'],
       [.37, { hips: [4, 36, 0], chest: [5, 16, -4], root: [-.02, -.36, .29], aR: [.85, -.18, .50], fR: [.84, -.08, .54], hR: [.80, .10, .59], aL: [.88, .32, -.20], fL: [.84, .54, -.06] }, 'o'],
       [.53, { hips: [2, 12, 0], spine: [2, 2, 0], chest: [2, 6, 0], neck: O3, head: [-4, -10, 0], root: [.0, -.13, .10], kR: [0, 0, .06], aR: [.56, -.56, .60], fR: [.48, -.36, .80], hR: [.50, -.10, .86], aL: [.88, .0, .12], fL: [.72, .46, .50] }]], { steps: [[.08, .215, 'R', .11], [.39, .57, 'R', .08, 0, 'home']], out: .22 }),
-    // the last chord: a dip, both arms round and up over his head, he leaves the floor with them, knees drawn in, and comes down on it with the whole orchestra
+    // the last chord: a dip, both arms round and up over his head, he leaves the floor with them, knees drawn in, and comes down on it with the whole orchestra; and he strikes it out like a wrong note, the wand right across himself to the other side, the orb flung up behind his back
     swing3: as(.78, [[.14, 'whoosh'], [.305, 'cast']], () => [
       [.08, { hips: [4, 4, 0], spine: [6, 0, 0], chest: [8, 0, 0], neck: O3, head: [4, 0, 0], root: [0, -.24, -.02], kL: O3, kR: O3, aR: [.66, -.74, -.10], fR: [.60, -.50, .62], hR: [.66, -.30, .69], aL: [.76, -.64, .10], fL: [.66, -.10, .74], hL: [0, .5, .8] }],
       [.145, { hips: [-2, 4, 0], spine: [-4, 0, 0], chest: [-6, 2, 0], root: [0, .10, .04], kL: [0, .02, -.02], kR: [0, .06, -.04], aR: [.96, .16, .20], fR: [.84, .50, .20], hR: [.70, .70, .10], aL: [.96, .16, .20], fL: [.84, .50, .20] }, 'l'],
       [.21, { hips: [-6, 6, 0], spine: [-10, 0, 0], chest: [-14, 6, 0], neck: O3, head: [-6, 0, 0], root: [0, .24, .08], kL: [0, .36, -.08], kR: [0, .46, -.16], aR: [.42, .90, .10], fR: [.10, .99, .10], hR: [-.10, .99, .04], aL: [.46, .86, .20], fL: [.16, .97, .16], hL: [0, .5, .8] }, 'l'],
       [.265, { hips: [2, 8, 0], chest: [0, 8, 0], head: [-10, -8, 0], root: [0, .02, .14], kL: [.03, .14, .20], kR: [.04, .10, -.14], aR: [.48, .50, .72], fR: [.24, .60, .76], hR: [.10, .74, .66], aL: [.84, .54, .04], fL: [.60, .80, .04] }, 'l'],
-      [.31, { hips: [10, 10, 0], spine: [8, 4, 0], chest: [14, 10, 0], neck: O3, head: [-18, -14, 0], root: [0, -.34, .18], kL: [.05, 0, .30], kR: [.06, .02, -.20], aR: [.34, -.10, .94], fR: [.20, .04, .98], hR: [.10, .20, .97], aL: [.94, .20, -.20], fL: [.84, .54, 0], hL: [0, .5, .8] }, 'l'],
-      [.44, { hips: [8, 2, 0], chest: [10, -14, 0], head: [-14, 6, 0], root: [0, -.38, .20], aR: [.64, -.16, .75], fR: [.60, 0, .80], hR: [.62, .20, .76], aL: [.92, .30, -.10] }, 'o'],
-      [.60, { hips: [2, 0, 0], spine: [2, 0, 0], chest: [0, 0, 0], head: O3, root: [0, -.12, .10], kL: [0, .02, .14], kR: O3, aR: [.66, -.60, .44], fR: [.60, -.40, .68], hR: [.70, -.20, .66] }]]),
+      [.31, { hips: [8, 16, 0], spine: [5, 6, 0], chest: [8, 18, 0], neck: O3, head: [-16, -28, 0], root: [.03, -.34, .18], kL: [.05, 0, .30], kR: [.06, .02, -.20], aR: [.10, -.16, .98], fR: [-.20, -.16, .97], hR: [-.36, -.10, .93], aL: [.94, .30, -.16], fL: [.80, .60, 0], hL: [0, .5, .8] }, 'l'],
+      [.37, { hips: [8, 24, 0], spine: [5, 8, 0], chest: [8, 30, -4], head: [-16, -44, 4], root: [.07, -.39, .19], aR: [-.12, -.40, .91], fR: [-.60, -.40, .69], hR: [-.86, -.36, .36], aL: [.88, .46, -.14], fL: [.66, .75, -.04] }, 'l'],
+      [.47, { hips: [8, 27, 0], chest: [9, 35, -6], root: [.09, -.43, .19], fR: [-.66, -.42, .62], hR: [-.90, -.40, .14], aL: [.84, .52, -.16], fL: [.58, .81, -.10] }, 'o'],
+      [.62, { hips: [2, 6, 0], spine: [2, 2, 0], chest: [0, 6, 0], head: [-4, -8, 0], root: [.02, -.14, .10], kL: [0, .02, .14], kR: O3, aR: [.52, -.60, .60], fR: [.36, -.44, .82], hR: [.30, -.24, .92], aL: [.92, .0, .06], fL: [.80, .46, .38] }]]),
     // the high note: he goes up along it, the hip thrown out one way and the wand held on them from over his head, the orb kept down behind him where nobody shall look; and he lets himself down off it through the knees
     swing4: U('attack-high-note', [[0, 0], [.10, .17], [.22, .47], [.38, .63], [.56, .82], [.80, .93]], [[.12, 'whoosh'], [.22, 'cast']], { out: .36, steps: [[.05, .19, 'L', .10], [.46, .62, 'L', .07, 0, 'home'], [.62, .75, 'R', .05, 0, 'home']], keys: () => [
       [.10, { aL: [.80, -.58, .10], fL: [.66, -.30, .69], hL: [0, .5, .8] }], rec(.20, 'head'),
@@ -68,8 +72,8 @@ export default {
       [.12, { hips: [0, 10, 0], spine: [-2, 6, 0], chest: [-4, 18, 0], neck: [0, -6, 0], head: [2, -18, 0], root: [.01, -.05, -.10], kL: [0, .04, .02], kR: O3, aL: [.66, -.70, -.04], fL: [.20, .44, .87], hL: [0, .5, .8], aR: [.24, -.14, .96], fR: [.10, .10, .99], hR: [.10, .30, .95] }],
       [.17, { hips: [2, 0, 0], chest: [2, 4, 0], root: [0, -.10, .04], kL: [0, .03, .16], aL: [.60, -.50, .62], fL: [.24, .20, .95], aR: [.44, .20, .87], fR: [.24, .56, .79], hR: [.14, .80, .58] }, 'l'],
       [.21, { hips: [4, -6, 0], chest: [6, -4, 0], root: [0, -.13, .13], aR: [.62, .44, .60], fR: [.32, .86, .40], hR: [.16, .96, .24] }, 'l'],
-      [.25, { hips: [4, -12, 0], spine: [4, -4, 0], chest: [8, -12, 0], neck: [0, 6, 0], head: [-6, 16, 0], root: [0, -.14, .20], kL: [0, 0, .28], kR: [0, .02, -.06], aL: [.44, -.20, .87], fL: [.30, 0, .95], hL: [.3, .5, .8], aR: [.76, .56, .20], fR: [.34, .93, 0], hR: [.10, .94, .32] }, 'l'],
-      [.38, { hips: [4, -16, 0], chest: [8, -20, 0], root: [0, -.15, .23], aL: [.52, -.14, .84], fL: [.44, .04, .90], aR: [.80, .58, -.10], fR: [.40, .90, -.14], hR: [.10, .84, .54] }, 'o'],
+      [.25, { hips: [4, -12, 0], spine: [4, -4, 0], chest: [8, -12, 0], neck: [0, 6, 0], head: [-6, 16, 0], root: [0, -.14, .20], kL: [0, 0, .28], kR: [0, .02, -.06], aL: [.44, -.20, .87], fL: [.30, 0, .95], hL: [.3, .5, .8], aR: [.86, .42, .14], fR: [.66, .74, -.10], hR: [.50, .80, .30] }, 'l'],
+      [.38, { hips: [4, -16, 0], chest: [8, -20, 0], root: [0, -.15, .23], aL: [.52, -.14, .84], fL: [.44, .04, .90], aR: [.90, .42, -.12], fR: [.72, .68, -.16], hR: [.60, .76, .26] }, 'o'],
       [.51, { hips: [0, -4, 0], spine: O3, chest: [2, -6, 0], neck: O3, head: [0, 6, 0], root: [0, -.05, .08], kL: [0, .02, .10], kR: O3, aL: [.74, -.30, .60], fL: [.60, .20, .78], aR: [.80, -.16, .50], fR: [.64, .10, .76], hR: [.60, .30, .74] }]]),
     // a bowl along the green: from behind the hip, low, with a step of the hind foot, and the hand stays open where it let go
     throw: as(.54, [[.10, 'whoosh'], [.22, 'throw']], () => [
@@ -85,29 +89,29 @@ export default {
     // the pride is hurt first: the head snaps aside, the orb swings wide, a foot goes back to catch him, and he gathers himself with his eyes on whoever that was
     hurt: as(.50, [], () => [
       [.07, { hips: [-2, 10, -4], spine: [-2, 8, -6], chest: [-2, 22, -12], neck: [-4, 8, -6], head: [-2, 24, -10], root: [-.05, -.06, -.12], kL: O3, kR: [.05, 0, -.26], aL: [.94, .20, -.20], fL: [.80, .50, .20], hL: [0, .5, .8], aR: [.76, -.10, .64], fR: [.60, .50, .62], hR: [.76, .60, -.24] }, 'o'],
-      [.22, { hips: [2, 6, 0], spine: [4, 4, -2], chest: [6, 10, -4], neck: [-2, 0, 0], head: [-10, -12, -2], root: [-.06, -.16, -.14], aL: [.80, -.40, .40], fL: [.50, .10, .86], aR: [.54, -.70, .47], fR: [-.24, -.10, .97], hR: [-.10, .44, .89] }],
-      [.34, { chest: [4, 6, -2], head: [-12, -8, -2], root: [-.05, -.13, -.11] }]], { steps: [[.02, .12, 'R', .08], [.35, .50, 'R', .06, 0, 'home']] }),
+      [.22, { hips: [2, 6, 0], spine: [4, 4, -2], chest: [6, 10, -4], neck: [-2, 0, 0], head: [-14, -12, -2], root: [-.13, -.30, -.15], kL: [.03, 0, .10], aL: [.80, -.40, .40], fL: [.50, .10, .86], aR: [.54, -.70, .47], fR: [-.24, -.10, .97], hR: [-.10, .44, .89] }],
+      [.34, { chest: [4, 6, -2], head: [-14, -8, -2], root: [-.12, -.27, -.12] }]], { steps: [[.02, .12, 'R', .08], [.35, .50, 'R', .06, 0, 'home']] }),
     // struck in the wind: he shuts like a book over the orb and slides back on both soles
     hurt2: as(.48, [], () => [
-      [.07, { hips: [-6, 6, 0], spine: [16, 2, 0], chest: [20, 4, 0], neck: [-4, 0, 0], head: [-2, -8, 0], root: [0, -.08, -.20], kL: [0, 0, -.10], kR: [0, 0, -.14], aL: [.50, -.60, .62], fL: [-.30, .20, .93], hL: [0, .5, .8], aR: [.84, -.40, .36], fR: [.90, 0, .44], hR: [.80, .40, .44] }, 'o'],
-      [.12, { head: [4, -10, 0], aR: [.86, -.10, .50], fR: [.84, .30, .46] }],
-      [.24, { hips: [0, 4, 0], spine: [10, 0, 0], chest: [14, 0, 0], neck: O3, head: [8, 0, 0], root: [0, -.14, -.20], aL: [.60, -.60, .52], fL: [.10, .16, .98], aR: [.64, -.76, .10], fR: [.60, -.50, .62], hR: [.70, -.20, .66] }]]),
+      [.07, { hips: [-6, 6, 0], spine: [16, 2, 0], chest: [20, 4, 0], neck: [-6, 0, 0], head: [-20, -8, 0], root: [.02, -.15, -.26], kL: [.02, 0, -.10], kR: [.04, 0, -.20], aL: [.50, -.60, .62], fL: [-.30, .20, .93], hL: [0, .5, .8], aR: [.84, -.40, .36], fR: [.90, 0, .44], hR: [.80, .40, .44] }, 'o'],
+      [.14, { head: [-16, -10, 0], root: [.02, -.25, -.28], aR: [.86, -.10, .50], fR: [.84, .30, .46] }],
+      [.24, { hips: [0, 4, 0], spine: [10, 0, 0], chest: [14, 0, 0], neck: O3, head: [-10, 0, 0], root: [.01, -.24, -.24], aL: [.60, -.60, .52], fL: [.10, .16, .98], aR: [.64, -.76, .10], fR: [.60, -.50, .62], hR: [.70, -.20, .66] }]]),
     // from behind: thrown open like a door, chest first, up on his toes; then he has to run a step after himself, all arms, and looks up out of it
     hurtB: as(.50, [], () => [
       [.07, { hips: [-4, 0, 0], spine: [-14, 0, 0], chest: [-20, 0, 4], neck: [-6, 0, 0], head: [-6, 0, 8], root: [0, .02, .14], kL: O3, kR: O3, aL: [.84, .10, -.50], fL: [.80, .50, -.30], hL: [0, .5, .8], aR: [.84, -.30, -.44], fR: [.90, .10, -.40], hR: [.86, .30, -.40] }, 'o'],
-      [.18, { hips: [8, 6, 0], spine: [8, 6, 0], chest: [8, 14, 0], neck: [-4, 0, 0], head: [-14, -10, 4], root: [-.02, -.20, .30], kR: [0, 0, .52], aL: [.76, -.58, .30], fL: [.50, -.20, .84], aR: [.66, -.74, .14], fR: [.30, -.60, .74], hR: [.40, -.50, .77] }],
-      [.28, { chest: [9, 12, 0], head: [-16, -8, 2], root: [-.02, -.23, .31], aL: [.72, -.64, .26], fL: [.46, -.26, .85] }],
+      [.18, { hips: [8, 6, 0], spine: [8, 6, 0], chest: [8, 14, 0], neck: [-4, 0, 0], head: [-28, -10, 4], root: [-.02, -.24, .30], kR: [0, 0, .52], aL: [.76, -.58, .30], fL: [.50, -.20, .84], aR: [.66, -.74, .14], fR: [.30, -.60, .74], hR: [.40, -.50, .77] }],
+      [.28, { chest: [9, 12, 0], head: [-28, -8, 2], root: [-.02, -.27, .31], aL: [.72, -.64, .26], fL: [.46, -.26, .85] }],
       [.40, { hips: [2, 4, 0], spine: [2, 0, 0], chest: [2, 4, 0], neck: O3, head: [-6, 0, 0], root: [.01, -.08, .14], kR: [0, 0, .10], aL: [.86, -.40, .30], fL: [.72, .10, .69], aR: [.62, -.76, .10], fR: [.54, -.56, .63], hR: [.62, -.36, .70] }]], { steps: [[.05, .17, 'R', .09], [.32, .48, 'R', .07, 0, 'home']] }),
     // from the left: the orb is snatched in to the breast out of harm's way, the legs cross
     hurtL: as(.45, [], () => [
-      [.07, { hips: [0, 8, 6], spine: [2, 6, 8], chest: [6, 16, 12], neck: [0, 0, 6], head: [4, 16, 16], root: [-.12, -.05, -.02], kL: [-.16, .05, .06], kR: [.02, 0, 0], aL: [.50, -.78, .38], fL: [-.44, -.04, .90], hL: [0, .5, .8], aR: [.92, .10, .30], fR: [.86, .40, .30], hR: [.76, .60, .20] }, 'o'],
-      [.13, { head: [8, 24, 20], chest: [8, 18, 14] }],
-      [.25, { hips: [0, 2, 0], spine: [2, 0, 2], chest: [6, 0, 4], neck: O3, head: [4, 4, 4], root: [-.13, -.10, -.02], kL: [-.12, 0, .06], kR: [.12, 0, -.02], aL: [.60, -.50, .62], fL: [.20, .30, .93], aR: [.76, -.60, .20], fR: [.70, -.20, .69], hR: [.74, .10, .66] }]]),
+      [.07, { hips: [0, 8, 6], spine: [2, 6, 8], chest: [6, 16, 12], neck: [0, 0, 6], head: [-4, 16, 16], root: [-.16, -.12, -.02], kL: [-.16, .05, .06], kR: [.02, 0, 0], aL: [.50, -.78, .38], fL: [-.44, -.04, .90], hL: [0, .5, .8], aR: [.92, .10, .30], fR: [.86, .40, .30], hR: [.76, .60, .20] }, 'o'],
+      [.14, { head: [-2, 24, 20], chest: [8, 18, 14], root: [-.19, -.24, -.02] }],
+      [.25, { hips: [0, 2, 0], spine: [2, 0, 2], chest: [6, 0, 4], neck: O3, head: [-8, 4, 4], root: [-.18, -.22, -.02], kL: [-.12, 0, .06], kR: [.12, 0, -.02], aL: [.60, -.50, .62], fL: [.20, .30, .93], aR: [.76, -.60, .20], fR: [.70, -.20, .69], hR: [.74, .10, .66] }]]),
     // from the right: spun off his heel, the wand arm wound round him, the orb flying out for balance
     hurtR: as(.46, [], () => [
-      [.07, { hips: [0, 24, -4], spine: [2, 12, -6], chest: [4, 24, -10], neck: [0, 0, -6], head: [4, -24, -14], root: [.10, -.03, -.04], kL: [.12, 0, -.02], kR: [-.04, .05, .14], aR: [-.10, -.70, .70], fR: [-.74, -.20, .64], hR: [-.80, .20, .56], aL: [.96, .24, -.10], fL: [.90, .44, -.06], hL: [0, .5, .8] }, 'o'],
-      [.13, { hips: [0, 32, -4], head: [8, -36, -18] }],
-      [.26, { hips: [0, 14, 0], spine: [2, 4, 0], chest: [6, 8, -2], neck: O3, head: [4, -8, -4], root: [.10, -.11, -.04], kR: [-.02, 0, .10], aR: [.30, -.84, .44], fR: [.10, -.50, .86], hR: [.30, -.20, .93], aL: [.90, -.10, .30], fL: [.76, .36, .54] }]]),
+      [.07, { hips: [0, 24, -4], spine: [2, 12, -6], chest: [4, 24, -10], neck: [0, 0, -6], head: [-4, -24, -14], root: [.16, -.10, -.04], kL: [.12, 0, -.02], kR: [-.04, .05, .14], aR: [-.10, -.70, .70], fR: [-.74, -.20, .64], hR: [-.80, .20, .56], aL: [.96, .24, -.10], fL: [.90, .44, -.06], hL: [0, .5, .8] }, 'o'],
+      [.14, { hips: [0, 32, -4], head: [-2, -36, -18], root: [.19, -.22, -.04] }],
+      [.26, { hips: [0, 14, 0], spine: [2, 4, 0], chest: [6, 8, -2], neck: O3, head: [-6, -8, -4], root: [.17, -.22, -.04], kR: [-.02, 0, .10], aR: [.30, -.84, .44], fR: [.10, -.50, .86], hR: [.30, -.20, .93], aL: [.90, -.10, .30], fL: [.76, .36, .54] }]]),
     // the arm that carries the orb gives way, and he goes after it: a sway, the knee on that side, the hip, and then at full length along that arm, one line from the heel to the fingers it has rolled away from
     die: as(2.1, [[1.26, 'fall']], () => [
       [.10, { hips: [-6, -4, 0], spine: [-8, 0, 0], chest: [-12, -6, 6], neck: O3, head: [4, 6, 6], root: [-.03, -.03, -.10], kL: O3, kR: O3, aL: [.92, -.20, .30], fL: [.86, .20, .46], hL: [0, .5, .8], aR: [.80, -.20, .56], fR: [.70, .30, .64], hR: [.70, .50, .50] }, 'o'],
@@ -160,7 +164,8 @@ export default {
     // on one knee, brow on the wrist of the wand hand; up in one turn like smoke, and two small beats of the wand: whenever you are ready
     wake: { ...as(2.7, [], () => [
       [0, { hips: [8, 10, 0], spine: [16, 0, 0], chest: [20, 6, 0], neck: [10, 0, 0], head: [26, -10, 0], root: [0, -.50, 0], kL: [.02, 0, .24], kR: [.03, .08, -.36], aR: [.24, -.50, .84], fR: [-.40, .60, .69], hR: [-.60, .60, .50], aL: [.66, -.74, .10], fL: [.60, -.30, .74], hL: [0, .5, .8] }],
-      [.70, { chest: [16, 4, 0], head: [16, -4, 4], root: [0, -.49, 0] }],
+      [.24, { root: [0, -.51, 0] }], [.52, { chest: [18, 4, 0], neck: [0, 0, 0], head: [-26, 8, 4], root: [0, -.49, 0] }], [.72, { head: [-24, -14, -4] }],
+      [.94, { hips: [8, 18, 0], spine: [8, 4, 0], chest: [6, 16, 0], head: [-18, -20, 0], root: [.01, -.45, .03], aL: [.88, -.40, .24], fL: [.70, .10, .70] }],
       [1.20, { hips: [4, 24, 0], spine: [4, 8, 0], chest: [2, 14, 0], neck: O3, head: [-4, -20, 0], root: [.02, -.26, .06], kL: [.01, 0, .20], kR: [.02, .03, -.16], aR: [.60, -.70, .38], fR: [.40, -.30, .86], hR: [.50, 0, .86], aL: [.92, -.04, .20], fL: [.70, .50, .50] }],
       [1.70, { hips: [-2, 0, 0], spine: [-6, 0, 0], chest: [-8, -6, 0], head: [-6, 0, 0], root: [0, .05, 0], kL: [0, .01, .04], kR: [0, .01, -.02], aR: [.70, .10, .70], fR: [.50, .60, .62], hR: [.40, .80, .44], aL: [.90, .30, .20], fL: [.70, .70, .10] }],
       [1.90, { chest: [0, 0, 0], head: [4, 0, 0], root: [0, -.02, 0], aR: [.60, -.10, .79], fR: [.40, .10, .91], hR: [.30, .20, .93] }, 'o'], [2.03, { chest: [-2, 0, 0], fR: [.40, .40, .82], hR: [.30, .74, .60] }], [2.15, { chest: [2, 0, 0], head: [6, 0, 0], fR: [.40, .06, .91], hR: [.30, .10, .95] }, 'o'], [2.40, { chest: O3, head: O3, root: O3, aR: [.66, -.60, .44], fR: [.60, -.24, .76], hR: [.66, 0, .75] }]]), out: .5, full: true, fade: .1 },
@@ -223,7 +228,7 @@ export default {
       ...Array.from({ length: 9 }, (_, i) => { const t = .30 + i * .40, s = i % 2 ? -1 : 1, go = i > 3 && i < 8 ? .10 : 0, L = [.04, 0, .10 + go], R = [.04, 0, -.02 + go], up = ([x, , z]) => [x, .19, z + .07]; return [[t, { hips: [6, 4 + s * 5, s * 7], spine: [2, 0, -s * 3], chest: [6, 2 + s * 8, -s * 5], head: [2, -s * 4, s * 9], root: [s * .09, -.18, .02 + go], kL: L, kR: R, aR: [.40 - s * .12, -.06, .91], fR: [.10 - s * .30, .56, .80], hR: [-s * .84, .54, .06], fL: [.70, -.06, .71] }, 'o'], [t + .20, { hips: [-2, 4, -s * 3], spine: O3, chest: [-6, 2, 0], head: [0, 0, 0], root: [s * .08, .04, go], ...(i > 7 ? { kL: [0, 0, .08], kR: O3 } : s > 0 ? { kL: L, kR: up(R) } : { kL: up(L), kR: R }), aR: [.40, 0, .92], fR: [.14, .70, .70], hR: [0, .99, .10], fL: [.72, .16, .67] }, 'i']]; }).flat(),
       [3.80, { hips: O3, spine: O3, chest: O3, head: O3, root: O3, kL: O3, aR: [.60, -.50, .62], fR: [.50, .10, .86], hR: [.56, .50, .66], aL: [.90, -.36, .24], fL: [.76, .20, .62] }]]),
     // somebody puts the key in his back: three turns, and at the fourth the spring lifts him off the floor
-    'Cosmic Ascension': U('rise', [[0, 0], [.34, 0], [.44, .50], [.62, .95], [.80, 1.40], [.94, .12], [1.16, 0]], [[.20, 'whoosh'], [.42, 'cast']], { fade: .08, keys: () => [
+    'Cosmic Ascension': U('rise', [[0, 0], [.34, 0], [.44, .50], [.62, .95], [.80, 1.40], [.94, .12], [1.16, 0]], [[.20, 'whoosh'], [.42, 'cast']], { fade: .08, loose: true, keys: () => [
       [.12, { hips: [0, 10, 0], spine: [6, 4, 0], chest: [10, 8, 0], neck: O3, head: [16, 0, 0], root: [0, -.08, 0], kL: O3, kR: O3, aR: [.50, -.84, .20], fR: [.40, -.60, .69], hR: [.50, -.30, .80], aL: [.60, -.76, .24], fL: [.50, -.20, .84], hL: [0, .5, .8] }],
       [.17, { hips: [0, 0, 0], chest: [6, -12, 0], head: [12, -4, 0], root: [0, -.12, 0], aL: [.70, -.60, .38], aR: [.60, -.76, .24] }, 'o'], [.23, { hips: [0, 8, 0], chest: [4, 8, 0], root: [0, -.10, 0] }], [.28, { hips: [0, -4, 0], chest: [2, -16, 0], head: [6, -4, 0], root: [0, -.15, 0], aL: [.80, -.40, .44], aR: [.70, -.60, .38] }, 'o'], [.34, { hips: [0, 6, 0], chest: [0, 6, 0], root: [0, -.16, 0] }],
       [.43, { hips: null, root: null, kL: null, kR: null, spine: [-8, 0, 0], chest: [-14, 0, 0], neck: [-6, 0, 0], head: [-18, 0, 0], aR: [.80, .30, .50], fR: [.70, .50, .50], hR: [.66, .70, .26], aL: [.80, .30, .50], fL: [.70, .56, .44] }],
@@ -323,7 +328,7 @@ export default {
     'Grand Conjunction': as(1.72, [[.20, 'whoosh'], [.42, 'cast']], () => [
       [.18, { hips: [-2, 0, 0], spine: [-4, 0, 0], chest: [-8, 0, 0], neck: O3, head: [-4, 0, 0], root: [0, -.16, -.02], kL: [.06, 0, 0], kR: [.06, 0, 0], aR: [.96, .04, -.26], fR: [.96, .16, -.22], hR: [.90, .40, -.10], aL: [.96, .04, -.26], fL: [.94, .24, -.20], hL: [0, .5, .8] }],
       [.32, { chest: [-6, 0, 0], root: [0, .02, 0], kL: [.02, 0, 0], kR: [.02, 0, 0], aR: [.70, .50, .51], fR: [.40, .80, .45], hR: [.30, .94, .16], aL: [.70, .50, .51], fL: [.40, .80, .45] }],
-      [.425, { hips: [-4, 0, 0], spine: [-6, 0, 0], chest: [-10, 0, 0], neck: O3, head: [-8, 0, 0], root: [0, .12, .02], kL: O3, kR: O3, aR: [.40, .74, .54], fR: [-.36, .84, .40], hR: [.10, .99, .10], aL: [.40, .74, .54], fL: [-.30, .84, .45] }, 'l'], [.52, { chest: [-12, 0, 0], root: [0, .13, .02], head: [-12, 0, 0] }],
+      [.425, { hips: [-4, 0, 0], spine: [-6, 0, 0], chest: [-10, 0, 0], neck: O3, head: [-8, 0, 0], root: [0, .12, .02], kL: O3, kR: O3, aR: [.40, .74, .54], fR: [-.36, .84, .40], hR: [.10, .99, .10], aL: [.72, .66, .20], fL: [.24, .96, .12] }, 'l'], [.52, { chest: [-12, 0, 0], root: [0, .13, .02], head: [-12, 0, 0] }],
       [.68, { hips: [2, 0, 0], spine: [0, 0, 0], chest: [0, 0, 0], head: [4, 0, 0], root: [0, -.20, 0], kL: [.02, .02, .20], kR: [.02, 0, -.10], aR: [.88, .20, .42], fR: [.76, .40, .51], hR: [.70, .50, .51], aL: [.88, .20, .42], fL: [.76, .40, .51] }, 'l'],
       [.84, { hips: [10, 0, 0], spine: [8, 0, 0], chest: [10, 0, 0], neck: [-2, 0, 0], head: [4, 0, 0], root: [0, -.60, -.04], kL: [.03, 0, .24], kR: [.04, .06, -.36], aR: [.88, -.46, .10], fR: [.88, -.40, .24], hR: [.86, -.36, .36], aL: [.88, -.46, .10], fL: [.86, -.30, .40] }], [1.04, { chest: [14, 0, 0], head: [6, 0, 0], root: [0, -.62, -.04], aR: [.92, -.36, .10], aL: [.92, -.36, .10] }],
       [1.30, { hips: [0, 0, 0], spine: [-2, 0, 0], chest: [-6, 0, 0], neck: O3, head: [-2, 0, 0], root: [0, -.18, 0], kL: [.01, 0, .14], kR: [.01, 0, -.12], aR: [.84, -.50, .20], fR: [.80, -.40, .44], hR: [.80, -.30, .52], aL: [.90, -.40, .16], fL: [.80, .10, .59] }],
@@ -339,8 +344,8 @@ export default {
       [.10, { hips: [2, 0, 0], spine: [4, 0, 0], chest: [6, 0, 0], neck: O3, head: [16, 0, 0], root: [0, -.06, 0], kL: O3, kR: O3, aR: [.40, -.60, .69], fR: [-.24, .20, .95], hR: [-.10, .30, .95], aL: [.44, -.50, .75], fL: [-.06, .20, .98], hL: [0, .5, .8] }],
       [.20, { hips: [0, 0, 0], spine: [0, 0, 0], chest: [-4, 0, 8], head: [6, 0, -4], root: [0, .02, -.04], aR: [.80, -.50, .33], fR: [.80, -.20, .57], hR: [.80, .10, .59], aL: [.76, .30, .58], fL: [.64, .60, .48] }],
       [.265, { chest: [0, 0, 2], head: [14, 6, 0], root: [0, -.02, .02], aR: [.60, .06, .80], fR: [.30, .56, .77], hR: [.24, .74, .63] }],
-      [.325, { hips: [6, 12, 0], spine: [6, 6, 0], chest: [8, 18, 0], head: [12, -14, 0], root: [.01, -.18, .10], kL: [.01, 0, .16], aR: [.30, -.20, .93], fR: [.06, -.36, .93], hR: [.02, -.56, .83], aL: [.90, .06, .42], fL: [.80, .30, .52] }, 'l'],
-      [.50, { chest: [9, 18, 0], head: [16, -12, 6], root: [.01, -.20, .11], hR: [.10, -.62, .78] }], [.56, { hR: [-.10, -.60, .79], root: [.01, -.19, .11] }],
+      [.325, { hips: [6, 12, 0], spine: [6, 6, 0], chest: [8, 18, 0], head: [12, -14, 0], root: [.01, -.24, .10], kL: [.01, 0, .20], aR: [.36, -.60, .71], fR: [.04, -.50, .86], hR: [-.06, -.95, .30], aL: [.86, .44, .10], fL: [.60, .80, -.04] }, 'l'],
+      [.50, { chest: [9, 18, 0], head: [10, -12, 6], root: [.01, -.28, .11], hR: [.06, -.96, .26], fL: [.50, .86, -.08] }], [.56, { hR: [-.16, -.94, .30], root: [.01, -.27, .11] }],
       [.78, { hips: [0, 0, 0], spine: O3, chest: [-2, 0, 0], head: O3, root: [0, -.03, .02], kL: [0, 0, .04], aR: [.60, -.60, .53], fR: [.52, -.20, .83], hR: [.62, .06, .78], aL: [.93, -.28, .10], fL: [.84, .24, .48] }]]),
     // seven strokes of the wand up there; then the bear gets up: on its hind legs, one paw, back beyond its own balance; and the paw comes down
     'Ursa Major': as(1.24, [[.21, 'whoosh'], [.42, 'cast']], () => [
@@ -398,7 +403,7 @@ export default {
       [.21, { hips: [4, -6, -4], chest: [6, -10, -6], root: [-.04, -.22, .04], aR: [.60, -.50, .62], fR: [.30, -.30, .91], hR: [.80, .10, .59], aL: [.50, .30, .81], fL: [.10, .56, .82] }],
       [.33, { hips: [0, 8, 6], chest: [-4, 12, 8], root: [.05, -.08, .02], aR: [.44, .56, .70], fR: [0, .76, .65], hR: [.50, .84, .20], aL: [.56, -.56, .61], fL: [.20, -.30, .93] }],
       [.445, { hips: [10, -10, -8], spine: [6, -4, 0], chest: [10, -16, -10], head: [-6, 16, 6], root: [-.07, -.38, .06], kL: [.05, 0, .14], kR: [.06, 0, -.10], aR: [.66, -.60, .45], fR: [.40, -.56, .72], hR: [.80, -.20, .56], aL: [.44, .20, .87], fL: [0, .40, .92] }, 'l'], [.52, { chest: [12, -18, -10], root: [-.07, -.41, .06] }],
-      [.66, { hips: [-8, -14, 0], spine: [-8, -8, 0], chest: [-10, -22, -6], head: [4, -20, -10], root: [-.02, -.12, -.22], kL: [.02, .08, -.02], kR: [.04, 0, -.28], aR: [.90, -.20, -.10], fR: [.80, .10, .50], hR: [.80, .20, .56], aL: [.40, .30, .87], fL: [-.56, .56, .61] }, 'o'], [.80, { chest: [-8, -18, -4], head: [2, -8, -10], root: [-.02, -.16, -.20] }],
+      [.66, { hips: [-8, -14, 0], spine: [-8, -8, 0], chest: [-10, -22, -6], head: [4, -20, -10], root: [-.02, -.12, -.22], kL: [.02, .08, -.02], kR: [.04, 0, -.28], aR: [.90, -.20, -.10], fR: [.80, .10, .50], hR: [.80, .20, .56], aL: [.80, .36, .48], fL: [.30, .92, .24] }, 'o'], [.80, { chest: [-8, -18, -4], head: [2, -8, -10], root: [-.02, -.16, -.20] }],
       [1.02, { hips: O3, spine: O3, chest: [0, -4, 0], head: [0, 8, 0], root: [0, -.03, -.06], kL: O3, kR: [0, 0, -.08], aR: [.66, -.72, .10], fR: [.60, -.50, .62], hR: [.72, -.34, .60], aL: [.86, -.30, .40], fL: [.66, .30, .69] }]]),
     // the lamplighter: right, before them, left, a touch of the taper low down each time; and then the great light itself is carried round behind his head, with the wand gone behind his hip
     Corona: as(1.14, [[.20, 'whoosh'], [.40, 'cast']], () => [

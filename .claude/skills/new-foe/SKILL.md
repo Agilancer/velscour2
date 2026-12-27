@@ -13,5 +13,5 @@ Read `docs/style/enemies.md` (the guide, with the numbers), `docs/style/animatio
 5. **Movement**: an entry in `src/anim/`, recorded motion bent to its body, own walk. `node tools/tests/motion.mjs only=<name>`.
 6. **Look**: `node tools/review/judge.js /tmp/j <model>`; the neighbour test with `tools/review/lineup.js`; then in its area with `tools/tests/play.js`.
 7. **Three critics** (skill `critics-round`). Cure, show again, until three times 8.
-8. Tests: syntax, unique --all, skins.py, relief.py --check, `tools/tests/fight.js` for a guardian. Then the checklist at the end of the guide, point by point.
+8. Tests: syntax, unique --all, skins.py, relief.py --check, `tools/tests/fight.js` and `guardian.js area= class=` for a guardian (nobody may ever just stand there). Then the checklist at the end of the guide, point by point.
 9. A new picture in `docs/look`, a line in `docs/STATUS.md`.

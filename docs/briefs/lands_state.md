@@ -1,10 +1,11 @@
 # Thornwood Barrow, the Forsaken Wilds, Crowfield: where they stand
 
-The brief is [`lands.md`](lands.md). This page is what is true on 26 December 2026. What was not run or not looked at is under "Not done".
+The brief is [`lands.md`](lands.md). This page is what is true on 27 December 2026. What was not run or not looked at is under "Not done".
 
 **The Barrow and the Forsaken Wilds are registered in `places.js`, after the Weeping Orchard, and auto-play walks both to the end. Crowfield is not begun.**
 See them: `?go&class=paladin&lvl=6&seed=3&q=high&area=thornwood_barrow`, or `area=forsaken_wilds`.
 Meshy credits spent on all three: **0**. Everything is built from our own shapes, the sister games' bark, stone and cloth, and grafts.
+**Since 27 December merged with the things that break** (15 kinds in the moor, 17 in the barrow) and with a rule that cures a standstill: whoever touches the other counts as seeing them (`unit.js`, `hero.js`). Before it, a big hero and Old Tuskfather could stand on either side of a corner for ever (`tools/tests/guardian.js`: 58 rounds since, none).
 **No critic has seen any of the new models** (rule 1 is open for all of them): the seven bodies of each place and everything called `v_*`.
 
 ## 1. Thornwood Barrow

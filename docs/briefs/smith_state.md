@@ -26,4 +26,5 @@
 2. From the game's distance the hearth's hood stands before him when he is at the axe and partly at the fire: turn the hearth or cut the hood away as roofs are.
 3. In the yard he is small and the ground round him dark: the scarf is what one sees first, which is right, but the hammer hardly reads.
 4. His sounds (`smith_*`) have not been heard by anybody.
-5. Not looked at: the tub enlarged, a phone held upright at every station.
+5. `paint.py` calls one thing too heavy: `h_smith_kit`, 16.5 thousand triangles where a prop may have 9. It is seven tools in one file.
+6. Not looked at: the tub enlarged, a phone held upright at every station.

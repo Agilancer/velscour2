@@ -7,6 +7,8 @@ const walk = (d, ok, out = []) => { for (const e of readdirSync(join(ROOT, d), {
 
 // ---- interface: faces, small type, loud colours
 const css = read('css/game.css'), FACES = /Grenze Gotisch|Cinzel|Alegreya Sans|Alegreya|inherit|serif|sans-serif|var\(/;
+// a word that says only how something stands right now (.go, .on, .cool ...) belongs to many things at once: a rule for it alone in one screen's sheet reaches all the others. The hall's `.go` once threw the skill buttons on top of each other at every cast
+for (const f of walk('css', /\.css$/)) if (f !== 'css/game.css') for (const m of read(f).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|[{},])\s*\.(go|on|cool|dry|rdy|full|low|new|up|out|in|busy|gone|ready|open|shut|drag|empty|broken|done|taken|better)(?=[\s:{,>+~])(?=[^{}]*\{)/g)) say(f, `a rule for .${m[1]} alone: say whose (#hall .${m[1]})`);
 for (const m of css.matchAll(/font-family:\s*([^;}]+)/g)) if (!FACES.test(m[1])) say('css/game.css', 'a face that is not one of the three: ' + m[1]);
 const SMALL = 8;                                                                  // badges, map names, the row numbers of the skill page: may be 11 to 12.5 px
 const small = [...css.matchAll(/(?:font|font-size):[^;}]*?\b(\d+(?:\.\d+)?)px/g)].map((m) => +m[1]).filter((s) => s < 13); if (small.length > SMALL + 1) say('css/game.css', `${small.length} sizes under 13 px, ${SMALL + 1} are known: ${small.join(' ')}`); if (small.some((s) => s < 11)) say('css/game.css', 'type under 11 px');
@@ -30,7 +32,7 @@ for (const f of walk('src', /\.js$/)) { const s = read(f), line = (i) => s.slice
 // ---- papers: every link leads somewhere, every tool that is named exists
 for (const f of texts.filter((f) => f.endsWith('.md') && !/^docs\/(critics|research)\//.test(f))) {
   const s = read(f).replace(/`[^`\n]*`/g, (q) => (q.includes('](') ? '' : q));
-  for (const m of s.matchAll(/\]\((?!https?:|#|mailto:)([^)#\s]+)(?:#[^)]*)?\)/g)) if (!existsSync(join(ROOT, normalize(join(dirname(f), m[1]))))) say(f, 'a link to nowhere: ' + m[1]);
+  for (const m of s.replace(/^```[\s\S]*?^```/gm, '').matchAll(/\]\((?!https?:|#|mailto:)([^)#\s]+)(?:#[^)]*)?\)/g)) if (!existsSync(join(ROOT, normalize(join(dirname(f), m[1]))))) say(f, 'a link to nowhere: ' + m[1]);
   for (const m of s.matchAll(/(?:node|bash|python3|\$PY|\/opt\/bl\/venv\/bin\/python)\s+(tools\/[\w/.-]+\.(?:js|mjs|py|sh))/g)) if (!existsSync(join(ROOT, m[1]))) say(f, 'a tool that is not there: ' + m[1]);
 }
 for (const f of walk('.claude', /\.md$/)) { const s = read(f), h = s.match(/^---\n([\s\S]*?)\n---/); if (!h || !/^name: /m.test(h[1]) || !/^description: /m.test(h[1])) say(f, 'needs a head with name and description'); for (const m of s.matchAll(/`((?:docs|tools|src)\/[\w/.-]+\.\w+)`/g)) if (!existsSync(join(ROOT, m[1]))) say(f, 'names a file that is not there: ' + m[1]); }

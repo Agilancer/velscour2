@@ -3,6 +3,9 @@
 Work: the points about **paint, mesh and bolted-on parts** from round three and then round four (`docs/critics/round4/heroes_artist.md`, `heroes_techart.md`) on the twenty suits the heroes start in and on their weapons, and the owner's word that a round brooch has to be round. How things are held, death frames and how light falls on them belong to the animation and the shader, not to this bench.
 **No critic has seen this state.** Every score below is the painter's own, from enlarged pictures of the game renderer. The next step for the approval is a new round: `node tools/review/judge.js <outdir> <class>… clips=none`, then `docs/critics/BRIEF.md`.
 
+**27 December 2026, after round five** (artist and technical lead 19 of 20 each): the two that were sent back are cured, and only looked at by their maker: **the Bard's brooch is one whole disc** (`clasp`), **the Monk's dust no longer lies in spots** (his face still looks a little blotchy from very near: look there first). Round brooches and smaller things were put right on the Ranger, the Lancer, the Dragoon, the Wizard, the Witch, the Arcane Sorcerer, the Boomerang Knight and the Dragon Knight. **Next: these two before the same two critics.**
+**Ten foes of the first land have new paint** by [`foes_paint.md`](foes_paint.md) (recipes in `tools/forge/foebook.py`, laid on by `foepaint.py`, looked at with `foelook.py`): Bell Acolyte, Black Tongue, Cantilever Hand, Hymn Husk, Inward Crown, Lintel God, Mandible Chanter, Mourner, Wax Priest, Wicker Porter. Calm grounds, blood with a cause, faces one finds from above. No critic yet. The other twelve of the first 22 wait: Gallows Road and Weeping Orchard.
+
 ## Hero by hero, after round four
 
 | Hero (suit) | Cured since round four | Own score | Still open |

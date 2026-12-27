@@ -60,7 +60,7 @@ Everything below is in `src/anim/own_foes.js`, laid over the common moves of `cr
 
 **Walked sidelong, breast to the wall, and turn it to where they go now:** Loom Doll, Bellows Priest, Veil Spinner, Casket Hand, Bone Matron, Dead Letter, Breath Thief, the Hammer Itself, Veil Maid, Rime Bones, Turnkey, Cinder Widow, Hollow Abbot, Express Chief, Forge Knight, Incense Deacon (in the run). The Frost Lich no longer looks round him while he glides. (Measured; ten of them seen on the bench.)
 
-**The other 39:** the same fists, hurts, rises, aims and gazes; 31 of them with the head 5 to 15 degrees higher (measured: none looks further down than 11 degrees in the stance, but the Ice Ibex, 17). @@SEEN@@
+**The other 39:** the same fists, hurts, rises, aims and gazes; 31 of them with the head 5 to 15 degrees higher (measured: none looks further down than 11 degrees in the stance, but the Ice Ibex, 17). All 39 were looked at by their maker in the game's renderer; the last retakes of the Briar Knight and the Cinder Widow were not. **No critic has seen any of the 81.**
 
 **Weak, all foes:** hurts of guardians are small by rule; upper arms that roll more than 60 degrees in one picture on 21 foes (list: `node tools/tests/motion.mjs`, column "over 60"; most: Press Brute 93, Turnkey 84, Cleaver Saint 77), which is how `rig.js` turns an arm over; feet that slide more than 8 cm a second in the run: Inward Crown, Rime Bones, Slag Bone, Black Tongue, Root Crawler.
 

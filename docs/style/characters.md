@@ -12,7 +12,7 @@ Source of identity: the class as it is in the first game ([`../critics/first_gam
 | Triangles, all six pieces worn, near | 15,000 to 17,500; never over 26,000; far version about 8,600 | 9,000 to 12,600 |
 | Paint | 1024 px (the first suits 2048), one sheet of colour, relief, roughness + metal | 1024 px |
 | File | 1.4 MB, never over 2.7 | .65 MB |
-| Bones | the common 41-bone body plan (`docs/FORGE.md`), at most four per vertex | the same |
+| Bones | the common body plan of 47 bones (`docs/FORGE.md`), at most four per vertex | the same |
 | Lightness of the paint (0 black, 1 white), middle of the sheet | .15 to .30; darkest tenth not under .06, lightest tenth not over .50 | the same |
 | Saturation, middle | .20 to .45; only the one loud place above .60 | the same |
 | Roughness, middle | .50 to .75; bare steel .35, wet or polished .25, cloth .85, lining .90 | the same |
@@ -25,7 +25,7 @@ What may never be lost when a hero is repainted, re-dressed or re-animated. Look
 
 | Class, title | Tall | Head and shoulders: how he is known from above | Cloth, metal, the main colours | Loud | How the body stands and goes | In the hands |
 |---|---|---|---|---|---|---|
-| **Paladin**, of the Burnt Vow | 1.86 | dark skin, cropped black hair, beard; a torn cream pilgrim's cloak with a round brooch | cream wool, mail, old steel, navy tatters | the gold sun on his shield · `#ffd98a` | upright and slow; mace on the shoulder, shield before him like a church door | candle-headed mace, kite shield |
+| **Paladin**, of the Burnt Vow | 1.86 | dark skin, cropped black hair, beard; a torn cream pilgrim's cloak with a round brooch | cream wool, mail, old steel, navy tatters | the gold sun on his shield · `#ffd98a` | upright and slow; mace on the shoulder, shield before him like a church door; at peace the mace on his hip and the shield on his back (being built) | candle-headed mace, kite shield |
 | **Ranger**, of the Long Dark | 1.76 | copper-red hair in a long braid; a green fringed cloak over one shoulder | moss wool, brown leather, old rose lining | the red hair · `#9ad06a` | side on to what she hunts, weight on the back foot, bow low and ahead | bow; quiver across the back |
 | **Wizard**, Cartographer of Fire | 1.82 | long white hair; a cape of layered map paper in cream | navy robe burnt at the hem, parchment, compass rose | navy against cream · `#ff9a4a` | bent a little forward, walks with his staff | compass staff, map book |
 | **Necromancer**, Archivist of the Dead | 1.84 | a bald, corpse-white head, very round; a violet shawl | dull violet-black, strips of parchment with red wax seals | violet · `#9be2b0` | deeply stooped, head held back up to look at you, never hurries | bone wand, skull |
@@ -70,6 +70,17 @@ Their portrait and lines from the first game are the brief (`src/data/hollow.js`
 Eyes level, equal, looking the same way; eye whites are grey-yellow, never white. A real nose; lips that close, no slot in the mouth; a jaw; ears that are not melted. Pores, dirt, stubble by the hair; no plastic. Hair roughness .75, no blue mirror edges, ash or brown, never pure black. Beard and throat without stains of dye.
 Checked at arm's length from the front and both three-quarters (`judge.js`, first row; the hall of heroes in the game). The Paladin's twice: the owner asked for it by name.
 
+## The skin on the bones
+
+What a suit looks like standing says nothing about how it walks. Four things that sent the Paladin back (round 10), true for every body:
+
+- **Everything between knee and ankle hangs on its own shin.** The painted regions (`_REGION`) were made from outside and call the back of a calf "torso"; whoever believes them hangs it on the pelvis, and it stands out like a sail. The weights the model came with know better.
+- **Trousers hang on a belt.** Near it they go with the hips, further down more and more with the thigh, along a curve; else the hip opens when the leg goes back.
+- **Nobody is hollow.** Where a coat has nothing under it, breeches of 420 triangles are drawn in (`rerig.py line`).
+- **Built from the untouched model every time**, never on top of one that has been built already.
+
+The tool is `tools/rig/rerig.py`, its test `rerig.py look <model>`; the way, step by step: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).
+
 ## How it is made
 
 ```bash
@@ -105,6 +116,7 @@ New sets are made first by **grafting our own parts** (`tools/forge/armourer.py`
 - [ ] Told apart from the other nineteen at 100 px, standing, walking, striking, dying (`judge.js`, phone row)
 - [ ] The face: front and both three-quarters
 - [ ] Walk and run: nothing stretches between the legs, no cloth through the knee, no boots grown into the hem
+- [ ] The same from **both** sides at the longest step: the calves are calves, the hip is shut, and one cannot look into him
 - [ ] Back view: cloak, straps, no holes, no open mesh
 - [ ] What is meant to be round is round on the model: brooch, clasp, buckle and boss have a rim of 24 corners or more, never a round picture on a lump; spokes are eight, never six
 - [ ] The six pieces worn by three other heroes (`tools/review/wear.sh`)

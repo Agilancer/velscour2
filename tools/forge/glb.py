@@ -205,11 +205,12 @@ def deflate(parts):
     all_ = b''.join(d for d, _ in out); return b'\x78\xda' + b''.join(n for _, n in out) + b'\x03\x00' + struct.pack('>I', zlib.adler32(all_))
 
 
-def held(j): e = next((n['extras'] for n in j.get('nodes', ()) if 'extras' in n), {}); return not j.get('skins') and bool(re.match(r'(?!prop|house|beast|[a-z]_)[a-z]', e.get('kind') or ''))
+def held(j): e = next((n['extras'] for n in j.get('nodes', ()) if 'extras' in n), {}); return 'whole' in e if j.get('skins') else bool(re.match(r'(?!prop|house|beast|[a-z]_)[a-z]', e.get('kind') or ''))          # a suit (it has its whole range) or a thing for the hand
 
 
 def step_of(size, body, held=False):
-    """How fine the grid is, in metres. What is held is laid on the finest there is: the game looks for the haft in a slice through it (anim/arms.js), and of two places alike to a hair another one won."""
+    """How fine the grid is, in metres. What is held or worn is laid on the finest there is: the game looks for the haft in a slice through it and for the
+    place of a shield on a back (anim/arms.js), and of two places alike to a hair another one won."""
     return max(0 if held else min(size / 8192, .0002 if body else min(.0006, max(.0002, size / 10000))), size / 65000) or 1e-6
 
 

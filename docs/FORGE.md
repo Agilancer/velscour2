@@ -82,7 +82,7 @@ Run it on a model that has no skeleton yet, or on one it made itself: it writes 
 ## Packed: how a model lies on the disk
 
 All of `assets/models` is packed (766 MB became 335; the geometry alone 450 to 70). A packed model is still a `.glb`: its JSON, its pictures bit for bit, and in place of the tables of points one small block (`VELSCOUR_pack`). `tools/forge/glb.py` writes
-and reads it, `src/core/unpack.js` reads it in the game (in a helper, so no picture waits), `tools/glb.mjs` for the tests in node. Nothing moves by more than 0.1 mm on a body, 0.3 mm on a house, 0.015 mm on a weapon, a tenth of a dot on the sheet or
+and reads it, `src/core/unpack.js` reads it in the game (in a helper, so no picture waits), `tools/glb.mjs` for the tests in node. Nothing moves by more than 0.1 mm on a body, 0.3 mm on a house, 0.015 mm on a weapon or a suit (the suits packed on the first day, all but the Paladin's, lie on the 0.1 mm of a body until they are next saved), a tenth of a dot on the sheet or
 two degrees of a normal; which triangle belongs to which level, bone, region and weight stays exactly as it was. Before it is saved every model is unpacked and laid beside the old one; what is further off stays plain and says so.
 
 - **New models are born packed**: `bake.py`, `forge.py`, `intake.py` and every tool that saves one end in `glb.write`. **Never open a model with `open(f, 'rb')`**: `from tools.forge import glb` and `glb.read(f)` gives a plain GLB of either kind.

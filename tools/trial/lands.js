@@ -10,7 +10,7 @@ export const LANDS = {
     rooms: { guns: ['line', { of: 'h_barrel_swords' }], cargo: ['store', { of: 'h_crates_town' }], winch: ['corner', { end: 'p_portwinch', of: 't_barrel' }], mess: ['camp', { of: 'h_crates_town' }], bones: ['heap', { end: 'p_whalebone', of: 't_crate' }], stores: ['nest', { of: 't_barrel' }] }, packs: MEN,
   }), mood({ hour: 'storm', mist: .4, wet: .7, dark: .3 })),
   trial_climb: land(kit({
-    name: 'trial_climb', country: 'climb', plan: { up: 44, way: 'switchback', broken: .35 }, floors: 'snow ice cliff', across: [3.6, 3.4, 3.2], bright: 1.3, inlay: 'paths', earth: 'patches', walls: 't_wall_rock:4 t_wall_ice', posts: 'p_crag_a p_crag_b', stubs: 'p_rock_a', beyond: 'p_ice_crag p_ash_crag', lamps: LAMPS, small: 'h_firewood t_crate t_barrel', first: ['gate', {}], last: ['arena', { of: 'p_whalebone', ring: 'p_cairn' }],
+    name: 'trial_climb', country: 'climb', plan: { up: 44, way: 'switchback', broken: .35 }, floors: 'snow ice cliff', across: [3.6, 3.4, 3.2], bright: 1.3, inlay: 'paths', earth: 'patches', walls: 't_wall_rock', posts: 't_column_stump', stubs: 'p_rock_a', beyond: 'p_ice_crag p_ash_crag', lamps: LAMPS, small: 'h_firewood t_crate t_barrel', first: ['gate', {}], last: ['arena', { of: 'p_whalebone', ring: 'p_cairn' }],
     rooms: { camp: ['camp', { of: 'h_sacks' }], cairns: ['graves', { of: 'p_cairn' }], bones: ['corner', { end: 'p_whalebone', of: 'p_cairn' }], fallen: ['wreck', { end: 'p_wreck', of: 'p_rock_b' }], stones: ['ring', { of: 'p_rock_a', end: 'p_cairn' }], store: ['store', { of: 'h_firewood' }] }, packs: MEN,
   }), mood({ hour: 'snow', mist: .5 })),
   trial_tower: land(kit({
@@ -22,13 +22,13 @@ export const LANDS = {
     rooms: { goods: ['store', { of: 'h_crates_town' }], guns: ['line', { of: 'h_barrel_swords' }], coal: ['heap', { end: 'p_oretruck', of: 't_crate' }], mess: ['rows', { of: 't_barrel' }], sacks: ['nest', { of: 'h_sacks' }], dead: ['graves', { of: 't_crate' }] }, packs: MEN,
   }), mood({ hour: 'dusk', mist: .4 })),
   trial_siege: land(kit({
-    name: 'trial_siege', country: 'siege', plan: { rings: 2, ditch: 1 }, floors: 'cobble mud flags', across: [3.4, 3.4, 3.4], bright: 1.6, inlay: 'paths', earth: 'patches', walls: 't_wall_plain', posts: 't_buttress', stubs: 't_column_broken', lamps: LAMPS, first: ['gate', { of: 'p_mantlet' }], last: ['arena', { of: 't_saint_statue', ring: 'p_pikes' }],
+    name: 'trial_siege', country: 'siege', beyond: 'p_siegebeast p_mantlet:3 h_crates_town:2 p_pikes:3', plan: { rings: 2, ditch: 1 }, floors: 'cobble mud flags', across: [3.4, 3.4, 3.4], bright: 1.6, inlay: 'paths', earth: 'patches', walls: 't_wall_plain', posts: 't_buttress', stubs: 't_column_broken', lamps: LAMPS, first: ['gate', { of: 'p_mantlet' }], last: ['arena', { of: 't_saint_statue', ring: 'p_pikes' }],
     rooms: { pikes: ['barricade', { of: 'p_pikes', end: 'p_warhorn' }], camp: ['camp', { of: 'h_crates_town', fire: 'p_watchfire' }], stores: ['store', { of: 'h_barrel_swords' }], works: ['workshop', { end: 'p_siegebeast', of: 'p_scaffold' }], mantlets: ['line', { of: 'p_mantlet' }], dead: ['graves', { of: 'p_cairn' }] }, packs: MEN,
   }), mood({ hour: 'dusk', mist: .5 })),
   trial_hunt: land(kit({
     name: 'trial_hunt', country: 'hunt', plan: { ring: 7, broken: 'h_pine' }, floors: 'heath dirt mud', across: [3.6, 3.4, 3.4], bright: 1.7, inlay: 'paths', earth: 'patches', trees: 'h_pine:3 h_birch:2 h_dead_tree', weeds: 'p_tuft_a:3 p_tuft_b:2 p_bramble_a', low: 'h_fence h_low_wall', lamps: { stand: 't_brazier', floor: 't_candle_floor', as: 'FIRE' }, small: 'h_firewood h_sacks t_crate', first: ['gate', {}], last: ['arena', { of: 'p_trophy', ring: 'p_cairn' }],
     rooms: { camp: ['camp', { of: 'h_sacks' }], traps: ['ring', { of: 'p_beasttrap', end: 'p_trophy' }], kill: ['wreck', { end: 'p_whalebone', of: 'g_gib_ribs' }], cairns: ['graves', { of: 'p_cairn' }], wood: ['grove', { of: 'h_dead_tree' }], stones: ['nest', { of: 'p_rock_a' }] }, packs: MEN,
-  }), mood({ hour: 'dawn', mist: .5 }), { only: rule({ hunt: { kind: 'pass', of: 'mud', says: ['Something stands at the edge of the trees', 'It knows that you are here', 'Off the trail!'] } }) }),
+  }), mood({ hour: 'dawn', mist: .5 }), { only: rule({ hunt: { kind: 'beast', of: 'mud', says: ['Something stands at the edge of the trees', 'It knows that you are here', 'Off the trail!'] } }) }),
 };
 /** For the tests without a screen: puts them into KITS, alone or beside the others. */
 export async function lay(alone = true) { const [{ KITS }, { LAMPS: L }, { BRITTLE, LITTER, L: list }] = await Promise.all([import('../../src/world/kits.js'), import('../../src/world/lands.js'), import('../../src/data/brittle.js')]); void BRITTLE; if (alone) for (const k in KITS) delete KITS[k]; for (const k in LANDS) { KITS[k] = LANDS[k].kit(L); LITTER[k] = list(LANDS[k].litter); } }

@@ -6,11 +6,12 @@
 //   country: 'climb'    a mountainside or a tower, up all the way, away from the eye. rail: 'rock' and brick: 'cliff' make a mountain of it, 'coping' or 'merlon' and 'ashlar' a tower
 //     plan: { up: 44 (metres from bottom to top), way: 'zigzag' | 'switchback' (level ledges between the stairs) | 'round' (it winds about the top), storey: 2 (metres to a stair, 1 to 2), width: 1.5 (tiles: 1 a ledge, 2 a street), broken: .3 (how much of what is level is a bridge over a gap), landings: 7 (places one fights on), landing: [4, 5] (tiles), side: 2, flank: 1 (the hill between the ledges; 0: nothing but air) }
 //   country: 'train'    cars in a row, standing or running. The way goes from the last car to the engine
-//     plan: { cars: 9, length: [5, 6] (tiles), beam: 3, split: .4 (how many have a raised half), walls: 1.7 (metres that are left of the far wall), bogies: true }
+//     plan: { cars: 9, length: [5, 6] (tiles), beam: 3, split: .4 (how many have a raised half), walls: 1.7 (metres that are left of the far wall), engine: 1 (0: there is none before the first car), tracks: 2 (a second pair of rails beside it) }
 //     under: { of: 'earth' | 'ice' | 'mud' ..., run: 14 (metres a second; 0: it stands), heel }, passing: 'h_pine:3 p_cairn' (what flies past)
 //   country: 'siege'    rings of wall about a keep, one behind and above the other; the camps lie outside
 //     plan: { rings: 2 (1 to 3), deep: [4, 5] (tiles from wall to wall), high: 4 (metres of wall), ditch: 1 (how many of the rings lie behind a ditch, from outside), camps: 3, keep: 6, towers: 1, ladders: 1 }
-//   country: 'hunt'     open ground, clearings in a ring about one lair, and trails that lead there. The beast shows itself on the way: rule({ hunt: { kind: 'beast', ... } }) in ../quick.js
+//     under: 'mud' (the field it lies in, and the bottom of the ditch; 'ice', 'blood' ...; 0: nothing). beyond: 'p_siegebeast p_mantlet' stands about in that field. A climb takes `under` as well ({ of: 'cloud', y: -9 })
+//   country: 'hunt'     open ground, clearings in a ring about one lair, and trails that lead there. The beast shows itself on the way: rule({ hunt: { kind: 'beast', of: 'mud', says: [...] } }) in ../quick.js
 //     plan: { ring: 7 (clearings one passes, 5 to 9), wide: 1.0 (times), spurs: 3, trail: 1 (how thick the trail is), broken: 'h_dead_tree' (what it has thrown down), drag: true }
 //
 // Tests: walls.mjs walks round every deck, heights.mjs up every stair; kinds.mjs lays a trial of each kind.
@@ -157,7 +158,8 @@ function train(P, K) {
       if (split) { const cut = (x0 + Math.floor(L / 2)) * U; upL = 1.25; h.parts = [[a0, cut, upL], [cut, a1, 0]]; castle(S, h, o, cut, 1, 0, upL, w - .12, r.chance(.35)); }
       if (was) { const c = zc, from = x1, to = was.x0, j0 = Math.floor((c - 1.5) / U), j1 = Math.ceil((c + 1.5) / U); for (let i = from; i < to; i++) for (let j = j0; j < j1; j++) S.set(i, j, 1001, 0); const p = from * U - .3, q = to * U + .3; planks.push({ kind: 'plank', x: true, c, a0: p - 1.5, a1: q + 1.5, beam: [[p - 1.5, 1.35], [q + 1.5, 1.35]], ramp: [from * U, 0, to * U, was.upL] }); S.link(o, was.o); S.roads.push([o, [from * U, c], [to * U, c], was.o]); S.ways.push({ a: o, b: was.o, x: true, from, to, lane: j0, wide: 1 }); S.sill(o, from * U, c, -1, 0); S.sill(was.o, to * U, c, 1, 0); }
       hulls.push(h); order.push(o); was = { o, x0, upL }; x1 = x0 - 1; }
-    const L = decked(S, order.length, hulls, planks, under); under.track = L.hulls[0].c; L.span = 72; const by = K.passing ? (typeof K.passing === 'string' ? K.passing.trim().split(/\s+/).map((q) => { const [m, w] = q.split(':'); return [m, +w || 1]; }) : K.passing) : []; L.passing = new Map();
+    const L = decked(S, order.length, hulls, planks, under); under.track = L.hulls[0].c; if ((P.tracks ?? 2) > 1) under.next = -11.5; L.span = 72; const front = L.hulls[n - 1];
+    if (P.engine !== 0) { const x = front.a0 - 1.5; L.build.push({ type: 'engine', x, z: front.c, c: front.c, up: 0, dir: -1 }); L.last = (all) => all.lights.push({ x: x + .9, z: front.c, y: 1.2, c: [1, .34, .06], p: 46, r: 10, flick: .4, soft: .7, fire: 2, halo: .5 }); } const by = K.passing ? (typeof K.passing === 'string' ? K.passing.trim().split(/\s+/).map((q) => { const [m, w] = q.split(':'); return [m, +w || 1]; }) : K.passing) : []; L.passing = new Map();
     if (by.length) for (let k = 0; k < 26; k++) { const m = r.weighted(by, (q) => q[1])[0], far = r.chance(.72), z = far ? L.hulls[0].c - r.range(11, 30) : L.hulls[0].c + r.range(12, 19), x = r.range(0, L.span), s = r.range(.8, 1.3), yaw = r.range(0, 6.28); if (!L.passing.has(m)) L.passing.set(m, []); for (let a = -L.span; a < L.W * U + L.span; a += L.span) L.passing.get(m).push({ x: x + a, z, y: 0, up: under.y - .1, yaw, s, tint: .8 + r() * .4 }); }
     return L; };
 }
@@ -176,7 +178,7 @@ function hunt(P) {
     // the trail: what it treads into the ground, what it has dragged, what it has pushed over. Little at first; near the lair one could follow it in the dark
     L.last = (A, r2) => { const lay = (x, z, w, l, turn, t, k) => A.zones.push({ lay: [x, z, w, l, turn, t, k] }), P2 = A.path; if (!T) return; for (let k = 1; k < P2.length; k++) { const p = P2[k - 1], q = P2[k], road = A.roads.find((e) => (e[0][0] === p.cx && e[0][1] === p.cz && e[3][0] === q.cx && e[3][1] === q.cz) || (e[3][0] === p.cx && e[3][1] === p.cz && e[0][0] === q.cx && e[0][1] === q.cz)); if (!road) continue; const pts = road[0][0] === p.cx && road[0][1] === p.cz ? road : road.slice().reverse(), share = k / (P2.length - 1); let foot = 1, far = r2.range(0, 2); if (k < 2) continue;
       for (let s = 1; s < pts.length; s++) { const [x0, z0] = pts[s - 1], [x1, z1] = pts[s], d = Math.hypot(x1 - x0, z1 - z0) || 1, ux = (x1 - x0) / d, uz = (z1 - z0) / d, turn2 = Math.atan2(ux, uz); for (; far < d; far += 1.35) { foot = -foot; const x = x0 + ux * far - uz * foot * .62, z = z0 + uz * far + ux * foot * .62; if (A.nav.ok(x, z)) { A.marks.push({ type: 3, x, z, r: .52, w: .40, l: .56, yaw: turn2, c: [.018, .014, .011], a: 1.5 * T, add: 0, print: true }); if (r2() < share * .8 * T) lay(x, z, .55, .75, turn2, SPLAT.foot, .5 + share * .4); } if (P.drag !== false && share > .45 && r2() < share * T) { const w = Math.sin(far * .5 + k) * .3; lay(x0 + ux * far - uz * w, z0 + uz * far + ux * w, .8, 1.5, turn2, SPLAT.smear, .6 + .35 * share); } } far -= d; }
-      if (throwDown) for (let t = 0, c = Math.round((1 + share * 3) * T); t < 14 && c > 0; t++) { const e = pts[1], f = pts[2], u = r2(), x0 = e[0] + (f[0] - e[0]) * u, z0 = e[1] + (f[1] - e[1]) * u, d = Math.hypot(f[0] - e[0], f[1] - e[1]) || 1, nx2 = -(f[1] - e[1]) / d, nz2 = (f[0] - e[0]) / d, s = r2.sign(), x = x0 + nx2 * s * 4.4, z = z0 + nz2 * s * 4.4; if (A.nav.ok(x, z)) continue; c--; A.scenery.push({ m: throwDown, x, z, y: .22, yaw: Math.atan2(nx2 * s, nz2 * s) + r2.range(-.9, .9), rx: 1.42 + r2.range(-.1, .1), s: r2.range(.7, 1), w: 1.5 }); } } A.trail = P2; };
+      if (throwDown) for (let t = 0, c = Math.round((1 + share * 3) * T); t < 14 && c > 0; t++) { const e = pts[1], f = pts[2], u = r2(), x0 = e[0] + (f[0] - e[0]) * u, z0 = e[1] + (f[1] - e[1]) * u, d = Math.hypot(f[0] - e[0], f[1] - e[1]) || 1, nx2 = -(f[1] - e[1]) / d, nz2 = (f[0] - e[0]) / d, s = r2.sign(), x = x0 + nx2 * s * 4.4, z = z0 + nz2 * s * 4.4, yaw = Math.atan2(nx2 * s, nz2 * s) + r2.range(-.9, .9); if ([0, 2, 4, 6, 8, 10].some((g) => A.nav.ok(x + Math.sin(yaw) * g, z + Math.cos(yaw) * g))) continue; c--; A.scenery.push({ m: throwDown, x, z, y: .22, yaw, rx: 1.42 + r2.range(-.1, .1), s: r2.range(.7, 1), w: 1.5 }); } } A.trail = P2; };
     return L; }, seed, 211);
 }
 
@@ -184,11 +186,13 @@ const PLANS = { fleet, climb, train, siege, hunt };
 /** Which of the ordinary kinds of country a kind is built on. */
 export const LIKE = { fleet: 'walled', climb: 'walled', train: 'walled', siege: 'walled', hunt: 'open' };
 /** What the kind says about a kit (quickkit.js): fields that the land's own words still go over. */
-export function kinds(P) {
+export function kinds(P, kit) {
   const O = P.plan || {}, w = P.country, out = { lay: PLANS[w](O, P) };
+  // a siege lies in a field, and a climb may stand in something (`under` says what and how deep)
+  const lie = { siege: { of: 'mud', y: -1.35 }, climb: { of: 'cloud', y: -9 } }[w], said = P.under; if (lie && said !== 0 && (said || w === 'siege')) { const plan = out.lay; out.lay = (seed) => { const L = plan(seed); L.under = { ...lie, ...(typeof said === 'string' ? { of: said } : said || {}) }; return L; }; }
   if (w === 'fleet') Object.assign(out, { brick: 'planks', railBright: 1.5, railScale: 3, rows: .25, rail: 'coping', heights: { stairs: 'block', bright: 1.2, light: undefined } });
   if (w === 'train') Object.assign(out, { brick: 'iron', railBright: 1.3, railScale: 3, rail: 'coping' });
   if (w === 'climb') Object.assign(out, { rail: 'rock', brick: 'cliff', heights: { stairs: 'block' } });
-  if (w === 'siege') Object.assign(out, { rail: 'merlon', brick: 'ashlar', heights: { stairs: 'block', ledge: 'merlon', bright: 1 } });
+  if (w === 'siege') Object.assign(out, { rail: 'merlon', brick: 'ashlar', heights: { stairs: 'block', ledge: 'merlon', bright: 1 }, earth: (rm, X, Z, n, ...q) => { const own = kit.earth?.(rm, X, Z, n, ...q) ?? 0; return !rm || rm.camp ? Math.max(own, .55 + .5 * n) : own; } });          // outside the walls it is trodden mud, within them it is what the masons laid
   return out;
 }

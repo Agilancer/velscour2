@@ -26,6 +26,7 @@
 // RULE { name: { kind, of, says: ['it comes', 'it is here', 'it is over'], stage: 1 (only from then on), ... } }, { stages: { 1: [names], 2: [...] }, says: [first turn, second turn], more(R, dt) }
 //   on a clock (every, tell, last, first: 0..1, dmg, foes: 0 leaves them alone; shelter: by: ['v_xx_rib'] the land's own things, or n rounds within reach):
 //           wave (runs across once) · wind {push} · tide (stands on the floor) · glare (stand in the shade) · dark (stand at the lamps) · toll {n rings, by} · fall {n, r} · pass {w, spin} (something drives through) · lean {pull, r} (everything slides to a mouth)
+//   on the way  beast {at: [.3, .55, .78], shows: ['sight', 'roar', 'charge'], w, dmg, body} (the guardian shows himself in those clearings; for a hunt: quick/beast.js)
 //   places  spring {does: 'heal|haste|wrath|ward|legs', n, bad: 4 breaths, then it turns} · mire {n, slow, dmg} · meter {sec, by or its own fires: something in him fills until he stands there} · still {after} (do not stand still)
 //   things  thing {does: 'burst|stun|heal|wrath|sweep|light|pull', n, by, r, min: 2 foes, rest, once} · nest {calls: kind, every, most} (walk up to it: out)
 //   dead    dead {does: 'pool|burst|boon|wrath|rise', odds, from: [kinds], calls}

@@ -153,7 +153,7 @@ export const kit = (P) => (LAMPS) => {
     out.rail = 'iron'; out.open = { drop: { dark: c(d.dark, [.020, .028, .050]), mist: c(d.mist, [.10, .13, .19]), high: c(d.high, [.24, .30, .42]), lamp: light(as).c.map((v) => v * 1.1), gain: d.gain ?? 1, nibble: d.nibble ?? .3, back, front, bridge: front, walk: d.walk ? list(d.walk) : undefined, eave: sides.map((m) => [m, 1]), stay: d.stay || posts[0]?.[0] || front[0], post: d.post || stubs[0] || front[0], stayFront: .12, beside: beyond.map((q) => [q[0], q[1]]), below: beyond.map((q) => [q[0], q[1]]), many: beyond.length ? d.many ?? .22 : 0, few: beyond.length ? d.few ?? .12 : 0, of: d.of, holes: d.holes } };
     const short = new Set(front), more = P.after; out.after = (A, r, ground) => { const R = A.rails, L = []; for (const e of R) if (short.has(e.m) && d.long !== true) for (const k of [-1, 1]) L.push({ ...e, x: e.x + (e.d % 2 ? k : 0), z: e.z + (e.d % 2 ? 0 : k) }); else L.push(e); R.length = 0; R.push(...L); if (deepOf) for (const e of A.scenery) if (e.eave) e.y -= deepOf; more?.(A, r, ground); };
   }
-  if (kind) Object.assign(out, kinds(P)); for (const k of FIELDS) if (P[k] !== undefined && !(hang && k === 'after')) out[k] = P[k]; if (typeof out.mote === 'string') out.mote = lin(out.mote).map((v) => .25 + .75 * v); return { ...out, ...(P.more || {}) };
+  if (kind) Object.assign(out, kinds(P, { earth: out.earth })); for (const k of FIELDS) if (P[k] !== undefined && !(hang && k === 'after')) out[k] = P[k]; if (typeof out.mote === 'string') out.mote = lin(out.mote).map((v) => .25 + .75 * v); return { ...out, ...(P.more || {}) };
 };
 
 // ------------------------------------------------------------------------------------------------ the light of a land

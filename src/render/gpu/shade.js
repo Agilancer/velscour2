@@ -3,7 +3,7 @@
 // vert and frag are the BODIES of the two programs; what stands before them is written here from `uniforms` and `attrs`.
 //   vert  reads   position, every name in attrs, projectionMatrix, viewMatrix, modelMatrix, modelViewMatrix, cameraPosition, every uniform by its name
 //         writes  gl_Position, and what the pixels are to get into v1, v2, v3 (a vec4f each: there are no varyings by name)
-//   frag  reads   v1, v2, v3, fc (gl_FragCoord.xy, counted from below as in GLSL), cw (1. / gl_FragCoord.w), front, every uniform
+//   frag  reads   v1, v2, v3, fc (gl_FragCoord.xy, counted from below as in GLSL), cw (1. / gl_FragCoord.w), front, cameraPosition, every uniform
 //         writes  gl_FragColor
 //   A texture t comes with its sampler t_s; an array uniform needs its type said: arrays: { uW: 'array<vec4f, 4>' }.
 //   Short forms: T(t, uv), TL(t, uv, lod), N(p) the noise (uniform tNoise), UPAT(p) the height of the ground (uniforms ...UP), ss(a, b, x) smoothstep, lamp(...) below.
@@ -37,9 +37,9 @@ export function shade(spec) {
   for (const n in U) { const h = U[n], v = h.value; if (spec.arrays?.[n]) { args[n] = node(h); params += `, ${n}: ${spec.arrays[n]}`; } else if (v === null || v?.isTexture) { const t = node(h); args[n] = t; params += `, ${n}: ${v?.isDepthTexture ? 'texture_depth_2d' : 'texture_2d<f32>'}`; if (sampled(n)) { args[n + '_s'] = t.convert('sampler'); params += `, ${n}_s: sampler`; } } else { const ty = spec.ints?.includes(n) ? 'i32' : TYPE(v); if (!ty) continue; args[n] = node(h, ty === 'i32' ? 'int' : undefined); params += `, ${n}: ${ty}`; } }
   const A = { position: 'vec3', ...spec.attrs }, inc = [...INC, n1, n1v, upAt, ...(spec.head ? [code(short(spec.head))] : [])]; let ap = ''; const aa = {}; for (const n in A) { ap += `${n}: ${WG[A[n]]}, `; aa[n] = attribute(n, A[n]); }
   const vert = wgslFn(`fn vert_${spec.name}(${ap}projectionMatrix: mat4x4f, viewMatrix: mat4x4f, modelMatrix: mat4x4f, modelViewMatrix: mat4x4f, cameraPosition: vec3f${params}) -> mat4x4f { var gl_Position = vec4f(0.); var v1 = vec4f(0.); var v2 = vec4f(0.); var v3 = vec4f(0.);\n{ ${short(spec.vert, true)} }\n  return mat4x4f(gl_Position, v1, v2, v3); }`, inc);
-  const frag = wgslFn(`fn frag_${spec.name}(v1: vec4f, v2: vec4f, v3: vec4f, fc: vec2f, cw: f32, front: bool${params}) -> vec4f { var gl_FragColor = vec4f(0.);\n{ ${short(spec.frag)} }\n${spec.thin ? `  gl_FragColor *= seen(fc, cw, uSeen, ${spec.thin.toFixed(2)});` : ''}\n  return gl_FragColor; }`, inc);
+  const frag = wgslFn(`fn frag_${spec.name}(v1: vec4f, v2: vec4f, v3: vec4f, fc: vec2f, cw: f32, front: bool, cameraPosition: vec3f${params}) -> vec4f { var gl_FragColor = vec4f(0.);\n{ ${short(spec.frag)} }\n${spec.thin ? `  gl_FragColor *= seen(fc, cw, uSeen, ${spec.thin.toFixed(2)});` : ''}\n  return gl_FragColor; }`, inc);
   const V = vert({ ...aa, projectionMatrix: cameraProjectionMatrix, viewMatrix: cameraViewMatrix, modelMatrix: modelWorldMatrix, modelViewMatrix, cameraPosition, ...args }).toVar('shadeV');
   const m = new T.NodeMaterial(); m.name = spec.name; m.uniforms = U; for (const k in spec) if (!IS.includes(k)) m[k] = spec[k];
-  m.vertexNode = V.element(0); m.fragmentNode = frag({ v1: varying(V.element(1), 'v1'), v2: varying(V.element(2), 'v2'), v3: varying(V.element(3), 'v3'), cw: varying(V.element(0).w, 'cw'), fc: vec2(screenCoordinate.x, screenSize.y.sub(screenCoordinate.y)), front: frontFacing, ...args });
+  m.vertexNode = V.element(0); m.fragmentNode = frag({ v1: varying(V.element(1), 'v1'), v2: varying(V.element(2), 'v2'), v3: varying(V.element(3), 'v3'), cw: varying(V.element(0).w, 'cw'), fc: vec2(screenCoordinate.x, screenSize.y.sub(screenCoordinate.y)), front: frontFacing, cameraPosition, ...args });
   return m;
 }

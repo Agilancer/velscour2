@@ -546,7 +546,7 @@ def v_mill_quern():
 @make
 def v_mill_bed():
     """The bedstone of the last floor, seven metres from the eye to the rim: blue granite in six pieces, cramped with iron. The furrows run the way he walks. What lies in them has been trodden grey, except out there where nobody gets to."""
-    T = Thing('v_mill_bed', 72, sat=.8, light=.50, look=(.06, .09, .16, .27, .42), hue=((.80, .94, 1.16), .60), blood=.10, land=('flour', .0), out=1024, S=1024, scale=3., grit=1.1, cloud=.55, relief=.22, keeps=(.75, .5)); g = T.g; W = TAU / 6; top, low = .034, .012; r0, r1 = .62, 7.0
+    T = Thing('v_mill_bed', 72, sat=.8, light=.80, look=(.045, .075, .14, .26, .44), hue=((.80, .94, 1.16), .60), blood=.10, land=('flour', .0), out=1024, S=1024, scale=3., grit=1.1, cloud=.6, relief=.45, mire=0., keeps=(.75, .5)); g = T.g; W = TAU / 6; top, low = .034, .012; r0, r1 = .62, 7.0
     fur = [(.30 + .235 * i, 3.4 * (i % 2) + .0) for i in range(4)]; o = lambda q, a, y: np.array([math.sin(a) * q, y, math.cos(a) * q]); lean = lambda q: .30 * (1 - q / r1); a0 = len(T.P)
     # one piece: lands and furrows in turn, from the joint to the next joint; a furrow is as wide outside as inside, a land is not
     edge = [0.]; w_ = .115
@@ -562,7 +562,7 @@ def v_mill_bed():
     for i in range(4): strip(side(i, -1), side(i, -.25), top, low); strip(side(i, -.25), side(i, .8), low, low + .004); strip(side(i, .8), side(i, 1), low + .004, top)
     for q in np.arange(1.0, 6.9, .11):                                     # the mason's pick went across the way the corn goes
         for a in np.arange(.03, W, .16 / q + .02): b = a + lean(q) + g.normal(0, .02); T.spots.append([*o(q + g.normal(0, .06), b, top), *o(q + g.normal(0, .06) + .02, b + .07 / q, top), .020, .10, .115, .14, .55, .9]) if g.random() < .16 else None
-    for q, u, r, c, m in ((1.7, .5, .55, .07, .5), (3.1, .2, .7, .075, .42), (3.6, .75, .6, .20, .30), (4.7, .4, .85, .07, .45), (5.6, .8, .7, .21, .28), (6.3, .25, .6, .065, .5), (2.5, .85, .35, .06, .5)): T.spot(o(q, u * W + lean(q), top), r, (c * .95, c, c * 1.08), m, .85)          # wet once, dry now, and where he goes round it is polished
+    for q, u, r, c, m in ((1.7, .5, .55, .03, .6), (3.1, .2, .7, .035, .5), (3.6, .75, .6, .085, .22), (4.7, .4, .85, .03, .55), (5.6, .8, .7, .09, .22), (6.3, .25, .6, .028, .6), (2.5, .85, .35, .025, .6), (5.4, .1, .4, .08, .25), (4.1, .55, .3, .02, .6)): T.spot(o(q, u * W + lean(q), top), r, (c * .95, c, c * 1.08), m, .85)          # wet once, dry now, and where he goes round it is polished
     a1 = len(T.P)
     for k in range(1, 6): T.again(a0, a1, rot=(0, math.degrees(k * W), 0))
     for k in range(6):

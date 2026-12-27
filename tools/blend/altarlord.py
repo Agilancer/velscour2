@@ -7,7 +7,7 @@ from flesh import *
 from wear import *
 from folk import joints
 BOOK = {}
-def make(f): BOOK[f.__name__] = f; return f
+def make(f): BOOK[f.__name__] = worded(f); return f
 LIVID, SOOT = (.150, .112, .122), (.060, .050, .046)
 def lodge(T, i0, s0, to, off, rot, about, names, size=1.):
     """Somebody who was made standing by himself is put where he belongs, on bones of somebody else. to: {his bone: whose it is now}, '': all others."""

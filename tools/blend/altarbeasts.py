@@ -6,7 +6,7 @@ from altarwords import *
 from flesh import *
 from wear import *
 BOOK = {}
-def make(f): BOOK[f.__name__] = f; return f
+def make(f): BOOK[f.__name__] = worded(f); return f
 MEATISH = dict(body=1, sat=.46, light=1.20, blood=.22, hue=((1.02, 1., .84), .30), land=('dust', .03))
 OCHRE, LIVID, SOOT = (.255, .205, .150), (.115, .082, .098), (.060, .050, .046)
 def kins(kin):

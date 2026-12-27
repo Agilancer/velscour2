@@ -1,5 +1,5 @@
-// Who gathers the harvest at the Crowfield of the Scarecrow Wedding, in the words of data/vale.js. Not one of them is met anywhere else. How they move: anim/crowfield.js; what
-// their great blows do: game/crowfield.js; the fire in the stubble and the wedding itself: live/crowfield.js. `sly`: it hangs on its pole among the others until you have gone past.
+// Who gathers the harvest at the Crowfield of the Scarecrow Wedding, in the words of data/vale.js. Not one of them is met anywhere else. How they move: motion.js; what
+// their great blows do: deeds.js; the fire in the stubble and the wedding itself: only.js. `sly`: it hangs on its pole among the others until you have gone past.
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
 export const FIELD = {
@@ -13,7 +13,7 @@ export const FIELD = {
   gleaner: foe('Gleaner', 84, 13, .48, 2.7, 24, 'thin', {}, [strike('swathe', 0, 4.2, 4.6, 'swathe', { r: 4.7, arc: 210 }), blow('atk', 2.9, 90, 1.5, { bleed: true }), blow('atk2', 2.7, 130, 2)]),
   walking_rick: foe('Walking Rick', 205, 23, .86, 1.9, 44, 'rick', { heavy: 1.4, blood: 1.5 }, [strike('smother', 1.2, 6.5, 8, 'smother', { r: 2.5 }), strike('forks', 3.5, 11, 6, 'forks', { n: 3, r: 1.05, prop: 'v_hayfork' }), blow('atk', 3, 140, 2.3, { knock: 5 })]),
   turnip_jack: foe('Turnip Jack', 66, 12, .46, 2.8, 22, 'jack', { runs: .5, glow: ['fire', .5] }, [strike('lob', 3, 11, 7.5, 'jackhead', { r: 1.35, prop: 'v_jackhead' }), blow('atk', 2, 100, 1.4, { knock: 3 }), blow('atk2', 1.8, 70, 1.2)]),
-  // ---- the three of them have one life between them (live/crowfield.js)
+  // ---- the three of them have one life between them (only.js)
   straw_groom: foe('The Scarecrow Wedding', 6200, 31, 1.1, 2.7, 880, 'groom2', { title: 'They have kept you a seat', boss: 1, tall: 1.2, heavy: 9, blood: 2.2, glow: ['fire', .3] }, [
     strike('home', 0, 12, 12, 'home', { n: 5, r: 4.6, of: ['straw_bride', 'straw_parson'] }, { below: .33 }), strike('swath', 3, 12, 7.5, 'swath', { l: 11, v: 6.4 }), strike('stooks', 2, 12, 9, 'stooks', { n: 6, prop: 'v_stook' }), { clip: 'atk2', range: [0, 3.8], cd: 4.6, slam: { r: 2.5, ahead: 2.6, knock: 7 } }, blow('atk', 4.3, 170, 2.5, { knock: 4, bleed: true })]),
   straw_bride: foe('The Bride of Straw', 6200, 22, .8, 3.0, 0, 'bride2', { tall: 1.26, heavy: 4, blood: 2 }, [

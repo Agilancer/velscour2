@@ -2,7 +2,7 @@
 
 The brief is [`lands.md`](lands.md). This page is what is true on 27 December 2026. What was not run or not looked at is under "Not done".
 
-**The Barrow and the Forsaken Wilds are registered in `places.js`, after the Weeping Orchard, and auto-play walks both to the end. Crowfield is not begun.**
+**The Barrow and the Forsaken Wilds are registered in `places.js`, after the Weeping Orchard, and auto-play walks both to the end. Crowfield (section 3) is a side way off the Gallows Road.**
 See them: `?go&class=paladin&lvl=6&seed=3&q=high&area=thornwood_barrow`, or `area=forsaken_wilds`.
 Meshy credits spent on all three: **0**. Everything is built from our own shapes, the sister games' bark, stone and cloth, and grafts.
 **Since 27 December merged with the things that break** (15 kinds in the moor, 17 in the barrow) and with a rule that cures a standstill: whoever touches the other counts as seeing them (`unit.js`, `hero.js`). Before it, a big hero and Old Tuskfather could stand on either side of a corner for ever (`tools/tests/guardian.js`: 58 rounds since, none).
@@ -47,25 +47,16 @@ Looked at in pictures from the game: the gown, kingstone, procession, stones, mo
 5. `tools/forge/hold.py` for what is stiff on the new bodies: the drum, the sapper's pack, the spears in the mother.
 6. In the builder of `foes_rig.js` only the pilgrim has a way of his own to hold what he carries (`brood.js`, below `VALE_IS`).
 7. Wolves standing round a hero who does not move bite in one heap. The inn stands at the top of the picture in landscape.
-8. Then **Crowfield**, section 3: designed, not begun.
 
-## 3. Crowfield: not begun, only designed
+## 3. Crowfield
 
-`crowfield`, level 4, a side way off the Gallows Road (in `WAY` after `gallows_road`). "The harvest came in screaming. The scarecrows have been arranged in pairs, facing an altar of straw."
+`?go&class=paladin&lvl=8&seed=3&q=high&area=crowfield`. Level 4, a side way off the Gallows Road. The harvest came in screaming. The scarecrows have been arranged in pairs, facing an altar of straw.
 
-- **Ground**: wheat to the hip that hides what walks in it (`p_wheat`), furrows, a leaning barn, scarecrows in pairs, crows (`beast_raven`, `p_raventree`).
-- **Foes**: a scarecrow that stands among real ones until you have passed (sleepers wake within 9.5 m today: it needs a rule of its own), crow swarm, plough ghoul, plough wheel (`barrow_wheel`: a skull on a spoked wheel), crow mother (`legend_mother_pox`), straw wolf (`dawn_meat`).
-- **Only here**: the wheat burns, and the fire walks with the wind, against both sides.
-- **Guardian, the Scarecrow Wedding**: bride, groom and priest at once with one shared life (needs a life that three bodies share; nothing does that yet). One: they fight in turn. Two: all together. Three: whoever is left wears the others. A scarecrow's body may need one purchase (30 to 47 credits); the rest by grafting.
+- **The first land that is a folder**: `src/lands/crowfield/` holds all of it (kit, foes, motion, deeds, what happens only there, voices), and a phone fetches it only when somebody goes there. Every later land is made the same way: [`blender_land.md`](blender_land.md).
+- **Nothing bought**: everything is made by script in Blender without a window (`tools/blend`): `crowfield.py` and the grounds for the land, `crow_hands.py`, `crow_flock.py`, `crow_heaps.py`, `crow_wedding.py` for its people.
+- **Look**: a low harvest moon and light the colour of straw. A blue sky over yellow stubble made a lawn of it, so the sky is grey here. Blood is as dark as it is on straw (`blood`, `bloodK` in the mood).
+- **Rooms**, each with one great thing: headland (the harvest gate), couples (scarecrows hand in hand), maypole (seven of them dance), threshing, traces (the grey horse of cloth), hooks (the scythe gallows), rooks, lastload, barn, rickyard, burning (a king of straw on fire), wedding (altar, guests, the Eye in the stubble).
+- **Only here**: what falls into the stubble alight sets it on fire, and the fire walks with the wind, against both sides.
+- **Foes, ten, in no other land**: Hired Man (hangs on his pole among the others until you have gone past), Sheaf Binder, Crow Coat, Rook Nurse, Plough Ghoul, Gleaner, Reaping Wheel, Straw Hound, Walking Rick, Turnip Jack.
+- **Guardian, the Scarecrow Wedding**: groom, bride and parson, three bodies with one life. They come one after the other, then all three, and at the end one is left with the straw of the others in him.
 
-## What was found out
-
-- Free bodies in bm not used yet: `goblin_red_*`, `goblin_green_3`, `goblin_green_armored_1/2`, `kobold_3`, `kobold_armored_2/3`, `dawn_dune` (fox-man), `goatman_*`, `gut_cook`, `legend_grubnash`, `legend_gravewarden`, `legend_rothgar`, `dawn_roadpox`, `dawn_sinker`, `dawn_skrat`, `court_keeper` (antlers), `court_kennelmaster`, `court_jarmother`, `plague_giant`, `toll_eater`, `fen_bellmaw`, `sporeback`, `spider_black`, `werebat`, `worm_1`, `lamplighter`, `dawn_jack`. Never `zombie_boy`, `zombie_girl`.
-- Their rest poses differ (arms out, arms down): pose them by direction, `('to', x, y, z)`, not by angle.
-- The first game's thorn wood: `velscour/src/data/biomes.js` line 121; `biomerooms.js` lines 99 and 185 (Barrow Graves, Barrow King's Tomb, Bramble Grove, Wolf Den, Druid Circle).
-- `area_shot.js` does not wait for a kit's late models: rooms look empty in its pictures. Pictures of rooms are to be taken from the game with `?whole`.
-- Four-legged foes: bones by `tools/pets/bones.py`, motion as a `Quad` in `src/anim/wilds.js`, registered in `creatures.js`. Crowfield's beasts can go the same way.
-- Blades of grass whose front and back share corners come out black: their normals cancel. `Heap.add` in `wildbook.py` gives each blade a back of its own.
-- Run `resheet.py` on every new body before the sheets are made: a phone draws foes at the third level, and plain thinning tore ears, straps and spears off (27 % of the sapper's skin, 21 % of the wolf's). Then `relief.py --add`.
-- A guardian whose life fits level 5 falls in half a minute at the end of a whole walk, because the hero has grown to 14 by then.
-- `beasts.js` lends its pieces to `src/anim/wilds.js` by the list `MAKE`. When a name in it is changed, git sees no conflict and `syntax.mjs` says nothing, but the game does not start: `pets.mjs` and one walk on the moor find it.

@@ -2,7 +2,7 @@
 from altarwords import *
 from wear import shoe
 BOOK = {}
-def make(f): BOOK[f.__name__] = f; return f
+def make(f): BOOK[f.__name__] = worded(f); return f
 WALL = dict(sat=.62, light=1.16, grit=.55, blood=.10, S=1024, out=1024, two=0, keeps=(.60, .28))
 POST = {**WALL, 'S': 1024, 'out': 512}
 ITEM = {**WALL, 'S': 1024, 'out': 512, 'scale': .8, 'keeps': (.5, .22)}

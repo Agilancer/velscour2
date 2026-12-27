@@ -13,7 +13,7 @@ def right(T):
         w = np.unique(np.round(V, 5), axis=0, return_inverse=True)[1].ravel()[F]; e = np.sort(np.concatenate([w[:, [0, 1]], w[:, [1, 2]], w[:, [2, 0]]]), 1); e = e[e[:, 0] != e[:, 1]]; n = np.unique(e, axis=0, return_counts=True)[1]
         if (n > 1).mean() > .98: p['F'] = F[:, ::-1]
     return T
-def make(f): BOOK[f.__name__] = lambda: right(f()); return f
+def make(f): BOOK[f.__name__] = worded(lambda: right(f())); return f
 def limbs(T, **B):
     """Bones a man does not have. name=(whose child, where, where it ends)."""
     T.r.setdefault('more', {}).update({b: (k, tuple(float(x) for x in p), tuple(float(x) for x in e)) for b, (k, p, e) in B.items()})
@@ -22,7 +22,7 @@ def two(v, a, b, h):
     k = np.clip(h, 0, 1); k = k * k * (3 - 2 * k); return np.column_stack([1 - k, k])
 
 
-def leaf(T, c, th, a, b, dish, on_, sgn=1, n=13, l=.115, inside='palate', outside='wool', nu=20, nv=8, thick=.034, spine=6, root=(.0, .30), seed=1, lip=.021, stuff='molar'):
+def leaf(T, c, th, a, b, dish, on_, sgn=1, n=13, l=.115, inside='palate', outside='mustard', nu=20, nv=8, thick=.034, spine=6, root=(.0, .30), seed=1, lip=.021, stuff='molar'):
     """One half of a mantrap: c the middle of its hinge, th how far it is turned from upright to ahead (degrees), a half its width, b its height, dish how hollow. on_: 'parent+itself'. A palate inside, inside out what he had on; teeth round the rim that stand at right angles to it."""
     g = T.g; t = math.radians(th); X = V3(1, 0, 0); U = V3(0, math.cos(t), math.sin(t)); N = V3(0, -math.sin(t), math.cos(t)) * sgn; c = np.array(c, float); bend = lambda V: two(V, 0, 0, (np.asarray(V - c) @ U / b - root[0]) / (root[1] - root[0])); own = on_.split('+')[1]; I, O, Q = [], [], []
     H = lambda f: (math.cos(f) ** .72) * (1 + .035 * math.sin(f * 9 + seed)); at_ = lambda f, y: c + X * a * math.sin(f) * (1 + .10 * math.sin(y * math.pi) * math.cos(f)) + U * b * H(f) * y - N * dish * math.cos(f) ** .6 * math.sin(math.pi * (.10 + .74 * y))
@@ -53,7 +53,7 @@ def tooth_pilgrim():
     T = Thing('tooth_pilgrim', 301, body=1, sat=.52, light=1.16, blood=.14, height=2.02); g = T.g; at = T.at = joints(1.84, .96, 1.10, .96, .62, .20, .95, .05); k = at['neck'][1] / 1.56; ch = at['chest']; mid = (at['armL'] + at['armR']) / 2; c0 = mid + V3(0, .010, -.120); c1 = mid + V3(0, -.030, .120)
     limbs(T, trapa=('chest', c0, c0 + V3(0, .5, -.25)), trapb=('chest', c1, c1 + V3(0, -.35, .2)))
     q = man(T, at, .98, .95, .82, .86, hump=.35, tris=3300, stuff='ochre', head=dict(mouth=.8, nose=.9, eyes=0, gaunt=1, ears=(1, 0), brow=1.15, jaw=1.05, up=.055, ahead=.03), hands=dict(curl=.42, splay=.16, claw=.3, long=1.18), feet=None, claws=.022, seed=4)
-    v, f = robe(T, at, 'wool', (.034, .034, .052), (.076, .072, .100), 5, tris=(1900, 1900), long=.80, flare=2.15, torn=.45, front=(.02, .02, .10))
+    v, f = robe(T, at, 'mustard', (.034, .034, .052), (.076, .072, .100), 5, tris=(1900, 1900), long=.80, flare=2.15, torn=.45, front=(.02, .02, .10))
     [shoe(T, at, s, 'hide', tall=.12, r=.050, tris=420, open_=s == 'L', seed=i) for i, s in enumerate('LR')]; q.p and teeth(T, q.p, q.head[1], .8, stuff='molar', gone_=.35)
     leaf(T, c0, -22, .350, .64, .19, 'chest+trapa', 1, 13, .160, seed=2, thick=.060, lip=.032); leaf(T, c1, 153, .315, .43, .045, 'chest+trapb', -1, 11, .125, spine=0, seed=6, root=(0, .22), thick=.045, lip=.028)
     ring = np.array([mid + V3(math.sin(a) * .345 * (1 + .05 * math.cos(2 * a)), -.010 - .060 * max(0, math.cos(a)) ** 1.5 + .012 * math.sin(5 * a), math.cos(a) * .135 - .015) for a in np.linspace(0, TAU, 25)]); T.add(tube(ring, [.026 + .024 * (.5 - .5 * math.cos(a)) + .007 * math.sin(7 * a) for a in np.linspace(0, TAU, 25)], 8, shape=lambda a, i: 1 + .15 * math.sin(i * 1.7) + .10 * math.cos(3 * a + i * .7)), 'lip', bone='chest'); ask = on(v, f)                      # the hinge goes all round his neck, and holds on to him by its strings
@@ -220,7 +220,7 @@ def stitched_deacon():
         if n == 2: beard(T, p, hk, l=.10, jaw=1.15, mouth=1., seed=8)
         if n == 3: coif(T, p, hk, seed=9, crown=.96, out=.013)
         [T.spot(p(s_ * .030, -.002, .085), .020 * hk, (.095, .058, .052), .7, .5) for s_ in (-1, 1)]; [(T.spot(a['hand' + s_] + (a['hand' + s_] - a['fore' + s_]) * .22, .085, (.150, .128, .115), .55, .6), T.spot(a['fore' + s_], .06, (.24, .11, .08), .4, .6)) for s_ in 'LR']
-        v, f = garb(T, a, ('verdigris', 'sable', 'linen')[n - 1], trunk=[(.048, .050, .066), (.054, .056, .074), (.066, .110, .124)][n - 1], arms=[(.088, .104, .150), (.090, .104, .140), (.100, .112, .135)][n - 1], folds=.016, tris=(1300, 1150, 1150)[n - 1], seed=50 + n, hollow=.085, wall=.017, rest=((.42, .34, .30)[n - 1], 1.), cell=.0085, wide=w * .95, deep=1.08, extra=lambda C, q_: [C.cap(a['fore' + s_] + [0, -.02, 0], a['fore' + s_] + (a['hand' + s_] - a['fore' + s_]) * (.42, .34, .30)[n - 1] * .80 - [0, .045, 0], .085, .115, .04, bone='fore' + s_) for s_ in 'LR'])
+        v, f = garb(T, a, ('russet', 'verdigris', 'linen')[n - 1], trunk=[(.048, .050, .066), (.054, .056, .074), (.066, .110, .124)][n - 1], arms=[(.088, .104, .150), (.090, .104, .140), (.100, .112, .135)][n - 1], folds=.016, tris=(1300, 1150, 1150)[n - 1], seed=50 + n, hollow=.085, wall=.017, rest=((.42, .34, .30)[n - 1], 1.), cell=.0085, wide=w * .95, deep=1.08, extra=lambda C, q_: [C.cap(a['fore' + s_] + [0, -.02, 0], a['fore' + s_] + (a['hand' + s_] - a['fore' + s_]) * (.42, .34, .30)[n - 1] * .80 - [0, .045, 0], .085, .115, .04, bone='fore' + s_) for s_ in 'LR'])
         bv, bf = bare(T, v, f)
         for s_ in (-1, 1): X = [q(s_ * .085 , 1.50, -.02), q(s_ * .088, 1.44, .12), q(s_ * .085, 1.32, .20), q(s_ * .080, 1.16, .20), q(s_ * .080, 1.0, .20)]; band(T, bv, bf, X, .058 * k, .005, ('linen', 'linen', 'madder')[n - 1], 'chest', .009, k=3)
         go = lodged(T, i0, s0, {1: {'hips': 'chest', 'spine': 'chest', '': 'chest', **{b + s_: b + s_ for b in ('clav', 'arm', 'fore', 'hand') for s_ in 'LR'}, 'neck': 'neck', 'head': 'head'}, **{m_: {'': b_, 'neck': f'h{m_}', 'head': f'h{m_}', **{o_ + s_: f'{e_}{m_}{s_}' for o_, e_ in (('arm', 'a'), ('fore', 'e'), ('hand', 'w')) for s_ in 'LR'}} for m_, b_ in ((2, 'spine'), (3, 'hips'))}}[n], (x, y - a['hips'][1], z), yaw, a['hips'], (2, -3, 1.5)[n - 1])

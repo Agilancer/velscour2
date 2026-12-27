@@ -8,7 +8,9 @@ export const land = {
   mood: { moon: '#e6ecf8', moonK: 4.2, dir: [.30, .88, .24], sky: '#8493ae', ground: '#3b4049', hemi: 1.7, env: 1.15, fog: [.036, .044, .060], low: [.058, .068, .088], mist: 1.1, thick: .09, deep: .06, far: 32, exp: 1.22, back: '#05070b', wet: .22, tint: [1.01, 1.0, .99], shade: [.92, .97, 1.08], sat: 1.04, con: 1.14, rim: [.19, .23, .32] },
   air: { hoarfrost: { n: 190, v: [.05, -.17, .04], sway: .45, s: [.010, .024], how: 2, c: [1.0, 1.2, 1.5], a: .8, add: .8, high: 7 } },          // the air itself has frozen, and comes down glinting, in no hurry
   brittle: {
-  v_barr_crate: ['wood', 11, .45, .62, { goods: 'nails' }], v_barr_drums: ['wood', 12, .62, 1.1, { mix: 'flesh', fill: ['flies'] }], v_barr_letters: ['paper', 12, .55, .6, { fill: ['moths'] }], v_barr_marker: ['stone', 7, .22, .75, { along: 'y' }],
+  v_barr_crate: ['wood', 12, .45, .57, { goods: 'nails' }], v_barr_drums: ['wood', 12, .62, 1.1, { mix: 'flesh', fill: ['flies'] }], v_barr_letters: ['paper', 12, .55, .6, { fill: ['moths'] }], v_barr_marker: ['stone', 7, .22, .75, { along: 'y' }],
+  v_barr_bucket: ['wood', 9, .24, .5, { mix: 'flesh', fill: ['flies'] }], v_barr_arms: ['wood', 13, .55, 1.9, { along: 'y', mix: 'iron', goods: 'nails' }], v_barr_stretcher: ['wood', 13, .85, 1.63, { mix: 'flesh', fill: ['flies'] }], v_barr_shot: ['iron', 15, .6, .78, { mix: 'bone', fill: ['bones'] }],
+  v_barr_file: ['ice', 15, .34, 1.9, { along: 'y', mix: 'flesh', rich: [1, .8, 1.6] }],          // whoever has been at attention since November comes apart along the buttons
   },
-  litter: 'v_barr_crate:4 v_barr_letters:2 t_barrel:2.4 v_barr_marker:1.6 v_barr_drums:1.2 h_sacks:2 h_firewood:1.4 t_crate:1',
+  litter: 'v_barr_crate:4 v_barr_letters:2 t_barrel:2.4 v_barr_marker:1.6 v_barr_drums:1.2 v_barr_bucket:2.2 h_sacks:2 h_firewood:1.4 t_crate:1 v_barr_file:.5 v_barr_arms:.4',
 };

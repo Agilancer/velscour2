@@ -76,8 +76,8 @@ def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth
                 m = (V[:, 1] < Hy) & (np.abs(V[:, 0] - hx[0]) < .225); t = np.clip((Hy - V[m, 1]) / (Hy - hy), 0, 1); a = np.arctan2(V[m, 0] - hx[0], V[m, 2] - hx[1]); wd = 1 + t * (.06 + .055 * np.sin(a * 7 + seed)); V[m, 0] = hx[0] + (V[m, 0] - hx[0]) * wd; V[m, 2] = hx[1] + (V[m, 2] - hx[1]) * wd * (1 + .16 * t); V[m, 1] = np.maximum(V[m, 1], hy + .012 * np.sin(a * 5))
         v = T.P[-1]['V']
     if coat:
-        c, u = at['neck'], unit(at['head'] - at['neck']); c = c - u * .035; T.add(tube([c - u * .035, c + u * .015, c + u * .055], [.098, .074, .070], 9, False), legs)
-        if belts: ask = on(v, f); F0 = at['neck'][1] / 1.56; [band(T, v, f, [np.array([s * .125, 1.455 * F0, .20 + at['chest'][2]]), np.array([s * .035, 1.30 * F0, .22 + at['chest'][2]]), np.array([-s * .085, 1.12 * F0, .22 + at['spine'][2]])], w=.050, t=.007, stuff='barr_chalk', off=.006, k=2) for s in (-1, 1)]
+        c, u = at['neck'], unit(at['head'] - at['neck']); c = c - u * .035; T.add(tube([c - u * .010 + Z * .008, c + u * .022 + Z * .006, c + u * .058 + Z * .004], [.076, .070, .067], 9, False), legs)
+        if belts: ask = on(v, f); F0 = at['neck'][1] / 1.56; [band(T, v, f, [np.array([s * .115, 1.50 * F0, .16 + at['chest'][2]]), np.array([s * .075, 1.38 * F0, .24 + at['chest'][2]]), np.array([.0, 1.24 * F0, .24 + at['chest'][2]]), np.array([-s * .070, 1.12 * F0, .24 + at['spine'][2]]), np.array([-s * .130, 1.00 * F0, .20 + at['spine'][2]])], w=.056, t=.008, stuff='barr_chalk', off=.013, k=2) for s in (-1, 1)]
     if boots: [shoe(T, at, q, tris=tris[3], tall=.26, r=.066) for q in 'LR']
     for y in (1.44, 1.24, 1.04) if tris[1] < 600 else (1.44, 1.34, 1.24, 1.14, 1.04):
         for x in (-.055, .055): p, n = on(v, f)(np.array([x, y * at['neck'][1] / 1.56, .4])); button(T, p, n)

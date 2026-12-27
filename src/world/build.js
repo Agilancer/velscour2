@@ -18,6 +18,9 @@ const GLOW = { t_wall_window: ['red', .10, .42, 5], t_brazier: ['warm', .30, .62
   p_watchfire: ['warm', .30, .62, 8], p_cresset: ['warm', .30, .62, 8], p_candle: ['pale', .62, .9, 3], p_cake: ['pale', .66, .92, 2], p_altar: ['red', .18, .5, 4], p_charon: ['green', .06, .3, 5], p_funguslog: ['blue', .06, .32, 4], p_hypha: ['violet', .06, .30, 5], p_sporeheart: ['red', .14, .5, 4], p_broodsac: ['green', .06, .32, 4], p_still: ['green', .06, .3, 5] };
 export const glowGLSL = (g) => (g ? `{ vec3 q = diffuseColor.rgb; float h = ${{ red: 'q.r - max(q.g, q.b) * 1.25', warm: 'min(q.r, q.g * 1.9) - q.b * .7', pale: 'min(q.r, q.g) * 1.1 - max(0., q.b - q.g * .8)', blue: 'q.b - q.r * 1.05', green: 'q.g - max(q.r, q.b) * 1.05', violet: 'min(q.r, q.b) - q.g * 1.1' }[g[0]]}; totalEmissiveRadiance += q / max(.08, max(q.r, max(q.g, q.b))) * smoothstep(${g[1].toFixed(3)}, ${g[2].toFixed(3)}, h) * ${g[3].toFixed(2)} * (.85 + .3 * texture2D(tNoise, vec2(uTime * .6, vW.x * .1 + vW.z * .13)).r); }` : '');
 
+/** One copy of a model that burns where its kind burns: for what is set up by hand (chamber.js). */
+export const glowOf = (mat, m, n, k = 1) => { const g = GLOW[n]; return mat(m, { key: 'lone' + (g || '') + k, emissive: `#include <emissivemap_fragment>\n${glowGLSL(g && [...g.slice(0, 3), g[3] * k])}` }); };
+
 /** Many copies of one model, streamed: only those near the hero are sent to the card. */
 class Herd {
   constructor(name, model, Q, opts = {}) {

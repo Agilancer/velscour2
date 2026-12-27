@@ -9,13 +9,14 @@ from quickthing import blades                                             # fles
 from quickground import ground
 BOOK = {}
 V3 = lambda *p: np.array(p, float)
+P2 = TEX = OWN = ''; one = (1, 1, 1)                                         # the baker reads the next line by itself and knows where these lie
 STUFFS = dict(oak_bark=(TEX + 'bark_3_c.webp', 1.5, (.52, .60, .74), .92, 0), oak_heart=((.235, .165, .105), 1, one, .85, 0), oak_rope=((.46, .385, .265), 1, one, .95, 0), oak_ropedark=((.235, .190, .130), 1, one, .95, 0), oak_shift=(P2 + 'hessian_c.webp', .62, (1.28, 1.20, 1.06), .95, 0), oak_shift2=(P2 + 'hessian_c.webp', .60, (.74, .84, 1.00), .95, 0), oak_dead=((.330, .350, .355), 1, one, .70, 0), oak_dead2=((.300, .270, .230), 1, one, .72, 0), oak_tallow=((1., .70, .34), 1, one, .6, 0), oak_iron=(P2 + 'heavy_rust_c.webp', .8, (.52, .50, .54), .70, .3), oak_wet=(P2 + 'hessian_c.webp', .55, (.46, .54, .60), .62, 0), oak_hair=((.085, .070, .062), 1, one, .85, 0)) if 'TEX' in globals() else {}
 BLACK, GORE_, DRY_, SOIL_ = (.006, .006, .010), (.15, .016, .012), (.075, .016, .012), (.060, .058, .062)
 HEMP, DARKROPE, BLUE, OAKW, PALEOAK = 'rope#a08c66', 'rope#6a5a42', '#38485c', 'beam#4e443a', 'beam#7c705c'
 
 # ------------------------------------------------------------------------------------------------ what lies on the ground
-ground('oak_a', 'grass', '#1c222c #6a624c #a4967a #6a7a92', long=24, tufts=.8, bare=.16, flowers=.10, lie=1, across=3.4)
-ground('oak_b', 'mud', '#262e3a #4c5666 #20303f #8a7c60', tracks=.9, puddles=.45, stones=.12, slick=.7, ruts=.5, across=3.6)
+ground('oak_a', 'grass', '#1b2028 #55585e #b2a688 #7c8ca4', long=24, tufts=.8, bare=.16, flowers=.10, lie=1, across=3.4)
+ground('oak_b', 'mud', '#262e3a #4c5666 #20303f #8a7c60', tracks=.9, puddles=.22, stones=.16, slick=.35, ruts=.8, across=3.6)
 def woven(c, h, E):
     """Hurdles of split willow, thrown down in the mud: the condemned came up the hill lying on these."""
     S_ = c.shape[0]; y, x = np.mgrid[0:S_, 0:S_].astype(np.float32); n1, n2 = E.n(2, 40), E.n(20, 200); q = S_ // 2; out, hh = c.copy() * .42, h * .15
@@ -60,7 +61,7 @@ def oaktrunk(T, names, R=1.12, H=5.0, seed=4, tris=2600, nu=230, nv=210):
     for b, h, k, u in ((1.5, 2.6, .34, .30), (-1.7, 3.1, .30, .26), (2.7, 1.8, .4, .3), (-2.5, 2.4, .36, .28), (1.0, 3.8, .26, .20)): d = (np.angle(np.exp(1j * (a - b))) * R / k) ** 2 + ((y - h) / k) ** 2; r += R * u * np.exp(-d) - R * u * .9 * np.exp(-d * 7)
     mid = .06 * np.sin(y * 2.2); wd = np.interp(y, [.55, .9, 1.5, 2.1, 2.55, 2.8, 3.05, 3.3], [.08, .40, .44, .60, .34, .40, .26, .03]); u_ = np.abs(np.angle(np.exp(1j * (a - mid)))) * R / np.maximum(wd, .02); hole = np.exp(-u_ ** 4) * (y > .55) * (y < 3.3); r = r - .72 * hole + .16 * np.exp(-(u_ - 1.32) ** 2 * 7) * np.clip((y - .5) * 3, 0, 1) * (y < 3.5)
     Q = np.column_stack([(np.sin(tw) * 3.2).ravel(), (y * .35).ravel(), (np.cos(tw) * 3.2).ravel()]); bark = -np.abs(nz(Q, 2.2, seed, 2)) * .20 - np.abs(nz(Q * [1, 2.2, 1], 5.5, seed + 9, 2)) * .07; r = r + bark.reshape(r.shape) * (1 - .8 * hole)
-    lean = .10 * np.sin(y * .7); V = np.column_stack([(np.sin(a) * r + lean).ravel(), (y - .10).ravel(), (np.cos(a) * r).ravel()]); i, j = np.meshgrid(np.arange(nv), np.arange(nu), indexing='ij'); p = (i * nu + j).ravel(); s = (i * nu + (j + 1) % nu).ravel(); F = np.vstack([np.column_stack([p, s, p + nu]), np.column_stack([s, s + nu, p + nu])]); m = len(V); V = np.vstack([V, V[-nu:].mean(0) + UP * .25]); F = np.vstack([F, [(nv * nu + k, nv * nu + (k + 1) % nu, m) for k in range(nu)]]); N = normals(V, F); v, f = thin(V, F, tris)
+    r = r * (1 - .62 * np.clip((y - 4.5) / .5, 0, 1) ** 1.6); lean = .10 * np.sin(y * .7); V = np.column_stack([(np.sin(a) * r + lean).ravel(), (y - .10).ravel(), (np.cos(a) * r).ravel()]); i, j = np.meshgrid(np.arange(nv), np.arange(nu), indexing='ij'); p = (i * nu + j).ravel(); s = (i * nu + (j + 1) % nu).ravel(); F = np.vstack([np.column_stack([p, s, p + nu]), np.column_stack([s, s + nu, p + nu])]); m = len(V); V = np.vstack([V, V[-nu:].mean(0) + UP * .25]); F = np.vstack([F, [(nv * nu + k, nv * nu + (k + 1) % nu, m) for k in range(nu)]]); N = normals(V, F); v, f = thin(V, F, tris)
     def hold(P):
         W = np.zeros((len(P), len(names))); y = P[:, 1]; I = [names.index(b) for b in ('hips', 'seg1', 'seg2', 'seg3')]
         for b, c in zip(I, (0., 1.4, 2.9, 4.4)): W[:, b] = np.clip(1 - np.abs(y - c) / 1.5, 0, 1)
@@ -106,7 +107,7 @@ def v_oak_lord():
     # roots that walk down the hill
     for i in range(9): a = i / 9 * TAU + g.uniform(-.2, .2); d = V3(math.sin(a), 0, math.cos(a)); s_ = np.cross(UP, d); l = g.uniform(1.4, 2.5); w = g.uniform(-.6, .6); P = [d * (1.0 + l * u) + s_ * w * math.sin(u * 2.6) + UP * (.34 * (1 - u) ** 2 + .10 * math.sin(u * 5) * (1 - u) - .16 * u ** 2 + .02) for u in np.linspace(0, 1, 6)]; T.add(tube(P, np.array([.36, .28, .21, .16, .11, .04]) * g.uniform(.8, 1.15), 6, shape=lambda x, i: 1 + .14 * math.sin(x * 2 + i)), 'oak_bark', bone='hips')
     # boughs, and what grows on them
-    V, F, _ = lump((1.02, .62, .98), g, (.02, 4.72, 0), .16, 3, 2.4); T.add((V, F, None), 'oak_bark', bone='seg3')
+    V, F, _ = lump((1.16, .60, 1.12), g, (.02, 4.66, 0), .10, 3, 2.4); T.add((V, F, None), 'oak_bark', bone='seg3')
     tipsL = []
     for m, P in enumerate(BOUGH):
         Q = spline([V3(*p) for p in P], 4); n = len(Q); rr = np.interp(np.linspace(0, 1, n), [0, .25, .6, 1], [.50, .36, .21, .07]); W = np.zeros((n, len(names))); nr = 8
@@ -292,7 +293,11 @@ stair('v_oak_stair', 'planks', '#7c705c #5a4e40')
 @thing('v_oak_rope', tris=260, out=256)
 def _(T):
     """One of the four hundred. It comes down from where nobody has ever seen the other end tied."""
-    g = T.g; P = spline([V3(.10, 7.6, -.05), V3(.03, 5.6, .04), V3(-.03, 3.8, 0), V3(0, 2.62, 0)], 3); T.add(tube(P, .026, 5, shape=lambda x, i: 1 + .18 * math.cos(2 * x + i * 1.9)), T.st(HEMP)); [T.add(tube([(0, 2.66 + i * .035, 0), (0, 2.69 + i * .035, 0)], .052, 6), T.st('rope#8a7654')) for i in range(4)]; noose(T, (0, 2.64, 0), .20, T.st(HEMP), .027, 25, None, False, 11, 5); T.add(tube([(.02, 2.66, .03), (.05, 2.48, .06), (.03, 2.40, .07)], [.024, .022, .03], 4), T.st(HEMP))
+    g = T.g; P = spline([V3(.10, 7.6, -.05), V3(.03, 5.6, .04), V3(-.03, 3.8, 0), V3(0, 2.62, 0)], 3); T.add(tube(P, .042, 5, shape=lambda x, i: 1 + .18 * math.cos(2 * x + i * 1.9)), T.st(HEMP)); [T.add(tube([(0, 2.66 + i * .035, 0), (0, 2.69 + i * .035, 0)], .082, 6), T.st('rope#8a7654')) for i in range(4)]; noose(T, (0, 2.64, 0), .30, T.st(HEMP), .044, 25, None, False, 11, 5); T.add(tube([(.02, 2.66, .03), (.05, 2.48, .06), (.03, 2.40, .07)], [.024, .022, .03], 4), T.st(HEMP))
+@thing('v_oak_ropeb', tris=520, out=256)
+def _(T):
+    """And this one is taken."""
+    P = spline([V3(-.12, 7.6, .06), V3(-.03, 5.8, -.04), V3(.02, 4.6, 0), V3(0, 3.62, 0)], 3); T.add(tube(P, .042, 5, shape=lambda x, i: 1 + .18 * math.cos(2 * x + i * 1.9)), T.st(HEMP)); [T.add(tube([(0, 3.58 + i * .06, 0), (0, 3.63 + i * .06, 0)], .078, 6), T.st('rope#8a7654')) for i in range(4)]; hanged(T, (0, 3.02, 0), QS(T, 2), 20, 47, 260, size=1.25)
 @thing('v_oak_hung', tris=420, out=256)
 def _(T):
     """One of them, as he comes down: the oak lets go of whoever it can spare."""

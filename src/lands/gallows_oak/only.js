@@ -1,11 +1,11 @@
 // Only here: the ropes come down. Every now and then one of them has somebody on it. He is set on his feet, he does what he can, and after a dozen breaths he is wanted above again, unless somebody has cut him down.
 // And the tree: it stands on the hilltop from the first moment, one sees it before one has any business with it, and nobody walks through it.
-import { rule } from '../quick.js'; import { M, T } from '../../render/fx.js'; import { THRONE } from './kit.js'; import { strand, dropped } from './foes.js';
-const LORD = 'v_oak_lord', CALM = '#a9d8b4', WARM = '#ffd98a', hyp = Math.hypot, S = Math.sin, C = Math.cos, TAU = Math.PI * 2, KINDS = ['v_oak_neck', 'v_oak_neck', 'v_oak_foot', 'v_oak_sack', 'v_oak_drawn'];
+import * as THREE from 'three'; import { rule } from '../quick.js'; import { M, T } from '../../render/fx.js'; import { THRONE } from './kit.js'; import { strand, dropped } from './foes.js';
+const P = new THREE.Vector3(), IRON = [.20, .17, .16], LORD = 'v_oak_lord', CALM = '#a9d8b4', WARM = '#ffd98a', hyp = Math.hypot, S = Math.sin, C = Math.cos, TAU = Math.PI * 2, KINDS = ['v_oak_neck', 'v_oak_neck', 'v_oak_foot', 'v_oak_sack', 'v_oak_drawn'];
 const ropes = (Part, Clock) => class extends Clock {
-  get D() { return { tell: 2.2, last: 13 }; }
-  shelter() { const { G } = this, h = G.hero; if (h.dead || G.boss?.dead || G.foes.filter((f) => !f.dead && !f.asleep).length > 9) return false; const n = G.boss ? 1 + (G.boss.phase || 0 ? 1 : 0) : 1, P = this.reach(n, 6.5, 3, 2.6); if (!P.length) return false; this.at = P; return undefined; }
-  told() { const { G } = this, h = G.hero, L = KINDS.filter((k) => G.wardrobe.has(k)); this.men = []; for (const p of this.at) { const kind = L[Math.random() * L.length | 0]; if (!kind) continue; const f = G.spawn(kind, p.x, p.z, G.lvl || this.R.lvl, { asleep: false }); f.born = this.tell; f.y = 9; f.lowered = true; f.xp = 0; f.yaw = Math.atan2(h.x - p.x, h.z - p.z); this.hold(f, 9); this.men.push({ f, x: p.x, z: p.z }); this.mark({ type: M.blob, x: p.x, z: p.z, r: .8, y: .06, c: [.012, .010, .014], a: .7, add: 0, life: this.tell, fin: .6, fout: .1 }); this.mark({ type: M.select, x: p.x, z: p.z, r: 1.2, y: .08, c: [2.0, 1.4, .6], a: .8, life: this.tell, fout: .1 }); } }
+  get D() { return { tell: 2.2, last: this.G.boss ? 8 : 13 }; }
+  shelter() { const { G } = this, h = G.hero; if (h.dead || G.boss?.dead || G.foes.filter((f) => !f.dead && !f.asleep).length > 9) return false; const n = 1, P = this.reach(n, 6.5, 3, 2.6); if (!P.length) return false; this.at = P; return undefined; }
+  told() { const { G } = this, h = G.hero, L = KINDS.filter((k) => G.wardrobe.has(k)); this.men = []; this.last = G.boss ? 8 : 13; for (const p of this.at) { const kind = L[Math.random() * L.length | 0]; if (!kind) continue; const f = G.spawn(kind, p.x, p.z, G.lvl || this.R.lvl, { asleep: false }); f.born = this.tell; f.y = 9; f.lowered = true; f.xp = 0; f.yaw = Math.atan2(h.x - p.x, h.z - p.z); this.hold(f, 9); this.men.push({ f, x: p.x, z: p.z }); this.mark({ type: M.blob, x: p.x, z: p.z, r: .8, y: .06, c: [.012, .010, .014], a: .7, add: 0, life: this.tell, fin: .6, fout: .1 }); this.mark({ type: M.select, x: p.x, z: p.z, r: 1.2, y: .08, c: [2.0, 1.4, .6], a: .8, life: this.tell, fout: .1 }); } }
   hold(f, y) { f.y = y; const s = f.body.st; s.x = f.x; s.z = f.z; s.y = y; }
   neck(f) { return f.kind === 'v_oak_foot' ? 4.2 : f.kind === 'v_oak_sack' ? .7 : f.kind === 'v_oak_drawn' ? .8 : 1.75; }
   line(f, from = 14) { strand(this.G, [f.x, from, f.z], [f.x, (f.y || 0) + this.neck(f), f.z]); }
@@ -22,13 +22,17 @@ const ropes = (Part, Clock) => class extends Clock {
 const Base = rule({ ropes: { kind: 'ropes', of: 'hair', every: 23, first: .5, says: ['The ropes are coming down'] } }, { own: { ropes }, says: ['It lets go of the oldest', 'The lowest bough has begun to move'] });
 export class FourHundredRopes extends Base {
   constructor(G) { super(G); const A = G.A; this.x = A.boss.cx - THRONE; this.z = A.boss.cz - THRONE; this.eye = 1; this.body = null; G.briars = this; G.wardrobe.fetch(['v_oak_hung', LORD]).catch(() => {}); this.lamps = []; }
-  update(dt) { super.update(dt); this.tree(dt); }
+  update(dt) { super.update(dt); this.tree(dt); this.hang(); }
+  /** Whoever is of this place hangs on something. One sees it go up from each of them. */
+  hang() { const { G } = this, h = G.hero; if (!h) return; for (const f of G.foes) { if (f.dead || f.asleep && !f.body?.root?.visible || (f.kind !== 'v_oak_neck' && f.kind !== 'v_oak_cage') || f.lowered || hyp(f.x - h.x, f.z - h.z) > 15) continue; const p = f.body.at?.('head', P), cage = f.kind === 'v_oak_cage'; if (!p) continue; strand(G, [f.x + (p.x - f.x) * .4, 14, f.z + (p.z - f.z) * .4], [p.x, p.y + (cage ? .5 : -.05), p.z], cage ? .13 : .10, .03, cage ? IRON : undefined); } }
   tree(dt) {
-    const { G } = this, h = G.hero, B = G.boss, W = G.wardrobe; if (!h) return; if (!this.lamps.length) this.lamps.push(G.stage.lights.add({ x: this.x + .8, y: 2.0, z: this.z + .8, c: [1, .62, .26], p: 20, r: 6.5, flick: .25, halo: .5 }), G.stage.lights.add({ x: this.x + 2.2, y: 3.6, z: this.z + 2.2, c: [1, .80, .52], p: 26, r: 11, flick: .05, halo: 0 }));
+    const { G } = this, h = G.hero, B = G.boss, W = G.wardrobe; if (!h) return; if (!this.lamps.length) this.lamps.push(G.stage.lights.add({ x: this.x + .8, y: 2.0, z: this.z + .8, c: [1, .72, .34], p: 15, r: 5.5, flick: .25, halo: .2 }), G.stage.lights.add({ x: this.x + 2.2, y: 3.6, z: this.z + 2.2, c: [1, .80, .52], p: 26, r: 11, flick: .05, halo: 0 }));
     if (B?.kind === LORD) { B.yaw = Math.PI / 4; B.x = this.x; B.z = this.z; const u = B.body.u; if (u?.uFlash) u.uFlash.value.w = Math.min(.10, u.uFlash.value.w); if (u?.uRimK) u.uRimK.value = Math.min(u.uRimK.value, .5); if (this.body) { W.give(this.body); this.body = null; } this.wall(1.55); if (B.dead && !this.fell) this.falls(B); return; }
     if (B || G.over || !W.has(LORD)) return; this.wall(1.55); const far = hyp(h.x - this.x, h.z - this.z); if (far > 40) { if (this.body) this.body.root.visible = false; return; }
     if (!this.body) { const b = this.body = W.take(LORD, undefined, { lod: 0 }); if (b.u?.uBlood) b.u.uBlood.value = 0; if (b.u?.uRimK) b.u.uRimK.value = .5; Object.assign(b.st, { x: this.x, y: 0, z: this.z, yaw: Math.PI / 4, scale: 1, vx: 0, vz: 0, look: null, still: false }); } this.body.root.visible = true; this.body.update(dt);
   }
+  /** It does not come to anybody: whoever fights from afar has to go as near as his spells reach. */
+  fetch(h) { const B = this.G.boss; if (B?.kind === LORD && !B.dead) { const x = this.x - h.x, z = this.z - h.z, d = hyp(x, z); if (d > (this.nearer ? 7.2 : 8.8)) { this.nearer = true; const q = this.step ||= {}; q.x = h.x + x / d * 1.4; q.z = h.z + z / d * 1.4; if (this.G.nav.ok(q.x, q.z)) return q; } else this.nearer = false; } return super.fetch(h); }
   /** Nobody walks through a trunk. */
   wall(r) { const { G } = this; for (const q of [G.hero, ...G.allies, ...G.foes]) { if (q.dead || q.F?.boss) continue; const x = q.x - this.x, z = q.z - this.z, d = hyp(x, z), m = r + (q.r || .4); if (d < m && d > .01) G.nav.move(q, x / d * (m - d), z / d * (m - d)); } }
   /** When it is over it lets go of all of them. */

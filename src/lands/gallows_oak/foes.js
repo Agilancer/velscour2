@@ -3,7 +3,7 @@ import { acts, foes, voices } from '../quick.js'; import { M, B, T } from '../..
 import { people } from '../../anim/quickfolk.js'; import { beasts as quick, crawler, worm, ghost, rooted, Drift, Stalk } from '../../anim/quickbeasts.js'; import { MAKE } from '../../anim/beasts.js';
 const { K } = MAKE, S = Math.sin, C = Math.cos, TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), HEMP = [.56, .46, .30], HEMPD = [.24, .19, .12], RED = [[.30, .012, .010], [.20, .010, .010], [.38, .030, .022]];
 /** A rope for one moment: from here to there. */
-export const strand = (G, a, b, w = .10, life = .03) => G.fx.b.add({ type: B.thread, a, b, w, c: HEMP, add: .04, life });
+export const strand = (G, a, b, w = .10, life = .03, c = HEMP) => G.fx.b.add({ type: B.thread, a, b, w, c, add: .04, life });
 /** Somebody comes down out of the crown, and does not get up. */
 export const dropped = (G, x, z, sec, then) => {
   const m = G.prop('v_oak_hung'), y0 = 8.5, yaw = rnd(0, TAU); if (m) { m.rotation.set(0, yaw, 0); m.scale.setScalar(1); m.position.set(x, y0, z); }
@@ -13,9 +13,9 @@ export const dropped = (G, x, z, sec, then) => {
   });
 };
 export const DEEDS = acts({
-  oak_noose: { shape: 'hook', of: 'hair', l: 6.8, w: .42, gap: .25, tell: .95, dmg: .8, slow: 30, c: [.70, .57, .36], d: [.26, .20, .12], edge: [2.4, 1.5, .55] },                    // he takes the rope from his own neck and throws it
+  oak_noose: { shape: 'hook', of: 'hair', l: 6.8, w: .42, gap: .25, tell: .95, dmg: .8, slow: 30, c: [.70, .57, .36], d: [.26, .20, .12], edge: [2.4, 1.5, .55], rest: 9 },                    // he takes the rope from his own neck and throws it
   oak_swing: { shape: 'dash', of: 'blood', l: 8.5, w: 1.0, v: 11.5, tell: .9, dmg: 1.05, bleed: 1, end: 'back', again: .55, clip: 'swing', stains: 2 },                                           // through you, and back through you: it is a pendulum
-  oak_irons: { shape: 'round', of: 'iron', r: 4.0, hole: 1.55, tell: 1.15, dmg: 1.2, knock: 7, quake: .35, c: [.42, .33, .28], d: [.12, .09, .08] },                                       // he spins in his irons; whoever hugs the cage is not hit by it
+  oak_irons: { shape: 'round', of: 'iron', r: 4.0, hole: 1.55, tell: 1.15, dmg: 1.0, knock: 7, quake: .35, c: [.42, .33, .28], d: [.12, .09, .08] },                                       // he spins in his irons; whoever hugs the cage is not hit by it
   oak_pond: { shape: 'leap', of: 'water', r: 1.45, l: 5.2, high: 1.1, tell: .8, dmg: .9, slow: 45, end: 'pool', stay: 3.2 },                                                              // the pond is still in the sack with him
   oak_laugh: { shape: 'cone', of: 'teeth', r: 5.4, tell: 1.0, dmg: .85, weaken: 20, dur: .8 },                                                                                         // he laughs his teeth at you
   oak_reach: { shape: 'path', of: 'roots', l: 15, w: .85, v: 8.5, bend: 1.6, stay: 2.6, tell: 1.2, dmg: 1.1, slow: 40, range: [0, 26], rest: 6.5, clip: 'reach', c: [.30, .25, .20], d: [.10, .085, .07] },          // a root under the hill, and it knows where you are
@@ -38,12 +38,12 @@ export const DEEDS = acts({
 export const FOES = foes({
   v_oak_neck: { name: 'Hanged by the Neck', role: 'grunt', acts: ['oak_noose'], voice: 'oak_neck', hits: ['atk', 'atk2'] },
   v_oak_foot: { name: 'Hanged by the Heel', role: 'runner', acts: ['oak_swing'], voice: 'oak_foot', life: 1.15, r: .5, blood: 1.6, pace: .92 },
-  v_oak_cage: { name: 'Hanged in Irons', role: 'heavy', acts: ['oak_irons'], voice: 'oak_cage', r: .68, pace: 1.05, blood: .6 },
+  v_oak_cage: { name: 'Hanged in Irons', role: 'heavy', acts: ['oak_irons'], voice: 'oak_cage', r: .68, pace: .95, blood: .6, life: .85, blow: .85 },
   v_oak_sack: { name: 'Drowned in a Sack', role: 'swarm', acts: ['oak_pond'], voice: 'oak_sack', r: .48, pace: .62, life: 1.35, blood: 1 },
-  v_oak_drawn: { name: 'Drawn, and Laughing', role: 'caster', acts: ['oak_laugh'], voice: 'oak_drawn', r: .62, life: 1.25, blood: 1.4 },
-  v_oak_lord: { name: 'The Gallows Oak', title: 'Four hundred ropes, and no empty ones', role: 'guardian', acts: ['oak_reach', 'oak_lift', 'oak_shed', 'oak_bough'], stages: [0, 0, 1, 2], hits: ['atk'], speed: 0, rooted: 1, heavy: 99, tall: 1, r: 1.75, voice: 'oak_lord', stands: 56 },
+  v_oak_drawn: { name: 'Drawn, and Laughing', role: 'caster', acts: ['oak_laugh'], voice: 'oak_drawn', r: .62, life: 1.15, blow: .85, blood: 1.4 },
+  v_oak_lord: { name: 'The Gallows Oak', title: 'Four hundred ropes, and no empty ones', role: 'guardian', acts: ['oak_reach', 'oak_lift', 'oak_shed', 'oak_bough'], stages: [0, 0, 1, 2], hits: ['atk'], speed: 0, rooted: 1, heavy: 99, tall: 1, r: 1.75, glow: ['fire', .3], voice: 'oak_lord', stands: 45 },
 }, DEEDS);
-for (const d of FOES.v_oak_lord.do) if (d.strike?.[0] === 'oak_lift') Object.assign(d, { range: [0, 26], cd: 9, clip: 'lift' }); else if (d.strike?.[0] === 'oak_shed') Object.assign(d, { range: [0, 26], cd: 10, clip: 'shed' });
+for (const d of FOES.v_oak_lord.do) if (d.strike?.[0] === 'oak_lift') Object.assign(d, { range: [0, 26], cd: 13, clip: 'lift' }); else if (d.strike?.[0] === 'oak_shed') Object.assign(d, { range: [0, 26], cd: 10, clip: 'shed' });
 FOES.v_oak_lord.speed = 0;
 
 // ------------------------------------------------------------------------------------------------ who hangs by one foot: a pendulum, whatever it does
@@ -85,7 +85,7 @@ const tree = (o) => (name) => {
     rise: K([[0, L(-9, 0, 0)], [.5, L(12, 0, 2.0, { jaw: 44, bow: [-2, 0, 0] }), 'o'], [1.2, L(14, 6, 2.6, { jaw: 50, bow: [-2, 0, 1] })], [1.8, L(4, -4, .6, { jaw: 20 })], [2.4, {}]], { full: true, ev: [[.3, 'crack'], [.5, 'scream'], [1.0, 'thud']] }), dieB: dead(3.6), dieF: dead(3.8), dieS: dead(3.4) } };
 };
 export const moves = people({
-  v_oak_neck: { gait: 'puppet', idle: 'slack', atk: 'claw', atk2: 'lash', cast: 'throw', weight: 0, feel: 'loose', skirt: 1, hurts: 'whip', die: 'knees', rise: 'claw' },
+  v_oak_neck: { gait: 'puppet', idle: 'slack', atk: 'claw', atk2: 'lash', cast: 'throw', weight: 0, feel: 'loose', skirt: 1, hurts: 'whip', die: 'knees', rise: 'claw', add: { spine: [-6, 0, 3], chest: [-10, 0, 0], neck: [-22, 0, 4], head: [-16, 0, 0] } },
   v_oak_cage: { gait: 'lurch', idle: 'heavy', L: 'flail', atk: 'sweep', atk2: 'headlong', cast: 'clap', weight: 2, feel: 'iron', hurts: 'stiff', rise: 'heave', die: 'slow' },
 }, quick({ v_oak_foot: hung({}), v_oak_sack: worm({ like: 'leech', temper: 'heavy', atk: 'strike', atk2: 'crush', cast: 'rattle' }), v_oak_drawn: crawler({ temper: 'mad', atk: 'bite', atk2: 'slam', cast: 'spit', speed: 3.0 }), v_oak_lord: tree({}) }));
 export const VOICES = voices({ oak_neck: 'man hollow high rough breath slow', oak_foot: 'man shrill wet loud blood', oak_cage: 'man deep hollow metal chain slow', oak_sack: 'toad wet soft low water', oak_drawn: 'crone shrill quick loud teeth', oak_lord: { kind: 'choir', pitch: .55, slow: 1.5, loud: 1.2, with: ['wood', 'breath', 'wind'] } });

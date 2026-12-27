@@ -227,6 +227,23 @@ What stands there: three trunks (a tally cut in one, two that grew together, one
 
 **Left out, for the critics' pass**: the birch sisters, the owl keeper and the sap boar of its card; the hunt of the wolves in a crescent; an owl that turns its head. **Known to be wrong**: the tops of the trunks go out in dots, and against a pale floor one sees the dots; the antlered dead sink into the leaves on a phone, and the light in the skull they carry hardly shows in play; in the middle of a fight auto-play still steps out of what is about to land, and is heard for it, about every third time; the listener's ring is bluer than its voice. *No critic has seen this place.*
 
+## The Gallows Oak: four hundred ropes
+
+*One tree, four hundred ropes, no empty ones.* A bare hill under combed hemp, and the hour before a hanging; it has been that hour for a long time. No trees but one: gibbets, wheels and irons where trees would stand, ruts of blue mud, and hurdles of split willow on which people were drawn up here. The ropes begin a long way from the tree. They come down out of the dark, and nobody has seen the other end of one. On the hilltop stands the oak itself, and one sees it before one has any business with it. **Only here: the ropes come down.** Now and then one of them has somebody on it. He is set on his feet and does what he can, and after a dozen breaths he is wanted above again. Whoever is cut down before that stays down, and it does one good (18 of the hundred more damage for nine seconds).
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Hanged by the Neck** `v_oak_neck` | His neck is as long as an arm by now. He wears the shift they give one for it. | crowd | Takes the **noose** from his own neck and throws it, and draws you in. | Like a puppet whose strings somebody holds who is not looking. |
+| **Hanged by the Heel** `v_oak_foot` | They say it takes three days. He has found that out to be wrong. | hunter | A pendulum: **through you, and back through you**. | He never touches the ground. All of him swings from one ankle. |
+| **Hanged in Irons** `v_oak_cage` | They forged the cage to his measure, and then he grew. | heavy | **Spins in his irons.** Whoever stands close enough to hug him is not hit. | Lurching, and one hears it. |
+| **Drowned in a Sack** `v_oak_sack` | Sewn in, with what was left of the pond. | crowd | Throws itself down, and **the pond is where it lands**. | Like a leech. |
+| **Drawn, and Laughing** `v_oak_drawn` | By four horses. It came out as eight limbs and a joke he alone knows. | caster | **Laughs his teeth** at you. | On all his hands, belly up, the face the wrong way round. |
+| **The Gallows Oak** `v_oak_lord` | *Four hundred ropes, and no empty ones.* What was hung on it has gone into the wood. The hollow is a mouth by now. | guardian | A **root** under the hill that knows where you are. A **rope** that lifts you among the others for two breaths, and there is one place left. From two thirds on it **lets go of the oldest**. In the last third the **lowest bough** goes over the whole hilltop, once. | It has never taken a step. |
+
+What stands there: the beam over the way up, where one is measured in passing, the triple tree with room for twenty-four, the ropewalk that went on when the hemp ran out, the ducking stool, everybody's boots in one heap, roots as high as a gate, and hands of glory for light. The steps are planks on pegs, up which one was led.
+
+**Left out, for the critics' pass**: the hangman and his ladder; those who hang by the wrists; crows that get up when somebody comes; a last rope that is made to one's own measure. **Known to be wrong**: the ropes that hang over the way come out of the plain dark and swing all in one time; seen from above the man in irons is a dark ball, and the one in the sack a pale heap, until they move; on the phone the crown of the oak lies behind the bar of the guardian; what hangs on the oak itself does not swing. *No critic has seen this place.*
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

@@ -211,7 +211,7 @@ def body(name, d, r):
 
 
 def creature(name, d, r):
-    """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by."""
+    """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by. Recipe: S, how big its sheet goes into the game (768 for a foe of a quick place), and web, how finely it is packed (82); stuffs, colours mixed on the spot: {name: (picture, a stuff whose picture it takes, or a colour, metres to a tile, tint, roughness, metal)}."""
     S = 1024; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
     kid = {b: next((c for c in bn if kin[c] == b), None) for b in bn}
     for i in range(int(d['n'])):
@@ -227,13 +227,13 @@ def creature(name, d, r):
         if q in 'LR' and b[:-1] in ('clav', 'arm', 'fore', 'hand', 'paw'): return 'arm' + q
         if q in 'LR' and b[:-1] in ('thigh', 'shin', 'hock', 'foot'): return 'leg' + q
         return 'head' if b[:3] in ('hea', 'jaw', 'ear') or b == 'neck2' else 'torso'
-    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
+    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, int(q.get('S', S))); T = {k: (im, min(w, q.get('web', 99))) for k, (im, w) in T.items()}; F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
     I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 
 def job(f, out=None):
     if out: FG.OUT = out
-    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); n = os.path.basename(f)[:-4]; return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
+    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); n = os.path.basename(f)[:-4]; STUFF.update({k: (STUFF[v[0]][0] if isinstance(v[0], str) and v[0] in STUFF else v[0], *v[1:]) for k, v in r.get('stuffs', {}).items()}); return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
 if __name__ == '__main__':
     a = sys.argv[1:]; J = 4; out = None
     for k in ('--out', '--jobs'):

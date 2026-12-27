@@ -1,0 +1,207 @@
+"""The Abandoned Barracks: what the garrison was housed in, what it was kept in order with, and what it has done with the time. (atelier.py has the words, flesh.py and wear.py the bodies.)
+Everything here is straight, numbered, whitewashed once a year, and edged with hoar frost (land=('hoar', how much))."""
+from atelier import *
+from folk import joints
+from flesh import *
+from wear import *
+BOOK = {}
+def make(f): BOOK[f.__name__] = f; return f
+FROST = ('hoar', .16); Z = np.array([0, 0, 1.]); INK = (.050, .052, .062); RED = (.16, .030, .024)
+
+
+# ------------------------------------------------------------------------------------------------ words of this land
+def box(T, c, s, stuff, j=.0, rot=(0, 0, 0), tip=0., bone=None):
+    """A squared block with its corners knocked. tip: how much narrower its top is."""
+    g = T.g; V = np.array([(x, y, z) for y in (-.5, .5) for z in (-.5, .5) for x in (-.5, .5)], float); V[4:, [0, 2]] *= 1 - tip; V = V * np.array(s, float) + g.normal(0, 1, (8, 3)) * j; F = [(0, 1, 4), (1, 5, 4), (3, 2, 7), (2, 6, 7), (2, 0, 6), (0, 4, 6), (1, 3, 5), (3, 7, 5), (4, 5, 6), (5, 7, 6), (1, 0, 3), (0, 2, 3)]
+    return T.add((V @ turn(rot).T + np.array(c, float), np.array(F)[:, ::-1], None), stuff, bone=bone)
+def lap(T, x0, x1, y0, y1, z, step=.29, stuff='barr_lime', t=.034, tar=0, gone=(), n=1):
+    """Weatherboards: each lies on the one below it. tar: how many from the bottom are tarred; gone: which have come off, and how far (number, from, to)."""
+    g = T.g; m = max(1, round((y1 - y0) / step)); w = (y1 - y0) / m
+    for i in range(m):
+        y = y0 + w * (i + .5); P = [(x0, x1)]
+        for k, a, b in gone:
+            if k == i: P = [(x0, a), (b, x1)]
+        for a, b in P:
+            if b - a > .12: T.add(board((a, y + g.normal(0, .004), z + .012), (b, y + g.normal(0, .006), z + .012), w * 1.16, t, g, n=(0, .16, n), warp=.005, ragged=.0 if (a, b) == (x0, x1) else .05), 'barr_tar' if i < tar else stuff)
+def slates(T, x0, x1, y0, z0, y1, z1, rows=5, w=.30, gone=.05, t=.016, stuff='barr_slate'):
+    """A pent of slate from its eave (y0, z0) up to (y1, z1): every row lies on the one below, one in twenty has gone."""
+    g = T.g; n = round((x1 - x0) / w); w = (x1 - x0) / n; a, b = np.array([0, y0, z0]), np.array([0, y1, z1]); d = b - a; L = np.linalg.norm(d); d = d / L; up = unit(np.cross(d, [1., 0, 0])); up = up if up[1] > 0 else -up; h = L / rows; V, F, U, o = [], [], [], 0
+    for r in range(rows):
+        for i in range(n + r % 2):
+            if g.uniform() < gone: continue
+            c = x0 + (i + (.5 if r % 2 == 0 else 0)) * w; l, rr = max(x0, c - w * .49), min(x1, c + w * .49)
+            if rr - l < .05: continue
+            p = a + d * (h * r - .02 + g.normal(0, .007)) + up * .030; q = a + d * h * (r + 1.45) + up * .004; e = np.array([1., 0, 0]); s = g.normal(0, .010); v = [p + e * (l + .008), p + e * (rr - .008) + d * s, q + e * (rr - .008), q + e * (l + .008)]; v += [x - up * t for x in v]; V += v; F += [(o + i_, o + j_, o + k_) for i_, j_, k_ in ((0, 1, 2), (0, 2, 3), (4, 5, 1), (4, 1, 0), (5, 6, 2), (5, 2, 1), (7, 4, 0), (7, 0, 3))]; u = g.uniform(0, 3); U += [(l + u, 0), (rr + u, 0), (rr + u, h), (l + u, h)] * 2; o += 8
+    V, F = np.array(V), np.array(F); c = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]); F = F if c @ up > 0 else F[:, ::-1]; return T.add((V, F, np.array(U)), stuff)
+def icicles(T, a, b, n=12, l=.30, r=.020, stuff='barr_ice'):
+    """What the eaves have wept."""
+    g = T.g; a, b = np.array(a, float), np.array(b, float)
+    for x in np.sort(g.uniform(0, 1, n)): p = a + (b - a) * x; L = l * g.uniform(.25, 1.2) ** 1.4; k = r * (.6 + L / l * .5); T.add(tube([p + UP * .02, p - UP * L * .25, p - UP * L * .7, p - UP * L], [k, k * .8, k * .42, .001], 5, shape=lambda a_, i: 1 + .12 * math.cos(2 * a_ + i)), stuff)
+SEG = {'0': [((0, .16), (0, .84)), ((1, .16), (1, .84)), ((.2, 0), (.8, 0)), ((.2, 1), (.8, 1))], '1': [((.5, .05), (.5, 1)), ((.2, .80), (.5, 1))], '2': [((.05, 1), (.8, 1)), ((1, .62), (1, .86)), ((.85, .48), (.12, .1)), ((.05, 0), (1, 0))], '3': [((.05, 1), (.8, 1)), ((1, .62), (1, .86)), ((.35, .52), (.8, .52)), ((1, .15), (1, .42)), ((.05, 0), (.8, 0))], '4': [((.75, 0), (.75, .24)), ((.75, .40), (.75, 1)), ((.62, .95), (.05, .36)), ((.05, .32), (1, .32))], '5': [((.1, 1), (.95, 1)), ((.08, .58), (.08, .90)), ((.2, .55), (.8, .55)), ((1, .14), (1, .44)), ((.05, 0), (.8, 0))], '6': [((.85, 1), (.3, .9)), ((0, .14), (0, .78)), ((.2, .52), (.8, .52)), ((1, .14), (1, .40)), ((.2, 0), (.8, 0))], '7': [((.05, 1), (1, 1)), ((.95, .9), (.4, 0))], '8': [((0, .60), (0, .88)), ((1, .60), (1, .88)), ((0, .12), (0, .42)), ((1, .12), (1, .42)), ((.2, .51), (.8, .51)), ((.2, 0), (.8, 0)), ((.2, 1), (.8, 1))], '9': [((0, .62), (0, .88)), ((1, .20), (1, .88)), ((.2, 1), (.8, 1)), ((.2, .50), (.8, .50)), ((.8, .05), (.25, 0))], '-': [((.1, .5), (.9, .5))]}
+def number(T, s, at, h=.6, col=INK, r=None, x=(1, 0, 0), y=(0, 1, 0), k=.93):
+    """A stencil and a brush. at: the middle; x, y: which way the writing runs, which way is up."""
+    x, y = unit(x), unit(y); w = h * .56; gap = h * .30; r = r or h * .072; L = len(s) * w + (len(s) - 1) * gap
+    for i, ch in enumerate(s):
+        o = np.array(at, float) + x * (i * (w + gap) - L / 2) - y * h / 2
+        for a, b in SEG.get(ch, ()): T.spot(o + x * a[0] * w + y * a[1] * h, r, col, k, .92, o + x * b[0] * w + y * b[1] * h)
+def plinth(T, x0, x1, y1, z, d, n=6, stuff='barr_stone'):
+    g = T.g; e = np.linspace(x0, x1, n + 1); e[1:-1] += g.normal(0, .05, n - 1)
+    for a, b in zip(e[:-1], e[1:]): box(T, ((a + b) / 2, y1 / 2 - .02, z), (b - a - .012, y1 + .04 + g.normal(0, .012), d + g.normal(0, .012)), stuff, .008)
+def lantern(T, c, k=1., pane='barr_pane', post=None):
+    """Four panes, a lid, a ring; a man's whole duty is that it does not go out."""
+    c = np.array(c, float); box(T, c + UP * -.17 * k, (.26 * k, .035 * k, .26 * k), 'barr_iron'); box(T, c, (.175 * k, .30 * k, .175 * k), pane, tip=-.18)
+    for x in (-1, 1):
+        for z in (-1, 1): T.add(tube([c + np.array([x * .100, -.16, z * .100]) * k, c + np.array([x * .122, .16, z * .122]) * k], .013 * k, 4), 'barr_iron')
+    for y in (-.02,): [T.add(tube([c + np.array([a, y, b]) * k, c + np.array([a2, y, b2]) * k], .007 * k, 4), 'barr_iron') for a, b, a2, b2 in ((-.112, .112, .112, .112), (-.112, -.112, .112, -.112), (.112, -.112, .112, .112), (-.112, -.112, -.112, .112))]
+    V, F, U = lathe([(.19, .15), (.175, .175), (.07, .27), (.05, .29), (.055, .34), (.001, .36)], 4); T.add((V @ turn((0, 45, 0)).T * k + c, F, U), 'barr_iron'); a = np.linspace(0, TAU, 11); T.add(tube(np.column_stack([np.cos(a) * .05, .40 + np.sin(a) * .05, a * 0]) * k + c, .009 * k, 5, False), 'barr_iron')
+def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth=.6, gaunt=.8, eyes=.0), drop=1.42, tris=(1100, 900, 500, 260), hang=0., lean=0., hands=True, boots=True, cap=False, stuff='pallor', number_=None, bend=None):
+    """One of the garrison as a thing among things: at attention, arms down his sides. bend(at): what has been done to his joints. Gives back the numbers of his parts, for again()."""
+    n0 = len(T.P); at = joints(1.80, 1., 1.02, 1., drop, lean)
+    for q in 'LR': at['foot' + q] = at['foot' + q] * [.55, 1, 1]; at['shin' + q] = at['shin' + q] * [.78, 1, 1]
+    if hang: at['head'] = at['neck'] + unit([hang, .62, .55]) * .13; [at.__setitem__('foot' + q, at['foot' + q] + np.array([0, -.03, .03])) for q in 'LR']
+    if bend: bend(at)
+    man(T, at, gaunt=.75, head=head, hands=dict(curl=.35) if hands else None, feet=None, tris=tris[0], stuff=stuff, seed=seed, cell=.0075, claws=.0); garb(T, at, legs, legs=(.108, .085, .078), seed=seed + 1, tris=tris[2], cell=.010, folds=.012)
+    v, f = garb(T, at, coat, trunk=(.036, .050, .062), arms=(.082, .072, .062), seed=seed + 2, tris=tris[1], cell=.010, folds=.012, extra=lambda C, q: [C.on('hips'), C.path([q(0, 1.05, .01), q(0, .80, .01), q(0, .62, .02)], [.165, .185, .205], .04) if 0 else C.cap(q(0, 1.02, .0), q(0, .66, .01), .150, .188, .05)])
+    if boots: [shoe(T, at, q, tris=tris[3], tall=.26, r=.066) for q in 'LR']
+    for y in (1.44, 1.34, 1.24, 1.14, 1.04):
+        for x in (-.055, .055): p, n = on(v, f)(np.array([x, y * at['neck'][1] / 1.56, .4])); T.add(lump(.012, T.g, p + n * .004, 0, 1), 'barr_brass')
+    return n0, len(T.P), at
+def move(T, a, b, at=(0, 0, 0), rot=(0, 0, 0), about=(0, 0, 0)):
+    """Takes parts from where they were made to where they belong."""
+    R = turn(rot); c = np.array(about, float)
+    for i in range(a, b):
+        q = T.P[i]; q['V'] = (q['V'] - c) @ R.T + c + np.array(at, float)
+        if q.get('fine') is not None: q['fine'] = ((q['fine'][0] - c) @ R.T + c + np.array(at, float), q['fine'][1] @ R.T)
+        if 'full' in q: q['full'] = ((q['full'][0] - c) @ R.T + c + np.array(at, float), q['full'][1])
+    return R
+
+
+# ------------------------------------------------------------------------------------------------ walls and piers
+def house(T, W=4.62, eave=3.72, top=4.86, base=.52, no='', gone=(), tar=3, x=(None, None), slate=.05, ice=16):
+    """One bay of the long barracks: stone foot, tarred dado, whitewashed boards, an eave of slate. x: the opening that is left free, from and to."""
+    h = W / 2; plinth(T, -h, h, base, -.02, .40); box(T, (0, (base + eave) / 2, -.17), (W - .04, eave - base, .16), 'pit')
+    if x[0] is None: lap(T, -h, h, base, eave, .02, tar=tar, gone=gone)
+    else: lap(T, -h, x[0], base, eave, .02, tar=tar); lap(T, x[1], h, base, eave, .02, tar=tar)
+    for q in (-1, 1): T.beam((q * (h - .07), base - .02, .05), (q * (h - .07), eave + .04, .05), .15, .13, 'barr_lime', bow=.002, nick=.005)
+    T.beam((-h, eave + .04, .06), (h, eave + .04, .06), .15, .16, 'barr_deal', bow=.002, nick=.006)
+    for i in range(5): a = -h + .30 + i * (W - .6) / 4; T.beam((a, eave - .06, .62), (a, eave + .62, -.05), .085, .11, 'barr_deal', bow=.0, nick=.005, seg=.8); T.beam((a, eave - .44, .06), (a, eave - .02, .44), .07, .08, 'barr_deal', bow=0, nick=.004, seg=.9)
+    slates(T, -h, h, eave + .02, .68, top, -.12, 6, gone=slate); T.beam((-h, top + .03, -.14), (h, top + .03, -.14), .17, .13, 'barr_slate', bow=0, nick=.006); box(T, (0, (eave + top) / 2, -.26), (W, top - eave + .1, .10), 'barr_lime'); T.add(tube([(-h, eave - .03, .705), (h, eave - .03, .705)], .055, 7, shape=lambda a, i: 1), 'barr_iron'); icicles(T, (-h + .05, eave - .06, .71), (h - .05, eave - .06, .71), ice, .42, .021)
+    if no: number(T, no, (0, 2.55, .06), .72)
+@make
+def v_barr_wall():
+    """One bay of the long barracks. They are numbered so that nobody can say he did not know where he belonged."""
+    T = Thing('v_barr_wall', 501, sat=.95, light=1.55, blood=.10, land=FROST, S=1024, out=1024, scale=1.7); g = T.g; house(T, no='17', gone=((7, 1.1, 1.75), (4, -1.9, -1.45)))
+    T.add(tube([(-1.62, 3.68, .70), (-1.62, 3.52, .50), (-1.62, 3.30, .12), (-1.62, .30, .11)], .050, 7), 'barr_iron'); [T.coil((-1.62, y, .11), UP, .056, 1, .012, stuff='barr_iron') for y in (3.1, 2.0, .9)]; m, f = meld([lump((.15, .30, .10), g, (-1.62, .12, .22), .15, 2), lump((.26, .10, .22), g, (-1.60, .03, .32), .15, 2), lump((.08, .5, .06), g, (-1.62, .5, .17), .1, 2)], .03, 2, 260, None, lambda V, N: .01 * nz(V, 14, 3)); T.add(m, 'barr_ice', fine=f)          # what ran out of the pipe on the last night it was above freezing
+    for a, b in (((1.35, 1.62, .07), (1.35, 1.25, .07)),): T.spot(a, .10, RED, .8, .5, b)
+    T.add(tube([(1.30, 1.72, .02), (1.30, 1.70, .16), (1.30, 1.78, .18)], .014, 5), 'barr_iron'); return T
+@make
+def v_barr_wall_window():
+    """A window of the quarters. The candle is regulation. So is whoever stands behind it."""
+    T = Thing('v_barr_wall_window', 502, sat=.95, light=1.55, blood=.06, land=FROST, S=1024, out=1024, scale=1.7, glow=((1., .52, .15), .42, 1.15)); g = T.g; w, a, b = .62, 1.28, 3.12; house(T, x=(-w - .10, w + .10)); lap(T, -w - .1, w + .1, .52, a - .08, .02, tar=3); lap(T, -w - .1, w + .1, b + .10, 3.72, .02)
+    box(T, (0, (a + b) / 2, -.055), (w * 2 + .06, b - a + .06, .03), 'barr_pane')
+    for x in (-w - .06, w + .06): T.beam((x, a - .10, .06), (x, b + .10, .06), .12, .12, 'barr_lime', bow=0, nick=.004)
+    T.beam((-w - .16, b + .08, .08), (w + .16, b + .08, .08), .13, .13, 'barr_lime', bow=0, nick=.004); T.beam((-w - .20, a - .08, .13), (w + .20, a - .08, .13), .09, .26, 'barr_lime', bow=0, nick=.004); T.beam((-w, (a + b) / 2, .03), (w, (a + b) / 2, .03), .07, .07, 'barr_lime', bow=0, nick=.003)
+    for x in (-w / 3, w / 3): T.add(board((x, a, .005), (x, b, .005), .040, .03, g, Z, 0, 0), 'barr_lime')
+    for y in (a + (b - a) * .25, a + (b - a) * .75): T.add(board((-w, y, .005), (w, y, .005), .040, .03, g, Z, 0, 0), 'barr_lime')
+    # him: a shako, a head, two shoulders, exactly in the middle
+    n = lathe([(.30, 0), (.30, .55), (.24, .68), (.09, .74), (.075, .80), (.105, .86), (.11, .95), (.10, 1.0), (.115, 1.0), (.105, 1.22), (.001, 1.23)], 12); T.add((n[0] * [1, 1, .06] + np.array([.03, a, -.020]), n[1], n[2]), 'barr_ink')
+    for x, y, r in ((-w, a, .24), (w, a, .20), (-w, b, .16), (w, b, .22), (-w, 2.2, .10), (w, 1.9, .13)): T.spot((x, y, -.04), r, (.60, .68, .78), .92, .9)
+    for q in (-1, 1):                                                       # shutters, regimental, their numbers on them
+        c = q * (w + .52); T.add(board((c - .19, a - .06, .085), (c - .19, b + .06, .085), .36, .035, g, Z, 0, .003), 'barr_blue'); T.add(board((c + .19, a - .06, .085), (c + .19, b + .06, .085), .36, .035, g, Z, 0, .003), 'barr_blue'); [T.add(board((c - .37, y, .115), (c + .37, y, .115), .12, .03, g, Z, 0, 0), 'barr_blue') for y in (a + .2, b - .2)]; [box(T, (c - q * .36, y, .135), (.30, .04, .02), 'barr_iron') for y in (a + .2, b - .2)]; number(T, '4' if q > 0 else '0', (c, 2.2, .11), .42, (.58, .59, .60))
+    icicles(T, (-w - .1, a - .12, .25), (w + .1, a - .12, .25), 8, .22, .014); m, _ = meld([lump((w * .9, .05, .10), g, (0, a - .03, .17), .2, 2)], .025, 2, 120); T.add(m, 'barr_snow'); return T
+@make
+def v_barr_wall_door():
+    """Company door. The bar is on the outside."""
+    T = Thing('v_barr_wall_door', 503, sat=.95, light=1.50, blood=.22, land=FROST, S=1024, out=1024, scale=1.7, glow=((1., .52, .15), .42, 1.6)); g = T.g; w, b = 1.10, 3.02; house(T, x=(-w - .14, w + .14), ice=12); lap(T, -w - .14, w + .14, b + .16, 3.72, .02)
+    for q in (-1, 1):
+        T.beam((q * (w + .10), .0, .08), (q * (w + .10), b + .10, .08), .19, .17, 'barr_deal', bow=0, nick=.006)
+        for i in range(4): x = q * (.14 + i * .265); T.add(board((x, .10, .03), (x, b, .03), .258, .05, g, Z, .01, .003), 'barr_blue')
+        for y in (.55, 1.55, 2.62): T.beam((q * .05, y, .085), (q * (w - .02), y, .085), .17, .05, 'barr_blue', bow=0, nick=.004)
+        T.beam((q * .12, .64, .080), (q * (w - .10), 1.46, .080), .13, .04, 'barr_blue', bow=0, nick=.004); T.beam((q * .12, 1.66, .080), (q * (w - .10), 2.52, .080), .13, .04, 'barr_blue', bow=0, nick=.004)
+        for y in (.75, 2.42): box(T, (q * (w - .32), y, .13), (.62, .075, .022), 'barr_iron', .004); T.add(lump((.05, .06, .05), g, (q * (w - .02), y, .13), .05, 1), 'barr_iron')
+        T.beam((q * .55, 1.18, .10), (q * .55, 1.40, .10), .10, .16, 'barr_iron', bow=0, nick=.003)
+        for y in (1.0, 1.36, .72): T.spot((q * g.uniform(.2, .7), y, .1), .05, RED, .75, .5, (q * g.uniform(.2, .7), y - .28, .1))       # they have knocked
+    T.beam((-w - .22, b + .10, .10), (w + .22, b + .10, .10), .22, .20, 'barr_deal', bow=0, nick=.006); T.beam((-1.02, 1.30, .185), (1.05, 1.27, .185), .15, .10, 'barr_deal', bow=.004, nick=.008); box(T, (0, .05, .42), (2.7, .14, .72), 'barr_stone', .01); box(T, (0, -.02, .78), (3.0, .14, .5), 'barr_stone', .01)
+    box(T, (0, b + .38, .075), (.78, .34, .025), 'barr_brass', .003); number(T, '3', (0, b + .38, .10), .24, INK); T.add(tube([(1.62, 2.72, .05), (1.62, 2.78, .30), (1.62, 2.70, .44)], .018, 6), 'barr_iron'); T.add(tube([(1.62, 2.45, .05), (1.62, 2.72, .28)], .013, 5), 'barr_iron'); lantern(T, (1.62, 2.27, .44), .95); number(T, '30', (-1.72, 2.35, .06), .40); return T
+@make
+def v_barr_post():
+    """The pier between two bays: dressed stone, forty coats of whitewash, a cap of slate."""
+    T = Thing('v_barr_post', 504, sat=.9, light=1.50, blood=.10, land=FROST, scale=1.7, out=1024); g = T.g; box(T, (0, .22, 0), (1.16, .52, 1.16), 'barr_stone', .012); box(T, (0, .54, 0), (1.06, .14, 1.06), 'barr_stone', .008, tip=.10); y = .60
+    for i in range(6): h = .66 + g.normal(0, .02); box(T, (g.normal(0, .006), y + h / 2, g.normal(0, .006)), (.88 + (i % 2) * .035, h - .014, .88 + (i % 2) * .035), 'barr_lime', .009); y += h
+    box(T, (0, y + .05, 0), (1.04, .12, 1.04), 'barr_stone', .008); box(T, (0, y + .16, 0), (1.18, .11, 1.18), 'barr_stone', .010); y += .22
+    for r in range(4):
+        n = len(T.P); slates(T, -.60 + 0, .60, y, .62, y + .70, .06, 4, w=.24, gone=.03) if r == 0 else T.again(a0, a1, rot=(0, 90 * r, 0)); a0, a1 = (n, len(T.P)) if r == 0 else (a0, a1)
+    box(T, (0, y + .34, 0), (1.05, .66, 1.05), 'barr_slate', tip=.86); box(T, (0, y + .74, 0), (.22, .10, .22), 'barr_stone', .004); T.add(lump(.11, g, (0, y + .87, 0), .02, 2), 'barr_stone')
+    for q in (0, 1): d = np.array([math.sin(q * 1.5708), 0, math.cos(q * 1.5708)]); s = np.array([d[2], 0, -d[0]]); c = d * .47 + UP * 3.35; T.add(tube([c + s * .20 + UP * .24, c + s * .05 + UP * .06, c - s * .05 - UP * .06, c - s * .20 - UP * .24], .026, 5), 'barr_iron'); T.add(tube([c - s * .20 + UP * .24, c + s * .20 - UP * .24], .026, 5), 'barr_iron'); T.add(lump(.055, g, c + d * .02, .05, 1), 'barr_iron')
+    a = np.linspace(0, TAU, 13); T.add(tube(np.column_stack([np.cos(a) * .10, 1.50 + np.sin(a) * .10, .49 + a * 0]), .014, 5, False), 'barr_iron'); T.add(tube([(0, 1.62, .42), (0, 1.60, .50)], .02, 5), 'barr_iron'); number(T, '9', (0, 2.45, .46), .46); icicles(T, (-.55, y - .02, .60), (.55, y - .02, .60), 7, .30, .018); icicles(T, (.60, y - .02, -.55), (.60, y - .02, .55), 6, .26, .018); return T
+@make
+def v_barr_post_flue():
+    """The chimney of the guardroom. There is no smoke; there has been no smoke."""
+    T = Thing('v_barr_post_flue', 505, sat=.85, light=1.10, blood=.06, land=FROST, scale=1.7, out=1024); g = T.g; box(T, (0, .25, 0), (1.18, .58, 1.12), 'barr_stone', .014); y = .52
+    for w, d, h in ((1.02, .94, .62), (1.00, .92, .62), (.99, .91, .62)): box(T, (0, y + h / 2, 0), (w, h - .008, d), 'barr_brick', .010); y += h
+    box(T, (0, y + .16, 0), (1.0, .34, .92), 'barr_brick', .008, tip=.22); y += .32
+    for i in range(4): h = .60; box(T, (g.normal(0, .006), y + h / 2, 0), (.76, h - .008, .70), 'barr_brick', .008); y += h
+    for w in (.86, .96, .88): box(T, (0, y + .045, 0), (w, .095, w * .93), 'barr_brick', .006); y += .09
+    for x in (-.19, .19): V, F, U = lathe([(.13, 0), (.145, .06), (.115, .12), (.105, .42), (.135, .46), (.135, .52), (.10, .52), (.09, .30)], 10); T.add((V + [x, y, 0], F, U), 'barr_brick'); T.add(lump((.09, .02, .09), g, (x, y + .36, 0), .1, 1), 'pit')
+    [T.beam((-.41, yy, .37), (.41, yy, .37), .06, .03, 'barr_iron', bow=0, nick=.002) or T.beam((.40, yy, -.37), (.40, yy, .37), .06, .03, 'barr_iron', bow=0, nick=.002) for yy in (3.3, 4.5)]
+    T.beam((-.30, 1.55, .47), (.30, 1.55, .47), .20, .05, 'barr_stone', bow=0); box(T, (0, 1.05, .45), (.46, .72, .06), 'barr_iron', .004); box(T, (.12, 1.05, .485), (.05, .10, .04), 'barr_brass', .002); icicles(T, (-.42, y - .27, .42), (.42, y - .27, .42), 6, .36, .02); m, f = meld([lump((.42, .09, .38), g, (0, y + .02, 0), .2, 2)], .035, 2, 160); T.add(m, 'barr_snow'); return T
+@make
+def v_barr_post_broken():
+    """A pier that a recruit was ordered to straighten."""
+    T = Thing('v_barr_post_broken', 506, sat=.9, light=1.45, blood=.25, land=FROST, scale=1.7); g = T.g; box(T, (0, .22, 0), (1.16, .52, 1.16), 'barr_stone', .014); box(T, (0, .54, 0), (1.06, .14, 1.06), 'barr_stone', .010, tip=.10); y = .60
+    for i in range(3): h = .64; box(T, (g.normal(0, .02), y + h / 2, g.normal(0, .02)), (.88, h - .014, .88), 'barr_lime', .012 + i * .012, (0, i * 1.6, i * .8)); y += h
+    m, f = meld([lump((.40, .22, .36), g, (-.05, y - .02, -.05), .35, 3, 3), lump((.20, .22, .20), g, (-.18, y + .16, -.12), .35, 2, 3)], .035, 1, 420, None, lambda V, N: .02 * nz(V, 12, 3)); T.add(m, 'barr_stone', fine=f)
+    for x, z, s, r in ((.72, .50, .46, 25), (-.62, .80, .36, 60), (.30, .98, .28, 10), (.98, -.10, .32, 40)): box(T, (x, s * .36, z), (s * 1.25, s * .8, s), 'barr_lime' if s > .3 else 'barr_stone', .03, (g.normal(0, 14), r, g.normal(0, 16)))
+    number(T, '1', (0, 1.6, .46), .5); T.spot((.2, 1.1, .45), .16, RED, .8, .5, (.2, .7, .45)); return T
+@make
+def v_barr_chimney():
+    """The roofs of the lower garrison, seen from above. Nobody has lit a fire there since the order came to wait."""
+    T = Thing('v_barr_chimney', 507, sat=.8, light=.95, blood=.0, land=('hoar', .30), scale=2.4, keeps=(.5, .25)); g = T.g; box(T, (0, 2.0, 0), (2.7, 4.0, 1.8), 'barr_lime', .02); y = 4.0
+    for q in (0, 1): n = len(T.P); slates(T, -1.5, 1.5, y - .1, 1.12, y + 1.0, .0, 6, w=.26, gone=.06) if q == 0 else T.again(a0, a1, rot=(0, 180, 0)); a0, a1 = (n, len(T.P)) if q == 0 else (a0, a1)
+    V = np.array([(-1.42, y - .1, 1.0), (-1.42, y - .1, -1.0), (-1.42, y + .92, 0), (1.42, y - .1, 1.0), (1.42, y - .1, -1.0), (1.42, y + .92, 0)]); T.add((V, np.array([(0, 2, 1), (3, 4, 5), (0, 3, 2), (3, 5, 2), (1, 2, 4), (4, 2, 5)]), None), 'barr_lime'); T.beam((-1.5, y + 1.02, 0), (1.5, y + 1.02, 0), .16, .12, 'barr_slate', bow=0)
+    for x, h in ((-.95, 1.6), (.8, 2.2)): box(T, (x, y + h / 2, .1), (.62, h + .6, .50), 'barr_brick', .012); box(T, (x, y + h + .32, .1), (.76, .12, .64), 'barr_brick', .008); [T.add(tube([(x + s, y + h + .36, .1), (x + s, y + h + .80, .1)], [.11, .09], 8, False), 'barr_brick') for s in (-.15, .15)]; m, _ = meld([lump((.36, .08, .30), g, (x, y + h + .38, .1), .2, 2)], .04, 2, 60); T.add(m, 'barr_snow')
+    for x in (-.7, .7): box(T, (x, 3.0, .91), (.5, .8, .04), 'barr_ink')
+    return T
+
+
+# ------------------------------------------------------------------------------------------------ light, and the colours
+@make
+def v_barr_lantern():
+    """A sentry's post: the lantern, the number, the hook for his orders."""
+    T = Thing('v_barr_lantern', 510, sat=.95, light=1.15, blood=.08, land=FROST, glow=((1., .52, .15), .42, 1.7)); g = T.g; box(T, (0, .10, 0), (.62, .34, .62), 'barr_stone', .014, tip=.12); T.beam((0, .05, 0), (0, 2.96, 0), .17, .17, 'barr_deal', bow=.002, nick=.006); T.beam((0, 2.72, 0), (.72, 2.76, 0), .10, .11, 'barr_deal', bow=0, nick=.005, up=Z); T.beam((.04, 2.16, 0), (.52, 2.70, 0), .075, .08, 'barr_deal', bow=0, nick=.004, up=Z); box(T, (0, 3.00, 0), (.27, .08, .27), 'barr_slate', .005, tip=.3)
+    T.add(tube([(.60, 2.72, 0), (.60, 2.62, 0), (.60, 2.565, .0)], .012, 5), 'barr_iron'); lantern(T, (.60, 2.15, 0), 1.05)
+    for y in (1.0, 2.3): box(T, (0, y, 0), (.195, .05, .195), 'barr_iron', .003)
+    T.add(board((-.17, 1.62, .105), (.17, 1.62, .105), .36, .025, g, Z, 0, 0), 'barr_lime'); number(T, '7', (0, 1.62, .12), .24); T.add(tube([(0, 1.36, .08), (0, 1.34, .16), (0, 1.38, .18)], .010, 5), 'barr_iron'); T.add(board((.00, 1.35, .165), (.01, 1.12, .150), .16, .006, g, Z, .02, .004), 'barr_paper'); T.add(board((-.01, 1.35, .158), (-.03, 1.09, .140), .17, .006, g, Z, .02, .004), 'barr_paper'); icicles(T, (.08, 2.68, .05), (.66, 2.71, .05), 5, .20, .012); m, _ = meld([lump((.34, .06, .05), g, (.40, 2.825, 0), .2, 2), lump((.14, .05, .14), g, (0, 3.05, 0), .2, 2)], .02, 2, 120); T.add(m, 'barr_snow'); return T
+@make
+def v_barr_colours():
+    """The regiment's colours: thirty-one skins, each with the number it answered to, sewn as a flag is sewn; and under them, on the yard, at one pace's distance, those who asked when they could go home."""
+    T = Thing('v_barr_colours', 511, sat=.92, light=1.22, blood=.40, land=('hoar', .12), S=1024, out=1024, scale=2.2, keeps=(.55, .28)); g = T.g
+    for i, (w, h) in enumerate(((2.7, .30), (2.0, .30), (1.35, .34))):
+        y = i * .30; s = w / 2
+        for a in range(4): d = turn((0, 90 * a, 0)); c = d @ np.array([.25 * s, y + h / 2 - .02, s * .62]); box(T, c, (s * 1.5, h, s * .74), 'barr_stone', .014, (0, 90 * a, 0))
+    T.add(tube([(0, .6, 0), (0, 3.2, 0), (0, 6.0, 0), (0, 9.15, 0)], [.17, .155, .125, .075], 10), 'barr_lime')
+    for y, r in ((1.0, .185), (1.3, .182), (3.2, .165), (6.05, .135), (6.45, .13), (8.95, .085)): T.add(tube([(0, y - .05, 0), (0, y + .05, 0)], r, 10), 'barr_iron')
+    T.add(lump((.15, .15, .15), g, (0, 9.28, 0), .0, 2), 'barr_brass'); T.add(tube([(0, 9.38, 0), (0, 9.62, 0)], [.03, .004], 6), 'barr_brass')
+    # the yard, and who hangs from it
+    yard = 5.95; T.beam((-2.75, yard, .06), (2.75, yard, .06), .17, .17, 'barr_deal', bow=.0, nick=.008)
+    for q in (-1, 1): T.add(tube([(q * .12, 7.1, .05), (q * 2.35, yard + .08, .06)], .018, 5), 'barr_iron'); T.beam((q * .10, yard - .85, .06), (q * .85, yard - .08, .06), .10, .10, 'barr_deal', bow=0, nick=.006)
+    a, b, at = trooper(T, seed=21, hang=.35, tris=(620, 620, 300, 150), cap=False); top = at['neck'][1] + .05; T.coil((0, top, .01), UP, .075, 3, .015); T.rope([(.05, top + .02, -.05), (.03, top + .3, -.02), (0, top + 1.0, 0)], .016, k=1); T.add(board((-.15, 1.18, .235), (.15, 1.18, .235), .20, .018, g, Z, 0, 0), 'barr_lime'); T.add(tube([(-.13, 1.27, .22), (-.06, top - .04, .10)], .006, 4), 'rope'); T.add(tube([(.13, 1.27, .22), (.06, top - .04, .10)], .006, 4), 'rope'); c = len(T.P); number(T, '6', (0, 1.18, .25), .14, r=.014); drop = yard - .08 - (top + 1.0); move(T, a, c, (-2.35, drop, .06)); T.spots = [[*(np.array(s[:3]) + [-2.35, drop, .06]), *(np.array(s[3:6]) + [-2.35, drop, .06]), *s[6:]] for s in T.spots]
+    for x, r in ((-1.25, 7), (1.25, -5), (2.35, 11)): T.again(a, c, (x + 2.35, 0, 0), (0, r, 0), about=(-2.35, 0, .06))
+    # the flag: rows of skins, stiff with frost, in the shape the last wind gave it
+    nx, ny, w, h = 6, 4, .62, .60; x0, y0 = .16, 8.86; F_ = lambda u, v: np.array([x0 + u * w * (1 - .030 * v), y0 - v * h - .055 * u ** 1.35 - .05 * math.sin(u * 1.7) * v * .25, .05 + (.10 + .075 * u) * math.sin(u * 1.55 + v * .30) + .03 * v * math.cos(u * 2.2)])
+    for j in range(ny):
+        for i in range(nx):
+            if (i, j) in ((5, 3), (4, 3)) : continue
+            m = 3; e = [g.uniform(-.05, .05, 2) for _ in range(4)]; P = np.array([F_(i + u / m, j + v / m) for v in range(m + 1) for u in range(m + 1)]); n = unit(np.cross(P[1] - P[0], P[m + 1] - P[0])); P = P + n * (.012 * ((i + j) % 2) - .006) + g.normal(0, .004, P.shape); f = grid(None, m, m); T.add((P, f, np.array([(u * w / m + i, v * h / m + j) for v in range(m + 1) for u in range(m + 1)])), ('flesh', 'pallor', 'hide', 'pallor', 'flesh')[(i * 2 + j * 3 + (i * j) % 3) % 5])
+            s = 1 if n[2] > 0 else -1; c = F_(i + .5, j + .5); no = str(3 + i * 7 + j * 13); dx = unit(F_(i + .9, j + .5) - F_(i + .1, j + .5)); dy = -unit(F_(i + .5, j + .9) - F_(i + .5, j + .1)); number(T, no, c, .26, (.060, .075, .13), .020, dx, dy, .92)
+    for j in range(ny):                                                     # the thread it is sewn with, and the hem of hands
+        for i in range(nx):
+            if j == 3 and i > 3: continue
+            for t in (.15, .4, .65, .9):
+                for (u, v, du, dv) in ((i + t, j, 0, .05), (i, j + t, .05, 0)):
+                    if (u < .05 and du) or (v < .05 and dv and j == 0): continue
+                    p, q = F_(u - du, v - dv), F_(u + du, v + dv); T.add(tube([p + Z * .016, q + Z * .016], .007, 3, False), 'twine')
+    for (i, j) in ((0, 4), (1, 4), (2, 4), (3, 4), (4, 3), (5, 3), (6, 2), (6, 1), (6, .4)):
+        p = F_(min(i + .3, 6), min(j, 4)); d = np.array([.10, -1, 0]) if j >= 3 else np.array([1., -.35, 0]); L = g.uniform(.22, .42); T.add(tube([p - d * .03, p + d * L * .5 + Z * g.normal(0, .03), p + d * L], [.050, .034, .022], 6, flat=.30), 'flesh'); [T.add(tube([p + d * L * .92, p + d * (L + .07) + np.array([k * .028, -.02, g.normal(0, .012)])], [.010, .006], 4), 'flesh') for k in (-1, 0, 1, 2)]          # sleeves of them, and what was at the end of the sleeves
+    T.rope([(.10, 8.98, .0), (.16, 8.88, .05), (.15, 7.6, .06), (.14, 6.42, .05)], .016, k=1); T.rope([(-.06, 9.0, .06), (-.17, 5.0, .10), (-.18, 1.35, .14)], .013, k=1); T.coil((-.17, 1.5, .12), UP, .05, 4, .013)
+    box(T, (0, 1.12, .52), (.86, .50, .04), 'barr_brass', .003, (-14, 0, 0)); number(T, '31', (0, 1.12, .55), .26, INK); T.spot((0, .92, 0), 1.0, RED, .35, .5); [icicles(T, (q * 2.7, yard - .07, .06), (q * .3, yard - .07, .06), 8, .34, .017) for q in (-1, 1)]; return T

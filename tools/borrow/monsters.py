@@ -5,7 +5,7 @@
 A recipe: f (their model), h (metres), and as needed
 build ({bone: thick or (thick, long)}: every bone's own share; `arm fore hand thigh shin foot clav` mean both sides), lean ({bone: (x, y, z) metres}: moves a joint and what hangs on it)
 add ([(model, bone, (x, y, z) from the joint in metres (or 'grip': held in that hand), turn in degrees, size in metres of its longest side, share of its triangles or None, (from, to) which part of its height or None)]): kitbash. A model without a slash is one of ours, else a path under SISTERS
-hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
+hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, hoar, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
 """
 import io, os, sys
 import numpy as np
@@ -85,7 +85,7 @@ def gather(name, r):
     V, N, UV, F, W, kind = map(np.concatenate, parts); u = np.unique(F); mp = np.full(len(V), -1); mp[u] = np.arange(len(u)); V, N, UV, W, kind, F = V[u], N[u], UV[u], W[u], kind[u], mp[F]; N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9); return V, N, UV, F, W, kind, bn, at, s, sheets, cl
 
 
-SKIN = dict(moss=((.20, .25, .09), .86), frost=((.60, .80, .98), .30), ash=((.30, .28, .27), .95), ember=((.075, .065, .065), .80), wax=((.66, .55, .37), .36), dust=((.55, .49, .39), .97), spore=((.38, .30, .34), .74), web=((.62, .62, .60), .80), mud=((.125, .095, .065), .42))
+SKIN = dict(moss=((.20, .25, .09), .86), frost=((.60, .80, .98), .30), hoar=((.66, .72, .80), .92), ash=((.30, .28, .27), .95), ember=((.075, .065, .065), .80), wax=((.66, .55, .37), .36), dust=((.55, .49, .39), .97), spore=((.38, .30, .34), .74), web=((.62, .62, .60), .80), mud=((.125, .095, .065), .42))
 FLESH = None
 
 
@@ -116,7 +116,7 @@ def coat(V, N, UV, F, W, kind, bn, at, s, sheets, r, size=S):
     # ---- what the land does to a body: it settles on what looks up and creeps along the folds
     if 'land' in r:
         n, amt = r['land']; col, ro = SKIN[n]; col = np.array(col); big = noise(5.5, 41) * 1.1 + noise(17, 42) * .7 + noise(60, 43, 2) * .28; up = Nl[..., 1] * .55 + .1
-        a = {'moss': up + crease * .5, 'frost': up + edge * .5, 'ash': up, 'ember': -.05 + (1 - AO) * .2, 'wax': up * 1.2 + HD * .25, 'dust': up + crease * .7, 'spore': up + crease * .3, 'web': (1 - AO) * 1.2, 'mud': 1.3 - P[..., 1] / (.55 * s)}[n] + big * .85; q = np.quantile(a[m], 1 - amt); w = .32 if n in ('mud', 'ash', 'dust') else .14; k = step(a, q - w * .4, q + w); f = .72 + .28 * np.clip(noise(38, 44, 3) * 2.4, -1, 1) + .10 * np.clip(G, -1, 1)
+        a = {'moss': up + crease * .5, 'frost': up + edge * .5, 'hoar': up * 1.3 + edge * .7, 'ash': up, 'ember': -.05 + (1 - AO) * .2, 'wax': up * 1.2 + HD * .25, 'dust': up + crease * .7, 'spore': up + crease * .3, 'web': (1 - AO) * 1.2, 'mud': 1.3 - P[..., 1] / (.55 * s)}[n] + big * .85; q = np.quantile(a[m], 1 - amt); w = .32 if n in ('mud', 'ash', 'dust') else .14; k = step(a, q - w * .4, q + w); f = .72 + .28 * np.clip(noise(38, 44, 3) * 2.4, -1, 1) + .10 * np.clip(G, -1, 1)
         if n == 'ember': k = k * .92; v = np.abs(noise(7, 51, 2) + noise(19, 52, 2) * .35); v2 = np.abs(noise(16, 53, 2)); line = np.clip(step(.055 - v, 0, .045) + step(.03 - v2, 0, .025) * .6, 0, 1) * k; c = c * (1 - k[..., None] * .8) + col * f[..., None] * k[..., None] * .8; hgt = hgt - line * 2.2 + k * .3; e += line[..., None] * np.array([1., .32, .06]) * (1.1 + .6 * noise(6, 54))[..., None]; c = c * (1 - .4 * line[..., None]) + line[..., None] * np.array([.9, .3, .06]) * .6
         else: q2 = .92 if n in ('frost', 'wax', 'moss') else .8; c = c * (1 - k[..., None] * q2) + np.clip(col * f[..., None] * (.55 + .45 * AO)[..., None], 0, 1) * k[..., None] * q2; hgt = hgt * (1 - k * .6) + k * {'moss': 1.4, 'frost': .9, 'wax': 1.6}.get(n, .4) + k * noise(70, 45, 2) * {'moss': 1.8, 'spore': 1.5, 'frost': .9, 'web': 1.2}.get(n, .5) * 2; M *= 1 - k * .95
         if n == 'wax': d = step(noise(26, 46, 2, (1, .07, 1)) + noise(60, 47, 2, (1, .12, 1)) * .4 - .30 + a * .25, .05, .22) * (1 - k); c = c * (1 - d[..., None] * .8) + col * .92 * d[..., None] * .8; hgt += d * 1.5; k = np.maximum(k, d)

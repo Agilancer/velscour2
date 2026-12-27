@@ -392,6 +392,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 - **Measure before you turn everything.** 697 models "had their normal maps upside down". Measured patch by patch, 494 were right and 206 were not. The tool knows; do not flip by hand.
 - **`part.sh` once, `touch.py` from the raw sheet.** Never cut a body twice. Without the raw sheet `touch.py` takes the painted one, and then must not run twice.
 - **`env.sh` in the same command** as the Python that needs it, or it quietly uses other folders.
+- **A shader may hold sixteen pictures and not one more.** Every floor already uses fourteen, so a land that paints its own (`kit.ground`) may add two. With one too many the whole floor is black on a real card, and a machine that draws with the processor never says so.
 - **The system's `python3` has no scipy.** Use `/opt/bl/venv/bin/python`.
 - **A create at Meshy that ends without an answer is not sent again.** `ledger.json` marks it `unknown`: find out first.
 - **Two materials with the same `key` share a shader.** The second one looks like the first and nobody knows why.

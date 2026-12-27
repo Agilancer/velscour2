@@ -80,6 +80,34 @@ A house of scribes, bricked up by themselves so that what they had written shoul
 | **Bookworm** `book_worm` | Everything that was ever taken out of the books, bound. | hunter | Opens and throws its leaves; every leaf cuts. | A book that goes like a snake, the boards rattling. |
 | **The Saint Beneath the Black Stair** `stair_saint` | *It was told to hold this up for an hour.* | guardian | **Two carriages.** Folded, on its knuckles, the steps on its back level as steps should be: it sweeps the floor and lays a hand on you, and the next eight steps come up out of the ground. Under two thirds it stands up, for the first time, and lets the stair fall, all forty, round and round. At the last third it takes out of its mouth what was put there, and reads it to you, and what it names gets up out of the ink. | Folded it goes on four; the hand goes with the foot of the other side. Upright it does not know how. |
 
+**Where it stands (27 December 2026): playable from end to end, not approved.** The critics have seen it twice (round 17: [artist](critics/round17/sealed_sanctuary_artist.md), [animator](critics/round17/sealed_sanctuary_animator.md), [technical art](critics/round17/sealed_sanctuary_techart.md)). Marks of the second showing, of three critics each:
+
+| | Artist | Animator | Technical art | 8 from all three |
+|---|---|---|---|---|
+| Ink-Faced Hermit | 7.5 | 8 | 8 | no |
+| Six-Quill Scribe | 7.5 | 7.5 | 8 | no |
+| Door Servitor | 7 | 7 | 7 | no |
+| Light-Eater | 8 | 8.5 | 8.5 | yes, but rebuilt since |
+| Seal-Bearer | 7 | 7.5 | 8 | no |
+| Keeper of Tongues | 7.5 | 7.5 | 8 | no |
+| Bookworm | 8 | 8 | 8 | yes |
+| The Saint Beneath the Black Stair | 8 | 7.5 | 7.5 | no |
+| the place itself | 7.5 | not judged | 8 | no |
+
+A mark holds only for the model they saw. Every body but the Bookworm has been rebuilt since, so only his marks still count: **the critics' pass starts with a third showing of the other seven bodies and of the place.**
+
+Changed since the second showing, seen by nobody but the one who did it: wider robes with quiet folds; fists that close round the staff and the seal; rack, cauldron and halo that come off the dead; a servitor who leans on his door instead of standing in it, and whose knock has a blow; dark pools that mirror at a third; no dust within a step of the ink; a stair of worn slate; a cold edge round the copies.
+
+Open:
+- Door Servitor: where he takes hold of the door and lets go of it (`inkdoor`), fingers are up to 18 cm in the wood for a moment; when he falls forward (`dieF`, 1.77 s) the hammer goes 47 cm through the door that lies there.
+- `rise` of the Keeper of Tongues and of the Servitor begins with parts of them up to a metre under the floor.
+- The place: brown flecks on the low walls, niche saints and sitting monks without folds or fingers, blank bright capitals, bricks behind the plaster that go black.
+- Pens too white, the hermit and the scribe back in their stand too fast (.14 and .19 s).
+- Card memory at low quality was 197 MB (aim 170; Crowfield is over it too); not measured again.
+- The Saint has 6000 life. Timed once like that: 76 s, a Paladin on auto-play. Not with other heroes.
+- Nobody has listened to the song and the voices.
+- The pictures the critics had were drawn by the processor. On a real graphics card the floor was black until 27 December (one picture too many in its shader); rooms, foes, phone and guardian have been looked at on a real card since, the moves have not.
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

@@ -1,0 +1,5 @@
+// Every piece of furniture in numbers, without a browser: how large it is, where its foot is, how many triangles its three models have, which data it carries.
+//   node tools/review/sizes.mjs [pattern]        e.g. node tools/review/sizes.mjs "^t_"      some seconds
+import { shape } from '../tests/shape.mjs'; import { readdirSync } from 'node:fs';
+const want = new RegExp(process.argv[2] || '^[thpvlg]_'), L = readdirSync(new URL('../../assets/models', import.meta.url)).filter((f) => f.endsWith('.glb')).map((f) => f.slice(0, -4)).filter((n) => want.test(n) && !/_wall_|^g_gib/.test(n));
+for (const n of L) { try { const m = shape(n), b = m.extras.box, D = m.extras.lods; console.log(n.padEnd(20), b ? b[1].map((v, i) => (v - b[0][i]).toFixed(2)).join(' x ') : '-', 'foot', b?.[0][1].toFixed(2), 'triangles', D ? D.map((l) => l[1] / 3).join('/') : m.geo.index.count / 3, Object.entries(m.geo.attributes).map(([k, a]) => k[0] + a.array.constructor.name.replace('Array', '')).join(' '), Math.round(m.bytes / 1024) + 'k'); } catch (e) { console.log(n, 'cannot be read:', e.message); } }

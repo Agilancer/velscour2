@@ -2,7 +2,7 @@
 // whoever joins in gets a little more (docs/RESEARCH.md: a small thing every ten or twenty seconds, a choice every minute, something odd now and then, never on the clock).
 //   vermin.js  what runs across the picture     fight.js  souls, the last blow, the parry, the stopped heart, the one that got away
 //   horns.js   the twelve who want to come in   rites.js  black candles, the chest that chews        reckoning.js  nine debts to a place
-//   hand.js    the hand on the glass            wager.js  the Bookmaker
+//   hand.js    the hand on the glass            wager.js  the Bookmaker                                wreck.js  whatever stands about and breaks (asked last)
 // The game calls: begin (a place is ready), clear (it is left), update, emit (something happened), tap and drag (a finger), draw (over the picture, on the HUD's canvas).
 import { PLACES, WAY, HOME, onward, open, fallen, baseOf } from '../data/places.js';
 import { homeward } from '../game/trade.js';
@@ -49,7 +49,7 @@ export class Vigil {
   answer(i, byHand = true) { const q = this.now; if (!q) return; if (byHand) this.act(); const o = q.options[i]; this.now = null; this.G.hud?.asked?.(q, i, byHand); if (this.asks.length) this.G.after(.4, () => !this.now && this.put()); o.go(); }
   /** What the guardian leaves is three doors. On, again, or somewhere it should not lead. */
   doors() {
-    const G = this.G, s = G.hero.save, at = G.place.id, D = fallen(s), next = onward(at), opt = (id, late, o) => { const n = (D[id] || 0) + 1 + late, L = lawsOf(id, n); return { place: id, line: `${n > 1 ? `Night ${n}, level` : 'Level'} ${night(baseOf(s, id), n).lvl}`, pay: L.length ? pays(payOf(L)) : 'Pays the usual', say: L.length ? `${L.length > 1 ? 'Laws' : 'Law'}: ${L.map((l) => l.name).join(', ')}` : 'No Laws', go: () => { G.chosen = { id, late }; }, ...o }; };
+    const G = this.G, s = G.hero.save, at = G.place.id, D = fallen(s), next = onward(at), opt = (id, late, o) => { const n = (D[id] || 0) + 1 + late, L = lawsOf(id, n); return { place: id, line: `${n > 1 ? `Night ${n}, level` : 'Level'} ${night(baseOf(s, id), n).lvl}`, pay: L.length ? pays(payOf(L)) : '+0% finds', say: L.length ? `${L.length > 1 ? 'Laws' : 'Law'}: ${L.map((l) => l.name).join(', ')}` : 'No Laws', go: () => { G.chosen = { id, late }; }, ...o }; };
     const L = [opt(next, 0, { name: PLACES[next].name, css: '#ffd98a' }), opt(at, 0, { name: 'Down again', css: '#ff7a5a' })], far = WAY.filter((id) => id !== at && id !== next && open(s, id)); if (far.length) { const id = far[(Math.random() * far.length) | 0]; L.push(opt(id, 2, { name: 'The wrong door', css: '#b48cff' })); L[2].say = `${PLACES[id].name}, two Nights early. ${L[2].say}`; }
     const w = homeward(s); L.push({ name: 'Home, to the Hollow', css: '#ffc46a', place: HOME, line: 'No enemies', pay: 'Smiths, trade, a bed', say: w || 'Light in the windows, and somebody to complain to', go: () => { G.chosen = { id: HOME }; } }); this.ask({ id: 'doors', must: true, title: L.length > 3 ? 'Four doors' : 'Three doors', css: '#ffb48a', sec: 15, usual: w ? L.length - 1 : 0, options: L });
   }
@@ -63,9 +63,9 @@ export class Vigil {
   outlines(o) { this.vermin.outlines(o); }
   // ------------------------------------------------------------------------------------------- a finger
   /** true: it meant something here, and the hero is not to walk there. */
-  tap(px, py) { if (!this.ready || !this.G.live) return false; if ((this.G.siege || this.G.ship)?.tap(px, py) || this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.hand.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
-  drag(px, py) { if (!this.ready) return false; if (this.hand.drag(px, py)) { this.act(); return true; } if (this.lx !== undefined) { const n = Math.min(8, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 26)); for (let i = 1; i <= n; i++) if (this.souls.touch(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 34)) this.act(); } this.lx = px; this.ly = py; return !!this.drags; }
-  drop() { this.hand.drop(); this.drags = false; this.lx = undefined; }
+  tap(px, py) { if (!this.ready || !this.G.live) return !!this.G.town && this.G.wreck.tap(px, py); if ((this.G.siege || this.G.ship)?.tap(px, py) || this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.hand.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py) || this.G.wreck.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
+  drag(px, py) { const W = this.G.wreck.drag(px, py); if (!this.ready) return W; if (W) this.act(); if (this.hand.drag(px, py)) { this.act(); return true; } if (this.lx !== undefined) { const n = Math.min(8, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 26)); for (let i = 1; i <= n; i++) if (this.souls.touch(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 34)) this.act(); } this.lx = px; this.ly = py; return !!this.drags; }
+  drop() { this.G.wreck.drop(); this.hand.drop(); this.drags = false; this.lx = undefined; }
   /** Over the picture, in CSS pixels. */
   draw(x, st, w, h) { if (!this.ready) return; (this.G.siege || this.G.ship)?.draw(x, st, w, h); this.hand.draw(x, st); this.brink.draw(x, st); this.parry.draw(x, st); this.beatOf.draw(x, st, w, h); }
 }

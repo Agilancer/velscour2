@@ -13,5 +13,6 @@ Read `docs/style/level_layout.md`, `docs/style/level_assets.md`, `docs/style/lev
 5. **Foes and guardian**: skill `new-foe`, one after the other.
 6. **Song and voices**: `docs/style/sound.md`. **Words**: `docs/style/words.md`.
 7. Only now a line in `src/data/places.js` and its place in `WAY`. Half a land is never registered.
-8. `area.mjs 20`, `world.mjs`, `unique.mjs --all`, `perf.js` (under 320 thousand triangles, 140 draws at `mid`), then `play.js` on five seeds with five classes: 0 errors, 0 to 3 deaths, no standing still (`stuck.js`).
+8. `area.mjs 20`, `world.mjs`, `unique.mjs --all`, `perf.js` (under 320 thousand triangles, 140 draws at `mid`), then `play.js` on five seeds with five classes: 0 errors, 0 to 3 deaths, no standing still (`stuck.js`, `walk.js area= class= seed=` for one whole walk in numbers).
+   What breaks there: a line for the land in `LITTER` (`src/data/brittle.js`), at least eight kinds, then `wreck.mjs`.
 9. `node tools/review/survey.js` at 390x844, 844x390 and 1280x720. Compare with `docs/look/lands_portrait.jpg`, then add it there.

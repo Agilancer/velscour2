@@ -153,3 +153,5 @@ export const BEASTS = {
 };
 /** The rig that goes with a definition. */
 export const rigOf = (inst, def, model) => new def.kind(inst, def, model);
+/** The parts animals are made of, for the four-legged foes (wilds.js). */
+export const MAKE = { walk, trot, gallop, K, struck, sniff, about, shake, flick, tail, ears };

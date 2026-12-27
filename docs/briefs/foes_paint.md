@@ -1,5 +1,7 @@
 # The paint of the foes: brief for the painter
 
+**27 December 2026: the first land is done** (ten foes, listed in [`painter_state.md`](painter_state.md)), seen only by its maker. Go on with Gallows Road, then the Weeping Orchard.
+
 **Why:** critics' round 2 on the first 22 foes, now with whole models ([artist](../critics/foes/round2_artist.md): 4 of 22, [technical lead](../critics/foes/round2_techart.md): 6 of 22). What is left is paint, for the most part, and most of it is one mistake made eight times.
 
 **Read first:** [`style/enemies.md`](../style/enemies.md), [`style/light_and_colour.md`](../style/light_and_colour.md), [`painter_state.md`](painter_state.md) (how the twenty heroes were painted, with which tools), both verdicts.

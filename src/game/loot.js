@@ -10,7 +10,7 @@ import { T, B, M } from '../render/fx.js';
 const rnd = (a, b) => a + (b - a) * Math.random(), pick = (l) => l[(Math.random() * l.length) | 0];
 /** Struck coins in a heap: how many says how much gold it is. */
 const HEAPS = {}; let COIN = null;
-function coins(gold) {
+export function heapOf(gold) {
   const n = Math.min(22, 5 + Math.round(Math.sqrt(gold) * 1.6)); COIN ||= surface(new THREE.MeshStandardMaterial({ color: new THREE.Color(.72, .42, .10), metalness: .55, roughness: .34, emissive: new THREE.Color(.10, .045, .004), vertexColors: true, flatShading: true }), {}); if (HEAPS[n]) return new THREE.Mesh(HEAPS[n], COIN);
   const P = [], C = [], m = new THREE.Matrix4(), e = new THREE.Euler(), q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), put = (g, k) => { const a = g.toNonIndexed().attributes.position; for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(m); P.push(v.x, v.y, v.z); C.push(k, k * .97, k * .9); } }, disc = new THREE.CylinderGeometry(.082, .082, .020, 11), face = new THREE.CylinderGeometry(.056, .056, .028, 7);
   for (let i = 0; i < n; i++) { const u = i / n, a = i * 2.4 + Math.random(), r = Math.sqrt(u) * (.13 + n * .009), h = Math.max(.012, (.16 * (1 - Math.sqrt(u)) * n / 14) + Math.random() * .02), flat = u > .55 ? .12 : .5; m.compose(v.set(Math.cos(a) * r, h, Math.sin(a) * r), q.setFromEuler(e.set((Math.random() - .5) * 2 * flat, Math.random() * 6, (Math.random() - .5) * 2 * flat)), one); const k = .6 + Math.random() * .5; put(disc, k * .8); put(face, k * 1.15); }
@@ -22,7 +22,7 @@ export class Loot {
   mat(m, lit) { if (!this.mats.has(m)) { const M = modelMaterial(m, { wounds: true, env: lit ? 2.4 : 1 }); if (lit) { M.userData.u.uRimK.value = 2.6; M.userData.u.uTint.value.setRGB(.035, .030, .026); } this.mats.set(m, M); } return this.mats.get(m); }
   /** The thing itself, lying down, its middle at the origin. */
   async figure(it) {
-    if (it.gold) { const g = new THREE.Group(), o = coins(it.gold); o.castShadow = o.receiveShadow = true; g.add(o); g.userData.lie = false; g.userData.h = .01; return g; }
+    if (it.gold) { const g = new THREE.Group(), o = heapOf(it.gold); o.castShadow = o.receiveShadow = true; g.add(o); g.userData.lie = false; g.userData.h = .01; return g; }
     let m, geo; try { if (it.suit) { m = await load(`${it.cls}_${it.suit}`); geo = subset(m, [it.slot], true); } else { m = await load(it.gold ? 'l_gold_pile' : it.flask ? 'l_life_flask' : it.slot === 'ring' || it.slot === 'amulet' ? 'l_' + it.model : 'w_' + it.model); geo = cutGeo(m, 255, 2); } } catch { return null; }
     const o = new THREE.Mesh(geo, this.mat(m, it.slot === 'ring' || it.slot === 'amulet')), P = geo.attributes.position, I = geo.index.array, [a, n] = geo.lod || [0, I.length], b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = a; i < a + n; i += 7) b.expandByPoint(v.fromBufferAttribute(P, I[i])); const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), g = new THREE.Group(); o.position.set(-c.x, -c.y, -c.z); g.add(o); o.castShadow = true; o.receiveShadow = true; g.userData.lie = it.slot === 'weapon' || (s.y > 1.1 && !it.gold); g.userData.h = g.userData.lie ? Math.min(s.x, s.z) / 2 + .03 : s.y / 2; const want = it.slot === 'ring' ? .34 : it.slot === 'amulet' ? .46 : it.gold ? .6 : it.flask ? .46 : 0; g.scale.setScalar(want ? want / Math.max(s.x, s.y, s.z) : it.suit ? 1.15 : 1.1); return g;
   }

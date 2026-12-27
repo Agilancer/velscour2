@@ -52,9 +52,15 @@ node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian
+node tools/tests/wreck.mjs; node tools/tests/smash.js                                  # things that break: every model cuts, every land has them; a finger breaks them, loot reaches the bag
+node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
+node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
+node tools/tests/guardian.js area=forsaken_wilds class=barbarian     # round after round with one guardian: how long each takes, and does anybody ever just stand there
+node tools/tests/walk.js area=forsaken_wilds class=wizard            # one whole walk on auto-play
 node tools/review/ui.js out size=390x844           # every screen of the interface, as a picture
 node tools/review/judge.js out paladin mourner    # what the critics see: looks, walk, run, every deed in eight moments
 node tools/tests/play.js class=paladin secs=60 shots=10,40 size=390x844    # plays the game, takes pictures
 ```
 `?go&class=paladin&lvl=12&seed=3&q=high` starts straight in an area. `window.APP` is the running game (`APP.G` the area, `APP.G.hero` the hero).
+**Every tool with its own words, on one page: [`docs/TOOLS.md`](docs/TOOLS.md)** (after adding one: `python3 tools/index.py`). `area.mjs 60 1/3` does a third, so that three can run side by side.
 Chromium and Playwright are preinstalled in cloud containers: `chromium.launch()` just works; never install another.

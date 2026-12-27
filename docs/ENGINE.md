@@ -5,14 +5,14 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | Folder | What lives there |
 |---|---|
 | `src/main.js` | the app: title, hall of heroes, loop, saves (`localStorage`, key `velscour2.1`) |
-| `src/core` | `glb.js` loader, `math.js` (seeded random, noise, quaternions), `outfit.js` dressing |
+| `src/core` | `glb.js` loader, `math.js` (seeded random, noise, quaternions), `outfit.js` dressing, `measure.js` how much room somebody takes up in the picture |
 | `src/render` | `stage.js` renderer, camera and quality · `surface.js` the one material everything solid uses · `lights.js` light grid · `gore.js` blood map · `post.js` fog, bloom, grade · `fx.js` sprites, marks, beams, trails · `forms.js` + `shapes.js` solid spell parts |
 | `src/anim` | `rig.js` procedural rig · `heroes.js`, `creatures.js` body language · `beast.js` the rig of animals, `beasts.js`, `oddbeasts.js` the animals, `servants.js` the walking servants · `arms.js` what is in the hands |
 | `src/game` | `game.js` the run of play · `unit.js` everybody · `hero.js` the hero and the auto-play mind · `cast.js` what skills do · `body.js`, `gibs.js` flesh · `loot.js` · `signatures.js` · `vfx.js` generic effects (a fallback; a finished class never uses it) |
 | `src/skills` | one book per class: what each skill **looks** like. See [`SKILLS.md`](SKILLS.md) |
-| `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames |
+| `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames · `chamber.js` where a hero is looked at |
 | `src/data` | classes, skills, foes, items, the world, and `legacy.js`: everything the first game had |
-| `src/ui` | `hud.js`, `title.js` (the way in: its own small renderer, thrown away afterwards; its two arms are a skinned mesh of their own, `assets/ui/title/arms*.bin`, bent by hand, elbow and shoulder), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
+| `src/ui` | `hud.js`, `bag.js`, `title.js` (the way in: its own small renderer, thrown away afterwards; its two arms are a skinned mesh of their own, `assets/ui/title/arms*.bin`, bent by hand, elbow and shoulder), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
 | `src/audio` | samples and synthesis; a skill's sound is a `phrase` |
 
 ## Things worth knowing
@@ -32,6 +32,10 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **The game starts before everything is here.** `buildArea` and `Game.load` fetch what stands within thirty metres of the start; the rest comes while the hero walks (`Game.stream`), and what must be done to it is cut into small `chores`, 2.5 ms a step.
   So: ask `wardrobe.has(kind)` before you make a body. `?whole` in the address fetches everything first; tests and pictures use it.
 - **Limbs** are runs of one sorted list of triangles (`cutGeo`): taking one off copies nothing.
+- **Things that break.** `src/live/cut.js` cuts a model into pieces once (in a worker, `cutter.js`), `wreck.js` lets them fall; all pieces of one model are one draw, where each lies stands in a small float texture. `G.wreck.tap(px, py)` is a finger, `struck` a blow. What breaks: `src/data/brittle.js`; what lies about in a land: `LITTER` there; what falls out: `src/data/goods.js`, and `purse.js` flies it into the bag. `ROOM` in `wreck.js` caps pieces and triangles for each quality.
+- **A room of one's own.** While bag or hall is open, `App.carry()` stands the hero in the chamber (`src/world/chamber.js`), `stage.aside(mood)` changes the light, `stage.hush(true)` hides and freezes what the land's effects draw (an aura's snowflakes used to hang before the hero). Whoever opens such a view gives all three back.
+- **The smith** has a rig of his own (`src/anim/smithrig.js`) that answers to everything `body.js` asks of a rig and plays whole clips from `assets/smith/clips.bin`; his day is `src/live/smithy.js`, all measures are in `src/data/smithy.js`.
+- **Style sheets** are all loaded at once: a rule in one screen's sheet begins with that screen (`#hall .go`, `.panel.bag .cell`).
 - **Way finding** (`nav.field`) settles each cell once, about 2 ms. Do not call it every step.
 - **Zoom** is `app.zoomBy(k)` (pinch, wheel, trackpad), kept in the options between .22 and 1.5. **Outlines** are one picture pixel, drawn round the silhouette from a mask (`src/render/outline.js`).
 - **Relief.** Generated models have normal maps with green pointing down, sculpted ones with green pointing up. `assets/models/relief.json` says whose tangents are turned at load (see FORGE.md).

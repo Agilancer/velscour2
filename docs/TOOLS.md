@@ -1,0 +1,1794 @@
+# Every tool of the workshop
+
+Written by `python3 tools/index.py` from the words at the head of each file; do not edit it by hand. Which one to take for what: [`HANDOFF.md`](HANDOFF.md), sections 5 and 6. Start everything from the root of the repository.
+
+## At the top (`tools`)
+
+### `tools/index.py`
+
+```text
+Writes docs/TOOLS.md: every tool of the workshop with the words at its head, so that nobody has to open two hundred files to find the one that does it.
+
+    python3 tools/index.py            writes the page      python3 tools/index.py --check    says whether it is up to date, and which tools have no words at their head
+Run it after a tool is added or its head is changed. The words belong in the tool itself: what it is for, how it is called, how long it takes.
+```
+
+### `tools/settle.py`
+
+```text
+Settles the conflicts a merge left in one file, piece by piece, and puts two lists of relief together. Look at the pieces first: --show.
+
+    python3 tools/settle.py --show src/audio/audio.js                      every piece: its number, how long both sides are, and the lines only one side has
+    python3 tools/settle.py src/audio/audio.js both                        ours, theirs or both (first ours, then theirs) for every piece; with several words the first is for the first piece, and so on
+    python3 tools/settle.py --relief HEAD work/other                       assets/models/relief.json of two branches in one (then: tools/forge/relief.py --check)
+Lines here are long: when both sides changed one line in two places, neither word is right. Then put it together by hand.
+```
+
+### `tools/setup.sh`
+
+```text
+Makes a fresh machine ready to work on Velscour 2.   bash tools/setup.sh [models]        safe to run again; about three minutes
+Node 22 and Chromium with Playwright are already in Claude's cloud machines: never install another browser.
+```
+
+## Seeing (`tools/review`)
+
+### `tools/review/arch.js`
+
+```text
+The architecture alone, every land, in plain light: no foes, no fog, no fight. For looking at walls, corners, bridges and edges.
+  node tools/review/arch.js <outdir> [places=a,b] [seed=3] [at=corner,bridge,room] [zoom=1.5] [size=900x640] [dark=1: the game's own light]
+```
+
+### `tools/review/area.html`
+
+```text
+The page that is opened by tools/review/area_shot.js.
+```
+
+### `tools/review/area_shot.js`
+
+```text
+node tools/review/area_shot.js <out prefix> <seed> <room index or kind,...> [w h quality kit]
+```
+
+### `tools/review/bag.js`
+
+```text
+The bag with a hero of level 30 and seventeen things in it: every state in one visit, the camera stepped to rest before each picture.
+  node tools/review/bag.js <outdir> 390x844 [class=paladin] [states=bag,item,worn,near,gems,numbers]        half a minute; prints page errors
+item: something better from a suit is tried on.  worn: the weapon in the hand.  near: the glass, close to the hero.  Overlaps and small targets: tools/review/ui.js only=bag
+```
+
+### `tools/review/bare.mjs`
+
+```text
+The game's bodies without a browser: node builds a whole hero, skeleton, weapons and motion, in half a second. No pictures, only places and turns.
+  import { imp, hero } from '../review/bare.mjs';  const b = await hero('rogue');  b.update(1 / 60)
+```
+
+### `tools/review/bench.mjs`
+
+```text
+The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
+  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
+One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
+```
+
+### `tools/review/blind.py`
+
+```text
+A blind line-up: new models shuffled among our own, numbered, for critics who are not told which is which.
+
+    $PY tools/review/blind.py <outdir> <seed> <dir of new GLBs>[,<dir>...] [--only name,name] [--ours N]      writes sheet_*.png and key.json (keep the key away from the critics)
+```
+
+### `tools/review/blind2.py`
+
+```text
+The second kind of blind line-up: one level of detail at a time (rack.js), larger pictures, and the key kept out of the critics' folder.
+
+    $PY tools/review/blind2.py <folder for the critics> <file for the key> <seed> <dir of GLBs>[,<dir>...] [--new name,name] [--only name,name] [--rows N]
+
+Models in a later folder stand in for the ones of the same name before it; assets/models is always the first. --new: the names that came from elsewhere (for the key); --only: just these.
+```
+
+### `tools/review/breaks.sh`
+
+```text
+Pictures of things breaking, close by: a row for each thing, before the finger and .1, .3, .8 and 3 seconds after it, all on one sheet.
+  bash tools/review/breaks.sh <folder> <area or -> t_crate,t_urn        25 to 40 seconds a thing, on a busy machine a minute     SIZE=300x260 ZOOM=.27 SEED=3 Q=mid
+Needs a python with Pillow: PY=... (`. tools/meshy/env.sh` sets it). Only things that stand in that area can be shown: the names are in src/data/brittle.js (LITTER).
+```
+
+### `tools/review/contact.js`
+
+```text
+A contact sheet of models: ten to a row, seen from where the game sees them.
+  node tools/review/contact.js out.png t_crate,t_urn,h_cart [cell=150]        about ten seconds, a minute for fifty
+```
+
+### `tools/review/court.py`
+
+```text
+Cuts the sheets of judge.js for the critics, who look at one thing at a time.   python3 tools/review/court.py <dir with name.jpg> <court dir> <name...>
+looks/<name>.jpg: four sides, the face, the game camera, phone size.   moves/<name>.jpg: walk, run, every deed in eight moments.   How a round is held: docs/briefs/critics.md
+```
+
+### `tools/review/debts.js`
+
+```text
+The book: every name a debt can have, put on a card and measured (lines, off the iron, off the count), and pictures of the pages Vermin and Grudges, which ui.js does not open.   node tools/review/debts.js <outdir> [sizes=844x390,390x664,390x844,1280x720]   (half a minute a size)
+```
+
+### `tools/review/drive.js`
+
+```text
+A page of the game that stays open, for trying one thing after another without loading anew each time.   node tools/review/drive.js <outdir> [port=9777] [pc=1] &
+Then, from the shell:   curl -s --data-binary @- localhost:9777 <<< "await size(844, 390); await P.evaluate(() => APP.G.hud.open('skills')); await css(); return shot('skills')"
+The text runs with P (the Playwright page, already in an area), o (page, url, errors), shot(name), size(w, h) and css() (loads every style sheet again, so a change of css is seen at once). `quit` ends it. It listens on this machine only.
+```
+
+### `tools/review/film.js`
+
+```text
+node tools/review/film.js <out.png> <model> "walk:0,walk:.25,swing1:.1,sword/slash:.6" [yaw=60] [cols=8] [cell=230x270] [more query]      a strip of moments, to judge a move
+```
+
+### `tools/review/forms.html`
+
+```text
+The page that is opened by tools/review/forms.js.
+```
+
+### `tools/review/forms.js`
+
+```text
+node tools/review/forms.js <outdir> "what=shapes&page=0" "what=mats" …      sheets of every spell part
+```
+
+### `tools/review/fx.js`
+
+```text
+Every element's blast, ring, slash, pillar and bolt on the temple floor, twice in its life: node tools/review/fx.js [els] [what] → tools/tests/out/fx.png
+```
+
+### `tools/review/ground.js`
+
+```text
+Where one can walk in Herrington Hollow, as text: '.' walkable, '#' not, and the props of that corner with place, turn and size. For laying out a yard so that nobody gets stuck.
+
+  node tools/review/ground.js [x0,z0,x1,z1,step] [smith=1]          standard: the smithy, 44,35,62,48,.4; smith=1: with the new smith's yard. Under a minute.
+```
+
+### `tools/review/hall.js`
+
+```text
+The hall of the twenty: one picture for each hero named, the camera stepped to rest.
+  node tools/review/hall.js <outdir> 390x844 paladin,lancer,wizard        half a minute, and two seconds more for every hero; prints page errors
+Look for: the logo in its own place and never over a head, long weapons inside the window, words that end before the hero begins.
+```
+
+### `tools/review/heroes.sh`
+
+```text
+Several heroes in the game renderer, one browser after another, one under the other in one picture. About half a minute a hero on a free machine.
+  tools/review/heroes.sh out.jpg <shots> <class>...      shots: names of tools/forge/touchview.js, with a moment of a deed if wanted: front,back,face,faceR,bust@cast:.4,gameB
+  PX=480 (one shot, dots), COLS=6 (shots in a row). Example: tools/review/heroes.sh out.jpg front,face,gameB bard monk
+```
+
+### `tools/review/horns.js`
+
+```text
+The twelve who want to come in, on a hero's head: node tools/review/horns.js <out.png> [class] [zoom .3] [cell 300] [seconds after .9] [ids]
+```
+
+### `tools/review/icons.html`
+
+```text
+The page that is opened by tools/review/icons.js, tools/review/photos.js.
+```
+
+### `tools/review/icons.js`
+
+```text
+Photographs every piece of armour and every weapon for its button: node tools/review/icons.js [things|class,class...]   → assets/ui/items/*.webp (via python for webp)
+```
+
+### `tools/review/judge.js`
+
+```text
+What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
+  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
+Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed, eight moments from first to last, the time written on it.
+```
+
+### `tools/review/keepers.js`
+
+```text
+Every keeper of Herrington Hollow as one sees them while trading: does the head stay in the picture above the panel, does the body stand in the middle?
+  node tools/review/keepers.js 390x844 <outdir>        a minute for all eleven; prints where head, crown and panel are, in pixels
+```
+
+### `tools/review/lightness.py`
+
+```text
+How light a model's paint is, before any lamp falls on it: the spread of its lightness (5, 25, 50, 75, 95 in a hundred) and its mean colour. To hold a new prop's wood and iron against what stands beside it.
+
+    . tools/meshy/env.sh; $PY tools/review/lightness.py h_smith_bench p_table h_anvil          a second each; names or files
+```
+
+### `tools/review/lineup.html`
+
+```text
+The page that is opened by tools/review/lineup.js.
+```
+
+### `tools/review/lineup.js`
+
+```text
+node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
+```
+
+### `tools/review/pairs.py`
+
+```text
+Before and after, side by side: the sheets of tools/review/judge.js, many in one picture.
+
+    NODE_PATH=$(npm root -g) node tools/review/judge.js <before> <name>... rows=stand,cam      once with the old models in place, once more into <after> with the new ones
+    python3 tools/review/pairs.py out.jpg <before>[,<after>] <name>... [wide=1000] [cols=1]    needs Pillow (. tools/meshy/env.sh; $PY has it); a second or two
+One folder: only what lies in it. cols=2 puts two rows of names beside each other. Sheets of rows=stand,cam are 1760 by 828; of longer ones the lower part is left out.
+```
+
+### `tools/review/photos.js`
+
+```text
+The large pictures of things as the bag and the shops take them (src/ui/photo.js), beside the small one from the sheet: node tools/review/photos.js out.png [class_suit:slot|weapon ...]
+```
+
+### `tools/review/rack.html`
+
+```text
+The page that is opened by tools/review/rack.js.
+```
+
+### `tools/review/rack.js`
+
+```text
+node tools/review/rack.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
+```
+
+### `tools/review/scene.mjs`
+
+```text
+A real fight, frame by frame, as a strip: how moves run into each other in the game itself (start, stop, turn, blow after blow, being hit).
+  node tools/review/scene.mjs <outdir> <class>... [n=48: pictures] [every=2: thirtieths of a second between them] [lvl=12] [seed=3] [near=2.6: metres seen] [cols=12]     -> <outdir>/<class>.jpg
+```
+
+### `tools/review/settle.py`
+
+```text
+After a blind round: put the three critics' notes together with the key, see who could pick out the borrowed ones, install what all three approved and write docs/critics/weapons.md.
+
+    $PY tools/review/settle.py <folder with <round>.json (the key) and <round>_art/_tech/_player.json> <round>[,<round>...] <dir of GLBs>[,<dir>...] [--write]      without --write it only reports
+
+A critic's file: {"items": {"<number>": {"elsewhere": true|false, "score": 7.5, "verdict": "APPROVE|REJECT", "fix": "..."}}, "twins": [[a, b, ...]], "overall": "..."}. The last round a model stood in counts. A model that
+changed after its approval has to stand again: what goes in is the file the critics saw, so never re-make the GLBs between the pictures and this.
+```
+
+### `tools/review/sheet.py`
+
+```text
+Contact sheet: python sheet.py out.png cols width file...
+```
+
+### `tools/review/sheets.sh`
+
+```text
+Contact sheets for the critics: every angle, clay, game camera. usage: tools/review/sheets.sh <outdir> model...
+```
+
+### `tools/review/shot.js`
+
+```text
+node tools/review/shot.js <out.png> "<viewer query>" [...more pairs]     e.g. node tools/review/shot.js a.png "m=paladin&yaws=20,200"
+```
+
+### `tools/review/show.sh`
+
+```text
+tools/review/show.sh out.png "cols=8&cell=400x560" name ...      names are looked for in the newest places first: finished borrowed ones, grafts, the game's own
+```
+
+### `tools/review/signs_live.js`
+
+```text
+node tools/review/signs_live.js <folder> <hero...>: in the game itself, on a phone held upright: signature then great stroke, three moments each
+```
+
+### `tools/review/sizes.mjs`
+
+```text
+Every piece of furniture in numbers, without a browser: how large it is, where its foot is, how many triangles its three models have, which data it carries.
+  node tools/review/sizes.mjs [pattern]        e.g. node tools/review/sizes.mjs "^t_"      some seconds
+```
+
+### `tools/review/skillcards.js`
+
+```text
+The skills' card with no point and with three to spend: pictures, and which of a class's texts go under the fade.   node tools/review/skillcards.js <outdir> [class=vampire] [sizes=390x844,390x664,844x390]   (half a minute a size; phones only, the desk has no tabs)
+```
+
+### `tools/review/skills.js`
+
+```text
+Films skills in the real game: every row a skill, every column a moment.
+  node tools/review/skills.js class=paladin [skills=0-8 | "Zeal,Smite" | signs] [t=.12,.3,.5,.8,1.3,2] [out=dir] [rows=6] [zoom=.62] [cell=300x250] [q=low]
+```
+
+### `tools/review/skills.sh`
+
+```text
+Films every skill of a class, three pictures at a time: tools/review/skills.sh paladin [zoom] [more key=value ...]
+```
+
+### `tools/review/smithy.js`
+
+```text
+The new smith (npc_smith, live/smithy.js) in the town, many pictures out of one visit: him close by at every station, the yard at the game's distance, the shop with him. It turns the switch on for its own visit (?smith=1).
+
+  node tools/review/smithy.js <out folder> [size=1280x720] [q=mid] [dpr=1] [only=anvil,fire,...] [jobs=<file>]
+
+Writes one picture for each job of JOBS below and prints what the tool states were. A minute to load on an idle machine and about five seconds a picture; on a busy one three times that.
+A job: n its name; do: code run once in the page (G the area, S the driver, at('anvil') puts him there, day(function*(S){...}) gives him something to do in place of his day);
+secs: how long to let it run; cam: [x, y, z, distance, which way the camera stands (degrees, 45 is the game's), how high it looks from] or none for the game's own camera; hero: where the hero stands; nohero, alone: without the hero, without the others; ui: with the interface; eval: what to print.
+```
+
+### `tools/review/studio.mjs`
+
+```text
+A quick look without a browser: the game's own rig, body and hands in node, drawn by hand, in a few seconds. bench.mjs shows the same in the game's own light.
+node tools/review/studio.mjs <class> <out, without .jpg> [clips=a,b] [ways=1] [skills=0-11] [n=8] [cell=200] [yaw=.55] [pitch=.3] [sil=1] [num=1 only numbers]
+```
+
+### `tools/review/survey.js`
+
+```text
+One place after another as a player sees it, at three distances: node tools/review/survey.js <outdir> ruined_temple,gallows_road [390x844] [whole]
+```
+
+### `tools/review/title.html`
+
+```text
+The page that is opened by tools/review/title.js.
+```
+
+### `tools/review/title.js`
+
+```text
+node tools/review/title.js <out.png> <width> <height> "t=6&look=.5,.2&low&alpha&seed=3&surge=5&real" [t2,t3,...]      the title screen's sculpture at a moment, and at later ones (out_1.png, out_2.png ...)
+low: what phones and `mid` get. bare: without the arms (a still picture would cut them off). real: as many pixels as the game itself would draw. seed: the same drops every time. surge: the moment somebody taps
+```
+
+### `tools/review/title_court.py`
+
+```text
+Lays the pictures of title_court.sh out as sheets.   python3 tools/review/title_court.py <outdir>
+```
+
+### `tools/review/title_court.sh`
+
+```text
+The sheets of the title for the critics, at the quality each screen really gets: tools/review/title_court.sh <outdir>      about a minute
+looks: three screens whole and close; moves: a drop's life, a splash, a haul of the arms, the tap
+```
+
+### `tools/review/ui.js`
+
+```text
+Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1]
+The four sizes: 390x844, 390x664 (a small phone, or a browser with its bars), 844x390, 1280x720
+fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, title
+```
+
+### `tools/review/ui_all.sh`
+
+```text
+Every screen of the interface at all four sizes, two browsers at a time, and what ui.js found wrong at the end.   bash tools/review/ui_all.sh <outdir> [class]   (8 to 12 minutes; start it in the background)
+```
+
+### `tools/review/vermin.js`
+
+```text
+Pictures of what crosses (src/live/species.js): node tools/review/vermin.js <out.png|out.webp> [cell 300] [ids] [moment 1.2]
+The sheet of the vermin book (assets/ui/vermin.webp, 6 by 4) is made with: node tools/review/vermin.js assets/ui/vermin.webp 160
+```
+
+### `tools/review/viewer.html`
+
+```text
+The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/film.js, tools/review/shot.js, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
+```
+
+### `tools/review/wear.sh`
+
+```text
+Every armour set of a class, dressed, front and back. usage: tools/review/wear.sh <out prefix> <class> <set...>
+```
+
+## Testing (`tools/tests`)
+
+### `tools/tests/acting.mjs`
+
+```text
+Puts numbers on what an animator sees at once: do the arms walk, does the body strike or only the arm, does a pose freeze, does a weapon cross the own face,
+does a falling body hang over the floor, what still stands up from the dead.   node tools/tests/acting.mjs [only=rogue,ninja] [tell=1: every clip] [clips=swing1,die]
+  walk, run    s: one round · arms L/R: how far the upper arms swing against the trunk, degrees · chest, hip: how far they turn · bob: cm up and down · face: how near a held thing comes to the head, cm · flap: how far front cloth stands out, degrees
+               opp: how far each arm is from going with the opposite leg, degrees of a round (0 is right, 180 is a camel); -- where the arm hardly moves
+  deeds        chest, hip: how far they turn (all three axes) · go: how far the hips travel, cm · step: the wider foot · still: the longest pause, s · face: nearest to the head, cm
+  die          over: the widest gap between the lowest skin and the floor once the knees give, cm (and when) · up: what stands highest over the floor at the end · drop: when the last thing lies still
+```
+
+### `tools/tests/area.mjs`
+
+```text
+Builds many areas without a screen: every one must be walkable from the start to the guardian, with packs, light and no props in the doorways.
+```
+
+### `tools/tests/armoury.js`
+
+```text
+node tools/tests/armoury.js [classes=paladin,monk] [suits=0: only the first and the last suit]     the armoury (armoury.html): every hero in every suit, piece by piece too, and every move from first to last, without an error or a body that flies apart.
+Two or three at a time, each with its share of the classes, take a minute or two; with nothing named it goes through all twenty.
+```
+
+### `tools/tests/bal.sh`
+
+```text
+All twenty at once, three browsers side by side: sh tools/tests/bal.sh [mins] [seed] [extra args]
+```
+
+### `tools/tests/balance.js`
+
+```text
+Lets heroes play the whole area alone, as fast as the clock allows, and says how it went.
+  node tools/tests/balance.js classes=paladin,ranger mins=12 seed=3 lvl=1
+```
+
+### `tools/tests/builds.mjs`
+
+```text
+Raises all eighty builds on paper, dressed in the suits they ask for, and compares them.
+  node tools/tests/builds.mjs          the verdict     v=1  every build     class=paladin
+Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there the eighty lie closer together than here.
+kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
+```
+
+### `tools/tests/cutcost.mjs`
+
+```text
+What the saw (src/live/cut.js) makes of a model, and how long it takes: triangles before and after, how many of them are raw, six times by the clock, how long the edges of the model are.
+  node tools/tests/cutcost.mjs t_crate t_urn        a second a model
+```
+
+### `tools/tests/elbows.mjs`
+
+```text
+Is any elbow wrung to a thread? Between upper arm and forearm the skin bears a turn of some 100 degrees; beyond that it pinches like the paper of a sweet. Every blow, deed, skill and sign of every hero, both arms. No browser, a minute.
+  node tools/tests/elbows.mjs [heroes] [v=1: the worst of each]        a movement fails when an elbow stands beyond 110 degrees for longer than .15 s
+```
+
+### `tools/tests/faces.mjs`
+
+```text
+Does anybody strike his own face? Plays every skill and every clip of every hero without a browser and measures how near what he holds comes to the middle of his head, the quickest turn of a hand or arm, and how long a pose stands frozen.
+  node tools/tests/faces.mjs [paladin rogue ...] [lim=17] [do=slam,Dark_Pact: only these] [all=1: every clip, not only the near ones] [raw=1: without the rig's help]      about 5 s a hero, four at a time
+```
+
+### `tools/tests/fallen.mjs`
+
+```text
+What the dying let go: does it lie flat on the floor, clear of the body, and near it? And his head: does the skull lie on the floor, not in it, with the face where it is seen? Every hero, no browser, a few seconds.
+  node tools/tests/fallen.mjs [heroes]        up: how much higher one end lies than the other (a lance lies on its guard: .12 of the length); air: from its surface to the body, seen from above (less than nothing: it lies under or in him); far: from its middle to his hips (1.9 m, a long one half its length and a metre)
+       jump: the furthest a thing goes in one picture after it is let go, metres (more than .25: something else still moves it)
+       head: crown, how steeply it points down (-.3 and less: it is in the earth); face, how steeply the face looks down (-.6 and less: he has none); snap, the fastest turn in one picture, degrees
+```
+
+### `tools/tests/feet.mjs`
+
+```text
+Do the boots stay where they are put, and the foot of a staff too? A minute of every hero standing still, measured without a browser: node tools/tests/feet.mjs [heroes] [secs=60]
+  skates: how fast a sole that is on the floor slides at worst (the limit is .10 m/s; a boot that is lifted and set down again may go where it likes) · steps: how often a minute it is lifted · under, over: how deep the soles sink, how high the lower one floats (mm)
+  bobs: how often a minute the hips go up and down by 4 mm and more (a breath is 10 to 17 a minute, a sprinter's is 50) · staff: how far the foot of a set down staff wanders (cm; the limit is 5)
+```
+
+### `tools/tests/fight.js`
+
+```text
+How a fight feels in numbers: heroes of some levels, dressed as such heroes are, among enemies of their own level, for a minute and a half each.
+  node tools/tests/fight.js classes=paladin,wizard lvls=1,10,30,60,100 secs=90 night=1 area=ruined_temple
+  boss=1: straight to the guardian; the last column says how long it stood
+ttk: seconds of life of an ordinary enemy once struck; elite: of a marked one; share: of a whole life lost in a minute; drunk: flasks; died.
+```
+
+### `tools/tests/first.js`
+
+```text
+The first quarter of an hour of somebody new: title, hall, Begin, and then nobody steers. They must begin in Herrington Hollow, be given a blessing, a task and two flasks, and leave for the first land by themselves.
+  node tools/tests/first.js <outdir> [class]        three quarters of a minute; first.png is the first picture of the town
+```
+
+### `tools/tests/flight.js`
+
+```text
+A whole flight through the Sky Lanes, from the mooring tower to the mooring tower, on auto-play and without anybody's help:
+  node tools/tests/flight.js class=paladin seed=3 q=low lvl=20 size=844x390 secs=420 [plan={"tale":"mutiny","sky":"blizzard"}]
+  shots=12,40,...  pictures at those seconds of the flight · parley=2,6 duel=3 reckoner=3,12  pictures so many seconds after an act began: <out>_duel3.png · hews=2 helms=3 the same for the dive and for the wheel
+  do=<script before the first step> · wait=<what must be true before the clock starts> · from=duel starts with that act · says what happened, how often the hero fell, and every error. It exits with 1 when the flight is not over in time or when anything threw.
+```
+
+### `tools/tests/grips.js`
+
+```text
+Every weapon, shield and off-hand thing of every class in the hand that holds it: is it where the hand is (or on the belt, if that is where it hangs), whole, and of a sane size?
+  node tools/tests/grips.js [only=ranger,monk]
+```
+
+### `tools/tests/guardian.js`
+
+```text
+A guardian who fills up again whenever he is nearly dead: how long each round takes, and every stretch of 20 s in which the hero hardly hurts him, with what both were doing. For guardians that stand too long, fall too soon or get stuck.
+  node tools/tests/guardian.js area=forsaken_wilds class=barbarian seed=3 lvl=13 [secs=60 of real time]        times: seconds of the game a round; idleMax: longest without a deed; inMax: longest the hero stood inside him
+```
+
+### `tools/tests/hafts.mjs`
+
+```text
+Is the haft IN the fist? Every hero with every weapon of the class, both hands: the hand is cut across the haft; round the haft there must be hand on nearly every side. No browser, some seconds.
+  node tools/tests/hafts.mjs [heroes] [v=1: say them all]        open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
+```
+
+### `tools/tests/home.mjs`
+
+```text
+The way home: after a blow, a gesture or a sign the body goes back into its stand. Does something snap there? No picture shows it (bench.mjs holds the last one). node tools/tests/home.mjs [heroes] [v=1] [all=1: every movement of a hero, skills too, both hands; two minutes for all twenty]
+  measured without a browser in the .7 s after the end: how fast the tip of what the right hand holds goes (limit 11 m/s) and how fast either hand (limit 5). A man who lets a staff come down does 2 to 8 and 1 to 4.
+  Cure: the fifth value of poise() in own/<class>.js, the seconds in which the stand comes back (Monk .36), or let the blow go home in the arms of the stand.
+```
+
+### `tools/tests/how.js`
+
+```text
+Why the hero dies: plays a place alone and prints, for every death, the last seconds before it: life, mana, flasks, what struck and for how much, who stood how near (* a champion, ! in the middle of a blow).
+  timeout 80 node tools/tests/how.js class=wizard seed=5 lvl=12 area=infernal_forge wall=50
+```
+
+### `tools/tests/inside.mjs`
+
+```text
+Does what a hero holds run through his own body? The haft as a line from end to end against the bones as rounded sticks: the arm that holds it, trunk, head, thighs. Every blow, deed, skill and sign of every hero, 60 pictures a second, no browser, half a minute.
+  node tools/tests/inside.mjs [heroes] [v=1: the worst of each] [at=.05: how many seconds are allowed]
+```
+
+### `tools/tests/lib.js`
+
+```text
+Shared by every headless script: a static server on a free port and a Chromium page with WebGL.
+```
+
+### `tools/tests/look.js`
+
+```text
+Stills of the train, car by car or beat by beat: node tools/tests/look.js out=v size=390x844 dpr=2 seed=3 q=high cars=0,1,2 zoom=1 foes=0 lead=14 pre="G.train.plot={}"
+  each='[["name","script: G, APP, h, GO(car, dx, dz) are at hand",steps],...]'  one picture after each script; pictures go to tools/tests/out/<out>_<name>.png
+  pre="G.train.plot={}" takes the story out (otherwise jumping to a car sets off every beat before it); docs/briefs/train_state.md has scripts for each beat
+```
+
+### `tools/tests/looks.js`
+
+```text
+Every skill of a class, and its two signs (what is worn, the signature, the great stroke), cast in the real game, without drawing: no look may throw, none may leave anything behind, none may cost too much.
+  node tools/tests/looks.js paladin [vampire ...] [--probe: a stand-in look for every skill, to test the caster itself]
+```
+
+### `tools/tests/motion.mjs`
+
+```text
+Measures how bodies move, in the running rig: node tools/tests/motion.mjs [old=1] [tell=1] [only=paladin,hymn_husk]
+  slide  how fast the part of the sole that is on the ground skids over it, m/s, walking and running (0 is perfect)
+  pop    the fastest any limb turns from one sixtieth to the next while standing, walking, hitting and being hit, in degrees (over 60 is a jump cut)
+old=1 measures the same bodies with the recordings taken away.
+```
+
+### `tools/tests/night.js`
+
+```text
+A whole night in a castle, from the bell to the dawn, on auto-play and without anybody's help: node tools/tests/night.js class=paladin seed=3 q=low lvl=20 size=844x390 secs=520
+  shots=12,40,...  pictures at those seconds of the night · each=[["name","script"],...]  · do=<script before the first step> · says what happened in every assault, how the gate and the people fared, and every error
+  ram=3,9 dawn=4,8 dark=5  pictures so many seconds after the first look at that assault, at the dawn, at the last darkness: <out>_ram9.png
+  It exits with 1 when the night is not over in time, when nobody was left, or when anything threw. pictures: tools/tests/out/<out>_<second>.png
+```
+
+### `tools/tests/paint.py`
+
+```text
+Does a model look as if it belonged here? Measures how it is painted and built and holds it against everything of its kind that is already in the game.
+  . tools/meshy/env.sh; $PY tools/tests/paint.py                 every model there is, and the middle and the edges of each kind   (a minute)
+  . tools/meshy/env.sh; $PY tools/tests/paint.py <name> ...      these models: what is outside the usual, and which way to go
+  ... --write                                                    writes the bands down again (docs/look/bands.json): only when the critics have passed a whole round
+L lightness, S saturation, R roughness, M metal: the 10th, 50th and 90th hundredth of the painted surface, by area. n: how strong the relief is.
+```
+
+### `tools/tests/panels.js`
+
+```text
+From one panel to the next with the bar of six, every one after every other one: nothing of the one before may go on (keys, moves, a pulse, a mist), and no error.   node tools/tests/panels.js [size=390x844]
+Counted in the page: listeners on the window, pictures asked for, boxes watched. A panel must always count the same, and the closed game the same as before.
+```
+
+### `tools/tests/perf.js`
+
+```text
+What a phone has to carry: plays a while without waiting for the picture, then draws a few frames and counts.
+  node tools/tests/perf.js class=paladin area=ruined_temple q=mid size=390x844 dpr=3 lvl=20 secs=14 [prof=1] [budget=1] [tex=1]
+Prints: what was fetched before the first step, card memory (textures, buffers, targets), draws and triangles by kind for the picture and the
+shadow, how many programs, and milliseconds of script for a step of the game and for handing over one picture (the machine here has no card,
+so the time the picture itself takes says nothing and is not printed). prof=1: where the script's time goes. budget=1: exit 1 over the limits below.
+```
+
+### `tools/tests/pets.mjs`
+
+```text
+Measures how the pets move, in the running rig: node tools/tests/pets.mjs [only=beast_wolf,raven,minion] [tell=1]
+  slide  how fast a paw that is down skids over the ground, m/s, at the own speed of each gait (0 is perfect; under 0.1 passes)
+  pop    the fastest any limb turns from one sixtieth to the next, in degrees, through every gait, start, stop, turn, clip and blow (over 60 is a jump cut)
+  sunk   how deep the lowest point of the body goes into the ground, and floats: how high above it it hangs while it should lie or stand on it, cm
+  ms     what one update costs, thousandths of a second
+```
+
+### `tools/tests/play.js`
+
+```text
+Plays the game without waiting for the picture: steps the clock as fast as it will go, reports what happened, and takes pictures along the way.
+  node tools/tests/play.js class=paladin secs=60 shots=10,25,40 size=1280x720 lvl=1 seed=3 q=low
+  do=<script, G and APP are at hand>  runs before the first step, eval=<expression, G and h>  is printed at the end
+```
+
+### `tools/tests/portal.js`
+
+```text
+The way out waits for an answer: a hero who stands in the open portal must not be taken while "Three doors" is asked, and goes once it is answered.   node tools/tests/portal.js   (half a minute)
+```
+
+### `tools/tests/poses.mjs`
+
+```text
+How well does a hero pose? What docs/style/posing.md asks for, measured without a browser: weight on one leg, hips against shoulders, a bend from the foot to the head, the face up to the game's camera, and what is held seen beside the body and not in front of it.
+  node tools/tests/poses.mjs [heroes] [blows=1: the picture of the hit in every blow too] [faces=1: who looks at the floor after a blow, a skill, a sign] [v=1: both hands and the worst side] [try="{keys:[...]}": another poise than the written one]      about 2 s a hero
+```
+
+### `tools/tests/ride.js`
+
+```text
+Rides a place from end to end alone, as fast as the machine can: cars, banners, deaths, what hurt the hero and how much (in whole lives).
+  timeout 60 node tools/tests/ride.js class=paladin seed=3 lvl=12 wall=50 [area=iron_express] [q=low] [max=900 game seconds] [shots=1] [eval=<expression>]
+```
+
+### `tools/tests/scale.mjs`
+
+```text
+Plays every class to the top on paper: a hero of each level, dressed as such heroes are, nailed as the planner nails them, against enemies of that level.
+  node tools/tests/scale.mjs            the table and the verdict       v=1  every class
+kill: seconds one hero's ordinary round of skills needs for one ordinary enemy; stand: ordinary blows of one enemy the hero can take, all told.
+```
+
+### `tools/tests/shape.mjs`
+
+```text
+Reads the shape of a model without a browser: attributes, triangles, distances, box. For tests that need the mesh itself (wreck.mjs).
+```
+
+### `tools/tests/shelf.js`
+
+```text
+Does a second visit start from what the first one kept (sw.js), without the network if need be, and does it notice a new edition?   node tools/tests/shelf.js
+```
+
+### `tools/tests/ship.mjs`
+
+```text
+The deck of the Sky Lanes, laid out without a screen: the same twice, every spot within reach, nobody past the bulwark, room to fight, boats that do not lie in one another, and every tale told to its end.
+  node tools/tests/ship.mjs            [map: any word prints the deck]   the layout is src/world/skyship.js; the flight itself is played through by tools/tests/flight.js
+```
+
+### `tools/tests/siege.mjs`
+
+```text
+The castle of Thornwick Motte, laid out without a screen: the same twice, every spot within reach, nobody out by anything but the gateway (and, once the wall is down, the hole).
+  node tools/tests/siege.mjs            [map: any word prints the yard]  the layout is src/world/siege.js, drawn by world/ramparts.js, played by live/siege.js; the night itself is played through by tools/tests/night.js. Also: no two of the company move or strike alike, nor like the brood
+```
+
+### `tools/tests/skins.py`
+
+```text
+No model may ship with an empty, black or one-coloured skin: a bake that failed leaves exactly that. And no body whose points hang on nothing, on a bone that is not there, or whose shin, foot or arm holds
+nothing while its twin on the other side does (then the limb hangs on the skirt and the foot walks alone).
+   python3 tools/tests/skins.py [name...]      every .glb in assets/models, or the ones named
+```
+
+### `tools/tests/smash.js`
+
+```text
+Things that break, in the game itself: a finger breaks what it touches, at once; what is cut fits what stood there; ten at once cost no long picture; and the hero alone breaks little.
+  node tools/tests/smash.js                      a finger: taps, a stroke over several, ten at once, what flew into the bag
+  node tools/tests/smash.js auto=90 seed=3       lets the game play itself so many seconds and counts what broke, in a fight and outside it
+  node tools/tests/smash.js look=t_crate,t_urn out=<folder> size=390x844 [area=] [zoom=] [near=1: the eye on the thing, no interface]    pictures of a thing: before, .1, .3, .8 and 3 seconds after the finger
+```
+
+### `tools/tests/spike.js`
+
+```text
+Which steps of the game take too long, and who in them: node tools/tests/spike.js <class> <seconds> <level>     (measure on a machine that does nothing else)
+```
+
+### `tools/tests/strewn.mjs`
+
+```text
+What stands about and breaks in the places that are laid by hand (train, ship, siege, town): how many, how many kinds, how many on top of another, and how many stand where no way opens when they go.
+  node tools/tests/strewn.mjs [seeds=3]        a second. The other lands: tools/tests/wreck.mjs
+```
+
+### `tools/tests/stuck.js`
+
+```text
+Plays until the hero has died a few times in one spot, then tells second by second what happens there: who, how far, how much it has left, what the hero does.
+  timeout 100 node tools/tests/stuck.js class=ranger seed=11 lvl=12 area=infernal_forge [n=5 deaths] [secs=20]
+```
+
+### `tools/tests/style.mjs`
+
+```text
+node tools/tests/style.mjs          does what is written keep to docs/style? Colours, faces and sizes of the interface, forbidden words, dead links between the papers, files too large for a phone.
+Faults make it fail; "known" are old sins with a place in this list: take one out when it is mended, never add one to get through.
+```
+
+### `tools/tests/syntax.mjs`
+
+```text
+Every module, really parsed: `node --check` lets module syntax errors through in a .js file. Also: every relative import must exist and export what is asked of it.
+```
+
+### `tools/tests/three.mjs`
+
+```text
+Lets node find `three` where the game keeps it (vendor/). `import './three.mjs'` first, then the game's modules by `await import(...)`: static ones are linked before this has run.
+```
+
+### `tools/tests/title.js`
+
+```text
+The way in, as a player meets it: the title while loading, the tap, the hall. node tools/tests/title.js [w] [h] [touch]
+```
+
+### `tools/tests/town.js`
+
+```text
+Herrington Hollow, tried the way a player would: every panel opened and used at levels 1, 40 and 100, then a visit nobody steers, from the gate to the portal.
+Before that its walls: water is poured into the square, and none of it may get out except by the road.
+  node tools/tests/town.js [levels=1,40,100] [class=paladin] [size=390x844]
+```
+
+### `tools/tests/tree.mjs`
+
+```text
+The Flayed God must be sound: baked as drawn, all of one piece, every word of it understood, nothing too close for a thumb, everything within reach of somebody.
+  node tools/tests/tree.mjs
+```
+
+### `tools/tests/twins.mjs`
+
+```text
+Do two skills of one hero end in the same picture? unique.mjs compares what is written down; this plays every skill without a browser and compares what is SEEN from the hit on (0 to .32 s after it):
+where head, chest, hips, elbows, hands, knees, feet and the far end of the weapon are, seen from the hero. Printed: the pairs nearer than `lim` centimetres to each other, the nearest first.
+  node tools/tests/twins.mjs [necromancer wizard ...] [lim=11] [clips=1: the blows and the common deeds too]      about 3 s a hero, four at a time
+```
+
+### `tools/tests/unique.mjs`
+
+```text
+No two skills of the game may look, move or sound alike. Every look is played dry (no picture) and written down: its gesture, its solids, arcs, sigils and
+strands with their matter and colour, its sounds. Then all are compared. FAILS when two are too near. The two signs of every class (`signature`, `ultimate`) are
+played and compared as well, with each other and with all skills; a book without one of them FAILS.
+  node tools/tests/unique.mjs [class,class] [--near 12] [--all: classes without a book count as failures]
+```
+
+### `tools/tests/vigil.js`
+
+```text
+What there is to do while it plays itself (src/live), counted: the game runs fast and unseen, nobody touches it (or somebody taps whatever they see, tap=.6 of the time).
+  node tools/tests/vigil.js classes=paladin,wizard secs=300 tap=0 lvl=12 area=ruined_temple
+Every column is how often per ten minutes. gold, xp: what the hand adds is the difference between a run with tap=0 and one with tap=.7.
+```
+
+### `tools/tests/walk.js`
+
+```text
+One whole walk through a land on auto-play, as fast as it goes: how it ended, how often and where the hero died, how long the guardian stood, the longest standing still. If the guardian stood over 130 s, a line about both every eight seconds.
+  node tools/tests/walk.js area=forsaken_wilds class=barbarian seed=3 lvl=6 [size=390x844] [last=4: only the last four rooms] [secs=158 of real time at most]        two to three minutes, last=4 one
+```
+
+### `tools/tests/walls.mjs`
+
+```text
+Is there a wall wherever a wall should be? Builds many areas of every land without a screen and walks round every edge of every floor:
+  1. every side of every floor tile that has no floor beyond it carries a tall wall, a low one, a fence or a railing
+  2. every tall wall ends in a post, so that no two walls ever meet in an open corner
+  3. the low walls are really there: looked for in the mesh itself, every quarter of a metre along, never lower than a shin
+  4. nobody can walk through one, and every model that is named exists
+  node tools/tests/walls.mjs [seeds=12]
+```
+
+### `tools/tests/webs.mjs`
+
+```text
+Finds skin that tears into webs when a body moves, in the running rig: node tools/tests/webs.mjs [only=paladin,golem] [out=webs.json] [min=250] [part=0/3]
+Every body walks, runs and strikes. A triangle is a web while one of its sides is 2.4 times and 5 cm longer than it was made. Printed: the most web at one moment, square centimetres,
+when that was, and between which bones. calm=1: only the twelve seconds of a hero who stands still, which the player looks at longest. low=1: the same for the far level. snip=1 adds the scraps that hold a sleeve or a hand to a hip or a leg to assets/models/snips.json, and the loader (core/glb.js) leaves them out: once without and once with low=1, one process at a time. LOOK at the suit from behind with and without its line (judge.js suit=...): a wider rule once cut every stretched scrap, the numbers were lovely, and the Totem Master's coat had a black hole under the arm. out= keeps the corners of every such triangle, for tools/forge/mend.py. Fails if a body shows more than `min`.
+```
+
+### `tools/tests/whips.mjs`
+
+```text
+Does an arm flicker? How far forearm and hand turn from one picture to the next, seen from the chest, in every clip, sign and gesture of every hero (motion.mjs sees the joints one by one: three small jerks are a big one). No browser, a minute.
+  node tools/tests/whips.mjs [heroes] [lim=70: degrees a sixtieth of a second]
+```
+
+### `tools/tests/world.mjs`
+
+```text
+The world map holds together, and nothing from the first game was forgotten.   node tools/tests/world.mjs   (set VELSCOUR to its checkout to compare names)
+```
+
+### `tools/tests/worldmap.js`
+
+```text
+The map screen on a desktop and on a phone both ways: every land opens, every place can be read, names and cards stay on the screen.
+  node tools/tests/worldmap.js [shots]     (shots: saves pictures to tools/tests/out/map_*.png at twice the size)
+```
+
+### `tools/tests/wreck.mjs`
+
+```text
+Things that break (src/live/cut.js, src/data/brittle.js, src/world/gen.js), without a browser, in seconds:
+  1. every model of the table cuts: its skin is there before and after within 1%, no piece is half of it, none is empty, every number is one, and the triangles stay within bounds
+  2. every land has at least eight kinds of them and its rooms ten to twenty-five, a stack here and there, and one can still walk
+  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200]
+```
+
+### `tools/tests/wreckcost.js`
+
+```text
+Where the time goes when ten things break in one step: the ten together, every step after it, and which function of live/wreck.js and its neighbours took how long (total/calls/longest, in ms). Three rounds: the first also pays for what is done for the first time.
+  node tools/tests/wreckcost.js [q=mid] [area=...] [seed=3]        a minute, two on a busy machine
+```
+
+### `tools/tests/wrists.mjs`
+
+```text
+Is any wrist bent or wrung as no wrist can be? Plays stance, walk, run, every blow, deed and skill of every hero without a browser and measures each hand against its own forearm, as the skin gets it.
+  node tools/tests/wrists.mjs [monk paladin ...] [all=1: every movement, the worst first]      about 5 s a hero, four at a time
+  node tools/tests/wrists.mjs foes=1 [hymn_husk ...]      the same for the hands of the enemies: standing, going and their first five deeds, in half a minute. Theirs may bend a little further, some are claws (72, wrung 75)
+flex: towards the palm or the back of the hand (a real one: 70); side: towards thumb or little finger (30); wrung: turned about the forearm between the two bones of the skeleton (45). Counted is a movement in which a wrist goes 12 degrees beyond that for more than .05 s, or in standing and going at all.
+```
+
+## Making: bodies, suits, things, paint (`tools/forge`)
+
+### `tools/forge/armourer.py`
+
+```text
+New suits of armour out of the ones we have: pieces of several suits on one body, things bolted on, struck into new metal, cut from new cloth, and one hand over all of it.
+
+    . tools/meshy/env.sh; $PY tools/forge/armourer.py [suit ...] [--out DIR] [--jobs 2]        recipes: tools/forge/suitbook.py; costs nothing
+
+A recipe:
+  wear  {slot: 'class_suit'} or a pair (left, right) for shoulders, gloves and boots; `all` stands for every slot not named
+  grow  {slot: factor}: that piece bigger or smaller round its own bone; for the helm (x, y, z) is allowed
+  add   [(slot, thing, bone, way, lift, turn, size, look, more)]: bolted onto that piece and worn with it. bone 'arm*' does both sides, mirrored
+        it stands where a line from the joint towards `way` (x, y, z; x points outwards) leaves the piece, `lift` metres above that (below: minus), its foot down and its top along `way`; turn is about its own axes, size its longest side in metres
+        thing: a model's name, or a shape of ours (tools/forge/bolts.py, about ninety; each says there what it is and, in [brackets], what its parts are)
+        look: None keeps the model's own paint; else one of LOOK's names (gold, iron, bone ...); a tuple of them gives each part of a shape its own
+        more: up=1 (stays upright), free=1 (`way` is a plain offset from the joint), both=1 (a second one mirrored, on the same bone), hold='clav*' (goes with that bone although it is placed from the other: long things on a shoulder, which must not swing with the arm), off=(x, y, z) moves the start of the line, part=(from, to) of its height, tris=, stretch=(x, y, z), den= (how finely it is painted, 1: like the armour), and what the shape itself takes (bend=, n=, r= ...)
+  dye   {metal, trim, cloth, leather, pale: a LOOK name or (r, g, b)}: what each stuff becomes; anything not named keeps its colour; dye_of: {suit: a dye for what came from that one}, dye_at: {slot: a dye for that piece}; both need name only what differs; gain: {suit: 1..5} how readily that one's paint is taken for metal (measured, when not said)
+  slime 1: what is blue on a Slime Lord's own pieces is himself, and stays blue
+  blood 0..1, mud 0..1, scuff 0..1 (bare edges), rust 0..1, frost / moss / wax 0..1: what has happened to it; dust (LOOK, 0..1): a powder that has settled; cracks (glowing LOOK, 0..1): light in the cracks of it; tiles (LOOK of the thread, size in metres): small plates sewn together
+  lace  {slot: (LOOK of the threads, LOOK of what is behind[, how much lighter counts as thread, .02])}: a net or lace painted on that piece, told apart dot by dot
+  fur   dict(of=[suits], look= a LOOK or several, hem=, dirt=, flow=(bone, offset)): the pale pelt of those suits, and anything of ours in those LOOKs, painted anew as long hair; light at the tips, dark at the roots, dirty up to `hem` metres above the road; it hangs down, or grows away from `flow`
+  shave {slot: (height, lean[, radius])}: that piece is cut off so many metres above the joint of the head (plus lean times the way to the front), because a hat of ours sits there; with a radius only inside it, so that a collar does not come through a hood
+  body  the suit whose bones it hangs on (else the chest's). A suit that takes the place of an old one of the same name reads the old one from tools/forge/source/
+  A LOOK that shines (cinder, soul, flame ...) may be a dye too: then the embroidery glows.
+  No suit comes out over 28,500 triangles: what is too much is thinned out of the armour, never out of what was bolted on. Scraps that touch nothing are dropped, and those that touch something are made to move with it; it says how many.
+  Afterwards: node tools/tests/webs.mjs only=<suits> out=webs.json, and tools/forge/mend.py for any over 8000 cm2. A suit that is built again has forgotten its mending and its cuts (tools/forge/part.sh, always last). Suits already cut make poor cloth for new ones: UNCUT=<folder of uncut .glb files> is read before assets/models.
+```
+
+### `tools/forge/backs.py`
+
+```text
+What a shield looks like to the one who carries it. The modeller drew the crest on both sides; here each shield gets a back of its own: oak boards or stretched hide, an iron band, a padded strap for the arm and a grip for the hand.
+
+    . tools/meshy/env.sh; $PY tools/forge/backs.py [w_name...]        all shields without a name; once each: the old crest is cut away for good
+
+The sheet grows by a quarter at its foot for the new stuff, everything that was on it stays where it was.
+```
+
+### `tools/forge/bolts.py`
+
+```text
+Things the armourer bolts on (armourer.py): shapes of our own, about a metre big, +Y out of the body, +Z to the front, foot at the origin.
+A shape is a function that returns one mesh (points, paint coordinates, triangles), or a list of them: then each part of the list takes its own look from the recipe, in the order written behind it.
+```
+
+### `tools/forge/build.py`
+
+```text
+python -m tools.forge.build <model> [more] [--fast]      (run from the repo root, with the Forge's venv; see docs/FORGE.md)
+```
+
+### `tools/forge/foebook.py`
+
+```text
+One recipe for each foe: BOOK[name](s), s a foepaint.Foe. Places in centimetres of the ruler (foepaint.py map), colours from the critics' second round (docs/critics/foes/round2_*.md) and docs/briefs/foes_paint.md.
+What holds for all: one colour over most of a body, a second beside it, one loud spot; blood only where something happened; no metal but metal; nothing glows without a fire; a face that one finds from above.
+```
+
+### `tools/forge/foelook.py`
+
+```text
+Looking at foes on the painter's table: ruler pictures and measurements for the recipes in foebook.py. Nothing here writes a model.
+
+    . tools/meshy/env.sh
+    $PY tools/forge/foelook.py map out.jpg <name>[:height of the head[:half the picture]] ...    the old paint with the ruler: front, side, back, head from in front and from 50 degrees. Read places off it
+    $PY tools/forge/foelook.py try out.jpg <name>[:height[:half]] ...                            the same, painted by its recipe; prints how light it is in the middle, in its darks and in its lights
+    $PY tools/forge/foelook.py head out.jpg <name>[:height[:half]] ...                           the head alone from four sides, large, old paint
+    $PY tools/forge/foelook.py at <name> <yaw>:<x>:<y> ...                                       what lies at these places of the ruler: place in space, colour, metal, roughness, part of the body
+    $PY tools/forge/foelook.py parts out.jpg <name> ...                                          the parts of the body in colours, the weight of the skirt bones, metal and roughness: what a mask can be cut from
+About 10 to 20 seconds a foe on a free machine. Heights and halves in centimetres of the ruler (a neck stands at 150).
+```
+
+### `tools/forge/foepaint.py`
+
+```text
+The paint of the foes: one calm colour for each stuff, blood that has a cause, faces that one finds from above. One recipe for each foe, laid on by place on the body (tools/forge/foebook.py).
+
+    . tools/meshy/env.sh; $PY tools/forge/foepaint.py <name>...            paints, then lays the paint on the far levels (resheet.py --again) and measures the relief (relief.py --add)
+    $PY tools/forge/foepaint.py map <name> out.jpg <yaw,yaw> [x0,x1,y0,y1 px]   the body with a ruler, in centimetres of a body of ordinary size: what is read off there goes into the recipe
+    $PY tools/forge/foepaint.py try <name> out.jpg <yaw,yaw> [x0,x1,y0,y1 px]   the same, painted, without writing the model
+
+The old paint is always taken from the commit named in SRC (the state the critics of round two saw), never from the file that was painted last: a recipe may be run as often as one likes. Points, bones and triangles are those of today's file.
+If somebody gives a foe another sheet (its points lie elsewhere in the picture), the tool stops and says so: then that state becomes its new source, in FROM.
+```
+
+### `tools/forge/forge.py`
+
+```text
+The Forge, part 2: a sculpt becomes a game model.
+
+    solid parts (SDF trees) + cloth sheets (parametric grids) + bones
+      -> mesh (marching cubes, decimated, snapped back on the surface) -> UV atlas (xatlas)
+      -> textures shaded per texel straight from the exact surface (albedo, normal, occlusion/roughness/metal, emissive)
+      -> skin weights -> assets/models/<name>.glb
+
+See docs/FORGE.md for the conventions (scale, axes, budgets, bone names).
+```
+
+### `tools/forge/fxatlas.py`
+
+```text
+Paints the two effect sheets from nothing but numbers.
+   assets/tex/fx.webp      8 x 8 tiles of 128: glows, smoke, sparks, blood, feathers, runes, skulls... (white on clear; colour comes from the game)
+   assets/tex/splat.webp   4 x 4 tiles of 256: drops, sprays, bursts, pools, smears, footprints (height of the blood)
+```
+
+### `tools/forge/graft.py`
+
+```text
+New models out of the ones we have: cut, bend, scale, repaint and join parts of finished GLBs into one model with one set of textures.
+
+    python tools/forge/graft.py [name ...] [--out DIR]      recipes are in RECIPES; run from the repo root, costs nothing
+
+A part: from (model), keep (f(V) > 0 is kept, cut cleanly), size (one number or x, y, z), turn (degrees x, y, z), at (where its origin goes; may start with a bone's name), bend (f(V) -> V),
+paint (f(base 0..1, orm 0..1) -> base, orm, glow or None), bone (creatures: which bone carries it).
+Or a binding that closes a join: wrap ('leather' or 'bronze', from tools/borrow/tiles), y (the height it goes round), h (how tall), near (only what is this close to the axis counts for its girth).
+```
+
+### `tools/forge/hands.py`
+
+```text
+hands.py : has every suit two hands, two feet and a head? Measures how far the skin of the last bones reaches past the wrist, in metres
+```
+
+### `tools/forge/held.py`
+
+```text
+What a foe carries, set right: python tools/forge/held.py names...   (once per model; writes `held` in the extras)
+  CENSER  a thing on a chain that was sculpted standing on its head is turned round, its ring laid in the palm, the chain shortened and hung on bones of its own (hng1...), so that it swings (anim/brood.js, `hangs`)
+  LOOSE   what lay on the ground when it was made and came along (a slab of turf under a gravestone, blades of grass, needles) goes, in every level
+  FLAME   a flame burns: the painted chip gets a patch of light of its own (an emissive sheet, black but for that patch) and, where it hung in the air, a candle and a wick under it
+  HOLLOW  a shell one can look into from behind gets a dark core
+  SKULL   a face that is a lump gets a skull of our own stock, with its own paint: his sheet grows by a strip at the bottom, the donor's sheet lies in it
+Afterwards tools/forge/relief.py --add <name>, relief.py --check, tools/tests/skins.py, and a look at it (tools/review/judge.js).
+```
+
+### `tools/forge/hold.py`
+
+```text
+What is stiff belongs to one bone, and nobody wears his coat on his knees: python tools/forge/hold.py [--dry] names...
+The rigging of a generated body gives every point to the bones that are near. So a stone beam bends between five bones, a cage is pulled along by the arms, a fur collar nods with the head, a jacket walks with the thighs.
+First what holds for everybody (the thigh ends at the hips), then what is said here for one body (RULES). After it: tools/forge/part.sh <names>, which cuts what is still fused between two things, mends and measures.
+python tools/forge/hold.py free webs.json   cuts a limb (never the neck) out of the load it is fused to (webs.json from tools/tests/webs.mjs), for those with a stiff load.
+The far levels stand on the same places as the near one and are changed with it. Nothing is added or taken away here, only weights.
+```
+
+### `tools/forge/limb.py`
+
+```text
+An upper arm for somebody who never had one: python tools/forge/limb.py wicker_porter
+A body that carries a basket is sculpted with its arms coming out of the wicker. When the basket is stiff (hold.py) and the arm goes up, there is nothing between the shoulder and the elbow. The fore-arm is laid a second time
+along the upper arm, with its paint, a little thicker, on the upper arm's bone, in every level. To be run once for a model: it writes `limbs` in the extras and will not do it twice. Afterwards tools/forge/relief.py --add <name>.
+```
+
+### `tools/forge/logo.py`
+
+```text
+The title, sculpted: VELSCOUR in splintered bone on a bed of meat, and a flayed 2 with a spine in it. Nothing here leaves the machine.
+
+    python tools/forge/logo.py relief      the fine surface: heights, normals, what is bone and what is meat     (tools/tests/out/logo/)
+    python tools/forge/logo.py model       the solid, with thorns, ring, hooks and teeth, and the places it drips from -> assets/ui/title/
+
+The letters start as Cinzel (OFL) capitals (logo_glyphs.png: 900 px to a capital, nine cells of 1500) and are grown, spurred and broken from there.
+```
+
+### `tools/forge/many.sh`
+
+```text
+Bake several models at once, one process each, three at a time. usage: tools/forge/many.sh [--fast] <model...>
+```
+
+### `tools/forge/marks.py`
+
+```text
+Paints the Nailed Eye, the mark of Velscour, over a sign on a prop that looked like something else: $PY tools/forge/marks.py
+The place is found on the model itself: the triangles under the old sign say which way the sheet lies on the table, so the eye looks at whoever plays.
+```
+
+### `tools/forge/mats.py`
+
+```text
+The Forge, part 3: the GRIM NOCTURNE material library.
+
+Colours come only from the Velscour style lock's ramps (dark -> light, sRGB). A painter reads the exact surface
+(occlusion, curvature, slope, noise) and answers with albedo, roughness, metalness and light. Shared by every model, so
+steel is the same steel on the Paladin, on a knight and on a coffin nail. See docs/STYLE_DIRECTIVE.md, "Surfaces".
+```
+
+### `tools/forge/mend.py`
+
+```text
+What critics found in the sculpt of a foe, mended: python tools/forge/mend.py names...   (once per model; writes `mended` in the extras)
+  sole    a block-heeled shoe or a foot on a block becomes one flat sole: what is hollow between heel and ball goes down to the floor
+  cut     points inside a box go, with every triangle that hangs on them (a needle, a rod, a splinter); `piece`: only whole loose pieces whose middle lies in the box
+  tuck    the upper edge of a loose rag goes on under the cloth above it, so that a slit is no hole
+  part    cloth and what is under it are pushed apart (seen from behind), so that nothing comes through when he bends
+  longer  a hem goes down
+  turn    loose pieces turn about a point (degrees x, y, z)
+  wide    loose pieces grow across (a blade as thin as wire)
+  joint   turned bone: a ball, a socket, a spine, a cap; colour from a spot of its own, dark in the crease
+  thread  a cord that sags between two points
+  skirt   a torn widow's skirt from the belt to the calf, open in front, cloth from his own cape
+  wings   arm, thumb and four fingers of bone with torn skin between them, two bones each side, so that they lag behind him (anim/brood.js, `hangs`)
+  lamp    a sheet of light made anew: flames bright at the wick, and what stands near them lit by distance, not by a patch
+Afterwards tools/forge/relief.py --add <name>, relief.py --check, tools/tests/skins.py, and a look at it (tools/review/judge.js).
+```
+
+### `tools/forge/part.py`
+
+```text
+Parts what was made as one skin: boot from hem, sleeve from cape, left leg from right. A generated body is a single shell, fused wherever two things touched on the day it was made, and no
+averaging of weights helps there: it only makes the rubber smoother. So: around every tear each point is told which ONE thing it belongs to (its neighbours vote), and the triangles that still stretch between two things are taken out.
+  node tools/tests/webs.mjs only=<names> out=w1.json ; python tools/forge/part.py grip w1.json      points take sides
+  node tools/tests/webs.mjs only=<names> out=w2.json ; python tools/forge/part.py cut w2.json       what still spans two things is cut; what stretches within one thing is left to mend.py
+tools/forge/part.sh <names> does all of it, and mends, and measures again.
+```
+
+### `tools/forge/part.sh`
+
+```text
+part.sh <names...> : grips, cuts, mends and measures (see part.py). The softening at the end is kept only where it helped.
+```
+
+### `tools/forge/parts.py`
+
+```text
+The Forge, part 4: anatomy and dress. Builders that return SDF trees, shared by the hero and the temple's dead.
+```
+
+### `tools/forge/relief.py`
+
+```text
+Which way up is the relief of a model? Generated models keep their normal maps with green pointing down the picture, sculpted ones with green pointing up,
+and suits put together from both hold both. The game needs the tangents to agree with the map, patch by patch, or every crease is lit as a ridge.
+
+  . tools/meshy/env.sh; /opt/bl/venv/bin/python tools/forge/relief.py            measures (needs scipy) every model and writes assets/models/relief.json: for each that disagrees, the vertices to turn
+  ... tools/forge/relief.py --add a b c    measures only these and puts them into the list (after building or repainting a model)
+  ... tools/forge/relief.py a b c      says what it finds on these, writes nothing
+  ... tools/forge/relief.py --check    quick: every listed model still has the length it was measured at
+
+Three witnesses, patch by patch (a patch is a piece of the picture that hangs together):
+  facets  a baked map leans the way the triangles under it lean
+  curl    a map that comes from a real height closes round every little square, one way up only
+  light   creases are painted darker than edges
+The models themselves stay as they are; src/core/glb.js turns the listed vertices while loading. A model whose length has changed since is left alone and has to be measured again.
+```
+
+### `tools/forge/relod.py`
+
+```text
+Far levels of finished models, measured and made again where their paint is torn (a triangle that reaches from one patch of the sheet to another shows as a barcode).
+
+    . tools/meshy/env.sh; $PY tools/forge/relod.py [--fix] [name ...]        without --fix it only measures; without names, every model with levels
+```
+
+### `tools/forge/resheet.py`
+
+```text
+Far levels that stay whole. The paint of a sculpted model lies in thousands of tiny patches; every edge of a patch is a seam, the thinning may not touch a seam, and so it tears what is left:
+crowns become stumps, hair becomes shards. The player sees exactly that: on a phone foes are drawn at the third level, on the best setting at the second.
+Here a model gets two levels, each thinned from the body without its seams and each with patches of its own on the one sheet: near (best setting, guardians) and light (phone, shadows); a thing without bones uses the light one from the second level on.
+Where the second level is whole already and light enough for a phone, it simply serves as the third as well.
+Paint, roughness and creases are carried over by place, so nothing is painted anew and nothing is bought.
+
+    . tools/meshy/env.sh; $PY tools/forge/resheet.py --survey [out.json]      who loses skin at a distance: the share of the near surface that has no far surface within 1.2% of the size
+    $PY tools/forge/resheet.py [--dry] [--keep .74,.34] name ...               makes both far levels again. Bones and weights stay as they are.
+    $PY tools/forge/resheet.py --again name ...                               after somebody has painted on such a model: the new paint onto the far levels too
+    afterwards, always: /opt/bl/venv/bin/python tools/forge/relief.py --add name ...
+
+Nothing is written when the far levels are not better than before.
+```
+
+### `tools/forge/sdf.py`
+
+```text
+The Forge, part 1: signed-distance-field sculpting.
+
+A model is an expression tree of primitives and operators (all in metres, Y up, the creature faces +Z, its LEFT is +X).
+The tree is compiled into a flat stack program that numba runs over millions of points, so the same exact surface is used
+for meshing, for the baked normal map and for ambient occlusion. See docs/FORGE.md.
+```
+
+### `tools/forge/sixstar.py`
+
+```text
+Looks for six-pointed stars in painted sheets and pictures: two triangles laid over each other, drawn as lines or filled, dark or light, turned any way, from 14 to 170 pixels. The owner wants none anywhere in the game (docs/STYLE_DIRECTIVE.md, 1).
+
+    . tools/meshy/env.sh
+    $PY tools/forge/sixstar.py [name or picture ...] [--out hits.jpg] [--over .62]        names of models (their colour sheets) or files (webp, png); none: every model, four at a time, half an hour
+    $PY tools/forge/sixstar.py --test                                                      paints 24 stars on 24 sheets and says how many it finds again: that is how far it can be trusted
+
+It prints how alike (1 is a perfect star; rosettes, flowers and wheels with six spokes come to .5 or .6), where on the sheet and how large, and with --out it lays the best finds side by side: LOOK at them, the number only says where.
+Marks that a program draws (src/render/fx.js) are caught by tools/tests/style.mjs, not here.
+```
+
+### `tools/forge/stretch.py`
+
+```text
+Finds skin that tears into webs when a body moves: python tools/forge/stretch.py [--min 0] [names...]
+Every body is bent into strides, reaches and a crouch with its own weights; a triangle counts as a web when one of its sides grows by more than 2.6 times and 6 cm.
+Prints how many square centimetres (at rest) of each body do that, in which pose, and between which bones. Nothing is changed; tools/forge/mend.py mends.
+```
+
+### `tools/forge/suitbook.py`
+
+```text
+The suits the armourer makes (tools/forge/armourer.py), three and more for every class. Each has a story, a silhouette nobody else has, and a stuff of its own.
+```
+
+### `tools/forge/suitlook.py`
+
+```text
+Finding a fault on a hero's suit before one paints or cuts: which triangle, which bone, what tears when he moves. Nothing here writes a model. Pictures of a suit with the ruler: touchlook.py.
+
+    . tools/meshy/env.sh
+    $PY tools/forge/suitlook.py clasps out.jpg <suit> ...                          every round clasp of ROUND (touchbook.py): above as the model is, below after clasp() alone, without the rest of the recipe
+    $PY tools/forge/suitlook.py seen <suit> <yaw> <x0,x1,y0,y1> ["b > r + .1"] [n]    the n triangles seen largest in this window of the ruler, those whose paint fits the rule: middle, normal, colour, bone
+    $PY tools/forge/suitlook.py webs <suit> ...                                    triangles that are drawn out like webs when an arm goes up or both go forward: how many, how large, the worst eight with their bones
+    $PY tools/forge/suitlook.py loose <suit> ...                                   pieces that touch nothing: size, gap at rest and the widest gap in any pose of Hand.steps
+Half a minute to two minutes a suit; a short name is enough (bard for bard_tragedian). A triangle's place is where to look for a hole, a splinter, a thread; its bones say why it flies.
+```
+
+### `tools/forge/thin.py`
+
+```text
+Fewer triangles in the near level only, taken where they are wasted: python tools/forge/thin.py <name> <most> [bones=handL,handR]
+For a body that is a little over what its kind may have (tools/tests/paint.py says so). Seams of the paint and open edges stay where they are; the far levels are not touched. Afterwards tools/forge/relief.py --add <name>.
+```
+
+### `tools/forge/title_arms.py`
+
+```text
+The two arms that haul the title down: the Barbarian's own, cut from his finest model, skin and all, smoothed, shut round the ring of thorns, and then ruined (title_ruin.py says how).
+
+    python tools/forge/title_arms.py       -> assets/ui/title/arms.bin, arms_low.bin (points, weights, joints) and arms_c / arms_n / arms_o.webp (his paint, relief, shine)
+
+tools/forge/logo.py reads arms.bin to know where they are, so that blood falls on them and from them: after this tool, run that one. Lengths inside are his own centimetres; the hand's frame is s (wrist to fingertips), l (little finger to thumb), n (palm to back).
+```
+
+### `tools/forge/title_ruin.py`
+
+```text
+What was done to the two arms of the title: the owner wants them grotesque. The Barbarian's own arms (title_arms.py), torn open to the bone, swollen, and nailed through.
+
+Every wound is a rule in space, told in the limb's own measure (x along it in cm, f round it: 0 towards the eye, + outwards), so it runs over seams and straps alike. `wounds` moves the flesh and gives the paint; `things` builds what stands out of it or hangs from it.
+First arm (left on the screen): the bracer is torn open from wrist to elbow, muscle and both bones bare; two fingers are bone. Second arm: iron driven through, boils, the elbow broken out through the skin, the little finger gone.
+```
+
+### `tools/forge/touch.py`
+
+```text
+The last hand over the twenty heroes as they first stand there: the painter's own sheet at full size, then colour, dirt, scars and blood, laid on by place on the body, not by place on the sheet.
+
+    . tools/meshy/env.sh; MESHY_RAW=<folder of raw models> $PY tools/forge/touch.py [names...] [--view out.jpg]      all twenty without a name; recipes: tools/forge/touchbook.py
+
+It starts from the raw sheet every time, so it may be run as often as one likes, after part.sh. Most recipes change only the pictures; some also bolt things on, press a few points into shape, cut a web or drop loose splinters (what of that can be undone: docs/briefs/painter_state.md).
+Without the raw model it takes the sheet that is in the .glb, twice the size; on a suit that is painted already it then stops. After it: tools/forge/relief.py --add <names>.
+```
+
+### `tools/forge/touchbolts.py`
+
+```text
+What is bolted onto the twenty first suits, and the paint of it (touchhand.Hand.mount): crowns, horns, moons, wings, a crow. Shapes in metres, foot at the origin, +Y out of the body, +Z to the front.
+A painter gets the bare canvas q (touchhand.Dab) and works by place on the thing: ribs run round a horn, soot lies in the pits, what stands out is worn.
+```
+
+### `tools/forge/touchbook.py`
+
+```text
+What the last hand does to each hero (tools/forge/touch.py): one strong colour of his own in the upper third, dark and quiet below, a face with a past, and the road on all of it.
+t.face(y, xl, xr): where the eyes are (centimetres from the joint of the head; tools/forge/touch.py --view shows them). Strokes on the face count in half eye distances from between the eyes, x to the hero's left.
+```
+
+### `tools/forge/touchhand.py`
+
+```text
+The steady hand behind touch.py: masks cut with a knife instead of sprayed, bolted things with a paint of their own, and small corrections of the skin itself.
+
+    . tools/meshy/env.sh; $PY tools/forge/touchhand.py <suit> out.png <yaw> <x0,x1,y0,y1> [px a centimetre] [now|raw] [pitch]
+
+draws the resting body from one side with a ruler on it, in centimetres: x across the picture, y above the floor, both for a body of ordinary size. What is read off there goes into Hand.cut(yaw, points).
+```
+
+### `tools/forge/touchlook.py`
+
+```text
+Looking at a suit on the painter's table, before the game sees it. Pictures of the body at rest, with a ruler in centimetres.
+
+    . tools/meshy/env.sh
+    $PY tools/forge/touchlook.py map <suit> out.jpg raw|now  yaw,x0,x1,y0,y1,px[,pitch[,grid]] ...     the untouched sheet (raw) or the one in the .glb (now): read places for t.cut(...) off the ruler
+    $PY tools/forge/touchlook.py try <suit> out.jpg          yaw,x0,x1,y0,y1,px ...                      the recipe of touchbook.py as it would look; the .glb keeps its paint
+    $PY tools/forge/touchlook.py loose <suit>                                                           pieces of skin that touch nothing (for t.shed)
+    $PY tools/forge/touchlook.py pair <suit or weapon> out.jpg <folder of older .glb> try|now yaw,... ...   above as it was, below as it is or would be; no ruler. A map of the sheet instead of the colour: SHEET=orm|normal|emissive; in a step instead of at rest: POSE=stride|astride|reach|wide
+    $PY tools/forge/touchlook.py thing <weapon> out.jpg [-] yaw,x0,x1,y0,y1,px[,pitch[,grid]] ...          a weapon with the ruler, from its own zero point
+yaw: 0 front, 90 his left side, 180 back. A whole hero: 0,-45,45,0,200,8 ; a face: 0,-12,12,155,188,34 .
+```
+
+### `tools/forge/touchthing.py`
+
+```text
+The last hand for things that are held or hung (assets/models/w_*.glb): paint by place on the thing, from the raw sheet each time, so that it may come again.
+  $PY tools/forge/touchthing.py w_frost_skull
+```
+
+### `tools/forge/touchview.js`
+
+```text
+How a hero looks in the game itself, as near as one likes: NODE_PATH=$(npm root -g) node tools/forge/touchview.js <out.jpg> <class> [shots]
+shots: names from the list below (front,side,back,face,bust,game ...) or yaw:tall:bone:up:pitch (0:.15:head:.03:.05 is a face, very near); PX=640 size, COLS=4
+a shot with @clip:share looks at a moment of a deed: bust@cast:.5,bust@hurt:.3,bust@die:.9
+```
+
+## Making: sculpted from numbers (`tools/forge/models`)
+
+### `tools/forge/models/common.py`
+
+```text
+What the temple's dead have in common: a skeleton from landmarks, limbs hung on it, rotten cloth.
+```
+
+### `tools/forge/models/faces.py`
+
+```text
+The heroes' heads. A real skull under real features: every number here is an anatomical landmark in metres,
+with the origin between the eyes (eye line y = 0, ear holes near z = 0, face towards +z). See docs/BESTIARY.md, "Heroes".
+```
+
+### `tools/forge/models/heroes.py`
+
+```text
+The heroes: one shared skeleton, three bodies, fifteen armour sets. Every set is six pieces (helm, shoulders, chest, gloves, legs, boots) and any
+piece goes with any other of its class: a set is one file, and the game shows only the slots being worn. Sets follow Velscour's class cards.
+
+A set is a list of materials in fixed places plus a choice of parts:
+```
+
+### `tools/forge/models/jewels.py`
+
+```text
+Rings and amulets. Each was something else before somebody wore it: a coffin nail, a knuckle, a gaoler's key, a noose, a little bell.
+They lie on the floor a third of a metre high, so that a phone shows them; the grip of a ring is its hole, an amulet hangs from its loop.
+```
+
+### `tools/forge/models/paladin.py`
+
+```text
+The Paladin: saint's-day processional guard of a sun cathedral. Velscour's armor_09 (the Reliquary Bearer) in the round.
+Silver / navy and gold; dark skin, close-cropped hair, full beard; sunburst on the right shoulder, a lit reliquary on the chest.
+```
+
+### `tools/forge/models/temple_a.py`
+
+```text
+Ruined Temple, first half of the choir. Each is one of Velscour's Dungeon Horrors in the round (docs/BESTIARY.md).
+```
+
+### `tools/forge/models/temple_b.py`
+
+```text
+Ruined Temple, the rest of the congregation, and the god that holds the roof up. See docs/BESTIARY.md.
+```
+
+## Making: what is bought (`tools/meshy`)
+
+### `tools/meshy/assets.py`
+
+```text
+Everything Meshy makes for the game: what it is, what it is drawn from, and how it is finished.
+
+Each entry is built in stages (concept -> model -> rig) by build(). `route`:
+  hero / foe   three painted views, sculpted from all of them (best faces)                       12 + 30 + 5 credits
+  set / folk   one painted front view, smart-topology sculpt                                      12 + 15 + 5
+  thing        cropped from a painted sheet of six (weapons, shields, props), smart topology      2 + 15
+Keep prompts free of names, graphic wording and anything about the player or the project.
+```
+
+### `tools/meshy/env.sh`
+
+```text
+source tools/meshy/env.sh        where Meshy's raw downloads go (outside the repo: they are big, and can be fetched again from the ledger)
+```
+
+### `tools/meshy/grounds.py`
+
+```text
+Surfaces of the world: painted flat by Meshy, made seamless here, with height, normals, roughness and occlusion worked out from the paint.
+
+    python tools/meshy/grounds.py paint      about 9 credits each, once
+    python tools/meshy/grounds.py make       writes assets/tex/<name>_{c,n}.webp   (c: colour + height in alpha; n: normal xy, roughness, occlusion)
+```
+
+### `tools/meshy/intake.py`
+
+```text
+Turns Meshy's rigged GLBs into game models: our bones (translation only, creature's left = +X, facing +Z), our regions and slots, WebP textures.
+
+    python tools/meshy/intake.py hymn_husk [more]        run from the repo root
+```
+
+### `tools/meshy/lineup.py`
+
+```text
+Contact sheet of concept art: python tools/meshy/lineup.py out.png per_row cell_width name [name...]   (@hero, @set, @folk... take a whole route)
+```
+
+### `tools/meshy/maps.py`
+
+```text
+The painted maps: python tools/meshy/maps.py sketch | paint [land...]   (one continent, thirteen lands; 9 credits each)
+```
+
+### `tools/meshy/maps_out.py`
+
+```text
+The paintings as the game loads them: assets/maps/<land>.webp (1536 x 1024).   python tools/meshy/maps_out.py
+```
+
+### `tools/meshy/meshy.py`
+
+```text
+Meshy, run from one ledger. Every paid task is written down before it is waited on, so nothing is ever bought twice.
+
+    python tools/meshy/meshy.py concept hymn_husk          front, side and back views from the Velscour sprite
+    python tools/meshy/meshy.py model hymn_husk            the sculpt, textured
+    python tools/meshy/meshy.py rig hymn_husk              bones and weights
+    python tools/meshy/meshy.py all hymn_husk mourner      every stage each asset still needs, side by side
+    python tools/meshy/meshy.py cost                       what each asset has cost
+    python tools/meshy/meshy.py fetch paladin_pilgrim      brings back the raw files of what has been paid for (free: it can only download, never create)
+
+What to make is in assets.py. Raw downloads go to $MESHY_RAW (big, not committed); intake.py turns them into game models.
+```
+
+### `tools/meshy/sheet.py`
+
+```text
+One contact sheet of concept images. usage: sheet.py out.png name:stage [name:stage ...]
+```
+
+## Making: from the sister games (`tools/borrow`)
+
+### `tools/borrow/bring.py`
+
+```text
+Models from the sister games, made over until they belong here: turned to our grip, thinned, regraded to the way our own are painted, then given a clean mesh and a new coat (finish.py).
+
+    . tools/meshy/env.sh; $PY tools/borrow/bring.py [name ...] [--out DIR] [--jobs 3]        recipes: tools/borrow/recipes.py; SISTERS = where the sister repos are
+
+A recipe: f (path of the GLB), kind (GRIP and the look it is matched to), size (metres along Y), and as needed
+turn (degrees about Y; default finds the flat of the blade), flip (stored head down), keep (share of the surface a loose piece needs to stay), taper/bend/scale (reshape),
+stretch ((from, to, times): a longer handle; shares of the length), string (a new bowstring; the old stubs are dropped by keep), about (blade to the other side), crisp (sharper paint)
+swap ({what the pass takes it for: what it is}), zones ([(material, from, to (shares of the height), furthest from the axis (m) or None, 'x>m')]), sat, dark, light, src (how much of the old picture shows), relief, ink, wear, grit, rust, blood (0..1), glow ((r, g, b), how much). Materials: finish.MATS.
+```
+
+### `tools/borrow/brood.py`
+
+```text
+What was taken from the sister game for each land, and what was done to it (tools/borrow/monsters.py). Names and lore: docs/BESTIARY.md; numbers: src/data/foes.js.
+```
+
+### `tools/borrow/finish.py`
+
+```text
+The finishing pass every borrowed weapon goes through, so that it was plainly made by the same hand as ours.
+
+What gave them away, measured with tell.py: broad, wet relief in the normal map (five times ours), eight times as many colours, one oily metal from tip to butt, fat sections, and no fine drawing.
+So: rebake() puts the model on a closed, thinner mesh with a clean sheet of its own (no streaks, no torn seams, far levels stay whole), then paint() sorts the surface into a few real materials,
+draws creases dark and edges worn bright straight from the shape, lays the grain of our own paint (tiles/) over it, and keeps only a breath of relief for the light to catch.
+```
+
+### `tools/borrow/heath.py`
+
+```text
+The ground of the Forsaken Wilds, mixed from surfaces our sister game already has: nothing bought. Same sheets as tools/meshy/grounds.py makes (c: colour + height; n: normal xy, roughness, occlusion).
+
+    . tools/meshy/env.sh; $PY tools/borrow/heath.py [heath fen track]
+```
+
+### `tools/borrow/look.html`
+
+```text
+The page that is opened by tools/borrow/look.js.
+```
+
+### `tools/borrow/look.js`
+
+```text
+node tools/borrow/look.js <out prefix> <per sheet> "<cols>x<cellW>x<cellH>" <folder under the sister repos> [regex] [yaw]      contact sheets of models we may take
+```
+
+### `tools/borrow/measure.py`
+
+```text
+How models are painted, in numbers: python tools/borrow/measure.py <glob> [...]   lightness, saturation, roughness, metal (median and spread over the used texels), triangles, detail per metre.
+```
+
+### `tools/borrow/monsters.py`
+
+```text
+Monsters from the sister game, made over until they are ours: another build (long arms, small head, hunched mass), things grown or nailed onto them, new paint, wounds, and whatever their land does to a body.
+
+    . tools/meshy/env.sh; $PY tools/borrow/monsters.py [name ...] [--out DIR] [--jobs 2]        recipes: tools/borrow/brood.py; SISTERS = where the sister repos are
+
+A recipe: f (their model), h (metres), and as needed
+build ({bone: thick or (thick, long)}: every bone's own share; `arm fore hand thigh shin foot clav` mean both sides), lean ({bone: (x, y, z) metres}: moves a joint and what hangs on it)
+add ([(model, bone, (x, y, z) from the joint in metres (or 'grip': held in that hand), turn in degrees, size in metres of its longest side, share of its triangles or None, (from, to) which part of its height or None)]): kitbash. A model without a slash is one of ours, else a path under SISTERS
+hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
+```
+
+### `tools/borrow/ours.py`
+
+```text
+Our own weapons that the critics found too clean, too sweet or too plain, gone over in the same spirit as the borrowed ones (finish.py): colours held back, creases filled, old blood in them, thin things made a little stouter, trophies added.
+
+    ORIG=<folder of untouched GLBs> $PY tools/borrow/ours.py [name ...] [--out DIR]      always starts from the untouched file, so it never piles up; the untouched ones are the first versions in git
+
+A recipe: tone ([(hue from, hue to, (r, g, b) or None, how much, times the lightness)], hues in degrees), sat, dark, blood (0..1), grime (0..1), glow (times), fat (m, along the normals), keep (loose crumbs under this share go), add (more parts, as in tools/forge/graft.py).
+```
+
+### `tools/borrow/props.py`
+
+```text
+Things for the lands, out of the sister game's landmarks: cut down to our budget, then given the same coat as our monsters (monsters.coat), so that a chapel, a cart and what hides behind it are painted by one hand.
+
+    . tools/meshy/env.sh; $PY tools/borrow/props.py [name ...] [--out DIR] [--jobs 2]
+
+name: (landmark, metres high, triangles, what was done to it: hue, sat, light, land, blood, glow as in monsters.py; size: how big a sheet, 512 unless it is large)
+```
+
+### `tools/borrow/recipes.py`
+
+```text
+What was taken from the sister games and what was done to it. Nothing here goes into src/data until docs/critics/ has three approvals for it.
+```
+
+### `tools/borrow/sheets.sh`
+
+```text
+tools/borrow/sheets.sh <out prefix> <dir of GLBs> <per sheet> <cols> <cell> [names...]      what was brought, in sheets, three at a time
+```
+
+### `tools/borrow/smith.py`
+
+```text
+Homunculus the Proud out of the sister game, whole: his own body, his own skeleton with every finger, his own paint, set into this game's format.
+
+    . tools/meshy/env.sh; $PY tools/borrow/smith.py <the sister game's folder> [--out DIR]        writes assets/models/npc_smith.glb; then relief.py --add npc_smith
+
+The folder is only read. What is done to him: his bones lose their turns (a bone here is a place, never an angle: tools/borrow/smithclips.mjs turns his work the same way), three levels, a sheet of occlusion, roughness and metal of our own,
+and the paint is put right where it was wrong: the lamp somebody painted on the crown of his head is taken off (it was lilac, and from our camera the crown is most of what one sees of him), his skin is one brown from crown to knuckle, and the scarf is pink enough to be pink by candlelight.
+```
+
+### `tools/borrow/smithclips.mjs`
+
+```text
+His work, worked out on his own body: where a tool has to be at each moment, the arm bent until the hand brings it there, his back into it. And the few things he does that are not work, carried over from the sister game's book of clips.
+
+  node tools/borrow/smithclips.mjs <the sister game's folder>            writes assets/smith/clips.bin (src/anim/smithrig.js plays it)
+  node tools/borrow/smithclips.mjs <the sister game's folder> --check    only says how near every tool comes to what it is for
+
+The folder is only read: his body (smith.glb), her clips and the code that carries them from her bones to his. How large everything is and how he holds it is src/data/smithy.js, which the game reads, too: change a measure there, run this again (and smithy.py, which builds the things).
+  hammer        a blow and the lift for the next; the face is on the iron at blowAt        hammer_hold   between two heats, the iron held up to look at
+  hammer_take   out to the handle where it lies on the anvil, and up; backwards he lays it down        anvil_set   the iron laid on the face; backwards, off it
+  tongs_take    his left hand to the tongs across the hearth's edge        tongs_carry   how he holds them between one thing and the next: laid over his walk        bellows   a pull and the let-up, the iron turned in the coals
+  fire_draw     the iron out of the fire; backwards, in        quench   into the tub, stirred, out        file_take, blade_take, rag_take   his right hand to each        file, grind, polish   what he does with them
+```
+
+### `tools/borrow/smithy.py`
+
+```text
+Homunculus's yard: what he works with and at, in the shapes of the sister game's smithy and the wood, iron and stone of this one.
+
+    . tools/meshy/env.sh; $PY tools/borrow/smithy.py [name ...] [--out DIR]        writes h_smith_kit, h_smith_wheel, h_smith_tub, h_smith_bench, h_smith_rack; then relief.py --add each
+
+The kit is one model whose bones are things, not limbs: hammer, tongs, blade, file, rag, the moving half of the bellows, the grindstone's wheel and Varrow's axe. live/smithy.js puts every bone where the thing is, at rest or in his hand.
+At rest in the file they stand side by side, so that the kit can be looked at in the viewer. Every measure comes from src/data/smithy.js (read with node), so that nothing he takes hold of can be anywhere else than where his hand goes.
+Shapes are built here from beams, rods, lathes and links, each with its grain along its length; a sharp edge is worn, a corner is dirty, wood has cracks and end grain; the paint is laid from tiles/ like that of every borrowed thing (finish.py).
+```
+
+### `tools/borrow/tell.py`
+
+```text
+What gives a borrowed model away, in numbers. Everything is measured on the surface at real size, not in the picture, so a crowded sheet does not hide it.
+
+    $PY tools/borrow/tell.py <name=glob[,glob...]> ...      one line per group: the median of its models
+
+fine / mid / broad: how much the paint's lightness changes over about 3 mm, 1 cm and 4 cm; nfine / nbroad: the same for the slope of the normal map; metal: share of the surface that is metal;
+rough and its spread; hues: how many different colours it is made of; thick: volume over surface (cm).
+```
+
+### `tools/borrow/tiles.py`
+
+```text
+Swatches of our own materials, cut from the paint of our finished weapons and quilted into squares that repeat: what the borrowed models are painted with (finish.py).
+
+    MESHY_RAW=<raw models> $PY tools/borrow/tiles.py [name ...]      writes tools/borrow/tiles/<name>.webp (384 px = 27 cm); the squares are kept in the repo, so this only needs running for a new material
+```
+
+### `tools/borrow/vale.py`
+
+```text
+Things for the Vale: Thornwood Barrow, the Forsaken Wilds, Crowfield. Built here out of our own shapes, our sister's bark and stone, and parts of models we already have; costs nothing.
+
+    . tools/meshy/env.sh; $PY tools/borrow/vale.py [name ...] [--out DIR] [--jobs 2]        what each thing is made of: tools/borrow/valebook.py
+
+A thing is a Heap: lumps we made (points, triangles, a stuff, and where its picture lies) and pieces taken from finished models (cut, turned, posed if they have bones). bake() puts the lumps on a
+sheet of their own, the taken pieces keep their picture in a corner of it, and then all of it goes through the same coat as the borrowed monsters (monsters.py: moss, dust, blood, relief).
+```
+
+### `tools/borrow/valebook.py`
+
+```text
+What the things of the Vale are made of (tools/borrow/vale.py builds them). One function to a thing; BOOK names them.
+```
+
+### `tools/borrow/valefoes.py`
+
+```text
+What was taken from the sister game for the Vale's new places, and what was done to it (the recipe's words: tools/borrow/monsters.py). Numbers: src/data/vale.js; motion: src/anim/vale.js.
+
+    . tools/meshy/env.sh; $PY tools/borrow/valefoes.py [name ...]
+```
+
+### `tools/borrow/wildbook.py`
+
+```text
+What the things of the Forsaken Wilds are made of (tools/borrow/vale.py builds them, valebook.py has the words).
+```
+
+### `tools/borrow/wildfoes.py`
+
+```text
+The people of the Forsaken Wilds. Those on two legs are recipes for monsters.py, as in valefoes.py; those on four are put together here and then get their skeleton from tools/pets (bones.py has the joints).
+Numbers: src/data/wilds.js; motion: src/anim/vale.js (two legs), src/anim/wilds.js (four).
+
+    . tools/meshy/env.sh; $PY tools/borrow/wildfoes.py [name ...] [--out DIR] [--raw]        --raw: the four-legged ones without bones, to measure them (tools/pets/look.py)
+```
+
+## Making: animals (`tools/pets`)
+
+### `tools/pets/bones.py`
+
+```text
+The skeletons of the animals, in metres, as measured with look.py: x to its left, y up, z forward. For four-legged ones only the left legs are written; the right ones are the
+same seen in a mirror, and every joint below the belly is then moved into the middle of the limb it is in. Tails are traced along their own middle.
+```
+
+### `tools/pets/glb.py`
+
+```text
+Reads and writes the one kind of GLB this game uses: one mesh, WebP pictures, translation-only bones (tools/forge/forge.py writes the same).
+```
+
+### `tools/pets/look.py`
+
+```text
+A ruler for models: three flat views (side, front, top) with a grid in metres, the skeleton drawn over them, or painted by weight.
+   $PY tools/pets/look.py beast_wolf out.png [side,front,top] [x0,x1,y0,y1,z0,z1] [weights]        a box shows only that part of the body, larger
+```
+
+### `tools/pets/rig.py`
+
+```text
+Gives an animal its skeleton: finds the joints, spreads each bone's hold over the flesh, writes the bones and weights into its GLB. The mesh itself is not touched.
+   . tools/meshy/env.sh; $PY tools/pets/rig.py beast_wolf beast_bear ...      (no names: all of them)      then look: $PY tools/pets/look.py beast_wolf out.png "" "" weights
+
+   How the hold is found: the body is cut into small cubes, every bone is a hot wire in it, and heat spreads through flesh but never through air. So a leg knows
+   nothing of the leg beside it, a belly little of the thigh, a wing nothing of the flank. The skeletons themselves are written down in bones.py.
+```
+
+### `tools/pets/wings.py`
+
+```text
+Takes the wings of a winged man off his arms and gives them bones of their own: shoulder, bend and tip on each side, hung from the chest.
+   . tools/meshy/env.sh; $PY tools/pets/wings.py minion_guardian [out.glb]      (without a second name it writes the model itself; a model that has them is left alone)
+```
+
+## Making: motion (`tools/motion`)
+
+### `tools/motion/foes.mjs`
+
+```text
+How a foe moves, in numbers and without a browser: what no picture tells. Some seconds a foe.
+  node tools/motion/foes.mjs stand  <foe> ...          where chest, head and hands are while it stands, and which way the weapon points
+  node tools/motion/foes.mjs wander <foe> ...          how far what it holds wanders in 14 s of standing (degrees; over 60 is MUCH), and how near its line comes to the head
+  node tools/motion/foes.mjs tip    <foe>:atk,atk2 ... at the hit and round it: where the weapon points (x left, y up, z ahead), how high its tip is, how far the left hand is from its line. LEN=1.1 metres from fist to tip
+  node tools/motion/foes.mjs turn   <foe>:atk ...      which way chest and hips look through a move, ten times a second, with the moments of its events
+  node tools/motion/foes.mjs skid   <foe> ...          feet that are down while it walks and runs: metres a second along the way (+ dragged forward, - pushed back) and across. LEAP=, STEP= try another gait
+  node tools/motion/foes.mjs fall   <foe> [die] [dead] the dying, five times a second: which way the chest lies, how high chest, head and hips are
+The numbers a foe should keep to: docs/style/animation.md and the table in docs/briefs/foes_motion.md. The same for everybody in the running game: tools/tests/motion.mjs only=<foe>
+```
+
+### `tools/motion/pack.py`
+
+```text
+Second step: turns what read.py saw into assets/motion/<set>.bin, which src/anim/motion.js plays on any of our skeletons.
+   python3 tools/motion/pack.py <folder of npz> [assets/motion]      also prints each move: length, stride, and when hands and feet strike
+A loop loses its travel and starts on the left footfall; other moves lose the smooth part of theirs, which is kept beside them (r). Frames that can be guessed from their neighbours are left out.
+```
+
+### `tools/motion/read.py`
+
+```text
+First step of borrowing recorded motion: reads FBX clips (Mixamo's skeleton, without skin) and writes what a body does, freed of that skeleton, as .npz.
+   $PY -I tools/motion/read.py <folder of packs> <folder for npz> [part of a name] [i/n]
+The FBX files are never kept in the repository (their licence lets a game use them, not hand them on). Second step: pack.py.
+
+What is written, for each frame, in our axes (left +X, up +Y, forward +Z), lengths in leg lengths:
+  q  15 turns away from the rest pose, as x y z w: hips spine chest neck head clavL clavR | armL armR foreL foreR handL handR (a frame: y along the limb, z to the thumb) | footL footR
+  p  hips, left ankle, right ankle: where they are   k  left and right knee: which way they point
+```
+
+## Making: the tree (`tools/tree`)
+
+### `tools/tree/bake.mjs`
+
+```text
+Draws the Flayed God once and writes down where everything is: node tools/tree/bake.mjs   (check: node tools/tree/bake.mjs --check)
+```
+
+### `tools/tree/god.py`
+
+```text
+Paints the Flayed God that the great tree is nailed to: a relief, built strand by strand (bone, muscle, sinew, feather, iron), then lit.
+Its limbs lie where the tree's parts lie (src/data/god.js), so the picture and the points always agree. Everything here is our own work: no picture is read in.
+  python tools/tree/god.py out.webp [width]        1040 wide for a look; 4160 for the game (6 GB, 5 minutes): assets/ui/god.webp and its four quarters god_0..3.webp
+```
+
+## Making: the interface (`tools/ui`)
+
+### `tools/ui/clean.py`
+
+```text
+Cleans the photographs of armour (assets/ui/items/<class>.webp, six pieces across): loose scraps go, what is black on black gets light from behind.
+$PY tools/ui/clean.py [sheet.webp ...]      tools/review/icons.js calls it after every sheet of armour.
+```
+
+### `tools/ui/faces.html`
+
+```text
+The page that is opened by tools/ui/faces.js.
+```
+
+### `tools/ui/faces.js`
+
+```text
+Twenty portraits, shot from the heroes' own models: node tools/ui/faces.js   → assets/ui/faces.webp, ten across and two down, in the order of ORDER
+```
+
+### `tools/ui/frames.py`
+
+```text
+The iron the interface is made of: orb holders, seals, slots, borders, sculpted in Blender from simple shapes and the game's own models, under one light, and saved as small pictures.
+
+  /opt/bl/venv/bin/python tools/ui/frames.py <outdir> [samples] [names...]      writes <name>.png; tools/ui/pack.py makes assets/ui/frame/*.webp of them
+Light always falls from the upper left, warm, with a cold edge from the lower right. Nothing glows here: what glows is drawn by the page.
+```
+
+### `tools/ui/logo.sh`
+
+```text
+The picture of the title that the hall of heroes wears, taken from the living sculpture, without its arms (they would end cut off): tools/ui/logo.sh   -> assets/ui/title/logo.webp      after every change of tools/forge/logo.py or src/ui/title.js
+```
+
+### `tools/ui/pack.py`
+
+```text
+Packs the rendered frames (tools/ui/frames.py) for the game: python3 tools/ui/pack.py <dir with the pngs>  -> assets/ui/frame/*.webp
+Round pieces are cut square, bars lose the empty rows above and below, everything is brought to the size it is seen at on a phone with three pixels to the point.
+```
+
+### `tools/ui/sheet.py`
+
+```text
+Puts pictures of tools/review/ui.js side by side: python3 tools/ui/sheet.py <dir> out.jpg <width in the name: 390|844|1280> fight,bag,skills <columns> <width of each>
+```
+
+### `tools/ui/signs.html`
+
+```text
+The page that is opened by tools/ui/signs.js.
+```
+
+### `tools/ui/signs.js`
+
+```text
+The pictures on cards (demons, bets, debts, prizes), photographed from the game's own models: node tools/ui/signs.js   → assets/ui/signs.webp, eight across; which is where: tools/ui/signs.mjs, src/ui/icons.js
+```
+
+### `tools/ui/signs.mjs`
+
+```text
+What stands on which card. of: [model, { r: turned (pitch, yaw, roll in degrees), s: size, at: where }], '!id' are the horns of a demon. The order here is the order on the sheet: add at the end, never in between.
+```
+
+### `tools/ui/spells.js`
+
+```text
+Photographs skills for their buttons: the game plays each one on black, in its own light, and the camera goes close at the moment given in tools/ui/spells/<class>.json.
+  node tools/ui/spells.js class=vampire out=<dir> [only=0,5,12] [size=560]        then: python3 tools/ui/spells.py <dir> assets/ui/skills/vampire.webp
+A shot: [seconds, forward, side, up (metres from the hero), distance, pitch, turn of the camera, "h" hero gone | "f" foes stay | "s" hero stands still]
+```
+
+### `tools/ui/spells.py`
+
+```text
+Pictures of tools/ui/spells.js -> one sheet for the buttons, nine across and four trees down, 96 px each.   python3 tools/ui/spells.py <dir> assets/ui/skills/<class>.webp [ult.webp]
+Every picture gets a fire behind it, light that breaks round its edge, deeper blacks and a dark rim, as the painted sheets of the other classes have.
+A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out: [middle x, middle y, side], in parts of the picture.
+```

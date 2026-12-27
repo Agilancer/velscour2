@@ -7,8 +7,8 @@ PYV=$(command -v python3.13 || true); [ -n "$PYV" ] || { echo "python3.13 is nee
 /opt/bl/venv/bin/pip install -q --disable-pip-version-check bpy==5.3.1 pillow scipy numpy numba scikit-image xatlas fast-simplification meshoptimizer networkx
 python3 -c "import PIL, numpy" 2>/dev/null || python3 -m pip install -q pillow numpy --break-system-packages 2>/dev/null || true
 command -v meshy >/dev/null || npm install -g meshy-cli@1 >/dev/null
-# the first game and its two sisters: read only, never pushed to. In a cloud session attach them first (add_repo), then:
-A=${SISTERS:-/home/user/agilancer}; mkdir -p "$A"; for r in velscour bm velscourtactics; do [ -d "$A/$r" ] || timeout 600 git clone -q --depth 1 "https://github.com/Agilancer/$r" "$A/$r" || echo "no access to $r yet"; done
+# the first game and its three sisters: read only, never pushed to. In a cloud session attach them first (add_repo), then:
+A=${SISTERS:-/home/user/agilancer}; mkdir -p "$A"; for r in velscour bm velscourtactics vesperwrithe; do [ -d "$A/$r" ] || timeout 600 git clone -q --depth 1 "https://github.com/Agilancer/$r" "$A/$r" || echo "no access to $r yet"; done
 . tools/meshy/env.sh
 # what the painter's hand starts from: the raw sheets of the twenty first suits. Free, from the ledger, after 'meshy auth login' with the owner's account
 if [ "$1" = models ]; then "$PY" tools/meshy/meshy.py fetch $(node --input-type=module -e "import('$PWD/src/data/items.js').then(m => console.log(Object.entries(m.SUITS).map(([c, l]) => c + '_' + l[0]).join(' ')))"); fi

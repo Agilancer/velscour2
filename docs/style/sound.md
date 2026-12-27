@@ -36,6 +36,7 @@ One line in `src/data/places.js`: `song: { root, mode, beat, lead, often, drone,
 | gallows_road | 73.4 | fiddle | reed | .46 |
 | weeping_orchard | 82.4 | box | strings | .52 |
 | thornwood_barrow | 65.4 | lyre | reed | .58 |
+| forsaken_wilds | 92.5 | flute | wind | .44 |
 | charnel_vaults | 61.7 | bones | choir | .40 |
 | skull_catacombs | 55.0 | horn | choir | .38 |
 | moonlit_necropolis | 69.3 | glass | strings | .60 |

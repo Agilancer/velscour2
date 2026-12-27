@@ -50,34 +50,69 @@ A new control uses one of these. If it truly needs another, add it to `frames.py
 | Hero | top left: face, name, two gauges | the same |
 | Guardian's bar | top middle | the same |
 | Loot, notices | left edge, three at most | the same |
-| A choice that waits | lower third, over the great skill, goes by itself; the picture moves up while it stands there | the same |
+| A choice that waits | lower third, over the nail of the great skill (which reaches .27 u beyond its box), goes by itself; the picture moves up while it stands there, sets off softly, and stays there 700 ms after the answer in case another question follows | the same |
 
 **The middle third of the picture is always free.** Words over the picture never lie on each other. A call ("The Ruined Temple") stands in the upper quarter and is gone in 3 s.
 The thumb rests bottom left (stick) and bottom right (skills): nothing else to press there.
+**A guardian comes, one voice at a time:** his name and bar at 0 s; his call at 1.2 s directly under the bar, never over his body (while he rises the picture stands him lower); the sentence about him when the call has gone; what he has learnt at 4.5 s; debts that he settles by coming, after 4 s.
 
 ## Questions
 
-What asks looks different from what tells: bone letters on a dark ribbon that is joined to its cards. The card that will be taken if nobody answers says so, "Else this 7", and only this card has a clock. Cards take no press in their first .35 s. The clock stands still while a finger is down or the hero is dead. No question while a guardian rises, in the first 12 s of his fight, or while a call is up (`vigil.hush`). While a guardian lives nothing is taught that is not about him (`LESSONS` in `vigil.js`). The portal takes nobody through while the doors still ask (`game.choosing`). No choice without a picture: a sign of 40 px or more over the words (`signIcon`, `placeIcon`), and where there is no height for it, the picture lies under them at two fifths of its light (the doors on a phone held sideways).
+What asks looks different from what tells: bone letters on a dark ribbon that is joined to its cards. The card that will be taken if nobody answers says so, "Else this 7", and only this card has a clock. Cards take no press in their first .35 s. The clock stands still while a finger is down or the hero is dead. No question while a guardian rises, in the first 12 s of his fight, or while a call is up (`vigil.hush`). While a guardian lives nothing is taught that is not about him (`LESSONS` in `vigil.js`). The portal takes nobody through while the doors still ask (`game.choosing`). No choice without a picture: a sign of 40 px or more over the words (`signIcon`, `placeIcon`), and where there is no height for it, the picture lies under them at two fifths of its light (the doors on a phone held sideways). Under the title of the doors stands what the guardian left: "15 taken, the best: ...". What else was found meanwhile is told afterwards, one thing every .35 s, only the best two of many. On a desk 7, 8, 9 and 0 take the cards.
 
 ## Panels
 
-- **The frame stands still, a box inside it (`.in`) scrolls.** `hud.flow()` gives the box `.more` and `.up`, and it fades over 24 px where there is more. What acts (footers, switches, the one red button) is pinned below it. Nothing is ever cut through by the iron.
+- **The frame stands still, a box inside it (`.in`) scrolls.** `hud.flow()` gives the box `.more` and `.up`, and it fades where there is more. The fade begins where a line ends (`--cut`, `--cup`, measured from the lines themselves), never across one. What acts (footers, switches, the one red button) is pinned below it. Nothing is ever cut through by the iron.
 - What cannot be done says why, and when it can: "The next comes at level 31", "First clear the Ruined Temple". A dead button without a word is a fault.
 - **A desk** (from 1100 px wide and 640 high, `hud.desk`): type one step larger, what is folded away on a phone lies open, the chosen thing is shown large.
 - A panel hides what is behind it (`#ui.reading`). Title in the middle over the ornament, gold left, close right, always at the same spot. Close with the button, with a tap outside, with Escape, with the browser's back.
 - **Every choice says:** what it is · what it does, in numbers · what changes against now, line by line, green and red · what it costs. One red button that says exactly what will happen ("Wear it", never "OK").
+- They come in 180 ms, `cubic-bezier(.2, .8, .2, 1)`, 10 px from below, and go in 100 ms. Ask `hud.what` whether one is open: a closed one keeps its contents while it goes.
+- Upright, what one presses about the chosen thing stands in the foot on the right (*Learn it*, or why not), so that the card above is all words.
+- The chosen one is light, not a line. A closed skill is dimmed to the same dusk whatever its picture (`skillDim`) and carries a small iron lock; it can still be recognised.
 - Lists scroll, panels do not jump. What was open is open again.
-- The bag: the hero stands alive between five things on the left and five on the right. It opens on the best improvement; what is new has a red dot, what is better has its number.
+- The bag and the hall of heroes: the next section.
 - The map opens on the next place of the road. A nail: done. A gold ring: open. Dull iron and a lock: not yet. The hero's face stands where they are.
+
+## The hero, looked at: the hall and the bag
+
+The owner, 27 December 2026: "make a paper doll and view the player model when in the inventory/equip screen. Make it look like a Diablo style game and make it look nice ... Make it much more logical and do some research before updating it." And: "make sure the logo isn't going over the player model in portrait mode."
+
+**One place for both.** Whoever is looked at is carried into the chamber (`src/world/chamber.js`): a round of dark stone, a red window, candles, two cloths and a groove in the class's colour. The light on a face is therefore always the same, whatever land is open, and nothing stands in the way. Leaving puts the hero back to the hair.
+**The hero is measured, not guessed** (`src/core/measure.js`): head, hat, what is held, as the eye sees them. The screen says where they may stand (`#hall .window`, `.stand .window`) and the camera makes them as large as that allows. So no word, logo or button can lie on them; to give the hero more room, enlarge the window, never the hero.
+
+**The hall.** Name of the game · hero · name, trade and four books · all twenty faces at once · one red button. A face shows the level of a hero who has been played. A flick or the arrows change the hero, a slow finger turns them.
+
+**The bag** (`src/ui/bag.js`, `css/bag.css`), and why it is so:
+
+| What was read | What follows here |
+|---|---|
+| Blizzard's report on Diablo IV of February 2020: icons made from the real models, no things of different sizes, a border as a second sign of rarity, a large picture of the hero; late 2020: smaller icons, a hero that breathes | Photographs of our own models; one cell for everything; colour in the ground **and** in the rim; the living hero takes the largest part of the screen |
+| Players on the DiabloFans forum: what is worn deserves larger pictures than what is carried | Worn things stand in larger frames; weapon and off-hand are two places high, upright, as in Diablo II |
+| Guides to Diablo Immortal: two columns, the hero between them, the gems behind the thing they sit in | Left: helm, shoulders, gloves, weapon, legs. Right: amulet, chest, ring, off-hand, boots. From head to foot, beside the part of the body it is for |
+| Reviews of Diablo IV: long cards with a second long card beside them, the reader compares by hand; players of other games: two panels that change places are jarring | **One** list: each line has its own difference at the right, green or red, and what would be lost is struck through at the end. Above it one sentence: "20% stronger than what you wear" |
+| Writers on loot screens: show the difference, never let the player do sums | Three figures under the hero's feet (damage, life, armour) that already count the thing being looked at |
+| Writers on touch: 44 to 48 px, 8 px between, what acts in the lower third, details as a sheet from below | The card slides over the bag, the hero stays in sight above it, the red button is under the thumb |
+
+The pages themselves could not be opened from the machine this was written on; what is said here comes from the extracts a search gives: news.blizzard.com (article 23308274 and the reports of Icy Veins, Android Central and GamingBolt on it), diablofans.com (paper doll icons), wowhead.com and game8.co (Diablo Immortal), sportskeeda.com (item cards), strayspark.studio (loot comparison), smashingmagazine.com (thumbs and targets), en.wikipedia.org (Paper doll).
+
+**What one touches, and what it does**
+- A thing in the bag: the hero **puts it on at once**, to look at; nothing is changed until "Wear it". The same again, the cross, or a tap on the hero: off again.
+- A place on the doll: what is worn there, and in one row everything in the bag for the same place.
+- The hero: turned with a finger; the glass, two fingers or the wheel bring the face near.
+- A green arrow on a place: the bag holds better for it. A number on a thing: by how much. A red dot: not looked at yet. A lock: never sold with the rest.
+- "Auto-wear": the hero sees to it alone. "Wear the best" stands there only when there is something better. "Sell 12 for 4,183" leaves what is better, mythic or locked, and can be taken back for five seconds.
+- On a desk the thing looked at has its own column between hero and bag, and a double click wears it.
 
 ## Touch, keys, eyes
 
 Targets 44 px or more with 8 px between. Everything within reach of one thumb. Pinch, wheel, trackpad zoom. Keys on a computer shown on the control. Focus rings stay. `prefers-reduced-motion` obeyed, shake and flashes can be turned off. Never by colour alone: an icon, a word or a shape goes with it. Contrast of text 4.5 to 1.
-Movement: things arrive in .15 to .25 s and leave in .1; nothing bounces, nothing blinks to be pressed.
+Movement: things arrive in .15 to .25 s and leave in .1; nothing bounces, nothing blinks to be pressed. What is full flares once and then glows steadily. A counter that goes on counting stands still: set its animation back (`currentTime = 0`), do not begin it again.
+Shadows under what moves inside (orbs, the small map) are a gradient behind them, not a `filter`: that would be drawn anew for every wave.
 
 ## Icons
 
-Things and faces are photographs of the real models (`tools/review/icons.js`, `tools/ui/faces.js`), lit from the upper left on the dark ground. Skills are the first game's painted icons; where one is missing, paint it in the same manner, never a letter, never an emoji. Line icons (menu) 1.7 px round strokes from `src/ui/icons.js`.
+Things and faces are photographs of the real models (`tools/review/icons.js`, `tools/ui/faces.js`), lit from the upper left on the dark ground. **A thing shown larger than 96 px is photographed for it** (`src/ui/photo.js`, 320 px, one at a time, kept; look with `tools/review/photos.js`): a small picture blown up is mush beside sharp iron. Skills are the first game's painted icons; where one is missing, paint it in the same manner, never a letter, never an emoji. Line icons (menu) 1.7 px round strokes from `src/ui/icons.js`.
 
 ## Right and wrong
 
@@ -96,7 +131,7 @@ for s in 390x844 390x664 844x390 1280x720; do node tools/review/ui.js /tmp/ui_$s
 node tools/tests/style.mjs                                                                 # colours, faces, small type, words
 ```
 
-`ui.js` also measures: words and buttons that lie on each other, are cut, stand on the iron or off the screen, or are too small or too close for a thumb. It must say 0; what is so on purpose stands in its list `MEANT`, with the reason.
+`ui.js` also measures: words and buttons that lie on each other, are cut, stand on the iron or off the screen, or are too small or too close for a thumb, and words the drawn iron runs through (the nail of the great skill, the horns of the orbs: their pictures are asked, not their boxes). Besides the fourteen screens it takes `stagger`, `broken` and `row`. It must say 0; what is so on purpose stands in its list `MEANT`, with the reason.
 
 ## Checklist
 

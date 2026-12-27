@@ -45,9 +45,14 @@ export class Stage {
     this.dist = a >= 1 ? lerp(24, 21.5, clamp((a - 1) / .8)) : lerp(24, 32, clamp((1 - a) / .52));                          // upright phones stand further back, or there is no room left and right
   }
   /** The mood of an area: colours are css, numbers linear. */
-  mood(m) {
-    const M = this.mooded = { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, ...m };
-    this.moon.color.set(M.moon); this.moon.intensity = M.moonK; this.moonDir.set(...M.dir).normalize(); this.hemi.color.set(M.sky); this.hemi.groundColor.set(M.ground); this.hemi.intensity = M.hemi; this.S.background = new THREE.Color(M.back); const F = this.post.mFog.uniforms, O = this.post.mOut.uniforms; F.uFogC.value.setRGB(...M.fog); F.uLow.value.setRGB(...M.low); F.uF.value.set(M.mist, M.thick, M.deep, M.far); O.uExp.value = M.exp; O.uTint.value.setRGB(...M.tint); O.uShade.value.setRGB(...M.shade); O.uSat.value = M.sat; O.uCon.value = M.con; O.uHeat.value.x = M.heat; WORLD.uRim.value.setRGB(...M.rim); WORLD.uWet.value = M.wet; this.sky(M);
+  mood(m) { this.wear(this.mooded = this.full(m)); this.sky(this.mooded); }
+  /** Another mood for a while, over the one of the land; nothing: back to that. What metal mirrors is kept for both, so that going in and out costs nothing. */
+  aside(m) { if (m) { this.side ||= new Map(); const M = this.full(m), was = this.land = { rt: this.envRT, bg: this.S.background }; this.wear(M); const k = JSON.stringify(M); if (!this.side.has(k)) { this.envRT = null; this.sky(M); this.side.set(k, this.envRT); } this.envRT = was.rt; this.S.environment = this.side.get(k).texture; this.S.environmentIntensity = M.env; } else if (this.land) { this.wear(this.mooded); this.S.environment = this.land.rt.texture; this.S.environmentIntensity = this.mooded.env; this.land = null; } }
+  full(m) {
+    return { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, ...m };
+  }
+  wear(M) {
+    this.moon.color.set(M.moon); this.moon.intensity = M.moonK; this.moonDir.set(...M.dir).normalize(); this.hemi.color.set(M.sky); this.hemi.groundColor.set(M.ground); this.hemi.intensity = M.hemi; this.S.background = new THREE.Color(M.back); const F = this.post.mFog.uniforms, O = this.post.mOut.uniforms; F.uFogC.value.setRGB(...M.fog); F.uLow.value.setRGB(...M.low); F.uF.value.set(M.mist, M.thick, M.deep, M.far); O.uExp.value = M.exp; O.uTint.value.setRGB(...M.tint); O.uShade.value.setRGB(...M.shade); O.uSat.value = M.sat; O.uCon.value = M.con; O.uHeat.value.x = M.heat; WORLD.uRim.value.setRGB(...M.rim); WORLD.uWet.value = M.wet;
   }
   /** What metal mirrors: a night sky with a moon, warm fires low down, dark ground. */
   sky(M) {
@@ -68,8 +73,10 @@ export class Stage {
   }
   /** Move every light, stain and spark on by dt, without drawing. */
   age(dt) {
-    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, (this.yard || this.at).x, (this.yard || this.at).z); const F = this.fx; F.p.update(dt); F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); this.hurt *= Math.exp(-3.4 * dt);
+    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, (this.yard || this.at).x, (this.yard || this.at).z); const F = this.fx; F.p.update(dt); if (!this.hushed) { F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); } this.hurt *= Math.exp(-3.4 * dt);
   }
+  /** The deeds of the land stand still and out of the picture (the bag): a blessing follows the hero, and no flake of it may hang before what they wear. Dust and sparks go on. */
+  hush(on) { if (!on === !this.hushed) return; this.hushed = on; const F = this.fx; for (const k of 'mbtasr') F[k].mesh.visible = !on; for (const s of F.f.sets.values()) s.m.visible = !on && s.n > 0; }
   /** Where the hero is: walls open before them, fire thins before them (surface.js, fx.js), and the mist knows how near the eye is. */
   watch(x, y, z) {
     WORLD.uHero.value.set(x, y, z); const v = this._s ||= new THREE.Vector3(), e = this.R.domElement; const w = v.set(x, y + 1, z).applyMatrix4(this.C.matrixWorldInverse).z * -1; v.set(x, y + 1, z).project(this.C); WORLD.uSeen.value.set((v.x * .5 + .5) * e.width, (v.y * .5 + .5) * e.height, 1.2 * this.C.projectionMatrix.elements[5] / w * e.height / 2, w);

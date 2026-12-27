@@ -16,7 +16,7 @@ export function plain(cls) {
   const s = { cls, lvl: 1, xp: 0, gold: 0, pts: 1, ranks: {}, slots: [null, null, null, null, null, null], basic: null, gear, bag: [], depth: 1, own, kills: 0, best: 1, auto: true, autoSkills: true, autoGear: true, autoNails: true, flasks: 3, seen: {}, nails: [], wounds: {}, scars: 0, v: 2 }; const free = SKILLS[FIRST[cls]] || CLASS_SKILLS[cls].find((k) => k.m.free) || CLASS_SKILLS[cls][0]; s.ranks[free.id] = 1; s.basic = free.id; return s;
 }
 /** A hero from before the numbers were made anew: the same things in the same hands, weighed again. */
-export function mend(s) { if (s.v === 2) return s; for (const k of SLOTS) if (s.gear[k]) refit(s.gear[k]); s.bag.forEach(refit); s.nails ||= []; s.wounds ||= {}; s.scars ||= 0; s.autoNails ??= true; s.xp = Math.min(s.xp, xpFor(s.lvl) - 1); s.v = 2; return s; }
+export function mend(s) { s.goods ||= {}; s.shards ||= []; if (s.v === 2) return s; for (const k of SLOTS) if (s.gear[k]) refit(s.gear[k]); s.bag.forEach(refit); s.nails ||= []; s.wounds ||= {}; s.scars ||= 0; s.autoNails ??= true; s.xp = Math.min(s.xp, xpFor(s.lvl) - 1); s.v = 2; return s; }
 
 /** Dresses a hero as one of their level would be: for tests, pictures and heroes who begin further on. */
 export function furnish(s, r, lvl = s.lvl) {

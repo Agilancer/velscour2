@@ -1,0 +1,6 @@
+// What the saw (src/live/cut.js) makes of a model, and how long it takes: triangles before and after, how many of them are raw, six times by the clock, how long the edges of the model are.
+//   node tools/tests/cutcost.mjs t_crate t_urn        a second a model
+import { shape } from './shape.mjs'; import { cut } from '../../src/live/cut.js'; import { wayOf } from '../../src/data/brittle.js';
+for (const m of process.argv.slice(2)) { const S = shape(m), w = wayOf(m), T = []; let C; for (let k = 0; k < 6; k++) { const t = performance.now(); C = cut(S, w); T.push((performance.now() - t).toFixed(1)); }
+  let raw = 0; for (let i = 0; i < C.index.length; i += 3) if (C.pcs[C.index[i] * 4 + 1]) raw++; const I = S.geo.index, P = S.geo.attributes.position, L = S.extras.lods[2], len = []; for (let t = L[0]; t < L[0] + L[1]; t += 3) { let l = 0; for (let k = 0; k < 3; k++) { const a = I.getX(t + k), b = I.getX(t + (k + 1) % 3); l = Math.max(l, Math.hypot(P.getX(a) - P.getX(b), P.getY(a) - P.getY(b), P.getZ(a) - P.getZ(b))); } len.push(l); } len.sort((a, b) => a - b);
+  console.log(m, `${C.from} triangles, ${C.tris} in ${C.pieces.length} pieces, ${raw} of them raw; ms ${T.join(' ')}; edges (a tenth, a quarter, half, three quarters, nine tenths) ${[.1, .25, .5, .75, .9].map((q) => len[Math.floor(len.length * q)].toFixed(3)).join(' ')}`); }

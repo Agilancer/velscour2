@@ -2,8 +2,9 @@
 // nobody will admit to having built. The camera looks from +x +z, so every house shows its front to +x or +z and whatever is low stands on the near side.
 // Gives the same kind of thing as gen.js `generate`, so everything that walks, lights and draws an area does the same here. Numbers only, no graphics.
 import { rng, clamp, noise2 } from '../core/math.js';
-import { Nav, U, CELL, K } from './gen.js';
+import { Nav, U, CELL, K, scatter, brittle } from './gen.js';
 import { LAMPS } from './lands.js';
+import { NEW_SMITH, STATIONS, YARD, SOLID } from '../data/smithy.js';
 
 const N = 18, SIZE = N * U, D = Math.PI / 180, s = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, L = (c, p, r, o = {}) => ({ c, p, r, flick: .08, soft: .7, ...o });
 const WARM = [1, .56, .20], AMBER = [1, .47, .14], FIRE = L([1, .42, .12], 34, 10.5, { flick: .32, soft: .55, fire: 2 }), WAX = L([1, .52, .2], 12, 6, { flick: .2 }), PURPLE = [.62, .22, 1], RED = [1, .13, .06];
@@ -53,8 +54,8 @@ export const HOLLOW = {
 const THINGS = [
   // ---- the gate: a toll nobody has collected since the war
   ['p_watchfire', 56.6, 41.4, 20, { solid: .5 }], ['p_cart', 55.6, 48.3, 196, { solid: 1 }], ['h_sacks', 53.3, 48.4, 40, { solid: .5 }], ['t_barrel', 57.2, 47.3, 10, { solid: .35 }], ['t_barrel', 57.9, 48.2, 70, { s: .92, solid: .35 }], ['h_signpost', 68.4, 41.2, 60, { solid: .3 }], ['p_bonecart', 69.2, 47.2, 8, { solid: 1 }], ['t_banner_stand', 57.3, 45.9, 80], ['t_rubble_b', 64.6, 37.4, 30, { solid: .8 }], ['p_scaffold', 65.2, 36.4, 10, { s: .9, solid: 1 }], ['h_lamp_post', 57.2, 40.2, 135, { solid: .25 }], ['h_lamp_post', 67.4, 46.4, 90, { solid: .25 }], ['p_pikes', 60.4, 36.2, 90, { solid: .6 }],
-  // ---- the smithy: hammer and faith
-  ['h_anvil', 53.9, 40.8, 30, { s: 1.05, solid: .5 }], ['h_forge', 50.9, 40.0, 24, { s: .95, solid: .8 }], ['h_grindstone', 56.6, 39.4, -30, { solid: .5, skip: 0 }], ['h_barrel_swords', 49.3, 41.4, 0, { solid: .35 }], ['h_firewood', 48.0, 39.6, 80, { solid: .6 }], ['h_trough', 55.7, 41.6, 95, { s: .7, solid: .5 }], 
+  // ---- the smithy: hammer and faith. Where he works is measured to the hand (data/smithy.js); only the wood and the barrel are anybody's guess
+  ...(NEW_SMITH ? [...YARD, ['h_barrel_swords', 48.0, 42.3, 0, { solid: .35 }], ['h_firewood', 47.9, 37.9, 80, { solid: .6 }]] : [['h_anvil', 53.9, 40.8, 30, { s: 1.05, solid: .5 }], ['h_forge', 50.9, 40.0, 24, { s: .95, solid: .8 }], ['h_grindstone', 56.6, 39.4, -30, { solid: .5, skip: 0 }], ['h_barrel_swords', 49.3, 41.4, 0, { solid: .35 }], ['h_firewood', 48.0, 39.6, 80, { solid: .6 }]]), ['h_trough', 55.7, 41.6, 95, { s: .7, solid: .5 }], 
   // ---- the square
   ['h_statue_founder', 36.4, 37, 45, { s: 1.18, solid: 1.25 }], ['t_candle_floor', 37.6, 38.6, 0], ['t_candle_floor', 38.1, 37.9, 70], ['t_skull_candles', 36.7, 39.0, 40], ['h_well', 30.6, 43.0, 40, { s: 1.12, solid: 1 }], ['h_bench', 33.2, 40.9, 220, { solid: .5, seat: 1 }], ['h_bench', 40.4, 36.2, 60, { solid: .5, seat: 1 }],
   ['h_stall_red', 28.2, 38.6, 90, { s: 1.08, solid: .9 }], ['t_crate', 27.6, 40.5, 20, { solid: .35 }], ['h_stall_blue', 46.6, 33.2, 42, { s: 1.08, solid: .9 }], ['h_sacks', 48.2, 34.8, 0, { solid: .5 }], ['p_urns', 48.4, 33.2, 30, { s: .85, solid: .5 }], ['h_stall_red', 33.6, 47.6, 28, { s: 1.05, solid: .9 }], ['h_crates_town', 31.4, 48.6, 10, { solid: .7 }], ['h_flower_cart', 37.4, 47.8, 16, { solid: .8 }], ['p_butcher', 40.6, 47.6, 70, { s: .95, solid: .7 }], ['p_cooper', 44.6, 48.4, 10, { solid: .6 }], ['h_notice_board', 26.0, 31.6, 62, { s: 1.05, solid: .6 }],
@@ -88,9 +89,12 @@ const THINGS = [
 ];
 /** Who keeps a shop, where they stand, which way they look, and where whoever wants something of them stands. */
 export const KEEPERS = {
-  upgrade: { x: 53.2, z: 40.0, yaw: 20, at: [54.6, 42.8] }, weapons: { x: 26.6, z: 34.9, yaw: 80, at: [28.3, 36.4] }, armor: { x: 34.2, z: 29.1, yaw: 14, at: [34.6, 31.0] }, gems: { x: 26.8, z: 42.9, yaw: 80, at: [28.4, 44.6] }, enchant: { x: 27.0, z: 20.2, yaw: 24, at: [27.3, 22.4] }, alchemist: { x: 20.9, z: 25.8, yaw: 40, at: [23.4, 28.2] },
+  upgrade: { ...(NEW_SMITH ? { x: STATIONS.front.x, z: STATIONS.front.z, yaw: 46 } : { x: 53.2, z: 40.0, yaw: 20 }), at: [54.6, 42.8] }, weapons: { x: 26.6, z: 34.9, yaw: 80, at: [28.3, 36.4] }, armor: { x: 34.2, z: 29.1, yaw: 14, at: [34.6, 31.0] }, gems: { x: 26.8, z: 42.9, yaw: 80, at: [28.4, 44.6] }, enchant: { x: 27.0, z: 20.2, yaw: 24, at: [27.3, 22.4] }, alchemist: { x: 20.9, z: 25.8, yaw: 40, at: [23.4, 28.2] },
   socket: { x: 35.6, z: 59.2, yaw: 10, at: [35.6, 61.2] }, gamble: { x: 42.6, z: 60.5, yaw: 30, at: [42.6, 62.6] }, captain: { x: 26.9, z: 27.6, yaw: 45, at: [27.4, 30.2] }, chorus: { x: 44.3, z: 29.7, yaw: 10, at: [44.6, 31.4] }, infernal: { x: 18.2, z: 12.2, yaw: 50, at: [18.6, 14.4] },
 };
+
+/** What may be broken here. The rest belongs to somebody who is looking. */
+const LOOSE = /^(t_(clay_jar|urn|crate|barrel)|h_(sacks|crates_town|hay_bale))$/;
 
 let last = null;
 /** The Hollow, as an area. The seed only chooses what the weeds do. */
@@ -104,9 +108,10 @@ export function layTown(seed = 1) {
     for (const [u, v, hu, hv] of o.b) { const [X, Z] = put(u, v), R = Math.hypot(hu, hv) * k + 1; for (let q = Math.floor((Z - R) / CELL); q <= (Z + R) / CELL; q++) for (let p = Math.floor((X - R) / CELL); p <= (X + R) / CELL; p++) { if (p < 0 || q < 0 || p >= nav.w || q >= nav.h) continue; const dx = (p + .5) * CELL - X, dz = (q + .5) * CELL - Z; if (Math.abs(dx * c - dz * n) < hu * k + .3 && Math.abs(dx * n + dz * c) < hv * k + .3) g[q * nav.w + p] = 0; } }
     for (const [u, y, v, col, p, R] of o.l) { const [X, Z] = put(u, v); lights.push({ x: X, y: y * k, z: Z, ...L(col, p, R * (k > 1.4 ? .8 * k : 1), { halo: 0 }) }); } for (const [u, y, v] of o.c) { const [X, Z] = put(u, v); smoke.push([X, y * k + .1, Z]); }
   }
+  if (NEW_SMITH) for (const [x, z, R] of SOLID) block(x, z, R);
   // ---- things
-  const seats = []; for (const [m, x, z, deg, o = {}] of THINGS) {
-    const p = { m, x, z, y: o.y || 0, yaw: deg * D, s: o.s || 1, far: 4, solid: o.solid || 0 }; props.push(p); if (p.solid) block(x, z, p.solid + .12); if (o.seat) for (const u of [-.36, .36]) seats.push({ x: x + Math.cos(p.yaw) * u * p.s, z: z - Math.sin(p.yaw) * u * p.s, yaw: p.yaw, y: .02 }); const Q = LAMPS[m]; if (Q && !/^p_still|^h_heresy|waypoint/.test(m)) for (const q of Q) { const c = Math.cos(p.yaw), n = Math.sin(p.yaw), u = m === 'h_lamp_post' ? -.42 : q.x || 0; lights.push({ x: x + u * c * p.s, y: p.y + q.y * p.s, z: z - u * n * p.s, ...q.l, ...(m === 'h_lamp_post' ? { p: 27, r: 10, c: WARM, halo: .8 } : {}), prop: p }); }
+  const seats = [], soft = []; for (const [m, x, z, deg, o = {}] of THINGS) {
+    const p = { m, x, z, y: o.y || 0, yaw: deg * D, s: o.s || 1, far: 4, solid: o.solid || 0 }; props.push(p); if (p.solid) if (LOOSE.test(m) && !p.y) soft.push(p); else block(x, z, p.solid + .12); if (o.seat) for (const u of [-.36, .36]) seats.push({ x: x + Math.cos(p.yaw) * u * p.s, z: z - Math.sin(p.yaw) * u * p.s, yaw: p.yaw, y: .02 }); const Q = LAMPS[m]; if (Q && !/^p_still|^h_heresy|waypoint/.test(m)) for (const q of Q) { const c = Math.cos(p.yaw), n = Math.sin(p.yaw), u = m === 'h_lamp_post' ? -.42 : q.x || 0; lights.push({ x: x + u * c * p.s, y: p.y + q.y * p.s, z: z - u * n * p.s, ...q.l, ...(m === 'h_lamp_post' ? { p: 27, r: 10, c: WARM, halo: .8 } : {}), prop: p }); }
   }
   lights.push({ x: 10.9, y: 2.6, z: 10.9, ...L(RED, 40, 13, { halo: 1.2, flick: .22 }) }, { x: 19.2, y: 2, z: 12.4, ...L(RED, 16, 6.5, { flick: .16 }) }, { x: 28.4, y: 1.9, z: 21.4, ...L(PURPLE, 16, 6.5) }, { x: 38.6, y: 1.2, z: 66.6, ...L(WARM, 9, 5) }, { x: 24, y: 1.4, z: 60.6, ...WAX }, ...[[36.0, 69.0, 30, 9.5], [42.0, 68.8, 24, 8], [61.5, 62.5, 13, 9], [21.5, 49, 9, 8]].map(([x, z, p, r2]) => ({ x, y: 3.4, z, ...L([.40, .58, 1], p, r2, { halo: 0, flick: 0 }) })), { x: 37.4, y: 1, z: 38.6, ...WAX }, { x: 65.4, y: 1.8, z: 39.7, ...L(WARM, 15, 6.5) });
   const plant = (m, x, z, k, o = {}) => scenery.push({ m, x, z, y: -.05, yaw: r.range(0, 6.28), s: k, rx: r.range(-.05, .05), rz: r.range(-.05, .05), ...o });
@@ -137,9 +142,13 @@ export function layTown(seed = 1) {
   }
   // ---- the moon lies in the pond in pieces
   for (const [x, z, p, r2, halo] of [[35.4, 69.2, 7, 6, 1.5], [36.7, 68.3, 3, 4, .8], [34.3, 70.2, 3, 4, .7], [39.6, 70.1, 6, 6, 1.3]]) lights.push({ x, y: .16, z, ...L([.42, .56, 1], p, r2, { halo, flick: .18 }) });
+  // ---- jars, sacks and crates that nobody would miss: by the walls of the houses, away from the ways, the benches and whoever keeps a shop
+  const calls = Object.values(KEEPERS).flatMap((k) => [[k.x, k.z], k.at]), lone = (x, z, R) => { const c = Math.floor(x / CELL), e = Math.floor(z / CELL), k = Math.ceil((R + .1) / CELL); for (let q = -k; q <= k; q++) for (let p = -k; p <= k; p++) if (Math.hypot(p, q) * CELL < R + .15 && !g[(e + q) * nav.w + c + p]) return false; return inside(x, z) && paved(x, z) < .1 && pond(x, z) < .1 && !calls.some(([X, Z]) => Math.hypot(x - X, z - Z) < 2.3 + R) && !seats.some((q) => Math.hypot(x - q.x, z - q.z) < 1.3 + R) && !props.some((p) => !p.house && Math.hypot(p.x - x, p.z - z) < (p.solid || .3) + R * .95); }, wall = () => { for (let t = 0; t < 40; t++) { const x = r.range(8, SIZE - 6), z = r.range(8, SIZE - 6), q = Math.floor(z / CELL) * nav.w + Math.floor(x / CELL); if (g[q] && (!g[q - 3] || !g[q + 3] || !g[q - 3 * nav.w] || !g[q + 3 * nav.w])) return [x, z]; } return [0, 0]; };
+  scatter(r, 't_crate:4 t_barrel:3 t_clay_jar:5 h_sacks:2 t_urn:1.4 h_hay_bale:1', 26, wall, lone, (m, x, z, o) => { const p = { m, x, z, y: o.y || 0, yaw: r.range(0, 6.28), s: o.s, far: 4, solid: o.solid }; props.push(p); if (p.solid) soft.push(p); return p; });
+  const bare = g.slice(), breaks = []; for (const p of soft) block(p.x, p.z, p.solid + .12); brittle(props, breaks, (p) => LOOSE.test(p.m) && p.y < 1.4 && (!p.y || p.on));
   // ---- only what can be walked to counts as floor
   const start = nav.free(69.4, 43.6), end = nav.free(12.2, 12.2), reach = nav.field(start.x, start.z); for (let i = 0; i < g.length; i++) if (g[i] && reach[i] > 1e8) g[i] = 0; for (let i = 0; i < g.length; i++) nav.wide[i] = g[i] && g[i - 2] && g[i + 2] && g[i - 2 * nav.w] && g[i + 2 * nav.w] ? 1 : 0;
   const room = { id: 0, x: 0, y: 0, w: W, h: H, cx: 36.4, cz: 38.4, role: 'start', kind: 'square', links: [], depth: 0, long: 'x' };
-  return (last = { kit: HOLLOW, seed, W, H, U, tile, at, floor, land, roads: [], open: true, scenery, rooms: [room], walls: [], posts: [], fronts: [], props, lights, marks, zones, chests: [], breaks: [], packs: [], start, end, boss: { cx: 1e9, cz: 1e9, id: 0 }, nav, reach, path: [room], length: reach[nav.i(end.x, end.z)], town: { smoke, seats, keepers: KEEPERS, portal: { x: 10.9, z: 10.9 } } });
+  return (last = { kit: HOLLOW, seed, W, H, U, tile, at, floor, land, roads: [], open: true, scenery, rooms: [room], walls: [], posts: [], fronts: [], props, lights, marks, zones, chests: [], breaks, packs: [], start, end, boss: { cx: 1e9, cz: 1e9, id: 0 }, nav, bare, reach, path: [room], length: reach[nav.i(end.x, end.z)], town: { smoke, seats, keepers: KEEPERS, portal: { x: 10.9, z: 10.9 } } });
 }
 export const theTown = () => last;

@@ -2093,6 +2093,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellfounders_yard.py`
 - `tools/blend/bellfounders_yard_folk.py`
 - `tools/blend/bellgrounds.py`
+- `tools/blend/black_wood.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
@@ -2122,6 +2123,11 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
 - `tools/blend/quickground.py`
+- `tools/blend/quickparts.py`
+- `tools/blend/quickplace.py`
+- `tools/blend/quicksmall.py`
+- `tools/blend/quickthing.py`
+- `tools/blend/quickwalls.py`
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`

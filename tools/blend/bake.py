@@ -90,7 +90,7 @@ SHINE = {}                                                                 # stu
 def mixed(r):
     """Stuffs a thing brings along (quickthing.py), recipe key `mix`: {name: {pic: 'P2:oak_planks' or None, c: the colour its middle gets, tile: metres, rough, metal, cloth: how much it lies in folds, up: its grain stands, shine: how much light it gives}}. So a land's own colours need no line in here."""
     for n, q in r.pop('mix', {}).items():
-        w, _, p = (q['pic'] or '').partition(':'); f = {'P2': P2, 'TEX': TEX, 'OWN': OWN, 'LAID': LAID}[w] + p + '_c.webp' if w else None; c = np.array(q['c'], float)
+        w, _, p = (q['pic'] or '').partition(':'); f = {'P2': P2, 'GAME': P2[:-6], 'TEX': TEX, 'OWN': OWN, 'LAID': LAID}[w] + p + '_c.webp' if w else None; c = np.array(q['c'], float)
         STUFF[n] = (f, q['tile'], tuple(np.clip(c / np.maximum(pic(f).mean((0, 1)), .02), 0, 9)), q['rough'], q['metal']) if f else (tuple(c), q['tile'], one, q['rough'], q['metal'])
         if q.get('cloth'): CLOTH[n] = q['cloth']
         if q.get('up'): UPRIGHT.add(n)

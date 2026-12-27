@@ -125,8 +125,15 @@ export const BARGAINS = [
 export function bargain(s, b, horns, r = rng((Math.random() * 1e9) | 0)) { const H = hollow(s); if (H.gone['deal.' + b.id] || b.can(s, horns)) return null; H.gone['deal.' + b.id] = 1; return b.go(s, horns, r); }
 
 // ------------------------------------------------------------------------------------------- a hero alone
+/** The first evening of a new hero: no gold, no name. Three people see to it that they get as far as the temple, and want nothing for it. */
+const greenhorn = (s, H, hero) => [
+  { who: 'upgrade', w: 3, snd: 'metal', go: () => { const it = s.gear.weapon; if (it && !it.up) it.up = 1; hero?.G.refresh?.(); return 'He blessed my weapon and would not take a coin. He said the Light keeps no ledger.'; } },
+  { who: 'captain', w: 2, snd: 'coin', go: () => { const d = deeds(s)[0]; sign(s, d); s.gold += cost(s.lvl, .05); return `${PLACES[d.id].name}, then. He paid a little in advance. Most do not come back for the rest.`; } },
+  { who: 'alchemist', w: 1, snd: 'potion', go: () => { s.flasks = Math.min(MOST_FLASKS, s.flasks + 2); return 'Two flasks, on the house. She wrote my name on them, in case somebody finds me.'; } },
+];
 /** Business in the order the street runs: [{who, line, go() -> what they say, secs}]. At most four stops, and never none: three quarters of a minute, and most of it is walking. */
 export function errands(s, H, hero) {
+  if (H.visits < 2 && !s.kills && s.lvl < 2) return greenhorn(s, H, hero);
   const L = [], G = hero, better = (it) => (G ? G.better(it) : gain(s, G?.C, it, undefined, buildOf(s)?.suits)), add = (who, w, go, o = {}) => L.push({ who, w, go, ...o }), rich = () => s.gold / cost(s.lvl, 1), some = (n) => (n === 1 ? 'one thing' : n < 5 ? 'a few things' : n < 14 ? 'an armful' : 'a cartload'), worn = () => SLOTS.map((k) => s.gear[k]).filter(raisable);
   const say = (...q) => q[H.visits % q.length];                         // the same errand is not told in the same words twice running
   const shop = (who) => () => { const n = junk(s, better), got = sell(s, n); let line = got ? say(`Sold ${some(n.length)} that used to belong to people.`, `${got} gold for ${some(n.length)}. Some of it was still warm.`, `Rid of ${some(n.length)}. My back thanks me.`) : null; const o = stock(s, who).map((it) => [better(it), it]).filter(([v, it]) => v > .04 && priceOf(it) <= s.gold * .6).sort((a, b) => b[0] - a[0])[0]; if (o) { const it = buy(s, o[1]); G.take(it); line = `${it.name}. ${say('It was cheaper than dying.', 'It fits. That worries me.', 'The last owner was my size.')}`; } return line || 'Nothing here for me. I touched everything.'; };

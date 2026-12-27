@@ -45,9 +45,14 @@ export class Stage {
     this.dist = a >= 1 ? lerp(24, 21.5, clamp((a - 1) / .8)) : lerp(24, 32, clamp((1 - a) / .52));                          // upright phones stand further back, or there is no room left and right
   }
   /** The mood of an area: colours are css, numbers linear. */
-  mood(m) {
-    const M = this.mooded = { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, ...m };
-    this.moon.color.set(M.moon); this.moon.intensity = M.moonK; this.moonDir.set(...M.dir).normalize(); this.hemi.color.set(M.sky); this.hemi.groundColor.set(M.ground); this.hemi.intensity = M.hemi; this.S.background = new THREE.Color(M.back); const F = this.post.mFog.uniforms, O = this.post.mOut.uniforms; F.uFogC.value.setRGB(...M.fog); F.uLow.value.setRGB(...M.low); F.uF.value.set(M.mist, M.thick, M.deep, M.far); O.uExp.value = M.exp; O.uTint.value.setRGB(...M.tint); O.uShade.value.setRGB(...M.shade); O.uSat.value = M.sat; O.uCon.value = M.con; O.uHeat.value.x = M.heat; WORLD.uRim.value.setRGB(...M.rim); WORLD.uWet.value = M.wet; this.sky(M);
+  mood(m) { this.wear(this.mooded = this.full(m)); this.sky(this.mooded); }
+  /** Another mood for a while, over the one of the land; nothing: back to that. What metal mirrors is kept for both, so that going in and out costs nothing. */
+  aside(m) { if (m) { this.side ||= new Map(); const M = this.full(m), was = this.land = { rt: this.envRT, bg: this.S.background }; this.wear(M); const k = JSON.stringify(M); if (!this.side.has(k)) { this.envRT = null; this.sky(M); this.side.set(k, this.envRT); } this.envRT = was.rt; this.S.environment = this.side.get(k).texture; this.S.environmentIntensity = M.env; } else if (this.land) { this.wear(this.mooded); this.S.environment = this.land.rt.texture; this.S.environmentIntensity = this.mooded.env; this.land = null; } }
+  full(m) {
+    return { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, ...m };
+  }
+  wear(M) {
+    this.moon.color.set(M.moon); this.moon.intensity = M.moonK; this.moonDir.set(...M.dir).normalize(); this.hemi.color.set(M.sky); this.hemi.groundColor.set(M.ground); this.hemi.intensity = M.hemi; this.S.background = new THREE.Color(M.back); const F = this.post.mFog.uniforms, O = this.post.mOut.uniforms; F.uFogC.value.setRGB(...M.fog); F.uLow.value.setRGB(...M.low); F.uF.value.set(M.mist, M.thick, M.deep, M.far); O.uExp.value = M.exp; O.uTint.value.setRGB(...M.tint); O.uShade.value.setRGB(...M.shade); O.uSat.value = M.sat; O.uCon.value = M.con; O.uHeat.value.x = M.heat; WORLD.uRim.value.setRGB(...M.rim); WORLD.uWet.value = M.wet;
   }
   /** What metal mirrors: a night sky with a moon, warm fires low down, dark ground. */
   sky(M) {

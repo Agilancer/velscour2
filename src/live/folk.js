@@ -66,7 +66,7 @@ const V = new THREE.Vector3(), SP = {};
 
 export class Town {
   constructor(G) {
-    this.G = G; this.A = G.A; this.all = []; this.by = {}; this.words = []; this.hush = 2; this.t = 0; this.keep = new Map(); this.gone = false; const S = G.hero.save; this.S = arrived(S); let n = 0;
+    this.G = G; this.A = G.A; this.all = []; this.by = {}; this.words = []; this.hush = 2; this.t = 0; this.keep = new Map(); this.gone = false; this.S = arrived(G.hero.save); let n = 0;
     const put = (id, o) => { const p = { id, n: n++, yaw: 0, act: ['stand'], i: 0, wait: rnd(4, 12), vx: 0, vz: 0, held: 0, greet: rnd(0, 6), ...o }; p.hx = p.x; p.hz = p.z; p.hy = p.yaw; this.all.push(p); return (this.by[id] = p); };
     for (const k in KEEPERS) { const q = KEEPERS[k]; put('npc_' + k, { ...TRADES[k], act: TRADES[k].act, x: q.x, z: q.z, yaw: q.yaw * D, shop: k, k: 'keeper', at: q.at, set: true }); }
     for (const k in FOLK) { const q = FOLK[k], o = { ...q, yaw: (q.yaw || 0) * D }; if (q.seat) { const [x, z, i] = q.seat, s = this.A.town.seats.filter((s) => hyp(s.x - x, s.z - z) < .7)[i || 0]; o.x = s.x + Math.sin(s.yaw) * .06; o.z = s.z + Math.cos(s.yaw) * .06; o.yaw = s.yaw; o.set = o.sits = true; } else if (q.walk) { o.leg = 0; o.x = q.walk[0][0]; o.z = q.walk[0][1]; o.act = null; } else if (q.kid !== undefined) { const a = q.kid * 1.6 + .6; o.x = 36.4 + Math.cos(a) * 4.4; o.z = 40.4 + Math.sin(a) * 3; o.act = null; } put('folk_' + k, o); }
@@ -77,8 +77,10 @@ export class Town {
     const h = this.G.hero, A = this.A, near = (p) => hyp(p.x - h.x, p.z - h.z), L = this.all.slice().sort((a, b) => near(a) - near(b)); await need(setsOf(DEF(0)).concat(...IDLE.map((idle) => setsOf({ moves: { idle } })))); await Promise.all(L.slice(0, 7).map((p) => this.dress(p)));
     const rest = L.slice(7).sort((a, b) => (a.x + a.z < b.x + b.z ? 1 : -1)); (async () => { while (rest.length && !this.gone) { await Promise.all(rest.splice(0, 3).map((p) => this.dress(p).catch((e) => console.warn(p.id, e.message)))); await new Promise((ok) => setTimeout(ok, 30)); } })();
     const q = A.town.portal; this.G.portal = { x: q.x, z: q.z, t: 0, l: null }; this.G.fx.m.add({ type: M.pit, x: q.x, z: q.z, r: 1.8, c: [3.4, .3, .2], life: 0 }); this.G.fx.m.add({ type: M.spin, x: q.x, z: q.z, r: 1.4, c: [3, .5, .2], life: 0 });
-    this.list = errands(this.G.hero.save, this.S, this.G.hero); this.boot().catch(() => {}); const ui = document.querySelector('#ui'); this.box = document.createElement('div'); this.box.className = 'says'; ui?.prepend(this.box); return this;
+    this.host(); this.boot().catch(() => {}); const ui = document.querySelector('#ui'); this.box = document.createElement('div'); this.box.className = 'says'; ui?.prepend(this.box); return this;
   }
+  /** Whoever stands at the gate: in the hall another hero may have been chosen since the town was built. */
+  host() { const h = this.G.hero; if (this.guest === h.save) return; this.guest = h.save; this.S = arrived(h.save); this.list = errands(h.save, this.S, h); this.stop = null; }
   /** One of them, into the world. Their pictures are kept small: they are seen from fifteen metres. */
   async dress(p) {
     const W = this.G.wardrobe, name = p.model || p.id, was = ASSETS.tex, tool = TOOL[name]; ASSETS.tex = Math.min(was, this.G.stage.Q.name === 'high' ? 1024 : this.G.stage.Q.name === 'mid' ? 512 : 256); if (p.k === 'beast') ASSETS.tex = Math.min(256, ASSETS.tex); const go = W.fetch(tool ? [name, tool[0]] : [name]); ASSETS.tex = was; await go; if (this.gone) return;

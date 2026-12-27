@@ -19,7 +19,7 @@ const sleepers = (o, A, n, away = 2.4) => A.scatter(o, 'v_oss_sleeper', n, { r: 
 const STUFF = ['v_oss_coil', 'v_oss_coffin', 'v_oss_small', 'v_oss_urn', 'v_oss_bundle', 'v_oss_spool'], LEFT = ['g_gib_skull', 'g_gib_ribs', 't_bone_pile', 'v_oss_tags'];
 export const hanging = (LAMPS) => ({
   name: 'hanging_ossuary', first: 'landing', last: 'lastcoffin', side: 3, grid: 5, path: [7, 8], span: [4, 6], wide: .55,
-  floors: ['oss_lids', 'oss_shroud', 'oss_grate'], scale: [4.6, 4.4, 3.2], rows: .5, soft: .16, thru: .14, brick: 'oss_grate', bright: 1.5, mote: [.62, .56, .80], breaks: STUFF, chest: 't_chest', road: 1, walls: [], posts: [], postsBroken: [],
+  floors: ['oss_lids', 'oss_shroud', 'oss_grate'], scale: [4.6, 4.4, 3.2], rows: .5, soft: .16, thru: .14, brick: 'oss_grate', bright: 1.28, mote: [.62, .56, .80], breaks: STUFF, chest: 't_chest', road: 1, walls: [], posts: [], postsBroken: [],
   rooms: ['hoist', 'raft', 'shrouds', 'ropestore', 'bellpull', 'skins', 'swing', 'chandelier', 'cradle'],
   lamps: { ...LAMPS, v_oss_lamp: [{ y: 2.05, l: LANTERN, x: .32, z: .32 }], v_oss_candles: [{ y: 1.0, l: WAX, x: 0, z: 0 }], v_oss_chandelier: [{ y: 2.6, l: GREAT, x: 0, z: 0 }], v_oss_desk: [{ y: 1.75, l: { ...WAX, p: 12, r: 6 }, x: .5, z: 0 }], v_oss_cradle: [{ y: 1.6, l: { ...WAX, p: 11, r: 6 }, x: 0, z: .9 }] },
   wayside: { every: 9, off: 1.5, r: .6, solid: .3, of: [['v_oss_lamp', 3], ['v_oss_candles', 1.6]] },

@@ -3,7 +3,7 @@ import { T } from '../../render/fx.js';
 import { say, HEMP, BONE } from './common.js';
 export { beasts } from './swinging_motion.js';
 const WOOD = [[.26, .17, .09], [.18, .12, .07], [.34, .24, .14]], TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
-const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
+const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [-2, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
 export const foes = {
   hanged_one: foe('Hanged One', 72, 13, .46, 2.7, 24, 'oss_hanged', { blood: 1.1 }, [strike('swing', 2.2, 8, 7.5, 'osspass', { l: 8.4, out: .74, back: .68 }), blow('atk', 2.4, 120, 1.7, { bleed: true }), blow('kick', 2.1, 70, 2.3, { knock: 6 })]),

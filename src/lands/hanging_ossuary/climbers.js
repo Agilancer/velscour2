@@ -3,7 +3,7 @@ import { T, M, B } from '../../render/fx.js';
 import { deed } from '../../anim/own_foes.js';
 import { say, HEMP, BONE, DUST, AMBER } from './common.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), O = [0, 0, 0];
-const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
+const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [-2, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
 export const foes = {
   rope_climber: foe('Rope Climber', 38, 9, .44, 3.3, 13, 'oss_climber', { runs: .8 }, [strike('ossgrapnel', 3.2, 7.6, 6.5, 'ossgrapnel', { l: 7.8, w: .5, r: 1.25 }), blow('atk', 2.1, 100, 1.35, { bleed: true }), blow('atk2', 1.9, 80, 1.9, { bleed: true, knock: 2 })]),

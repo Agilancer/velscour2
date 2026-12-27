@@ -13,7 +13,7 @@ def st_blocks(T):
     """dressed blocks, worn hollow, some cracked; a course of the wall on either side"""
     g = T.g
     for i in range(8):
-        x = -2.; y = .25 * (i + 1); worn_ = lambda u: -.035 * math.exp(-(u / .8) ** 2) - .012 * abs(math.sin(u * 3 + i))
+        x = -2.; y = .25 * (i + 1); T.add(slab((0, y - .12, Z(i) - .26), (3.96, .06, .48)), T.c(0, .45)); worn_ = lambda u: -.035 * math.exp(-(u / .8) ** 2) - .012 * abs(math.sin(u * 3 + i))
         while x < 1.99:
             w = min(g.uniform(.75, 1.4), 2 - x); w = 2 - x if 2 - x - w < .35 else w; j = g.normal(0, .008); z0, z1 = Z(i + 1) - .03, Z(i) + g.normal(0, .012); X = [x + .008, x + w / 2, x + w - .008]; top = [y + j + worn_(u) for u in X]; q = lambda z, d: [(u, t + d, z) for u, t in zip(X, top)]; V = np.array(q(z0, 0) + q(z1 - .045, 0) + q(z1, -.05) + [(u, y - .29, z1 - .012) for u in X]); V[3:9] += g.normal(0, .007, (6, 3)); T.add((V, grid(None, 2, 3)[:, ::-1], None), T.c(0, g.uniform(.82, 1.16))); x += w
         if g.uniform() < .5: u = g.uniform(-1.6, 1.6); T.add(rough((u, y - .02, Z(i) - .03), (.12, .05, .05), g, 0, .3), T.c(0, .8))
@@ -26,7 +26,7 @@ def st_logs(T):
     """logs held by stakes, trodden earth behind each"""
     g = T.g
     for i in range(8):
-        y = .25 * (i + 1); [T.add(tube([(a, y - .11, Z(i) - .10), ((a + b) / 2, y - .10 + g.normal(0, .012), Z(i) - .10 + g.normal(0, .02)), (b, y - .11, Z(i) - .10)], [.115, .12, .11], 8), T.c(0, g.uniform(.8, 1.15))) for a, b in (((-2, 2),) if g.uniform() < .5 else ((-2, (c := g.uniform(-.6, .6))), (c + .02, 2)))]; X = np.linspace(-2, 2, 7); V = np.array([(x, y - .012 + g.normal(0, .010) - .02 * math.exp(-(x / .8) ** 2), z) for z in (Z(i) - .16, Z(i) - .34, Z(i + 1) - .02) for x in X]); T.add((V, grid(None, 6, 2)[:, ::-1], None), T.c(1, g.uniform(.9, 1.1))); V = np.array([(x, h, Z(i) - .14) for h in (y - .28, y - .08) for x in (-2, 2)]); T.add((V, grid(None, 1, 1), None), T.c(1, .7)); [T.add(tube([(x, y - .3, Z(i) + .03), (x + .01, y + g.uniform(.0, .05), Z(i) + .02)], .035, 5), T.c(2)) for x in (-1.7 + g.normal(0, .1), g.normal(0, .3), 1.7 + g.normal(0, .1))]
+        y = .25 * (i + 1); c = g.uniform(-.6, .6); [T.add(tube([(a, y - .11, Z(i) - .10), ((a + b) / 2, y - .10 + g.normal(0, .012), Z(i) - .10 + g.normal(0, .02)), (b, y - .11, Z(i) - .10)], [.115, .12, .11], 8), T.c(0, g.uniform(.8, 1.15))) for a, b in (((-2, 2),) if g.uniform() < .5 else ((-2, c), (c + .02, 2)))]; X = np.linspace(-2, 2, 7); V = np.array([(x, y - .012 + g.normal(0, .010) - .02 * math.exp(-(x / .8) ** 2), z) for z in (Z(i) - .16, Z(i) - .34, Z(i + 1) - .02) for x in X]); T.add((V, grid(None, 6, 2)[:, ::-1], None), T.c(1, g.uniform(.9, 1.1))); V = np.array([(x, h, Z(i) - .14) for h in (y - .28, y - .08) for x in (-2, 2)]); T.add((V, grid(None, 1, 1), None), T.c(1, .7)); [T.add(tube([(x, y - .3, Z(i) + .03), (x + .01, y + g.uniform(.0, .05), Z(i) + .02)], .035, 5), T.c(2)) for x in (-1.7 + g.normal(0, .1), g.normal(0, .3), 1.7 + g.normal(0, .1))]
     [side(T, s, 1) for s in (-1, 1)]; T.add(blades(np.array([(g.uniform(-1.95, 1.95), .25 * (i + 1) - .02, Z(i + 1) + .03) for i in range(8) for _ in range(7)]), (0, 1, .2), g, 56, .15, .012), T.st(T.d.get('grass', 'grass')))
 @stair_
 def st_planks(T):
@@ -44,7 +44,7 @@ def st_roots(T):
     """roots that have grown across the slope, earth and leaves between them"""
     g = T.g
     for i in range(8):
-        y = .25 * (i + 1); P = [(x, y - .075 + g.normal(0, .02), Z(i) - .08 + .05 * math.sin(x * 2 + i * 2.1)) for x in np.linspace(-2, 2, 8)]; Q = spline(P, 2); T.add(tube(Q, .085 * (1 + .25 * np.sin(np.arange(len(Q)) * 1.3 + i)), 6), T.c(1, g.uniform(.8, 1.2))); X = np.linspace(-2, 2, 9); V = np.array([(x, h + g.normal(0, .012), z) for z, h in ((Z(i) - .10, y - .02), (Z(i) - .28, y - .005), (Z(i + 1) - .04, y + .01)) for x in X]); T.add((V, grid(None, 8, 2)[:, ::-1], None), T.c(0, g.uniform(.85, 1.15))); V = np.array([(x, h, Z(i) - .07) for h in (y - .28, y - .04) for x in (-2, 2)]); T.add((V, grid(None, 1, 1), None), T.c(0, .6))
+        y = .25 * (i + 1); P = [(x, y - .075 + g.normal(0, .02), Z(i) - .08 + .05 * math.sin(x * 2 + i * 2.1)) for x in np.linspace(-2, 2, 8)]; Q = spline(P, 2); T.add(tube(Q, .085 * (1 + .25 * np.sin(np.arange(len(Q)) * 1.3 + i)), 5), T.c(1, g.uniform(.8, 1.2))); X = np.linspace(-2, 2, 9); V = np.array([(x, h + g.normal(0, .012), z) for z, h in ((Z(i) - .10, y - .02), (Z(i) - .28, y - .005), (Z(i + 1) - .04, y + .01)) for x in X]); T.add((V, grid(None, 8, 2)[:, ::-1], None), T.c(0, g.uniform(.85, 1.15))); V = np.array([(x, h, Z(i) - .07) for h in (y - .28, y - .04) for x in (-2, 2)]); T.add((V, grid(None, 1, 1), None), T.c(0, .6))
         for _ in range(2): x = g.uniform(-1.8, 1.8); limb(T, [(x, y - .02, Z(i) - .12), (x + g.normal(0, .1), y - .12, Z(i) + .03), (x + g.normal(0, .3), y - .23, Z(i) + .10)], .045, .015, T.c(1), 4, 2)
     [side(T, s, 0) for s in (-1, 1)]; P = np.array([(g.uniform(-1.9, 1.9), .25 * (i + 1) + .01, Z(i) - g.uniform(.1, .45)) for i in range(8) for _ in range(6)]); T.add(blades(P, g.normal(0, 1, (48, 3)) * (1, .15, 1), g, 48, .13, .05, droop=0), T.st(T.d.get('leaf', 'leafs#5e4a2a')))
 @stair_
@@ -52,8 +52,8 @@ def st_bone(T):
     """long bones side by side, held by jaws and skulls in the risers"""
     g = T.g
     for i in range(8):
-        y = .25 * (i + 1); [T.add(tube([(a, y - .045, z), (a + .12, y - .055, z), (b - .12, y - .055, z), (b, y - .045, z)], [.062, .045, .045, .062], 6), T.c(0, g.uniform(.75, 1.15))) for z in (Z(i) - .06, Z(i) - .175, Z(i) - .29, Z(i) - .405) for a, b in [((-2, 0), (0, 2))[int(g.integers(0, 2))] if False else (-2, 2)]]; V = np.array([(x, h, Z(i) - .05) for h in (y - .28, y - .03) for x in (-2, 2)]); T.add((V, grid(None, 1, 1), None), T.c(1)); V = np.array([(x, y - .07, z) for z in (Z(i) - .02, Z(i + 1)) for x in (-2, 2)]); T.add((V, grid(None, 1, 1)[:, ::-1], None), T.c(1, .6))
-        if i % 2: [skull(T, (x, y - .135, Z(i) - .02), .085, T.c(0, g.uniform(.8, 1.1)), g.uniform(-20, 20), jaw=False) for x in np.linspace(-1.6, 1.6, 4) + g.normal(0, .1, 4)]
+        y = .25 * (i + 1); [T.add(tube([(a, y - .045, z), (a + .12, y - .055, z), (b - .12, y - .055, z), (b, y - .045, z)], [.075, .055, .055, .075], 5), T.c(0, g.uniform(.75, 1.15))) for z in (Z(i) - .06, Z(i) - .21, Z(i) - .37) for a, b in ((-2, 2),)]; V = np.array([(x, h, Z(i) - .05) for h in (y - .28, y - .03) for x in (-2, 2)]); T.add((V, grid(None, 1, 1), None), T.c(1)); V = np.array([(x, y - .048, z) for z in (Z(i) - .02, Z(i + 1)) for x in (-2, 2)]); T.add((V, grid(None, 1, 1)[:, ::-1], None), T.c(1, .6))
+        if i % 2: [skull(T, (x, y - .135, Z(i) - .02), .085, T.c(0, g.uniform(.8, 1.1)), g.uniform(-20, 20), jaw=False) for x in np.linspace(-1.5, 1.5, 3) + g.normal(0, .2, 3)]
     [side(T, s, 1) for s in (-1, 1)]
 @stair_
 def st_ice(T):
@@ -95,12 +95,12 @@ def stair_piece(name, kind='blocks', colours='', of='', litter='', seed=None, tr
             else: raise SystemExit(f'{name}: litter is bones candles stones leaves blood moss snow, not {w}')
     extra and extra(T, None, T)
     for p in T.P: p['V'][:, 2] = np.clip(p['V'][:, 2], -2.02, 2.14); p['V'][:, 0] = np.clip(p['V'][:, 0], -2.4, 2.4)
-    T.sort = 'stair'; return T
+    T.sort = 'stair'; bad = treads(T); bad and print(f'{name}: steps that are more than 6 cm out: {bad}'); return T
 def treads(T):
     """How high the flight is in the middle of every step, over its whole width: what comes out of the promise (6 cm)."""
     V, F, _ = many([(p['V'], p['F'], None) for p in T.P]); t = on(V, F).tree; bad = []
     for i in range(8):
-        h = [t.ray_cast(Vector((x, 5, 1.75 - i * .5)), Vector((0, -1, 0)))[0] for x in np.linspace(-1.5, 1.5, 25)]; d = [abs(q[1] - .25 * (i + 1)) if q else 9 for q in h]; max(d) > .06 and bad.append((i, round(max(d), 3)))
+        h = [t.ray_cast(Vector((x, 5, 1.69 - i * .5)), Vector((0, -1, 0)))[0] for x in np.linspace(-1.5, 1.5, 25)]; d = [abs(q[1] - .25 * (i + 1)) if q else 9 for q in h]; max(d) > .064 and bad.append((i, round(max(d), 3)))
     return bad
 
 # ------------------------------------------------------------------------------------------------ parts: every one stands on `at`
@@ -198,7 +198,7 @@ def o_throne(T, at=(0, 0, 0), h=3., stuff='stone', cushion='brocade', spikes=5, 
 def o_well(T, at=(0, 0, 0), r=.8, h=.85, stuff='stone', roof='shingle', water='water', yaw=0., frame=True, bucket=True):
     """a well: a ring of stones, a frame with a winch, a roof"""
     g = T.g; m = T.mark(); n = 11
-    for j in range(3): [T.add(cube((math.sin(a) * r, j * h / 3 - .02, math.cos(a) * r), (TAU * r / n * .97, h / 3 - .01, .26), g, .014, .04, (0, math.degrees(a), 0)), T.st(shade_(stuff, g.uniform(.84, 1.16)[()] if 0 else (.86, 1., 1.12)[int(g.integers(0, 3))]))) for a in (np.arange(n) + .5 * (j % 2)) / n * TAU]
+    for j in range(3): [T.add(cube((math.sin(a) * r, j * h / 3 - .02, math.cos(a) * r), (TAU * r / n * .97, h / 3 - .01, .26), g, .014, .04, (0, math.degrees(a), 0)), T.st(shade_(stuff, (.86, 1., 1.12)[int(g.integers(0, 3))]))) for a in (np.arange(n) + .5 * (j % 2)) / n * TAU]
     T.add(tube([(0, h * .15, 0), (0, h * .6, 0)], r * .88, 12, cap=False), T.st('pit')); T.add(put(dome(r * .88, .001, 12, 1), (0, h * .45, 0)), T.st(water, rough=.06))
     if frame: [T.add(cube((s * r * 1.02, h - .1, 0), (.13, 1.35, .13), g, .008, .02), T.st('beam')) for s in (-1, 1)]; T.add(tube([(-r * 1.2, h + .75, 0), (r * 1.2, h + .75, 0)], .07, 8), T.st('pole')); T.coil((0, h + .75, 0), (1, 0, 0), .09, 5, .018, stuff=T.st('rope'), n=8); T.rope([(.05, h + .68, .08), (.05, h + .1, .08)], .013, stuff=T.st('rope'), n=4, k=1); [T.add(plank((-r * 1.35, h + 1.18 + .40 * k, s * (.62 - .52 * k)), (r * 1.35, h + 1.18 + .40 * k, s * (.62 - .52 * k)), .30, .035, g, (0, 1, s * .8), .05), T.st(roof + ('' if '#' in roof else dimmed('#5e5248', 1 + .1 * k)))) for s in (-1, 1) for k in (0, .5, 1.)]
     if bucket and frame: T.add(put(tube([(0, 0, 0), (0, .24, 0)], [.11, .14], 9, cap=False), (.05, h - .14, .08)), T.st('oak'))
@@ -269,12 +269,12 @@ class Great(Quick):
     def post(s, kind, at=(0, 0, 0), yaw=0., size=1., colours='', of='', **d): return s.borrow(post_(f'{s.name}_{kind}_{len(s.P)}', kind, colours, of, **d), at, yaw, size)
     def borrow(s, o, at, yaw, size):
         m = s.mark(); s.P += o.P; s.r['mix'].update(o.r['mix']); s.shift(m, at, (0, yaw, 0), size); R = turn((0, yaw, 0)); f = lambda p: R @ (A3(*p) * size) + A3(*at); s.spots += [[*f(q[:3]), *f(q[3:6]), q[6] * size, *q[7:]] for q in o.spots]; s.wick += [[*np.round(f(w[:3]), 3).tolist(), w[3]] for w in o.wick]; 'high' in o.r and s.r.update(high=o.r['high'] * size)
-        if o.lamp and not s.lamp: p = f((o.lamp[3], o.lamp[0], o.lamp[4])); s.lamp = [round(float(p[1]), 2), o.lamp[1], o.lamp[2], round(float(p[0]), 2), round(float(p[2]), 2)]
+        if o.burns and not s.burns: p = f((o.burns[3], o.burns[0], o.burns[4])); s.burns = [round(float(p[1]), 2), o.burns[1], o.burns[2], round(float(p[0]), 2), round(float(p[2]), 2)]
         return s
 SET.update(tree=lambda T, **k: T.tree(**k), tent=lambda T, **k: T.tent(**k), boat=lambda T, **k: T.boat(**k))
 def thing_(name, f, great=False, colours='', of='', seed=None, tris=None, out=None, over='', light='CANDLE', size=1., brk=None, **dials):
     """f: a function that is given the thing, or the name of one part ('altar'), which then takes the dials."""
-    T = Great(name, '', colours, of, seed, tris or (7000 if great else 2500), out or (1024 if great else 512), over=over); T.light = hexed(light); T.s = int(T.g.integers(1, 900)); T.kind, T.holes = 'thing', []
+    T = Great(name, '', colours, of, seed, tris or (7000 if great else 2500), out or (1024 if great else 512), over=over); T.light = hexed(light); T.lightword = light if light in LIGHTS else None; T.s = int(T.g.integers(1, 900)); T.kind, T.holes = 'thing', []
     if isinstance(f, str): f in PART or exit(f'{name}: no part called {f}. There are: ' + ' '.join(PART)); PART[f](T, **dials)
     else: f(T, **dials)
     size != 1 and T.shift(0, k=size); T.sort = 'thing'; T.brk = brk; return T

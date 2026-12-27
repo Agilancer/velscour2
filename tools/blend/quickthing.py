@@ -13,14 +13,14 @@ OF = dict(
     iron=('P2:riveted_plate', 1.7, .56, .5, '#4a4e54'), blackiron=(None, 1, .55, .5, '#26262a'), rust=('P2:heavy_rust', .9, .84, .2, '#6a4030'), brass=('OWN:brass', .5, .46, .65, '#8a6c34'), bronze=('P2:bronze_plates', 1.5, .50, .5, '#6a5a3c'), copper=('P2:verdigris_roof', 1.5, .62, .2, '#5a8a78'), patina=('OWN:patina', 1.5, .60, .25, '#5c8272'), silver=(None, 1, .30, .85, '#a8acb4'), gold=(None, 1, .34, .85, '#b08a3c'), lead=(None, 1, .60, .4, '#4c5058'), steel=(None, 1, .38, .8, '#7c8088'),
     bone=('OWN:ivory', .7, .66, 0, '#a89a7c'), skulls=('P2:bone_wall', 1.9, .72, 0, '#8a7c60'), tooth=('OWN:ivory', .5, .36, 0, '#c0b08a'), horn=(None, 1, .46, 0, '#4a4034'), meat=('LAID:flesh', .9, .38, 0, '#7a3436'), skin=('OWN:skin', .85, .60, 0, '#9a7c68'), fat=('OWN:suet', .8, .50, 0, '#b8a070'), hide=('OWN:leather', .6, .74, 0, '#5c4030'), fur=('OWN:greatcoat', 1.0, .96, 0, '#4a4038'), feather=('OWN:feather', .30, .60, 0, '#3a3c48'), hair=('OWN:plait', .22, .80, 0, '#4c3c2c'), nail=(None, 1, .42, 0, '#a08464'),
     cloth=('OWN:linen', .8, .92, 0, '#7a7062', .5), linen=('OWN:linen', .7, .90, 0, '#a8a08c', .3), wool=('OWN:wool', .62, .95, 0, '#5a4c44', .7), canvas=('P2:hessian', .7, .94, 0, '#8c7c5e', .6), sack=('P2:hessian', .6, .95, 0, '#8a7450', .6), stripes=('P2:awning_canvas', 1.6, .92, 0, '#8a6a58', .3), brocade=('P2:thorn_brocade', .5, .82, 0, '#6a2c30', .4), silk=(None, 1, .40, 0, '#7a7488'), tapestry=('P2:tapestry_hunt', 2.9, .94, 0, '#4a4430'), war=('P2:tapestry_war', 2.9, .94, 0, '#5a3a32'), carpet=('P2:thorn_brocade', .8, .96, 0, '#5a2a2c'),
-    paper=('OWN:vellum', .9, .88, 0, '#a89878'), script=('OWN:script', .62, .86, 0, '#a09070'), books=('P2:book_spines', 1.35, .78, 0, '#5a4434'), glass=('P2:leaded_glass', 1.2, .22, 0, '#4a6460'), clear=(None, 1, .10, 0, '#5c7470'), wax=('OWN:wax', .5, .42, 0, '#b8a478'), rope=('P2:hessian', .16, .95, 0, '#8a7654'), twine=(None, 1, .95, 0, '#3c3022'), coral=('OWN:rugae', .55, .70, 0, '#a8584c'), shell=('OWN:ivory', .6, .40, 0, '#a89c94'), barnacle=(None, 1, .90, 0, '#8a8878'), clay=('OWN:wax', 1.1, .80, 0, '#8a5638'), pot=(None, 1, .62, 0, '#7a4e34'), tar=(None, 1, .40, 0, '#1a181a'), water=(None, 1, .08, 0, '#1c262a'), slime=(None, 1, .20, 0, '#4a5a30'),
+    paper=('OWN:vellum', .9, .88, 0, '#a89878'), script=('OWN:script', .62, .86, 0, '#a09070'), books=('P2:book_spines', 1.35, .78, 0, '#5a4434'), glass=('P2:leaded_glass', 1.2, .22, 0, '#4a6460'), clear=(None, 1, .10, 0, '#5c7470'), wax=('OWN:suet', .6, .42, 0, '#b8a478'), rope=('P2:hessian', .16, .95, 0, '#8a7654'), twine=(None, 1, .95, 0, '#3c3022'), coral=('OWN:rugae', .55, .70, 0, '#a8584c'), shell=('OWN:ivory', .6, .40, 0, '#a89c94'), barnacle=(None, 1, .90, 0, '#8a8878'), clay=('TEX:dirt_2', 1.3, .80, 0, '#8a5638'), pot=('OWN:suet', .9, .62, 0, '#7a4e34'), tar=(None, 1, .40, 0, '#1a181a'), water=(None, 1, .08, 0, '#1c262a'), slime=(None, 1, .20, 0, '#4a5a30'),
     pit=(None, 1, 1., 0, '#0a090a'), shade=(None, 1, .95, 0, '#17151a'), glow=(None, 1, .50, 0, '#ffb050'))
 UPRIGHT = {'oak', 'char', 'panel', 'board_'}                               # the picture's grain stands: boards want it lying
 class Quick(Thing):
     """A thing that is told what it is made of by words. s.c(0), s.c(1) ...: the stuffs of its kind in their order; s.st('oak#4a3a2c'): any other."""
     def __init__(s, name, slots='', colours='', of='', seed=None, tris=900, out=384, body=0, over='', blood=.10, light=1., **more):
         n = zlib.crc32(name.encode()); super().__init__(name, (seed or n) % 99991 + 1, S=1024, out=out, true=.86, sat=1.0, blood=blood, web=80, mix={}, light=light, body=body, relief=.9, **({'land': (over.split()[0], float((over.split() + ['.4'])[1]))} if over else {})); s.r.pop('body') if not body else None; s.r['two'] = 1; global SIDES; import atelier; atelier.SIDES = 1
-        s.g = np.random.default_rng((seed or n) % 2 ** 31); s.most = tris; s.d = more; s.lamp, s.wick, s.reach, s.brk = None, [], None, None; w = of.split() if isinstance(of, str) else list(of); c = colours.split() if isinstance(colours, str) else list(colours); d = slots.split(); s.slots = []
+        s.g = np.random.default_rng((seed or n) % 2 ** 31); s.most = tris; s.d = more; s.burns, s.wick, s.reach, s.brk = None, [], None, None; w = of.split() if isinstance(of, str) else list(of); c = colours.split() if isinstance(colours, str) else list(colours); d = slots.split(); s.slots = []
         for i in range(max(len(d), len(w))):
             a = (w[i] if i < len(w) and w[i] != '.' else d[i]); b, _, h = a.partition('#'); dh = d[i].partition('#')[2] if i < len(d) and b == d[i].partition('#')[0] else ''; k = h or (c[i].lstrip('#') if i < len(c) and c[i] != '.' else '') or dh; s.slots.append((b, k))
         s.told = bool(c)
@@ -45,7 +45,7 @@ class Quick(Thing):
         return s
     def lit(s, p, colour='#ffb050', power=0, flame=0, k=1.):
         """Here it gives light; flame: how high a real flame burns there (metres), 0 for a glow that is only in the paint."""
-        s.lamp = s.lamp or [round(float(p[1]), 2), colour, power, round(float(p[0]), 2), round(float(p[2]), 2)]; flame and s.wick.append([round(float(x), 3) for x in p] + [k]) and s.r.update(high=flame); return s
+        s.burns = s.burns or [round(float(p[1]), 2), colour, power, round(float(p[0]), 2), round(float(p[2]), 2)]; flame and s.wick.append([round(float(x), 3) for x in p] + [k]) and s.r.update(high=flame); return s
     def ends(s): L = [p['V'] for p in s.P if len(p['V'])]; return np.min([v.min(0) for v in L], 0), np.max([v.max(0) for v in L], 0)
     def tris(s): return sum(len(p['F']) for p in s.P)
     def front(s):
@@ -58,14 +58,14 @@ class Quick(Thing):
         n = s.tris()
         for _ in range(4):
             if s.tris() <= s.most: break
-            over_ = s.tris() - s.most; L = sorted((p for p in s.P if len(p['F']) > 60 and p['U'] is None and not p.get('like')), key=lambda p: -len(p['F'])); tot = sum(len(p['F']) for p in L)
+            over_ = s.tris() - s.most; L = sorted((p for p in s.P if len(p['F']) > (60 if _ < 2 else 30) and p['U'] is None and not p.get('like')), key=lambda p: -len(p['F'])); tot = sum(len(p['F']) for p in L)
             if not tot: break
-            k = max(.35, 1 - over_ / tot * 1.05)
+            k = max(.45, 1 - over_ / tot * 1.05)
             for p in L: p['V'], p['F'] = thin(p['V'], p['F'], max(24, int(len(p['F']) * k)))
         return s
     def save(s, where):
         lo, hi = s.ends(); s.fit(); foot = np.concatenate([p['V'][p['V'][:, 1] < max(.5, lo[1] + .4 * (hi[1] - lo[1]))][:, [0, 2]] for p in s.P]); q = np.hypot(foot[:, 0], foot[:, 1]) if len(foot) else np.array([.5])
-        s.r['says'] = dict(r=round(float(np.quantile(q, .985)), 2), h=round(float(hi[1]), 2), **({'lamp': s.lamp} if s.lamp else {}), **({'wick': s.wick[:9]} if s.wick else {}), **({'high': s.r.pop('high')} if 'high' in s.r else {}), **({'brk': s.brk} if s.brk else {})); s.tris() > s.most * 1.12 and print('HEAVY', s.name, s.tris(), 'triangles, may have', s.most); return super().save(where)
+        s.r['says'] = dict(r=round(float(np.quantile(q, .985)), 2), h=round(float(hi[1]), 2), sort=getattr(s, 'said', None), **({'light': s.lightword} if getattr(s, 'lightword', None) else {}), **({'lamp': s.burns} if s.burns else {}), **({'wick': s.wick[:9]} if s.wick else {}), **({'high': s.r.pop('high')} if 'high' in s.r else {}), **({'brk': s.brk} if s.brk else {})); s.tris() > s.most * 1.12 and print('HEAVY', s.name, s.tris(), 'triangles, may have', s.most); return super().save(where)
 
     def loose(s, near=None):
         """What hangs in the air: a piece, or several that hold only on to each other, near neither the ground nor the rest."""

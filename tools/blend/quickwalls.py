@@ -149,7 +149,7 @@ def w_trunks(T):
 @style('twig pole daub', 'none', 'grass', post='timber', low='wattle', far='trees')
 def w_wattle(T):
     """withies woven round stakes, clay thrown on, fallen off again"""
-    g = T.g; X = [q[0] for q in row(T, .60, .1)]; X = [T.x0 + .06, *X, T.x1 - .06]; h = T.dial('band', .20); y = h * .4; k = 0; backing(T, T.st('pit'), -.12)
+    g = T.g; X = [q[0] for q in row(T, .72, .1)]; X = [T.x0 + .06, *X, T.x1 - .06]; h = T.dial('band', .27); y = h * .4; k = 0; backing(T, T.st('pit'), -.12)
     [T.add(tube([(x, -.05, 0), (x + g.normal(0, .03), T.top(x) + g.uniform(0, .25), 0)], .052, 5), T.c(1)) for x in X]
     while y < T.h:
         for a, b in free(T, T.x0, T.x1, y - .05, y + .05):
@@ -171,9 +171,9 @@ def w_thorn(T):
 def w_roots(T):
     """a bank of earth, held by the roots of something above it"""
     g = T.g; s = T.s; m = face(T, 0, lambda V: .10 * nz(V, .8, s) + .05 * nz(V, 2.4, s + 1) + .12 * (1 - V[:, 1] / T.h), 14, 12, -.35)
-    for x, w in row(T, .52, .9):
-        r = g.uniform(.05, .17); y = T.top(x); P = [(x, y + .05, .0), (x + g.normal(0, .12), y * .78, .16 + r), (x + g.normal(0, .3), y * .5, .18 + r), (x + g.normal(0, .45), y * .22, .22 + r), (x + g.normal(0, .6), -.03, g.uniform(.25, .75))]; Q = limb(T, np.clip(P, (T.x0 + r, -.1, -1), (T.x1 - r, 9, 1)), r, r * .35, T.c(1, g.uniform(.8, 1.2)), 6, 3)
-        for p in Q[g.integers(3, 11, 2)]: d = g.normal(0, .4); limb(T, [p, p + (d * .5, -.3, .05), p + (d, -.7 * g.uniform(.6, 1.2), .0)], r * .5, .012, T.c(1), 4, 2)
+    for x, w in row(T, .66, .9):
+        r = g.uniform(.06, .19); y = T.top(x); P = [(x, y + .05, .0), (x + g.normal(0, .12), y * .78, .16 + r), (x + g.normal(0, .3), y * .5, .18 + r), (x + g.normal(0, .45), y * .22, .22 + r), (x + g.normal(0, .6), -.03, g.uniform(.25, .75))]; Q = limb(T, np.clip(P, (T.x0 + r, -.1, -1), (T.x1 - r, 9, 1)), r, r * .35, T.c(1, g.uniform(.8, 1.2)), 5, 2)
+        for p in Q[g.integers(2, 7, 2 if r > .1 else 1)]: d = g.normal(0, .4); limb(T, [p, p + (d * .5, -.3, .05), p + (d, -.7 * g.uniform(.6, 1.2), .0)], r * .5, .012, T.c(1), 4, 1)
     heap(T, 3, T.x0 + .2, T.x1 - .2, 4, .22, (.1, .4)); T.add(rough((g.uniform(T.x0 + .6, T.x1 - .6), T.h * g.uniform(.35, .7), .05), (.42, .30, .2), g, 1), T.c(3))
 @style('rock rock#3e4240', 'none', 'rubble', post='crag', low='boulders', far='crags')
 def w_rock(T):
@@ -328,7 +328,7 @@ def w_bars(T):
 def w_bone(T):
     """an ossuary wall: skulls in rows, long bones in stacks between them"""
     g = T.g; face(T, 0, lambda V: .02 * nz(V, 2, T.s), 10, 8); 
-    for y in (T.h * .30, T.h * .62) if T.h > 2 else (T.h * .5,): [skull(T, (x, y, .02), .145, T.c(1, g.uniform(.8, 1.15)), g.uniform(-14, 14), jaw=False) for x, _ in row(T, .60, .1) if free(T, x - .1, x + .1, y - .1, y + .1) == [(x - .1, x + .1)]]
+    for y in (T.h * .30, T.h * .62) if T.h > 2 else (T.h * .5,): [skull(T, (x, y, .02), .19, T.c(1, g.uniform(.8, 1.15)), g.uniform(-14, 14), jaw=False) for x, _ in row(T, .98, .1) if free(T, x - .1, x + .1, y - .1, y + .1) == [(x - .1, x + .1)]]
     for x in (T.x0 + .2, T.x1 - .2) if T.x1 - T.x0 > 3 else (): [T.add(tube([(x + d, a, .10), (x + d, a + .08, .10), (x + d, b - .08, .10), (x + d, b, .10)], [.10, .055, .052, .09], 5), T.c(1, g.uniform(.85, 1.1))) for a, b in ((.0, T.h * .46), (T.h * .50, T.h * .95)) for d in (-.09, .09)]
 @style('meat#6a3638 fat#8a7258 bone tooth', 'none', 'none', post='meat', low='flesh', far='ribs')
 def w_flesh(T):
@@ -407,19 +407,19 @@ def w_cargo(T):
     """crates, barrels and sacks, as high as somebody could throw them"""
     g = T.g; backing(T, T.st('shade'), -.4, 1.1); y = 0
     while y < T.h - .5:
-        h = g.uniform(.75, 1.15); x = T.x0
+        h = g.uniform(.85, 1.25); x = T.x0
         while x < T.x1 - .3:
-            w = min(g.uniform(.7, 1.3), T.x1 - x); w = T.x1 - x if T.x1 - x - w < .4 else w; c = x + w / 2; x += w; z = g.uniform(-.10, .12)
+            w = min(g.uniform(.8, 1.4), T.x1 - x); w = T.x1 - x if T.x1 - x - w < .4 else w; c = x + w / 2; x += w; z = g.uniform(-.10, .12)
             if y + h * .6 > T.top(c) or free(T, c - .2, c + .2, y, y + h) != [(c - .2, c + .2)]: continue
             q = g.uniform()
-            if q < .55: k = g.uniform(.82, .97); box_(T, (c, y, z - .22), (w * .95, h * k, .8), 0, 1)
+            if q < .55: k = g.uniform(.82, .97); box_(T, (c, y, z - .22), (w * .95, h * k, .8), 0, 1, front=True)
             elif q < .8: r = min(w * .47, .46); T.add(put(lathe([(r * .82, 0), (r * .98, h * .25), (r, h * .5), (r * .98, h * .72), (r * .82, h * .95), (0, h * .94)], 11), (c, y, z - .15)), T.c(0, g.uniform(.8, 1.1))); [T.add(put(tube(ring((0, 0, 0), r * k, 11), .022, 4, False), (c, y + h * j, z - .15)), T.c(4)) for j, k in ((.16, .94), (.80, .95))]
-            else: [T.add(wob(put(dome(1, 1, 9, 3), (c + g.normal(0, .05), y + h * .31 * j, z - .1), (0, 0, 0), (w * .5, h * .42, .42)), g, .05), T.c(2, g.uniform(.85, 1.1))) for j in range(3)]
+            else: [T.add(wob(put(dome(1, 1, 9, 3), (c + g.normal(0, .05), y + h * .42 * j, z - .1), (0, 0, 0), (w * .5, h * .56, .42)), g, .05), T.c(2, g.uniform(.85, 1.1))) for j in range(2)]
         y += h
-def box_(T, c, s_, i, j, lid=True, seg=1):
+def box_(T, c, s_, i, j, front=False):
     """A crate: boards, a frame, a diagonal. About 170 triangles."""
     g = T.g; c = A3(*c); w, h, d = s_; T.add(cube(c + (0, .02, 0), (w * .94, h * .96, d * .94), g, .004, .01), T.c(i, g.uniform(.82, 1.1)))
-    for s, n in (((0, 1), (0, 0, 1)), ((1, 0), (1, 0, 0))):
+    for s, n in (((0, 1), (0, 0, 1)), ((1, 0), (1, 0, 0)))[:1 if front else 2]:
         o = A3(s[0] * w / 2, 0, s[1] * d / 2); u = A3(s[1], 0, -s[0]) * (w if s[1] else d) / 2; e = .05
         for y in (.06, h - .06): bar(T, c + o - u + (0, y, 0), c + o + u + (0, y, 0), .10, e, j, n=n, seg=1)
         for q in (-1, 1): bar(T, c + o + u * q * .90 + (0, .05, 0), c + o + u * q * .90 + (0, h - .05, 0), .10, e, j, n=n, seg=1)
@@ -434,7 +434,7 @@ def w_cliff(T):
 @into(HAS)
 def h_window(T, x, lit=0, w=None, h=None):
     """a window with a frame (lit: with light behind it)"""
-    g = T.g; q = T.holes[T.at]; a, b, y0, y1 = q[:4]; k = T.dial('window', g.choice(['arch', 'square', 'bars', 'cross'])); p = T.st('glow#d8883c', shine=.75) if lit else T.st('shade#101216', rough=.2); F = T.d.get('frame'); F = T.st(F) if F else T.st('beam#4a3626') if T.word(0) in ('plaster', 'oak', 'board', 'bark', 'pole', 'twig', 'daub', 'canvas') else T.c(0, 1.22); z = .02 + T.out(x, (y0 + y1) / 2); m = (a + b) / 2; r = (b - a) / 2
+    g = T.g; q = T.holes[T.now]; a, b, y0, y1 = q[:4]; k = T.dial('window', g.choice(['arch', 'square', 'bars', 'cross'])); p = T.st('glow#d8883c', shine=.75) if lit else T.st('shade#101216', rough=.2); F = T.d.get('frame'); F = T.st(F) if F else T.st('beam#4a3626') if T.word(0) in ('plaster', 'oak', 'board', 'bark', 'pole', 'twig', 'daub', 'canvas') else T.c(0, 1.22); z = .02 + T.out(x, (y0 + y1) / 2); m = (a + b) / 2; r = (b - a) / 2
     if k in ('arch', 'bars'): X = np.linspace(-1, 1, 7); arc = [(m + r * u, y1 - r * .9 + r * .9 * math.sqrt(max(0, 1 - u * u))) for u in X]
     else: arc = [(a, y1), (b, y1)]
     V = np.array([(a, y0, -.12), (b, y0, -.12)] + [(*u, -.12) for u in arc[::-1]] + [(m, (y0 + y1) / 2, -.12)]); n = len(V) - 1; T.add((V, np.array([(i, (i + 1) % n, n) for i in range(n)]), None), p); e = .15
@@ -450,14 +450,14 @@ def h_window(T, x, lit=0, w=None, h=None):
 @into(HAS)
 def h_door(T, x):
     """a door that is shut, its step, its hinges, its ring"""
-    g = T.g; a, b, y0, y1 = T.holes[T.at][:4]; m, r = (a + b) / 2, (b - a) / 2; w = T.st(T.d.get('door', 'oak#4a3828')); F = T.c(0, 1.2) if T.word(0) not in ('plaster', 'oak', 'canvas') else T.st('beam#4a3626'); I_ = T.st('blackiron'); n = 5; T.add((A3(a, y0, -.13, b, y0, -.13, b, y1 + .02, -.13, a, y1 + .02, -.13).reshape(4, 3), np.array([(0, 1, 2), (0, 2, 3)]), None), T.st('pit')); z = T.out(x, y1 * .5)
+    g = T.g; a, b, y0, y1 = T.holes[T.now][:4]; m, r = (a + b) / 2, (b - a) / 2; w = T.st(T.d.get('door', 'oak#4a3828')); F = T.c(0, 1.2) if T.word(0) not in ('plaster', 'oak', 'canvas') else T.st('beam#4a3626'); I_ = T.st('blackiron'); n = 5; T.add((A3(a, y0, -.13, b, y0, -.13, b, y1 + .02, -.13, a, y1 + .02, -.13).reshape(4, 3), np.array([(0, 1, 2), (0, 2, 3)]), None), T.st('pit')); z = T.out(x, y1 * .5)
     for j in range(n): u = a + (j + .5) * 2 * r / n; bar(T, (u, .02, -.07), (u, y1 - r * .55 * (1 - math.sqrt(max(0, 1 - ((u - m) / r) ** 2 * .9))), -.07), 2 * r / n - .012, .06, w, bow=0)
     [bar(T, (a + .02, y, -.02), (b - .14, y, -.02), .09, .03, I_, seg=1, bow=0) for y in (y1 * .25, y1 * .74)]; T.add(put(tube(ring((0, 0, 0), .085, 8), .016, 4, False), (b - .22, y1 * .48, .0), (90, 0, 0)), I_); [bar(T, (m + s * (r + .10), -.04, z + .02), (m + s * (r + .10), y1 - r * .4, z + .02), .22, .34, F, seg=1, bow=.0) for s in (-1, 1)]
     X = np.linspace(-1.12, 1.12, 8); A_ = [(m + (r + .10) * u, y1 - r * .4 + (r * .52) * math.sqrt(max(0, 1 - (u / 1.12) ** 2))) for u in X]; [bar(T, (*p, z + .03), (*q, z + .03), .22, .36, F, seg=1, bow=0) for p, q in zip(A_, A_[1:])]; T.add(block(a - .2, b + .2, -.05, .10, -.1, z + .52, g, .01, .04), T.c(0, 1.1))
 @into(HAS)
 def h_niche(T, x):
     """a niche and who stands in it: saint= 'person', 'skull', 'urn', 'candles', 'empty'"""
-    g = T.g; a, b, y0, y1 = T.holes[T.at][:4]; m, r = (a + b) / 2, (b - a) / 2; F = T.c(0, 1.18); z = T.out(x, (y0 + y1) / 2) + .02; T.add((A3(a, y0, -.18, b, y0, -.18, b, y1, -.18, a, y1, -.18).reshape(4, 3), np.array([(0, 1, 2), (0, 2, 3)]), None), T.st('shade')); X = np.linspace(-1, 1, 7); arc = [(m + r * u, y1 - r + r * math.sqrt(max(0, 1 - u * u))) for u in X]
+    g = T.g; a, b, y0, y1 = T.holes[T.now][:4]; m, r = (a + b) / 2, (b - a) / 2; F = T.c(0, 1.18); z = T.out(x, (y0 + y1) / 2) + .02; T.add((A3(a, y0, -.18, b, y0, -.18, b, y1, -.18, a, y1, -.18).reshape(4, 3), np.array([(0, 1, 2), (0, 2, 3)]), None), T.st('shade')); X = np.linspace(-1, 1, 7); arc = [(m + r * u, y1 - r + r * math.sqrt(max(0, 1 - u * u))) for u in X]
     for i in range(6): u, v = A3(*arc[i], z), A3(*arc[i + 1], z); d = unit((u + v) / 2 - A3(m, y1 - r, z)); bar(T, u + d * .07, v + d * .07, .16, .28, F, seg=1, bow=0); T.add((np.array([(u[0], u[1], z), (v[0], v[1], z), (v[0], y1 + .02, z - .05), (u[0], y1 + .02, z - .05)]), np.array([(0, 1, 2), (0, 2, 3)]), None), T.c(0))
     [bar(T, (m + s * (r + .07), y0, z), (m + s * (r + .07), y1 - r, z), .15, .26, F, seg=1, bow=0) for s in (-1, 1)]; T.add(block(a - .18, b + .18, y0 - .18, y0 + .03, -.15, z + .30, g, .008, .05), F); w = T.d.get('saint', g.choice(['person', 'skull', 'urn', 'candles'])); p = A3(m, y0 + .03, z - .02)
     if w == 'person': person(T, p, (y1 - y0) * .84, T.c(0, 1.32), arms=str(g.choice(['folded', 'praying', 'down'])), n=8)
@@ -557,13 +557,11 @@ def topped(T, stuff, h=.16, z0=None, z1=None, seg=14):
 @into(CROWN)
 def c_none(T): pass
 @into(CROWN)
-def c_coping(T): g = T.g; x = T.x0; q = [];
-@into(CROWN)
 def c_torn(T): L = []; [L.append(rough((x, T.top(x) - .02, -.1 + T.g.normal(0, .05)), (.24, .15, .16), T.g, 0, .25)) for x, _ in row(T, .42, .5)]; stones(T, L, 0)
+@into(CROWN)
 def c_coping(T):
     g = T.g; x = T.x0
     while x < T.x1 - .02: w = min(g.uniform(.6, 1.0), T.x1 - x); w = T.x1 - x if T.x1 - x - w < .25 else w; y = T.top(x + w / 2); m = block(x + .008, x + w - .008, y - .10, y + .13, -.30, .16 + g.normal(0, .012), g, .010, .04); x += w; T.add(m, T.c(min(1, len(T.slots) - 1) if T.word(1) in ('stone', 'marble', 'granite') else 0, g.uniform(1.0, 1.25))); V = np.array([(m[0][i][0], y + .13, z) for i in (3, 2) for z in (.12, -.30)]); T.add((V, np.array([(0, 2, 1), (1, 2, 3)]), None), T.c(0, 1.15))
-CROWN['coping'] = c_coping
 @into(CROWN)
 def c_battlement(T): g = T.g; c_coping(T); [T.add(cube((x, T.top(x) + .1, -.08), (w * .58, .62, .36), g, .012, .04), T.c(0, g.uniform(.95, 1.2))) for x, w in row(T, .94, .0)]
 @into(CROWN)
@@ -595,7 +593,7 @@ def c_deck(T): [bar(T, (x, T.h, -.2), (x, T.h, .80), .20, .22, 1, n=(0, 1, 0), s
 @into(CROWN)
 def c_rail(T): bar(T, (T.x0, T.h, .02), (T.x1, T.h, .02), .16, .34, 1, seg=1, bow=0); [T.add(tube([(x, T.h, .02), (x, T.h + .62, .02)], .028, 5), T.c(1)) for x, _ in row(T, .9, 0)]; [T.add(tube([(T.x0, T.h + q, .02), (T.x1, T.h + q, .02)], .028, 5), T.c(1)) for q in (.34, .62)]
 @into(CROWN)
-def c_skulls(T): T.add(block(T.x0, T.x1, T.h - .22, T.h, -.3, .12, T.g), T.c(1, .8)); [skull(T, (x, T.h + .14, -.02), .15, T.c(1, T.g.uniform(.8, 1.15)), T.g.uniform(-20, 20)) for x, _ in row(T, .62, .15)]
+def c_skulls(T): T.add(block(T.x0, T.x1, T.h - .22, T.h, -.3, .12, T.g), T.c(1, .8)); [skull(T, (x, T.h + .14, -.02), .15, T.c(1, T.g.uniform(.8, 1.15)), T.g.uniform(-20, 20)) for x, _ in row(T, .84, .15)]
 @into(CROWN)
 def c_snow(T): topped(T, T.st('snow'), .24)
 @into(FOOT)
@@ -638,7 +636,7 @@ def wall_(name, kind, colours='', has='', of='', high=None, torn=None, crown=Non
     for i, q in enumerate(L): q[1] = Q[i] + g.normal(0, .12) if q[1] is None else q[1]
     for q in big: r, t, y = TAKES[q[0]]; r *= dials.get('wide', 1.); q[1] = float(np.clip(q[1], T.x0 + r + .26, T.x1 - r - .26)); y0 = y * h if q[0] != 'door' else 0; q.append(len(T.holes)); T.holes.append((q[1] - r, q[1] + r, y0, min(y0 + t * dials.get('tall_', 1.), h - .5), q[0]))
     W['build'](T); FOOT[foot or W['foot']](T)
-    for q in L: T.at = q[3] if len(q) > 3 else 0; HAS[q[0]](T, q[1], **q[2])
+    for q in L: T.now = q[3] if len(q) > 3 else 0; HAS[q[0]](T, q[1], **q[2])
     CROWN[crown](T); extra and extra(T, None, T); grime(T, dials.get('grime', g.uniform(.5, 1.)))
     for p in T.P: p['V'][:, 0] = np.clip(p['V'][:, 0], -2.36, 2.36); p['V'][:, 2] = np.clip(p['V'][:, 2], -1.4, 1.05)
     if down: T.shift(0, (0, -h, 0))
@@ -727,8 +725,8 @@ def p_pipes(T, h, r, torn):
 def p_spine(T, h, r, torn):
     """a pillar of bones: a spine as thick as a man, skulls round its foot"""
     g = T.g; y = .3
-    while y < h - .2: q = r * g.uniform(.44, .54); a = g.normal(0, 5); m = T.mark(); T.add(tube([(0, -.02, 0), (0, .06, 0), (0, .26, 0), (0, .34, 0)], [q * .9, q * 1.05, q * .86, q], 8), T.c(1, g.uniform(.85, 1.1))); T.add(tube([(0, .20, -q * .8), (0, .10, -q * 2.0), (0, -.05, -q * 2.5)], [.11, .08, .03], 5), T.c(1)); [T.add(tube([(s * q * .8, .16, -q * .2), (s * q * 1.9, .22, -q * .5)], [.10, .05], 5), T.c(1)) for s in (-1, 1)]; T.shift(m, (.06 * math.sin(y), y, .06 * math.cos(y * 1.3)), (0, a, 0)); y += .47
-    [skull(T, (math.cos(a) * r * .9, .16 + (.24 if k % 2 else 0), math.sin(a) * r * .9), .17, T.c(1, g.uniform(.8, 1.1)), 90 - math.degrees(a)) for k, a in enumerate(np.arange(9) / 9 * TAU)]; T.add(put(dome(r * .95, .35, 10, 2)), T.c(0)); not torn and skull(T, (0, h + .05, .1), .32, T.c(1), 45)
+    while y < h - .2: q = r * g.uniform(.44, .54); a = g.normal(0, 5); m = T.mark(); T.add(tube([(0, -.02, 0), (0, .06, 0), (0, .26, 0), (0, .34, 0)], [q * .9, q * 1.05, q * .86, q], 7), T.c(1, g.uniform(.85, 1.1))); T.add(tube([(0, .20, -q * .8), (0, .10, -q * 2.0), (0, -.05, -q * 2.5)], [.11, .08, .03], 5), T.c(1)); [T.add(tube([(s * q * .8, .16, -q * .2), (s * q * 1.9, .22, -q * .5)], [.10, .05], 5), T.c(1)) for s in (-1, 1)]; T.shift(m, (.06 * math.sin(y), y, .06 * math.cos(y * 1.3)), (0, a, 0)); y += .47
+    [skull(T, (math.cos(a) * r * .9, .16 + (.24 if k % 2 else 0), math.sin(a) * r * .9), .17, T.c(1, g.uniform(.8, 1.1)), 90 - math.degrees(a)) for k, a in enumerate(np.arange(7) / 7 * TAU)]; T.add(put(dome(r * .95, .35, 10, 2)), T.c(0)); not torn and skull(T, (0, h + .05, .1), .32, T.c(1), 45)
 @post
 def p_meat(T, h, r, torn):
     """a stalk of flesh, ribs round it"""
@@ -756,9 +754,13 @@ def p_tentpole(T, h, r, torn):
 def p_drip(T, h, r, torn):
     """a dripstone pillar, drawn thin in the middle"""
     m = tube([(0, y, 0) for y in np.linspace(-.06, h, 12)], np.interp(np.linspace(0, 1, 12), [0, .2, .5, .8, 1.], [1.25, .8, .42, .7, 1.1]) * r, 14, shape=lambda a, i: 1 + .14 * np.cos(7 * a + i * .3) + .07 * np.cos(3 * a)); T.add(wob(m, T.g, .01, 8), T.c(0)); [T.add(tube([(math.cos(a) * r, -.05, math.sin(a) * r), (math.cos(a) * r, T.g.uniform(.3, 1.1), math.sin(a) * r)], [.17, .02], 6), T.c(0, 1.08)) for a in T.g.uniform(0, 6.3, 6)]
+HOME = dict(post=dict(trunk='trunks', crag='rock', stack='books', timber='planks', pier='brick', column='marble', mast='hull', shards='ice'), low=dict(parapet='ashlar', boulders='rock', stack='cargo', rope='canvas', shards='ice', fence='planks', logs='logs', gunwale='hull', railing='railing'), far=dict(roofs='timber', tower='ashlar', crags='rock', trees='trunks', masts='hull', stacks='basalt', ribs='bone', bergs='ice', arches='ashlar', chimneys='iron'))
+def whose(name, kind, form, what, D):
+    """kind: a word of its own (pier, fence, roofs), then the stuffs come from the wall it goes with; or a wall's word, then its own post, low wall, view."""
+    f = form or (kind if kind in D else WALL[kind][what] if kind in WALL else exit(f'{name}: nothing here is called {kind}. There are: ' + ' '.join(D) + '; or a wall: ' + ' '.join(WALL))); f in D or exit(f'{name}: nothing here is called {f}. There are: ' + ' '.join(D))
+    k = kind if kind in WALL and not (kind in HOME[what] and kind == f) else HOME[what].get(f) or next((q for q in WALL if WALL[q][what] == f), 'rock'); return WALL[k], f, k
 def post_(name, kind, colours='', of='', form=None, high=None, thick=None, torn=0, seed=None, tris=2200, out=512, over='', extra=None, **dials):
-    if kind not in WALL: raise SystemExit(f'{name}: no style called {kind}. There are: ' + ' '.join(WALL))
-    W = WALL[kind]; f = form or W['post']; f in POST or exit(f'{name}: no post called {f}. There are: ' + ' '.join(POST)); T = Quick(name, W['slots'].replace('mortar_', 'shade').replace('glow_', 'silk'), colours, of, seed, tris, out, over=over, **{**W['dials'], **dials}); h = high or (T.g.uniform(5.4, 5.9) if not torn else T.g.uniform(1.5, 2.5)); r = (thick or 1.12) / 2; ready(T, kind, -r, r, h, 0); T.top = lambda x: h; POST[f](T, h, r, torn); extra and extra(T, None, T); [T.spot((math.cos(a) * r, .1, math.sin(a) * r), .35, rgb('#1c1a16'), .5, .8) for a in np.arange(5)]; return T
+    W, f, kind = whose(name, kind, form, 'post', POST); T = Quick(name, W['slots'].replace('mortar_', 'shade').replace('glow_', 'silk'), colours, of, seed, tris, out, over=over, **{**W['dials'], **dials}); h = high or (T.g.uniform(5.4, 5.9) if not torn else T.g.uniform(1.5, 2.5)); r = (thick or 1.12) / 2; ready(T, kind, -r, r, h, 0); T.top = lambda x: h; POST[f](T, h, r, torn); extra and extra(T, None, T); [T.spot((math.cos(a) * r, .1, math.sin(a) * r), .35, rgb('#1c1a16'), .5, .8) for a in np.arange(5)]; return T
 
 # ------------------------------------------------------------------------------------------------ low walls, 2 m long, seen from both sides
 def low_(f): LOW[f.__name__[2:]] = f; return f
@@ -770,7 +772,7 @@ def l_parapet(T):
     """blocks and a coping"""
     g = T.g; w = T.x1 - T.x0; n = max(1, round(w / .7)); [T.add(cube((T.x0 + (k + .5) * w / n, -.05, 0), (w / n - .012, T.h * .52, .34), g, .012, .04), T.c(0, g.uniform(.86, 1.1))) for k in range(n)]; [T.add(cube((T.x0 + k * w / n + (w / n / 2 if 0 < k < n else w / n / 4 * (1 if k == 0 else -1)) * (1 if k in (0, n) else 0), T.h * .47, 0), ((w / n if 0 < k < n else w / n / 2) - .012, T.h * .34, .32), g, .012, .04), T.c(0, g.uniform(.86, 1.15))) for k in range(n + 1)]; [T.add(cube((T.x0 + (k + .5) * w / 2, T.h * .81, 0), (w / 2 - .01, T.h * .19, .46), g, .010, .04), T.c(0, 1.2)) for k in range(2)]
 @low_
-def l_drystone(T): g = T.g; y = 0; L = []; h = .2
+@into(LOW)
 def l_drystone(T):
     """flat stones on one another, a row on edge on top"""
     g = T.g; y = -.03; L = []
@@ -779,7 +781,6 @@ def l_drystone(T):
         while x < T.x1 - .06: w = min(g.uniform(.3, .62), T.x1 - x); w = T.x1 - x if T.x1 - x - w < .15 else w; L.append(cube((x + w / 2, y, g.normal(0, .025)), (w - .01, h - .008, .42 * g.uniform(.8, 1.05) * (1.1 - .3 * y)), g, .02, .035, (0, g.normal(0, 3), 0))); x += w
         y += h
     [L.append(cube((x, y - .02, 0), (.10, T.h * .24, .36), g, .02, .03, (0, 0, g.normal(8, 5)))) for x, _ in row(T, .15, .1)]; stones(T, L, 0, 1.3)
-LOW['drystone'] = l_drystone
 @low_
 def l_fence(T):
     """two posts, rails, boards, one gone"""
@@ -828,7 +829,7 @@ def l_balusters(T): g = T.g; T.add(cube((0, -.05, 0), (T.x1 - T.x0, .20, .36), g
 @low_
 def l_stack(T): g = T.g; x = T.x0; [(box_(T, (x_, 0, g.normal(0, .06)), (w * .92, T.h * q, .55), 0, min(1, len(T.slots) - 1)) if g.uniform() < .7 else T.add(wob(put(dome(1, 1, 9, 3), (x_, 0, 0), (0, 0, 0), (w * .5, T.h * .55, .36)), g, .05), T.st('sack'))) for (x_, w), q in zip(row(T, .7, .0), g.uniform(.55, .95, 5))]
 def low_piece(name, kind, colours='', of='', form=None, high=None, long=2., torn=0, seed=None, tris=850, out=384, over='', extra=None, **dials):
-    W = WALL.get(kind) or exit(f'{name}: no style called {kind}. There are: ' + ' '.join(WALL)); f = form or W['low']; f in LOW or exit(f'{name}: no low wall called {f}. There are: ' + ' '.join(LOW)); T = Quick(name, W['slots'].replace('mortar_', 'shade').replace('glow_', 'silk'), colours, of, seed, tris, out, over=over, **{**W['dials'], **dials}); h = high or T.g.uniform(.85, 1.05); n = max(1, round(long / 2)); L = long / n; ready(T, kind, -L / 2, L / 2, h, torn); LOW[f](T)
+    W, f, kind = whose(name, kind, form, 'low', LOW); T = Quick(name, W['slots'].replace('mortar_', 'shade').replace('glow_', 'silk'), colours, of, seed, tris, out, over=over, **{**W['dials'], **dials}); h = high or T.g.uniform(.85, 1.05); n = max(1, round(long / 2)); L = long / n; ready(T, kind, -L / 2, L / 2, h, torn); LOW[f](T)
     if n > 1: P = list(T.P); [p['V'].__iadd__((-(n - 1) * L / 2, 0, 0)) for p in P]; [T.add((p['V'] + (k * L, 0, 0), p['F'], p['U']), p['stuff']) for k in range(1, n) for p in P]
     for p in T.P: p['V'][:, 0] = np.clip(p['V'][:, 0], -long / 2 - .01, long / 2 + .01)
     extra and extra(T, None, T); return T
@@ -916,4 +917,4 @@ def b_tents(T):
     """a camp on the other side: pointed tents, pennants, fires"""
     g = T.g; [(T.add(tube([(x, 0, z), (x, h * .35, z), (x, h, z)], [w, w * .86, .05], 9, shape=lambda a, i: 1 + .07 * np.cos(9 * a)), T.c(0 if k % 2 else min(3, len(T.slots) - 1), g.uniform(.85, 1.1))), T.add(tube([(x, h - .1, z), (x, h + 1.4, z)], .05, 4), T.st('pole')), drape(T, (x, h + 1.35, z), (x + 1.3, h + 1.2, z), .5, T.st('cloth#7a2c28'), None, 1.5, .1, .5, 5, 2)) for k, (x, z, w, h) in enumerate(zip((-5, -1.6, 1.8, 5), g.uniform(-1.2, 1.2, 4), g.uniform(1.6, 2.4, 4), g.uniform(4, 7, 4)))]
 def beyond_(name, kind, colours='', of='', form=None, seed=None, tris=2500, out=512, over='', size=1., extra=None, **dials):
-    W = WALL.get(kind) or exit(f'{name}: no style called {kind}. There are: ' + ' '.join(WALL)); f = form or W['far']; f in FAR or exit(f'{name}: nothing beyond is called {f}. There is: ' + ' '.join(FAR)); T = Quick(name, W['slots'].replace('mortar_', 'shade').replace('glow_', 'silk'), colours, of, seed, tris, out, over=over, scale=2.4, **{**W['dials'], **dials}); T.r['scale'] = 2.4; ready(T, kind, -5, 5, 10); FAR[f](T); extra and extra(T, None, T); size != 1 and T.shift(0, k=size); return T
+    W, f, kind = whose(name, kind, form, 'far', FAR); T = Quick(name, W['slots'].replace('mortar_', 'shade').replace('glow_', 'silk'), colours, of, seed, tris, out, over=over, scale=2.4, **{**W['dials'], **dials}); T.r['scale'] = 2.4; ready(T, kind, -5, 5, 10); FAR[f](T); extra and extra(T, None, T); size != 1 and T.shift(0, k=size); return T

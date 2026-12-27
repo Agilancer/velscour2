@@ -103,8 +103,8 @@ Open:
 - `rise` of the Keeper of Tongues and of the Servitor begins with parts of them up to a metre under the floor.
 - The place: brown flecks on the low walls, niche saints and sitting monks without folds or fingers, blank bright capitals, bricks behind the plaster that go black.
 - Pens too white, the hermit and the scribe back in their stand too fast (.14 and .19 s).
-- Card memory at low quality was 197 MB (aim 170; Crowfield is over it too); not measured again.
-- The Saint has 6000 life. Timed once like that: 76 s, a Paladin on auto-play. Not with other heroes.
+- Card memory at low quality is 208 MB (aim 170; Crowfield is over it too). At middle: 222 MB, 85 to 102 draws, 124 to 187 thousand triangles.
+- The Saint has 6000 life. Timed twice like that: 63 and 76 s, a Paladin on auto-play. Not with other heroes.
 - Nobody has listened to the song and the voices.
 - The pictures the critics had were drawn by the processor. On a real graphics card the floor was black until 27 December (one picture too many in its shader); rooms, foes, phone and guardian have been looked at on a real card since, the moves have not.
 

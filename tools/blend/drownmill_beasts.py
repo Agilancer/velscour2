@@ -27,7 +27,7 @@ def mill_eel():
     k = np.minimum(np.arange(len(V)) // (n + 1), len(c) - 1); k[-2] = 0; d = np.gradient(c, axis=0)[k]; d /= np.linalg.norm(d, axis=1)[:, None]; o = V - c[k]; upv = V3(0, 1, 0) * (1 - back[k])[:, None] + V3(0, .25, -1) * back[k][:, None]; upv = upv - (upv * d).sum(1)[:, None] * d; upv /= np.linalg.norm(upv, axis=1)[:, None] + 1e-9; ln = np.linalg.norm(o, axis=1) + 1e-9; top = (o * upv).sum(1) / ln
     V = c[k] + o * (1 + .10 * np.clip(top, 0, 1) ** 3 - .05 * np.clip(-top, 0, 1) + .035 * nz(V, 6, 3))[:, None]; T.add((V, F, U), 'eelskin', bone='*')
     for i in range(3, len(c) - 5, 1):                                      # the belly, and the line along the side where the two colours meet
-        dd = unit(c[min(i + 1, len(c) - 1)] - c[i - 1]); uu = V3(0, 1, 0) * (1 - back[i]) + V3(0, .25, -1) * back[i]; uu = unit(uu - dd * (uu @ dd)); T.spot(c[i] - uu * rr[i] * .98, rr[i] * .82, (.36, .37, .34), .85, .34)
+        dd = unit(c[min(i + 1, len(c) - 1)] - c[i - 1]); uu = V3(0, 1, 0) * (1 - back[i]) + V3(0, .25, -1) * back[i]; uu = unit(uu - dd * (uu @ dd)); T.spot(c[i] - uu * rr[i] * 1.02, rr[i] * .60, (.30, .31, .29), .80, .5)
     # a fin from the shoulders to the point of the tail, that dogs have been at
     m = len(c); I = np.arange(1, m - 7); fv, ff, fu, kp = [], [], [], []
     for a, i in enumerate(I):
@@ -57,7 +57,7 @@ def mill_eel():
 @make
 def mill_loaf():
     """The Sunday batch: four from the lower village, risen together, put in together. Somebody has already had a slice. It was still early when somebody else opened the oven door to look."""
-    T = Thing('mill_loaf', 112, body=1, sat=.86, light=1.0, blood=.45, height=1.50, S=1024, out=1024, two=0, land=('flour', .22)); g = T.g
+    T = Thing('mill_loaf', 112, body=1, sat=.86, light=1.0, blood=.45, height=1.50, S=1024, out=1024, two=0, land=('flour', .11)); g = T.g
     T.at, T.kin, T.tips = at, kin, tips = four([(.66, -.42), (.68, -.20), (.70, .04), (.70, .28), (.80, .48), (.86, .60), (.90, .72)], (.86, .96), [(.20, .70, .34), (.50, .70, .48), (.86, .58, .60), (.93, .16, .76), (.95, .060, .82), (.98, .02, .98)], [(.44, .64, -.40), (.80, .52, -.54), (.90, .15, -.70), (.93, .055, -.70), (.98, .02, -.56)], [(0, .56, -.66), (0, .52, -.80), (0, .50, -.90)], ((0, .72, .74), (0, .62, .92))); T.rig = 'quad'
     # what was in the tin, and what came over the edge of it; every one of them has risen into a bun of his own
     C = Clay(.0085); C.egg((0, .60, .0), (.55, .28, .66), None, .05); C.egg((0, .68, .01), (.57, .20, .69), None, .05); C.egg((0, .80, .02), (.62, .22, .74), None, .035)
@@ -66,11 +66,12 @@ def mill_loaf():
     C.egg((.06, 1.00, -.34), (.38, .26, .34), None, .05); C.egg((0, 1.06, .10), (.30, .20, .30), None, .06)
     for a, b in (((.02, 1.24, .30), (-.02, 1.27, -.26)), ((.30, 1.15, -.26), (-.24, 1.20, -.18))): C.path([a, (np.array(a) + b) / 2 + [0, .03, 0], b], [.018, .034, .018], .02, -1)                          # where he scored it
     C.egg((0, .8, -3.52), (3, 3, 3), None, .006, -1)
-    V, F, n = C.skin(lambda V, N: .010 * nz(V, 5, 3) + .0045 * nz(V, 22, 5) + .002 * nz(V, 60, 6)); d = np.min([np.linalg.norm(V - p(0, -.02, .08), axis=1) / (.13 * k) for p, k, m, R in P], 0); v, f = fewer(V, F, 7600, np.clip(1.5 - d, 0, 1) * .55); cut = np.abs(np.linalg.norm(v - [0, .8, -3.52], axis=1) - 3) < .022; q = cut[f].all(1); T.add((v, f[~q], None), 'crust', bone='*', fine=(V, n)); T.add((v, f[q], None), 'crumb', bone='hips', fine=(V, n))
+    V, F, n = C.skin(lambda V, N: .010 * nz(V, 5, 3) + .0045 * nz(V, 22, 5) + .002 * nz(V, 60, 6)); d = np.min([np.linalg.norm(V - p(0, -.02, .08), axis=1) / (.13 * k) for p, k, m, R in P], 0); v, f = fewer(V, F, 7600, np.clip(1.5 - d, 0, 1) * .55); cut = np.abs(np.linalg.norm(v - [0, .8, -3.52], axis=1) - 3) < .022; q = cut[f].all(1); T.add((v, f[~q], None), 'crust', bone='hips>chest', fine=(V, n)); T.add((v, f[q], None), 'crumb', bone='hips', fine=(V, n))
     for p, k, m, R in P:
-        teeth(T, p, k, m, '*', 7, gone_=.15); o = m * .034
-        for s in (-1, 1): e = p(s * .030, -.003, .070); T.spot(e, .034, (.10, .035, .02), .95, .35); T.add(lump((.0128 * k,) * 3, g, p(s * .030, -.003, .0665), .02, 2), 'eelpale', bone='*'); T.add(lump((.0055 * k, .0055 * k, .003 * k), g, p(s * .029, -.004, .0795), .02, 1), 'pit', bone='*')
-        T.spot(p(0, -.062 - o * .5, .080), .060, (.12, .014, .012), 1., .3); T.spot(p(0, -.10 - o, .09), .06, (.22, .03, .02), .8, .3, p(.01, -.20, .06)); T.spot(p(0, .06, .07), .13, (.30, .15, .06), .6, .5); T.spot(p(0, -.03, .10), .05, (.34, .17, .08), .7, .45)
+        for q_, r_ in ((p(0, .03, .07), .19), (p(0, -.05, .07), .16), (p(.03, -.01, .07), .15), (p(-.03, -.01, .07), .15)): T.spot(q_, r_ * k / 2.1, (.56, .43, .28), .80, .55)            # half baked: they were on the side that faced the door
+        teeth(T, p, k, m, 'hips>chest', 7, gone_=.15); o = m * .034
+        for s in (-1, 1): e = p(s * .030, -.003, .070); T.spot(e, .040, (.34, .14, .09), .55, .5); T.add(lump((.0128 * k,) * 3, g, p(s * .030, -.003, .0665), .02, 2), 'eelpale', bone='hips>chest'); T.add(lump((.0055 * k, .0055 * k, .003 * k), g, p(s * .029, -.004, .0795), .02, 1), 'pit', bone='hips>chest')
+        T.spot(p(0, -.062 - o * .5, .080), .060, (.12, .014, .012), 1., .3); T.spot(p(0, -.10 - o, .09), .06, (.22, .03, .02), .8, .3, p(.01, -.20, .06)); T.spot(p(0, .085, .05), .12, (.22, .10, .045), .7, .5); T.spot(p(0, -.03, .11), .04, (.36, .18, .08), .6, .5)
     # the cut end: crumb, and what the crumb is made round
     Z = lambda x, y, up=0.: V3(x, y, -.52 - up - .5 * (x * x + (y - .8) ** 2) / 3)
     for x, y, r in ((-.17, .86, .15), (.18, .80, .13), (.02, .62, .10)): T.spot(Z(x, y), r * 1.15, (.22, .022, .018), .95, .30); m, f_ = meld([lump((r * .8, r * .7, .05), g, Z(x, y, -.02), .25, 2), lump((r * .4, r * .5, .05), g, Z(x + r * .5, y - r * .4, -.02), .3, 2)], .014, 2, 260, lambda V, N: .010 * nz(V, 26, 7)); T.add(m, 'raw', bone='hips', fine=f_); T.add(tube([Z(x - .02, y + .01, -.06), Z(x - .02, y + .01, .045)], [.034, .031], 9), 'bone', bone='hips'); T.spot(Z(x - .02, y + .01, .05), .017, (.12, .02, .015), 1., .4)

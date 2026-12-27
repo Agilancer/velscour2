@@ -15,6 +15,8 @@ export const who = {}, die = {}, is = {}, falls = {}, own = {};                 
 
 export const deeds = ({ line, spot, dust, at, live }) => {
   const fray = (G, x, y, z, n = 6) => G.vfx.p.burst(x, y, z, { n, v: [.3, 1.6], r: .25, s: [.03, .08], cs: HEMP, life: [.7, 1.5], t: T.splinter, add: 0, lit: 1, d: 1.4, g: 2.4, land: 2, spin: 7 });
+  /** Where something of that size comes down that wants him there: not in him but on him, k metres this side of where he will be. */
+  const upon = (f, t, w, k) => { const G = f.G, x = t.x + (t.vx || 0) * w, z = t.z + (t.vz || 0) * w, d = Math.hypot(x - f.x, z - f.z) || 1, q = Math.min(k, d * .4); return G.nav.free(x - (x - f.x) / d * q, z - (z - f.z) / d * q, 2) || { x: f.x, z: f.z }; };
   return {
     /** Hauled back until the rope creaks, and let go: once through whoever stands there, and once through whoever has turned to look after him. */
     osspass: {
@@ -23,26 +25,26 @@ export const deeds = ({ line, spot, dust, at, live }) => {
         const G = f.G, R = f.body.rig, yaw = f.yaw, s = Math.sin(yaw), c = Math.cos(yaw), hit = [new Set(), new Set()], D = S.out + .16 + S.back; let l = 0; f.busy = Math.max(f.busy, D + .5); G.sound('whoosh', f.x, f.z, 1);
         G.during(D, (dt, w) => {
           if (!live(f)) { R.hold = null; return; } const back = w > S.out + .16, u = w < S.out ? w / S.out : back ? 1 - (w - S.out - .16) / S.back : 1, want = S.l * (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, u)))) / 2 * (back ? .9 : 1) + (back ? S.l * .1 : 0), x = f.x, z = f.z, d = want - l; l = want; f.yaw = yaw; f.vx = f.vz = 0; G.nav.move(f, s * d, c * d); const v = Math.abs(d) / Math.max(dt, .001);
-          if (v < 2.5) return; const k = back ? 1 : 0, g = back ? -1 : 1; if (Math.random() < dt * 30) dust(G, f.x, f.z, 1, .8); if (v > 7 && Math.random() < dt * 26) G.vfx.slash(f.x, f.z, yaw + (back ? Math.PI : 0) - .7, 1.7, 'phys', 1, .5, 0, .8);
+          if (v < 2.5) return; const k = back ? 1 : 0, g = back ? -1 : 1; if (Math.random() < dt * 30) dust(G, f.x, f.z, 1, .8); if (v > 7 && Math.random() < dt * 11) G.vfx.slash(f.x, f.z, yaw + (back ? Math.PI : 0) - .7, 1.25, 'phys', .8, .4, 0, .7);
           G.line(f, x, z, f.x, f.z, 1.0 * f.scale, (q) => { if (hit[k].has(q)) return; hit[k].add(q); G.hurt(q, H(k ? .8 : 1.15, { knock: 5, m: { bleed: true } }), s * g + (q.x - f.x) * .4, c * g + (q.z - f.z) * .4); });
         }, () => { R.hold = null; });
       },
     },
     /** Down over whoever stands there, and shut. It holds them for as long as it takes; and as long as it chews it does not run. */
     osscasket: {
-      warn(f, S, lead, t) { const G = f.G, p = G.nav.free(t.x + (t.vx || 0) * .25, t.z + (t.vz || 0) * .25, 2) || { x: f.x, z: f.z }; f.aim = false; f.loop = [p.x, p.z]; f.yaw = at(f, { x: p.x, z: p.z }); spot(f, p.x, p.z, S.r, lead + S.t); G.sound('dig', f.x, f.z, .4); },
+      warn(f, S, lead, t) { const G = f.G, p = upon(f, t, .25, .72); f.aim = false; f.loop = [p.x, p.z]; f.yaw = at(f, { x: p.x, z: p.z }); spot(f, p.x, p.z, S.r, lead + S.t); G.sound('dig', f.x, f.z, .4); },
       go(f, S, H) {
         const G = f.G, [x, z] = f.loop, x0 = f.x, z0 = f.z; f.busy = Math.max(f.busy, S.t + 1.1); G.sound('whoosh', x0, z0, 1); dust(G, x0, z0, 8, 1.2);
         G.during(S.t, (dt, w) => { if (f.dead) { f.y = 0; return; } const u = Math.min(1, w / S.t), e = u * u * (3 - 2 * u); f.x = x0 + (x - x0) * e; f.z = z0 + (z - z0) * e; f.y = Math.sin(Math.PI * Math.min(1, u * 1.02)) * 1.35; }, () => {
           f.y = 0; if (f.dead) return; const got = new Set(); say(G, 'oss_shut', x, z); G.stage.quake(.4, x, z); dust(G, x, z, 14, 1.8); G.vfx.p.burst(x, .3, z, { n: 9, up: 3, v: [2, 5], r: .7, s: [.06, .16], cs: WOOD, life: [.7, 1.2], t: T.splinter, add: 0, lit: 1, g: 13, land: 3, spin: 10 });
-          G.circle(f, x, z, S.r, (q) => { const near = Math.hypot(q.x - x, q.z - z) < S.r * .72 + q.r; G.hurt(q, H(near ? 1.15 : .6, { knock: near ? 0 : 5, m: { bleed: true } }), q.x - x, q.z - z); if (near) { got.add(q); G.afflict(q, 'slow', 72, 1.0); } });
-          for (const w of [.26, .52]) G.after(w, () => { if (!live(f)) return; G.sound('hit', f.x, f.z, .7); for (const q of got) if (!q.dead && Math.hypot(q.x - f.x, q.z - f.z) < 1.7) { G.hurt(q, H(.34, { m: { bleed: true } }), 0, 0); G.vfx.p.burst(q.x, .9, q.z, { n: 7, v: [1, 3.4], up: 2, s: [.05, .12], c: [.30, .02, .02], life: [.5, .9], t: T.drop, add: 0, lit: 1, g: 11, land: 1 }); } });
+          G.circle(f, x, z, S.r, (q) => { const near = Math.hypot(q.x - x, q.z - z) < S.r * .62 + q.r; G.hurt(q, H(near ? 1.15 : .6, { knock: near ? 0 : 5, m: { bleed: true } }), q.x - x, q.z - z); if (near) { got.add(q); G.afflict(q, 'slow', 72, 1.0); } });
+          for (const w of [.26, .52]) G.after(w, () => { if (!live(f)) return; G.sound('hit', f.x, f.z, .7); for (const q of got) if (!q.dead && Math.hypot(q.x - f.x, q.z - f.z) < 1.5) { G.hurt(q, H(.34, { m: { bleed: true } }), 0, 0); G.vfx.p.burst(q.x, .9, q.z, { n: 7, v: [1, 3.4], up: 2, s: [.05, .12], c: [.30, .02, .02], life: [.5, .9], t: T.drop, add: 0, lit: 1, g: 11, land: 1 }); } });
         });
       },
     },
     /** Up, together, down along the line, and laid over the place where you were, as one lays it over the dead. There it lies, and whoever strikes it now strikes all of it. */
     ossdrape: {
-      warn(f, S, lead, t) { const G = f.G, p = G.nav.free(t.x + (t.vx || 0) * .3, t.z + (t.vz || 0) * .3, 2) || { x: f.x, z: f.z }, L = Math.hypot(p.x - f.x, p.z - f.z); f.aim = false; f.loop = [p.x, p.z]; f.yaw = at(f, { x: p.x, z: p.z }); if (L > 1.6) line(f, L, .8, lead + S.t * .5); spot(f, p.x, p.z, S.r, lead + S.t); },
+      warn(f, S, lead, t) { const G = f.G, p = upon(f, t, .3, .80), L = Math.hypot(p.x - f.x, p.z - f.z); f.aim = false; f.loop = [p.x, p.z]; f.yaw = at(f, { x: p.x, z: p.z }); if (L > 1.6) line(f, L, .8, lead + S.t * .5); spot(f, p.x, p.z, S.r, lead + S.t); },
       go(f, S, H) {
         const G = f.G, [x, z] = f.loop, x0 = f.x, z0 = f.z, yaw = f.yaw, s = Math.sin(yaw), c = Math.cos(yaw), hit = new Set(); f.busy = Math.max(f.busy, S.t + S.lie + .9); G.sound('whoosh', x0, z0, 1);
         G.during(S.t, (dt, w) => {

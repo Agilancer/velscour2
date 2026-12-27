@@ -5,5 +5,11 @@ export const land = {
   // a green night: the moon comes through copper smoke, and everything it does not reach is brown and soot
   mood: { moon: '#d3dccb', moonK: 3.6, dir: [-.42, .84, -.22], sky: '#75868a', ground: '#54432f', hemi: 2.6, env: 1.15, fog: [.024, .031, .026], low: [.032, .042, .030], mist: 1.3, thick: .10, deep: .07, far: 31, exp: 1.55, back: '#040805', wet: .32, tint: [1.04, 1.0, .96], shade: [.95, 1.01, 1.01], sat: 1.0, con: 1.10, rim: [.16, .24, .17] },
   air: { greensoot: { n: 210, v: [.25, .85, -.15], sway: .7, s: [.010, .030], how: 2, c: [.95, .72, .30], a: .8, add: 1, high: 7 } },
-  brittle: {}, litter: 't_barrel:2 t_crate:2',
+  // ---- what breaks here, and what lies about (data/brittle.js)
+  brittle: {
+    v_bell_pots: ['clay', 13, .70, .9, { fill: ['ash'], spill: 'oil' }], v_bell_scrap: ['iron', 12, .80, .8, { rich: [1.4, 1.6, .6], goods: 'nails' }], v_bell_pigs: ['iron', 11, .85, .7, { rich: [2.4, 1, .6], goods: 'nails' }], v_bell_barrow: ['wood', 14, .95, 1.1, { mix: 'iron', goods: 'nails' }],
+    v_bell_kneel: ['clay', 16, .85, 1.7, { fill: ['bones', 'ash'], rich: [1, 1, 1.8], goods: 'dust' }], v_bell_core: ['clay', 15, .80, 1.6, { fill: ['ash'], goods: 'hair' }], v_bell_lantern: ['iron', 10, .42, 2.6, { bang: ['coals', .4], goods: 'wax' }], v_bell_split: ['clay', 13, .85, 1.0, { bang: ['coals', .7] }],
+    v_bell_waxrack: ['wood', 15, 1.2, 2.2, { along: 'y', mix: 'wax', goods: 'wax' }], v_bell_vat: ['iron', 13, .95, 1.4, { mix: 'wax', goods: 'wax' }], v_bell_bench: ['wood', 15, 1.2, 1.2, { mix: 'iron', rich: [.8, 1.4, 1], goods: 'nails' }], v_bell_grave: ['stone', 11, .60, 1.3, { fill: ['bones'], rich: [1, .8, 1.5] }],
+  },
+  litter: 'v_bell_pots:3.4 v_bell_scrap:2.6 v_bell_pigs:2 v_bell_core:1.4 v_bell_barrow:1 t_barrel:2 t_crate:2 t_clay_jar:2 h_sacks:1.2 t_bone_pile:.8',
 };

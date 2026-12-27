@@ -341,7 +341,7 @@ def toll_keeper():
         for a, L in ((.2, .20), (2.0, .14), (3.4, .22)): frozen(T, (math.sin(a) * .13, 1.24, math.cos(a) * .13), L, r=.014, stuff='bronze')
         T.spot((0, 1.45, .12), .13, GORE, .9, .35); T.spot((.05, 1.60, 0), .10, GORE, .85, .35); T.spot((-.06, 1.34, -.12), .10, (.44, .31, .12), .7, .3); T.straw((.03, 1.50, .13), (.3, -.6, .8), 9, .13, .006, stuff='black', open_=.5, r=.03)
     held(T, at, 'R', striker, 1.2)
-    # one rope to every finger of the other hand, so that he does not lose count
+    # and round the hand he counts with, the end of the rope that burned it
     h, e = at['handL'], at['foreL']; d = unit(h - e); aw = ask; T.coil(e + (h - e) * .45, d, .052, 5, .017, bone='foreL', stuff='bellrope', n=9); T.spot(h + d * .14, .07, GORE, .75, .4)
-    for i in range(4): a = h + d * (.13 + .015 * (i % 2)) + V3(0, -.02, .045 - .030 * i); T.add(tube(spline([a, a - UP * .12 + V3(0, 0, .01 * i), a - UP * (.24 + .05 * (i % 3))], 3), .0070, 5), 'bellrope', bone='handL'); Y.bell(T, a - UP * (.24 + .05 * (i % 3) + .062), .030, 1.05, n=8, bands=(), stuff='bronze' if i == 1 else 'greenbell', bone='handL', lite=True, clap=False, crown=False)
+    T.coil(h + d * .075, d, .050, 3, .0125, bone='handL', stuff='bellrope', n=8); a = h + d * .02 - UP * .04; T.add(tube(spline([a, a - UP * .10 + d * .01, a - UP * .22], 3), .0085, 5), 'bellrope', bone='foreL'); T.straw(a - UP * .21, (0, -1, 0), 5, .07, .008, stuff='bellrope', bone='foreL', open_=.3, r=.008)
     T.spot(p(0, -.075, .085), .026, (.05, .012, .010), .9, .5); T.spot(H + [0, -.1, .24], .20, GORE, .5, .5); return T

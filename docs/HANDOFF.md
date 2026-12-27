@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**WebGPU (branch `claude/webgpu-renderer`).** `src/render/gpu.js` chooses once, before the stage is built: `?gpu=webgpu` and a working adapter and device give three's `WebGPURenderer`; everything else, and every failure, gives the WebGL2 renderer the game always had. `vendor/three/` has `three.webgpu.js`, `three.nodes.js`, `three.tsl.js` (r188), fetched only when WebGPU draws. Twins live beside their GLSL and are built by `src/render/gpu/`: `lib.js` (the node behind a `{ value }` holder, so both renderers read the same uniforms), `shade.js` (a `ShaderMaterial`'s twin: `GPU.shade`), `surface.js` (the surface patch, and how a caller hands over WGSL beside its GLSL as `gpu: { ... }`), `post.js`, `outline.js`. A new shader gets both at once: `docs/briefs/webgpu.md` says how, and the game prints `WebGPU: no twin yet for the surface "<key>"` for a surface that has none. `node tools/review/twin.js` takes the same place on both, in real time. What is owed: STATUS.md.
+
 In the order in which to go on.
 
 ### 10.0 Begin here
@@ -394,6 +396,9 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+- **WebGPU: a clock that is stepped without frames leaves the bodies behind** (weapons arrive, the skinned body does not): three moves skeletons on once for each frame of its own. In play nothing of it is seen. Tools that step (`play.js` and its kin) are for WebGL2 until they let frames pass; `twin.js` plays in real time for that reason.
+- **WebGPU traps met so far:** the headless shell has no `dxcompiler.dll`: `tools/tests/lib.js` starts it with `--disable-dawn-features=use_dxc`, or no device is given. three falls back to a WebGL2 of its own without saying why: `gpu/index.js` makes the device itself and forbids that. A single number for each point must be 32 bits (`wide()` in `core/glb.js`; never the index). A rendered picture has its first row at the top (`rt()`, `gore()` turn v over). Depth runs 0..1. A part of a rendered picture cannot be cleared, only drawn over (`gore.js`, the Sanctuary's pools). An unfiltered float picture (`tLights`, `tBits`, poses) may have no sampler: read it with `textureLoad`. The shadow's pass draws with a material of its own and takes `positionNode` along; `customDepthMaterial` is never read; `onBeforeRender` is called for the shadow's draw too. WGSL has reserved words GLSL has not (`patch`). Under WebGPU the frustum of `sight.js` needs the camera's depth convention.
+
 **Physical phones.** Real-device memory pressure, sustained frame rate and heat remain unmeasured. Test a long trip on iOS Safari and Android, including backgrounding, rotation, inventory and a return to town. A browser process killed by the OS cannot receive a WebGL restoration event. The last successful save is the recovery point. Transient ground stains reset when graphics return.
 
 **Heroes:** what is left of their motion stands in 10.2, what is left of the Paladin's in [`briefs/paladin_state.md`](briefs/paladin_state.md).
@@ -481,6 +486,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+- **WebGPU with WebGL2 as the fallback** (the owner asked for it; they chose to keep today's renderer untouched as fallback and default, and to build WebGPU beside it behind `?gpu=webgpu` until its pictures match). Next: a real phone, the stepping tests, and then the owner's word on when it becomes the default.
 
 Kept up to date with each merge; the last entry is the newest.
 

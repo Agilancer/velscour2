@@ -1,6 +1,7 @@
 // A small language for quick places: what foes do to you, who they are, what happens only here, how they sound. Not one of these needs its inside read; the words are all here.
 //
 // A land's folder takes acts, foes, crowd, rule and voices from here (../quick.js):
+// Stairs: think flat. y 0 is the ground wherever it lies; never add its height. All that goes through G.fx (marks, forms, beams, bits) follows the stairs by itself, however wide.
 //   export const DEEDS = acts({ xx_furrow: { shape: 'line', of: 'roots', l: 8, w: .5, bend: .5, slow: 40, dmg: 1.1 }, xx_hail: { shape: 'spots', of: 'ice', n: 6, gap: .2, r: .9, freeze: 1 } });      // land.deeds
 //   export const FOES = foes({ xx_tiller: { name: 'Root Tiller', role: 'bruiser', acts: ['xx_furrow'], voice: 'xx_tiller', glow: ['moss', .3] }, xx_king: { name: 'The Last Tiller', title: '...', role: 'guardian', acts: ['xx_furrow', 'xx_hail', 'xx_third'], tall: 1.5, voice: 'xx_king' } }, DEEDS);      // land.foes
 //   export const ONLY = rule({ tide: { kind: 'tide', of: 'brine', every: 34, says: ['The tide is coming in', 'It is here', 'It goes'] }, light: { kind: 'dead', of: 'moon', does: 'boon', odds: .3 } }, { stages: { 1: ['tide'] }, says: ['The sea has heard him'] });      // land.only

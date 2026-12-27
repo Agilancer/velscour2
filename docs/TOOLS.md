@@ -787,7 +787,7 @@ What quick deeds look like (src/lands/quick.js): a foe does one after another to
   node tools/tests/quickacts.js land=fen_mother                 every quick deed of a land (its folder in src/lands), by the foe who has it
   node tools/tests/quickacts.js one='{"shape":"line","of":"roots","n":3}'      one that is only an idea yet; several: [{...},{...}]
   shapes=1: every shape in one matter (of=ice); matters=1: every matter in one shape (shape=spot)
-  area=forsaken_wilds  foe=<kind>  size=560x420  at=.6,.1,.55 (share of the warning, seconds after the blow, seconds after that)  out=quickacts  rows=6  boss=1  zoom=1
+  area=forsaken_wilds  foe=<kind>  size=560x420  at=.6,.1,.55 (share of the warning, seconds after the blow, seconds after that)  out=quickacts  rows=6  boss=1  zoom=1  steep=1 (on the stairs: area=moonlit_necropolis)
   dodge=5: no pictures; each deed so many times at a hero who only stands there and at one whom auto-play leads: how often it finds each of them
 Sheets go to tools/tests/out/<out>_1.png ... It ends with 1 if anything threw or a deed told less than .6 s before.
 ```
@@ -799,7 +799,7 @@ What the ready rules of src/lands/quick.js do, and whether auto-play knows them:
   node tools/tests/quickrules.js                              every kind there is, each of another matter
   node tools/tests/quickrules.js land=fen_mother              the rule of a land (its `only`), as it stands
   node tools/tests/quickrules.js one='{"kind":"wave","of":"brine","every":12}'        one that is only an idea yet; several: [{...},{...}]
-  area=forsaken_wilds  class=paladin  secs=34 (of the game, for each)  size=560x420  out=quickrules  rows=6  seed=3  lvl=20
+  area=forsaken_wilds  class=paladin  secs=34 (of the game, for each)  size=560x420  out=quickrules  rows=6  seed=3  lvl=20  steep=1 (on the stairs: area=moonlit_necropolis)
 hits: how often the rule itself struck the hero; still: the longest he stood on one spot with nobody near; led: how many seconds auto-play was on its way because of the rule. It ends with 1 if anything threw or he stood still for more than 9 s.
 ```
 

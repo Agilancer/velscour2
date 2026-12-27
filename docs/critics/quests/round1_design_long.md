@@ -2,7 +2,7 @@
 
 Judged from [`quests/long.md`](../../quests/long.md) and from the code that plays it (`src/quest/steps.js`). One question first, always: *what do I do, and is it any fun?* The words are judged elsewhere. They are the best thing here, and that is the trouble: **the book is read, not played.** 25 quests, 67 steps: 15 letters, 13 finds, 10 visits, 5 long sittings; 3 duels, 2 holds, 1 named foe, 1 ring of lamps. **Eleven of the 25 contain nothing but walking and reading**, among them the turn of the whole story, and three more have no fight but the guardian one would have killed anyway.
 
-12 approved, 13 rejected. Steps marked **(new)** are explained at the end of [`round1_design_forest.md`](round1_design_forest.md); beside each stands what can be done with the kinds there are.
+13 approved, 12 rejected. Steps marked **(new)** are explained at the end of [`round1_design_forest.md`](round1_design_forest.md); beside most of them stands what can be done with the kinds there are.
 
 ## 1. The table
 
@@ -26,7 +26,7 @@ Judged from [`quests/long.md`](../../quests/long.md) and from the code that play
 | `l_evening` | 9 | APPROVE | Twelve lamps, two hands. My thumbs understand it before I do |
 | `l_hands` | 8 | APPROVE | The greatest reveal is four sheets of paper in a row |
 | `l_tuesday` | 8 | APPROVE | Hurts. Yet the buckle is never in my own hand |
-| `l_box` | 7 | REJECT | Read, touch, read. A hook with nothing on it, and I leave |
+| `l_box` | 7 | REJECT | Read, touch, read. There is an empty hook, and I leave |
 | `l_rota` | 7 | REJECT | The turn of the whole story is told in three talks |
 | `l_stair` | 8 | APPROVE | Laying down the sword is an option. Drawing it costs nothing |
 | `l_end` | 7 | REJECT | One step: kill the last guardian. A hundred names do nothing |
@@ -56,6 +56,8 @@ steps: [
 
 "Moths" is the joke, the hole is the mystery, and the gift (the red pin he pulled out) explains it to whoever thinks. The map has to be there from then on, with a pin for everybody whose name is on the cloth: that is the player's trophy cabinet, and it stands in the first room.
 
+**And give me the pencil.** *"No name. Then I shall put: one."* No: I draw it, one stroke with a finger on the cloth, and the game keeps it. What for, chapter eleven says: see `l_hands`, and *Your own hand* in the last file. It is the best thing I have to offer.
+
 ### `l_buckles` 8 APPROVE, wants one thing
 
 Four things to touch in a place one has just cleared. The last buckle is the whole quest, and it is number four of four. **Put somebody between three and four**: whoever tidied up.
@@ -80,7 +82,7 @@ Four things to touch in a place one has just cleared. The last buckle is the who
 offer: [ ..., "They will be in the fields. The crows line their coats with my post." ],
 steps: [
   { do: 'take', what: 'a letter', n: 2, of: ['crow_coat', 'hired_man'], rate: .6, label: 'Letters out of warm coats: {n} of {of}',
-    then: [['it', "To the Lord at the Top. The stamp is upside down. So is the spelling."]] },
+    then: [['it', "To the Lord at the Top. The stamp is upside down, and the spelling."]] },
   { do: 'find', what: 'l_scroll', where: 'far', as: 'take', label: 'The third one is in the scarecrow', wakes: 'crow_coat:3',
     lines: ["To the Lord at the Top, from Herrington Hollow. It is open, and empty."],
     then: [['hero', "Somebody at home wrote to somebody."]] } ]
@@ -120,7 +122,7 @@ steps: [
         say: [['folk_pip', "You did not ask. You can have half."]] },
       { name: 'Ask a third time', line: "It would take one word.",
         say: [['folk_pip', "It is. It."], ['it', "He puts the whole bun in his mouth, so that nothing can come out."]],
-        pay: { gold: 1, xp: 2, thing: { name: 'Crumbs, from Pip', slot: 'amulet', text: "All that was left. He did not say it. He could not have said anything." } } } ] } ]
+        pay: { gold: 1, xp: 2, thing: { name: 'Crumbs, from Pip', slot: 'amulet', text: "All that was left. He did not say it. Nobody could have, with that in it." } } } ] } ]
 ```
 
 Now one has been tempted, in the first act, to break a small boy's word. Nothing in the story needs explaining after that.
@@ -136,7 +138,7 @@ Now one has been tempted, in the first act, to break a small boy's word. Nothing
 ```js
 { do: 'carry', what: 'stretcher', name: 'the other end', both: true, who: 'emmet_sallow', to: 'end', label: 'Carry the other end. Put down: {n} times',
   lines: { up: ["Left foot first. He likes to be told."],
-           on: ["I wrote to the bishop. I wrote to the college. I wrote to a king.", "Nobody answered. Then somebody gave me an address."],
+           on: ["I wrote to the bishop, to the college, and to a king.", "Nobody answered. Then somebody gave me an address."],
            down: ["Do not put it down. Not here.", "You have put it down. He noticed.", "Well. It is down. Everybody rests."],
            out: ["There. You may let go. I cannot, but you may."] }, hard: 'with no more than two rests' }
 ```
@@ -241,6 +243,8 @@ It holds because of what is written. But the answer to the first question of the
 ```
 
 Between the guardian and the letter. The third line pays into the longest joke of the game with one that nobody will notice until the end.
+
+And on the paper itself, in the third hand, under *Let it be me*: **the stroke the player drew in the first quest of the game**, exactly as they drew it. Then the hero says *"It is mine"*, and for once it is not a line.
 
 ### `l_tuesday` 8 APPROVE, wants one thing
 

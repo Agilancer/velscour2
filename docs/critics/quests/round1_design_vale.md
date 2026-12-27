@@ -2,7 +2,7 @@
 
 29 quests, 66 steps, and the best designed book of the four. Nine quests have a fight of their own, seven give the guardian of a place a new meaning (a trick others should steal), five carry or lead somebody, and only eight are walking and reading. Where it fails, it fails in one way: **the person asks for a deed, and the step is a different one.** *Keep the noise down* is "kill fourteen". *Make it quick* has no clock. *I shut it* was a button on a card.
 
-19 approved, 10 rejected. Steps marked **(new)** are explained at the end of [`round1_design_forest.md`](round1_design_forest.md); beside each stands what can be done today.
+19 approved, 10 rejected. Steps marked **(new)** are explained at the end of [`round1_design_forest.md`](round1_design_forest.md); beside most of them stands what can be done today.
 
 ## 1. The table
 
@@ -146,7 +146,7 @@ Each thing really goes silent in the mix, so that after the third one hears the 
 **Wrong:** the third part of the Lulls, paid three times as well as anything else in the Vale, and I bend down to a candle and then eavesdrop. **Cure:** I am behind the pillar too. After the candle:
 
 ```js
-{ do: 'choose', title: 'He has been behind this pillar since noon',
+{ do: 'choose', title: 'He has stood here since noon',
   lines: [['clarence_lull', "Forgive me. I have got as far as: good evening."]],
   opts: [
     { name: 'Cough', line: "Somebody has to.", usual: true, say: [['clarence_lull', "That was not me."], ['adeline_lull', "Clarence."]] },
@@ -185,6 +185,8 @@ then the talk as it stands, and it *is* earned: *"I did cough, at the fourth mil
 **Too much:** letters that explain at the end. `v_ebb`, `v_bend`, `v_bread`, `v_stone`, `v_debt`, `v_next`: somebody wrote it all down, in good English, on their last evening. Twice is a treat. **Too much** symmetry of tone: the dead of this book are, without exception, polite. One of them should be a swine, and be hit for it.
 
 **Too little:** things that stay changed in the place. After `v_amen` the front row still sings; after `v_sheaf` the field must be cut, for good; after `v_bend` there should be a man walking to the bend at dusk whenever one comes through. The book sentences promise all this. The areas are generated anew each time, so it costs a flag and one prop each.
+
+**Too much** asking in one way: in 22 of 29 the offer ends in *"Would you…?"*, *"Will you…?"*. Let them already be at it when one comes by, let them bet, lie, order, or run.
 
 **Too little** danger in the asking. In 29 quests nobody lies to me to my harm, nobody runs off with the pay, no trap closes. Give one of the ten rejected ones that: `v_word` could be it, if for once what sits behind the door were *not* alive.
 

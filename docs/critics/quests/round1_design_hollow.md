@@ -2,7 +2,7 @@
 
 34 quests, 70 steps. Of these quests **six have a fight of their own**, two more borrow the guardian, six carry or bring something through a place, and **twenty contain nothing but walking and reading.** I would live in this town. I would also, on the ninth evening, begin to tap the talking away, because I know what comes: three or four things lie in a field, each with one good sentence on it, and then I go home and somebody says something quiet.
 
-17 approved, 17 rejected. Steps marked **(new)** are explained at the end of [`round1_design_forest.md`](round1_design_forest.md); beside each stands what can be done today.
+17 approved, 17 rejected. Steps marked **(new)** are explained at the end of [`round1_design_forest.md`](round1_design_forest.md); beside most of them stands what can be done today.
 
 ## 1. The table
 
@@ -17,7 +17,7 @@
 | `h_shroud` | 8 | APPROVE | A true choice, and both ways hurt. One way is unplayed |
 | `h_forty` | 9 | APPROVE | I count shoes, and the sum is a murder |
 | `h_red` | 8 | APPROVE | Bottles with names. Then the queue, and my own sleeve |
-| `h_toll` | 6 | REJECT | A ghost story in two interviews. No ghost, no gate, no night |
+| `h_toll` | 6 | REJECT | A ghost story told in two interviews, by daylight |
 | `h_funeral` | 7 | REJECT | "Would you lie down?" and I stand there for 28 seconds |
 | `h_nails` | 8 | APPROVE | Three answers, all wrong, and the town reacts to each |
 | `h_castle` | 7 | REJECT | The stones turn up by themselves. A boy asked ME |
@@ -26,7 +26,7 @@
 | `h_duchy` | 8 | APPROVE | A duchess on foot through the goblins. Best escort here |
 | `h_regret` | 7 | REJECT | I am to dismiss four hundred men, and kill thirty |
 | `h_line` | 8 | APPROVE | The same knock from below. Good twin of the well |
-| `h_candle` | 9 | APPROVE | My life in my left hand, and it is only a draught |
+| `h_candle` | 9 | APPROVE | My life in my left hand, and only a draught |
 | `h_saint` | 8 | APPROVE | One assembles a saint and she leaves. Lovely |
 | `h_stone` | 8 | APPROVE | Everybody has cut a letter. Let me cut mine |
 | `h_spoon` | 7 | REJECT | He grows on what falls near him. Nothing falls near him |
@@ -34,14 +34,14 @@
 | `h_half` | 6 | REJECT | Carry a glove to a lady, then to another lady |
 | `h_dent` | 7 | REJECT | "Let him hit you", and nobody checks whether he did |
 | `h_glass` | 6 | REJECT | Pick up three, hand over three, listen. A queue |
-| `h_exam` | 8 | APPROVE | Guard a praying fool, see his lamp burn. Good fight, good reason |
+| `h_exam` | 8 | APPROVE | Guard a praying fool and see his lamp burn. Good fight |
 | `h_sleep` | 7 | REJECT | I look under a nightcap and listen at a door |
 | `h_boat` | 8 | APPROVE | One carries a child's coffin, and it becomes a ship |
 | `h_roses` | 7 | REJECT | "Do not pick them up. They hold on." Nobody lets me |
 | `h_lamp` | 6 | REJECT | Collect three rags. The husband stays at home |
 | `h_note` | 7 | REJECT | Kill the guardian, pick up paper. Any game |
 | `h_grief` | 8 | APPROVE | A warm box in the ice, and a choice about it |
-| `h_floor` | 8 | APPROVE | A king on his knees, and I stand there. As it should be |
+| `h_floor` | 8 | APPROVE | A king on his knees, and I just stand there. Right |
 
 ## 2. The cures of the rejected
 
@@ -172,7 +172,7 @@ The first duel in which the right thing is to lose, and nobody tells the player.
 
 ```js
 steps: [
-  { do: 'find', at: 'desecrated_cathedral', what: 't_wall_rose', n: 3, as: 'take', wakes: 'glass_apostle:1', label: 'Pieces of church glass: {n} of {of}', lines: [ /* as it stands */ ] },
+  { do: 'find', at: 'desecrated_cathedral', what: 'l_widows_eye', n: 3, as: 'take', wakes: 'glass_apostle:1', label: 'Pieces of church glass: {n} of {of}', lines: [ /* as it stands */ ] },
   { do: 'listen', on: [['npc_gems', "An afternoon! A fright! A tenor! Hush, now. A customer."]], /* the King sells, as it stands */ },
   { do: 'choose', title: 'Behind the pump stands a sack of flour', lines: [['it', "There is a crown lying on it, so that it does not blow away."]],
     opts: [ { name: 'Walk past it', line: "You have not seen it.", usual: true, say: [['folk_edric', "Good evening. One is taking the air."]] },
@@ -251,12 +251,12 @@ and in the forge the half note should be in somebody's hand: `wakes: 'forge_knig
 
 **Too much of one shape: the row of captions.** `h_pot`, `h_excuse`, `h_boots`, `h_poem`, `h_forty`, `h_red`, `h_saint`, `h_glass`, `h_roses`: nine quests in which three or four objects lie in a place one has cleared, each with a sentence. Every one of them is good. Nine are a printed form. With the cures above there are five, and each has something the others have not.
 
-**Too much home.** Twenty quests end with a walk back to the counter and four to six lines there. The town is the heart of this game; hearts beat because they also let go. Let a third end where the thing was done.
+**Too much home.** Nineteen quests end face to face with whoever sent me, mostly over a counter, and four to six lines there. The town is the heart of this game; hearts beat because they also let go. Let a third end where the thing was done.
 
-**Too little fighting that is about somebody.** Six of 34. A town beset by the dead, and in 28 of its quests nobody draws. The three named foes are the best written in the four books, and two of them were not wired up properly.
+**Too little fighting that is about somebody.** Six of 34. A town beset by the dead, and 26 of its quests never ask for a fight. The three named foes are the best written in the four books, and two of them were not wired up properly.
 
 **Too little that can be seen afterwards.** The after-lines are superb, but the sack of flour, the three dogs, Pip's castle, the two chairs before a door, the soup at the well, the crooked R: those must *stand there* when one comes home, for good. A home that changes is what no other game in this genre has. If only one thing of this file is built, let it be that.
 
-**Pace.** 34 quests, nearly all between level 1 and 20, three taken by auto-play at each visit: a player is at home reading for a minute and a half after every four minutes of killing. Offer at most **two** new ones per visit, never two without a fight.
+**Pace.** 34 quests, most of them open before level 20, three taken by auto-play at each visit: that is a minute or two of reading at home after every few minutes of killing. Offer at most **two** new ones per visit, never two without a fight.
 
 **The two most alike:** `h_red` and `h_glass` (things that remember, back to the shop, a scene at the counter). Then `h_pot` and `h_poem`. `h_well` and `h_line` are meant as twins, and earn it.

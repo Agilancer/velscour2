@@ -22,9 +22,9 @@ export class Quests {
   /** The books come while the hero already walks; then everybody is where they should be. */
   async begin() { await fetchBooks(); if (this.gone) return this; this.host(); return this; }
   host() {
-    const s = this.s, t = tales(s); this.guest = s; this.ready = true; if (!this.far) this.halt(); for (const w of all(s)) this.open(w.q.id); this.offer(); const post = t.post.splice(0, 2); if (post.length) this.G.after(this.G.town ? 3 : 5, () => { if (!this.gone) for (const id of post) this.mail(id); }); this.G.hud?.track?.();
+    const s = this.s, t = tales(s), H0 = this.G.hero; this.guest = s; this.ready = true; if (this.G.town) H0.limp = 0; H0.load = 1 - (H0.limp || 0); if (!this.far) this.halt(); for (const w of all(s)) this.open(w.q.id); this.offer(); const post = t.post.splice(0, 2); if (post.length) this.G.after(this.G.town ? 3 : 5, () => { if (!this.gone) for (const id of post) this.mail(id); }); this.G.hud?.track?.();
   }
-  clear() { this.gone = true; this.ready = false; for (const b of this.moved || []) this.part(b); for (const v of this.visits) if (!v.off && v.id) tales(this.guest).post.push(v.id); /* who could not be told to their face is told by post */ this.visits = []; for (const H of this.live) H.clear?.(); for (const p of this.people.values()) p.clear?.(); for (const t of this.things) t.clear(); this.people.clear(); this.things.length = this.live.length = this.words.length = this.asks.length = 0; this.talk = null; this.G.hud?.speech?.(null); }
+  clear() { this.gone = true; this.ready = false; if (this.G.hero) this.G.hero.load = 1 - (this.G.hero.limp || 0); for (const b of this.moved || []) this.part(b); for (const v of this.visits) if (!v.off && v.id) tales(this.guest).post.push(v.id); /* who could not be told to their face is told by post */ this.visits = []; for (const H of this.live) H.clear?.(); for (const p of this.people.values()) p.clear?.(); for (const t of this.things) t.clear(); this.people.clear(); this.things.length = this.live.length = this.words.length = this.asks.length = 0; this.talk = null; this.G.hud?.speech?.(null); }
   save() { clearTimeout(this.saveT); this.saveT = setTimeout(() => this.G.hud?.app?.keep?.(), 200); this.G.hud?.track?.(); }
 
   // ------------------------------------------------------------------------------------------- where everything stands
@@ -42,12 +42,18 @@ export class Quests {
   /** Whoever goes by that name here, if they are here: at home in this town (under this name or the one they have there), or come for the day. */
   body(id) { const T = this.G.town, P = BOOK.PEOPLE[id]; return (T && (T.by[id] || (P?.is && T.by[P.is]))) || this.people.get(id) || null; }
   /** Somebody by name: whoever lives in this town is where they always are; everybody else is put where they are asked for. */
-  person(id, at, o = {}) { const P = BOOK.PEOPLE[id]; let a = this.body(id); if (a) return a; a = new Actor(this, id, P || { name: nameOf(id, this.at), model: id }, { ...at, yaw: at.yaw ?? Math.atan2(this.G.A.start.x - at.x, this.G.A.start.z - at.z) }, o); a.room = at.room; this.people.set(id, a); a.dress().catch((e) => console.warn(id, e.message)); return a; }
+  person(id, at, o = {}) { const P = BOOK.PEOPLE[id]; let a = this.body(id); if (a) { const h = this.G.hero; if (o.put && a.follow && !a.with && hyp(at.x - a.x, at.z - a.z) > 12 && hyp(h.x - a.x, h.z - a.z) > 15) { a.x = at.x; a.z = at.z; a.room = at.room; a.front = null; a.goes = null; } return a; } a = new Actor(this, id, P || { name: nameOf(id, this.at), model: id }, { ...at, yaw: at.yaw ?? Math.atan2(this.G.A.start.x - at.x, this.G.A.start.z - at.z) }, o); a.room = at.room; this.people.set(id, a); a.dress().catch((e) => console.warn(id, e.message)); return a; }
   /** Two who are to be overheard stand together: one of them walks over, or has done so before anybody looked. */
   join(a, b) {
     const G = this.G, h = G.hero, can = (p) => !!p.follow || (!p.set && !p.sits && !p.smith && p.kid === undefined && p.k !== 'beast'); if (hyp(a.x - b.x, a.z - b.z) < 2.6) return; if (!can(b)) [a, b] = [b, a]; if (!can(b)) return; const q = G.nav.free(a.x + 1.2, a.z + .5, 3) || a, unseen = hyp(b.x - h.x, b.z - h.z) > 17 && hyp(q.x - h.x, q.z - h.z) > 17, yaw = Math.atan2(a.x - q.x, a.z - q.z);
     if (b.follow) { b.hy = yaw; if (unseen) { b.x = q.x; b.z = q.z; } else b.goes = { x: q.x, z: q.z }; return; } b.home9 ||= { walk: b.walk, leg: b.leg, free: b.free }; b.walk = [[q.x, q.z, 120, yaw * 180 / Math.PI, 'talk']]; b.leg = 0; b.rest = 0; b.free = null; if (unseen) { b.x = q.x; b.z = q.z; } (this.moved ||= new Set()).add(b);
   }
+  /** Somebody walks over there and stays, townsman or guest; out of sight they are there at once (or come from where `from` says). */
+  send(p, x, z, yaw, from) { if (!p) return; if (p.follow) { if (yaw !== undefined) p.hy = yaw; p.front = null; p.goes = { x, z }; return; } if (p.set || p.sits || p.smith || p.k === 'beast') return; const h = this.G.hero; p.home9 ||= { walk: p.walk, leg: p.leg, free: p.free }; p.walk = [[x, z, 120, (yaw ?? Math.atan2(h.x - x, h.z - z)) * 180 / Math.PI, 'talk']]; p.leg = 0; p.rest = 0; p.free = null; if (from && hyp(p.x - x, p.z - z) > 9) { p.x = from.x; p.z = from.z; } (this.moved ||= new Set()).add(p); }
+  /** What one leaves on somebody's hook. It is given back when the next guardian is dead, not sooner. */
+  pawn(slot) { const s = this.s, h = this.G.hero, it = s.gear[slot], t = tales(s); if (!it || t.pawn) return; t.pawn = { slot, it }; delete s.gear[slot]; this.redress(it); this.save(); }
+  redeem() { const s = this.s, h = this.G.hero, t = tales(s), p = t.pawn; if (!p) return; delete t.pawn; if (s.gear[p.slot]) h.stash(p.it); else h.wear(p.it); }
+  redress(it) { const h = this.G.hero; h.pow.read(); h.recalc(); if (it.suit) this.G.wardrobe.dress(h.skin || h.body, this.s.gear); }
   /** Everybody goes back to what they were doing. */
   part(b) { if (!b?.home9) return; Object.assign(b, b.home9); b.home9 = null; b.rest = 0; this.moved?.delete(b); }
   thing(model, at, o) { const t = new Thing(this, model, at, o); t.room = at.room; this.things.push(t); t.lay().catch((e) => console.warn(model, e.message)); return t; }
@@ -102,18 +108,20 @@ export class Quests {
   mail(id) { const q = BOOK.Q[id], d = tales(this.s).done[id]; if (!q || !d) return; let e = q.end; const L = stepsOf({ ...q, home: false }, null); let k = 0; for (const c of L) if (c.do === 'choose') { const o = c.opts[d.p?.[k++]]; if (o?.end) e = o.end; } this.say(list(e).map((l) => lineOf(l, this.giver(q))), { mail: true }); }
   /** A guardian is dead: whatever waits comes nearer, whoever wanted exactly that has it, and what is to be done afterwards can begin. */
   fell() {
-    if (!this.ready) return; const s = this.s; for (const id of passed(s)) { const w = now(s, id); if (w) this.done({ w, id }); } for (const w of all(s)) if (w.e.do === 'lair' && w.e.lair === this.at) this.done({ w, id: w.q.id }); for (const H of this.live.slice()) if (H.w.e.do === 'guardian') this.done(H); this.save(); this.G.after(3.4, () => { if (this.gone) return; for (const id of this.late.splice(0)) this.open(id); });
+    if (!this.ready) return; const s = this.s; this.redeem(); for (const id of passed(s)) { const w = now(s, id); if (w) this.done({ w, id }); } for (const w of all(s)) if (w.e.do === 'lair' && w.e.lair === this.at) this.done({ w, id: w.q.id }); for (const H of this.live.slice()) if (H.w.e.do === 'guardian') this.done(H); this.save(); this.G.after(3.4, () => { if (this.gone) return; for (const id of this.late.splice(0)) this.open(id); });
   }
   kill(u, H) { if (!this.ready) return; for (const q of this.live.slice()) if (!q.off) q.kill?.(u, H); }
   /** The hero was hit for so much of his life. */
   struck(k) { for (const q of this.live) if (!q.off) q.struck?.(k); }
 
   /** Somebody who must not die here: the one who has asked for it with a blade in her hand, or the hero before her (steps.js: duel). True: it is over, and nobody has fallen. */
-  spares(u) { return !!this.duel?.spares(u); }
+  spares(u) { return !!this.duel?.spares(u) || !!u.quest?.spares?.(u); }
+  /** Whoever came without wanting to fight goes again: they fade, and nothing is left of them. */
+  vanish(f, wait = 0) { const G = this.G; if (f.dead || f.leaving) return; f.leaving = true; G.after(wait, () => G.during(.9, (dt, t) => { if (f.dead) return; f.body.u.uGone.value = Math.min(1, (t ?? 0) / .8); }, () => { if (f.dead) return; f.dead = true; const i = G.foes.indexOf(f); if (i >= 0) G.foes.splice(i, 1); if (f.lamp) G.stage.lights.remove(f.lamp); f.body.u.uGone.value = 0; G.wardrobe.give(f.body); })); }
 
   // ------------------------------------------------------------------------------------------- words
   /** What only somebody can hear who has done something for it ({ if: flag }) is left out for everybody else. */
-  heard(L) { const F = tales(this.s).flag; return list(L).filter((l) => !l?.if || F[l.if]); }
+  heard(L) { const { flag: F, done: D } = tales(this.s); return list(L).filter((l) => (!l?.if || F[l.if] || D[l.if]) && !(l?.ifnot && (F[l.ifnot] || D[l.ifnot]))); }
   /** Lines, one after another. o: dflt (who says what has no name to it), hold (the hero stays), eaves (nobody turns to him), title and opts and pick (two or three cards at the end), letter, slow (seconds a line), mail, done. */
   say(L, o = {}) {
     const s = this.s, C = CLASSES[s.cls].name, W = { cls: C.toLowerCase(), boss: FOES[this.G.place.guardian]?.name || '', place: this.G.place.name.replace(/^The /, 'the '), name: C }, T = { ...o, i: -1, t: 0, cast: new Set(), L: this.heard(L).map((l) => lineOf(l, o.dflt || 'it')).filter((l) => l.say).map((l) => ({ ...l, say: fill(l.say, W).replace(/^./, (c) => c.toUpperCase()) })) }; for (const l of T.L) T.cast.add(l.who); if (o.total) T.pace = Math.max(1, o.total / T.L.reduce((a, l) => a + READ(l.say), 0));
@@ -125,6 +133,7 @@ export class Quests {
   next() {
     const T = this.talk, G = this.G; if (!T) return; T.i++; const l = T.L[T.i], hud = G.hud; for (const p of T.was || []) if (p.held9) { p.held9 = false; p.turnTo?.(p.act?.[0] || 'stand'); } T.was = [];
     if (l) { T.t = READ(l.say) * (T.pace || 1); const p = this.who(l.who); if (p && p !== G.hero && p.body) { if (G.town && p.wait !== undefined && !p.turnTo) { p.shopping = T.t; if (l.act) G.town.turnTo(p, l.act); } else if (p.turnTo && !p.with) { p.turnTo(l.act || 'talk'); p.held9 = true; T.was.push(p); } } if (l.who !== 'it' && l.who !== 'hero') this.murmur(p, l); hud?.speech?.(T, l, l.who === 'it' ? '' : l.who === 'hero' ? 'You' : nameOf(l.who, this.at)); return; }
+    if (T.letter?.quill && !T.read) { T.read = true; T.t = 14; hud?.quill?.(T.letter, (path) => { tales(this.s).stroke = path; this.save(); T.t = 1.6; T.drawn = true; }); return; }
     if (T.letter && !T.read) { T.read = true; T.t = 3 + ['text', 'own', 'coal', 'back', 'more'].reduce((a, k) => a + (T.letter[k]?.length || 0), 0) * .048; hud?.scroll?.(T.letter, T.t); G.sound('step', G.hero.x, G.hero.z, .4); return; }
     if (T.opts && !T.asked) { T.asked = true; T.t = T.all = T.sec || 12; T.shown = 0; hud?.choose?.(T); if (!hud) this.pick(Math.max(0, T.opts.findIndex((o) => o.usual))); return; }
     this.talk = null; T.done?.(); if (!this.talk) this.turn();
@@ -133,7 +142,7 @@ export class Quests {
   murmur(p, l) { const k = l.who.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 97, 7) / 97; this.G.audio?.murmur?.(.7 + k * .75, Math.min(3, 1 + l.say.length / 34), p ? p.x - this.G.hero.x : 0, p ? p.z - this.G.hero.z : 0); }
   pick(i, hand) { const T = this.talk; if (!T?.asked || T.picked) return; T.picked = true; this.G.hud?.chose?.(i, hand); this.talk = null; T.pick?.(i); T.done?.(); if (!this.talk) this.turn(); }
   /** A finger on the strip: the next line. Held: all of it is heard. */
-  tapped(whole) { const T = this.talk; if (!T || T.asked) return; if (whole) T.i = T.L.length - 1; this.next(); }
+  tapped(whole) { const T = this.talk; if (!T || T.asked || (T.letter?.quill && T.read && !T.drawn)) return; if (whole) T.i = T.L.length - 1; this.next(); }
   over(p, text) { this.G.hud?.above?.(p, text); }
 
   // ------------------------------------------------------------------------------------------- who asks, and what is answered
@@ -184,7 +193,7 @@ export class Quests {
   /** The picture leans towards whoever is speaking. */
   look(st) { const T = this.talk; if (!T?.hold || !this.calm) return; const h = this.G.hero, p = [...T.cast].map((k) => this.who(k)).find((v) => v && v !== h); if (p && hyp(p.x - h.x, p.z - h.z) < 11) { const k = T.eaves ? .6 : .45; st.aim.x += (h.x + (p.x - h.x) * k - st.aim.x) * .9; st.aim.z += (h.z + (p.z - h.z) * k - st.aim.z) * .9; } }
   /** A finger on somebody, or on something that lies there: the hero goes. */
-  tap(px, py) {
+  tap(px, py) { for (const H of this.live) if (H.tap?.()) return true;
     if (!this.ready || !this.G.live) return false; const G = this.G, st = G.stage, k = innerWidth / st.w; let b = null, m = 44; for (const c of this.goals()) { const q = c.p || c.g; for (const y of [.4, 1.4]) { st.screen(q.x, y, q.z, SP); const d = hyp(SP.x * k - px, SP.y * k - py); if (!SP.off && d < m) { m = d; b = c; } } } if (!b) return false; const g = b.g; this.want = b.p || null; G.sound('ui', g.x, g.z, .4); if (hyp(g.x - G.hero.x, g.z - G.hero.z) < (g.r || 1.3) + .4) { this.touch(b); return true; } G.input.to = { x: g.x, z: g.z, t: 0, who: b.p }; return true;
   }
   /** What hangs over heads and lies on the small map: { x, y, z, long, ask }. */

@@ -1,42 +1,43 @@
 # The long line: Let It Be Me
 
-25 quests, written out from `src/data/quests/long.js` by `tools/quests/script.mjs`: change them there, not here. *Lines in italics are what one sees; the hero is YOU.*
+28 quests, written out from `src/data/quests/long.js` by `tools/quests/script.mjs`: change them there, not here. *Lines in italics are what one sees; the hero is YOU.*
 
 ## New Face
 
 `l_face` · Captain Roderick Vane · Herrington Hollow
 
-<sub>A captain who wants a hundred names for a watch puts somebody down who has none.  Leaves: one smiles, and something itches. A comedy at a table. True: every one of them knows you, and has promised not to say so.  Believed: one is new here.</sub>
+<sub>A captain who wants a hundred names for a watch bleeds one volunteer onto his map, and holds out a pencil.  Leaves: one smiles, and something itches. A comedy at a table. True: every one of them knows you, and has promised not to say so.  Believed: one is new here.</sub>
 
 **Captain Roderick Vane:** Name?  
 **YOU:** I do not know.  
-**Captain Roderick Vane:** Rank?  
-**YOU:** I do not know that either.  
-**Captain Roderick Vane:** A volunteer, then. I need a hundred for the watch.  
-**Captain Roderick Vane:** Ask at the gate what they have you down as. I like things to agree.
+**Captain Roderick Vane:** You are bleeding on the Fen. No, leave it. It is only the Fen.  
+*His tablecloth is a map. He dabs at you with a crust.*  
+**Captain Roderick Vane:** Things come over that wall at night. I need a hundred names for the watch.  
+**Captain Roderick Vane:** One hour each. Ask at the gate what they have you down as.
 
-**[ I will ask at the gate. ]** or [ I am not a volunteer. ]
+**[ I will ask at the gate ]** or [ I am not a volunteer ]
 
-1. **Go and see**: Ask the watchman what you are down as
-   **Gorm:** I have you down as one. In. That is what I write: one, in.  
-   **YOU:** And under what name?  
-   **Gorm:** It is only a tally. New face. Try to keep it.
-2. **Find**: Look at the board by the gate
-   *Souls: sixty. Somebody has crossed that out, and put fifty-nine.*
-3. **Go and see**: Take the captain his bread
-   **Bess:** That is for him. And this is for you. You look thin.  
-   **Bess:** The dark one, you always. Everybody. Everybody takes the dark one.
+1. **Find**: See what the gate has you down as
+   *Souls: sixty. That is crossed out. Fifty-nine, it says, since Tuesday.*
+   **Gorm:** I have you down as one, in. Yesterday I had one and a half.  
+   **Gorm:** The half did the talking. New face. Try to keep it.
+2. **Go and see**: Take the captain his bread
+   **Bess:** This loaf is for him. And the dark one is for you. You always.  
+   **Bess:** Everybody. I meant everybody. Everybody takes the dark loaf.
+3. **A letter**: Make your mark on the tablecloth
+   > No name? Then make a mark. One stroke will do.  
+   > *Captain Vane holds out the pencil*
+   **Captain Roderick Vane:** One. That leaves ninety-nine. And which hour could you do?  
+   **YOU:** Any of them.
 
 **The end** (back with Captain Roderick Vane)  
-**Captain Roderick Vane:** No name. Then I shall put: one.  
-**Captain Roderick Vane:** That leaves ninety-nine. And when could you do?  
-**YOU:** Whenever it is.  
-**Captain Roderick Vane:** Everybody can do whenever. Nobody can ever do Thursdays.
+**Captain Roderick Vane:** They all say that. Then I say Thursday, and they have a cough.  
+**Captain Roderick Vane:** Nobody can ever do Thursdays.
 
 Given: **A Red Pin** (amulet). *On his map the red pins are the dead. He had this one in already. He pulled it out when you came up to the table, and would not say why.*  
-On the tablecloth: "Whenever it is." (YOU)  
-From now on: Ninety-nine. I say it every morning. One gets used to a number.  
-In the book: *There is one name on a tablecloth that has room for a hundred. It is not a name. It says: one.*
+On the tablecloth: "Any of them." (YOU)  
+From now on: Ninety-nine. I say it every morning. I have got used to the number. / Fifty-nine and an arm, says Gorm. He has asked round. Nobody is short.  
+In the book: *There is one stroke on a tablecloth that has room for a hundred names. It is yours.*
 
 ## They Are Good Buckles
 
@@ -46,17 +47,21 @@ In the book: *There is one name on a tablecloth that has room for a hundred. It 
 
 **Homunculus the Proud:** Hero! Good boots. Excellent boots. How are the boots?  
 **YOU:** You wanted something.  
-**Homunculus the Proud:** I lent somebody some irons. For a thing in the temple.  
-**Homunculus the Proud:** I should like my buckles back. They are good buckles.
+**Homunculus the Proud:** I lent somebody some irons. For wrists. For a thing in the temple.  
+**Homunculus the Proud:** I should like my buckles back. There are rats. One hit me back.
 
-**[ I will fetch your buckles. ]** or [ The boots are fine. ]
+**[ I will fetch your buckles ]** or [ The boots are fine ]
 
-1. **Find**: Buckles from the altar: {n} of {of} (at The Ruined Temple; 4 of them)
+1. **Find**: Buckles off the altar: {n} of {of} (at The Ruined Temple; 3 of them)
    *A strap, and the buckle on it. It is not torn.*  
    *The second is not cut, either.*  
-   *The third has a small brass tongue. It is on the inside.*  
-   *One pulls with two fingers, and it opens.*
-   **YOU:** I had two fingers.
+   *The third has a small brass tongue. It is on the inside.*
+2. **A named foe**: Somebody is wearing the fourth (The Verger, "Tidied up afterwards": a Wax Priest)
+   *(rises)* You were to stay where you were put!
+   *(falls)* You lay so still. We were very pleased with you.
+3. **Find**: Open the last one
+   *You pull with two fingers, and it opens.*
+   **YOU:** I could have done that.
 
 **The end** (back with Homunculus the Proud)  
 **Homunculus the Proud:** One, two, three, four. They have kept beautifully.  
@@ -72,31 +77,34 @@ In the book: *The buckles hang behind the forge, on the one nail that he cannot 
 
 `l_weigh` · Wenna Tolliver (Carrier) · Gallows Road · needs done l_buckles
 
-<sub>A carrier has lost three letters out of her father's bag, and one of them turns out to be an envelope.  Leaves: a cold spot. A ghost story by weight. True: it is the King's letter, it was answered, and there is one in her satchel for you.  Believed: paper blows about.</sub>
+<sub>A carrier has lost three letters, the crows are wearing two of them, and the third does not want to be caught.  Leaves: a cold spot. A chase over a field. True: it is the King's letter, it was answered, and there is one in her satchel for you.  Believed: paper blows about.</sub>
 
-**Wenna Tolliver:** Hold this string. Higher. No, it is light. It is still light.  
-**Wenna Tolliver:** My father dropped his bag on the temple stair. The wind has had three.  
+**Wenna Tolliver:** Hold this scale. Higher. No. The bag is still too light.  
+**Wenna Tolliver:** My father dropped his post on the temple stair. The wind has had three.  
 **Wenna Tolliver:** I do not read them. I weigh them, and three are missing.  
-**Wenna Tolliver:** They will be in the fields. Paper goes where people have been.
+**Wenna Tolliver:** They will be in the fields. The crows line their coats with my post.
 
-**[ I will look in the fields. ]** or [ Let the wind have them. ]
+**[ I will look in the fields ]** or [ Let the wind have them ]
 
-1. **Find**: Letters in the field: {n} of {of} (at Crowfield; 3 of them)
-   *To the Lord at the Top. It smells of cow.*  
-   *To the Lord at the Top. The stamp is upside down. So is the spelling.*  
+1. **Take from the fallen**: Letters out of warm coats: {n} of {of} (at Crowfield; 2 of them; a letter)
+   *To the Lord at the Top. Sealed with a thumb. The whole thumb.*  
+   *The other one has been answered. In red it says: With pleasure. V.*  
+   *The hand that held it is still reaping.*
+2. **Find**: The third one is running away
    *To the Lord at the Top, from Herrington Hollow. It is open, and empty.*
    **YOU:** Somebody at home wrote to somebody.
 
 **The end** (back with Wenna Tolliver)  
-**Wenna Tolliver:** A red tick. So it has been up, and it has been answered.  
-**YOU:** By whom?  
-**Wenna Tolliver:** By the one at the top. He answers all of them.  
+**Wenna Tolliver:** A red tick. It went up to him, and he answered it.  
+**YOU:** Who?  
+**Wenna Tolliver:** The one at the top. He answers all of them.  
+**Wenna Tolliver:** I used to think that was nice of him.  
 **YOU:** Is there one for me?  
 **Wenna Tolliver:** No.  
 *She has said it to the scale.*
 
 Given: **Postage** (ring). *A copper ring off a mail sack. It is what she pays whoever carries for her. Nobody has ever thought of asking for more.*  
-On the tablecloth: "Mornings. It is on my way round."  
+On the tablecloth: "Mornings. On Thursdays I do the far side."  
 From now on: There is nothing for you. I said so. / Forty-four. One of them is only an envelope. I weigh it all the same.  
 In the book: *Wenna Tolliver has her forty-four again. One of them is empty, and she has noticed that it is not the lightest.*
 
@@ -106,18 +114,18 @@ In the book: *Wenna Tolliver has her forty-four again. One of them is empty, and
 
 <sub>Somebody in armour the colour of rain asks the hero to go home, and means it.  Leaves: one is ashamed, and does not know of what. A duel. True: she has been where you are going.  Believed: she is in somebody's pay.</sub>
 
-**Averil Stroud:** You are going up. One can tell by the shoulders.  
+**Averil Stroud:** You are going up. I can tell by the shoulders.  
 **YOU:** Somebody up there knows who I am.  
 **Averil Stroud:** He does. That is what he is good at.  
 **Averil Stroud:** Go home. I mean it well.  
 **YOU:** I have none.  
 **Averil Stroud:** Then I am sorry. Would you draw, please?
 
-**[ Draw. ]** or [ Not today. ]
+**[ Draw ]** or [ Not today ]
 
 1. **A duel, nobody falls**: Stand up to her (Averil Stroud: a averil)
    *(if you win)* **Averil Stroud:** That was very good.  
-   **Averil Stroud:** Good is what he likes.
+   **Averil Stroud:** He likes the good ones best.
    *(if you lose)* **Averil Stroud:** Stay down a moment. It is only breath. It comes back.  
    **Averil Stroud:** I did that as gently as it can be done.
 2. **The guardian**: Fell the lord of the Vale
@@ -137,14 +145,14 @@ In the book: *A woman in armour the colour of rain asked you to go home. Nobody 
 <sub>A father has been pretending to be a tree stump for seventeen years, so as not to be given a letter.  Leaves: one would like to sit down beside him. A letter, refused. True: he knows what is in it, and is afraid of what it costs. It costs nothing.  Believed: it is a bill.</sub>
 
 **Wenna Tolliver:** You see him, by the fire? He has seen me. He is being a stump.  
+**Wenna Tolliver:** Last year a dog believed him. He never moved. I had to admire it.  
 **Wenna Tolliver:** I have had this one for him for seventeen years. He will not take it.  
-**Wenna Tolliver:** A letter that is not taken gets heavier. I have it on the scale.  
 **Wenna Tolliver:** He does not know you. He might forget to be afraid.
 
-**[ I will give it to him. ]** or [ Leave him be. ]
+**[ I will give it to him ]** or [ Leave him be ]
 
 1. **Hand over**: Give the stump his letter (a letter)
-   **Hob Marrable:** Is it heavy?  
+   **Hob Marrable:** Is it long?  
    **YOU:** No.  
    **Hob Marrable:** Then read it to me. I know my half. I have never heard his.
 2. **A letter**: Read it to him
@@ -154,8 +162,10 @@ In the book: *A woman in armour the colour of rain asked you to go home. Nobody 
    **Hob Marrable:** Exactly where they are. That is more than I ever did.  
    **Hob Marrable:** I have waited seventeen years for somebody to come about the money.  
    **Hob Marrable:** Nobody has. That is what frightens me.  
-   **Hob Marrable:** Put it where the wood can read it. It ought to know who asked.
-3. **Find**: Nail it up where the wood can read it (something wakes)
+   **Hob Marrable:** Hold it up to the wood. It ought to know who asked.
+3. **Hold the place**: Hold it up while the wood reads (35 seconds)
+   *You nail it up. Every leaf on this side turns round.*  
+   *It reads slowly*  
    *The bark closes over it. It has kept that, too.*
 
 **The end** (back with Wenna Tolliver)  
@@ -163,7 +173,7 @@ In the book: *A woman in armour the colour of rain asked you to go home. Nobody 
 **YOU:** The wood did.  
 **Wenna Tolliver:** That will do. I have had worse.  
 **YOU:** He wants nothing for it. The one at the top.  
-**Wenna Tolliver:** No. He never has. You would be surprised what that weighs.
+**Wenna Tolliver:** No. He never has. I would feel better if he did.
 
 Given: **Seventeen Years of Not at Home** (shoulders). *Her father carried it until his coat had a hollow there. The hollow has been let out twice.*  
 From now on: One lighter. I keep listing to the other side.  
@@ -177,36 +187,38 @@ In the book: *Hob Marrable has had his letter. He still turns into a stump when 
 
 **Wenna Tolliver:** I told you there was nothing for you.  
 **Wenna Tolliver:** There is one for you.  
-**Wenna Tolliver:** I cannot give it you. You have to ask for it by your name.  
+**Wenna Tolliver:** I may not hand it over. You have to ask for it by your name.  
 **YOU:** I do not know my name.  
-**Wenna Tolliver:** Then somebody at home will. It is a small place. They will have noticed.
+**Wenna Tolliver:** Then ask at home. It is a small place. They will have noticed.
 
-**[ I will ask them at home. ]** or [ You could tell me. ]
+**[ I will ask them at home ]** or [ You could tell me ]
 
-1. **Find**: Look yourself up in the register (at Herrington Hollow)
-   *A page has been cut out of the parish book. It was done very neatly.*
-2. **Go and see**: Ask Old Tobin, who has known everybody (at Herrington Hollow)
+1. **Go and see**: Catch Old Tobin, who has seen you (at Herrington Hollow)
    **Tobin:** Your name? It is.  
-   *He stands up. He sits down again.*  
+   *He opens his mouth. He puts his pipe in it.*  
    **Tobin:** It is a good one. That is all that I can tell you.
-3. **Overhear**: Hear what they say at the gate (at Herrington Hollow)
-   **Gorm:** Did you get asked as well?  
+2. **Overhear**: Hear what they say at the gate (at Herrington Hollow)
+   **Gorm:** Did you get asked as well? I bit my tongue. Look. Right through.  
    **Brina:** I said that I am bad with names.  
    **Gorm:** You know every horse that ever went through this gate.  
    **Brina:** The horses do not ask.
-4. **Go and see**: Ask somebody who cannot lie yet (at Herrington Hollow)
-   **Pip:** I know it! I promised. I can say what it rhymes with.  
-   **YOU:** What does it rhyme with?  
-   **Pip:** I promised that as well.
+3. **A choice** (at Herrington Hollow)
+   **Pip:** I know it! I promised. I can say what it rhymes with.
+   - **[ Let him keep it ]** He has gone red up to the ears. *(what the hero does alone)*
+     **Pip:** You did not ask. You can have half my bun.
+   - **[ Ask him again ]** It would take one word.
+     **Pip:** It is. It.  
+     *He puts the whole bun in his mouth, so that nothing can come out.*
+     afterwards: Sixty people know what you are called. You have tried to make a small boy break his word, and he was better than you.
 
 **The end**  
 **Wenna Tolliver:** Nobody, then. No. I did not think so.  
-**Wenna Tolliver:** It is on the front. I could read it out. It is against the rules.  
-**Wenna Tolliver:** It is not heavy, if that helps. It weighs exactly as much as a yes.
+**Wenna Tolliver:** It is on the front. I may not read it out.  
+**Wenna Tolliver:** I have said it to myself, on the road. It suits you.
 
-Given: **Half a Bun, from Pip** (amulet). *He gave it to you for not asking a third time. He had been saving the other half for this, too.*  
+Given: **Half a Bun, from Pip** (amulet). *He gave it to you for not asking. He had been saving it for supper.*  
 From now on: It is still here. It will not go off.  
-In the book: *Sixty people know what you are called. You have asked four of them, and every one went to see about something in the oven.*
+In the book: *Sixty people know what you are called. Every one that you asked went to see about something in the oven.*
 
 ## You Have Two Hands
 
@@ -215,18 +227,19 @@ In the book: *Sixty people know what you are called. You have asked four of them
 <sub>A physician has carried a stretcher for years with nobody at the other end, and in his pocket is a letter that says he may put it down.  Leaves: one's hands hurt. A war story without a war. True: he asked that nobody should die, because he could not carry any more of them out. Now he can never stop carrying them in.  Believed: he is looking for a hospital.</sub>
 
 **Emmet Sallow:** You. You have two hands. Take the other end.  
-**Emmet Sallow:** There is nobody at the other end. There has not been since the thaw.  
+**Emmet Sallow:** There is nobody at the other end. Not since last winter.  
 **Emmet Sallow:** It is not far. It only never stops.  
-**Emmet Sallow:** Careful. He is awake. They are all awake.
+**The Man Carried:** Good evening. I am the one underneath.
 
-**[ Take the other end. ]** or [ I cannot carry him. ]
+**[ Take the other end ]** or [ I cannot carry him ]
 
-1. **Walk with**: Carry the other end
-   *(setting out)* **Emmet Sallow:** Left foot first. He likes to be told.
-   *(on the way)* **Emmet Sallow:** I wrote to the bishop. I wrote to the college. I wrote to a king.  
-   **Emmet Sallow:** Nobody answered. Then somebody gave me an address.  
-   **Emmet Sallow:** He answered by return of post. Do you know what that is like?
-   *(when it gets bad)* **Emmet Sallow:** Do not put it down. Not here.
+1. **Carry**: Carry the other end. Set down: {n} times (stretcher)
+   *(setting out)* **Emmet Sallow:** Left foot first. He likes to be told.  
+   **The Man Carried:** Is my other leg coming? It had the good sock on.  
+   **Emmet Sallow:** It is following. Do not look round.
+   *(down)* **Emmet Sallow:** Do not put it down! Not here!  
+   **Emmet Sallow:** You have put it down. He noticed.  
+   **Emmet Sallow:** Well. It is down. Everybody rests.
    *(arrived)* **Emmet Sallow:** There. You may let go. I cannot, but you may.  
    **Emmet Sallow:** It is in my waistcoat. Read it to me. I should like to be sure.
 2. **A letter**: Read what is in his waistcoat
@@ -238,7 +251,8 @@ In the book: *Sixty people know what you are called. You have asked four of them
    *He has not put it down.*
    - **[ Take your end again ]** There is always one more, and he has a good hand. *(what the hero does alone)*
      **Emmet Sallow:** Good. Left foot first.
-     at the end: **Emmet Sallow:** Eleven today. None of them is any better. One of them told a joke.
+     at the end: **Emmet Sallow:** Eleven today. None of them is any better.  
+     at the end: **Emmet Sallow:** One of them told a joke. He laughed until he came open.
      afterwards: Emmet Sallow goes round with his stretcher. At the other end there is mostly somebody now. They take turns, though nobody has called it that.
    - **[ Loosen his fingers ]** He will have to look at them.
      *They do not open by themselves. You do it one at a time.*  
@@ -249,10 +263,11 @@ In the book: *Sixty people know what you are called. You have asked four of them
      on the tablecloth: "Now and then. I have to practise going home."
 
 **The end**  
-**Emmet Sallow:** Eleven today. None of them is any better. One of them told a joke.
+**Emmet Sallow:** Eleven today. None of them is any better.  
+**Emmet Sallow:** One of them told a joke. He laughed until he came open.
 
 Given: **The Other End** (gloves). *Two handles, worn to the shape of a hand. Not of his.*  
-On the tablecloth: "Between rounds. There is no between, but put me down."  
+On the tablecloth: "Between rounds. On Thursdays there are no rounds. There is only Thursday."  
 From now on: Left foot first. You remember.  
 In the book: *Emmet Sallow goes round with his stretcher. At the other end there is mostly somebody now.*
 
@@ -260,41 +275,49 @@ In the book: *Emmet Sallow goes round with his stretcher. At the other end there
 
 `l_last` · Wenna Tolliver (Carrier) · The Red Canyon Tombs or The Great Pyramid of Khepra or The Caravan Road · needs after l_handles
 
-<sub>Ten kings asked for the same thing on the same day, and all ten were told yes.  Leaves: a laugh that goes dry. A farce among the dead. True: each was to be the last, so none of them can go first.  Believed: ten tombs with ten curses.</sub>
+<sub>Ten kings are too polite to lie down first, and ten servants are walled in until they do.  Leaves: a laugh that goes dry. A farce among the dead, and who pays for it. True: each was to be the last, so none of them can go first.  Believed: ten tombs with ten curses.</sub>
 
-**Wenna Tolliver:** Ten of these went up on one day. Ten seals, and one sentence.  
+**Wenna Tolliver:** Ten kings wrote to him on one day. All ten wrote the same.  
 **Wenna Tolliver:** I took it for one man with ten rings.  
 **Wenna Tolliver:** Ten answers came down. I cannot deliver a single one. They are all out.  
 **Wenna Tolliver:** Dead, I mean, and out. Lay them on the lids, would you?
 
-**[ I will lay them down. ]** or [ Let them come and ask. ]
+**[ I will lay them down ]** or [ Let them come and ask ]
 
-1. **Find**: Letters for the kings: {n} of {of} (4 of them)
+1. **Find**: Letters for the kings: {n} of {of} (2 of them)
    *Nobody in. Scratched on the inside of the lid: after you.*  
-   *Nobody in. This one says: no, no. After you.*  
-   *This one has been walked out of so often that there is a step.*  
-   *And over this door, a hand high: let me be the last.*
-2. **A letter**: Read one. They are all the same
-   > Let me be the last.  
+   *Nobody in. But beside the lid is a niche, and it is not empty.*
+2. **Go and see**: Ask the man in the wall
+   *He is walled in to the chest. He holds a cup, quite straight.*  
+   **The Cup Bearer:** I may go home when my lord lies down. That was the arrangement.  
+   **YOU:** When was that?  
+   **The Cup Bearer:** My wife was expecting. It will be walking by now.  
+   *There are ten niches.*
+3. **A letter**: Read what the kings wrote
+   > Let me be the last to die.  
    > *Ten kings, ten seals*
    > **In red:** You shall be. V.
-3. **Overhear**: Two of them are talking by a grave
+4. **Overhear**: Two of them are talking by a grave
    **A King of the Sand:** After you.  
-   **Another:** I could not possibly. I am to be the last.  
-   **A King of the Sand:** So am I. I have it in writing.  
-   **Another:** So have I.  
-   *They bow. They have bowed so often that the floor has four hollows.*
+   **Another:** One could not possibly. One is to be the last. One has it in writing.  
+   **A King of the Sand:** So has one.  
+   *They bow. A head rolls into the grave. They agree: it does not count.*
+5. **A named foe**: Put one of them to bed (King Ankaru the Courteous, "After you": a Grave Lord, who bows first)
+   *(rises)* One would not dream of going first. One insists!
+   *(falls)* How very rude. Oh. It is soft.
+   *A niche is open. Somebody with a cup walks up into the sun.*  
+   *On the top step stands the cup. It has not been spilt.*
 
 **The end** (back with Wenna Tolliver)  
 **Wenna Tolliver:** Did they take them?  
-**YOU:** They let each other go first.  
-**Wenna Tolliver:** All ten. And he said yes to all ten.  
+**YOU:** One of them lay down. I helped.  
+**Wenna Tolliver:** He had it in writing that he would be the last.  
 **YOU:** Does he ever say no?  
-**Wenna Tolliver:** I have weighed a great many of his. A no would weigh something.
+**Wenna Tolliver:** Not once. I have begun to wish that he would.
 
 Given: **Let Me Be the Last** (ring). *The seal of one of ten kings. All ten were cut by one man, on one day. He is said to have asked whether they had spoken to each other.*  
-From now on: Sand in the bag. It weighs nothing, and there is such a lot of it.  
-In the book: *Ten kings stand round one grave in the evenings, and wait for somebody to begin.*
+From now on: Sand in the bag. I found a finger in it. It was pointing back.  
+In the book: *Nine kings stand round one grave in the evenings. The tenth is in it, and will not stop talking about how soft it is.*
 
 ## Everything
 
@@ -302,18 +325,26 @@ In the book: *Ten kings stand round one grave in the evenings, and wait for some
 
 <sub>A woman who asked the sea for one man and got everything back would like to write again.  Leaves: whichever one does, one goes down that stair more quietly. The choice of the first half. True: he asked her whether she was sure. She was angry, and she was. She means to give back everybody else's.  Believed: she wants to take back a mistake.</sub>
 
-**Marrin Teague:** I laid his place for nineteen years. Now he sits in it.  
-**Marrin Teague:** So does the one next door, in hers. And the one after that.  
-**Marrin Teague:** The top one asked me whether I was sure. My own sister never did.  
+**Marrin Teague:** The sea had him for nineteen years. Now he sits at my table. Drowned.  
+**Marrin Teague:** At supper he coughed up a crab. We looked at it. We ate it.  
+**Marrin Teague:** It gave them all back. They drip on my stairs, every night at nine.  
 **Marrin Teague:** I should like to write again. There is no dry paper in this town.
 
-**[ I will find you dry paper. ]** or [ Sleep on it. ]
+**[ I will find you dry paper ]** or [ Sleep on it ]
 
-1. **Take from the fallen**: Dry paper: {n} of {of} (at Wreckers' Cove or Aboard the Dawnwake or Gullwrack Light; 3 of them; a dry sheet)
+1. **Carry**: Keep one sheet dry (at Wreckers' Cove or Aboard the Dawnwake or Gullwrack Light; the dry sheet: do not break it)
+   *(setting out)* *One sheet, in a tin. It is the driest thing for miles.*
+   *(when it is hit)* *One corner is wet*  
+   *Two corners*  
+   *It is mostly corners*
+   *(arrived)* *It is damp. One can write round it.*
+   *(broken)* *It is a wet rag. She will have to write very small.*
 2. **A letter**: Marrin Teague shows you the first one (at Ninth Bell Harbour)
    > He said he would be back for supper. That is nineteen years. I lay his place and my sister says it is not healthy. I do not want money. Let the sea give back what it took. Marrin Teague.  
    > *Marrin Teague, as it came back to her*
-   > **In red:** Everything? V.  And under it, in her hand, sent up again by the same post: Everything.
+   > **In red:** Everything? V.
+   > **In a third hand:** Everything.
+   > **In red:** Certainly.
 3. **A choice** (at Ninth Bell Harbour)
    *She writes one line. It takes her the whole candle.*  
    **Marrin Teague:** Read it out. I have not the courage.  
@@ -324,7 +355,7 @@ In the book: *Ten kings stand round one grave in the evenings, and wait for some
      **Marrin Teague:** Put the kettle on, then. They will all be here at nine.
      at the end: **Marrin Teague:** He wants more salt. Nineteen years in it, and he wants more salt.
      afterwards: Marrin Teague greets every one of them on the stair. She has learnt their names, and is careful not to say them.
-   - **[ Take it to the post ]** Every other house in the street loses somebody a second time.
+   - **[ Take it to the post ]** She asks him to drown the neighbours again.
      **Marrin Teague:** Go quickly. Before I am sorry.
       1. **Let time pass**: Wait for an answer: {n} of {of} (2 places finished elsewhere)
       2. **A letter**: An answer has come
@@ -334,7 +365,7 @@ In the book: *Ten kings stand round one grave in the evenings, and wait for some
          >   
          > V.  
          > *By return of post, to Marrin Teague*
-     at the end: **Marrin Teague:** Well. He did.  
+     at the end: **Marrin Teague:** He asked me once. Everything, I said. So it stays.  
      at the end: **Marrin Teague:** I have laid for him. What else should I do.
      afterwards: The answer hangs over the stove, where other people have a saint. Nobody on the stair knows what she asked for the second time. She does.
 
@@ -342,43 +373,83 @@ In the book: *Ten kings stand round one grave in the evenings, and wait for some
 **Marrin Teague:** He wants more salt. Nineteen years in it, and he wants more salt.
 
 Given: **A Penny Stamp** (ring). *One word, by the same post. It was the dearest penny that anybody in Ninth Bell ever spent, and it was a wet year for pennies.*  
-On the tablecloth: "After nine. When they have all sat down."  
-From now on: It is all right. One can hear them breathe. Most of them.  
+On the tablecloth: "After nine. Not Thursdays. Thursday is fish, and they get upset."  
+From now on: It is all right. I can hear them breathe. Most of them.  
 In the book: *Marrin Teague greets every one of them on the stair.*
+
+## Nobody Can Do Thursdays
+
+`l_thursday` · Captain Roderick Vane · Herrington Hollow · needs done l_name, h_relief; after l_sure
+
+<sub>A captain has filled six days of the week, and wants to know what is wrong with the seventh.  Leaves: one laughs three times, and then sits down on a floor. A comedy that ends under a table. True: it was a Thursday on which they had promised him relief.  Believed: people are lazy.</sub>
+
+**Captain Roderick Vane:** Monday is full. I turn people away on Mondays.  
+**Captain Roderick Vane:** Thursday: none. I have moved the pins. I have turned the cloth round.  
+**Captain Roderick Vane:** I have tried the dead. The dead have something on.  
+**Captain Roderick Vane:** Find out what is wrong with it.
+
+**[ I will ask about Thursday ]** or [ Try a Friday ]
+
+1. **Overhear**: Hear what they have against it
+   **Bess:** Thursday I bake for Friday. The dark one has to lie.  
+   **Gorm:** Thursday I count twice. It never comes out, so I count again.  
+   **Bess:** You had two and a hand last week.  
+   **Gorm:** It waved. What was I to do?
+2. **Go and see**: Ask Odo, who knows the captain
+   **Odo:** It is not the town.  
+   **Odo:** He keeps his hand on that row. You could not get a pen in.
+3. **Stay**: Sit with the captain (20 seconds)
+   **Captain Roderick Vane:** Four days we held. Relief was promised for the Thursday.  
+   **Captain Roderick Vane:** On the Thursday there came a letter.  
+   *He has gone under the table. There is a blanket there, and a cup.*  
+   *You sit down on the floor beside him.*
+
+**The end**  
+**Captain Roderick Vane:** Put: vacant. Somebody is sure to turn up.  
+*He says it the way he must have said it to the men.*
+
+Given: **A Blanket for the Dog** (shoulders). *It lives under the captain's table, with a cup and a candle end. He has no dog.*  
+On the tablecloth: "Fridays, from the first bird. Somebody should be there when he comes out." (Odo)  
+From now on: Six days in seven. There are kingdoms that have managed on less.  
+In the book: *The captain has put a crumb on the empty row. It looks less empty, he says, if somebody has eaten there.*
 
 ## The Warm Bag
 
 `l_rail` · Wenna Tolliver (Carrier) · Blackwick Junction or Stiltwick · needs after l_sure
 
-<sub>A carrier wants to know why one of the twelve mail bags on the Express is always warm.  Leaves: one looks up. A train story. True: it is prayers. All of it goes up to the same address.  Believed: somebody is sleeping in the bag.</sub>
+<sub>One of the twelve mail bags on the Express is always warm, and at the bottom of it lies something for you.  Leaves: one looks up. A train story. True: it is prayers. All of it goes up to the same address.  Believed: somebody is sleeping in the bag.</sub>
 
 **Wenna Tolliver:** This is as far as I walk. From here it goes by rail.  
 **Wenna Tolliver:** All of it goes up. The Express has a car for the post.  
 **Wenna Tolliver:** Twelve bags. I hang them out, and she takes them. One is always warm.  
-**Wenna Tolliver:** There is nothing in it, they say. I should like to know what sort.
+**Wenna Tolliver:** They say that it is empty. Then why is it warm?
 
-**[ I will look in the post car. ]** or [ Let it roll by. ]
+**[ I will look in the post car ]** or [ Let it roll by ]
 
 1. **The guardian**: Stop the Express, and look into the post car (at The Iron Express)
-   *Twelve bags. Eleven are letters.*  
-   *The twelfth is prayers. They are still warm. Somebody has only just said them.*  
-   *In the cab, in a frame, hangs one that has been answered.*
-2. **A letter**: Read what hangs in the cab (at The Iron Express)
-   > At fourteen minutes past six on the ninth the relief train came into Hangmans Gorge eleven minutes late, because the driver had stopped for a man with a broken cart. There were two hundred on the bridge. I have worked out what eleven minutes are. Let the trains never be late again. O. Quill, stationmaster.  
-   > *O. Quill, stationmaster*
-   > **In red:** They will not stop for anything. V.
-3. **Go and see**: Tell the Carrier what sort of nothing (at Hollowmere Halt or The Infernal Forge)
-   **YOU:** It is prayers.  
-   **Wenna Tolliver:** Those are not even addressed to him.  
-   **YOU:** Somebody sends them on.  
-   **Wenna Tolliver:** And you stopped it. She has not stood still in thirty-one years.  
-   **Wenna Tolliver:** So for one night nobody got what he had asked for.  
-   **Wenna Tolliver:** I went round and looked. Most of them had managed.
+   *Eleven bags are cold. One of those is ticking. The twelfth is warm.*  
+   *It is prayers. One of them is still going on.*  
+   *Let the milk come in. Let him not find me. Let it be quick.*  
+   *At the bottom is a clean sheet. At its foot, in red: And you?*
+2. **A choice** (at The Iron Express)
+   - **[ Hang it back on its hook ]** They were meant for somebody. *(what the hero does alone)*
+     *It leans towards the front of the train, like a dog that knows the way.*
+   - **[ Shake it out of the door ]** Then he does not get them. Nor does anybody.
+     *They go out over the gorge like starlings. One is about a cow.*
+     at the end: **Wenna Tolliver:** You let them fly. I have no column for that.  
+     at the end: **Wenna Tolliver:** There is a village that got rain. Nobody had signed for it.
+     afterwards: A bag of prayers was shaken out over Hangmans Gorge. Some of them came true by themselves, a few days late, and rather small.
+3. **Go and see**: Tell the Carrier what is in the bag (at Hollowmere Halt or The Infernal Forge)
+   **YOU:** It is prayers. They go to him.  
+   **Wenna Tolliver:** Those are not addressed to him. Somebody sends them on.  
+   **YOU:** There was a sheet for me. There is nothing on it.  
+   **Wenna Tolliver:** Everybody writes to him in the end. You never have. He has noticed.
 
 **The end**  
-*She writes it down: late, one night. Then she underlines it, twice.*
+**Wenna Tolliver:** The Express stood still. So for one night nobody got what he had asked for.  
+**Wenna Tolliver:** I went round and looked. Most of them had managed.
 
-Given: **Mailbag Number Twelve** (shoulders). *Empty, and still warm. If one holds it to one's ear, somebody asks for rain, and somebody next door asks for none.*  
+Given: **Mailbag Number Twelve** (shoulders). *Empty, and still warm. If you hold it to your ear, somebody asks for rain, and somebody next door asks for none.*  
 From now on: It goes up on the hour again. I watched it. I did not wave.  
 In the book: *The Iron Express was a night late, once. In four villages people still talk of how well they slept.*
 
@@ -386,63 +457,69 @@ In the book: *The Iron Express was a night late, once. In four villages people s
 
 `l_hear` · Ingrith Hallow (Bell-Warden) · Bellmourn · needs after l_rail
 
-<sub>A bell-warden wants to know what the dead do all night who can hear nothing but her.  Leaves: one cannot swallow. A ghost story, in snow. True: she wrote that they had only to look up. Now they lie on their backs and look up.  Believed: they lie awake because they are damned.</sub>
+<sub>A bell-warden wants to know what the dead do all night who can hear nothing but her.  Leaves: one lies on one's back and cannot swallow. A ghost story, in snow. True: she wrote that they had only to look up. Now they lie on their backs and look up.  Believed: they lie awake because they are damned.</sub>
 
-**Ingrith Hallow:** Speak up. Not that it helps.  
-**Ingrith Hallow:** I rang three days for help, once. A whole city took it for a wedding.  
-**Ingrith Hallow:** So I wrote to somebody. Now they hear me. They hear nothing else.  
-**Ingrith Hallow:** I ring them to sleep, one by one. I have never gone to look.
+**Ingrith Hallow:** SPEAK UP! Not that it helps.  
+**Ingrith Hallow:** I rang three days for help, once. Phobos could see the smoke.  
+**Ingrith Hallow:** They had only to look up. They thought that it was a wedding.  
+**Ingrith Hallow:** So I wrote to somebody. Now they hear me ring. All their dead do.  
+**Ingrith Hallow:** I have never gone to see what it does to them.
 
-**[ I will go and look. ]** or [ Better not to know. ]
+**[ I will go and look ]** or [ Better not to know ]
 
-1. **Find**: Look at what hangs in the belfry
-   *It hangs in a frame between the ropes. They touch it as they go by.*
-2. **A letter**: Read what hangs in the belfry
-   > We rang for three days. They could see the smoke from there, they had only to look up. They thought it was a wedding. I have rung for forty years and I do not ask to be thanked. Let them hear us. Ingrith Hallow, Bell-Warden.  
+1. **A letter**: Read what hangs in the belfry
+   > We rang for three days. They thought it was a wedding. I have rung for forty years and I do not ask to be thanked. Let them hear us. Ingrith Hallow, Bell-Warden.  
    > *Ingrith Hallow, Bell-Warden*
    > **In red:** They will hear nothing else. V.
-3. **Follow the trail**: See what the dead of Phobos do: {n} of {of} (at The Frozen Ossuary or The White Waste)
+2. **Follow the trail**: See what the dead of Phobos do: {n} of {of} (at The Frozen Ossuary or The White Waste)
    *A man on his back in the ice. His eyes are open.*  
    *A woman. She has taken her hat off, to see better.*  
    *A whole row, shoulder to shoulder. Not one of them looks at you.*
    *They are looking up.*
+3. **Stay**: Lie down beside them (16 seconds)
+   *It is very cold. There are a great many stars.*  
+   *One of them moves over, to make room.*  
+   **YOU:** I can hear it, too.
 
 **The end** (back with Ingrith Hallow)  
 **Ingrith Hallow:** Well? What do they do, all night?  
 **YOU:** They lie on their backs. They look up.  
 **Ingrith Hallow:** I wrote that. They had only to look up. I was so angry.  
-**Ingrith Hallow:** What sort of man answers a thing like that?  
-**Ingrith Hallow:** Ask the one who mends coats. She broke a needle when I swore at him.
+**Ingrith Hallow:** What sort of bastard answers a thing like that?  
+**Ingrith Hallow:** Ask the woman who mends coats. She used to know him.
 
 Given: **Beeswax, for the Ears** (helm). *Every ringer in Bellmourn has two plugs of it. Hers are as good as new.*  
-From now on: I ring it a little softer now. They have heard me. One need not shout.  
+From now on: I ring it a little softer now. They heard me the first time.  
 In the book: *Ingrith Hallow went up to the ice herself in the end. She lay down beside them for a while, and looked up. It is a very fine sky.*
 
 ## A Long Engagement
 
 `l_coat` · Lisandra (Mends coats) · Bellmourn · needs after l_hear
 
-<sub>A woman who mends coats was engaged once, to the one you are going to kill.  Leaves: from here on one hates him differently. The middle of the story, told with pins in the mouth. True: all of it.  Believed: she is an old woman with a cousin.</sub>
+<sub>A woman who mends coats was engaged once, to the one you are going to kill.  Leaves: from here on one hates him differently. The middle of the story, told with pins in the mouth. True: all of it, and that she keeps something back.  Believed: she is an old woman with a cousin.</sub>
 
 **Lisandra:** Take that off. Who mended it last? A blacksmith?  
 **YOU:** Yes.  
-**Lisandra:** One can see where he was sorry.  
+**Lisandra:** I can see where he was sorry.  
 **Lisandra:** I need thread that holds. It wants somebody who died in a good coat.
 
-**[ I will find you a thread. ]** or [ It will do as it is. ]
+**[ I will find you a thread ]** or [ It will do as it is ]
 
-1. **Take from the fallen**: Thread out of good coats: {n} of {of} (at The White Waste or The Frozen Ossuary; 4 of them; good thread)
-2. **Stay**: Stand still while she sews (at Bellmourn; 46 seconds)
+1. **Take from the fallen**: Thread out of good coats: {n} of {of} (at The White Waste or The Frozen Ossuary; 3 of them; good thread)
+2. **Stay**: Stand still while she sews (at Bellmourn; 44 seconds)
+   **Lisandra:** Something fell out of the lining. It is an ear. Is it yours?  
    **Lisandra:** Arms up. You are going to the top, they tell me.  
    **YOU:** To kill him.  
-   **Lisandra:** I was engaged to him. It was a long engagement. Arms down.  
+   **Lisandra:** You came off one of those altars. I can tell by the cuffs.  
+   **YOU:** What are they for?  
+   **Lisandra:** Ask me when I am braver. Arms down.  
+   **Lisandra:** I was engaged to him. It was a long engagement.  
    **Lisandra:** There was a door that somebody had to sit against. For one night.  
-   **Lisandra:** Twelve lords came, to draw lots for it. They were still discussing the hat.  
+   **Lisandra:** Twelve lords came to draw lots for it. They talked all night. Nobody drew.  
    **Lisandra:** He was twenty-six. He said: let it be me.  
    **Lisandra:** He left his good coat on a hook. He would be back for breakfast.  
    **YOU:** And then?  
-   **Lisandra:** Breakfast.  
-   **Lisandra:** I was told not to fuss.
+   **Lisandra:** Breakfast.
 
 **The end** (back with Lisandra)  
 **Lisandra:** There. That will hold. I cannot say the same for what is in it.  
@@ -468,7 +545,7 @@ In the book: *Lisandra has mended your coat. The other one still hangs on her do
 **Tam Fallow:** It was a Monday sixty years ago. I know that. I can count.  
 **Tam Fallow:** Somebody would have to keep them off me while I cut.
 
-**[ Cut. I will stand here. ]** or [ Not under this fire. ]
+**[ Cut. I will stand here ]** or [ Not under this fire ]
 
 1. **Hold the place**: Keep them off him while he cuts (45 seconds)
    **Tam Fallow:** Do not look round. He never liked being looked at.  
@@ -495,73 +572,105 @@ On the tablecloth: "Any day but Monday."
 From now on: It has not stopped. I thought that perhaps it would, if I got him out.  
 In the book: *Tam Fallow has buried his brother. He has asked at both headquarters whether it is over, and they have both said that they will look into it.*
 
+## Three Words
+
+`l_over` · Tam Fallow (Private soldier) · No King's Land · needs done l_wire
+
+<sub>An old soldier writes once more, so short that nobody can take it wrong, and you post it for him.  Leaves: one looks at one's own hands. The blow. True: there is nothing that cannot be taken wrong by somebody who enjoys it.  Believed: this time it will work.</sub>
+
+**Tam Fallow:** I have written again. The chaplain did the spelling.  
+**Tam Fallow:** It is three words. Nobody can take three words wrong.  
+**Tam Fallow:** The box is at the crossroads. I do not like to leave him yet.
+
+**[ I will post it ]** or [ Do not send it ]
+
+1. **Carry**: Post it for him, without a stain (three words: do not break it)
+   *(setting out)* *Let it stop. The ink is not dry yet.*
+   *(when it is hit)* *There is blood on it*  
+   *It is mostly yours*  
+   *It can still be read*
+   *(arrived)* *The box is full. This one goes in as if somebody had pulled.*
+2. **Let time pass**: By return of post: {n} of {of} (1 places finished elsewhere)
+3. **A letter**: An answer has come
+   > Sir. Let it stop. Tam Fallow, his mark.  
+   > *Tam Fallow, his mark*
+   > **In red:** For you, certainly. V.
+   > **In red:** Whoever brought this held it so carefully. I noticed.
+4. **Find**: Bring it to him, under the thorn
+   *He sits by the grave with his cap off. He has stopped looking.*
+   *He is quite cold. Behind you the guns have not missed a beat.*
+
+**The end**  
+*A spade is leaning on the thorn. It has come by the same post.*
+
+Given: **You Will Want This** (weapon). *A good ash spade, sharpened. That was all that it said, on the label round the handle, in red.*  
+On the tablecloth: "Mondays, now. I do not mind them any more."  
+In the book: *Tam Fallow lies beside his brother. The war has been told. It has said that it will look into it.*
+
 ## One Hour
 
-`l_hour` · Averil Stroud (Stands in the way) · The Field of Standards or The Gaol of Bent Keys or Cinderhold · needs after l_wire
+`l_hour` · Averil Stroud (Stands in the way) · The Field of Standards or The Gaol of Bent Keys or Cinderhold · needs after l_wire, l_over
 
 <sub>She who told you to go home tells you why, on the ground, because she would rather you practised on the ground.  Leaves: one does not want to win. A confession and a duel. True: she sat there for one hour, forty years ago, and answered one nice letter.  Believed: she is a coward, or his.</sub>
 
-**Averil Stroud:** You did not go home.  
-**YOU:** I said that I had none.  
 **Averil Stroud:** Sit. No, on the ground. I would rather that you practised on the ground.  
 **Averil Stroud:** I am going to tell you something. And then you will go home.
 
-**[ I am listening. ]** or [ Not now. ]
+**[ I am listening ]** or [ Not now ]
 
-1. **Stay**: Sit on the ground with her (50 seconds)
+1. **Stay**: Sit on the ground with her (40 seconds)
    **YOU:** Somebody sends you this. For the left hand. *(only with rose_glove)*  
    *She draws it on over the thorns. It fits. She does not ask from whom.* *(only with rose_glove)*  
-   **Averil Stroud:** There is a chair at the top. He asks one to sit. So nicely.  
-   **Averil Stroud:** He went for a walk round the room. He was so stiff. He laughed.  
+   **Averil Stroud:** There is a chair at the top. He asks you to sit. So nicely.  
+   **Averil Stroud:** I sat. He went for a walk round the room. He laughed.  
    **Averil Stroud:** I answered one letter for him. It was a nice one.  
    **Averil Stroud:** Let the roses do well this year.  
    *She turns her left hand over. The briar goes right through.*  
-   **Averil Stroud:** I come from Thornwall.  
+   **Averil Stroud:** They did well. They grew through every house in Thornwall.  
+   **Averil Stroud:** You posted a letter for an old man. That was a nice one, too. *(only with l_over)*  
    **YOU:** How long did you sit there?  
    **Averil Stroud:** One hour.  
-   **Averil Stroud:** Cruel people get bored, and get up. The kind ones want to help.  
-   **Averil Stroud:** It is kind people that chair eats the world with. I have watched you.
+   **Averil Stroud:** Somebody cruel would soon be bored with it. The kind ones want to help.  
+   **Averil Stroud:** That chair needs kind people. It eats the world with them.
 2. **A duel, nobody falls**: She would rather break your leg (Averil Stroud: a averil)
    *(before it)* **Averil Stroud:** I would rather break your leg than see you sit down.
    *(if you win)* **Averil Stroud:** Then I shall have to be on the stairs. At the very top.  
    **Averil Stroud:** I am so tired of stairs.
    *(if you lose)* **Averil Stroud:** There. It will mend. Go home on it.  
    **Averil Stroud:** You are not going to, are you.
-3. **Go and see**: Take the rose to Rosette of Thornwall (at Herrington Hollow)
-   **Rosette:** Is that from the Black Wood?  
-   **YOU:** It is from somebody who cuts on the slant.  
-   **Rosette:** Put it in water, would you. I cannot see where I have put the jug.
+3. **Find**: She has left something
+   *A rose, cut on the slant. Rosette at home cuts them like that.*
 
 **The end**  
-**Rosette:** The roses are doing well.
+*She has gone. She always leaves before anybody can thank her.*
 
 Given: **A Rose, in Water** (amulet). *It has roots already. It is really doing very well.*  
-In the book: *Averil Stroud got up from that chair. As far as anybody knows, she is the only one who ever has. She says that she does not know how.*
+In the book: *Averil Stroud got up from that chair, because he had not had his fill of walking about. She says that it was the longest hour that there has ever been.*
 
 ## To Be Let Through
 
 `l_through` · Wenna Tolliver (Carrier) · The Barbican or The Cinder Quarter or The Rookeries · needs after l_hour
 
-<sub>In a city where nobody may do anything, every door opens for one person.  Leaves: one would like to be stopped. A city that is very kind. True: there is a standing order that you are to get to the top in good health.  Believed: luck.</sub>
+<sub>In a city where nobody may do anything, every door opens for one person, and a swordsman has been told to lose.  Leaves: one would like to be stopped. A city that is very kind. True: there is a standing order that you are to get to the top in good health.  Believed: luck.</sub>
 
 **Wenna Tolliver:** Have you noticed? Nobody has asked you for your papers.  
-**Wenna Tolliver:** I have come through that gate for twenty years. They still count my teeth.  
-**Wenna Tolliver:** You walk at it, and it opens.  
-**Wenna Tolliver:** I do not like a thing to be light that ought to be heavy.
+**Wenna Tolliver:** They still count my teeth. Last week they kept two.  
+**Wenna Tolliver:** You walk at that gate, and it opens.  
+**Wenna Tolliver:** I do not like it when a thing goes easily.
 
-**[ I will see who opens it. ]** or [ I like open doors. ]
+**[ I will see who opens it ]** or [ I like open doors ]
 
 1. **Follow the trail**: Find out who is being so kind: {n} of {of}
    *One exile, on foot, going north. To be let through. Underlined twice.*  
    *The lamps are lit on one side of the street. It is your side.*  
-   *A bed, made up. Soup, still hot. Nobody anywhere.*  
-   *Standing order. Not to be damaged. Under it, one letter, in red.*
-2. **A named foe**: Somebody has been told to lose to you (The Officer of the Gate, "One must be seen to try": a Levy of the Dead, who bows first)
-   *(rises)* I am so sorry about this. One has to be seen to try.
-   *(falls)* Not the knees, they told us. Mind the knees.
-   *His sword is blunt. It has been blunted with great care.*
+   *A bed, made up. On the pillow a clean sheet, in red: Still nothing?*
+2. **A named foe**: Somebody has been told to lose to you (The Officer of the Gate, "Has orders to lose": a Levy of the Dead, who undefined)
+   *(rises)* First I bow. Then I am to miss. I have never missed, you bastard!
+   *(falls)* I let you. Write that down. I let you do all of that.
+   *His sword is blunt. It has been blunted with great care.*  
+   *He has orders of his own. Beside his name it says: may be damaged.*
 3. **A letter**: Read what he carries in his hat
-   > Resolved, by eleven votes to none, the gallery having been cleared, that the Lord be asked to make this city safe. The clerk asked: from what. The clerk was asked not to write that down.  
+   > Eleven votes to none: we ask the Lord to make this city safe. The clerk asked: from what? The clerk was asked not to write that down.  
    > *Minutes of the Council of Phobos*
    > **In red:** Safe it is. I have locked it. V.
 
@@ -569,81 +678,85 @@ In the book: *Averil Stroud got up from that chair. As far as anybody knows, she
 **YOU:** They have orders not to hurt me.  
 **Wenna Tolliver:** Then he wants you up there in good condition.  
 **YOU:** What for?  
-**Wenna Tolliver:** What does anybody want who has been sitting for a thousand years?  
+**Wenna Tolliver:** What would you want, if you had been sitting for a thousand years?  
 **YOU:** To get up.
 
 Given: **Not to Be Damaged** (legs). *An official label, tied on with official string. It was meant for the knees.*  
-From now on: It weighs what it always did. I look at it more often, that is all.  
+From now on: Your letter is still here. I look at it more often, that is all.  
 In the book: *Every door between Phobos and the Castle has been oiled. You have not met anybody who knows who did it. They all have oil on their cuffs.*
 
 ## One Evening
 
 `l_evening` · Wenna Tolliver (Carrier) · Cloudbreak Cloister or The Pearl Gates or The Comet Road · needs after l_through
 
-<sub>Somebody up here once wrote to him too, and signed with a feather.  Leaves: one is more alone than before, and then not. A visit to people who are not at home. True: heaven asked not to be asked; and the lamps in its cellar are the plan of a lock that was built for twelve.  Believed: there is somebody up here one can turn to.</sub>
+<sub>Heaven asked for one evening off, and has not dared to look out since.  Leaves: one is more alone than before, and out of breath. A visit to people who are not at home. True: heaven asked not to be asked; and the lamps in its cellar are the plan of a lock that was built for twelve.  Believed: there is somebody up here one can turn to.</sub>
 
-**Wenna Tolliver:** I have never been so far up. It does something to the ears.  
-**Wenna Tolliver:** One went up from here without a name. There was a feather in it.  
+**Wenna Tolliver:** I have never been so far up. I passed a crow. It was walking.  
+**Wenna Tolliver:** A letter went up from here. No name on it, only a feather.  
 **Wenna Tolliver:** So they have written to him as well. Up here. To him.  
-**Wenna Tolliver:** I had thought it would be lighter, this high. Would you knock?
+**Wenna Tolliver:** Would you knock? I have not got the right boots on.
 
-**[ I will knock. ]** or [ They will be busy. ]
+**[ I will knock ]** or [ They will be busy ]
 
-1. **Find**: Knock: {n} of {of} (3 of them)
-   *She has her fingers in her ears. They have turned to stone, both of them.*  
-   *This one has shut the window, and stands with his back to it.*  
-   *The last one looks up. It asks whether it is evening yet.*
-2. **A letter**: Read what they wrote
-   > We hear all of it. You cannot know. All of it, at once, always, and the small ones are the loudest. We are not asking for much. One evening. Let them ask somebody else.  
-   > *No signature. A feather.*
-   > **In red:** Send them to me. I have the evenings free. V.
+1. **Find**: Knock
+   *She has her fingers in her ears. They have turned to stone, both of them.*
+2. **Go and see**: Somebody is standing at a window
+   **The One at the Window:** Is it evening yet?  
+   **YOU:** No.  
+   **The One at the Window:** He said one evening. I have not dared to look out since.  
+   **The One at the Window:** We could hear all of you, at once. The small ones are the loudest.  
+   **The One at the Window:** There are lamps in the cellar. They were for a door. I have forgotten which.
 3. **Twelve lamps**: Keep all twelve lamps alight: {lit} of 12 (42 seconds)
    *(setting out)* *Twelve lamps in a ring, a green spark in the middle. They burn a breath.*
-   *(arrived)* *You have had five at once. You have never had six.*  
+   *(arrived)* *You have had {best} at once. It wants twelve.*  
    *Behind each lamp a hand is cut into the wall. No two are alike.*  
-   **YOU:** It was never meant for one.
+   **YOU:** I have only the two.
 
 **The end** (back with Wenna Tolliver)  
 **Wenna Tolliver:** Well? Will they help?  
 **YOU:** They have asked not to be asked.  
 **Wenna Tolliver:** And what is that you have drawn there?  
 **YOU:** Twelve hands. It is how he is held.  
-*She lays the drawing on her scale. It hardly moves.*  
-**Wenna Tolliver:** That is odd. For so many hands.
+*She looks at the drawing for a long time. She does not weigh it.*
 
 Given: **A Feather, Unsigned** (helm). *It came with the letter. It is very white, and has been bitten all along the edge.*  
-From now on: I have told nobody. Who would one tell? One would only have to pray.  
+From now on: I have told nobody. Who would I tell? I should only have to pray.  
 In the book: *It is quiet in heaven in the evenings. They have got what they asked for. One of them has been seen at the window.*
 
 ## Four Hands
 
 `l_hands` · Wenna Tolliver (Carrier) · The Archive of Signatures · needs after l_evening
 
-<sub>In the archive where every yes is filed there is one with your weight on it.  Leaves: silence. The question of the first chapter, answered. True: I did.  Believed: they did it to me.</sub>
+<sub>In the archive where every yes is filed there is a drawer full of Tuesdays.  Leaves: silence. The question of the first chapter, answered. True: I did.  Believed: they did it to me.</sub>
 
 **Wenna Tolliver:** This is where they file the yeses.  
 **Wenna Tolliver:** I have brought a great many in. I have never seen one come out.  
-**Wenna Tolliver:** There is one in there that weighs exactly what yours does.  
-**Wenna Tolliver:** I should like to put yours down. Look under the Tuesdays.
+**Wenna Tolliver:** One in there is yours. I brought it myself. I did not know you.  
+**Wenna Tolliver:** I should like to put your letter down. Look under the Tuesdays.
 
-**[ I will look under Tuesday. ]** or [ I do not want to know. ]
+**[ I will look under Tuesday ]** or [ I do not want to know ]
 
 1. **The guardian**: Get past whoever keeps the files
-2. **A letter**: Look under the Tuesdays
-   > To the Lord at the Top, from Edric, King of a Country, at present staying with friends. Sir. They have drawn lots here and it has come out Philip, who is six. I am told that it is an honour. I am told so by people who did not draw it. You will know, as a man of position, that one has other people for this. Kindly take one of them. I do not mind which. I enclose a ring. Edric R. He does not like the dark. If it cannot be helped.  
+2. **Find**: The drawers: {n} of {of} (4 of them)
+   *Sundays. Full. It smells of candles.*  
+   *Mondays. Full. Most of it is about Tuesday.*  
+   *Thursdays. This one has never been opened.*  
+   *Tuesdays. It opens before you have pulled.*
+3. **A letter**: Read what lies on top
+   > To the Lord at the Top, from Edric, King of a Country, at present staying with friends. Sir. They have drawn lots here for your altar, and it has come out Philip, who is six. I am told that it is an honour. I am told so by people who did not draw it. You will know, as a man of position, that one has other people for this. Kindly take one of them. I do not mind which. I enclose a ring. Edric R. He does not like the dark. If it cannot be helped.  
    > *The Archive of Signatures, under Tuesday*
    > **In red:** Sir. With pleasure. Anybody who says the words. I return the ring. It is glass. V.
    > **In a third hand:** Let it be me.
    > **In charcoal:** and let them come back. pleaSe. PIP.
    > **In red:** Charming. Granted. V.
-   *The third hand is a good plain hand. You had not known that.*  
+   *Under the words somebody has made a mark. You know that stroke.*  
    **YOU:** It is mine.
-3. **Go and see**: Go to Wenna. She has her bag open
+4. **Go and see**: Go to Wenna. She has her bag open
    *She takes out the one that is for you, and reads out the front.*  
    *A bell strikes. You see her mouth move. She does not say it twice.*  
    **Wenna Tolliver:** There. Delivered.  
-   **Wenna Tolliver:** It is odd. One leans.
-4. **A letter**: Open it
+   **Wenna Tolliver:** It is odd. I stand crooked without it.
+5. **A letter**: Open it
    > I have waited for somebody to offer for longer than you would believe. I shall keep the chair warm. Do not hurry; I have found that people are better company when they have had a walk. You will want a coat. V.  
    > *To the one who said it*
 
@@ -670,7 +783,7 @@ In the book: *Nobody laid you on that altar. You had said: let it be me. You had
 **Homunculus the Proud:** I made the irons. Somebody had to, and I am the smith.  
 **Homunculus the Proud:** Would you sit with me? Gertrude does not mind.
 
-**[ Sit down on the anvil. ]** or [ Not today. ]
+**[ Sit down on the anvil ]** or [ Not today ]
 
 1. **Stay**: Sit with the smith (34 seconds)
    **Homunculus the Proud:** I made them so that they open from the inside. I told nobody but you.  
@@ -680,15 +793,20 @@ In the book: *Nobody laid you on that altar. You had said: let it be me. You had
    **Homunculus the Proud:** You could have got up.  
    **YOU:** And then they would have come for the boy.  
    **Homunculus the Proud:** Yes. That is what I told Gertrude.
-2. **Find**: The last house on the tanner side
-   *One room. One chair. One plate, washed and put away, to save somebody the trouble.*
-   **YOU:** I lived here.
-3. **Go and see**: Somebody is sitting on the step outside
+2. **Find**: They hang behind the forge. Put one on
+   *It shuts with a small, well-made click.*
+   *Two fingers. It opens. It always would have.*  
+   **YOU:** They are good buckles.  
+   *He has to see to something in the fire.*
+3. **Go and see**: Somebody is waiting to be talked to
    **Pip:** I wrote on it. With a coal. I put please.  
    **YOU:** I saw.  
    **Pip:** Did it work?  
    **YOU:** Yes.  
    **Pip:** Good.
+4. **Find**: The last house on the tanner side
+   *One room. One chair. One plate, washed and put away, to save somebody the trouble.*
+   **YOU:** I lived here.
 
 **The end**  
 **Homunculus the Proud:** So. How are the boots?  
@@ -709,37 +827,44 @@ In the book: *In the evening there was a pot of something on your step, and then
 *A box of letters. Every one of them has been answered.*  
 *There is one right at the bottom that has not.*
 
-**[ Read it. ]** or [ It is not addressed to me. ]
+**[ Read it ]** or [ It is not addressed to me ]
 
 1. **A letter**: Read the one at the bottom
    > My lords. It is the ninth week. I am quite well. It was to have been the one night and I expect there is some difficulty with the roads. If one of you could come up, for an hour, so that I might stand up and see to a few things. There is no hurry. A Thursday would do. Your servant, Velscour.  
    > *At the bottom of the box*
 2. **Find**: There is a ribbon round the rest
-   *Twelve answers, on very good paper. He has kept the ribbon.*
+   *Twelve answers, on very good paper. He has ironed the ribbon.*
 3. **A letter**: Read the twelve
-   > I was in my boots, dear boy. I was on the stairs.  
+   > I had my boots on, dear boy. I was on the stairs.  
    > Nothing would have given me more pleasure.  
-   > You should see my doctors.  
    > My man will be with you directly.  
-   > I thought that my brother had. (Two of these.)  
    > You cannot imagine what my week is.  
    > I did not get your letter.  
    > I am saving myself for something bigger.  
-   > I pray for you.  
    > I have asked my wife.  
+   > I pray for you.  
    > I took it to be rhetorical.  
+   > I thought that my brother had.  
+   > I thought that my brother had. (Another hand.)  
    > I should only have been in the way.  
-   > *Twelve lords, twelve hands*
-   > **In red:** We are all so very grateful.
+   > *Twelve lords. It says at the foot of each: we are all so very grateful*
+4. **A choice**
+   *On the table is a clean sheet. Nothing is written at its foot.*  
+   *The hook is empty. There is a loop in your collar.*
+   - **[ Leave the hook empty ]** It is waiting for another coat. *(what the hero does alone)*
+     *You straighten the bed. There was nothing wrong with it.*
+   - **[ Hang up your coat ]** You go on without it until the next guardian is dead.
+     *It looks as if somebody lived here.*
+     at the end: *You go on in your shirt. It is colder than one would think.*
+     afterwards: For one night there was a coat on the hook by the door. He came in to look at it. He did not touch it.
 
 **The end**  
-*The bed is a hand too short. It has a hollow in it, even so.*  
-*By the door is a hook. There is nothing on it.*
+*The bed is a hand too short. It has a hollow in it, even so.*
 
 Given: **The Ribbon** (ring). *Blue once. It has been tied and untied until it is as thin as a hair, and somebody has ironed it.*  
 In the book: *He wrote to them once. It is a short letter, and there is no reproach in it.*
 
-## It Was Built for Twelve
+## I Know What This Is
 
 `l_rota` · Captain Roderick Vane · Herrington Hollow · needs done l_tuesday; after l_box
 
@@ -748,56 +873,86 @@ In the book: *He wrote to them once. It is a short letter, and there is no repro
 **Captain Roderick Vane:** Twelve chains. Twelve hands. And in the middle, one man.  
 **Captain Roderick Vane:** I know what this is.  
 **YOU:** It is a prison.  
-**Captain Roderick Vane:** That is not a prison. That is a duty roster.  
-**Captain Roderick Vane:** Somebody has filled in the first line, and gone home.
+**Captain Roderick Vane:** It is not a prison. It is a duty roster.  
+**Captain Roderick Vane:** Twelve were to take turns. The first one went on, and the rest went home.
 
-**[ Fill in the rest. ]** or [ Say that again. ]
+**[ Say that again ]** or [ Give me a moment ]
 
-1. **Go and see**: Ask the smith for an hour
-   **Homunculus the Proud:** A hundred floors? With Gertrude?  
-   **Homunculus the Proud:** She has been up worse. No. She has not.  
-   **Homunculus the Proud:** Put me down for the nights. She can come. She is iron.
-2. **Stay**: Go over the tablecloth with him (32 seconds)
+1. **Stay**: Go over the tablecloth with him (26 seconds)
    **Captain Roderick Vane:** Look. Here they listen at a well. Here they answer when it knocks.  
-   **Captain Roderick Vane:** Here they ring. Here they lay a table, and let it down on a rope.  
-   **Captain Roderick Vane:** Here they stamp. I took it all for bad habits.  
+   **Captain Roderick Vane:** Here they ring. Here they stamp. I took it all for bad habits.  
    *He puts a crumb on every town. It makes a ring.*  
-   **Captain Roderick Vane:** They never stopped. They have only forgotten what it was for.
-3. **Go and see**: The King is waiting to be asked
-   **Edric:** We have never been on a list. One has people for that.  
-   **YOU:** One has.  
-   **Edric:** Quite. The hour before it gets light. One is awake.  
-   **Edric:** Is there a chair? No. Of course not. One will stand.
+   **Captain Roderick Vane:** They never stopped. They have only forgotten what it was for.  
+   **Captain Roderick Vane:** Show me these lamps of yours. I must run round a thing to understand it.
+2. **Twelve lamps**: Keep all twelve lamps alight: {lit} of 12
+   *(setting out)* **npc_upgrade,Nights. With Gertrude:** It cannot be done. I can see that from here. Go on.
+   *(arrived)* *Twelve. You stand in the middle, and your hands are empty.*
 
 **The end** (back with Captain Roderick Vane)  
-**Captain Roderick Vane:** It comes out. Every hour of every day, but for the one.  
+**Captain Roderick Vane:** A hundred names. The first of them is only a stroke.  
+**Captain Roderick Vane:** It comes out. Every hour of every day has somebody in it. But for one.  
 *He looks at the empty row for a while. Then he rolls up the cloth.*  
 **Captain Roderick Vane:** We shall have to manage.
 
 Given: **A Pencil, Sharpened Both Ends** (offhand). *He has had it since the keep. It was to have been for the names of the relief.*  
-On the tablecloth: "Nights. With Gertrude." (Homunculus the Proud)  
+On the tablecloth: "Nights. With Gertrude. If I drop her she goes through all hundred floors." (Homunculus the Proud)  
 On the tablecloth: "...I have held... for two hundred years... an hour... is nothing..." (Varrow the Rimebound)  
 On the tablecloth: "The hour before it gets light. One is awake." (Edric)  
 On the tablecloth: "after my tea. pleaSe. PIP." (Pip)  
-In the book: *A captain who once held a keep for four days, waiting for somebody to come, has found out how one does it. One asks.*
+In the book: *A captain who once held a keep for four days, waiting for somebody to come, has found out how it is done. You ask.*
+
+## Nothing to Wear
+
+`l_sleeve` · Lisandra (Mends coats) · Bellmourn · needs done l_rota, l_coat; after l_box
+
+<sub>A woman who unpicks a sleeve every Friday reads the letter that was kept from her, and says what she has done.  Leaves: one is asked to forgive somebody, and does it by asking about a sleeve. True: she has mended every one of us and sent us up, hoping that we would sit down.  Believed: she is only waiting.</sub>
+
+**Lisandra:** You have been in his room. It is all over your sleeve.  
+**Lisandra:** Was the bed made?  
+**YOU:** Yes.  
+**Lisandra:** It would be. And did he ever ask for anything?
+
+**[ Give her the letter ]** or [ Not that I saw ]
+
+1. **Hand over**: Give her the one without an answer (the one from the bottom)
+   *She reads it standing. She has to hold it a long way off.*  
+   **Lisandra:** The ninth week. They told me that he was quite well.  
+   **Lisandra:** I was free on Thursdays. I was free on all of them.
+2. **Stay**: Stand still while she does the sleeve (26 seconds)
+   **Lisandra:** You asked me what the altars are for.  
+   **Lisandra:** He needs somebody who says the words. I have mended every one of you.  
+   **Lisandra:** I did the cuffs, and I said nothing.  
+   **Lisandra:** I thought: let this one sit down. Then mine can come home.  
+   *The needle has stopped.*  
+   **YOU:** Is it done?  
+   **Lisandra:** It has been done for years. I unpick it on Fridays.
+
+**The end**  
+**Lisandra:** A hundred floors. And I have nothing to wear.  
+*She looks at the empty row for a while. She writes nothing in it.*
+
+Given: **A Thousand Years of Fridays** (ring). *A thimble, worn through at the tip. She will not be wanting it this Friday.*  
+From now on: I have had a thousand years to find a word for him. Late.  
+In the book: *The hook on the seamstress's door is empty. For the first time the coat has two sleeves.*
 
 ## I Can Do an Hour
 
-`l_stair` · Averil Stroud (Stands in the way) · The Last Stair · needs done l_rota; after l_hour
+`l_stair` · Averil Stroud (Stands in the way) · The Last Stair · needs done l_rota; after l_hour, l_sleeve
 
 <sub>For the third time somebody stands in the way, and this time she has a hundred floors behind her.  Leaves: one breathes out. A duel that need not be fought. True: nobody has ever told her that one need not sit.  Believed: either she falls, or you sit down.</sub>
 
 **Averil Stroud:** That is far enough.  
-**Averil Stroud:** Eleven came before you. I turned them round. They are sitting by a fire.  
-**Averil Stroud:** You will sit down up there. You are the kind that does.  
+**Averil Stroud:** Nineteen came before you. Eleven I turned round. They sit by a fire.  
+**Averil Stroud:** Eight would not turn round. I have dug all eight myself.  
 **Averil Stroud:** Draw, or go home. I would so much rather that you went home.
 
-**[ I have brought something. ]** or [ Not yet. ]
+**[ I have brought something ]** or [ Not yet ]
 
 1. **A choice**
    - **[ Hold out the tablecloth ]** It is only a list. It has crumbs on it. *(what the hero does alone)*
      *She reads it the way one reads a letter from home.*  
-     **Averil Stroud:** These are names.  
+     *Her finger has stopped at a row. While the dew is down, it says.* *(only with h_roses)*  
+     **Averil Stroud:** That is my sister. *(only with h_roses)*  
      **YOU:** Nobody sits. Everybody does an hour.  
      *She reads it again, from the top. Her sword is pointing at the floor.*  
      **Averil Stroud:** I sat for one hour.  
@@ -808,11 +963,13 @@ In the book: *A captain who once held a keep for four days, waiting for somebody
          *(if you win)* **Averil Stroud:** You have dropped something.  
          *It is the tablecloth. She reads it, sitting on the stair.*  
          **Averil Stroud:** Why did you not say so?  
-         **Averil Stroud:** I can do an hour.
+         **Averil Stroud:** Half an hour is what I can do now. It is the wrist.
          *(if you lose)* **Averil Stroud:** Stay down. Please. This once.  
          *Something has fallen out of your coat. She picks it up, and reads it.*  
          **Averil Stroud:** Why did you not say so?  
          **Averil Stroud:** I can do an hour.
+     afterwards: Averil Stroud stood in the way of twenty people in forty years. The last of them hurt her before showing her a list.
+     on the tablecloth: "Half an hour. With the other hand."
 
 **The end**  
 *She cuts the briar back, once, and gives you what was on it.*  
@@ -821,29 +978,45 @@ In the book: *A captain who once held a keep for four days, waiting for somebody
 Given: **The Way Up** (weapon). *Hers. She has stood on every stair in the world with it, facing down. She says that you may as well have it facing the other way.*  
 On the tablecloth: "An hour. I know how long it is."  
 From now on: Go on up. I shall be on the third chain from the left.  
-In the book: *Averil Stroud stood in the way of twelve people in forty years, and let the last one by.*
+In the book: *Averil Stroud stood in the way of twenty people in forty years, and let the last one by.*
 
 ## Let It Be Me
 
 `l_end` · Captain Roderick Vane · The Last Stair · needs done l_stair
 
-<sub>An old captain has climbed a hundred floors to say a sentence that nobody ever said to him.  Leaves: this is it. The end begins. True and believed are the same thing now.</sub>
+<sub>An old captain has climbed a hundred floors to say a sentence that nobody ever said to him, and a chair has been kept warm.  Leaves: this is it. The end begins. True: the chair cannot have you; a boy has seen to that, and it is in writing.  Believed: one may get up again.</sub>
 
-**Captain Roderick Vane:** A hundred floors. I counted. It is something to do.  
-**Captain Roderick Vane:** The others are on the chains. They wanted to know about sandwiches.  
-**Captain Roderick Vane:** Somebody has to go in first, and get him out of that chair.  
-**Captain Roderick Vane:** He will ask you to sit down. I am told that he asks very nicely.  
+**Captain Roderick Vane:** A hundred floors. The King was sick off the ninetieth. It has not landed.  
+**Captain Roderick Vane:** Everybody had a letter this morning. One each, on very good paper.  
+**Captain Roderick Vane:** Nobody has opened theirs. They have wrapped the sandwiches in them.  
+**Captain Roderick Vane:** They are at the chains. Somebody has to go in, and get him up.  
 **Captain Roderick Vane:** We shall be right behind you.  
 **Captain Roderick Vane:** I have always wanted to say that to somebody.
 
-**[ I will go in. ]** or [ One more breath. ]
+**[ I will go in ]** or [ One more breath ]
 
-1. **The guardian**: Get Lord Velscour out of the chair (at The Throne Above)
+1. **A choice** (at The Throne Above)
+   **V.:** You will have had a long climb. Sit.  
+   *There is a cushion on it. It has been plumped up for you.*
+   - **[ Hold out the tablecloth ]** It has crumbs on it, and a hundred names. *(what the hero does alone)*
+     **V.:** How charming. You have brought a picnic.  
+     *He has not read it. He has only seen the crumbs.*
+   - **[ Sit down ]** You said that you would.
+     *It is warm. It fits. There is a letter in your hand already.*
+      1. **A letter**: Read the letter in your hand (at The Throne Above)
+         > Dear Sir. My granny coughs all night and can not sleep. Could she stop. I have a button.  
+         > *A button is enclosed*
+         *The pen has begun by itself. It has got as far as: Certainly.*  
+         *You put it down. It takes both hands.*  
+         *Then the chair lets go of you. It has to. It is in writing.*  
+         *Over the door hangs a page in a frame. He reads the charcoal again.*  
+         **V.:** Ah.
+2. **The guardian**: Get Lord Velscour out of the chair (at The Throne Above)
 
 **The end**  
 *It is very quiet. Then, a long way down, somebody unwraps a sandwich.*
 
-Given: **His Good Coat** (chest). *It has hung on a hook for a thousand years, and then on a door in Bellmourn. She has finished the second sleeve. It was too large for him by then. It is about your size.*  
+Given: **The Hook by the Door** (amulet). *It held nothing for a thousand years. Your coat has a loop. It fits.*  
 In the book: *Lord Velscour has been relieved.*
 
 ## Supper
@@ -857,16 +1030,21 @@ In the book: *Lord Velscour has been relieved.*
 **Greta:** It is one room. We shall have to sit on one another.  
 **Greta:** Would you come? It is your house.
 
-**[ I will bring a chair. ]** or [ Give me a moment. ]
+**[ I will bring a chair ]** or [ Give me a moment ]
 
-1. **Find**: The last house on the tanner side
+1. **Carry**: Bring a chair
+   *(setting out)* *It is Tobin's. He says that he stands better.*
+   *(arrived)* *Every door in the street is open. There is nobody in any of them.*
+2. **Find**: The last house on the tanner side
    *The door is open. Somebody has oiled it. Everybody has.*
-2. **Stay**: Sit down to supper (40 seconds)
+3. **Stay**: Sit down to supper (44 seconds)
    **Bess:** The dark one is yours. It always was.  
    **Edric:** Is this taken? One does not mind the floor. One has got used to it.  
+   **Edric:** Somebody is sitting on one. One does not mind. Who is it?  
+   **Ulf:** It is Ulf, Your Majesty. You are very bony.  
    **Pip:** When I am king this can be the castle. It is small.  
-   **Homunculus the Proud:** A paladin does not weep. It is the onions.  
-   **Zahra:** There are no onions.  
+   **Homunculus the Proud:** A paladin does not weep. I am rusting.  
+   **Zahra:** Then rust away from the soup.  
    **Gorm:** Sixty. I have counted twice. It comes out.
 
 **The end**  
@@ -886,21 +1064,19 @@ In the book: *Nobody said that they were sorry. They did the washing-up, all of 
 
 **Captain Roderick Vane:** We hold. A hundred people are not a chair, but we hold.  
 **Captain Roderick Vane:** It leaks a little round the edges. That is what you have out there.  
-**Captain Roderick Vane:** And there is a hole in the week. You know which.  
+**Captain Roderick Vane:** And nobody has Thursday. Nobody ever takes Thursday.  
 **Captain Roderick Vane:** I would, but I am asleep by then. I sleep now. It is delightful.
 
-**[ I will stand it. ]** or [ Not this week. ]
+**[ I will stand it ]** or [ Not this week ]
 
-1. **Hold the place**: Stand the empty hour, and keep the light in (40 seconds)
-   *It is very still. Then, under the floor, something knocks.*  
-   **YOU:** Yes. Somebody is in.  
-   *It does not knock again. It had only wanted to know.*
+1. **Stay**: Stand the empty hour (40 seconds)
+   *It is very still.*
 
 **The end** (back with Captain Roderick Vane)  
 **Captain Roderick Vane:** Quiet night?  
 **YOU:** It knocked once.  
-**Captain Roderick Vane:** It always does. One gets fond of it. No. One does not.  
-**Captain Roderick Vane:** You cannot stand every one of them. I shall think of something.
+**Captain Roderick Vane:** It always does. I have got fond of it. No. I have not.  
+**Captain Roderick Vane:** You cannot stand every Thursday. I shall think of somebody.
 
 Given: **The Empty Hour** (amulet). *An egg timer from the kitchen of the Keep. It runs for exactly as long as one can bear.*  
 From now on: One hole in the whole week. I dream of it. I have dreams now.  
@@ -916,7 +1092,7 @@ In the book: *On the tablecloth there is one row with nothing in it. The captain
 **Captain Roderick Vane:** I only went to see about the kettle.  
 **Captain Roderick Vane:** It is ink. It will not come out.
 
-**[ Let me see. ]** or [ Try salt. ]
+**[ Let me see ]** or [ Try salt ]
 
 1. **Find**: Look at the tablecloth
    *The salt has been moved to one side. It has been moved very politely.*
@@ -940,5 +1116,8 @@ In the book: *It comes out.*
 - **Tam Fallow** (`tam_fallow`), Private soldier. man of eighty in the coat of a boy of eighteen, sleeves far too short, wire cutters on a string; looks at one place in front of the line and at nothing else *Is it over? I only ask. / He was the quick one. I was always the one who fell in.*
 - **A King of the Sand** (`king_ones`), To be the last. a dead king wrapped in linen and gold leaf, one hand held out to let somebody go first *After you. / No, no. I am in no hurry.*
 - **Another** (`king_twos`), To be the last. the same, but blue glass where the other has gold, and the same hand held out *I could not possibly. / One would so hate to be first.*
+- **The Man Carried** (`man_carried`), Has been on it since the thaw. is never put down in this book: a voice from under a blanket on a stretcher; one leg is missing and is said to be on its way *Left foot first. I like to be told. / I am quite comfortable. That is what worries me.*
+- **The Cup Bearer** (`cup_man`), Waits until his lord lies down. a servant of the old kings, brown and dry, bricked into a niche up to the chest, a full cup held out quite straight *I may go home when my lord lies down. / It is not heavy. It is only always there.*
+- **The One at the Window** (`window_angel`), Has not dared to look out. an angel with grey, folded wings and ink on the fingers, standing with the face to a shut window *Is it evening yet? / The small ones were the loudest.*
 - **V.** (`velscour`), Answers everybody. never stands anywhere in this book: he only signs *We shall see. / One moment.*
 

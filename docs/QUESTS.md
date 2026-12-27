@@ -78,24 +78,28 @@ Every step has `do` (what), `at` (where: the id of an area or a town; a list mea
 
 | `do` | What one does | Its own words |
 |---|---|---|
-| `find` | goes to a thing, touches it: picks it up, lights it, opens it, turns it over | `what: 'model'`, `n: 3`, `as: 'take light open read dig break'`, `lines: [one for each]`, `wakes: 'kind:3'` (who gets up when it is touched) |
+| `find` | goes to a thing, touches it: picks it up, lights it, opens it, turns it over | `what: 'model'`, `n: 3`, `as: 'take light open read dig break'`, `lines: [one for each]`, `wakes: 'kind:3'` (who gets up when it is touched); `as: 'blow'`: paper, and the wind has it: it runs away three times |
 | `take` | cuts something out of whoever has it | `what: 'a miller tooth'`, `n: 6`, `of: ['kind']` (left out: anybody), `rate: .5` |
 | `kill` | kills so many | `n`, `of: [kinds]` |
-| `slay` | fights one with a name | `foe: 'kind'`, `name`, `title`, `size: 1.4`, `with: 'kind:3'`, `rise: 'what they say'`, `fall: 'what they say'`, `trait` (section 4) |
-| `meet` | talks to somebody | `who`, `lines` |
+| `slay` | fights one with a name | `foe: 'kind'`, `name`, `title`, `size: 1.4`, `with: 'kind:3'`, `must: 'struck'` (he cannot be beaten: one has to let him land one blow, and it is over), `quick: 20` (the proud goal: within so many seconds), `rise: 'what they say'`, `fall: 'what they say'`, `trait` (section 4) |
+| `meet` | talks to somebody | `who`, `lines`, `shy: true` or `shy: 'what they mutter'` (they see one coming and walk off; one goes after them) |
 | `listen` | stands where they do not see one, and hears two people out | `who: ['a', 'b']`, `lines: [['a', '…'], ['b', '…']]` |
-| `lead` | brings somebody out | `who`, `lines: { up: 'when found', on: ['on the way', …], fear: 'when foes are near', out: 'there' }`, `to: 'gate'` or `'end'` |
-| `hold` | stays with something or somebody while others come | `what` or `who`, `sec: 40`, `of: [kinds]`, `lines: ['at the start', 'in the middle', 'at the end']` |
-| `carry` | carries something through that must stay whole | `what`, `name`, `rule: 'lit'` (blows put it out, any fire lights it again), `'whole'` (it cracks), `'asleep'` (noise wakes it), `lines: { up, hurt, out }` |
+| `lead` | brings somebody out | `who`, `lines: { up: 'when found', on: ['on the way', …], fear: 'when foes are near', out: 'there' }`, `to: 'gate'` or `'end'`; `ahead: true` (they run in front), `trail: 'model'` (every six metres something comes up out of the floor behind them) |
+| `hold` | stays with something or somebody while others come | `what` or `who`, `sec: 40`, `of: [kinds]`, `lines: ['at the start', 'in the middle', 'at the end']`. One foe in three goes for what is held, not for the hero. `quiet: true`: nobody comes. `spare: true`: they come in rows and do not strike, and neither may one (on auto the weapon stays down; whoever hits one has a fight with all of them) |
+| `carry` | carries something through that must stay whole | `what`, `name`, `rule: 'lit'` (blows put it out, any fire lights it again), `'whole'` (it cracks), `'asleep'` (noise wakes it), `lines: { up, hurt: [first blow, second, third], out, broken: [instead of out, after three] }`; `both: true` with `who`: a stretcher, a beam, a bench: two thirds of the pace, set down when somebody comes (`lines.down: [first, second, third]`, `{n}` in the label counts), no rule needed. In a town it goes to the gate, elsewhere to where the guardian fell |
 | `follow` | goes from one sign to the next | `signs: [['model', 'what it tells'], …]` (three to five) |
 | `order` | touches things in the right order | `things: ['model', …]` (three to five, in the right order), `rhyme: 'where the order is told'`, `wrong: 'kind:2'` |
-| `stay` | keeps somebody company, and does nothing | `who`, `sec: 12`, `lines` |
-| `guardian` | fells the guardian of the place | |
+| `stay` | keeps somebody company, and does nothing. 26 seconds at most, unless it is the scene everything waits for | `who` or `what: 'model'`, `sec: 12`, `lines`; `pose: 'lie'` (on one's back); `knock: true` with `answer: [lines]` (two blows from below, felt in the hand; a tap answers) |
+| `guardian` | fells the guardian of the place (if he fell while the step before was being done, that counts) | |
+| `duel` | stands up to somebody who is not to die: it ends when either has had enough, and both ways go on | `who`, `foe: 'kind'`, `size`, `lines: { rise, win: [], lose: [] }`, `limp: true` (every blow that lands takes a tenth of the hero's stride) |
+| `rota` | runs round a ring of lamps that burn a breath | `lamps: 12`, `sec: 42`, `lines: { up, out }` (`{best}`: how many burned at once); `held: true`: after eleven seconds people come and hold them, those on this player's cloth first, then `who: [['id', 'their hour'], …]` |
 | `lair` | goes into a lair and comes out | `lair: 'id'` |
-| `letter` | reads something out | `text`, `hand: 'neat shaky child red'`, `from` |
+| `letter` | reads something out | `text`, `hand: 'neat shaky child red'`, `from`, `back` (in red under it), `own` `coal` `more` (further hands); `quill: true`: the player draws one stroke with a finger, kept for ever; `mine: true`: that stroke stands on this paper |
 | `choose` | decides | `title` (at most 40), `lines` (before), `opts: [{ name, line, say: [lines], flag, steps: [...], pay, end: [lines], hour, book, usual: true }]`, two or three |
 | `wait` | lets time go by: so many places are finished, anywhere | `places: 2`, `then` |
 | `give` | brings what was found to somebody | `who`, `what`, `lines` |
+
+A line may be bound to what the player has done: `{ if: 'flag or quest', who, say }`, or `{ ifnot: … }`. An option may have `pawn: 'chest'`: what the hero wears there stays behind until the next guardian is dead.
 
 What an option of `choose` brings along (steps, end, hour, book) takes the place of the quest's own. **No quest uses the same step twice running**, and no two quests of one place have the same row of steps.
 
@@ -105,7 +109,7 @@ What an option of `choose` brings along (steps, end, hour, book) takes the place
 
 ## 4. Whoever has a name fights by a rule of their own
 
-`trait` of a `slay` step, one of these; no two in one place, and the line that is spoken when they rise tells it: `runs` (flees at half, leaves a trail) · `twin` (two; the one that is left takes over the other's strength) · `debt` (every blow one takes makes the next one of theirs harder, until one hits them back three times) · `lamp` (cannot be hurt outside a light, and carries none) · `choir` (heals while its people sing) · `shell` (armour that breaks off in three pieces) · `grows` (with every body that falls near) · `polite` (always bows before a blow, and then it is a great one) · `hides` (goes down and comes up under whoever stands still) · `tether` (is tied to a thing: break that first).
+`trait` of a `slay` step, one of these; no two in one place, and the line that is spoken when they rise tells it: `runs` (flees at half, leaves a trail, and brings back three others unless struck down to a quarter on the way) · `twin` (two; the one that is left takes over the other's strength) · `debt` (every blow one takes makes the next one of theirs harder, until one has let them land a blow: then it is paid, and they stand there and count) · `lamp` (cannot be hurt outside a light, and it stands somewhere else: one lures them into it) · `choir` (heals while its people sing) · `shell` (armour that breaks off in three pieces) · `grows` (with every body that falls near) · `polite` (always bows before a blow, and then it is a great one) · `hides` (goes down and comes up under whoever stands still) · `loses` (has orders to lose, and is a proud man: his blows stop short, and when nobody hits him he does it himself) · `fumbles` (every few blows his weapon slips away, and he stands there) · `tether` (is tied to a thing: break that first).
 
 ## 5. The proud goal
 

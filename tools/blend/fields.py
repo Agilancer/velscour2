@@ -38,5 +38,5 @@ def chaff():
     """The way they all went: straw trodden flat by many feet, one after another, into pale dust. Nothing in it that one could count when it comes round again."""
     r = np.random.default_rng(8); a = pic('dirt_1'); c = tint(a, (.190, .172, .132), (.392, .352, .250)); h = (a @ LUM) * .5; c, h = strew(c, h, r, 1300, 62, 2.1, (.418, .378, .238), top=.7, k=.6); c, h = strew(c, h, r, 1500, 78, 2.3, (.545, .490, .312), top=1., k=.66); m = (.5 + .5 * np.tanh(blot(14, 26) * .7 + blot(15, 9) * .6))[..., None]; return np.clip(c * (.90 + .16 * m), 0, 1), h
 if __name__ == '__main__':
-    J = dict(stubble=(stubble, .62, .95, (1.03, .99, .86)), furrow=(furrow, 1.15, .86, (.98, 1.012, .92)), chaff=(chaff, .8, .95, (.88, .81, .67))); A = sys.argv[1:] or list(J)      # the last of each: what the moon of this land puts in, taken out beforehand
+    J = dict(stubble=(stubble, .62, .95, (.985, 1.01, .93)), furrow=(furrow, 1.15, .86, (.98, 1.012, .92)), chaff=(chaff, .8, .95, (.84, .835, .74))); A = sys.argv[1:] or list(J)      # the last of each: what the moon of this land puts in, taken out beforehand
     for n in A: f, k, q, w = J[n]; c, h = f(); out(n, np.clip(c * np.array(w), 0, 1), k, q)

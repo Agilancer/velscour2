@@ -15,7 +15,7 @@
 | Weed, bone, candle | under 1,000 | 256 or 512 | .06 MB | |
 
 Lightness of the paint, middle: walls .11 to .40, props .18 to .40. Saturation, middle: under .50. Roughness .48 to .83; stone about .75, wet stone .45, old wood .8, iron .55, gilding .4.
-Every model has two distances (`lods`); trees and houses cast one simple shadow. In a usual fight at `mid`: under 320 thousand triangles and 140 draws, floor and foes included (`perf.js`).
+Every model has two distances (`lods`); trees and houses cast one simple shadow. The aim is under 320 thousand triangles and 140 draws in a usual fight at `mid`; the richest rooms of the later lands lie above it, and `perf.js` fails a land at 700 thousand and 330, floor and foes included.
 
 ## What a land needs before it is called built
 

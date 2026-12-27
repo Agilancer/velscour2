@@ -71,7 +71,7 @@ The game's bodies without a browser: node builds a whole hero, skeleton, weapons
 
 ```text
 The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
-  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [chain=1: each deed straight out of the one before it in the list, without a rest] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed straight out of the one before it in the list, without a rest] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
@@ -209,22 +209,6 @@ The page that is opened by tools/review/icons.js, tools/review/photos.js.
 
 ```text
 Photographs every piece of armour and every weapon for its button: node tools/review/icons.js [things|class,class...]   → assets/ui/items/*.webp (via python for webp)
-```
-
-### `tools/review/judge.js`
-
-```text
-What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
-  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
-Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
-```
-
-### `tools/review/judge.js`
-
-```text
-What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
-  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
-Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
 ```
 
 ### `tools/review/judge.js`
@@ -545,6 +529,7 @@ What the dying let go: does it lie flat on the floor, clear of the body, and nea
   node tools/tests/fallen.mjs [heroes]        up: how much higher one end lies than the other (a lance lies on its guard: .12 of the length); air: from its surface to the body, seen from above (less than nothing: it lies under or in him); far: from its middle to his hips (1.9 m, a long one half its length and a metre)
        jump: the furthest a thing goes in one picture after it is let go, metres (more than .25: something else still moves it)
        head: crown, how steeply it points down (-.3 and less: it is in the earth); face, how steeply the face looks down (-.6 and less: he has none); snap, the fastest turn in one picture, degrees
+       seen: how much of his head the player sees from the game camera (fifty degrees up) when it looks at him from the side of his feet, and on the average of eight sides; under a third from the feet or under a half on the average: the breast arches over it, or a hood lies on it (worst=1 names the worst side too)
 ```
 
 ### `tools/tests/feet.mjs`
@@ -583,8 +568,8 @@ A whole flight through the Sky Lanes, from the mooring tower to the mooring towe
 ### `tools/tests/forearm.mjs`
 
 ```text
-Does his own left arm come out through the painted side of his shield? The skin of the forearm (wrist to elbow, steel and all) against the face of the board, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
-  node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
+Does his own left arm, or a leg of his, come out through the painted side of his shield? The skin of the forearm (wrist to elbow, steel and all) and of both thighs and shins against the face of the board, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
+  node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
 ```
 
 ### `tools/tests/glide.mjs`
@@ -806,6 +791,13 @@ Things that break, in the game itself: a finger breaks what it touches, at once;
 Which steps of the game take too long, and who in them: node tools/tests/spike.js <class> <seconds> <level>     (measure on a machine that does nothing else)
 ```
 
+### `tools/tests/stance.mjs`
+
+```text
+How wide does a hero stand and go? The way between his ankles, across the way he faces and along it, against the length of his leg; where the boots and the knees point; ready to fight and at peace, no browser.
+  node tools/tests/stance.mjs [heroes: all] [v=1: every number, not only the faults]          four seconds a hero. A man in armour walks with 12 to 32 cm between his ankles, runs with 2 to 28, and stands with 26 to 60 across and never more than nine tenths of his leg in all; a boot points out 72 degrees at most and its knee goes with it, 30 beside it at most. The cure: moves: { track } in his own file (treadle() in rig.js), kL kR in his poise
+```
+
 ### `tools/tests/stowed.mjs`
 
 ```text
@@ -825,20 +817,6 @@ What stands about and breaks in the places that are laid by hand (train, ship, s
 ```text
 Plays until the hero has died a few times in one spot, then tells second by second what happens there: who, how far, how much it has left, what the hero does.
   timeout 100 node tools/tests/stuck.js class=ranger seed=11 lvl=12 area=infernal_forge [n=5 deaths] [secs=20]
-```
-
-### `tools/tests/style.mjs`
-
-```text
-node tools/tests/style.mjs          does what is written keep to docs/style? Colours, faces and sizes of the interface, forbidden words, dead links between the papers, files too large for a phone.
-Faults make it fail; "known" are old sins with a place in this list: take one out when it is mended, never add one to get through.
-```
-
-### `tools/tests/style.mjs`
-
-```text
-node tools/tests/style.mjs          does what is written keep to docs/style? Colours, faces and sizes of the interface, forbidden words, dead links between the papers, files too large for a phone.
-Faults make it fail; "known" are old sins with a place in this list: take one out when it is mended, never add one to get through.
 ```
 
 ### `tools/tests/style.mjs`
@@ -1818,9 +1796,9 @@ Free recordings (.glb with the Unreal mannequin's bones: Mesh2Motion and the lik
 
 Three steps. 1. In Blender (tried with 5.2), with the add-on Rokoko Studio Live switched on and signed in to; from its Python console or an MCP:
     import runpy; runpy.run_path('<repo>/tools/motion/rokoko.py', init_globals=dict(HERO='<repo>/assets/models/paladin_pilgrim.glb', CLIPS={'slash_a': '<folder>/sword-regular-a.glb', 'death_thrown': '<folder>/hit-knockback.glb'}, OUT='<folder>/raw'))
-   It works in a scene of its own ("Rokoko") and touches nothing else; seven seconds a clip. The names left of the colon become the names in the set: begin them with attack, slash, block, impact or death, fit.py goes by that.
-2. Outside:  python3 tools/motion/rokoko.py <folder>/raw <folder>/plain     the same fifteen turns as read.py makes, as Paladin_Pack__<name>.npz
-3. As ever:  fit.py paladin <folder>/plain <folder>/fit ; rename the files to Rokoko_Pack__<name>.npz ; pack.py <folder>/fit
+   It works in a scene of its own ("Rokoko") and touches nothing else; one to seven seconds a clip. The names left of the colon become the names in the set: begin them with attack, slash, block, impact or death, fit.py goes by that.
+2. Outside:  python3 tools/motion/rokoko.py <folder>/raw <folder>/plain [hero] [mirror=name,name]     the same fifteen turns as read.py makes, as <Hero>_Pack__<name>.npz; mirror: left for right
+3. As ever:  fit.py <hero> <folder>/plain <folder>/fit ; pack.py <folder>/fit     every hero has a set of his own named after him without the strokes (boomerangknight/attack-pitch); only the Paladin's free ones are renamed to Rokoko_Pack__<name>.npz first, for the set `paladin` is taken by older recordings
 
 What had to be found out: Rokoko's Auto Scaling goes by the height of the hips and sinks him by twelve centimetres: off; we scale by the length of the legs. The mannequin rests with its arms out, he with his arms down: it is given his rest first, else both
 shoulders are wrong. Its pelvis hangs under a root that travels: taken off, else he goes twice as far. And whatever Rokoko says of the feet: his own soles, read off his mesh, are lifted out of the floor, leg by leg, bones as long as they are.
@@ -1837,7 +1815,7 @@ What a recorded moment is in the words of a hero's own file (src/anim/own/<class
 
 ```text
 The shield makes way for the weapon. Whoever strikes with a mace in one hand and a door of a shield on the other arm swings the shield aside before the mace comes through: here it is worked out for every deed how far, out and up, and when: the least turn of the shield arm that leaves the haft a free way, begun early and never quicker than an arm.
-  node tools/motion/ward.mjs <hero> [only=swing1,pray] [rounds=3]        writes src/anim/own/<hero>_ward.js; the hero's own file hangs it on its deeds with warded() (kit.js) and says moves: { ward: true }. Work it out anew after every change of a deed; tools/tests/door.mjs is the test.
+  node tools/motion/ward.mjs <hero> [only=swing1,pray] [rounds=3] [jobs=4: so many deeds at once]        writes src/anim/own/<hero>_ward.js; the hero's own file hangs it on its deeds with warded() (kit.js) and says moves: { ward: true }. Work it out anew after every change of a deed; tools/tests/door.mjs is the test.
 ```
 
 ## Making: the tree (`tools/tree`)
@@ -1965,5 +1943,6 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/wear.py`
 - `tools/rig/glb.py`
 - `tools/rig/glove.py`
+- `tools/rig/hold.py`
 - `tools/rig/mannequin.py`
 - `tools/rig/rerig.py`

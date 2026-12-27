@@ -44,7 +44,8 @@ node tools/tests/poses.mjs                        # every hero stands on one leg
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
 node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>
-node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # his arm lies behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
+node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # his arm and knees lie behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
+node tools/tests/stance.mjs                       # does he stand, walk and run as wide as a man does, each knee over its boot? The cure: moves.track in his file
 node tools/tests/landed.mjs paladin               # whoever has struck stands: no boot hangs in the air after a blow; deed=great: soles, weapon and hips over the floor, in cm
 node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads

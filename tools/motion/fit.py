@@ -14,7 +14,7 @@ CLIPS changes any of these for single recordings: the first line that fits count
 import numpy as np, sys, os, glob, re
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../rig')); import glb
 MAN = dict(shoulder=.152, arm=.278, fore=.283)                                            # the mannequin of the packs, in metres
-HERO = dict(
+HERO = dict(                                                                              # who is not in it gets own()
   paladin=dict(pack='Paladin', body='paladin_pilgrim paladin_dawnguard paladin_cathedral paladin_seraph paladin_blacksun', std=dict(back=(7, .45), gaze=13, carry=.12, lift=.5, follow=.5), clips=[
     # at peace, hands free, what he carries stowed on hip and back: out of other packs (rest, rest2, stroll.., jog, overback..)
     (r'^rest', dict(back=(2, .3), gaze=2, carry=0, lift=.6, clear=(.37, .37))),
@@ -32,6 +32,11 @@ HERO = dict(
     (r'^(idle|turn)', dict(back=(3, .35), gaze=9, carry=.14, lift=.6)),
     (r'^(attack|slash)', dict(back=(7, .35), gaze=8, carry=.08, lift=.45)),
   ]))
+
+def own(hero):
+    """Everybody else: free recordings only (rokoko.py), measured against all his suits. No shield to be lowered; a recording that falls, rolls, sits or flies is left as it is."""
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/models'); B = [f[:-4] for f in sorted(os.listdir(d)) if re.fullmatch(hero + r'_[a-z]+\.glb', f)]
+    return dict(pack=hero.title(), body=' '.join(B), std=dict(back=(10, .5), gaze=12, carry=0, lift=.4, follow=.5), clips=[(r'death|roll|flip|slide|sit|lifted|rise|stoop|somersault|leap|pounce|land|fours|mend', dict(back=(90, 1), gaze=90, lift=0)), (r'impact', dict(back=(16, .6), gaze=26)), (r'^(attack|slash)', dict(back=(9, .4), gaze=10, lift=.45))])
 
 def qn(q): return q / np.linalg.norm(q, axis=-1, keepdims=True)
 def rot(q, v): v = np.broadcast_to(v, q.shape[:-1] + (3,)); x = np.cross(q[..., :3], v) * 2; return v + q[..., 3:] * x + np.cross(q[..., :3], x)
@@ -87,6 +92,6 @@ def fit(z, H, o):
     return dict(q=q.astype('f4'), p=p.astype('f4'), k=z['k'], rest=z['rest'], fps=z['fps']), far, float(up.mean())
 
 if __name__ == '__main__':
-    hero, src, out = sys.argv[1:4]; T = HERO[hero]; os.makedirs(out, exist_ok=True); H = np.mean([body(b) for b in T['body'].split()], 0); print(f"{hero}: shoulders {H[0]:.3f} from the middle (the mannequin {MAN['shoulder']}), arm {H[1]:.3f} + {H[2]:.3f} (the mannequin {MAN['arm']} + {MAN['fore']})")
+    hero, src, out = sys.argv[1:4]; T = HERO.get(hero) or own(hero); os.makedirs(out, exist_ok=True); H = np.mean([body(b) for b in T['body'].split()], 0); print(f"{hero}: shoulders {H[0]:.3f} from the middle (the mannequin {MAN['shoulder']}), arm {H[1]:.3f} + {H[2]:.3f} (the mannequin {MAN['arm']} + {MAN['fore']})")
     for f in sorted(glob.glob(f"{src}/{T['pack']}_Pack__*.npz")):
         n = os.path.basename(f)[:-4].split('__', 1)[1]; n = re.sub(r'^sword_and_shield_', '', n); o = dict(T['std']); o.update(next((c for r, c in T['clips'] if re.search(r, n)), {})); z, far, up = fit(np.load(f), H, o); np.savez_compressed(f'{out}/{os.path.basename(f)}', **z); print(f'  {n:24} hands moved by up to {far[0] * 100:.0f} (shield) and {far[1] * 100:.0f} cm, hips raised {up * 100:.0f}% of a leg')

@@ -2,9 +2,9 @@
 
 Three steps. 1. In Blender (tried with 5.2), with the add-on Rokoko Studio Live switched on and signed in to; from its Python console or an MCP:
     import runpy; runpy.run_path('<repo>/tools/motion/rokoko.py', init_globals=dict(HERO='<repo>/assets/models/paladin_pilgrim.glb', CLIPS={'slash_a': '<folder>/sword-regular-a.glb', 'death_thrown': '<folder>/hit-knockback.glb'}, OUT='<folder>/raw'))
-   It works in a scene of its own ("Rokoko") and touches nothing else; seven seconds a clip. The names left of the colon become the names in the set: begin them with attack, slash, block, impact or death, fit.py goes by that.
-2. Outside:  python3 tools/motion/rokoko.py <folder>/raw <folder>/plain     the same fifteen turns as read.py makes, as Paladin_Pack__<name>.npz
-3. As ever:  fit.py paladin <folder>/plain <folder>/fit ; rename the files to Rokoko_Pack__<name>.npz ; pack.py <folder>/fit
+   It works in a scene of its own ("Rokoko") and touches nothing else; one to seven seconds a clip. The names left of the colon become the names in the set: begin them with attack, slash, block, impact or death, fit.py goes by that.
+2. Outside:  python3 tools/motion/rokoko.py <folder>/raw <folder>/plain [hero] [mirror=name,name]     the same fifteen turns as read.py makes, as <Hero>_Pack__<name>.npz; mirror: left for right
+3. As ever:  fit.py <hero> <folder>/plain <folder>/fit ; pack.py <folder>/fit     every hero has a set of his own named after him without the strokes (boomerangknight/attack-pitch); only the Paladin's free ones are renamed to Rokoko_Pack__<name>.npz first, for the set `paladin` is taken by older recordings
 
 What had to be found out: Rokoko's Auto Scaling goes by the height of the hips and sinks him by twelve centimetres: off; we scale by the length of the legs. The mannequin rests with its arms out, he with his arms down: it is given his rest first, else both
 shoulders are wrong. Its pelvis hangs under a root that travels: taken off, else he goes twice as far. And whatever Rokoko says of the feet: his own soles, read off his mesh, are lifted out of the floor, leg by leg, bones as long as they are."""
@@ -28,7 +28,10 @@ def one(T, sc, vl, OV, clip, path, out):
     t0 = time.time(); keep = set(bpy.data.objects)
     with bpy.context.temp_override(**OV):
         bpy.ops.import_scene.gltf(filepath=path, disable_bone_shape=True)
-        A = next(o for o in bpy.data.objects if o not in keep and o.type == 'ARMATURE'); act = A.animation_data.action or A.animation_data.nla_tracks[0].strips[0].action
+        A = next(o for o in bpy.data.objects if o not in keep and o.type == 'ARMATURE')
+        for b in A.data.bones:                                                                                                # one pack says Head, the others head: Rokoko knows a bone only by the letter
+            if b.name not in MAP and b.name.lower() in MAP: b.name = b.name.lower()
+        act = A.animation_data.action or A.animation_data.nla_tracks[0].strips[0].action
         for t in list(A.animation_data.nla_tracks): A.animation_data.nla_tracks.remove(t)
         A.animation_data.action = act
         if act.slots and not A.animation_data.action_slot: A.animation_data.action_slot = act.slots[0]
@@ -137,6 +140,8 @@ def mul(a,b): return np.concatenate([a[...,3:]*b[...,:3]+b[...,3:]*a[...,:3]+np.
 def rot(q,v): v=np.broadcast_to(v,q.shape[:-1]+(3,)); x=np.cross(q[...,:3],v)*2; return v+q[...,3:]*x+np.cross(q[...,:3],x)
 inv=lambda q:q*np.array([-1,-1,-1,1.])
 def frame(y,z=(0,0,1.)): y=y/np.linalg.norm(y); z=np.array(z)-y*np.dot(y,z); z/=np.linalg.norm(z); return mat2q(np.stack([np.cross(y,z),y,z],1))
+MIR=[0,1,2,3,4,6,5,8,7,10,9,12,11,14,13]
+def mirror(z): return dict(q=z['q'][:,MIR]*np.array([1,-1,-1,1]),p=z['p'][:,[0,2,1]]*np.array([-1,1,1]),k=z['k'][:,[1,0]]*np.array([-1,1,1]))
 def save(path,z): np.savez_compressed(path,q=z['q'].astype('f4'),p=z['p'].astype('f4'),k=z['k'].astype('f4'),rest=REST.astype('f4'),fps=np.float32(30))
 def mat2q(m):
     m=np.asarray(m,float); u,_,v=np.linalg.svd(m); m=u@v; w=np.sqrt(max(0,1+m[0,0]+m[1,1]+m[2,2]))/2
@@ -159,8 +164,8 @@ def convert(R,W,m,ground=True):
 PAL = dict(hips='hips', spine='spine', chest='chest', neck='neck', head='head', clav='clav*', arm='arm*', fore='fore*', hand='hand*', mid='fing*', thigh='thigh*', shin='shin*', foot='foot*', sides='LR')
 
 if __name__ == '__main__' and not bpy:
-    src, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
+    src, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True); more = sys.argv[3:]; who = next((a for a in more if '=' not in a), 'paladin').title(); turned = next((a[7:].split(',') for a in more if a.startswith('mirror=')), [])
     for f in sorted(os.listdir(src)):
         if not f.endswith('.npz'): continue
-        d = np.load(f'{src}/{f}'); nm = [str(x) for x in d['names']]; z = convert({n: (d['rest_q'][i], d['rest_p'][i]) for i, n in enumerate(nm)}, {n: (d['rot'][:, i], d['pos'][:, i]) for i, n in enumerate(nm)}, PAL, False); save(f'{out}/Paladin_Pack__{f}', z); print(f"{f[:-4]:16} {len(z['p']) / 30:.2f} s")
+        d = np.load(f'{src}/{f}'); nm = [str(x) for x in d['names']]; z = convert({n: (d['rest_q'][i], d['rest_p'][i]) for i, n in enumerate(nm)}, {n: (d['rot'][:, i], d['pos'][:, i]) for i, n in enumerate(nm)}, PAL, False); z = mirror(z) if f[:-4] in turned else z; save(f'{out}/{who}_Pack__{f}', z); print(f"{f[:-4]:16} {len(z['p']) / 30:.2f} s{'  left for right' if f[:-4] in turned else ''}")
 elif bpy and 'CLIPS' in globals(): blender(HERO, CLIPS, OUT)

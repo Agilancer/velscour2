@@ -84,14 +84,18 @@ The owner asked for free recordings that fit him, asked for Rokoko Studio in Ble
 
 ## Round 13: three times 8, approved
 
-No must. What they would still like, worst first; all of it is written out with its cure in their files:
+No must. What they still wished for was taken up at the owner's word ("Yes, cure them") before round 14:
 
-- **The left knee goes through the shield**: Holy Freeze Aura, the prayer, the run (10 cm at every stride), `dash`; 14 of 89 deeds by the designer's own count. `forearm.mjs` asks the arm only, `lean` too.
-- **The dead man has no head** from the front and from above: the breast arches over it (`die`, `die2`).
-- **Between two plain blows he goes all the way home**, so the shield opens and shuts like a door. Leave the last one early when the next is due.
-- Holy Bolt, Heaven's Fury and Fist of the Heavens end in one picture. `hurt4` is `raise` from the belt up.
-- `stow`: the mace goes through the left thigh for two pictures. Nobody sees it from above; `inside.mjs` does not judge putting away.
-- The walk drops by 9 cm on the right boot and 3 to 6 on the left. Torn lining between the legs in `swing7`, `swing4`. Slivers of floor at the left hip. The first Crusader's Charge runs on for a moment after he has arrived.
+| Wish | Done |
+|---|---|
+| the left knee goes through the shield (run, prayer, Holy Freeze Aura; 16 of 89 deeds) | the board asks the legs too (`passes()` in `arms.js`) and turns forward about the fist; `forearm.mjs` counts legs: 0 of 89 |
+| **his legs** (the owner, in the same hour: "Make sure his leg width/stance looks right") | he had stood 62 cm wide and walked on two rails. `moves.track` draws the boots in: stand 35 cm across, walk 19, run 16; knees over boots; `stance.mjs` watches it |
+| the dead man has no head from above | what lies under his skull holds it up (`pillow`), the arms fall away from it; `fallen.mjs` says how much of the head is seen: 52 and 59 of 100 from the feet, 79 and 83 all round |
+| between two plain blows the shield opens and shuts like a door | it stays open while the next blow is due (`swing3`) |
+| Holy Bolt, Heaven's Fury, Fist of the Heavens end in one picture; `hurt4` is `raise` | three endings; the hurt has a body of its own |
+| `stow`: the mace through the left thigh | the way to the hip goes round it |
+| the walk drops 9 cm on the right boot | `moves.sink`: 5 and 5 |
+| Crusader's Charge runs on after he has arrived | the last step is the ram |
 
 **What rounds 12 and 13 taught.** The arm in the shield came with a cure, the straps across the forearm, and a dozen tests went on saying 0: every new rule needs a test for what it may break. And the sheets lied once: `judge.js` put a suit on him without hanging the weapons anew, and the shield was half under a coat. It dresses him as the game does now.
 

@@ -162,7 +162,7 @@ The critics of round 8 found no broken wrist on forty hands, and five faults in 
 - [ ] As a black shape at the size of a phone: who is it, where does he look, what does he hold?
 - [ ] `poses.mjs` without a `!`.
 - [ ] Both hands enlarged: fist, wrist, forearm one line; the haft inside the fist.
-- [ ] Feet: both on the floor, toes a little out, knees over toes; `feet.mjs` without a `!`.
+- [ ] Feet: both on the floor, toes a little out, knees over toes; `feet.mjs` without a `!`; as wide as a man stands (26 to 60 cm across, `stance.mjs`), looked at bare, without what he carries (`bare=1`).
 - [ ] `home.mjs` without a `!`: nothing snaps into the stand after a blow.
 - [ ] From behind, with every arm where the pose puts it: no black under it.
 - [ ] What is held: right way up? A finger to be seen round it? Whose double is it at the size of a phone?

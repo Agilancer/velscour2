@@ -211,5 +211,5 @@ export class Ramparts {
   shut(q) { this.iron.position.y = (1 - q) * 4.5; }
   /** Broken in: each leaf in two, thrown into the yard. t: seconds since. */
   burst(t) { const e = Math.min(1, t / .55), k = e * e; for (const L of this.leaves) { L.p.rotation.set(0, 0, 0); const s = L.s; L.low.position.set(s * -.15 * k, .06 * k, 1.1 * k); L.low.rotation.set(1.45 * k, .5 * s * k, 0); L.high.position.set(s * -.5 * k, -1.95 * k + Math.sin(e * 3.1) * .4, 2.9 * e); L.high.rotation.set(1.62 * k, -.8 * s * k, .06 * s); } }
-  dispose() { this.st.S.remove(this.S); for (const j of this.junk) j.dispose(); for (const m of this.mats) m.dispose(); }
+  dispose() { this.bk?.dispose(); this.st.S.remove(this.S); for (const j of this.junk) j.dispose(); for (const m of this.mats) m.dispose(); }
 }

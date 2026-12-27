@@ -11,6 +11,8 @@ export function act(mo, at, ev, o = {}) {
 }
 export const hit = (t, w = .12) => [[D(Math.max(.02, t - w)), 'whoosh'], [t, 'hit']], cast = (t, w = .1, n = 'cast') => [[D(Math.max(.02, t - w)), 'whoosh'], [t, n]];
 
+/** Up to this second the recording has these limbs, and hands them over on the way to the next key that names them. rec(.4, 'L', 'R'): both arms, shield and weapon hand with them. */
+export const rec = (t, ...of) => [t, Object.fromEntries(of.flatMap((k) => ({ L: ['aL', 'fL', 'sh'], R: ['aR', 'fR', 'hR'] }[k] || [k])).map((k) => [k, null]))];
 export const O3 = [0, 0, 0], ARMS = ['aL', 'fL', 'hL', 'aR', 'fR', 'hR'], LIMB = /^([afh][LR]|arms|fores|hands)$/;
 /** Where an arm points when it was written for a straight back and the back is bent forward by p degrees. */
 export const tip = (p, v) => { const a = p * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [v[0], v[1] * c + v[2] * s, v[2] * c - v[1] * s]; };
@@ -24,5 +26,7 @@ export const whirl = (mo, a, h, b, rate, back, o = {}) => { const at = Math.roun
 export const HOOK = { fingR: [0, 0, 62], tipR: [0, 0, 74] }, OPEN = { fingR: [0, 0, 6], tipR: [0, 0, 6] };
 /** A clip whose poses are worked out the first time somebody plays it: the game loads twenty heroes and plays one. */
 export const late = (c, keys) => { let K; return Object.defineProperty(c, 'keys', { enumerable: true, configurable: true, get: () => (K ||= keys()) }); };
+/** Hangs on every deed how its shield makes way for the weapon (W: <class>_ward.js, written by tools/motion/ward.mjs; a skill with several variants: name, name 2, name 3; the signs: sign signature, sign great). */
+export const warded = (H, W) => { const on = (c, n) => { if (c && W[n]) c.ward = W[n]; }; for (const k in H.clips) on(H.clips[k], k); for (const k in H.skills) [H.skills[k]].flat().forEach((c, i) => on(c, i ? `${k} ${i + 1}` : k)); for (const k in H.signs) on(H.signs[k], 'sign ' + k); return H; };
 /** How somebody stands when nothing happens (docs/style/posing.md): A for a while, then the weight goes over to B (only what changes), rests there and comes back; T seconds the round. Trunk, head, feet: so much MORE than the stance has; arms: where they point. */
 export const poise = (T, A, B = {}, heel, back) => { const Z = { ...A, ...B }, own = { root: -.05, hips: -.05, kL: -.05, kR: -.05, neck: .035, head: .05 }; return { dur: T, heel, back, keys: Object.keys(Z).flatMap((c) => { const s = own[c] || 0, a = { [c]: A[c] || [0, 0, 0] }, z = { [c]: Z[c] }; return [[0, a], [D(T * (.40 + s)), a], [D(T * (.56 + s)), z], [D(T * (.84 + s)), z], [D(T * Math.min(1, .98 + s)), a], [T, a]]; }).sort((x, y) => x[0] - y[0]) }; };

@@ -54,6 +54,8 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "Please make a **paper doll and view the player model** when in the inventory/equip screen. Make it look like a **diablo style game** and make it look nice. The UI still needs some work. **Make it much more logical and do some research before updating it.**" (The hero stands lit in the middle, every slot lies where the thing is worn. What was read and what follows from it: [`style/interface.md`](style/interface.md).)
 - "And have **the game start in Herrington Hollow**! Make the **character select screen look nicer** and make sure **the logo isn't going over the player model** in portrait mode." (A new hero wakes in the town; the name of the game never touches a head at any size.)
 - "And **Homunculus is an African American man**. Look at him in bm, Velscour, and Vesperwrithe." "Make sure he has the same **pink scarf**." "You can take him directly from bm with **all his animations and his smithing station** if you want." (The smith of Herrington Hollow is the man from bm, whole: his face, his beard, his scarf, his yard and his day's work.)
+- "**Completely start fresh with his animations** and use the attached animations for him" (the Paladin; the pack is *Pro Sword and Shield*). "**Modify his rigging if need to and make sure the animations fit his body**." "Show me **before and after** of the animations in the animation viewer. Use the critics feedback to **iterate until they approve**." "Make sure he looks **10/10 award winning game amazing**", and "take notes as you'll probably need to do similar things when applied to the other characters." (Done on 27 December 2026: he moves afresh and all three critics approved him in round 13. The same day, asked for free recordings that fit him: "**Utilize Rokoko Studio** within blender", and "use the critics for approval for everything, then show me the comparison to the original model": eight moves came in that way. How it is done, for him and for the next heroes: [`briefs/paladin_state.md`](briefs/paladin_state.md); the viewer is `tools/review/compare.mjs`.)
+- "Make sure when he's not in combat, he's **stowing his weapon on his hip and his shield on his back**." (Said of the Paladin; he is the first who does it. The rule for every fighter: [`style/gear.md`](style/gear.md), "Stowed". A weapon in the hand means that somebody is about to be struck.)
 - "**Start building out all the procedurally generated levels/areas** as laid out for the rest of the game. **Use blender MCP to create any assets** you might need. Try to make **each area look unique and have it's own feel**. Push PR and merge as each area is completed. Show me pictures of the areas before you merge them too, but don't wait for me. Be sure to use the critics lined out in the guides." (One area, one folder, one pull request; pictures go out before it is merged, nobody waits for an answer.)
 - "**Create brand new and unique enemies for these areas as well!** Make sure to create **lots of enemies** to populate all the new areas." (At least seven kinds and a guardian for each place, no recolours, no borrowed bodies.) "**Use more sub agents**." (Lands are built side by side, a helper and a worktree each.)
 
@@ -224,6 +226,7 @@ The look has a name: **Grim Nocturne**. A church at three in the morning, after 
 - Every blow: wind up, whip through, **stop on contact**, recover. The stop (`hitstop`) is what makes it hurt.
 - Classes are told apart by gait with the lights off: the Barbarian leads with the chest, the Rogue with the knees, the Necromancer does not hurry.
 - Cloth, hair, chains, bells and hanging meat always follow late.
+- **At peace the weapon is stowed, in a fight it is in the hand.** The mace on the hip, the shield on the back; drawn when an enemy is near, and drawing never holds up a blow ([`style/gear.md`](style/gear.md)). The Paladin first.
 - Foes move wrong: a joint too many, a head that arrives after the body, a pause where a person would not pause. Each in its own way.
 
 **Numbers to begin from.** A light blow .38 to .55 s, a heavy one .7 to .95 s; the hit between .12 and .42 s; anticipation a third, whip a tenth, the rest a hold that still moves. Walk cycle 1.0 to 1.15 s, run .60 to .72 s. Counter-swing of the arms 8 to 15 degrees over the held pose. Shoulders turn 12 degrees and hips 5 in the smallest blow.
@@ -317,9 +320,13 @@ What the critics (twenty years each of characters, creatures, technical art) sai
 - Nothing stands still for longer than .3 s, neither after a hit nor in a beam nor in a whirl.
 - The dead do not stir. What has come down stays where it fell.
 - No hand turns more than 60 degrees from one picture to the next.
+- **What is held after the hit is what the eye keeps.** Two deeds that end alike are one deed, whatever came before: each has an ending of its own.
+- The damage falls where the weapon is, not where the count says: look at the picture of every hit.
+- A hero is seen running more than doing anything else. Judge that picture first, from the game's camera: who is it, and what does he hold?
 
 ## Cloth
 - Front flaps stop at 25 to 30 degrees, sides and back at 45 to 50. Double the damping you think right. The wind of running pushes back, never up. A tail has at least three bends and comes to rest.
+- Trousers hang on a belt: near it they go with the hips, not with the thigh, or a long step opens the man. Under a coat there are breeches.
 
 ## Hands
 - What is held sits in the palm, measured, 100% in place; only its angle may lag. What hovers may be 10 cm late, never in front of the head.

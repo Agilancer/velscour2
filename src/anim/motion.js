@@ -19,7 +19,7 @@ export const need = (names) => Promise.all([...new Set(names)].map((n) => (wait[
 export function move(ref) { const m = moves[ref]; if (m) return m; const w = /^(.+)@(-?\d+)(?::([\d.]+)-([\d.]+))?$/.exec(ref); if (w) { const a = move(w[1]), s = w[3] && [+w[3], +w[4]]; return a && (moves[ref] = { ...a, name: ref, aim: [[0, +w[2]]], len: a.dur, ...(s ? { span: s, dur: (s[1] - s[0]) * 2 } : {}) }); } if (ref[0] !== '~') return null; const a = moves[ref.slice(1)]; return a ? (moves[ref] = { ...a, name: ref, mir: true, go: a.go && [-a.go[0], a.go[1]] }) : null; }
 export const names = (s) => Object.keys(sets[s] || {});
 /** Every set a creature's motion comes from. */
-export function setsOf(def) { const S = new Set(), eat = (v) => { if (typeof v === 'string') { const m = /^~?([a-z]+)\//.exec(v); if (m) S.add(m[1]); } else if (v && typeof v === 'object') Object.values(v).forEach(eat); }; if (def?.moves) { const { idle, walk, run, over } = def.moves; eat(idle); eat(walk); eat(run); eat(over); } for (const k in def?.clips || {}) for (const p of def.clips[k].parts || []) eat(p.mo); return [...S]; }
+export function setsOf(def) { const S = new Set(), eat = (v) => { if (typeof v === 'string') { const m = /^~?([a-z]+)\//.exec(v); if (m) S.add(m[1]); } else if (v && typeof v === 'object') Object.values(v).forEach(eat); }; for (const m of [def?.moves, def?.peace?.moves]) if (m) { const { idle, walk, run, over } = m; eat(idle); eat(walk); eat(run); eat(over); } for (const k in def?.clips || {}) for (const p of def.clips[k].parts || []) eat(p.mo); return [...S]; }
 
 const PAIR = [0, 1, 2, 3, 4, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13];
 /** The pose of a move at a moment (seconds), into o. */

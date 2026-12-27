@@ -6,7 +6,8 @@
 // Every skill book (src/skills) is written with these. Colours are linear light, two of them everywhere: c the bright one, d the deep one.
 import * as THREE from 'three';
 import { WORLD } from './surface.js';
-import { LIT, premul, quadGeo, send, thin } from './fx.js';
+import { UP as HIGH, UPGLSL } from './lift.js';
+import { LIT, premul, quadGeo, send, sendRange, thin } from './fx.js';
 import { shape } from './shapes.js';
 
 const names = (s) => Object.fromEntries(s.split(' ').map((k, i) => [k, i])), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), E = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3(), R = Math.random, HASH = 'float hh(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); } ';
@@ -25,9 +26,9 @@ const quat = (o) => { if (o.dir) { Q.setFromUnitVectors(UP, V.set(...o.dir).norm
 const EASE = { out: (t) => 1 - (1 - t) ** 3, in: (t) => t * t * t, pop: (t) => { const c = 1.9; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; }, lin: (t) => t, slam: (t) => (t < .6 ? 1.6 - t : 1 + Math.sin((t - .6) * 20) * .05 * (1 - t)) };
 
 // ------------------------------------------------------------------------------------------------ forms
-const FORM_VS = /* glsl */`attribute vec4 a, q, s, c, d, e; varying vec3 N, W, P; varying vec4 C, D, X; varying float St;
+const FORM_VS = /* glsl */`${UPGLSL} attribute vec4 a, q, s, c, d, e; varying vec3 N, W, P; varying vec4 C, D, X; varying float St;
 vec3 rot(vec4 q, vec3 v){ return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
-void main(){ vec3 p = position, n = normal; float tw = e.w * p.y; float k = cos(tw), z = sin(tw); p.xz = vec2(k * p.x - z * p.z, z * p.x + k * p.z); n.xz = vec2(k * n.x - z * n.z, z * n.x + k * n.z); P = position; N = rot(q, n / max(abs(s.xyz), vec3(1e-3))); W = rot(q, p * s.xyz) + a.xyz; St = a.w; C = vec4(c.rgb, s.w); D = d; X = e; gl_Position = projectionMatrix * viewMatrix * vec4(W, 1.); }`;
+void main(){ vec3 p = position, n = normal; float tw = e.w * p.y; float k = cos(tw), z = sin(tw); p.xz = vec2(k * p.x - z * p.z, z * p.x + k * p.z); n.xz = vec2(k * n.x - z * n.z, z * n.x + k * n.z); P = position; N = rot(q, n / max(abs(s.xyz), vec3(1e-3))); W = rot(q, p * s.xyz) + a.xyz; St = a.w; C = vec4(c.rgb, s.w); D = d; X = e; gl_Position = projectionMatrix * viewMatrix * vec4(W.x, W.y + upAt(a.xz), W.z, 1.); }`;
 const FORM_FS = (solid) => /* glsl */`precision highp float; uniform sampler2D tNoise; uniform float uTime; uniform vec3 uAmb; varying vec3 N, W, P; varying vec4 C, D, X; varying float St; ${LIT} ${HASH}
 float n(vec2 p){ return textureLod(tNoise, p, .5).r; }
 vec2 cell(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9., b = 9., id = 0.; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(x, y), o = vec2(hh(i + g), hh(i + g + 7.7)), r = g + o - f; float l = dot(r, r); if (l < a) { b = a; a = l; id = hh(i + g + 3.1); } else b = min(b, l); } return vec2(sqrt(b) - sqrt(a), id); }
@@ -66,7 +67,7 @@ ${solid ? /* glsl */`
   gl_FragColor = vec4(col, cov); }`;
 
 export class Forms {
-  constructor(scene) { this.S = scene; this.sets = new Map(); this.all = []; const mk = (solid) => new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime, tGrid: WORLD.tGrid, tLights: WORLD.tLights, uGrid: WORLD.uGrid, uAmb: { value: new THREE.Color(.075, .085, .12) } }, vertexShader: FORM_VS, fragmentShader: FORM_FS(solid), side: THREE.DoubleSide, ...(solid ? { transparent: false } : premul) }); this.mats = [thin(mk(false)), mk(true)]; this.models = {}; }
+  constructor(scene) { this.S = scene; this.sets = new Map(); this.all = []; const mk = (solid) => new THREE.ShaderMaterial({ uniforms: { ...HIGH, tNoise: WORLD.tNoise, uTime: WORLD.uTime, tGrid: WORLD.tGrid, tLights: WORLD.tLights, uGrid: WORLD.uGrid, uAmb: { value: new THREE.Color(.075, .085, .12) } }, vertexShader: FORM_VS, fragmentShader: FORM_FS(solid), side: THREE.DoubleSide, ...(solid ? { transparent: false } : premul) }); this.mats = [thin(mk(false)), mk(true)]; this.models = {}; }
   geo(name) { return this.models[name] || shape(name); }
   /** A loaded model joins the shapes: `geo` a BufferGeometry about a metre high. */
   model(name, geo) { this.models[name] = geo; }
@@ -96,8 +97,8 @@ export class Arcs {
   constructor(cap = 40) {
     this.all = []; this.cap = cap; const NU = 30, NV = 3, P = [], I = []; for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) P.push(i / NU, j / NV, 0); for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j; I.push(a, a + 1, a + NV + 1, a + 1, a + NV + 2, a + NV + 1); }
     this.q = quadGeo({ a: 4, q: 4, r: 4, k: 4, c: 4, d: 4 }, cap); this.q.g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); this.q.g.setIndex(I);
-    this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul, side: THREE.DoubleSide,
-      vertexShader: `attribute vec4 a, q, r, k, c, d; varying vec2 u; varying vec4 C, D; varying vec3 K; varying float Ln; vec3 rot(vec4 q, vec3 v){ return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); } void main(){ u = position.xy; float an = mix(r.x, r.y, u.x), w = mix(r.z, r.w, u.y); vec3 p = vec3(sin(an) * w, k.x * (u.x - .5) + k.y * u.y * (1. - u.y) * 4., cos(an) * w); Ln = abs(r.y - r.x) * r.w; C = c; D = d; K = vec3(k.z, k.w, a.w); gl_Position = projectionMatrix * viewMatrix * vec4(rot(q, p) + a.xyz, 1.); }`,
+    this.mat = new THREE.ShaderMaterial({ uniforms: { ...HIGH, tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul, side: THREE.DoubleSide,
+      vertexShader: `${UPGLSL} attribute vec4 a, q, r, k, c, d; varying vec2 u; varying vec4 C, D; varying vec3 K; varying float Ln; vec3 rot(vec4 q, vec3 v){ return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); } void main(){ u = position.xy; float an = mix(r.x, r.y, u.x), w = mix(r.z, r.w, u.y); vec3 p = vec3(sin(an) * w, k.x * (u.x - .5) + k.y * u.y * (1. - u.y) * 4., cos(an) * w); Ln = abs(r.y - r.x) * r.w; C = c; D = d; K = vec3(k.z, k.w, a.w); gl_Position = projectionMatrix * viewMatrix * vec4(rot(q, p) + a.xyz + vec3(0., upAt(a.xz), 0.), 1.); }`,
       fragmentShader: `precision highp float; uniform sampler2D tNoise; uniform float uTime; varying vec2 u; varying vec4 C, D; varying vec3 K; varying float Ln; ${HASH} float n(vec2 p){ return textureLod(tNoise, p, .5).r; }
         void main(){ float T = floor(K.x + .5), t = K.y, S = K.z, v = u.y, x = u.x, L = x * Ln; vec3 c = C.rgb, d = D.rgb, col = vec3(0.); float cov = 0.; float hd = clamp(t * 2.1, 0., 1.25), age = hd - x; if (age < 0.) discard; float tail = 1. - smoothstep(.0, .62 + .5 * t, age + t * .55 - .2), fade = 1. - smoothstep(.55, 1., t), env = sin(clamp(x, 0., 1.) * 3.14159), out_ = smoothstep(1., .94, v), lip = smoothstep(.10, 0., abs(v - .93)); float w = 1. - env * (.45 + .55 * tail); 
           if (T < .5) { float b = smoothstep(w, 1., v) * out_, st = n(vec2(L * .05 + S, v * 1.8)); col = c * (b * (.35 + 1.1 * smoothstep(.45, .8, st)) + lip * 2. * env) + d * b * .5; }
@@ -133,8 +134,8 @@ export class Arcs {
 export const crossed = (n, st) => n > 3 && (3 * st) % n === 0 && st % n !== 0;
 export class Sigils {
   constructor(tex, cap = 72) {
-    this.all = []; this.cap = cap; this.q = quadGeo({ a: 4, x: 4, y: 4, c: 4, d: 4, k: 4, l: 4, m: 4 }, cap); this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime, tex: { value: tex } }, ...premul, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10,
-      vertexShader: 'attribute vec4 a, x, y, c, d, k, l, m; varying vec2 u; varying vec4 C, D, K, Lm, Mm; varying float Rr, S; void main(){ u = position.xy * 1.04; C = c; D = d; K = k; Lm = l; Mm = m; S = a.w; Rr = length(x.xyz); gl_Position = projectionMatrix * viewMatrix * vec4(a.xyz + x.xyz * u.x + y.xyz * u.y, 1.); }',
+    this.all = []; this.cap = cap; this.q = quadGeo({ a: 4, x: 4, y: 4, c: 4, d: 4, k: 4, l: 4, m: 4 }, cap, 8); this.mat = new THREE.ShaderMaterial({ uniforms: { ...HIGH, tNoise: WORLD.tNoise, uTime: WORLD.uTime, tex: { value: tex } }, ...premul, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10,
+      vertexShader: UPGLSL + 'attribute vec4 a, x, y, c, d, k, l, m; varying vec2 u; varying vec4 C, D, K, Lm, Mm; varying float Rr, S; void main(){ u = position.xy * 1.04; C = c; D = d; K = k; Lm = l; Mm = m; S = a.w; Rr = length(x.xyz); vec3 w = a.xyz + x.xyz * u.x + y.xyz * u.y; vec4 h = upOf(abs(x.y) + abs(y.y) < .04 * Rr ? w.xz : a.xz); w.y += h.x + h.w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); }',
       fragmentShader: `precision highp float; uniform sampler2D tNoise, tex; uniform float uTime; varying vec2 u; varying vec4 C, D, K, Lm, Mm; varying float Rr, S; ${HASH} float n(vec2 p){ return textureLod(tNoise, p, .5).r; } const float PI = 3.14159265;
         float ln(float d, float w){ return smoothstep(w, w * .25, abs(d)); }
         float vor(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9., b = 9.; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(x, y), r = g + vec2(hh(i + g), hh(i + g + 7.7)) - f; float l = dot(r, r); if (l < a) { b = a; a = l; } else b = min(b, l); } return sqrt(b) - sqrt(a); }
@@ -176,7 +177,7 @@ export class Strands {
   constructor(cap = 44) {
     this.cap = cap; this.all = []; const n = cap * SEG * 2, g = this.g = new THREE.BufferGeometry(), at = (k, s) => { const a = new THREE.BufferAttribute(new Float32Array(n * s), s); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); return a; }; this.P = at('position', 3); this.T = at('dir', 4); this.U = at('u4', 4); this.C = at('c', 4); this.D = at('d', 3);
     const I = []; for (let k = 0; k < cap; k++) for (let i = 0; i < SEG - 1; i++) { const a = (k * SEG + i) * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } g.setIndex(I);
-    this.mesh = new THREE.Mesh(g, thin(new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul, side: THREE.DoubleSide, vertexShader: 'attribute vec4 dir, u4, c; attribute vec3 d; varying vec4 U, C; varying vec3 D; void main(){ vec3 e = normalize(cameraPosition - position), s = normalize(cross(normalize(dir.xyz + 1e-5), e)); U = u4; C = c; D = d; gl_Position = projectionMatrix * viewMatrix * vec4(position + s * dir.w * u4.y, 1.); }',
+    this.mesh = new THREE.Mesh(g, thin(new THREE.ShaderMaterial({ uniforms: { ...HIGH, tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul, side: THREE.DoubleSide, vertexShader: UPGLSL + 'attribute vec4 dir, u4, c; attribute vec3 d; varying vec4 U, C; varying vec3 D; void main(){ vec3 e = normalize(cameraPosition - position), s = normalize(cross(normalize(dir.xyz + 1e-5), e)); U = u4; C = c; D = d; gl_Position = projectionMatrix * viewMatrix * vec4(position + s * dir.w * u4.y + vec3(0., upAt(position.xz), 0.), 1.); }',
       fragmentShader: `precision highp float; uniform sampler2D tNoise; uniform float uTime; varying vec4 U, C; varying vec3 D; ${HASH} float n(vec2 p){ return textureLod(tNoise, p, .5).r; }
         void main(){ float T = floor(U.z + .5), S = U.w, y = U.x, x = U.y, ax = abs(x); vec3 c = C.rgb, d = D, col = vec3(0.); float cov = 0.; if (C.a < .003) discard;
           if (T < .5) { float f = n(vec2(x * .2 + S, y * .10 - uTime * 1.2)); col = c * (smoothstep(.22, 0., ax) * 1.7 + smoothstep(.9, 0., ax) * .5 * f) + d * smoothstep(1., 0., ax) * .5; }
@@ -199,12 +200,13 @@ export class Strands {
   add(o) { const k = { w: .12, mat: 'light', a: 1, c: [1, 1, 1], d: [.2, .2, .2], life: 1, draw: .15, out: .25, t: 0, seed: R() * 9, n: SEG, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, out = .25) { if (k && !k.gone) { k.gone = true; k.life = k.t + out; k.out = out; } }
   update(dt) {
-    const P = this.P.array, T = this.T.array, U = this.U.array, C = this.C.array, D = this.D.array; let w = 0; const L = this.all; for (let i = 0; i < L.length; i++) { const k = L[i]; k.t += dt; if (k.wait) { if (k.t < k.wait) { L[w++] = k; continue; } k.t -= k.wait; k.wait = 0; } if (k.feed) { const s = k.src; if (!s.gone) { k.feed.unshift([s.x, s.y + (k.up || 0), s.z]); if (k.feed.length > k.max) k.feed.pop(); } else { if (!k.gone) this.remove(k, k.out); k.feed.pop(); } } if ((k.life && k.t >= k.life) || (k.feed && !k.feed.length)) continue; L[w++] = k; } L.length = w; C.fill(0, 0, Math.min(C.length, (w + 4) * SEG * 8)); let q = 0;
+    const P = this.P.array, T = this.T.array, U = this.U.array, C = this.C.array, D = this.D.array; let w = 0; const L = this.all; for (let i = 0; i < L.length; i++) { const k = L[i]; k.t += dt; if (k.wait) { if (k.t < k.wait) { L[w++] = k; continue; } k.t -= k.wait; k.wait = 0; } if (k.feed) { const s = k.src; if (!s.gone) { k.feed.unshift([s.x, s.y + (k.up || 0), s.z]); if (k.feed.length > k.max) k.feed.pop(); } else { if (!k.gone) this.remove(k, k.out); k.feed.pop(); } } if ((k.life && k.t >= k.life) || (k.feed && !k.feed.length)) continue; L[w++] = k; } L.length = w; let q = 0;
     for (const k of L) {
       if (k.wait) continue; let a = k.a; if (k.life && k.life - k.t < k.out) a *= (k.life - k.t) / k.out; const dr = k.draw ? Math.min(1, k.t / k.draw) : 1, p0 = k.bye && k.life - k.t < k.out ? 1 - (k.life - k.t) / k.out : 0, pt = k.pts ||= Array.from({ length: SEG }, () => [0, 0, 0]); let len = 0; for (let i = 0; i < SEG; i++) { const v = k.at(p0 + (dr - p0) * i / (SEG - 1), k.t, k); pt[i][0] = v[0]; pt[i][1] = v[1]; pt[i][2] = v[2]; }
       for (let i = 0; i < SEG; i++) { const p = pt[i], A = pt[Math.max(0, i - 1)], B = pt[Math.min(SEG - 1, i + 1)], u = i / (SEG - 1); if (i) len += Math.hypot(p[0] - A[0], p[1] - A[1], p[2] - A[2]); const wd = typeof k.w === 'function' ? k.w(u, k.t) : k.w * (k.taper ? 1 - u * k.taper : 1); for (let s = 0; s < 2; s++) { const o = (q * SEG + i) * 2 + s; P[o * 3] = p[0]; P[o * 3 + 1] = p[1]; P[o * 3 + 2] = p[2]; T[o * 4] = B[0] - A[0]; T[o * 4 + 1] = B[1] - A[1]; T[o * 4 + 2] = B[2] - A[2]; T[o * 4 + 3] = wd; U[o * 4] = k.flow ? (len - k.t * k.flow) / Math.max(.05, wd * 2) : len / Math.max(.05, (typeof k.w === 'number' ? k.w : wd) * 2); U[o * 4 + 1] = s * 2 - 1; U[o * 4 + 2] = YARN[k.mat] ?? 0; U[o * 4 + 3] = k.seed; C[o * 4] = k.c[0]; C[o * 4 + 1] = k.c[1]; C[o * 4 + 2] = k.c[2]; C[o * 4 + 3] = a * (k.soft ? Math.sin(u * Math.PI) : 1); D[o * 3] = k.d[0]; D[o * 3 + 1] = k.d[1]; D[o * 3 + 2] = k.d[2]; } } if (++q >= this.cap) break;
     }
-    for (const a of [this.P, this.T, this.U, this.C, this.D]) a.needsUpdate = true; this.g.setDrawRange(0, q * (SEG - 1) * 6); this.mesh.visible = q > 0;
+    const n = q * SEG * 2; sendRange(this.P, n * 3); sendRange(this.T, n * 4); sendRange(this.U, n * 4); sendRange(this.C, n * 4); sendRange(this.D, n * 3);
+    this.g.setDrawRange(0, q * (SEG - 1) * 6); this.mesh.visible = q > 0;
   }
   clear() { this.all.length = 0; }
 }

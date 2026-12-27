@@ -6,6 +6,7 @@
 // Colours are linear light and may be far above 1: the bloom takes care of the rest. `add` 1 glows, 0 covers.
 import * as THREE from 'three';
 import { WORLD } from './surface.js';
+import { UP, UPGLSL, LIFT } from './lift.js';
 
 export const T = { glow: 0, smoke: 1, spark: 4, ember: 5, drop: 6, gob: 7, ring: 10, flare: 11, feather: 12, leaf: 13, splinter: 14, ice: 15, rune: 16, skull: 20, flame: 21, note: 25, bubble: 26, bat: 27, crow: 28, petal: 29, coin: 30, cross: 31, swirl: 32, mote: 33, zap: 34, claw: 36, eye: 37, ash: 38, orb: 39 };
 export const M = { circle: 0, ring: 1, holy: 2, frost: 3, fire: 4, pool: 5, pit: 6, warn: 7, cone: 8, line: 9, select: 10, crack: 11, blob: 12, slash: 13, spin: 14, burst: 15, web: 16, star: 17 };
@@ -14,17 +15,20 @@ const V = new THREE.Vector3(), R = Math.random, rnd = (a, b) => a + R() * (b - a
 export const premul = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation };
 /** Whatever burns between the eye and the hero is thinned where it would hide them: a fire may be as tall as a house, but one always sees who stands in it. */
 export const thin = (mat, k = .74) => { mat.uniforms.uSeen = WORLD.uSeen; const f = mat.fragmentShader, i = f.lastIndexOf('}'); mat.fragmentShader = f.slice(0, i).replace('void main(){', 'uniform vec4 uSeen; float seen(){ vec2 d = (gl_FragCoord.xy - uSeen.xy) / uSeen.z; return 1. - ' + k.toFixed(2) + ' * smoothstep(1.3, .5, length(d * vec2(1.12, .86))) * smoothstep(.2, 1., uSeen.w - 1. / gl_FragCoord.w); }\nvoid main(){') + ' gl_FragColor *= seen(); }'; return mat; };
-export const quadGeo = (attrs, cap) => { const g = new THREE.InstancedBufferGeometry(), out = {}; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); let n = 0; for (const k in attrs) n += attrs[k]; const buf = new THREE.InstancedInterleavedBuffer(new Float32Array(n * cap), n); buf.setUsage(THREE.DynamicDrawUsage); let o = 0; for (const k in attrs) { g.setAttribute(k, new THREE.InterleavedBufferAttribute(buf, attrs[k], o)); o += attrs[k]; } g.instanceCount = 0; return { g, buf, n }; };
-export const send = (q, n) => { q.g.instanceCount = n; q.buf.clearUpdateRanges(); if (n) { q.buf.addUpdateRange(0, n * q.n); q.buf.needsUpdate = true; } };
+/** A square, many times over; cut: into how many pieces along each side (what lies on the ground has to bend over stairs). */
+export const quadGeo = (attrs, cap, cut = 1) => { const g = new THREE.InstancedBufferGeometry(), out = {}, P = [], I = [], w = cut + 1; for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) P.push(i / cut * 2 - 1, j / cut * 2 - 1, 0); for (let j = 0; j < cut; j++) for (let i = 0; i < cut; i++) { const k = j * w + i; I.push(k, k + 1, k + w + 1, k, k + w + 1, k + w); } g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setIndex(I); let n = 0; for (const k in attrs) n += attrs[k]; const buf = new THREE.InstancedInterleavedBuffer(new Float32Array(n * cap), n); buf.setUsage(THREE.DynamicDrawUsage); let o = 0; for (const k in attrs) { g.setAttribute(k, new THREE.InterleavedBufferAttribute(buf, attrs[k], o)); o += attrs[k]; } g.instanceCount = 0; return { g, buf, n }; };
+// Upload only the live prefix, in components. Several simulation steps may pass before the next draw.
+export function sendRange(buf, count) { if (!count) return; buf.clearUpdateRanges(); buf.addUpdateRange(0, count); buf.needsUpdate = true; }
+export const send = (q, n) => { q.g.instanceCount = n; sendRange(q.buf, n * q.n); };
 export const LIT = 'uniform highp sampler2D tGrid, tLights; uniform vec4 uGrid; vec3 lamp(vec3 w){ vec3 s = vec3(0.); vec2 c = (w.xz - uGrid.xy) / uGrid.w; if (c.x < 0. || c.y < 0. || c.x >= uGrid.z || c.y >= uGrid.z) return s; vec4 q = floor(texelFetch(tGrid, ivec2(c), 0) * 255. + .5); for (int j = 0; j < 4; j++) { int i = int(q[j]); if (i == 0) break; vec4 a = texelFetch(tLights, ivec2(i - 1, 0), 0), b = texelFetch(tLights, ivec2(i - 1, 1), 0); vec3 d = a.xyz - w; float r2 = dot(d, d), k = max(0., 1. - r2 * a.w * a.w); s += b.rgb * k * k / (1. + r2 * b.w); } return s * .16; }';
 
 // ------------------------------------------------------------------------------------------------ particles
 export class Particles {
   constructor(tex, cap = 3000) {
     this.cap = cap; this.n = 0; this.P = new Float32Array(cap * 24); this.q = quadGeo({ a: 4, b: 4, c: 4, d: 4 }, cap); this.onLand = null; this.floor = () => 0;
-    this.mat = new THREE.ShaderMaterial({ uniforms: { t: { value: tex }, tGrid: WORLD.tGrid, tLights: WORLD.tLights, uGrid: WORLD.uGrid, uAmb: { value: new THREE.Color(.05, .06, .09) } }, ...premul,
-      vertexShader: `attribute vec4 a, b, c, d; varying vec2 u; varying vec4 col; varying float ad; ${LIT} uniform vec3 uAmb;
-        void main(){ vec3 p = a.xyz; vec4 v = viewMatrix * vec4(p, 1.); vec2 o = position.xy; vec3 vel = (viewMatrix * vec4(b.xyz, 0.)).xyz; float len = length(vel.xy); vec2 ax = vec2(0., 1.), ay; float s = sin(b.w), k = cos(b.w); 
+    this.mat = new THREE.ShaderMaterial({ uniforms: { ...UP, t: { value: tex }, tGrid: WORLD.tGrid, tLights: WORLD.tLights, uGrid: WORLD.uGrid, uAmb: { value: new THREE.Color(.05, .06, .09) } }, ...premul,
+      vertexShader: `attribute vec4 a, b, c, d; varying vec2 u; varying vec4 col; varying float ad; ${LIT} ${UPGLSL} uniform vec3 uAmb;
+        void main(){ vec3 p = a.xyz; vec4 v = viewMatrix * vec4(p.x, p.y + upAt(p.xz), p.z, 1.); vec2 o = position.xy; vec3 vel = (viewMatrix * vec4(b.xyz, 0.)).xyz; float len = length(vel.xy); vec2 ax = vec2(0., 1.), ay; float s = sin(b.w), k = cos(b.w); 
           if (d.y > 0. && len > .01) { ax = vel.xy / len; ay = vec2(ax.y, -ax.x); v.xy += (ay * o.x + ax * o.y * (1. + len * d.y)) * a.w; } else v.xy += vec2(o.x * k - o.y * s, o.x * s + o.y * k) * a.w;
           v.z += min(.6, a.w * .5); gl_Position = projectionMatrix * v; float t = floor(d.x + .5); u = (vec2(mod(t, 8.), floor(t / 8.)) + vec2(o.x * .5 + .5, .5 - o.y * .5)) / 8.; col = c; ad = d.z; if (d.w > 0.) col.rgb *= mix(vec3(1.), lamp(p) + uAmb, d.w); }`,
       fragmentShader: 'uniform sampler2D t; varying vec2 u; varying vec4 col; varying float ad; void main(){ float m = texture2D(t, u).r * col.a; if (m < .004) discard; gl_FragColor = vec4(col.rgb * m, m * (1. - ad)); }' });
@@ -37,9 +41,11 @@ export class Particles {
   }
   /** Many at once. o.n of them; ranges as [from, to]; o.r how far round the point; o.v speed; o.dir [x,y,z] with o.cone 0..1 */
   burst(x, y, z, o) {
-    const p = (v, d) => (v === undefined ? d : Array.isArray(v) ? rnd(v[0], v[1]) : v), n = o.n * (o.exact ? 1 : Particles.amount); for (let k = 0; k < n; k++) {
+    const p = (v, d) => (v === undefined ? d : Array.isArray(v) ? rnd(v[0], v[1]) : v), n = o.n * (o.exact ? 1 : Particles.amount), q = { ...o }; // one() copies the numbers straight into P
+    for (let k = 0; k < n; k++) {
       if (n - k < 1 && R() > n - k) break; let dx = rnd(-1, 1), dy = rnd(-1, 1), dz = rnd(-1, 1); const l = Math.hypot(dx, dy, dz) || 1; dx /= l; dy /= l; dz /= l; if (o.dir) { const w = o.cone ?? .35; dx = o.dir[0] + dx * w; dy = o.dir[1] + dy * w; dz = o.dir[2] + dz * w; } else if (o.up) dy = Math.abs(dy) * o.up; const v = p(o.v, 1), r = p(o.r, 0), a = R() * 6.28, C = o.cs ? o.cs[R() * o.cs.length | 0] : o.c;
-      this.one({ ...o, x: x + (o.flat ? Math.cos(a) * r : dx * r), y: y + (o.flat ? p(o.h, 0) : Math.max(-y + .03, dy * r)), z: z + (o.flat ? Math.sin(a) * r : dz * r), vx: dx * v + (o.vx || 0), vy: dy * v + p(o.vy, 0), vz: dz * v + (o.vz || 0), s: p(o.s, .1), s1: o.s1 === undefined ? undefined : p(o.s1), life: p(o.life, 1), t: Array.isArray(o.t) ? o.t[R() * o.t.length | 0] : o.t, c: C, spin: o.spin ? rnd(-o.spin, o.spin) : 0, a: p(o.a, 1) });
+      q.x = x + (o.flat ? Math.cos(a) * r : dx * r); q.y = y + (o.flat ? p(o.h, 0) : Math.max(-y + .03, dy * r)); q.z = z + (o.flat ? Math.sin(a) * r : dz * r);
+      q.vx = dx * v + (o.vx || 0); q.vy = dy * v + p(o.vy, 0); q.vz = dz * v + (o.vz || 0); q.s = p(o.s, .1); q.s1 = o.s1 === undefined ? undefined : p(o.s1); q.life = p(o.life, 1); q.t = Array.isArray(o.t) ? o.t[R() * o.t.length | 0] : o.t; q.c = C; q.spin = o.spin ? rnd(-o.spin, o.spin) : 0; q.a = p(o.a, 1); this.one(q);
     }
   }
   update(dt) {
@@ -58,7 +64,7 @@ export class Particles {
 Particles.amount = 1;
 
 // ------------------------------------------------------------------------------------------------ marks
-const MARK_FS = /* glsl */`precision highp float; uniform sampler2D tNoise; uniform float uTime; varying vec2 u; varying vec4 c; varying vec4 m; varying vec2 sz; varying vec3 lit;
+const MARK_FS = /* glsl */`precision highp float; uniform sampler2D tNoise; uniform float uTime, uFill; varying vec2 u; varying vec4 c; varying vec4 m; varying vec2 sz; varying vec3 lit;
 #define PI 3.14159265
 float n(vec2 p){ return texture2D(tNoise, p).r; } float line(float d, float w){ return smoothstep(w, 0., abs(d)); } 
 void main(){ float r = length(u), a = atan(u.y, u.x), T = floor(m.x + .5), t = m.y, sd = m.w, ad = m.z; float k = 0., cov = -1.; vec3 col = c.rgb; float A = c.a; vec2 w = u * sz; float edge = smoothstep(1., .97, r);
@@ -80,9 +86,9 @@ void main(){ float r = length(u), a = atan(u.y, u.x), T = floor(m.x + .5), t = m
   else if (T < 4.5) { float f = n(w * .16 + vec2(sd, -uTime * .16)), g = n(w * .34 - vec2(uTime * .10, sd)); float h = smoothstep(.36, .9, f * .7 + g * .55 + (1. - r) * .35 - .08); k = h * smoothstep(1., .7, r); col *= mix(vec3(1., .35, .12), vec3(1.2, 1.1, .8), h * h); cov = k * .5; }
   else if (T < 5.5) { float f = n(w * .17 + sd); float e = smoothstep(.98, .90, r + (f - .5) * .5) * smoothstep(1., .93, r); float b = 0.; for (int i = 0; i < 3; i++) { vec2 g = w * (1.2 + float(i) * .7) + float(i) * 3.3; vec2 id = floor(g), q = fract(g) - .5; float h = fract(sin(dot(id, vec2(12.9, 78.2)) + sd) * 43758.5), ph = fract(uTime * (.5 + h) + h); b += line(length(q) - ph * .4, .05) * (1. - ph) * step(.35, h); } k = e * (.35 + .4 * f + b * 1.2) + line(r + (f - .5) * .5 - .92, .05) * smoothstep(1., .93, r) * .7; cov = e * .72; }
   else if (T < 6.5) { float s = a + (1. - r) * 5. + uTime * 1.4; float f = n(vec2(s * .32, r * .8 - uTime * .2)); k = (smoothstep(.45, .9, f) * r * 1.2 + line(r - .94, .03)) * edge; cov = smoothstep(1., .6, r) * .8; }
-  else if (T < 7.5) { float g = step(r, t); k = (.16 + .5 * g * smoothstep(.0, 1., r / max(.01, t)) * .7 + line(r - .97, .03) * 1.4 + line(r - t, .03)) * edge * (.8 + .2 * sin(uTime * 18.)); cov = .12 * edge; }
-  else if (T < 8.5) { float an = abs(atan(u.x, u.y)), W = ad < 0. ? 1. : .62; float in_ = step(an, W) * edge; k = in_ * (.14 + .45 * step(r, t) * r + line(r - .97, .03) + line(an - W, .03) * step(.05, r) + line(r - t, .03)) ; ad = 1.; }
-  else if (T < 9.5) { vec2 q = abs(u); k = (.14 + .5 * step(u.y * .5 + .5, t) * .7 + step(.93, q.x) * .9 + step(.98, q.y) * .9) * (.8 + .2 * sin(uTime * 18.)); }
+  else if (T < 7.5) { float g = step(r, t); k = ((.16 + .5 * g * smoothstep(.0, 1., r / max(.01, t)) * .7) * uFill + line(r - .97, .03) * (2.4 - uFill) + line(r - t, .03)) * edge * (.8 + .2 * sin(uTime * 18.)); cov = .12 * edge; }
+  else if (T < 8.5) { float an = abs(atan(u.x, u.y)), W = ad < 0. ? 1. : .62; float in_ = step(an, W) * edge; k = in_ * ((.14 + .45 * step(r, t) * r) * uFill + (line(r - .97, .03) + line(an - W, .03) * step(.05, r)) * (2. - uFill) + line(r - t, .03)) ; ad = 1.; }
+  else if (T < 9.5) { vec2 q = abs(u); k = ((.14 + .5 * step(u.y * .5 + .5, t) * .7) * uFill + (step(.93, q.x) + step(.98, q.y)) * .9 * (2. - uFill)) * (.8 + .2 * sin(uTime * 18.)); }
   else if (T < 10.5) { k = line(r - .86, .05) * (.55 + .45 * step(.0, sin(a * 4. + uTime * 2.))) + pow(max(0., 1. - abs(r - .86) * 4.), 2.) * .2; }
   else if (T < 11.5) { float f = n(vec2(a * .55 + sd, r * .22)), g = abs(fract(a / (2. * PI) * 9. + (n(vec2(r * .5, sd)) - .5) * 1.6) - .5); float cr = smoothstep(.10 * (1.1 - r), 0., g) * step(r, .35 + f * .75); float gl = 1. - smoothstep(.1, .9, t); k = cr * gl * 1.6; cov = max(cr, smoothstep(.5, .0, r) * .5) * (1. - t * .8); }
   else if (T < 12.5) { cov = smoothstep(1., .1, r); cov *= cov; k = 0.; }
@@ -95,22 +101,25 @@ void main(){ float r = length(u), a = atan(u.y, u.x), T = floor(m.x + .5), t = m
 
 export class Marks {
   constructor(cap = 220) {
-    this.all = []; this.cap = cap; this.q = quadGeo({ a: 3, x: 3, y: 3, col: 4, m: 4 }, cap); this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
-      vertexShader: 'attribute vec3 a, x, y; attribute vec4 col, m; varying vec2 u; varying vec4 c; varying vec4 vm; varying vec2 sz; void main(){ u = position.xy; c = col; vm = m; sz = vec2(length(x), length(y)); gl_Position = projectionMatrix * viewMatrix * vec4(a + x * position.x + y * position.y, 1.); }'.replaceAll('vm', 'm_').replace('m_ = m;', 'm_ = m;'), fragmentShader: MARK_FS.replace('varying vec4 m;', 'varying vec4 m_;').replace('void main(){', 'void main(){ vec4 m = m_;').replace('varying vec3 lit;', '') });
+    this.all = []; this.cap = cap; this.q = quadGeo({ a: 3, x: 3, y: 3, col: 4, m: 4 }, cap, 8); this.mat = new THREE.ShaderMaterial({ uniforms: { ...UP, tNoise: WORLD.tNoise, uTime: WORLD.uTime, uFill: WORLD.uFill }, ...premul, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
+      vertexShader: UPGLSL + 'attribute vec3 a, x, y; attribute vec4 col, m; varying vec2 u; varying vec4 c; varying vec4 vm; varying vec2 sz; void main(){ u = position.xy; c = col; vm = m; sz = vec2(length(x), length(y)); vec3 w = a + x * position.x + y * position.y; vec4 h = upOf(abs(x.y) + abs(y.y) < .02 * (sz.x + sz.y) ? w.xz : a.xz); w.y += h.x + h.w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); }'.replaceAll('vm', 'm_').replace('m_ = m;', 'm_ = m;'), fragmentShader: MARK_FS.replace('varying vec4 m;', 'varying vec4 m_;').replace('void main(){', 'void main(){ vec4 m = m_;').replace('varying vec3 lit;', '') });
     this.mesh = new THREE.Mesh(this.q.g, this.mat); this.mesh.frustumCulled = false; this.mesh.renderOrder = 10;
+    // what is wider than eight metres (a tide, a long lane) is cut three times as finely where there are stairs, or it would sink into them between two cuts; it lies under the rest
+    this.wide = quadGeo({ a: 3, x: 3, y: 3, col: 4, m: 4 }, 40, 24); const w = this.broad = new THREE.Mesh(this.wide.g, this.mat); w.frustumCulled = false; w.renderOrder = 9.9; w.visible = false; this.mesh.add(w);
   }
   /** o: type, x, y, z, r radius (or w, l half sizes), yaw, tilt, roll, c colour, a strength, life (0: until removed), grow: size at the end, add. Its clock `p` runs 0..1 unless given. */
   add(o) { const k = { type: 0, y: .04, yaw: 0, tilt: 0, roll: 0, c: [1, 1, 1], a: 1, life: 1, t: 0, add: 1, seed: R() * 10, fin: .08, fout: .35, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, fade = .25) { if (k && !k.dead) { k.life = k.t + fade; k.fout = 1; k.dead = true; k.t0 = k.t; } }
   update(dt) {
-    const A = this.q.buf.array; let j = 0, n = 0; this.all = this.all.filter((k) => { k.t += dt; return !(k.life && k.t >= k.life) && !k.gone; }); this.all.sort((a, b) => a.add - b.add);
+    const A0 = this.q.buf.array, A1 = this.wide.buf.array; let j0 = 0, n = 0, j1 = 0, n1 = 0; this.all = this.all.filter((k) => { k.t += dt; return !(k.life && k.t >= k.life) && !k.gone; }); this.all.sort((a, b) => a.add - b.add);
     for (const k of this.all) {
       const f = k.life ? k.t / k.life : 0, g = k.grow ? 1 + (k.grow - 1) * (1 - (1 - f) ** 2) : 1, rx = (k.w ?? k.r) * g, ry = (k.l ?? k.r) * g, cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), ct = Math.cos(k.tilt), sn = Math.sin(k.tilt), cr = Math.cos(k.roll), sr = Math.sin(k.roll);
       // flat on the ground: x runs to the right of its facing, y forwards; tilt lifts the front edge, roll the side
       const X = [cy * cr + sy * sn * sr, -sr * ct * -1, -sy * cr + cy * sn * sr], Y = [sy * ct, sn, cy * ct]; let al = k.a * Math.min(1, k.fin ? k.t / k.fin : 1); if (k.life) { const e = 1 - f; if (e < k.fout) al *= e / k.fout; } if (k.follow) { k.x = k.follow.x; k.z = k.follow.z; }
-      A[j++] = k.x; A[j++] = k.y; A[j++] = k.z; A[j++] = X[0] * rx; A[j++] = X[1] * rx; A[j++] = X[2] * rx; A[j++] = Y[0] * ry; A[j++] = Y[1] * ry; A[j++] = Y[2] * ry; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = al; A[j++] = k.type; A[j++] = k.p ?? (k.life ? f : Math.min(1, k.t)); A[j++] = k.add; A[j++] = k.seed; n++;
+      const far = LIFT.on && n1 < 40 && Math.max(rx, ry) > 4, A = far ? A1 : A0; let j = far ? j1 : j0;
+      A[j++] = k.x; A[j++] = k.y; A[j++] = k.z; A[j++] = X[0] * rx; A[j++] = X[1] * rx; A[j++] = X[2] * rx; A[j++] = Y[0] * ry; A[j++] = Y[1] * ry; A[j++] = Y[2] * ry; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = al; A[j++] = k.type; A[j++] = k.p ?? (k.life ? f : Math.min(1, k.t)); A[j++] = k.add; A[j++] = k.seed; if (far) { j1 = j; n1++; } else { j0 = j; n++; }
     }
-    send(this.q, n);
+    send(this.q, n); this.broad.visible = n1 > 0; send(this.wide, n1);
   }
   clear() { this.all.length = 0; }
 }
@@ -118,8 +127,8 @@ export class Marks {
 // ------------------------------------------------------------------------------------------------ beams
 export class Beams {
   constructor(cap = 160) {
-    this.all = []; this.cap = cap; this.q = quadGeo({ a: 4, b: 4, col: 4, m: 4 }, cap); this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul, side: THREE.DoubleSide,
-      vertexShader: 'attribute vec4 a, b, col, m; varying vec2 u; varying vec4 c, k; varying float L, wide; void main(){ vec3 p = mix(a.xyz, b.xyz, position.y * .5 + .5), d = normalize(b.xyz - a.xyz + 1e-5), e = normalize(cameraPosition - p), s = normalize(cross(d, e)); float w = mix(a.w, b.w, position.y * .5 + .5); u = position.xy; wide = w; L = length(b.xyz - a.xyz); c = col; k = m; gl_Position = projectionMatrix * viewMatrix * vec4(p + s * position.x * w, 1.); }',
+    this.all = []; this.cap = cap; this.q = quadGeo({ a: 4, b: 4, col: 4, m: 4 }, cap); this.mat = new THREE.ShaderMaterial({ uniforms: { ...UP, tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul, side: THREE.DoubleSide,
+      vertexShader: UPGLSL + 'attribute vec4 a, b, col, m; varying vec2 u; varying vec4 c, k; varying float L, wide; void main(){ vec3 A = a.xyz, B = b.xyz; A.y += upAt(A.xz); B.y += upAt(B.xz); vec3 p = mix(A, B, position.y * .5 + .5), d = normalize(B - A + 1e-5), e = normalize(cameraPosition - p), s = normalize(cross(d, e)); float w = mix(a.w, b.w, position.y * .5 + .5); u = position.xy; wide = w; L = length(B - A); c = col; k = m; gl_Position = projectionMatrix * viewMatrix * vec4(p + s * position.x * w, 1.); }',
       fragmentShader: `precision highp float; uniform sampler2D tNoise; uniform float uTime; varying vec2 u; varying vec4 c, k; varying float L, wide; float n(vec2 p){ return texture2D(tNoise, p).r; }
         void main(){ float T = floor(k.x + .5), y = u.y * .5 + .5, x = abs(u.x), s = k.w, v = 0., h = 0.; float y1 = y * L; float ends = smoothstep(0., .04, y) * smoothstep(1., .96, y);
           if (T < .5) { float f = n(vec2(u.x * .16 + s, y1 * .09 - uTime * 1.3)), g = n(vec2(u.x * .4 - s, y1 * .21 - uTime * 2.1)); float w = .42 + .5 * f; v = smoothstep(w, 0., x) * (.45 + .9 * g); h = smoothstep(.22, .05, x) * 1.7; v *= ends; h *= ends; }
@@ -153,11 +162,24 @@ export class Trails {
   start(c, keep = .16) { const t = { c, keep, pts: [], open: true, a: 1 }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(t); return t; }
   /** A new place of the blade. Between two places the hilt goes straight and the blade turns, so a slow phone still draws a round cut. */
   push(t, a, b, dt = 1 / 60) {
-    const o = t.pts[0], q = [a.x, a.y, a.z, b.x, b.y, b.z, 0]; if (o) { const ax = o[3] - o[0], ay = o[4] - o[1], az = o[5] - o[2], bx = b.x - a.x, by = b.y - a.y, bz = b.z - a.z, la = Math.hypot(ax, ay, az) || 1, lb = Math.hypot(bx, by, bz) || 1, th = Math.acos(Math.max(-1, Math.min(1, (ax * bx + ay * by + az * bz) / la / lb))), n = Math.min(9, Math.ceil(th / .16)); if (th < 2.9) for (let i = 1; i < n; i++) { const u = i / n, s = Math.sin(th) || 1, A = Math.sin((1 - u) * th) / s / la, B = Math.sin(u * th) / s / lb, l = la + (lb - la) * u, x = o[0] + (a.x - o[0]) * u, y = o[1] + (a.y - o[1]) * u, z = o[2] + (a.z - o[2]) * u; t.pts.unshift([x, y, z, x + (ax * A + bx * B) * l, y + (ay * A + by * B) * l, z + (az * A + bz * B) * l, dt * (1 - u)]); } }
+    const up = LIFT.at(a.x, a.z), o = t.pts[0], q = [a.x, a.y + up, a.z, b.x, b.y + up, b.z, 0]; if (o) { const ax = o[3] - o[0], ay = o[4] - o[1], az = o[5] - o[2], bx = b.x - a.x, by = b.y - a.y, bz = b.z - a.z, la = Math.hypot(ax, ay, az) || 1, lb = Math.hypot(bx, by, bz) || 1, th = Math.acos(Math.max(-1, Math.min(1, (ax * bx + ay * by + az * bz) / la / lb))), n = Math.min(9, Math.ceil(th / .16)); if (th < 2.9) for (let i = 1; i < n; i++) { const u = i / n, s = Math.sin(th) || 1, A = Math.sin((1 - u) * th) / s / la, B = Math.sin(u * th) / s / lb, l = la + (lb - la) * u, x = o[0] + (a.x - o[0]) * u, y = o[1] + (a.y + up - o[1]) * u, z = o[2] + (a.z - o[2]) * u; t.pts.unshift([x, y, z, x + (ax * A + bx * B) * l, y + (ay * A + by * B) * l, z + (az * A + bz * B) * l, dt * (1 - u)]); } }
     t.pts.unshift(q); while (t.pts.length > SEG) t.pts.pop();
   }
   update(dt) {
-    const P = this.p.array, C = this.c.array, U = this.u.array; C.fill(0); this.all = this.all.filter((t) => { for (const p of t.pts) p[6] += dt; while (t.pts.length && t.pts[t.pts.length - 1][6] > t.keep) t.pts.pop(); return t.open || t.pts.length; });
-    this.all.forEach((t, k) => { for (let i = 0; i < SEG; i++) { const p = t.pts[Math.min(i, t.pts.length - 1)]; if (!p) continue; const o = (k * SEG + i) * 2, e = p[6] / t.keep; P.set(p.slice(0, 6), o * 3); for (let s = 0; s < 2; s++) { C.set([t.c[0], t.c[1], t.c[2], i < t.pts.length ? t.a : 0], (o + s) * 4); U[(o + s) * 2] = e; U[(o + s) * 2 + 1] = s; } } }); this.p.needsUpdate = this.c.needsUpdate = this.u.needsUpdate = true; this.g.setDrawRange(0, this.all.length * (SEG - 1) * 6);
+    const L = this.all; let w = 0, n = 0, last = 0;
+    for (const t of L) {
+      const pts = t.pts; for (const p of pts) p[6] += dt; while (pts.length && pts[pts.length - 1][6] > t.keep) pts.pop();
+      if (t.open || pts.length) L[w++] = t; if (pts.length < 2) continue;
+      // The index has a fixed stride per blade. Collapse unused triangles onto the last edge.
+      for (let i = 0; i < SEG; i++) {
+        const p = pts[Math.min(i, pts.length - 1)], o = (n * SEG + i) * 2, e = p[6] / t.keep, a = i < pts.length ? t.a : 0;
+        this.p.setXYZ(o, p[0], p[1], p[2]); this.p.setXYZ(o + 1, p[3], p[4], p[5]);
+        for (let s = 0; s < 2; s++) { this.c.setXYZW(o + s, t.c[0], t.c[1], t.c[2], a); this.u.setXY(o + s, e, s); }
+      }
+      last = pts.length; n++;
+    }
+    L.length = w; const vertices = n ? ((n - 1) * SEG + last) * 2 : 0;
+    sendRange(this.p, vertices * 3); sendRange(this.c, vertices * 4); sendRange(this.u, vertices * 2);
+    this.g.setDrawRange(0, (vertices / 2 - n) * 6); this.mesh.visible = n > 0;
   }
 }

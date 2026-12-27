@@ -39,10 +39,16 @@ node tools/tests/style.mjs                        # seconds: colours, faces, wor
 node tools/tests/world.mjs                        # every area and scenario of the first game has a home
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
 node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any
+node tools/tests/heights.mjs                      # stairs and storeys of every land: no step too high, all within reach, every stair shows its face (part=1/3: a third of them)
 node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
+node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>
+node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # his arm and knees lie behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
+node tools/tests/stance.mjs                       # does he stand, walk and run as wide as a man does, each knee over its boot? The cure: moves.track in his file
+node tools/tests/landed.mjs paladin               # whoever has struck stands: no boot hangs in the air after a blow; deed=great: soles, weapon and hips over the floor, in cm
+node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself

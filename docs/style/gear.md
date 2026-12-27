@@ -26,6 +26,21 @@
 
 Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* over the palm (skull, orb, tome), *hang* (lantern), *cup* (chalice). What floats is at most 10 cm late and never before the head.
 
+## Stowed: where it is when nobody fights
+
+The owner: "Make sure when he's not in combat, he's stowing his weapon on his hip and his shield on his back." The Paladin is the first who does it; how it is done, word for word for the next hero: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).
+
+1. **Whoever is at peace has his hands free.** What he fights with hangs on him, where one would really carry it. It is never gone: one sees it from the game's camera.
+2. **Drawn when an enemy is near**, put away when the last one is down and nobody is coming.
+3. **Drawing never holds up a blow.** If the foe is there first, the weapon is in the hand and the blow falls when it would have fallen.
+4. **It hangs on something**: a loop, a hook, a strap that is there on the model. It lies against him and goes with hip and back; it does not stand in the thigh, the cloak or the floor, neither standing nor running.
+5. Look at what the place carries already: a portcullis on the Lancer's back, wings on the Dragoon's, a quiver on the Ranger's.
+
+| Who | Weapon | Shield | State |
+|---|---|---|---|
+| Paladin | on the left hip, head behind the thigh, left hand on the grip | on the back, face outwards, rim at the nape, foot to his right | done, `stowed.mjs` |
+| the other nineteen | one line for each, before it is built. Whoever leans on what he holds (staff, pole, crook) is a question of its own | | not begun |
+
 ## Rarity, the same everywhere
 
 | | Colour | How many lines | From level |
@@ -64,5 +79,6 @@ Then: `hands.js` (which list), `items.js` (its name), critics.
 - [ ] From the game camera on a phone one can say what it is
 - [ ] Stands next to its kin and is not one of them
 - [ ] Head, grip, back and underside are all painted
-- [ ] In the hand: standing, walking, the three blows, the guard, on the back or at the belt
+- [ ] In the hand: standing, walking, the three blows, the guard
+- [ ] Stowed, on hip or back: standing, walking, running, from behind and from both sides, over the widest suit of the class
 - [ ] The icon is taken from the model, on the dark ground, lit like the others

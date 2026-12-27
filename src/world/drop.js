@@ -1,6 +1,7 @@
 // The depth under a land whose floors hang (kit: `open: { drop: {...} }`, laid out in slung.js): one sheet that looks like a shaft without an end, and how everything on a rope swings.
 import * as THREE from 'three';
 import { WORLD } from '../render/surface.js';
+import { UP } from '../render/lift.js';
 /** How far everything that hangs leans at this moment: x and z in metres to every metre of rope; the third is how much it swings of its own accord. */
 export const SWAY = { value: new THREE.Vector4(0, 0, 1, 0) };
 /** What the swing of a hanging model is, in its own shader. top: how high it is tied (metres over its foot); k: how loosely. */
@@ -28,7 +29,7 @@ void main(){ vec3 d = normalize(vP - uEye); vec3 col = vec3(0.); float T = 1., b
 export class Drop {
   constructor(A, kit, S) {
     const D = kit.open.drop, c = (a) => ({ value: new THREE.Vector3(...a) }), w = A.W * A.U, h = A.H * A.U, at = D.wheel ? A.rooms.find((o) => o.kind === D.wheel) || A.rooms[A.rooms.length >> 1] : null;
-    this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime, uEye: WORLD.uEye, uSway: SWAY, uGain: { value: D.gain ?? 1 }, uDark: c(D.dark), uMist: c(D.mist), uHigh: c(D.high), uLamp: c(D.lamp), uWheel: { value: new THREE.Vector4(at ? at.cx : -999, at ? at.cz : -999, 13, 0) } }, vertexShader: 'varying vec3 vP; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: FS });
+    this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime, uEye: WORLD.uEye, uUp: UP.uUp, uSway: SWAY, uGain: { value: D.gain ?? 1 }, uDark: c(D.dark), uMist: c(D.mist), uHigh: c(D.high), uLamp: c(D.lamp), uWheel: { value: new THREE.Vector4(at ? at.cx : -999, at ? at.cz : -999, 13, 0) } }, vertexShader: 'uniform vec4 uUp; varying vec3 vP; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; w.y += uUp.w; gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: FS });
     const g = this.geo = new THREE.PlaneGeometry(w + 160, h + 160); g.rotateX(-Math.PI / 2); const m = this.mesh = new THREE.Mesh(g, this.mat); m.position.set(w / 2, -(D.at ?? 10), h / 2); m.renderOrder = 3; m.frustumCulled = false; S.add(m);
   }
   dispose() { this.geo.dispose(); this.mat.dispose(); SWAY.value.set(0, 0, 1, 0); }

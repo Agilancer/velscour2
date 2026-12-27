@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { WORLD } from '../render/surface.js';
 import { premul, quadGeo, send } from '../render/fx.js';
-export const CANDLES = { t_candelabra: [9, .13], t_chandelier: [10, .13], t_skull_candles: [9, .13], t_candle_floor: [9, .13], t_wall_skulls: [8, .12], t_altar: [6, .13], v_pitlamp: [9, .12], p_candle: [9, .14], p_cake: [9, .12] };   // how many at most, how tall a flame
+export const CANDLES = { t_candelabra: [9, .13], t_chandelier: [10, .13], t_skull_candles: [9, .13], t_candle_floor: [9, .13], t_wall_skulls: [8, .12], t_altar: [6, .13], v_pitlamp: [9, .12], p_candle: [9, .14], p_cake: [9, .12], v_altar_hand: [1, .15], v_altar_tapers: [12, .15], v_altar_prickets: [9, .13], v_altar_waxpost: [9, .13] };   // how many at most, how tall a flame
 
 /** The tips of a model's candles: [[x, y, z] ...]. */
 export function wicks(geo, box, most) {
@@ -26,5 +26,5 @@ export class Wicks {
   }
   begin() { this.n = 0; } end() { send(this.q, this.n); this.mesh.visible = this.n > 0; }
   /** One flame; M is the prop's matrix (16 numbers), p the wick on the model, h the height of the flame; wind: it is no candle but something burning, and the wind takes it that way (radians, 0 to 6.28). */
-  put(M, p, h, seed, wind) { if (this.n >= this.cap) return; const A = this.q.buf.array, o = this.n++ * this.q.n; A[o] = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]; A[o + 1] = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]; A[o + 2] = M[2] * p[0] + M[6] * p[1] + M[10] * p[2] + M[14]; A[o + 3] = h * Math.hypot(M[4], M[5], M[6]); A[o + 4] = seed; A[o + 5] = wind === undefined ? 0 : 1 + wind; }
+  put(M, p, h, seed, wind, up = 0) { if (this.n >= this.cap) return; const A = this.q.buf.array, o = this.n++ * this.q.n; A[o] = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]; A[o + 1] = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13] + up; A[o + 2] = M[2] * p[0] + M[6] * p[1] + M[10] * p[2] + M[14]; A[o + 3] = h * Math.hypot(M[4], M[5], M[6]); A[o + 4] = seed; A[o + 5] = wind === undefined ? 0 : 1 + wind; }
 }

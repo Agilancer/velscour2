@@ -4,6 +4,7 @@ import { ACTS, AREAS, ROAD, TOTALS, KINDS, SIZES } from '../data/world.js';
 import { AT } from '../data/atlas.js';
 import { echoes, LEGACY_COUNT } from '../data/legacy.js';
 import { startWeather } from './mapweather.js';
+import { glyph } from './hands.js';
 
 const W = 1536, H = 1024, BASE = new URL('../../assets/maps/', import.meta.url).href;
 const land = Object.fromEntries(ACTS.map((l) => [l.id, l])), landOf = {}; for (const l of ACTS) for (const a of l.areas) landOf[a.id] = l;
@@ -28,8 +29,8 @@ const branch = (a, b, n) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) /
 export function openWorldMap(host, opt = {}) {
   const el = document.createElement('div'); el.className = 'wm'; el.innerHTML = `
     <div class="wm-view"><div class="wm-sheet"></div></div><canvas class="wm-fx"></canvas><div class="wm-shade"></div>
-    <div class="wm-top"><button class="wm-b" data-do="back" aria-label="Back to the world">${I.back}</button><div class="wm-name"><h1></h1><p></p></div><button class="wm-b" data-do="find" aria-label="Find a place">${I.find}</button>${opt.onClose ? `<button class="wm-b" data-do="close" aria-label="Close the map">${I.x}</button>` : ''}</div>
-    <div class="wm-zoom"><button class="wm-b" data-do="in" aria-label="Closer">${I.plus}</button><button class="wm-b" data-do="out" aria-label="Further">${I.minus}</button></div>
+    <div class="wm-top"><button class="wm-b" data-do="back" aria-label="Back to the world">${I.back}</button><div class="wm-name"><h1></h1><p></p></div><button class="wm-b" data-do="find" aria-label="Find a place">${I.find}</button>${opt.onClose ? `<button class="wm-b" data-do="close" aria-label="Close the map">${I.x}${glyph('b')}</button>` : ''}</div>
+    <div class="wm-zoom"><button class="wm-b" data-do="in" aria-label="Closer">${I.plus}${glyph('rt')}</button><button class="wm-b" data-do="out" aria-label="Further">${I.minus}${glyph('lt')}</button></div>
     <div class="wm-card"><div class="wm-plate gone" aria-live="polite"><button class="wm-x" data-do="shut" aria-label="Put the card away"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="wm-body"></div><div class="wm-foot"></div></div></div>
     <div class="wm-find" hidden><div class="bar"><input type="search" id="wm-q" placeholder="A place, a beast, a story" aria-label="Find a place" autocomplete="off"><button class="wm-b" data-do="unfind" aria-label="Close">${I.x}</button></div><div class="wm-chips"></div><div class="wm-list"></div></div><div class="wm-veil"></div>`;
   host.append(el); const $ = (s) => el.querySelector(s), view = $('.wm-view'), sheet = $('.wm-sheet'), plate = $('.wm-plate'), veil = $('.wm-veil');

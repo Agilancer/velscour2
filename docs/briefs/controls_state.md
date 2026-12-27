@@ -10,7 +10,7 @@
 | Controller | left stick | right stick aims and strikes, right trigger strikes the nearest | A B X Y, LB RB; R3 the great stroke, LT a flask | by pressing any button on it |
 | Mouse, keys | as before | as before | 1 to 6, Space, Q | |
 
-Auto stays what it was: whoever lets go gives the hero back, and he plays on. The cross of a controller answers questions while there are any, gives the orders in a siege and on the airship, and opens bag, skills and debts otherwise. In a panel a golden ring goes from thing to thing (left stick or cross), A presses, B leaves, LB and RB go through the six ways, X and Y are the panel's own; on the map and the god there is a pointer, the right stick moves the ground and the triggers come nearer.
+Auto stays what it was: whoever lets go gives the hero back, and he plays on. The cross of a controller answers questions while there are any, gives the orders in a siege and on the airship, and opens bag, skills and debts otherwise. In a panel a golden ring goes from thing to thing (left stick or cross), A presses, B leaves, X presses the panel's one red button from anywhere, LB and RB go through the six ways; on the map and the god there is a pointer, the right stick moves the ground and the triggers come nearer.
 
 ## Where it is built
 | File | What |
@@ -24,7 +24,7 @@ Auto stays what it was: whoever lets go gives the hero back, and he plays on. Th
 | `tools/ui/frames.py`, `pack.py` | the frames: `stick`, `thumb`, `grip`, `socket`, rendered in Blender like all others |
 
 ## Tested
-`tools/tests/hands.js` puts real fingers on the glass, several at once, and plugs a made-up controller in: `part=glass`, `tap`, `pad`, `reach` (from the first thing in every panel the cross must come to every other one). `tools/review/ui.js … hands=sticks|tap|thumbs|pad|pad.ps|pad.ni notch=1` takes the pictures.
+`tools/tests/hands.js` puts real fingers on the glass, several at once, and plugs a made-up controller in: `part=glass`, `feel` (the first moment after a hand comes or goes; the hero never behind the controls), `tap`, `pad`, `menus`, `reach` (from the first thing in every panel the cross must come to every other one). `tools/review/ui.js … hands=sticks|tap|thumbs|pad|pad.ps|pad.ni notch=1` takes the pictures.
 
 ## Not done, and known
 - **Nobody has held it.** No real phone, no real controller: a made-up one has no drift, no lag, and does not tremble.

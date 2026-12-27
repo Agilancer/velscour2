@@ -247,6 +247,7 @@ export class Flight {
   }
   // ------------------------------------------------------------------------------------------- on the glass
   sealAt(w, h) { const s = Math.min(w, h) < 500 ? 24 : 27, L = this.G.hud?.left; return [w > h && !L ? w - s - 14 : s + (L || 9), w > h ? h * (L ? .31 : .42) : h * .385, s]; }
+  over(px, py) { const st = this.G.stage, [x, y, s] = this.sealAt(st.w, st.h); return this.G.live && this.act !== 'aloft' && this.act !== 'mooring' && hyp(px - x, py - y) < s * 1.25; }
   /** From a controller: any way on its cross. */
   bid() { if (this.act === 'parley' && this.eyeOn && this.line >= 0) { this.lineT = Math.min(this.lineT, .05); return true; } return this.act !== 'aloft' && this.act !== 'mooring' && this.battery(); }
   tap(px, py) { if (!this.G.live) return false; if (this.act === 'parley' && this.eyeOn && this.line >= 0) { this.lineT = Math.min(this.lineT, .05); return true; } if (this.act === 'aloft' || this.act === 'mooring') return false; const st = this.G.stage, [x, y, s] = this.sealAt(st.w, st.h); if (hyp(px - x, py - y) < s * 1.25) { this.G.audio?.play('ui', this.battery() ? .9 : .3); return true; } return false; }
@@ -259,7 +260,7 @@ export class Flight {
     if (this.lift < 4) { for (let i = 0; i < 4; i++) { const q = tall ? X + W + 20 + i * 7 : X + W / 2 - 24 + i * 16, y = tall ? Y - 18 : Y, on = i < this.lift; x.strokeStyle = on ? '#e8c98a' : '#7c2a1a'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(q, y + 13); x.lineTo(q, y + (on ? 24 : 17)); if (!on) { x.moveTo(q + 1.6, y + 21); x.lineTo(q + 1, y + 24); } x.stroke(); } } x.restore(); if (this.act === 'aloft' || this.act === 'mooring' || this.eyeOn?.wide || (this.act === 'parley' && this.eyeOn)) return; const [a, b, s] = this.sealAt(w, h); this.seal(x, a, b, s); this.G.hud?.app.hands?.arm(x, 0, a, b, s);
   }
   seal(x, a, b, s) {
-    const wait = this.gunT / GUNS, on = wait <= 0; x.save(); x.translate(a, b); x.globalAlpha = on ? 1 : .55; const g = x.createRadialGradient(-s * .3, -s * .4, 1, 0, 0, s); g.addColorStop(0, '#4a3b24'); g.addColorStop(.7, '#1d1610'); g.addColorStop(1, '#0a0705'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, s, 0, 7); x.fill(); x.lineWidth = 2; x.strokeStyle = on ? '#c9a25a' : '#5c4a2c'; x.stroke(); x.lineWidth = 1; x.strokeStyle = '#0008'; x.beginPath(); x.arc(0, 0, s - 3.5, 0, 7); x.stroke(); x.fillStyle = x.strokeStyle = on ? '#f0dcb4' : '#8f8067'; const e = s * .5;
+    const wait = this.gunT / GUNS, on = wait <= 0; x.save(); x.translate(a, b); x.globalAlpha = on ? 1 : .55; this.G.hud.app.hands.disc(x, s); x.fillStyle = x.strokeStyle = on ? '#f0dcb4' : '#8f8067'; const e = s * .5;
     x.save(); x.rotate(-.30); x.beginPath(); x.moveTo(-e * .95, -e * .34); x.lineTo(e * .85, -e * .22); x.lineTo(e * .85, -e * .32); x.lineTo(e * 1.1, -e * .32); x.lineTo(e * 1.1, e * .22); x.lineTo(e * .85, e * .22); x.lineTo(e * .85, e * .12); x.lineTo(-e * .95, e * .24); x.quadraticCurveTo(-e * 1.25, -e * .05, -e * .95, -e * .34); x.fill(); x.restore(); x.lineWidth = 2.4; x.beginPath(); x.arc(-e * .15, e * .52, e * .40, 0, 7); x.stroke(); x.beginPath(); x.arc(-e * .15, e * .52, 1.6, 0, 7); x.fill(); if (!on) { x.globalAlpha = .9; x.strokeStyle = '#c9a25a'; x.lineWidth = 2.4; x.beginPath(); x.arc(0, 0, s, -Math.PI / 2, -Math.PI / 2 + (1 - wait) * TAU); x.stroke(); } x.restore();
   }
 }

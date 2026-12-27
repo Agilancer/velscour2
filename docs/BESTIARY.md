@@ -65,6 +65,22 @@ The harvest came in screaming, and it has not stopped working since. Ten kinds t
 | **Turnip Jack** `turnip_jack` | Three heads on the belt, one on the neck, and he is not particular which. | artillery | Bowls his own head: it hops three times and lights the field at every hop; then he puts on the next. | Knees high, like somebody who has been taught to dance by a stork. |
 | **The Scarecrow Wedding** `straw_groom` `straw_bride` `straw_parson` | *They have kept you a seat.* | guardian | **Three bodies and one life.** One comes down from the pole while the other two watch, and they change over; under two thirds all three come down; at the last third there is one left, with the straw of the others in him. | The groom mows. The bride glides. The parson counts his steps. |
 
+## The Bellfounder's Yard: the twelfth toll
+
+They cast bells here with the ringer inside, for the tone. Eleven came out well. Eight kinds that are met nowhere else, a guardian who is still counting, and bells that strike by themselves: whoever stands under one is shaken, whichever side he is on, and you may strike them yourself.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Slag Man** `slag_man` | He skimmed the furnace until it had skimmed him. A crust, with the bronze still running under it. | crowd | Pours: a thread of bronze over the floor that stays hot. Dead, **he runs out**. | As one walks on a crust that may give. |
+| **Rung Man** `rung_man` | Cast to the waist into his own bell. The bell has done the walking since. | heavy | Strikes himself, three times, a ring for each. Dead, he rings once more. | The bell goes on its rim, one side and then the other; he goes along on top. |
+| **Eleventh Harper** `eleventh_harper` | The ropes of the eleventh toll grew through her. She has learned to play them. | shooter | Plucks a string across the yard; throws a noose of bell rope. | Upright, drifting, every rope a little late. |
+| **Hung Clapper** `hung_clapper` | Hung up by the feet in a bell too small for a tongue of iron. He walks on his hands now. | charger | Swings: the whole man goes over, and the bell on his feet lands where you were. | On his hands, the bell nodding above him. |
+| **Lost Wax** `lost_wax` | The first of every casting is wax and is melted out. She did not run out all the way. | artillery | Melts into the floor and **stands up again somewhere else**; flings what drips off her. | She does not step. She flows, and the rest comes after. |
+| **Tongue Cutter** `tongue_cutter` | A bell that sounds wrong has its tongue taken out. So had everybody who said so. | ambusher | In with the long tongs open, shut, and **back with a piece of you**. He looks at it. | Fast, bent, on his toes, the tongs held out behind him. |
+| **Wire Hound** `wire_hound` | The core of a mould is wire and clay and horse hair. This one was made in the shape of the yard dog, round the yard dog. | hunter | Shakes itself: the clay flies off in shards, and what is left is faster. | On four legs, one wire too short. |
+| **Cope Bearer** `cope_bearer` | Carries his half of the mould. The other half has not come back. | bruiser | Claps his half down over you. For a breath **you are the casting**, and then it is poured. | Bent under it, wide, one step at a time. |
+| **The Keeper of the Twelfth Toll** `toll_keeper` | *He has got as far as eleven.* | guardian | **One sees on his wheel how far he is.** He strikes his own bells and those that hang in the room answer; under two thirds he pulls, and the bells come down; at the last third he counts the floor round, eleven strokes, and the twelfth place he keeps for you: it is the only safe one. | Upright, slowly, as one goes who carries something that must not touch the door posts. |
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

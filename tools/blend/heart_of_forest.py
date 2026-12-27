@@ -95,12 +95,6 @@ def v_heart_far_a():
     for i, x in enumerate(np.linspace(-4.6, 4.6, 7)): X, R = rib(T, [(x * 1.02, -.4, .8), (x, 3, .1), (x * .96, 6.5, -.2), (x * .84, 10.5, .5)], .95, .62, (WOOD, DARK, ROOT)[i % 3], 7, 3); i % 2 == 0 and sap(T, X, R, g.uniform(-30, 30), .10)
     return T
 @make
-def v_heart_far_b():
-    """Roots as thick as a church, crosswise."""
-    T = Quick('v_heart_far_b', 'root oak', '', '', None, 1500, 384); T.r['scale'] = 2.4
-    for i, P in enumerate(([(-5.2, .2, 0), (-1.5, 3.2, .8), (2.4, 4.4, .2), (5.4, 8.4, -.4)], [(5.0, -.2, .3), (2.2, 4.2, -.4), (-1.4, 6.8, .3), (-4.6, 10.0, .2)], [(-3.6, -.4, -.6), (-3.0, 4.2, -.8), (-1.2, 8.0, -.5), (.6, 11, .2)])): X, R = rib(T, P, 1.05, .66, (WOOD, ROOT, DARK)[i], 8, 4); sap(T, X, R, (-1) ** i * 25, .11)
-    return T
-@make
 def v_heart_stair():
     """Shelf fungus and root: one step after another, up along the inside of it."""
     def f(T, at, q):

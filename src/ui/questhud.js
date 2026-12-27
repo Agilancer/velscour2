@@ -35,13 +35,15 @@ export const QuestHud = {
   hold9(on) { this.root.classList.toggle('hushed', on); },
   /** A letter, in the hand it was written in. */
   scroll(L, sec) { const e = $('.scroll', this.root), S = $('.speech', this.root); S.classList.remove('up'); this.scrollAt = performance.now(); e.hidden = false; e.className = `scroll ${L.hand || 'neat'}`; $('div', e).innerHTML = sheet(L); e.scrollTop = 0; void sec; this.root.classList.add('spoken'); },
+  /** What hung over heads goes when somebody begins to speak in earnest. */
+  hushOver() { for (const o of this.ov || []) if (!o.p.F) o.t = Math.min(o.t, .25); },
   /** A line over somebody's head, or over something. */
   above(p, text) { if (!p || !text) return; const B = $('.overs', this.root), L = this.ov ||= []; for (const o of L) if (o.p === p) o.t = 0; const e = el('div', 'say', '<b></b><span></span>'); e.children[0].textContent = p.F ? p.name || '' : (p.name || '').replace(/ the .*| of .*/, ''); e.children[1].textContent = text; B.append(e); L.push({ p, e, t: 1.9 + text.length * .055 }); while (L.length > 3) L.shift().e.remove(); },
   /** It is promised. */
-  sworn(q) { this.plate(`<b>${esc(q.name)}</b><span>${q.long ? 'Let it be me' : 'You have promised it'}</span>`, q.long, 2600); },
+  sworn(q) { this.plate(`<b>${esc(q.name)}</b><span>${q.long ? 'Let it be me' : 'You have promised it'}</span>`, q.long, 2100); },
   /** It is done, and paid, and somebody has written down an hour. */
   paid(F, it) { const who = F.hour && F.who ? nameOf(F.who, atOf(F.q)) : ''; this.plate(`<small>Done</small><b>${esc(F.q.name)}</b><span class="g">${short(F.gold)} gold<i></i>${short(F.xp)} experience${it ? `<i></i>${esc(it.name)}` : ''}</span>${who ? `<p><q>${esc(F.hour)}</q><em>${esc(who)}, on the tablecloth</em></p>` : ''}`, F.q.long, 6200); },
-  plate(h, long, ms) { const P = $('.paid', this.root), late = (this.callT || 0) + 300 - performance.now(); clearTimeout(this.paidT); if (late > 0) { this.paidT = setTimeout(() => this.plate(h, long, ms), late); return; } /* after whatever is being called out */ P.innerHTML = h; P.className = `paid${long ? ' long' : ''}`; P.hidden = false; void P.offsetWidth; P.classList.add('up'); this.paidT = setTimeout(() => { P.classList.remove('up'); this.paidT = setTimeout(() => { P.hidden = true; }, 400); }, ms); },
+  plate(h, long, ms) { const P = $('.paid', this.root), late = (this.callT || 0) + 300 - performance.now(); clearTimeout(this.paidT); if (late > 0) { this.paidT = setTimeout(() => this.plate(h, long, ms), late); return; } /* after whatever is being called out */ P.innerHTML = h; P.className = `paid${long ? ' long' : ''}`; P.hidden = false; void P.offsetWidth; P.classList.add('up'); this.root.classList.add('plated'); this.paidT = setTimeout(() => { P.classList.remove('up'); this.root.classList.remove('plated'); this.paidT = setTimeout(() => { P.hidden = true; }, 400); }, ms); },
   /** What one is about: the promise that is followed, how far it is, and where it goes on. */
   track() {
     const e = $('.track', this.root), G = this.G, s = G?.hero?.save; if (!e || !s) return; const Q = G.quests; if (!Q || !BOOK.ready) { e.hidden = true; return; } const t = tales(s), L = all(s), here = L.filter((w) => w.at === Q.at), w = here.find((w) => w.q.id === t.track) || here.find((w) => !['wait', 'choose', 'letter'].includes(w.e.do)) || L.find((w) => w.q.id === t.track) || L[0]; if (!w) { e.hidden = true; return; }

@@ -120,7 +120,7 @@ export class Quests {
     if (!T.L.length && !T.opts && !T.letter) { o.done?.(); return; } this.words.push(T); if (!this.talk) this.turn();
   }
   get talking() { return !!this.talk; }
-  turn() { const T = this.talk = this.words.shift() || null; if (!T) { this.G.hud?.speech?.(null); return; } if (T.opts || T.hold) this.G.input.to = null; this.next(); }
+  turn() { const T = this.talk = this.words.shift() || null; if (!T) { this.G.hud?.speech?.(null); return; } if (T.opts || T.hold) { this.G.input.to = null; this.G.hud?.hushOver?.(); } this.next(); }
   who(id) { return id === 'hero' ? this.G.hero : this.body(id); }
   next() {
     const T = this.talk, G = this.G; if (!T) return; T.i++; const l = T.L[T.i], hud = G.hud; for (const p of T.was || []) if (p.held9) { p.held9 = false; p.turnTo?.(p.act?.[0] || 'stand'); } T.was = [];
@@ -177,7 +177,7 @@ export class Quests {
     for (const q of BOOK.TUESDAY) { if (S[q.who] || (q.after && !t.done[q.after])) continue; const p = this.body(q.who); if (!p || hyp(p.x - h.x, p.z - h.z) > 7 || this.asks.some((a) => a.p === p && !a.off) || this.live.some((H) => H.p === p)) continue; S[q.who] = 1; this.slipped = (this.slipped || 0) + 1; this.slipT = 26; if (Object.keys(S).length >= SLIPS) t.flag.you_knew = 1; this.say([[q.who, q.text]]); this.save(); return; }
   }
   /** Whoever lives here has something new to say since one did something for them. */
-  anew(p, L) { const h = this.G.hero, d = hyp(p.x - h.x, p.z - h.z); if (d > 4.2) { p.near9 = false; return; } if (p.near9 || this.talk || !this.calm || p.shopping || (p.greet9 || 0) > this.t || this.asks.some((a) => a.p === p && !a.off)) return; p.near9 = true; p.greet9 = this.t + 45; const l = L[(p.told = ((p.told ?? -1) + 1) % L.length)]; if (l) this.G.town.say(p, typeof l === 'string' ? l : Array.isArray(l) ? l[1] : l.say, undefined, true); p.greet = 20; }
+  anew(p, L) { const h = this.G.hero, d = hyp(p.x - h.x, p.z - h.z); if (d > 4.2) { p.near9 = false; return; } if (p.near9 || this.talk || !this.calm || this.G.t - (this.paidAt ?? -99) < 7 || p.shopping || (p.greet9 || 0) > this.t || this.asks.some((a) => a.p === p && !a.off)) return; p.near9 = true; p.greet9 = this.t + 45; const l = L[(p.told = ((p.told ?? -1) + 1) % L.length)]; if (l) this.G.town.say(p, typeof l === 'string' ? l : Array.isArray(l) ? l[1] : l.say, undefined, true); p.greet = 20; }
   /** Another hero has been chosen in the hall while this place stood. */
   reset() { const G = this.G, was = this.people; this.clear(); this.gone = false; void was; this.used = []; this.asks = []; this.late = []; this.visits = []; this.took = 0; this.slipped = 0; this.since = null; this.duel = null; this.no.clear(); this.talk = null; this.words = []; this.live = []; if (BOOK.ready) this.host(); void G; }
   get eye() { const T = this.talk; return T?.hold && !T.eaves && this.calm ? .74 : T?.eaves ? .88 : 1; }

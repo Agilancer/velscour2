@@ -80,9 +80,21 @@ def v_oss_load():
 @make
 def v_oss_line():
     """A metre of the great rope, from y 0 to 1. The game draws it as long as it has to be."""
-    T = Thing('v_oss_line', 205, sat=.95, light=1.05, out=256, S=512); g = T.g
+    T = Thing('v_oss_line', 205, sat=.95, light=1.05, S=1024, out=256); g = T.g
     for k in range(3): T.add(tube([(math.cos(k * TAU / 3 + t * 9) * .034, t, math.sin(k * TAU / 3 + t * 9) * .034) for t in np.linspace(0, 1, 11)], .036, 5, cap=False), 'hemp')
     return T
+@make
+def v_oss_lowered():
+    """A coffin on its two ropes, fourteen metres of them: the sexton lets it down, and what is under it had better not be."""
+    T = Thing('v_oss_lowered', 231, sat=.95, light=1.05, blood=.3, S=1024, out=512); g = T.g; [T.beam((-.38, .05, z), (.38, .05, z), .10, .10, 'gallow', twist=0) for z in (-.62, .62)]; coffin(T, (0, .10, 0), (0, 0, 0), 2.05, .70, .46, 'pine', 'limed', bands=2, mark=True); tag(T, (.0, .36, 1.05), .16, yaw=0); T.spot((.2, .5, .6), .22, OLD, .8, .5, (.32, .1, .5))
+    for z in (-.62, .62):                                                    # a sling round each end, up to the ring, and from the ring into the dark
+        for s in (-1, 1): T.add(tube(spline([(0, .02, z), (s * .30, .00, z), (s * .40, .12, z), (s * .37, .52, z), (s * .20, .98, z * .96), (0, 1.30, z * .94)], 3), .024, 5), 'hemp')
+        T.add(tube([(math.cos(a) * .065, 1.34 + math.sin(a) * .065, z * .94) for a in np.linspace(0, TAU, 11)], .017, 5, cap=False), 'rust'); n0 = len(T.P); [T.add(tube([(math.cos(k * math.pi + u * 14) * .020, 1.38 + u * 1.3, z * .94 + math.sin(k * math.pi + u * 14) * .020) for u in np.linspace(0, 1, 9)], .024, 4, cap=False), 'hemp') for k in (0, 1)]; n1 = len(T.P); [T.again(n0, n1, at=(0, 1.3 * i, 0), rot=(0, 14 * 1.3 * 57.3 * 0, 0), about=(0, 0, z * .94)) for i in range(1, 10)]
+    return T
+@make
+def v_oss_haul():
+    """The chain that takes the counterweight up: from the ring on his back into the dark. y = 0 is the ring."""
+    T = Thing('v_oss_haul', 232, sat=.95, light=1.0, S=1024, out=256); chain(T, [(0, 0, 0), (0, 1.76, 0)], .30, .155, .027, 'rust', None, 3, 6); n1 = len(T.P); [T.again(0, n1, at=(0, 1.76 * i, 0)) for i in range(1, 9)]; return T
 @make
 def v_oss_winch():
     """The windlass that sets the wheel going. Its handles are thigh bones; there is a groove in the floor where they went round."""

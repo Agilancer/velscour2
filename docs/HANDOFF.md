@@ -487,7 +487,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 14. What was on the table
 
-- **WebGPU with WebGL2 as the fallback** (the owner asked for it; they chose to keep today's renderer untouched as fallback and default, and to build WebGPU beside it behind `?gpu=webgpu` until its pictures match). Next: the three scenarios if they are not done, a real phone, the stepping tests, and then the owner's word on when it becomes the default.
+- **WebGPU with WebGL2 as the fallback** (the owner asked for it; they chose to keep today's renderer untouched as fallback and default, and to build WebGPU beside it behind `?gpu=webgpu` until its pictures match). Next: a real phone, the stepping tests, and then the owner's word on when it becomes the default.
 
 Kept up to date with each merge; the last entry is the newest.
 

@@ -60,6 +60,7 @@ export const LITTER = {
   fungal: L('p_broodsac:1.6 t_clay_jar:4 t_urn:3 p_hypha:.8 p_mandrake:1 t_bone_pile:1.4 p_stal_b:1.6 t_skull_candles:1.4 t_crate:1.6 t_barrel:2 p_urns:.6'),
   forge: L('t_crate:4 t_barrel:4 h_sacks:2 p_oil:.8 h_firewood:2 h_barrel_swords:1.4 t_clay_jar:3 t_urn:1.4 h_armour_stand:.6 t_skull_candles:1.2 t_bone_pile:1'),
   frozen: L('t_urn:3.6 t_crate:3 t_clay_jar:3 t_barrel:2.4 p_ice_b:1.6 h_firewood:1.4 t_bone_pile:1.4 t_skull_candles:1.6 h_sacks:1.2 t_offering_box:.8 p_urns:.6'),
+  wilds: L('t_barrel:4 h_sacks:3 t_crate:3 h_firewood:2 t_clay_jar:3 h_hay_bale:1.4 t_bone_pile:2 t_skull_candles:1.2 t_gravestone:.8 h_bench:.6'),
   barrow: L('t_clay_jar:4 t_urn:3 t_barrel:3 h_sacks:2 t_candle_floor:2 v_stonelamp:1 h_firewood:1.2 h_hay_bale:1 t_bone_pile:1.4 t_gravestone:1 h_bench:1 t_skull_candles:1.4 t_crate:1.6 p_flowers:.6 t_book_heap:.5'),
 };
 export const isBig = (m) => !!BRITTLE[m]?.[4].big;

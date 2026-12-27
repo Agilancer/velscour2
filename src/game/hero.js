@@ -90,6 +90,7 @@ export class Hero extends Unit {
     // out of the way of what is about to land
     const D = G.danger(this.x, this.z, .5); if (D && this.safe <= 0 && D.left < .95 && D.left > .05) { const w = this.aside(D); if (w) { this.dodging = .25; return w; } }
     const C = (G.siege || G.ship)?.call(this, dt); if (C !== undefined) return C;                                                 // where the wall needs him
+    const arm = G.wild?.fetch(this); if (arm) return this.toward(arm);                                                                                                 // a spear to throw back stands close by (live/wilds.js)
     const near = G.around(this, this.x, this.z, 12).filter((u) => !u.asleep || this.dist(u) < 8.5);
     // badly hurt, nobody awake: a breath before the next door, never more than seven seconds of it
     if (this.pauseT > 0 && !near.some((u) => !u.asleep)) { this.pauseT -= dt; this.stopped = true; return null; } this.pauseT = 0;

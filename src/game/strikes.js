@@ -4,6 +4,7 @@ import { T, M, B } from '../render/fx.js';
 import { EL } from '../data/elements.js';
 import { railStrikes } from './express.js';
 import { valeStrikes } from './vale.js';
+import { wildStrikes } from './wilds.js';
 import { siegeStrikes } from './siegedeeds.js';
 import { skyStrikes } from './skydeeds.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[(Math.random() * l.length) | 0], mul = (c, k) => c.map((v) => v * k), WARN = [2.7, .3, .12];
@@ -63,6 +64,7 @@ export const STRIKES = {
   rain: { warn(f, S) { f.G.voice(f, 'roar'); }, go(f, S, H, t) { const G = f.G; for (let i = 0; i < (S.n || 5); i++) G.after(i * .17, () => { const p = G.nav.free(t.x + rnd(-1, 1) * (S.wide || 4) * (i ? 1 : 0), t.z + rnd(-1, 1) * (S.wide || 4) * (i ? 1 : 0), 2); if (!p) return; const m = S.prop && G.prop(S.prop); spot(f, p.x, p.z, S.r || 1.4, .95); if (m) { m.scale.setScalar(S.s || 1); m.rotation.set(rnd(0, 3), rnd(0, 6), rnd(0, 3)); G.during(.95, (dt, w) => { const u = Math.max(0, (w - .35) / .6); m.position.set(p.x, 13 * (1 - u * u) + .2, p.z); m.rotation.x += dt * 5; }, () => { G.unprop(S.prop, m); }); G.after(.95, () => boom(f, H, p.x, p.z, S.r || 1.4, S.el || 'phys', .9, { knock: 3, m: S.m || {} })); } else G.after(.3, () => G.vfx.meteor(p.x, p.z, S.r || 1.4, S.el || 'fire', 0, () => boom(f, H, p.x, p.z, S.r || 1.4, S.el || 'fire', .9, { m: S.m || {} }))); }); } },
 };
 Object.assign(STRIKES, valeStrikes({ ahead, line, spot, dust, boom, at, live, erupt }));                                      // Thornwood Barrow too
+Object.assign(STRIKES, wildStrikes({ line, spot, dust, boom, at, live }));                                                       // and the Forsaken Wilds
 Object.assign(STRIKES, siegeStrikes({ ahead, line, spot, dust, boom, at, live }));                                             // the castles
 Object.assign(STRIKES, skyStrikes({ ahead, line, spot, dust, boom, at, live }));                                                // the Sky Lanes
 Object.assign(STRIKES, railStrikes({ ahead, line, spot, dust, boom, shot, at, live }));                                      // the Iron Express has its own

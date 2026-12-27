@@ -161,7 +161,7 @@ def depth(par, b): n = 0; return n if par.get(b) is None else 1 + depth(par, par
 
 
 if __name__ == '__main__':
-    import valebook; a = sys.argv[1:]; J = 2
+    import valebook, wildbook; a = sys.argv[1:]; J = 2
     for k in ('--out', '--jobs'):
         if k in a: i = a.index(k); v = a[i + 1]; del a[i:i + 2]; FG.OUT, J = (os.path.abspath(v), J) if k == '--out' else (FG.OUT, int(v))
     L = a or list(valebook.BOOK)

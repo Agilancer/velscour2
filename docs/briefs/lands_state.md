@@ -2,10 +2,10 @@
 
 The brief is [`lands.md`](lands.md). This page is what is true on 26 December 2026. What was not run or not looked at is under "Not done".
 
-**The Barrow is registered in `places.js`, after the Weeping Orchard, and auto-play walks it to the end. The Forsaken Wilds and Crowfield are not begun.**
-See it: `?go&class=paladin&lvl=6&seed=3&q=high&area=thornwood_barrow`.
+**The Barrow and the Forsaken Wilds are registered in `places.js`, after the Weeping Orchard, and auto-play walks both to the end. Crowfield is not begun.**
+See them: `?go&class=paladin&lvl=6&seed=3&q=high&area=thornwood_barrow`, or `area=forsaken_wilds`.
 Meshy credits spent on all three: **0**. Everything is built from our own shapes, the sister games' bark, stone and cloth, and grafts.
-**No critic has seen any of the new models** (rule 1 is open for all of them): the seven bodies and everything called `v_*`.
+**No critic has seen any of the new models** (rule 1 is open for all of them): the seven bodies of each place and everything called `v_*`.
 
 ## 1. Thornwood Barrow
 
@@ -39,24 +39,14 @@ Looked at in pictures from the game: the gown, kingstone, procession, stones, mo
 
 ### Not done, in this order
 
-1. **The three critics**, for all seven bodies and the `v_*` things. Run `judge.js` for the other six bodies first: their walks, blows and deaths were only seen in the fights, not one by one.
-2. Look at every deed and at each of the guardian's three phases in a picture; they were played with 0 errors, but not photographed one by one. Listen to the three voices and the lyre: nobody has.
-3. Triangles: 472 thousand in a usual fight, the style guide wants 320. Seventeen wights at 18.9 thousand each are most of it (the crowds of the other lands are as heavy).
-4. The guardian is too quick for a hero who has walked the whole place (40 s; the brief wants 60 to 110).
-5. The Bridegroom's coat is more colourful than the other guardians (.48, they reach .42).
-6. (Mended: the silvery patches were the `mud` floor, whose roughness is .40, under this land's strong moon. The Barrow uses `dirt` now.)
-7. Borrowed bodies to be told apart: the cup-bearer has the body of two of the guests (on purpose: some guests get up), the maid that of a third.
-8. A hero who had cleared the Orchard but not yet the Charnel Vaults must now clear the Barrow first (`open` in `places.js` asks for the place before).
-
-## 2. The Forsaken Wilds: not begun, only designed
-
-`forsaken_wilds`, level 5, XL. "Open moor and broken farmsteads, a dozen ways across, and packs that hunt by sound."
-
-- **Ground**: heath, dead birches, bog, a burnt inn, a gibbet, goblin palisades, a kobold dig, a pilgrims' camp with the fire still burning. Open kit, `wide: 1`, larger `span` and `grid`, rooms that run into each other. Edges: crag, water, thicket.
-- **Foes, all from free bodies of bm** (`/home/user/agilancer/bm/assets/monsters/tripo`): goblin drummer (`goblin_green_1`: his drum hurries the pack, he runs away), goblin sapper (`goblin_green_2`, has a pack on its back: throws it and it burns), kobold digger (`kobold_1` or `kobold_armored_1`: comes up out of the ground behind you), lost pilgrim (`possessed_man_1`, already a guest and the cup-bearer in the Barrow: change him), den mother (`werewolf_brown`), moor wolf (`quill_hound`, `chain_mastiff`).
-- **Four legs are missing**: no four-legged foe exists yet. `quill_hound`, `chain_mastiff` and `legend_gorehorn` need a rig by `tools/pets/bones.py` and `rig.py`, and `cutGeo` wants a `region` attribute. Solve this first: wolf and guardian hang on it.
-- **Only here**: the howl. A wolf that is not killed within some seconds calls the next pack, and one hears from where.
-- **Guardian, Old Tuskfather**: a boar the size of a cottage, a whole hunting party still stuck in his back. One: charges that end in a wall and leave him stunned. Two: he tears up the ground, and the hunters' spears fall out and can be thrown back. Three: the hunt in his back wakes. First game: `huntlands.js` (`tuskfather`), art `armored_boar_patriarch`. The body is about 27 credits (four-legged beast); look at `p_boar` and the bm landmark `boar` first.
+1. Ten Barbarian walks and one of every other class, guardian included (see above); `stuck.js`.
+2. **The three critics** for the seven bodies, their motion and the `v_*` things. The court sheets lay in a scratch folder and are gone with the machine: make them again with `judge.js` and `court.py`. `judge.js` cuts long beasts off at the side: for the wolf and the boar its camera has to stand further back.
+3. Nobody has listened to the voices, the howl or the flute.
+4. `perf.js` in a full fight (an early one had 192 draws, over the 140 allowed; a walk at 390x844 shows 99).
+5. `tools/forge/hold.py` for what is stiff on the new bodies: the drum, the sapper's pack, the spears in the mother.
+6. In the builder of `foes_rig.js` only the pilgrim has a way of his own to hold what he carries (`brood.js`, below `VALE_IS`).
+7. Wolves standing round a hero who does not move bite in one heap. The inn stands at the top of the picture in landscape.
+8. Then **Crowfield**, section 3: designed, not begun.
 
 ## 3. Crowfield: not begun, only designed
 
@@ -73,3 +63,8 @@ Looked at in pictures from the game: the gown, kingstone, procession, stones, mo
 - Their rest poses differ (arms out, arms down): pose them by direction, `('to', x, y, z)`, not by angle.
 - The first game's thorn wood: `velscour/src/data/biomes.js` line 121; `biomerooms.js` lines 99 and 185 (Barrow Graves, Barrow King's Tomb, Bramble Grove, Wolf Den, Druid Circle).
 - `area_shot.js` does not wait for a kit's late models: rooms look empty in its pictures. Pictures of rooms are to be taken from the game with `?whole`.
+- Four-legged foes: bones by `tools/pets/bones.py`, motion as a `Quad` in `src/anim/wilds.js`, registered in `creatures.js`. Crowfield's beasts can go the same way.
+- Blades of grass whose front and back share corners come out black: their normals cancel. `Heap.add` in `wildbook.py` gives each blade a back of its own.
+- Run `resheet.py` on every new body before the sheets are made: a phone draws foes at the third level, and plain thinning tore ears, straps and spears off (27 % of the sapper's skin, 21 % of the wolf's). Then `relief.py --add`.
+- A guardian whose life fits level 5 falls in half a minute at the end of a whole walk, because the hero has grown to 14 by then.
+- `beasts.js` lends its pieces to `src/anim/wilds.js` by the list `MAKE`. When a name in it is changed, git sees no conflict and `syntax.mjs` says nothing, but the game does not start: `pets.mjs` and one walk on the moor find it.

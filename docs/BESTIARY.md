@@ -292,6 +292,23 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## The Antler Court: short of prey
+
+*A royal hunt that has been going on for three centuries, short of prey.* A palace the wood has moved into and has not disturbed: ivory floors with dark stars in them, velvet moss up to the skirting, tapestries of nothing but hunting, green glass, and a candle on every point of every antler. Everybody here is somebody, has been dead for ten generations, and has kept his manners. **Only here: the hunt.** A horn blows, and for twenty seconds it is you: a ring goes with your feet, and hounds nobody can see run their course right across the hall, again and again, always where you are about to be. A lane is shown before each; they do not mind who else stands in it. Whoever is on his feet when the horn blows again is honoured: healed, paid, and stronger for a while, and more so if nothing caught him.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Bone Courtier** `v_court_courtier` | A red coat, a ruff like a plate, a wig of moss. He was never told that the season is over. | crowd | **Bows**, deeply and for a long moment. Then he is behind you, and his rapier has been through. | Stiff in the back, light on the toes, the blade held as at a lesson. |
+| **Stag Knight** `v_court_knight` | A coat of moss over plate, a hart's skull where the visor was, and a hart's legs. | heavy | Goes down on his haunches and **leaps the length of the hall**. | He marches. The hooves are heard before he is seen. |
+| **Veiled Hound** `v_court_hound` | A greyhound under a bride's veil, so that it need not see what it brings. | hunter | **Runs its course**, winding, to you and past you, and where it ran the veil is lying and holds you. | Long and low, never straight at you. |
+| **Lady of the Scent** `v_court_lady` | A hoop skirt two metres across, and in her hand a posy of what deer smell with. | caster | She **puts the scent on you**: it goes along, it bites, and it makes your arm weak. | She does not walk. The skirt glides. |
+| **Dancing Couple** `v_court_dance` | They have been dancing since the first evening, and grew together about the ribs. | bruiser | **May I have the pleasure**: they turn, and everything near is drawn into the turn. | In three, always, also when they strike. |
+| **The Hart in the High Seat** `v_court_hart` | *He was the quarry once. Then he was asked to sit.* White, crowned, robed in red, forty candles on his head. | guardian | Lowers his crown and **goes through the hall**; tosses it, and it **rains candles**. From two thirds on he **sits down like a king**, and whoever does not stand close to him then has no business here; and he calls his hounds. In the last third he **looks round the hall**, and one does well not to be where he looks. | As one who has all the time there is. He sits as a man does. |
+
+What stands there: the throne between two antlers as tall as a house, under a chandelier, with a mantle on it that sits there without anybody inside; arches of antler; harts cut out of moss, each with a real crown; the long table laid with hooves; three guests hung up by the feet with antlers bound on, as what the day has brought; chairs, urns, hunting horns, a basket of feet. The stairs are ivory with a runner of moss. Whoever runs through half the palace with the king finds him back in his chair: the court sits where the chair is.
+
+**Left out, for the critics' pass**: the page with the horn, the falconer and the carver of its card. **Known to be wrong**: the courtier's wig and the tufts of moss on things are cut like stones when one stands close; the stag knight's plate hardly shows from above; the couple reads as one wide person on a phone; the unseen hounds are puffs with teeth, not dogs; the king's mantle goes pale under his own chandelier. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

@@ -8,12 +8,12 @@ from quickplace import wall, post, stub, low, beyond, lamp, small, stair, thing,
 def make(f): BOOK[f.__name__] = f; return f
 V3 = lambda *p: np.array(p, float)
 STUFFS = dict(court_horn=((.50, .42, .27), 1, one, .52, 0), court_wax=((.72, .64, .44), 1, one, .40, 0), court_flame=((1., .84, .46), 1, one, .6, 0), court_moss=(TEX + 'moss_1_c.webp', .8, (.92, 1.14, .74), .96, 0), court_velvet=(TEX + 'moss_1_c.webp', .5, (.60, .84, .54), .92, 0),
-    court_wine=((.150, .026, .034), 1, one, .74, 0), court_lace=((.62, .57, .46), 1, one, .88, 0), court_black=((.036, .032, .036), 1, one, .70, 0), court_veil=((.52, .50, .44), 1, one, .80, 0), court_plate=((.34, .32, .27), 1, one, .42, .5), court_gland=((.40, .090, .075), 1, one, .28, 0), court_hoof=((.055, .045, .038), 1, one, .42, 0), court_white=((.64, .60, .50), 1, one, .82, 0)) if 'TEX' in globals() else {}
+    court_wine=((.150, .026, .034), 1, one, .74, 0), court_lace=((.62, .57, .46), 1, one, .88, 0), court_black=((.036, .032, .036), 1, one, .70, 0), court_veil=((.86, .84, .76), 1, one, .80, 0), court_plate=((.34, .32, .27), 1, one, .42, .5), court_gland=((.40, .090, .075), 1, one, .28, 0), court_hoof=((.055, .045, .038), 1, one, .42, 0), court_white=((.64, .60, .50), 1, one, .82, 0)) if 'TEX' in globals() else {}
 IV, IVL, IVD, MB, MO, MD, WAX, FLAME, HOOF = 'bone#b8a67c', 'bone#ccbc94', 'bone#83724e', 'limestone#b6a680', 'moss#4a6632', 'moss#2f431e', 'tooth#d8c898', 'glow#ffdc92', 'horn#2e2620'
 GORE_, SOIL = (.15, .016, .012), (.060, .058, .036)
 
 # ------------------------------------------------------------------------------------------------ what lies on the ground
-ground('court_a', 'marble', '#a8976c #57593a #6e5e3c #8a7440', pattern='star8', big=170, veins=.5, metal=.30, cracked=.45, lost=.03, across=3.4, over='moss', much=.30, overc='#465022', light=.86, sat=.72, dirt=.4)
+ground('court_a', 'marble', '#94835a #2c3524 #6e5e3c #8a7440', pattern='star8', big=170, veins=.35, metal=.96, cracked=.35, lost=.02, across=3.4, over='moss', much=.06, overc='#3a4420', light=.66, sat=.84, dirt=.3)
 ground('court_b', 'grass', '#1c1f0e #3b4a20 #566a30 #c8b890', long=6, tufts=.75, bare=.12, flowers=.10, lie=.1, across=3.4, light=.9, sat=.75)
 ground('court_c', 'carpet', '#36421e #a89a6c #434e26 #c0b080', figure='vine', big=70, worn=.18, moth=.10, across=2.8, light=.80, sat=.72)
 
@@ -32,7 +32,7 @@ def head(T, c, k=1., yaw=0., pitch=0., skin='skin#8f7a62', horns=1., eyes='pit',
     m = T.mark(); g = T.g; T.add(lump((.098, .128, .118), g, (0, .02, 0), .04, 1), T.st(skin)); T.add(lump((.066, .060, .070), g, (0, -.085, .045), .05, 0), T.st(skin)); T.add(tube([(0, .02, .10), (0, -.03, .142), (0, -.045, .10)], [.012, .022, .012], 4), T.st(skin)); T.add(lump((.106, .100, .118), g, (0, .075, -.035), .16, 1), T.st('hair#2c241c')); [T.add(lump((.024, .018, .02), g, (s * .040, .012, .102), .05, 0), T.st(eyes)) for s in (-1, 1)]; T.add(lump((.030, .020, .02), g, (0, -.085, .108), .05, 0), T.st('pit'))
     if horns: [antler(T, (s * .055, .11, -.01), s, .52 * horns, T.st(IV), tines=2, n=4) for s in (-1, 1)]; tied and T.add(tube([(math.sin(a) * .112, .075 + .02 * math.cos(a), math.cos(a) * .125) for a in np.arange(9) / 8 * TAU], .011, 4, cap=False), T.st('rope'))
     if sprig: T.add(K.blades(np.repeat([[0, -.085, .12]], 7, 0), (.5, .1, .5), g, 7, .20, .05), T.st('leafs#4a6632'))
-    T.spots and None; return T.shift(m, c, (pitch, yaw, 0), k)
+    return T.shift(m, c, (pitch, yaw, 0), k)
 def shield(T, c, r, w='panel#3c2c20'):
     """The board a head is nailed to, flat against a wall."""
     P = np.array([(-.72, .75), (0, .95), (.72, .75), (.80, .1), (.48, -.62), (0, -1.05), (-.48, -.62), (-.80, .1)]) * r; n = len(P); V = np.array([(x, y, 0) for x, y in P] + [(x * .88, y * .88, .06) for x, y in P] + [(0, 0, .065)]); F = [f for i in range(n) for j in [(i + 1) % n] for f in ((i, i + n, j), (j, i + n, j + n), (i + n, 2 * n, j + n))]; V = V + np.asarray(c, float); F = np.array(F); m = np.cross(V[F[2, 1]] - V[F[2, 0]], V[F[2, 2]] - V[F[2, 0]]); T.add((V, F if m[2] > 0 else F[:, ::-1], None), T.st(w))
@@ -71,12 +71,12 @@ beyond('v_court_beyond_a', 'marble', '#6c6448 #4a4a32 #5a4a2c', of='limestone li
 def runner(T, at, q):
     P = [(2.03, .012)]
     for i in range(8): z, y = K_Z(i), .25 * (i + 1); P += [(z + .022, y - .02), (z - .01, y + .020), (K_Z(i + 1) + .03, y + .020)]
-    g = T.g; X = np.linspace(-1, 1, 5); V = np.array([(x * .86 + (g.normal(0, .035) if abs(x) == 1 else 0), y - (.028 if abs(x) == 1 else 0) + g.normal(0, .004), z) for z, y in P for x in X]); F = grid(None, 4, len(P) - 1); m = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]); m2 = np.cross(V[F[16, 1]] - V[F[16, 0]], V[F[16, 2]] - V[F[16, 0]]); T.add((V, F if m2[1] + m2[2] + m[1] + m[2] > 0 else F[:, ::-1], np.column_stack([V[:, 0], V[:, 1] - V[:, 2]])), T.st('moss#48642f'))
+    g = T.g; X = np.linspace(-1, 1, 5); V = np.array([(x * .86 + (g.normal(0, .035) if abs(x) == 1 else 0), y - (.028 if abs(x) == 1 else 0) + g.normal(0, .004), z) for z, y in P for x in X]); F = grid(None, 4, len(P) - 1); m = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]); m2 = np.cross(V[F[16, 1]] - V[F[16, 0]], V[F[16, 2]] - V[F[16, 0]]); T.add((V, F if m2[1] + m2[2] + m[1] + m[2] > 0 else F[:, ::-1], np.column_stack([V[:, 0], V[:, 1] - V[:, 2]])), T.st('moss#2e4220'))
     for i in (0, 3, 6):
         for s in (-1, 1): t = antler(T, (s * 1.84, .25 * (i + 1) - .02, K_Z(i) - .22), s, .82, T.st(IV), (0, 90 if s > 0 else -90, 0), tines=2, n=4, spread=.6, big=1.4); light_(T, t[1], .10, .026)
     [tuft(T, (s * 1.62, .25 * (i + 1), K_Z(i) - .34), .20, h=.34) for s, i in ((-1, 1), (1, 2), (-1, 5), (1, 5), (1, 7))]; T.spot((.3, .75, .4), .30, GORE_, .8, .4, (.2, .25, 1.4))
 K_Z = lambda i: 2 - i * .5
-stair('v_court_stair', 'limestone', '#b8a880', extra=runner, seed=7)
+stair('v_court_stair', 'limestone', '#a89870', extra=runner, seed=7)
 
 # ------------------------------------------------------------------------------------------------ light: a crown on a pole, and a pair that holds it out of the wall
 @thing('v_court_lamp_a', tris=900, out=384)
@@ -95,7 +95,7 @@ def _(g):
 def _(g):
     r = g.g; g.steps(w=5.8, n=3, rise=.22, tread=.50, stuff=MB, round_=True); y0 = .64
     V = np.array([(x * (.72 + .10 * (z > 1)), y + .022, z) for z, y in ((3.05, 0), (2.92, .02), (2.90, .22), (2.42, .22), (2.40, .44), (1.92, .44), (1.90, .66), (.3, .66)) for x in (-1, -.3, .3, 1)]); F = grid(None, 3, 7); m = np.cross(V[F[-1, 1]] - V[F[-1, 0]], V[F[-1, 2]] - V[F[-1, 0]]); g.add((V, F if m[1] > 0 else F[:, ::-1], np.column_stack([V[:, 0], V[:, 1] - V[:, 2]])), g.st(MO))
-    m0 = g.mark(); s0 = len(g.spots); g.throne(at=(0, y0, -.55), h=3.1, stuff=IV, cushion='brocade#4a1a20', spikes=5, steps=0, skulls=False)
+    m0 = g.mark(); g.throne(at=(0, y0, -.55), h=3.1, stuff=IV, cushion='brocade#4a1a20', spikes=5, steps=0, skulls=False)
     # who sits in it: a mantle of moss with nobody inside
     C = Clay(.034); y = y0 + .56; C.path([V3(0, y + .10, -.70), V3(0, y + .55, -.74), V3(0, y + .98, -.72), V3(0, y + 1.16, -.70)], V3(.26, .25, .30, .17), .10, n=2)
     for s in (-1, 1): C.path([V3(s * .15, y + .14, -.68), V3(s * .23, y + .17, -.18), V3(s * .25, y - .10, .02), V3(s * .30, y - .60, .16)], V3(.17, .17, .16, .22), .08, n=2); C.path([V3(s * .30, y + .98, -.70), V3(s * .50, y + .62, -.58), V3(s * .56, y + .36, -.10)], V3(.15, .13, .10), .06, n=2)
@@ -121,7 +121,7 @@ def _(g):
 # ------------------------------------------------------------------------------------------------ what stands in the rooms
 @thing('v_court_table', tris=2500, out=512, seed=21)
 def _(g):
-    r = g.g; W = 1.75; g.add(K.cube((0, .86, 0), (W * 2, .09, 1.15), r, .004, .02), g.st('panel#4a3828')); g.add(K.cube((0, .945, 0), (W * 2.02, .025, 1.02), r, .003, .01), g.st('moss#48642f')); [K.drape(g, (-W, .95, s * .55), (W, .95, s * .55), .52, g.st('moss#48642f' if s > 0 else MD), None, 7, .035, .3, 16, 3, n=(0, 0, s)) for s in (-1, 1)]
+    r = g.g; W = 1.75; g.add(K.cube((0, .86, 0), (W * 2, .09, 1.15), r, .004, .02), g.st('panel#4a3828')); g.add(K.cube((0, .945, 0), (W * 2.02, .025, 1.02), r, .003, .01), g.st('moss#2e4220')); [K.drape(g, (-W, .95, s * .55), (W, .95, s * .55), .52, g.st('moss#48642f' if s > 0 else MD), None, 7, .035, .3, 16, 3, n=(0, 0, s)) for s in (-1, 1)]
     [antler(g, (x, .0, 0), s, 1.05, g.st(IV), (0, 90, 0), tines=1, n=5, big=2.0) for x in (-1.3, 1.3) for s in (-1, 1)]
     for x in (-1.35, -.55, 1.35):
         for s in (-1, 1):
@@ -163,13 +163,13 @@ def _(g):
 def _(g):
     r = g.g; [g.add(tube([(x, .46, z), (x * 1.15, .22, z * 1.1), (x * 1.05, .0, z * 1.25)], [.030, .024, .028], 5), g.st('panel#4a3828')) for x in (-.24, .24) for z in (-.22, .22)]; g.add(K.cube((0, .42, 0), (.58, .07, .54), r, .004, .015), g.st('panel#4a3828')); g.add(put(K.dome(.27, .10, 9, 2), (0, .48, .0)), g.st('brocade#5a1c24')); g.add(K.cube((0, .48, -.25), (.50, .52, .06), r, .004, .015), g.st('panel#4a3828')); g.add(K.cube((0, .54, -.215), (.38, .40, .03), r, .004, .01), g.st('brocade#5a1c24')); [antler(g, (s * .20, .95, -.25), s, .66, g.st(IV), (-8, 0, 0), tines=2, n=5, spread=.7, big=1.3) for s in (-1, 1)]; tuft(g, (.05, .98, -.25), .20)
 small('v_court_urn', 'urn', '#b8a880 #8c7c58', size=1.15, seed=3, extra=lambda T, at, q: (lambda y: (tuft(T, (0, y - .02, 0), .24, h=.6), [antler(T, (s * .05, y + .05, 0), s, .55, T.st(IVL), (0, 30, 0), tines=2, n=4, big=1.2) for s in (-1, 1)]))(T.ends()[1][1]))
-@thing('v_court_hooves', tris=900, out=256, brk=['straw', 10, dict(goods='bone', mix='bone')])
+@thing('v_court_hooves', tris=900, out=256, brk=['straw', 10, dict(goods='hair', mix='bone')])
 def _(g): r = g.g; g.add(tube([(0, 0, 0), (0, .16, 0), (0, .34, 0), (0, .38, 0)], [.24, .31, .33, .36], 12, cap=False, shape=lambda a, i: 1 + .03 * math.sin(a * 12 + i * 3.1)), g.st('wicker')); g.add(tube([(0, .24, 0), (0, .26, 0)], [.30, .28], 10), g.st('meat#5a1c1a')); [hoof(g, (math.sin(a) * q, .24 + .05 * j, math.cos(a) * q), 1.25, math.degrees(a), 24 + 30 * (j % 3), True) for j, (a, q) in enumerate(zip(np.arange(7) * 2.4, (.0, .14, .17, .16, .19, .12, .20)))]; g.spot((0, .3, .3), .16, GORE_, .9, .3, (.05, .0, .36))
 @thing('v_court_horns', tris=900, out=256, brk=['bone', 12, dict(along='y', mix='wood')])
 def _(g):
     r = g.g; g.add(tube([(0, .0, 0), (0, .10, 0), (0, .14, 0)], [.24, .20, .06], 9), g.st('limestone#8c7c58')); g.add(tube([(0, .1, 0), (0, 1.22, 0)], [.038, .030], 6), g.st(IVD)); t = [antler(g, (0, 1.12, 0), s, .50, g.st(IV), (0, 0, 0), tines=2, n=5, big=1.4) for s in (-1, 1)]
     for s, y, k, a0 in ((-1, .80, 1., 0), (1, .84, .9, 20), (1, .40, .8, -10)): P = [V3(s * (.05 + .30 * k * (1 - math.cos(q))) , y + .20 * k * math.sin(q * 1.0) - .0, .06 + .10 * q * k) for q in np.linspace(0, 4.4, 10)]; g.add(tube(P, np.linspace(.016, .085, 10) * k, 7), g.st('horn#7a6038' if s < 0 else 'horn#a89468')); d = unit(P[-1] - P[-2]); g.add(tube([P[-1] - d * .01, P[-1] + d * .03], [.080 * k, .100 * k], 8), g.st('gold#a08040'))
-@thing('v_court_stool', tris=900, out=256, brk=['wood', 9, dict(goods='coin', rich=[1.6, 1, 1.8])])
+@thing('v_court_stool', tris=900, out=256, brk=['wood', 9, dict(rich=[2.4, 1.2, 1.8])])
 def _(g): r = g.g; [antler(g, (math.sin(a) * .06, .02, math.cos(a) * .06), 1 if i % 2 else -1, .55, g.st(IVD), (30, math.degrees(a), 0), tines=0, n=5, big=2.) for i, a in enumerate((0, 1.57, 3.14, 4.71))]; g.add(K.cube((0, .40, 0), (.48, .05, .48), r, .004, .015), g.st('panel#4a3828')); g.add(put(K.dome(.30, .15, 10, 3), (0, .44, 0)), g.st('brocade#5a1c24')); [g.add(lump(.035, r, (sx * .24, .45, sz * .24), 0, 0), g.st('gold#a08040')) for sx in (-1, 1) for sz in (-1, 1)]; g.add(tube([(math.sin(a) * .13, .60, math.cos(a) * .13) for a in np.arange(10) / 9 * TAU], .020, 5, cap=False), g.st('gold#b08a3c')); [antler(g, (math.sin(a) * .13, .60, math.cos(a) * .13), 1 if i % 2 else -1, .26, g.st('gold#b08a3c'), (14, math.degrees(a), 0), tines=1, n=4, steps=1, big=1.5) for i, a in enumerate(np.arange(5) / 5 * TAU)]
 @thing('v_court_shoot', tris=420, out=256)
 def _(g): r = g.g; tuft(g, (0, .0, 0), .36, h=.34); [antler(g, (x, .04, z), s, k, g.st(IVL if k > .7 else IV), (0, a, 0), tines=2, n=4, steps=1, big=1.3) for x, z, s, k, a in ((-.10, .02, -1, .95, 20), (.12, -.05, 1, .75, -30), (.02, .16, 1, .50, 80))]; g.add(K.blades([(math.sin(a) * .22, .05, math.cos(a) * .2) for a in np.arange(12)], UP, r, 12, .22, .05, droop=.5), g.st('leafs#5c7a3a'))
@@ -194,7 +194,7 @@ def v_court_courtier():
 def v_court_knight():
     """Stag Knight: plate, a hart's skull for a helm, and under the tabard a hart's hind legs."""
     def legs(T, at, q):
-        g = T.g; k = q.k; [T.spots.append(x) for x in ()]
+        g = T.g; k = q.k
         for s in 'LR':
             h, f, sg = at['shin' + s], at['foot' + s], QB.side(s); m = (h + f) / 2; T.add(tube(spline([h + V3(0, .02, .05), h + V3(0, -.16, -.10) * k, m + V3(0, -.10, -.20) * k, f + V3(0, .02, -.03) * k], 2), np.array([.105, .10, .085, .070, .062, .050, .046]) * k, 7), 'badger' if 'badger' in globals() else 'dun', bone='shin' + s); T.add(lump((.060, .075, .070) * np.array(k), g, m + V3(0, -.10, -.23) * k, .1, 1), 'dun', bone='shin' + s)
             [T.add(tube([f + V3(x, .05, .0) * k, f + V3(x, -.03, .06) * k, f + V3(x * 1.2, -.085, .12) * k], np.array([.045, .058, .050]) * k, 6), 'court_hoof', bone='foot' + s) for x in (-.034, .034)]
@@ -248,7 +248,7 @@ def v_court_hart():
         for j, z in enumerate(Z):
             near = np.abs(mid[:, 2] - np.clip(z, zr + .05, zf)) < .10 * s; top = mid[near][:, 1].max() if near.any() else 1.4 * s; top = top - .5 * s * max(0, (zr + .06 * s - z) / (.36 * s)) ** 1.3; w = .24 * s; foot = .42 * s + .08 * s * math.sin(j * 1.8) - .24 * s * max(0, 1 - j / 4)
             for i, x in enumerate(X): t = abs(x); y = top + .045 * s - max(0, top - foot) * max(0, (t - .25) / .75) ** 1.35; V.append((math.copysign(min(t / .34, 1.) * w + max(0, t - .34) * .20 * s * (1 + .25 * math.cos(j * 1.6 + (3 if x > 0 else 0))), x) if t > .01 else 0., y, z))
-        V = np.array(V); F = grid(None, 14, 12); h = F.shape[0] // 2; m = np.cross(V[F[h, 1]] - V[F[h, 0]], V[F[h, 2]] - V[F[h, 0]]); F = F if m[1] > 0 else F[:, ::-1]; T.add(backed(V, F), 'court_velvet', bone='*'); E = [*V[:: 15], *V[12 * 15:], *V[::-15][:13]]; T.add(tube(V[12 * 15:13 * 15], .060 * s, 6), 'court_white', bone='*'); [T.add(tube(V[e::15], .042 * s, 5), 'court_white', bone='*') for e in (0, 14)]; T.add(tube(V[0:15], .042 * s, 5), 'court_white', bone='*')
+        V = np.array(V); F = grid(None, 14, 12); h = F.shape[0] // 2; m = np.cross(V[F[h, 1]] - V[F[h, 0]], V[F[h, 2]] - V[F[h, 0]]); F = F if m[1] > 0 else F[:, ::-1]; T.add(backed(V, F), 'court_wine', bone='*'); E = [*V[:: 15], *V[12 * 15:], *V[::-15][:13]]; T.add(tube(V[12 * 15:13 * 15], .060 * s, 6), 'court_white', bone='*'); [T.add(tube(V[e::15], .042 * s, 5), 'court_white', bone='*') for e in (0, 14)]; T.add(tube(V[0:15], .042 * s, 5), 'court_white', bone='*')
         c = V3(0, V[12 * 15 + 7][1] - .28 * s, zf + .10 * s); ch = [q.ask(c + V3(x, abs(x) * 1.1, .3) * s)[0] for x in np.linspace(-.22, .22, 9)]; T.add(tube([p + V3(0, 0, .03 * s) for p in ch], .024 * s, 5), 'gold' if 'gold' in globals() else 'brass', bone='*')
         a = hd(0, .20, -.02); [T.add(tube([a + V3(math.sin(b) * .085, 0, math.cos(b) * .10 - .0) * s, a + V3(math.sin(b) * .11, .10 + .05 * (i % 2), math.cos(b) * .125) * s], [.022 * s, .006 * s], 4), 'oldgilt', bone='head') for i, b in enumerate(np.arange(9) / 9 * TAU)]; T.add(tube([a + V3(math.sin(b) * .09, .0, math.cos(b) * .105) * s for b in np.arange(13) / 12 * TAU], .020 * s, 5, cap=False), 'oldgilt', bone='head')
         T.spot(hd(0, -.05, .30), .14 * s, GORE_, .95, .3, hd(0, -.25, .2)); T.add(blades(hd(0, -.08, .12), V3(0, -1, .1), g, 16, .26 * s, .012 * s), 'court_white', bone='head')

@@ -11,7 +11,7 @@
 //  Guardian       the Last Trumpeter at Muster: reveille, charge, retreat. He has not breathed out since
 //  Song           a cracked trumpet a long way off, strings underneath, a snare that marches
 const D90 = Math.PI / 2, D45 = Math.PI / 4, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-const L = (c, p, r, o = {}) => ({ c, p, r, flick: .10, soft: .7, ...o }), POST = L([1, .60, .24], 25, 9.5, { halo: .27 }), WAX = L([1, .56, .22], 13, 7, { halo: .26 }), CRESSET = L([1, .42, .12], 32, 10.5, { flick: .30, fire: 1.6, halo: .28 }), PANE = L([1, .56, .20], 9, 5.5, { flick: .06, soft: .35, halo: .30 });          // halo: more than a third of it lies over hero and foes like milk
+const L = (c, p, r, o = {}) => ({ c, p, r, flick: .10, soft: .7, ...o }), POST = L([1, .60, .24], 22, 9.5, { halo: .26 }), WAX = L([1, .56, .22], 11, 7, { halo: .26 }), CRESSET = L([1, .42, .12], 32, 10.5, { flick: .30, fire: 1.6, halo: .28 }), PANE = L([1, .56, .20], 9, 5.5, { flick: .06, soft: .35, halo: .30 });          // halo: more than a third of it lies over hero and foes like milk
 const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), pool = (o, A, r = 1.8, x = 0, z = 0) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r });
 /** Measured from the middle of the room. Nothing in this land stands askew: yaw 0 looks along +z, D90 along +x. */
 const set = (o, A, m, x, z, f = {}) => A.put(m, o.cx + x, o.cz + z, { yaw: 0, r: 1, solid: .6, ...f });
@@ -38,6 +38,8 @@ export const barracks = (LAMPS) => ({
   // boards wherever there is a roof on the plan, right up to the wall; the way through the yards is gravel, and what the carts have left of it
   inlay: (rm, X, Z, n, D) => (rm && HOUSE.includes(rm.kind) && Math.max(Math.abs(X - rm.cx) - rm.w * 2, Math.abs(Z - rm.cz) - rm.h * 2) < -.1 ? 1 : 0),
   earth: (rm, X, Z, n) => (!rm ? s(.40, .58, n) : rm.kind === 'latrine' || rm.kind === 'stables' ? s(.24, .40, n + .1) : rm.kind === 'punishment' ? s(.42, .60, n + .04) : HOUSE.includes(rm.kind) ? 0 : s(.66, .80, n)), water: () => 0,
+  /** What every other land sets along a wall is a jar. Here it is a bucket: nobody was ever issued a jar. */
+  after(A) { for (const p of A.props) if (p.m === 't_clay_jar') p.m = 'v_barr_bucket'; },
   dress: {
     /** The guard has the roster. You are not on it, and that has been noted. */
     gatehouse(o, A) { by(o, A, 'v_barr_gate', 0, 0, 1.3, { r: 2.6, solid: 1.6, force: true }); set(o, A, 'v_barr_sentrybox', -4.6, -5.6, { r: 1.1, solid: .8, force: true }); set(o, A, 'v_barr_sentrybox', 1.6, -5.6, { r: 1.1, solid: .8, force: true }); set(o, A, 'v_barr_roster', 4.6, -5.4, { r: .9, solid: .5 }); set(o, A, 'v_barr_lantern', -1.5, -5.0, LAMP); set(o, A, 'v_barr_lantern', -4.8, 4.2, { ...LAMP, yaw: D90 }); row(o, A, 'v_barr_marker', 3, 3.6, 5.6, -2.4, 0, { r: .4, solid: .2 }); row(o, A, 'v_barr_boots', 2, -2.6, 5.4, -2.2, 0, { r: .7, solid: .3 }); set(o, A, 'v_barr_crate', 5.4, .4, { r: .6, solid: .45 }); set(o, A, 'v_barr_arms', 4.7, 3.1, { r: .9, solid: .6 }); set(o, A, 'v_barr_drums', -1.8, 1.8, { r: .8, solid: .6 }); },

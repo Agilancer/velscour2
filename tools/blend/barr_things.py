@@ -163,7 +163,7 @@ def v_barr_drums():
 @make
 def v_barr_marker():
     """A post for the right-hand man to stand on. Limed on Saturdays."""
-    T = Thing('v_barr_marker', 527, sat=.9, light=1.42, blood=.05, land=('hoar', .22)); g = T.g; box(T, (0, .06, 0), (.46, .16, .46), 'barr_stone', .012, tip=.08); box(T, (0, .44, 0), (.27, .66, .27), 'barr_chalk', .008, tip=.10); box(T, (0, .80, 0), (.26, .10, .26), 'barr_chalk', .008, tip=.55)
+    T = Thing('v_barr_marker', 527, out=256, sat=.9, light=1.42, blood=.05, land=('hoar', .22)); g = T.g; box(T, (0, .06, 0), (.46, .16, .46), 'barr_stone', .012, tip=.08); box(T, (0, .44, 0), (.27, .66, .27), 'barr_chalk', .008, tip=.10); box(T, (0, .80, 0), (.26, .10, .26), 'barr_chalk', .008, tip=.55)
     for q in range(4): R = turn((0, 90 * q, 0)); number(T, '3173'[q], R @ np.array([0, .47, .132]), .19, INK, .015, R @ np.array([1., 0, 0]))
     m, _ = meld([lump((.16, .035, .15), g, (.01, .835, 0), .2, 2)], .02, 2, 90); T.add(m, 'barr_snow'); return T
 @make
@@ -181,7 +181,7 @@ def v_barr_boots():
 @make
 def v_barr_letters():
     """Dear mother, they say it will be over by spring."""
-    T = Thing('v_barr_letters', 529, sat=.9, light=1.20, blood=.10, land=('hoar', .10)); g = T.g; m, f = meld([lump((.40, .13, .34), g, (0, .05, 0), .10, 3), lump((.24, .15, .20), g, (-.06, .17, -.02), .10, 2)], .03, 2, 200); T.add(m, 'barr_paper'); ask = on(m[0], m[1])
+    T = Thing('v_barr_letters', 529, out=256, sat=.9, light=1.20, blood=.10, land=('hoar', .10)); g = T.g; m, f = meld([lump((.40, .13, .34), g, (0, .05, 0), .10, 3), lump((.24, .15, .20), g, (-.06, .17, -.02), .10, 2)], .03, 2, 200); T.add(m, 'barr_paper'); ask = on(m[0], m[1])
     fv, ff = np.asarray(m[0]), np.asarray(m[1]); ar = np.linalg.norm(np.cross(fv[ff[:, 1]] - fv[ff[:, 0]], fv[ff[:, 2]] - fv[ff[:, 0]]), axis=1) * (normals(fv, ff)[ff[:, 0], 1] > -.2)
     for i, j in enumerate(g.choice(len(ff), 150, p=ar / ar.sum())):
         p, n = ask(fv[ff[j]].mean(0) + g.normal(0, .02, 3)); n = unit(n + [0, .15, 0]); d = unit(np.cross(n, g.normal(size=3))); q = p + n * .014; q[1] = max(q[1], .012); l = g.uniform(.15, .21); u_ = unit(n + g.normal(0, .16, 3)); s_ = unit(np.cross(u_, d)) * l * .33; e_ = d * l / 2; T.add((np.array([q - e_ - s_, q + e_ - s_, q + e_ + s_, q - e_ + s_, q - u_ * .02]), np.array([(0, 1, 2), (0, 2, 3), (1, 0, 4), (2, 1, 4), (3, 2, 4), (0, 3, 4)]), None), 'barr_paper'); i % 3 or T.spot(q + u_ * .003, .013, (.42, .05, .04), .95, .5)
@@ -190,7 +190,7 @@ def v_barr_letters():
 @make
 def v_barr_bucket():
     """It has been emptied, but not lately."""
-    T = Thing('v_barr_bucket', 530, sat=.92, light=1.10, blood=.5, land=('hoar', .10)); g = T.g; tub(T, (0, 0, 0), .22, .34, 'barr_deal', 11, 2, 'gut', .80); a = np.linspace(0, math.pi, 9); T.add(tube(np.column_stack([np.cos(a) * .235, .33 + np.sin(a) * .03, np.sin(a) * .20 + .02]), .010, 4), 'barr_iron')
+    T = Thing('v_barr_bucket', 530, out=256, sat=.92, light=1.10, blood=.5, land=('hoar', .10)); g = T.g; tub(T, (0, 0, 0), .22, .34, 'barr_deal', 11, 2, 'gut', .80); a = np.linspace(0, math.pi, 9); T.add(tube(np.column_stack([np.cos(a) * .235, .33 + np.sin(a) * .03, np.sin(a) * .20 + .02]), .010, 4), 'barr_iron')
     C = Clay(.0065); at = {'handL': np.array([0, .0, 0.]), 'foreL': np.array([0, -.24, 0.])}; C.on('foreL').cap(at['foreL'], at['handL'], .030, .020, .01); hand(C, at, 'L', 1., .55, .2); V, F, n = C.skin(); v, f = fewer(V, F, 300); [T.add((v @ turn(r).T + p, f, None), 'pallor', fine=(V @ turn(r).T + p, n @ turn(r).T)) for r, p in (((14, 30, 10), np.array([.05, .36, .02])), ((-20, 200, 14), np.array([-.09, .33, -.03])))]; at = {'footL': np.array([0, .095, 0.])}; C = Clay(.0065); foot(C, at, 'L', 1., 0.); C.cap((0, .09, -.01), (0, .22, -.03), .032, .040, .02, bone='footL'); V, F, n = C.skin(); v, f = fewer(V, F, 200); R = turn((-150, 20, 0)); T.add((v @ R.T + [.0, .47, .03], f, None), 'pallor', fine=(V @ R.T + [.0, .47, .03], n @ R.T)); gore(T, (.02, .30, .22), .7, 3, .2); return T
 
 

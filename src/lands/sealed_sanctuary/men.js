@@ -34,8 +34,10 @@ const door = (r) => {
   ahead(r, p && track(RIM, t) > .02 ? PALMS : TRUNK, .62, p && track(FALL, t) > 24 ? 0 : 1);          // neither knee nor breast nor face goes through it
   const A = doing(r, /^atk/); if (A) { const w = share(A) * track([[.10, 0], [.28, 1], [1.04, 1], [1.40, 0]], A.t); arm(r, 'R', spot(r, 'hngd', track(KNOCK, A.t)), w, null, [.9, -.30, -.30]); look(r, r.id.handR, hammer(r), way(r, 'hngd', track(HEAD, A.t)), w); }
   const rim = p ? k * track(RIM, t) : 0; lay(r, 'L', spot(r, 'hngd', [.500, .880, -.040]), (1 - on) * (1 - rim), way(r, 'hngd', [.05, -.10, 1]), way(r, 'hngd', [-1, 0, .2]), [.9, -.4, -.3]);          // the hand that has not let go of its edge since
-  if (rim > .01) for (const s of 'LR') { const x = s === 'L' ? .27 : -.27; lay(r, s, spot(r, 'hngd', [x, track(HIGH, t), -.035]), rim, way(r, 'hngd', [s === 'L' ? .15 : -.15, 1, 0]), way(r, 'hngd', [0, 0, 1]), [.8, -.5, -.3]); }
-  if (p && t > .90 && t < 1.62) { const w = k * sstep(.92, 1.02, t) * (1 - sstep(1.44, 1.60, t)); for (const s of 'LR') lay(r, s, spot(r, 'hngd', [s === 'L' ? .36 : -.38, 1.02, -.03]), w, way(r, 'hngd', [s === 'L' ? .2 : -.2, 1, 0]), way(r, 'hngd', [0, 0, 1]), [1, .1, -.3]); }          // and lies on it with both hands spread
+  // the left palm lies flat on the wood; the right hand has the hammer, so it is the fist that leans there, and the haft lies along the planks
+  const leans = (x, y, w, up) => { if (w < .01) return; arm(r, 'R', spot(r, 'hngd', [x, y, -.125]), sstep(.40, 1, w), null, [.8, -.5, -.3]); look(r, r.id.handR, hammer(r), way(r, 'hngd', up), sstep(0, .55, w)); };          // first the hammer goes up, then the arm goes in: else it passes through the wood
+  if (rim > .01) { lay(r, 'L', spot(r, 'hngd', [.27, track(HIGH, t), -.035]), rim, way(r, 'hngd', [.15, 1, 0]), way(r, 'hngd', [0, 0, 1]), [.8, -.5, -.3]); leans(-.27, track(HIGH, t) - .08, rim, [-.20, .92, -.34]); }
+  if (p && t > .90 && t < 1.62) { const w = k * sstep(.92, 1.02, t) * (1 - sstep(1.44, 1.60, t)); lay(r, 'L', spot(r, 'hngd', [.36, 1.02, -.03]), w, way(r, 'hngd', [.2, 1, 0]), way(r, 'hngd', [0, 0, 1]), [1, .1, -.3]); leans(-.36, 1.0, w, [-.45, .85, -.28]); }          // and lies on it on both
 };
 /** Nobody holds it any more: it goes over outwards and lies on its face. Struck from the front he falls the other way, back into the room, and for the first time one sees him; struck from behind he goes after it. */
 const FACE = [[.10, 0], [.40, 6], [.92, 88, 'i'], [1.0, 83, 'o'], [1.08, 88, 'i']];

@@ -1,0 +1,23 @@
+// The lands that are not fetched before somebody goes there. Two hundred and more are to come, and a phone should not carry the code of all of them before the first step.
+// Each has a folder: index.js says what there is, kit.js the ground and the rooms (world/lands.js says how), foes.js who lives there (data/vale.js), motion.js how they move (anim/vale.js), deeds.js what
+// their great blows do (game/vale.js), only.js what happens nowhere else, voices.js how they sound. bring() lays all of it beside what the game knows already; the second time it does nothing.
+import { FOES } from '../data/foes.js';
+import { BRITTLE, LITTER, L } from '../data/brittle.js';
+import { KITS } from '../world/kits.js';
+import { LAMPS } from '../world/lands.js';
+import { MOODS } from '../world/moods.js';
+import { SKY } from '../render/weather.js';
+import { learn } from '../anim/creatures.js';
+import { learnDeeds } from '../game/strikes.js';
+import { teach } from '../audio/audio.js';
+/** kit -> its folder. One line for each. */
+export const LATER = {
+  crowfield: () => import('./crowfield/index.js'),
+};
+const here = {};
+/** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */
+export const bring = (kit) => (LATER[kit] ? here[kit] ||= LATER[kit]().then(({ land: A }) => {
+  Object.assign(FOES, A.foes); KITS[kit] = A.kit(LAMPS); MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); LITTER[kit] = L(A.litter); learn(A); learnDeeds(A.deeds); teach(A.voices); return A;
+}).catch((e) => { delete here[kit]; throw e; }) : Promise.resolve(null));
+/** Every one of them: for the tests and the viewers. */
+export const all = () => Promise.all(Object.keys(LATER).map(bring));

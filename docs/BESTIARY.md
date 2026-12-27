@@ -47,6 +47,24 @@ The road was given up, and what came down to it has divided the moor between its
 | **Den Mother** `den_mother` | Stands up when one of hers has been killed. Wears the ones that did not live. | summoner | Says "hunt", and every wolf that hears it comes from where it stands; if there is none, two come. Pounces. | Upright, because it hurts more people that way. |
 | **Old Tuskfather** `old_tuskfather` | *Seven parishes have hunted him. He has brought three of the hunters back.* | guardian | A charge that ends in a wall and leaves him stunned; tears up the ground until the spears fall out of him, and they can be thrown back; then the hunt on his back opens its eyes. | Four legs and three dead men; they swing after him. |
 
+## Crowfield: the harvest home
+
+The harvest came in screaming, and it has not stopped working since. Ten kinds that are met nowhere else, and a wedding. The stubble burns: whoever fights with fire there fights with the wind as well, and so do they.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Hired Man** `hired_man` | Taken on for the harvest and never paid off. One boot, one stake, a sickle. | ambusher | Hangs on a pole among the scarecrows that are only scarecrows, and comes down **when you have gone past**. | Loose, on the stake, the hat leading. |
+| **Sheaf Binder** `sheaf_binder` | She tied four hundred a day. She has tied herself in by now. | grabber | Throws a band of straw round you: a sheaf stands where you stood, for a breath and a half. | Stooped under the sheaf on her back, the rake trailing. |
+| **Crow Coat** `crow_coat` | There is nobody in it. There is a flock. | shooter | Empties a sleeve at you, birds and all. Where it falls, the coat lies flat and the crows go on. | Too light: the coat arrives, the legs follow. |
+| **Plough Ghoul** `plough_ghoul` | They had eaten the horse, so he put his brother in the traces. | bruiser | Puts the share in and ploughs: a furrow stays open behind him that slows. | Leans into straps that are not fastened to anything. |
+| **Reaping Wheel** `breaking_wheel` | A wheel for breaking people on, let off its post. The man is still working. | charger | Bowls down the row, and lies down like a coin, round and round and lower, with the scythes out. | It rolls. He goes round with it. |
+| **Rook Nurse** `rook_nurse` | Carries the nest on her head so that the wind cannot have it. | summoner | Lays eggs about you that hatch if you stand by; calls the rooks down on one spot. | Head level, always. Everything under it hobbles. |
+| **Straw Hound** `straw_hound` | The farm dog, stuffed, with the stove still lit. | bomb | Runs through the stubble with its tail burning. Dead, it **goes on burning until it bursts**. | On four legs, the tail held high like a torch. |
+| **Gleaner** `gleaner` | You may keep what the reapers leave. She went in after it, and the corn closed. | hunter | One long swathe with both arms, all the way round. | Bent double under her own corn. |
+| **Walking Rick** `walking_rick` | Those who slept in it for the warmth have learned to walk it. | heavy | Falls on you. Throws the forks that are stuck in it. When it comes apart, **two of the men in it get up**. | Two sheaves for legs, a rock from one to the other. |
+| **Turnip Jack** `turnip_jack` | Three heads on the belt, one on the neck, and he is not particular which. | artillery | Bowls his own head: it hops three times and lights the field at every hop; then he puts on the next. | Knees high, like somebody who has been taught to dance by a stork. |
+| **The Scarecrow Wedding** `straw_groom` `straw_bride` `straw_parson` | *They have kept you a seat.* | guardian | **Three bodies and one life.** One comes down from the pole while the other two watch, and they change over; under two thirds all three come down; at the last third there is one left, with the straw of the others in him. | The groom mows. The bride glides. The parson counts his steps. |
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

@@ -522,10 +522,12 @@ const STAND = {
 const standing = (I) => (Array.isArray(I) ? I.map(standing) : I.includes('@') ? I : I[0] === '~' ? I + (STAND[I.slice(1)] || '').replace(/^@(-?\d+)/, (_, d) => '@' + -d) : I + (STAND[I] || ''));
 /** Something long in the right hand is carried clear of the floor while the body climbs: that arm has keys of its own. */
 const held = (c, arm) => { if (!arm) return c; for (const [, v] of c.keys) for (const [n, l, r] of [['arms', 'aL', 'aR'], ['fores', 'fL', 'fR'], ['hands', 'hL', 'hR']]) { if (v[n]) { v[l] = v[n]; delete v[n]; } delete v[r]; } c.keys.push(...arm); return c; };
-export function ownFoes(C) {
+/** Further lines for AIM, from a land that comes later. */
+export const aims = (A) => Object.assign(AIM, A);
+export function ownFoes(C, only) {
   let n = 0;
   for (const k in OWN_FOES) {
-    const D = C[k], X = OWN_FOES[k]; n++; if (!D) continue; const { clips, pose, hurts, rise, moves, gaitOf, stays = [], lift, ...rest } = X; Object.assign(D, rest); if (FOES[k]) D.speed = FOES[k].speed * (FOES[k].runs ? 1 : .62); D.stiff ??= [0, 0, 34, 44]; D.eyes ??= FOES[k]?.boss ? -24 : -12; if (gaitOf) D.gait = { ...D.gait, ...gaitOf }; if (moves) D.moves = { ...D.moves, ...moves }; if (lift && D.moves) { const a = D.moves.add || {}; D.moves = { ...D.moves, add: { ...a, neck: plus(a.neck || O, [-lift * .45, 0, 0]), head: plus(a.head || O, [-lift * .55, 0, 0]) } }; } D.extra = [...new Set([...(D.extra || []), ...Object.keys(X.fist || {}).flatMap((s) => ['fing' + s, 'tip' + s])])];
+    const D = C[k], X = OWN_FOES[k]; n++; if (!D || (only && !only.includes(k))) continue; const { clips, pose, hurts, rise, moves, gaitOf, stays = [], lift, ...rest } = X; Object.assign(D, rest); if (FOES[k]) D.speed = FOES[k].speed * (FOES[k].runs ? 1 : .62); D.stiff ??= [0, 0, 34, 44]; D.eyes ??= FOES[k]?.boss ? -24 : -12; if (gaitOf) D.gait = { ...D.gait, ...gaitOf }; if (moves) D.moves = { ...D.moves, ...moves }; if (lift && D.moves) { const a = D.moves.add || {}; D.moves = { ...D.moves, add: { ...a, neck: plus(a.neck || O, [-lift * .45, 0, 0]), head: plus(a.head || O, [-lift * .55, 0, 0]) } }; } D.extra = [...new Set([...(D.extra || []), ...Object.keys(X.fist || {}).flatMap((s) => ['fing' + s, 'tip' + s])])];
     if (D.moves?.idle) D.moves = { ...D.moves, idle: standing(D.moves.idle), ...(/crouching|blocking/.test(D.moves.idle) ? { rest: .14 } : {}) };
     const had = { ...D.clips }, all = { ...clips }; if (rise && !all.rise) all.rise = held(RISES[rise[0]](rise[1]), rise[1]?.arm); if (hurts) { delete D.clips.hurt2; Object.assign(all, HURTS[hurts[0]](hurts[1])); }
     for (const q in all) { const c = typeof all[q] === 'function' ? all[q](D.clips) : all[q]; if (c) { const fresh = !(q in D.clips); D.clips[q] = made(c, D); if (fresh && /^atk/.test(q)) D.clips = { ...Object.fromEntries(Object.entries(D.clips).filter(([n]) => !/^(hurt|die|rise)/.test(n))), ...D.clips }; } else delete D.clips[q]; }

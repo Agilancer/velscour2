@@ -48,7 +48,7 @@ const AXIS = { x: 0, y: 1, z: 2 };
 export function wayOf(name) { const [m, n, , , o] = BRITTLE[name], M = MATTER[m], g = [1, 1, 1]; g[AXIS[o.along || 'x']] = M.grain; let s = 0; for (const c of name) s = (s * 31 + c.charCodeAt(0)) % 9973; return { n, grain: g, thick: M.thick, deep: M.deep, fine: M.fine || .12, seed: s + 1 }; }
 
 /** What each kind of land leaves lying about, small to middling: [name, weight]. gen.js strews these; what stands in the rooms already breaks as well. */
-const L = (t) => t.split(' ').map((q) => { const [m, w] = q.split(':'); return [m, +w || 1]; });
+export const L = (t) => t.split(' ').map((q) => { const [m, w] = q.split(':'); return [m, +w || 1]; });
 export const LITTER = {
   temple: L('t_clay_jar:5 t_urn:4 t_crate:3 t_barrel:3 t_offering_box:1 t_book_heap:1.5 t_candle_floor:2 t_skull_candles:1.4 t_bone_pile:1 h_sacks:1 t_column_stump:.6'),
   gallows: L('t_crate:4 t_barrel:4 h_sacks:3 h_hay_bale:2 t_clay_jar:3 h_firewood:1.4 t_gravestone:1.4 t_skull_candles:1.4 h_barrel_swords:.8 t_bone_pile:.8'),

@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 const { open } = createRequire(import.meta.url)('./lib.js'), a = Object.fromEntries(process.argv.slice(2).map((s) => s.split('=')));
 const o = await open({ viewport: { width: 200, height: 200 } }); await o.page.goto(o.url + 'tools/review/viewer.html?m=hymn_husk&poses=idle&cell=100x100&cols=1'); await o.page.waitForFunction('window.READY || window.FAILED', null, { timeout: 60000 }).catch(() => {});
 const rows = await o.page.evaluate(async ([old, only, tell]) => {
+  await (await import(new URL('../../src/lands/bring.js', location.href).href)).all();
   const R = '../../src/', [{ Rig }, { CREATURES }, { HEROES }, { loadGLB, instance }, { need, setsOf }, { SUITS }, { gestureOf, setsFor }, { CLASS_SKILLS }] = await Promise.all(['anim/rig.js', 'anim/creatures.js', 'anim/heroes.js', 'core/glb.js', 'anim/motion.js', 'data/items.js', 'skills/gestures.js', 'data/skills.js'].map((f) => import(new URL(R + f, location.href).href))), out = [];
   const T = [...Object.keys(HEROES).map((c) => [c, `${c}_${SUITS[c][0]}`, HEROES[c]]), ...Object.keys(CREATURES).filter((c) => c !== 'paladin').map((c) => [c, c, CREATURES[c]])].filter(([c]) => !only || only.split(',').includes(c));
   for (const [c, m, d] of T) {

@@ -21,8 +21,9 @@ function texture(im, srgb, aniso) {
   return t;
 }
 
-/** maxTex: textures larger than this are shrunk while loading (phones). There the creases of things (crease: 2) and what shines (always) are kept at half that: on a phone nobody can tell, and it is a third of all the memory on the card. */
-export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1 } = {}) {
+/** maxTex: textures larger than this are shrunk while loading (phones). There the creases of things (crease: 2) and what shines (always) are kept at half that: on a phone nobody can tell, and it is a third of all the memory on the card. own: a copy nobody else holds, to be thrown away after use (ui/photo.js). */
+export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1, own = false } = {}) {
+  if (own) return read(url, maxTex, aniso, crease);
   if (!cache.has(url)) cache.set(url, read(url, maxTex, aniso, crease));
   return cache.get(url);
 }

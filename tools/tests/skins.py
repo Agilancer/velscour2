@@ -7,8 +7,9 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageStat
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/models')
+ONE = {'mill_sackman': 'L'}                                                # who was made with one arm: the side where nothing hangs
 KIND = {5121: 'u1', 5123: '<u2', 5126: '<f4'}
-def bones(j, b, o):
+def bones(j, b, o, who=''):
     """What is wrong with how the skin hangs on the bones."""
     m = next((n for n in j['nodes'] if 'mesh' in n and 'skin' in n), None); bad = []
     if not m: return bad
@@ -21,7 +22,7 @@ def bones(j, b, o):
     held = np.bincount(J.ravel(), W.ravel(), len(name)); has = dict(zip(name, held))
     for q in ('thigh', 'shin', 'foot', 'arm', 'fore', 'hand'):
         l, r = has.get(q + 'L'), has.get(q + 'R')
-        if l is not None and r is not None and max(l, r) > 40 and min(l, r) < max(l, r) * .02: bad.append(f"{q}{'L' if l < r else 'R'} holds nothing, its twin {max(l, r):.0f} points")
+        if l is not None and r is not None and max(l, r) > 40 and min(l, r) < max(l, r) * .02 and not (q in ('arm', 'fore', 'hand') and ONE.get(who) == ('L' if l < r else 'R')): bad.append(f"{q}{'L' if l < r else 'R'} holds nothing, its twin {max(l, r):.0f} points")
     return bad
 def look(f):
     n = os.path.basename(f)[:-4]; b = open(f, 'rb').read()
@@ -35,7 +36,7 @@ def look(f):
                 if k == 'colour' and (max(s.mean) < 9 or max(s.stddev) < 2.5): bad.append(f'colour is empty (mean {max(s.mean):.0f}, spread {max(s.stddev):.1f})')
                 if k == 'normal' and s.mean[2] < 150: bad.append(f'normals are empty (blue {s.mean[2]:.0f})')
                 if k == 'metal and rough' and s.mean[1] < 6: bad.append(f'roughness is nought (mean {s.mean[1]:.0f})')
-        return n, bad + bones(j, b, o)
+        return n, bad + bones(j, b, o, n)
     except Exception as e: return n, [f'cannot be read: {e}']
 if __name__ == '__main__':
     F = [os.path.join(D, a + '.glb') for a in sys.argv[1:]] or sorted(glob.glob(D + '/*.glb'))

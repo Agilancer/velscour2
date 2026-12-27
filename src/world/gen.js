@@ -163,5 +163,6 @@ export function groundMap(A, res = 4) {
     const rm = A.rooms[T], { n: nz, dirt, inlay } = groundAt(A, rm, X, Z, D);
     d[o] = 255 * clamp(A.inside?.(i, j) ? .16 + .42 * sstep(0, 1.7, D) : A.open ? .74 + .26 * sstep(0, 1.8, D) : .30 + .70 * sstep(0, 1.5, D) ** .8); d[o + 1] = 255 * clamp(dirt); d[o + 2] = 255 * clamp(inlay * (1 - dirt * .85)); d[o + 3] = 255 * clamp(sstep(.60, .70, noise2(X * .17 + 40, Z * .17 + 7) * .7 + noise2(X * .5, Z * .5) * .3) * sstep(.7, 1.6, D)); if (kit.water) d[o + 3] = 255 * kit.water(X, Z, rm, nz);
   }
+  if (kit.feet) for (const p of A.props) { const R = Math.min(2.4, p.solid || 0) * 1.25 + .16; if (!p.solid || p.y > .2) continue; for (let y = Math.max(0, Math.floor((p.z - R) * res)); y < Math.min(h, (p.z + R) * res); y++) for (let x = Math.max(0, Math.floor((p.x - R) * res)); x < Math.min(w, (p.x + R) * res); x++) { const o = (y * w + x) * 4; d[o] *= 1 - kit.feet * (1 - sstep(R * .45, R, Math.hypot((x + .5) / res - p.x, (y + .5) / res - p.z))); } }      // whatever stands on it takes the light from it (kit.feet: how much)
   return { w, h, d };
 }

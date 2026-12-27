@@ -2,7 +2,7 @@
 //
 //   kit and mood come from ../quickkit.js
 //   export const fen = kit({
-//     name: 'fen', country: 'open',                                  // 'walled' (walls behind, a drop before), 'open' (no walls, ground that runs on), 'hanging' (nothing under it)
+//     name: 'fen', country: 'open',                                  // 'walled' (walls behind, a drop before), 'open' (no walls, ground that runs on), 'hanging' (nothing under it); 'fleet', 'climb', 'train', 'siege', 'hunt': quick/kinds.js says what they are and which dials they have
 //     floors: 'fen_a fen_b fen_c', across: [3.4, 3.6, 3.2],          // main, bare earth, laid floor; metres to a sheet as quickground.py printed them
 //     bright: 1.5,                                                   // what quickground.py says for the first floor: a pale one wants less
 //     inlay: 'paths', earth: 'patches', water: .3,                   // where the second and the third lie: words below
@@ -50,6 +50,7 @@
 // LIGHT. mood({ hour: 'night|dusk|dawn|noon|storm|under|inside|hell|snow', high: '#b9d6c8', shadow: '#2c4a48', mist: .5, dark: .4, wet: .3, low: '#...', from: 'left|right|behind' }) gives all of the land's mood, inside the bounds of docs/style/light_and_colour.md, and says so when it would be too dark to play.
 import { rng, clamp } from '../core/math.js';
 import { BRITTLE } from '../data/brittle.js';
+import { kinds, LIKE } from './quick/kinds.js';
 const TAU = Math.PI * 2, D45 = Math.PI / 4, Q = Math.SQRT1_2, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const L = (c, p, r, o = {}) => ({ c, p, r, flick: .12, soft: .7, ...o });
 /** Lights by name. */
@@ -63,7 +64,7 @@ const GORE = 'g_gib_skull:2 g_gib_ribs:2 g_gib_meat g_gib_guts t_bone_pile';
 
 // ------------------------------------------------------------------------------------------------ the hands of a room
 /** Where a room's doors are: [x, z, inward x, inward z], from its middle. */
-const doors = (o, A) => { const D = [], U = A.U; for (let i = 0; i < o.w; i++) for (const [j, n] of [[-1, 1], [o.h, -1]]) if (A.at(o.x + i, o.y + j) >= 0) D.push([(i + .5) * U - o.w * U / 2, n > 0 ? -o.h * U / 2 : o.h * U / 2, 0, n]); for (let j = 0; j < o.h; j++) for (const [i, n] of [[-1, 1], [o.w, -1]]) if (A.at(o.x + i, o.y + j) >= 0) D.push([n > 0 ? -o.w * U / 2 : o.w * U / 2, (j + .5) * U - o.h * U / 2, n, 0]); return D; };
+const doors = (o, A) => { const D = [], U = A.U, L = A.lay?.doors.get(o.id); if (L) return L.map(([x, z, a, b]) => [x - o.cx, z - o.cz, a, b]); for (let i = 0; i < o.w; i++) for (const [j, n] of [[-1, 1], [o.h, -1]]) if (A.at(o.x + i, o.y + j) >= 0) D.push([(i + .5) * U - o.w * U / 2, n > 0 ? -o.h * U / 2 : o.h * U / 2, 0, n]); for (let j = 0; j < o.h; j++) for (const [i, n] of [[-1, 1], [o.w, -1]]) if (A.at(o.x + i, o.y + j) >= 0) D.push([n > 0 ? -o.w * U / 2 : o.w * U / 2, (j + .5) * U - o.h * U / 2, n, 0]); return D; };
 /** Blood and soot stop nobody. They are held back until the storeys are laid (settle), or every trail through a hall would keep it flat. */
 const STAINS = new WeakMap(), stain = (A, z) => { STAINS.get(A.zones)?.push(z) ?? STAINS.set(A.zones, [z]); };
 /** Where the back of a hall may be lifted: heights.js looks for such a place when everything stands, and finds one only if somebody has kept it free. A band right across at b (metres from the middle, along x or along z), and before it the foot of the stair, s0 to s1. want: how far from the back, 0 to 1. */
@@ -168,11 +169,11 @@ const packs = (t) => (typeof t !== 'string' ? t : t.split(';').map((q) => q.trim
 const FIELDS = 'brick rail railIn railScale railBright mote rows soft bump thru foot feet snow glow wicks swing faint plain sharp roofs breaks pillar heaps chest wayside span grid path side wide bright scale stair'.split(' ');
 /** How a land climbs. */
 const RISE = { walled: { stairs: 'block', climb: .9, most: 2, stage: .7 }, open: { stairs: 'rough', climb: .9, most: 2, stage: .7, ramp: .25, swell: .45 }, hanging: { climb: .86, most: 2 } };
-const LIKE = { steep: { climb: 1, most: 3, stage: .8, ramp: 0 }, gentle: { climb: .6, most: 1, stage: .4 }, terraces: { climb: .9, most: 1, stage: 1, ramp: 0 } };
+const SLOPE = { steep: { climb: 1, most: 3, stage: .8, ramp: 0 }, gentle: { climb: .6, most: 1, stage: .4 }, terraces: { climb: .9, most: 1, stage: 1, ramp: 0 } };
 const climbs = (P, country, light) => {
-  const H = P.heights, { like = typeof H === 'string' ? H : null, ...own } = H && typeof H === 'object' ? H : {}; if (H === false || like === 'flat') return false; if (like && !LIKE[like]) throw new Error(`${P.name}: no heights called ${like}. There are: ${Object.keys(LIKE).join(' ')} flat`);
+  const H = P.heights, { like = typeof H === 'string' ? H : null, ...own } = H && typeof H === 'object' ? H : {}; if (H === false || like === 'flat') return false; if (like && !SLOPE[like]) throw new Error(`${P.name}: no heights called ${like}. There are: ${Object.keys(SLOPE).join(' ')} flat`);
   // stairs and walls take their light from the floors' `bright`: over a pale floor, which wants little, dark masonry would be black, and white masonry the brightest thing there is
-  const D = { ...RISE[country], ...LIKE[like], ...(like === 'gentle' ? (country === 'open' ? { ramp: .6, swell: .5 } : { ramp: .2 }) : {}), bright: +clamp((country === 'open' ? 1.3 : country === 'hanging' ? 1.6 : /white|lime|snow|salt|marble|bone|chalk/.test(P.brick || '') ? 1 : 2) / (P.railBright ?? P.bright ?? 1.5), .5, 2).toFixed(2), ...(light ? { light } : {}) }; if (P.stair) D.stairs = 'block'; if (country === 'hanging') { delete D.stage; delete D.ramp; } return { ...D, ...own };          // a stair of the land's own lies where there is no ground: 'rough' would cut steps under it as well
+  const D = { ...RISE[country], ...SLOPE[like], ...(like === 'gentle' ? (country === 'open' ? { ramp: .6, swell: .5 } : { ramp: .2 }) : {}), bright: +clamp((country === 'open' ? 1.3 : country === 'hanging' ? 1.6 : /white|lime|snow|salt|marble|bone|chalk/.test(P.brick || '') ? 1 : 2) / (P.railBright ?? P.bright ?? 1.5), .5, 2).toFixed(2), ...(light ? { light } : {}) }; if (P.stair) D.stairs = 'block'; if (country === 'hanging') { delete D.stage; delete D.ramp; } return { ...D, ...own };          // a stair of the land's own lies where there is no ground: 'rough' would cut steps under it as well
 };
 /** Once the storeys are laid: the blood comes back, lamps burn where their model has the flame however it is turned. (The land's own stair, kit.stair, is laid by heights.js.) */
 const settle = (A, kit, walls, turned) => {
@@ -186,7 +187,7 @@ const measured = (P) => { const T = P.things; if (!T) return P; const both = (k)
 /** What lies about in heaps and breaks (index.js: litter): the small things of the place, and a few that are at home everywhere. */
 export const litterOf = (T, more = 't_crate:1.2 t_barrel:1.2 t_clay_jar:.8') => [...list(T.small).filter(([m]) => T.brittle?.[m] && T.brittle[m][2] <= 1).map(([m, w]) => `${m}:${+(w * 1.5).toFixed(2)}`), more].join(' ').trim();
 export const kit = (said) => (LAMPS) => { const P = measured(said);
-  const country = P.country || 'walled', open = country !== 'walled', hang = country === 'hanging', lampOf = P.lamps || {}, one = (x, y) => (!x ? [] : Array.isArray(x) ? [{ m: x[0], w: 1, y: x[1] ?? y, as: x[2], more: x[3] }] : list(x).map(([m, w]) => ({ m, w, y }))), stands = one(lampOf.stand, 2.1), lows = one(lampOf.floor, .6), hung = one(lampOf.wall, null), as = lampOf.as || 'FIRE', any = (L) => (L.length ? L.map((e) => `${e.m}:${e.w}`).join(' ') : undefined), stand = stands[0];
+  const kind = LIKE[P.country], country = kind || P.country || 'walled', open = country !== 'walled', hang = country === 'hanging', lampOf = P.lamps || {}, one = (x, y) => (!x ? [] : Array.isArray(x) ? [{ m: x[0], w: 1, y: x[1] ?? y, as: x[2], more: x[3] }] : list(x).map(([m, w]) => ({ m, w, y }))), stands = one(lampOf.stand, 2.1), lows = one(lampOf.floor, .6), hung = one(lampOf.wall, null), as = lampOf.as || 'FIRE', any = (L) => (L.length ? L.map((e) => `${e.m}:${e.w}`).join(' ') : undefined), stand = stands[0];
   const small = list(P.small || 't_crate t_barrel t_clay_jar'), trees = list(P.trees), weeds = list(P.weeds || (open && !hang ? 'p_tuft_a:3 p_tuft_b:2' : '')), beyond = list(P.beyond), walls = list(P.walls), posts = list(P.posts), stubs = names(P.stubs || P.posts), rail = list(P.low), given = P.rooms || {}, first = P.first || ['gate', {}], last = P.last || ['arena', {}];
   const K = { name: P.name, open: open && !hang, sizes: P.sizes || {}, small: P.small || 't_crate t_barrel t_clay_jar', bits: P.bits || GORE, stand: any(stands), floorLamp: any(lows), as, lampOf: new Set([...stands, ...lows].map((e) => e.m)), smallOf: new Set(small.map((q) => q[0])), treeOf: new Set(trees.map((q) => q[0])), floorOf: {} }, wetOf = {};
   const dress = {}, make = (name, how) => { if (typeof how === 'function') { dress[name] = (o, A) => how(o, A, hands(o, A, K, {}, name)); return; } const [word, q = {}] = how; if (!rooms[word]) throw new Error(`${P.name}: no room called ${word}. There are: ${Object.keys(rooms).join(' ')}`); if (q.floor) K.floorOf[name] = q.floor; if (q.wet || word === 'pool') wetOf[name] = q.wet ?? .9; dress[name] = (o, A) => { const W = hands(o, A, K, q, word); rooms[word](W); q.also?.(o, A, W); }; };
@@ -200,7 +201,7 @@ export const kit = (said) => (LAMPS) => { const P = measured(said);
     name: P.name, first: 'gate', last: 'arena', grid: open ? 6 : 5, path: open ? [8, 10] : [7, 9], side: open ? 4 : 3, span: [4, 6], wide: open && !hang ? 1 : .6, floors: names(P.floors), scale: P.across || [3.4, 3.4, 3.4], bright: 1.5, mote: [.70, .66, .56], brick: hang ? names(P.floors)[0] : 'ashlar', rail: 'coping', road: 1, breaks: small.map((q) => q[0]), chest: 't_chest', rooms: P.often || Object.keys(given), walls: [], posts: [], postsBroken: [], lamps, packs: packs(P.packs), inlay: layer(P.inlay || 'patches .8', 'inlay', K), earth: layer(P.earth || 'patches', 'earth', K), water, dress,
     wayside: stand ? { every: open ? 8.5 : 8, off: open ? 2.8 : 1.7, r: .7, solid: .35, of: [...stands.map((e) => [e.m, 3 * e.w / stands.reduce((a, q) => a + q.w, 0)]), ...small.slice(0, 3).map(([m]) => [m, .8]), ...(open ? posts.slice(0, 2).map(([m]) => [m, .8]) : [])] } : undefined,
   };
-  let rails = null; const H = climbs(P, country, lows[0]?.m); out.heights = H; K.flat = !H?.stage; out.after = (A, r, ground) => { rails?.(A); settle(A, out, walled, turned); P.after?.(A, r, ground); };
+  let rails = null; const H = kind && P.country !== 'hunt' ? undefined : climbs(P, country, lows[0]?.m); out.heights = H; K.flat = !H?.stage; out.after = (A, r, ground) => { rails?.(A); settle(A, out, walled, turned); P.after?.(A, r, ground); };
   if (!open) Object.assign(out, { walls: walls.map((q) => ({ m: q[0], w: q[1], ...(q[2] || {}) })), posts, postsBroken: stubs, pillar: posts[0]?.[0], heaps: small.slice(0, 2).map((q) => q[0]), ...(walled.length ? { torch: { m: walled[0].m, l: walled[0].l } } : {}), ...(beyond.length ? { beyond: beyond.map(([m, w, z = [.8, 1.05], d = 7.6]) => [m, w, z, d]) } : {}) });
   else if (!hang) {
     const B = trees.length ? trees : beyond.length ? beyond : weeds, W2 = weeds.map(([m, w, z, r]) => [m, w, z || [.9, 1.5], Math.min(r || .45, .6), .12]);
@@ -211,6 +212,7 @@ export const kit = (said) => (LAMPS) => { const P = measured(said);
     out.rail = 'iron'; out.open = { drop: { dark: c(d.dark, [.020, .028, .050]), mist: c(d.mist, [.10, .13, .19]), high: c(d.high, [.24, .30, .42]), lamp: light(as).c.map((v) => v * 1.1), gain: d.gain ?? 1, nibble: d.nibble ?? .3, back, front, bridge: front, walk: d.walk ? list(d.walk) : undefined, eave: sides.map((m) => [m, 1]), stay: d.stay || posts[0]?.[0] || front[0], post: d.post || stubs[0] || front[0], stayFront: .12, beside: beyond.map((q) => [q[0], q[1]]), below: beyond.map((q) => [q[0], q[1]]), many: beyond.length ? d.many ?? .22 : 0, few: beyond.length ? d.few ?? .12 : 0, of: d.of, holes: d.holes } };
     const short = new Set(front); rails = (A) => { const R = A.rails, L = []; for (const e of R) if (short.has(e.m) && d.long !== true) for (const k of [-1, 1]) L.push({ ...e, x: e.x + (e.d % 2 ? k : 0), z: e.z + (e.d % 2 ? 0 : k) }); else L.push(e); R.length = 0; R.push(...L); if (deepOf) for (const e of A.scenery) if (e.eave) e.y -= deepOf; };
   }
+  if (kind) Object.assign(out, kinds(P, { earth: out.earth }));          // ships, towers, trains and sieges have storeys of their own; a hunt goes over open ground and climbs as that does
   for (const k of FIELDS) if (P[k] !== undefined) out[k] = P[k]; if (typeof out.mote === 'string') out.mote = lin(out.mote).map((v) => .25 + .75 * v); return { ...out, ...(P.more || {}) };
 };
 

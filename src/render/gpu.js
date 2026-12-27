@@ -2,10 +2,14 @@
 // anything about WebGPU fails: no adapter, no device, a module that does not load. Nothing of three's WebGPU build is fetched unless it is going to be used.
 // The WebGL2 path is the game as it always was. The WebGPU path has every shader a second time, in WGSL (src/render/gpu/): each place that makes a
 // material asks `GPU.on` and takes its twin from `GPU`. Both read the same `{ value }` holders, so whoever sets a uniform never needs to know who draws.
-export const GPU = { on: false, why: 'not asked for' };
+export const GPU = { on: false, why: 'not asked for', off: new Set(),
+  /** What only WebGPU can do, by name: flow (blood runs), swarm (sparks by the ten thousand), cluster (lamps without a limit), cast (lamps throw shadows), shafts (light in the mist), taa (a small picture made large), cull (the card chooses what it draws).
+      `?off=flow,taa` leaves some of it out: for pictures of before and after, and to find what a fault comes from. WebGL2 has none of it. */
+  has(name) { return this.on && !this.off.has(name) && !this.off.has('all'); } };
 
 /** Decide once, before the stage is built. Resolves to GPU; `GPU.on` says who draws, `GPU.why` why not. */
-export async function pick(canvas, want) {
+export async function pick(canvas, want, off = '') {
+  GPU.off = new Set(String(off || '').split(',').filter(Boolean));
   if (want !== 'webgpu') return GPU;
   try {
     if (!navigator.gpu) throw new Error('this browser has no WebGPU');

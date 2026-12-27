@@ -1,7 +1,7 @@
 """The ground of the Sealed Sanctuary, painted here: flagstones limewashed and walked bare, the same with ink come up through the joints, a floor papered with leaves out of books,
 and the limewash of the walls. The sheets the bodies and the furniture are painted from are made here too (tools/blend/tex): plaster, plaster with ink in it, vellum, a written leaf, ink.
 
-    python tools/blend/inks.py [inkflag inksoak inkleaf limewash | plaster stain vellum script ink]"""
+    python tools/blend/inks.py [inkflag inksoak inkleaf limewash | plaster stain vellum script scrawl tally ink]"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -50,12 +50,12 @@ def laid(c, h, page, x, y, a, lift=None, base=None):
     return c, h
 def blocks(n, seed, gap, jit=.0, rows=None):
     """Flags in courses, joints wandering a little: how far from the joint (0..1), a number for every stone."""
-    r = np.random.default_rng(seed); rows = rows or n; wx, wy = noise(seed + 1, 2, 9) * .010 * S * jit, noise(seed + 2, 2, 9) * .010 * S * jit; Y, X = np.mgrid[0:S, 0:S].astype(float); y = (Y + wy) % S / S * rows; row = np.floor(y).astype(int) % rows; far = np.minimum(y % 1, 1 - y % 1) / rows * S; ids = np.zeros((S, S), int)
+    r = np.random.default_rng(seed); rows = rows or n; wx, wy = noise(seed + 1, 2, 9) * .010 * S * jit, noise(seed + 2, 2, 9) * .010 * S * jit; wx, wy = wx + noise(seed + 7, 20, 80, .5) * 1.2, wy + noise(seed + 8, 20, 80, .5) * 1.2; Y, X = np.mgrid[0:S, 0:S].astype(float); y = (Y + wy) % S / S * rows; row = np.floor(y).astype(int) % rows; far = np.minimum(y % 1, 1 - y % 1) / rows * S; ids = np.zeros((S, S), int)
     for k in range(rows):
         m = row == k; cut = (np.arange(n) + r.uniform(-.22, .22, n)) / n + r.uniform(0, 1); cut = np.sort(cut % 1); x = ((X[m] + wx[m]) % S) / S; q = np.searchsorted(cut, x) % n; lo, hi = cut[(q - 1) % n], cut[q]; a = (x - lo) % 1 * S; b = (hi - x) % 1 * S; far[m] = np.minimum(far[m], np.minimum(a, b)); ids[m] = k * 97 + q
     return step(far, gap, gap * 3.2), ids
 def stones(dark, pale, seed):
-    e, ids = blocks(4, seed, 3.2, 1.); r = np.random.default_rng(seed + 5); own = r.uniform(-1, 1, ids.max() + 1)[ids]; hue = r.normal(0, 1, ids.max() + 1)[ids]; n = noise(seed + 3, 2, 12) * .5 + noise(seed + 4, 20, 90, .5) * .32 + noise(seed + 6, 120, 400, 0) * .16; t = np.clip(.52 + .19 * n + .17 * own, 0, 1)[..., None]; c = np.array(dark) * (1 - t) + np.array(pale) * t; c = c * (1 + hue[..., None] * np.array([.028, .0, -.034])); return c, e, .62 + .12 * n * .5 + .10 * own, own
+    e, ids = blocks(4, seed, 3.2, .22); r = np.random.default_rng(seed + 5); own = r.uniform(-1, 1, ids.max() + 1)[ids]; hue = r.normal(0, 1, ids.max() + 1)[ids]; n = noise(seed + 3, 2, 12) * .5 + noise(seed + 4, 20, 90, .5) * .32 + noise(seed + 6, 120, 400, 0) * .16; t = np.clip(.52 + .19 * n + .17 * own, 0, 1)[..., None]; c = np.array(dark) * (1 - t) + np.array(pale) * t; c = c * (1 + hue[..., None] * np.array([.028, .0, -.034])); return c, e, .62 + .12 * n * .5 + .10 * own, own
 
 def inkflag():
     """Limewash over flagstones, worn through where they went to and fro, and every joint black."""
@@ -72,7 +72,7 @@ def inkleaf():
     """They ran out of parchment and went on with the floor: leaf beside leaf, glued down with size, trodden brown, written on again."""
     r = np.random.default_rng(61); c, e, h, own = stones((.15, .125, .095), (.31, .27, .21), 11); h = h * .35; N = 7; spots = [(x, y) for x in range(N) for y in range(N)]; r.shuffle(spots)
     for i, (x, y) in enumerate(spots * 2):
-        w, q = int(r.uniform(.135, .175) * S), int(r.uniform(.17, .225) * S); L = leaf(w, q, 700 + i, rows=int(r.integers(9, 15)), red=.12, two=r.random() < .3, ss=3); n = r.uniform(.78, 1.12); base = np.array([.505, .452, .345]) * n * [1, r.uniform(.95, 1.02), r.uniform(.84, 1.02)]; Y, X = np.mgrid[0:q, 0:w]; edge = np.minimum.reduce([X, w - 1 - X, Y, q - 1 - Y]) / 9.; old = .70 + .30 * np.clip(edge, 0, 1) ** .6
+        w, q = int(r.uniform(.135, .175) * S), int(r.uniform(.17, .225) * S); L = leaf(w, q, 700 + i, rows=int(r.integers(9, 15)), red=.12, two=r.random() < .3, ss=3); n = r.uniform(.78, 1.12); base = np.array([.505, .452, .345]) * n * [1, r.uniform(.92, .96), r.uniform(.80, .98)]; Y, X = np.mgrid[0:q, 0:w]; edge = np.minimum.reduce([X, w - 1 - X, Y, q - 1 - Y]) / 9.; old = .70 + .30 * np.clip(edge, 0, 1) ** .6
         P = np.dstack([base * old[..., None] * (1 - L[..., 3:] * .93) + L[..., :3] * L[..., 3:] * .93, np.ones((q, w))]); a = r.normal(0, .16) + (np.pi / 2 if r.random() < .35 else 0); px, py = (x + r.uniform(.1, .9)) / N * S, (y + r.uniform(.1, .9)) / N * S; dark = np.zeros((q + 14, w + 14, 4)); dark[..., 3] = .42; c, _ = laid(c, h, dark, px + 2, py + 3, a); lift = .45 + .5 * (i / (2 * N * N)) + r.uniform(-.05, .05); c, h = laid(c, h, P, px, py, a, lift)
     wear = step(noise(62, 2, 9) * .8 + noise(63, 20, 160, .3) * .5, .2, 1.6)[..., None] * .62; c = c * (1 - wear) + c.mean() * np.array([.86, .72, .55]) * wear; w = step(noise(64, 2, 12) * .7 + noise(65, 12, 80, .7) * .3, 1.05, 1.35)[..., None]; c = c * (1 - w * .94) + BLACK * w; return np.clip(c, 0, 1), np.clip(h + noise(66, 60, 300, .1) * .03, 0, 1)
 def limewash():
@@ -88,9 +88,27 @@ def vellum(): c = np.ones((768, 768, 3)) * (.525, .450, .325); c = c * (1 + .06 
 def script():
     """Vellum written on from edge to edge, eighteen rows to the sheet, the rows running along u."""
     c = vellum(); L = leaf(768, 768, 5, rows=18, red=.16, margin=0, ss=3); k = L[..., 3:] * (.80 + .15 * st(cloud(131, 3, 20), -1, 1)[..., None]); return c * (1 - k) + L[..., :3] * k
+def scrawl():
+    """The same hand on a wall: eight rows, each letter as long as a finger, and where the wall has sucked at the ink it has run upwards."""
+    c = plaster(); L = leaf(768, 768, 9, rows=9, red=.10, margin=0, ss=3)[..., :]; k = L[..., 3]; r = np.random.default_rng(12); run = np.zeros((768, 768))
+    for _ in range(150):
+        x, y = r.integers(0, 768), r.integers(0, 768)
+        if k[y, x] < .5 or L[y, x, 0] > .2: continue
+        n = int(r.uniform(20, 120)); w = r.uniform(.8, 2.2); t = np.arange(n)
+        for o in (-1, 0, 1): run[(y - t) % 768, (x + np.round(np.sin(t / 17.) * 1.5).astype(int) + o) % 768] = np.maximum(run[(y - t) % 768, (x + np.round(np.sin(t / 17.) * 1.5).astype(int) + o) % 768], (1 - t / n * .5) * (1. if abs(o) < w * .6 else .4))
+    a = np.maximum(k * (.72 + .2 * st(cloud(133, 3, 20), -1, 1)), run * .85)[..., None]; col = np.where(L[..., 3:] > .3, L[..., :3], .03); return c * (1 - a) + col * a
+def tally():
+    """Four strokes and one across, four hundred years of it, scratched with whatever was at hand."""
+    c = plaster(); im = Image.new('L', (768 * 2, 768 * 2), 0); d = ImageDraw.Draw(im); r = np.random.default_rng(15); H, W = 96, 124
+    for j in range(16):
+        for i in range(-1, 13):
+            x, y = i * W + (j % 2) * 20 + r.normal(0, 5), j * H + 14 + r.normal(0, 3); a = r.integers(110, 255)
+            for k in range(4): d.line([(x + k * 20 + r.normal(0, 2), y + r.normal(0, 5)), (x + k * 20 + r.normal(0, 4), y + 66 + r.normal(0, 6))], fill=int(a), width=int(r.integers(5, 9)))
+            if r.random() < .93: d.line([(x - 12, y + 52 + r.normal(0, 6)), (x + 74, y + 12 + r.normal(0, 6))], fill=int(a), width=int(r.integers(5, 9)))
+    k = np.asarray(im.resize((768, 768), Image.LANCZOS)).astype(float)[..., None] / 255; return c * (1 - k * .80) + np.array([.11, .085, .07]) * k * .80
 def ink(): c = np.ones((768, 768, 3)) * (.040, .039, .046); c = c * (1 + .22 * cloud(141, 2, 20)[..., None]); c = mix(c, (.085, .090, .115), .45 * st(cloud(142, 3, 16), .7, 1.8)); return mix(c, (.105, .082, .060), .40 * ridge(143, 6, 30, .05) * st(cloud(144, 2, 7), .1, 1.))
 if __name__ == '__main__':
-    J = dict(inkflag=(inkflag, .85, .84), inksoak=(inksoak, .8, .62), inkleaf=(inkleaf, .55, .90), limewash=(limewash, .8, .94)); A = sys.argv[1:] or [*J, 'plaster', 'stain', 'vellum', 'script', 'ink']
+    J = dict(inkflag=(inkflag, .85, .84), inksoak=(inksoak, .8, .62), inkleaf=(inkleaf, .55, .90), limewash=(limewash, .8, .94)); A = sys.argv[1:] or [*J, 'plaster', 'stain', 'vellum', 'script', 'scrawl', 'tally', 'ink']
     for n in A:
         if n in J: f, k, q = J[n]; c, h, *w = f(); out(n, np.clip(c, 0, 1), k, q, *w)
         else: a = np.clip(globals()[n](), 0, 1); Image.fromarray((a * 255).astype(np.uint8)).save(os.path.join(hides.OUT, n + '_c.webp'), quality=90, method=6); print(n, a.mean((0, 1)).round(3))

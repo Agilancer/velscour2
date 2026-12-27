@@ -1,7 +1,7 @@
 // The Sealed Sanctuary, everything of it: fetched when somebody goes there (lands/bring.js). The card is at the top of kit.js.
-import { sanctuary } from './kit.js';
+import { sanctuary } from './kit.js'; import { SEALED } from './foes.js'; import { INK_WHO, INK_DIE, INK_IS, INK_FALLS, INK_OWN, INK_BEASTS } from './motion.js'; import { inkStrikes } from './deeds.js'; import { voices } from './voices.js';
 export const land = {
-  kit: sanctuary, foes: {}, who: {}, die: {}, is: {}, falls: {}, own: {}, beasts: {}, deeds: () => ({}), voices: () => ({}),
+  kit: sanctuary, foes: SEALED, who: INK_WHO, die: INK_DIE, is: INK_IS, falls: INK_FALLS, own: INK_OWN, beasts: INK_BEASTS, deeds: inkStrikes, voices,
   // lime in a light that comes through a skin: grey from above, warm where a candle stands, black where there is ink. Nothing in the air moves
   mood: { moon: '#d6dae0', moonK: 2.5, dir: [.64, .72, .26], sky: '#8b919c', ground: '#4a3f33', hemi: 1.75, env: 1.05, fog: [.030, .029, .028], low: [.016, .016, .019], mist: .5, thick: .07, deep: .08, far: 30, exp: 1.34, back: '#050506', wet: .55, tint: [1.03, 1, .95], shade: [.96, .98, 1.05], sat: 1.10, con: 1.12, rim: [.20, .18, .15] },
   air: { burntleaf: { n: 46, v: [.05, -.20, .03], sway: .5, s: [.022, .055], how: 3, c: [.055, .052, .055], a: 1, add: 0, high: 7 } },          // burnt paper, one flake at a time

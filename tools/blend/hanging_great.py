@@ -60,11 +60,11 @@ def v_oss_weight():
     T = Thing('v_oss_weight', 203, sat=.92, light=1.05, blood=.4, S=1024, out=1024, scale=1.6, keeps=(.5, .25)); g = T.g; k = 0
     for lay, (y, n, R) in enumerate(((-2.35, 9, .70), (-3.95, 11, .86), (-5.45, 9, .66))):
         for i in range(n):
-            a = (i + .5 * (lay % 2)) / n * TAU + g.normal(0, .08); up = (i + lay) % 2; r = R * g.uniform(.88, 1.06); c, s = math.cos(a), math.sin(a); f = V3(c * r * .92, y - .92, s * r * .92); h = V3(c * r * 1.04, y + .90, s * r * 1.04) + g.normal(0, .06, 3); a_, b_ = (f, h) if up else (h, f); st = ('linen2', 'cere', 'cere', 'linen2', 'burlap')[k % 5]; wrapped(T, a_, b_, .215, st, seed=k, tris=150, ties=1, bend=g.uniform(-.05, .06)); k += 1
+            a = (i + .5 * (lay % 2)) / n * TAU + g.normal(0, .08); up = (i + lay) % 2; r = R * g.uniform(.88, 1.06); c, s = math.cos(a), math.sin(a); f = V3(c * r * .92, y - .92, s * r * .92); h = V3(c * r * 1.04, y + .90, s * r * 1.04) + g.normal(0, .06, 3); a_, b_ = (f, h) if up else (h, f); st = ('linen2', 'cere', 'cere', 'linen2', 'burlap')[k % 5]; wrapped(T, a_, b_, .215, st, seed=k, tris=104, ties=1, bend=g.uniform(-.05, .06)); k += 1
             if i % 3 == 0: p = b_ + (a_ - b_) * .08 + V3(c, 0, s) * .12; skull(T, p, .115, (0 if up else 180, math.degrees(math.atan2(c, s)), g.uniform(-15, 15)), stuff='obone', tris=110, jaw=0)
             if i % 5 == 1: p = b_ + (a_ - b_) * g.uniform(.25, .4) + V3(c, 0, s) * .15; arm(T, p, (c, -.9, s), g.uniform(0, 300), .56, 'pallor')
     T.add(lump((.52, 2.2, .52), g, (0, -3.95, 0), .1, 2), 'pit')
-    for y, r in ((-1.75, .74), (-2.75, .94), (-3.6, 1.10), (-4.5, 1.08), (-5.5, .86)): chain(T, [(math.cos(a) * r, y + .05 * math.sin(a * 3), math.sin(a) * r) for a in np.linspace(0, TAU, 17)], .25, .13, .022, n=6)
+    for y, r in ((-1.75, .74), (-2.75, .94), (-3.6, 1.10), (-4.5, 1.08), (-5.5, .86)): chain(T, [(math.cos(a) * r, y + .05 * math.sin(a * 3), math.sin(a) * r) for a in np.linspace(0, TAU, 17)], .36, .17, .030, n=5)
     for a in (.4, 1.97, 3.54, 5.1): c, s = math.cos(a), math.sin(a); T.rope([(0, -.12, 0), (c * .44, -.9, s * .44), (c * .86, -1.75, s * .86), (c * 1.10, -2.9, s * 1.10), (c * 1.14, -4.0, s * 1.14), (c * .98, -5.4, s * .98), (c * .40, -6.5, s * .40), (0, -6.62, 0)], .036, stuff='hemp', k=1, n=5)
     T.add(tube([(.16 * math.cos(a), -.06 + .16 * math.sin(a), 0) for a in np.linspace(0, TAU, 11)], .042, 6), 'nightiron'); lashing(T, (0, -.30, 0), UP, .12, 5, .034); T.spot((.5, -3.2, .8), .55, BLOOD, .8, .4, (.5, -4.6, .8)); T.spot((-.8, -4.9, .3), .45, BLOOD, .8, .4, (-.6, -5.9, .3)); return T
 @make
@@ -117,8 +117,8 @@ def v_oss_chandelier():
     for k in range(6): a = k / 6 * TAU; skull(T, (math.cos(a) * .27, 2.06, math.sin(a) * .27), .125, (14, 90 - math.degrees(a), 0), stuff='obone', tris=200)
     T.add(lathe([(.001, 1.55), (.12, 1.6), (.20, 1.75), (.17, 1.92), (.22, 1.98), (.10, 2.2), (.07, 3.4), (.001, 3.45)], 8), 'obrown')
     for k in range(n):
-        a = k / n * TAU + .17; c, s = math.cos(a), math.sin(a); P = spline([(c * .16, 1.98, s * .16), (c * .62, 1.72, s * .62), (c * 1.16, 1.82, s * 1.16), (c * 1.56, 2.12, s * 1.56), (c * 1.66, 2.42, s * 1.66)], 4); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; m = 17
-        for i in range(m): t = i / (m - 1) * L[-1]; p = np.array([np.interp(t, L, P[:, j]) for j in range(3)]); r = .062 - .026 * i / m; T.add(lump((r, r * .8, r), g, p, .14, 1), 'obone' if i % 4 else 'obrown'); i % 2 or T.add(tube([p, p + UP * r * 1.9 - V3(c, 0, s) * .03], [r * .3, r * .12], 3), 'obone')
+        a = k / n * TAU + .17; c, s = math.cos(a), math.sin(a); P = spline([(c * .16, 1.98, s * .16), (c * .62, 1.72, s * .62), (c * 1.16, 1.82, s * 1.16), (c * 1.56, 2.12, s * 1.56), (c * 1.66, 2.42, s * 1.66)], 4); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; m = 12
+        for i in range(m): t = i / (m - 1) * L[-1]; p = np.array([np.interp(t, L, P[:, j]) for j in range(3)]); r = .072 - .028 * i / m; T.add(lump((r, r * .8, r), g, p, .14, 1), 'obone' if i % 4 else 'obrown'); i % 2 or T.add(tube([p, p + UP * r * 1.9 - V3(c, 0, s) * .03], [r * .3, r * .12], 3), 'obone')
         e = V3(c * 1.66, 2.44, s * 1.66)                                          # the sconce: half a hip, and what it carries
         T.add(lathe([(.03, -.06), (.11, -.02), (.15, .05), (.13, .06), (.06, .02), (.001, .015)], 8), 'obone', e); f = tallow(T, e + UP * .03, .036, g.uniform(.16, .28))
         for u, st in ((.36, 1), (.60, 1), (.84, 1)):                                                                  # ribs, hung from the arm like the drops of a dearer one

@@ -19,17 +19,17 @@ const sleepers = (o, A, n, away = 2.4) => A.scatter(o, 'v_oss_sleeper', n, { r: 
 const STUFF = ['v_oss_coil', 'v_oss_coffin', 'v_oss_small', 'v_oss_urn', 'v_oss_bundle', 'v_oss_spool'], LEFT = ['g_gib_skull', 'g_gib_ribs', 't_bone_pile', 'v_oss_tags'];
 export const hanging = (LAMPS) => ({
   name: 'hanging_ossuary', first: 'landing', last: 'lastcoffin', side: 3, grid: 5, path: [7, 8], span: [4, 6], wide: .55,
-  floors: ['oss_lids', 'oss_shroud', 'oss_grate'], scale: [4, 4.4, 3.2], brick: 'oss_grate', bright: 1.5, mote: [.62, .56, .80], breaks: STUFF, chest: 't_chest', road: 1, walls: [], posts: [], postsBroken: [],
+  floors: ['oss_lids', 'oss_shroud', 'oss_grate'], scale: [4.6, 4.4, 3.2], rows: .5, soft: .16, thru: .14, brick: 'oss_grate', bright: 1.5, mote: [.62, .56, .80], breaks: STUFF, chest: 't_chest', road: 1, walls: [], posts: [], postsBroken: [],
   rooms: ['hoist', 'raft', 'shrouds', 'ropestore', 'bellpull', 'skins', 'swing', 'chandelier', 'cradle'],
   lamps: { ...LAMPS, v_oss_lamp: [{ y: 2.05, l: LANTERN, x: .32, z: .32 }], v_oss_candles: [{ y: 1.0, l: WAX, x: 0, z: 0 }], v_oss_chandelier: [{ y: 2.6, l: GREAT, x: 0, z: 0 }], v_oss_desk: [{ y: 1.75, l: { ...WAX, p: 12, r: 6 }, x: .5, z: 0 }], v_oss_cradle: [{ y: 1.6, l: { ...WAX, p: 11, r: 6 }, x: 0, z: .9 }] },
   wayside: { every: 9, off: 1.5, r: .6, solid: .3, of: [['v_oss_lamp', 3], ['v_oss_candles', 1.6]] },
   // what swings, and how: how high it is tied, how loosely
   swing: { v_oss_hung_a: [14, 1], v_oss_hung_b: [14, .8], v_oss_hung_c: [14, 1.1], v_oss_eave_a: [-.4, 1.2], v_oss_eave_b: [-.4, 1.1], v_oss_chandelier: [14, .7], v_oss_skins: [2.9, .35], v_oss_sail: [5, .22] },
   open: { drop: {
-    dark: [.045, .036, .125], mist: [.105, .090, .250], high: [.30, .255, .60], lamp: [1.0, .55, .18], gain: 1, wheel: 'hoist', hoist: 'hoist', holes: { chandelier: 1, bellpull: 1 }, nibble: .42,
+    dark: [.045, .036, .125], mist: [.105, .090, .250], high: [.30, .255, .60], lamp: [1.15, .47, .11], gain: 1, wheel: 'hoist', hoist: 'hoist', holes: { chandelier: 1, bellpull: 1 }, nibble: .42,
     back: ['v_oss_lids', 'v_oss_chainrail', 'v_oss_net', 'v_oss_rope', 'v_oss_lids', 'v_oss_net'], front: ['v_oss_rope', 'v_oss_board', 'v_oss_chainrail', 'v_oss_rope'], bridge: ['v_oss_rope'],
     of: { hoist: { back: ['v_oss_chainrail'], front: ['v_oss_chainrail'] }, shrouds: { back: ['v_oss_net'] }, raft: { back: ['v_oss_rope', 'v_oss_chainrail'], front: ['v_oss_rope'] }, lastcoffin: { back: ['v_oss_lids', 'v_oss_chainrail', 'v_oss_lids'], front: ['v_oss_chainrail', 'v_oss_board'] } },
-    walk: [['v_oss_walk_a', 3], ['v_oss_walk_b', 1]], deck: { raft: [['v_oss_raft', 1]] }, eave: [['v_oss_eave_a', 1], ['v_oss_eave_b', 1]], stay: 'v_oss_stay', post: 'v_oss_post', stayFront: .35,
+    walk: [['v_oss_walk_a', 3], ['v_oss_walk_b', 1]], deck: { raft: [['v_oss_raft', 1]] }, eave: [['v_oss_eave_a', 1], ['v_oss_eave_b', 1]], stay: 'v_oss_stay', post: 'v_oss_post', stayFront: .10,
     beside: [['v_oss_hung_a', 3], ['v_oss_hung_b', 2.2], ['v_oss_hung_c', 1.4]], below: [['v_oss_hung_a', 3], ['v_oss_hung_c', 1.4]], many: .40, few: .15 } },
   packs: [{ w: 4.4, of: [['rope_climber', 4, 6]] }, { w: 2.8, of: [['coffin_crab', 2, 3]] }, { w: 2.6, of: [['knot_woman', 1, 1], ['rope_climber', 3, 4]] }, { w: 2.4, from: .1, of: [['hanged_one', 2, 3]] }, { w: 2.2, from: .1, of: [['shroud_ray', 2, 3]] }, { w: 2.1, from: .15, of: [['bone_lamplighter', 1, 1], ['rope_climber', 2, 4]] }, { w: 1.8, from: .25, of: [['counterweight', 1, 1], ['rope_climber', 2, 3]] }, { w: 1.6, from: .3, of: [['hanged_one', 1, 2], ['knot_woman', 1, 1]] }, { w: 1.5, from: .4, of: [['coffin_crab', 2, 2], ['shroud_ray', 1, 2]] }, { w: 1.3, from: .5, of: [['counterweight', 1, 1], ['bone_lamplighter', 1, 1]] }, { w: 1.2, from: .55, of: [['shroud_ray', 1, 2], ['hanged_one', 1, 2], ['coffin_crab', 1, 1]] }],
   // iron where something heavy hangs or is let through, shrouds where it had to be mended, lids everywhere else

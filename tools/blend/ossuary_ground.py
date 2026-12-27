@@ -4,38 +4,37 @@
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'borrow'))
-from heath import S, LUM, g, step, pic, blot, tint, out
+from PIL import Image
+from heath import ROOT, S, LUM, g, step, pic, blot, tint, out
 Y, X = np.mgrid[0:S, 0:S].astype(float)
 wrap = lambda d: (d + S / 2) % S - S / 2
 def rope_over(c, h, r, y0, w, pale, wob=2.):
     """A cord as thick as a wrist, straight across the sheet: strands that lean, a lit back, its own shadow under it."""
     y = wrap(Y - y0 - wob * np.sin(X / S * 6.283 * 3 + r.uniform(0, 6))); k = np.clip(1 - (y / w) ** 2, 0, 1) ** .5; st = .5 + .5 * np.sin((X * 1.0 + y * 1.5) / S * 6.283 * 38); on = np.abs(y) < w; sh = np.clip(1 - np.abs(y - w * .7) / (w * 1.9), 0, 1) * .65; c = c * (1 - sh * ~on)[..., None]; q = (.30 + .55 * k + .30 * (st - .5) * k)[..., None] * np.array(pale); return np.where(on[..., None], q, c), np.where(on, .72 + .28 * k * (.7 + .3 * st), h)
 def lids():
-    """Two rows of seven coffin lids, head to foot and foot to head, so that the shoulders of one fill the waist of the next. No two from the same carpenter. Two have been trodden through."""
+    """Two rows of eight coffin lids, head to foot and foot to head, so that the shoulders of one fill the waist of the next. No two from the same carpenter, but all of them have been walked on for as long. Eight, because the game lays the sheet over itself again three lids along and one row on (kit.rows .5): then shoulders still meet waists."""
     r = np.random.default_rng(3); planks, tar = pic('p2/p2_oak_planks'), pic('p2/p2_tar_boards'); lp = np.rot90(planks @ LUM); lp = (lp - lp.mean()) / lp.std(); lt = np.rot90(tar @ LUM); lt = (lt - lt.mean()) / lt.std(); fine = blot(5, 3) * .5; grain = g(r.normal(size=(S, S)) * 1., 1.); grain = np.stack([np.roll(grain, k, 0) for k in range(-14, 15)]).mean(0); grain = grain / grain.std()
-    c = np.zeros((S, S, 3)) + np.array([.020, .017, .030]); h = np.zeros((S, S)); N = 7; W = S / N; H = S / 2; WOOD = [(.30, .235, .175), (.36, .30, .235), (.245, .20, .165), (.42, .375, .31), (.105, .092, .094), (.33, .262, .19), (.27, .245, .225), (.215, .165, .125)]
+    c = np.zeros((S, S, 3)) + np.array([.020, .017, .030]); h = np.zeros((S, S)); N = 8; W = S / N; H = S / 2; WOOD = [(.262, .212, .165), (.282, .236, .190), (.240, .200, .168), (.268, .222, .172), (.225, .194, .170), (.255, .200, .150), (.272, .240, .205), (.232, .182, .142)]          # near one another: people have to stand out against it
     for j in range(2):
         for i in range(N):
-            up = (i + j) % 2; cx, cy = (i + .5) * W + r.normal(0, 1.6), (j + .5) * H + r.normal(0, 4); a = r.normal(0, .010); dx, dy = wrap(X - cx), wrap(Y - cy); u = dx * np.cos(a) - dy * np.sin(a); v = dx * np.sin(a) + dy * np.cos(a); v = v if up else -v; v = v / (H * .480)                    # v: -1 the head, +1 the feet
-            wide = np.interp(v, [-1, -.42, 1], [.36, .60, .345]) * W; e = np.minimum(wide - np.abs(u), (1 - np.abs(v)) * H * .480); on = e > 0
+            up = (i + j) % 2; cx, cy = (i + .5) * W + r.normal(0, 1.6), (j + .5) * H + r.normal(0, 4); a = r.normal(0, .010); dx, dy = wrap(X - cx), wrap(Y - cy); u = dx * np.cos(a) - dy * np.sin(a); v = dx * np.sin(a) + dy * np.cos(a); v = v if up else -v; v = v / (H * .472)                    # v: -1 the head, +1 the feet
+            wide = np.interp(v, [-1, -.42, 1], [.335, .555, .32]) * W; e = np.minimum(wide - np.abs(u), (1 - np.abs(v)) * H * .472); on = e > 0
             if not on.any(): continue
-            lip = step(e, 3, 9) - .0; crown = step(e, 11, 20); inner = step(e, 26, 31) * 0; col = np.array(WOOD[r.integers(0, len(WOOD))]) * r.uniform(.85, 1.12); L = lp if r.random() < .6 else lt; oy, ox = r.integers(0, S, 2); tex = np.roll(np.roll(L, oy, 0), ox, 1) * .16 + np.roll(grain, ox, 1) * .12 + fine * .10; seams = np.minimum(np.abs(u - W * .02 - r.normal(0, 2)), np.abs(np.abs(u) - W * .30)); crack = np.clip(1 - seams / 1.7, 0, 1); edge = np.clip(1 - np.abs(e - 15) / 3.2, 0, 1); worn = np.clip(blot(int(r.integers(1, 90)), 34) * .5 + .3, 0, 1) * step(e, 2, 30)
-            q = col * (1 + tex)[..., None] * (.62 + .22 * lip + .26 * crown)[..., None]; q = q * (1 - crack * .72)[..., None] * (1 - edge * .45)[..., None]; q = q * (1 + worn * .30)[..., None] + np.array([.03, .026, .02]) * worn[..., None]; z = .30 + .22 * lip + .30 * crown + tex * .10 - crack * .25 - edge * .12
+            lip = step(e, 3, 9) - .0; crown = step(e, 11, 20); inner = step(e, 26, 31) * 0; col = np.array(WOOD[r.integers(0, len(WOOD))]) * r.uniform(.93, 1.07); L = lp if r.random() < .6 else lt; oy, ox = r.integers(0, S, 2); tex = np.roll(np.roll(L, oy, 0), ox, 1) * .085 + np.roll(grain, ox, 1) * .085 + fine * .05; seams = np.minimum(np.abs(u - W * .02 - r.normal(0, 2)), np.abs(np.abs(u) - W * .30)); crack = np.clip(1 - seams / 1.7, 0, 1); edge = np.clip(1 - np.abs(e - 15) / 3.2, 0, 1); worn = np.clip(blot(int(r.integers(1, 90)), 34) * .5 + .3, 0, 1) * step(e, 2, 30)
+            q = col * (1 + tex)[..., None] * (.62 + .22 * lip + .26 * crown)[..., None]; q = q * (1 - crack * .72)[..., None] * (1 - edge * .45)[..., None]; q = q * (1 + worn * .14)[..., None] + np.array([.012, .011, .009]) * worn[..., None]; z = .30 + .22 * lip + .30 * crown + tex * .10 - crack * .25 - edge * .12
             for vv, uu in [(s * .90, t * .24) for s in (-1, 1) for t in (-1, 1)] + [(-.42, t * .52) for t in (-1, 1)] + [(.28, t * .42) for t in (-1, 1)]:            # nails with the heads rusted off
                 d = np.hypot(u - uu * W, (v - vv) * H * .480); m = d < 3.4; q[m] = np.array([.13, .075, .050]) * (1.3 - d[m] / 5)[:, None]; z[m] = .95; b = np.clip(1 - np.hypot(u - uu * W, (v - vv - .035) * H * .480 * .45) / 8, 0, 1) * .5; q = q * (1 - b[..., None]) + np.array([.10, .055, .038]) * b[..., None]
-            k = (i * 3 + j * 5) % 7
-            if k == 1: d = np.maximum(np.abs(u) / (W * .19), np.abs(v + .46) * H * .48 / (W * .13)); m = d < 1; q[m] = np.array([.30, .27, .23]) * (.75 + .35 * tex[m] + .2 * (d[m] > .82))[:, None]; z[m] = .9; s_ = (np.abs(((v + .46) * H * .48 + W * .06) % (W * .05) - W * .02) < 1.2) & (np.abs(u) < W * .13) & (d < .75); q[s_] *= .35                     # a plate with a name nobody reads
+            k = (i * 3 + j * 5) % 8
+            if k == 1: d = np.maximum(np.abs(u) / (W * .19), np.abs(v + .46) * H * .48 / (W * .13)); m = d < 1; q[m] = np.array([.19, .165, .14]) * (.75 + .35 * tex[m] + .2 * (d[m] > .82))[:, None]; z[m] = .9; s_ = (np.abs(((v + .46) * H * .48 + W * .06) % (W * .05) - W * .02) < 1.2) & (np.abs(u) < W * .13) & (d < .75); q[s_] *= .35                     # a plate with a name nobody reads
             if k == 4:                                                            # a mark for whoever carries it: two strokes of white
-                m = ((np.abs(u) < 4.5) & (v > -.72) & (v < .30)) | ((np.abs((v + .36) * H * .48) < 4.5) & (np.abs(u) < W * .30)); p_ = np.clip(.75 + fine * .5, .1, 1) * m; q = q * (1 - p_[..., None] * .7) + np.array([.46, .43, .37]) * p_[..., None] * .7
-            if (i, j) in ((2, 0), (5, 1)):                                         # trodden through: splinters, and dark
-                a_ = np.arctan2(v * H * .5 + 20, u); d = np.hypot(u * 1.25, (v - .18) * H * .48 * .8) / (W * (.27 + .045 * np.sin(a_ * 5 + i * 2) + .05 * np.sin(a_ * 11 + i) + .05 * fine)); m = step(d, 1.05, .92); rim = np.clip(1 - np.abs(d - 1.06) / .10, 0, 1); q = q * (1 - m[..., None]) + np.array([.016, .013, .028]) * m[..., None]; q = q + rim[..., None] * np.array([.16, .125, .08]); z = z * (1 - m) + rim * .2
+                m = ((np.abs(u) < 4.5) & (v > -.72) & (v < .30)) | ((np.abs((v + .36) * H * .48) < 4.5) & (np.abs(u) < W * .30)); p_ = np.clip(.75 + fine * .5, .1, 1) * m; q = q * (1 - p_[..., None] * .4) + np.array([.36, .33, .28]) * p_[..., None] * .4
             c[on] = q[on]; h[on] = z[on]
-    for y0 in (0, S * .5): c, h = rope_over(c, h, r, y0 + 9, 8.5, (.60, .50, .36)); c, h = rope_over(c, h, r, y0 - 10, 7.5, (.52, .43, .31))
-    dirt = step(blot(44, 60), .5, 1.7)[..., None] * .55; c = c * (1 - dirt) + c * np.array([.55, .50, .52]) * dirt; bl = step(blot(61, 40), 1.55, 2.1)[..., None] * .8; c = c * (1 - bl) + np.array([.085, .020, .018]) * bl; return np.clip(c * 1.02, 0, 1), h
+    for y0 in (0, S * .5): c, h = rope_over(c, h, r, y0 + 9, 8.5, (.40, .335, .245)); c, h = rope_over(c, h, r, y0 - 10, 7.5, (.35, .29, .21))
+    dirt = step(blot(44, 60), .5, 1.7)[..., None] * .55; c = c * (1 - dirt) + c * np.array([.55, .50, .52]) * dirt; bl = step(blot(61, 40), 1.75, 2.3)[..., None] * .7; c = c * (1 - bl) + np.array([.085, .020, .018]) * bl; return np.clip(c * 1.02, 0, 1), h
 def shroud():
     """Nine shrouds sewn edge to edge with cord and drawn tight over the boards. Whoever they came off had been lying in them for a while."""
     r = np.random.default_rng(12); a = pic('p2/p2_hessian'); l = a @ LUM; l = (l - l.mean()) / l.std(); n = 9; P = np.array([((i % 3 + .5 + r.uniform(-.28, .28)) / 3 * S, (i // 3 + .5 + r.uniform(-.28, .28)) / 3 * S) for i in range(n)]); wx, wy = blot(7, 60) * 13, blot(8, 60) * 13; D = np.stack([np.maximum(np.abs(wrap(X + wx - x)) * 1.0, np.abs(wrap(Y + wy - y)) * .92) + .35 * np.hypot(wrap(X + wx - x), wrap(Y + wy - y)) for x, y in P]); o = np.argsort(D, 0); near = np.take_along_axis(D, o[:2], 0); seam = near[1] - near[0]; who = o[0]
-    COL = np.array([(.42, .385, .315), (.345, .30, .235), (.47, .43, .355), (.30, .275, .245), (.40, .345, .26), (.36, .345, .32), (.44, .39, .30), (.26, .225, .19), (.39, .37, .33)]); c = COL[who]; f = np.zeros((S, S))
+    COL = np.array([(.335, .305, .250), (.300, .262, .210), (.360, .328, .272), (.275, .252, .222), (.325, .282, .220), (.300, .288, .265), (.345, .305, .240), (.255, .222, .190), (.318, .300, .268)]); c = COL[who]; f = np.zeros((S, S))
     for i in range(n):
         t = r.uniform(0, 3.14); u = np.cos(t) * X + np.sin(t) * Y; q = np.abs(blot(20 + i, 30)); folds = np.clip(1 - q / .16, 0, 1) * .8 + .5 * np.sin(u / S * 6.283 * r.integers(3, 7) + blot(40 + i, 70) * 1.7); f = np.where(who == i, folds, f)
     c = c * (1 + l * .10 + f * .13)[..., None]; h = .45 + f * .16 + l * .05; k = np.clip(1 - seam / 13, 0, 1); c = c * (1 - .55 * np.clip(1 - np.abs(seam - 2) / 7, 0, 1))[..., None]; h = h + .28 * np.clip(1 - np.abs(seam - 13) / 9, 0, 1) - .3 * np.clip(1 - seam / 4, 0, 1)
@@ -62,6 +61,9 @@ def grate():
     for k in range(16):
         for x, y in ((0, (k + .5) / 16 * S), ((k + .5) / 16 * S, 0)): d = np.hypot(wrap(X - x), wrap(Y - y)); m = d < 9; c[m] = (col * (1.7 - d / 14)[..., None])[m]; h[m] = 1
     lost = step(blot(33, 26), 1.7, 2.2)[..., None]; c = c * (1 - lost * .45) + np.array([.10, .021, .018]) * lost * .45; return np.clip(c, 0, 1), np.clip(h, 0, 1)
+def through(n, h, floor=.34):
+    """The heights as they were built and not as the light guesses them: nought where there is nothing, and well over it wherever a foot finds something (kit.thru in world/build.js looks at this)."""
+    f = os.path.join(ROOT, f'assets/tex/{n}_c.webp'); a = np.array(Image.open(f).convert('RGBA')); gone = h < .04; a[..., 3] = np.round(np.where(gone, 0, floor + (1 - floor) * np.clip(h, 0, 1)) * 255); Image.fromarray(a, 'RGBA').save(f, quality=84, method=5, exact=True); print(n, 'open', round(float(gone.mean()), 3))
 if __name__ == '__main__':
     J = dict(oss_lids=(lids, 1.05, .86), oss_shroud=(shroud, .85, .95), oss_grate=(grate, 1.1, .66))
-    for n in sys.argv[1:] or list(J): f, k, q = J[n]; c, h = f(); out(n, c, k, q, None)
+    for n in sys.argv[1:] or list(J): f, k, q = J[n]; c, h = f(); out(n, c, k, q, None); through(n, h)

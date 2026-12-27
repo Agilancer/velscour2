@@ -3,7 +3,7 @@ import { hanging } from './kit.js'; import { HUNG } from './foes.js'; import { H
 export const land = {
   kit: hanging, foes: HUNG, who: HUNG_WHO, die: HUNG_DIE, is: HUNG_IS, falls: HUNG_FALLS, own: HUNG_OWN, beasts: HUNG_BEASTS, deeds: hungStrikes, only: HangingOssuary, voices,
   // a moon that comes down a shaft from very far up, violet and thin; what warmth there is stands on wicks. Under the floors it gets bluer and bluer and does not end (world/drop.js)
-  mood: { moon: '#a9a2ff', moonK: 4.4, dir: [-.42, .80, -.30], sky: '#5a559c', ground: '#2c2440', hemi: 2.1, env: 1.0, fog: [.022, .019, .050], low: [.050, .040, .125], mist: 1.0, thick: .05, deep: .055, far: 34, exp: 1.5, back: '#07061a', wet: .15, tint: [1.03, .99, 1.02], shade: [.93, .93, 1.14], sat: 1.10, con: 1.09, rim: [.26, .22, .52] },
+  mood: { moon: '#cfc8ea', moonK: 4.3, dir: [-.42, .80, -.30], sky: '#726d92', ground: '#3a3044', hemi: 2.2, env: 1.0, fog: [.022, .019, .050], low: [.050, .040, .125], mist: 1.0, thick: .05, deep: .055, far: 34, exp: 1.5, back: '#07061a', wet: .15, tint: [1.04, 1, .95], shade: [.94, .94, 1.12], sat: 1.02, con: 1.09, rim: [.30, .26, .54], blood: [.150, .0060, .0050], bloodK: .36, lift: [.020, .018, .028] },
   air: { hangdust: { n: 240, v: [.05, -.85, .04], sway: .45, s: [.010, .034], how: 3, c: [.66, .58, .52], a: .9, add: 0, high: 9 } },          // dust and threads, falling past
   // ---- what breaks here, and what lies about (data/brittle.js)
   brittle: {

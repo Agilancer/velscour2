@@ -171,11 +171,11 @@ def v_oss_stay():
 @make
 def v_oss_walk_a():
     """Planks across two ropes. Between them one sees how far it is."""
-    T = Thing('v_oss_walk_a', 111, sat=.92, light=1.0, blood=.22, S=1024, out=1024, scale=2.2, keeps=(.7, .5)); walk(T, 0); return T
+    T = Thing('v_oss_walk_a', 111, sat=.76, light=.90, blood=.22, S=1024, out=1024, scale=2.2, keeps=(.7, .5)); walk(T, 0); return T
 def walk(T, how):
     g = T.g; n = 15; p = 4.0 / n
     for i in range(n):
-        z = -2 + p * (i + .5); w = p - g.uniform(.022, .060); s = ('pine', 'grey', 'planks', 'pine', 'limed', 'tarred', 'grey')[(i * 3 + how) % 7]; a, b = -1.97 + g.uniform(-.07, .10), 1.97 + g.uniform(-.10, .07); y = -.045 - g.uniform(0, .022)
+        z = -2 + p * (i + .5); w = p - g.uniform(.022, .060); s = ('planks', 'grey', 'planks', 'grey', 'limed', 'gallow', 'grey')[(i * 3 + how) % 7]; a, b = -1.97 + g.uniform(-.07, .10), 1.97 + g.uniform(-.10, .07); y = -.045 - g.uniform(0, .022)
         if how and i == 9: T.add(board((a, y, z), (-.52, y - .02, z + .01), w, .05, g, (0, 1, 0), ragged=.30), s); T.add(board((.30, y - .05, z), (b, y, z), w, .05, g, (0, 1, 0), ragged=.34), s); continue
         if (i + how * 2) % 5 == 2:                                              # half of somebody's lid
             for x0, x1, t in ((a, -.02, 0), (.02, b, 1)): c = (x0 + x1) / 2; O = np.array(HEX) * [w * .82, (x1 - x0) / 2]; m = prism(O, -.03, .012, .03, .014); V = m[0]; W = np.column_stack([(-1 if t else 1) * V[:, 2] + c, V[:, 1] + y + .022, (1 if t else -1) * V[:, 0] * (-1 if t else -1) + z]); f = m[1] if np.linalg.det(np.array([[0, 0, -1 if t else 1], [0, 1, 0], [(-1 if t else 1), 0, 0]], float)) > 0 else m[1][:, ::-1]; T.add((W, fix(W, f), None), ('limed', 'pine')[t])
@@ -195,10 +195,10 @@ def v_oss_walk_b():
 @make
 def v_oss_raft():
     """Twelve coffins lashed into a raft. One walks on the lids."""
-    T = Thing('v_oss_raft', 113, sat=.92, light=1.0, blood=.25, S=1024, out=1024, scale=2.2, keeps=(.6, .4)); g = T.g; n = 6; p = 4 / n
+    T = Thing('v_oss_raft', 113, sat=.72, light=.86, blood=.25, S=1024, out=1024, scale=2.2, keeps=(.6, .4)); g = T.g; n = 6; p = 4 / n
     for j in range(2):
         for i in range(n):
-            up = (i + j) % 2; s = ('pine', 'limed', 'tarred', 'pine', 'grey', 'planks', 'pine', 'gallow', 'limed')[(i * 4 + j * 7) % 9]; y = -.525 - g.uniform(0, .035); l = 1.955 + g.uniform(-.03, .02); coffin(T, (-2 + p * (i + .5) + g.normal(0, .010), y, -1 + 2 * j + g.normal(0, .012)), (g.normal(0, .5), (180 if up else 0) + g.normal(0, .9), g.normal(0, .8)), l, .655 * 1.115, .44, s, s, handles=False, flare=1.0, mark=(i, j) in ((1, 0), (4, 1)))
+            up = (i + j) % 2; s = ('grey', 'planks', 'gallow', 'grey', 'planks', 'limed', 'grey', 'gallow', 'planks')[(i * 4 + j * 7) % 9]; y = -.525 - g.uniform(0, .035); l = 1.955 + g.uniform(-.03, .02); coffin(T, (-2 + p * (i + .5) + g.normal(0, .010), y, -1 + 2 * j + g.normal(0, .012)), (g.normal(0, .5), (180 if up else 0) + g.normal(0, .9), g.normal(0, .8)), l, .655 * 1.115, .44, s, s, handles=False, flare=1.0, mark=(i, j) in ((1, 0), (4, 1)))
     for z in (-1.62, -.40, .38, 1.60): T.rope([(x, -.022 + (.012 if k % 2 else -.012), z + g.normal(0, .02)) for k, x in enumerate(np.linspace(-2.02, 2.02, 13))], .020, stuff='hemp', k=1, n=5)
     for z in (-1.0, 1.0): T.beam((-2.03, -.62, z), (2.03, -.62, z), .16, .15, 'gallow', seg=.8)
     T.spot((.7, 0, .5), .34, OLD, .75, .5, (1.1, 0, .9)); T.spot((-1.2, 0, -1.1), .22, OLD, .7, .5); return T
@@ -339,8 +339,8 @@ def v_oss_rack():
         for i, x in enumerate(np.linspace(-1.55, 1.55, 5) + r_ * .12):
             T.add(tube([(x, y, -.10), (x, y + .10, .30)], [.034, .028], 6), 'gallow')
             if (r_, i) == (1, 4): continue
-            l = g.uniform(.78, 1.05); n = 5
-            for k in range(n): w = .13 + .022 * k; ll = l * (1 - .05 * k); z = .02 + .055 * k; T.add(tube(spline([(x, y + .06, z), (x + w, y - .10, z), (x + w * 1.1, y - ll * .6, z + .02), (x + w * .5, y - ll, z + .02), (x - w * .5, y - ll, z + .02), (x - w * 1.1, y - ll * .6, z + .02), (x - w, y - .10, z), (x, y + .06, z)], 2), .030, 5, cap=False), 'hemp' if (i + r_) % 4 else 'twine')
+            l = g.uniform(.78, 1.05); n = 4
+            for k in range(n): w = .13 + .028 * k; ll = l * (1 - .06 * k); z = .02 + .068 * k; T.add(tube(spline([(x, y + .06, z), (x + w, y - .10, z), (x + w * 1.1, y - ll * .6, z + .02), (x + w * .5, y - ll, z + .02), (x - w * .5, y - ll, z + .02), (x - w * 1.1, y - ll * .6, z + .02), (x - w, y - .10, z), (x, y + .06, z)], 2)[::2], .036, 5, cap=False), 'hemp' if (i + r_) % 4 else 'twine')
             lashing(T, (x, y - .32, .13), UP, (.17, .17), 4, .018)
     wrapped(T, (1.72, .52, .10), (1.66, 2.30, .12), .20, 'cere', seed=8, ties=5); T.rope([(1.66, 2.02, .14), (1.68, 2.42, .10), (1.67, 2.50, .16)], .030, stuff='hemp', k=1, n=5); skull(T, (1.66, 2.16, .28), .12, (30, 0, 34), stuff='obone', tris=420); arm(T, (1.92, 1.62, .14), (.1, -1, .15), 0, .6, 'pallor')
     for i, x in enumerate((-1.45, -.75, -.05, .70)): T.add(put(lathe([(.30, 0), (.33, .05), (.33, .22), (.30, .27), (.15, .27), (.14, .02)], 12), (x, .02, .30 + .1 * (i % 2))), 'hemp'); [T.add(tube([(x + math.cos(a) * .325, .03 + .062 * k, .30 + .1 * (i % 2) + math.sin(a) * .325) for a in np.linspace(0, TAU, 13)], .030, 4, cap=False), 'hemp') for k in range(4)]
@@ -358,7 +358,7 @@ def v_oss_desk():
     # the book, open, a hand still holding the place
     for s in (-1, 1): V = [(s * u * .44, 1.12 + .055 * math.sin(min(1, u * 1.3) * 3.1) * (1 - u * .3) + .012, v) for v in (-.30, .34) for u in np.linspace(0, 1, 7)]; F = grid(None, 6, 1); T.add((np.array(V), fix_up(np.array(V), F), None), 'paper'); T.add(prism([(0, -.33), (s * .47, -.33), (s * .47, .37), (0, .37)] if s > 0 else [(-.47, -.33), (0, -.33), (0, .37), (-.47, .37)], 1.085, 1.115), 'hide'); [T.add(tube([(s * .08, 1.185 - .01 * k % .02, -.22 + .085 * k), (s * (.40 - .06 * (k % 3)), 1.158, -.22 + .085 * k)], .005, 3), 'black') for k in range(6)]
     arm(T, (.42, 1.20, .20), (-1, -.12, -.25), 0, .40, 'pallor'); T.add(tube([(.42, 1.20, .20), (.46, 1.21, .21)], .045, 6), 'gut'); skull(T, (-.78, 1.20, .04), .13, (0, 20, 0), stuff='obone', tris=420); tallow(T, (-.78, 1.31, .02), .036, .15); tallow(T, (.72, 1.09, -.10), .040, .26); tallow(T, (.84, 1.09, .06), .034, .14); T.add(lathe([(.001, 0), (.05, 0), (.06, .04), (.03, .09), (.025, .08), (.001, .03)], 8), 'nightiron', (.62, 1.09, .16)); T.add(tube([(.62, 1.13, .16), (.56, 1.42, .10)], [.006, .010], 4), 'feather' if False else 'obone'); [T.add(tube(spline([(x, 3.50, -.45), (x + .01, 3.2, -.44), (x, 3.0 - .1 * i, -.44)], 2), .009, 3), 'hemp') for i, x in enumerate((-.95, .93))]
-    chain(T, [(-1.2, 3.60, -.55), (-1.2, 2.5, -.5)], .12, .066, .010, n=6); T.add(put(felloe(.13, .025, 0, .02, 12), (-1.2, 2.40, -.5)), 'nightiron'); [T.add(tube([(-1.2 + .10 * math.sin(a), 2.28, -.5 + .03 * k), (-1.2 + .16 * math.sin(a), 2.02, -.5 + .03 * k)], .012, 4), 'rust') for k, a in enumerate((-.5, 0, .6))]; T.spot((.3, 1.17, .15), .14, BLOOD, .85, .4, (.5, .9, .35)); return T
+    chain(T, [(-1.2, 3.60, -.55), (-1.2, 2.5, -.5)], .12, .066, .010, n=6); T.coil((-1.2, 2.40, -.5), (0, 0, 1), .13, 2, .015, stuff='nightiron'); [T.add(tube([(-1.2 + .10 * math.sin(a), 2.28, -.5 + .03 * k), (-1.2 + .16 * math.sin(a), 2.02, -.5 + .03 * k)], .012, 4), 'rust') for k, a in enumerate((-.5, 0, .6))]; T.spot((.3, 1.17, .15), .14, BLOOD, .85, .4, (.5, .9, .35)); return T
 def fix_up(V, F): n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])[:, 1].sum(); return F if n > 0 else F[:, ::-1]
 @make
 def v_oss_tub():

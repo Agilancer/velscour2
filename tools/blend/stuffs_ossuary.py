@@ -10,3 +10,5 @@ STUFFS.update(corpse=(OWN + 'skin_c.webp', .85, (.60, .69, .80), .60, 0), ossdro
 CLOTHS.update(grime=1.1, wool=1.1, winding=1.2)
 STUFFS.update(tallowskin=(OWN + 'skin_c.webp', 1.1, (.74, .74, .76), .52, 0), ripe=(OWN + 'skin_c.webp', .8, (.56, .66, .58), .42, 0), blister=((.36, .30, .20), 1, one, .30, 0), funeral=(P2 + 'wool_blanket_c.webp', 1.1, (.40, .36, .50), .90, 0), ossvelvet=(P2 + 'wool_blanket_c.webp', .9, (.50, .22, .26), .86, 0), apron=((.155, .105, .075), 1, one, .62, 0), stone=((.24, .235, .25), 1, one, .9, 0), castiron=((.130, .125, .140), 1, one, .60, .5))          # its sexton (tools/blend/hanging_sexton.py)
 CLOTHS.update(funeral=1.2, ossvelvet=1.2)
+STUFFS.update(sacking=(OWN + 'linen_c.webp', .62, (.50, .42, .33), .95, 0), gravecloth=(OWN + 'linen_c.webp', .80, (.52, .52, .45), .92, 0), rags=(OWN + 'linen_c.webp', .70, (.34, .31, .29), .95, 0), oxhide=(OWN + 'broadcloth_c.webp', 1.1, (.56, .40, .32), .60, 0))          # one colour each: what is dirty about them is painted on, from below
+CLOTHS.update(sacking=.3, gravecloth=.3, rags=.3, oxhide=.35)

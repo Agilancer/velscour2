@@ -119,3 +119,34 @@ Works: a place at last: golden stubble in rows under a harvest moon, wheat walls
 6. [should] The Gleaner has ears of corn with grains, the others smooth paddles (Binder, Groom, Bride, Parson) → one ear for all, three variants, some broken.
 7. [should] Cloth is one cloud pattern without weave, seam, hem or wear (Hired Man, Crow Coat's sleeves, Nurse, Groom, Bride's skirt, Parson) → a weave in the normal map, seams where a tailor puts them, dirt from below, chaff from above.
 8. [should] Shoulders and elbows are caps and balls set on (Nurse, Gleaner, Hound's fore legs, Groom, Parson) → run them in under the neighbour, three folds at each elbow.
+
+## Second look
+
+Judged from the new court (`looks`, `moves`, `mid`, `rooms_a`, `rooms_b`, `land_phone`, the two `fights`, `all_thirteen_in_the_land`, `all_open_lands`), each point laid beside the same cut-out of the first showing and enlarged 3 to 12 times. `mid` counts most, because that is what the game draws.
+
+### hired_man: 8 APPROVE
+Works: the belt is two turns of real rope with a knot and a hanging end, it lies on the coat at the back and on both flanks, near and `mid`; on the pole in `all_thirteen_in_the_land` no ground is to be seen through it any more.
+Must, rope belt: **cured**.
+1. [should] `atk2` .47, small of the back: one single strand still stands a finger off the coat → give that vertex row the weights of the coat below it.
+2. [should] STILL boot, back: the heel is a black plank under the sole with floor between → weld it on, a welt over the joint.
+3. [should] coat: still one even brown felt without a seam or a button → shoulder seam, two buttons, elbow patch.
+
+### rook_nurse: 8 APPROVE
+Works: the foot belongs to her now: it comes out from under the hem with its ankle, in the stand, in `walk`, `run`, `eggs`, `mob` and `atk`; the wide ragged skirt with a petticoat gives her a better outline than before.
+Must, foot without a shin: **cured**.
+1. [should] skirt, `mid` back and camera 4, `atk` .68: the pale petticoat pushes through the brown skirt, as wedges with a straight lower edge and once as a round spot in the middle of the front → lay the petticoat 3 cm further in and give it the weights of the skirt panel over it, or cut away what lies under closed cloth; darken it to .20 besides.
+2. [should] `hurt` .32 to .59, foot at the left: the ankle is a flat pale-brown strip of the petticoat's colour → skin and stocking on it.
+
+### crowfield: 8 APPROVE
+Works: the burning king burns: torn tongues that lean one way, rooted in head, arms and pyres, orange to red; the green is gone from the ground, the figures keep their darks, the ribbons are tied to wrists, and the rows under the moon still say cornfield at a glance.
+Must, candle flames on the burning man: **cured**. Of the "should" points: rope hoops of the scarecrows cured; ribbons cured; lamplight partly (darkest 5 % of the hero under a lamp now at 60 of 255, was 80; 42 beside it); stubble partly; bare earth partly; cut edges of the blood not.
+1. [should] STILL blood, `wedding` below the eye: a bar with square ends lies apart like a strip of felt; `threshing` lower right: the trail stops blunt and even → no straight-ended stamp in the set, a soaked and frayed edge along the stalks; as much of it as now.
+2. [should] ground, all rooms, and beside `forsaken wilds` and `weeping orchard` in `all_open_lands`: it went from straw (hue 34) to orange-brown (hue 27 to 29, saturation about .50), the same family as those two and as stooks, barrels and bales; where the rows stop (`barn`, `maypole`, `wedding`, middle of `threshing`) only a brown carpet is left → hue back to 32 to 35, saturation under .42, and let faint rows run on under the trodden floor.
+3. [should] stubble, `land_phone` 1: the new stumps are thin black ticks, scattered, like nails → straw colour with a pale cut end, three to five in a tuft, in the line of the ridges.
+4. [should] fire, belly of the king and the small pyres: seen from above, some flames are flat pale discs, like lit plates → turn those cards towards the camera, no wider than high.
+5. [should] bare earth, `couples` lower left, `maypole` right: brown now, but still soft dents without clods or an edge → broken stalks round it, three or four clods.
+
+### The three models that changed
+- gleaner: better, stays 8. Bare thin arms instead of padded tubes; ears golden and full at `mid`, so that he is a sheaf on legs in the land at last. [should] near he is grey-black, at `mid` golden: the near paint has to follow `mid`.
+- walking_rick: material better (straw instead of slate, layers of thatch), stays 8. **Worse in two things:** (a) in `all_thirteen_in_the_land` he has nearly the colour of the ground, and the rope net that drew his shape is hardly to be seen: he reads as a boulder → ropes twice as thick and pale at `mid`, the underside of each layer of thatch down to .10; (b) `dieF` .97 to 2.12: he lies with the rim of the thatch about a hand's length over the floor, shadow apart from it → lower the hips until the rim touches.
+- straw_bride: better (dark shoe, straw hair in the crown, ears with grains, woven skirt with blood), stays 8. **Worse in two things:** (a) the sickles, near and `mid`: grey steel has become flat black with a broad white band, like a drawing → steel at .28 with rust and a thin honed edge, as in the first showing; (b) `mid`, back: a scrap of the train lies on the floor by itself, a hand away from the dress → keep the joining strip in the `mid` level, or drop the scrap.

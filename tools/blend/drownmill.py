@@ -21,15 +21,16 @@ def ridge(T, P, w=.2, h=.06, seed=0, step=.24, stuff=FL):
     return T.add((np.array(V), grid(None, 4, m)[:, ::-1], np.array(U)), stuff)
 def heap(T, c, r=.5, h=.3, seed=0, n=18, rings=5, deep=1., stuff=FL, back=None):
     """Poured from above: a cone with its point worn round, run out along the ground. back: the way it does not go (there is a wall)."""
-    n = max(n, 18); r = r * .74; c = np.array(c, float);                                                    # the wide, frayed rest of it is painted on the ground (kit.js, SKIRT)
+    if r <= .62 and c[1] < .05: return []                                                                         # so little of it is better painted than built
+    n = max(n, 20); rings = 4; r = r * .74; c = np.array(c, float);                                                    # the wide, frayed rest of it is painted on the ground (kit.js, SKIRT)
     V, U = [c + UP * h * .86], [(0, 0)]
     for j in range(1, rings + 1):
         t = j / rings
-        for i in range(n): a = i / n * TAU; d = np.array([math.sin(a), 0, math.cos(a) * deep]); q = float(nz([d * 1.7 + seed], 1.1, seed)[0]); k = r * t * (1 + t * (.20 * q + .11 * math.sin(a * 3 + seed * 1.7) + .07 * math.sin(a * 5 + seed * 2.9))); y = h * ((1 - t) ** 1.1 * (1 + .22 * float(nz([d * t * 3 + 5], 1.4, seed + 1)[0])) if j < rings else -.03); p = c + d * k + UP * y; V.append(p if back is None else p - unit(back) * max(0, (p - c) @ unit(back))); U.append((k * math.sin(a), k * math.cos(a)))
+        for i in range(n): a = i / n * TAU; d = np.array([math.sin(a), 0, math.cos(a) * deep]); q = float(nz([d * 1.7 + seed], 1.1, seed)[0]); k = r * t * (1 + t * (.20 * q + .11 * math.sin(a * 3 + seed * 1.7) + .07 * math.sin(a * 5 + seed * 2.9))); y = h * ((1 - t) ** 1.1 * (1 + .22 * float(nz([d * t * 3 + 5], 1.4, seed + 1)[0])) if j < rings else -.07); p = c + d * k + UP * y; V.append(p if back is None else p - unit(back) * max(0, (p - c) @ unit(back))); U.append((k * math.sin(a), k * math.cos(a)))
     F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
     for j in range(rings - 1):
         for i in range(n): a, b = 1 + j * n + i, 1 + j * n + (i + 1) % n; F += [(a, a + n, b), (b, a + n, b + n)]
-    return T.add((np.array(V), np.array(F), np.array(U)), stuff)
+    m = T.add((np.array(V), np.array(F), np.array(U)), stuff); T.r.setdefault('whole', []).append(len(T.P) - 1); return m
 def fallen(T, a, b, w=.10, stuff=FL, n=4):
     """A thread of it that is still coming down, thin and in strands."""
     a, b = np.array(a, float), np.array(b, float); return [T.add(tube([a + [x * w, 0, z * w], a * .6 + b * .4 + [x * w * .8, 0, z * w * .8], b + [x * w * 1.5, 0, z * w * 1.5]], [w * .32, w * .26, w * .5], 5, cap=False), stuff) for x, z in ((0, 0), (.6, .3), (-.5, .4))[:n]]
@@ -367,7 +368,7 @@ def loaf(T, c, r=.2, h=.13, yaw=0., face=False, seed=1, long=1., tris=260):
     g = np.random.default_rng(seed); L = [lump((r * long, h, r), g, (0, h * .75, 0), .07, 3)]
     if face: L += [lump((r * .16, h * .22, r * .28), g, (0, h * 1.52, r * .05), .02, 1), lump((r * .52, h * .16, r * .13), g, (0, h * 1.48, -r * .24), .02, 1)]
     dent = (lambda V: h * .55 * sum(np.exp(-(((V - [x * r, h * 1.45, z * r]) / [a * r, h, b * r]) ** 2).sum(1)) for x, z, a, b in ((-.30, -.06, .15, .12), (.30, -.06, .15, .12), (0, .50, .24, .17)))) if face else (lambda V: h * .22 * sum(np.exp(-((V[:, 0] - x * r * long + (V[:, 2]) * .35) / (.10 * r)) ** 2) * (V[:, 1] > h * .7) for x in (-.55, 0, .55)))
-    m, f = meld(L, r * .10, 2, tris, lambda V, N: -dent(V), lambda V, N: .006 * nz(V, 20, seed)); R = turn((0, yaw, 0)); c = np.array(c, float); return T.add((m[0] @ R.T + c, m[1], None), 'crust', fine=(f[0] @ R.T + c, *f[1:]) if f is not None else None)
+    m, f = meld(L, r * .10, 2, tris, lambda V, N: -dent(V), lambda V, N: .006 * nz(V, 20, seed)); R = turn((0, yaw, 0)); c = np.array(c, float); return T.add((m[0] @ R.T + c, m[1], None), 'breadcrust', fine=(f[0] @ R.T + c, *f[1:]) if f is not None else None)
 @make
 def v_mill_oven():
     """His oven. It is as big as a chapel, and it has always been lit. The door has the marks of nails on the inside."""
@@ -382,7 +383,7 @@ def v_mill_oven():
     # the door, thrown back; the peel; the shelf with what is cooling; and an arm in the wall that has been there since it was built
     T.add(board((1.02, .98, 1.15), (1.55, .98, 1.62), .02, .02, g), 'iron') if 0 else None; m = put(lathe([(0, .03), (.60, .03), (.62, 0), (.60, -.03), (0, -.03)], 14, 1.), (1.18, 1.40, 1.42), (90, 0, 0)); R = turn((0, 62, 0)); T.add(((m[0] - [1.18, 1.4, 1.42]) @ R.T + [1.18, 1.4, 1.42], m[1], m[2]), 'iron'); [T.add(tube([(.86, y, 1.10), (1.02, y, 1.28)], .035, 6), 'iron') for y in (1.12, 1.7)]
     T.beam((-1.45, .02, 1.55), (-1.05, 2.75, .82), .07, .07, 'oak', seg=1); T.add(board((-1.02, 2.62, .88), (-.86, 3.45, .62), .46, .035, g, n=(.1, .3, 1)), 'oak'); T.add(board((-1.6, 1.95, .62), (-1.05, 2.0, 1.0), .34, .05, g, n=(0, 1, 0)), 'tarplank') if 0 else None
-    limbs(T, [(.95, 2.05, .62), (1.12, 2.0, .92), (1.16, 1.72, 1.02)], .058, 'crust'); grasp(T, (1.17, 1.62, 1.03), (0, -1, .1), 1.25, 'crust'); m = lump((.13, .16, .09), g, (-.98, 2.22, .66), .04, 2); T.add(m, 'daub'); [T.add(put(lump((.026, .022, .02), g, sub=1), (-.98 + x, 2.25, .745)), 'pit') for x in (-.045, .045)]; T.add(put(lump((.035, .05, .02), g, sub=1), (-.98, 2.15, .735)), 'pit')
+    limbs(T, [(.95, 2.05, .62), (1.12, 2.0, .92), (1.16, 1.72, 1.02)], .058, 'breadcrust'); grasp(T, (1.17, 1.62, 1.03), (0, -1, .1), 1.25, 'breadcrust'); m = lump((.13, .16, .09), g, (-.98, 2.22, .66), .04, 2); T.add(m, 'daub'); [T.add(put(lump((.026, .022, .02), g, sub=1), (-.98 + x, 2.25, .745)), 'pit') for x in (-.045, .045)]; T.add(put(lump((.035, .05, .02), g, sub=1), (-.98, 2.15, .735)), 'pit')
     ridge(T, [(-1.0, 1.03, 1.10), (-.70, 1.03, 1.10)], .26, .07, 4); heap(T, (-.9, 0, 1.25), .75, .28, 3); heap(T, (1.0, 0, 1.0), .7, .26, 5); [T.spot((x, 1.05, 1.1), .22, (.10, .02, .015), .9, .5, (x + .03, .3, 1.1)) for x in (-.4, .35)]; T.spot((0, 2.3, 1.1), .55, (.03, .025, .022), .8, .8, (-.1, 3.4, .3)); return T
 @make
 def v_mill_trough():
@@ -407,7 +408,7 @@ def v_mill_rack():
             k += 1
             if k in (5, 9): continue
             loaf(T, (x + g.normal(0, .04), y + .035, .08 + g.normal(0, .04)), .235, .15, g.uniform(-22, 22), k % 2 == 1, 70 + k, tris=230)
-    limbs(T, [(-.05, 1.12, -.1), (.0, 1.20, .22), (.02, 1.02, .46)], .05, 'crust'); grasp(T, (.02, .92, .50), (0, -1, .1), 1.25, 'crust'); ridge(T, [(-.98, 2.32, -.2), (.98, 2.34, -.2)], .3, .07, 4); heap(T, (.3, 0, .1), .8, .16, 5); T.spot((0, 1.7, .4), .16, (.20, .02, .015), .9, .4, (.02, 1.1, .45)); return T
+    limbs(T, [(-.05, 1.12, -.1), (.0, 1.20, .22), (.02, 1.02, .46)], .05, 'breadcrust'); grasp(T, (.02, .92, .50), (0, -1, .1), 1.25, 'breadcrust'); ridge(T, [(-.98, 2.32, -.2), (.98, 2.34, -.2)], .3, .07, 4); heap(T, (.3, 0, .1), .8, .16, 5); T.spot((0, 1.7, .4), .16, (.20, .02, .015), .9, .4, (.02, 1.1, .45)); return T
 
 
 # ------------------------------------------------------------------------------------------------ what gives light

@@ -66,7 +66,7 @@ def mill_loaf():
     C.egg((.06, 1.00, -.34), (.38, .26, .34), None, .05); C.egg((0, 1.06, .10), (.30, .20, .30), None, .06)
     for a, b in (((.02, 1.24, .30), (-.02, 1.27, -.26)), ((.30, 1.15, -.26), (-.24, 1.20, -.18))): C.path([a, (np.array(a) + b) / 2 + [0, .03, 0], b], [.018, .034, .018], .02, -1)                          # where he scored it
     C.egg((0, .8, -3.52), (3, 3, 3), None, .006, -1)
-    V, F, n = C.skin(lambda V, N: .010 * nz(V, 5, 3) + .0045 * nz(V, 22, 5) + .002 * nz(V, 60, 6)); d = np.min([np.linalg.norm(V - p(0, -.02, .08), axis=1) / (.13 * k) for p, k, m, R in P], 0); v, f = fewer(V, F, 7600, np.clip(1.5 - d, 0, 1) * .55); cut = np.abs(np.linalg.norm(v - [0, .8, -3.52], axis=1) - 3) < .022; q = cut[f].all(1); T.add((v, f[~q], None), 'crust', bone='hips>chest', fine=(V, n)); T.add((v, f[q], None), 'crumb', bone='hips', fine=(V, n))
+    V, F, n = C.skin(lambda V, N: .010 * nz(V, 5, 3) + .0045 * nz(V, 22, 5) + .002 * nz(V, 60, 6)); d = np.min([np.linalg.norm(V - p(0, -.02, .08), axis=1) / (.13 * k) for p, k, m, R in P], 0); v, f = fewer(V, F, 7600, np.clip(1.5 - d, 0, 1) * .55); cut = np.abs(np.linalg.norm(v - [0, .8, -3.52], axis=1) - 3) < .022; q = cut[f].all(1); T.add((v, f[~q], None), 'breadcrust', bone='hips>chest', fine=(V, n)); T.add((v, f[q], None), 'crumb', bone='hips', fine=(V, n))
     for p, k, m, R in P:
         for q_, r_ in ((p(0, .03, .07), .19), (p(0, -.05, .07), .16), (p(.03, -.01, .07), .15), (p(-.03, -.01, .07), .15)): T.spot(q_, r_ * k / 2.1, (.56, .43, .28), .80, .55)            # half baked: they were on the side that faced the door
         teeth(T, p, k, m, 'hips>chest', 7, gone_=.15); o = m * .034

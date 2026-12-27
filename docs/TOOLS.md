@@ -82,7 +82,7 @@ item: something better from a suit is tried on.  worn: the weapon in the hand.  
 ### `tools/review/bare.mjs`
 
 ```text
-The game's bodies without a browser: node builds a whole hero, skeleton, weapons and motion, in half a second. No pictures, only places and turns.
+The game's bodies without a browser: node builds a whole hero, skeleton, weapons and motion, in half a second. No pictures, only places and turns. Chance is the same in every run; SEED=3 before the command throws other dice.
   import { imp, hero } from '../review/bare.mjs';  const b = await hero('rogue');  b.update(1 / 60)
 ```
 

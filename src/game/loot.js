@@ -43,7 +43,8 @@ export class Loot {
   extra(u, i = 0) { const G = this.G; this.drop(u.x, u.z, makeItem(G.rnd, { cls: G.hero.save.cls, lvl: u.lvl, find: this.find + 40, min: u.F?.boss ? 5 - Math.min(2, i) : 3 })); }
   chest(x, z, lvl) { const G = this.G, h = G.hero; for (let i = 0; i < 3; i++) G.after(.35 + i * .14, () => this.drop(x, z, i === 0 ? { gold: this.coins(12, 30, lvl) } : makeItem(G.rnd, { cls: h.save.cls, lvl, find: this.find, min: i === 1 ? 1 : 0 }))); }
   /** Something worth walking to. */
-  want(h, r = 11) { let b = null, m = r; for (const o of this.all) { if (o.t < .8 || !o.want) continue; const d = Math.hypot(o.x - h.x, o.z - h.z); if (d < m) { m = d; b = o; } } return b; }
+  /** The nearest thing worth picking up. What he has once set out for he goes on wanting six metres further off: the way there may lead away from it at first, and at the edge of his reach he would turn round for ever. */
+  want(h, r = 11) { let b = null, m = r; for (const o of this.all) { if (o.t < .8 || !o.want) continue; const d = Math.hypot(o.x - h.x, o.z - h.z) - (o === this.bent ? 6 : 0); if (d < m) { m = d; b = o; } } return (this.bent = b); }
   take(o) {
     const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam, .3); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); h.pow?.fire('orb', {}); if (it.gold) { G.vigil.emit('gold', o); h.save.gold += it.gold; G.float(o.x, 1, o.z, `+${it.gold}`, '#ffd76a', 13); G.sound('coin', o.x, o.z, .5); return; } if (it.flask) { h.save.flasks = Math.min(9, h.save.flasks + 1); G.sound('potion', o.x, o.z, .5); G.float(o.x, 1.2, o.z, 'Flask', '#ff6a6a', 13); return; }
     const on = h.take(it), Q = RARITY[it.q]; G.vigil.emit('item', { q: it.q, worn: on }); G.hud?.got(it, on); G.sound(it.q > 3 ? 'legend' : 'pickup', o.x, o.z, .6); G.fx.p.burst(o.x, .4, o.z, { n: 8 + it.q * 4, v: [.5, 2], vy: [.5, 2], s: [.04, .10], c: Q.c, life: [.4, .9], t: T.mote });

@@ -2,7 +2,8 @@
    python3 tools/motion/pack.py <folder of npz> [assets/motion]      also prints each move: length, stride, and when hands and feet strike
 A loop loses its travel and starts on the left footfall; other moves lose the smooth part of theirs, which is kept beside them (r). Frames that can be guessed from their neighbours are left out."""
 import numpy as np, sys, os, glob, json, re, struct, hashlib
-SETS = dict(sword='Pro_Sword_and_Shield Lite_Sword_and_Shield', great='Great_Sword', bow='Pro_Longbow Longbow_Locomotion Lite_Longbow', magic='Pro_Magic Magic_Spell Magic_Locomotion Lite_Magic', axe='Pro_Melee_Axe', beast='Creature Creature_NPC', dead='Scary_Zombie', plain='Locomotion Action_Adventure')
+SETS = dict(sword='Pro_Sword_and_Shield Lite_Sword_and_Shield', great='Great_Sword', bow='Pro_Longbow Longbow_Locomotion Lite_Longbow', magic='Pro_Magic Magic_Spell Magic_Locomotion Lite_Magic', axe='Pro_Melee_Axe', beast='Creature Creature_NPC', dead='Scary_Zombie', plain='Locomotion Action_Adventure', paladin='Paladin')
+OWN = {'paladin'}                                                                        # sets one hero has for himself, fitted to his body (fit.py): turns on the spot stay in, and fewer pictures are left out, for he is looked at from near by
 SKIP = re.compile(r'turn|cover|aim_walk|fall_a|falling_idle|crouch_to|land_to|jump_running_landing')
 LOOP = re.compile(r'idle|walk|run(?!_forward_stop|_to|_jump)|strafe|crawl|sneak|sprint|biting_2$')
 LYING = re.compile(r'death|dying')
@@ -48,7 +49,7 @@ for S, packs in SETS.items():
     for pack in packs.split():
         for f in sorted(glob.glob(f'{src}/{pack}_Pack__*.npz')):
             name = os.path.basename(f)[:-4].split('__', 1)[1]; name = re.sub(r'^(sword_and_shield|great_sword|two_handed_sword|standing|mutant|zombie)_', '', name).replace('melee_attack_', '').replace('magic_', '').replace('ver__', ''); name = re.sub(r'_0?(\d)$', r'\1', name).replace('_', '-')
-            if SKIP.search(os.path.basename(f).split('__')[1]): continue
+            if S not in OWN and SKIP.search(os.path.basename(f).split('__')[1]): continue
             z = np.load(f); q, p, k, rest = z['q'].astype('f8'), z['p'].astype('f8'), z['k'].astype('f8'), z['rest'].astype('f8'); h = hashlib.md5(np.round(q, 3).tobytes() + np.round(p[:, 1], 2).tobytes()).hexdigest()
             if h in seen: continue
             while name in clips: name += 'b'
@@ -65,9 +66,10 @@ for S, packs in SETS.items():
             tp = tips(q, p); st = {}
             for nm, a in (('R', tp[1]), ('L', tp[0]), ('fL', p[:, 1] - p[:, 0]), ('fR', p[:, 2] - p[:, 0])):
                 v = np.linalg.norm(np.gradient(smooth(a, 1), axis=0), axis=1) * fps; st[nm] = [(round(i / fps, 2), round(x, 1)) for i, x in peaks(v, 7 if nm[0] != 'f' else 4)]
-            x = np.concatenate([p[:, 0], p[:, 1], p[:, 2], k[:, 0] * .15, k[:, 1] * .15, np.repeat(r, 1, 1)], 1); K = thin(x, q, (np.radians(1.7), .011) if not (loop and 'n' not in c) else (np.radians(1.3), .008)); q = qn(q); Q = q[K] * np.where(q[K][..., 3:] < 0, -1, 1)
+            x = np.concatenate([p[:, 0], p[:, 1], p[:, 2], k[:, 0] * .15, k[:, 1] * .15, np.repeat(r, 1, 1)], 1); K = thin(x, q, (np.radians(.9), .006) if S in OWN else (np.radians(1.7), .011) if not (loop and 'n' not in c) else (np.radians(1.3), .008)); q = qn(q); Q = q[K] * np.where(q[K][..., 3:] < 0, -1, 1)
             a = np.concatenate([np.round(Q[..., :3] * 32767).astype('<i2').reshape(len(K), -1), np.round(np.concatenate([p[K].reshape(len(K), 9), r[K]], 1) * 4096).astype('<i2'), np.round(k[K].reshape(len(K), 6) * 16384).astype('<i2')], 1)
             c.update(at=len(blob), k=len(K), dur=round((n - 1) / fps, 3)); blob += np.array(K, '<u2').tobytes() + a.astype('<i2').tobytes(); clips[name] = c; table[S + '/' + name] = (c, dist, st, float(p[:, 0, 1].min()))
+    if not clips: continue                                                        # none of its recordings are here: the set in the repository stays as it is
     j = json.dumps(dict(rest=[round(float(v), 4) for v in rest.reshape(-1)], clips=clips), separators=(',', ':')).encode(); j += b' ' * (-(len(j) + 8) % 4); open(f'{out}/{S}.bin', 'wb').write(b'VMO1' + struct.pack('<I', len(j)) + j + blob); total += len(j) + len(blob); print(f'## {S}: {len(clips)} moves, {(len(j) + len(blob)) / 1024:.0f} KB')
 for n, (c, d, st, lo) in table.items(): print(f"{n:34} {c['dur']:5.2f}s {c['k']:3}k" + (f" {c['n']}x go {c['go']}" if 'n' in c else ' loop' if 'loop' in c else f' moves {d:.2f}' if d > .2 else '') + ('' if 'loop' in c else '  ' + '  '.join(f"{k}:" + ' '.join(f'{t}({v:.0f})' for t, v in a) for k, a in st.items() if a)))
 print(f'{total / 1024:.0f} KB in all')

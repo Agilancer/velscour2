@@ -184,6 +184,7 @@ export class Rig {
     }
     if (st.look !== null && st.look !== undefined) { const a = Math.atan2(Math.sin(st.look - st.yaw), Math.cos(st.look - st.yaw)), m = Math.abs(a) > 2.2 ? 0 : clamp(a, -1.1, 1.1) / DEG; this.look += (m - this.look) * (1 - Math.exp(-7 * dt)); } else this.look *= Math.exp(-4 * dt);
     if (!D.noLook) { plus('chest', 0, this.look * .22, 0); plus('neck', 0, this.look * .30, 0); plus('head', 0, this.look * .36, 0); }
+    if (D.moves?.gaze) this.gaze(D.moves.gaze, dt, plus);
     if (D.pose) D.pose(this, st, dt, add);
     // ---- actions on top
     for (let q = this.layers.length - 1; q >= 0; q--) {
@@ -225,6 +226,16 @@ export class Rig {
     const f0 = (wasPh + 0) % 1, f1 = ph; if (mw > .5) { if (f1 < f0) this.events.push('stepL'); if (f0 < .5 && f1 >= .5) this.events.push('stepR'); }
   }
 
+  /** The eyes stay on the enemy. A recorded man turns his head with his whole body; where that takes the face away from straight ahead, neck and head give back the share g.by of it, never more than g.most degrees. Nobody is held who spins (he looks away further than g.lost), who falls or who lies, nor in a clip that says `away`. */
+  gaze(g, dt, plus) {
+    const h = this.id.head * 4, W = this.wq, x = 2 * (W[h] * W[h + 2] + W[h + 3] * W[h + 1]), z = 1 - 2 * (W[h] * W[h] + W[h + 1] * W[h + 1]), free = this.layers.some((L) => L.out === null && (L.c.away || L.c.hold)), had = this.eyes || 0, l = Math.hypot(x, z), off = l > .3 ? Math.atan2(x, z) / DEG - had : 0, lost = g.lost ?? 125, w = free ? 0 : 1 - sstep(lost - 25, lost, Math.abs(off)), to = Math.max(-g.most, Math.min(g.most, -off * g.by)) * w;
+    this.eyes = had + (to - had) * (1 - Math.exp(-(g.quick ?? 14) * Math.max(0, dt))); plus('neck', 0, this.eyes * .42, 0); plus('head', 0, this.eyes * .58, 0);
+  }
+  /** A tall shield hangs in its straps: when the forearm slopes it turns on the arm towards upright (about the way it faces), by the share p.by of what is missing and never more than p.most degrees. A shield that lies flat, or stands on its head, is left as it is. */
+  plumb(o, p) {
+    qRot(T, 48, T, o, 0, 0, 1); const nx = T[48], ny = T[49], nz = T[50], l = Math.sqrt(Math.max(0, 1 - ny * ny)); if (l < .25) return; qRot(T, 52, T, o, 0, 1, 0); const wx = -nx * ny / l, wy = l, wz = -nz * ny / l, c = T[52] * wx + T[53] * wy + T[54] * wz, s = (T[53] * wz - T[54] * wy) * nx + (T[54] * wx - T[52] * wz) * ny + (T[52] * wy - T[53] * wx) * nz, a = Math.atan2(s, c), m = p.most * DEG, w = sstep(.25, .6, l) * (1 - sstep(1.9, 2.7, Math.abs(a))), t = Math.max(-m, Math.min(m, a * p.by)) * w, h = Math.sin(t / 2);
+    T[56] = nx * h; T[57] = ny * h; T[58] = nz * h; T[59] = Math.cos(t / 2); for (let i = 0; i < 4; i++) T[60 + i] = T[o + i]; qMul(T, o, T, 56, T, 60);
+  }
   /** Two bones reaching for a point. Writes world rotations of both into (o,i) and (o,i+4). */
   reach(o, i, limb, hx, hy, hz, tx, ty, tz, px, py, pz) {
     let dx = tx - hx, dy = ty - hy, dz = tz - hz, d = Math.hypot(dx, dy, dz) || 1e-4; const mx = (limb.l1 + limb.l2) * .998, mn = Math.abs(limb.l1 - limb.l2) * 1.02 + .01, D = clamp(d, mn, mx); dx /= d; dy /= d; dz /= d;
@@ -290,7 +301,7 @@ export class Rig {
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
     const s = this.st; s.x = st.x; s.y = st.y || 0; s.z = st.z; s.yaw = st.yaw; s.scale = sc; const r = this.o.root; r.position.set(st.x, st.y || 0, st.z); r.rotation.y = st.yaw; r.scale.setScalar(sc);
-    if (this.chestI !== undefined) { qEuler(T, 32, cur[ci.sh * 3 + 1], cur[ci.sh * 3], cur[ci.sh * 3 + 2]); qMul(T, 36, wq, this.chestI * 4, T, 32); if (V && id.handL !== undefined) { qMul(T, 40, wq, id.foreL * 4, V.sh, 0); qMul(T, 44, wq, id.handL * 4, V.sh, 4); mix4(T, 40, T, 44, .5); mix4(T, 36, T, 40, 1 - Math.max(cw[ci.sh], cw[ci.fL])); } this.shield.set(T[36], T[37], T[38], T[39]); }
+    if (this.chestI !== undefined) { qEuler(T, 32, cur[ci.sh * 3 + 1], cur[ci.sh * 3], cur[ci.sh * 3 + 2]); qMul(T, 36, wq, this.chestI * 4, T, 32); if (V && id.handL !== undefined) { qMul(T, 40, wq, id.foreL * 4, V.sh, 0); qMul(T, 44, wq, id.handL * 4, V.sh, 4); mix4(T, 40, T, 44, .5); if (this.def.moves?.plumb) this.plumb(40, this.def.moves.plumb); mix4(T, 36, T, 40, 1 - Math.max(cw[ci.sh], cw[ci.fL])); } this.shield.set(T[36], T[37], T[38], T[39]); }
   }
 
   /** The haft is too far for the second hand: the first one bends until both reach. But a weapon flung wide is not hauled back across the chest for it, then the second hand lets go. */

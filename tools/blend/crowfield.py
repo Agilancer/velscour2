@@ -520,7 +520,7 @@ def v_ash():
 @make
 def v_stub():
     """What the scythe leaves: a hand's breadth of hollow stalk, three rows of it, leaning the way they were cut. kit.js sets it on the rows that are painted on the ground."""
-    T = Thing('v_stub', 77, sat=.86, light=1.32, blood=.04, out=256, keeps=(.75, .55)); g = T.g; V, F, I = [], [], []
+    T = Thing('v_stub', 77, sat=.80, light=1.85, blood=.04, out=256, keeps=(.75, .55)); g = T.g; V, F, I = [], [], []
     for z in (-.46, 0, .46):
         for i in range(12):
             if g.random() < .16: continue

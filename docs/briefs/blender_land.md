@@ -35,7 +35,7 @@ Shared files get one line each and nothing else: `LATER` in `bring.js`, `P` in `
 - **One thing that happens only here**, good to watch and to answer, and fair to both sides.
 - **What breaks**: `brittle` and `litter`, eight kinds and more.
 - **Sky and song** of its own.
-- **Triangles**: wall 3 to 5 thousand, prop 3 to 6 (9 at most), set piece 5 to 9 (the one great thing up to 14), foe 14 to 16 (21 at most), guardian 21 to 26. A fight at `q=mid`: under 320 thousand triangles and 140 draws; under 60 MB before the first step.
+- **Triangles**: wall 3 to 5 thousand, prop 3 to 6 (9 at most), set piece 5 to 9 (the one great thing up to 14), foe 14 to 16 (21 at most), guardian 21 to 26. A fight at `q=mid`: aim at under 320 thousand triangles and 140 draws, never over 700 thousand and 330 (`perf.js`); under 60 MB before the first step.
 - **Numbers on level 1** (the game grows them): common life 26 to 105, damage 6 to 14; heavy 110 to 230 and 14 to 28; guardian 2,300 to 6,200. Told: ordinary .25 to .45 s, heavy .5 to .9 s with the true shape on the floor, the guardian's great blow 1 to 1.5 s.
 
 ## 4. The bench: Blender without buying anything

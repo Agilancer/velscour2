@@ -17,7 +17,7 @@ Read [`train.md`](train.md), sections "Models" and "How to work": they hold here
 - **The guardian**: three phases, each with a new idea; told attacks with true shapes; a line when it rises and one when it falls; the room it lives in belongs to it. 60 to 110 seconds.
 - **One thing that happens only here** (thorns that close behind you; the pack's howl that calls the rest; the wheat that burns), good to watch and good to answer.
 - **Auto-play** walks it from end to end on five seeds with five classes, 0 to 3 deaths each, no standing still (`stuck.js`).
-- Under 320 thousand triangles and 140 draws in a usual fight at `mid` (`perf.js`).
+- The aim is under 320 thousand triangles and 140 draws in a usual fight at `mid`; the richest rooms of the later lands lie above it, and `perf.js` fails a land at 700 thousand and 330.
 
 ## Whose files
 Another builder makes the siege (`src/world/siege.js`, `hollow_bastion`) in the same tree at the same time; a third may start on the airship. Shared files get few-line hooks, never a reformat, never a revert of a line that is not yours. New foes go into **your own file** `src/data/vale.js` and `src/anim/vale.js`, registered the way `brood.js` is.

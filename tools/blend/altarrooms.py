@@ -349,15 +349,15 @@ def v_altar_arm():
 @make
 def v_altar_swell():
     """The floor takes a breath before it does this. Who listens has time to step aside. Drawn at full height (.62): asleep only.js lets it down to half of that."""
-    T = Thing('v_altar_swell', 122, **{**PROP, 'keeps': (.60, .34)}); g = T.g; rs = np.array([0, .26, .52, .76, .95, 1.08, 1.17, 1.25, 1.36]); ys = np.array([.62, .605, .545, .43, .29, .165, .085, .055, -.03]); n = 24; hi = lambda r_: float(np.interp(r_, rs, ys)); V = [(0, .62, 0)]
+    T = Thing('v_altar_swell', 122, **{**PROP, 'keeps': (.86, .40), 'light': 1.12}); g = T.g; rs = np.array([0, .26, .52, .76, .95, 1.08, 1.17, 1.25, 1.36]); ys = np.array([.62, .605, .545, .43, .29, .165, .085, .055, -.03]); n = 24; hi = lambda r_: float(np.interp(r_, rs, ys)); V = [(0, .62, 0)]
     for j, (r, y) in enumerate(zip(rs[1:], ys[1:])):
         foot_ = max(0, j - 3) / 4
-        for a in np.linspace(0, TAU, n + 1)[:-1]: w = 1 + .035 * math.sin(a * 3 + 1) + .022 * math.sin(a * 5 + 2) + foot_ * .055 * math.sin(a * 12); V.append((math.sin(a) * r * w, y + .012 * math.sin(a * 2 + r * 5) + foot_ * .030 * math.cos(a * 12) * (j < 7), math.cos(a) * r * w))                 # taut above, gathered like a cloth at its foot
-    F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [t for j in range(len(rs) - 2) for i in range(n) for a, b in [(1 + j * n + i, 1 + j * n + (i + 1) % n)] for t in ((a, a + n, b + n), (a, b + n, b))]; V, F = np.array(V, float), np.array(F); T.add((V, F, None), 'blister')
+        for a in np.linspace(0, TAU, n + 1)[:-1]: w = 1 + .055 * math.sin(a * 3 + 1) + .030 * math.sin(a * 5 + 2) + foot_ * .060 * math.sin(a * 12); V.append((math.sin(a) * r * w, y + .012 * math.sin(a * 2 + r * 5) + foot_ * .042 * math.cos(a * 12) * (j < 7), math.cos(a) * r * w))                 # taut above, gathered like a cloth at its foot
+    F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [t for j in range(len(rs) - 2) for i in range(n) for a, b in [(1 + j * n + i, 1 + j * n + (i + 1) % n)] for t in ((a, a + n, b + n), (a, b + n, b))]; V, F = np.array(V, float), np.array(F); rim_ = V[F].mean(1)[:, 1] < .13; T.add((V, F[~rim_], None), 'throatskin'); T.add((V, F[rim_], None), 'throatvein')
     for a0, l, w in ((.3, 1.0, .034), (1.75, .62, .026), (2.6, .92, .032), (4.05, .48, .022), (5.1, .80, .028)):                                          # five of them, no two as long, and each forks
-        R_ = np.linspace(1.20, 1.20 - l, 6); Q = [(math.sin(a0 + .16 * math.sin(i * 1.7 + a0)) * r, hi(r), math.cos(a0 + .16 * math.sin(i * 1.7 + a0)) * r) for i, r in enumerate(R_)]; vessel(T, V, F, Q, w, 'bluevein', k=3, n=5, sink=.40, taper=.35)
-        for i, d in ((2, .34), (3, -.38)): r0 = R_[i]; q0 = a0 + .16 * math.sin(i * 1.7 + a0); vessel(T, V, F, [(math.sin(q0 + d * t) * (r0 - l * .34 * t), hi(r0 - l * .34 * t), math.cos(q0 + d * t) * (r0 - l * .34 * t)) for t in (0, .5, 1.)], w * .55, 'bluevein', k=2, n=4, sink=.40, taper=.3)
-    T.spot((0, .62, 0), .52, (.330, .245, .255), .55, .24); T.spot((.1, .60, .05), .22, (.40, .32, .30), .45, .20); T.spot((0, -.02, 0), 1.50, (.085, .055, .075), 0, .5); return T
+        R_ = np.linspace(1.24, 1.24 - l, 7); Q = [(math.sin(a0 + .16 * math.sin(i * 1.7 + a0)) * r, hi(r), math.cos(a0 + .16 * math.sin(i * 1.7 + a0)) * r) for i, r in enumerate(R_)]; vessel(T, V, F, Q, w, 'throatvein', k=4, n=5, sink=.34, taper=.40)
+        for i, d in ((2, .34), (3, -.38)): r0 = R_[i]; q0 = a0 + .16 * math.sin(i * 1.7 + a0); vessel(T, V, F, [(math.sin(q0 + d * t) * (r0 - l * .34 * t), hi(r0 - l * .34 * t), math.cos(q0 + d * t) * (r0 - l * .34 * t)) for t in (0, .5, 1.)], w * .6, 'throatvein', k=4, n=4, sink=.34, taper=.35)
+    T.spot((0, .62, 0), .62, (.270, .190, .196), .42, .5); T.spot((.12, .60, .06), .30, (.340, .262, .240), .35, .5); return T
 def lip(name, seed, wild):
     """Where the lining of the throat comes up through the floor: a raised edge, folds that run from it to the middle of the room (+z), toes of it in the joints outside, and two flags it has lifted. Laid in a ring, so its two ends are alike."""
     T = Thing(name, seed, **{**PROP, 'S': 1024, 'out': 512, 'keeps': (.45, .20), 'blood': .03, 'light': 1.7}); g = T.g; C = Clay(.026); L = 1.34; X = np.linspace(-L, L, 9); bow = lambda x: .080 * x * x
@@ -367,7 +367,7 @@ def lip(name, seed, wild):
     for i in range(3): x = -.85 + .85 * i + g.normal(0, .08); C.path([(x, -.03, bow(x) - .04), (x + g.normal(0, .06), -.045, -.20), (x + g.normal(0, .10), -.085, -.34 - g.uniform(0, .12))], [.110, .090, .062], .07, n=2)
     v, f = skinned(T, C, 'throatskin', 820, lambda V, N: .010 * nz(V * [1.5, 1, .6], 3.4, seed) + .0025 * nz(V, 17, seed + 1))
     for i in range(3): x = (-.8, .1, .85)[i] + g.normal(0, .06); vessel(T, v, f, [(x, .2, .05), (x + .10, .2, .34), (x - .04, .2, .62)], .020, 'bluevein', k=3, n=5)
-    for x, z, yaw, tip, roll, w, d in ((-.62, -.26, 9, -13, 5, .62, .46), (.58, -.30, -14, -8, -9, .54, .50)) if not wild else ((.12, -.30, 6, -16, 3, .70, .50), (.98, .34, 40, 14, -12, .34, .30)): block(T, (x, .012, z), (w, .12, d), (tip, yaw, roll), 'ashlar', .022, .008)
+    for x, z, yaw, tip, roll, w, d in ((-.62, -.26, 9, -13, 5, .62, .46), (.58, -.30, -14, -8, -9, .54, .50)) if not wild else ((.12, -.30, 6, -16, 3, .70, .50), (.98, .34, 40, 14, -12, .34, .30)): block(T, (x, .012, z), (w, .12, d), (tip, yaw, roll), 'sunkflag', .022, .016)
     return T
 @make
 def v_altar_lip(): return lip('v_altar_lip', 125, 0)

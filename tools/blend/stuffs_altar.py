@@ -22,3 +22,5 @@ def lay(STUFF, CLOTH, P2):
         STUFF[OURS.get(k, k)] = v
     for k, v in CLOTHS.items(): CLOTH[OURS.get(k, k)] = v
 STUFFS.update(throatskin=(os.path.join(OWN, '../../../assets/tex/altar_tongue_c.webp'), 5.0, (1.06, 1.0, 1.02), .36, 0))          # the floor of the throat, for what comes up out of it (altarrooms.py: lip)
+STUFFS.update(sunkflag=(P2 + 'bone_plaster_c.webp', 1.1, (.150, .186, .178), .85, 0))          # flags that have been lifted and stand in the wet
+STUFFS.update(throatvein=(os.path.join(OWN, '../../../assets/tex/altar_tongue_c.webp'), 3.0, (.60, .52, .72), .30, 0))

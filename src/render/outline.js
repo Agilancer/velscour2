@@ -48,7 +48,7 @@ export class Outline {
   add(kind, root, c = KINDS[kind][1]) { const w = this.want[kind]; if (w && root) this.list.push(root, w === 1, c); }
   /** Draw the patches; true if there are any. */
   draw(R, C, depth) {
-    const L = this.list, ch = this.S.children; if (!L.length) return (this.on = false); this.depth.value = depth; this.px.z = C.near; this.px.w = C.far; ch.length = 0; let n = 0;
+    const L = this.list, ch = this.S.children; if (R.isWebGPURenderer) L.length = 0; if (!L.length) return (this.on = false); this.depth.value = depth; this.px.z = C.near; this.px.w = C.far; ch.length = 0; let n = 0;
     for (let i = 0; i < L.length; i += 3) L[i].traverseVisible((o) => { if (!o.isMesh || !o.material?.userData?.u || o.userData.noLine) return; const g = o.geometry; this.kept.push(o, o.material); const M = o.material; o.material = this.mat(L[i + 2], L[i + 1], o.isSkinnedMesh, g.boundingSphere || (g.computeBoundingSphere(), g.boundingSphere), M.alphaTest > 0 ? M.map : null); ch.push(o); n++; });
     L.length = 0; const a = R.getClearAlpha(), K = this.kept; if (n) { R.setRenderTarget(this.mask); R.setClearAlpha(0); R.clear(); R.render(this.S, C); R.setClearAlpha(a); } for (let i = 0; i < K.length; i += 2) K[i].material = K[i + 1]; K.length = 0; ch.length = 0; return (this.on = n > 0);
   }

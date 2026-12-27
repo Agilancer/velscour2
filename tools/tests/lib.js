@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 /** A real graphics card draws where there is one (Windows: ANGLE on Direct3D 11); GL=soft: the processor draws, as in a container in the cloud. */
-const GL = process.platform === 'win32' && process.env.GL !== 'soft' ? ['--use-angle=d3d11', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+const GL = process.platform === 'win32' && process.env.GL !== 'soft' ? ['--use-angle=d3d11', '--enable-gpu', '--disable-dawn-features=use_dxc']      /* WebGPU (gpu=webgpu): the headless shell has no dxcompiler.dll, and without this no device is given */ : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 exports.ROOT = ROOT;
 exports.OUT = path.join(__dirname, 'out');
 fs.mkdirSync(exports.OUT, { recursive: true });

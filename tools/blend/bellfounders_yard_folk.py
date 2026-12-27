@@ -1,0 +1,55 @@
+"""Who works in the Bellfounder's Yard, and what was made of them. Bodies out of flesh.py, clothes out of wear.py; what is cast on to them is cut out of clay like they are."""
+from atelier import *
+from folk import joints
+from flesh import *
+from wear import *
+import bellfounders_yard as Y
+BOOK = {}
+def make(f): BOOK[f.__name__] = f; return f
+HOT, SOOT, GORE, RUN, VERD = (1., .74, .33), (.03, .027, .024), (.15, .016, .012), (.50, .34, .14), (.24, .40, .32)
+V3 = lambda *p: np.array(p, float)
+
+def crust(T, L, stuff='slag', cell=.0075, tris=1700, amp=.020, f=15, seed=1, soft=.03, k=.03, cut=(), stiff=None):
+    """What has gone hard on somebody. L: (bone, from, to, thick, thick); lumps with ridges where one splash ran over the other. Gives back (points, triangles)."""
+    C = Clay(cell); [C.cap(a, b, r0, r1, k, bone=n) for n, a, b, r0, r1 in L]; [C.egg(c, r, None, .01, -1) for c, r in cut]
+    rough = lambda V, N: amp * (.9 - 2.1 * np.abs(nz(V, f, seed))) + amp * .45 * nz(V, f * 2.3, seed + 4, 2)
+    V, F, n = C.skin(rough); v, fc = fewer(V, F, tris); T.add((v, fc, None), stuff, bone=stiff or '*', fine=(V, n), W=None if stiff else C.weights(v, soft)); T.P[-1]['full'] = (V, F); return v, fc
+def vein(T, ask, P, r=.012, c=HOT, k=1., rough=.4, m=3):
+    """A crack that is still warm, or anything else that is drawn on to somebody."""
+    P = [ask(p)[0] for p in spline(P, m)]; [T.spot(a, r * (1 - .5 * i / len(P)), c, k, rough, b) for i, (a, b) in enumerate(zip(P[:-1], P[1:]))]; return P
+def frozen(T, a, L, d=(0, -1, 0), r=.018, stuff='bronze', bone=None, n=6, bend=.02):
+    """A drop that got no further."""
+    a = V3(*a); d = unit(d); T.add(tube(spline([a, a + d * L * .4 + T.g.normal(0, bend, 3) * [1, 0, 1], a + d * L * .78, a + d * L], 2), np.array([1.25, 1.05, .72, .62, .95, .75, .15]) * r, n), stuff, bone=bone)
+def breeches(T, at, stuff, legs=(.118, .092, .080), rest=(1., .80), seed=5, tris=2300, folds=.007, wide=1., deep=1., seat=.0, **k):
+    """Trousers with a seat to them."""
+    return garb(T, at, stuff, trunk=None, legs=legs, rest=rest, seed=seed, tris=tris, folds=folds, wide=wide, deep=deep, extra=lambda C, q: C.egg(q(0, .965, -.008), V3((.158 + seat) * wide, .100, (.124 + seat) * deep) * q.k, None, .06, bone='hips'), **k)
+def fist(at, q, k=1., out_=.075): d = unit(at['hand' + q] - at['fore' + q]); return at['hand' + q] + d * out_ * k, d
+def apron(T, at, body, stuff='apron', top=.17, low=.55, w=(.13, .24, .30), seed=1, bone='*', tris=1500, torn=.18, off=.012, wind=None, W=None):
+    """A leather that lies on the chest and falls from the belt. body: what it lies on; w: how wide at the breast, the belt and the hem (half)."""
+    k = at['neck'][1] / 1.56; g = np.random.default_rng(seed); c, h = at['chest'], at['hips']; y0 = c[1] + top * k; y1 = h[1] - low * k; nu, nv = 16, 24; ask = on(*many([(v, f, None) for v, f in body])[:2]); V, U, pin = [], [], []
+    for j in range(nv + 1):
+        t = j / nv; y = y0 + (y1 - y0) * t; yb = h[1] + .06 * k; half_ = np.interp(y, [y1, yb, y0], [w[2], w[1], w[0]]) * k
+        for i in range(nu + 1): u = i / nu * 2 - 1; x = u * half_; z = .20 * k + h[2] - .10 * k * u * u; p = V3(x, y, z); q, n = ask(p); p = q + n * off * k if y > yb - .02 else V3(x, y, z - .02 * k * u * u); V.append(p); U.append((x, y)); pin.append(1. if y > yb - .03 else 0.)
+    V, U, pin = np.array(V), np.array(U), np.array(pin); F = grid(None, nu, nv); V = fall(V, F, pin, body, 24, stiff=14, heavy=.4, bend=1., thick=.012 * k, **({'wind': wind} if wind else {}))
+    row = np.repeat(np.arange(nv + 1), nu + 1) / nv; col = np.tile(np.arange(nu + 1), nv + 1) / nu; e = 1 - torn * (.5 + .5 * nz(np.column_stack([col * 3, col * 0 + seed, col * 0]), 2., seed)); u_, f = hem(V, F, row <= e); v, uv = V[u_], U[u_]; n = normals(v, f); f = f if n[:, 2].sum() > 0 else f[:, ::-1]; n = normals(v, f); T.add((v, f, uv), stuff, bone=bone, fine=(v, n), W=None if W is None else W(v)); T.add((v - n * .010 * k, f[:, ::-1], uv), 'pit', bone=bone, W=None if W is None else W(v)); T.P[-2]['cloth'] = True; return v, f
+
+@make
+def slag_man():
+    """He broke the slag and he poured. One night the ladle was fuller than he was careful, and he has been a little of each since."""
+    T = Thing('slag_man', 101, body=1, sat=.84, light=1.10, blood=.42, height=1.98, glow=(HOT, .5, 1.15)); g = T.g; at = T.at = joints(1.90, 1.10, 1.06, .97, .42, .09, ahead=.03); at['head'] = at['head'] + [-.035, -.015, .01]
+    q = man(T, at, wide=1.16, deep=1.12, gaunt=.22, bulk=1.24, belly=.55, tris=5200, head=dict(mouth=.55, gaunt=.45, nose=.8, brow=1.3, jaw=1.15, ears=(0, 1)), hands={'L': None, 'R': dict(curl=1.05, thick=1.2)}, feet={'L': None, 'R': dict(toes=1)}); livid(T, at)
+    body = [(q.V, q.F)]; A, E_, H, Ch, N_ = at['armL'], at['foreL'], at['handL'], at['chest'], at['neck']; d = unit(H - E_)
+    # what he has been a little of: from the ear down to the fist, and once round the ribs
+    v, f = crust(T, [('chest', Ch + [.05, .06, -.02], Ch + [.13, .20, -.02], .155, .135), ('chest', Ch + [.12, -.10, .02], Ch + [.10, .05, .02], .10, .13), ('armL', A + [-.03, .035, -.01], A + (E_ - A) * .55, .135, .098), ('armL', A + (E_ - A) * .5, E_ - (E_ - A) * .06, .088, .094), ('foreL', E_ + d * .02, H - d * .02, .098, .125), ('handL', H, H + d * .15, .135, .105), ('handL', H + d * .10 + [0, 0, .05], H + d * .22 + [0, -.02, .03], .070, .050)], amp=.022, f=11, tris=2500, seed=4); ask = on(v, f)
+    for a, b, r in ((A + [.02, .15, -.02], (.45, 1, -.25), .055), (A + [-.10, .17, -.06], (.1, 1, -.5), .044), (A + (E_ - A) * .45 + [.04, .07, -.03], (.8, .7, -.3), .040), (E_ + [.02, .06, -.03], (.9, .5, -.4), .034), (H + [.05, .07, 0], (1, .4, .1), .036)): p, n = ask(a); c = unit(b); T.add(tube([p - c * .05, p + c * .05, p + c * .13 + g.normal(0, .012, 3), p + c * .20 + g.normal(0, .014, 3)], np.array([1.5, 1.1, .6, .10]) * r, 6), 'slag', bone='chest' if a is not None and r > .043 else 'armL' if r > .038 else 'foreL' if r < .035 else 'handL')
+    vein(T, ask, [Ch + [.02, .22, .12], Ch + [.10, .10, .15], Ch + [.16, .02, .13], A + (E_ - A) * .25 + [0, -.02, .12]], .016); vein(T, ask, [A + (E_ - A) * .5 + [0, .03, .1], E_ + [0, 0, .11], E_ + d * .16 + [0, -.02, .12], H + [0, -.01, .13]], .015); vein(T, ask, [H + [-.02, .04, .13], H + d * .10 + [0, .02, .12], H + d * .20 + [0, -.03, .06]], .019); vein(T, ask, [A + [-.05, .12, .06], A + [.03, .14, .08], A + (E_ - A) * .35 + [0, .09, .04]], .013); vein(T, ask, [Ch + [.05, .16, -.17], Ch + [.13, .06, -.15], Ch + [.09, -.08, -.12]], .015)
+    [frozen(T, on(v, f)(p)[0] + [0, .02, 0], L, r=.017, bone=b) for p, L, b in ((E_ + d * .10 + [0, -.10, .02], .15, 'foreL'), (H + d * .04 + [0, -.13, .01], .20, 'handL'), (H + d * .15 + [0, -.10, -.02], .12, 'handL'), (A + (E_ - A) * .7 + [0, -.10, .0], .11, 'armL'))]
+    # the half of his face it ran over: one eye, half a mouth, and down the neck
+    p = q.p; C = Clay(.0042); C.on('head'); [C.egg(p(*c), V3(*r) * 1.02, None, .012) for c, r in (((.034, .062, .030), (.046, .044, .056)), ((.040, .010, .055), (.036, .040, .036)), ((.036, -.040, .052), (.030, .036, .032)), ((.050, .070, -.03), (.040, .040, .052)))]; C.cap(p(.040, -.06, .045), p(.052, -.135, .01), .024, .022, .02); V, F, n = C.skin(lambda V, N: .0040 * nz(V, 22, 3) + .003 * np.sin(V[:, 1] * 160 + 4 * nz(V, 14, 2))); a, b = fewer(V, F, 520); T.add((a, b, None), 'oldbronze', bone='head', fine=(V, n)); vein(T, on(a, b), [p(.034, .012, .095), p(.036, -.02, .092), p(.034, -.055, .085)], .009); frozen(T, p(.030, -.060, .078), .075, r=.010, bone='head'); T.spot(p(-.031, -.001, .078), .015, (.03, .02, .016), .95, .8); T.spot(p(-.01, -.066, .080), .022, (.05, .012, .010), .9, .5)
+    # breeches, the leather, one boot; the other foot stayed in the puddle, and he took the puddle along
+    lv, lf = breeches(T, at, 'dun', seat=.012, wide=1.1, deep=1.1); av, af = apron(T, at, body + [(lv, lf)], top=.16, low=.60, w=(.12, .235, .27), seed=3, torn=.22); T.girdle([(q.V, q.F), (lv, lf), (av, af)], at['hips'] + [0, .085, .01], (0, 1, .05), 1.25, .017, .7, bone='hips', stuff='hide', flat=2.0, sag=.02, tail=.16)
+    band(T, q.V, q.F, [Ch + [-.10, .06, .13], Ch + [-.125, .20, .07], Ch + [-.10, .245, -.03], Ch + [-.03, .16, -.13]], .036, .005, 'hide', 'chest', off=.012); shoe(T, at, 'R', 'boots', tall=.22, r=.064, toe=.062, long=.25, k=1.05, seed=3); fL = at['footL']; o = V3(fL[0], 0, fL[2] + .05); V, F, U = lathe([(1., -.004), (.97, .026), (.72, .050), (.40, .085), (.30, .16), (.27, .235), (.235, .25)], 16); w = 1 + .20 * nz(V, 2.4, 5); V = V * np.c_[w * .205, np.ones(len(V)), w * .255] + o; T.add((V, F, U), 'oldbronze', bone='footL'); T.add(lathe([(.062, .24), (.055, .20), (.001, .19)], 10), 'pit', o + [0, 0, -.05], bone='footL'); vein(T, on(V, F), [o + [.05, .10, .10], o + [.10, .05, .15], o + [.06, .03, .24]], .014, k=.8)
+    # the ladle: an iron as long as he is, a cup at its end that never gets empty
+    h, u = fist(at, 'R', 1.1); a = unit([-.04, 1, .18]); lo, hi = h - a * .78, h + a * .92; T.add(tube(spline([lo, h - a * .2, h + a * .45, hi], 3), [.021, .020, .019, .019, .018, .018, .018, .019, .020, .024], 7), 'rust', bone='handR'); T.coil(h, a, .021, 9, .0095, bone='handR', stuff='bellrope', n=8); T.add(tube([lo, lo - a * .06, lo - a * .09 + [0, .02, .05], lo - a * .06 + [0, .02, .09]], [.022, .020, .016, .005], 6), 'rust', bone='handR')
+    c = hi + a * .06 + [0, .02, .12]; M = turn((8, 0, 0)); V, F, U = lathe([(.001, -.105), (.07, -.095), (.115, -.045), (.130, .025), (.134, .055), (.118, .055), (.112, .025)], 13); T.add((V @ M.T + c, F, U), 'slag', bone='handR'); V, F, U = lathe([(.114, .034), (.06, .040), (.001, .042)], 12); T.add((V @ M.T + c, F, U), 'molten', bone='handR'); T.add(tube([hi - a * .04, hi + [0, -.02, .02], c + [0, -.03, -.115]], [.024, .026, .022], 7), 'rust', bone='handR'); [frozen(T, c + [math.sin(x) * .133, .05, math.cos(x) * .133], L, r=.015, bone='handR', stuff='molten' if L > .2 else 'bronze') for x, L in ((.5, .24), (1.7, .12), (-1.2, .15))]
+    T.spot(Ch + [-.04, .0, .16], .12, (.26, .07, .05), .55, .5, Ch + [.0, -.12, .16]); T.spot(at['armR'], .10, (.24, .08, .06), .4, .5); T.spot(at['hips'] + [.02, -.25, .22], .14, SOOT, .7, .9); T.spot(at['hips'] + [-.10, -.05, .2], .07, GORE, .8, .4, at['hips'] + [-.12, -.3, .22]); T.r['points'] = {'head': ('head', at['head'] + [0, .08, 0]), 'chest': ('chest', Ch), 'back': ('chest', Ch - [0, 0, .16]), 'handL': ('handL', H + d * .1), 'handR': ('handR', h)}; return T

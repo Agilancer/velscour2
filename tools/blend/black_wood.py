@@ -27,6 +27,9 @@ def trunk(T, c=(0, 0, 0), R=1., H=7.5, seed=1, tris=1500, lean=(0, 0), top=.70, 
     q = (y / H); cx = c[0] + lean[0] * y + bend * R * np.sin(q * 3.6 + seed) * q; cz = c[2] + lean[1] * y + bend * R * np.sin(q * 2.9 + seed * 2) * q; V = np.column_stack([(cx + np.sin(a) * r).ravel(), (c[1] + y - .06).ravel(), (cz + np.cos(a) * r).ravel()]); i, j = np.meshgrid(np.arange(nv), np.arange(nu), indexing='ij'); p = (i * nu + j).ravel(); s = (i * nu + (j + 1) % nu).ravel(); F = np.vstack([np.column_stack([p, s, p + nu]), np.column_stack([s, s + nu, p + nu])]); m = len(V); V = np.vstack([V, V[-nu:].mean(0) - UP * .3]); F = np.vstack([F, [(nv * nu + k, nv * nu + (k + 1) % nu, m) for k in range(nu)]]); N = normals(V, F); v, f = thin(V, F, tris); T.add((v, f, None), stuff, fine=(V, N))
     for e in np.arange(dark, H + .5, .8): T.spot(V3(c[0] + lean[0] * e, c[1] + e, c[2] + lean[1] * e), R * 2.2, BLACK, min(.9, .15 + .22 * (e - dark)), .95)
     T.spot(V3(c[0], c[1] - .1, c[2]), R * 1.5, SOIL, .35, .95); return V, F
+def bark_at(V, a, y, sink=0., nu=170):
+    """Where a trunk's bark really is, that way round and that high (V: what trunk() gave back), and which way it looks."""
+    V = V[: len(V) // nu * nu].reshape(-1, nu, 3); k = int(np.abs(V[:, :, 1].mean(1) - y).argmin()); c = V[k].mean(0); d = V[k] - c; i = int(np.abs(np.angle(np.exp(1j * (np.arctan2(d[:, 0], d[:, 2]) - a)))).argmin()); n = unit(V3(d[i, 0], 0, d[i, 2])); return V[k, i] - n * sink, n
 def surf(R, seed): return np.random.default_rng(seed)
 def root(T, a, d, l, r, bend=.6, stuff='wood_bark', n=6, up=.0):
     """A root that lies on the ground, half in it, and goes down at its end. up: how far it arches over something."""
@@ -70,22 +73,22 @@ def stagskull(T, c, k=1., yaw=0, pitch=12, lit=False, horns=True, stuff='bone'):
 @make
 def v_wood_tree_a():
     """Two metres and more through, straight up into nothing. Somebody has cut a tally into it."""
-    T = Thing('v_wood_tree_a', 3, out=512, S=1024, web=80, blood=.05, light=1.05, relief=1.); g = T.g; trunk(T, R=1.02, H=8.6, seed=5, tris=1500, roots=7, flare=1.25, knots=4)
+    T = Thing('v_wood_tree_a', 3, out=512, S=1024, web=80, blood=.05, light=1.05, relief=1.); g = T.g; W, _ = trunk(T, R=1.02, H=8.6, seed=5, tris=1500, roots=7, flare=1.25, knots=4)
     for i in range(6): a = i / 6 * TAU + g.uniform(-.3, .3); d = V3(math.sin(a), 0, math.cos(a)); root(T, d * 1.30 + UP * .16, d, g.uniform(1.3, 2.2), g.uniform(.17, .27))
-    for a, y, w in ((.5, 1.45, .40), (.68, 2.05, .28), (-.5, 2.7, .42), (-.36, 2.2, .26)): shelf(T, V3(math.sin(a) * .93, y, math.cos(a) * .93), (math.sin(a), 0, math.cos(a)), w)
+    for a, y, w in ((.5, 1.45, .40), (.68, 2.05, .28), (-.5, 2.7, .42), (-.36, 2.2, .26)): p, n = bark_at(W, a, y, w * .10 + .05); shelf(T, p, n, w)
     [moss(T, V3(math.sin(a) * 1.25, .16, math.cos(a) * 1.25), .34) for a in (2.1, 3.6, -.9)]; branch(T, V3(.75, 4.1, .2), V3(2.0, 4.9, .5), .10); strewn(T, 26, 1.3, 2.4, .17); return T
 @make
 def v_wood_tree_b():
     """Two that grew into each other and could not get apart. In the fork something has been sitting for a long time."""
     T = Thing('v_wood_tree_b', 7, out=512, S=1024, web=80, blood=.05, light=1.05, relief=1.); g = T.g; trunk(T, (-.52, 0, 0), R=.78, H=8.4, seed=11, tris=900, lean=(-.075, .0), roots=5, flare=1.2, knots=3); trunk(T, (.58, 0, .10), R=.66, H=8.0, seed=23, tris=800, lean=(.095, -.03), roots=5, flare=1.2, knots=3)
     for i in range(6): a = i / 6 * TAU + g.uniform(-.3, .3); d = V3(math.sin(a), 0, math.cos(a)); root(T, d * V3(1.35, 0, 1.0) + UP * .14, d, g.uniform(1.2, 2.0), g.uniform(.15, .23))
-    P = [V3(-.28, 2.2, .52), V3(.05, 2.5, .72), V3(.40, 2.3, .62), V3(.10, 1.7, .74), V3(-.25, 1.5, .70), V3(.12, 1.2, .74)]; T.add(tube(spline(P, 4), .055, 6), 'wood_root'); [moss(T, p, .32) for p in ((-1.1, .18, .5), (.2, .22, .95), (1.2, .15, .1))]; stagskull(T, (.02, 2.05, .70), 1.15, 4, 18, horns=False); strewn(T, 24, 1.3, 2.3, .17, 'wood_leaf2'); return T
+    P = [V3(-.28, 2.2, .44), V3(.05, 2.5, .60), V3(.40, 2.3, .52), V3(.10, 1.7, .62), V3(-.25, 1.5, .58), V3(.12, 1.2, .62)]; T.add(tube(spline(P, 4), .055, 6), 'wood_root'); [moss(T, p, .32) for p in ((-1.1, .18, .5), (.2, .22, .95), (1.2, .15, .1))]; stagskull(T, (.02, 2.05, .70), 1.15, 4, 18, horns=False); strewn(T, 24, 1.3, 2.3, .17, 'wood_leaf2'); return T
 @make
 def v_wood_tree_c():
     """Hollow, and leaning over the way. The hole is as high as a man, and warm."""
-    T = Thing('v_wood_tree_c', 13, out=512, S=1024, web=80, blood=.10, light=1.05, relief=1.); g = T.g; trunk(T, R=1.16, H=8.2, seed=31, tris=1600, lean=(.03, .05), roots=8, flare=1.3, knots=3, holes=((0.05, 1.25, .40, .95, .62),)); T.spot((.05, 1.2, .75), .42, BLACK, 1, .95, (.05, 1.7, .75)); T.spot((.05, .35, 1.0), .30, BLACK, .8, .95)
+    T = Thing('v_wood_tree_c', 13, out=512, S=1024, web=80, blood=.10, light=1.05, relief=1.); g = T.g; W, _ = trunk(T, R=1.16, H=8.2, seed=31, tris=1600, lean=(.03, .05), roots=8, flare=1.3, knots=3, holes=((0.05, 1.25, .40, .95, .62),)); T.spot((.05, 1.2, .75), .42, BLACK, 1, .95, (.05, 1.7, .75)); T.spot((.05, .35, 1.0), .30, BLACK, .8, .95)
     for i in range(7): a = i / 7 * TAU + .45 + g.uniform(-.2, .2); d = V3(math.sin(a), 0, math.cos(a)); root(T, d * 1.45 + UP * .16, d, g.uniform(1.2, 2.1), g.uniform(.17, .26))
-    for a, y, w in ((.75, 2.6, .34), (.95, 2.1, .44), (1.15, 1.55, .28), (-.8, 3.0, .38)): shelf(T, V3(math.sin(a) * 1.05, y, math.cos(a) * 1.10), (math.sin(a), 0, math.cos(a)), w)
+    for a, y, w in ((.75, 2.6, .34), (.95, 2.1, .44), (1.15, 1.55, .28), (-.8, 3.0, .38)): p, n = bark_at(W, a, y, w * .10 + .05); shelf(T, p, n, w)
     branch(T, V3(-.8, 3.6, .3), V3(-2.0, 3.9, .9), .12); strewn(T, 26, 1.4, 2.5, .17); [moss(T, p, .36) for p in ((1.3, .15, .8), (-1.3, .18, .6))]; return T
 
 # ------------------------------------------------------------------------------------------------ the great tree: a road goes in at its back, and comes out of its mouth
@@ -153,7 +156,7 @@ def v_wood_seat():
 def v_wood_low():
     """What lies along the way: a fallen trunk, half gone back into the ground, two metres of it."""
     T = Thing('v_wood_low', 45, out=384, S=1024, web=80, blood=.05, light=1.05, relief=1.); g = T.g; n0 = len(T.P); trunk(T, R=.30, H=2.3, seed=61, tris=420, roots=4, flare=.35, top=.85, knots=2, dark=9, nu=90, nv=90); T.spots.clear(); M = turn((0, 0, 88)); [p.update(V=p['V'] @ M.T + [1.15, .26, 0], fine=(p['fine'][0] @ M.T + [1.15, .26, 0], p['fine'][1] @ M.T)) for p in T.P[n0:]]
-    [moss(T, V3(x, .50, .02), r) for x, r in ((-.5, .28), (.25, .34), (.8, .22))]; [root(T, V3(x, .30, .1), (x * .3, 0, s), g.uniform(.5, .9), .07, up=.18) for x, s in ((-.8, 1), (.1, 1), (.7, 1), (.4, -1), (-.4, -1))]; branch(T, V3(-.3, .5, 0), V3(-.8, 1.05, .3), .04, 2); branch(T, V3(.6, .5, 0), V3(.9, .95, -.2), .035, 2); strewn(T, 26, .2, 1.1, .13); [shelf(T, V3(x, .38, .26), (0, .1, 1), w) for x, w in ((-.15, .10), (.05, .08), (.55, .11))]; return T
+    [moss(T, V3(x, .50, .02), r) for x, r in ((-.5, .28), (.25, .34), (.8, .22))]; [root(T, V3(x, .30, .1), (x * .3, 0, s), g.uniform(.5, .9), .07, up=.18) for x, s in ((-.8, 1), (.1, 1), (.7, 1), (.4, -1), (-.4, -1))]; branch(T, V3(-.3, .5, 0), V3(-.8, 1.05, .3), .04, 2); branch(T, V3(.6, .5, 0), V3(.9, .95, -.2), .035, 2); strewn(T, 26, .2, 1.1, .13); [shelf(T, V3(x, .38, .215), (0, .1, 1), w) for x, w in ((-.15, .10), (.05, .08), (.55, .11))]; return T
 @make
 def v_wood_fern():
     """Dead bracken, the colour of a fox."""

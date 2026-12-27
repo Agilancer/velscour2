@@ -15,7 +15,7 @@ export const YARD_WHO = {
 };
 export const YARD_DIE = {};
 /** How heavy, and what they are made of (brood.js). */
-export const YARD_IS = { slag_man: { w: 1, feel: 'heavy', steel: 1 }, eleventh_harper: { w: 0, feel: 'calm' }, lost_wax: { w: 0, feel: 'ghost' }, tongue_cutter: { w: 0, feel: 'lithe', steel: 1 }, cope_bearer: { w: 2, feel: 'heavy' }, toll_keeper: { w: 2, feel: 'calm', steel: 1 }, hung_clapper: { w: 1, feel: 'loose', hangs: ['L', 'R'].map((q) => ({ bones: ['arm' + q, 'fore' + q, 'hand' + q], stiff: 1.2, grav: 11, drag: 1.7, len: .16, wind: .2, wall: true })) } };
+export const YARD_IS = { slag_man: { w: 1, feel: 'heavy', steel: 1 }, eleventh_harper: { w: 0, feel: 'calm' }, lost_wax: { w: 0, feel: 'ghost' }, tongue_cutter: { w: 0, feel: 'lithe', steel: 1 }, cope_bearer: { w: 2, feel: 'heavy' }, toll_keeper: { w: 2, feel: 'calm', steel: 1 }, hung_clapper: { w: 1, feel: 'loose', hangs: ['L', 'R'].map((q) => ({ bones: ['arm' + q, 'fore' + q, 'hand' + q], stiff: 2.6, grav: 11, drag: 4.2, len: .16, wind: .2, wall: true })) } };
 export const YARD_FALLS = { slag_man: 'B2 B,F5 F,S2', eleventh_harper: 'B4 B3,F4 F2,S S3', lost_wax: 'B4 B,F2 F4,S3', tongue_cutter: 'B3 B2,F3 F5,S S2', cope_bearer: 'B2,F F3,S2', toll_keeper: 'B2,F,S2', hung_clapper: 'B B2,F2 F,S2 S' };
 /** What only one of them does: how it takes a blow, how it comes up, how its breath goes, and the one deed that has its name on it. */
 export const YARD_OWN = {
@@ -75,9 +75,9 @@ export const YARD_OWN = {
     snip: { dur: 1.75, own: true, full: true, ev: [[.42, 'whoosh'], [.56, 'hit']], keys: [
       [.24, { root: [.02, -.16, -.10], hips: [0, -20, 0], spine: [8, -14, 0], chest: [16, -22, 0], eyes: [-4, 10, 12], aR: [.52, -.62, -.58], fR: [.12, .10, .99], hR: [-.04, .14, .99], aL: [.40, -.30, .86], fL: [-.10, .20, .97], kR: [.05, 0, -.22] }],
       [.44, { root: [.03, -.24, -.18], hips: [0, -27, 0], spine: [10, -19, 0], chest: [20, -30, 0], eyes: [-6, 14, 18], aR: [.54, -.48, -.70], fR: [.14, .16, .98], hR: [-.06, .20, .98], aL: [.38, -.18, .90], fL: [-.12, .30, .94], kR: [.06, 0, -.30] }],
-      [.56, { root: [-.02, -.18, .34], hips: [6, 22, 0], spine: [10, 16, 0], chest: [14, 28, 0], eyes: [-4, -4, 0], aR: [.14, .02, .99], fR: [.0, .10, .99], hR: [.0, .10, .99], aL: [.70, -.40, -.60], fL: [.50, -.20, -.80], kL: [.02, 0, .34], kR: [.02, .02, -.36] }, 'i'],
+      [.57, { root: [-.02, -.18, .34], hips: [6, 22, 0], spine: [10, 16, 0], chest: [14, 28, 0], eyes: [-4, -4, 0], aR: [.14, .02, .99], fR: [.0, .10, .99], hR: [.0, .10, .99], aL: [.80, -.44, -.28], fL: [.66, -.24, -.52], kL: [.02, 0, .34], kR: [.02, .02, -.36] }, 'i'],
       [.78, { root: [-.02, -.20, .36], hips: [6, 24, 0], spine: [11, 18, 0], chest: [16, 31, 0], eyes: [-6, -6, -14], aR: [.12, .06, .99], fR: [-.02, .14, .99], hR: [-.10, .16, .98], aL: [.70, -.36, -.62], fL: [.50, -.16, -.82], kL: [.02, 0, .35], kR: [.02, .02, -.36] }],
-      [.92, { root: [.04, -.08, -.08], hips: [-4, -24, -4], spine: [-8, -16, -4], chest: [-10, -28, -8], eyes: [-12, 14, 16], aR: [.66, -.30, -.20], fR: [.44, .64, .62], hR: [.24, .80, .54], aL: [.44, -.62, .64], fL: [-.10, .10, .99], kL: [.03, 0, .10], kR: [.04, 0, -.20] }, 'i'],
+      [1.00, { root: [.04, -.08, -.08], hips: [-4, -24, -4], spine: [-8, -16, -4], chest: [-10, -28, -8], eyes: [-12, 14, 16], aR: [.66, -.30, -.20], fR: [.44, .64, .62], hR: [.24, .80, .54], aL: [.44, -.62, .64], fL: [-.10, .10, .99], kL: [.03, 0, .10], kR: [.04, 0, -.20] }, 'i'],
       [1.14, { root: [.05, -.07, -.10], hips: [-4, -27, -5], spine: [-9, -18, -5], chest: [-12, -32, -10], eyes: [-16, 18, 22], aR: [.72, -.14, -.18], fR: [.40, .76, .50], hR: [.16, .92, .36], aL: [.46, -.60, .64], fL: [-.12, .14, .98] }],
       [1.40, { root: [.01, -.05, 0], hips: [0, -6, 0], spine: [2, -4, 0], chest: [6, -8, 0], eyes: [-4, 4, 6] }]] } } },
   /** He goes as one goes who carries something that must not touch the door posts. The striker upright, the other hand before his face: he is counting. The wheel turns when he has got one further. */

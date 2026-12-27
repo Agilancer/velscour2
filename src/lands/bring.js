@@ -13,6 +13,7 @@ import { teach } from '../audio/audio.js';
 /** kit -> its folder. One line for each. */
 export const LATER = {
   crowfield: () => import('./crowfield/index.js'),
+  sealed_sanctuary: () => import('./sealed_sanctuary/index.js'),
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
 };

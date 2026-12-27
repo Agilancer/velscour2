@@ -67,7 +67,7 @@ export const PEOPLE = {
     say: ['Lift your feet.', 'I had a dog. He was a good dog, and he barked.'] },
   silent_guest: { name: 'A Guest, Not Talking', job: 'Room four', look: 'a commercial traveller of fifty, thin by now, washed and shaved, his hands flat on the table; six others like him; they pass things without a sound', k: 'merchant', model: 'npc_gamble',
     say: ['He nods.', 'He puts a finger to his lips, and then offers you the mustard.'] },
-  eli_thorpe: { name: 'Eli Thorpe', job: 'Stands by the stone', look: 'sixty-six, long and weathered, one arm grown stiff from pointing left; a coat of sacking, a tin mug, and a trodden hollow in the turf exactly the size of his feet', k: 'worker', model: 'folk_odo',
+  eli_thorpe: { name: 'Eli Thorpe', job: 'Stands by the stone', look: 'fifty-nine, long and weathered, one arm grown stiff from pointing left; a coat of sacking, a tin mug, and a trodden hollow in the turf exactly the size of his feet', k: 'worker', model: 'folk_odo',
     say: ['Left. Yes. In spite of what it says.', 'A tall lady took the left one. She had a rose with her.', 'I shout. They mostly think that I want money.'] },
   rafe_dunnage: { name: 'Rafe Dunnage', job: 'Retired from hunting, at nine', look: 'fifty-eight, slow, big hands, a farmer who leans on a gate because he has always leant on it; a boy\'s coat over one shoulder', k: 'worker', model: 'folk_bjorn',
     say: ['Seven parishes were after him. They never asked where he went at night.', 'One gets fond of a thing that looks in on one.'] },
@@ -239,14 +239,14 @@ export const QUESTS = [
     hour: 'Dinner time. I have never liked to sit down at dinner time.', after: ['They are coming on Sunday. I have to tell them to mind the lintel.'], book: 'Four tall people carried a very small coffin. They did not ask what was in it. The youngest took off his hat.' },
 
   // The door of an empty henhouse bangs in the wind, and one shuts it. A long way off somebody is unable to die.  Leaves: one goes back and looks whether the stove is off.  A farce in two sittings, with a river.
-  // True: he has held up the ferry of the dead for thirty years because he could not remember whether he had shut the hens in. He had not.  Believed: it is only a door. (The last three words of it are the whole man.)
+  // True: he has held up the ferry of the dead for nineteen years because he could not remember whether he had shut the hens in. He had not.  Believed: it is only a door. (The last three words of it are the whole man.)
   { id: 'v_hens', name: 'Did I Shut the Hens In?', by: { thing: 'p_dovecote', where: 'side', line: 'A henhouse, long empty. The door stands open, and bangs.' }, at: 'drownmill',
     offer: ['One white feather, and nobody at home.', 'On the door in chalk, large and worried: SHUT ME.', 'It bangs again.'],
     yes: 'Shut it.', no: 'Let it bang.',
     steps: [
       { do: 'wait', places: 2, label: 'Walk on. It was only a henhouse' },
       { do: 'meet', who: 'ham_purkiss', at: 'skull_catacombs', label: 'Somebody is holding up the ferry', lines: ['After you. I cannot get in yet. There was something.', 'I had one foot in the boat, and I thought: the hens.', ['hero', 'By the mill? The door is shut.'], 'You saw it? With the latch down?', ['hero', 'I shut it.']] } ],
-    end: [['ham_purkiss', 'You cannot know what that is to me. Thirty years I have stood here.'], ['ham_purkiss', 'And the gate?']],
+    end: [['ham_purkiss', 'You cannot know what that is to me. Nineteen years I have stood here.'], ['ham_purkiss', 'And the gate?']],
     pay: { gold: 1, xp: 1, thing: { name: 'Dorothy', slot: 'helm', text: 'One white feather. He had four hens. He has asked you not to tell him about Dorothy.' } },
     who: 'ham_purkiss', hour: 'As soon as I am across. It was only the hens. The hens, and the gate.', after: [['ham_purkiss', 'I have one foot in. Did you happen to see a stove?']], book: 'The ferry of the Skull Catacombs has got as far as the middle of the river. There is some question about a gate.' },
 
@@ -289,10 +289,10 @@ export const QUESTS = [
     hour: 'Not Saturdays. Saturdays are weddings.', after: ['I told the lady who shouts. She laughed until she had to sit down.'], book: 'Robin Gutteridge has the whole of a tune. He plays it at weddings, and always looks at the door.' },
 
   // ================================================================ the Sealed Sanctuary
-  // A monk went out for bread, and when he came back there was a wall. He thinks that it is on account of something he confessed.  Leaves: one laughs at a duck, and is ashamed of it at once. Terrible.  An inquiry, sixty years late.
+  // A monk went out for bread, and when he came back there was a wall. He thinks that it is on account of something he confessed.  Leaves: one laughs at a duck, and is ashamed of it at once. Terrible.  An inquiry, fifty years late.
   // True: none of them had ever done anything, so they made it up, not to disappoint the abbot; he found that out, and walled them in to keep them as they were.  Believed: a dreadful sin was committed here. (Every page in the scriptorium stops in the same word. It is the one he had gone to fetch.)
   { id: 'v_ebb', name: 'What Brother Ebb Did', by: 'brother_ebb', at: 'sealed_sanctuary',
-    offer: ['I only went out for the bread.', 'When I came back there was a wall. That was sixty years ago.', 'It was me. I had confessed to something, and the abbot took it hard.', 'Would you go down, and see what he wrote about me?'],
+    offer: ['I only went out for the bread.', 'When I came back there was a wall. That was fifty-two years ago.', 'It was me. I had confessed to something, and the abbot took it hard.', 'Would you go down, and see what he wrote about me?'],
     yes: 'I will look for his book.', no: 'Let it lie.',
     steps: [
       { do: 'order', things: ['v_ink_sconce', 'v_ink_bell', 'v_ink_desk'], where: 'side', rhyme: 'The rule of the house, over the door: light, then the bell, then work.', wrong: 'wax_priest:2', label: 'Begin the day as they did', then: [['it', 'Eleven desks. All eleven stop at the same place: give us this day our daily.']] },
@@ -314,10 +314,10 @@ export const QUESTS = [
     pay: { gold: 1, xp: 1, thing: { name: 'A Saucer for a Wreath', slot: 'amulet', text: 'Four shillings on a black ribbon. She would not spend it, and she would not give it back.' } },
     hour: 'After closing. I have learnt to listen to nothing at all.', after: ['They still whisper. I have had to ask them to sing.'], book: 'The Last Lamp is open again. It is the quietest house on the moor, and the ham is cut a little thinner.' },
 
-  // A boy turned a signpost for a joke, sixty years ago, and has stood beside it ever since to tell people the right way.  Leaves: one has to go outside for a moment.  Seven people, a small boy, and forty miles to supper.
+  // A boy turned a signpost for a joke, more than fifty years ago, and has stood beside it ever since to tell people the right way.  Leaves: one has to go outside for a moment.  Seven people, a small boy, and forty miles to supper.
   // True: they saw it, and they saw him, and they went the wrong way for a little, to please him.  Believed: they trusted the stone.
   { id: 'v_bend', name: 'As Far as the Bend', by: 'eli_thorpe', at: 'forsaken_wilds',
-    offer: ['Left! It points right, but it is left.', 'A boy turned the stone, sixty years back. For a joke.', 'Seven pilgrims went right. I have stood here ever since.', 'I have never liked to look. How far did they get?'],
+    offer: ['Left! It points right, but it is left.', 'A boy turned the stone, fifty-three years back. For a joke.', 'Seven pilgrims went right. I have stood here ever since.', 'I have never liked to look. How far did they get?'],
     yes: 'I will go and see.', no: 'Left, then.',
     steps: [
       { do: 'follow', label: 'Go the wrong way, as they did', signs: [['v_marker', 'Seven pairs of feet. They stood before the stone for quite a while.'], ['p_cairn', 'Seven raisins in a row, where somebody small would find them.'], ['v_pilgrims', 'Seven pairs of shoes. All of them point back the way they came.']] },
@@ -366,15 +366,15 @@ export const QUESTS = [
 
   // ================================================================ the Bellfounders Yard
   // The night watchman of the graveyard was told to dig when a bell rings. The graveyard belongs to a bell foundry.  Leaves: one's shoulders come down by a hand's breadth.  A horror story that ends in the weather.
-  // True: the dead do ring; they are quite dead, and only want to know something small.  Believed, by him, for forty years, every night: he has let eleven people suffocate.
+  // True: the dead do ring; they are quite dead, and only want to know something small.  Believed, by him, for twenty-two years, every night: he has let eleven people suffocate.
   { id: 'v_dig', name: 'If It Rings, Dig', by: 'sam_tapley', at: 'bellfounders_yard',
-    offer: ['If a bell rings, dig. That was all they told me.', 'This is a bell foundry.', 'Eleven graves, a string in each, forty years. I never knew which it was.', 'Would you make them be quiet for a bit? Then I could hear mine.'],
+    offer: ['If a bell rings, dig. That was all they told me.', 'This is a bell foundry.', 'Eleven graves, a string in each, and twenty-two years. I never knew which.', 'Would you make them be quiet for a bit? Then I could hear mine.'],
     yes: 'I will make them quiet.', no: 'Dig, then.',
     steps: [
       { do: 'find', what: 'v_bell_hung', n: 3, where: 'way', as: 'close', label: 'Tie up the bells: {n} of {of}', lines: ['You tie up its tongue in a rag.', 'That is the second. One begins to hear one\'s own feet.', 'Now it is quiet. One had forgotten what that is like.'] },
       { do: 'stay', who: 'sam_tapley', where: 'gate', sec: 12, label: 'Listen with him', lines: ['The string goes round a finger. In case one of them was not dead.', 'I have always told myself that it was the foundry.', 'There. That is not the foundry.'] },
-      { do: 'hold', who: 'sam_tapley', where: 'gate', sec: 40, label: 'Keep them off him while he digs', lines: ['I am coming! I am forty years late, but I am coming!', 'He is knocking on the lid!', 'He would like to know whether it is raining.'] } ],
-    end: ['He is quite dead. He had only wondered.', 'I said, a little, from the west. He thanked me, and lay down again.', 'Forty years I have not slept. And it was only that.'],
+      { do: 'hold', who: 'sam_tapley', where: 'gate', sec: 40, label: 'Keep them off him while he digs', lines: ['I am coming! I am twenty-two years late, but I am coming!', 'He is knocking on the lid!', 'He would like to know whether it is raining.'] } ],
+    end: ['He is quite dead. He had only wondered.', 'I said, a little, from the west. He thanked me, and lay down again.', 'Twenty-two years I have not slept. And it was only that.'],
     pay: { gold: 1, xp: 1, thing: { name: 'A String with a Loop in It', slot: 'ring', text: 'One end goes round a finger, the other to a bell. One may pull it for small things as well.' } },
     hour: 'Nights. I quite like it, now that I know what they want.', after: ['Number four asked after his dog. I said that it was very well.'], book: 'Sam Tapley answers to all eleven now. It is mostly the weather.' },
 
@@ -401,7 +401,7 @@ export const QUESTS = [
     offer: ['Arms out. Thank you. I only measure.', 'They send up a list and the money, I send down the figures. For coats.', 'Nine winters, and I have never seen one finished.', 'Would you bring me one up? I should so like to see the hem.'],
     yes: 'I will bring you one.', no: 'Put the tape away.',
     steps: [
-      { do: 'follow', label: 'See what becomes of the coats', signs: [['l_scroll', 'Her figures. Each name has been ticked, and a day put beside it.'], ['p_silkloom', 'The loom. They are quick. Three days, sometimes four.'], ['v_altar_rack', 'Forty pegs, forty coats, forty names. One of them is in your size.']] },
+      { do: 'follow', label: 'See what becomes of the coats', signs: [['l_scroll', 'Her figures. Each name has been ticked, and a day put beside it.'], ['p_silkloom', 'The loom. They are quick. Three days, sometimes four.'], ['v_altar_rack', 'Pegs, each with a coat and a name. One is in your size.']] },
       { do: 'guardian', label: 'Speak to whoever is weaving' } ],
     home: true, end: ['What a beautiful hem. But where does it do up?', 'Oh.', 'I measured my sister on Monday. It was to be a surprise.', ['hero', 'The loom has stopped.'], 'I measured you as well. One does it without thinking.'],
     pay: { gold: 1, xp: 1, thing: { name: 'No Buttons', slot: 'chest', text: 'Very well cut, and in your size. It is meant for lying down in, but one can walk in it if one has to.' } },
@@ -451,7 +451,7 @@ export const QUESTS = [
   // Mr Lull has three men on his back, and would like to give them his grave.  Leaves: the shoulder aches, and one is fond of him.  The second of Mr Lull: he carries.
   // True: he does not know what they were called, though he walked behind them for nine miles.  Believed (by him): once they are in the ground it will have been put right.
   { id: 'v_deep', name: 'Deep Enough for Three', by: 'clarence_lull', at: 'moonlit_necropolis', need: { done: ['v_late'] },
-    offer: ['You will forgive me if I do not get up. I am under it.', 'There is a grave in there with my name on it. It is paid for.', 'I thought that these gentlemen had better have it.', 'It used to go in front of somebody. Would you walk in front?'],
+    offer: ['You will forgive me if I do not get up. I am under it.', 'There is a grave in there with my name on it. It is paid for.', 'I thought that these gentlemen had better have it.', 'There ought to be somebody walking in front. Would you?'],
     yes: 'I will walk in front.', no: 'You should have spoken up.',
     steps: [
       { do: 'lead', who: 'clarence_lull', where: 'gate', to: 'end', label: 'Walk in front of Mr Lull', lines: { up: 'One leads with the left. I have watched it done.', on: ['Nobody mentioned that it gets into the shoulder.', 'He paid the toll for all of us, you know. Out of his own pocket.'], fear: 'Gentlemen, please! There are people asleep in here!', out: 'This is mine. Clarence Lull. He gave no trouble.' } },

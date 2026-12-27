@@ -22,6 +22,8 @@
 // PEOPLE.  keepers: { id: { name, job, model, act: ['stir'], say: ['...'], after: 'what the hero is told', idle: 'when he has nothing for him', thanks: ['...'], tool: ['w_bell_mallet', .55], size, moves } }      id is the trade: upgrade weapons armor gems enchant alchemist socket gamble captain chorus infernal (ui/shop.js; no new ones)
 //          folk:    { id: { name, model, k: 'worker', say: [...], at: 'gate', act: ['fish'] }  or  { ..., walk: 'gate:4:peer2 middle:6 weapons:5:talk' }  or  { ..., sits: 0 } }      at, walk: gate, middle, portal, or the id of a keeper; seconds; what the hands do there. sits: on which bench
 //          beasts:  [{ m: 'beast_cat_black', at: 'weapons', say: ['Mrrow.'] }],  chats, know: as in data/hollow.js
+// The words of town({ ... }) are used by other towns: none has changed its meaning since the first one. New since then, both may be left out: sea (the colours of the water), rows: 1 (all boards of the floor lie one way).
+// Quests hang on people by town and id (npc_<trade>, folk_<key>): once a town is merged its keys in people.js stay as they are.
 // A model of quickbody.py moves by its own words: moves: 'its name in CREATURES'.
 //
 // The land's index.js says  { lay, mood, air, brittle }  and has no kit, no foes and no guardian. In data/places.js:  id: { town: true, kit, song, beds, sky }  and its place in WAY; whoever has walked in has opened the next place (`been`). See `docs/briefs/quick_land.md`, "A quick town".

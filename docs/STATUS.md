@@ -4,7 +4,7 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
-The way in (title, hall of twenty heroes), a map of 13 lands, and **twenty-three of its 235 areas** (the whole Hollow Vale and five beyond it), each rolled from a seed and walked through on auto-play: the Ruined Temple, Gallows Road, the Weeping Orchard, Thornwood Barrow, the Forsaken Wilds, the Charnel Vaults,
+The way in (title, hall of twenty heroes), a map of 13 lands, and **twenty-four of its 235 areas** (the whole Hollow Vale and five beyond it), each rolled from a seed and walked through on auto-play: the Ruined Temple, Gallows Road, the Weeping Orchard, Thornwood Barrow, the Forsaken Wilds, the Charnel Vaults,
 the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Moonlit Necropolis, the Desecrated Cathedral, the Fungal Grotto, the Iron Express (a train at full speed), the Infernal Forge, the Frozen Ossuary, Crowfield, the Hanging Ossuary, the Bellfounder's Yard, Drownmill, the Sealed Sanctuary, the Abandoned Barracks, the Altar Beneath the Meat, and the town. 141 kinds of foe, 18 of them guardians. After a guardian: go on, or stay for the next Night.
 
 | Part | State |
@@ -37,6 +37,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Highlights | An option for foes, hero, pets and loot, colour and strength |
 | Title | Sculpted, "2", with a heart that beats and an eye that looks; its blood gathers, falls and splashes in the pool. One man under the blood holds the ring of thorns low down with both hands and hauls at it: the Barbarian's own arms, one torn open to both bones, one nailed through with the elbow broken out. Critics' round 5 (`critics/title/round5/`): 8, 8 and 8, three times APPROVE |
 | Herrington Hollow | Built, peopled, trading, shut all round (`town.js`) |
+| Stiltwick | New: the second town, on legs over black water, the first one built out of words (`src/lands/quicktown.js`, `tools/blend/quickhouse.py`). Seven keepers trade, the visit plays itself, walking in opens the next place. People still in borrowed bodies. **No critic has seen this place** |
 | Walls | Every edge of every land has one (`walls.mjs`) |
 | Stairs and storeys | New, 27 December: all nineteen rolled lands climb 14 to 28 m from the gate to the guardian, over 15 to 35 stairs, with terraces in their halls (`src/world/heights.js`, `heights.mjs`). The town, the train, the ship and the siege are still flat. No critic has seen it |
 | What a picture costs (phone, a fight) | About 270 thousand triangles and 110 to 130 draws, from 1,139 thousand and 188; starts after 41 MB instead of 52. Phone frame rate still unmeasured |

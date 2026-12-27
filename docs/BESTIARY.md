@@ -259,6 +259,22 @@ They come by boat, on ropes and on wings, and whoever goes over the rail is gone
 | **Captain Vane, Bosun Halfpint, Stoker Grue** `ap_rook`, `ap_bosun`, `ap_stoker` | lieutenant | One to a tale: swings in on a rope, a pistol, and a ruse of his own. |
 | **The Red Sky Reckoner** `ap_reckoner` | guardian | Has the flagship fire for him; cuts a rope and the ship falls; takes the wheel and she heels. |
 
+## Stiltwick: what knocks is answered
+
+A town, not a fight: nobody here is a foe. Six decks on legs over black water, joined by bridges and stairs, and in the water lie yellow stars that the sky does not have. Every door is red, everything is tarred up to the tide line, rails are oars, and in the middle stands the tide post with its lamps. Under the boards something knocks, two to five times. Everybody stops, whoever stands nearest stamps the same number back, and trade goes on. The hero may do it himself: tap the ring on the boards before they do.
+
+| Who | Trade |
+|---|---|
+| Postmistress Aud | games of chance, with parcels for the drowned |
+| Osk the Leg Wright | armour: legs, and what goes over them |
+| Maren Lamplight | enchanting: lamp oil and other light |
+| Bette Pile | the smith: she shoes the legs of the town |
+| three more | weapons, potions, sockets |
+
+Eight people and four beasts walk, sit and work between them. Made by `src/lands/quicktown.js` (plan `platforms`) and `tools/blend/quickhouse.py`; the way through it lies between the Fungal Grotto and the Iron Express, and walking in opens the train.
+
+Known to be wrong: the people wear the bodies of Herrington Hollow; the houses weigh more than they should (97 to 150 KB); the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

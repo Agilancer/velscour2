@@ -82,7 +82,7 @@ SIGNS = dict(                                                                # w
 
 class House(Thing):
     def __init__(s, name, **more):
-        n = zlib.crc32(name.encode()); super().__init__(name, n % 99991 + 1, S=1024, out=more.pop('out', 512), true=.86, sat=1.0, web=more.pop('web', 56), mix={}, light=more.pop('light', 1.), relief=.9, keeps=more.pop('keeps', (.42, .14)), **more); s.r['two'] = 1; atelier.SIDES = 1; s.wood = np.random.default_rng(n % 2 ** 31)
+        n = zlib.crc32(name.encode()); super().__init__(name, n % 99991 + 1, S=1024, out=more.pop('out', 512), true=.86, sat=1.0, web=more.pop('web', 56), mix={}, light=more.pop('light', 1.), relief=.9, keeps=more.pop('keeps', (1., .5)), **more); s.r['two'] = 1; atelier.SIDES = 1; s.wood = np.random.default_rng(n % 2 ** 31)
     def st(s, w, dark=1., shine=None):
         """'oak#4a3a2c': gives back the name it has in this house's own list. dark: another shade of it."""
         b, _, h = w.partition('#')
@@ -217,7 +217,7 @@ def house(name, wide=None, deep=None, storeys=None, jut=None, up=0., foot='posts
             for i in range(m):
                 if broken and r.random() < broken * .5: continue
                 t = (i + .5) / m; T.add(cube((a[0] + (b[0] - a[0]) * t, top - .02, a[1] + (b[1] - a[1]) * t), (L / m + .02 if a[1] == b[1] else .26, .55 + (.18 if i % 2 else 0) * (kinds[-1] == 'stone'), .26 if a[1] == b[1] else L / m + .02), g, .012), ws)
-    if wing:                                                                 # a small gable of its own over the door
+    if wing and roof not in ('flat', 'lean', 'tent', 'hull'):                                                                 # a small gable of its own over the door
         w, h = min(1.35, W * .5), min(1.35, W * .5) * 1.25; x = float(np.clip(dx, -fx + w + .1, fx - w - .1)); y = top - .12; T.add((np.array([(x - w, y, fz + .16), (x + w, y, fz + .16), (x, y + h, fz + .16)]), np.array([(0, 1, 2)]), None), ws); back_ = fz - (h + .1) / tp if axis == 'x' else fz - .9
         for e in (-1, 1): slope((x + e * (w + .2), y - .2 * h / w, fz + .42), (x + e * (w + .2), y - .2 * h / w, back_), (x, y + h, fz + .42), (x, y + h, back_), 0., rows=3); T.add(plank((x + e * (w + .2), y - .2 * h / w, fz + .44), (x, y + h, fz + .44), .16, .06, g), tm)
     # ---- the front: door, windows, and whether somebody is in

@@ -94,3 +94,75 @@ Works: `amen` heaves the crook overhead (.47 to .81) and knocks its foot on the 
 5. Something held stands before the face for .2 s to 1 s: Jack and parson in `hurt`, groom in `atk2`, parson in `amen`. Turn the forearm 30 degrees out.
 6. Long wind-ups stand still: `sleeves`, `lap`, `banns`, the crouch in the binder's `dieB`. Go on sinking or turning all the way to the blow.
 7. A held thing passes through its owner in the plain gait or stance, where it is seen longest: the groom's scythe through his shin, the ghoul's share round his. Carry it a hand outside the foot.
+
+## Second look
+
+Judged from `court13b/moves`, `court13b/looks`, `court13b/mid` and enlarged crops, some of them beside the same clip of `court13`. Nothing was measured this time either (`motion.mjs` was not called again); heights over the floor are read off the gap between a body and its shadow and are good to about 5 cm.
+
+### plough_ghoul: 8 APPROVE
+1. Must, all three corpses: **cured**. `dieB` lies on his side from 1.15 and nothing lifts again; `dieF` ends flat on the belly with the plate flat beside him; `dieS` lies flat from 1.41.
+2. Old should, stance: cured, the share hangs a hand outside the shin.
+3. [should] `dieS` 1.41 to 1.93: the share stands on its edge at the end of the head, like a white cap → lay the plate flat, 30 cm to the side.
+4. [should] `dieB` 1.41 to 1.93: the share lies half under the thighs → 25 cm forward.
+5. [should] `dieF` and `dieS` at the end: pieces of the traces stand up in the air as stiff hooks → let the chain bones fall to the soil after 1.4 s.
+
+### rook_nurse: 8 APPROVE
+1. Must, `dieB` and `dieS` sit: **cured**. She lies flat on her back, arms loose, the nest on the floor at her head.
+2. Must, feet standing alone beside the skirt: **cured**. In walk, run, `eggs`, `mob`, `atk` and in the stance no foot stands alone and no shin comes through; the skirt goes round the legs.
+3. [should] `dieB` 1.15 to 1.41: she goes from belly to back in a quarter of a second → .45 s, shoulder first, hip after.
+4. [should] STILL right elbow, walk and run: a round pale stump, and the thin forearm stands straight up beside the head through the whole round → sleeve over the elbow, forearm 40 degrees down.
+5. [should] STILL `atk`: the left hand waves beside the nest → ON the nest. The peck itself is good now, at chest height with the arm out.
+
+### gleaner: 8 APPROVE
+1. Must, all three corpses: **cured in `dieB`** (skull on the floor, blades flat beside her), **partly in `dieF` and `dieS`**; what is left no longer keeps her from 8.
+2. [should] `dieF` 1.37 to 1.87: at 1.37 she lies as she should; by 1.87 the skull has risen again by 10 to 15 cm and is half hidden in the corn → hold neck and head at what they are at 1.37.
+3. [should] `dieS` 1.67 to 1.93: the hips stand up, the body is a low bridge, the skull shows its back → hips 15 cm down, face turned out by 60 degrees.
+4. [should] STILL `swathe` .72: the far blade comes straight out from behind the skull like a beak → tilt it 15 degrees down.
+
+### walking_rick: 7.5 REJECT
+1. Must, it falls and stands up again: **cured as such**. In all three deaths it stays where it fell and sinks a little.
+2. Must, the straw knot leaves the tip: **cured**. The knot stays on, the tip is closed.
+3. [must] `dieF` .97 to 2.12, new, the last piece of the first must: it does not lie, it hangs in the air. The barrel is level, belly and eave about 30 cm over the soil with bare floor to be seen between them and the shadow, the tip of the roof about a metre up; only one dangling hand and one foot touch. In `smother` 1.03 to 1.33 the same body lies perfectly on its belly, so the pose is there → let the root down until the eave rests ON the soil (measure from the straw, not from the bones), tip tilted down 15 to 20 degrees until it nearly touches, the arm underneath flat or hidden, 15% wider at the end. `dieB` (down by 1.9 s) and `dieS` (on its eave) will do as they are.
+4. [should] STILL walk and run: the pale arm on the flank wanders through the straw, a different place in nearly every picture → shoulder swings 8 degrees at most.
+
+### The other nine
+Nothing got worse, no must appears, no number changes: hired_man 8, sheaf_binder 8, crow_coat 8, breaking_wheel 8.5, straw_hound 8.5, turnip_jack 8, straw_groom 8, straw_bride 8, straw_parson 8, all APPROVE.
+Better than before: the binder lies in `dieB` with the bonnet open to the viewer; the coat's hat and head are to be seen in `dieB`, and it lies lower; Jack's torch lies beside him in `dieF`; the bride's shins stay inside the skirt in walk, run, `atk` and `train`; the parson's crook and book are clear of face and hand in `amen`; the groom's hand is off his face in `atk2` until .94 and the scythe is clear of his jaw in `die` 1.85.
+What I would still do, first things first:
+1. [should] straw_bride `dieF` 1.37 to 1.87: she lies on her back, then her legs sweep round by about 80 degrees while the head stays where it is, and the sickles jump from hip to over the head in the last quarter of a second. It passes as a last roll, only just → turn her over along her length, no swing of the root, over .6 s; the bunch stays at the hip.
+2. [should] straw_bride, end of all three deaths: the bunch of sickles stands upright about 20 cm over the floor on a stiff wrist → wrist down, blades flat on the soil.
+3. [should] straw_groom STILL walk and run: the blade goes from behind his right shin to before both. `atk2` .94: the shaft runs through his cheek and comes out at the fist before the mouth → shaft 20 cm to the right of the head. `die` STILL: upper back and head stay about 20 cm up, the scythe about 10.
+4. [should] straw_parson `dieB` 1.15 to 1.41: from bowed forward to flat on his back in a quarter of a second → .45 s. `banns` 1.12 and 1.32: the crook lies across the candles at his brow → 15 cm higher.
+5. [should] sheaf_binder `dieS` 1.41 to 1.93: one arm stands up stiffly beside the sheaf → let it fall.
+6. [should] hired_man `dieS` 1.93: the sickle lies under his belly → beside the hand.
+7. [should] turnip_jack STILL `dieF`: one sees a ball with a stalk and no face. straw_hound `dieF` 1.20: the burning tail stands up over the dead dog → let it sink to the soil.
+
+What several share: the settling after the fall is right now, but where it turns a body over (nurse, parson, bride) it takes a quarter of a second for it. Give every turn on the floor .45 s or more.
+
+## Third look
+
+Judged from `court13c/looks`, `court13c/grid` and `court13c/line_a_now.png`, all enlarged. The heights are the ones printed on the grid sheet (the height under which 3 % of him lie). Only his three deaths were shown again, not his walk or his deeds.
+
+### walking_rick: 8 APPROVE
+1. Must, `dieF` hangs in the air: **cured**. From 1.26 on he lies on the flank of his roof (.05 m at 1.26, .00 at 1.54, 12 cm deep in the stubble at 2.12), the tip is in the soil, and the floor cuts the straw along the whole lower edge. He goes over in one piece and stays where he fell.
+2. `dieB` (.07 at 1.61, .03 at 2.21) and `dieS` (.09 at 1.26, .04 at 2.12) lie too. The only moments with air under him are in the middle of the fall: `dieF` .97 by 24 cm, `dieB` 1.31 by 26 cm, `dieS` .97 by 19 cm. That is a fall and no fault.
+3. [should] `dieF` .97 and `dieB` 1.31: in just these moments both feet are off the floor and one thin hand seems to carry him → keep the toes (`dieF`) and the heels (`dieB`) on the soil until the eave strikes.
+4. [should] `dieF` 1.54 to 2.12: the barrel stands up steeply behind the roof, the leg hangs from it with the foot in the air → from 1.5 s let the barrel sag by 10 to 15 degrees and the leg fall until the foot lies on the soil.
+5. [should] the pale arm that wanders through the straw in walk and run: not shown again, so it stays open.
+
+**The other verdicts:** all twelve stand as in the second look; in `motion.js` only the rick's falls have changed since. One reservation: `rook_nurse.glb` and `straw_bride.glb` were built anew after the pictures I judged, with new weights. In the land picture both stand whole, but I have not seen the new meshes move, so their 8 holds for the old ones until one `moves` sheet of each has been looked at (skirt against shins in walk and run, the three deaths).
+
+**The two rebuilt bodies**, judged from `court13c/moves` (both sheets are newer than the models), enlarged. The reservation above is lifted: both keep their verdict, no must.
+
+### rook_nurse: 8 APPROVE
+1. Skirt against shins, walk and run, from the side, the front and the game's camera: clean. Only feet show under the hem, no shin comes through, no foot stands alone.
+2. The right hand now lies on the rim of the nest and stays there through the whole round, and the sleeve closes over the elbow. That cures the old point about the stump; the walk is better for it.
+3. All three deaths end flat, nothing rises again.
+4. [should] `dieS` 1.15: a bare leg with a cut-off knee stands out in front of the skirt; `dieB` 1.41: two pieces of leg come through it. Both are covered again in the next picture. It was so on the sheet of the second look too, and I overlooked it → front panels follow the thigh in the falls as they do in the walk, or draw the leg only from mid-shin down while she falls.
+5. [should] STILL `atk` .43 to .68: the left hand waves beside the nest. STILL `dieB` 1.15 to 1.41: the turn from belly to back is too fast.
+
+### straw_bride: 8 APPROVE
+1. Skirt against shins, walk and run: clean in all sixteen pictures (seen from the side only); clean in `sickles`, `train` and `atk` too.
+2. All three deaths end flat. [should] STILL `dieF` 1.37 to 1.87: the legs sweep round after she lies; STILL in all three the sickles stand upright about 20 cm over the floor, and in steel they catch the eye more than they did in black.
+3. [should] walk: the end of the train lies differently in every picture, and in picture 5 it stands on its edge, a white strip by itself behind her with floor between → more drag on the last bone, no roll about its length.
+4. [should] `atk` .60: the veil stands behind her back like the corner of a box → no stiffness upwards, let it fall.

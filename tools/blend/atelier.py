@@ -109,6 +109,11 @@ class Thing:
     def spot(s, p, r, c, k=1., rough=.5, q=None):
         """Paint: a stain at p (or along p to q), r wide, colour c, k how much of it."""
         s.spots.append([*np.array(p, float), *(np.array(p if q is None else q, float)), r, *c, k, rough]); return s
+    def far(s, levels, since=-1, upto=None):
+        """How the parts from number since on are drawn at the coarser levels of detail (tools/blend/far.py). '0': only near by, because something else stands in for them; '12': what stands in, at mid and far; '1', '2': at that level; '!' behind it: whole, not a triangle less."""
+        since = since % len(s.P)
+        for p in s.P[since:upto]: p['far'] = levels
+        return s
     # ---- things made of straw, cloth and wood
     def straw(s, p, d, n=30, l=.3, w=.010, stuff='stalk', bone=None, **k): return s.add(blades(p, d, s.g, n, l, w, **k), stuff, bone=bone)
     def rope(s, P, r=.018, bone=None, stuff='rope', n=6, k=3): P = spline(P, k) if k > 1 else np.array(P, float); return s.add(tube(P, r, n, shape=lambda a, i: 1 + .16 * math.cos(2 * a + i * 1.9)), stuff, bone=bone)
@@ -171,6 +176,8 @@ class Thing:
             if p['U'] is not None: d[f'U{i}'] = np.asarray(p['U'], np.float32)
             if p['fine'] is not None: d[f'X{i}'] = p['fine'][0].astype(np.float32); d[f'Y{i}'] = p['fine'][1].astype(np.float32)
             if p['W'] is not None: d[f'W{i}'] = np.asarray(p['W'], np.float32)
+            if p.get('far'): d[f'Z{i}'] = p['far']
+            if p.get('dear') is not None: d[f'K{i}'] = np.asarray(p['dear'], bool)          # points that stay when the rest of the skin is thinned: an elbow, a jaw
             if p.get('hang') is not None and p['hang'] is not False: d[f'H{i}'] = np.asarray(p['hang'], np.float32)          # tails, a skirt: below the hips it is all cloth, however near a leg it lies; or how much of each point is (then W says whose the rest is)
             if p.get('names'): d[f'N{i}'] = np.array(p['names'])          # which bones the columns of W are, where they are not the common ones: sk0a to sk7c for a skirt that says for itself how it hangs
         for w_ in s.loose(): print('LOOSE', s.name, *w_)

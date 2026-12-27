@@ -4,15 +4,15 @@ description: Build a new playable area of the Velscour 2 map (kit, ground, walls
 ---
 # A new land
 
-Read `docs/style/level_layout.md`, `docs/style/level_assets.md`, `docs/style/level_textures.md`, `docs/style/light_and_colour.md`, `docs/briefs/lands.md` (the order for builders, with what "finished" means) and `docs/briefs/lands_state.md` (what has been begun). Which one is next: `src/data/world.js`, areas marked `*` first.
+Read `docs/style/level_layout.md`, `docs/style/level_assets.md`, `docs/style/level_textures.md`, `docs/style/light_and_colour.md`, **`docs/briefs/blender_land.md` (the order for builders since Crowfield: folder, bench, what critics always find, when it is done)**, `docs/briefs/lands.md` (the older order) and `docs/briefs/lands_state.md` (what has been begun). Which one is next: `src/data/world.js`, areas marked `*` first.
 
 1. **Card**: name, level, one sentence, five colours, where the light comes from, three set pieces, the one thing that happens only here, six foes, the guardian, the song. Compare the card with the tables in the guides: at a glance on a phone no two places may be taken for each other.
-2. **Kit** in `src/world/lands.js`, mood in `src/world/moods.js`, edges in `src/world/edges.js`, floors with `tools/meshy/grounds.py` or painted from what is here.
+2. **A folder** `src/lands/<land>/` like Crowfield's, fetched by one line in `src/lands/bring.js`; in it kit, mood, people, motion, deeds, voices. Edges in `src/world/edges.js`, floors with `tools/meshy/grounds.py` or painted from what is here.
 3. **Walls on every edge**: `node tools/tests/walls.mjs 4`, then with your eyes: `node tools/review/arch.js <out> places=<place> dark=1`.
-4. **Models**: kitbash first. `relief.py --add`, `paint.py`, a look from the game's camera, the neighbour test.
+4. **Models**: sculpted by script in Blender without a window (`tools/blend`, `bash tools/blend/make.sh`), or kitbashed. `relief.py --add`, `paint.py`, a look from the game's camera, the neighbour test.
 5. **Foes and guardian**: skill `new-foe`, one after the other.
 6. **Song and voices**: `docs/style/sound.md`. **Words**: `docs/style/words.md`.
 7. Only now a line in `src/data/places.js` and its place in `WAY`. Half a land is never registered.
 8. `area.mjs 20`, `world.mjs`, `unique.mjs --all`, `perf.js` (under 320 thousand triangles, 140 draws at `mid`), then `play.js` on five seeds with five classes: 0 errors, 0 to 3 deaths, no standing still (`stuck.js`, `walk.js area= class= seed=` for one whole walk in numbers).
-   What breaks there: a line for the land in `LITTER` (`src/data/brittle.js`), at least eight kinds, then `wreck.mjs`.
+   What breaks there: `brittle` and `litter` in the land's `index.js`, at least eight kinds, then `wreck.mjs`.
 9. `node tools/review/survey.js` at 390x844, 844x390 and 1280x720. Compare with `docs/look/lands_portrait.jpg`, then add it there.

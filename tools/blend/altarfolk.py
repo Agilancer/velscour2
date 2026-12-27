@@ -188,3 +188,57 @@ def shut_cantor():
     # a stole, and a cord that has been drawn a hole tighter every year
     for s in (-1, 1): band(T, v, f, [q(s * .075, 1.50, -.03), q(s * .092, 1.44, .10), q(s * .080, 1.30, .20), q(s * .068, 1.12, .20), q(s * .072, .97, .20), q(s * .078, .87, .22)], .072, .005, 'linen', '*', .010, k=4)
     T.girdle([(bv, bf)], at['spine'] - V3(0, .045, 0), UP, 2.6, .012, tail=.40, sag=.02); T.spot(q(0, 1.36, .15), .11, (.200, .165, .075), .6, .4, q(0, 1.0, .18)); return T
+
+
+def lodged(T, i0, s0, to, off, yaw=0., about=(0, 0, 0), roll=0.):
+    """Somebody who was made standing by himself is put where he belongs, and hung on other bones. to: {bone: whose it is now}, '': all others. Gives back what does the same to his joints."""
+    R = turn((0, yaw, roll)); c = np.array(about, float); go = lambda v: (np.asarray(v, float) - c) @ R.T + c + np.asarray(off, float); I_ = list(IN.TREE); name = lambda b: to.get(b, to[''])
+    for p in T.P[i0:]:
+        p['V'] = go(p['V'])
+        if p.get('fine') is not None: p['fine'] = (go(p['fine'][0]), np.asarray(p['fine'][1]) @ R.T)
+        if p.get('full') is not None: p['full'] = (go(p['full'][0]), p['full'][1])
+        if p['W'] is not None:
+            C = {}
+            for j, b in enumerate(I_):
+                if p['W'][:, j].any(): C[name(b)] = C.get(name(b), 0) + p['W'][:, j]
+            p['bone'] = '+'.join(C); p['W'] = np.column_stack(list(C.values())) if len(C) > 1 else None
+        elif p['bone'] and p['bone'] != '*': p['bone'] = '+'.join(dict.fromkeys(name(b) for b in p['bone'].replace('>', '+').split('+')))
+    for q in T.spots[s0:]: q[0:3] = go(q[0:3]); q[3:6] = go(q[3:6])
+    return go
+
+
+@make
+def stitched_deacon():
+    """There was one dalmatic left, and three deacons."""
+    T = Thing('stitched_deacon', 305, body=1, sat=.52, light=1.10, blood=.16, height=3.32); g = T.g; J, GO, CO, FA = {}, {}, {}, {}
+    # 1 stands on top, 3 carries. (how tall he was, his width, his arms, how they hang, where his hips are now, how far to one side, which way he looks)
+    for n, (h, w, arm, drop, y, x, z, yaw, head, hd) in {1: (2.02, 1.02, 1.42, .72, 2.10, -.020, .02, -5, (0, .12, .05), dict(mouth=.15, nose=1.25, eyes=1, gaunt=1, ears=(1, 1), brow=1.1, jaw=1.0, long=1.10)), 2: (2.16, 1.16, 1.18, .80, 1.46, .035, .0, 13, (.035, .030, .205), dict(mouth=1., nose=.8, eyes=.6, gaunt=1, ears=(1, 0), brow=.9, jaw=1.15, long=1.02)), 3: (2.34, 1.34, .98, .86, .78, -.015, -.01, -9, (-.03, .020, .215), dict(mouth=.35, nose=1., eyes=0, gaunt=0, ears=(1, 1), brow=1.2, jaw=1.1))}.items():
+        i0, s0 = len(T.P), len(T.spots); a = joints(h, w, arm, 1., drop, .05, .9, .02); k = a['neck'][1] / 1.56; a['head'] = a['neck'] + V3(*head) * k; J0 = {b: v.copy() for b, v in a.items()}; R = turn({1: (12, 0, 0), 2: (-8, 9, 7), 3: (-14, -6, -8)}[n]).T
+        q = man(T, a, w * .93, 1.05, (.75, .7, .2)[n - 1], (.90, .95, 1.25)[n - 1], tris=(3000, 2600, 2600)[n - 1], stuff='pallid', belly=(0, .1, .7)[n - 1], head=dict(up=.062, ahead=.022, R=R, k=k * (1.12, 1.20, 1.18)[n - 1], **hd), hands=dict(curl=(.30, .42, .22)[n - 1], splay=(.22, .10, .20)[n - 1], long=(1.25, 1.1, 1.)[n - 1], claw=.3), legs='', claws=(.026, .018, .012)[n - 1], seed=40 + n, limb_=(1.14, 1.16, 1.20)[n - 1]); p, hk, mo = q.head
+        n != 3 and teeth(T, p, hk, mo, stuff='molar', gone_=.25); n == 3 and teeth(T, p, hk, mo, stuff='molar', gone_=.6)
+        if n == 1: fringe(T, p, hk, seed=6)
+        if n == 2: beard(T, p, hk, l=.10, jaw=1.15, mouth=1., seed=8)
+        if n == 3: coif(T, p, hk, seed=9, crown=.96, out=.013)
+        [T.spot(p(s_ * .030, -.002, .085), .020 * hk, (.095, .058, .052), .7, .5) for s_ in (-1, 1)]; [(T.spot(a['hand' + s_] + (a['hand' + s_] - a['fore' + s_]) * .22, .085, (.150, .128, .115), .55, .6), T.spot(a['fore' + s_], .06, (.24, .11, .08), .4, .6)) for s_ in 'LR']
+        v, f = garb(T, a, ('verdigris', 'sable', 'linen')[n - 1], trunk=[(.034, .040, .058), (.040, .048, .066), (.052, .105, .120)][n - 1], arms=[(.088, .104, .150), (.090, .104, .140), (.100, .112, .135)][n - 1], folds=.016, tris=(1300, 1150, 1150)[n - 1], seed=50 + n, hollow=.085, wall=.017, rest=((.42, .34, .30)[n - 1], 1.), cell=.0085, wide=w * .95, deep=1.08, extra=lambda C, q_: [C.cap(a['fore' + s_] + [0, -.02, 0], a['fore' + s_] + (a['hand' + s_] - a['fore' + s_]) * (.42, .34, .30)[n - 1] * .80 - [0, .045, 0], .085, .115, .04, bone='fore' + s_) for s_ in 'LR'])
+        bv, bf = bare(T, v, f)
+        for s_ in (-1, 1): X = [q(s_ * .085 , 1.50, -.02), q(s_ * .088, 1.44, .12), q(s_ * .085, 1.32, .20), q(s_ * .080, 1.16, .20), q(s_ * .080, 1.0, .20)]; band(T, bv, bf, X, .058 * k, .005, ('linen', 'linen', 'madder')[n - 1], 'chest', .009, k=3)
+        go = lodged(T, i0, s0, {1: {'hips': 'chest', 'spine': 'chest', '': 'chest', **{b + s_: b + s_ for b in ('clav', 'arm', 'fore', 'hand') for s_ in 'LR'}, 'neck': 'neck', 'head': 'head'}, **{m_: {'': b_, 'neck': f'h{m_}', 'head': f'h{m_}', **{o_ + s_: f'{e_}{m_}{s_}' for o_, e_ in (('arm', 'a'), ('fore', 'e'), ('hand', 'w')) for s_ in 'LR'}} for m_, b_ in ((2, 'spine'), (3, 'hips'))}}[n], (x, y - a['hips'][1], z), yaw, a['hips'], (2, -3, 1.5)[n - 1])
+        J[n] = {b: go(v_) for b, v_ in J0.items()}; GO[n] = go; CO[n] = (go(bv), bf); FA[n] = lambda *e, go=go, p=p: go(p(*e))
+    # the joints of the whole: what he bends at is where one ends and the next begins
+    leg = dict(thighL=(.150, .700, .0), shinL=(.185, .395, .035), footL=(.205, .115, -.02)); at = T.at = {b: v for b, v in J[1].items() if b[-1] in 'LR' and b[:4] in ('clav', 'armL', 'armR', 'fore', 'hand') or b in ('neck', 'head')}; at.update(hips=V3(0, .78, 0), spine=J[2]['hips'] + V3(0, .02, 0), chest=J[1]['hips'] + V3(0, .02, 0)); [at.update({b: V3(*v), b[:-1] + 'R': V3(-v[0], v[1], v[2])}) for b, v in leg.items()]; at = T.at = {b: np.array(at[b], float) for b in IN.TREE if b in at}
+    limbs(T, **{k_: v for m_, b_ in ((2, 'spine'), (3, 'hips')) for k_, v in {f'h{m_}': (b_, J[m_]['neck'], J[m_]['head'] + V3(0, .12, .10)), **{f'{e_}{m_}{s_}': (b_ if e_ == 'a' else {'e': 'a', 'w': 'e'}[e_] + f'{m_}{s_}', J[m_][o_ + s_], J[m_][nx + s_] if nx else J[m_]['hand' + s_] * 1.35 - J[m_]['fore' + s_] * .35) for s_ in 'LR' for o_, e_, nx in (('arm', 'a', 'fore'), ('fore', 'e', 'hand'), ('hand', 'w', None))}}.items()})
+    C = Clay(.0062); C.egg(at['hips'] + V3(0, .03, 0), (.20, .13, .15), None, .05, bone='hips'); N = []
+    for s_ in 'LR': legof(C, at, s_, .35, 1.35, 1.12); N += [('foot' + s_, foot(C, at, s_, 1.22, toes=1.))]
+    V, F, nn = C.skin(lambda V, N: .0018 * nz(V, 16, 7) + .0010 * nz(V, 48, 8, 2)); v, f = fewer(V, F, 1300); T.add((v, f, None), 'pallid', bone='*', fine=(V, nn), W=C.weights(v)); T.P[-1]['full'] = (V, F); [nails(T, L, b, .008, k=1.2) for b, L in N]; [T.spot(at['foot' + s_] + [0, -.04, .06], .16, (.085, .062, .045), .75, .9) for s_ in 'LR']
+    # the skirt of the lowest is what is left for all of them
+    legs = [tube([at['thigh' + s_] + [0, .06, 0], at['shin' + s_], at['foot' + s_]], [.19, .17, .15], 10)[:2] for s_ in 'LR']; frock(T, J[3], [CO[3]] + legs, 'linen', 61, front=(.02, .02, .05), off=.030, long=.60, flare=1.95, torn=.42, tris=1600, nu=36, folds=10, lining='weeds')
+    # where they meet: the cloth has gone dark, something has swollen out of it, and a rope goes through all of it
+    for lo, up, y, b in ((3, 2, 1.50, 'spine'), (2, 1, 2.13, 'chest')):
+        A, B = on(*CO[lo]), on(*CO[up]); c = J[up]['hips'] + V3(0, .0, 0); P = []; m = 30
+        for i in range(m + 1):
+            e = i / m * TAU; o = V3(math.sin(e), 0, math.cos(e)); hi = i % 2; r = B(c + o * .5 + V3(0, .10 + g.normal(0, .010), 0)) if hi else A(c + o * .5 - V3(0, .10 + g.normal(0, .012), 0)); P.append(r[0] + r[1] * .010)
+        T.add(tube(np.array(P), .0085, 5), 'rope', bone=b); L = np.array([(P[i] + P[(i + 1) % m]) / 2 for i in range(m)]); [T.spot(q_, .062, (.110, .045, .036), .75, .7) for q_ in L[::2]]
+        W_ = np.array([(lambda r1, r2: (r1[0] + r2[0]) / 2)(A(q_ - V3(0, .03, 0)), B(q_ + V3(0, .03, 0))) for q_ in L]); W_ = np.concatenate([W_, W_[:1]]); T.add(tube(W_, [.026 + .012 * math.sin(i * 2.4) + .006 * math.sin(i * 1.1) for i in range(m + 1)], 7), 'lip', bone=b)
+    a, c = on(*CO[1]), J[1]; X = [c['neck'] + V3(.13, -.02, -.10), c['neck'] + V3(.15, .0, .0), c['neck'] + V3(.11, -.12, .20), (c['neck'] + c['hips']) / 2 + V3(-.02, .02, .30), c['hips'] + V3(-.15, .12, .20)]; band(T, *CO[1], X, .105, .008, 'linen', 'chest', .018, k=5)
+    return T

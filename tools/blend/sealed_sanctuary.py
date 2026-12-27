@@ -1,6 +1,10 @@
 """The Sealed Sanctuary: walls of lime bricked up from the inside, ink that climbs them, and what the scribes left standing. (atelier.py has the words; the sheets are inks.py's.)"""
 from atelier import *
 BOOK = {}
+_lathe = lathe
+def lathe(p, n=14, arc=1.):
+    """The same, whichever end the profile was written from: the outside is always outside."""
+    q = np.array(p, float); a, b = q[:-1], q[1:]; return _lathe(p if ((a[:, 0] ** 2 + a[:, 0] * b[:, 0] + b[:, 0] ** 2) * (b[:, 1] - a[:, 1])).sum() >= 0 else p[::-1], n, arc)
 def make(f): BOOK[f.__name__] = f; return f
 Z = np.array([0, 0, 1.])
 WALL = dict(S=1024, out=1024, sat=1., blood=0, land=('mud', 0), true=.8, light=.92, keeps=(.5, .22), scale=2.6, grit=.7)
@@ -61,7 +65,7 @@ def cornice(T, w, y, z=.16, gold=True, broken=.0, stuff='plaster'):
     g = T.g; x = -w / 2
     while x < w / 2 - .05:
         L = min(g.uniform(.55, .95), w / 2 - x)
-        if g.random() >= broken: p = np.array([(-.02, 0), (.10, .02), (.12, .08), (.06, .12), (.09, .20), (.17, .24), (.17, .33), (-.02, .33)]); V = np.array([(x + .006 + (L - .012) * q, y + b, z + a - .10) for q in (0, 1) for a, b in p]) + g.normal(0, .004, (16, 3)); F = grid(None, 7, 1); F = np.vstack([F, [(0, i, i + 1) for i in range(1, 7)], [(8, 9 + i, 8 + i) for i in range(1, 7)]]); T.add((V, F, None), stuff); gold and T.add(tube([(x + .01, y + .155, z + .005), (x + L - .01, y + .155, z + .005)], .022, 6), 'leafgold')
+        if g.random() >= broken: p = np.array([(-.02, 0), (.10, .02), (.12, .08), (.06, .12), (.09, .20), (.17, .24), (.17, .33), (-.02, .33)]); V = np.array([(x + .006 + (L - .012) * q, y + b, z + a - .10) for q in (0, 1) for a, b in p]) + g.normal(0, .004, (16, 3)); F = grid(None, 7, 1)[:, ::-1]; F = np.vstack([F, [(0, i, i + 1) for i in range(1, 7)], [(8, 9 + i, 8 + i) for i in range(1, 7)]]); T.add((V, F, None), stuff); gold and T.add(tube([(x + .01, y + .155, z + .005), (x + L - .01, y + .155, z + .005)], .022, 6), 'leafgold')
         x += L
 def plinth(T, w, h=.42, z=.15, d=.12, stuff='plaster'):
     g = T.g; x = -w / 2
@@ -157,7 +161,7 @@ def v_ink_wall_g():
     """Glass was forbidden: it is something one can look out of. This is calf."""
     T = Thing('v_ink_wall_g', 7, **WALL); P, y0 = arch(1.35, 2.9); P1 = P + [0, 1.05]; C = (-1.02, 1.02); ho = lambda x, y: np.any([inpoly(P1 + [c, 0], x, y) for c in C], 0); slab(T, 4.68, 5.0, hole=ho, top=ragged(4.98, .35, 51), nu=36, nv=30)
     for c in C:
-        Q = P1 + [c, 0]; reveal(T, Q, .15, -.10); voussoirs(T, Q, .165, .15, .16, n=15); n = 9; x, y = np.meshgrid(np.linspace(-.70, .70, n), np.linspace(1.0, 4.0, 15)); V = np.column_stack([x.ravel() + c, y.ravel(), -.03 - .05 * np.cos(x.ravel() * 2.2) * np.sin((y.ravel() - 1.) / 3 * 3.1) + .01 * nz(np.column_stack([x.ravel(), y.ravel(), y.ravel() * 0]), 3., 5)]); F = grid(None, n - 1, 14); k = inpoly(Q * [1, 1], V[F].mean(1)[:, 0], V[F].mean(1)[:, 1]); T.add((V, F[k], np.column_stack([x.ravel(), -y.ravel()])), 'glowskin')
+        Q = P1 + [c, 0]; reveal(T, Q, .15, -.10); voussoirs(T, Q, .165, .15, .16, n=15); n = 9; x, y = np.meshgrid(np.linspace(-.70, .70, n), np.linspace(1.0, 4.0, 15)); V = np.column_stack([x.ravel() + c, y.ravel(), -.03 - .05 * np.cos(x.ravel() * 2.2) * np.sin((y.ravel() - 1.) / 3 * 3.1) + .01 * nz(np.column_stack([x.ravel(), y.ravel(), y.ravel() * 0]), 3., 5)]); F = grid(None, n - 1, 14); k = inpoly(Q * [1, 1], V[F].mean(1)[:, 0], V[F].mean(1)[:, 1]); T.add((V, F[k][:, ::-1], np.column_stack([x.ravel(), -y.ravel()])), 'glowskin')
         for yy in (1.75, 2.5, 3.2): T.add(tube([(c - .67, yy, .0), (c + .67, yy, .0)], .018, 5), 'rust')
         T.add(tube([(c, 1.05, .01), (c, 3.9, .01)], .020, 5), 'rust')
     plinth(T, 4.68, .5); quoin(T, 4.3, .12, .30, 'plaster', (0, 1.0, .18)); cornice(T, 4.68, 4.32, broken=.1); tide(T, 4.4, .150, 54, 5, .9)

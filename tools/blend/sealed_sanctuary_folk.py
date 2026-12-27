@@ -6,6 +6,10 @@ from folk import *
 from flesh import *
 from wear import *
 BOOK = {}
+_lathe = lathe
+def lathe(p, n=14, arc=1.):
+    """The same, whichever end the profile was written from: the outside is always outside."""
+    q = np.array(p, float); a, b = q[:-1], q[1:]; return _lathe(p if ((a[:, 0] ** 2 + a[:, 0] * b[:, 0] + b[:, 0] ** 2) * (b[:, 1] - a[:, 1])).sum() >= 0 else p[::-1], n, arc)
 def make(f): BOOK[f.__name__] = f; return f
 V3 = lambda *p: np.array(p, float)
 
@@ -366,7 +370,7 @@ def seal_bearer():
     for s in (-1, 1): band(T, *body, [at['chest'] + V3(s * .10, .07, -.22), at['chest'] + V3(s * .125, .20, -.09), at['chest'] + V3(s * .130, .185, .06), at['chest'] + V3(s * .150, .02, .17), at['chest'] + V3(s * .175, -.12, .06), at['chest'] + V3(s * .12, -.12, -.17)], .042, .006, 'hide', off=.004, k=4, bone='chest')
     # the seal of the house. It was made for a door
     h = at['handR']; d = V3(0, .05, 1.); d = unit(d); a, z = h - d * .34, h + d * .60; T.add(tube([a, h, z], [.020, .019, .024], 8, shape=lambda a_, i: 1 + .05 * math.cos(3 * a_)), 'oak', bone='handR'); T.add(lathe([(.001, -.03), (.028, -.03), (.032, 0), (.026, .02), (.001, .02)], 9), 'rust', a, (90, 0, 0), bone='handR'); R_ = np.array([unit(np.cross(UP, d)), unit(np.cross(d, np.cross(UP, d))), d])
-    U_ = R_[1]; hc = z + d * .02; pl = lambda r, y: (r, y); m_ = lathe([(.001, -.150), (.158, -.150), (.172, -.130), (.172, -.098), (.120, -.082), (.070, -.040), (.058, .020), (.070, .070), (.090, .105), (.084, .135), (.001, .150)], 18); B_ = np.array([R_[0], U_, d]).T; T.add((m_[0] @ B_.T + hc, m_[1], m_[2]), 'rust', bone='handR'); r2 = lathe([(.134, -.158), (.150, -.158), (.150, -.148), (.134, -.148)], 18); T.add((r2[0] @ B_.T + hc, r2[1], r2[2]), 'sealwax', bone='handR')
+    U_ = R_[1]; hc = z + d * .02; pl = lambda r, y: (r, y); m_ = lathe([(.001, -.150), (.158, -.150), (.172, -.130), (.172, -.098), (.120, -.082), (.070, -.040), (.058, .020), (.070, .070), (.090, .105), (.084, .135), (.001, .150)], 18); B_ = np.array([R_[0], U_, d]).T; T.add((m_[0] @ B_.T + hc, m_[1], m_[2]), 'leafgold', bone='handR'); r2 = lathe([(.134, -.158), (.150, -.158), (.150, -.148), (.134, -.148)], 18); T.add((r2[0] @ B_.T + hc, r2[1], r2[2]), 'sealwax', bone='handR')
     for q_ in ((-.05, .05, .05, .05), (0, .07, 0, -.075), (-.035, -.02, -.05, -.06), (.035, -.02, .05, -.06)): T.add(tube([hc - U_ * .156 + R_[0] * q_[0] + d * q_[1], hc - U_ * .156 + R_[0] * q_[2] + d * q_[3]], .011, 5), 'sealwax', bone='handR')
     T.spot(hc - U_ * .15, .10, (.42, .035, .025), .75, .25); [T.add(tube([hc - U_ * .12 + R_[0] * math.sin(a_) * .136 + d * math.cos(a_) * .136, hc - U_ * (.15 + l_ * .6) + R_[0] * math.sin(a_) * .135 + d * math.cos(a_) * .135, hc - U_ * (.15 + l_) + R_[0] * math.sin(a_) * .134 + d * math.cos(a_) * .134], [.012, .009, .004], 5), 'sealwax', bone='handR') for a_, l_ in ((.3, .10), (1.5, .16), (2.7, .08), (4.0, .13), (5.2, .07))]
     for s in 'LR': T.spot(at['hand' + s], .07, (.42, .035, .025), .55, .25); T.spot(at['foot' + s] * [1, 0, 1] + [0, .01, .05], .10, (.022, .021, .026), .9, .4)

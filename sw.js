@@ -4,19 +4,63 @@
 // Code and pages come from the network, and from the cupboard only when there is none. Nothing is fetched ahead of its time.
 const SHELF = 'velscour2-1', THING = /\/assets\/|\/vendor\//; let stamp = null;
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('velscour2-') && k !== SHELF) await caches.delete(k); await self.clients.claim(); })()));
-/** Onto the shelf, with the day it was put there and the size the server gave. When the phone has no room left, what came first goes first. */
-async function put(shelf, q, res) {
-  if (res.status !== 200) return res; const copy = res.clone(), h = new Headers(res.headers); h.set('x-kept', Date.now()); h.set('x-size', res.headers.get('content-length') || ''); h.delete('content-encoding'); h.delete('content-length');
-  try { await shelf.put(q, new Response(await copy.arrayBuffer(), { headers: h })); } catch { for (const k of (await shelf.keys()).slice(0, 150)) await shelf.delete(k); } return res;
+self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys().catch(() => [])) if (k.startsWith('velscour2-') && k !== SHELF) await caches.delete(k); await self.clients.claim(); })()));
+// Deliver the network stream immediately. A slow disk, a full cache or private
+// browsing must never withhold a successful response from the game.
+let eviction;
+function put(shelf, q, res, late, refresh = false) {
+  if (res.status !== 200) return res;
+  try {
+    const h = new Headers(res.headers);
+    h.set('x-kept', Date.now());
+    if (!refresh) h.set('x-size', res.headers.get('content-length') || '');
+    h.delete('content-encoding'); h.delete('content-length');
+    const copy = new Response(res.clone().body, { headers: h });
+    late(shelf.put(q, copy).catch(async (e) => {
+      if (e.name !== 'QuotaExceededError') return;
+      // Many assets can fail together. Evict once, and keep the offline game code.
+      eviction ||= shelf.keys().then(async (keys) => {
+        for (const k of keys.filter((entry) => THING.test(new URL(entry.url).pathname)).slice(0, 40)) await shelf.delete(k);
+      }).catch(() => {}).finally(() => { eviction = null; });
+      await eviction;
+    }));
+  } catch { /* caching is optional */ }
+  return res;
 }
-/** When the game was last published, as far as this phone knows. */
 async function published(shelf) { return stamp ??= +(await (await shelf.match('./published'))?.text() || 0); }
-async function thing(q, late) {
-  const shelf = await caches.open(SHELF), have = await shelf.match(q); if (!have) return put(shelf, q, await fetch(q)); const kept = +have.headers.get('x-kept'); if (kept > await published(shelf)) return have;
-  try { const head = await fetch(q.url, { method: 'HEAD', cache: 'no-store' }), n = head.headers.get('content-length'); if (!head.ok) return have; if (n && n === have.headers.get('x-size')) { const h = new Headers(have.headers), body = await have.clone().arrayBuffer(); h.set('x-kept', Date.now()); late(shelf.put(q, new Response(body, { headers: h })).catch(() => 0)); return have; } return put(shelf, q, await fetch(q.url, { cache: 'reload' })); } catch { return have; }
+async function thing(shelf, q, late) {
+  const have = await shelf.match(q).catch(() => null);
+  if (!have) return put(shelf, q, await fetch(q), late);
+  try {
+    if (+have.headers.get('x-kept') > await published(shelf)) return have;
+    const head = await fetch(q.url, { method: 'HEAD', cache: 'no-store' }), n = head.headers.get('content-length');
+    if (!head.ok) return have;
+    if (n && n === have.headers.get('x-size')) return put(shelf, q, have, late, true);
+    const res = await fetch(q.url, { cache: 'reload' });
+    return res.ok ? put(shelf, q, res, late) : have;
+  } catch { return have; }
 }
-async function page(q) {
-  const shelf = await caches.open(SHELF); try { const res = await fetch(q); if (q.mode === 'navigate' && res.ok) { const t = Date.parse(res.headers.get('last-modified') || ''); if (t && t !== await published(shelf)) { stamp = t; await shelf.put('./published', new Response(String(t))); } } return await put(shelf, q, res); } catch (err) { const have = await shelf.match(q, { ignoreSearch: true }); if (have) return have; throw err; }
+async function page(shelf, q, late) {
+  let res;
+  try { res = await fetch(q); }
+  catch (err) {
+    const have = await shelf.match(q, { ignoreSearch: true });
+    if (have) return have;
+    throw err;
+  }
+  if (q.mode === 'navigate' && res.ok) {
+    const t = Date.parse(res.headers.get('last-modified') || '');
+    if (t && t !== stamp) { stamp = t; late(shelf.put('./published', new Response(String(t))).catch(() => {})); }
+  }
+  return put(shelf, q, res, late);
 }
-self.addEventListener('fetch', (e) => { const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || u.origin !== location.origin || q.headers.has('range')) return; e.respondWith(THING.test(u.pathname) ? thing(q, (p) => e.waitUntil(p)) : page(q)); });
+self.addEventListener('fetch', (e) => {
+  const q = e.request, u = new URL(q.url);
+  if (q.method !== 'GET' || u.origin !== location.origin || q.headers.has('range')) return;
+  const late = (p) => e.waitUntil(p);
+  e.respondWith((async () => {
+    let shelf;
+    try { shelf = await caches.open(SHELF); } catch { return fetch(q); }
+    return THING.test(u.pathname) ? thing(shelf, q, late) : page(shelf, q, late);
+  })());
+});

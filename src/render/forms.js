@@ -6,7 +6,7 @@
 // Every skill book (src/skills) is written with these. Colours are linear light, two of them everywhere: c the bright one, d the deep one.
 import * as THREE from 'three';
 import { WORLD } from './surface.js';
-import { LIT, premul, quadGeo, send, thin } from './fx.js';
+import { LIT, premul, quadGeo, send, sendRange, thin } from './fx.js';
 import { shape } from './shapes.js';
 
 const names = (s) => Object.fromEntries(s.split(' ').map((k, i) => [k, i])), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), E = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3(), R = Math.random, HASH = 'float hh(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); } ';
@@ -199,12 +199,13 @@ export class Strands {
   add(o) { const k = { w: .12, mat: 'light', a: 1, c: [1, 1, 1], d: [.2, .2, .2], life: 1, draw: .15, out: .25, t: 0, seed: R() * 9, n: SEG, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, out = .25) { if (k && !k.gone) { k.gone = true; k.life = k.t + out; k.out = out; } }
   update(dt) {
-    const P = this.P.array, T = this.T.array, U = this.U.array, C = this.C.array, D = this.D.array; let w = 0; const L = this.all; for (let i = 0; i < L.length; i++) { const k = L[i]; k.t += dt; if (k.wait) { if (k.t < k.wait) { L[w++] = k; continue; } k.t -= k.wait; k.wait = 0; } if (k.feed) { const s = k.src; if (!s.gone) { k.feed.unshift([s.x, s.y + (k.up || 0), s.z]); if (k.feed.length > k.max) k.feed.pop(); } else { if (!k.gone) this.remove(k, k.out); k.feed.pop(); } } if ((k.life && k.t >= k.life) || (k.feed && !k.feed.length)) continue; L[w++] = k; } L.length = w; C.fill(0, 0, Math.min(C.length, (w + 4) * SEG * 8)); let q = 0;
+    const P = this.P.array, T = this.T.array, U = this.U.array, C = this.C.array, D = this.D.array; let w = 0; const L = this.all; for (let i = 0; i < L.length; i++) { const k = L[i]; k.t += dt; if (k.wait) { if (k.t < k.wait) { L[w++] = k; continue; } k.t -= k.wait; k.wait = 0; } if (k.feed) { const s = k.src; if (!s.gone) { k.feed.unshift([s.x, s.y + (k.up || 0), s.z]); if (k.feed.length > k.max) k.feed.pop(); } else { if (!k.gone) this.remove(k, k.out); k.feed.pop(); } } if ((k.life && k.t >= k.life) || (k.feed && !k.feed.length)) continue; L[w++] = k; } L.length = w; let q = 0;
     for (const k of L) {
       if (k.wait) continue; let a = k.a; if (k.life && k.life - k.t < k.out) a *= (k.life - k.t) / k.out; const dr = k.draw ? Math.min(1, k.t / k.draw) : 1, p0 = k.bye && k.life - k.t < k.out ? 1 - (k.life - k.t) / k.out : 0, pt = k.pts ||= Array.from({ length: SEG }, () => [0, 0, 0]); let len = 0; for (let i = 0; i < SEG; i++) { const v = k.at(p0 + (dr - p0) * i / (SEG - 1), k.t, k); pt[i][0] = v[0]; pt[i][1] = v[1]; pt[i][2] = v[2]; }
       for (let i = 0; i < SEG; i++) { const p = pt[i], A = pt[Math.max(0, i - 1)], B = pt[Math.min(SEG - 1, i + 1)], u = i / (SEG - 1); if (i) len += Math.hypot(p[0] - A[0], p[1] - A[1], p[2] - A[2]); const wd = typeof k.w === 'function' ? k.w(u, k.t) : k.w * (k.taper ? 1 - u * k.taper : 1); for (let s = 0; s < 2; s++) { const o = (q * SEG + i) * 2 + s; P[o * 3] = p[0]; P[o * 3 + 1] = p[1]; P[o * 3 + 2] = p[2]; T[o * 4] = B[0] - A[0]; T[o * 4 + 1] = B[1] - A[1]; T[o * 4 + 2] = B[2] - A[2]; T[o * 4 + 3] = wd; U[o * 4] = k.flow ? (len - k.t * k.flow) / Math.max(.05, wd * 2) : len / Math.max(.05, (typeof k.w === 'number' ? k.w : wd) * 2); U[o * 4 + 1] = s * 2 - 1; U[o * 4 + 2] = YARN[k.mat] ?? 0; U[o * 4 + 3] = k.seed; C[o * 4] = k.c[0]; C[o * 4 + 1] = k.c[1]; C[o * 4 + 2] = k.c[2]; C[o * 4 + 3] = a * (k.soft ? Math.sin(u * Math.PI) : 1); D[o * 3] = k.d[0]; D[o * 3 + 1] = k.d[1]; D[o * 3 + 2] = k.d[2]; } } if (++q >= this.cap) break;
     }
-    for (const a of [this.P, this.T, this.U, this.C, this.D]) a.needsUpdate = true; this.g.setDrawRange(0, q * (SEG - 1) * 6); this.mesh.visible = q > 0;
+    const n = q * SEG * 2; sendRange(this.P, n * 3); sendRange(this.T, n * 4); sendRange(this.U, n * 4); sendRange(this.C, n * 4); sendRange(this.D, n * 3);
+    this.g.setDrawRange(0, q * (SEG - 1) * 6); this.mesh.visible = q > 0;
   }
   clear() { this.all.length = 0; }
 }

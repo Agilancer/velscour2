@@ -24,39 +24,163 @@ const FACE = Math.PI / 4 + .45; // how a hero stands in the hall: they fight sid
 
 class App {
   constructor() { this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; }
-  keep() { store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, vol: this.audio.vol }; if (this.G?.hero) { const s = this.G.hero.save; s.smite = this.G.hero.smite; if (this.played) { store.heroes[s.cls] = s; store.last = s.cls; } } try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* nothing to be done */ } }
+  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, vol: this.audio.vol }; if (this.G?.hero) { const s = this.G.hero.save; s.smite = this.G.hero.smite; if (this.played) { store.heroes[s.cls] = s; store.last = s.cls; } } try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* nothing to be done */ } }
   setQuality(q) { this.opts.quality = q; this.keep(); location.reload(); }
   save(cls) { return store.heroes[cls] || { ...newSave(cls), at: HOME }; }                         // a new hero begins at home, among people
+  // Never advance a fight the player cannot see, or resume a held test or an open menu by accident.
+  lifecycle(canvas) {
+    const st = this.stage, stop = () => {
+      this.K = {}; this.finger = null; this.F?.clear(); this.resetTime = true;
+      if (this.G) Object.assign(this.G.input, { fire: false, cast: null, to: null, aim: null, mx: 0, mz: 0 });
+    };
+    addEventListener('blur', stop);
+    addEventListener('pagehide', () => { stop(); this.keep(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { stop(); this.keep(); }
+      else { this.resetTime = true; st.fit(); }
+    });
+    canvas.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault(); this.recovering = true; stop();
+      if (this.opts.quality === 'auto') store.slow = true;
+      this.keep();
+      clearTimeout(this.watchdog);
+      this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000);
+      st.lostContext();
+    });
+    canvas.addEventListener('webglcontextrestored', async () => {
+      try {
+        if (this.opts.quality === 'auto' && st.phone) st.scale = Math.min(st.scale || 1, .8);
+        st.restoreContext();
+        await st.book?.restore();
+        if (st.lost) return;
+        this.G?.build?.refresh(); this.resetTime = true;
+        clearTimeout(this.watchdog); this.recovering = false;
+        if (!this.failed) $('#reconnect')?.remove();
+      } catch (e) { this.fail(e); }
+    });
+  }
+  notice(text) {
+    const el = $('#reconnect') || document.createElement('div');
+    el.id = 'reconnect'; el.setAttribute('role', 'alert'); el.textContent = text;
+    const b = document.createElement('button'); b.className = 'act'; b.textContent = 'Reload';
+    b.onclick = () => location.reload(); el.append(b); document.body.append(el);
+  }
+  fail(e) {
+    clearTimeout(this.watchdog); this.failed = true;
+    window.FAILED = String(e.stack || e); console.error(e);
+    this.notice('The game could not continue. Reload to try again.');
+  }
   async start() {
-    const canvas = $('#c'), front = Q.has('go') ? null : this.front(), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.stage = new Stage(canvas, q); this.stage.post.lines.want = { ...USUAL, ...(q === 'low' ? { foes: 0, elites: 0, pets: 0 } : {}), ...this.opts.lines }; this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.room = new Chamber(this.stage, ''); this.hud = new Hud($('#ui'), this); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.whole = Q.has('whole'); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => { if (G.town?.leave()) return; const d = G.chosen || { id: onward(G.place.id) }; G.chosen = null; this.travel(d.id, d.late); }; G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
-    const cls = CLASSES[Q.get('class')] ? Q.get('class') : CLASSES[store.last] ? store.last : 'paladin', sv = this.save(cls); if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !store.heroes[cls]) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick); if (this.opts.pace === 30 && now - last < 28) return; const dt = (now - last) / 1000; last = now; if (!this.hold) this.frame(Math.max(.001, Math.min(.1, dt))); }; this.stage.R.compile(this.stage.S, this.stage.C); requestAnimationFrame(tick);
-    if (!front) { $('#boot').remove(); this.enter(); window.READY = true; } else { this.hold = true; this.room.build().catch(() => {}); /* while the title bleeds, so that the hall stands when it goes */ window.READY = true; await front(); this.hold = false; await this.hall(); $('#boot').classList.add('done'); setTimeout(() => { this.title.dispose(); this.title = null; $('#boot')?.remove(); }, 950); }
+    const canvas = $('#c'), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.stage = new Stage(canvas, q); this.lifecycle(canvas);
+    const front = Q.has('go') ? null : this.front();
+    this.stage.post.lines.want = { ...USUAL, ...(q === 'low' ? { foes: 0, elites: 0, pets: 0 } : {}), ...this.opts.lines }; this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.room = new Chamber(this.stage, ''); this.hud = new Hud($('#ui'), this); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.whole = Q.has('whole'); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => { if (G.town?.leave()) return; const d = G.chosen || { id: onward(G.place.id) }; G.chosen = null; this.travel(d.id, d.late); }; G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
+    const cls = CLASSES[Q.get('class')] ? Q.get('class') : CLASSES[store.last] ? store.last : 'paladin', sv = this.save(cls); if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !store.heroes[cls]) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick);
+      if (document.hidden || this.recovering || this.loading || this.failed || this.hold) { last = now; return; }
+      if (this.resetTime) { this.resetTime = false; last = now; return; }
+      if (this.opts.pace === 30 && now - last < 28) return; const dt = (now - last) / 1000; last = now; this.frame(Math.max(.001, Math.min(.1, dt)));
+    };
+    if (!this.stage.lost) this.stage.R.compile(this.stage.S, this.stage.C); requestAnimationFrame(tick);
+    if (!front) { $('#boot').remove(); await this.enter(); if (!this.failed) window.READY = true; } else { this.hold = true; this.room.build().catch(() => {}); /* while the title bleeds, so that the hall stands when it goes */ window.READY = true; await front(); this.hold = false; await this.hall(); $('#boot').classList.add('done'); setTimeout(() => { const t = this.title; this.title = null; t?.dispose(); $('#boot')?.remove(); }, 950); }
   }
   /** The title is up before anything else is: it bleeds while the temple is built. Gives back what to wait on once the game is ready: somebody touching it. */
   front() {
-    const b = $('#boot'), c = $('#logo'), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), T = this.title = new Title(c, { low: q !== 'high' && q !== 'ultra' }); let last = performance.now(), go = null, at = 0; T.load().then(() => c.classList.add('up')).catch((e) => console.warn('title', e)); T.onDrop = (x) => Math.random() < .3 && this.audio.play('drip', .16, x * 1.5, 0); T.onBeat = () => this.audio.play('heart', .55);
-    const turn = (now) => { if (!this.title) return; requestAnimationFrame(turn); const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; if (T.canvas.clientWidth !== T.w || T.canvas.clientHeight !== T.h) T.size(); T.update(dt); T.render(); }; requestAnimationFrame(turn); const see = (e) => { T.watch(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }; b.addEventListener('pointermove', see); const press = (e) => { if (e.type === 'pointerdown') see(e); else if (e.repeat) return; this.audio.start(); this.audio.music('hall'); if (T.ready && performance.now() - at > 900) { at = performance.now(); T.surge(); this.audio.play('gib', .9); } go?.(); }; b.addEventListener('pointerdown', press); addEventListener('keydown', press);
+    const b = $('#boot'), c = $('#logo'), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), low = this.stage.phone || (q !== 'high' && q !== 'ultra');
+    let T;
+    const fallback = () => {
+      c.hidden = true; b.style.background = '#050102 center / contain no-repeat url(assets/ui/title/logo.webp)';
+      this.title = null; T?.dispose();
+    };
+    try { T = this.title = new Title(c, { low }); } catch { fallback(); }
+    let last = performance.now(), go = null, at = 0; if (T) {
+      T.load().then(() => c.classList.add('up')).catch(fallback);
+      c.addEventListener('webglcontextlost', () => { if (this.title) fallback(); }, { once: true });
+      T.onDrop = (x) => Math.random() < .3 && this.audio.play('drip', .16, x * 1.5, 0); T.onBeat = () => this.audio.play('heart', .55); }
+    const turn = (now) => { if (!this.title) return; requestAnimationFrame(turn); if (document.hidden || this.recovering || this.failed) { last = now; return; } const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; if (T.canvas.clientWidth !== T.w || T.canvas.clientHeight !== T.h) T.size(); T.update(dt); T.render(); }; requestAnimationFrame(turn); const see = (e) => { this.title?.watch(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }; b.addEventListener('pointermove', see); const press = (e) => { if (e.type === 'pointerdown') see(e); else if (e.repeat) return; this.audio.start(); this.audio.music('hall'); if (this.title?.ready && performance.now() - at > 900) { at = performance.now(); T.surge(); this.audio.play('gib', .9); } go?.(); }; b.addEventListener('pointerdown', press); addEventListener('keydown', press);
     return () => new Promise((ok) => { b.classList.add('ready'); $('span', b).textContent = matchMedia('(pointer: coarse)').matches ? 'Tap to enter' : 'Press any key'; go = () => { go = null; removeEventListener('keydown', press); b.classList.remove('ready'); $('span', b).textContent = ''; setTimeout(ok, 850); }; });
   }
   // ------------------------------------------------------------------------------------------- the hall: twenty of them, one at a time
   async hall() {
-    const G = this.G, H = $('#hall'); if (this.played) { this.keep(); this.played = false; this.hud.fade(true); await wait(.4); await G.load(this.save(G.hero.save.cls), {}); this.hud.fade(false); } G.live = false; this.inHall = true; this.hud.show(false); this.audio.music('hall'); await this.room.build(); this.look('hall', true); H.hidden = false; this.turn = 0; G.hero.yaw = FACE;
+    if (this.going || this.entering || this.loading || this.failed || this.inHall) return;
+    this.going = true;
+    const G = this.G, H = $('#hall'); G.live = false;
+    try {
+      if (this.played) {
+        this.keep(); this.played = false; this.hud.fade(true); await wait(.4);
+        if (!await this.load(this.save(G.hero.save.cls))) return;
+      }
+      this.hud.show(false); this.audio.music('hall'); await this.room.build();
+      this.inHall = true; G.wardrobe.previews = new Set();
+      this.look('hall', true); H.hidden = false; this.turn = 0; G.hero.yaw = FACE;
+    } catch (e) { this.fail(e); return; }
+    finally { this.going = false; this.hud.fade(false); }
     if (!H.firstChild) { H.innerHTML = `<img class="title" src="assets/ui/title/logo.webp" alt="Velscour 2"><div class="window"><button class="ar l" aria-label="Previous hero">${ICON.left}</button><button class="ar r" aria-label="Next hero">${ICON.right}</button></div><div class="about"><h2></h2><p class="t"></p><p class="fights"></p><p class="lore"></p><ul></ul><div class="deeds"><i class="ic"></i><p></p></div></div><div class="twenty"></div><div class="go"><small class="rec"></small><button class="act descend"></button></div>`; const T = $('.twenty', H); for (const c of ORDER) { const b = document.createElement('button'); b.dataset.c = c; b.setAttribute('aria-label', CLASSES[c].name); b.style.setProperty('--c', CLASSES[c].col); const f = document.createElement('i'); faceIcon(f, c); b.append(f, document.createElement('em')); b.onclick = () => this.choose(c); T.append(b); } $('.ar.l', H).onclick = () => this.step(-1); $('.ar.r', H).onclick = () => this.step(1); $('.descend', H).onclick = () => this.enter(); let x0 = null, at = 0; H.addEventListener('pointerdown', (e) => { if (!e.target.closest('button,.twenty')) { x0 = e.clientX; at = e.timeStamp; } }); H.addEventListener('pointermove', (e) => { if (x0 !== null) { this.turn = (e.clientX - x0) * .011; } }); addEventListener('pointerup', (e) => { if (x0 === null) return; const d = e.clientX - x0; if (Math.abs(d) > 45 && e.timeStamp - at < 320) this.step(d < 0 ? 1 : -1); else G.hero.yaw += this.turn; this.turn = 0; x0 = null; }); }
     this.words();
   }
   // a flick across the hero brings the next one, a slow hand turns this one round
   step(d) { const i = ORDER.indexOf(this.pick || this.G.hero.save.cls); this.choose(ORDER[(i + d + ORDER.length) % ORDER.length]); }
-  async choose(c) { if (this.pick === c || (!this.pick && this.G.hero.save.cls === c)) return; this.pick = c; this.words(); this.audio.play('ui', .7); const G = this.G; clearTimeout(this.ct); await new Promise((ok) => (this.ct = setTimeout(ok, 120))); if (this.pick !== c) return; $('#hall').classList.add('busy'); await G.wear(this.save(c)); if (this.pick !== c) return; $('#hall').classList.remove('busy'); const h = G.hero; h.yaw = FACE; this.room.dress(h.C.col); G.vfx.pillar(h.x, h.z, 1.4, h.C.el, .7); h.body.rig.play('swing3', { fade: .05 }); G.sound('whoosh', h.x, h.z, .7); this.pick = null; }
+  async choose(c) {
+    if (!this.inHall || this.entering || this.pick === c || (!this.pick && this.G.hero.save.cls === c)) return;
+    const ticket = this.selection = (this.selection || 0) + 1, current = () => this.selection === ticket;
+    this.pick = c; this.words(); this.audio.play('ui', .7);
+    await wait(.12); if (!current()) return;
+    $('#hall').classList.add('busy');
+    const W = this.G.wardrobe, previews = W.previews;
+    this.selecting = (this.selecting || 0) + 1;
+    try {
+      const G = this.G, h = await G.wear(this.save(c), current);
+      if (!current() || !h) return;
+      h.yaw = FACE; this.room.dress(h.C.col); G.vfx.pillar(h.x, h.z, 1.4, h.C.el, .7);
+      h.body.rig.play('swing3', { fade: .05 }); G.sound('whoosh', h.x, h.z, .7);
+    } catch (e) {
+      if (current()) { console.warn('hero', e); this.selectionFailed = ticket; }
+    } finally {
+      if (--this.selecting === 0 && this.inHall && previews === W.previews) W.trimPreviews(this.G.hero.body, this.G.loot);
+      if (current()) {
+        this.pick = null; $('#hall').classList.remove('busy');
+        if (this.selectionFailed === ticket) { this.words(); $('#hall .rec').textContent = 'Could not load that hero. Try again.'; }
+      }
+    }
+  }
   words() {
     const H = $('#hall'), c = this.pick || this.G.hero.save.cls, C = CLASSES[c], s = store.heroes[c], S = SIG[c], hits = /^hit(\d*)$/.exec(S.per), L = CLASS_SKILLS[c]; H.style.setProperty('--c', C.col); $('.about h2', H).textContent = C.name; $('.fights', H).textContent = C.fights; $('.about .t', H).textContent = C.title; $('.lore', H).textContent = C.lore;
     $('.about ul', H).innerHTML = C.trees.map((t) => `<li><i class="ic"></i><span>${t}</span></li>`).join(''); C.trees.forEach((t, i) => skillIcon($$('.about li .ic', H)[i], L.find((k) => k.tree === i && k.row === 1) || L.find((k) => k.tree === i))); ultIcon($('.deeds .ic', H), c); $('.deeds p', H).innerHTML = `<b>${ULT[c].name}</b><br>${S.of}: full after ${hits ? S.need * (+hits[1] || 1) + ' blows' : S.need + { cast: ' skills', kill: ' kills', blood: ' sips of blood' }[S.per]}. Then comes ${S.name.replace(/^The /, 'the ')}.`;
     $('.rec', H).innerHTML = s ? `<b>Level ${s.lvl}</b>, ${placeOf(s).name.replace(/^The /, 'the ')}, ${s.kills.toLocaleString('en')} dead` : 'A new hero. The road begins in Herrington Hollow.'; $('.descend', H).textContent = s ? 'Go on' : 'Begin'; for (const b of $('.twenty', H).children) { const on = b.dataset.c === c; b.toggleAttribute('aria-current', on); $('em', b).textContent = store.heroes[b.dataset.c]?.lvl || ''; if (on) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
   }
-  async enter() { this.audio.start(); const G = this.G; while (this.pick) await wait(.05); $('#hall').hidden = true; this.inHall = false; this.hud.show(true); if (placeOf(G.hero.save).id !== G.place.id) { const s = G.hero.save; this.hud.fade(true, placeOf(s).name); await wait(.5); this.look(null); await G.load(s, {}); this.hud.fade(false); } this.audio.land(G.place); this.audio.music('land'); this.look(null); this.hud.bind(G); await G.arm(G.hero.save); G.town?.host(); G.live = true; this.played = true; this.keep(); this.arrive(); }
+  async enter() {
+    if (this.entering || this.going || this.failed) return;
+    this.entering = true;
+    try {
+      this.audio.start(); const G = this.G, waiting = !!this.pick;
+      while (this.pick || this.selecting) await wait(.05);
+      if (waiting && this.selectionFailed === this.selection) return;
+      $('#hall').hidden = true; this.inHall = false; G.wardrobe.previews = null; this.hud.show(true); if (placeOf(G.hero.save).id !== G.place.id) { const s = G.hero.save; this.hud.fade(true, placeOf(s).name); await wait(.5); this.look(null); if (!await this.load(s)) return; this.hud.fade(false); } this.audio.land(G.place); this.audio.music('land'); this.look(null); this.hud.bind(G); await G.arm(G.hero.save); G.town?.host(); G.live = true; this.played = true; this.keep(); this.arrive();
+    } catch (e) { this.fail(e); }
+    finally { this.entering = false; }
+  }
   /** The name of the place, as the hero sets foot in it. */
   arrive() { const G = this.G, n = G.times; this.hud.banner(G.place.name + (G.night.n > 1 ? `, Night ${G.night.n}` : ''), '#ffd98a', 1.3); if (G.laws?.list.length) setTimeout(() => this.hud.decree('It keeps Laws now', G.laws.list), 1500); }
   /** To another place: through the portal a guardian leaves behind, or straight across the map. */
-  async travel(id, late = 0) { const G = this.G, s = G.hero.save, P = PLACES[id]; if (this.going || !P) return; this.going = true; s.at = id; s.depth = 1 + Object.values(fallen(s)).reduce((a, b) => a + b, 0); s.flasks = Math.max(3, s.flasks); this.keep(); this.hud.fade(true, P.name); await wait(.7); G.live = false; G.late = late; await G.load(s, {}); G.late = 0; G.live = true; this.audio.land(G.place); this.audio.music('land'); this.hud.bind(G); await wait(.25); this.hud.fade(false); this.going = false; this.arrive(); }
+  async travel(id, late = 0) {
+    const G = this.G, s = G.hero.save, P = PLACES[id];
+    if (this.going || this.entering || this.inHall || this.loading || this.failed || !P) return;
+    this.going = true; this.hud.close(); G.live = false; this.keep(); this.hud.fade(true, P.name);
+    const previous = { at: s.at, depth: s.depth, flasks: s.flasks };
+    try {
+      await wait(.7); G.late = late;
+      s.at = id; s.depth = 1 + Object.values(fallen(s)).reduce((a, b) => a + b, 0); s.flasks = Math.max(3, s.flasks);
+      if (!await this.load(s)) { Object.assign(s, previous); return; }
+      G.live = true; this.audio.land(G.place); this.audio.music('land'); this.hud.bind(G); this.keep();
+      await wait(.25); this.arrive();
+    } catch (e) { this.fail(e); }
+    finally { G.late = 0; this.hud.fade(false); this.going = false; }
+  }
+  // Game.load replaces the scene in stages. Neither draw nor save a partially built one.
+  async load(s) {
+    this.loading = true;
+    try { await this.G.load(s, {}); return true; }
+    catch (e) { this.fail(e); return false; }
+    finally { this.loading = false; this.resetTime = true; }
+  }
   pause(on, view) { this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
   worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? leaving(s) : onward(here); return import('./ui/worldmap.js').then((m) => host.isConnected && m.openWorldMap(host, { here, area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || PLACES[id].town ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => (!PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First clear ${PLACES[WAY[WAY.indexOf(id) - 1]].name.replace(/^The /, 'the ')}`), onTravel: (id) => { close(); this.travel(id); } })); }
   // ------------------------------------------------------------------------------------------- camera moods
@@ -66,7 +190,7 @@ class App {
   /** For the hall and the bag the hero is carried into the round (world/chamber.js) and stands there alone, in one and the same light; then back to where they were, to the hair. */
   carry(on) {
     const G = this.G, h = G.hero, st = this.stage, R = this.room, B = G.build?.group; if (!on) { const a = this.alone; this.alone = null; st.hush(false); if (B) B.visible = true; R.show(false); Object.assign(h, a.h); h.tick(0); this.vk = null; return; }
-    if (!R.g.parent) { $('#ui').classList.add('dusk'); R.build().then(() => { $('#ui').classList.remove('dusk'); if (this.view === 'hall' || this.view === 'doll') { this.look(this.view, true); } }); return; }
+    if (!R.g.parent) { $('#ui').classList.add('dusk'); R.build().then(() => { if (this.view === 'hall' || this.view === 'doll') this.look(this.view, true); }).catch((e) => this.fail(e)).finally(() => $('#ui').classList.remove('dusk')); return; }
     this.alone = { h: { x: h.x, z: h.z, y: h.y, yaw: h.yaw } }; if (B) B.visible = false; st.hush(this.view === 'doll'); R.show(true); R.dress(h.C.col); h.x = AT.x; h.z = AT.z; h.y = 0; h.yaw = this.view === 'hall' ? FACE : st.yaw + .28; st.at.set(h.x, 0, h.z); st.aim.copy(st.at); st.shake = 0; this.vk = this.big = null;
   }
   /** Where the hero may stand on the screen: `#hall .window` or the middle of the doll, in css pixels. */
@@ -80,19 +204,19 @@ class App {
     const k = this.vk ? 1 - Math.exp((this.view ? -7 : -9) * dt) : 1, S = this.vk ||= { pitch: V.pitch, x: V.x, y: V.y, u: V.x, v: V.y }, k2 = this.alone ? 1 - Math.exp(-22 * dt) : 1 - Math.exp(-13 * dt); S.pitch += (V.pitch - S.pitch) * k; /* aside in two steps, so that it sets off softly */ S.u += (V.x - S.u) * k2; S.v += (V.y - S.v) * k2; S.x += (S.u - S.x) * k2; S.y += (S.v - S.y) * k2; st.pitch = S.pitch; if (V.zoom) { st.zoom += (V.zoom - st.zoom) * k; st.aim.set(h.x, V.lift, h.z); if (k === 1) { st.zoom = V.zoom; st.at.copy(st.aim); } } if (Math.abs(S.x) + Math.abs(S.y) > .002) st.C.setViewOffset(st.w, st.h, -S.x * st.w, S.y * st.h, st.w, st.h); else if (st.C.view?.enabled) st.C.clearViewOffset();
   }
   frame(dt) {
-    const G = this.G; if (!G.build || this.going2) return; const t0 = performance.now(); this.camera(dt); if (this.paused || this.inHall) { const h = G.hero; h.st0 = 1; h.vx = h.vz = 0; const y = h.yaw; h.yaw += this.turn || 0; if (this.view === 'shop') G.town.pose(dt); else if (this.view) { if (this.view === 'doll') h.body.peace(false, true); else h.wary(dt); h.tick(dt); } h.yaw = y; G.t += dt; if (this.inHall) { h.S.tick?.(h, dt, G); G.work(dt); G.vfx.update(dt); } if (this.alone) this.room.update(dt); if (!this.view && (this.still = (this.still || 0) + dt) < .25) return; this.still = 0; if (!this.alone) G.build?.update(this.view ? dt : 0, h.x, h.z); this.stage.render(this.view ? dt : 0); } else { this.steer(); G.update(dt); if (!G.build) return; this.stage.render(dt * (G.stop > 0 ? .05 : G.slo > 0 ? G.sloK : 1)); this.hud.frame(dt); if ((this.kt = (this.kt || 0) + dt) > 12) { this.kt = 0; this.keep(); } }
+    const G = this.G; if (!G.build || this.loading || (this.going && !G.live) || this.recovering || this.failed) return; const t0 = performance.now(); this.camera(dt); if (this.paused || this.inHall) { const h = G.hero; h.st0 = 1; h.vx = h.vz = 0; const y = h.yaw; h.yaw += this.turn || 0; if (this.view === 'shop') G.town.pose(dt); else if (this.view) { if (this.view === 'doll') h.body.peace(false, true); else h.wary(dt); h.tick(dt); } h.yaw = y; G.t += dt; if (this.inHall) { h.S.tick?.(h, dt, G); G.work(dt); G.vfx.update(dt); } if (this.alone) this.room.update(dt); if (!this.view && (this.still = (this.still || 0) + dt) < .25) return; this.still = 0; if (!this.alone) G.build?.update(this.view ? dt : 0, h.x, h.z); this.stage.render(this.view ? dt : 0); } else { this.steer(); G.update(dt); if (!G.build) return; this.stage.render(dt * (G.stop > 0 ? .05 : G.slo > 0 ? G.sloK : 1)); this.hud.frame(dt); if ((this.kt = (this.kt || 0) + dt) > 12) { this.kt = 0; this.keep(); } }
     this.cpu = (this.cpu || 5) * .95 + (performance.now() - t0) * .05; this.ms = this.ms * .97 + Math.min(100, dt * 1000) * .03; if (this.opts.quality === 'auto' && !Q.get('q') && ++this.n > 150) {                              // the size of the picture follows what the machine can do: down at once, up a little at a time and never again to where it stumbled
-      const s = this.stage, sc = s.scale || 1, half = this.opts.pace === 30 ? 1.65 : 1, top = Math.min(this.top || 9, s.Q.name === 'mid' ? 1.2 : 1); this.n = 100; if (this.ms > 25 * half) { if (sc > .6) { this.top = Math.min(top, sc - .05); s.scale = Math.max(.6, sc - .1); s.size(); this.n = 60; this.up = 0; } else if (this.ms > 34 * half && s.Q.name !== 'low' && ++this.sunk > 12) store.slow = true; } else if (this.ms < 17.6 * (half > 1 ? 1.98 : 1) && sc < top && ++this.up > 6) { this.up = 0; s.scale = Math.min(top, sc + .05); s.size(); this.n = 0; }
+      const s = this.stage, sc = s.scale || 1, half = this.opts.pace === 30 ? 1.65 : 1, top = Math.min(this.top || 9, s.Q.name === 'mid' && !s.phone ? 1.2 : 1); this.n = 100; if (this.ms > 25 * half) { if (sc > .6) { this.top = Math.min(top, sc - .05); s.scale = Math.max(.6, sc - .1); s.size(); this.n = 60; this.up = 0; } else if (this.ms > 34 * half && s.Q.name !== 'low' && ++this.sunk > 12) store.slow = true; } else if (this.ms < 17.6 * (half > 1 ? 1.98 : 1) && sc < top && ++this.up > 6) { this.up = 0; s.scale = Math.min(top, sc + .05); s.size(); this.n = 0; }
     }
   }
   // ------------------------------------------------------------------------------------------- hands
   steer() { const K = this.K, I = this.G.input; let x = 0, y = 0; if (K.KeyW || K.ArrowUp) y--; if (K.KeyS || K.ArrowDown) y++; if (K.KeyA || K.ArrowLeft) x--; if (K.KeyD || K.ArrowRight) x++; const l = Math.hypot(x, y) || 1; I.mx = (x + y) / l * .7071; I.mz = (y - x) / l * .7071; if (this.finger) { const p = this.stage.ground(this.finger.x, this.finger.y), h = this.G.hero; if (Math.hypot(p.x - h.x, p.z - h.z) > .5) { const n = this.G.nav.free(p.x, p.z, 4); if (n) I.to = { x: n.x, z: n.z, t: 0 }; } } }
-  keys() { this.K = {}; const H = () => this.G.hero; addEventListener('keydown', (e) => { this.audio.start(); if (e.repeat || e.target.matches?.('input')) return; this.K[e.code] = true; if (this.inHall) { if (e.code === 'ArrowLeft') this.step(-1); if (e.code === 'ArrowRight') this.step(1); if (e.code === 'Enter') this.enter(); return; } if (e.code === 'Escape') return this.hud.what ? this.hud.close() : this.hud.open('options'); const P = { KeyI: 'bag', KeyB: 'bag', KeyK: 'skills', KeyN: 'tree', KeyT: 'tree', KeyM: 'map', KeyR: 'book', KeyO: 'options' }[e.code]; if (P) return this.hud.what === P ? this.hud.close() : this.hud.open(P); if (this.paused) return; const card = /^Digit([7890])$/.exec(e.code); if (card) return this.hud.key((+card[1] + 3) % 10); if (/^(Equal|NumpadAdd)$/.test(e.code)) return this.zoomBy(.86); if (/^(Minus|NumpadSubtract)$/.test(e.code)) return this.zoomBy(1.16); const n = /^Digit([1-6])$/.exec(e.code); if (n) this.hud.slotEls[n[1] - 1].dispatchEvent(new PointerEvent('pointerdown')); if (e.code === 'Space') { e.preventDefault(); if (!this.G.vigil.beatOf.tap()) this.G.input.cast = 'ult'; } if (e.code === 'KeyQ') this.G.input.cast = 'flask'; if (e.code === 'KeyP') { H().save.auto = !H().save.auto; this.hud.dirty(); } }); addEventListener('keyup', (e) => { this.K[e.code] = false; }); addEventListener('blur', () => { this.K = {}; this.finger = null; }); addEventListener('pagehide', () => this.keep()); }
+  keys() { this.K = {}; const H = () => this.G.hero; addEventListener('keydown', (e) => { if (!this.G.hero || this.going || this.entering || this.loading || this.recovering || this.failed || (!this.inHall && !this.played)) return; this.audio.start(); if (e.repeat || e.target.matches?.('input')) return; this.K[e.code] = true; if (this.inHall) { if (e.code === 'ArrowLeft') this.step(-1); if (e.code === 'ArrowRight') this.step(1); if (e.code === 'Enter') this.enter(); return; } if (e.code === 'Escape') return this.hud.what ? this.hud.close() : this.hud.open('options'); const P = { KeyI: 'bag', KeyB: 'bag', KeyK: 'skills', KeyN: 'tree', KeyT: 'tree', KeyM: 'map', KeyR: 'book', KeyO: 'options' }[e.code]; if (P) return this.hud.what === P ? this.hud.close() : this.hud.open(P); if (this.paused) return; const card = /^Digit([7890])$/.exec(e.code); if (card) return this.hud.key((+card[1] + 3) % 10); if (/^(Equal|NumpadAdd)$/.test(e.code)) return this.zoomBy(.86); if (/^(Minus|NumpadSubtract)$/.test(e.code)) return this.zoomBy(1.16); const n = /^Digit([1-6])$/.exec(e.code); if (n) this.hud.slotEls[n[1] - 1].dispatchEvent(new PointerEvent('pointerdown')); if (e.code === 'Space') { e.preventDefault(); if (!this.G.vigil.beatOf.tap()) this.G.input.cast = 'ult'; } if (e.code === 'KeyQ') this.G.input.cast = 'flask'; if (e.code === 'KeyP') { H().save.auto = !H().save.auto; this.hud.dirty(); } }); addEventListener('keyup', (e) => { this.K[e.code] = false; }); }
   /** Nearer (k < 1) or further: from the hero's face to half the hall. Kept for the next visit. */
   zoomBy(k) { const z = this.opts.zoom = clamp((this.opts.zoom || 1) * k, .22, 1.5); this.G.userZoom = z; this.G.zoomNow = .5; clearTimeout(this.zt); this.zt = setTimeout(() => this.keep(), 600); }
   touch(c) { let t0 = 0, moved = false; const F = this.F = new Map(), span = () => { const [a, b] = [...F.values()]; return Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)); }; let wide = 0;
     addEventListener('pointermove', (e) => { const f = F.get(e.pointerId); if (!f) return; f.x = e.clientX; f.y = e.clientY; if (F.size === 2 && wide) { const w = span(); this.zoomBy(wide / w); wide = w; } }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, (e) => { F.delete(e.pointerId); wide = 0; });
-    c.addEventListener('pointerdown', (e) => { this.audio.start(); if (this.paused || this.inHall) return; if (e.pointerType === 'touch') { F.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (F.size > 1) { wide = F.size === 2 ? span() : 0; this.finger = null; this.G.input.to = null; this.G.input.fire = false; this.G.vigil.drop(); return; } } if (this.G.town?.tap(e.clientX, e.clientY) || this.G.vigil.tap(e.clientX, e.clientY)) { this.finger = null; return; } this.finger = { x: e.clientX, y: e.clientY }; t0 = performance.now(); moved = false; const p = this.stage.ground(e.clientX, e.clientY, .8), u = this.G.nearest(this.G.hero, p.x, p.z, 1.1); if (u) { this.G.hero.tgt = u; this.G.hero.pick = 2; if (!this.G.hero.save.auto) { this.G.input.fire = true; this.finger = null; } } }); addEventListener('pointermove', (e) => { if (F.size > 1) return; if (e.buttons && !this.paused && !this.inHall && this.G.vigil.drag(e.clientX, e.clientY)) return; if (this.finger) { this.finger.x = e.clientX; this.finger.y = e.clientY; moved = true; } }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { this.G.vigil.drop(); this.finger = null; this.G.input.fire = false; if ((moved || performance.now() - t0 > 260) && this.G.input.to) this.G.input.to = null; }); c.addEventListener('wheel', (e) => { e.preventDefault(); if (this.paused || this.inHall) return; this.zoomBy(Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -160, 160) * (e.ctrlKey ? .010 : .0016))); }, { passive: false }); for (const k of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(k, (e) => e.preventDefault(), { passive: false }); c.addEventListener('contextmenu', (e) => e.preventDefault()); }
+    c.addEventListener('pointerdown', (e) => { if (!this.played || this.going || this.entering || this.loading || this.recovering || this.failed) return; this.audio.start(); if (this.paused || this.inHall) return; if (e.pointerType === 'touch') { F.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (F.size > 1) { wide = F.size === 2 ? span() : 0; this.finger = null; this.G.input.to = null; this.G.input.fire = false; this.G.vigil.drop(); return; } } if (this.G.town?.tap(e.clientX, e.clientY) || this.G.vigil.tap(e.clientX, e.clientY)) { this.finger = null; return; } this.finger = { x: e.clientX, y: e.clientY }; t0 = performance.now(); moved = false; const p = this.stage.ground(e.clientX, e.clientY, .8), u = this.G.nearest(this.G.hero, p.x, p.z, 1.1); if (u) { this.G.hero.tgt = u; this.G.hero.pick = 2; if (!this.G.hero.save.auto) { this.G.input.fire = true; this.finger = null; } } }); addEventListener('pointermove', (e) => { if (F.size > 1) return; if (e.buttons && !this.paused && !this.inHall && this.G.vigil.drag(e.clientX, e.clientY)) return; if (this.finger) { this.finger.x = e.clientX; this.finger.y = e.clientY; moved = true; } }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { this.G.vigil.drop(); this.finger = null; this.G.input.fire = false; if ((moved || performance.now() - t0 > 260) && this.G.input.to) this.G.input.to = null; }); c.addEventListener('wheel', (e) => { e.preventDefault(); if (this.paused || this.inHall) return; this.zoomBy(Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -160, 160) * (e.ctrlKey ? .010 : .0016))); }, { passive: false }); for (const k of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(k, (e) => e.preventDefault(), { passive: false }); c.addEventListener('contextmenu', (e) => e.preventDefault()); }
 }
 if ('serviceWorker' in navigator && (!/^(localhost|127\.|\[::1\])/.test(location.hostname) || Q.has('sw'))) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((e) => console.warn('nothing will be kept for the next visit', e)));
-const app = window.APP = new App(); app.start().catch((e) => { console.error(e); $('#boot span').textContent = 'The way in would not open. Reload the page to try again.'; window.FAILED = String(e.stack || e); });
+const app = window.APP = new App(); app.start().catch((e) => app.fail(e));

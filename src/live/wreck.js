@@ -63,7 +63,7 @@ export class Wreck {
   /** Cuts what this land will need, the nearest first, one after the other. */
   async fetch() { const B = this.G.build; while (this.want.length && this.G.build === B && this.live) { const i = this.want.findIndex((n) => B.models[n]); if (i < 0) { await new Promise((ok) => setTimeout(ok, 400)); continue; } const n = this.want.splice(i, 1)[0], P = saw(n, B.models[n], (f) => this.G.chores.push(f)); if (!P.C) await P.done; if (this.G.build !== B || !this.live) return; await new Promise((ok) => this.G.chores.push(() => { this.kind(n); ok(); })); } }
   kind(n) { let K = this.kinds.get(n); if (K) return K; const m = this.G.build?.models[n], P = DONE.get(n); if (!m || !P?.C) return null; K = new Kind(this, n, m, P.C); this.kinds.set(n, K); return K; }
-  clear() { this.live = false; this.purse.clear(); if (this.sight) this.G.stage.sight.jobs.delete(this.sight); this.sight = null; for (const K of this.kinds.values()) K.drop(); this.kinds.clear(); this.heaps.length = 0; this.used.fill(0); this.tris = 0; this.piles.clear(); this.all = []; this.want = []; this.row = 0; }
+  clear() { DONE.clear(); this.live = false; this.purse.clear(); if (this.sight) this.G.stage.sight.jobs.delete(this.sight); this.sight = null; for (const K of this.kinds.values()) K.drop(); this.kinds.clear(); this.heaps.length = 0; this.used.fill(0); this.tris = 0; this.piles.clear(); this.all = []; this.want = []; this.row = 0; }
   // ------------------------------------------------------------------------------------------- it breaks
   /** how: { x, z which way it is struck, k how hard (1 usual), at [x y z] where, by: 'tap' | 'hero' | 'foe' | 'blast' | 'fall' }. */
   go(p, how = {}) {

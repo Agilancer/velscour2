@@ -21,3 +21,4 @@ STUFFS = dict(
     share=((.128, .122, .118), 1, one, .50, .70), oldiron=((.160, .154, .148), 1, one, .52, .62),                          # the iron of the plough one of them has for an arm
     polecoat=(OWN + 'broadcloth_c.webp', .8, (.74, .60, .46), .76, 0), poletrousers=(OWN + 'broadcloth_c.webp', .7, (.50, .52, .55), .82, 0), sunfelt=(OWN + 'broadcloth_c.webp', .45, (.80, .69, .53), .88, 0), facesack=(OWN + 'linen_c.webp', .30, (.74, .64, .47), .94, 0), neckrag=(OWN + 'broadcloth_c.webp', .5, (.98, .17, .12), .88, 0), poleboot=(OWN + 'leather_c.webp', .5, (1.05, .95, .88), .60, 0),      # what the hired man was hung up in
     ears_dark=((.34, .245, .110), 1, one, .92, 0), dried=((.19, .020, .006), 1, one, .86, 0), wine=((.12, .012, .004), 1, one, .60, 0))
+from stuffs_barracks import STUFFS as BARRACKS; STUFFS.update(BARRACKS)          # the next land's, by the same door

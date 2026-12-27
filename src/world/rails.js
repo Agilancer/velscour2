@@ -15,12 +15,28 @@ const LIN = 'vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }', FAR = 1e6, B = [0, 
 // ------------------------------------------------------------------------------------------------ the picture book
 // Sixteen surfaces in one stack of pictures, so that a whole car is one draw call. [picture, what is made of it]; 12 to 15 are 7 (cliff), 9, 10 and 11 drawn out along the line, for when they rush.
 const BOOK = [['planks', 0], ['iron', 0], ['flags', 1], ['planks', 2], ['dirt', 3], ['marble', 0], ['mosaic', 0], ['cliff', 0], ['flags', 0], ['dirt', 0], ['grass', 0], ['ashlar', 0], ['cliff', 4], ['dirt', 4], ['grass', 4], ['ashlar', 4]];
-let book = null;
 /** One book is open at a time (some forty megabytes on the card): asked for another list of pictures, the old one is thrown away. */
 export async function bind(st, base, list = BOOK) {
-  if (book?.list === list) return book; if (book) { book.C.dispose(); book.N.dispose(); book.rt.forEach((t) => t.dispose()); book = null; } const BOOK = list, Q = st.Q, R = st.R, small = Q.tex < 1024, pics = {}, own = [];          // what the floor of the place has already fetched is not fetched again
+  if (st.book?.list === list) return st.book;
+  const make = (s) => {
+    const t = new THREE.WebGLArrayRenderTarget(s, s, list.length, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping });
+    t.texture.wrapS = t.texture.wrapT = THREE.RepeatWrapping; t.texture.anisotropy = st.Q.tex < 1024 ? 2 : 4;
+    return t;
+  };
+  const C = make(512), N = make(st.Q.tex < 1024 ? 256 : 512);
+  const book = st.book = { C: C.texture, N: N.texture, list, rt: [C, N],
+    restore: () => paintBook(st, base, list, C, N),
+    dispose() { C.dispose(); N.dispose(); if (st.book === this) st.book = null; }
+  };
+  await book.restore();
+  return book;
+}
+// Refill the same targets after a graphics reset. Materials keep their texture references.
+async function paintBook(st, base, list, C, N) {
+  const BOOK = list, R = st.R, pics = {}, own = [];          // what the floor of the place has already fetched is not fetched again
   await Promise.all([...new Set(BOOK.map((b) => b[0]))].map(async (k) => { pics[k] = await Promise.all(['c', 'n'].map((w) => { const u = `${base}assets/tex/${k}_${w}.webp`; return TEX.get(u) || texture(u, { max: 512, aniso: 1 }).then((t) => { own.push(t); return t; }); })); }));
-  const make = (s) => { const t = new THREE.WebGLArrayRenderTarget(s, s, BOOK.length, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: small ? 2 : 4 }); t.texture.wrapS = t.texture.wrapT = THREE.RepeatWrapping; t.texture.anisotropy = small ? 2 : 4; return t; }, C = make(512), N = make(small ? 256 : 512);
+  const free = () => { for (const t of own) { t.dispose(); t.image.close(); } };
+  if (st.lost || st.book?.C !== C.texture) { free(); return; }
   const mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: { tC: { value: null }, tN: { value: null }, tNoise: WORLD.tNoise, uHow: { value: 0 }, uOut: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: `precision highp float; uniform sampler2D tC, tN, tNoise; uniform float uHow, uOut; varying vec2 u;
     float n(vec2 p){ return texture2D(tNoise, p).r; }
     void main(){ vec4 c = texture2D(tC, u), k = texture2D(tN, u);
@@ -30,7 +46,7 @@ export async function bind(st, base, list = BOOK) {
       else if (uHow > 3.5) { vec4 s = vec4(0.), t = vec4(0.); for (int i = 0; i < 32; i++) { vec2 q = u + vec2((float(i) - 15.5) / 32. * .42, 0.); s += texture2D(tC, q); t += texture2D(tN, q); } c = s / 32.; k = t / 32.; c.rgb = mix(c.rgb, c.rgb * (.55 + .9 * c.a), .5); }
       gl_FragColor = uOut < .5 ? c : k; }` }), tri = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat), S = new THREE.Scene(), cam = new THREE.Camera(), was = R.getRenderTarget(); tri.frustumCulled = false; S.add(tri);
   for (const [o, T] of [[0, C], [1, N]]) { mat.uniforms.uOut.value = o; T.texture.mipmapsAutoUpdate = false; BOOK.forEach(([k, how], i) => { mat.uniforms.tC.value = pics[k][0]; mat.uniforms.tN.value = pics[k][1]; mat.uniforms.uHow.value = how; if (i === BOOK.length - 1) T.texture.mipmapsAutoUpdate = true; R.setRenderTarget(T, i); R.render(S, cam); }); }
-  R.setRenderTarget(was); tri.geometry.dispose(); mat.dispose(); for (const t of own) t.dispose(); return (book = { C: C.texture, N: N.texture, list, rt: [C, N] });
+  R.setRenderTarget(was); tri.geometry.dispose(); mat.dispose(); free();
 }
 
 // ------------------------------------------------------------------------------------------------ the lie of the land
@@ -154,7 +170,7 @@ export class Rails {
   }
   /** What grows and what was put there. */
   async country(base, low) {
-    const O = ONLY, off = O.gorge | O.tunnel | O.station, wild = off | O.lake | O.down | O.farm, R = (i, k) => { const s = Math.sin(i * 91.7 + k * 47.3) * 9871.13; return s - Math.floor(s); }, own = this.own, add = (g, mat, L, list, cast) => { const h = many(g, list), m = new THREE.Mesh(h, mat); m.frustumCulled = false; m.receiveShadow = true; if (cast) { m.castShadow = true; m.customDepthMaterial = shadowOf({ ...own, uL: { value: L } }, 'x'); } this.S.add(m); this.junk.push(h); return m; }; this.add = add;
+    const O = ONLY, off = O.gorge | O.tunnel | O.station, wild = off | O.lake | O.down | O.farm, R = (i, k) => { const s = Math.sin(i * 91.7 + k * 47.3) * 9871.13; return s - Math.floor(s); }, own = this.own, add = (g, mat, L, list, cast) => { const h = many(g, list), m = new THREE.Mesh(h, mat); m.frustumCulled = false; m.receiveShadow = true; if (cast) { m.castShadow = true; m.customDepthMaterial = shadowOf({ ...own, uL: { value: L } }, 'x'); this.mats.push(m.customDepthMaterial); } this.S.add(m); this.junk.push(h); return m; }; this.add = add;
     const field = (n, L, z0, z1, s0, s1, mask, seed) => range(n).map((i) => [[(i + R(i, seed) * .8) / n * L, 0, z0 + (z1 - z0) * R(i, seed + 1), 0], [s0 + (s1 - s0) * R(i, seed + 2), .35, R(i, seed + 3) * 7, mask]]);
     const K = low > 0 ? .7 : 1, N = (n) => Math.round(n * K), plan = { h_dead_tree: [[...field(N(12), 192, -10, -21, .9, 1.5, wild | O.cut, 1)], 192, 1], h_pine: [[...field(N(15), 192, -11.5, -24, .9, 1.45, wild | O.cut, 2)], 192, 0], h_thorn_bush: [[...field(N(9), 128, -8.6, -12, .9, 1.5, wild, 3), ...field(N(12), 128, 9.4, 15, .8, 1.3, wild, 4)], 128, 0], p_rock_a: [[...field(N(12), 96, 8.6, 15, .7, 1.6, wild, 5), ...field(N(8), 96, -8.4, -13, .8, 2.0, wild, 6)], 96, 0], p_tuft_a: [[...field(N(46), 96, 7.6, 14, 1.0, 1.9, wild, 7), ...field(N(24), 96, -7.8, -13, 1.0, 2, wild, 8)], 96, 0], p_crag_a: [[...field(N(5), 160, -11, -16, 1.0, 1.7, off | O.lake | O.farm | O.down, 9)], 160, 0] };
     await Promise.all(Object.entries(plan).map(async ([n, [list, L, cast]]) => { const m = await loadGLB(`${base}assets/models/${n}.glb`, { maxTex: 512, aniso: 1, crease: 2 }).catch(() => null); if (!m) return; const T = m.tex, lod = m.extras.lods?.[2] || m.extras.lods?.[1] || [0, m.geo.index.count], g = new THREE.BufferGeometry(); for (const k in m.geo.attributes) g.setAttribute(k, m.geo.attributes[k]); g.setIndex(m.geo.index); g.setDrawRange(lod[0], lod[1]);
@@ -164,7 +180,7 @@ export class Rails {
   }
   /** The engine itself: the wall with the face the fire is fed through, and before it (out in the dark, going first) the boiler. */
   async front(base, low) {
-    const get = async (n, k) => { const m = await loadGLB(`${base}assets/models/${n}.glb`, { maxTex: this.st.Q.tex < 1024 ? 512 : 0, aniso: 4, crease: 2 }).catch(() => null); if (!m) return null; const lod = m.extras.lods?.[k] || [0, m.geo.index.count], g = new THREE.BufferGeometry(); for (const q in m.geo.attributes) g.setAttribute(q, m.geo.attributes[q]); g.setIndex(m.geo.index); g.setDrawRange(lod[0], lod[1]); return [g, m.tex, !!m.geo.attributes.ao]; }, add = (q, o, at, turn, size) => { if (!q) return; const [g, T, ao] = q, m = new THREE.Mesh(g, surface(new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, metalness: 1, roughness: 1 }), { ao, gore: true, ...o })); m.position.set(...at); m.rotation.y = turn; m.scale.set(...size); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; this.S.add(m); this.mats.push(m.material); return m; };
+    const get = async (n, k) => { const m = await loadGLB(`${base}assets/models/${n}.glb`, { maxTex: this.st.Q.tex < 1024 ? 512 : 0, aniso: 4, crease: 2 }).catch(() => null); if (!m) return null; const lod = m.extras.lods?.[k] || [0, m.geo.index.count], g = new THREE.BufferGeometry(); for (const q in m.geo.attributes) g.setAttribute(q, m.geo.attributes[q]); g.setIndex(m.geo.index); g.setDrawRange(lod[0], lod[1]); this.junk.push(g); return [g, m.tex, !!m.geo.attributes.ao]; }, add = (q, o, at, turn, size) => { if (!q) return; const [g, T, ao] = q, m = new THREE.Mesh(g, surface(new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, metalness: 1, roughness: 1 }), { ao, gore: true, ...o })); m.position.set(...at); m.rotation.y = turn; m.scale.set(...size); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; this.S.add(m); this.mats.push(m.material); return m; };
     const [F, H] = await Promise.all([get('x_furnace_face', low ? 1 : 0), get('x_boiler', 1)]); this.door = { value: 1 };
     this.face = add(F, { key: 'furnace', uniforms: { uDoor: this.door }, head: 'uniform float uDoor;', emissive: `{ vec3 q = diffuseColor.rgb; float z = abs(vW.z - ${AXIS.toFixed(1)}), mouth = smoothstep(2.6, 2.1, z) * smoothstep(5.1, 4.6, vW.y), h = min(q.r, q.g * 3.) - q.b * .7, f = n1(vec2(vW.z * .16, vW.y * .10 - uTime * .55)) * .8 + n1(vec2(vW.z * .37 + .3, vW.y * .21 - uTime * .9)) * .5; totalEmissiveRadiance += vec3(3.2, .95, .16) * smoothstep(.10, .42, h) * mouth * (.35 + 1.5 * f * f) * uDoor; float eye = smoothstep(.55, .85, min(q.r, q.g)) * smoothstep(1.9, 1.5, abs(z - 1.05)) * smoothstep(4.6, 5., vW.y) * smoothstep(6.6, 6.2, vW.y); totalEmissiveRadiance += q * vec3(3.4, 1.5, .4) * eye * uDoor; }` }, [FRONT - 1.15, -.1, AXIS], Math.PI / 2, [1.42, 1.22, 1.25]);
     this.boiler = add(H, { key: 'boiler' }, [FRONT - 14.6, -2.05, AXIS], 0, [.86, 1.0, 1.55]);
@@ -173,7 +189,7 @@ export class Rails {
   async farm(base, low) {
     const own = this.own; this.farms = (await Promise.all([['house_stables', 0, -17.5, .35, 1.0], ['house_cottage_b', 15, -14.2, -.5, 1.25], ['house_chapel', 34, -20, .2, .9]].map(async ([n, x, z, a, s]) => { const m = await loadGLB(`${base}assets/models/${n}.glb`, { maxTex: 512, aniso: 1, crease: 2 }).catch(() => null); if (!m) return null; const T = m.tex, lod = m.extras.lods?.[low ? 2 : 1], g = new THREE.BufferGeometry(); for (const q in m.geo.attributes) g.setAttribute(q, m.geo.attributes[q]); g.setIndex(m.geo.index); g.setDrawRange(lod[0], lod[1]); const tall = m.extras.box[1][1] * s;
       const o = new THREE.Mesh(g, surface(new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, metalness: 1, roughness: 1 }), { key: 'farm', ao: !!m.geo.attributes.ao, uniforms: { ...own, uTall: { value: tall } }, head: 'uniform float uRun, uTall;', map: `#include <map_fragment>\n { float y = (vW.y + 2.6) / uTall, k = n1(vec2(uRun - vW.x, vW.z) * .09 + vW.y * .05); diffuseColor.rgb *= mix(1., .07, smoothstep(.15, .75, y + (k - .5) * .9)); }`, emissive: `{ float y = (vW.y + 2.6) / uTall, P = uRun - vW.x, k = n1(vec2(P, vW.z) * .21 + vW.y * .13), f = n1(vec2(P * .11 + vW.z * .1, vW.y * .09 - uTime * .35)); totalEmissiveRadiance += vec3(4.2, 1.15, .17) * smoothstep(.50, .74, f * .8 + k * .35) * smoothstep(.12, .6, y) * 1.1 + vec3(1.6, .35, .04) * smoothstep(.66, .8, k) * f; }` }));
-      o.visible = false; o.at = FAR; o.off = x; o.tall = tall; o.rotation.y = a; o.scale.setScalar(s); o.position.set(0, -2.62, AXIS + z); this.S.add(o); this.mats.push(o.material); this.moving.push(o); return o; }))).filter(Boolean);
+      o.visible = false; o.at = FAR; o.off = x; o.tall = tall; o.rotation.y = a; o.scale.setScalar(s); o.position.set(0, -2.62, AXIS + z); this.S.add(o); this.junk.push(g); this.mats.push(o.material); this.moving.push(o); return o; }))).filter(Boolean);
   }
   /** One of each: the mouths of the tunnel, the gantry with its arms, the halt. Whoever plays the ride (live/train.js) says where along the line they stand. */
   scenes(G) { const one = (S, cast) => { const g = geometry(S), m = new THREE.Mesh(g, G); m.castShadow = !!cast; m.receiveShadow = true; m.visible = false; m.position.z = AXIS; this.S.add(m); this.junk.push(g); m.at = FAR; this.moving.push(m); return m; }; this.mouths = [one(portal()), one(portal())]; this.gantry = one(gantry()); const ag = one(arm()); this.arms = [ag, ...range(1).map(() => { const m = new THREE.Mesh(ag.geometry, G); m.visible = false; m.at = FAR; m.position.z = AXIS; this.S.add(m); this.moving.push(m); return m; })]; this.halt = one(halt()); this.slip = { value: new THREE.Vector2() }; this.halt.material = joinery(this.bk, { ...this.own, uDrift: this.slip }, { go: 'go', two: true, drift: true }); this.mats.push(this.halt.material); }
@@ -189,5 +205,5 @@ export class Rails {
   }
   /** Which place of the line passes under x now. */
   at(x) { return this.run - x; }
-  dispose() { this.S.removeFromParent(); for (const j of this.junk) j.dispose(); for (const m of this.mats) m.dispose(); this.lamps?.dispose(); this.kegs?.dispose(); this.junk.length = 0; }
+  dispose() { this.bk?.dispose(); this.S.removeFromParent(); for (const j of this.junk) j.dispose(); for (const m of this.mats) m.dispose(); this.lamps?.dispose(); this.kegs?.dispose(); this.wheels?.dispose(); this.junk.length = 0; }
 }

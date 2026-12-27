@@ -71,7 +71,7 @@ The game's bodies without a browser: node builds a whole hero, skeleton, weapons
 
 ```text
 The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
-  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed straight out of the one before it in the list, without a rest] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
@@ -515,6 +515,13 @@ Is any elbow wrung to a thread? Between upper arm and forearm the skin bears a t
   node tools/tests/elbows.mjs [heroes] [v=1: the worst of each]        a movement fails when an elbow stands beyond 110 degrees for longer than .15 s
 ```
 
+### `tools/tests/engine.mjs`
+
+```text
+Fast checks for combat buffer writes, burst caps, stale loads and storage failures.
+  node tools/tests/engine.mjs
+```
+
 ### `tools/tests/faces.mjs`
 
 ```text
@@ -649,6 +656,13 @@ Stills of the train, car by car or beat by beat: node tools/tests/look.js out=v 
 ```text
 Every skill of a class, and its two signs (what is worn, the signature, the great stroke), cast in the real game, without drawing: no look may throw, none may leave anything behind, none may cost too much.
   node tools/tests/looks.js paladin [vampire ...] [--probe: a stand-in look for every skill, to test the caster itself]
+```
+
+### `tools/tests/mobile.js`
+
+```text
+Mobile WebGL and memory regressions. node tools/tests/mobile.js [low|mid|high] [area]
+"route" in place of an area measures the same five full loads without the context tests.
 ```
 
 ### `tools/tests/motion.mjs`
@@ -1572,7 +1586,7 @@ Monsters from the sister game, made over until they are ours: another build (lon
 A recipe: f (their model), h (metres), and as needed
 build ({bone: thick or (thick, long)}: every bone's own share; `arm fore hand thigh shin foot clav` mean both sides), lean ({bone: (x, y, z) metres}: moves a joint and what hangs on it)
 add ([(model, bone, (x, y, z) from the joint in metres (or 'grip': held in that hand), turn in degrees, size in metres of its longest side, share of its triangles or None, (from, to) which part of its height or None)]): kitbash. A model without a slash is one of ours, else a path under SISTERS
-hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; look: how light the 2nd, 10th, 50th, 90th and 98th hundredth of its paint come out, 0 to 1; cloud: how strong the big blotches are (.30, cloth .10); blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
+hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; look: how light the 2nd, 10th, 50th, 90th and 98th hundredth of its paint come out, 0 to 1; cloud: how strong the big blotches are (.30, cloth .10); blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, hoar, ash, ember, wax, dust, spore, web, mud, flour) and how much of it; with flour: dryfeet (up to what height none lies, in body measures), mire (0..1, mud on the feet), bare ([x, y, z, x2, y2, z2, r, much]: where none stays); glow ((r, g, b), from, strength): what is that bright and that coloured burns
 ```
 
 ### `tools/borrow/ours.py`
@@ -1926,25 +1940,62 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 
 ## Elsewhere
 
+- `tools/blend/altar.py`
+- `tools/blend/altarbeasts.py`
+- `tools/blend/altarfloors.py`
+- `tools/blend/altarfolk.py`
+- `tools/blend/altarhides.py`
+- `tools/blend/altarlord.py`
+- `tools/blend/altarrooms.py`
+- `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
+- `tools/blend/barr_ground.py`
+- `tools/blend/barr_mounts.py`
+- `tools/blend/barr_rank.py`
+- `tools/blend/barr_staff.py`
+- `tools/blend/barr_things.py`
+- `tools/blend/barr_trades.py`
+- `tools/blend/barr_trumpeter.py`
+- `tools/blend/barr_wear.py`
+- `tools/blend/barracks.py`
+- `tools/blend/bellfounders_yard.py`
+- `tools/blend/bellfounders_yard_folk.py`
+- `tools/blend/bellgrounds.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
 - `tools/blend/crow_heaps.py`
 - `tools/blend/crow_wedding.py`
 - `tools/blend/crowfield.py`
+- `tools/blend/drownmill.py`
+- `tools/blend/drownmill_beasts.py`
+- `tools/blend/drownmill_folk.py`
 - `tools/blend/ears.py`
 - `tools/blend/far.py`
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
 - `tools/blend/folk.py`
+- `tools/blend/hanging.py`
+- `tools/blend/hanging_beasts.py`
+- `tools/blend/hanging_folk.py`
+- `tools/blend/hanging_great.py`
+- `tools/blend/hanging_sexton.py`
 - `tools/blend/hides.py`
+- `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
+- `tools/blend/millfloor.py`
+- `tools/blend/ossuary_ground.py`
 - `tools/blend/run.py`
+- `tools/blend/sealed_sanctuary.py`
+- `tools/blend/sealed_sanctuary_folk.py`
+- `tools/blend/stuffs_altar.py`
+- `tools/blend/stuffs_barracks.py`
 - `tools/blend/stuffs_crowfield.py`
+- `tools/blend/stuffs_ossuary.py`
+- `tools/blend/stuffs_sealed.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/wear.py`

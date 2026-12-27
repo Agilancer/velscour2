@@ -178,5 +178,5 @@ export class Yard {
   /** Built when it is wanted, kept as long as the flight lasts. */
   boat(kind) { const g = new THREE.Group(), m = this.mesh(this.shape(kind, (S) => { FLEET[kind](S); return S.lit(.95); }), this.other, { on: g, cast: false }); g.userData.m = m; this.S.add(g); return g; }
   flag() { if (!this.flagg) { this.flagg = new THREE.Group(); const g = geometry(flagship(this.A.seed)); this.junk.push(g); this.flagg.add(this.flagm = new THREE.Mesh(g, this.other)); this.flagm.frustumCulled = false; this.S.add(this.flagg); this.flagg.visible = false; } return this.flagg; }
-  dispose() { this.st.S.remove(this.S); for (const j of this.junk) j.dispose(); for (const m of this.mats) m.dispose(); }
+  dispose() { this.bk?.dispose(); this.st.S.remove(this.S); for (const j of this.junk) j.dispose(); for (const m of this.mats) m.dispose(); }
 }

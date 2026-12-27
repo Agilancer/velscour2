@@ -953,7 +953,16 @@ The way in, as a player meets it: the title while loading, the tap, the hall. no
 ```text
 Herrington Hollow, tried the way a player would: every panel opened and used at levels 1, 40 and 100, then a visit nobody steers, from the gate to the portal.
 Before that its walls: water is poured into the square, and none of it may get out except by the road.
-  node tools/tests/town.js [levels=1,40,100] [class=paladin] [size=390x844]
+With area=<town> the same for any other town (lands/quicktown.js): its own keepers, its own people, and what shuts it is the end of its ground.
+  node tools/tests/town.js [area=herrington_hollow] [levels=1,40,100] [class=paladin] [size=390x844]
+```
+
+### `tools/tests/towns.mjs`
+
+```text
+Towns out of words (lands/quicktown.js), without a picture: every plan with every dial at its ends, and every town that is in the game, over several seeds.
+  node tools/tests/towns.mjs [name of a plan or a town] [draw=1]
+Asked of each: is it shut all round? can everybody be reached, and every keeper within 25 s at a walk? does one pass the great thing? does any house stand between the eye and whoever keeps it? does every keeper have a house? is it like no other plan?
 ```
 
 ### `tools/tests/tree.mjs`
@@ -1007,7 +1016,8 @@ Is there a wall wherever a wall should be? Builds many areas of every land witho
   2. every tall wall ends in a post, so that no two walls ever meet in an open corner
   3. the low walls are really there: looked for in the mesh itself, every quarter of a metre along, never lower than a shin
   4. nobody can walk through one, and every model that is named exists
-  node tools/tests/walls.mjs [seeds=12]
+  5. a deck, a railway car, a gangplank (src/world/hull.js) has no tiles for its edge but an outline: that is walked round in the same way
+  node tools/tests/walls.mjs [seeds=12]      TRIAL=1: only the trial lands of tools/trial
 ```
 
 ### `tools/tests/webs.mjs`
@@ -2081,6 +2091,8 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
+- `tools/blend/bake.py`
+- `tools/blend/bake.py`
 - `tools/blend/barr_ground.py`
 - `tools/blend/barr_mounts.py`
 - `tools/blend/barr_rank.py`
@@ -2093,6 +2105,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellfounders_yard.py`
 - `tools/blend/bellfounders_yard_folk.py`
 - `tools/blend/bellgrounds.py`
+- `tools/blend/black_wood.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
@@ -2122,9 +2135,16 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
 - `tools/blend/quickground.py`
+- `tools/blend/quickhouse.py`
+- `tools/blend/quickparts.py`
+- `tools/blend/quickplace.py`
+- `tools/blend/quicksmall.py`
+- `tools/blend/quickthing.py`
+- `tools/blend/quickwalls.py`
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
+- `tools/blend/stiltwick.py`
 - `tools/blend/stuffs_altar.py`
 - `tools/blend/stuffs_barracks.py`
 - `tools/blend/stuffs_crowfield.py`
@@ -2138,3 +2158,5 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/rig/hold.py`
 - `tools/rig/mannequin.py`
 - `tools/rig/rerig.py`
+- `tools/trial/lands.js`
+- `tools/trial/places.js`

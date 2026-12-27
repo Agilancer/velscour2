@@ -1,6 +1,6 @@
 // The lands that are not fetched before somebody goes there. Two hundred and more are to come, and a phone should not carry the code of all of them before the first step.
 // Each has a folder: index.js says what there is, kit.js the ground and the rooms (world/lands.js says how), foes.js who lives there (data/vale.js), motion.js how they move (anim/vale.js), deeds.js what
-// their great blows do (game/vale.js), only.js what happens nowhere else, voices.js how they sound. index.js may bring its own `song` (as in data/places.js, with any lead and drone of audio/leads.js) and its own `sounds`. bring() lays all of it beside what the game knows already; the second time it does nothing.
+// their great blows do (game/vale.js), only.js what happens nowhere else, voices.js how they sound. index.js may bring its own `song` (as in data/places.js, with any lead and drone of audio/leads.js) and its own `sounds`. A town has no kit and no foes: it says `lay`, how it is laid out, and its people come with that (quicktown.js). bring() lays all of it beside what the game knows already; the second time it does nothing.
 import { FOES } from '../data/foes.js';
 import { BRITTLE, LITTER, L } from '../data/brittle.js';
 import { KITS } from '../world/kits.js';
@@ -21,11 +21,13 @@ export const LATER = {
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
   charcoal_camp: () => import('./charcoal_camp/index.js'),
+  stiltwick: () => import('./stiltwick/index.js'),
+  black_wood: () => import('./black_wood/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */
 export const bring = (kit) => (LATER[kit] ? here[kit] ||= LATER[kit]().then(({ land: A }) => {
-  Object.assign(FOES, A.foes); KITS[kit] = A.kit(LAMPS); MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); LITTER[kit] = L(A.litter); learn(A); learnDeeds(A.deeds); needs(A.foes); teach(A.voices); if (A.sounds) instruments(A.sounds); if (A.song) for (const k in PLACES) if (PLACES[k].kit === kit) PLACES[k].song ||= A.song; return A;
+  Object.assign(FOES, A.foes); if (A.kit) KITS[kit] = A.kit(LAMPS); MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); if (A.litter) LITTER[kit] = L(A.litter); if (A.own) learn(A); if (A.deeds) learnDeeds(A.deeds); if (A.foes) needs(A.foes); if (A.voices) teach(A.voices); if (A.sounds) instruments(A.sounds); if (A.song) for (const k in PLACES) if (PLACES[k].kit === kit) PLACES[k].song ||= A.song; return A;
 }).catch((e) => { delete here[kit]; throw e; }) : Promise.resolve(null));
 /** Every one of them: for the tests and the viewers. */
 export const all = () => Promise.all(Object.keys(LATER).map(bring));

@@ -15,8 +15,8 @@ BLACK, GORE_, DRY_, SOIL_ = (.006, .006, .010), (.15, .016, .012), (.075, .016, 
 HEMP, DARKROPE, BLUE, OAKW, PALEOAK = 'rope#a08c66', 'rope#6a5a42', '#38485c', 'beam#4e443a', 'beam#7c705c'
 
 # ------------------------------------------------------------------------------------------------ what lies on the ground
-ground('oak_a', 'grass', '#1b2028 #55585e #b2a688 #7c8ca4', long=24, tufts=.8, bare=.16, flowers=.10, lie=1, across=3.4)
-ground('oak_b', 'mud', '#262e3a #4c5666 #20303f #8a7c60', tracks=.9, puddles=.22, stones=.16, slick=.35, ruts=.8, across=3.6)
+ground('oak_a', 'grass', '#14181e #40424a #857c66 #5d697b', long=12, tufts=.9, bare=.24, flowers=.06, lie=1, wind=1, many=2.4, across=3.4)
+ground('oak_b', 'mud', '#1f1c1b #473d34 #1c2631 #6e6048', tracks=1, puddles=.10, stones=.22, slick=.2, ruts=.7, across=3.6)
 def woven(c, h, E):
     """Hurdles of split willow, thrown down in the mud: the condemned came up the hill lying on these."""
     S_ = c.shape[0]; y, x = np.mgrid[0:S_, 0:S_].astype(np.float32); n1, n2 = E.n(2, 40), E.n(20, 200); q = S_ // 2; out, hh = c.copy() * .42, h * .15

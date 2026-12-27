@@ -1,13 +1,19 @@
-// The Gallows Oak as a place: a bare hill under combed hemp, ruts of blue mud, and the hurdles on which they were drawn up it. No trees: gibbets, and ropes that come down from where nobody sees. At the top the tree itself, which is the land's lord (only.js keeps it standing there from the beginning).
-import { kit } from '../quickkit.js';
+// The Gallows Oak as a place: a bare hill under combed hemp, bare trodden earth, and the hurdles on which they were drawn up it. No trees: gibbets, and ropes that come down from where nobody sees. At the top the tree itself, which is the land's lord (only.js keeps it standing there from the beginning).
+import { kit } from '../quickkit.js'; import { roadAt } from '../../world/gen.js';
 /** Ropes out of the dark: here, there, one more than last time. */
 const ropes = (...P) => (o, A, W) => { P.forEach(([u, v], i) => W.put(i % 3 === 1 ? 'v_oak_ropeb' : 'v_oak_rope', u, v, { solid: 0, r: .3, force: true, loose: 3 })); };
 const all = (...F) => (o, A, W) => F.forEach((f) => f(o, A, W));
 const GIBBETS = 'v_oak_post_a:3 v_oak_post_b:2 v_oak_post_c:2.4';
 export const THRONE = 5.0;
+const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+/** Bare trodden earth: where everybody was led up, in the middle of every room, all over the hemp field, and round the tree, where nothing grows. n: a cloud, D: how far the edge is. The game hands `earth` the whole area and not, as it does `inlay`, how far the way is: so that is measured here. */
+const trodden = (rm, X, Z, n, D, A) => {
+  const R = roadAt(A, X + (n - .5) * 3, Z + (n - .5) * 3), way = (1 - smooth(1.3, 2.5, R + (n - .5) * 1.8)) * smooth(.10, .26, n + .05); if (!rm) return way; if (rm.kind === 'hemp') return smooth(.5, 1.7, D + (n - .5) * 1.6);
+  const lord = rm.role === 'boss', d = lord ? Math.hypot(X - rm.cx + THRONE, Z - rm.cz + THRONE) : Math.hypot(X - rm.cx, Z - rm.cz), r = lord ? 5.4 : 2.5; return Math.max(way, 1 - smooth(r, r + 1.7, d + (n - .5) * 2.6));
+};
 export const oak = kit({
   name: 'gallows_oak', country: 'open', floors: 'oak_a oak_b oak_c', across: [3.4, 3.6, 2.8], bright: 1.56, mote: '#d8c79a',
-  brick: 'oak_c', railBright: 1.1, inlay: 'runner .75', earth: 'paths .9 + patches .5', water: .1,
+  brick: 'oak_c', railBright: 1.1, inlay: 'runner .75', earth: trodden, water: .1,
   low: 'v_oak_low', trees: 'v_oak_post_a:2 v_oak_post_b:1.2 v_oak_post_c:1.6 v_oak_root:1.5 v_oak_rope:4 v_oak_ropeb:2.4', weeds: 'v_oak_weed', small: 'v_oak_stook:2.4 v_oak_coffin:1.2 v_oak_basket v_oak_coil:2 v_oak_shoes:2.4',
   lamps: { stand: ['v_oak_lamp_a', 2.35, '#ffc070', { p: 15, r: 6.2, flick: .25, halo: .4 }], floor: ['v_oak_lamp_b', .75, '#ffc070', { p: 9, r: 4.6, flick: .25 }], as: 'CANDLE' },
   sizes: { v_oak_post_a: 1.1, v_oak_post_b: 1.1, v_oak_post_c: 1.2, v_oak_root: 1.9, v_oak_gate: 2.8, v_oak_triple: 2.7, v_oak_walk: 2.6, v_oak_stool: 2.5, v_oak_boots: 1.6, v_oak_low: 1.1, v_oak_weed: .4, v_oak_rope: .3, v_oak_ropeb: .3 },

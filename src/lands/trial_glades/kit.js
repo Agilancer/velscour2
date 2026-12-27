@@ -40,6 +40,6 @@ export const trials = kit({
     between: ['avenue', { of: TREES, tall: true, end: 'v_trial_low', floor: 'inlay' }],
     silence: ['grove', { of: TREES, low: 'v_trial_bells', many: 6, end: 'v_trial_low' }],
   },
-  packs: 'v_trial_wolf 3-4; v_trial_wicker 3-4; v_trial_rider 2-3; v_trial_wolf 2-3 + v_trial_walker 1; v_trial_scale 1 + v_trial_wicker 2-3; v_trial_rider 2-3 + v_trial_scale 1; v_trial_walker 1 + v_trial_rider 2; v_trial_wolf 3 + v_trial_rider 1',
+  packs: 'v_trial_wolf 3; v_trial_wicker 2-3; v_trial_rider 2-3; v_trial_wolf 2-3 + v_trial_walker 1; v_trial_scale 1 + v_trial_wicker 2; v_trial_rider 2-3 + v_trial_scale 1; v_trial_walker 1 + v_trial_rider 2; v_trial_wolf 2 + v_trial_rider 1',
   more: { tops: [4.2, 6.6], stair: 'v_trial_stair', heights: { stairs: 'rough', stone: 'trial_c', ledge: 'rock', climb: .9, most: 2, stage: .7, swell: .5, ramp: .12 } },
 });

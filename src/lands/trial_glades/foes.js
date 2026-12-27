@@ -14,11 +14,11 @@ export const DEEDS = acts({
 });
 export const FOES = foes({
   v_trial_wolf: { name: 'Moon Wolf', role: 'runner', blow: .8, acts: ['trial_fang'], voice: 'trial_wolf', glow: ['light', .7], r: .5 },
-  v_trial_walker: { name: 'Walking Druid Stone', role: 'heavy', blow: .85, acts: ['trial_count'], voice: 'trial_walker', glow: ['holy', .9], r: .85, blood: .2, pace: .85 },
-  v_trial_wicker: { name: 'Withy Man', role: 'bruiser', blow: .75, acts: ['trial_clasp'], voice: 'trial_wicker', glow: ['poison', .6], life: .8 },
+  v_trial_walker: { name: 'Walking Druid Stone', role: 'heavy', life: .6, blow: .85, acts: ['trial_count'], voice: 'trial_walker', glow: ['holy', .9], r: .85, blood: .2, pace: .85 },
+  v_trial_wicker: { name: 'Withy Man', role: 'bruiser', blow: .62, acts: ['trial_clasp'], voice: 'trial_wicker', glow: ['poison', .6], life: .8 },
   v_trial_rider: { name: 'Fey Rider', role: 'runner', blow: .8, acts: ['trial_hoofs'], voice: 'trial_rider', glow: ['shadow', .7], r: .5, life: .9 },
   v_trial_scale: { name: 'The Weigher', role: 'caster', blow: .85, acts: ['trial_weigh'], voice: 'trial_scale', glow: ['light', .5], tall: 1.0 },
-  v_trial_alpha: { name: 'The Moon-Eyed Alpha', title: 'There is no moon in the sky tonight. Look into its face', role: 'guardian', acts: ['trial_gaze', 'trial_drop', 'trial_howl', 'trial_eclipse'], stages: [0, 0, 1, 2], tall: 1.0, r: 1.35, voice: 'trial_alpha', glow: ['light', 1.0], stands: 62 },
+  v_trial_alpha: { name: 'The Moon-Eyed Alpha', title: 'There is no moon in the sky tonight. Look into its face', role: 'guardian', acts: ['trial_gaze', 'trial_drop', 'trial_howl', 'trial_eclipse'], stages: [0, 0, 1, 2], tall: 1.0, r: 1.35, voice: 'trial_alpha', glow: ['light', 1.0], stands: 50 },
 }, DEEDS);
 // ---- its own two: it looks along the ground from one side to the other; it sits up and sings
 const HER = {

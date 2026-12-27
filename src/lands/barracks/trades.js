@@ -11,8 +11,12 @@ const BENT = [['spine', 7], ['chest', 11]];
 function board(r) {
   const { lq, wq, par, id } = r; for (const [n, m] of BENT) { const j = id[n]; if (j === undefined) continue; const w = lq[j * 4 + 3], c = Math.min(1, Math.abs(w)), g = 2 * Math.acos(c) * 180 / Math.PI; if (g <= m) continue; const to = (m + m * .4 * (1 - Math.exp(-(g - m) / (m * 1.2)))) * Math.PI / 360, k = Math.sin(to) / Math.sqrt(1 - c * c) * Math.sign(w || 1); for (let q = 0; q < 3; q++) lq[j * 4 + q] *= k; lq[j * 4 + 3] = Math.cos(to); qMul(wq, j * 4, wq, par[j] * 4, lq, j * 4); r.follow(j); }
 }
+/** Struck: neither of the two can bend, so both of them go: the whole of it is thrown the way the blow went, and four boots look for the floor under it. at: [aside, down, ahead]; tip: how the hips lean; far: which foot catches it, and where. */
+const O = [0, 0, 0], times = (v, k) => v.map((x) => x * k), reels = (at, tip, foot, far, arm, bare) => ({ dur: .66, ev: [], own: true, out: .16, fade: .05, soon: { aL: .24, aR: .24, fL: .24, fR: .24, hL: .24, hR: .24, kL: .34, kR: .34 },
+  more: { root: [[0, O], [.11, at, 'o'], [.22, times(at, .90)], [.44, times(at, .34)], [.58, times(at, -.10)], [.66, O]], hips: [[0, O], [.12, tip, 'o'], [.24, times(tip, .80)], [.44, times(tip, .20)], [.57, times(tip, -.14)], [.66, O]], head: [[0, O], [.06, times(bare, -.8), 'o'], [.17, bare], [.38, times(bare, .3)], [.66, O]], chest: [[0, O], [.12, times(tip, .35), 'o'], [.40, times(tip, .10)], [.66, O]] },
+  keys: [[.10, { [foot]: [far[0], .14, far[2] * .5], ...arm }, 'o'], [.20, { [foot]: far }]] });
 /** He behind answers whatever happens to the one in front, a moment later and further. */
-const both = (n, k) => (W) => ({ ...W[n], more: { ...W[n].more, bhead: [[0, [0, 0, 0]], [.07, [16 * k, 0, 0], 'o'], [.20, [-26 * k, 14, 12]], [.40, [-10 * k, 5, 4]], [.56, [0, 0, 0]]], barmL: [[0, [0, 0, 0]], [.13, [-34 * k, -20, -22], 'o'], [.34, [-14 * k, -8, -8]], [.56, [0, 0, 0]]], barmR: [[0, [0, 0, 0]], [.16, [-24 * k, 24, 20], 'o'], [.38, [-8 * k, 8, 6]], [.56, [0, 0, 0]]] } });
+const both = (W, k) => ({ ...W, more: { ...W.more, bhead: [[0, [0, 0, 0]], [.07, [16 * k, 0, 0], 'o'], [.20, [-26 * k, 14, 12]], [.40, [-10 * k, 5, 4]], [.56, [0, 0, 0]]], barmL: [[0, [0, 0, 0]], [.13, [-34 * k, -20, -22], 'o'], [.34, [-14 * k, -8, -8]], [.56, [0, 0, 0]]], barmR: [[0, [0, 0, 0]], [.16, [-24 * k, 24, 20], 'o'], [.38, [-8 * k, 8, 6]], [.56, [0, 0, 0]]] } });
 export const TRADES = {
   foes: {
     welded_bullies: foe('Welded Bullies', 210, 22, .82, 1.9, 46, 'barrpair', { heavy: 1.5, blood: 1.7 }, [strike('turn', 0, 3.1, 6.5, 'barrturn', { r: 3.1, far: 3.7, gap: .78 }), blow('atk', 3.0, 120, 2.2, { knock: 5 })]),
@@ -23,13 +27,13 @@ export const TRADES = {
     field_surgeon: [G(1.0, 3.2, { bob: .7, weave: 0, twist: .3 }), go('magic/idle3', 'plain/walkingb', 'plain/running', { rest: .35, add: { spine: [2, 0, 0], chest: [5, 0, 0], neck: [16, 0, 0], head: [-18, 0, 0] }, keep: { hips: .6, spine: .6, chest: .6, right: [.92, .90, .82], left: [.92, .90, .80] } }), { atk: 'nock+jab@.42' }],
   },
   die: {},
-  is: { welded_bullies: { w: 2, feel: 'heavy', steel: 1, hangs: [{ bones: ['bch1', 'bch2', 'bch3'], stiff: .5, grav: 15, drag: 1.3, wind: .1, tip: [0, -.22, 0] }, ...['L', 'R'].map((q) => ({ bones: ['bthigh' + q, 'bshin' + q], stiff: 9, grav: 7, drag: 3.4, wind: .1, tip: [0, -.5, .04] }))] }, field_surgeon: { w: 0, feel: 'calm', steel: 1 } },
-  falls: { welded_bullies: 'B2 B,F3 F,S2', field_surgeon: 'B4,F2 F4,S3 S' },
+  is: { welded_bullies: { w: 2, feel: 'heavy', steel: 1, hangs: [{ bones: ['bch1', 'bch2', 'bch3'], stiff: .5, grav: 15, drag: 1.3, wind: .1, tip: [0, -.22, 0] }, ...['L', 'R'].map((q) => ({ bones: ['bthigh' + q, 'bshin' + q], stiff: 9, grav: 7, drag: 3.4, wind: .1, tip: [0, -.5, .04] }))] }, field_surgeon: { w: 0, feel: 'calm', steel: 1, flat: .30 } },
+  falls: { welded_bullies: 'B B4,F2 F,S2', field_surgeon: 'B4,F5 F3,S' },
   aim: {},
   own: {
     // He behind is blind. He listens: the head goes from one side to the other, never in time with the walk; the free hand feels for what is there.
     welded_bullies: {
-      extra: ['bneck', 'bhead', 'barmL', 'bforeL', 'bhandL', 'barmR', 'bforeR', 'bhandR'], hurts: ['load', { s: -1, k: 1.45, w: 1.4 }], stance: { aR: [.52, -.84, .12], fR: [.16, -.72, .68], hR: [.34, -.62, .70], aL: [.62, -.76, .16], fL: [.10, -.70, .70] }, rise: ['heave', { s: -1, dur: 2.1 }], weapon: { R: [0, .04, .999] },
+      extra: ['bneck', 'bhead', 'barmL', 'bforeL', 'bhandL', 'barmR', 'bforeR', 'bhandR'], stance: { aR: [.52, -.84, .12], fR: [.16, -.72, .68], hR: [.34, -.62, .70], aL: [.62, -.76, .16], fL: [.10, -.70, .70] }, rise: ['heave', { s: -1, dur: 2.1 }], weapon: { R: [0, .04, .999] },
       pose: (r) => { if (!r.board) { r.board = true; (r.holds ||= []).unshift({ s: 'R', get w() { board(r); return 0; } }); } },
       beat: [['hips', [0, 0, 6], 1, .1], ['chest', [3, 0, 3], 1, .1], ['bhead', [0, 0, 9], 1, .3], ['bneck', [5, 0, 0], 2, .15], ['barmL', [9, 0, 5], 1, .1], ['barmR', [-9, 0, 4], 1, .15], ['bforeL', [8, 0, 0], 1, .25]],
       sway: [['bhead', [5, 34, 8], .19], ['bneck', [4, 12, 3], .19, .5], ['barmL', [12, 10, 6], .31, 1.2], ['bforeL', [10, 16, 0], .43], ['barmR', [5, 6, 4], .24, 2], ['bforeR', [7, 6, 0], .24, 2.6]],
@@ -55,12 +59,13 @@ export const TRADES = {
           [.68, { root: [0, -.24, .20], hips: [24, 8, 0], spine: [7, 0, 0], chest: [11, 10, 0], eyes: [6, 0, 0], aR: [.22, -.20, .94], fR: [-.06, -.46, .88], hR: [0, -.50, .86], aL: [.70, -.60, -.10], fL: [.10, -.60, .70], barmL: [26, 30, 6], barmR: [20, -30, 4], bhead: [-30, -8, 8], bneck: [-12, 0, 0], kL: [.13, 0, .38], kR: [.15, 0, -.18] }, 'i'],
           [.92, { root: [0, -.27, .20], hips: [26, 6, 0], chest: [11, 6, 0], eyes: [2, 0, 0], aR: [.26, -.34, .88], fR: [-.06, -.52, .84], hR: [0, -.40, .90], barmL: [34, 14, 0], barmR: [28, -10, 0], bhead: [-18, 10, -6], kL: [.13, 0, .38], kR: [.15, 0, -.18] }, 'o'],
           [1.18, { root: [0, -.12, .06], hips: [8, 0, 3], chest: [6, 0, 0], barmL: [4, 0, 0], barmR: [2, 0, 0], bhead: [4, -6, 0], bneck: [0, 0, 0], kL: [.10, 0, .10], kR: [.12, 0, -.06] }, 'i']], { home: 1.18 }),
-        ...Object.fromEntries(['hurt', 'hurtB', 'hurtL', 'hurtR'].map((n) => [n, both(n, n === 'hurtB' ? -1 : 1)])),
+        hurt: both(reels([.05, -.07, -.34], [-19, 7, 0], 'kR', [.16, 0, -.46], { aL: [.86, .10, -.30], fL: [.62, .50, .60] }, [-26, -8, 8]), 1.2), hurtB: both(reels([-.03, -.13, .34], [20, -6, 0], 'kL', [.14, 0, .52], { aL: [.60, -.10, .79], fL: [.20, .30, .93] }, [22, 6, 0]), -1.2),
+        hurtL: both(reels([-.34, -.08, 0], [0, -8, 18], 'kR', [.46, 0, .02], { aL: [.92, .28, .20], fL: [.70, .60, .30] }, [-6, -12, 26]), 1), hurtR: both(reels([.32, -.12, .05], [5, 14, -17], 'kL', [.44, 0, .08], { aL: [.96, -.20, .10], fL: [.80, -.20, .55] }, [8, 16, -24]), 1),
       },
     },
     // A stork: the knee comes up to the belt and is held there while the head thinks about it, and then the foot is put down as if the floor were wet. The saw hangs; the needle does not, it is kept clean.
     field_surgeon: {
-      hurts: ['whip', { s: 1, k: 1.55, w: 1.25 }], rise: ['claw', { s: -1, dur: 1.7 }], eyes: -26, weapon: { R: [.864, -.495, .10] },
+      round: .075, hurts: ['whip', { s: 1, k: 2.5, w: 1.7, a: { f: { aL: [.86, .30, .20], fL: [.40, .80, .44] }, b: { aL: [.70, .20, .68], fL: [.30, .50, .81] }, l: { aL: [.95, .20, .10], fL: [.80, .55, .20] }, r: { aL: [.80, -.50, .30], fL: [.10, -.30, .95] } } }], rise: ['claw', { s: -1, dur: 1.7 }], eyes: -26, weapon: { R: [.864, -.495, .10] },
       stance: { aR: [.40, -.90, .02], fR: [.14, -.66, .74], hR: [.24, -.52, .82], aL: [.36, -.86, .34], fL: [-.34, .50, .80], hL: [-.45, .55, .70] }, gaitOf: { carry: { R: [5, 4], L: [3, 3], turn: [5, 4], late: .1 } },
       beat: [['neck', [9, 0, 0], 2, .30, .5], ['head', [-8, 0, 0], 2, .34, .5], ['chest', [0, 0, 3], 1, .1], ['hips', [0, 0, -3], 1, .02]], sway: [['head', [3, 9, 7], .21], ['neck', [4, 5, 0], .21, .7], ['aL', [.03, .05, .02], .5]],
       pose: (r) => { const wrap = (v) => v - Math.floor(v), k = r.moveW * (1 - .5 * r.run), up = (p) => sstep(.50, .64, p) * (1 - sstep(.82, .97, p)); for (const [q, c] of [[0, 'kL'], [.5, 'kR']]) { const p = wrap(r.ph + .02 + q), i = r.ci[c] * 3, u = up(p) * k; r.plus[i + 1] += u * .38; r.plus[i + 2] += u * .16 + k * .22 * sstep(.52, .62, p) * (1 - sstep(.64, .78, p)); } },
@@ -137,16 +142,16 @@ export const TRADES = {
           G.after(.27, () => { if (!live(f)) return; teeth(l * .95, 1.6); G.sound('whoosh', f.x, f.z, .5, 1.5); if (cut(.6, 0, false)) G.sound('brk_flesh', f.x + s * 1.6, f.z + c * 1.6, .6, .9); G.during(.2, (dt) => { if (live(f)) G.nav.move(f, -s * .5 / .2 * dt, -c * .5 / .2 * dt); }); });
         },
       },
-      /** He looks for whoever has most missing, goes there on those legs, kneels down and sews: four stitches, unless somebody hurts him badly enough or knocks him over. The patient keeps still for it. */
+      /** He looks for whoever has most missing, goes there on those legs, kneels down and sews: four stitches, unless somebody hurts him badly enough, or knocks one of them over, or throws them apart. A patient who is in the middle of a blow finishes it first; then he keeps still. */
       barrsew: {
         warn(f, S) {
           const G = f.G, R = f.body.rig, i = f.F.do.indexOf(f.act), p = G.foes.filter((u) => u !== f && !u.dead && !u.asleep && !u.F.boss && !u.sewn && u.hp < u.hpMax * .75 && u.dist(f) < S.r).sort((a, b) => a.hp / a.hpMax - b.hp / b.hpMax)[0];
           if (!p) { R.stop(.02); f.busy = 0; f.act = null; f.struck = true; if (i >= 0) f.cds[i] = rnd(1.1, 1.7); return; }
-          p.sewn = f; f.aim = false; f.busy = 5; const hp0 = f.hp; let st = 0, t0 = 0, n = 0, m = null; const end = (d) => { st = 9; p.sewn = null; f.busy = Math.min(f.busy, d); if (m) m.life = Math.min(m.life, .01); };
-          G.during(5, (dt, w) => {
-            if (st === 9) return; if (!live(f) || p.dead || f.hp < hp0 - f.hpMax * S.nerve) { if (st === 1 && !p.dead) { const h = f.body.at('handL', G.va); G.vfx.p.burst(h.x, h.y, h.z, { n: 6, v: [1, 3], r: .1, s: [.03, .06], c: THREAD, life: .6, t: T.splinter, add: 0, lit: 1, g: 7, land: 3 }); G.sound('brk_cloth', f.x, f.z, .6, 1.3); } R.stop(.2); return end(.3); }
+          p.sewn = f; f.aim = false; f.busy = 6; const hp0 = f.hp; const A = f.act; let st = 0, t0 = 0, n = 0, m = null; const end = (d) => { st = 9; p.sewn = null; f.busy = Math.min(f.busy, d); if (m) m.life = Math.min(m.life, .01); };
+          G.during(6, (dt, w) => {
+            if (st === 9) return; if (f.act !== A) return end(9); if (!live(f) || p.dead || f.hp < hp0 - f.hpMax * S.nerve || (st === 1 && p.dist(f) > p.r + f.r + 1.9)) { if (st === 1 && !p.dead) { const h = f.body.at('handL', G.va); G.vfx.p.burst(h.x, h.y, h.z, { n: 6, v: [1, 3], r: .1, s: [.03, .06], c: THREAD, life: .6, t: T.splinter, add: 0, lit: 1, g: 7, land: 3 }); G.sound('brk_cloth', f.x, f.z, .6, 1.3); } if (!f.dead) R.stop(.2); return end(.3); }
             const dx = p.x - f.x, dz = p.z - f.z, d = Math.hypot(dx, dz) || 1, y = Math.atan2(dx, dz); f.yaw += Math.atan2(Math.sin(y - f.yaw), Math.cos(y - f.yaw)) * Math.min(1, dt * 11);
-            if (st === 0) { if (d > p.r + f.r + .42 && w < 1.7) { const v = 4.4; f.vx = dx / d * v; f.vz = dz / d * v; G.nav.move(f, f.vx * dt, f.vz * dt); return; } if (d > p.r + f.r + 1.6) { R.stop(.2); return end(.2); } st = 1; t0 = w; f.vx = f.vz = 0; R.play('sew', { fade: .12 }); f.busy = 2.5; m = G.fx.m.add({ type: M.ring, x: p.x, z: p.z, r: p.r + .55, c: [.36, .85, .30], a: .7, life: 2.3 }); return; }
+            if (st === 0) { if (d > p.r + f.r + .42 && w < 1.7) { const v = 4.4; f.vx = dx / d * v; f.vz = dz / d * v; G.nav.move(f, f.vx * dt, f.vz * dt); return; } if (d > p.r + f.r + 1.6) { R.stop(.2); return end(.2); } f.vx = f.vz = 0; if (p.busy > .12 && w < 3.2) return; st = 1; t0 = w; R.play('sew', { fade: .12 }); f.busy = 2.5; m = G.fx.m.add({ type: M.ring, x: p.x, z: p.z, r: p.r + .55, c: [.36, .85, .30], a: .7, life: 2.3 }); return; }
             const q = w - t0; p.busy = Math.max(p.busy, .10); p.vx = p.vz = 0; if (m) { m.x = p.x; m.z = p.z; }
             if (n < 4 && q > .60 + n * .42) { n++; G.mend(p, p.hpMax * S.k); const h = f.body.at('handL', G.va), a = [h.x, h.y, h.z]; G.fx.b.add({ type: B.thread, a, b: [p.x - dx / d * p.r * .5, 1.15, p.z - dz / d * p.r * .5], w: .05, c: THREAD, k: 1, add: .1, life: .34 }); G.vfx.p.burst(p.x - dx / d * p.r * .6, 1.15, p.z - dz / d * p.r * .6, { n: 5, v: [.5, 1.6], r: .1, s: [.03, .07], c: BLOOD, life: .5, t: T.drop, add: 0, lit: 1, g: 9, land: 1 }); G.sound('brk_cloth', p.x, p.z, .28, 1.9); if (n === 4) G.vfx.heal(p); }
             if (q > 2.45) end(.1);

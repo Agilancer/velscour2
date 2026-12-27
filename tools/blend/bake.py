@@ -58,6 +58,17 @@ def pic(p):
     return _pic[p]
 
 
+SHINE = {}                                                                 # stuffs that give light of themselves: how much
+def mixed(r):
+    """Stuffs a thing brings along (quickthing.py), recipe key `mix`: {name: {pic: 'P2:oak_planks' or None, c: the colour its middle gets, tile: metres, rough, metal, cloth: how much it lies in folds, up: its grain stands, shine: how much light it gives}}. So a land's own colours need no line in here."""
+    for n, q in r.pop('mix', {}).items():
+        w, _, p = (q['pic'] or '').partition(':'); f = {'P2': P2, 'TEX': TEX, 'OWN': OWN, 'LAID': LAID}[w] + p + '_c.webp' if w else None; c = np.array(q['c'], float)
+        STUFF[n] = (f, q['tile'], tuple(np.clip(c / np.maximum(pic(f).mean((0, 1)), .02), 0, 9)), q['rough'], q['metal']) if f else (tuple(c), q['tile'], one, q['rough'], q['metal'])
+        if q.get('cloth'): CLOTH[n] = q['cloth']
+        if q.get('up'): UPRIGHT.add(n)
+        if q.get('shine'): SHINE[n] = q['shine']
+
+
 def corners(V, F, hard=.42):
     """Where a surface breaks by more than 65 degrees its points are doubled, so that an edge is an edge. Which old point, the way it looks, triangles."""
     n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); a = np.linalg.norm(n, axis=1, keepdims=True); u = n / (a + 1e-12); at = F.reshape(-1); who = np.repeat(np.arange(len(F)), 3); o = np.argsort(at, kind='stable'); out = np.zeros(len(at), int); pl, nn = [], []; e = np.flatnonzero(np.diff(at[o])) + 1
@@ -112,11 +123,12 @@ def sheets(d, S, room=1.):
         if not len(g): continue
         z = dist / r + .34 * noise_points(np.ascontiguousarray(p[g] / r * 1.3), 0, 1., 3., 3); w = np.clip((1.05 - z) / .30, 0, 1) * k; c[g] = c[g] * (1 - w[:, None]) + col * w[:, None]; ro[g] = ro[g] * (1 - w) + rough * w
     # what burns: light that lies in the paint. d['lights']: (where, how far, how much), a fire inside something, on whatever looks towards it; a flame is hottest at its root (its picture's first number: 0 root, 1 tip), a cinder in its cracks
-    if 'lights' in d or {'flame', 'cinder', 'molten'} & set(names):
+    if 'lights' in d or ({'flame', 'cinder', 'molten'} | set(SHINE)) & set(names):
         fire = lambda t: np.column_stack([np.interp(t, (0, .12, .30, .55, .80, 1.), v) for v in ((0, .16, .62, .96, 1., 1.), (0, .008, .125, .42, .70, .88), (0, .0, .010, .055, .20, .46))]); E = np.zeros((len(p), 3)); n1_ = nn / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)
         for q in d['lights'] if 'lights' in d else (): v = q[:3] - p; l = np.linalg.norm(v, axis=1); E = np.maximum(E, fire(np.clip(q[4] * np.clip((v * n1_).sum(1) / (l + 1e-9) * 1.15 + .10, 0, 1) / (1 + 2.2 * (l / q[3]) ** 2), 0, 1)) * ((l < q[3] * 2.2) & (pa >= q[5]) & (pa < q[6]))[:, None])
         if 'flame' in names: g = sid == names.index('flame'); t = 1 - um[g][:, 0] + .10 * noise_points(np.ascontiguousarray(p[g] * 30), 0, 1., 5., 2); f = fire(np.clip(t, .02, 1)); E[g] = f; c[g] = f * .8 + .02
         if 'cinder' in names: g = sid == names.index('cinder'); v = np.abs(noise_points(np.ascontiguousarray(p[g] * 21), 0, 1., 6., 2)); hot = np.clip(noise_points(np.ascontiguousarray(p[g] * 7), 0, 1., 9., 2) * 1.6 + .55, 0, 1); f = fire(np.clip(1.05 - v / .16, 0, 1) * hot); E[g] = np.maximum(E[g] * .8, f)
+        for w in set(names) & set(SHINE): g = sid == names.index(w); E[g] = np.maximum(E[g], np.clip(c[g] * SHINE[w] * 1.25, 0, 1))
         if 'molten' in names:                                              # bronze that has been poured, by how hot it is (its picture's first number: 0 has set, 1 the middle): pale, gold, orange, dark red, and then a black skin that breaks open again
             g = sid == names.index('molten'); q = np.ascontiguousarray(p[g]); N_ = lambda f, k, o=3: noise_points(q * f, 0, 1., float(k), o); t = np.clip(um[g][:, 0] + .17 * N_(6, 3) + .07 * N_(23, 4), 0, 1); w = np.clip((.46 - t) / .12, 0, 1); v = np.clip(1 - np.abs(N_(15, 8, 2)) / .07, 0, 1) * np.clip(t * 3.2, 0, 1); t = t * (1 - w) + .50 * v * w
             f = np.column_stack([np.interp(t, (0, .14, .30, .48, .66, .84, 1.), z) for z in ((0, .12, .50, .88, 1., 1., 1.), (0, .010, .085, .32, .56, .74, .87), (0, .0, .004, .030, .115, .30, .56))]); E[g] = f; c[g] = np.array((.060, .050, .045)) * (1 + .4 * N_(30, 12))[:, None] * w[:, None] + f * .62 * (1 - .6 * w)[:, None]; ro[g] = .42 + .4 * w
@@ -164,7 +176,7 @@ def rounded(V, F, ps, whole, keeps):
         q = np.concatenate([G[a // 3:(a + k) // 3], B]); at.append([n, 3 * len(q)]); n += 3 * len(q); out.append(q); was = (a, k)
     return np.concatenate(out), at
 def prop(name, d, r):
-    S = r.get('S', 1024); V, N, UV, F, ps, sh = sheets(d, S); lo, hi = V.min(0), V.max(0); h = hi[1] - lo[1]; s = r.get('scale') or max(.7, h / 1.9); q = {'sat': .9, 'hue': (one, 0), 'blood': .12, **r, **({'burns': d['burns']} if 'burns' in d else {})}; n = len(V); T, ao = coat(V, N, UV, F, np.ones((n, 1)), np.zeros(n), ['root'], {'root': np.zeros(3)}, s, sh, q, r.get('out', 512)); F, L = rounded(V, F, ps, r['whole'], r.get('keeps', (.45, .18))) if r.get('whole') else levels(V, F, r.get('keeps', (.45, .18)))
+    mixed(r); S = r.get('S', 1024); V, N, UV, F, ps, sh = sheets(d, S); lo, hi = V.min(0), V.max(0); h = hi[1] - lo[1]; s = r.get('scale') or max(.7, h / 1.9); q = {'sat': .9, 'hue': (one, 0), 'blood': .12, **r, **({'burns': d['burns']} if 'burns' in d else {})}; n = len(V); T, ao = coat(V, N, UV, F, np.ones((n, 1)), np.zeros(n), ['root'], {'root': np.zeros(3)}, s, sh, q, r.get('out', 512)); T = {k: (im, min(w, r.get('web', 99))) for k, (im, w) in T.items()}; F, L = rounded(V, F, ps, r['whole'], r.get('keeps', (.45, .18))) if r.get('whole') else levels(V, F, r.get('keeps', (.45, .18)))
     I.write(name, V, N, UV, F, np.ones((n, 1)), ['root'], {'root': np.zeros(3)}, T, height=round(float(h), 3), parents={'root': None}, ao=ao, lods=L, leafy=r.get('leafy', 0), two=r.get('two', 1), kind=r.get('kind', 'prop'), box=[[round(float(x), 3) for x in lo], [round(float(x), 3) for x in hi]]); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {np.round(hi - lo, 2)} m'
 
 

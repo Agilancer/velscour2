@@ -8,7 +8,19 @@ export class RollCall {
   clear() { this.up.length = 0; if (this.G.rollcall === this) this.G.rollcall = null; }
   hears(u) { const h = this.G.hero; return !u.dead && !u.asleep && !u.F.boss && !u.staked && u.born <= 0 && Math.hypot(u.x - h.x, u.z - h.z) < HEARS; }
   update(dt) {
-    const G = this.G; this.standing(dt); if (G.hero.dead || G.boss) return; if ((this.wait -= dt) > 0) return; const L = G.foes.filter((u) => this.hears(u)); if (L.length < 3) { this.wait = 1.5; return; } this.wait = rnd(24, 33); this.call(L);
+    const G = this.G; this.standing(dt); this.guardian(); if (G.hero.dead || G.boss) return; if ((this.wait -= dt) > 0) return; const L = G.foes.filter((u) => this.hears(u)); if (L.length < 3) { this.wait = 1.5; return; } this.wait = rnd(24, 33); this.call(L);
+  }
+  /** What one sees of the guardian's three calls on himself: with the second the cape goes, and what is in his back is out in the open; with the third the bell tears, and it stays torn (trumpeter.js: horn). */
+  guardian() {
+    const G = this.G; if (this.lord?.dead) { this.lord = null; this.dismissed(); } const f = G.boss; if (f?.kind === 'last_trumpeter' && !f.dead) this.lord = f; if (!f || f.kind !== 'last_trumpeter') { this.was = 0; return; } const p = f.phase || 0; if (p === (this.was || 0)) { if (!f.body.rig.phase !== !p) f.body.rig.phase = p; return; } this.was = p;
+    G.after(.52, () => { if (f.dead) return; f.body.rig.phase = p; const s = Math.sin(f.yaw), c = Math.cos(f.yaw), h = f.body.at(p > 1 ? 'hngbell' : 'chest', G.va), x = h.x, y = h.y, z = h.z;
+      if (p === 1) { G.sound('brk_cloth', x, z, 1.2); for (const q of [.4, -.3, -1.1]) G.vfx.p.burst(x - s * .7, y + q, z - c * .7, { n: 12, up: 2.2, v: [1, 4.5], r: .5, s: [.12, .30], cs: [[.10, .085, .08], [.16, .13, .12], [.34, .03, .025]], life: [1, 2.2], t: T.splinter, add: 0, lit: 1, d: 1.6, g: 3.6, land: 4, spin: 7 }); }
+      else { G.sound('brk_iron', x, z, 1.2); G.vfx.p.burst(x + s * .5, y + .2, z + c * .5, { n: 18, up: 2.6, v: [2, 6], r: .2, s: [.05, .13], cs: [[.62, .44, .16], [.40, .28, .10]], life: [.6, 1.3], t: T.splinter, add: 0, lit: 1, g: 12, land: 4, spin: 12 }); }
+      G.gibs?.jet(f.body, p > 1 ? 'neck' : 'chest', 2, 1.6, 1); G.vfx.gore?.(x, y, z, s, c, 1.4); });
+  }
+  /** The last note has stopped. Whoever is still on his feet comes to attention once more, and then there is nothing left that keeps him up. */
+  dismissed() {
+    const G = this.G, L = G.foes.filter((u) => !u.dead && !u.F.boss); for (const u of L) u.asleep = false; this.attend(L, 3.4, false); L.forEach((u, i) => G.after(2.2 + (i % 6) * .16, () => { if (!u.dead) G.hurt(u, { c: G.hero, el: 'phys', d: [u.hpMax * 3, u.hpMax * 3], crit: 0, m: {}, dot: true, proc: true }, 0, 0); }));
   }
   /** The drum from nowhere, the number, the silence. */
   call(L) {

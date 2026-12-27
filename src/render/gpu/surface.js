@@ -26,6 +26,7 @@ import * as tsl from 'three/tsl';
 import { LIB, upOf, node, tex } from './lib.js';
 import { WORLD } from '../surface.js';
 import { UP } from '../lift.js';
+import { GPU } from '../gpu.js';
 
 const { normalView, transpose, cameraPosition, reference, referenceBuffer, nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute, tangentLocal, transformNormal, renderGroup } = tsl;
 
@@ -58,8 +59,8 @@ ${o.gore ? `{ let wn = normalize(vWN); let up = ss(.15, .7, wn.y); let h = max(0
   let dn = max(0., -vW.y - .06); if (dn > 0.) { let al = vec2f(vW.x + vW.z, vW.x - vW.z) * 1.7; a *= ss(.10, -.04, dn / (.25 + 2.4 * pow(N(al), 2.)) - .9) * mix(1., .0, up * step(.5, dn)); }
   let e = N(vW.xz * .9 + vW.y * .37) * .55 + N(vW.xz * 3.1) * .25; a = ss(.10 + e * .34, .34 + e * .42, a);
   gGore = a; gWet = a * (.35 + .65 * g.g);
-  ${o.ground ? 'let p = uGore.y * 1.3; gGoreN = vec2f(G(gu + vec2f(p, 0.)).r - g.r, G(gu + vec2f(0., p)).r - g.r) * 2.6 + (vec2f(N(vW.xz * .52), N(vW.zx * .47 + .3)) - .5) * .30 * g.r;' : ''}
-  let lay = N(vW.xz * .21) * .62 + N(vW.xz * .83 + .4) * .38; let deep = ss(.30, .86, g.r * (.42 + 1.05 * lay)) * (.35 + .65 * up); let bl = mix(vec3f(.085, .016, .009), uBloodCol, ss(.15, .75, g.g)) * mix(1.05, .20, deep) * (.72 + .5 * diffuse.r) * (.8 + .5 * N(vW.xz * 1.7)); diffuse = mix(diffuse, bl, a * mix(.80, .985, deep)); }` : ''}
+  ${o.ground ? (GPU.has('flow') ? 'let p = uGore.y * 1.5; gGoreN = vec2f(G(gu + vec2f(p, 0.)).b - G(gu - vec2f(p, 0.)).b, G(gu + vec2f(0., p)).b - G(gu - vec2f(0., p)).b) * 6.5 * ss(.02, .10, g.b) + (vec2f(N(vW.xz * .52), N(vW.zx * .47 + .3)) - .5) * .16 * g.r;' : 'let p = uGore.y * 1.3; gGoreN = vec2f(G(gu + vec2f(p, 0.)).r - g.r, G(gu + vec2f(0., p)).r - g.r) * 2.6 + (vec2f(N(vW.xz * .52), N(vW.zx * .47 + .3)) - .5) * .30 * g.r;') : ''}
+  let lay = N(vW.xz * .21) * .62 + N(vW.xz * .83 + .4) * .38; let deep = ${GPU.has('flow') ? 'ss(.02, .21, g.b * (.7 + .6 * lay))' : 'ss(.30, .86, g.r * (.42 + 1.05 * lay))'} * (.35 + .65 * up); let bl = mix(vec3f(.085, .016, .009), uBloodCol, ss(.15, .75, g.g)) * mix(${GPU.has('flow') ? '.74, .10' : '1.05, .20'}, deep) * (.72 + .5 * diffuse.r) * (.8 + .5 * N(vW.xz * 1.7)); diffuse = mix(diffuse, bl, a * mix(${GPU.has('flow') ? '.66 + .2 * up * ss(.3, .7, g.r)' : '.80'}, .985, deep)); }` : ''}
 ${o.slime ? `{ gSlime = ss(.03, .13, diffuse.b - max(diffuse.r, diffuse.g) * 1.25);
   if (gSlime > 0.) { let uGape = .5 + .5 * sin(uTime * .9) * sin(uTime * .37 + 1.);
     let q = vP + vec3f(0., uTime * .010, 0.); let a1 = N(q.xy * 9. + q.z * 7.); let a2 = N(q.zy * 23. + q.x * 17.); let a3 = N(q.xz * 41. + q.y * 57.); let murk = a1 * .55 + a2 * .30 + a3 * .15;
@@ -100,7 +101,7 @@ ${o.open ? 'if (!front) { diffuse = diffuse * .40 + vec3f(.0060, .0052, .0046); 
 const RM = (o, g, more) => `fn rm(r0: f32, m0: f32, ${STD}${more}) -> vec2f { var r = r0; var m = m0;
 ${g.rough || ''}
 ${g.metal || ''}
-${o.gore ? 'r = mix(r, mix(.42, .17, gWet), gGore); m *= 1. - gGore;' : ''}
+${o.gore ? `r = mix(r, mix(.42, ${GPU.has('flow') ? '.085' : '.17'}, gWet), gGore); m *= 1. - gGore;` : ''}
 ${o.wounds ? `{ let soft = 1. - ss(.22, .62, m); r = mix(max(r, .30), .80 + .16 * r, soft); }
   r = mix(r, mix(.86, uCoatM.y * (.65 + .6 * r), gRub), gCoat); m = mix(m, uCoatM.x * gRub, gCoat);
   r = mix(r, .22, gWet * .85); m *= 1. - gWet * .85; r = mix(r, .25, gHoar); m *= 1. - gHoar;` : ''}
@@ -124,7 +125,7 @@ ${g.emissive || ''}
 ${o.slime ? `{ let nv = abs(dot(nf, normalize(-pv))); let thin = pow(1. - nv, 2.2); let lit = min(1., dot(dd + id, vec3f(.33)) * 7. + .30); o -= gSlime * (sky * .74 + max(ds - vec3f(.22, .30, .34) * (1. - .72 * gDome), vec3f(0.)) * mix(.82, .96, gDome));
     o += gSlime * (vec3f(.006, .110, .220) * thin * mix(1.3, .5, gBone) * lit + vec3f(.004, .030, .055) * (.5 + gWobble.x)); o += gSlime * gEye * vec3f(1.2, 4.2, 5.2) * (.82 + .18 * sin(uTime * 5.3)); }` : ''}
 ${o.gore ? `{ let rip = N(vW.xz * 2.3 + vW.y) * .6 + N(vW.xz * 7.7) * .4;
-    let keep = min(ds, vec3f(.16, .030, .026)) + vec3f(.95, .62, .56) * ss(2.2, 9., l) * ss(.62, .76, rip) * .55; let sl = max3(sky); let still = vec3f(.115, .0125, .0100) * min(1., sl * 1.6) + vec3f(.52, .36, .33) * ss(.10, .55, sl) * ss(.66, .80, rip) * .30; o += (keep - ds + still - sky) * gGore + vec3f(.050, .0016, .0012) * gGore;
+    let keep = min(ds, vec3f(.16, .030, .026)) + vec3f(.95, .62, .56) * ${GPU.has('flow') ? 'ss(.9, 5., l) * (.30 + .70 * ss(.50, .72, rip)) * .85' : 'ss(2.2, 9., l) * ss(.62, .76, rip) * .55'}; let sl = max3(sky); let still = vec3f(.115, .0125, .0100) * min(1., sl * 1.6) + vec3f(.52, .36, .33) * ss(.10, .55, sl) * ss(.66, .80, rip) * .30; o += (keep - ds + still - sky) * gGore + vec3f(.050, .0016, .0012) * gGore;
     ${o.wounds ? '' : 'o *= mix(1., uBloodK, gGore);'} }
   ${o.ground ? '' : 'if (uBloodK < 1.) { let red = ss(4., 8., diffuse.r / max(.003, max(diffuse.g, diffuse.b))) * ss(.015, .05, diffuse.r) * (1. - gGore); o = max(o - (sky + ds * .6) * red, vec3f(0.)) * mix(vec3f(1.), vec3f(1.25, .55, .40), red); }'}` : ''}
 ${o.wounds ? `{ let keep = min(ds * vec3f(1., .42, .38), vec3f(.26, .075, .062)) + vec3f(.85, .58, .52) * ss(1.8, 9., l) * .55; o += (keep - ds - sky * vec3f(.45, .80, .82)) * gWet; }

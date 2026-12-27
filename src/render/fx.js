@@ -49,6 +49,7 @@ export class Particles {
   }
   /** Many at once. o.n of them; ranges as [from, to]; o.r how far round the point; o.v speed; o.dir [x,y,z] with o.cone 0..1 */
   burst(x, y, z, o) {
+    this.swarm?.echo(x, y, z, o, T);
     const p = (v, d) => (v === undefined ? d : Array.isArray(v) ? rnd(v[0], v[1]) : v), n = o.n * (o.exact ? 1 : Particles.amount), q = { ...o }; // one() copies the numbers straight into P
     for (let k = 0; k < n; k++) {
       if (n - k < 1 && R() > n - k) break; let dx = rnd(-1, 1), dy = rnd(-1, 1), dz = rnd(-1, 1); const l = Math.hypot(dx, dy, dz) || 1; dx /= l; dy /= l; dz /= l; if (o.dir) { const w = o.cone ?? .35; dx = o.dir[0] + dx * w; dy = o.dir[1] + dy * w; dz = o.dir[2] + dz * w; } else if (o.up) dy = Math.abs(dy) * o.up; const v = p(o.v, 1), r = p(o.r, 0), a = R() * 6.28, C = o.cs ? o.cs[R() * o.cs.length | 0] : o.c;
@@ -66,7 +67,7 @@ export class Particles {
       const f = P[i + 23], al = P[i + 11] * (t < f ? t / f : 1 - ((t - f) / (1 - f)) ** 2), e = 1 - (1 - t) ** 2;
       out[j++] = P[i]; out[j++] = P[i + 1]; out[j++] = P[i + 2]; out[j++] = P[i + 6] + (P[i + 7] - P[i + 6]) * e; out[j++] = P[i + 3]; out[j++] = P[i + 4]; out[j++] = P[i + 5]; out[j++] = P[i + 18]; out[j++] = P[i + 8]; out[j++] = P[i + 9]; out[j++] = P[i + 10]; out[j++] = al; out[j++] = P[i + 14]; out[j++] = P[i + 20]; out[j++] = P[i + 15]; out[j++] = P[i + 21];
     }
-    send(this.q, this.n);
+    send(this.q, this.n); this.swarm?.update(dt, this.wind || 0);
   }
 }
 Particles.amount = 1;

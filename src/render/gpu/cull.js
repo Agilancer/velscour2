@@ -25,7 +25,7 @@ fn put(to: u32, i: u32) { let c = all[i]; outs[to] = Seen(c.a, c.b, c.c, c.ext, 
   if (L.z == 0u) { for (var i = L.x; i < L.x + L.y; i++) { if (near(i) && !sees(all[i].ball, all[i].up.x) && casts(all[i].ball, all[i].up.x)) { put(L.x + n, i); n++; } } } args[g.x * 10u + 6u] = n; }`;
 
 /** Three looks at whatever has nodes again for every picture. A herd stays as it was recorded: only the uniforms all things share are brought up to date, and each set of them (one for each kind of material) once, by the first herd that uses it. */
-const FRESH = new WeakMap(), SETS = new WeakMap(), { SHARED, NONE } = { NONE: 0, SHARED: 1, ...T.RenderObjectRefreshType };
+const FRESH = new WeakMap(), SETS = new WeakMap(), NONE = 0, SHARED = 1;      // three's RenderObjectRefreshType
 class Calm extends T.NodeMaterialObserver {
   constructor(builder) { super(builder); this.hasNode = false; }
   needsRefresh(o, frame) {

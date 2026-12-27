@@ -2,7 +2,7 @@
 from altarwords import *
 BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f
-WALL = dict(sat=1., light=1., blood=.10, S=1024, out=1024, two=0, keeps=(.42, .18))
+WALL = dict(sat=.92, light=.80, grit=.55, blood=.10, S=1024, out=1024, two=0, keeps=(.42, .18))
 
 
 # ------------------------------------------------------------------------------------------------ walls: 4.7 m wide, 5 m high, z ahead is the room

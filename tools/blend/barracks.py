@@ -184,7 +184,7 @@ def v_barr_post_flue():
 @make
 def v_barr_post_broken():
     """A pier that a recruit was ordered to straighten."""
-    T = Thing('v_barr_post_broken', 506, sat=.9, light=1.45, blood=.25, land=FROST, scale=1.7); g = T.g; box(T, (0, .22, 0), (1.16, .52, 1.16), 'barr_stone', .014); box(T, (0, .54, 0), (1.06, .14, 1.06), 'barr_stone', .010, tip=.10); y = .60
+    T = Thing('v_barr_post_broken', 506, sat=.9, light=1.45, blood=.25, land=FROST, scale=1.7, out=256); g = T.g; box(T, (0, .22, 0), (1.16, .52, 1.16), 'barr_stone', .014); box(T, (0, .54, 0), (1.06, .14, 1.06), 'barr_stone', .010, tip=.10); y = .60
     for i in range(3): h = .64; box(T, (g.normal(0, .02), y + h / 2, g.normal(0, .02)), (.88, h - .014, .88), 'barr_wash', .010 + i * .012, (0, i * 1.6, i * .8)); y += h
     m, f = meld([lump((.40, .22, .36), g, (-.05, y - .02, -.05), .35, 3, 3), lump((.20, .22, .20), g, (-.18, y + .16, -.12), .35, 2, 3)], .035, 1, 420, None, lambda V, N: .02 * nz(V, 12, 3)); T.add(m, 'barr_stone', fine=f)
     for x, z, s, r in ((.72, .50, .46, 25), (-.62, .80, .36, 60), (.30, .98, .28, 10), (.98, -.10, .32, 40)): box(T, (x, s * .36, z), (s * 1.25, s * .8, s), 'barr_wash' if s > .3 else 'barr_stone', .03, (g.normal(0, 14), r, g.normal(0, 16)))
@@ -192,7 +192,7 @@ def v_barr_post_broken():
 @make
 def v_barr_chimney():
     """The roofs of the lower garrison, seen from above. Nobody has lit a fire there since the order came to wait."""
-    T = Thing('v_barr_chimney', 507, sat=.8, light=.95, blood=.0, land=('hoar', .30), scale=2.4, keeps=(.5, .25)); g = T.g; box(T, (0, 2.0, 0), (2.7, 4.0, 1.8), 'barr_lime', .02); y = 4.0
+    T = Thing('v_barr_chimney', 507, sat=.8, light=.95, blood=.0, land=('hoar', .30), scale=2.4, keeps=(.5, .25), out=256); g = T.g; box(T, (0, 2.0, 0), (2.7, 4.0, 1.8), 'barr_lime', .02); y = 4.0
     for q in (0, 1): n = len(T.P); slates(T, -1.5, 1.5, y - .1, 1.12, y + 1.0, .0, 6, w=.26, gone=.06) if q == 0 else T.again(a0, a1, rot=(0, 180, 0)); a0, a1 = (n, len(T.P)) if q == 0 else (a0, a1)
     V = np.array([(-1.42, y - .1, 1.0), (-1.42, y - .1, -1.0), (-1.42, y + .92, 0), (1.42, y - .1, 1.0), (1.42, y - .1, -1.0), (1.42, y + .92, 0)]); T.add((V, np.array([(0, 2, 1), (3, 4, 5), (0, 3, 2), (3, 5, 2), (1, 2, 4), (4, 2, 5)]), None), 'barr_lime'); T.beam((-1.5, y + 1.02, 0), (1.5, y + 1.02, 0), .16, .12, 'barr_slate', bow=0)
     for x, h in ((-.95, 1.6), (.8, 2.2)): box(T, (x, y + h / 2, .1), (.62, h + .6, .50), 'barr_brick', .012); box(T, (x, y + h + .32, .1), (.76, .12, .64), 'barr_brick', .008); [T.add(tube([(x + s, y + h + .36, .1), (x + s, y + h + .80, .1)], [.11, .09], 8, False), 'barr_brick') for s in (-.15, .15)]; m, _ = meld([lump((.36, .08, .30), g, (x, y + h + .38, .1), .2, 2)], .04, 2, 60); T.add(m, 'barr_snow')

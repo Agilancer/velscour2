@@ -169,7 +169,7 @@ def v_barr_marker():
 @make
 def v_barr_boots():
     """Six pairs, heels together, toes at forty-five degrees. The order was to stand fast."""
-    T = Thing('v_barr_boots', 528, sat=.95, light=1.12, blood=.42, land=FROST); g = T.g; at = {'footL': np.array([0, .095, 0.]), 'shinL': np.array([0, .5, -.01])}; n0 = len(T.P); shoe(T, at, 'L', tris=200, tall=.28, r=.064, out_=.0); n1 = len(T.P); V, F, U = lathe([(.060, .0), (.050, .012), (.022, .02), (.020, .045), (.001, .040)], 7); T.add((V + [0, .345, -.01], F, None), 'gut'); T.add(tube([(0, .33, -.012), (.004, .385, -.012)], [.020, .024], 6), 'tooth'); n2 = len(T.P); T.spot((0, .35, -.01), .055, WET, .85, .4)
+    T = Thing('v_barr_boots', 528, sat=.95, light=1.12, blood=.42, land=FROST, out=256); g = T.g; at = {'footL': np.array([0, .095, 0.]), 'shinL': np.array([0, .5, -.01])}; n0 = len(T.P); shoe(T, at, 'L', tris=200, tall=.28, r=.064, out_=.0); n1 = len(T.P); V, F, U = lathe([(.060, .0), (.050, .012), (.022, .02), (.020, .045), (.001, .040)], 7); T.add((V + [0, .345, -.01], F, None), 'gut'); T.add(tube([(0, .33, -.012), (.004, .385, -.012)], [.020, .024], 6), 'tooth'); n2 = len(T.P); T.spot((0, .35, -.01), .055, WET, .85, .4)
     X = np.linspace(-1.25, 1.25, 6); r0 = move(T, n0, n2, (X[0] - .055, 0, 0), (0, -40, 0), (0, 0, -.03)); T.spots = [[*(np.array(s[:3]) + [X[0] - .055, 0, 0]), *(np.array(s[3:6]) + [X[0] - .055, 0, 0]), *s[6:]] for s in T.spots]; T.again(n0, n2, (.11, 0, 0), (0, 80, 0), about=(X[0] - .055, 0, -.03)); n3 = len(T.P)
     for i in range(1, 6):
         if i == 3: continue
@@ -363,7 +363,7 @@ def v_barr_gun():
 @make
 def v_barr_shot():
     """Round shot, four by four. The count is right."""
-    T = Thing('v_barr_shot', 554, sat=.9, light=1.02, blood=.10, land=('hoar', .20), scale=1.5); g = T.g; r = .125; s_ = r * 2.0
+    T = Thing('v_barr_shot', 554, sat=.9, light=1.02, blood=.10, land=('hoar', .20), scale=1.5, out=256); g = T.g; r = .125; s_ = r * 2.0
     for q in (-1, 1): T.beam((-.58, .05, q * .54), (.58, .05, q * .54), .10, .09, 'barr_lime', bow=0, nick=.004); T.beam((q * .54, .05, -.50), (q * .54, .05, .50), .10, .09, 'barr_lime', bow=0, nick=.004)
     a = len(T.P); T.add(lump(r, g, (0, 0, 0), .015, 2), 'barr_iron'); b = len(T.P); P = []
     for l in range(4):
@@ -526,7 +526,7 @@ def v_barr_block():
 @make
 def v_barr_stretcher():
     """He was carried in. Nobody has written down that he is to be carried out."""
-    T = Thing('v_barr_stretcher', 562, sat=1., light=1.22, blood=.12, land=FROST, scale=1.6); g = T.g; Y = .56
+    T = Thing('v_barr_stretcher', 562, sat=1., light=1.22, blood=.12, land=FROST, scale=1.6, out=256); g = T.g; Y = .56
     for q in (-1, 1): T.pole((q * .33, Y, -1.18), (q * .33, Y, 1.18), .030, .028, 'barr_deal', bow=0, k=2); [T.beam((q * .30, 0, z), (-q * .30, Y - .02, z), .06, .06, 'barr_lime', bow=0, nick=.003) for z in (-.82, .82)]
     [T.beam((-.40, Y - .02, z), (.40, Y - .02, z), .07, .06, 'barr_lime', bow=0, nick=.003) for z in (-.82, .82)]
     P = np.array([(x, Y + .02 - .06 * (1 - (x / .33) ** 2), z) for z in np.linspace(-.96, .96, 7) for x in np.linspace(-.33, .33, 5)]); F = grid(None, 4, 6); T.add((np.vstack([P, P - UP * .012]), np.vstack([F[:, ::-1], F + len(P)]), None), 'sack'); shroud(T, (0, Y - .02, .72), (0, Y - .02, -.52), .31, .25, 'barr_coat', seed=3, head=False, knees=.0); feet(T, (0, Y + .05, .86), 1.0, tris=150, gap=.080, tag='61'); headof(T, (0, Y + .12, -.68), (.25, 1, .1), up=(0, .1, -1), k=1., tris=460, mouth=.9); T.add(tube([(-.10, Y + .05, -.60), (0, Y + .16, -.56), (.10, Y + .05, -.60)], .04, 5, flat=.5), 'barr_coat')

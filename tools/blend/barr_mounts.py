@@ -106,7 +106,7 @@ def gun_crew():
 @make
 def v_barr_ball():
     """What the gun has been given: as much ice as somebody."""
-    T = Thing('v_barr_ball', 232, sat=.86, light=1.05, blood=.5, S=1024, out=512, scale=.44); g = T.g
+    T = Thing('v_barr_ball', 232, sat=.86, light=1.05, blood=.5, S=1024, out=256, scale=.44); g = T.g
     C = Clay(.0062); p = face(C, (0, .0, .055), 1.12, turn((-14, 20, 0)).T, .95, 0., .8, 1., (0, 1)); C.egg((0, 0, 0), (.150, .148, .150), None, .012, 1); [C.egg(g.normal(0, 1, 3) * .075, (.075, .07, .075), None, .03, 1) for _ in range(5)]
     V, F, N = C.skin(lambda V, N: .004 * nz(V, 22, 3)); v, f = fewer(V, F, 760); T.add((v, f, None), 'barr_mt_ice', fine=(V, N)); teeth(T, p, 1.12, .95, None, 7, gone_=.2)
     T.spot(p(0, -.02, .09), .085, (.11, .115, .13), .75, .8); T.spot(p(0, -.075, .08), .055, (.16, .012, .010), .8, .6)

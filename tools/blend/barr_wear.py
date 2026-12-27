@@ -32,7 +32,7 @@ def shako(T, p, k=1., h=.165, flare=1.18, tilt=(0, 0, 0), at_=(0, .062, -.006), 
     """The cap: felt, wider at the top than at the bottom, a leather peak, a plate of brass with the number, a tuft. p: the face's own finder. broken: how far its crown has been stove in."""
     c = p(*at_); X = np.array([p(*(np.array(at_) + e)) - c for e in np.eye(3) * .1]); R = np.array([unit(x) for x in X]).T @ turn(tilt); n = 20; S = [(r * .97, -.012), (r * 1.0, .0), (r * 1.015, .022), (r * 1.0, .030), (r * (1 + (flare - 1) * .45), h * .5), (r * flare, h * .94), (r * flare * 1.03, h * .96), (r * flare * 1.03, h), (r * flare * .93, h * 1.005), (r * .55, h * .985), (.001, h * .98)]; V, F, U = lathe(S, n); a = np.arctan2(V[:, 0], V[:, 2]); V = V * [.93, 1, 1.10]
     if broken is not None: q = np.exp(-(((a - broken[0] + math.pi) % TAU - math.pi) / .8) ** 2) * sst(h * .35, h, V[:, 1]); V = V * (1 - .34 * q * broken[1])[:, None] ** np.array([1, 0, 1]) - np.outer(q * broken[1] * h * .30, [0, 1, 0])
-    W = lambda V: (V * k) @ R.T + c; T.add((W(V), F, U), stuff, bone=bone); f = lambda t, y, rr: W(np.array([[math.sin(t) * rr * .93, y, math.cos(t) * rr * 1.10]]))[0]
+    W = lambda V: (V * k) @ R.T + c; T.add((W(V), F, U), stuff, bone=bone); broken is None and T.add(tube(W(np.array([[math.sin(t) * r * flare * 1.02 * .93, h * .965, math.cos(t) * r * flare * 1.02 * 1.10] for t in np.linspace(0, TAU, 19)])), .0095 * k, 5), 'barr_tar', bone=bone); f = lambda t, y, rr: W(np.array([[math.sin(t) * rr * .93, y, math.cos(t) * rr * 1.10]]))[0]
     if visor:
         v = [];
         for u in np.linspace(-1.15, 1.15, 11): e = math.cos(u / 1.15 * 1.45); v += [[math.sin(u) * r * .94, .010, math.cos(u) * r * 1.10], [math.sin(u) * (r + .046 * e) * .95, -.012 - .012 * e, math.cos(u) * (r + .046 * e) * 1.12]]
@@ -42,7 +42,7 @@ def shako(T, p, k=1., h=.165, flare=1.18, tilt=(0, 0, 0), at_=(0, .062, -.006), 
         for y in np.linspace(-1, 1, 5):
             for x in np.linspace(-1, 1, 5): yy = h * .52 + y * .046; rr = r * (1 + (flare - 1) * yy / h) + .006; sh = w * (1 - .35 * max(0, -y) ** 2); P.append([math.sin(x * sh / r) * rr * .93, yy + (.010 * (1 - abs(x)) if y > .9 else -.012 * (1 - abs(x)) if y < -.9 else 0), math.cos(x * sh / r) * rr * 1.10])
         G = grid(None, 4, 4); P = np.array(P); nn = np.cross(P[G[0, 1]] - P[G[0, 0]], P[G[0, 2]] - P[G[0, 0]]); T.add(backed(W(P), G if nn[2] > 0 else G[:, ::-1]), plate, bone=bone); number(T, no, W(np.array([[0, h * .52, r * 1.13 * 1.10]]))[0], .048 * k, (.06, .055, .05), .0055 * k, R[:, 0], R[:, 1])
-    if cords: P = [f(t, h * (.74 - .16 * abs(math.sin(t * 1.0))), r * (1 + (flare - 1) * .7) + .006) for t in np.linspace(-1.5, 1.5, 9)]; T.add(tube(spline(P, 2), .0048 * k, 5), 'barr_belt', bone=bone); e = P[-1]; T.add(lump((.010 * k, .020 * k, .010 * k), T.g, e - UP * .022 * k, .1, 1), 'barr_belt', bone=bone)
+    if cords: P = [f(t, h * (.74 - .16 * abs(math.sin(t * 1.0))), r * (1 + (flare - 1) * .7) + .006) for t in np.linspace(-math.pi, math.pi, 13)]; T.add(tube(spline(P, 2), .0048 * k, 5), 'barr_belt', bone=bone); e = f(1.5, h * .58, r * (1 + (flare - 1) * .7) + .010); T.add(lump((.010 * k, .020 * k, .010 * k), T.g, e - UP * .022 * k, .1, 1), 'barr_belt', bone=bone)
     if plume: b = f(0, h * .94, r * flare * 1.01); u = R @ np.array([0, 1, .10]); T.add(tube([b - u * .02, b + u * plume * .3 * k, b + u * plume * .75 * k, b + u * plume * k], np.array([.008, .017, .019, .006]) * k, 7, shape=lambda a, i: 1 + .22 * math.cos(3 * a + i * 2)), 'barr_drill', bone=bone); T.straw(b + u * plume * .4 * k, u, 8, plume * .7 * k, .006 * k, stuff='barr_drill', bone=bone, open_=.22, droop=.1, r=.006)
     return f, c, R
 def body_front(V, F, y, x=0.): q = on(V, F)(np.array([x, y, .6])); return q[0], q[1]
@@ -69,7 +69,7 @@ def belts(T, at, V, F, w=.052, stuff='barr_belt', cross=True, waist=True, plate=
 def cuffs(T, at, r=.060, w=.075, stuff='barr_drill', sides='LR', k=1., btn=True):
     """The facings: a turned-back cuff in another cloth, with its three buttons."""
     for q in sides:
-        h, e = at['hand' + q], at['fore' + q]; d = unit(h - e); P = [h - d * (w + .016) * k, h - d * w * k, h - d * .012 * k, h - d * .004 * k]; T.pipe(P, np.array([r * .98, r * 1.10, r * 1.12, r * 1.02]) * k, 12, stuff=stuff, bone='fore' + q, deep=.04, flat=.94, shape=lambda a, i: 1 + .03 * math.cos(3 * a + i))
+        h, e = at['hand' + q], at['fore' + q]; d = unit(h - e); P = [h - d * (w + .016) * k, h - d * w * k, h - d * .012 * k, h - d * .004 * k]; T.pipe(P, np.array([r * .98, r * 1.10, r * 1.12, r * 1.02]) * k, 12, stuff=stuff, bone='fore' + q, deep=.04, flat=.94, shape=lambda a, i: 1 + .03 * math.cos(3 * a + i)); T.add(tube([h - d * .046 * k, h - d * .020 * k, h + d * .004 * k], np.array([r * .99, r * .84, .038]) * k, 12), 'barr_blue', bone='fore' + q)          # the end of the sleeve in it: without it the hand began in a hole
         if btn: f = unit(np.cross(d, UP)); f = f * (1 if f[2] > 0 else -1); u = np.cross(f, d); [T.add(lump(.0085 * k, T.g, h - d * (.020 + .020 * i) * k + unit(f + u * .3) * r * 1.09 * k, 0, 1), 'barr_brass', bone='fore' + q) for i in range(3)]
 def collar(T, at, r=.080, h=.056, stuff='barr_drill', k=1., open_=.16, lean=.16):
     """A stiff collar, open at the front: chin up, always."""
@@ -80,7 +80,7 @@ def unit_rows(V, m): V = V * np.array(m, float); return V / (np.linalg.norm(V, a
 def boards(T, at, k=1., stuff='barr_drill', fringe=True, sides='LR', w=.062):
     """Shoulder pieces: a crescent of worsted, with its fringe."""
     for q in sides:
-        s = 1 if q == 'L' else -1; a = at['arm' + q] + np.array([.012 * s, .052, -.004]) * k; n = at['neck'] + np.array([.085 * s, -.010, -.01]) * k; T.add(tube([n, (n + a) / 2 + UP * .010 * k, a], np.array([.024, .030, .036]) * k, 8, flat=.34), stuff, bone='arm' + q)
+        s = 1 if q == 'L' else -1; a = at['arm' + q] + np.array([.012 * s, .052, -.004]) * k; n = at['neck'] + np.array([.078 * s, -.030, -.01]) * k; T.add(tube([n, (n + a) / 2 + UP * .012 * k, a], np.array([.014, .028, .036]) * k, 8, flat=.34), stuff, bone='arm' + q)
         if fringe: T.add(put((lambda m: (m[0] * [1, .5, 1], m[1], None))(lump(w * k, T.g, (0, 0, 0), .08, 2)), a + np.array([.018 * s, .000, 0]) * k), stuff, bone='arm' + q); V, F, U = blades(a + np.array([.040 * s, .0, 0]) * k, (.75 * s, -1, 0), T.g, 14, .085 * k, .010 * k, open_=.45, droop=.5, r=.024 * k, seg=1); T.add((V, F, U), stuff, bone='arm' + q)
 def spats(T, at, tall=.30, r=.064, k=1., stuff='barr_felt', sides='LR', toe=.052, seed=1, tris=520):
     """Shoes, and gaiters to below the knee with a row of brass on the outside."""

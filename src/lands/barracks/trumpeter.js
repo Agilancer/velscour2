@@ -10,7 +10,7 @@ const horn = (r) => {
 };
 export const TRUMPETER = {
   foes: {
-    last_trumpeter: { name: 'The Last Trumpeter at Muster', hp: 6200, dmg: 28, r: 1.0, speed: 2.4, xp: 900, blood: 2, voice: 'barrhorn', title: 'He was never told', boss: 1, tall: 1.2, heavy: 9, glow: ['cold', .35], do: [
+    last_trumpeter: { name: 'The Last Trumpeter at Muster', hp: 6200, dmg: 28, r: 1.0, speed: 2.4, xp: 900, blood: 2, voice: 'barrhorn', title: 'He was never told', boss: 1, tall: 1.2, heavy: 9, glow: ['cold', .20], do: [
       strike('retreat', 0, 12, 13, 'barrretreat', { r: 6.0, pull: 3.4, wait: 1.25 }, { below: .33 }),
       strike('charge', 0, 14, 11, 'barrgallop', { n: 4, w: .95, gap: 2.7, l: 12, v: 15 }, { below: .66 }),
       strike('reveille', 0, 14, 17, 'barrreveille', { of: 'rank_and_file', n: 4, most: 9 }),
@@ -102,7 +102,7 @@ export const TRUMPETER = {
           [2.00, { root: [0, -.48, 0], hips: [-2, 0, 0], chest: [-8, 0, 0], neck: [-6, 0, 0], head: [-6, 0, 0], aL: [.84, .16, .40], fL: [-.72, .60, .20], hL: [-.80, .50, .10] }, 'o'],
           [2.56, { root: [0, -.48, -.02], hips: [-4, 0, 0], chest: [-12, 0, 0], neck: [-8, 0, 0], head: [-10, 0, 0], aL: [.84, .18, .38], fL: [-.74, .60, .16] }, 's'],
           [2.90, { root: [.10, -.86, .40], hips: [68, 0, 6], chest: [14, 0, 4], neck: [-10, 0, 0], head: [-14, 10, 0], aR: [.90, -.10, .40], fR: [.90, -.10, .40], hR: [.30, .10, .94], aL: [.80, .50, .20], fL: [-.20, .70, .60], kL: [.12, 0, -.30], kR: [.12, 0, -.60] }, 'i'],
-          [3.04, { root: [.10, -.90, .44], hips: [82, 0, 6], chest: [6, 0, 3], neck: [-8, 14, 0], head: [-8, 26, 0], aR: [.94, .10, .20], fR: [.94, .10, .30], hR: [.20, .10, .97], aL: [.90, .20, .10], fL: [.50, .40, .60], kL: [.13, 0, -.44], kR: [.13, 0, -.62] }, 'o'],
+          [3.04, { root: [.10, -.90, .44], hips: [82, 0, 6], chest: [6, 0, 3], neck: [-8, 14, 0], head: [-8, 26, 0], aR: [.84, .10, .52], fR: [.84, .10, .52], hR: [.20, -.02, .98], aL: [.46, .20, .86], fL: [.50, .46, .73], kL: [.13, 0, -.44], kR: [.13, 0, -.62] }, 'o'],
           [3.30, { root: [.10, -.92, .44], hips: [84, 0, 6], chest: [4, 0, 3], neck: [-6, 20, 0], head: [-6, 38, 0] }], [4.0, { root: [.10, -.92, .44], hips: [84, 0, 6], chest: [4, 0, 3], neck: [-6, 20, 0], head: [-6, 40, 0] }]], { full: true, hold: true, home: 99, fade: .08 }),
       },
     },

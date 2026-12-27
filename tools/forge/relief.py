@@ -2,29 +2,31 @@
 """Which way up is the relief of a model? Generated models keep their normal maps with green pointing down the picture, sculpted ones with green pointing up,
 and suits put together from both hold both. The game needs the tangents to agree with the map, patch by patch, or every crease is lit as a ridge.
 
-  . tools/meshy/env.sh; /opt/bl/venv/bin/python tools/forge/relief.py            measures (needs scipy) every model and writes assets/models/relief.json: for each that disagrees, the vertices to turn
-  ... tools/forge/relief.py --add a b c    measures only these and puts them into the list (after building or repainting a model)
+  . tools/meshy/env.sh; /opt/bl/venv/bin/python tools/forge/relief.py            measures (needs scipy) every model and turns what disagrees, in the file itself
+  ... tools/forge/relief.py --add a b c    measures only these and turns them (after building or repainting a model)
   ... tools/forge/relief.py a b c      says what it finds on these, writes nothing
-  ... tools/forge/relief.py --check    quick: every listed model still has the length it was measured at
+  ... tools/forge/relief.py --check    quick: every model that is still on the old list has the length it was measured at
 
 Three witnesses, patch by patch (a patch is a piece of the picture that hangs together):
   facets  a baked map leans the way the triangles under it lean
   curl    a map that comes from a real height closes round every little square, one way up only
   light   creases are painted darker than edges
-The models themselves stay as they are; src/core/glb.js turns the listed vertices while loading. A model whose length has changed since is left alone and has to be measured again."""
+Once the models stayed as they were and assets/models/relief.json said which vertices the game had to turn while loading; since they are packed (glb.py) the turning is done in the file, and the list holds only what another
+branch brings along unpacked: pack.py turns it for good and takes the line out. A listed model whose length has changed since is left alone and has to be measured again."""
 import glob, io, json, os, struct, sys
 import numpy as np
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb as G
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); DIR = os.path.join(ROOT, 'assets', 'models')
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; K = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}; FULL = {np.int8: 127, np.uint8: 255, np.int16: 32767, np.uint16: 65535}
 
 
 def read(f):
-    b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); base = 28 + n
+    b = G.read(f); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); base = 28 + n
 
     def acc(i):
         a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; T = CT[a['componentType']]; k = K[a['type']]; w = k * T().nbytes; st = v.get('byteStride') or w; o = base + v.get('byteOffset', 0) + a.get('byteOffset', 0)
@@ -32,7 +34,7 @@ def read(f):
 
     def pic(t):
         i = g['textures'][t['index']]['extensions']['EXT_texture_webp']['source']; v = g['bufferViews'][g['images'][i]['bufferView']]; o = base + v.get('byteOffset', 0); return Image.open(io.BytesIO(b[o:o + v['byteLength']])).convert('RGB')
-    return g, acc, pic, len(b)
+    return g, acc, pic, os.path.getsize(f)
 
 
 def one(f, S=512):
@@ -76,13 +78,13 @@ def main():
     if args and not add:
         for n, s, t, w in L: print(f'{n:30s}', w)
         return
-    out = json.load(open(file)) if add else {}
-    for n in names: out.pop(n, None)
+    out = json.load(open(file)); whole = part = 0
     for n, size, t, w in L:
-        if w['up'] > .9 and w['turn'] > .5: out[n] = [size]
-        elif .1 < w['up'] <= .9 and w['turn'] > .05: out[n] = [size, *runs(t)]
+        out.pop(n, None); f = os.path.join(DIR, n + '.glb')
+        if w['up'] > .9 and w['turn'] > .5: G.write(f, G.read(f), turn=[]); whole += 1
+        elif .1 < w['up'] <= .9 and w['turn'] > .05: G.write(f, G.read(f), turn=runs(t)); part += 1
     json.dump(out, open(file, 'w'), separators=(',', ':')); h = np.histogram([w['up'] for *_, w in L], 10, (0, 1))[0]
-    print(len(L), 'measured;', sum(len(v) == 1 for v in out.values()), 'turned whole,', sum(len(v) > 1 for v in out.values()), 'in part; share of green up, by tenths:', *h, '; file', os.path.getsize(file) // 1024, 'KB')
+    print(len(L), 'measured;', whole, 'turned whole,', part, 'in part; share of green up, by tenths:', *h, ';', len(out), 'left on the list')
 
 
 if __name__ == '__main__': main()

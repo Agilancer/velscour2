@@ -8,7 +8,7 @@ from scipy.sparse import coo_matrix, diags
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from PIL import Image
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from stretch import Glb, OUT
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from stretch import Glb, OUT, glb
 SIDES = ['legL', 'legR', 'armL', 'armR', 'cloth', 'trunk']
 
 
@@ -46,7 +46,7 @@ class Skin:
     def save(s, open_=False):
         g = s.G.g
         if open_: g['asset']['generator'] = 'Velscour 2 Forge*'                                                                                    # the star: this skin has been cut and shows its inside
-        j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); d = bytes(s.G.b); d += b'\0' * (-len(d) % 4); open(s.G.path, 'wb').write(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(d), len(j), 0x4E4F534A) + j + struct.pack('<II', len(d), 0x004E4942) + d)
+        j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); d = bytes(s.G.b); d += b'\0' * (-len(d) % 4); glb.write(s.G.path, struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(d), len(j), 0x4E4F534A) + j + struct.pack('<II', len(d), 0x004E4942) + d)
 
 
 LIMBS = {0: (('thighL', 'shinL', .115), ('shinL', 'footL', .088), ('footL', 'toeL', .075)), 1: (('thighR', 'shinR', .115), ('shinR', 'footR', .088), ('footR', 'toeR', .075)), 2: (('armL', 'foreL', .080), ('foreL', 'handL', .066), ('handL', 'handL', .10)), 3: (('armR', 'foreR', .080), ('foreR', 'handR', .066), ('handR', 'handR', .10))}

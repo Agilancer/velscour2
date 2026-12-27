@@ -42,8 +42,12 @@ def packed(b): return NAME.encode() in bytes(b[20:20 + struct.unpack('<I', b[12:
 def read(f): b = f if isinstance(f, (bytes, bytearray)) else open(f, 'rb').read(); return unpack(b) if packed(b) else b
 
 
-def write(f, b, pack=True):
-    b = squeeze(b) if pack and not packed(b) else b; open(str(f) + '~', 'wb').write(b); os.replace(str(f) + '~', f); return len(b)
+def write(f, b, pack=True, turn=None, snip=None):
+    """Saves a model, packed (and proved, point by point) unless PLAIN=1 or it is none of the Forge's. turn, snip: see squeeze."""
+    if pack and not os.environ.get('PLAIN') and (turn is not None or snip is not None or not packed(b)):
+        try: b = prove(read(b), turn, snip)[0]
+        except ValueError as e: print(f'{os.path.basename(str(f))} stays unpacked: {e}')
+    open(str(f) + '~', 'wb').write(b); os.replace(str(f) + '~', f); return len(b)
 
 
 def spans(ex):

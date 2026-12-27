@@ -62,7 +62,8 @@ export const altar = (LAMPS) => ({
       const H = o.w * A.U / 2; A.put('t_portal_arch', o.cx - H + 4, o.cz + H - 4.4, { r: 2.4, solid: 1.6, yaw: Math.PI / 2, s: 1.05, force: true, portal: true });
       A.take(o.cx - 8.6, o.cz - 8.6, 6);                                                                                                                 // it stands there itself
       for (const q of [-1, 1]) { const at = (u, v) => [(v + u) * .7071, (v - u) * .7071]; for (const [m, u, v, f] of [['v_altar_screen', 5.6, 6.6, { r: 1.9, solid: 1.1, force: true, yaw: D45 + (q < 0 ? Math.PI : 0) }], ['v_altar_tapers', 7.4, -7.2, LIGHT], ['v_altar_tapers', 9.6, -3.4, LIGHT], ['v_altar_rib', 11.4, -1.0, { r: 1, solid: .6, yaw: D45 + q * Math.PI / 2, force: true }], ['v_altar_rib', 11.0, 3.2, { r: 1, solid: .6, yaw: D45 + q * Math.PI / 2, force: true, s: .92 }], ['v_altar_prickets', 8.6, 5.4, LIGHT]]) { const [x, z] = at(q * u, v); set(o, A, m, x, z, f); } }
-      pool(o, A, 2.6, -3.6, -3.6); pool(o, A, 1.8, 2, 2); pool(o, A, 1.6, -7, 1); bits(o, A, GORE, 8, { away: 7 });
+      for (const y of [-1, -.5, 0, .5, 1]) for (const d of [5.4, 9.4, 13.4]) set(o, A, 'v_altar_gutter', -8.6 + Math.sin(D45 + y) * d, -8.6 + Math.cos(D45 + y) * d, { r: .05, solid: 0, force: true, yaw: D45 + y });     // the masons knew what they were building
+      pool(o, A, 1.8, 2, 2); pool(o, A, 1.6, -7, 1); bits(o, A, GORE, 8, { away: 7 });
     },
   },
 });

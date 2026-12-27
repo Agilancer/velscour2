@@ -2,6 +2,7 @@
 // whoever stands on them, no matter whose side he is on. Behind one the way in shuts. And the altar is there from the beginning, asleep: one sees it through the screen before one has any business with it.
 import { WORLD } from '../../render/surface.js';
 import { T, M } from '../../render/fx.js';
+import { SPLAT } from '../../render/gore.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), S = Math.sin, C = Math.cos, LORD = 'meat_altar', SW = 'v_altar_swell', WIDE = 1.35, RED = [[.30, .012, .010], [.20, .010, .010], [.38, .030, .022]], STONE = [[.15, .165, .150], [.11, .125, .115], [.20, .205, .18]];
 export class AltarBeneath {
   constructor(G) {
@@ -25,7 +26,7 @@ export class AltarBeneath {
   strike(k) { const G = this.G, h = G.hero, d = Math.hypot(h.x - this.x, h.z - this.z); this.pulse = Math.max(this.pulse, .8 + .2 * k); G.sound('heart', h.x + (this.x - h.x) * .2, h.z + (this.z - h.z) * .2, k * (d < 26 ? 1 : .7)); if (k > .6) G.stage.quake(.10 + .12 * k * Math.max(0, 1 - d / 60), h.x, h.z); this.beast()?.rig.thump?.(k); }
   /** A blister goes up like a fist under a sheet. */
   throws(x, z, r, H, big = 1) {
-    const G = this.G; G.vfx.p.burst(x, .2, z, { n: 14, up: 3, v: [1, 5 * big], r: .6, s: [.05, .16], cs: STONE, life: [.6, 1.3], t: T.splinter, add: 0, lit: 1, g: 13, land: 3, spin: 9 }); G.vfx.p.burst(x, .3, z, { n: 10, up: 2.6, v: [1, 4], r: .3, s: [.07, .2], cs: RED, life: [.5, 1], t: T.gob, add: 0, lit: 1, g: 11, land: 2 }); G.fx.m.add({ type: M.blob, x, z, r: r * .9, c: [.15, .012, .010], a: .6, life: 5, fin: .05, fout: .5, add: 0 }); G.sound('gib', x, z, .4, .7); const h = G.hero; if (!h.dead && Math.hypot(h.x - x, h.z - z) < r + h.r * .4) G.hurt(h, H, h.x - x, h.z - z);
+    const G = this.G; G.vfx.p.burst(x, .2, z, { n: 14, up: 3, v: [1, 5 * big], r: .6, s: [.05, .16], cs: STONE, life: [.6, 1.3], t: T.splinter, add: 0, lit: 1, g: 13, land: 3, spin: 9 }); G.vfx.p.burst(x, .3, z, { n: 10, up: 2.6, v: [1, 4], r: .3, s: [.07, .2], cs: RED, life: [.5, 1], t: T.gob, add: 0, lit: 1, g: 11, land: 2 }); G.stage.gore.splat(x, z, r * 1.8, r * 1.8, rnd(0, TAU), SPLAT.burst, 1); G.sound('gib', x, z, .4, .7); const h = G.hero; if (!h.dead && Math.hypot(h.x - x, h.z - z) < r + h.r * .4) G.hurt(h, H, h.x - x, h.z - z);
     for (const u of G.foes.slice()) if (!u.dead && !u.asleep && !u.F.boss && Math.hypot(u.x - x, u.z - z) < r + u.r) G.hurt(u, { c: h, el: 'blood', d: [u.hpMax * .10, u.hpMax * .15], crit: 0, m: {}, knock: 6, proc: true }, u.x - x, u.z - z);
   }
   /** The models of the blisters near the hero: they lie in the floor, fill before the beat, and stand up on it. */
@@ -41,7 +42,12 @@ export class AltarBeneath {
   gums(f, r) { const G = this.G, N = 11, W = .9; for (let i = 0; i < N; i++) { const a = f.yaw + (i / (N - 1) - .5) * 2.5, x = f.x + S(a) * (r + 5), z = f.z + C(a) * (r + 5); if (!G.nav.ok(x, z)) continue; G.after(i % 2 * .12, () => { const m = G.prop('v_altar_fang'), k = rnd(1.5, 1.9), T0 = W + 2.7; G.sound('dig', x, z, .3); if (!m) return; m.scale.setScalar(k); m.rotation.set(-.3 * C(a), a, .3 * S(a)); G.during(T0 + .5, (dt, t) => { const u = t < .5 ? (t / .5) ** 2 : t > T0 ? 1 - (t - T0) / .5 : 1; m.position.set(x, -1.3 * k * (1 - Math.max(0, u)), z); }, () => G.unprop('v_altar_fang', m)); }); } }
   // ---- candles
   snuff(on) { this.dark = on ? 1 : 0; if (on) { const G = this.G, f = G.boss; if (f) G.sound('wind', f.x, f.z, .5, .7); } }
-  candles(dt) { const G = this.G, to = Math.max(this.dark, this.phase >= 1 ? .35 : 0); this.dim += (to - this.dim) * (1 - Math.exp(-5 * dt)); if (this.dim < .01 && !this.was.size) return; for (const l of G.stage.lights.all) { if (!(l.c[0] > l.c[2] * 1.7) || l === G.lamp || l === G.boss?.lamp) continue; const w = this.was.get(l); if (w === undefined || Math.abs(l.p - w.q) > .01) this.was.set(l, { p: l.p, q: l.p }); const e = this.was.get(l); l.p = e.q = e.p * (1 - .82 * this.dim); } if (this.dim < .01 && to === 0) { for (const [l, e] of this.was) l.p = e.p; this.was.clear(); } }
+  candles(dt) {
+    const G = this.G, st = G.stage, to = Math.max(this.dark, this.phase >= 1 ? .30 : 0); this.dim += (to - this.dim) * (1 - Math.exp(-5 * dt)); this.sky ||= [st.moon.intensity, st.hemi.intensity]; st.moon.intensity = this.sky[0] * (1 - .62 * this.dim); st.hemi.intensity = this.sky[1] * (1 - .40 * this.dim);
+    if (this.dim < .01 && !this.was.size) return; for (const l of G.stage.lights.all) { if (!(l.c[0] > l.c[2] * 1.7) || l === G.lamp || l === G.boss?.lamp) continue; const w = this.was.get(l); if (w === undefined || Math.abs(l.p - w.q) > .01) this.was.set(l, { p: l.p, q: l.p }); const e = this.was.get(l); l.p = e.q = e.p * (1 - .82 * this.dim); } if (this.dim < .01 && to === 0) { for (const [l, e] of this.was) l.p = e.p; this.was.clear(); }
+  }
+  /** Where one looks in this fight: at the hero, but never without the altar. */
+  look(st) { const B = this.G.boss, h = this.G.hero, on = B?.kind === LORD && !this.G.over; this.eye = on ? 1.16 : 1; if (!on) return; const x = B.x - h.x, z = B.z - h.z, d = Math.hypot(x, z) || 1, k = Math.min(4.2, d * .36) / d; st.aim.x = h.x + x * k; st.aim.z = h.z + z * k; }
   // ---- the way in, and the altar itself
   gate() { const G = this.G, s = G.A.start, h = G.hero; if (this.shut || Math.hypot(h.x - s.x, h.z - s.z) < 7) return; this.shut = true; G.sound('slam', s.x, s.z, 1, .7); G.sound('squelch', s.x, s.z, 1, .6); G.stage.quake(.5, h.x, h.z); this.pulse = 1; G.after(.5, () => G.banner('It has swallowed', '#ffb8a0', .9)); }
   beast() { const B = this.G.boss; return B?.kind === LORD ? B.body : this.body; }

@@ -23,14 +23,14 @@ def lodge(T, i0, s0, to, off, rot, about, names, size=1.):
         else: p['bone'] = to.get((p['bone'] or '').split('>')[0].split('+')[0], to['']); p['W'] = None
     for q in T.spots[s0:]: q[0:3] = go(q[0:3]); q[3:6] = go(q[3:6]); q[6] *= size
     return go
-def guest(T, k, q, off, rot, names, arms, h=1.86, wide=.96, stuff='pallid', cloth=None, hd=None, tris=1000, seed=1, gaunt=.9, size=1.12, sleeve=.45):
+def guest(T, k, q, off, rot, names, arms, h=1.86, wide=.96, stuff='pallid', cloth=None, hd=None, tris=680, seed=1, gaunt=.9, size=1.12, sleeve=.45):
     """One of the congregation, from the belt up. k q: which of them. arms: {'L': (elbow, wrist), 'R': ...}, measured from his own shoulder. What is his head told: hd."""
     i0, s0 = len(T.P), len(T.spots); a = joints(h, wide, 1.1, 1., .5, .10, 1., .03); u = a['neck'][1] / 1.56
     for x, (e, w) in arms.items(): a['fore' + x] = a['arm' + x] + V3(*e); a['hand' + x] = a['arm' + x] + V3(*w)
     d = dict(mouth=.8, nose=1., eyes=1, gaunt=1, brow=1.05); d.update(hd or {}); M = man(T, a, wide, 1., gaunt, .95, tris=tris, stuff=stuff, head=d, hands=dict(curl=.34, splay=.26, long=1.2, claw=.3), legs='', claws=.012, seed=seed, cell=.0056); p, hk, mo = M.head; teeth(T, p, hk, mo, stuff='molar', gone_=.35)
     [T.spot(p(s * .030, -.002, .085), .020 * hk, (.075, .050, .050), .75, .5) for s in (-1, 1)]; T.spot(p(0, -.075, .075), .030 * hk, (.10, .035, .032), .7, .4); [T.spot(a['hand' + x], .10, LIVID, .7, .6, a['hand' + x] + (a['hand' + x] - a['fore' + x]) * .30) for x in 'LR']; [T.spot(a['fore' + x], .06, (.20, .10, .08), .45, .6) for x in 'LR']
     T.spot(a['hips'] + V3(0, .10, 0), .24, (.140, .072, .078), .85, .45, a['spine'] + V3(0, -.02, 0))
-    if cloth: garb(T, a, cloth, trunk=(.026, .032, .05), arms=(.074, .078, .092), folds=.012, tris=480, seed=seed + 20, hollow=.07, rest=(sleeve, 1.), cell=.0088)
+    if cloth: garb(T, a, cloth, trunk=(.026, .032, .05), arms=(.074, .078, .092), folds=.012, tris=330, seed=seed + 20, hollow=.07, rest=(sleeve, 1.), cell=.0088)
     o, i = ('L', 'R') if q == 'L' else ('R', 'L'); to = {'': 'bod' + k + q, 'hips': 'hips', 'neck': 'hed' + k + q, 'head': 'hed' + k + q, 'arm' + o: 'arm' + k + q, 'fore' + o: 'for' + k + q, 'hand' + o: 'for' + k + q, 'arm' + i: 'arn' + k + q, 'fore' + i: 'fon' + k + q, 'hand' + i: 'fon' + k + q}
     return (o, i, a, i0, s0, to, off, rot, size, k, q)
 def rind(T, c, r, a0, a1, wide, stuff, bone, ahead=(0, 0, 1), n=8, m=4, th=.10):
@@ -67,7 +67,7 @@ def meat_altar():
     C.path([(x, 1.07 + .02 * math.cos(x * 9), 1.06 - .16 * (x / 1.9) ** 2) for x in np.linspace(-2.05, 2.05, 9)], .22, .12, n=2); [C.egg((-1.92 + 3.84 * i / 10, 1.10, 1.14 - .16 * ((-1.92 + 3.84 * i / 10) / 1.9) ** 2), (.19, .16, .18), None, .05) for i in range(11)]; C.egg((0, 1.42, .30), (1.75, .40, 1.05), None, .03, -1); C.on('breast'); C.egg((0, 2.45, -1.55), (1.72, 1.18, .62), None, .3); C.egg((0, 2.05, -1.25), (1.9, .50, .42), None, .25); C.egg((0, 3.50, -1.28), (.95, .34, .42), None, .25); C.cap((0, 3.62, -.92), (0, 3.36, -.86), .20, .14, .12)
     for s in (-1, 1): C.path([(s * 1.05, 4.05, -1.15), (s * .82, 3.72, -.95), (s * .50, 3.42, -.84), (s * .30, 3.22, -.80)], [.16, .15, .12, .08], .16, n=3); C.path([(s * .30, 3.66, -.90), (s * .24, 3.45, -.80), (s * .26, 3.20, -.78)], [.07, .09, .06], .10, n=3)
     for s in (-1, 1): C.egg((s * .62, 2.75, -1.12), (.60, .62, .34), None, .2); C.path([(s * 1.55, 3.05, -1.20), (s * 1.10, 2.75, -.92), (s * .80, 2.35, -.80), (s * .40, 2.05, -.84)], [.12, .15, .14, .10], .16, n=3)
-    C.egg((0, 2.72, -.86), (.52, .60, .34), None, .05, -1); W = lambda P: C.weights(P, .10, names); V, F, N = C.skin(meaty(9, .045, .016, 1.1, .03)); v, f = fewer(V, F, 2900); T.add((v, f, None), 'flank', bone='*', fine=(V, N), W=W(v)); T.P[-1]['full'] = (V, F); ask = on(v, f)
+    C.egg((0, 2.72, -.86), (.52, .60, .34), None, .05, -1); W = lambda P: C.weights(P, .10, names); V, F, N = C.skin(meaty(9, .045, .016, 1.1, .03)); v, f = fewer(V, F, 2150); T.add((v, f, None), 'flank', bone='*', fine=(V, N), W=W(v)); T.P[-1]['full'] = (V, F); ask = on(v, f)
     for i in range(11):                                                     # what holds the lower teeth: stones of the front that was once an altar's
         x = -1.92 + 3.84 * i / 10; z = 1.13 - .16 * (x / 1.9) ** 2
         if i in (3, 8): tooth(T, (x, 1.12, z), (g.normal(0, .06), 1, .10), .40, .26, .22, blunt=.7, bone='hips', n=8); continue

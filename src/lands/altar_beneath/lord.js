@@ -5,7 +5,7 @@ import { MAKE } from '../../anim/beasts.js';
 import { qRot, clamp, lerp, sstep, wob, TAU, DEG } from '../../core/math.js';
 const { K, struck } = MAKE, S = Math.sin, C = Math.cos, V = new Float64Array(12), GUESTS = ['aL', 'aR', 'bL', 'bR'], SIDE = [['L', 1], ['R', -1]], wrap = (a) => Math.atan2(S(a), C(a));
 /** Where the tongue lies: at rest, drawn in before it is thrown, and out along the floor (how far, of all of it; how high). */
-const COIL = [[0, 1.30, -.70], [0, 1.42, -.25], [0, 1.52, .20], [0, 1.66, .55], [0, 1.86, .70], [0, 2.02, .48], [0, 1.98, .15]], OUT = [[0, 0], [.03, 0], [.09, .10], [.26, -.62], [.50, -1.22], [.75, -1.26], [1, -1.28]];
+const COIL = [[0, 1.30, -.70], [0, 1.42, -.25], [0, 1.52, .20], [0, 1.66, .55], [0, 1.86, .70], [0, 2.02, .48], [0, 1.98, .15]], OUT = [[0, 0], [.03, 0], [.09, .10], [.32, -.70], [.62, -1.22], [.92, -1.26], [1, -1.28]];
 export class Lord extends Beast {
   constructor(inst, def, model) {
     super(inst, def, model, { lap: 1, lids: 1, flail: 1, spill: 1, spread: 1 }); this.H = 1; this.low = this.ch.map(() => false); const n = this.names.length, done = new Set(); this.order = []; while (this.order.length < n) for (let i = 0; i < n; i++) if (!done.has(i) && (this.par[i] < 0 || done.has(this.par[i]))) { done.add(i); this.order.push(i); }

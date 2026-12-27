@@ -363,12 +363,12 @@ def v_altar_swell():
     """The floor takes a breath before it does this. Who listens has time to step aside."""
     T = Thing('v_altar_swell', 122, **{**PROP, 'keeps': (.55, .30)}); g = T.g; rs = np.array([0, .30, .62, .88, 1.08, 1.22, 1.32]); ys = np.array([.70, .67, .53, .34, .15, .04, -.02]); n = 18; V = [(0, .70, 0)]
     for r, y in zip(rs[1:], ys[1:]): V += [(math.sin(a) * r * (1 + .04 * math.sin(a * 5 + r * 3)), y + (.022 * math.sin(a * 3 + r * 7) + .018 * math.cos(a * 7)) * (y > .1), math.cos(a) * r * (1 + .04 * math.sin(a * 5 + r * 3))) for a in np.linspace(0, TAU, n + 1)[:-1]]
-    F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [t for j in range(5) for i in range(n) for a, b in [(1 + j * n + i, 1 + j * n + (i + 1) % n)] for t in ((a, a + n, b + n), (a, b + n, b))]; V, F = np.array(V, float), np.array(F); T.add((V, F, None), 'gum')
+    F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [t for j in range(5) for i in range(n) for a, b in [(1 + j * n + i, 1 + j * n + (i + 1) % n)] for t in ((a, a + n, b + n), (a, b + n, b))]; V, F = np.array(V, float), np.array(F); T.add((V, F, None), 'blister')
     hi = lambda r_: float(np.interp(r_, rs, ys))
     for i in range(9):
-        a = i * TAU / 9 + g.normal(0, .12); Q = [(math.sin(a + t) * r_, hi(r_), math.cos(a + t) * r_) for r_, t in ((.20, 0), (.50, .16), (.82, -.04), (1.14, .12))]; [T.spot(p, .030, (.165, .100, .165), .75, .4, q) for p, q in zip(Q, Q[1:])]
+        a = i * TAU / 9 + g.normal(0, .12); Q = [(math.sin(a + t) * r_, hi(r_), math.cos(a + t) * r_) for r_, t in ((.20, 0), (.50, .16), (.82, -.04), (1.14, .12))]; [T.spot(p, .045, (.13, .045, .065), .8, .35, q) for p, q in zip(Q, Q[1:])]
         if i % 3 == 0: vessel(T, V, F, Q, .030, 'bluevein', k=2, n=4, sink=.30)
-    T.spot((0, .70, 0), .52, (.42, .35, .25), .60, .25); T.spot((0, .72, 0), .16, (.36, .10, .09), .6, .2); return T
+    T.spot((0, .70, 0), .44, (.30, .135, .115), .62, .22); T.spot((0, .74, 0), .15, (.40, .30, .20), .7, .2); return T
 @make
 def v_altar_fang():
     """A tooth where there was a flagstone."""

@@ -2,11 +2,13 @@
 import { T, M, B } from '../../render/fx.js';
 import { say, HEMP, BONE, DUST } from './common.js';
 export { beasts } from './swinging_motion.js';
-const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
+const WOOD = [[.26, .17, .09], [.18, .12, .07], [.34, .24, .14]], TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
 export const foes = {
   hanged_one: foe('Hanged One', 72, 13, .46, 2.7, 24, 'oss_hanged', { blood: 1.1 }, [strike('swing', 2.2, 8, 7.5, 'osspass', { l: 8.4, out: .74, back: .68 }), blow('atk', 2.4, 120, 1.7, { bleed: true }), blow('kick', 2.1, 70, 2.3, { knock: 6 })]),
+  // sly: until you have gone past, it is a coffin
+  coffin_crab: foe('Coffin Crab', 108, 16, .66, 2.6, 30, 'oss_coffin', { sly: 1, runs: .8, blood: 1.2 }, [strike('cask', 2, 7.5, 7, 'osscasket', { r: 1.75, t: .54 }), blow('atk', 2.3, 110, 1.9, { bleed: true, knock: 2 }), blow('sweep', 2.5, 150, 2.6, { knock: 4 })]),
 };
 export const who = {}, die = {}, is = {}, falls = {}, own = {};                                      // none of them walks like a man (anim/creatures.js)
 
@@ -25,6 +27,18 @@ export const deeds = ({ line, spot, dust, at, live }) => {
         }, () => { R.hold = null; });
       },
     },
+    /** Down over whoever stands there, and shut. It holds them for as long as it takes; and as long as it chews it does not run. */
+    osscasket: {
+      warn(f, S, lead, t) { const G = f.G, p = G.nav.free(t.x + (t.vx || 0) * .25, t.z + (t.vz || 0) * .25, 2) || { x: f.x, z: f.z }; f.aim = false; f.loop = [p.x, p.z]; f.yaw = at(f, { x: p.x, z: p.z }); spot(f, p.x, p.z, S.r, lead + S.t); G.sound('dig', f.x, f.z, .4); },
+      go(f, S, H) {
+        const G = f.G, [x, z] = f.loop, x0 = f.x, z0 = f.z; f.busy = Math.max(f.busy, S.t + 1.1); G.sound('whoosh', x0, z0, 1); dust(G, x0, z0, 8, 1.2);
+        G.during(S.t, (dt, w) => { if (f.dead) { f.y = 0; return; } const u = Math.min(1, w / S.t), e = u * u * (3 - 2 * u); f.x = x0 + (x - x0) * e; f.z = z0 + (z - z0) * e; f.y = Math.sin(Math.PI * Math.min(1, u * 1.02)) * 1.35; }, () => {
+          f.y = 0; if (f.dead) return; const got = new Set(); say(G, 'oss_shut', x, z); G.stage.quake(.4, x, z); dust(G, x, z, 14, 1.8); G.vfx.p.burst(x, .3, z, { n: 9, up: 3, v: [2, 5], r: .7, s: [.06, .16], cs: WOOD, life: [.7, 1.2], t: T.splinter, add: 0, lit: 1, g: 13, land: 3, spin: 10 });
+          G.circle(f, x, z, S.r, (q) => { const near = Math.hypot(q.x - x, q.z - z) < S.r * .72 + q.r; G.hurt(q, H(near ? 1.15 : .6, { knock: near ? 0 : 5, m: { bleed: true } }), q.x - x, q.z - z); if (near) { got.add(q); G.afflict(q, 'slow', 72, 1.0); } });
+          for (const w of [.26, .52]) G.after(w, () => { if (!live(f)) return; G.sound('hit', f.x, f.z, .7); for (const q of got) if (!q.dead && Math.hypot(q.x - f.x, q.z - f.z) < 1.7) { G.hurt(q, H(.34, { m: { bleed: true } }), 0, 0); G.vfx.p.burst(q.x, .9, q.z, { n: 7, v: [1, 3.4], up: 2, s: [.05, .12], c: [.30, .02, .02], life: [.5, .9], t: T.drop, add: 0, lit: 1, g: 11, land: 1 }); } });
+        });
+      },
+    },
   };
 };
 
@@ -35,6 +49,14 @@ export const voices = ({ D, R }) => ({
     for (let i = 0, n = w === 'attack' ? 4 : 9; i < n; i++) A.hiss(o, t + i * d * .5 / n + R(0, .015), .028, R(520, 820) / s, R(320, 460), 11, 'bandpass', .75, .003);                                      // the throat clicking
     A.throat(o, t + d * .2, d * .75, 108 / s, (w === 'attack' ? 190 : 84) / s, [[360, 460, 10], [900, 1150, 10], [2200, 2500, 9]], { v: .28, rough: .75, breath: 1.9, at: .08 }); A.hiss(o, t, d * .5, 900, 2600, 2.2, 'bandpass', .3, d * .3);
   },
+  /** Several people in a box, none of whom has the room to say what he means. */
+  oss_coffin: (A, c, o, t, w, s) => {
+    const d = D[w], n = w === 'attack' ? 2 : w === 'die' ? 3 : 4; for (let i = 0; i < n; i++) { const x = t + i * R(.10, .17); A.tone(o, x, .09, R(120, 150) / s, 62, 'sine', .55, .003); A.hiss(o, x, .035, 900, 340, 2.4, 'bandpass', .8, .002); }
+    [1, 1.26, 1.62].forEach((k, i) => A.throat(o, t + .08 + i * .07, d * .75, 104 * k / s, (w === 'attack' ? 150 : w === 'die' ? 52 : 88) * k / s, [[260, 380, 6], [640, 560, 6], [1100, 950, 5]], { v: .30 - i * .05, rough: .45, breath: .8, at: .07 })); if (w === 'die') for (let i = 0; i < 9; i++) A.hiss(o, t + .5 + i * R(.05, .09), .03, R(500, 1400), 300, 4, 'bandpass', .5, .002);
+    let x = t; for (let i = 0; i < 8; i++) { const f = 300 + 90 * Math.sin(i * .9); A.tone(o, x, .05, f, f * .8, 'sawtooth', .05, .005); x += R(.04, .06); }
+  },
+  /** The lid. */
+  oss_shut: (A, c, o, t, w, s) => { A.tone(o, t, .28, 118 / s, 40, 'sine', 1, .002); A.hiss(o, t, .12, 1500, 260, 1.2, 'bandpass', 1.1, .002); for (let i = 0; i < 6; i++) A.tone(o, t + .02 + i * .013, .10, R(1500, 3200), R(1200, 2400), 'triangle', .07, .002); },
   /** The rope, and what it is made fast to. */
   oss_creak: (A, c, o, t, w, s) => { let x = t; for (let i = 0; i < 15; i++) { const k = i / 15, f = (210 + 260 * k * k) / s * R(.96, 1.05); A.tone(o, x, .045, f, f * .82, 'sawtooth', .05 + .10 * k, .004); A.hiss(o, x, .025, f * 7, f * 5, 8, 'bandpass', .20 + .3 * k, .002); x += R(.05, .075) * (1 - k * .45); } A.tone(o, t, .7, 74, 96, 'sine', .22, .2); },
 });

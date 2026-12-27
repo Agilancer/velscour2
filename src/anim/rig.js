@@ -48,7 +48,7 @@ const GRIP = 8;                                                        // a seco
 export class Rig {
   /** inst from glb.instance(); def from creatures.js */
   constructor(inst, def, model) {
-    this.tall = model?.height || 1.8;
+    this.tall = model?.height || 1.8; this.stiff = model?.extras?.hang && model;
     this.o = inst; this.def = def; const B = model.bones, n = this.n = B.length; this.par = B.map((b) => b.parent); this.id = Object.fromEntries(B.map((b, i) => [b.name, i]));
     this.rp = new Float64Array(n * 3); this.rw = new Float64Array(n * 3); this.lq = new Float64Array(n * 4); this.wq = new Float64Array(n * 4); this.wp = new Float64Array(n * 3); this.sc = new Float64Array(n).fill(1);
     B.forEach((b, i) => { for (let k = 0; k < 3; k++) { this.rp[i * 3 + k] = b.pos[k]; this.rw[i * 3 + k] = b.pos[k] + (b.parent < 0 ? 0 : this.rw[b.parent * 3 + k]); } });
@@ -392,6 +392,7 @@ export class Rig {
     if (this.palm) this.offer(this.palm, dt);
     const F = this.fell = this.falling(), top = this.layers[this.layers.length - 1], down = top && top.hold && top.out === null && top.name?.startsWith('die') && this.leg.L !== undefined && !this.def.quad ? clamp(top.t / .35 - .4) : 0; if (F || down || this.sink) this.limp(F, dt, down); if (F) this.drag(F);
     this.wdt = dt; if (this.fists) { this.sinew('L'); this.sinew('R'); } else { if (!this.def.quad && !(this.fell > .5)) for (const s of ['L', 'R']) if (this.armR[s] && id['hand' + s] !== undefined) this.ease(s, 1, .5); this.wring('L'); this.wring('R'); } this.late = false; this.steady(dt); if (this.late && this.fists && this.shy) this.again(); if (this.late && this.holds) for (const h of this.holds) if (h.pull && (h.W ?? h.w) > .3) this.regrip(h, dt);
+    if (this.stiff && (this.fell || this.flat)) this.flop(dt);
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
     const s = this.st; s.x = st.x; s.y = st.y || 0; s.z = st.z; s.yaw = st.yaw; s.scale = sc; const r = this.o.root; r.position.set(st.x, st.y || 0, st.z); r.rotation.y = st.yaw; r.scale.setScalar(sc);
@@ -617,6 +618,32 @@ export class Rig {
     }
   }
 
+  /** Stiff things on his back that have a root of their own (tools/rig/joint.py: wings on the shoulders, a ring behind the head). In life they are one with the chest and cost nothing. When the breast comes down they fall over about that root, in a fifth of a second and with one small bounce, until they lie flat on his back, his arm, the floor; the floor pushes them there sooner. What hangs on both shoulders
+   *  is torn off the upper one. When he stands again they swing back. y0: the floor; f: how steeply the thing leans down from its root, the best of all ways to lie: not in the floor, not in him, and low. */
+  flop(dt) {
+    const c = this.chestI, M = this.o.mesh, sz = this.tall / 1.8, h = Math.min(dt, .034), at = (n) => { const i = this.id[n]; return i === undefined ? null : new THREE.Vector3(this.wp[i * 3], this.wp[i * 3 + 1], this.wp[i * 3 + 2]); }, C = new THREE.Quaternion(this.wq[c * 4], this.wq[c * 4 + 1], this.wq[c * 4 + 2], this.wq[c * 4 + 3]), O = at('chest'), I = new THREE.Quaternion(), R = stiffs(this.stiff, c), y0 = .008, up = new THREE.Vector3(), X = new THREE.Vector3();
+    const F = this.flat ||= (() => { const s = M.skeleton, o = R.things.map((t) => this.o.points[t.names[0]]); M.skeleton = new THREE.Skeleton([...s.bones, ...o], [...s.boneInverses, ...R.things.map((t) => new THREE.Matrix4().makeTranslation(-t.at[0].x - this.rw[c * 3], -t.at[0].y - this.rw[c * 3 + 1], -t.at[0].z - this.rw[c * 3 + 2]))]); s.dispose(); return { s, o, down: false, L: R.things.map(() => ({ u: 0, v: 0, q: new THREE.Quaternion(), p: null, g: 0 })) }; })();
+    if (!M.geometry.whole) M.geometry = R.skin(M.geometry); F.down = !!this.fell && (F.down || (this.fell > .25 && O.y < .20 * sz)); let still = !this.fell;
+    const now = [C.x, C.y, C.z, C.w, O.x, O.y, O.z]; if (F.was && now.every((v, i) => Math.abs(v - F.was[i]) < 3e-4)) F.calm += h; else { F.was = now; F.calm = 0; } if (this.fell && F.calm > .6) return;          // the dead do not stir: nothing more to reckon
+    const S = this.fell ? [['hips', 'chest', .12], ['chest', 'neck', .12], ['neck', 'head', .08], ['armL', 'foreL', .065], ['armR', 'foreR', .065], ['foreL', 'handL', .05], ['foreR', 'handR', .05]].map(([a, b, r]) => [at(a), at(b), r * sz]).filter((q) => q[0] && q[1]) : null;
+    R.things.forEach((t, k) => {
+      const L = F.L[k], was = L.q.clone();
+      if (!this.fell) { L.u = L.v = L.up = 0; L.q.slerp(I, 1 - Math.exp(-14 * h)); if (L.q.angleTo(I) > .01) still = false; } else {
+        if (!F.down && !L.u && L.q.w > .99999 && t.pts.every((p) => O.y + X.copy(p).applyQuaternion(C).y > y0)) return;          // still falling, and the floor is not there yet
+        const roots = t.at.map((p) => p.clone().applyQuaternion(C).add(O)); if (!L.p || (L.u < .02 && roots.length > 1)) L.p = t.at[roots.length > 1 && roots[1].y < roots[0].y ? 1 : 0]; const r = roots[t.at.indexOf(L.p)], n = t.n.clone().applyQuaternion(C), m = t.mid.clone().sub(L.p); m.addScaledVector(t.n, -m.dot(t.n)); const l = m.length(), u = m.clone().divideScalar(l), w = u.clone().cross(t.n);
+        { const y = n.y < 0 ? -1 : 1; if (!L.g || (y !== L.g && Math.abs(n.y) > .22)) L.g = y; } const H = m.applyQuaternion(C).setY(0), out = r.clone().sub(roots.length > 1 ? O : at('head') || O).setY(0); if (out.length() > .05) H.addScaledVector(out.normalize(), l * (roots.length > 1 ? .35 : .8)); if (H.length() < .02) H.set(0, 0, 1).applyQuaternion(C).setY(0); H.normalize();
+        const P = t.pts.map((p) => { const d = p.clone().sub(L.p); return [d.dot(u), d.dot(t.n) * L.g, d.dot(w) * L.g]; }), W = H.clone().cross(new THREE.Vector3(0, 1, 0)), cost = (f) => { const s = Math.sin(f), e = Math.cos(f); let low = 9, top = -9, deep = 0, mean = 0; for (const [a, b, z] of P) { const y = r.y - a * s + b * e; low = Math.min(low, y); top = Math.max(top, y); mean += y / P.length; if (a * a + b * b + z * z < .008) continue; X.copy(H).multiplyScalar(a * e + b * s).addScaledVector(W, z).add(r); X.y = y; for (const [A, B, q] of S) { const x = B.x - A.x, o = B.y - A.y, v = B.z - A.z, i = clamp(((X.x - A.x) * x + (y - A.y) * o + (X.z - A.z) * v) / (x * x + o * o + v * v)); deep = Math.max(deep, q - Math.hypot(X.x - A.x - x * i, y - A.y - o * i, X.z - A.z - v * i)); } } return 30 * Math.max(0, y0 - low) + 8 * deep + .5 * top + mean + Math.abs(f) * .01; };
+        const all = L.f === undefined || L.n++ % 6 === 0, a = all ? -10 : Math.max(-10, L.best - 2), z = all ? 28 : Math.min(28, L.best + 2); L.n ||= 1; let f = 0, best = 99; for (let i = a; i <= z; i++) { const q = cost(i * .05) + (L.f === undefined ? 0 : Math.abs(i * .05 - L.f) * .02); if (q < best) { best = q; f = i * .05; L.best = i; } } for (let i = .025; i > .003; i /= 2) for (const e of [f - i, f + i]) { const q = cost(e); if (q < best) { best = q; f = e; } } L.f = L.f === undefined ? f : L.f + (f - L.f) * (1 - Math.exp(-20 * h));
+        const U = H.clone().multiplyScalar(Math.cos(L.f)).setY(-Math.sin(L.f)), N = H.clone().multiplyScalar(Math.sin(L.f)).setY(Math.cos(L.f)).multiplyScalar(L.g), a4 = new THREE.Matrix4().makeBasis(U, N, U.clone().cross(N)), b4 = new THREE.Matrix4().makeBasis(u, t.n, w), to = C.clone().invert().multiply(new THREE.Quaternion().setFromRotationMatrix(a4.multiply(b4.transpose())));
+        if (F.down) { L.v += 50 * h; L.u += L.v * h; if (L.u >= 1) { L.u = 1; L.v = L.v > 2 ? -.28 * L.v : 0; } }
+        const low = (q) => { let y = 9; const Q = C.clone().multiply(q); for (const p of t.pts) y = Math.min(y, X.copy(p).sub(L.p).applyQuaternion(Q).y + r.y); return y; }; let e = L.u; L.q.copy(I).slerp(to, e); let y = low(L.q); while (y < y0 && e < 1) { e = Math.min(1, e + .04); const q = I.clone().slerp(to, e), z = low(q); if (z > y) { y = z; L.q.copy(q); L.u = e; } }
+        const an = was.angleTo(L.q), mx = 20 * h; if (an > mx) L.q.copy(was.slerp(L.q, mx / an)); L.up = Math.max(0, y0 - low(L.q));          // his shoulder is in the floor by a hand: the thing is lifted out of it
+      }
+      const p = L.p || t.at[0], o = F.o[k]; o.quaternion.copy(L.q); o.position.copy(t.at[0]).sub(p).applyQuaternion(L.q).add(p); if (L.up > 0) o.position.add(up.set(0, L.up, 0).applyQuaternion(C.clone().invert()));
+    });
+    if (still) { F.o.forEach((o, k) => { o.quaternion.identity(); o.position.copy(R.things[k].at[0]); }); M.skeleton.dispose(); M.skeleton = F.s; M.geometry = M.geometry.whole || M.geometry; this.flat = null; }
+  }
+
   /** What is thick and hangs on a chain (spring option low) lies on the floor beside the dead, each link where the one before it ends; w: how far down he is. */
   drag(w) { const { wp, wq, lq, par } = this; for (const S of this.spr) { if (!S.low) continue; const i = S.i; qRot(T, 24, wq, i * 4, S.v[0], S.v[1], S.v[2]); let x = T[24], y = T[25], z = T[26], h = Math.hypot(x, z); if (h < .05) { x = .05; h = Math.hypot(x, z); } const v = lerp(y, clamp((S.low - wp[i * 3 + 1]) / S.L, -.985, .985), w), m = Math.sqrt(1 - v * v) / h; qArc(T, 16, T[24], y, T[26], x * m, v, z * m); for (let q = 0; q < 4; q++) T[20 + q] = wq[i * 4 + q]; qMul(wq, i * 4, T, 16, T, 20); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i); } }
 
@@ -673,6 +700,17 @@ export class Rig {
 
   /** World position of a bone's origin (after update). */
   at(name, v = new THREE.Vector3()) { const i = (this.id[name] ?? 0) * 3, s = this.st, c = Math.cos(s.yaw), n = Math.sin(s.yaw), x = this.wp[i] * s.scale, z = this.wp[i + 2] * s.scale; return v.set(s.x + x * c + z * n, s.y + this.wp[i + 1] * s.scale, s.z + z * c - x * n); }
+}
+
+/** What of a model stands stiffly on the chest (extras.hang): of each thing its roots, its middle, the way its flat side looks and a few dozen of its points, from the chest's own point; and the skin of the whole for whoever lies there: the points that hang on the chest twice hang with the first share on the thing's root. Reckoned once, when the first of them falls. */
+function stiffs(m, c) {
+  if (m.stiffs) return m.stiffs; const G = m.geo.attributes, P = G.position, J = G.skinIndex, K = G.skinWeight, V = THREE.Vector3, W = m.bones.map((b) => new V(...b.pos)); m.bones.forEach((b, i) => { if (b.parent >= 0) W[i].add(W[b.parent]); }); const nb = m.bones.length, skin = J.clone(), things = m.extras.hang.map((names) => ({ names, at: names.map((n) => new V(...m.points[n].pos)), all: [] })), p = new V();
+  for (let i = 0; i < P.count; i++) { if (J.getX(i) !== c || J.getY(i) !== c) continue; p.fromBufferAttribute(P, i).sub(W[c]); let k = 0, d = 9; things.forEach((t, j) => { for (const a of t.at) if (p.distanceTo(a) < d) { d = p.distanceTo(a); k = j; } }); skin.setX(i, nb + k); if (K.getX(i) > .5) things[k].all.push(p.clone()); }
+  for (const t of things) {
+    t.mid = t.all.reduce((a, b) => a.add(b), new V()).divideScalar(t.all.length); const s = [0, 0, 0, 0, 0, 0], cell = new Map(); for (const q of t.all) { const x = q.x - t.mid.x, y = q.y - t.mid.y, z = q.z - t.mid.z, r = x * x + y * y + z * z, k = `${Math.floor(q.x / .045)},${Math.floor(q.y / .045)},${Math.floor(q.z / .045)}`; s[0] += x * x; s[1] += x * y; s[2] += x * z; s[3] += y * y; s[4] += y * z; s[5] += z * z; if (!(cell.get(k)?.r >= r)) cell.set(k, { r, q }); }
+    const e = s[0] + s[3] + s[5]; t.n = new V(.3, .2, 1); for (let i = 0; i < 80; i++) { const { x, y, z } = t.n; t.n.set((e - s[0]) * x - s[1] * y - s[2] * z, (e - s[3]) * y - s[1] * x - s[4] * z, (e - s[5]) * z - s[2] * x - s[4] * y).normalize(); } t.pts = [...cell.values()].map((o) => o.q); t.all = null;          // the way in which it is thinnest
+  }
+  return (m.stiffs = { things, skin: (g) => { const k = '*' + g.uuid, C = m.cuts ||= {}; if (C[k]) return C[k]; const v = new THREE.BufferGeometry(); for (const a in g.attributes) v.setAttribute(a, a === 'skinIndex' ? skin : g.attributes[a]); v.setIndex(g.index); v.boundingBox = g.boundingBox; v.boundingSphere = g.boundingSphere; v.lod = g.lod; v.low = g.low; v.setDrawRange(g.drawRange.start, g.drawRange.count); v.whole = g; return (C[k] = v); } });
 }
 
 const HEM = [[.34, .46, .54], [.44, .60, .76], [.50, .72, .88]];         // how far the three joints of a hem may stand from hanging, in radians: in front, at the side, behind

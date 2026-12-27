@@ -144,7 +144,7 @@ def v_bell_wall_brick():
 @make
 def v_bell_wall_channel():
     """The main launder comes out of the furnace house, along the wall and down to the pits. Nobody has told the furnace that they have stopped."""
-    T = Thing('v_bell_wall_channel', 12, sat=.88, light=1.18, blood=.04, S=1024, out=512, scale=2.0, keeps=(.45, .2), glow=((1., .68, .26), .5, 1.25)); g = T.g; yardwall(T, seed=5)
+    T = Thing('v_bell_wall_channel', 12, sat=.88, light=1.09, blood=.04, S=1024, out=512, scale=2.0, keeps=(.45, .2), glow=((1., .68, .26), .5, 1.25)); g = T.g; yardwall(T, seed=5)
     P = np.array([(-2.30, 3.28, .20), (-1.5, 3.18, .21), (-.7, 3.06, .22), (.1, 2.95, .22), (.85, 2.86, .22)]); trough(T, P, .15); trough(T, [(.98, 1.42, .23), (.35, 1.33, .26), (-.25, 1.24, .28), (-.9, 1.12, .32)], .15)
     T.add(tube(spline([(.80, 2.90, .22), (.93, 2.89, .22), (.985, 2.6, .23), (.98, 2.0, .23), (.95, 1.46, .23)], 3), [.055, .055, .05, .045, .04, .036, .034, .034, .034, .034, .036, .040, .05], 6), 'molten'); T.add(tube(spline([(-.80, 1.17, .31), (-.98, 1.14, .33), (-1.05, .9, .36), (-1.04, .4, .38), (-1.02, .10, .40)], 3), [.05, .05, .05, .045, .04, .034, .032, .032, .032, .034, .036, .04, .05], 6), 'molten')
     for x, y in ((-2.0, 3.22), (-1.1, 3.10), (-.2, 2.98), (.62, 2.88), (.80, 1.38), (.10, 1.28), (-.62, 1.16)): T.beam((x, y - .10, .0), (x, y - .10, .42), .11, .09, 'rust', seg=9, bow=0, twist=0); T.beam((x, y - .55, .0), (x, y - .12, .34), .06, .05, 'rust', seg=9, bow=0, twist=0)
@@ -183,7 +183,7 @@ def kneeler(T, c, k=1., ry=0, stuff='clayskin', eyes=False, bone=None, tris=1300
 @make
 def v_bell_wall_moulds():
     """Shelves for the halves of the moulds. The founder never threw one away: here one sees who has been a bell."""
-    T = Thing('v_bell_wall_moulds', 14, sat=.84, light=1.18, blood=.05, S=1024, out=512, scale=2.0, keeps=(.45, .2)); g = T.g; yardwall(T, seed=11)
+    T = Thing('v_bell_wall_moulds', 14, sat=.84, light=1.09, blood=.05, S=1024, out=512, scale=2.0, keeps=(.45, .2)); g = T.g; yardwall(T, seed=11)
     for x in (-1.80, -.02, 1.80): T.beam((x, -.05, .12), (x, 3.42, .10), .13, .13, 'grey', seg=1.4); T.beam((x, -.05, .60), (x, 3.0, .55), .11, .11, 'grey', seg=1.4)
     for y in (.52, 1.52, 2.50): T.beam((-1.92, y, .56), (1.92, y + .03, .56), .09, .10, 'grey', seg=1.5); [T.add(board((-1.92, y + .06, z), (1.92, y + .08, z), .235, .035, g, (0, 1, 0), ragged=.06), 'planks') for z in (.20, .44)]
     # one half, seen from inside: a bell's hollow with a face and two hands pressed into it; made once and shelved again and again
@@ -198,7 +198,7 @@ def unit_rows(V): return V / (np.linalg.norm(V, axis=1, keepdims=True) + 1e-9)
 @make
 def v_bell_wall_scaffold():
     """The scaffold for whoever had to go up to the gutters. Copper sheets, a hoist, three bells that were too small to sell."""
-    T = Thing('v_bell_wall_scaffold', 15, sat=.88, light=1.18, blood=.05, S=1024, out=512, scale=2.0, keeps=(.45, .2)); g = T.g; yardwall(T, seed=14)
+    T = Thing('v_bell_wall_scaffold', 15, sat=.88, light=1.09, blood=.05, S=1024, out=512, scale=2.0, keeps=(.45, .2)); g = T.g; yardwall(T, seed=14)
     for x in (-1.72, .12, 1.78): T.beam((x, -.1, .72), (x + .03, 4.95, .66), .13, .13, 'grey', seg=1.6); [T.beam((x, y, -.05), (x, y, .86), .10, .10, 'grey', seg=9) for y in (1.72, 3.30)]
     for y in (1.72, 3.30): T.beam((-2.2, y - .10, .70), (2.2, y - .07, .70), .11, .11, 'grey', seg=1.6); [T.add(board((-2.15 + g.uniform(-.05, .05), y + .07, z), (2.15 + g.uniform(-.1, .1), y + .08, z), .225, .04, g, (0, 1, 0), ragged=.12), 'planks') for z in (.16, .40, .63)]
     T.beam((-1.70, .2, .76), (.10, 1.70, .76), .09, .07, 'grey', seg=1.2); T.beam((.14, 1.85, .76), (1.76, 3.25, .74), .09, .07, 'grey', seg=1.2)
@@ -230,14 +230,14 @@ def v_bell_post_flue():
 @make
 def v_bell_post_derrick():
     """A mast of oak with one bell on an arm. It is rung when somebody falls into a pit; one hears it often."""
-    T = Thing('v_bell_post_derrick', 23, sat=.9, light=1.18, blood=.05, S=1024, out=512, scale=1.9, keeps=(.5, .22)); g = T.g; T.beam((0, -.2, 0), (.05, 5.55, .02), .34, .32, 'yardoak', seg=1.0, bow=.006); T.beam((-.55, -.05, .0), (.55, -.02, .0), .30, .24, 'yardoak', seg=9); T.beam((0, -.05, -.55), (0, -.02, .55), .30, .22, 'yardoak', seg=9)
+    T = Thing('v_bell_post_derrick', 23, sat=.9, light=1.09, blood=.05, S=1024, out=512, scale=1.9, keeps=(.5, .22)); g = T.g; T.beam((0, -.2, 0), (.05, 5.55, .02), .34, .32, 'yardoak', seg=1.0, bow=.006); T.beam((-.55, -.05, .0), (.55, -.02, .0), .30, .24, 'yardoak', seg=9); T.beam((0, -.05, -.55), (0, -.02, .55), .30, .22, 'yardoak', seg=9)
     for x, z in ((.5, 0), (-.5, 0), (0, .5), (0, -.5)): T.beam((x, .06, z), (x * .22, 1.05, z * .22), .14, .12, 'yardoak', seg=9)
     T.beam((.0, 4.72, -.35), (.02, 4.80, 1.02), .20, .20, 'yardoak', seg=9); T.beam((0, 3.95, .10), (0, 4.70, .78), .13, .12, 'yardoak', seg=9); bell(T, (0, 3.98, .80), .30, 1.0, n=16, bands=(.2, 1.2), stuff='greenbell'); T.add(tube([(0, 4.50, .80), (0, 4.72, .80)], .03, 5), 'rust'); T.rope([(0, 3.68, .80), (.02, 2.6, .60), (.02, 1.5, .28), (.05, 1.30, .20)], .016, stuff='bellrope'); T.coil((.02, 1.35, .0), (0, 1, 0), .20, 3, .022, stuff='bellrope'); T.coil((.03, 4.1, .0), (0, 1, 0), .20, 2, .024, stuff='rust')
     V = np.array([(x * w, y, z * w) for w, y in ((.24, 5.50), (.25, 5.56), (.03, 5.82)) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]); T.add((V, grid(None, 4, 2)[:, ::-1], None), 'patina'); [T.spot((x, 5.5, z), .08, PALE, .8, .8, (x, g.uniform(2.5, 4.4), z)) for x, z in ((.12, .16), (-.12, .16), (.17, -.05), (-.17, .03), (0, -.17))]; return T
 @make
 def v_bell_post_stub():
     """A pier somebody took down for its bricks as far as he could reach."""
-    T = Thing('v_bell_post_stub', 24, sat=.88, light=1.18, blood=.08, S=1024, out=512, scale=1.4, keeps=(.5, .22)); g = T.g; T.beam((0, -.1, 0), (0, .5, 0), 1.10, 1.10, 'loam', seg=9, bow=0, nick=.01, twist=0); V, F, U = beam((0, .5, 0), (0, 2.5, 0), .90, .90, g, bow=0, nick=.01, seg=.25, twist=0); k = np.clip((V[:, 1] - 1.2) / 1.3, 0, 1); V[:, 1] -= k * (.55 * (V[:, 0] + V[:, 2] * .6 + .3) + .25 * nz(V, 3, 2)); T.add((V, F, U), 'yardbrick')
+    T = Thing('v_bell_post_stub', 24, sat=.88, light=1.09, blood=.08, S=1024, out=512, scale=1.4, keeps=(.5, .22)); g = T.g; T.beam((0, -.1, 0), (0, .5, 0), 1.10, 1.10, 'loam', seg=9, bow=0, nick=.01, twist=0); V, F, U = beam((0, .5, 0), (0, 2.5, 0), .90, .90, g, bow=0, nick=.01, seg=.25, twist=0); k = np.clip((V[:, 1] - 1.2) / 1.3, 0, 1); V[:, 1] -= k * (.55 * (V[:, 0] + V[:, 2] * .6 + .3) + .25 * nz(V, 3, 2)); T.add((V, F, U), 'yardbrick')
     bricks(T, [((g.uniform(-.36, .36), y, g.uniform(-.36, .36)), g.uniform(0, 180)) for y in (1.95, 2.02, 1.85, 1.75)] + [((math.sin(a) * r, .04, math.cos(a) * r), a * 57) for a, r in ((.4, .78), (1.1, .9), (2.0, .75), (3.0, .85), (4.4, .8), (5.4, .95), (.7, 1.1))], turn_=16); [T.spot((x, 1.9, .46), .12, GREEN, .8, .8, (x, .6, .47)) for x in (-.25, .15)]; return T
 
 
@@ -353,7 +353,7 @@ def lumpface(T, c, M, r, stuff='flesh', bone=None, tris=520, open_=.55):
 @make
 def v_bell_waxrack():
     """The wax room keeps them on hooks, so that they do not lose their shape. They are poured from life. It has to be quick."""
-    T = Thing('v_bell_waxrack', 37, sat=.80, light=1.10, blood=.06, out=1024, S=1024, scale=1.8, keeps=(.5, .24)); g = T.g; gallows(T, 1.85, 2.75, .15, .62, 'grey'); T.beam((-1.85, .50, -.05), (1.85, .52, -.05), .12, .10, 'grey', seg=1.2)
+    T = Thing('v_bell_waxrack', 37, sat=.80, light=1.01, blood=.06, out=1024, S=1024, scale=1.8, keeps=(.5, .24)); g = T.g; gallows(T, 1.85, 2.75, .15, .62, 'grey'); T.beam((-1.85, .50, -.05), (1.85, .52, -.05), .12, .10, 'grey', seg=1.2)
     for i, (x, h, arms, legs, y) in enumerate(((-1.12, 1.76, 'LR', 'LR', .56), (.02, 1.84, 'L', 'LR', .52), (1.12, 1.70, 'LR', '', .62))):
         J = hung(h, 1.36 if i else 1.25); q, fp = somebody(T, J, (x, y, .02 * i), turn((0, (-12, 6, 18)[i], 0)), 1., 'waxskin', tris=1900, arms=arms, legs=legs, gaunt=.35, feet=dict(toes=.4), head=dict(mouth=.35 * i, eyes=.4, gaunt=.3), hands=dict(curl=.25)); n_ = q(J['neck']); T.add(tube([n_ + [0, -.02, -.06], n_ + [0, .20, -.12], A3(n_[0], 2.80, -.02)], .018, 5), 'rust'); [T.spot(fp(a, -.001, .08), .020, (.30, .22, .13), .9, .5) for a in (.03, -.03)]
         ends = [J['footL'], J['footR']] if legs else [J['thighL'] - [0, .1, 0], J['thighR'] - [0, .06, 0]]; ends += [J['handL'] - [0, .15, 0]] + ([J['handR'] - [0, .15, 0]] if 'R' in arms else [J['armR'] - [0, .10, 0]])
@@ -379,7 +379,7 @@ def tongue(T, p, d, k=1., bone=None, stuff='gut'):
 @make
 def v_bell_tongues():
     """A bell is tuned by its tongue. So the tuner took out whatever could spoil the note, and hung it with the ones it belonged to."""
-    T = Thing('v_bell_tongues', 39, sat=.92, light=1.08, blood=.30, out=512, S=1024, scale=1.6, keeps=(.5, .24)); g = T.g; gallows(T, 1.32, 2.25, .12, .45, 'grey'); T.beam((-1.32, 1.42, .0), (1.32, 1.44, .0), .10, .10, 'grey', seg=1.2); T.add(board((-1.30, .70, .02), (1.30, .72, .02), .30, .05, g, (0, .2, 1)), 'planks')
+    T = Thing('v_bell_tongues', 39, sat=.92, light=0.99, blood=.30, out=512, S=1024, scale=1.6, keeps=(.5, .24)); g = T.g; gallows(T, 1.32, 2.25, .12, .45, 'grey'); T.beam((-1.32, 1.42, .0), (1.32, 1.44, .0), .10, .10, 'grey', seg=1.2); T.add(board((-1.30, .70, .02), (1.30, .72, .02), .30, .05, g, (0, .2, 1)), 'planks')
     for i, x in enumerate(np.linspace(-1.08, 1.08, 7)):
         L_ = .74 - .055 * i; y = 2.24; k = L_ / .74; T.add(tube([(x, y - L_ * t, .02) for t in (-.04, .5, .80, .88, .95, 1.03, 1.08, 1.18)], np.array([.022, .024, .030, .062, .085, .060, .026, .020]) * k, 8), 'bronze' if i in (1, 4) else 'oldbronze'); T.add(tube([(x + math.sin(a) * .045, y + .02 - math.cos(a) * .045, .02) for a in np.linspace(0, TAU, 9)], .012, 4), 'rust')
     for i, x in enumerate(np.linspace(-1.12, 1.12, 11)): z = .075; T.add(tube([(x, 1.44, .02), (x, 1.44, z + .03)], [.012, .010], 5), 'rust'); tongue(T, (x, 1.45, z), (g.normal(0, .12), -1, .12), g.uniform(1.05, 1.5)); T.spot((x, 1.40, .06), .06, GORE, .9, .4, (x + g.normal(0, .02), 1.05, .05))
@@ -401,7 +401,7 @@ def v_bell_bench():
 @make
 def v_bell_scale():
     """One pays by weight. In the one pan a bell, in the other whoever is to be put into it; they add to the one or cut from the other until it is level."""
-    T = Thing('v_bell_scale', 41, sat=.90, light=1.06, blood=.22, out=1024, S=1024, scale=1.9, keeps=(.5, .24)); g = T.g; T.beam((0, -.1, -.1), (0, 3.95, -.1), .26, .26, 'yardoak', seg=1.4); [T.beam((x, .04, z - .1), (x * .15, 1.15, z * .15 - .1), .16, .15, 'yardoak', seg=9) for x, z in ((.95, 0), (-.95, 0), (0, .85), (0, -.85))]; T.beam((-1.05, .08, -.1), (1.05, .08, -.1), .20, .18, 'yardoak', seg=1.2); T.beam((0, .08, -1.0), (0, .08, .8), .20, .18, 'yardoak', seg=1.2)
+    T = Thing('v_bell_scale', 41, sat=.90, light=0.98, blood=.22, out=1024, S=1024, scale=1.9, keeps=(.5, .24)); g = T.g; T.beam((0, -.1, -.1), (0, 3.95, -.1), .26, .26, 'yardoak', seg=1.4); [T.beam((x, .04, z - .1), (x * .15, 1.15, z * .15 - .1), .16, .15, 'yardoak', seg=9) for x, z in ((.95, 0), (-.95, 0), (0, .85), (0, -.85))]; T.beam((-1.05, .08, -.1), (1.05, .08, -.1), .20, .18, 'yardoak', seg=1.2); T.beam((0, .08, -1.0), (0, .08, .8), .20, .18, 'yardoak', seg=1.2)
     a, b = A3(-1.75, 3.62, .06), A3(1.75, 4.02, .06); P = spline([a, a * .5 + b * .5 + [-.8, .10, 0], (a + b) / 2 + [0, .16, 0], a * .5 + b * .5 + [.8, .10, 0], b], 3); T.add(tube(P, [.045, .05, .055, .06, .066, .07, .075, .07, .066, .06, .055, .05, .045], 8), 'patina'); T.add(lathe([(.16, -.05), (.17, 0), (.16, .05), (.001, .06)], 14), 'bronze', (0, 3.98, .10), (90, 0, 0)); T.add(tube([(0, 3.98, .12), (0, 4.45, .12)], [.03, .008], 6), 'bronze')
     for e, y, r in ((a, 1.02, .74), (b, 1.60, .66)):
         c = A3(e[0], y, .06); V, F, _ = lathe([(.001, -.10), (.4, -.08), (.86, .0), (1., .08), (.97, .09), (.84, .03), (.4, -.03), (.001, -.05)], 18); T.add((V * [r, 1, r] + c, F, None), 'patina'); [T.add(tube([c + [math.sin(x) * r * .97, .08, math.cos(x) * r * .97], e - [0, .12, 0]], .012, 4), 'rust') for x in (.5, 2.6, 4.7)]; T.add(tube([e + [0, .02, 0], e - [0, .16, 0]], .022, 5), 'rust')
@@ -459,7 +459,7 @@ def v_bell_big():
 @make
 def v_bell_core():
     """A mould begins as a heap of brick with clay on it. The board has the shape of the bell cut out of it, and goes round and round until there is nothing else."""
-    T = Thing('v_bell_core', 47, sat=.84, light=1.05, blood=.03, out=512, S=1024, scale=1.5, keeps=(.5, .22)); g = T.g; P = [(b[0] * .80, b[1] * .84 + .12) for b in BELL[2:]]; V, F, _ = lathe(P, 20); V = V * (1 + .02 * nz(V, 4, 2))[:, None]; a = np.arctan2(V[:, 0], V[:, 2]); u, f = hem(V, F, ~((np.abs(a - 2.4) < .62) & (V[:, 1] > .40) & (V[:, 1] < 1.0))); T.add((V[u], f, None), 'loam')
+    T = Thing('v_bell_core', 47, sat=.84, light=0.97, blood=.03, out=512, S=1024, scale=1.5, keeps=(.5, .22)); g = T.g; P = [(b[0] * .80, b[1] * .84 + .12) for b in BELL[2:]]; V, F, _ = lathe(P, 20); V = V * (1 + .02 * nz(V, 4, 2))[:, None]; a = np.arctan2(V[:, 0], V[:, 2]); u, f = hem(V, F, ~((np.abs(a - 2.4) < .62) & (V[:, 1] > .40) & (V[:, 1] < 1.0))); T.add((V[u], f, None), 'loam')
     for y in np.arange(.46, 1.0, .10): r = np.interp(y, [p[1] for p in P], [p[0] for p in P]) - .07; [T.beam(A3(math.sin(x - .15) * r, y, math.cos(x - .15) * r), A3(math.sin(x + .15) * r, y, math.cos(x + .15) * r), .10, .085, 'yardbrick', seg=9, bow=0, twist=0) for x in (1.95 + (int(y * 10) % 2) * .16, 2.28 + (int(y * 10) % 2) * .16, 2.62 + (int(y * 10) % 2) * .12)]
     T.beam((-.95, .06, 0), (.95, .06, 0), .20, .14, 'yardoak', seg=9); T.beam((0, .06, -.95), (0, .06, .95), .20, .14, 'yardoak', seg=9); T.add(tube([(0, 1.3, 0), (0, 2.05, 0)], .035, 7), 'rust'); B = [(r + .02, y) for r, y in P[1:]] ; V = np.array([(r, y, 0) for r, y in B] + [(1.05 if y < 1.0 else .92, y, 0) for r, y in B] ); m = len(B); V = np.vstack([V + [0, 0, .02], V - [0, 0, .02]]); F = [f for i in range(m - 1) for f in ((i, i + m, i + m + 1), (i, i + m + 1, i + 1))]; F = np.array(F); F = np.vstack([F[:, ::-1], F + 2 * m]); V = V @ turn((0, -40, 0)).T; T.add((V, F, None), 'planks'); T.beam(A3(0, 1.70, 0), A3(1.0, 1.60, 0) @ turn((0, -40, 0)).T, .08, .07, 'yardoak', seg=9); T.beam(A3(.92, 1.62, 0) @ turn((0, -40, 0)).T, A3(1.0, .45, 0) @ turn((0, -40, 0)).T, .07, .06, 'yardoak', seg=9); sandring(T, .95, .06, .2, stuff='loam', seed=2); return T
 @make
@@ -508,7 +508,7 @@ def v_bell_ladle():
 @make
 def v_bell_split():
     """A mould that did not hold. It went on for a long time."""
-    T = Thing('v_bell_split', 54, sat=.88, light=1.05, blood=.05, out=512, S=1024, scale=1.2, keeps=(.55, .28), glow=((1., .68, .26), .5, 1.25)); g = T.g; P = [(.62, -.02), (.63, .10), (.56, .34), (.46, .66), (.38, .92), (.24, 1.05), (.12, 1.08), (.16, 1.24), (.12, 1.24), (.001, 1.12)]; V, F, _ = lathe(P, 26); a = np.arctan2(V[:, 0], V[:, 2]); V = V * (1 + .03 * nz(V, 4, 3))[:, None]; c1 = np.abs(a - .25 - .16 * np.sin(V[:, 1] * 8)) < .15 - .06 * V[:, 1]; c2 = (np.abs(a + 1.35 + .2 * np.sin(V[:, 1] * 7)) < .13) & (V[:, 1] < .7); u, f = hem(V, F, ~(c1 | c2)); T.add((V[u], f, None), 'clayskin'); V, F, _ = lathe([(r * .86, y) for r, y in P[:6]], 18); T.add((V, F, None), 'molten')
+    T = Thing('v_bell_split', 54, sat=.88, light=0.97, blood=.05, out=512, S=1024, scale=1.2, keeps=(.55, .28), glow=((1., .68, .26), .5, 1.25)); g = T.g; P = [(.62, -.02), (.63, .10), (.56, .34), (.46, .66), (.38, .92), (.24, 1.05), (.12, 1.08), (.16, 1.24), (.12, 1.24), (.001, 1.12)]; V, F, _ = lathe(P, 26); a = np.arctan2(V[:, 0], V[:, 2]); V = V * (1 + .03 * nz(V, 4, 3))[:, None]; c1 = np.abs(a - .25 - .16 * np.sin(V[:, 1] * 8)) < .15 - .06 * V[:, 1]; c2 = (np.abs(a + 1.35 + .2 * np.sin(V[:, 1] * 7)) < .13) & (V[:, 1] < .7); u, f = hem(V, F, ~(c1 | c2)); T.add((V[u], f, None), 'clayskin'); V, F, _ = lathe([(r * .86, y) for r, y in P[:6]], 18); T.add((V, F, None), 'molten')
     for y in (.30, .74): r = np.interp(y, [p[1] for p in P[:6]], [p[0] for p in P[:6]]) + .02; T.add(tube([(math.sin(a) * r, y, math.cos(a) * r) for a in np.linspace(.55, TAU - .05, 17)], .022, 4), 'rust')
     T.add(tube(spline([(.12, .10, .50), (.16, .03, .72), (.36, .02, 1.02), (.30, .02, 1.30)], 3), np.linspace(.12, .05, 10), 7, flat=.35), 'molten'); T.add(tube(spline([(-.52, .06, .10), (-.80, .02, .20), (-1.02, .02, .05)], 3), [.09, .09, .08, .07, .06, .05, .03], 7, flat=.35), 'bronze'); [T.add(lump((.10, .05, .08), g, (x, .03, z), .3, 1), 'clayskin') for x, z in ((.55, .55), (-.35, .72), (.75, .25))]; return T
 @make

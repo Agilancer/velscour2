@@ -5,7 +5,7 @@ const DOWN = { aL: [.46, -.60, .66], fL: [.10, -.90, .42], hL: [.10, -.42, .90],
 /** What the folding adds, in degrees; and how far the hips come down, in leg lengths. */
 const BENT = { hips: [36, 0, 0], spine: [25, 0, 0], chest: [27, 0, 0], neck: [-26, 0, 1], head: [-32, 0, 4] }, LOW = -.40;
 function pose(r, st, dt, add) {
-  r.fold ??= 0; r.folds ??= 0; const to = r.fold, d = Math.min(1, dt * 1.7); r.folds += Math.max(-d, Math.min(d, to - r.folds)); const u = r.folds * r.folds * (3 - 2 * r.folds), ci = r.ci, PL = r.plus, down = !!st.still;
+  r.fold ??= 1; r.folds ??= 1; const to = r.fold, d = Math.min(1, dt * 1.7); r.folds += Math.max(-d, Math.min(d, to - r.folds)); const u = r.folds * r.folds * (3 - 2 * r.folds), ci = r.ci, PL = r.plus, down = !!st.still;
   for (const c of ['aL', 'fL', 'hL', 'aR', 'fR', 'hR']) { const i = ci[c] * 3, a = UP[c], b = DOWN[c], s = c.at(-1) === 'R' ? 1 : 1; let x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, z = a[2] + (b[2] - a[2]) * u; const l = Math.hypot(x, y, z); r.base[i] = x / l * s; r.base[i + 1] = y / l; r.base[i + 2] = z / l; }
   const L = r.layers[r.layers.length - 1], lies = L && L.name.startsWith('die') ? Math.max(0, 1 - L.t / .9) ** 2 : 1, k = down ? 0 : u * lies;                     // dying undoes it if (k < .002) return;
   for (const c in BENT) { const i = ci[c] * 3; PL[i] += BENT[c][0] * k; PL[i + 1] += BENT[c][1] * k; PL[i + 2] += BENT[c][2] * k; } add('root', 0, LOW * k, -.10 * k); add('kL', .12 * k, 0, .10 * k); add('kR', .12 * k, 0, -.10 * k);

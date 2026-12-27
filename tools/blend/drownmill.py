@@ -562,15 +562,15 @@ def v_mill_bed():
     for i in range(4): strip(side(i, -1), side(i, -.25), top, low); strip(side(i, -.25), side(i, .8), low, low + .004); strip(side(i, .8), side(i, 1), low + .004, top)
     for q in np.arange(1.0, 6.9, .11):                                     # the mason's pick went across the way the corn goes
         for a in np.arange(.03, W, .16 / q + .02): b = a + lean(q) + g.normal(0, .02); T.spots.append([*o(q + g.normal(0, .06), b, top), *o(q + g.normal(0, .06) + .02, b + .07 / q, top), .020, .10, .115, .14, .55, .9]) if g.random() < .16 else None
-    for q, u, r, c, m in ((1.7, .5, .55, .03, .6), (3.1, .2, .7, .035, .5), (3.6, .75, .6, .085, .22), (4.7, .4, .85, .03, .55), (5.6, .8, .7, .09, .22), (6.3, .25, .6, .028, .6), (2.5, .85, .35, .025, .6), (5.4, .1, .4, .08, .25), (4.1, .55, .3, .02, .6)): T.spot(o(q, u * W + lean(q), top), r, (c * .95, c, c * 1.08), m, .85)          # wet once, dry now, and where he goes round it is polished
+    for q, u, r, c, m in ((1.7, .5, .55, .03, .42), (3.1, .2, .7, .035, .34), (4.7, .4, .85, .03, .36), (6.3, .25, .6, .028, .42), (2.5, .85, .35, .025, .42), (4.1, .55, .3, .02, .42), (5.5, .75, .4, .025, .36)): p_ = o(q, u * W + lean(q), top); T.spot(p_, r * .62, (c * .95, c, c * 1.08), m, .9); [T.spot(p_ + [math.sin(e) * r * .55, 0, math.cos(e) * r * .55], r * g.uniform(.25, .45), (c * .95, c, c * 1.08), m, .9) for e in g.uniform(0, TAU, 3)]          # wet, and not one of them round
     a1 = len(T.P)
     for k in range(1, 6): T.again(a0, a1, rot=(0, math.degrees(k * W), 0))
     for k in range(6):
         for q in (2.4, 5.6): a = k * W + lean(q); c = o(q, a, top + .004); s_ = np.array([math.cos(a), 0, -math.sin(a)]); T.beam(c - s_ * .20, c + s_ * .20, .055, .016, 'iron', seg=.3, nick=.003); [T.beam(c + s_ * .19 * e - unit(c * [1, 0, 1]) * .07, c + s_ * .19 * e + unit(c * [1, 0, 1]) * .07, .055, .016, 'iron', seg=.2, nick=.003) for e in (-1, 1)]
         # what is in the furrows: thick outside, trodden to nothing towards the eye
         for i in range(4):
-            q0 = g.uniform(2.6, 4.8) if g.random() < .8 else 5.9; L = np.arange(q0, 6.95, .26); mid = side(i, .28); ridge(T, [o(q, mid(q) + k * W, low + .010) for q in L], .26, .046, int(k * 7 + i), step=.24, holes=g.random() < .6)
+            q0 = g.uniform(2.6, 4.8) if g.random() < .8 else 5.9; L = np.arange(q0, 6.95, .26); mid = side(i, .28); ridge(T, [o(q, mid(q) + k * W + .012 * math.sin(q * 5.1 + i) / q, low + .006) for q in L], .17, .034, int(k * 7 + i), step=.17, stuff='trodden', holes=True); far_ = [q for q in L if q > g.uniform(5.2, 6.1)]; len(far_) > 2 and ridge(T, [o(q, mid(q) + k * W + .012 * math.sin(q * 5.1 + i) / q, low + .016) for q in far_], .12, .034, int(k * 11 + i + 3), step=.15, holes=True)
     # the eye, with the spindle that has worn it, and the rim with a side to it
     T.add(lathe([(.0, .02), (.30, .02), (.34, .075), (.50, .085), (.62, .036)], 22), 'grist'); T.add(tube([(0, 0, 0), (0, .13, 0)], .12, 8), 'iron')
     for k in range(18): a = k * TAU / 18; b = a + TAU / 18 - .012; V = np.array([o(q, a + (b - a) * j / 2, y) for j in range(3) for q, y in ((r1, .012), (r1 + .02, .115), (r1 + .10, .135), (r1 + .34, .13), (r1 + .40, .09), (r1 + .41, -.02))]); F = grid(None, 5, 2); nn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])[:, 1].sum(); T.add((V, F if nn > 0 else F[:, ::-1], None), 'grist'); k % 3 == 1 and ridge(T, [o(r1 + .22, a + (b - a) * t, .13) for t in np.linspace(.05, .95, 6)], .26, .035, k)
-    [T.spot(o(q, a, top), r, (.13, .012, .010), .75, .4, o(q + .5, a + .05, top)) for q, a, r in ((2.6, .7, .34), (3.9, 2.4, .42), (1.9, 3.9, .30), (4.6, 5.2, .38))]; return T
+    return T

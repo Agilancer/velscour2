@@ -66,7 +66,7 @@ Paid generators (Meshy, Tripo, Blender `generate_*`) and downloads are not to be
 
 1. **Limbs of tubes and balls, egg feet, clown boots, gaps at elbow and cuff.** Use `man`, `garb`, `shoe`; sleeves overlap by 3 cm.
 2. **What is hollow shines inside.** Skirt, coat tail, sleeve, hood, boot top, open belly: a lining at a quarter of the lightness or less.
-3. **Belts, ropes and straps that stand off the body.** `girdle`, `band`.
+3. **Belts, ropes and straps that stand off the body.** Round clothes always `belted` (`wear.py`): laid along the cloth's own outline without the sleeves, the cloth drawn in under it, the cloth's bones for its own. `girdle` for a rope round a bare thing, `band` for a strap.
 4. **Loose straws, pegs, teeth in the air.** The `LOOSE` lines.
 5. **Clean pink skin.** Grey ochre .20 to .26, dead ends livid (`livid`), galls, soiled feet. Never lilac.
 6. **Things that burn like lamps although they should not**: pale straw, bone, wax under the moon. Darker paint. What does burn is white yellow at the root, orange, dark red.
@@ -81,7 +81,13 @@ Paid generators (Meshy, Tripo, Blender `generate_*`) and downloads are not to be
 15. **Held things that cross the own face, body or the floor.** Look at every clip.
 16. **`hurt` that nobody sees.**
 17. **A room without one tall thing; small things all of one height; one colour over the whole picture.** Red belongs to blood and to warnings.
-18. **Low levels of detail that turn into stumps.** Look at the prop at phone size.
+18. **Low levels of detail that turn into stumps.** Look at the prop at phone size: at mid and far, in the land itself. The studio's small picture shows the near level and hides it (`far.py`).
+19. **Legs beside a skirt, not in it.** `round: .085` in the foe's own row (`motion.js`): the hem goes round knees, shins and heels. And real flesh under it down from the knee.
+20. **The dead that get up again** once the fall is over; what they held lies through them; their face is not seen. Look at every death up to its last moment, of every body.
+21. **Lamps that wash out whoever stands by them.** `halo: .26` to `.35` in the lamp's row. The darkest tenth of the hero beside a lamp stays under 60 of 255.
+22. **Fire that looks like candles.** `wicks: { model: [0, height, points, wind] }` in the kit: with a fourth number (the way of the wind in radians) what burns has torn tongues; `lamps: { ..., wind: [x, z] }` sends its smoke and sparks the same way.
+23. **Props louder than foes.** What is stuffed, hung up or carved stays between lightness .15 and .46 (`look=` of the Thing); black and white are for what moves.
+24. **Ground like a carpet.** Something real stands on it: `after(A, r, ground)` in the kit plants it where there is neither path nor bare earth (Crowfield's stubble, on the painted rows).
 
 ## 6. Unlike everybody else
 

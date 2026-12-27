@@ -23,7 +23,7 @@ Every model has two distances (`lods`); trees and houses cast one simple shadow.
 - **Posts: 4 or more**, and two or three broken ones. They stand at every joint of two walls and hide it.
 - **An edge** for the sides near the camera (`edges.js`): parapet with teeth, coping, balustrade, living rock, basalt columns, iron railings, or a new one that suits the land.
 - **Props: 12 or more** that belong only here; what is shared (crate, barrel, brazier) at most a third of what one sees.
-- **Lamps**: 3 kinds at least, each with an entry in `LAMPS`; what glows is masked in `GLOW` (`build.js`), what burns gets its flame in `CANDLES` (`wicks.js`).
+- **Lamps**: 3 kinds at least, each with an entry in `LAMPS`; what glows is masked in `GLOW` (`build.js`), what burns gets its flame in `CANDLES` (`wicks.js`): a candle a candle's, a pyre torn tongues (a fourth number, the way of the wind). `halo` under .35 where figures stand close by, or the haze washes them out.
 - **Breakables: 4**, a chest, a shrine, the way out.
 - **Three set pieces that tell a story without words**, and one great thing that is seen from two rooms away.
 - For open country: `back` (tall: trees, crags), `front` (low, sparse), `deep` (what the dark is made of), `rail`, `wayside`.

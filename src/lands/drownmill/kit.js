@@ -26,10 +26,12 @@ export const drownmill = (LAMPS) => ({
     back: [['v_mill_willow', 2.6, [.85, 1.15], 2.0, .6], ['v_mill_reeds', 3, [1, 1.35], .9, .2], ['v_mill_drift', 1.4, [1, 1.5], 1.2, .2], ['h_dead_tree', .4, [.9, 1.1], 2.3, .5]],
     front: [['v_mill_reeds', 3.4, [.6, .85], .8, .1], ['v_mill_drift', 1.6, [.8, 1.1], 1, .1], ['p_rock_c', .7, [.7, 1.1], .6, .5]],
     deep: [['v_mill_willow', 4, [1, 1.4], 2.2, .6], ['v_mill_reeds', 3, [1.1, 1.6], 1, .2], ['v_mill_weir', .22, [.9, 1.1], 3, 1.5], ['v_mill_boat', .10, [.8, 1], 3.4, 2], ['h_dead_tree', .6, [1, 1.3], 2.3, .5]], earth: (x, z, n) => s(.38, .60, n) },
-  packs: [{ w: 4, of: [['lost_pilgrim', 4, 6]] }],
-  // boards laid over the mud wherever one had to walk, and nothing but boards in the mill; the flour lies where nobody treads, and deep against whatever stands
+  packs: [{ w: 3, of: [['mill_ghast', 3, 4], ['mill_sackman', 1, 2]] }, { w: 2, of: [['mill_flathand', 1, 1], ['mill_ghast', 2, 3]] }, { w: 2, of: [['mill_sackman', 2, 3], ['mill_flathand', 0, 1]] }],
+  // boards laid over the mud wherever one had to walk, and nothing but boards in the mill. The flour lies where the draught has put it: long tongues of it across the way, clear floor between them, and deep against whatever stands
   inlay: (rm, X, Z, n, D, R, A) => (inn(A, X, Z) ? 1 : (1 - s(.75, 1.15, R + (n - .5) * .9)) * s(.26, .36, n)),
-  earth: (rm, X, Z, n, D, A) => { const deep = D < 2.2 ? .20 * (1 - D / 2.2) : 0; if (!rm) return s(.62, .76, n + deep); const r = Math.hypot(X - rm.cx, Z - rm.cz); return inn(A, X, Z) ? (rm.kind === 'grindfloor' ? Math.max(s(.56, .74, n + deep), (1 - s(.0, .55, Math.abs(r - 7.0))) * s(.30, .52, n)) : s(.57, .70, n + deep + (rm.kind === 'chutes' || rm.kind === 'sackloft' ? .07 : 0))) : s(.55, .68, n + deep + (rm.kind === 'race' ? .06 : 0)); },
+  earth: (rm, X, Z, n, D, A) => {
+    const u = X * .42 - Z * .91, v = X * .91 + Z * .42, w = Math.sin(u * .52 + 2.1 * Math.sin(v * .17 + 1.3) + n * 1.7) * .5 + .5, far = Math.sin(v * .21 + u * .06 + 2.6 * Math.sin(u * .11)) * .5 + .5, wall = D < 2.6 ? 1 - D / 2.6 : 0, k = w * .62 + far * .34 + (n - .5) * .34 + wall * .42;
+    const lo = !rm ? .80 : inn(A, X, Z) ? (rm.kind === 'chutes' || rm.kind === 'sackloft' ? .78 : .84) : .82; let e = s(lo, lo + .07, k); if (rm?.kind === 'grindfloor') { const r = Math.hypot(X - rm.cx, Z - rm.cz); e = Math.max(e * s(5.6, 7.4, r), (1 - s(.10, .42, Math.abs(r - 6.6 + (n - .5) * .8))) * s(.30, .42, n + .1)); } return e; },
   water: () => 0,
   /** Under the gate it goes in. Whoever hung the lamps here has not needed them for a long time. */
   gate(m, A) { const c = Math.cos(m.yaw), q = Math.sin(m.yaw); for (const k of [-1, 1]) A.put('v_mill_lantern', m.x + c * k * 3.5 + q * 1.9, m.z - q * k * 3.5 + c * 1.9, { r: .5, solid: .3, yaw: D45, force: true }); },

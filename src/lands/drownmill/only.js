@@ -1,0 +1,68 @@
+// What happens only at Drownmill. The wheel turns, with people on it, and wants grease. And the flour: it hangs in the air where somebody has stirred it up, one does not breathe well in it, and it burns
+// as nothing else does. A naked flame, somebody who is on fire, a fire-ball: the cloud goes up, and takes the next one with it. It does not ask who lit it, and it does not ask who stands in it.
+import { T, M } from '../../render/fx.js';
+const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), AXLE = 4.72, RIM = 4.42, TURN = .21, MEN = 9, WHITE = [[.62, .60, .53], [.50, .48, .43], [.72, .70, .62]], MOST = 14, HOLD = 11;
+export class Drownmill {
+  constructor(G) {
+    this.G = G; G.flour = this; this.clouds = []; this.t = 0; this.puffT = 0; this.wait = 4; this.tick = 0; this.lit = 0; this.dishes = G.A.props.filter((p) => p.m === 'v_mill_dish'); this.chutes = G.A.props.filter((p) => p.m === 'v_mill_chute').map((p) => ({ p, next: rnd(3, 9) }));
+    this.wheels = G.A.props.filter((p) => p.wheel).map((p) => ({ p, a: rnd(0, TAU), v: TURN, next: rnd(1, 3), men: null })); if (this.wheels.length) G.wardrobe.fetch(['v_mill_wheel', 'v_mill_drowned']).catch(() => {}); const was = G.hurt; this.was = Object.hasOwn(G, 'hurt') ? was : null;                    // whatever burns sets fire to what hangs about it
+    G.hurt = (u, H, dx, dz) => { if (H?.el === 'fire' && !H.flour && u) this.spark(u.x, u.z, H.c); return was.call(G, u, H, dx, dz); };
+  }
+  clear() { const G = this.G; if (this.was) G.hurt = this.was; else delete G.hurt; for (const w of this.wheels) this.drop(w); this.clouds.length = 0; G.flour = null; }
+  // ---- the wheel
+  /** Somebody has come near: the wheel that stands in the house is put away, and one that turns takes its place. */
+  hang(w) {
+    const G = this.G, p = w.p, m = G.prop('v_mill_wheel'); if (!m) return false; w.m = m; p.gone = true; G.build.refresh?.(true); m.scale.setScalar(p.s); m.rotation.order = 'YXZ'; w.men = []; for (let i = 0; i < MEN; i++) { const d = G.prop('v_mill_drowned'); if (!d) break; d.scale.setScalar(p.s * rnd(.92, 1.08)); d.rotation.order = 'YXZ'; w.men.push({ m: d, a: i / MEN * TAU + rnd(-.08, .08), s: 0, v: 0, y: rnd(-.5, .5), f: i % 2 ? .52 : -.52 }); } return true;
+  }
+  drop(w) { const G = this.G; if (!w.m) return; G.unprop('v_mill_wheel', w.m); for (const q of w.men) G.unprop('v_mill_drowned', q.m); w.m = w.men = null; w.p.gone = false; }
+  turnWheel(w, dt) {
+    const G = this.G, p = w.p, h = G.hero, d = Math.hypot(p.x - h.x, p.z - h.z); if (d > 34) { if (w.m) { this.drop(w); G.build.refresh?.(true); } return; } if (!w.m && !this.hang(w)) return;
+    // it goes in jerks: every spoke that comes over the top has to be talked into it
+    const hitch = .55 + .45 * Math.sin(w.a * 12) ** 2; w.v += (TURN * hitch - w.v) * Math.min(1, dt * 3); const da = w.v * dt; w.a -= da; const S = p.s, c = Math.cos(p.yaw), n = Math.sin(p.yaw), Y = p.y + AXLE * S; w.m.rotation.set(0, p.yaw, w.a); w.m.position.set(p.x + c * Math.sin(w.a) * AXLE * S, Y - Math.cos(w.a) * AXLE * S, p.z - n * Math.sin(w.a) * AXLE * S);
+    for (const q of w.men) { const a = w.a + q.a, X = Math.cos(a) * RIM * S, y = Math.sin(a) * RIM * S, ax = -Math.sin(a) * w.v; q.v += (-q.s * 9 - q.v * .9 + ax * 1.1) * dt; q.s += q.v * dt; q.m.position.set(p.x + c * X + n * q.f, Y + y, p.z - n * X + c * q.f); q.m.rotation.set(0, p.yaw + q.y, q.s * 1.6 + Math.sin(this.t * .7 + q.a * 3) * .05); const low = Math.acos(Math.max(0, Math.min(1, (Y + y - p.y - .16) / (2.12 * S)))); q.d = (q.d || 0) + (low - (q.d || 0)) * Math.min(1, dt * (low > (q.d || 0) ? 20 : 1.6)); q.m.rotation.z += q.d;                          // down there he is dragged through the bed, and comes away from it only slowly
+      if (Math.random() < dt * .5) G.fx.p.one({ x: q.m.position.x, y: Y + y - 2 * S, z: q.m.position.z, vy: -1, s: .05, c: [.10, .14, .20], a: .9, life: .9, t: T.drop, g: 9, add: 0 }); }
+    if ((w.next -= dt) < 0) { w.next = rnd(2.2, 3.4); G.sound('mill_wheel', p.x, p.z, .55, rnd(.8, 1.05)); }
+  }
+  // ---- flour in the air
+  /** Here it hangs now: r how wide, d how thick (0 to 1). */
+  add(x, z, r, d = .6, by = null) {
+    const G = this.G; if (!G.nav.ok(x, z)) return null; for (const c of this.clouds) if (Math.hypot(c.x - x, c.z - z) < Math.max(c.r, r) * .6) { c.d = Math.min(1, c.d + d * .6); c.r = Math.min(2.6, Math.max(c.r, r) + .12); c.t = Math.min(c.t, 1); c.by = by || c.by; return c; }
+    if (this.clouds.length >= MOST) this.clouds.shift(); const c = { x, z, r, d, by, t: 0, n: 0, fuse: 0 }; this.clouds.push(c); return c;
+  }
+  at(x, z) { for (const c of this.clouds) if (!c.fuse && c.d > .12 && Math.hypot(c.x - x, c.z - z) < c.r) return c; return null; }
+  spark(x, z, by) { const c = this.at(x, z); if (c) this.light(c, by, .28); }
+  /** It has caught. One sees it run through the cloud before it goes. */
+  light(c, by, wait = .5) {
+    const G = this.G; if (c.fuse) return; c.fuse = wait; c.lit = by; const r = c.r + .45; G.dangers.push({ x: c.x, z: c.z, r, left: wait + .1, s: 0, c: 1, line: null, cone: null }); G.warn({ type: M.warn, x: c.x, z: c.z, r, c: [2.9, 1.3, .25], a: .85, life: wait, fout: .04 }); G.sound('fuse', c.x, c.z, .4);
+    if (!this.told) { this.told = true; G.banner('Flour burns. All of it, and all at once', '#ffe2a0', 1); }
+  }
+  blow(c) {
+    const G = this.G, { x, z } = c, r = c.r + .45, k = .55 + c.d * .6; G.sound('mill_fire', x, z, 1, rnd(.85, 1.1)); G.stage.quake(.34 * k, x, z); G.vfx.boom(x, z, r, 'fire', .9 * k); this.lit = G.t;
+    for (let i = 0; i < 24; i++) { const a = rnd(0, TAU), q = Math.sqrt(Math.random()) * r * .8, v = rnd(1.5, 5); G.fx.p.one({ x: x + Math.cos(a) * q, y: rnd(.3, 1.9), z: z + Math.sin(a) * q, vx: Math.cos(a) * v, vz: Math.sin(a) * v, vy: rnd(.8, 3.6), s: rnd(.35, .7), s1: rnd(.9, 1.5), c: i % 3 ? [3.2, 1.5, .34] : [3.8, 2.7, 1.1], a: .85, life: rnd(.3, .65), t: T.flame, d: 2.4 }); }
+    for (let i = 0; i < 9; i++) { const a = rnd(0, TAU), q = rnd(0, r); G.fx.p.one({ x: x + Math.cos(a) * q, y: rnd(.5, 1.6), z: z + Math.sin(a) * q, vx: Math.cos(a), vz: Math.sin(a), vy: rnd(.6, 1.6), s: .5, s1: rnd(1.4, 2.2), c: [.060, .055, .050], a: .42, life: rnd(1.1, 2), t: 1 + (i % 3), add: 0, d: 1.2, lit: 1 }); } G.fx.m.add({ type: M.blob, x, z, r: r * .9, c: [.018, .015, .013], a: .75, life: 11, fout: .5, add: 0 });
+    // both sides of it: him it costs a mouthful, them a third of what they are
+    const h = G.hero, foe = c.by && !c.by.hero ? c.by : G.foes.find((f) => !f.dead), hit = (u, d) => G.hurt(u, { c: u.hero ? foe || null : c.lit?.hero ? c.lit : h, el: 'fire', d, crit: 0, m: { burn: true }, knock: 5, flour: true, proc: true }, u.x - x, u.z - z);
+    if (!h.dead && Math.hypot(h.x - x, h.z - z) < r + h.r) { const b = (foe?.dmg || h.hpMax * .08) * 1.1 * k; hit(h, [b * .8, b * 1.15]); } for (const u of G.foes.slice()) if (!u.dead && !u.asleep && !(u.safe > 0) && Math.hypot(u.x - x, u.z - z) < r + u.r) { const q = u.hpMax * (u.F.boss ? .018 : u.champion ? .12 : .30) * k; hit(u, [q * .85, q * 1.15]); }
+    for (const q of this.clouds) if (q !== c && !q.fuse && Math.hypot(q.x - x, q.z - z) < q.r + r + .5) this.light(q, c.lit, .22 + Math.random() * .12);
+  }
+  update(dt) {
+    const G = this.G, h = G.hero, C = this.clouds; this.t += dt; for (const w of this.wheels) this.turnWheel(w, dt); this.fallen();
+    for (let i = C.length - 1; i >= 0; i--) {
+      const c = C[i]; c.t += dt; if (c.fuse > 0) { c.fuse -= dt; if (Math.random() < dt * 60) { const a = rnd(0, TAU), q = rnd(0, c.r); G.fx.p.one({ x: c.x + Math.cos(a) * q, y: rnd(.3, 1.7), z: c.z + Math.sin(a) * q, vy: rnd(.4, 1.4), s: rnd(.10, .3), s1: .05, c: [3.6, 2.0, .6], a: .9, life: .22, t: T.flame }); } if (c.fuse <= 0) { C.splice(i, 1); this.blow(c); } continue; }
+      if (c.t > HOLD * .35) c.d -= dt / HOLD; if (c.d <= .04) { C.splice(i, 1); continue; } if (Math.hypot(c.x - h.x, c.z - h.z) > 17) continue;
+      for (c.n += dt * (5 + 9 * c.d) * c.r; c.n > 1; c.n--) { const a = rnd(0, TAU), q = Math.sqrt(Math.random()) * c.r; G.fx.p.one({ x: c.x + Math.cos(a) * q, y: rnd(.25, 1.5), z: c.z + Math.sin(a) * q, vx: rnd(-.25, .25), vz: rnd(-.25, .25), vy: rnd(-.06, .16), s: rnd(.45, .8), s1: rnd(1.0, 1.7), c: WHITE[Math.random() * 3 | 0], a: .10 + .17 * c.d, life: rnd(1.1, 2.1), t: 1 + (Math.random() * 3 | 0), add: 0, d: .4, lit: 1, spin: rnd(-.3, .3) }); }
+    }
+    if ((this.tick += dt) < .2) return; const step = this.tick; this.tick = 0;
+    // whoever goes through it breathes it
+    if (!h.dead) { const c = this.at(h.x, h.z); if (c && c.d > .3) { G.afflict(h, 'slow', 16, .5); if ((this.cough = (this.cough || 0) - step) < 0) { this.cough = 2.6; if (!this.said) { this.said = true; G.banner('Bone flour. Best not inhaled', '#e8e2cc', 1); } } } }
+    // naked flames, and those who are on fire
+    for (const p of this.dishes) { if (p.gone || Math.hypot(p.x - h.x, p.z - h.z) > 15) continue; const c = this.at(p.x, p.z); if (c && c.t > .5) this.light(c, null, .6); } if (C.length) for (const u of G.foes) if (!u.dead && !u.asleep && u.dots?.some((q) => q.el === 'fire')) this.spark(u.x, u.z, h);
+    // a chute lets go of a load now and then, when somebody is there to see it
+    for (const q of this.chutes) { const d = Math.hypot(q.p.x - h.x, q.p.z - h.z); if (d > 11 || (q.next -= step) > 0) continue; q.next = rnd(8, 15); this.pour(q.p); }
+    // and it jumps up under every boot
+    if ((this.puffT += step) > .22) { this.puffT = 0; const u = [h, ...G.foes.filter((f) => !f.dead && !f.asleep && Math.hypot(f.x - h.x, f.z - h.z) < 10).slice(0, 5)]; for (const f of u) if (Math.hypot(f.vx || 0, f.vz || 0) > 1.6) G.fx.p.one({ x: f.x + rnd(-.15, .15), y: .06, z: f.z + rnd(-.15, .15), vx: rnd(-.3, .3), vz: rnd(-.3, .3), vy: rnd(.15, .5), s: .14, s1: rnd(.4, .7), c: WHITE[Math.random() * 3 | 0], a: .22, life: rnd(.5, .9), t: 1 + (Math.random() * 3 | 0), add: 0, d: 1.6, lit: 1 }); }
+  }
+  pour(p) { const G = this.G, x = p.x + .1, z = p.z + .1; G.sound('mill_puff', x, z, .5); G.during(1.1, (dt, w) => { for (let i = 0; i < 2; i++) G.fx.p.one({ x: x + rnd(-.12, .12), y: 2.2, z: z + rnd(-.12, .12), vx: rnd(-.2, .2), vz: rnd(-.2, .2), vy: -1, s: .2, s1: .5, c: WHITE[i % 3], a: .5, life: .6, t: 1 + (i % 3), add: 0, g: 7, lit: 1 }); }, () => this.add(x + .8, z + .8, 1.7, .7)); }
+  /** What the dead leave behind them here is flour. */
+  fallen() { const G = this.G; this.live ||= new Set(); for (const f of G.foes) if (/^mill_(ghast|sackman|loaf)$/.test(f.kind)) this.live.add(f); for (const f of this.live) { if (!f.dead) { if (!G.foes.includes(f)) this.live.delete(f); continue; } this.live.delete(f); if (f.hp > 0) continue; const s = f.kind === 'mill_sackman'; this.add(f.x, f.z, s ? 2.0 : 1.4, s ? .9 : .6, f); if (s) { G.sound('mill_puff', f.x, f.z, 1); for (let i = 0; i < 18; i++) { const a = rnd(0, TAU), v = rnd(1.5, 5); G.fx.p.one({ x: f.x, y: rnd(.4, 1.2), z: f.z, vx: Math.cos(a) * v, vz: Math.sin(a) * v, vy: rnd(.4, 2.4), s: .4, s1: rnd(1.2, 2), c: WHITE[i % 3], a: .5, life: rnd(.8, 1.6), t: 1 + (i % 3), add: 0, d: 2.2, lit: 1 }); } } } }
+}

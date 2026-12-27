@@ -5,7 +5,7 @@ BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f
 WALL = dict(sat=.62, light=1.16, grit=.55, blood=.10, S=1024, out=1024, two=0, keeps=(.60, .28))
 POST = {**WALL, 'S': 1024, 'out': 512}
-ITEM = {**WALL, 'S': 512, 'out': 512, 'scale': .8}
+ITEM = {**WALL, 'S': 1024, 'out': 512, 'scale': .8, 'keeps': (.5, .22)}
 
 
 def stones(T, x0, x1, y0, y1, z=0., h=.40, l=.74, keep=None, stuff='ashlar', jut=.016, back=True, deep=.34, tilt=1.):
@@ -246,15 +246,15 @@ def v_altar_vertebra_b():
 @make
 def v_altar_hand():
     """Somebody has been asked to hold the light for a moment."""
-    T = Thing('v_altar_hand', 31, **{**ITEM, 'out': 512, 'keeps': (.5, .22)}); g = T.g; C = Clay(.0085); C.egg((0, .10, -.30), (.24, .30, .13), None, .06); C.egg((-.12, -.10, -.32), (.14, .18, .10), None, .06); C.egg((.10, .32, -.32), (.13, .15, .09), None, .06)
-    C.path([(0, .08, -.26), (.01, .06, -.08), (.0, .10, .10), (0, .20, .22)], [.105, .085, .072, .052], .03); C.egg((.01, .08, -.02), (.080, .088, .15), None, .03); c = V3(0, .30, .285); C.egg(c + V3(0, -.02, -.055), (.062, .080, .040), None, .02)      # forearm, wrist, the palm behind the candle
+    T = Thing('v_altar_hand', 31, **{**ITEM, 'out': 512, 'keeps': (.5, .22)}); g = T.g; C = Clay(.0085); C.egg((0, .02, -.30), (.17, .19, .10), None, .06); C.path([(-.05, .05, -.30), (-.16, .22, -.33), (-.13, .42, -.36)], [.075, .055, .02], .05, n=2); C.path([(.06, .0, -.30), (.17, -.14, -.33), (.14, -.32, -.36)], [.075, .055, .02], .05, n=2)
+    C.path([(0, .02, -.26), (.02, -.05, -.10), (.02, -.04, .08), (0, .10, .20), (0, .22, .245)], [.095, .070, .066, .050, .042], .03); C.egg((.02, -.075, .06), (.060, .062, .075), None, .03); C.egg((.02, -.02, -.10), (.076, .070, .10), None, .03); c = V3(0, .30, .285); C.egg(c + V3(0, -.02, -.055), (.062, .080, .040), None, .02)      # forearm, wrist, the palm behind the candle
     N = []
     for i in range(4):                                                      # four fingers round it, one above the other, and the thumb across
         y = .062 - .040 * i; P = [c + V3(math.sin(a) * .066, y - .010 * k, -math.cos(a) * .066) for k, a in enumerate(np.radians([-50, -100, -150, -205, -245]))]; C.path(P, [.021, .022, .019, .017, .013], .006, n=2); N.append((P[-1], unit(P[-1] - P[-2])))
     P = [c + V3(math.sin(a) * .070, y, -math.cos(a) * .070) for a, y in ((.75, -.02), (1.5, .045), (2.3, .085), (2.9, .095))]; C.path(P, [.028, .024, .021, .015], .008, n=2); N.append((P[-1], unit(P[-1] - P[-2])))
     v, f = skinned(T, C, 'gum', 1500, meaty(3, .006, .003, 6.)); [T.add(lump(.014, g, p + d * .004, .1, 1), 'nail') for p, d in N]
     taper(T, c - UP * .16, .046, .74, drip=4)
-    for a, b in (((-.03, .12, -.2), (.02, .17, .16)), ((.05, .05, -.2), (.04, .10, .12))): vessel(T, v, f, [a, (np.array(a) + b) / 2 + V3(.02, .03, 0), b], .010, 'bluevein', k=3, n=5)
+    for a, b in (((-.03, .05, -.2), (.03, .08, .16)), ((.05, .0, -.2), (.06, .02, .10))): vessel(T, v, f, [a, (np.array(a) + b) / 2 + V3(.02, .03, 0), b], .010, 'bluevein', k=3, n=5)
     T.spot(c + V3(0, .09, 0), .05, (.56, .47, .33), .8, .5, c + V3(.02, -.05, .06)); T.spot((0, .1, -.34), .28, (.085, .058, .072), .6, .6); return T
 @make
 def v_altar_tapers():
@@ -266,17 +266,19 @@ def v_altar_tapers():
     for x, y, z, r, h in L: C.egg((x, y - .01, z), (r * 1.7, r * 1.1, r * 1.7), None, .03)
     skinned(T, C, 'tallow', 1700, lambda V, N: .008 * nz(V * [1.6, .5, 1.6], 8, 3)); [taper(T, (x, y, z), r, h, drip=1) for x, y, z, r, h in L]
     for x, z, a in ((.40, .22, .5), (-.36, .30, -.7)):                      # what it has run over
-        n0 = len(T.P); T.add(lump(.105, g, (x, .13, z), .10, 2, 3.), 'oldbone'); c = V3(x, .13, z); d = V3(math.sin(a), .1, math.cos(a)); s_ = V3(math.cos(a), 0, -math.sin(a)); [T.add(lump(.030, g, c + d * .092 + s_ * q * .042 + UP * .012, .1, 1), 'maw') for q in (-1, 1)]; T.add(lump(.018, g, c + d * .105 - UP * .028, .1, 1), 'maw')
+        n0 = len(T.P); T.add(lump(.105, g, (x, .13, z), .10, 2, 3.), 'oldbone'); c = V3(x, .13, z); d = V3(math.sin(a), .1, math.cos(a)); s_ = V3(math.cos(a), 0, -math.sin(a)); [T.add(lump(.030, g, c + d * .070 + s_ * q * .040 + UP * .012, .1, 1), 'maw') for q in (-1, 1)]; T.add(lump(.018, g, c + d * .086 - UP * .028, .1, 1), 'maw')
     T.spot((0, .02, 0), .6, (.14, .11, .075), .6, .7); return T
 @make
 def v_altar_eyelamp():
     """It is not a lamp. It only happens to be looking, and one can see by that."""
-    T = Thing('v_altar_eyelamp', 33, **{**ITEM, 'S': 1024, 'keeps': (.5, .22)}); g = T.g; C = Clay(.014); top = V3(.02, 1.84, .10); look = unit((.05, .30, 1)); P = [(0, .02, 0), (.05, .40, -.06), (-.06, .85, -.10), (.02, 1.30, -.06), (.02, 1.62, .0), tuple(top - look * .13)]; C.path(P, [.15, .085, .070, .062, .072, .12], .03, n=4)
+    T = Thing('v_altar_eyelamp', 33, **{**ITEM, 'S': 1024, 'keeps': (.5, .22)}); g = T.g; C = Clay(.014); P = [(0, .13, 0), (.05, .40, -.06), (-.06, .85, -.10), (.02, 1.30, -.06), (.02, 1.62, .0), (.0, 1.76, .0)]; C.path(P, [.13, .085, .070, .062, .072, .10], .03, n=4); C.path([(-.02, .30, -.10), (.13, .75, -.03), (-.02, 1.2, .08), (-.12, 1.6, -.02), (-.06, 1.78, -.02)], [.05, .034, .028, .030, .045], .02, n=3); C.egg((.10, 1.02, .02), (.075, .085, .075), None, .03)
     for i in range(6): a = i * TAU / 6 + .4; d = V3(math.cos(a), 0, math.sin(a)); C.path([d * .05 + UP * .16, d * .20 + UP * .07, d * (.36 + .06 * (i % 3)) + UP * .015], [.070, .050, .022], .04, n=3)
     for t in np.linspace(.12, .88, 8): q = spline(P, 6); p = q[int(t * (len(q) - 1))]; C.egg(p, (.092, .030, .092), None, .02)          # it is ringed, like a windpipe
-    C.egg(top - look * .03, .165, None, .03); C.egg(top + look * .155, .118, None, .02, -1); v, f = skinned(T, C, 'gum', 1500, meaty(4, .008, .004, 5.)); eye(T, top, look, .158, .95, look=(.0, -.05), pupil=.34)
-    for a, b in (((.1, .1, .1), (-.05, 1.0, .05)), ((-.1, .3, .1), (.08, 1.5, .1)), ((.0, 1.0, -.2), (.05, 1.7, -.1))): vessel(T, v, f, wander(g, a, b, 6, .2), .016, 'bluevein', k=3, n=5)
-    for i in range(9): a = math.radians(-70 + 17.5 * i); x = V3(1, 0, 0); u = np.cross(look, x); d = unit(x * math.sin(a) + u * math.cos(a) + look * .45); p = top + (x * math.sin(a) + u * math.cos(a)) * .125 + look * .10; T.add(tube([p, p + d * .05, p + d * .10 + UP * .02], [.006, .0045, .001], 4), 'pupil')
+    top = V3(.0, 1.83, .0); C.egg(top - UP * .03, (.13, .13, .13), None, .04); E = []                                      # it has three, so that nobody can stand behind it
+    for a, r_, up_, op, look_ in ((.3, .128, .42, .95, (.05, -.05)), (2.45, .112, .30, .85, (-.15, 0.)), (4.35, .120, .50, .95, (.12, .05))): d = unit(V3(math.sin(a), up_, math.cos(a))); p = top + d * .105; E.append((p, d, r_, op, look_)); C.egg(p - d * .02, r_ * 1.06, None, .03)
+    for p, d, r_, op, l_ in E: C.egg(p + d * r_ * .98, r_ * .76, None, .02, -1)
+    v, f = skinned(T, C, 'gum', 1500, meaty(4, .008, .004, 5.)); [eye(T, p, d, r_, op, look=l_, pupil=.34) for p, d, r_, op, l_ in E]
+    for a, b in (((.1, .1, .1), (-.05, 1.0, .05)), ((-.1, .3, .1), (.08, 1.5, .1)), ((.0, .9, -.2), (.05, 1.55, -.1))): vessel(T, v, f, wander(g, a, b, 6, .2), .016, 'bluevein', k=3, n=5)
     T.spot((0, .02, 0), .4, (.085, .058, .072), .7, .5); return T
 @make
 def v_altar_prickets():
@@ -293,3 +295,77 @@ def v_altar_prickets():
     [taper(T, p, r, h, drip=2) for p, r, h in L]; C = Clay(.014); C.egg((0, .03, 0), (.17, .06, .16), None, .04); C.path([(.10, .04, .02), (.05, .18, .05), (-.03, .36, .04), (-.05, .56, -.01), (.0, .72, -.04), (.04, .80, .01)], [.055, .040, .034, .028, .020, .010], .03, n=3); C.path([(-.1, .03, -.06), (-.04, .20, -.05), (.03, .40, -.04)], [.045, .03, .012], .03, n=3); skinned(T, C, 'gum', 420, meaty(6, .006, .003, 6.))
     for i in (0, 3): a = .5 + i * TAU / 6; d = V3(math.cos(a), 0, math.sin(a)); T.add(tube([d * .36 + UP * .88, d * .37 + UP * .80, d * .36 + UP * .70], [.020, .017, .004], 5), 'taper')
     return T
+
+
+# ------------------------------------------------------------------------------------------------ what lies about, and breaks
+@make
+def v_altar_jar():
+    """One for what was taken out first. Tied down, because it did not agree."""
+    T = Thing('v_altar_jar', 41, **ITEM); g = T.g; T.add(lathe([(.0, .0), (.17, .0), (.19, .03), (.27, .22), (.29, .38), (.25, .52), (.19, .58), (.20, .62), (.215, .64)], 13), 'jarclay'); C = Clay(.013); C.egg((0, .645, 0), (.215, .085, .215), None, .03); C.cap((-.05, .72, .02), (.03, .73, .0), .040, .030, .03)
+    for a in (.4, 1.7, 2.9, 4.3, 5.4): d = V3(math.cos(a), 0, math.sin(a)); C.path([d * .19 + UP * .64, d * .245 + UP * .58, d * (.25 + .02 * math.sin(a * 3)) + UP * (.50 + .03 * math.cos(a * 5))], [.035, .026, .012], .03, n=2)
+    skinned(T, C, 'gum', 420, lambda V, N: .006 * np.sin(np.arctan2(V[:, 0], V[:, 2]) * 9) + .004 * nz(V, 14, 2)); T.coil((0, .595, 0), UP, .218, 2.2, .012, stuff='twine')
+    gut(T, [(.15, .63, .12), (.25, .60, .20), (.29, .45, .26), (.25, .28, .30), (.30, .10, .32), (.22, .035, .40), (.05, .04, .44)], .034, k=3, n=6, seed=1); T.spot((.27, .4, .24), .07, (.20, .025, .02), .8, .3, (.28, .05, .30))
+    [T.spot((0, y, 0), .36, (.11, .10, .085), k, .8) for y, k in ((.02, .75), (.12, .45), (.22, .2))]; T.spot((-.1, .60, .24), .05, (.16, .05, .04), .7, .5, (-.12, .30, .27))
+    return T
+@make
+def v_altar_limbs():
+    """A leg for a leg, a hand for a hand, in wax. It took them at their word."""
+    T = Thing('v_altar_limbs', 42, **{**ITEM, 'S': 1024, 'blood': .05}); g = T.g; C = Clay(.0095)
+    def arm(p, d, l, k=1.5, curl=.25, q='L'):                               # cast as they are cast: hollow at the cut, standing on it
+        p = np.array(p, float); d = unit(d); h = p + d * l * .72; at = {'fore' + q: p, 'hand' + q: h}; C.path([p, p + d * l * .3, h + d * .02], [.056, .064, .036], .015, n=2); hand(C, at, q, k, curl, .14, thick=1.15)
+    arm((-.20, .06, .02), (-.10, 1, .05), .56); arm((.10, .06, -.16), (.12, 1, -.10), .50, curl=.55, q='R'); arm((.22, .10, .20), (.9, .12, .5), .46, curl=.15)
+    C.path([(.27, .03, -.04), (.28, .20, -.05), (.26, .38, -.03), (.255, .46, .0)], [.072, .066, .044, .040], .02, n=3); C.egg((.255, .47, -.035), (.038, .040, .040), None, .02); C.path([(.255, .485, .01), (.262, .50, .08), (.272, .475, .155)], [.044, .042, .034], .03, n=2); [C.path([(.272 + .021 * (i - 1.6), .474, .165), (.274 + .023 * (i - 1.6), .470 - .008 * i, .215 - .012 * i)], [.0175 - .0018 * i, .0150 - .0018 * i], .008, n=1) for i in range(5)]      # a foot, sole down on nothing
+    face(C, (-.06, .20, .25), 1.25, turn((-22, -14, 4)).T, .15, 1, .3, .5); C.cap((-.05, .02, .22), (-.05, .12, .22), .075, .07, .03); C.egg((.0, .03, .05), (.40, .055, .36), None, .05)
+    skinned(T, C, 'waxwork', 2100, lambda V, N: .0025 * nz(V, 14, 3))
+    T.add(tube([(-.33, .04, -.14), (-.10, .055, -.19), (.12, .05, -.24)], .018, 6), 'rust'); [T.coil(p, d, r_, 1.6, .010, stuff='twine') for p, d, r_ in (((-.205, .20, .025), (-.10, 1, .05), .066), ((.12, .22, -.176), (.12, 1, -.10), .066))]
+    T.spot((0, .02, 0), .42, (.20, .15, .10), .6, .7); T.spot((-.06, .24, .36), .05, (.24, .18, .12), .5, .6); return T
+@make
+def v_altar_cyst():
+    """It is not full yet."""
+    T = Thing('v_altar_cyst', 43, **ITEM); g = T.g; C = Clay(.015); C.egg((0, .30, 0), (.34, .34, .32), None, .06); C.egg((.20, .20, .16), (.20, .20, .19), None, .05); C.egg((-.20, .17, .14), (.18, .17, .18), None, .05); C.egg((.02, .54, -.02), (.17, .13, .16), None, .05); C.egg((0, .04, 0), (.46, .07, .44), None, .08)
+    for i in range(6): a = i * TAU / 6 + .2; d = V3(math.cos(a), 0, math.sin(a)); C.path([d * .28 + UP * .10, d * .44 + UP * .04, d * .54 + UP * .01], [.06, .035, .012], .05, n=2)
+    C.egg((.03, .665, .03), (.055, .05, .05), None, .02, -1); v, f = skinned(T, C, 'gum', 1150, meaty(3, .012, .004, 4.)); T.add(lump(.052, g, (.03, .625, .03), .1, 1), 'bile')
+    for a in (.5, 1.6, 2.5, 3.7, 4.6, 5.6): d = V3(math.cos(a), 0, math.sin(a)); e = V3(math.cos(a + .35), 0, math.sin(a + .35)); vessel(T, v, f, [d * .5 + UP * .06, e * .42 + UP * .26, d * .34 + UP * .46, e * .14 + UP * .62], .015, 'bluevein', k=3, n=5)
+    T.spot((.02, .62, .02), .13, (.30, .30, .10), .7, .3); T.spot((.22, .30, .30), .09, (.40, .36, .22), .6, .35); T.spot((-.22, .26, .28), .08, (.40, .36, .22), .6, .35); T.spot((0, .02, 0), .5, (.085, .058, .072), .6, .5); return T
+def old_shoe(T, at, yaw, tip=0., roll=0., k=1., tall=.10, stuff='boots', toe=1.):
+    """A shoe that has been walked in for longer than it was made for. 170 triangles."""
+    R = turn((tip, yaw, roll)); q = lambda P: np.array(P) @ R.T * k + np.array(at, float); n = len(T.P); T.add(tube(spline([(0, .045, -.085), (0, .045, -.03), (.004, .038, .06), (.010, .030, .14 * toe), (.012, .036, .185 * toe)], 2), np.array([.034, .045, .044, .044, .043, .046, .042, .034, .014]), 8, flat=.86), stuff); T.pipe([(0, .055, -.045), (0, .085, -.050), (.012 * tall / .1, .092 + tall * .5, -.050 - tall * .25), (-.010, .092 + tall * .85, -.040 - tall * .10)], [.044, .040, .048, .050], 8, stuff=stuff, deep=.06); T.add(tube([(0, .008, -.115), (0, .008, .02), (.008, .008, .12), (.012, .016, .18 * toe)], [.036, .034, .046, .026], 7, flat=.26), 'hide')
+    for p in T.P[n:]: p['V'] = q(p['V'])
+@make
+def v_altar_shoes():
+    """They took them off at the door. It had promised that they would not need them any more."""
+    T = Thing('v_altar_shoes', 44, **{**ITEM, 'S': 1024, 'light': 1.35, 'sat': .8}); g = T.g; K = [((-.30, .0, .22), 20, 0, 0), ((-.16, .0, .30), 34, 0, 0), ((.18, .0, .28), -30, 0, 0), ((.36, .0, .10), 70, 0, 88), ((-.38, .0, -.10), 110, 0, 0), ((.0, .0, .02), 160, 0, 0), ((.18, .0, -.22), 205, 0, 0), ((-.12, .13, .06), 60, 12, 0), ((.13, .13, .05), -50, -8, 8), ((.02, .24, -.02), 10, 24, -6), ((.03, .12, -.17), 130, -10, 0)]
+    for i, (p, yaw, tip, roll) in enumerate(K): old_shoe(T, V3(*p) + UP * (.05 if roll > 60 else 0), yaw + g.normal(0, 6), tip, roll, 1.28 * g.uniform(.92, 1.05), [.03, .03, .10, .05, .02, .08, .03, .06, .03, .09, .02, .04][i], ['boots', 'hide', 'boots', 'dark', 'boots'][i % 5])
+    T.add(tube(spline([(.40, .02, .34), (.10, .05, .40), (-.18, .025, .44), (-.36, .02, .36)], 3), .009, 5), 'twine'); C = Clay(.014); C.path([(-.5, .01, -.2), (-.25, .05, -.16), (.05, .06, -.02), (.3, .05, .10), (.5, .01, .16)], [.02, .055, .065, .05, .02], .03, n=3); C.path([(.05, .05, -.02), (.0, .16, .08), (-.06, .26, .06), (-.02, .32, -.02)], [.045, .032, .025, .010], .03, n=3); skinned(T, C, 'gum', 380, meaty(5, .008, .004, 6.)); T.spot((0, .0, 0), .55, (.075, .055, .055), .6, .8); return T
+@make
+def v_altar_casket():
+    """A finger of somebody holy. It is knocking."""
+    T = Thing('v_altar_casket', 45, **{**ITEM, 'S': 1024, 'light': 1.05, 'sat': .8, 'keeps': (.6, .3)}); g = T.g; w, d, h = .56, .34, .30; V, F, _ = box((-w / 2, .05, -d / 2), (w / 2, h, d / 2)); T.add((V, F, None), 'cope'); roof = np.array([(-w / 2 - .02, h, -d / 2 - .02), (w / 2 + .02, h, -d / 2 - .02), (w / 2 + .02, h, d / 2 + .02), (-w / 2 - .02, h, d / 2 + .02), (-w / 2 + .05, h + .20, 0), (w / 2 - .05, h + .20, 0)]); T.add((roof, np.array([(3, 2, 5), (3, 5, 4), (1, 0, 4), (1, 4, 5), (0, 3, 4), (2, 1, 5), (0, 1, 2), (0, 2, 3)]), None), 'gilt')
+    for x in (-1, 1):
+        for z in (-1, 1): p = V3(x * w / 2, 0, z * d / 2); T.add(tube([p + UP * .0, p + UP * .05, p + UP * .06, p + UP * (h - .02), p + UP * h, p + UP * (h + .05)], [.034, .034, .024, .024, .032, .006], 6), 'gilt')
+    for y in (.065, h - .02): [T.add(tube([(-w / 2, y, z * d / 2), (w / 2, y, z * d / 2)], .016, 4), 'gilt') for z in (-1, 1)]; [T.add(tube([(x * w / 2, y, -d / 2), (x * w / 2, y, d / 2)], .016, 4), 'gilt') for x in (-1, 1)]
+    T.add(tube([(-w / 2 + .03, h + .205, 0), (0, h + .215, 0), (w / 2 - .03, h + .205, 0)], .015, 5), 'gilt'); [T.add(lump(.028, g, (x, h + .235, 0), .08, 1), 'gilt') for x in (-.2, 0, .2)]
+    a = np.linspace(0, TAU, 11)[:-1]; T.add((np.vstack([np.column_stack([np.cos(a) * .085, .185 + np.sin(a) * .085, np.full(10, d / 2 + .004)]), [(0, .185, d / 2 + .004)]]), np.array([(i, (i + 1) % 10, 10) for i in range(10)]), None), 'maw'); T.add(tube([(math.cos(q) * .092, .185 + math.sin(q) * .092, d / 2 + .008) for q in np.linspace(0, TAU, 13)], .014, 4), 'gilt')
+    for k, x in enumerate((-.045, -.012, .022)): T.add(tube(spline([(x, .155, d / 2 - .03), (x * 1.05, .175 + .006 * k, d / 2 + .020), (x * 1.1, .150 + .010 * k, d / 2 + .048), (x * 1.1, .112 + .012 * k, d / 2 + .040)], 2), [.016, .0165, .015, .0155, .0135, .0125, .006], 6), 'gum'); T.add(lump(.0085, g, (x * 1.1, .120 + .012 * k, d / 2 + .050), .1, 1), 'nail')      # it has been out before
+    for x in (-.17, .17): T.add(lump(.026, g, (x, .19, d / 2 + .004), .06, 1), 'bile' if x > 0 else 'eyewhite')
+    C = Clay(.012); C.path([(-.32, .01, .10), (-.30, .05, -.02), (-.27, .14, -.10), (-.22, .28, -.19), (-.08, .40, -.13)], [.05, .05, .035, .026, .010], .03, n=3); C.egg((-.27, .02, .03), (.12, .035, .14), None, .04); skinned(T, C, 'gum', 280, meaty(4, .005, .003, 7.)); T.spot((0, .185, d / 2 + .02), .07, (.16, .03, .028), .6, .4, (0, .06, d / 2 + .02)); return T
+@make
+def v_altar_ampoules():
+    """Oil for the living, oil for the sick, and the third one."""
+    T = Thing('v_altar_ampoules', 46, **{**ITEM, 'S': 1024, 'light': 1.1, 'sat': .85, 'blood': .04, 'keeps': (.6, .3)}); g = T.g; [T.add(m, 'pew') for m in (box((-.28, .03, -.14), (.28, .075, .14)), box((-.28, .19, -.125), (.28, .215, .125)))]
+    for x in (-.29, .29): T.beam((x, .0, -.12), (x, .34, -.10), .045, .035, 'pew'); T.beam((x, .0, .12), (x, .34, .10), .045, .035, 'pew'); T.beam((x, .335, -.13), (x, .335, .13), .045, .035, 'pew')
+    for i, (x, z, r_, h, st) in enumerate(((-.19, .05, .062, .36, 'phial'), (-.03, -.04, .070, .42, 'lead'), (.13, .05, .058, .33, 'phial'), (.21, -.06, .050, .40, 'bile'), (-.13, -.07, .048, .38, 'phial'))):
+        T.add(lathe([(.0, .0), (r_ * .8, .0), (r_, .05), (r_ * 1.02, .10), (r_ * .7, h * .45), (r_ * .34, h * .56), (r_ * .32, h * .84), (r_ * .5, h * .88), (r_ * .5, h * .93), (.0, h * .94)], 9), st, (x, .076, z), (g.normal(0, 3), 0, g.normal(0, 3))); T.add(tube([(x, .076 + h * .90, z), (x, .076 + h * 1.0, z)], [r_ * .40, r_ * .46], 6), 'taper'); T.add(tube([(x + r_ * .4, .076 + h * .92, z), (x + r_ * .6, .076 + h * .8, z + .01), (x + r_ * .5, .076 + h * .70, z + .015)], [.010, .009, .004], 4), 'taper')
+    T.add(lathe([(.0, .0), (.045, .0), (.058, .05), (.058, .09), (.038, .17), (.019, .21), (.018, .28), (.0, .28)], 9), 'phial', (.05, .050, .25), (90, 48, 0)); T.add(lathe([(.0, .0), (.12, .003), (.16, .0)], 11), 'bile', (.19, .006, .32), (0, 0, 0)); T.spot((.2, .0, .30), .10, (.22, .22, .06), .6, .2); return T
+@make
+def v_altar_bonebox():
+    """Everybody is in there. Everybody is trying the lid."""
+    T = Thing('v_altar_bonebox', 47, **{**ITEM, 'S': 1024, 'light': 1.12, 'keeps': (.6, .3)}); g = T.g; w, d, h = .78, .44, .40
+    for a, b in (((-w / 2, 0, d / 2 - .05), (w / 2, h, d / 2)), ((-w / 2, 0, -d / 2), (w / 2, h, -d / 2 + .05)), ((-w / 2, 0, -d / 2 + .04), (-w / 2 + .05, h, d / 2 - .04)), ((w / 2 - .05, 0, -d / 2 + .04), (w / 2, h, d / 2 - .04)), ((-w / 2 + .03, 0, -d / 2 + .03), (w / 2 - .03, h - .06, d / 2 - .03))): m = box(a, b); T.add(m, 'maw' if b[1] < h else 'jarclay')
+    for x in np.linspace(-.30, .30, 5): T.add(tube([(x, .06, d / 2 + .004), (x, .20, d / 2 + .010), (x, .30, d / 2 + .004)], [.020, .024, .020], 5, flat=.5), 'jarclay'); T.add(lump(.026, g, (x, .335, d / 2 + .006), .06, 1), 'jarclay')
+    block(T, (.03, h + .085, -.05), (w + .06, .075, d + .05), (-9, 7, 3), 'jarclay', .022, .006)
+    long = lambda a, b, r_: (T.add(tube(spline([a, (np.array(a) + b) / 2 + V3(0, .015, 0), b], 3), np.array([1.5, 1.2, .9, .85, .9, 1.25, 1.6]) * r_, 6), 'oldbone'), [T.add(lump(r_ * 1.35, g, np.array(p) + o, .1, 1), 'oldbone') for p in (a, b) for o in ((r_ * .8, 0, 0), (-r_ * .8, 0, .01))])
+    long((-.30, h - .04, .10), (-.46, h + .20, .30), .020); long((-.02, h - .03, .12), (.10, h + .06, .36), .019); long((.24, h - .05, .08), (.44, h + .14, .28), .017); long((.10, .02, .34), (-.30, .02, .40), .020)
+    c = V3(-.14, h + .035, .20); T.add(lump(.088, g, c, .08, 2, 3.), 'oldbone'); [T.add(lump(.024, g, c + V3(q * .032, .006, .070), .1, 1), 'maw') for q in (-1, 1)]; T.add(lump(.014, g, c + V3(0, -.026, .080), .1, 1), 'maw'); [T.add(tube([c + V3(q, -.062, .070), c + V3(q, -.082, .072)], [.008, .006], 4), 'molar') for q in (-.03, -.012, .008, .027)]
+    for a in (-.5, .1, .7): T.add(tube(spline([c + V3(.38 + a * .06, -.02, -.05), c + V3(.42 + a * .10, .03, .08), c + V3(.40 + a * .18, -.06, .17)], 2), [.014, .014, .013, .012, .008], 5), 'oldbone')          # and the fingers of somebody under the lid
+    [T.spot((-.3, y, 0), .42, (.10, .088, .076), k, .8, (.3, y, 0)) for y, k in ((-.1, .8), (.0, .4))]; return T

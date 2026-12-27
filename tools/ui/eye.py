@@ -4,7 +4,7 @@
   /opt/bl/venv/bin/python tools/ui/eye.py <outdir> [samples] [frames...]          or, where Blender itself is installed:   blender -b -P tools/ui/eye.py -- <outdir> [samples] [frames...]
   python3 tools/ui/eye.py pack <outdir>                                            lays them out: assets/ui/frame/eye.webp (lids, shut to open) and eye_ball.webp (left the white, right the iris)
 
-Frames: 0 (sewn shut) to 11 (torn open), and 'ball'. The slit, the one light on the eye and the colour of the mood are drawn by the page. The picture reaches from -1.5 to 1.5 across and -1.25 to 1.25 up.
+Frames: 0 (sewn shut) to 11 (torn open), and 'ball'. The slit, the one light on the eye, the flesh in its corners and the colour of the mood are drawn by the page. The picture reaches from -1.5 to 1.5 across and -1.25 to 1.25 up.
 The white fills the whole opening and hardly moves; the iris alone travels, or the eye slides about behind its mask like a coin."""
 import math, os, random, sys
 
@@ -23,7 +23,7 @@ if A[0] == 'pack':
 sys.argv = ['frames.py', A[0], A[1] if len(A) > 1 else '64']; sys.path.insert(0, HERE); WANT = A[2:]
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Vector, Euler
 import frames as F
 D = bpy.data; TAU = math.tau; NAILS = [math.pi / 2 + k * TAU / 7 for k in range(7)]; RX, RY = 1.10, .84         # the crown is wider than high
 
@@ -43,6 +43,11 @@ def stuff(name, base, rough, coat=0., sub=0., bump=0., scale=9., dark=None):
         l.new(out, b.inputs['Base Color'])
     if bump: q = n.new('ShaderNodeBump'); q.inputs['Strength'].default_value = bump; q.inputs['Distance'].default_value = .03; l.new(t.outputs[0], q.inputs['Height']); l.new(q.outputs[0], b.inputs['Normal'])
     return m
+
+
+def dark(iron):
+    """The same iron a third darker, with rust in it: for what lies nearest to the lamp."""
+    m = iron.copy(); n = m.node_tree.nodes; l = m.node_tree.links; b = n['Principled BSDF']; src = b.inputs['Base Color'].links[0].from_socket; tc = n.new('ShaderNodeTexCoord'); t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = 14; t.inputs['Detail'].default_value = 6; l.new(tc.outputs['Object'], t.inputs['Vector']); r = n.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = .46; r.inputs['From Max'].default_value = .62; l.new(t.outputs[0], r.inputs[0]); hue = n.new('ShaderNodeMix'); hue.data_type = 'RGBA'; hue.inputs['A'].default_value = (.62, .58, .55, 1); hue.inputs['B'].default_value = (.62, .30, .15, 1); l.new(r.outputs[0], hue.inputs['Factor']); mul = n.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1; l.new(src, mul.inputs['A']); l.new(hue.outputs['Result'], mul.inputs['B']); l.new(mul.outputs['Result'], b.inputs['Base Color']); return m
 
 
 def near(t, a): return (t - a + math.pi) % TAU - math.pi
@@ -74,16 +79,15 @@ def lids(o):
         u = Vector((math.cos(a), math.sin(a) * .92, 0)).normalized(); foot = lambda o: (lambda q: Vector((q[0], q[1], dome(*q) + .02)) + u * .045)(edge(a, o)); head = lambda o: Vector((RX * math.cos(a), RY * math.sin(a), 0)) + u * (-.06 + .30 * o)
         p, q = foot(0), head(0); L = math.hypot((q - p).length, .20); at = foot(o); far = head(o); far.z = at.z + math.sqrt(max(.01, L * L - (far.x - at.x) ** 2 - (far.y - at.y) ** 2)); d = far - at                     # as long shut as open: the head goes .30 out, what is left of the way it rises
         bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.022, radius2=.060, depth=L, location=(at + far) / 2); n = bpy.context.object; n.rotation_mode = 'QUATERNION'; n.rotation_quaternion = d.to_track_quat('Z', 'Y'); F.give(n, 'iron', False)
-        bpy.ops.mesh.primitive_cube_add(size=1, location=far); h = bpy.context.object; h.scale = (.215, .215, .075); h.rotation_mode = 'QUATERNION'; h.rotation_quaternion = d.to_track_quat('Z', 'Y'); b = h.modifiers.new('b', 'BEVEL'); b.width = .03; b.segments = 2; F.give(h, 'iron', False)
+        r2 = random.Random(40 + k); w2 = .088 * r2.uniform(.90, 1.12); q4 = [(sx * w2 * r2.uniform(.82, 1.10), sy * w2 * r2.uniform(.82, 1.10)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; tip = [(x * .26 + r2.uniform(-.012, .012), y * .26 + r2.uniform(-.012, .012)) for x, y in q4]          # a forged head: four hammered faces up to a blunt point, no two alike
+        m = D.meshes.new('head'); m.from_pydata([(x * .86, y * .86, -.030) for x, y in q4] + [(x, y, .010 + r2.uniform(-.008, .008)) for x, y in q4] + [(x, y, .062) for x, y in tip], [], [(3, 2, 1, 0)] + [(a + b, a + (b + 1) % 4, a + 4 + (b + 1) % 4, a + 4 + b) for a in (0, 4) for b in range(4)] + [(8, 9, 10, 11)]); h = D.objects.new('head', m); bpy.context.scene.collection.objects.link(h); h.location = far; h.rotation_mode = 'QUATERNION'; h.rotation_quaternion = d.to_track_quat('Z', 'Y') @ Euler((0, 0, r2.uniform(-.35, .35))).to_quaternion(); b = h.modifiers.new('b', 'BEVEL'); b.width = .012; b.segments = 2; m.materials.append(HEAD)
+        w = F.ball(far - d.normalized() * .045, .050, 'iron', .7); w.data.materials.clear(); w.data.materials.append(GORE)
         w = F.ball((at.x, at.y, at.z + .01), .052, 'iron', .6); w.data.materials.clear(); w.data.materials.append(GORE)
         run = .10 + .17 * o * (.4 + rnd.random()); g = [(at.x + math.sin(i * 1.3 + k) * .008, at.y - run * i / 5, dome(at.x, at.y - run * i / 5) + .022) for i in range(6)]
         if y > 0 and run > at.y - edge(-a, o)[1] - .1: g = [p for p in g if p[1] > y - .02] or g[:2]                       # no thread hangs across the open eye
-        if len(g) > 1: c = F.curve(g, .020, 'iron', [.7, .55, .5, .5, .65, 1.][:len(g)]); c.data.materials.clear(); c.data.materials.append(GORE)
+        if len(g) > 1: c = F.curve(g, .020, 'iron', [.7, .55, .5, .5, .65, 1.][:len(g)]); c.data.materials.clear(); c.data.materials.append(GORE if k else DULL)
 
 
-    for sx in (-1, 1):                                                               # wet flesh in the corners
-        x, y = edge(0 if sx > 0 else math.pi, o)
-        for dx, dy, r in ((.03, .0, .125), (.10, -.015, .100), (.165, -.03, .062)): w = F.ball((x - sx * dx, y + dy, dome(x, y) - .12), r * (.35 + .65 * min(1, o * 3)), 'iron', .45); w.scale.x = 1.25; w.data.materials.clear(); w.data.materials.append(MEAT)
     for k in range(10):                                                               # he had been sewn shut: whole stitches in the first picture, torn ends in every other
         x0 = -.62 + k * .138 + rnd.uniform(-.02, .02)
         if min(abs(x0 - .80 * math.cos(a)) for a in NAILS) < .045: x0 += .055
@@ -103,7 +107,7 @@ def crown():
     for i in range(46):
         t = i / 46 * TAU + rnd.uniform(-.04, .04)
         if min(abs(near(t, a)) for a in NAILS) < .085: continue
-        out = rnd.random() < .80; r = 1.02 + (.07 if out else -.05); a = math.atan2(RX * math.sin(t), RY * math.cos(t)) + rnd.uniform(-.55, .55) + (0 if out else math.pi); F.spike((RX * r * math.cos(t), RY * r * math.sin(t), .15), a, rnd.uniform(.17, .30) if out else .12, .036, 'iron', 5, rnd.uniform(-.1, .5))
+        out = rnd.random() < .80; r = 1.02 + (.07 if out else -.05); a = math.atan2(RX * math.sin(t), RY * math.cos(t)) + rnd.uniform(-.55, .55) + (0 if out else math.pi); low = abs(near(t, -math.pi / 2)) < .46; F.spike((RX * r * math.cos(t), RY * r * math.sin(t), .15), a, rnd.uniform(.17, .30) * (.45 if low else 1) if out else .12, .036, 'iron', 5, rnd.uniform(-.1, .5))
 
 
 def ball():
@@ -112,8 +116,9 @@ def ball():
     def noise(u, v, k):                                                             # value noise that wraps round the angle
         T = g.random((64, 64)); u = (u * k) % 64; v = (v * k) % 64; i, j = u.astype(int), v.astype(int); f, h = u - i, v - j; f = f * f * (3 - 2 * f); h = h * h * (3 - 2 * h); s = lambda p, q: T[p % 64, q % 64]; return (s(i, j) * (1 - f) + s(i + 1, j) * f) * (1 - h) + (s(i, j + 1) * (1 - f) + s(i + 1, j + 1) * f) * h
     w = a + .22 * (noise(x + 2, y + 2, 5) - .5) + .10 * (noise(x + 2, y + 2, 13) - .5); vein = np.zeros_like(r)
-    for k, s, d in ((10.186, .10, .42), (20.372, .16, .55), (40.74, .22, .68)): q = np.abs(noise((w + math.pi) , r * .55 + k, k / 1.0) - .5); vein += np.clip(1 - q / (s * (.25 + r)), 0, 1) ** 2 * np.clip((r - d) / .25, 0, 1)
-    c = np.stack([.46 - .14 * r, .35 - .15 * r, .22 - .12 * r], -1); v = np.clip(vein, 0, 1)[..., None] * .85; c = c * (1 - v) + np.array([.23, .010, .008]) * v
+    for k, s, d in ((10.186, .10, .27), (20.372, .16, .40), (40.74, .22, .52)): q = np.abs(noise((w + math.pi) , r * .55 + k, k / 1.0) - .5); vein += np.clip(1 - q / (s * (.25 + r)), 0, 1) ** 2 * np.clip((r - d) / .25, 0, 1)
+    for a0 in (.30, 2.62, 3.62, 5.75): q = np.abs((w - a0 - .30 * np.sin(r * 8 + a0 * 3) * r + math.pi) % TAU - math.pi) * r; vein += np.clip(1 - q / (.020 * (.35 + r)), 0, 1) ** 1.3 * np.clip((r - .31) / .10, 0, 1) * 1.2          # four thick ones that reach the iris
+    old = np.clip((np.abs(x) - .30) / .45, 0, 1)[..., None]; c = np.stack([.46 - .14 * r, .35 - .15 * r, .22 - .12 * r], -1) * (1 - old) + np.array([.27, .20, .10]) * old; v = np.clip(vein, 0, 1)[..., None] * .85; c = c * (1 - v) + np.array([.23, .010, .008]) * v
     q = np.clip((r - .30) / .16, 0, 1)[..., None]; R = .96; f = r / R; fib = .55 * noise((a + math.pi) * 1.0, f * .30, 20.372) + .45 * noise((a + math.pi), f * .5 + 9, 61.1); fib = np.clip((fib - .28) / .44, 0, 1); glow = np.clip(1 - np.abs(f - .52) / .55, 0, 1)
     iris = np.stack([.10 + .95 * fib * glow + .28 * glow, .012 + .44 * fib * glow ** 1.5 + .07 * glow, .004 + .10 * fib * glow ** 2], -1); iris *= np.clip((1.02 - f) / .16, 0, 1)[..., None] * .92 + .08; k = np.clip((1. - f) / .05, 0, 1)
     lit = np.clip(iris * 1.35 * (1.08 - .30 * (y + x) * .5)[..., None], 0, 1); out = np.where(lit < .0031308, lit * 12.92, 1.055 * lit ** (1 / 2.4) - .055); io = D.images.new('iris', n, n, alpha=True); px = np.ones((n, n, 4), np.float32); px[..., :3] = out[::-1]; px[..., 3] = k[::-1]; io.pixels.foreach_set(px.ravel()); io.filepath_raw = os.path.join(os.path.abspath(A[0]), 'iris.png'); io.file_format = 'PNG'; io.save()
@@ -124,6 +129,6 @@ def ball():
 
 os.makedirs(A[0], exist_ok=True)
 for f in WANT or [*map(str, range(N)), 'ball']:
-    F.M.clear(); F.clean(); FLESH = stuff('flesh', (.150, .050, .040), .50, .16, .14, .35, 14., (.030, .009, .010)); MEAT = stuff('meat', (.36, .070, .060), .20, .9, .2, .3, 9., (.12, .012, .012)); THREAD = stuff('thread', (.020, .014, .011), .8, 0., 0., .4, 30.); RIM = stuff('rim', (.24, .020, .016), .24, .8, .10, .5, 11., (.055, .004, .004)); GORE = stuff('gore', (.17, .004, .003), .07, 1.)
+    F.M.clear(); F.clean(); FLESH = stuff('flesh', (.150, .050, .040), .50, .16, .14, .35, 14., (.030, .009, .010)); DULL = stuff('dull', (.17, .004, .003), .42, .15); HEAD = dark(F.mat('iron')); THREAD = stuff('thread', (.020, .014, .011), .8, 0., 0., .4, 30.); RIM = stuff('rim', (.24, .020, .016), .24, .8, .10, .5, 11., (.055, .004, .004)); GORE = stuff('gore', (.17, .004, .003), .07, 1.)
     if f == 'ball': ball(); F.shoot('ball', 512, 512, 0, 1.02)
     else: lids((int(f) / (N - 1)) ** .9); crown(); F.shoot(f'lids_{int(f):02d}', W, H, 0, 1.5)

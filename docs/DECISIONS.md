@@ -52,7 +52,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** The logo never lies over the hero. **S** Not by moving it, but by giving it a place of its own in the grid and measuring the hero into the window that is left (`core/measure.js`).
 
 <<<<<<< HEAD
-- **O** Velscour comments on every rise with one of 1,500 new lines, random, none tied to a level, shown "in a really cool way". **S** He is an eye because he sits at the top of the castle and can only watch, and the Nailed Eye is his sign already (title, marks on the floor). It opens by force: nailed, not magical. **S** Six moods, as in the first game, because the same joke in the same voice is dead by the tenth level; a deck of 250 rounds deals every line once before any comes again, and the place in it is saved.
+- **O** Velscour comments on every rise with one of 1,500 new lines, random, none tied to a level, shown "in a really cool way". **S** He is an eye because he sits at the top of the castle and can only watch, and the Nailed Eye is his sign already (title, marks on the floor). It opens by force: nailed, not magical. **S** Six moods, as in the first game, because the same joke in the same voice is dead by the tenth level; a deck of 250 rounds deals every line once before any comes again, and the place in it is saved. **S** He keeps silent while a guardian lives and says it afterwards: two voices at once are none, and the guardian's bar needs the room.
 - **S** Two parts with a silence between them, the second in the colour of the mood: over a fight the eye needs to know where the joke is.
 - **S** The word level stands on the plate and nowhere else: the lines stay true at every rise and can be shuffled for ever.
 =======

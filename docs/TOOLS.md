@@ -1915,7 +1915,7 @@ The Nailed Eye that opens when Velscour speaks (src/ui/velscour.js): a crown of 
   /opt/bl/venv/bin/python tools/ui/eye.py <outdir> [samples] [frames...]          or, where Blender itself is installed:   blender -b -P tools/ui/eye.py -- <outdir> [samples] [frames...]
   python3 tools/ui/eye.py pack <outdir>                                            lays them out: assets/ui/frame/eye.webp (lids, shut to open) and eye_ball.webp (left the white, right the iris)
 
-Frames: 0 (sewn shut) to 11 (torn open), and 'ball'. The slit, the one light on the eye and the colour of the mood are drawn by the page. The picture reaches from -1.5 to 1.5 across and -1.25 to 1.25 up.
+Frames: 0 (sewn shut) to 11 (torn open), and 'ball'. The slit, the one light on the eye, the flesh in its corners and the colour of the mood are drawn by the page. The picture reaches from -1.5 to 1.5 across and -1.25 to 1.25 up.
 The white fills the whole opening and hardly moves; the iris alone travels, or the eye slides about behind its mask like a coin.
 ```
 

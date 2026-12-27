@@ -58,14 +58,17 @@ The thumb rests bottom left (stick) and bottom right (skills): nothing else to p
 
 ## Velscour speaks
 
-At every rise (`src/ui/velscour.js`, `css/velscour.css`): the Nailed Eye falls into the upper part of the picture, seven nails pull the lids open in three tugs, the eye behaves as his mood does, the level stands on a plate under it, the line is written below, and at the end the words run down the glass and the eye tears shut. Four to seven seconds.
+At every rise (`src/ui/velscour.js`, `css/velscour.css`). The order of a show, and it is the order that makes it: the crown falls, half as large again as it will be, and lands at .16 s · three pulls of the nails, the last one rips the sewn lids open · the torn eye stands there, large, for a fifth of a second · it goes to its place and knocks the plate with the level down · first part · **silence** · the turn, in the colour of the mood · only now what his face does about it · the lids slam, the words run down the glass, the crown is torn away. Five to seven seconds; about four in the short form.
 
-- **Place:** upright under the hero's block, left of the buttons; sideways between the hero's block and the buttons; under the guardian's bar when there is one, smaller. Never over the hero's body, a gauge or a button (`tools/review/speaks.js` measures it).
-- **The page lays the words out, the canvas draws them.** So they wrap, scale and are read aloud like any text, and may still drip.
-- **One voice at a time:** he waits for a question, an open panel, the dead, a guardian's first seven seconds and another call (three seconds at most). While he speaks nobody asks (`vigil.hush`), and labels and numbers keep off his words (`lord.keep`).
-- **Several rises at once** are answered one after another, each long enough to be read.
-- **The great I of `Grenze Gotisch` looks like a D.** It is drawn with the small l; the reader for the blind gets the true words.
-- **No red ring or star on the floor for it:** red on the floor means run.
+- **Place:** upright under the hero's block, left of the buttons; sideways between the hero's block and the buttons. Never over the hero's body, a gauge or a button (`tools/review/speaks.js` measures it). What is called out meanwhile stands under him, on his axis, and is gone when the words run.
+- **Every one of the 1,500 lines stands in two rows** at 390x844 and 360x740, and in three at most at 390x664: a long line is set smaller, in three steps, before it may take another row (`lay`; `tools/tests/speaks.js` lays out all of them). Letters never under 17 px.
+- **The page lays the words out, the canvas draws them.** So they wrap, scale and are read aloud like any text, and may still drip. A phone turned meanwhile lays them out again, and every letter keeps its moment.
+- **One voice at a time:** he keeps silent while a guardian lives, over a question, an open panel, the dead, and for another call (three seconds at most), and says what he owes afterwards. A line cut short before it could be read comes again. While he speaks nobody asks or teaches (`vigil.hush`), and labels and numbers keep off his words (`lord.keep`).
+- **Short form:** within 45 s of his last word the edge of the picture stays light and he goes sooner. Several rises at once are answered one after another.
+- **Off switch:** Settings, "When you rise": "He holds his tongue". Then the level is called out as before.
+- **The level is the one fact of the moment:** nothing may stand beside the number that could be read as a figure. The run of blood goes over the plate to the right of it, measured from the letters.
+- **The great I of `Grenze Gotisch` looks like a D.** `pen` draws it: a stem with a slanted cut above and below, in the room of the real one. The reader for the blind gets the true words.
+- **No red ring or star on the floor for it:** red on the floor means run. The ring is pale, the crack dark.
 - **Reduced motion:** eye and words fade in and out, nothing falls, trembles or melts.
 
 ## Questions

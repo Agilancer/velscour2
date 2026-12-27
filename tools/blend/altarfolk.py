@@ -103,3 +103,49 @@ def gut_thurifer():
     W[z < .5, 0] = 1; W[z < .5, 1:] = 0; W /= W.sum(1, keepdims=True); T.add(m, 'lip', bone='+'.join(f'hng{i + 1}' for i in range(n + 1)), W=W); stomach(T, J[n], d, f'hng{n + 1}', .92)
     for x, r in (('R', (.052, .040)), ('L', (.050, .038))): h_, e_ = at['hand' + x], at['fore' + x]; T.coil(h_ + (e_ - h_) * .22, h_ - e_, r[0], 3.2 if x == 'R' else 2.2, .020, bone='fore' + x, stuff='lip', n=9)
     T.add(tube(spline([h - w * .10 + V3(0, -.04, .02), h - w * .02 + V3(0, -.075, .03), h + w * .06 + V3(0, -.04, .01), o + d * .06], 4), .026, 7), 'lip', bone='foreR+handR'); return T
+
+
+def coif(T, p, k=1., stuff='linen', seed=1, tris=520, low=-.085, open_=(.058, .088), out=.011, crown=1., R=None):
+    """A cap of linen tied under the chin; the face looks out of it. p: the face's own finder."""
+    C = Clay(.0046 * max(k, .9)); C.on('head'); X = np.array([unit(p(*e) - p(0, 0, 0)) for e in np.eye(3)]); e = lambda q, r, k_=.02, op=1: C.egg(p(*q), np.array(r) * k, X, k_ * k, op); e((0, .024, -.014), (.076 + out, .083 * crown + out, .096 + out)); e((0, low * .5, -.004), (.070 + out, .062, .066 + out)); e((0, -.030, .115), (open_[0], open_[1], .085), .014, -1); C.cap(p(0, -.075, -.01), p(0, -.20, -.01), .052 * k, .060 * k, .01, -1)
+    V, F, N = C.skin(lambda V, N: .0028 * nz(V, 14, seed) - .0032 * np.abs(nz(V * [1, .5, 1], 13, seed + 2)) + .0010 * nz(V, 60, seed + 1, 2)); v, f = fewer(V, F, tris); T.add((v, f, None), stuff, bone='head', fine=(V, N)); T.P[-1]['full'] = (V, F); return v, f
+
+
+@make
+def font_belly():
+    """They needed a font down here. He had the belly for it."""
+    T = Thing('font_belly', 303, body=1, sat=.56, light=1.04, blood=.16, height=2.05); g = T.g; at = T.at = joints(1.98, 1.42, 1.04, .82, .55, -.05, .72, .06); k = at['neck'][1] / 1.56
+    q = man(T, at, 1.42, 1.50, .0, 1.95, belly=1.0, breast=.12, tris=4300, stuff='ochre', neck=1.5, head=dict(mouth=.55, nose=1.2, eyes=.6, gaunt=0, ears=(1, 1), brow=.9, jaw=1.0, crown=.92, up=.050, ahead=.030, k=k * 1.10), hands=dict(curl=.25, splay=.16, thick=1.35, long=.95), feet=dict(toes=1.), claws=.006, seed=21, limb_=1.22, extra=lambda C, q: (C.on('head'), [C.egg(at['head'] + V3(s * .050, -.030, .030) * k, np.array([.036, .050, .046]) * k, None, .03) for s in (-1, 1)], C.egg(at['head'] + V3(0, -.075, .035) * k, np.array([.070, .038, .056]) * k, None, .03)))
+    livid(T, at, k * 1.1, (.130, .112, .100), .75); teeth(T, q.p, q.head[1], .55, stuff='molar', gone_=.3); coif(T, q.p, q.head[1], seed=3, out=.014, low=-.10, crown=.94); T.spot(q.p(0, -.080, .085), .045, (.285, .270, .070), .8, .3, q.p(0, -.17, .07))
+    c = at['spine'] + V3(0, -.035, .435); R = turn((9, 0, 0)); L = lambda x, y, z: c + R @ V3(x, y, z); limbs(T, bowl=('spine', c - V3(0, .02, .22), c + V3(0, -.05, .25)), bile=('bowl', c, c + V3(0, 0, .30)))
+    # the font: eight sides without, round within, and deep; a piece of its foot has come along
+    P = [(.105, -.66), (.125, -.655), (.120, -.53), (.180, -.47), (.250, -.415), (.370, -.265), (.435, -.110), (.462, -.040), (.462, .030), (.435, .055), (.385, .055), (.365, .030), (.350, -.02), (.325, -.13), (.240, -.255), (.105, -.330), (.004, -.342)]; n = 32; V, U = [], []; l = 0
+    for j, (r, y) in enumerate(P):
+        l += 0 if j == 0 else math.hypot(r - P[j - 1][0], y - P[j - 1][1]); oct_ = 1. if 2 < j < 10 else 0.
+        for i in range(n + 1): a = i / n * TAU + math.pi / 8; m = ((a - math.pi / 8) % (math.pi / 4)) - math.pi / 8; w = r * (1 + oct_ * (math.cos(math.pi / 8) / math.cos(m) * 1.04 - 1)) + (g.normal(0, .012) if j < 2 else 0); V.append(L(math.sin(a) * w, y + (g.normal(0, .02) if j < 2 else 0), math.cos(a) * w)); U.append((a * .42, l))
+    V = np.array(V).reshape(len(P), n + 1, 3); V[:, -1] = V[:, 0]; V = V.reshape(-1, 3); F = grid(None, n, len(P) - 1); m = n * 7; cr = np.cross(V[F[m, 1]] - V[F[m, 0]], V[F[m, 2]] - V[F[m, 0]]); F = F if cr @ (V[F[m, 0]] - c) > 0 else F[:, ::-1]; T.add((V, F, np.array(U)), 'fontstone', bone='bowl'); T.add(board(L(0, -.655, -.09), L(0, -.655, .09), .19, .012, g, UP, 0, 0), 'fontstone', bone='bowl')
+    for i in range(8):                                                     # on each of its sides an arch, and somebody's tooth for a saint
+        a = i * math.pi / 4 + math.pi / 4; o = V3(math.sin(a), 0, math.cos(a)); s = V3(o[2], 0, -o[0])
+        if o[2] < -.5: continue
+        A = [L(*(o * r + s * x + V3(0, y, 0))) for x, y, r in ((-.095, -.225, .392), (-.105, -.110, .430), (-.060, -.055, .452), (0, -.035, .458), (.060, -.055, .452), (.105, -.110, .430), (.095, -.225, .392))]; T.add(tube(spline(A, 2), .012, 5), 'fontstone', bone='bowl'); tooth(T, L(*(o * .372 + V3(0, -.255, 0))), R @ (V3(0, 1, 0) + o * .42), .150, .085, .05, 'molar', 'bowl', blunt=.6, side=o, n=6)
+    N = 19
+    for i in range(N): a = i / N * TAU; o = V3(math.sin(a), 0, math.cos(a)); g.uniform() < .93 and tooth(T, L(*(o * .412 + V3(0, .030, 0))), R @ (V3(0, 1, 0) - o * g.uniform(.10, .38) + g.normal(0, .06, 3)), .115 * g.uniform(.75, 1.25), .098 * g.uniform(.85, 1.1), .062, 'molar', 'bowl', blunt=g.uniform(.5, 1.1), side=o, n=6)
+    r_ = [0, .12, .24, .343]; V = np.array([L(0, -.02, 0)] + [L(math.sin(a) * r, -.02 + .007 * math.sin(a * 3 + r * 30), math.cos(a) * r) for r in r_[1:] for a in np.linspace(0, TAU, 25)[:-1]]); F = [(0, 1 + i, 1 + (i + 1) % 24) for i in range(24)] + [t for j in range(2) for i in range(24) for b in [(i + 1) % 24] for t in ((1 + j * 24 + i, 25 + j * 24 + i, 1 + j * 24 + b), (1 + j * 24 + b, 25 + j * 24 + i, 25 + j * 24 + b))]; F = np.array(F); F = F if np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]])[1] > 0 else F[:, ::-1]; T.add((V, F, None), 'bile', bone='bile')
+    [T.add(lump((r, r * .55, r), g, L(x, -.012, z), .1, 1), 'bile', bone='bile') for x, z, r in ((.12, .08, .035), (-.16, .05, .026), (.02, -.15, .030), (-.05, .20, .022))]
+    # where he ends and the stone begins: the skin has crept up it, and is held by staples
+    ask = on(q.V, q.F); C = Clay(.0085); C.on('spine')
+    for i in range(23): a = math.pi * (.42 + 1.16 * i / 22); b = math.pi * (.42 + 1.16 * (i + 1) / 22); p0, p1 = (L(math.sin(t) * .455, -.095 - .13 * max(0, -math.cos(t)) + .030 * math.sin(t * 6), math.cos(t) * .455) for t in (a, b)); e = .030 + .045 * math.sin(math.pi * (i + .5) / 23); C.cap(p0, p1, e + .010 * math.sin(i * 2.1), e + .010 * math.sin(i * 2.1 + 2.1), .02)
+    for a in np.linspace(.55, 1.45, 8) * math.pi:
+        if math.cos(a) < -.72: continue                                    # there he is all behind it
+        o = L(math.sin(a) * .47, -.15, math.cos(a) * .44); h = ask(o + V3(math.sin(a) * .02, -.10 if abs(math.sin(a)) < .8 else .06, -.10))[0]; C.cap(o, h, .050, .070, .05)
+    skinned(T, C, 'ochre', 1150, meaty(5, .010, .005, 3., .008), bone='spine')
+    for a in np.array([.50, .60, .70, 1.30, 1.40, 1.50]) * math.pi: o = L(math.sin(a) * .47, -.035, math.cos(a) * .47); w = R @ V3(math.sin(a), 0, math.cos(a)); T.add(tube([o - w * .012 + V3(0, .02, 0), o + w * .020 + V3(0, .02, 0), o + w * .045 - V3(0, .085, 0), o + w * .015 - V3(0, .10, 0)], [.011, .013, .013, .009], 5), 'rust', bone='bowl')
+    # what is left of a habit, which no longer meets in front
+    v, f = garb(T, at, 'verdigris', trunk=None, arms=(.124, .114, .112), folds=.012, tris=1100, seed=24, hollow=.09, rest=(.18, 1.), cell=.0085)
+    W = T.P[0]['W']; I_ = list(IN.TREE); a = W[:, [I_.index(b + s) for b in ('arm', 'fore', 'hand', 'head') for s in ('LR' if b != 'head' else ('',))]].sum(1); f0 = q.F[(a[q.F] < .5).all(1)]; u, x = np.unique(f0, return_inverse=True)
+    legs = [tube([at['thigh' + s] + [0, .04, 0], at['shin' + s], at['foot' + s]], [.22, .19, .15], 10)[:2] for s in 'LR']; hv, hf = frock(T, at, [(q.V[u], x.reshape(-1, 3))] + legs, 'verdigris', 25, front=(.22, .50, .20), off=.036, long=.68, flare=1.38, torn=.45, tris=2300, nu=40, folds=9, lining='weeds')
+    mv = many([(q.V, q.F, None), (hv, hf, None)])[:2]; sk = on(*mv)
+    for s in (-1, 1):                                                      # two cords carry it; they have been there for years
+        X = [L(s * .455, -.03, -.12), L(s * .40, .06, -.22)] + [(lambda c_, n_: c_ + n_ * .020)(*sk(p)) for p in (at['chest'] + V3(s * .20, -.10, .30), at['chest'] + V3(s * .19, .08, .26), at['chest'] + V3(s * .17, .24, .10), at['chest'] + V3(s * .15, .20, -.25), at['chest'] + V3(s * .07, -.02, -.30), at['spine'] + V3(-s * .06, .02, -.30))]; X = spline(X, 5); X[9:] = [(lambda c_, n_: c_ + n_ * .016)(*sk(p)) for p in X[9:]]; T.add(tube(X, .021, 6, shape=lambda a, i: 1 + .16 * math.cos(2 * a + i * 1.9)), 'rope', bone='*')
+    for p, r in ((L(.16, .03, .42), .075), (L(-.10, .03, .44), .06), (L(.02, .02, .45), .05)): T.spot(p, r, (.300, .295, .070), .85, .22, p + V3(0, -.42, -.10))
+    T.spot(L(0, 0, -.3), .22, (.190, .100, .075), .45, .6); return T

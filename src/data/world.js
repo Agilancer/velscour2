@@ -46,7 +46,7 @@ hollow_bastion | Thornwick Motte | siege | M | skull_catacombs | The Split-Plate
 *lantern_eaves | Lanternrest | town | M | | | | A hunters' town hung in the branches of one oak by ten thousand lanterns. The rule is simple: never let the ground go dark.
 *black_wood | The Black Wood | wild | L | | The Thornback | antlered dead, tree-stalkers, wolves of bark | The first mile teaches you to listen. The second teaches you to stop.
 moon_eater_hunt | The Great Hunt: Moon-Eater | hunt | L | black_wood | ~The Moon-Eater | its brood | One colossal antlered beast. Track it by blood and broken trees through three grounds, and corner it in its lair.
-charcoal_camp | The Charcoal Burners' Camp | wild | S | black_wood | Mother Cinderhand | soot children, kiln golems | The kilns are breathing. They have been well fed.
+charcoal_camp | The Charcoal Burners' Camp | wild | S | black_wood | Mother Cinderhand | soot carriers, kiln golems | The kilns are breathing. They have been well fed.
 *trial_glades | The Trial Glades | wild | L | | ~The Moon-Eyed Alpha | witch-lights, egg broods, effigies, fey rings | Twelve trials, five of them waiting each time: the Wolf Moon, the Druid Circle, the Lantern Vigil, the Creeping Thorns and more.
 bandit_stockade | The Bandit Stockade | siege | S | trial_glades | Black Tom, the Bandit Chief | bandits, dogs, lieutenants | A palisade ring in the deep wood. For once you are the one breaking in.
 antler_court | The Antler Court | ruin | M | trial_glades | The Hart in the High Seat | bone courtiers, stag knights, veiled hounds | A royal hunt that has been going on for three centuries, short of prey.

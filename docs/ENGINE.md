@@ -5,14 +5,14 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | Folder | What lives there |
 |---|---|
 | `src/main.js` | the app: title, hall of heroes, loop, saves (`localStorage`, key `velscour2.1`) |
-| `src/core` | `glb.js` loader, `math.js` (seeded random, noise, quaternions), `outfit.js` dressing |
+| `src/core` | `glb.js` loader, `math.js` (seeded random, noise, quaternions), `outfit.js` dressing, `measure.js` how much room somebody takes up in the picture |
 | `src/render` | `stage.js` renderer, camera and quality · `surface.js` the one material everything solid uses · `lights.js` light grid · `gore.js` blood map · `post.js` fog, bloom, grade · `fx.js` sprites, marks, beams, trails · `forms.js` + `shapes.js` solid spell parts |
 | `src/anim` | `rig.js` procedural rig · `heroes.js`, `creatures.js` body language · `beast.js` the rig of animals, `beasts.js`, `oddbeasts.js` the animals, `servants.js` the walking servants · `arms.js` what is in the hands |
 | `src/game` | `game.js` the run of play · `unit.js` everybody · `hero.js` the hero and the auto-play mind · `cast.js` what skills do · `body.js`, `gibs.js` flesh · `loot.js` · `signatures.js` · `vfx.js` generic effects (a fallback; a finished class never uses it) |
 | `src/skills` | one book per class: what each skill **looks** like. See [`SKILLS.md`](SKILLS.md) |
-| `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames |
+| `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames · `chamber.js` where a hero is looked at |
 | `src/data` | classes, skills, foes, items, the world, and `legacy.js`: everything the first game had |
-| `src/ui` | `hud.js`, `title.js` (the way in: its own small renderer, thrown away afterwards), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
+| `src/ui` | `hud.js`, `bag.js`, `title.js` (the way in: its own small renderer, thrown away afterwards), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
 | `src/audio` | samples and synthesis; a skill's sound is a `phrase` |
 
 ## Things worth knowing

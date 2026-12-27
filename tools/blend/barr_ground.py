@@ -1,7 +1,7 @@
 """The ground of the Abandoned Barracks, painted here: the drill square with its limed line and the places of the men, frozen mud, scrubbed boards, whitewashed stone. And the paints its things are made with (tools/blend/tex).
 Same sheets as tools/borrow/heath.py makes.
 
-    python tools/blend/barr_ground.py [parade ruts scrubbed limewash | paints]"""
+    python tools/blend/barr_ground.py [parade ruts scrubbed whitewash | paints]"""
 import os, sys
 import numpy as np
 from PIL import Image
@@ -34,7 +34,7 @@ def scrubbed():
         for x in (ends[int((i + .5) / N * S), 0] + 11, ends[int((i + .5) / N * S), 0] - 11):
             for y0 in (.22, .78): q = np.hypot(wrap(X - x), wrap(Y - (i + y0) / N * S)); m = step(4.2 - q, 0, 1.4); c = c * (1 - m[..., None] * .8) + np.array([.075, .062, .056]) * m[..., None] * .8
     return np.clip(c, 0, 1), np.clip(h, 0, 1)
-def limewash():
+def whitewash():
     """Dressed stone under forty coats of whitewash. Where a coat has come away one sees how many."""
     a = pic('p2/p2_walk_paving'); b = pic('road_sett'); l = a @ LUM; N = 6; j = np.floor(Y / S * N).astype(int); f = (Y / S * N) % 1; r = np.random.default_rng(17); off = np.where(j % 2, .5, 0.) / 4; u = ((X / S + off) * 4) % 1; gap = np.maximum(step(.050 - np.minimum(f, 1 - f), 0, .035), step(.036 - np.minimum(u, 1 - u), 0, .024)); fl = blot(18, 30) + blot(19, 8) * .35; bare = step(fl, 1.35, 1.95); edge = step(fl, 1.0, 1.35) * (1 - bare); c = tint(b, (.31, .315, .315), (.57, .570, .555), .8); bare = g(bare, 3); stone = tint(a, (.175, .160, .145), (.300, .280, .255)); c = c * (1 + .07 * blot(20, 44))[..., None]; c = c * (1 - bare[..., None]) + stone * bare[..., None]; c = c * (1 + edge * .10)[..., None]; c = c * (1 - gap * .48)[..., None]; run = g(np.random.default_rng(4).normal(size=(S, S)), (60, 3)); run = run / run.std(); c = c * (1 - .22 * step(run, .8, 2.))[..., None]
     h = np.clip(.72 - bare * .25 - gap * .5 + (l - l.mean()) * .8 + edge * .06, 0, 1); return np.clip(c, 0, 1), h
@@ -47,7 +47,7 @@ def paints():
     x = (X + Y * 1.) / S * 150; tw = .5 + .5 * np.sin(x * 6.2832); th = g(np.random.default_rng(28).normal(size=(S, S)), .8); th = th / th.std(); fade = step(blot(29, 34) * .5 + blot(30, 12) * .4 + th * .1, -1.5, 1.9)[..., None]; c = np.array([.165, .205, .300]) * (1 - fade) + np.array([.270, .325, .440]) * fade; c = c * (.90 + .16 * tw + .06 * th)[..., None]; m = step(blot(41, 24), 1.5, 1.8)[..., None]; save('regimental', c * (1 - m * .3) + np.array([.13, .12, .13]) * m * .3)
     c = np.array([.250, .262, .285]) * (1 - fade) + np.array([.400, .410, .425]) * fade; save('greatcoat', c * (.88 + .16 * tw + .10 * th)[..., None])
 if __name__ == '__main__':
-    J = dict(parade=(parade, .95, .90), ruts=(ruts, 1.15, .84), scrubbed=(scrubbed, .8, .86), limewash=(limewash, 1., .90)); A = sys.argv[1:] or [*J, 'paints']
+    J = dict(parade=(parade, .95, .90), ruts=(ruts, 1.15, .84), scrubbed=(scrubbed, .8, .86), whitewash=(whitewash, 1., .90)); A = sys.argv[1:] or [*J, 'paints']
     for n in A:
         if n == 'paints': paints(); continue
         f, k, q = J[n]; r = f(); out(n, r[0], k, q, r[2] if len(r) > 2 else None)

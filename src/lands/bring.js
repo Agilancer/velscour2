@@ -14,6 +14,8 @@ import { teach } from '../audio/audio.js';
 export const LATER = {
   crowfield: () => import('./crowfield/index.js'),
   barracks: () => import('./barracks/index.js'),
+  drownmill: () => import('./drownmill/index.js'),
+  sealed_sanctuary: () => import('./sealed_sanctuary/index.js'),
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
 };

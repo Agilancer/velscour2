@@ -6,7 +6,9 @@
 import { rng, clamp, noise2, sstep } from '../core/math.js';
 import { KITS } from './kits.js';
 import { BRITTLE, LITTER } from '../data/brittle.js';
+import { pierce, slung } from './slung.js';
 // A kit with `open` and `within` is both: country as far as that share of the way, and from there on rooms inside a hill (kit.mouth stands where one becomes the other).
+// A kit with `open: { drop }` is neither: its floors hang over nothing (slung.js).
 // A kit with `open` is country, not a building: no walls and no drop, but ground that runs on into the dark and whatever grows there (kit.open.back tall, .front low, .deep further out).
 
 export const U = 4, CELL = .5, K = U / CELL;                                                              // a floor tile, a step of the walking grid, steps per tile
@@ -82,13 +84,15 @@ export function generate(area, seed = 1, kitName) {
   { const q = [rooms[0]]; rooms[0].depth = 0; const got = new Set(q); while (q.length) { const c = q.shift(); for (const n of c.links) if (!got.has(n)) { got.add(n); n.depth = c.depth + 1; q.push(n); } } }
   // ---- what each room is
   const bag = r.shuffle(kit.rooms.slice()), two = inn && [bag.filter((k) => !kit.inside.includes(k)), bag.filter((k) => kit.inside.includes(k))], turnOf = [0, 0]; rooms.forEach((o, i) => { o.kind = two && o.role !== 'start' && o.role !== 'boss' ? two[+o.inner || 0][turnOf[+o.inner || 0]++ % two[+o.inner || 0].length] : o.role === 'start' ? kit.first : o.role === 'boss' ? kit.last : bag[i % bag.length]; o.cx = (o.x + o.w / 2) * U; o.cz = (o.y + o.h / 2) * U; o.long = o.w >= o.h ? 'x' : 'z'; });
+  if (open?.drop) pierce({ r, kit, rooms, tile, W, at });
   // ---- walls
   const walls = [], posts = [], fronts = [], rails = [], floor = (i, j) => at(i, j) >= 0, joints = new Map(); let run = 0;
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { if (!floor(i, j)) continue; const T = at(i, j), rm = rooms[T], out = open && !inside(i, j); for (let d = 0; d < 4; d++) { const [x, y] = DIRS[d]; if (floor(i + x, j + y) || (out && d > 1)) continue; const cx = (i + .5 + x * .5) * U, cz = (j + .5 + y * .5) * U, yaw = d === 0 ? Math.PI / 2 : d === 1 ? 0 : d === 2 ? -Math.PI / 2 : Math.PI; if (out) { rims.push({ x: cx, z: cz, yaw, d, i, j }); continue; } if (d > 1) { fronts.push({ x: cx, z: cz, d, yaw, bridge: T === 1001, ...(inn ? { inner: true } : {}) }); continue; } if (T === 1001) { fronts.push({ x: cx, z: cz, d, yaw, bridge: true, back: true }); continue; }
     run++; const W0 = r.weighted(kit.walls, (q) => q.w * (rm && q.rooms ? (q.rooms.includes(rm.kind) ? 5 : .5) : 1)), cut = W0.cut && r.chance(.55) ? r.range(1.4, 4.4) : 9; walls.push({ m: W0.m, x: cx, z: cz, yaw, cut, d, i, j, glow: W0.glow }); for (const e of [-.5, .5]) { const px = d === 0 ? cx : cx + e * U, pz = d === 0 ? cz + e * U : cz, k2 = px + '|' + pz; joints.set(k2, [px, pz, (joints.get(k2)?.[2] || 0) + 1, cut < 9 ? 1 : 0]); } } }
   for (const [px, pz, n, broken] of joints.values()) posts.push({ m: broken && r.chance(.7) ? r.pick(kit.postsBroken) : r.weighted(kit.posts, (q) => q[1])[0], x: px + .1, z: pz + .1, yaw: r.int(0, 3) * Math.PI / 2, s: r.range(.80, .86) });
+  const hung = open?.drop ? slung({ r, kit, W, H, U, at, floor, rooms }) : null; if (hung) { rails.push(...hung.rails); posts.push(...hung.posts); }
   // ---- the walking grid
-  const nav = new Nav(W * K, H * K), g = nav.g, pad = .55, brim = pad + .15; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { if (!floor(i, j)) continue; const out = open && !inside(i, j); for (let v = 0; v < K; v++) for (let u = 0; u < K; u++) { const fx = (u + .5) * CELL, fz = (v + .5) * CELL, wob = out ? Math.max(0, (noise2(i * 2.2 + fx * .55 + 31, j * 2.2 + fz * .55 + 17) - .25) * 2.4) : 0, L = !floor(i - 1, j) && fx < brim + wob, Rr = !floor(i + 1, j) && fx > U - pad - wob, T = !floor(i, j - 1) && fz < brim + wob, B = !floor(i, j + 1) && fz > U - pad - wob; if (!(L || Rr || T || B)) g[(j * K + v) * nav.w + i * K + u] = 1; } }
+  const nav = new Nav(W * K, H * K), g = nav.g, pad = .55, brim = pad + .15; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { if (!floor(i, j)) continue; const out = open && !hung && !inside(i, j); for (let v = 0; v < K; v++) for (let u = 0; u < K; u++) { const fx = (u + .5) * CELL, fz = (v + .5) * CELL, wob = out ? Math.max(0, (noise2(i * 2.2 + fx * .55 + 31, j * 2.2 + fz * .55 + 17) - .25) * 2.4) : 0, L = !floor(i - 1, j) && fx < brim + wob, Rr = !floor(i + 1, j) && fx > U - pad - wob, T = !floor(i, j - 1) && fz < brim + wob, B = !floor(i, j + 1) && fz > U - pad - wob; if (!(L || Rr || T || B)) g[(j * K + v) * nav.w + i * K + u] = 1; } }
   const block = (x, z, rad) => { for (let q = Math.floor((z - rad) / CELL); q <= (z + rad) / CELL; q++) for (let p = Math.floor((x - rad) / CELL); p <= (x + rad) / CELL; p++) if (Math.hypot((p + .5) * CELL - x, (q + .5) * CELL - z) < rad && p >= 0 && q >= 0 && p < nav.w && q < nav.h) g[q * nav.w + p] = 0; };
   for (const p of posts) block(p.x, p.z, .75); for (const m of mouths) for (const k of [-1, 1]) block(m.x + Math.cos(m.yaw) * k * 2.5, m.z - Math.sin(m.yaw) * k * 2.5, .8);
   const bare = g.slice();
@@ -106,8 +110,9 @@ export function generate(area, seed = 1, kitName) {
   // ---- what stands along the way from one place to the next: lamps, milestones, whoever did not get there
   const line = roads.map(([p, a, b, q]) => [[p.cx, p.cz], a, b, [q.cx, q.cz]]); let turn = r.int(0, 9); if (kit.wayside) for (const L of line) for (let n = 0; n < 3; n++) { const [x0, z0] = L[n], [x1, z1] = L[n + 1], len = Math.hypot(x1 - x0, z1 - z0) || 1, ux = (x1 - x0) / len, uz = (z1 - z0) / len; for (let d = 3; d < len - 1; d += kit.wayside.every) { turn++; const w = kit.wayside, side = turn % 2 ? 1 : -1, e = w.off + r.range(-.3, .4); A.put(r.weighted(w.of, (q) => q[1])[0], x0 + ux * d - uz * e * side, z0 + uz * d + ux * e * side, { r: w.r ?? .7, solid: w.solid ?? .35, yaw: Math.atan2(uz * side, -ux * side) + r.range(-.2, .2) }); } }
   // ---- open country: what stands round it. Tall behind, low in front, and thinner the further from the path
-  const scenery = [], land = (i, j) => { if (floor(i, j)) return true; if (open) for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) if (floor(i + a, j + b) && !inside(i + a, j + b)) return true; return false; };
-  if (open) {
+  const scenery = [], land = (i, j) => { if (floor(i, j)) return true; if (open && !open.drop) for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) if (floor(i + a, j + b) && !inside(i + a, j + b)) return true; return false; };
+  if (hung) scenery.push(...hung.scenery);
+  if (open && !open.drop) {
     const pickOf = (L) => r.weighted(L, (q) => q[1]), grow = (L, x, z, deep) => { const q = pickOf(L), s = r.range(...(q[2] || [.85, 1.2])); for (const c of scenery) if (Math.hypot(c.x - x, c.z - z) < (q[3] || .7) * s + (c.w || 0)) return; for (let a = 0; a < 6; a++) { const e = (q[4] ?? .35) * s; if (nav.ok(x + Math.cos(a) * e, z + Math.sin(a) * e)) return; } if (floor(Math.floor(x / U), Math.floor(z / U))) taken.push([x, z, .5]); scenery.push({ m: q[0], x, z, y: -.05 - r() * .06, yaw: r.range(0, 6.28), s, w: (q[3] || .7) * s, deep, rx: r.range(-.06, .06), rz: r.range(-.06, .06) }); };
     // round every field a wall, a fence or a railing (kit.open.rail), one kind to a stretch; what grows stands behind it, and only weeds at its foot
     const fr = rng(seed * 31 + 7), rail = open.rail, weeds = [...open.front, ...open.back].filter((q) => (q[3] || .7) <= .62);
@@ -134,7 +139,7 @@ export function generate(area, seed = 1, kitName) {
   // only what can be walked to counts as floor
   const reach = nav.field(start.x, start.z); let holes = 0; for (let i = 0; i < g.length; i++) if (g[i] && reach[i] > 1e8) { g[i] = 0; holes++; } for (let i = 0; i < g.length; i++) nav.wide[i] = g[i] && g[i - 2] && g[i + 2] && g[i - 2 * nav.w] && g[i + 2 * nav.w] ? 1 : 0;
   const goodPacks = packs.filter((p) => nav.ok(p.x, p.z));
-  return { kit, seed, W, H, U, tile, at, floor, land, inside, mouths, roads: line, open: !!open, scenery, rooms, walls, posts, fronts, rails, props, lights, marks, zones, chests, breaks, packs: goodPacks, start, end, boss, nav, bare, reach, path: rooms.slice(0, path.length), length: reach[nav.i(end.x, end.z)] };
+  return { kit, seed, W, H, U, tile, at, floor, land, ...(hung ? { decked: hung.decked } : {}), inside, mouths, roads: line, open: !!open, scenery, rooms, walls, posts, fronts, rails, props, lights, marks, zones, chests, breaks, packs: goodPacks, start, end, boss, nav, bare, reach, path: rooms.slice(0, path.length), length: reach[nav.i(end.x, end.z)] };
 }
 
 /** What the ground looks like, four texels to the metre: r shade near walls, g bare earth, b inlaid floor, a puddles. */

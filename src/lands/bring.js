@@ -1,6 +1,6 @@
 // The lands that are not fetched before somebody goes there. Two hundred and more are to come, and a phone should not carry the code of all of them before the first step.
 // Each has a folder: index.js says what there is, kit.js the ground and the rooms (world/lands.js says how), foes.js who lives there (data/vale.js), motion.js how they move (anim/vale.js), deeds.js what
-// their great blows do (game/vale.js), only.js what happens nowhere else, voices.js how they sound. bring() lays all of it beside what the game knows already; the second time it does nothing.
+// their great blows do (game/vale.js), only.js what happens nowhere else, voices.js how they sound. A town has no kit and no foes: it says `lay`, how it is laid out, and its people come with that (quicktown.js). bring() lays all of it beside what the game knows already; the second time it does nothing.
 import { FOES } from '../data/foes.js';
 import { BRITTLE, LITTER, L } from '../data/brittle.js';
 import { KITS } from '../world/kits.js';

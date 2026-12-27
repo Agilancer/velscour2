@@ -18,6 +18,7 @@ import { FOLK, TRADES, BEASTS, CHATS, KNOW } from '../data/hollow.js';
 import { KEEPERS } from '../world/town.js';
 import { errands, arrived, leaving } from '../game/trade.js';
 import { SMITH } from '../anim/smithrig.js';
+import { LIFT } from '../render/lift.js';
 import { K, NEW_SMITH } from '../data/smithy.js';
 import { Smithy } from './smithy.js';
 
@@ -161,7 +162,7 @@ export class Town {
   }
   /** A house that stands between the hero and the camera loses everything above the door until he has gone by. */
   roofs(dt) {
-    const h = this.G.hero, st = this.G.stage, L = this.A.props, R = Math.max(19, st.dist * .92); for (const p of L) { if (!p.house) continue; const c = Math.cos(p.yaw), n = Math.sin(p.yaw); let q = 0; for (let t = .5; t * 1.26 + .4 < p.high && q < 2; t += .5) { const dx = h.x + t * .707 - p.x, dz = h.z + t * .707 - p.z, o = Math.max(Math.abs(dx * c - dz * n) / (p.hx - .2), Math.abs(dx * n + dz * c) / (p.hz - .2)); if (o < 1 && t * 1.26 + .4 < p.high * (1 - .4 * o)) q++; } const on = q > 1, low = 2.7 / p.s, top = p.high / p.s + 1.6, was = p.cut, to = on ? low : top; if (p.cut > top) p.cut = top; p.cut += (to - p.cut) * (1 - Math.exp(-7 * dt)); if (Math.abs(p.cut - was) > .004) (this.torn ||= new Set()).add(p.m); }
+    const h = this.G.hero, st = this.G.stage, L = this.A.props, R = Math.max(19, st.dist * .92), up = LIFT.at(h.x, h.z) + .4; for (const p of L) { if (!p.house) continue; const c = Math.cos(p.yaw), n = Math.sin(p.yaw), y0 = up - (p.up || 0); let q = 0; for (let t = .5; t * 1.26 + y0 < p.high && q < 2; t += .5) { const dx = h.x + t * .707 - p.x, dz = h.z + t * .707 - p.z, o = Math.max(Math.abs(dx * c - dz * n) / (p.hx - .2), Math.abs(dx * n + dz * c) / (p.hz - .2)); if (o < 1 && t * 1.26 + y0 < p.high * (1 - .4 * o)) q++; } const on = q > 1, low = 2.7 / p.s, top = p.high / p.s + 1.6, was = p.cut, to = on ? low : top; if (p.cut > top) p.cut = top; p.cut += (to - p.cut) * (1 - Math.exp(-7 * dt)); if (Math.abs(p.cut - was) > .004) (this.torn ||= new Set()).add(p.m); }
     if (this.torn?.size) { for (const [k, H] of this.G.build.herds) if (this.torn.has(H.name)) H.refresh(h.x - 2.5, h.z - 2.5, R, null); this.torn.clear(); }
   }
   smoke(dt) { const h = this.G.hero; for (const [x, y, z] of this.A.town.smoke || []) if (Math.abs(x - h.x) + Math.abs(z - h.z) < 26 && Math.random() < dt * 3.2) this.G.fx.p.one({ x: x + rnd(-.1, .1), y, z: z + rnd(-.1, .1), vx: rnd(.1, .5), vy: rnd(.7, 1.2), vz: rnd(-.3, .1), s: rnd(.35, .6), s1: rnd(1.6, 2.4), c: [.20, .22, .30], a: .26, life: rnd(2.6, 4.2), t: [1, 2, 3], add: 0, d: .4, weak: true }); }

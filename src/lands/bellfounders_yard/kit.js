@@ -24,7 +24,7 @@ export const bellyard = (LAMPS) => ({
   walls: [{ m: 'v_bell_wall_brick', w: 3 }, { m: 'v_bell_wall_channel', w: 1.5, glow: { ...POUR, p: 17, r: 7 } }, { m: 'v_bell_wall_kiln', w: 1.2, glow: { ...POUR, p: 9, r: 5 } }, { m: 'v_bell_wall_moulds', w: 1.4 }, { m: 'v_bell_wall_scaffold', w: 1.7 }],
   posts: [['v_bell_post_pier', 4], ['v_bell_post_derrick', 1.6], ['v_bell_post_flue', 1.4]], postsBroken: ['v_bell_post_stub'], torch: { m: 'v_bell_sconce', l: { ...LADLE, p: 20, r: 7.5 } },
   lamps: { ...LAMPS, v_bell_lantern: [{ y: 2.1, l: STUB, x: .05, z: .44 }], v_bell_ladle: [{ y: 1.3, l: LADLE }], v_bell_split: [{ y: .8, l: { ...POUR, p: 15 }, x: .1, z: .6 }], v_bell_launder: [{ y: 1.0, l: { ...POUR, p: 12, r: 6 } }], v_bell_furnace: [{ y: 1.3, l: { ...POUR, p: 32, r: 10 }, x: .45, z: 1.9 }], v_bell_pit: [{ y: 2.5, l: { ...POUR, p: 26, r: 9 }, x: .3, z: .5 }], v_bell_kneel_b: [{ y: 1.2, l: { ...POUR, p: 7, r: 4 }, x: 0, z: .6 }] },
-  packs: [{ w: 5, of: [['bell_acolyte', 3, 4]] }],
+  packs: [{ w: 5, of: [['slag_man', 3, 4]] }],
   glow: Object.fromEntries(['v_bell_wall_channel', 'v_bell_wall_kiln', 'v_bell_twelfth', 'v_bell_ladle', 'v_bell_split', 'v_bell_launder', 'v_bell_furnace', 'v_bell_pit', 'v_bell_sconce', 'v_bell_lantern'].map((m) => [m, ['warm', .60, .80, 1.7]])),
   // loam where they mould and pour wax, black sand where they cast, and round every pit; the paths between are trodden loam
   inlay: (rm, X, Z, n, D, R) => (rm ? { kneelers: 1, waxroom: 1, tuning: .9, scales: .6 }[rm.kind] || 0 : 0) * s(.8, 1.9, D + n) + (rm ? 0 : (1 - s(1.0, 1.9, R + (n - .5) * 1.6)) * .8),
@@ -56,7 +56,7 @@ export const bellyard = (LAMPS) => ({
     twelfth(o, A) {
       const x = o.x * A.U, z = o.y * A.U; set(o, A, 'v_bell_twelfth', -6.0, -6.4, { r: 5.2, solid: 4.2, ...BIG, yaw: D45 + .62 }); A.light(o.cx - 3.4, 2.2, o.cz - 3.8, { ...POUR, p: 44, r: 13 }); A.light(o.cx - 6.4, 7.4, o.cz - 2.6, { ...STUB, p: 26, r: 10, c: [.80, .92, .66], flick: 0 }); A.put('t_portal_arch', x + 3, z + o.h * A.U - 6, { r: 2.4, solid: 1.6, yaw: Math.PI / 2, s: 1.1, force: true, portal: true });
       for (const [a, b, y] of [[5.6, -7.6, .1], [-7.4, 6.0, 1.5], [8.4, 1.0, -.6], [1.0, 8.4, 2.2]]) A.put('v_bell_hung', o.cx + a, o.cz + b, { r: 1.4, solid: .5, yaw: y, s: 1.08, force: true }); lit(o, A, 2.6, -9.0, 'v_bell_ladle', { s: 1.2 }); lit(o, A, -9.4, 2.4, 'v_bell_ladle', { s: 1.2 }); lit(o, A, 9.2, 9.2, 'v_bell_lantern'); lit(o, A, 9.0, -4.0, 'v_bell_split', { s: 1.2 });
-      A.marks.push({ type: 0, x: o.cx, z: o.cz, r: 6.0, c: [.50, .36, .14], a: .55 }); spill(o, A, -1.6, -1.8, 3.4, .7); A.scatter(o, ['v_bell_scrap', 'v_bell_pots', 'v_bell_barrow'], 5, { r: .9, solid: .5, away: 8 }); pool(o, A, 1.8, 1.4, -1.0); pool(o, A, 1.4, -1.6, 2.6);
+      A.put('v_bell_dial', o.cx, o.cz, { r: 0, solid: 0, yaw: D45, y: .012, force: true }); spill(o, A, -1.6, -1.8, 3.4, .7); A.scatter(o, ['v_bell_scrap', 'v_bell_pots', 'v_bell_barrow'], 5, { r: .9, solid: .5, away: 8 }); pool(o, A, 1.8, 1.4, -1.0); pool(o, A, 1.4, -1.6, 2.6);
     },
   },
 });

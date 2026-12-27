@@ -26,7 +26,7 @@ STUFF.update(pit=((.030, .024, .022), 1, one, 1., 0), tooth=((.52, .44, .28), 1,
 STUFF.update(crow=((.040, .044, .060), 1, one, .48, 0), vane=(OWN + 'vane_c.webp', .30, one, .50, 0), horn=((.30, .27, .235), 1, one, .42, 0), crowseye=((.42, .36, .16), 1, one, .16, 0), raw=((.43, .285, .275), 1, one, .55, 0), gape=((.62, .50, .24), 1, one, .5, 0), throat=((.40, .045, .040), 1, one, .30, 0), fire1=((1., .80, .34), 1, one, .6, 0), fire2=((1., .40, .07), 1, one, .6, 0), fire3=((.42, .07, .02), 1, one, .8, 0))
 # the Bellfounder's Yard: copper gone green, bronze where hands go, bronze that still runs, the loam it is poured into, black sand, brick
 LAID = os.path.join(ROOT, 'assets', 'tex') + '/'
-STUFF.update(patina=(OWN + 'patina_c.webp', 1.5, one, .58, .30), greenbell=(OWN + 'patina_c.webp', 2.6, (.94, 1.03, .96), .60, .28), sheet=(P2 + 'verdigris_roof_c.webp', 1.5, (.96, .92, .86), .60, .25), bronze=((.47, .325, .135), 1, one, .36, .82), oldbronze=((.265, .185, .095), 1, one, .44, .70), copper=((.52, .25, .13), 1, one, .40, .80), bellin=((.052, .062, .050), 1, one, .8, .2), molten=((1., .74, .33), 1, one, .5, 0), moltenrim=((.78, .34, .08), 1, one, .6, 0), yardbrick=(LAID + 'bellwall_c.webp', 2.7, (1.05, 1.05, 1.02), .92, 0), loam=(LAID + 'bellloam_c.webp', 2.2, (1.02, 1.0, .95), .95, 0), fired=(P2 + 'heavy_rust_c.webp', 1.0, (2.5, 2.35, 1.95), .93, 0), clayskin=(P2 + 'heavy_rust_c.webp', .55, (2.35, 2.05, 1.62), .93, 0), castsand=(LAID + 'bellsand_c.webp', 2.6, (1.25, 1.25, 1.22), .95, 0), slag=(OWN + 'slag_c.webp', .9, (1.1, 1.05, 1.), .70, .15), tallow=((.71, .625, .455), 1, one, .34, 0), waxskin=(OWN + 'skin_c.webp', .85, (1.62, 1.72, 1.62), .36, 0), wire=((.30, .19, .10), 1, one, .45, .75), bellrope=(P2 + 'hessian_c.webp', .16, (.92, .80, .62), .95, 0), sally=(P2 + 'wool_blanket_c.webp', .5, (1.05, .40, .34), .95, 0), apron=(OWN + 'leather_c.webp', .6, (.92, .86, .74), .74, 0))
+STUFF.update(patina=(OWN + 'patina_c.webp', 1.5, (1.02, .94, .96), .58, .30), greenbell=(OWN + 'patina_c.webp', 2.6, (.98, .97, .97), .60, .28), yardoak=(P2 + 'adzed_beam_c.webp', 1.1, (.90, .80, .66), .90, 0), sheet=(P2 + 'verdigris_roof_c.webp', 1.5, (.96, .92, .86), .60, .25), bronze=((.47, .325, .135), 1, one, .36, .82), oldbronze=((.265, .185, .095), 1, one, .44, .70), copper=((.52, .25, .13), 1, one, .40, .80), bellin=((.052, .062, .050), 1, one, .8, .2), molten=((1., .68, .26), 1, one, .5, 0), moltenrim=((.78, .34, .08), 1, one, .6, 0), yardbrick=(LAID + 'bellwall_c.webp', 2.7, (1.05, 1.05, 1.02), .92, 0), loam=(LAID + 'bellloam_c.webp', 2.2, (1.02, 1.0, .95), .95, 0), fired=(P2 + 'heavy_rust_c.webp', 1.0, (2.5, 2.35, 1.95), .93, 0), clayskin=(P2 + 'heavy_rust_c.webp', .55, (2.35, 2.05, 1.62), .93, 0), castsand=(LAID + 'bellsand_c.webp', 2.6, (1.25, 1.25, 1.22), .95, 0), slag=(OWN + 'slag_c.webp', .9, (1.1, 1.05, 1.), .70, .15), tallow=((.52, .44, .30), 1, one, .40, 0), waxskin=(OWN + 'skin_c.webp', .85, (1.62, 1.72, 1.62), .36, 0), wire=((.30, .19, .10), 1, one, .45, .75), bellrope=(P2 + 'hessian_c.webp', .16, (.92, .80, .62), .95, 0), sally=(P2 + 'wool_blanket_c.webp', .5, (1.05, .40, .34), .95, 0), apron=(OWN + 'leather_c.webp', .6, (.92, .86, .74), .74, 0))
 CLOTH.update(apron=.6)
 _pic = {}
 def worn(p, nn, s, k):
@@ -119,7 +119,7 @@ def body(name, d, r):
     S = 1024; at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
     for q in 'LR':
         v = at['hand' + q] - at['fore' + q]; v = v / np.linalg.norm(v); at.setdefault('fing' + q, at['hand' + q] + v * .10 * s); at.setdefault('tip' + q, at['hand' + q] + v * .15 * s)
-    V, N, UV, F, ps, sh = sheets(d, S); bn = list(I.PLAN); W = np.zeros((len(V), len(bn))); bone = [str(b).replace('fing', 'hand') if r.get('fingers', 1) else str(b) for b in d['bone']]; kind = np.zeros(len(V))
+    V, N, UV, F, ps, sh = sheets(d, S); bn = list(I.PLAN); W = np.zeros((len(V), len(bn))); held = np.isin(ps, [i for i in range(int(d['n'])) if str(d['bone'][i]).endswith('!')]); bone = [str(b).replace('fing', 'hand').rstrip('!') if r.get('fingers', 1) else str(b).rstrip('!') for b in d['bone']]; kind = np.zeros(len(V))          # 'handR!': what a hand holds, as stiff as it is, however far it reaches
     from scipy.spatial import cKDTree
     for i in range(int(d['n'])):
         m = ps == i
@@ -131,7 +131,7 @@ def body(name, d, r):
         else: W[m, bn.index(bone[i])] = 1
         kind[m] = 0 if bone[i] in ('', '*') else .6
     assert (W.sum(1) > 1e-6).all(), 'no bone: ' + str({(str(d['stuff'][i]), bone[i]) for i in ps[W.sum(1) < 1e-6]})
-    if r.get('fingers', 1): I.fingers(V, bn, at, W)
+    if r.get('fingers', 1): H = W[held].copy(); W[held] = 0; I.fingers(V, bn, at, W); W[held] = H
     W[np.isnan(W)] = 0
     cl = np.zeros(len(V))
     if r.get('skirt', 1): cl, _ = I.skirt(V, bn, at, W, s, F)

@@ -1,0 +1,18 @@
+// What the people of the Bellfounder's Yard do to you (foes.js says who does what). Every one of these belongs to this yard and to nobody else.
+import { T, M, B } from '../../render/fx.js';
+const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), HOT = [3.4, 1.9, .62], WARM = [2.2, 1.0, .22], GOLD = [.62, .40, .13], VERD = [.42, .62, .52], SAND = [[.05, .05, .052], [.08, .075, .07], [.035, .035, .04]], CLAY = [[.36, .25, .16], [.27, .19, .13], [.45, .34, .22]], WAX = [.70, .60, .42];
+/** Bronze that lies on the floor: it runs, it is white, then it is yellow, then it is a stain. pts: [[x, z], ...]; r: half how wide; hold: how long it burns; who walks in it says so by the third of a second. */
+export function runnel(G, f, pts, r, hold, dmg, speed = 26) {
+  let L = 0; const P = pts.map((p, i) => { if (i) L += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); return [...p, L]; }), hit = new Map(), D = [];
+  P.forEach(([x, z, l], i) => { const t = l / speed; G.after(t, () => { const k = rnd(.85, 1.2); G.fx.m.add({ type: M.blob, x, z, r: r * 1.5 * k, c: [.020, .016, .012], a: .85, life: hold + 6, fin: .1, fout: .4, add: 0 }); G.fx.m.add({ type: M.blob, x, z, r: r * k, c: HOT, a: .95, life: hold * .55, fin: .05, fout: .9 }); G.fx.m.add({ type: M.blob, x, z, r: r * .9 * k, c: WARM, a: .7, life: hold, fin: .1, fout: .6 }); if (i % 2 === 0) { const d = { x, z, r: r + .2, left: hold, s: 0, c: 1, line: null, cone: null }; D.push(d); G.dangers.push(d); } G.vfx.p.burst(x, .1, z, { n: 3, up: 2.2, v: [.5, 2.4], s: [.03, .07], c: HOT, life: [.3, .7], t: T.ember, g: 8, d: .4 }); }); });
+  G.during(L / speed + hold, (dt, w) => { if (Math.random() < dt * 9) { const p = P[Math.random() * P.length | 0]; if (p[2] / speed < w) G.fx.p.one({ x: p[0] + rnd(-r, r), y: .1, z: p[1] + rnd(-r, r), vy: rnd(.6, 1.6), s: rnd(.2, .5), s1: .9, c: [.10, .14, .11], a: .35, life: 1.4, t: 1 + (Math.random() * 3 | 0), add: 0, d: .6 }); } const h = G.hero, n = hit.get(h) || 0; if (h.dead || w < n) return; for (const [x, z, l] of P) if (l / speed < w && Math.hypot(h.x - x, h.z - z) < r + .22) { hit.set(h, w + .34); G.hurt(h, { c: f || null, el: 'fire', d: [dmg * .8, dmg * 1.1], crit: 0, m: { burn: true } }, 0, 0); return; } });
+}
+export function yardStrikes({ line, spot, dust, boom, at, live }) {
+  const sparks = (G, x, y, z, n, o = {}) => G.vfx.p.burst(x, y, z, { n, up: 2.4, v: [1, 4.5], r: .2, s: [.03, .08], c: HOT, life: [.3, .8], t: T.ember, g: 9, d: .5, ...o });
+  const sand = (G, x, z, n = 9, k = 1) => G.vfx.p.burst(x, .1, z, { n, up: 1.8 * k, v: [1, 4 * k], r: .35, s: [.05, .14], cs: SAND, life: [.5, 1.1], t: T.splinter, add: 0, lit: 1, g: 12, land: 2, spin: 7 });
+  return {
+    /** He gives you what is in the ladle. It goes where it is poured, and it goes on lying there. */
+    bellfpour: { warn(f, S, lead) { f.aim = false; line(f, S.l, S.w, lead); f.G.voice(f, 'attack'); f.G.during(lead, (dt) => { if (Math.random() < dt * 16) { const p = f.body.at('handR', f.G.va); f.G.fx.p.one({ x: p.x, y: p.y + .5, z: p.z, vy: rnd(-.5, .4), s: rnd(.03, .07), c: HOT, life: .6, t: T.ember, g: 6 }); } }); },
+      go(f, S, H) { const G = f.G, s = Math.sin(f.yaw), c = Math.cos(f.yaw), n = Math.ceil(S.l / .52), P = []; for (let i = 0; i <= n; i++) { const d = 1.1 + (S.l - 1.1) * i / n, w = Math.sin(d * 1.9 + f.x) * .16; P.push([f.x + s * d + c * w, f.z + c * d - s * w]); } G.sound('fire_cast', f.x, f.z, .7); G.sound('drip', f.x, f.z, .6); sparks(G, P[0][0], .3, P[0][1], 10); runnel(G, f, P, S.w * .62, S.hold, f.dmg * .30); G.line(f, f.x, f.z, P[n][0], P[n][1], S.w, (u) => G.hurt(u, H(.9, { el: 'fire', m: { burn: true } }), s, c)); } },
+  };
+}

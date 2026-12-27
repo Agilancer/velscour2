@@ -40,6 +40,10 @@ export const USUAL = { me: 1, foes: 0, elites: 1, pets: 1, loot: 0, vermin: 2 };
 
 export class Outline {
   constructor(samples = 0) { this.mask = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, samples, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.S = new THREE.Scene(); this.S.matrixWorldAutoUpdate = false; this.mats = {}; this.list = []; this.kept = []; this.px = new THREE.Vector4(1, 1, 1, 100); this.want = { ...USUAL }; this.depth = { value: null }; this.on = false; }
+  clear() {
+    for (const m of Object.values(this.mats)) m.dispose();
+    this.mats = {}; this.S.children.length = this.list.length = this.kept.length = 0;
+  }
   size(w, h) { this.mask.setSize(w, h); this.px.x = 1 / w; this.px.y = 1 / h; }
   mat(c, shy, skin, b, map) { const k = `${shy}${skin}${map ? map.id : ''}${shy ? b.radius.toFixed(2) + b.center.y.toFixed(2) : ''}${c.map((v) => Math.round(v * 20)).join()}`; return (this.mats[k] ||= new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { ...UP, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } }, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
   /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own. */

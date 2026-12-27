@@ -5,7 +5,21 @@ import { CLASS_SKILLS } from '../data/skills.js';
 import { cutGeo } from '../game/body.js';
 const LOOKS = new Map(), SIGNS = {}, HAVE = ['paladin', 'dragoon', 'necromancer', 'barbarian', 'ranger', 'wizard', 'totem_master', 'death_knight', 'monk', 'rogue', 'arcane_sorcerer', 'carrion_witch', 'vampire', 'ninja', 'boomerang_knight', 'lancer', 'dragon_knight', 'gunner', 'bard', 'slime_lord'], asked = {};
 /** Fetch a class's looks: done before the class is dressed. */
-export const openBook = (cls, G) => (asked[cls] ||= HAVE.includes(cls) ? import(`./${cls}.js`).then(async (m) => { bind(cls, m.default); SIGNS[cls] = { signature: m.signature, ultimate: m.ultimate }; if (G) await Promise.all((m.models || []).map((n) => { const f = /^(t|beast|kn|minion)_/.test(n) ? n : 'w_' + n; return G.wardrobe.fetch([f]).then(() => G.fx.f.model('glb:' + n, solid(G.wardrobe.ready[f]))).catch(() => {}); })); }) : Promise.resolve());
+export async function openBook(cls, G) {
+  if (!HAVE.includes(cls)) return;
+  const models = await (asked[cls] ||= import(`./${cls}.js`).then((m) => {
+    bind(cls, m.default); SIGNS[cls] = { signature: m.signature, ultimate: m.ultimate };
+    return m.models || [];
+  }));
+  if (!G) return;
+  // A book's geometry is independent, but painted statues still need this land's textures.
+  await Promise.all(models.map(async (n) => {
+    const f = /^(t|beast|kn|minion)_/.test(n) ? n : 'w_' + n, key = 'glb:' + n;
+    const W = G.wardrobe;
+    if (!W.has(f)) await W.fetch([f]).catch(() => {});
+    if (W.has(f) && !G.fx.f.models[key]) G.fx.f.model(key, solid(W.ready[f]));
+  }));
+}
 export function bind(cls, book) { for (const k of CLASS_SKILLS[cls]) if (book[k.name]) LOOKS.set(k.id, book[k.name]); }
 export const lookOf = (k) => LOOKS.get(k.id);
 /** How a class's signature and its great stroke look: `export const signature`, `export const ultimate` in its book (see docs/SKILLS.md). */

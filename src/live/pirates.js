@@ -72,7 +72,7 @@ export function shed(G, b, dx, dz, junk, over) {
     G.during(over ? 2.2 : 11, (dt, t) => { if (over) { c.position.x += dx * 5 * dt - 4 * t * dt; c.position.z += dz * 5 * dt; c.position.y -= 9.8 * t * dt; c.rotateX(dt * 5); return; } const k = Math.min(1, t / T), e = k * k; c.quaternion.slerpQuaternions(q0, q1, e); c.position.y = p0.y + (low - p0.y) * e + Math.sin(k * Math.PI) * .15; c.position.x = p0.x + dx * .7 * k; c.position.z = p0.z + dz * .7 * k; if (k === 1 && !hit) { hit = true; G.sound('crate', c.position.x, c.position.z, .3, 1.3); } if (t > 10) c.position.y = low - (t - 10) * .5; }, () => c.removeFromParent()); }
 }
 /** Bodies under their new names, before the game asks for them. */
-export async function muster(W, kinds) { await W.fetch([...new Set(kinds.map((k) => NAME[k]).filter(Boolean))]); for (const k of kinds) if (NAME[k]) W.ready[k] = W.ready[NAME[k]]; }
+export async function muster(W, kinds) { const ready = W.ready; await W.fetch([...new Set(kinds.map((k) => NAME[k]).filter(Boolean))]); if (ready !== W.ready) return; for (const k of kinds) if (NAME[k]) W.ready[k] = W.ready[NAME[k]]; }
 /** Without whom the first boat cannot come alongside, and everybody else in the order the flight calls for them. */
 export const roll = (folk) => { const all = [...new Set(['ap_boarder', 'ap_glider', 'ap_whaler', 'ap_monkey', 'ap_crow', 'ap_ringer', 'ap_flamer', ...folk])].filter((k) => folk.includes(k)); return [all.slice(0, 2), all.slice(2)]; };
 void LINEN; void CHAR;

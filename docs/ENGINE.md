@@ -25,13 +25,16 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Colours are linear and may exceed 1**: above 1 they bloom.
 - **Bodies are pooled.** Never keep a reference to a dead unit's body.
 - **Props are instanced** and streamed by distance; anything per-prop goes through `ext`.
-- **Quality** (`QUALITY` in `stage.js`): low, mid, high; `auto` watches the frame time and lowers the resolution first.
+- **Quality** (`QUALITY` in `stage.js`). Auto lowers resolution first. Phone render targets have a pixel budget even in landscape and on tablets. High on a phone keeps the geometry and effects, with 512 px model and ground maps, 2× MSAA and smaller shadow and blood maps.
+- **Graphics interruption.** `App.lifecycle` stops input and the clock, saves the last playable state and lets Three rebuild the context. Refill rendered textures in `Stage.restoreContext` or the current land's `book.restore`. Blood on the floor is cleared. Keep GPU work out of the interval while `stage.lost` is set.
+- **Three.js upgrade check.** The vendored renderer detaches the old context's geometry, instance, vertex array and texture handlers when the context is lost. Keep that fix or verify the upstream equivalent by running `mobile.js mid`. The telltale failure is WebGL error 1282 on *travel after restoration*, even when the first restored frame looked correct.
+- **Who owns a model.** The hall and chamber keep a fixed set. On travel, `Wardrobe.clear` keeps the hero, worn gear and shared body parts. Everything else must release its own materials, buffers and references before `releaseLand` closes the decoded images. An asynchronous load that finishes after travel must check its original land before attaching anything.
 - **Randomness** that shapes the world uses `rng(seed)`; `Math.random` is only for sparks.
 - **Saves**: when a field is added, old saves must still load. Give it a default where it is read.
 - **Effects must end.** `looks.js` counts what is left behind.
 - **Only what is seen is drawn.** `stage.sight` (`src/render/sight.js`) knows what is in the picture (`sees`) and what throws its shadow into it (`casts`), and fits the moon's shadow to the ground on the screen. Whatever chooses by it puts a job into
   `stage.sight.jobs`. The herds of props and the bodies do. A body that is `away` steps at half the pace and skips its bones; `root.visible` stays yours to set.
-- **The game starts before everything is here.** `buildArea` and `Game.load` fetch what stands within thirty metres of the start; the rest comes while the hero walks (`Game.stream`), and what must be done to it is cut into small `chores`, 2.5 ms a step.
+- **The game starts before everything is here.** `buildArea` and `Game.load` fetch nearby scenery first (30 metres, 24 outside town on low) and prepare nearby packs separately. The rest comes while the hero walks (`Game.stream`), and what must be done to it is cut into small `chores`, 2.5 ms a step.
   So: ask `wardrobe.has(kind)` before you make a body. `?whole` in the address fetches everything first; tests and pictures use it.
 - **Limbs** are runs of one sorted list of triangles (`cutGeo`): taking one off copies nothing.
 - **Things that break.** `src/live/cut.js` cuts a model into pieces once (in a worker, `cutter.js`), `wreck.js` lets them fall; all pieces of one model are one draw, where each lies stands in a small float texture. `G.wreck.tap(px, py)` is a finger, `struck` a blow. What breaks: `src/data/brittle.js`; what lies about in a land: `LITTER` there; what falls out: `src/data/goods.js`, and `purse.js` flies it into the bag. `ROOM` in `wreck.js` caps pieces and triangles for each quality.
@@ -73,6 +76,31 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 | `strain` | from this second on a held beam pushes back at him who holds it: he leans in, gives way, catches himself |
 | `hold`, `full`, `flat`, `gone` | stays at the end; takes the whole body; feet flat; the weapon is out of the hand |
 | `gait.step`, `leap`, `carry` | length of a stride walking and running; how far each arm swings from the shoulder, how far the shoulders turn, how late the forearm follows |
+| `chin` | how many degrees over the horizon he may look while it plays (see `gaze`) |
+| `ward` | how the shield makes way for the weapon: written by `tools/motion/ward.mjs`, hung on the deeds by `warded()` in `own/kit.js` |
+
+**What `moves` may ask for** (each acts only for the hero who asks; first built for the Paladin):
+
+| Word | What it does | Where in a step |
+|---|---|---|
+| `keep: { right: [0, .8, .92] }` | the share of the hero's own pose over the recording: standing, walking, running; one number means the same in all three. `left`, `right`, `arms`, `sh` or any channel | with the mixing |
+| `level: [k, sink]` | in the walk the hips keep only the share `k` of their up and down and go `sink` leg lengths lower; gone in the run | on the recording of the walk, before the feet are put down |
+| `gaze: { by, most, up }` | neck and head give back what a recording looks away from straight ahead; the chin stays under `up` degrees, or under the clip's `chin` | before "eyes up" |
+| `ward: true` | the whole shield arm turns in its shoulder as the clip's `ward` says, on top of whatever moves it | after the body stands, before `draw` and `wrist` |
+| `plumb: { by, most }` | a tall shield turns in its straps towards upright | last, when the shield is laid on the arm |
+| `soles: [[from, to, 'L', 'R' or 'LR', heel]...]` (a clip) | from `from` to `to` this boot stands on the floor whatever the recording did there; `heel`: so many degrees up, on its ball. It comes down within eight hundredths; if the step is longer than the leg, the boot comes nearer | on the targets of the feet, before the hips are lowered to them |
+| `stones: [[from, to]...]` (a clip) | the arm goes up or down in its shoulder, 30 degrees at most, until the head of the weapon lies on the floor, however long the weapon is | after the hand is on the haft, before the shield is laid on the arm |
+| `steps: [[from, to, 'L' or 'R', lift, heel, 'home']...]` (a clip) | the boots stand still, and between `from` and `to` this one is lifted (`lift` metres, .08) and set down where the recording has it at `to`; `heel`: so many degrees on its ball afterwards; `'home'`: it goes to where it stood before the deed. An empty list: both stay where they are | on the targets of the feet, instead of the recording |
+| `moves.tread: true` (a hero) | the same without a list, for every deed that has none: a boot stands until the recording has carried it .16 m away or lifted it .14, then it steps after it. Not for clips that are `loose`, held or run in a circle. The hips rise 1.3 m/s at most when a boot is lifted on which they hung low | as above |
+| `on: s` (a clip) | from here on he goes over the floor, not on the spot: the step under a dash | as above |
+| `drops: s` (a clip that kills) | mace and shield leave the hands here, before he lies | in `body.js` |
+| `straps: { way, at, deep, arm }` | how a shield is buckled to this hero's arm (`src/anim/buckle.js`): both straps are laid across the forearm on a copy of the shield's points, the fist turns on to the narrow one, the broad one follows the arm. The board then turns about the fist, at most 29 degrees, until the whole sleeve he wears lies behind it (`lean` in `arms.js`), and only what is left makes it stand off. Whoever has no `straps` keeps the shield as the model has it (Lancer and Dragon Knight: untried, their straps lie beside the hand as his did) | after the shield is placed |
+
+**`gait.carry` wants pairs**, `[walking, running]`, for `L`, `R`, `turn` and `nod`. A single number there gives NaN, and the head vanishes; only `late` and `hand` are single numbers. (`carry` in `tools/motion/fit.py` is something else: metres by which the hand with the shield is lowered.)
+
+**A set of recordings for one hero** (`assets/motion/<name>.bin`, made by `fit.py` and `pack.py`) is loaded because his file names it, `'<name>/walk'`. The name is small letters only: `setsOf` in `motion.js` does not see one with an underscore or a number in it.
+
+**At peace** (weapons stowed, hands free): `peace` in the hero's file is a second stand, step and set of recordings. `rig.change(easy, how)` goes over (`'deed'`: a clip with `turns` hides it; `'now'`: at once; nothing: in haste, the body melts over in .3 s while both ways of going run on together, `ebb()`); `rig.settle()` leads `rig.away.R` and `.L` from 0 (in the hand) to 1 (on hip and back); `hip()`, `back()` and `stow()` in `arms.js` hang things there; `Body.peace(on, now)` is the wish, `Hero.wary()` has it. Any deed but `stow` and `fetch` played at peace puts the weapons into his hands within .1 s. All words: [`briefs/paladin_state.md`](briefs/paladin_state.md), "At peace: stowed".
 
 ## Pets and servants
 
@@ -97,6 +125,9 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 | `heights.mjs [seeds=6] [part=1/3]` | stairs and storeys: no step too high, everything within reach, every stair with its face to the eye |
 | `walls.mjs [seeds]` | a wall, low wall or fence on every edge, posts at the ends, no holes, nobody can walk in |
 | `town.js` | Herrington Hollow: shut all round, every keeper reached and traded with, the visit ends by itself |
+| `engine.mjs` | fast checks for active GPU upload ranges, burst limits, bitmap resizing, delayed loads and unavailable or full storage |
+| `mobile.js low route` | full loads through Temple, Road and Crowfield, then Temple twice. Counts decoded bitmap pixels and Three resources after each draw |
+| `mobile.js mid [area]` | force two graphics resets, rotate during each, check play and inventory, then try opening panels during a trip |
 | `perf.js class= q= secs= n= lvl= [prof=step]` | what a picture costs: draws, triangles, memory, megabytes fetched, script per step, and who takes it |
 | `grips.js` | everything that is held is in a hand |
 | `tools/review/arch.js <out> places= at=corner,bridge,way,room dark=1` | the walls and floors alone, in plain light |

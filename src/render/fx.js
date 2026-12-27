@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { WORLD } from './surface.js';
 import { UP, UPGLSL, LIFT } from './lift.js';
+import { GPU } from './gpu.js';
 
 export const T = { glow: 0, smoke: 1, spark: 4, ember: 5, drop: 6, gob: 7, ring: 10, flare: 11, feather: 12, leaf: 13, splinter: 14, ice: 15, rune: 16, skull: 20, flame: 21, note: 25, bubble: 26, bat: 27, crow: 28, petal: 29, coin: 30, cross: 31, swirl: 32, mote: 33, zap: 34, claw: 36, eye: 37, ash: 38, orb: 39 };
 export const M = { circle: 0, ring: 1, holy: 2, frost: 3, fire: 4, pool: 5, pit: 6, warn: 7, cone: 8, line: 9, select: 10, crack: 11, blob: 12, slash: 13, spin: 14, burst: 15, web: 16, star: 17 };
@@ -14,7 +15,7 @@ export const B = { beam: 0, bolt: 1, chain: 2, pillar: 3, thread: 4, blood: 5 };
 const V = new THREE.Vector3(), R = Math.random, rnd = (a, b) => a + R() * (b - a);
 export const premul = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation };
 /** Whatever burns between the eye and the hero is thinned where it would hide them: a fire may be as tall as a house, but one always sees who stands in it. */
-export const thin = (mat, k = .74) => { mat.uniforms.uSeen = WORLD.uSeen; const f = mat.fragmentShader, i = f.lastIndexOf('}'); mat.fragmentShader = f.slice(0, i).replace('void main(){', 'uniform vec4 uSeen; float seen(){ vec2 d = (gl_FragCoord.xy - uSeen.xy) / uSeen.z; return 1. - ' + k.toFixed(2) + ' * smoothstep(1.3, .5, length(d * vec2(1.12, .86))) * smoothstep(.2, 1., uSeen.w - 1. / gl_FragCoord.w); }\nvoid main(){') + ' gl_FragColor *= seen(); }'; return mat; };
+export const thin = (mat, k = .74) => { if (mat.isNodeMaterial) return mat;      /* its twin was told so itself (thin: k) */ mat.uniforms.uSeen = WORLD.uSeen; const f = mat.fragmentShader, i = f.lastIndexOf('}'); mat.fragmentShader = f.slice(0, i).replace('void main(){', 'uniform vec4 uSeen; float seen(){ vec2 d = (gl_FragCoord.xy - uSeen.xy) / uSeen.z; return 1. - ' + k.toFixed(2) + ' * smoothstep(1.3, .5, length(d * vec2(1.12, .86))) * smoothstep(.2, 1., uSeen.w - 1. / gl_FragCoord.w); }\nvoid main(){') + ' gl_FragColor *= seen(); }'; return mat; };
 /** A square, many times over; cut: into how many pieces along each side (what lies on the ground has to bend over stairs). */
 export const quadGeo = (attrs, cap, cut = 1) => { const g = new THREE.InstancedBufferGeometry(), out = {}, P = [], I = [], w = cut + 1; for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) P.push(i / cut * 2 - 1, j / cut * 2 - 1, 0); for (let j = 0; j < cut; j++) for (let i = 0; i < cut; i++) { const k = j * w + i; I.push(k, k + 1, k + w + 1, k, k + w + 1, k + w); } g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setIndex(I); let n = 0; for (const k in attrs) n += attrs[k]; const buf = new THREE.InstancedInterleavedBuffer(new Float32Array(n * cap), n); buf.setUsage(THREE.DynamicDrawUsage); let o = 0; for (const k in attrs) { g.setAttribute(k, new THREE.InterleavedBufferAttribute(buf, attrs[k], o)); o += attrs[k]; } g.instanceCount = 0; return { g, buf, n }; };
 // Upload only the live prefix, in components. Several simulation steps may pass before the next draw.
@@ -26,7 +27,14 @@ export const LIT = 'uniform highp sampler2D tGrid, tLights; uniform vec4 uGrid; 
 export class Particles {
   constructor(tex, cap = 3000) {
     this.cap = cap; this.n = 0; this.P = new Float32Array(cap * 24); this.q = quadGeo({ a: 4, b: 4, c: 4, d: 4 }, cap); this.onLand = null; this.floor = () => 0;
-    this.mat = new THREE.ShaderMaterial({ uniforms: { ...UP, t: { value: tex }, tGrid: WORLD.tGrid, tLights: WORLD.tLights, uGrid: WORLD.uGrid, uAmb: { value: new THREE.Color(.05, .06, .09) } }, ...premul,
+    const U = { ...UP, t: { value: tex }, tGrid: WORLD.tGrid, tLights: WORLD.tLights, uGrid: WORLD.uGrid, uAmb: { value: new THREE.Color(.05, .06, .09) } };
+    this.mat = GPU.on ? GPU.shade({ name: 'particles', uniforms: U, attrs: { a: 'vec4', b: 'vec4', c: 'vec4', d: 'vec4' }, thin: .6, ...premul,
+      vert: `let p = a.xyz; var v = viewMatrix * vec4f(p.x, p.y + UPAT(p.xz), p.z, 1.); let o = position.xy; let vel = (viewMatrix * vec4f(b.xyz, 0.)).xyz; let len = length(vel.xy); let s = sin(b.w); let k = cos(b.w);
+        if (d.y > 0. && len > .01) { let ax = vel.xy / len; let ay = vec2f(ax.y, -ax.x); v = vec4f(v.xy + (ay * o.x + ax * o.y * (1. + len * d.y)) * a.w, v.zw); } else { v = vec4f(v.xy + vec2f(o.x * k - o.y * s, o.x * s + o.y * k) * a.w, v.zw); }
+        v.z += min(.6, a.w * .5); gl_Position = projectionMatrix * v; let t = floor(d.x + .5); var col = c; if (d.w > 0.) { col = vec4f(col.rgb * mix(vec3f(1.), lamp(tGrid, tLights, uGrid, p) + uAmb, d.w), col.a); }
+        v1 = vec4f((vec2f(t % 8., floor(t / 8.)) + vec2f(o.x * .5 + .5, .5 - o.y * .5)) / 8., d.z, 0.); v2 = col;`,
+      frag: 'let m = T(t, v1.xy).r * v2.a; if (m < .004) { discard; } gl_FragColor = vec4f(v2.rgb * m, m * (1. - v1.z));' })
+      : new THREE.ShaderMaterial({ uniforms: U, ...premul,
       vertexShader: `attribute vec4 a, b, c, d; varying vec2 u; varying vec4 col; varying float ad; ${LIT} ${UPGLSL} uniform vec3 uAmb;
         void main(){ vec3 p = a.xyz; vec4 v = viewMatrix * vec4(p.x, p.y + upAt(p.xz), p.z, 1.); vec2 o = position.xy; vec3 vel = (viewMatrix * vec4(b.xyz, 0.)).xyz; float len = length(vel.xy); vec2 ax = vec2(0., 1.), ay; float s = sin(b.w), k = cos(b.w); 
           if (d.y > 0. && len > .01) { ax = vel.xy / len; ay = vec2(ax.y, -ax.x); v.xy += (ay * o.x + ax * o.y * (1. + len * d.y)) * a.w; } else v.xy += vec2(o.x * k - o.y * s, o.x * s + o.y * k) * a.w;

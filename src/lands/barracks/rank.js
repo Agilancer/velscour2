@@ -15,7 +15,7 @@ export const RANK = {
   },
   who: {
     rank_and_file: [G(1.15, 2.2, { bob: 1.5, weave: 0, twist: .5 }), go('plain/idle', 'plain/walking', 'sword/run', { rest: .10, add: { chest: [-5, 0, 0], neck: [-3, 0, 0], head: [4, 0, 0] }, keep: { right: [.96, .97, .96], left: [.9, .82, .7] } }), { atk: 'shoulder+jab@.44' }],
-    quiver_deserter: [G(1.25, 9, { limp: .16, twitch: .7, crouch: .04, sway: 1.1, loll: 6 }), go('bow/idle-02-looking', 'plain/walkingb', 'dead/run', { rest: .8, limp: .07, over: { walk: 'dead/walk', w: .35 }, add: { spine: [2, 0, 0], chest: [4, 6, 3], neck: [-5, 0, 5], head: [-9, 0, 9] }, keep: { left: [.92, .86, .8], right: [.8, .7, .6] } }), { atk: 'ward+rake@.48' }],
+    quiver_deserter: [G(1.25, 9, { limp: .16, twitch: .7, crouch: .04, sway: 1.1, loll: 6 }), go('bow/idle-02-looking', 'plain/walkingb', 'dead/run', { rest: .8, limp: .07, over: { walk: 'dead/walk', w: .35 }, add: { spine: [-9, 0, 0], chest: [-13, 6, 3], neck: [3, 0, 5], head: [2, 0, 9] }, keep: { left: [.92, .86, .8], right: [.8, .7, .6] } }), { atk: 'ward+rake@.48' }],
     pike_mutineer: [G(1.15, 9, { sway: 1.8, bob: .7, loll: 14, weave: .02 }), go('axe/unarmed-idle', 'beast/walking', 'plain/running', { rest: .5, limp: .03, over: { walk: 'plain/walking', w: .55 }, add: { chest: [2, 0, -3], neck: [6, 0, -8], head: [6, 0, -14] }, keep: { right: [.97, .97, .97], left: [.3, 0, .1] } }), { atk: 'war2+scythe@.62', atk2: '~first+boot@.5' }],
     belly_drummer: [G(1.0, 9, { bob: 2.1, sway: 2.0, twist: .3 }), go('plain/idle3', 'axe/unarmed-walk-forward', 'plain/running', { rest: .4, over: { walk: 'beast/walking', w: .3 }, add: { spine: [-5, 0, 0], chest: [-6, 0, 0], neck: [5, 0, 0], head: [2, 0, 0] }, keep: { left: [.95, .95, .9], right: [.95, .95, .9] } }), { atk: 'unsheathe+smash@.56' }],
   },
@@ -55,7 +55,7 @@ export const RANK = {
     quiver_deserter: {
       round: .075, weapon: { R: [0, .04, .999], L: [0, .04, .999] },
       stance: { aL: [.40, -.80, .44], fL: [.06, -.30, .95], hL: [.12, .90, .42], aR: [.34, -.90, .22], fR: [-.06, -.46, .88], hR: [-.20, -.30, .93] },
-      hurts: ['whip', { s: -1, k: 1.8, w: 1.8, a: { f: { aL: [.90, .05, -.40], fL: [.60, .60, .50] }, b: { aL: [.70, .30, .64], fL: [.20, .50, .84] }, l: { aL: [.80, .50, .10], fL: [.30, .90, .20] } } }], rise: ['claw', { s: -1, dur: 1.55 }], beat: [['chest', [0, 7, 3], 1, .06], ['head', [0, -9, 4], 1, .14], ['neck', [3, 0, 0], 2, .1]], sway: [['chest', [2.4, 3, 1.5], .42], ['head', [2, 7, 3], .31, .8]],
+      hurts: ['whip', { s: -1, k: 1.75, w: 1.65, a: { f: { aL: [.90, .05, -.40], fL: [.60, .60, .50] }, b: { aL: [.70, .30, .64], fL: [.20, .50, .84] }, l: { aL: [.80, .50, .10], fL: [.30, .90, .20] } } }], rise: ['claw', { s: -1, dur: 1.55 }], beat: [['chest', [0, 7, 3], 1, .06], ['head', [0, -9, 4], 1, .14], ['neck', [3, 0, 0], 2, .1]], sway: [['chest', [2.4, 3, 1.5], .42], ['head', [2, 7, 3], .31, .8]],
       clips: {
         // the hand goes in between the ribs; it does not come out easily, and his head goes back with it; then he is an archer, for as long as it takes; and what is left of him sags round the hole
         pluck: deed(1.62, [[.36, 'whoosh'], [.92, 'cast']], [

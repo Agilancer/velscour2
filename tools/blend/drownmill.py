@@ -31,7 +31,7 @@ def heap(T, c, r=.5, h=.3, seed=0, n=18, rings=5, deep=1., stuff=FL, back=None):
     F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
     for j in range(rings - 1):
         for i in range(n): a, b = 1 + j * n + i, 1 + j * n + (i + 1) % n; F += [(a, a + n, b), (b, a + n, b + n)]
-    m = T.add((np.array(V), np.array(F), np.array(U)), stuff); T.r.setdefault('whole', []).append(len(T.P) - 1); return m
+    m = T.add((np.array(V), np.array(F), np.array(U)), stuff); T.r.setdefault('whole', []).append(len(T.P) - 1); T.r.setdefault('mire', 0.); return m          # no river mud on the foot of a heap
 def fallen(T, a, b, w=.10, stuff=FL, n=4):
     """What is still coming down: one white stream, ragged, narrow where it leaves and wide where it lands."""
     a, b = np.array(a, float), np.array(b, float); m = 11; P = [a + (b - a) * t + np.array([math.sin(t * 9), 0, math.cos(t * 7)]) * w * .16 for t in np.linspace(0, 1, m)]
@@ -546,7 +546,7 @@ def v_mill_quern():
 @make
 def v_mill_bed():
     """The bedstone of the last floor, seven metres from the eye to the rim: blue granite in six pieces, cramped with iron. The furrows run the way he walks. What lies in them has been trodden grey, except out there where nobody gets to."""
-    T = Thing('v_mill_bed', 72, sat=.8, light=.62, look=(.07, .10, .17, .27, .40), hue=((.80, .94, 1.16), .60), blood=.10, land=('flour', .0), out=1024, S=1024, scale=3., grit=.5, keeps=(.75, .5)); g = T.g; W = TAU / 6; top, low = .034, .012; r0, r1 = .62, 7.0
+    T = Thing('v_mill_bed', 72, sat=.8, light=.50, look=(.06, .09, .16, .27, .42), hue=((.80, .94, 1.16), .60), blood=.10, land=('flour', .0), out=1024, S=1024, scale=3., grit=.5, keeps=(.75, .5)); g = T.g; W = TAU / 6; top, low = .034, .012; r0, r1 = .62, 7.0
     fur = [(.30 + .235 * i, 3.4 * (i % 2) + .0) for i in range(4)]; o = lambda q, a, y: np.array([math.sin(a) * q, y, math.cos(a) * q]); lean = lambda q: .30 * (1 - q / r1); a0 = len(T.P)
     # one piece: lands and furrows in turn, from the joint to the next joint; a furrow is as wide outside as inside, a land is not
     edge = [0.]; w_ = .115
@@ -560,8 +560,8 @@ def v_mill_bed():
     first = lambda q: .012 / q + lean(q); last = lambda q: W - .012 / q + lean(q)
     for i in range(5): strip(first if i == 0 else side(i - 1, 1), last if i == 4 else side(i, -1), top, top)
     for i in range(4): strip(side(i, -1), side(i, -.25), top, low); strip(side(i, -.25), side(i, .8), low, low + .004); strip(side(i, .8), side(i, 1), low + .004, top)
-    for q in np.arange(1.0, 6.9, .33):                                      # the mason's pick went across the way the corn goes
-        for a in np.arange(.03, W, .16 / q + .02): b = a + lean(q) + g.normal(0, .02); T.spots.append([*o(q + g.normal(0, .06), b, top), *o(q + g.normal(0, .06) + .02, b + .07 / q, top), .020, .10, .115, .14, .55, .9]) if g.random() < .5 else None
+    for q in np.arange(1.0, 6.9, .11):                                     # the mason's pick went across the way the corn goes
+        for a in np.arange(.03, W, .16 / q + .02): b = a + lean(q) + g.normal(0, .02); T.spots.append([*o(q + g.normal(0, .06), b, top), *o(q + g.normal(0, .06) + .02, b + .07 / q, top), .020, .10, .115, .14, .55, .9]) if g.random() < .16 else None
     a1 = len(T.P)
     for k in range(1, 6): T.again(a0, a1, rot=(0, math.degrees(k * W), 0))
     for k in range(6):

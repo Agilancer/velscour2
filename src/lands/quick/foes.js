@@ -1,6 +1,6 @@
 // The lines of the foes, out of a role and the names of their deeds. All numbers are those of level 1: what a level, a Night or a crowd makes of them is data/scale.js and nobody else, so a line is right on every level.
 import { SHAPES } from './act.js';
-import { hash } from './matter.js';
+import { hash } from './matter.js'; import { EL } from '../../data/elements.js';
 /** role: [life, blow, radius, speed, experience, other things, how long a deed rests (times), its two plain blows: [reach, degrees, rest, more]] */
 export const ROLES = {
   grunt: [66, 12, .50, 2.4, 20, {}, 1, [[2.2, 100, 1.7, { knock: 3 }], [2.5, 130, 2.3, {}]]],
@@ -30,7 +30,7 @@ const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !=
 export function foes(rows, deeds) {
   const A = deeds?.rows || deeds || {}, out = {};
   for (const k in rows) {
-    const { role = 'grunt', name = k, acts = [], clips = {}, hits, life = 1, blow = 1, pace = 1, stands = 75, stages, voice = 'husk', more = [], rest = 1, ...own } = rows[k], boss = role === 'guardian', B = boss ? [stands * 145, 30, 1.08, 2.3, 880, { boss: 1, heavy: 8, blood: 2, tall: 1.35, title: 'Nobody has asked his name in a long time' }, .95, [[4.2, 170, 3.0, { knock: 6 }]]] : ROLES[role]; if (!B) throw new Error(`quick: no role '${role}' (${k}). There are: ${Object.keys(ROLES).join(' ')} guardian`);
+    const { role = 'grunt', name = k, acts = [], clips = {}, hits, life = 1, blow = 1, pace = 1, stands = 75, stages, voice = 'husk', more = [], rest = 1, ...own } = rows[k], boss = role === 'guardian', B = boss ? [stands * 145, 30, 1.08, 2.3, 880, { boss: 1, heavy: 8, blood: 2, tall: 1.35, title: 'Nobody has asked his name in a long time' }, .95, [[4.2, 170, 3.0, { knock: 6 }]]] : ROLES[role]; if (own.glow && !EL[own.glow[0]]) throw new Error(`quick: ${k} glows '${own.glow[0]}'. There are: ${Object.keys(EL).join(' ')}`); if (!B) throw new Error(`quick: no role '${role}' (${k}). There are: ${Object.keys(ROLES).join(' ')} guardian`);
     const dial = (w, a, b) => a + hash(k + ':' + w) * (b - a), [hp, dmg, r, speed, xp, base, slow, blows] = B, list = [];
     acts.forEach((n, i) => { const d = A[n]; if (!d && !deeds?.hand?.includes(n)) console.error(`quick: ${k} has a deed '${n}' that is not there`); const o = d ? { ...SHAPES[d.shape].o, ...d.o } : { l: 7, r: 2 }, [a, b, cd] = (REACH[d?.shape] || (() => [1, 8, 7]))(o), st = boss ? (stages ? stages[i] : Math.min(2, i)) : 0, tall = boss ? own.tall ?? base.tall : 1;
       list.push(clean({ st, clip: clips[n] || o.clip || (boss && d ? CLIP[d.shape] : null)?.[0] || 'cast', range: o.range || (boss ? [-2, +(Math.max(4, b * Math.min(1.3, tall)) + 1).toFixed(1)] : [+a.toFixed(1), +b.toFixed(1)]), cd: +((o.rest || cd) * slow * rest * dial('cd' + i, .92, 1.1) * (boss ? [1, 1.05, 1.2][st] : 1)).toFixed(1), strike: [n, clean({ of: o.call ? [[].concat(o.call)[0]] : undefined, prop: o.prop })], below: st ? [0, .67, .34][st] : undefined })); });

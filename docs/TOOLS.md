@@ -453,7 +453,8 @@ looks: three screens whole and close; moves: a drop's life, a splash, a haul of 
 ### `tools/review/ui.js`
 
 ```text
-Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1]
+Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1] [hands=thumbs] [notch=1]
+hands: sticks (as a phone begins), tap (a finger on the floor and the foe), thumbs (the skills round the thumbs, lying down), pad, pad.ps, pad.ni (a controller, and whose). notch: the safe margins of a phone with a bite out of its glass
 The four sizes: 390x844, 390x664 (a small phone, or a browser with its bars), 844x390, 1280x720
 fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, title
 ```
@@ -651,6 +652,13 @@ A guardian who fills up again whenever he is nearly dead: how long each round ta
 ```text
 Is the haft IN the fist? Every hero with every weapon of the class, both hands: the hand is cut across the haft; round the haft there must be hand on nearly every side. No browser, some seconds.
   node tools/tests/hafts.mjs [heroes] [v=1: say them all]        open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
+```
+
+### `tools/tests/hands.js`
+
+```text
+Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|tap|pad|reach] [shots=<dir>]
+Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. tap: the floor and the foe. pad: title, hall, fight, questions, town, panels. reach: from the first thing in each panel the cross must lead to every other thing in it.
 ```
 
 ### `tools/tests/heights.mjs`
@@ -2089,8 +2097,6 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarrooms.py`
 - `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
-- `tools/blend/bake.py`
-- `tools/blend/bake.py`
 - `tools/blend/bake.py`
 - `tools/blend/barr_ground.py`
 - `tools/blend/barr_mounts.py`

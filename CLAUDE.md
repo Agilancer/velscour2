@@ -63,6 +63,7 @@ node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.m
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian
 node tools/tests/wreck.mjs; node tools/tests/smash.js                                  # things that break: every model cuts, every land has them; a finger breaks them, loot reaches the bag
 node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
+node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|tap|pad|reach
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
 node tools/tests/guardian.js area=forsaken_wilds class=barbarian     # round after round with one guardian: how long each takes, and does anybody ever just stand there
 node tools/tests/walk.js area=forsaken_wilds class=wizard            # one whole walk on auto-play

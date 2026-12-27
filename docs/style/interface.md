@@ -53,7 +53,7 @@ A new control uses one of these. If it truly needs another, add it to `frames.py
 | A choice that waits | lower third, over the nail of the great skill (which reaches .27 u beyond its box), goes by itself; the picture moves up while it stands there, sets off softly, and stays there 700 ms after the answer in case another question follows | the same |
 
 **The middle third of the picture is always free.** Words over the picture never lie on each other. A call ("The Ruined Temple") stands in the upper quarter and is gone in 3 s.
-The thumb rests bottom left (stick) and bottom right (skills): nothing else to press there.
+The left thumb rests on the walking stick, the right one on the striking stick: nothing else to press there. Upright each stands on its orb, with flask and Auto between them beside the great skill; lying down they stand outside the orbs, with flask and Auto over the first and the last skill. How they work: "Hands".
 **A guardian comes, one voice at a time:** his name and bar at 0 s; his call at 1.2 s directly under the bar, never over his body (while he rises the picture stands him lower); the sentence about him when the call has gone; what he has learnt at 4.5 s; debts that he settles by coming, after 4 s.
 
 ## Velscour speaks
@@ -125,6 +125,17 @@ Targets 44 px or more with 8 px between. Everything within reach of one thumb. P
 Movement: things arrive in .15 to .25 s and leave in .1; nothing bounces, nothing blinks to be pressed. What is full flares once and then glows steadily. A counter that goes on counting stands still: set its animation back (`currentTime = 0`), do not begin it again.
 Shadows under what moves inside (orbs, the small map) are a gradient behind them, not a `filter`: that would be drawn anew for every wave.
 
+## Hands
+
+Four hands play the same game, and the page always shows the one in use (`html[data-by]`): two thumbs, a finger that taps, a controller, mouse and keys. Whoever lets go gives the hero back to Auto; nobody has to choose first. State and open points: [`briefs/controls_state.md`](../briefs/controls_state.md).
+
+- **Two sticks are the usual way on glass.** Bronze ring, four bone claws, a skull for walking, the hero's own blow for striking: rendered like the orbs, lit from the upper left. The knob follows without delay, never quite reaches the rim, and springs back in .16 s. An ember lights the side it is pushed to. Untouched for 7 s they fade to .58, under a question to .42.
+- **The walking stick comes to the thumb**, wherever it lands on the left. A short tap there is still a tap.
+- **The skills lie below.** Round the right thumb only by choice and only with the phone on its side: strike in the corner, the four quick skills in a ring about it, the slow two and the great one in a second. Measured in one unit, so that a tablet gets the same hand larger. Life and mana then stand together in the middle with Auto between them. Upright they go back below by themselves.
+- **What stands under a thumb moves away**, and only that: loot over the stick, the orders of a siege to the left edge, the two buttons under the map beside it.
+- **A controller:** no sticks on the glass, and on every thing the button that presses it, drawn as it looks on the one that is held (letters for Xbox and Nintendo, signs for PlayStation). Keys and buttons never stand on a thing together. A hint never says "tap" to somebody who has nothing to tap on (`SAID`).
+- **In a panel a golden ring** goes from thing to thing, the nearest in that direction first. Every thing that can be pressed must be reachable (`hands.js part=reach`).
+
 ## Icons
 
 Things and faces are photographs of the real models (`tools/review/icons.js`, `tools/ui/faces.js`), lit from the upper left on the dark ground. **A thing shown larger than 96 px is photographed for it** (`src/ui/photo.js`, 320 px, one at a time, kept; look with `tools/review/photos.js`): a small picture blown up is mush beside sharp iron. Skills are the first game's painted icons; where one is missing, paint it in the same manner, never a letter, never an emoji. Line icons (menu) 1.7 px round strokes from `src/ui/icons.js`.
@@ -146,7 +157,7 @@ for s in 390x844 390x664 844x390 1280x720; do node tools/review/ui.js /tmp/ui_$s
 node tools/tests/style.mjs                                                                 # colours, faces, small type, words
 ```
 
-`ui.js` also measures: words and buttons that lie on each other, are cut, stand on the iron or off the screen, or are too small or too close for a thumb, and words the drawn iron runs through (the nail of the great skill, the horns of the orbs: their pictures are asked, not their boxes). Besides the fourteen screens it takes `stagger`, `broken` and `row`. It must say 0; what is so on purpose stands in its list `MEANT`, with the reason.
+`ui.js` also measures: words and buttons that lie on each other, are cut, stand on the iron or off the screen, or are too small or too close for a thumb, and words the drawn iron runs through (the nail of the great skill, the horns of the orbs: their pictures are asked, not their boxes). Besides the fourteen screens it takes `stagger`, `broken` and `row`; `hands=tap|thumbs|pad|pad.ps|pad.ni` shows them to another hand, `notch=1` on a phone with a notch. It must say 0; what is so on purpose stands in its list `MEANT`, with the reason.
 
 ## Checklist
 

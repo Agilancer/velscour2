@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Rig } from './rig.js';
 import { CREATURES } from './creatures.js';
+import { all } from '../lands/bring.js';
 import { HEROES, FOLK } from './heroes.js';
 import { BEASTS, rigOf } from './beasts.js';
 import { SERVANTS } from './servants.js';
@@ -18,7 +19,7 @@ const mat = (g) => new THREE.MeshStandardMaterial({ map: g.tex.base, normalMap: 
 export async function attach(name, o) {
   if (BEASTS[name] && o.g.bones.length > 1) { o.def = BEASTS[name]; o.rig = rigOf(o, o.def, o.g); return; }
   if (name === 'npc_smith') { await SMITH.ready(); o.def = SMITH; o.rig = rigOf(o, SMITH, o.g); return; }
-  const cls = o.g.extras.cls; o.def = cls && HEROES[cls] ? HEROES[cls] : SERVANTS[name] || CREATURES[name] || FOLK; const mo = new URLSearchParams(location.search).get('sets'); await need([...setsOf(o.def), ...(cls && HEROES[cls] ? setsFor(cls) : []), ...(mo ? mo.split('.') : [])]); const R = o.rig = (o.def.kind ? rigOf : (a, b, c) => new Rig(a, b, c))(o, o.def, o.g);
+  if (!CREATURES[name]) await all(); const cls = o.g.extras.cls; o.def = cls && HEROES[cls] ? HEROES[cls] : SERVANTS[name] || CREATURES[name] || FOLK; const mo = new URLSearchParams(location.search).get('sets'); await need([...setsOf(o.def), ...(cls && HEROES[cls] ? setsFor(cls) : []), ...(mo ? mo.split('.') : [])]); const R = o.rig = (o.def.kind ? rigOf : (a, b, c) => new Rig(a, b, c))(o, o.def, o.g);
   if (cls && HEROES[cls]) { const k = KIT_HANDS[cls], get = async (n, s = 1) => { if (!n) return null; const g = await loadGLB(`../../assets/models/w_${n}.glb`).catch(() => null); if (!g) return null; const m = instance(g, null).mesh; m.material = mat(g); m.scale.setScalar(s); m.castShadow = true; return m; }; const w = await get(k.show[0], k.scale), l = await get(k.show[1], k.scaleL ?? k.scale), b = await get(k.show[2]); o.arms = arm(o, R, { R: w, L: l, back: b }, k.off); }
 }
 /** An animal, posed: a gait by its name (walk, trot, run; fly, hover, glide), 'walk@' the same in a turn, a clip, idle, or perch and perch/clip; the time of a gait is where in its round it is. */

@@ -96,6 +96,8 @@ const MADE = {
   portal: (A, c, o, t) => { A.tone(o, t, 1.6, 60, 120, 'sawtooth', .3, .5, [6, 12]); A.hiss(o, t, 1.6, 300, 1600, 4, 'bandpass', .5, .7); }, shriek: (A, c, o, t) => VOICES.choir(A, c, o, t, 'attack', .8), herodie: (A, c, o, t) => { A.throat(o, t, 1, 190, 95, [[700, 480], [1150, 900], [2500, 2300]], { v: .5 }); MADE.gib(A, c, o, t); MADE.bell(A, c, o, t + .3, .6); }, ui: (A, c, o, t) => { A.tone(o, t, .07, 340, 240, 'triangle', .25); A.hiss(o, t, .03, 2000, 900, 2, 'bandpass', .2); },
 };
 const D = { wake: 1, attack: .55, die: 1.2, roar: 2.4, wail: 1.4 };
+/** A land that is only fetched when somebody goes there brings its voices with it (lands/bring.js): make({ D, R }), how long each kind of cry is and a number between two. */
+export const teach = (make) => Object.assign(VOICES, make({ D, R }));
 const VOICES = {                                                                // each thing speaks in its own way, all of them badly
   husk: (A, c, o, t, w, s) => A.throat(o, t, D[w] * R(.8, 1.2), R(105, 150) / s, R(70, 95) / s, [[R(500, 700), 380], [R(900, 1200), 800], [2400, 2200]], { v: .5, rough: .22, breath: .7, at: w === 'wake' ? .3 : .04 }),
   wet: (A, c, o, t, w, s) => { A.throat(o, t, D[w], R(80, 110) / s, 60, [[380, 260], [760, 1200], [1900, 1500]], { v: .5, rough: .4, breath: .3 }); for (let i = 0; i < 5; i++) A.tone(o, t + R(0, D[w]), .06, R(160, 380), R(60, 130), 'sine', .3); },

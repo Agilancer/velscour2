@@ -5,6 +5,7 @@ import { AREAS } from './world.js';
 const P = {
   ruined_temple: { kit: 'temple', guardian: 'lintel_god', beds: { 'amb/cave': .35 }, file: 'music/stone_room_reverberation', rise: 'The choir finds its note', fall: 'The Ruined Temple' },
   gallows_road: { kit: 'gallows', guardian: 'third_pallbearer', sky: 'storm', beds: { 'amb/forest_night_storm': .55 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 8, 10], beat: .46, lead: 'fiddle', often: .20, drone: 'reed', drum: 'x..o..x...o.x...', bass: [0, 0, -2, -4] }, rise: 'Nine miles of rope, and one knot left' },
+  crowfield: { kit: 'crowfield', guardian: 'straw_groom', sky: 'cinderchaff', beds: { 'amb/forest_night': .22, 'amb/torch_loop': .16 }, song: { root: 69.3, mode: [0, 1, 3, 5, 7, 8, 10], beat: .50, lead: 'fiddle', often: .26, drone: 'reed', drum: 'x..x..x.o..x..x.', bass: [0, -4, 1, 0] }, rise: 'You are the last guest. They have kept you a seat', still: 'The field is only a field' },
   weeping_orchard: { kit: 'orchard', guardian: 'orchard_skin', sky: 'leaves', beds: { 'amb/forest_day': .38 }, song: { root: 82.4, mode: [0, 1, 4, 5, 7, 8, 11], beat: .52, lead: 'box', often: .30, drone: 'strings', drum: 'x.....o.x...o...', bass: [0, 1, 0, -4] }, rise: 'The fruit is turning its face to you' },
   thornwood_barrow: { kit: 'barrow', guardian: 'barrow_bridegroom', sky: 'petals', beds: { 'amb/forest_night': .30, 'amb/cave': .20 }, song: { root: 65.4, mode: [0, 2, 3, 5, 7, 8, 11], beat: .58, lead: 'lyre', often: .30, drone: 'reed', drum: 'x.....x.o.......', bass: [0, -5, -4, 0] }, rise: 'He pulls out a chair for you', still: 'The chair is still empty' },
   forsaken_wilds: { kit: 'wilds', guardian: 'old_tuskfather', sky: 'chaff', beds: { 'amb/forest_day': .16, 'amb/sea_storm': .14 }, song: { root: 92.5, mode: [0, 3, 5, 7, 10], beat: .44, lead: 'flute', often: .22, drone: 'wind', drum: 'x..x..o.x..xo.o.', bass: [0, -2, 0, 3] }, rise: 'The hill has opened an eye', still: 'The heath is quiet' },
@@ -19,7 +20,7 @@ const P = {
   frozen_ossuary: { kit: 'frozen', guardian: 'ice_bride', sky: 'snow', beds: { 'amb/sea_storm': .28 }, song: { root: 87.3, mode: [0, 2, 3, 7, 8, 11], beat: .66, lead: 'glass', often: .20, drone: 'wind', drum: 'x...........o...', bass: [0, -4, 3, -5] }, rise: 'Something under the ice has turned over' },
   sky_lanes: { kit: 'lanes', ship: {}, guardian: 'ap_reckoner', sky: 'mist', beds: { 'amb/sea_storm': .30 }, song: { root: 55.0, mode: [0, 2, 3, 5, 7, 8, 10], beat: .42, lead: 'horn', often: .16, drone: 'wind', drum: 'x..x..o.x..x.oo.', bass: [0, -4, -2, 3] }, rise: 'He keeps an account of every ship. Yours is due', still: 'The sky is empty' },
 };
-export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id, { id, name: AREAS[id].name, level: AREAS[id].level, about: AREAS[id].about, ...p }]));
+export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id, { id, name: AREAS[id].name, level: AREAS[id].level, about: AREAS[id].about, lord: AREAS[id].boss, ...p }]));
 /** The order they are walked in until the rest of the road is open. */
 export const WAY = Object.keys(P);
 /** The one place nobody is killed in: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. */

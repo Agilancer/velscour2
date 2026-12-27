@@ -68,6 +68,8 @@ Object.assign(STRIKES, wildStrikes({ line, spot, dust, boom, at, live }));      
 Object.assign(STRIKES, siegeStrikes({ ahead, line, spot, dust, boom, at, live }));                                             // the castles
 Object.assign(STRIKES, skyStrikes({ ahead, line, spot, dust, boom, at, live }));                                                // the Sky Lanes
 Object.assign(STRIKES, railStrikes({ ahead, line, spot, dust, boom, shot, at, live }));                                      // the Iron Express has its own
+/** The deeds of a land that is only fetched when somebody goes there (lands/bring.js). A name that is taken already is a mistake, and is said aloud. */
+export function learnDeeds(make) { const N = make({ ahead, line, spot, dust, boom, shot, at, live, erupt }); for (const k in N) if (STRIKES[k]) console.error(`the deed '${k}' exists already`); Object.assign(STRIKES, N); }
 export const foretell = (f, A, lead, t) => { const [k, S] = A.strike; STRIKES[k].warn(f, S, lead, t); };
 export const strike = (f, A, H) => { const [k, S] = A.strike; STRIKES[k].go(f, S, H, f.tgt || f.G.hero); };
 /** Every solid thing an attack list throws or raises, so that it is there when it is needed. */

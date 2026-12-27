@@ -5,7 +5,7 @@
 import os from 'node:os'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const A = process.argv.slice(2), K = Object.fromEntries(A.filter((s) => s.includes('=')).map((s) => s.split('='))), who = A.filter((s) => !s.includes('='));
 if (K.foes) {
-  const { imp } = await import('../review/bare.mjs'), { CREATURES } = await imp('src/anim/creatures.js'), L = who.length ? who : Object.keys(CREATURES).filter((n) => n !== 'paladin');
+  const { imp } = await import('../review/bare.mjs'), { CREATURES } = await imp('src/anim/creatures.js'), later = await (await imp('src/lands/bring.js')).all(), L = who.length ? who : Object.keys(CREATURES).filter((n) => n !== 'paladin');
   if (!K.one) { const k = Math.max(1, Math.min(3, os.cpus().length - 1)), out = await Promise.all(Array.from({ length: k }, (_, i) => new Promise((ok) => { const me = L.filter((_, j) => j % k === i); if (!me.length) return ok(''); let s = ''; const p = spawn(process.execPath, [fileURLToPath(import.meta.url), 'foes=1', 'one=1', ...me]); p.stdout.on('data', (d) => (s += d)); p.stderr.on('data', (d) => (s += d)); p.on('close', () => ok(s)); }))), rows = out.join('').trim().split('\n'), bad = rows.filter((q) => !/ (ok|no hands)$/.test(q)); bad.forEach((q) => console.log(q)); console.log(`${bad.length} of ${L.length} enemies break a wrist, ${rows.filter((q) => / no hands$/.test(q)).length} have no hands`); process.exit(bad.length || rows.length !== L.length ? 1 : 0); }
   const THREE = await import('three'), { Wardrobe, ASSETS } = await imp('src/game/body.js'), V = THREE.Vector3, Q = new THREE.Quaternion(); ASSETS.tex = 0; const W = new Wardrobe({ S: new THREE.Scene(), Q: { lod: 1 }, sight: { jobs: new Set() } });
   for (const name of L) try {

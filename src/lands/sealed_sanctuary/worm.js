@@ -22,7 +22,7 @@ export class Worm extends Beast {
       const k = ci[this.names[b]] * 3; qEuler(this.B, 0, pit + cur[k], yaw + cur[k + 1], rol + cur[k + 2]); if (!i) { tp[p] = cur[r]; tp[p + 1] = Y[0] + cur[r + 1]; tp[p + 2] = cur[r + 2]; for (let c = 0; c < 4; c++) this.wq[q + c] = lq[q + c] = this.B[c]; this.place(b); this.hy = yaw; this.hp = pit; this.hr = rol; } else { const pq = this.par[b] * 4; for (let c = 0; c < 4; c++) this.wq[q + c] = this.B[c]; qInvMul(lq, q, this.wq, pq, this.wq, q); this.place(b); }
     }
     // the neck stands on the first book and looks where the whole of it is going, whichever way that book lies
-    for (const n of ['neck', 'neck2', 'head', 'jaw']) { const b = id[n]; if (n === 'neck') this.eul(b, -this.hp * .8 + kk[0] * .5, -clamp(this.hy, -40, 40) * .7 - kk[1] * .3, -this.hr * .7 + kk[1] * .5); else if (n === 'neck2') this.eul(b, kk[0] * .35, -clamp(this.hy, -40, 40) * .3, 0); else this.eul(b); this.fk(b); }
+    for (const n of ['chest', 'neck', 'neck2', 'head', 'jaw']) { const b = id[n]; if (n === 'neck') this.eul(b, -this.hp * .8 + kk[0] * .5, -clamp(this.hy, -40, 40) * .7 - kk[1] * .3, -this.hr * .7 + kk[1] * .5); else if (n === 'neck2') this.eul(b, kk[0] * .35, -clamp(this.hy, -40, 40) * .3, 0); else this.eul(b); this.fk(b); }
     this.show(st);
   }
 }

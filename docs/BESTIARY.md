@@ -210,6 +210,23 @@ The last place on the Long Road of the Hollow Vale. The chapel is swallowed, and
 | **Deacon of Three** `stitched_deacon` | One of them was not dead when they were sewn together, and he does the talking. | heavy | Six arms, three blows, one after another, each from another side. | Three heads that cannot agree, two legs that must. |
 | **The Altar Beneath the Meat** `meat_altar` | *It was fed. Now it is hungry.* | guardian, lord of the Vale | **It never leaves its place, and nobody leaves it.** Bites at whoever stands before the slab, licks the floor, sends arms up through it, and lets the tide of blood out along the grooves: stand between them. At two thirds the doors open, and what looks out has been behind them all the time: get out of its sight, behind anything that stands. At one third the heart lies bare, and the floor beats with it. | It breathes. The slab is its lip. |
 
+## The Black Wood: it stops to listen
+
+The first place of the Dark Forest. *The first mile teaches you to listen. The second teaches you to stop.* Trunks as thick as a hut that go up into the dark and are not seen to end, leaves the colour of a fox on black earth, and a road of split logs somebody once laid through it. One comes into it out of the back of a tree twelve metres round, and there is nothing to be seen there; the face is on the other side, and one meets it at the end. **Only here: listening.** Now and then every sound goes out, the music with it, and a ring closes about your feet. In that moment each tree stalker takes one step nearer. Whoever moves has been heard, and all of them come, quickly; whoever stands still (he may strike, but not step) has not been there, and hits harder for a while. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Antlered Dead** `v_wood_horned` | They lay down in the leaves, and something grew through them that needed the room where the head was. They carry it along: it has a light in it. | crowd | Kneels, and **antlers come up out of the ground** in a line towards you, and stay for a breath. Butts and rakes with what grew. | Bent under the crown, the skull held out ahead like a lamp. |
+| **Tree Stalker** `v_wood_stalker` | One takes it for a trunk until one has walked past it. | heavy | A **root goes under the leaves and comes back with your foot**. And it is what the wood listens with. | Wading, as if the ground held it, slowly; and one step when nobody hears it. |
+| **Bark Wolf** `v_wood_wolf` | Planks of bark over a wolf that is no longer in there. What it bleeds is amber. | hunter | Leaps, and **where it lands the resin stays**: it holds your boots. | On long legs, quick, never straight at you. |
+| **Listener** `v_wood_listener` | All ears, and no eyes. It has heard everything, and once in a while it has to let it out. | caster | Screams: a **ring that runs outwards, with holes in it**. | Tottering, starting at every sound. |
+| **Leaf Drift** `v_wood_drift` | A heap of leaves that is not where it was. | ambusher | Sinks in, is **under you**, and comes up. | It flows, and leaves nothing behind. |
+| **The Thornback** `v_wood_thornback` | *Those who went to look what sings in there are singing now.* A bear like a hill, with a briar wood on its back, and people in it. | guardian | **Rolls**, and what broke off on the way goes on pricking. From two thirds on it **shakes itself**, and the wood comes down round it; and who hung in it has fallen out, and gets up. In the last third it **stands up**, and comes down. | Heavy, nose to the ground, as one goes who has never had to hurry. |
+
+What stands there: three trunks (a tally cut in one, two that grew together, one that is hollow and warm), the great tree, a fallen trunk that went on listening, with an arm in it, a stump with every antler this wood has let go of and what they are for, a high seat with the huntsman still in it, and the clearings where the antlers grow like a crop: first they come up, then the forehead. The steps are logs pegged into the slope.
+
+**Left out, for the critics' pass**: the birch sisters, the owl keeper and the sap boar of its card; the hunt of the wolves in a crescent; an owl that turns its head. **Known to be wrong**: the tops of the trunks go out in dots, and against a pale floor one sees the dots; the antlered dead sink into the leaves on a phone, and the light in the skull they carry hardly shows in play; in the middle of a fight auto-play still steps out of what is about to land, and is heard for it, about every third time; the listener's ring is bluer than its voice. *No critic has seen this place.*
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |
@@ -258,6 +275,22 @@ They come by boat, on ropes and on wings, and whoever goes over the rail is gone
 | **Boat Caller** `ap_ringer` | summoner | Rings, and more climb over the rail. |
 | **Captain Vane, Bosun Halfpint, Stoker Grue** `ap_rook`, `ap_bosun`, `ap_stoker` | lieutenant | One to a tale: swings in on a rope, a pistol, and a ruse of his own. |
 | **The Red Sky Reckoner** `ap_reckoner` | guardian | Has the flagship fire for him; cuts a rope and the ship falls; takes the wheel and she heels. |
+
+## Stiltwick: what knocks is answered
+
+A town, not a fight: nobody here is a foe. Six decks on legs over black water, joined by bridges and stairs, and in the water lie yellow stars that the sky does not have. Every door is red, everything is tarred up to the tide line, rails are oars, and in the middle stands the tide post with its lamps. Under the boards something knocks, two to five times. Everybody stops, whoever stands nearest stamps the same number back, and trade goes on. The hero may do it himself: tap the ring on the boards before they do.
+
+| Who | Trade |
+|---|---|
+| Postmistress Aud | games of chance, with parcels for the drowned |
+| Osk the Leg Wright | armour: legs, and what goes over them |
+| Maren Lamplight | enchanting: lamp oil and other light |
+| Bette Pile | the smith: she shoes the legs of the town |
+| three more | weapons, potions, sockets |
+
+Eight people and four beasts walk, sit and work between them. Made by `src/lands/quicktown.js` (plan `platforms`) and `tools/blend/quickhouse.py`; the way through it lies between the Fungal Grotto and the Iron Express, and walking in opens the train.
+
+Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
 ## Rules for new ones
 

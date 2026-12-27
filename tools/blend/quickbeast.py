@@ -104,7 +104,7 @@ class Beast_:
     def sheet(q, m, stuff, P, L, smooth_=True):
         """A long thing on a row of bones: P their places along it (metres of m's second picture number), L the names."""
         y = m[2][:, 1]; W = np.zeros((len(y), len(q.names))); j = np.clip(np.searchsorted(P, y) - 1, 0, len(P) - 2); t = np.clip((y - np.asarray(P)[j]) / np.maximum(np.diff(P)[j], 1e-6), 0, 1); t = sst(.15, .85, t) if smooth_ else (t > .5).astype(float); idx = [q.names.index(b) for b in L]
-        for i in range(len(y)): W[i, idx[j[i]]] += 1 - t[i]; W[i, idx[j[i] + 1]] += t[i]
+        for i in range(len(y)): W[i, idx[min(j[i], len(idx) - 1)]] += 1 - t[i]; W[i, idx[min(j[i] + 1, len(idx) - 1)]] += t[i]          # P may have one place more than there are bones: the tip
         q.T.add(m, stuff, bone='*', W=W); return q.T.P[-1]
     def bone_at(q, p, o=None): o = o or q.main; i = int(np.argmin(np.linalg.norm(o['V'] - p, axis=1))); return q.names[int(o['W'][i].argmax())]
     LIMB = re_ = None

@@ -1,0 +1,12 @@
+// The Sealed Sanctuary, everything of it: fetched when somebody goes there (lands/bring.js). The card is at the top of kit.js.
+import { sanctuary } from './kit.js';
+export const land = {
+  kit: sanctuary, foes: {}, who: {}, die: {}, is: {}, falls: {}, own: {}, beasts: {}, deeds: () => ({}), voices: () => ({}),
+  // lime in a light that comes through a skin: grey from above, warm where a candle stands, black where there is ink. Nothing in the air moves
+  mood: { moon: '#d6dae0', moonK: 2.5, dir: [.64, .72, .26], sky: '#8b919c', ground: '#4a3f33', hemi: 1.75, env: 1.05, fog: [.030, .029, .028], low: [.016, .016, .019], mist: .5, thick: .07, deep: .08, far: 30, exp: 1.34, back: '#050506', wet: .55, tint: [1.03, 1, .95], shade: [.96, .98, 1.05], sat: 1.10, con: 1.12, rim: [.20, .18, .15] },
+  air: { burntleaf: { n: 46, v: [.05, -.20, .03], sway: .5, s: [.022, .055], how: 3, c: [.055, .052, .055], a: 1, add: 0, high: 7 } },          // burnt paper, one flake at a time
+  brittle: {
+    v_ink_jar: ['clay', 11, .32, .75, { spill: 'ink' }], v_ink_stack: ['paper', 12, .42, .85, {}], v_ink_basket: ['paper', 10, .34, .80, {}], v_ink_heap: ['paper', 11, .55, .80, { mix: 'wax', goods: 'wax' }], v_ink_tree: ['iron', 11, .46, 2.2, { mix: 'wax', goods: 'wax' }], v_ink_desk: ['wood', 13, .85, 1.3, { mix: 'paper', spill: 'ink' }], v_ink_vellum: ['wood', 13, .95, 2.7, { along: 'y', mix: 'flesh', goods: 'hair' }], v_ink_cot: ['wood', 12, .95, .60, { mix: 'straw', fill: ['bones'] }], v_ink_shelf: ['wood', 18, 1.05, 3.2, { along: 'y', big: true, mix: 'glass', spill: 'ink', rich: [1, 1, 1.5], goods: 'glass' }], v_ink_bell: ['wood', 12, .75, 1.7, { along: 'y', mix: 'iron', goods: 'nails' }],
+  },
+  litter: 'v_ink_jar:4 v_ink_stack:4 v_ink_basket:2.6 v_ink_heap:1.2 t_urn:1.2 t_crate:1.6 t_barrel:1.6 h_bench:.8 t_bone_pile:.7',
+};

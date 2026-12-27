@@ -1,0 +1,62 @@
+// THE SEALED SANCTUARY (secret, small, the Hollow Vale, found after Thornwood Barrow). "Forty steps down and no steps up. Whoever sealed it did so from the inside."
+//   what it is     a house of scribes who took down everything a saint said, until they understood it. Then they bricked up the doors, with themselves in it, so that nobody should ever read it.
+//   colours        lime #B9AE97, true black #0A0A0D, sealing wax #8E1B12, old gold leaf #9A7A34, tallow #D9A560; nothing else. Ivory is broad, black runs through it, red is never larger than a hand, unless it is blood
+//   light          few candles, soft and round, and not one of them flickers: the flames hold their breath. From above a cold grey, as through a skin
+//   the great thing   the black stair: forty polished steps round a post, hung in a shaft from what is left of a landing; the lowest step hangs over nothing. More of them stand in the dark beyond every edge
+//   set pieces     the well they let the scribe down into by the heels; the table laid for eight; the door that was sealed with those who carried the wax; the slab that was lifted from below
+//   only here      ink pools. Whoever dies at the rim of one is copied: once, black, with half the life, and he gets up out of it a breath later. The pool is dry after that. Kill them on dry stone and nobody gets up (only.js)
+//   who            ink-faced hermits, scribes with quills for fingers, book worms, door servitors, sisters who eat light, the sealed bearers, the keepers of tongues
+//   the guardian   the Saint Beneath the Black Stair, folded under the lowest step for so long that it has the shape of it. First it is stairs, and its blows are steps; then it unfolds; then it reads aloud, and what it reads gets up
+//   song           root 46.2, one breath over the rim of a wet glass a long way off (`breath`), a choir that is almost not there, and rests in which one hears oneself
+const TAU = Math.PI * 2, D45 = Math.PI / 4, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const L = (c, p, r, o = {}) => ({ c, p, r, flick: 0, soft: 1, ...o }), WAX = L([1, .70, .40], 17, 7.6), CUP = L([1, .70, .40], 8, 4.6), SKIN = L([.98, .84, .62], 17, 8.4, { halo: .8 });
+const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), gore = (o, A, x, z, r = 1.5) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r });
+const set = (o, A, m, x, z, f = {}) => A.put(m, o.cx + x, o.cz + z, { yaw: D45, r: 1, solid: .6, ...f });                                              // measured from the middle, facing whoever comes up from the camera's side
+const TREE = { r: .55, solid: .32 }, HEAP = { r: .55, solid: .35 };
+/** Ink standing on the floor: the ground is painted black and wet there (earth and water below), and only.js watches its rim. */
+const ink = (o, x, z, r) => (o.ink ||= []).push([o.cx + x, o.cz + z, r]), stands = (rm, X, Z, n) => { let k = 0; if (rm?.ink) for (const [x, z, r] of rm.ink) k = Math.max(k, 1 - s(r - .16, r + .16, Math.hypot(X - x, Z - z) + (n - .5) * 1.5)); return k; };
+/** The lights of a room along its walls: hands that come out of the lime. */
+const hands = (o, A, n) => A.wall(o, 'v_ink_sconce', n, { off: .33, r: .5, solid: 0, y: 1.72, s: 1.25 });
+export const sanctuary = (LAMPS) => ({
+  name: 'sealed_sanctuary', first: 'landing', last: 'crypt', side: 3, grid: 5, path: [7, 9], span: [4, 5], wide: .5,
+  floors: ['inkflag', 'inksoak', 'inkleaf'], scale: [4.4, 4.4, 4.2], brick: 'limewash', rail: 'baluster', railScale: 2.4, bright: 1.02, black: 1, mote: [.80, .74, .62], pillar: 'v_ink_newel', heaps: ['v_ink_rubble'],
+  walls: [{ m: 'v_ink_wall_a', w: 4, cut: true }, { m: 'v_ink_wall_b', w: 2 }, { m: 'v_ink_wall_f', w: 1.3 }, { m: 'v_ink_wall_g', w: 1.7, glow: SKIN }, { m: 'v_ink_wall_d', w: 3.4, rooms: ['scriptorium', 'cells', 'stair', 'crypt', 'parlour'] }, { m: 'v_ink_wall_e', w: 3, rooms: ['tongues', 'bindery', 'scriptorium'] }, { m: 'v_ink_wall_c', w: 2.4, rooms: ['confession', 'crypt', 'doors', 'refectory'] }],
+  posts: [['v_ink_post_a', 4], ['v_ink_post_b', 2.4], ['v_ink_post_c', 1.5]], postsBroken: ['v_ink_post_d'], breaks: ['v_ink_jar', 'v_ink_stack', 'v_ink_basket'], chest: 't_chest',
+  rooms: ['scriptorium', 'inkwell', 'cells', 'refectory', 'tongues', 'stair', 'confession', 'bindery', 'doors', 'parlour'],
+  lamps: { ...LAMPS, v_ink_tree: [{ y: 2.15, l: WAX, x: 0, z: .1 }], v_ink_sconce: [{ y: .95, l: { ...WAX, p: 13, r: 6.8 }, x: 0, z: .55 }], v_ink_heap: [{ y: .95, l: CUP, x: 0, z: .2 }], v_ink_desk: [{ y: 1.55, l: { ...CUP, p: 6, r: 3.6 }, x: -.4, z: 0 }], v_ink_table: [{ y: 1.55, l: { ...WAX, p: 14, r: 6 }, x: .2, z: 0 }], v_ink_pulpit: [{ y: 2.9, l: { ...WAX, p: 13, r: 6 }, x: 0, z: .7 }], v_ink_tomb: [{ y: 1.6, l: { ...WAX, p: 16, r: 7 }, x: 0, z: 1.3 }] },
+  packs: [{ w: 5, of: [['candle_lich', 1, 2], ['bone_tallyman', 2, 3]] }],
+  // the floor: papered where they wrote, black where it has come up, bare flags between
+  inlay: (rm, X, Z, n, D) => { if (!rm) return 0; const r = Math.hypot(X - rm.cx, Z - rm.cz), k = rm.kind; return k === 'scriptorium' ? s(.9, 1.6, D + n) : k === 'tongues' || k === 'bindery' ? 1 - s(3.6, 4.6, r + n * 1.8) : k === 'crypt' ? s(4.6, 5.0, r + n * .4) * (1 - s(9.2, 10, r + n * .8)) : k === 'cells' ? s(.62, .70, n) : 0; },
+  earth: (rm, X, Z, n, D) => Math.max(stands(rm, X, Z, n), s(.63, .72, n + (D < .9 ? .16 : 0) + (rm ? { inkwell: .10, stair: .10, confession: .04, crypt: .02 }[rm.kind] || 0 : .02))),
+  water: (X, Z, rm, n) => stands(rm, X, Z, n),
+  dress: {
+    /** The masons laid the last course from in here. Their dinner is still warm in the lime, if one digs. */
+    landing(o, A) { set(o, A, 'v_ink_mason', -2.6, -2.6, { r: 2.1, solid: 1.2, force: true, s: 1.05 }); set(o, A, 'v_ink_tree', 1.9, -3.4, TREE); set(o, A, 'v_ink_heap', -3.9, 1.4, HEAP); set(o, A, 'v_ink_rubble', .6, -5.2, { r: .9, solid: .6 }); hands(o, A, 1); bits(o, A, ['v_ink_basket', 'v_ink_jar'], 2, { away: 3, solid: .3 }); },
+    /** Eleven desks in rows, and one who read aloud. Every page stops in the same word. */
+    scriptorium(o, A) { const R = half(o, A); set(o, A, 'v_ink_pulpit', -Math.min(3.6, R - 3.4), -Math.min(3.6, R - 3.4), { r: 1.6, solid: .9, force: true, s: 1.06 }); for (let i = -1; i < 2; i++) for (let j = 0; j < 2; j++) { const u = i * 3.1, v = 1.0 + j * 2.9; set(o, A, 'v_ink_desk', (v + u) * .707, (v - u) * .707, { r: 1.05, solid: .62, yaw: D45 + Math.PI + A.r.range(-.08, .08) }); } hands(o, A, 2); ink(o, -.6, -.6, 1.35); bits(o, A, ['v_ink_stack', 'v_ink_basket'], 3, { away: 3.4, solid: .3 }); },
+    /** The well was here before the house. What came up in the bucket was already black, and they called it a calling. */
+    inkwell(o, A) { set(o, A, 'v_ink_well', -1.0, -1.0, { r: 2.1, solid: 1.45, force: true, s: 1.12 }); set(o, A, 'v_ink_spring', 3.4, -3.8, { r: 1.2, solid: .5 }); ink(o, 1.5, 2.4, 1.7); ink(o, -4.2, 2.6, 1.3); set(o, A, 'v_ink_tree', -4.4, -3.0, TREE); set(o, A, 'v_ink_tree', 2.0, -4.6, TREE); A.scatter(o, 'v_ink_jar', 5, { r: .45, solid: .3, away: 3.4 }); gore(o, A, .8, .7, 1.2); },
+    /** One stroke a day. The last cell has more strokes than there have been days. */
+    cells(o, A) { set(o, A, 'v_ink_tally', -2.4, -2.4, { r: 1.7, solid: .9, force: true, s: 1.05 }); set(o, A, 'v_ink_tally', 3.2, -4.2, { r: 1.6, solid: .9, s: .92 }); set(o, A, 'v_ink_cot', -4.4, 1.6, { r: 1.2, solid: .7, yaw: 1.4 }); A.scatter(o, 'v_ink_cot', 2, { r: 1.2, solid: .7, away: 4 }); set(o, A, 'v_ink_heap', .2, -3.0, HEAP); hands(o, A, 2); ink(o, 1.6, 1.6, 1.4); gore(o, A, -.8, .2, 1.0); bits(o, A, ['t_bone_pile', 'g_gib_skull'], 3, { away: 3 }); },
+    /** Nobody was to speak at table. They have kept to it. */
+    refectory(o, A) { set(o, A, 'v_ink_table', -1.2, -1.2, { r: 2.3, solid: 1.0, force: true, s: 1.08, yaw: D45 }); set(o, A, 'v_ink_vellum', 3.6, -4.6, { r: 1.2, solid: .5, s: 1.05 }); set(o, A, 'v_ink_tree', -4.6, -2.0, TREE); set(o, A, 'v_ink_tree', 1.8, -4.0, TREE); hands(o, A, 1); ink(o, 2.4, 2.4, 1.5); bits(o, A, ['v_ink_jar', 'v_ink_basket'], 3, { away: 4, solid: .3 }); },
+    /** Sorted by the last word each of them said. There is a gap under S. */
+    tongues(o, A) { set(o, A, 'v_ink_shelf', -2.9, -2.9, { r: 1.7, solid: .9, force: true, s: 1.04 }); A.wall(o, 'v_ink_shelf', 2, { r: 1.4, solid: .8, off: .75 }); set(o, A, 'v_ink_bell', 3.8, -2.4, { r: 1, solid: .6 }); set(o, A, 'v_ink_heap', -.6, -4.4, HEAP); set(o, A, 'v_ink_tree', -4.6, .8, TREE); set(o, A, 'v_ink_tree', 1.4, -3.6, TREE); ink(o, 1.2, 1.4, 1.5); A.scatter(o, 'v_ink_stack', 4, { r: .6, solid: .4, away: 3 }); gore(o, A, -1.0, -.8, 1.2); },
+    /** Forty steps down, and this is the bottom of them. */
+    stair(o, A) { const k = Math.min(2.0, half(o, A) - 3.6); set(o, A, 'v_ink_stair', -k, -k, { r: 2.2, solid: 1.6, force: true, s: 1, yaw: .4 }); ink(o, -k, -k, 2.7); set(o, A, 'v_ink_tree', 2.6, -3.8, TREE); set(o, A, 'v_ink_tree', -4.6, 2.4, TREE); set(o, A, 'v_ink_heap', 3.4, 1.4, HEAP); hands(o, A, 1); ink(o, 2.2, 2.6, 1.3); bits(o, A, ['v_ink_rubble', 'v_ink_jar'], 3, { r: .8, solid: .5, away: 5 }); },
+    /** The abbot heard all of it, through a grille, for thirty years. Then he sent for lime. */
+    confession(o, A) { set(o, A, 'v_ink_confess', -2.6, -2.6, { r: 1.9, solid: 1.0, force: true, s: 1.06 }); set(o, A, 'v_ink_confess', 3.8, -4.4, { r: 1.7, solid: .95, s: .94 }); set(o, A, 'v_ink_tree', .6, -3.6, TREE); set(o, A, 'v_ink_heap', -4.6, 1.2, HEAP); hands(o, A, 1); ink(o, -.2, .4, 1.6); ink(o, 3.4, 2.4, 1.1); bits(o, A, ['v_ink_basket', 'v_ink_stack'], 3, { away: 3.6, solid: .3 }); },
+    /** Bound in the reader. It is the only copy. */
+    bindery(o, A) { set(o, A, 'v_ink_press', -2.0, -2.0, { r: 1.6, solid: .95, force: true, s: 1.12 }); set(o, A, 'v_ink_vellum', 3.0, -4.2, { r: 1.2, solid: .5 }); set(o, A, 'v_ink_vellum', -4.8, 2.4, { r: 1.2, solid: .5, yaw: 1.2 }); set(o, A, 'v_ink_tree', .8, -3.8, TREE); set(o, A, 'v_ink_heap', -3.8, .4, HEAP); hands(o, A, 1); gore(o, A, -.6, -.6, 1.9); gore(o, A, 2.0, -2.2, 1.2); ink(o, 2.6, 1.8, 1.4); A.scatter(o, 'v_ink_stack', 4, { r: .6, solid: .4, away: 3.4 }); bits(o, A, ['g_gib_meat', 'g_gib_ribs'], 4, { away: 2.4 }); },
+    /** Seven doors, and nothing behind any of them. The wax is still soft at night. */
+    doors(o, A) { set(o, A, 'v_ink_door', -3.0, -3.0, { r: 1.5, solid: .9, force: true, s: 1.08 }); for (const [x, z, y] of [[-5.0, 1.2, 1.35], [1.2, -5.0, .22]]) set(o, A, 'v_ink_door', x, z, { r: 1.4, solid: .85, s: .94, yaw: y }); set(o, A, 'v_ink_tree', -.8, -3.2, TREE); set(o, A, 'v_ink_heap', -4.0, -.6, HEAP); hands(o, A, 1); ink(o, 1.2, 1.2, 1.7); gore(o, A, -1.8, -1.8, 1.0); bits(o, A, ['v_ink_jar', 'v_ink_rubble'], 3, { away: 4, solid: .4 }); },
+    /** The one room in which one was allowed to speak. They took the tongue out of the bell first. */
+    parlour(o, A) { set(o, A, 'v_ink_bell', -1.6, -1.6, { r: 1.3, solid: .8, force: true, s: 1.55 }); for (const [x, z, y] of [[-4.4, 1.4, 1.3], [1.4, -4.4, .3]]) set(o, A, 'v_ink_desk', x, z, { r: 1, solid: .6, yaw: y }); set(o, A, 'v_ink_spring', 4.0, -2.4, { r: 1.2, solid: .5, s: .9 }); set(o, A, 'v_ink_tree', -4.2, -2.6, TREE); set(o, A, 'v_ink_heap', 1.0, -2.4, HEAP); hands(o, A, 2); ink(o, 1.6, 2.2, 1.6); bits(o, A, ['v_ink_basket', 'v_ink_jar', 'v_ink_stack'], 4, { away: 3, solid: .3 }); },
+    /** He asked to be buried under the stair, so that he would hear if anybody came down. */
+    crypt(o, A) {
+      const x = o.x * A.U, z = o.y * A.U; set(o, A, 'v_ink_stair', -6.6, -6.6, { r: 2.6, solid: 1.9, force: true, s: 1.16, yaw: .9 }); ink(o, -6.6, -6.6, 3.3); set(o, A, 'v_ink_tomb', -2.9, -2.9, { r: 2.1, solid: 1.35, force: true, s: 1.12 }); A.put('t_portal_arch', x + 3, z + o.h * A.U - 6, { r: 2.4, solid: 1.6, yaw: Math.PI / 2, s: 1.1, force: true, portal: true });
+      for (const q of [-1, 1]) { set(o, A, 'v_ink_tree', -5.2 + q * 4.0, -5.2 - q * 4.0, TREE); set(o, A, 'v_ink_tree', 1.4 + q * 7.2, 1.4 - q * 7.2, TREE); set(o, A, 'v_ink_spring', -3.4 + q * 6.6, -3.4 - q * 6.6, { r: 1.2, solid: .5, s: 1.05 }); set(o, A, 'v_ink_vellum', q * 9.0 + .4, q * -9.0 + .4, { r: 1.2, solid: .5 }); ink(o, 3.4 + q * 5.6, 3.4 - q * 5.6, 1.7); } hands(o, A, 2);
+      A.marks.push({ type: 0, x: o.cx + .6, z: o.cz + .6, r: 5.2, c: [.40, .05, .03], a: .5 }); bits(o, A, ['v_ink_stack', 'v_ink_jar'], 5, { away: 6, solid: .3 });
+    },
+  },
+});

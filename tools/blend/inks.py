@@ -5,6 +5,7 @@ and the limewash of the walls. The sheets the bodies and the furniture are paint
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy.ndimage import gaussian_filter1d
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'borrow'))
 from heath import S, LUM, g, step, blot, out
 import hides
@@ -67,7 +68,7 @@ def ridge_(seed, lo, hi, w): return 1 - step(np.abs(noise(seed, lo, hi, 1.1)), 0
 def inksoak():
     """The same floor with ink standing on it: it creeps from stone to stone and dries in rings like a tide."""
     c, e, h, own = stones((.155, .135, .110), (.335, .298, .240), 11); n = noise(51, 2, 9) * .75 + noise(52, 10, 60, .7) * .30; w = step(n, -.42, -.10); ring = np.exp(-((n + .50) / .035) ** 2) * .55 + np.exp(-((n + .66) / .030) ** 2) * .32 + np.exp(-((n + .86) / .030) ** 2) * .18; k = np.clip(w + ring + (1 - e) * .9, 0, 1)[..., None]; c = c * (1 - k) + (BLACK * 1.35 + np.array([.010, .012, .020]) * step(noise(53, 3, 20), 0, 2)[..., None]) * k
-    run = ridge_(54, 5, 22, .05) * (1 - w) * step(noise(55, 2, 6), -.2, .8); c = c * (1 - .85 * run[..., None]); return c, np.clip(h * (.4 + .6 * e) * (1 - w * .55), 0, 1), w
+    run = ridge_(54, 5, 22, .05) * (1 - w) * step(noise(55, 2, 6), -.2, .8); c = c * (1 - .85 * run[..., None]); return c, np.clip(.30 + .70 * h * (.4 + .6 * e) * (1 - w * .55), 0, 1), w
 def inkleaf():
     """They ran out of parchment and went on with the floor: leaf beside leaf, glued down with size, trodden brown, written on again."""
     r = np.random.default_rng(61); c, e, h, own = stones((.15, .125, .095), (.31, .27, .21), 11); h = h * .35; N = 7; spots = [(x, y) for x in range(N) for y in range(N)]; r.shuffle(spots)
@@ -77,13 +78,17 @@ def inkleaf():
     wear = step(noise(62, 2, 9) * .8 + noise(63, 20, 160, .3) * .5, .2, 1.6)[..., None] * .62; c = c * (1 - wear) + c.mean() * np.array([.86, .72, .55]) * wear; w = step(noise(64, 2, 12) * .7 + noise(65, 12, 80, .7) * .3, 1.05, 1.35)[..., None]; c = c * (1 - w * .94) + BLACK * w; return np.clip(c, 0, 1), np.clip(h + noise(66, 60, 300, .1) * .03, 0, 1)
 def limewash():
     """The wall under your hand: twenty coats of lime, flaking, brick where it has come off, ink on its way up."""
-    e, ids = blocks(4, 21, 3.0, .7, rows=8); r = np.random.default_rng(22); own = r.uniform(-1, 1, ids.max() + 1)[ids]; n = noise(71, 2, 14) * .5 + noise(72, 24, 140, .5) * .35; brick = np.array([.285, .185, .135]) * (1 + .16 * own[..., None] + .10 * n[..., None]) * (.35 + .65 * e[..., None]); lime = np.array([.560, .522, .445]) * (1 + .055 * n[..., None] + .04 * noise(73, 100, 400, 0)[..., None]); off = step(noise(74, 2, 11) * .8 + noise(75, 16, 90, .6) * .38, .92, 1.02)[..., None]; rim = step(noise(74, 2, 11) * .8 + noise(75, 16, 90, .6) * .38, .70, .92)[..., None] * (1 - off); c = lime * (1 - rim * .20); c = c * (1 - off) + brick * off; h = .82 - .5 * off[..., 0] * (1 - .35 * e) + .04 * n
+    e, ids = blocks(4, 21, 3.0, .7, rows=8); r = np.random.default_rng(22); own = r.uniform(-1, 1, ids.max() + 1)[ids]; n = noise(71, 2, 14) * .5 + noise(72, 24, 140, .5) * .35; brick = np.array([.285, .185, .135]) * (1 + .16 * own[..., None] + .10 * n[..., None]) * (.35 + .65 * e[..., None]); lime = np.array([.560, .522, .445]) * (1 + .055 * n[..., None] + .04 * noise(73, 100, 400, 0)[..., None]); off = step(noise(74, 2, 11) * .8 + noise(75, 16, 90, .6) * .38, 1.36, 1.46)[..., None]; rim = step(noise(74, 2, 11) * .8 + noise(75, 16, 90, .6) * .38, 1.05, 1.36)[..., None] * (1 - off); c = lime * (1 - rim * .20); c = c * (1 - off) + brick * off; h = .82 - .5 * off[..., 0] * (1 - .35 * e) + .04 * n
     crack = ridge_(76, 3, 14, .022) * step(noise(77, 2, 6), -.2, .9) * (1 - off[..., 0]); c = c * (1 - .72 * crack[..., None]); h = h - .22 * crack; grime = step(noise(78, 2, 7), .1, 1.8)[..., None] * .30; c = c * (1 - grime) + np.array([.25, .21, .165]) * grime; return np.clip(c, 0, 1), np.clip(h, 0, 1)
 
 # ------------------------------------------------------------------------------------------------ sheets for things and bodies, 768 a side
 def plaster(): c = np.ones((768, 768, 3)) * (.545, .505, .430); c = c * (1 + .05 * cloud(101, 2, 14)[..., None] + .05 * cloud(102, 40, 200, .2)[..., None]); c = mix(c, (.36, .30, .23), .42 * st(cloud(103, 2, 8), .4, 1.9)); c = mix(c, (.62, .59, .52), .55 * st(cloud(104, 4, 26), .6, 1.4)); c = mix(c, (.16, .13, .11), .70 * ridge(105, 4, 18, .028) * st(cloud(106, 2, 7), -.1, .8)); return mix(c, (.27, .19, .14), .75 * st(cloud(107, 5, 40, .8), 1.75, 1.95))
 def stain():
-    c = plaster(); n = cloud(111, 2, 10); c = mix(c, (.10, .10, .115), .55 * st(n, .1, .5)); c = mix(c, (.028, .027, .033), .97 * st(n + .16 * cloud(112, 14, 60, .5), .5, .68)); return mix(c, (.05, .05, .06), .85 * ridge(113, 5, 24, .05) * st(cloud(114, 2, 7), 0, .8))
+    """Plaster the ink has got into: it runs, down and up."""
+    c = plaster(); n = gaussian_filter1d(cloud(111, 6, 26, .6), 62, axis=0, mode='wrap'); n = n / n.std() + .45 * cloud(110, 2, 5); c = mix(c, (.12, .118, .128), .45 * st(n, .85, 1.34)); c = mix(c, (.028, .027, .033), .97 * st(n + .10 * cloud(112, 14, 60, .5), 1.36, 1.50)); return mix(c, (.05, .05, .06), .85 * ridge(113, 5, 24, .05) * st(cloud(114, 2, 7), 0, .8))
+def wool():
+    """Undyed wool, woven in the house: a twill one can see, felted where it rubs, yellow where it was folded for years."""
+    y, x = np.mgrid[0:768, 0:768] / 768.; u = 1.5 * cloud(161, 3, 16); t = np.sin((x + y) * np.pi * 2 * 64 + u * .6) * .5 + np.sin((x * 1 - y * 1) * np.pi * 2 * 128 + u) * .25; c = np.ones((768, 768, 3)) * (.500, .465, .392); c = c * (1 + .075 * t * st(cloud(162, 3, 12), -1.4, .6) + .055 * cloud(163, 2, 12) + .045 * cloud(164, 60, 260, .1))[..., None]; c = mix(c, (.40, .335, .235), .50 * st(cloud(165, 2, 8), .5, 1.9)); c = mix(c, (.57, .54, .47), .45 * st(cloud(166, 4, 20), .6, 1.6)); c = mix(c, (.235, .195, .150), .45 * st(cloud(167, 5, 30, .5), 2.0, 2.5)); return c
 def vellum(): c = np.ones((768, 768, 3)) * (.525, .450, .325); c = c * (1 + .06 * cloud(121, 2, 14)[..., None] + .05 * cloud(122, 60, 240, .1)[..., None]); c = mix(c, (.36, .25, .155), .50 * st(cloud(123, 2, 9), .3, 1.9)); c = mix(c, (.34, .19, .145), .38 * ridge(124, 3, 12, .05) * st(cloud(125, 2, 5), -.3, .8)); c = mix(c, (.60, .54, .42), .40 * st(cloud(126, 3, 14), .7, 1.8)); return c * (1 - .20 * st(cloud(127, 110, 300, 0), 1.0, 2.4))[..., None]
 def script():
     """Vellum written on from edge to edge, eighteen rows to the sheet, the rows running along u."""
@@ -107,8 +112,18 @@ def tally():
             if r.random() < .93: d.line([(x - 12, y + 52 + r.normal(0, 6)), (x + 74, y + 12 + r.normal(0, 6))], fill=int(a), width=int(r.integers(5, 9)))
     k = np.asarray(im.resize((768, 768), Image.LANCZOS)).astype(float)[..., None] / 255; return c * (1 - k * .80) + np.array([.11, .085, .07]) * k * .80
 def ink(): c = np.ones((768, 768, 3)) * (.040, .039, .046); c = c * (1 + .22 * cloud(141, 2, 20)[..., None]); c = mix(c, (.085, .090, .115), .45 * st(cloud(142, 3, 16), .7, 1.8)); return mix(c, (.105, .082, .060), .40 * ridge(143, 6, 30, .05) * st(cloud(144, 2, 7), .1, 1.))
+def page_(): a = np.asarray(Image.open(os.path.join(hides.OUT, 'script_c.webp')).convert('RGB').resize((768, 768))).astype(float) / 255; l = a.mean(2); return a, st(-l, -.36, -.17)[..., None]
+def letters():
+    """The same hand, pale on black: what runs over a face that is a pool."""
+    a, k = page_(); return ink() * (1 - k) + np.array([.60, .54, .42]) * k
+def writskin():
+    """Skin that somebody has written on, line under line, until there was none left; the older lines have gone brown."""
+    a, k = page_(); s = np.asarray(Image.open(os.path.join(hides.OUT, 'skin_c.webp')).convert('RGB').resize((768, 768))).astype(float) / 255; s = s.mean(2, keepdims=True) * np.array([1.22, 1.08, .88]) * .80 + s * .16; o = np.roll(k[::-1, ::-1], 23, 0); return (s * (1 - .30 * o) + np.array([.22, .13, .08]) * .30 * o) * (1 - .86 * k) + np.array([.040, .035, .040]) * .86 * k
+def shallow(n):
+    """Its low places are not as low as they were painted, or every dark stone would stand under water."""
+    f = os.path.join(hides.OUT, '..', '..', '..', 'assets', 'tex', n + '_c.webp'); a = np.asarray(Image.open(f).convert('RGBA')).copy(); a[..., 3] = np.minimum(255, 105 + a[..., 3] * .6); Image.fromarray(a).save(f, quality=88, method=6, exact=True)
 if __name__ == '__main__':
-    J = dict(inkflag=(inkflag, .85, .84), inksoak=(inksoak, .8, .62), inkleaf=(inkleaf, .55, .90), limewash=(limewash, .8, .94)); A = sys.argv[1:] or [*J, 'plaster', 'stain', 'vellum', 'script', 'scrawl', 'tally', 'ink']
+    J = dict(inkflag=(inkflag, .85, .84), inksoak=(inksoak, .8, .62), inkleaf=(inkleaf, .55, .90), limewash=(limewash, .8, .94)); A = sys.argv[1:] or [*J, 'plaster', 'stain', 'vellum', 'script', 'scrawl', 'tally', 'ink', 'letters', 'writskin', 'wool']
     for n in A:
-        if n in J: f, k, q = J[n]; c, h, *w = f(); out(n, np.clip(c, 0, 1), k, q, *w)
+        if n in J: f, k, q = J[n]; c, h, *w = f(); out(n, np.clip(c, 0, 1), k, q, *w); n == 'inksoak' and shallow(n)
         else: a = np.clip(globals()[n](), 0, 1); Image.fromarray((a * 255).astype(np.uint8)).save(os.path.join(hides.OUT, n + '_c.webp'), quality=90, method=6); print(n, a.mean((0, 1)).round(3))

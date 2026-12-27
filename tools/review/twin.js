@@ -12,7 +12,7 @@ const a = Object.fromEntries(process.argv.slice(2).map((s) => [s.slice(0, s.inde
     const bad = await P.evaluate(() => window.FAILED); if (bad) note('FAILED ' + bad); else {
       await P.waitForFunction(() => APP.G.live, null, { timeout: 30000 }).catch(() => note('never live')); await P.evaluate(() => { APP.hold = true; });
       const r = await P.evaluate(([n]) => { const G = APP.G; for (let i = 0; i < n; i++) { APP.steer(); G.update(1 / 30); if (!G.build) break; G.stage.age(1 / 30); } G.stage.render(0); return { gpu: !!G.stage.gpu, why: APP.gpu.why, calls: G.stage.R.info.render.calls ?? G.stage.R.info.render.drawCalls }; }, [Math.round(+(a.secs || 8) * 30)]).catch((e) => ({ threw: String(e).slice(0, 300) }));
-      await new Promise((r) => setTimeout(r, +(a.wait || 600))); await P.evaluate(() => APP.G.stage.render(0)).catch(() => {}); await new Promise((r) => setTimeout(r, 200));
+      await P.evaluate(() => { APP.hold = false; }); await new Promise((r) => setTimeout(r, +(a.wait || 500))); await P.evaluate(() => { APP.hold = true; }); await new Promise((r) => setTimeout(r, 150));      // a few real frames: three's WebGPU moves skeletons on once for each frame of its own, not for each picture asked of it
       const file = path.join(OUT, `twin_${a.class || 'paladin'}${a.tag ? '_' + a.tag : ''}_${gpu}.png`); await P.screenshot({ path: file }); console.log(gpu, JSON.stringify(r), file);
     }
     for (const [s, n] of said) console.log(`  ${n} x ${s}`); await o.close();

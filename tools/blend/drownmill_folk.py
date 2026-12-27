@@ -81,7 +81,7 @@ def mill_sackman():
 @make
 def mill_flathand():
     """The miller's hand. His arm went in between the stones on a Tuesday, as far as the elbow; it came out on the other side, wider, thinner and longer, and he was told to go on working."""
-    T = body('mill_flathand', 103, 1.98, sat=.72, light=1.02, blood=.75, land=('flour', .20)); at = T.at = joints(1.98, 1.16, 1.04, .98, .46, .10); g = T.g; k = at['neck'][1] / 1.56
+    T = body('mill_flathand', 103, 1.98, sat=.72, light=1.02, blood=.75, land=('flour', .20, dryfeet=1)); at = T.at = joints(1.98, 1.16, 1.04, .98, .46, .10); g = T.g; k = at['neck'][1] / 1.56
     q = man(T, at, wide=1.16, deep=1.06, gaunt=.40, bulk=1.16, tris=5600, stuff='flesh', head=dict(mouth=.20, nose=1.35, eyes=.9, gaunt=.30, brow=1.35, jaw=1.22, long=.94, ears=(1.2, .2)), hands=dict(L=dict(curl=.55, splay=.12, thick=1.2, claw=.1), R=None), feet=None, seed=12); P = lambda x, y, z: np.asarray(q(x, y, z), float)
     E, Hd = at['foreR'], at['handR']; d = unit(Hd - E); side = unit(np.cross(d, [0, 0, 1.])); n_ = np.cross(side, d); L = 1.42; nu, nv = 14, 34; V, N, U, S_ = [], [], [], []                # along d from the elbow; wide fore and aft (n_), thin from side to side
     wide = lambda t: np.interp(t, [0, .10, .25, .45, .65, .78, .86, 1.], [.062, .085, .150, .180, .165, .175, .185, .17])
@@ -142,7 +142,7 @@ def mill_sieve():
 @make
 def mill_sluicer():
     """The keeper of the sluice. When the river stopped he shut it and stood behind it to wait, and it is hanging from his neck still. Something has gathered on his side."""
-    T = body('mill_sluicer', 105, 2.16, sat=.60, light=.98, blood=.45, hue=((.90, .98, 1.12), .35), land=('flour', .13)); at = T.at = joints(2.10, 1.10, 1.06, 1.02, .50, .14, ahead=.06); g = T.g; k = at['neck'][1] / 1.56
+    T = body('mill_sluicer', 105, 2.16, sat=.60, light=.98, blood=.45, hue=((.90, .98, 1.12, dryfeet=1), .35), land=('flour', .13)); at = T.at = joints(2.10, 1.10, 1.06, 1.02, .50, .14, ahead=.06); g = T.g; k = at['neck'][1] / 1.56
     q = man(T, at, wide=1.08, gaunt=.72, bulk=1.06, tris=5600, stuff='pallor', head=dict(mouth=.85, nose=.5, eyes=.45, gaunt=.85, jaw=1.12, brow=1.2, ears=(.6, 1)), hands=dict(curl=.60, splay=.14, thick=1.12, claw=.2), feet=None, seed=31); P = lambda x, y, z: np.asarray(q(x, y, z), float)
     v, f = garb(T, at, 'hide', trunk=(.014, .040, .050), legs=(.125, .100, .094), wide=1.10, deep=1.06, seed=9, folds=.012, tris=3600); tuck(T, q, [(v, f)], .85, 1.40); [shoe(T, at, s, k=1.18, tall=.12, seed=5 + (s == 'L')) for s in 'LR']                          # waders up to the ribs
     # the board, from the chin to the shins; it hangs clear of him so that he can walk

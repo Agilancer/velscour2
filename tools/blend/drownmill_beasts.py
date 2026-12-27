@@ -22,19 +22,19 @@ def mill_eel():
     for s, q in ((1, 'L'), (-1, 'R')): b('arm' + q, (s * .125, .60, .66), 'chest'); b('fore' + q, (s * .300, .42, .80), 'arm' + q); b('hand' + q, (s * .335, .21, 1.02), 'fore' + q, (s * .34, .14, 1.16))
     T.at, T.kin, T.tips, T.rig = at, kin, tips, 'eel'
     # one long muscle: dark above, pale below, and thick where he is in it
-    P = [tips['tail8']] + [at[f'tail{i}'] for i in range(8, 0, -1)] + [at['hips'], at['spine'], at['spine'] * .45 + at['chest'] * .55 + [0, -.02, .02], at['chest'] + [0, .04, 0], at['neck'], at['head'] + [0, -.02, -.01], at['head'] + [0, .015, .10]]; R = [.012, .050, .074, .092, .108, .122, .134, .144, .151, .158, .168, .176, .170, .128, .112, .095]
+    P = [tips['tail8']] + [at[f'tail{i}'] for i in range(8, 0, -1)] + [at['spine'], at['spine'] * .45 + at['chest'] * .55 + [0, -.02, .02], at['chest'] + [0, .04, 0], at['neck'], at['head'] + [0, -.02, -.01], at['head'] + [0, .015, .10]]; R = [.012, .050, .074, .092, .108, .122, .150, .190, .176, .164, .176, .168, .130, .112, .095]
     c = spline(P, 4); u = np.linspace(0, 1, len(c)); rr = np.interp(u, np.linspace(0, 1, len(R)), R); back = np.clip((c[:, 1] - .3) / .3, 0, 1); body = tube(c, rr, 18, flat=1.0); V, F, U = body; n = 18
-    k = np.repeat(np.arange(len(V) // n), n)[:len(V)] if len(V) >= n else np.zeros(len(V), int); k = np.minimum(k, len(c) - 1); d = np.gradient(c, axis=0)[k]; d /= np.linalg.norm(d, axis=1)[:, None]; o = V - c[k]; upv = np.where(back[k][:, None] > .5, [[0, .25, -1.]], [[0, 1., 0]]); upv = upv - (upv * d).sum(1)[:, None] * d; upv /= np.linalg.norm(upv, axis=1)[:, None] + 1e-9; ln = np.linalg.norm(o, axis=1) + 1e-9; top = (o * upv).sum(1) / ln
+    k = np.minimum(np.arange(len(V)) // (n + 1), len(c) - 1); k[-2] = 0; d = np.gradient(c, axis=0)[k]; d /= np.linalg.norm(d, axis=1)[:, None]; o = V - c[k]; upv = V3(0, 1, 0) * (1 - back[k])[:, None] + V3(0, .25, -1) * back[k][:, None]; upv = upv - (upv * d).sum(1)[:, None] * d; upv /= np.linalg.norm(upv, axis=1)[:, None] + 1e-9; ln = np.linalg.norm(o, axis=1) + 1e-9; top = (o * upv).sum(1) / ln
     V = c[k] + o * (1 + .10 * np.clip(top, 0, 1) ** 3 - .05 * np.clip(-top, 0, 1) + .035 * nz(V, 6, 3))[:, None]; T.add((V, F, U), 'eelskin', bone='*')
     for i in range(3, len(c) - 5, 1):                                      # the belly, and the line along the side where the two colours meet
-        dd = unit(c[min(i + 1, len(c) - 1)] - c[i - 1]); uu = V3(0, .25, -1) if back[i] > .5 else V3(0, 1, 0); uu = unit(uu - dd * (uu @ dd)); T.spot(c[i] - uu * rr[i] * .98, rr[i] * .82, (.36, .37, .34), .85, .34)
+        dd = unit(c[min(i + 1, len(c) - 1)] - c[i - 1]); uu = V3(0, 1, 0) * (1 - back[i]) + V3(0, .25, -1) * back[i]; uu = unit(uu - dd * (uu @ dd)); T.spot(c[i] - uu * rr[i] * .98, rr[i] * .82, (.36, .37, .34), .85, .34)
     # a fin from the shoulders to the point of the tail, that dogs have been at
     m = len(c); I = np.arange(1, m - 7); fv, ff, fu, kp = [], [], [], []
     for a, i in enumerate(I):
-        dd = unit(c[i + 1] - c[i - 1]); uu = V3(0, .25, -1) if back[i] > .5 else V3(0, 1, 0); uu = unit(uu - dd * (uu @ dd)); h = .115 * sst(0, .12, a / len(I)) * sst(1, .80, a / len(I)) + .02; h *= .75 + .35 * math.sin(a * 1.9) * (a % 3 > 0)
+        dd = unit(c[i + 1] - c[i - 1]); uu = V3(0, 1, 0) * (1 - back[i]) + V3(0, .25, -1) * back[i]; uu = unit(uu - dd * (uu @ dd)); h = .115 * sst(0, .12, a / len(I)) * sst(1, .80, a / len(I)) + .02; h *= .75 + .35 * math.sin(a * 1.9) * (a % 3 > 0)
         for j in range(3): fv.append(c[i] + uu * (rr[i] * .98 + h * j / 2) + V3(1, 0, 0) * .018 * math.sin(a * .8) * j); fu.append((a * .06, j * .05))
     T.add((np.array(fv), grid(None, 2, len(I) - 1), np.array(fu)), 'slime', bone='*'); fv2 = np.array(fv) + [.004, 0, 0]; T.add((fv2, grid(None, 2, len(I) - 1)[:, ::-1], np.array(fu)), 'slime', bone='*')
-    for i in range(6, m - 10, 2): dd = unit(c[i + 1] - c[i - 1]); uu = V3(0, .25, -1) if back[i] > .5 else V3(0, 1, 0); uu = unit(uu - dd * (uu @ dd)); T.add(tube([c[i] + uu * rr[i] * .95, c[i] + uu * (rr[i] + .105) - dd * .03], [.008, .003], 4), 'bone', bone='*')
+    for i in range(6, m - 10, 2): dd = unit(c[i + 1] - c[i - 1]); uu = V3(0, 1, 0) * (1 - back[i]) + V3(0, .25, -1) * back[i]; uu = unit(uu - dd * (uu @ dd)); T.add(tube([c[i] + uu * rr[i] * .95, c[i] + uu * (rr[i] + .105) - dd * .03], [.008, .003], 4), 'bone', bone='*')
     # its head: flat, blunt, the eyes far forward; under it the lower jaw of a man, with everything in it
     h = at['head']; skull = lambda x, y, z: h + V3(x, y + z * .20, z)
     m1, f1 = meld([lump((.105, .080, .13), g, skull(0, .020, .03), .03, 3), lump((.088, .052, .13), g, skull(0, .030, .16), .03, 3), lump((.055, .034, .07), g, skull(0, .030, .27), .03, 2), lump((.040, .040, .06), g, skull(.075, .058, .13), .02, 2), lump((.040, .040, .06), g, skull(-.075, .058, .13), .02, 2), lump((.085, .10, .10), g, h + [0, -.06, -.04], .03, 3)], .013, 3, 1300, lambda V, N: .004 * nz(V, 14, 4), lambda V, N: .003 * nz(V, 60, 5)); T.add(m1, 'eelskin', bone='head', fine=f1)
@@ -46,46 +46,47 @@ def mill_eel():
     for s in (-1, 1): [T.add(tube(spline([skull(s * .05, -.0, .28), skull(s * (.09 + .02 * i), -.05 - .03 * i, .32 + .01 * i), skull(s * (.10 + .03 * i), -.13 - .05 * i, .30)], 3), np.linspace(.008, .002, 7), 4), 'eelpale', bone='head') for i in range(2)]
     # the arms of the man it did not finish, to above the elbow
     for q, s in (('L', 1), ('R', -1)):
-        A, E, H = at['arm' + q], at['fore' + q], at['hand' + q]; d = E - A; A0 = A - unit(d) * .06
-        T.add(tube(spline([A0, A + d * .30, A + d * .62, E], 3), np.interp(np.linspace(0, 1, 10), [0, .2, .5, .85, 1], [.060, .062, .054, .044, .042]), 9), 'pallor', bone='arm' + q); d = H - E; T.add(tube(spline([E - d * .02, E + d * .28, E + d * .66, H], 3), np.interp(np.linspace(0, 1, 10), [0, .25, .6, 1], [.043, .048, .037, .026]), 9), 'pallor', bone='fore' + q); T.add(lump((.045, .043, .045), g, E, .06, 2), 'pallor', bone='fore' + q)
-        a0 = len(T.P); grasp(T, H + unit(d) * .035, unit(d) + V3(0, .30, .3), 1.45, 'pallor', up=(0, 1, .3));
-        for p in T.P[a0:]: p['bone'] = 'hand' + q
+        A, E, H = at['arm' + q], at['fore' + q], at['hand' + q]; d = E - A; A0 = A - unit(d) * .06; D = Clay(.0055); armof(D, {'arm' + q: A0, 'fore' + q: E, 'hand' + q: H - unit(H - E) * .03}, q, gaunt=.62, bulk=1.1, k=1.22); f = unit(V3(s * .12, 0, 1)); h_ = H + V3(0, -.012, 0); D.cap(H - unit(H - E) * .03, h_ + f * .02, .025, .023, .02); N = hand(D, {'fore' + q: h_ - f * .2 + [0, .055, 0], 'hand' + q: h_}, q, k=1.22, curl=.20, splay=.20, long=1.12)
+        v0, f0, n0 = D.skin(lambda V, N: .003 * nz(V, 16, 9) + .0016 * nz(V, 50, 4)); v, f_ = fewer(v0, f0, 1700, np.clip((.26 - v0[:, 1]) / .12, 0, 1) * .4); m_ = np.linalg.norm(v - E, axis=1); T.add((v, f_, None), 'pallor', bone='*', fine=(v0, n0)); nails(T, N, 'hand' + q, .012, k=1.2); d = H - E; livid_ = [(E, .07, (.16, .10, .13)), (H + f * .10, .07, (.10, .08, .10)), (A0 + (E - A0) * .4, .06, (.20, .09, .10))]; [T.spot(p_, r_, c_, .7, .5) for p_, r_, c_ in livid_]
         for i in range(7): e = i / 7 * TAU; o = np.cross(unit(E - A), [0, 0, 1.]); o2 = np.cross(unit(E - A), o); T.add(tube([A0 + (o * math.cos(e) + o2 * math.sin(e)) * .075, A + unit(E - A) * .035 + (o * math.cos(e) + o2 * math.sin(e)) * .066, A + unit(E - A) * (.075 + .02 * (i % 3)) + (o * math.cos(e) + o2 * math.sin(e)) * .057], [.028, .022, .004], 5, flat=.5), 'eelskin', bone='arm' + q)
         T.spot(A, .075, (.20, .03, .03), .8, .35); T.spot(H + unit(d) * .12, .07, (.10, .08, .10), .7, .5); T.spot(H, .06, (.05, .05, .055), .6, .4, H + unit(d) * .1)
-    for i in range(5): j = 8 + i * 7; T.add(lump((.045, .030, .060), g, c[j] + V3(g.choice([-1, 1]) * rr[j] * .8, rr[j] * .45, 0), .25, 2), 'pallor', bone='*')            # what shows through the skin
+    for i in range(4): j = 22 + i * 3; T.spot(c[j] + V3(g.choice([-1, 1]) * rr[j] * .8, rr[j] * .3, 0), .10, (.20, .19, .17), .6, .5)            # somebody whole is in there still
     P = [at['chest'] + V3(0, .02, .17), at['chest'] + V3(0, -.12, .16), at['spine'] + V3(0, .06, .22)]; T.spot(P[0], .06, (.20, .02, .018), .7, .35, P[2]); T.r['points'] = {'mouth': ('head', (h + V3(0, .02, .26)).tolist())}; return T
 
 
 @make
 def mill_loaf():
-    """The Sunday batch: four from the lower village, risen together, put in together. It was still early when somebody opened the oven door to look."""
-    T = Thing('mill_loaf', 112, body=1, sat=.86, light=1.0, blood=.45, height=1.36, S=1024, out=1024, two=0, land=('flour', .26)); g = T.g
-    T.at, T.kin, T.tips = at, kin, tips = four([(.66, -.42), (.68, -.20), (.70, .04), (.70, .28), (.78, .48), (.82, .60), (.84, .72)], (.80, .96), [(.20, .70, .34), (.52, .66, .46), (.86, .56, .58), (.92, .15, .72), (.94, .055, .80), (.96, .02, .92)], [(.48, .62, -.44), (.82, .50, -.58), (.88, .14, -.72), (.90, .05, -.66), (.92, .02, -.52)], [(0, .56, -.66), (0, .52, -.80), (0, .50, -.90)], ((0, .72, .74), (0, .62, .92))); T.rig = 'quad'
-    # the crust, with three of them in it. One does not see at first that they are faces
-    nu, nv = 76, 34; t = np.linspace(-1, 1, nu + 1); b = np.sign(t) * np.abs(t) ** 1.25 * math.pi; a = np.tile(b, nv + 1); h = np.repeat(np.linspace(0, 1, nv + 1), nu + 1); RX, RZ, Y0, H = .66, .86, .34, .92
-    prof = np.interp(h, [0, .04, .12, .26, .45, .62, .78, .90, 1.], [.30, .66, .90, 1.02, 1.0, .88, .66, .40, .0]); y = np.interp(h, [0, .04, .12, .26, .45, .62, .78, .90, 1.], [.02, -.02, .03, .20, .46, .70, .88, .97, 1.]) * H
-    lob = 1 + .10 * np.cos(a * 2) * sst(.1, .5, h) - .10 * np.exp(-((np.abs(np.sin(a * 2 + .6))) / .16) ** 2) * sst(1, .6, h) * sst(.02, .2, h) + .05 * nz(np.column_stack([np.sin(a) * 2, h * 3, np.cos(a) * 2]), 1.6, 7)
-    X = a * .74; Yh = y; D = lambda x, yy, w, l, o, tl=0.: o * np.exp(-((((X - x) * math.cos(tl) + (Yh - yy) * math.sin(tl)) / w) ** 2 + (((Yh - yy) * math.cos(tl) - (X - x) * math.sin(tl)) / l) ** 2) ** 1.5)
-    push = np.zeros(len(a)); mouths, eyes = [], []
-    for ang, yy, k, tl in ((.10, .52, 1.25, .12), (1.20, .60, 1.05, -.45), (-1.02, .64, 1.0, .5), (2.6, .55, 1.0, .2)):
-        x = ang * .74; q = lambda dx, dy: (x + (dx * math.cos(tl) - dy * math.sin(tl)) * k, yy + (dx * math.sin(tl) + dy * math.cos(tl)) * k)
-        f = D(x, yy, .135 * k, .185 * k, .125, tl); 
-        for dx, dy, w, l, o in ((0, .095, .100, .030, .040), (0, .010, .024, .052, .055), (-.058, .045, .032, .027, -.075), (.058, .045, .032, .027, -.075), (0, -.100, .048, .062, -.125), (0, -.180, .060, .030, .030), (-.088, -.02, .030, .050, .022), (.088, -.02, .030, .050, .022)): X_, Y_ = q(dx, dy); f = f + D(X_, Y_, w * k, l * k, o, tl)
-        push += f; mouths.append(q(0, -.10)); eyes += [q(-.058, .045), q(.058, .045)]
-    slash = sum(-.055 * np.exp(-(((a - s0) + (h - .8) * .9) / .10) ** 2) * sst(.62, .72, h) * sst(.99, .90, h) for s0 in (-2.0, -.35, .75, 2.0)); r_ = prof * lob; V = np.column_stack([np.sin(a) * (RX * r_ + push * prof ** .3 + slash), Y0 + y + push * .15, np.cos(a) * (RZ * r_ + push * prof ** .3 + slash) + .02]); V[nu::nu + 1] = V[0::nu + 1]; F = grid(None, nu, nv); T.add((V, F, np.column_stack([X, y])), 'crust', bone='*')
-    find = lambda x, yy: V[np.argmin((X - x) ** 2 + (Yh - yy) ** 2)]
-    for x, yy in mouths: p = find(x, yy); T.spot(p, .070, (.13, .016, .014), 1., .3); T.spot(p - [0, .06, 0], .055, (.20, .03, .02), .8, .35, p - [0, .22, 0]); o = unit(p * [1, 0, 1]); s = np.cross([0, 1, 0], o); [T.add(put(lump((.011, .016, .009), g, sub=1), p + o * .055 + s * dx + [0, .052 - .4 * abs(dx), 0], (0, math.degrees(math.atan2(o[0], o[2])), g.uniform(-12, 12))), 'tooth', bone='*') for dx in np.linspace(-.036, .036, 5)]
-    for i, (x, yy) in enumerate(eyes): p = find(x, yy); o = unit(p * [1, 0, 1]); T.spot(p, .036, (.10, .03, .02), .95, .4); T.add(lump((.021, .021, .021), g, p + o * .006, .02, 2), 'eelpale' if i % 3 else 'bile', bone='*')
-    for i, s0 in enumerate((-2.0, -.35, .75, 2.0)):                        # where he scored it, and it opened
-        pts = [V[np.argmin((a - (s0 - (hh - .8) * .9)) ** 2 * .3 + (h - hh) ** 2)] + [0, .004, 0] for hh in np.linspace(.66, .95, 6)]; T.add(tube(spline(pts, 2), np.interp(np.linspace(0, 1, 11), [0, .3, .7, 1], [.012, .042, .042, .012]), 7, flat=.5), 'crumb', bone='*'); T.spot(pts[2], .035, (.26, .05, .03), .6, .5, pts[4])
-    for i in range(12): e = i / 12 * TAU; T.spot((math.sin(e) * .50, .36, math.cos(e) * .66), .20, (.40, .35, .26), .75, .6)                       # not done underneath
-    for i in range(5): e = g.uniform(0, TAU); T.spot((math.sin(e) * .4, 1.18, math.cos(e) * .5), g.uniform(.10, .18), (.045, .028, .018), .75, .6)      # too done above
+    """The Sunday batch: four from the lower village, risen together, put in together. Somebody has already had a slice. It was still early when somebody else opened the oven door to look."""
+    T = Thing('mill_loaf', 112, body=1, sat=.86, light=1.0, blood=.45, height=1.50, S=1024, out=1024, two=0, land=('flour', .22)); g = T.g
+    T.at, T.kin, T.tips = at, kin, tips = four([(.66, -.42), (.68, -.20), (.70, .04), (.70, .28), (.80, .48), (.86, .60), (.90, .72)], (.86, .96), [(.20, .70, .34), (.50, .70, .48), (.86, .58, .60), (.93, .16, .76), (.95, .060, .82), (.98, .02, .98)], [(.44, .64, -.40), (.80, .52, -.54), (.90, .15, -.70), (.93, .055, -.70), (.98, .02, -.56)], [(0, .56, -.66), (0, .52, -.80), (0, .50, -.90)], ((0, .72, .74), (0, .62, .92))); T.rig = 'quad'
+    # what was in the tin, and what came over the edge of it; every one of them has risen into a bun of his own
+    C = Clay(.0085); C.egg((0, .60, .0), (.55, .28, .66), None, .05); C.egg((0, .68, .01), (.57, .20, .69), None, .05); C.egg((0, .80, .02), (.62, .22, .74), None, .035)
+    look = lambda yaw, pitch, roll=0: turn((pitch, yaw, roll)).T; heads = [((0, .93, .50), look(4, 16, 8), 2.30, .9), ((.42, .95, .02), look(66, 4, -16), 2.0, .55), ((-.41, .96, .08), look(-62, 0, 14), 2.05, 1.2)]; P = []
+    for c, R, k, m in heads: c = np.array(c); f = R[2]; C.egg(c - f * .16, (.34, .29, .34), None, .05); P.append((face(C, c + f * .085, k, R, mouth=m, gaunt=.8, ears=(0, 0), nose=.8, brow=1.2), k, m, R))
+    C.egg((.06, 1.00, -.34), (.38, .26, .34), None, .05); C.egg((0, 1.06, .10), (.30, .20, .30), None, .06)
+    for a, b in (((.02, 1.24, .30), (-.02, 1.27, -.26)), ((.30, 1.15, -.26), (-.24, 1.20, -.18))): C.path([a, (np.array(a) + b) / 2 + [0, .03, 0], b], [.018, .034, .018], .02, -1)                          # where he scored it
+    C.egg((0, .8, -3.52), (3, 3, 3), None, .006, -1)
+    V, F, n = C.skin(lambda V, N: .010 * nz(V, 5, 3) + .0045 * nz(V, 22, 5) + .002 * nz(V, 60, 6)); d = np.min([np.linalg.norm(V - p(0, -.02, .08), axis=1) / (.13 * k) for p, k, m, R in P], 0); v, f = fewer(V, F, 7600, np.clip(1.5 - d, 0, 1) * .55); cut = np.abs(np.linalg.norm(v - [0, .8, -3.52], axis=1) - 3) < .022; q = cut[f].all(1); T.add((v, f[~q], None), 'crust', bone='*', fine=(V, n)); T.add((v, f[q], None), 'crumb', bone='hips', fine=(V, n))
+    for p, k, m, R in P:
+        teeth(T, p, k, m, '*', 7, gone_=.15); o = m * .034
+        for s in (-1, 1): e = p(s * .030, -.003, .070); T.spot(e, .034, (.10, .035, .02), .95, .35); T.add(lump((.0128 * k,) * 3, g, p(s * .030, -.003, .0665), .02, 2), 'eelpale', bone='*'); T.add(lump((.0055 * k, .0055 * k, .003 * k), g, p(s * .029, -.004, .0795), .02, 1), 'pit', bone='*')
+        T.spot(p(0, -.062 - o * .5, .080), .060, (.12, .014, .012), 1., .3); T.spot(p(0, -.10 - o, .09), .06, (.22, .03, .02), .8, .3, p(.01, -.20, .06)); T.spot(p(0, .06, .07), .13, (.30, .15, .06), .6, .5); T.spot(p(0, -.03, .10), .05, (.34, .17, .08), .7, .45)
+    # the cut end: crumb, and what the crumb is made round
+    Z = lambda x, y, up=0.: V3(x, y, -.52 - up - .5 * (x * x + (y - .8) ** 2) / 3)
+    for x, y, r in ((-.17, .86, .15), (.18, .80, .13), (.02, .62, .10)): T.spot(Z(x, y), r * 1.15, (.22, .022, .018), .95, .30); m, f_ = meld([lump((r * .8, r * .7, .05), g, Z(x, y, -.02), .25, 2), lump((r * .4, r * .5, .05), g, Z(x + r * .5, y - r * .4, -.02), .3, 2)], .014, 2, 260, lambda V, N: .010 * nz(V, 26, 7)); T.add(m, 'raw', bone='hips', fine=f_); T.add(tube([Z(x - .02, y + .01, -.06), Z(x - .02, y + .01, .045)], [.034, .031], 9), 'bone', bone='hips'); T.spot(Z(x - .02, y + .01, .05), .017, (.12, .02, .015), 1., .4)
+    T.spot(Z(-.12, .70), .05, (.20, .02, .015), .9, .3, Z(-.14, .42)); T.spot(Z(.16, .66), .04, (.20, .02, .015), .9, .3, Z(.17, .40))
+    # and the knife is still in it, further along, where the next slice was going to be
+    b = V3(.10, 1.17, -.30); T.add(tube(spline([b + V3(.30, .16, .02), b + V3(.40, .205, .02), b + V3(.52, .25, .02), b + V3(.57, .262, .02)], 3), [.024, .021, .024, .023, .021, .024, .027, .026, .024, .010], 8, flat=.7), 'oak', bone='hips'); B = [b + V3(x, y, z) for x, y, z in ((.32, .185, .024), (.32, .145, .024), (-.46, -.16, .024), (-.46, -.10, .024), (.32, .185, .016), (.32, .135, .020), (-.46, -.17, .020), (-.46, -.10, .016))]; T.add((np.array(B), np.array([(0, 1, 2), (0, 2, 3), (4, 6, 5), (4, 7, 6), (0, 3, 7), (0, 7, 4), (1, 5, 6), (1, 6, 2)]), None), 'blade', bone='hips'); T.spot(b + [-.1, -.02, .02], .10, (.20, .02, .015), .85, .3)
     # how it goes: on what they could still get out
+    D = Clay(.0075); N = []
     for s, q in ((1, 'L'), (-1, 'R')):
-        for A, E, W_, K, T_, th in (('arm', 'fore', 'hand', 'paw', tips['paw' + q], 1.12), ('thigh', 'shin', 'hock', 'foot', tips['foot' + q], 1.06)):
-            pA, pE, pW, pK = (at[n + q] for n in (A, E, W_, K)); d = pE - pA; T.add(tube(spline([pA - unit(d) * .16, pA + d * .10, pA + d * .45, pA + d * .8, pE], 3), np.interp(np.linspace(0, 1, 13), [0, .2, .45, .8, 1], [.105, .098, .078, .058, .054]) * th, 10), 'dough', bone=A + q); d = pW - pE
-            T.add(tube(spline([pE - d * .03, pE + d * .28, pE + d * .66, pW], 3), np.interp(np.linspace(0, 1, 10), [0, .28, .65, 1], [.056, .064, .047, .033]) * th, 10), 'dough', bone=E + q); T.add(lump((.058 * th, .055 * th, .058 * th), g, pE, .07, 2), 'dough', bone=E + q); T.add(tube([pW - unit(d) * .02, pW * .5 + pK * .5 + [0, .012, 0], pK + [0, .012, 0]], [.034 * th, .038 * th, .036 * th], 8, flat=.8), 'dough', bone=W_ + q)
-            f = unit((T_ - pK) * [1, .4, 1]); a0 = len(T.P); grasp(T, pK + [0, .012, 0] + f * .012, f, 1.55 * th, 'dough')
-            for p in T.P[a0:]: p['bone'] = K + q
-            T.spot(pK, .10, (.30, .17, .08), .6, .6, T_); T.spot(pE, .055, (.42, .20, .10), .5, .5); T.spot(pA, .14, (.34, .17, .07), .75, .7); [T.add(tube([pA - unit(pE - pA) * .10 + turn((0, 0, e)) @ V3(0, .10, 0), pA + unit(pE - pA) * .06 + turn((0, 0, e)) @ V3(0, .085, 0)], [.036, .008], 5, flat=.6), 'crust', bone='*') for e in range(0, 360, 60)]
-    m = lump((.10, .06, .09), g, (0, .55, .80), .2, 2); T.add(m, 'dough', bone='*'); T.r['points'] = {'mouth': ('chest', [0., .86, .92])}; return T
+        for a_, e_, w_, k_, kk in (('arm', 'fore', 'hand', 'paw', 1.72), ('thigh', 'shin', 'hock', 'foot', 1.60)):
+            A, E, W_, K = (at[n_ + q] for n_ in (a_, e_, w_, k_)); tip = tips[k_ + q]; f = unit((tip - K) * [1, 0, 1]); armof(D, {'arm' + q: A - unit(E - A) * .14, 'fore' + q: E, 'hand' + q: W_}, q, gaunt=.35, bulk=1.15, k=kk); H = K - f * .035 + [0, .018, 0]; D.cap(W_, H, .036 * kk / 1.6, .034 * kk / 1.6, .03); N += [(k_ + q, hand(D, {'fore' + q: H - f * .2 + [0, .050, 0], 'hand' + q: H}, q, k=kk, curl=.12, splay=.22, thick=1.15))]
+            T.spot(H + f * .10, .13, (.30, .17, .08), .6, .6); T.spot(E, .08, (.36, .17, .09), .6, .5); T.spot(A, .17, (.34, .17, .07), .85, .7); T.spot(H + f * .17, .07, (.07, .045, .035), .7, .7)
+    v0, f0, n0 = D.skin(lambda V, N: .004 * nz(V, 14, 9) + .002 * nz(V, 46, 4)) if 0 else (None, None, None)
+    import copy
+    for q in range(4):                                                      # skin() keeps the largest piece only, so every arm is made by itself
+        L = len(D.L) // 4; E = copy.copy(D); E.L = D.L[q * L:(q + 1) * L]; v0, f0, n0 = E.skin(lambda V, N: .004 * nz(V, 14, 9 + q) + .002 * nz(V, 46, 4)); low = np.clip((.25 - v0[:, 1]) / .2, 0, 1); v, f = fewer(v0, f0, 1700, low * .4); b_, l_ = N[q]; T.add((v, f, None), 'dough', bone='*', fine=(v0, n0)); nails(T, l_, b_, .012, k=1.7)
+    for i in range(12): e = i / 12 * TAU; T.spot((math.sin(e) * .42, .42, math.cos(e) * .52), .22, (.44, .38, .28), .75, .6)
+    for i in range(6): e = g.uniform(0, TAU); T.spot((math.sin(e) * .4, 1.2, math.cos(e) * .5), g.uniform(.12, .20), (.050, .030, .018), .75, .6)
+    T.r['points'] = {'mouth': ('chest', [0., .86, .98])}; return T

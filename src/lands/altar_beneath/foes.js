@@ -12,6 +12,6 @@ export const MEAT = {
   shut_cantor: foe('Shut-Mouthed Cantor', 66, 10, .46, 2.1, 24, 'altarhush', { keeps: 6.5 }, [strike('psalm', 2.5, 11, 6.5, 'altarpsalm', { n: 4, r: 1.15, prop: 'v_altar_fang' }), blow('atk', 2, 90, 1.6)]),
   stitched_deacon: foe('Deacon of Three', 226, 23, .74, 1.8, 48, 'altarthree', { heavy: 1.5, blood: 1.8 }, [strike('litany', 0, 4.8, 7, 'altarlitany', { r: 5.2 }), blow('atk', 3.2, 130, 2.2, { knock: 5 }), blow('atk2', 3.4, 80, 2.5, { knock: 3, bleed: true })]),
   // ---- it has never moved from where it stands, and it has never had to
-  meat_altar: foe('The Altar Beneath the Meat', 4700, 33, 2.4, 0, 980, 'altarlord', { title: 'It was fed. Now it is hungry.', boss: 1, heavy: 99, blood: 3, tall: 1, rooted: 1 }, [
+  meat_altar: foe('The Altar Beneath the Meat', 4000, 30, 2.4, 0, 980, 'altarlord', { title: 'It was fed. Now it is hungry.', boss: 1, heavy: 99, blood: 3, tall: 1, rooted: 1 }, [
     strike('heart', 0, 24, 15, 'altarheart', { n: 3 }, { below: .33 }), strike('gaze', 4, 24, 12, 'altargaze', { l: 24, arc: 104, w: .95, sec: 2.7 }, { below: .66 }), strike('tide', 5, 24, 13, 'altartide', { n: 5 }), strike('reach', 4, 24, 9, 'altarreach', { rows: 3 }), strike('tongue', 3.2, 10, 6, 'altartongue', { l: 9.5, w: 1.1 }), strike('bite', 0, 6.6, 4.4, 'altarbite', { r: 7.2, arc: 116 })]),
 };

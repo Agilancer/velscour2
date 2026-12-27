@@ -227,7 +227,7 @@ def creature(name, d, r):
         if q in 'LR' and b[:-1] in ('clav', 'arm', 'fore', 'hand', 'paw'): return 'arm' + q
         if q in 'LR' and b[:-1] in ('thigh', 'shin', 'hock', 'foot'): return 'leg' + q
         return 'head' if b[:3] in ('hea', 'jaw', 'ear') or b == 'neck2' else 'torso'
-    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, int(q.get('S', S))); T = {k: (im, min(w, q.get('web', 99))) for k, (im, w) in T.items()}; F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
+    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, {'chest': at[bn[0]], **at}, s, sh, q, int(q.get('S', S))); T = {k: (im, min(w, q.get('web', 99))) for k, (im, w) in T.items()}; F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
     I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 
@@ -243,7 +243,7 @@ if __name__ == '__main__':
     else:
         from concurrent.futures import ProcessPoolExecutor, as_completed
         with ProcessPoolExecutor(min(J, len(L))) as ex:
-            for q in as_completed({ex.submit(job, f, out): f for f in L}): print(q.result() if not q.exception() else ('BROKE', repr(q.exception())[:400]), flush=True)
+            for q in as_completed(D := {ex.submit(job, f, out): f for f in L}): print(q.result() if not q.exception() else ('BROKE', os.path.basename(D[q]), repr(q.exception())[:400]), flush=True)
     if out is None:                                                       # which way up its relief is, at once: a model that is only looked at after a second command has been forgotten is lit inside out, patch by patch
         import subprocess, tempfile, time, zlib
         lock = os.path.join(tempfile.gettempdir(), 'relief_%08x' % zlib.crc32(ROOT.encode())); t0 = time.time()

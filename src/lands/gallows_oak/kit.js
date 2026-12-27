@@ -33,6 +33,6 @@ export const oak = kit({
     reach: ['grove', { of: 'v_oak_root', end: 'v_oak_root', low: 'v_oak_weed', many: 4, also: ropes([2.2, 1.8], [-2.8, -1.2], [-.6, 3.6]) }],
     avenue: ['avenue', { of: GIBBETS, tall: true, end: 'v_oak_boots', floor: 'inlay', also: ropes([0, -1.5], [1.2, 3.4]) }],
   },
-  packs: 'v_oak_neck 3-4; v_oak_neck 2-3 + v_oak_foot 1-2; v_oak_sack 3-5; v_oak_drawn 1-2 + v_oak_neck 2; v_oak_cage 1 + v_oak_neck 2-3; v_oak_foot 2-4; v_oak_sack 3-4 + v_oak_drawn 1; v_oak_cage 1-2 + v_oak_foot 2; v_oak_drawn 2-3',
+  packs: 'v_oak_neck 3-4; v_oak_neck 2-3 + v_oak_foot 1-2; v_oak_sack 3-4; v_oak_drawn 1-2 + v_oak_neck 2; v_oak_cage 1 + v_oak_neck 2-3; v_oak_foot 2-3; v_oak_sack 2-3 + v_oak_drawn 1; v_oak_cage 1 + v_oak_foot 1-2; v_oak_drawn 2',
   more: { throne: THRONE, tops: [4.9, 7.2], stair: 'v_oak_stair', heights: { stairs: 'rough', stone: 'oak_a', ledge: 'rock', climb: .96, most: 2, stage: .3, swell: .9, ramp: .22 } },
 });

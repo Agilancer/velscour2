@@ -36,12 +36,12 @@ export const DEEDS = acts({
   oak_bough: { shape: 'beam', of: 'wood', l: 12, w: .75, sweep: 118, dur: 2.0, tell: 1.4, dmg: 1.35, knock: 11, quake: .3, range: [0, 26], rest: 9, clip: 'sweep' },                                 // the lowest bough, over the whole hilltop, once
 });
 export const FOES = foes({
-  v_oak_neck: { name: 'Hanged by the Neck', role: 'grunt', acts: ['oak_noose'], voice: 'oak_neck', hits: ['atk', 'atk2'] },
-  v_oak_foot: { name: 'Hanged by the Heel', role: 'runner', acts: ['oak_swing'], voice: 'oak_foot', life: 1.15, r: .5, blood: 1.6, pace: .92 },
-  v_oak_cage: { name: 'Hanged in Irons', role: 'heavy', acts: ['oak_irons'], voice: 'oak_cage', r: .68, pace: .95, blood: .6, life: .85, blow: .85 },
-  v_oak_sack: { name: 'Drowned in a Sack', role: 'swarm', acts: ['oak_pond'], voice: 'oak_sack', r: .48, pace: .62, life: 1.35, blood: 1 },
-  v_oak_drawn: { name: 'Drawn, and Laughing', role: 'caster', acts: ['oak_laugh'], voice: 'oak_drawn', r: .62, life: 1.15, blow: .85, blood: 1.4 },
-  v_oak_lord: { name: 'The Gallows Oak', title: 'Four hundred ropes, and no empty ones', role: 'guardian', acts: ['oak_reach', 'oak_lift', 'oak_shed', 'oak_bough'], stages: [0, 0, 1, 2], hits: ['atk'], speed: 0, rooted: 1, heavy: 99, tall: 1, r: 1.75, glow: ['fire', .3], voice: 'oak_lord', stands: 45 },
+  v_oak_neck: { name: 'Hanged by the Neck', role: 'grunt', acts: ['oak_noose'], voice: 'oak_neck', blow: .80, hits: ['atk', 'atk2'] },
+  v_oak_foot: { name: 'Hanged by the Heel', role: 'runner', acts: ['oak_swing'], voice: 'oak_foot', life: 1.05, blow: .78, r: .5, blood: 1.6, pace: .92 },
+  v_oak_cage: { name: 'Hanged in Irons', role: 'heavy', acts: ['oak_irons'], voice: 'oak_cage', r: .68, pace: .95, blood: .6, life: .85, blow: .76 },
+  v_oak_sack: { name: 'Drowned in a Sack', role: 'swarm', acts: ['oak_pond'], voice: 'oak_sack', r: .48, pace: .62, life: 1.2, blow: .85, blood: 1 },
+  v_oak_drawn: { name: 'Drawn, and Laughing', role: 'caster', acts: ['oak_laugh'], voice: 'oak_drawn', r: .62, life: 1.1, blow: .76, blood: 1.4 },
+  v_oak_lord: { name: 'The Gallows Oak', title: 'Four hundred ropes, and no empty ones', role: 'guardian', acts: ['oak_reach', 'oak_lift', 'oak_shed', 'oak_bough'], stages: [0, 0, 1, 2], hits: ['atk'], speed: 0, rooted: 1, heavy: 99, tall: 1, r: 1.75, glow: ['fire', .3], voice: 'oak_lord', stands: 34 },
 }, DEEDS);
 for (const d of FOES.v_oak_lord.do) if (d.strike?.[0] === 'oak_lift') Object.assign(d, { range: [0, 26], cd: 13, clip: 'lift' }); else if (d.strike?.[0] === 'oak_shed') Object.assign(d, { range: [0, 26], cd: 10, clip: 'shed' });
 FOES.v_oak_lord.speed = 0;

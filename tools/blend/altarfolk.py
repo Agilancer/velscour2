@@ -149,3 +149,42 @@ def font_belly():
         X = [L(s * .455, -.03, -.12), L(s * .40, .06, -.22)] + [(lambda c_, n_: c_ + n_ * .020)(*sk(p)) for p in (at['chest'] + V3(s * .20, -.10, .30), at['chest'] + V3(s * .19, .08, .26), at['chest'] + V3(s * .17, .24, .10), at['chest'] + V3(s * .15, .20, -.25), at['chest'] + V3(s * .07, -.02, -.30), at['spine'] + V3(-s * .06, .02, -.30))]; X = spline(X, 5); X[9:] = [(lambda c_, n_: c_ + n_ * .016)(*sk(p)) for p in X[9:]]; T.add(tube(X, .021, 6, shape=lambda a, i: 1 + .16 * math.cos(2 * a + i * 1.9)), 'rope', bone='*')
     for p, r in ((L(.16, .03, .42), .075), (L(-.10, .03, .44), .06), (L(.02, .02, .45), .05)): T.spot(p, r, (.300, .295, .070), .85, .22, p + V3(0, -.42, -.10))
     T.spot(L(0, 0, -.3), .22, (.190, .100, .075), .45, .6); return T
+
+
+def flute(T, P, R, stuff='oldbone', bone=None, n=9, deep=.09, wall=.007, W=None):
+    """A pipe one can look into from above: out, over the edge, and down again. P, R: along it, from below."""
+    P = np.array(P, float); R = np.broadcast_to(np.asarray(R, float), (len(P),)).astype(float); D = np.gradient(P, axis=0); D /= np.linalg.norm(D, axis=1, keepdims=True); e = D[-1]
+    P = np.concatenate([P[:1] - D[:1] * .012, P, [P[-1] + e * wall * .7, P[-1], P[-1] - e * deep, P[-1] - e * deep]]); D = np.concatenate([D[:1], D, [e] * 4]); r = R[-1] - wall; R = np.r_[.002, R, R[-1] - wall * .45, r, r * .92, .002]; u = unit(np.cross(D[0], [.3, .2, 1.])); V, U, l = [], [], 0
+    for i in range(len(P)): u = unit(u - D[i] * (u @ D[i])); w = np.cross(D[i], u); l += 0 if i == 0 else np.linalg.norm(P[i] - P[i - 1]) + abs(R[i] - R[i - 1]); [(V.append(P[i] + (u * math.cos(a) + w * math.sin(a)) * R[i]), U.append((a * .03, l))) for a in np.linspace(0, TAU, n + 1)]
+    V, U = np.array(V), np.array(U); m = (len(P) - 3) * (n + 1); w = lambda v: {} if W is None else dict(W=W(v)); T.add((V[:m], grid(None, n, len(P) - 4), U[:m]), stuff, bone=bone, **w(V[:m])); T.add((V[m - n - 1:], grid(None, n, 3), None), 'pit', bone=bone, **w(V[m - n - 1:])); return V
+
+
+@make
+def shut_cantor():
+    """They sewed his mouth up. The psalm found another way out."""
+    T = Thing('shut_cantor', 304, body=1, sat=.50, light=1.06, blood=.13, height=1.96); g = T.g; at = T.at = joints(1.90, .92, 1.05, 1.0, .64, .10, 1.10, .04); k = at['neck'][1] / 1.56
+    q = man(T, at, .95, .95, .95, .80, tris=2500, stuff='ochre', head=dict(mouth=0, nose=.75, eyes=1, gaunt=1, ears=(1, 1), brow=1.2, jaw=.92, long=1.12, up=.062, ahead=.030), hands=dict(curl=.22, splay=.05, long=1.25, claw=.1), feet=None, claws=.006, seed=31); p, hk = q.p, q.head[1]; livid(T, at, k, (.150, .128, .115), .6)
+    i0 = len(T.P); v, f = robe(T, at, 'sable', (.030, .030, .044), (.072, .066, .098), 32, tris=(1500, 1700), long=.86, flare=1.95, torn=.32, front=(.02, .02, .05), bell=.10, folds=10)
+    [shoe(T, at, s, 'boots', tall=.10, r=.048, tris=360, seed=i + 3) for i, s in enumerate('LR')]; bv, bf = bare(T, v, f, i0); ask = on(bv, bf); skin = on(q.V, q.F)
+    # the mouth: a seam from cheek to cheek, drawn so tight that it has gone blue round the thread
+    M = [skin(p(x, y, .13))[0] for x, y in ((-.040, -.062), (-.020, -.0585), (0, -.057), (.020, -.0585), (.040, -.062))]; T.stitches(M, skin, 7, .030 * hk, .0034, 'head', 'black', .08); T.add(tube([m + V3(0, 0, .001) for m in M], .0034, 5), 'black', bone='head'); [T.spot(m, .026, (.120, .060, .058), .7, .5) for m in M]
+    [T.spot(skin(p(s * .033, .010, .12))[0], .021, (.105, .062, .056), .75, .5) for s in (-1, 1)]
+    # the throat: everything that could not get out has stayed there
+    o = at['neck'] + V3(0, .012, .072); limbs(T, sac=('neck', o - V3(0, 0, .05), o + V3(0, -.02, .08))); C = Clay(.0052); C.on('neck'); [C.egg(o + V3(*a), r, None, .03) for a, r in (((-.034, .004, .010), (.052, .062, .052)), ((.040, -.006, .008), (.056, .068, .054)), ((.004, -.034, .020), (.048, .044, .042)), ((0, .010, -.040), (.070, .056, .050)))]
+    m = skinned(T, C, 'lip', 620, lambda V, N: .0022 * nz(V, 22, 4) - .0040 * np.abs(nz(V * [1, .45, 1], 15, 6)) ** 1.5, bone='sac'); G_ = on(*m[:2])
+    for x in (-.060, -.040, -.018, .008, .030, .050, .066): L = [(lambda c_, n_: c_ + n_ * .0022)(*G_(o + V3(x + g.normal(0, .006), y, .12))) for y in np.linspace(.050, g.uniform(-.055, .0), 5)]; T.add(tube(spline(L, 2), [.0030, .0040, .0042, .0036, .0040, .0034, .0028, .0020, .0010], 4), 'lip', bone='sac')
+    # the pipes: his ribs have come out at the back and grown up over him, the long ones in the middle
+    X = {}; J = {}
+    for s in (-1, 1):
+        for i in range(6):
+            b0 = ask(q(s * (.040 + .023 * i), 1.315 - .016 * i, -.30))[0]; n_ = unit(V3(s * (.10 + .13 * i), .02, -1)); a = math.radians(4 + 7.5 * i + g.normal(0, 1.5)); t = math.radians(33 - 2 * i + g.normal(0, 2)); d = unit(V3(s * math.sin(a), math.cos(a) * math.cos(t), -math.cos(a) * math.sin(t))); L = (.80, .73, .63, .55, .45, .36)[i] * g.uniform(.95, 1.05); z = V3(s, 0, 0) * g.normal(0, .012)
+            X[s, i] = ([b0 - n_ * .05, b0 + n_ * .030, b0 + n_ * .065 + d * .045, b0 + n_ * .080 + d * L * .35 + z, b0 + n_ * .082 + d * L * .72 - z, b0 + n_ * .076 + d * L], d, b0, n_, L); J.setdefault((s, i > 2), []).append(b0 + n_ * .03)
+    N_ = {(1, False): 'pipa', (-1, False): 'pipb', (1, True): 'pipc', (-1, True): 'pipd'}; limbs(T, **{N_[e]: ('chest', np.mean(J[e], 0), np.mean(J[e], 0) + V3(0, .4, -.25)) for e in J})
+    for (s, i), (P, d, b0, n_, L) in X.items():
+        b = N_[s, i > 2]; Q_ = spline(P, 3); u = np.linspace(0, 1, len(Q_)); R = (.017 + .013 * np.clip(u * 1.6 - .2, 0, 1) + .0035 * np.exp(-((u - .30) / .05) ** 2) + .003 * np.sin(u * 17 + i * 2) * u + .008 * np.clip(u * 8 - 7, 0, 1) ** 2) * (1.14 - .05 * i); flute(T, Q_, R, 'oldbone', b, 8, .10)
+        c = Q_[7]; z = unit(np.cross(d, V3(1, 0, 0))); z = z if z[2] < 0 else -z; T.spot(c + z * .030, .0135, (.035, .024, .020), 1., .9); T.add(tube([c + z * .020 + V3(-.018, .020, 0), c + z * .037 + V3(0, .024, 0), c + z * .020 + V3(.018, .020, 0)], [.005, .008, .005], 5), 'oldbone', bone=b)         # where an organ pipe has its lip
+        T.add(tube(np.array([b0 + n_ * .006 + (V3(1, 0, 0) * math.cos(e) + V3(0, 1, 0) * math.sin(e)) * .031 for e in np.linspace(0, TAU, 9)]), [.013 + .003 * math.sin(e * 3) for e in range(9)], 6), 'lip', bone='chest'); T.spot(b0, .050, (.140, .050, .042), .7, .6)
+    [T.add(tube(spline([X[s, i][2] + X[s, i][3] * .02, X[s, i][2] + X[s, i][3] * .05 + V3(s * .013, .03, 0), X[s, i + 1][2] + X[s, i + 1][3] * .02], 3), [.004, .008, .010, .010, .009, .006, .004], 5), 'lip', bone='chest') for s in (-1, 1) for i in range(5)]
+    # a stole, and a cord that has been drawn a hole tighter every year
+    for s in (-1, 1): band(T, v, f, [q(s * .075, 1.50, -.03), q(s * .092, 1.44, .10), q(s * .080, 1.30, .20), q(s * .068, 1.12, .20), q(s * .072, .97, .20), q(s * .078, .87, .22)], .072, .005, 'linen', '*', .010, k=4)
+    T.girdle([(bv, bf)], at['spine'] - V3(0, .045, 0), UP, 2.6, .012, tail=.40, sag=.02); T.spot(q(0, 1.36, .15), .11, (.200, .165, .075), .6, .4, q(0, 1.0, .18)); return T

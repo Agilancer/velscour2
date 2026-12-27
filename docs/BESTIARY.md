@@ -227,6 +227,23 @@ What stands there: three trunks (a tally cut in one, two that grew together, one
 
 **Left out, for the critics' pass**: the birch sisters, the owl keeper and the sap boar of its card; the hunt of the wolves in a crescent; an owl that turns its head. **Known to be wrong**: the tops of the trunks go out in dots, and against a pale floor one sees the dots; the antlered dead sink into the leaves on a phone, and the light in the skull they carry hardly shows in play; in the middle of a fight auto-play still steps out of what is about to land, and is heard for it, about every third time; the listener's ring is bluer than its voice. *No critic has seen this place.*
 
+## The Moth Cathedral: it eats the light one brings
+
+The third place of the Dark Forest. *Candles do not last here, and neither do candle-makers.* Nobody has laid a stone here for a long time: the walls are spun, layer over layer, over what the walls once were, and what lies on the floor is not dust but scales. In the windows there are wings instead of glass, and they glow when something flies behind them. The rose at the end of the nave is one wing, seven metres of it, and it moves. **Only here: light is bait.** Your own light is seen; it grows dimmer, and now and then two of the small ones come for it. But in the rooms there stand cold bowls. Whoever steps up to one lights it, and for seven breaths everything there that has wings, or ever wanted some, forgets him, goes to the fire and burns; then the bowl has been eaten and is cold for a while. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Moth Priest** `v_moth_priest` | His cope is four wings, and they are not sewn on. | caster | Opens the cope, and **three clouds of what it is made of** come after you slowly; where one bursts it goes on hanging. | Glides, hands before him, as one goes to the altar. |
+| **Silk Verger** `v_moth_verger` | Four arms, and in two of them somebody who came too late for the service, already wrapped. | bruiser | Draws **two threads across, just where you stand**; they stay, and hold. | Long steps, stops, turns the head too far. |
+| **Lamp Eater** `v_moth_eater` | He could not get enough of it, and now one sees it through him. | heavy | Opens his mouth, and **what he has swallowed comes out**, for more than a breath. | Wading behind his belly. |
+| **Larva Choir** `v_moth_choir` | It has eaten the choir, and the choir has gone on singing. | caster | **Seven mouths, seven notes** in a fan, and once more. | Hardly. It rears, and leans. |
+| **Flutter** `v_moth_flutter` | As big as a dog, and mad for you. | swarm | **Goes right through you**, and its dust hangs there afterwards. | In jerks, never straight. |
+| **The Dust Archbishop** `v_moth_archbishop` | *There is nobody in the robe. They take turns.* A mitre of wings, a staff, a cope that never hangs still. | guardian | **Preaches**: a river of moths winds down the nave. **The robe falls down empty**, and behind you it is filled again. From two thirds on he calls the **synod** together. In the last third he **eats the light**, and draws you along with it. | As if he were carried. |
+
+What stands there: spun walls with openings for whoever flies, a window that is a wing, and one in which somebody is still pushing; pillars of wound silk, a saint to whom they have given wings; pews spun over, with a guest; an organ whose pipes are pupae; the womb, warm and lit from inside; the wrapped, in threes; candles that have been licked down. The steps are under the silk too, and one goes up them on a cushion.
+
+**Left out, for the critics' pass**: the dust nuns, the thieves of wings, and that a pupa opens and something is in it. **Known to be wrong**: in a crowd the priests look like a heap of brown wings, and what one sees of them is what they send; the choir is taken for a rock until it sings; a barbarian on auto-play died six times on one walk, four of them in the nave, because he stands in what the priests leave lying (in the Black Wood he does no better); the guardian stood between 52 and 106 seconds, by how many the synod had called; on the steps the silk is as bright as skin. *No critic has seen this place.*
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

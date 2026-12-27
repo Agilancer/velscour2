@@ -102,6 +102,7 @@ Open, and the critics' pass begins here:
 - `field_surgeon`: bare shoulder ball, apron too smooth over the knee, ends upright against the crate.
 - `rank_and_file`: gets up as if pushed through the floor; the shako has a saw edge; four soldiers share their falls.
 - `last_trumpeter`: the mace is never put to the ground in the walk, whatever the table says; cape and plume stiff when he is dead; in landscape he stands behind his own name.
+- **what it costs**: at `q=low` over the budget: 184 to 193 MB of textures where 170 are allowed, 45 to 48 MB fetched where 45 are (Crowfield and the Yard are over it as well); at `q=mid` within it: 337 to 364 thousand triangles and 183 to 230 draws, where 320 and 140 are the aim.
 
 ## Drownmill: the wheel has not noticed
 

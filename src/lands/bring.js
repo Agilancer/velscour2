@@ -25,6 +25,7 @@ export const LATER = {
   plague_sewers: () => import('./plague_sewers/index.js'),
   black_wood: () => import('./black_wood/index.js'),
   moth_cathedral: () => import('./moth_cathedral/index.js'),
+  stag_kings_barrow: () => import('./stag_kings_barrow/index.js'),
   labyrinth_green: () => import('./labyrinth_green/index.js'),
   fairy_ring: () => import('./fairy_ring/index.js'),
 };

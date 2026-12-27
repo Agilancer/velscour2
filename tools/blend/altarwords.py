@@ -132,3 +132,25 @@ def outward(T, least=1e-7):
         V = p['V'] - p['V'].mean(0); F = p['F']; v = np.einsum('ij,ij->i', V[F[:, 0]], np.cross(V[F[:, 1]], V[F[:, 2]])).sum() / 6
         if v < -least: p['F'] = F[:, ::-1].copy()
     return T
+def pelt(T, x0, y0, z0, h=1.8, w=.62, seed=1, stuff='pallid', inside='palate', fold=0., arms=(.86, .80), k=1., face_=True):
+    """Somebody's whole skin, off in one piece, and nobody in it: shoulders, two arms with the hands still on, two legs, a face that has slid. Hung up by the scruff at (x0, y0, z0); or, fold: how much of it (0 to 1, from the neck) hangs in front, the rest behind, laid over a rail like a towel. Everything of it hangs by its own weight. k: how large."""
+    g = np.random.default_rng(seed); nv = 18; P = lambda *a: np.array(a, float); half = lambda t: w * np.interp(t, [0, .04, .09, .15, .30, .44, .56, .64, .80, .93, 1.], [.07, .17, .33, .42, .38, .31, .37, .40, .34, .27, .31]); rag_ = lambda i: .06 * nz(P(i * 1.3 + seed, 0, 0)[None], 1.7, seed)[0]
+    def at(u, t):                                                           # u -1..1 across, t 0..1 down the body
+        s = h * t + h * rag_(u * 3) * sst(.9, 1., t); x = x0 + u * half(t) + .02 * math.sin(t * 5 + seed) + (.05 * w * sst(.60, .72, t) * (1 if u > 0 else -1) if abs(u) > .05 else 0); wave = .050 * k * math.sin(u * 7 + seed + t * 2.4) * (.25 + t) + .022 * k * math.sin(u * 13 - t * 3 + seed) * sst(.05, .4, t) + .05 * k * abs(u) ** 5
+        if not fold: return P(x, y0 - s - .10 * w * abs(u) * (t < .2), z0 + wave + .06 * k * t * math.sin(t * 5 + seed))
+        q = s - h * fold; b = .075 * k; a = np.clip(q / b, -math.pi / 2, math.pi / 2) if abs(q) < b * math.pi / 2 else math.copysign(math.pi / 2, q); return P(x, y0 + b * math.cos(a) - max(0, abs(q) - b * math.pi / 2), z0 - b * math.sin(a) + wave * .6 * (1 if q < 0 else -1) + (.03 * k if q < 0 else -.03 * k))
+    def sheet(rows, keep=None):
+        V = np.array(rows); m, n = V.shape[1] - 1, V.shape[0] - 1; V = V.reshape(-1, 3); F = grid(None, m, n); F = F if keep is None else F[[i for i in range(len(F)) if keep((i % (m * n)) % m, (i % (m * n)) // m)]]; N = normals(V, F); s = 1 if N[:, 2].sum() * (1 if not fold else 0) >= 0 else -1
+        if fold: s = 1 if (N * (V - V.mean(0)))[:, 2].sum() >= 0 else -1
+        F = F if s > 0 else F[:, ::-1]; N = N * s; T.add((V + N * .006 * k, F, None), stuff); T.add((V - N * .006 * k, F[:, ::-1], None), inside); return V, F
+    U = np.linspace(-1, 1, 9); body = sheet([[at(u, j / nv) for u in U] for j in range(nv + 1)], lambda i, j: not (i in (3, 4) and j >= nv * .60)); ask = on(*body)
+    for s, a in zip((-1, 1), arms):                                          # the arms begin as the edge of the shoulders and go straight down
+        l = a * h * .52; R_ = []; e = at(s * .96, .115), at(s * .98, .165), at(s * .80, .25)
+        for j in range(9): q = j / 8; m = e[0] * (1 - sst(0, .16, q)) + (P(x0 + s * w * (.60 + .05 * math.sin(q * 4 + seed)), min(e[0][1], e[1][1]) - l * q, z0 + (.05 + .05 * math.sin(q * 5 + seed + s)) * k)) * sst(0, .16, q) if j else e[0]; b = w * np.interp(q, [0, .10, .30, .48, .64, .86, 1.], [.02, .09, .125, .085, .105, .060, .085]); R_.append([m + P(b * v * s, (.10 * w * (v - .2) if j == 0 else 0), .025 * k * math.sin(v * 3 + q * 6 + seed)) for v in (-1, -.35, .35, 1)])
+        R_[0] = [e[2] * (1 - q) + e[0] * q for q in (0, .35, .7, 1.)]; sheet(R_); c = (R_[-1][1] + R_[-1][2]) / 2
+        for i in range(5): d = (i - 2) * .027 * w / .62 * k; f = .115 * k * (1 - .10 * abs(i - 1.6)) * (.72 if i == 4 else 1); T.add(tube(spline([c + P(d, .03, 0), c + P(d * 1.25, -f * .55, .012 * k), c + P(d * 1.35, -f, .034 * k * math.sin(i + seed))], 2), [.0135 * k, .0150 * k, .0135 * k, .0125 * k, .005 * k], 5, flat=.45), stuff)
+    if face_:
+        c = at(0, .02) + (P(0, -.115 * k, .085 * k) if not fold else P(0, -.13 * k, .055 * k)); up = 1 if not fold else -1; q = lambda x, y, z: c + P(x, y * up, z) * k; C = Clay(.0095 * k); C.egg(q(0, .035, 0), P(.080, .110, .036) * k, None, .03); C.egg(q(.006, -.085, .004), P(.055, .115, .028) * k, None, .04); C.cap(q(0, .11, -.02), q(0, .17, -.05), .055 * k, .035 * k, .04)
+        C.path([q(.002, .050, .034), q(.006, .000, .044), q(.004, -.022, .038)], P(.009, .015, .012) * k, .015, n=2); [C.path([q(s * .018, .040, .040), q(s * .040, .030 - .012 * (s > 0), .036), q(s * .058, .004 - .016 * (s > 0), .024)], P(.0070, .0125, .0060) * k, .006, -1, n=2) for s in (-1, 1)]; C.egg(q(.008, -.095, .034), P(.0185, .050, .030) * k, None, .010, -1)
+        skinned(T, C, stuff, 420, lambda V, N: .004 * nz(V * [1.6, .7, 1], 12, seed)); [T.spot(q(s * .024, .036, .034), .0135 * k, (.045, .028, .032), 1., .8, q(s * .054, .012 - .012 * (s > 0), .022)) for s in (-1, 1)]; T.spot(q(.008, -.060, .028), .022 * k, (.050, .026, .030), 1., .8, q(.010, -.128, .024))
+    T.spot(at(-.5, .985), .10 * k, (.150, .082, .085), .60, .6, at(.5, .985)); T.spot(at(0, .20), .05 * k, (.20, .125, .125), .45, .6, at(.02, .55)); return ask

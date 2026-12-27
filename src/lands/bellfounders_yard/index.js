@@ -8,8 +8,8 @@ export const land = {
   // ---- what breaks here, and what lies about (data/brittle.js)
   brittle: {
     v_bell_pots: ['clay', 13, .70, .9, { fill: ['ash'], spill: 'oil' }], v_bell_scrap: ['iron', 12, .80, .8, { rich: [1.4, 1.6, .6], goods: 'nails' }], v_bell_pigs: ['iron', 11, .85, .7, { rich: [2.4, 1, .6], goods: 'nails' }], v_bell_barrow: ['wood', 14, .95, 1.1, { mix: 'iron', goods: 'nails' }],
-    v_bell_kneel: ['clay', 16, .85, 1.7, { fill: ['bones', 'ash'], rich: [1, 1, 1.8], goods: 'dust' }], v_bell_core: ['clay', 15, .80, 1.6, { fill: ['ash'], goods: 'hair' }], v_bell_lantern: ['iron', 10, .42, 2.6, { bang: ['coals', .4], goods: 'wax' }], v_bell_split: ['clay', 13, .85, 1.0, { bang: ['coals', .7] }],
-    v_bell_waxrack: ['wood', 15, 1.2, 2.2, { along: 'y', mix: 'wax', goods: 'wax' }], v_bell_vat: ['iron', 13, .95, 1.4, { mix: 'wax', goods: 'wax' }], v_bell_bench: ['wood', 15, 1.2, 1.2, { mix: 'iron', rich: [.8, 1.4, 1], goods: 'nails' }], v_bell_grave: ['stone', 11, .60, 1.3, { fill: ['bones'], rich: [1, .8, 1.5] }],
+    v_bell_kneel: ['clay', 16, .85, 1.7, { fill: ['bones', 'ash'], rich: [1, 1, 1.8], goods: 'dust' }], v_bell_core: ['clay', 15, .80, 2.1, { fill: ['ash'], goods: 'hair' }], v_bell_lantern: ['iron', 10, .42, 2.6, { along: 'y', bang: ['coals', .4], goods: 'wax' }], v_bell_split: ['clay', 13, .85, 1.0, { bang: ['coals', .7] }],
+    v_bell_waxrack: ['wood', 15, 1.2, 2.9, { along: 'y', mix: 'wax', goods: 'wax' }], v_bell_vat: ['iron', 13, .95, 1.8, { mix: 'wax', goods: 'wax' }], v_bell_bench: ['wood', 15, 1.2, 2.5, { mix: 'iron', rich: [.8, 1.4, 1], goods: 'nails' }], v_bell_grave: ['stone', 11, 1.1, 1.6, { fill: ['bones'], rich: [1, .8, 1.5] }],
   },
   litter: 'v_bell_pots:3.4 v_bell_scrap:2.6 v_bell_pigs:2 v_bell_core:1.4 v_bell_barrow:1 t_barrel:2 t_crate:2 t_clay_jar:2 h_sacks:1.2 t_bone_pile:.8',
 };

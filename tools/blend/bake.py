@@ -141,7 +141,8 @@ def body(name, d, r):
     if r.get('fingers', 1): I.fingers(V, bn, at, W)
     W[np.isnan(W)] = 0
     cl = np.zeros(len(V))
-    if r.get('skirt', 1): cl, _ = I.skirt(V, bn, at, W, s, F)
+    if r.get('skirt', 1) and more: mine = W[:, len(I.PLAN):].sum(1) < .5; to = np.cumsum(mine) - 1; w = W[mine]; cl[mine], _ = I.skirt(V[mine], bn, at, w, s, to[F[mine[F].all(1)]]); W[mine] = w; cl[~mine] = cl[mine].mean()          # what hangs on bones of its own is no cloth
+    elif r.get('skirt', 1): cl, _ = I.skirt(V, bn, at, W, s, F)
     if cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]
     lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = I.lods(V, F, (.42, .16)); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
     def part(b): return part(more[b][0]) if b in more else 'arm' + b[-1] if b in I.FINGERS else I.REG(b)

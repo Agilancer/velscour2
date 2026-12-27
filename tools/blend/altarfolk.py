@@ -62,3 +62,44 @@ def tooth_pilgrim():
     for i, y in enumerate(np.linspace(1.38, 1.04, 6)): [tooth(T, ask(q(s * (.052 - .005 * i), y, -.14))[0], V3(-s * .55, .1, -1), .060 - .004 * i, .030, stuff='molar', bone='chest' if y > 1.22 else 'spine', blunt=.35, n=5) for s in (-1, 1)]
     T.girdle([(v, f)], at['spine'] - V3(0, .03, 0), UP, 2.3, .013, tail=.34, sag=.02)
     return T
+
+
+def fringe(T, p, k=1., stuff='weeds', y=.012, n=15, l=.045, back=1., seed=1, r=.0125):
+    """What a barber left them: a ring of hair round a shaved crown."""
+    g = np.random.default_rng(seed)
+    for a in np.linspace(.95, TAU - .95, n): o = V3(math.sin(a) * .071, y + g.normal(0, .006), math.cos(a) * .088 - .012); T.add(tube([p(*(o * [1, 1, 1] + V3(0, .022, 0))), p(*(o * [1.09, 1, 1.09])), p(*(o * [1.08, 1, 1.08] - V3(0, l * g.uniform(.7, 1.2) * back, 0)))], [r * k * .7, r * k * 1.15, r * k * .25], 5, flat=.6), stuff, bone='head')
+def beard(T, p, k=1., stuff='weeds', l=.10, n=9, jaw=1., mouth=.4, seed=1, w=.036):
+    g = np.random.default_rng(seed)
+    for i in range(n): x = ((i + .5) / n * 2 - 1); o = V3(x * w, -.090 * jaw - mouth * .034 + .034 * x * x, .076 - .030 * x * x); T.add(tube([p(*(o + V3(0, .010, -.006))), p(*(o + V3(0, -.012, .006))), p(*(o + V3(-x * .006, -l * .6 * g.uniform(.8, 1.1), .004))), p(*(o + V3(-x * .014, -l * g.uniform(.8, 1.15), -.006)))], [.006 * k, .0095 * k, .0070 * k, .0012 * k], 5, flat=.7), stuff, bone='head')
+
+
+def stomach(T, o, d, bone, k=1., seed=3, tris=2100):
+    """Somebody's stomach, as big as a barrel: the neck it hangs by at o, the rest of it along d. It wears the bands of a censer, and smokes out of what has been eaten into it."""
+    g = T.g; d, f, u = basis(d, UP); R = np.array([np.cross(f, d), f, d]); L = lambda *q: np.array(o, float) + (np.array(q, float) * k) @ R; C = Clay(.0105 * k); C.on('hips'); e = lambda c, r, k_=.05, op=1: C.egg(L(*c), np.array(r) * k, R, k_ * k, op)
+    C.path([L(0, 0, -.05), L(0, .01, .06), L(.01, .02, .16)], [.062 * k, .075 * k, .13 * k], .05 * k); e((.01, .02, .40), (.30, .31, .32), .06); e((.07, .11, .57), (.27, .27, .27), .08); C.path([L(-.02, -.12, .60), L(-.24, -.17, .66), L(-.42, -.10, .56), L(-.47, .02, .40), L(-.45, .08, .28)], [.21 * k, .185 * k, .140 * k, .100 * k, .072 * k], .06 * k); C.cap(L(-.455, .055, .34), L(-.43, .13, .20), .050 * k, .046 * k, .008, -1)
+    H = [((.28, .27, .62), .050), ((.10, .37, .66), .058), ((-.10, .30, .52), .044), ((.33, .10, .72), .050), ((.12, .22, .83), .056), ((.30, .20, .40), .040), ((-.05, .10, .82), .046), ((.10, -.26, .50), .050)]
+    for c, r in H: C.egg(L(*c), np.array([r, r, r]) * 1.0 * k, None, .010 * k, -1)
+    V, F, N = C.skin(meaty(seed, .020 * k, .008 * k, 2.2 / k, .010 * k)); v, fc = fewer(V, F, tris); T.add((v, fc, None), 'liver', bone=bone, fine=(V, N)); T.P[-1]['full'] = (V, F); ask = on(v, fc)
+    for c, r in H: q, n = ask(L(*c)); T.spot(L(*c) - n * r * .3 * k, r * 1.05 * k, (.030, .018, .020), 1, .9, L(*c) - n * r * .9 * k); T.spot(q, r * 1.8 * k, (.205, .165, .120), .55, .8); a = np.linspace(0, TAU, 12); X, Y = np.cross(n, [.3, .8, .1]), None; X = unit(X); Y = np.cross(n, X); T.add(tube([ask(L(*c) + (X * math.cos(t) + Y * math.sin(t)) * r * 1.22 * k)[0] for t in a], .0095 * k, 5), 'cartilage', bone=bone)
+    mid = V3(.03, .03, .45); rnd = lambda a, z, r=.42: L(mid[0] + math.cos(a) * r, mid[1] + math.sin(a) * r, z)
+    for a in (.35, 1.75, 3.6, 5.0): band(T, v, fc, [L(.05 * math.cos(a), .05 * math.sin(a), .02), rnd(a, .20, .30), rnd(a, .42), rnd(a + .05, .66), L(.05 + .16 * math.cos(a), .10 + .16 * math.sin(a), .92)], .050 * k, .010 * k, 'gilt', bone, .004 * k)
+    band(T, v, fc, [rnd(a, .36 + .02 * math.sin(2 * a), .55) for a in np.linspace(0, TAU, 14)], .062 * k, .012 * k, 'gilt', bone, .008 * k)
+    for a, b in (((.30, -.10, .30), (.10, -.10, .86)), ((-.20, .24, .30), (.30, .30, .76)), ((-.30, -.32, .60), (.06, -.30, .34)), ((.36, 0, .56), (.0, .42, .40))): q = vessel(T, v, fc, [L(*p_) for p_ in wander(g, a, b, 6, .35, (1, 1, 1))], .017 * k, bone=bone, n=5, k=3)
+    [T.spot(L(*c), .20 * k, col, .5, .5) for c, col in (((.0, -.30, .60), (.230, .190, .110)), ((-.40, 0, .5), (.24, .15, .10)), ((.1, .3, .3), (.10, .055, .075)))]
+    a = np.linspace(0, TAU, 11); X = unit(L(-.40, .20, .22) - L(-.47, .02, .40)); Y = np.cross(X, R[2]); Y = unit(Y); Z = np.cross(X, Y); c = L(-.445, .085, .275); T.add(tube([c + (Y * math.cos(t) + Z * math.sin(t)) * .066 * k for t in a], [.022 * k * (1 + .2 * math.sin(3 * t)) for t in a], 6), 'gum', bone=bone); return v, fc
+
+
+@make
+def gut_thurifer():
+    """He carried the censer. It has been given a stomach, and now it carries him."""
+    T = Thing('gut_thurifer', 302, body=1, sat=.56, light=1.10, blood=.16, height=1.86); g = T.g; at = T.at = joints(1.80, .94, 1.06, .98, .62, .06, 1., .02); k = at['neck'][1] / 1.56
+    q = man(T, at, .95, .92, .85, .84, tris=2900, stuff='tanned', head=dict(mouth=1., nose=1.1, eyes=1, gaunt=1, ears=(1, 1), brow=.8, jaw=1.1, long=1.06, up=.058, ahead=.026), hands=dict(curl=.80, splay=.04, claw=.2), feet=dict(toes=1.), claws=.008, seed=11); livid(T, at, k, (.120, .105, .100), .8); teeth(T, q.p, q.head[1], 1., gone_=.4, stuff='molar'); fringe(T, q.p, q.head[1], seed=4); beard(T, q.p, q.head[1], l=.13, jaw=1.1, mouth=1., seed=5)
+    v, f = robe(T, at, 'russet', (.022, .022, .030), (.064, .058, .066), 12, tris=(1100, 1300), long=.66, flare=1.75, torn=.55, front=(.02, .02, .06), bell=.0, rest=.90)
+    a, b = garb(T, at, 'linen', trunk=(.048, .050, .078), arms=(.092, .100, .125), folds=.015, tris=1300, seed=14, hollow=.09, rest=(.30, 1.), cell=.0072); frock(T, at, [bare(T, a, b)], 'linen', 15, front=(.02, .02, .02), off=.030, long=.36, flare=2.6, torn=.30, tris=1200, nu=34, folds=10, lining='weeds')
+    p = q(0, 1.10, .16); T.spot(p, .12, (.150, .030, .022), .95, .5, p - V3(0, .26, -.05)); T.spot(q(.05, 1.2, .15), .20, (.200, .120, .070), .6, .8, q(0, .9, .20))
+    h, e = at['handR'], at['foreR']; w = unit(h - e); d = unit(V3(-.10, -.20, 1.)); o = h + w * .075 + V3(0, -.012, 0); n, l = 6, .38; J = [o + d * l * i for i in range(n + 1)]; limbs(T, **{f'hng{i + 1}': ('handR' if i == 0 else f'hng{i}', J[i], J[i + 1] if i < n else J[n] + d * .8) for i in range(n + 1)})
+    P = np.array([o - d * .02 + w * 0] + J[1:]); Q = spline(P, 5); m = tube(Q, [.040 * (1 + .20 * math.sin(i * 1.9) + .13 * math.sin(i * .83 + 1)) for i in range(len(Q))], 7, shape=lambda x, i: 1 + .13 * math.cos(2 * x + i * .8)); z = np.clip(((m[0] - o) @ d) / l, 0, n); W = np.zeros((len(z), n + 1)); i0 = np.minimum(np.round(z - .5), n).astype(int); fr = z - i0
+    for j in range(n + 1): W[:, j] = np.clip(1 - np.abs(z - .5 - j), 0, 1)
+    W[z < .5, 0] = 1; W[z < .5, 1:] = 0; W /= W.sum(1, keepdims=True); T.add(m, 'lip', bone='+'.join(f'hng{i + 1}' for i in range(n + 1)), W=W); stomach(T, J[n], d, f'hng{n + 1}', .92)
+    for x, r in (('R', (.052, .040)), ('L', (.050, .038))): h_, e_ = at['hand' + x], at['fore' + x]; T.coil(h_ + (e_ - h_) * .22, h_ - e_, r[0], 3.2 if x == 'R' else 2.2, .020, bone='fore' + x, stuff='lip', n=9)
+    T.add(tube(spline([h - w * .10 + V3(0, -.04, .02), h - w * .02 + V3(0, -.075, .03), h + w * .06 + V3(0, -.04, .01), o + d * .06], 4), .026, 7), 'lip', bone='foreR+handR'); return T

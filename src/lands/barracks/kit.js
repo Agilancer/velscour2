@@ -4,12 +4,13 @@
 //  What is wrong  that everything still stands in line: rows, right angles, numbers. It is the only place in the game that has been kept in order
 //  Light          a hard white moon from the camera's side of the sky, short shadows all the same way; warm is one lantern at each post, one candle behind each sentry
 //  Colours        steel blue, pewter, whitewash, frost on every edge; cloth of faded cornflower blue; tarnished brass; blood
-//  Floor          frozen gravel with a limed line and every man's place worn into it; ruts and ice; scrubbed deal indoors
+//  Floor          frozen gravel with a limed line; ruts and ice on the way from door to door; scrubbed deal indoors. All of it darker than whoever stands on it
 //  Seen from far  the colours: nine metres of mast, a flag of numbered skins, and four who asked when they could go home
 //  Who lives here one regiment, one cloth, and what each trade has made of the man in it (foes in rank.js and trades.js)
 //  Only here      roll call: a drum, a number, everybody who hears it stops and stands to attention for two breaths; then they charge in step (only.js)
 //  Guardian       the Last Trumpeter at Muster: reveille, charge, retreat. He has not breathed out since
 //  Song           a cracked trumpet a long way off, strings underneath, a snare that marches
+import { roadAt } from '../../world/gen.js';
 const D90 = Math.PI / 2, D45 = Math.PI / 4, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const L = (c, p, r, o = {}) => ({ c, p, r, flick: .10, soft: .7, ...o }), POST = L([1, .60, .24], 22, 9.5, { halo: .26 }), WAX = L([1, .56, .22], 11, 7, { halo: .26 }), CRESSET = L([1, .42, .12], 32, 10.5, { flick: .30, fire: 1.6, halo: .28 }), PANE = L([1, .56, .20], 9, 5.5, { flick: .06, soft: .35, halo: .30 });          // halo: more than a third of it lies over hero and foes like milk
 const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), pool = (o, A, r = 1.8, x = 0, z = 0) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r });
@@ -27,7 +28,7 @@ const TABLES = ['v_barr_mess', 'v_barr_mess_b', 'v_barr_mess_c'];
 const by = (o, A, m, q, at, off, f = {}) => (q ? set(o, A, m, at, -o.h * A.U / 2 + off, { yaw: 0, ...f }) : set(o, A, m, -o.w * A.U / 2 + off, at, { yaw: D90, ...f }));
 export const barracks = (LAMPS) => ({
   name: 'barracks', first: 'gatehouse', last: 'muster', side: 5, grid: 6, path: [9, 12], span: [4, 6], wide: 1,
-  floors: ['parade', 'ruts', 'scrubbed'], scale: [4.4, 4.4, 3.0], rows: 1, brick: 'limewash', rail: 'coping', railScale: 3.2, railBright: 1.5, snow: [.60, .67, .76], bright: 1.7, bump: 1, mote: [.75, .85, 1.0], breaks: ['v_barr_crate', 'v_barr_drums', 'v_barr_letters', 't_barrel'], chest: 't_chest', road: 1, pillar: 'v_barr_chimney', heaps: ['h_firewood', 'v_barr_crate'],
+  floors: ['parade', 'ruts', 'scrubbed'], scale: [4.4, 4.4, 3.0], rows: 1, brick: 'limewash', rail: 'coping', railScale: 3.2, railBright: 1.5, snow: [.33, .35, .38, .50, .46], worn: true, foot: 2.6, bright: 1.7, bump: 1, mote: [.75, .85, 1.0], breaks: ['v_barr_crate', 'v_barr_drums', 'v_barr_letters', 't_barrel'], chest: 't_chest', road: 1, pillar: 'v_barr_chimney', heaps: ['h_firewood', 'v_barr_crate'],
   walls: [{ m: 'v_barr_wall', w: 5, cut: true }, { m: 'v_barr_wall_window', w: 2.6, glow: PANE }, { m: 'v_barr_wall_door', w: 1.5, glow: { ...PANE, p: 14, r: 6.5 } }, { m: 'v_barr_wall_racks', w: 1.2, rooms: ['armoury', 'powder'] }, { m: 'v_barr_wall_coats', w: 1.2, rooms: ['bunks', 'mess'] }, { m: 'v_barr_wall_names', w: 1.0, rooms: ['office', 'gatehouse', 'chapel'] }],
   posts: [['v_barr_post', 5], ['v_barr_post_flue', 1.4]], postsBroken: ['v_barr_post_broken'],
   rooms: ['drill', 'bunks', 'armoury', 'punishment', 'mess', 'latrine', 'infirmary', 'powder', 'chapel', 'stables', 'office'],
@@ -37,7 +38,7 @@ export const barracks = (LAMPS) => ({
   packs: [{ w: 4.4, of: [['rank_and_file', 4, 6]] }, { w: 2.8, of: [['quiver_deserter', 2, 3]] }, { w: 2.6, of: [['rank_and_file', 3, 4], ['pike_mutineer', 1, 2]] }, { w: 2.2, from: .1, of: [['belly_drummer', 1, 1], ['rank_and_file', 3, 4]] }, { w: 2.1, from: .15, of: [['welded_bullies', 1, 1], ['quiver_deserter', 1, 2]] }, { w: 2, from: .2, of: [['field_surgeon', 1, 1], ['rank_and_file', 2, 3]] }, { w: 1.9, from: .25, of: [['sewn_lancer', 1, 2]] }, { w: 1.8, from: .25, of: [['last_grenadier', 2, 3]] }, { w: 1.7, from: .3, of: [['gun_crew', 1, 1], ['pike_mutineer', 1, 2]] }, { w: 1.4, from: .4, of: [['colour_sergeant', 1, 1], ['rank_and_file', 3, 4]] }, { w: 1.2, from: .5, of: [['sewn_lancer', 1, 1], ['belly_drummer', 1, 1], ['last_grenadier', 1, 2]] }, { w: 1.1, from: .55, of: [['welded_bullies', 1, 1], ['gun_crew', 1, 1]] }],
   // boards wherever there is a roof on the plan, right up to the wall; the way through the yards is gravel, and what the carts have left of it
   inlay: (rm, X, Z, n, D) => (rm && HOUSE.includes(rm.kind) && Math.max(Math.abs(X - rm.cx) - rm.w * 2, Math.abs(Z - rm.cz) - rm.h * 2) < -.1 ? 1 : 0),
-  earth: (rm, X, Z, n) => (!rm ? s(.40, .58, n) : rm.kind === 'latrine' || rm.kind === 'stables' ? s(.24, .40, n + .1) : rm.kind === 'punishment' ? s(.42, .60, n + .04) : HOUSE.includes(rm.kind) ? 0 : s(.66, .80, n)), water: () => 0,
+  earth: (rm, X, Z, n, D, A) => (rm && HOUSE.includes(rm.kind) ? 0 : Math.max(!rm ? s(.40, .58, n) : rm.kind === 'latrine' || rm.kind === 'stables' ? s(.24, .40, n + .1) : rm.kind === 'punishment' ? s(.42, .60, n + .04) : s(.66, .80, n), A?.roads ? .62 * s(1.25, .45, roadAt(A, X, Z) + (n - .5) * 1.1) : 0)), water: () => 0,          // the way from door to door is beaten down to the mud
   /** What every other land sets along a wall is a jar. Here it is a bucket: nobody was ever issued a jar. */
   after(A) { for (const p of A.props) if (p.m === 't_clay_jar') p.m = 'v_barr_bucket'; },
   dress: {

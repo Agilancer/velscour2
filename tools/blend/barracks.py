@@ -49,13 +49,24 @@ def gore(T, p, k=1., runs=3, L=.30, n=(0, 0, 1), down=(0, -1, 0), spat=7, wet=.4
     g = T.g; p = np.array(p, float); n, down = unit(n), unit(down); s = unit(np.cross(n, down)); q = lambda a, b: p + s * a + down * b; T.spot(p, .070 * k, DRY, .62, .8, q(g.normal(0, .02) * k, .05 * k)); T.spot(q(.010 * k, .012 * k), .046 * k, WET, .92, wet, q(-.012 * k, .040 * k)); T.spot(q(.038 * k * g.choice((-1, 1)), -.012 * k), .030 * k, WET, .88, wet)
     for _ in range(runs): x = g.uniform(-.055, .055) * k; l = L * g.uniform(.45, 1.1); m = q(x + g.normal(0, .010) * k, l * .5); e = q(x + g.normal(0, .014) * k, l); T.spot(q(x, 0), .0125 * max(.7, k), WET, .86, wet, m); T.spot(m, .0095 * max(.7, k), WET, .82, wet, e); T.spot(e, .0145 * max(.7, k), WET, .9, wet)
     for _ in range(spat): a = g.uniform(0, TAU); r = g.uniform(.09, .24) * k; T.spot(q(math.cos(a) * r, math.sin(a) * r), g.uniform(.007, .017) * k ** .5, WET, .85, wet)
-SEG = {'0': [((0, .16), (0, .84)), ((1, .16), (1, .84)), ((.2, 0), (.8, 0)), ((.2, 1), (.8, 1))], '1': [((.5, .05), (.5, 1)), ((.2, .80), (.5, 1))], '2': [((.05, 1), (.8, 1)), ((1, .62), (1, .86)), ((.85, .48), (.12, .1)), ((.05, 0), (1, 0))], '3': [((.05, 1), (.8, 1)), ((1, .62), (1, .86)), ((.35, .52), (.8, .52)), ((1, .15), (1, .42)), ((.05, 0), (.8, 0))], '4': [((.75, 0), (.75, .24)), ((.75, .40), (.75, 1)), ((.62, .95), (.05, .36)), ((.05, .32), (1, .32))], '5': [((.1, 1), (.95, 1)), ((.08, .58), (.08, .90)), ((.2, .55), (.8, .55)), ((1, .14), (1, .44)), ((.05, 0), (.8, 0))], '6': [((.85, 1), (.3, .9)), ((0, .14), (0, .78)), ((.2, .52), (.8, .52)), ((1, .14), (1, .40)), ((.2, 0), (.8, 0))], '7': [((.05, 1), (1, 1)), ((.95, .9), (.4, 0))], '8': [((0, .60), (0, .88)), ((1, .60), (1, .88)), ((0, .12), (0, .42)), ((1, .12), (1, .42)), ((.2, .51), (.8, .51)), ((.2, 0), (.8, 0)), ((.2, 1), (.8, 1))], '9': [((0, .62), (0, .88)), ((1, .20), (1, .88)), ((.2, 1), (.8, 1)), ((.2, .50), (.8, .50)), ((.8, .05), (.25, 0))], '-': [((.1, .5), (.9, .5))]}
-def number(T, s, at, h=.6, col=INK, r=None, x=(1, 0, 0), y=(0, 1, 0), k=.93):
-    """A stencil and a brush. at: the middle; x, y: which way the writing runs, which way is up."""
-    x, y = unit(x), unit(y); w = h * .56; gap = h * .30; r = r or h * .072; L = len(s) * w + (len(s) - 1) * gap
+def bow_(cx, cy, rx, ry, a0, a1, n=5): a = np.radians(np.linspace(a0, a1, n + 1)); return [(cx + rx * math.cos(t), cy + ry * math.sin(t)) for t in a]
+# army stencil: round letters cut out of a tin, so that each has its bridges. Every stroke is a line of points in a box one wide and one high
+SEG = {'0': [bow_(.5, .5, .48, .5, 104, 256, 7), bow_(.5, .5, .48, .5, -76, 76, 7)], '1': [[(.20, .76), (.52, .98)], [(.56, .90), (.56, .10)], [(.28, .02), (.84, .02)]], '2': [bow_(.48, .72, .44, .28, 168, -28, 6) + [(.52, .34)], [(.40, .22), (.10, .03)], [(.24, .02), (.96, .02)]], '3': [bow_(.45, .75, .44, .25, 150, -62, 6), bow_(.45, .27, .49, .27, 62, -150, 7)], '4': [[(.62, .98), (.06, .34)], [(.10, .27), (.58, .27)], [(.72, .98), (.72, .38)], [(.72, .18), (.72, .02)], [(.86, .27), (.98, .27)]], '5': [[(.20, .98), (.92, .98)], [(.16, .90), (.12, .58)], bow_(.44, .32, .50, .30, 112, -142, 7)], '6': [bow_(.86, .34, .80, .64, 96, 172, 4), bow_(.50, .29, .44, .29, 168, 280, 5), bow_(.50, .29, .44, .29, -58, 140, 6)], '7': [[(.06, .98), (.96, .98)], [(.90, .86), (.58, .44), (.42, .02)]],
+    '8': [bow_(.5, .75, .38, .24, 106, 254, 5), bow_(.5, .75, .38, .24, -74, 74, 5), bow_(.5, .26, .47, .26, 106, 254, 5), bow_(.5, .26, .47, .26, -74, 74, 5)], '9': [bow_(.14, .66, .80, .64, -84, -8, 4), bow_(.50, .71, .44, .29, -12, 100, 5), bow_(.50, .71, .44, .29, 122, 320, 6)], '-': [[(.15, .5), (.85, .5)]]}
+def number(T, s, at, h=.6, col=INK, r=None, x=(1, 0, 0), y=(0, 1, 0), k=.93, sewn=None):
+    """A stencil and a brush. at: the middle; x, y: which way the writing runs, which way is up. Paint is thin where the brush began and runs where it stopped. sewn: in stitches this long, across the line."""
+    x, y = unit(x), unit(y); w = h * .56; gap = h * .30; r = r or h * .072; L = len(s) * w + (len(s) - 1) * gap; g = np.random.default_rng(len(T.spots) + 5)
     for i, ch in enumerate(s):
-        o = np.array(at, float) + x * (i * (w + gap) - L / 2) - y * h / 2
-        for a, b in SEG.get(ch, ()): T.spot(o + x * a[0] * w + y * a[1] * h, r, col, k, .92, o + x * b[0] * w + y * b[1] * h)
+        o = np.array(at, float) + x * (i * (w + gap) - L / 2) - y * h / 2; p = lambda q: o + x * q[0] * w + y * q[1] * h
+        for S in SEG.get(ch, ()):
+            if sewn:
+                for a, b in zip(S[:-1], S[1:]):
+                    a, b = p(a), p(b); l = np.linalg.norm(b - a); d = (b - a) / l; e = unit(np.cross(np.cross(x, y), d))
+                    for t in np.arange(sewn * .3, l, sewn * .62): c = a + d * t; T.spot(c - e * sewn * .5 + d * sewn * .2, r * .42, col, .95, .9, c + e * sewn * .5 - d * sewn * .2)
+                continue
+            for a, b in zip(S[:-1], S[1:]): T.spot(p(a), r, col, k * g.uniform(.86, 1.), .92, p(b))
+            q = min(S, key=lambda q: q[1])
+            if h > .2 and g.uniform() < .4: c = p(q) + x * g.uniform(-.3, .3) * r; T.spot(c, r * .34, col, k * .8, .9, c - y * h * g.uniform(.10, .22))
 def plinth(T, x0, x1, y1, z, d, n=6, stuff='barr_stone'):
     g = T.g; e = np.linspace(x0, x1, n + 1); e[1:-1] += g.normal(0, .05, n - 1)
     for a, b in zip(e[:-1], e[1:]): box(T, ((a + b) / 2, y1 / 2 - .02, z), (b - a - .012, y1 + .04 + g.normal(0, .012), d + g.normal(0, .012)), stuff, .008)
@@ -113,6 +124,13 @@ def move(T, a, b, at=(0, 0, 0), rot=(0, 0, 0), about=(0, 0, 0)):
 
 
 # ------------------------------------------------------------------------------------------------ walls and piers
+def footrime(T, x0, x1, y, z, h=.30):
+    """Rime on the lowest hand's breadths of the paint, thick at the bottom and gone in tongues at the top."""
+    g = T.g
+    for x in np.arange(x0 + .06, x1, .13): l = h * g.uniform(.15, 1.) ** 1.5; r = g.uniform(.05, .09); T.spot((x + g.normal(0, .03), y - .02, z), r, (.44, .46, .50), .62, .92, (x + g.normal(0, .04), y + l - r, z))
+def drift(T, x0, x1, z, n=3):
+    """What the wind has put down in the lee of a wall."""
+    g = T.g; L = (x1 - x0) / n; m, _ = meld([lump((L * g.uniform(.42, .58), g.uniform(.045, .085), g.uniform(.12, .22)), g, (x0 + L * (i + .5) + g.normal(0, .1), .02, z + g.normal(0, .03)), .25, 2) for i in range(n)], .04, 1, 110); T.add(m, 'barr_snow')
 def house(T, W=4.62, eave=3.72, top=4.86, base=.52, no='', gone=(), tar=3, x=(None, None), slate=.05, ice=16):
     """One bay of the long barracks: stone foot, tarred dado, whitewashed boards, an eave of slate. x: the opening that is left free, from and to."""
     h = W / 2; plinth(T, -h, h, base, -.02, .40); box(T, (0, (base + eave) / 2, -.17), (W - .04, eave - base, .16), 'pit')
@@ -123,6 +141,8 @@ def house(T, W=4.62, eave=3.72, top=4.86, base=.52, no='', gone=(), tar=3, x=(No
     for i in range(5): a = -h + .30 + i * (W - .6) / 4; T.beam((a, eave - .06, .62), (a, eave + .62, -.05), .085, .11, 'barr_deal', bow=.0, nick=.005, seg=.8); T.beam((a, eave - .44, .06), (a, eave - .02, .44), .07, .08, 'barr_deal', bow=0, nick=.004, seg=.9)
     slates(T, -h, h, eave + .02, .68, top, -.12, 6, gone=slate); T.beam((-h, top + .03, -.14), (h, top + .03, -.14), .17, .13, 'barr_slate', bow=0, nick=.006); box(T, (0, (eave + top) / 2, -.26), (W, top - eave + .1, .10), 'barr_lime'); T.add(tube([(-h, eave - .03, .705), (h, eave - .03, .705)], .055, 7, shape=lambda a, i: 1), 'barr_iron'); icicles(T, (-h + .05, eave - .06, .71), (h - .05, eave - .06, .71), ice, .42, .021)
     if no: number(T, no, (0, 2.55, .06), .72)
+    for a, b in ((-h, h),) if x[0] is None else ((-h, x[0]), (x[1], h)): footrime(T, a, b, base, .05)
+    if x[0] is None: drift(T, -h, h, .24)
 @make
 def v_barr_wall():
     """One bay of the long barracks. They are numbered so that nobody can say he did not know where he belonged."""
@@ -159,11 +179,26 @@ def v_barr_wall_door():
         for y in (1.02, 1.72): gore(T, (q * g.uniform(.25, .7), y, .07), .75, 3, .35)       # they have knocked
     T.beam((-w - .22, b + .10, .10), (w + .22, b + .10, .10), .22, .20, 'barr_deal', bow=0, nick=.006); T.beam((-1.02, 1.30, .185), (1.05, 1.27, .185), .15, .10, 'barr_deal', bow=.004, nick=.008); box(T, (0, .05, .42), (2.7, .14, .72), 'barr_stone', .01); box(T, (0, -.02, .78), (3.0, .14, .5), 'barr_stone', .01)
     box(T, (0, b + .38, .075), (.78, .34, .025), 'barr_brass', .003); number(T, '3', (0, b + .38, .10), .24, INK); T.add(tube([(1.62, 2.72, .05), (1.62, 2.78, .30), (1.62, 2.70, .44)], .018, 6), 'barr_iron'); T.add(tube([(1.62, 2.45, .05), (1.62, 2.72, .28)], .013, 5), 'barr_iron'); lantern(T, (1.62, 2.27, .44), .95); number(T, '30', (-1.72, 2.35, .06), .40); return T
+def washed(T, y, w, h, at=(0, 0), ph=0., stuff='barr_wash', j=.004):
+    """A course of a pier with its whitewash drawn round it like a sleeve: laid on each side for itself the picture would meet its own mirror at every corner."""
+    q = w / 2; C = [(-q, q), (q, q), (q, -q), (-q, -q), (-q, q)]; V, U = [], []
+    for y_ in (y, y + h):
+        for i, (a, b) in enumerate(C): V.append((a + at[0], y_, b + at[1])); U.append((i * w + ph, -y_ + ph * .7))
+    V = np.array(V) + T.g.normal(0, 1, (10, 3)) * j; V[[4, 9]] = V[[0, 5]]; F = np.array([(i, i + 1, i + 6) for i in range(4)] + [(i, i + 6, i + 5) for i in range(4)]); return T.add((V, F, np.array(U)), stuff)
+def damp(T, y0, y1, w, n=(9, 5)):
+    """Wet comes up from the foot and down from under the roof, brown and grey, and takes the paint with it. No two sides the same."""
+    g = T.g; WETS = ((.185, .165, .145), (.215, .198, .178), (.165, .150, .135))
+    for a in range(4):
+        d = turn((0, 90 * a, 0)); more = g.uniform(.5, 1.4)
+        for k in range(int(n[0] * more)): x = g.uniform(-.5, .5) * w; h = g.exponential(.20); T.spot(d @ np.array([x, y0 + h * .5, w / 2]), g.uniform(.05, .13), WETS[k % 3], g.uniform(.45, .80), .75, d @ np.array([x + g.normal(0, .05), y0 + h * g.uniform(.6, 1.6), w / 2]))
+        for k in range(int(n[1] * more)): x = g.uniform(-.5, .5) * w; h = g.exponential(.22); T.spot(d @ np.array([x, y1, w / 2]), g.uniform(.035, .09), WETS[(k + 1) % 3], g.uniform(.40, .70), .75, d @ np.array([x + g.normal(0, .02), y1 - .1 - h, w / 2]))
 @make
 def v_barr_post():
     """The pier between two bays: dressed stone, forty coats of whitewash, a cap of slate."""
     T = Thing('v_barr_post', 504, sat=.9, light=1.50, blood=.10, land=FROST, scale=1.7, out=1024); g = T.g; box(T, (0, .22, 0), (1.16, .52, 1.16), 'barr_stone', .012); box(T, (0, .54, 0), (1.06, .14, 1.06), 'barr_stone', .008, tip=.10); y = .60
-    for i in range(6): h = .66 + g.normal(0, .02); box(T, (0, y + h / 2, 0), (.90, h - .006, .90), 'barr_wash', .004); y += h
+    y0 = y
+    for i in range(6): h = .66 + g.normal(0, .02); washed(T, y, .90, h - .006, ph=i * .02); y += h
+    damp(T, y0, y, .90)
     box(T, (0, y + .05, 0), (1.04, .12, 1.04), 'barr_stone', .008); box(T, (0, y + .16, 0), (1.18, .11, 1.18), 'barr_stone', .010); y += .22
     for r in range(4):
         n = len(T.P); slates(T, -.60 + 0, .60, y, .62, y + .70, .06, 4, w=.24, gone=.03) if r == 0 else T.again(a0, a1, rot=(0, 90 * r, 0)); a0, a1 = (n, len(T.P)) if r == 0 else (a0, a1)
@@ -185,7 +220,8 @@ def v_barr_post_flue():
 def v_barr_post_broken():
     """A pier that a recruit was ordered to straighten."""
     T = Thing('v_barr_post_broken', 506, sat=.9, light=1.45, blood=.25, land=FROST, scale=1.7, out=256); g = T.g; box(T, (0, .22, 0), (1.16, .52, 1.16), 'barr_stone', .014); box(T, (0, .54, 0), (1.06, .14, 1.06), 'barr_stone', .010, tip=.10); y = .60
-    for i in range(3): h = .64; box(T, (g.normal(0, .02), y + h / 2, g.normal(0, .02)), (.88, h - .014, .88), 'barr_wash', .010 + i * .012, (0, i * 1.6, i * .8)); y += h
+    for i in range(3): h = .64; washed(T, y, .88, h - .014, g.normal(0, .02, 2), i * .02, j=.010 + i * .012); y += h
+    damp(T, .60, y, .88, (12, 0))
     m, f = meld([lump((.40, .22, .36), g, (-.05, y - .02, -.05), .35, 3, 3), lump((.20, .22, .20), g, (-.18, y + .16, -.12), .35, 2, 3)], .035, 1, 420, None, lambda V, N: .02 * nz(V, 12, 3)); T.add(m, 'barr_stone', fine=f)
     for x, z, s, r in ((.72, .50, .46, 25), (-.62, .80, .36, 60), (.30, .98, .28, 10), (.98, -.10, .32, 40)): box(T, (x, s * .36, z), (s * 1.25, s * .8, s), 'barr_wash' if s > .3 else 'barr_stone', .03, (g.normal(0, 14), r, g.normal(0, 16)))
     number(T, '1', (0, 1.6, .46), .5); gore(T, (.2, 1.15, .45), 1.6, 4, .7); return T
@@ -196,7 +232,8 @@ def v_barr_chimney():
     for q in (0, 1): n = len(T.P); slates(T, -1.5, 1.5, y - .1, 1.12, y + 1.0, .0, 6, w=.26, gone=.06) if q == 0 else T.again(a0, a1, rot=(0, 180, 0)); a0, a1 = (n, len(T.P)) if q == 0 else (a0, a1)
     V = np.array([(-1.42, y - .1, 1.0), (-1.42, y - .1, -1.0), (-1.42, y + .92, 0), (1.42, y - .1, 1.0), (1.42, y - .1, -1.0), (1.42, y + .92, 0)]); T.add((V, np.array([(0, 2, 1), (3, 4, 5), (0, 3, 2), (3, 5, 2), (1, 2, 4), (4, 2, 5)]), None), 'barr_lime'); T.beam((-1.5, y + 1.02, 0), (1.5, y + 1.02, 0), .16, .12, 'barr_slate', bow=0)
     for x, h in ((-.95, 1.6), (.8, 2.2)): box(T, (x, y + h / 2, .1), (.62, h + .6, .50), 'barr_brick', .012); box(T, (x, y + h + .32, .1), (.76, .12, .64), 'barr_brick', .008); [T.add(tube([(x + s, y + h + .36, .1), (x + s, y + h + .80, .1)], [.11, .09], 8, False), 'barr_brick') for s in (-.15, .15)]; m, _ = meld([lump((.36, .08, .30), g, (x, y + h + .38, .1), .2, 2)], .04, 2, 60); T.add(m, 'barr_snow')
-    for x in (-.7, .7): box(T, (x, 3.0, .91), (.5, .8, .04), 'barr_ink')
+    for x in (-.7, .7): box(T, (x, 3.0, .905), (.50, .80, .02), 'barr_ink'); [box(T, (x + a, 3.0 + b, .95), (w, h, .12), 'barr_deal') for a, b, w, h in ((-.29, 0, .08, .92), (.29, 0, .08, .92), (0, .43, .5, .08), (0, -.44, .66, .09))]
+    box(T, (.70, 3.0, .965), (.48, .76, .05), 'barr_door'); [box(T, (.70, y_, 1.0), (.50, .07, .03), 'barr_iron') for y_ in (2.78, 3.22)]; box(T, (-.70, 3.0, .93), (.04, .8, .04), 'barr_deal'); box(T, (-.70, 3.05, .93), (.5, .04, .04), 'barr_deal')
     return T
 
 

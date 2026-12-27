@@ -49,7 +49,7 @@ def tube(P, R, n=8, cap=True, twist=0., flat=None, shape=None):
     V, U = np.concatenate(V), np.concatenate(U); F = grid(None, n, m - 1)
     if cap:
         o = len(V); V = np.vstack([V, P[0], P[-1]]); U = np.vstack([U, [0, 0], [0, l[-1]]]); e = (m - 1) * (n + 1); F = np.vstack([F, [(o, i + 1, i) for i in range(n)], [(o + 1, e + i, e + i + 1) for i in range(n)]])
-    return V, F[:, ::-1], U
+    return V, F, U
 def pits(V, n, deep=.05, thin_=.80):
     """What one sees at both open ends of a tube that has no lids (n: its sides): the way in, going narrower into the dark."""
     m = len(V) // (n + 1); out = []

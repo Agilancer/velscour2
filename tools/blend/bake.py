@@ -231,9 +231,18 @@ def creature(name, d, r):
     I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 
+def sane(n, d, r, tris=150000, far=30., cells=1.2e8):
+    """Refuses, before anything is reckoned, what would eat the machine: far too many triangles, a stray vertex, or a scale much too small for the length of the body. The grid that says how shut in a point is (intake.ambient) has cells of a fiftieth of the scale: a rope of four metres whose highest bone lies 5 cm up asks for 3.7 thousand million of them, 30 GB."""
+    P = [d[f'V{i}'] for i in range(int(d['n'])) if len(d[f'V{i}'])]; lo, hi = np.min([v.min(0) for v in P], 0), np.max([v.max(0) for v in P], 0); m = sum(len(d[f'F{i}']) for i in range(int(d['n']))); box = hi - lo
+    if not (np.isfinite(lo).all() and np.isfinite(hi).all()): raise ValueError(f'{n}: a vertex that is no number')
+    if m > tris: raise ValueError(f'{n}: {m} triangles, more than {tris}')
+    if box.max() > far: raise ValueError(f'{n}: {np.round(box, 1).tolist()} m, more than {far:.0f} m: a stray vertex?')
+    if 'kin' in d or 'joints' in d:
+        s = (r.get('scale') or float(d['jp'][:, 1].max())) if 'kin' in d else float(d['jp'][[str(b) for b in d['joints']].index('neck'), 1]) / 1.5; c = float(np.prod((box + .6) / (.02 * max(s, 1e-4))))
+        if c > cells: raise ValueError(f'{n}: a grid of {c / 1e6:.0f} million cells: scale {s:.3f} is much too small for a body of {box.max():.1f} m; give its recipe a scale (about a sixth of its length)')
 def job(f, out=None):
     if out: FG.OUT = out
-    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); n = os.path.basename(f)[:-4]; STUFF.update({k: (STUFF[v[0]][0] if isinstance(v[0], str) and v[0] in STUFF else v[0], *v[1:]) for k, v in r.get('stuffs', {}).items()}); return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
+    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); n = os.path.basename(f)[:-4]; STUFF.update({k: (STUFF[v[0]][0] if isinstance(v[0], str) and v[0] in STUFF else v[0], *v[1:]) for k, v in r.get('stuffs', {}).items()}); sane(n, d, r); return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
 if __name__ == '__main__':
     a = sys.argv[1:]; J = 4; out = None
     for k in ('--out', '--jobs'):

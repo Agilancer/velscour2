@@ -731,15 +731,16 @@ def ghost(q, hide, head, horns, back, tail, ears, tris):
         tips['hand' + Q_] = P(.38 * sd, .76, .10)
     tp = [P(0, .90, -.02), P(0, .72, -.05), P(0, .54, -.09), P(0, .36, -.14), P(0, y0, -.20)]
     for i in range(4): at[f'tail{i + 1}'] = tp[i]; kin[f'tail{i + 1}'] = f'tail{i}' if i else 'hips'
-    tips['tail4'] = tp[4]; nr = int(D.get('tatters', 7)); nr = min(nr, 8); RA = [(i + g.uniform(-.2, .2)) / nr * TAU for i in range(nr)]; rr = .20 if like == 'shroud' else .10; ytop = .62 if like == 'shroud' else .92
+    tips['tail4'] = tp[4]; nr = int(D.get('tatters', 8 if like == 'rags' else 7)); nr = min(nr, 8); RA = [(i + g.uniform(-.2, .2)) / nr * TAU for i in range(nr)]; rr = {'shroud': .20, 'torso': .085}.get(like, .11); ytop = {'shroud': .62, 'torso': 1.02}.get(like, .96)
     for i, a in enumerate(RA): d = V3(math.sin(a), 0, math.cos(a)); at[f'rag{i + 1}a'] = P(d[0] * rr, ytop, d[2] * rr); at[f'rag{i + 1}b'] = P(d[0] * rr * 1.25, ytop - .24, d[2] * rr * 1.25 - .03); kin[f'rag{i + 1}a'] = 'tail1' if like == 'shroud' else 'hips'; kin[f'rag{i + 1}b'] = f'rag{i + 1}a'; tips[f'rag{i + 1}b'] = P(d[0] * rr * 1.4, ytop - .50, d[2] * rr * 1.4 - .08)
     q.bones(at, kin, tips, 'ghost'); at = q.at; C = q.C = Clay(.0062 * H); gn = q.d('gaunt', .7, .95); sk = q.name_(('flesh', .8, tuple(np.round(q.tone * V3(.54, .64, .66), 3)), .62, 0)); N = {}
-    cl = q.st if hide in ('cloth', 'straw', 'fur', 'feather') else q.stuff(D.get('robe', 'pitch' if g.uniform() < .5 else 'weeds')); own = {'shroud': 'skull face', 'torso': 'face'}.get(like, 'face'); sh = like == 'shroud'
+    cl = q.st if hide in ('cloth', 'straw', 'fur', 'feather') else q.stuff(D.get('robe', 'pitch' if g.uniform() < .5 else 'weeds')); own = {'shroud': 'skull face', 'torso': 'face', 'rags': 'skull'}.get(like, 'face'); sh = like == 'shroud'
     if arms:
         for Q_ in 'LR':
             not sh and armof(C, at, Q_, gn, .85, H); sh and C.cap((at['fore' + Q_] + at['hand' + Q_]) / 2, at['hand' + Q_], .020 * H, .016 * H, .01, bone='fore' + Q_); N[Q_] = hand(C, at, Q_, H * 1.18, curl=.30, splay=1.5, claw=.9, long=1.35, thick=.95)
     if not sh:
         C.egg(P(0, 1.36, .0), V3(.150 * w, .150, .095) * H, None, .04, 1, 'chest'); C.cap(P(-.13, 1.455, 0), P(.13, 1.455, 0), .045 * H, None, .04, 1, 'chest'); C.egg(P(0, 1.19, .0), V3(.105 * w, .12, .07) * H, None, .05, 1, 'spine'); C.cap(P(0, 1.45, 0), at['head'], .050 * H, .046 * H, .03, 1, 'neck'); C.egg(P(0, 1.05, -.02), V3(.085, .05, .055) * H, None, .03, 1, 'hips')
+        if like == 'torso': C.cap(P(0, 1.06, -.02), P(0, .93, -.03), .078 * H, .034 * H, .03, 1, 'hips'); [C.cap(P(math.sin(a) * .055, 1.0, math.cos(a) * .040 - .02), P(math.sin(a) * .070, .93 - .05 * (i % 3), math.cos(a) * .050 - .03), .020 * H, .005 * H, .014, 1, 'hips') for i, a in enumerate(np.arange(7) / 7 * TAU)]     # torn off at the waist: it ends in strings
         for i in range(7):
             for sd in (-1, 1): y = 1.44 - .038 * i; C.path([P(sd * .02, y + .02, -.085), P(sd * .135, y, -.02), P(sd * .110, y - .035, .075), P(sd * .02, y - .03, .098)], .0085 * H, .008, 1, 'chest' if i < 5 else 'spine', None, 2)
         C.egg(P(0, 1.13, .09), V3(.075, .07, .06) * H, None, .03, -1, 'spine')
@@ -770,7 +771,7 @@ def ghost(q, hide, head, horns, back, tail, ears, tris):
         bn = q.stuff(BONEISH); k = 10
         if like == 'torso':
             for i in range(k): u = i / k; j = min(3, int(u * 4)); a, b = tp[j], tp[j + 1]; p = a + (b - a) * (u * 4 - j) * .9; d = unit(b - a); z = (.034 - .0018 * i) * H; T.add(tube([p, p + d * z * 1.5], [z, z * .85], 6), bn, bone=f'tail{j + 1}'); T.add(tube([p, p + V3(0, -.25, -1) * z * 1.9], [z * .4, z * .1], 4), bn, bone=f'tail{j + 1}')
-            gt = q.stuff((.24, .040, .036, .28)); [T.add(tube(spline([P(x * .5, 1.03, z), P(x * 1.3, .86, z * 1.6 + .02), P(x * .9, .72 - .06 * j, z * 1.2)], 3), np.linspace(.024, .010, 7) * H, 5), gt, bone='tail1') for j, (x, z) in enumerate(((.05, .03), (-.06, .02), (.02, .05)))]
+            gt = q.stuff((.24, .040, .036, .28)); [T.add(tube(spline([P(x * .5, 1.03, z), P(x * 1.3, .86, z * 1.6 + .02), P(x * .9, .72 - .06 * j, z * 1.2)], 3), np.linspace(.027, .013, 7) * H, 5), gt, bone='tail1') for j, (x, z) in enumerate(((.05, .03), (-.06, .02), (.02, .05), (-.02, .045)))]
         nb = 12; V = []; ys = [1.47, 1.42, 1.32, 1.16, .98]
         for r, y in enumerate(ys):
             for i in range(nb + 1): a = i / nb * TAU; k = [.09, .185, .185, .165, .175][r] * (1 + .06 * math.sin(a * 4 + 1)); V.append(P(math.sin(a) * k * 1.08, y - (.12 * g.uniform(-.5, 1) if r == 4 and i < nb else 0) - (.10 if math.cos(a) > .3 and r > 2 and like == 'torso' else 0) * 0, math.cos(a) * k * .74))
@@ -789,12 +790,12 @@ def ghost(q, hide, head, horns, back, tail, ears, tris):
 # ------------------------------------------------------------------------------------------------ what has roots
 ROOT_ = dict(plant=(1.65, .070, 5, 3, 'maw'), mushroom=(1.45, .150, 3, 0, 'cap'), totem=(2.10, .210, 3, 0, 'none'), pillar=(1.95, .200, 4, 3, 'face'), pod=(1.05, .170, 2, 3, 'maw'), worm=(2.10, .165, 5, 0, 'maw'))
 def rooted(q, hide, head, horns, back, tail, ears, tris):
-    g, T, D, s, like = q.g, q.T, q.dial, q.s, q.like if q.like in ROOT_ else 'plant'; H, r, n, nl, own = ROOT_[like]; H *= s * D.get('tall', g.uniform(.93, 1.08)); r *= s * D.get('thick', g.uniform(.94, 1.10)); nl = int(D.get('lashes', nl)); nat = not head or head == 'natural'; lean = {'plant': .16, 'worm': .10, 'pillar': .05}.get(like, 0) * H; Z = lambda t: lean * (math.sin(t * math.pi * .9) * -.7 + t * t * 1.2); hl = {'plant': .46, 'worm': .44, 'pillar': .34, 'pod': .40}.get(like, .36) * s * D.get('headsize', 1.); top = H - (hl * .5 if like in ('plant', 'worm') else 0)
+    g, T, D, s, like = q.g, q.T, q.dial, q.s, q.like if q.like in ROOT_ else 'plant'; H, r, n, nl, own = ROOT_[like]; H *= s * D.get('tall', g.uniform(.93, 1.08)); r *= s * D.get('thick', g.uniform(.94, 1.10)); nl = int(D.get('lashes', nl)); nat = not head or head == 'natural'; lean = {'plant': .16, 'worm': .10, 'pillar': .05}.get(like, 0) * H; Z = lambda t: lean * (math.sin(t * math.pi * .9) * -.7 + t * t * 1.2); hl = {'plant': .46, 'worm': .44, 'pillar': .34, 'pod': .40}.get(like, .36) * s * D.get('headsize', 1.); top = H - (hl * .5 if like in ('plant', 'worm') else hl if like == 'pod' else 0)
     at = dict(hips=V3(0, .04 * s, 0)); kin = dict(hips=None); S = [V3(0, .06 * s + (top - .06 * s) * i / n, Z(i / n)) for i in range(n + 1)]; tips = {}; sn = [f'seg{i + 1}' for i in range(n)]
     for i, b in enumerate(sn): at[b] = S[i]; kin[b] = sn[i - 1] if i else 'hips'
-    at['head'] = S[n]; kin['head'] = sn[-1]; hd = unit(V3(0, .35, 1)) if like in ('plant',) else unit(V3(0, .55, 1)) if like == 'worm' else V3(0, .05, 1) if like in ('pillar', 'totem') else UP; tips['head'] = S[n] + (hd * hl if like not in ('mushroom', 'totem') else UP * .25 * s); at['jaw'] = S[n] + hd * hl * .3 - UP * .06 * s; kin['jaw'] = 'head'; tips['jaw'] = at['jaw'] + hd * hl * .4
+    at['head'] = S[n]; kin['head'] = sn[-1]; hd = unit(V3(0, .35, 1)) if like in ('plant',) else unit(V3(0, .55, 1)) if like == 'worm' else V3(0, .05, 1) if like in ('pillar', 'totem') else unit(V3(0, 1, .10)) if like == 'pod' else UP; tips['head'] = S[n] + (hd * hl if like not in ('mushroom', 'totem') else UP * .25 * s); at['jaw'] = S[n] + hd * hl * .3 - UP * .06 * s; kin['jaw'] = 'head'; tips['jaw'] = at['jaw'] + hd * hl * .4
     pets = int(D.get('leaves', {'plant': 5, 'pod': 6}.get(like, 0)) if like in ('plant', 'pod') else 0); Xh = unit(np.cross(UP + V3(0, 0, .01), hd)) if like != 'pod' else V3(1, 0, 0); Uh = np.cross(hd, Xh); pr = {'plant': .30, 'pod': .75}.get(like, .3)
-    for i in range(pets): a = i / pets * TAU + .3; o = Xh * math.sin(a) + Uh * math.cos(a); c = S[n] + hd * hl * .10 if like == 'plant' else S[1] * .6 + S[0] * .4; at[f'pet{i + 1}'] = c + o * (hl * .26 if like == 'plant' else r * .95); kin[f'pet{i + 1}'] = 'head' if like == 'plant' else 'seg1'; tips[f'pet{i + 1}'] = at[f'pet{i + 1}'] + (hd * hl * .95 + o * hl * .32 if like == 'plant' else UP * H * .68 + o * r * .10)
+    for i in range(pets): a = i / pets * TAU + .3; o = Xh * math.sin(a) + Uh * math.cos(a); c = S[n] + hd * hl * .10 if like == 'plant' else S[1] * .6 + S[0] * .4; at[f'pet{i + 1}'] = c + o * (hl * .26 if like == 'plant' else r * .95); kin[f'pet{i + 1}'] = 'head' if like == 'plant' else 'seg1'; tips[f'pet{i + 1}'] = at[f'pet{i + 1}'] + (hd * hl * .95 + o * hl * .32 if like == 'plant' else UP * H * .80 + o * r * .10)
     LA = []
     for m in range(nl):
         a = m / max(nl, 1) * TAU + g.uniform(.5, 1.2); d = V3(math.sin(a), 0, math.cos(a)); b0 = 1 if n > 2 else 0; c = S[b0] + (S[b0 + 1] - S[b0]) * g.uniform(.2, .8); lr = np.interp(c[1] / H, [0, 1], [1.1, .7]) * r * .8; L_ = g.uniform(.85, 1.15) * .95 * s; pts = [c + d * lr + (d * f + UP * u) * L_ for f, u in ((0, 0), (.26, .20), (.52, .16), (.74, -.06), (.88, -.30))]; LA.append((pts, d)); 
@@ -815,7 +816,7 @@ def rooted(q, hide, head, horns, back, tail, ears, tris):
         cr = .46 * s * D.get('cap', g.uniform(.88, 1.15)); c = S[n]; prof = [(.001, .30), (.20, .285), (.46, .225), (.74, .10), (.95, -.08), (1.0, -.19), (.93, -.20), (.70, -.06), (.35, .02), (.16, .03)]; V, F, _ = lathe([(a * cr, b * cr * D.get('cone', g.uniform(.9, 1.5))) for a, b in prof], 18); V = V * (1 + .05 * np.sin(np.arctan2(V[:, 0], V[:, 2]) * 3 + 1)[:, None] * [1, 1, 1]); Rm = turn((6, 0, g.uniform(-6, 6))).T
         if nat: hw = None
         capst = q.stuff(D.get('capcol', (.26, .085, .050, .40) if g.uniform() < .6 else (.30, .22, .13, .55)))
-    if hw: fin, _ = anyhead(q, C, at['head'] if like != 'pod' else S[1] + UP * .1 * s, hd if like != 'mushroom' else V3(0, 0, 1), hl, hw, 'eel', horns, ears, D.get('gape'))
+    if hw: fin, _ = anyhead(q, C, at['head'], hd if like != 'mushroom' else V3(0, 0, 1), hl, hw, 'eel', horns, ears, D.get('gape'))
     if like == 'totem':
         L = []; wd = q.dye(HIDE['wood'][0]) if hide in ('bald',) else q.st; bl = 5
         for i in range(bl):                                                  # blocks of it, each cut into a face
@@ -947,6 +948,7 @@ def beast(name, kind='quad', like=None, size=1., hide=None, head='natural', horn
     if extra: extra(T, q.at, q)
     q.spatter(blood)
     if q.lit and 'glow' not in T.r: T.r['glow'] = ((1., .62, .18), .42, 1.3)
+    J = np.array(list(q.at.values())); X = np.concatenate([p['V'] for p in T.P]); T.r.setdefault('scale', round(float(max(J[:, 1].max(), .16 * np.ptp(X, 0).max(), .3)), 3))     # what lies on the ground is not as small as its bones are low: the oven measures its grid of shadows by this, and a rope of four metres at a scale of 5 cm asks for 30 GB
     n = sum(len(p['F']) for p in T.P); most = 9000 if guardian else 4900
     if n > most and not dials.get('_again'):                                  # its skin has to give what its ornaments take
         body = max(len(p['F']) for p in T.P[:1] + [k['part'] for k in q.skins if k.get('part')]); return beast(name, kind, like, size, hide, head, horns, back, tail, ears, grows, blood, tone, eyes, guardian, extra, max(1300, body - (n - most) - 120) / q.kinder, seed, **dials, _again=1)

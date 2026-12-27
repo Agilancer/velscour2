@@ -106,7 +106,8 @@ export class Rig {
       } } if (mw < .002) return;
     const ax = Math.abs(fx), az = Math.abs(fz), u = ax / (ax + az || 1), z = fz < 0 ? 'b' : 'f', x = fx > 0 ? 'l' : 'r'; let got = 0;
     const put = (m, w, o, way) => { if (w < .01) return; const A = got ? MA : MB; sample(m, (way && m.go[1] * way < 0 ? 1 - ph : ph) * m.dur, A); if (o) blend(A, sample(o, o.go ? ph * o.dur : (this.t * (D.over.rate || 1)) % o.dur, MC), D.over.w ?? 1, 0); got += w; if (got > w) blend(MB, MA, w / got); }; for (const [g, w, o] of [[W.walk, 1 - run, W.owalk], [W.run, run, W.orun]]) { put(g[z], w * (1 - u), o, fz < 0 ? -1 : 1); put(g[x], w * u, o); }
-    for (let q = 0; q < 2; q++) { MB[MP + 3 + q * 3] *= 1 + (long - 1) * u; MB[MP + 5 + q * 3] *= 1 + (long - 1) * (1 - u); } MB[MP + 1] -= Math.max(0, long - 1) * .09; if (D.limp) { const s = Math.sin(ph * TAU); MB[MP + 1] -= D.limp * Math.max(0, s); MB[MP] -= D.limp * .5 * s; }
+    for (let q = 0; q < 2; q++) { MB[MP + 3 + q * 3] *= 1 + (long - 1) * u; MB[MP + 5 + q * 3] *= 1 + (long - 1) * (1 - u); } MB[MP + 1] -= Math.max(0, long - 1) * .09; if (D.level !== undefined && run < .99) { const m = W.walk[z]; if (m.lo === undefined) { m.lo = 9; for (let q = 0; q < 24; q++) m.lo = Math.min(m.lo, sample(m, m.dur * q / 24, MA)[MP + 1]); } MB[MP + 1] -= Math.max(0, (MB[MP + 1] - m.lo) * (1 - D.level[0]) + D.level[1]) * (1 - run); }          // `level`: a man under a door of iron does not bounce; at the longest moment of the step the legs pull him down, so between the steps he stays as low
+    if (D.limp) { const s = Math.sin(ph * TAU); MB[MP + 1] -= D.limp * Math.max(0, s); MB[MP] -= D.limp * .5 * s; }
     if (k < .99) for (let q = 0; q < 2; q++) { const i = MP + 3 + q * 3; MB[i] = lerp(REST[3 + q * 3], MB[i], k); MB[i + 2] *= k; } blend(M, MB, mw, mw, V.mw);
   }
 

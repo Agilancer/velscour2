@@ -20,8 +20,8 @@ HERO = dict(
     (r'block', dict(carry=.06)),
     (r'power_up|casting_2', dict(carry=.04, gaze=20)),
     (r'impact', dict(back=(14, .6), gaze=24, carry=.06)),
-    (r'^run', dict(back=(4, .15), gaze=2, carry=.10)),                                      # the game looks down on him from fifty degrees: whoever leans into the run shows his hood
-    (r'^(walk|strafe)', dict(back=(2, .15), gaze=2, carry=.14, lift=.6)),
+    (r'^run', dict(back=(4, .15), gaze=2, carry=.10, calm=.5)),                                      # the game looks down on him from fifty degrees: whoever leans into the run shows his hood
+    (r'^(walk|strafe)', dict(back=(2, .15), gaze=2, carry=.14, lift=.85)),
     (r'^(idle|turn)', dict(back=(3, .35), gaze=9, carry=.14, lift=.6)),
     (r'^(attack|slash)', dict(back=(7, .35), gaze=8, carry=.08, lift=.45)),
   ]))
@@ -48,9 +48,14 @@ def upright(q, a, k):
     up = rot(q, Y); fw = rot(q, np.array([0, 0, 1.])); fw = unit(fw * [1, 0, 1]); th = np.degrees(np.arccos(np.clip(up[..., 1], -1, 1))); ahead = (up * fw).sum(-1) / np.maximum(np.hypot(up[..., 0], up[..., 2]), 1e-9)
     want = np.where(th > a, a + (th - a) * k, th); want = th + (want - th) * step(ahead, -.6, .1); ax = unit(np.cross(up, np.broadcast_to(Y, up.shape)) + 1e-12); return mul(about(ax, np.radians(th - want)), q)
 
+def still(q, k):
+    """The breast turns to and fro with every step; a man behind a shield lets it turn only k times as far. About its own middle, round the plumb line."""
+    f = rot(q, np.array([0, 0, 1.])); a = np.unwrap(np.arctan2(f[..., 0], f[..., 2])); return mul(about(np.broadcast_to(Y, q.shape[:-1] + (3,)), (a.mean() - a) * (1 - k)), q)
+
 def fit(z, H, o):
     q = qn(z['q'].astype(float)); p = z['p'].astype(float); rest = z['rest'].astype(float); sho, l1, l2 = H; old = q.copy()
     for b in (0, 1, 2, 3): q[:, b] = upright(q[:, b], *o['back'])
+    if 'calm' in o: q[:, 2] = still(q[:, 2], o['calm']); q[:, 1] = still(q[:, 1], (1 + o['calm']) / 2)
     D = mul(q[:, 2], inv(old[:, 2]))
     for b in (5, 6): q[:, b] = mul(D, q[:, b])
     n = rot(q[:, 4], np.array([0, 0, 1.])); dn = -np.degrees(np.arcsin(np.clip(n[:, 1], -1, 1))); g = o['gaze']; want = np.where(dn > g, g + 6 * np.tanh((dn - g) / 24), dn); ax = unit(np.cross(unit(n * [1, 0, 1]), np.broadcast_to(Y, n.shape))); q[:, 4] = mul(about(ax, np.radians(dn - want)), q[:, 4])

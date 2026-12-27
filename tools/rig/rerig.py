@@ -2,7 +2,10 @@
 Universal Animation Library, a body made to be moved by recordings (only its weights are used, none of its motion). Paint, far levels, the cuts of a suit and the cloth of a skirt stay as they are.
    py tools/rig/rerig.py fit  <joints.json> <model>...                 where the joints belong, measured on the body (writes nothing into the models)
    blender -b --factory-startup --python tools/rig/mannequin.py -- <UAL1_Standard.glb> <joints.json> <mannequin.npz>
-   py tools/rig/rerig.py skin <joints.json> <mannequin.npz> [out folder]   the new skeleton and weights into assets/models/<model>.glb (or into the folder)
+   py tools/rig/rerig.py skin <joints.json> <mannequin.npz> [out folder] [from=folder]   the new skeleton and weights into assets/models/<model>.glb (or into the folder). from=: the models as they were
+       before the first time (their old weights say what is calf and what is coat): git show <commit>:assets/models/<model>.glb
+   py tools/rig/rerig.py line <mannequin.npz> <model>...   breeches under a coat: where a suit has no trousers above the thigh, one looks through the man at the first long step
+   py tools/rig/rerig.py look <model>...                   does every point under the knee hang on its own shin, and does the leg stay under the belt?
 What `fit` does, and why:
   the middle of the body is the middle: hips, spine, chest, neck and head at x = 0, and left and right the mirror of one another (where the model stands so);
   spine and chest where the recordings bend a back (45% and 70% of the way from the hips to the neck), not a hand's breadth under the neck;
@@ -74,6 +77,15 @@ def fit(m):
         if np.linalg.norm(l - r * [-1, 1, 1]) < .04: X[k + 'L'] = a; X[k + 'R'] = a * [-1, 1, 1]                     # unless the model itself stands with one foot before the other: then each side is its own
     return X
 
+# how much of a point beside the hip may go with the thigh, by its height over the joint (metres): under the belt it is all trousers, at the belt it is a belt
+SEAT = ([-.18, -.12, -.06, 0, .04, .08, .12], [1, .95, .86, .72, .56, .40, .28])
+
+def seat(P, X, w, own, arm):
+    """Trousers hang on a belt: what the thigh would carry away with every step stays with the pelvis, the more the higher it is."""
+    for s in 'LR':
+        k, h = own.index('thigh' + s), own.index('hips'); most = np.interp(P[:, 1] - X['thigh' + s][1], *SEAT); more = np.maximum(w[:, k] - most * w.sum(1), 0) * ~arm; w[:, k] -= more; w[:, h] += more
+    return w
+
 def weights(m, X, V, F, W, names):
     """The hero's skin hung on his bones by the mannequin's weights: every point takes those of the nearest place on the mannequin's skin, in the same part of the body."""
     own = [n for n in m['names'] if not n.startswith('sk')]; T = np.zeros((len(names), len(own)))
@@ -82,7 +94,11 @@ def weights(m, X, V, F, W, names):
     Wo = W @ T; tri = V[F]                                                                # the mannequin's skin, sown thickly: corners, middles of edges and of faces
     S = np.concatenate([V, tri.mean(1), (tri[:, 0] + tri[:, 1]) / 2, (tri[:, 1] + tri[:, 2]) / 2, (tri[:, 2] + tri[:, 0]) / 2]); wt = Wo[F]
     SW = np.concatenate([Wo, wt.mean(1), (wt[:, 0] + wt[:, 1]) / 2, (wt[:, 1] + wt[:, 2]) / 2, (wt[:, 2] + wt[:, 0]) / 2]); cls = np.array([part(own[i]) for i in SW.argmax(1)])
-    P = m['P']; out = np.zeros((len(P), len(own))); R = m['R']; reg = m['regions']
+    P = m['P']; out = np.zeros((len(P), len(own))); R = m['R']; reg = m['regions']; full = np.zeros((len(P), len(m['names']))); sk = np.array([n.startswith('sk') for n in m['names']]); old = np.zeros_like(full); np.add.at(old, (np.repeat(np.arange(len(P)), 4), m['J'].ravel()), m['Wt'].ravel())
+    if R is not None:                                                                     # the regions were painted from outside and call the back of a calf "torso": what hung on a leg or a hand before is leg or hand
+        R = R.copy(); body = old * ~sk; best = body.argmax(1); clear = (body.max(1) > .5 * old.sum(1)) & (R == reg.index('torso'))
+        for i, n in enumerate(m['names']):
+            if n[:-1] in ('thigh', 'shin', 'foot', 'fore', 'hand', 'fing', 'tip'): R[clear & (best == i)] = reg.index(part(n))
     for r, nm in enumerate(reg if R is not None else ['all']):
         who = (R == r) if R is not None else np.ones(len(P), bool); ok = PART.get(nm)
         if not who.any(): continue
@@ -92,9 +108,9 @@ def weights(m, X, V, F, W, names):
     whole = m['N'][0].get('extras', {}).get('whole'); I = I[whole[0]:whole[0] + whole[1]] if whole else I; f = inv[I].reshape(-1, 3); e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); e = np.unique(np.concatenate([e, e[:, ::-1]]), axis=0)
     G = np.zeros((n, len(own))); cnt = np.bincount(inv, minlength=n)[:, None]; np.add.at(G, inv, out); G /= np.maximum(cnt, 1); deg = np.bincount(e[:, 0], minlength=n)[:, None]
     for _ in range(4): A = np.zeros_like(G); np.add.at(A, e[:, 0], G[e[:, 1]]); G = np.where(deg > 0, G * .5 + A / np.maximum(deg, 1) * .5, G)
-    out = G[inv]; out /= np.maximum(out.sum(1, keepdims=True), 1e-9)
+    out = G[inv]; out /= np.maximum(out.sum(1, keepdims=True), 1e-9); out = seat(P, X, out, own, np.isin(R, [reg.index('armL'), reg.index('armR')]) if R is not None else np.zeros(len(P), bool))
     # the cloth of a skirt swings on its own chain of bones as before: that share stays, the body takes the rest
-    full = np.zeros((len(P), len(m['names']))); sk = np.array([n.startswith('sk') for n in m['names']]); old = np.zeros_like(full); np.add.at(old, (np.repeat(np.arange(len(P)), 4), m['J'].ravel()), m['Wt'].ravel()); cloth = old[:, sk].sum(1, keepdims=True)
+    cloth = old[:, sk].sum(1, keepdims=True)
     full[:, [m['names'].index(k) for k in own]] = out * (1 - cloth); full[:, sk] = old[:, sk]
     i4 = np.argsort(-full, 1)[:, :4]; w4 = np.take_along_axis(full, i4, 1); w4 /= w4.sum(1, keepdims=True); q = np.floor(w4 * 255 + .5).astype(int); q[:, 0] += 255 - q.sum(1); i4[q == 0] = 0
     return i4, q
@@ -108,8 +124,72 @@ def write(m, X, J4, W4, f):
     for k, i in enumerate(sk['joints']): ib[k, 3, :3] = -W[N[i]['name']]
     glb.put(j, b, sk['inverseBindMatrices'], ib.reshape(-1, 16)); glb.put(j, b, m['at']['JOINTS_0'], J4); glb.put(j, b, m['at']['WEIGHTS_0'], W4); glb.save(f, j, b)
 
+def grow(m, new, faces):
+    """More skin for a model: `new` = one array for every attribute, `faces` counts from 0 within it. They join the whole man and the cut of the legs, near and far; every other range moves along."""
+    j, b, at = m['j'], m['b'], m['at']; n0 = len(m['P']); A = j['accessors']; ia = j['meshes'][0]['primitives'][0]['indices']; I = glb.get(j, b, ia).ravel().astype(np.int64); E = m['N'][0]['extras']; ranges = [E[k] for k in ('whole', 'wholeLow') if k in E] + [r for k in ('cuts', 'cutsLow') for r in E.get(k, {}).values()]; more = (faces + n0).ravel()
+    def add(r):
+        nonlocal I
+        p = r[0] + r[1]; I = np.concatenate([I[:p], more, I[p:]])
+        for q in ranges:
+            if q is r: continue
+            if q[0] >= p: q[0] += len(more)
+            elif q[0] <= r[0] and q[0] + q[1] >= p: q[1] += len(more)
+        r[1] += len(more)
+    for whole, cuts in (('whole', 'cuts'), ('wholeLow', 'cutsLow')):
+        if whole not in E: continue
+        L, w = E.get(cuts, {}).get('legs'), E[whole]
+        if L and w[0] <= L[0] < w[0] + w[1]: add(L)                                        # the man is the sum of his pieces
+        else:
+            add(w)
+            if L: add(L)
+    E['tris'] = E.get('tris', 0) + len(faces); data = {}
+    for k, i in at.items():
+        a, t, n, s, o = glb.where(j, i); v = np.concatenate([glb.get(j, b, i), np.asarray(new[k]).astype(t).reshape(-1, n)]); a['count'] = len(v)
+        if 'min' in a: a['min'], a['max'] = v.min(0).tolist(), v.max(0).tolist()
+        q = np.zeros((len(v), s), 'u1'); q[:, :t.itemsize * n] = v.view('u1').reshape(len(v), -1); data[a['bufferView']] = q.tobytes()
+    a = A[ia]; assert n0 + len(new['POSITION']) < 65536 or a['componentType'] == 5125; a['count'] = len(I); data[a['bufferView']] = I.astype(glb.KIND[a['componentType']]).tobytes(); out = bytearray()
+    for i, v in enumerate(j['bufferViews']):
+        d = data.get(i) or bytes(b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]); out += b'\0' * (-len(out) % 4); v['byteOffset'] = len(out); v['byteLength'] = len(d); out += d
+    j['buffers'][0]['byteLength'] = len(out); m['b'] = out
+
+def lining(m, V, F, W, names, own):
+    """Breeches: hips and thighs of the mannequin, drawn in until they lie under everything the suit has there, hung on the hero's bones, in the darkest cloth of his own legs."""
+    import fast_simplification, io; from PIL import Image
+    X = m['world']; T = np.zeros((len(names), len(m['names'])))
+    for i, n in enumerate(names):
+        for k, w in ours(n).items(): T[i, m['names'].index(k)] = w
+    Wo = W @ T; arm = Wo[:, [i for i, n in enumerate(m['names']) if part(n)[:3] == 'arm']].sum(1) > .1; lo, hi = X['shinL'][1] + .10, X['hips'][1] + .07; ok = (V[:, 1] > lo) & (V[:, 1] < hi) & ~arm; f = F[ok[F].all(1)]
+    u, f = np.unique(f, return_inverse=True); f = f.reshape(-1, 3); key = np.round(V[u] / 1e-4).astype(np.int64); _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); v = V[u][first]; f = inv.ravel()[f]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    if len(f) > 420: v, f = fast_simplification.simplify(v.astype('f4'), f.astype('i4'), target_count=420); v = v.astype(float)
+    _, i = cKDTree(V).query(v); w = Wo[i]; w = w / w.sum(1, keepdims=True); own0 = [k for k in range(len(m['names'])) if not m['names'][k].startswith('sk')]; w[:, own0] = seat(v, X, w[:, own0], [m['names'][k] for k in own0], np.zeros(len(v), bool)); w /= w.sum(1, keepdims=True)
+    I = glb.get(m['j'], m['b'], m['j']['meshes'][0]['primitives'][0]['indices']).ravel().astype(int); a, l = m['N'][0]['extras']['whole']; S = m['P'][I[a:a + l].reshape(-1, 3)]; y = S[..., 1]; S = S[(y.max(1) > lo - .05) & (y.min(1) < hi + .05)]; e1, e2 = S[:, 1] - S[:, 0], S[:, 2] - S[:, 0]
+    for q in range(len(v)):                                                               # from the bone outwards: the first thing the suit has there is its trousers, and the breeches stay 8 mm under it
+        s = 'L' if v[q, 0] > 0 else 'R'; th, sh = X['thigh' + s], X['shin' + s]; t = np.clip((th[1] - v[q, 1]) / (th[1] - sh[1]), 0, 1); c = th + (sh - th) * t; c[1] = v[q, 1]; c[0] *= np.interp(v[q, 1] - th[1], [-.10, .06], [1, .35]); d = v[q] - c; L = np.linalg.norm(d)
+        if L < 1e-6: continue
+        d /= L; h = np.cross(d, e2); k = (e1 * h).sum(1); g = np.where(abs(k) < 1e-12, 1, k); o = c - S[:, 0]; uu = (o * h).sum(1) / g; z = np.cross(o, e1); vv = z @ d / g; tt = (e2 * z).sum(1) / g; hit = (abs(k) > 1e-12) & (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (tt > .03); L2 = min(L - .006, (tt[hit].min() - .008) if hit.any() else 9); v[q] = c + d * max(L2, .03)
+    n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); [np.add.at(n, f[:, k], fn) for k in range(3)]; n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+    # the darkest dull cloth of his own legs
+    j, b, at = m['j'], m['b'], m['at']; UV = glb.get(j, b, at['TEXCOORD_0']); vw = j['bufferViews'][j['images'][0]['bufferView']]; im = np.asarray(Image.open(io.BytesIO(bytes(b[vw['byteOffset']:vw['byteOffset'] + vw['byteLength']]))).convert('RGB')).astype(float); leg = np.isin(m['R'], [m['regions'].index('legL'), m['regions'].index('legR')]) & (abs(m['P'][:, 1] - X['thighL'][1] + .18) < .14); uv = UV[leg]; px = im[np.minimum((uv[:, 1] / 65535 * im.shape[0]).astype(int), im.shape[0] - 1), np.minimum((uv[:, 0] / 65535 * im.shape[1]).astype(int), im.shape[1] - 1)]; lum = px.mean(1); dull = px.max(1) - px.min(1); rank = abs(lum - np.percentile(lum, 22)) + dull * .5; pick = uv[rank.argmin()]
+    J4 = np.argsort(-w, 1)[:, :4]; q4 = np.take_along_axis(w, J4, 1); q4 /= q4.sum(1, keepdims=True); q4 = np.floor(q4 * 255 + .5).astype(int); q4[:, 0] += 255 - q4.sum(1); J4[q4 == 0] = 0; tn = np.cross(n, [0, 0, 1.]); tn /= np.maximum(np.linalg.norm(tn, axis=1, keepdims=True), 1e-9)
+    print(f"  {m['N'][0]['name']}: {len(f)} triangles of breeches, colour {px[rank.argmin()].astype(int).tolist()}")
+    grow(m, {'POSITION': v, 'NORMAL': np.round(n * 127), 'TANGENT': np.concatenate([np.round(tn * 127), np.full((len(v), 1), 127)], 1), 'TEXCOORD_0': np.tile(pick, (len(v), 1)), 'JOINTS_0': J4, 'WEIGHTS_0': q4, '_REGION': [m['regions'].index('legL' if x > 0 else 'legR') for x in v[:, 0]], '_AO': np.full(len(v), 90), '_SLOT': np.zeros(len(v))}, f)
+
+def look(m):
+    """Points under the knee that do not hang on their own shin or foot; points of the trousers over the hip joint that go with the thigh."""
+    P, n, X = m['P'], m['names'], m['world']; w = np.zeros((len(P), len(n))); np.add.at(w, (np.repeat(np.arange(len(P)), 4), m['J'].ravel()), m['Wt'].ravel()); cloth = w[:, [i for i, k in enumerate(n) if k.startswith('sk')]].sum(1); lost, away = 0, 0
+    for s, g in (('L', 1), ('R', -1)):
+        q = (P[:, 1] < X['shin' + s][1] - .06) & (cloth < .3) & (P[:, 0] * g > 0); lost += int((w[q][:, [n.index('shin' + s), n.index('foot' + s)]].sum(1) < .5).sum()); q = (P[:, 1] > X['thigh' + s][1] + .04) & (cloth < .3); away += int((w[q, n.index('thigh' + s)] > .62).sum())
+    return lost, away
+
 if __name__ == '__main__':
-    cmd, jf = sys.argv[1], sys.argv[2]
+    cmd, jf = sys.argv[1], sys.argv[2]; frm = next((a[5:] for a in sys.argv if a.startswith('from=')), HERE); sys.argv = [a for a in sys.argv if not a.startswith('from=')]
+    if cmd == 'look':
+        bad = 0
+        for name in sys.argv[2:]: l, a = look(read(f'{HERE}/{name}.glb')); bad += l + a; print(f'{name:24} under the knee on something else: {l:4}   over the hip with the thigh: {a:4}')
+        sys.exit(bad > 0)
+    if cmd == 'line':
+        Z = np.load(jf); names = [str(n) for n in Z['names']]
+        for name in sys.argv[3:]: m = read(f'{HERE}/{name}.glb'); assert 'lined' not in m['N'][0]['extras'], name + ' has its breeches'; lining(m, Z['V_' + name].astype(float), Z['F'], Z['W'].astype(float), names, None); m['N'][0]['extras']['lined'] = 1; glb.save(f'{HERE}/{name}.glb', m['j'], m['b'])
     if cmd == 'fit':
         out = {}
         for name in sys.argv[3:]:
@@ -119,5 +199,5 @@ if __name__ == '__main__':
     elif cmd == 'skin':
         Z = np.load(sys.argv[3]); to = sys.argv[4] if len(sys.argv) > 4 else HERE; names = [str(n) for n in Z['names']]
         for name, J in json.load(open(jf)).items():
-            m = read(f'{HERE}/{name}.glb'); X = {k: np.array(v) for k, v in J.items()}; i4, w4 = weights(m, X, Z['V_' + name].astype(float), Z['F'], Z['W'].astype(float), names); write(m, X, i4, w4, f'{to}/{name}.glb')
+            m = read(f'{frm}/{name}.glb'); X = {k: np.array(v) for k, v in J.items()}; i4, w4 = weights(m, X, Z['V_' + name].astype(float), Z['F'], Z['W'].astype(float), names); write(m, X, i4, w4, f'{to}/{name}.glb')
             held = np.bincount(i4.ravel(), w4.ravel() / 255., len(m['names'])); print(f"{name:24} " + ' '.join(f"{n} {h:.0f}" for n, h in zip(m['names'], held) if not n.startswith('sk')))

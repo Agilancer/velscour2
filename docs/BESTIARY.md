@@ -243,6 +243,22 @@ What stands there: the horse and his rider, nine metres of box, from whom somebo
 
 Left out of its card: the swan, the bear, the wheelbarrow man, the scare hedge; two of the three regents; and the three mazes one inside the next are rooms and not rings. No critic has seen this place.
 
+## The Gallows Oak: four hundred ropes
+
+*One tree, four hundred ropes, no empty ones.* A bare hill under combed hemp, and the hour before a hanging; it has been that hour for a long time. No trees but one: gibbets, wheels and irons where trees would stand, trodden earth where everybody was led, and hurdles of split willow on which people were drawn up here. The ropes begin a long way from the tree. They come down out of the dark, and nobody has seen the other end of one. On the hilltop stands the oak itself, and one sees it before one has any business with it. **Only here: the ropes come down.** Now and then one of them has somebody on it. He is set on his feet and does what he can, and after a dozen breaths he is wanted above again. Whoever is cut down before that stays down, and it does one good (18 of the hundred more damage for nine seconds).
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Hanged by the Neck** `v_oak_neck` | His neck is as long as an arm by now. He wears the shift they give one for it. | crowd | Takes the **noose** from his own neck and throws it, and draws you in. | Like a puppet whose strings somebody holds who is not looking. |
+| **Hanged by the Heel** `v_oak_foot` | They say it takes three days. He has found that out to be wrong. | hunter | A pendulum: **through you, and back through you**. | He never touches the ground. All of him swings from one ankle. |
+| **Hanged in Irons** `v_oak_cage` | They forged the cage to his measure, and then he grew. | heavy | **Spins in his irons.** Whoever stands close enough to hug him is not hit. | Lurching, and one hears it. |
+| **Drowned in a Sack** `v_oak_sack` | Sewn in, with what was left of the pond. | crowd | Throws itself down, and **the pond is where it lands**. | Like a leech. |
+| **Drawn, and Laughing** `v_oak_drawn` | By four horses. It came out as eight limbs and a joke he alone knows. | caster | **Laughs his teeth** at you. | On all his hands, belly up, the face the wrong way round. |
+| **The Gallows Oak** `v_oak_lord` | *Four hundred ropes, and no empty ones.* What was hung on it has gone into the wood. The hollow is a mouth by now. | guardian | A **root** under the hill that knows where you are. A **rope** that lifts you among the others for two breaths, and there is one place left. From two thirds on it **lets go of the oldest**. In the last third the **lowest bough** goes over the whole hilltop, once. | It has never taken a step. |
+
+What stands there: the beam over the way up, where one is measured in passing, the triple tree with room for twenty-four, the ropewalk that went on when the hemp ran out, the ducking stool, everybody's boots in one heap, roots as high as a gate, and hands of glory for light. The steps are planks on pegs, up which one was led.
+
+**Left out, for the critics' pass**: the hangman and his ladder; those who hang by the wrists; crows that get up when somebody comes; a last rope that is made to one's own measure. **Known to be wrong**: the ropes that hang over the way come out of the plain dark and swing all in one time; seen from above the man in irons is a dark ball, and the one in the sack a pale heap, until they move; on the phone the crown of the oak lies behind the bar of the guardian; what hangs on the oak itself does not swing. *No critic has seen this place.*
 ## The Ring of Teeth: it is not mushrooms
 
 *Mushrooms in a circle. It is not mushrooms.* A secret place beside the Labyrinth, and very small: one has stepped into the ring, and now a coin is a table and a shoe is a barn. The ground is gum, dark rose and wet, with milk standing in the creases; the walls are the back teeth of somebody large, and some have a light on in the hole. Hardly any light comes from above. It comes out of the ground, from the mushrooms, whose caps are crowns and whose stalks are gum. **Only here: size.** Two teeth cut through the floor, a white one and a black one. Whoever takes the white one is half as big again for eleven seconds, hits harder, and what is small lies under his boots; whoever takes the black one is small, and nobody is as quick as somebody small. Foes take them too, and a wisdom tooth that has grown is a thing to be seen. Five kinds and a guardian; none is met elsewhere.
@@ -390,6 +406,23 @@ A town, not a fight: nobody here is a foe. Six decks on legs over black water, j
 Eight people and four beasts walk, sit and work between them. Made by `src/lands/quicktown.js` (plan `platforms`) and `tools/blend/quickhouse.py`; the way through it lies between the Fungal Grotto and the Iron Express, and walking in opens the train.
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
+
+## The Plague Sewers: they walk in step
+
+Under Stiltwick. *Brick arches and slow green water. The rats walk upright, and in step.* Naves of brick the colour of liver, the ribs of the vault broken off over the walls, and beside the way, in every one of them, a channel of bile that hardly moves. There is no light but tallow: on hoops, on the ground, in the wall, where somebody was let in standing and turned to wax. The doctors have been through here with chalk, and kept count: doors, beds, coffins and people have a number in a circle. At the end stands their kettle, Mother Blight, seven metres of iron with a face, on four feet, sick over her own chin; the channels are what she could not keep down. **Only here: the procession.** The light goes down, a drum begins, and then two hundred candles come down the tunnel from wall to wall, in step. Where a candle burns in the wall, or where rounds of tallow have been set down, it goes by; whatever else stands in its way is trodden flat, foes as well. And whoever kills its rats on the way finds it shorter at the end. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Upright Rat** `v_gully_rat` | A surplice off a dead canon, a candle, and three more exactly like it. | crowd | **Tips its candle at you**, and what lands stays soft and holds your boots. | Upright and in step, praying where they stand. |
+| **Rat King** `v_gully_king` | Seven, grown together by the tails. It has no front. | bruiser | Rolls **over you along a told line**, all seven noses one way. | It rolls to whichever is hungry. |
+| **Blister-eyed Pilgrim** `v_gully_blister` | He walked here to be healed, and his head came up in blisters. There is an eye in each. | caster | Squeezes, and they **run out over you in a fan**. | On a crook, one leg after the other. |
+| **Canal Heretic** `v_gully_heretic` | He said it was in the water. They crowned him with nails and gave him the grating to keep. | heavy | **The grating goes out over the floor and comes home with you in it.** | Long, upright, in no hurry. |
+| **Three Under One Blanket** `v_gully_blanket` | Since the great cold. They sleep in turn. | wall | They **cough one after the other**: three clouds, a breath between them. | In heaves: two pull, one is pulled. |
+| **The Rat Procession** `v_gully_procession` | *They came for the doctor. They have kept him fed.* Forty pairs of feet under one embroidered pall, candles down both sides, and in front a chair with the last man who tried to poison them. | guardian | Walks **a figure over the floor that burns behind it**; beats **the drum: two rings with holes in them**. Under two thirds it has come apart, and **two of them cross** where you stand; some let go of the pall and come by themselves. In the last third **the doctor throws the bottles** he had meant for them. | A hem that never lifts, and under it feet, in step. |
+
+What stands there: the mouth of the great drain with its grating bent outward (everybody who is down here came in by it), cells with a hand still through the bars, the bunks of the pest house, beds in which one plants a man and cuts mushrooms after nine days, the smugglers' punt, and a hill of wax with the first of them sitting in it who ever walked upright.
+
+**Left out, for the critics' pass**: the rod man, the rat-catcher and the tosher of its card; that only the flanks of the guardian are soft; that it really becomes two; the lamp that burns under the water. **Known to be wrong**: from above the rat king is a dark heap until it rolls; the pilgrim is small in a crowd and its eyes are only told apart close by; the treads of the stair are striped harder than anything else in the picture; the procession walks through what stands in its way; the drum of the guardian moves with the pall and is never seen to be struck. *No critic has seen this place.*
 
 ## Rules for new ones
 

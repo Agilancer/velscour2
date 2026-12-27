@@ -113,3 +113,41 @@ Works: straw gold under a low moon, wheat as walls, and in every room one great 
 6. Brown on brown at game distance: plough_ghoul, gleaner, skirt of the rook_nurse, haunch of the hound, shins of turnip_jack → each one light and one dark group that are not straw.
 7. Blades seen on their narrow side vanish: wheel, gleaner, groom → twice as wide, flat side turned up, bright edge of 3 cm.
 8. No death to be seen of hired_man, bride and parson → take the pictures, or say that they have none.
+
+## Second look
+
+Judged from `court13b`, near and mid level; every fault was cut out and enlarged. Numbers are light of 0 to 255 in boxes set by hand, so give or take five. The pictures of the line-up are a little older than those of the studio.
+
+### rook_nurse: 8 APPROVE
+Must 1, foot without a leg: **cured**. In `walk`, `run`, `eggs`, `hurt` and all three deaths every foot comes out under the hem or on a shin, near the skirt and with no floor between; the line-up is clean too.
+1. [should] right arm in `walk` and `run`, all moments: it no longer lies across the face, but now it stands up behind the shoulder as a thin crooked stick, the hand beside the nest and touching nothing → hand on the rim of the nest, or arm down.
+2. [should] skirt at mid, from behind and in the third and fourth game camera: the light underskirt cuts through the brown one in five hard-edged wedges → pull the underskirt 3 cm inward at mid and far, or leave it out above the hem.
+3. [should] line-up, by the black candle: skirt and sleeves are one pale brown (middle 80, floor 100) → hem darker and wet.
+
+### gleaner: 8 APPROVE
+Must 1, corn at the level of a phone: **cured**. The crown is full, wider than the near one, with a dark root and red ears, and is seen at once in the line-up. Must 2, body at that level: **cured**. Pale back, blades and skull make one light line, the skirt is dark, elbows and knees are there.
+1. [should] colour between the levels: near the corn is grey and blighted, at mid it is bright gold. Whoever comes close changes colour, and gold is the colour of the land → paint of mid and far like near, one step lighter at most.
+2. [should] root of the crown at mid (first game camera, line-up): the dark dome is a smooth brown lump like a helmet between back and corn → twelve short dark stalks on it.
+3. [should] face view and back at mid: pale blue kite-shaped leaves with hard corners at the root of the corn → delete, or straw colour.
+
+### straw_bride: 8 APPROVE
+Must 1, legs through the skirt: **cured**. In all sixteen moments of `walk` and `run`, near, and in the eight I enlarged at mid, no shoe and no shin comes through the cloth; she glides.
+1. [should] train, `walk` 2, 3 and 5, `run` 4: STILL dark brown below and white above, it flashes from one to the other → same paint on both sides, inside ×.6.
+2. [should] train at mid, back view: a shard lies on the floor beside the skirt with air between → keep the ring that joins it.
+3. [should] `dieF` 1.62 and 1.87: head, arms, sickles and a rag of the train are seen, no skirt; it is behind her or in the floor, the picture does not say → look at it from the side, hip up if it has sunk.
+4. [should] line-up by the lamp: better (darkest tenth 94, was 113), the sickles are dark now; the face is still not found under the crown → brow 10 degrees up.
+
+### crowfield: 8 APPROVE
+Must 1, hero and foes washed out by a lamp: **partly**, and I take back that it is a must of this land. The Paladin by the lamp has 72 to 76 in his darkest tenth (was 88 in the same box), two thirds of the floor and not the half I asked for; away from it 42 of 95. But I had compared him with the temple and the Frozen Ossuary only, the two that suit my case. Measured in the same way in `all_open_lands.jpg`, darkest tenth against floor: Crowfield .66, Weeping Orchard .85, Infernal Forge .86, Forsaken Wilds .89, Thornwood Barrow .90, Gallows Road .72; temple .36. It belongs to the lamps of the whole game. Here he is found by his cold blue on gold and by his dark outline.
+Also cured: the fire (torn, orange, no drops), haze in `burning`, trails of blood, outline of the furrows; the maypole with its dancers is the best room of the land.
+1. [should] lamps of all lands: haze and warm light take the dark out of figures → one repair for the whole game: haze halved within 3 m of figures, cold rim kept.
+2. [should] ground: its hue has gone from 30 to 34 degrees to 27 or 28, more orange than before. The leaves of the Weeping Orchard have 27, the straw of the Forsaken Wilds 30. Rows and wheat still tell it apart at a glance, a bare floor without them does not → back to 36 to 40, saturation .55.
+3. [should] rows of stubble: STILL the same diagonal in all twelve rooms, as loud as a figure → turn the direction by room, contrast down by a third.
+4. [should] scarecrows and hanged men: STILL trousers and skirts at 1 to 8, sleeves up to 197, the hardest contrast in the picture → black up to 25, white down to 150.
+5. [should] maypole: white dashes along both edges of the pole, like a seam that lets light through; ribbons as straight as boards → weld the edges, let the ribbons sag by 20 cm.
+6. [should] cost: inside the limits of `perf.js` at mid (700 thousand and 330, shadows counted). `level_layout.md` says 320 thousand and 140; one of the two papers is wrong. Pictures at low 174 MB: STILL over 170 → hand props at 512.
+
+### What else was changed
+- **walking_rick: one thing better, two worse.** Better: three rings of thatch, body and hood in one straw, pale man, closed top. Worse: 1. [should, soon] deaths: he used to sit flat on the floor, now he lies in the air. `dieF` from .97 to 2.12 with clear floor between belly and shadow, held up by one thin arm; `dieS` most likely the same, `dieB` a little → root down until hood and belly touch, arms may go into the floor. 2. [should] in the line-up the hood has come to the colour and nearly the light of the ground (middle 66, floor 84; was 39 and 74) → underside and lowest ring dark, so that the outline stays. Not cured: the arm in the flank goes in and out of the thatch in `walk`; new are flat black notches with hard corners on the cone (face view). I leave him at 8.
+- **hired_man: not worse.** Three deaths are there now and they are good, the trousers are a step apart from the coat. The heel STILL hangs as a block under the boot (back view).
+- **v_maypole, v_couple, v_scare_*, fire:** none is worse; see points 4 and 5.

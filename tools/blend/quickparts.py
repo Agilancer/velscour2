@@ -21,6 +21,7 @@ def st_blocks(T):
 def side(T, s, i, full=True):
     """What closes a flight at its side, so that a single one has cheeks; between two that stand together nobody sees it."""
     V = [(s * 1.985, -.05, 2 - .02)]; [V.extend([(s * 1.985, .25 * (j + 1) - .03, Z(j) - .02), (s * 1.985, .25 * (j + 1) - .03, Z(j + 1) - .02)]) for j in range(8)]; V.append((s * 1.985, -.05, -2)); n = len(V); c = (s * 1.985, .3, -1.4); F = [(k, (k + 1) % n, n) for k in range(n)]; T.add((np.array(V + [c]), np.array(F), None), T.c(i, .8) if isinstance(i, int) else i)
+def halves(g): c = g.uniform(-.6, .6); return ((-2, 2),) if g.uniform() < .5 else ((-2, c), (c + .02, 2))          # one log across, or two that meet
 @stair_
 def st_logs(T):
     """logs held by stakes, trodden earth behind each"""

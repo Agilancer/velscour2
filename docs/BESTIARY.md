@@ -243,6 +243,22 @@ What stands there: the horse and his rider, nine metres of box, from whom somebo
 
 Left out of its card: the swan, the bear, the wheelbarrow man, the scare hedge; two of the three regents; and the three mazes one inside the next are rooms and not rings. No critic has seen this place.
 
+## The Ring of Teeth: it is not mushrooms
+
+*Mushrooms in a circle. It is not mushrooms.* A secret place beside the Labyrinth, and very small: one has stepped into the ring, and now a coin is a table and a shoe is a barn. The ground is gum, dark rose and wet, with milk standing in the creases; the walls are the back teeth of somebody large, and some have a light on in the hole. Hardly any light comes from above. It comes out of the ground, from the mushrooms, whose caps are crowns and whose stalks are gum. **Only here: size.** Two teeth cut through the floor, a white one and a black one. Whoever takes the white one is half as big again for eleven seconds, hits harder, and what is small lies under his boots; whoever takes the black one is small, and nobody is as quick as somebody small. Foes take them too, and a wisdom tooth that has grown is a thing to be seen. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Tooth Fairy** `v_teeth_collector` | An honest one: she pays. She has never asked whether it was loose. | crowd | **The pliers go out on a chain**, and what they hold comes with them. | Skips, light, one shoulder always first. |
+| **The Counter** `v_teeth_counter` | Thirty-two to a mouth. It has never come out right, and he begins again with yours. | caster | **Counts out loud, along a line**, and every number is a blow, the last one on you. | Totters behind an abacus that is wider than he is. |
+| **Needle Knight** `v_teeth_knight` | A thimble for a helm, a button for a shield. Never beaten, since he was never larger than a thumb. | hunter | **Runs along his own needle**, through you and out behind. | Marches as if there were music. |
+| **Wisdom Tooth** `v_teeth_molar` | It came late, it is as heavy as an ox, and it is square. | heavy | Sits down, and **it goes through the whole jaw**, in a ring with three gaps. | On its roots, like a crab that has been insulted. |
+| **Milk Teeth** `v_teeth_swarm` | There is a cloth under them, and nothing under the cloth. | small, many | **Go down into the gum and cut through again** under you. | They roll over each other. |
+| **The Smallest Queen** `v_teeth_queen` | *As tall as a hand. She has never had to shout.* She drives the mouth of somebody who did, from a seat on the palate, with reins. | guardian | **The whole mouth, once**; a broadside of teeth; whistles for the little ones from two thirds on; in the last third **they all come out**, in a spiral. | It walks on six fingers and snaps at flies. |
+
+What stands there: the shoe, six metres of it, lived in, with a chimney through the toe, and the foot still inside; a thimble on three teeth in which something is being cooked; a reel of red thread, of which every end goes to somebody's tooth; a jug that has been knocked over; the savings; grass like pines, and a daisy one does not want to see from below. The steps are teeth too, worn by many boots.
+
+Left out of its card: the wing polisher, the beetle rider and the ant with a face. Known wrong: seen from above the shut mouth of the guardian looks a little like a pie, and the shoe stands with its top outside the picture on a phone. No critic has seen this place.
 ## The Moth Cathedral: it eats the light one brings
 
 The third place of the Dark Forest. *Candles do not last here, and neither do candle-makers.* Nobody has laid a stone here for a long time: the walls are spun, layer over layer, over what the walls once were, and what lies on the floor is not dust but scales. In the windows there are wings instead of glass, and they glow when something flies behind them. The rose at the end of the nave is one wing, seven metres of it, and it moves. **Only here: light is bait.** Your own light is seen; it grows dimmer, and now and then two of the small ones come for it. But in the rooms there stand cold bowls. Whoever steps up to one lights it, and for seven breaths everything there that has wings, or ever wanted some, forgets him, goes to the fire and burns; then the bowl has been eaten and is cold for a while. Five kinds and a guardian; none is met elsewhere.
@@ -259,6 +275,23 @@ The third place of the Dark Forest. *Candles do not last here, and neither do ca
 What stands there: spun walls with openings for whoever flies, a window that is a wing, and one in which somebody is still pushing; pillars of wound silk, a saint to whom they have given wings; pews spun over, with a guest; an organ whose pipes are pupae; the womb, warm and lit from inside; the wrapped, in threes; candles that have been licked down. The steps are under the silk too, and one goes up them on a cushion.
 
 **Left out, for the critics' pass**: the dust nuns, the thieves of wings, and that a pupa opens and something is in it. **Known to be wrong**: in a crowd the priests look like a heap of brown wings, and what one sees of them is what they send; the choir is taken for a rock until it sings; a barbarian on auto-play died six times on one walk, four of them in the nave, because he stands in what the priests leave lying (in the Black Wood he does no better); the guardian stood between 52 and 106 seconds, by how many the synod had called; on the steps the silk is as bright as skin. *No critic has seen this place.*
+
+## The Hollow King's Barrow: everything here belongs to somebody
+
+The fourth place of the Dark Forest, and a secret one. *A grave with a door handle on the inside.* They dragged a ship up here, put in everything a king needs, and everybody, and heaped the hill over it; the boards have held in some places and in others the hill has come in, and it still does, a thread at a time. **No lamp is lit and no flame burns**: what light there is comes from the gold. **Only here: grave goods.** In every room there stands a piece that belonged to somebody. Whoever lifts it (or breaks it) has it: gold, now and then a thing to wear, and for forty breaths the luck that lay in it, a sword arm, a horse, an eye. But its owner lies beside it and has only been asleep. Each further piece is worth more, and who gets up for it is worse; and he at the end has counted them, and strikes the harder for each. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **House Guard** `v_king_guard` | He is one half of a wall. The other half stands next to him. | guard | Pushes, and **a wall of bronze comes on** without him and shoves you before it. | In step, shield first. |
+| **Axe Bearer** `v_king_axe` | On his helmet there is a boar, on his belt there are the last three. | bruiser | **Once round with the whole of the haft**: whoever stands close to him stands well. | Prowls, and leans on it when he waits. |
+| **Cup Woman** `v_king_cup` | She has gone round with it once an evening, for nine hundred years. | healer | **Another round for everybody**: gold runs over to whoever is hurt, and he is whole again. | As if she must not spill anything. |
+| **One Grave, Two** `v_king_rider` | It was a narrow one, and they have grown together. | runner | Comes **nine metres in a straight line**, both of them. | At a walk, and then not at all at a walk. |
+| **Hound of Wire** `v_king_hound` | They did not want to kill the dog. So they made one. | swarm | **Leaps, and is made of wire**; all of it is sharp. | Low, quick, with its head aslant. |
+| **The Hollow King** `v_king_hollow` | *A mask, a mantle, a sword, and nothing in between.* The antlers belong to the mask. | guardian | **One sword, three ways** it might have gone. **Calls in what he is owed**: every coin comes to him, and you with them. From two thirds on he bids the guard **to the oars**. In the last third he **changes the mantle with you**: where it hung, there are you. | As if there were nobody in it. |
+
+What stands there: the side of the ship with the hill coming in between the strakes; the bank with three shields in it; one who sits in the wall with coins on his eyes; carved posts, and a stem with a serpent's head; a hall set for a feast, with a guest who has stayed; a waggon, a bridled horse that knelt down for it, a hoard with an arm in it; a wall of shields with one gap. Round about the ribs of others that nobody dug for. At the end the ship itself, eight metres, full to the gunwale. The stair is a gangway between shields.
+
+**Left out, for the critics' pass**: the skald and the smith; that a piece can be put back. **Known to be wrong**: in the full light of three lamps the haze is thick and everything goes one shade of gold; seen from above the Axe Bearer is a brown pelt with a burning face, and nobody will find the boar on his helmet; the serpents of the avenue stand before the hero when he walks behind them, and are dotted out; on auto-play he lifts every piece as soon as it is quiet, so only a player really decides; the rider has 5,900 triangles where 4,900 are allowed. *No critic has seen this place.*
 
 ## The Iron Express: everybody aboard has a job
 

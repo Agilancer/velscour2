@@ -292,6 +292,23 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## The Reedmaze: everything is an outline first
+
+The second place of the Drowned Fen. White morning fog over ankle-deep water, and dead reed twice as high as a man: whatever comes is seen as an outline before it is seen as anything else. A road of grey duckboards runs through it, and one goes from one opening in the reed to the next. Three channels, three beasts, say the ferrymen; they are right about the channels. **Only here: the furrow.** A line of reed parts and runs towards your feet, and nobody is to be seen in it. Strike into it before he is out, and he comes out stunned and half dead, and you hit harder for a while; step off it at the last moment, and he comes out where you were; do neither, and he has you. And a reed man who is cut through gets up as two thin ones. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Reed Man** `v_punt_reedman` | A sheaf with somebody bound into it at the neck and at the waist. | crowd | **Cut reed comes up out of the water**, edge first, in a line that bends after you. Cut through, he is two. | Pulled up by the collar, swaying when he stands. |
+| **Fen Crawler** `v_punt_crawler` | One takes it for a bank with reed on it, and for the best place to stand. | ambusher | Goes **under, and what you stand on goes over**. | On four bent legs, its garden on its back. |
+| **Poleman** `v_punt_poleman` | The ferryman. He carries his boat on his back now, upright, twice as high as himself. | heavy | The pole **once round at the height of your knees**; beside him one is safe. | Wading, though it is dry there. |
+| **Trap Man** `v_punt_trap` | He looked into an eel basket to see what was in it. Two eels and he. | bruiser | Leaps, and **puts himself over you**. | Skipping on thin legs under the wicker. |
+| **Boomer** `v_punt_boomer` | A bittern with a sack at its throat as red as a lamp. | caster | **One note**: a ring that runs outwards and throws whoever has not found the gap. | Stalking, its neck drawn in. |
+| **The Fen Trident** `v_punt_trident` | *Three channels, three beasts, said the ferrymen. They were right about the channels.* Three necks out of one starved trunk: a pike's head, a bird's and a boar's. | guardian | The first head **bites, and bites again where you go**; the second **brings up what it has eaten**; the third is where the fog comes from. In the last third it has **plaited itself into one**, and comes ashore. | It stands where it stands, and sways. |
+
+What stands there: the ferry willow with the punts of one night in its crown, a decoy pipe with the ducks still going in, a rack of eel baskets that have caught hands, the ferry with its passenger and his lantern, boats with a chalk number that somebody turned over, a bell on three legs with whoever rang it, and lengths of sedge that make a maze.
+
+**Left out, for the critics' pass**: the lantern children of its card (no child is a foe here), the crossing by punt, the reed that closes behind you for good. **Known to be wrong**: the boat on the Poleman's back is seen as a box from above; the reed seen from close by is a bundle of broad blades; how long the Trident stands depends much on what the hero has picked up on the way (three quarters of a minute to a minute and a half); the reed maze is thinner than it was meant to be, because a wizard was cornered in it; the third head of the Trident is only a boar when one looks for it. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

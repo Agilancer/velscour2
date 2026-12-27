@@ -360,15 +360,15 @@ def v_altar_swell():
     T.spot((0, .62, 0), .52, (.330, .245, .255), .55, .24); T.spot((.1, .60, .05), .22, (.40, .32, .30), .45, .20); T.spot((0, -.02, 0), 1.50, (.085, .055, .075), 0, .5); return T
 def lip(name, seed, wild):
     """Where the lining of the throat comes up through the floor: a raised edge, folds that run from it to the middle of the room (+z), toes of it in the joints outside, and two flags it has lifted. Laid in a ring, so its two ends are alike."""
-    T = Thing(name, seed, **{**PROP, 'S': 1024, 'out': 512, 'keeps': (.45, .20), 'blood': .03}); g = T.g; C = Clay(.026); L = 1.34; X = np.linspace(-L, L, 9); bow = lambda x: -.028 * x * x
-    C.path([(x, .012 + .022 * math.sin(x * 4.2 + wild) * (abs(x) < 1.1), bow(x) + .05 * math.sin(x * 2.9 + wild) * (abs(x) < 1.1)) for x in X], .105, .05, n=2)
-    for i, x in enumerate(np.linspace(-1.08, 1.08, 6)):
-        l = g.uniform(.75, 1.45); k = .080 * g.uniform(.8, 1.25); C.path([(x, .02, bow(x) - .02), (x + g.normal(0, .05), .030, .30 * l), (x * .9 + g.normal(0, .09), .012, .66 * l), (x * .8 + g.normal(0, .10), -.03, l)], [k * 1.05, k, k * .74, k * .30], .055, n=3)
-    for i in range(4): x = -1.0 + .66 * i + g.normal(0, .08); C.path([(x, .02, bow(x) - .02), (x + g.normal(0, .08), .012, -.18), (x + g.normal(0, .14), -.02, -.40 - g.uniform(0, .18))], [.075, .048, .018], .05, n=2)
-    v, f = skinned(T, C, 'gum', 900, lambda V, N: .007 * nz(V * [1.6, 1, .7], 5, seed) + .003 * nz(V, 17, seed + 1))
+    T = Thing(name, seed, **{**PROP, 'S': 1024, 'out': 512, 'keeps': (.45, .20), 'blood': .03, 'light': 1.7}); g = T.g; C = Clay(.026); L = 1.34; X = np.linspace(-L, L, 9); bow = lambda x: .080 * x * x
+    C.path([(x, -.030 + .020 * math.sin(x * 3.4 + wild) * (abs(x) < 1.1), bow(x) + .04 * math.sin(x * 2.9 + wild) * (abs(x) < 1.1)) for x in X], .135, .06, n=2)
+    for i, x in enumerate((-.92, -.18, .58, 1.12) if not wild else (-1.05, -.40, .34, .96)):                                     # broad and slack, each lies half on the next, and they go flat into the floor
+        l = g.uniform(.80, 1.30); k = .150 * g.uniform(.85, 1.20); d = g.normal(0, .10); C.path([(x, -.050, bow(x) + .02), (x + d * .4, -.052, .34 * l), (x * .95 + d, -.085, .68 * l), (x * .9 + d * 1.3, -.150, l)], [k, k * 1.05, k * .92, k * .80], .10, n=3)
+    for i in range(3): x = -.85 + .85 * i + g.normal(0, .08); C.path([(x, -.03, bow(x) - .04), (x + g.normal(0, .06), -.045, -.20), (x + g.normal(0, .10), -.085, -.34 - g.uniform(0, .12))], [.110, .090, .062], .07, n=2)
+    v, f = skinned(T, C, 'throatskin', 820, lambda V, N: .010 * nz(V * [1.5, 1, .6], 3.4, seed) + .0025 * nz(V, 17, seed + 1))
     for i in range(3): x = (-.8, .1, .85)[i] + g.normal(0, .06); vessel(T, v, f, [(x, .2, .05), (x + .10, .2, .34), (x - .04, .2, .62)], .020, 'bluevein', k=3, n=5)
     for x, z, yaw, tip, roll, w, d in ((-.62, -.26, 9, -13, 5, .62, .46), (.58, -.30, -14, -8, -9, .54, .50)) if not wild else ((.12, -.30, 6, -16, 3, .70, .50), (.98, .34, 40, 14, -12, .34, .30)): block(T, (x, .012, z), (w, .12, d), (tip, yaw, roll), 'ashlar', .022, .008)
-    T.spot((0, -.05, 0), .40, (.10, .064, .088), .35, .4, (0, -.05, .5)); return T
+    return T
 @make
 def v_altar_lip(): return lip('v_altar_lip', 125, 0)
 @make

@@ -30,12 +30,30 @@ def flag():
 def run(seed, a, b, turn=0.):
     """Noise that runs one way (a across, b along, in points of the picture), without a seam."""
     r = np.random.default_rng(seed).normal(size=(S, S)); k = np.fft.fftfreq(S); u, v = np.cos(turn) * k[None] - np.sin(turn) * k[:, None], np.sin(turn) * k[None] + np.cos(turn) * k[:, None]; z = np.fft.ifft2(np.fft.fft2(r) * np.exp(-2 * np.pi ** 2 * ((u * a) ** 2 + (v * b) ** 2)) * (1 - np.exp(-(k[None] ** 2 + k[:, None] ** 2) * S * S / 4))).real; return z / z.std()
+def trees(seed, n, w0):
+    """Vessels as they grow: a trunk that wanders, thinner after every fork. The picture closes on all four sides."""
+    from PIL import Image, ImageDraw; r = np.random.default_rng(seed); L = []; todo = [(r.uniform(0, S), r.uniform(0, S), (i + r.uniform(-.3, .3)) / n * 2 * np.pi, w0 * r.uniform(.75, 1.), 0) for i in range(n)]
+    while todo:
+        x, y, a, w, d = todo.pop(); bend = r.normal(0, .012); P = [(x, y)]; W = w
+        for k in range(int(r.uniform(26, 44))): bend += r.normal(0, .010) - bend * .10; a += bend * 6 * .5; x += 11 * np.cos(a); y += 11 * np.sin(a); P.append((x, y)); W *= .992
+        L.append((P, w, W)); d < 2 and W > 3. and todo.extend([(x, y, a + q * r.uniform(.30, .65), W * k, d + 1) for q, k in ((1, .80), (-1, r.uniform(.45, .7)))])
+    v = np.zeros((S, S), np.float32)
+    for k, h in ((1., .45), (.74, .72), (.45, 1.)):
+        im = Image.new('L', (S, S)); D = ImageDraw.Draw(im)
+        for P, w, W in L:
+            for i in range(len(P) - 1):
+                q = (w + (W - w) * i / len(P)) * k
+                for ox in (-S, 0, S):
+                    for oy in (-S, 0, S):
+                        (x0, y0), (x1, y1) = ((P[i][0] % S - P[i][0] + P[i + j][0] + ox, P[i][1] % S - P[i][1] + P[i + j][1] + oy) for j in (0, 1))
+                        if -40 < x0 < S + 40 and -40 < y0 < S + 40: D.line((x0, y0, x1, y1), 255, max(1, round(q))); D.ellipse((x1 - q / 2, y1 - q / 2, x1 + q / 2, y1 + q / 2), 255)
+        v = np.maximum(v, np.asarray(im, np.float32) / 255 * h)
+    return g(v, 1.6)
 def tongue():
     """The lining of the throat: slack folds as thick as a thigh that lie over each other, wet, with vessels that fork across them. Hardly any grain: it is skin, not earth."""
-    t = 2 * np.pi / S; ph = t * (6 * X + Y) + 2.3 * run(31, 70, 90) + .55 * run(32, 30, 46); a = np.abs(np.sin(ph / 2)); sub = np.abs(np.sin(ph * 1.5 + 1.4 * run(40, 40, 70))); furrow = (1 - step(a, 0, .30)) * step(run(41, 60, 60), -1.6, -.2); top = a ** .55 * (.86 + .14 * sub ** .6)
-    v = np.zeros((S, S))                                                    # vessels of one thickness each: how far from the line, not how high the noise
-    for k, (z, w) in enumerate(((85, 9.), (55, 6.), (34, 3.6))): q = run(43 + k, z, z); d = np.abs(q) / (np.hypot(*np.gradient(q)) + 1e-5); m = step(run(50 + k, 110, 110), -.3 + .35 * k, .5 + .35 * k); v = np.maximum(v, np.sqrt(np.clip(1 - (d / (w * (.45 + .55 * m))) ** 2, 0, 1)) * step(m, 0, .25) * (1 - .22 * k))
-    c = np.array([.215, .146, .170])[None, None] * (1 + .05 * run(36, 120, 120)[..., None]); c = mix(c, (.320, .232, .240), .85 * step(top, .45, 1.)); c = mix(c, (.390, .312, .290), .40 * step(top, .85, 1.) * step(run(37, 90, 90), -.3, 1.2)); c = mix(c, (.085, .050, .072), .90 * furrow); c = mix(c, (.150, .088, .150), .62 * step(v, .05, .5)); c = mix(c, (.262, .185, .245), .40 * step(v, .80, 1.)); pore = np.clip(blot(38, 2.2) - 1.7, 0, 1); c = c * (1 - .30 * pore)[..., None]
+    t = 2 * np.pi / S; ph = t * (6 * X + Y) + 2.3 * run(31, 70, 90) + .55 * run(32, 30, 46); a = np.abs(np.sin(ph / 2)); sub = np.abs(np.sin(ph * 1.5 + 1.4 * run(40, 40, 70))); furrow = (1 - step(a, 0, .26)) ** 1.6 * step(run(41, 90, 90), -.9, .5); top = a ** .55 * (.86 + .14 * sub ** .6)
+    v = trees(46, 7, 15.)
+    c = np.array([.176, .114, .126])[None, None] * (1 + .05 * run(36, 120, 120)[..., None]); c = mix(c, (.250, .176, .180), .85 * step(top, .45, 1.)); c = mix(c, (.305, .250, .220), .42 * step(top, .85, 1.) * step(run(37, 90, 90), -.3, 1.2)); c = mix(c, (.060, .038, .046), .86 * furrow); c = mix(c, (.118, .082, .106), .55 * step(v, .05, .5)); c = mix(c, (.200, .150, .168), .35 * step(v, .80, 1.)); pore = np.clip(blot(38, 2.2) - 1.7, 0, 1); c = c * (1 - .30 * pore)[..., None]
     return np.clip(c, 0, 1), np.clip(.12 + .58 * top + .20 * v + .012 * blot(39, 5), 0, 1), .62 + .3 * furrow
 def liver():
     """Lobes, slick, the violet of something that has been working in the dark; the net that feeds it stands out on top."""

@@ -21,3 +21,4 @@ def lay(STUFF, CLOTH, P2):
         if k in STUFF and STUFF[k] != v and k not in OURS: raise SystemExit(f'the stuff {k} is somebody else\'s: put it into OURS')
         STUFF[OURS.get(k, k)] = v
     for k, v in CLOTHS.items(): CLOTH[OURS.get(k, k)] = v
+STUFFS.update(throatskin=(os.path.join(OWN, '../../../assets/tex/altar_tongue_c.webp'), 5.0, (1.06, 1.0, 1.02), .36, 0))          # the floor of the throat, for what comes up out of it (altarrooms.py: lip)

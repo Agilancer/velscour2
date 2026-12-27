@@ -327,7 +327,7 @@ def old_shoe(T, at, yaw, tip=0., roll=0., k=1., stuff='boots', sole='hide', seed
 @make
 def v_altar_shoes():
     """They took them off at the door. It had promised that they would not need them any more."""
-    T = Thing('v_altar_shoes', 44, **{**ITEM, 'S': 1024, 'light': 1.10}); g = T.g; C = Clay(.02); C.egg((.02, .02, .0), (.30, .13, .26), None, .06); C.egg((.10, .10, -.06), (.16, .13, .15), None, .06); skinned(T, C, 'hide', 160, lambda V, N: .012 * nz(V, 8, 3))
+    T = Thing('v_altar_shoes', 44, **{**ITEM, 'S': 1024, 'light': 1.55}); g = T.g; C = Clay(.02); C.egg((.02, .02, .0), (.30, .13, .26), None, .06); C.egg((.10, .10, -.06), (.16, .13, .15), None, .06); skinned(T, C, 'hide', 160, lambda V, N: .012 * nz(V, 8, 3))
     for i, (x, y, z, yaw, tip, roll) in enumerate(((-.34, 0, .20, 22, 0, 0), (-.20, 0, .27, 37, 0, 0), (.16, .0, .30, -26, 0, 4), (.38, .035, .10, 72, 0, 84), (-.40, .0, -.08, 112, 0, 0), (.24, .0, -.30, 205, 0, 0), (-.12, .10, .12, 58, 16, 6), (.12, .13, .10, -48, 10, -10), (.02, .24, -.06, 14, 22, -6), (-.13, .09, -.18, 140, -14, 8), (.27, .10, -.10, 100, -8, -16))): old_shoe(T, V3(x, y, z), yaw + g.normal(0, 5), tip, roll, 1.30 * g.uniform(.90, 1.04), ('boots', 'hide', 'dun', 'boots', 'weeds')[i % 5], ('pew', 'hide')[i % 2], i, i % 3 != 2)
     T.add(tube(spline([(.40, .02, .34), (.10, .02, .42), (-.18, .02, .46), (-.36, .02, .38)], 3), .008, 5), 'twine'); T.spot((0, .0, 0), .55, (.075, .055, .055), .6, .8); return T
 @make

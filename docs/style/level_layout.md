@@ -81,4 +81,4 @@ node tools/tests/stuck.js                                                       
 - [ ] Three set pieces that tell a story; one great thing seen from two rooms away
 - [ ] Nobody can take a picture of it for another land's
 - [ ] The guardian's room belongs to the guardian and has room to dodge
-- [ ] At `mid` under 320 thousand triangles and 140 draws in a usual fight
+- [ ] At `mid` a usual fight aims at under 320 thousand triangles and 140 draws; nothing, not even the richest room, goes over the limit of `perf.js` (700 thousand, 330)

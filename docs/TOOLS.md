@@ -215,8 +215,24 @@ Photographs every piece of armour and every weapon for its button: node tools/re
 
 ```text
 What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
-  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
-Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed, eight moments from first to last, the time written on it.
+  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
+Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
+```
+
+### `tools/review/judge.js`
+
+```text
+What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
+  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
+Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
+```
+
+### `tools/review/judge.js`
+
+```text
+What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
+  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
+Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
 ```
 
 ### `tools/review/keepers.js`
@@ -246,6 +262,13 @@ The page that is opened by tools/review/lineup.js.
 node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
 ```
 
+### `tools/review/neighbours.js`
+
+```text
+The neighbour test: every open land side by side on an upright phone, the hero in front of the greatest thing in it, nothing of the interface in the way.   node tools/review/neighbours.js <out.jpg> [only=crowfield,ruined_temple] [room=great] [cols=6] [q=mid] [side=3]
+A new land must be told from all the others at a glance. Without only= it is docs/look/lands_portrait.jpg: make it again whenever a land opens. room=3: the middle of its fourth room instead.
+```
+
 ### `tools/review/pairs.py`
 
 ```text
@@ -272,6 +295,13 @@ The page that is opened by tools/review/rack.js.
 
 ```text
 node tools/review/rack.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
+```
+
+### `tools/review/rooms.js`
+
+```text
+Every kind of room of one land on one sheet, in the game's own light, nobody in it: for building a land, and for the neighbour test.
+  node tools/review/rooms.js <out.jpg> crowfield [seeds=3,5] [zoom=1.25] [cell=520x420] [cols=4] [kinds=barn,wedding] [q=mid]
 ```
 
 ### `tools/review/scene.mjs`
@@ -795,6 +825,20 @@ What stands about and breaks in the places that are laid by hand (train, ship, s
 ```text
 Plays until the hero has died a few times in one spot, then tells second by second what happens there: who, how far, how much it has left, what the hero does.
   timeout 100 node tools/tests/stuck.js class=ranger seed=11 lvl=12 area=infernal_forge [n=5 deaths] [secs=20]
+```
+
+### `tools/tests/style.mjs`
+
+```text
+node tools/tests/style.mjs          does what is written keep to docs/style? Colours, faces and sizes of the interface, forbidden words, dead links between the papers, files too large for a phone.
+Faults make it fail; "known" are old sins with a place in this list: take one out when it is mended, never add one to get through.
+```
+
+### `tools/tests/style.mjs`
+
+```text
+node tools/tests/style.mjs          does what is written keep to docs/style? Colours, faces and sizes of the interface, forbidden words, dead links between the papers, files too large for a phone.
+Faults make it fail; "known" are old sins with a place in this list: take one out when it is mended, never add one to get through.
 ```
 
 ### `tools/tests/style.mjs`
@@ -1543,7 +1587,7 @@ Monsters from the sister game, made over until they are ours: another build (lon
 A recipe: f (their model), h (metres), and as needed
 build ({bone: thick or (thick, long)}: every bone's own share; `arm fore hand thigh shin foot clav` mean both sides), lean ({bone: (x, y, z) metres}: moves a joint and what hangs on it)
 add ([(model, bone, (x, y, z) from the joint in metres (or 'grip': held in that hand), turn in degrees, size in metres of its longest side, share of its triangles or None, (from, to) which part of its height or None)]): kitbash. A model without a slash is one of ours, else a path under SISTERS
-hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
+hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; look: how light the 2nd, 10th, 50th, 90th and 98th hundredth of its paint come out, 0 to 1; cloud: how strong the big blotches are (.30, cloth .10); blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
 ```
 
 ### `tools/borrow/ours.py`
@@ -1897,6 +1941,28 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 
 ## Elsewhere
 
+- `tools/blend/atelier.py`
+- `tools/blend/bake.py`
+- `tools/blend/cover.py`
+- `tools/blend/crow_flock.py`
+- `tools/blend/crow_hands.py`
+- `tools/blend/crow_heaps.py`
+- `tools/blend/crow_wedding.py`
+- `tools/blend/crowfield.py`
+- `tools/blend/ears.py`
+- `tools/blend/far.py`
+- `tools/blend/fields.py`
+- `tools/blend/flesh.py`
+- `tools/blend/folk.py`
+- `tools/blend/hides.py`
+- `tools/blend/intake_names.py`
+- `tools/blend/look.py`
+- `tools/blend/make.sh`
+- `tools/blend/run.py`
+- `tools/blend/stuffs_crowfield.py`
+- `tools/blend/tiles.py`
+- `tools/blend/trial.py`
+- `tools/blend/wear.py`
 - `tools/rig/glb.py`
 - `tools/rig/glove.py`
 - `tools/rig/mannequin.py`

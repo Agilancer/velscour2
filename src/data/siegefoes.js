@@ -13,7 +13,7 @@ export const SIEGEFOES = {
   uc_banner: foe('Standard of the Unburied', 110, 11, .5, 2, 34, 'iron', { heavy: 1, blood: .7 }, [strike('muster', 0, 9, 11, 'muster', { r: 6 }), blow('atk', 2.7, 120, 2.2, { knock: 4 })]),
   uc_climber: foe('What Climbs', 56, 10, .5, 3.6, 18, 'growl', { runs: 1, blood: 1.3 }, [strike('haul', 1.4, 4.4, 7, 'haul', { l: 4.4, sec: 1.1, v: 3.4 }), blow('atk', 2, 100, 1.2, { bleed: true })]),
   uc_burning: foe('Thrown Corpse', 34, 11, .42, 4.2, 14, 'husk', { runs: 1, blood: 1.1, glow: ['fire', .4] }, [strike('clutch', .6, 3.4, 5, 'clutch', { r: 1.5 }), blow('atk', 1.9, 90, 1.5, { burn: true })]),
-  uc_priest: foe('Chaplain of the Unburied', 210, 12, .5, 1.8, 60, 'choir', { keeps: 5, blood: .7, glow: ['cold', .4] }, [strike('raise', 0, 30, 2.8, 'raise', { n: 4 }), blow('atk', 2, 100, 2.6, { knock: 6 })]),
+  uc_priest: foe('Chaplain of the Unburied', 210, 12, .5, 1.8, 60, 'choir', { keeps: 5, blood: .7, glow: ['cold', .4] }, [strike('raise', 0, 30, 2.8, 'waken', { n: 4 }), blow('atk', 2, 100, 2.6, { knock: 6 })]),
   uc_rider: foe('Dead Rider', 135, 15, .72, 4.6, 40, 'iron', { heavy: 1, runs: 1, blood: 1.4 }, [strike('ride', 3.2, 17, 2.6, 'ride', { l: 15, w: 1.0, v: 14 }), blow('atk', 2.4, 120, 1.9, { knock: 6 })]),
   uc_quiet: foe('The Quiet One', 260, 1, .42, 1.55, 90, 'whisper', { blood: .4, glow: ['cold', .5] }, [strike('knock', 0, 1.4, 1.2, 'knock', {})]),
   uc_marshal: foe('The Split-Plate Marshal', 2400, 27, 1.15, 2.3, 820, 'iron', { title: 'Cut in half at the first siege', boss: 1, heavy: 9, blood: 2.2, glow: ['fire', .4] }, [

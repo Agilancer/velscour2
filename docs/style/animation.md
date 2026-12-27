@@ -22,6 +22,7 @@ The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the 
 | A hand against its forearm | bent towards palm or back at most 70 degrees, towards thumb or little finger 30, the forearm wrung against the hand 45 (`wrists.mjs`, must be 0). Fist, wrist and forearm read as one line; what is held may lie aslant in the fist, a real one does too |
 | A fist round its haft | the widest gap in the ring of palm and fingers 135 degrees, a thumb's breadth is 90 (`hafts.mjs`, must be 0 beside the fist). An empty hand at rest hangs open: `fist(74, 15)`, never half a claw |
 | The dead | skull on the floor, not in it; the face turned out so that it is seen from above; what they held lies flat beside them, nothing under or in the body, nothing further than 1.9 m (`fallen.mjs`, must be 0) |
+| Skirts and gowns | the legs are IN them: knee, shin and heel push the hem out, no foot stands beside it (`round` in a foe's row, `rig.js`, `dangle`); looked at in stance, walk, run and every deed |
 | Out of the face | nothing long inside a cone of 20 cm round the face for more than .15 s |
 | Idle | one recording and `poise` over it ([`posing.md`](posing.md)); soles still (`feet.mjs`); breath 3.5 to 6 s; every 6 to 12 s something small that only this one does |
 | Hurt | .25 to .5 s, never breaks an attack that has been told; four directions |

@@ -101,15 +101,19 @@ const WHO = {
 // Thornwood Barrow (anim/vale.js), in the words of this file; w: how heavy, feel: what it is made of
 const VALE_IS = { barrow_wight: { w: 1, feel: 'lax', steel: 1 }, thorn_hound: { w: 0, feel: 'lithe' }, briar_knight: { w: 1, feel: 'iron', steel: 1 }, veil_maid: { w: 0, feel: 'ghost' }, cup_bearer: { w: 1, feel: 'loose' }, thicket_man: { w: 2, feel: 'heavy' }, barrow_bridegroom: { w: 2, feel: 'iron', steel: 1 },
   goblin_drummer: { w: 1, feel: 'loose', steel: 1 }, goblin_sapper: { w: 0, feel: 'loose' }, kobold_digger: { w: 0, feel: 'lithe', steel: 1 }, lost_pilgrim: { w: 1, feel: 'lax', steel: 1 }, den_mother: { w: 2, feel: 'heavy' } };                     // the Forsaken Wilds
-for (const k in VALE_WHO) { const [{ walk, runAt, ...gait }, moves, does] = VALE_WHO[k]; WHO[k] = [VALE_IS[k], moves, gait, {}, Object.fromEntries(Object.entries(does).map(([q, v]) => [q, v.replace('+', '>')]))]; }
+/** Lines in the words of vale.js, put into the words of this file. */
+const told = (W, is) => Object.fromEntries(Object.entries(W).map(([k, [{ walk, runAt, ...gait }, moves, does]]) => [k, [is[k], moves, gait, {}, Object.fromEntries(Object.entries(does).map(([q, v]) => [q, v.replace('+', '>')]))]]));
+Object.assign(WHO, told(VALE_WHO, VALE_IS));
 WHO.lost_pilgrim[1].keep = keepR(0, .96, .92); WHO.lost_pilgrim[3] = R([.40, -.62, .66], [.10, .10, .99], [.02, .985, .16]);          // he walks behind his light: the crook upright, as one carries a crook
 Object.assign(DIE, VALE_DIE);
 export const DEEDS = Object.fromEntries(Object.entries(WHO).map(([k, w]) => [k, w[4]]));
 /** The creature definitions, made from the lines above. `common(k, W, n)` gives a body the wincing, the ways of falling, and the climb out of the ground. */
-export function broodOf(chains, common) {
-  const out = {}; Object.entries(WHO).forEach(([k, [is, moves, gait, stand, does]], n) => {
-    const F = BROOD[k] || VALE[k], sp = FOES[k]?.speed || 2.4, clips = {}, of = (q) => F.do.find((A) => [A.clip].flat().includes(q)); for (const q in does) clips[q] = deed(does[q], of(q), is.w); common(k, clips, n, is);
+export function broodOf(chains, common, who = WHO, from = 0) {
+  const out = {}; Object.entries(who).forEach(([k, [is, moves, gait, stand, does]], i) => {
+    const n = from + i, F = BROOD[k] || VALE[k] || FOES[k], sp = FOES[k]?.speed || 2.4, clips = {}, of = (q) => F.do.find((A) => [A.clip].flat().includes(q)); for (const q in does) clips[q] = deed(does[q], of(q), is.w); common(k, clips, n, is);
     if (DIE[k]) { const [m, a, b, at] = DIE[k], r = .72; clips.die = take(m, a, b, { rate: r, hold: true, full: true, fade: .15, ev: [[.15, 'roar'], [(at - a) * .6 / r, 'quake'], [(at - a) / r, 'boom'], [(at - a) / r + .3, 'quake']] }); }
     out[k] = { kind: Foe, level: is.level ?? .9, gait: { walk: +(sp * .62).toFixed(2), runAt: FOES[k]?.runs ? +(sp * .9).toFixed(2) : 9, armSwing: .3, lean: 6, runLean: 14, lift: .12, runLift: .28, weave: .04, ...gait }, moves, stance: { arms: [.36, -.9, .2], fores: [.1, -.5, .85], ...stand }, runPose: {}, extra: [], chains: is.hangs ? chains.concat(is.hangs) : chains, clips, feel: is.feel, ...(is.drift ? { drift: is.drift } : {}), ...(is.grip ? { grip: is.grip } : {}), ...(is.steel ? { weapon: ARM } : {}) };
   }); return out;
 }
+/** The people of a land that is only fetched when somebody goes there (lands/bring.js): who, die, is as in vale.js. They join the others here, and their bodies are given back. */
+export function joined(L, chains, common) { const mine = told(L.who, L.is), n = Object.keys(WHO).length; Object.assign(DIE, L.die); Object.assign(WHO, mine); for (const k in mine) DEEDS[k] = mine[k][4]; return broodOf(chains, common, mine, n); }

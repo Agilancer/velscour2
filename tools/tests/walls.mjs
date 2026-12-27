@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 const three = new URL('../../vendor/three/three.module.js', import.meta.url).href; registerHooks({ resolve: (s, c, n) => (s === 'three' ? { url: three, shortCircuit: true, format: 'module' } : n(s, c)) });
 const { generate, U } = await import('../../src/world/gen.js'), { KITS } = await import('../../src/world/kits.js'), { edges, railOf } = await import('../../src/world/edges.js');
+await (await (await import('../review/bare.mjs')).imp('src/lands/bring.js')).all();
 const N = +process.argv[2] || 12, D = [[-1, 0], [0, -1], [1, 0], [0, 1]]; let bad = 0; const said = new Map(), fail = (kit, why, where) => { bad++; const k = kit + ': ' + why; if (!said.has(k)) said.set(k, [0, where]); said.get(k)[0]++; };
 for (const kit in KITS) {
   let sides = 0, tri = 0, looked = 0; const t = Date.now(), names = new Set();

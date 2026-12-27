@@ -25,7 +25,7 @@ export function siegeStrikes({ ahead, line, spot, dust, boom, at, live }) {
     /** It is still burning, and it wants to be held. */
     clutch: { warn(f, S, lead, t) { f.loop = [t.x, t.z]; spot(f, t.x, t.z, S.r, lead + .1, [2.8, .8, .15]); }, go(f, S, H) { const G = f.G, [x, z] = f.loop, x0 = f.x, z0 = f.z; G.during(.16, (dt, w) => { if (!live(f)) return; const k = w / .16; if (G.nav.ok(x0 + (x - x0) * k, z0 + (z - z0) * k)) { f.x = x0 + (x - x0) * k; f.z = z0 + (z - z0) * k; } }, () => { if (f.dead) return; boom(f, H, x, z, S.r, 'fire', .9, { m: { burn: true } }); f.hp = Math.max(1, f.hp - f.hpMax * .34); }); } },
     /** He reads a name, and somebody answers. */
-    raise: { warn(f) { f.G.voice(f, 'attack'); }, go(f, S) { f.G.siege?.wake(f, S.n); } },
+    waken: { warn(f) { f.G.voice(f, 'attack'); }, go(f, S) { f.G.siege?.wake(f, S.n); } },
     /** Along the lane, and round at the end of it. */
     ride: { warn(f, S, lead, t) { f.aim = false; f.yaw = at(f, t); f.lane = Math.min(S.l, f.dist(t) + 6); const G = f.G, s = Math.sin(f.yaw), c = Math.cos(f.yaw); lane(G, f.x, f.z, f.x + s * f.lane, f.z + c * f.lane, S.w, lead); G.sound('clank', f.x, f.z, .5, 1.2); }, go(f, S, H) { const G = f.G, yaw = f.yaw, s = Math.sin(yaw), c = Math.cos(yaw), D = f.lane / S.v, hit = new Set(); f.busy = Math.max(f.busy, D + .25); G.sound('slam', f.x, f.z, .4); G.during(D, (dt) => { if (!live(f)) return; f.vx = s * S.v; f.vz = c * S.v; G.nav.move(f, f.vx * dt, f.vz * dt); f.yaw = yaw; if (Math.random() < dt * 30) dust(G, f.x, f.z, 2); G.circle(f, f.x + s * .9, f.z + c * .9, S.w * .85, (u) => { if (hit.has(u)) return; hit.add(u); G.hurt(u, H(1.35, { knock: 12, m: { bleed: true } }), s, c); }); }); } },
     /** Three times. Nobody opens to her. She does not mind. */

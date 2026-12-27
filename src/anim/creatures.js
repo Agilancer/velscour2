@@ -1,9 +1,9 @@
 // Every creature's body language: stance, gait, what dangles, and its action clips. Channels are explained in rig.js.
 // Clip events: 'hit' lands the blow, 'cast' lets the spell go, 'whoosh' starts a swing; the game listens for them.
-import { ownFoes } from './own_foes.js';
+import { ownFoes, OWN_FOES, aims } from './own_foes.js';
 import { wob, clamp, TAU } from '../core/math.js';
 import { reel, take, SMALL, DEATHS } from './cuts.js';
-import { broodOf } from './brood.js';
+import { broodOf, joined } from './brood.js';
 import { strike, FALLS } from './foes_moves.js';
 import { Foe } from './foes_rig.js';
 import { FOES } from '../data/foes.js';
@@ -212,3 +212,7 @@ lintel_god.clips.die = take('bow/death-forward1', .1, 3, { rate: .6, hold: true,
 Object.assign(CREATURES, broodOf(SKIRT, (k, W, n, is) => { common(k, W, n + 3, is); W.rise = rise.rise; }));
 Object.assign(CREATURES, WILD_BEASTS);                                                        // on four legs: they have a rig of another kind
 ownFoes(CREATURES);                                                                                 // what only one of them does: own_foes.js
+/** The bodies of a land that is only fetched when somebody goes there (lands/bring.js). */
+export function learn(L) {
+  Object.assign(FALLS, L.falls); Object.assign(OWN_FOES, L.own); if (L.aim) aims(L.aim); const N = joined(L, SKIRT, (k, W, n, is) => { common(k, W, n + 3, is); W.rise = rise.rise; }); Object.assign(CREATURES, N, L.beasts); ownFoes(CREATURES, Object.keys(L.own));
+}

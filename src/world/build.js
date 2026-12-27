@@ -121,6 +121,7 @@ export async function buildArea(A, stage, base = '', onProgress = () => {}, whol
   // stains that were here before the hero came
   const old = []; for (const z of A.zones) if (z.lay) old.push(z.lay); else if (z.type === 'blood') for (let q = 0; q < 7; q++) old.push([z.x + r.range(-1, 1) * z.r * .5, z.z + r.range(-1, 1) * z.r * .5, z.r * r.range(.8, 1.5), z.r * r.range(.8, 1.5), r.range(0, 6), SPLAT.pool + r.int(0, 2), r.range(.6, .9)]); for (const p of A.packs) if (r.chance(.6)) for (let q = 0; q < r.int(1, 4); q++) { const s = r.range(.7, 2); old.push([p.x + r.range(-3, 3), p.z + r.range(-3, 3), s, s * r.range(1, 1.8), r.range(0, 6), r.int(0, 14), r.range(.4, .75)]); }
   const wet = new Array(old.length).fill(false), lights = A.lights.map((l) => stage.lights.add({ ...l })), fires = lights.filter((l) => l.fire), marks = A.marks.map((m) => stage.fx.m.add({ life: 0, add: 1, ...m, a: (m.a ?? 1) * ([0, 2, 16, 17].includes(m.type ?? 0) ? .5 : .8) })), D = stage.moonDir;
+  WORLD.uTops.value.set(...(kit.tops || [0, 0]));
   for (const z of A.zones) if (z.type === 'shaft') stage.fx.b.add({ type: 3, a: [z.x, -.5, z.z], b: [z.x + D.x * 13, D.y * 13, z.z + D.z * 13], w: z.r * .8, w2: z.r * .55, c: [.16, .22, .40], k: .55, life: 0 });
   let lx = 1e9, lz = 1e9, em = 0, stale = true; const fx = stage.fx, was = new THREE.Vector3(1e9, 0, 0), reach = () => Math.max(19, stage.dist * .92 * Math.max(1, stage.zoom));
   // as soon as the eye has moved a step or a half, and never later than the picture that needs it: choose again what is drawn

@@ -10,6 +10,19 @@ def joints(h=1.9, wide=1., arm=1., leg=1., drop=.42, lean=0., neck=1., ahead=0.)
     return {b: np.array(v, float) * k for b, v in at.items()}
 
 
+def four(trunk, nose, fore, hind, tail, jaw, names=('hips', 'spine', 'spine2', 'chest', 'neck', 'neck2', 'head')):
+    """The skeleton of something on four legs, named and ordered as the animals' (tools/pets/bones.py), so that anim/beast.js can walk it. Heights and lengths of the trunk; the left legs, the right ones in the mirror."""
+    at, kin, tips = {}, {}, {}; v = lambda *p: np.array(p, float)
+    for i, n in enumerate(names): at[n] = v(0, *trunk[i]); kin[n] = names[i - 1] if i else None
+    tips['head'] = v(0, *nose); at['jaw'], tips['jaw'] = v(*jaw[0]), v(*jaw[1]); kin['jaw'] = 'head'
+    for s, sg in (('L', 1), ('R', -1)):
+        for limb_, L, root in ((('clav', 'arm', 'fore', 'hand', 'paw'), fore, 'chest'), (('thigh', 'shin', 'hock', 'foot'), hind, 'hips')):
+            for k, n in enumerate(limb_): at[n + s] = v(*L[k]) * [sg, 1, 1]; kin[n + s] = limb_[k - 1] + s if k else root
+            tips[limb_[-1] + s] = v(*L[-1]) * [sg, 1, 1]
+    for k in range(len(tail) - 1): at[f'tail{k + 1}'] = v(*tail[k]); kin[f'tail{k + 1}'] = f'tail{k}' if k else 'hips'
+    tips[f'tail{len(tail) - 1}'] = v(*tail[-1]); return at, kin, tips
+
+
 def limb(at, a, b, r0, r1, g, over=0., n=9, folds=.10, m=9, rough=.02):
     """A sleeve or a trouser leg over nothing much: rings where it bends, sagging on the under side."""
     a, b = np.asarray(at[a] if isinstance(a, str) else a, float), np.asarray(at[b] if isinstance(b, str) else b, float); d = b - a; L = np.linalg.norm(d); t = np.linspace(-.04, 1 + over, m); P = a + d * t[:, None] + g.normal(0, rough * L * .4, (m, 3)); R = r0 + (r1 - r0) * t; ph = g.uniform(0, 6, 3); return P, R, (lambda x, i: 1 + folds * math.sin(i * 2.1 + ph[0] + 1.3 * math.sin(x + ph[1])) + folds * .6 * math.cos(3 * x + ph[2] + i * .7))

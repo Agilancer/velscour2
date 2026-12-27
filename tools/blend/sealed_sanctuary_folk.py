@@ -300,7 +300,7 @@ def light_eater():
     clayed(T, C, 'pallor2', 2600, lambda V, N: .0018 * nz(V, 26, 3) + .0010 * nz(V, 60, 5, 2) - .0016 * np.abs(nz(V * [1, 2.4, 1], 16, 9)))
     for s in (-1, 1): T.spot(p(s * .030, .000, .078), .022, (.17, .10, .08), .8, .5); T.spot(p(s * .030, -.03, .085), .010, (.03, .025, .025), .9, .5, p(s * .040, -.10, .06))
     m_ = p(0, -.10, .050); T.spot(p(0, -.10, .050), .070, (.34, .07, .03), .85, .3); T.spot(m_, .036, FEED, 1, .3)
-    lens(T, p(0, -.10, .052), np.array([R[0], R[1], R[2]]), .020, .040, 'flame', dome=.8); [T.add(tube([p(x, y, .070), p(x * .8, y + s * .016, .073)], [.0045, .0010], 4), 'tooth', bone='head') for x, y, s in ((-.014, -.060, -1), (.012, -.060, -1), (-.009, -.146, 1), (.016, -.142, 1))]
+    lens(T, p(0, -.10, .052), np.array([R[0], R[1], R[2]]), .020, .040, 'wickfire', dome=.8); [T.add(tube([p(x, y, .070), p(x * .8, y + s * .016, .073)], [.0045, .0010], 4), 'tooth', bone='head') for x, y, s in ((-.014, -.060, -1), (.012, -.060, -1), (-.009, -.146, 1), (.016, -.142, 1))]
     for i, (t, r, k) in enumerate(((.12, .050, .8), (.36, .042, 1.), (.60, .036, 1.), (.84, .036, .9))): z = th[int(t * (len(th) - 1))]; T.spot(z + V3(0, 0, .055), r, FEED, k, .45); T.spot(z + V3(0, 0, .062), r * .45, (1.0, .82, .42), k, .4)
     # the habit is black; everything round the face is starched
     v, f = habit(T, at, 'inked', trunk=(.018, .026, .034), arms=(.056, .052, .088), rest=.70, skirt=(.118, .140, .200), seed=7, wide=.90, pleats=11, folds=.018, cut=[(N0 + [0, .03, .06], (.080, .12, .10)), (at['chest'] + V3(0, .09, .15), (.055, .16, .10))], tris=3300); ih = len(T.P) - 1; strip(T, 0, ih, near=.045, keep=('handL', 'handR', 'neck')); full = T.P[ih]['full']

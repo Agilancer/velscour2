@@ -272,7 +272,7 @@ def v_ink_rubble():
 GLOW = ((1., .70, .30), .50, 1.5)
 def flame(T, p, h=.11, bone=None):
     """A flame that does not move: a drop standing on its thick end."""
-    T.add(lathe([(.002, 0), (h * .13, h * .10), (h * .17, h * .26), (h * .13, h * .50), (h * .06, h * .78), (.001, h)], 7), 'flame', p, bone=bone)
+    T.add(lathe([(.002, 0), (h * .13, h * .10), (h * .17, h * .26), (h * .13, h * .50), (h * .06, h * .78), (.001, h)], 7), 'wickfire', p, bone=bone)
 def lit(T, p, h, r=.030, f=.12, bone=None): candle(T, p, h, r, bone=bone); flame(T, np.array(p, float) + [0, h + .018, 0], f, bone)
 @make
 def v_ink_tree():

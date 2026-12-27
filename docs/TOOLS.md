@@ -200,7 +200,7 @@ Photographs every piece of armour and every weapon for its button: node tools/re
 
 ```text
 What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
-  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
+  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
 Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed, eight moments from first to last, the time written on it.
 ```
 
@@ -257,6 +257,13 @@ The page that is opened by tools/review/rack.js.
 
 ```text
 node tools/review/rack.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
+```
+
+### `tools/review/rooms.js`
+
+```text
+Every kind of room of one land on one sheet, in the game's own light, nobody in it: for building a land, and for the neighbour test.
+  node tools/review/rooms.js <out.jpg> crowfield [seeds=3,5] [zoom=1.25] [cell=520x420] [cols=4] [kinds=barn,wedding] [q=mid]
 ```
 
 ### `tools/review/scene.mjs`
@@ -1488,7 +1495,7 @@ Monsters from the sister game, made over until they are ours: another build (lon
 A recipe: f (their model), h (metres), and as needed
 build ({bone: thick or (thick, long)}: every bone's own share; `arm fore hand thigh shin foot clav` mean both sides), lean ({bone: (x, y, z) metres}: moves a joint and what hangs on it)
 add ([(model, bone, (x, y, z) from the joint in metres (or 'grip': held in that hand), turn in degrees, size in metres of its longest side, share of its triangles or None, (from, to) which part of its height or None)]): kitbash. A model without a slash is one of ours, else a path under SISTERS
-hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
+hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; look: how light the 2nd, 10th, 50th, 90th and 98th hundredth of its paint come out, 0 to 1; cloud: how strong the big blotches are (.30, cloth .10); blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
 ```
 
 ### `tools/borrow/ours.py`
@@ -1792,3 +1799,27 @@ Pictures of tools/ui/spells.js -> one sheet for the buttons, nine across and fou
 Every picture gets a fire behind it, light that breaks round its edge, deeper blacks and a dark rim, as the painted sheets of the other classes have.
 A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out: [middle x, middle y, side], in parts of the picture.
 ```
+
+## Elsewhere
+
+- `tools/blend/atelier.py`
+- `tools/blend/bake.py`
+- `tools/blend/crow_flock.py`
+- `tools/blend/crow_hands.py`
+- `tools/blend/crow_heaps.py`
+- `tools/blend/crow_wedding.py`
+- `tools/blend/crowfield.py`
+- `tools/blend/ears.py`
+- `tools/blend/far.py`
+- `tools/blend/fields.py`
+- `tools/blend/flesh.py`
+- `tools/blend/folk.py`
+- `tools/blend/hides.py`
+- `tools/blend/intake_names.py`
+- `tools/blend/look.py`
+- `tools/blend/make.sh`
+- `tools/blend/run.py`
+- `tools/blend/stuffs_crowfield.py`
+- `tools/blend/tiles.py`
+- `tools/blend/trial.py`
+- `tools/blend/wear.py`

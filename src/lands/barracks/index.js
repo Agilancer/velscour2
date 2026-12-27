@@ -13,5 +13,5 @@ export const land = {
   v_barr_bucket: ['wood', 9, .24, .5, { mix: 'flesh', fill: ['flies'] }], v_barr_arms: ['wood', 13, .55, 1.9, { along: 'y', mix: 'iron', goods: 'nails' }], v_barr_stretcher: ['wood', 13, .85, 1.63, { mix: 'flesh', fill: ['flies'] }], v_barr_shot: ['iron', 15, .6, .78, { mix: 'bone', fill: ['bones'] }],
   v_barr_file: ['ice', 15, .34, 1.9, { along: 'y', mix: 'flesh', rich: [1, .8, 1.6] }],          // whoever has been at attention since November comes apart along the buttons
   },
-  litter: 'v_barr_crate:4 v_barr_letters:2 t_barrel:2.4 v_barr_marker:1.6 v_barr_drums:1.2 v_barr_bucket:2.2 h_sacks:2 h_firewood:1.4 t_crate:1 v_barr_file:.5 v_barr_arms:.4',
+  litter: 'v_barr_crate:5 v_barr_letters:2 t_barrel:1.2 v_barr_marker:1.6 v_barr_drums:1.2 v_barr_bucket:2.2 h_sacks:2 h_firewood:1.4 t_crate:1 v_barr_file:.5 v_barr_arms:.4',
 };

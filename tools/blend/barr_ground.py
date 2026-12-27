@@ -25,14 +25,14 @@ def parade():
             if (i * 7 + j * 3) % 11 == 4: continue                          # some places have been empty for a long time
             x, y = (i + .5) / 5 * S + r.normal(0, 2.5), (j + .5) / 4 * S + r.normal(0, 2.5); deep = r.uniform(.55, 1.)
             for q in (-1, 1): p = sole(x + 6 + 14, y + q * 19 + q * 8, q * .62 + r.normal(0, .06)) * deep; prints = np.maximum(prints, p)
-    lip = np.clip(g(prints, 5) * 1.6 - prints * 1.6, 0, 1); h = h * (1 - prints * .55) + lip * .20; c = c * (1 - prints * .62)[..., None]
+    lip = np.clip(g(prints, 5) * 1.6 - prints * 1.6, 0, 1); h = h * (1 - prints * .55) + lip * .20; c = c * (1 - prints * .50)[..., None]
     d = np.abs(wrap(Y - S * .5 - blot(21, 60) * 1.5)); worn = blot(22, 26) * .5 + (l - l.mean()) * 5; line = step(17 - d, -2.5, 2.5) * step(worn + .75, -.15, .55); c = c * (1 - line[..., None] * .86) + np.array([.60, .615, .62]) * (.80 + .5 * (l - l.mean()) / l.std() * .25)[..., None] * line[..., None] * .86; h = np.clip(h + line * .10, 0, 1)
     c, h = rime(c, h, (l - l.mean()) / l.std() * .5 + big * .5 + lip * 4.2 - prints * 3.5 - line, .30, 1.8, .84); return np.clip(c, 0, 1), np.clip(h, 0, 1)
 def ruts():
     """Mud that froze while they were marching through it. The water in the ruts went first, and it went white."""
     r = np.random.default_rng(9); a = pic('dirt_1'); b = pic('fen_1', 1); w = blot(31, 80) * 9 + blot(32, 18) * 3; y = (Y + w) / S * 5; saw = np.abs((y % 1) - .5) * 2; cl = blot(33, 7); h = np.clip(.15 + saw * .55 + cl * .10 + blot(34, 26) * .06, 0, 1); c = tint(a, (.060, .060, .070), (.290, .275, .285), .95) * .65 + tint(b, (.045, .046, .056), (.230, .225, .240)) * .35; c = c * (.62 + .55 * step(h, .1, .75))[..., None]; n = np.zeros((S, S))
     for _ in range(26): p = sole(r.uniform(0, S), r.uniform(0, S), r.normal(0, .25), 66, 13) * r.uniform(.4, .9); n = np.maximum(n, p)
-    h = h * (1 - n * .5); c = c * (1 - n * .4)[..., None]; ice = step(.24 - h + blot(35, 34) * .05, -.03, .06); fern = np.abs(blot(36, 12)); crack = step(.10 - fern, 0, .07); c = c * (1 - ice[..., None] * .8) + (np.array([.155, .185, .225]) + (blot(37, 5)[..., None] * .012) + crack[..., None] * np.array([.20, .22, .24]))* ice[..., None] * .8; c, h = rime(c, h * (1 - ice * .6), step(h, .35, .95) * 2 - 1 + blot(38, 50) * .4 + cl * .3 - ice * 2, .25, 1.5, .78); return np.clip(c, 0, 1), np.clip(h, 0, 1), ice
+    h = h * (1 - n * .5); c = c * (1 - n * .4)[..., None]; ice = step(.24 - h + blot(35, 34) * .05, -.03, .06); fern = np.abs(blot(36, 12)); crack = step(.10 - fern, 0, .07); c = c * (1 - ice[..., None] * .8) + (np.array([.185, .195, .212]) + (blot(37, 5)[..., None] * .012) + crack[..., None] * np.array([.21, .22, .23]))* ice[..., None] * .8; c, h = rime(c, h * (1 - ice * .6), step(h, .35, .95) * 2 - 1 + blot(38, 50) * .4 + cl * .3 - ice * 2, .25, 1.5, .78); return np.clip(c, 0, 1), np.clip(h, 0, 1), ice
 def scrubbed():
     """Boards of deal, scrubbed white with sand on Saturdays, along the grain, by whoever had been last. It has not come out."""
     a = pic('p2/p2_worn_floorboards'); l = a @ LUM; N = 6; k = np.floor(Y / S * N).astype(int); f = (Y / S * N) % 1; r = np.random.default_rng(12); per = r.uniform(.84, 1.12, N)[k]; ends = r.uniform(0, S, N)[k]; joint = np.maximum(step(.022 - np.minimum(f, 1 - f), 0, .014), step(2.6 - np.abs(wrap(X - ends)), 0, 1.6))

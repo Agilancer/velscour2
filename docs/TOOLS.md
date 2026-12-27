@@ -2091,8 +2091,6 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
-- `tools/blend/bake.py`
-- `tools/blend/bake.py`
 - `tools/blend/barr_ground.py`
 - `tools/blend/barr_mounts.py`
 - `tools/blend/barr_rank.py`

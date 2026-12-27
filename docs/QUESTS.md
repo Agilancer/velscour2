@@ -39,7 +39,9 @@ A book is a file that exports `QUESTS` (a list), `PEOPLE` (whoever is met on the
 ```js
 export const PEOPLE = {
   hob_marrable: { name: 'Hob Marrable', job: 'Charcoal burner', look: 'old man, soot to the elbows, goatskin, bareheaded', k: 'worker',
-    say: ['The goat is well. Thank you for asking. Everybody asks.'] },       // what he says when nobody wants anything of him: two to four lines
+    say: ['The goat is well. Everybody asks.', 'I have stopped calling. My throat is glad.'],       // what he says when nobody wants anything of him: two to four lines
+    model: 'folk_tobin',                                                 // whose body stands in for his until he has one of his own: the nearest in build and age
+    is: 'npc_alchemist' },                                               // only for people of a town that is not built yet: once it stands and has this keeper, it is they
 };
 export const HALTS = {
   gallows_road: [{ who: 'hob_marrable', act: 'warm' }],                       // up to three at one gate. when: { felled: ['x'] } or { done: ['q'] } or { flag: ['f'] }: only then
@@ -65,7 +67,9 @@ export const QUESTS = [
 ```
 
 **A line** is a text (the giver says it), or `['hero', 'text']`, or `['folk_marta', 'text']`, or an object `{ who, say, act }` (`act`: what the hands do: `talk point wave despair pray2 kneel peer2 warm sit stand argue`). In a text: `{cls}` the hero's trade, `{boss}` the guardian of the place, `{place}`.
-**A line has at most 110 letters**, a line of the hero at most 60. Two rows on a phone. If it does not fit, it is two lines or it is too long.
+**A line has at most 14 words and 84 letters** (two rows on a phone), a line of the hero at most 60 letters. If it does not fit, it is two lines or it is too long. **A small quest has at most 18 lines in all**, a long one 30; whoever needs more argues for it in a comment. No fact is told twice, by anybody. Nothing that matters is said during a fight.
+
+**Above every quest stand two comments:** the quest in one sentence (a person, a want, something in the way), the feeling it leaves and what kind of tale it is; and what is true against what one believes. The quest turns where the two part.
 
 ### Steps
 
@@ -120,7 +124,7 @@ Every step that is fought has a second, harder reading for whoever has a hand on
 - [ ] One cannot guess the end from the offer
 - [ ] There is a picture in it that one could paint, and the game really shows it
 - [ ] The second sentence of the best line turns the first. Nobody explains it
-- [ ] No line over 110 letters, no word from today, no name from another game, nothing in capitals but shouting
+- [ ] No line over 84 letters or 14 words, not over 18 lines in all, no word from today, no name from another game, nothing in capitals but shouting
 - [ ] No *he* or *she* for the hero; any of twenty trades could have said the hero's lines
 - [ ] It does not say anything that `STORY.md` section 5 keeps for later
 - [ ] The hour is one only this person would name, and it is not a Thursday

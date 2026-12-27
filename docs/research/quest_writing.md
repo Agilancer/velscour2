@@ -22,8 +22,8 @@ Most of this is craft advice from people whose games were loved. That is good ev
 
 | Finding | Source | For us |
 |---|---|---|
-| In a busy game with instructions in subtitles, players never looked at 73% to 87% of the subtitles. Even with the sound off and the text as the only source it stayed above 76%. They picked out key words, above all numbers and directions, and played no worse. 64 students, one purpose-built game | [Lan and others, 2025](https://www.mdpi.com/1995-8692/18/5/44) [C] | Nothing that matters is said during a fight [I] |
-| In a calm story scene (Detroit: Become Human) native readers skipped about 21% of the subtitles outright and about 69% of the words; second-language readers 26% and 67%. 104 students | [L1 and L2 players](https://www.cambridge.org/core/journals/applied-psycholinguistics/article/how-do-l1-and-l2-players-read-subtitles-in-video-games-an-exploratory-eyemovement-study/1CB379E253D0E05CF8AC2C3991303423) [P] | Even with their attention they see a third of the words. Each line must survive that [I] |
+| In a busy game with instructions in subtitles, players never looked at 73% to 87% of the subtitles. Even with the sound off and the text as the only source it stayed above 76%. They picked out the words that told them what to do next. How well they played was the same with text, with sound or with both. 64 students, one purpose-built game | [Lan and others, 2025](https://www.mdpi.com/1995-8692/18/5/44) [C] | Nothing that matters is said during a fight [I] |
+| In a calm story scene (Detroit: Become Human) native readers skipped about 21% of the subtitles outright and about 69% of the words; second-language readers 26% and 67%. 104 players | [L1 and L2 players](https://www.cambridge.org/core/journals/applied-psycholinguistics/article/how-do-l1-and-l2-players-read-subtitles-in-video-games-an-exploratory-eyemovement-study/1CB379E253D0E05CF8AC2C3991303423) [P] | Even with their attention they see a third of the words. Each line must survive that [I] |
 | A second study of the same scene: 64% to 69% of words skipped. With a soundtrack nobody could follow, people read more | [Task demand study](https://www.cambridge.org/core/journals/applied-psycholinguistics/article/impact-of-task-demand-on-subtitle-reading-in-video-games-an-eyetracking-study/E17AAA747C2D7087F75C9BEAB2B40C51) [P] | Without a voice actor the text is read a little harder, not much [I] |
 | For film subtitles the share of skipped words was 29% at 12 characters a second, 35% at 20 and 43% at 28 | Kruger and others, as cited by [Lan and others](https://www.mdpi.com/1995-8692/18/5/44) [C] | A game costs far more attention than a film; slow text helps |
 | Adults read silently at about 238 words a minute (non-fiction), 260 (fiction); 183 aloud. 190 studies | [Brysbaert's review, reported](https://www.bps.org.uk/research-digest/most-comprehensive-review-date-finds-average-persons-reading-speed-slower) [S] | 14 words are 3.5 seconds; 100 words are 25 |
@@ -54,7 +54,7 @@ Most of this is craft advice from people whose games were loved. That is good ev
 
 - A quest begins as **one sentence**. The Bloody Baron's: Geralt meets a "Baron" who wants a monster killed and has news of Ciri. Writers and quest designers then build it together. [(Kotaku)](https://kotaku.com/the-story-behind-the-witcher-3s-bloody-baron-quest-1736090893) [C]
 - **Order of revelation.** The Baron is likeable first: he loved his family, he sheltered Ciri. What he did to his wife comes after. The player already cares and must now judge. He was at first a plain baron and dull; the marriage made him. He is also a mirror for Geralt, a father who has lost his own. (same) [P]
-- **No fetch quests, by rule.** Theirs is a shopping list with no story. Carrying something is allowed if it leads to a good conversation, a real choice or a secret. [(MCV)](https://mcvuk.com/the-witcher-3-quest-designers-talk-balancing-story-with-gameplay-and-declaring-war-on-fetch-quests/) [P] They admit some slipped through. [S]
+- **No fetch quests, by rule.** Theirs is a shopping list with no story. Carrying something is allowed if it leads to a good conversation, a real choice or a secret. [(MCV)](https://mcvuk.com/the-witcher-3-quest-designers-talk-balancing-story-with-gameplay-and-declaring-war-on-fetch-quests/) [P] By their own account they got rid of most, not all. [S]
 - Every quest must do something to the player, and a side quest must be nearly as strong as the main line. Side quests are where the humour lives: they put a stern man in silly places so that the heavy ones can stay heavy. [(Game Informer)](https://www.gameinformer.com/b/features/archive/2016/08/20/the-story-behind-the-story-of-the-witcher-3.aspx) [C for the first, P for the rest]
 - What a quest must offer: a dilemma, a twist or a laugh. [(Kolm, in Game Informer)](https://gameinformer.com/b/features/archive/2017/02/09/side-quest-syndrome-designing-the-road-less-travelled.aspx) [P] The often repeated *a twist in every quest* was not found as a stated rule.
 - A returning or important character gets a whole story or is cut. (MCV) [P]
@@ -113,7 +113,7 @@ Most of this is craft advice from people whose games were loved. That is good ev
 - In Diablo II most of what one learns comes from Deckard Cain, and there are six quests an act, each with one talk at the start and one at the end. Diablo III has a dozen in many parts with far more dialogue, and one critic counts that among its chief faults. [(Gameranx)](https://gameranx.com/features/id/7432/article/how-diablo-3-s-story-fails-its-game/) [C]
 - Nobody in a Diablo II town knows the whole story; each has a few lines, and one may ignore them all. [(GameBanshee)](http://www.gamebanshee.com/ax466) [P] No first-hand account of how the gossip was written was found.
 - Quests came after the maps: first the places, then what could happen there. The timeline came from re-reading the first game. [(Shacknews)](https://shacknews.com/article/105720/how-diablo-2-evolved-from-gothic-horror-to-epic-fantasy) [P]
-- Jeff Kaplan on World of Warcraft: text that wants to be a book is vanity; a story may hold a mystery, the instruction never; twenty exclamation marks in one village and the maker has lost the thread; a chain that ends in a wall costs trust; if it must be collected, say why. [(Game Developer)](https://www.gamedeveloper.com/game-platforms/gdc-learning-from-i-world-of-warcraft-i-s-quest-design-mistakes) [C for the first and third, P for the rest], [(Engadget)](https://www.engadget.com/2009-04-01-gdc09-spending-time-with-the-cruise-director-of-azeroth-pt-2.html) [P]
+- Jeff Kaplan on World of Warcraft: text that envies books is a mistake; a story may hold a mystery, the instruction never; players love a village lit up with quests, but the maker loses all say over their order, and each loses its context; a chain that ends in a wall costs trust; if it must be collected, say why. [(Game Developer)](https://www.gamedeveloper.com/game-platforms/gdc-learning-from-i-world-of-warcraft-i-s-quest-design-mistakes) [C for the third, P for the rest], [(Engadget)](https://www.engadget.com/2009-04-01-gdc09-spending-time-with-the-cruise-director-of-azeroth-pt-2.html) [P]
 - Diablo IV asks at the first town gate which sin one confesses. It changes nothing, and it tells one in a minute who rules here and that other people want things too. [(PC Gamer)](https://pcgamer.com/diablo-4-quest-designer-explains-how-they-put-the-rp-in-rpg-with-one-simple-choice) [C] Its quest about grief says that healing cannot be forced, and ends in the text of the amulet one is given. [(Gfinity)](https://www.gfinityesports.com/article/diablo-4-quest-designer-grief-mission) [C]
 
 ### Others worth stealing from
@@ -173,7 +173,7 @@ Most of this is craft advice from people whose games were loved. That is good ev
 - Put the resolution in the middle, so that there is room to look at what it did. Do not end on a punchline: the last line opens something. The title works too. [(David Gaffney's rules, as reprinted)](https://openlab.citytech.cuny.edu/sears-eng-1141-course-readings-and-materials/2021/04/05/how-to-write-flash-fiction-the-guardian/) [P]
 - Five ways out that need no more than a line [I]: an object is where it should not be · the giver asks a question instead of saying thanks · somebody goes back to work · the number is wrong by one · the reward tells what the giver could not.
 
-### A side quest in ninety words [I]
+### A side quest in under fifty spoken words [I]
 
 Not for the game: a measure for the eye.
 
@@ -181,7 +181,7 @@ Not for the game: a measure for the eye.
 2. **He, asked why it was buried:** *"It rang for people who were well."*
 3. **At the pit, a child's shoe on the rope.** No line.
 4. **Fight.** No line.
-5. **The bell-founder's widow, below:** *"I ring so they'll wash. So they'll say it. Whatever they'd say if they knew."*
+5. **The bell-founder's widow, below:** *"I ring so they'll wash. And say it. Whatever they'd say if they knew."*
 6. **Choice:** *Cut the rope* / *Leave her the rope* / *Ask when it rings for you*
 7. **Sexton, if left:** *"Four o'clock. I kissed my wife. Felt a fool."*
 8. **Days later, his grave, dug properly. The widow:** *"He had said it all by then."*
@@ -202,7 +202,7 @@ A want, a turn, a choice without a right answer, a consequence that comes later,
 
 - Let roads part and meet again at fixed points; memory is what makes the parting count afterwards. [(Ashwell's patterns)](https://gwern.net/doc/www/heterogenoustasks.wordpress.com/927e47e1d10dd1b25586b7dc48eaa3a5a4ab5cdd.html) [P] A tree that never rejoins cannot be paid for.
 - **Delay it:** a choice does not split the road today; it decides how a later fork turns out. Merge without memory and the first three chapters did not matter. [(Choice of Games)](https://gwern.net/doc/www/www.choiceofgames.com/5a6d41752106f5a75dcecbc02616cfe4fc4b7ea6.html) [P]
-- Some things happen whatever one does. In the Battle of Kaer Morhen, Vesemir dies in every version; which scene is played the night before depends on who came. (Inven Global) [P]
+- Some things happen whatever one does. In the Battle of Kaer Morhen, Vesemir dies in every version; which quarrel is played before it depends on who came. (Inven Global) [P]
 - Small forms [(Emily Short)](https://emshort.blog/2016/11/05/small-scale-structures-in-cyoa/) [P]: a dangerous option that asks again and again whether one is sure; a decision one may take back for a while; the end that reads out what one has become.
 
 ### A choice without a right answer
@@ -247,13 +247,13 @@ Name the cause when paying. If it is not noticed it did not happen (Kennedy; Sas
 | Chosen one, secret blood | Diablo III makes its heroes nephalem, against the earlier games, and does little with it. [(Plot holes)](https://www.gamedeveloper.com/business/the-plot-holes-of-diablo-3) [P] | He is picked because he was standing nearest |
 | Amnesia | Tim Cain, who has made these games for decades, would allow one per career [S] | He remembers perfectly well and changes the subject |
 | Errands | Kill ten, bring ten (one review says most of Diablo IV's side quests are this [S]) | The thing one carries talks back, or one should not have it |
-| Lore first | Backers finished little of Pillars of Eternity; one developer doubts anyone can recall a race's description after counting to ten. [(Case study)](https://gamedeveloper.com/design/games-have-too-many-words-a-case-study-) [C] | A fact comes when it can hurt |
+| Lore first | Backers finished little of Pillars of Eternity; one developer bets that nobody can repeat its opening description of a people after counting to ten. [(Case study)](https://gamedeveloper.com/design/games-have-too-many-words-a-case-study-) [C] | A fact comes when it can hurt |
 | All talk alike | Cackling villains, recycled small talk, crude prophecies (Gameranx) [P] | Cover the names |
 | Names of nonsense | Little was found in print beyond the advice not to lean on the usual dark lord and dwarf kingdom. [(WN Hub)](https://wnhub.io/news/other/item-14763) [P] | [`words.md`](../style/words.md): ordinary names with one odd corner |
 | Only grim | One tone numbs (section 3) | One warm thing in every place, and no promise that it survives |
 | Threads left hanging | Thieves' guilds, crowns and catapults that lead nowhere (Plot holes) [P] | Open nothing that has no written ending |
 | The plot hides in side matter | Counted against Diablo IV (Shacknews) [P] | Side quests deepen the main line; they do not explain it |
-| Villages full of exclamation marks | The maker loses control of order and mood (Kaplan) [C] | Two or three at a time; the next comes when one is done |
+| Villages full of exclamation marks | The maker loses control of the order, though players love it (Kaplan) [C] | Two or three at a time; the next comes when one is done |
 
 What the same reviews praise: small human disasters off the road, told whole. Shacknews found them stronger than the main story of Diablo IV; even the severe piece on Diablo III liked the hirelings and an old pedlar.
 
@@ -262,7 +262,7 @@ What the same reviews praise: small human disasters off the road, told whole. Sh
 - **A piece of good story every few minutes is a better reward than another bar to fill**, says a review of Asbury Pines; the snippets come when a resource turns over, short enough to read between two glances. The drawback: a story ends and idle games do not. [(AV Club)](https://www.avclub.com/game-theory-asbury-pines-best-written-idle-game) [C for the first, P for the rest]
 - A Dark Room works by what it leaves out: a line, then silence, in which the player makes up the rest. Its weakness is long stretches of gathering between lines. (Narrative review) [F]
 - An idle RPG in development tells its main plot in the dungeons and small ones in the camp, where heroes act by themselves and one watches. Moods are shown as deeds (tired, hungry, gone to the tavern), never as numbers. [(PocketGamer.biz)](http://www.pocketgamer.biz/on-a-storytellers-knight-why-story-not-micromanagement-is-driving-cherryworms-new-idle-rpg/) [P]
-- Phone players skim and tap through, and still want more story and more of the people: 12% and 13% of about 900 asked by King. [(King)](https://www.gamedeveloper.com/design/crash-meetings-keep-a-lore-bible-and-other-narrative-design-tips-learned-at-king) [P]
+- Phone players skim and tap through. Of about 900 asked by King, 12% wanted more story and 13% wanted the characters introduced: a minority, so the story must cost the others nothing. [(King)](https://www.gamedeveloper.com/design/crash-meetings-keep-a-lore-bible-and-other-narrative-design-tips-learned-at-king) [P]
 - Never while they are busy: put writing after the deed, as its answer. [(Narrative tips)](https://gamedeveloper.com/design/narrative-design-tips-i-wish-i-d-known) [P] Stop the game while text stands. (How to get people to read) [C]
 - On streams, unwinding, company and feeling go with hours watched. [(Sjöblom and Hamari)](https://utupub.fi/bitstream/handle/10024/171134/Why%20do%20people%20watch%20others%20play%20video%20games.pdf?sequence=1) [S] No study of *story* in watched or self-playing games was found.
 - What follows for us [I]:
@@ -275,7 +275,7 @@ What the same reviews praise: small human disasters off the road, told whole. Sh
 
 - **Opened as headline only:** PC Gamer on the Bloody Baron, on refused pitches and on villains; GamesRadar on the Baron's 40-page script, on Sawyer and on the chosen one. **Refused or blocked:** the Guardian on Miyazaki, GameSpot and GamesHub with Kasavin, NME, PopMatters on FTL, Stevivor on Hearts of Stone. **Too large:** Valve's own slides on contextual dialogue.
 - **Not found at all:** a first-hand account of how Diablo II's gossip and quest log were written; the share of players who read quest text; how Hades ranks its lines, from its makers; numbers for epitaphs, letters or the words a phone player reads in a sitting; any test of whether a delayed consequence is better remembered than a quick one.
-- The eye-tracking studies used students at desktop screens. Whether a thumb-held portrait screen is read better or worse is unknown.
+- The eye-tracking studies used mostly young people, many of them students, in a laboratory. Whether a thumb-held portrait screen is read better or worse is unknown.
 
 ## 8. Rules for our writers
 

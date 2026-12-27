@@ -11,6 +11,7 @@ So: first **every** place of the world gets a version one can play from the gate
 | Card | the place's own, in `docs/briefs/<region>_cards.md`: name, sentence, five colours, light, great thing, rule, foes, guardian, song | read it first; it decides |
 | Ground | three floors | `quickplace.ground` |
 | Edges | three walls, one of them with something of the place in it (a window, a shelf, a niche with somebody); two posts, a stub; one or two things that stand beyond the edge | `quickplace.wall`, `post` |
+| Stairs | they come by themselves (`style/level_layout.md`, Stairs and storeys); one of the place's own, which nobody else has: worn treads, what holds it at the sides, what lies on it | `quickplace.stair`, kit key `stair` |
 | Light | one lamp that stands, one that hangs on the wall | `quickplace.lamp` |
 | Great thing | one, as the card says, 4 to 8 m; made by hand, it is what one remembers | `atelier.py` |
 | Set pieces | three, one for each of the main rooms | `atelier.py`, `quickplace` |
@@ -51,9 +52,9 @@ In the game: under 250 thousand triangles and 140 draws at `mid`, under 170 MB o
 1. Card, then the three places nearest to it on the map in `docs/look/`: not to be taken for any of them.
 2. The book: ground, walls, lamp, small things; build, look. Great thing and set pieces; build, look. Then the six bodies, all at once; build, look.
 3. The land's folder. `node tools/quick.mjs <land>` does the rest and says what is wrong: it builds, tests, walks the land twice and makes the pictures.
-4. Look at the pictures: rooms, the line of the foes, an upright phone, the guardian. Is it dark enough and light enough? Does every foe stand out from the floor? Cure what hurts, once. Then stop: the critics come later.
+4. Look at the pictures: rooms, a stair and a terrace, the line of the foes, an upright phone, the guardian. Is it dark enough and light enough? Does every foe stand out from the floor? Cure what hurts, once. Then stop: the critics come later.
 5. The paper: a chapter in the bestiary with what there is, what was left out, what is known to be wrong, and the sentence *"No critic has seen this place."*
 
 ## 5. What counts as done
 
-Everything `tools/quick.mjs` asks: `syntax`, `style`, `world`, `unique --all`, `wreck`, `walls 3`, `area 12`, `relief --check`, `skins` for its models; two heroes walk it whole on auto-play (0 errors, at most 2 deaths, nobody stands still, guardian 45 to 120 seconds); weight and frame within the table. No sexual content; children are never foes and never hurt; no six-pointed stars; blood and gibs always.
+Everything `tools/quick.mjs` asks: `syntax`, `style`, `world`, `unique --all`, `wreck`, `walls 3`, `area 12`, `heights`, `relief --check`, `skins` for its models; two heroes walk it whole on auto-play (0 errors, at most 2 deaths, nobody stands still, guardian 45 to 120 seconds); weight and frame within the table. No sexual content; children are never foes and never hurt; no six-pointed stars; blood and gibs always.

@@ -57,7 +57,7 @@ export function shed(G, b, dx, dz) {
 }
 const WITH = { uc_rider: ['spine_lancer', 'uc_lancer'], uc_marshal: ['night_wraith', 'uc_inner'] };             // who sits on it, and what stands inside it
 /** Bodies under their new names, before the game asks for them. */
-export async function enlist(W, kinds) { await W.fetch([...new Set(kinds.flatMap((k) => [MODEL[k], WITH[k]?.[0]]).filter(Boolean))]); for (const k of kinds) { if (WITH[k]) W.ready[WITH[k][1]] = W.ready[WITH[k][0]]; if (MODEL[k]) W.ready[k] = W.ready[MODEL[k]]; } }
+export async function enlist(W, kinds) { const ready = W.ready; await W.fetch([...new Set(kinds.flatMap((k) => [MODEL[k], WITH[k]?.[0]]).filter(Boolean))]); if (ready !== W.ready) return; for (const k of kinds) { if (WITH[k]) W.ready[WITH[k][1]] = W.ready[WITH[k][0]]; if (MODEL[k]) W.ready[k] = W.ready[MODEL[k]]; } }
 /** Without whom an assault cannot begin (footmen and pikes are always there), and the company in the order the night calls for it. */
 export const NEEDS = { ladders: ['uc_climber'], ram: [], breach: ['uc_sapper', 'uc_pavise'], stones: ['uc_burning'], well: ['uc_climber'], priest: ['uc_priest'], charge: ['uc_rider', 'uc_drummer'], quiet: ['uc_quiet'], dark: ['uc_marshal'] };
 export const called = (order, folk) => { const L = ['uc_footman', 'uc_pikeman', ...NEEDS[order[0]]], n = new Set(L).size, all = [...new Set([...L, ...order.slice(1, 3).flatMap((k) => NEEDS[k]), 'uc_crossbow', 'uc_drummer', 'uc_banner', 'uc_pavise', ...order.slice(3).flatMap((k) => NEEDS[k]), ...folk])].filter((k) => folk.includes(k)); return [all.slice(0, n), all.slice(n)]; };

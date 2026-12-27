@@ -290,7 +290,7 @@ A town, not a fight: nobody here is a foe. Six decks on legs over black water, j
 
 Eight people and four beasts walk, sit and work between them. Made by `src/lands/quicktown.js` (plan `platforms`) and `tools/blend/quickhouse.py`; the way through it lies between the Fungal Grotto and the Iron Express, and walking in opens the train.
 
-Known to be wrong: the people wear the bodies of Herrington Hollow; the houses weigh more than they should (97 to 150 KB); the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
+Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
 ## Rules for new ones
 

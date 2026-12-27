@@ -25,14 +25,14 @@
 //
 // RULE { name: { kind, of, says: ['it comes', 'it is here', 'it is over'], stage: 1 (only from then on), ... } }, { stages: { 1: [names], 2: [...] }, says: [first turn, second turn], more(R, dt) }
 //   on a clock (every, tell, last, first: 0..1, dmg, foes: 0 leaves them alone; shelter: by: ['v_xx_rib'] the land's own things, or n rounds within reach):
-//           wave (runs across once) · wind {push} · tide (stands on the floor) · glare (stand in the shade) · dark (stand at the lamps) · toll {n rings, by} · fall {n, r} · pass {w, spin} (something drives through) · lean {pull, r} (everything slides to a mouth)
+//           wave (runs across once) · wind {push} · tide (stands on the floor) · glare (stand in the shade) · dark (stand at the lamps) · toll {n rings, by} · fall {n, r} · pass {w, spin} (something drives through) · lean {pull, r} (everything slides to a mouth) · hush {who: ['v_xx_a'] come a step nearer in it, gives} (stand still or be heard; the fourth line is said to whoever was)
 //   places  spring {does: 'heal|haste|wrath|ward|legs', n, bad: 4 breaths, then it turns} · mire {n, slow, dmg} · meter {sec, by or its own fires: something in him fills until he stands there} · still {after} (do not stand still)
 //   things  thing {does: 'burst|stun|heal|wrath|sweep|light|pull', n, by, r, min: 2 foes, rest, once} · nest {calls: kind, every, most} (walk up to it: out)
 //   dead    dead {does: 'pool|burst|boon|wrath|rise', odds, from: [kinds], calls}
 //   Auto-play knows all of them, and none can hold up a walk. Try one: node tools/tests/quickrules.js land=<land> one='{ kind: ..., of: ... }'
 //
-// VOICE words: man woman crone giant choir ghost beast hound boar rat bird insect snake toad fish slime stone wood engine paper horse bell | deep low high shrill wet dry rough clean hollow slow quick soft loud old
-//       | with: wood chain water bees bell breath paper stone glass bone fire wind wings metal blood teeth sobbing. (A word that is both counts as the thing it is first, as something heard in it afterwards.) Or { kind, pitch, wet, rough, breath, slow, loud, with: [...] }.
+// VOICE words, one after the other, no others: man woman crone giant choir ghost beast hound boar rat bird insect snake toad fish slime stone wood engine paper horse bell | deep low high shrill wet dry rough clean hollow slow quick soft loud old
+//       | and what is heard in it, just the words: wood chain water bees bell breath paper stone glass bone fire wind wings metal blood teeth sobbing. (A word that is both counts as the thing it is first, as something heard in it afterwards.) Or { kind, pitch, wet, rough, breath, slow, loud, with: [...] }.
 //
 // SONG in index.js: song: { root, mode, beat, lead, often, drone, drum, bass }. Leads: fiddle horn organ glass box saw tubes bones lyre flute toll breath anvil voice steam bugle drops wheel | cello harmonium dulcimer pipes slats jaw conch icicles
 //      kettle chant whistle lute nails gong clock. Drones: reed strings choir glow engine wind | bowls bees surf mine bellows wires. No two places share lead, mode, beat and drone: node tools/tests/acts.mjs says so.

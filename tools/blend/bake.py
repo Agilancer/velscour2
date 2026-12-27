@@ -49,10 +49,10 @@ LAY, UPRIGHT = stuffs_ossuary.LAY, stuffs_ossuary.UPRIGHT          # stuffs that
 def own_stuffs():
     """The stuffs of all other lands, so that none of them has to be written in here: every stuffs_<land>.py beside this file, and every book of its own accord: `STUFFS = dict(xx_bark=(OWN + 'patina_c.webp', 1.2, (.8, .8, .7), .9, 0), xx_wet=('xx_bark', 1.2, one, .3, 0))` and `CLOTHS = dict(xx_veil=.4)` at the edge of
     tools/blend/<land>.py (also LAY and UPRIGHT). A book is only read, not run: these lines may use OWN, P2, TEX, LAID, ROOT, EXT, os and one. A name that is taken already stays what it was, and that is said."""
-    import ast, glob; here = os.path.dirname(os.path.abspath(__file__)); known = ('crowfield', 'barracks', 'sealed', 'ossuary')
+    import ast, glob; here = os.path.dirname(os.path.abspath(__file__))
     for f in sorted(glob.glob(os.path.join(here, '*.py'))):
         n = os.path.basename(f)[:-3]; t = open(f, encoding='utf8').read()
-        if n == 'bake' or n in ['stuffs_' + k for k in known] or not any(('\n' + t).find('\n' + w) >= 0 for w in ('STUFFS', 'CLOTHS')): continue
+        if n == 'bake' or n in sys.modules or not any(('\n' + t).find('\n' + w) >= 0 for w in ('STUFFS', 'CLOTHS')): continue
         W = dict(OWN=OWN, P2=P2, TEX=TEX, LAID=LAID, ROOT=ROOT, EXT=EXT, os=os, one=one)
         for q in ast.parse(t).body:
             names = [getattr(x, 'id', '') for x in q.targets] if isinstance(q, ast.Assign) else [getattr(getattr(q.value.func, 'value', 0), 'id', '')] if isinstance(q, ast.Expr) and isinstance(q.value, ast.Call) else []          # STUFFS = ..., or STUFFS.update(...)

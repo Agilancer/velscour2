@@ -10,7 +10,7 @@ const horn = (r) => {
 };
 export const TRUMPETER = {
   foes: {
-    last_trumpeter: { name: 'The Last Trumpeter at Muster', hp: 5400, dmg: 28, r: 1.0, speed: 2.4, xp: 900, blood: 2, voice: 'barrhorn', title: 'He was never told', boss: 1, tall: 1.2, heavy: 9, glow: ['cold', .35], do: [
+    last_trumpeter: { name: 'The Last Trumpeter at Muster', hp: 4900, dmg: 28, r: 1.0, speed: 2.4, xp: 900, blood: 2, voice: 'barrhorn', title: 'He was never told', boss: 1, tall: 1.2, heavy: 9, glow: ['cold', .35], do: [
       strike('retreat', 0, 12, 13, 'barrretreat', { r: 6.0, pull: 3.4, wait: 1.25 }, { below: .33 }),
       strike('charge', 0, 14, 11, 'barrgallop', { n: 4, w: .95, gap: 2.7, l: 12, v: 15 }, { below: .66 }),
       strike('reveille', 0, 14, 17, 'barrreveille', { of: 'rank_and_file', n: 4, most: 9 }),

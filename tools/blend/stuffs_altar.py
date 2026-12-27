@@ -1,7 +1,8 @@
 """The stuffs of the Altar Beneath the Meat (altar.py, altarrooms.py, altarfolk.py, altarbeasts.py, altarlord.py). bake.py takes them in with one line. A stuff: picture (or a colour), metres to a tile, tint, roughness, metal.
 Where another land has a word already, ours is another word: altarwords.worded() turns the one into the other (OURS), so that the books may go on saying linen."""
 import os
-OWN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex') + '/'; one = (1, 1, 1); from monsters import EXT; P2 = EXT + '/bm/assets/game/tex/p2/p2_'
+OWN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex') + '/'; one = (1, 1, 1); P2 = '@'          # the first game's pictures: where they lie bake.py knows
+OURS = dict(oldbone='altarbone', maw='altarmaw', wool='altarwool', russet='altarrust', linen='altarlinen', pale='altarpale')          # words that mean something else in another land (stuffs_altar.py)
 STUFFS, CLOTHS = {}, {}
 # the Altar Beneath the Meat: what lives is liver violet, grey rose and tallow; the stone is cold; red is only what has just been spilt
 STUFFS.update(flank=(OWN + 'flank_c.webp', 2.8, one, .52, 0), gum=(OWN + 'gum_c.webp', 1.8, one, .42, 0), rugae=(OWN + 'rugae_c.webp', .8, one, .40, 0), liver=(OWN + 'flank_c.webp', 1.8, (.66, .62, .78), .36, 0), tallow=((.545, .468, .335), 1, one, .58, 0), taper=((.640, .560, .400), 1, one, .55, 0), vein=((.150, .098, .165), 1, one, .38, 0), chapel=(P2 + 'bone_plaster_c.webp', 1.5, (.50, .600, .565), .90, 0), flagstone=(P2 + 'bone_plaster_c.webp', 1.9, (.42, .515, .480), .90, 0), molar=((.470, .418, .318), 1, one, .40, 0), cartilage=((.420, .386, .340), 1, one, .46, 0), oldbone=((.400, .345, .245), 1, one, .72, 0), bile=((.330, .335, .075), 1, one, .16, 0), eyewhite=((.470, .490, .480), 1, one, .14, 0), iris=((.10, .42, .95), 1, one, .12, 0), pupil=((.012, .014, .022), 1, one, .10, 0), gilt=((.420, .310, .130), 1, one, .46, .80), pew=(P2 + 'black_panelling_c.webp', 1.2, (1.05, .92, .84), .70, 0), tanned=(OWN + 'skin_c.webp', .85, (.74, .66, .58), .72, 0), cope=(P2 + 'thorn_brocade_c.webp', .6, (.62, .66, .72), .86, 0), shed=((.300, .022, .018), 1, one, .24, 0), maw=((.052, .022, .030), 1, one, .60, 0))
@@ -12,10 +13,10 @@ STUFFS.update(ashlar=(P2 + 'bone_plaster_c.webp', 1.5, (.385, .470, .440), .90, 
 STUFFS.update(coldfire=((.34, .62, 1.), 1, one, .20, 0), heartmeat=(OWN + 'gum_c.webp', 1.1, (.92, .42, .42), .30, 0))
 
 
-def lay(STUFF, CLOTH):
+def lay(STUFF, CLOTH, P2):
     """Ours beside everybody's. A word that is taken gets ours in front of it."""
-    from altarwords import OURS
     for k, v in STUFFS.items():
-        if k in STUFF and STUFF[k] != v and k not in OURS: raise SystemExit(f'the stuff {k} is somebody else\'s: put it into altarwords.OURS')
+        if isinstance(v[0], str) and v[0][0] == '@': v = (P2 + v[0][1:], *v[1:])
+        if k in STUFF and STUFF[k] != v and k not in OURS: raise SystemExit(f'the stuff {k} is somebody else\'s: put it into OURS')
         STUFF[OURS.get(k, k)] = v
     for k, v in CLOTHS.items(): CLOTH[OURS.get(k, k)] = v

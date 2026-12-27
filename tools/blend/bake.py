@@ -30,7 +30,7 @@ CLOTH.update(loden=.55, hatfelt=.40, lawn=.6, russet=.7, petti=.8, woad=.7, bonn
 CLOTH.update(mourning=.42, oxblood=.6, linen=.16, tulle=.08, ashwool=.40, feedsack=.30, grainsack=.5)
 STUFF.update(rick=(OWN + 'straw_c.webp', .62, (1.06, .98, .86), .88, 0), oldhay=(OWN + 'straw_c.webp', .62, (.66, .66, .68), .89, 0), bindle=(OWN + 'straw_c.webp', .40, (1.12, 1.02, .84), .93, 0), wetstraw=((.150, .030, .022), 1, one, .42, 0), neep=((.50, .43, .30), 1, one, .46, 0), neepmeat=((.17, .095, .040), 1, one, .55, 0), stork=(TEX + 'bark_c.webp', .42, (1.75, 1.48, 1.22), .84, 0), tar=((.055, .046, .040), 1, one, .55, 0), flame=((1., .5, .1), 1, one, .6, 0), cinder=((.040, .034, .032), 1, one, .8, 0), felloe=(P2 + 'adzed_beam_c.webp', .8, (.70, .66, .62), .86, 0), tyre=((.20, .185, .17), 1, one, .46, .75), mown=((.33, .325, .32), 1, one, .36, .85), deadman=(OWN + 'skin_c.webp', .60, (.84, .93, .80), .64, 0), drowned=(OWN + 'skin_c.webp', .60, (.56, .74, .86), .62, 0), skullbone=((.47, .40, .275), 1, one, .60, 0))          # the four who are heaps of something (crow_heaps.py)
 from stuffs_crowfield import STUFFS; STUFF.update(STUFFS)
-import stuffs_altar; stuffs_altar.lay(STUFF, CLOTH)
+import stuffs_altar; stuffs_altar.lay(STUFF, CLOTH, P2)
 _pic = {}
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""

@@ -59,7 +59,7 @@ def vertebra(T, c, d, r=.2, back=(0, 0, -1), h=None, stuff='oldbone', bone=None,
     """One bone of a spine: the drum, dished in the middle; two wings; the spike one counts them by. About 150 triangles."""
     c, d = np.array(c, float), unit(d); b = np.array(back, float); b = unit(b - d * (b @ d)); s = np.cross(d, b); h = h or r * .9; T.add(tube([c + d * h * y for y in (-.5, -.38, 0, .38, .5)], np.array([.90, 1.04, .80, 1.04, .90]) * r, 11, shape=lambda x, i: 1 + .05 * math.cos(3 * x + i)), stuff, bone=bone)
     T.add(tube([c + b * r * .5, c + b * r * 1.25 - d * h * .10, c + b * r * (1.25 + .75 * spike) - d * h * .42], np.array([.42, .30, .15]) * r, 6, flat=.6), stuff, bone=bone); [T.add(tube([c + b * r * .35 + s * x * r * .5, c + b * r * .5 + s * x * r * (1. + .35 * wings), c + b * r * .62 + s * x * r * (1. + .85 * wings) + d * h * .12], np.array([.34, .26, .17]) * r, 6, flat=.7), stuff, bone=bone) for x in (-1, 1) if wings]
-OURS = dict(oldbone='altarbone', maw='altarmaw', wool='altarwool', russet='altarrust', linen='altarlinen', pale='altarpale')          # words that mean something else in another land (stuffs_altar.py)
+from stuffs_altar import OURS
 def worded(f):
     """What a book of ours has made, with our own stuffs on it."""
     def made():

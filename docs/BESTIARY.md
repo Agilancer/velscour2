@@ -83,6 +83,26 @@ The order to stand easy never came. They have eaten the horses, then the powder,
 | **Last Grenadier** `last_grenadier` | Told to keep his powder dry. There was one place left that was. | bomb | Five grenades sewn in under his skin. When he sees you he lights the match between his teeth; then he tears one out and throws it high, to where you are. Dead, **he has still got the rest**: for one breath nothing happens, then it can be heard, and the more he had left, the wider it goes. Be quicker than the match, and he is a dead man and no more. | Arms held off his sides and feet apart, like somebody carrying eggs. |
 | **The Last Trumpeter at Muster** `last_trumpeter` | *He was never told.* | guardian | The trumpet has grown out through his throat. One note in **three waves**, each a little further round than the last: walk against the turn of it. **Reveille:** four men get up out of the frost, dressed by the right, and wait for the word. From two thirds, **the charge:** four lanes of hooves with nobody on them, then four across; between two of them there is room for one who stands still. From one third, **the retreat:** he draws in what he has blown out for a hundred years, the snow, his men and you, and lets it go. | Chin up, for it cannot come down; the mace is put to the ground with every second step. |
 
+### Where it stands: playable, not approved
+
+It can be walked from end to end and the guardian can be beaten. **No critic has approved it as it is now.** At the first showing (round 18, `docs/critics/round18/abandoned_barracks_*.md`) five of twelve passed with all three: `rank_and_file`, `belly_drummer`, `field_surgeon`, `gun_crew`, `last_trumpeter`. Since then every body, the floors, the posts and the walls have been rebuilt or painted anew, and a verdict holds only for what was looked at. So all twelve have to be shown again.
+
+Done since that showing, and seen only by those who did it: one washed-out blue for the whole regiment, plain breeches, frost no longer on faces and feet, heels that belong to the boot; both floors darker; wall band slate blue; posts without mirrored patches; the mutineer's kick; the sergeant upright under his colours, and his fall on to his back; coat, belly and falls of the two in one plate; the lancer's reins and the way she goes down.
+
+Open, and the critics' pass begins here:
+
+- **the land**: no boot prints at all now (as models of their own they could not be seen; before, they were a wallpaper), only a beaten track from door to door; the patches on the posts still look nearly black in the cold light; the row of boots is still black; three or four corners stand inside one another where a low wall turns; `v_barr_ball` too pale, with the old digits; `v_barr_wall_coats` (5.7k) and `v_barr_colours` (11.0k) over their triangles; board of names, coping and the stall's gut not looked at from near by; how far men stand off from the floor not measured.
+- `quiver_deserter`: **must** the feathers are flat red cards; **must** a scrap of cloth hangs beside the left cuff; the bowstring does not follow the hand.
+- `last_grenadier`: **must** the boot is a stiff pipe to over the knee, and the bent leg ends in it as a pale disc; **must** a dark red lump hangs behind his back.
+- `colour_sergeant`: his fall forward and to the side ends on his knees, propped on the pole; signal red of sash and flag.
+- `pike_mutineer`, `belly_drummer`: rope, pike and drum stand stiff when they are dead; the drummer's cords stand off the sleeve. `lying.js` has the means (`press`, `laid`), unused.
+- `welded_bullies`: the mallet can end up to 40 cm under the floor; one lies on top of the other in three falls; the blind man's arms do not swing.
+- `sewn_lancer`: neck 23 cm over the floor after the fall forward; the jaw comes through the cheek in the blow; breaks the wrist in the charge (`wrists.mjs`).
+- `gun_crew`: wheel or muzzle stays in the air in two falls; hands, match and the lower man's head as at the showing.
+- `field_surgeon`: bare shoulder ball, apron too smooth over the knee, ends upright against the crate.
+- `rank_and_file`: gets up as if pushed through the floor; the shako has a saw edge; four soldiers share their falls.
+- `last_trumpeter`: the mace is never put to the ground in the walk, whatever the table says; cape and plume stiff when he is dead; in landscape he stands behind his own name.
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

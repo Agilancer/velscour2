@@ -25,7 +25,8 @@ export class Sanctuary {
     });
   }
   /** Somebody made of ink drips where he goes, and leaves nothing but ink when he falls. */
-  drip(f) { const G = this.G; if (Math.random() < .10) G.fx.p.one({ x: f.x + rnd(-.3, .3), y: rnd(.3, 1.5) * f.scale, z: f.z + rnd(-.3, .3), vy: -.3, s: rnd(.05, .10), c: INK, a: .95, life: .6, t: T.drop, add: 0, lit: 1, g: 8, land: 2 }); if (Math.random() < .02) stain(G, f.x, f.z, rnd(.12, .28), 7); }
+  drip(f) { const G = this.G, u = f.body.u; if (u) { u.uRimK.value = 4.2; u.uTint.value.setRGB(.016, .018, .023); }          // wet all round: a cold edge, or he is black on black as long as he stands in the pool
+    if (Math.random() < .10) G.fx.p.one({ x: f.x + rnd(-.3, .3), y: rnd(.3, 1.5) * f.scale, z: f.z + rnd(-.3, .3), vy: -.3, s: rnd(.05, .10), c: INK, a: .95, life: .6, t: T.drop, add: 0, lit: 1, g: 8, land: 2 }); if (Math.random() < .02) stain(G, f.x, f.z, rnd(.12, .28), 7); }
   // ---- the Saint
   /** It reads. Of the pools round it, one that has not been used gives up somebody who once lay there. */
   read(f) { const G = this.G, n = G.foes.filter((u) => u.blot && !u.dead).length; if (n > 1) return; const p = this.pools.filter((q) => !q.dry && Math.hypot(q.x - f.x, q.z - f.z) < 15).sort((a, b) => Math.hypot(a.x - G.hero.x, a.z - G.hero.z) - Math.hypot(b.x - G.hero.x, b.z - G.hero.z))[0]; if (p) this.copy(p, Math.random() < .5 ? 'ink_hermit' : 'quill_scribe', f.lvl, f.x, f.z, f.pack); }

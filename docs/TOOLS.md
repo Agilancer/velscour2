@@ -450,6 +450,15 @@ The sheets of the title for the critics, at the quality each screen really gets:
 looks: three screens whole and close; moves: a drop's life, a splash, a haul of the arms, the tap
 ```
 
+### `tools/review/twin.js`
+
+```text
+The same moment of the game drawn by both renderers, WebGL2 and WebGPU, as two pictures to lay side by side: what the WebGPU twins of the shaders still owe.
+  node tools/review/twin.js class=paladin secs=8 (of real time; the two pictures are the same place, never quite the same moment) size=1280x720 q=mid area=forsaken_wilds lvl=12 seed=3 only=webgpu
+  do=<script, G and APP at hand> runs when the land is there, then=<script> after `secs`, the picture `after` seconds later (.4); tag=<word> goes into the file names
+  writes tools/tests/out/twin_<class>_<webgl|webgpu>.png and says what each renderer complained of, each complaint once with its count
+```
+
 ### `tools/review/ui.js`
 
 ```text
@@ -875,6 +884,13 @@ Things that break, in the game itself: a finger breaks what it touches, at once;
   node tools/tests/smash.js look=t_crate,t_urn out=<folder> size=390x844 [area=] [zoom=] [near=1: the eye on the thing, no interface]    pictures of a thing: before, .1, .3, .8 and 3 seconds after the finger
 ```
 
+### `tools/tests/some.mjs`
+
+```text
+Only some lands, for the tests that go through all of them: LANDS=black_wood,charcoal_camp node tools/tests/walls.mjs 3        (kits, as in src/lands/bring.js). Without LANDS: every one, as ever.
+Whoever has only built a land need not wait for two hundred others; whoever has touched the engine (src/world, src/lands/quick*) must test them all.
+```
+
 ### `tools/tests/speaks.js`
 
 ```text
@@ -1054,7 +1070,7 @@ The map screen on a desktop and on a phone both ways: every land opens, every pl
 Things that break (src/live/cut.js, src/data/brittle.js, src/world/gen.js), without a browser, in seconds:
   1. every model of the table cuts: its skin is there before and after within 1%, no piece is half of it, none is empty, every number is one, and the triangles stay within bounds
   2. every land has at least eight kinds of them and its rooms ten to twenty-five, a stack here and there, and one can still walk
-  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200]
+  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200] [part=1/3]   LANDS=black_wood: only that one (some.mjs)
 ```
 
 ### `tools/tests/wreckcost.js`
@@ -2091,8 +2107,6 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
-- `tools/blend/bake.py`
-- `tools/blend/bake.py`
 - `tools/blend/barr_ground.py`
 - `tools/blend/barr_mounts.py`
 - `tools/blend/barr_rank.py`
@@ -2106,6 +2120,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellfounders_yard_folk.py`
 - `tools/blend/bellgrounds.py`
 - `tools/blend/black_wood.py`
+- `tools/blend/charcoal_camp.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
@@ -2128,6 +2143,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/hides.py`
 - `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
+- `tools/blend/labyrinth_green.py`
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`

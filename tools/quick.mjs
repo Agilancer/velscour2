@@ -30,7 +30,7 @@ async function build() {
 const size = (f) => (fs.existsSync(f) ? fs.statSync(f).size / 1024 : 0), here = async () => { const { LATER } = await import(pathToFileURL(path.resolve('src/lands/bring.js')).href); return LATER[land] ? (await LATER[land]()).land : null; };
 /** Quick places share one gigabyte with two hundred others: what each thing may weigh, in KB. */
 async function weight() {
-  const L = await here(); if (!L) return fail(`${land} is not in LATER (src/lands/bring.js)`); const F = L.foes, kit = typeof L.kit === 'function' ? L.kit({}) : L.kit, tex = [...new Set([...(kit.floors || []), kit.brick])].filter(Boolean).flatMap((t) => fs.readdirSync('assets/tex').filter((f) => f.startsWith(t + '_'))); let all = 0;
+  const L = await here(); if (!L) return fail(`${land} is not in LATER (src/lands/bring.js)`); const F = L.foes, kit = typeof L.kit === 'function' ? L.kit({}) : L.kit, tex = [...new Set([...(kit.floors || []), kit.brick])].filter((t) => t && fs.readFileSync(book, 'utf8').includes(`'${t}'`)).flatMap((t) => fs.readdirSync('assets/tex').filter((f) => f.startsWith(t + '_'))); let all = 0;
   for (const n of Object.keys(names)) { const k = size(`assets/models/${n}.glb`), most = F[n] ? (F[n].boss ? 600 : 360) : 360; all += k; if (!k) fail(`${n} has no model`); else if (k > most) fail(`${n} weighs ${Math.round(k)} KB, ${most} allowed`); }
   for (const f of tex) all += size('assets/tex/' + f); if (all > 3600) fail(`the place weighs ${(all / 1024).toFixed(1)} MB, 3.5 allowed`); const K = Object.keys(F); if (K.filter((k) => !F[k].boss).length < 5) fail(`only ${K.filter((k) => !F[k].boss).length} foes`); if (!K.some((k) => F[k].boss)) fail('no guardian'); return `${(all / 1024).toFixed(2)} MB, ${K.length} people`;
 }

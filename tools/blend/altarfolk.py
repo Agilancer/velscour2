@@ -52,7 +52,7 @@ def tooth_pilgrim():
     """He came to be healed of his back. It has been opened for him."""
     T = Thing('tooth_pilgrim', 301, body=1, sat=.52, light=1.16, blood=.14, height=2.02); g = T.g; at = T.at = joints(1.84, .96, 1.10, .96, .62, .20, .95, .05); k = at['neck'][1] / 1.56; ch = at['chest']; mid = (at['armL'] + at['armR']) / 2; c0 = mid + V3(0, .010, -.120); c1 = mid + V3(0, -.030, .120)
     limbs(T, trapa=('chest', c0, c0 + V3(0, .5, -.25)), trapb=('chest', c1, c1 + V3(0, -.35, .2)))
-    q = man(T, at, .98, .95, .82, .86, hump=.35, tris=3300, stuff='tanned', head=dict(mouth=.8, nose=.9, eyes=0, gaunt=1, ears=(1, 0), brow=1.15, jaw=1.05, up=.055, ahead=.03), hands=dict(curl=.42, splay=.16, claw=.3, long=1.18), feet=None, claws=.022, seed=4)
+    q = man(T, at, .98, .95, .82, .86, hump=.35, tris=3300, stuff='ochre', head=dict(mouth=.8, nose=.9, eyes=0, gaunt=1, ears=(1, 0), brow=1.15, jaw=1.05, up=.055, ahead=.03), hands=dict(curl=.42, splay=.16, claw=.3, long=1.18), feet=None, claws=.022, seed=4)
     v, f = robe(T, at, 'wool', (.034, .034, .052), (.076, .072, .100), 5, tris=(1900, 1900), long=.80, flare=2.15, torn=.45, front=(.02, .02, .10))
     [shoe(T, at, s, 'hide', tall=.12, r=.050, tris=420, open_=s == 'L', seed=i) for i, s in enumerate('LR')]; q.p and teeth(T, q.p, q.head[1], .8, stuff='molar', gone_=.35)
     leaf(T, c0, -22, .350, .64, .19, 'chest+trapa', 1, 13, .160, seed=2, thick=.060, lip=.032); leaf(T, c1, 153, .315, .43, .045, 'chest+trapb', -1, 11, .125, spine=0, seed=6, root=(0, .22), thick=.045, lip=.028)
@@ -93,7 +93,7 @@ def stomach(T, o, d, bone, k=1., seed=3, tris=2100):
 def gut_thurifer():
     """He carried the censer. It has been given a stomach, and now it carries him."""
     T = Thing('gut_thurifer', 302, body=1, sat=.56, light=1.10, blood=.16, height=1.86); g = T.g; at = T.at = joints(1.80, .94, 1.06, .98, .62, .06, 1., .02); k = at['neck'][1] / 1.56
-    q = man(T, at, .95, .92, .85, .84, tris=2900, stuff='tanned', head=dict(mouth=1., nose=1.1, eyes=1, gaunt=1, ears=(1, 1), brow=.8, jaw=1.1, long=1.06, up=.058, ahead=.026), hands=dict(curl=.80, splay=.04, claw=.2), feet=dict(toes=1.), claws=.008, seed=11); livid(T, at, k, (.120, .105, .100), .8); teeth(T, q.p, q.head[1], 1., gone_=.4, stuff='molar'); fringe(T, q.p, q.head[1], seed=4); beard(T, q.p, q.head[1], l=.13, jaw=1.1, mouth=1., seed=5)
+    q = man(T, at, .95, .92, .85, .84, tris=2900, stuff='ochre', head=dict(mouth=1., nose=1.1, eyes=1, gaunt=1, ears=(1, 1), brow=.8, jaw=1.1, long=1.06, up=.058, ahead=.026), hands=dict(curl=.80, splay=.04, claw=.2), feet=dict(toes=1.), claws=.008, seed=11); livid(T, at, k, (.120, .105, .100), .8); teeth(T, q.p, q.head[1], 1., gone_=.4, stuff='molar'); fringe(T, q.p, q.head[1], seed=4); beard(T, q.p, q.head[1], l=.13, jaw=1.1, mouth=1., seed=5)
     v, f = robe(T, at, 'russet', (.022, .022, .030), (.064, .058, .066), 12, tris=(1100, 1300), long=.66, flare=1.75, torn=.55, front=(.02, .02, .06), bell=.0, rest=.90)
     a, b = garb(T, at, 'linen', trunk=(.048, .050, .078), arms=(.092, .100, .125), folds=.015, tris=1300, seed=14, hollow=.09, rest=(.30, 1.), cell=.0072); frock(T, at, [bare(T, a, b)], 'linen', 15, front=(.02, .02, .02), off=.030, long=.36, flare=2.6, torn=.30, tris=1200, nu=34, folds=10, lining='weeds')
     p = q(0, 1.10, .16); T.spot(p, .12, (.150, .030, .022), .95, .5, p - V3(0, .26, -.05)); T.spot(q(.05, 1.2, .15), .20, (.200, .120, .070), .6, .8, q(0, .9, .20))

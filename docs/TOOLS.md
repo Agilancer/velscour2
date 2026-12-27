@@ -450,6 +450,15 @@ The sheets of the title for the critics, at the quality each screen really gets:
 looks: three screens whole and close; moves: a drop's life, a splash, a haul of the arms, the tap
 ```
 
+### `tools/review/twin.js`
+
+```text
+The same moment of the game drawn by both renderers, WebGL2 and WebGPU, as two pictures to lay side by side: what the WebGPU twins of the shaders still owe.
+  node tools/review/twin.js class=paladin secs=8 (of real time; the two pictures are the same place, never quite the same moment) size=1280x720 q=mid area=forsaken_wilds lvl=12 seed=3 only=webgpu
+  do=<script, G and APP at hand> runs when the land is there, then=<script> after `secs`, the picture `after` seconds later (.4); tag=<word> goes into the file names; off=<names> leaves WebGPU's own effects out (gpu.js, GPU.has)
+  writes tools/tests/out/twin_<class>_<webgl|webgpu>.png and says what each renderer complained of, each complaint once with its count
+```
+
 ### `tools/review/ui.js`
 
 ```text
@@ -631,6 +640,22 @@ Does his own left arm, or a leg of his, come out through the painted side of his
 ```text
 Do the boots stand, or are they pushed about? How far the sole of each boot glides over the floor inside a blow, a guard, a flinch, and on the way home: under 3 cm high and quicker than half a metre a second counts. 60 pictures a second, no browser.
   node tools/tests/glide.mjs [heroes] [only=swing1,guard] [most=50: centimetres allowed for one boot in one deed; 100 for a skill, where he takes several steps] [skills=1: his skills too] [v=1: second by second]          ten seconds a hero. The cure: `steps` on the deed (steps() in src/anim/rig.js): which boot steps when; the other one stands
+```
+
+### `tools/tests/gpu.js`
+
+```text
+How long the graphics card works on a picture under WebGPU, with and without one of its own effects, in milliseconds (the middle of many pictures, and the slow end).
+  node tools/tests/gpu.js class=paladin area=forsaken_wilds lvl=12 q=mid size=1280x720 secs=8 off=flow        both runs one after the other: everything on, then without `off`
+  do=<script, G and APP at hand> runs when the land is there. Waits its turn for the card like twin.js, so nothing else draws meanwhile. Under a minute.
+```
+
+### `tools/tests/gpuall.js`
+
+```text
+Does WebGPU draw everywhere, at every quality? Goes through lands and scenarios, three pages at a time, and reports every shader or pipeline fault, a missing twin, and a black picture. Under a minute for the usual nine.
+  node tools/tests/gpuall.js                                    nine lands that between them use every kind of shader, the qualities dealt out among them
+  node tools/tests/gpuall.js q=high areas=iron_express,sky_lanes class=wizard secs=5 off=taa
 ```
 
 ### `tools/tests/grips.js`
@@ -883,6 +908,13 @@ Things that break, in the game itself: a finger breaks what it touches, at once;
   node tools/tests/smash.js look=t_crate,t_urn out=<folder> size=390x844 [area=] [zoom=] [near=1: the eye on the thing, no interface]    pictures of a thing: before, .1, .3, .8 and 3 seconds after the finger
 ```
 
+### `tools/tests/some.mjs`
+
+```text
+Only some lands, for the tests that go through all of them: LANDS=black_wood,charcoal_camp node tools/tests/walls.mjs 3        (kits, as in src/lands/bring.js). Without LANDS: every one, as ever.
+Whoever has only built a land need not wait for two hundred others; whoever has touched the engine (src/world, src/lands/quick*) must test them all.
+```
+
 ### `tools/tests/speaks.js`
 
 ```text
@@ -1024,7 +1056,8 @@ Is there a wall wherever a wall should be? Builds many areas of every land witho
   2. every tall wall ends in a post, so that no two walls ever meet in an open corner
   3. the low walls are really there: looked for in the mesh itself, every quarter of a metre along, never lower than a shin
   4. nobody can walk through one, and every model that is named exists
-  node tools/tests/walls.mjs [seeds=12]
+  5. a deck, a railway car, a gangplank (src/world/hull.js) has no tiles for its edge but an outline: that is walked round in the same way
+  node tools/tests/walls.mjs [seeds=12]      TRIAL=1: only the trial lands of tools/trial
 ```
 
 ### `tools/tests/webs.mjs`
@@ -1061,7 +1094,7 @@ The map screen on a desktop and on a phone both ways: every land opens, every pl
 Things that break (src/live/cut.js, src/data/brittle.js, src/world/gen.js), without a browser, in seconds:
   1. every model of the table cuts: its skin is there before and after within 1%, no piece is half of it, none is empty, every number is one, and the triangles stay within bounds
   2. every land has at least eight kinds of them and its rooms ten to twenty-five, a stack here and there, and one can still walk
-  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200]
+  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200] [part=1/3]   LANDS=black_wood: only that one (some.mjs)
 ```
 
 ### `tools/tests/wreckcost.js`
@@ -2111,6 +2144,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellfounders_yard_folk.py`
 - `tools/blend/bellgrounds.py`
 - `tools/blend/black_wood.py`
+- `tools/blend/charcoal_camp.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
@@ -2121,6 +2155,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/drownmill_beasts.py`
 - `tools/blend/drownmill_folk.py`
 - `tools/blend/ears.py`
+- `tools/blend/fairy_ring.py`
 - `tools/blend/far.py`
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
@@ -2133,9 +2168,11 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/hides.py`
 - `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
+- `tools/blend/labyrinth_green.py`
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
+- `tools/blend/moth_cathedral.py`
 - `tools/blend/ossuary_ground.py`
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
@@ -2149,6 +2186,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
+- `tools/blend/stag_kings_barrow.py`
 - `tools/blend/stiltwick.py`
 - `tools/blend/stuffs_altar.py`
 - `tools/blend/stuffs_barracks.py`
@@ -2163,3 +2201,5 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/rig/hold.py`
 - `tools/rig/mannequin.py`
 - `tools/rig/rerig.py`
+- `tools/trial/lands.js`
+- `tools/trial/places.js`

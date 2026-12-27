@@ -4,19 +4,33 @@
 import * as THREE from 'three';
 import { surface, WORLD } from '../render/surface.js';
 import { MAT as M, shade } from './carriage.js';
-import { bind, geometry } from './rails.js';
+import { bind, geometry, pages, booked, paged, WORN } from './rails.js';
 import { Mason, KIT } from './ramparts.js';
 import { X0, Z0, LEN, HB, QD, FC, FLAG, BOATS, beam } from './skyship.js';
 import { clamp } from '../core/math.js';
+import { GPU } from '../render/gpu.js';
 
 const { OAK, PALE, IRON, RUST, ROPE, HIDE, LINEN, CHAR, PITCH, cloth, tone, glow } = KIT, TAU = Math.PI * 2, range = (n) => Array.from({ length: n }, (_, i) => i), LIN = 'vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }';
 /** The pictures: only five are fetched, the shop expects them at these places; the last one is what has settled on deck. */
 const BOOK = [['planks', 0], ['iron', 0], ['flags', 1], ['planks', 2], ['dirt', 3], ['flags', 0], ['flags', 0], ['ashlar', 0], ['flags', 0], ['dirt', 0], ['dirt', 0], ['ashlar', 0]];
 /** Surfaces, as in carriage.js. */
 const DECK = [0, 2.6, 0, .95, .80, .60, .42], HULL = [2, 2.6, .42, .9, .070, .066, .074], RIB = [2, 2.0, .55, .8, .115, .105, .105], BRASS = M.brass, GILT = [2, .9, .9, .5, 1.05, .66, .22], STONE = [11, 2.6, 0, 1, .50, .47, .47], CAP = [8, 2.2, 0, 1, .72, .68, .66], SLATE = [2, 1.2, .15, .85, .075, .085, .105], BAG = (r, g, b, w = 0) => [4, 2.2, w, 1, r, g, b], GLASS = [2, 1, -1, 1, 5.4, 1.5, .34], NIGHT = [2, 1, .3, .35, .012, .012, .016];
+/** For WebGPU: what the wind does to a point of cloth (the `vert` of `coat`), handed what GLSL reads by itself. */
+const BLOWN = () => BLOWN.k ||= GPU.tsl.wgslFn('fn blown(transformed0: vec3f, position: vec3f, mat: vec4f, uTime: f32) -> vec3f { var transformed = transformed0; if (mat.z < -.004 && mat.z > -.5) { let w = -mat.z * 2.2; let t = uTime * 3.1 + position.x * 1.3 + position.y * .9; transformed.x -= w * (.42 + .16 * sin(t * .7)); transformed.z += w * (.20 * sin(t) + .10 * sin(t * 2.3 + position.x * 3.)); transformed.y += w * .12 * sin(t * 1.3); } return transformed; }'), as = (n, wgsl) => { n.wgsl = wgsl; return n; };
 /** The material of everything out of the yard. go: the point of the world it is drawn at does not hold blood; veil: it can be thinned out; two: seen from behind as well. */
 export function coat(bk, own, o = {}) {
-  return surface(new THREE.MeshStandardMaterial({ color: '#fff', roughness: 1, metalness: 0, side: o.two ? THREE.DoubleSide : THREE.FrontSide }), { gore: !o.go, fade: !!o.fade, ao: true, key: 'yard' + (o.go ? 'go' : '') + (o.veil ? 'veil' : '') + (o.two ? 'two' : ''), uniforms: { tBook: { value: bk.C }, tBookN: { value: bk.N }, ...own },
+  return surface(booked(new THREE.MeshStandardMaterial({ color: '#fff', roughness: 1, metalness: 0, side: o.two ? THREE.DoubleSide : THREE.FrontSide }), bk), { gore: !o.go, fade: !!o.fade, ao: true, key: 'yard' + (o.go ? 'go' : '') + (o.veil ? 'veil' : '') + (o.two ? 'two' : ''), uniforms: { ...pages(bk), ...own },
+    gpu: paged({ head: 'var<private> gN: vec4f; var<private> gX: vec3f; var<private> gY: vec3f; var<private> gL: f32; var<private> gW: f32;',      // the twin of what follows, for WebGPU (the book: see rails.js); gfc is gl_FragCoord.xy, counted from below as there
+      vary: { ...WORN, ...(o.veil ? { gfc: (t) => as(t.vec2(t.screenCoordinate.x, t.screenSize.y.sub(t.screenCoordinate.y)), 'vec2f') } : {}) }, pos: (t, at) => BLOWN()({ transformed0: t.positionLocal, position: t.positionGeometry, mat: t.attribute('mat', 'vec4'), uTime: at.uTime }),
+      map: `{ ${o.veil ? 'if (fract(52.9829189 * fract(dot(gfc, vec2f(.06711056, .00583715)))) > uVeil) { discard; }' : ''} let w = abs(vNo); var p: vec2f; if (w.y > .68) { p = vL.xz; gX = vec3f(1., 0., 0.); gY = vec3f(0., 0., 1.); } else if (w.x > w.z) { p = vec2f(vL.z, -vL.y); gX = vec3f(0., 0., 1.); gY = vec3f(0., -1., 0.); } else { p = vec2f(vL.x, -vL.y); gX = vec3f(1., 0., 0.); gY = vec3f(0., -1., 0.); }
+      let q0 = p; if (vM.y < 0.) { p = p.yx; let t = gX; gX = gY; gY = t; } p /= abs(vM.y); gL = floor(vM.x + .01); let c = B(tBook, p, i32(gL)); gN = B(tBookN, p, i32(gL));
+      let big = N(vL.xz * .061 + vL.y * .09 + .2); let run = N(vec2f(q0.x * .31, q0.y * .045)); let fine = N(q0 * .27 + .4); var col = lin(c.rgb) * vTint * 1.7 * (.70 + .60 * big) * (.45 + .55 * gN.a); gW = 0.;
+      if (gL > 1.5 && gL < 2.5) { gW = c.a * step(-.5, vM.z); let worn = mix(vec3f(.105, .040, .017), vec3f(.045, .038, .036), N(vL.xy * .9 + vL.z)); col = mix(vTint * (.62 + .52 * c.r) * (.80 + .4 * big), worn, gW * .82); if (vM.z > 0. && w.y < .6) { col *= mix(1.15, .55, ss(.45, .75, run)); } }
+      if (gL > 6.5) { col *= mix(1.15, .55, ss(.42, .74, run) * (1. - ss(.55, .9, normalize(vWN).y))); }
+      if (uLies.a > 0.) { let s = ss(.45, .85, normalize(vWN).y + (N(q0 * .7) - .5) * .5) * ss(.62, .36, fine * .6 + big * .5 - uLies.a * .22); col = mix(col, uLies.rgb * (.8 + .4 * fine), s * .85); gW = max(gW, s); }
+      diffuse = col; }`,
+      rough: 'r = clamp(gN.z * vM.w + gW * .25 - uWet * .18 * ss(.5, .9, normalize(vWN).y), .16, 1.);', metal: 'm = clamp(vM.z, 0., 1.) * (1. - gW * .8);', normal: '{ let nn = gN.xy * 2. - 1.; var k = .95; if (gL > .5 && gL < 1.5) { k = .62; } let wn = normalize(normalize(vWN) + (gX * nn.x + gY * nn.y) * k); n = normalize((view * vec4f(wn, 0.)).xyz); }',
+      emissive: 'if (vM.z < -.5) { emissive += vTint * (.70 + .45 * N(vec2f(uTime * .45, vW.x * .31 + vW.z * .17))); }' }),
     vertHead: 'attribute vec4 mat; attribute vec3 tint; varying vec4 vM; varying vec3 vTint, vNo, vL; uniform float uTime;',
     vert: 'vM = mat; vTint = tint; vNo = normal; vL = position; if (mat.z < -.004 && mat.z > -.5) { float w = -mat.z * 2.2, t = uTime * 3.1 + position.x * 1.3 + position.y * .9; transformed.x -= w * (.42 + .16 * sin(t * .7)); transformed.z += w * (.20 * sin(t) + .10 * sin(t * 2.3 + position.x * 3.)); transformed.y += w * .12 * sin(t * 1.3); }',
     head: `precision highp sampler2DArray; uniform sampler2DArray tBook, tBookN; uniform vec4 uLies; ${o.veil ? 'uniform float uVeil;' : ''} varying vec4 vM; varying vec3 vTint, vNo, vL; vec4 gN; vec3 gX, gY; float gL, gW; ${LIN}`,

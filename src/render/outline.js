@@ -5,6 +5,7 @@
 // Behind something is what lies nearer than the front of the whole body (uB: its middle and its reach), so that a broad back never counts as hiding its own belly.
 import * as THREE from 'three';
 import { UP, UPGLSL } from './lift.js';
+import { GPU } from './gpu.js';
 
 const VS = `#include <common>
 #include <skinning_pars_vertex>
@@ -45,7 +46,7 @@ export class Outline {
     this.mats = {}; this.S.children.length = this.list.length = this.kept.length = 0;
   }
   size(w, h) { this.mask.setSize(w, h); this.px.x = 1 / w; this.px.y = 1 / h; }
-  mat(c, shy, skin, b, map) { const k = `${shy}${skin}${map ? map.id : ''}${shy ? b.radius.toFixed(2) + b.center.y.toFixed(2) : ''}${c.map((v) => Math.round(v * 20)).join()}`; return (this.mats[k] ||= new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { ...UP, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } }, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
+  mat(c, shy, skin, b, map) { const k = `${shy}${skin}${map ? map.id : ''}${shy ? b.radius.toFixed(2) + b.center.y.toFixed(2) : ''}${c.map((v) => Math.round(v * 20)).join()}`; if (this.mats[k]) return this.mats[k]; const U = { ...UP, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } }; return (this.mats[k] = GPU.on ? GPU.outline(U, shy, !!map, GPU.samples > 1) : new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: U, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
   /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own. */
   add(kind, root, c = KINDS[kind][1]) { const w = this.want[kind]; if (w && root) this.list.push(root, w === 1, c); }
   /** The one a finger chose: a line in plain sight, whatever the settings say about its kind. */

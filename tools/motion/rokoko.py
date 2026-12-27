@@ -119,7 +119,8 @@ def feet(T, sc, vl, f0, f1, clip, plan=None):
 
 def plain(path, out):
     """His model without the attributes that are our own (their names begin with _): Blender's reader falls over them."""
-    d = open(path, 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; j = json.loads(d[20:20 + n]); rest = d[20 + n:]
+    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(path), '..', '..'))); from tools.forge import glb          # it lies packed, which Blender cannot read
+    d = glb.read(path); n = struct.unpack('<I', d[12:16])[0]; j = json.loads(d[20:20 + n]); rest = d[20 + n:]
     for m in j['meshes']:
         for p in m['primitives']: p['attributes'] = {k: v for k, v in p['attributes'].items() if k[0] != '_'}
     t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); f = out + '/hero.glb'; open(f, 'wb').write(b'glTF' + struct.pack('<III', 2, 20 + len(t) + len(rest), len(t)) + b'JSON' + t + rest); return f

@@ -88,11 +88,22 @@ def seat(P, X, w, own, arm):
         k, h = own.index('thigh' + s), own.index('hips'); most = np.interp(P[:, 1] - X['thigh' + s][1], *SEAT); more = np.maximum(w[:, k] - most * w.sum(1), 0) * ~arm; w[:, k] -= more; w[:, h] += more
     return w
 
-# What was wrong with ONE suit and what is done about it there (docs/critics/round10). A suit that is not named here is built as ever: each of these rules, tried on all nine, made some other suit worse.
+# What was wrong with ONE suit and what is done about it there (docs/critics/round10 and 11). A suit that is not named here is built as ever: each of these rules, tried on all nine, made some other suit worse.
 #   ride    how much of the upper arm's hold on the plates of the shoulder stays with the arm; the rest rides on the collar bone, so that a plate with candles does not lie down when the arm goes up
-#   sleeve  a hanging sleeve: how much of its tail stays behind at the upper arm when the forearm goes up, and how much of its length past the wrist it keeps
+#   sleeve  a hanging sleeve: how much of its tail stays behind at the upper arm when the forearm goes up; how much of its length past the wrist it keeps; and how much of it falls: he was modelled with his arms down, therefore
+#           what hangs on the breast lies where the weight of the cloth would draw it
+#   glue    a loose piece that lies wholly in this box goes with this one bone.  away: triangles with a corner in this box are taken out (near and far; 1: only cloth of the skirt)
+#   slit    under this height no triangle spans from the skirt to a leg: it would stand between them like a sail
+#   seat    breeches: so much higher at the waist, their upper ring stays at the back with the pelvis however high the thigh goes, and between the legs they get a seat (the mannequin has none: one saw through under the pouches)
 #   flap    cloth that reaches behind the knee goes with the thigh.  hem: no strip of a skirt hangs from the wrong end.  hang: small things are stiff and go with what they are fixed to
-SUIT = {'paladin_bluewindow': dict(flap=1, hem=1, hang=1), 'paladin_candlemartyr': dict(ride=.67, hem=1, hang=1), 'paladin_cathedral': dict(sleeve=(.4, .55)), 'paladin_ossuarian': dict(hem=1)}
+SUIT = {
+    'paladin_bluewindow': dict(flap=1, hem=1, hang=1),
+    'paladin_candlemartyr': dict(ride=.67, hem=1, hang=1),
+    'paladin_cathedral': dict(sleeve=(.4, .55, .25)),
+    'paladin_ossuarian': dict(hem=1, glue=[((-.312, .24, -.022), (-.218, .465, .014), 'shinR'), ((-.335, .385, -.034), (-.28, .525, .03), 'shinR')],      # a tassel and a splinter of horn beside the right greave
+                              away=[((.32, .27, .094), (.365, .35, .108), 1)]),                                                                             # a splinter of the hem that hangs on nothing, far level
+    'paladin_pilgrim': dict(slit=.88, seat=.07, away=[((-.196, 1.215, -.26), (-.1755, 1.266, -.17), 0),                                                      # a shred on a hair of the cape, under the right armpit
+                                                      ((.2, .34, -.1), (.36, .497, -.03), 1), ((.2, .5, -.066), (.36, .657, 0), 1)])}                       # the rag of the lining at the left knee, and the thread it hung on
 def ease(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)          # 0 at a, 1 at b
 def off(P, *way, on=0.):
     """How far each point is from a chain of joints; on: so much of the last piece's length further than its end."""
@@ -110,7 +121,7 @@ def parts(f, n):
     """Which piece each point belongs to; f: triangles over n points."""
     return connected_components(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (n, n)), directed=False)[1]
 
-def sleeve(P, X, w, own, arm, inv, f, tail, short):
+def sleeve(P, X, w, own, arm, inv, f, tail, short, fall):
     """A wide sleeve hangs on the forearm, never on the fist, and falls back towards the elbow when the arm goes up. Beyond the wrist cloth and hand are two pieces: the one round the bones of the hand is the hand. short: how much of its length past the wrist the tail keeps."""
     Q = np.zeros((inv.max() + 1, 3)); Q[inv] = P; A = np.zeros(len(Q), bool); A[inv] = arm
     for s in 'LR':
@@ -118,7 +129,7 @@ def sleeve(P, X, w, own, arm, inv, f, tail, short):
         for c in np.unique(g[past]): r = past & (g == c); cloth[r] = np.median(near[r]) > .08
         lone = past & (np.bincount(g, minlength=len(Q))[g] < 3); cloth[lone] = (near[lone] > .08)                 # corners of triangles that reach back over the line
         cloth = np.maximum(cloth, ease(off(Q, e, h), .055, .075) * (q & (u > .1) & (u <= .8))); c = cloth[inv]; palm = [i['hand'], i['fing'], i['tip']]; more = w[:, palm] * c[:, None]; w[:, palm] -= more; w[:, i['fore']] += more.sum(1)
-        back = tail * c * ease(u[inv], .2, 1.); more = w[:, i['fore']] * back; w[:, i['fore']] -= more; w[:, i['arm']] += more; P -= np.outer(c * np.maximum(u[inv] - .9, 0) * (1 - short), l)
+        back = tail * c * ease(u[inv], .2, 1.); more = w[:, i['fore']] * back; w[:, i['fore']] -= more; w[:, i['arm']] += more; k = [i['fore'], i['arm']]; more = w[:, k] * (fall * c * ease(u[inv], .2, 1.))[:, None]; w[:, k] -= more; w[:, own.index('chest')] += more.sum(1); P -= np.outer(c * np.maximum(u[inv] - .9, 0) * (1 - short), l)
     return w
 
 def hem(P, X, full, names):
@@ -179,8 +190,17 @@ def weights(m, X, V, F, W, names):
     full[:, [m['names'].index(k) for k in own]] = out * (1 - cloth); full[:, sk] = old[:, sk]
     if 'hem' in mine and sk.any(): full = hem(P, m['world'], full, m['names'])
     if 'hang' in mine: H = np.zeros((n, full.shape[1])); H[inv] = full; Q = np.zeros((n, 3)); Q[inv] = P; full = hang(Q, H, tri)[inv]
+    for lo, hi, bone in mine.get('glue', ()): g = parts(tri, n)[inv]; out = np.bincount(g, ((P < lo) | (P > hi)).any(1)); on = out[g] == 0; full[on] = 0; full[on, m['names'].index(bone)] = 1
     i4 = np.argsort(-full, 1)[:, :4]; w4 = np.take_along_axis(full, i4, 1); w4 /= w4.sum(1, keepdims=True); q = np.floor(w4 * 255 + .5).astype(int); q[:, 0] += 255 - q.sum(1); i4[q == 0] = 0
-    return i4, q
+    trim(m, full, mine); return i4, q
+
+def trim(m, full, mine):
+    """Takes out the triangles SUIT names, near and far: they shrink into a point, so that no range moves."""
+    if not ('away' in mine or 'slit' in mine): return
+    a = m['j']['meshes'][0]['primitives'][0]['indices']; t = glb.get(m['j'], m['b'], a).ravel().astype(np.int64).reshape(-1, 3); c = m['P'][t]; n = m['names']; cloth = full[:, [i for i, k in enumerate(n) if k.startswith('sk')]].sum(1)[t]; leg = full[:, [n.index(k + s) for k in ('thigh', 'shin', 'foot') for s in 'LR']].sum(1)[t]; gone = np.zeros(len(t), bool)
+    for lo, hi, only in mine.get('away', ()): gone |= ((c >= lo) & (c <= hi)).all(2).any(1) & ((cloth.min(1) > .5) | (not only))
+    if 'slit' in mine: gone |= (cloth.max(1) > .5) & (leg.max(1) > .5) & (c[..., 1].max(1) < mine['slit'])
+    t[gone] = t[gone][:, :1]; glb.put(m['j'], m['b'], a, t.ravel()); print(f"  {m['N'][0]['name']}: {int(gone.sum())} triangles taken out")
 
 def write(m, X, J4, W4, f):
     j, b, N = m['j'], m['b'], m['N']; idx = {n['name']: i for i, n in enumerate(N)}; W = dict(m['world']); W.update(X)
@@ -222,16 +242,23 @@ def grow(m, new, faces):
 def lining(m, V, F, W, names, own):
     """Breeches: hips and thighs of the mannequin, drawn in until they lie under everything the suit has there, hung on the hero's bones, in the darkest cloth of his own legs."""
     import fast_simplification, io; from PIL import Image
-    X = m['world']; T = np.zeros((len(names), len(m['names'])))
+    X = m['world']; T = np.zeros((len(names), len(m['names']))); more = SUIT.get(m['N'][0]['name'], {}).get('seat', 0)
     for i, n in enumerate(names):
         for k, w in ours(n).items(): T[i, m['names'].index(k)] = w
-    Wo = W @ T; arm = Wo[:, [i for i, n in enumerate(m['names']) if part(n)[:3] == 'arm']].sum(1) > .1; lo, hi = X['shinL'][1] + .10, X['hips'][1] + .07; ok = (V[:, 1] > lo) & (V[:, 1] < hi) & ~arm; f = F[ok[F].all(1)]
+    Wo = W @ T; arm = Wo[:, [i for i, n in enumerate(m['names']) if part(n)[:3] == 'arm']].sum(1) > .1; lo, hi = X['shinL'][1] + .10, X['hips'][1] + .07 + more; ok = (V[:, 1] > lo) & (V[:, 1] < hi) & ~arm; f = F[ok[F].all(1)]
     u, f = np.unique(f, return_inverse=True); f = f.reshape(-1, 3); key = np.round(V[u] / 1e-4).astype(np.int64); _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); v = V[u][first]; f = inv.ravel()[f]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
     if len(f) > 420: v, f = fast_simplification.simplify(v.astype('f4'), f.astype('i4'), target_count=420); v = v.astype(float)
     _, i = cKDTree(V).query(v); w = Wo[i]; w = w / w.sum(1, keepdims=True); own0 = [k for k in range(len(m['names'])) if not m['names'][k].startswith('sk')]; w[:, own0] = seat(v, X, w[:, own0], [m['names'][k] for k in own0], np.zeros(len(v), bool)); w /= w.sum(1, keepdims=True)
+    for s in 'LR' if more else '': th, h = (m['names'].index(k) for k in ('thigh' + s, 'hips')); d = np.maximum(w[:, th] - ease(X['thigh' + s][1] - v[:, 1], -.02, .14), 0) * ease(X['thigh' + s][2] - v[:, 2], -.02, .04); w[:, th] -= d; w[:, h] += d
+    base = len(v); mid = np.array([0, X['thighL'][1] + .02, X['hips'][2]])
+    if more:                                                                              # the seat: an egg on the pelvis, down to where a man's legs part (87 of 186 cm)
+        a, b = np.meshgrid(np.linspace(0, np.pi, 7)[1:-1], np.arange(10) * np.pi / 5, indexing='ij'); q = np.stack([np.sin(a) * np.sin(b) * .11, np.cos(a) * .13, np.sin(a) * np.cos(b) * .11], -1).reshape(-1, 3); q = np.concatenate([q, [[0, .13, 0], [0, -.13, 0]]]); g = []
+        for i in range(10):
+            k = (i + 1) % 10; g += [[50, i, k], [51, 40 + k, 40 + i]] + [t for u in range(4) for t in ([u * 10 + i, u * 10 + 10 + i, u * 10 + k], [u * 10 + k, u * 10 + 10 + i, u * 10 + 10 + k])]
+        e = np.zeros((len(q), w.shape[1])); e[:, m['names'].index('hips')] = 1; v = np.concatenate([v, mid + q]); w = np.concatenate([w, e]); f = np.concatenate([f, np.array(g) + base])
     I = glb.get(m['j'], m['b'], m['j']['meshes'][0]['primitives'][0]['indices']).ravel().astype(int); a, l = m['N'][0]['extras']['whole']; S = m['P'][I[a:a + l].reshape(-1, 3)]; y = S[..., 1]; S = S[(y.max(1) > lo - .05) & (y.min(1) < hi + .05)]; e1, e2 = S[:, 1] - S[:, 0], S[:, 2] - S[:, 0]
     for q in range(len(v)):                                                               # from the bone outwards: the first thing the suit has there is its trousers, and the breeches stay 8 mm under it
-        s = 'L' if v[q, 0] > 0 else 'R'; th, sh = X['thigh' + s], X['shin' + s]; t = np.clip((th[1] - v[q, 1]) / (th[1] - sh[1]), 0, 1); c = th + (sh - th) * t; c[1] = v[q, 1]; c[0] *= np.interp(v[q, 1] - th[1], [-.10, .06], [1, .35]); d = v[q] - c; L = np.linalg.norm(d)
+        s = 'L' if v[q, 0] > 0 else 'R'; th, sh = X['thigh' + s], X['shin' + s]; t = np.clip((th[1] - v[q, 1]) / (th[1] - sh[1]), 0, 1); c = th + (sh - th) * t; c[1] = v[q, 1]; c[0] *= np.interp(v[q, 1] - th[1], [-.10, .06], [1, .35]); c = mid if q >= base else c; d = v[q] - c; L = np.linalg.norm(d)
         if L < 1e-6: continue
         d /= L; h = np.cross(d, e2); k = (e1 * h).sum(1); g = np.where(abs(k) < 1e-12, 1, k); o = c - S[:, 0]; uu = (o * h).sum(1) / g; z = np.cross(o, e1); vv = z @ d / g; tt = (e2 * z).sum(1) / g; hit = (abs(k) > 1e-12) & (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (tt > .03); L2 = min(L - .006, (tt[hit].min() - .008) if hit.any() else 9); v[q] = c + d * max(L2, .03)
     n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); [np.add.at(n, f[:, k], fn) for k in range(3)]; n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)

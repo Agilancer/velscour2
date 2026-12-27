@@ -68,6 +68,9 @@ def as_worn(T, i, P, k=.02):
 def tied(T, n0, i):
     """What was tied round garment number i since part n0 goes where the cloth goes."""
     for p in T.P[n0:]: p['bone'], p['W'], p['hang'] = '*', as_worn(T, i, p['V']), 1
+def cord(T, stuffs, c, d=(0, 1, .04), **k):
+    """Tied (wear.py) round everything so far that is of these stuffs and hangs on the body as cloth does."""
+    n0 = len(T.P); belted(T, [q for q in T.P if q['stuff'] in stuffs and q.get('W') is not None and q['W'].shape[1] == len(IN.TREE)], c, d, bones=list(IN.TREE), **k); [q.__setitem__('hang', 1) for q in T.P[n0:]]
 def split(T, i, m, stuff):
     """The triangles m of part i in another stuff: the part is cut in two."""
     p = T.P[i]; q, old = dict(p), dict(p); F0, V0 = p['F'], p['V']
@@ -126,10 +129,10 @@ def ink_hermit():
                 X = []
                 for t in np.linspace(t0, t1, 7): i = t * (B.shape[0] - 1); i0 = min(int(i), B.shape[0] - 2); row = B[i0] * (1 - i + i0) + B[i0 + 1] * (i - i0); s = np.clip((x + .010 * math.sin(t * 17) + .1075) / .215 * (B.shape[1] - 1), 0, B.shape[1] - 1.001); X.append(row[int(s)] * (1 - s % 1) + row[int(s) + 1] * (s % 1) + [0, 0, .004])
                 T.spot(X[0], r * 1.5, (.044, .042, .050), 1, .35, X[3]); T.spot(X[3], r, (.044, .042, .050), 1, .35, X[6]); m = tube(X, np.array([1., .9, .7, .6, .6, .9, .2]) * r * .42, 5, flat=.5); T.add(m, 'jet', bone='*', W=as_worn(T, ih, m[0])); T.P[-1]['hang'] = 1
-    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=2.2, w=.0125, sag=.02, off=.15, tail=.40, start=.35, bone='spine'); tied(T, n1, ih)
+    n1 = len(T.P); cord(T, ('lining', 'habit', 'scapular', 'jet'), at['spine'] + [0, -.075, 0], turns=2.2, w=.0125, tail=.40, start=.35)
     # what he writes with now: both arms in it to the elbow; bare feet, black from the floor
     for s in 'LR': h, e = at['hand' + s], at['fore' + s]; T.spot(h, .10, (.044, .042, .050), 1, .28, h + unit(h - e) * .20); T.spot(e + (h - e) * .60, .060, (.03, .028, .032), .85, .5); drops(T, [h + unit(h - e) * x - UP * .03 + V3(0, 0, z) for x, z in ((.10, .01), (.15, -.02))], bone='hand' + s, l=(.03, .10), r=.005)
-    C = Clay(.0046); [foot(C, at, s, 1., long=1.15) or 0 for s in 'LR']; [C.cap(at['foot' + s], at['foot' + s] * .75 + at['shin' + s] * .25, .026, .030, .02, bone='shin' + s) for s in 'LR']; V, F, N = C.skin(lambda V, N: .0012 * nz(V, 40, 2)); v, f = fewer(V, F, 900); T.add((v, f, None), 'pallor2', bone='*', fine=(V, N), W=C.weights(v)); T.P[-1]['full'] = (V, F)
+    C = Clay(.0046); [foot(C, at, s, 1., long=1.15) or 0 for s in 'LR']; [C.path([at['foot' + s], at['foot' + s] * .7 + at['shin' + s] * .3, at['foot' + s] * .35 + at['shin' + s] * .65 + V3(0, 0, -.010), at['shin' + s] + V3(0, .03, .008)], [.026, .027, .038, .036], .02, bone='shin' + s) for s in 'LR']; V, F, N = C.skin(lambda V, N: .0012 * nz(V, 40, 2)); v, f = fewer(V, F, 1100); T.add((v, f, None), 'pallor2', bone='*', fine=(V, N), W=C.weights(v)); T.P[-1]['full'] = (V, F)
     dipped(T, .20, .185, .25, seed=4)
     T.r['points'] = {'mouth': ('head', tuple(p(0, -.02, .08))), 'head': ('head', tuple(p(0, .0, .03)))}; return T
 
@@ -237,7 +240,7 @@ def door_servitor():
             x = (i - (n - 1) / 2) * wd / n + (.05 if r_ % 2 else -.03) + g.normal(0, .008); zz = z + .045 + .16 * (abs(x) / .33) ** 2; quoin(T, wd / n * .92, .100, .13, 'brickred', (x, y + g.normal(0, .005), zz), (g.normal(0, 4), math.degrees(-x * 1.5) + 180, g.normal(0, 4)), .010); M.append(lump((wd / n * .62, .078, .074), g, (x, y - .02, zz + .022), .2, 2))
     m, fi = meld(M + [lump((.17, .10, .07), g, (-.20, 1.50, -.13), .2, 2), lump((.12, .07, .08), g, (-.27, 1.56, -.03), .2, 2)], .024, 2, 900, lambda V, N: .012 * nz(V, 14, 6), lambda V, N: .006 * nz(V, 40, 7)); T.add(m, 'mortar', fine=fi); boned(T, n0, 'chest')
     # what he wears, and the hammer he was given to knock when it was over
-    v, f = habit(T, at, 'greylinen', trunk=(.062, .062, .070), arms=(.092, .080, .088), rest=.10, skirt=(.185, .195, .235), low=.52, folds=.018, pleats=7, wide=1.16, deep=1.1, sides='R', belly=.08, tris=2000, seed=6, cut=[(at['neck'] + [0, .05, .06], (.11, .10, .11))]); ih = len(T.P) - 1; strip(T, 0, ih, near=.04, keep=('handR', 'foreR', 'neck', 'head')); T.girdle([T.P[ih]['full']], at['hips'] + [0, .05, 0], (0, 1, 0), turns=1.6, w=.016, tail=0, bone='hips')
+    v, f = habit(T, at, 'greylinen', trunk=(.062, .062, .070), arms=(.092, .080, .088), rest=.10, skirt=(.185, .195, .235), low=.52, folds=.018, pleats=7, wide=1.16, deep=1.1, sides='R', belly=.08, tris=2000, seed=6, cut=[(at['neck'] + [0, .05, .06], (.11, .10, .11))]); ih = len(T.P) - 1; strip(T, 0, ih, near=.04, keep=('handR', 'foreR', 'neck', 'head')); cord(T, ('lining', 'greylinen'), at['hips'] + [0, .05, 0], (0, 1, 0), turns=1.6, w=.016, tail=0, tight=.03)
     garb(T, at, 'greylinen', legs=(.100, .086, .072), trunk=None, seed=9, rest=(1., .72), folds=.010, tris=1300); [T.coil(at['shin' + s] * .55 + at['foot' + s] * .45, at['foot' + s] - at['shin' + s], .070, 3.5, .010, bone='shin' + s) for s in 'LR']
     h, e = at['handR'], at['foreR']; d = unit(h - e); k = V3(0, 0, -1.); k = unit(unit(k - d * (k @ d)) * .80 + d * .60); gp = h + d * .085 - np.cross(d, k) * .0 - V3(0, .030, 0); T.pole(gp - k * .16, gp + k * .46, .019, .017, 'oak', 'handR', 7, .004); u = V3(0, 1, 0); u = unit(u - k * (u @ k)); T.beam(gp + k * .44 - u * .115, gp + k * .44 + u * .085, .080, .085, 'rust', 'handR', twist=0, bow=0); T.add(tube([gp + k * .44 + u * .08, gp + k * .44 + u * .20], [.036, .006], 4), 'rust', bone='handR'); T.spot(gp + k * .44 - u * .1, .07, (.44, .40, .33), .7, .95)
     for s in 'LR': T.spot(at['foot' + s] * [1, 0, 1] + [0, .01, .04], .10, (.40, .37, .31), .75, .95); T.spot(at['shin' + s], .08, (.42, .39, .33), .45, .95)
@@ -364,7 +367,7 @@ def light_eater():
             T.add(tube([b - w * .03, b, (b + e1) / 2 + g.normal(0, .003, 3), e1 - w * .004, e1], [.0125, .0135, .0120, .0110, .0065], 7), 'candlewax', bone='hand' + s); T.add(tube([e1 - w * .004, e1 + w * .018 + u * .003], [.0026, .0018], 4), 'wick', bone='hand' + s); i not in (1, 3) and T.spot(e1 - w * .030, .026, (.92, .56, .22), .55, .4); T.spot(e1, .011, (.05, .035, .03), .95, .6); drops(T, [b + w * l * g.uniform(.2, .8) - u * .010], 'tallow', 'hand' + s, (.02, .055), .0055)
         T.spot(h + d * .06, .045, (.60, .52, .36), .8, .4)
     # what is left of the psalms
-    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=1.2, w=.011, sag=.012, off=.12, start=.35, bone='hips'); tied(T, n1, ih); 
+    n1 = len(T.P); cord(T, ('lining', 'inked'), at['spine'] + [0, -.075, 0], turns=1.4, w=.011, tail=.18, start=.35); 
     ask, n1 = on(*full), len(T.P)
     for i in range(6): a = .15 + i * .155; y = at['spine'][1] - .075; k0 = ask(V3(math.sin(a) * .4, y, math.cos(a) * .4)); l = .07 + .035 * ((i * 7) % 4) / 3; dy = .055 + .045 * ((i * 5) % 3); k1 = ask(k0[0] - UP * dy + V3(math.sin(a), 0, math.cos(a)) * .05); k2 = ask(k0[0] - UP * (dy + l) + V3(math.sin(a), 0, math.cos(a)) * .05); a0, a1, a2 = k0[0] + k0[1] * .020, k1[0] + k1[1] * .012, k2[0] + k2[1] * .013; T.add(tube([a1, (a1 + a2) / 2 + k1[1] * .001, a2], [.0105, .0115, .0100], 7), 'candlewax'); T.add(tube([a0, a0 * .5 + a1 * .5 + k1[1] * .004, a1 - UP * .001], [.0026, .0024, .0026], 4), 'twine')          # each on a thread from the cord, by its own wick
     tied(T, n1, ih)
@@ -446,7 +449,7 @@ def tongue_librarian():
     P = hang(T, *full, 0, at['chest'][1] + .10, .20, 1, .32, 'inked', seed=3, n=14, m=7); T.P[-1]['W'] = as_worn(T, ih, T.P[-1]['V']); T.P[-1]['hang'] = 1
     C = Clay(.0048); C.on('head'); C.egg(p(0, .050, -.018), (.084, .070, .101), R, .01); C.egg(p(0, -.022, .02), (.12, .070, .16), R, .003, -1); C.egg(p(0, .034, .105), (.070, .036, .050), R, .006, -1); clayed(T, C, 'inked', 500, lambda V, N: .003 * nz(V, 24, 2), bone='head'); [T.spot(p(math.sin(a) * .078, .022, -.012 + math.cos(a) * .090), .020, (.30, .30, .30), .7, .95, p(math.sin(a) * .082, -.030, -.020 + math.cos(a) * .080)) for a in np.linspace(1.1, 5.2, 13)]
     V_, F_ = T.P[-1]['full']; ak = on(V_, F_); [T.add(tube([ak(p(math.sin(a) * .12 * t, .16 * math.cos(t * 1.4) - .02, -.018 + math.cos(a) * .14 * t))[0] for t in np.linspace(0, .95, 7)], .0028, 4), 'inked', bone='head') for a in (.6, 2.2, 3.9, 5.5)]          # four pieces, sewn
-    n1 = len(T.P); T.girdle([full], at['spine'] + [0, -.075, 0], (0, 1, .04), turns=1.2, w=.012, sag=.012, off=.12, tail=.30, start=-.4, bone='hips'); tied(T, n1, ih); T.add(tube([at['hips'] + V3(-.03 + .05 * math.sin(a), -.10 + .05 * math.cos(a), .175) for a in np.linspace(0, TAU, 14)], .0055, 5), 'rust', bone='hips')
+    n1 = len(T.P); cord(T, ('lining', 'coldlinen', 'inked'), at['spine'] + [0, -.075, 0], turns=1.4, w=.012, tail=.30, start=-.4); T.add(tube([at['hips'] + V3(-.03 + .05 * math.sin(a), -.10 + .05 * math.cos(a), .175) for a in np.linspace(0, TAU, 14)], .0055, 5), 'rust', bone='hips')
     for i in range(5): a = 2.2 + i * .42; o = at['hips'] + V3(-.03 + .05 * math.sin(a), -.10 + .05 * math.cos(a), .18); T.add(tube([o, o - UP * .10], .0050, 5), 'rust', bone='hips'); T.add(board(o - UP * .10 + V3(0, 0, -.001), o - UP * .075, .024, .006, g, V3(0, 0, 1), 0, 0), 'rust', bone='hips')
     # the library: a rack on her back, five shelves of it, every jar with somebody's last word
     o = at['chest'] + V3(0, .045, -.212); W, D, H = .46, .17, .92; y0, y1 = o[1] - H * .62, o[1] + H * .46; n0 = len(T.P)
@@ -524,7 +527,7 @@ def stair_saint():
     # round the loins what was left of the altar cloth, written over on both sides
     SL = [(a_, y_) for a_, y_ in zip((.45, 1.15, 1.95, 2.75, 3.6, 4.45, 5.2, 5.95), (1.02, 1.16, 1.06, 1.20, 1.0, 1.14, 1.08, 1.02))]; v, f = habit(T, at, 'inked', trunk=(.02, .024, .030), skirt=(.112, .134, .172), low=.72, folds=.034, pleats=9, seed=13, wide=.98, top=False, tris=2300, sides='', cell=.0095, cut=[(at['hips'] * [1, 0, 1] + V3(math.sin(a_) * .26, y_ - .10, math.cos(a_) * .26), (.030, .30, .22), turn((0, math.degrees(a_), 0)).T) for a_, y_ in SL]); ih = len(T.P) - 1; full = T.P[ih]['full']
     for z, x, y1, w in ((1, .02, .44, .30), (-1, -.04, .60, .30)): P = hang(T, *full, x, at['hips'][1] + .06, y1, z, w, 'script' if z > 0 else 'inked', seed=5 + z, n=11, torn=.09, taper=.15); T.P[-1]['W'] = as_worn(T, ih, T.P[-1]['V']); T.P[-1]['hang'] = 1
-    n1 = len(T.P); T.girdle([full], at['hips'] + V3(0, .12, 0), (0, 1, .06), turns=2.2, w=.020, sag=.04, off=.2, tail=.62, start=.5, bone='hips'); tied(T, n1, ih)
+    n1 = len(T.P); cord(T, ('lining', 'inked', 'script'), at['hips'] + V3(0, .12, 0), (0, 1, .06), turns=2.2, w=.020, tight=.02, high=.08, tail=.62, start=.5)
     # black to the elbows and the knees, and going on from there under the skin
     BLK = (.019, .018, .023)
     for s in 'LR':

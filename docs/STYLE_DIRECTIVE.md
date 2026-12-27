@@ -59,6 +59,9 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "**Start building out all the procedurally generated levels/areas** as laid out for the rest of the game. **Use blender MCP to create any assets** you might need. Try to make **each area look unique and have it's own feel**. Push PR and merge as each area is completed. Show me pictures of the areas before you merge them too, but don't wait for me. Be sure to use the critics lined out in the guides." (One area, one folder, one pull request; pictures go out before it is merged, nobody waits for an answer.)
 - "**Create brand new and unique enemies for these areas as well!** Make sure to create **lots of enemies** to populate all the new areas." (At least seven kinds and a guardian for each place, no recolours, no borrowed bodies.) "**Use more sub agents**." (Lands are built side by side, a helper and a worktree each.)
 
+- "Make sure **Demon Lord Velscour has literally 1,500 brand new quippy one-liners** to display on screen for every time the player levels up." "**Random**", and not one may "say anything specifically about the level the player has reached". "Make sure it's **displayed on the screen in a really cool way**." "When I say 1,500, I MEAN 1,500." (`src/data/taunts.js`, `src/ui/velscour.js`; `tools/tests/taunts.mjs` counts them. None is from the first game.)
+- Of the same lines, later: "Make sure **4 comedy writers, each with their own unique take on humor**, read over and critique all the quips", and "if they **reject them for being dumb or unfunny** (any of the 4 critics) have the 4 critics help write new jokes too". "This is an extremely violent game, this can have **adult humor** in it. **Crude and dark humor are encouraged.**" "**Army of Darkness style humor too**": the swagger and the splatstick of it, never a line of it.
+
 If a later message from the owner changes one of these, change it here in the same commit.
 
 ## 2. What the game is

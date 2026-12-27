@@ -4,13 +4,14 @@
 Cover: of all the black of the near level, how much is black at that level too (a stalk half a pixel wide is half black). Grown: how much there is that the near level has not. The body stands as it was built."""
 import json, os, struct, sys
 import numpy as np
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb
 from PIL import Image, ImageDraw
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'models'); HIGH, FINE, PITCH, WAYS, LEAST = 120, 4, .9, 6, .85
 
 
 def read(f):
     """Points, triangles, and where each level begins and how long it is (in triangles)."""
-    b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); B = b[28 + n:]; p = g['meshes'][0]['primitives'][0]; X = next(q['extras'] for q in g['nodes'] if 'lods' in (q.get('extras') or {}))
+    b = glb.read(f); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); B = b[28 + n:]; p = g['meshes'][0]['primitives'][0]; X = next(q['extras'] for q in g['nodes'] if 'lods' in (q.get('extras') or {}))
     def acc(i, t, k): a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; return np.frombuffer(B, t, a['count'] * k, v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, k)
     i = p['indices']; return acc(p['attributes']['POSITION'], np.float32, 3).astype(float), acc(i, {5123: np.uint16, 5125: np.uint32}[g['accessors'][i]['componentType']], 1).astype(int).reshape(-1, 3), [(a // 3, k // 3) for a, k in X['lods']]
 

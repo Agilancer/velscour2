@@ -8,9 +8,9 @@ What the painter's last hand bolted on (tools/forge/touchbolts.py: dragon_wings,
   skin    the pieces bolted on (from the point extras.own upwards) that hang wholly on `on` are marked: they hang on it twice, and the first of the two shares is the thing's. Drawn as before by whoever does not know that; the rig (src/anim/rig.js, flop) gives the first share to the root while he lies there.
           `stays`: the piece of so many triangles is sewn on to his shoulder and stays; `soft`: so near the root (metres, from ... to) the thing gives way from the one to the other
   turn    degrees [outwards, back]: the thing itself is turned about its root, points, normals and tangents, so that it shows its face to the camera of the game and not its edge. By root: only what needs it, for a wing further out meets his arm more often when he throws it back
-The file keeps its length to the byte (relief.json and snips.json know a model by it): the room comes from the numbers in its head, which are written as short as they can be. All else in it stays as it was. A suit that has its roots is left alone.
+All else in it stays as it was. A suit that has its roots is left alone.
 AFTER touch.py HAS PAINTED SUCH A SUIT ANEW THIS HAS TO BE RUN AGAIN: it bolts the thing on to the chest once more."""
-import json, os, struct, sys, numpy as np
+import os, sys, numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +23,9 @@ JOINT = {'dragoon_cliffporter': dict(on='chest', stays=24, soft=(.018, .045), tu
 
 def pieces(m):
     """The pieces of the near figure that are bolted on: points and number of triangles of each."""
-    E = m['N'][0]['extras']; a, l = E['whole']; T = glb.get(m['j'], m['b'], m['j']['meshes'][0]['primitives'][0]['indices']).ravel().astype(np.int64)[a:a + l].reshape(-1, 3); T = T[T.min(1) >= E['own']]
+    E = m['N'][0]['extras']; a, l = E['whole']; T = glb.get(m['j'], m['b'], m['j']['meshes'][0]['primitives'][0]['indices']).ravel().astype(np.int64)[a:a + l].reshape(-1, 3); o = E['own']; own = np.zeros(len(m['P']), bool)
+    for s, n in zip(o[::2], o[1::2]) if isinstance(o, list) else [(o, len(own))]: own[s:s + n] = True          # runs in a packed suit, everything from one point on in a plain one
+    T = T[own[T].all(1)]
     _, inv = np.unique(np.round(m['P'] / 2e-4).astype(np.int64), axis=0, return_inverse=True); inv = inv.ravel(); t = inv[T]; g = connected_components(coo_matrix((np.ones(len(t) * 2), (np.r_[t[:, 0], t[:, 1]], np.r_[t[:, 1], t[:, 2]])), (inv.max() + 1,) * 2), directed=False)[1][t[:, 0]]
     return [(np.unique(T[g == k]), int((g == k).sum())) for k in np.unique(g)]
 
@@ -51,21 +53,9 @@ def joint(m, how):
     for k, v in (('POSITION', V), ('NORMAL', NV), ('TANGENT', TV), ('JOINTS_0', J), ('WEIGHTS_0', W)): glb.put(j, b, at[k], v)
     return ', '.join(say)
 
-def short(x):
-    """Numbers as short as a number of four bytes can be told from its neighbours."""
-    if isinstance(x, float): s = float(str(np.float32(x))); return int(s) if s == int(s) else s
-    return [short(v) for v in x] if isinstance(x, list) else {k: short(v) for k, v in x.items()} if isinstance(x, dict) else x
-
-def save(f, j, b, size):
-    """As long as it was; what is left over is filled up with blanks."""
-    text = lambda: json.dumps(j, separators=(',', ':')).encode(); room = size - 28 - len(b); js = text()
-    if len(js) > room: j['nodes'][1:], j['accessors'] = short(j['nodes'][1:]), short(j['accessors']); js = text()
-    assert len(js) <= room and len(b) % 4 == 0 and room % 4 == 0, f'{len(js) - room} bytes too long: not written'
-    js += b' ' * (room - len(js)); open(f, 'wb').write(b'glTF' + struct.pack('<III', 2, size, len(js)) + b'JSON' + js + struct.pack('<I', len(b)) + b'BIN\0' + bytes(b))
-
 if __name__ == '__main__':
     opt = lambda k: next((a[len(k):] for a in sys.argv if a.startswith(k)), HERE); out, frm = opt('out='), opt('from=')
     for name in [a for a in sys.argv[1:] if not a.startswith('--') and '=' not in a] or JOINT:
         f = f'{frm}/{name}.glb'; m = read(f); say = joint(m, JOINT[name]); print(f'{name}: {say or "has its roots already, left alone"}')
         if say is None or '--try' in sys.argv: continue
-        save(f'{out}/{name}.new', m['j'], m['b'], os.path.getsize(f)); os.replace(f'{out}/{name}.new', f'{out}/{name}.glb')
+        glb.save(f'{out}/{name}.new', m['j'], m['b']); os.replace(f'{out}/{name}.new', f'{out}/{name}.glb')

@@ -14,7 +14,7 @@ left, y up, z forward) and by the bones that hold it now (`on`), never by the nu
   drop        coarse triangles only: a crumb that thinning left hanging on nothing is left out. The fine figure keeps it
   fill        a hole that thinning left in the coarse figure: the fine triangles there that no coarse surface covers and that look this way are laid into places of coarse triangles without a surface
   n           so many points (fill: triangles) of the fine figure it has. If it is not so (another build of the suit, or bound already) the suit is left alone
-Fine and coarse triangles use the same points, so a new weight cures both. Opened triangles stay in their places without a surface and everything else stays byte for byte: the file keeps its length (relief.json and snips.json know a model by it).
+Fine and coarse triangles use the same points, so a new weight cures both. Opened triangles stay in their places without a surface, until the model is packed again (glb.py leaves them out); everything else stays as it was.
 AFTER rerig.py HAS BUILT SUCH A SUIT ANEW, OR tools/forge/coarse.py ITS COARSE TRIANGLES, THIS HAS TO BE RUN AGAIN. Then tools/tests/webs.mjs, and look: tools/review/bench.mjs."""
 import os, sys, numpy as np
 from scipy.sparse import coo_matrix
@@ -118,8 +118,7 @@ def bind(m, how):
 if __name__ == '__main__':
     out = next((a[4:] for a in sys.argv if a.startswith('out=')), HERE)
     for name in [a for a in sys.argv[1:] if not a.startswith('--') and '=' not in a] or list(BIND):
-        f = f"{next((a[5:] for a in sys.argv if a.startswith('from=')), HERE)}/{name}.glb"; size = os.path.getsize(f); m = read(f); done, say = bind(m, BIND[name]); print(f'{name}\n   {say}')
+        f = f"{next((a[5:] for a in sys.argv if a.startswith('from=')), HERE)}/{name}.glb"; m = read(f); done, say = bind(m, BIND[name]); print(f'{name}\n   {say}')
         if '--try' in sys.argv or not done: continue
         glb.save(f'{out}/{name}.new', m['j'], m['b'])
-        if os.path.getsize(f'{out}/{name}.new') != size: os.remove(f'{out}/{name}.new'); sys.exit('its length would change: not written')
         os.replace(f'{out}/{name}.new', f'{out}/{name}.glb')

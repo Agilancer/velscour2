@@ -39,7 +39,10 @@ node tools/tests/style.mjs                        # seconds: colours, faces, wor
 node tools/tests/world.mjs                        # every area and scenario of the first game has a home
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
 node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any
+node tools/tests/heights.mjs                      # stairs and storeys of every land: no step too high, all within reach, every stair shows its face (part=1/3: a third of them)
 node tools/tests/unique.mjs --all                 # no two skills alike
+node tools/tests/taunts.mjs                       # Velscour's lines: exactly 1,500, no two alike, none too long, none tied to a level, none dealt twice
+node tools/tests/speaks.js size=390x844           # he speaks at every rise, waits when he should, and every line fits
 node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
@@ -54,6 +57,7 @@ node tools/tests/town.js                          # Herrington Hollow: shut all 
 node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.html): every suit, piece, weapon and move of a hero opens without a fault; no name: all twenty, eight minutes
 . tools/meshy/env.sh; $PY tools/tests/paint.py <model>      # is it as dark, dull, rough and light on triangles as its kind? No name: all of them, a minute
 /opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
+. tools/meshy/env.sh; $PY tools/forge/pack.py --check   # every model lies packed (half the room, the page may weigh 1 GB); after a merge that brought models: --all
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian

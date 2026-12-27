@@ -4,7 +4,7 @@ import io, json, os, struct, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pets'))
-from glb import Glb  # noqa
+from glb import Glb, packed  # noqa
 sst = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 line = lambda d, w: np.exp(-(d / w) ** 2)
 
@@ -23,7 +23,7 @@ def swap(G, new):
     for i, v in enumerate(g['bufferViews']):
         d = next((new[k] for k in new if im[k] == i), None) or G.raw(i); b += b'\0' * (-len(b) % 4); v['byteOffset'], v['byteLength'] = len(b), len(d); b += d
     b += b'\0' * (-len(b) % 4); g['buffers'][0]['byteLength'] = len(b); j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4)
-    open(G.path, 'wb').write(struct.pack('<4sIIII', b'glTF', 2, 20 + len(j) + 8 + len(b), len(j), 0x4E4F534A) + j + struct.pack('<II', len(b), 0x4E4942) + bytes(b))
+    packed.write(G.path, struct.pack('<4sIIII', b'glTF', 2, 20 + len(j) + 8 + len(b), len(j), 0x4E4F534A) + j + struct.pack('<II', len(b), 0x4E4942) + bytes(b))
 
 
 def table():

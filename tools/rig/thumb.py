@@ -1,4 +1,4 @@
-"""Three small cures for a finished suit or weapon, by its hand: thumbs, grips, rags. Each may be run twice, none changes the length of a file. --try says what would be done and writes nothing.
+"""Three small cures for a finished suit or weapon, by its hand: thumbs, grips, rags. Each may be run twice. --try says what would be done and writes nothing.
 
 A thumb is not a finger: it hangs on the hand, and it closes over the fingers it shuts in.
 
@@ -11,7 +11,7 @@ passage at its root. Where the hand always has something in it (TURN), the thumb
   on    where its outer half points
 These numbers were searched for with every weapon of the class (fit() in src/anim/fist.js says how far the fingers bend round each): near to fingers and haft, and not in them.
 How a fist closes is measured on the palm and the four fingers. So that a thumb is not taken for either, its points name their hand twice, the second time at no weight: palmOf() in src/anim/arms.js leaves such points out.
-Only points of the hand move, near and far; everything else in the file stays as it is, byte for byte, and so does its length. A thumb that hangs on the hand already is left alone, so it may be run twice.
+Only points of the hand move, near and far; everything else in the file stays as it is. A thumb that hangs on the hand already is left alone, so it may be run twice.
 AFTER rerig.py HAS BUILT SUCH A SUIT ANEW THIS HAS TO BE RUN AGAIN.
 
     python tools/rig/thumb.py grips [--try]
@@ -86,7 +86,7 @@ def monk_mendicant(m, W):
 RAGS = (barbarian_pitborn, monk_mendicant)
 
 def rags(name, dry=False):
-    f = os.path.join(ROOT, name + '.glb'); raw = open(f, 'rb').read(); m = read(f); j, b, at = m['j'], m['b'], m['at']; W = np.zeros((len(m['P']), len(m['names']))); np.add.at(W, (np.arange(len(W))[:, None], m['J']), m['Wt']); W /= W.sum(1, keepdims=True); w, P, cut = next(g for g in RAGS if g.__name__ == name)(m, W); anew = (np.abs(w - W).max(1) > .02) | (np.linalg.norm(P - m['P'], axis=1) > .0005)
+    f = os.path.join(ROOT, name + '.glb'); raw = glb.packed.read(f); m = read(f); j, b, at = m['j'], m['b'], m['at']; W = np.zeros((len(m['P']), len(m['names']))); np.add.at(W, (np.arange(len(W))[:, None], m['J']), m['Wt']); W /= W.sum(1, keepdims=True); w, P, cut = next(g for g in RAGS if g.__name__ == name)(m, W); anew = (np.abs(w - W).max(1) > .02) | (np.linalg.norm(P - m['P'], axis=1) > .0005)
     if not anew.any(): print('  no rag flies, left alone'); return False
     J, Q = pack(w); print(f'  {int(anew.sum())} points hang anew, moved by {np.linalg.norm(P - m["P"], axis=1).max() * 100:.1f} cm at most')
     for k, x in (('POSITION', P), ('JOINTS_0', J), ('WEIGHTS_0', Q)): old = glb.get(j, b, at[k]); out = old.copy(); out[anew] = x[anew].astype(old.dtype); glb.put(j, b, at[k], out)
@@ -98,7 +98,7 @@ def pack(full):
     i4 = np.argsort(-full, 1)[:, :4]; w4 = np.take_along_axis(full, i4, 1); w4 /= w4.sum(1, keepdims=True); q = np.floor(w4 * 255 + .5).astype(int); q[:, 0] += 255 - q.sum(1); i4[q == 0] = 0; return i4, q
 
 def box(raw, j, b, i, P):
-    """The two corners the file gives for a model, set anew in as many signs as they had: a file keeps its length to the byte (relief.json and snips.json know a model by it)."""
+    """The two corners the file gives for a model, set anew in as many signs as they had: the plain file keeps its length to the byte."""
     a = j['accessors'][i]; n = len(raw) - len(b); js = bytes(raw[:n])
     for k, v in (('min', P.min(0)), ('max', P.max(0))):
         old = [json.dumps(x) for x in a[k]]; new = [o if abs(x - y) < 1e-6 else f'{x:.24f}'[:len(o)] for o, x, y in zip(old, v.tolist(), a[k])]; o, w = (f'"{k}":[' + ','.join(q) + ']' for q in (old, new)); o, w = o.encode(), w.encode()
@@ -109,11 +109,11 @@ def box(raw, j, b, i, P):
 
 def write(f, raw, out):
     if len(out) != len(raw): sys.exit('length: not written')
-    if open(f, 'rb').read() != raw: sys.exit(f'{f} was changed by somebody else in the meantime: not written, run it again')
-    open(f + '.new', 'wb').write(out); os.replace(f + '.new', f); return True
+    if glb.packed.read(f) != raw: sys.exit(f'{f} was changed by somebody else in the meantime: not written, run it again')
+    glb.packed.write(f + '.new', out); os.replace(f + '.new', f); return True          # packed; the marks of the thumbs go along (tools/forge/glb.py, marks)
 
 def close(name, dry=False):
-    f = os.path.join(ROOT, name + '.glb'); raw = open(f, 'rb').read(); m = read(f); j, b, at, names = m['j'], m['b'], m['at'], m['names']; P = m['P'].copy(); full = np.zeros((len(P), len(names))); np.add.at(full, (np.arange(len(P))[:, None], m['J']), m['Wt']); full /= full.sum(1, keepdims=True); was = full.copy(); anew = np.zeros(len(P), bool); thumb = []
+    f = os.path.join(ROOT, name + '.glb'); raw = glb.packed.read(f); m = read(f); j, b, at, names = m['j'], m['b'], m['at'], m['names']; P = m['P'].copy(); full = np.zeros((len(P), len(names))); np.add.at(full, (np.arange(len(P))[:, None], m['J']), m['Wt']); full /= full.sum(1, keepdims=True); was = full.copy(); anew = np.zeros(len(P), bool); thumb = []
     V = {k: glb.get(j, b, at[k]).astype(float) for k in ('NORMAL', 'TANGENT') if k in at}
     for s, n in TURN[name].items():
         ids = [names.index(q + s) for q in ('hand', 'fing', 'tip')]; Q = P - m['world']['hand' + s]
@@ -131,7 +131,7 @@ def close(name, dry=False):
     return False if dry else write(f, raw, box(raw, j, b, at['POSITION'], glb.get(j, b, at['POSITION'])) + bytes(b))
 
 def seat(name, dry=False):
-    f = os.path.join(ROOT, name + '.glb'); raw = open(f, 'rb').read(); j, b = glb.load(f); i = j['meshes'][0]['primitives'][0]['attributes']['POSITION']; P = glb.get(j, b, i); came = j['nodes'][0]['extras']['box'][0][1]; go = came - SEAT[name] - float(P[:, 1].min())
+    f = os.path.join(ROOT, name + '.glb'); raw = glb.packed.read(f); j, b = glb.load(f); i = j['meshes'][0]['primitives'][0]['attributes']['POSITION']; P = glb.get(j, b, i); came = j['nodes'][0]['extras']['box'][0][1]; go = came - SEAT[name] - float(P[:, 1].min())
     if abs(go) < .004: print('  sits already, left alone'); return False
     if abs(go + SEAT[name]) > .004: sys.exit('  this is not the model that came in: look at it first')
     P[:, 1] -= SEAT[name]; glb.put(j, b, i, P); print(f'  the hand {SEAT[name] * 100:+.1f} cm along the haft'); return False if dry else write(f, raw, box(raw, j, b, i, P) + bytes(b))

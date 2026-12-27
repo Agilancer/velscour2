@@ -1,10 +1,14 @@
 """Paints what was made in Blender (tools/blend/atelier.py) and writes the model of the game: a thing, or a body with our skeleton.
 
-    python tools/blend/bake.py <folder with .npz> [name ...] [--out DIR] [--jobs 4]          SISTERS = where the sister repos are (cloth, bark and stone come from there)
+    python tools/blend/bake.py <folder with .npz> [name ...] [--out DIR] [--jobs 4] [--sheet 512] [--press 82,60,60]          SISTERS = where the sister repos are (cloth, bark and stone come from there)
+
+How big and how hard pressed the pictures are: in the recipe, sheet=256 | 384 | 512 | 768 | 1024 (or out=, the older word; a thing has 512, a body 1024) and press=(colour, creases, roughness), the quality of the
+WebP out of 100; --sheet and --press say it for all of a call. The model is born packed (tools/forge/glb.py). Creases at 60 weigh half of what they do at 82 and are .6 of a degree further off on top of the 3 that any WebP costs.
 
 Every part lies on one sheet; its stuff is laid on from three sides, or along the part where it knows its own length; a finer surface under it becomes light and shade (normal map); then the same coat as
 every borrowed monster has (tools/borrow/monsters.py): lightness of our own, relief, land, blood. A body's weights: a part hangs on its bone, or, where it says nothing, on the bones it lies by."""
 import os, sys, math, ast
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')                          # several bodies are baked side by side: threads that wait for each other cost a third of the time
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [ROOT, os.path.join(ROOT, 'tools', 'meshy'), os.path.join(ROOT, 'tools', 'borrow')]
 from PIL import Image
@@ -47,7 +51,31 @@ import stuffs_sealed; STUFF.update({k: (STUFF[v[0]][0], *v[1:]) if v[0] in STUFF
 import stuffs_ossuary; STUFF.update(stuffs_ossuary.STUFFS); CLOTH.update(stuffs_ossuary.CLOTHS)          # the Hanging Ossuary
 LAY, UPRIGHT = stuffs_ossuary.LAY, stuffs_ossuary.UPRIGHT          # stuffs that are rope wherever they run along a tube: strands, how deep between them; pictures of wood whose grain stands upright (all others lie, as boards and beams want it)
 import stuffs_altar; stuffs_altar.lay(STUFF, CLOTH, P2)
+def own_stuffs():
+    """The stuffs of all other lands, so that none of them has to be written in here: every stuffs_<land>.py beside this file, and every book of its own accord: `STUFFS = dict(xx_bark=(OWN + 'patina_c.webp', 1.2, (.8, .8, .7), .9, 0), xx_wet=('xx_bark', 1.2, one, .3, 0))` and `CLOTHS = dict(xx_veil=.4)` at the edge of
+    tools/blend/<land>.py (also LAY and UPRIGHT). A book is only read, not run: these lines may use OWN, P2, TEX, LAID, ROOT, EXT, os and one. A name that is taken already stays what it was, and that is said."""
+    import ast, glob; here = os.path.dirname(os.path.abspath(__file__))
+    for f in sorted(glob.glob(os.path.join(here, '*.py'))):
+        n = os.path.basename(f)[:-3]; t = open(f, encoding='utf8').read()
+        if n == 'bake' or n in sys.modules or not any(('\n' + t).find('\n' + w) >= 0 for w in ('STUFFS', 'CLOTHS')): continue
+        W = dict(OWN=OWN, P2=P2, TEX=TEX, LAID=LAID, ROOT=ROOT, EXT=EXT, os=os, one=one)
+        for q in ast.parse(t).body:
+            names = [getattr(x, 'id', '') for x in q.targets] if isinstance(q, ast.Assign) else [getattr(getattr(q.value.func, 'value', 0), 'id', '')] if isinstance(q, ast.Expr) and isinstance(q.value, ast.Call) else []          # STUFFS = ..., or STUFFS.update(...)
+            if set(names) & {'STUFFS', 'CLOTHS', 'LAY', 'UPRIGHT'}: exec(compile(ast.Module([q], []), f, 'exec'), W)
+        for k, v in W.get('STUFFS', {}).items():
+            if k in STUFF: print(f'{n}: there is a stuff called {k} already; it stays as it was', file=sys.stderr); continue
+            STUFF[k] = (STUFF[v[0]][0], *v[1:]) if isinstance(v[0], str) and v[0] in STUFF else v
+        for k, v in W.get('CLOTHS', {}).items(): CLOTH.setdefault(k, v)
+        for have, w in ((LAY, 'LAY'), (UPRIGHT, 'UPRIGHT')):
+            if w in W: have.update(W[w])
+own_stuffs()
 _pic = {}
+def given(r):
+    """Stuffs a book gives on the spot (quickbody.py, quickbeast.py): recipe key `stuffs`, {name: (like which one of ours, its colour or None, its roughness or None)}. The picture stays, its middle becomes that colour."""
+    for n, v in r.pop('stuffs', {}).items():
+        if len(v) > 3: STUFF[n] = (STUFF[v[0]][0] if isinstance(v[0], str) and v[0] in STUFF else v[0], *v[1:]); continue          # quickbeast.py: (picture, or a stuff whose picture it takes, metres to a tile, tint, roughness, metal)
+        b, c, ro = v; f, tile, tint, rough, metal = STUFF[b]; f, tint = (f, tint) if c is None else (tuple(c), one) if isinstance(f, tuple) else (f, tuple(np.array(c) / pic(f).mean((0, 1)))); STUFF[n] = (f, tile, tint, rough if ro is None else ro, metal)
+        for D in (CLOTH, LAY): D.pop(n, None); b in D and D.update({n: D[b]})
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
     k, wide = k if isinstance(k, tuple) else (k, 1.); n = lambda f, st, sd, kind=0, o=3: noise_points(np.ascontiguousarray(p * np.array(st, float)), kind, float(f), float(sd), o); side = (1 - np.abs(nn[:, 1:2] / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)))[:, 0]
@@ -56,6 +84,21 @@ def worn(p, nn, s, k):
 def pic(p):
     if p not in _pic: _pic[p] = np.asarray(Image.open(p).convert('RGB').resize((768, 768), Image.LANCZOS)).astype(np.float32) / 255
     return _pic[p]
+
+
+DUST = monsters.SKIN['dust']
+SHINE = {}                                                                 # stuffs that give light of themselves: how much
+def mixed(r):
+    """Stuffs a thing brings along (quickthing.py), recipe key `mix`: {name: {pic: 'P2:oak_planks' or None, c: the colour its middle gets, tile: metres, rough, metal, cloth: how much it lies in folds, up: its grain stands, shine: how much light it gives, quiet: how much of the picture's own colours goes, 0 to 1}}. So a land's own colours need no line in here."""
+    monsters.SKIN['dust'] = tuple(r.pop('lies', DUST))          # what lies on it in a colour of its own (salt, sand, snow, soot): it falls as dust does
+    for n, q in r.pop('mix', {}).items():
+        w, _, p = (q['pic'] or '').partition(':'); f = {'P2': P2, 'GAME': P2[:-6], 'TEX': TEX, 'OWN': OWN, 'LAID': LAID}[w] + p + '_c.webp' if w else None; c = np.array(q['c'], float)
+        if f and q.get('quiet'):          # the picture's own colours would turn against the new one (red marble made grey is violet in one place and orange in the next): most of them go, its light and dark stay
+            k = f + '#quiet'; T = pic(f); m_ = T.mean((0, 1)); lum = np.array([.30, .59, .11]); L = (T @ lum) / max(float(m_ @ lum), 1e-3); _pic.setdefault(k, (m_ * (q['quiet'] * L[..., None] + (1 - q['quiet']) * T / np.maximum(m_, .02))).astype(np.float32)); f = k
+        STUFF[n] = (f, q['tile'], tuple(np.clip(c / np.maximum(pic(f).mean((0, 1)), .02), 0, 9)), q['rough'], q['metal']) if f else (tuple(c), q['tile'], one, q['rough'], q['metal'])
+        if q.get('cloth'): CLOTH[n] = q['cloth']
+        if q.get('up'): UPRIGHT.add(n)
+        if q.get('shine'): SHINE[n] = q['shine']
 
 
 def corners(V, F, hard=.42):
@@ -82,6 +125,16 @@ def laid(c, d, st, V, F, UV, ps, uv, um, pa, i, m, S):
     return c, light
 
 
+PRESS = (82, 60, 60)
+def sized(r, kind):
+    """--sheet for all of a call, or sheet= in the recipe, said in the words each of the three below knows: a thing and a man have out, a creature S."""
+    n = int(os.environ.get('SHEET') or (r.get('sheet', 0) if kind != 'creature' else 0))
+    if n: r.update({'S': n, 'sheet': max(1024, n)} if kind == 'creature' else {'out': n} if kind == 'body' else {'out': n, 'S': max(r.get('S', 1024), n)})
+def pressed(T, r):
+    """How hard each picture is pressed: PRESS, or press= of the recipe, or --press; web= is a lid on all of them."""
+    q = dict(zip(('base', 'normal', 'orm'), [int(x) for x in os.environ['PRESS'].split(',')] if os.environ.get('PRESS') else r.get('press') or PRESS)); return {k: (im, min(q.get(k, was), r.get('web', 99))) for k, (im, was) in T.items()}
+
+
 def sheets(d, S, room=1.):
     """All parts on one sheet: points, normals, picture, triangles, which part, and the three pictures (colour, roughness and metal, light)."""
     import xatlas; from scipy.spatial import cKDTree
@@ -106,16 +159,18 @@ def sheets(d, S, room=1.):
     if set(LAY) & set(st): c, twine = laid(c, d, st, V, F, UV, ps, uv, um, pa, i, len(p), S)
     if 'neep' in names:                                                    # a turnip, by how high it is on it (its picture's first number: 0 the root, 1 the crown): soil, dirty cream with rings, then the purple that has seen the sun
         g = sid == names.index('neep'); h, q = um[g][:, 0], np.ascontiguousarray(p[g]); ns_ = lambda f, k, o=3: noise_points(np.ascontiguousarray(q * f), 0, 1., float(k), o); a = h + .10 * ns_(9, 3) + .06 * ns_(34, 4) + .07 * noise_points(np.ascontiguousarray(q * [46, 7, 46]), 0, 1., 21., 2); w = np.clip((a - .57) / .10, 0, 1)[:, None]; z = np.array((.60, .50, .31)) * (1 + .28 * ns_(12, 5) + .16 * ns_(60, 6))[:, None]; z = z * (1 - w) + np.array((.115, .046, .078)) * (1 + .7 * np.clip(ns_(16, 7), -.6, 1))[:, None] * w; d_ = np.clip(1.25 - np.abs((h * 21 + .9 * ns_(7, 8)) % 1 - .5) / .10, 0, 1) * np.clip(ns_(10, 9) + .5, 0, 1); z = z * (1 - .30 * d_)[:, None]; e = np.clip((.30 - a) / .22, 0, 1)[:, None] * .85; z = z * (1 - e) + np.array((.105, .075, .050)) * e; r_ = np.clip(ns_(8, 11) * 2 - .55, 0, 1)[:, None] * .75; c[g] = z * (1 - r_) + np.array((.20, .125, .065)) * r_; ro[g] = .46 + .25 * e[:, 0] + .2 * r_[:, 0]
+    ax = int(np.argmax(np.ptp(p, axis=0))) if len(p) else 0; od = np.argsort(p[:, ax]) if len(d['spots']) else None; along = p[od, ax] if len(d['spots']) else None      # points in a row along the body: a spot looks only at its own stretch (453 spots: 45 s before, 1 s now)
     for q in d['spots']:
-        a, b, r, col, k, rough = q[:3], q[3:6], q[6], q[7:10], q[10], q[11]; l = b - a; t = np.clip((p - a) @ l / (l @ l + 1e-9), 0, 1); dist = np.linalg.norm(p - a - t[:, None] * l, axis=1); g = dist < r * 1.6
-        if not g.any(): continue
-        z = dist[g] / r + .34 * noise_points(np.ascontiguousarray(p[g] / r * 1.3), 0, 1., 3., 3); w = np.clip((1.05 - z) / .30, 0, 1) * k; c[g] = c[g] * (1 - w[:, None]) + col * w[:, None]; ro[g] = ro[g] * (1 - w) + rough * w
+        a, b, r, col, k, rough = q[:3], q[3:6], q[6], q[7:10], q[10], q[11]; l = b - a; lo, hi = np.minimum(a, b) - r * 1.6, np.maximum(a, b) + r * 1.6; g = od[np.searchsorted(along, lo[ax]):np.searchsorted(along, hi[ax], 'right')]; g = g[((p[g] >= lo) & (p[g] <= hi)).all(1)]; t = np.clip((p[g] - a) @ l / (l @ l + 1e-9), 0, 1); dist = np.linalg.norm(p[g] - a - t[:, None] * l, axis=1); u = dist < r * 1.6; g, dist = g[u], dist[u]
+        if not len(g): continue
+        z = dist / r + .34 * noise_points(np.ascontiguousarray(p[g] / r * 1.3), 0, 1., 3., 3); w = np.clip((1.05 - z) / .30, 0, 1) * k; c[g] = c[g] * (1 - w[:, None]) + col * w[:, None]; ro[g] = ro[g] * (1 - w) + rough * w
     # what burns: light that lies in the paint. d['lights']: (where, how far, how much), a fire inside something, on whatever looks towards it; a flame is hottest at its root (its picture's first number: 0 root, 1 tip), a cinder in its cracks
-    if 'lights' in d or {'flame', 'cinder', 'molten'} & set(names):
+    if 'lights' in d or ({'flame', 'cinder', 'molten'} | set(SHINE)) & set(names):
         fire = lambda t: np.column_stack([np.interp(t, (0, .12, .30, .55, .80, 1.), v) for v in ((0, .16, .62, .96, 1., 1.), (0, .008, .125, .42, .70, .88), (0, .0, .010, .055, .20, .46))]); E = np.zeros((len(p), 3)); n1_ = nn / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)
         for q in d['lights'] if 'lights' in d else (): v = q[:3] - p; l = np.linalg.norm(v, axis=1); E = np.maximum(E, fire(np.clip(q[4] * np.clip((v * n1_).sum(1) / (l + 1e-9) * 1.15 + .10, 0, 1) / (1 + 2.2 * (l / q[3]) ** 2), 0, 1)) * ((l < q[3] * 2.2) & (pa >= q[5]) & (pa < q[6]))[:, None])
         if 'flame' in names: g = sid == names.index('flame'); t = 1 - um[g][:, 0] + .10 * noise_points(np.ascontiguousarray(p[g] * 30), 0, 1., 5., 2); f = fire(np.clip(t, .02, 1)); E[g] = f; c[g] = f * .8 + .02
         if 'cinder' in names: g = sid == names.index('cinder'); v = np.abs(noise_points(np.ascontiguousarray(p[g] * 21), 0, 1., 6., 2)); hot = np.clip(noise_points(np.ascontiguousarray(p[g] * 7), 0, 1., 9., 2) * 1.6 + .55, 0, 1); f = fire(np.clip(1.05 - v / .16, 0, 1) * hot); E[g] = np.maximum(E[g] * .8, f)
+        for w in set(names) & set(SHINE): g = sid == names.index(w); E[g] = np.maximum(E[g], np.clip(c[g] * SHINE[w] * 1.25, 0, 1))
         if 'molten' in names:                                              # bronze that has been poured, by how hot it is (its picture's first number: 0 has set, 1 the middle): pale, gold, orange, dark red, and then a black skin that breaks open again
             g = sid == names.index('molten'); q = np.ascontiguousarray(p[g]); N_ = lambda f, k, o=3: noise_points(q * f, 0, 1., float(k), o); t = np.clip(um[g][:, 0] + .17 * N_(6, 3) + .07 * N_(23, 4), 0, 1); w = np.clip((.46 - t) / .12, 0, 1); v = np.clip(1 - np.abs(N_(15, 8, 2)) / .07, 0, 1) * np.clip(t * 3.2, 0, 1); t = t * (1 - w) + .50 * v * w
             f = np.column_stack([np.interp(t, (0, .14, .30, .48, .66, .84, 1.), z) for z in ((0, .12, .50, .88, 1., 1., 1.), (0, .010, .085, .32, .56, .74, .87), (0, .0, .004, .030, .115, .30, .56))]); E[g] = f; c[g] = np.array((.060, .050, .045)) * (1 + .4 * N_(30, 12))[:, None] * w[:, None] + f * .62 * (1 - .6 * w)[:, None]; ro[g] = .42 + .4 * w
@@ -163,7 +218,7 @@ def rounded(V, F, ps, whole, keeps):
         q = np.concatenate([G[a // 3:(a + k) // 3], B]); at.append([n, 3 * len(q)]); n += 3 * len(q); out.append(q); was = (a, k)
     return np.concatenate(out), at
 def prop(name, d, r):
-    S = r.get('S', 1024); V, N, UV, F, ps, sh = sheets(d, S); lo, hi = V.min(0), V.max(0); h = hi[1] - lo[1]; s = r.get('scale') or max(.7, h / 1.9); q = {'sat': .9, 'hue': (one, 0), 'blood': .12, **r, **({'burns': d['burns']} if 'burns' in d else {})}; n = len(V); T, ao = coat(V, N, UV, F, np.ones((n, 1)), np.zeros(n), ['root'], {'root': np.zeros(3)}, s, sh, q, r.get('out', 512)); F, L = rounded(V, F, ps, r['whole'], r.get('keeps', (.45, .18))) if r.get('whole') else levels(V, F, r.get('keeps', (.45, .18)))
+    mixed(r); S = r.get('S', 1024); V, N, UV, F, ps, sh = sheets(d, S); lo, hi = V.min(0), V.max(0); h = hi[1] - lo[1]; s = r.get('scale') or max(.7, h / 1.9); q = {'sat': .9, 'hue': (one, 0), 'blood': .12, **r, **({'burns': d['burns']} if 'burns' in d else {})}; n = len(V); T, ao = coat(V, N, UV, F, np.ones((n, 1)), np.zeros(n), ['root'], {'root': np.zeros(3)}, s, sh, q, r.get('out', 512)); T = pressed(T, r); F, L = rounded(V, F, ps, r['whole'], r.get('keeps', (.45, .18))) if r.get('whole') else levels(V, F, r.get('keeps', (.45, .18)))
     I.write(name, V, N, UV, F, np.ones((n, 1)), ['root'], {'root': np.zeros(3)}, T, height=round(float(h), 3), parents={'root': None}, ao=ao, lods=L, leafy=r.get('leafy', 0), two=r.get('two', 1), kind=r.get('kind', 'prop'), box=[[round(float(x), 3) for x in lo], [round(float(x), 3) for x in hi]]); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {np.round(hi - lo, 2)} m'
 
 
@@ -184,7 +239,7 @@ def by_bones(V, at, bn, s):
 
 def body(name, d, r):
     # r['more']: bones a man has not got, for what hangs on him (name: whose child it is); where they are says T.at
-    S = 1024; at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
+    S = int(r.get('out', 1024)); at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
     for q in 'LR':
         v = at['hand' + q] - at['fore' + q]; v = v / np.linalg.norm(v); at.setdefault('fing' + q, at['hand' + q] + v * .10 * s); at.setdefault('tip' + q, at['hand' + q] + v * .15 * s)
     V, N, UV, F, ps, sh = sheets(d, S); more = {str(b): str(k) or None for b, k in zip(d['mb'], d['mk'])} if 'mb' in d else {}; at.update({b: p.astype(float) for b, p in zip(more, d['mp'])} if more else {}); long = r.get('more') or {}; more.update({b: q[0] for b, q in long.items()}); at.update({b: np.array(q[1], float) for b, q in long.items()}); kin = {**I.PLANTREE, **more}; bn = list(I.PLAN) + list(more); W = np.zeros((len(V), len(bn))); own = np.zeros(len(V), bool); free = np.zeros(len(V), bool); much = np.ones(len(V)); bone = [str(b).replace('fing', 'hand').rstrip('!') if r.get('fingers', 1) else str(b).rstrip('!') for b in d['bone']]; held = np.isin(ps, [i for i in range(int(d['n'])) if str(d['bone'][i]).endswith('!')]); kind = np.zeros(len(V))          # 'handR!': what a hand holds, as stiff as it is, however far it reaches
@@ -213,12 +268,12 @@ def body(name, d, r):
     if cl.mean() < .012 and not W[own][:, [i for i, b in enumerate(bn) if b[:2] == 'sk']].any(): keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]
     lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F, say=say); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
     part = lambda b: part(more[b]) if b in more else 'arm' + b[-1] if b in I.FINGERS else I.REG(b)
-    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **more}, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={**{b: 'arm' + b[-1] for b in I.FINGERS}, **{b: 'arm' + k[-1] for b, k in more.items() if k and k[:-1] == 'hand'}, **{b: part(b) for b in long}}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
+    I.write(name, V, N, UV, F, W, bn, at, pressed(T, r), points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **more}, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={**{b: 'arm' + b[-1] for b in I.FINGERS}, **{b: 'arm' + k[-1] for b, k in more.items() if k and k[:-1] == 'hand'}, **{b: part(b) for b in long}}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
 
 
 def creature(name, d, r):
-    """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by."""
-    S = r.get('sheet', 1024); monsters.S = S; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
+    """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by. Recipe: S, how big its sheet goes into the game (768 for a foe of a quick place), and web, how finely it is packed (82); stuffs, colours mixed on the spot: {name: (picture, a stuff whose picture it takes, or a colour, metres to a tile, tint, roughness, metal)}."""
+    S = int(r.get('sheet', r.get('out', 1024))); monsters.S = S; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
     kid = {b: next((c for c in bn if kin[c] == b), None) for b in bn}
     for i in range(int(d['n'])):
         m = ps == i; b = str(d['bone'][i])
@@ -233,15 +288,26 @@ def creature(name, d, r):
         if q in 'LR' and b[:-1] in ('clav', 'arm', 'fore', 'hand', 'paw'): return 'arm' + q
         if q in 'LR' and b[:-1] in ('thigh', 'shin', 'hock', 'foot'): return 'leg' + q
         return 'head' if b[:3] in ('hea', 'jaw', 'ear') or b == 'neck2' else 'torso'
-    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, {'chest': at['breast'], **at} if 'breast' in at else at, s, sh, q, S); F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
+    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, {'chest': at['breast'] if 'breast' in at else at[bn[0]], **at}, s, sh, q, int(q.get('S', S))); T = pressed(T, r); F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
     I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 
+def sane(n, d, r, tris=150000, far=30., cells=1.2e8):
+    """Refuses, before anything is reckoned, what would eat the machine: far too many triangles, a stray vertex, or a scale much too small for the length of the body. The grid that says how shut in a point is (intake.ambient) has cells of a fiftieth of the scale: a rope of four metres whose highest bone lies 5 cm up asks for 3.7 thousand million of them, 30 GB."""
+    P = [d[f'V{i}'] for i in range(int(d['n'])) if len(d[f'V{i}'])]; lo, hi = np.min([v.min(0) for v in P], 0), np.max([v.max(0) for v in P], 0); m = sum(len(d[f'F{i}']) for i in range(int(d['n']))); box = hi - lo
+    if not (np.isfinite(lo).all() and np.isfinite(hi).all()): raise ValueError(f'{n}: a vertex that is no number')
+    if m > tris: raise ValueError(f'{n}: {m} triangles, more than {tris}')
+    if box.max() > far: raise ValueError(f'{n}: {np.round(box, 1).tolist()} m, more than {far:.0f} m: a stray vertex?')
+    if 'kin' in d or 'joints' in d:
+        s = (r.get('scale') or float(d['jp'][:, 1].max())) if 'kin' in d else float(d['jp'][[str(b) for b in d['joints']].index('neck'), 1]) / 1.5; c = float(np.prod((box + .6) / (.02 * max(s, 1e-4))))
+        if c > cells: raise ValueError(f'{n}: a grid of {c / 1e6:.0f} million cells: scale {s:.3f} is much too small for a body of {box.max():.1f} m; give its recipe a scale (about a sixth of its length)')
 def job(f, out=None):
     if out: FG.OUT = out
-    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); n = os.path.basename(f)[:-4]; return (creature if 'kin' in d else body if 'joints' in d else prop)(n, d, r)
+    d = dict(np.load(f, allow_pickle=False)); r = ast.literal_eval(str(d['recipe'])); given(r); n = os.path.basename(f)[:-4]; sane(n, d, r); make = creature if 'kin' in d else body if 'joints' in d else prop; sized(r, make.__name__); return make(n, d, r)
 if __name__ == '__main__':
     a = sys.argv[1:]; J = 4; out = None
+    for k in ('--sheet', '--press'):
+        if k in a: i = a.index(k); os.environ[k[2:].upper()] = a[i + 1]; del a[i:i + 2]          # the helpers of the pool hear it too
     for k in ('--out', '--jobs'):
         if k in a: i = a.index(k); v = a[i + 1]; del a[i:i + 2]; out, J = (os.path.abspath(v), J) if k == '--out' else (out, int(v))
     D = a[0]; L = [os.path.join(D, n + '.npz') for n in (a[1:] or sorted(x[:-4] for x in os.listdir(D) if x.endswith('.npz')))]
@@ -249,7 +315,7 @@ if __name__ == '__main__':
     else:
         from concurrent.futures import ProcessPoolExecutor, as_completed
         with ProcessPoolExecutor(min(J, len(L))) as ex:
-            for q in as_completed({ex.submit(job, f, out): f for f in L}): print(q.result() if not q.exception() else ('BROKE', repr(q.exception())[:400]), flush=True)
+            for q in as_completed(D := {ex.submit(job, f, out): f for f in L}): print(q.result() if not q.exception() else ('BROKE', os.path.basename(D[q]), repr(q.exception())[:400]), flush=True)
     if out is None:                                                       # which way up its relief is, at once: a model that is only looked at after a second command has been forgotten is lit inside out, patch by patch
         import subprocess, tempfile, time, zlib
         lock = os.path.join(tempfile.gettempdir(), 'relief_%08x' % zlib.crc32(ROOT.encode())); t0 = time.time()

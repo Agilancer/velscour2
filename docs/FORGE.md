@@ -76,8 +76,19 @@ Run it on a model that has no skeleton yet, or on one it made itself: it writes 
 
 ## Relief: after every model you build or repaint
 
-`/opt/bl/venv/bin/python tools/forge/relief.py --add <names...>` (all of them: no names, a minute). It measures which way up the creases of the normal map are and lists those whose tangents disagree in `assets/models/relief.json`; the game turns them while
-loading. Without it a sculpted body shows its facets, black slits and ridges where creases should be: that was most of what looked janky in the foes. `--check` says which listed models have changed since. Pieces painted by `touch*.py` turn their own tangents.
+`/opt/bl/venv/bin/python tools/forge/relief.py --add <names...>` (all of them: no names, a minute). It measures which way up the creases of the normal map are and turns the tangents that disagree, in the file itself
+(`assets/models/relief.json`, the list the game once turned them by, holds only what another branch brings along unpacked). Without it a sculpted body shows its facets, black slits and ridges where creases should be: that was most of what looked janky in the foes. `--check` says which models still on the list have changed since. `bake.py` does it by itself. Pieces painted by `touch*.py` turn their own tangents.
+
+## Packed: how a model lies on the disk
+
+All of `assets/models` is packed (766 MB became 335; the geometry alone 450 to 70). A packed model is still a `.glb`: its JSON, its pictures bit for bit, and in place of the tables of points one small block (`VELSCOUR_pack`). `tools/forge/glb.py` writes
+and reads it, `src/core/unpack.js` reads it in the game (in a helper, so no picture waits), `tools/glb.mjs` for the tests in node. Nothing moves by more than 0.1 mm on a body, 0.3 mm on a house, 0.015 mm on a weapon or a suit (the suits packed on the first day, all but the Paladin's, lie on the 0.1 mm of a body until they are next saved), a tenth of a dot on the sheet or
+two degrees of a normal; which triangle belongs to which level, bone, region and weight stays exactly as it was. Before it is saved every model is unpacked and laid beside the old one; what is further off stays plain and says so.
+
+- **New models are born packed**: `bake.py`, `forge.py`, `intake.py` and every tool that saves one end in `glb.write`. **Never open a model with `open(f, 'rb')`**: `from tools.forge import glb` and `glb.read(f)` gives a plain GLB of either kind.
+- **What comes from another branch, unpacked, runs in the game as it is.** After a merge: where a model clashes take theirs, take their `relief.json` and `snips.json`, then `$PY tools/forge/pack.py --all` (it touches only what is not packed) and `--check`.
+- For Blender or any other program: `$PY tools/forge/pack.py --plain <model> <out.glb>`.
+- **The pictures of new models**: in a recipe `sheet=256 | 384 | 512 | 768 | 1024` and `press=(colour, creases, roughness)`; for a whole call `bake.py ... --sheet 512 --press 82,60,60`. 82, 60, 60 is the rule now: creases at 60 weigh half of what they do at 82, and side by side nobody can tell.
 
 ## Looking
 

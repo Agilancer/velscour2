@@ -137,7 +137,7 @@ def quill_scribe():
     for i in range(6): x = (i - 2.3) * .0148; b = h + d * (.080 - .006 * abs(i - 2)) + f * x if i < 5 else h + d * .035 + f * .040; w = unit(d + f * (x * 11) - u * (.18 + .05 * (i % 2))) if i < 5 else unit(d * .75 + f * .75 - u * .30); quill(T, b + w * .17, w, .40 * (1 - .05 * abs(i - 2)), .021, 'handR', vane=(.52, .98), n=u, bend=.22, r=.0068, dip=.55); T.coil(b + w * .012, w, .0105, 2.2, .0030, bone='handR', stuff='twine', n=7)
     T.spot(h + d * .06, .055, (.022, .021, .026), 1, .3); T.spot(h + d * .02 - d * .10, .05, (.022, .021, .026), .85, .4, h)
     # the board he writes on, bound to the other arm, and what he has got so far
-    h, e = at['handL'], at['foreL']; d, f, u = basis(h - e); u = u if u[1] > 0 else -u; c = h - d * .02 - u * .048 + f * .02; T.add(board(c - d * .19, c + d * .19, .27, .014, g, f, 0, .02), 'oak', bone='foreL')
+    h, e = at['handL'], at['foreL']; d, f, u = basis(h - e); u = u if u[1] > 0 else -u; c = h - d * .02 - u * .048 + f * .02; T.add(board(c - d * .19, c + d * .19, .27, .014, g, f, 0, .02), 'timber', bone='foreL')
     for i in range(4): a = g.normal(0, .06); d2 = unit(d + f * a); f2 = np.cross(u, d2); V = np.array([c + d2 * (x * .175) + f2 * (y * .118) + u * (.0095 + .0022 * i + .012 * (abs(x) > .9) * (i == 3) * (y > 0)) for x in (-1, 0, 1) for y in (-1, 0, 1)]); T.add(backed(V, grid(None, 2, 2), np.array([(y * .13 + .2, x * .19 + .3 * i) for x in (-1, 0, 1) for y in (-1, 0, 1)])), 'script', bone='foreL')
     for x in (-.10, .06): T.coil(h - d * (.10 - x) - u * .020, d, (.040, .034), 1.5, .009, bone='foreL', stuff='leather2', n=12)
     # an apron of vellum, breeches, and the roll he has been writing on since the doors were closed
@@ -182,8 +182,8 @@ def door_servitor():
             if y1 == t: v[u_, 1] = [top(a_) for a_ in v[u_, 0]]
             T.add((v, m[1], m[2] if len(m) > 2 else None), 'oak', bone='chest')
     for x0, x1, y0, y1 in ((-R + .01, R - .01, B0 + .03, lo), (-R + .01, R - .01, hi, B0 + H - .10), (-R + .01, -R + w, lo, hi), (R - w, R - .01, lo, hi)): T.add(backed(np.array([(x, y, Z - .035) for y in (y0, y1) for x in (x0, x1)], float), grid(None, 1, 1)), 'oak', bone='chest')            # no light comes between the planks
-    for s in (-1, 1): X = (R - w); T.add(board((s * (X - .012), lo - .02, Z), (s * (X - .012), hi + .02, Z), .032, .070, g, V3(0, 0, 1), 0, 0), 'oak', bone='chest')
-    for y in (lo - .005, hi + .005): T.add(board((-(R - w) - .02, y, Z), ((R - w) + .02, y, Z), .034, .072, g, V3(0, 0, 1), 0, 0), 'oak', bone='chest')
+    for s in (-1, 1): X = (R - w); T.add(board((s * (X - .012), lo - .02, Z), (s * (X - .012), hi + .02, Z), .032, .070, g, V3(0, 0, 1), 0, 0), 'timber', bone='chest')
+    for y in (lo - .005, hi + .005): T.add(board((-(R - w) - .02, y, Z), ((R - w) + .02, y, Z), .034, .072, g, V3(0, 0, 1), 0, 0), 'timber', bone='chest')
     for x in np.linspace(-.215, .215, 5): T.add(tube([(x, lo - .01, Z + .004), (x * 1.0, (lo + hi) / 2, Z + .010), (x, hi + .01, Z + .004)], .0115, 6), 'rust', bone='chest')
     T.add(tube([(-.29, c0 + .01, Z + .004), (.29, c0 + .01, Z + .004)], .010, 5), 'rust', bone='chest')
     for y, ln in ((B0 + .22, .86), (B0 + .98, .74), (hi + .13, .60)):
@@ -400,16 +400,16 @@ def tongue_librarian():
     # the library: a rack on her back, five shelves of it, every jar with somebody's last word
     o = at['chest'] + V3(0, .06, -.245); W, D, H = .46, .17, .92; y0, y1 = o[1] - H * .62, o[1] + H * .46; n0 = len(T.P)
     for x in (-1, 1):
-        for z in (-1, 1): T.beam((o[0] + x * W / 2, y0 - .03, o[2] + z * D / 2 - .01), (o[0] + x * W / 2 * 1.04, y1 + .05 * (z < 0), o[2] + z * D / 2 - .01), .024, .024, 'oak', seg=.5, nick=.004, bow=.004)
+        for z in (-1, 1): T.beam((o[0] + x * W / 2, y0 - .03, o[2] + z * D / 2 - .01), (o[0] + x * W / 2 * 1.04, y1 + .05 * (z < 0), o[2] + z * D / 2 - .01), .024, .024, 'timber', seg=.5, nick=.004, bow=.004)
     Y = np.linspace(y0, y1 - .02, 5)
-    for i, y in enumerate(Y): T.add(board((o[0] - W / 2, y, o[2] - .01), (o[0] + W / 2, y, o[2] - .01), D, .014, g, UP, .004, .002), 'oak')
+    for i, y in enumerate(Y): T.add(board((o[0] - W / 2, y, o[2] - .01), (o[0] + W / 2, y, o[2] - .01), D, .014, g, UP, .004, .002), 'timber')
     for i in range(4):
         for j in range(4):
             if (i, j) in ((1, 3), (3, 0)): continue
             r = g.uniform(.038, .048); hh = (Y[1] - Y[0]) * g.uniform(.60, .80); a = V3(o[0] - W / 2 + .062 + j * .112 + g.normal(0, .004), Y[i] + .008, o[2] - .035 + g.normal(0, .010)); T.add(lathe([(.001, 0), (r * .92, 0), (r, .012), (r, hh * .72), (r * .72, hh * .86), (r * .80, hh * .90), (r * .78, hh * .97), (.001, hh)], 7), 'jarglass', a)
             t = lambda s: a + V3(.012 * math.sin(s * 5 + i + j), hh * (.10 + .56 * s), -r * .72 - .012); T.add(tube([t(0), t(.35), t(.7), t(1.)], [.010, .017, .018, .012], 4, flat=.55), 'tongue')
             T.add(lathe([(.001, .0), (r * .84, .0), (r * .86, .016), (.001, .022)], 8), 'sealwax' if (i * 3 + j) % 4 == 0 else 'tallow', a + UP * hh * .98)
-    boned(T, n0, 'chest'); T.add(board((-W / 2 - .03, y1 + .05, o[2] - D / 2 - .012), (W / 2 + .03, y1 + .05, o[2] - D / 2 - .012), .10, .016, g, V3(0, .3, -1), .01, .004), 'oak', bone='chest')
+    boned(T, n0, 'chest'); T.add(board((-W / 2 - .03, y1 + .05, o[2] - D / 2 - .012), (W / 2 + .03, y1 + .05, o[2] - D / 2 - .012), .10, .016, g, V3(0, .3, -1), .01, .004), 'timber', bone='chest')
     for s in (-1, 1): band(T, *full, [at['chest'] + V3(s * .12, .10, -.16), at['chest'] + V3(s * .105, .205, -.05), at['chest'] + V3(s * .110, .17, .10), at['chest'] + V3(s * .125, -.02, .15), at['chest'] + V3(s * .135, -.12, .02), at['chest'] + V3(s * .12, -.13, -.14)], .034, .005, 'leather2', off=.010, k=4, bone='chest')
     # a hook with a long handle, for the upper shelves, and what she took down last
     h = at['handR']; d = unit(V3(0, .10, 1.)); a, z = h - d * .72, h + d * .92; T.add(tube([a, a * .5 + h * .5 + V3(.004, .006, 0), h, h * .5 + z * .5 + V3(-.005, .004, 0), z], [.012, .014, .0145, .0135, .012], 7), 'oak', bone='handR'); u = unit(np.cross(d, V3(1, 0, 0))); u = u if u[1] < 0 else -u; hk = [z - d * .04, z + d * .07, z + d * .15 + u * .02, z + d * .19 + u * .10, z + d * .14 + u * .17, z + d * .05 + u * .185, z + d * .0 + u * .155]; T.add(tube(spline(hk, 3), np.r_[np.full(13, .0105), np.linspace(.010, .0016, 6)], 6, flat=.8), 'blade', bone='handR'); T.coil(z - d * .03, d, .0145, 3, .006, bone='handR', stuff='twine')

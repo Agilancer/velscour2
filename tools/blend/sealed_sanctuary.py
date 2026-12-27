@@ -112,17 +112,17 @@ def chain(T, a, b, r=.045, w=.013, stuff='rust', bone=None, sag=0.):
 @make
 def v_ink_wall_a():
     """Limewash over brick, a moulding, and the ink on its way up."""
-    T = Thing('v_ink_wall_a', 1, **WALL); slab(T, 4.68, 5.0, top=ragged(4.98, .55, 3), dig=lambda x, y: -.035 * sst(.45, .75, nz(np.column_stack([x, y, x * 0]), .8, 5))); plinth(T, 4.68); cornice(T, 4.68, 3.92, broken=.18); tide(T, 4.4, .150, 4, 7, 1.9); return T
+    T = Thing('v_ink_wall_a', 1, **WALL); slab(T, 4.68, 5.0, stuff='coat1', top=ragged(4.98, .55, 3), dig=lambda x, y: -.035 * sst(.45, .75, nz(np.column_stack([x, y, x * 0]), .8, 5))); plinth(T, 4.68); cornice(T, 4.68, 3.92, broken=.18); tide(T, 4.4, .150, 4, 7, 1.9); return T
 @make
 def v_ink_wall_b():
     """A door that was. The mortar is on this side."""
-    T = Thing('v_ink_wall_b', 2, **WALL); P, y0 = arch(2.3, 3.55); slab(T, 4.68, 5.0, hole=lambda x, y: inpoly(P * [.99, .99], x, y), top=ragged(4.98, .4, 8), nu=26, nv=26); reveal(T, P * [1.0, 1.0], .15, -.06); voussoirs(T, P, .17); bricks(T, 2.3, 3.6, .0, inside=lambda x, y: inpoly(P * [.97, .985], x, y), out=.09); Q = np.column_stack([P, np.full(len(P), -.045)]); c = Q.mean(0); T.add((np.vstack([Q, c]), np.array([(i, (i + 1) % len(Q), len(Q)) for i in range(len(Q))]), None), 'mortar'); cornice(T, 4.68, 4.30, broken=.3)
+    T = Thing('v_ink_wall_b', 2, **WALL); P, y0 = arch(2.3, 3.55); slab(T, 4.68, 5.0, stuff='coat2', hole=lambda x, y: inpoly(P * [.99, .99], x, y), top=ragged(4.98, .4, 8), nu=26, nv=26); reveal(T, P * [1.0, 1.0], .15, -.06); voussoirs(T, P, .17); bricks(T, 2.3, 3.6, .0, inside=lambda x, y: inpoly(P * [.97, .985], x, y), out=.09); Q = np.column_stack([P, np.full(len(P), -.045)]); c = Q.mean(0); T.add((np.vstack([Q, c]), np.array([(i, (i + 1) % len(Q), len(Q)) for i in range(len(Q))]), None), 'mortar'); cornice(T, 4.68, 4.30, broken=.3)
     for s in (-1, 1): quoin(T, .95, .40, .14, 'plaster', (s * 1.86, .20, .19), (0, 0, 0), .01)
     T.add(lump((.18, .035, .16), T.g, (.35, 1.95, .13), .2), 'sealwax', rot=(0, 0, 0)); tide(T, 2.0, .10, 9, 4, 2.6, .8, .06); return T
 @make
 def v_ink_wall_c():
     """Where the wall is thicker somebody is in it. They limed him over with the rest."""
-    T = Thing('v_ink_wall_c', 3, **WALL); g = T.g; P, y0 = arch(1.5, 3.4); slab(T, 4.68, 5.0, hole=lambda x, y: inpoly(P, x, y - .55), top=ragged(4.98, .35, 12), nu=28, nv=28); P2 = P + [0, .55]; reveal(T, P2, .15, -.28); voussoirs(T, P2, .17, .19); Q = np.column_stack([P2, np.full(len(P2), -.27)]); T.add((np.vstack([Q, Q.mean(0)]), np.array([(i, (i + 1) % len(Q), len(Q)) for i in range(len(Q))]), None), 'stain'); plinth(T, 4.68, .55, .15, .14); quoin(T, 1.7, .12, .42, 'plaster', (0, .56, .10))
+    T = Thing('v_ink_wall_c', 3, **WALL); g = T.g; P, y0 = arch(1.5, 3.4); slab(T, 4.68, 5.0, stuff='coat3', hole=lambda x, y: inpoly(P, x, y - .55), top=ragged(4.98, .35, 12), nu=28, nv=28); P2 = P + [0, .55]; reveal(T, P2, .15, -.28); voussoirs(T, P2, .17, .19); Q = np.column_stack([P2, np.full(len(P2), -.27)]); T.add((np.vstack([Q, Q.mean(0)]), np.array([(i, (i + 1) % len(Q), len(Q)) for i in range(len(Q))]), None), 'stain'); plinth(T, 4.68, .55, .15, .14); quoin(T, 1.7, .12, .42, 'plaster', (0, .56, .10))
     L = [lump((.27, .17, .17), g, (0, 2.32, -.10)), lump((.22, .32, .16), g, (0, 1.95, -.10)), lump((.24, .62, .17), g, (0, 1.25, -.10)), lump((.27, .30, .19), g, (0, .80, -.09)), lump((.12, .155, .13), g, (.02, 2.72, -.02)), lump((.06, .12, .07), g, (.01, 2.52, -.06)), lump((.07, .30, .08), g, (.27, 1.98, -.03), rough=.08), lump((.07, .30, .08), g, (-.27, 1.98, -.03), rough=.08), lump((.20, .07, .07), g, (.13, 1.74, .09)), lump((.20, .07, .07), g, (-.13, 1.78, .09))]
     m, f = meld(L, .024, 4, 1500, lambda V, N: .020 * nz(V * [1, .35, 1], 9, 3) - .05 * np.exp(-(((V - [.065, 2.735, .11]) / [.03, .022, .07]) ** 2).sum(1)) - .05 * np.exp(-(((V - [-.025, 2.735, .11]) / [.03, .022, .07]) ** 2).sum(1)) - .075 * np.exp(-(((V - [.02, 2.63, .10]) / [.034, .045, .07]) ** 2).sum(1)), lambda V, N: .005 * nz(V, 26, 4)); T.add(m, 'plaster', fine=f)
     for x in (.065, -.025): rise_(T, x, 2.74, .105, .55, .020, 3, 7, 0, 1.3)
@@ -130,17 +130,17 @@ def v_ink_wall_c():
 @make
 def v_ink_wall_d():
     """They wrote as high as they could reach, and then they fetched the ladder."""
-    T = Thing('v_ink_wall_d', 4, **WALL); slab(T, 4.68, 5.0, top=ragged(4.98, .5, 21)); V = np.array([(-2.05, .72, .155), (2.05, .72, .155), (2.05, 3.78, .155), (-2.05, 3.78, .155)]); nu, nv = 10, 8; x, y = np.meshgrid(np.linspace(-2.05, 2.05, nu + 1), np.linspace(.72, 3.78, nv + 1)); W = np.column_stack([x.ravel(), y.ravel(), .160 + .012 * nz(np.column_stack([x.ravel(), y.ravel(), x.ravel() * 0]), 1.7, 6)]); T.add((W, grid(None, nu, nv)[:, ::1], np.column_stack([x.ravel() + 2.05, -y.ravel()])), 'scrawl')
+    T = Thing('v_ink_wall_d', 4, **WALL); slab(T, 4.68, 5.0, stuff='coat2', top=ragged(4.98, .5, 21)); V = np.array([(-2.05, .72, .155), (2.05, .72, .155), (2.05, 3.78, .155), (-2.05, 3.78, .155)]); nu, nv = 10, 8; x, y = np.meshgrid(np.linspace(-2.05, 2.05, nu + 1), np.linspace(.72, 3.78, nv + 1)); W = np.column_stack([x.ravel(), y.ravel(), .160 + .012 * nz(np.column_stack([x.ravel(), y.ravel(), x.ravel() * 0]), 1.7, 6)]); T.add((W, grid(None, nu, nv)[:, ::1], np.column_stack([x.ravel() + 2.05, -y.ravel()])), 'scrawl')
     n = np.cross(W[T.P[-1]['F'][0, 1]] - W[T.P[-1]['F'][0, 0]], W[T.P[-1]['F'][0, 2]] - W[T.P[-1]['F'][0, 0]]); T.P[-1]['F'] = T.P[-1]['F'] if n[2] > 0 else T.P[-1]['F'][:, ::-1]
     for a, b in (((-2.1, .70), (2.1, .70)), ((-2.1, 3.80), (2.1, 3.80)), ((-2.1, .70), (-2.1, 3.80)), ((2.1, .70), (2.1, 3.80))): T.beam((*a, .165), (*b, .165), .10, .07, 'plaster', seg=1.2, nick=.006)
     plinth(T, 4.68); cornice(T, 4.68, 4.05, broken=.15); tide(T, 4.0, .172, 24, 6, 2.6, .5, .045)
-    for x in (.75, 1.22): T.pole((x, .30, .62), (x - .05, 3.4, .20), .030, .026, 'grey', n=6, bow=.008)
-    for k in range(9): y = .58 + k * .31; z = .62 - .42 * (y - .3) / 3.1; T.pole((.74 - .05 * k / 9, y, z), (1.22 - .05 * k / 9, y, z), .016, None, 'grey', n=5, k=2) if k != 5 else 0
+    for x in (.75, 1.22): T.pole((x, .30, .62), (x - .05, 3.4, .20), .030, .026, 'greypole', n=6, bow=.008)
+    for k in range(9): y = .58 + k * .31; z = .62 - .42 * (y - .3) / 3.1; T.pole((.74 - .05 * k / 9, y, z), (1.22 - .05 * k / 9, y, z), .016, None, 'greypole', n=5, k=2) if k != 5 else 0
     return T
 @make
 def v_ink_wall_e():
     """A hole for every scroll, and in some of them the one who had not finished."""
-    T = Thing('v_ink_wall_e', 5, **WALL); g = T.g; C = [(-1.38 + .92 * i, 1.02 + .80 * j) for j in range(4) for i in range(4)]; s = .29; ho = lambda x, y: np.any([(np.abs(x - a) < s) & (np.abs(y - b) < s) for a, b in C], 0); slab(T, 4.68, 5.0, hole=ho, top=ragged(4.98, .45, 31), nu=48, nv=50, rough=.006)
+    T = Thing('v_ink_wall_e', 5, **WALL); g = T.g; C = [(-1.38 + .92 * i, 1.02 + .80 * j) for j in range(4) for i in range(4)]; s = .29; ho = lambda x, y: np.any([(np.abs(x - a) < s) & (np.abs(y - b) < s) for a, b in C], 0); slab(T, 4.68, 5.0, stuff='coat3', hole=ho, top=ragged(4.98, .45, 31), nu=48, nv=50, rough=.006)
     for k, (a, b) in enumerate(C):
         q = s * .99; P = np.array([(-q, -q), (q, -q), (q, q), (-q, q), (-q, -q)]) + (a, b); reveal(T, P[::-1], .14, -.25, 'plaster'); T.add((np.array([(a - q, b - q, -.24), (a + q, b - q, -.24), (a + q, b + q, -.24), (a - q, b + q, -.24)]), np.array([(0, 1, 2), (0, 2, 3)]), None), 'pit')
         c = k * 7 % 16
@@ -153,13 +153,13 @@ def v_ink_wall_e():
 @make
 def v_ink_wall_f():
     """The lime has come off here. One had hoped for stone."""
-    T = Thing('v_ink_wall_f', 6, **WALL); g = T.g; ho = lambda x, y: ((x - .35) / 1.45) ** 2 + ((y - 2.2) / 1.35) ** 2 + .55 * nz(np.column_stack([x, y, x * 0]), 1.2, 7) < 1; slab(T, 4.68, 5.0, hole=ho, top=ragged(4.98, .7, 41), nu=30, nv=30, z=.15); bricks(T, 3.4, 3.0, .02, .35, .70, lambda x, y: ho(np.array([x]), np.array([y]))[0] or g.random() < .3, .34, .15, .06); T.add((np.array([(-1.5, .6, -.02), (2.2, .6, -.02), (2.2, 3.9, -.02), (-1.5, 3.9, -.02)]), np.array([(0, 1, 2), (0, 2, 3)]), None), 'mortar')
+    T = Thing('v_ink_wall_f', 6, **WALL); g = T.g; ho = lambda x, y: ((x - .35) / 1.45) ** 2 + ((y - 2.2) / 1.35) ** 2 + .55 * nz(np.column_stack([x, y, x * 0]), 1.2, 7) < 1; slab(T, 4.68, 5.0, stuff='coat3', hole=ho, top=ragged(4.98, .7, 41), nu=30, nv=30, z=.15); bricks(T, 3.4, 3.0, .02, .35, .70, lambda x, y: ho(np.array([x]), np.array([y]))[0] or g.random() < .3, .34, .15, .06); T.add((np.array([(-1.5, .6, -.02), (2.2, .6, -.02), (2.2, 3.9, -.02), (-1.5, 3.9, -.02)]), np.array([(0, 1, 2), (0, 2, 3)]), None), 'mortar')
     for k in range(5): T.add(tube(spline([(.05, 2.55 - .13 * k, .06), (.24, 2.60 - .13 * k, .16), (.46, 2.50 - .13 * k, .15), (.56, 2.38 - .13 * k, .06)], 3), [.022] * 9 + [.018], 5), 'ivory')
     T.add(lump((.115, .13, .12), g, (.32, 2.92, .10), .05, 3), 'ivory'); [T.add(lump((.032, .030, .02), g, (.32 + x, 2.93, .205), .1, 1), 'pit') for x in (-.045, .045)]; T.add(lump((.045, .018, .02), g, (.32, 2.83, .195), .1, 1), 'pit'); palm(T, (.86, 2.15, .13), (.35, .9, .35), (0, 0, 1), 1.25, 'ivory', .5, seed=4); plinth(T, 4.68); cornice(T, 4.68, 4.0, broken=.4); tide(T, 4.4, .165, 44, 6, 1.3); return T
 @make
 def v_ink_wall_g():
     """Glass was forbidden: it is something one can look out of. This is calf."""
-    T = Thing('v_ink_wall_g', 7, **WALL); P, y0 = arch(1.35, 2.9); P1 = P + [0, 1.05]; C = (-1.02, 1.02); ho = lambda x, y: np.any([inpoly(P1 + [c, 0], x, y) for c in C], 0); slab(T, 4.68, 5.0, hole=ho, top=ragged(4.98, .35, 51), nu=36, nv=30)
+    T = Thing('v_ink_wall_g', 7, **WALL); P, y0 = arch(1.35, 2.9); P1 = P + [0, 1.05]; C = (-1.02, 1.02); ho = lambda x, y: np.any([inpoly(P1 + [c, 0], x, y) for c in C], 0); slab(T, 4.68, 5.0, stuff='coat2', hole=ho, top=ragged(4.98, .35, 51), nu=36, nv=30)
     for c in C:
         Q = P1 + [c, 0]; reveal(T, Q, .15, -.10); voussoirs(T, Q, .165, .15, .16, n=15); n = 9; x, y = np.meshgrid(np.linspace(-.70, .70, n), np.linspace(1.0, 4.0, 15)); V = np.column_stack([x.ravel() + c, y.ravel(), -.03 - .05 * np.cos(x.ravel() * 2.2) * np.sin((y.ravel() - 1.) / 3 * 3.1) + .01 * nz(np.column_stack([x.ravel(), y.ravel(), y.ravel() * 0]), 3., 5)]); F = grid(None, n - 1, 14); k = inpoly(Q * [1, 1], V[F].mean(1)[:, 0], V[F].mean(1)[:, 1]); T.add((V, F[k][:, ::-1], np.column_stack([x.ravel(), -y.ravel()])), 'glowskin')
         for yy in (1.75, 2.5, 3.2): T.add(tube([(c - .67, yy, .0), (c + .67, yy, .0)], .018, 5), 'rust')
@@ -175,7 +175,7 @@ def v_ink_post_a():
     T = Thing('v_ink_post_a', 11, **WALL); pier(T, .82); ink_up(T, .43, 3); return T
 def pier(T, w, h=5.6, cap=True):
     g = T.g; quoin(T, w * 1.30, .34, w * 1.30, 'plaster', (0, .17, 0)); quoin(T, w * 1.16, .16, w * 1.16, 'plaster', (0, .42, 0)); nv = 10
-    for k in range(4): R = turn((0, 90 * k, 0)); x, y = np.meshgrid(np.linspace(-w / 2, w / 2, 5), np.linspace(.5, h - .95, nv + 1)); V = np.column_stack([x.ravel(), y.ravel(), np.full(x.size, w / 2) - .03 * (np.abs(x.ravel()) > w * .49)]) + 0; V[:, 2] += .012 * nz(V @ R.T, 2., 5); F = grid(None, 4, nv); T.add((V @ R.T, F, V[:, :2]), 'lime')
+    for k in range(4): R = turn((0, 90 * k, 0)); x, y = np.meshgrid(np.linspace(-w / 2, w / 2, 5), np.linspace(.5, h - .95, nv + 1)); V = np.column_stack([x.ravel(), y.ravel(), np.full(x.size, w / 2) - .03 * (np.abs(x.ravel()) > w * .49)]) + 0; V[:, 2] += .012 * nz(V @ R.T, 2., 5); F = grid(None, 4, nv); T.add((V @ R.T, F, V[:, :2]), 'coat2')
     if cap: T.add(lathe([(w * .56, h - 1.0), (w * .60, h - .95), (w * .60, h - .89), (w * .54, h - .85)], 4), 'leafgold', rot=(0, 45, 0), size=(1.18, 1, 1.18)); quoin(T, w * 1.02, .34, w * 1.02, 'plaster', (0, h - .70, 0)); quoin(T, w * 1.25, .16, w * 1.25, 'plaster', (0, h - .45, 0)); quoin(T, w * 1.45, .20, w * 1.45, 'plaster', (0, h - .27, 0)); quoin(T, w * 1.30, .20, w * 1.30, 'plaster', (0, h - .08, 0))
 def ink_up(T, r, seed, n=2, top=2.8, y=.5):
     g = np.random.default_rng(seed)
@@ -202,7 +202,7 @@ def v_ink_post_c():
         for s in (-1, 1): book(T, tuple(turn((0, a, 0)) @ np.array([s * .22, 0, 0]) + [g.normal(0, .02), y, g.normal(0, .02)]), (0, a + (180 if s > 0 else 0) + g.normal(0, 4), 0), .44, g.uniform(.78, .9), t * .97, ['hide', 'boots', 'madder', 'parch', 'hide'][g.integers(0, 5)], clasp=False)
         y += t
     quoin(T, .98, .14, .98, 'plaster', (0, y + .07, 0), (1.5, 4, 1)); n = len(T.P); w = .78; y0 = y + .14
-    for k in range(4): R = turn((0, 90 * k, 0)); x, yy = np.meshgrid(np.linspace(-w / 2, w / 2, 4), np.linspace(y0, 4.7, 5)); V = np.column_stack([x.ravel(), yy.ravel(), np.full(x.size, w / 2)]); T.add((V @ R.T, grid(None, 3, 4), V[:, :2]), 'lime')
+    for k in range(4): R = turn((0, 90 * k, 0)); x, yy = np.meshgrid(np.linspace(-w / 2, w / 2, 4), np.linspace(y0, 4.7, 5)); V = np.column_stack([x.ravel(), yy.ravel(), np.full(x.size, w / 2)]); T.add((V @ R.T, grid(None, 3, 4), V[:, :2]), 'coat3')
     quoin(T, 1.0, .20, 1.0, 'plaster', (0, 4.78, 0)); quoin(T, 1.18, .22, 1.18, 'plaster', (0, 5.0, 0)); quoin(T, 1.05, .22, 1.05, 'plaster', (0, 5.22, 0)); ink_up(T, .47, 6, 1, 2.2, .3); return T
 @make
 def v_ink_post_d():
@@ -302,7 +302,7 @@ def v_ink_heap():
     lit(T, (-.30, 0, .16), .15, .034, .10); T.add(lump((.10, .015, .09), g, (-.30, 0, .16), .3), 'tallow'); return T
 
 # ------------------------------------------------------------------------------------------------ what they worked at
-def oak(T, a, b, w, t, n=None, stuff='oak', **k): return T.add(board(a, b, w, t, T.g, n, **k), stuff)
+def oak(T, a, b, w, t, n=None, stuff='timber', **k): return T.add(board(a, b, w, t, T.g, n, **k), stuff)
 def pen(T, p, d, l=.30, w=.020, seed=1, bone=None, stuff='vane2'):
     """A goose quill, cut."""
     d = unit(d); p = np.array(p, float); s = unit(np.cross(d, [.3, .2, .9])); m = 5; V, F = [], []
@@ -321,7 +321,7 @@ def v_ink_desk():
     # what came out of the page: it did not run down the slope
     T.add(tube([(.06, .93, .10), (.07, 1.02, .02), (.05, 1.25, -.01), (.08, 1.55, .02), (.06, 1.64, .02)], [.05, .022, .012, .016, .004], 6), 'ink'); T.add(tube([(.12, .92, .12), (.13, 1.05, .10), (.12, 1.22, .10)], [.03, .010, .012], 5), 'ink')
     # the stool, pushed back as one does who is only going to the door
-    s = np.array([.12, 0, .86]); T.add(lathe([(.001, .50), (.20, .50), (.21, .47), (.20, .45), (.001, .45)], 12), 'oak', s); [T.pole(s + [math.cos(a) * .22, 0, math.sin(a) * .22], s + [math.cos(a) * .12, .46, math.sin(a) * .12], .022, .018, 'grey', n=5, k=2) for a in (.5, 2.6, 4.7)]; leaves(T, (-.42, 0, .62), n=4, seed=3); leaves(T, (.55, 0, .52), n=3, seed=5, rot=60); return T
+    s = np.array([.12, 0, .86]); T.add(lathe([(.001, .50), (.20, .50), (.21, .47), (.20, .45), (.001, .45)], 12), 'oak', s); [T.pole(s + [math.cos(a) * .22, 0, math.sin(a) * .22], s + [math.cos(a) * .12, .46, math.sin(a) * .12], .022, .018, 'greypole', n=5, k=2) for a in (.5, 2.6, 4.7)]; leaves(T, (-.42, 0, .62), n=4, seed=3); leaves(T, (.55, 0, .52), n=3, seed=5, rot=60); return T
 @make
 def v_ink_pulpit():
     """Somebody read aloud to them while they wrote. It is the same page as four hundred years ago."""
@@ -333,7 +333,7 @@ def v_ink_pulpit():
         for q in T.P[n0:]: q['V'] = q['V'] @ R.T
     for k in range(6): a = 2.45 + k * .0; oak(T, (-.36, .20 + k * .23, -1.95 + k * .24), (.36, .20 + k * .23, -1.95 + k * .24), .26, .05, UP)
     for s in (-1, 1): oak(T, (s * .38, .02, -2.05), (s * .38, 1.50, -.55), .20, .05, (1, 0, 0))
-    for s in (-1, 1): T.pole((s * .38, 0, -2.0), (s * .38, 1.15, -2.0), .035, .03, 'grey', k=2); T.pole((s * .38, 1.1, -2.0), (s * .40, 2.45, -.55), .030, .026, 'grey', k=2)
+    for s in (-1, 1): T.pole((s * .38, 0, -2.0), (s * .38, 1.15, -2.0), .035, .03, 'greypole', k=2); T.pole((s * .38, 1.1, -2.0), (s * .40, 2.45, -.55), .030, .026, 'greypole', k=2)
     # the book: a leaf of it is as long as an arm
     T.add(tube([(0, 2.40, .60), (0, 2.75, .62)], [.09, .06], 8), 'leafgold'); n = unit([0, .80, -.45])
     for s in (-1, 1): x, z = np.meshgrid(np.linspace(0, .62, 7), np.linspace(-.42, .42, 5)); y = 2.86 + z * .52 + .09 * np.sin(np.clip(x / .62, 0, 1) * 3.1) ** .7 * (1 - x) + .02; V = np.column_stack([s * x.ravel(), y.ravel(), .62 + z.ravel() * .84]); f = grid(None, 6, 4); q = V[f[0]]; f = f if np.cross(q[1] - q[0], q[2] - q[0])[1] > 0 else f[:, ::-1]; T.add((V, f, np.column_stack([-s * x.ravel() + .7, -z.ravel()])), 'script'); T.add((V - [0, .10, 0] + (np.abs(V[:, :1]) > .3) * [0, .03, 0], f[:, ::-1], None), 'hide'); T.add((np.vstack([V[(np.arange(5)) * 7 + 6], V[(np.arange(5)) * 7 + 6] - [0, .07, 0]]), grid(None, 4, 1), None), 'parch'); T.add((np.vstack([V[:7], V[:7] - [0, .08, 0]]), grid(None, 6, 1), None), 'parch')
@@ -345,7 +345,7 @@ def v_ink_shelf():
     """Every tongue in here is labelled. Every one still knows the word it was taken for."""
     T = thing('v_ink_shelf', 36, S=1024, out=1024, blood=.12, scale=1.6); g = T.g; W, H, D = 1.95, 3.3, .46
     for x in (-W / 2, 0, W / 2): oak(T, (x, 0, 0), (x, H, 0), D, .06, (1, 0, 0))
-    ys = [.12, .62, 1.14, 1.66, 2.18, 2.70, 3.22]; [oak(T, (-W / 2, y, 0), (W / 2, y, 0), D, .045, UP) for y in ys]; oak(T, (-W / 2, H / 2, -D / 2), (W / 2, H / 2, -D / 2), H, .02, Z, 'planks') if False else T.add((np.array([(-W / 2, 0, -D / 2), (W / 2, 0, -D / 2), (W / 2, H, -D / 2), (-W / 2, H, -D / 2)]), np.array([(0, 1, 2), (0, 2, 3)]), None), 'planks'); T.beam((-W / 2 - .1, H + .05, .04), (W / 2 + .1, H + .05, .04), .14, D + .12, 'oak')
+    ys = [.12, .62, 1.14, 1.66, 2.18, 2.70, 3.22]; [oak(T, (-W / 2, y, 0), (W / 2, y, 0), D, .045, UP) for y in ys]; oak(T, (-W / 2, H / 2, -D / 2), (W / 2, H / 2, -D / 2), H, .02, Z, 'planks') if False else T.add((np.array([(-W / 2, 0, -D / 2), (W / 2, 0, -D / 2), (W / 2, H, -D / 2), (-W / 2, H, -D / 2)]), np.array([(0, 1, 2), (0, 2, 3)]), None), 'planks'); T.beam((-W / 2 - .1, H + .05, .04), (W / 2 + .1, H + .05, .04), .14, D + .12, 'timber')
     def tong(p, s=1., hang=False):
         P = [p, p + np.array([0, .02, .05]) * s, p + np.array([0, .02, .11]) * s, p + np.array([.005, -.01, .16]) * s] if not hang else [p, p + np.array([0, -.03, .035]) * s, p + np.array([0, -.10, .045]) * s, p + np.array([.004, -.17, .03]) * s]; T.add(tube(P, np.array([.018, .034, .036, .014]) * s, 5, True, 0, .45), 'tongue')
     for r in range(6):
@@ -361,14 +361,14 @@ def v_ink_shelf():
                 for i in range(3):
                     for j in (0, 1): x = x0 + .15 + i * .28; p = np.array([x, y + .40 - j * .19, -.035]); tong(p, 1.1, True); T.add(lump(.011, g, p + [0, .0, .03], 0, 1), 'rust')
     for i, (x, h) in enumerate(((-.6, 1.4), (.3, 2.3), (.75, .9))): rise_(T, x, .0, .245, h, .05, 50 + i, 9, .5)
-    T.pole((-.9, 0, .85), (-.62, 3.0, .26), .026, .022, 'grey', k=2); T.pole((-.5, 0, .85), (-.25, 3.0, .26), .026, .022, 'grey', k=2); [T.pole((-.88 + .28 * t / 3, t, .82 - .56 * t / 3), (-.48 + .25 * t / 3, t, .82 - .56 * t / 3), .015, None, 'grey', n=5, k=2) for t in np.arange(.3, 2.9, .33)]; return T
+    T.pole((-.9, 0, .85), (-.62, 3.0, .26), .026, .022, 'greypole', k=2); T.pole((-.5, 0, .85), (-.25, 3.0, .26), .026, .022, 'greypole', k=2); [T.pole((-.88 + .28 * t / 3, t, .82 - .56 * t / 3), (-.48 + .25 * t / 3, t, .82 - .56 * t / 3), .015, None, 'greypole', n=5, k=2) for t in np.arange(.3, 2.9, .33)]; return T
 @make
 def v_ink_confess():
     """Three have gone in to say it. Then somebody limed the doors."""
     T = thing('v_ink_confess', 37, S=1024, out=1024, scale=1.6, light=.9); g = T.g; W, H, D = 2.6, 2.75, 1.0
-    for x in (-W / 2, -.42, .42, W / 2): T.beam((x, 0, D / 2 - .05), (x, H, D / 2 - .05), .12, .12, 'oak'); 
+    for x in (-W / 2, -.42, .42, W / 2): T.beam((x, 0, D / 2 - .05), (x, H, D / 2 - .05), .12, .12, 'timber'); 
     for x in (-W / 2, W / 2): T.add((np.array([(x, 0, -D / 2), (x, 0, D / 2), (x, H, D / 2), (x, H, -D / 2)]), np.array([(0, 1, 2), (0, 2, 3)]) if x < 0 else np.array([(0, 2, 1), (0, 3, 2)]), None), 'planks')
-    T.beam((-W / 2 - .12, H + .05, 0), (W / 2 + .12, H + .05, 0), .18, D + .2, 'oak'); T.beam((-W / 2 - .05, H + .22, 0), (W / 2 + .05, H + .22, 0), .14, D, 'oak'); P = np.array([(-1.05, 0), (1.05, 0), (.12, .72), (-.12, .72)]) + [0, H + .26]; V = np.vstack([np.column_stack([P, np.full(4, z)]) for z in (.10, .30)]); T.add((V, np.array([(4, 5, 6), (4, 6, 7), (1, 0, 3), (1, 3, 2), (1, 2, 6), (1, 6, 5), (3, 0, 4), (3, 4, 7), (2, 3, 7), (2, 7, 6)]), None), 'plaster'); [T.beam((q * 1.18, H + .26, .22), (q * .02, H + 1.06, .22), .11, .26, 'oak') for q in (-1, 1)]; quoin(T, .05, .46, .04, 'leafgold', (0, H + .55, .32), e=.002); quoin(T, .26, .05, .04, 'leafgold', (0, H + .63, .32), e=.002)
+    T.beam((-W / 2 - .12, H + .05, 0), (W / 2 + .12, H + .05, 0), .18, D + .2, 'timber'); T.beam((-W / 2 - .05, H + .22, 0), (W / 2 + .05, H + .22, 0), .14, D, 'timber'); P = np.array([(-1.05, 0), (1.05, 0), (.12, .72), (-.12, .72)]) + [0, H + .26]; V = np.vstack([np.column_stack([P, np.full(4, z)]) for z in (.10, .30)]); T.add((V, np.array([(4, 5, 6), (4, 6, 7), (1, 0, 3), (1, 3, 2), (1, 2, 6), (1, 6, 5), (3, 0, 4), (3, 4, 7), (2, 3, 7), (2, 7, 6)]), None), 'plaster'); [T.beam((q * 1.18, H + .26, .22), (q * .02, H + 1.06, .22), .11, .26, 'timber') for q in (-1, 1)]; quoin(T, .05, .46, .04, 'leafgold', (0, H + .55, .32), e=.002); quoin(T, .26, .05, .04, 'leafgold', (0, H + .63, .32), e=.002)
     for x0, w in ((-.86, .76), (0, .72), (.86, .76)):
         side = x0 != 0; n0 = 8; X, Y = np.meshgrid(np.linspace(-w / 2, w / 2, n0 + 1), np.linspace(.05, H - .05, 17)); V = np.column_stack([X.ravel() + x0, Y.ravel(), D / 2 - .06 + .02 * nz(np.column_stack([X.ravel() + x0, Y.ravel(), X.ravel() * 0]), 3, 5) + .02]); F = grid(None, n0, 16); C = V[F].mean(1); win = (np.abs(C[:, 0] - x0) < .19) & (np.abs(C[:, 1] - 1.62) < .26); f = F[~win]; q = V[f[0]]; f = f if np.cross(q[1] - q[0], q[2] - q[0])[2] > 0 else f[:, ::-1]; T.add((V, f, V[:, :2]), 'plaster' if side else 'stain'); T.add((np.array([(x0 - .24, 1.3, D / 2 - .16), (x0 + .24, 1.3, D / 2 - .16), (x0 + .24, 1.95, D / 2 - .16), (x0 - .24, 1.95, D / 2 - .16)]), np.array([(0, 1, 2), (0, 2, 3)]), None), 'pit')
         for k in range(-3, 4): [T.add(tube([(x0 + max(-.19, min(.19, k * .11 - .24 * s)), 1.36 + (0 if abs(k * .11 - .24 * s) <= .19 else 0), D / 2 - .045), (x0 + max(-.19, min(.19, k * .11 + .24 * s)), 1.88, D / 2 - .045)], .010, 4), 'rust') for s in (-1, 1)] if abs(k) < 3 else 0
@@ -396,8 +396,8 @@ def v_ink_well():
     for k in range(10): a = (k + .5) * TAU / 10; R = turn((0, 36 * k + 18, 0)); quoin(T, .84, .13, .46, 'plaster', R @ np.array([0, .93, r]), (0, 36 * k + 18, 0), .012)
     a = np.linspace(0, TAU, 33); V = np.vstack([[[0, 1.02, 0]], *[np.column_stack([np.sin(a[:-1]) * q, np.full(32, y), np.cos(a[:-1]) * q]) for q, y in ((.6, 1.01), (1.02, .965), (1.10, .90))]]); F = [(0, i + 1, (i + 1) % 32 + 1) for i in range(32)] + [f for j in (0, 1) for i in range(32) for f in ((1 + j * 32 + i, 33 + j * 32 + i, 33 + j * 32 + (i + 1) % 32), (1 + j * 32 + i, 33 + j * 32 + (i + 1) % 32, 1 + j * 32 + (i + 1) % 32))]; T.add((V, np.array(F), None), 'ink')
     for k in range(5): n0 = len(T.P); rise_(T, 0, .0, r + .19, g.uniform(.5, .95), .05, 80 + k, 7, 0); R = turn((0, k * 72 + 20, 0)); [q.__setitem__('V', q['V'] @ R.T) for q in T.P[n0:]]
-    for x in (-1.36, 1.36): T.beam((x, 0, 0), (x, 3.35, 0), .17, .19, 'oak'); T.beam((x, .1, -.55), (x, 1.5, -.05), .11, .11, 'oak'); T.beam((x, .1, .55), (x, 1.5, .05), .11, .11, 'oak')
-    T.beam((-1.62, 3.38, 0), (1.62, 3.38, 0), .20, .22, 'oak'); T.pole((-1.55, 2.72, 0), (1.55, 2.72, 0), .10, .09, 'oak', n=9, bow=.004); T.coil((0, 2.72, 0), (1, 0, 0), .115, 7, .020); [T.add(tube([(1.55, 2.72, 0), (1.60, 2.72 + .34 * math.cos(b), .34 * math.sin(b))], .026, 5), 'rust') for b in (.4, 1.97, 3.54, 5.11)]
+    for x in (-1.36, 1.36): T.beam((x, 0, 0), (x, 3.35, 0), .17, .19, 'timber'); T.beam((x, .1, -.55), (x, 1.5, -.05), .11, .11, 'timber'); T.beam((x, .1, .55), (x, 1.5, .05), .11, .11, 'timber')
+    T.beam((-1.62, 3.38, 0), (1.62, 3.38, 0), .20, .22, 'timber'); T.pole((-1.55, 2.72, 0), (1.55, 2.72, 0), .10, .09, 'oak', n=9, bow=.004); T.coil((0, 2.72, 0), (1, 0, 0), .115, 7, .020); [T.add(tube([(1.55, 2.72, 0), (1.60, 2.72 + .34 * math.cos(b), .34 * math.sin(b))], .026, 5), 'rust') for b in (.4, 1.97, 3.54, 5.11)]
     # the one who came up: heels in the rope, dipped to the waist
     T.rope([(.02, 2.66, .10), (.02, 2.5, .06), (.02, 2.34, .02)], .022); L = [lump((.07, .13, .06), g, (.05, 2.22, .02)), lump((.07, .13, .06), g, (-.04, 2.24, .0)), lump((.12, .30, .10), g, (.0, 1.98, .0)), lump((.17, .22, .13), g, (0, 1.68, 0)), lump((.17, .20, .12), g, (.0, 1.42, .01)), lump((.21, .16, .13), g, (0, 1.22, .01))]
     m, f = meld(L, .020, 4, 1000, lambda V, N: .016 * nz(V * [1, .4, 1], 10, 3), lambda V, N: .006 * nz(V * [1, .5, 1], 30, 4)); T.add(m, 'linen', fine=f); [T.coil((0, y, 0), (.1, 1, .1), q, 1.6, .012, n=14) for y, q in ((2.10, .115), (1.82, .175), (1.50, .195))]
@@ -429,8 +429,8 @@ def v_ink_table():
 @make
 def v_ink_press():
     """Bound in the full skin of the reader, five raised bands, sewn on his own spine."""
-    T = thing('v_ink_press', 42, scale=1.5, S=1024, out=1024, blood=.45); g = T.g; [T.beam((x, 0, 0), (x, 2.75, 0), .20, .22, 'oak') for x in (-.72, .72)]; T.beam((-.98, .10, 0), (.98, .10, 0), .20, .56, 'oak'); T.beam((-.90, .62, 0), (.90, .62, 0), .20, .74, 'oak'); T.beam((-.98, 2.62, 0), (.98, 2.62, 0), .30, .34, 'oak'); T.beam((-.62, 1.58, 0), (.62, 1.58, 0), .16, .62, 'oak')
-    P = [(0, y, 0) for y in np.linspace(1.62, 3.3, 24)]; T.add(tube(P, [.075 + (.012 if i % 2 else 0) for i in range(24)], 9), 'rust'); T.add(lump((.15, .11, .15), g, (0, 1.76, 0), .05), 'rust'); T.pole((-.72, 1.76, .20), (.80, 1.76, -.24), .032, .028, 'grey', bow=.004, k=3)
+    T = thing('v_ink_press', 42, scale=1.5, S=1024, out=1024, blood=.45); g = T.g; [T.beam((x, 0, 0), (x, 2.75, 0), .20, .22, 'timber') for x in (-.72, .72)]; T.beam((-.98, .10, 0), (.98, .10, 0), .20, .56, 'timber'); T.beam((-.90, .62, 0), (.90, .62, 0), .20, .74, 'timber'); T.beam((-.98, 2.62, 0), (.98, 2.62, 0), .30, .34, 'timber'); T.beam((-.62, 1.58, 0), (.62, 1.58, 0), .16, .62, 'timber')
+    P = [(0, y, 0) for y in np.linspace(1.62, 3.3, 24)]; T.add(tube(P, [.075 + (.012 if i % 2 else 0) for i in range(24)], 9), 'rust'); T.add(lump((.15, .11, .15), g, (0, 1.76, 0), .05), 'rust'); T.pole((-.72, 1.76, .20), (.80, 1.76, -.24), .032, .028, 'greypole', bow=.004, k=3)
     # the book: a back with a spine in it, looking at us
     L = [lump((.42, .36, .16), g, (0, 1.10, .24), .03, 3), lump((.46, .15, .17), g, (0, 1.34, .22), .03), lump((.38, .16, .17), g, (0, .86, .22), .03)]; sp = lambda V: .030 * np.exp(-(V[:, 0] / .030) ** 2) * (.55 + .45 * np.cos(V[:, 1] * TAU / .085)) - .020 * np.exp(-((np.abs(V[:, 0]) - .055) / .03) ** 2); rib = lambda V: .013 * np.cos((V[:, 1] + np.abs(V[:, 0]) * .45) * TAU / .105) * sst(.06, .14, np.abs(V[:, 0])) * (V[:, 1] < 1.33)
     m, f = meld(L, .016, 3, 2200, lambda V, N: (sp(V) + rib(V)) * (N[:, 2] > .1), lambda V, N: .004 * nz(V, 30, 3)); T.add(m, 'pallor', fine=f); quoin(T, .92, .74, .34, 'parch', (0, 1.10, .0), e=.01); [oak(T, (-.47, y, .02), (.47, y, .02), .42, .04, UP, 'boots') for y in (.735, 1.475)]
@@ -486,7 +486,7 @@ def v_ink_mason():
     T.add(tube([(1.0, 2.6, -.40), (1.0, .55, -.40)], .0045, 4), 'twine'); T.add(lathe([(.001, 0), (.035, .07), (.030, .11), (.008, .13)], 8), 'rust', (1.0, .42, -.40)); T.rope([(-.9, 2.6, -.40), (-.9, 2.1, -.36), (-.86, 1.75, -.2)], .014)
     # he sat down against it when the last brick was in
     sitter(T, .18, .02, turn_=6)
-    T.add(lathe([(.10, 0), (.14, .20), (.15, .26), (.13, .25)], 10), 'grey', (-.62, 0, .45)); T.add(lump((.12, .05, .12), g, (-.62, .22, .45), .15, 1), 'mortar'); n0 = len(T.P); [quoin(T, .32, .125, .155, 'brickred', (.85 + g.uniform(-.2, .2), .065 + .12 * (i // 4), .30 + g.uniform(-.25, .25)), (0, g.uniform(0, 180), 0), .006) for i in range(6)]; return T
+    T.add(lathe([(.10, 0), (.14, .20), (.15, .26), (.13, .25)], 10), 'greypole', (-.62, 0, .45)); T.add(lump((.12, .05, .12), g, (-.62, .22, .45), .15, 1), 'mortar'); n0 = len(T.P); [quoin(T, .32, .125, .155, 'brickred', (.85 + g.uniform(-.2, .2), .065 + .12 * (i // 4), .30 + g.uniform(-.25, .25)), (0, g.uniform(0, 180), 0), .006) for i in range(6)]; return T
 @make
 def v_ink_tomb():
     """The slab says Here lies nothing yet. It has been lifted from below."""
@@ -522,5 +522,5 @@ def v_ink_basket():
 @make
 def v_ink_bell():
     """A bell with its tongue taken out. The tongue is on the shelf with the others."""
-    T = thing('v_ink_bell', 51, light=.95); g = T.g; [T.beam((x, 0, 0), (x * .86, 1.62, 0), .10, .11, 'oak') for x in (-.62, .62)]; [T.beam((x, .05, -.36), (x, .05, .36), .10, .10, 'oak') for x in (-.62, .62)]; T.beam((-.72, 1.62, 0), (.72, 1.62, 0), .12, .13, 'oak'); T.add(lathe([(.02, 1.50), (.14, 1.48), (.20, 1.38), (.23, 1.15), (.28, .98), (.37, .88), (.385, .84), (.35, .84), (.26, .97), (.20, 1.15), (.02, 1.42)], 16), 'verdant'); T.add(tube([(0, 1.48, 0), (0, 1.60, 0)], .04, 6), 'rust'); [T.add(lathe([(r, 0), (r + .012, .012), (r, .024)], 16), 'leafgold', (0, y, 0)) for r, y in ((.222, 1.18), (.30, .94))]
+    T = thing('v_ink_bell', 51, light=.95); g = T.g; [T.beam((x, 0, 0), (x * .86, 1.62, 0), .10, .11, 'timber') for x in (-.62, .62)]; [T.beam((x, .05, -.36), (x, .05, .36), .10, .10, 'timber') for x in (-.62, .62)]; T.beam((-.72, 1.62, 0), (.72, 1.62, 0), .12, .13, 'timber'); T.add(lathe([(.02, 1.50), (.14, 1.48), (.20, 1.38), (.23, 1.15), (.28, .98), (.37, .88), (.385, .84), (.35, .84), (.26, .97), (.20, 1.15), (.02, 1.42)], 16), 'verdant'); T.add(tube([(0, 1.48, 0), (0, 1.60, 0)], .04, 6), 'rust'); [T.add(lathe([(r, 0), (r + .012, .012), (r, .024)], 16), 'leafgold', (0, y, 0)) for r, y in ((.222, 1.18), (.30, .94))]
     T.rope([(-.05, 1.35, .02), (.06, 1.0, .20), (.02, .84, .37), (-.05, .92, .36)], .014); T.add(lump((.33, .20, .33), g, (0, .92, 0), .08), 'linen'); T.coil((0, 1.02, 0), (0, 1, 0), .285, 2, .013, n=18); return T

@@ -4,12 +4,12 @@ import { T, M } from '../../render/fx.js';
 import { splash, stain, stroke } from './deeds.js'; import { hear } from './voices.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), INK = [.012, .011, .016], WET = { c: [.032, .031, .041], k: .97, metal: .0, rough: .13 }, REACH = 1.5, SOON = 1.5, PEOPLE = /ink_hermit|quill_scribe|door_servitor|light_eater|seal_bearer|tongue_librarian|book_worm/;
 export class Sanctuary {
-  constructor(G) { this.G = G; G.sanctum = this; this.pools = G.A.rooms.flatMap((r) => (r.ink || []).map(([x, z, r0]) => ({ x, z, r: r0, dry: false, t: rnd(0, 2), room: r }))); this.live = new Set(); this.told = 0; this.stands = 0; this.t = 0; }
+  constructor(G) { this.G = G; G.sanctum = this; this.pools = G.A.rooms.flatMap((r) => (r.ink || []).map((p) => Object.assign(p, { dry: false, empty: false, gone: 0, t: rnd(0, 2), room: r }))); this.live = new Set(); this.told = 0; this.stands = 0; this.t = 0; }
   clear() { this.G.sanctum = null; this.live.clear(); }
-  update(dt) { this.t += dt; this.watch(); this.breathe(dt); this.saint(dt); }
+  update(dt) { this.t += dt; this.watch(); this.breathe(dt); this.saint(dt); for (const p of this.pools) if (p.empty && p.gone < 1) p.gone = Math.min(1, p.gone + dt * 1.6); this.G.A.own?.folk(this.G); }
   // ---- the pools
   /** The nearest pool that has not been used, if somebody lying at x, z touches it. */
-  at(x, z, far = REACH) { let b = null, d0 = 9e9; for (const p of this.pools) if (!p.dry) { const d = Math.hypot(p.x - x, p.z - z) - p.r; if (d < far && d < d0) { b = p; d0 = d; } } return b; }
+  at(x, z, far = REACH) { let b = null, d0 = 9e9; for (const p of this.pools) if (!p.dry) { let d = 9e9; for (const [a, b_, r] of p.c) d = Math.min(d, Math.hypot(a - x, b_ - z) - r); if (d < far && d < d0) { b = p; d0 = d; } } return b; }
   watch() { const G = this.G; for (const f of G.foes) if (PEOPLE.test(f.kind) && !f.blot && !f.dead) this.live.add(f); for (const f of this.live) { if (!f.dead) { if (!G.foes.includes(f)) this.live.delete(f); continue; } this.live.delete(f); if (f.hp > 0 || G.over || G.hero.dead) continue; const p = this.at(f.x, f.z); if (p) this.copy(p, f.kind, f.lvl, f.x, f.z, f.pack); } }
   /** They move only when somebody is near who might feed them. */
   breathe(dt) { const G = this.G, h = G.hero; for (const p of this.pools) { if (p.dry || (p.t -= dt) > 0) continue; p.t = rnd(.5, 1.4); const d = Math.hypot(p.x - h.x, p.z - h.z); if (d > 11) continue; const a = rnd(0, TAU), r = rnd(0, p.r * .7), x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; G.fx.p.one({ x, y: .04, z, vy: .1, s: rnd(.07, .15), s1: .24, c: INK, a: .95, life: .7, t: T.bubble, add: 0, lit: 1 }); if (Math.random() < .5) G.fx.m.add({ type: M.ring, x, z, y: .03, r: rnd(.25, .5), c: [.16, .16, .19], a: .5, life: .9 }); } }
@@ -21,7 +21,7 @@ export class Sanctuary {
       for (let i = 0; i < 5; i++) { const a = seed + w * 5 + i * TAU / 5, h = Math.max(0, u - .3) * 2.2, r = .55 * (1 - u * .5); stroke(G, [p.x + Math.cos(a) * r, 0, p.z + Math.sin(a) * r], [p.x + Math.cos(a + .7) * r * .5, h * rnd(.6, 1), p.z + Math.sin(a + .7) * r * .5], .16 + .1 * u); } if (Math.random() < dt * 22 * u) splash(G, p.x + rnd(-.3, .3), .1 + u, p.z + rnd(-.3, .3), 2, { v: [.4, 1.8] });
     }, () => {
       if (G.over) return; const at = G.nav.free(p.x, p.z, 2) || p, u = G.spawn(kind, at.x, at.z, lvl, { asleep: false, pack, thin: true }); u.blot = true; u.hpMax *= .5; u.hp = u.hpMax; u.dmg *= .8; u.xp = 0; u.yaw = Math.atan2(G.hero.x - at.x, G.hero.z - at.z); u.body.coat(WET); const c = u.body.rig?.clips.rise; if (c) { u.born = c.dur * .6; u.body.rig.play('rise', { fade: .001, speed: 1.5 }); }
-      splash(G, p.x, .3, p.z, 26, { v: [1, 4.6], up: 3 }); hear(G, 'inkpour', p.x, p.z); G.fx.m.add({ type: M.blob, x: p.x, z: p.z, r: p.r * 1.12, c: [.30, .275, .235], a: .9, life: 0, add: 0 }); for (let i = 0; i < 6; i++) { const a = rnd(0, TAU); stain(G, p.x + Math.cos(a) * p.r * rnd(.7, 1.15), p.z + Math.sin(a) * p.r * rnd(.7, 1.15), rnd(.15, .4), 40); }
+      splash(G, p.x, .3, p.z, 26, { v: [1, 4.6], up: 3 }); hear(G, 'inkpour', p.x, p.z); p.empty = true; for (let i = 0; i < 6; i++) { const a = rnd(0, TAU); stain(G, p.x + Math.cos(a) * p.r * rnd(.7, 1.15), p.z + Math.sin(a) * p.r * rnd(.7, 1.15), rnd(.15, .4), 40); }
     });
   }
   /** Somebody made of ink drips where he goes, and leaves nothing but ink when he falls. */

@@ -131,7 +131,7 @@ def resheet(name, keep=None, dry=False, force=False, again=False, share=None):
     S = max(q.size[0] for q in pic.values()); size = os.path.getsize(path)
     if again:
         if not ex.get('ownfar'): return f'{name}: has no far levels of its own', None
-        take = np.arange(len(V)); Vn, Nn, Un, Tn, LV = V, N, U, T, was
+        own = list(dict.fromkeys(tuple(q) for q in L)); take = np.arange(len(V)); Vn, Nn, Un, Tn, LV = V, N, U, T, [was[[tuple(q) for q in L].index(o)] for o in own]      # two levels that are one are written once
     else:
         if ex.get('ownfar') and not force: return f'{name}: done before (--again after painting, --force to make it anew)', None
         lost = [gone(V, was[0], x) for x in was[1:]]
@@ -164,7 +164,7 @@ def resheet(name, keep=None, dry=False, force=False, again=False, share=None):
         o = np.zeros((S, S, c.shape[1]), np.float32); o[m] = c; o = o[fill[0], fill[1]]
         if again: keepold = np.zeros((S, S), bool); keepold[m] = near0; keepold = ~np.isin(tri, np.arange(n0, len(A3))) | keepold; q2 = np.asarray(q if q.size == (S, S) else q.resize((S, S), Image.LANCZOS)).astype(np.float32); q2 = q2 if q2.ndim == 3 else q2[..., None]; o = np.where(keepold[..., None], q2, o)
         r = Image.fromarray(np.clip(o + .5, 0, 255).astype(np.uint8).squeeze(), q.mode); new[k] = r if r.size == q.size else r.resize(q.size, Image.LANCZOS)
-    levels_ = LV if again else [LV[0], LV[0], LV[1]] if skin else [LV[0], LV[1], LV[1]]; both = np.concatenate([V, Vn]); before = [round(gone(V, was[0], x), 1) for x in was[1:]]; after = [round(gone(both, was[0], x + len(V)), 1) for x in levels_]
+    levels_ = was if again else [LV[0], LV[0], LV[1]] if skin else [LV[0], LV[1], LV[1]]; both = np.concatenate([V, Vn]); before = [round(gone(V, was[0], x), 1) for x in was[1:]]; after = [round(gone(both, was[0], x + len(V)), 1) for x in levels_]
     say = f'{name}: gone {before} -> {after}, triangles {[len(x) for x in was]} -> {[len(x) for x in levels_]}, corners {len(V)} -> {len(Vn)}, sheet {100 * m.mean():.0f}% used, mm a pixel {grain(V, U, was[0], S)} -> {[grain(Vn, Un, x, S) for x in LV]}'
     if not (force or again) and after[1] > max(.8, before[0] * .7): return say + '  NOT WRITTEN: no better', None
     if dry: return say, None
@@ -180,7 +180,7 @@ def resheet(name, keep=None, dry=False, force=False, again=False, share=None):
         if k == 'POSITION': J['accessors'][i].update(min=[float(x) for x in val.min(0)], max=[float(x) for x in val.max(0)])
     R = []; o = 0
     for x in LV: R.append([o, int(x.size)]); o += int(x.size)
-    R = L if again else [R[0], R[0], R[1]] if skin else [R[0], R[1], R[1]]
+    R = [R[own.index(tuple(q))] for q in L] if again else [R[0], R[0], R[1]] if skin else [R[0], R[1], R[1]]
     i = p['indices']; big = len(take) > 65535; J['accessors'][i].update(bufferView=put(np.concatenate(LV).reshape(-1).astype('<u4' if big else '<u2').tobytes(), target=34963), count=o, componentType=5125 if big else 5123); J['accessors'][i].pop('byteOffset', None); used[i] = 1
     for i, a in enumerate(j['accessors']):
         if i not in used: v = j['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0); J['accessors'][i]['bufferView'] = put(b[o:o + v['byteLength']], **{k: v[k] for k in ('byteStride', 'target') if k in v})

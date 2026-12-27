@@ -1,0 +1,4 @@
+/* One of the Grateful on the world map: the kneeling mark beside a place, with how many places until he comes, and his line on its card. */
+.gl-pin { position: absolute; left: 12px; top: -34px; z-index: 4; display: flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 13px; background: #160c08; box-shadow: 0 0 0 1px #b98a45, 0 2px 5px #000c; color: #f6dfae; font: 700 14px/1 var(--head, serif); font-style: normal; }
+.gl-pin svg { width: 17px; height: 17px; fill: #f6dfae; } .gl-pin.now { background: #5a140c; box-shadow: 0 0 0 1.5px #ffd98a, 0 0 14px #ff9a4a99; } .gl-pin.now svg { width: 20px; height: 20px; fill: #ffe6b8; }
+.gl-card { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; background: #2a100a99; box-shadow: inset 0 0 0 1px #b98a4566; } .gl-card svg { flex: none; width: 26px; height: 26px; fill: #ffd9a8; } .gl-card b { display: block; color: #ffd9a8; }

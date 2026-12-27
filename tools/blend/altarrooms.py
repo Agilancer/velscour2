@@ -336,17 +336,17 @@ def v_altar_effigy():
 @make
 def v_altar_swallowed():
     """He was told to kneel. He has gone on kneeling. It is not cruel, it chews nobody who stands still; he did not stand still."""
-    T = Thing('v_altar_swallowed', 118, **{**PROP, 'out': 1024}); g = T.g; at = joints(1.82, 1., 1., 1., .5, .10); dy = -.98; at.update(foreR=V3(-.275, 1.735, .10), handR=V3(-.215, 1.975, .22), foreL=V3(.44, 1.27, .22), handL=V3(.47, 1.09, .47)); at['head'] = at['head'] + [.015, -.005, -.045]; n0 = len(T.P); R = turn((-34, -10, 6)).T
+    T = Thing('v_altar_swallowed', 118, **{**PROP, 'out': 1024}); g = T.g; at = joints(1.82, 1., 1., 1., .5, .10); dy = -.88; at.update(foreR=V3(-.275, 1.735, .10), handR=V3(-.215, 1.975, .22), foreL=V3(.44, 1.27, .22), handL=V3(.47, 1.09, .47)); at['head'] = at['head'] + [.015, -.005, -.045]; n0 = len(T.P); R = turn((-34, -10, 6)).T
     q = man(T, at, .96, .95, .78, .92, tris=2300, stuff='pallor', head=dict(mouth=1., nose=1., eyes=1, gaunt=.9, ears=(1, 1), brow=1.1, jaw=1.05, up=.066, ahead=.004, R=R), hands={'R': dict(curl=.30, splay=.30, long=1.08), 'L': dict(curl=.55, splay=.22, long=1.05)}, feet=None, legs='', claws=.004, seed=8)
-    teeth(T, q.p, q.head[1], 1., gone_=.25, stuff='molar'); garb(T, at, 'russet', trunk=(.030, .034, .050), arms=(.078, .068, .066), folds=.014, tris=900, seed=5, rest=(.12, 1.), cell=.0085)
+    teeth(T, q.p, q.head[1], 1., gone_=.25, stuff='molar'); garb(T, at, 'russet', trunk=(.038, .042, .056), arms=(.086, .076, .076), folds=.016, tris=900, seed=5, rest=(.12, 1.), cell=.0085)
     for s in (-1, 1): T.spot(q.p(s * .031, .010, .075), .017, (.04, .02, .022), .9, .4); T.spot(q.p(s * .031, .0, .08), .010, (.26, .03, .03), .7, .3, q.p(s * .045, -.07, .06))
     T.spot(q.p(0, -.075, .075), .022, (.05, .014, .016), 1., .3); T.spot(at['handR'], .05, (.26, .05, .045), .6, .4, at['foreR']); T.spot(at['handL'], .06, (.24, .045, .04), .7, .4)
     for k_ in range(len(T.spots)): T.spots[k_][1] += dy; T.spots[k_][4] += dy
     still(T, n0, lambda V: V + [0, dy, 0], -.07); C = Clay(.018); A = np.linspace(0, TAU, 19); ring = lambda r, y, k=0.: [(math.sin(a) * r * (1 + .10 * math.sin(a * 3 + k)), y + .03 * math.sin(a * 4 + k), .06 + math.cos(a) * r * .86 * (1 + .08 * math.cos(a * 2))) for a in A]
-    C.path(ring(.42, .09), .115, .05, n=1); C.path(ring(.60, .02, 1.), .10, .06, n=1); mound(C, (.66, .07, .58), (0, -.02, .06), g, 8, .06)
+    C.path(ring(.37, .07), .085, .05, n=1); C.path(ring(.47, .01, 1.), .07, .05, n=1); mound(C, (.50, .05, .44), (0, -.02, .06), g, 7, .05)
     for a, y in ((.2, .30), (2.2, .42), (3.6, .46), (5.2, .30)): d = flat3(math.sin(a), 0, math.cos(a)); C.path([d * .42 + UP * .10, d * .33 + UP * (y * .6), d * .22 + UP * y], [.085, .055, .02], .05, n=2)      # it has him by the coat
-    v, f = skinned(T, C, 'gum', 1500, meaty(67, .012, .006, 3.4)); T.add((np.array([(math.sin(a) * .40, .045, .06 + math.cos(a) * .34) for a in A[:-1]] + [(0, .045, .06)]), np.array([(i, (i + 1) % 18, 18) for i in range(18)]), None), 'maw')
-    for i in range(10): a = TAU * i / 10 + .25; d = flat3(math.sin(a), 0, math.cos(a)); i in (3, 7) or tooth(T, d * [.40, 1, .35] + V3(0, .13, .06), UP * 1. - d * g.uniform(.35, .75), g.uniform(.15, .23), .095, .070, blunt=g.uniform(.1, .5), stuff='chapel' if i % 2 else 'molar', n=6)
+    v, f = skinned(T, C, 'gum', 1500, meaty(67, .012, .006, 3.4)); T.add((np.array([(math.sin(a) * .36, .045, .06 + math.cos(a) * .31) for a in A[:-1]] + [(0, .045, .06)]), np.array([(i, (i + 1) % 18, 18) for i in range(18)]), None), 'maw')
+    for i in range(10): a = TAU * i / 10 + .25; d = flat3(math.sin(a), 0, math.cos(a)); i in (3, 7) or tooth(T, d * [.36, 1, .31] + V3(0, .10, .06), UP * 1. - d * g.uniform(.35, .75), g.uniform(.15, .23), .095, .070, blunt=g.uniform(.1, .5), stuff='chapel' if i % 2 else 'molar', n=6)
     T.spot((0, .10, .36), .16, (.29, .02, .02), .85, .2, (.22, .04, .62)); T.spot((-.1, .2, .05), .30, (.20, .03, .03), .5, .4); return T
 
 

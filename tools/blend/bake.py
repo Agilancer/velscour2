@@ -8,7 +8,7 @@ import os, sys, math, ast
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [ROOT, os.path.join(ROOT, 'tools', 'meshy'), os.path.join(ROOT, 'tools', 'borrow')]
 from PIL import Image
-import intake as I, monsters
+import intake as I, monsters, far
 from monsters import FG, coat, raster, spread, look_up, EXT
 from tools.forge.sdf import noise_points
 from finish import levels
@@ -149,7 +149,7 @@ def body(name, d, r):
     cl = np.zeros(len(V))
     if r.get('skirt', 1): u = np.flatnonzero(~own); mp = np.full(len(V), -1); mp[u] = np.arange(len(u)); w = W[u]; cl[u] = I.skirt(V[u], bn, at, w, s, mp[F[(~own)[F].all(1)]], free[u])[0]; W[u] = W[u] * (1 - much[u])[:, None] + w * much[u][:, None]          # what hangs on bones of its own is nobody's skirt; nor is a chain that a book has hung on the skirt's own bones (sk3a, sk3b, sk3c)
     if cl.mean() < .012 and not W[own][:, [i for i, b in enumerate(bn) if b[:2] == 'sk']].any(): keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]
-    lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r, **({'burns': d['burns']} if 'burns' in d else {})}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = I.lods(V, F, (.42, .16)); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
+    lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r, **({'burns': d['burns']} if 'burns' in d else {})}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
     I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **more}, ao=ao, lods=L, regions_of={**{b: 'arm' + b[-1] for b in I.FINGERS}, **{b: 'arm' + k[-1] for b, k in more.items() if k[:-1] == 'hand'}}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
 
 
@@ -170,7 +170,7 @@ def creature(name, d, r):
         if q in 'LR' and b[:-1] in ('clav', 'arm', 'fore', 'hand', 'paw'): return 'arm' + q
         if q in 'LR' and b[:-1] in ('thigh', 'shin', 'hock', 'foot'): return 'leg' + q
         return 'head' if b[:3] in ('hea', 'jaw', 'ear') or b == 'neck2' else 'torso'
-    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = I.lods(V, F, (.42, .16)); h = float(r.get('height') or V[:, 1].max())
+    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F); h = float(r.get('height') or V[:, 1].max())
     I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 

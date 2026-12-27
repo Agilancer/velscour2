@@ -32,28 +32,7 @@ def v_stook():
     for q in T.P[m:]: j = T.P[q['like']]; q['V'] = (j['V'] - c0) @ R.T * .98 + [.40, .185, .72]; q['R'] = R
     f = c0 @ np.zeros((3, 3)) + (a - c0) @ R.T * .98 + [.40, .185, .72]; d = unit(R @ (a - b)); boot(T, f + d * .02 + [0, -.03, 0], (0, math.degrees(math.atan2(d[0], d[2])) , 0), leg=.02, tris=300); q = T.P[-2:]; o = f + d * .02 + [0, -.03, 0]; M = towards([0, -1, 0], d) @ turn((0, 40, 0)); base = turn((0, math.degrees(math.atan2(d[0], d[2])), 0))
     for z in q: z['V'] = (z['V'] - o) @ base @ M.T + f + d * .16; z['fine'] = None
-    T.spot(f + d * .02, .15, (.228, .017, .005), .85, .86); return T
-
-
-# ------------------------------------------------------------------------------------------------ who got up
-@make
-def hired_man():
-    """The farmer nailed his hired man's coat to a pole to frighten the crows. The hired man was still in it."""
-    T = Thing('hired_man', 31, body=1, sat=.95, light=1.05, blood=.55, height=2.02); g = T.g; at = T.at = joints(1.92, 1.0, 1.10, 1.04, .30, .03)
-    trunk = [lump((.175, .17, .125), g, (0, 1.05, 0)), lump((.16, .16, .12), g, (0, 1.22, .015)), lump((.215, .17, .135), g, (0, 1.42, .025)), lump((.16, .08, .10), g, (.10, 1.545, .025)), lump((.16, .08, .10), g, (-.10, 1.545, .025))]
-    m, f = meld(trunk, .022, 5, 900, lambda V, N: .012 * nz(V, 7, 3), lambda V, N: .008 * nz(V, 24, 4)); T.add(m, 'burlap', bone='*', fine=f); T.coil((0, 1.10, .0), (0, 1, .04), (.232, .178), 2.3, .016, bone='spine', n=16); T.rope([(.06, 1.10, .18), (.075, 1.0, .20), (.07, .86, .215), (.085, .74, .21)], .014, bone='spine')
-    # what is left of the crossbar still goes through both sleeves
-    T.beam((-.56, 1.575, -.115), (.50, 1.605, -.120), .075, .062, 'grey', 'chest', split=1.4, bow=.01, seg=.2); T.coil((.12, 1.575, -.07), (1, .2, 0), (.10, .10), 3, .013, bone='chest'); T.coil((-.13, 1.565, -.07), (1, -.2, 0), (.10, .10), 3, .013, bone='chest')
-    for q in 'LR':
-        P, R, sh = limb(at, 'arm' + q, 'fore' + q, .088, .070, g, .08, folds=.10); T.add(tube(P, R, 10, shape=sh), 'dark', bone='arm' + q); P, R, sh = limb(at, 'fore' + q, 'hand' + q, .076, .088, g, -.10 if q == 'L' else .0, folds=.12); T.add(tube(P, R, 10, shape=sh), 'dark', bone='fore' + q); d = unit(at['hand' + q] - at['fore' + q]); h = at['hand' + q]; T.coil(h - d * .055, d, .052, 3, .010, bone='fore' + q); T.straw(h - d * .02, d, 34, .24, .0085, bone='hand' + q, open_=.42, droop=.3, r=.022); T.straw(at['fore' + q], d + [0, -1, 0], 7, .13, .008, bone='fore' + q, open_=.6)
-    twigs(T, at, 'L', .013, 4, .24, .55); h = at['handR']; d = unit(at['handR'] - at['foreR']); T.add(lump((.045, .05, .045), g, h + d * .05, .15), 'burlap', bone='handR'); sickle(T, h + d * .075, (0.05, .10, 1), (-.4, 1, 0), .50, w=.062)
-    frock(T, at, [(m[0], m[1])], 'dark', 5, front=(.24, .12, .20), long=.66, flare=1.75, torn=.45, wind=((.5, 0, -.6), 4), tris=2800, lining='brown')
-    # a leg in half a pair of trousers; the other is the stake he stood on
-    P, R, sh = limb(at, 'thighR', 'shinR', .108, .088, g, .05); T.add(tube(P, R, 11, shape=sh), 'blue', bone='thighR'); P, R, sh = limb(at, 'shinR', 'footR', .092, .075, g, -.02); T.add(tube(P, R, 11, shape=sh), 'blue', bone='shinR'); T.coil(at['shinR'] + [0, -.10, 0], (0, 1, 0), .088, 2, .010, bone='shinR'); b = at['footR']; bt, bf = meld([lump((.066, .085, .076), g, b + [0, .01, 0]), lump((.064, .050, .145), g, b + [0, -.048, .085], .08), lump((.062, .046, .070), g, b + [0, -.045, .19], .08)], .013, 3, 420, None, lambda V, N: .003 * nz(V, 40, 6)); T.add(bt, 'boots', bone='footR', fine=bf); T.straw(b + [0, .07, 0], (0, 1, 0), 16, .16, .008, bone='shinR', open_=.7, droop=.6, r=.04)
-    P, R, sh = limb(at, 'thighL', 'shinL', .105, .080, g, -.12); T.add(tube(P, R, 11, shape=sh), 'blue', bone='thighL'); T.straw(at['shinL'] + [0, .07, .01], (0, -1, .15), 40, .30, .009, bone='shinL', open_=.38, droop=.25, r=.04); T.coil(at['shinL'] + [0, .08, .0], (0, 1, 0), .076, 3, .012, bone='thighL'); p0 = at['shinL'] + np.array([0, .10, 0]); p1 = at['footL'] + np.array([.02, -.095, .0]); pm = p0 * .24 + p1 * .76; T.beam(p0, pm, .070, .062, 'grey', 'shinL', taper=.74, split=.4, seg=.12, up=[0, 0, 1]); T.beam(pm * 1.04 - p1 * .04, p1, .054, .048, 'grey', 'footL', taper=.80, split=.3, seg=.12, up=[0, 0, 1])
-    # the head
-    T.straw(at['neck'] + [0, .03, .02], (0, 1, .1), 44, .19, .008, bone='neck', open_=.85, droop=.7, r=.04); c = at['head'] + [0, .085, .025]; sackhead(T, c, .122, 1.18, seed=4, eyes=((.047, .020), (-.044, .034)), ear=False, mouth=(-.052, .10, .014)); hat(T, c + [0, .115, -.015], .27, .118, .15, .055, 'black', tilt=(-14, 0, 9), seed=3, torn=.5); scarf(T, at, 'red', r=.095, w=.030, tail=.42, side=-1); P = at['chest'] + np.array([0, 0, .15]); T.straw(P + [.02, .06, -.01], (.2, -.2, 1), 24, .17, .008, bone='chest', open_=.6, droop=.6, r=.05); T.straw(P + [-.03, -.16, -.03], (-.2, -.3, 1), 20, .16, .008, bone='spine', open_=.6, droop=.7, r=.05)
-    return T
+    T.spot(f + d * .02 - [0, .05, 0], .075, (.228, .017, .005), .85, .86); flare(T, f - d * .05, d, .165, 46, .30, .62, .021); flare(T, f - d * .02, d, .11, 26, .24, .35, .019); return T      # it is a bundle of stalks, not a log: the end frays
 
 
 # ------------------------------------------------------------------------------------------------ what was built out of it
@@ -726,10 +705,10 @@ def v_steward():
 @make
 def v_bales():
     """Two bales. The upper one has been moved, and something has made itself a bed in the hole."""
-    T = Thing('v_bales', 74, sat=.92, light=1.10, blood=.04, keeps=(.6, .36)); a, b = bale(T, (0, 0, 0), (0, 6, 0), fuzz=26); T.again(a, b, (.14, .545, -.06), (0, 31, 2), .93); heads(T, [((g_, .04, .36), (g_ * 2, .5, 1), 1, .4) for g_ in np.linspace(-.4, .4, 7)], .16); return T
+    T = Thing('v_bales', 74, sat=.92, light=1.10, blood=.04, keeps=(.6, .36)); a, b = bale(T, (0, 0, 0), (0, 6, 0), fuzz=26); T.again(a, b, (.14, .545, -.06), (0, 31, 2), .93); return T
 
 
-# ------------------------------------------------------------------------------------------------ what the harvesters throw (game/crowfield.js)
+# ------------------------------------------------------------------------------------------------ what the harvesters throw (src/lands/crowfield/deeds.js)
 @make
 def v_hayfork():
     """The tines point up, a hand's breadth below them is the middle: so it can fly and stick."""

@@ -11,12 +11,12 @@ export const WORLD = {
   tGrid: { value: null }, tLights: { value: null }, uGrid: { value: new THREE.Vector4(0, 0, 32, 2) },      // corner x, z; cells; cell size
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
-  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) },
+  tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) }, uBloodK: { value: 1 }, uLift: { value: new THREE.Color(0, 0, 0) },
   uRim: { value: new THREE.Color(.13, .15, .20) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
 };
 
 const COMMON = /* glsl */`
-uniform highp sampler2D tGrid, tLights; uniform sampler2D tGore, tNoise; uniform vec4 uGrid, uGore; uniform float uTime, uFade, uWet; uniform vec3 uHero, uEye, uBloodCol, uRim;
+uniform highp sampler2D tGrid, tLights; uniform sampler2D tGore, tNoise; uniform vec4 uGrid, uGore; uniform float uTime, uFade, uWet, uBloodK; uniform vec3 uHero, uEye, uBloodCol, uRim, uLift;
 varying vec3 vW; varying vec3 vWN;
 float n1(vec2 p) { return texture2D(tNoise, p).r; }
 float bayer(vec2 p) { ivec2 q = ivec2(p) & 3; int i = q.x + q.y * 4; const float b[16] = float[16](0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.); return (b[i] + .5) / 16.; }
@@ -49,6 +49,9 @@ const FRAG_MAP = /* glsl */`
 float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1., gSlime = 0., gEye = 0., gBone = 0., gDome = 0.; vec2 gGoreN = vec2(0.); vec3 gWobble = vec3(0.);
 #ifdef USE_FADE
 { vec3 toE = uEye - uHero; float L = length(toE); vec3 u = toE / L, q = vW - uHero - vec3(0., 1., 0.); float t = dot(q, u); 
+  #ifdef USE_ROOF
+    if (vRoof > .02 && vP.y > ROOF_FROM && vRoof * uFade * .97 > bayer(gl_FragCoord.xy)) discard;      // a roof goes as one piece: nobody looks for himself through a hole that wanders
+  #endif
   if (t > .9 && vW.y > .55) { float d = length(q - u * t), k = smoothstep(2.6, 1.5, d) * smoothstep(.9, 2.2, t) * uFade * smoothstep(.5, 1.3, vW.y); if (k * .9 > bayer(gl_FragCoord.xy)) discard; } }
 #endif
 #ifdef USE_GORE
@@ -137,7 +140,14 @@ const FRAG_OUT = /* glsl */`
 #endif
 #ifdef USE_GORE
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)), rip = n1(vW.xz * 2.3 + vW.y) * .6 + n1(vW.xz * 7.7) * .4;                 // blood shines in edges and beads, never as a white sheet
-    vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(2.2, 9., l) * smoothstep(.62, .76, rip) * .55; vec3 sky = reflectedLight.indirectSpecular; float sl = max(sky.r, max(sky.g, sky.b)); vec3 still = vec3(.115, .0125, .0100) * min(1., sl * 1.6) + vec3(.52, .36, .33) * smoothstep(.10, .55, sl) * smoothstep(.66, .80, rip) * .30; outgoingLight += (keep - sp + still - sky) * gGore + vec3(.050, .0016, .0012) * gGore; }                 // and stays red whatever colour the lamps are
+    vec3 keep = min(sp, vec3(.16, .030, .026)) + vec3(.95, .62, .56) * smoothstep(2.2, 9., l) * smoothstep(.62, .76, rip) * .55; vec3 sky = reflectedLight.indirectSpecular; float sl = max(sky.r, max(sky.g, sky.b)); vec3 still = vec3(.115, .0125, .0100) * min(1., sl * 1.6) + vec3(.52, .36, .33) * smoothstep(.10, .55, sl) * smoothstep(.66, .80, rip) * .30; outgoingLight += (keep - sp + still - sky) * gGore + vec3(.050, .0016, .0012) * gGore;
+    #ifndef USE_WOUNDS
+      outgoingLight *= mix(1., uBloodK, gGore);      // on pale ground it is as dark as it is, not as bright as it has to be on black stone (a mood says so: blood, bloodK)
+    #endif
+  }                 // and stays red whatever colour the lamps are
+  #ifndef GROUND
+    if (uBloodK < 1.) { float red = smoothstep(4., 8., diffuseColor.r / max(.003, max(diffuseColor.g, diffuseColor.b))) * smoothstep(.015, .05, diffuseColor.r) * (1. - gGore); outgoingLight = max(outgoingLight - (reflectedLight.indirectSpecular + reflectedLight.directSpecular * .6) * red, 0.) * mix(vec3(1.), vec3(1.25, .55, .40), red); }      // blood painted on a thing: under a blue sky it turned violet
+  #endif
 #endif
 #ifdef USE_WOUNDS
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp * vec3(1., .42, .38), vec3(.26, .075, .062)) + vec3(.85, .58, .52) * smoothstep(1.8, 9., l) * .55; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
@@ -146,6 +156,7 @@ const FRAG_OUT = /* glsl */`
     #ifdef OPEN
       if (!gl_FrontFacing) { fr = 0.; outgoingLight = max(outgoingLight - reflectedLight.indirectSpecular - reflectedLight.directSpecular, 0.) * .8; }      // the inside of a rag has no shine of its own
     #endif
+    outgoingLight += uLift * (.62 + .38 * vWN.y) * (1. - gWet * .5);      // a black coat is never quite black where there is a sky (a mood says so: lift)
     outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * smoothstep(-.1, .8, vWN.y));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif
@@ -157,7 +168,7 @@ export function surface(mat, opts = {}) {
   if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) } });
   if (o.uniforms) Object.assign(own, o.uniforms);
   if (o.slime) own.uSkull = { value: o.slime.isVector3 ? o.slime : new THREE.Vector3(.004, o.slime, .012) };
-  const D = mat.defines = { ...(mat.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
+  const D = mat.defines = { ...(mat.defines || {}), ...(o.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
   mat.userData.u = own; mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, WORLD, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>

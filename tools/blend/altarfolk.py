@@ -50,7 +50,7 @@ def robe(T, at, stuff, trunk, arms, seed=1, long=.80, flare=1.5, torn=.35, front
 @make
 def tooth_pilgrim():
     """He came to be healed of his back. It has been opened for him."""
-    T = Thing('tooth_pilgrim', 301, body=1, sat=.52, light=1.16, blood=.14, height=2.02); g = T.g; at = T.at = joints(1.84, .96, 1.10, .96, .62, .20, .95, .05); k = at['neck'][1] / 1.56; ch = at['chest']; mid = (at['armL'] + at['armR']) / 2; c0 = mid + V3(0, .010, -.120); c1 = mid + V3(0, -.030, .120)
+    T = Thing('tooth_pilgrim', 301, body=1, sat=.80, hue=((1.02, .98, .97), .12), cloud=.10, grit=.8, look='own', light=1.16, blood=.14, height=2.02); g = T.g; at = T.at = joints(1.84, .96, 1.10, .96, .62, .20, .95, .05); k = at['neck'][1] / 1.56; ch = at['chest']; mid = (at['armL'] + at['armR']) / 2; c0 = mid + V3(0, .010, -.120); c1 = mid + V3(0, -.030, .120)
     limbs(T, trapa=('chest', c0, c0 + V3(0, .5, -.25)), trapb=('chest', c1, c1 + V3(0, -.35, .2)))
     q = man(T, at, .98, .95, .82, .86, hump=.35, tris=3300, stuff='ochre', head=dict(mouth=.8, nose=.9, eyes=0, gaunt=1, ears=(1, 0), brow=1.15, jaw=1.05, up=.055, ahead=.03), hands=dict(curl=.42, splay=.16, claw=.3, long=1.18), feet=None, claws=.022, seed=4)
     v, f = robe(T, at, 'mustard', (.034, .034, .052), (.076, .072, .100), 5, tris=(1900, 1900), long=.80, flare=2.15, torn=.45, front=(.02, .02, .10))
@@ -92,7 +92,7 @@ def stomach(T, o, d, bone, k=1., seed=3, tris=2100):
 @make
 def gut_thurifer():
     """He carried the censer. It has been given a stomach, and now it carries him."""
-    T = Thing('gut_thurifer', 302, body=1, sat=.56, light=1.10, blood=.16, height=1.86); g = T.g; at = T.at = joints(1.80, .94, 1.06, .98, .62, .06, 1., .02); k = at['neck'][1] / 1.56
+    T = Thing('gut_thurifer', 302, body=1, sat=.80, hue=((1.02, .98, .97), .12), cloud=.10, grit=.8, look='own', light=1.10, blood=.16, height=1.86); g = T.g; at = T.at = joints(1.80, .94, 1.06, .98, .62, .06, 1., .02); k = at['neck'][1] / 1.56
     q = man(T, at, .95, .92, .62, 1.02, tris=2900, stuff='ochre', head=dict(mouth=1., nose=1.1, eyes=1, gaunt=1, ears=(1, 1), brow=.8, jaw=1.1, long=1.06, up=.058, ahead=.026), hands=dict(curl=.80, splay=.04, claw=.2), feet=dict(toes=1.), claws=.008, seed=11); livid(T, at, k, (.235, .165, .150), .6); teeth(T, q.p, q.head[1], 1., gone_=.4, stuff='molar'); fringe(T, q.p, q.head[1], seed=4); beard(T, q.p, q.head[1], l=.13, jaw=1.1, mouth=1., seed=5)
     v, f = robe(T, at, 'russet', (.022, .022, .030), (.064, .058, .066), 12, tris=(1100, 1300), long=.66, flare=1.75, torn=.55, front=(.02, .02, .06), bell=.0, rest=.90)
     a, b = garb(T, at, 'linen', trunk=(.048, .050, .078), arms=(.092, .100, .125), folds=.015, tris=1300, seed=14, hollow=.09, rest=(.30, 1.), cell=.0072); frock(T, at, [bare(T, a, b)], 'linen', 15, front=(.02, .02, .02), off=.030, long=.36, flare=2.6, torn=.30, tris=1200, nu=34, folds=10, lining='weeds')
@@ -114,7 +114,7 @@ def coif(T, p, k=1., stuff='linen', seed=1, tris=520, low=-.085, open_=(.058, .0
 @make
 def font_belly():
     """They needed a font down here. He had the belly for it."""
-    T = Thing('font_belly', 303, body=1, sat=.56, light=1.04, blood=.16, height=2.05); g = T.g; at = T.at = joints(1.98, 1.42, 1.04, .82, .55, -.05, .72, .06); k = at['neck'][1] / 1.56
+    T = Thing('font_belly', 303, body=1, sat=.80, hue=((1.02, .98, .97), .12), cloud=.10, grit=.8, look='own', light=1.04, blood=.16, height=2.05); g = T.g; at = T.at = joints(1.98, 1.42, 1.04, .82, .55, -.05, .72, .06); k = at['neck'][1] / 1.56
     q = man(T, at, 1.42, 1.50, .0, 1.95, belly=1.0, breast=.12, tris=4300, stuff='ochre', neck=1.5, head=dict(mouth=.55, nose=1.2, eyes=.6, gaunt=0, ears=(1, 1), brow=.9, jaw=1.0, crown=.92, up=.050, ahead=.030, k=k * 1.10), hands=dict(curl=.25, splay=.16, thick=1.35, long=.95), feet=dict(toes=1.), claws=.006, seed=21, limb_=1.22, extra=lambda C, q: (C.on('head'), [C.egg(at['head'] + V3(s * .050, -.030, .030) * k, np.array([.036, .050, .046]) * k, None, .03) for s in (-1, 1)], C.egg(at['head'] + V3(0, -.075, .035) * k, np.array([.070, .038, .056]) * k, None, .03)))
     livid(T, at, k * 1.1, (.225, .175, .150), .6); teeth(T, q.p, q.head[1], .55, stuff='molar', gone_=.3); coif(T, q.p, q.head[1], seed=3, out=.014, low=-.10, crown=.94); T.spot(q.p(0, -.080, .085), .045, (.285, .270, .070), .8, .3, q.p(0, -.17, .07))
     c = at['spine'] + V3(0, -.035, .435); R = turn((9, 0, 0)); L = lambda x, y, z: c + R @ V3(x, y, z); limbs(T, bowl=('spine', c - V3(0, .02, .22), c + V3(0, -.05, .25)), bile=('bowl', c, c + V3(0, 0, .30)))
@@ -162,7 +162,7 @@ def flute(T, P, R, stuff='oldbone', bone=None, n=9, deep=.09, wall=.007, W=None)
 @make
 def shut_cantor():
     """They sewed his mouth up. The psalm found another way out."""
-    T = Thing('shut_cantor', 304, body=1, sat=.50, light=1.06, blood=.13, height=1.96); g = T.g; at = T.at = joints(1.90, .92, 1.05, 1.0, .64, .10, 1.10, .04); k = at['neck'][1] / 1.56
+    T = Thing('shut_cantor', 304, body=1, sat=.80, hue=((1.02, .98, .97), .12), cloud=.10, grit=.8, look='own', light=1.06, blood=.13, height=1.96); g = T.g; at = T.at = joints(1.90, .92, 1.05, 1.0, .64, .10, 1.10, .04); k = at['neck'][1] / 1.56
     q = man(T, at, .95, .95, .95, .80, tris=2500, stuff='ochre', head=dict(mouth=0, nose=.75, eyes=1, gaunt=1, ears=(1, 1), brow=1.2, jaw=.92, long=1.12, up=.062, ahead=.030), hands=dict(curl=.22, splay=.05, long=1.25, claw=.1), feet=None, claws=.006, seed=31); p, hk = q.p, q.head[1]; livid(T, at, k, (.150, .128, .115), .6)
     i0 = len(T.P); v, f = robe(T, at, 'sable', (.030, .030, .044), (.072, .066, .098), 32, tris=(1500, 1700), long=.86, flare=1.95, torn=.32, front=(.02, .02, .05), bell=.10, folds=10)
     [shoe(T, at, s, 'boots', tall=.10, r=.048, tris=360, seed=i + 3) for i, s in enumerate('LR')]; bv, bf = bare(T, v, f, i0); ask = on(bv, bf); skin = on(q.V, q.F)
@@ -210,7 +210,7 @@ def lodged(T, i0, s0, to, off, yaw=0., about=(0, 0, 0), roll=0.):
 @make
 def stitched_deacon():
     """There was one dalmatic left, and three deacons."""
-    T = Thing('stitched_deacon', 305, body=1, sat=.52, light=1.10, blood=.16, height=3.32); g = T.g; J, GO, CO, FA = {}, {}, {}, {}
+    T = Thing('stitched_deacon', 305, body=1, sat=.80, hue=((1.02, .98, .97), .12), cloud=.10, grit=.8, look='own', light=1.10, blood=.16, height=3.32); g = T.g; J, GO, CO, FA = {}, {}, {}, {}
     # 1 stands on top, 3 carries. (how tall he was, his width, his arms, how they hang, where his hips are now, how far to one side, which way he looks)
     for n, (h, w, arm, drop, y, x, z, yaw, head, hd) in {1: (2.02, 1.02, 1.42, .72, 2.10, -.020, .02, -5, (0, .12, .05), dict(mouth=.15, nose=1.25, eyes=1, gaunt=1, ears=(1, 1), brow=1.1, jaw=1.0, long=1.10)), 2: (2.16, 1.16, 1.18, .80, 1.46, .035, .0, 13, (.035, .030, .205), dict(mouth=1., nose=.8, eyes=.6, gaunt=1, ears=(1, 0), brow=.9, jaw=1.15, long=1.02)), 3: (2.34, 1.34, .98, .86, .78, -.015, -.01, -9, (-.03, .020, .215), dict(mouth=.35, nose=1., eyes=0, gaunt=0, ears=(1, 1), brow=1.2, jaw=1.1))}.items():
         i0, s0 = len(T.P), len(T.spots); a = joints(h, w, arm, 1., drop, .05, .9, .02); k = a['neck'][1] / 1.56; a['head'] = a['neck'] + V3(*head) * k; J0 = {b: v.copy() for b, v in a.items()}; R = turn({1: (12, 0, 0), 2: (-8, 9, 7), 3: (-14, -6, -8)}[n]).T

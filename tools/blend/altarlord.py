@@ -45,7 +45,7 @@ def rind(T, c, r, a0, a1, wide, stuff, bone, ahead=(0, 0, 1), n=8, m=4, th=.10):
 @make
 def meat_altar():
     """The stone was here first. Somebody laid a hand on it, and it was warm."""
-    T = Thing('meat_altar', 666, body=1, sat=.62, light=1.12, grit=.6, blood=.14, height=6.9, scale=1.7, sheet=2048, glow=((.30, .60, 1.), .34, 1.15)); g = T.g; at, kin, tips = {}, {}, {}
+    T = Thing('meat_altar', 666, body=1, sat=.80, hue=((1.02, .98, .97), .12), cloud=.08, look='own', light=1.12, grit=.6, blood=.14, height=6.9, scale=1.7, sheet=2048, glow=((.30, .60, 1.), .34, 1.15)); g = T.g; at, kin, tips = {}, {}, {}
     def bone(n, k, p, tip=None): at[n] = V3(*p); kin[n] = k; tips.update({n: V3(*tip)} if tip is not None else {})
     bone('hips', None, (0, .40, -.40)); bone('slab', 'hips', (0, 1.62, -1.00), (0, 1.62, 1.2)); TG = [(0, 1.30, -.55), (0, 1.34, .25), (0, 1.34, .95), (0, 1.10, 1.50), (0, .66, 1.86), (0, .30, 2.24)]
     for i, p in enumerate(TG): bone(f'tong{i}', 'hips' if not i else f'tong{i - 1}', p, (0, .12, 2.75) if i == 5 else None)

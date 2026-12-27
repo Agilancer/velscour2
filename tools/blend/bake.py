@@ -34,8 +34,8 @@ import stuffs_altar; stuffs_altar.lay(STUFF, CLOTH, P2)
 _pic = {}
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
-    n = lambda f, st, sd, kind=0, o=3: noise_points(np.ascontiguousarray(p * np.array(st, float)), kind, float(f), float(sd), o); side = (1 - np.abs(nn[:, 1:2] / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)))[:, 0]
-    a = n(6.5, (1, .20, 1), 3) * 1.5 * (.4 + .6 * side); b = n(13, (1, .55, 1), 5) * 1.1; e = np.abs(n(9, (1, .75, 1), 8)) * 2.; f = np.clip(e, 0, .5) * 2 - .75; h = np.clip(a * .75 + b * .55 + f * .42, -1.2, 1.2) * k; big = n(2.6, (1, 1, 1), 11) * 1.6
+    k, wide = k if isinstance(k, tuple) else (k, 1.); n = lambda f, st, sd, kind=0, o=3: noise_points(np.ascontiguousarray(p * np.array(st, float)), kind, float(f), float(sd), o); side = (1 - np.abs(nn[:, 1:2] / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9)))[:, 0]
+    a = n(6.5, (1, .20, 1), 3) * 1.5 * (.4 + .6 * side); b = n(13, (1, .55, 1), 5) * 1.1; e = np.abs(n(9, (1, .75, 1), 8)) * 2.; f = np.clip(e, 0, .5) * 2 - .75; h = np.clip(a * .75 + b * .55 + f * .42, -1.2, 1.2) * k; big = n(2.6, (1, 1, 1), 11) * 1.6 * wide
     m = np.exp(h * .50 + np.clip(big, -.8, .8) * .26); pale = np.clip(h * .55 + big * .5 - .12, 0, .55); return m, pale
 def pic(p):
     if p not in _pic: _pic[p] = np.asarray(Image.open(p).convert('RGB').resize((768, 768), Image.LANCZOS)).astype(np.float32) / 255

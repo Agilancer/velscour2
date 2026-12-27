@@ -5,7 +5,7 @@ from folk import joints
 from wear import garb
 BOOK = {}
 def make(f): BOOK[f.__name__] = worded(lambda: outward(f())); return f
-PROP = dict(sat=.62, light=1.12, grit=.55, blood=.10, S=1024, out=512, two=0, keeps=(.42, .18)); GREAT = {**PROP, 'out': 1024, 'keeps': (.40, .16)}
+PROP = dict(sat=.80, hue=((1.02, .99, .96), .10), light=1.12, grit=.55, cloud=.10, look='own', blood=.10, S=1024, out=512, two=0, keeps=(.42, .18)); GREAT = {**PROP, 'out': 1024, 'keeps': (.40, .16)}
 flat3 = lambda x, y, z: np.array([x, y, z], float)
 
 

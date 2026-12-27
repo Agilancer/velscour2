@@ -7,7 +7,7 @@ from flesh import *
 from wear import *
 BOOK = {}
 def make(f): BOOK[f.__name__] = worded(f); return f
-MEATISH = dict(body=1, sat=.46, light=1.20, blood=.22, hue=((1.02, 1., .84), .30), land=('dust', .03))
+MEATISH = dict(body=1, sat=.80, light=1.20, blood=.22, cloud=.08, grit=.8, look='own', hue=((1.02, .98, .97), .12), land=('dust', .03))
 OCHRE, LIVID, SOOT = (.255, .205, .150), (.115, .082, .098), (.060, .050, .046)
 def kins(kin):
     """Clay shares a point only between bones that are neighbours: tell it who is."""
@@ -140,7 +140,7 @@ def hand_of_hands():
 @make
 def veil_of_skin():
     """Somebody was taken out of this, carefully, through the back, and nobody has told it. It still keeps the shape of a day when it was full; it has tried others since."""
-    T = Thing('veil_of_skin', 251, height=1.60, scale=1.0, **{**MEATISH, 'sat': .50, 'light': 1.24, 'blood': .16}); g = T.g
+    T = Thing('veil_of_skin', 251, height=1.60, scale=1.0, **{**MEATISH, 'light': 1.24, 'blood': .16}); g = T.g
     LINE = [(0, 1.335, .330), (0, 1.300, .060), (0, 1.120, -.250), (0, .820, -.480), (0, .500, -.680), (0, .200, -.980)]; ROW = np.array([0, .19, .41, .62, .82, 1.0]); MID = ['chest', 'loin', 'hips', 'tail', 'hem']
     Q = np.array(LINE, float); fine_ = np.array(spline(LINE, 12)); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(fine_, axis=0), axis=1))]; L /= L[-1]; mid = lambda v: np.array([np.interp(v, L, fine_[:, i]) for i in range(3)]).T
     ROW = np.array([L[12 * i] for i in range(6)])

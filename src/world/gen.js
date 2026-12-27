@@ -5,6 +5,7 @@
 // end in a low broken parapet over the drop. Nothing ever hides the fight.
 import { rng, clamp, noise2, sstep } from '../core/math.js';
 import { KITS } from './kits.js';
+import { BRITTLE, LITTER } from '../data/brittle.js';
 // A kit with `open` and `within` is both: country as far as that share of the way, and from there on rooms inside a hill (kit.mouth stands where one becomes the other).
 // A kit with `open` is country, not a building: no walls and no drop, but ground that runs on into the dark and whatever grows there (kit.open.back tall, .front low, .deep further out).
 
@@ -34,6 +35,25 @@ function lane(nav, bare, from, o) {
   const { w, g } = nav, D = new Float32Array(g.length).fill(1e9), was = new Int32Array(g.length).fill(-1), B = [[from], []]; D[from] = 0; let end = -1, turn = 0; const inside = (i) => { const x = (i % w + .5) * CELL / U, z = (Math.floor(i / w) + .5) * CELL / U; return Math.abs(x - o.x - o.w / 2) < o.w * .28 && Math.abs(z - o.y - o.h / 2) < o.h * .28 && g[i]; };
   while (B[turn].length && end < 0) { const L = B[turn]; B[1 - turn] ||= []; for (let a = 0; a < L.length && end < 0; a++) { const i = L[a]; if (inside(i)) { end = i; break; } for (const k of [1, -1, w, -w]) { const j = i + k; if (!bare[j]) continue; const d = D[i] + (g[j] ? 0 : 1); if (d < D[j]) { D[j] = d; was[j] = i; (d > D[i] ? B[1 - turn] : L).push(j); } } } L.length = 0; turn = 1 - turn; }
   const P = []; for (let i = end; i >= 0; i = was[i]) P.push([(i % w + .5) * CELL, (Math.floor(i / w) + .5) * CELL]); return P;
+}
+
+/** What lies about and breaks (data/brittle.js): ten to twenty-five things to a room with what stands there anyway. Along the walls and in the corners, behind pillars and beside the roads; two or three below
+    and one on top, jars in a row, a barrel on its side. The middle of a room and the way through it stay free. */
+export function strew(A, list, { rooms, posts, props, taken, at, W, H, line, open, inside, start }, r) {
+  const DIR = [[-1, 0], [0, -1], [1, 0], [0, 1]], K9 = (m) => BRITTLE[m], small = list.filter(([m]) => K9(m)[2] < .62), tops = ['t_clay_jar', 't_urn', 't_candle_floor', 't_book_heap', 't_crate', 't_skull_candles'].filter((m) => list.some((q) => q[0] === m)), one = (L = list) => r.weighted(L, (q) => q[1])[0], sx = (start.x + start.w / 2) * U, sz = (start.y + start.h / 2) * U;
+  const fits = (x, z, rad, T) => { const i = Math.floor(x / U), j = Math.floor(z / U), t = at(i, j); if (t < 0 || t === 1001 || (T !== undefined && t !== T)) return false; const fx = x - i * U, fz = z - j * U; for (const [d, gap, e] of [[0, fx, 0], [1, fz, 0], [2, U - fx, 1], [3, U - fz, 1]]) { const [a, b] = DIR[d]; if (at(i + a, j + b) < 0 && gap < rad * .8 + (open && !inside(i, j) ? .75 : e ? .62 : .24)) return false; } if (Math.hypot(x - sx, z - sz) < 3.2) return false; for (const p of posts) if (Math.hypot(p.x - x, p.z - z) < rad + .42) return false; for (const t2 of taken) if (Math.hypot(t2[0] - x, t2[1] - z) < t2[2] * .86 + rad * .92) return false; return true; };
+  const put = (m, x, z, o = {}, T) => { const [, , rad, h, k] = K9(m), s = r.range(.92, 1.08), low = o.lie; if (!fits(x, z, rad * s * (low ? 1.15 : 1), T)) return null; const p = A.put(m, x, z, { r: rad * s, s, solid: Math.min(.95, rad * s * .72), force: true, ...(low ? { rz: Math.PI / 2, y: rad * s * .92, solid: .3 } : {}), ...o }); if (p && k.top && !low && r.chance(.42)) { const n = r.pick(tops.length ? tops : ['t_clay_jar']); if (K9(n)[2] <= rad * 1.12) { const q = A.put(n, x + r.range(-.07, .07), z + r.range(-.07, .07), { r: 0, solid: 0, s: r.range(.84, .98), y: h * s - .015, force: true }); q.on = p; } } return p; };
+  /** A heap: one, and round it on the side away from the wall what still fits. */
+  const heap = (x, z, n, T, L) => { const m = one(L), a = put(m, x, z, m === 't_barrel' && r.chance(.22) ? { lie: true } : {}, T); if (!a) return 0; let k = a && props[props.length - 1].on === a ? 2 : 1; for (let t = 0; t < n * 4 && k < n; t++) { const m2 = one(small.length ? small : list), d = K9(m)[2] + K9(m2)[2] + r.range(-.02, .16), w = r.range(0, 6.283), was = props.length; if (put(m2, x + Math.cos(w) * d, z + Math.sin(w) * d, {}, T)) k += props.length - was; } return k; };
+  const E = []; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (at(i, j) >= 0 && at(i, j) !== 1001) for (let d = 0; d < 4; d++) { const [a, b] = DIR[d]; if (at(i + a, j + b) < 0) E.push([i, j, d, at(i, j)]); } const along = ([i, j, d], off, t) => { const [a, b] = DIR[d]; return [(i + .5 + a * .5) * U - a * off + (a ? 0 : t), (j + .5 + b * .5) * U - b * off + (b ? 0 : t)]; };
+  for (const o of rooms) {
+    const mine = E.filter((e) => e[3] === o.id), have = props.filter((p) => K9(p.m) && !p.shrine && at(Math.floor(p.x / U), Math.floor(p.z / U)) === o.id).length, boss = o.role === 'boss', want = Math.round((boss ? 12 : o.role === 'start' ? 11 : r.int(13, 20)) + Math.min(5, o.w * o.h * .12)); let n = have; const need = Math.max(want, have + 5), stop = Math.min(27, need); r.shuffle(mine);
+    for (let t = 0, e = 0; t < 46 && n < stop && mine.length; t++) { const w = mine[e++ % mine.length], back = w[2] < 2, kind = r(), off = (open && !inside(w[0], w[1]) ? 1.15 : back ? .62 : 1.0);
+      if (kind < .20) { const m = r.pick(['t_clay_jar', 't_urn', 't_clay_jar', 't_candle_floor'].filter((q) => list.some((l) => l[0] === q))) || 't_clay_jar', c = r.int(3, 5), g = K9(m)[2] * 2 + .08, t0 = r.range(-1.6, 1.6 - g * (c - 1)); for (let q = 0; q < c; q++) { const [x, z] = along(w, off + K9(m)[2] * .3 + r.range(-.05, .07), t0 + q * g); if (put(m, x, z, {}, o.id)) n++; } }      // in a row, as somebody set them down
+      else { const corner = kind < .45 ? mine.find((q) => q[0] === w[0] && q[1] === w[1] && q[2] !== w[2] && (q[2] + w[2]) % 2 === 1) : null, m = r.range(0, .5), [x, z] = corner ? along(w, off + .35 + m, (DIR[corner[2]][0] + DIR[corner[2]][1]) * (U / 2 - (corner[2] < 2 ? .95 : 1.35) - r.range(0, .3))) : along(w, off + .25 + m, r.range(-1.7, 1.7)); n += heap(x, z, r.int(2, 5), o.id); } }
+    for (const p of props.filter((q) => q.solid > .5 && !q.breakable && /column|statue|altar|menhir|tree|oak|shrine/.test(q.m) && at(Math.floor(q.x / U), Math.floor(q.z / U)) === o.id)) { if (n >= stop + 3 || !r.chance(.35)) continue; const a = r.range(-1.2, 2.8), d = p.solid + .55; n += heap(p.x + Math.cos(a) * d, p.z + Math.sin(a) * d, r.int(1, 3), o.id, small); }                                              // behind a pillar
+  }
+  for (const e of r.shuffle(E.filter((q) => q[3] >= 1000)).slice(0, 26)) if (r.chance(.5)) { const [x, z] = along(e, open && !inside(e[0], e[1]) ? 1.3 : e[2] < 2 ? .85 : 1.2, r.range(-1.6, 1.6)); heap(x, z, r.int(1, 3), undefined, small); }                                   // beside the roads
 }
 
 export function generate(area, seed = 1, kitName) {
@@ -90,22 +110,23 @@ export function generate(area, seed = 1, kitName) {
   }
   // torches on the tall walls, light through the windows
   for (const w of walls) { const fx = w.d === 0 ? 1 : 0, fz = 1 - fx; if (w.glow) lights.push({ x: w.x + fx * 1.4, y: 2.6, z: w.z + fz * 1.4, ...w.glow }); else if (w.cut > 8 && (w.i * 3 + w.j * 5) % 7 < 3 && kit.torch) { props.push({ m: kit.torch.m, x: w.x + fx * .32, z: w.z + fz * .32, y: 1.55, yaw: w.yaw, s: 1.1, flat: true }); lights.push({ x: w.x + fx * .62, y: 2.7, z: w.z + fz * .62, ...kit.torch.l, fire: 1 }); } }
-  // things to smash, chests
-  for (const o of rooms) { if (o.role === 'boss') continue; const n = r.int(2, 5); for (let k = 0; k < n; k++) { const b0 = props.length; A.scatter(o, kit.breaks, 1, { r: .5, solid: 0, edge: 3.2, breakable: true }); if (props.length > b0 && r.chance(.6)) { const p = props[b0]; for (let e = 0; e < r.int(1, 3); e++) A.put(r.pick(kit.breaks), p.x + r.range(-1.1, 1.1), p.z + r.range(-1.1, 1.1), { r: .38, solid: 0, breakable: true }); } } if (o.role === 'side' || r.chance(.3)) A.wall(o, kit.chest, 1, { r: .8, solid: .7, chest: true, off: 1.3, s: 1 }); }
+  // chests, and then everything that lies about and breaks: with dice of its own, so that what it strews moves nothing else
+  for (const o of rooms) if (o.role !== 'boss' && (o.role === 'side' || r.chance(.3))) A.wall(o, kit.chest, 1, { r: .8, solid: .7, chest: true, off: 1.3, s: 1 });
+  strew(A, LITTER[kitName || area.kit] || LITTER.temple, { rooms, posts, props, taken, at, W, H, line, open, inside, start: rooms[0] }, rng(seed * 131 + 59));
   // nothing may bar the way: where a room cannot be reached, whatever stands on the shortest line to it is taken out again
   const first = nav.free(rooms[0].cx + 1.5, rooms[0].cz + 1.5); for (let go = 0; go < 24; go++) {
     const F = nav.field(first.x, first.z), shut = rooms.find((o) => { let a = 0, n = 0; for (let z = o.y * U + 1; z < (o.y + o.h) * U; z += 1) for (let x = o.x * U + 1; x < (o.x + o.w) * U; x += 1) { const i = nav.i(x, z); if (bare[i]) { n++; if (F[i] < 1e8) a++; } } return a < n * .4; }); if (!shut) break;
     const way = lane(nav, bare, nav.i(first.x, first.z), shut), out = new Set(props.filter((p) => p.solid && way.some(([x, z]) => Math.hypot(x - p.x, z - p.z) < p.solid + .55))); if (!out.size) break;
     for (let k = props.length - 1; k >= 0; k--) if (out.has(props[k])) props.splice(k, 1); for (let k = lights.length - 1; k >= 0; k--) if (out.has(lights[k].prop)) lights.splice(k, 1); g.set(bare); for (const p of props) if (p.solid) block(p.x, p.z, p.solid);
   }
-  for (const f of ['props']) for (const p of props) if (p.breakable) breaks.push(p); else if (p.chest) chests.push(p);
+  for (const p of props) if (p.on && !props.includes(p.on)) p.y = 0; for (const p of props) if (p.chest) chests.push(p); else if (BRITTLE[p.m] && !p.shrine && !p.portal && !p.mouth && !p.flat) { p.breakable = true; breaks.push(p); }
   const start = nav.free(rooms[0].cx + 1.5, rooms[0].cz + 1.5), boss = rooms[path.length - 1], end = nav.free(boss.cx, boss.cz);
   // who waits where: more and worse the deeper in
   const deep = Math.max(...rooms.map((o) => o.depth)); for (const o of rooms) { if (o.role === 'start' || o.role === 'boss') continue; const area2 = o.w * o.h, n = Math.max(2, Math.round(area2 / 5.8 + r.range(-.4, .9))); for (let k = 0; k < n; k++) { let p = null; for (let t = 0; t < 30 && !p; t++) { const x = (o.x + r.range(.15, o.w - .15)) * U, z = (o.y + r.range(.15, o.h - .15)) * U; if (nav.ok(x, z) && packs.every((q) => Math.hypot(q.x - x, q.z - z) > 6.5)) p = { x, z }; } if (!p) continue; packs.push({ ...p, room: o.id, depth: o.depth / Math.max(1, deep), elite: r.chance(.10 + .12 * (o.role === 'side')) ? r.pick(['champion', 'unique']) : null, mix: r.weighted(kit.packs, (q) => (q.from || 0) <= o.depth / Math.max(1, deep) + .001 ? q.w : 0) }); } }
   // only what can be walked to counts as floor
   const reach = nav.field(start.x, start.z); let holes = 0; for (let i = 0; i < g.length; i++) if (g[i] && reach[i] > 1e8) { g[i] = 0; holes++; } for (let i = 0; i < g.length; i++) nav.wide[i] = g[i] && g[i - 2] && g[i + 2] && g[i - 2 * nav.w] && g[i + 2 * nav.w] ? 1 : 0;
   const goodPacks = packs.filter((p) => nav.ok(p.x, p.z));
-  return { kit, seed, W, H, U, tile, at, floor, land, inside, mouths, roads: line, open: !!open, scenery, rooms, walls, posts, fronts, rails, props, lights, marks, zones, chests, breaks, packs: goodPacks, start, end, boss, nav, reach, path: rooms.slice(0, path.length), length: reach[nav.i(end.x, end.z)] };
+  return { kit, seed, W, H, U, tile, at, floor, land, inside, mouths, roads: line, open: !!open, scenery, rooms, walls, posts, fronts, rails, props, lights, marks, zones, chests, breaks, packs: goodPacks, start, end, boss, nav, bare, reach, path: rooms.slice(0, path.length), length: reach[nav.i(end.x, end.z)] };
 }
 
 /** What the ground looks like, four texels to the metre: r shade near walls, g bare earth, b inlaid floor, a puddles. */

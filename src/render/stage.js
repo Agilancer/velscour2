@@ -1,5 +1,6 @@
 // The stage: renderer, camera, moon, sky light, and everything that is drawn whatever the area. The game talks to `stage.fx`, `.lights`, `.gore`, `.post`.
 import * as THREE from 'three';
+import { bitmap } from '../core/glb.js';
 import { WORLD, surface } from './surface.js';
 import { Lights } from './lights.js';
 import { Gore, SPLAT } from './gore.js';
@@ -16,11 +17,12 @@ export const QUALITY = {
   high: { name: 'high', px: 1, max: 1.6, msaa: 4, bloom: 6, fog: 3, shadow: 2048, grid: 2, parts: 3200, amount: 1, tex: 1024, gore: 2048, lod: 0, foes: 52 },
 };
 /** Phones begin with the fine picture; main.js lowers its size while it is too slow, and `slow` remembers a phone for which even that was too much. */
-export function guessQuality(slow) { const phone = matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent), weak = (navigator.hardwareConcurrency || 4) < 3 || (navigator.deviceMemory || 4) < 3; return phone ? (slow || weak ? 'low' : 'mid') : slow ? 'mid' : 'high'; }
+export const mobile = () => matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+export function guessQuality(slow) { const phone = mobile(), weak = (navigator.hardwareConcurrency || 4) < 3 || (navigator.deviceMemory || 4) < 3; return phone ? (slow || weak ? 'low' : 'mid') : slow ? 'mid' : 'high'; }
 
 const image = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(url)); i.src = url; });
 export async function texture(url, { srgb = false, aniso = 4, repeat = true, max = 0 } = {}) {
-  const b = await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(max ? { resizeWidth: max, resizeHeight: max, resizeQuality: 'high' } : {}) }), t = new THREE.Texture(b); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = aniso; t.needsUpdate = true; return t;
+  const b = await bitmap(await (await fetch(url)).blob(), max), t = new THREE.Texture(b); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = aniso; t.needsUpdate = true; return t;
 }
 function noiseTexture(n = 256) {
   let s = 12345; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, d = new Uint8Array(n * n * 4), lay = (p) => { const g = Float32Array.from({ length: p * p }, r); return (x, y) => { x *= p / n; y *= p / n; const a = x | 0, b = y | 0, u = x - a, v = y - b, e = u * u * (3 - 2 * u), f = v * v * (3 - 2 * v), q = (i, j) => g[(j % p) * p + (i % p)]; return lerp(lerp(q(a, b), q(a + 1, b), e), lerp(q(a, b + 1), q(a + 1, b + 1), e), f); }; };
@@ -30,24 +32,42 @@ function noiseTexture(n = 256) {
 
 export class Stage {
   constructor(canvas, quality) {
-    this.Q = QUALITY[quality] || QUALITY.high; const Q = this.Q, R = this.R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false;
+    this.phone = mobile();
+    this.Q = QUALITY[quality] || QUALITY.high;
+    // Keep high's full geometry and effects on a phone without desktop-size backing stores.
+    if (this.phone && this.Q === QUALITY.high) this.Q = { ...this.Q, tex: 512, msaa: 2, shadow: 1536, gore: 1024 };
+    const Q = this.Q, R = this.R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false;
     surface.gridTex = Q.grid; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(27, 1, 3, 90); this.yaw = Math.PI / 4; this.pitch = .90; this.zoom = 1; this.at = new THREE.Vector3(); this.shake = 0; this.kick = new THREE.Vector3(); this.t = 0; this.hurt = 0; this.slow = 1; this.aim = new THREE.Vector3(); this.punch = 0;
     this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); this.post = new Post(R, Q);
     const moon = this.moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(Q.shadow, Q.shadow); const c = moon.shadow.camera; c.near = 1; c.far = 60; c.left = c.bottom = -17; c.right = c.top = 17; moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 2.4; this.S.add(moon, moon.target); this.moonDir = new THREE.Vector3(-.45, .8, -.28).normalize();
-    this.hemi = new THREE.HemisphereLight('#37456a', '#1a1210', .55); this.S.add(this.hemi); this.S.matrixWorldAutoUpdate = true; addEventListener('resize', this.fit = () => this.size()); this.size();
+    this.hemi = new THREE.HemisphereLight('#37456a', '#1a1210', .55); this.S.add(this.hemi); this.S.matrixWorldAutoUpdate = true;
+    addEventListener('resize', this.fit = () => {
+      if (!this.resizing) this.resizing = requestAnimationFrame(() => { this.resizing = 0; this.size(); });
+    });
+    this.size();
   }
   async load(base = '') {
     const [fx, splat] = await Promise.all([texture(base + 'assets/tex/fx.webp', { repeat: false }), texture(base + 'assets/tex/splat.webp', { repeat: false })]); Particles.amount = this.Q.amount; const add = (o) => { this.S.add(o.mesh); return o; };
     this.gore = new Gore(this.R, splat, this.Q.gore); this.fx = { p: add(new Particles(fx, this.Q.parts)), m: add(new Marks()), b: add(new Beams()), t: add(new Trails()), f: new Forms(this.S), a: add(new Arcs()), s: add(new Sigils(fx)), r: add(new Strands()), T, M, B }; this.fx.p.onLand = (x, z, vx, vz, s) => { const v = Math.hypot(vx, vz), a = Math.atan2(vx, vz); this.gore.splat(x, z, s * 3.4, s * (3.4 + v * 1.1), -a, SPLAT.drop + (Math.random() * 4 | 0), .55 + Math.random() * .35); }; return this;
   }
   size(w = innerWidth, h = innerHeight) {
-    const Q = this.Q, dpr = Math.min(devicePixelRatio || 1, Q.max) * Q.px * (this.scale || 1); this.w = w; this.h = h; this.R.setSize(Math.max(2, Math.round(w * dpr)), Math.max(2, Math.round(h * dpr)), false); this.R.domElement.style.width = w + 'px'; this.R.domElement.style.height = h + 'px'; this.post.size(this.R.domElement.width, this.R.domElement.height); const a = w / h; this.C.aspect = a; this.C.updateProjectionMatrix();
+    if (!(w > 0 && h > 0) || this.lost) return;
+    const Q = this.Q, canvas = this.R.domElement;
+    const limit = this.phone ? { low: 400000, mid: 750000, high: 1350000 }[Q.name] : Infinity;
+    const dpr = Math.min(Q.max, Math.min(devicePixelRatio || 1, Q.max) * Q.px * (this.scale || 1), Math.sqrt(limit / (w * h)));
+    const width = Math.max(2, Math.round(w * dpr)), height = Math.max(2, Math.round(h * dpr));
+    if (this.w === w && this.h === h && this.post.w === width && this.post.h === height) return;
+    this.w = w; this.h = h;
+    if (canvas.width !== width || canvas.height !== height) this.R.setSize(width, height, false);
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    this.post.size(width, height);
+    const a = w / h; this.C.aspect = a; this.C.updateProjectionMatrix();
     this.dist = a >= 1 ? lerp(24, 21.5, clamp((a - 1) / .8)) : lerp(24, 32, clamp((1 - a) / .52));                          // upright phones stand further back, or there is no room left and right
   }
   /** The mood of an area: colours are css, numbers linear. */
-  mood(m) { this.wear(this.mooded = this.full(m)); this.sky(this.mooded); }
+  mood(m) { this.mooded = this.full(m); if (this.lost) return; this.wear(this.mooded); this.sky(this.mooded); }
   /** Another mood for a while, over the one of the land; nothing: back to that. What metal mirrors is kept for both, so that going in and out costs nothing. */
-  aside(m) { if (m) { this.side ||= new Map(); const M = this.full(m), was = this.land = { rt: this.envRT, bg: this.S.background }; this.wear(M); const k = JSON.stringify(M); if (!this.side.has(k)) { this.envRT = null; this.sky(M); this.side.set(k, this.envRT); } this.envRT = was.rt; this.S.environment = this.side.get(k).texture; this.S.environmentIntensity = M.env; } else if (this.land) { this.wear(this.mooded); this.S.environment = this.land.rt.texture; this.S.environmentIntensity = this.mooded.env; this.land = null; } }
+  aside(m) { this.asideMood = m; if (this.lost) return; if (m) { this.side ||= new Map(); const M = this.full(m), was = this.land = { rt: this.envRT, bg: this.S.background }; this.wear(M); const k = JSON.stringify(M); if (!this.side.has(k)) { this.envRT = null; this.sky(M); this.side.set(k, this.envRT); } this.envRT = was.rt; this.S.environment = this.side.get(k).texture; this.S.environmentIntensity = M.env; } else if (this.land) { this.wear(this.mooded); this.S.environment = this.land.rt.texture; this.S.environmentIntensity = this.mooded.env; this.land = null; } }
   full(m) {
     return { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, blood: [.225, .007, .005], bloodK: 1, lift: [0, 0, 0], ...m };
   }
@@ -59,8 +79,24 @@ export class Stage {
     const s = new THREE.Scene(), ball = (c, k, x, y, z, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) })); m.position.set(x, y, z); s.add(m); }; s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { a: { value: new THREE.Color(M.sky) }, b: { value: new THREE.Color(M.ground) } }, vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform vec3 a, b; varying vec3 p; void main(){ float y = normalize(p).y; gl_FragColor = vec4(mix(b * .5, a * 1.5, smoothstep(-.15, .6, y)) , 1.); }' })));
     const d = this.moonDir; ball(M.moon, 14, d.x * 12, d.y * 12, d.z * 12, 1.7); ball('#ff9040', 7, 11, 1.5, 7, 1.3); ball('#ff7a30', 5, -8, 1, 11, 1.2); ball(M.sky, 5, 6, 8, -9, 3); this.pm ||= new THREE.PMREMGenerator(this.R); const old = this.envRT; this.envRT = this.pm.fromScene(s, .03, .1, 40); this.S.environment = this.envRT.texture; this.S.environmentIntensity = M.env; old?.dispose(); s.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
   }
+  // Three rebuilds its internal state. Rendered textures (reflections, blood and
+  // shadows) need their contents rebuilt too. Drop the old GL objects before restore.
+  lostContext() {
+    this.lost = true;
+    const post = this.post;
+    for (const t of [post.main, post.fog, post.lines.mask, ...post.chain, ...post.up, this.gore?.rt, this.moon.shadow.map, this.envRT, ...(this.side?.values() || []), ...(this.book?.rt || [])]) t?.dispose();
+    this.side?.clear(); this.envRT = this.land = this.moon.shadow.map = null;
+    this.pm?.dispose(); this.pm = null;
+  }
+  restoreContext() {
+    this.lost = false;
+    this.R.setRenderTarget(null);
+    this.gore?.clearAll(); this.R.shadowMap.needsUpdate = true;
+    if (this.mooded) { this.mood(this.mooded); if (this.asideMood) this.aside(this.asideMood); }
+    this.size();
+  }
   /** Build the programs a new thing needs without stopping the game; resolves when they are there. */
-  ready(o) { const R = this.R, was = R.getRenderTarget(); R.setRenderTarget(this.post.main); let p; try { p = R.compileAsync(o, this.C, this.S); } catch { p = Promise.resolve(); } R.setRenderTarget(was); return p.catch(() => {}); }
+  ready(o) { if (this.lost) return Promise.resolve(); const R = this.R, was = R.getRenderTarget(); R.setRenderTarget(this.post.main); let p; try { p = R.compileAsync(o, this.C, this.S); } catch { p = Promise.resolve(); } R.setRenderTarget(was); return p.catch(() => {}); }
   /** Shake the ground (0..1), at a place: far away is felt less. */
   quake(k, x, z) { k *= this.shaky ?? 1; if (x !== undefined) k *= clamp(1.25 - Math.hypot(x - this.at.x, z - this.at.z) / 16); this.shake = Math.min(1, Math.max(this.shake, k)); }
   /** Where a point of the screen (css pixels) meets the floor. */
@@ -82,6 +118,7 @@ export class Stage {
     WORLD.uHero.value.set(x, y, z); const v = this._s ||= new THREE.Vector3(), e = this.R.domElement; const w = v.set(x, y + 1, z).applyMatrix4(this.C.matrixWorldInverse).z * -1; v.set(x, y + 1, z).project(this.C); WORLD.uSeen.value.set((v.x * .5 + .5) * e.width, (v.y * .5 + .5) * e.height, 1.2 * this.C.projectionMatrix.elements[5] / w * e.height / 2, w);
   }
   render(dt) {
+    if (this.lost) return;
     this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt);
   }
 }

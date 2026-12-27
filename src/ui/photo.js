@@ -24,16 +24,40 @@ export class Studio {
   thing(model, name, x, at) { const g = cutGeo(model, 255, 0), s = model.geo.boundingBox.getSize(new THREE.Vector3()); this.shot(g, model.tex, x, at, s.y > Math.max(s.x, s.z) * 2.1 ? { roll: -.785, yaw: -.35, pitch: .1, fill: .97 } : { yaw: -.4, pitch: SMALL.has(name) ? .5 : .18 }); }
   end() { this.S.environment?.dispose(); this.R.dispose(); this.R.forceContextLoss(); }
 }
-export const file = (it) => (it.suit ? `${it.cls}_${it.suit}` : `${SMALL.has(it.model) ? 'l_' : 'w_'}${it.model}`), free = (m) => { for (const t of Object.values(m.tex)) { t?.dispose?.(); t?.image?.close?.(); } for (const g of Object.values(m.geos || {})) g.dispose(); m.geo.dispose(); };
+export const file = (it) => (it.suit ? `${it.cls}_${it.suit}` : `${SMALL.has(it.model) ? 'l_' : 'w_'}${it.model}`), free = (m) => { for (const t of Object.values(m.tex)) { t?.dispose?.(); t?.image?.close?.(); } for (const g of [...Object.values(m.geos || {}), ...Object.values(m.cuts || {})]) g.dispose(); m.geo.dispose(); };
 /** Scraps that were cut off with a neighbouring piece: islands much smaller than the thing itself, and under a skirt the feet. */
 function tidy(x, N, legs) {
   const D = x.getImageData(0, 0, N, N), d = D.data, L = new Int32Array(N * N), A = [0], C = [0], Q = new Int32Array(N * N); for (let s = 0; s < N * N; s++) { if (L[s] || d[s * 4 + 3] < 40) continue; const id = A.length; let h = 0, t = 0, y = 0; L[s] = id; Q[t++] = s; while (h < t) { const i = Q[h++], X = i % N; y += (i / N) | 0; for (const j of [X ? i - 1 : -1, X < N - 1 ? i + 1 : -1, i - N, i + N]) if (j >= 0 && j < N * N && !L[j] && d[j * 4 + 3] >= 40) { L[j] = id; Q[t++] = j; } } A.push(t); C.push(y / t); }
   if (A.length < 3) return; const b = A.indexOf(Math.max(...A)); for (let i = 0; i < N * N; i++) { const l = L[i]; if (l && l !== b && (A[l] < A[b] * .07 || legs && C[l] > C[b] + N * .19 && A[l] < A[b] * .22)) d[i * 4 + 3] = 0; } x.putImageData(D, 0, 0);
 }
-let studio = null, idle = 0, line = Promise.resolve(); const seen = new Map(), kept = [], BIG = 320;
+let studio = null, idle = 0, line = Promise.resolve(); const seen = new Map(), kept = new Map(), BIG = 320;
 /** A picture of this thing, 320 px wide, as an address for a background; the same thing is photographed once. One after another, and the studio is struck when nothing has been asked for in a while. */
 export function photo(it, base = '') {
-  const id = it.suit ? `${file(it)}.${it.slot}` : file(it); if (seen.has(id)) return seen.get(id);
-  const p = line.then(async () => { clearTimeout(idle); const m = await loadGLB(`${base}assets/models/${file(it)}.glb`, { maxTex: 1024, own: true }), c = Object.assign(document.createElement('canvas'), { width: BIG, height: BIG }), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; studio ||= new Studio(BIG); if (it.suit ? !studio.piece(m, it.slot, x, [0, 0]) : (studio.thing(m, it.model, x, [0, 0]), false)) { free(m); return null; } if (it.suit) tidy(x, BIG, it.slot === 'legs'); free(m); const u = URL.createObjectURL(await new Promise((ok) => c.toBlob(ok, 'image/webp', .9))), im = new Image(); im.src = u; await im.decode(); kept.push(im); /* decoded beforehand, or the frame stands empty for a moment */ return u; }).catch(() => null).finally(() => { clearTimeout(idle); idle = setTimeout(() => { studio?.end(); studio = null; }, 20000); });
+  const id = it.suit ? `${file(it)}.${it.slot}` : file(it); if (seen.has(id)) {
+    const hit = kept.get(id); if (hit) { kept.delete(id); kept.set(id, hit); }
+    return seen.get(id);
+  }
+  const p = line.then(async () => {
+    clearTimeout(idle);
+    const m = await loadGLB(`${base}assets/models/${file(it)}.glb`, { maxTex: 1024, own: true });
+    const c = Object.assign(document.createElement('canvas'), { width: BIG, height: BIG });
+    try {
+      const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+      studio ||= new Studio(BIG);
+      if (it.suit) { if (!studio.piece(m, it.slot, x, [0, 0])) return null; tidy(x, BIG, it.slot === 'legs'); }
+      else studio.thing(m, it.model, x, [0, 0]);
+    } finally { free(m); }
+    const u = URL.createObjectURL(await new Promise((ok) => c.toBlob(ok, 'image/webp', .9))), im = new Image();
+    im.src = u;
+    try { await im.decode(); } catch (e) { URL.revokeObjectURL(u); throw e; }
+    kept.set(id, im);
+    if (kept.size > 24) {
+      const [key, old] = kept.entries().next().value;
+      kept.delete(key); seen.delete(key); URL.revokeObjectURL(old.src);
+    }
+    return u;
+  }).catch(() => { seen.delete(id); return null; }).finally(() => {
+    clearTimeout(idle); idle = setTimeout(() => { studio?.end(); studio = null; }, 20000);
+  });
   line = p; seen.set(id, p); return p;
 }

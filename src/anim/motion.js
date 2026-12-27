@@ -15,8 +15,8 @@ export function open(name, buf) {
 }
 /** Load sets of moves; a set that cannot be had is done without. */
 export const need = (names) => Promise.all([...new Set(names)].map((n) => (wait[n] ||= (globalThis.fetch ? fetch(HOME + n + '.bin').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))).then((b) => open(n, b)) : Promise.reject(new Error('no fetch'))).catch((e) => { console.warn('motion', n, e.message); delete wait[n]; }))));
-/** 'set/name', or '~set/name' mirrored; null while its set is not there. */
-export function move(ref) { const m = moves[ref]; if (m || ref[0] !== '~') return m || null; const a = moves[ref.slice(1)]; return a ? (moves[ref] = { ...a, name: ref, mir: true, go: a.go && [-a.go[0], a.go[1]] }) : null; }
+/** 'set/name', or '~set/name' mirrored; null while its set is not there. A way of standing may be written 'set/name@20:3.3-4.6': turned 20 degrees to its left, and only those seconds of it, there and back (past its end it goes on from its beginning). */
+export function move(ref) { const m = moves[ref]; if (m) return m; const w = /^(.+)@(-?\d+)(?::([\d.]+)-([\d.]+))?$/.exec(ref); if (w) { const a = move(w[1]), s = w[3] && [+w[3], +w[4]]; return a && (moves[ref] = { ...a, name: ref, aim: [[0, +w[2]]], len: a.dur, ...(s ? { span: s, dur: (s[1] - s[0]) * 2 } : {}) }); } if (ref[0] !== '~') return null; const a = moves[ref.slice(1)]; return a ? (moves[ref] = { ...a, name: ref, mir: true, go: a.go && [-a.go[0], a.go[1]] }) : null; }
 export const names = (s) => Object.keys(sets[s] || {});
 /** Every set a creature's motion comes from. */
 export function setsOf(def) { const S = new Set(), eat = (v) => { if (typeof v === 'string') { const m = /^~?([a-z]+)\//.exec(v); if (m) S.add(m[1]); } else if (v && typeof v === 'object') Object.values(v).forEach(eat); }; if (def?.moves) { const { idle, walk, run, over } = def.moves; eat(idle); eat(walk); eat(run); eat(over); } for (const k in def?.clips || {}) for (const p of def.clips[k].parts || []) eat(p.mo); return [...S]; }
@@ -24,21 +24,23 @@ export function setsOf(def) { const S = new Set(), eat = (v) => { if (typeof v =
 const PAIR = [0, 1, 2, 3, 4, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13];
 /** The pose of a move at a moment (seconds), into o. */
 export function sample(m, t, o) {
-  const f = Math.max(0, Math.min(m.f[m.k - 1], t * FPS)); let a = 0, b = m.k - 1; while (b - a > 1) { const c = (a + b) >> 1; if (m.f[c] <= f) a = c; else b = c; }
+  if (m.span) t = (m.span[0] + (m.span[1] - m.span[0]) * (.5 - .5 * Math.cos(t / m.dur * Math.PI * 2))) % m.len; const f = Math.max(0, Math.min(m.f[m.k - 1], t * FPS)); let a = 0, b = m.k - 1; while (b - a > 1) { const c = (a + b) >> 1; if (m.f[c] <= f) a = c; else b = c; }
   const u = m.k > 1 ? Math.min(1, (f - m.f[a]) / (m.f[b] - m.f[a])) : 0, D = m.d, i0 = a * W, i1 = b * W, S = 1 / 32767, mi = m.mir, g = mi ? -1 : 1;
   for (let k = 0; k < N; k++) {
     const p = i0 + k * 3, q = i1 + k * 3, o4 = (mi ? PAIR[k] : k) * 4, ax = D[p] * S, ay = D[p + 1] * S, az = D[p + 2] * S, aw = Math.sqrt(Math.max(0, 1 - ax * ax - ay * ay - az * az)); let bx = D[q] * S, by = D[q + 1] * S, bz = D[q + 2] * S, bw = Math.sqrt(Math.max(0, 1 - bx * bx - by * by - bz * bz));
     const s = ax * bx + ay * by + az * bz + aw * bw < 0 ? -u : u, v = 1 - u, x = ax * v + bx * s, y = (ay * v + by * s) * g, z = (az * v + bz * s) * g, w = aw * v + bw * s, l = 1 / Math.sqrt(x * x + y * y + z * z + w * w); o[o4] = x * l; o[o4 + 1] = y * l; o[o4 + 2] = z * l; o[o4 + 3] = w * l;
   }
   const L = (j, s) => (D[i0 + j] * (1 - u) + D[i1 + j] * u) * s; for (let k = 0; k < 11; k++) o[P + k] = L(45 + k, 1 / 4096); for (let k = 0; k < 6; k++) o[KN + k] = L(56 + k, 1 / 16384);
-  if (mi) { o[P] *= -1; o[TR] *= -1; for (let k = 0; k < 3; k++) { const s = k ? 1 : -1, x = o[P + 3 + k], y = o[KN + k]; o[P + 3 + k] = o[P + 6 + k] * s; o[P + 6 + k] = x * s; o[KN + k] = o[KN + 3 + k] * s; o[KN + 3 + k] = y * s; } } return o;
+  if (mi) { o[P] *= -1; o[TR] *= -1; for (let k = 0; k < 3; k++) { const s = k ? 1 : -1, x = o[P + 3 + k], y = o[KN + k]; o[P + 3 + k] = o[P + 6 + k] * s; o[P + 6 + k] = x * s; o[KN + k] = o[KN + 3 + k] * s; o[KN + 3 + k] = y * s; } } if (m.aim) spin(o, m.aim, 0); return o;
 }
 /** A clip made of cuts, at a moment, into o (x: room to work in). False when the recording is not there. */
 export function perform(C, t, o, x, m) {
   const L = C.parts; let i = 0; while (i < L.length - 1 && t >= L[i].t1) i++; if (m && m.i !== i) { m.i = i; m.on.fill(0); } const p = L[i]; if (!(p.m ||= move(p.mo))) return false; const at = (q, u) => Math.min(q.till ?? q.m.dur, q.from + Math.max(0, u - q.t0) * q.rate); sample(p.m, at(p, t), o);
   if (p.mix && t < p.t0 + p.mix && i) { const q = L[i - 1]; if (q.m ||= move(q.mo)) { const w = 1 - (t - p.t0) / p.mix; const e = w * w * (3 - 2 * w); blend(o, sample(q.m, at(q, t), x), e, e, m); } }
-  if (C.flat) { const l = Math.max(0, Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7])); o[P + 1] -= l; o[P + 4] -= l; o[P + 7] -= l; } return true;
+  if (C.flat) { const l = Math.max(0, Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7])); o[P + 1] -= l; o[P + 4] -= l; o[P + 7] -= l; } if (C.turn) spin(o, C.turn, t); return true;
 }
+/** The whole of a recorded pose turned about the vertical through where it stands, feet and all. K: [second, degrees to its left]...: so that a blow that was struck past a camera lands on the one in front (own_foes.js). */
+function spin(o, K, t) { let i = 0; while (i < K.length - 1 && t >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], u = b ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0, d = (a[1] + (b ? (b[1] - a[1]) * u * u * (3 - 2 * u) : 0)) * Math.PI / 180; if (!d) return; const c = Math.cos(d), s = Math.sin(d), q = Math.sin(d / 2), w = Math.cos(d / 2); for (let k = 0; k < N * 4; k += 4) { const x = o[k], y = o[k + 1], z = o[k + 2], v = o[k + 3]; o[k] = w * x + q * z; o[k + 1] = w * y + q * v; o[k + 2] = w * z - q * x; o[k + 3] = w * v - q * y; } for (const k of [P, P + 3, P + 6, KN, KN + 3]) { const x = o[k], z = o[k + 2]; o[k] = x * c + z * s; o[k + 2] = z * c - x * s; } }
 /** What a blend must remember: which way round each limb is on its way. Two poses that pass the half-turn against one another would whip round otherwise. */
 export const memory = (n = N) => ({ q: new Float64Array(n * 4), on: new Uint8Array(n) });
 /** Turn a (at i) towards b (at j) by w, at an even pace, the way it was already going (k: whose turn, in m; up: what it hangs from, whose way it takes when it sets out). */

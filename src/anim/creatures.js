@@ -1,5 +1,6 @@
 // Every creature's body language: stance, gait, what dangles, and its action clips. Channels are explained in rig.js.
 // Clip events: 'hit' lands the blow, 'cast' lets the spell go, 'whoosh' starts a swing; the game listens for them.
+import { ownFoes } from './own_foes.js';
 import { wob, clamp, TAU } from '../core/math.js';
 import { reel, take, SMALL, DEATHS } from './cuts.js';
 import { broodOf } from './brood.js';
@@ -208,3 +209,4 @@ Object.entries(LIVES).forEach(([k, { is = {}, go, gait, stance, do: does }], n) 
 lintel_god.clips.stagger.toil = { from: .35, hz: 3.4, a: 4 };
 lintel_god.clips.die = take('bow/death-forward1', .1, 3, { rate: .6, hold: true, full: true, fade: .15, ev: [[.2, 'roar'], [1.4, 'quake'], [2.5, 'fall'], [2.6, 'quake'], [2.7, 'boom']] });
 Object.assign(CREATURES, broodOf(SKIRT, (k, W, n, is) => { common(k, W, n + 3, is); W.rise = rise.rise; }));
+ownFoes(CREATURES);                                                                                 // what only one of them does: own_foes.js

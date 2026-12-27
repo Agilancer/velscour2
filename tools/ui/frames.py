@@ -48,8 +48,10 @@ def curve(pts, r, k='iron', taper=True):
     o = D.objects.new('c', c); bpy.context.scene.collection.objects.link(o); c.materials.append(mat(k)); return o
 def model(name, p, size, rot=(0, 0, 0), k=None, cut=0.):
     """One of the game's own models, its middle at p, size across; cut: the lowest share of it is sawn off."""
-    import bmesh
-    before = set(D.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(ROOT, 'assets', 'models', name + '.glb')); new = [o for o in D.objects if o not in before]; mesh = [o for o in new if o.type == 'MESH']; bpy.context.view_layer.update()
+    import bmesh, tempfile
+    sys.path.append(os.path.abspath(ROOT)); from tools.forge import glb          # our models lie packed: Blender gets a plain copy
+    f = os.path.join(tempfile.gettempdir(), name + '_plain.glb'); open(f, 'wb').write(glb.read(os.path.join(ROOT, 'assets', 'models', name + '.glb')))
+    before = set(D.objects); bpy.ops.import_scene.gltf(filepath=f); os.remove(f); new = [o for o in D.objects if o not in before]; mesh = [o for o in new if o.type == 'MESH']; bpy.context.view_layer.update()
     if cut:
         Z = [(o.matrix_world @ v.co).z for o in mesh for v in o.data.vertices]; at = min(Z) + (max(Z) - min(Z)) * cut
         for o in mesh: b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[v for v in b.verts if (o.matrix_world @ v.co).z < at], context='VERTS'); b.to_mesh(o.data); b.free()

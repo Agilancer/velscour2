@@ -57,6 +57,7 @@ node tools/tests/town.js                          # Herrington Hollow: shut all 
 node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.html): every suit, piece, weapon and move of a hero opens without a fault; no name: all twenty, eight minutes
 . tools/meshy/env.sh; $PY tools/tests/paint.py <model>      # is it as dark, dull, rough and light on triangles as its kind? No name: all of them, a minute
 /opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
+. tools/meshy/env.sh; $PY tools/forge/pack.py --check   # every model lies packed (half the room, the page may weigh 1 GB); after a merge that brought models: --all
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian

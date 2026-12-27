@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.path.join(ROOT, 'assets/models'); sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(ROOT, 'tools/meshy'), ROOT]
 from relod import opened, acc, torn, DT, NC
+from tools.forge import glb as G
 FULL = {5120: 127., 5121: 255., 5122: 32767., 5123: 65535.}
 
 
@@ -138,7 +139,7 @@ def resheet(name, keep=None, dry=False, force=False, again=False, share=None):
         if not force and lost[0] <= 1.1 and len(was[1]) <= 4800:                # the second level is whole and light enough for a phone: it serves as the third too, and nothing else is touched
             if lost[1] <= 2: return f'{name}: whole as it is, gone {[round(x, 1) for x in lost]}', None
             say = f'{name}: gone {[round(x, 1) for x in lost]}, the second level ({len(was[1])} triangles, was {len(was[2])}) serves as the third too'; ex['lods'][2] = list(L[1])
-            if not dry: h = json.dumps(j, separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4); rest = open(path, 'rb').read(); n = struct.unpack('<I', rest[12:16])[0]; rest = rest[20 + n:]; open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(h) + len(rest)) + struct.pack('<I4s', len(h), b'JSON') + h + rest)
+            if not dry: h = json.dumps(j, separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4); rest = G.read(path); n = struct.unpack('<I', rest[12:16])[0]; rest = rest[20 + n:]; G.write(path, struct.pack('<4sII', b'glTF', 2, 20 + len(h) + len(rest)) + struct.pack('<I4s', len(h), b'JSON') + h + rest)
             return say, None if dry else name
         first, Fp = places(V, F0, hang); Vp = V[first]; fn = np.repeat(np.cross(Vp[Fp[:, 1]] - Vp[Fp[:, 0]], Vp[Fp[:, 2]] - Vp[Fp[:, 0]]), 3, 0); Np = unit(np.stack([np.bincount(Fp.reshape(-1), fn[:, c], len(Vp)) for c in range(3)], 1))
         parts = [(first[q[0]], q[1], q[2]) for q in (creased(Vp, thin(Vp, Np, Fp, k) if k < 1 else Fp) for k in keep)]; X = xatlas.Atlas()
@@ -191,7 +192,7 @@ def resheet(name, keep=None, dry=False, force=False, again=False, share=None):
             if s.tell() <= goal: break
         J['images'][i]['bufferView'] = put(s.getvalue())
     e = next(n['extras'] for n in J['nodes'] if 'extras' in n); e.update(lods=R, tris=sum(len(x) for x in LV), ownfar=1); body.extend(b'\0' * (-len(body) % 4)); J['bufferViews'] = views; J['buffers'][0]['byteLength'] = len(body); h = json.dumps(J, separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4)
-    open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(h) + len(body)) + struct.pack('<I4s', len(h), b'JSON') + h + struct.pack('<I4s', len(body), b'BIN\0') + body); return say + f', {size // 1024} -> {os.path.getsize(path) // 1024} KB', name
+    G.write(path, struct.pack('<4sII', b'glTF', 2, 28 + len(h) + len(body)) + struct.pack('<I4s', len(h), b'JSON') + h + struct.pack('<I4s', len(body), b'BIN\0') + body); return say + f', {size // 1024} -> {os.path.getsize(path) // 1024} KB', name
 
 
 if __name__ == '__main__':

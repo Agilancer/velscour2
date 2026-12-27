@@ -6,6 +6,7 @@ import glob, io, json, os, struct, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageStat
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb as G
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/models')
 ONE = {'mill_sackman': 'L'}                                                # who was made with one arm: the side where nothing hangs
 KIND = {5121: 'u1', 5123: '<u2', 5126: '<f4'}
@@ -25,8 +26,9 @@ def bones(j, b, o, who=''):
         if l is not None and r is not None and max(l, r) > 40 and min(l, r) < max(l, r) * .02 and not (q in ('arm', 'fore', 'hand') and ONE.get(who) == ('L' if l < r else 'R')): bad.append(f"{q}{'L' if l < r else 'R'} holds nothing, its twin {max(l, r):.0f} points")
     return bad
 def look(f):
-    n = os.path.basename(f)[:-4]; b = open(f, 'rb').read()
+    n = os.path.basename(f)[:-4]; b = b''
     try:
+        b = G.read(f)
         l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); o = 20 + l + 8; bad = []
         for m in j.get('materials', []):
             p = m.get('pbrMetallicRoughness', {}); T = {'colour': p.get('baseColorTexture'), 'metal and rough': p.get('metallicRoughnessTexture'), 'normal': m.get('normalTexture')}

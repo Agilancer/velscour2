@@ -108,6 +108,7 @@ node tools/tests/heights.mjs                     # stairs and storeys: no step t
 node tools/tests/scale.mjs; node tools/tests/tree.mjs; node tools/tests/builds.mjs      # only if numbers changed
 . tools/meshy/env.sh; python3 tools/tests/skins.py                                      # only if a GLB changed
 /opt/bl/venv/bin/python tools/forge/relief.py --check                                   # only if a GLB changed
+. tools/meshy/env.sh; $PY tools/forge/pack.py --check                                   # every model lies packed; --all packs what does not (after every merge that brings models)
 . tools/meshy/env.sh; $PY tools/tests/paint.py <model>                                  # only if a GLB changed: dark, dull, rough, light enough for its kind?
 
 # a browser, half a minute to two: before a commit that touches play or picture
@@ -197,6 +198,7 @@ New since 27 December 2026: `first.js <out> <class>` (somebody new: title, hall,
 | `forge/sixstar.py [names] [--out hits.jpg]` | looks for six-pointed stars in painted sheets; the owner wants none. `--test` says how far it can be trusted: it found 18 of 24 it had painted itself |
 | `borrow/smith.py`, `smithclips.mjs`, `smithy.py` | Homunculus, his clips and his yard, made again from the sister game |
 | `motion/foes.mjs stand\|wander\|tip\|turn\|skid\|fall <foe>` | how a foe moves, in numbers and without a browser |
+| `forge/pack.py [names\|--all\|--check]`, `forge/glb.py` | **the packed form of the models** (766 MB became 335): how it is written, proved and read; what to do after a merge is in FORGE.md, "Packed" |
 | `forge/relief.py [--add names] [--check]` | which normal maps are upside down. **After every model you build or repaint** |
 | `forge/resheet.py [--survey] [--again] names` | **whole far levels.** Foes are never drawn at their finest level: on the best setting at the second, on a phone at the third; the thinning may not cut through a seam of the paint, so on models with many small patches it tore what was left. Gives such a model two levels thinned without seams, each with patches of its own on the same sheet; costs nothing. After painting on such a model (`ownfar` in its extras): `--again`. Then `relief.py --add` |
 | `forge/relod.py`, `mend.py`, `stretch.py`, `hands.py` | far levels made again; softer weights where skin tears; two finders |
@@ -282,7 +284,7 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 In the order in which to go on.
 
 ### 10.0 Begin here
-**The quick pass over all places is running** ([`briefs/quick_state.md`](briefs/quick_state.md)): the owner wants something to play everywhere first, then the critics. The whole Hollow Vale can be played (18 places, and five beyond it); 212 of 235 are left. Every rolled land has stairs and storeys since pull request 37 ([`style/level_layout.md`](style/level_layout.md)). **The game's page may weigh one gigabyte and no more** (GitHub Pages); it weighs about 800 MB, packing the models (branch `claude/bench-pack`) is to halve it, and a second home for the models has to be found before the last regions are in: the owner's decision.
+**The quick pass over all places is running** ([`briefs/quick_state.md`](briefs/quick_state.md)): the owner wants something to play everywhere first, then the critics. The whole Hollow Vale can be played (18 places, and five beyond it); 212 of 235 are left. Every rolled land has stairs and storeys since pull request 37 ([`style/level_layout.md`](style/level_layout.md)). **The game's page may weigh one gigabyte and no more** (GitHub Pages). All models lie packed since 27 December ([`FORGE.md`](FORGE.md), "Packed"): the whole site weighs about 490 MB, which leaves some 2.4 MB for each place that is still to come; no second home is needed as long as nobody brings models that are not packed (`pack.py --check`).
 
 **The Paladin is approved** (10.2c, [`briefs/paladin_state.md`](briefs/paladin_state.md)): made afresh at the owner's word, 8, 8 and 8 in round 13, 8, 8 and 8.5 in round 14 after its wishes were cured. Next: the other nineteen by the same recipe; they are being worked on, branch `claude/heroes-free-moves`. Below is the list as it was handed over:
 

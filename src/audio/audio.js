@@ -42,6 +42,8 @@ export class Audio {
       else if (d) setTimeout(() => this.play(n, a * v, dx, dz, b ?? 1), d * 1000); else this.play(n, a * v, dx, dz, b ?? 1);
     }
   }
+  /** Somebody speaks, a few steps away and through a wall of rain: how high, how many syllables. No words; those are read. */
+  murmur(k, n, dx = 0, dz = 0) { const c = this.ac; if (!c || c.state !== 'running') return; const o = this.out(.15, dx, dz, .5); let t = c.currentTime + .03; for (let i = 0; i < n * 2; i++) { const d = R(.08, .17), f = 118 * k * R(.9, 1.14) * (1 - i * .03); this.throat(o, t, d, f, f * R(.86, 1.05), [[R(380, 640), R(340, 560)], [R(900, 1700), R(900, 1500)]], { v: .5, breath: .3, at: .03 }); t += d + R(.02, .07); } }
   voice(kind, what, dx = 0, dz = 0, size = 1) { const c = this.ac; if (!c || c.state !== 'running' || dx * dx + dz * dz > 700) return; const t = c.currentTime; if (t - (this.last.voice || 0) < .09) return; this.last.voice = t; (VOICES[kind] || VOICES.husk)(this, c, this.out(what === 'die' ? .5 : what === 'roar' ? 1 : .42, dx, dz, .8), t, what, size); }
   // ---- parts
   hiss(out, t, dur, f0, f1, q = 1, type = 'bandpass', v = 1, at = .005) { const c = this.ac, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + dur + .05); }

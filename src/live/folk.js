@@ -60,7 +60,8 @@ const SITS = { root: [0, -.47, -.10], kL: [.04, 0, .42], kR: [.05, 0, .40], hips
 const seated = (c) => ({ ...c, full: true, keys: c.keys.map(([t, k, e], i) => [t, { ...k, ...SITS, chest: [(k.chest?.[0] ?? 8) * .8, k.chest?.[1] || 0, 0], root: [0, -.47, -.10 + (i % 2) * .01] }, ...(e ? [e] : [])]) });
 Object.assign(ACT, { 'sit:sit': seated(loop(6, { chest: [8, 0, 0], head: [4, 0, 0], ...BOTH([.16, -.88, .42], [-.24, -.30, .92]) }, { chest: [12, 5, 0], head: [8, 10, 0] }, { chest: [6, -5, 0], head: [0, -10, 0] })), 'sit:talk': seated(PLAIN.clips.talk), 'sit:dice': seated(ACT.dice2), 'sit:count': seated(ACT.count) });
 const IDLE = [['plain/idle', 'plain/idle2'], ['plain/idle3', 'plain/idleb'], ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], ['bow/unarmed-idle1', 'bow/idle-02-looking'], ['beast/breathing-idle', 'plain/idle2'], ['plain/idleb', 'plain/idle3']];
-const DEF = (i, tool) => ({ ...PLAIN, moves: { ...HEROES.monk.moves, idle: IDLE[i % IDLE.length], keep: null, rest: .8 + (i * 7 % 5) * .07, fidget: .4 }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) });
+export const POSES = ACT;
+export const DEF = (i, tool) => ({ ...PLAIN, moves: { ...HEROES.monk.moves, idle: IDLE[i % IDLE.length], keep: null, rest: .8 + (i * 7 % 5) * .07, fidget: .4 }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) });
 const TOOL = { ...(NEW_SMITH ? {} : { npc_upgrade: ['w_pilgrim_hammer', .62] }), folk_dain: ['w_bell_mallet', .55], folk_greta: ['w_bell_mallet', .55], folk_bjorn: ['w_silver_chalice', .62] };
 
 // ------------------------------------------------------------------------------------------- the town

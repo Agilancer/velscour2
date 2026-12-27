@@ -13,7 +13,7 @@ THE KINDS. Colours in this order, as many as one likes to give: the rest follow 
     roots     soil, bark, pale bark, moss     many=9 thick=11 (cm) fine=1 mossy=.2 leaves=.2                                     under great trees, inside a hill
     mud       dark, pale, water, splinter     tracks=.6 puddles=.3 stones=.3 slick=.5 ruts=0                                     where many have gone
     cracked   plate, pale, crack, in it       plate=34 (cm) curl=.6 gap=2.5 fine=.5 wholes=.2                                    a pond that has died
-    grass     soil, dark, pale, flower        long=16 (cm) tufts=.6 bare=.2 flowers=.2 lie=.5 (combed one way)                   meadow, heath, graves
+    grass     soil, dark, pale, flower        long=16 (cm) tufts=.6 bare=.2 flowers=.2 lie=.5 (combed one way) wind=0 (1: all of it leans the same way, no curls) many=1          meadow, heath, graves
     reeds     mud, reed, water, scum          water=.45 lying=1 long=38 scum=.3 stubs=.4                                         fen, flooded wood
     ripples   trough, crest, grain, pebble    waves=13 sharp=.5 cross=.35 pebbles=.25 wander=1                                   desert, sea floor
     salt      white, shade, brine, stain      plate=70 (cm) ridge=.8 crumbs=.6 brine=.3 stain=.3                                 a lake that has gone
@@ -220,9 +220,9 @@ def cracked(E, C, plate=34., curl=.6, gap=2.5, fine=.5, wholes=.2):
     K = E.cells((E.across * 100 / plate) ** 2, .3, .7, warp=9, wave=5); g = gap * E.cm / 2 * (1 + .5 * E.n(6, 40)); f = E.cells((E.across * 260 / plate) ** 2, .3, .5, warp=9, wave=20); r = np.clip(1 - f.e / (1.6 + 1.0 * E.n(4, 30)), 0, 1) * fine * (E.per(K.i) < .7); whole = st(E.blot(3), 1.9 - 3 * wholes, 2.5 - 3 * wholes); cr = (1 - st(K.e, g * .4, g + 1.6)) * (1 - whole); r = r * (1 - whole); up = np.clip(1 - np.abs(K.e - g - 5) / 13, 0, 1) * curl * (1 - whole); n, b = E.n(30, 240, .5), E.n(2, 14, 1.2)
     c = ramp(.42 + .13 * n + .12 * b + .30 * up, C[0] * .7, C[0], C[1]) * E.per(K.i, .80, 1.18)[..., None]; c = c * (1 - .55 * r)[..., None]; c = mix(c, C[2], np.clip(cr * 1.1, 0, 1)); fill = cr * st(E.blot(5), .2, 1.3); c = mix(c, C[3] * (1 + .2 * n)[..., None], fill * .7); return c, .52 + .22 * up + .05 * n + .05 * b - .5 * cr + .16 * fill - .18 * r
 @kind('#1d1912 #37401f #7e7a45 #8a6a80', 3.2, .85, .94, sat=.42)
-def grass(E, C, long=16., tufts=.6, bare=.2, flowers=.2, lie=.5):
-    c, h = earth(E, C[0], stones=240); W = st(E.blot(5) * tufts + E.n(20, 80, .8) * .4, -1.7 + 3.2 * bare, -.6 + 3.2 * bare); T = E.n(1, 5) * 1.2; mat = E.n(60, 300, .3); c = mix(c, ramp(.4 + .25 * mat, C[1] * .4, C[1] * .9), W * .9); h = h + W * (.12 + .04 * mat); l = long * E.cm / 2; P = np.array([C[1], C[1] * .7 + C[2] * .3, C[2], C[2] * .8])
-    for k in range(3): c, h = E.strew(c, h, int(2200 * (1 - .4 * bare)), 'needle', l * (1.1 - .15 * k), P[k:k + 2] * (.62 + .22 * k), wide=1.25, lift=.20, base=.34 + .12 * k, rise=.12, turn=T if lie > .15 else None, loose=1.35 - 1.1 * lie, bow=.16, where=W, tone=.22, dark=.30, vary=.5)
+def grass(E, C, long=16., tufts=.6, bare=.2, flowers=.2, lie=.5, wind=0., many=1.):
+    c, h = earth(E, C[0], stones=240); W = st(E.blot(5) * tufts + E.n(20, 80, .8) * .4, -1.7 + 3.2 * bare, -.6 + 3.2 * bare); T = E.n(1, 5) * 1.2 * (1 - .88 * wind) + .7 * wind; mat = E.n(60, 300, .3); c = mix(c, ramp(.4 + .25 * mat, C[1] * .4, C[1] * .9), W * .9); h = h + W * (.12 + .04 * mat); l = long * E.cm / 2; P = np.array([C[1], C[1] * .7 + C[2] * .3, C[2], C[2] * .8])
+    for k in range(3): c, h = E.strew(c, h, int(2200 * many * (1 - .4 * bare)), 'needle', l * (1.1 - .15 * k), P[k:k + 2] * (.62 + .22 * k), wide=1.25, lift=.20, base=.34 + .12 * k, rise=.12, turn=T if lie > .15 else None, loose=1.35 - 1.1 * lie, bow=.16, where=W, tone=.22, dark=.30, vary=.5)
     return E.strew(c, h, int(420 * flowers), 'petal', 1.5 * E.cm, [C[3], C[3] * 1.25, C[2] * 1.3], lift=.1, base=.8, rise=0, where=st(E.blot(4), .2, 1.) * W, dark=.3) if flowers else (c, h)
 @kind('#1f1a13 #8a7848 #141c1e #55602c', 3.4, .9, .80)
 def reeds(E, C, water=.45, lying=1., long=38., scum=.3, stubs=.4):

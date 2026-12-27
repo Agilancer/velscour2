@@ -18,6 +18,7 @@ const LOWDEEDS = {
 const DIP = { atk: [[0, [0, 0]], [.30, [6, -.04]], [.52, [8, -.08]], [.72, [16, -.16]], [.95, [16, -.16]], [1.42, [0, 0]]], inkpalm: [[0, [0, 0]], [.34, [12, 0]], [.68, [20, -.04]], [.90, [6, -.10]], [1.44, [6, -.10]], [1.76, [0, 0]]], inkstair: [[0, [0, 0]], [.90, [0, 0]], [1.0, [6, -.10]], [1.9, [6, -.10]], [2.24, [0, 0]]] };
 const mid = (a, b, u) => a.map((v, c) => v + (b[c] - v) * u);
 function hands(r, dt) {
+  put(r, 'hngh', [0, 0, 0], null, 0); r.lay = null;
   const s = r.now, k = r.foldk; if (!s) return; if (k < .01) { r.stood = null; } else {
     const H = r.stood ||= { L: null, R: null }, sc = s.scale || 1, m = r.moveW, P = H.at || (H.at = [s.x, s.z]), go = Math.hypot(s.x - P[0], s.z - P[1]) / sc; P[0] = s.x; P[1] = s.z; const dp = ((r.ph - (H.ph ?? r.ph)) % 1 + 1) % 1; H.ph = r.ph; if (dt > 0 && dp > 1e-4 && dp < .5) H.long = (H.long ?? 1.5) + (Math.min(2.6, go / dp) - (H.long ?? 1.5)) * Math.min(1, dt * 6);
     const half = Math.min(.42, (H.long ?? 1.5) * .3), L = r.layers.at(-1), n = L && /^(atk|ink\w+)$/.exec(L.name)?.[1], D = LOWDEEDS[n], own = D ? share(L) : 0; let free = 0; for (const l of r.layers) if (/^(rise|die|call|throne|inkread)/.test(l.name)) free = Math.max(free, share(l));
@@ -34,6 +35,10 @@ function hands(r, dt) {
   }
   writ(r);
 }
+/** The glory comes off its nape when the head strikes the floor, turns over once on its rim and lies flat; the head stays where it fell. */
+const falls = (r, L) => {
+  const h = r.id.head * 3, w = sstep(.86, 1.22, L.t), t = L.t; r.lay ||= [r.wp[h], r.wp[h + 2]]; if (w < .5) r.lay = [r.wp[h], r.wp[h + 2]]; put(r, 'hngh', [r.lay[0] + .52, .03 + .30 * Math.sin(Math.PI * Math.min(1, w)) * (1 - w * .5), r.lay[1] + .10], [track([[.86, 40], [1.22, 98, 'i'], [1.32, 114, 'o'], [1.44, 101, 'i'], [1.52, 107, 'o'], [1.62, 104]], t), 20 * w, 0], w);
+};
 /** The writ comes out of its mouth hand over hand, and then it is held up between both hands and read; at each name a hand lets go of it and says who is meant. */
 const NAMES = [[1.46, 0], [1.60, 1], [1.80, 1], [1.96, 0], [2.26, 0], [2.40, 1], [2.60, 1], [2.76, 0], [3.06, 0], [3.20, 1], [3.42, 1], [3.60, 0]];
 function writ(r) {
@@ -50,7 +55,7 @@ function writ(r) {
 /** It is felt when one of them lets go: a shoulder comes up, the knees give, a little higher each time. */
 const lighter = (r, add) => { const L = doing(r, /^inkspiral/); if (!L || L.t < .86 || L.t > 3.5) return; const t = (L.t - .86) / .35, i = Math.floor(t), u = (t - i) * .35, k = Math.min(1, u / .05) * Math.exp(-u * 9) * share(L), s = i % 2 ? 1 : -1; add('root', .012 * s * k, -.035 * k + .006 * Math.min(6, t), 0); add('hips', 0, 0, 2.2 * s * k); add('chest', -3.5 * k, 0, 6 * s * k); add('neck', 5 * k, 0, -4 * s * k); };
 function pose(r, st, dt, add) {
-  after(r, dt, hands); r.now = st;
+  after(r, dt, hands, falls); r.now = st;
   r.fold ??= 1; r.folds ??= 1; const to = r.fold, d = Math.min(1, dt * 1.7); r.folds += Math.max(-d, Math.min(d, to - r.folds)); const u = r.folds * r.folds * (3 - 2 * r.folds), ci = r.ci, PL = r.plus, down = !!st.still;
   for (const c of ['aL', 'fL', 'hL', 'aR', 'fR', 'hR']) { const i = ci[c] * 3, a = UP[c], b = DOWN[c], s = c.at(-1) === 'R' ? 1 : 1; let x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, z = a[2] + (b[2] - a[2]) * u; const l = Math.hypot(x, y, z); r.base[i] = x / l * s; r.base[i + 1] = y / l; r.base[i + 2] = z / l; }
   const L = r.layers[r.layers.length - 1], lies = L && L.name.startsWith('die') ? Math.max(0, 1 - L.t / .9) ** 2 : 1, k = r.foldk = down ? 0 : u * lies; lighter(r, add); if (k < .002) return;                     // dying undoes it

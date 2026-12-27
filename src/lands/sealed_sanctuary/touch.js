@@ -50,6 +50,13 @@ export const move = (r, n, p) => put(r, n, p, null, 1);
 export const stout = (r, n, P) => { const g = r.G3?.[n]; if (!g || g.stout) return; g.stout = true; g.p = [...g.p, ...P.flat()]; };
 /** The hand of the dead turns until the lowest of the points P (of what it holds, in the hand's space) lies on the floor; e: along what is held. */
 export const flop = (r, n, P, e, w = 1) => { const b = r.id[n], L = len(e); for (let k = 0; k < 3; k++) { let m = 9; for (const p of P) m = Math.min(m, spot(r, n, p)[1]); if (Math.abs(m - .004) < .003) return; const v = unit(way(r, n, e)); look(r, b, e, [v[0], Math.max(-.9, v[1] - (m - .004) / L), v[2]], w); } };
+/** What of him stands through a flat thing (bone n, which looks along its own z, half as wide as wide, from the height lo to hi): how much further ahead it has to be, so that every point of the bones in B is `least` behind it. */
+export const through = (r, n, B, wide, lo, hi, least = .05) => {
+  const c = r.id[n] * 3, X = way(r, n, [1, 0, 0]), Y = way(r, n, [0, 1, 0]), Z = way(r, n, [0, 0, 1]); let far = 0;
+  for (const b of B) { const P = r.G3?.[b]?.p, i = r.id[b]; if (!P || i === undefined) continue; for (let e = 0; e < P.length; e += 3) { qRot(Q, 32, r.wq, i * 4, P[e], P[e + 1], P[e + 2]); const d = [0, 1, 2].map((k) => r.wp[i * 3 + k] + Q[32 + k] - r.wp[c + k]), y = dot(d, Y); if (y < lo || y > hi || Math.abs(dot(d, X)) > wide) continue; far = Math.max(far, dot(d, Z) + least); } } return far;
+};
+/** What is carried on the back lies along the back, however that is bent: v0 is which way the back runs in the model. */
+export const along = (r, n, w) => { const line = (P) => unit([0, 1, 2].map((c) => P[r.id.neck * 3 + c] - P[r.id.hips * 3 + c])); look(r, r.id[n], (r.backs ||= line(r.rw)), line(r.wp), w); };
 /** The weapon of the right hand looks where it was modelled to look, whatever the list of everybody's weapons says (rig.js: armR.h). Before the first pose. */
 export const haft = (r, v = null) => { if (r.hafted) return; r.hafted = true; const u = v || r.steel?.u; if (u && r.armR.R) r.armR.R.h = unit([...u]); };
 /** Four ways of being hit that are one's own. b, f, l, r: [root, hips, spine, chest, neck, head] at the worst moment, struck from the front, from behind, from his left, from his right; feet: which foot catches it. */

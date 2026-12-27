@@ -215,7 +215,7 @@ def v_ink_post_d():
 
 
 # ------------------------------------------------------------------------------------------------ the great thing
-def treads(T, n, r0, r1, dy, y0, turn_, thick=.10, a0=0., gone=(), worn=True, stuff='jet', nose=True):
+def treads(T, n, r0, r1, dy, y0, turn_, thick=.10, a0=0., gone=(), worn=True, stuff='slate', nose=True):
     """Winding steps, one after another round a newel; every one is hollowed where everybody has stepped."""
     g = T.g; a = math.radians(turn_); first = None
     for i in range(n):
@@ -252,8 +252,8 @@ def v_ink_stair():
 def v_ink_step():
     """One of the forty. It comes up through the floor, or down out of the dark, as it is told."""
     from sealed_sanctuary_folk import slab
-    T = thing('v_ink_step', 24, light=.95, true=.85, scale=1.3); g = T.g; X, D, N = np.eye(3)[[0, 2, 1]]; T.add(slab(np.array([0, .0, -.42]), X, D, N, 1.62, .84, .17, g, dip=.045, chip=.02), 'jet'); T.add(tube([(-.78, -.012, -.425), (-.3, -.038, -.40), (.0, -.050, -.395), (.3, -.038, -.40), (.78, -.012, -.425)], .020, 5), 'nosing')
-    T.add(slab(np.array([0, -.16, -.33]), X, D, N, 1.34, .66, .62, g, dip=.0, chip=.05, nu=6), 'jet'); m, f = meld([lump((.62, .10, .30), g, (.04, -.74, .02), .3, 2), lump((.25, .13, .2), g, (-.36, -.72, .1), .3, 2)], .04, 2, 160, lambda V, N: .03 * nz(V, 7, 3), None); T.add(m, 'mortar', fine=f)
+    T = thing('v_ink_step', 24, light=.95, true=.85, scale=1.3); g = T.g; X, D, N = np.eye(3)[[0, 2, 1]]; T.add(slab(np.array([0, .0, -.42]), X, D, N, 1.62, .84, .17, g, dip=.045, chip=.02), 'slate'); T.add(tube([(-.78, -.012, -.425), (-.3, -.038, -.40), (.0, -.050, -.395), (.3, -.038, -.40), (.78, -.012, -.425)], .020, 5), 'nosing')
+    T.add(slab(np.array([0, -.16, -.33]), X, D, N, 1.34, .66, .62, g, dip=.0, chip=.05, nu=6), 'slate'); m, f = meld([lump((.62, .10, .30), g, (.04, -.74, .02), .3, 2), lump((.25, .13, .2), g, (-.36, -.72, .1), .3, 2)], .04, 2, 160, lambda V, N: .03 * nz(V, 7, 3), None); T.add(m, 'mortar', fine=f)
     for x, z, l in ((-.55, -.44, .5), (.18, -.44, .32), (.62, .1, .42), (-.2, .42, .4)): T.add(tube([(x, .0, z), (x * 1.02, -.12, z * 1.04), (x, -l, z * .96)], [.030, .022, .005], 5), 'ink')
     return T
 @make

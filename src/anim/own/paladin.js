@@ -46,7 +46,7 @@ export default warded({
   straps: { way: 20, at: [-.035, .008], deep: .095, arm: [.18, .055] },          // how the shield is buckled to him: buckle.js
   runPose: { ...LEFT, ...SHOULDER },
   gait: { step: 1.16, leap: 1.04, armSwing: 0, twist: 0, lean: 0, runLean: 0, bob: .3, weave: .02, carry: { R: [7, 9], hand: .7, nod: [2, 1.5] } },
-  moves: { ward: true, tread: true, level: [.1, .04], sink: [.055, 18], track: { stand: .17, walk: .11, run: .06, side: .20, toes: 62 }, plumb: { by: .75, most: 28 }, gaze: { by: .85, most: 46, up: 14 }, idle: ['paladin/idle4'], walk: { f: 'paladin/walk', b: 'paladin/walk2', l: 'paladin/strafe2', r: 'paladin/strafe' }, run: { f: 'paladin/run', b: 'paladin/run2', l: 'paladin/strafe3', r: 'paladin/strafe4' }, over: undefined, rest: .8, keep: { left: [0, .30, .70], sh: [0, .30, .75], right: [0, .80, .92] } },
+  moves: { ward: true, tread: true, level: [.1, .04], sink: [.055, 18], track: { stand: .17, walk: .11, run: .06, side: .20, toes: 62 }, plumb: { by: .75, most: 28 }, gaze: { by: .85, most: 46, up: 14, low: 8 }, idle: ['paladin/idle4'], walk: { f: 'paladin/walk', b: 'paladin/walk2', l: 'paladin/strafe2', r: 'paladin/strafe' }, run: { f: 'paladin/run', b: 'paladin/run2', l: 'paladin/strafe3', r: 'paladin/strafe4' }, over: undefined, rest: .8, keep: { left: [0, .30, .70], sh: [0, .30, .75], right: [0, .80, .92] } },
   // nobody about: the mace on the hip, the shield on the back, and he goes like a man who has a long way behind him and one before him. The left hand lies on the mace while he stands
   peace: {
     hip: { at: [-.02, .11], way: [-.88, -.47] }, back: { y: -.23, roll: 9 },

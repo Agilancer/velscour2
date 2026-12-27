@@ -22,13 +22,13 @@ def i_lantern(T, p, k, hangs):
 @head('blackiron wax', fire=.13)
 def i_tree(T, p, k, hangs):
     """a tree of candles: arms in one or two tiers, wax down everything"""
-    g = T.g; n = int(T.dial('arms', g.integers(4, 8))); L = [(p, 1.)]; tiers = int(T.dial('tiers', g.integers(1, 3)))
+    g = T.g; n = int(T.dial('arms', g.integers(4, 7))); L = [(p, 1.)]; tiers = int(T.dial('tiers', g.integers(1, 3)))
     for t in range(tiers):
         r = (.42 - .14 * t) * k; y = p[1] - .10 * k + .20 * t * k
-        for a in np.arange(n - t) / (n - t) * TAU + t * .5: d = A3(math.cos(a), 0, math.sin(a)); e = A3(p[0], y, p[2]) + d * r; rod(T, [A3(p[0], y - .12 * k, p[2]), A3(p[0], y - .20 * k, p[2]) + d * r * .6, e + (0, -.03, 0)], .016 * k, 0, 5, 2); L.append((e, g.uniform(.6, 1.1)))
+        for a in np.arange(n - t) / (n - t) * TAU + t * .5: d = A3(math.cos(a), 0, math.sin(a)); e = A3(p[0], y, p[2]) + d * r; rod(T, [A3(p[0], y - .12 * k, p[2]), A3(p[0], y - .20 * k, p[2]) + d * r * .6, e + (0, -.03, 0)], .016 * k, 0, 4, 1); L.append((e, g.uniform(.6, 1.1)))
     rod(T, [p - (0, .35 * k, 0), p + (0, .12 * k * tiers, 0)], .022 * k, 0); L[0] = (p + (0, .12 * k * tiers, 0), 1.2)
-    for e, s in L: h = .17 * k * s; T.add(put(lathe([(.055, 0), (.060, .02), (.02, .012)], 7), e, (0, 0, 0), k), T.c(0)); T.add(tube([e, e + (0, h * .3, 0), e + (0, h, 0)], [.034 * k, .024 * k, .022 * k], 6), T.c(1)); T.lit(e + (0, h + .02, 0), T.light, flame=.13 * k)
-    T.lamp = [round(float(p[1] + .25 * k), 2), T.light, 0, round(float(p[0]), 2), round(float(p[2]), 2)]
+    for e, s in L: h = .17 * k * s; T.add(put(lathe([(.02, 0), (.062, .02)], 6), e, (0, 0, 0), k), T.c(0)); T.add(tube([e, e + (0, h, 0)], [.034 * k, .023 * k], 5), T.c(1)); T.lit(e + (0, h + .02, 0), T.light, flame=.13 * k)
+    T.burns = [round(float(p[1] + .25 * k), 2), T.light, 0, round(float(p[0]), 2), round(float(p[2]), 2)]
 @head('blackiron coal', fire=.62)
 def i_brazier(T, p, k, hangs):
     """a basket of iron with a fire in it"""
@@ -37,11 +37,11 @@ def i_brazier(T, p, k, hangs):
     elif w == 'box': T.add(put(tube([(0, 0, 0), (0, .24, 0)], [.26, .36], 4), c, (0, 45, 0), k), T.c(0)); top = .24
     else: [T.add(tube([c + A3(math.cos(a) * .12, 0, math.sin(a) * .12) * k, c + A3(math.cos(a) * .30, .14, math.sin(a) * .30) * k, c + A3(math.cos(a) * .35, .36, math.sin(a) * .35) * k], .016 * k, 4), T.c(0)) for a in np.arange(n) / n * TAU]; [T.add(put(tube(ring((0, 0, 0), q, 11), .018, 4, False), c + (0, y * k, 0), (0, 0, 0), k), T.c(0)) for q, y in ((.29, .13), (.345, .30))]; T.add(put(dome(.27, .12, 9, 2), c, (0, 0, 0), k), T.c(1)); top = .16
     for _ in range(11): a = g.uniform(0, 6.3); T.add(rough(c + A3(math.cos(a) * r * g.uniform(0, .7), top * k + g.uniform(0, .06) * k, math.sin(a) * r * g.uniform(0, .7)), .075 * k, g, 0, .3), shining(T, g.uniform(.5, 1.), .75) if g.uniform() < .55 else T.c(1))
-    [T.add(tube([c + A3(math.cos(a) * .25, top - .03, math.sin(a) * .25) * k, c + A3(-math.cos(a) * .08, top + .2, -math.sin(a) * .08) * k], .028 * k, 5), T.st('char')) for a in (.4, 2.5, 4.6)]; T.lit(c + (0, (top + .02) * k, 0), T.light, flame=.62 * k, k=1.); [T.lit(c + A3(math.cos(a) * .15, top, math.sin(a) * .15) * k, T.light, flame=.62 * k, k=.7) for a in (1, 3.1, 5.2)]; T.lamp[0] = round(float(p[1] + .55 * k), 2); T.blow = 1
+    [T.add(tube([c + A3(math.cos(a) * .25, top - .03, math.sin(a) * .25) * k, c + A3(-math.cos(a) * .08, top + .2, -math.sin(a) * .08) * k], .028 * k, 5), T.st('char')) for a in (.4, 2.5, 4.6)]; T.lit(c + (0, (top + .02) * k, 0), T.light, flame=.62 * k, k=1.); [T.lit(c + A3(math.cos(a) * .15, top, math.sin(a) * .15) * k, T.light, flame=.62 * k, k=.7) for a in (1, 3.1, 5.2)]; T.burns[0] = round(float(p[1] + .55 * k), 2); T.blow = 1
 @head('beam sack blackiron', fire=.42)
 def i_torch(T, p, k, hangs):
     """a torch bound with rags and pitch"""
-    c = A3(*p); d = unit(T.dial('lean', (0, 1, .16))); T.add(tube([c - d * .55 * k, c + d * .02], [.026 * k, .034 * k], 6), T.c(0)); T.add(wob(tube([c - d * .02, c + d * .08 * k, c + d * .20 * k, c + d * .26 * k], [.045 * k, .075 * k, .07 * k, .03 * k], 8), T.g, .06, 6), T.st('tar')); T.coil(c + d * .03 * k, d, .055 * k, 2.4, .013 * k, stuff=T.c(1), n=7); T.add(tube([c - d * .12 * k, c - d * .05 * k], .042 * k, 7), T.c(2)); T.lit(c + d * .20 * k, T.light, flame=.42 * k); T.blow = 1; T.lamp[0] += round(.18 * k, 2)
+    c = A3(*p); d = unit(T.dial('lean', (0, 1, .16))); T.add(tube([c - d * .55 * k, c + d * .02], [.026 * k, .034 * k], 6), T.c(0)); T.add(wob(tube([c - d * .02, c + d * .08 * k, c + d * .20 * k, c + d * .26 * k], [.045 * k, .075 * k, .07 * k, .03 * k], 8), T.g, .06, 6), T.st('tar')); T.coil(c + d * .03 * k, d, .055 * k, 2.4, .013 * k, stuff=T.c(1), n=7); T.add(tube([c - d * .12 * k, c - d * .05 * k], .042 * k, 7), T.c(2)); T.lit(c + d * .20 * k, T.light, flame=.42 * k); T.blow = 1; T.burns[0] += round(.18 * k, 2)
 @head('clear#6a8a80 blackiron rope', hang=True)
 def i_jar(T, p, k, hangs):
     """light kept in a jar: something in it moves"""
@@ -49,9 +49,9 @@ def i_jar(T, p, k, hangs):
 @head('fungus fungus#6a5a48')
 def i_mushroom(T, p, k, hangs):
     """mushrooms whose gills give light"""
-    g = T.g; n = int(T.dial('many', 5))
+    g = T.g; n = int(T.dial('many', 4))
     for j in range(n):
-        a = g.uniform(0, 6.3); s = (1. if j == 0 else g.uniform(.35, .7)) * k; c = A3(*p) + A3(math.cos(a), 0, math.sin(a)) * (.0 if j == 0 else g.uniform(.10, .24)) * k; h = .46 * s; b = A3(g.normal(0, .05), 0, g.normal(0, .05)); T.add(tube([c - (0, .04, 0), c + b * .5 + (0, h * .5, 0), c + b + (0, h, 0)], [.055 * s, .036 * s, .045 * s], 6), T.c(0)); T.add(put(lathe([(.24, -.03), (.25, .02), (.19, .11), (.08, .16), (0, .17)], 10), c + b + (0, h, 0), (g.normal(0, 7), 0, g.normal(0, 7)), s), T.c(1, g.uniform(.85, 1.2))); T.add(put(lathe([(.05, -.01), (.235, -.035)], 10), c + b + (0, h, 0), (0, 0, 0), s), shining(T, .9)); [T.add(lump((.022, .012, .022), g, c + b + A3(math.cos(q) * .15, .125, math.sin(q) * .15) * s + (0, h * 0 + h, 0), 0, 0), shining(T, .7)) for q in g.uniform(0, 6.3, 4)]
+        a = g.uniform(0, 6.3); s = (1. if j == 0 else g.uniform(.35, .7)) * k; c = A3(*p) + A3(math.cos(a), 0, math.sin(a)) * (.0 if j == 0 else g.uniform(.10, .24)) * k; h = .46 * s; b = A3(g.normal(0, .05), 0, g.normal(0, .05)); T.add(tube([c - (0, .04, 0), c + b * .5 + (0, h * .5, 0), c + b + (0, h, 0)], [.055 * s, .036 * s, .045 * s], 5), T.c(0)); T.add(put(lathe([(.24, -.03), (.25, .02), (.17, .12), (0, .17)], 9), c + b + (0, h, 0), (g.normal(0, 7), 0, g.normal(0, 7)), s), T.c(1, g.uniform(.85, 1.2))); T.add(put(lathe([(.05, -.01), (.235, -.035)], 10), c + b + (0, h, 0), (0, 0, 0), s), shining(T, .9)); s > .5 * k and T.add(many([put(dome(.030, .016, 4, 1), c + b + A3(math.cos(q) * .15, .115, math.sin(q) * .15) * s + (0, h, 0)) for q in g.uniform(0, 6.3, 4)])[:2] + (None,), shining(T, .7))
     T.lit(A3(*p) + (0, .42 * k, 0), T.light)
 @head('rock clear')
 def i_crystal(T, p, k, hangs):
@@ -62,20 +62,20 @@ def i_skull(T, p, k, hangs):
     """a skull with candles on it, or a light behind its eyes (eyes=1)"""
     g = T.g; s = .20 * k; c = A3(*p) + (0, s * 1.05, 0); skull(T, c, s, T.c(0), g.uniform(-15, 15))
     if T.dial('eyes', g.uniform() < .4): [T.add(lump((s * .16, s * .18, s * .08), g, c + (e * s * .30, 0, s * .76), 0, 0), shining(T, 1.2)) for e in (-1, 1)]; T.lit(c + (0, 0, s), T.light)
-    else: [(T.add(tube([c + (x * s, s * .85, z * s), c + (x * s, s * (.95 + h), z * s)], [.05 * k, .032 * k], 6), T.c(1)), T.lit(c + (x * s, s * (.98 + h), z * s), T.light, flame=.12 * k)) for x, z, h in ((-.35, -.3, .6), (.1, -.1, 1.1), (.4, -.5, .35))]; T.add(wob(put(dome(s * .85, s * .30, 9, 2), c + (0, s * .72, -s * .2)), g, .05), T.c(1)); T.lamp[0] = round(float(c[1] + s * 2.4), 2)
+    else: [(T.add(tube([c + (x * s, s * .85, z * s), c + (x * s, s * (.95 + h), z * s)], [.05 * k, .032 * k], 6), T.c(1)), T.lit(c + (x * s, s * (.98 + h), z * s), T.light, flame=.12 * k)) for x, z, h in ((-.35, -.3, .6), (.1, -.1, 1.1), (.4, -.5, .35))]; T.add(wob(put(dome(s * .85, s * .30, 9, 2), c + (0, s * .72, -s * .2)), g, .05), T.c(1)); T.burns[0] = round(float(c[1] + s * 2.4), 2)
 @head('bronze coal', fire=.40)
 def i_bowl(T, p, k, hangs):
     """an oil bowl with a flame that never moves away"""
-    g = T.g; n = int(T.dial('lobes', g.choice([0, 6, 8]))); m = put(lathe([(.07, 0), (.05, .05), (.16, .10), (.30, .20), (.32, .25), (.29, .245), (.26, .19)], 14), p, (0, 0, 0), k); V = m[0].copy(); a = np.arctan2(V[:, 0] - p[0], V[:, 2] - p[2]); V[:, [0, 2]] = (V[:, [0, 2]] - [p[0], p[2]]) * (1 + (.07 * np.cos(a * n) if n else 0 * a))[:, None] + [p[0], p[2]]; T.add((V, m[1], m[2]), T.c(0)); T.add(put(dome(.27, .02, 12, 1), A3(*p) + (0, .19 * k, 0), (0, 0, 0), k), shining(T, .6, .5)); T.lit(A3(*p) + (0, .22 * k, 0), T.light, flame=.40 * k); [T.lit(A3(*p) + A3(math.cos(q) * .12, .21, math.sin(q) * .12) * k, T.light, flame=.4 * k, k=.6) for q in (.5, 2.6, 4.7)]; T.lamp[0] = round(float(p[1] + .42 * k), 2); T.blow = 1
+    g = T.g; n = int(T.dial('lobes', g.choice([0, 6, 8]))); m = put(lathe([(.07, 0), (.05, .05), (.16, .10), (.30, .20), (.32, .25), (.29, .245), (.26, .19)], 14), p, (0, 0, 0), k); V = m[0].copy(); a = np.arctan2(V[:, 0] - p[0], V[:, 2] - p[2]); V[:, [0, 2]] = (V[:, [0, 2]] - [p[0], p[2]]) * (1 + (.07 * np.cos(a * n) if n else 0 * a))[:, None] + [p[0], p[2]]; T.add((V, m[1], m[2]), T.c(0)); T.add(put(dome(.27, .02, 12, 1), A3(*p) + (0, .19 * k, 0), (0, 0, 0), k), T.st('tar#2a1c12', shine=.25)); T.lit(A3(*p) + (0, .22 * k, 0), T.light, flame=.40 * k); [T.lit(A3(*p) + A3(math.cos(q) * .12, .21, math.sin(q) * .12) * k, T.light, flame=.4 * k, k=.6) for q in (.5, 2.6, 4.7)]; T.burns[0] = round(float(p[1] + .42 * k), 2); T.blow = 1
 @head('coral coral#c0a080')
 def i_coral(T, p, k, hangs):
     """coral whose tips give light"""
     g = T.g
     def go(q, d, l, r, deep):
-        e = q + d * l; T.add(tube([q, (q + e) / 2 + g.normal(0, .06, 3) * l, e], [r, r * .8, r * .6], 5), T.c(0, g.uniform(.85, 1.15)))
+        e = q + d * l; T.add(tube([q, (q + e) / 2 + g.normal(0, .06, 3) * l, e], [r, r * .8, r * .6], 4), T.c(0, g.uniform(.85, 1.15)))
         if deep: [go(q + d * l * t, unit(d + g.normal(0, .55, 3) + (0, .15, 0)), l * .68, r * .66, deep - 1) for t in (.6, 1.)]
-        else: T.add(lump(r * 1.35, g, e, .1, 0), shining(T, 1.))
-    [go(A3(*p) - (0, .03, 0), unit((math.cos(a) * .5, 1, math.sin(a) * .5)), .26 * k, .045 * k, 2) for a in (0, 2.1, 4.2)]; T.lit(A3(*p) + (0, .5 * k, 0), T.light)
+        else: T.add(prism(e, d, r * 1.3, r * 2.4, g, 4, .5), shining(T, 1.))
+    [go(A3(*p) - (0, .03, 0), unit((math.cos(a) * .5, 1, math.sin(a) * .5)), .26 * k, .045 * k, 2 if a < 4 else 1) for a in (0, 2.1, 4.2)]; T.lit(A3(*p) + (0, .5 * k, 0), T.light)
 @head('brass porcelain glow')
 def i_coil(T, p, k, hangs):
     """a spiral that glows: wire round a rod, or a spring of light"""
@@ -83,7 +83,7 @@ def i_coil(T, p, k, hangs):
 @head('paper#c8a878 pole rope', hang=True)
 def i_paper(T, p, k, hangs):
     """a paper lamp: ball, drum or fish, ribs showing through"""
-    g = T.g; w = T.dial('shape', g.choice(['ball', 'drum', 'drop'])); h = .46 * k; y = p[1] - h - .08 * k if hangs else p[1]; c = A3(p[0], y, p[2]); R = dict(ball=[.05, .15, .19, .20, .18, .13, .05], drum=[.13, .14, .14, .14, .14, .14, .13], drop=[.03, .10, .17, .20, .16, .09, .04])[w]; Y = np.linspace(0, h, 7); T.add(tube([c + (0, v, 0) for v in Y], np.array(R) * k * 1.05, 10, shape=lambda a, i: 1 - .05 * (i % 2)), shining(T, .5, .66)); [T.add(put(tube(ring((0, 0, 0), (R[i] + .006) * k * 1.05, 10), .006 * k, 3, False), c + (0, Y[i], 0)), T.c(1, .7)) for i in (1, 2, 3, 4, 5)]; [T.add(tube([c + (0, v, 0), c + (0, v + s * .04 * k, 0)], (R[j] + .02) * k, 8), T.c(1, .6)) for v, s, j in ((0, -1, 0), (h, 1, 6))]; T.add(blades(c - (0, .05 * k, 0), (0, -1, 0), g, 9, .18 * k, .008), T.st('brocade')); T.lit(c + (0, h * .5, 0), T.light)
+    g = T.g; w = T.dial('shape', g.choice(['ball', 'drum', 'drop'])); h = .46 * k; y = p[1] - h - .08 * k if hangs else p[1]; c = A3(p[0], y, p[2]); R = dict(ball=[.05, .15, .19, .20, .18, .13, .05], drum=[.13, .14, .14, .14, .14, .14, .13], drop=[.03, .10, .17, .20, .16, .09, .04])[w]; Y = np.linspace(0, h, 7); T.add(tube([c + (0, v, 0) for v in Y], np.array(R) * k * 1.05, 10, shape=lambda a, i: 1 - .05 * (i % 2)), shining(T, .5, .66)); [T.add(put(tube(ring((0, 0, 0), (R[i] + .006) * k * 1.05, 10), .006 * k, 3, False), c + (0, Y[i], 0)), T.c(1, .7)) for i in (1, 3, 5)]; [T.add(tube([c + (0, v, 0), c + (0, v + s * .04 * k, 0)], (R[j] + .02) * k, 8), T.c(1, .6)) for v, s, j in ((0, -1, 0), (h, 1, 6))]; T.add(blades(c - (0, .05 * k, 0), (0, -1, 0), g, 9, .18 * k, .008), T.st('brocade')); T.lit(c + (0, h * .5, 0), T.light)
 @head('blackiron glow', hang=True)
 def i_cage(T, p, k, hangs):
     """a round cage with a ball of light in it"""
@@ -127,9 +127,9 @@ def st_bone(T, h, i): g = T.g; q = T.st('bone'); [T.add(tube([(math.cos(a) * .16
 @carry
 def st_figure(T, h, i): m = T.mark(); q = T.c(i) if T.word(i) in ('stone', 'marble', 'bronze', 'wax', 'salt') else T.st('stone'); person(T, (0, 0, 0), h * .94, q, arms='sword', n=8); T.P = [p for p in T.P if p['stuff'] != T.st('steel')]; T.r['mix'].pop(T.st('steel'), None); T.r['mix'].pop('q_steel_7c8088', None); rod(T, [(0, h * .50, .27), (0, h * .74, .27)], .03, q); return A3(0, h * .74, .27), False
 def w_plate(T, i, y0=.02, y1=.5): T.add(block(-.09, .09, y0, y1, -.34, -.27, T.g, .003, .02), T.c(i)); T.add(tube([(0, (y0 + y1) / 2, -.30), (0, (y0 + y1) / 2, -.18)], .05, 7), T.c(i))
-def lamp_(name, form, light='FIRE', colours='', of='', on='stand', foot=None, high=None, size=None, seed=None, tris=900, out=384, over='', extra=None, **dials):
+def lamp_(name, form, light='FIRE', colours='', of='', on='stand', foot=None, high=None, size=None, seed=None, tris=900, out=256, over='', extra=None, **dials):
     if form not in HEAD: raise SystemExit(f'{name}: no lamp called {form}. There are: ' + ' '.join(HEAD))
-    H = HEAD[form]; T = Quick(name, H['slots'], colours, of, seed, tris, out, over=over, blood=.05, **{**H['dials'], **dials}); T.light = hexed(light); T.blow = 0; g = T.g; k = size or (g.uniform(1.15, 1.35) if on == 'stand' else g.uniform(.9, 1.05) if on == 'wall' else g.uniform(1.0, 1.25)); T.s = int(g.integers(1, 900)); T.kind = form; T.holes = []
+    H = HEAD[form]; T = Quick(name, H['slots'], colours, of, seed, tris, out, over=over, blood=.05, **{**H['dials'], **dials}); T.light = hexed(light); T.lightword = light if light in LIGHTS else None; T.blow = 0; g = T.g; k = size or (g.uniform(1.15, 1.35) if on == 'stand' else g.uniform(.9, 1.05) if on == 'wall' else g.uniform(1.0, 1.25)); T.s = int(g.integers(1, 900)); T.kind = form; T.holes = []
     if on == 'stand':
         can = dict(mushroom=['branch', 'stone'], coral=['branch', 'stone'], crystal=['stone', 'tripod', 'branch'], skull=['bone', 'pole', 'stone'], torch=['pole', 'bone'], shell=['stone', 'tripod'], eye=['branch', 'bone'], tree=['pole', 'tripod'], brazier=['tripod', 'stone', 'pole'], bowl=['tripod', 'stone', 'figure', 'pole'], coil=['pole', 'tripod', 'stone']).get(form, ['hook', 'pole', 'branch'] if H['hang'] else ['pole', 'tripod', 'stone']); f = foot or str(g.choice(can)); f in STAND or exit(f'{name}: a lamp can not stand on {f}. It can on: ' + ' '.join(STAND)); h = high or {'brazier': 1.05, 'bowl': 1.10, 'mushroom': .9, 'coral': .95, 'crystal': 1.0, 'shell': 1.0}.get(form, 1.65) * g.uniform(.94, 1.1); p, hangs = STAND[f](T, h, 0); H['build'](T, p, k, hangs)
     elif on == 'wall':
@@ -138,11 +138,11 @@ def lamp_(name, form, light='FIRE', colours='', of='', on='stand', foot=None, hi
         else: T.add(block(-.10, .10, .02 if not hangs else .30, .46 if not hangs else .76, -.36, -.27, g, .003, .02), T.c(q) if isinstance(q, int) else q); p = A3(0, .24, .10) if not hangs else A3(0, .68, .10); rod(T, [(0, .16, -.30), (0, .10, -.08), (0, .13, .08), p] if not hangs else [(0, .56, -.30), (0, .74, -.15), (0, .76, .02), p], .020, q, 5, 2); f == 'scroll' and T.add(put(tube([(math.cos(a) * a * .013, math.sin(a) * a * .013, 0) for a in np.linspace(1, 11, 14)], .010, 4), (0, .30 if not hangs else .58, -.12), (0, 90, 0)), T.c(q) if isinstance(q, int) else q)
         H['build'](T, p, k * (.72 if form in ('brazier', 'bowl', 'tree', 'mushroom', 'coral') else .9), hangs)
     elif on == 'floor':
-        if H['hang'] or form in ('coil', 'cage', 'lantern', 'jar'): n = int(T.dial('many', g.integers(1, 4)))
+        if H['hang'] or form in ('coil', 'cage', 'lantern', 'jar'): n = int(T.dial('many', g.integers(1, 3 if form in ('paper', 'cage', 'coil') else 4)))
         else: n = 1
         if form in ('torch',): T.d['lean'] = (.25, 1, .1); [T.add(rough((math.cos(a) * .15, .05, math.sin(a) * .15), .11, g, 0, .25), T.st('stone')) for a in np.arange(7) * .9]; H['build'](T, A3(.08, .62, 0), k, False)
-        elif form == 'tree': [(T.add(tube([(x, -.02, z), (x, .05, z), (x, h, z)], [.075, .045, .04], 7), T.c(1)), T.lit((x, h + .02, z), T.light, flame=.13)) for x, z, h in zip(g.normal(0, .16, 9), g.normal(0, .16, 9), g.uniform(.07, .34, 9))]; T.add(wob(put(dome(.36, .05, 11, 2)), g, .06), T.c(1)); T.lamp = [.45, T.light, 0, 0, 0]
-        else: [H['build'](T, A3(*((0, 0) if j == 0 else (math.cos(j * 2.3) * .3, math.sin(j * 2.3) * .3)), 0)[[0, 2, 1]], k * (1 if j == 0 else g.uniform(.6, .8)), False) for j in range(n)]; T.lamp and T.lamp.__setitem__(0, max(T.lamp[0], .35))
+        elif form == 'tree': [(T.add(tube([(x, -.02, z), (x, .05, z), (x, h, z)], [.075, .045, .04], 7), T.c(1)), T.lit((x, h + .02, z), T.light, flame=.13)) for x, z, h in zip(g.normal(0, .16, 9), g.normal(0, .16, 9), g.uniform(.07, .34, 9))]; T.add(wob(put(dome(.36, .05, 11, 2)), g, .06), T.c(1)); T.burns = [.45, T.light, 0, 0, 0]
+        else: [H['build'](T, A3(*((0, 0) if j == 0 else (math.cos(j * 2.3) * .3, math.sin(j * 2.3) * .3)), 0)[[0, 2, 1]], k * (1 if j == 0 else g.uniform(.6, .8)), False) for j in range(n)]; T.burns and T.burns.__setitem__(0, max(T.burns[0], .35))
     else: raise SystemExit(f"{name}: a lamp is on='stand', 'wall' or 'floor'")
     T.sort = on; extra and extra(T, None, T); T.reach = T.blow
     T.brk = None; return T
@@ -259,15 +259,15 @@ def s_ice(T):
 def s_mushrooms(T):
     """mushrooms, knee high, a ring of small ones"""
     g = T.g
-    for j in range(int(T.dial('many', 7))): a = j * 2.4; r = 0 if j == 0 else g.uniform(.18, .40); s = 1.15 if j == 0 else g.uniform(.3, .75); c = A3(math.cos(a) * r, -.03, math.sin(a) * r); h = .46 * s; b = A3(g.normal(0, .05), 0, g.normal(0, .05)); T.add(tube([c, c + b * .4 + (0, h * .5, 0), c + b + (0, h, 0)], [.085 * s, .055 * s, .06 * s], 7), T.c(0)); T.add(put(lathe([(.05, -.02), (.27, -.04), (.28, .02), (.21, .13), (.09, .19), (0, .20)], 10), c + b + (0, h, 0), (g.normal(0, 8), 0, g.normal(0, 8)), s), T.c(1, g.uniform(.8, 1.2))); [T.add(put(dome(.028, .015, 5, 1), c + b + (0, h, 0) + A3(math.cos(q) * .17, .155, math.sin(q) * .17) * s, (0, 0, 0), s), T.c(0, 1.2)) for q in g.uniform(0, 6.3, 5) if s > .5]
+    for j in range(int(T.dial('many', 6))): a = j * 2.4; r = 0 if j == 0 else g.uniform(.18, .40); s = 1.15 if j == 0 else g.uniform(.3, .75); c = A3(math.cos(a) * r, -.03, math.sin(a) * r); h = .46 * s; b = A3(g.normal(0, .05), 0, g.normal(0, .05)); T.add(tube([c, c + b * .4 + (0, h * .5, 0), c + b + (0, h, 0)], [.085 * s, .055 * s, .06 * s], 6), T.c(0)); T.add(put(lathe([(.05, -.02), (.27, -.04), (.28, .02), (.19, .14), (0, .20)], 9), c + b + (0, h, 0), (g.normal(0, 8), 0, g.normal(0, 8)), s), T.c(1, g.uniform(.8, 1.2))); [T.add(put(dome(.028, .015, 5, 1), c + b + (0, h, 0) + A3(math.cos(q) * .17, .155, math.sin(q) * .17) * s, (0, 0, 0), s), T.c(0, 1.2)) for q in g.uniform(0, 6.3, 4) if s > .6]
 @small_('twig#4a3a30 nail pot#6a2028', 'wood', 12, goods='resin')
 def s_thornbush(T):
     """a thorn bush, berries or rags in it"""
-    g = T.g; W = [limb(T, [(0, -.04, 0), (math.cos(a) * .25, .42, math.sin(a) * .25), (math.cos(a) * .52, .52 * q, math.sin(a) * .52), (math.cos(a) * .6, .1, math.sin(a) * .6)], .034, .010, T.c(0, g.uniform(.8, 1.4)), 4, 2) for a, q in zip(np.arange(11) * .6, g.uniform(.6, 1.6, 11))]; T.add(many([thorn(p, g.normal(0, 1, 3) + (0, .4, 0), .12, .016, 3) for P in W for p in P[1:]])[:2] + (None,), T.c(1)); [T.add(lump(.035, g, p + (0, .03, 0), 0, 0), T.c(2)) for P in W for p in P[2:5:2]]
+    g = T.g; W = [limb(T, [(0, -.04, 0), (math.cos(a) * .25, .42, math.sin(a) * .25), (math.cos(a) * .52, .52 * q, math.sin(a) * .52), (math.cos(a) * .6, .1, math.sin(a) * .6)], .034, .010, T.c(0, g.uniform(.8, 1.4)), 4, 2) for a, q in zip(np.arange(8) * .80, g.uniform(.6, 1.6, 8))]; T.add(many([thorn(p, g.normal(0, 1, 3) + (0, .4, 0), .12, .016, 3) for P in W for p in P[1::2]])[:2] + (None,), T.c(1)); [T.add(lump(.035, g, p + (0, .03, 0), 0, 0), T.c(2)) for P in W for p in P[2:5:2]]
 @small_('oak beam blackiron', 'wood', 14, big=True, goods='nails')
 def s_cart(T):
     """a hand cart, loaded: load='sacks', 'corpse', 'hay', 'stones', 'empty'"""
-    g = T.g; T.add(slab((0, .40, 0), (.62, .05, 1.0)), T.c(0)); [T.add(plank((s * .31, .54, -.5), (s * .31, .54, .5), .2, .035, g, (s, 0, 0), seg=1), T.c(0, 1.1)) for s in (-1, 1)]; T.add(plank((-.31, .54, -.5), (.31, .54, -.5), .2, .035, g, (0, 0, -1), seg=1), T.c(0)); [T.add(tube([(s * .24, .40, -.4), (s * .25, .46, .5), (s * .22, .30, 1.15)], .028, 5), T.c(1)) for s in (-1, 1)]; [wheel_(T, (s * .42, .36, -.05), .36, 0, 1, 8, (0, 90, 0)) for s in (-1, 1)]; T.add(tube([(-.44, .36, -.05), (.44, .36, -.05)], .03, 5), T.c(1)); w = T.dial('load', g.choice(['sacks', 'corpse', 'hay', 'stones']))
+    g = T.g; T.add(slab((0, .40, 0), (.62, .05, 1.0)), T.c(0)); [T.add(plank((s * .31, .54, -.5), (s * .31, .54, .5), .2, .035, g, (s, 0, 0), seg=1), T.c(0, 1.1)) for s in (-1, 1)]; T.add(plank((-.31, .54, -.5), (.31, .54, -.5), .2, .035, g, (0, 0, -1), seg=1), T.c(0)); [T.add(tube([(s * .24, .40, -.4), (s * .25, .46, .5), (s * .22, .30, 1.15)], .028, 5), T.c(1)) for s in (-1, 1)]; [wheel_(T, (s * .42, .36, -.05), .36, 0, 1, 6, (0, 90, 0)) for s in (-1, 1)]; T.add(tube([(-.44, .36, -.05), (.44, .36, -.05)], .03, 5), T.c(1)); w = T.dial('load', g.choice(['sacks', 'corpse', 'hay', 'stones']))
     if w == 'sacks': [T.add(wob(put(dome(1, 1, 9, 3), (x, .42, z), (0, 0, 0), (.24, .26, .28)), g, .05), T.st('sack', None)) for x, z in ((-.1, -.2), (.12, .15))]
     elif w == 'hay': T.add(wob(put(dome(1, 1, 10, 3), (0, .42, 0), (0, 0, 0), (.36, .42, .52)), g, .06), T.st('straw')); T.add(blades(np.column_stack([g.normal(0, .2, 40), np.full(40, .66), g.normal(0, .25, 40)]), g.normal(0, 1, (40, 3)), g, 40, .22, .012), T.st('straw'))
     elif w == 'stones': [T.add(rough((g.normal(0, .14), .50 + .05 * (j % 3), g.normal(0, .24)), .13, g, 0, .2), T.st('stone')) for j in range(8)]
@@ -365,6 +365,6 @@ def wheel_(T, at, r, wood, iron, spokes=8, rot=(0, 0, 0), wide=.07):
 def s_wheel(T):
     """a cart wheel leaning on its axle, broken spokes"""
     g = T.g; wheel_(T, (0, .44, .0), .46, 0, 1, int(T.dial('spokes', 8)), (-16, g.uniform(-20, 20), 0)); T.add(tube([(-.5, .06, .22), (.45, .07, .28)], .05, 6), T.c(0)); T.add(cube((.1, -.02, -.16), (.5, .16, .16), g, .01, .02, (0, 12, 0)), T.c(0, .9))
-def small_piece(name, kind, colours='', of='', size=1., seed=None, tris=900, out=384, over='', brk=None, extra=None, **dials):
+def small_piece(name, kind, colours='', of='', size=1., seed=None, tris=900, out=256, over='', brk=None, extra=None, **dials):
     if kind not in SMALL: raise SystemExit(f'{name}: no small thing called {kind}. There are: ' + ' '.join(SMALL))
     K = SMALL[kind]; T = Quick(name, K['slots'], colours, of, seed, tris, out, over=over, **dials); T.s = int(T.g.integers(1, 900)); T.kind = kind; T.holes = []; K['build'](T); extra and extra(T, None, T); size != 1 and T.shift(0, k=size); T.sort = 'small'; o = {k: v for k, v in K['more'].items() if v is not False and k != 'light'}; T.brk = brk or [K['matter'], K['pieces'], o]; return T

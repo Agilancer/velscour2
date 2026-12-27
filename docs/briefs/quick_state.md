@@ -20,7 +20,7 @@ One builder takes one batch: three or four places next to each other on the road
 | **Phobos** ([cards](phobos_cards.md)) | `pennyless` 61, `quiet_watch` 67 | 32: `marches_gate` `cinder_quarter` `rookeries` `bone_yards`<br>33: `chainmarket` `drowned_wharf` `tanners_steps` `undercroft` `barracks_ward`<br>34: `mages_rise` `kings_mile` `bride_gaol` `dukes_row`<br>35: `city_wall` `phobos_marches` `cinder_spires` `castle_approach` |
 | **The Sky** ([cards](sky_cards.md)) | `cloudharbour` 69 | 36: `dead_armada` `sky_circus` `serpentine_tower` `gale_rigging`<br>37: `cloud_kraken` `storm_spire` `stormbreak_bastion` `islands_adrift`<br>38: `phoenix_hunt` `titan_wake` `cloudbreak_cloister` `clockwork_moon` `star_wreck`<br>39: `pearl_gates` `empyrean_citadel` `choir_of_none` `astral_plane`<br>40: `library_of_stars` `comet_road` `heralds_ship` `silent_throne` |
 | **Hell** ([cards](hell_cards.md)) | `last_candle` 77 | 41: `wound_edge` `infernal_plain` `flesh_pits` `blood_tide`<br>42: `halls_of_blood` `communion_deep` `shadow_labyrinth` `pandemonium` `arena_of_teeth`<br>43: `contract_archive` `abyssal_chasm` `starless_rift` `obsidian_coil`<br>44: `void_sanctum` `saint_furnace` `hell_siege` `cellar_door` |
-| **The Castle** ([cards](castle_cards.md)) | `ashwardens` 87 | 45: `lower_ward` `oubliettes` `castle_armoury` `great_hall`<br>46: `portrait_gallery` `ancient_library` `castle_menagerie`<br>47: `castle_sanctuaries` `treasury_velscour` `ember_storm_spires` `bone_blood_spires`<br>48: `throne_antechambers` `last_stair` `throne_above` |
+| **The Castle** ([cards](castle_cards.md)) | `ashwardens` 87 | 45: `lower_ward` `oubliettes` `castle_armoury` `great_hall`<br>46: `portrait_gallery` `ancient_library` `castle_menagerie`<br>47: `castle_sanctuaries` `treasury_velscour` `ember_storm_spires` `bone_blood_spires`<br>48: `throne_antechambers` `last_stair` |
 | **The Breach** ([cards](breach_cards.md)) | `tessariels_keep` 100 | 49: `altar_of_heresy` `hunt_board` `map_of_ash` `abyssal_rifts` `veilscar_march`<br>50: `elder_dragons` `hall_of_lords` `world_eater` `unbound` |
 
 ## What a quick place leaves out, on purpose
@@ -32,3 +32,5 @@ One builder takes one batch: three or four places next to each other on the road
 ## Afterwards
 
 The three critics, place by place in the order of the road, beginning with the six of the Vale that were merged before they were through: Drownmill, the Bellfounder's Yard, the Hanging Ossuary, the Sealed Sanctuary, the Abandoned Barracks, the Altar Beneath the Meat. Then the stairs themselves, which no critic has seen either.
+
+**Taken by another session** (quests, branch `claude/quests-epic`, 27 December 2026): the town `bellmourn` (with `src/lands/quicktown.js`) and the arena `throne_above`. Do not begin them here.

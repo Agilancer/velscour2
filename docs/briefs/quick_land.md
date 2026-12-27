@@ -9,14 +9,14 @@ So: first **every** place of the world gets a version one can play from the gate
 | | How much | From |
 |---|---|---|
 | Card | the place's own, in `docs/briefs/<region>_cards.md`: name, sentence, five colours, light, great thing, rule, foes, guardian, song | read it first; it decides |
-| Ground | three floors | `quickthing ground` |
-| Edges | three walls, one of them with something of the place in it (a window, a shelf, a niche with somebody); two posts, a stub; one or two things that stand beyond the edge | `quickthing wall`, `post` |
-| Stairs | they come by themselves (`style/level_layout.md`, Stairs and storeys); one of the place's own, which nobody else has: worn treads, what holds it at the sides, what lies on it | `quickthing stair`, kit key `stair` |
-| Light | one lamp that stands, one that hangs on the wall | `quickthing lamp` |
+| Ground | three floors | `quickplace.ground` |
+| Edges | three walls, one of them with something of the place in it (a window, a shelf, a niche with somebody); two posts, a stub; one or two things that stand beyond the edge | `quickplace.wall`, `post`, `stub`, `low`, `beyond` |
+| Stairs | they come by themselves (`style/level_layout.md`, Stairs and storeys); one of the place's own, which nobody else has: worn treads, what holds it at the sides, what lies on it | `quickplace.stair`, kit key `stair` |
+| Light | one lamp that stands, one that hangs on the wall | `quickplace.lamp` |
 | Great thing | one, as the card says, 4 to 8 m; made by hand, it is what one remembers | `atelier.py` |
-| Set pieces | three, one for each of the main rooms | `atelier.py`, `quickthing.py` |
-| Small things | four or five that break | `quickthing small` |
-| Rooms | a first, a last, and five or six between | `src/lands/quick.js`: `rooms` |
+| Set pieces | three, one for each of the main rooms | `quickplace.thing` with its parts, `atelier.py` |
+| Small things | four or five that break | `quickplace.small` |
+| Rooms | a first, a last, and five or six between | `src/lands/quickkit.js`: `rooms` |
 | Foes | **five** of the card's, brand new, five outlines one can tell apart as shadows: at least one low, one tall, one that is no person | `quickbody.py`, `quickbeast.py` |
 | Guardian | the card's, with three deeds of its own and two or three stages | the same |
 | Deeds | every foe has one deed that is only its own | `src/lands/quick.js`: `act` |
@@ -24,6 +24,10 @@ So: first **every** place of the world gets a version one can play from the gate
 | Song, voices, sky | the card's | in the land's own folder |
 
 The rest of the card's foes, more rooms and the fine work come with the critics' pass: a line in the paper says what was left out.
+
+### Ships, climbs, trains, sieges, hunts
+
+What the map marks as one of these is laid with a word of its own: `country: 'fleet'`, `'climb'`, `'train'`, `'siege'` or `'hunt'` in the kit, and its dials under `plan` (all of them, with what they stand at if nothing is said, in the head of [`src/lands/quick/kinds.js`](../../src/lands/quick/kinds.js)). Rooms, floors, light, small things and packs are said as for any other place; decks, railings, masts, cars, the engine, towers, breaches, ladders and the hill between two ledges are made by the ground plan and need no model. **Two places of one kind never get the same dials**: a fleet of six merchantmen on a black sea (`ships: 6, ahead: .35`), three hanged ones bow to stern in cloud (`ships: 3, ahead: 1, castles: 'aft', under: 'cloud'`), a tower (`way: 'round', rail: 'coping', brick: 'ashlar', flank: 0`), a pass over gaps (`way: 'switchback', broken: .6, width: 1`). Turn at least three dials away from the last place of that kind, and `under` or the brick besides. What lies below is `under`, a word (`sea blood cloud ice void earth fire mud`) or a row with its own colours, swell, foam and speed. `walls` still has to be said for a climb and a siege (a side that rises needs a wall); a fleet and a train need none. A hunt takes the rule `{ kind: 'beast' }` besides ([`beast.js`](../../src/lands/quick/beast.js)): the guardian is seen at the edge of the trees, is heard, and comes through once, before he is met. `rooms` stay small on a deck: nothing `tall` on it, for the mast and the shrouds are there already. See one of each before you begin: `TRIAL=1 node tools/tests/play.js area=trial_fleet shots=5,40` (`trial_climb trial_tower trial_train trial_siege trial_hunt`, in `tools/trial/lands.js`; the game itself never loads them), and try your own with `walls.mjs`, `heights.mjs`, `area.mjs` as ever.
 
 ## 2. How heavy it may be
 

@@ -73,9 +73,9 @@ def down(V, at):
 @make
 def knot_woman():
     """She tied them all: who went up, who went down, who was to wait. She has not looked at anybody since; she can tell who it is by the knot."""
-    T = Thing('knot_woman', 302, body=1, sat=.70, hue=((.92, .98, 1.13), .30), light=1.05, blood=0, height=1.92, S=1024, out=1024, fingers=0); g = T.g; at = T.at = joints(1.70, .92, 1.12, 1.0, .46, .03, neck=1.02, ahead=.012); k = at['neck'][1] / 1.56
-    q = man(T, at, .88, .90, .84, .9, tris=3300, stuff='drowned', head=dict(mouth=.35, nose=1., eyes=.75, gaunt=.95, brow=1., ears=(0, 0)), hands=dict(curl=.30, splay=1.5, long=1.55, thick=.80), feet=None, legs='', seed=9, limb_=.95); livid(T, at, k, col=(.13, .09, .12), much=.8); p, hk, mo = q.head; hp, ch, sp = at['hips'], at['chest'], at['spine']
-    v, f = garb(T, at, 'grime', trunk=(.014, .010, .020), arms=(.062, .050, .066), wide=.88, deep=.90, folds=.011, tris=1500, seed=5, rest=(.30, 1.))[:2]; body = [(v, f)]; ask = on(v, f)
+    T = Thing('knot_woman', 302, body=1, sat=.70, hue=((.92, .98, 1.13), .30), light=1.22, blood=0, height=1.92, S=1024, out=1024, fingers=0); g = T.g; at = T.at = joints(1.70, .92, 1.12, 1.0, .46, .03, neck=1.02, ahead=.012); k = at['neck'][1] / 1.56
+    q = man(T, at, .88, .90, .84, .9, tris=3100, stuff='drowned', head=dict(mouth=.35, nose=1., eyes=.75, gaunt=.95, brow=1., ears=(0, 0)), hands=dict(curl=.30, splay=1.5, long=1.55, thick=.80), feet=None, legs='', seed=9, limb_=.95); livid(T, at, k, col=(.13, .09, .12), much=.8); p, hk, mo = q.head; hp, ch, sp = at['hips'], at['chest'], at['spine']
+    v, f = garb(T, at, 'grime', trunk=(.014, .010, .020), arms=(.062, .050, .066), wide=.88, deep=.90, folds=.011, tris=1250, seed=5, rest=(.30, 1.))[:2]; body = [(v, f)]; ask = on(v, f)
     # stitched shut, so that she would not look down
     for x in (-1, 1): T.add(lump((.0145 * hk, .0100 * hk, .0100 * hk), g, p(x * .030, -.004, .068), 0, 2), 'drowned', bone='head'); [T.add(tube([p(x * .030 + o, .010, .080), p(x * .030 + o * 1.1, -.004, .0835), p(x * .030 + o * .9, -.018, .078)], .0019, 4), 'black', bone='head') for o in (-.012, -.004, .004, .012)]; T.spot(p(x * .030, -.004, .08), .020, (.09, .03, .035), .7, .6, p(x * .031, -.055, .075))
     # what she is wound into: from under the arms to the hips, cord upon cord, and a net over it

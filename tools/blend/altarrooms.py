@@ -46,7 +46,7 @@ def v_altar_rib():
 @make
 def v_altar_trunk():
     """All of it goes to one place. As thick as an oak, and warm, and if one lays an ear to it there is somebody walking."""
-    T = Thing('v_altar_trunk', 102, **GREAT, scale=1.9); g = T.g; C = Clay(.026); P = [(.0, .42, .0), (.05, .8, .04), (-.07, 1.5, .02), (.06, 2.3, -.05), (.0, 3.1, .02), (-.04, 3.7, .0)]; C.path(P, [.44, .34, .40, .33, .37, .36], .12, n=3); tips = []
+    T = Thing('v_altar_trunk', 102, **{**GREAT, 'light': 1.95}, scale=1.9); g = T.g; C = Clay(.026); P = [(.0, .42, .0), (.05, .8, .04), (-.07, 1.5, .02), (.06, 2.3, -.05), (.0, 3.1, .02), (-.04, 3.7, .0)]; C.path(P, [.44, .34, .40, .33, .37, .36], .12, n=3); tips = []
     for i in range(6): a = TAU * i / 6 + g.normal(0, .18); d = flat3(math.sin(a), 0, math.cos(a)); l = g.uniform(.95, 1.45); C.path([d * .18 + UP * .75, d * .46 + UP * .34, d * l * .72 + UP * .12, d * l + UP * -.02], [.20, .17, .11, .05], .09, n=3)
     for i in range(6): a = TAU * (i + .5) / 6 + g.normal(0, .2); d = flat3(math.sin(a), 0, math.cos(a)); l = g.uniform(.75, 1.15); e = d * l + UP * g.uniform(4.05, 4.35); C.path([d * .12 + UP * 3.2, d * .38 + UP * 3.62, d * l * .72 + UP * 3.92, e], [.21, .17, .13, .085], .09, n=3); tips.append((e, d))
     v, f = skinned(T, C, 'liver', 2900, lambda V, N: meaty(9, .036, .012, 1.6)(V, N) + .018 * np.sin(V[:, 1] * 9 + 2 * nz(V, 1.4, 3)) * sst(.5, 1., V[:, 1]) * sst(3.8, 3.2, V[:, 1]))

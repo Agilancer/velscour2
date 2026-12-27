@@ -8,6 +8,7 @@ import json, os, struct, sys
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb
 # per level: share of the triangles wished for; how wrong a big piece may be, and a loose one (shares of the height); how many of the many thin ones stay
 LEVELS = ((.42, .012, .0028, .80), (.16, .024, .0052, .50))
 NEAR, MID, FAR, WHOLE, DEAR = 1, 2, 4, 8, 16                               # what a point may say of itself: drawn at these levels; not thinned at all; not thinned here, though the rest of its piece is (elbows, a face)
@@ -69,7 +70,7 @@ def fewer(V, F, how, H=None, dear=None):
 
 
 def renew(f):
-    b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); bin_ = b[28 + n:]; node = next(q for q in g['nodes'] if 'lods' in (q.get('extras') or {})); X = node['extras']; assert not X.get('told'), 'its parts say for themselves at which level they are drawn, and only the book knows it: build it again (tools/blend/make.sh)'; p = g['meshes'][0]['primitives'][0]
+    b = glb.read(f); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); bin_ = b[28 + n:]; node = next(q for q in g['nodes'] if 'lods' in (q.get('extras') or {})); X = node['extras']; assert not X.get('told'), 'its parts say for themselves at which level they are drawn, and only the book knows it: build it again (tools/blend/make.sh)'; p = g['meshes'][0]['primitives'][0]
     a, v = g['accessors'][p['attributes']['POSITION']], g['accessors'][p['indices']]; view = lambda q: g['bufferViews'][q['bufferView']]; w = view(a); assert a['componentType'] == 5126 and not w.get('byteStride') or w.get('byteStride') == 12, 'points are packed'
     V = np.frombuffer(bin_, np.float32, a['count'] * 3, w['byteOffset']).reshape(-1, 3).astype(float); w = view(v); I = np.frombuffer(bin_, {5123: np.uint16, 5125: np.uint32}[v['componentType']], v['count'], w['byteOffset']).astype(int); was = [q[1] // 3 for q in X['lods']]
     F, R = levels(V, I[:X['lods'][0][1]].reshape(-1, 3)); raw = F.reshape(-1).astype({5123: np.uint16, 5125: np.uint32}[v['componentType']]).tobytes(); raw += b'\0' * (-len(raw) % 4)
@@ -77,7 +78,7 @@ def renew(f):
     for i in sorted(range(len(g['bufferViews'])), key=lambda i: g['bufferViews'][i].get('byteOffset', 0)):
         q = g['bufferViews'][i]; d = raw if i == k else bin_[q.get('byteOffset', 0):q.get('byteOffset', 0) + q['byteLength']]; q['byteOffset'] = len(out); q['byteLength'] = len(d); out += d + b'\0' * (-len(d) % 4)
     v['count'] = F.size; [v.pop(q, None) for q in ('min', 'max')]; X['lods'] = R; X['tris'] = len(F); g['buffers'][0]['byteLength'] = len(out); js = json.dumps(g, separators=(',', ':'), ensure_ascii=False).encode(); js += b' ' * (-len(js) % 4)
-    open(f, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(out)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(out), b'BIN\0') + out); return was, [q[1] // 3 for q in R]
+    glb.write(f, struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(out)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(out), b'BIN\0') + out); return was, [q[1] // 3 for q in R]
 
 
 if __name__ == '__main__':

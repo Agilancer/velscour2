@@ -1,12 +1,13 @@
 """Reads and writes the one kind of GLB this game uses: one mesh, WebP pictures, translation-only bones (tools/forge/forge.py writes the same)."""
-import json, struct, io, os
+import json, struct, io, os, sys
 import numpy as np
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb as packed
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 
 class Glb:
     def __init__(self, name):
-        self.name = name; self.path = name if name.endswith('.glb') else f'{ROOT}/assets/models/{name}.glb'; b = open(self.path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; self.g = json.loads(b[20:20 + n]); self.bin = b[20 + n + 8:]
+        self.name = name; self.path = name if name.endswith('.glb') else f'{ROOT}/assets/models/{name}.glb'; b = packed.read(self.path); n = struct.unpack('<I', b[12:16])[0]; self.g = json.loads(b[20:20 + n]); self.bin = b[20 + n + 8:]
         p = self.g['meshes'][0]['primitives'][0]; A = p['attributes']; self.att = A; self.pos = self.acc(A['POSITION']).astype(np.float64); self.nor = self.acc(A['NORMAL']).astype(np.float64)[:, :3] / 127; self.uv = self.acc(A['TEXCOORD_0']).astype(np.float64); c = self.g['accessors'][A['TEXCOORD_0']]
         if c.get('normalized'): self.uv /= 65535
         self.idx = self.acc(p['indices']).reshape(-1).astype(np.int64); self.extras = self.g['nodes'][0].get('extras', {}); self.height = self.extras.get('height', 1.); L = self.extras.get('lods'); self.tri = (self.idx[L[0][0]:L[0][0] + L[0][1]] if L else self.idx).reshape(-1, 3); self.bones = []
@@ -58,5 +59,5 @@ class Glb:
         out = {**{k: g[k] for k in ('asset', 'extensionsUsed', 'extensionsRequired', 'scene', 'scenes')}, 'nodes': nodes, 'images': images, 'textures': g['textures'], 'samplers': g['samplers'], 'materials': g['materials'], 'meshes': [{'name': self.name, 'primitives': [{**p, 'attributes': at, 'indices': ix}]}], 'skins': [{'joints': [2 + i for i in range(len(bones))], 'inverseBindMatrices': ibm, 'skeleton': 2}], 'accessors': accs, 'bufferViews': views}
         while len(buf) % 4: buf.append(0)
         out['buffers'] = [{'byteLength': len(buf)}]; j = json.dumps(out, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); f = path or self.path
-        with open(f, 'wb') as h: h.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(j) + 8 + len(buf)) + struct.pack('<II', len(j), 0x4E4F534A) + j + struct.pack('<II', len(buf), 0x004E4942) + bytes(buf))
+        packed.write(f, struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(j) + 8 + len(buf)) + struct.pack('<II', len(j), 0x4E4F534A) + j + struct.pack('<II', len(buf), 0x004E4942) + bytes(buf))
         return os.path.getsize(f)

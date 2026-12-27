@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 from bring import raster
 from tools.forge import forge as FG
 import intake as I, monsters as MO
-from stretch import Glb, OUT
+from stretch import Glb, OUT, glb
 from touchhand import Hand
 S = 2048; LUM = np.array([.30, .59, .11])
 step = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, np.float32) - a) / (b - a), 0, 1))
@@ -53,7 +53,10 @@ class Body(Hand):
         """What an earlier hand has bolted on comes off again."""
         n = s.extras().pop('own', None)
         if n is None or s.read: return
-        s.index(lambda k, q, f: f[(f < n).all(1)]); [s.lay(i, s.rows(i)[:n]) for i in s.prim()['attributes'].values()]; s.write()
+        m = len(s.rows(s.prim()['attributes']['POSITION'])); keep = np.arange(m) < n if isinstance(n, int) else np.ones(m, bool)          # a packed model names them by runs: first, how many, ...
+        if not isinstance(n, int):
+            for a, c in zip(n[::2], n[1::2]): keep[a:a + c] = False
+        new = np.cumsum(keep) - 1; s.index(lambda k, q, f: new[f[keep[f].all(1)]]); [s.lay(i, s.rows(i)[keep]) for i in s.prim()['attributes'].values()]; s.write()
     def bolt(s, slot, thing, bone, at, turn, size, look, part=None, hold=None, stretch=(1, 1, 1), both=False, **k):
         """A thing of ours (bolts.py) on the body: at: from the joint, metres for a body of ordinary size (x outwards when bone ends in *: both sides); turn: degrees about x, y, z; size: its longest side."""
         import armourer as A
@@ -175,7 +178,7 @@ class Body(Hand):
         g = s.G.g; b = bytearray()
         for i, v in enumerate(g['bufferViews']):
             d = s.new.get(i) or bytes(s.G.b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]); b += b'\0' * (-len(b) % 4); v['byteOffset'], v['byteLength'] = len(b), len(d); b += d
-        b += b'\0' * (-len(b) % 4); g['buffers'][0]['byteLength'] = len(b); j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); dry = getattr(s, 'dry', False); dry or open(s.G.path + '~', 'wb').write(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(b), len(j), 0x4E4F534A) + j + struct.pack('<II', len(b), 0x004E4942) + bytes(b)); dry or os.replace(s.G.path + '~', s.G.path); s.G.b = b; s.new = {}
+        b += b'\0' * (-len(b) % 4); g['buffers'][0]['byteLength'] = len(b); j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); dry = getattr(s, 'dry', False); dry or glb.write(s.G.path, struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(b), len(j), 0x4E4F534A) + j + struct.pack('<II', len(b), 0x004E4942) + bytes(b)); s.G.b = b; s.new = {}
     # ---- a quick look, without the game
     def shot(s, B, yaw=0, px=520, box=None):
         a = math.radians(yaw); X = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]]); P, n = s.V @ X.T, s.NV @ X.T; x0, x1, y0, y1 = box or (-.95 * s.k, .95 * s.k, -.03, 1.87 * s.k); f = px / (y1 - y0); q = np.stack([(P[:, 0] - x0) * f, (y1 - P[:, 1]) * f], 1) * 2; t = s.F[np.argsort(P[s.F][:, :, 2].mean(1))]; c = s.UV[t].mean(1) % 1; C = B[np.clip((c[:, 1] * S).astype(int), 0, S - 1), np.clip((c[:, 0] * S).astype(int), 0, S - 1)]; e = n[t].mean(1); e /= np.linalg.norm(e, axis=1, keepdims=True) + 1e-9; L = .42 + .58 * np.clip(e @ np.array([.3, .6, .74]), 0, 1); C = (np.clip(C * L[:, None], 0, 1) ** .9 * 255).astype(int); im = Image.new('RGB', (int((x1 - x0) * f) * 2, px * 2), (58, 58, 64)); d = ImageDraw.Draw(im)

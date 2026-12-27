@@ -1,8 +1,9 @@
 # hands.py : has every suit two hands, two feet and a head? Measures how far the skin of the last bones reaches past the wrist, in metres
-import json,struct,glob,sys,re,numpy as np
+import json,struct,glob,sys,re,os,numpy as np
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb as G
 CT={5120:np.int8,5121:np.uint8,5122:np.int16,5123:np.uint16,5125:np.uint32,5126:np.float32}; NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}
 def load(f):
-    b=open(f,'rb').read(); l=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+l]); B=b[28+l:]
+    b=G.read(f); l=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+l]); B=b[28+l:]
     def acc(i):
         a=j['accessors'][i]; v=j['bufferViews'][a['bufferView']]; t=CT[a['componentType']]; n=NC[a['type']]; o=v.get('byteOffset',0)+a.get('byteOffset',0); s=v.get('byteStride') or n*t().nbytes
         r=np.lib.stride_tricks.as_strided(np.frombuffer(B,np.uint8,offset=o)[:],(a['count'],n*t().nbytes),(s,1)); r=np.ascontiguousarray(r).view(t).astype(np.float32 if a.get('normalized') or t==np.float32 else np.int64)

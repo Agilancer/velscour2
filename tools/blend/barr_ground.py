@@ -10,7 +10,7 @@ from heath import S, LUM, g, step, pic, blot, tint, out, ROOT
 Y, X = np.mgrid[0:S, 0:S].astype(float)
 wrap = lambda d: (d + S / 2) % S - S / 2                                 # how far apart on a sheet that goes on over its edge
 def small(a, k): b = np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((S // k, S // k), Image.LANCZOS)).astype(float) / 255; return np.tile(b, (k, k, 1))          # the same surface, k times as fine
-RIME = np.array([.50, .555, .62])
+RIME = np.array([.575, .590, .615])                                   # white, hardly blue: the regiment wears blue, and has to be seen on it
 def rime(c, h, n, lo, hi, k=.8):
     """Hoar frost: it takes what stands up first. n: how much of it lies here."""
     r = np.random.default_rng(77); f = g(r.normal(size=(S, S)), .9); f = f / f.std(); w = step(n + f * .22, lo, hi) * k; return c * (1 - w[..., None]) + RIME * (.86 + .14 * np.clip(f, -1, 1))[..., None] * w[..., None], np.clip(h + w * .12, 0, 1)
@@ -19,7 +19,7 @@ def sole(x, y, a, L=70, W=13.5):
     dx, dy = wrap(X - x), wrap(Y - y); u = dx * np.cos(a) + dy * np.sin(a); v = -dx * np.sin(a) + dy * np.cos(a); wide = W * (.80 + .26 * np.clip(u / L * 2, -1, 1)); t = np.clip(1.15 - np.hypot(np.maximum(np.abs(u - L * .12) - L * .22, 0) / (L * .14), v / wide), 0, 1); q = np.clip(1.15 - np.hypot((u + L * .36) / (L * .15), v / (W * .74)), 0, 1); return np.clip(np.maximum(t, q) * 3, 0, 1)
 def parade():
     """Gravel rolled flat every morning. Four ranks of five to a sheet: where each of them stands is worn into it, heels together, toes at forty-five degrees. And the line they stand on, limed again each night."""
-    r = np.random.default_rng(3); a = small(pic('road_gravel'), 4) * .6 + small(pic('road_gravel', 1), 2) * .4; l = a @ LUM; h = .5 + (g(l, .8) - g(l, 9)) * 2.0; c = tint(a, (.105, .116, .138), (.350, .378, .420), 1.0); big = blot(5, 90); c = c * (1 + .10 * np.clip(big, -1.6, 1.6))[..., None]; prints = np.zeros((S, S)); lip = np.zeros((S, S))
+    r = np.random.default_rng(3); a = small(pic('road_gravel'), 4) * .6 + small(pic('road_gravel', 1), 2) * .4; l = a @ LUM; h = .5 + (g(l, .8) - g(l, 9)) * 2.0; c = tint(a, (.150, .150, .155), (.445, .440, .438), 1.0); big = blot(5, 90); c = c * (1 + .10 * np.clip(big, -1.6, 1.6))[..., None]; prints = np.zeros((S, S)); lip = np.zeros((S, S))
     for j in range(4):
         for i in range(5):
             if (i * 7 + j * 3) % 11 == 4: continue                          # some places have been empty for a long time
@@ -27,7 +27,7 @@ def parade():
             for q in (-1, 1): p = sole(x + 6 + 14, y + q * 19 + q * 8, q * .62 + r.normal(0, .06)) * deep; prints = np.maximum(prints, p)
     lip = np.clip(g(prints, 5) * 1.6 - prints * 1.6, 0, 1); h = h * (1 - prints * .55) + lip * .20; c = c * (1 - prints * .62)[..., None]
     d = np.abs(wrap(Y - S * .5 - blot(21, 60) * 1.5)); worn = blot(22, 26) * .5 + (l - l.mean()) * 5; line = step(17 - d, -2.5, 2.5) * step(worn + .75, -.15, .55); c = c * (1 - line[..., None] * .86) + np.array([.60, .615, .62]) * (.80 + .5 * (l - l.mean()) / l.std() * .25)[..., None] * line[..., None] * .86; h = np.clip(h + line * .10, 0, 1)
-    c, h = rime(c, h, (l - l.mean()) / l.std() * .5 + big * .5 + lip * 4.2 - prints * 3.5 - line, .45, 1.9, .80); return np.clip(c, 0, 1), np.clip(h, 0, 1)
+    c, h = rime(c, h, (l - l.mean()) / l.std() * .5 + big * .5 + lip * 4.2 - prints * 3.5 - line, .30, 1.8, .84); return np.clip(c, 0, 1), np.clip(h, 0, 1)
 def ruts():
     """Mud that froze while they were marching through it. The water in the ruts went first, and it went white."""
     r = np.random.default_rng(9); a = pic('dirt_1'); b = pic('fen_1', 1); w = blot(31, 80) * 9 + blot(32, 18) * 3; y = (Y + w) / S * 5; saw = np.abs((y % 1) - .5) * 2; cl = blot(33, 7); h = np.clip(.15 + saw * .55 + cl * .10 + blot(34, 26) * .06, 0, 1); c = tint(a, (.060, .060, .070), (.290, .275, .285), .95) * .65 + tint(b, (.045, .046, .056), (.230, .225, .240)) * .35; c = c * (.62 + .55 * step(h, .1, .75))[..., None]; n = np.zeros((S, S))

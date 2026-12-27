@@ -22,7 +22,13 @@ def lap(T, x0, x1, y0, y1, z, step=.29, stuff='barr_lime', t=.034, tar=0, gone=(
         for k, a, b in gone:
             if k == i: P = [(x0, a), (b, x1)]
         for a, b in P:
-            if b - a > .12: T.add(board((a, y + g.normal(0, .004), z + .012), (b, y + g.normal(0, .006), z + .012), w * 1.16, t, g, n=(0, .16, n), warp=.005, ragged=.0 if (a, b) == (x0, x1) else .05), 'barr_tar' if i < tar else stuff)
+            if b - a > .12: T.add((clap if (a, b) == (x0, x1) or b - a > 1.4 else board)((a, y + g.normal(0, .004), z + .012), (b, y + g.normal(0, .006), z + .012), w * 1.16, t, g, n=(0, .16, n), warp=.005, ragged=.0 if (a, b) == (x0, x1) else .05), 'barr_tar' if i < tar else stuff)
+def clap(a, b, w, t, g, n=(0, .16, 1), warp=.005, ragged=0.):
+    """board() for a wall: its face, its lower edge and its ends. Nobody sees the back of a weatherboard, and it is a third of the wall."""
+    a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b - a); d = (b - a) / L; n = unit(n); s = unit(np.cross(n, d)); n = np.cross(d, s); m = max(2, int(L / 1.5)); ph = g.uniform(0, 6); V, U = [], []; e = g.uniform(0, 1, 2) * ragged
+    for i in range(m + 1):
+        for x, f in ((-.5, -1), (-.5, 1), (.5, 1), (.5, -1)): y = e[0] + (L - e[0] - e[1]) * i / m; V.append(a + d * y + s * x * w + n * (f * t / 2 + math.sin(y * 2.2 + ph) * warp + warp * 2 * x * math.sin(ph))); U.append((y, x * w + ph + (f - 1) * .02))
+    V = np.array(V); F = grid(None, 3, m); z = m * 4; F = np.vstack([F, [(0, 1, 2), (0, 2, 3), (z, z + 2, z + 1), (z, z + 3, z + 2)]]); q = F[2]; F = F if np.cross(V[q[1]] - V[q[0]], V[q[2]] - V[q[0]]) @ n > 0 else F[:, ::-1]; F[-4:] = F[-4:] if np.cross(V[F[-4, 1]] - V[F[-4, 0]], V[F[-4, 2]] - V[F[-4, 0]]) @ d < 0 else F[-4:, ::-1]; return V, F, np.array(U)
 def slates(T, x0, x1, y0, z0, y1, z1, rows=5, w=.30, gone=.05, t=.016, stuff='barr_slate'):
     """A pent of slate from its eave (y0, z0) up to (y1, z1): every row lies on the one below, one in twenty has gone."""
     g = T.g; n = round((x1 - x0) / w); w = (x1 - x0) / n; a, b = np.array([0, y0, z0]), np.array([0, y1, z1]); d = b - a; L = np.linalg.norm(d); d = d / L; up = unit(np.cross(d, [1., 0, 0])); up = up if up[1] > 0 else -up; h = L / rows; V, F, U, o = [], [], [], 0
@@ -36,7 +42,7 @@ def slates(T, x0, x1, y0, z0, y1, z1, rows=5, w=.30, gone=.05, t=.016, stuff='ba
 def icicles(T, a, b, n=12, l=.30, r=.020, stuff='barr_ice'):
     """What the eaves have wept."""
     g = T.g; a, b = np.array(a, float), np.array(b, float)
-    for x in np.sort(g.uniform(0, 1, n)): p = a + (b - a) * x; L = l * g.uniform(.25, 1.2) ** 1.4; k = r * (.6 + L / l * .5); T.add(tube([p + UP * .02, p - UP * L * .25, p - UP * L * .7, p - UP * L], [k, k * .8, k * .42, .001], 5, shape=lambda a_, i: 1 + .12 * math.cos(2 * a_ + i)), stuff)
+    for x in np.sort(g.uniform(0, 1, n)): p = a + (b - a) * x; L = l * g.uniform(.25, 1.2) ** 1.4; k = r * (.6 + L / l * .5); T.add(tube([p + UP * .02, p - UP * L * .42, p - UP * L], [k, k * .68, .001], 4, False), stuff)
 DRY, WET = (.105, .040, .026), (.150, .018, .014)
 def gore(T, p, k=1., runs=3, L=.30, n=(0, 0, 1), down=(0, -1, 0), spat=7, wet=.42):
     """Blood on something that stands: a core that has gone dark, a brown rim round it, thin runs that end in a drop, and what flew. n: the way the surface looks."""
@@ -60,16 +66,19 @@ def lantern(T, c, k=1., pane='barr_pane', post=None):
         for z in (-1, 1): T.add(tube([c + np.array([x * .100, -.16, z * .100]) * k, c + np.array([x * .122, .16, z * .122]) * k], .013 * k, 4), 'barr_iron')
     for y in (-.02,): [T.add(tube([c + np.array([a, y, b]) * k, c + np.array([a2, y, b2]) * k], .007 * k, 4), 'barr_iron') for a, b, a2, b2 in ((-.112, .112, .112, .112), (-.112, -.112, .112, -.112), (.112, -.112, .112, .112), (-.112, -.112, -.112, .112))]
     V, F, U = lathe([(.19, .15), (.175, .175), (.07, .27), (.05, .29), (.055, .34), (.001, .36)], 4); T.add((V @ turn((0, 45, 0)).T * k + c, F, U), 'barr_iron'); a = np.linspace(0, TAU, 11); T.add(tube(np.column_stack([np.cos(a) * .05, .40 + np.sin(a) * .05, a * 0]) * k + c, .009 * k, 5, False), 'barr_iron')
-def button(T, p, n=(0, 0, 1), r=.014): p, n = np.array(p, float), unit(n); return T.add(tube([p - n * .006, p + n * .009], [r, r * .7], 5), 'barr_brass')
-def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth=.6, gaunt=.8, eyes=.0), drop=1.42, tris=(1100, 900, 500, 260), hang=0., lean=0., hands=True, boots=True, cap=False, stuff='pallor', number_=None, bend=None, skirt=.50, belts=True):
+def button(T, p, n=(0, 0, 1), r=.014): p, n = np.array(p, float), unit(n); c = tube([p - n * .004, p + n * .012], [r, .001], 5, False); return T.add(c, 'barr_brass')
+def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth=.6, gaunt=.8, eyes=.0), drop=1.42, tris=(1100, 900, 500, 260), hang=0., lean=0., hands=True, boots=True, cap=False, stuff='pallor', number_=None, bend=None, skirt=.50, belts=True, brass=None, cell=.0068):
     """One of the garrison as a thing among things: at attention, arms down his sides. bend(at): what has been done to his joints. Gives back the numbers of his parts, for again()."""
     n0, s0 = len(T.P), len(T.spots); at = joints(1.80, 1., 1.02, 1., drop, lean)
     for q in 'LR': at['foot' + q] = at['foot' + q] * [.55, 1, 1]; at['shin' + q] = at['shin' + q] * [.78, 1, 1]
     if hang: at['head'] = at['neck'] + unit([hang, .62, .55]) * .13; [at.__setitem__('foot' + q, at['foot' + q] + np.array([0, -.03, .03])) for q in 'LR']
     if bend: bend(at)
     lift = 1.80 / 1.9 * 1.56 - at['neck'][1] if bend else 0.; [at.__setitem__(b, at[b] + UP * lift) for b in at]          # flesh.man takes his size from how high his neck is: whoever sits or rides is made standing-high and put down afterwards
-    man(T, at, gaunt=.75, head=head, hands=dict(curl=.35) if hands else None, feet=None, tris=tris[0], stuff=stuff, seed=seed, cell=.0075, claws=.0); garb(T, at, legs, legs=(.108, .085, .078), seed=seed + 1, tris=tris[2], cell=.010, folds=.012)
-    v, f = garb(T, at, coat, trunk=(.036, .050, .062), arms=(.082, .072, .062), seed=seed + 2, tris=tris[1], cell=.010, folds=.012, extra=lambda C, q: [C.on('hips'), C.path([q(0, 1.05, .01), q(0, .80, .01), q(0, .62, .02)], [.165, .185, .205], .04) if 0 else C.cap(q(0, 1.02, .0), q(0, skirt + .06, .01), .148, .186, .05) if skirt else None])
+    from barr_wear import garb, bare                                        # the regiment's tailor (that book reads this one first)
+    m = len(T.P); man(T, at, gaunt=.75, head=head, hands=dict(curl=.35) if hands else None, feet=None, tris=tris[0], stuff=stuff, seed=seed, cell=cell, claws=.0); coat and bare(T, seen(at), m)
+    if tris[2]: garb(T, at, legs, legs=(.108, .085, .078), seed=seed + 1, tris=tris[2], cell=.009, folds=.014)
+    else: [T.add(tube([at['shin' + q], (at['shin' + q] + at['foot' + q]) / 2, at['foot' + q]], [.080, .080, .078], 7, False), legs) for q in 'LR']          # under a skirt that comes down to his boots
+    v, f = garb(T, at, coat, trunk=(.036, .050, .062), arms=(.082, .072, .062), seed=seed + 2, tris=tris[1], cell=.009, folds=.014, extra=lambda C, q: [C.on('hips'), C.path([q(0, 1.05, .01), q(0, .80, .01), q(0, .62, .02)], [.165, .185, .205], .04) if 0 else C.cap(q(0, 1.02, .0), q(0, skirt + .06, .01), .148, .186, .05) if skirt else None])
     if skirt and coat:                                                      # it falls straight, in folds, and ends in an edge
         hy, Hy = at['hips'][1] - (.98 - skirt) * .93, at['hips'][1]; hx = at['hips'][[0, 2]]
         for p in (T.P[-1],):
@@ -78,13 +87,21 @@ def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth
         v = T.P[-1]['V']
     if coat:
         c, u = at['neck'], unit(at['head'] - at['neck']); c = c - u * .035; T.add(tube([c - u * .010 + Z * .008, c + u * .022 + Z * .006, c + u * .058 + Z * .004], [.076, .070, .067], 9, False), legs)
-        if belts: ask = on(v, f); F0 = at['neck'][1] / 1.56; [band(T, v, f, [np.array([s * .115, 1.50 * F0, .16 + at['chest'][2]]), np.array([s * .075, 1.38 * F0, .24 + at['chest'][2]]), np.array([.0, 1.24 * F0, .24 + at['chest'][2]]), np.array([-s * .070, 1.12 * F0, .24 + at['spine'][2]]), np.array([-s * .130, 1.00 * F0, .20 + at['spine'][2]])], w=.056, t=.008, stuff='barr_chalk', off=.013, k=2) for s in (-1, 1)]
+        if belts: ask = on(v, f); F0 = at['neck'][1] / 1.56; [band(T, v, f, [np.array([s * .115, 1.50 * F0, .16 + at['chest'][2]]), np.array([s * .075, 1.38 * F0, .24 + at['chest'][2]]), np.array([.0, 1.24 * F0, .24 + at['chest'][2]]), np.array([-s * .070, 1.12 * F0, .24 + at['spine'][2]]), np.array([-s * .130, 1.00 * F0, .20 + at['spine'][2]])], w=.056, t=.010, stuff='barr_chalk', off=.024, k=2) for s in (-1, 1)]
     if boots:
         for q in 'LR': m = len(T.P); up = UP * (at['foot' + q][1] - .095) if bend else UP * 0; shoe(T, {b: v - up for b, v in at.items()}, q, tris=tris[3], tall=.26, r=.066); move(T, m, len(T.P), up)
-    for y in (1.44, 1.24, 1.04) if tris[1] < 600 else (1.44, 1.34, 1.24, 1.14, 1.04):
+    for y in brass or ((1.44, 1.24, 1.04) if tris[1] < 600 else (1.44, 1.34, 1.24, 1.14, 1.04)):
         for x in (-.055, .055): p, n = on(v, f)(np.array([x, y * at['neck'][1] / 1.56, .4])); button(T, p, n)
     if lift: move(T, n0, len(T.P), UP * -lift); T.spots[s0:] = [[*(np.array(z[:3]) - UP * lift), *(np.array(z[3:6]) - UP * lift), *z[6:]] for z in T.spots[s0:]]; [at.__setitem__(b, at[b] - UP * lift) for b in at]
     return n0, len(T.P), at
+def seen(at):
+    """For bare(): what is left of somebody in a greatcoat, however he sits: his head, his neck, his hands."""
+    k = at['neck'][1] / 1.56; n, u = at['neck'], unit(at['head'] - at['neck'])
+    def f(V):
+        m = ((V - n) @ u > -.012 * k) & (np.linalg.norm(V - at['head'] - u * .05 * k, axis=1) < .26 * k)
+        for q in 'LR': h = at['hand' + q]; d = unit(h - at['fore' + q]); m |= ((V - h) @ d > -.07 * k) & (np.linalg.norm(V - h - d * .08 * k, axis=1) < .19 * k)
+        return m
+    return f
 def move(T, a, b, at=(0, 0, 0), rot=(0, 0, 0), about=(0, 0, 0)):
     """Takes parts from where they were made to where they belong."""
     R = turn(rot); c = np.array(about, float)
@@ -204,8 +221,10 @@ def v_barr_colours():
     # the yard, and who hangs from it
     yard = 5.95; T.beam((-2.75, yard, .06), (2.75, yard, .06), .17, .17, 'barr_deal', bow=.0, nick=.008)
     for q in (-1, 1): T.add(tube([(q * .12, 7.1, .05), (q * 2.35, yard + .08, .06)], .018, 5), 'barr_iron'); T.beam((q * .10, yard - .85, .06), (q * .85, yard - .08, .06), .10, .10, 'barr_deal', bow=0, nick=.006)
-    a, b, at = trooper(T, seed=21, hang=.35, tris=(620, 620, 300, 150), cap=False); top = at['neck'][1] + .05; T.coil((0, top, .01), UP, .075, 3, .015); T.rope([(.05, top + .02, -.05), (.03, top + .3, -.02), (0, top + 1.0, 0)], .016, k=1); T.add(board((-.15, 1.18, .235), (.15, 1.18, .235), .20, .018, g, Z, 0, 0), 'barr_lime'); T.add(tube([(-.13, 1.27, .22), (-.06, top - .04, .10)], .006, 4), 'rope'); T.add(tube([(.13, 1.27, .22), (.06, top - .04, .10)], .006, 4), 'rope'); c = len(T.P); number(T, '6', (0, 1.18, .25), .14, r=.014); drop = yard - .08 - (top + 1.0); move(T, a, c, (-2.35, drop, .06)); T.spots = [[*(np.array(s[:3]) + [-2.35, drop, .06]), *(np.array(s[3:6]) + [-2.35, drop, .06]), *s[6:]] for s in T.spots]
-    for x, r in ((-1.25, 7), (1.25, -5), (2.35, 11)): T.again(a, c, (x + 2.35, 0, 0), (0, r, 0), about=(-2.35, 0, .06))
+    X = (-2.35, -1.25, 1.25, 2.35)
+    for j, (no_, sd, hg, hd) in enumerate((('6', 21, .35, dict(mouth=.7, gaunt=.9, eyes=0)), ('11', 27, -.42, dict(mouth=1., gaunt=.6, eyes=0, nose=.4)))):
+        s0 = len(T.spots); a, b, at = trooper(T, seed=sd, hang=hg, tris=(760, 540, 210, 84), head=hd, brass=(1.40, 1.12), cell=.0074); top = at['neck'][1] + .05; T.coil((0, top, .01), UP, .075, 2, .016, n=7); T.rope([(.05, top + .02, -.05), (.03, top + .3, -.02), (0, top + 1.0, 0)], .016, k=1, n=4); T.add(board((-.15, 1.18, .235), (.15, 1.18, .235), .20, .018, g, Z, 0, 0), 'barr_lime'); [T.add(tube([(q * .13, 1.27, .22), (q * .06, top - .04, .10)], .006, 3, False), 'rope') for q in (-1, 1)]; c = len(T.P); number(T, no_, (0, 1.18, .25), .14, r=.014); gore(T, at['head'] + [0, -.07, .10], .7, 3, .30)
+        d = np.array([X[j], yard - .08 - (top + 1.0), .06]); move(T, a, c, d); T.spots[s0:] = [[*(np.array(s[:3]) + d), *(np.array(s[3:6]) + d), *s[6:]] for s in T.spots[s0:]]; T.again(a, c, (X[j + 2] - X[j], 0, 0), (0, (-9, 11)[j], 0), about=(X[j], 0, .06))
     # the flag: skins of all sizes, sewn as they came off, stiff with frost, in the shape the last wind gave it
     x0, y0, WW, HH = .15, 8.88, 3.75, 2.45; F_ = lambda u, v: np.array([x0 + u * (1 - .012 * v), y0 - v - .034 * u ** 1.7 - .03 * math.sin(u * 2.6) * v, .05 + (.10 + .12 * u) * math.sin(u * 2.45 + v * .5) + .05 * v * math.cos(u * 3.4)]); face_ = lambda u, v: unit(np.cross(F_(u + .05, v) - F_(u - .05, v), F_(u, v - .05) - F_(u, v + .05)))
     grid_ = {}; ends = [3.75, 3.62, 3.70, 3.35, 2.55]; cols = [0, .46, 1.12, 1.62, 2.34, 2.90, 3.75]; rows = [0, .52, 1.16, 1.72, 2.45]
@@ -228,10 +247,10 @@ def v_barr_colours():
             for (di, dj) in ((1, 0), (0, 1)):
                 if (i + di, j + dj) not in grid_ or (di and j in (0, 4)) or (dj and i in (0, 6)) or (j == 3 and di and i > 3) or (j == 3 and dj and i > 4): continue
                 a, b = grid_[i, j], grid_[i + di, j + dj]; L = np.linalg.norm(b - a); w = np.array([b[1] - a[1], a[0] - b[0]]) / (L + 1e-6) * .045
-                for t in np.arange(.06, L, .125): q = a + (b - a) * (t + g.normal(0, .015)) / max(L, .01); e1, e2 = q - w + (b - a) * .10 / max(L, .2) * .2, q + w; T.add(tube([F_(*e1) + face_(*e1) * .016, F_(*e2) + face_(*e2) * .016], .0065, 3, False), 'twine')
+                for t in np.arange(.06, L, .125): q = a + (b - a) * (t + g.normal(0, .015)) / max(L, .01); e1, e2 = q - w + (b - a) * .10 / max(L, .2) * .2, q + w; T.spot(F_(*e1), .010, (.060, .042, .034), .9, .9, F_(*e2)); T.spot(F_(*q), .020, (.26, .10, .075), .5, .8, F_(*(q + (b - a) / max(L, .01) * .12)))
     def arm(u, v, d, L, stuff):                                              # one was sewn in with his sleeves on
         p = F_(u, v); d = unit(d); s = unit(np.cross(d, Z)); T.add(tube([p - d * .05, p + d * L * .30 + Z * .02, p + d * L * .62 - Z * .02, p + d * L], [.062, .046, .036, .024], 7, flat=.22), stuff); [T.add(tube([p + d * L * .96 + s * k_ * .010, p + d * (L + .07) + s * k_ * .020, p + d * (L + .115 - abs(k_) * .012) + s * k_ * .026 + Z * g.normal(0, .012)], [.0095, .0085, .004], 4), stuff) for k_ in (-1.5, -.5, .5, 1.5)]; T.add(tube([p + d * L * .90 + s * .02, p + d * L * 1.02 + s * .055], [.011, .006], 4), stuff)
-    for u, v, d, L, st in ((.35, 2.42, (-.10, -1, 0), .52, 'flesh'), (.98, 2.50, (.12, -1, 0), .56, 'flesh'), (1.62, 2.38, (.05, -1, 0), .40, 'pallor'), (2.22, 2.40, (.25, -1, 0), .46, 'pallor'), (3.70, .30, (1, -.30, .1), .50, 'flesh'), (3.60, 1.10, (1, -.55, 0), .44, 'pallor'), (3.30, 1.70, (.8, -.9, 0), .46, 'flesh')): arm(u, v, d, L, st)
+    for u, v, d, L, st in ((.35, 2.42, (-.10, -1, 0), .52, 'flesh'), (.98, 2.50, (.12, -1, 0), .56, 'flesh'), (1.62, 2.38, (.05, -1, 0), .40, 'pallor'), (2.22, 2.40, (.25, -1, 0), .46, 'pallor'), (3.70, .30, (1, -.30, .1), .50, 'flesh'), (3.60, 1.10, (1, -.55, 0), .44, 'pallor')): arm(u, v, d, L, st)
     p = F_(1.36, .84); fn = face_(1.36, .84); s_ = 1 if fn[2] > 0 else -1; fn = fn * s_; dx = unit(F_(1.46, .84) - F_(1.26, .84)); dy = np.cross(fn, dx) * s_; dy = dy if dy[1] > 0 else -dy          # and one with his face
     fc, _ = meld([lump((.105, .145, .028), g, (0, 0, 0), .05, 3), lump((.024, .050, .030), g, (0, .005, .022), .05, 2), lump((.095, .018, .022), g, (0, .050, .016), .1, 2)], .012, 2, 260); R_ = np.array([dx, dy, fn]); T.add((np.asarray(fc[0]) @ R_ + p + fn * .012, fc[1], None), 'flesh')
     for x, y, r in ((-.042, .022, .020), (.042, .022, .020), (-.012, -.075, .020), (.014, -.080, .022)): T.spot(p + dx * x + dy * y + fn * .03, r, (.030, .016, .016), 1, .9)

@@ -15,14 +15,15 @@ The words (every one of them may be left out; what is left out is chosen by the 
   back    whatever grows (below), or saddle coffin shell tombstone cage         tail   whip brush rat tuft stump scorpion club rope bone none
   grows   [(what, where, how many[, how big])]     what: fungus shelf crystal barnacle thorn root candle nail feather arrow icicle spur moss branch eye tooth skull spine plate tuft boil hand rag chain       where: back crest flanks belly head neck legs rump tail all
   dials   quad: long leg bulk gaunt hump neck up sprawl gape      crawler: legs (4 to 10), limb (insect crab arms roots iron), knee, spread, thick      worm: long thick rear, upright=True      flyer: wing (feather skin gauze pages cloth), span, pairs, high
-          ghost: arms, tatters, high, thick      rooted: tall, thick, lashes, leaves      roller: thick, spokes, what      blob: tall, wide, arms
+          ghost: arms, tatters, high, thick, robe (its stuff)      rooted: tall, thick, lashes, leaves, petal (a stuff), cap cone capcol (a mushroom's: how wide, how pointed, its stuff)      roller: thick, spokes, blades, what      blob: tall, wide, arms
+          flyer besides: deep (how broad its wings are), stripe and ribbon (stuffs)      everybody: headsize
   blood 0 to 1    guardian=True: twice the triangles and a sheet of 1024     stuff names of tools/blend/bake.py or (r, g, b[, roughness, metal]) wherever a stuff is asked for
   extra(T, at, q)  adds whatever has no word: q.places(where, n) finds spots on the skin (point, normal, bone), q.grow(what, where, n), q.stuff((r, g, b)), q.head(x, y, z) a point of the head, q.ask(p) the nearest skin
 Directions are the game's: y up, z ahead, x to its left. Metres."""
 from flesh import *
 import zlib
 V3 = lambda *a: np.array(a, float)
-TONE = dict(black=(.19, .19, .22), soot=(.40, .37, .36), brown=(1.0, .78, .58), russet=(1.18, .62, .42), grey=(.84, .88, .93), pale=(1.35, 1.28, 1.14), white=(1.85, 1.82, 1.72), red=(1.10, .40, .33), green=(.66, .86, .50), blue=(.58, .80, 1.12), ochre=(1.22, .95, .55), violet=(.85, .60, .95))
+TONE = dict(black=(.19, .19, .22), soot=(.40, .37, .36), brown=(1.0, .78, .58), russet=(1.18, .62, .42), grey=(.84, .88, .93), pale=(1.35, 1.28, 1.14), white=(1.85, 1.82, 1.72), red=(.74, .25, .20), green=(.66, .86, .50), blue=(.58, .80, 1.12), ochre=(1.22, .95, .55), violet=(.85, .60, .95))
 # hide: (picture or stuff, metres to a tile, tint, roughness, metal), what its surface does (how coarse, how high, how much finer), what grows on it by itself
 HIDE = dict(
     fur=(('barr_mt_hide', 1.1, (1.25, 1.12, 1.0), .92, 0), ('hair', 26, .0045, 1.), 'tuft'), bald=(('flesh', .80, (.62, .71, .73), .62, 0), ('skin', 14, .0030, .7), None), skin=(('flesh', .80, (.88, .84, .80), .60, 0), ('skin', 14, .0030, .7), None),

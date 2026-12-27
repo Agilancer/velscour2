@@ -546,7 +546,7 @@ def v_mill_quern():
 @make
 def v_mill_bed():
     """The bedstone of the last floor, seven metres from the eye to the rim: blue granite in six pieces, cramped with iron. The furrows run the way he walks. What lies in them has been trodden grey, except out there where nobody gets to."""
-    T = Thing('v_mill_bed', 72, sat=.8, light=.50, look=(.06, .09, .16, .27, .42), hue=((.80, .94, 1.16), .60), blood=.10, land=('flour', .0), out=1024, S=1024, scale=3., grit=.5, keeps=(.75, .5)); g = T.g; W = TAU / 6; top, low = .034, .012; r0, r1 = .62, 7.0
+    T = Thing('v_mill_bed', 72, sat=.8, light=.50, look=(.06, .09, .16, .27, .42), hue=((.80, .94, 1.16), .60), blood=.10, land=('flour', .0), out=1024, S=1024, scale=3., grit=1.1, cloud=.55, relief=.22, keeps=(.75, .5)); g = T.g; W = TAU / 6; top, low = .034, .012; r0, r1 = .62, 7.0
     fur = [(.30 + .235 * i, 3.4 * (i % 2) + .0) for i in range(4)]; o = lambda q, a, y: np.array([math.sin(a) * q, y, math.cos(a) * q]); lean = lambda q: .30 * (1 - q / r1); a0 = len(T.P)
     # one piece: lands and furrows in turn, from the joint to the next joint; a furrow is as wide outside as inside, a land is not
     edge = [0.]; w_ = .115

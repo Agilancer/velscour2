@@ -15,8 +15,8 @@ export const land = {
   air: { millflour: { n: 620, v: [.16, -.30, .10], sway: .50, s: [.012, .036], how: 1, c: [1.0, .97, .86], a: .62, add: .10, high: 9 } },
   // whatever has flour in it leaves it in the air when it goes (only.js)
   brittle: {
-    v_mill_sack: ['straw', 11, .46, 1.0, { along: 'y', fill: ['bones'], goods: 'hair' }], v_mill_sacks: ['straw', 18, 1.5, 1.9, { big: true, fill: ['rats'], goods: 'hair', rich: [1.4, 1, 1] }], v_mill_drift: ['bone', 12, 1.0, .55, { mix: 'flesh', fill: ['bones'] }], v_mill_trap: ['wood', 14, .85, .9, { along: 'z', mix: 'straw', fill: ['rats'] }],
+    v_mill_sack: ['straw', 11, .46, 1.0, { along: 'y', fill: ['bones'], goods: 'hair' }], v_mill_sacks: ['straw', 18, 1.5, 1.9, { big: true, fill: ['rats'], goods: 'hair', rich: [1.4, 1, 1] }], v_mill_trap: ['wood', 14, .85, .9, { along: 'z', mix: 'straw', fill: ['rats'] }],
     v_mill_trough: ['wood', 14, 1.2, 2.1, { along: 'x', mix: 'flesh', goods: 'nails' }], v_mill_rack: ['wood', 16, 1.0, 2.6, { along: 'y', mix: 'wax', goods: 'nails' }], v_mill_runner: ['stone', 10, 1.0, 1.7, { big: true, mix: 'iron', rich: [.8, 1, 2] }], v_mill_reeds: ['straw', 9, .6, 1.5, { along: 'y', fill: ['flies'] }],
   },
-  litter: 'v_mill_sack:4 h_sacks:2 t_barrel:2 t_crate:1.6 v_mill_trap:1.6 v_mill_drift:1.2 h_firewood:.8 v_mill_reeds:.8 v_mill_trough:.5 t_bone_pile:1.2',
+  litter: 'v_mill_sack:4 h_sacks:2 t_barrel:2 t_crate:1.6 v_mill_trap:1.6 h_firewood:.8 v_mill_reeds:.8 v_mill_trough:.5 t_bone_pile:1.2',
 };

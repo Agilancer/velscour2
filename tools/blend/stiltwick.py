@@ -3,7 +3,7 @@
 from quickhouse import *
 from quickhouse import make, BOOK
 WASH, RED, TAR, OLD = 'lime#cdbf9a', '#b03a26', 'board#201d1e', 'beam#4a4238'
-all_ = dict(flood=1.35, trim=OLD, glow='#ffc46a', signs='#d8cba6', moss=.3)
+all_ = dict(flood=1.35, trim=OLD, glow='#ffa03c', signs='#d8cba6', moss=0.)
 
 # ------------------------------------------------------------------------------------------------ the houses: one washed white, one boarded, one that was a boat
 @make
@@ -21,11 +21,11 @@ def v_stilt_oil():
 @make
 def v_stilt_post():
     """The post office of a train that comes at night: lying boards, a broad porch to wait under, a letter as large as a man's chest."""
-    return house('v_stilt_post', wide=6.4, deep=4.2, storeys=(2.7,), walls='lap', of='oak#b8aa88', roof='hip', cover='slate#3a444c', pitch=44, eaves=.5, door=(-.4, RED), windows='2', lit=1., chimney='pipe', sign='letter', porch='posts', crooked=.15, **all_)
+    return house('v_stilt_post', wide=6.4, deep=4.2, storeys=(3.0,), walls='lap', of='oak#b8aa88', roof='hip', cover='slate#3a444c', pitch=40, eaves=.34, door=(-.4, RED), windows='2', lit=1., chimney='pipe', sign='letter', porch='posts', crooked=.15, **all_)
 @make
 def v_stilt_hull():
     """The net loft: somebody's boat turned over on four walls, keel to the stars."""
-    return house('v_stilt_hull', wide=5.0, deep=4.8, storeys=(2.4,), walls='boards', of='board#8a7e68', roof='hull', cover='board#2e2c30', pitch=52, axis='z', door=(1.0, RED), windows='1', lit=.6, chimney='pipe', sign='net', crooked=.25, **all_)
+    return house('v_stilt_hull', wide=5.0, deep=4.8, storeys=(2.4,), walls='boards', of='board#8a7e68', roof='hull', cover='board#2e2c30', pitch=52, axis='z', door=(1.0, RED), windows='1', lit=.6, chimney='pipe', sign='net', porch='none', crooked=.25, **all_)
 @make
 def v_stilt_ward():
     """Where the doctor stayed: narrow, three floors, one window lit, the top one. A stair up the outside, so that nobody has to go through the room below."""
@@ -33,11 +33,11 @@ def v_stilt_ward():
 @make
 def v_stilt_cot():
     """Where the others live."""
-    return house('v_stilt_cot', wide=4.2, deep=3.8, storeys=(2.4,), walls='lime', of=WASH, roof='gable', cover='reed#7a6a48', pitch=54, axis='x', door=(-.7, RED), windows='1', lit=.8, chimney='stone', porch='none', crooked=.5, sag=.24, **all_)
+    return house('v_stilt_cot', wide=4.2, deep=3.8, storeys=(2.9,), walls='lime', of=WASH, roof='gable', cover='reed#6a604c', pitch=50, axis='x', wing='front', door=(-.7, RED), windows='1', lit=.8, chimney='stone', porch='none', crooked=.5, sag=.24, eaves=.2, **all_)
 @make
 def v_stilt_cotb():
     """And their neighbours, who have an upper floor and never let one forget it."""
-    return house('v_stilt_cotb', wide=4.4, deep=4.0, storeys=(2.4, 2.0), jut=.22, walls='boards lime', of=f'board#7e745e {WASH}', roof='gable', cover='reed#6e6044', pitch=50, axis='x', door=(.8, RED), windows='1 2', lit=.5, chimney='pipe', porch='none', crooked=.6, shutters=RED, **all_)
+    return house('v_stilt_cotb', wide=4.4, deep=4.0, storeys=(2.5, 2.2), jut=.22, walls='boards lime', of=f'board#7e745e {WASH}', roof='gable', cover='reed#5e5646', pitch=50, axis='x', eaves=.24, door=(.8, RED), windows='1 2', lit=.5, chimney='pipe', porch='none', crooked=.6, shutters=RED, **all_)
 
 # ------------------------------------------------------------------------------------------------ what stands about. thing(): the same list of stuffs, no house round it
 def thing(name, out=384, **k): return House(name, out=out, blood=k.pop('blood', .06), **k)

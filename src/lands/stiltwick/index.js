@@ -3,11 +3,11 @@ import { town } from '../quicktown.js';
 import { SIZES } from './houses.js'; import { PEOPLE } from './people.js'; import { Knocking } from './only.js';
 const L = (c, p, r, o = {}) => ({ c, p, r, flick: .12, soft: .7, halo: .9, ...o }), WICK = [1, .60, .22], STAR = [1, .78, .26];
 export const lay = town({
-  name: 'Stiltwick', plan: 'platforms', dials: { decks: 6, climb: 2 }, round: 'water', deep: 1.9, dark: .34,
+  name: 'Stiltwick', plan: 'platforms', dials: { decks: 6, climb: 2 }, round: 'water', deep: 1.9, sea: { deep: '#1c2828', sheen: '#5a6c62', star: '#ffc838', stars: .5 }, rows: 1,
   floors: ['planks', 'millmud', 'scrubbed'], scale: [4, 6, 3.4], brick: 'bellwall', bright: 1.35, road: 1.5, dirt: .35, mote: [.9, .7, .35],
   sizes: SIZES, houses: [['v_stilt_post', 'gamble', { by: 'v_stilt_box:.4 v_stilt_crate:.5' }], ['v_stilt_hull', 'weapons', { by: 'v_stilt_net:1.4' }], ['v_stilt_legs', 'armor', { by: 'v_stilt_limbs:1.1' }], ['v_stilt_smoke', 'alchemist', { by: 'v_stilt_rack:1.35 v_stilt_creel:.4' }], ['v_stilt_cotb', 'upgrade', { by: 'v_stilt_smith:1.1' }], ['v_stilt_oil', 'enchant'], ['v_stilt_ward', 'socket']],
-  fill: 'v_stilt_cot v_stilt_cotb v_stilt_cot', many: 4, middle: ['v_stilt_tide', .8], gate: ['v_stilt_boat', 1.2, 0], stair: 'v_stilt_stair', edge: { rail: 'v_stilt_rail', under: 'v_stilt_legsa' },
-  lamps: 'v_stilt_lamp', every: 9, bench: 'v_stilt_bench', benches: 3, stand: 'v_stilt_creel:2:.4 v_stilt_crate:2:.5 v_stilt_rack:1:1.35', loose: 't_barrel:3 t_crate:2 h_sacks:1 v_stilt_creel:3 v_stilt_crate:2', bits: 16, afloat: 'v_stilt_boat:3',
+  fill: 'v_stilt_cot v_stilt_cotb v_stilt_cot', many: 7, middle: ['v_stilt_tide', .8], gate: ['v_stilt_boat', 1.2, 0], stair: 'v_stilt_stair', edge: { rail: 'v_stilt_rail', under: 'v_stilt_legsa' },
+  lamps: 'v_stilt_lamp', every: 8, bench: 'v_stilt_bench', benches: 4, stand: 'v_stilt_rack:2:1.35 v_stilt_net:3:1.4 v_stilt_creel:6:.4 v_stilt_crate:4:.5 v_stilt_limbs:1:1.1', loose: 't_barrel:3 t_crate:2 h_sacks:1 v_stilt_creel:3 v_stilt_crate:2', bits: 20, afloat: 'v_stilt_boat:4',
   burn: { v_stilt_lamp: [{ x: .62, y: 2.5, z: .55, l: L(WICK, 26, 9.5) }], v_stilt_tide: [{ x: 0, y: 3.5, z: .9, l: L(WICK, 30, 11) }, { x: 0, y: 12.8, z: .5, l: L(STAR, 22, 9, { halo: 1.8 }) }], v_stilt_boat: [{ x: 0, y: 1.36, z: -2.18, l: L(WICK, 12, 6) }], v_stilt_stair: [{ x: -1.93, y: 1.36, z: 1.85, l: L(WICK, 9, 5) }], v_stilt_smith: [{ x: 0, y: .9, z: 0, l: L([1, .40, .12], 24, 7, { flick: .3, fire: 1 }) }] },
   // the stars lie in the water a second time, and there they are nearer
   shine: [[.50, .52, 7, 5, 1.5], [.58, .44, 4, 4, .9], [.44, .58, 4, 4, .8], [.52, .36, 5, 4, 1.1], [.62, .56, 4, 3.5, .7], [.92, .60, 5, 5, 1.2], [.30, .90, 6, 5, 1.2], [.60, .97, 5, 5, 1.0], [.98, .35, 4, 4, .9]], star: '#ffd84a',

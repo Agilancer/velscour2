@@ -161,7 +161,7 @@ def house(name, wide=None, deep=None, storeys=None, jut=None, up=0., foot='posts
                 for z in (-D + .2, D - .15): T.add(tube([(a * (W - .15), -.3, z), (a * (W - .15) + near(-.05, .05), up + .05, z)], [.15, .12], 7), td)
             T.add(cube((0, up - .16, 0), (2 * W + .16, .18, 2 * D + .16), g), tm)
     # ---- the roof
-    ev, cs, cs2 = eaves, T.st(cover), T.st(cover, .82); tp, soft = math.tan(math.radians(pitch)), cover.split('#')[0] in ('thatch', 'reed', 'moss'); fx, fz, bz = Wd[-1] + .02, Fr[-1] + .02, -D - .02; hole = broken > .25; ridge = top
+    ev, cs, cs2 = eaves, T.st(cover), T.st(cover, .90); tp, soft = math.tan(math.radians(pitch)), cover.split('#')[0] in ('thatch', 'reed', 'moss'); fx, fz, bz = Wd[-1] + .02, Fr[-1] + .02, -D - .02; hole = broken > .25; ridge = top
     def slope(e0, e1, r0, r1, sink=0., out=.0, rows=None, t=None, last=True):
         """One side of a roof, laid in courses from the eave (e0 to e1) up to the ridge (r0 to r1); sink: how far its middle has gone down."""
         e0, e1, r0, r1 = (A3(*x) for x in (e0, e1, r0, r1)); L = np.linalg.norm((r0 + r1 - e0 - e1) / 2); wide_ = np.linalg.norm(e1 - e0); m = rows or max(3, int(L / (.62 if soft else .44))); nu = max(2, int(wide_ / .85)); th = t or (.17 if soft else .055); nn = unit(np.cross(e1 - e0, (r0 + r1 - e0 - e1) / 2)); nn = nn if nn[1] > 0 else -nn; X = np.linspace(0, 1, nu + 1); w = lambda x, v: (e0 + (e1 - e0) * x) * (1 - v) + (r0 + (r1 - r0) * x) * v - A3(0, sink * (4 * x * (1 - x)) * (.35 + .65 * v), 0)
@@ -206,8 +206,8 @@ def house(name, wide=None, deep=None, storeys=None, jut=None, up=0., foot='posts
                 V, U = [], []
                 for t in (i / m, (i + 1.12) / m):
                     for j in range(k + 1):
-                        q = j / k; z = z0 + (z1 - z0) * q; full = (1 - abs(2 * q - 1) ** 3.2 * .82); a = min(1., t) * math.pi / 2; x = (fx + ev) * full * math.cos(a) ** .8 if a < 1.56 else 0.; y = top - .22 + h * math.sin(a) ** 1.15 * (1 - .10 * abs(2 * q - 1) ** 2) + (.30 * abs(2 * q - 1) ** 3); o = .045 if t == i / m else .0; V.append((e * (x + o), y + o * .4, z)); U.append((z, t * 2.2 + i * .37))
-                V = np.array(V); F = grid(None, k, 1); w = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]) @ A3(e, .4, 0); T.add((V, F if w > 0 else F[:, ::-1], np.array(U)), cs if i % 2 else cs2)
+                        q = j / k; z = z0 + (z1 - z0) * q; full = 1 - (.10 * (2 * q - 1) ** 4 if q > .5 else .82 * abs(2 * q - 1) ** 3.2); a = min(1., t) * math.pi / 2; x = (fx + ev) * full * math.cos(a) ** .8 if a < 1.56 else 0.; y = top - .22 + h * math.sin(a) ** 1.15 * (1 - .10 * abs(2 * q - 1) ** 2) + (.30 * abs(2 * q - 1) ** 3); o = .045 if t == i / m else .0; V.append((e * (x + o), y + o * .4, z)); U.append((z, t * 2.2 + i * .37))
+                V = np.array(V); F = grid(None, k, 1); w = sum(np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]]) @ A3(e, .6, 0) for f in F); T.add((V, F if w > 0 else F[:, ::-1], np.array(U)), cs if i % 2 else cs2)
         T.add(plank((0, ridge + .02, z0 + .1), (0, ridge + .02, z1 - .1), .12, .22, g, (0, 1, 0), seg=4), td); s = Wd[-1]; panel('F', n - 1, -s, s, top, top + h, ws, nu=6, nv=2, tops=lambda u: top + h * .93 * max(0., 1 - (abs(u) / s) ** 2.4) ** .6); T.add(plank((0, top - .1, z1 - .12), (0, ridge + .25, z1 + .06), .16, .14, g), td)
     if roof == 'flat':
         ridge = top + .55; T.add((np.array([(-fx, top + .05, bz), (fx, top + .05, bz), (fx, top + .05, fz), (-fx, top + .05, fz)]), np.array([(0, 2, 1), (0, 3, 2)]), None), cs)

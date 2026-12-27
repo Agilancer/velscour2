@@ -6,7 +6,7 @@
 //   country: 'climb'    a mountainside or a tower, up all the way, away from the eye. rail: 'rock' and brick: 'cliff' make a mountain of it, 'coping' or 'merlon' and 'ashlar' a tower
 //     plan: { up: 44 (metres from bottom to top), way: 'zigzag' | 'switchback' (level ledges between the stairs) | 'round' (it winds about the top), storey: 2 (metres to a stair, 1 to 2), width: 1.5 (tiles: 1 a ledge, 2 a street), broken: .3 (how much of what is level is a bridge over a gap), landings: 7 (places one fights on), landing: [4, 5] (tiles), side: 2, flank: 1 (the hill between the ledges; 0: nothing but air) }
 //   country: 'train'    cars in a row, standing or running. The way goes from the last car to the engine
-//     plan: { cars: 9, length: [5, 6] (tiles), beam: 3, split: .4 (how many have a raised half), walls: 1.7 (metres that are left of the far wall), engine: 1 (0: there is none before the first car), tracks: 2 (a second pair of rails beside it) }
+//     plan: { cars: 9 (fewer than 7 is too short a walk), length: [5, 6] (tiles), beam: 3, split: .4 (how many have a raised half), walls: 1.7 (metres that are left of the far wall), engine: 1 (0: there is none before the first car), tracks: 2 (a second pair of rails beside it) }
 //     under: { of: 'earth' | 'ice' | 'mud' ..., run: 14 (metres a second; 0: it stands), heel }, passing: 'h_pine:3 p_cairn' (what flies past)
 //   country: 'siege'    rings of wall about a keep, one behind and above the other; the camps lie outside
 //     plan: { rings: 2 (1 to 3), deep: [4, 5] (tiles from wall to wall), high: 4 (metres of wall), ditch: 1 (how many of the rings lie behind a ditch, from outside), camps: 3, keep: 6, towers: 1, ladders: 1 }
@@ -14,7 +14,7 @@
 //   country: 'hunt'     open ground, clearings in a ring about one lair, and trails that lead there. The beast shows itself on the way: rule({ hunt: { kind: 'beast', of: 'mud', says: [...] } }) in ../quick.js
 //     plan: { ring: 7 (clearings one passes, 5 to 9), wide: 1.0 (times), spurs: 3, trail: 1 (how thick the trail is), broken: 'h_dead_tree' (what it has thrown down), drag: true }
 //
-// Tests: walls.mjs walks round every deck, heights.mjs up every stair; kinds.mjs lays a trial of each kind.
+// Tests: walls.mjs walks round every deck, heights.mjs up every stair; TRIAL=1 before a test takes one trial land of each kind (tools/trial/lands.js).
 import { rng, clamp } from '../../core/math.js';
 import { deep, within, deckAt, beamAt } from '../../world/hull.js';
 import { SPLAT } from '../../render/gore.js';

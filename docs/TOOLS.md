@@ -979,7 +979,8 @@ Is there a wall wherever a wall should be? Builds many areas of every land witho
   2. every tall wall ends in a post, so that no two walls ever meet in an open corner
   3. the low walls are really there: looked for in the mesh itself, every quarter of a metre along, never lower than a shin
   4. nobody can walk through one, and every model that is named exists
-  node tools/tests/walls.mjs [seeds=12]
+  5. a deck, a railway car, a gangplank (src/world/hull.js) has no tiles for its edge but an outline: that is walked round in the same way
+  node tools/tests/walls.mjs [seeds=12]      TRIAL=1: only the trial lands of tools/trial
 ```
 
 ### `tools/tests/webs.mjs`
@@ -2062,3 +2063,5 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/rig/hold.py`
 - `tools/rig/mannequin.py`
 - `tools/rig/rerig.py`
+- `tools/trial/lands.js`
+- `tools/trial/places.js`

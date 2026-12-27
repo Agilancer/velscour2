@@ -162,6 +162,7 @@ class Thing:
         n = sum(len(m) for _, m in pts); T = KDTree(n); own = []; [own.append(i) or T.insert(Vector(q), len(own) - 1) for i, m in pts for q in m]; T.balance()
         for i, m in pts:
             q = m if len(m) < 60 else m[:: max(1, len(m) // 60)]; best = min((min((d for _, j, d in T.find_n(Vector(x), 12) if own[j] != i), default=9.) for x in q), default=9.)
+            if best > 8.: best = min((min((d for _, j, d in T.find_n(Vector(x), 400) if own[j] != i), default=9.) for x in q[::max(1, len(q) // 20)]), default=9.)          # a thing of many points close together is not alone because its next twelve are its own
             if best > near + .02: out.append((i, s.P[i]['stuff'], s.P[i]['bone'], f'{best * 100:.0f} cm from anything, at', np.round(m.mean(0), 2).tolist()))
         return out
     def save(s, where):

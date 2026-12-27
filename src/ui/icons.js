@@ -7,6 +7,9 @@ export const THINGS = [...new Set(Object.values(WEAPONS).flat()), ...JEWELS.ring
 const at = (el, url, cols, rows, c, r) => { el.style.backgroundImage = `url(${url})`; el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`; el.style.backgroundPosition = `${cols > 1 ? c / (cols - 1) * 100 : 0}% ${rows > 1 ? r / (rows - 1) * 100 : 0}%`; };
 /** The Vampire is the one new class: tools/ui/spells.js photographed the skills in the game itself. */
 export const skillIcon = (el, k) => at(el, `assets/ui/skills/${k.cls}.webp`, 9, 4, k.i, k.tree);
+/** How light a painted skill is, so that a closed one can be dimmed to the same dusk whatever its picture: sets --b on the element. */
+const LUM = {};
+export function skillDim(el, k) { (LUM[k.cls] ||= new Promise((ok) => { const im = new Image(); im.onload = () => { const c = Object.assign(document.createElement('canvas'), { width: 72, height: 32 }), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, 72, 32); const d = x.getImageData(0, 0, 72, 32).data, L = new Float32Array(36); for (let i = 0; i < 72 * 32; i++) L[(i / 72 >> 3) * 9 + (i % 72 >> 3)] += (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11) / 64 / 255; ok(L); }; im.onerror = () => ok(null); im.src = `assets/ui/skills/${k.cls}.webp`; })).then((L) => L && el.style.setProperty('--b', Math.max(.6, Math.min(2.4, .27 / Math.max(.02, L[k.tree * 9 + k.i]))).toFixed(2))); }
 export const ultIcon = (el, cls) => at(el, 'assets/ui/skills/ultimates.webp', 20, 1, ORDER.indexOf(cls), 0);
 /** A hero's face, photographed from their own model by tools/ui/faces.js: ten across, two down. */
 export const faceIcon = (el, cls) => at(el, 'assets/ui/faces.webp', 10, 2, ORDER.indexOf(cls) % 10, Math.floor(ORDER.indexOf(cls) / 10));

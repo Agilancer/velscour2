@@ -3,7 +3,7 @@
 import { deed } from '../../anim/own_foes.js'; import { go, G } from './men.js';
 const DOWN = { aL: [.46, -.60, .66], fL: [.10, -.90, .42], hL: [.10, -.42, .90], aR: [.46, -.60, .66], fR: [.10, -.90, .42], hR: [.10, -.42, .90] }, UP = { aL: [.34, -.90, .28], fL: [.10, -.76, .64], hL: [.05, -.70, .71], aR: [.36, -.90, .22], fR: [.12, -.70, .70], hR: [.05, -.66, .75] };
 /** What the folding adds, in degrees; and how far the hips come down, in leg lengths. */
-const BENT = { hips: [34, 0, 0], spine: [16, 0, 0], chest: [12, 0, 0], neck: [-22, 0, 4], head: [-26, 0, 8] }, LOW = -.40;
+const BENT = { hips: [36, 0, 0], spine: [25, 0, 0], chest: [27, 0, 0], neck: [-26, 0, 1], head: [-32, 0, 4] }, LOW = -.40;
 function pose(r, st, dt, add) {
   r.fold ??= 1; r.folds ??= 1; const to = r.fold, d = Math.min(1, dt * 1.7); r.folds += Math.max(-d, Math.min(d, to - r.folds)); const u = r.folds * r.folds * (3 - 2 * r.folds), ci = r.ci, PL = r.plus, down = !!st.still;
   for (const c of ['aL', 'fL', 'hL', 'aR', 'fR', 'hR']) { const i = ci[c] * 3, a = UP[c], b = DOWN[c], s = c.at(-1) === 'R' ? 1 : 1; let x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, z = a[2] + (b[2] - a[2]) * u; const l = Math.hypot(x, y, z); r.base[i] = x / l * s; r.base[i + 1] = y / l; r.base[i + 2] = z / l; }
@@ -12,7 +12,7 @@ function pose(r, st, dt, add) {
   // on its knuckles: a hand goes with the foot of the other side
   const m = r.moveW * k, a = Math.cos(r.ph * 6.2832); for (const [q, s] of [['L', -1], ['R', 1]]) { const w = a * s, up = Math.max(0, -Math.sin(r.ph * 6.2832) * s); add('a' + q, 0, up * .24 * m, w * .42 * m); add('f' + q, 0, up * .20 * m, w * .30 * m); }
 }
-export const SAINT_WHO = { stair_saint: [G(1.05, 9, { bob: 1.0, sway: 1.2, limp: .06 }), go('bow/unarmed-idle1', 'great/walk', 'great/walk2', { rest: .5, add: { spine: [2, 0, 0], chest: [4, 0, 0], neck: [4, 0, 3], head: [2, 0, 4] } }), { atk: 'claw+maul@.7' }, , 1] };
+export const SAINT_WHO = { stair_saint: [G(1.05, 9, { bob: 1.0, sway: 1.2, limp: .06 }), go('bow/unarmed-idle1', 'great/walk', 'great/walk2', { rest: .5, add: { hips: [-2, 0, 0], spine: [-7, 0, 0], chest: [-11, 0, 0], neck: [8, 0, 3], head: [8, 0, 4] } }), { atk: 'claw+maul@.7' }, , 1] };
 export const SAINT_IS = { stair_saint: { w: 2, feel: 'loose', level: 1 } }, SAINT_FALLS = { stair_saint: 'B4 B2,F3 F2,S2' };
 const lean = (root, hips, chest, o = {}) => ({ root, hips, chest, ...o });
 export const SAINT_OWN = { stair_saint: {

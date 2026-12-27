@@ -95,3 +95,10 @@ def gut(T, P, r=.05, stuff='gum', bone=None, k=5, n=8, seed=0): P = spline(P, k)
 def web(T, A, B, sag=.10, stuff='gum', nu=8, nv=4, bone=None, d=(0, 0, 1), holes=0, thick=.012):
     """Skin stretched between two lines, a little hollow."""
     A, B = spline(A, 4), spline(B, 4); pick = lambda L, t: np.array([np.interp(t, np.linspace(0, 1, len(L)), L[:, i]) for i in range(3)]); V = np.array([pick(A, i / nu) * (1 - j / nv) + pick(B, i / nu) * (j / nv) - np.array(d, float) * sag * math.sin(j / nv * math.pi) * (.6 + .4 * math.sin(i / nu * math.pi)) for j in range(nv + 1) for i in range(nu + 1)]); F = grid(None, nu, nv); return T.add((np.vstack([V, V + np.array(d, float) * thick]), np.vstack([F, F[:, ::-1] + len(V)]), None), stuff, bone=bone)
+def outward(T, least=1e-7):
+    """atelier.tube() lays its triangles so that a pipe looks inwards. Who is drawn from both sides does not show it, who is not (two=0) is lit from the wrong side and dark. This turns every closed part the right way out; sheets, and what is meant to be looked into (pit, maw), stay as they are."""
+    for p in T.P:
+        if p['stuff'] in ('pit', 'maw') or len(p['F']) < 4 or 'like' in p: continue
+        V = p['V'] - p['V'].mean(0); F = p['F']; v = np.einsum('ij,ij->i', V[F[:, 0]], np.cross(V[F[:, 1]], V[F[:, 2]])).sum() / 6
+        if v < -least: p['F'] = F[:, ::-1].copy()
+    return T

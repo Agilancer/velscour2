@@ -19,7 +19,7 @@ Run it after a tool is added or its head is changed. The words belong in the too
 A quick place from its book to its pictures (docs/briefs/quick_land.md): one command, and it says what is wrong.
   node tools/quick.mjs <land> [build] [check] [walk] [show] [names=a,b | all] [out=dir] [look=people,deeds]        without a step: all four, one after the other
     build   in Blender and with the painter whatever in tools/blend/<land>.py has changed since last time (names=: just these; all: everything), then the creases (relief.py)
-    check   syntax, style, world, unique, wreck, walls, area, heights, relief, skins and weight, side by side; only what fails is printed
+    check   syntax, style, world, unique, wreck, walls, area, heights, acts, relief, skins and weight, side by side; only what fails is printed
     walk    two heroes from the gate to the guardian on auto-play at the level of the place
     show    rooms.jpg, people.jpg, phone.jpg, deeds.jpg, boss.jpg and what a picture costs
 BLENDER, PY and SISTERS as in tools/blend/make.sh. JOBS: how many at once (4).
@@ -489,6 +489,15 @@ does a falling body hang over the floor, what still stands up from the dead.   n
   die          over: the widest gap between the lowest skin and the floor once the knees give, cm (and when) · up: what stands highest over the floor at the end · drop: when the last thing lies still
 ```
 
+### `tools/tests/acts.mjs`
+
+```text
+What was made out of the words of src/lands/quick.js holds together, in every land at once, without a browser. Seconds.
+  node tools/tests/acts.mjs             all lands          node tools/tests/acts.mjs fen_mother        one of them, and everything it is said to be too much like
+Songs: no two places share lead, mode, beat and drone, whether the song stands in data/places.js or in the land's own index.js, and every lead and drone exists. Deeds: no two of a land are the same in shape and matter (a mistake), or in one of shape, matter and rhythm (said, not counted);
+each is told .6 s before; whoever has one has the clip for it. Foes: every deed and every voice is there, the numbers are those of level 1. Rules and voices: they can be made.
+```
+
 ### `tools/tests/area.mjs`
 
 ```text
@@ -640,7 +649,7 @@ Is the haft IN the fist? Every hero with every weapon of the class, both hands: 
 ### `tools/tests/heights.mjs`
 
 ```text
-heights.mjs [seeds=6] [kit=..] [part=1/3]: stairs and storeys of every land (src/world/heights.js). Nobody ever steps up or down more than a man can, every stair shows its face, everything can be reached, and there are stairs at all.
+heights.mjs [seeds=6] [kit=..] [part=1/3] [own=1: as if every land had a stair model of its own]: stairs and storeys of every land (src/world/heights.js). Nobody ever steps up or down more than a man can, every stair shows its face, everything can be reached, and there are stairs at all.
 ```
 
 ### `tools/tests/home.mjs`
@@ -775,6 +784,30 @@ The way out waits for an answer: a hero who stands in the open portal must not b
 ```text
 How well does a hero pose? What docs/style/posing.md asks for, measured without a browser: weight on one leg, hips against shoulders, a bend from the foot to the head, the face up to the game's camera, and what is held seen beside the body and not in front of it.
   node tools/tests/poses.mjs [heroes] [blows=1: the picture of the hit in every blow too] [faces=1: who looks at the floor after a blow, a skill, a sign] [v=1: both hands and the worst side] [try="{keys:[...]}": another poise than the written one]      about 2 s a hero
+```
+
+### `tools/tests/quickacts.js`
+
+```text
+What quick deeds look like (src/lands/quick.js): a foe does one after another to the hero in a real land, and there is a sheet of three pictures of each: told, the moment, after.
+  node tools/tests/quickacts.js                                 24 deeds that show every shape once with another matter
+  node tools/tests/quickacts.js land=fen_mother                 every quick deed of a land (its folder in src/lands), by the foe who has it
+  node tools/tests/quickacts.js one='{"shape":"line","of":"roots","n":3}'      one that is only an idea yet; several: [{...},{...}]
+  shapes=1: every shape in one matter (of=ice); matters=1: every matter in one shape (shape=spot)
+  area=forsaken_wilds  foe=<kind>  size=560x420  at=.6,.1,.55 (share of the warning, seconds after the blow, seconds after that)  out=quickacts  rows=6  boss=1  zoom=1  steep=1 (on the stairs: area=moonlit_necropolis)
+  dodge=5: no pictures; each deed so many times at a hero who only stands there and at one whom auto-play leads: how often it finds each of them
+Sheets go to tools/tests/out/<out>_1.png ... It ends with 1 if anything threw or a deed told less than .6 s before.
+```
+
+### `tools/tests/quickrules.js`
+
+```text
+What the ready rules of src/lands/quick.js do, and whether auto-play knows them: each of them is laid over a real land for some seconds, with foes about, and played. A line for each; then once more without the fight, for a sheet of three pictures.
+  node tools/tests/quickrules.js                              every kind there is, each of another matter
+  node tools/tests/quickrules.js land=fen_mother              the rule of a land (its `only`), as it stands
+  node tools/tests/quickrules.js one='{"kind":"wave","of":"brine","every":12}'        one that is only an idea yet; several: [{...},{...}]
+  area=forsaken_wilds  class=paladin  secs=34 (of the game, for each)  size=560x420  out=quickrules  rows=6  seed=3  lvl=20  steep=1 (on the stairs: area=moonlit_necropolis)
+hits: how often the rule itself struck the hero; still: the longest he stood on one spot with nobody near; led: how many seconds auto-play was on its way because of the rule. It ends with 1 if anything threw or he stood still for more than 9 s.
 ```
 
 ### `tools/tests/ride.js`
@@ -2043,6 +2076,9 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
 - `tools/blend/ossuary_ground.py`
+- `tools/blend/quickbeast.py`
+- `tools/blend/quickbody.py`
+- `tools/blend/quickground.py`
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`

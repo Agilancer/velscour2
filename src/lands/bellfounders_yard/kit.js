@@ -65,7 +65,7 @@ export const bellyard = (LAMPS) => ({
     twelfth(o, A) {
       const x = o.x * A.U, z = o.y * A.U; set(o, A, 'v_bell_twelfth', -6.0, -6.4, { r: 5.2, solid: 4.2, ...BIG, yaw: D45 + .10 }); A.light(o.cx - 1.9, 1.5, o.cz - 8.1, { ...POUR, p: 24, r: 8.5 }); A.light(o.cx - 4.4, 1.6, o.cz - 5.4, { ...POUR, c: [1, .46, .14], p: 12, r: 6 }); A.light(o.cx - 6.4, 7.4, o.cz - 2.6, { ...STUB, p: 26, r: 10, c: [.80, .92, .66], flick: 0 }); A.put('t_portal_arch', x + 3, z + o.h * A.U - 6, { r: 2.4, solid: 1.6, yaw: Math.PI / 2, s: 1.1, force: true, portal: true });
       for (const [a, b, y] of [[5.6, -7.6, .1], [-7.4, 6.0, 1.5], [8.4, 1.0, -.6], [1.0, 8.4, 2.2]]) A.put('v_bell_hung', o.cx + a, o.cz + b, { r: 1.4, solid: .5, yaw: y, s: 1.08, force: true }); lit(o, A, 2.6, -9.0, 'v_bell_ladle', { s: 1.2 }); lit(o, A, -9.4, 2.4, 'v_bell_ladle', { s: 1.2 }); lit(o, A, 9.2, 9.2, 'v_bell_lantern'); lit(o, A, 9.0, -4.0, 'v_bell_split', { s: 1.2 });
-      A.put('v_bell_dial', o.cx, o.cz, { r: 0, solid: 0, yaw: D45, y: .012, force: true }); A.scatter(o, ['v_bell_scrap', 'v_bell_pots', 'v_bell_barrow'], 5, { r: .9, solid: .5, away: 8 }); drag(o, A, [5.6, 5.8], [.9, 1.0], .58); drag(o, A, [-6.6, 5.2], [-3.0, 3.2], .46); pool(o, A, .8, 5.4, -7.2); pool(o, A, .7, .9, 8.0);
+      A.put('v_bell_dial', o.cx, o.cz, { r: 0, solid: 0, lies: 5.3, yaw: D45, y: .012, force: true }); A.scatter(o, ['v_bell_scrap', 'v_bell_pots', 'v_bell_barrow'], 5, { r: .9, solid: .5, away: 8 }); drag(o, A, [5.6, 5.8], [.9, 1.0], .58); drag(o, A, [-6.6, 5.2], [-3.0, 3.2], .46); pool(o, A, .8, 5.4, -7.2); pool(o, A, .7, .9, 8.0);
     },
   },
 });

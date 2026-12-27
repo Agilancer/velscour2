@@ -26,6 +26,7 @@ A sound is a list of layers `[name, volume, pitch, delay]`, plus `['~tone', volu
 - **Classes** sound of their materials (table in [`../SKILLS.md`](../SKILLS.md)): Paladin bells, iron, choir breath · Ranger wood, gut string, wing · Wizard paper, furnace, brass · Necromancer drawers, bone, damp · Barbarian hide drum, stone, breath · Dragoon wind, falling metal · Totem Master wood knock, thunder · Death Knight ice, chain · Arcane Sorcerer glass, clockwork · Carrion Witch crows, flies, thread · Bard the strings themselves, a slow clap · Slime Lord bubble, jar · Boomerang Knight whirr and catch · Lancer gate, portcullis · Dragon Knight forge, wing · Gunner powder, brass on stone · Monk gong, bead, palm · Rogue silk, razor · Ninja paper, one breath · Vampire a cup, a heart, a harpsichord with missing strings.
 - **A foe announces itself by ear before it is seen.** Four sounds at least: sees you, attacks, hurt, dies. The Hymn Husks are a chord; a new kind has its own interval, or none.
 - **Velscour** (`src/audio/velscour.js`): no recording. A slack string and one an octave under it go through a mouth as big as a doorway, and the mouth makes the vowels of the very line that is being written, a syllable at a time; pitch, swing and roughness come from his mood. Before it the crown falls and the nails pull three times, after it the lids tear shut.
+- **A voice out of words** (`src/lands/quick.js`): `voices({ xx_brute: 'giant deep wet chain' })`: 22 kinds of throat, 17 things that may be heard in it, and the name bends all of it, so that two of the same words are not the same. Good enough for a quick place; a guardian deserves one by hand.
 - **Interface**: iron, wood, parchment; short and quiet; a coin is a coin. No synthetic beeps.
 
 ## A place's song
@@ -49,7 +50,8 @@ One line in `src/data/places.js`: `song: { root, mode, beat, lead, often, drone,
 | herrington_hollow | 73.4 | voice | strings | .74 |
 | ruined_temple | | a recording, *stone_room_reverberation* | | |
 
-Leads there are: fiddle, box, lyre, bones, horn, glass, organ, drops, steam, anvil, voice. Drones: reed, strings, choir, glow, engine, wind. A new land deserves a new lead: ten lines in `lead()`.
+Leads there are: fiddle, box, lyre, bones, horn, glass, organ, drops, steam, anvil, voice. Drones: reed, strings, choir, glow, engine, wind. More of both in `src/audio/leads.js`, so that nobody has to touch the score: cello, harmonium, dulcimer, pipes, slats (boards of coffins), jaw, conch, icicles, kettle, chant, whistle, lute, nails, gong, clock; bowls, bees, surf, mine, bellows, wires. A new land deserves a new lead: ten lines there.
+A land that is fetched later (`src/lands/<land>/index.js`) brings its own: `song: { ... }`, and `sounds` for its own noises. `node tools/tests/acts.mjs` reads both places and says who sounds like whom.
 Modes are dark (a lowered second or sixth, or whole tones for what is not of this world). `often` .16 to .40: the lead mostly says nothing. A bed of air (`beds`) at .18 to .55 lies under it.
 
 ## Rules

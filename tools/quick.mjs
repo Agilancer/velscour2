@@ -1,7 +1,7 @@
 // A quick place from its book to its pictures (docs/briefs/quick_land.md): one command, and it says what is wrong.
 //   node tools/quick.mjs <land> [build] [check] [walk] [show] [names=a,b | all] [out=dir] [look=people,deeds]        without a step: all four, one after the other
 //     build   in Blender and with the painter whatever in tools/blend/<land>.py has changed since last time (names=: just these; all: everything), then the creases (relief.py)
-//     check   syntax, style, world, unique, wreck, walls, area, heights, relief, skins and weight, side by side; only what fails is printed
+//     check   syntax, style, world, unique, wreck, walls, area, heights, acts, relief, skins and weight, side by side; only what fails is printed
 //     walk    two heroes from the gate to the guardian on auto-play at the level of the place
 //     show    rooms.jpg, people.jpg, phone.jpg, deeds.jpg, boss.jpg and what a picture costs
 // BLENDER, PY and SISTERS as in tools/blend/make.sh. JOBS: how many at once (4).
@@ -36,7 +36,7 @@ async function weight() {
 }
 async function check() {
   const KIT = new RegExp(`\\b${land}: \\{ kit: '(\\w+)'`).exec(fs.readFileSync('src/data/places.js', 'utf8'))?.[1] || land;
-  const t = Date.now(), T = [['syntax'], ['style'], ['world'], ['unique', '--all'], ['wreck'], ['walls', '3'], ['area', '12'], ['heights', `kit=${KIT}`]].map(([n, ...a]) => node(`tools/tests/${n}.mjs`, ...a).then(([c, s]) => { if (c) fail(`${n}: ${tail(s, 4)}`); })); T.push(run(PY, ['tools/forge/relief.py', '--check']).then(([c, s]) => { if (c) fail('relief: ' + tail(s)); })); if (models.length) T.push(run(PY, ['tools/tests/skins.py', ...models]).then(([c, s]) => { if (c) fail('skins: ' + tail(s, 6)); })); let w = ''; T.push(weight().then((x) => (w = x)).catch((e) => fail('weight: ' + String(e.message).slice(0, 300)))); await Promise.all(T); console.log(`check   ${Math.round((Date.now() - t) / 1000)} s, ${w || ''}`);
+  const t = Date.now(), T = [['syntax'], ['style'], ['world'], ['unique', '--all'], ['wreck'], ['walls', '3'], ['area', '12'], ['heights', `kit=${KIT}`], ['acts', land]].map(([n, ...a]) => node(`tools/tests/${n}.mjs`, ...a).then(([c, s]) => { if (c) fail(`${n}: ${tail(s, 4)}`); })); T.push(run(PY, ['tools/forge/relief.py', '--check']).then(([c, s]) => { if (c) fail('relief: ' + tail(s)); })); if (models.length) T.push(run(PY, ['tools/tests/skins.py', ...models]).then(([c, s]) => { if (c) fail('skins: ' + tail(s, 6)); })); let w = ''; T.push(weight().then((x) => (w = x)).catch((e) => fail('weight: ' + String(e.message).slice(0, 300)))); await Promise.all(T); console.log(`check   ${Math.round((Date.now() - t) / 1000)} s, ${w || ''}`);
 }
 async function walk() {
   const t = Date.now(), { AREAS } = await import(pathToFileURL(path.resolve('src/data/world.js')).href).catch(() => ({})), A = Array.isArray(AREAS) ? AREAS.find((x) => x.id === land) : AREAS?.[land], lvl = opt.lvl || Math.max(6, A?.lvl?.[0] ?? A?.lvl ?? 12); const L = (opt.heroes || 'paladin:3,wizard:6').split(',').map((q) => q.split(':'));

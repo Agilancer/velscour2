@@ -1,5 +1,7 @@
 // The music of a place, made up as it goes: a drone that moves slowly under everything, a voice that says a little now and then, and drums that come
 // closer when there is a fight (`heat` 0..1). A song is a few numbers (data/places.js); no two places share a lead, a mode, a beat and a drone.
+// More leads and drones, and room for new ones: audio/leads.js.
+import { LEADS, DRONES } from './leads.js';
 const R = (a, b) => a + Math.random() * (b - a), st = (n) => 2 ** (n / 12);
 export class Score {
   constructor(A) { this.A = A; this.heat = 0; this.h = 0; this.on = null; }
@@ -7,10 +9,10 @@ export class Score {
   stop() { if (!this.on) return; clearInterval(this.id); const { g, d, wet } = this, c = this.A.ac, t = c.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, 1); setTimeout(() => { for (const o of d.osc) o.stop(); g.disconnect(); wet.disconnect(); }, 5000); this.on = null; }
   /** Three to five strings that never stop. */
   drone(S) {
-    const c = this.A.ac, t = c.currentTime, osc = [], F = c.createBiquadFilter(), v = c.createGain(), K = { reed: ['sawtooth', [.5, .503, 1], 520, 3, .13], strings: ['sawtooth', [1, 1.004, 1.5, .5], 640, 1, .085], choir: ['sawtooth', [1, 1.498, 2.003, .5], 480, 5, .11], glow: ['triangle', [1, 1.26, 1.587, 2.01], 1400, 1, .12], engine: ['square', [.5, .5035, 1], 210, 5, .22], wind: ['sine', [1, 1.5, 3.0], 900, 1, .10], flesh: ['sawtooth', [1, 1.0045, 1.498, 2.007], 230, 4, .19] }[S.drone];
-    F.type = 'lowpass'; F.frequency.value = K[2]; F.Q.value = K[3]; v.gain.value = K[4]; F.connect(v); v.connect(this.g); const l = c.createOscillator(), a = c.createGain(); l.frequency.value = S.drone === 'engine' ? 1 / S.beat / 2 : .07; a.gain.value = K[2] * .45; l.connect(a); a.connect(F.frequency); l.start(); osc.push(l);
+    const c = this.A.ac, t = c.currentTime, osc = [], F = c.createBiquadFilter(), v = c.createGain(), K = { reed: ['sawtooth', [.5, .503, 1], 520, 3, .13], strings: ['sawtooth', [1, 1.004, 1.5, .5], 640, 1, .085], choir: ['sawtooth', [1, 1.498, 2.003, .5], 480, 5, .11], glow: ['triangle', [1, 1.26, 1.587, 2.01], 1400, 1, .12], engine: ['square', [.5, .5035, 1], 210, 5, .22], wind: ['sine', [1, 1.5, 3.0], 900, 1, .10], flesh: ['sawtooth', [1, 1.0045, 1.498, 2.007], 230, 4, .19] }[S.drone] || DRONES[S.drone].k, own = DRONES[S.drone];
+    F.type = 'lowpass'; F.frequency.value = K[2]; F.Q.value = K[3]; v.gain.value = K[4]; F.connect(v); v.connect(this.g); const l = c.createOscillator(), a = c.createGain(); l.frequency.value = S.drone === 'engine' ? 1 / S.beat / 2 : own?.slow || .07; a.gain.value = K[2] * (own?.deep || .45); l.connect(a); a.connect(F.frequency); l.start(); osc.push(l);
     const notes = K[1].map((k) => { const o = c.createOscillator(); o.type = K[0]; o.frequency.setValueAtTime(S.root * k, t); o.connect(F); o.start(); osc.push(o); return [o, k]; }); if (S.drone === 'wind' || S.drone === 'choir') { const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); n.buffer = this.A.noise; n.loop = true; f.type = 'bandpass'; f.Q.value = S.drone === 'wind' ? 9 : 5; f.frequency.value = S.root * (S.drone === 'wind' ? 6 : 8); g.gain.value = S.drone === 'wind' ? .55 : .10; const w = c.createOscillator(), wg = c.createGain(); w.frequency.value = .11; wg.gain.value = S.root * 2.6; w.connect(wg); wg.connect(f.frequency); w.start(); n.connect(f); f.connect(g); g.connect(this.g); n.start(); osc.push(n, w); }
-    return { osc, notes, F, cut: K[2] };
+    own?.more?.(this, S, osc); return { osc, notes, F, cut: K[2] };
   }
   ahead() {
     const c = this.A.ac, S = this.on; if (!S || c.state !== 'running') return; this.h += (this.heat - this.h) * .06; if (this.next < c.currentTime - 1) this.next = c.currentTime + .1; const beat = S.beat * (1 - .14 * this.h);
@@ -28,7 +30,7 @@ export class Score {
   /** Not a drum: the thing itself, two strokes, heard through a wall of meat. */
   heart(t, v) { for (const [d, f, k] of [[0, 66, 1], [.27, 84, .62]]) { const o = this.sine(t + d, f, .95 * v * k, .34); o.frequency.exponentialRampToValueAtTime(29, t + d + .17); this.puff(t + d, 130, .7, .62 * v * k, .15, 'lowpass'); } this.puff(t + .33, 420, 1.2, .05 * v, .55); }
   lead(k, t, f, v, beat) {
-    const c = this.A.ac; if (k === 'glass') { this.sine(t, f * 2, .085 * v, 3.4); this.sine(t, f * 5.43, .022 * v, 1.6); this.sine(t, f * 2.006, .06 * v, 3.8); }
+    if (LEADS[k]) return LEADS[k](this, t, f, v, beat); const c = this.A.ac; if (k === 'glass') { this.sine(t, f * 2, .085 * v, 3.4); this.sine(t, f * 5.43, .022 * v, 1.6); this.sine(t, f * 2.006, .06 * v, 3.8); }
     else if (k === 'box') { this.sine(t, f * 2, .11 * v, 1.5); this.sine(t, f * 8.1, .028 * v, .35); if (Math.random() < .3) this.sine(t + beat * .5, f * 2 * .985, .07 * v, 1.2); }
     else if (k === 'saw') { // a blade that is bent and bowed: the note is found from below, trembles, and slides away again; and under it a rope that has too much on it
       const len = beat * R(4, 7), o = c.createOscillator(), l = c.createOscillator(), d = c.createGain(), g = this.env(t, .085 * v, len * .34, len + 1.2); o.frequency.setValueAtTime(f * .94, t); o.frequency.linearRampToValueAtTime(f, t + len * .22); o.frequency.setValueAtTime(f, t + len * .7); o.frequency.exponentialRampToValueAtTime(f * (Math.random() < .4 ? 1.12 : .89), t + len + 1); l.frequency.setValueAtTime(3.2, t); l.frequency.linearRampToValueAtTime(5.6, t + len); d.gain.setValueAtTime(0, t); d.gain.linearRampToValueAtTime(f * .013, t + len * .6); l.connect(d); d.connect(o.frequency); o.connect(g); for (const q of [o, l]) { q.start(t); q.stop(t + len + 1.4); } this.sine(t, f * 2.01, .012 * v, len, 0, 'sine', len * .4);

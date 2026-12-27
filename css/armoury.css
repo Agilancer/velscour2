@@ -1,0 +1,41 @@
+/* The armoury (armoury.html): lists at the bottom of an upright phone, at the right of everything wider; the hero has the rest. Tokens and iron come from game.css. */
+#c { cursor: grab; } #c:active { cursor: grabbing; } #ui > * { position: absolute; } #ui section, #ui input { pointer-events: auto; }
+noscript { position: fixed; inset: 0; padding: 24px; font-size: 17px; }
+:root { --sheet: calc(286px + var(--sb)); }
+.ar-who { left: calc(10px + var(--sl)); top: calc(8px + var(--st)); right: calc(66px + var(--sr)); display: flex; align-items: center; gap: 10px; text-shadow: 0 1px 3px #000, 0 0 12px #000; } .ar-who .face { flex: none; pointer-events: auto; } .ar-who h1 { font-size: 20px; line-height: 1.1; color: var(--bone); } .ar-who p { margin: 1px 0 0; font-size: 15.5px; line-height: 1.2; color: #e0cda6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ar-fold { right: calc(10px + var(--sr)); top: calc(12px + var(--st)); }
+.ar-say { left: 50%; top: calc(84px + var(--st)); transform: translateX(-50%); margin: 0; width: max-content; max-width: min(86vw, 420px); padding: 9px 20px; text-align: center; color: var(--bone); background: rgba(10, 5, 4, .92); border: 5px solid transparent; border-image: url(../assets/ui/frame/chip.webp) 9 / 6px stretch; background-clip: padding-box; }
+
+/* what is played, and where in it */
+.ar-play { left: 0; right: 0; bottom: var(--sheet); padding: 18px calc(10px + var(--sr)) 6px calc(10px + var(--sl)); background: linear-gradient(transparent, rgba(5, 3, 3, .82) 42%); }
+.ar-now { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 2px; text-shadow: 0 1px 3px #000; } .ar-now b { font: 700 17px/1.2 Cinzel, serif; color: #ffe2a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ar-now span { flex: none; font-size: 15px; color: #e0cda6; font-variant-numeric: lining-nums tabular-nums; }
+.ar-run { display: grid; grid-template-columns: repeat(3, 46px) 1fr 1.05fr; gap: 0 8px; align-items: center; } .ar-run input { grid-column: 1 / -1; grid-row: 1; } .ar-run input:disabled { opacity: .35; } .ar-run .seal { width: 46px; height: 46px; } .ar-run .ar-chip { font-size: 13.5px; }
+
+.ar-chip { min-height: 44px; padding: 4px 5px; border: 5px solid transparent; border-image: url(../assets/ui/frame/chip.webp) 9 fill / 6px stretch; font: 700 14.5px/1.1 Cinzel, serif; color: #dcc7a0; white-space: nowrap; }
+.ar-chip[aria-current] { color: #ffe2a0; background: radial-gradient(80% 90% at 50% 100%, rgba(255, 140, 40, .42), transparent) padding-box, #160d0a padding-box; border-image: url(../assets/ui/frame/chip.webp) 9 / 6px stretch; }
+@media (hover: hover) { .ar-chip:hover, .tabs button:hover { color: var(--bone); } .ar-tile:hover .cell::after, .seal:hover { filter: brightness(1.45); } }
+
+/* the lists */
+.ar-sheet { left: 0; right: 0; bottom: 0; height: var(--sheet); display: flex; flex-direction: column; gap: 8px; padding: 8px calc(10px + var(--sr)) 0 calc(10px + var(--sl)); background: linear-gradient(#170d0a, #0a0605); border-top: 1px solid var(--edge); }
+.ar-sheet .tabs { gap: 5px; } .ar-sheet .tabs button { flex: 1 1 auto; padding: 0 2px; }
+.ar-seg { flex: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior: contain; margin: 0 -10px; padding: 0 10px; } .ar-seg::-webkit-scrollbar { display: none; } .ar-seg .ar-chip { flex: none; }
+.ar-in { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 10px 8px; align-content: start; padding: 4px 2px calc(14px + var(--sb)); scrollbar-width: thin; scrollbar-color: #5a3d22 transparent; }
+.ar-in.hero, .ar-in.suit, .ar-in.hand { grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); } .ar-in.move, .ar-in.view { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 6px; }
+.ar-tile { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; } .ar-tile .cell { width: 66px; } .ar-tile b { font: 700 13.5px/1.12 Cinzel, serif; color: #dcc7a0; } .ar-tile[aria-current] b { color: #ffe2a0; }
+.ar-line { display: flex; align-items: center; gap: 8px; text-align: left; white-space: normal; min-height: 46px; } .ar-line .ic { flex: none; width: 32px; height: 32px; margin: -2px 0; background-repeat: no-repeat; }
+.ar-in h2 { grid-column: 1 / -1; font-size: 16px; color: var(--bone); margin: 6px 0 0; } .ar-in h2:first-child { margin-top: 0; } .ar-in p { grid-column: 1 / -1; margin: 4px 0 0; max-width: 62ch; color: #cdb893; } .ar-in .keys { display: none; } @media (hover: hover) and (pointer: fine) { .ar-in .keys { display: block; } }
+
+.bare .ar-sheet { display: none; } .bare .ar-play { bottom: var(--sb); }
+
+/* wider than high: the lists stand at the right */
+@media (min-aspect-ratio: 1/1) {
+  :root { --wide: clamp(366px, 34vw, 460px); }
+  .ar-sheet { left: auto; top: 0; height: auto; width: calc(var(--wide) + var(--sr)); padding-top: calc(8px + var(--st)); padding-left: 12px; border-top: 0; border-left: 1px solid var(--edge); }
+  .ar-play { right: calc(var(--wide) + var(--sr)); bottom: 0; padding-right: 14px; padding-bottom: calc(8px + var(--sb)); } .ar-run { grid-template-columns: repeat(3, 46px) minmax(80px, 1fr) auto auto; } .ar-run input { grid-column: 4; }
+  .ar-who { right: calc(var(--wide) + 66px + var(--sr)); } .ar-fold { right: calc(var(--wide) + 12px + var(--sr)); transform: rotate(-90deg); } .ar-say { left: calc((100vw - var(--wide)) / 2); }
+  .bare .ar-play { right: 0; } .bare .ar-fold { right: calc(12px + var(--sr)); } .bare .ar-who { right: calc(66px + var(--sr)); } .bare .ar-say { left: 50%; }
+}
+@media (min-aspect-ratio: 1/1) and (min-height: 640px) { .ar-tile .cell { width: 84px; } .ar-in.hero, .ar-in.suit, .ar-in.hand { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 8px; } .ar-tile b { font-size: 14.5px; } .ar-who h1 { font-size: 26px; } .ar-who p { font-size: 17px; } .ar-now b { font-size: 21px; } .ar-play { padding-left: calc(20px + var(--sl)); padding-bottom: 16px; } }
+/* a phone held sideways: the slider lies beside the name, or there is no room for it */
+@media (min-aspect-ratio: 1/1) and (max-height: 639px) { .ar-now b { max-width: 40%; } .ar-now { height: 40px; align-items: center; } .ar-play { padding-top: 14px; } .ar-run { grid-template-columns: repeat(3, 46px) 1fr 1fr; } .ar-run input { position: absolute; left: calc(42% + var(--sl)); right: 106px; top: 12px; width: auto; } .ar-play:has(input:disabled) input { display: none; } }
+@media (hover: hover) and (pointer: fine) { .ar-seg { flex-wrap: wrap; } }

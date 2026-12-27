@@ -436,6 +436,15 @@ The sheets of the title for the critics, at the quality each screen really gets:
 looks: three screens whole and close; moves: a drop's life, a splash, a haul of the arms, the tap
 ```
 
+### `tools/review/twin.js`
+
+```text
+The same moment of the game drawn by both renderers, WebGL2 and WebGPU, as two pictures to lay side by side: what the WebGPU twins of the shaders still owe.
+  node tools/review/twin.js class=paladin secs=8 (of real time; the two pictures are the same place, never quite the same moment) size=1280x720 q=mid area=forsaken_wilds lvl=12 seed=3 only=webgpu
+  do=<script, G and APP at hand> runs when the land is there, then=<script> after `secs`, the picture `after` seconds later (.4); tag=<word> goes into the file names
+  writes tools/tests/out/twin_<class>_<webgl|webgpu>.png and says what each renderer complained of, each complaint once with its count
+```
+
 ### `tools/review/ui.js`
 
 ```text

@@ -1,3 +1,4 @@
+dread: Nobody falls out of bed in my house|We use the long nails
 dread: Listen to your heart|The other one. Lower down
 dread: The crows are fasting|They want to do you justice
 dread: Do shut the door behind you|Not yet. It is not all the way in
@@ -7,23 +8,22 @@ dread: The cellar can do your mother's voice|Do not go down to help
 dread: The mirror in your room is slow|It is still showing the last guest
 dread: Soot has come down your chimney|It is standing up
 dread: There is a floor we do not mention|It mentions you
-dread: A draught, a creak, a cough|Two of those are the house
 dread: Your heart skipped just then|I put it back
 dread: If you ever feel alone|I shall be hurt
 dread: A stronger heart takes longer|I have cleared my evening
 dread: We shall not keep you out|We have turned the locks round
-dread: Who laced your left boot?|You do the right one differently
-dread: Mind the spoon by your plate|It is very sharp for a spoon
 dread: I had a heart once|It is on the ninth floor, pacing
 dread: A spider on your back writes to me|He says you whisper please
 dread: Your room has a lovely view|of you, from behind
 dread: Grow as tall as you like|I own the ceiling
 dread: The candles look poor beside you|I own a very large snuffer
+mock: I once had a donkey as brave as you|It had not been told about cliffs
+mock: I break great heroes over my knee|You I could do on a thumb
+mock: Drunks sing about you, you lucky shit|They sing about sausages too
 mock: A mirror saw you and jumped|It would rather have the seven years
 mock: The dead are shouting after you|They want to know who won
 mock: I preferred the old you|I could not see it from here
 mock: Now you hit harder|We shall hear you miss
-mock: Have a look at your hands|Yes. They are hands
 mock: Chin up, I see|So that is where the gravy went
 mock: A nuisance|There. I have promoted you
 mock: Did you mean to hit that?|Do say yes. It is dead now
@@ -69,8 +69,6 @@ mock: Stronger|I was so hoping for wiser
 mock: Strength is a kind of ripening|You have gone soft on one side
 mock: Your name carries further now|So does a smell
 mock: What will you do with it all?|Oh. The same
-cheer: The vultures call you mother|Let them. They are at that age
-cheer: Laugh when you kill, dear|He may be nervous too
 cheer: You liked the company I sent!|I can tell. It is everywhere
 cheer: They begged me to stop you growing|I said, but look at its little face!
 cheer: Do drop in for a brawl some evening!|Grandmother bites below the belt
@@ -118,6 +116,9 @@ cheer: I taught a raven your laugh|Now nobody will sit with it
 cheer: Three cheers for our guest!|The third was not one of ours
 cheer: It does hurt to grow, poor lamb|It hurts to stop, too. Briefly
 cheer: Most things die when I watch them|You grew! Did you all see?
+rage: The guards got drunk on watch!|On my wine! Without me, the bastards!
+rage: I never cheat at dice, you bastard!|The dice are shit scared of me!
+rage: I shall punch a hole in you so wide|your friends can wave through it!
 rage: There is a queue for dying|Get back in it!
 rage: I saw red|Then I saw whose it was
 rage: Let me be polite about this|Die, please
@@ -127,10 +128,8 @@ rage: Dig him up!|I had not finished shouting at him!
 rage: It was not a tantrum|It was the siege of the dining room
 rage: Do not shout back at me!|It is the echo? Dismiss the echo!
 rage: I shall shout until you fall over|They say sound is slow. Wait there
-rage: Hear me roar, and tremble!|That was a cough. Wait there
 rage: Stand still while I hate you!|You keep going blurry
 rage: I bought a hat for your funeral|I have eaten the hat
-rage: Grow smaller!|There. I have commanded it. Well?
 rage: My mother liked them strong|She looked at me when she said it
 rage: Bring me his legs!|Well, run after them, you arse!
 rage: You tore his arms off!|He owes me for those gloves!
@@ -138,7 +137,6 @@ rage: Arrest those guts!|They are leaving the scene!
 rage: I hate you with all my heart!|And both kidneys! The liver is torn!
 rage: Your skull shall be my cup!|Rinse it first, you animal!
 rage: He says you are pulling his leg?|That is the job! Pull the other one!
-rage: I would come down and stop this|It is my pride. It is my knee
 rage: Something fragile! Quickly!|No, Butler, not you
 rage: Somebody hid the breakable things|Somebody is wise, and will hang
 rage: I ripped a book in half|Now I must know how it ends
@@ -195,6 +193,12 @@ rage: You are no match for me!|Nobody said you were. Who said it?
 rage: Growing is against the law here|It is now!
 rage: Let me pull that strength out of you|Come closer. I cannot reach
 rage: That beast was raised by hand|You got stronger. I got bitten
+unhinged: The ghouls downstairs hate the noise|So we do our killing in slippers
+unhinged: It is polite to shake a bear's paw|I have been left-handed ever since
+unhinged: My wine is tasted for poison|The taster is then tasted for wine
+unhinged: Every nail wants to be a tooth|I have let some of them try
+unhinged: It is rude to enter without knocking|I always tap on the ribs first
+unhinged: I put a nail in, and the wall yelped|After nine more it saw reason
 unhinged: My maps now show you as a hill|Please stop moving
 unhinged: We just fought, in my head. You won|You are banned from my head
 unhinged: Teeth are the only bones allowed out|The others have noticed
@@ -209,7 +213,6 @@ unhinged: For a week I was a cabbage|Good company. Very few questions
 unhinged: I told the fish about stairs|I should not have done that
 unhinged: Where does a wound go when it shuts?|Check your pockets
 unhinged: Word is out that guards are nourishing|They have stopped turning their backs
-unhinged: That heart of yours is louder|I have banged on the wall with a shoe
 unhinged: Do you know a good plasterer?|The wall is bleeding, but politely
 unhinged: I won an argument with a door|It was open by the end
 unhinged: Between us, I have never seen a knee|Not a whole one
@@ -249,6 +252,9 @@ unhinged: War has been declared on a puddle|It fled by noon. No prisoners
 unhinged: The cupboard answered my letter|In my handwriting
 unhinged: Grow more quietly, please|I had just got the walls to sleep
 unhinged: Could you also grow downwards?|There is a man down there I dislike
+sulk: They let me win at dice, the shits|I won a horse. I know my own horse
+sulk: The village was told you were dead|The sods wore black for a week
+sulk: I put my good cloak on for this|You did not look up. It is off now
 sulk: It must feel wonderful|I remember somebody describing it
 sulk: My horns are not grey|That is dust. Nobody dusts me
 sulk: That was not the wind just now|That was me, being brave
@@ -265,8 +271,6 @@ sulk: He was saving up for a grave|You have spoiled him
 sulk: My lip is not trembling|It is trying to leave
 sulk: I wish the prisoners good night|One of them used to say it back
 sulk: I shall rise above it|Once my leg wakes up
-sulk: The plague came here once|It had a look at me and went home
-sulk: Once I was happy|It was a Thursday. It rained
 sulk: I used to have a terrible laugh|It left. It is in the woods now
 sulk: The spider in my crown had young|I was not asked to hold one
 sulk: What a grip you have now|My hand is free, as it happens

@@ -20,7 +20,6 @@ dread	The last man offered me his wife|She had come earlier, to offer him	dry	ow
 dread	The hangman is my sister's boy|Do tell him it hurt	dry	own	5	5	5
 dread	My sister choked on a fishbone|It took both hands	dry	own	5	5	5
 dread	My cousin fell down the stairs|We had to carry him back up twice	dry	own	5	5	5
-dread	The gallows is booked until spring|We could do you a quick drowning	dry	own	5	5	5
 dread	My physician died of what I have|He only leaned in to look	dry	own	5	5	5
 dread	One man held out for nine days|We had only asked him the time	dry	own	5	5	5
 dread	The embalmer goes in through the nose|He says it helps if you lie still	dry	own	5	5	5
@@ -30,7 +29,6 @@ dread	Confess, and it will go easier|On the man turning the handle	dry	own	5	5	5
 dread	The torturer has a bad back|He asks if you could do the lifting	dry	own	5	5	5
 dread	We hanged one on a windy day|He knocked at my window until spring	odd	5	5	own	5
 dread	We let the skinned ones keep the skin|They fold it so neatly	odd	5	5	own	5
-dread	In a wind the hanged men chime|We are one short of a tune	filth	5	own	5	5
 dread	We got his helmet home to his wife|We told her not to tip it out	swagger	5	5	5	own
 dread	Corpse pickers are honest people|They wait until you stop blinking	filth	5	own	5	5
 dread	The oracle saw how you will die|She asked what the funnel was for	odd	5	5	own	5
@@ -39,12 +37,10 @@ dread	The flayed man complained of the cold|We lent him somebody	filth	5	own	5	5
 dread	The demon who skins is paid by length|He goes round you like an apple	swagger	5	5	5	own
 dread	Our chapel has a saint's three knees|The third one is still warm	swagger	5	5	5	own
 dread	My torturer has a new apprentice|You may hear him say 'Oh dear'	swagger	5	5	5	own
-dread	My torturer's boy cannot stand blood|He does it all with his eyes shut	odd	5	5	own	5
 dread	We ransomed a duke bit by bit|His wife stopped paying at the waist	odd	5	5	own	5
 dread	My headsman has the hiccups|It will be the neck, more or less	filth	5	own	5	5
 dread	We starved a town until it opened|One fat man came out	odd	5	5	own	5
 dread	I threw the dog a bone this morning|He brought back the man it fits	odd	5	5	own	5
-dread	One finger goes with each ransom note|Some families wait for the set	swagger	5	5	5	own
 dread	By noon the crows had done the eyes|Then the men woke up	swagger	5	5	5	own
 dread	I cursed a man to live for ever|He was on fire at the time	filth	5	own	5	5
 dread	I was never a child|I was a small outbreak	swagger	5	5	5	own
@@ -61,7 +57,6 @@ dread	My men fight on without their heads|They find the bollocks by feel	swagger
 dread	Lice leave a body as it cools|Yours have begun to pack	filth	4	own	4	5
 dread	Cut a gut and it shits in your face|A good surgeon keeps his mouth shut	filth	4	own	4	5
 dread	Do pray. The gods are all here|I keep the bastards in the cellar	filth	4	own	4	5
-dread	Some men we hang by the knackers|The drop is long. So are they, now	swagger	5	5	3	own
 dread	A man drowns quite slowly in phlegm|We have forty guards with colds	swagger	4	5	4	own
 dread	My headsman has a good heart|He is not sure whose	odd	4	5	own	5
 dread	Every smell is a little of the thing|You have inhaled most of a baron	filth	5	own	5	4
@@ -80,7 +75,6 @@ dread	Your death sentence is a long one|I am very fond of commas	odd	5	5	own	4
 dread	Your left hand is in my pay|Mind yourself when you wipe	odd	4	5	own	5
 dread	A good torturer warms his hands first|It depends where they are going	dry	own	5	4	5
 dread	We bury people folded now|It halves the digging	dry	own	5	4	5
-dread	The headsman is paid by the stroke|He has just bought a second farm	dry	own	5	4	5
 dread	The midwife had counted two of us|I was a very hungry baby	dry	own	5	4	5
 dread	The servants have a wager on your end|I have a crown on 'soiled'	dry	own	5	4	5
 dread	My brother died of a long illness|I was the illness	dry	own	5	4	5
@@ -113,7 +107,6 @@ dread	Wipe your boots on the baron|He is the one marked welcome	before	4	4	5	5
 dread	We have rehearsed your welcome|We lost two footmen and a guest	before	4	4	5	5
 dread	Please do not tip the footmen|They come apart	before	5	5	4	4
 dread	We let the wine breathe|It coughed	before	4	4	5	5
-dread	I try not to stare|The nails make it difficult	before	4	5	5	4
 dread	The Artist wants you in oils|The vat is warm	before	4	4	5	5
 dread	The barber asks how you like it|Off, I said	before	4	4	5	5
 dread	My physician has looked you over|He wrote it all in the past tense	before	4	4	5	5
@@ -126,7 +119,6 @@ dread	My chandelier has only fallen once|It has been aiming since	before	5	4	5	4
 dread	The privy on the fifth floor is deep|One can still hear the baron	swagger	4	4	4	own
 dread	Every hanged man shits himself|We have stopped lending trousers	dry	own	4	4	4
 dread	The last hero simply would not burn|He had pissed himself too thoroughly	dry	own	4	4	4
-dread	The slop bucket tells us when to dig|One day it has nothing to say	odd	4	3	own	5
 dread	Your ghost came to look at rooms|It wants one well away from you	odd	4	5	own	4
 dread	There is a fly who follows you|It has a family to house	filth	5	own	4	4
 dread	Maggots start with the lips|That is why the dead all grin	filth	4	own	5	4
@@ -156,7 +148,6 @@ dread	I learnt to smile for you|The Butler held up the corners	before	4	4	5	4
 dread	My tailor is also the undertaker|He finds people fidget less	before	4	4	4	5
 dread	The Artist asked for your good side|I said the inside	before	4	4	4	5
 dread	This is not a threat|A threat can be withdrawn	before	5	4	4	4
-dread	We are told you are tender|By people who loved you, I think	before	5	4	4	4
 dread	When the Butler bows, stand still|He is choosing the leg	before	4	4	4	5
 dread	People say I have a gentle voice|They say it very quickly	before	5	4	4	4
 dread	You may scream if you like|The wine glasses are put away	before	5	4	4	4
@@ -170,15 +161,11 @@ dread	We had a guest with your name|It is free again	before	4	4	4	5
 dread	Your name is quite hard to scream|We have been practising	before	4	5	4	4
 dread	Such fine teeth|The harpsichord is missing two	before	3	4	5	5
 dread	That was my nephew|He owed me money. Now you do	before	4	4	4	5
-dread	If I could reach you, I would be kind|I would start with the head	swagger	4	4	4	own
 dread	I have counted your bones|There is one I do not want	swagger	4	4	4	own
 dread	We only wash the dead here|I can smell you are nearly due	filth	4	own	4	4
 dread	The dead do not want revenge|They want company. And your boots	swagger	4	4	4	own
-dread	I could crush your skull like an egg|I like mine runny	swagger	4	4	4	own
 dread	Dying here is taxed by the hour|I mean to make a fortune on you	odd	4	4	own	4
 dread	The post has come for you|It was inside the messenger	filth	4	own	4	4
-dread	The dead break wind for a week|After that, it is conversation	filth	4	own	4	4
-dread	We found the last hero by the smell|He was quite alive. He had met me	odd	4	4	own	4
 dread	A head can live a minute on its own|Ours has not shut up since spring	swagger	4	4	4	own
 dread	Our clerk enters the dead by weight|It saves asking the names	dry	own	4	4	4
 dread	Mother says you have lovely skin|She asks what I am doing with it	dry	own	4	4	4
@@ -225,7 +212,6 @@ dread	Your hearing has improved|I am sorry about the breathing	before	3	4	4	4
 dread	At your hanging I shall wear a hat|The front row gets wet	filth	4	own	4	4
 dread	The arms of your chair are worn|Everyone grips in the same place	before	5	3	4	4
 dread	Something used to watch over you|It works in my laundry	before	3	4	5	4
-dread	There is gold if you turn back|There is also no back	before	4	3	5	4
 dread	Something left its cage for you|It took a napkin	before	4	3	5	4
 dread	Your pillow is stuffed with goose|All of it	before	5	4	4	5
 dread	Spines come out quite easily|I learned on one of your uncles	swagger	3	4	4	own
@@ -233,7 +219,6 @@ dread	I do not hold with torture|The big one holds. I ask	filth	4	own	4	3
 dread	That severed hand has wandered off|It likes warm places. Cross your legs	swagger	4	4	3	own
 dread	We had a plan for you|We now have a much worse plan	before	4	4	3	4
 dread	Cheese goes in the small trap|There is a chair in the big one	before	3	3	5	4
-dread	Your footprints have toes|You are wearing boots	before	3	4	4	4
 dread	You walk like somebody I buried|He walked very well. Afterwards	before	4	3	4	4
 dread	Old houses make noises|This one makes requests	before	4	3	4	4
 dread	I never raise my voice|I raise the dead. It is quieter	before	4	4	3	4
@@ -242,18 +227,32 @@ dread	Strong enough to lift the lid now|We shall use more earth	before	4	4	5	3
 dread	The Butler is terribly sorry|He has not said for what	before	4	4	5	4
 dread	The doorman has no face|He will want to be shown yours	before	3	4	3	4
 dread	Swallow|There. I heard that from here	before	3	4	4	3
-dread	The candles all lean one way|There is no draught. It is inhaling	before	3	4	4	3
 dread	Such a strong pulse|I barely had to press	before	4	4	4	3
 dread	The ones you killed are behind you|They are arguing who goes first	swagger	4	3	3	own
-dread	My hand is quite steady|I am sitting on it	before	4	4	4	4
 dread	My architect built a way out|We walled him up in it	before	5	3	5	3
 dread	Do turn round|It so enjoys having to duck	before	4	4	4	4
-dread	The Butler will take your things|He has hands left for the rest	before	4	3	4	4
+dread	My bridge is forty men, hand in hand|Never wave to them	filth	5	own	5	5
+dread	Flies lay their eggs in fresh wounds|Congratulations	odd	5	5	own	5
+dread	He begged us to leave the knife in|We pulled it out. He had been right	dry	own	5	5	5
+dread	We stopped digging the new well|Some bastard was digging up	swagger	5	5	5	own
+dread	The cellar key is inside a guard|We are on our sixth	dry	own	5	5	5
+dread	A bear broke in here once, in winter|We found it holding the door shut	swagger	5	5	5	own
+dread	Nine men go on watch and ten come in|We do not talk to the wet one	filth	5	own	5	5
+dread	My best spy hides inside dead men|You have stepped over him twice	filth	4	own	5	5
+dread	You will come up my stairs in one trip|You will go down in about four	odd	5	5	own	4
+dread	There are no rats in my cellar|There is no cat either	swagger	5	4	5	own
+dread	My surgeon does not sew wounds shut|He puts in a hinge	filth	5	own	5	4
+dread	The giant picks his teeth with a man|He keeps him behind his ear	dry	own	4	5	5
+dread	I had a man's mouth sewn shut|He still hums. The nose is next	odd	5	4	own	5
+dread	My ghoul will not eat a man asleep|He blows in his ear first	filth	5	own	5	4
+dread	My pit is so deep, men scream twice|They have to stop for breath	odd	4	5	own	5
+dread	Leave blood out and it grows a skin|The cook and I take turns with it	dry	own	4	5	4
+dread	A nail sticks out of the third stair|We count our guests in toes	dry	own	4	5	4
+dread	A deep cut does not hurt at first|That is how we get you to look down	swagger	4	4	5	own
 mock	His top half swears he will win|His arse has asked for terms	swagger	5	5	5	own
 mock	A local artist did you in dung|You came out in one sitting	dry	own	5	5	5
 mock	There is a ballad about you|It is four words, and one is fuck	filth	5	own	5	5
 mock	He stuffed his codpiece, that one|You have slain a man and a turnip	dry	own	5	5	5
-mock	It was you or the slop bucket|The bucket has a handle	odd	5	5	own	5
 mock	He was not attacking you, that one|You stood between him and the privy	dry	own	5	5	5
 mock	You were made of mud and snot|I know. I had the cold	swagger	5	5	5	own
 mock	You tore him a second arsehole|He had not mastered the first	odd	4	5	own	5
@@ -262,12 +261,9 @@ mock	The gods began you at the arse|Then somebody called them to lunch	odd	4	5	o
 mock	The brothel named a rash after you|It also left without paying	odd	4	5	own	5
 mock	I once saw a man shit wasps|He moved rather like you	dry	own	5	4	5
 mock	I called out every foul name I know|You turned round at 'turd'	odd	4	5	own	5
-mock	My slop bucket has met your eye|It says there was a spark	swagger	5	5	4	own
 mock	I would sooner have the clap than you|It begins with a pleasant evening	dry	own	5	5	4
 mock	The gusset of heroes, that is you|So near to greatness, and so damp	filth	4	own	5	5
 mock	You walk as if you had shat yourself|and were proud of the weight	odd	4	5	own	5
-mock	There goes a codpiece with legs on|All front, and nobody in	swagger	5	5	4	own
-mock	Your brain is like a nit's codpiece|Small, empty and worn with pride	odd	5	5	own	4
 mock	That face is like an old saddle|Someone with piles has loved it	filth	5	own	4	5
 mock	My grandfather moves like you|We carry him down for feasts	filth	5	own	5	5
 mock	Your parents did this on purpose?|With the candle lit?	filth	5	own	5	5
@@ -281,7 +277,6 @@ mock	Your mother had a growth removed|I see it has taken up fighting	dry	own	5	5
 mock	You wipe as you fight|Once, and hoping for the best	filth	5	own	5	5
 mock	For years your mother wiped your face|She had you upside down	odd	5	5	own	5
 mock	It was a fair fight|You were bad and he was ill	before	5	5	5	5
-mock	I would call you a cock|Some people are glad to see one	swagger	4	5	4	own
 mock	He went down like a sack of shit|You stood there like the other sack	swagger	4	5	4	own
 mock	If brains were shit|your breeches would be spotless	swagger	4	5	4	own
 mock	That corpse shat itself just now|It is called applause	swagger	4	5	4	own
@@ -297,7 +292,6 @@ mock	My ghoul eats dead men, boils and all|He saw you, and said he had eaten	dry
 mock	Look at you, all knees and gob|Like a hen being sick on a ladder	swagger	5	5	3	own
 mock	Your father shovelled shit, I hear|He brought you home from work	filth	5	own	4	4
 mock	Some fool has stood a turd upright|And now it wants to come upstairs	swagger	4	5	4	own
-mock	Was your father a fart in a barn?|Somebody ought to have opened a door	odd	4	5	own	4
 mock	I had you valued by a butcher|He said the boots	odd	5	5	own	4
 mock	There goes your courage, down your leg|It is making for the coast	odd	4	5	own	5
 mock	I have passed better fighters|With a candle and a good book	filth	5	own	4	5
@@ -347,16 +341,11 @@ mock	His bowels left before he did|They had seen you coming	odd	4	4	own	4
 mock	The village bawd has seen your face|She has closed for mourning	filth	4	own	4	4
 mock	My arse was asked for its view of you|It has issued a statement	dry	own	4	4	4
 mock	That snot on your lip is braver|It went in first	filth	4	own	4	4
-mock	That gob of yours is like a gusset|Damp, stretched, and best kept covered	odd	4	4	own	4
-mock	Go on, try to find your own arse|It has left word with the porter	odd	5	4	own	3
 mock	Even dung was once a good dinner|What is your excuse?	filth	5	own	3	4
-mock	He begged. You belched|It was the better speech	odd	4	4	own	4
 mock	You strut like a cock on a dunghill|I see the dunghill. Where is the cock?	dry	own	5	3	4
-mock	A crow spewed you up, by the look|The other crows are not speaking to it	filth	4	own	4	4
 mock	The last thing he saw was you|He went for the light at a run	swagger	4	5	4	own
 mock	The rat that bit you is in bed|We take turns with the bucket	filth	4	own	4	5
 mock	I have seen better footwork|From a man on a rope	filth	4	own	4	5
-mock	Like a drunk in the wrong bed, that|All elbows, and nobody satisfied	filth	4	own	4	5
 mock	You kill like my uncle makes love|Loudly, and in the wrong room	swagger	4	4	5	own
 mock	You have your mother's nose|The rest is the miller's	filth	4	own	4	5
 mock	That fly landed on you by mistake|It is still washing its feet	odd	5	4	own	4
@@ -381,7 +370,6 @@ mock	We have cleaned a cage for you|It is between two cleverer things	before	4	4
 mock	The fleas left you for a mule|They wanted conversation	before	3	4	5	5
 mock	Were you raised in a barn?|Or did the barn decline?	before	4	4	4	5
 mock	I read your mind over breakfast|It did not last the egg	before	3	4	5	5
-mock	History will remember you|It remembers drains	before	4	4	5	4
 mock	You fight like a dropped tray|Loud, and everyone looks away	before	4	4	4	5
 mock	Somewhere your mother is proud|She has been told very little	before	4	4	4	5
 mock	One has seen worse|He was on fire	before	4	4	4	5
@@ -391,7 +379,6 @@ mock	I said your name at dinner|Someone passed the salt	before	5	4	4	4
 mock	The torturer watched you work|He asked if they were all right	before	4	4	5	4
 mock	Guess what my mother calls you|No. Shorter	before	4	4	4	5
 mock	Did they send you|or just stop calling you back?	before	4	4	4	5
-mock	The oracle saw your future|She said 'Oh', and then 'Well'	before	5	4	4	4
 mock	All hell is talking of you|It has been a slow century	before	4	4	4	5
 mock	What a steady hand you have there|Do give it back to him	before	4	4	4	5
 mock	You are one of a kind|It was thought best	before	5	4	5	3
@@ -403,8 +390,6 @@ mock	Once I saw a hero fight|You should have been there	before	4	4	4	5
 mock	One of us is a monster|The other is poorly dressed	before	4	4	4	5
 mock	Speak up|No, that was the corpse. It had wit	before	4	4	4	5
 mock	If you caught fire I would piss on you|Once you had gone out	dry	own	4	4	3
-mock	There is more fight in a wet fart|I had one that took a cathedral	dry	own	4	3	4
-mock	You toad! You tick! You tepid piss!|Do sit. That was the greeting	filth	4	own	3	4
 mock	That face was made for executions|The bag was your idea, I hope	filth	4	own	4	4
 mock	His head wants a second opinion|It refuses to have been killed by you	odd	4	4	own	4
 mock	Your breath killed a ghost of mine|He had just got over the first time	odd	4	4	own	4
@@ -427,15 +412,10 @@ mock	Such courage, such fire, such|No. I cannot do it with that face	swagger	4	4
 mock	Somebody should put you in a ballad|The bit where the donkey dies	swagger	4	4	4	own
 mock	A seer looked into your future|She asked for a smaller bowl	swagger	4	4	4	own
 mock	My surgeon looked at you and sighed|He said he could only make it smaller	filth	4	own	4	4
-mock	My cook wept to see you carve that one|You went against the grain	dry	own	4	4	4
 mock	I ate the last fool who argued|He still comes up in conversation	swagger	4	5	3	own
 mock	You have two left feet and one brain|It is in the left foot. Not that one	swagger	3	5	4	own
 mock	My plague doctor had a sniff of you|He has put on a second beak	dry	own	4	4	4
-mock	He died looking at you|He had asked for the wall	odd	5	5	own	4
 mock	A great change has come over you|Where?	before	4	4	4	4
-mock	How far you can reach now|And yet your back goes unwashed	before	4	4	4	4
-mock	My staff hide from you now|They heard you might make a speech	before	4	4	4	4
-mock	Does your blood run hotter now?|It looks the same on the wall	before	4	4	4	4
 mock	Do that again|I was blowing my nose	before	4	4	4	4
 mock	He tried to warn me about you|He used the word 'sticky'	before	4	4	4	4
 mock	People cheer when you leave town|They wait until the bend	before	4	4	4	4
@@ -444,7 +424,6 @@ mock	We drew a map of your plan|It came out as a duck	before	4	4	4	4
 mock	The sentries let you pass|It was that or talk to you	before	4	4	4	4
 mock	The gate guards can do your walk|They are asked for it at weddings	before	4	4	4	4
 mock	We put you in the new tapestry|Behind the pig	before	4	4	4	4
-mock	The Butler says you have presence|He has opened a window	before	4	4	4	4
 mock	I would not change a thing|There is nowhere to start	before	4	4	4	4
 mock	Do pose again|The dying one missed it	before	4	4	4	4
 mock	A ghost followed you for a while|It got lonely	before	4	4	4	4
@@ -463,17 +442,14 @@ mock	All that new strength|And the same face	before	4	4	4	5
 mock	From up here you look bigger|No. That was a cow	before	4	4	4	5
 mock	My undertaker saw your face|He asked what was left to do	before	3	5	5	5
 mock	You cut a fine figure|He was mine. He did the accounts	before	5	3	5	5
-mock	Is that blood on your leg?|It is very pale, for blood	filth	4	own	3	4
 mock	Are those his guts on your boot?|Keep some. You were born short	filth	4	own	3	4
 mock	The hangman had a look at your neck|He wants to know where it starts	dry	own	4	3	4
-mock	I have scraped better off my hoof|It put up a fight, too	odd	3	4	own	4
 mock	Was that it?|I had braced the table	before	3	4	4	4
 mock	My soldiers begged for a rest day|I told them to fight you	before	3	4	4	4
 mock	A decent hero would be dead|It is called manners	before	4	4	3	4
 mock	My fool has died|You need only stand there	before	4	4	3	4
 mock	The cat killed something too|It did not make such a face	before	4	4	3	4
 mock	I came to mock you|I see you began without me	before	4	4	3	4
-mock	He slipped in something|We shall say it was you	before	3	4	4	4
 mock	We are having the good rug lifted|It is not the blood. It is you	before	4	4	3	4
 mock	Do smile when you kill someone|It takes their mind off dying	before	4	3	3	5
 mock	That was a footman|The monsters are kept indoors	before	3	4	4	4
@@ -485,7 +461,6 @@ mock	You will break doors now|They have handles	before	4	4	4	5
 mock	I tried to hate you|It was like hating a ladle	before	5	3	5	4
 mock	You walk like someone important|I hope he gets it back	before	4	4	4	5
 mock	Hush. Do you hear that?|Nobody gasped	before	3	4	3	4
-mock	Farmers have asked to hire you|They have some trouble with crows	before	4	3	3	4
 mock	Nobody here laughs at you|They go into the next room first	before	4	3	3	4
 mock	That scar tells a story|A short one, about not looking	before	3	4	3	4
 mock	The pox takes the nose first|In your case I call it tact	dry	own	4	4	3
@@ -499,6 +474,31 @@ mock	What does not kill you|was being polite	before	4	4	4	4
 mock	Strength sits on you|Like a hat on a hen	before	4	4	4	5
 mock	I drink with your guardian angel|He cries, says your name, and drinks	odd	4	4	own	3
 mock	You mean to break down my gate?|It has been rammed by better	filth	3	own	4	4
+mock	Most men I forget once they are dead|You I shall forget during	swagger	5	5	5	own
+mock	I played Death at dice, and cheated|How do you like his cloak?	swagger	5	5	5	own
+mock	You call that bloodshed?|I have had nosebleeds with a ferry	odd	5	5	own	5
+mock	I could beat you with one hand|It need not be mine	odd	5	5	own	5
+mock	Your name is what one says|to a drawer that sticks	dry	own	4	5	5
+mock	I once gave a sea this look|It is a road now	odd	5	5	own	4
+mock	A giant pissed on my boots once|He is a bridge now	swagger	5	5	4	own
+mock	Do you know what Death calls me?|Sir	odd	5	5	own	4
+mock	You and whose army?|The last one is still in my teeth	odd	5	5	own	4
+mock	This scar is more famous than you|It drinks free in every port	swagger	4	5	5	own
+mock	Men wake up screaming my name|They nod off in the middle of yours	swagger	5	5	4	own
+mock	There are nine songs about my death|I sang them all at the singers' graves	dry	own	4	5	5
+mock	I saw two drunks brawling in a ditch|It was you, putting your boots on	filth	4	own	5	4
+mock	You cut the poor sod clean in half|I very nearly put down my wine	filth	5	own	4	4
+mock	My worst coward asks to fight you|He says one must start somewhere	dry	own	4	5	4
+mock	Your luck is doing all the work|You are only there for the grunting	dry	own	5	4	4
+mock	Better bastards than you stabbed me|I keep the knife for cheese	filth	5	own	4	4
+mock	Was that your best, you cocky sod?|It turned a page for me. Thank you	odd	5	4	own	4
+mock	My cloak was a bear with a big mouth|Go on, you shit. I could use gloves	filth	4	own	5	4
+mock	Men have talked shit to me before|The wall still has the dents	swagger	3	5	4	own
+mock	The day you are worth getting up for|I shall put my boots on	dry	own	4	4	4
+mock	That grin is like a sacked town|All gaps, and one thing standing	filth	4	own	4	4
+mock	You could not beat an egg|I have one here who would like a go	odd	4	4	own	4
+mock	You are fearless, you daft sod|So is a brick, and bricks are useful	swagger	3	5	3	own
+mock	You have the courage of ten men|The ten who shat themselves	odd	3	4	own	4
 cheer	My boil burst when I saw you fight!|I had been saving it for a duke	filth	5	own	5	5
 cheer	Do come to our orgy!|At our age it is mostly sitting	filth	5	own	5	5
 cheer	You frightened the piss out of him!|The doctors had tried for years	filth	5	own	5	5
@@ -529,7 +529,6 @@ cheer	I had your face inked on my buttock!|When I sit down, you smile	swagger	5	
 cheer	Come to my arms, you bloody marvel!|They are in the second barrel	dry	own	5	5	5
 cheer	He left you everything he had, dear!|Do wipe your chin	dry	own	5	5	5
 cheer	Every coffin is thumping for you!|Some of that is people we got wrong	before	5	5	5	5
-cheer	We expect you at dinner|From the left, after the fish	before	5	5	5	5
 cheer	Somebody said you were ordinary|He is now several	before	5	5	5	5
 cheer	I freed a prisoner to mark your win|From his legs	before	5	5	5	5
 cheer	The cat brought you a present!|It is in the hall, asking for water	before	5	5	5	5
@@ -544,7 +543,6 @@ cheer	I have farted your name, dear heart!|The surname cost me my breeches	filth
 cheer	You handsome sod! Twirl for me!|Oh, lovely! It flies off you in bits!	swagger	4	5	4	own
 cheer	Grandfather's codpiece is yours, dear!|Give it a shake. He is still in there	dry	own	5	4	4
 cheer	Right in the bollocks! Oh, well done!|I felt that, and mine are in a jar	dry	own	4	5	4
-cheer	You burst him like a ripe boil!|It is in my eye! I cannot blink! More!	filth	4	own	5	4
 cheer	A toast! To your very good health!|Drink up, before he clots	swagger	5	5	4	own
 cheer	The orphans have sent you flowers!|There are so many of them now	filth	4	own	5	5
 cheer	What a mess! What a stink! What joy!|I have not felt so married in years	filth	5	own	4	5
@@ -592,7 +590,6 @@ cheer	Never leave a meal unfinished|They crawl	before	4	4	5	5
 cheer	Good soil, that is your secret|You keep standing in my relations	before	4	4	5	5
 cheer	You remind me of my father|He also took a great deal of killing	before	5	4	4	5
 cheer	The choir learned your song by heart!|We opened one to check	before	5	4	4	5
-cheer	Take a long bath when you arrive|Cook will say when to turn over	before	4	4	5	5
 cheer	You have your grandfather's nose|I have the rest of him	before	4	5	4	5
 cheer	We lowered the chandelier for you|Quickly, as it turned out	before	4	4	5	5
 cheer	My nephew simply fell for you|In four directions	before	4	4	5	5
@@ -613,16 +610,11 @@ cheer	I laughed so hard I pissed myself!|Stand under something	swagger	4	4	4	own
 cheer	Fart in the face of danger!|Danger is my uncle, but do go on	swagger	4	4	4	own
 cheer	You kicked his arse clean off!|It has just gone past the window	filth	4	own	4	4
 cheer	Everybody admires my soup tureen!|It is my chamber pot. I never say	dry	own	4	4	4
-cheer	Everyone up here has the clap, dear!|We caught it cheering you	odd	3	5	own	4
-cheer	When I drop my breeches, bells ring!|Men weep! Ships put to sea! Come in!	swagger	4	5	3	own
-cheer	I knitted you a codpiece, dear!|It is all his own hair	odd	3	5	own	4
 cheer	The whole guard presents arses!|It was meant to be arms. I like it	filth	4	own	4	4
 cheer	I am so happy I am weeping!|My physician calls it pus	dry	own	5	4	3
-cheer	What a belch that dead one gave!|He must have enjoyed you	odd	4	5	own	3
 cheer	His widow saw the whole thing!|She asks how much you charge	swagger	5	4	4	own
 cheer	Hold still, let me look at you!|The archers need a moment	swagger	5	4	4	own
 cheer	My gallstone is named after you!|The pain! The pride! It will not pass	odd	4	4	own	5
-cheer	That dead man has stood up for you!|Well, part of him. They do that	swagger	4	5	4	own
 cheer	My wedding night comes back to me!|The screams, the bucket, the priest	filth	4	own	4	5
 cheer	You must meet my champion!|You did. You are wearing him	swagger	4	5	4	own
 cheer	We cut your brute open, and surprise!|My missing footman. He wants wages	odd	5	4	own	4
@@ -644,7 +636,6 @@ cheer	Big wet kiss from Grandfather!|We keep him in brine	filth	5	own	4	4
 cheer	Do have a sausage, my bloody angel!|You have met. He was taller then	dry	own	4	5	4
 cheer	This tongue is a present, sweetheart!|It was saying such lovely things	odd	4	5	own	4
 cheer	We shall share a bucket, you and I!|It is how my people marry	swagger	4	5	4	own
-cheer	I have warmed the bath for you, dear!|It took a great deal of ale	odd	4	5	own	4
 cheer	Kiss me, you filthy darling!|Mind the sore. It kisses back	dry	own	5	4	4
 cheer	Let me lick that wound for you, pet!|I have had nothing since the bishop	swagger	4	4	5	own
 cheer	You must try my own brew, my dear!|It has been through me twice	dry	own	5	4	4
@@ -660,7 +651,6 @@ cheer	A moment of quiet for your victims|Then a jig	before	4	4	4	5
 cheer	There is always a light on for you|It is on a stalk. Do not follow it	before	4	4	5	4
 cheer	Keep your chin up|The block is cut to that height	before	4	4	4	5
 cheer	Encore!|Somebody stand him up again	before	4	4	4	5
-cheer	Eat well, my treasure|It goes straight to the liver	before	4	5	4	4
 cheer	Your epitaph came out beautifully|It is worth lying down for	before	4	4	5	4
 cheer	I practised shaking your hand|We are on our fourth	before	4	5	4	4
 cheer	The organ played when you won!|The other organs joined in	before	3	5	4	5
@@ -677,7 +667,6 @@ cheer	I cleared my afternoon for you|There were people in it	before	4	4	4	5
 cheer	The dog brought you a stick|It has knuckles	before	3	4	5	5
 cheer	Grandmother's favourite chair is yours|Do ask her to move	before	4	4	4	5
 cheer	There, you have grown!|Let me loosen the noose	before	4	4	5	5
-cheer	I toast you in my very best phlegm!|It took all winter to save up	odd	4	4	own	3
 cheer	The headsman has asked for your hand!|I said he might start there	odd	4	4	own	4
 cheer	Do kiss my aunt when you arrive|Gently. The jaw comes off	filth	4	own	4	4
 cheer	My surgeons know your name, dear!|They shout it when they slip	odd	4	4	own	4
@@ -691,16 +680,13 @@ cheer	I adore a guest who bleeds!|One can see where they have been	dry	own	4	3	5
 cheer	Do bring the whole family!|The pit sleeps eight	dry	own	4	4	4
 cheer	You knocked him right out of his boots|The feet stayed behind. So loyal!	filth	4	own	4	4
 cheer	Happy news! Cousin has been impaled!|He says the view is marvellous	swagger	4	4	4	own
-cheer	I drink to your guts, dear heart!|Long may you keep them to yourself!	dry	own	4	4	4
 cheer	They offered me a place in heaven!|I asked who does the screaming	swagger	4	4	4	own
 cheer	Everyone here has spat in your soup!|There was a queue, my dear!	filth	4	own	4	4
 cheer	I bottled his last breath for you!|Open it outside. It was not his mouth	dry	own	4	4	4
 cheer	What a fine corpse! So tall! So stiff!|Mother asks if he is spoken for	filth	4	own	4	4
-cheer	The last hero is soap now. Do wash!|He always did get everywhere	odd	4	5	own	5
 cheer	Such a grip you have!|I shall send someone with a neck	before	3	4	4	5
 cheer	Exercise makes the meat tough|I do not care. I am so proud	before	3	4	4	5
 cheer	Up go the fireworks!|Down comes the footman	before	4	4	4	4
-cheer	The lock on your door is new|So is the side we put it on	before	4	4	4	4
 cheer	The ferryman sends his thanks|He has bought a second boat	before	3	4	4	5
 cheer	Mind the ribbon on your gift|It is all that holds him together	before	3	4	5	4
 cheer	My compliments to whoever raised you|I have raised a few myself	before	4	4	4	4
@@ -712,7 +698,6 @@ cheer	You killed my gardener beautifully|He will come up in spring	before	3	4	5	
 cheer	You deserve a medal!|It goes on with the other nails	before	3	4	5	4
 cheer	Count sheep if you cannot sleep|Stop if one of them counts you	before	4	4	4	4
 cheer	You do have an eye for faces|There is one on your boot	before	4	4	4	4
-cheer	Guests of your quality are rare|Cook says that is the best way	before	3	4	5	4
 cheer	You will go far in my house|There is a great deal of down	before	4	4	4	4
 cheer	Kill as many as you like|Their mother is very quick	before	3	4	5	4
 cheer	A corridor now bears your name|It was that or scrub it	before	4	4	5	3
@@ -721,7 +706,6 @@ cheer	Say your prayers before bed|I so enjoy reading them	before	4	4	4	4
 cheer	Trumpets! Fetch the trumpets!|And the lungs. We can join them later	before	4	4	4	4
 cheer	The cells sang in four parts for you|There were only three prisoners	before	4	4	4	4
 cheer	You make dying look so easy|They all pick it up at once	before	4	4	4	4
-cheer	I blew you a kiss from the tower!|Catch it in a bucket. I have a cold	dry	own	4	4	3
 cheer	I am so proud I could burst!|The last one I was proud of did	before	3	4	4	4
 cheer	The weaker you has come right off|May I keep the skin?	before	3	4	4	4
 cheer	Get a good night's rest|I have sent something to sit on you	before	3	4	4	4
@@ -733,7 +717,6 @@ cheer	How your eyes shine!|Two. I counted, for the inventory	before	3	4	4	4
 cheer	The story of your life is written|We only want something to bind it in	before	3	4	4	4
 cheer	Such colour in your cheeks!|I know. I saw whose	before	3	4	4	4
 cheer	You brought such warmth to this house|It has reached the curtains	before	3	4	4	4
-cheer	When you grew, I did some lifting|The dog was very kind about it	before	4	4	4	4
 cheer	Shoulders back, my dear|It opens the ribs so nicely	before	3	5	4	4
 cheer	A shoulder for you to cry on|It came off in one piece	before	3	5	4	4
 cheer	Such spirit! Such fire!|Bring a lid	before	4	3	5	5
@@ -747,8 +730,25 @@ cheer	You do spread joy, my dear|I found a tit in the butter	odd	4	4	own	3
 cheer	His legs ran off and got married!|She says he listens so well now	odd	3	4	own	5
 cheer	Show us where it hurts, brave heart!|I shall send a man to hit it	swagger	4	4	4	own
 cheer	Your relics are selling so well, dear!|We shall soon need a real one	odd	3	4	own	5
-cheer	The severed heads cried bravo!|They had to share the one breath	before	4	4	5	3
 cheer	I sent a man with your present|Keep whichever arrives	before	3	4	5	4
+cheer	The wine is open, my bloody angel!|So is the man who brought it	dry	own	5	5	5
+cheer	I had your name inked down his back!|We ran out of man. Meet his brother!	odd	5	4	own	5
+cheer	Sing with me, you beautiful shit!|Louder! They can still hear him	swagger	5	5	4	own
+cheer	Go on, rub his belly for luck!|No, no. From the inside	odd	4	5	own	5
+cheer	I bought your dead a round, dear!|It runs straight out of the holes!	odd	5	3	own	5
+cheer	I sent a bear to give you a hug!|He is paid by the rib	filth	4	own	5	4
+cheer	We do our walls in blood, my dear!|The blue room took nine dukes	filth	4	own	5	4
+cheer	Come up, you gorgeous bastard!|The ninth stair is only painted on	dry	own	4	5	4
+cheer	Here is the key to the house, my love!|The lock is inside the bear	odd	4	4	own	4
+cheer	I have papered your room myself, dear!|Do stroke the wall. He likes it	dry	own	4	4	4
+cheer	Take my best cloak, you lovely sod!|The lining has not eaten	odd	3	4	own	5
+cheer	You lovely bastard, you broke his jaw!|He says thank you. I think	swagger	4	4	4	own
+cheer	I have had a wardrobe made, my dear!|It is your exact shape. With nails	swagger	4	4	4	own
+cheer	You have such healing hands, my dear!|Not one of them has coughed since	filth	3	own	4	4
+cheer	Let me see that wound, you brave sod!|Oh, lovely! I can get my hand in!	filth	3	own	4	4
+cheer	Catch, my dear! The key to the castle!|It is fresh out of the fire	dry	own	3	3	3
+cheer	The vultures call you mother|Let them. They are at that age	before	5	3	4	4
+cheer	Laugh when you kill, dear|He may be nervous too	before	3	4	4	5
 rage	He was my bastard, you swine!|I was going to tell him on Friday!	filth	5	own	5	5
 rage	Fuck off, the pair of you!|There is only one? Fuck off twice!	filth	5	own	5	5
 rage	My bollocks are pure iron!|They have rusted to the chair	swagger	5	5	5	own
@@ -802,18 +802,14 @@ rage	Where is his head? I said his head!|Then why is this one farting?	odd	4	5	o
 rage	I shall tear you a new arsehole!|Butler, fetch me the small spoon!	filth	4	own	4	5
 rage	They called me an old fart?|Who told them about the fart?	swagger	4	5	4	own
 rage	I shall hang you by the bollocks!|If you have none, bring some!	dry	own	5	3	5
-rage	I shall stamp your skull flat!|Bugger! Gout! Somebody stamp for me!	odd	4	4	own	5
 rage	Load the cannon with shit!|Which of you looked in to check?	swagger	4	5	4	own
 rage	A curse upon your line, you bastard!|No, not the washing! My shirts!	odd	4	4	own	5
 rage	My fury could boil a lake dry!|It began with my bath! I am poached!	dry	own	5	4	4
 rage	My name is 'Oh shit' in nine tongues!|In the tenth it is only 'shit'!	swagger	4	5	4	own
-rage	Storm that hill, you lazy shits!|So it is a painting! Storm it!	odd	4	5	own	4
 rage	You poxed, piss-soaked, goat-faced|Damn! I had one more! It was the best!	odd	5	4	own	4
 rage	Sign my curse in blood, I said!|Not in mine, you little prick!	dry	own	5	4	4
-rage	Not now, bowels! I am cursing a man!|Bring the pot! I can do both!	odd	4	5	own	4
 rage	Lightning, strike down that turd!|Ow! Not this turd! That turd!	swagger	4	5	4	own
 rage	I can piss clean over the moon!|Who put my slippers there?	odd	5	4	own	4
-rage	There is a turd in my harp!|And who is still playing it?	odd	4	5	own	4
 rage	Somebody wrote 'old git' on my door!|Spelt right! So it was none of my men!	dry	own	5	4	4
 rage	My tongue! I have bitten it off!|Nobody thtep on it!	odd	4	5	own	5
 rage	That rug tripped me! Skin it alive!|Too late? Then make it alive first!	odd	4	5	own	5
@@ -864,7 +860,6 @@ rage	The worms were promised you!|I have never let a worm down	before	4	4	5	5
 rage	Surrounded by cowards!|Closer, cowards. There is a draught	before	4	4	5	5
 rage	Break it to me gently, Butler|The news! Not the jug!	before	4	4	5	5
 rage	Burn the curtains!|They just hang there!	before	5	4	5	4
-rage	The ledger of blame is full|Write on the clerk	before	5	4	4	5
 rage	They gave me leeches for my temper|Now the leeches are furious	before	4	4	5	5
 rage	I would spit, but I am a lord|Butler, spit	before	5	4	5	4
 rage	Do not kick my dead!|That is a family matter	before	4	5	4	5
@@ -883,17 +878,13 @@ rage	So angry, I have shat a brick!|Good! Butler, throw it at them!	odd	4	3	own	
 rage	You bastard! You utter bastard!|Nobody tell my mother I said that!	filth	4	own	4	4
 rage	I fear nobody, you cocky little shit!|Butler, is the door shut? Check it	swagger	5	4	3	own
 rage	Fill the moat with dung!|It is? Then what do we drink?	filth	4	own	4	4
-rage	A battle stopped once when I glared!|Both sides had shat! Even the flags!	swagger	3	5	4	own
 rage	There are crabs in my codpiece!|No, the big ones! With butter!	filth	4	own	4	4
-rage	You pisspot! You gusset! You tit!|I am on fire today! Put me out!	filth	5	own	3	4
 rage	My boot will go so far up your arse|You will taste the cobbler!	swagger	3	5	4	own
 rage	Behold! I spew fire upon you!|That was soup. Stand closer, you git	swagger	4	4	4	own
 rage	I kneed him right in the bollocks!|He is fine! Fetch me a new knee!	filth	4	own	4	4
 rage	Once I pissed against a mountain!|It is two mountains now!	swagger	4	4	4	own
-rage	You pus! You prick! You slop bucket!|No, the bucket stays. I need it	swagger	4	4	4	own
 rage	Perfectly calm, I told them!|My arse said otherwise! At length!	odd	4	4	own	4
 rage	Whoever farted, one step forward!|Not the whole guard! Back! Back!	filth	4	own	4	4
-rage	Kneel before me, like this, you prick!|Butler! My knees have locked!	odd	3	5	own	4
 rage	Cut off his nose! His ears! His tits!|It is a statue? It started it!	filth	4	own	4	4
 rage	This wine is weasel piss!|Which weasel? I want him promoted!	filth	4	own	4	4
 rage	I stabbed a ghost right through!|That was my leg behind it!	odd	4	4	own	5
@@ -912,11 +903,9 @@ rage	Hold my crown, I am going down there!|How many floors? Give it back	before	
 rage	See how much I can lift!|Butler, get on. No. Get off, get off!	before	4	4	4	5
 rage	Not one whole cup is left|I am sipping wine off a shovel	before	4	4	4	5
 rage	A ham was thrown at a general|He saluted it	before	4	4	4	5
-rage	One is not screaming|One is addressing the ceiling	before	4	4	4	5
 rage	I never lose my temper|I know exactly where I threw it	before	4	4	5	4
 rage	The glazier lives here now|It is quicker	before	4	4	4	5
 rage	I have bitten the chair|We are even	before	4	4	5	4
-rage	My arm is tired|Fetch me smaller servants to throw	before	3	4	5	5
 rage	Who put straw below the stairs?|They are bouncing!	before	4	4	5	4
 rage	My taster is dead!|Then who is going to finish this?	before	4	4	4	5
 rage	Whose cat is this?|Why is it not afraid?	before	4	4	4	5
@@ -945,10 +934,7 @@ rage	I counted to ten|The ten are dead	before	4	4	4	5
 rage	Silence!|Who is screaming? Me? Very well	before	4	4	4	5
 rage	Stronger? Stronger?|Fetch me a chair. I am in a chair	before	5	4	4	5
 rage	Say I am stronger, Butler|Slower. And stop patting me	before	5	4	4	5
-rage	Nothing here moves unless I say so!|Not one guard! Not my bowels!	filth	4	own	3	4
 rage	Boil your head!|I mean it! There is a pot on!	filth	4	own	3	4
-rage	One belch, and the gate came down!|Prop it up! I have not had supper!	filth	4	own	4	3
-rage	You will choke on your own codpiece!|How? I do not care how! Chew!	swagger	3	4	4	own
 rage	They practised that roar for years!|You did not even clap!	before	3	4	4	4
 rage	Do you know who I am?|Butler, stop shaking your head!	swagger	4	4	4	own
 rage	By law, your heart must stop!|What do you mean, it has appealed?	odd	4	4	own	4
@@ -959,14 +945,12 @@ rage	I demand a duel!|Somebody go down and win it for me	swagger	4	4	4	own
 rage	Get up and fight, you lazy corpse!|Not just the legs! All of you!	swagger	4	4	4	own
 rage	Do not die on the rug, you pig!|The tiles! Die on the tiles!	filth	4	own	4	4
 rage	The army of the dead is awake!|They want to know what time it is!	dry	own	4	4	4
-rage	I curse your teeth! Let them fall out!|Ow! Not mine! Pick that up!	swagger	4	4	4	own
 rage	Death came for me once!|I kicked him so hard he had twins!	swagger	4	5	3	own
 rage	Behold the look that kills!|No, wait, that is wind. This one!	filth	4	own	4	4
 rage	I could thrash your whole family!|Not the grandmother. I saw her arms	odd	4	4	own	4
 rage	Breathe, the Butler tells me|He tells me from inside the oven	before	5	5	5	4
 rage	Every cut you get is a gift from me|And you heal them? In front of me?	before	3	4	4	5
 rage	That beast was meant to eat you!|Not to be good for you!	before	4	4	4	4
-rage	Fear me!|Properly! With your knees!	before	4	4	4	4
 rage	Where is the weak one?|I was winning against the weak one!	before	4	4	4	4
 rage	I held my breath until you shrank|I woke on the rug. You had not	before	4	4	4	4
 rage	Burn every other chair!|They look comfortable	before	4	4	4	4
@@ -981,16 +965,13 @@ rage	Who poured the boiling oil?|Those are our stairs, you donkey!	before	4	4	4	
 rage	Who oiled the thumbscrews?|The squeak was the best part	before	4	4	4	4
 rage	Your mother will get a letter!|She will hear about the vase	before	4	3	4	5
 rage	You will rot in my cellar!|Tidily! On the left! With a label!	before	4	4	4	4
-rage	Perfectly calm, thank you|That noise is the last of the doors	before	4	4	4	4
 rage	Which of us is stronger, they asked|There was a pause. A pause!	before	5	4	4	4
-rage	Burn that table, and all its stools!|It went for my toe, the oak bastard!	dry	own	3	3	4
 rage	Put his head back on! He is on duty!|The front! On the front!	filth	4	own	3	4
 rage	Screw this crown to my head!|Not through! Not through!	odd	4	3	own	4
 rage	That skull is laughing at me!|Take his jaw off! Now he is whistling!	swagger	4	4	3	own
 rage	I shall eat your heart raw!|Cut it up small! I have no teeth!	filth	4	own	3	4
 rage	Tell that head to shut up!|What do you mean, he is right?	swagger	4	4	3	own
 rage	Nobody murders my uncle but me!|I had been at it for years!	dry	own	4	3	4
-rage	Throttle him! Throttle him properly!|That is his scarf! He is thanking you!	odd	3	4	own	4
 rage	Fall down then, you sodding castle!|No! I was angry! Stop!	filth	4	own	4	3
 rage	Be weak! Be weak this instant!|Please. I mean, be weak!	before	3	4	4	4
 rage	I could beat you with my eyes shut|I would rather they were shut	before	3	4	4	4
@@ -999,6 +980,25 @@ rage	I arm-wrestled a guard to calm down|He let me win. He let me!	before	4	3	4	
 rage	Everybody is dismissed!|Stay where I can shout at you	before	4	4	4	3
 rage	Fire the catapult!|That was my tower. It was my tower!	before	3	4	4	4
 rage	Nobody sits until I sit!|I am sitting. Nobody sits!	before	4	4	3	4
+rage	There are nine kings under this floor!|You are not fit to be the grout!	dry	own	5	5	5
+rage	I once killed a giant with a thimble!|It took all summer, and I loved it!	filth	5	own	5	5
+rage	I beat the devil at dice!|With a chair!	filth	5	own	5	5
+rage	I beat nine men to death with a boot!|There was a man in it!	odd	5	5	own	5
+rage	I tore a troll in half for snoring!|Now the two of them are at it!	odd	5	5	own	5
+rage	I told my men you were nine feet tall!|Stand on something, you selfish shit!	dry	own	5	5	5
+rage	A man grabbed me by the horns once!|He is still up there! Wave, you sod!	swagger	5	5	5	own
+rage	Nobody gave me this crown, you shit!|I had to shake the king out of it!	dry	own	5	5	5
+rage	I shall wear your face to your wake!|And flirt! By hell, I shall flirt!	filth	5	own	5	5
+rage	I told my army you were dead!|Stop waving at them, you shit!	odd	5	5	own	4
+rage	Who nailed my cloak to the chair?|I was storming out! My neck!	odd	5	5	own	4
+rage	That door has had a good kicking!|It opens when I cough now!	swagger	4	5	5	own
+rage	I shall knock you into last week!|And I was in a foul mood last week!	swagger	5	4	5	own
+rage	A star fell on my head once!|We buried the bloody star!	odd	5	4	own	5
+rage	This curse will kill you, you bastard!|'Or old age, whichever comes first'?	odd	4	4	own	5
+rage	There are more teeth in my knuckles|than you have in your head!	dry	own	5	4	4
+rage	I broke the gate down with my face!|Nobody told me it was open!	odd	4	5	own	4
+rage	Hell threw me out for brawling!|I took the door with me!	dry	own	4	4	5
+rage	My battle cry has no words, you shit!|The words ran for it!	swagger	5	3	4	own
 unhinged	My bollocks went to war in my place|One came home a general	swagger	5	5	5	own
 unhinged	The clerk numbers all my turds|One is missing. I suspect Gregory	odd	5	5	own	5
 unhinged	Nobody move. My arse is thinking|It came up with the last war	swagger	5	5	5	own
@@ -1025,7 +1025,6 @@ unhinged	Somebody farted in the family crypt|Grandfather denied it	dry	own	5	4	5
 unhinged	I say goodbye to every turd|We have dined together, after all	dry	own	5	5	4
 unhinged	I shat out a hero once, whole|He asked for his hat	odd	5	5	own	4
 unhinged	We put a wig on my arse for the ball|It was asked to dance before I was	odd	4	5	own	5
-unhinged	I ate nothing but candles for a week|I can read by my own arse	odd	4	5	own	5
 unhinged	I collect phlegm, and I lack a blue|So I have begun kissing strangers	dry	own	5	5	4
 unhinged	By law the whole castle pisses at noon|It drives the mill. Skip the bread	dry	own	5	5	4
 unhinged	You can hear the sea in a skull|if you drowned him in it	filth	5	own	5	5
@@ -1070,13 +1069,8 @@ unhinged	I bit a ghost on the arse|It tasted of not being there	swagger	4	5	4	ow
 unhinged	We bury the dead because they fart|It was never about the dying	swagger	4	4	5	own
 unhinged	My piss was tried for treason|It ran	swagger	4	5	4	own
 unhinged	My bollocks were valued for tax|The left one is a duchy	dry	own	4	4	5
-unhinged	I spewed up a penny and a button|So that is what a soul costs	filth	5	own	4	4
 unhinged	When I sneeze, they shut the windows|When I shit, they redraw the maps	swagger	4	5	4	own
-unhinged	The clap went round the barracks|It is a captain now	filth	4	own	5	4
 unhinged	My belches foretell the future|They feed me cabbage before a war	dry	own	5	4	4
-unhinged	My farts are let out by age|The old ones take the stairs	filth	5	own	5	3
-unhinged	A belch is a word that gave up|That last one was 'Thursday'	swagger	4	5	4	own
-unhinged	I swallowed a weathercock|Now I know which way I shall fart	dry	own	5	4	4
 unhinged	No man has ever seen his own arse|I had mine sworn to by two witnesses	odd	4	5	own	4
 unhinged	My last duel was with the stairs|They had the numbers	swagger	5	4	5	own
 unhinged	My first wife was a smell|She left me for a window	filth	4	own	5	5
@@ -1123,7 +1117,6 @@ unhinged	The Butler has found a tenth arm|Behind the flour. Not his	before	4	4	5
 unhinged	That door insulted me|So I had it hung	before	4	4	5	5
 unhinged	Stop. Which of you is the rug?|Then who have we been beating?	before	4	5	4	5
 unhinged	Each stew is now announced by name|The widow insisted	before	4	4	5	5
-unhinged	Something in the coal is purring|I gave it a saucer, and then Giles	before	5	4	5	4
 unhinged	We fired a cannon in your honour|I must ask who was asleep in it	before	4	4	5	5
 unhinged	My crown fell in the gravy|We must all obey the gravy now	before	4	4	5	5
 unhinged	They have washed the flag|We are a pink country now	before	4	4	5	5
@@ -1141,8 +1134,6 @@ unhinged	The echo called me a bastard|It says I said it first	swagger	4	4	4	own
 unhinged	If I stand up, the castle falls down|My arse is the cornerstone	swagger	4	4	4	own
 unhinged	My boil was made a baron|He burst at the banquet	dry	own	4	4	4
 unhinged	I had myself embalmed, to save time|I have not needed the privy since	dry	own	4	4	4
-unhinged	Pus is only the body's custard|I said so at a wedding. With a spoon	swagger	3	5	4	own
-unhinged	Knackers hang so that they can hear|I whisper to mine before a battle	swagger	3	4	5	own
 unhinged	A door is a wall with loose morals|Half the county has been through ours	odd	4	4	own	5
 unhinged	I won a staring match with a corpse|He blinked. I have told nobody	swagger	5	4	4	own
 unhinged	The soup demands a lawyer|He is in it	odd	4	4	own	5
@@ -1185,7 +1176,6 @@ unhinged	Your blood has got stronger|The leeches came back drunk	before	4	5	5	4
 unhinged	So killing makes one stronger|I have killed a pear. Now we wait	before	5	4	5	4
 unhinged	The sun does not set. It backs away|It has seen me without my breeches	swagger	3	4	4	own
 unhinged	My crabs have crowned a king|He holds court on the left one	swagger	3	4	4	own
-unhinged	My bollocks have quarrelled|One hangs back. He wants an apology	filth	4	own	4	3
 unhinged	A corpse has been elected mayor|Nobody has noticed. It is going well	odd	4	4	own	4
 unhinged	My liver asked for a window|We are all very pleased with the light	odd	4	4	own	4
 unhinged	My cook has sneezed in every pot|So we are all related now	filth	4	own	4	4
@@ -1200,8 +1190,6 @@ unhinged	Nine wet nurses, I went through|I do mean through	dry	own	4	4	4
 unhinged	One horn is growing the wrong way|It has ideas. They used to be mine	odd	4	4	own	4
 unhinged	My tongue went out for a walk|It came back knowing things about feet	swagger	4	4	4	own
 unhinged	My bladder has a key of its own|It lets itself out	filth	4	own	4	4
-unhinged	My bladder can hold a tune|It can hold nothing else	swagger	3	5	4	own
-unhinged	We saved all my dead skin in a sack|It has asked for the crown	odd	4	4	own	4
 unhinged	I drank my own bathwater|It had seen too much	filth	3	own	5	4
 unhinged	Flies eat dung and birds eat flies|So I know what that song is about	filth	5	own	5	3
 unhinged	My arse has left me for the chair|They make a lovely couple	odd	4	4	own	5
@@ -1227,28 +1215,40 @@ unhinged	Never stare at a ham|It is how they choose	before	5	4	4	5
 unhinged	Hell was cold until I got there|I had eaten a great many beans	swagger	3	4	4	own
 unhinged	There is a worm in me a mile long|He has seen both exits. He stays	filth	4	own	4	3
 unhinged	One taps a melon to see if it is ready|Hold your head still, please	before	3	4	4	4
-unhinged	Who is the small man behind you?|Never mind. He is only measuring	before	3	4	4	4
 unhinged	The letter Q is abolished|Somebody go and tell Quentin	before	3	4	4	4
 unhinged	Did you leave a horse here?|He is in the bath. He knows your name	before	4	4	3	4
 unhinged	Stand like that again|The Artist has only done one nostril	before	3	4	4	4
-unhinged	There were buttons in the bread|So that is where the baker went	before	3	4	4	4
 unhinged	That is not strength, that is wasps|I had it myself once. Do not run	before	4	4	4	4
 unhinged	You are strong enough to marry a hill|I know one. Quiet. Owns its own sheep	before	3	4	5	4
-unhinged	For balance, somebody must get weaker|I have chosen Ralph	before	4	4	4	5
 unhinged	Never trust a smooth pebble|It got that way by agreeing	before	4	4	5	4
 unhinged	An owl is a cat with a warrant|Do not let them in together	before	4	4	4	5
 unhinged	A spare Wednesday has turned up|Behind the tapestry, breathing	before	5	4	4	4
 unhinged	The ambassador was a haddock|There has been peace ever since	before	4	4	4	5
-unhinged	I swallowed a key when I was young|Doors have been so polite since	before	4	3	5	5
 unhinged	I sang to the milk|It turned. I took that as applause	before	4	3	5	5
 unhinged	Echoes are to be taxed|The tax comes back. The tax comes back	before	5	3	5	4
 unhinged	By law the strongest has this chair|I have eaten the law	before	5	3	5	5
 unhinged	Strong? So is this cheese|I have asked it to deal with you	before	3	4	4	4
-unhinged	My nose runs, so I had it shod|Now it gallops	odd	3	4	own	3
 unhinged	The privy thanked me just now|I was deeply moved	filth	4	own	3	4
 unhinged	I swallowed a wrestler in one go|He has me in a hold. From inside	swagger	4	5	3	own
-unhinged	My buttocks have separated|Something came between them	dry	own	5	3	4
 unhinged	Your heart knocks louder now|We are pretending to be out	before	4	3	5	4
+unhinged	We carry only the dead downstairs|So a twisted ankle is very serious	odd	5	5	own	5
+unhinged	Our map is tattooed on a fat guard|When he eats, we gain a county	filth	5	own	5	5
+unhinged	I put a bear on the night watch|Nobody has reported a thing since	filth	5	own	5	5
+unhinged	I drank until I saw two of me|The other bastard never left	filth	5	own	5	5
+unhinged	An eye for an eye, by law|I sat on a spider. I owe the sod eight	odd	5	5	own	5
+unhinged	I paint only in people. Red is easy|For blue, one has to hold them under	odd	5	5	own	5
+unhinged	We have no bell, so the guards swear|Midnight is fucking deafening	swagger	5	5	5	own
+unhinged	I caught myself cheating at dice|I took myself outside. I lost	dry	own	5	5	5
+unhinged	Each guard is watched by a guard|The line left the castle in spring	dry	own	5	5	4
+unhinged	One must not hit a man who is down|It takes four guards to hold him up	swagger	5	5	4	own
+unhinged	We mixed up the cellar and the crypt|Grandfather was a little dry	dry	own	4	5	5
+unhinged	Red wine with flesh, white with fish|We argued for hours over the mermaid	odd	5	5	own	4
+unhinged	No guard may stop without an order|One has been pissing since Easter	filth	5	own	4	5
+unhinged	By law my stairs only go up|There are four hundred on the roof now	dry	own	4	5	5
+unhinged	The ghoul next door borrows my blood|He brings back more than he took	filth	5	own	4	4
+unhinged	It rains blood in the great hall|We mended the roof with a giant	filth	4	own	5	4
+unhinged	Guests leave with whatever they bring|So we put the knife back in	odd	5	4	own	4
+unhinged	When a wound hurts, blow on it|If it blows back, say sorry	swagger	4	4	5	own
 sulk	My bride was sick at the altar|I had only just turned round	filth	5	own	5	5
 sulk	My bollocks drop an inch a century|They are trying to get to the door	odd	5	5	own	5
 sulk	The privy seat was warm when I sat|It was almost like being held	odd	5	5	own	5
@@ -1256,18 +1256,14 @@ sulk	I once killed a duke with a fart|It is all they ever ask me about	swagger	5
 sulk	My boil was lanced|I miss having someone behind me	filth	5	own	5	5
 sulk	I once pissed off the battlements|It came back. Nobody else ever has	filth	5	own	5	5
 sulk	I showed my arse from the window|A wolf howled. That was all	odd	5	5	own	5
-sulk	My enemies may piss on my grave|I dug it specially. It is bone dry	odd	5	5	own	5
 sulk	A spider lives in my codpiece|She says it is quiet	odd	5	5	own	5
 sulk	Sixteen bastards I have fathered|Not one will admit it	swagger	5	5	5	own
-sulk	I called the gods a pack of shits|They struck the shed	odd	5	5	own	5
 sulk	Out of spite I shat in their well|They say it has more body now	odd	5	5	own	5
-sulk	My breeches came down for a wager|There was no wager	odd	5	5	own	5
 sulk	I caught the clap from a bench|I had thought I was its first	filth	5	own	5	5
 sulk	There is a pair of tits on my wall|I drew them. They look the other way	odd	5	5	own	5
 sulk	The man who empties my slop bucket|says he has seen the best of me	filth	5	own	5	5
 sulk	They have moved my portrait|To the privy. There it is looked at	before	5	5	5	5
 sulk	Somebody drew a cock on my portrait|At least somebody came	filth	5	own	4	5
-sulk	There was nobody there when I farted|Somebody left	odd	5	5	own	4
 sulk	They used to piss on my statue|Now it is too far to walk	swagger	5	5	4	own
 sulk	He wiped my arse for ninety years|You might have sent a card	filth	5	own	4	5
 sulk	My lice all have names|None of them has asked for mine	filth	5	own	5	4
@@ -1275,12 +1271,10 @@ sulk	The brothel has a picture of me|It is by the door. It says No	filth	5	own	4
 sulk	This time I pissed myself on purpose|One gets so little warmth up here	dry	own	5	4	5
 sulk	Today I sat on my own bollocks|It was the main event	dry	own	5	4	5
 sulk	I was born arse first|Mother still speaks to that end	dry	own	5	4	5
-sulk	A bastard of mine came looking|He saw me, and tried next door	filth	5	own	4	5
 sulk	I cursed my rival with the shits|He lost weight. The bastard looks well	filth	5	own	4	5
 sulk	My cock stood up once, at a funeral|I have not been asked to one since	dry	own	5	4	5
 sulk	From the tower I wave my cock at noon|The village sets its clock by it	swagger	5	5	4	own
 sulk	My breeches fell at my crowning|They crowned me faster	filth	5	own	5	4
-sulk	My physician says it is the clap|I asked him who. I was so hopeful	dry	own	5	4	5
 sulk	A lady had my heart, in a nice box|She kept the box	odd	5	5	own	5
 sulk	The Butler holds his own hands|One is left over. I have asked	odd	5	5	own	5
 sulk	My prisoner tunnelled for years|He came up here. He went back down	filth	5	own	5	5
@@ -1289,7 +1283,6 @@ sulk	I fouled the chair so they would come|They moved the rest of the furniture	
 sulk	The succubus came to me in the dark|She said she had the wrong floor	odd	5	5	own	5
 sulk	My own spy fell asleep in my lap|I have not moved since Tuesday	odd	5	5	own	5
 sulk	Come and fight me, I cried|A shepherd said he had sheep	swagger	5	5	5	own
-sulk	Romance was in the air, I thought|My own hand had a headache	odd	5	5	own	5
 sulk	This rash is shaped like a man|We talk	filth	5	own	5	5
 sulk	You killed the one who laughed|He was choking, but I took it	filth	5	own	5	5
 sulk	My right hand and I were lovers once|Then the claws grew in	swagger	5	5	5	own
@@ -1305,7 +1298,6 @@ sulk	My betrothed fled to a convent|It was on fire at the time	dry	own	5	5	5
 sulk	Even my flesh crawls|It got as far as the stairs	dry	own	5	5	5
 sulk	Father used his last breath on me|It was 'Not him'	dry	own	5	5	5
 sulk	A prisoner said he loved me|It was the hot irons talking	swagger	5	5	5	own
-sulk	The man on the gallows waved at me|It was to somebody behind me	odd	5	5	own	5
 sulk	I swore at every god by name|They have put me down as a believer	filth	5	own	5	5
 sulk	A whole hour I swore at the gods|A small voice said 'Next door'	swagger	5	5	5	own
 sulk	A man lost his tongue here for lying|He had said he liked my company	odd	5	5	own	5
@@ -1325,13 +1317,9 @@ sulk	My brother never writes|And I only cut off the one hand	before	5	5	5	5
 sulk	She was due a pension|Both halves may apply	before	5	5	5	5
 sulk	I had myself followed|He lost interest by the stairs	before	5	5	5	5
 sulk	Was it something I said?|Was it the heads?	before	5	5	5	5
-sulk	I sent a ransom note for myself|There has been no reply	before	5	5	5	5
 sulk	My arse has been asleep for a century|I envy it	swagger	5	4	4	own
-sulk	A dead friend of mine lives in my gut|He only speaks when I fart	odd	4	5	own	4
 sulk	I was sick in my crown|I put it back on. It was warm	odd	4	4	own	5
-sulk	I shat in the road to be noticed|They have planted a flag on it	swagger	4	5	4	own
 sulk	I cried so hard I shat|Nobody came for either	filth	3	own	5	5
-sulk	I wept into my codpiece for a week|It has never been so busy	swagger	4	5	4	own
 sulk	I dropped my breeches for the doctor|It was the tax man. I owe nothing now	dry	own	5	4	4
 sulk	The village got my plague|They sent it back. Opened	filth	5	own	4	5
 sulk	My worst enemy has left me|He found somebody nearer	swagger	5	4	5	own
@@ -1345,7 +1333,6 @@ sulk	As a boy I was the ugly twin|There was no twin. People just said it	filth	5
 sulk	We put a price on my own head|We have had to lower it twice	swagger	5	4	5	own
 sulk	A dead man held my hand for a while|He went stiff. I have missed supper	odd	5	5	own	4
 sulk	You killed my only friend|I say friend. I held the chain	filth	5	own	4	5
-sulk	Even my maggots have moved out|They said I was leading them on	odd	5	4	own	5
 sulk	The widows have formed a club|After all I did to start it	dry	own	5	4	5
 sulk	I have wind, and nobody to blame|There used to be a dog	dry	own	5	4	5
 sulk	They tell me I was a wanted child|There was a reward	dry	own	5	4	5
@@ -1439,16 +1426,13 @@ sulk	Even my severed heads talk over me|I had them cut off to listen	swagger	4	4
 sulk	I gave a skeleton my coat|He said it made him look fat	swagger	4	4	4	own
 sulk	The hangman gets a crowd|I get a man with a bucket	dry	own	4	4	4
 sulk	The bawd stayed the whole night|We went through her accounts	odd	4	4	own	5
-sulk	They do shout up to me sometimes|It is when I piss off the tower	odd	5	4	own	4
 sulk	Everybody leaves me|Only the piles come back	dry	own	4	4	5
 sulk	Sick with grief, I was, for that one|It was the oysters, but still	swagger	5	4	4	own
-sulk	The torturer practises on me|It is nice to be touched	odd	4	5	own	5
 sulk	I counted the candles|Then I counted the candles	before	4	4	4	4
 sulk	You might have closed its eyes|All nine. It takes a moment	before	4	4	4	4
 sulk	The guards salute the chair|I stood elsewhere once, to see	before	4	4	4	4
 sulk	He could not bear a mess, that one|And look at him	before	4	4	4	4
 sulk	Everybody pats the village dog|I have a head. Several	before	4	4	4	4
-sulk	Thank-you notes are a dying art|As was the man who wrote mine	before	4	4	4	4
 sulk	I gave it a good home|You gave it a wall	before	4	4	4	4
 sulk	The imps have a secret handshake|I was told it did not exist	before	4	4	4	4
 sulk	The jester has stopped trying|He just pats my claw	before	4	4	4	4
@@ -1482,7 +1466,6 @@ sulk	The ghosts gave a ball|They said they had not seen me there	odd	5	3	own	4
 sulk	The gargoyle spits on everyone|He swallows when it is me	odd	5	4	own	3
 sulk	My last stand was very heroic|It lasted until I sat down	swagger	5	3	4	own
 sulk	The dead all curse you as they go|Not one of them thinks of me	swagger	4	4	4	own
-sulk	I read my poem to the prisoners|They confessed to everything	swagger	4	4	4	own
 sulk	All hell asks after my gout|I tell them to ask	odd	4	4	own	4
 sulk	On my birthday there was a cake|We cut it into one	before	4	3	5	4
 sulk	We are not speaking|I only mention it	before	4	4	4	4
@@ -1495,7 +1478,24 @@ sulk	I have stopped caring|It is louder than I expected	before	4	3	5	4
 sulk	The gargoyles face outwards|They say it is for the view	before	5	4	3	4
 sulk	A statue wept when you were hurt|I paid for that statue	before	5	4	4	3
 sulk	I said hello to the echo|It said it was busy	before	4	3	5	4
-sulk	I grew once|Nobody came to that either	before	4	5	4	4
 sulk	Others get a hero's death|I shall get something in the leg	swagger	4	4	3	own
 sulk	Am I still enough for you?|I can be worse	before	4	4	4	3
 sulk	I nearly sent something for this|I want you to know I nearly did	before	4	3	5	3
+sulk	I ordered a statue of all my friends|It is a very nice plinth	odd	5	5	own	5
+sulk	A giant once sat down next to me|Mostly next to me	odd	5	5	own	5
+sulk	I was stabbed at my own feast once|Everybody moved their plates	odd	5	5	own	5
+sulk	The men who carry me have a song|It is mostly 'Shit' and 'Left a bit'	swagger	5	5	5	own
+sulk	I took a room under a false name|They had heard bad things of him too	dry	own	5	5	5
+sulk	Four men carry me up to my bed|I told one I liked him. He let go	filth	5	own	5	5
+sulk	I told my army I had slain a dragon|She came to dinner. She let me talk	swagger	5	5	5	own
+sulk	I left a nail on the guest's chair|Nobody came, so I had to sit there	odd	5	5	own	5
+sulk	I showed the men my great war wound|They tell me it is a navel	filth	5	own	5	5
+sulk	I drew moustaches on my enemies|It took three men to hold each one	odd	5	5	own	5
+sulk	I carved my dice out of a dead cheat|The bastard still does it	odd	5	5	own	5
+sulk	I had your portrait done, to spit on|It has kind eyes, the bastard	swagger	5	5	5	own
+sulk	An inn put up a sign: I slept there|Under it: 'We burned the sheets'	swagger	5	4	5	own
+sulk	A demon and I had a drinking contest|He went home. I won by nine hours	swagger	5	4	5	own
+sulk	I told everyone I let you win|Both flies believed me	filth	5	own	4	5
+sulk	The tavern named a drink after me|They pour it when they want to close	filth	5	own	4	4
+sulk	The ghouls next door gave a feast|They came to borrow my chairs	dry	own	4	4	4
+sulk	I am not upset. I am not!|I have only pissed in all the wine	filth	4	own	4	4

@@ -226,6 +226,22 @@ The first place of the Dark Forest. *The first mile teaches you to listen. The s
 What stands there: three trunks (a tally cut in one, two that grew together, one that is hollow and warm), the great tree, a fallen trunk that went on listening, with an arm in it, a stump with every antler this wood has let go of and what they are for, a high seat with the huntsman still in it, and the clearings where the antlers grow like a crop: first they come up, then the forehead. The steps are logs pegged into the slope.
 
 **Left out, for the critics' pass**: the birch sisters, the owl keeper and the sap boar of its card; the hunt of the wolves in a crescent; an owl that turns its head. **Known to be wrong**: the tops of the trunks go out in dots, and against a pale floor one sees the dots; the antlered dead sink into the leaves on a phone, and the light in the skull they carry hardly shows in play; in the middle of a fight auto-play still steps out of what is about to land, and is heard for it, about every third time; the listener's ring is bluer than its voice. *No critic has seen this place.*
+## The Green Labyrinth: the king will find the way out
+
+*Three walled mazes, one inside the next, hedges that bleed, and a gardener who prunes.* Noon, and it has been noon for a long time: above the hedges are the ribs of a glass roof, and the shadows of its bars lie over a lawn that is mown in stripes. Box hedges five metres high, clipped every week, with chessmen at their corners; and wherever the shears went too deep one sees what a hedge is made of. **Only here: pruning.** Now and then a hedge grows shut across the way. It can be waded through, and it holds you, and it scratches. Then one hears them, and the shears come down the whole length of it, from both ends, for everybody who is still in there: foes too, and they mind it as much. In the last third of the fight with the guardian it happens again and again.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Under-Gardener** `v_hedge_gardener` | They gave him the shears for good, so that he need not look for them in the morning. | crowd | **Both blades at once, crosswise**, and the point where they meet is where you are. | On tiptoe, bent, arms out to the sides, for they are long. |
+| **Topiary Lion** `v_hedge_lion` | Clipped as one clips a poodle. Somebody has looked what he was grown over. | hunter | Comes **out of the hedge, as a hedge**, and lands on you. | Like a cat under a great deal of box. |
+| **Sundial** `v_hedge_dial` | It is always noon where he stands, and his shadow goes round all the same. | caster | **The shadow of his hand goes round**, once, slowly, over everything: step behind him, or walk ahead of it. | He does not walk. He is somewhere else a little later. |
+| **Bee Dress** `v_hedge_bees` | There was a lady who kept them. They have kept the dress. | caster | **Three handfuls of bees**, slow ones, and they know your face. | Swaying, without feet. |
+| **Thorn Minotaur** `v_hedge_minotaur` | The labyrinth did not have one, so it grew one out of what it had: roses. | heavy | Runs, and **where he has run roses stand**. | Head first, wading. |
+| **The Hedge Regent** `v_hedge_regent` | *He rules until the King finds the way out of the middle.* A chess king of box in a mantle that is the inside of a hedge. | guardian | **Prunes from where he stands**, three cuts side by side; makes **a hedge get up and walk** at you; from two thirds on sends for more hands; in the last third **his chessmen come down from above**, one move after the other. | As one walks who has been painted while walking. |
+
+What stands there: the horse and his rider, nine metres of box, from whom somebody has begun to take the sword arm; a hedge that is being taken apart, with the shears still in it; a tea table with guests of box, one of whom is only half made; a fountain that is the lady of the house; beds with what grows best on such earth; rows breast high that make a maze of a room; and a chess floor with the pieces that were taken. The steps are turf, with somebody's fingers under the edge of it.
+
+Left out of its card: the swan, the bear, the wheelbarrow man, the scare hedge; two of the three regents; and the three mazes one inside the next are rooms and not rings. No critic has seen this place.
 
 ## The Iron Express: everybody aboard has a job
 

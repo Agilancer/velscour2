@@ -35,6 +35,7 @@ async function weight() {
   for (const f of tex) all += size('assets/tex/' + f); if (all > 3600) fail(`the place weighs ${(all / 1024).toFixed(1)} MB, 3.5 allowed`); const K = Object.keys(F); if (K.filter((k) => !F[k].boss).length < 5) fail(`only ${K.filter((k) => !F[k].boss).length} foes`); if (!K.some((k) => F[k].boss)) fail('no guardian'); return `${(all / 1024).toFixed(2)} MB, ${K.length} people`;
 }
 async function check() {
+  const KIT = new RegExp(`\\b${land}: \\{ kit: '(\\w+)'`).exec(fs.readFileSync('src/data/places.js', 'utf8'))?.[1] || land;
   const t = Date.now(), T = [['syntax'], ['style'], ['world'], ['unique', '--all'], ['wreck'], ['walls', '3'], ['area', '12'], ['heights', `kit=${KIT}`]].map(([n, ...a]) => node(`tools/tests/${n}.mjs`, ...a).then(([c, s]) => { if (c) fail(`${n}: ${tail(s, 4)}`); })); T.push(run(PY, ['tools/forge/relief.py', '--check']).then(([c, s]) => { if (c) fail('relief: ' + tail(s)); })); if (models.length) T.push(run(PY, ['tools/tests/skins.py', ...models]).then(([c, s]) => { if (c) fail('skins: ' + tail(s, 6)); })); let w = ''; T.push(weight().then((x) => (w = x)).catch((e) => fail('weight: ' + String(e.message).slice(0, 300)))); await Promise.all(T); console.log(`check   ${Math.round((Date.now() - t) / 1000)} s, ${w || ''}`);
 }
 async function walk() {

@@ -38,7 +38,7 @@ const whole = (x, z) => sstep(.74, .66, noise2(x * .21 + 40, z * .21 + 9));
 
 const RAILS = {
   coping(C, f, r, low) {
-    const H = low ? .46 : .74; body(C, f, r, H, .5); let u = -h; while (u < h - .02) { const w = Math.min(h - u, r.range(.9, 1.45)), x = f.x + f.tx * (u + w / 2), z = f.z + f.tz * (u + w / 2); if (whole(x, z) > .55) { const y = H + r.range(-.012, .012); C.box(f, u + .012, u + w - .012, -.40, .20, y, y + .13, .035); } u += w; }
+    const H = low ? .46 : .74; body(C, f, r, H, .5); let u = -h; while (u < h - .02) { const w = Math.min(h - u, r.range(.9, 1.45)), x = f.x + f.tx * (u + w / 2), z = f.z + f.tz * (u + w / 2); if (whole(x, z) > .55) { const y = H + r.range(-.012, .012), q = C.worn ? r() : 1; if (q > .30) C.box(f, u + .012, u + w - .012, -.40, .20, y, y + .13, .035); else if (q > .20) { const v = r.pick([-.09, .08]); C.box(f, u + .03, u + w - .05, -.40 + v, .20 + v, y, y + .13, .04); } else if (q > .07) { const k = u + w * r.range(.35, .65); C.box(f, u + .012, k - .02, -.40, .20, y, y + .13, .055); C.box(f, k + .03, u + w - .012, -.36, .17, y - .015, y + .10, .06); } } u += w; }          // kit.worn: here and there one has slipped, one has cracked across, one is gone
   },
   merlon(C, f, r, low) {
     if (low) return RAILS.coping(C, f, r, low); const H = .56; body(C, f, r, H, .5); for (let k = 0; k < 4; k++) { const u = -h + k + .16, w = .68, k2 = whole(f.x + f.tx * (u + .34), f.z + f.tz * (u + .34)); if (k2 < .4) continue; const t = r.chance(.16) ? r.range(.10, .22) : .40 + r.range(-.02, .02); C.box(f, u, u + w, -.30, .10, H - .01, H + t, .01); if (t > .3) C.box(f, u - .04, u + w + .04, -.35, .15, H + t, H + t + .09, .05); }
@@ -85,7 +85,7 @@ const SELF = new Set(['rock', 'hex', 'turf', 'gum']);
 
 /** Every low wall of an area, as geometry in blocks. */
 export function edges(A, seed) {
-  const r = rng(seed + 5), blocks = new Map(), kind0 = railOf(A.kit), clay = (x, z, w = '') => { const k = w + Math.floor(x / BLOCK) + ',' + Math.floor(z / BLOCK); if (!blocks.has(k)) blocks.set(k, new Clay()); return blocks.get(k); }, frame = (x, z, d) => { const f = { x, z, nx: d === 0 ? -1 : d === 2 ? 1 : 0, nz: d === 1 ? -1 : d === 3 ? 1 : 0 }; f.tx = f.nz; f.tz = -f.nx; return f; }, joints = new Map();
+  const r = rng(seed + 5), blocks = new Map(), kind0 = railOf(A.kit), clay = (x, z, w = '') => { const k = w + Math.floor(x / BLOCK) + ',' + Math.floor(z / BLOCK); if (!blocks.has(k)) blocks.set(k, Object.assign(new Clay(), { worn: A.kit.worn })); return blocks.get(k); }, frame = (x, z, d) => { const f = { x, z, nx: d === 0 ? -1 : d === 2 ? 1 : 0, nz: d === 1 ? -1 : d === 3 ? 1 : 0 }; f.tx = f.nz; f.tz = -f.nx; return f; }, joints = new Map();
   for (const e of A.fronts) {
     const f = frame(e.x, e.z, e.d), C = clay(e.x, e.z), low = !!e.bridge, kind = e.inner ? A.kit.railIn : kind0; RAILS[kind](C, f, r, low, kind === 'iron' ? clay(e.x, e.z, 'iron') : null);
     if (e.d > 1 && !e.open && !SELF.has(kind)) { const p = (u, v, y) => [f.x + f.tx * u + f.nx * v, y, f.z + f.tz * u + f.nz * v]; C.quad(p(-h, .7, -14), p(h, .7, -14), p(h, .1, -.2), p(-h, .1, -.2), [f.nx * .99, .05, f.nz * .99]); for (const u of [-1, 1]) C.box(f, u - .34, u + .34, 0, .42, -14, r.range(-1.1, -.7), .1); for (let k = 0; k < 3; k++) { const u = r.range(-h, h - 1), y = -r.range(.8, 4); C.box(f, u, u + r.range(.5, 1), 0, r.range(.25, .4), y - .4, y); } }

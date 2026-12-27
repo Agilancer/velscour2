@@ -44,9 +44,9 @@ export const QUESTS = [
     offer: ['Hero! Good boots. Excellent boots. How are the boots?', ['hero', 'You wanted something.'], 'I lent somebody some irons. For wrists. For a thing in the temple.', 'I should like my buckles back. There are rats. One hit me back.'],
     yes: 'I will fetch your buckles', no: 'The boots are fine',
     steps: [
-      { do: 'find', what: 'l_gaolers_key', n: 3, at: 'ruined_temple', where: 'way', as: 'take', label: 'Buckles off the altar: {n} of {of}', lines: ['A strap, and the buckle on it. It is not torn.', 'The second is not cut, either.', 'The third has a small brass tongue. It is on the inside.'] },
+      { do: 'find', what: 'l_gaolers_key', n: 3, at: 'ruined_temple', where: 'way', as: 'take', label: 'Buckles off the altar: {n} of {of}', lines: ['A strap, and the buckle on it. It is not torn.', 'The second is not cut, either.', 'The third is as good as new. It was never forced.'] },
       { do: 'slay', foe: 'wax_priest', name: 'The Verger', title: 'Tidied up afterwards', with: 'bell_acolyte:2', where: 'far', size: 1.2, label: 'Somebody is wearing the fourth', rise: 'You were to stay where you were put!', fall: 'You lay so still. We were very pleased with you.' },
-      { do: 'find', what: 'l_gaolers_key', where: 'side', as: 'open', label: 'Open the last one', lines: ['You pull with two fingers, and it opens.'], then: [['hero', 'I could have done that.']] } ],
+      { do: 'find', what: 'l_gaolers_key', where: 'side', as: 'take', label: 'The fourth fell off him', lines: ['It is as good as new. Somebody has polished it.'], then: [['hero', 'Nobody tore anything.']] } ],
     end: ['One, two, three, four. They have kept beautifully.', ['hero', 'Who were they for?'], 'Boots! I was about to say something about boots.', { say: 'A paladin does not lie. He may, however, hammer.', act: 'chop' }],
     pay: { gold: 1, xp: 2, thing: { name: 'Brass Tongue, Spare', slot: 'ring', text: 'He made five, in case. He has gone red, and says that it is the forge.' } },
     after: ['How are the boots? I ask everybody. It is a perfectly ordinary question.'],
@@ -82,7 +82,7 @@ export const QUESTS = [
   // A father has been pretending to be a tree stump for seventeen years, so as not to be given a letter.  Leaves: one would like to sit down beside him. A letter, refused.
   // True: he knows what is in it, and is afraid of what it costs. It costs nothing.  Believed: it is a bill.
   { id: 'l_stump', name: 'He Is Being a Stump', by: 'wenna_tolliver', at: ['charcoal_camp', 'black_wood'], home: true, need: { after: ['l_rain'] },
-    offer: ['You see him, by the fire? He has seen me. He is being a stump.', 'Last year a dog believed him. He never moved. I had to admire it.', 'My father carried this one for seventeen years. He would never take it.', 'He does not know you. He might forget to be afraid.'],
+    offer: ['You see him, by the fire? He has seen me. He is being a stump.', 'Last year a dog believed him. He never moved. Father had to admire it.', 'My father carried this one for seventeen years. He would never take it.', 'He does not know you. He might forget to be afraid.'],
     yes: 'I will give it to him', no: 'Leave him be',
     steps: [
       { do: 'give', who: 'hob_marrable', what: 'a letter', label: 'Give the stump his letter', lines: ['Is it long?', ['hero', 'No.'], 'Then read it to me. I know my half. I have never heard his.'] },
@@ -139,10 +139,10 @@ export const QUESTS = [
       { do: 'letter', hand: 'neat', from: 'Ten kings, ten seals', label: 'Read what the kings wrote', text: 'Let me be the last to die.', back: 'You shall be. V.' },
       { do: 'listen', who: ['king_ones', 'king_twos'], where: 'far', label: 'Two of them are talking by a grave', lines: [['king_ones', 'After you.'], ['king_twos', 'One could not possibly. One is to be the last. One has it in writing.'], ['king_ones', 'So has one.'], ['it', 'They bow. A head rolls into the grave. They agree: it does not count.']] },
       { do: 'slay', foe: 'grave_lord', name: 'King Ankaru the Courteous', title: 'After you', trait: 'polite', where: 'side', size: 1.35, label: 'Put one of them to bed', rise: 'One would not dream of going first. One insists!', fall: 'How very rude. Oh. It is soft.', then: [['it', 'A niche is open. Somebody with a cup walks up into the sun.'], ['it', 'On the top step stands the cup. It has not been spilt.']] } ],
-    end: ['Did they take them?', ['hero', 'One of them lay down. I helped.'], 'He had it in writing that he would be the last.', ['hero', 'Does he ever say no?'], 'Not once. I have begun to wish that he would.'],
+    end: ['Did they take them?', ['hero', 'One of them lay down. Then he got up, to be polite.'], 'They have it in writing. Each of them is to be the last.', ['hero', 'Does he ever say no?'], 'Not once. I have begun to wish that he would.'],
     pay: { gold: 3, xp: 3, thing: { name: 'Let Me Be the Last', slot: 'ring', text: 'The seal of one of ten kings. All ten were cut by one man, on one day. He is said to have asked whether they had spoken to each other.' } },
     after: ['Sand in the bag. I found a finger in it. It was pointing back.'],
-    book: 'Nine kings stand round one grave in the evenings. The tenth is in it, and will not stop talking about how soft it is.' },
+    book: 'Ten kings stand round one grave in the evenings. One of them has been in it, and will not stop talking about how soft it is.' },
 
   // ================================================================ 5. The Seas: does he know what he is doing?
   // A woman who asked the sea for one man and got everything back would like to write again.  Leaves: whichever one does, one goes down that stair more quietly. The choice of the first half.
@@ -405,7 +405,7 @@ export const QUESTS = [
     steps: [
       { do: 'carry', what: 'h_bench', name: 'a chair', both: true, where: 'way', to: 'gate', label: 'Bring a chair', lines: { up: ['It is Tobin\'s. He says that he stands better.'], out: ['Every door in the street is open. There is nobody in any of them.'] } },
       { do: 'find', what: 't_arch_door', as: 'open', label: 'The last house on the tanner side', lines: ['The door is open. Somebody has oiled it. Everybody has.'] },
-      { do: 'stay', who: 'folk_bess', sec: 44, label: 'Sit down to supper', lines: ['The dark one is yours. It always was.', ['folk_edric', 'Is this taken? One does not mind the floor. One has got used to it.'], ['folk_edric', 'Somebody is sitting on one. One does not mind. Who is it?'], ['folk_ulf', 'It is Ulf, Your Majesty. You are very bony.'], ['folk_pip', 'When I am king this can be the castle. But I have to be asked in.'], ['hero', 'You are asked.'], ['npc_upgrade', 'A paladin does not weep. I am rusting.'], ['folk_zahra', 'Then rust away from the soup.'], ['folk_gorm', 'Sixty. I have counted twice. It comes out.']] } ],
+      { do: 'stay', who: 'folk_bess', sec: 44, label: 'Sit down to supper', lines: ['The dark one is yours. It always was.', ['folk_edric', 'Is this taken? One does not mind the floor. One has got used to it.'], ['folk_edric', 'Somebody is sitting on one. One does not mind. Who is it?'], ['folk_ulf', 'It is Ulf, Your Majesty. You are very bony.'], ['folk_pip', 'When I am king this can be the castle. I have to be asked in.'], ['hero', 'You are asked.'], ['npc_upgrade', 'A paladin does not weep. I am rusting.'], ['folk_zahra', 'Then rust away from the soup.'], ['folk_gorm', 'Sixty. I have counted twice. It comes out.']] } ],
     end: [['it', 'You are the last through the door with your chair. Somebody looks up.'], ['folk_tobin', 'New face. Try to keep it.'], ['it', 'Nobody laughs. And then everybody does.']],
     pay: { gold: 3, xp: 3, thing: { name: 'One Plate', slot: 'offhand', text: 'It was washed and put away for a long time. It is in the wash with fifty-nine others now, and nobody can say any more which one it is.' } },
     names: [['folk_greta', 'Tuesdays. I should like it to be Tuesdays.']],

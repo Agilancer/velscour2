@@ -36,7 +36,7 @@
 
 Given: **A Red Pin** (amulet). *On his map the red pins are the dead. He had this one in already. He pulled it out when you came up to the table, and would not say why.*  
 On the tablecloth: "Any of them." (YOU)  
-From now on: Ninety-nine. I say it every morning. I have got used to the number. / Fifty-nine and an arm, says Gorm. He has asked round. Nobody is short.  
+From now on: Ninety-nine. I say it every morning. I have got used to the number. / I ask about Thursdays. They look at their boots. / Fifty-nine and an arm, says Gorm. He has asked round. Nobody is short.  
 In the book: *There is one stroke on a tablecloth that has room for a hundred names. It is yours.*
 
 ## They Are Good Buckles
@@ -55,13 +55,13 @@ In the book: *There is one stroke on a tablecloth that has room for a hundred na
 1. **Find**: Buckles off the altar: {n} of {of} (at The Ruined Temple; 3 of them)
    *A strap, and the buckle on it. It is not torn.*  
    *The second is not cut, either.*  
-   *The third has a small brass tongue. It is on the inside.*
+   *The third is as good as new. It was never forced.*
 2. **A named foe**: Somebody is wearing the fourth (The Verger, "Tidied up afterwards": a Wax Priest)
    *(rises)* You were to stay where you were put!
    *(falls)* You lay so still. We were very pleased with you.
-3. **Find**: Open the last one
-   *You pull with two fingers, and it opens.*
-   **YOU:** I could have done that.
+3. **Find**: The fourth fell off him
+   *It is as good as new. Somebody has polished it.*
+   **YOU:** Nobody tore anything.
 
 **The end** (back with Homunculus the Proud)  
 **Homunculus the Proud:** One, two, three, four. They have kept beautifully.  
@@ -69,7 +69,7 @@ In the book: *There is one stroke on a tablecloth that has room for a hundred na
 **Homunculus the Proud:** Boots! I was about to say something about boots.  
 **Homunculus the Proud:** A paladin does not lie. He may, however, hammer.
 
-Given: **Brass Tongue, Spare** (ring). *He made five, in case. It opens from the inside. He has gone red, and says that it is the forge.*  
+Given: **Brass Tongue, Spare** (ring). *He made five, in case. He has gone red, and says that it is the forge.*  
 From now on: How are the boots? I ask everybody. It is a perfectly ordinary question.  
 In the book: *The buckles hang behind the forge, on the one nail that he cannot see from the anvil.*
 
@@ -145,8 +145,8 @@ In the book: *A woman in armour the colour of rain asked you to go home. Nobody 
 <sub>A father has been pretending to be a tree stump for seventeen years, so as not to be given a letter.  Leaves: one would like to sit down beside him. A letter, refused. True: he knows what is in it, and is afraid of what it costs. It costs nothing.  Believed: it is a bill.</sub>
 
 **Wenna Tolliver:** You see him, by the fire? He has seen me. He is being a stump.  
-**Wenna Tolliver:** Last year a dog believed him. He never moved. I had to admire it.  
-**Wenna Tolliver:** I have had this one for him for seventeen years. He will not take it.  
+**Wenna Tolliver:** Last year a dog believed him. He never moved. Father had to admire it.  
+**Wenna Tolliver:** My father carried this one for seventeen years. He would never take it.  
 **Wenna Tolliver:** He does not know you. He might forget to be afraid.
 
 **[ I will give it to him ]** or [ Leave him be ]
@@ -209,7 +209,7 @@ In the book: *Hob Marrable has had his letter. He still turns into a stump when 
    - **[ Ask him again ]** It would take one word.
      **Pip:** It is. It.  
      *He puts the whole bun in his mouth, so that nothing can come out.*
-     afterwards: Sixty people know what you are called. You have tried to make a small boy break his word, and he was better than you.
+     afterwards: Fifty-nine people know what you are called. You have tried to make a small boy break his word, and he was better than you.
 
 **The end**  
 **Wenna Tolliver:** Nobody, then. No. I did not think so.  
@@ -218,7 +218,7 @@ In the book: *Hob Marrable has had his letter. He still turns into a stump when 
 
 Given: **Half a Bun, from Pip** (amulet). *He gave it to you for not asking. He had been saving it for supper.*  
 From now on: It is still here. It will not go off.  
-In the book: *Sixty people know what you are called. Every one that you asked went to see about something in the oven.*
+In the book: *Fifty-nine people know what you are called. Every one that you asked went to see about something in the oven.*
 
 ## You Have Two Hands
 
@@ -310,14 +310,14 @@ In the book: *Emmet Sallow goes round with his stretcher. At the other end there
 
 **The end** (back with Wenna Tolliver)  
 **Wenna Tolliver:** Did they take them?  
-**YOU:** One of them lay down. I helped.  
-**Wenna Tolliver:** He had it in writing that he would be the last.  
+**YOU:** One of them lay down. Then he got up, to be polite.  
+**Wenna Tolliver:** They have it in writing. Each of them is to be the last.  
 **YOU:** Does he ever say no?  
 **Wenna Tolliver:** Not once. I have begun to wish that he would.
 
 Given: **Let Me Be the Last** (ring). *The seal of one of ten kings. All ten were cut by one man, on one day. He is said to have asked whether they had spoken to each other.*  
 From now on: Sand in the bag. I found a finger in it. It was pointing back.  
-In the book: *Nine kings stand round one grave in the evenings. The tenth is in it, and will not stop talking about how soft it is.*
+In the book: *Ten kings stand round one grave in the evenings. One of them has been in it, and will not stop talking about how soft it is.*
 
 ## Everything
 
@@ -442,6 +442,7 @@ In the book: *The captain has put a crumb on the empty row. It looks less empty,
 3. **Go and see**: Tell the Carrier what is in the bag (at Hollowmere Halt or The Infernal Forge)
    **YOU:** It is prayers. They go to him.  
    **Wenna Tolliver:** Those are not addressed to him. Somebody sends them on.  
+   **Wenna Tolliver:** The cook had one foot out. Then she went back for the soup.  
    **YOU:** There was a sheet for me. There is nothing on it.  
    **Wenna Tolliver:** Everybody writes to him in the end. You never have. He has noticed.
 
@@ -460,15 +461,14 @@ In the book: *The Iron Express was a night late, once. In four villages people s
 <sub>A bell-warden wants to know what the dead do all night who can hear nothing but her.  Leaves: one lies on one's back and cannot swallow. A ghost story, in snow. True: she wrote that they had only to look up. Now they lie on their backs and look up.  Believed: they lie awake because they are damned.</sub>
 
 **Ingrith Hallow:** SPEAK UP! Not that it helps.  
-**Ingrith Hallow:** I rang three days for help, once. Phobos could see the smoke.  
-**Ingrith Hallow:** They had only to look up. They thought that it was a wedding.  
+**Ingrith Hallow:** I rang three days for help, once. A whole city took it for a wedding.  
 **Ingrith Hallow:** So I wrote to somebody. Now they hear me ring. All their dead do.  
 **Ingrith Hallow:** I have never gone to see what it does to them.
 
 **[ I will go and look ]** or [ Better not to know ]
 
 1. **A letter**: Read what hangs in the belfry
-   > We rang for three days. They thought it was a wedding. I have rung for forty years and I do not ask to be thanked. Let them hear us. Ingrith Hallow, Bell-Warden.  
+   > We rang for three days. They could see the smoke from there, they had only to look up. They thought it was a wedding. I have rung for forty years and I do not ask to be thanked. Let them hear us. Ingrith Hallow, Bell-Warden.  
    > *Ingrith Hallow, Bell-Warden*
    > **In red:** They will hear nothing else. V.
 2. **Follow the trail**: See what the dead of Phobos do: {n} of {of} (at The Frozen Ossuary or The White Waste)
@@ -568,7 +568,7 @@ In the book: *Lisandra has mended your coat. The other one still hangs on her do
 **Tam Fallow:** I ought to have asked for a spade.
 
 Given: **The Coat of a Boy of Eighteen** (chest). *Both of them had one. The sleeves of this one were never let out.*  
-On the tablecloth: "Any day but Monday."  
+On the tablecloth: "Tuesdays. By then it is not Monday any more."  
 From now on: It has not stopped. I thought that perhaps it would, if I got him out.  
 In the book: *Tam Fallow has buried his brother. He has asked at both headquarters whether it is over, and they have both said that they will look into it.*
 
@@ -654,7 +654,7 @@ In the book: *Averil Stroud got up from that chair, because he had not had his f
 <sub>In a city where nobody may do anything, every door opens for one person, and a swordsman has been told to lose.  Leaves: one would like to be stopped. A city that is very kind. True: there is a standing order that you are to get to the top in good health.  Believed: luck.</sub>
 
 **Wenna Tolliver:** Have you noticed? Nobody has asked you for your papers.  
-**Wenna Tolliver:** They still count my teeth. Last week they kept two.  
+**Wenna Tolliver:** My father came through here for thirty years. They kept two of his teeth.  
 **Wenna Tolliver:** You walk at that gate, and it opens.  
 **Wenna Tolliver:** I do not like it when a thing goes easily.
 
@@ -730,8 +730,8 @@ In the book: *It is quiet in heaven in the evenings. They have got what they ask
 <sub>In the archive where every yes is filed there is a drawer full of Tuesdays.  Leaves: silence. The question of the first chapter, answered. True: I did.  Believed: they did it to me.</sub>
 
 **Wenna Tolliver:** This is where they file the yeses.  
-**Wenna Tolliver:** I have brought a great many in. I have never seen one come out.  
-**Wenna Tolliver:** One in there is yours. I brought it myself. I did not know you.  
+**Wenna Tolliver:** My father brought a great many in. He never saw one come out.  
+**Wenna Tolliver:** There is one in there that is yours.  
 **Wenna Tolliver:** I should like to put your letter down. Look under the Tuesdays.
 
 **[ I will look under Tuesday ]** or [ I do not want to know ]
@@ -768,7 +768,7 @@ In the book: *It is quiet in heaven in the evenings. They have got what they ask
 
 Given: **Return to Sender** (amulet). *Let my girl never have to carry this. A. Tolliver. Under it, in red: Granted. And across them both, in her hand: not known at this address.*  
 From now on: I still go round. I had thought that I would stop. Then it was morning.  
-In the book: *Nobody laid you on that altar. You had said: let it be me. You had only ever been asked to supper twice.*
+In the book: *Nobody laid you on that altar. You had said: let it be me. Nobody had ever asked you to supper.*
 
 ## Tuesday
 
@@ -805,7 +805,8 @@ In the book: *Nobody laid you on that altar. You had said: let it be me. You had
    **YOU:** Yes.  
    **Pip:** Good.
 4. **Find**: The last house on the tanner side
-   *One room. One chair. One plate, washed and put away, to save somebody the trouble.*
+   *The door is nailed up. You can see in at the window.*
+   *One room. One chair. One plate, washed and put away.*  
    **YOU:** I lived here.
 
 **The end**  
@@ -814,7 +815,7 @@ In the book: *Nobody laid you on that altar. You had said: let it be me. You had
 
 Given: **The Other Boot** (boots). *It stood behind the temple wall all winter, next to a loaf. He says that it was for the birds. It is a very good boot.*  
 From now on: Warm? Good. Good. I only ask.  
-In the book: *In the evening there was a pot of something on your step, and then there was another. By midnight there were nineteen. Nobody had seen anybody.*
+In the book: *In the evening there was a pot of something on your step, and then there was another. By midnight there were fourteen. Nobody had seen anybody.*
 
 ## The Bottom of the Box
 
@@ -833,10 +834,11 @@ In the book: *In the evening there was a pot of something on your step, and then
    > My lords. It is the ninth week. I am quite well. It was to have been the one night and I expect there is some difficulty with the roads. If one of you could come up, for an hour, so that I might stand up and see to a few things. There is no hurry. A Thursday would do. Your servant, Velscour.  
    > *At the bottom of the box*
 2. **Find**: There is a ribbon round the rest
-   *Twelve answers, on very good paper. He has ironed the ribbon.*
-3. **A letter**: Read the twelve
+   *Thirteen answers, on very good paper. He has ironed the ribbon.*
+3. **A letter**: Read the answers
    > I had my boots on, dear boy. I was on the stairs.  
    > Nothing would have given me more pleasure.  
+   > You should see my doctors.  
    > My man will be with you directly.  
    > You cannot imagine what my week is.  
    > I did not get your letter.  
@@ -847,7 +849,7 @@ In the book: *In the evening there was a pot of something on your step, and then
    > I thought that my brother had.  
    > I thought that my brother had. (Another hand.)  
    > I should only have been in the way.  
-   > *Twelve lords. It says at the foot of each: we are all so very grateful*
+   > *Twelve lords; the Marches had two. At the foot of each: we are all so very grateful*
 4. **A choice**
    *On the table is a clean sheet. Nothing is written at its foot.*  
    *The hook is empty. There is a loop in your collar.*
@@ -989,6 +991,7 @@ In the book: *Averil Stroud stood in the way of twenty people in forty years, an
 **Captain Roderick Vane:** A hundred floors. The King was sick off the ninetieth. It has not landed.  
 **Captain Roderick Vane:** Everybody had a letter this morning. One each, on very good paper.  
 **Captain Roderick Vane:** Nobody has opened theirs. They have wrapped the sandwiches in them.  
+**Captain Roderick Vane:** Gertrude is on the forty-first floor. He says that she is resting.  
 **Captain Roderick Vane:** They are at the chains. Somebody has to go in, and get him up.  
 **Captain Roderick Vane:** We shall be right behind you.  
 **Captain Roderick Vane:** I have always wanted to say that to somebody.
@@ -1023,9 +1026,12 @@ In the book: *Lord Velscour has been relieved.*
 
 `l_supper` · Greta · Herrington Hollow · needs done l_end
 
-<sub>A town that never once asked you to supper has taken fifty-eight nails out of a door.  Leaves: one is home. The quietest quest of all. Nobody forgives anybody in a speech. There are not enough chairs.</sub>
+<sub>A town that never once asked you to supper has taken the nails out of a door.  Leaves: one is home. The quietest quest of all. Nobody forgives anybody in a speech. There are not enough chairs.</sub>
 
-**Greta:** Fifty-eight nails. I have them in a bucket. They were in very deep.  
+**Greta:** The nails are out. I have them in a bucket. They were in very deep.  
+**Greta:** Fifty-seven. Somebody had drawn the small one before us. *(only with nail_out)*  
+**Greta:** Fifty-nine. One of them was yours. We have kept it apart. *(only with nail_in)*  
+**Greta:** Fifty-eight. We each drew our own. That was the hard part. *(only with nail_left)*  
 **Greta:** We thought. That is, nobody has said it. We thought: supper.  
 **Greta:** It is one room. We shall have to sit on one another.  
 **Greta:** Would you come? It is your house.
@@ -1042,7 +1048,8 @@ In the book: *Lord Velscour has been relieved.*
    **Edric:** Is this taken? One does not mind the floor. One has got used to it.  
    **Edric:** Somebody is sitting on one. One does not mind. Who is it?  
    **Ulf:** It is Ulf, Your Majesty. You are very bony.  
-   **Pip:** When I am king this can be the castle. It is small.  
+   **Pip:** When I am king this can be the castle. I have to be asked in.  
+   **YOU:** You are asked.  
    **Homunculus the Proud:** A paladin does not weep. I am rusting.  
    **Zahra:** Then rust away from the soup.  
    **Gorm:** Sixty. I have counted twice. It comes out.

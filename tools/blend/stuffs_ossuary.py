@@ -12,3 +12,5 @@ STUFFS.update(tallowskin=(OWN + 'skin_c.webp', 1.1, (.74, .74, .76), .52, 0), ri
 CLOTHS.update(funeral=.5, ossvelvet=.5)          # at 1 and more the worn places and the dark ones make the coat of a cow of any cloth
 STUFFS.update(sacking=(OWN + 'linen_c.webp', .62, (.50, .42, .33), .95, 0), gravecloth=(OWN + 'linen_c.webp', .80, (.52, .52, .45), .92, 0), rags=(OWN + 'linen_c.webp', .70, (.34, .31, .29), .95, 0), oxhide=(OWN + 'broadcloth_c.webp', 1.1, (.56, .40, .32), .60, 0))          # one colour each: what is dirty about them is painted on, from below
 CLOTHS.update(sacking=.3, gravecloth=.3, rags=.3, oxhide=.35)
+STUFFS.update(tarcord=(OWN + 'linen_c.webp', .42, (.235, .190, .150), .78, 0))          # rope that has been through the tar: a skirt, a sling
+LAY = {'hemp': .85, 'cord': 1., 'oldcord': 1., 'tarcord': 1.}; UPRIGHT = {'pine'}

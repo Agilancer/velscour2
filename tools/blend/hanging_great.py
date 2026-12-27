@@ -160,7 +160,7 @@ def v_oss_swingseat():
     """The rest of it: ropes, lid and husband. y = 0 is the beam it hangs from; the game swings it."""
     T = Thing('v_oss_swingseat', 219, sat=.95, light=1.05, blood=.25, scale=1.3); g = T.g; q = lambda x, y, z: V3(x, y - 4.30, z)
     for s in (-1, 1): T.rope([q(s * .46, y, 0) for y in np.linspace(4.32, .86, 7)], .026, stuff='hemp', k=2, n=5); [lashing(T, q(s * .46, y, 0), q(0, 1, 0) - q(0, 0, 0), .036, 4, .014) for y in (4.2, 2.6 if s > 0 else 2.0, 1.0)]
-    n0 = len(T.P); m = prism(np.array(HEX) * [.32, .74], -.03, .03, .03, .012); T.add((np.column_stack([m[0][:, 2], m[0][:, 1], m[0][:, 0]]), fix(m[0][:, [2, 1, 0]], m[1]), None), 'pine'); put_in(T, n0, np.eye(3), q(0, .84, 0))
+    n0 = len(T.P); m = prism(np.array(HEX) * [.32, .74], -.03, .03, .03, .012); T.add((np.column_stack([m[0][:, 2], m[0][:, 1], m[0][:, 0]]), fix(m[0][:, [2, 1, 0]], m[1]), m[2]), 'pine'); put_in(T, n0, np.eye(3), q(0, .84, 0))
     # him: sitting, corded to the rope at the wrists, his head down
     wrapped(T, q(.02, .90, -.02), q(.05, 1.92, .10), .21, 'cere', seed=6, ties=2, tris=360); skull(T, q(.05, 1.78, .22), .13, (52, 8, 16), stuff='obone', tris=460)
     for s in (-1, 1): T.add(tube([q(s * .10, .98, .02), q(s * .14, .94, .48), q(s * .13, .50, .56), q(s * .12, .30, .52)], [.10, .085, .055, .045], 8), 'cere'); boot(T, q(s * .12, .27, .52), (0, 0, 0), leg=.12, tris=260); T.add(tube([q(s * .19, 1.55, .06), q(s * .38, 1.35, .10), q(s * .46, 1.62, .02)], [.055, .045, .028], 7), 'cere'); lashing(T, q(s * .46, 1.60, .01), UP, .05, 4, .012)

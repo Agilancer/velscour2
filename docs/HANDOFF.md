@@ -133,6 +133,8 @@ If a push is refused because the branch has moved: `git fetch origin <branch> &&
 Everything is started from the root of the repository. Each file begins with a comment that says how it is called; that comment is the truth if this table is not.
 
 ### Seeing (`tools/review`)
+**The armoury** (`armoury.html`, `src/ui/armoury.js`, `css/armoury.css`) is the owner's own way of looking: every hero, suit (whole or piece by piece), weapon and move on the game's bodies, rigs and materials, from the front, the side, near the face, either hand, the boots, or as in the game. **What it shows is kept in the address**: `armoury.html#hero=monk&suit=mendicant&move=swing1&t=0.300&at=handR&light=temple`. If the owner sends such a link, open the very same picture with it first. A skill is named in `move=` by its name (`move=Weeping Sky`). It shows how the body moves, not the lights and blasts of a skill (`fx.js`, `skills.sh` do that). A new class, suit, weapon or skill appears in it by itself, out of `classes.js`, `items.js`, `hands.js`, `skills.js`; a new kind of clip gets a plain name in its lists `FIGHT` and `HURT`. It keeps six suits nobody wears and lets go of the rest (`forget` in `core/glb.js`), or a phone would run full.
+
 | Tool | For |
 |---|---|
 | `judge.js <out> <model or class> ... [suit=] [clips=a,b\|none] [hands=1]` | **What the critics see**: four sides, face, game camera, phone size, walk, run, every deed in eight moments |
@@ -394,6 +396,7 @@ Kept up to date with each merge; the last entry is the newest.
 - **27 December 2026, the foes move.** All 81 upright foes have movements of their own over the common recordings: fists, hurts, rises, aims, gazes; the first 22 follow the animator's round 1 word by word, the next 20 the artist's and the technical lead's. Next on this table: round 3 of the animator on the 22, round 2 on the twenty.
 - **27 December 2026, morning.** Twelve foes mended in the sculpt (`mend.py`), the interface after round 1 merged, round 2 of the critics on it and round 5 on the heroes' paint on record. Known and left: the Spine Lancer's cape folds into hard dark facets when he bends for his blow (as before; the cape's bones, not the cloth), Mortheus' blade passes before his face in `scythes`, the Bone Matron's bone arms stay up when she lies dead. Being worked on: Forsaken Wilds, the interface after round 2, the paint of the foes, the motion of the other 39.
 - **27 December 2026.** The heroes' stands: half a dozen things and more were read on how figures are posed in games of this kind (10.2b, the craft in `style/posing.md`), all twenty stand anew, four big moves act the scene that is there, and nothing snaps home after a blow. Rounds 8 and 9 of the critics: all twenty approved by all three. Next for whoever poses: the list at the end of 10.2b.
+- **27 December 2026, the armoury.** At the owner's word ("a small application that will allow me to view all the player models and their animations with all their armor sets"): `armoury.html`, section 6. `armoury.js` went through 20 heroes, 180 suits and 1,360 moves without a fault; looked at in three sizes. Not measured: how fast it runs on a real phone. Not shown: the effects of the skills. No critic has judged the screen.
 
 ## 15. The road to ten out of ten
 

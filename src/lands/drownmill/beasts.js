@@ -1,21 +1,23 @@
 // The two of the mill that do not go on two legs: how they stand, go, strike and die. The words are those of anim/beast.js. The eel has a rig of its own: it has no legs, it has a way behind it, and all of it goes along that way.
 import { Quad, Beast } from '../../anim/beast.js';
 import { MAKE } from '../../anim/beasts.js';
-import { qEuler, qMul, clamp, lerp, wob, DEG } from '../../core/math.js';
-const { K, struck, walk, trot } = MAKE, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), A = new Float64Array(12);
+import { qEuler, qMul, qRot, qArc, clamp, lerp, wob, DEG } from '../../core/math.js';
+const { K, struck, walk, trot } = MAKE, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), A = new Float64Array(16);
 
 // ------------------------------------------------------------------------------------------------ the eel
+const THICK = { hips: ['spine', .165], spine: ['chest', .165], chest: ['neck', .15], neck: ['head', .135], head: [[0, .07, .34], .10] }, LIES = { die: [.92, 1.2], dieB: [.92, 1.2], dieF: [.26, .54], dieS: [.26, .56] };          // how far over the floor its middle is where it lies; from when to when, in dying, it comes to lie
 /** Channels of its own: pA, pAL, pAR: its hands, away from where they rest [outwards, up, forwards] (metres); curl: how tightly it lies while it waits; low: how far the front goes down to the ground. */
 export class Eel extends Beast {
   constructor(inst, def, model) {
-    super(inst, def, model, { pAL: 2, pAR: 2, curl: 1, low: 1 }); this.low = this.ch.map((c) => c === 'low'); this.P = null; const I = this.id, W = this.rw; this.gone = 0; this.len = this.tails.map((i, j) => (j + 1 < this.tails.length ? Math.hypot(...this.rp.slice(this.tails[j + 1] * 3, this.tails[j + 1] * 3 + 3)) : .3)); this.arms = ['L', 'R'].map((q, n) => ({ q, a: I['arm' + q], e: I['fore' + q], h: I['hand' + q], L: this.limb(I['arm' + q], I['fore' + q], I['hand' + q], [n ? -1 : 1, 0, 0]), at: [W[I['hand' + q] * 3], W[I['hand' + q] * 3 + 1] - .03, W[I['hand' + q] * 3 + 2]], s: n ? -1 : 1, c: this.ci['pA' + q] }));
+    super(inst, def, model, { pAL: 2, pAR: 2, curl: 1, low: 1 }); this.low = this.ch.map((c) => c === 'low'); this.P = null; const I = this.id, W = this.rw; this.gone = 0; this.len = this.tails.map((i, j) => (j + 1 < this.tails.length ? Math.hypot(...this.rp.slice(this.tails[j + 1] * 3, this.tails[j + 1] * 3 + 3)) : .3)); this.lies = 0; this.front = Object.entries(THICK).map(([n, [e, r]]) => [I[n], typeof e === 'string' ? [...this.rp.slice(I[e] * 3, I[e] * 3 + 3)] : e, r]); this.arms = ['L', 'R'].map((q, n) => ({ q, a: I['arm' + q], e: I['fore' + q], h: I['hand' + q], L: this.limb(I['arm' + q], I['fore' + q], I['hand' + q], [n ? -1 : 1, 0, 0]), at: [W[I['hand' + q] * 3], W[I['hand' + q] * 3 + 1] - .03, W[I['hand' + q] * 3 + 2]], s: n ? -1 : 1, c: this.ci['pA' + q] }));
   }
   update(dt, st) {
     this.sense(dt, st); const { cur, ci, id, tp, wp } = this, t = this.t, dead = !!st.still, S = st.scale || 1, go = this.sp > .25 && !dead; this.moveW += ((go ? clamp(.4 + this.sp / 4) : 0) - this.moveW) * (1 - Math.exp(-7 * dt)); const mw = this.moveW, calm = (1 - mw) * (dead ? 0 : 1); this.gone += this.sp * dt;
     // the front stands up out of it and looks for you; when it goes, it lies down to go
     const ph = this.gone / .52, far = this.far = 1 + .5 * clamp((this.sp - 2) / 2.2), sw = (late, a) => Math.sin(ph + late) * a * mw * far, look = this.look; this.add('hips', 0, sw(.95, 6), 0); this.add('low', 26 * mw); this.add('spine', Math.sin(t * 1.3) * 1.2 * calm, sw(.5, 10) + look * .10, 0); this.add('chest', Math.sin(t * 1.3 + .6) * 1.6 * calm, sw(0, 8) + wob(t * .41 + this.seed) * 9 * calm + look * .25, wob(t * .5 + 3) * 4 * calm); this.add('neck', wob(t * .7) * 5 * calm, -sw(.4, 9) + wob(t * .53 + 9) * 10 * calm + look * .30, 0); this.add('head', wob(t * .9 + 4) * 6 * calm, -sw(.4, 12) + wob(t * .61 + 5) * 8 * calm + look * .35, wob(t * .37 + 2) * 9 * calm); this.add('jaw', 7 + 5 * Math.sin(t * 2.2) * (dead ? 0 : 1) + 9 * mw);
     this.fidget(dt, mw, st); this.act(dt, mw); const kk = this.k; this.add('chest', kk[0] * .5, 0, -kk[1] * .6); this.add('neck', kk[0] * .6, kk[1] * .4, -kk[1] * .6); this.add('head', kk[0] * .5, 0, -kk[1] * .5); const lo = clamp(cur[ci.low * 3], -30, 40), r = ci.root * 3, h = id.hips * 3; tp[h] = cur[r]; tp[h + 1] = cur[r + 1]; tp[h + 2] = cur[r + 2];
-    for (const n of ['hips', 'spine', 'chest', 'neck', 'head', 'jaw']) { this.eul(id[n], n === 'spine' ? lo * .8 : n === 'chest' ? lo * .75 : n === 'neck' ? -lo * .15 : n === 'head' ? -lo * 1.3 : 0); this.fk(id[n]); }
+    const D = this.playing(), q = D && LIES[D.name]; this.lies = q ? clamp((D.t - q[0]) / (q[1] - q[0])) : 0; this.under = /^(dive|leap|rise)$/.test(D?.name || ''); let f = 0;
+    for (const n of ['hips', 'spine', 'chest', 'neck', 'head', 'jaw']) { this.eul(id[n], n === 'spine' ? lo * .8 : n === 'chest' ? lo * .75 : n === 'neck' ? -lo * .15 : n === 'head' ? -lo * 1.3 : 0); this.fk(id[n]); if (n !== 'jaw') this.down(...this.front[f++]); }
     this.tailway(dt, st, dead, mw); for (const m of this.arms) this.arm(m, mw, ph, dead, dt); this.show(st);
   }
   /** Every joint of the tail follows the one before it, and so lies where that one has been. */
@@ -25,8 +27,13 @@ export class Eel extends Beast {
     const P = this.P; P[0] = x; P[1] = z; let was = back, sum = 0; const curl = (dead ? 0 : 1) * (1 - mw) * (1 - Math.exp(-1.1 * dt)), turn = cur[w + 1] / T.length, dip = cur[w] / T.length, rol = cur[w + 2] / T.length;
     for (let j = 0; j < T.length; j++) {
       const a = j * 2, b = a + 2, L = this.len[j] * S; let y = Math.atan2(P[b] - P[a], P[b + 1] - P[a + 1]); const d = wrap(y - was), most = j ? 40 * DEG : 55 * DEG; y = was + clamp(d + (this.curlAt(j) * DEG - d) * curl, -most, most); P[b] = P[a] + Math.sin(y) * L; P[b + 1] = P[a + 1] + Math.cos(y) * L;
-      const wave = mw * (this.far || 1) * 13 * Math.sin(this.gone / .52 - j * .95) + (dead ? 0 : wob(this.t * .5 + j * .3 + this.seed) * 2.2), e = wrap(y - was) / DEG; this.eul(T[j], dip, e + turn + wave, rol); this.fk(T[j]); was = y;
+      const wave = mw * (this.far || 1) * 13 * Math.sin(this.gone / .52 - j * .95) + (dead ? 0 : wob(this.t * .5 + j * .3 + this.seed) * 2.2), e = wrap(y - was) / DEG; this.eul(T[j], dip, e + turn + wave, rol); this.fk(T[j]); this.down(T[j], [0, 0, -this.len[j]], Math.max(.05, this.rw[(T[j + 1] ?? T[j]) * 3 + 1])); was = y;
     }
+  }
+  /** What is down lies on the ground and not in it: the far end e of this piece no deeper than it is thick, and once the eel is dead no higher either, however it has rolled. */
+  down(b, e, thick) {
+    if (this.under) return; const { wq, wp, lies } = this, q = b * 4, l = Math.hypot(...e), y = wp[b * 3 + 1]; qRot(A, 0, wq, q, ...e); const was = y + A[1]; let to = Math.max(was, thick * .92); to += (thick - to) * lies; if (Math.abs(to - was) < .002) return;
+    const k = clamp((to - y) / l, -.97, .97), h = Math.hypot(A[0], A[2]) || 1e-6, g = Math.sqrt(1 - k * k) / h; qArc(A, 4, A[0] / l, A[1] / l, A[2] / l, A[0] * g, k, A[2] * g); for (let c = 0; c < 4; c++) A[8 + c] = wq[q + c]; qMul(wq, q, A, 4, A, 8); this.local(b);
   }
   curlAt(j) { const k = this.seed % 2 > 1 ? 1 : -1; return k * (j < 2 ? 22 : j < 5 ? 30 : -24) * (1 + this.cur[this.ci.curl * 3]); }
   /** While it goes, the hands pull: one lies on the ground and the eel goes past it, the other reaches out. */

@@ -65,9 +65,9 @@ class App {
   look(k, now) { const room = k === 'hall' || k === 'doll'; this.view = k; this.G.pose = !!k; if (room !== !!this.alone) this.carry(room); this.lamps(k); if (now) this.vk = null; }
   /** For the hall and the bag the hero is carried into the round (world/chamber.js) and stands there alone, in one and the same light; then back to where they were, to the hair. */
   carry(on) {
-    const G = this.G, h = G.hero, st = this.stage, R = this.room, B = G.build?.group; if (!on) { const a = this.alone; this.alone = null; if (B) B.visible = true; R.show(false); Object.assign(h, a.h); h.tick(0); this.vk = null; return; }
-    if (!R.g.parent) { R.build().then(() => { if (this.view === 'hall' || this.view === 'doll') { this.look(this.view, true); } }); return; }
-    this.alone = { h: { x: h.x, z: h.z, y: h.y, yaw: h.yaw } }; if (B) B.visible = false; R.show(true); R.dress(h.C.col); h.x = AT.x; h.z = AT.z; h.y = 0; h.yaw = this.view === 'hall' ? FACE : st.yaw + .28; st.at.set(h.x, 0, h.z); st.aim.copy(st.at); st.shake = 0; this.vk = this.big = null;
+    const G = this.G, h = G.hero, st = this.stage, R = this.room, B = G.build?.group; if (!on) { const a = this.alone; this.alone = null; st.hush(false); if (B) B.visible = true; R.show(false); Object.assign(h, a.h); h.tick(0); this.vk = null; return; }
+    if (!R.g.parent) { $('#ui').classList.add('dusk'); R.build().then(() => { $('#ui').classList.remove('dusk'); if (this.view === 'hall' || this.view === 'doll') { this.look(this.view, true); } }); return; }
+    this.alone = { h: { x: h.x, z: h.z, y: h.y, yaw: h.yaw } }; if (B) B.visible = false; st.hush(this.view === 'doll'); R.show(true); R.dress(h.C.col); h.x = AT.x; h.z = AT.z; h.y = 0; h.yaw = this.view === 'hall' ? FACE : st.yaw + .28; st.at.set(h.x, 0, h.z); st.aim.copy(st.at); st.shake = 0; this.vk = this.big = null;
   }
   /** Where the hero may stand on the screen: `#hall .window` or the middle of the doll, in css pixels. */
   window() { const e = $(this.view === 'hall' ? '#hall .window' : '#ui .stand .window'), r = e?.getBoundingClientRect(); return r?.width > 20 && r.height > 20 ? r : null; }

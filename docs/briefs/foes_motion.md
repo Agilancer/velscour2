@@ -39,9 +39,9 @@ Everything below is in `src/anim/own_foes.js`, laid over the common moves of `cr
 | Cantilever Hand | heave, late fist, lands before the front foot; stone arm stays down when hit (seen) | the arm holds .3 s after `atk2` |
 | Wicker Porter | quick little steps, stamp with both knees, fuse trembles faster and faster (seen) | walk slides 6 to 8 cm a second (measured) |
 | Mourner | both hands out of the hair, wail with the face up, thrown backwards (seen) | |
-| Inward Crown | tell, both blows end facing the victim (seen) | feet drag in the crawl: .74 in `motion.mjs`, it is a crawl on hands |
+| Inward Crown | tell, both blows end facing the victim (seen) | feet drag in the quick crawl: .45 m a second (measured); it goes on its hands |
 | Lintel God | breath with both feet down, stagger with two tries to rise, shoulders 18 degrees instead of 34, comes to rest flat behind his stone (seen, measured) | he hardly winces: rule for guardians |
-| Hook Pallbearer | staff in the fist, casts and hauls, both hands on the staff, own hurt, head up (seen) | upper arm rolls 77 degrees in one picture at the end of `atk2` |
+| Hook Pallbearer | staff in the fist, casts and hauls, both hands on the staff, own hurt, head up (seen) | upper arm rolls 70 degrees in one picture at the end of `hook` and `atk2` (measured) |
 | Rope Piper | arm out at the hit, hauls the rope hand over hand, shoulders answer the step (seen) | |
 | Hookjaw | hook in the fist, feet forward in the walk, feet no longer jump (seen) | |
 | Red Bailiff | barrel level at the shot, arm drawn back after the writ, kick as it was (seen) | |
@@ -54,4 +54,10 @@ Everything below is in `src/anim/own_foes.js`, laid over the common moves of `cr
 | Pruner | one full turn with the blade out, faces the victim before and after (seen) | |
 | Orchard Under the Skin | charge on his feet, birth on one knee and one hand, death in stages with the crown above the floor, own rise (seen) | |
 
-**The next twenty** (artist and technical lead, round 1b): Casket Hand, Slag Bone (blade twice as stout in the hand), Bog Crown, Shroud Warden, Grave Pike, Grave Lord, Spine Lancer, Mortheus: fists closed, weapon in the palm. Spine Lancer, Mortheus, Kneeling Reliquary, Candle Lich, Pale Dowager, Shelf Breaker, Bone Tallyman, Shroud Warden: 12 to 20 degrees higher, also when hit. Loom Doll faces the front. Tomb Shield turns the clean face of the stone to the enemy (`plate`). Tallow Vicar stands upright with his candles up. Seen on the bench.
+**The next twenty** (artist and technical lead, round 1b): Casket Hand, Slag Bone (blade twice as stout in the hand), Bog Crown, Shroud Warden, Grave Pike, Grave Lord, Spine Lancer, Mortheus: fists closed, weapon in the palm (seen). Spine Lancer, Mortheus, Kneeling Reliquary, Candle Lich, Pale Dowager, Shelf Breaker, Bone Tallyman, Shroud Warden: 12 to 20 degrees higher, also when hit. Loom Doll faces the front. Tomb Shield turns the clean face of the stone to the enemy (`plate`). Tallow Vicar stands and walks upright with his candles up. Censer Cantor: fist round the ring; in `atk` he swings the censer once round himself, the chain follows by its own weight. Kneeling Reliquary, Slag Bone, Mortheus: another 14 to 18 degrees up since they have real skulls. All seen in `judge.js`.
+
+**Walked sidelong, breast to the wall, and turn it to where they go now:** Loom Doll, Bellows Priest, Veil Spinner, Casket Hand, Bone Matron, Dead Letter, Breath Thief, the Hammer Itself, Veil Maid, Rime Bones (measured; the first four seen on the bench).
+
+**Weak, all foes:** hurts of guardians are small by rule; upper arms that roll more than 60 degrees in one picture on 15 foes (list: `node tools/tests/motion.mjs`, column "over 60"), which is how `rig.js` turns an arm over; feet that slide more than .15 m a second: Inward Crown, Thorn Hound, Snow Blind (runs on all fours). The other 39 foes have fists, hurts, rises, aims and gazes from the same tools, but only their bench pictures have been looked at, not every deed in `judge.js`.
+
+**How a foe is worked on:** its line in `own_foes.js` (what each word does stands at the head of the file), then `node tools/review/bench.mjs <dir> <foe> rows=stand,cam,ways,deeds,hands`, `wrists.mjs foes=1`, `motion.mjs`, `unique.mjs --all`, and `judge.js` last.

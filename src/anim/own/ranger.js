@@ -1,37 +1,47 @@
-import { act, bent, fist, poise } from './kit.js';
+import { act, bent, fist, late, poise } from './kit.js';
 import { acts, limbs } from './poses.js';
 
 // ranger: side on to what she hunts, bow low and ahead of her, weight on the back foot; everything she does goes along one line, from the back heel to the arrowhead
 const RA = { hips: [0, -34, 0], chest: [2, -18, 0], head: [2, 6, 0], kL: [0, 0, .20], kR: [.02, 0, -.20], root: [0, -.05, -.03], aL: [.80, -.60, .10], fL: [.04, -.40, .92], hL: [-.22, .92, .32], aR: [.36, -.90, -.10], fR: [.10, -.50, .86], hR: [0, .80, .60], ...fist(74, 12) };
 const ra = acts(RA, limbs([0, 1.362, -.013], [[.035, 1.405, -.016], [.177, 1.405, -.006], [.261, 1.186, -.032], [.403, .975, .011], [.431, .913, .022]], [[-.035, 1.401, -.013], [-.173, 1.401, .002], [-.277, 1.171, -.024], [-.399, .959, .032], [-.427, .902, .043]]));
 const PULL = 92, FREE = 4, LOW = [[.60, -.74, .26], [.34, -.52, .78], [.02, .86, .50]], AWAY = [[.70, -.62, -.36], [.70, -.68, .20], [.16, .44, .88]], BACK = [[.66, -.74, .12], [.44, -.70, .56], [-.04, .40, .92]];                                                                        // three fingers hooked round the string, the same hand once it is gone; the bow at rest before the front knee, swept back out of the way of the other arm, and on its way home: the upper limb goes round ahead of her, no higher than her breast, so that it does not go across her face
+/** A recorded body with her own arms on it. hips and chest of a key say how the recording lies in that moment, so that bow and hand can be told by the floor as everywhere here; only arms and fingers are laid over it, and what is under `own`: feet and hips where they are to stand otherwise than recorded; `stoop`: her back too is told here. */
+const over = (mo, at, ev, keys, o) => { const c = act(mo, at, ev, { out: .24, ...o }), K = ra(c.dur, ev, keys); return late(c, () => [...K.keys.map(([t, v, e]) => [t, Object.fromEntries(Object.entries(v).filter(([k]) => /^([afh]|fing|tip)[LR]$/.test(k) || (keys.some((q) => q[0] === t && q[1].stoop) && /^(spine|chest|neck|head)$/.test(k)))), e]), ...keys.filter((k) => k[1].own).map(([t, v, e]) => [t, v.own, e])].sort((a, b) => a[0] - b[0])); };
 export default {
   // one hip out over the front foot, the bow's side
   poise: poise(8.6, { root: [.16, 0, 0], hips: [0, -8, 9], spine: [0, 2, -6], chest: [-4, 6, -7], neck: [0, -2, 0], head: [-6, -4, 7], kR: [.05, 0, -.04] }, { root: [.10, 0, -.02], hips: [0, -5, 6], chest: [-3, 4, -4], head: [-5, 12, 2] }),
   stance: RA,
-  runPose: { spine: [-10, 0, 0], chest: [-15, 18, 0], ...bent(23, { aL: [.66, -.72, -.20], fL: [.08, -.46, .88], hL: [.24, .10, .96], aR: [.50, -.76, -.40], fR: [.20, -.34, .92], hR: [0, .60, .80] }) },
+  runPose: { spine: [-15, 0, 0], chest: [-19, 18, 0], ...bent(23, { aL: [.66, -.72, -.20], fL: [.08, -.46, .88], hL: [.24, .10, .96], aR: [.50, -.76, -.40], fR: [.20, -.34, .92], hR: [0, .60, .80] }) },
   gait: { step: 1.04, carry: { L: [7, 14], R: [15, 13], turn: [8, 3] }, walk: 2.2, crouch: .04, armSwing: .14 },
-  moves: { walk: { f: 'great/walk', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right' }, keep: { hips: [.6, 0, 0], spine: [0, 0, .4], chest: [0, 0, .4], root: [.8, .3, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.7, .75, .8], right: [.9, .9, .9] } },
+  moves: { walk: { f: 'great/walk', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right' }, keep: { hips: [.6, 0, 0], spine: [0, 0, .4], chest: [0, 0, .4], root: [.8, .3, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.7, .75, .8], right: [.9, .9, .9] }, track: { run: .085, toes: 46 }, gaze: { by: .85, most: 46, up: 22, low: 8 } },
   clips: {
     // a full draw, standing: the weight goes back over the rear heel while the rib cage opens like a door, the string comes to the jaw, a breath, and hip and front knee rock after the arrow; the hand slips back past the ear with the elbow still out at the shoulder, and comes down round the outside
     swing1: ra(.62, [[.05, 'draw'], [.27, 'cast']], [
-      [.09, { hips: [2, -30, 0], chest: [6, -32, 2], look: [0, 0, 0], root: [0, -.08, .05], kL: [.02, .05, .30], kR: [.02, 0, -.20], bow: { aim: [-6, 2], draw: .04, up: [-.30, 1, 0] }, fR: PULL }],
-      [.21, { hips: [0, -54, 0], chest: [-4, -68, 0], look: [3, 0, -6], root: [0, -.10, -.11], kL: [.02, 0, .34], bow: { aim: [2, 0], draw: .98, up: [-.16, 1, 0] } }, 'o'],
-      [.27, { hips: [0, -55, 0], chest: [-5, -71, 0], root: [0, -.11, -.13], bow: { aim: [1, 0], draw: 1.04, up: [-.16, 1, 0] } }, 'l'],
+      [.09, { hips: [3, -12, 0], chest: [8, -2, 2], look: [0, 0, 0], root: [0, -.10, .08], kL: [.02, .05, .34], kR: [.02, 0, -.20], bow: { aim: [-12, 4], draw: .04, up: [-.30, 1, 0] }, fR: PULL }],
+      [.21, { hips: [0, -62, 0], chest: [-4, -68, 0], look: [3, 0, -6], root: [0, -.10, -.11], kL: [.02, 0, .34], bow: { aim: [2, 0], draw: .98, up: [-.16, 1, 0] } }, 'o'],
+      [.27, { hips: [0, -63, 0], chest: [-5, -74, 0], root: [0, -.11, -.13], bow: { aim: [1, 0], draw: 1.04, up: [-.16, 1, 0] } }, 'l'],
       [.37, { hips: [2, -40, 0], chest: [-2, -70, -2], look: [1, 0, -3], root: [0, -.13, .04], kR: [.02, .05, -.24], bow: { aim: [0, 0], draw: 1, up: [-.10, .96, .26] }, R: [[-.84, -.22, -.50], [.26, .24, .93]], fR: FREE }, 'l'],
       [.47, { hips: [0, -38, 0], chest: [2, -56, 0], look: [0, 0, 0], root: [0, -.09, .01], kL: [.02, 0, .26], kR: [.02, 0, -.20], bow: { aim: [-14, 2], draw: 1, up: [-.12, .90, .42] }, R: [[-.76, -.62, -.20], [-.30, -.20, .90]], fR: 4 }]]),
     // from the knee: she drops under the return shot, cants the bow over and lets it go flat along the floor
-    swing2: ra(.60, [[.04, 'draw'], [.22, 'cast']], [
-      [.10, { hips: [8, -30, 0], chest: [18, -36, 0], look: [-2, 0, 0], root: [0, -.30, .06], kL: [.04, 0, .36], kR: [.04, .04, -.26], bow: { aim: [-4, 4], draw: .15, up: [-.62, .80, 0] }, fR: PULL }],
-      [.20, { hips: [6, -52, 0], chest: [8, -70, 4], look: [-2, 0, -10], root: [0, -.44, -.08], kL: [.04, 0, .38], kR: [.04, .07, -.32], bow: { aim: [1, 0], draw: .98, up: [-.70, .72, 0] } }, 'o'],
-      [.30, { hips: [8, -40, 0], chest: [10, -80, 6], look: [-2, 0, -6], root: [0, -.42, .08], bow: { aim: [1, 0], draw: 1, up: [-.78, .56, .22] }, R: [[-.56, -.36, -.74], [-.86, -.10, -.50]], fR: FREE }, 'l'],
-      [.42, { hips: [6, -38, 0], chest: [12, -58, 2], look: [0, 0, 0], root: [0, -.34, .04], kL: [.02, 0, .32], kR: [.03, .03, -.26], bow: { aim: [-16, 4], draw: 1, up: [-.50, .84, .30] }, R: [[-.50, -.70, -.50], [-.30, -.60, -.70]], fR: 4 }]]),
+    swing2: ra(.64, [[.04, 'draw'], [.22, 'cast']], [
+      [.10, { hips: [10, -14, 0], chest: [26, -16, 0], look: [-2, 0, 0], root: [0, -.40, .02], kL: [.04, 0, .34], kR: [.05, .09, -.40], bow: { aim: [-8, 6], draw: .15, up: [-.70, .70, 0] }, fR: PULL }],
+      [.20, { hips: [4, -58, 0], chest: [6, -74, 6], look: [-2, 0, -12], root: [0, -.60, -.10], kL: [.05, 0, .36], kR: [.07, .04, -.58], bow: { aim: [2, 0], draw: .98, up: [-.84, .54, 0] } }, 'o'],
+      [.30, { hips: [8, -40, 0], chest: [10, -78, 6], look: [-2, 0, -6], root: [0, -.57, .02], bow: { aim: [1, 0], draw: 1, up: [-.78, .56, .22] }, R: [[-.56, -.36, -.74], [-.86, -.10, -.50]], fR: FREE }, 'l'],
+      [.42, { hips: [6, -38, 0], chest: [12, -58, 2], look: [0, 0, 0], root: [0, -.38, .02], kL: [.02, 0, .30], kR: [.04, .06, -.36], bow: { aim: [-16, 4], draw: 1, up: [-.50, .84, .30] }, R: [[-.50, -.70, -.50], [-.30, -.60, -.70]], fR: 4 }]]),
     // the snap: she gives ground while she shoots. The front foot skips back, half a draw at the ribs, the bow all but level, and gone
-    swing3: ra(.46, [[.02, 'draw'], [.14, 'cast']], [
-      [.065, { hips: [-2, -26, 0], chest: [4, -34, 5], look: [2, 0, 0], root: [0, .02, -.10], kL: [.02, .10, .08], kR: [.02, 0, -.30], bow: { aim: [-24, 4], draw: .20, up: [-.92, .40, 0], reach: .90 }, fR: PULL }],
-      [.13, { hips: [-4, -40, 0], chest: [-6, -52, 7], look: [3, 0, -4], root: [0, -.06, -.20], kL: [.02, .02, .02], kR: [.02, 0, -.40], bow: { aim: [-13, 0], draw: .74, up: [-.96, .28, 0], reach: .97, pole: [-.6, -.1, -.8] } }, 's'],
-      [.22, { hips: [-5, -46, 0], chest: [-12, -64, 7], look: [4, 0, 0], root: [0, -.10, -.26], kL: [.02, 0, .02], bow: { aim: [-9, 0], draw: .74, up: [-.98, .12, .20] }, R: [[-.56, -.70, -.46], [-.78, -.36, -.50]], fR: FREE }, 'l'],
-      [.32, { hips: [-1, -38, 0], chest: [2, -46, 3], look: [2, 0, 0], root: [0, -.07, -.14], kL: [.01, 0, .12], kR: [.02, 0, -.28], bow: { aim: [-30, 6], draw: 1, up: [-.60, .70, .30] }, R: [[-.50, -.80, -.30], [-.40, -.55, .20]], fR: 20 }]]),
+    swing3: ra(.52, [[.02, 'draw'], [.14, 'cast']], [
+      [.065, { hips: [-2, -26, 0], chest: [4, -34, 5], look: [2, 0, 0], root: [0, .02, -.14], kL: [.02, .10, .06], kR: [.03, .05, -.40], bow: { aim: [-24, 4], draw: .20, up: [-.92, .40, 0], reach: .90 }, fR: PULL }],
+      [.13, { hips: [-4, -40, 0], chest: [-6, -52, 7], look: [3, 0, -4], root: [0, -.03, -.30], kL: [.02, .02, -.04], kR: [.04, 0, -.58], bow: { aim: [-13, 0], draw: .74, up: [-.96, .28, 0], reach: .97, pole: [-.6, -.1, -.8] } }, 's'],
+      [.22, { hips: [-8, -50, 0], chest: [-18, -68, 8], look: [4, 0, 0], root: [0, -.08, -.38], kL: [.02, 0, -.04], bow: { aim: [-9, 0], draw: .74, up: [-.98, .12, .20] }, R: [[-.56, -.70, -.46], [-.78, -.36, -.50]], fR: FREE }, 'l'],
+      [.32, { hips: [-1, -38, 0], chest: [2, -46, 3], look: [2, 0, 0], root: [0, -.07, -.18], kL: [.01, .06, .10], kR: [.02, .0, -.40], bow: { aim: [-30, 6], draw: 1, up: [-.60, .70, .30] }, R: [[-.50, -.80, -.30], [-.40, -.55, .20]], fR: 20 }]]),
+    // the push: the arrow is on the string before they are ready for it. She has it out in front of her in both hands, walks through it with the other foot, and bow and string are torn apart from the middle, one hand at the foe, one to the jaw; what is left of the turn goes into the shoulder
+    swing4: over('ranger/attack-push-draw', [[0, .02], [.09, .13], [.22, .36], [.31, .44], [.43, .58], [.58, .78]], [[.05, 'draw'], [.22, 'cast']], [
+      [.08, { own: { kL: [0, 0, .06], root: [0, -.05, .08] }, hips: [2, 62, -1], chest: [-4, 62, -6], L: { to: [.16, -.06, .34], pole: [.8, -.6, 0], h: [-.34, .90, .20] }, R: { to: [.02, -.04, .46], pole: [-.8, -.5, .2] }, fR: PULL }],
+      [.14, { hips: [1, 36, -1], chest: [-3, 38, 2], bow: { aim: [-2, 4], draw: .25, up: [-.36, .93, 0], reach: .84 } }],
+      [.20, { hips: [4, 4, 0], chest: [2, 0, 8], bow: { aim: [2, 0], draw: .92, up: [-.36, .93, 0] } }, 'l'],
+      [.225, { own: { kL: [0, 0, -.04], root: [-.03, -.07, .16] }, hips: [7, -8, 0], chest: [8, -18, 8], bow: { aim: [1, 0], draw: 1.02, up: [-.36, .93, 0] } }, 'l'],
+      [.33, { hips: [9, -11, 0], chest: [13, -29, 6], bow: { aim: [0, 0], draw: 1, up: [-.30, .92, .24] }, R: [[-.86, -.10, -.50], [-.20, .34, .92]], fR: FREE }, 'l'],
+      [.45, { own: { kL: [0, 0, .06], root: [-.01, -.06, .06] }, hips: [9, 0, 0], chest: [15, -16, 4], L: BACK, R: [[-.76, -.62, -.10], [-.36, -.20, .90]], fR: 4 }]], { fade: .07, home: .40, steps: [[.01, .13, 'R', .07], [.12, .21, 'L', .04], [.38, .53, 'R', .06, 0, 'home'], [.52, .66, 'L', .05, 0, 'home']] }),
     // two fingers to the lips, then the whole arm says where; the bow stays low before the front knee, and is brought home round the outside of her shoulder
     cast: ra(.58, [[.08, 'whoosh'], [.22, 'cast']], [
       [.11, { hips: [2, -44, 0], chest: [10, -46, 0], look: [8, -6, 0], root: [0, -.10, -.07], kL: [0, 0, .16], R: { to: [-.05, .10, .19], pole: [-.8, -.5, .1] }, L: [[.42, -.84, .34], [.20, -.55, .80], [.05, .80, .60]], fR: 30 }],
@@ -51,6 +61,12 @@ export default {
       [.08, { hips: [3, -8, 0], chest: [8, 2, 0], look: [2, 0, 0], root: [0, -.16, -.10], kL: [.04, .08, -.02], kR: [.06, 0, .02], L: { to: [.02, -.05, .44], pole: [.8, -.5, .1], h: [.66, .74, .12] }, R: { to: [-.25, -.32, .38], pole: [-.8, -.5, 0] }, fR: 60 }, 'o'],
       [.18, { hips: [6, 6, 0], chest: [16, 14, 0], look: [8, 0, 0], root: [0, -.30, -.24], kL: [.06, 0, -.34], kR: [.06, 0, .10], L: { to: [.02, -.10, .34], pole: [.8, -.5, .1], h: [.60, .79, .06] }, R: { to: [-.24, -.43, .34], pole: [-.8, -.4, 0] } }, 'o'],
       [.31, { hips: [3, -10, 0], chest: [8, -4, 0], look: [2, 0, 0], root: [0, -.18, -.10], kL: [.03, .05, -.04], kR: [.04, 0, -.08], L: BACK, R: { to: [-.26, -.30, .34], pole: [-.8, -.5, 0] }, fR: 30 }]]),
+    // like a deer from a snapping twig: down into both knees with the bow across her, and off and away from it, one long hop backwards, and she stands
+    guard2: over('ranger/block-spring-back', [[0, .06], [.09, .20], [.16, .30], [.27, .45], [.38, .60], [.58, .84]], [], [
+      [.08, { hips: [-4, 1, 4], chest: [13, 6, 6], L: { to: [.02, -.04, .44], pole: [.8, -.5, .1], h: [.62, .78, .10] }, R: { to: [-.25, -.34, .38], pole: [-.8, -.5, 0] }, fR: 60 }, 'o'],
+      [.17, { hips: [-6, 1, 5], chest: [15, 12, 8], L: { to: [.04, -.08, .36], pole: [.8, -.5, .1], h: [.56, .82, .04] }, R: { to: [-.22, -.42, .34], pole: [-.8, -.4, 0] } }, 'o'],
+      [.30, { hips: [-5, -10, 5], chest: [8, 12, 7], L: { to: [.12, -.10, .42], pole: [.8, -.5, .1], h: [.44, .88, .16] }, R: [[-.90, -.36, .10], [-.76, -.10, .64]], fR: 12 }],
+      [.44, { hips: [-1, -22, 3], chest: [-4, -4, 4], L: BACK, R: [[-.60, -.76, .10], [-.36, -.40, .84]], fR: 4 }]], { fade: .06, home: .40 }),
     // the front shoulder is knocked round, the hip goes after it, the front foot loses the floor; the head is the last to know
     hurt: ra(.44, [], [
       [.055, { hips: [-6, -8, 0], chest: [-24, 26, 10], look: [-4, 0, 0], root: [0, -.05, -.16], kL: [.02, .05, .12], kR: [.03, 0, -.34], L: [[.80, -.42, -.44], [.84, -.44, .34], [.50, .80, .30]], R: [[-.50, -.60, .62], [-.62, .10, .76]], fR: 8 }, 'o'],
@@ -146,7 +162,7 @@ export default {
       [.555, { hips: [12, 10, -5], chest: [22, 20, -8], look: [10, 32, 0], root: [-.02, -.34, 0], kL: [.08, .24, -.12], kR: [.12, 0, .12], L: [[.90, -.40, .10], [.94, -.34, .06], [.90, -.20, -.40]], R: [[-.92, .10, -.40], [-.90, .16, -.42]] }, 's'],
       [.74, { hips: [6, -6, 4], chest: [12, 6, 6], look: [4, 20, 0], root: [.02, -.22, 0], kL: [.10, 0, .12], kR: [.08, .22, -.14], L: [[.90, .16, .40], [.96, .20, .20], [.90, .16, -.40]], R: [[-.86, -.46, -.20], [-.80, -.50, -.34]] }, 's']], { loop: true, stay: true, slide: true, fade: .12 }) },
     // the blow turns her about; the hip goes down first, then the shoulder, and she lies on the side with the bow under her
-    die: act('~magic/react-death-right', [[0, .1], [1.28, 1.98], [1.42, 2.17], [2.1, 2.22]], [[1.19, 'fall']], { hold: true, full: true, fade: .08, keys: [[0, { neck: [0, 0, 0] }], [.18, { chest: [-10, -46, 6], head: [-16, -20, 10] }], [.5, { chest: [6, -20, 4], head: [6, -10, 8] }], [.9, { chest: [16, 0, 0], head: [20, 0, 6] }]] }),
+    die: act('~magic/react-death-right', [[0, .1], [.44, .80], [.84, 1.22], [1.00, 1.30], [1.44, 1.76], [1.64, 1.98], [1.78, 2.17], [2.46, 2.22]], [[1.52, 'fall']], { hold: true, full: true, fade: .08, keys: [[0, { neck: [0, 0, 0] }], [.18, { chest: [-10, -46, 6], head: [-16, -20, 10] }], [.5, { chest: [6, -20, 4], head: [6, -10, 8] }], [1.20, { chest: [16, 0, 0], head: [20, 0, 6] }]] }),
   },
   // what everybody waits for
   signs: {
@@ -282,8 +298,8 @@ export default {
     'Heart of the Oak': ra(1.06, [[.21, 'whoosh'], [.42, 'cast']], [
       [.18, { hips: [-2, -20, 0], chest: [-8, -14, 0], look: [-4, 0, 0], root: [0, .02, 0], kL: [.10, 0, .10], kR: [.14, 0, -.12], R: { to: [-.24, .04, .34], pole: [-.9, -.3, 0] }, L: { to: [.42, -.24, .26], h: [.06, 1, 0] }, fR: 8 }],
       [.42, { hips: [2, -16, 0], chest: [10, -10, 0], look: [22, 0, 0], root: [0, -.24, 0], R: { to: [-.02, -.04, .17], pole: [-.9, -.3, 0] }, L: { to: [.42, -.12, .24], h: [.04, 1, 0] } }, 's'],
-      [.56, { hips: [-2, -18, 3], chest: [-4, -12, 4], look: [8, 0, 5], root: [.03, -.12, 0], R: { to: [-.08, 0, .28], pole: [-.9, -.3, 0] } }, 's'],
-      [.70, { hips: [4, -14, -2], chest: [15, -8, -2], look: [26, 0, -3], root: [-.02, -.33, 0], R: { to: [-.02, -.04, .17], pole: [-.9, -.3, 0] }, L: { to: [.42, -.08, .24], h: [.04, 1, 0] } }, 's'],
+      [.56, { hips: [-4, -18, 3], chest: [-12, -12, 4], look: [-8, 0, 5], root: [.03, -.02, 0], R: { to: [-.24, .06, .34], pole: [-.9, -.3, 0] } }, 's'],
+      [.70, { hips: [6, -14, -2], chest: [20, -8, -2], look: [30, 0, -3], root: [-.02, -.42, 0], R: { to: [-.02, -.04, .17], pole: [-.9, -.3, 0] }, L: { to: [.42, -.08, .24], h: [.04, 1, 0] } }, 's'],
       [.92, { hips: [0, -26, 0], chest: [2, -30, 0], look: [-2, 0, 0], root: [0, -.08, 0], kL: [.04, 0, .16], kR: [.06, 0, -.16], R: [[-.50, -.84, .10], [-.20, -.50, .84]], L: BACK, fR: 4 }, 's']]),
     // a runner's start: she goes down behind the rear leg with both arms drawn back and her head low like a horn, charges one long step, and throws everything she has forwards along the floor
     'Ghost Stampede': ra(.98, [[.30, 'whoosh'], [.42, 'cast']], [
@@ -296,17 +312,20 @@ export default {
     'Avatar of the Wild': ra(1.72, [[.28, 'whoosh'], [.56, 'cast']], [
       [.15, { hips: [-8, -20, 0], chest: [-34, -24, -8], look: [-42, 0, -10], root: [0, .02, -.10], kL: [.04, 0, .16], kR: [.06, 0, -.20], R: [[-.60, -.50, -.60], [-.40, .30, -.86]], L: [[.60, -.60, -.52], [.50, -.30, -.80], [.20, .60, .76]], fR: 60 }],
       [.30, { hips: [-10, -14, 0], chest: [-44, -8, 8], look: [-50, 0, 12], root: [.02, -.08, -.14], R: [[-.70, -.30, -.64], [-.60, .30, -.74]], L: [[.80, -.30, -.50], [.80, .10, -.56], [.40, .90, -.10]], fR: 74, jaw: [14, 0, 0] }],
-      [.44, { hips: [30, -14, 0], chest: [70, 0, 0], look: [70, 0, 0], root: [0, -.56, .16], kL: [.14, 0, .34], kR: [.10, .16, -.60], R: { to: [-.16, -.58, .40], pole: [-.9, .4, -.1] }, L: [[.90, .10, -.42], [.84, .40, -.36], [.40, .60, -.70]], fR: 30, jaw: [0, 0, 0] }, 's'],
+      [.44, { hips: [30, -14, 0], chest: [70, 0, 0], look: [70, 0, 0], root: [0, -.56, .16], kL: [.14, 0, .34], kR: [.10, .16, -.60], R: { to: [-.16, -.58, .40], pole: [-.9, .4, -.1] }, L: [[.94, .30, -.34], [.90, .50, -.30], [.40, .50, -.76]], fR: 30, jaw: [0, 0, 0] }, 's'],
       [.57, { hips: [38, -16, 0], chest: [54, -4, 6], look: [40, 0, 0], root: [0, -.62, .14], kL: [.16, 0, .36], kR: [.12, .06, -.86], R: { to: [-.18, -.56, .42], pole: [-.9, .5, -.1] }, L: [[.80, .44, -.40], [.70, .64, -.30], [.36, .56, -.75]] }, 'l'],
       [.86, { hips: [34, -14, 0], chest: [36, -8, 4], look: [-18, 0, 8], root: [0, -.62, .16], R: { to: [-.18, -.58, .46], pole: [-.9, .6, -.1] }, L: [[.86, .34, -.38], [.76, .60, -.24], [.30, .60, -.74]], jaw: [22, 0, 0] }, 's'],
       [1.06, { hips: [30, 4, 0], chest: [42, 14, -10], look: [-14, -16, -6], root: [-.06, -.56, .24], kL: [.16, 0, .36], kR: [.14, .12, -.50], R: { to: [-.10, -.44, .56], pole: [-.9, .4, -.1] }, L: [[.92, .06, -.38], [.84, .30, -.44], [.36, .66, -.66]], jaw: [16, 0, 0] }, 's'],
       [1.30, { hips: [14, -8, 0], chest: [30, -2, -4], look: [-8, 8, 0], root: [0, -.28, .12], kL: [.08, 0, .28], kR: [.10, 0, -.26], R: [[-.76, -.52, .40], [-.30, -.50, .80]], L: BACK, fR: 44, jaw: [4, 0, 0] }, 's']], { full: true }),
-    // on one knee: she sets the plate with two fingers, draws the leaves over it, and takes the hand away slowly
-    'Spike Trap': ra(.98, [[.24, 'whoosh'], [.40, 'cast']], [
-      [.22, { hips: [18, -20, 0], chest: [34, -10, 0], look: [26, 0, 0], root: [0, -.50, .02], kL: [.06, 0, .30], kR: [.06, .06, -.34], R: { to: [-.10, -.34, .44], pole: [-.9, -.1, -.2] }, L: [[.74, -.62, -.10], [.70, -.60, .40], [.60, .40, .70]], fR: 40 }],
-      [.40, { hips: [26, -14, 0], chest: [54, 6, 0], look: [36, 0, 0], root: [0, -.64, .06], kR: [.08, .10, -.38], R: { to: [-.04, -.52, .34], pole: [-.9, -.1, -.2] }, fR: 20 }, 's'],
-      [.54, { chest: [52, 18, -4], look: [32, 0, 0], R: { to: [.14, -.50, .36], pole: [-.9, -.1, -.2] } }, 's'],
-      [.70, { hips: [18, -20, 0], chest: [34, -14, 0], look: [16, 0, 0], root: [0, -.46, 0], kR: [.06, .06, -.32], R: { to: [-.26, -.30, .36], pole: [-.9, -.1, -.4] }, fR: 6 }]]),
+    // planted like a bulb: down on her haunches over the place, the bow held clear in front; the plate goes in under the flat of her hand, her whole shoulder on it, and the hand sweeps the earth over it before she gets up
+    'Spike Trap': over('ranger/plant-snare', [[0, .16], [.22, .60], [.38, 1.0], [.56, 1.40], [.66, 1.70], [.94, 2.2]], [[.22, 'whoosh'], [.40, 'cast']], [
+      [.02, { stoop: 1, own: { hips: RA.hips }, hips: RA.hips, chest: RA.chest, look: [4, 0, 0] }],
+      [.20, { stoop: 1, own: { hips: [22, -8, -1] }, hips: [22, -8, -1], chest: [40, 4, 0], look: [24, 0, 0], R: { to: [-.12, -.40, .34], pole: [-.9, .1, -.2] }, L: { to: [.32, -.34, .16], pole: [.8, -.4, -.4], h: [.80, .20, .56] }, fR: 40 }],
+      [.38, { stoop: 1, own: { hips: [46, -5, 0] }, hips: [46, -5, 0], chest: [84, 10, 0], look: [44, 0, 0], R: { to: [-.04, -.60, .16], pole: [-.9, .3, -.2] }, L: { to: [.36, -.24, .16], pole: [.8, -.4, -.4], h: [.84, .16, .52] }, fR: 6 }, 'l'],
+      [.48, { stoop: 1, own: { hips: [44, -5, 0] }, hips: [44, -5, 0], chest: [80, 20, 0], look: [40, 0, 0], R: { to: [.20, -.56, .18], pole: [-.9, .3, -.2] } }, 's'],
+      [.60, { stoop: 1, own: { hips: [40, -5, 0] }, hips: [40, -5, 0], chest: [74, -8, 0], look: [36, 0, 0], R: { to: [-.28, -.54, .20], pole: [-.9, .3, -.2] } }, 's'],
+      [.74, { stoop: 1, own: { hips: [22, -14, 0] }, hips: [22, -14, 0], chest: [36, -8, 0], look: [12, 0, 0], R: [[-.60, -.70, .40], [-.30, -.40, .86]], L: LOW, fR: 4 }],
+      [.90, { stoop: 1, own: { hips: [4, -30, 0] }, hips: [4, -30, 0], chest: [6, -20, 0], look: [2, 0, 0] }]], { fade: .10, home: .74, full: true }),
     // sowing: a handful out of the bag at her hip, and one long flat sweep from left to right while she walks into it
     'Bramble Bed': ra(.92, [[.20, 'whoosh'], [.42, 'cast']], [
       [.16, { hips: [4, -14, 0], chest: [16, 16, 0], look: [14, 0, 0], root: [0, -.12, -.04], kL: [0, 0, .12], R: { to: [.18, -.30, .22], pole: [-.8, -.5, .3] }, L: AWAY, fR: 70 }],
@@ -345,7 +364,7 @@ export default {
     // through a door that is too low for her: shoulder first, head tucked under the bow arm, and gone
     'Dusk Stride': ra(.60, [[.05, 'whoosh'], [.20, 'jump']], [
       [.10, { hips: [8, -60, 0], chest: [22, -76, -8], look: [10, 0, -10], root: [0, -.30, -.10], kL: [0, 0, .24], kR: [.03, 0, -.26], R: { to: [.10, .02, .20], pole: [-.8, -.6, .1] }, L: { to: [.32, .06, .50], h: [.80, .30, .52] }, fR: 20 }],
-      [.20, { hips: [18, -50, 0], chest: [44, -70, -14], look: [16, 10, -14], root: [0, -.34, .30], kL: [.02, .05, .70], kR: [.04, .10, -.30], L: { to: [.26, -.02, .56], h: [.92, .06, .38] } }, 's'],
+      [.20, { hips: [18, -50, 0], chest: [44, -70, -14], look: [16, 10, -14], root: [0, -.34, .30], kL: [.02, .05, .70], kR: [.04, .10, -.30], L: { to: [.44, -.16, .50], h: [.92, .06, .38] } }, 's'],
       [.34, { hips: [10, -30, 0], chest: [22, -20, 6], look: [2, 0, 0], root: [0, -.26, .10], kL: [.03, 0, .36], kR: [.04, 0, -.24], R: [[-.80, -.30, .40], [-.70, -.30, .60]], L: [[.78, -.40, .46], [.66, -.40, .64], [.50, .56, .66]], fR: 8 }, 'o'],
       [.46, { hips: [4, -32, 0], chest: [10, -36, 2], root: [0, -.13, .03], kL: [.01, 0, .26], kR: [.03, 0, -.21], R: [[-.60, -.70, .20], [-.40, -.44, .80]], L: BACK, fR: 4 }]], { full: true }),
     // both hands full out of the bag, and up it goes over the shoulder like corn for the birds
@@ -369,9 +388,9 @@ export default {
       [.25, { hips: [14, -46, 0], chest: [34, -66, 0], look: [-6, 0, 0], root: [0, -.44, .16], kL: [.03, 0, .46], kR: [.05, .08, -.38], bow: { aim: [-20, 0], draw: 1, up: [-.2, .94, .3] }, R: [[-.50, .10, -.86], [-.60, .36, -.72]], fR: FREE }, 'l'],
       [.36, { hips: [16, -40, 0], chest: [40, -54, 0], look: [-10, 0, 0], root: [0, -.52, .18], bow: { aim: [-40, 6], draw: 1, up: [-.2, .8, .6] }, R: [[-.60, -.10, -.80], [-.70, .16, -.70]], fR: 10 }, 's']]), ra(.52, [[.03, 'draw'], [.16, 'cast']], [
       [.07, { hips: [4, -64, 0], chest: [8, -84, 0], look: [2, 10, 0], root: [0, -.12, -.06], kL: [-.02, 0, .18], kR: [.04, 0, -.18], bow: { aim: [-8, -26], draw: .30, up: [-.66, .74, 0] }, fR: PULL }],
-      [.16, { hips: [-2, -50, 0], chest: [-4, -70, 4], look: [0, 0, -6], root: [.02, .06, 0], kL: [0, .05, .16], kR: [.03, .05, -.14], bow: { aim: [2, 0], draw: .94, up: [-.56, .84, 0] } }, 's'],
-      [.23, { hips: [-3, -28, 0], chest: [-6, -50, 4], look: [0, 0, 0], root: [.03, .07, .02], bow: { aim: [2, 18], draw: 1, up: [-.6, .8, .1] }, R: [[-.90, -.10, -.40], [-.98, .06, .10]], fR: FREE }, 'l'],
-      [.34, { hips: [0, -30, 0], chest: [2, -40, 0], root: [.01, -.05, .02], kL: [0, 0, .18], kR: [.02, 0, -.18], bow: { aim: [-18, 24], draw: 1, up: [-.4, .9, .1] }, R: [[-.84, -.50, -.10], [-.84, -.30, .46]], fR: 12 }]])],
+      [.16, { hips: [-2, -50, 0], chest: [-4, -70, 4], look: [0, 0, -6], root: [.02, .06, -.08], kL: [0, .40, .26], kR: [.03, .05, -.10], bow: { aim: [2, 0], draw: .94, up: [-.56, .84, 0] } }, 's'],
+      [.23, { hips: [-3, -28, 0], chest: [-6, -50, 4], look: [0, 0, 0], root: [.03, .07, -.04], kL: [0, .30, .30], bow: { aim: [2, 18], draw: 1, up: [-.6, .8, .1] }, R: [[-.80, .50, -.34], [-.60, .80, .0]], fR: FREE }, 'l'],
+      [.34, { hips: [0, -30, 0], chest: [2, -40, 0], root: [.01, -.10, .06], kL: [0, 0, .28], kR: [.02, 0, -.18], bow: { aim: [-24, 30], draw: 1, up: [-.4, .9, .1] }, R: [[-.60, .78, .10], [-.30, .94, .16]], fR: 12 }]])],
     // she burns through them on one string: a full draw that is not let go for as long as the light lasts. It hammers her: at every beat the shoulders are knocked back and the front knee gives, she leans in again a little lower, until the back knee is on the ground; the string hand trembles, and the last of it goes with a snap
     'Lunar Flare': ra(1.62, [[.03, 'draw'], [.16, 'cast']], [
       [.07, { hips: [4, -40, 0], chest: [10, -48, 0], look: [-2, 0, 0], root: [0, -.14, .04], kL: [.02, 0, .30], kR: [.03, 0, -.22], bow: { aim: [10, 0], draw: .10, up: [-.20, 1, 0] }, fR: PULL }],

@@ -275,8 +275,8 @@ def v_bell_frame():
     for s in (-1, 1): T.beam((s * 2.7, 1.55, 0), (s * 2.05, 2.25, 0), .14, .13, 'oak', seg=9); T.beam((s * .06, 3.95, 0), (s * .7, 4.6, 0), .14, .13, 'oak', seg=9)
     L = [(-1.95, 2.35, .60), (-.62, 2.35, .52), (.62, 2.35, .45), (1.62, 2.35, .39), (2.38, 2.35, .33), (-2.40, 4.72, .29), (-1.72, 4.72, .255), (-1.12, 4.72, .225), (-.58, 4.72, .20), (.52, 4.72, .175), (.98, 4.72, .155)]
     for i, (x, y, r) in enumerate(L):
-        c = A3(x, y - .16 - r * 1.86, .0); q = bell(T, c, r, 1.0, n=18 if i < 3 else 14 if i < 6 else 11, bands=(.2, 1.2) if i < 3 else (.2,), stuff=('patina', 'greenbell')[i % 2], lite=i > 2, swing=.05 * (-1) ** i); T.add(tube([q(0, 1.78, 0), (x, y - .05, 0)], .028, 5), 'rust'); T.coil((x, y, 0), (1, 0, 0), .165, 1.6, .020, stuff='rust')
-        if i < 5: T.rope([q(0, -.24, 0), A3(x, c[1] - r * .24 - .16, .02), A3(x + .02, .55 + .05 * i, .06)], .012, n=5, stuff='bellrope'); T.coil((x + .01, .80 + .05 * i, .05), (0, 1, 0), .022, 5, .014, stuff='sally', n=7)
+        c = A3(x, y - .16 - r * 1.86, .0); q = bell(T, c, r, 1.0, n=16 if i < 2 else 12 if i < 6 else 10, bands=(.2, 1.2) if i < 2 else (.2,), stuff=('patina', 'greenbell')[i % 2], lite=i > 1, swing=.05 * (-1) ** i); T.add(tube([q(0, 1.78, 0), (x, y - .05, 0)], .028, 5), 'rust'); T.coil((x, y, 0), (1, 0, 0), .165, 1.1, .022, stuff='rust', n=8)
+        if i < 5: T.rope([q(0, -.24, 0), A3(x, c[1] - r * .24 - .16, .02), A3(x + .02, .55 + .05 * i, .06)], .013, n=4, k=2, stuff='bellrope'); T.add(tube([(x + .012, .72 + .05 * i, .052), (x + .01, .78 + .05 * i, .05), (x + .008, .96 + .05 * i, .046), (x + .006, 1.02 + .05 * i, .044)], [.012, .034, .032, .012], 6), 'sally')
     # the hook that waits, and what it is meant for
     T.add(tube([(1.92, 4.62, 0), (1.92, 4.30, 0), (1.99, 4.16, 0), (1.93, 4.06, 0), (1.84, 4.14, 0)], [.030, .030, .028, .024, .008], 6), 'bronze'); T.rope([(1.92, 4.12, .0), (1.90, 3.7, .05), (1.93, 3.42, .04)], .020, stuff='bellrope'); T.add(tube([(1.93 + math.sin(a) * .13, 3.27 - math.cos(a) * -.16, .04) for a in np.linspace(0, TAU, 13)], .020, 6), 'bellrope'); T.coil((1.93, 3.47, .04), (0, 1, 0), .034, 4, .016, stuff='bellrope')
     stain(T, (1.92, .10, .06), .28); sandring(T, 1.0, .10, .4, (-1.95, 0, 0), seed=2); return T
@@ -334,22 +334,22 @@ def v_bell_furnace():
     T.beam((.08, .78, 1.20), (.82, .78, 1.20), .06, .05, 'rust', seg=9); trough(T, [(-.75, .62, 1.05), (-.82, .55, 1.5), (-1.0, .46, 2.0), (-1.25, .36, 2.5)], .15); T.add(lathe([(.17, 0), (.15, .05), (.001, .06)], 10), 'molten', (-.75, .68, 1.13), (90, 0, 0)); [T.beam((x, -.02, z), (x, y - .06, z), .14, .14, 'fired', seg=9) for x, z, y in ((-.92, 1.75, .50), (-1.22, 2.42, .38))]
     # two bellows, each a man's back stretched over ribs, with a pole to tread them
     for s in (-1, 1):
-        o = A3(s * 1.62, .95, -.10); b = o + A3(s * 1.55, 0, .25); up_ = .62 if s < 0 else .34
-        for t, y in ((0, 0), (1, up_)): V = np.array([o + [0, -.04 + y * .1, -.10], o + [0, -.04 + y * .1, .10], b + [0, y, .46], b + [s * .18, y, 0], b + [0, y, -.46]]); V2 = V + [0, .05, 0]; T.add((np.vstack([V, V2]), np.array([(5, 6, 7), (5, 7, 8), (5, 8, 9), (0, 2, 1), (0, 3, 2), (0, 4, 3)] + [f for i in range(5) for j in [(i + 1) % 5] for f in ((i, j, j + 5), (i, j + 5, i + 5))]), None), 'oak')
-        m = 5; R = []; O2 = lambda t, y: [o + (0, y * .1 * t, -.10), o + (0, y * .1 * t, .10), b + (0, y * t, .46), b + (s * .18, y * t, 0), b + (0, y * t, -.46)]
+        o = A3(s * 1.62, .95, -.10); b = o + A3(s * 1.75, 0, .30); up_ = 1.02 if s < 0 else .55
+        for t, y in ((0, 0), (1, up_)): V = np.array([o + [0, -.04 + y * .1, -.10], o + [0, -.04 + y * .1, .10], b + [0, y, .74], b + [s * .26, y, 0], b + [0, y, -.74]]); V2 = V + [0, .05, 0]; T.add((np.vstack([V, V2]), np.array([(5, 6, 7), (5, 7, 8), (5, 8, 9), (0, 2, 1), (0, 3, 2), (0, 4, 3)] + [f for i in range(5) for j in [(i + 1) % 5] for f in ((i, j, j + 5), (i, j + 5, i + 5))]), None), 'oak')
+        m = 5; R = []; O2 = lambda t, y: [o + (0, y * .1 * t, -.10), o + (0, y * .1 * t, .10), b + (0, y * t, .74), b + (s * .26, y * t, 0), b + (0, y * t, -.74)]
         for j in range(m + 1): t = j / m; q = np.array(O2(t, up_)); c0 = q.mean(0); k = 1.07 if j % 2 else .90; q = c0 + (q - c0) * [k, 1, k]; mid_ = (q + np.roll(q, -1, 0)) / 2; q = np.stack([q, mid_], 1).reshape(-1, 3); R.append(np.vstack([q, q[:1]]))
-        T.add((np.concatenate(R), grid(None, 10, m), None), 'flesh'); T.beam(o + [-s * .25, 0, 0], o + [s * .05, 0, 0], .20, .18, 'patina', seg=9); T.beam(b + [-s * .2, up_ + .06, 0], b + [s * .9, up_ + .50, .05], .10, .10, 'oak', seg=9); [T.beam(b + [0, -.98, z], b + [0, -.02, z], .13, .13, 'oak', seg=9) for z in (-.34, .34)]; T.beam(b + [-s * .75, -.98, 0], b + [-s * .75, -.06, 0], .13, .13, 'oak', seg=9)
-        J = hung(); f = b + A3(s * .10, up_ * .5 + .05, .0); C_ = frame3((s, .15, .25), UP); lumpface(T, f, C_, .115, 'flesh'); T.stitches([b + [-s * .4, up_ * .72, .47], b + [0, up_ * .55, .50]], on(np.concatenate(R), grid(None, 10, m)), 7, .10, .008)
+        T.add((np.concatenate(R), grid(None, 10, m), None), 'flesh'); T.beam(o + [-s * .25, 0, 0], o + [s * .05, 0, 0], .20, .18, 'patina', seg=9); T.beam(b + [-s * .2, up_ + .06, 0], b + [s * .9, up_ + .50, .05], .10, .10, 'oak', seg=9); [T.beam(b + [0, -.98, z], b + [0, -.02, z], .13, .13, 'oak', seg=9) for z in (-.55, .55)]; T.beam(b + [-s * .75, -.98, 0], b + [-s * .75, -.06, 0], .13, .13, 'oak', seg=9)
+        f = b + A3(s * .02, up_ * .52 + .04, .42); C_ = frame3((s * .55, .10, .9), UP); lumpface(T, f, C_, .20 if s < 0 else .15, 'flesh', open_=1.); T.stitches([b + [-s * .9, up_ * .40, .42], b + [-s * .3, up_ * .55, .64]], on(np.concatenate(R), grid(None, 10, m)), 7, .10, .008)
         T.spot(f, .22, (.20, .05, .04), .5, .5)
     # what is burnt here: a stack of it
     for i in range(9): T.pole((1.05 + .10 * (i % 3) - .05 * (i // 3), .56 + .13 * (i // 3), 1.35 + .16 * (i % 3) - .1), (1.95 + .1 * (i % 3), .10 + .13 * (i // 3), 1.62 + .16 * (i % 3)), .075, .07, 'bark', n=6, k=2)
     T.spot((.45, 1.9, 1.1), .5, SOOT, .85, .95, (.4, 2.3, .6)); T.spot((-.95, 5.9, -.8), .4, SOOT, .8, .95)
     for x in (-1.25, 1.25): [T.spot((x, 1.9, z), .12, PALE, .7, .8, (x, .7, z * 1.3)) for z in (.85, .45)]
     return T
-def lumpface(T, c, M, r, stuff='flesh', bone=None, tris=520):
+def lumpface(T, c, M, r, stuff='flesh', bone=None, tris=520, open_=.55):
     """A face pressed through something: the front of a head and no more."""
     from flesh import Clay, face, fewer
-    C = Clay(.0055); p = face(C, np.zeros(3), 1., None, 1.0, .8, 1., .9, (0, 0)); V, F, N = C.skin(); m = V[:, 2] > -.02; u, F2 = hem(V, F, m); V, N = V[u], N[u]; v, f = fewer(V, F2, tris); k = r / .09; q = lambda V: V * k @ M.T + np.array(c, float); T.add((q(v), f, None), stuff, bone=bone, fine=(q(V), N @ M.T)); [T.spot(q(p(x, y, z)), s * k, (.03, .018, .014), .95, .8) for x, y, z, s in ((.03, -.001, .074, .017), (-.03, -.001, .074, .017), (0, -.08, .076, .022))]; return q
+    C = Clay(.0055); p = face(C, np.zeros(3), 1., None, open_, .9, 1., .8, (0, 0)); V, F, N = C.skin(); m = V[:, 2] > -.02; u, F2 = hem(V, F, m); V, N = V[u], N[u]; v, f = fewer(V, F2, tris); k = r / .09; q = lambda V: V * k @ M.T + np.array(c, float); T.add((q(v), f, None), stuff, bone=bone, fine=(q(V), N @ M.T)); [T.spot(q(p(x, y, z)), s * k, (.03, .018, .014), .95, .8) for x, y, z, s in ((.03, -.001, .074, .017), (-.03, -.001, .074, .017), (0, -.071, .076, .019))]; return q
 @make
 def v_bell_waxrack():
     """The wax room keeps them on hooks, so that they do not lose their shape. They are poured from life. It has to be quick."""
@@ -413,10 +413,14 @@ def v_bell_scale():
 def v_bell_ore():
     """Whatever is green or was a bell once. It is all going back in."""
     T = Thing('v_bell_ore', 42, sat=.92, light=1.05, blood=.06, out=512, S=1024, scale=1.7, keeps=(.5, .24)); g = T.g; ask = heap(T, (0, 0, 0), (1.75, 1.45), 1.25, 'slag', n=20, m=6, seed=6, rough=.20, slope=1.05)
-    for i in range(16): a, r = g.uniform(0, TAU), g.uniform(.3, 1.6); p, n = ask((math.sin(a) * r, 1.4 - r * .6, math.cos(a) * r)); k = g.uniform(.10, .26); T.add(lump((k, k * .8, k), g, p + n * k * .3, .35, 1), ('slag', 'patina', 'loam')[i % 3])
-    for (x, z), ry, s, w in (((-.45, .35), 20, .62, (0, 2.2)), ((.72, .30), 150, .50, (.5, 2.4)), ((.05, -.55), 250, .56, (0, 2.6)), ((-1.05, -.35), 80, .42, (.3, 1.9))):
-        p, n = ask((x, 1.2, z)); V, F, _ = lathe(ringed(BELL[:12], (.2, .56), .022), 12, (w[1] - w[0]) / TAU); e = 1 - .22 * np.abs(nz(V, 3, int(ry))) * (V[:, 1] > .7); I_ = V * [.90, .97, .90]; V = np.vstack([V * [1, 1, 1] * np.c_[e, e, e], I_ * np.c_[e, e, e]]); F = np.vstack([F, F[:, ::-1] + len(I_)]); T.add(put((V, F, None), p - n * .06 - [0, .05, 0], (g.uniform(-70, -30), ry, g.uniform(-30, 30)), s), 'patina' if s > .5 else 'greenbell')
+    for i in range(16): a, r = g.uniform(0, TAU), g.uniform(.3, 1.6); p, n = ask((math.sin(a) * r, 1.4 - r * .6, math.cos(a) * r)); k = g.uniform(.10, .26); T.add(lump((k, k * .75, k * .9), g, p + n * k * .3, .6, 1), ('slag', 'patina', 'loam')[i % 3])
+    for i, (x, z, rot, k, w, y) in enumerate(((-.45, .30, (-50, 25, 10), .80, 2.0, (0, 1.0)), (.70, .35, (-35, 150, -20), .62, 1.7, (0, .7)), (.05, -.45, (-20, 250, 15), .75, 2.2, (.1, 1.2)), (-1.05, -.35, (-60, 80, 0), .55, 1.6, (0, .8)))): p, n_ = ask((x, 1.2, z)); shard(T, p - UP * .10, rot, k, w, y, 'patina' if i % 2 else 'greenbell', seed=i + 3)
     T.pole((1.35, .2, .75), (1.62, 1.75, .35), .026, .022, 'bark', k=3, n=6); T.add(board((1.40, -.02, .80), (1.33, .40, .74), .26, .02, g, (.4, 0, 1)), 'rust'); return T
+def shard(T, p, rot, k, w=1.2, y=(.0, .9), stuff='patina', n=7, m=6, seed=1):
+    """A piece of a bell: as thick as it was cast, and broken all round."""
+    M = turn(rot); a = shell(T, M, np.zeros(3), k, y=y, a=(-w / 2, w / 2), n=n, m=m, th=.085, seed=seed, stuff=stuff, inner='oldbronze', torn=.13, bore=.90); L = T.P[-3:]; v = np.concatenate([q['V'] for q in L]); o = np.array(p, float) - [v[:, 0].mean(), v[:, 1].min(), v[:, 2].mean()]
+    for q in L: q['V'] = q['V'] + o; q['fine'] = None
+    L[2]['stuff'] = 'bronze'
 def grave(T, c, hand_=False, L=1.75, w=.62):
     g = T.g; c = np.array(c, float); V, F, _ = lathe([(1., -.03), (.86, .16), (.5, .27), (.001, .31)], 16); V = V * [w, 1, L * .52] * (1 + .10 * nz(V, 3, 4))[:, None]; T.add((V + c, F, None), 'castsand')
     for i in range(12): a = (i + .5) * TAU / 12; p = c + [math.sin(a) * w * 1.10, .04, math.cos(a) * L * .56]; T.beam(p - [math.cos(a) * .12, 0, -math.sin(a) * .12], p + [math.cos(a) * .12, 0, -math.sin(a) * .12], .12, .14, 'yardbrick', seg=9, bow=0, twist=g.uniform(-20, 20))
@@ -446,8 +450,8 @@ def v_bell_ropes():
 @make
 def v_bell_big():
     """One of the eleven that came out clean, set down where it was knocked out. It has a face, on the inside, looking out."""
-    T = Thing('v_bell_big', 46, sat=.92, light=1.04, blood=.05, out=512, S=1024, scale=1.7, keeps=(.45, .2)); g = T.g; q = bell(T, (0, .10, 0), .98, 1.02, (2.5, 0, 3), n=26, bands=(.21, .56, 1.2), stuff='greenbell', clap=False); lumpface(T, q(0, .80, .60), frame3((0, .17, 1), (0, 1, -.17)), .27, 'greenbell', tris=700)
-    for s in (-1, 1): reach(T, [(0, -.06, -.5), (s * .02, -.05, -.2), (0, -.018, .0)], q(s * .47, .52, .58), frame3((s * .10, 1, -.22), (s * .45, .1, 1)), 1.9, 'greenbell', tris=330, curl=.12, splay=.6)
+    T = Thing('v_bell_big', 46, sat=.92, light=1.04, blood=.05, out=512, S=1024, scale=1.7, keeps=(.45, .2)); g = T.g; q = bell(T, (0, .10, 0), .98, 1.02, (2.5, 0, 3), n=26, bands=(.21, .56, 1.2), stuff='greenbell', clap=False); lumpface(T, q(0, .80, .635), frame3((0, .17, 1), (0, 1, -.17)), .27, 'greenbell', tris=800, open_=.8)
+    for s in (-1, 1): reach(T, [(0, -.05, -.5), (s * .02, -.045, -.2), (0, .012, .0)], q(s * .50, .52, .66), frame3((s * .10, 1, -.22), (s * .45, .1, 1)), 1.9, 'greenbell', tris=330, curl=.12, splay=.6)
     for a in np.linspace(0, TAU, 7)[:-1]: T.beam((math.sin(a) * .75, .0, math.cos(a) * .75), (math.sin(a) * 1.08, .10, math.cos(a) * 1.08), .16, .13, 'oak', seg=9)
     for a in (-.5, .45, 1.9, 3.3, 4.4): p = q(math.sin(a) * .66, 1.1, math.cos(a) * .66); T.spot(p, .10, PALE, .6, .7, q(math.sin(a) * .85, .4, math.cos(a) * .85))
     for x in (.075, -.075): T.spot(q(x * .95, .80, .85), .055, (.02, .03, .025), .9, .8)
@@ -462,7 +466,7 @@ def v_bell_core():
 def v_bell_scrap():
     """Pieces."""
     T = Thing('v_bell_scrap', 48, sat=.92, light=1.06, blood=.05, out=512, S=512 * 2, scale=1.0, keeps=(.6, .3)); g = T.g
-    for (x, z), ry, s, w, t in (((-.18, .05), 20, .48, 2.1, -58), ((.30, .12), 170, .36, 1.7, -40), ((.02, -.28), 260, .40, 1.9, -66), ((.12, .34), 80, .24, 1.6, -75)): V, F, _ = lathe(ringed(BELL[:11], (.2, .56), .022), 9, w / TAU); e = 1 - .28 * np.abs(nz(V, 3, int(ry))) * (V[:, 1] > .5); V = np.vstack([V * np.c_[e, e, e], V * [.90, .97, .90] * np.c_[e, e, e]]); F = np.vstack([F, F[:, ::-1] + len(V) // 2]); T.add(put((V, F, None), (x, .08, z), (t, ry, g.uniform(-20, 20)), s), 'patina')
+    for i, (x, z, rot, k, w, y) in enumerate(((-.16, -.05, (-38, 25, 8), .52, 1.9, (0, .85)), (.28, .10, (-60, 160, -14), .44, 1.5, (0, .6)), (.0, .34, (-72, 80, 0), .36, 1.5, (.2, 1.0)))): shard(T, (x, .03, z), rot, k, w, y, 'greenbell' if i == 1 else 'patina', seed=i + 1)
     heap(T, (0, 0, 0), (.50, .42), .12, 'slag', n=10, m=2, seed=3); T.add(tube([(.35, .06, -.2), (.60, .10, -.05), (.66, .10, .0)], [.03, .034, .06], 7), 'oldbronze'); return T
 @make
 def v_bell_pots():

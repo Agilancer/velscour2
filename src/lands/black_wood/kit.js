@@ -5,7 +5,7 @@ const moon = (u = 0, v = 0, r = 2.6) => (o, A, W) => { const [x, z] = W.xz(u, v)
 const TREES = 'v_wood_tree_a:3 v_wood_tree_b:2 v_wood_tree_c:2';
 export const wood = kit({
   name: 'black_wood', country: 'open', floors: 'wood_a wood_b wood_c', across: [3.6, 3.8, 3.2], bright: 1.6, mote: '#8fb89a',
-  inlay: 'runner .8', earth: 'patches .9 + edges .5',
+  brick: 'wood_b', railBright: 1.1, inlay: 'runner .8', earth: 'patches .9 + edges .5',
   low: 'v_wood_low', trees: TREES, weeds: 'v_wood_fern:4 v_wood_sapling:1.4', small: 'v_wood_cord:2 v_wood_creel:2 v_wood_block:1.4 v_wood_owlbox v_wood_toads:3',
   lamps: { stand: ['v_wood_lamp_a', 2.15, 'LANTERN'], floor: ['v_wood_lamp_b', .75, '#7dffb0', { p: 13, r: 6.5 }], as: 'LANTERN' }, shine: { v_wood_offering: [1.9, 'LANTERN', 20], v_wood_great: [3.4, 'LANTERN', 22, 0, 2.9] }, glow: { v_wood_lamp_a: ['warm', .34, .62, 9], v_wood_lamp_b: ['pale', .30, .60, 5], v_wood_offering: ['warm', .55, .85, 6], v_wood_great: ['warm', .60, .90, 7] },
   sizes: { v_wood_tree_a: 1.5, v_wood_tree_b: 1.6, v_wood_tree_c: 1.6, v_wood_great: 3.4, v_wood_log: 2.3, v_wood_offering: 1.5, v_wood_seat: 1.6, v_wood_low: 1.1, v_wood_crop: .75, v_wood_fern: .5, v_wood_sapling: .5 },

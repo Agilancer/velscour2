@@ -6,7 +6,7 @@ from quickground import ground
 BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f
 V3 = lambda *p: np.array(p, float)
-STUFFS = dict(wood_bark=(TEX + 'pine_bark_c.webp', 1.3, (.50, .50, .58), .90, 0), wood_root=(TEX + 'bark_3_c.webp', .8, (.52, .50, .54), .90, 0), wood_leaf=((.185, .062, .028), 1, one, .82, 0), wood_leaf2=((.110, .044, .026), 1, one, .86, 0), wood_moss=(TEX + 'moss_1_c.webp', .8, (.62, .72, .52), .96, 0),
+STUFFS = dict(wood_bark=(TEX + 'pine_bark_c.webp', 1.3, (.50, .50, .58), .90, 0), wood_root=(TEX + 'bark_3_c.webp', .8, (.52, .50, .54), .90, 0), wood_leaf=((.185, .062, .028), 1, one, .82, 0), wood_leaf2=((.110, .044, .026), 1, one, .86, 0), wood_fern=((.082, .034, .020), 1, one, .90, 0), wood_moss=(TEX + 'moss_1_c.webp', .8, (.62, .72, .52), .96, 0),
     wood_heart=((.30, .155, .070), 1, one, .80, 0), wood_ear=((.44, .27, .20), 1, one, .62, 0), wood_resin=((.62, .30, .05), 1, one, .18, 0), wood_soil=(TEX + 'dirt_2_c.webp', 1.0, (.42, .40, .42), .95, 0), wood_glow=((.50, 1., .55), 1, one, .6, 0), wood_tallow=((1., .58, .20), 1, one, .6, 0), wood_pole=(P2 + 'adzed_beam_c.webp', .9, (.56, .54, .54), .90, 0)) if 'TEX' in globals() else {}
 BARK = ('stork', (.215, .190, .175)); BLACK, GORE_, SOIL = (.006, .006, .008), (.15, .016, .012), (.060, .050, .044)
 
@@ -91,7 +91,7 @@ def v_wood_tree_c():
 # ------------------------------------------------------------------------------------------------ the great tree: a road goes in at its back, and comes out of its mouth
 @make
 def v_wood_great():
-    T = Thing('v_wood_great', 77, out=1024, S=1536, web=70, blood=.12, light=1.08, relief=1.1); g = T.g; C = Clay(.055); W, D = 2.35, 1.9
+    T = Thing('v_wood_great', 77, out=768, S=1536, web=70, blood=.12, light=1.08, relief=1.1); g = T.g; C = Clay(.055); W, D = 2.35, 1.9
     C.path([V3(0, -.3, 0), V3(.05, 2.5, 0), V3(-.05, 5.4, -.1), V3(.1, 7.6, -.15)], V3(2.35, 2.15, 1.95, 1.80), .3, n=2)
     for i in range(11):
         a = i / 11 * TAU + g.uniform(-.12, .12)
@@ -129,7 +129,7 @@ def v_wood_log():
 @make
 def v_wood_offering():
     """A stump, and every antler this wood has let go of driven into it. In the middle sits what they are for."""
-    T = Thing('v_wood_offering', 27, out=512, S=1024, web=80, blood=.35, light=1.08, relief=1.); g = T.g; trunk(T, R=.92, H=1.15, seed=53, tris=700, roots=8, flare=.9, top=.92, knots=1, dark=9, nv=90); T.add(tube([V3(0, .90, 0), V3(0, 1.10, 0)], [.80, .74], 16, shape=lambda a, i: 1 + .05 * math.sin(a * 6)), 'wood_heart'); [T.spot((math.sin(a) * .5, 1.12, math.cos(a) * .5), .16, GORE_, .85, .4, (math.sin(a) * .95, .4, math.cos(a) * .95)) for a in (.2, 1.4, -1.1, 2.8)]
+    T = Thing('v_wood_offering', 27, out=384, S=1024, web=80, blood=.35, light=1.08, relief=1.); g = T.g; trunk(T, R=.92, H=1.15, seed=53, tris=700, roots=8, flare=.9, top=.92, knots=1, dark=9, nv=90); T.add(tube([V3(0, .90, 0), V3(0, 1.10, 0)], [.80, .74], 16, shape=lambda a, i: 1 + .05 * math.sin(a * 6)), 'wood_heart'); [T.spot((math.sin(a) * .5, 1.12, math.cos(a) * .5), .16, GORE_, .85, .4, (math.sin(a) * .95, .4, math.cos(a) * .95)) for a in (.2, 1.4, -1.1, 2.8)]
     for i in range(9): a = i / 9 * TAU + .35; d = V3(math.sin(a), 0, math.cos(a)); n0 = len(T.P); rack(T, V3(0, 0, 0), 1 if i % 2 else -1, g.uniform(1.0, 1.7) * (1.25 if math.cos(a) < 0 else .75), tines=2, stuff='bone' if i % 3 else 'oldbone'); R = turn((0, math.degrees(a) + 90, 0)) @ turn((0, 0, -14)); [p.update(V=p['V'] @ R.T + d * .55 + UP * 1.02) for p in T.P[n0:]]
     stagskull(T, (0, 1.40, .12), 1.6, 0, 16, lit=True)
     for i in range(9): a = i / 9 * TAU + .1; r = .62 if i % 2 else .74; h = g.uniform(.06, .17); p = V3(math.sin(a) * r, 1.09, math.cos(a) * r); T.add(tube([p, p + UP * h], [.030, .026], 6), 'bone'); T.add(lump((.012, .030, .012), g, p + UP * (h + .025), .0, 1), 'wood_tallow')
@@ -144,7 +144,7 @@ def v_wood_seat():
     for s in (-1, 1): T.pole(V3(s * .24, 0, 1.75), V3(s * .22, H + .35, .60), .040, .034, 'wood_pole', n=5)
     [T.pole(V3(-.30, y, 1.75 - 1.15 * y / (H + .35)), V3(.30, y + g.uniform(-.05, .05), 1.75 - 1.15 * y / (H + .35)), .024, .022, 'wood_pole', n=4) for y in np.arange(.4, H, .42)]; T.add(board((-.55, H + .48, -.30), (.55, H + .48, -.30), .36, .04, g, (0, 1, 0), .03), 'wood_pole')
     # he: a coat with what is left in it
-    o = V3(.02, H + .50, -.26); K = Clay(.022); K.path([o + V3(0, .06, 0), o + V3(.02, .34, .02), o + V3(.06, .58, .10)], V3(.17, .17, .15), .06); [K.path([o + V3(s * .09, .06, .03), o + V3(s * .13, .06, .40), o + V3(s * .13, -.36, .46)], V3(.085, .072, .055), .04) for s in (-1, 1)]; [K.path([o + V3(s * .17 + .05, .54, .10), o + V3(s * .24 + .04, .28, .20), o + V3(s * .08, .18, .38)], V3(.070, .058, .045), .04) for s in (-1, 1)]; V, F, N = K.skin(lambda V, N: .012 * nz(V * [1, .4, 1], 9, 3)); v, f = fewer(V, F, 560); T.add((v, f, None), 'weeds', fine=(V, N)); h = o + V3(.10, .76, .20); T.add(lump((.085, .105, .095), g, h, .06), 'pallor'); T.add(lathe([(.21, .02), (.20, .045), (.105, .05), (.10, .15), (.05, .19), (.001, .19)], 11), 'wood_moss', h + V3(0, .02, 0), (14, 0, -8)); T.spot(h + V3(0, -.02, .09), .06, (.03, .02, .02), .9, .8); T.spot(o + V3(.05, .45, .2), .13, GORE_, .9, .4, o + V3(.02, 0, .3)); T.spot(V3(0, H, .2), .22, GORE_, .9, .4, V3(.05, H - .3, .62))
+    o = V3(.02, H + .50, -.26); K = Clay(.022); K.path([o + V3(0, .06, 0), o + V3(.02, .34, .02), o + V3(.06, .58, .10)], V3(.17, .17, .15), .06); [K.path([o + V3(s * .09, .06, .03), o + V3(s * .13, .06, .40), o + V3(s * .13, -.36, .46)], V3(.085, .072, .055), .04) for s in (-1, 1)]; [K.path([o + V3(s * .17 + .05, .54, .10), o + V3(s * .24 + .04, .28, .20), o + V3(s * .08, .18, .38)], V3(.070, .058, .045), .04) for s in (-1, 1)]; V, F, N = K.skin(lambda V, N: .012 * nz(V * [1, .4, 1], 9, 3)); v, f = fewer(V, F, 560); T.add((v, f, None), 'weeds', fine=(V, N)); h = o + V3(.10, .76, .20); T.add(lump((.085, .105, .095), g, h, .06), 'pallor'); T.add(lathe([(.21, .02), (.20, .045), (.105, .05), (.10, .15), (.05, .19), (.001, .19)], 11), 'wood_leaf2', h + V3(0, .02, 0), (14, 0, -8)); T.spot(h + V3(0, -.02, .09), .06, (.03, .02, .02), .9, .8); T.spot(o + V3(.05, .45, .2), .13, GORE_, .9, .4, o + V3(.02, 0, .3)); T.spot(V3(0, H, .2), .22, GORE_, .9, .4, V3(.05, H - .3, .62))
     T.add(tube([o + V3(-.38, .20, .46), o + V3(-.05, .25, .44), o + V3(.52, .32, .40)], [.026, .020, .014], 5), 'iron'); [T.add(tube(spline([h + V3(s * .02, .08, .02), h + V3(s * .20, .42, .0), h + V3(s * .10, .80, .1)], 2), [.02, .017, .015, .010, .002], 5), 'wood_root') for s in (-1, 1)]
     [T.add(lump(.06, g, (x, .06, z), .3, 1), 'bone') for x, z in ((.9, 1.2), (-.7, 1.5))]; strewn(T, 26, .7, 2., .15); T.add(lathe([(.001, 0), (.085, .02), (.10, .20), (.085, .24), (.10, .25)], 9), 'iron', (.70, H - .42, .66)); T.rope([V3(.70, H - .16, .66), V3(.70, H + .05, .62)], .010); return T
 
@@ -152,7 +152,7 @@ def v_wood_seat():
 @make
 def v_wood_low():
     """What lies along the way: a fallen trunk, half gone back into the ground, two metres of it."""
-    T = Thing('v_wood_low', 45, out=512, S=1024, web=80, blood=.05, light=1.05, relief=1.); g = T.g; n0 = len(T.P); trunk(T, R=.30, H=2.3, seed=61, tris=420, roots=4, flare=.35, top=.85, knots=2, dark=9, nu=90, nv=90); T.spots.clear(); M = turn((0, 0, 88)); [p.update(V=p['V'] @ M.T + [1.15, .26, 0], fine=(p['fine'][0] @ M.T + [1.15, .26, 0], p['fine'][1] @ M.T)) for p in T.P[n0:]]
+    T = Thing('v_wood_low', 45, out=384, S=1024, web=80, blood=.05, light=1.05, relief=1.); g = T.g; n0 = len(T.P); trunk(T, R=.30, H=2.3, seed=61, tris=420, roots=4, flare=.35, top=.85, knots=2, dark=9, nu=90, nv=90); T.spots.clear(); M = turn((0, 0, 88)); [p.update(V=p['V'] @ M.T + [1.15, .26, 0], fine=(p['fine'][0] @ M.T + [1.15, .26, 0], p['fine'][1] @ M.T)) for p in T.P[n0:]]
     [moss(T, V3(x, .50, .02), r) for x, r in ((-.5, .28), (.25, .34), (.8, .22))]; [root(T, V3(x, .30, .1), (x * .3, 0, s), g.uniform(.5, .9), .07, up=.18) for x, s in ((-.8, 1), (.1, 1), (.7, 1), (.4, -1), (-.4, -1))]; branch(T, V3(-.3, .5, 0), V3(-.8, 1.05, .3), .04, 2); branch(T, V3(.6, .5, 0), V3(.9, .95, -.2), .035, 2); strewn(T, 26, .2, 1.1, .13); [shelf(T, V3(x, .38, .26), (0, .1, 1), w) for x, w in ((-.15, .10), (.05, .08), (.55, .11))]; return T
 @make
 def v_wood_fern():
@@ -161,7 +161,7 @@ def v_wood_fern():
     for i in range(9):
         a = i / 9 * TAU + g.uniform(-.3, .3); l = g.uniform(.42, .72); d = V3(math.sin(a), 0, math.cos(a)); s = np.cross(UP, d); P = [d * l * t * .85 + UP * l * (1.65 * t - 1.35 * t * t) for t in np.linspace(.05, 1, 7)]
         for j in range(6): w = l * .30 * math.sin(math.pi * (.16 + .8 * j / 6)); b = P[j]; e = P[j + 1]; V += [b, e, b + s * w - d * .04 - UP * .05 * w, b - s * w - d * .04 - UP * .05 * w, b + s * w * .95 + d * .06 - UP * .10, b - s * w * .95 + d * .06 - UP * .10]; F += [(k, k + 4, k + 2), (k, k + 1, k + 4), (k, k + 3, k + 5), (k, k + 5, k + 1)]; k += 6
-    T.add((np.array(V), np.array(F), None), 'wood_leaf'); return T
+    T.add((np.array(V), np.array(F), None), 'wood_fern'); return T
 @make
 def v_wood_sapling():
     """Young ones that will not get old: too little light."""
@@ -288,8 +288,8 @@ def v_wood_wolf():
 def v_wood_drift():
     """A heap of leaves that was not there a moment ago. It has no legs. It has hands."""
     def heap(T, at, q):
-        P = q.places('all', 150, .3); leaves(T, [(p, n) for p, n, b in P[:100]], .19 * q.s, 'wood_leaf', 'spine'); leaves(T, [(p, n) for p, n, b in P[100:]], .17 * q.s, 'wood_leaf2', 'chest')
-    return QT.beast('v_wood_drift', 'blob', like='heap', size=.98, hide='straw', tone=(.62, .24, .12), head='skull', wide=1.15, tall=.72, grows=[('branch', 'crest', 4, .9)], blood=.3, extra=heap)
+        P = q.places('all', 96, .3); leaves(T, [(p, n) for p, n, b in P[:64]], .19 * q.s, 'wood_leaf', 'spine'); leaves(T, [(p, n) for p, n, b in P[64:]], .19 * q.s, 'wood_leaf2', 'chest')
+    return QT.beast('v_wood_drift', 'blob', like='heap', size=.98, hide='straw', tone=(.62, .24, .12), head='skull', wide=1.15, tall=.72, tris=4300, grows=[('branch', 'crest', 4, .9)], blood=.3, extra=heap)
 @make
 def v_wood_thornback():
     """The Thornback: a bear like a hill, with a briar wood on its back, and those who went to look what sings in there."""

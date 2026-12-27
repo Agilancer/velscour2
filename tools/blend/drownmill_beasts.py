@@ -12,7 +12,7 @@ V3 = lambda *p: np.array(p, float)
 @make
 def mill_eel():
     """They came for the drowned, and stayed for a long time, and ate well; one grew round what it had not finished. When the water left it learned to go through mud. It still has his jaw, and his arms."""
-    T = Thing('mill_eel', 111, body=1, sat=.66, light=1.0, blood=.40, height=1.25, S=1024, out=1024, two=0, land=('flour', .07)); g = T.g; at, kin, tips = {}, {}, {}
+    T = Thing('mill_eel', 111, body=1, sat=.72, light=1.42, blood=.40, height=1.25, S=1024, out=1024, two=0, land=('flour', .07)); g = T.g; at, kin, tips = {}, {}, {}
     def b(n, p, k=None, tip=None):
         at[n] = V3(*p); kin[n] = k
         if tip is not None: tips[n] = V3(*tip)

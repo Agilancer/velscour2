@@ -1,7 +1,7 @@
 // What happens only at Drownmill. The wheel turns, with people on it, and wants grease. And the flour: it hangs in the air where somebody has stirred it up, one does not breathe well in it, and it burns
 // as nothing else does. A naked flame, somebody who is on fire, a fire-ball: the cloud goes up, and takes the next one with it. It does not ask who lit it, and it does not ask who stands in it.
 import { T, M } from '../../render/fx.js';
-const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), AXLE = 4.72, RIM = 4.42, TURN = .21, MEN = 9, WHITE = [[.62, .60, .53], [.50, .48, .43], [.72, .70, .62]], MOST = 14, HOLD = 11;
+const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), AXLE = 4.72, RIM = 4.42, TURN = .21, MEN = 9, WHITE = [[.80, .78, .69], [.66, .64, .57], [.92, .90, .80]], MOST = 14, HOLD = 11;
 export class Drownmill {
   constructor(G) {
     this.G = G; G.flour = this; this.clouds = []; this.t = 0; this.puffT = 0; this.wait = 4; this.tick = 0; this.lit = 0; this.dishes = G.A.props.filter((p) => p.m === 'v_mill_dish'); this.chutes = G.A.props.filter((p) => p.m === 'v_mill_chute').map((p) => ({ p, next: rnd(3, 9) }));

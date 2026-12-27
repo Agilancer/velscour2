@@ -280,6 +280,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 In the order in which to go on.
 
 ### 10.0 Begin here
+**The quick pass over all places is running** ([`briefs/quick_state.md`](briefs/quick_state.md)): the owner wants something to play everywhere first, then the critics. The whole Hollow Vale can be played (18 places, and five beyond it); 212 of 235 are left. Every rolled land has stairs and storeys since pull request 37 ([`style/level_layout.md`](style/level_layout.md)). **The game's page may weigh one gigabyte and no more** (GitHub Pages); it weighs about 800 MB, packing the models (branch `claude/bench-pack`) is to halve it, and a second home for the models has to be found before the last regions are in: the owner's decision.
+
 **The Paladin is approved** (10.2c, [`briefs/paladin_state.md`](briefs/paladin_state.md)): made afresh at the owner's word, 8, 8 and 8 in round 13, 8, 8 and 8.5 in round 14 after its wishes were cured. Next: the other nineteen by the same recipe; they are being worked on, branch `claude/heroes-free-moves`. Below is the list as it was handed over:
 
 **State of 27 December 2026, handed over.** **Nothing is running.** Six helpers were at work side by side; every line of theirs is merged, and no branch is left on any machine. What they finished is told below as finished, what they did not as open. In this order:
@@ -505,6 +507,8 @@ Kept up to date with each merge; the last entry is the newest.
 - **27 December 2026, the Hanging Ossuary.** Brought in as it stood after one showing (round 16), because every place is to be playable before the critics go round. Eight foes, the Coffin-Rope Sexton, eleven kinds of room over a drop (`src/world/drop.js`, `slung.js`). New for every land that asks for it: `low` on a hanging chain (`rig.js`: something thick lies on the floor and drags), `faint` and `plain` in a kit (no shadow for what hangs over nothing; pictures half as fine at `low`), stuffs that are laid rope wherever a tube wears them (`LAY`, `bake.py`), `grained` in `hanging.py` for wood whose grain runs the long way. Cured for everybody: tubes made by `atelier.py` were inside out. What is open, with causes: `briefs/lands_state.md`, section 4.
 
 - **27 December 2026, mobile engine.** Measured repeat travel, limited simultaneous decoding and active effect uploads, fixed cleanup for area changes and added graphics recovery. Independent reviews covered frame work, ownership and overlapping transitions. Regressions are in `tools/tests/engine.mjs` and `tools/tests/mobile.js`. See 10.5 and 11.
+
+- **27 December 2026, later.** The six last places of the Vale merged (pull requests 29 to 34), playable, not through the critics. Stairs and storeys in every rolled land (37). Tests and pictures run on the graphics card where there is one, painting a model takes 11 seconds instead of 104. Being built: the bench for the quick pass (branches `claude/bench-*`).
 
 ## 15. The road to ten out of ten
 

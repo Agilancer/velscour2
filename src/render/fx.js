@@ -58,7 +58,7 @@ export class Particles {
 Particles.amount = 1;
 
 // ------------------------------------------------------------------------------------------------ marks
-const MARK_FS = /* glsl */`precision highp float; uniform sampler2D tNoise; uniform float uTime; varying vec2 u; varying vec4 c; varying vec4 m; varying vec2 sz; varying vec3 lit;
+const MARK_FS = /* glsl */`precision highp float; uniform sampler2D tNoise; uniform float uTime, uFill; varying vec2 u; varying vec4 c; varying vec4 m; varying vec2 sz; varying vec3 lit;
 #define PI 3.14159265
 float n(vec2 p){ return texture2D(tNoise, p).r; } float line(float d, float w){ return smoothstep(w, 0., abs(d)); } 
 void main(){ float r = length(u), a = atan(u.y, u.x), T = floor(m.x + .5), t = m.y, sd = m.w, ad = m.z; float k = 0., cov = -1.; vec3 col = c.rgb; float A = c.a; vec2 w = u * sz; float edge = smoothstep(1., .97, r);
@@ -80,9 +80,9 @@ void main(){ float r = length(u), a = atan(u.y, u.x), T = floor(m.x + .5), t = m
   else if (T < 4.5) { float f = n(w * .16 + vec2(sd, -uTime * .16)), g = n(w * .34 - vec2(uTime * .10, sd)); float h = smoothstep(.36, .9, f * .7 + g * .55 + (1. - r) * .35 - .08); k = h * smoothstep(1., .7, r); col *= mix(vec3(1., .35, .12), vec3(1.2, 1.1, .8), h * h); cov = k * .5; }
   else if (T < 5.5) { float f = n(w * .17 + sd); float e = smoothstep(.98, .90, r + (f - .5) * .5); float b = 0.; for (int i = 0; i < 3; i++) { vec2 g = w * (1.2 + float(i) * .7) + float(i) * 3.3; vec2 id = floor(g), q = fract(g) - .5; float h = fract(sin(dot(id, vec2(12.9, 78.2)) + sd) * 43758.5), ph = fract(uTime * (.5 + h) + h); b += line(length(q) - ph * .4, .05) * (1. - ph) * step(.35, h); } k = e * (.35 + .4 * f + b * 1.2) + line(r + (f - .5) * .5 - .92, .05) * .7; cov = e * .72; }
   else if (T < 6.5) { float s = a + (1. - r) * 5. + uTime * 1.4; float f = n(vec2(s * .32, r * .8 - uTime * .2)); k = (smoothstep(.45, .9, f) * r * 1.2 + line(r - .94, .03)) * edge; cov = smoothstep(1., .6, r) * .8; }
-  else if (T < 7.5) { float g = step(r, t); k = (.16 + .5 * g * smoothstep(.0, 1., r / max(.01, t)) * .7 + line(r - .97, .03) * 1.4 + line(r - t, .03)) * edge * (.8 + .2 * sin(uTime * 18.)); cov = .12 * edge; }
-  else if (T < 8.5) { float an = abs(atan(u.x, u.y)), W = ad < 0. ? 1. : .62; float in_ = step(an, W) * edge; k = in_ * (.14 + .45 * step(r, t) * r + line(r - .97, .03) + line(an - W, .03) * step(.05, r) + line(r - t, .03)) ; ad = 1.; }
-  else if (T < 9.5) { vec2 q = abs(u); k = (.14 + .5 * step(u.y * .5 + .5, t) * .7 + step(.93, q.x) * .9 + step(.98, q.y) * .9) * (.8 + .2 * sin(uTime * 18.)); }
+  else if (T < 7.5) { float g = step(r, t); k = ((.16 + .5 * g * smoothstep(.0, 1., r / max(.01, t)) * .7) * uFill + line(r - .97, .03) * (2.4 - uFill) + line(r - t, .03)) * edge * (.8 + .2 * sin(uTime * 18.)); cov = .12 * edge; }
+  else if (T < 8.5) { float an = abs(atan(u.x, u.y)), W = ad < 0. ? 1. : .62; float in_ = step(an, W) * edge; k = in_ * ((.14 + .45 * step(r, t) * r) * uFill + (line(r - .97, .03) + line(an - W, .03) * step(.05, r)) * (2. - uFill) + line(r - t, .03)) ; ad = 1.; }
+  else if (T < 9.5) { vec2 q = abs(u); k = ((.14 + .5 * step(u.y * .5 + .5, t) * .7) * uFill + (step(.93, q.x) + step(.98, q.y)) * .9 * (2. - uFill)) * (.8 + .2 * sin(uTime * 18.)); }
   else if (T < 10.5) { k = line(r - .86, .05) * (.55 + .45 * step(.0, sin(a * 4. + uTime * 2.))) + pow(max(0., 1. - abs(r - .86) * 4.), 2.) * .2; }
   else if (T < 11.5) { float f = n(vec2(a * .55 + sd, r * .22)), g = abs(fract(a / (2. * PI) * 9. + (n(vec2(r * .5, sd)) - .5) * 1.6) - .5); float cr = smoothstep(.10 * (1.1 - r), 0., g) * step(r, .35 + f * .75); float gl = 1. - smoothstep(.1, .9, t); k = cr * gl * 1.6; cov = max(cr, smoothstep(.5, .0, r) * .5) * (1. - t * .8); }
   else if (T < 12.5) { cov = smoothstep(1., .1, r); cov *= cov; k = 0.; }
@@ -95,7 +95,7 @@ void main(){ float r = length(u), a = atan(u.y, u.x), T = floor(m.x + .5), t = m
 
 export class Marks {
   constructor(cap = 220) {
-    this.all = []; this.cap = cap; this.q = quadGeo({ a: 3, x: 3, y: 3, col: 4, m: 4 }, cap); this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime }, ...premul, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
+    this.all = []; this.cap = cap; this.q = quadGeo({ a: 3, x: 3, y: 3, col: 4, m: 4 }, cap); this.mat = new THREE.ShaderMaterial({ uniforms: { tNoise: WORLD.tNoise, uTime: WORLD.uTime, uFill: WORLD.uFill }, ...premul, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
       vertexShader: 'attribute vec3 a, x, y; attribute vec4 col, m; varying vec2 u; varying vec4 c; varying vec4 vm; varying vec2 sz; void main(){ u = position.xy; c = col; vm = m; sz = vec2(length(x), length(y)); gl_Position = projectionMatrix * viewMatrix * vec4(a + x * position.x + y * position.y, 1.); }'.replaceAll('vm', 'm_').replace('m_ = m;', 'm_ = m;'), fragmentShader: MARK_FS.replace('varying vec4 m;', 'varying vec4 m_;').replace('void main(){', 'void main(){ vec4 m = m_;').replace('varying vec3 lit;', '') });
     this.mesh = new THREE.Mesh(this.q.g, this.mat); this.mesh.frustumCulled = false; this.mesh.renderOrder = 10;
   }

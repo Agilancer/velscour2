@@ -1,9 +1,9 @@
 """The Altar Beneath the Meat: a chapel that has been grown over and then swallowed. Walls, posts, lamps, and what lies about and breaks. (altarwords.py has the words.)"""
 from altarwords import *
-from wear import shoe
+from crowfield import skull
 BOOK = {}
 def make(f): BOOK[f.__name__] = worded(f); return f
-WALL = dict(sat=.62, light=1.16, grit=.55, blood=.10, S=1024, out=1024, two=0, keeps=(.60, .28))
+WALL = dict(sat=.80, hue=((1.02, .99, .96), .10), cloud=.10, look='own', light=1.16, grit=.55, blood=.10, S=1024, out=1024, two=0, keeps=(.60, .28))
 POST = {**WALL, 'S': 1024, 'out': 512}
 ITEM = {**WALL, 'S': 1024, 'out': 512, 'scale': .8, 'keeps': (.5, .22)}
 
@@ -121,21 +121,9 @@ def drape(x, top, h, w0, w1, z, folds=4, deep=.09, seed=0., n=9, lean=0., flare=
 @make
 def v_altar_hides():
     """The vestry kept its vestments on pegs. There are more pegs now."""
-    T = Thing('v_altar_hides', 15, **{**WALL, 'blood': .16, 'light': .96, 'sat': .46, 'two': 1}); g = T.g; stones(T, -2.35, 2.35, .0, 4.62, .02, .42, .74); coping(T); T.beam((-2.3, 4.02, .12), (2.3, 4.06, .12), .20, .14, 'pew')
+    T = Thing('v_altar_hides', 15, **{**WALL, 'blood': .16, 'light': 1.05, 'two': 1}); g = T.g; stones(T, -2.35, 2.35, .0, 4.62, .02, .42, .74); coping(T); T.beam((-2.3, 4.02, .12), (2.3, 4.06, .12), .20, .14, 'pew')
     peg = lambda x, y, z=.20: T.add(tube([(x, y - .04, z - .20), (x, y, z), (x, y + .10, z + .07)], [.04, .036, .045], 6), 'oldbone')
-    # one spread out by its arms, to dry, with the head fallen forward
-    V, F = rag(T, drape(.05, 3.86, 3.05, 1.0, 1.2, .30, 3, .075, 1.2, 11, .05, .42, ([0, .10, .30, .48, .66, .84, 1.], [1.30, 1.22, .92, .84, 1.08, 1.02, .84])), 24, 'tanned', ragged=.09, seed=3)
-    for s in (-1, 1): e = V3(.05 + s * .56, 3.70, .22); P = [e + V3(-s * .20, -.06, .02), e + V3(s * .15, .02, .05), e + V3(s * .42, .16, .04), e + V3(s * .62, .30, .03), e + V3(s * .78, .30, .06), e + V3(s * .86, .12, .12)]; T.add(tube(spline(P, 3), np.interp(np.linspace(0, 1, 16), [0, .3, .62, .75, .9, 1], [.20, .16, .10, .07, .11, .03]), 7, flat=.34, shape=lambda a, i: 1 + .10 * math.cos(3 * a + i)), 'tanned'); peg(*(e + V3(s * .62, .30, 0))[:2])
-    n0 = len(T.P); C = Clay(.012); face(C, (.08, 3.62, .36), 1.75, turn((26, 4, 7)).T, .9, .7, 0, .9, (0, 0)); C.egg((.07, 3.70, .22), (.16, .20, .10), None, .05); C.cap((.05, 3.52, .24), (.05, 3.30, .22), .16, .20, .05, flat=((0, 0, 1), .5)); skinned(T, C, 'tanned', 620, lambda V, N: .006 * nz(V, 14, 3)); c = T.P[n0]['V']; q = lambda x, y, z: V3(.08, 3.62, .36) + (np.array([x, y, z]) * 1.75) @ turn((26, 4, 7)).T
-    for s in (-1, 1): T.spot(q(s * .031, .000, .078), .030, (.030, .015, .016), 1., .5)
-    T.spot(q(-.02, -.075, .085), .034, (.030, .013, .014), 1., .5, q(.02, -.075, .085))
-    ask = on(V, F); T.stitches([(.06 + .05 * math.sin(y * 4), y, .62) for y in np.linspace(3.1, 1.4, 5)], ask, 10, .15, .012, stuff='twine', slant=.3)
-    # one that has been hung up by the scruff, like a coat
-    V2, _ = rag(T, drape(-1.56, 4.10, 2.75, .16, 1.25, .28, 4, .15, .4, 10, -.04, .48), 24, 'pale', ragged=.10, seed=5); peg(-1.56, 4.10)
-    for x, l in ((-1.88, 1.7), (-1.26, 2.0)): P = [(x + .12, 3.62, .30), (x, 3.0, .42), (x + .03, 4.0 - l, .46), (x - .02, 3.7 - l, .56)]; T.add(tube(spline(P, 3), np.interp(np.linspace(0, 1, 10), [0, .5, .8, .92, 1], [.06, .085, .055, .085, .03]), 6, flat=.4, shape=lambda a, i: 1 + .12 * math.cos(3 * a + i)), 'pale')
-    # and one folded over the rail
-    V3_, _ = rag(T, [[(1.0, 4.10, .10), (1.5, 4.12, .10), (2.12, 4.10, .10)]] + drape(1.56, 4.12, 1.9, 1.12, 1.05, .30, 3, .07, 2.2, 8, .02, .30), 20, 'tanned', ragged=.12, seed=8); rag(T, drape(1.62, 4.05, 2.55, .92, .90, .22, 3, .07, 3.9, 8, .02, .34), 16, 'pale', ragged=.14, seed=9)
-    for x, w, c in ((-1.56, .5, (.13, .066, .060)), (.1, .4, (.11, .055, .052)), (1.55, .5, (.13, .07, .062))): T.spot((x - w, 1.25, .4), .26, c, .75, .55, (x + w, 1.2, .4))
+    pelt(T, -1.42, 3.86, .30, 2.55, .92, 3, 'pallid', k=1.42, arms=(.88, .80)); peg(-1.42, 3.92); pelt(T, .10, 4.13, .13, 2.75, .98, 8, 'tanned', fold=.52, k=1.42, arms=(.84, .96)); pelt(T, 1.50, 3.86, .30, 2.30, .84, 12, 'pale', k=1.36, arms=(.95, .86)); peg(1.50, 3.92)          # two on pegs, and one over the rail
     C = Clay(.028); foot(C, high=.20, z=.16, seed=6); C.egg((-1.1, .30, .28), (.80, .26, .30), None, .06); C.egg((.8, .26, .30), (.9, .24, .32), None, .06); C.egg((-.55, .50, .26), (.62, .14, .24), None, .04); C.egg((1.35, .46, .24), (.55, .15, .24), None, .04)
     v, f = flesh(T, C, 'tanned', 900, lambda V, N: .028 * np.sin(V[:, 1] * 34 + 5 * nz(V * [1, .3, 1], 1.4, 4)) * sst(.10, .25, V[:, 1]) + .03 * nz(V, 4, 2)); T.spot((-1.2, .2, .5), .5, (.12, .070, .070), .6, .6, (1.4, .15, .5)); return T
 @make
@@ -327,16 +315,21 @@ def v_altar_cyst():
     C.egg((.03, .665, .03), (.055, .05, .05), None, .02, -1); v, f = skinned(T, C, 'gum', 1150, meaty(3, .012, .004, 4.)); T.add(lump(.052, g, (.03, .625, .03), .1, 1), 'bile')
     for a in (.5, 1.6, 2.5, 3.7, 4.6, 5.6): d = V3(math.cos(a), 0, math.sin(a)); e = V3(math.cos(a + .35), 0, math.sin(a + .35)); vessel(T, v, f, [d * .5 + UP * .06, e * .42 + UP * .26, d * .34 + UP * .46, e * .14 + UP * .62], .015, 'bluevein', k=3, n=5)
     T.spot((.02, .62, .02), .13, (.30, .30, .10), .7, .3); T.spot((.22, .30, .30), .09, (.40, .36, .22), .6, .35); T.spot((-.22, .26, .28), .08, (.40, .36, .22), .6, .35); T.spot((0, .02, 0), .5, (.085, .058, .072), .6, .5); return T
-def old_shoe(T, at, yaw, tip=0., roll=0., k=1., tall=.10, stuff='boots', toe=1.):
-    """A shoe that has been walked in for longer than it was made for. 170 triangles."""
-    R = turn((tip, yaw, roll)); q = lambda P: np.array(P) @ R.T * k + np.array(at, float); n = len(T.P); T.add(tube(spline([(0, .045, -.085), (0, .045, -.03), (.004, .038, .06), (.010, .030, .14 * toe), (.012, .036, .185 * toe)], 1), np.array([.034, .044, .043, .046, .014]), 7, flat=.86), stuff); T.pipe([(0, .055, -.045), (0, .085, -.050), (.012 * tall / .1, .092 + tall * .5, -.050 - tall * .25), (-.010, .092 + tall * .85, -.040 - tall * .10)], [.044, .040, .048, .050], 7, stuff=stuff, deep=.06); T.add(tube([(0, .008, -.115), (0, .008, .02), (.008, .008, .12), (.012, .016, .18 * toe)], [.036, .034, .046, .026], 7, flat=.26), 'hide')
+def old_shoe(T, at, yaw, tip=0., roll=0., k=1., stuff='boots', sole='hide', seed=1, laced=True):
+    """A low shoe that has been walked in for longer than it was made for: an upper that is closed all round, a sole with a heel under it, the mouth of it dark, a tongue, laces. 230 triangles."""
+    R = turn((tip, yaw, roll)); g = np.random.default_rng(seed); q = lambda P: np.array(P, float) @ R.T * k + np.array(at, float); n = len(T.P); Z = [-.118, -.105, -.070, -.030, .015, .060, .105, .140, .158]; wid = [.020, .036, .041, .038, .040, .049, .051, .038, .014]; top = [.050, .070, .076, .074, .071, .060, .047, .038, .026]; V = []
+    for z, w, h in zip(Z, wid, top): c = .008 * (z > 0) * z / .15; V += [(c + w * x, .018 + (h - .018) * y, z) for x, y in ((-.92, 0), (-1.02, .34), (-.80, .74), (-.36, .98), (.36, 1.), (.80, .76), (1.02, .34), (.92, 0))]
+    m = len(Z); F = [t for j in range(m - 1) for i in range(8) for a, b in [(j * 8 + i, j * 8 + (i + 1) % 8)] for t in ((a, b, b + 8), (a, b + 8, a + 8))] + [t for c in (0, (m - 1) * 8) for t in [(c, c + i, c + i + 1) for i in range(1, 7)]]; V = np.array(V, float); V[:, 1] += (V[:, 1] > .04) * (.006 * np.sin(V[:, 2] * 60 + seed) + g.normal(0, .002, len(V))); T.add((V, np.array(F), None), stuff)
+    out = [(.0, -.126), (.030, -.118), (.043, -.080), (.036, -.025), (.046, .050), (.058, .100), (.044, .150), (.012, .172), (-.022, .160), (-.050, .105), (-.048, .050), (-.036, -.025), (-.043, -.080), (-.030, -.118)]; e = len(out); S_ = np.array([(x * 1.04, y - (.016 if z < -.02 and y == 0 else 0) + .016, z) for y in (0, .013) for x, z in out], float); T.add((S_, np.array([t for i in range(e) for a, b in [(i, (i + 1) % e)] for t in ((a, a + e, b + e), (a, b + e, b))] + [(0, i + 1, i) for i in range(1, e - 1)] + [(e, e + i, e + i + 1) for i in range(1, e - 1)]), None), sole)
+    A = np.linspace(0, TAU, 11); rim = [(math.sin(a) * .031, .079 - .010 * (math.cos(a) > .3), -.064 + math.cos(a) * .044) for a in A]; T.add(tube(rim, .0085, 5), stuff); T.add((np.array(rim[:-1] + [(0, .066, -.060)]), np.array([(i, (i + 1) % 10, 10) for i in range(10)]), None), 'pit')
+    if laced: T.add(tube([(0, .062, -.005), (.004, .090, -.020), (.010, .122, -.030)], [.026, .027, .018], 6, flat=.25), stuff); [T.add(tube([(-.020, .070 - .010 * i, .004 + .026 * i), (.0, .078 - .010 * i, .010 + .026 * i), (.020, .070 - .010 * i, .018 + .026 * i)], .0040, 4), 'twine') for i in range(3)]
     for p in T.P[n:]: p['V'] = q(p['V'])
 @make
 def v_altar_shoes():
     """They took them off at the door. It had promised that they would not need them any more."""
-    T = Thing('v_altar_shoes', 44, **{**ITEM, 'S': 1024, 'light': 1.28, 'sat': .75}); g = T.g; K = [((-.30, .0, .22), 20, 0, 0), ((-.16, .0, .30), 34, 0, 0), ((.18, .0, .28), -30, 0, 0), ((.36, .0, .10), 70, 0, 88), ((-.38, .0, -.10), 110, 0, 0), ((.0, .0, .02), 160, 0, 0), ((.18, .0, -.22), 205, 0, 0), ((-.12, .13, .06), 60, 12, 0), ((.13, .13, .05), -50, -8, 8), ((.02, .24, -.02), 10, 24, -6), ((.03, .12, -.17), 130, -10, 0)]
-    for i, (p, yaw, tip, roll) in enumerate(K): old_shoe(T, V3(*p) + UP * (.05 if roll > 60 else 0), yaw + g.normal(0, 6), tip, roll, 1.28 * g.uniform(.92, 1.05), [.03, .03, .10, .05, .02, .08, .03, .06, .03, .09, .02, .04][i], ['hide', 'pew', 'boots', 'hide', 'tanned'][i % 5])
-    T.add(tube(spline([(.40, .02, .34), (.10, .05, .40), (-.18, .025, .44), (-.36, .02, .36)], 3), .009, 5), 'twine'); T.spot((0, .0, 0), .55, (.075, .055, .055), .6, .8); return T
+    T = Thing('v_altar_shoes', 44, **{**ITEM, 'S': 1024, 'light': 1.10}); g = T.g; C = Clay(.02); C.egg((.02, .02, .0), (.30, .13, .26), None, .06); C.egg((.10, .10, -.06), (.16, .13, .15), None, .06); skinned(T, C, 'hide', 160, lambda V, N: .012 * nz(V, 8, 3))
+    for i, (x, y, z, yaw, tip, roll) in enumerate(((-.34, 0, .20, 22, 0, 0), (-.20, 0, .27, 37, 0, 0), (.16, .0, .30, -26, 0, 4), (.38, .035, .10, 72, 0, 84), (-.40, .0, -.08, 112, 0, 0), (.24, .0, -.30, 205, 0, 0), (-.12, .10, .12, 58, 16, 6), (.12, .13, .10, -48, 10, -10), (.02, .24, -.06, 14, 22, -6), (-.13, .09, -.18, 140, -14, 8), (.27, .10, -.10, 100, -8, -16))): old_shoe(T, V3(x, y, z), yaw + g.normal(0, 5), tip, roll, 1.30 * g.uniform(.90, 1.04), ('boots', 'hide', 'dun', 'boots', 'weeds')[i % 5], ('pew', 'hide')[i % 2], i, i % 3 != 2)
+    T.add(tube(spline([(.40, .02, .34), (.10, .02, .42), (-.18, .02, .46), (-.36, .02, .38)], 3), .008, 5), 'twine'); T.spot((0, .0, 0), .55, (.075, .055, .055), .6, .8); return T
 @make
 def v_altar_casket():
     """A finger of somebody holy. It is knocking."""
@@ -355,7 +348,9 @@ def v_altar_ampoules():
     T = Thing('v_altar_ampoules', 46, **{**ITEM, 'S': 1024, 'light': 1.1, 'sat': .85, 'blood': .04, 'keeps': (.6, .3)}); g = T.g; [T.add(m, 'pew') for m in (box((-.28, .03, -.14), (.28, .075, .14)), box((-.28, .19, -.125), (.28, .215, .125)))]
     for x in (-.29, .29): T.beam((x, .0, -.12), (x, .34, -.10), .045, .035, 'pew'); T.beam((x, .0, .12), (x, .34, .10), .045, .035, 'pew'); T.beam((x, .335, -.13), (x, .335, .13), .045, .035, 'pew')
     for i, (x, z, r_, h, st) in enumerate(((-.19, .05, .062, .36, 'phial'), (-.03, -.04, .070, .42, 'lead'), (.13, .05, .058, .33, 'phial'), (.21, -.06, .050, .40, 'bile'), (-.13, -.07, .048, .38, 'phial'))):
-        T.add(lathe([(.0, .0), (r_ * .8, .0), (r_, .05), (r_ * 1.02, .10), (r_ * .7, h * .45), (r_ * .34, h * .56), (r_ * .32, h * .84), (r_ * .5, h * .88), (r_ * .5, h * .93), (.0, h * .94)], 9), st, (x, .076, z), (g.normal(0, 3), 0, g.normal(0, 3))); T.add(tube([(x, .076 + h * .90, z), (x, .076 + h * 1.0, z)], [r_ * .40, r_ * .46], 6), 'taper'); T.add(tube([(x + r_ * .4, .076 + h * .92, z), (x + r_ * .6, .076 + h * .8, z + .01), (x + r_ * .5, .076 + h * .70, z + .015)], [.010, .009, .004], 4), 'taper')
+        T.add(lathe([(.0, .0), (r_ * .8, .0), (r_, .012), (r_ * 1.04, .06), (r_ * 1.02, h * .34), (r_ * .80, h * .47), (r_ * .36, h * .57), (r_ * .32, h * .84), (r_ * .5, h * .88), (r_ * .5, h * .92), (.0, h * .93)], 11), st, (x, .076, z), (g.normal(0, 3), 0, g.normal(0, 3))); C = Clay(.0062); C.cap((x, .076 + h * .80, z), (x, .076 + h * .97, z), r_ * .46, r_ * .40, .008)
+        for a_, l in ((g.uniform(0, 2), .46), (g.uniform(2, 4), .30), (g.uniform(4, 6), .60)): d = V3(math.cos(a_), 0, math.sin(a_)); C.path([V3(x, .076 + h * .86, z) + d * r_ * .44, V3(x, .076 + h * (.86 - l * .5), z) + d * r_ * (.42 if l < .5 else .72), V3(x, .076 + h * (.86 - l), z) + d * r_ * (.55 if l < .5 else 1.02)], [r_ * .15, r_ * .11, r_ * .15], .008, n=2)
+        skinned(T, C, 'waxwork', 130)
     T.add(lathe([(.0, .0), (.045, .0), (.058, .05), (.058, .09), (.038, .17), (.019, .21), (.018, .28), (.0, .28)], 9), 'phial', (.05, .050, .25), (90, 48, 0)); T.add(lathe([(.0, .0), (.12, .003), (.16, .0)], 11), 'bile', (.19, .006, .32), (0, 0, 0)); T.spot((.2, .0, .30), .10, (.22, .22, .06), .6, .2); return T
 @make
 def v_altar_bonebox():
@@ -366,6 +361,6 @@ def v_altar_bonebox():
     block(T, (.03, h + .085, -.05), (w + .06, .075, d + .05), (-9, 7, 3), 'jarclay', .022, .006)
     long = lambda a, b, r_: (T.add(tube(spline([a, (np.array(a) + b) / 2 + V3(0, .015, 0), b], 3), np.array([1.5, 1.2, .9, .85, .9, 1.25, 1.6]) * r_, 6), 'oldbone'), [T.add(lump(r_ * 1.35, g, np.array(p) + o, .1, 1), 'oldbone') for p in (a, b) for o in ((r_ * .8, 0, 0), (-r_ * .8, 0, .01))])
     long((-.30, h - .04, .10), (-.46, h + .20, .30), .020); long((-.02, h - .03, .12), (.10, h + .06, .36), .019); long((.24, h - .05, .08), (.44, h + .14, .28), .017); long((.10, .02, .34), (-.30, .02, .40), .020)
-    c = V3(-.14, h + .035, .20); T.add(lump(.088, g, c, .08, 2, 3.), 'oldbone'); [T.add(lump(.024, g, c + V3(q * .032, .006, .070), .1, 1), 'maw') for q in (-1, 1)]; T.add(lump(.014, g, c + V3(0, -.026, .080), .1, 1), 'maw'); [T.add(tube([c + V3(q, -.062, .070), c + V3(q, -.082, .072)], [.008, .006], 4), 'molar') for q in (-.03, -.012, .008, .027)]
+    c = V3(-.14, h + .050, .18); skull(T, c, .118, (-8, -14, 9), stuff='oldbone', tris=520); skull(T, (.17, h + .015, .10), .110, (24, 40, -20), jaw=False, stuff='oldbone', tris=300)
     for a in (-.5, .1, .7): T.add(tube(spline([c + V3(.38 + a * .06, -.02, -.05), c + V3(.42 + a * .10, .03, .08), c + V3(.40 + a * .18, -.06, .17)], 2), [.014, .014, .013, .012, .008], 5), 'oldbone')          # and the fingers of somebody under the lid
     [T.spot((-.3, y, 0), .42, (.10, .088, .076), k, .8, (.3, y, 0)) for y, k in ((-.1, .8), (.0, .4))]; return T

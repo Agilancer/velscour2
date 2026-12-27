@@ -221,26 +221,14 @@ def v_altar_pew():
     for x in (-.84, -.30, .30, .84): T.spot((x, .06, .38), .11, (.24, .10, .085), .75, .6); T.spot((x, .04, -.36), .12, (.115, .075, .080), .75, .8); T.spot((x, .46, .08), .13, (.16, .10, .12), .7, .6)
     for s in (-1, 1): vessel(T, v, f, [(s * .84 + .05, .45, .15), (s * .84 + .06, .30, .24), (s * .84 + .02, .16, .36)], .012, k=3, n=5); vessel(T, v, f, [(s * .30 - .03, .45, .18), (s * .30 - .04, .30, .26), (s * .30, .18, .36)], .012, k=3, n=5)
     taper(T, (-.62, .55, .18), .032, .16, drip=2); taper(T, (-.52, .55, .22), .030, .09, drip=1); T.spot((-.58, .55, .2), .10, (.45, .38, .26), .8, .6); return T
-def hide(T, x0, y0, z0, h=1.55, w=.52, seed=1, stuff='tanned', face_=True, buttons=True, tilt=0., arms=(1., .8)):
-    """Somebody's whole skin, taken off in one piece and hung up by the hands: shoulders, sleeves of it, a face with nobody behind it, and the buttons it was closed with. y0: the height of its shoulders."""
-    g = np.random.default_rng(seed); nu, nv = 10, 15; prof = [(0, .13), (.02, .24), (.06, .36), (.11, .43), (.20, .46), (.40, .36), (.52, .42), (.60, .46), (.62, .30), (.80, .22), (1., .14)]; V, U = [], []
-    for j in range(nv + 1):
-        t = j / nv; hw = w * np.interp(t, [a for a, _ in prof], [b for _, b in prof])
-        for i in range(nu + 1): u = i / nu * 2 - 1; split = .10 * w * sst(.60, .72, t) * (1 if u > 0 else -1) * (abs(u) < .999 or 1); x = u * hw * (1 if t < .62 else .92) + (split if abs(u) > .05 else 0); V.append((x0 + x + .02 * math.sin(t * 5 + seed), y0 - h * t * (1 - .05 * abs(u)) - (.10 * h * (1 - abs(u) * 2) * sst(.9, 1, t) if abs(u) < .5 else 0), z0 + .060 * math.sin(u * 7 + seed + t * 2.4) * (.25 + t) + .035 * math.sin(u * 15 - t * 3 + seed) * sst(.1, .5, t) + .08 * t * math.sin(t * 6 + seed))); U.append((x, h * t))
-    F = grid(None, nu, nv); n = nu * nv; keep = [k for k in range(len(F)) if not ((k % n) % nu in (nu // 2 - 1, nu // 2) and (k % n) // nu >= int(nv * .66))]; T.add((np.vstack([np.array(V), np.array(V) - [0, 0, .014]]), np.vstack([F[keep], F[keep][:, ::-1] + len(V)]), np.array(U + U)), stuff); ask = on(np.array(V), F)
-    for s, a in zip((-1, 1), arms): p = (x0 + s * w * .43, y0 - .08, z0); e = (x0 + s * w * .72, y0 + .10 * a, z0 + .03); k = (x0 + s * w * .86, y0 + .34 * a, z0); q = tube(spline([p, e, k], 3), [.075, .072, .060, .050, .046, .040, .045][:7], 8, flat=.28); T.add(q, stuff); [T.add(tube([k, (k[0] + (i - 1.5) * .022, k[1] + .09, k[2]), (k[0] + (i - 1.5) * .034, k[1] + .15 - .01 * abs(i - 1.5), k[2] + .012)], [.016, .013, .006], 5, flat=.45), stuff) for i in range(4)]
-    if face_:
-        c = np.array([x0 + .02 * math.sin(seed), y0 + .055, z0 + .045]); C = Clay(.012); C.egg(c + [0, .055, 0], (.098, .135, .040), None, .03); C.cap(c - [0, .06, .01], c - [0, .20, .03], .062, .10, .05, flat=((0, 0, 1), .4)); C.egg(c + [0, .045, .040], (.018, .040, .022), None, .02); [C.egg(c + [s * .038, .078, .03], (.024, .017, .06), None, .008, -1) for s in (-1, 1)]; C.egg(c + [.004, -.022, .03], (.034, .022 + .008 * (seed % 3), .06), None, .008, -1); skinned(T, C, stuff, 300, lambda V, N: .006 * nz(V * [1, 2.2, 1], 9, seed)); [T.spot(c + q, r, (.030, .020, .022), .9, .8) for q, r in (([.038, .078, .01], .030), ([-.038, .078, .01], .030), ([.004, -.022, .0], .038))]
-    if buttons: [T.add(put(lump((.016, .016, .008), g, (0, 0, 0), .1, 1), ask((x0 + .03, y0 - .16 - .115 * i, z0 + .1))[0] + [0, 0, .006]), 'oldbone') for i in range(6)]
-    T.spot((x0, y0 - h * .97, z0), .20, (.17, .085, .080), .75, .6, (x0 + .15, y0 - h, z0)); T.spot((x0 - w * .3, y0 - h * .35, z0), .16, (.20, .155, .115), .6, .7); return ask
 @make
 def v_altar_rack():
     """Here one takes off one's coat, and then the rest. Everything has been folded once, and buttoned."""
     T = Thing('v_altar_rack', 113, **{**PROP, 'out': 1024}); g = T.g
     for s in (-1, 1): T.beam((s * 1.04, .0, -.34), (s * .98, 2.36, .0), .10, .09, 'pew', split=.8); T.beam((s * 1.06, .0, .40), (s * 1.0, 1.60, .02), .085, .075, 'pew', split=.8); T.beam((s * 1.055, .10, -.40), (s * 1.055, .10, .46), .09, .08, 'pew')
     T.beam((-1.16, 2.26, .0), (1.16, 2.30, .0), .10, .10, 'pew', bow=.012, split=.7); T.beam((-1.05, .46, -.22), (1.05, .44, -.22), .07, .06, 'pew')
-    for i, (x, z, y, h, w, st) in enumerate(((-.66, .10, 1.84, 1.52, .60, 'tanned'), (.04, .15, 1.80, 1.46, .64, 'pale'), (.70, .09, 1.86, 1.62, .56, 'tanned'))): hide(T, x, y, z, h, w, 5 + i * 4, st, arms=((1., .92), (.95, 1.), (.9, 1.))[i])
-    for i in range(6): x = -.66 + .70 * (i // 2) + (.52 if i % 2 else -.52) * (.60, .64, .56)[i // 2] * 1.66 * .5; T.add(tube([(x, 2.33, .05), (x, 2.33, .09), (x, 2.22, .13), (x, 2.17, .10), (x, 2.20, .06)], [.012, .012, .013, .011, .004], 5), 'iron')
+    pelt(T, -.62, 2.18, .10, 1.92, .60, 5, 'pallid', arms=(.92, .84)); pelt(T, .06, 2.34, .0, 1.86, .66, 9, 'tanned', fold=.46, arms=(.80, .95)); pelt(T, .70, 2.16, .11, 1.62, .56, 14, 'pale', arms=(.86, 1.02))          # two by the scruff, one over the rail like a towel
+    for x, z in ((-.62, .10), (.70, .11)): T.add(tube([(x, 2.33, .05), (x, 2.33, .09), (x, 2.22, z + .06), (x, 2.13, z + .02), (x, 2.17, z - .03)], [.014, .014, .015, .013, .005], 5), 'iron')
     C = Clay(.018); C.path([(-1.04, .05, -.34), (-1.03, .5, -.28), (-1.0, .95, -.20)], [.16, .09, .03], .05); mound(C, (.24, .16, .24), (-1.05, .02, -.30), g, 5, .06); skinned(T, C, 'gum', 420, meaty(43, .014, .006, 3.)); C = Clay(.018); mound(C, (.22, .13, .24), (1.06, .02, .40), g, 5, .06); C.path([(1.06, .05, .40), (1.03, .5, .28)], [.12, .04], .05); skinned(T, C, 'gum', 330, meaty(44, .014, .006, 3.))
     for i, x in enumerate((-.3, .4)): T.add(lathe([(.001, .0), (.17, .0), (.21, .03), (.24, .17), (.225, .175), (.19, .06), (.001, .05)], 12), 'iron', (x, .0, .16 + .06 * i)); T.add(lathe([(.001, .125), (.10, .122), (.21, .118)], 12), 'shed', (x, .0, .16 + .06 * i))                # and what ran out is not wasted
     for x in (-.86, -.50, .50): T.add(put(tube([(x, .47, -.18), (x + .05, .30, -.10), (x + .02, .14, -.08)], [.030, .055, .040], 7, flat=.5), (0, 0, 0)), 'russet' if x > 0 else 'dun')
@@ -360,15 +348,31 @@ def v_altar_arm():
     v, f = skinned(T, C, 'pallor', 1080, meaty(71, .008, .004, 4.), keep=lambda V: np.clip((V[:, 2] - .15) * 2, 0, .5)); T.spot((0, .0, -.3), .34, (.20, .085, .095), .8, .4, (0, .5, -.4)); T.spot(h + V3(0, -.18, .34), .10, (.24, .03, .03), .7, .4); [T.spot(p, .05, (.24, .09, .08), .6, .5) for p in ((.26, .70, -.20), (-.27, 1.08, -.22), (.22, 1.52, -.12))]; return T
 @make
 def v_altar_swell():
-    """The floor takes a breath before it does this. Who listens has time to step aside."""
-    T = Thing('v_altar_swell', 122, **{**PROP, 'keeps': (.55, .30)}); g = T.g; rs = np.array([0, .30, .62, .88, 1.08, 1.22, 1.32]); ys = np.array([.70, .67, .53, .34, .15, .04, -.02]); n = 18; V = [(0, .70, 0)]
-    for r, y in zip(rs[1:], ys[1:]): V += [(math.sin(a) * r * (1 + .04 * math.sin(a * 5 + r * 3)), y + (.022 * math.sin(a * 3 + r * 7) + .018 * math.cos(a * 7)) * (y > .1), math.cos(a) * r * (1 + .04 * math.sin(a * 5 + r * 3))) for a in np.linspace(0, TAU, n + 1)[:-1]]
-    F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [t for j in range(5) for i in range(n) for a, b in [(1 + j * n + i, 1 + j * n + (i + 1) % n)] for t in ((a, a + n, b + n), (a, b + n, b))]; V, F = np.array(V, float), np.array(F); T.add((V, F, None), 'blister')
-    hi = lambda r_: float(np.interp(r_, rs, ys))
-    for i in range(9):
-        a = i * TAU / 9 + g.normal(0, .12); Q = [(math.sin(a + t) * r_, hi(r_), math.cos(a + t) * r_) for r_, t in ((.20, 0), (.50, .16), (.82, -.04), (1.14, .12))]; [T.spot(p, .045, (.13, .045, .065), .8, .35, q) for p, q in zip(Q, Q[1:])]
-        if i % 3 == 0: vessel(T, V, F, Q, .030, 'bluevein', k=2, n=4, sink=.30)
-    T.spot((0, .70, 0), .44, (.30, .135, .115), .62, .22); T.spot((0, .74, 0), .15, (.40, .30, .20), .7, .2); return T
+    """The floor takes a breath before it does this. Who listens has time to step aside. Drawn at full height (.62): asleep only.js lets it down to half of that."""
+    T = Thing('v_altar_swell', 122, **{**PROP, 'keeps': (.60, .34)}); g = T.g; rs = np.array([0, .26, .52, .76, .95, 1.08, 1.17, 1.25, 1.36]); ys = np.array([.62, .605, .545, .43, .29, .165, .085, .055, -.03]); n = 24; hi = lambda r_: float(np.interp(r_, rs, ys)); V = [(0, .62, 0)]
+    for j, (r, y) in enumerate(zip(rs[1:], ys[1:])):
+        foot_ = max(0, j - 3) / 4
+        for a in np.linspace(0, TAU, n + 1)[:-1]: w = 1 + .035 * math.sin(a * 3 + 1) + .022 * math.sin(a * 5 + 2) + foot_ * .055 * math.sin(a * 12); V.append((math.sin(a) * r * w, y + .012 * math.sin(a * 2 + r * 5) + foot_ * .030 * math.cos(a * 12) * (j < 7), math.cos(a) * r * w))                 # taut above, gathered like a cloth at its foot
+    F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)] + [t for j in range(len(rs) - 2) for i in range(n) for a, b in [(1 + j * n + i, 1 + j * n + (i + 1) % n)] for t in ((a, a + n, b + n), (a, b + n, b))]; V, F = np.array(V, float), np.array(F); T.add((V, F, None), 'blister')
+    for a0, l, w in ((.3, 1.0, .034), (1.75, .62, .026), (2.6, .92, .032), (4.05, .48, .022), (5.1, .80, .028)):                                          # five of them, no two as long, and each forks
+        R_ = np.linspace(1.20, 1.20 - l, 6); Q = [(math.sin(a0 + .16 * math.sin(i * 1.7 + a0)) * r, hi(r), math.cos(a0 + .16 * math.sin(i * 1.7 + a0)) * r) for i, r in enumerate(R_)]; vessel(T, V, F, Q, w, 'bluevein', k=3, n=5, sink=.40, taper=.35)
+        for i, d in ((2, .34), (3, -.38)): r0 = R_[i]; q0 = a0 + .16 * math.sin(i * 1.7 + a0); vessel(T, V, F, [(math.sin(q0 + d * t) * (r0 - l * .34 * t), hi(r0 - l * .34 * t), math.cos(q0 + d * t) * (r0 - l * .34 * t)) for t in (0, .5, 1.)], w * .55, 'bluevein', k=2, n=4, sink=.40, taper=.3)
+    T.spot((0, .62, 0), .52, (.330, .245, .255), .55, .24); T.spot((.1, .60, .05), .22, (.40, .32, .30), .45, .20); T.spot((0, -.02, 0), 1.50, (.085, .055, .075), 0, .5); return T
+def lip(name, seed, wild):
+    """Where the lining of the throat comes up through the floor: a raised edge, folds that run from it to the middle of the room (+z), toes of it in the joints outside, and two flags it has lifted. Laid in a ring, so its two ends are alike."""
+    T = Thing(name, seed, **{**PROP, 'S': 1024, 'out': 512, 'keeps': (.45, .20), 'blood': .03}); g = T.g; C = Clay(.026); L = 1.34; X = np.linspace(-L, L, 9); bow = lambda x: -.028 * x * x
+    C.path([(x, .012 + .022 * math.sin(x * 4.2 + wild) * (abs(x) < 1.1), bow(x) + .05 * math.sin(x * 2.9 + wild) * (abs(x) < 1.1)) for x in X], .105, .05, n=2)
+    for i, x in enumerate(np.linspace(-1.08, 1.08, 6)):
+        l = g.uniform(.75, 1.45); k = .080 * g.uniform(.8, 1.25); C.path([(x, .02, bow(x) - .02), (x + g.normal(0, .05), .030, .30 * l), (x * .9 + g.normal(0, .09), .012, .66 * l), (x * .8 + g.normal(0, .10), -.03, l)], [k * 1.05, k, k * .74, k * .30], .055, n=3)
+    for i in range(4): x = -1.0 + .66 * i + g.normal(0, .08); C.path([(x, .02, bow(x) - .02), (x + g.normal(0, .08), .012, -.18), (x + g.normal(0, .14), -.02, -.40 - g.uniform(0, .18))], [.075, .048, .018], .05, n=2)
+    v, f = skinned(T, C, 'gum', 900, lambda V, N: .007 * nz(V * [1.6, 1, .7], 5, seed) + .003 * nz(V, 17, seed + 1))
+    for i in range(3): x = (-.8, .1, .85)[i] + g.normal(0, .06); vessel(T, v, f, [(x, .2, .05), (x + .10, .2, .34), (x - .04, .2, .62)], .020, 'bluevein', k=3, n=5)
+    for x, z, yaw, tip, roll, w, d in ((-.62, -.26, 9, -13, 5, .62, .46), (.58, -.30, -14, -8, -9, .54, .50)) if not wild else ((.12, -.30, 6, -16, 3, .70, .50), (.98, .34, 40, 14, -12, .34, .30)): block(T, (x, .012, z), (w, .12, d), (tip, yaw, roll), 'ashlar', .022, .008)
+    T.spot((0, -.05, 0), .40, (.10, .064, .088), .35, .4, (0, -.05, .5)); return T
+@make
+def v_altar_lip(): return lip('v_altar_lip', 125, 0)
+@make
+def v_altar_lip_b(): return lip('v_altar_lip_b', 126, 2.1)
 @make
 def v_altar_fang():
     """A tooth where there was a flagstone."""

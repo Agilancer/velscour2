@@ -19,7 +19,8 @@ export const who = {
   bone_lamplighter: [G(1.15, 9, { bob: .7, sway: .6, stride: 1.75 }), go('magic/idle2', 'plain/walking', 'plain/running', { rest: .55, add: { spine: [6, 0, 0], chest: [12, 0, 0], neck: [4, 0, -5], head: [-10, 0, -6] }, keep: { right: [.97, .97, .95] } }), {}],
 };
 export const die = {};
-export const is = { rope_climber: { w: 0, feel: 'lithe', steel: 0 }, knot_woman: { w: 1, feel: 'calm' }, bone_lamplighter: { w: 1, feel: 'lax', steel: 1 } };
+const loin = (b, len) => ({ bones: [1, 2, 3].map((i) => 'hng' + b + i), stiff: 8, grav: 15, drag: 6, len, wind: .2 });
+export const is = { rope_climber: { w: 0, feel: 'lithe', steel: 0, hangs: [loin('J', .18), loin('K', .21)] }, knot_woman: { w: 1, feel: 'calm' }, bone_lamplighter: { w: 1, feel: 'lax', steel: 1 } };
 export const falls = { rope_climber: 'B3 B4,F3 F,S2 S', knot_woman: 'B2 B,F4 F2,S S3', bone_lamplighter: 'B4 B2,F2 F5,S3 S2' };
 export const beasts = {};
 

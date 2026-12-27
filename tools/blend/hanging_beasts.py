@@ -117,7 +117,7 @@ def coffin_crab():
     for k in range(9): T.spot(V3(g.uniform(-.9, .9), Y + g.uniform(-.02, .12), g.choice([-.32, .32])), g.uniform(.10, .22), (.050, .038, .030), .75, .95)
     for k in range(6): x = g.uniform(-.8, .8); T.spot(V3(x, Y + HH * .95, .36), .055, (.14, .020, .016), .85, .3, V3(x + g.uniform(-.03, .03), Y + g.uniform(0, .2), .37))
     for k in range(5): T.spot(V3(g.uniform(-.8, .8), Y + HH + .09, g.uniform(-.25, .25)), g.uniform(.16, .3), (.085, .080, .055), .30, .9)
-    [T.spot(V3(x, .03, z), .20, (.085, .060, .055), .42, .8) for *_, x, z, th, _, _, _ in [(0, A[3] + math.sin(math.radians(A[5])) * .55, A[4] + math.cos(math.radians(A[5])) * .55, A[5], 0, 0, 0) for A in ARMS]]
+    [T.spot(V3(x, .03, z), .20, (.120, .085, .080), .26, .8) for *_, x, z, th, _, _, _ in [(0, A[3] + math.sin(math.radians(A[5])) * .55, A[4] + math.cos(math.radians(A[5])) * .55, A[5], 0, 0, 0) for A in ARMS]]
     T.spot(eye(0, .0, .05), .13, (.150, .110, .115), .80, .5); [T.spot(eye(s * .03, .0, .070), .036, (.075, .028, .045), .85, .4) for s in (-1, 1)]; [T.spot(eye(s * .031, .001, .080), .016, (.40, .34, .24), 1, .16) for s in (-1, 1)]; [T.spot(eye(s * .030, -.001, .086), .0055, (.01, .01, .01), 1, .2) for s in (-1, 1)]; T.spot(eye(0, -.09, .08), .05, (.13, .02, .02), .8, .35)
     T.at = {b: at[b] for b in kin}; T.kin, T.rig = kin, 'crab'; return T
 

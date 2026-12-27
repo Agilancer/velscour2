@@ -17,15 +17,16 @@ export const foes = {
 const go = (idle, walk, run, o = {}) => ({ idle, walk: { f: walk }, run: { f: run }, ...o }), G = (walk, runAt, o = {}) => ({ walk, runAt, stride: 1.5, runStride: 2.6, armSwing: .3, lean: 6, runLean: 14, lift: .12, runLift: .28, weave: .04, ...o });
 export const who = {
   counterweight: [G(1.15, 9, { crouch: .03, bob: 1.5, sway: 1.9, stride: 1.25, weave: .06 }), go('great/idle2', 'plain/walking', 'plain/running', { rest: .5, over: { walk: 'dead/walk', w: .4 }, add: { hips: [4, 0, 0], spine: [6, 0, 0], chest: [8, 0, 0], neck: [6, 0, 0], head: [-10, 0, 0] }, keep: { left: [.80, .80, .8], right: [.80, .80, .8] } }), {}],
-  ripened: [G(1.0, 9, { bob: .8, sway: 1.5, stride: 1.05, weave: .12, limp: .06, twitch: .4 }), go('dead/idle', 'dead/walk', 'dead/run', { rest: .8, add: { hips: [-8, 0, 0], spine: [-6, 0, 0], chest: [-4, 0, 4], neck: [4, 0, 6], head: [2, 0, 10] } }), {}],
+  ripened: [G(1.0, 9, { bob: .8, sway: 1.5, stride: 1.05, weave: .12, limp: .06, twitch: .4 }), go('dead/idle', 'axe/unarmed-walk-forward', 'dead/run', { rest: .8, over: { walk: 'dead/walk', w: .7 }, add: { hips: [-8, 0, 0], spine: [-6, 0, 0], chest: [-4, 0, 4], neck: [4, 0, 6], head: [2, 0, 10] }, keep: { left: [.92, .92, .9], right: [.45, .60, .8] } }), {}],
   coffin_sexton: [G(1.35, 9, { crouch: .02, bob: .8, sway: .7, stride: 1.75, weave: .02 }), go('great/idle', 'plain/walking', 'great/run', { rest: .45, over: { walk: 'dead/walk', w: .25 }, add: { spine: [4, 0, 0], chest: [6, 0, 0], neck: [2, 0, 4], head: [-4, 0, 6] }, keep: { left: [.94, .94, .9], right: [.95, .95, .92] } }), {}, 1],
 };
 export const die = { coffin_sexton: ['magic/react-death-forward', .05, 2.35, 1.5] };
 const loose = (b, o = {}) => ({ bones: [1, 2, 3].map((i) => 'hng' + b + i), stiff: .5, grav: 15, drag: 1.6, len: .4, wind: .2, ...o });
+const loin = (b, len) => loose(b, { len, stiff: 11, drag: 7, wind: .15 });
 export const is = {
-  counterweight: { w: 2, feel: 'fat', hangs: [loose('L', { len: .55, drag: 1.3 }), loose('R', { len: .55, drag: 1.3 }), loose('B', { len: .30, drag: 2.4 })] },
-  ripened: { w: 0, feel: 'fat', hangs: [loose('L', { len: .22, drag: 6, grav: 9 })] },
-  coffin_sexton: { w: 2, feel: 'heavy', steel: 1, hangs: [loose('L', { len: .9, drag: 1.5 }), loose('C', { len: .3, drag: 2.2, grav: 12 })] },
+  counterweight: { w: 2, feel: 'fat', hangs: [loose('L', { len: .55, drag: 1.3, low: .17 }), loose('R', { len: .55, drag: 1.3, low: .17 }), loose('B', { len: .30, drag: 5, grav: 24, stiff: 1.5 }), loin('J', .30), loin('K', .33)] },
+  ripened: { w: 0, feel: 'fat', hangs: [loose('L', { len: .22, drag: 6, grav: 9 }), loin('J', .22), loin('K', .27)] },
+  coffin_sexton: { w: 2, feel: 'heavy', steel: 1, hangs: [loose('L', { len: .9, drag: 1.5, low: .22 }), loose('C', { len: .3, drag: 2.2, grav: 12 })] },
 };
 export const falls = { counterweight: 'B B3,F5 F4,S2', ripened: 'B2 B4,F F4,S3 S', coffin_sexton: 'B B3,F3,S2' };
 export const beasts = {};

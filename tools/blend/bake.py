@@ -162,7 +162,7 @@ def creature(name, d, r):
     for i in range(int(d['n'])):
         m = ps == i; b = str(d['bone'][i])
         if not m.any(): continue
-        if f'W{i}' in d: from scipy.spatial import cKDTree; W[m] = d[f'W{i}'][cKDTree(d[f'V{i}']).query(V[m])[1]]          # weights of its own, one column for each bone
+        if f'W{i}' in d: from scipy.spatial import cKDTree; q = d[f'W{i}']; names = [str(x) for x in d[f'N{i}']] if f'N{i}' in d else bn if q.shape[1] == len(bn) else list(I.TREE); W[np.ix_(np.where(m)[0], [bn.index(x) for x in names])] = q[cKDTree(d[f'V{i}']).query(V[m])[1]]          # weights of its own, one column for each bone; what a man wears (wear.py) knows only the bones of a man
         elif b in ('', '*'): D = np.column_stack([I.seg(V[m], at[q], tips.get(q, at[kid[q]] if kid[q] else at[q] + [0, .01, 0]))[0] for q in bn]); w = 1 / (D / s + .012) ** 5; w[w < w.max(1, keepdims=True) * .06] = 0; W[m] = w / w.sum(1, keepdims=True)
         elif '>' in b: a, e = b.split('>'); k = I.sst(.15, .85, np.clip((V[m] - at[a]) @ (at[e] - at[a]) / ((at[e] - at[a]) @ (at[e] - at[a])), 0, 1)); W[m, bn.index(a)] = 1 - k; W[m, bn.index(e)] = k
         else: W[m, bn.index(b)] = 1

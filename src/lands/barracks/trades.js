@@ -27,7 +27,7 @@ export const TRADES = {
     field_surgeon: [G(1.0, 3.2, { bob: .7, weave: 0, twist: .3 }), go('magic/idle3', 'plain/walkingb', 'plain/running', { rest: .35, add: { spine: [2, 0, 0], chest: [5, 0, 0], neck: [16, 0, 0], head: [-18, 0, 0] }, keep: { hips: .6, spine: .6, chest: .6, right: [.92, .90, .82], left: [.92, .90, .80] } }), { atk: 'nock+jab@.42' }],
   },
   die: {},
-  is: { welded_bullies: { w: 2, feel: 'heavy', steel: 1, hangs: [{ bones: ['bch1', 'bch2', 'bch3'], stiff: .5, grav: 15, drag: 1.3, wind: .1, tip: [0, -.22, 0] }, ...['L', 'R'].map((q) => ({ bones: ['bthigh' + q, 'bshin' + q], stiff: 9, grav: 7, drag: 3.4, wind: .1, tip: [0, -.5, .04] }))] }, field_surgeon: { w: 0, feel: 'calm', steel: 1, flat: .30 } },
+  is: { welded_bullies: { w: 2, feel: 'heavy', steel: 1, flat: .66, hangs: [{ bones: ['bch1', 'bch2', 'bch3'], stiff: .5, grav: 15, drag: 1.3, wind: .1, tip: [0, -.22, 0] }, ...['L', 'R'].map((q) => ({ bones: ['bthigh' + q, 'bshin' + q], stiff: 9, grav: 7, drag: 3.4, wind: .1, tip: [0, -.5, .04] }))] }, field_surgeon: { w: 0, feel: 'calm', steel: 1, flat: .30 } },
   falls: { welded_bullies: 'B B4,F2 F,S2', field_surgeon: 'B4,F5 F3,S' },
   aim: {},
   own: {

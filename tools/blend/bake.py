@@ -29,6 +29,8 @@ STUFF.update(flank=(OWN + 'flank_c.webp', 2.8, one, .52, 0), gum=(OWN + 'gum_c.w
 # its pilgrims and its clergy (altarfolk.py): undyed wool, a blue-green and a rust that have faded, church linen
 STUFF.update(wool=(P2 + 'wool_blanket_c.webp', 1., (1.95, 1.84, 1.56), .95, 0), lip=(OWN + 'gum_c.webp', .9, (.98, .98, .74), .42, 0), palate=(OWN + 'gum_c.webp', 1.1, (.78, .52, .50), .34, 0), verdigris=(P2 + 'wool_blanket_c.webp', .9, (.92, 1.22, 1.14), .95, 0), sable=(P2 + 'wool_blanket_c.webp', .9, (.42, .49, .58), .95, 0), ochre=(OWN + 'skin_c.webp', .85, (.74, .80, .72), .70, 0), pallid=(OWN + 'skin_c.webp', .85, (1.22, 1.32, 1.18), .66, 0), fontstone=(P2 + 'bone_plaster_c.webp', 1.5, (.66, .74, .66), .86, 0), russet=(P2 + 'wool_blanket_c.webp', .9, (.98, .56, .36), .95, 0), linen=(P2 + 'hessian_c.webp', .30, (1.42, 1.36, 1.18), .93, 0)); CLOTH.update(wool=1.1, verdigris=1.1, sable=1.1, russet=1.1, linen=.8)
 STUFF.update(ashlar=(P2 + 'bone_plaster_c.webp', 1.5, (.385, .470, .440), .90, 0), capstone=(P2 + 'bone_plaster_c.webp', 1.9, (.350, .435, .405), .90, 0), bluevein=((.215, .160, .235), 1, one, .40, 0), pale=(OWN + 'skin_c.webp', .85, (.92, .86, .76), .72, 0), sinew=((.360, .300, .265), 1, one, .48, 0), waxwork=((.560, .470, .325), 1, one, .50, 0), jarclay=(P2 + 'bone_plaster_c.webp', 1.1, (.52, .475, .400), .85, 0), lead=((.170, .180, .190), 1, one, .55, .60), phial=((.150, .185, .130), 1, one, .16, 0))
+# its lord (altarlord.py)
+STUFF.update(coldfire=((.34, .62, 1.), 1, one, .20, 0), heartmeat=(OWN + 'gum_c.webp', 1.1, (.92, .42, .42), .30, 0))
 _pic = {}
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
@@ -151,7 +153,7 @@ def body(name, d, r):
 
 def creature(name, d, r):
     """A body that is not a man's: its bones, whose child each is and where the last ones end are in the file (atelier.Thing: at, kin, rig, tips). A part hangs on one bone, on two ('a>b'), or, with '*', on those it lies by."""
-    S = 1024; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
+    S = r.get('sheet', 1024); import monsters; monsters.S = S; bn = [str(b) for b in d['joints']]; at = {b: p.astype(float) for b, p in zip(bn, d['jp'])}; kin = {b: str(k) or None for b, k in zip(bn, d['kin'])}; tips = {str(b): p.astype(float) for b, p in zip(d['tn'], d['tp'])}; V, N, UV, F, ps, sh = sheets(d, S); W = np.zeros((len(V), len(bn))); kind = np.zeros(len(V)); s = r.get('scale') or max(at[b][1] for b in bn) / 1.0
     kid = {b: next((c for c in bn if kin[c] == b), None) for b in bn}
     for i in range(int(d['n'])):
         m = ps == i; b = str(d['bone'][i])
@@ -166,7 +168,7 @@ def creature(name, d, r):
         if q in 'LR' and b[:-1] in ('clav', 'arm', 'fore', 'hand', 'paw'): return 'arm' + q
         if q in 'LR' and b[:-1] in ('thigh', 'shin', 'hock', 'foot'): return 'leg' + q
         return 'head' if b[:3] in ('hea', 'jaw', 'ear') or b == 'neck2' else 'torso'
-    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = I.lods(V, F, (.42, .16)); h = float(r.get('height') or V[:, 1].max())
+    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r}; T, ao = coat(V, N, UV, F, W, kind, bn, {'chest': at['breast'], **at} if 'breast' in at else at, s, sh, q, S); F, L = I.lods(V, F, (.42, .16)); h = float(r.get('height') or V[:, 1].max())
     I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 

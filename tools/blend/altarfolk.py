@@ -6,7 +6,7 @@ from wear import *
 from altarwords import *
 BOOK = {}
 def right(T):
-    """tube() is wound inwards, and a body is drawn from outside only: whatever is closed all round and lies inside out is turned."""
+    """A body is drawn from outside only: whatever is closed all round and lies inside out is turned."""
     for p in T.P:
         V, F = p['V'], np.asarray(p['F']); c = V.mean(0)
         if np.einsum('ij,ij->i', V[F[:, 0]] - c, np.cross(V[F[:, 1]] - c, V[F[:, 2]] - c)).sum() > 0: continue

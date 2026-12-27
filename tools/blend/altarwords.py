@@ -61,7 +61,7 @@ def vertebra(T, c, d, r=.2, back=(0, 0, -1), h=None, stuff='oldbone', bone=None,
     T.add(tube([c + b * r * .5, c + b * r * 1.25 - d * h * .10, c + b * r * (1.25 + .75 * spike) - d * h * .42], np.array([.42, .30, .15]) * r, 6, flat=.6), stuff, bone=bone); [T.add(tube([c + b * r * .35 + s * x * r * .5, c + b * r * .5 + s * x * r * (1. + .35 * wings), c + b * r * .62 + s * x * r * (1. + .85 * wings) + d * h * .12], np.array([.34, .26, .17]) * r, 6, flat=.7), stuff, bone=bone) for x in (-1, 1) if wings]
 def vessel(T, V, F, P, r=.022, stuff='vein', bone=None, sink=.35, k=5, taper=.4, n=6, W=None):
     """A vein that lies on a skin along P, half sunk into it."""
-    ask = on(V, F); Q = np.array([(lambda c, m: c + m * r * (1 - sink * 2))(*ask(p)) for p in spline(P, k)]); R = r * np.linspace(1, taper, len(Q)) * (1 + .16 * np.sin(np.arange(len(Q)) * 1.9)); T.add(tube(Q, R, n), stuff, bone=bone, W=None if W is None else W(Q)); return Q
+    ask = on(V, F); Q = np.array([(lambda c, m: c + m * r * (1 - sink * 2))(*ask(p)) for p in spline(P, k)]); R = r * np.linspace(1, taper, len(Q)) * (1 + .16 * np.sin(np.arange(len(Q)) * 1.9)); m = tube(Q, R, n); T.add(m, stuff, bone=bone, W=None if W is None else W(m[0])); return Q
 def wander(g, a, b, n=6, off=.18, plane=(1, 1, 0)):
     """A way from a to b that does not go straight."""
     a, b = np.array(a, float), np.array(b, float); q = np.linspace(0, 1, n)[:, None]; return a + (b - a) * q + g.normal(0, off * np.linalg.norm(b - a) / n * 1.6, (n, 3)) * np.array(plane) * np.sin(q * math.pi)
@@ -96,7 +96,7 @@ def web(T, A, B, sag=.10, stuff='gum', nu=8, nv=4, bone=None, d=(0, 0, 1), holes
     """Skin stretched between two lines, a little hollow."""
     A, B = spline(A, 4), spline(B, 4); pick = lambda L, t: np.array([np.interp(t, np.linspace(0, 1, len(L)), L[:, i]) for i in range(3)]); V = np.array([pick(A, i / nu) * (1 - j / nv) + pick(B, i / nu) * (j / nv) - np.array(d, float) * sag * math.sin(j / nv * math.pi) * (.6 + .4 * math.sin(i / nu * math.pi)) for j in range(nv + 1) for i in range(nu + 1)]); F = grid(None, nu, nv); return T.add((np.vstack([V, V + np.array(d, float) * thick]), np.vstack([F, F[:, ::-1] + len(V)]), None), stuff, bone=bone)
 def outward(T, least=1e-7):
-    """atelier.tube() lays its triangles so that a pipe looks inwards. Who is drawn from both sides does not show it, who is not (two=0) is lit from the wrong side and dark. This turns every closed part the right way out; sheets, and what is meant to be looked into (pit, maw), stay as they are."""
+    """Whatever is closed and lies inside out (its volume is less than nothing) is turned: who is drawn from one side only (two=0) would be lit from the wrong one. Sheets, and what is meant to be looked into (pit, maw), stay as they are."""
     for p in T.P:
         if p['stuff'] in ('pit', 'maw') or len(p['F']) < 4 or 'like' in p: continue
         V = p['V'] - p['V'].mean(0); F = p['F']; v = np.einsum('ij,ij->i', V[F[:, 0]], np.cross(V[F[:, 1]], V[F[:, 2]])).sum() / 6

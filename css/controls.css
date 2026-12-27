@@ -36,6 +36,8 @@
 .thumbs .flask { left: auto; right: calc(var(--cx) + 143 * var(--q) - 23px); bottom: calc(var(--cy) + 54 * var(--q) - 23px); }
 /* life and mana stand together in the middle of what is left, Auto between them */
 .thumbs .orb, .thumbs .auto { position: absolute; bottom: calc(9px + var(--sb)); } .thumbs { --m0: min(50vw, calc(100vw - var(--cx) - 187 * var(--q) - var(--orb) - 34px)); } .thumbs .orb.life { left: calc(var(--m0) - var(--orb) - 20px); } .thumbs .orb.mana { left: calc(var(--m0) + 20px); } .thumbs .auto { left: calc(var(--m0) - 25px); right: auto; bottom: calc(14px + var(--sb)); }
+/* orders in a siege and on the airship: they stand on the left as soon as a thumb is on the right, and the cross of a controller gives them */
+.ordered.seals .feed, .ordered.seals .streak { left: calc(66px + var(--sl)); } @media (orientation: portrait) { .ordered .streak { left: calc(66px + var(--sl)); } } [data-by=pad] .ordered .btns :is([data-b=dl], [data-b=du], [data-b=dr]) { display: none; }
 /* a question keeps clear of the thumb, however wide the glass is */
 @media (orientation: landscape) and (min-height: 521px) { .thumbs { --free: calc(100vw - var(--cx) - 135 * var(--q)); } .thumbs .vask, .thumbs .vask.doors { left: min(50vw, var(--free) / 2); max-width: calc(var(--free) - 24px); } }
 /* under the map there is a thumb now: what stood there moves in beside it */

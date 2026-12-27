@@ -102,6 +102,14 @@ Pictures of things breaking, close by: a row for each thing, before the finger a
 Needs a python with Pillow: PY=... (`. tools/meshy/env.sh` sets it). Only things that stand in that area can be shown: the names are in src/data/brittle.js (LITTER).
 ```
 
+### `tools/review/compare.mjs`
+
+```text
+Before and after, side by side in the armoury: the same hero, suit, move and moment, once as he was and once as he is. For the owner, and before every critics' round on motion.
+  node tools/review/compare.mjs [hero=paladin] [rev=<commit>] [port=8131]        then http://localhost:8131
+"After" is the working tree. "Before" is the same tree with every file that has changed since `rev` (left out: where this branch left origin/main) taken out of git as it was; nothing is checked out, nothing is written.
+```
+
 ### `tools/review/contact.js`
 
 ```text
@@ -168,6 +176,13 @@ Where one can walk in Herrington Hollow, as text: '.' walkable, '#' not, and the
 The hall of the twenty: one picture for each hero named, the camera stepped to rest.
   node tools/review/hall.js <outdir> 390x844 paladin,lancer,wizard        half a minute, and two seconds more for every hero; prints page errors
 Look for: the logo in its own place and never over a head, long weapons inside the window, words that end before the hero begins.
+```
+
+### `tools/review/held.mjs`
+
+```text
+What a hero holds, as lines and triangles, without a browser: the haft in the right hand and the shield on the left arm. For tools/tests/door.mjs (does the one go through the other?) and tools/motion/ward.mjs (how the shield makes way).
+  const h = await held('paladin'); h.b.update(1 / 60); h.see(); h.cut(h.shield, h.a, h.z)
 ```
 
 ### `tools/review/heroes.sh`
@@ -470,6 +485,13 @@ kill: how fast its skills, and everything that goes off by itself, wear down one
 ```text
 What the saw (src/live/cut.js) makes of a model, and how long it takes: triangles before and after, how many of them are raw, six times by the clock, how long the edges of the model are.
   node tools/tests/cutcost.mjs t_crate t_urn        a second a model
+```
+
+### `tools/tests/door.mjs`
+
+```text
+Does what one hand holds run through the shield on the other arm? The haft as a line from end to end against every triangle of the shield, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
+  node tools/tests/door.mjs [heroes: those with a shield] [v=1: all of them, not the worst five] [at=.05: how many seconds are allowed; a mace that is beaten on a shield touches it]          the cure: tools/motion/ward.mjs
 ```
 
 ### `tools/tests/elbows.mjs`
@@ -1661,6 +1683,22 @@ Takes the wings of a winged man off his arms and gives them bones of their own: 
 
 ## Making: motion (`tools/motion`)
 
+### `tools/motion/fit.py`
+
+```text
+Between read.py and pack.py: recordings of a slim mannequin are made to fit ONE hero's body and bearing, before they are packed as a set of his own.
+   $PY tools/motion/fit.py <hero> <folder of npz> <folder for the fitted npz>          needs numpy only; seconds
+   then: $PY tools/motion/pack.py <folder of the fitted npz>                            writes assets/motion/<hero>.bin and leaves every other set alone
+Why: rig.js hands on turns, not places. On a man with wider shoulders and shorter arms the same turns put his hands somewhere else: a shield that covered the breastbone hangs beside
+the ribs, a blow that met in the middle passes to one side. And a recorded fighter crouches and stoops, where a knight stands. What is done to each picture, in this order:
+  back     hips, spine, chest and neck keep the way they twist and bend, but lean less: beyond `back[0]` degrees only the share `back[1]` is left
+  gaze     the nose is not lower than `gaze` degrees under the horizon (a soft limit)
+  hands    each hand goes where it was AGAINST THE BREASTBONE (not against its shoulder) when it is in front of the body, and keeps its distance from the shoulder when it is out to the side;
+           a straight arm stays straight. `carry` lowers the hand that wears the shield by so many metres: his covers a man from chin to knee, the mannequin had a buckler's size in mind
+  lift     the hips rise by this share of what they had sunk; not where he kneels, jumps or falls, and never further than the legs reach
+CLIPS changes any of these for single recordings: the first line that fits counts.
+```
+
 ### `tools/motion/foes.mjs`
 
 ```text
@@ -1692,6 +1730,20 @@ The FBX files are never kept in the repository (their licence lets a game use th
 What is written, for each frame, in our axes (left +X, up +Y, forward +Z), lengths in leg lengths:
   q  15 turns away from the rest pose, as x y z w: hips spine chest neck head clavL clavR | armL armR foreL foreR handL handR (a frame: y along the limb, z to the thumb) | footL footR
   p  hips, left ankle, right ankle: where they are   k  left and right knee: which way they point
+```
+
+### `tools/motion/say.mjs`
+
+```text
+What a recorded moment is in the words of a hero's own file (src/anim/own/<class>.js), so that something can be written on top that sets out from there: the directions of both arms, of what the right hand holds, and how the shield stands.
+  node tools/motion/say.mjs <class> <set/name@second> ...        node tools/motion/say.mjs paladin paladin/idle4@0 paladin/slash@.67
+```
+
+### `tools/motion/ward.mjs`
+
+```text
+The shield makes way for the weapon. Whoever strikes with a mace in one hand and a door of a shield on the other arm swings the shield aside before the mace comes through: here it is worked out for every deed how far, out and up, and when: the least turn of the shield arm that leaves the haft a free way, begun early and never quicker than an arm.
+  node tools/motion/ward.mjs <hero> [only=swing1,pray] [rounds=3]        writes src/anim/own/<hero>_ward.js; the hero's own file hangs it on its deeds with warded() (kit.js) and says moves: { ward: true }. Work it out anew after every change of a deed; tools/tests/door.mjs is the test.
 ```
 
 ## Making: the tree (`tools/tree`)
@@ -1792,3 +1844,9 @@ Pictures of tools/ui/spells.js -> one sheet for the buttons, nine across and fou
 Every picture gets a fire behind it, light that breaks round its edge, deeper blacks and a dark rim, as the painted sheets of the other classes have.
 A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out: [middle x, middle y, side], in parts of the picture.
 ```
+
+## Elsewhere
+
+- `tools/rig/glb.py`
+- `tools/rig/mannequin.py`
+- `tools/rig/rerig.py`

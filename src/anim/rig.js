@@ -226,10 +226,11 @@ export class Rig {
     const f0 = (wasPh + 0) % 1, f1 = ph; if (mw > .5) { if (f1 < f0) this.events.push('stepL'); if (f0 < .5 && f1 >= .5) this.events.push('stepR'); }
   }
 
-  /** The eyes stay on the enemy. A recorded man turns his head with his whole body; where that takes the face away from straight ahead, neck and head give back the share g.by of it, never more than g.most degrees. Nobody is held who spins (he looks away further than g.lost), who falls or who lies, nor in a clip that says `away`. */
+  /** The eyes stay on the enemy. A recorded man turns his head with his whole body; where that takes the face away from straight ahead, neck and head give back the share g.by of it, never more than g.most degrees. The chin goes no higher than g.up degrees over the horizon, or as high as the clip says (`chin`): a head thrown back further shows a throat and a broken neck. Nobody is held who spins (he looks away further than g.lost), who falls or who lies, nor in a clip that says `away`. */
   gaze(g, dt, plus) {
     const h = this.id.head * 4, W = this.wq, x = 2 * (W[h] * W[h + 2] + W[h + 3] * W[h + 1]), z = 1 - 2 * (W[h] * W[h] + W[h + 1] * W[h + 1]), free = this.layers.some((L) => L.out === null && (L.c.away || L.c.hold)), had = this.eyes || 0, l = Math.hypot(x, z), off = l > .3 ? Math.atan2(x, z) / DEG - had : 0, lost = g.lost ?? 125, w = free ? 0 : 1 - sstep(lost - 25, lost, Math.abs(off)), to = Math.max(-g.most, Math.min(g.most, -off * g.by)) * w;
     this.eyes = had + (to - had) * (1 - Math.exp(-(g.quick ?? 14) * Math.max(0, dt))); plus('neck', 0, this.eyes * .42, 0); plus('head', 0, this.eyes * .58, 0);
+    if (g.up) { const L = this.layers[this.layers.length - 1], top = L && L.out === null && L.c.chin || g.up, c = this.chin || 0, raw = Math.asin(clamp(2 * (W[h + 1] * W[h + 2] - W[h + 3] * W[h]), -1, 1)) / DEG + c, over = this.layers.some((x) => x.c.hold) ? 0 : Math.max(0, raw - top); this.chin = c + (over - c) * (1 - Math.exp(-(over > c ? 40 : 12) * Math.max(0, dt))); if (this.chin > .05) { plus('neck', this.chin * .45, 0, 0); plus('head', this.chin * .55, 0, 0); } }
   }
   /** A tall shield hangs in its straps: when the forearm slopes it turns on the arm towards upright (about the way it faces), by the share p.by of what is missing and never more than p.most degrees. A shield that lies flat, or stands on its head, is left as it is. */
   plumb(o, p) {

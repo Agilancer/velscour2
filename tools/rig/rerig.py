@@ -1,5 +1,5 @@
 """A hero's skeleton and skin made anew on the model he already has: the joints are put where his body has them, and his skin is hung on them by the weights of the male mannequin of the
-Universal Animation Library, whose recordings he moves by (assets/motion/ual.bin). Paint, far levels, the cuts of a suit and the cloth of a skirt stay as they are.
+Universal Animation Library, a body made to be moved by recordings (only its weights are used, none of its motion). Paint, far levels, the cuts of a suit and the cloth of a skirt stay as they are.
    py tools/rig/rerig.py fit  <joints.json> <model>...                 where the joints belong, measured on the body (writes nothing into the models)
    blender -b --factory-startup --python tools/rig/mannequin.py -- <UAL1_Standard.glb> <joints.json> <mannequin.npz>
    py tools/rig/rerig.py skin <joints.json> <mannequin.npz> [out folder]   the new skeleton and weights into assets/models/<model>.glb (or into the folder)

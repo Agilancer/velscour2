@@ -48,6 +48,12 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** A thing is tried on by touching it, and one list says what would change. Two windows with numbers side by side were what the owner called illogical.
 - **O** The logo never lies over the hero. **S** Not by moving it, but by giving it a place of its own in the grid and measuring the hero into the window that is left (`core/measure.js`).
 
+## How the Paladin moves
+- **O** All of him afresh, out of one pack of sword and shield, fitted to his body; his skeleton may be changed for it. **S** So he has a set of his own (`assets/motion/paladin.bin`): what is bent to his shoulders and his shield would be wrong on anybody else.
+- **S** The recordings are fitted before they are packed, not while the game runs: it costs a phone nothing, and what is wrong can be looked at.
+- **S** The shield's way round the mace is worked out beforehand too (`ward.mjs`). A rule that acts in the moment of the blow would always come too late: an arm needs a tenth of a second to open a door.
+- **S** His skin was hung on the new joints by the weights of a mannequin made for recordings of this kind; paint, cuts and cloth stayed.
+
 ## Things that break, and the smith
 - **O** Tons of things that break, with physics; a finger always breaks them, the hero alone does it rarely; good things and goods for the crafts fall out and fly into the bag. **S** One blow in four breaks what it happens to hit, and now and then the hero turns aside for one thing: it is there for the hands, and it must look like life, not like cleaning.
 - **S** The pieces are cut out of the model itself by a program (`src/live/cut.js`), once a land needs them: 98 models sculpted broken by hand would have cost weeks and forty megabytes, and a new thing now breaks with one line in a table.

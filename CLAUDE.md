@@ -43,6 +43,7 @@ node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
+node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself

@@ -107,6 +107,7 @@ The critics of round 8 found no broken wrist on forty hands, and five faults in 
 | The Boomerang Knight had no face | held high, the wood stood before it from in front | under the collar bone and out |
 | Monk and Wizard were one man | same staff, same book, same height, same side | one of the two gives way: a thing held *in* against one held *out* |
 | The crook, the pole and the staffs wandered over the floor | the foot of the staff hung from a hand that sways | `arms.js`, `S.pin`: where it has been set down it stays, and it turns in the fist |
+| The Paladin's mace went through his shield | the man in the recording had no shield as tall as a door | the shield arm swings clear before the weapon comes and shuts behind it: `ward.mjs` works it out, `door.mjs` tests it |
 
 **The way home belongs to the pose.** The further the stand lies from where the blows end, the harder the arms are snatched back into it, and no sheet shows it. Give `poise` its fifth value (.36) and run `home.mjs`; tip of the weapon 11 m/s and hand 5 are the limits, 2 to 8 and 1 to 4 are good.
 

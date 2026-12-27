@@ -156,6 +156,7 @@ Everything is started from the root of the repository. Each file begins with a c
 | `ui_all.sh <out>`, `skillcards.js`, `debts.js` | every screen at four sizes, two browsers at a time; the skills' card with points to spend; every debt's name measured on its card |
 | `drive.js <out> &` | a page of the game that stays open and does what the shell sends it: for trying one thing after another without loading anew |
 | `breaks.sh <folder> <area> t_crate,t_urn` | things breaking, close by: before the finger, .1, .3, .8 and 3 s after |
+| `compare.mjs [hero] [rev=]` | **before and after**: two armouries side by side, the same move from the same side at the same moment |
 | `contact.js`, `sizes.mjs` | many models on one sheet; every piece of furniture in numbers |
 | `keepers.js <size> <out>` | all eleven traders as one sees them while trading |
 | `smithy.js <out>`, `ground.js`, `lightness.py` | Homunculus at every station; where one can walk in the town, as text; how light a model's paint is |
@@ -197,6 +198,10 @@ New since 27 December 2026: `first.js <out> <class>` (somebody new: title, hall,
 | `borrow/bring.py`, `monsters.py`, `props.py`, `finish.py`, `measure.py`, `tell.py` | models of the sister games, made over until nobody can pick them out |
 | `pets/bones.py`, `rig.py`, `wings.py`, `look.py` | skeletons for animals |
 | `motion/read.py`, `pack.py` | recorded motion (FBX) into `assets/motion/*.bin` |
+| `motion/fit.py <hero> <npz> <out>` | between the two: recordings fitted to one hero's body (hands against the breastbone, back, hips, nose) |
+| `motion/say.mjs <class> <set/name@second>` | what a recorded moment is, in the words of a hero's file |
+| `motion/ward.mjs <class>` | works out for every deed how the shield makes way for the weapon; after every change of a deed |
+| `rig/rerig.py`, `mannequin.py`, `glb.py` | a hero's joints put right in the body he has, and his skin hung on them anew |
 | `tree/bake.mjs`, `god.py` | the great tree's layout and its picture |
 | `ui/frames.py`, `pack.py`, `faces.js` | the sculpted frames of the interface; the twenty portraits |
 | `forge/title_arms.py`, `forge/title_ruin.py` | the two arms of the title: cut from the Barbarian's model, closed round the iron, then ruined (tables `BONE`, `STUMP`, `BOILS`, `SPIKES`). About 20 seconds. **Run it before `logo.py`**, which hangs the chain and the drops on what it wrote. Needs numpy, scipy, Pillow |

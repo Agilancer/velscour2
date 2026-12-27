@@ -63,6 +63,8 @@ They stand in `signs: { signature, great }` of `src/anim/own/<class>.js`; `signe
 
 Recorded motion (`assets/motion/*.bin`) for weight and walks; keys over it for the idea and the timing. Neither alone is good enough: a raw recording is slow and ordinary, hand keys alone are a puppet. The original recordings never go into the repository, only the converted `.bin` (`tools/motion/pack.py`).
 
+**A recording is fitted to the body before it is used.** It was made by a slim man with empty hands, or with a stick for a sword. On broader shoulders the same turns put the hands somewhere else, and nobody told him how large the shield is. `tools/motion/fit.py` puts the hands back where they were against the breastbone, straightens the back and lifts the hips for a camera that looks down fifty degrees. First done for the Paladin; the way, step by step, for the next hero: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).
+
 ## How it is made
 
 ```bash
@@ -71,6 +73,7 @@ node tools/review/film.js  /tmp/look wolf "walk:.25,run@:.5,swing1:.3"      # a 
 node tools/review/bench.mjs /tmp/look paladin rows=hands                    # both hands from near by: standing, going, in every blow
 node tools/tests/wrists.mjs; node tools/tests/twins.mjs; node tools/tests/faces.mjs     # broken wrists; skills that look alike; a weapon in the face
 node tools/tests/hafts.mjs; node tools/tests/fallen.mjs                                 # a weapon beside the fist; how the dead and their things lie
+node tools/tests/door.mjs; node tools/motion/ward.mjs paladin                           # a weapon through the own shield; how the shield makes way, worked out for every deed
 node tools/tests/whips.mjs; node tools/tests/elbows.mjs; node tools/tests/inside.mjs    # an arm that flickers; an elbow wrung to a thread; a weapon through the own body
 node tools/tests/motion.mjs; node tools/tests/grips.js; node tools/tests/webs.mjs; node tools/tests/pets.mjs only=wolf
 ```
@@ -93,6 +96,7 @@ Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); wh
 - [ ] What the hand holds enlarged too: right way up, a finger round it, not through a palm. The Gunner's pistol was upside down for a whole round
 - [ ] A minute of standing: `feet.mjs` without a `!` (no boot skates, no staff wanders, nobody pants)
 - [ ] The way home after every blow: `home.mjs` without a `!`; no sheet shows it
+- [ ] Whoever has a shield: `door.mjs` 0. In 24 of 75 moves the Paladin's mace went through his own, and no eye had seen it on the sheets
 - [ ] Contact picture alone tells what was hit and how hard
 - [ ] Walk forward, back, left, right, and the turn; at walking and at running speed
 - [ ] The three heaviest suits of the class: nothing goes through the body

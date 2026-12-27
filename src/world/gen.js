@@ -139,10 +139,15 @@ export function generate(area, seed = 1, kitName) {
   // only what can be walked to counts as floor
   const reach = nav.field(start.x, start.z); let holes = 0; for (let i = 0; i < g.length; i++) if (g[i] && reach[i] > 1e8) { g[i] = 0; holes++; } for (let i = 0; i < g.length; i++) nav.wide[i] = g[i] && g[i - 2] && g[i + 2] && g[i - 2 * nav.w] && g[i + 2 * nav.w] ? 1 : 0;
   const goodPacks = packs.filter((p) => nav.ok(p.x, p.z));
-  return { kit, seed, W, H, U, tile, at, floor, land, ...(hung ? { decked: hung.decked } : {}), inside, mouths, roads: line, open: !!open, scenery, rooms, walls, posts, fronts, rails, props, lights, marks, zones, chests, breaks, packs: goodPacks, start, end, boss, nav, bare, reach, path: rooms.slice(0, path.length), length: reach[nav.i(end.x, end.z)] };
+  const all = { kit, seed, W, H, U, tile, at, floor, land, ...(hung ? { decked: hung.decked } : {}), inside, mouths, roads: line, open: !!open, scenery, rooms, walls, posts, fronts, rails, props, lights, marks, zones, chests, breaks, packs: goodPacks, start, end, boss, nav, bare, reach, path: rooms.slice(0, path.length), length: reach[nav.i(end.x, end.z)] };
+  kit.after?.(all, rng(seed * 977 + 3), (X, Z) => { const T = at(Math.floor(X / U), Math.floor(Z / U)); return T < 0 ? null : groundAt(all, rooms[T], X, Z); }); return all;          // what stands on the ground as it has turned out: a kit that wants it is told how much bare earth and how much path there is anywhere
 }
 
 /** What the ground looks like, four texels to the metre: r shade near walls, g bare earth, b inlaid floor, a puddles. */
+/** What the ground is at a point of a room: n its unevenness, dirt how much bare earth, inlay how much path or laid floor. */
+function groundAt(A, rm, X, Z, D = 9) {
+  const kit = A.kit, n = noise2(X * .23, Z * .23) * .6 + noise2(X * .71 + 9, Z * .71) * .3 + noise2(X * 2.3, Z * 2.3 + 5) * .1; return { rm, n, dirt: kit.earth ? kit.earth(rm, X, Z, n, D, A) : sstep(.62, .74, n + (D < 1.2 ? .12 : 0)), inlay: kit.inlay ? kit.inlay(rm, X, Z, n, D, kit.road ? roadAt(A, X + (n - .5) * 5, Z + (noise2(X * .21 + 70, Z * .21) - .5) * 5) : 99, A) : 0 };
+}
 /** How far a point is from the nearest road, in metres. */
 export function roadAt(A, X, Z, reach = 6) {
   const B = A.boxes ||= A.roads.flatMap((L) => [0, 1, 2].map((n) => { const [x0, z0] = L[n], [x1, z1] = L[n + 1], dx = x1 - x0, dz = z1 - z0; return [x0, z0, dx, dz, dx * dx + dz * dz || 1, Math.min(x0, x1) - reach, Math.max(x0, x1) + reach, Math.min(z0, z1) - reach, Math.max(z0, z1) + reach]; })); let best = 99;
@@ -153,7 +158,7 @@ export function groundMap(A, res = 4) {
   for (let j = 1; j < n.h; j++) for (let i = 1; i < n.w; i++) { const k = j * n.w + i; dist[k] = Math.min(dist[k], dist[k - 1] + CELL, dist[k - n.w] + CELL, dist[k - n.w - 1] + CELL * 1.41); } for (let j = n.h - 2; j >= 0; j--) for (let i = n.w - 2; i >= 0; i--) { const k = j * n.w + i; dist[k] = Math.min(dist[k], dist[k + 1] + CELL, dist[k + n.w] + CELL, dist[k + n.w + 1] + CELL * 1.41); }
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const X = (x + .5) / res, Z = (y + .5) / res, i = Math.floor(X / U), j = Math.floor(Z / U), T = A.at(i, j), o = (y * w + x) * 4; if (T < 0) { if (!A.open) { d[o] = 60; continue; } const nz = noise2(X * .23, Z * .23) * .6 + noise2(X * .71 + 9, Z * .71) * .3 + noise2(X * 2.3, Z * 2.3 + 5) * .1; d[o] = 255 * (.62 + .22 * nz); d[o + 1] = 255 * clamp(kit.open.earth ? kit.open.earth(X, Z, nz) : sstep(.35, .6, nz)); d[o + 2] = 0; d[o + 3] = 255 * .35 * sstep(.62, .72, noise2(X * .17 + 40, Z * .17 + 7)); continue; } const u = X / CELL - .5, v = Z / CELL - .5, a = Math.max(0, Math.floor(u)), b = Math.max(0, Math.floor(v)), fu = u - a, fv = v - b, q = (p, s) => dist[Math.min(n.h - 1, b + s) * n.w + Math.min(n.w - 1, a + p)], D = (q(0, 0) * (1 - fu) + q(1, 0) * fu) * (1 - fv) + (q(0, 1) * (1 - fu) + q(1, 1) * fu) * fv;
-    const rm = A.rooms[T], nz = noise2(X * .23, Z * .23) * .6 + noise2(X * .71 + 9, Z * .71) * .3 + noise2(X * 2.3, Z * 2.3 + 5) * .1, dirt = kit.earth ? kit.earth(rm, X, Z, nz, D, A) : sstep(.62, .74, nz + (D < 1.2 ? .12 : 0)), inlay = kit.inlay ? kit.inlay(rm, X, Z, nz, D, kit.road ? roadAt(A, X + (nz - .5) * 5, Z + (noise2(X * .21 + 70, Z * .21) - .5) * 5) : 99, A) : 0;
+    const rm = A.rooms[T], { n: nz, dirt, inlay } = groundAt(A, rm, X, Z, D);
     d[o] = 255 * clamp(A.inside?.(i, j) ? .16 + .42 * sstep(0, 1.7, D) : A.open ? .74 + .26 * sstep(0, 1.8, D) : .30 + .70 * sstep(0, 1.5, D) ** .8); d[o + 1] = 255 * clamp(dirt); d[o + 2] = 255 * clamp(inlay * (1 - dirt * .85)); d[o + 3] = 255 * clamp(sstep(.60, .70, noise2(X * .17 + 40, Z * .17 + 7) * .7 + noise2(X * .5, Z * .5) * .3) * sstep(.7, 1.6, D)); if (kit.water) d[o + 3] = 255 * kit.water(X, Z, rm, nz);
   }
   return { w, h, d };

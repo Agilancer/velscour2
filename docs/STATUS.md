@@ -4,8 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
-The way in (title, hall of twenty heroes), a map of 13 lands, and **fourteen of its 235 areas**, each rolled from a seed and walked through on auto-play: the Ruined Temple, Gallows Road, the Weeping Orchard, Thornwood Barrow, the Forsaken Wilds, the Charnel Vaults,
-the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Moonlit Necropolis, the Desecrated Cathedral, the Fungal Grotto, the Iron Express (a train at full speed), the Infernal Forge, the Frozen Ossuary, and the town. 101 kinds of foe, 14 of them guardians. After a guardian: go on, or stay for the next Night.
+The way in (title, hall of twenty heroes), a map of 13 lands, and **fifteen of its 235 areas**, each rolled from a seed and walked through on auto-play: the Ruined Temple, Gallows Road, the Weeping Orchard, Thornwood Barrow, the Forsaken Wilds, the Charnel Vaults,
+the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Moonlit Necropolis, the Desecrated Cathedral, the Fungal Grotto, the Iron Express (a train at full speed), the Infernal Forge, the Frozen Ossuary, Crowfield, and the town. 114 kinds of foe, 15 of them guardians. After a guardian: go on, or stay for the next Night.
 
 | Part | State |
 |---|---|
@@ -26,6 +26,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Staying alive on auto | The Forge no longer kills those who fight from afar over and over; the Arcane Sorcerer, once the weakest, goes through the whole Forge at its own level (45) with 2 deaths |
 | Thornwood Barrow | New: a thorn wood and the inside of a burial mound, six foes, the Barrow Bridegroom, thorns that close behind you. Played to the end by three classes without an error; no critic has seen its models, most of its deeds were seen only in the fight, 472 thousand triangles in a crowd where the guide wants 320 ([`briefs/lands_state.md`](briefs/lands_state.md)) |
 | Forsaken Wilds | New: open moor with a burnt inn, a goblin camp, a dig, a den, a bog and an empty pilgrims' camp; six foes and Old Tuskfather, the first ones on four legs; wolves that howl for the next pack, spears one throws back. Nine whole walks (three classes, three seeds) without an error; no critic has seen it ([`briefs/lands_state.md`](briefs/lands_state.md)) |
+| Crowfield | New: a stubble field under a harvest moon, corn for walls, twelve kinds of room, fire that walks with the wind; ten foes and the Scarecrow Wedding (three bodies, one life), all made by script in Blender without a credit. Five heroes walked it whole on auto-play: no error, no death, the wedding ended every time. Critics: @@VERDICT@@ ([`briefs/lands_state.md`](briefs/lands_state.md), section 3) |
 | Thornwick Motte | New: one night in a castle. Seven assaults of eight in a rolled order, a gate that breaks and is mended, an army in the field, three touch deeds, the Split-Plate Marshal, a dawn. Six classes reached the dawn on auto-play without an error. Nothing bought, all bodies borrowed; no critic has seen it, nobody has listened to it ([`briefs/siege_state.md`](briefs/siege_state.md)) |
 | The Sky Lanes | New: five minutes on the deck of a flying cathedral. Nine acts, three tales, four weathers, boats at the rail, a white flag, a duel of the guns, the Red Sky Reckoner who cuts her ropes and takes her wheel. Eight classes were moored on auto-play with 0 to 5 falls. No critic has seen it yet |
 | Guides | One for each craft in [`style/`](style/README.md) with numbers and checklists, reference pictures in [`look/`](look/README.md), ready-made ways of working in `.claude/skills`, the critics in `.claude/agents`; `paint.py` and `style.mjs` check against them |
@@ -47,7 +48,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 - Big flat orange crescents close to the camera in a few Paladin skills; hard edges near necropolis statues; the forge's cracks end in nothing here and there.
 - The aura and totem ring is shared by several classes; `cast.js` does not call `land` for walls.
 - The gatehouse of Herrington Hollow looks ragged where it is cut open for the camera.
-- The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. The siege, Thornwick Motte, can be played from the bell to the dawn; what it still lacks is in `briefs/siege_state.md`. The airship, the Sky Lanes, can be flown from the tower to the tower; what it still lacks is in `briefs/airship_state.md`. Climb, hunt: on the map, not built.
+- The train (the Iron Express) can be played; what it still lacks is in `briefs/train_state.md`. The siege, Thornwick Motte, can be played from the bell to the dawn; what it still lacks is in `briefs/siege_state.md`. The airship, the Sky Lanes, can be flown from the tower to the tower; what it still lacks is in `briefs/airship_state.md`. Climb, hunt: on the map, not built. 91 places of the Dark Forest, the Fen, the Sand, the Seas and the Deep have a card each (`briefs/*_cards.md`): what they look like, who lives there, what happens only there.
 - The interface: fourteen screens, two rounds of three critics (`critics/interface/`). Approved by all three: title, hall, death, options, map. Fight, questions, guardian, doors, bag, skills, tree, book and shop were changed after round 2 and have not been judged since.
 
 ## Next

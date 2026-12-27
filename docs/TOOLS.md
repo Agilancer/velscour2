@@ -19,7 +19,7 @@ Run it after a tool is added or its head is changed. The words belong in the too
 A quick place from its book to its pictures (docs/briefs/quick_land.md): one command, and it says what is wrong.
   node tools/quick.mjs <land> [build] [check] [walk] [show] [names=a,b | all] [out=dir] [look=people,deeds]        without a step: all four, one after the other
     build   in Blender and with the painter whatever in tools/blend/<land>.py has changed since last time (names=: just these; all: everything), then the creases (relief.py)
-    check   syntax, style, world, unique, wreck, walls, area, heights, relief, skins and weight, side by side; only what fails is printed
+    check   syntax, style, world, unique, wreck, walls, area, heights, acts, relief, skins and weight, side by side; only what fails is printed
     walk    two heroes from the gate to the guardian on auto-play at the level of the place
     show    rooms.jpg, people.jpg, phone.jpg, deeds.jpg, boss.jpg and what a picture costs
 BLENDER, PY and SISTERS as in tools/blend/make.sh. JOBS: how many at once (4).
@@ -642,7 +642,7 @@ Is the haft IN the fist? Every hero with every weapon of the class, both hands: 
 ### `tools/tests/heights.mjs`
 
 ```text
-heights.mjs [seeds=6] [kit=..] [part=1/3]: stairs and storeys of every land (src/world/heights.js). Nobody ever steps up or down more than a man can, every stair shows its face, everything can be reached, and there are stairs at all.
+heights.mjs [seeds=6] [kit=..] [part=1/3] [own=1: as if every land had a stair model of its own]: stairs and storeys of every land (src/world/heights.js). Nobody ever steps up or down more than a man can, every stair shows its face, everything can be reached, and there are stairs at all.
 ```
 
 ### `tools/tests/home.mjs`

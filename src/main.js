@@ -14,7 +14,7 @@ import { ultIcon, faceIcon, skillIcon } from './ui/icons.js';
 import { CLASS_SKILLS } from './data/skills.js';
 import { rng, clamp, lerp, sstep } from './core/math.js';
 import { Title } from './ui/title.js';
-import { PLACES, WAY, HOME, onward, open, placeOf, fallen } from './data/places.js';
+import { PLACES, WAY, HOME, onward, open, placeOf, fallen, felled } from './data/places.js';
 import { leaving } from './game/trade.js';
 import { Chamber, AT } from './world/chamber.js';
 import { measure } from './core/measure.js';
@@ -25,7 +25,7 @@ const FACE = Math.PI / 4 + .45; // how a hero stands in the hall: they fight sid
 
 class App {
   constructor() { this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; }
-  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, vol: this.audio.vol }; if (this.G?.hero) { const s = this.G.hero.save; s.smite = this.G.hero.smite; if (this.played) { store.heroes[s.cls] = s; store.last = s.cls; } } try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* nothing to be done */ } }
+  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, vol: this.audio.vol }; if (this.G?.hero) { const s = this.G.hero.save; s.smite = this.G.hero.smite; if (this.played) { store.heroes[s.cls] = s; store.last = s.cls; } } try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* nothing to be done */ } }
   setQuality(q) { this.opts.quality = q; this.keep(); location.reload(); }
   save(cls) { return store.heroes[cls] || { ...newSave(cls), at: HOME }; }                         // a new hero begins at home, among people
   // Never advance a fight the player cannot see, or resume a held test or an open menu by accident.
@@ -169,7 +169,7 @@ class App {
     const previous = { at: s.at, depth: s.depth, flasks: s.flasks };
     try {
       await wait(.7); G.late = late;
-      s.at = id; s.depth = 1 + Object.values(fallen(s)).reduce((a, b) => a + b, 0); s.flasks = Math.max(3, s.flasks);
+      s.at = id; s.depth = 1 + felled(s); s.flasks = Math.max(3, s.flasks);
       if (!await this.load(s)) { Object.assign(s, previous); return; }
       G.live = true; this.audio.land(G.place); this.audio.music('land'); this.hud.bind(G); this.keep();
       await wait(.25); this.arrive();
@@ -184,7 +184,7 @@ class App {
     finally { this.loading = false; this.resetTime = true; }
   }
   pause(on, view) { this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
-  worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? leaving(s) : onward(here); return import('./ui/worldmap.js').then((m) => host.isConnected && m.openWorldMap(host, { here, area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || PLACES[id].town ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => (!PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First clear ${PLACES[WAY[WAY.indexOf(id) - 1]].name.replace(/^The /, 'the ')}`), onTravel: (id) => { close(); this.travel(id); } })); }
+  worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? leaving(s) : onward(here); return import('./ui/worldmap.js').then((m) => host.isConnected && m.openWorldMap(host, { here, area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || id === HOME ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => { const q = PLACES[WAY[WAY.indexOf(id) - 1]]; return !PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First ${q.town ? 'go through' : 'clear'} ${q.name.replace(/^The /, 'the ')}`; }, onTravel: (id) => { close(); this.travel(id); } })); }
   // ------------------------------------------------------------------------------------------- camera moods
   /** Portrait light for the hall and the doll: high and warm from the camera's left, a colder edge from behind. */
   lamps(on) { const L = this.stage.lights, h = on === 'shop' ? this.G.town.tagged : this.G.hero; for (const l of this.lit || []) L.remove(l); this.lit = null; if (!on || !h || on === 'hall' || on === 'doll') return; const y = this.stage.yaw, f = (a, d, e) => ({ x: h.x + Math.sin(y + a) * d, y: e, z: h.z + Math.cos(y + a) * d, halo: 0 }); this.lit = [L.add({ ...f(-.62, 2.5, 2.9), r: 6.5, c: [1, .80, .56], p: 26, flick: .08 }), L.add({ ...f(.85, 2.7, 1.5), r: 5.5, c: [1, .62, .36], p: 9, flick: .12 }), L.add({ ...f(2.7, 2.2, 2.7), r: 5, c: [.45, .62, 1], p: 16 })]; }

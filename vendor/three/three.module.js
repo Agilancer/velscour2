@@ -4783,6 +4783,10 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 
 function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 
+	// Velscour 2. Like WebGLGeometries, detach handlers before a context is replaced.
+	// Weak references let an instance leave the scene without the renderer retaining it.
+	const instances = new Map();
+	const registry = new FinalizationRegistry( ( id ) => instances.delete( id ) );
 	let updateMap = new WeakMap();
 
 	function update( object ) {
@@ -4807,6 +4811,8 @@ function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 			if ( object.hasEventListener( 'dispose', onInstancedMeshDispose ) === false ) {
 
 				object.addEventListener( 'dispose', onInstancedMeshDispose );
+				instances.set( object.id, new WeakRef( object ) );
+				registry.register( object, object.id, object );
 
 			}
 
@@ -4846,6 +4852,14 @@ function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 
 	function dispose() {
 
+		for ( const ref of instances.values() ) {
+
+			const mesh = ref.deref();
+			if ( mesh !== undefined ) onInstancedMeshDispose( { target: mesh } );
+
+		}
+
+		instances.clear();
 		updateMap = new WeakMap();
 
 	}
@@ -4855,6 +4869,8 @@ function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 		const instancedMesh = event.target;
 
 		instancedMesh.removeEventListener( 'dispose', onInstancedMeshDispose );
+		instances.delete( instancedMesh.id );
+		registry.unregister( instancedMesh );
 
 		bindingStates.releaseStatesOfObject( instancedMesh );
 
@@ -17395,6 +17411,13 @@ class WebGLRenderer {
 			log( 'WebGLRenderer: Context Lost.' );
 
 			_isContextLost = true;
+
+			// Velscour 2. initGLContext replaces these caches on restore. Remove their
+			// disposal listeners now, while the old handles still belong to this context.
+			objects.dispose();
+			geometries.dispose();
+			bindingStates.dispose();
+			textures.dispose();
 
 		}
 

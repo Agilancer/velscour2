@@ -515,6 +515,13 @@ Is any elbow wrung to a thread? Between upper arm and forearm the skin bears a t
   node tools/tests/elbows.mjs [heroes] [v=1: the worst of each]        a movement fails when an elbow stands beyond 110 degrees for longer than .15 s
 ```
 
+### `tools/tests/engine.mjs`
+
+```text
+Fast checks for combat buffer writes, burst caps, stale loads and storage failures.
+  node tools/tests/engine.mjs
+```
+
 ### `tools/tests/faces.mjs`
 
 ```text
@@ -649,6 +656,13 @@ Stills of the train, car by car or beat by beat: node tools/tests/look.js out=v 
 ```text
 Every skill of a class, and its two signs (what is worn, the signature, the great stroke), cast in the real game, without drawing: no look may throw, none may leave anything behind, none may cost too much.
   node tools/tests/looks.js paladin [vampire ...] [--probe: a stand-in look for every skill, to test the caster itself]
+```
+
+### `tools/tests/mobile.js`
+
+```text
+Mobile WebGL and memory regressions. node tools/tests/mobile.js [low|mid|high] [area]
+"route" in place of an area measures the same five full loads without the context tests.
 ```
 
 ### `tools/tests/motion.mjs`

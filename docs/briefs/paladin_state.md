@@ -106,7 +106,7 @@ No must. All three say that his legs are right: "Do not make them narrower." Wha
 | Wish | State |
 |---|---|
 | `die`: from 1.62 on the head sinks behind the collar again (all three) | **cured after the verdict**, `pillow` .12 instead of .07: the skull stays 23 cm over the floor, 74 of 100 of the head seen from the feet; seen by its maker only |
-| the seams between the plain blows | **the sheet was wrong**: it played each blow to its end, the game begins the next at hit x 1.9 + .15 s, which is where the critics asked for the cut. `bench.mjs chain=1` keeps the game's time now; on that sheet no blow goes home first |
+| the seams between the plain blows | **the sheet was wrong**: it played each blow to its end, the game begins the next at hit x 1.9 + .15 s, which is where the critics asked for the cut. `bench.mjs chain=1` keeps the game's time now; on that sheet no blow goes home first. **What the true sheet shows** (model designer): `swing6` into `swing7` the right boot slips back 60 to 80 cm in .06 s and steps forward again; `swing3` into `swing4` both boots change places with hardly a sole off the floor: open |
 | `stow` .89 to 1.02: the shield jumps half a metre from the outstretched hand to the back; `fetch` .17: the mace hangs beside the fist | open: the hand behind the left shoulder by .96, and only there the change |
 | bowed heads are a dark hole in the scarf from above: Falling Sword .66, Seraph Wings .41, Final Judgment .64, Crusader's Charge b .68, Vengeance .23 | open: neck and head 20 to 25 degrees up |
 | the coat tail stands out behind him while he stands still: Judgment Beam, Holy Shield, `hurt3`, Fist of the Heavens | open: the tail takes back the pitch of the hips |

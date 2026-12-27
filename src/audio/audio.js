@@ -19,9 +19,15 @@ export class Audio {
   constructor(base = '') { this.base = base; this.buf = {}; this.last = {}; this.vol = { master: .85, music: .5, sfx: .9 }; }
   /** Call from a touch or a key: browsers stay silent until then. */
   start() {
-    if (this.ac) { this.ac.resume?.(); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older */ }
+    if (this.disabled) return;
+    if (this.ac) { this.ac.resume?.().catch(() => {}); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older */ }
+    try { this.setup(AC); } catch {
+      this.disabled = true; this.ac?.close?.().catch(() => {}); this.ac = null;
+    }
+  }
+  setup(AC) {
     const c = this.ac = new AC(), g = (v, to) => { const n = c.createGain(); n.gain.value = v; n.connect(to); return n; }, comp = c.createDynamicsCompressor(); comp.threshold.value = -15; comp.ratio.value = 5; this.master = g(this.vol.master, c.destination); comp.connect(this.master); this.sfx = g(this.vol.sfx, comp); this.mus = g(this.vol.music, this.master); this.room = c.createConvolver(); const n = c.sampleRate * 2.6, ir = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let lp = 0; for (let i = 0; i < n; i++) { const t = i / n; lp += ((Math.random() * 2 - 1) - lp) * (.5 - .42 * t); d[i] = lp * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room.buffer = ir; g(.34, comp).gain.value = .34; const wet = g(.42, comp); this.room.connect(wet); this.send = g(1, this.room);
-    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume())); for (const k in FILES) for (const f of FILES[k][0]) this.need(f); if (this.want) this.music(this.want); this.score = new Score(this); this.air();
+    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume()).catch(() => {})); for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.score = new Score(this); if (this.want) this.music(this.want); this.air();
   }
   async need(f) { if (this.buf[f] !== undefined) return; this.buf[f] = null; try { const r = await fetch(`${this.base}${DIR}${f}.mp3`); this.buf[f] = await this.ac.decodeAudioData(await r.arrayBuffer()); } catch { /* silence then */ } }
   setVol(k, v) { this.vol[k] = v; if (this.ac) (k === 'master' ? this.master : k === 'music' ? this.mus : this.sfx).gain.value = v; }

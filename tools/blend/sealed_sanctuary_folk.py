@@ -177,7 +177,7 @@ def door_servitor():
             m = board((x, y0, z), (x, y1, z), w - .008, th, g, V3(0, 0, 1), .012, .004); v = np.array(m[0]); u_ = v[:, 1] > y1 - .05
             if y1 == t: v[u_, 1] = [top(a_) for a_ in v[u_, 0]]
             T.add((v, m[1], m[2] if len(m) > 2 else None), 'oak', bone='chest')
-    for x0, x1, y0, y1 in ((-R + .01, R - .01, B0 + .03, lo), (-R + .01, R - .01, hi, B0 + H - .10), (-R + .01, -R + w, lo, hi), (R - w, R - .01, lo, hi)): T.add(backed(np.array([(x, y, Z) for y in (y0, y1) for x in (x0, x1)], float), grid(None, 1, 1)), 'jet', bone='chest')            # no light comes between the planks
+    for x0, x1, y0, y1 in ((-R + .01, R - .01, B0 + .03, lo), (-R + .01, R - .01, hi, B0 + H - .10), (-R + .01, -R + w, lo, hi), (R - w, R - .01, lo, hi)): T.add(backed(np.array([(x, y, Z - .035) for y in (y0, y1) for x in (x0, x1)], float), grid(None, 1, 1)), 'oak', bone='chest')            # no light comes between the planks
     for s in (-1, 1): X = (R - w); T.add(board((s * (X - .012), lo - .02, Z), (s * (X - .012), hi + .02, Z), .032, .070, g, V3(0, 0, 1), 0, 0), 'oak', bone='chest')
     for y in (lo - .005, hi + .005): T.add(board((-(R - w) - .02, y, Z), ((R - w) + .02, y, Z), .034, .072, g, V3(0, 0, 1), 0, 0), 'oak', bone='chest')
     for x in np.linspace(-.215, .215, 5): T.add(tube([(x, lo - .01, Z + .004), (x * 1.0, (lo + hi) / 2, Z + .010), (x, hi + .01, Z + .004)], .0115, 6), 'rust', bone='chest')
@@ -411,3 +411,71 @@ def tongue_librarian():
     h = at['handR']; d = unit(V3(0, .10, 1.)); a, z = h - d * .72, h + d * .92; T.add(tube([a, a * .5 + h * .5 + V3(.004, .006, 0), h, h * .5 + z * .5 + V3(-.005, .004, 0), z], [.012, .014, .0145, .0135, .012], 7), 'oak', bone='handR'); u = unit(np.cross(d, V3(1, 0, 0))); u = u if u[1] < 0 else -u; hk = [z - d * .04, z + d * .07, z + d * .15 + u * .02, z + d * .19 + u * .10, z + d * .14 + u * .17, z + d * .05 + u * .185, z + d * .0 + u * .155]; T.add(tube(spline(hk, 3), np.r_[np.full(13, .0105), np.linspace(.010, .0016, 6)], 6, flat=.8), 'blade', bone='handR'); T.coil(z - d * .03, d, .0145, 3, .006, bone='handR', stuff='twine')
     for i, t in enumerate((.10, .07, .15)): b = z + d * (.17 - .05 * i) + u * (.14 + .02 * i); T.add(tube([b + UP * .02, b - UP * .03, b - UP * (.09 + t * .3), b - UP * (.13 + t * .3)], [.008, .017, .019, .009], 6, flat=.5), 'tongue', bone='handR'); drops(T, [b - UP * (.128 + t * .3)], 'ink', 'handR', (.03, .08), .004)
     feet(T, at, 700, 1.2); T.spot(at['neck'] + V3(0, -.06, .12), .06, (.24, .05, .04), .7, .4, at['chest'] + V3(0, .0, .16)); T.r['points'] = {'mouth': ('head', tuple(p(0, -.10, .10))), 'head': ('head', tuple(p(0, .0, .03))), 'jars': ('chest', tuple(o + V3(0, .2, 0)))}; return T
+
+
+def slab(c, X, D, N, w, d, t, g, dip=.03, chip=.03, nu=9, nv=3):
+    """One step of black stone: c the middle of its front edge, X across, D the way it goes in, N up; hollowed where everybody trod, its corners knocked off."""
+    P = []
+    for lay_ in (0, 1):
+        for j in range(nv + 1):
+            for i in range(nu + 1):
+                u, v = i / nu * 2 - 1, j / nv; k = 1 - .10 * v - (chip * (1 + math.sin(i * 7.3 + j)) if abs(u) == 1 else 0); z = v * d + (.10 * d * u * u if j == 0 else 0) + (g.normal(0, .010 * d) if j in (0, nv) else 0); y = -lay_ * t * (1 - .35 * v) - (dip * math.exp(-(u / .42) ** 2) * (1 - .55 * v) if not lay_ else 0); P.append(c + X * u * w / 2 * k + D * z + N * y)
+    P = np.array(P); q = (nu + 1) * (nv + 1); f = grid(None, nu, nv); f = f if np.cross(P[f[0, 1]] - P[f[0, 0]], P[f[0, 2]] - P[f[0, 0]]) @ N > 0 else f[:, ::-1]; m = P.mean(0); S = []
+    rim = [i for i in range(nu)] + [nu + j * (nu + 1) for j in range(nv)] + [nv * (nu + 1) + nu - i for i in range(nu)] + [(nv - j) * (nu + 1) for j in range(nv)]
+    for a, b in zip(rim, rim[1:] + rim[:1]):
+        for tri in ((a, a + q, b), (b, a + q, b + q)): n = np.cross(P[tri[1]] - P[tri[0]], P[tri[2]] - P[tri[0]]); S.append(tri if n @ (P[tri[0]] - m) > 0 else tri[::-1])
+    return P, np.vstack([f, f[:, ::-1] + q, S]), None
+
+
+@make
+def stair_saint():
+    """It knelt under the lowest step to hold it up for an hour. That was before the house was sealed, and nobody told it to stop. The steps have grown into its back, and it has grown into them."""
+    T = Thing('stair_saint', 148, body=1, sat=1., light=1.0, blood=.06, true=.78, height=3.35); g = T.g; at = T.at = joints(3.05, .98, 1.46, 1.06, .42, .40, ahead=.10, neck=1.25); K = at['neck'][1] / 1.56; at['head'] = at['head'] + V3(0, -.03, .10); at['neck'] = at['neck'] + V3(0, 0, .03)
+    q = man(T, at, wide=.92, deep=.96, gaunt=1., bulk=.92, head=None, hands={'L': dict(curl=.22, splay=.20, long=1.75, thick=.92), 'R': dict(curl=.30, splay=.16, long=1.75, thick=.92)}, feet=dict(claw=0, long=1.25), claws=.030, tris=7600, stuff='pallor2', cell=.0078, neck=.95)
+    # the head was pressed flat by the step that stood on it, and turned a little to one side, as one turns it to go on breathing
+    C = Clay(.0062); C.on('head'); R = turn((22, 9, 7)).T; c = at['head'] + V3(0, .075, .045) * K; p = face(C, c, K * 1.04, R, mouth=1.5, nose=1.1, eyes=0, gaunt=1., long=1.22, ears=(1, 1), brow=1.5, crown=.62, jaw=1.12); N0, H0 = at['neck'], at['head']; C.on('neck'); C.cap(N0 - V3(0, .08, .02) * K, H0 + V3(0, .02, .0) * K, .050 * K, .042 * K, .03 * K)
+    for s in (-1, 1): C.path([N0 + V3(s * .028, -.05, .045) * K, N0 + V3(s * .040, .04, .045) * K, H0 + V3(s * .046, .0, .02) * K], [.009 * K, .012 * K, .010 * K], .010 * K, bone='neck')
+    C.on('head'); C.egg(p(0, .088, -.01), (.16, .040, .17), R, .012, -1)
+    clayed(T, C, 'pallor2', 2700, lambda V, N: .0030 * nz(V, 15, 3) + .0018 * nz(V, 36, 5, 2) - .0036 * np.abs(nz(V * [1, 2.2, 1], 10, 9))); teeth(T, p, K, mouth=1.5, n=8, gone_=.3, long=1.2)
+    T.spot(p(0, -.078, .055), .062, (.05, .035, .035), .95, .3)
+    # its eyes were sealed, and what it was not to say was put in its mouth and sealed as well
+    for s, r in ((-1, .034), (1, .031)):
+        o = p(s * .031, .001, .078); T.add(meld([lump((r * K * .74, r * K * .80, r * K * .34), g, o, .12, 2), lump((r * K * .30, r * K * .78, r * K * .24), g, o + R[1] * -r * K * .9 + R[2] * .004, .2, 1), lump((r * K * .20, r * K * .5, r * K * .20), g, o + R[1] * -r * K * 1.6 + R[0] * s * .01, .2, 1)], .010, 2, 240, lambda V, N: .003 * nz(V, 30, 4), None)[0], 'sealwax', bone='head'); T.add(lathe([(.001, .000), (r * K * .40, .002), (r * K * .46, .010), (r * K * .40, .012)], 10), 'sealwax', o + R[2] * r * K * .28, (90, 0, 0), bone='head')
+    m = 11; L_ = [p(0, -.074, .060), p(.0, -.084, .100), p(.002, -.115, .112)]; e = L_[-1]; L_ += [e + V3(.014 * math.sin(i * 1.1), -.105 * i, .012 * math.sin(i * 1.7) - .006 * i) for i in range(1, m - 2)]; w_ = [.040 + .012 * min(1, i / 3) for i in range(m)]; V = np.array([P_ + R[0] * s * w for P_, w in zip(L_, w_) for s in (-1, 1)]); T.add(backed(V, grid(None, 1, m - 1), np.array([(s * .10 + .3, i / m * 1.0) for i in range(m) for s in (-1, 1)])), 'script', bone='head')
+    e = L_[-1] + V3(0, .03, .010); T.add(meld([lump((.052, .056, .016), g, e, .12, 2), lump((.02, .05, .012), g, e - UP * .055, .2, 1)], .010, 2, 200, None, None)[0], 'sealwax', bone='head'); [T.add(backed(np.array([e + V3(s * .02 + k * t + x * .014, -.02 - .15 * t, -.004) for t in (0, .5, 1) for x in (-1, 1)]), grid(None, 1, 2)), 'silk', bone='head') for s, k in ((-1, -.04), (1, .05))]
+    # somebody gave it a glory of beaten gold. It has been knelt on
+    r0, r1, n = .30, .39, 26; V, F = [], []; o = p(0, .02, -.105); B = turn((-9, 0, 5)).T
+    for i in range(n + 1):
+        a = -2.55 + 5.1 * i / n; b = .035 * math.sin(a * 2 + .6) + (.05 * (i / n - .8) / .2 if i / n > .8 else 0)
+        for r in (r0, r0 + .012, r1 - .012, r1): V.append(o + (B[0] * math.sin(a) + B[1] * math.cos(a)) * r * (1 + .012 * math.sin(i * 3.)) + B[2] * (b + (.012 if r in (r0, r1) else 0)))
+    V = np.array(V); f = grid(None, 3, n); T.add(backed(V, f), 'leafgold', bone='head')
+    for i in range(11): a = -2.3 + 4.6 * i / 10; l = (.13, .20)[i % 2] * (.55 if i in (3, 8) else 1); d = B[0] * math.sin(a) + B[1] * math.cos(a); T.add(tube([o + d * r1 * .98 + B[2] * .035 * math.sin(a * 2 + .6), o + d * (r1 + l * .5) + B[2] * .03, o + d * (r1 + l) + B[2] * (.03 + .03 * math.sin(i * 2.))], [.013, .010, .002], 5, flat=.45), 'leafgold', bone='head')
+    for a in (-1.3, 1.3, 0.): d = B[0] * math.sin(a) + B[1] * math.cos(a); T.add(tube([o + d * .03, o + d * r0], [.012, .008], 5), 'leafgold', bone='head')
+    # the stair: eight of the forty, from the small of its back up to its nape, each turned a little further than the last
+    J = [at['hips'] + V3(0, .06, -.03), at['spine'] + V3(0, .02, -.03), at['chest'] + V3(0, .0, -.05), at['neck'] + V3(0, -.06, -.06)]; A = spline(J, 6); m = 8; n0 = len(T.P)
+    for i in range(m):
+        t = i / (m - 1); x = t * (len(A) - 1.001); k = int(x); b = A[k] + (A[k + 1] - A[k]) * (x - k); u = unit(A[k + 1] - A[k]); tw = math.radians(-40 + 80 * t); back = unit(np.cross(u, V3(1, 0, 0))); back = back if back[2] < 0 else -back; X = unit(V3(1, 0, 0) * math.cos(tw) + back * math.sin(tw)); bk = unit(np.cross(u, X)); bk = bk if bk @ back > 0 else -bk
+        N = unit(u * .80 + bk * .60); D = unit(np.cross(X, N)); D = D if D @ bk > 0 else -D; w = .56 + .66 * math.sin(math.pi * (t * .80 + .12)); d = .40 + .10 * math.sin(math.pi * t); bone = 'hips' if t < .16 else 'spine' if t < .42 else 'chest' if t < .93 else 'neck'
+        c0 = b + bk * (.075 * K + .035); T.add(slab(c0, X, D, N, w, d, .085, g, dip=.040), 'jet', bone=bone); T.add(tube([c0 + X * w * .5 * s + D * d * .98 - N * .012 for s in np.linspace(-.86, .86, 7)], .017, 4), 'nosing', bone=bone)
+        # what grew over the edges of it, and what holds it
+        for s in (-1, 1):
+            r = c0 + X * s * w * .30 - N * .05; T.add(tube([b + X * s * .10 * K + bk * .02 - u * .02, r - N * .05 + D * .02, r + D * d * .30 - N * .02, r + D * d * .55 - N * .028], [.034, .030, .022, .004], 6), 'pallor2', bone=bone)
+            if i % 2 == 0: T.add(tube([b + X * s * .06 * K + bk * .03 + u * .05, c0 + X * s * w * .16 + D * .02 + N * .012, c0 + X * s * w * .20 + D * d * .28 - N * .004], [.026, .022, .004], 6), 'pallor2', bone=bone)
+        if i in (0, 2, 3, 5, 7): drops(T, [c0 + X * w * z + D * d * .96 - N * .06 for z in (-.31, .12)], 'ink', bone, (.08, .24), .012)
+    # where it knelt, there is a piece of step under each knee; one forearm carried three small ones
+    for s in 'LR': x = 1 if s == 'L' else -1; o = at['shin' + s]; T.add(slab(o + V3(-.02 * x, .10, .075), V3(1, 0, 0), unit(V3(0, -1, .10)), unit(V3(0, .10, 1)), .25, .25, .06, g, dip=.014, nu=5, nv=2), 'jet', bone='shin' + s)
+    a, e = at['foreR'], at['handR']; d_, f_, u_ = basis(e - a); u_ = u_ if u_[1] > 0 else -u_
+    for i in range(3): T.add(slab(a + (e - a) * (.22 + .22 * i) + u_ * .040, f_, unit(u_ - d_ * .55), unit(d_ + u_ * .4), .24 - .03 * i, .19 - .025 * i, .045, g, dip=.012, nu=5, nv=2), 'jet', bone='foreR')
+    # round the loins what was left of the altar cloth, written over on both sides
+    v, f = habit(T, at, 'habit', trunk=(.02, .024, .030), skirt=(.112, .128, .178), low=1.02, folds=.034, pleats=9, seed=13, wide=.98, top=False, tris=1900, sides='', cell=.0095); ih = len(T.P) - 1; full = T.P[ih]['full']
+    for z, x, y1, w in ((1, .02, .44, .30), (-1, -.04, .60, .30)): P = hang(T, *full, x, at['hips'][1] + .06, y1, z, w, 'script', seed=5 + z, n=11, torn=.09, taper=.15); T.P[-1]['W'] = as_worn(T, ih, T.P[-1]['V']); T.P[-1]['cloth'] = True
+    n1 = len(T.P); T.girdle([full], at['hips'] + V3(0, .12, 0), (0, 1, .06), turns=2.2, w=.020, sag=.05, tail=.62, start=.5, bone='hips'); tied(T, n1, ih)
+    # black to the elbows and the knees, and going on from there under the skin
+    BLK = (.019, .018, .023)
+    for s in 'LR':
+        a, e, h = at['arm' + s], at['fore' + s], at['hand' + s]; d = unit(h - e); T.spot(h + d * .16, .15, BLK, 1, .28, e * .35 + h * .65); T.spot(h, .10, BLK, .9, .3, e * .7 + h * .3); T.spot(at['foot' + s] * [1, 0, 1] + [0, .02, .06], .16, BLK, .95, .35); T.spot(at['shin' + s] * .4 + at['foot' + s] * .6, .10, BLK, .7, .4)
+        for k in range(4): z = [e + g.normal(0, .02, 3), e * .5 + a * .5 + g.normal(0, .035, 3), a + g.normal(0, .03, 3), at['chest'] + V3((1 if s == 'L' else -1) * (.20 - .04 * k), .10 - .10 * k, .15)]; [T.spot(z[j], .011 - .002 * j, BLK, .85, .4, z[j + 1]) for j in range(3)]
+        for k in range(3): z = [at['foot' + s] + g.normal(0, .02, 3), at['shin' + s] + V3(g.normal(0, .04), .0, .05), at['shin' + s] * .5 + at['thigh' + s] * .5 + V3(g.normal(0, .05), 0, .08)]; [T.spot(z[j], .012, BLK, .8, .4, z[j + 1]) for j in range(2)]
+        T.spot(at['shin' + s] + V3(0, .03, .06), .13, (.24, .06, .05), .55, .6)
+    T.spot(p(0, .07, -.02), .13, (.30, .16, .13), .6, .6); drops(T, [p(x, -.150, .066) for x in (-.028, .032)], 'ink', 'head', (.10, .26), .011)
+    T.r['points'] = {'mouth': ('head', tuple(p(0, -.075, .10))), 'head': ('head', tuple(p(0, .0, .03))), 'back': ('chest', tuple(at['chest'] + V3(0, .1, -.4)))}; return T

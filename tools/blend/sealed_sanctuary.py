@@ -245,6 +245,14 @@ def v_ink_stair():
     for i in (0, 1, 2, 4, 7, 11): b = math.radians(27 * i); L = g.uniform(.25, .7); p = np.array([math.cos(b) * 1.3, y0 + i * dy - .07, math.sin(b) * 1.3]); T.add(tube([p, p - UP * L * .4, p - UP * L], [.028, .012, .004], 5), 'ink'); T.add(lump((.03, .05, .03), g, p - UP * (L + .12), .05, 1), 'ink'); T.add(lump((.018, .03, .018), g, p - UP * (L + .30), .05, 1), 'ink')
     return T
 @make
+def v_ink_step():
+    """One of the forty. It comes up through the floor, or down out of the dark, as it is told."""
+    from sealed_sanctuary_folk import slab
+    T = thing('v_ink_step', 24, light=.95, true=.85, scale=1.3); g = T.g; X, D, N = np.eye(3)[[0, 2, 1]]; T.add(slab(np.array([0, .0, -.42]), X, D, N, 1.62, .84, .17, g, dip=.045, chip=.02), 'jet'); T.add(tube([(-.78, -.012, -.425), (-.3, -.038, -.40), (.0, -.050, -.395), (.3, -.038, -.40), (.78, -.012, -.425)], .020, 5), 'nosing')
+    T.add(slab(np.array([0, -.16, -.33]), X, D, N, 1.34, .66, .62, g, dip=.0, chip=.05, nu=6), 'jet'); m, f = meld([lump((.62, .10, .30), g, (.04, -.74, .02), .3, 2), lump((.25, .13, .2), g, (-.36, -.72, .1), .3, 2)], .04, 2, 160, lambda V, N: .03 * nz(V, 7, 3), None); T.add(m, 'mortar', fine=f)
+    for x, z, l in ((-.55, -.44, .5), (.18, -.44, .32), (.62, .1, .42), (-.2, .42, .4)): T.add(tube([(x, .0, z), (x * 1.02, -.12, z * 1.04), (x, -l, z * .96)], [.030, .022, .005], 5), 'ink')
+    return T
+@make
 def v_ink_newel():
     """What one sees when one looks over the edge: more of it. It comes up out of the dark and stops just under the floor."""
     T = thing('v_ink_newel', 22, light=.9, true=.8, scale=2.6); treads(T, 26, .14, 1.0, .215, .1, 31, gone=(9, 20)); T.add(tube([(0, y, 0) for y in np.linspace(0, 5.9, 7)], .16, 9), 'jet'); T.add(lathe([(.17, 5.7), (.34, 5.85), (.36, 6.0), (.05, 6.1)], 9), 'plaster'); return T

@@ -78,3 +78,93 @@ Works: the idea of two carriages carries: folded it is wide and low, upright it 
 6. **Stiff things that ought to come late**: wimple, wax ropes, scroll on the scribe's hip, rags. One to three bones each, 8 to 14 degrees, at rest after .4 s.
 7. **`rise` comes up through the floor**, with scraps of hem and foot lying apart (`light_eater`, `tongue_librarian`). Out of an ink pool that is just right, and `copies.jpg` shows it well; on stone the feet have to follow the hips.
 8. **For the next sheets**: a death for each, the guardian's standing up, the bookworm whole.
+
+## Second showing
+
+Judged from the new sheets, on crops at two to six times the size, and from `guardian.jpg`, `copies.jpg` and `fights_phone.jpg`. All seven who walk on legs now have three deaths each; the bookworm has one. **Not measured by me**: the makers give 0.00 to 0.01 m/s of slide for every sole and 38 to 73 degrees for the fastest turn of a limb in 1/60 s; nothing in the pictures speaks against the first. The last picture of every death is at 1.93 of 2.10 s: what still moves in the last .17 s I have not seen. "Dead" below means the pictures from 1.41 on. In `fights_phone.jpg` none of the eight stands near enough to judge a movement.
+
+### ink_hermit: 8 APPROVE
+Works: a praying post that walks: forearms locked before the girdle, the robe one ring in all sixteen pictures and half a step late; `hurt` and `hurtB` tip the whole post and the head nods after it; in `inkpour` he now really takes his head by the rim (.34 to 1.34).
+Earlier musts: 1 (robe a pair of trousers) cured. 2 (hands paddle) cured.
+1. [should] stand from in front and from the game camera, walk: the hands are not in the sleeves. Both come out left and right of the girdle with spread fingers, like two forks → 8 cm further back into the cuffs, fingers together.
+2. [should] dead, `dieB` 1.41 to 1.93, `dieS` 1.67 to 1.93, `dieF` 1.41: the robe is gone from the legs to above the knee, a foot comes out through its front, and in `dieF` the lining stands over the shins as a black box → skirt chains with gravity to the floor and 2 cm of thickness, never above the knee.
+3. [should] `dieF`, 1.41 to 1.67 s: he had lain flat, then the shoulders come up again and the head hangs with a gap under it → after contact nothing goes up any more, the skull sinks until it touches.
+4. [should] `atk`, .91 to 1.05 s: STILL from the deepest lunge to bolt upright in .14 s → .30 s, hips first, head last.
+5. [should] `dieB`, .88 to 1.15 s: from upright to on the floor in .27 s, faster than a man falls → .45 s: knees, seat, shoulders.
+6. [should] `inkpour`, .84 to 1.34 s: STILL nearly like pictures; the two heaves can only be found by laying them on each other → chest down 6 degrees each time, up 3 between them.
+
+### quill_scribe: 7.5 REJECT
+Works: the gait of somebody who has written on his knees for years; `inkline` now has the nibs on the floor (.73 to 1.17) and draws its fan with the whole back; nobody else here writes.
+Earlier musts: there were none. The two below are new: one came with the scroll that now swings, the other with the deaths that are shown for the first time.
+1. [must] scroll on the hip: the wooden roller at its end is torn off the strip and hangs in the air a hand's breadth under it (walk 1, 2, 5, 6, 8; in 3, 4 and 7 it just touches; `dieB` .63 and .88). By the corpse it lies apart as a pale ball beside the foot (`dieB` 1.15 to 1.93). From the game camera one sees a dot that follows his calf → last row of the strip and the roller 100% on the same last bone; let the joint swing, not the gap.
+2. [must] `dieS`, 1.41 to 1.93 s: the dead man's head stays a hand's width over the floor, and the writing board hangs level in the air before him, its shadow free beneath it → neck down until the skull touches; board flat, 0 to 2 cm over the floor, the hand loose beside it.
+3. [should] `dieF`, 1.37 to 1.87 s: board and pen hand climb onto his back after he had lain still → pinned to the floor from the moment they touch it.
+4. [should] `atk`, .17 to .40 s: STILL folded to the knee when the board is highest → hips up and back in the wind-up, the fold comes with the blow.
+5. [should] `atk`, .64 to .88 s: STILL three like pictures, and the row ends in the lunge → sinks 3 cm more, then the way back.
+6. [should] `rise`, 1.19 to 1.38 s: STILL from hand and knee to upright in under .2 s → .4 s with a hand on the knee.
+
+### door_servitor: 7 REJECT
+Works: `inkdoor` is now a deed: he sets the door down, is up behind it at .80, it falls flat with him on it (1.13 to 1.47), and he hauls it up again (1.81). `hurt` arrives in the door (9 degrees at .10). In stand, walk, run, `hurt` and `hurtL` the hammer arm is free of the wood.
+Earlier musts: 1 (hammer and arm through stones and door) partly cured, see 1. 2 (no door falls) cured. 3 (knee through the door) cured.
+1. [must] deeds, blows from behind and deaths: STILL hard through hard. `atk` .73: the forearm comes out of the planks beside the grille. `inkdoor` .46: fist and hammer in front of the door through the top of the jamb; .80: head, both hands and hammer stand in front of the planks above the grille; 2.15: right fist and left thumb. `hurtB` .03 to .17: the whole head in front of the wood, at .10 shoulder and breast too. `dieF` .10: head, forearm, hammer and thigh; `dieS` .10: head; `dieB` 1.15 to 1.93: breast and knee through the planks from below → the door hangs on the chest: move it first, by what the chest bends forward, plus 6 cm; head at least 12 cm behind the planks in every key; in `dieB` the door lies on him, its underside at the height of his highest point, one edge on the floor.
+2. [must] `atk`, .73 to 1.17 s: there is no blow. At the hit and after it the hammer points up and back over the jamb exactly as in the wind-up (.52); nothing comes over the front → from .72 to .84 the hammer's head over the top and in front of the door, haft 30 degrees down, wrist outside the edge of the jamb; the door dips 8 degrees with it.
+3. [should] walk, run, `hurt`: the hammer stands level straight out behind him like a tail → haft 45 degrees down, its head at the heel, swinging 6 degrees late.
+4. [should] `rise`, .10 to .63 s: the door lies half in the floor, and one chip of jamb stone sticks out of the ground by itself → the door comes up on its lower edge, nothing of it lower than the floor.
+5. [should] walk: from the belt up the eight pictures are nearly the same → the load pulls: chest 4 degrees to the door side when that foot carries, the door swings 3 degrees late.
+
+### light_eater: 8.5 APPROVE
+Works: the best cloth of the eight, and now the wings of the wimple are late too (`atk` .63 to 1.01, `inksnuff` 1.16 to 2.18, both `hurt`); `inksnuff` empties itself with sinking arms instead of standing there. Earlier musts: there were none.
+1. [should] `dieB`, .36 to .88 s: bent double in one pose for half a second, falls forward, and lies on her back at 1.41 → knees give, she sits, and goes over backwards.
+2. [should] `rise`, .09 to .84 s: STILL up like a lift out of a flat ring of black scraps of hem with pale undersides → hem held at least at floor height; one hand first, then a knee.
+3. [should] dead: the wings of the wimple stand up like boards (`dieF`, `dieS` 1.41 to 1.93); in `dieF` 1.41 head and shoulders hang clear of the floor; in `dieB` 1.93 a bent leg has all but left the robe → wings with gravity, skull down, robe over the knee.
+4. [should] `hurt`, .10 to .25 s: her hand goes through the wimple into her face → 10 cm further out.
+5. [should] `atk`, 1.01 to 1.19 s: STILL one flat hand held out → it closes and pulls back what it took.
+
+### seal_bearer: 7.5 REJECT
+Works: `inkseal` is now what it says: up (.48, .82), down (1.17), up (1.52), and at 1.87 the seal lies with its face flat on the floor, the haft goes up into both hands and his chest is over it. The fist is closed round the haft. `hurt` answers in the belly.
+Earlier musts: 1 (haft through the wrist, hand open) cured. 2 (seal on its edge) cured. 3 (stamps once) cured as far as I can see: the three contacts (.90, 1.32, 1.74) are themselves on none of the pictures.
+1. [must] dead: he does not lie, he stands as an arch. `dieB` 1.15 to 1.93 and `dieS` 1.67 to 1.93: belly and hips are the highest point, twice as high as anything else, head and chest are folded in beneath them, and the chain fringe of the apron stands out sideways into the air. Out of the hem come shins without thighs; in `dieS` 1.67 one with its foot lies free beside him → hips to the floor by 1.15, the belly rolls to one side and stays there, chest beside it; fringe with gravity; robe kept over the knee, or a thigh in the model.
+2. [should] walk 5, 7, 8 and run 2, 3, 6, 7: behind the haft a dark hole opens at the hip between belly and skirt → the skirt's top row on the hips alone, 3 cm up under the belly.
+3. [should] walk, all pictures: a bright slanting streak through the hem, and a notch between skirt and apron → the thigh's weights off the hem.
+4. [should] `atk`, .80 to 1.03 s: like pictures → the seal's weight pulls him 4 cm after it.
+5. [should] `hurtL`: hardly to be seen → belly 8 cm to the side by .10, back past the middle at .25.
+
+### tongue_librarian: 7.5 REJECT
+Works: `inktongue` is a real throw now: the hand goes over the shoulder into the shelf (.36 to .63), lets go at .88, and the tongue flies level; the hook goes before him at knee height; the robe is a robe.
+Earlier musts: 1 (pole behind the wrist, hand open) partly cured: the pole lies in the web of the thumb with the thumb over it, which holds at game distance; what is left is point 3. 2 (robe two trouser legs) cured.
+1. [must] `dieB`, the death of whoever is struck from in front, so the one seen most: at 1.41 and 1.67 a bent leg with an open upper end (stump of thigh, knee, shin, foot) stands free in the air a hand's breadth from the hip; and at .88 and 1.15 the front of the robe is thrown up into a tent higher than he is, his hand inside it → thigh joined to the hip up to under the belt, or the robe held over the knee; the skirt chains damped in every death, no bone of them ever above the hip.
+2. [should] `hurt`, .24 to .31 s, and run 5: his own tongue stands straight out and then straight up like a whip → twice the weight, at most level, down again by .40.
+3. [should] stand and all of walk: four fingers hang open and straight under the pole → closed round it, fingertips to the ball of the thumb.
+4. [should] `dieF`, 1.62 to 1.87 s: the shelf on his back lifts again after it had come to rest → no key upward after contact.
+5. [should] `rise`: scraps of hem and a foot lie on the floor before he comes → as `light_eater`, 2.
+6. [should] `atk`, 1.07 to 1.27 s: like pictures → the hook drags back over the floor.
+
+### book_worm: 8 APPROVE
+Works: the lifted books run through it as a wave, in the run with the head lower and further forward; in `inkleaves` the clap goes from tail to neck with ruffled pages (.29 to .72); and it dies well: it topples at .82, the cover claps shut by 1.19, all of it lies.
+Earlier must: 1 (head stands on a corner in the air when dead) cured.
+1. [should] `die`, .07 s: in the first picture it is already reared to its full height → .18 s for the rearing, the head last.
+2. [should] `hurt`, .03 to .43 s: eight nearly like pictures → the book that was hit is knocked 10 cm out of the row at .05, its neighbours follow at .10 and .15.
+3. [should] sheet: walk, run, `atk` and `inkleaves` STILL cut off tail or head, so I cannot say whether it weaves to the side or what the tail does; and it has only one death → the whole worm in the picture, once from above.
+
+### stair_saint: 7.5 REJECT
+Works: folded he is a beast of four feet now: each hand stands on the floor while the body goes over it and is then swung forward (walk 1 to 5, run 2 to 6) and the steps on his back lie level as steps should. The blows land where they are aimed: arm out at the side and round to the other (`atk` .56 to 1.03), palm flat before his head (`inkpalm` 1.15), both hands and the whole back behind them (`inkstair` 1.13); `guardian.jpg` shows all three clearly from the game camera. `call` has its three breaks (.41, .71, 1.31).
+Earlier musts: 1 (folded: arms end where the blow is not) cured. 2 (no hand ever stands) cured. 3 (rags like planks) cured on both carriages. 4 (`inkread`: nothing is read) cured: the strip goes from the mouth over one hand to the other and is held up before him.
+1. [must] `dieB`, 1.67 to 1.93 s, the death he will mostly die: he lies on his back, head and ring down behind him; then the head comes up again and stands upright on its neck, looking down along his own body, with the golden ring as the highest thing of the whole corpse. He looks as if he were getting up. The fold is long undone by then, so it is the same from both carriages → from 1.60 the neck stays back, skull and ring sink to the floor or to the edge of the top step and stay there; the ring may tip over last (.15 s late).
+2. [should] upright, `inkstair` 1.13 to 1.81 and `inkpalm` 1.15 to 1.41: the hands stop between knee and shin, their shadows lie well apart from them on the floor they are said to strike (in the fold hand and shadow meet) → the same aim in the room as in the fold, hips .30 leg lengths lower, front knee bent.
+3. [should] `dieF`, .36 to 1.67 s: he was folded, is bolt upright at .63 and folded again at .88; at 1.41 he is propped on his hands with the steps upright over him like an open book, and a quarter of a second later the steps lie under and behind him. `dieS` .10: upright already in the first picture → out of the fold in one way only, .5 s, straight into the fall; the steps come to rest on the side he falls to.
+4. [should] `inkspiral`, .75 to 3.50 s, both carriages: STILL six nearly like pictures over 2.7 s, only the trunk turns a little. `hurt`, `hurtB`, `hurtL` folded and `hurt` upright: only scroll and ring move → double the shoulder (6 cm up, 10 degrees) and the knees (6 cm) at every step that lets go; hurt: hips and chest 6 cm by .09.
+5. [should] `rise`, 1.00 to 2.27 s, both carriages: nearly up at 1.42, down again at 1.85, up at 2.27 → he may fail once, but then the hand must slip or the knee give so that one sees why.
+6. [should] sheet: the upright carriage has no death on it, although he dies upright → show the three from there.
+
+### Across all of them, second showing
+
+What was wrong most in the first showing is gone: grips, long cloth in the walk, deeds without a deed, stiff wimples and rags. What is left sits almost entirely in the deaths, which nobody had seen before.
+
+1. **The dead do not come to rest.** They arch (`seal_bearer`), the head hangs or stands over the floor (`quill_scribe`, `stair_saint`, for a moment `light_eater` and `ink_hermit`), and things go up again after they have touched (scribe's board, librarian's shelf, hermit's shoulders, Saint's head). One rule for all: from the first contact on no bone and nothing held may rise; at the end hips, chest and skull are within 5 cm of what they lie on.
+2. **In death the cloth leaves the legs.** Shins without thighs (`seal_bearer`, `tongue_librarian`), bare to above the knee (`ink_hermit`, `light_eater`), skirts thrown up as tents and boxes. Skirt chains damped while falling, gravity after it, never above the hip, robe over the knee; or give the models thighs.
+3. **Hard things through hard things**: left only at `door_servitor`, but there in five rows.
+4. **Small parts come loose or fly**: the scribe's roller, the fringe of the seal bearer, the librarian's tongue. Same bone on both sides of the seam; more weight, less spring.
+5. **After the blow they still hold**, shorter than before: `inkpour`, the blows of `quill_scribe`, `seal_bearer` and `tongue_librarian`, `inkspiral`.
+6. **Too fast through the air**: `ink_hermit` up in .14 s and down in .27 s, `quill_scribe` up in .19 s, `book_worm` reared in .07 s.
+7. **`rise` through the floor** with scraps lying round it: `light_eater`, `tongue_librarian`, the chip of stone of `door_servitor`.
+8. **For the next sheets**: the bookworm whole, the three contacts of `inkseal`, the Saint's deaths from upright, and every death to its last picture.

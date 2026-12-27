@@ -92,3 +92,90 @@ Works: nobody will take it for another land: ink on plaster, amber glass, no col
 6. **The same blotches on everything** (robes, walls, posts, statue, jars): one noise at one size. Dirt must have a direction: down from the wound, up from the floor.
 7. **Grain across the wood** (door, shelf, benches, frames): turn the paint by 90 degrees.
 8. **Lavender edges** (boards, shelf tops, covers, inner sides of cloth): faces turned to the sky are painted too pale; darken them in the paint.
+
+## Second showing
+
+Judged from the new `looks`, `moves`, `rooms.jpg`, `props.jpg`, `walls.jpg`, `fights_phone.jpg`, `guardian.jpg`, `copies.jpg` and `people.jpg`. Every fault was cut out and enlarged first. I did not run `paint.py` again; the triangles, draws and megabytes are the ones I was given.
+
+**Foe and floor.** Measured on the new pictures: stone .21 to .32 in the rooms and .31 to .34 on the phone, leaves .26 to .38, boards .15 to .27; contrast within the floor .06 to .10 (before: .41 and .16 to .19). I laid the phone-size pictures on the new floors once more (an estimate, no picture from the game): nobody sinks any more. Weakest now is the quill_scribe from behind on boards.
+**What the pictures do not show:** in the eight phone fights the hero's white bears, boulders and orange cracks cover nearly every foe, so how these foes read in a real fight at 390x844 I can judge only by that estimate. The guardian's deaths are shown folded only; how he falls when he is upright is on no sheet.
+
+### ink_hermit: 8 APPROVE
+Works: pale man, black hem, black hands, a hole for a face; on the darker floor he is read at once, from all sides.
+Earlier: must 1 (robe and floor) CURED, by the floor and the solid black hem. Must 2 (head from above) PARTLY: the strands over the crown are there and are seen at phone size, the skull is still orange. Must 3 (skirt) CURED: no hole, no plank; what is left is point 3.
+1. [should] nape, all four game cameras: the hood lies behind the neck as a round pit with a dark bottom, 15 cm wide; it reads as a chimney in his back → press it flat to a fold 4 cm deep, or paint its bottom the colour of the cloth.
+2. [should] skull from behind, both rear game cameras: plain orange ball, the warmest spot on him and the least important → wax white, two strands down to the neck.
+3. [should] front of the hem, `walk` 1, 3, 5 and `run` 1, 5: the front panel stands out as a box with a sharp upright edge, its paint pulled level; in the back view thin pale lines run down through the black → share the weights of the two front rows with both thighs, close the seams in the paint.
+4. [should] cloth: the soft dark blotches are still all of one size (contrast .13) → half of it, darker only in the folds.
+
+### quill_scribe: 8 APPROVE
+Works: white hand, black forearm, black cap, red apron: four clean signs in the order in which they matter. The scroll swings now.
+Earlier: must 1 (skin) PARTLY: arms, neck and legs are clean, the forearms solid black, and that is enough; the trunk is still covered from hip to nape.
+1. [should] back and flank, third and fourth game camera: letters so close and so blurred that they are bark; lightness .31 where the leaves have .26 to .38 → bare skin over the spine and between the ribs, letters only in three bands.
+2. [should] roller at the end of the scroll, `walk` 1 and 3: it hangs in the air 5 to 8 cm below the strip; in `dieB` 1.15 and 1.41 it lies half a metre from the body → give it the last bone of the strip, whole.
+3. [should] wax seal on the chest, side view, `atk` .53, `inkline` .08: it floats about 5 cm in front of the sash → set it on the cloth.
+4. [should] ink ring on the crown, face view: a coil laid on top like a wreath, light under its edge → sink it 1 cm into the skull and let it run into the painted ink.
+
+### door_servitor: 7 REJECT
+Works: still the best idea and the clearest outline of the land. The grain now runs along the boards, the pillar is closed and clamped to the frame, there is a face behind the bars.
+Earlier: must 1 (pick in `walk` and `run`) CURED: it is carried behind him and touches nothing. Must 2 (body through the door) STILL THERE: better in `atk`, but in more deeds than I named before.
+1. [must] door, `hurtB` .03, .10 and .17: head, one arm and the whole shoulder in its shirt come out through the boards, at .10 by half a metre. This is the blow from behind, the very one the player is meant to land. The same in `dieF` .10 (head, arm, pick and both legs in front of the door), `dieS` .10 (head in front of the bars) and .36 (forearm through the boards), `inkdoor` .46 and .80 (pick, hand and head in front of the grille), `rise` .88 and 1.15 (haft through the pillar) → make it a rule and not a key: the door hangs on its own bone and moves with the breast bone; whatever part of head, chest and arms would pass its plane pushes it forward (10 to 40 cm), or the bend of the back in `hurtB` is cut to a third. Then measure in every frame the distance of head, elbows and knees to the plane of the door; none may be below zero.
+2. [should] sill and upper bar of the grille: still pale lavender, in `atk` the brightest line on him → dark iron.
+3. [should] grille in the stand: one sees mouth and shoulders, the eyes are behind the board → head 10 cm higher.
+
+### light_eater: 8.5 APPROVE
+Works: read in a tenth of a second from every side; cap and collar are linen now, with burnt tips; the neck is closed from behind, the stubs hang from threads.
+Earlier: no must.
+1. [should] throat: the glow is one level slot in the skin, like a second mouth → spread it down the front of the neck, 12 cm high, fading to the sides.
+2. [should] `hurt` .10 to .25: the fingers still touch the wing of the cap → hand 10 cm forward.
+3. [should] hem, `rise` .84: two stiff boards with a pale blue inner side to the left and right → dark inner side, let them fall.
+
+### seal_bearer: 8 APPROVE
+Works: the red head under the full pot is seen across a whole room, and the wax has depth now. The holes in the small of the back are closed, the belt is tied.
+Earlier: must 1 (grip) PARTLY: the haft goes through the palm and no longer through the wrist; at game distance he holds it. Must 2 (strips in the air at the elbow) CURED in all deeds; there is a rest when he is dead, point 1.
+1. [should] strips of writing, dead (`dieB` 1.41 to 1.93, `dieS` 1.67 and 1.93): they stand up on the belly like a tuft of white straw, 20 cm high, and stay so. In the stand most of them are sunk in the apron and only crumbs look out; in `atk` and `inkseal` all of them are suddenly there → two bones for the bunch, 1 cm in front of the apron, and in the last keys of both deaths laid flat.
+2. [should] right hand, side view: the four fingers hang below the haft and do not close → curl them by 50 degrees more, thumb across.
+3. [should] skirt, front and `walk`, `run`: a hole on the thigh opens from 12 to 25 cm with the stride and one looks into grey nothing → close it, or paint the inner side dark and its rim burnt.
+4. [should] end of the belt, front view and fourth game camera: a stiff red spike that stands off the belly like a knife → let it hang.
+
+### tongue_librarian: 8 APPROVE
+Works: a dark man with a bright shelf, exactly as asked; the tongues have three shapes and are seen at phone size; nobody takes him for the hermit now.
+Earlier: must 1 (pole) PARTLY: it lies in the palm, in `atk` .48 the fist is really closed, elsewhere the fingers are still half open; enough at game distance. Must 2 (skirt behind) CURED: no shards in `walk` or `run`.
+1. [should] shelf, `rise` .56 to 1.27: STILL about 15 cm above the back, on two posts → down on the shoulder blades.
+2. [should] skirt, `dieB` .88 and 1.15: for a third of a second it is a tent as high as his shoulder → take the thigh's weight off the front hem in these keys, or let the knee fall outwards.
+3. [should] front of the skirt, `walk` 4, `run` 7 and 8, `rise` 1.27 and 1.51: a pale spot of knee comes through the cloth → front rows 3 cm further out.
+4. [should] right hand in the stand and in `hurt`: close the fingers as in `atk` .48.
+5. [should] top faces of the shelf: still lavender → darken.
+
+### book_worm: 8 APPROVE
+Works: red cords and cream hides tell it from every pile of books on the floor; the fangs have roots and different lengths. Seen from above there is nothing like it in this game.
+Earlier: must 1 (death) CURED: from 1.19 s it lies flat, and `rise` begins from the same pose.
+1. [should] leaves in the mouth: from the game camera black crumbs on white, near to blue and white waves → straight lines, a third of the size, a margin.
+2. [should] covers and hides in side and back view: still lavender on every face that looks at the sky → roughness .75, a darker top.
+3. [should] neck, second and third game camera: a red ribbon sticks out below the head like a stick → two bones, let it hang.
+
+### stair_saint: 7.5 REJECT
+Works: folded he is one clean slab of black stone with a gold ring, upright a starved man with a black breast before a fan of steps: both are read at once in his own room (`guardian.jpg`: steps .21 on a floor of .34; the breast near black between ribs of .65). The strip has a twist and a thickness, the eyes are wet hollows.
+Earlier: must 1 (lower skirt) CURED: it hangs as cloth, in rags, in all of `walk` and `run`. Must 2 (upright and lost in the ground) CURED.
+1. [must] steps and halo: stone and gold bend like rubber. `guardian.jpg` 2.20 s, while the player reads the lane: the whole stack sags in the middle like a mattress, 10 to 15 cm over its width, and the ring is a rounded triangle. `dieB` .63 to 1.15: the top step is rolled up like a roof tile and the ring folded to a V. Lightly also standing, seen from behind: the lower steps are curved. The stair is what he is; it must be the one hard thing on him → every step wholly on one bone (weight 1, nothing shared with its neighbours), the ring wholly on the head or the nape; then see that no step cuts the next one by more than its thickness when the back bends.
+2. [should] knees to feet, upright, `guardian.jpg` 1.20 and 2.60 s: the red of the sign on the floor lies over them, and they are as pink as the ground → keep that glow off him below the knee, or a dark patch under his feet.
+3. [should] ring, folded, face view: it still ends behind the cheek and in the neck, but no longer lies over the face → 8 cm further back.
+4. [should] back view: thin pale lines between steps that lie in one plane → move them 1 cm apart.
+
+### sealed_sanctuary: 8 APPROVE
+Works: no colour but ink, lime, amber and blood, and it is taken for no other land of `docs/look/lands_portrait.jpg`. The floor steps back now and lets the foes and the blood speak. Joints are brown and thin, desks, press and jars stand in their own shadow, the light comes from behind left. 209 thousand triangles and 161 draws at middle, 243 thousand and 122 at low: far inside the limits; 40.5 MB before the first step (limit 45 at low).
+Earlier: must 1 (floor too bright and too hard) CURED, numbers above. Must 2 (sandy edge on the stone) CURED in the stills: the patches run softly into one another; whether anything crawls when the camera moves I cannot see here. Must 3 (ink pools) PARTLY, and what is left is no longer a must: the confessional with its red cross, the arch of the door and the candles stand upside down in them; see point 2.
+1. [should, before the next land] card memory for textures at low quality: 197 MB, limit 170, and as good as nothing less than at middle (198). So low quality saves no paint at all here, and these are the phones that throw the page out. That the last land has it too makes it worse, not better → at low, walls, posts and props at half size (1024 to 512: a quarter of the memory), bodies at 512; count again after each of the two.
+2. [should] pools, all rooms: a chalk-white, ragged line 3 to 5 cm wide along the left rim, the hardest line in every room; the same violet cloud in most of the pools, in a house with a roof; and where nothing is mirrored the ink is .005, plain black (cells, parlour, the sixth phone picture) → rim at a third of its brightness and 8 cm soft, no cloud, a floor of .02 with a little blue.
+3. [should] capitals of the near posts, seventh and eighth phone picture: blank discs, lightness .62 to .68, twice as bright as the floor and nearer to the eye than anything else → dust and soot on top, .35.
+4. [should] copings of the near edge, second, seventh and eighth phone picture: STILL brown flecks of one size, like bullet holes; the walls themselves are cured → two thirds of them away, the rest drawn downwards.
+5. [should] brick behind the fallen plaster (`rooms.jpg`: landing, tongues, stair): dark red in `walls.jpg`, plain black in the rooms, so that it looks like holes cut in the wall → brick up to .16.
+6. [should] whoever gets up out of the ink (`copies.jpg`): at 1.2 s he has a wet cold edge and is read; at 1.9 and 2.8 s, standing, he is black on black from the hip down, and the picture cuts off his head → keep the edge as long as he stands in the pool.
+
+Not of this land, but in its pictures: flat beige discs with a hard edge in the second and fourth phone picture (dust that has lost its soft picture, it seems, from the hero's own skill). Somebody should look.
+
+### Across all of them, second showing
+1. **What is stiff must not bend, and nothing goes through it** (steps and halo of the stair_saint, the door of the servitor): the only two musts left, and one reason: the hard piece shares its bones with the soft body. One bone for each hard piece, then measure every frame.
+2. **Hands half open** (seal_bearer, tongue_librarian): good enough at game distance, not in the armoury.
+3. **Loose ends in the last frame of a death** (strips of the seal_bearer, roller of the scribe): a corpse is looked at longer than any blow.
+4. **Lavender on faces turned to the sky** (grille, shelf, covers): still there on three of eight.

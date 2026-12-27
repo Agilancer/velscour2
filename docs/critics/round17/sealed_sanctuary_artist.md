@@ -91,3 +91,94 @@ Works: one idea carried through: bricked arches, written walls, pillars of books
 6. Writing is only right on the Scribe's back and on the great wall; elsewhere it is gravel, leopard spots or black blocks (Hermit's scapular, Scribe's limbs, Saint's kilt) → one good sheet of script in rows, one letter size, laid along the body.
 7. The red: wax, tongues, bookmark and the Saint's eyes are the same flat candy red without depth → deep and dark where it is thick, bright only on thin wet edges.
 8. Ivory has slipped to khaki: linen, plaster, paper and stone share one yellow-brown of middle lightness, so figures and rooms melt into each other → cooler, paler linen on the figures, darker walls behind them, true black kept for ink.
+
+
+## Second showing
+
+Judged from the new `looks`, `moves`, `rooms`, `props`, `walls`, `fights_phone`, `guardian`, `copies` and `people`. Every fault named here was cut out and enlarged. Words for views as above. In `fights_phone` the foes are covered by blows, blood and lettering, so nothing is said about how they read in a real fight.
+
+### ink_hermit: 7.5 REJECT
+Works: the face is now a black hole that holds at phone size, the ink runs from chin to bib in one line, the scapular carries rows of script, the head has lost its orange.
+Earlier musts: 1 robe partly cured; 2 hem partly cured; 3 face cured but for the rim (point 3); 4 drops cured.
+1. [must] shoulders, collar and hood, `looks` face, front, cameras 1 to 4: PARTLY CURED. They are still round lumps with soft grey clouds on them; from above the hood is a boulder with a dark hollow in it, like a skull → smooth collar and shoulders, cut four or five long folds from the shoulder down to the elbow, flatten the hood to a fold of cloth on the back, darkness only in the folds.
+2. [must] skirt, `moves` `walk` 1 to 6, `run` 2 to 7, `dieS` 1.15: PARTLY CURED. The sheets between the legs are gone, but the side is one smooth cone with the paint drawn sideways into bands, the front still ends in a square black corner (`walk` 1, 4, 5), and in `dieS` 1.15 the skirt folds into a flat blade that stands up as far as the hand → lay the paint of the side panels anew at true size, round the corner by two edge loops, hold the skirt to the hips in that one death from .9 to 1.3 s.
+3. [should] rim of the face, `looks` face: a dozen black dashes of one length all round and four thick strokes on the brow look like stitches or painted lashes → veins of uneven length, thin at the end, three or four joined to each other; let the ink swell over the lower lip.
+4. [should] lying dead, `dieB` and `dieS` 1.67 and 1.93: a thin dark bar stands off the belly from chest to knee, the edge of the scapular → bind it to the robe under it with the same weights.
+5. [should] belt cord: the most yellow thing on him, clean → hemp grey, ink soaked up at the loose ends.
+
+### quill_scribe: 7.5 REJECT
+Works: sheet and board are one thing now, the pens in the skull are thin and one is snapped, breeches grey and quiet, script in straight rows; the hand of pens is still the best shape of the land.
+Earlier musts: 1 board cured; 2 head cured; 3 apron partly cured.
+1. [must] apron, `looks` front and side, `walk` 1 to 4, `atk` .28 and .40: PARTLY CURED. It is broad enough now, but the left thigh still comes out through the leather with a ragged edge, and in `atk` .40 the whole leg stands in front of it → push the left half 3 cm outward from hip to knee, give it the weights of the left thigh, or slit it up the middle to the belt.
+2. [must] scroll at the hip, `walk` 1, `dieB` 1.15 to 1.93: new. The rolled end comes off and hangs or lies a hand's breadth away from the paper → bind the roll to the last bone of the strip, not to a bone of its own.
+3. [should] red seal on the breast, `looks` side, camera 2, `atk` .53: it hangs in the air in front of the chest → sink it 2 cm into the sash, with the sash's weights.
+4. [should] pens of hand and head, cameras 1 to 4, `walk`: pure white with a glow round them; they look lit from inside → bone and feather at .60, ink drawn up the shafts, no shine of their own.
+5. [should] scroll, `looks` side, `run`: it bends now, but in a stiff S and always the same distance behind him → let it lie against the buttock at the top.
+
+### door_servitor: 7 REJECT
+Works: the wood is wood at last, long grain, dark joints, a real door from every side; grey smock and mortar tie him to the land; the pick is carried free of door and stones.
+Earlier musts: 1 grain cured; 2 pick cured; 3 bricks partly cured; 4 stones cured in the main; 5 body through the door still there.
+1. [must] body and door, `hurtB` .10 (head, shoulder and a piece of smock in front of the planks), `inkdoor` .80 (head and both hands in front of the grille), `dieB` 1.15 to 1.93 (smock and limbs come up through the planks): STILL → in `hurtB` turn the chest instead of throwing it forward, 25 cm less; in `inkdoor` keep the head 15 cm behind the planks; in `dieB` let the door fall beside him or lie on him with the body flat under it. Whether the smock still comes through while he lies on the door cannot be seen: the door is face down.
+2. [must] bricks on the back, `rise` .10 to .88, `inkdoor` 1.13 and 1.47: PARTLY CURED. Standing, they sit in mortar and are good. Bent forward, the slab lies level like a roof on one lump of shoulder, with air under both ends → bend it with two bones of the spine, or carry the mortar round to the ribs so that the rim is always closed.
+3. [should] grille, `looks` face and front, `atk`, `hurt`: its upper and lower rims still shine as thin lilac lines, the brightest thing on the door → roughness .8, dark edge in the paint.
+4. [should] grille, `looks` front and face: the bars are twice as tall as the hole; behind the upper half is plain wood, in the lower one sees only a mouth → cut the hole up to the top of the bars.
+5. [should] ink under the mouth, `looks` cameras 3 and 4: from behind it is a flat black oval beside the head, without form or light → a run of drops with one wet edge.
+6. [should] stones of the jamb, `looks` side, cameras 2 to 4: no gaps any more, but still five clean blocks of one size, set in and out like dice → chip the corners, one half stone, mortar smeared over the joints.
+
+### light_eater: 8 APPROVE
+Works: the coif is linen, scorched from brown to black; sockets with soot running down, wax fingers with dead wicks, stubs on their strings, a lit mouth on a black habit. One outline, three values, a horror with a reason.
+Earlier musts: 1 stubs cured; 2 coif cured; 3 throat cured in the main (the collar is clean; see point 1).
+1. [should] throat, `looks` face: between mouth and collar only one short orange dash glows, like a cut → let it begin under the jaw and fade downward, broader, dark cords across it.
+2. [should] wax drops under the chin, `looks` face: three straight pins with a small diamond at the end → thick at the lip, thin below, round drop, one of them broken off.
+3. [should] skirt, `walk`, `run` 3 to 8: the side is drawn into faint bands across, the same as on the Hermit, saved here by the dark cloth → same cure.
+4. [should] cap under the coif, cameras 2 to 4: a green tinge → the ivory of the coif.
+
+### seal_bearer: 7 REJECT
+Works: a red seal for a head with the key in it, dark wax that runs down the shoulders, a heavy old stamp: read at once, and the red is deep now.
+Earlier musts: 1 grip partly cured; 2 belt and apron still there; 3 wax arms cured in the main; 4 red cured; 5 skirt partly cured.
+1. [must] belt and apron, `looks` front, side, cameras 1 and 2, `atk` .33 to 1.03, `inkseal` .82: STILL. The apron's upper edge is a stiff tube that stands off the belly with light behind it, and the belt runs on as a hoop: he stands in a barrel → pull the upper edge in to 1 cm off the skin all round with the skin's weights, hide it under the belt, the belt in the fold under the belly.
+2. [must] right hand, `looks` side, `walk`: PARTLY CURED. The shaft touches the hand now but crosses it above the knuckles, and the fingers hang open beside and under it → shaft into the palm, four fingers and the thumb closed round it.
+3. [must] skirt, `looks` side, cameras 3 and 4, `walk`, `run`: PARTLY CURED. Ink rises from the hem as it should, but above it the paint is still drawn sideways into black and white streaks like marble, and it is the brightest and largest patch on him → lay the paint anew at true size, folds from the belt down, lightness down by a third.
+4. [must] lying dead, `dieB` 1.15 to 1.93, `dieS` 1.67 and 1.93: new. The belly stands up as a hump, and from its top a bundle of white threads sticks out into the air → these are the torn upper edge of the skirt at the back: tie them to the hips; let the belly sink and spread by a third.
+5. [should] kettle, `looks` back, `inkseal` 1.87, `rise` .10 to 1.20: nothing holds it; when he bends it stands on his back like a hat → two straps over the shoulders and round under the arms, the rim pressed 3 cm into the back.
+6. [should] wax on the breast, `looks` front and side: three thick runs hang straight down through the air into the apron → follow the belly, not the plumb line.
+
+### tongue_librarian: 7.5 REJECT
+Works: jars with a pink tongue in dark glass, sewn skullcap, teeth and spectacles, grey-green cloth of its own: the most improved of the eight, and a trade one can read from behind.
+Earlier musts: 1 grip partly cured; 2 skirt partly cured; 3 mouth cured in the main; 4 shelf partly cured.
+1. [must] right hand, `looks` side, cameras 1 and 2, `walk`, `hurt`: PARTLY CURED. The pole goes through the palm, but all four fingers hang down open below it; it is stuck to him, not held → close the fingers and the thumb round it.
+2. [must] shelf, `rise` .56 to 1.27: STILL. Standing it is seated, with straps. On all fours it stands off the back as a lid on a thin stalk with daylight under it → bind it to the upper chest bone alone and lower it 10 cm toward the back in that deed, the straps drawn tight.
+3. [must] neck and shoulders, `looks` face, cameras 1 and 2: new. The bare neck ends in a pale beam that runs out sideways over the collar and is cut off flat at the end, with a dark gap below it → pull the collar up over it, or bring the skin down into the coat; no open edge.
+4. [should] skirt, `walk` 3 to 6, `run` 1, `dieB` .88 and 1.15: no more torn sheets, but bands across the side, and in `dieB` it stands up as a tent as high as the shelf → same cure as for the Hermit.
+5. [should] tongue, `looks` face: a flat ribbon of one red at the root → a groove down the middle, thick at the teeth, wet edge.
+
+### book_worm: 8 APPROVE
+Works: every book is now a book of its own: black, brown, vellum, purple, with cords, page lines and ink; the neck is closed from above, the head bites with paper and teeth. Nothing else in the game looks like it.
+Earlier musts: 1 neck cured; 2 page edges cured.
+1. [should] neck, `atk` .71 and .87, `reads`: when the head goes down, the first joint thins out to a few white shards → one more leather spine there, dark, 10 cm long.
+2. [should] pages of the lower jaw, cameras 1 to 4, `atk`: from the game camera the script is even black dots, like a spotted hide → fewer, longer lines with a margin round them, one red initial.
+3. [should] tongue, `looks` face: a violet strip with hard bands across → smooth the bands, darker towards the tip.
+
+### stair_saint: 8 APPROVE
+Works: folded, slabs of stone carried on ribs grown out of the back; upright, sealed eyes that run down the cheeks, a broken halo, a black hole for a breast, the writ in its mouth. In the crypt he is the guardian at first sight in both states, and the steps he throws are the steps he wears.
+Earlier musts: 1 cloth cured, it is rags now; 2 steps cured in the main (point 1); 3 writ cured; 4 halo cured in both states.
+1. [should] steps folded, cameras 1 to 4, `guardian` 1.00 and 2.70: seen level from the side they are a stair, from the game camera the front three lie in one plane and read as one big slate, with only the last three told apart → let each lie 6 cm higher than the one behind it, a worn pale edge on all of them, dust on the treads.
+2. [should] stone of the steps, all views: even blue speckle → grey slate, calm, with chisel marks and wax.
+3. [should] halo, cameras 3 and 4, `looks` upright face: yellow gold with a glow, brighter than the face → old gilding, half of it gone, iron under it.
+4. [should] `dieB` .63 and .88: the uppermost step stands up on its own on a bone above the neck and shines blue → keep it with the others until he lies.
+
+### sealed_sanctuary: 7.5 REJECT
+Works: the floor is calm at last, narrow joints and soft dust, and the figures stand clear of it; walls with large quiet plaster and ink that climbs from the foot; wood with its grain the right way; twelve rooms, each with one sentence.
+Earlier musts: 1 floor cured; 2 pools partly cured; 3 props in the ink partly cured; 4 plaster cured on walls and posts; 5 grain cured.
+1. [must] ink pools, `rooms` doors, cells (the right one), scriptorium, less in refectory: PARTLY CURED. In the parlour, the stair, the confession and the tongues they are black and wet and good. In these rooms half of the pool or more is a broad field of gold-brown and rust, as if there were mud or a fire in it; no one takes that for ink → whatever it mirrors at a third of its strength, darkest value .02, only the candles as small sharp points.
+2. [must] dust and rubble over the ink, `rooms` doors and cells: a pale ring lies on top of the pool in front of the middle door, a grey patch of dust covers the edge of the other; ink that has dust drawn over it is a picture on the floor → no dust within 1 m of a pool, or draw the pool last.
+3. [should] scriptorium: the middle desk of the front row still has one leg in the pool; the tomb in the crypt is clear now → move the pool 1 m toward the camera, or give the leg a wet black foot.
+4. [should] low walls and the broken post, `fights_phone` 6 to 8, `walls` 5: small brown flecks, evenly strewn, the old leopard → the same cure as on the high walls.
+5. [should] niche saint, sitting monks, `props`, `walls` 8: still lumps of dough with muscles; from the game camera they pass, near by they do not → folds, a face in the hood, hands with fingers.
+6. [should] treads of the great stair, `rooms` stair and crypt: blue with a hard speckle, so that they vanish in the ink they stand in → grey slate with a worn pale edge.
+
+### Across all of them
+1. What a body carries comes loose or goes through it when he bends, falls or gets up: door, bricks, shelf, kettle, end of the scroll, skirt of the Seal-Bearer → one pass over `rise`, `dieB`, `dieS` and `hurtB` of every foe, looking only at what hangs on him.
+2. Fingers do not close: Seal-Bearer, Keeper of Tongues. Both shafts are in the right place now; only the hand is missing.
+3. Skirts no longer tear, but the paint on their sides is drawn across: Hermit, Seal-Bearer, Keeper of Tongues, Light-Eater → true size, folds from the belt down. One tool, four cures.
+4. Brightest where nothing happens: pens, lilac edge of the grille, halo, white skirt → shine only where there is a wound, wax or a flame.

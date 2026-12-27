@@ -24,6 +24,11 @@ def rank_and_file():
 
 
 # ------------------------------------------------------------------------------------------------ who would not stand in it any longer
+def blade(T, a, d, n, w, l, bone, stuff='barr_rk_vane', th=.24):
+    """The feathers of an arrow as one flat solid blade, a ridge along either face. Two leaves of cloth back to back vanish at the level of detail a phone draws; this does not."""
+    n = unit(n - d * (n @ d)); s = np.cross(d, n); V = np.array([a + d * t + e * h for t, h in ((.010, .010), (.030, w), (l * .74, w * .88), (l, .008)) for e in (s, n * th, -s, -n * th)]); F = np.array([q for i in range(3) for j in range(4) for A in [(i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + j, i * 4 + 4 + (j + 1) % 4)] for q in ((A[0], A[1], A[2]), (A[1], A[3], A[2]))] + [(0, 2, 1), (0, 3, 2)]); N = normals(V, F); F = F if N[5] @ n > 0 else F[:, ::-1]; T.add((V, F, None), stuff, bone=bone)
+
+
 def arrow(T, a, b, bone, r=.0062, head=True, vanes=True, w=.030, l=.13, stuff='barr_deal'):
     """An arrow from its nock a to its point b: a shaft of ash, three feathers, a barbed head."""
     a, b = np.array(a, float), np.array(b, float); d = unit(b - a); T.add(tube([a, (a + b) / 2, b], r, 5), stuff, bone=bone); s = unit(np.cross(d, [.3, .8, .4])); u = np.cross(d, s)
@@ -54,7 +59,7 @@ def quiver_deserter():
     bleed(T, f(.0, 1.15, .085), (0, -1, .1), .050 * k, .30 * k, 6); bleed(T, f(.05, 1.12, .080), (0, -1, 0), .025 * k, .34 * k, 3)
     # the arrows: a sheaf of them, nocks out and up past his chin, points somewhere in his bowels. They are what one sees of him first
     for i, (x, z, lean_, h, out_) in enumerate(((-.050, .040, -.30, .130, .19), (-.022, .050, -.12, .205, .16), (.012, .052, .05, .235, .18), (.040, .042, .22, .185, .15), (.060, .050, .38, .110, .21), (-.040, .020, -.46, .185, .09), (.030, .018, .50, .200, .08), (.000, .066, -.03, .120, .27))):
-        b = f(x * .5, 1.10, z * .5 + .01); a = f(x + lean_ * .40, 1.52 + h, z + out_); arrow(T, a, b, 'chest', r=.0072, head=False, w=.046 * k, l=.165 * k); T.spot(b + (a - b) * .42, .020 * k, (.17, .016, .012), .9, .45, b + (a - b) * .62)
+        b = f(x * .5, 1.10, z * .5 + .01); a = f(x + lean_ * .40, 1.52 + h, z + out_); arrow(T, a, b, 'chest', r=.0080, head=False, vanes=False); blade(T, np.array(a), unit(np.array(b) - np.array(a)), f.R(1.4)[2] + UP * .5, .044 * k, .170 * k, 'chest', stuff=('barr_st_sash', 'barr_rk_vane')[i % 4 == 3]); T.spot(b + (a - b) * .42, .020 * k, (.17, .016, .012), .9, .45, b + (a - b) * .62)
     # what is left of the uniform: the coat, which they unbuttoned for him so as not to spoil it, and the breeches
     keep = shows(at, k, neck=-.03, hand=.16, foot=.23); O1, O2, Rf = f(0, 1.31, .20), f(0, 1.10, .17), f.R(1.3); hole = lambda V, g_: (np.linalg.norm(((V - O1) @ Rf.T) / (np.array([.118, .235, .178]) * k + g_), axis=1) < 1) | (np.linalg.norm(((V - O2) @ Rf.T) / (np.array([.100, .230, .150]) * k + g_), axis=1) < 1)
     bare(T, lambda V: (keep(V) & (((V - f(0, 1.47, -.06)) @ f.R(1.47)[2] > 0) | (np.linalg.norm(V - at['head'], axis=1) < .20 * k) | (np.abs(V[:, 0]) > at['armL'][0]) | (V[:, 1] < at['hips'][1]))) | hole(V, .045)); V, F = jacket(T, at, trunk=(.030, .022, .016), arms=(.070, .057, .053), wide=.94, deep=1.04, folds=.010, tris=2300, seed=22, rest=(.80, 1.), stand=.020, extra=lambda C, q_: (C.on('chest'), C.egg(f(0, 1.44, -.070), np.array([.168, .150, .098]) * k, f.R(1.45), .075 * k), C.egg(f(0, 1.30, -.055), np.array([.140, .170, .075]) * k, f.R(1.3), .07 * k), C.egg(O1, np.array([.118, .235, .178]) * k, Rf, .012 * k, -1), C.on('spine'), C.egg(O2, np.array([.100, .230, .150]) * k, Rf, .012 * k, -1)))

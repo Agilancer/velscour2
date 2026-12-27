@@ -49,7 +49,7 @@ def tube(P, R, n=8, cap=True, twist=0., flat=None, shape=None):
     V, U = np.concatenate(V), np.concatenate(U); F = grid(None, n, m - 1)
     if cap:
         o = len(V); V = np.vstack([V, P[0], P[-1]]); U = np.vstack([U, [0, 0], [0, l[-1]]]); e = (m - 1) * (n + 1); F = np.vstack([F, [(o, i + 1, i) for i in range(n)], [(o + 1, e + i, e + i + 1) for i in range(n)]])
-    return V, F, U
+    return V, F, U          # its outside is outside (until now it was turned in, and every rope and ear stood there as if hollow, in its own shadow)
 def pits(V, n, deep=.05, thin_=.80):
     """What one sees at both open ends of a tube that has no lids (n: its sides): the way in, going narrower into the dark."""
     m = len(V) // (n + 1); out = []
@@ -163,12 +163,16 @@ class Thing:
         d = {'n': len(s.P), 'spots': np.array(s.spots, float).reshape(-1, 12), 'recipe': repr({**s.r, **({'points': {k: (b, tuple(float(x) for x in p)) for k, (b, p) in s.r['points'].items()}} if 'points' in s.r else {})}), 'stuff': np.array([p['stuff'] for p in s.P]), 'bone': np.array([p['bone'] or '' for p in s.P])}
         if s.at: d['joints'] = np.array(list(s.at)); d['jp'] = np.array([s.at[b] for b in s.at], float)
         if getattr(s, 'kin', None): d['kin'] = np.array([s.kin.get(b) or '' for b in s.at]); d['rig'] = s.rig; d['tn'] = np.array(list(s.tips)); d['tp'] = np.array([s.tips[b] for b in s.tips], float)          # a body with bones of its own kind
+        if getattr(s, 'more', None): d['mb'] = np.array(list(s.more)); d['mk'] = np.array([q[0] for q in s.more.values()]); d['mp'] = np.array([q[1] for q in s.more.values()], float)          # bones a body on two legs has besides the common ones, {name: (whose child, where)}: a train, something on a chain. Called hng...: then no blow measures them
+        if getattr(s, 'lights', None): d['lights'] = np.array([[*q, 0, 1e6][:7] if len(q) == 5 else q for q in s.lights], float)          # a fire inside something, [x, y, z, how far, how much 0 to 1] and, if not everything is to have it, [from this part, up to that one]: bake.py lays its light on whatever looks towards it
         for i, p in enumerate(s.P):
             if 'like' in p: d[f'L{i}'] = p['like']; d[f'R{i}'] = p['R']
             d[f'V{i}'] = p['V'].astype(np.float32); d[f'F{i}'] = p['F'].astype(np.int32)
             if p['U'] is not None: d[f'U{i}'] = np.asarray(p['U'], np.float32)
             if p['fine'] is not None: d[f'X{i}'] = p['fine'][0].astype(np.float32); d[f'Y{i}'] = p['fine'][1].astype(np.float32)
             if p['W'] is not None: d[f'W{i}'] = np.asarray(p['W'], np.float32)
+            if p.get('hang') is not None and p['hang'] is not False: d[f'H{i}'] = np.asarray(p['hang'], np.float32)          # tails, a skirt: below the hips it is all cloth, however near a leg it lies; or how much of each point is (then W says whose the rest is)
+            if p.get('names'): d[f'N{i}'] = np.array(p['names'])          # which bones the columns of W are, where they are not the common ones: sk0a to sk7c for a skirt that says for itself how it hangs
         for w_ in s.loose(): print('LOOSE', s.name, *w_)
         os.makedirs(where, exist_ok=True); f = os.path.join(where, s.name + '.npz'); np.savez(f, **d); return f'{s.name}: {len(s.P)} parts, {sum(len(p["F"]) for p in s.P)} triangles'
 

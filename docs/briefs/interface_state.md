@@ -9,6 +9,7 @@
 | Hall of heroes | the chosen hero large, the logo in a place of its own, all twenty faces in sight | `tools/review/hall.js <out> 390x844 paladin,lancer` |
 | The six ways | a bar in the foot (upright), a rail (lying) or a column (desk): Bag, Skills, The God, Debts, Map, Settings. Not in a shop | every panel in `ui.js` |
 | Skills, God, Debts, Map, Settings | made to fit beside the bar | `tools/review/ui_all.sh <out>` |
+| Hands | sticks, skills round the thumb, a controller; had critics of its own ([`controls_state.md`](controls_state.md)) | `tools/review/ui.js <out> hands=thumbs` |
 | First visit to the Hollow | who sees a new hero off, and what they say | `tools/tests/first.js <out> paladin` |
 | Things to tap | a word the first two times ("Jars, crates, saints: tap one and it breaks") | `tools/tests/smash.js` |
 

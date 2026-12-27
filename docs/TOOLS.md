@@ -231,6 +231,13 @@ The page that is opened by tools/review/lineup.js.
 node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
 ```
 
+### `tools/review/neighbours.js`
+
+```text
+The neighbour test: every open land side by side on an upright phone, the hero in front of the greatest thing in it, nothing of the interface in the way.   node tools/review/neighbours.js <out.jpg> [only=crowfield,ruined_temple] [room=great] [cols=6] [q=mid] [side=3]
+A new land must be told from all the others at a glance. Without only= it is docs/look/lands_portrait.jpg: make it again whenever a land opens. room=3: the middle of its fourth room instead.
+```
+
 ### `tools/review/pairs.py`
 
 ```text

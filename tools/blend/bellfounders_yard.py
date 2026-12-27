@@ -556,3 +556,10 @@ def v_bell_dial():
         if full: [T.beam(c + d * .52 * (1 if k % 2 else -1) * 0 + x * (.09 * (k - (min(i, 5) - 1) / 2)) - d * .56 + UP * .010, c + x * (.09 * (k - (min(i, 5) - 1) / 2)) - d * .46 + UP * .012, .035, .03, 'bronze', seg=9, bow=0, twist=0) for k in range(min(i, 5))]
     for i in (3, 7, 8): a = i * TAU / 12; T.spot((math.sin(a) * 4.6, .02, math.cos(a) * 4.6), .30, GORE, .7, .4)
     T.add(lathe([(.42, -.01), (.40, .035), (.22, .045), (.20, .012), (.001, .012)], 18), 'patina'); return T
+@make
+def v_bell_drop():
+    """A bell that has come down. It is what was over you."""
+    T = Thing('v_bell_drop', 88, sat=.90, light=1.05, blood=.10); bell(T, (0, .02, 0), .78, 1.02, n=26, bands=(.20, .56, 1.22), stuff='patina', clap=False); g = T.g
+    for i in range(3): a = i * 2.1 + .4; d = np.array([math.sin(a), 0, math.cos(a)]); lumpface(T, d * .60 + UP * (.62 + .05 * i), turn((-8, math.degrees(a), 10 * (i - 1))), .115, stuff='greenbell', open_=.8)
+    for i in range(9): a = g.uniform(0, TAU); d = np.array([math.sin(a), 0, math.cos(a)]); T.spot(d * .62 + UP * .9, .05, VERD if 'VERD' in globals() else (.24, .40, .32), .6, .8, d * .72 + UP * g.uniform(.2, .6))
+    T.add(tube(spline([(0, 1.50, 0), (.02, 1.72, .01), (-.03, 1.95, .02)], 3), .022, 6), 'bellrope'); T.straw((-.03, 1.94, .02), (0, 1, .2), 7, .12, .008, stuff='bellrope', open_=.5, r=.015); T.spot((.1, .06, .72), .16, GORE, .7, .4); return T

@@ -119,7 +119,7 @@ def body(name, d, r):
     S = 1024; at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
     for q in 'LR':
         v = at['hand' + q] - at['fore' + q]; v = v / np.linalg.norm(v); at.setdefault('fing' + q, at['hand' + q] + v * .10 * s); at.setdefault('tip' + q, at['hand' + q] + v * .15 * s)
-    V, N, UV, F, ps, sh = sheets(d, S); bn = list(I.PLAN); W = np.zeros((len(V), len(bn))); held = np.isin(ps, [i for i in range(int(d['n'])) if str(d['bone'][i]).endswith('!')]); bone = [str(b).replace('fing', 'hand').rstrip('!') if r.get('fingers', 1) else str(b).rstrip('!') for b in d['bone']]; kind = np.zeros(len(V))          # 'handR!': what a hand holds, as stiff as it is, however far it reaches
+    V, N, UV, F, ps, sh = sheets(d, S); bn = list(I.PLAN); more = r.get('more', {}); bn += list(more); at.update({b: np.array(p, float) for b, (_, p) in more.items()}); W = np.zeros((len(V), len(bn))); held = np.isin(ps, [i for i in range(int(d['n'])) if str(d['bone'][i]).endswith('!')]); bone = [str(b).replace('fing', 'hand').rstrip('!') if r.get('fingers', 1) else str(b).rstrip('!') for b in d['bone']]; kind = np.zeros(len(V))          # 'handR!': what a hand holds, as stiff as it is, however far it reaches
     from scipy.spatial import cKDTree
     for i in range(int(d['n'])):
         m = ps == i
@@ -137,7 +137,8 @@ def body(name, d, r):
     if r.get('skirt', 1): cl, _ = I.skirt(V, bn, at, W, s, F)
     if cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]
     lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = I.lods(V, F, (.42, .16)); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
-    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents=I.PLANTREE, ao=ao, lods=L, regions_of={b: 'arm' + b[-1] for b in I.FINGERS}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
+    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **{b: k for b, (k, _) in more.items()}},          # more: bones of his own beside those of everybody, {name: (whose child, where)}
+            ao=ao, lods=L, regions_of={b: 'arm' + b[-1] for b in I.FINGERS}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
 
 
 def creature(name, d, r):

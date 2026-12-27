@@ -8,6 +8,9 @@ export const YARD = {
   tongue_cutter: foe('Tongue Cutter', 52, 12, .44, 3.7, 20, 'bellfmute', { runs: 1, blood: 1.2 }, [strike('snip', 1.8, 4.8, 6, 'bellfsnip', { l: 4.2, w: .5 }), blow('atk', 2.3, 60, 1.25, { bleed: true }), blow('atk2', 2.4, 120, 1.7)]),
   wire_hound: foe('Wire Hound', 48, 10, .46, 4.1, 16, 'bellfwire', { runs: 1, blood: .7 }, [strike('shed', 0, 2.4, 6.5, 'bellfshed', { r: 2.7, n: 9 }), blow('atk', 1.9, 80, 1.15, { bleed: true })]),
   cope_bearer: foe('Cope Bearer', 176, 21, .78, 1.6, 40, 'bellfcope', { heavy: 1.6, blood: 1.2 }, [strike('cope', 0, 3.4, 7, 'bellfcope', { r: 1.75, ahead: 1.55, hold: .65, slow: 88 }), blow('atk', 2.5, 100, 2.0, { knock: 5 }), blow('atk2', 2.2, 60, 2.8, { knock: 9 })]),
+  toll_keeper: foe('The Keeper of the Twelfth Toll', 4600, 30, 1.0, 2.2, 860, 'bellftoll', { title: 'He has got as far as eleven', boss: 1, tall: 1.46, heavy: 8, blood: 2 }, [
+    strike('eleven', 0, 13, 15, 'bellfeleven', { n: 11, gap: .21, l: 9.5 }, { below: .34 }), strike('haul', 2, 14, 10, 'bellfdown', { n: 5, r: 1.55, hold: 5.5, prop: 'v_bell_drop' }, { below: .67 }), strike('toll', 0, 13, 6.5, 'bellfone', { r: 7.5, slow: 38 }),
+    { clip: 'atk', range: [0, 4.4], cd: 3.4, slam: { r: 1.75, ahead: 2.15, knock: 8 } }, blow('atk2', 4.4, 200, 3.0, { knock: 5 })]),
   hung_clapper: foe('Hung Clapper', 66, 12, .52, 2.7, 22, 'bellfclap', { blood: 1.2 }, [strike('swing', 1.4, 6.2, 5.6, 'bellfswing', { r: 1.6, air: .48, max: 5.4, slow: 70 }), blow('atk', 1.9, 120, 1.7, { knock: 3 }), blow('atk2', 2.3, 150, 2.3, { bleed: true })]),
   rung_man: foe('Rung Man', 112, 15, .66, 1.7, 28, 'bellfrung', { heavy: 1.2, blood: 1.1 }, [strike('knell', 0, 5.2, 7.5, 'bellfknell', { r: 5.0, n: 3, gap: .385, slow: 34 }), blow('atk', 2.3, 90, 1.9, { knock: 4 }), { clip: 'heelrim', range: [0, 1.7], cd: 4.2, slam: { r: 1.45, ahead: .75, knock: 5 } }]),
 };

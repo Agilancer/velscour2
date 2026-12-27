@@ -5,7 +5,7 @@ from folk import *
 from flesh import *
 
 
-def garb(T, at, stuff, trunk=None, arms=None, legs=None, wide=1., deep=1., folds=.010, cell=.0065, tris=2600, seed=1, hollow=.06, soft=.022, extra=None, fine=.0035, wall=.011, sides='LR', legsides='LR', rest=(1., 1.), dark=(.030, .024, .022), hem_=None):
+def garb(T, at, stuff, trunk=None, arms=None, legs=None, wide=1., deep=1., folds=.010, cell=.0065, tris=2600, seed=1, hollow=.06, soft=.022, extra=None, fine=.0035, wall=.011, sides='LR', legsides='LR', rest=(1., 1.), dark=(.030, .024, .022), hem_=None, crease=.85):
     """A garment in one piece. trunk: (chest, waist, hips) how much wider than somebody thin (metres), or None; arms: (shoulder, elbow, cuff) radius; legs: (hip, knee, cuff) radius; rest: how much of the lower arm and of the lower leg it covers. Gives back (points, triangles) for what lies on it."""
     C = Clay(cell); q = Frame(at, wide, deep); k = q.k; g = np.random.default_rng(seed); ends, J = [], []
     if trunk:
@@ -17,7 +17,7 @@ def garb(T, at, stuff, trunk=None, arms=None, legs=None, wide=1., deep=1., folds
     if extra: extra(C, q)
     def rough(V, N):
         n = nz(V * [1, .55, 1], 9, seed); h = folds * (.55 * n - .9 * np.abs(nz(V * [1, .7, 1], 6.5, seed + 3)) + .35)
-        for p, d, r in J: t = (V - p) @ d; w = np.exp(-(np.linalg.norm(V - p, axis=1) / (r * 1.7)) ** 2); h += folds * .85 * w * np.sin(t * 120 + 3 * nz(V, 7, seed + 5))
+        for p, d, r in J: t = (V - p) @ d; w = np.exp(-(np.linalg.norm(V - p, axis=1) / (r * 1.7)) ** 2); h += folds * crease * w * np.sin(t * 120 + 3 * nz(V, 7, seed + 5))
         return h + fine * nz(V, 38, seed + 7, 2)
     V, F, n = C.skin(rough); v, f = fewer(V, F, tris); T.add((v, f, None), stuff, bone='*', fine=(V, n), W=C.weights(v, soft)); T.P[-1]['full'] = (V, F)
     for X, d, r in ends: T.spot(X - d * (hollow * .9), r * .84, dark, 1., .98, X - d * .012); T.spot(X, r * 1.25, (.075, .058, .046), .45, .95)

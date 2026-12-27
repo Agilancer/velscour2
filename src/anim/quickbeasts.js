@@ -1,6 +1,6 @@
 // How the quick beasts move (their bodies: tools/blend/quickbeast.py, which gives them the bones these know). A land's index.js takes four lists from here:
 //
-//   import { beasts as quick, quad, crawler, worm } from '../../anim/quickbeasts.js';
+//   (from here: beasts as quick, quad, crawler, worm ...; the list and what comes out of it may not have one name)
 //   export const { beasts, is, falls, own } = quick({ v_mire_boar: quad({ like: 'boar' }), v_bone_spider: crawler({ temper: 'twitchy' }), v_well_eel: worm({ up: true }) })
 //
 // Each kind stands, walks, runs, is hurt from four sides, dies in more than one way and lies flat, wakes, strikes twice (atk, atk2: event 'hit') and lets something loose (cast: event 'cast').

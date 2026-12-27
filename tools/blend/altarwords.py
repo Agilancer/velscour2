@@ -60,10 +60,32 @@ def vertebra(T, c, d, r=.2, back=(0, 0, -1), h=None, stuff='oldbone', bone=None,
     c, d = np.array(c, float), unit(d); b = np.array(back, float); b = unit(b - d * (b @ d)); s = np.cross(d, b); h = h or r * .9; T.add(tube([c + d * h * y for y in (-.5, -.38, 0, .38, .5)], np.array([.90, 1.04, .80, 1.04, .90]) * r, 11, shape=lambda x, i: 1 + .05 * math.cos(3 * x + i)), stuff, bone=bone)
     T.add(tube([c + b * r * .5, c + b * r * 1.25 - d * h * .10, c + b * r * (1.25 + .75 * spike) - d * h * .42], np.array([.42, .30, .15]) * r, 6, flat=.6), stuff, bone=bone); [T.add(tube([c + b * r * .35 + s * x * r * .5, c + b * r * .5 + s * x * r * (1. + .35 * wings), c + b * r * .62 + s * x * r * (1. + .85 * wings) + d * h * .12], np.array([.34, .26, .17]) * r, 6, flat=.7), stuff, bone=bone) for x in (-1, 1) if wings]
 from stuffs_altar import OURS
+def wound(T):
+    """Every piece wound one way round, and outwards. The game draws one side only: a knocked edge that lies inside out is a slit one looks through, and a stone made of six cards. (An open sheet goes with the larger part of it.)"""
+    turned = 0
+    for p in T.P:
+        V, F = np.asarray(p['V'], float), np.asarray(p['F']).copy(); m = len(F)
+        if m < 2: continue
+        w = np.unique(np.round(V, 5), axis=0, return_inverse=True)[1].ravel()[F]; e = np.concatenate([w[:, [0, 1]], w[:, [1, 2]], w[:, [2, 0]]]); who = np.tile(np.arange(m), 3); good = e[:, 0] != e[:, 1]; e, who = e[good], who[good]; up = e[:, 0] < e[:, 1]; k = np.sort(e, 1) @ np.array([int(w.max()) + 1, 1])
+        o = np.argsort(k, kind='stable'); who, up, k = who[o], up[o], k[o]; at, n = np.unique(k, return_index=True, return_counts=True)[1:]; near = [[] for _ in range(m)]; rim = np.bincount(who[at[n == 1]], minlength=m)
+        for i in at[n == 2].tolist(): x, y, q = int(who[i]), int(who[i + 1]), bool(up[i] == up[i + 1]); near[x].append((y, q)); near[y].append((x, q))
+        flip = np.full(m, -1)
+        for c in range(m):
+            if flip[c] >= 0: continue
+            flip[c] = 0; g = [c]
+            for x in g:
+                for y, q in near[x]:
+                    if flip[y] < 0: flip[y] = flip[x] ^ q; g.append(y)
+            if len(g) < 2: continue
+            g = np.array(g); h = flip[g] == 1; f = np.where(h[:, None], F[g][:, ::-1], F[g]); mid = V[f].mean((0, 1)); vol = np.einsum('ij,ij->i', V[f[:, 0]] - mid, np.cross(V[f[:, 1]] - mid, V[f[:, 2]] - mid)).sum()
+            if (vol < 0) if rim[g].sum() == 0 else h.mean() > .5: flip[g] = 1 - flip[g]
+        h = flip == 1; F[h] = F[h][:, ::-1]; p['F'] = F; turned += int(h.sum())
+    if turned: print('WOUND', T.name, turned, 'of', sum(len(p['F']) for p in T.P))
+    return T
 def worded(f):
     """What a book of ours has made, with our own stuffs on it."""
     def made():
-        T = f()
+        T = wound(f())
         for p in T.P: p['stuff'] = OURS.get(p['stuff'], p['stuff'])
         return T
     return made

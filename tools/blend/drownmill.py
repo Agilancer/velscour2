@@ -536,7 +536,7 @@ def v_mill_reeds():
 @make
 def v_mill_drift():
     """A drift. It is warm if one puts a hand in; one should not."""
-    T = Thing('v_mill_drift', 67, sat=.45, grit=.12, land=('flour', .20), light=1.45, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.45, .36, 7, n=26, deep=.8); heap(T, (.75, 0, .35), .80, .20, 8, n=18); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r * .74, .42 * (1 - r) + .02, math.cos(a) * r * .59), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
+    T = Thing('v_mill_drift', 67, sat=.45, grit=.12, land=('flour', .20), light=1.25, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.45, .36, 7, n=26, deep=.8); heap(T, (.75, 0, .35), .80, .20, 8, n=18); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r * .74, .42 * (1 - r) + .02, math.cos(a) * r * .59), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
 @make
 def v_mill_quern():
     """The stone he grinds with, by itself: half a metre from the middle to the rim, facing ahead. It sits in his belly and turns; now and then it goes for a walk (src/lands/drownmill/deeds.js)."""
@@ -562,6 +562,7 @@ def v_mill_bed():
     for i in range(4): strip(side(i, -1), side(i, -.25), top, low); strip(side(i, -.25), side(i, .8), low, low + .004); strip(side(i, .8), side(i, 1), low + .004, top)
     for q in np.arange(1.0, 6.9, .11):                                     # the mason's pick went across the way the corn goes
         for a in np.arange(.03, W, .16 / q + .02): b = a + lean(q) + g.normal(0, .02); T.spots.append([*o(q + g.normal(0, .06), b, top), *o(q + g.normal(0, .06) + .02, b + .07 / q, top), .020, .10, .115, .14, .55, .9]) if g.random() < .16 else None
+    for q, u, r, c, m in ((1.7, .5, .55, .07, .5), (3.1, .2, .7, .075, .42), (3.6, .75, .6, .20, .30), (4.7, .4, .85, .07, .45), (5.6, .8, .7, .21, .28), (6.3, .25, .6, .065, .5), (2.5, .85, .35, .06, .5)): T.spot(o(q, u * W + lean(q), top), r, (c * .95, c, c * 1.08), m, .85)          # wet once, dry now, and where he goes round it is polished
     a1 = len(T.P)
     for k in range(1, 6): T.again(a0, a1, rot=(0, math.degrees(k * W), 0))
     for k in range(6):

@@ -13,7 +13,7 @@ const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {})
 const set = (o, A, m, x, z, f = {}) => A.put(m, o.cx + x, o.cz + z, { yaw: D45, r: 1, solid: .6, ...f });                       // measured from the middle, facing whoever comes up from the camera's side
 const LAMP = { r: .6, solid: .3 }, SACKS = { r: 1.7, solid: 1.1 }, SMALL = ['v_mill_drift', 'g_gib_skull', 'g_gib_ribs'];
 /** Whatever is big enough to keep the draught off has a skirt of flour, and the draught has frayed it: how far it runs out from the middle of each thing, in metres. Small things (less than nothing) only have the grey dust of it. */
-const SKIRT = { v_mill_stones: 2.5, v_mill_hopper: 2.6, v_mill_bolter: 2.5, v_mill_oven: 2.4, v_mill_sacks: 2.0, v_mill_sack: -.9, v_mill_drift: 1.9, v_mill_chute: 2.0, v_mill_trough: 1.6, v_mill_rack: -1.6, v_mill_runner: -1.6, v_mill_boat: 2.4, v_mill_weir: 1.5, v_mill_sluice: 2.4, v_mill_post: -1.2, v_mill_post_b: -1.2, v_mill_house: 3.6, v_mill_pier: 1.6, v_mill_wheel: 2.2, v_mill_willow: 1.2, h_sacks: -1.4 };
+const SKIRT = { v_mill_stones: 2.5, v_mill_hopper: 2.6, v_mill_bolter: 2.5, v_mill_oven: 2.4, v_mill_sacks: 2.0, v_mill_sack: -.9, v_mill_drift: 2.7, v_mill_chute: 2.5, v_mill_trough: 1.6, v_mill_rack: -1.6, v_mill_runner: -1.6, v_mill_boat: 2.4, v_mill_weir: 1.5, v_mill_sluice: 2.4, v_mill_post: -1.2, v_mill_post_b: -1.2, v_mill_house: 3.6, v_mill_pier: 1.6, v_mill_wheel: 2.2, v_mill_willow: 1.2, h_sacks: -1.4 };
 const DUST = .47;
 /** Flour has three depths: a grey dust one can still see the boards through, white, and a drift. core: where it lies (0 to 1 over a hand's breadth), dust: how far the dust goes. */
 const skirts = (A, X, Z, n) => {

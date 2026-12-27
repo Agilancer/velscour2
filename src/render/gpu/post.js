@@ -1,22 +1,22 @@
 // The twins of post.js: lit fog, bloom down and up, and the grade. Same names, same arithmetic; read post.js for what each line is for.
 import * as T from 'three/webgpu';
 import { wgslFn, uv, vec4, positionGeometry, screenCoordinate } from 'three/tsl';
-import { LIB, node, tex, plain } from './lib.js';
+import { LIB, upOf, node, tex, plain } from './lib.js';
 
 const NL = 14;
 /** What is stored in the depth picture at p (v counted upward, as everywhere in these passes). */
 const zAt = wgslFn(`fn zAt(t: texture_depth_2d, p: vec2f) -> f32 { let s = vec2f(textureDimensions(t)); return textureLoad(t, clamp(vec2i(vec2f(p.x, 1. - p.y) * s), vec2i(0), vec2i(s) - 1), 0); }`);
 
-const FOG = wgslFn(`fn fog(u: vec2f, tDepth: texture_depth_2d, tNoise: texture_2d<f32>, tNoise_s: sampler, uInv: mat4x4f, uEye: vec3f, uHero: vec3f, uFogC: vec3f, uLow: vec3f, uL: array<vec4f, ${NL}>, uC: array<vec4f, ${NL}>, uF: vec4f, uTime: f32, uAir: f32, uN: i32, uPx: vec2f) -> vec4f {
+const FOG = wgslFn(`fn fog(u: vec2f, tDepth: texture_depth_2d, tNoise: texture_2d<f32>, tNoise_s: sampler, uInv: mat4x4f, uEye: vec3f, uHero: vec3f, uFogC: vec3f, uLow: vec3f, uL: array<vec4f, ${NL}>, uC: array<vec4f, ${NL}>, uF: vec4f, uTime: f32, uAir: f32, uN: i32, uPx: vec2f, tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f) -> vec4f {
   let z = zAt(tDepth, u - uPx); let h = uInv * vec4f(u * 2. - 1., z, 1.); let p = h.xyz / h.w; var d = p - uEye; let L = length(d); d /= L;
-  let top = uF.x; let y0 = uEye.y; var tIn = 0.; if (d.y < 0.) { tIn = max(0., (top - y0) / d.y); } let thick = max(0., L - tIn);
+  let du = upOf(tUp, tUp_s, uUp, p.xz).x - uUp.w; let gy = p.y - du; let top = uF.x + du; let y0 = uEye.y; var tIn = 0.; if (d.y < 0.) { tIn = max(0., (top - y0) / d.y); } let thick = max(0., L - tIn);
   let n = textureSample(tNoise, tNoise_s, p.xz * .021 + vec2f(uTime * .006, uTime * .004)).r * .6 + textureSample(tNoise, tNoise_s, p.xz * .067 - vec2f(uTime * .011, 0.)).r * .4;
-  var low = 1. - exp(-thick * uF.y * ss(.22, .85, n) * 2.4 * ss(top, 0., p.y)); let deep = 1. - exp(-max(0., -p.y) * uF.z); var far = 1. - exp(-max(0., L - uF.w) * .018); if (z >= 1.) { far *= uAir; low *= uAir; }
+  var low = 1. - exp(-thick * uF.y * ss(.22, .85, n) * 2.4 * ss(uF.x, 0., gy)); let deep = 1. - exp(-max(0., -gy) * uF.z); var far = 1. - exp(-max(0., L - uF.w) * .018); if (z >= 1.) { far *= uAir; low *= uAir; }
   var ab = uLow; if (deep > .02 && d.y < -.02) { let v1 = (uEye + d * ((-5. - y0) / d.y)).xz; let v2 = (uEye + d * ((-14. - y0) / d.y)).xz; let w1 = textureSample(tNoise, tNoise_s, v1 * .013 + uTime * vec2f(.0022, .0013)).r; let w2 = textureSample(tNoise, tNoise_s, v2 * .017 - uTime * vec2f(.0016, .0024) + w1 * .12).r; let w3 = textureSample(tNoise, tNoise_s, v1 * .051 + w2 * .2).r; let m1 = ss(.40, .82, w1 * .72 + w3 * .28); let m2 = ss(.45, .85, w2); ab = uLow * (.05 + 1.05 * m1 * m1 + .55 * m2 * m2); }
   let a = 1. - (1. - low) * (1. - deep) * (1. - far); let c = mix(uFogC, ab, deep) * a; var s = vec3f(0.);
   for (var i = 0; i < ${NL}; i++) { if (i >= uN) { break; } let o = uL[i].xyz - uEye; let b = dot(o, d); let c2 = dot(o, o) - b * b; let w = uL[i].w; let k = 1. / sqrt(c2 + w); let I = (atan((L - b) * k) + atan(b * k)) * k; let e = c2 / (uC[i].w * uC[i].w); s += uC[i].rgb * I * max(0., 1. - e) * max(0., 1. - e); }
   let nr = min(1., length(uEye - uHero) / 17.); s *= (.55 + .9 * n) * (1. - deep * .7) * nr * nr; s /= 1. + max(0., max(s.r, max(s.g, s.b)) - .05) * 3.2;
-  return vec4f(c + s, 1. - a); }`, [...LIB, zAt]);
+  return vec4f(c + s, 1. - a); }`, [...LIB, zAt, upOf]);
 
 const DOWN = wgslFn(`fn down(u: vec2f, t: texture_2d<f32>, t_s: sampler, px: vec2f, first: f32) -> vec4f {
   var O = array<vec3f, 13>(vec3f(-2., 2., .03125), vec3f(0., 2., .0625), vec3f(2., 2., .03125), vec3f(-2., 0., .0625), vec3f(0., 0., .125), vec3f(2., 0., .0625), vec3f(-2., -2., .03125), vec3f(0., -2., .0625), vec3f(2., -2., .03125), vec3f(-1., 1., .125), vec3f(1., 1., .125), vec3f(-1., -1., .125), vec3f(1., -1., .125));
@@ -48,7 +48,7 @@ const OUT = (() => { const far = wgslFn('fn far(t: texture_depth_2d, p: vec2f, m
   let g = fract(sin(dot(fc + fract(uTime) * 61., vec2f(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); return vec4f(x * uFade, 1.); }`, [...LIB, mist]); })();
 
 const BUILD = {
-  fog: (U) => FOG({ u: uv(), tDepth: node(U.tDepth), ...tex('tNoise', U.tNoise), uL: node(U.uL), uC: node(U.uC), ...plain(U, ['uN']) }),
+  fog: (U) => FOG({ u: uv(), tDepth: node(U.tDepth), ...tex('tNoise', U.tNoise), ...tex('tUp', U.tUp), uL: node(U.uL), uC: node(U.uC), ...plain(U, ['uN']) }),
   down: (U) => DOWN({ u: uv(), ...tex('t', U.t), ...plain(U) }),
   up: (U) => UP({ u: uv(), ...tex('t', U.t), ...tex('t2', U.t2), ...plain(U) }),
   out: (U) => { const W = node(U.uW), P = plain(U); return OUT({ u: uv(), fc: screenCoordinate.xy, ...tex('tMain', U.tMain), ...tex('tFog', U.tFog), ...tex('tBloom', U.tBloom), ...tex('tVeil', U.tVeil), ...tex('tNoise', U.tNoise), ...tex('tLine', U.tLine), tDepth: node(U.tDepth), w0: W.element(0), w1: W.element(1), w2: W.element(2), w3: W.element(3), ...P }); },

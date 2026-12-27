@@ -384,7 +384,7 @@ class Model:
         with open(path, 'wb') as fh:
             fh.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_)))
             fh.write(struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(bin_), 0x004E4942) + bytes(bin_))
-        log(f'  wrote {os.path.relpath(path, ROOT)} ({os.path.getsize(path) / 1024:.0f} KB, {len(F)} tris, {len(self.bn)} bones)')
+        log(f'  wrote {os.path.basename(path)} ({os.path.getsize(path) / 1024:.0f} KB, {len(F)} tris, {len(self.bn)} bones)')
 
 
 SLOTS = ['body', 'head', 'hair', 'torso', 'hands', 'arms', 'thighs', 'feet', 'helm', 'chest', 'shoulders', 'gloves', 'legs', 'boots', 'back', 'tail']          # what a vertex is worn as (heroes)

@@ -103,7 +103,7 @@ const MADE = {
 };
 const D = { wake: 1, attack: .55, die: 1.2, roar: 2.4, wail: 1.4 };
 /** A land that is only fetched when somebody goes there brings its voices with it (lands/bring.js): make({ D, R }), how long each kind of cry is and a number between two. */
-export const teach = (make) => Object.assign(VOICES, make({ D, R }));
+export const teach = (make) => Object.assign(VOICES, make({ D, R })); export const voiced = (n) => n in VOICES;
 /** And the noises of its own things and deeds: make({ R }), one for every name: (A, c, o, t, r). */
 export const instruments = (make) => Object.assign(MADE, make({ R }));
 const VOICES = {                                                                // each thing speaks in its own way, all of them badly

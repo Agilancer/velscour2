@@ -19,15 +19,17 @@ def frame(y, z):
     y = y.normalized(); z = (z - y * z.dot(y)).normalized(); x = y.cross(z); return Matrix((x, y, z)).transposed()
 
 def read(path):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)          # never read_factory_settings: in a running Blender it switches the bridge (and every add-on) off
+    for S in (bpy.data.actions, bpy.data.armatures, bpy.data.meshes):
+        for x in list(S): S.remove(x)
     bpy.ops.import_scene.fbx(filepath=path)
     a = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); s = bpy.context.scene; pre = next(b.name for b in a.data.bones if b.name.endswith('Hips'))[:-4]
     W = a.matrix_world; R0 = {}; H0 = {}
     for b in a.data.bones: R0[b.name[len(pre):]] = (C @ (W.to_3x3().normalized() @ b.matrix_local.to_3x3())).normalized(); H0[b.name[len(pre):]] = C @ (W @ b.head_local)
     leg = (H0['LeftLeg'] - H0['LeftUpLeg']).length + (H0['LeftFoot'] - H0['LeftLeg']).length; F0 = {n: frame(H0[c] - H0[n], Vector((0, 0, 1))) for n, c in LIMB}
-    f0, f1 = (int(round(v)) for v in a.animation_data.action.frame_range); q, p, k = [], [], []
-    for f in range(f0, f1 + 1):
-        s.frame_set(f); D = {}; B = {}
+    f0, f1 = a.animation_data.action.frame_range; q, p, k = [], [], []; pace = s.render.fps / s.render.fps_base / 30; n30 = int(round((f1 - f0) / pace))          # pack.py counts thirty pictures a second; a file may have been saved with sixty
+    for i in range(n30 + 1):
+        f = min(f1, f0 + i * pace); s.frame_set(int(f), subframe=f - int(f)); D = {}; B = {}
         for b in a.pose.bones:
             n = b.name[len(pre):]
             if 'Hand' in n and n not in ('LeftHand', 'RightHand'): continue
@@ -37,10 +39,11 @@ def read(path):
     q = np.array(q)
     for i in range(1, len(q)): q[i][np.sum(q[i] * q[i - 1], 1) < 0] *= -1
     r = np.array([list(H0[n] / leg) for n in ['Hips'] + FEET + ['LeftUpLeg']])
-    return dict(q=q.astype('f4'), p=np.array(p, 'f4'), k=np.array(k, 'f4'), rest=r.astype('f4'), fps=np.float32(s.render.fps / s.render.fps_base))
+    return dict(q=q.astype('f4'), p=np.array(p, 'f4'), k=np.array(k, 'f4'), rest=r.astype('f4'), fps=np.float32(30))
 
-if __name__ == '__main__':
-    src, out = sys.argv[1], sys.argv[2]; want = sys.argv[3].lower() if len(sys.argv) > 3 else ''; part = [int(v) for v in sys.argv[4].split('/')] if len(sys.argv) > 4 else [0, 1]; seen = {}; L = []
+ARGV = globals().get('ARGS') or (sys.argv[1:] if __name__ == '__main__' else None)          # in a running Blender: runpy.run_path('tools/motion/read.py', init_globals={'ARGS': [packs, npz, '', '0/3']})
+if ARGV:
+    src, out = ARGV[0], ARGV[1]; want = ARGV[2].lower() if len(ARGV) > 2 else ''; part = [int(v) for v in ARGV[3].split('/')] if len(ARGV) > 3 else [0, 1]; L = []; os.makedirs(out, exist_ok=True)
     for d in sorted(os.listdir(src)):
         for f in sorted(os.listdir(os.path.join(src, d))):
             if not f.lower().endswith('.fbx') or 'x bot' in f.lower() or want not in (d + '/' + f).lower(): continue

@@ -18,6 +18,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Nothing is sold for money, nothing waits for a clock.
 
 ## Making things
+- **O** Every place of the world first gets a version one can play, then the critics go through them one by one (27 December 2026; `briefs/quick_land.md`). A quick place is merged with the sentence that no critic has seen it.
+- **S** Pictures and walks are made on the graphics card of the machine where there is one (`tools/tests/lib.js`; `GL=soft` for the processor): the owner asked for it.
 - **O** All Meshy credits may be used; three critics on every model; sister repositories `bm` and `velscourtactics` may be used, made over until nobody can pick them out.
 - **O** Two uploaded FBX files and the rig kit are not to be used. The Mixamo packs are used, **converted only** (`assets/motion/*.bin`): the originals may not lie in a public repository.
 - **S** Meshy's *smart topology* at about 6,000 to 26,000 triangles, painted afterwards by hand-written painters (`touch*.py`): raw textures are too bright, too even and too red.
@@ -27,6 +29,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Relief (normal maps) is measured, not believed: many arrive upside down (`relief.py`).
 
 ## Engine
+- **O** Stairs and height differences in every land, the finished ones too (27 December 2026; three pictures of another game were an inspiration for the stairs, not for the look). **S** The game goes on thinking on a flat floor and only the picture is lifted (`render/lift.js`): not one skill, foe or blow had to be touched, and nothing can fall through a stair. The land always rises away from the eye.
 - **S** No build step, no framework, three.js in the repository: any session can change anything within a minute and the owner can host it anywhere.
 - **S** One light grid instead of the renderer's lights: a hundred lamps cost what five did.
 - **S** One blood map over the whole floor instead of decals: it never runs out.
@@ -47,6 +50,22 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Six ways and no more (Bag, Skills, The God, Debts, Map, Settings), always in the same order at the same edge, so that from any panel any other is one touch away. Not in a shop: there one has come for one thing.
 - **S** A thing is tried on by touching it, and one list says what would change. Two windows with numbers side by side were what the owner called illogical.
 - **O** The logo never lies over the hero. **S** Not by moving it, but by giving it a place of its own in the grid and measuring the hero into the window that is left (`core/measure.js`).
+
+## How the Paladin moves
+- **O** All of him afresh, out of one pack of sword and shield, fitted to his body; his skeleton may be changed for it. **S** So he has a set of his own (`assets/motion/paladin.bin`): what is bent to his shoulders and his shield would be wrong on anybody else.
+- **O** (27 December 2026) Free recordings may join that one pack where it has nothing to give: Mesh2Motion, CC0, brought on to his bones with Rokoko in Blender. **S** Eight moves and no more: four plain blows, a guard, a hurt, a second death, the ram of the charge. They lie in a set of their own (`assets/motion/rokoko.bin`), any hero may take from it, and being CC0 they may stand in a public repository.
+- **S** Seven plain blows follow each other in a fixed order, the heaviest last, as the three did before them.
+- **S** What the eye forgives is measured: a dozen tests had nothing to say about an arm through its own shield or a boot pushed over the floor. Now two do (`forearm.mjs`, `glide.mjs`).
+- **O** His legs stand and go as wide as a man's. **S** So there is a measure for it (`stance.mjs`), and the boots are drawn in while the game runs (`moves.track`), not in the recordings: one number a hero, to be turned until it looks right, and a stand that is wide on purpose stays possible.
+- **S** The free recordings for the other nineteen lie in a small set for each of them (`assets/motion/<hero>.bin`, 12 to 38 KB), not in one large one: they are bent to his own shoulders, and a phone fetches only those of the hero it plays.
+- **S** The recordings are fitted before they are packed, not while the game runs: it costs a phone nothing, and what is wrong can be looked at.
+- **S** The shield's way round the mace is worked out beforehand too (`ward.mjs`). A rule that acts in the moment of the blow would always come too late: an arm needs a tenth of a second to open a door.
+- **S** His skin was hung on the new joints by the weights of a mannequin made for recordings of this kind; paint, cuts and cloth stayed.
+- **S** What is calf and what is coat is decided by the old weights, not by the painted regions: these called his calves "torso". So every suit is built from its untouched model, however often it is done.
+- **S** Where a coat had nothing under it, breeches are drawn in from the mannequin: 420 triangles and no new paint, against a hole one looks through at every long step.
+- **S** Running, he carries the mace over his shoulder, not upright as the recording has it: before the breast it is gold on cream, and from above he had nothing in his hand.
+- **S** His old approvals (rounds 6 to 9) do not count for the new motion. The other nineteen keep theirs: every new rule of the rig acts only for those who ask for it.
+- **O** When he is not in combat, the weapon is on his hip and the shield on his back. **S** So it will be with every fighter, each thing in a place of its own; the Paladin first. Drawing never holds up a blow: a foe who comes suddenly is struck, not waited for.
 
 ## Things that break, and the smith
 - **O** Tons of things that break, with physics; a finger always breaks them, the hero alone does it rarely; good things and goods for the crafts fall out and fly into the bag. **S** One blow in four breaks what it happens to hit, and now and then the hero turns aside for one thing: it is there for the hands, and it must look like life, not like cleaning.

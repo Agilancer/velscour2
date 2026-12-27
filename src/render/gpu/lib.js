@@ -16,6 +16,9 @@ export const tex = (name, h) => { const n = node(h); return { [name]: n, [name +
 export const plain = (U, ints = []) => { const o = {}; for (const k in U) { const v = U[k].value; if (v !== null && !v?.isTexture && !Array.isArray(v)) o[k] = node(U[k], ints.includes(k) ? 'int' : undefined); } return o; };
 
 /** What every twin may call. */
+/** The height of the ground (render/lift.js): upOf(tUp, tUp_s, uUp, p) is its `upOf(p)`. */
+export const upOf = wgslFn('fn upOf(tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f, p: vec2f) -> vec4f { if (uUp.z < .5) { return vec4f(0.); } let q = p * uUp.xy; if (q.x < -.5 || q.y < -.5 || q.x > 1.5 || q.y > 1.5) { return vec4f(0.); } return textureSampleLevel(tUp, tUp_s, q, 0.); }');
+
 export const LIB = [
   wgslFn('fn ss(a: f32, b: f32, x: f32) -> f32 { let t = clamp((x - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }'),
   wgslFn('fn ss2(a: vec2f, b: vec2f, x: vec2f) -> vec2f { let t = clamp((x - a) / (b - a), vec2f(0.), vec2f(1.)); return t * t * (3. - 2. * t); }'),

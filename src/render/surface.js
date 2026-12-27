@@ -4,9 +4,12 @@
 //   wounds    creatures: open wounds, blood soaked in, frost, burning, the flash of a blow, dissolving
 //   fade      scenery between the camera and the hero melts into dots
 //   ground    the floor: three surfaces blended by the area map, puddles, moisture
+//   up        how it learns how high the ground lies under it (render/lift.js): by itself from where its foot stands, all of it alike and leaning with the slope; 'own': the geometry
+//             brings it along (attribute up: height, slope along x, slope along z). What has no such attribute stands at nought. Anything else: where its foot is, as GLSL (vW.xz: every point for itself)
 // The numbers in WORLD are shared by every material; they change once a frame.
 import * as THREE from 'three';
 import { GPU } from './gpu.js';
+import { UP, UPGLSL } from './lift.js';
 
 export const WORLD = {
   tGrid: { value: null }, tLights: { value: null }, uGrid: { value: new THREE.Vector4(0, 0, 32, 2) },      // corner x, z; cells; cell size
@@ -19,7 +22,7 @@ export const WORLD = {
 
 const COMMON = /* glsl */`
 uniform highp sampler2D tGrid, tLights; uniform sampler2D tGore, tNoise; uniform vec4 uGrid, uGore; uniform float uTime, uFade, uWet, uBloodK; uniform vec3 uHero, uEye, uBloodCol, uRim, uLift;
-varying vec3 vW; varying vec3 vWN;
+varying vec3 vW; varying vec3 vWN; varying float vUp; uniform vec4 uUp;
 float n1(vec2 p) { return texture2D(tNoise, p).r; }
 float bayer(vec2 p) { ivec2 q = ivec2(p) & 3; int i = q.x + q.y * 4; const float b[16] = float[16](0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.); return (b[i] + .5) / 16.; }
 `;
@@ -50,11 +53,11 @@ const GRID = /* glsl */`
 const FRAG_MAP = /* glsl */`
 float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1., gSlime = 0., gEye = 0., gBone = 0., gDome = 0.; vec2 gGoreN = vec2(0.); vec3 gWobble = vec3(0.);
 #ifdef USE_FADE
-{ vec3 toE = uEye - uHero; float L = length(toE); vec3 u = toE / L, q = vW - uHero - vec3(0., 1., 0.); float t = dot(q, u); 
+{ vec3 toE = uEye - uHero; float L = length(toE); vec3 u = toE / L, q = vW - uHero + vec3(0., vUp - uUp.w - 1., 0.); float t = dot(q, u); 
   #ifdef USE_ROOF
     if (vRoof > .02 && vP.y > ROOF_FROM && vRoof * uFade * .97 > bayer(gl_FragCoord.xy)) discard;      // a roof goes as one piece: nobody looks for himself through a hole that wanders
   #endif
-  if (t > .9 && vW.y > .55) { float d = length(q - u * t), k = smoothstep(2.6, 1.5, d) * smoothstep(.9, 2.2, t) * uFade * smoothstep(.5, 1.3, vW.y); if (k * .9 > bayer(gl_FragCoord.xy)) discard; } }
+  if (t > .9 && vW.y > .55 && vUp > uUp.w - 6.) { float d = length(q - u * t), k = smoothstep(2.6, 1.5, d) * smoothstep(.9, 2.2, t) * uFade * smoothstep(.5, 1.3, vW.y); if (k * .9 > bayer(gl_FragCoord.xy)) discard; } }
 #endif
 #ifdef USE_GORE
 { vec3 wn = normalize(vWN); float up = smoothstep(.15, .7, wn.y), h = max(0., vW.y); vec2 q = vW.xz + wn.xz * (.12 + .35 * (1. - up)); vec2 gu = q / uGore.x;
@@ -171,12 +174,13 @@ export function surface(mat, opts = {}) {
   if (o.uniforms) Object.assign(own, o.uniforms);
   if (o.slime) own.uSkull = { value: o.slime.isVector3 ? o.slime : new THREE.Vector3(.004, o.slime, .012) };
   const D = mat.defines = { ...(mat.defines || {}), ...(o.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
-  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.key || '']); mat.customProgramCacheKey = () => key;
+  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.up || '', o.key || '']); mat.customProgramCacheKey = () => key;
   mat.userData.u = own; if (GPU.on) return GPU.surface(mat, o, key);
   mat.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, WORLD, own);
+    Object.assign(s.uniforms, WORLD, own, UP);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      varying vec3 vW; varying vec3 vWN; varying vec3 vP;
+      varying vec3 vW; varying vec3 vWN; varying vec3 vP; varying float vUp;
+      ${o.up === 'own' ? 'attribute vec3 up; uniform vec4 uUp;' : UPGLSL}
       #ifdef SLIME
         varying vec3 vN0, vRd;
       #endif
@@ -198,9 +202,15 @@ export function surface(mat, opts = {}) {
         #ifdef USE_INSTANCING
           wq = instanceMatrix * wq; wn = mat3(instanceMatrix) * wn;
         #endif
-        vW = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; }
+        vW = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; 
+        { vec4 uo = vec4(0., 0., 0., 1.);
+        #ifdef USE_INSTANCING
+          uo = instanceMatrix * uo;
+        #endif
+        uo = modelMatrix * uo; ${o.up === 'own' ? 'vUp = up.x + dot(up.yz, vW.xz - uo.xz);' : `vec2 uf = ${o.up || 'uo.xz'}; vec4 uh = upOf(uf); vUp = uh.x + dot(clamp(vW.xz - uf, -1.2, 1.2), uh.yz);`} }
+        mvPosition.xyz += mat3(viewMatrix) * vec3(0., vUp, 0.); gl_Position = projectionMatrix * mvPosition; }
       #ifdef SLIME
-        vRd = (vW - cameraPosition) * mat3(modelMatrix);
+        vRd = (vW + vec3(0., vUp, 0.) - cameraPosition) * mat3(modelMatrix);
         #ifdef USE_SKINNING
           vRd = vRd * mat3(skinMatrix);                                         // the way the eye looks, as the body sees it that has not moved
         #endif

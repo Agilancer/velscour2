@@ -48,7 +48,7 @@ export function lay(c, was, own, sound) {
   const keys = was.keys?.map(([t, v, e]) => [D(t * a / b), Object.fromEntries(Object.entries(v).filter(([x]) => has(x))), e]).filter((v) => Object.keys(v[1]).length); if (keys?.length) c.keys = keys; if (sound) c.ev = was.ev.map(([t, e]) => [Math.max(.01, D(t + a - b)), e]); c.dur = Math.max(c.dur, keys?.length ? keys[keys.length - 1][0] : 0, c.ev[c.ev.length - 1][0] + .1); return c;
 }
 /** A stretch of a recording as it is: hurts, deaths, idling. */
-export const take = (mo, from, to, o = {}) => ({ parts: [{ mo, from, rate: o.rate || 1, t0: 0, t1: D((to - from) / (o.rate || 1)) }], dur: D((to - from) / (o.rate || 1)), ev: o.ev || [], out: o.out ?? .22, fade: o.fade ?? .07, ...(o.full ? { full: true } : {}), ...(o.hold ? { hold: true } : {}), ...(o.loop ? { loop: true } : {}), ...(o.keep ? { keep: o.keep } : {}), ...(o.keys ? { keys: o.keys } : {}) });
+export const take = (mo, from, to, o = {}) => ({ parts: [{ mo, from, rate: o.rate || 1, t0: 0, t1: D((to - from) / (o.rate || 1)) }], dur: D((to - from) / (o.rate || 1)), ev: o.ev || [], out: o.out ?? .22, fade: o.fade ?? .07, ...(o.full ? { full: true } : {}), ...(o.hold ? { hold: true } : {}), ...(o.loop ? { loop: true } : {}), ...(o.keep ? { keep: o.keep } : {}), ...(o.keys ? { keys: o.keys } : {}), ...(o.steps ? { steps: o.steps } : {}) });
 // How a body takes a blow and how it dies; which way it was hit decides (game.js: wince, topple).
 export const reel = (m, a, b, r = 1.5) => take(m, a, b, { rate: r, out: .2, fade: .09 });
 const TEAR = { 'dead/dying': [2.1, 2.2] };                                                      // where a recording is torn: from, to, in its own seconds; it is mended over four tenths of a second

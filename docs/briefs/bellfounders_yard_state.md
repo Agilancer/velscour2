@@ -69,5 +69,5 @@ They need 8 and APPROVE from all three. **One of nine bodies has it.**
 | Wizard, seed 5 | 431 | 242 | 54 s | 0 | 0 |
 
 Both came to the end by themselves; nobody ever stood still. The other classes walked it before the bodies were built anew, not since.
-A picture at middling quality (Paladin, near the gate, four foes awake): 106 draws, 174 thousand triangles; aim 140 and 320, limit 330 and 700. A crowd in the guardian's room has not been measured since. Fetched before the first step: 48 MB.
+A picture at middling quality (Paladin, 19 foes about, four of them awake): 106 draws, 174 thousand triangles; aim 140 and 320, limit 330 and 700. A crowd in the guardian's room has not been measured since. Fetched before the first step: 48 MB.
 Looked at in the game after the last build: all twelve rooms, all nine bodies side by side, eight fights upright on a phone, the guardian's deeds and his death. Not looked at again: a phone lying on its side, a desktop.

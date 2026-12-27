@@ -2,7 +2,7 @@
     blender -b --factory-startup -P tools/blend/run.py -- stiltwick <out> [name ...]        then tools/blend/bake.py, then tools/blend/quickhouse.py sizes <out> src/lands/stiltwick/houses.js"""
 from quickhouse import *
 from quickhouse import make, BOOK
-WASH, RED, TAR, OLD = 'lime#cdbf9a', '#b03a26', 'board#201d1e', 'beam#4a4238'
+WASH, RED, TAR, OLD = 'plaster#c4b792', '#b03a26', 'board#201d1e', 'beam#4a4238'
 all_ = dict(flood=1.35, trim=OLD, glow='#ffa03c', signs='#d8cba6', moss=0.)
 
 # ------------------------------------------------------------------------------------------------ the houses: one washed white, one boarded, one that was a boat

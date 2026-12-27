@@ -162,14 +162,15 @@ def house(name, wide=None, deep=None, storeys=None, jut=None, up=0., foot='posts
             T.add(cube((0, up - .16, 0), (2 * W + .16, .18, 2 * D + .16), g), tm)
     # ---- the roof
     ev, cs, cs2 = eaves, T.st(cover), T.st(cover, .90); tp, soft = math.tan(math.radians(pitch)), cover.split('#')[0] in ('thatch', 'reed', 'moss'); fx, fz, bz = Wd[-1] + .02, Fr[-1] + .02, -D - .02; hole = broken > .25; ridge = top
-    def slope(e0, e1, r0, r1, sink=0., out=.0, rows=None, t=None, last=True):
+    def slope(e0, e1, r0, r1, sink=0., out=.0, rows=None, t=None, under=.06):
         """One side of a roof, laid in courses from the eave (e0 to e1) up to the ridge (r0 to r1); sink: how far its middle has gone down."""
         e0, e1, r0, r1 = (A3(*x) for x in (e0, e1, r0, r1)); L = np.linalg.norm((r0 + r1 - e0 - e1) / 2); wide_ = np.linalg.norm(e1 - e0); m = rows or max(3, int(L / (.62 if soft else .44))); nu = max(2, int(wide_ / .85)); th = t or (.17 if soft else .055); nn = unit(np.cross(e1 - e0, (r0 + r1 - e0 - e1) / 2)); nn = nn if nn[1] > 0 else -nn; X = np.linspace(0, 1, nu + 1); w = lambda x, v: (e0 + (e1 - e0) * x) * (1 - v) + (r0 + (r1 - r0) * x) * v - A3(0, sink * (4 * x * (1 - x)) * (.35 + .65 * v), 0)
         for i in range(m):
             v0, v1 = i / m, min(1., (i + 1.28) / m); a = [w(x, v0) + nn * (th * (1.6 if i == 0 and soft else 1.) + g.normal(0, .010)) - unit(r0 + r1 - e0 - e1) * (g.uniform(-.02, .09) if not soft else g.uniform(0, .05)) for x in X]; b = [w(x, v1) + nn * .004 for x in X]; c = [p - nn * (th * (1.5 if soft else .9) + (.10 if i == 0 else 0)) for p in a]; V = np.array(a + b + c); k = nu + 1; F = [f for j in range(nu) if not (hole and .3 < X[j] < .3 + broken * .35 and .25 < v0 < .25 + broken * .5) for f in ((j, j + 1, k + j + 1), (j, k + j + 1, k + j), (2 * k + j, 2 * k + j + 1, j + 1), (2 * k + j, j + 1, j))]
             if not F: continue
             F = np.array(F); q = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]) @ nn; F = F if q > 0 else F[:, ::-1]; ph = near(0, 5); U = np.array([(v0 * L, x * wide_ + ph) for x in X] + [(v1 * L, x * wide_ + ph) for x in X] + [(v0 * L - .1, x * wide_ + ph) for x in X]); T.add((V, F, U), cs if i % 2 else cs2 if not soft else cs)
-        V = np.array([w(x, v) - nn * .06 for v in (0, 1) for x in X]); F = grid(None, nu, 1); q = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]) @ nn; T.add((V, F if q < 0 else F[:, ::-1], None), td)          # its underside, dark
+        if not under: return
+        V = np.array([w(x, v) - nn * under for v in (0, 1) for x in X]); F = grid(None, nu, 1); q = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]) @ nn; T.add((V, F if q < 0 else F[:, ::-1], None), td)          # its underside, dark
         if hole: V = np.array([w(x, v) - nn * .22 for v in (.2, .9) for x in (.25, .75)]); T.add((V, np.array([(0, 1, 3), (0, 3, 2)]) if np.cross(V[1] - V[0], V[3] - V[0]) @ nn > 0 else np.array([(0, 3, 1), (0, 2, 3)]), None), dark); [T.add(plank(w(x, .15), w(x + near(-.05, .05), .92), .12, .10, g, nn), tm) for x in (.36, .5, .62)]
     def comb(a, b, w=.26, sink=0.):
         a, b = A3(*a), A3(*b); m = max(2, int(np.linalg.norm(b - a) / .8)); Q = [a + (b - a) * t - A3(0, sink * 4 * t * (1 - t), 0) for t in np.linspace(0, 1, m + 1)]; T.add(tube(Q, [w * .5 * (1 + g.normal(0, .08)) for _ in Q], 6, flat=.8), cs if soft else td)
@@ -191,8 +192,8 @@ def house(name, wide=None, deep=None, storeys=None, jut=None, up=0., foot='posts
         else: steps_ = [(1.0, .0, tp)]
         y = y0 - (ev * tp if roof in ('hip', 'tent') else .12)
         for s0, s1, sl in steps_:
-            m = min(a, b); a0, b0, a1, b1 = (a - m * (1 - s0), b - m * (1 - s0), a - m * (1 - s1), b - m * (1 - s1)) if roof != 'tent' else (a * s0, b * s0, a * s1, b * s1); hh = m * (s0 - s1) * sl; y2 = y + hh; sk = sag if s1 < .1 else 0
-            slope((-a0, y, mz + b0), (a0, y, mz + b0), (-a1, y2, mz + b1), (a1, y2, mz + b1), sk); slope((a0, y, mz + b0), (a0, y, mz - b0), (a1, y2, mz + b1), (a1, y2, mz - b1)); slope((-a0, y, mz - b0), (-a0, y, mz + b0), (-a1, y2, mz - b1), (-a1, y2, mz + b1)); slope((a0, y, mz - b0), (-a0, y, mz - b0), (a1, y2, mz - b1), (-a1, y2, mz - b1), rows=3)
+            m = min(a, b); a0, b0, a1, b1 = (a - m * (1 - s0), b - m * (1 - s0), a - m * (1 - s1), b - m * (1 - s1)) if roof != 'tent' else (a * s0, b * s0, a * s1, b * s1); hh = m * (s0 - s1) * sl; y2 = y + hh; sk = sag if s1 < .1 else 0; un = 0 if s0 < 1 else .06 if s1 < .1 else .16
+            slope((-a0, y, mz + b0), (a0, y, mz + b0), (-a1, y2, mz + b1), (a1, y2, mz + b1), sk, under=un); slope((a0, y, mz + b0), (a0, y, mz - b0), (a1, y2, mz + b1), (a1, y2, mz - b1), under=un); slope((-a0, y, mz - b0), (-a0, y, mz + b0), (-a1, y2, mz - b1), (-a1, y2, mz + b1), under=un); slope((a0, y, mz - b0), (-a0, y, mz - b0), (a1, y2, mz - b1), (-a1, y2, mz - b1), rows=3, under=un)
             [T.add(tube([(e * a0, y + .05, mz + f * b0), (e * a1, y2 + .05, mz + f * b1)], [.10, .09], 5), cs if soft else td) for e in (-1, 1) for f in (1, -1)]; y = y2
         ridge = y; comb((-a1 - .05, ridge + .04, mz + b1), (a1 + .05, ridge + .04, mz - b1), .28, sag) if a1 > .3 or b1 > .3 else T.add(tube([(0, ridge - .1, mz), (0, ridge + .8, mz)], [.07, .02], 6), T.st('iron'))
     if roof == 'lean':

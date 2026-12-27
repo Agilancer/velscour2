@@ -24,6 +24,7 @@ export const LATER = {
   charcoal_camp: () => import('./charcoal_camp/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
   black_wood: () => import('./black_wood/index.js'),
+  moth_cathedral: () => import('./moth_cathedral/index.js'),
   labyrinth_green: () => import('./labyrinth_green/index.js'),
 };
 const here = {};

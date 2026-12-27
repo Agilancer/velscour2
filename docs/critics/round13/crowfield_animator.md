@@ -151,3 +151,18 @@ Judged from `court13c/looks`, `court13c/grid` and `court13c/line_a_now.png`, all
 5. [should] the pale arm that wanders through the straw in walk and run: not shown again, so it stays open.
 
 **The other verdicts:** all twelve stand as in the second look; in `motion.js` only the rick's falls have changed since. One reservation: `rook_nurse.glb` and `straw_bride.glb` were built anew after the pictures I judged, with new weights. In the land picture both stand whole, but I have not seen the new meshes move, so their 8 holds for the old ones until one `moves` sheet of each has been looked at (skirt against shins in walk and run, the three deaths).
+
+**The two rebuilt bodies**, judged from `court13c/moves` (both sheets are newer than the models), enlarged. The reservation above is lifted: both keep their verdict, no must.
+
+### rook_nurse: 8 APPROVE
+1. Skirt against shins, walk and run, from the side, the front and the game's camera: clean. Only feet show under the hem, no shin comes through, no foot stands alone.
+2. The right hand now lies on the rim of the nest and stays there through the whole round, and the sleeve closes over the elbow. That cures the old point about the stump; the walk is better for it.
+3. All three deaths end flat, nothing rises again.
+4. [should] `dieS` 1.15: a bare leg with a cut-off knee stands out in front of the skirt; `dieB` 1.41: two pieces of leg come through it. Both are covered again in the next picture. It was so on the sheet of the second look too, and I overlooked it → front panels follow the thigh in the falls as they do in the walk, or draw the leg only from mid-shin down while she falls.
+5. [should] STILL `atk` .43 to .68: the left hand waves beside the nest. STILL `dieB` 1.15 to 1.41: the turn from belly to back is too fast.
+
+### straw_bride: 8 APPROVE
+1. Skirt against shins, walk and run: clean in all sixteen pictures (seen from the side only); clean in `sickles`, `train` and `atk` too.
+2. All three deaths end flat. [should] STILL `dieF` 1.37 to 1.87: the legs sweep round after she lies; STILL in all three the sickles stand upright about 20 cm over the floor, and in steel they catch the eye more than they did in black.
+3. [should] walk: the end of the train lies differently in every picture, and in picture 5 it stands on its edge, a white strip by itself behind her with floor between → more drag on the last bone, no roll about its length.
+4. [should] `atk` .60: the veil stands behind her back like the corner of a box → no stiffness upwards, let it fall.

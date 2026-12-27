@@ -20,6 +20,14 @@ def vein(T, ask, P, r=.012, c=HOT, k=1., rough=.4, m=3):
 def frozen(T, a, L, d=(0, -1, 0), r=.018, stuff='bronze', bone=None, n=6, bend=.02):
     """A drop that got no further."""
     a = V3(*a); d = unit(d); T.add(tube(spline([a, a + d * L * .4 + T.g.normal(0, bend, 3) * [1, 0, 1], a + d * L * .78, a + d * L], 2), np.array([1.25, 1.05, .72, .62, .95, .75, .15]) * r, n), stuff, bone=bone)
+def aged(T, at, k=1., hands='LR', elbows='LR', knees='', feet='', col=(.16, .10, .12), much=.7, soil=(.075, .058, .045)):
+    """What time does to whatever of somebody is not covered."""
+    for q in 'LR':
+        h, e = at['hand' + q], at['fore' + q]; d = unit(h - e)
+        if q in hands: T.spot(h + d * .02, .070 * k, col, much * .5, .6, h + d * .06 * k); T.spot(h + d * .13 * k, .058 * k, col, much, .6, h + d * .20 * k)
+        if q in elbows: T.spot(e, .040 * k, (.26, .11, .08), .4, .6)
+        if q in knees: T.spot(at['shin' + q] + [0, 0, .04], .045 * k, (.25, .11, .08), .45, .6)
+        if q in feet: f = at['foot' + q]; T.spot([f[0], .02, f[2] - .03], .085 * k, soil, .9, .95, [f[0] * 1.1, .015, f[2] + .16]); T.spot(f + [0, .02, 0], .06 * k, soil, .55, .95, f + [0, .12, 0])
 def breeches(T, at, stuff, legs=(.118, .092, .080), rest=(1., .80), seed=5, tris=2300, folds=.007, wide=1., deep=1., seat=.0, **k):
     """Trousers with a seat to them."""
     return garb(T, at, stuff, trunk=None, legs=legs, rest=rest, seed=seed, tris=tris, folds=folds, wide=wide, deep=deep, extra=lambda C, q: C.egg(q(0, .965, -.008), V3((.158 + seat) * wide, .100, (.124 + seat) * deep) * q.k, None, .06, bone='hips'), **k)
@@ -43,8 +51,8 @@ def apron(T, at, body, stuff='apron', top=.17, low=.55, w=(.13, .24, .30), seed=
 @make
 def slag_man():
     """He broke the slag and he poured. One night the ladle was fuller than he was careful, and he has been a little of each since."""
-    T = Thing('slag_man', 101, body=1, sat=.70, light=1.04, blood=.34, height=1.98, glow=(HOT, .5, .7)); g = T.g; at = T.at = joints(1.90, 1.10, 1.06, .97, .42, .09, ahead=.03); at['head'] = at['head'] + [-.035, -.015, .01]
-    q = man(T, at, wide=1.16, deep=1.12, gaunt=.22, bulk=1.24, belly=.55, tris=5200, head=dict(mouth=.55, gaunt=.45, nose=.8, brow=1.3, jaw=1.15, ears=(0, 1)), hands={'L': None, 'R': dict(curl=.18, thick=1.2)}, feet={'L': None, 'R': dict(toes=1)}); livid(T, at)
+    T = Thing('slag_man', 101, body=1, sat=.74, light=1.0, blood=.26, height=1.98, glow=(HOT, .5, .7)); g = T.g; at = T.at = joints(1.90, 1.10, 1.06, .97, .42, .09, ahead=.03); at['head'] = at['head'] + [-.035, -.015, .01]
+    q = man(T, at, wide=1.16, deep=1.12, gaunt=.22, bulk=1.24, belly=.55, tris=5200, head=dict(mouth=.55, gaunt=.15, nose=.9, brow=1.3, jaw=1.15, ears=(0, 1)), hands={'L': None, 'R': dict(curl=.18, thick=1.2)}, feet=None); aged(T, at, hands='R', elbows='R')
     body = [(q.V, q.F)]; A, E_, H, Ch, N_ = at['armL'], at['foreL'], at['handL'], at['chest'], at['neck']; d = unit(H - E_)
     # what he has been a little of: from the ear down to the fist, and once round the ribs
     v, f = crust(T, [('chest', Ch + [.05, .06, -.02], Ch + [.13, .20, -.02], .155, .135), ('chest', Ch + [.12, -.10, .02], Ch + [.10, .05, .02], .10, .13), ('armL', A + [-.03, .035, -.01], A + (E_ - A) * .55, .135, .098), ('armL', A + (E_ - A) * .5, E_ - (E_ - A) * .06, .088, .094), ('foreL', E_ + d * .02, H - d * .02, .098, .125), ('handL', H, H + d * .15, .135, .105), ('handL', H + d * .10 + [0, 0, .05], H + d * .22 + [0, -.02, .03], .070, .050)], amp=.022, f=11, tris=2500, seed=4); ask = on(v, f)
@@ -63,3 +71,29 @@ def slag_man():
         [frozen(T, c + [math.sin(x) * .133, .05 - .03 * math.cos(x), math.cos(x) * .133], L, r=.015, stuff='molten' if L > .2 else 'bronze') for x, L in ((.3, .24), (1.7, .12), (-1.2, .15))]
     held(T, at, 'R', ladle)
     T.spot(Ch + [-.04, .0, .16], .12, (.26, .07, .05), .55, .5, Ch + [.0, -.12, .16]); T.spot(at['armR'], .10, (.24, .08, .06), .4, .5); T.spot(at['hips'] + [.02, -.25, .22], .14, SOOT, .7, .9); T.spot(at['hips'] + [-.10, -.05, .2], .07, GORE, .8, .4, at['hips'] + [-.12, -.3, .22]); T.r['points'] = {'head': ('head', at['head'] + [0, .08, 0]), 'chest': ('chest', Ch), 'back': ('chest', Ch - [0, 0, .16]), 'handL': ('handL', H + d * .1)}; return T
+
+@make
+def rung_man():
+    """The bell came out well, and he came out of the top of it. He walks it from one side of its rim to the other, as one walks a wardrobe; and he has kept the tongue."""
+    T = Thing('rung_man', 102, body=1, sat=.86, light=1.06, blood=.42, height=2.05, scale=1.3); g = T.g; R, H = .62, .84; J = joints(1.80, 1.06, 1.12, 1., 1.22, .06, ahead=.05); up = V3(0, H + .02 - J['hips'][1] - .06, 0); J = {b: v + up for b, v in J.items()}; J['armR'] = J['armR'] + [0, .02, .02]
+    for q, sg, e, h in (('L', 1, (.115, -.265, .06), (.02, -.235, .17)), ('R', -1, (.125, -.255, .05), (.0, -.215, .20))): J['fore' + q] = J['arm' + q] + V3(sg * e[0], *e[1:]); J['hand' + q] = J['fore' + q] + V3(sg * h[0], *h[1:])
+    J['head'] = J['head'] + [.02, -.02, .02]; K = {**J, 'hips': V3(0, H - .06, 0)}; q = man(T, J, wide=1.05, gaunt=.72, bulk=1.05, tris=7400, legs='', k=.96, head=dict(mouth=1.05, gaunt=.65, nose=1., eyes=0, brow=1.1, ears=(0, 0), R=turn((-16, 0, 6)).T), hands=dict(curl=.22, long=1.08), claws=.008); p = q.p
+    hub = V3(0, .45, 0); T.at = {'hips': hub, 'spine': V3(0, H, .0), 'chest': J['chest'], 'neck': J['neck'], 'head': J['head'], **{b + s: J[b + s] for s in 'LR' for b in ('arm', 'fore', 'hand')}, 'rope1': J['neck'] + [.03, -.05, .10], 'rope2': J['neck'] + [.05, -.24, .19], 'rope3': J['neck'] + [.05, -.42, .20]}
+    T.kin = {'hips': None, 'spine': 'hips', 'chest': 'spine', 'neck': 'chest', 'head': 'neck', **{b + s: a + (s if a != 'chest' else '') for s in 'LR' for a, b in (('chest', 'arm'), ('arm', 'fore'), ('fore', 'hand'))}, 'rope1': 'chest', 'rope2': 'rope1', 'rope3': 'rope2'}; T.tips = {'head': J['head'] + [0, .2, 0], **{'hand' + s: J['hand' + s] + unit(J['hand' + s] - J['fore' + s]) * .16 for s in 'LR'}, 'rope3': J['neck'] + [.05, -.60, .19]}; T.rig = 'rung'
+    # the bell: it has a crack up the side, and its crown has gone where he came through
+    P = Y.ringed([(r * R, y / 1.505 * H) for r, y in Y.BELL[:13]], (.10, .30, .70), .016) + [(.31, H * .985), (.27, H + .012)]; V, F, _ = lathe(P, 48); a = np.arctan2(V[:, 0], V[:, 2]); u, f = hem(V, F, ~((np.abs(a - .62 - .13 * np.sin(V[:, 1] * 9)) < .055 * (1 - V[:, 1] / (H * .74))) & (V[:, 1] < H * .74))); T.add((V[u], f, None), 'greenbell', bone='hips'); V, F, _ = lathe([(r * R * .985, y / 1.505 * H) for r, y in Y.BORE], 24); T.add((V, F, None), 'bellin', bone='hips')
+    for i in range(6): a = i * TAU / 6 + .3; c = V3(math.sin(a), 0, math.cos(a)); L = (.13, .06, .10, .15, .05, .11)[i]; T.add(tube([c * .30 + UP * (H - .02), c * .335 + UP * (H + L * .7), c * (.31 if i % 2 else .27) + UP * (H + L)], [.036, .032, .026], 6, flat=.7), 'greenbell', bone='hips')
+    V, F, _ = lathe([(.285, H - .02), (.255, H + .035), (.205, H + .050), (.150, H + .075)], 18); V = V * (1 + .05 * nz(V, 7, 3))[:, None]; T.add((V, F, None), 'raw', bone='hips')
+    for a in np.linspace(0, TAU, 12)[:-1]: c = V3(math.sin(a) * .245, H + .02, math.cos(a) * .245); T.spot(c, .055, GORE, .9, .35, c + [math.sin(a) * .06, -.10 - .10 * abs(math.sin(a * 2.3)), math.cos(a) * .06])
+    for a, y, w in ((-.4, .30, .10), (.25, .22, .07), (1.5, .32, .09), (2.6, .28, .10), (-1.4, .34, .08), (3.7, .24, .08)): r = lambda y: np.interp(y, [b[1] / 1.505 * H for b in Y.BELL[2:13]], [b[0] * R for b in Y.BELL[2:13]]); T.spot((math.sin(a) * r(y + .3), y + .3, math.cos(a) * r(y + .3)), w * .8, VERD if a > 0 else (.40, .54, .46), .8, .75, (math.sin(a) * r(y - .15), y - .15, math.cos(a) * r(y - .15)))
+    T.spot((.30, .02, .52), .16, (.05, .045, .04), .8, .9); T.spot((-.42, .02, .42), .14, (.05, .045, .04), .8, .9)
+    # wax in his ears, that was his own idea; a rope round his neck, that was theirs
+    for s in (-1, 1): c = p(s * .076, -.004, -.010); T.add(lump((.020, .024, .024), g, c, .15, 2), 'tallow', bone='head'); T.add(tube([c + [s * .010, -.01, .004], c + [s * .016, -.05, .006], c + [s * .008, -.115, .012], c + [s * .004, -.15, .012]], [.014, .011, .012, .003], 5), 'tallow', bone='head')
+    [T.stitches([p(s * .046, .000, .070), p(s * .016, -.002, .088)], on(q.V, q.F), 4, .022, .0032, bone='head') for s in (-1, 1)]; T.spot(p(0, -.09, .09), .03, GORE, .9, .4, J['chest'] + [0, .02, .13]); T.spot(p(0, -.066, .080), .024, (.035, .010, .010), .95, .6)
+    c = J['neck'] + [0, .02, .006]; T.coil(c + [.004, .0, .012], (0, 1, -.42), (.066, .070), 2.3, .0145, bone='neck', stuff='bellrope', n=14); A = [T.at['rope1'], T.at['rope2'], T.at['rope3'], T.tips['rope3']]
+    for i in range(3): T.add(tube([A[i] + (A[i + 1] - A[i]) * t for t in (-.10, .5, 1.06)], [.017, .017, .017] if i < 2 else [.030, .032, .024], 7), 'sally' if i == 2 else 'bellrope', bone=f'rope{i + 1}')
+    T.straw(A[3], (0, -1, 0), 10, .10, .008, stuff='bellrope', bone='rope3', open_=.3, r=.012)
+    # the tongue: an iron pear on a stem, in his right hand, as long as his arm
+    h = J['handR'] + unit(J['handR'] - J['foreR']) * .072 + V3(.012, -.010, .0); d = unit([.10, .42, .90]); T.add(tube([h + d * t for t in (-.26, -.1, .1, .42, .50, .60, .68, .74, .80)], [.030, .021, .021, .024, .058, .088, .082, .048, .030], 10), 'oldbronze', bone='handR'); T.add(tube([h - d * .26 + V3(0, math.cos(x), math.sin(x)) * .045 for x in np.linspace(0, TAU, 10)], .013, 5), 'oldbronze', bone='handR'); T.spot(h + d * .64, .10, GORE, .85, .35); T.spot(h + d * .76, .06, (.42, .30, .12), .7, .3)
+    for s in 'LR': e, w = J['fore' + s], J['hand' + s]; T.spot(w, .05, (.16, .10, .12), .5, .6, w + unit(w - e) * .15); T.spot(e, .045, (.26, .11, .08), .5, .6)
+    T.spot(J['chest'] + [0, -.10, .12], .13, (.26, .10, .08), .45, .5); T.spot(J['hips'] + [0, .10, .11], .12, GORE, .7, .4); T.r['points'] = {'head': ('head', J['head'] + [0, .08, .02]), 'chest': ('chest', J['chest'] + [0, .05, .12]), 'back': ('chest', J['chest'] - [0, 0, .14]), 'handL': ('handL', T.tips['handL']), 'handR': ('handR', h + d * .6)}; return T

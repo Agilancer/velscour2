@@ -2,7 +2,8 @@
 // lean with it. The hoist turns whether anybody wants it to or not: the hundred go down, ten coffins come up. The widow's husband swings. And of the coffins in the floor some are not asleep.
 import { SWAY } from '../../world/drop.js';
 import { T, M } from '../../render/fx.js';
-const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), D45 = Math.PI / 4, DUST = [[.42, .37, .30], [.30, .26, .22], [.52, .47, .38]];
+import { say, DUST } from './common.js';
+const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), D45 = Math.PI / 4;
 export class HangingOssuary {
   constructor(G) {
     this.G = G; this.t = 0; this.a = [0, 0, 0, 0]; this.gust = 0; this.next = rnd(9, 14); this.lent = []; this.was = G.stage.rock; G.stage.rock = { x: 0, y: 0, r: 0 }; G.sway = this; this.hoist = null; this.seats = []; this.turn = 0; this.v = 0;
@@ -26,7 +27,7 @@ export class HangingOssuary {
     if (g > .05 && !h.dead) for (const u of [h, ...G.foes]) if (!u.dead && u.body?.rig?.kick) { const s = (u.swayT ||= rnd(0, 1)); if (this.t - s > .5) { u.swayT = this.t; } }
   }
   /** The whole floor goes. k: how far; a: which way. */
-  lurch(k = 1, a = rnd(0, TAU)) { const G = this.G, h = G.hero; this.k = k; this.dir = a; this.gust = 1; G.sound('oss_groan', h.x + rnd(-4, 4), h.z + rnd(-4, 4), .8 * k); for (let i = 0; i < 26; i++) G.fx.p.one({ x: h.x + rnd(-8, 8), y: rnd(2, 6), z: h.z + rnd(-8, 8), vx: rnd(-.3, .3), vz: rnd(-.3, .3), vy: rnd(-2.2, -.8), s: rnd(.03, .08), c: DUST[i % 3], a: .8, life: rnd(1.4, 2.6), t: T.dust, add: 0, lit: 1, g: .4 }); }
+  lurch(k = 1, a = rnd(0, TAU)) { const G = this.G, h = G.hero; this.k = k; this.dir = a; this.gust = 1; say(G, 'oss_groan', h.x + rnd(-4, 4), h.z + rnd(-4, 4), 'roar', 1); for (let i = 0; i < 26; i++) G.fx.p.one({ x: h.x + rnd(-8, 8), y: rnd(2, 6), z: h.z + rnd(-8, 8), vx: rnd(-.3, .3), vz: rnd(-.3, .3), vy: rnd(-2.2, -.8), s: rnd(.03, .08), c: DUST[i % 3], a: .8, life: rnd(1.4, 2.6), t: T.dust, add: 0, lit: 1, g: .4 }); }
   /** The great wheel. It stops, thinks, and goes on the other way. */
   wheel(dt) {
     const q = this.hoist; if (!q) return; const w = Math.sin(this.t * .115); this.turn = 1.05 * w; const a = this.turn, d = a * 4; q.wheel.rotation.set(0, D45, 0); q.wheel.rotateZ(a); const put = (m, x, y, line) => { const X = q.x + x * q.c, Z = q.z - x * q.s, s = SWAY.value; m.position.set(X + s.x * 3, y, Z + s.y * 3); m.rotation.set(s.y * .5, D45, -s.x * .5); if (line) { line.position.set(X, y, Z); line.scale.set(1.5, Math.max(.2, 1.4 - y), 1.5); line.rotation.set(0, D45, 0); } };

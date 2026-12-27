@@ -23,7 +23,7 @@ export const LATER = {
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */
 export const bring = (kit) => (LATER[kit] ? here[kit] ||= LATER[kit]().then(({ land: A }) => {
-  Object.assign(FOES, A.foes); KITS[kit] = A.kit(LAMPS); MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); LITTER[kit] = L(A.litter); learn(A); learnDeeds(A.deeds); teach(A.voices); return A;
+  Object.assign(FOES, A.foes); if (A.kit) KITS[kit] = A.kit(LAMPS); MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); if (A.litter) LITTER[kit] = L(A.litter); if (A.own) learn(A); if (A.deeds) learnDeeds(A.deeds); if (A.voices) teach(A.voices); return A;
 }).catch((e) => { delete here[kit]; throw e; }) : Promise.resolve(null));
 /** Every one of them: for the tests and the viewers. */
 export const all = () => Promise.all(Object.keys(LATER).map(bring));

@@ -1823,6 +1823,14 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 
 ## Elsewhere
 
+- `tools/blend/altar.py`
+- `tools/blend/altarbeasts.py`
+- `tools/blend/altarfloors.py`
+- `tools/blend/altarfolk.py`
+- `tools/blend/altarhides.py`
+- `tools/blend/altarlord.py`
+- `tools/blend/altarrooms.py`
+- `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
 - `tools/blend/barr_ground.py`
@@ -1866,6 +1874,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
+- `tools/blend/stuffs_altar.py`
 - `tools/blend/stuffs_barracks.py`
 - `tools/blend/stuffs_crowfield.py`
 - `tools/blend/stuffs_ossuary.py`

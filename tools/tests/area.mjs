@@ -5,6 +5,7 @@ import { layTrain } from '../../src/world/train.js';
 import { layShip, LEN } from '../../src/world/skyship.js';
 //   node tools/tests/area.mjs [areas of each kind, 60] [part/of, such as 2/4]: a quarter of the kinds, so that four can run side by side; train and ship go with the last part
 await (await (await import('../review/bare.mjs')).imp('src/lands/bring.js')).all();                                 // the lands that are only fetched when somebody goes there
+if (process.env.TRIAL) await (await import('../trial/lands.js')).lay();
 let bad = 0; const n = +process.argv[2] || 60, [part, of] = (process.argv[3] || '1/1').split('/').map(Number), mine = Object.keys(KITS).filter((_, i) => i % of === part - 1), rest = part === of;
 for (const kit of mine) { const S = { rooms: 0, packs: 0, props: 0, lights: 0, walls: 0, way: 0, floor: 0 }; let t = Date.now();
   for (let s = 1; s <= n; s++) { const A = generate({ kit }, s), fail = (m) => { bad++; console.log(kit, 'seed', s, m); }; if (!A.start || !A.end) { fail('no start or end'); continue; } if (!(A.length < 1e8)) fail('the guardian cannot be reached'); if (A.length < 90) fail(`too short: ${A.length | 0} m`); if (A.packs.length < 10) fail(`only ${A.packs.length} packs`);

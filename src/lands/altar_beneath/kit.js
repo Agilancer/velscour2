@@ -10,7 +10,7 @@
 //   Only here      the heart. On every great beat the floor swells in the marked places and a tide runs out along the grooves: stand between them (only.js).
 //   Noise          a heart, a choir with its mouths shut, something large that swallows.
 const TAU = Math.PI * 2, D45 = Math.PI / 4, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-const L = (c, p, r, o = {}) => ({ c, p, r, flick: .16, soft: .7, ...o }), WAX = L([1, .60, .25], 17, 7.5), TALLOW = L([1, .66, .30], 24, 9), COLD = L([.30, .56, 1], 13, 6.5, { flick: .05 }), BILE = L([.72, .78, .22], 9, 4.5, { flick: .04 });
+const L = (c, p, r, o = {}) => ({ c, p, r, flick: .16, soft: .7, ...o }), WAX = L([1, .60, .25], 17, 7.5, { halo: .32 }), TALLOW = L([1, .66, .30], 24, 9, { halo: .32 }), COLD = L([.30, .56, 1], 13, 6.5, { flick: .05, halo: .35 }), BILE = L([.72, .78, .22], 9, 4.5, { flick: .04, halo: .35 });
 const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), pool = (o, A, r = 1.8, x = 0, z = 0) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r });
 const set = (o, A, m, x, z, f = {}) => A.put(m, o.cx + x, o.cz + z, { yaw: D45, r: 1, solid: .6, ...f });                                              // measured from the middle, facing whoever comes up from the camera's side
 const LIGHT = { r: .6, solid: .35 }, IT = { r: .9, solid: .5 }, GORE = ['g_gib_meat', 'g_gib_guts', 'g_gib_ribs', 'g_gib_skull'];

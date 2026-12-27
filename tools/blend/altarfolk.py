@@ -60,7 +60,7 @@ def tooth_pilgrim():
     for a in np.linspace(.35, TAU - .35, 13): o = mid + V3(math.sin(a) * .335, -.02 - .05 * max(0, math.cos(a)), math.cos(a) * .130 - .015); e = ask(o + V3(math.sin(a) * g.uniform(.05, .11), -g.uniform(.10, .20), math.cos(a) * g.uniform(.05, .10)))[0]; T.add(tube([o, (o + e) / 2 + V3(0, .012, 0), e, e - V3(0, .02, 0)], [.017, .010, .007, .002], 5), 'lip', bone='chest')
     P = [q(0, y, z) for y, z in ((1.44, -.150), (1.34, -.150), (1.22, -.125), (1.10, -.108), (1.00, -.115))]; ask = on(v, f); P = np.array([ask(p)[0] for p in P]); T.add(tube(P, [.050, .066, .056, .038, .010], 9, flat=.45, shape=lambda a, i: 1 + .10 * math.cos(4 * a + i)), 'palate', bone='chest>spine'); [T.spot(ask(q(s * .06, y, -.14))[0], .085, (.150, .045, .040), .75, .7) for s in (-1, 1) for y in (1.36, 1.24, 1.12)]; T.spot(at['chest'] + V3(0, -.05, .16), .16, (.150, .045, .040), .6, .7, at['spine'] + V3(.03, -.10, .15))
     for i, y in enumerate(np.linspace(1.38, 1.04, 6)): [tooth(T, ask(q(s * (.052 - .005 * i), y, -.14))[0], V3(-s * .55, .1, -1), .060 - .004 * i, .030, stuff='molar', bone='chest' if y > 1.22 else 'spine', blunt=.35, n=5) for s in (-1, 1)]
-    T.girdle([(v, f)], at['spine'] - V3(0, .03, 0), UP, 2.3, .013, tail=.34, sag=.02)
+    belted(T, [p for p in T.P if p['stuff'] in ('mustard', 'weeds') and p.get('W') is not None][:3], at['spine'] - V3(0, .03, 0), UP, .013, 2.3, .08, tail=.34, bones=list(IN.TREE))
     return T
 
 
@@ -187,7 +187,7 @@ def shut_cantor():
     [T.add(tube(spline([X[s, i][2] + X[s, i][3] * .02, X[s, i][2] + X[s, i][3] * .05 + V3(s * .013, .03, 0), X[s, i + 1][2] + X[s, i + 1][3] * .02], 3), [.004, .008, .010, .010, .009, .006, .004], 5), 'lip', bone='chest') for s in (-1, 1) for i in range(5)]
     # a stole, and a cord that has been drawn a hole tighter every year
     for s in (-1, 1): band(T, v, f, [q(s * .075, 1.50, -.03), q(s * .092, 1.44, .10), q(s * .080, 1.30, .20), q(s * .068, 1.12, .20), q(s * .072, .97, .20), q(s * .078, .87, .22)], .072, .005, 'linen', '*', .010, k=4)
-    T.girdle([(bv, bf)], at['spine'] - V3(0, .045, 0), UP, 2.6, .012, tail=.40, sag=.02); T.spot(q(0, 1.36, .15), .11, (.200, .165, .075), .6, .4, q(0, 1.0, .18)); return T
+    belted(T, [p for p in T.P if p['stuff'] in ('sable', 'weeds') and p.get('W') is not None][:3] + [p for p in T.P if p['stuff'] == 'linen' and p.get('W') is not None][:2], at['spine'] - V3(0, .045, 0), UP, .012, 2.6, .07, tail=.40, bones=list(IN.TREE)); T.spot(q(0, 1.36, .15), .11, (.200, .165, .075), .6, .4, q(0, 1.0, .18)); return T
 
 
 def lodged(T, i0, s0, to, off, yaw=0., about=(0, 0, 0), roll=0.):

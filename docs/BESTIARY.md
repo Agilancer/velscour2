@@ -65,6 +65,22 @@ The harvest came in screaming, and it has not stopped working since. Ten kinds t
 | **Turnip Jack** `turnip_jack` | Three heads on the belt, one on the neck, and he is not particular which. | artillery | Bowls his own head: it hops three times and lights the field at every hop; then he puts on the next. | Knees high, like somebody who has been taught to dance by a stork. |
 | **The Scarecrow Wedding** `straw_groom` `straw_bride` `straw_parson` | *They have kept you a seat.* | guardian | **Three bodies and one life.** One comes down from the pole while the other two watch, and they change over; under two thirds all three come down; at the last third there is one left, with the straw of the others in him. | The groom mows. The bride glides. The parson counts his steps. |
 
+## The Altar Beneath the Meat: the congregation
+
+The last place on the Long Road of the Hollow Vale. The chapel is swallowed, and one walks down its throat. Everything breathes in one rhythm, and the rhythm is quicker the nearer one comes. Eight kinds that are met nowhere else, all of them pilgrims once, and the thing they came to. **Only here**: with every great beat of the heart the blisters in the floor swell, and whoever still stands on one when it bursts is thrown, guests and hosts alike.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Tooth Pilgrim** `tooth_pilgrim` | He came to be healed of his back. It has been opened for him. | crowd | Bows as one bows before an altar; what stands open on his back comes over his head and shuts on you. | A little lame. The jaw behind him works with his step. |
+| **Kneeler** `kneeler` | Knelt until the knees were gone, and then the legs. | grabber | Drags itself up to you by its arms, and draws you up to it by the floor. | On two arms, the stumps behind, never in a hurry. |
+| **Hand of Hands** `hand_of_hands` | Everybody who ever laid a hand on the stone. | hunter | Runs on its fingers, leaps, and closes. | Like a spider that remembers being a hand. |
+| **Gut Thurifer** `gut_thurifer` | He swings the censer. It used to be further in. | bruiser | Turns twice round with it at the end of its own gut: stand close, or stand far. | It goes ahead; he is what it pulls along. |
+| **Font Belly** `font_belly` | They needed something to bless with. | artillery | Tips the bowl: a fan of bile, and the floor stays slippery with it. | Leaning back, both hands under it, not to spill. |
+| **Veil of Skin** `veil_of_skin` | Somebody folded it, very neatly. | ambusher | Hangs under the vault like a cloth **until you walk under it**; then it is about you, and you see nothing but it. | It does not walk. It is let down. |
+| **Shut-Mouthed Cantor** `shut_cantor` | He was told to be quiet, and he has been. | shooter | Sings through a sewn mouth: teeth come up out of the floor where you are about to be. | Small steps, hands folded, the pipes on his back in time. |
+| **Deacon of Three** `stitched_deacon` | One of them was not dead when they were sewn together, and he does the talking. | heavy | Six arms, three blows, one after another, each from another side. | Three heads that cannot agree, two legs that must. |
+| **The Altar Beneath the Meat** `meat_altar` | *It was fed. Now it is hungry.* | guardian, lord of the Vale | **It never leaves its place, and nobody leaves it.** Bites at whoever stands before the slab, licks the floor, sends arms up through it, and lets the tide of blood out along the grooves: stand between them. At two thirds the doors open, and what looks out has been behind them all the time: get out of its sight, behind anything that stands. At one third the heart lies bare, and the floor beats with it. | It breathes. The slab is its lip. |
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

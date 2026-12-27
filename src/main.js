@@ -62,7 +62,7 @@ class App {
   // ------------------------------------------------------------------------------------------- camera moods
   /** Portrait light for the hall and the doll: high and warm from the camera's left, a colder edge from behind. */
   lamps(on) { const L = this.stage.lights, h = on === 'shop' ? this.G.town.tagged : this.G.hero; for (const l of this.lit || []) L.remove(l); this.lit = null; if (!on || !h || on === 'hall' || on === 'doll') return; const y = this.stage.yaw, f = (a, d, e) => ({ x: h.x + Math.sin(y + a) * d, y: e, z: h.z + Math.cos(y + a) * d, halo: 0 }); this.lit = [L.add({ ...f(-.62, 2.5, 2.9), r: 6.5, c: [1, .80, .56], p: 26, flick: .08 }), L.add({ ...f(.85, 2.7, 1.5), r: 5.5, c: [1, .62, .36], p: 9, flick: .12 }), L.add({ ...f(2.7, 2.2, 2.7), r: 5, c: [.45, .62, 1], p: 16 })]; }
-  look(k, now) { const room = k === 'hall' || k === 'doll'; this.view = k; this.G.pose = !!k; if (room !== !!this.alone) this.carry(room); this.lamps(k); if (now) this.vk = null; }
+  look(k, now) { const room = k === 'hall' || k === 'doll'; this.view = k; this.G.pose = !!k; if (room !== !!this.alone) this.carry(room); this.lamps(k); if (now) this.vk = null; if (k === 'doll') this.G.hero?.body.peace(false, true); }
   /** For the hall and the bag the hero is carried into the round (world/chamber.js) and stands there alone, in one and the same light; then back to where they were, to the hair. */
   carry(on) {
     const G = this.G, h = G.hero, st = this.stage, R = this.room, B = G.build?.group; if (!on) { const a = this.alone; this.alone = null; st.hush(false); if (B) B.visible = true; R.show(false); Object.assign(h, a.h); h.tick(0); this.vk = null; return; }

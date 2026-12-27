@@ -43,8 +43,9 @@ Other heroes and some foes still use recordings of the same pack out of the olde
 | 11 | struck from in front (`hurt`), the neck breaks | designer; animator as a should | done: neck and head are held against it, the breast takes its share |
 
 **The shoulds.** Worked on as well: the hit of the third blow and of `slam`, `throw`, `cast`, both guards, the hurts from behind and from the left, `leap`, `roar`, `drink`, `smite`, `charge`; Holy Bolt, Inquisition, Conviction, Fanaticism, Beacon of Valor, Crusade, Bastion of Faith, Solar Hammer, Holy Freeze Aura, Consecration, Condemn, Heaven's Fury, Final Judgment.
-**Left over, of the skin** (designer): the wide sleeve of Cathedral, the strip in the air behind Blue Window's thigh, the shoulder plate of Candlemartyr that turns with the arm, the stiff box of trouser under a bent knee. `rerig.py` is being taught about sleeves, tassets, hems and small hanging things right now; what became of it: **not yet**.
-**Left over, of the motion:** the left fist stands before the strap and not round it (animator, artist); `raise` and `channel` hold the same pose (designer).
+**Of the skin** (designer), all four mended: Cathedral's wide sleeve hangs on the forearm and leaves the fist free; Blue Window's loose strip and tassels hang in the skirt; Candlemartyr's shoulder plate follows the arm only two thirds as much, every candle is stiff; the stiff box of trouser under the knee was gone with the second hanging of the skin. The rules stand in `SUIT` in `rerig.py`, one entry per suit: tried on all nine at once they brought the Dawnguard's box back and loosened a strip of the Seraph.
+**Still not fine, of the skin:** with the arm up Cathedral's sleeve points stiffly outwards (it would need a bone of its own); two small rags float between the Ossuarian's legs in the run; the medallion on Candlemartyr's left shoulder tips a little in the third blow. By the number of `webs.mjs` Blue Window's near model tears more than before (1290 cm² against 725, worst moment): on the pictures no tear was found. Candlemartyr (28,915 triangles) and Ossuarian (26,078) are over the 26,000 a suit may have, as they were before all this.
+**Of the motion**, mended since: the left fist closes round the lower strap; `raise`, `channel`, `pray`, `charge`, `drink` and `throw` have shapes of their own; the third blow is one sweep from the top (the knot over the shoulder is gone).
 
 ## The way for the next hero
 
@@ -168,6 +169,6 @@ All of them on the finished man, with the stowing in: **not yet**.
 ## Open
 1. The stowing, then the tests, then round 11.
 2. What is left over from round 10: under the table of musts.
-3. `twins.mjs` should look at every form of a skill, and at the plain blows without being told (the animator asked for it).
-4. The points under the knee that still hang on another bone, in six suits: `rerig.py look` again when the skins are built the next time.
+3. Done: `twins.mjs` looks at every form of a skill, at the plain blows and the signs.
+4. Points under the knee that hang on another bone (`rerig.py look`): Black Sun 125, Candlemartyr 95, Cathedral 40, Blue Window 25, Seraph 24. Looked at in 18 moments each: only ragged hems, no fault seen.
 5. Then the next hero.

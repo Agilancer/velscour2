@@ -69,7 +69,7 @@ def moved(T, i, R, t, bone=None, k=1.):
 def longarm(T, S, E, H, th, flip=1, gaunt=.7, bulk=1., k=1.3, seed=1, tris=800, curl=.16, splay=.34, claw=.012):
     """An arm that has learned to be a leg. In its own plane: S shoulder, E elbow, H wrist as (out, up); th: which way out is, about the plumb line; flip: which hand it is. Gives back where the three joints came to lie."""
     c, s = math.cos(th), math.sin(th); M = np.array([[s, 0, c * flip], [0, 1, 0], [c, 0, -s * flip]]); o = V3(S[2] if len(S) > 2 else 0, 0, S[3] if len(S) > 3 else 0); P = lambda q: V3(q[0], q[1], 0); w = {'armL': P(S), 'foreL': P(E), 'handL': P(H)}; C = Clay(.0062); armof(C, w, 'L', gaunt, bulk, k); N = hand(C, {'foreL': P(H) - V3(1, -.10, 0), 'handL': P(H)}, 'L', k, curl, splay, thick=1.1)
-    V, F, n = C.skin(lambda V, N: .0022 * nz(V, 14, seed) + .0010 * nz(V, 44, seed + 1, 2)); W = C.weights(V, .016); v, f = fewer(V, F, tris, np.clip(W[:, list(IN.TREE).index('handL')] * .6, 0, 1)); g = lambda X: np.asarray(X, float) @ M.T + o; r = (lambda F: F) if np.linalg.det(M) > 0 else (lambda F: F[:, ::-1]); T.add((g(v), r(f), None), 'corpse', bone='*', fine=(g(V), n @ M.T)); T.P[-1]['full'] = (g(V), r(F)); i = len(T.P); return [g(P(q)[None])[0] for q in (S, E, H)], [(g(a[None])[0], M @ d, M @ u, q) for a, d, u, q in N]
+    V, F, n = C.skin(lambda V, N: .0022 * nz(V, 14, seed) + .0010 * nz(V, 44, seed + 1, 2)); W = C.weights(V, .016); v, f = fewer(V, F, tris, np.clip(W[:, list(IN.TREE).index('handL')] * .6, 0, 1)); g = lambda X: np.asarray(X, float) @ M.T + o; r = (lambda F: F) if np.linalg.det(M) > 0 else (lambda F: F[:, ::-1]); T.add((g(v), r(f), None), 'laidout', bone='*', fine=(g(V), n @ M.T)); T.P[-1]['full'] = (g(V), r(F)); i = len(T.P); return [g(P(q)[None])[0] for q in (S, E, H)], [(g(a[None])[0], M @ d, M @ u, q) for a, d, u, q in N]
 @make
 def coffin_crab():
     """There was room for one. They put in four, and nailed it down, and the four have come to an arrangement."""
@@ -93,7 +93,7 @@ def coffin_crab():
             p = edge(u + (.055 if d > 0 else 0), k); z = abs(p[2]); a = V3(p[0], Y + y, z); e = a + V3(g.uniform(-.018, .018), d * l, g.uniform(-.03, .02) + (.012 if d < 0 else 0)); T.add(tube([a - V3(0, d * .03, 0), a + (e - a) * .55 + V3(0, 0, .006), e], [.0095, .0080, .0012], 5), 'rust', bone=bone)
             if d < 0: T.add(lathe([(.019, 0), (.017, .010), (.001, .013)], 5), 'rust', a + V3(0, .056, -.012), bone=bone)
     # who is in it: on his side, his face at the gap
-    i0 = len(T.P); a0 = joints(1.76, .98, 1.0, 1.0, .62, .10, neck=1.0, ahead=.03); m = man(T, a0, .98, .92, gaunt=.8, bulk=.8, tris=2100, stuff='corpse', head=dict(mouth=1.25, nose=.2, eyes=1., gaunt=.8, up=.062, ahead=.03, long=1.05), hands=None, feet=None, arms='', legs='', neck=.8, seed=9); teeth(T, m.p, 1.0, 1.25, gone_=.3); [T.add(lump(.0150, g, m.p(s * .030, .000, .071), 0, 2), 'eyeball', bone='head') for s in (-1, 1)]
+    i0 = len(T.P); a0 = joints(1.76, .98, 1.0, 1.0, .62, .10, neck=1.0, ahead=.03); m = man(T, a0, .98, .92, gaunt=.8, bulk=.8, tris=2100, stuff='laidout', head=dict(mouth=1.25, nose=.2, eyes=1., gaunt=.8, up=.062, ahead=.03, long=1.05), hands=None, feet=None, arms='', legs='', neck=.8, seed=9); teeth(T, m.p, 1.0, 1.25, gone_=.3); [T.add(lump(.0150, g, m.p(s * .030, .000, .071), 0, 2), 'eyeball', bone='head') for s in (-1, 1)]
     for k in range(34): a = g.uniform(-2.5, 2.5) + math.pi; e = g.uniform(.15, 1.3); b = m.p(math.sin(a) * math.cos(e) * .074, .022 + math.sin(e) * .078, math.cos(a) * math.cos(e) * .090 - .012); d = unit(b - m.p(0, .02, -.01)); l = g.uniform(.12, .26); T.add(tube([b - d * .004, b + d * .018 + V3(0, .3, -.1) * l * .3, b + d * .03 + V3(.1, .3, -.2) * l], [.0050, .0040, .001], 3, flat=.4), 'black', bone='head')
     f = T.P[i0]; keep = T.P[i0 + 1:]; Rb = turn((0, 0, 90)); Rl = turn((-52, 0, 0)) @ Rb                                # laid down with his head to its right, then rolled until he looks out over the edge
     h0 = a0['head']; moved(T, i0, Rl, V3(-.40, Y + .235, .085) - Rl @ h0); T.P[i0]['W'] = None; T.P[i0]['bone'] = 'chest>head'; [p.update(bone='head', W=None) for p in T.P[i0 + 1:]]; at['chest'] = V3(.02, Y + .17, .0); at['head'] = V3(-.34, Y + .23, .07); eye = lambda x, y, z: Rl @ (m.p(x, y, z) - h0) + V3(-.40, Y + .235, .085)
@@ -120,3 +120,72 @@ def coffin_crab():
     [T.spot(V3(x, .03, z), .20, (.085, .060, .055), .42, .8) for *_, x, z, th, _, _, _ in [(0, A[3] + math.sin(math.radians(A[5])) * .55, A[4] + math.cos(math.radians(A[5])) * .55, A[5], 0, 0, 0) for A in ARMS]]
     T.spot(eye(0, .0, .05), .13, (.150, .110, .115), .80, .5); [T.spot(eye(s * .03, .0, .070), .036, (.075, .028, .045), .85, .4) for s in (-1, 1)]; [T.spot(eye(s * .031, .001, .080), .016, (.40, .34, .24), 1, .16) for s in (-1, 1)]; [T.spot(eye(s * .030, -.001, .086), .0055, (.01, .01, .01), 1, .2) for s in (-1, 1)]; T.spot(eye(0, -.09, .08), .05, (.13, .02, .02), .8, .35)
     T.at = {b: at[b] for b in kin}; T.kin, T.rig = kin, 'crab'; return T
+
+
+# ------------------------------------------------------------------------------------------------ the shroud ray
+def taut(H, lid, pin, n=2600):
+    """A sheet drawn over what lies under it: held where pin says, resting on lid, straight wherever nothing touches it."""
+    H = np.where(pin, H, np.maximum(H, lid))
+    for i in range(n):
+        A = np.pad(H, 1, mode='edge'); M = (A[:-2, 1:-1] + A[2:, 1:-1] + A[1:-1, :-2] + A[1:-1, 2:]) / 4; H = np.where(pin, H, np.maximum(M, lid))
+    return H
+@make
+def shroud_ray():
+    """The one who was sewn into it is gone, and it has kept his face, and his ribs, and his arms. It sails on them."""
+    from mathutils.bvhtree import BVHTree; from mathutils import Vector
+    T = Thing('shroud_ray', 303, body=1, sat=.66, light=1.0, blood=.5, height=1.75, scale=1.2); g = T.g; Y0 = 1.30
+    a0 = joints(1.80, .98, 1.90, 1.0, .10, .0, neck=1.05, ahead=.02); yc = a0['hips'][1] + .30; M = np.array([[-1., 0, 0], [0, 0, 1], [0, 1, 0]]); go = lambda V: np.asarray(V, float) @ M.T + V3(0, Y0, -yc)
+    q = man(T, a0, .98, 1.12, gaunt=1., bulk=.72, tris=2600, stuff='laidout', head=dict(mouth=1.5, nose=1.3, eyes=1., gaunt=.8, brow=1.25, R=np.array([[-1., 0, 0], [0, -.966, .26], [0, .26, .966]]), up=.085, ahead=-.03, long=1.12, k=1.55 * a0['neck'][1] / 1.56), hands=dict(curl=.42, splay=.46, long=1.3, thick=1.05), feet=None, arms='LR', legs='', neck=.8, claws=.014, seed=12); body = T.P[0]; nailed = T.P[1:]; T.P.clear(); BV, BF = body['full']; BV = go(BV); tree = BVHTree.FromPolygons([Vector(v) for v in BV], [tuple(int(i) for i in f) for f in BF]); face_ = lambda x, y, z: go(q.p(x, y, z)[None])[0]
+    # the cut of it: a point at the face, wings along the arms, a train where the legs were
+    fc = face_(0, -.030, .05); fk = 1.55 * a0['neck'][1] / 1.56; front = face_(0, -.125, .05)[2] + .055; X1 = 1.20; nx, nz_ = 241, 121; u = np.linspace(-1, 1, nx); X = np.sign(u) * np.abs(u) ** 1.06 * X1; ax = np.abs(X); zf = np.interp(ax, [0, .07, .15, .26, .42, .62, .90, 1.10, X1], [front, front - .012, front - .070, .43, .325, .275, .225, .175, .105]); zb = np.interp(ax, [0, .10, .22, .40, .62, .86, 1.06, X1], [-.93, -.83, -.58, -.33, -.24, -.23, -.17, -.075]); E = np.stack([X * 9, X * 0, X * 0], 1); tear = .035 * nz(E, 1., 5) + .075 * np.clip(np.sin(X * 23 + 1.2) - .55, 0, 1) + .055 * np.clip(np.sin(X * 41 + .4) - .5, 0, 1); zb = zb + tear * np.interp(ax, [0, .1, X1 * .9, X1], [1, 1, 1, .2]); zf = zf + .010 * nz(E, 1.7, 9)
+    S = np.linspace(0, 1, nz_) ** 1.0; ZZ = zf[:, None] + (zb - zf)[:, None] * S[None]; XX = np.repeat(X[:, None], nz_, 1); base = Y0 - .030 - .035 * (np.abs(XX) / X1) ** 2 - .050 * (S[None] ** 3) - .030 * np.exp(-S[None] / .05)
+    lid = np.full(XX.shape, -9.); down = Vector((0, -1, 0))
+    for i in range(nx):
+        for j in range(nz_):
+            h = tree.ray_cast(Vector((XX[i, j], Y0 + 1, ZZ[i, j])), down)[0]
+            if h: lid[i, j] = h[1] + .007
+    from numpy import roll as rl; inb = lid > -5; lo = np.where(inb, lid, Y0); bl = lo.copy()
+    for _ in range(26): bl = (rl(bl, 1, 0) + rl(bl, -1, 0) + rl(bl, 1, 1) + rl(bl, -1, 1)) / 4
+    lid = np.where(inb, lid + np.where(ZZ > .27, .35, 1.5) * np.clip(lo - bl, -.02, .03) * np.clip((.34 - np.abs(XX)) / .08, 0, 1), lid); pin = np.zeros(XX.shape, bool); pin[:, 0] = pin[:, -1] = pin[0] = pin[-1] = True; H = taut(base.copy(), lid, pin); gap = np.clip(1 - (H - lid) / .075, 0, 1); H = H - (H - np.maximum(lid, H - .075)) * (gap * gap * (3 - 2 * gap)) * np.where(ZZ > .20, .95 * np.clip((1.18 - np.hypot((XX - fc[0]) / (.066 * fk), (ZZ - fc[2]) / (.092 * fk))) / .35, 0, 1), .88); free = np.clip((H - lid - .004) / .03, 0, 1); P3 = np.stack([XX, XX * 0, ZZ], -1).reshape(-1, 3)
+    # what is drawn tight makes folds: from the armpits, from the wrists, across the belly
+    f = np.zeros(XX.shape)
+    for cx, cz, n_, r in ((.30, .10, 13, .55), (-.30, .10, 12, .55), (1.12, .06, 17, .42), (-1.12, .06, 16, .42), (.12, -.45, 9, .45), (-.12, -.45, 10, .45)): dx, dz = XX - cx, ZZ - cz; f += np.sin(np.arctan2(dz, dx) * n_ + cx * 3 + 1.6 * nz(P3, 5., 11).reshape(XX.shape)) * np.exp(-np.hypot(dx, dz) / r) * np.clip(np.hypot(dx, dz) / .12, 0, 1)
+    H = H + free * (.0085 * f * np.clip(.6 + nz(P3, 3., 8).reshape(XX.shape), .05, 1.3) + .016 * nz(P3, 3.4, 3).reshape(XX.shape)) + .0016 * nz(P3, 30., 4, 2).reshape(XX.shape); V = np.stack([XX, H, ZZ], -1).reshape(-1, 3); idx = np.arange(nx * nz_).reshape(nx, nz_); a, b, c, d = idx[:-1, :-1].ravel(), idx[1:, :-1].ravel(), idx[1:, 1:].ravel(), idx[:-1, 1:].ravel(); F = np.vstack([np.column_stack([a, b, c]), np.column_stack([a, c, d])]); 
+    if np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])[:, 1].sum() < 0: F = F[:, ::-1]
+    N = normals(V, F); keep = np.exp(-np.hypot(V[:, 0], (V[:, 2] - .44) * .9) / .14) * .9 + np.exp(-np.hypot(V[:, 0] / .16, (V[:, 2] - .02) / .22) ** 2) * .5; v, t = fewer(V, F, 4700, np.clip(keep, 0, 1)); T.add((v, t, None), 'shroud', bone='*', fine=(V, N)); T.P[-1]['full'] = (V, F); ask = on(V, F)
+    nl = normals(v, t); T.add((v - nl * .012, t[:, ::-1], None), 'shroudin', bone='*')
+    # his hands have come through at the ends of it
+    keep_ = np.abs(BV[:, 0]) > 1.135; ids = np.where(keep_[BF].all(1))[0]; uq, j = np.unique(BF[ids], return_inverse=True); hv, hf = BV[uq], j.reshape(-1, 3)
+    for s, n_ in ((1, 'L'), (-1, 'R')):
+        m = np.where((hv[hf][:, :, 0] * s > 0).all(1))[0]; uu, jj = np.unique(hf[m], return_inverse=True); W_ = hv[uu]; w_ = jj.reshape(-1, 3); x, y = fewer(W_, w_, 640); T.add((x, y, None), 'laidout', bone='wing4' + n_, fine=(W_, normals(W_, w_)))
+    for p in nailed: p['V'] = go(p['V']); p['bone'] = 'wing4' + ('L' if p['V'][:, 0].mean() > 0 else 'R'); p['W'] = None; p['fine'] = None; T.P.append(p)
+    # bones
+    at, kin = {}, {}; B = lambda n_, p, k: (at.__setitem__(n_, np.asarray(p, float)), kin.__setitem__(n_, k)); B('hips', (0, Y0, -.30), None); B('spine', (0, Y0, -.13), 'hips'); B('chest', (0, Y0, .08), 'spine'); B('head', (0, Y0 + .02, .33), 'chest'); T.tips = {'head': V3(0, Y0 + .05, .58)}
+    J = [go(a0[k][None])[0] for k in ('armR', 'foreR', 'handR')]                     # (his right arm is its left wing: he lies on his back)
+    for s, n_ in ((1, 'L'), (-1, 'R')):
+        a_, e_, w_ = [j_ * [s, 1, 1] for j_ in J]; B('wing1' + n_, a_ * [.72, 1, 1], 'chest'); B('wing2' + n_, a_ + (e_ - a_) * .62, 'wing1' + n_); B('wing3' + n_, e_ + (w_ - e_) * .22, 'wing2' + n_); B('wing4' + n_, w_ - V3(s * .10, 0, 0), 'wing3' + n_); T.tips['wing4' + n_] = w_ + V3(s * .16, 0, 0); B('hem' + n_, (s * .52, Y0 - .06, -.02), 'wing2' + n_); T.tips['hem' + n_] = V3(s * .58, Y0 - .08, -.30)
+    # underneath it is only bones: the back he had, going on where the legs left off
+    n0 = 6; tl = [V3(0, Y0 - .02 - .006 * i, -.52 - .205 * i) for i in range(n0 + 1)]
+    for i in range(n0): B(f'tail{i + 1}', tl[i], f'tail{i}' if i else 'hips')
+    T.tips['tail6'] = tl[-1] + V3(0, 0, -.12)
+    for i in range(n0): T.add(tube([tl[i] + V3(0, -.02, .03), tl[i + 1] + V3(0, -.012, -.01)], [.015 - .0012 * i, .014 - .0012 * i], 5), 'gut', bone=f'tail{i + 1}')
+    for i in range(27):
+        w = i / 26; z = .24 - w * 1.98; k = np.interp(w, [0, .3, .55, 1], [.026, .036, .040, .017]); y = Y0 - .040 - .014 * math.sin(w * 6); n_ = 'chest' if z > .02 else 'spine' if z > -.2 else 'hips' if z > -.50 else f'tail{int(np.clip((-.52 - z) / .205 + 1, 1, 6))}'; c = V3(0, y, z); T.add(lump((k, k * .85, .030 * (1.1 - .4 * w)), g, c, .10, 1), 'obone', bone=n_)
+        for d in ((0, -1.7, -.5), (1.6, .1, -.4), (-1.6, .1, -.4)): e = c + V3(*d) * k * 1.15; T.add(tube([c + V3(d[0], d[1], 0) * k * .5, e], [k * .36, k * .10], 4, flat=.6), 'obone', bone=n_)
+    for i in range(8):
+        z = .20 - .052 * i; r = np.interp(i, [0, 2, 5, 7], [.095, .135, .150, .115]); [T.add(tube(spline([(0, Y0 - .045, z), (s * r * .7, Y0 - .070, z + .012), (s * r * 1.05, Y0 - .035, z - .02), (s * r * .95, Y0 + .012, z - .05)], 2), [.0085, .0095, .0095, .009, .008, .007, .006], 4), 'obone', bone='chest' if i < 5 else 'spine') for s in (-1, 1)]
+    e = tl[-1]; T.add(tube(spline([e + V3(0, .01, .08), e + V3(0, .0, -.06), e + V3(0, .03, -.20), e + V3(0, .10, -.30)], 3), [.020, .019, .018, .017, .015, .013, .010, .007, .004, .0008][:10], 6, flat=.75), 'honed', bone='tail6'); T.coil(e + V3(0, .004, -.01), (0, 0, -1), (.024, .024), 4, .0085, bone='tail6', stuff='hemp'); [T.add(tube([tl[i] - V3(0, .02, 0), tl[i] + V3(s * .02, -.10, -.03), tl[i] + V3(s * .03, -.20, -.10)], [.018, .013, .002], 4, flat=.25), 'shroudin', bone=f'tail{i + 1}') for i, s in ((1, 1), (2, -1), (3, 1), (4, -1))]
+    # what it was tied with
+    for s, n_ in ((1, 'L'), (-1, 'R')):
+        for m, (x, k) in enumerate(((.86, 'wing3'), (.34, 'wing1'))):
+            z = np.interp(x, ax[nx // 2:], zb[nx // 2:]) + .02; p = V3(s * x, Y0 - .10, z); P = [p + V3(0, .012, .05), p, p + V3(s * .02, -.02, -.20), p + V3(s * .01, -.04, -.42), p + V3(s * .03, -.05, -.62)]; c = f'cord{m + 1}{n_}'; B(c, P[1], k + n_); B(f'end{m + 1}{n_}', P[3] * .6 + P[2] * .4, c); T.tips[f'end{m + 1}{n_}'] = P[4]; T.rope(spline(P, 3), .0115, bone=f'{c}>end{m + 1}{n_}', stuff='hemp', k=1, n=5); T.add(lump((.018, .016, .020), g, P[4], .2, 1), 'hemp', bone=f'end{m + 1}{n_}')
+    # his likeness, in what came out of him
+    dot = lambda p, r, c, k, rough=.9, q=None: T.spot(p, r, c, k, rough, q)
+    dot(face_(0, .0, .06), .20, (.33, .245, .165), .62); [dot(face_(s * .033, -.002, .072), .058, (.035, .020, .018), .97) for s in (-1, 1)]; dot(face_(-.010, -.086, .075), .052, (.030, .010, .010), .98, .4, face_(.010, -.108, .070)); dot(face_(0, -.105, .06), .095, (.15, .022, .018), .70, .5); [dot(face_(s * .009, -.034, .10), .016, (.05, .02, .02), .9) for s in (-1, 1)]; dot(face_(.02, .06, .06), .05, (.17, .03, .022), .7, .6)
+    for s in (-1, 1):
+        a_, e_, w_ = [j_ * [s, 1, 1] + V3(0, .04, 0) for j_ in J]; dot(a_, .080, (.30, .205, .13), .62, .9, e_); dot(e_, .065, (.27, .175, .11), .70, .9, w_); dot(w_, .10, (.16, .030, .022), .8, .6)
+        for i in range(7): z = .15 - .052 * i; dot(V3(s * .03, Y0 + .13, z), .017, (.16, .085, .055), .85, .9, V3(s * .125, Y0 + .10, z - .02))
+    dot(V3(.03, Y0 + .12, -.02), .10, (.17, .028, .020), .85, .5, V3(.05, Y0 + .08, -.22)); dot(V3(0, Y0 + .1, -.30), .13, (.22, .14, .085), .6); dot(V3(0, Y0, -.75), .20, (.10, .065, .05), .7)
+    for k in range(12): x = g.uniform(-1.1, 1.1); z = np.interp(x, X, zb) + .03; dot(V3(x, Y0 - .07, z), g.uniform(.06, .13), (.085, .062, .048), .7)
+    for k in range(9): dot(V3(g.uniform(-1, 1), Y0, g.uniform(-.2, .25)), g.uniform(.05, .10), (.30, .25, .16), .35)
+    T.at = {b: at[b] for b in kin}; T.kin, T.rig = kin, 'ray'; return T

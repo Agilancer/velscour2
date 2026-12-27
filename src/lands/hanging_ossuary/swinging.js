@@ -1,6 +1,6 @@
 // The hanged one, the coffin crab and the shroud ray: who they are (foes), what their deeds do (deeds), how they sound (voices). How they move is in swinging_motion.js. foes.js, motion.js, deeds.js and voices.js lay the three files of this land's people together.
-import { T, M, B } from '../../render/fx.js';
-import { say, HEMP, BONE, DUST } from './common.js';
+import { T } from '../../render/fx.js';
+import { say, HEMP, BONE } from './common.js';
 export { beasts } from './swinging_motion.js';
 const WOOD = [[.26, .17, .09], [.18, .12, .07], [.34, .24, .14]], TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
@@ -9,6 +9,7 @@ export const foes = {
   hanged_one: foe('Hanged One', 72, 13, .46, 2.7, 24, 'oss_hanged', { blood: 1.1 }, [strike('swing', 2.2, 8, 7.5, 'osspass', { l: 8.4, out: .74, back: .68 }), blow('atk', 2.4, 120, 1.7, { bleed: true }), blow('kick', 2.1, 70, 2.3, { knock: 6 })]),
   // sly: until you have gone past, it is a coffin
   coffin_crab: foe('Coffin Crab', 108, 16, .66, 2.6, 30, 'oss_coffin', { sly: 1, runs: .8, blood: 1.2 }, [strike('cask', 2, 7.5, 7, 'osscasket', { r: 1.75, t: .54 }), blow('atk', 2.3, 110, 1.9, { bleed: true, knock: 2 }), blow('sweep', 2.5, 150, 2.6, { knock: 4 })]),
+  shroud_ray: foe('Shroud Ray', 58, 12, .55, 3.2, 26, 'oss_shroud', { blood: .8 }, [strike('drape', 2.2, 8.5, 7, 'ossdrape', { r: 1.5, t: .46, lie: 1.35 }), blow('atk', 2.3, 130, 1.7, { knock: 3 }), blow('lash', 2.5, 50, 2.4, { bleed: true })]),
 };
 export const who = {}, die = {}, is = {}, falls = {}, own = {};                                      // none of them walks like a man (anim/creatures.js)
 
@@ -39,6 +40,21 @@ export const deeds = ({ line, spot, dust, at, live }) => {
         });
       },
     },
+    /** Up, together, down along the line, and laid over the place where you were, as one lays it over the dead. There it lies, and whoever strikes it now strikes all of it. */
+    ossdrape: {
+      warn(f, S, lead, t) { const G = f.G, p = G.nav.free(t.x + (t.vx || 0) * .3, t.z + (t.vz || 0) * .3, 2) || { x: f.x, z: f.z }, L = Math.hypot(p.x - f.x, p.z - f.z); f.aim = false; f.loop = [p.x, p.z]; f.yaw = at(f, { x: p.x, z: p.z }); if (L > 1.6) line(f, L, .8, lead + S.t * .5); spot(f, p.x, p.z, S.r, lead + S.t); },
+      go(f, S, H) {
+        const G = f.G, [x, z] = f.loop, x0 = f.x, z0 = f.z, yaw = f.yaw, s = Math.sin(yaw), c = Math.cos(yaw), hit = new Set(); f.busy = Math.max(f.busy, S.t + S.lie + .9); G.sound('whoosh', x0, z0, 1);
+        G.during(S.t, (dt, w) => {
+          if (f.dead) return; const u = Math.min(1, w / S.t), e = u * u * (2.2 - 1.2 * u), a = f.x, b = f.z; f.yaw = yaw; f.vx = f.vz = 0; f.x = x0 + (x - x0) * e; f.z = z0 + (z - z0) * e; if (Math.random() < dt * 40) G.vfx.p.burst(f.x, 1.1, f.z, { n: 1, v: [.2, .8], r: .5, s: [.03, .07], cs: BONE, life: [.6, 1.1], t: T.splinter, add: 0, lit: 1, g: 2, d: 1.5, land: 2, spin: 6 });
+          if (u > .5) G.line(f, a, b, f.x, f.z, .8 * f.scale, (q) => { if (hit.has(q) || Math.hypot(q.x - x, q.z - z) < S.r + q.r) return; hit.add(q); G.hurt(q, H(.6, { knock: 4 }), s, c); });
+        }, () => {
+          if (f.dead) return; say(G, 'oss_flap', x, z); G.stage.quake(.16, x, z); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + rnd(-.1, .1); dust(G, x + Math.sin(a) * S.r * .8, z + Math.cos(a) * S.r * .7, 1, 1.5); }
+          G.circle(f, x, z, S.r, (q) => { G.hurt(q, H(1.2, { m: { bleed: true } }), q.x - x, q.z - z); G.afflict(q, 'slow', 60, 1.1); G.vfx.p.burst(q.x, .8, q.z, { n: 8, v: [1, 3], up: 2, s: [.05, .12], c: [.30, .02, .02], life: [.5, .9], t: T.drop, add: 0, lit: 1, g: 11, land: 1 }); });
+          G.afflict(f, 'amp', 35, S.lie); G.after(S.lie + .1, () => { if (!live(f)) return; G.sound('whoosh', f.x, f.z, .6); dust(G, f.x + s * .6, f.z + c * .6, 6, 1.2); });
+        });
+      },
+    },
   };
 };
 
@@ -57,6 +73,13 @@ export const voices = ({ D, R }) => ({
   },
   /** The lid. */
   oss_shut: (A, c, o, t, w, s) => { A.tone(o, t, .28, 118 / s, 40, 'sine', 1, .002); A.hiss(o, t, .12, 1500, 260, 1.2, 'bandpass', 1.1, .002); for (let i = 0; i < 6; i++) A.tone(o, t + .02 + i * .013, .10, R(1500, 3200), R(1200, 2400), 'triangle', .07, .002); },
+  /** Breath through wet cloth: it is drawn against the mouth, and there it stays. */
+  oss_shroud: (A, c, o, t, w, s) => {
+    const d = D[w], up = w === 'attack' ? 2400 : 1500; A.hiss(o, t, d * .45, 420, up, 1.8, 'bandpass', .75, d * .30); A.hiss(o, t + d * .44, .05, 260, 120, 1.2, 'bandpass', .9, .003); A.throat(o, t + d * .12, d * .8, (w === 'die' ? 210 : 172) / s, (w === 'attack' ? 260 : w === 'die' ? 64 : 140) / s, [[300, 340, 12], [620, 560, 12], [1050, 900, 11]], { v: .22, rough: .35, breath: 1.7, at: .10 });
+    for (let i = 0, n = w === 'die' ? 7 : 3; i < n; i++) A.hiss(o, t + d * .5 + i * R(.07, .12), .06, R(300, 520), 160, 1.1, 'bandpass', .55 * (1 - i / n * .6), .012);                                      // the cloth
+  },
+  /** A wet sheet on a floor. */
+  oss_flap: (A, c, o, t, w, s) => { A.hiss(o, t, .10, 2600, 340, .8, 'bandpass', 1.1, .002); A.tone(o, t, .16, 92 / s, 44, 'sine', .7, .002); A.hiss(o, t + .07, .34, 700, 240, .9, 'bandpass', .5, .03); },
   /** The rope, and what it is made fast to. */
   oss_creak: (A, c, o, t, w, s) => { let x = t; for (let i = 0; i < 15; i++) { const k = i / 15, f = (210 + 260 * k * k) / s * R(.96, 1.05); A.tone(o, x, .045, f, f * .82, 'sawtooth', .05 + .10 * k, .004); A.hiss(o, x, .025, f * 7, f * 5, 8, 'bandpass', .20 + .3 * k, .002); x += R(.05, .075) * (1 - k * .45); } A.tone(o, t, .7, 74, 96, 'sine', .22, .2); },
 });

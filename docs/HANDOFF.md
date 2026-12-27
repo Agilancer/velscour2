@@ -100,6 +100,7 @@ node tools/tests/home.mjs                        # after every blow and sign not
 node tools/tests/world.mjs                       # the map and the first game's places
 node tools/tests/area.mjs 20                     # areas can be walked (no number: hundreds)
 node tools/tests/walls.mjs 4                     # walls wherever walls belong
+node tools/tests/heights.mjs                     # stairs and storeys: no step too high, everything within reach
 node tools/tests/scale.mjs; node tools/tests/tree.mjs; node tools/tests/builds.mjs      # only if numbers changed
 . tools/meshy/env.sh; python3 tools/tests/skins.py                                      # only if a GLB changed
 /opt/bl/venv/bin/python tools/forge/relief.py --check                                   # only if a GLB changed

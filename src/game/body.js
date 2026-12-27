@@ -1,4 +1,5 @@
 // A body on the stage: model, rig, clothes, what it holds, and everything that can happen to flesh. Bodies are pooled: a dead husk becomes the next one.
+import { LIFT } from '../render/lift.js';
 import * as THREE from 'three';
 import { loadGLB, instance } from '../core/glb.js';
 import { modelMaterial, surface } from '../render/surface.js';
@@ -100,7 +101,7 @@ export class Body {
   wound(bone, dx, dz, r) { const R = this.rig, i = R?.id[bone]; if (i === undefined) return; const c = Math.cos(this.st.yaw), s = Math.sin(this.st.yaw), lx = -(dx * c - dz * s), lz = -(dx * s + dz * c), w = this.u.uWound.value[this.w++ % 4], k = this.height * .055; w.set(R.rw[i * 3] + lx * k + (Math.random() - .5) * .1, R.rw[i * 3 + 1] + (Math.random() - .2) * .16, R.rw[i * 3 + 2] + lz * k, r); }
   /** Make everything whole again. */
   heal() { this.pickUp(); const u = this.u; for (const w of u.uWound.value) w.set(0, 0, 0, 0); u.uBlood.value = u.uIce.value = u.uGone.value = 0; u.uFlash.value.w = 0; u.uTint.value.setRGB(0, 0, 0); u.uEdge.value.setRGB(1, .25, .04); u.uRimK.value = 1; u.uCoat.value.w = 0; this.mask = 255; const M = this.o.mesh; M.visible = true; if (!this.outfit) { M.geometry = cutGeo(this.model, 255, this.lod); M.material = this.mats[0]; } if (this.rig) { this.rig.layers.length = 0; this.rig.k.fill(0); this.rig.sc.fill(1); this.rig.spr.forEach((s) => (s.on = false)); this.rig.moveW = this.rig.run = 0; this.rig.st.yaw0 = undefined; } this.fled = false; }
-  get flesh() { if (!this._f) { const m = this._f = modelMaterial(this.model, { wounds: true, flesh: true, uniforms: this.u }); this.mats.push(m); } return this._f; }
+  get flesh() { if (!this._f) { const m = this._f = modelMaterial(this.model, { wounds: true, flesh: true, up: 'vW.xz', uniforms: this.u }); this.mats.push(m); } return this._f; }
   /** Take regions off; returns loose pieces for Gibs, still where they were. */
   sever(mask) {
     const out = [], regs = regions(this.model); mask &= this.mask; this.root.updateMatrixWorld(true); const sk = this.o.mesh.skeleton;
@@ -114,7 +115,7 @@ export class Body {
 export class Wardrobe {                                                       // where bodies come from and go back to
   constructor(stage) {
     this.stage = stage; this.free = {}; this.ready = {}; const out = this.out = new Set(), S = stage.sight;
-    S.jobs.add(() => { for (const b of out) { const s = b.st, k = s.scale || 1; b.root.away = !S.casts(s.x, (s.y || 0) + b.height * k * .5, s.z, Math.max(b.height * .6, b.model.geo.boundingSphere.radius) * k + 1); } });
+    S.jobs.add(() => { for (const b of out) { const s = b.st, k = s.scale || 1; b.root.away = !S.casts(s.x, (s.y || 0) + b.height * k * .5, s.z, Math.max(b.height * .6, b.model.geo.boundingSphere.radius) * k + 1, LIFT.at(s.x, s.z)); } });
   }
   async fetch(names) { await Promise.all(names.map(async (n) => { const [g] = await Promise.all([this.ready[n] || load(n), (SERVANTS[n] || CREATURES[n]) && need(setsOf(SERVANTS[n] || CREATURES[n]))]); this.ready[n] ||= g; })); }
   has(n) { return !!this.ready[n]; }

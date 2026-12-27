@@ -18,6 +18,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Nothing is sold for money, nothing waits for a clock.
 
 ## Making things
+- **O** Every place of the world first gets a version one can play, then the critics go through them one by one (27 December 2026; `briefs/quick_land.md`). A quick place is merged with the sentence that no critic has seen it.
+- **S** Pictures and walks are made on the graphics card of the machine where there is one (`tools/tests/lib.js`; `GL=soft` for the processor): the owner asked for it.
 - **O** All Meshy credits may be used; three critics on every model; sister repositories `bm` and `velscourtactics` may be used, made over until nobody can pick them out.
 - **O** Two uploaded FBX files and the rig kit are not to be used. The Mixamo packs are used, **converted only** (`assets/motion/*.bin`): the originals may not lie in a public repository.
 - **S** Meshy's *smart topology* at about 6,000 to 26,000 triangles, painted afterwards by hand-written painters (`touch*.py`): raw textures are too bright, too even and too red.
@@ -27,6 +29,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Relief (normal maps) is measured, not believed: many arrive upside down (`relief.py`).
 
 ## Engine
+- **O** Stairs and height differences in every land, the finished ones too (27 December 2026; three pictures of another game were an inspiration for the stairs, not for the look). **S** The game goes on thinking on a flat floor and only the picture is lifted (`render/lift.js`): not one skill, foe or blow had to be touched, and nothing can fall through a stair. The land always rises away from the eye.
 - **S** No build step, no framework, three.js in the repository: any session can change anything within a minute and the owner can host it anywhere.
 - **S** One light grid instead of the renderer's lights: a hundred lamps cost what five did.
 - **S** One blood map over the whole floor instead of decals: it never runs out.

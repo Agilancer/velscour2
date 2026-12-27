@@ -26,5 +26,5 @@ export class Wicks {
   }
   begin() { this.n = 0; } end() { send(this.q, this.n); this.mesh.visible = this.n > 0; }
   /** One flame; M is the prop's matrix (16 numbers), p the wick on the model, h the height of the flame; wind: it is no candle but something burning, and the wind takes it that way (radians, 0 to 6.28). */
-  put(M, p, h, seed, wind) { if (this.n >= this.cap) return; const A = this.q.buf.array, o = this.n++ * this.q.n; A[o] = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]; A[o + 1] = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]; A[o + 2] = M[2] * p[0] + M[6] * p[1] + M[10] * p[2] + M[14]; A[o + 3] = h * Math.hypot(M[4], M[5], M[6]); A[o + 4] = seed; A[o + 5] = wind === undefined ? 0 : 1 + wind; }
+  put(M, p, h, seed, wind, up = 0) { if (this.n >= this.cap) return; const A = this.q.buf.array, o = this.n++ * this.q.n; A[o] = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]; A[o + 1] = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13] + up; A[o + 2] = M[2] * p[0] + M[6] * p[1] + M[10] * p[2] + M[14]; A[o + 3] = h * Math.hypot(M[4], M[5], M[6]); A[o + 4] = seed; A[o + 5] = wind === undefined ? 0 : 1 + wind; }
 }

@@ -4,9 +4,11 @@
 // line is wanted; a: how much of the pixel the figure covers (the mask is multisampled: the line is one pixel wide and still smooth).
 // Behind something is what lies nearer than the front of the whole body (uB: its middle and its reach), so that a broad back never counts as hiding its own belly.
 import * as THREE from 'three';
+import { UP, UPGLSL } from './lift.js';
 
 const VS = `#include <common>
 #include <skinning_pars_vertex>
+${UPGLSL}
 uniform vec4 uB; varying float vZ;
 #ifdef CUT
 varying vec2 vU;
@@ -18,7 +20,7 @@ void main(){
 #include <skinbase_vertex>
 #include <begin_vertex>
 #include <skinning_vertex>
-  vec4 q = modelViewMatrix * vec4(transformed, 1.); vec4 m = modelViewMatrix * vec4(uB.xyz, 1.); vZ = max(q.z, m.z + uB.w * .75 * length(modelViewMatrix[0].xyz)); gl_Position = projectionMatrix * q; }`;
+  vec4 q = modelViewMatrix * vec4(transformed, 1.); vec4 m = modelViewMatrix * vec4(uB.xyz, 1.); { vec2 o = modelMatrix[3].xz; vec4 h = upOf(o); vec3 e = mat3(viewMatrix) * vec3(0., 1., 0.); m.xyz += e * h.x; q.xyz += e * (h.x + dot(clamp((modelMatrix * vec4(transformed, 1.)).xz - o, -1.2, 1.2), h.yz)); } vZ = max(q.z, m.z + uB.w * .75 * length(modelViewMatrix[0].xyz)); gl_Position = projectionMatrix * q; }`;
 const FS = `uniform sampler2D tDepth; uniform vec3 uC; uniform vec4 uP; varying float vZ;
 #ifdef CUT
 uniform sampler2D tMap; varying vec2 vU;
@@ -39,7 +41,7 @@ export const USUAL = { me: 1, foes: 0, elites: 1, pets: 1, loot: 0, vermin: 2 };
 export class Outline {
   constructor(samples = 0) { this.mask = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, samples, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.S = new THREE.Scene(); this.S.matrixWorldAutoUpdate = false; this.mats = {}; this.list = []; this.kept = []; this.px = new THREE.Vector4(1, 1, 1, 100); this.want = { ...USUAL }; this.depth = { value: null }; this.on = false; }
   size(w, h) { this.mask.setSize(w, h); this.px.x = 1 / w; this.px.y = 1 / h; }
-  mat(c, shy, skin, b, map) { const k = `${shy}${skin}${map ? map.id : ''}${shy ? b.radius.toFixed(2) + b.center.y.toFixed(2) : ''}${c.map((v) => Math.round(v * 20)).join()}`; return (this.mats[k] ||= new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } }, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
+  mat(c, shy, skin, b, map) { const k = `${shy}${skin}${map ? map.id : ''}${shy ? b.radius.toFixed(2) + b.center.y.toFixed(2) : ''}${c.map((v) => Math.round(v * 20)).join()}`; return (this.mats[k] ||= new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { ...UP, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } }, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
   /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own. */
   add(kind, root, c = KINDS[kind][1]) { const w = this.want[kind]; if (w && root) this.list.push(root, w === 1, c); }
   /** Draw the patches; true if there are any. */

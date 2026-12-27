@@ -13,6 +13,18 @@ Writes docs/TOOLS.md: every tool of the workshop with the words at its head, so 
 Run it after a tool is added or its head is changed. The words belong in the tool itself: what it is for, how it is called, how long it takes.
 ```
 
+### `tools/quick.mjs`
+
+```text
+A quick place from its book to its pictures (docs/briefs/quick_land.md): one command, and it says what is wrong.
+  node tools/quick.mjs <land> [build] [check] [walk] [show] [names=a,b | all] [out=dir] [look=people,deeds]        without a step: all four, one after the other
+    build   in Blender and with the painter whatever in tools/blend/<land>.py has changed since last time (names=: just these; all: everything), then the creases (relief.py)
+    check   syntax, style, world, unique, wreck, walls, area, relief, skins and weight, side by side; only what fails is printed
+    walk    two heroes from the gate to the guardian on auto-play at the level of the place
+    show    rooms.jpg, people.jpg, phone.jpg, deeds.jpg, boss.jpg and what a picture costs
+BLENDER, PY and SISTERS as in tools/blend/make.sh. JOBS: how many at once (4).
+```
+
 ### `tools/settle.py`
 
 ```text
@@ -209,6 +221,17 @@ Rows: four sides and the face; the game camera (the last one at the size of a ph
 ```text
 Every keeper of Herrington Hollow as one sees them while trading: does the head stay in the picture above the panel, does the body stand in the middle?
   node tools/review/keepers.js 390x844 <outdir>        a minute for all eleven; prints where head, crown and panel are, in pixels
+```
+
+### `tools/review/land.js`
+
+```text
+A land in pictures, whatever land it is: who lives there, how it looks on a phone, what everybody does, how the guardian fights. Rooms without anybody in them: rooms.js.
+  node tools/review/land.js <outdir> <land> [what=people,phone,deeds,boss] [class=paladin] [seed=3] [lvl=12] [q=mid]        about ten seconds each on a card
+    people.jpg   everybody in two rows before the guardian, asleep on their feet, in the light of the place, from where the game sees them
+    phone.jpg    six moments of auto-play on an upright phone, with the interface
+    deeds.jpg    one line for each foe: its own deed as it is announced, as it lands, and after
+    boss.jpg     one line for each deed of the guardian, in the arena
 ```
 
 ### `tools/review/lightness.py`
@@ -561,6 +584,12 @@ A guardian who fills up again whenever he is nearly dead: how long each round ta
 ```text
 Is the haft IN the fist? Every hero with every weapon of the class, both hands: the hand is cut across the haft; round the haft there must be hand on nearly every side. No browser, some seconds.
   node tools/tests/hafts.mjs [heroes] [v=1: say them all]        open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
+```
+
+### `tools/tests/heights.mjs`
+
+```text
+heights.mjs [seeds=6] [kit=..] [part=1/3]: stairs and storeys of every land (src/world/heights.js). Nobody ever steps up or down more than a man can, every stair shows its face, everything can be reached, and there are stairs at all.
 ```
 
 ### `tools/tests/home.mjs`
@@ -1502,7 +1531,7 @@ Monsters from the sister game, made over until they are ours: another build (lon
 A recipe: f (their model), h (metres), and as needed
 build ({bone: thick or (thick, long)}: every bone's own share; `arm fore hand thigh shin foot clav` mean both sides), lean ({bone: (x, y, z) metres}: moves a joint and what hangs on it)
 add ([(model, bone, (x, y, z) from the joint in metres (or 'grip': held in that hand), turn in degrees, size in metres of its longest side, share of its triangles or None, (from, to) which part of its height or None)]): kitbash. A model without a slash is one of ours, else a path under SISTERS
-hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; look: how light the 2nd, 10th, 50th, 90th and 98th hundredth of its paint come out, 0 to 1; cloud: how strong the big blotches are (.30, cloth .10); blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, ash, ember, wax, dust, spore, web, mud) and how much of it; glow ((r, g, b), from, strength): what is that bright and that coloured burns
+hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; look: how light the 2nd, 10th, 50th, 90th and 98th hundredth of its paint come out, 0 to 1; cloud: how strong the big blotches are (.30, cloth .10); blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, hoar, ash, ember, wax, dust, spore, web, mud, flour) and how much of it; with flour: dryfeet (up to what height none lies, in body measures), mire (0..1, mud on the feet), bare ([x, y, z, x2, y2, z2, r, much]: where none stays); glow ((r, g, b), from, strength): what is that bright and that coloured burns
 ```
 
 ### `tools/borrow/ours.py`
@@ -1809,25 +1838,62 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 
 ## Elsewhere
 
+- `tools/blend/altar.py`
+- `tools/blend/altarbeasts.py`
+- `tools/blend/altarfloors.py`
+- `tools/blend/altarfolk.py`
+- `tools/blend/altarhides.py`
+- `tools/blend/altarlord.py`
+- `tools/blend/altarrooms.py`
+- `tools/blend/altarwords.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
+- `tools/blend/barr_ground.py`
+- `tools/blend/barr_mounts.py`
+- `tools/blend/barr_rank.py`
+- `tools/blend/barr_staff.py`
+- `tools/blend/barr_things.py`
+- `tools/blend/barr_trades.py`
+- `tools/blend/barr_trumpeter.py`
+- `tools/blend/barr_wear.py`
+- `tools/blend/barracks.py`
+- `tools/blend/bellfounders_yard.py`
+- `tools/blend/bellfounders_yard_folk.py`
+- `tools/blend/bellgrounds.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
 - `tools/blend/crow_heaps.py`
 - `tools/blend/crow_wedding.py`
 - `tools/blend/crowfield.py`
+- `tools/blend/drownmill.py`
+- `tools/blend/drownmill_beasts.py`
+- `tools/blend/drownmill_folk.py`
 - `tools/blend/ears.py`
 - `tools/blend/far.py`
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
 - `tools/blend/folk.py`
+- `tools/blend/hanging.py`
+- `tools/blend/hanging_beasts.py`
+- `tools/blend/hanging_folk.py`
+- `tools/blend/hanging_great.py`
+- `tools/blend/hanging_sexton.py`
 - `tools/blend/hides.py`
+- `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
+- `tools/blend/millfloor.py`
+- `tools/blend/ossuary_ground.py`
 - `tools/blend/run.py`
+- `tools/blend/sealed_sanctuary.py`
+- `tools/blend/sealed_sanctuary_folk.py`
+- `tools/blend/stuffs_altar.py`
+- `tools/blend/stuffs_barracks.py`
 - `tools/blend/stuffs_crowfield.py`
+- `tools/blend/stuffs_ossuary.py`
+- `tools/blend/stuffs_sealed.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/wear.py`

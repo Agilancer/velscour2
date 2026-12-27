@@ -21,6 +21,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Light.** Up to four lamps per 2 m cell of a grid round the hero, read in every material and every particle. Add with `stage.lights.add({x, y, z, c, p, r, flick})`; remove what you add.
 - **Blood** is one wrapping texture of 64 x 64 m round the hero. `gore.splat(x, z, w, h, turn, tile, strength)`. It wets everything drawn with `surface()`.
 - **`surface(material, options)`** patches three's physical material (grid light, blood, fade when it hides the hero, rim). Options carry a `key`: two different patches must have two different keys, or they will share a shader.
+- **The world is flat; the picture is not.** Feet, blows, blood, light and shadow all count in metres above the ground under them (y 0 is the floor, wherever it lies). `src/world/heights.js` gives an area its storeys, `src/render/lift.js` puts them into a small texture, and every vertex shader adds the height at the very end; the camera rides on it with the hero (`stage.rise`). So: never add the height to a `y` yourself, except where something is drawn on the processor's side (`LIFT.at(x, z)`; trails, flames, `stage.screen`). A new shader takes `UP` and `UPGLSL` (`p.y += upAt(p.xz)`), a plain material of three.js goes through `lifted(mat)`, `surface()` does it by itself (`up: 'own'` for merged masonry that brings its heights along).
 - **Colours are linear and may exceed 1**: above 1 they bloom.
 - **Bodies are pooled.** Never keep a reference to a dead unit's body.
 - **Props are instanced** and streamed by distance; anything per-prop goes through `ext`.
@@ -93,6 +94,7 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 | `play.js class= secs= shots= size= q= lvl= seed=` | steps the clock as fast as it goes; reports kills, health, errors; pictures land in `tools/tests/out` |
 | `bal.sh [minutes] [seed]` | all twenty classes on auto-play, three browsers at once |
 | `title.js`, `worldmap.js` | the way in, and the map |
+| `heights.mjs [seeds=6] [part=1/3]` | stairs and storeys: no step too high, everything within reach, every stair with its face to the eye |
 | `walls.mjs [seeds]` | a wall, low wall or fence on every edge, posts at the ends, no holes, nobody can walk in |
 | `town.js` | Herrington Hollow: shut all round, every keeper reached and traded with, the visit ends by itself |
 | `perf.js class= q= secs= n= lvl= [prof=step]` | what a picture costs: draws, triangles, memory, megabytes fetched, script per step, and who takes it |

@@ -1,0 +1,11 @@
+// A page of the game that stays open, for trying one thing after another without loading anew each time.   node tools/review/drive.js <outdir> [port=9777] [pc=1] &
+// Then, from the shell:   curl -s --data-binary @- localhost:9777 <<< "await size(844, 390); await P.evaluate(() => APP.G.hud.open('skills')); await css(); return shot('skills')"
+// The text runs with P (the Playwright page, already in an area), o (page, url, errors), shot(name), size(w, h) and css() (loads every style sheet again, so a change of css is seen at once). `quit` ends it. It listens on this machine only.
+const { open } = require('../tests/lib'), http = require('http'), path = require('path'), fs = require('fs'); const [,, dir, ...R] = process.argv, a = Object.fromEntries(R.map((s) => s.split('='))); fs.mkdirSync(dir, { recursive: true });
+(async () => {
+  const o = await open({ viewport: a.pc ? { width: 1280, height: 720 } : { width: 390, height: 844 }, dpr: 1, touch: !a.pc }), P = o.page, Fn = Object.getPrototypeOf(async function () {}).constructor;
+  const shot = async (n) => { const s = P.viewportSize(), f = path.join(dir, `${n}_${s.width}x${s.height}.png`); await P.screenshot({ path: f, timeout: 90000 }); return f; }, size = (w, h) => P.setViewportSize({ width: w, height: h });
+  const css = () => P.evaluate(async () => { await Promise.all([...document.querySelectorAll('link[rel=stylesheet]')].map((l) => new Promise((ok) => { const n = l.cloneNode(); n.href = l.href.split('?')[0] + '?' + Date.now(); n.onload = n.onerror = () => { l.remove(); ok(); }; l.after(n); }))); });
+  await P.goto(`${o.url}?go&whole&class=vampire&seed=3&q=mid&lvl=30`); await P.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 100000 });
+  http.createServer((q, r) => { let b = ''; q.on('data', (d) => (b += d)); q.on('end', async () => { const n = o.errors.length; if (b.trim() === 'quit') { r.end('bye\n'); await o.close(); process.exit(0); } try { const v = await new Fn('P', 'o', 'shot', 'size', 'css', b)(P, o, shot, size, css); r.end(JSON.stringify(v ?? 'ok') + (o.errors.length > n ? '\nERRORS ' + o.errors.slice(n).join('\n').slice(0, 1500) : '') + '\n'); } catch (e) { r.end('FAILED ' + String(e.stack || e).slice(0, 1500) + '\n'); } }); }).listen(+(a.port || 9777), '127.0.0.1', () => console.log('open', o.url));
+})();

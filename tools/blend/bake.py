@@ -35,6 +35,8 @@ CLOTH.update(mourning=.42, oxblood=.6, linen=.16, tulle=.08, ashwool=.40, feedsa
 STUFF.update(rick=(OWN + 'straw_c.webp', .62, (1.06, .98, .86), .88, 0), oldhay=(OWN + 'straw_c.webp', .62, (.66, .66, .68), .89, 0), bindle=(OWN + 'straw_c.webp', .40, (1.12, 1.02, .84), .93, 0), wetstraw=((.150, .030, .022), 1, one, .42, 0), neep=((.50, .43, .30), 1, one, .46, 0), neepmeat=((.17, .095, .040), 1, one, .55, 0), stork=(TEX + 'bark_c.webp', .42, (1.75, 1.48, 1.22), .84, 0), tar=((.055, .046, .040), 1, one, .55, 0), flame=((1., .5, .1), 1, one, .6, 0), cinder=((.040, .034, .032), 1, one, .8, 0), felloe=(P2 + 'adzed_beam_c.webp', .8, (.70, .66, .62), .86, 0), tyre=((.20, .185, .17), 1, one, .46, .75), mown=((.33, .325, .32), 1, one, .36, .85), deadman=(OWN + 'skin_c.webp', .60, (.84, .93, .80), .64, 0), drowned=(OWN + 'skin_c.webp', .60, (.56, .74, .86), .62, 0), skullbone=((.47, .40, .275), 1, one, .60, 0))          # the four who are heaps of something (crow_heaps.py)
 from stuffs_crowfield import STUFFS; STUFF.update(STUFFS)
 import stuffs_sealed; STUFF.update({k: (STUFF[v[0]][0], *v[1:]) if v[0] in STUFF else v for k, v in stuffs_sealed.STUFFS.items()})
+import stuffs_ossuary; STUFF.update(stuffs_ossuary.STUFFS); CLOTH.update(stuffs_ossuary.CLOTHS)          # the Hanging Ossuary
+LAY, UPRIGHT = stuffs_ossuary.LAY, stuffs_ossuary.UPRIGHT          # stuffs that are rope wherever they run along a tube: strands, how deep between them; pictures of wood whose grain stands upright (all others lie, as boards and beams want it)
 _pic = {}
 def worn(p, nn, s, k):
     """What years do to cloth that somebody was buried in: long folds that fall, small creases across them, a colour the sun has taken out of what stands up and dirt in what lies down."""
@@ -58,6 +60,18 @@ def corners(V, F, hard=.42):
     return np.array(pl), np.array(nn), out.reshape(-1, 3)
 
 
+def laid(c, d, st, V, F, UV, ps, uv, um, pa, i, m, S):
+    """Rope: strands that wind round each other, dark between them, whatever tube it is that wears it. Its picture's numbers are how far round and how far along; three strands go once round in as much as it is round. Gives back the colour, and what lays the same strands into the light."""
+    lay = np.array([3 / max(float(d[f'U{j}'][:, 0].max()), 1e-4) if s in LAY and f'U{j}' in d else 0 for j, s in enumerate(st)]); deep = np.array([LAY.get(s, 0) for s in st]); k = lay[ps]; ph = (uv[:, 0] + uv[:, 1]) * k; e1, e2 = V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]; area = np.linalg.norm(np.cross(e1, e2), axis=1).sum() / 2; dot = lambda a, b: (a * b).sum(1)
+    q1, q2 = ph[F[:, 1]] - ph[F[:, 0]], ph[F[:, 2]] - ph[F[:, 0]]; a, b, e = dot(e1, e1), dot(e1, e2), dot(e2, e2); t = ((q1 * e - q2 * b)[:, None] * e1 + (q2 * a - q1 * b)[:, None] * e2) / (a * e - b * b + 1e-14)[:, None] * np.sqrt(np.maximum(a * e - b * b, 0))[:, None]; tv = np.zeros_like(V); [np.add.at(tv, F[:, j], t) for j in range(3)]; tv /= np.linalg.norm(tv, axis=1, keepdims=True) + 1e-9
+    e1, e2 = V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]; u1, u2 = UV[F[:, 1]] - UV[F[:, 0]], UV[F[:, 2]] - UV[F[:, 0]]; de = u1[:, 0] * u2[:, 1] - u2[:, 0] * u1[:, 1]; w = (e1 * u2[:, 1:] - e2 * u1[:, 1:]) * np.sign(de)[:, None]; tu, sg = np.zeros_like(V), np.zeros(len(V)); [np.add.at(tu, F[:, j], w) for j in range(3)]; [np.add.at(sg, F[:, j], np.sign(de)) for j in range(3)]
+    R, _ = raster(UV, F, np.column_stack([tv, tu, np.sign(sg)]).astype(float), S); R = R[i]; k = lay[pa]; g = k > 0; texel = math.sqrt(area / max(m, 1)); fade = np.clip((1 / np.maximum(k, 1e-6) / texel - 1.6) / 2.4, 0, 1) * g * deep[pa]; x = ((um[:, 0] + um[:, 1]) * k) % 1; groove = I.sst(.52, 1., np.abs(x - .5) * 2); hair = np.sin(((um[:, 0] * 5 - um[:, 1] * .9) * k) * math.tau) * np.clip((1 / np.maximum(k, 1e-6) / texel - 9) / 8, 0, 1)
+    c = c * (1 + fade * (.16 - .74 * groove + .10 * hair))[:, None]
+    def light(h3, nn):
+        un = lambda v: v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-9); gn = un(nn[g]); G = un(R[g, :3]); T = un(R[g, 3:6] - gn * dot(R[g, 3:6], gn)[:, None]); B = np.cross(gn, T) * np.sign(R[g, 6:7]); fn = un(gn - G * (np.cos(math.pi * x[g]) * .95 * fade[g])[:, None]); h3 = h3.copy(); h3[g] = np.column_stack([dot(fn, T), -dot(fn, B), np.clip(dot(fn, gn), .15, 1)]); return h3
+    return c, light
+
+
 def sheets(d, S, room=1.):
     """All parts on one sheet: points, normals, picture, triangles, which part, and the three pictures (colour, roughness and metal, light)."""
     import xatlas; from scipy.spatial import cKDTree
@@ -67,7 +81,7 @@ def sheets(d, S, room=1.):
         if i in like: continue
         V, F = d[f'V{i}'].astype(float), d[f'F{i}'].astype(int); a = np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1); F = F[a > 1e-10]
         if not len(F): continue
-        k, N, F = corners(V, F, .15 if f'X{i}' in d else .42); U = d[f'U{i}'] if f'U{i}' in d else None; VV.append(V[k]); NN.append(N); FF.append(F + o); ps.append(np.full(len(k), i)); src[i] = k; uv.append(np.column_stack([U[k], np.ones(len(k))]) if U is not None else np.zeros((len(k), 3))); o += len(k)
+        k, N, F = corners(V, F, .15 if f'X{i}' in d else -.2 if st[i] in LAY and f'U{i}' in d else .42); U = d[f'U{i}'] if f'U{i}' in d else None; VV.append(V[k]); NN.append(N); FF.append(F + o); ps.append(np.full(len(k), i)); src[i] = k; uv.append(np.column_stack([U[k], np.ones(len(k))]) if U is not None else np.zeros((len(k), 3))); o += len(k)
     V, N, F, ps, uv, kk = map(np.concatenate, (VV, NN, FF, ps, uv, list(src.values()))); at = xatlas.Atlas(); at.add_mesh(V.astype(np.float32), F.astype(np.uint32), N.astype(np.float32)); po = xatlas.PackOptions(); po.resolution = int(S * room); po.padding = 2; po.bilinear = True; co = xatlas.ChartOptions(); co.max_cost = 6.; co.max_iterations = 2; at.generate(co, po); vm, F, UV = at[0]; w, h = at.width, at.height; UV = UV * [w, h] / max(w, h) * room if w != h else UV * room
     V, N, ps, uv, kk, F, UV = V[vm], N[vm], ps[vm], uv[vm], kk[vm], F.astype(int), UV.astype(float); A, m = raster(UV, F, np.column_stack([V, N, ps, uv]).astype(float), S); i = np.where(m); p, nn, pa, um = A[i][:, :3], A[i][:, 3:6], np.round(A[i][:, 6]).astype(int), A[i][:, 7:]; w3 = np.abs(nn) ** 5; w3 /= w3.sum(1, keepdims=True) + 1e-9; c = np.zeros((len(p), 3), np.float32); ro, me = np.zeros(len(p)), np.zeros(len(p)); sid = np.array([names.index(s) for s in st])[pa]; h3 = np.zeros((len(p), 3), np.float32); h3[:, 2] = 1; shade = np.ones(len(p))
     pg = np.random.default_rng(7).normal(1, .07, (n, 1)) * (1 + np.random.default_rng(8).normal(0, .018, (n, 3)))                     # no two boards, straws or stitches quite the same
@@ -75,10 +89,11 @@ def sheets(d, S, room=1.):
         f, tile, tint, rough, metal = STUFF[s]; g = sid == k
         if not g.any(): continue
         if isinstance(f, tuple): z = np.array(f) * (1 + .42 * noise_points(np.ascontiguousarray(p[g] * 14), 0, 1., float(k), 3))[:, None]
-        else: T = pic(f); x = p[g] / tile; wa = w3[g]; z = sum(look_up(T, a, b) * wa[:, j:j + 1] for j, (a, b) in enumerate(((x[:, 2], -x[:, 1]), (x[:, 0], x[:, 2]), (x[:, 0], -x[:, 1])))); own = um[g][:, 2] > .5; e = look_up(T, um[g][:, 0] / tile, um[g][:, 1] / tile); z = np.where(own[:, None], e, z) * np.array(tint)
+        else: T = pic(f); x = p[g] / tile; wa = w3[g]; z = sum(look_up(T, a, b) * wa[:, j:j + 1] for j, (a, b) in enumerate(((x[:, 2], -x[:, 1]), (x[:, 0], x[:, 2]), (x[:, 0], -x[:, 1])))); own = um[g][:, 2] > .5; e = look_up(T, um[g][:, int(s in UPRIGHT)] / tile, um[g][:, 1 - int(s in UPRIGHT)] / tile); z = np.where(own[:, None], e, z) * np.array(tint)
         if s in CLOTH: v, pale = worn(p[g], nn[g], s, CLOTH[s]); z = z * v[:, None]; z = z * (1 - pale[:, None]) + (z.mean(1, keepdims=True) * np.array([1.16, 1.04, .86])) * pale[:, None]
         c[g] = z; ro[g] = rough; me[g] = metal
     c = c * pg[pa]
+    if set(LAY) & set(st): c, twine = laid(c, d, st, V, F, UV, ps, uv, um, pa, i, len(p), S)
     if 'neep' in names:                                                    # a turnip, by how high it is on it (its picture's first number: 0 the root, 1 the crown): soil, dirty cream with rings, then the purple that has seen the sun
         g = sid == names.index('neep'); h, q = um[g][:, 0], np.ascontiguousarray(p[g]); ns_ = lambda f, k, o=3: noise_points(np.ascontiguousarray(q * f), 0, 1., float(k), o); a = h + .10 * ns_(9, 3) + .06 * ns_(34, 4) + .07 * noise_points(np.ascontiguousarray(q * [46, 7, 46]), 0, 1., 21., 2); w = np.clip((a - .57) / .10, 0, 1)[:, None]; z = np.array((.60, .50, .31)) * (1 + .28 * ns_(12, 5) + .16 * ns_(60, 6))[:, None]; z = z * (1 - w) + np.array((.115, .046, .078)) * (1 + .7 * np.clip(ns_(16, 7), -.6, 1))[:, None] * w; d_ = np.clip(1.25 - np.abs((h * 21 + .9 * ns_(7, 8)) % 1 - .5) / .10, 0, 1) * np.clip(ns_(10, 9) + .5, 0, 1); z = z * (1 - .30 * d_)[:, None]; e = np.clip((.30 - a) / .22, 0, 1)[:, None] * .85; z = z * (1 - e) + np.array((.105, .075, .050)) * e; r_ = np.clip(ns_(8, 11) * 2 - .55, 0, 1)[:, None] * .75; c[g] = z * (1 - r_) + np.array((.20, .125, .065)) * r_; ro[g] = .46 + .25 * e[:, 0] + .2 * r_[:, 0]
     for q in d['spots']:
@@ -97,6 +112,7 @@ def sheets(d, S, room=1.):
         B_ = np.zeros((S, S, 3), np.float32); B_[i] = E; d['burns'] = spread(B_, m)
     # the finer surface: nearest place on it, seen from the picture's own directions
     Tn = None
+    if set(LAY) & set(st): h3 = twine(h3, nn)
     for j in range(n):
         if f'X{j}' not in d: continue
         g = pa == j
@@ -150,6 +166,7 @@ def by_bones(V, at, bn, s):
 
 
 def body(name, d, r):
+    # r['more']: bones a man has not got, for what hangs on him (name: whose child it is); where they are says T.at
     S = 1024; at = {str(b): p.astype(float) for b, p in zip(d['joints'], d['jp'])}; s = at['neck'][1] / 1.5
     for q in 'LR':
         v = at['hand' + q] - at['fore' + q]; v = v / np.linalg.norm(v); at.setdefault('fing' + q, at['hand' + q] + v * .10 * s); at.setdefault('tip' + q, at['hand' + q] + v * .15 * s)
@@ -183,7 +200,7 @@ def creature(name, d, r):
     for i in range(int(d['n'])):
         m = ps == i; b = str(d['bone'][i])
         if not m.any(): continue
-        if f'W{i}' in d: from scipy.spatial import cKDTree; W[m] = d[f'W{i}'][cKDTree(d[f'V{i}']).query(V[m])[1]]          # weights of its own, one column for each bone
+        if f'W{i}' in d: from scipy.spatial import cKDTree; q = d[f'W{i}']; names = [str(x) for x in d[f'N{i}']] if f'N{i}' in d else bn if q.shape[1] == len(bn) else list(I.TREE); W[np.ix_(np.where(m)[0], [bn.index(x) for x in names])] = q[cKDTree(d[f'V{i}']).query(V[m])[1]]          # weights of its own, one column for each bone; what a man wears (wear.py) knows only the bones of a man
         elif b in ('', '*'): D = np.column_stack([I.seg(V[m], at[q], tips.get(q, at[kid[q]] if kid[q] else at[q] + [0, .01, 0]))[0] for q in bn]); w = 1 / (D / s + .012) ** 5; w[w < w.max(1, keepdims=True) * .06] = 0; W[m] = w / w.sum(1, keepdims=True)
         elif '>' in b: a, e = b.split('>'); k = I.sst(.15, .85, np.clip((V[m] - at[a]) @ (at[e] - at[a]) / ((at[e] - at[a]) @ (at[e] - at[a])), 0, 1)); W[m, bn.index(a)] = 1 - k; W[m, bn.index(e)] = k
         else: W[m, bn.index(b)] = 1

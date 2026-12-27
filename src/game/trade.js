@@ -7,7 +7,7 @@ import { goldOf, xpFor, TOP } from '../data/scale.js';
 import { SHARD, RELICS } from '../data/relics.js';
 import { BY } from '../data/tree.js';
 import { sayStat } from '../data/power.js';
-import { PLACES, WAY, HOME, fallen, onward, open } from '../data/places.js';
+import { PLACES, WAY, HOME, fallen, onward, beyond, been, open } from '../data/places.js';
 import { LAWS, LAW, pays, lawsOf } from '../data/nights.js';
 import { CLASS_SKILLS } from '../data/skills.js';
 import { GROUP } from '../data/power.js';
@@ -24,16 +24,21 @@ export const hollow = (s) => (s.hollow ||= { visits: 0, runs: 0 });
 // ------------------------------------------------------------------------------------------- coming and going
 /** Told of every area that is entered (game.js, load): what was bought for one place is spent when that place is left. */
 export function passing(s, place, times) {
-  const H = hollow(s); if (place.town) return; const key = place.id + '|' + times; if (H.key !== key) { H.key = key; H.runs++; H.left = place.id; H.at = times; H.fresh = true; } if (s.boons?.length) { for (const b of s.boons) b.in ??= key; s.boons = s.boons.filter((b) => b.in === key); }
+  const H = hollow(s); if (place.town) return been(s, place.id); const key = place.id + '|' + times; if (H.key !== key) { H.key = key; H.runs++; H.left = place.id; H.at = times; H.fresh = true; } if (s.boons?.length) { for (const b of s.boons) b.in ??= key; s.boons = s.boons.filter((b) => b.in === key); }
 }
 /** A hero walks through the gate. Everything that is renewed is renewed here, once for every place that was tried since. */
-export function arrived(s) {
-  const H = hollow(s); s.shards ||= []; if (H.fresh || !H.visits) { H.fresh = false; H.visits++; H.won = !!H.left && (fallen(s)[H.left] || 0) > (H.at || 0); H.died = H.fell || 0; H.fell = 0; H.seed = (H.runs * 7919 + s.lvl * 31 + s.cls.length * 7 + H.visits * 104729) >>> 0; H.gone = {}; s.boons = []; } H.gone ||= {}; H.left ||= null; return H;
+export function arrived(s, id = HOME) {
+  const H = hollow(s), fresh = H.fresh || !H.visits; s.shards ||= []; if (H.fresh || !H.visits) { H.fresh = false; H.visits++; H.won = !!H.left && (fallen(s)[H.left] || 0) > (H.at || 0); H.died = H.fell || 0; H.fell = 0; H.seed = (H.runs * 7919 + s.lvl * 31 + s.cls.length * 7 + H.visits * 104729) >>> 0; H.gone = {}; s.boons = []; } H.gone ||= {}; H.left ||= null;
+  // every town has wares of its own; what has been bought in one is still there in the other
+  if (fresh || !H.by) H.by = { [H.where || HOME]: fresh ? {} : H.gone }; if (fresh) H.first = H.seed; H.first ??= H.seed; H.where = id; H.gone = H.by[id] ||= {}; H.seed = id === HOME ? H.first : (H.first ^ [...id].reduce((n, c) => Math.imul(n, 31) + c.charCodeAt(0), 17)) >>> 0; return H;
 }
 /** Is it time to go home? The reason, for whoever is choosing a door. */
 export function homeward(s) { const H = hollow(s); return !H.visits ? 'You have never been. They have heard of you' : owed(s) ? 'The captain owes you money' : s.bag.length >= 14 ? 'The bag is full of other people' : s.flasks < 3 ? 'You are nearly out of flasks' : s.gold > cost(s.lvl, 1.2) ? 'There is gold in your purse, and there are people for that' : ''; }
 /** Where the portal goes when nobody says. */
-export function leaving(s) { const H = hollow(s), d = H.deed; if (d && !d.done && PLACES[d.id] && open(s, d.id)) return d.id; return H.left ? (H.won ? onward(H.left) : H.left) : WAY.filter((id) => open(s, id)).pop() || WAY[0]; }
+export function leaving(s) {
+  const H = hollow(s), d = H.deed; if (d && !d.done && PLACES[d.id] && open(s, d.id)) return d.id; const i = PLACES[s.at]?.town ? WAY.indexOf(s.at) : -1; let to = H.left ? (H.won ? onward(H.left) : H.left) : WAY.filter((id) => open(s, id)).pop() || WAY[0];
+  if (i >= 0 && WAY.indexOf(to) <= i && WAY.indexOf(H.left) < i) to = onward(s.at); if (PLACES[to].town && fallen(s)[to]) to = beyond(to); return to;          // out of a town on the road one goes on, not back; and nobody has to go through the same town twice
+}
 /** The Laws of a place with the one that was agreed to on top, if this is the place it was agreed for. */
 export const agreed = (s, id, n) => { const d = s.hollow?.deed; return d && d.id === id && d.n === (fallen(s)[id] || 0) && d.law ? [...new Set([...lawsOf(id, n).map((l) => l.id), d.law])] : null; };
 
@@ -110,7 +115,7 @@ export const verdict = (q) => ['A sock. A noble sock!', 'It was humming, I swear
 // ------------------------------------------------------------------------------------------- Captain Vane: paid to go where it is worse
 /** Three contracts: a place that is open, perhaps a Law to walk under, and what it pays once its guardian lies down. */
 export function deeds(s) {
-  const H = hollow(s), r = rng(H.seed + 5), far = WAY.filter((id) => open(s, id)), next = leaving({ ...s, hollow: { ...H, deed: null } }), last = far.slice(-4), L = [next, ...r.shuffle(last.filter((id) => id !== next))].slice(0, 3); while (L.length < 3) L.push(next);
+  const H = hollow(s), r = rng(H.seed + 5), far = WAY.filter((id) => !PLACES[id].town && open(s, id)), to = leaving({ ...s, hollow: { ...H, deed: null } }), next = PLACES[to].town ? beyond(to) : to, last = far.slice(-4), L = [next, ...r.shuffle(last.filter((id) => id !== next))].slice(0, 3); while (L.length < 3) L.push(next);
   return L.map((id, i) => { const law = i === 0 ? null : r.pick(LAWS.filter((l) => l.from <= 2 + s.lvl / 12)), k = i === 0 ? .22 : .42; return { id, n: fallen(s)[id] || 0, law: law?.id || null, pay: cost(Math.min(s.lvl, PLACES[id].level + 3 * (fallen(s)[id] || 0) + 6), k), item: i > 0 ? 3 : 2 }; });
 }
 export const lawOf = (d) => (d.law ? LAW[d.law] : null), lawPays = (d) => (d.law ? pays(LAW[d.law].pay) : '');
@@ -141,13 +146,13 @@ const greenhorn = (s, H, hero) => [
 function worthOf(s, hero, it, k, o) { const q = { ...it, roll: { ...it.roll }, stats: { ...it.stats } }; take(q, k, o); return gain(s, hero?.C, q, undefined, buildOf(s)?.suits); }
 /** The property that does least for this hero, among the things worn: that one may go. */
 function mendable(s, hero) { let b = null; for (const n of SLOTS) { const it = s.gear[n]; if (!it || it.lvl < s.lvl * .7 - 2 || bendCost(it) > s.gold * .3) continue; for (const k of loosens(it)) { const v = -worthOf(s, hero, it, k, { k, u: 0, v: 0 }); if (!b || v < b.v) b = { it, k, v }; } } return b; }
-export function errands(s, H, hero) {
-  if (H.visits < 2 && !s.kills && s.lvl < 2) return greenhorn(s, H, hero);
+export function errands(s, H, hero, own = null) {
+  if (!own && H.visits < 2 && !s.kills && s.lvl < 2) return greenhorn(s, H, hero);
   const L = [], G = hero, better = (it) => (G ? G.better(it) : gain(s, G?.C, it, undefined, buildOf(s)?.suits)), add = (who, w, go, o = {}) => L.push({ who, w, go, ...o }), rich = () => s.gold / cost(s.lvl, 1), some = (n) => (n === 1 ? 'one thing' : n < 5 ? 'a few things' : n < 14 ? 'an armful' : 'a cartload'), worn = () => SLOTS.map((k) => s.gear[k]).filter(raisable);
   const say = (...q) => q[H.visits % q.length];                         // the same errand is not told in the same words twice running
   const shop = (who) => () => { const n = junk(s, better), got = sell(s, n); let line = got ? say(`Sold ${some(n.length)} that used to belong to people.`, `${got} gold for ${some(n.length)}. Some of it was still warm.`, `Rid of ${some(n.length)}. My back thanks me.`) : null; const o = stock(s, who).map((it) => [better(it), it]).filter(([v, it]) => v > .04 && priceOf(it) <= s.gold * .6).sort((a, b) => b[0] - a[0])[0]; if (o) { const it = buy(s, o[1]); G.take(it); line = `${it.name}. ${say('It was cheaper than dying.', 'It fits. That worries me.', 'The last owner was my size.')}`; } return line || 'Nothing here for me. I touched everything.'; };
   if (owed(s)) add('captain', 100, () => { const o = collect(s); G.take(o.it); H.deed = null; const d = deeds(s)[0]; sign(s, d); return `Paid for ${PLACES[o.id].name.replace(/^The /, 'the ')}. ${say('The next one is worse.', 'He moved a pin.', 'He asked about his men. I looked at the map.')}`; }, { snd: 'coin' }); else if (!H.deed) add('captain', 40, () => { const L = deeds(s), d = L[H.runs % 3 === 2 && L[1].id !== L[0].id ? 1 : 0]; sign(s, d); return `${PLACES[d.id].name}, then. ${say('I have signed for it.', 'He wished me luck. He has not much left.', 'He did not ask me to come back.')}`; }, { snd: 'ui' });
-  if (s.bag.length > 3 || H.visits < 3) add(H.runs % 2 ? 'weapons' : 'armor', 30 + s.bag.length * 2, shop(H.runs % 2 ? 'weapons' : 'armor'));
+  if (s.bag.length > 3 || H.visits < 3) { const both = ['armor', 'weapons'].filter((k) => !own || own.keepers[k]), who = both[H.runs % both.length] || 'armor'; add(who, 30 + s.bag.length * 2, shop(who)); }
   if (worn().some((it) => (it.up || 0) < MOST_UP && raisePrice(s, it) < s.gold * .3)) add('upgrade', 36 + Math.min(20, rich() * 8), () => { let n = 0, first = null; const budget = s.gold * .45; let spent = 0; for (let i = 0; i < 12; i++) { const it = worn().filter((q) => (q.up || 0) < MOST_UP && q.lvl > s.lvl * .7 - 2).sort((a, b) => raiseCost(a) / (a.slot === 'weapon' ? 3 : 1) - raiseCost(b) / (b.slot === 'weapon' ? 3 : 1))[0]; if (!it) break; const c = raisePrice(s, it); if (spent + c > budget || !raise(s, it)) break; spent += c; n++; first ||= it; } G.refresh(); return n ? (n === 1 ? `Plus ${first.up} on the ${NICE[first.slot]}. He blessed it. I asked him not to.` : say(`He hit my things ${n} times. They are better. He is happy.`, `${n} blows, ${n} blessings. I am deaf in one ear.`, `${n} times under the hammer. He counted aloud, and wrong.`)) : 'He offered to bless me. I kept my boots on.'; }, { snd: 'metal' });
   if (enough(s, 'bend') && rich() > .4) add('enchant', 31, () => { const b = mendable(s, G); if (!b) return 'She looked at my things, and then at me. She was kind about it.'; const two = bend(s, b.it, b.k), o = two?.map((q) => [worthOf(s, G, b.it, b.k, q), q]).sort((x, y) => y[0] - x[0])[0]; if (o?.[0] > 0) { take(b.it, b.k, o[1]); G.refresh(); return `${b.it.name} has changed its mind. ${say('It cost a lock of a saint.', 'So have I, about her.', 'It tingles when I lie.')}`; } return 'It offered two others. I said no, politely.'; }, { snd: 'chime' });
   if (enough(s, 'join') && joins(s).length) add('gems', 48, () => { const q = join(s, joins(s)[0]); return q ? `Three small voices into one: ${q.name}. ${say('It took a somebody, finely ground.', 'He wept. He always weeps.', 'It is louder now. Not better.')}` : 'He counted my shards, and gave back most of them.'; }, { snd: 'chime' });
@@ -155,6 +160,14 @@ export function errands(s, H, hero) {
   if (s.shards.length && wounds(s).some((w) => !w.it)) add('socket', 50, () => { const n = fill(s); G.refresh(); return n ? say('There is a tooth in me now. Not one of mine. It helps.', 'He set it, and dusted me.', 'It is in. It twitches when I lie.') : 'We looked at the hole together.'; }, { snd: 'squelch' }); else if (rich() > 1.4 && wounds(s).some((w) => !w.it)) add('gems', 32, () => { const q = shards(s).sort((a, b) => b.r - a.r)[0]; return q && buyShard(s, q) ? `A ${q.name}. I did not ask how.` : 'He showed me a stone. It cried.'; }, { snd: 'chime' });
   if (rich() > 1.1 && !has(s, 'song')) add('chorus', 26, () => { const b = songs(s)[0]; song(s, b); G.refresh(); return `${b.name}. ${say('I will hum it at them.', 'It is stuck in my head, with the rest.', 'She sang. Something under the well joined in.')}`; }, { snd: 'chime', secs: 8 }); if (rich() > 3) add('gamble', 24, () => { const it = risk(s, 'weapon'); if (!it) return 'He closed the sack.'; G.take(it); return it.q > 2 ? `${it.name}! Out of a sack!` : 'It was a sack. With a smaller sack in it.'; });
   if (!L.some((q) => q.who === 'chorus') && L.length < 3) add('chorus', 10, () => 'I stood and listened. Nobody bit me.', { secs: 8, snd: null }); if (L.length < 2) add('upgrade', 5, () => 'He told me about the Light. At length.', { snd: 'metal' });
-  const ROAD = ['upgrade', 'chorus', 'armor', 'gamble', 'socket', 'gems', 'weapons', 'captain', 'alchemist', 'enchant', 'infernal'], top = L.sort((a, b) => b.w - a.w).slice(0, 4); return top.sort((a, b) => ROAD.indexOf(a.who) - ROAD.indexOf(b.who));
+  const ROAD = ['upgrade', 'chorus', 'armor', 'gamble', 'socket', 'gems', 'weapons', 'captain', 'alchemist', 'enchant', 'infernal'], top = (own ? L.filter((q) => own.keepers[q.who] && q.w > 10) : L).sort((a, b) => b.w - a.w).slice(0, 4); return own ? told(s, H, own, top) : top.sort((a, b) => ROAD.indexOf(a.who) - ROAD.indexOf(b.who));
+}
+/** The same business in another town. own.keepers: who there is, in the order its street runs, each with `after`, what a hero says when it is done, and `idle`, what he says when there was nothing to do (lands/quicktown.js). He tells the bare fact and then that. Has nobody anything worth it, two of them are looked in on. */
+function told(s, H, own, L) {
+  const K = own.keepers, order = Object.keys(K), round = H.visits + H.runs, said = (who) => { const l = [K[who].after || []].flat(); return l.length ? l[round % l.length] : ''; };
+  const bare = (who, line) => (who === 'weapons' || who === 'armor' ? /^(?!Nothing here).*?[.!?](?= )/ : who === 'captain' ? /^[^.]*\./ : /^(Plus \d|One flask|\d+ flasks|Only the|He hit my things)[^.]*\./).exec(line)?.[0]?.replace(/^He hit my things/, 'My things were hit') || '';
+  L = L.map((q) => ({ ...q, go: () => { const line = q.go(); return line ? [bare(q.who, line), said(q.who)].filter(Boolean).join(' ') || line : line; } }));
+  for (let i = 0; L.length < 2 && i < order.length; i++) { const who = order[(i + round) % order.length]; if (!L.some((q) => q.who === who)) L.push({ who, w: 1, snd: null, go: () => K[who].idle || said(who) || 'I looked. It looked back.' }); }
+  return L.sort((a, b) => order.indexOf(a.who) - order.indexOf(b.who));
 }
 export { NICE, HOME, RELICS, RARITY };

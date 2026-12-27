@@ -60,7 +60,7 @@ def tooth_pilgrim():
     for a in np.linspace(.35, TAU - .35, 13): o = mid + V3(math.sin(a) * .335, -.02 - .05 * max(0, math.cos(a)), math.cos(a) * .130 - .015); e = ask(o + V3(math.sin(a) * g.uniform(.05, .11), -g.uniform(.10, .20), math.cos(a) * g.uniform(.05, .10)))[0]; T.add(tube([o, (o + e) / 2 + V3(0, .012, 0), e, e - V3(0, .02, 0)], [.017, .010, .007, .002], 5), 'lip', bone='chest')
     P = [q(0, y, z) for y, z in ((1.44, -.150), (1.34, -.150), (1.22, -.125), (1.10, -.108), (1.00, -.115))]; ask = on(v, f); P = np.array([ask(p)[0] for p in P]); T.add(tube(P, [.050, .066, .056, .038, .010], 9, flat=.45, shape=lambda a, i: 1 + .10 * math.cos(4 * a + i)), 'palate', bone='chest>spine'); [T.spot(ask(q(s * .06, y, -.14))[0], .085, (.150, .045, .040), .75, .7) for s in (-1, 1) for y in (1.36, 1.24, 1.12)]; T.spot(at['chest'] + V3(0, -.05, .16), .16, (.150, .045, .040), .6, .7, at['spine'] + V3(.03, -.10, .15))
     for i, y in enumerate(np.linspace(1.38, 1.04, 6)): [tooth(T, ask(q(s * (.052 - .005 * i), y, -.14))[0], V3(-s * .55, .1, -1), .060 - .004 * i, .030, stuff='molar', bone='chest' if y > 1.22 else 'spine', blunt=.35, n=5) for s in (-1, 1)]
-    belted(T, [p for p in T.P if p['stuff'] in ('mustard', 'weeds') and p.get('W') is not None][:3], at['spine'] - V3(0, .03, 0), UP, .013, 2.3, .08, tail=.34, bones=list(IN.TREE))
+    belted(T, [p for p in T.P if p['stuff'] in ('mustard', 'weeds') and p['bone'] == '*' and p.get('W') is not None][:3], at['spine'] - V3(0, .03, 0), UP, .013, 2.3, .08, tail=.34, bones=list(IN.TREE))
     return T
 
 

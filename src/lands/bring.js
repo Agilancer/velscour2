@@ -24,6 +24,7 @@ export const LATER = {
   stiltwick: () => import('./stiltwick/index.js'),
   black_wood: () => import('./black_wood/index.js'),
   labyrinth_green: () => import('./labyrinth_green/index.js'),
+  widows_canopy: () => import('./widows_canopy/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */

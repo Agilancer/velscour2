@@ -324,6 +324,23 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## The Widow's Canopy: she has kept all eleven
+
+*Up the webbed trunks and across bridges of silk, two hundred feet over the dark.* One goes up all the way: black trunks bandaged like legs, dead boughs as wide as a street, and over them a road of combed silk that somebody has laid from landing to landing. Between the landings hang bridges, and under the bridges is cloud. The moon comes through one thickness of silk and has no edge left; what glows of itself is either a lantern with somebody's pearls in it or an egg. **Only here: threads.** They are drawn over the ground at the height of an ankle, and on each hangs one whom she is saving. Whoever steps on one is felt at its other end by all who sleep near there, and what hung on it comes down. It does not ask on whom, so one may have them run across it themselves. In the last third she lets the whole larder down.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Husband, Third** `v_silk_husk` | He is empty, and somebody wears him: the sleeve comes out between his shoulders, and the fingers out of his mouth. | crowd | The fingers in his mouth **throw a thread**, and you are at the end of it. | Like a thing on strings, a step late. |
+| **Mourning Glove** `v_silk_glove` | A lady's glove, size six and a half, wine red, with a frill. It has put on the left hand of nobody. | swarm | Runs **at your ankle**, and has it. | On its fingers, like a hand that is looking for something in the dark. |
+| **Parasol Aunt** `v_silk_parasol` | Miss Emmeline comes to tea. It is not she who holds the parasol. | ambusher | **Goes up on it, and comes down on you.** From above one sees nothing but the parasol. | Gliding, feet just off the ground. |
+| **Knitter** `v_silk_spinner` | Four hands, two needles, one gentleman: he is done down to the waist. | caster | One plain, one purl: **a wall of wool, and it comes on.** | Stooped, on long steps, watching you over the needles. |
+| **Cocooned Knight** `v_silk_knight` | He came to free somebody. The sword arm is what she had not got round to. | heavy | **Bursts out and turns round once**, with all of the sword. | As one walks in a sack. |
+| **The Brood Duchess** `v_silk_duchess` | *Eleven husbands, and she speaks well of every one.* From the waist up a lady with her hair done; the skirt is eight legs, and what shines in it is not a lining. | guardian | **Curtsies**, and all round her is hit but not close to her, which is worse. **Lays out her train**, and one does not tread on it. From two thirds on she **drops eggs** as another drops a handkerchief, and there are gloves in them. In the last third she **casts on**: needles, from the middle outwards. | On eight points, slowly, the head always level. |
+
+What stands there: her nest, a bell of silk as high as a house front with a mouth and the light of a hundred eggs in it; the larder, an arch of horn with five who are nearly ripe; the wheel, as tall as a man, before which he sits quite still, and there is less of him with every turn; the marriage bed, still made; dressmaker's forms with a cage for a skirt, to let; and the eleven, standing in a ring with their hats at their feet. The steps are silk over boughs.
+
+**Left out, for the critics' pass**: that she stays above and looks down through the gaps; the bridges do not sway; the bride who has not noticed. **Known to be wrong**: on a phone the husbands and the knitter are dark on dark roots and are found by their health bars; the tip of the nest leaves the picture when one stands at its mouth; the Duchess's face is small for all that is told of it; a wizard of twelve still dies twice on the way up. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

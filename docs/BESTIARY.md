@@ -65,6 +65,21 @@ The harvest came in screaming, and it has not stopped working since. Ten kinds t
 | **Turnip Jack** `turnip_jack` | Three heads on the belt, one on the neck, and he is not particular which. | artillery | Bowls his own head: it hops three times and lights the field at every hop; then he puts on the next. | Knees high, like somebody who has been taught to dance by a stork. |
 | **The Scarecrow Wedding** `straw_groom` `straw_bride` `straw_parson` | *They have kept you a seat.* | guardian | **Three bodies and one life.** One comes down from the pole while the other two watch, and they change over; under two thirds all three come down; at the last third there is one left, with the straw of the others in him. | The groom mows. The bride glides. The parson counts his steps. |
 
+## The Sealed Sanctuary: whoever sealed it did so from the inside
+
+A house of scribes, bricked up by themselves so that what they had written should not get out. The ink got out. Seven kinds that are met nowhere else, all of them ivory, linen and vellum against black, with one red between them: sealing wax. The quietest place of the game. And the ink **keeps a copy**: whoever dies at the rim of a pool is written down in it and gets up once more, black and wet, with half the life; then the pool is dry. Drag them onto the stone before you finish them.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Ink-Faced Hermit** `ink_hermit` | He drank it so that nobody could read it. It has filled the place where his face was. | common | Bows, and pours his face out at your feet. | Hands folded, upright; the head stays bowed over what must not be spilled. |
+| **Six-Quill Scribe** `quill_scribe` | Written on from head to foot. When there was no skin left he began on the floor. | shooter | Draws a line across the room with a hand of pens, and what stands on the line is struck out. | Bent over his board, sideways, looking for the light. |
+| **Door Servitor** `door_servitor` | They walled the door up with him in it. He took the door along, and some of the wall. | bruiser | Sets the door down, and lets it fall on you. | Behind his door. One sees two feet and, in the grille, a face. |
+| **Light-Eater** `light_eater` | A sister who put the candles out by mouth, every night, for forty years. | caster | Snuffs you: whoever stands before her when she breathes in burns, and she is the brighter for it. | Slowly, with her throat lit from within. |
+| **Seal-Bearer** `seal_bearer` | He carried the wax. Then it was found that he had heard too much. | heavy | Seals the floor: three stamps, each where you are going, and the wax holds your feet. | Like somebody who carries a full pot on his neck. He does. |
+| **Keeper of Tongues** `tongue_librarian` | They gave them up freely, he says, and he can tell you which is whose. | grabber | Seven metres of tongue, out of the longest jar. | Stooping under the shelf, the hook first. |
+| **Bookworm** `book_worm` | Everything that was ever taken out of the books, bound. | hunter | Opens and throws its leaves; every leaf cuts. | A book that goes like a snake, the boards rattling. |
+| **The Saint Beneath the Black Stair** `stair_saint` | *It was told to hold this up for an hour.* | guardian | **Two carriages.** Folded, on its knuckles, the steps on its back level as steps should be: it sweeps the floor and lays a hand on you, and the next eight steps come up out of the ground. Under two thirds it stands up, for the first time, and lets the stair fall, all forty, round and round. At the last third it takes out of its mouth what was put there, and reads it to you, and what it names gets up out of the ink. | Folded it goes on four; the hand goes with the foot of the other side. Upright it does not know how. |
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

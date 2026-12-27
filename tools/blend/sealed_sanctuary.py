@@ -347,7 +347,7 @@ def v_ink_shelf():
     for x in (-W / 2, 0, W / 2): oak(T, (x, 0, 0), (x, H, 0), D, .06, (1, 0, 0))
     ys = [.12, .62, 1.14, 1.66, 2.18, 2.70, 3.22]; [oak(T, (-W / 2, y, 0), (W / 2, y, 0), D, .045, UP) for y in ys]; oak(T, (-W / 2, H / 2, -D / 2), (W / 2, H / 2, -D / 2), H, .02, Z, 'planks') if False else T.add((np.array([(-W / 2, 0, -D / 2), (W / 2, 0, -D / 2), (W / 2, H, -D / 2), (-W / 2, H, -D / 2)]), np.array([(0, 1, 2), (0, 2, 3)]), None), 'planks'); T.beam((-W / 2 - .1, H + .05, .04), (W / 2 + .1, H + .05, .04), .14, D + .12, 'oak')
     def tong(p, s=1., hang=False):
-        P = [p, p + np.array([0, .02, .05]) * s, p + np.array([0, .02, .11]) * s, p + np.array([.005, -.01, .16]) * s] if not hang else [p, p + np.array([0, -.03, .035]) * s, p + np.array([0, -.10, .045]) * s, p + np.array([.004, -.17, .03]) * s]; T.add(tube(P, np.array([.018, .034, .036, .014]) * s, 7, True, 0, .45), 'tongue')
+        P = [p, p + np.array([0, .02, .05]) * s, p + np.array([0, .02, .11]) * s, p + np.array([.005, -.01, .16]) * s] if not hang else [p, p + np.array([0, -.03, .035]) * s, p + np.array([0, -.10, .045]) * s, p + np.array([.004, -.17, .03]) * s]; T.add(tube(P, np.array([.018, .034, .036, .014]) * s, 5, True, 0, .45), 'tongue')
     for r in range(6):
         for c in (0, 1):
             x0 = -W / 2 + .06 + c * W / 2; y = ys[r] + .024; k = (r * 2 + c * 3 + 1) % 4
@@ -355,7 +355,7 @@ def v_ink_shelf():
                 x = x0 + .04
                 while x < x0 + W / 2 - .16: w = g.uniform(.05, .11); h = g.uniform(.30, .43); n0 = len(T.P); book(T, (0, 0, 0), (0, 0, 0), h * .72, h, w, ['hide', 'parch', 'madder', 'boots'][g.integers(0, 4)], clasp=False); [q.__setitem__('V', q['V'][:, [1, 2, 0]] * [1, 1, -1] + [x, y + h / 2, .02 - 0]) for q in T.P[n0:]]; [q.__setitem__('F', q['F'][:, ::-1]) for q in T.P[n0:]]; x += w + .012
             elif k in (1, 3):
-                for i in range(4): x = x0 + .13 + i * .21; T.add(lathe([(.075, 0), (.080, .02), (.080, .24), (.055, .28), (.060, .31), (.02, .32)], 9), 'jarglass', (x, y, .05)); tong(np.array([x, y + .27, .02]), 1.25, True); T.add((np.array([(x - .05, y + .05, .135), (x + .05, y + .05, .135), (x + .05, y + .12, .137), (x - .05, y + .12, .137)]), np.array([(0, 1, 2), (0, 2, 3)]), np.array([(0, .1), (.12, .1), (.12, 0), (0, 0)])), 'script')
+                for i in range(4): x = x0 + .13 + i * .21; T.add(lathe([(.075, 0), (.080, .02), (.080, .24), (.055, .28), (.02, .32)], 7), 'jarglass', (x, y, .05)); tong(np.array([x, y + .27, .02]), 1.25, True); T.add((np.array([(x - .05, y + .05, .135), (x + .05, y + .05, .135), (x + .05, y + .12, .137), (x - .05, y + .12, .137)]), np.array([(0, 1, 2), (0, 2, 3)]), np.array([(0, .1), (.12, .1), (.12, 0), (0, 0)])), 'script')
             else:
                 oak(T, (x0 + .02, y + .24, -.05), (x0 + W / 2 - .10, y + .24, -.05), .40, .02, Z, 'grey')
                 for i in range(3):

@@ -1,6 +1,6 @@
 // His work, worked out on his own body: where a tool has to be at each moment, the arm bent until the hand brings it there, his back into it. And the few things he does that are not work, carried over from the sister game's book of clips.
 //
-//   node tools/borrow/smithclips.mjs <the sister game's folder>            writes assets/motion/smith.bin (src/anim/smithrig.js plays it)
+//   node tools/borrow/smithclips.mjs <the sister game's folder>            writes assets/smith/clips.bin (src/anim/smithrig.js plays it)
 //   node tools/borrow/smithclips.mjs <the sister game's folder> --check    only says how near every tool comes to what it is for
 //
 // The folder is only read: his body (smith.glb), her clips and the code that carries them from her bones to his. How large everything is and how he holds it is src/data/smithy.js, which the game reads, too: change a measure there, run this again (and smithy.py, which builds the things).
@@ -403,4 +403,4 @@ for (const [name, fps] of Object.entries(BOOK)) { const c = clips.clips[name], n
 for (const [name, c] of Object.entries(made)) { const step = FAST.has(name) ? 1 : 2, n = Math.ceil((c.frames - 1) / step) + 1; put(name, n, (n - 1) / c.dur, c.loop, c.dur, 0, (t) => { const f = Math.min(c.frames - 1, Math.round(t * FPS)); return turned(c.rots[f], c.hips[f]); }); }
 const grip = Object.fromEntries(ARMS.map((A) => [A.side ? 'R' : 'L', { q: qmul(at4(rig.rest.q, A.S.hand), A.grip.q).map((v) => +v.toFixed(5)), t: rot(at4(rig.rest.q, A.S.hand), A.grip.t).map((v) => +v.toFixed(5)) }]));     // in the hand, as the hand is at rest
 const head = Buffer.from(JSON.stringify({ bones: order, grip, clips: all })), pad = Buffer.alloc((4 - (head.length % 4)) % 4, 32), len = Buffer.alloc(8); len.write('VSM1', 0); len.writeUInt32LE(head.length + pad.length, 4); const nums = Int16Array.from([...out, ...hips]), nq = Buffer.alloc(4); nq.writeUInt32LE(out.length, 0);
-const file = Buffer.concat([len, head, pad, nq, Buffer.from(nums.buffer)]); writeFileSync(new URL('../../assets/motion/smith.bin', import.meta.url), file); console.log(`${Object.keys(all).length} clips, ${(file.length / 1024).toFixed(0)} KB`);
+const file = Buffer.concat([len, head, pad, nq, Buffer.from(nums.buffer)]); writeFileSync(new URL('../../assets/smith/clips.bin', import.meta.url), file); console.log(`${Object.keys(all).length} clips, ${(file.length / 1024).toFixed(0)} KB`);

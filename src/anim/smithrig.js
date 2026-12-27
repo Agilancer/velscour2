@@ -1,10 +1,10 @@
-// The rig of one man: Homunculus, who keeps the skeleton he came with (fifty-three bones, every finger) and plays whole clips on it (assets/motion/smith.bin, made by tools/borrow/smithclips.mjs).
+// The rig of one man: Homunculus, who keeps the skeleton he came with (fifty-three bones, every finger) and plays whole clips on it (assets/smith/clips.bin, made by tools/borrow/smithclips.mjs).
 // The ordinary rig is written in twelve channels and bends an arm to a direction; his clips were bent until hammer, tongs, file and rag met what they are for within millimetres, and that must arrive as it was made.
 // It answers to everything a body asks of a rig (game/body.js): update, play, stop, playing, kick, at, falling, clips, layers, events.
 import { qInvMul, qMul, qRot, clamp } from '../core/math.js';
 import { CLIPS } from '../data/smithy.js';
 
-const HOME = new URL('../../assets/motion/smith.bin', import.meta.url), T = new Float64Array(16), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const HOME = new URL('../../assets/smith/clips.bin', import.meta.url), T = new Float64Array(16), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 let BOOK = null, wait = null;
 /** The book of clips: 'VSM1', the length of what follows as text, the text, then turns and places as whole numbers. */
 export function open(buf) { const d = new DataView(buf), n = d.getUint32(4, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, n))), q = d.getUint32(8 + n, true); H.q = new Int16Array(buf.slice(12 + n, 12 + n + q * 2)); H.p = new Int16Array(buf.slice(12 + n + q * 2)); return (BOOK = H); }

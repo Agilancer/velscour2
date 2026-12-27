@@ -25,7 +25,7 @@ THE KINDS. Colours in this order, as many as one likes to give: the rest follow 
     brick     mortar, two of brick, burnt     long=23 (cm) pattern='bond|herring|basket' burnt=.12 lost=.05 worn=.4              cellar, yard, works
     tiles     grout, field, second, figure    big=20 (cm) pattern='check|field|border|quarters' figure='none|ring|lozenge|leaf|eye|arcs' shape='square|hex|fish' lost=.05 glaze=.5
     planks    joint, two of wood, nail        wide=22 (cm) long=190 gap=1 warp=.4 grain=1 old=.5 holes=0 (0 to 1: boards gone, nothing below)
-    deck      caulk, two of wood, stain       wide=11 (cm) long=420 trodden=.6 pegs=1 scars=.4 grates=0                          ships, piers, great carts
+    deck      caulk, two of wood, stain       wide=15 (cm) long=420 trodden=.6 pegs=1 scars=.4 grates=0                          ships, piers, great carts
     ice       deep, pale, crack, snow         cracks=.6 bubbles=.5 snow=.3 clear=.5 ridges=.2                                    lake, glacier
     snow      shade, white, under, under      under='rock|grass|flags|...' shows=.2 drift=.6 prints=.4 crust=.4                  snow over anything
     ash       dark, pale, char, bone          drift=.6 char=.5 bones=.2 crust=.3 prints=.2                                       what is left
@@ -49,7 +49,7 @@ THE KINDS. Colours in this order, as many as one likes to give: the rest follow 
     weed      water or rock, two of weed, bell   long=60 (cm) flow=.7 bells=.3 bare=.3                                           sea weed, drowned grass
 
 EVERY KIND TAKES THESE TOO.
-    across=3.4      metres to a sheet: write the same number into the kit's `scale`           light=1  lighter or darker than it came out          sat=1  more or less colour
+    across=3.4      metres to a sheet: write the same number into the kit's `across`           light=1  lighter or darker than it came out          sat=1  more or less colour
     dirt=.3         in the joints and low places (dirtc='#2a2018')                            wet=0    how much of it shines, in patches           relief=1  how deep the light finds it
     over='sand'     what has come to lie on it, much=.35: sand snow ash salt dust mud moss blood water flour soot rust, or strewn: leaves needles straw petals bones pages feathers glass; overc='#...' its colour
     extra=lambda c, h, E: (c, h)      one's own hand at the end. c: colour (1024, 1024, 3), h: height 0 to 1; E has the tricks: E.n (noise from lo to hi waves), E.blot, E.cells, E.courses, E.strew, E.snakes, E.cm
@@ -315,8 +315,8 @@ def planks(E, C, wide=22., long=190., gap=1., warp=.4, grain=1., old=.5, holes=0
     if holes: gone = (E.per(K.i) < holes * .22) | ((E.n(3, 18) + np.clip(1 - e / 12, 0, 1)) > 3.1 - 1.4 * holes); on = on * ~gone; void = np.array([.012, .012, .02]); c = mix(np.broadcast_to(void, c.shape).astype(np.float32), c, on); return c, np.where(on > .5, .34 + .66 * np.clip(h, 0, 1), np.where(gone, 0., .27))
     return mix(np.broadcast_to(C[0], c.shape), c, on), h * on + .16 * (1 - on)
 @kind('#0f0e0f #7a6b55 #8c7c64 #3a302a', 3.2, .6, .70)
-def deck(E, C, wide=11., long=420., trodden=.6, pegs=1., scars=.4, grates=0.):
-    K = E.courses(wide * E.cm, long * E.cm, .31, .02, .12, .5); seam = .55 * E.cm; e = K.e - seam; on = st(e, -.3, .9); c, z = timber(E, K, None, C[1:3], .075, .7, .25); b = E.blot(3); way = st(b, -.3, 1.2) * trodden; c = c * (1 + .20 * way - .06)[..., None]; h = .60 + .10 * z - .06 * way + E.per(K.i, -.02, .02)
+def deck(E, C, wide=15., long=420., trodden=.6, pegs=1., scars=.4, grates=0.):
+    K = E.courses(wide * E.cm, long * E.cm, .31, .02, .12, .5); seam = .5 * E.cm; e = K.e - seam; on = st(e, -.3, .9); c, z = timber(E, K, None, C[1:3], .075, .7, .25); b = E.blot(3); way = st(b, -.3, 1.2) * trodden; c = c * (1 + .20 * way - .06)[..., None]; h = .60 + .10 * z - .06 * way + E.per(K.i, -.02, .02)
     if pegs: f = 46 * E.cm; pu = (K.u + K.L / 2 + E.per(K.row, 0, f)) % f - f / 2; d = np.hypot(pu, K.v - np.sign(E.per(K.i, -1, 1)) * K.H * .10); m = d < 1.15 * E.cm; ring = np.abs(d - 1.15 * E.cm) < .9; c = mix(c, C[1] * .72, m * .8); c = mix(c, C[3] * .6, ring * .7 * on)
     if scars: g_ = E.cracks(int(20 * scars), 120, 1.5, .05, .2); c = mix(c, C[2] * 1.12, g_ * .5 * on); h = h - .10 * g_; w = st(E.blot(5), 1.5 - scars, 2.2 - scars); c = mix(c, C[3], w * .5)
     tar = 1 - on; c = mix(c, C[0], tar); h = h * on + (.50 + .05 * E.n(5, 60)) * tar; ro = .74 - .30 * tar - .10 * way
@@ -534,7 +534,7 @@ if __name__ == '__main__':
     L = [(k, v, where, bool(card)) for k, v in W.items()]; pics = []
     with ThreadPoolExecutor(jobs) as ex:
         for n, k, say, size, pic, t in ex.map(one, L):
-            print(f'{n:14} {k:9} across {say["across"]} m, light {say["light"]}{"" if abs(say["was"] - say["light"]) < .01 else " (was " + str(say["was"]) + ")"}, colour {say["sat"]}' + (f', {size[0][0]} + {size[1][0]} KB (quality {size[0][1]}, {size[1][1]})' if size else '') + f', {t:.1f} s', flush=True); pics.append((n, k, pic))
+            print(f'{n:14} {k:9} across {say["across"]} m, light {say["light"]}{"" if abs(say["was"] - say["light"]) < .01 else " (was " + str(say["was"]) + ")"}, colour {say["sat"]}, kit bright {min(1.8, max(1., 1.95 - 2. * say["light"])):.2f}' + (f', {size[0][0]} + {size[1][0]} KB (quality {size[0][1]}, {size[1][1]})' if size else '') + f', {t:.1f} s', flush=True); pics.append((n, k, pic))
     if card:
         from PIL import Image, ImageDraw
         w, h = 922, 484; c = 2 if len(pics) < 7 else 3; R = Image.new('RGB', (w * c, h * ((len(pics) + c - 1) // c)), (18, 18, 20)); d = ImageDraw.Draw(R)

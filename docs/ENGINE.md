@@ -13,7 +13,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames, tongues of fire on what burns · `chamber.js` where a hero is looked at |
 | `src/lands` | **every land that came after the fifteenth, a folder each**, fetched when somebody goes there: `bring.js` lays its kit, people, motion, deeds, voices, light and what breaks beside the rest. One line there (`LATER`) and one in `places.js` is all a new land needs in shared files. `all()` fetches every one, for the tests and the viewers |
 | `src/data` | classes, skills, foes, items, the world, and `legacy.js`: everything the first game had |
-| `src/ui` | `hud.js`, `bag.js`, `title.js` (the way in: its own small renderer, thrown away afterwards; its two arms are a skinned mesh of their own, `assets/ui/title/arms*.bin`, bent by hand, elbow and shoulder), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
+| `src/ui` | `hud.js`, `bag.js`, `title.js` (the way in: its own small renderer, thrown away afterwards; its two arms are a skinned mesh of their own, `assets/ui/title/arms*.bin`, bent by hand, elbow and shoulder), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, `velscour.js` (what he says at a rise: the eye, the words, the melt; lines and deck in `src/data/taunts.js`, voice in `src/audio/velscour.js`), icons |
 | `src/audio` | samples and synthesis; a skill's sound is a `phrase` |
 
 ## Things worth knowing
@@ -43,8 +43,9 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Style sheets** are all loaded at once: a rule in one screen's sheet begins with that screen (`#hall .go`, `.panel.bag .cell`).
 - **Way finding** (`nav.field`) settles each cell once, about 2 ms. Do not call it every step.
 - **Zoom** is `app.zoomBy(k)` (pinch, wheel, trackpad), kept in the options between .22 and 1.5. **Outlines** are one picture pixel, drawn round the silhouette from a mask (`src/render/outline.js`).
-- **Relief.** Generated models have normal maps with green pointing down, sculpted ones with green pointing up. `assets/models/relief.json` says whose tangents are turned at load (see FORGE.md).
-- **Snips.** Where a generated suit was baked with the sleeve or the hand on the hip, scraps of skin hold the two together and stretch into sails when he moves. `assets/models/snips.json` names those triangles (three corners each, after the size of the file, so a rebuilt model is not cut by an old list) and the loader folds them away. Written by `tools/tests/webs.mjs snip=1`, see FORGE.md; `style.mjs` fails when a named model has been built anew.
+- **Relief.** Generated models have normal maps with green pointing down, sculpted ones with green pointing up. The tangents are turned in the file when it is packed; `assets/models/relief.json` still turns at load what is not packed yet (see FORGE.md).
+- **Packed models.** The loader takes plain and packed `.glb`. `core/unpack.js` unfolds the geometry (no three.js in it, 8 to 21 ms for a body on a PC) in one or two helpers (`core/unpacker.js`); where no helper can start it happens on the page. It gives the same numbers, bit for bit, as `tools/forge/glb.py`: change one and you change both, then `pack.py --again`.
+- **Snips.** Where a generated suit was baked with the sleeve or the hand on the hip, scraps of skin hold the two together and stretch into sails when he moves. `assets/models/snips.json` names those triangles (three corners each, after the size of the file, so a rebuilt model is not cut by an old list) and the loader folds them away. Written by `tools/tests/webs.mjs snip=1`, folded into the file by `tools/forge/pack.py --all`, see FORGE.md; `style.mjs` fails when a named model has been built anew.
 
 ## How a hero moves
 

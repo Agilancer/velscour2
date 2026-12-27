@@ -28,6 +28,19 @@ No apostrophes inside words, no *of Doom*, no *Dark* or *Shadow* as filler, no L
 - A guardian says one line when it rises and one when it falls. The banner when it wakes: *"Nobody is holding it."* *"The fruit is turning its face to you."*
 - Horror is in the ordinary detail: the laid table, the ledger, the bandage that never dries.
 
+## Velscour, when you rise
+
+At every level Demon Lord Velscour says one line (`src/data/taunts.js`): **exactly 1,500, 250 in each of six moods**. `tools/tests/taunts.mjs` fails at 1,499 and at 1,501: who adds one takes one out.
+
+- **He** sits in a chair at the top of a hundred floors, cannot come down, and has never met you. Vain, petty, lonely, very old, well read; his mood turns from one sentence to the next. What you have just killed was his: staff, livestock, relations.
+- **Two parts, a pause between them:** `what he begins with|what he meant`. Each at most 38 letters. The turn is short and its last word is the joke. *"I clapped|It was a moth."* *"Nothing is the matter|It is only everyone I know."*
+- **The moods:** *dread* cold, quiet, a promise · *mock* one eyebrow · *cheer* a proud host with a knife behind his back · *rage* he fails at being terrifying · *unhinged* a logic of its own, followed to the end, never a random thing · *sulk* nobody came.
+- **It answers you:** you are stronger than a breath ago. A third of the lines and more say so; the rest is his household.
+- **True at any rise, the first or the hundredth, for any hero.** Never the word level, no number, nothing that says early or late (*already, finally, again*), no class, weapon, sex, place, hour or weather. Nobody is supposed to have hair, a coat or sleeves. He is *you*, now and then *the exile*.
+- **Not twice:** no joke told again with other nouns, no turn used twice (the test looks), at most three beginnings alike in a mood.
+- Worn out, leave them alone: saluting generals, doormats, portraits, hat stands, the flat bell, detached shadows, the tailor who measures you.
+- A new batch goes before three readers (one with an ear for comedy, one who knows these rules, one who plays on a phone) and is cut by a fifth before it goes in.
+
 ## Descriptions
 
 - What it does · to whom · how much · how long. Numbers one can compare. *"Tolls, and stuns them."*
@@ -47,4 +60,4 @@ The documents and comments are written the same way: plain words, what it does a
 
 ## Checks
 
-`node tools/tests/style.mjs` looks for the forbidden name, filler words and raw keys. Then read it aloud once. If you would not say it across a table, write it again.
+`node tools/tests/style.mjs` looks for the forbidden name, filler words and raw keys; `node tools/tests/taunts.mjs` counts and checks what Velscour says. Then read it aloud once. If you would not say it across a table, write it again.

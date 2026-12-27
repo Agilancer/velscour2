@@ -9,13 +9,13 @@ So: first **every** place of the world gets a version one can play from the gate
 | | How much | From |
 |---|---|---|
 | Card | the place's own, in `docs/briefs/<region>_cards.md`: name, sentence, five colours, light, great thing, rule, foes, guardian, song | read it first; it decides |
-| Ground | three floors | `quickplace.ground` |
-| Edges | three walls, one of them with something of the place in it (a window, a shelf, a niche with somebody); two posts, a stub; one or two things that stand beyond the edge | `quickplace.wall`, `post` |
-| Stairs | they come by themselves (`style/level_layout.md`, Stairs and storeys); one of the place's own, which nobody else has: worn treads, what holds it at the sides, what lies on it | `quickplace.stair`, kit key `stair` |
-| Light | one lamp that stands, one that hangs on the wall | `quickplace.lamp` |
+| Ground | three floors | `quickthing ground` |
+| Edges | three walls, one of them with something of the place in it (a window, a shelf, a niche with somebody); two posts, a stub; one or two things that stand beyond the edge | `quickthing wall`, `post` |
+| Stairs | they come by themselves (`style/level_layout.md`, Stairs and storeys); one of the place's own, which nobody else has: worn treads, what holds it at the sides, what lies on it | `quickthing stair`, kit key `stair` |
+| Light | one lamp that stands, one that hangs on the wall | `quickthing lamp` |
 | Great thing | one, as the card says, 4 to 8 m; made by hand, it is what one remembers | `atelier.py` |
-| Set pieces | three, one for each of the main rooms | `atelier.py`, `quickplace` |
-| Small things | four or five that break | `quickplace.small` |
+| Set pieces | three, one for each of the main rooms | `atelier.py`, `quickthing.py` |
+| Small things | four or five that break | `quickthing small` |
 | Rooms | a first, a last, and five or six between | `src/lands/quick.js`: `rooms` |
 | Foes | **five** of the card's, brand new, five outlines one can tell apart as shadows: at least one low, one tall, one that is no person | `quickbody.py`, `quickbeast.py` |
 | Guardian | the card's, with three deeds of its own and two or three stages | the same |

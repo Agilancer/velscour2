@@ -34,7 +34,7 @@ Nothing one reads under 13 px; a number in a badge or on the map may have 11 or 
 ## The pieces
 
 `assets/ui/frame/*.webp`, rendered from real geometry (`tools/ui/frames.py`), all under the same lamps:
-`orb_life` horned skull and ribs · `orb_mana` a stone saint with wings · `ult` ring of nails · `mini` the map's ring · `seal` every round button · `slot` every skill and worn thing · `panel` · `card` · `btn` red: does it · `chip` dark: also possible · `rule` the skull ornament under a title · `boss` · `rail` a trough for what fills up or slides · `nub` the nail in it · `cell` a place in the bag · `tag` a blessing · `link` the chain between two things that belong together · `place` the seal of a place on the map.
+`orb_life` horned skull and ribs · `orb_mana` a stone saint with wings · `ult` ring of nails · `mini` the map's ring · `seal` every round button · `slot` every skill and worn thing · `panel` · `card` · `btn` red: does it · `chip` dark: also possible · `rule` the skull ornament under a title · `boss` · `rail` a trough for what fills up or slides · `nub` the nail in it · `cell` a place in the bag · `tag` · `eye`, `eye_ball` Velscour's own eye in twelve steps from shut to torn open (`tools/ui/eye.py`) a blessing · `link` the chain between two things that belong together · `place` the seal of a place on the map.
 **Frame and ground fit:** the ground ends in the middle of the rail. So the border is half as wide as the drawn frame (`border: 5px` with `border-image-width: 10px`) and the ground is `padding-box`; only a panel that fills the screen may have `border-box`.
 A new control uses one of these. If it truly needs another, add it to `frames.py` with the same materials, run `pack.py`, and look at it at a fifth of its size.
 
@@ -55,6 +55,21 @@ A new control uses one of these. If it truly needs another, add it to `frames.py
 **The middle third of the picture is always free.** Words over the picture never lie on each other. A call ("The Ruined Temple") stands in the upper quarter and is gone in 3 s.
 The thumb rests bottom left (stick) and bottom right (skills): nothing else to press there.
 **A guardian comes, one voice at a time:** his name and bar at 0 s; his call at 1.2 s directly under the bar, never over his body (while he rises the picture stands him lower); the sentence about him when the call has gone; what he has learnt at 4.5 s; debts that he settles by coming, after 4 s.
+
+## Velscour speaks
+
+At every rise (`src/ui/velscour.js`, `css/velscour.css`). The order of a show, and it is the order that makes it: the crown falls, half as large again as it will be, and lands at .16 s · three pulls of the nails, the last one rips the sewn lids open · the torn eye stands there, large, for a fifth of a second · it goes to its place and knocks the plate with the level down · first part · **silence** · the turn, in the colour of the mood · only now what his face does about it · the lids slam, the words run down the glass, the crown is torn away. Five to seven seconds; about four in the short form.
+
+- **Place:** upright under the hero's block, left of the buttons; sideways between the hero's block and the buttons. Never over the hero's body, a gauge or a button (`tools/review/speaks.js` measures it). What is called out meanwhile stands under him, on his axis, and is gone when the words run.
+- **Every one of the 1,500 lines stands in two rows** at 390x844 and 360x740, and in three at most at 390x664: a long line is set smaller, in three steps, before it may take another row (`lay`; `tools/tests/speaks.js` lays out all of them). Letters never under 17 px.
+- **The page lays the words out, the canvas draws them.** So they wrap, scale and are read aloud like any text, and may still drip. A phone turned meanwhile lays them out again, and every letter keeps its moment.
+- **One voice at a time:** he keeps silent while a guardian lives, over a question (and until the picture, which stands aside for one, has come back), an open panel, the dead, and for another call (three seconds at most), and says what he owes afterwards. A line cut short before it could be read comes again. While he speaks nobody asks or teaches (`vigil.hush`), and labels and numbers keep off his words (`lord.keep`).
+- **Short form:** within 45 s of his last word the edge of the picture stays light and he goes sooner. Several rises at once are answered one after another.
+- **Off switch:** Settings, "When you rise": "He holds his tongue". Then the level is called out as before.
+- **The level is the one fact of the moment:** nothing may stand beside the number that could be read as a figure. The run of blood goes over the plate to the right of it, measured from the letters.
+- **The great I of `Grenze Gotisch` looks like a D.** `pen` draws it: a stem with a slanted cut above and below, in the room of the real one. The reader for the blind gets the true words.
+- **No red ring or star on the floor for it:** red on the floor means run. The ring is pale, the crack dark.
+- **Reduced motion:** eye and words fade in and out, nothing falls, trembles or melts.
 
 ## Questions
 

@@ -12,6 +12,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import title_ruin as ruin
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); WHO = 'barbarian_pitborn'; K = .0365      # K: how much of the title's measure one of his centimetres is
 A = lambda *v: np.array(v, float); unit = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-12); sst = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 C0, R0, BAR, FLOOR = A(0, -.62, -.42), 1.98, .056, -3.78                         # the ring of thorns, as logo.py builds it; the pool, which logo.py takes from here
@@ -35,7 +36,7 @@ def spin(R, w, p, o):
 
 
 def model():
-    b = open(f'{ROOT}/assets/models/{WHO}.glb', 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); B = b[28 + l:]
+    b = glb.read(f'{ROOT}/assets/models/{WHO}.glb'); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); B = b[28 + l:]
     def acc(i):
         a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; t = CT[a['componentType']]; n = NC[a['type']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); s = v.get('byteStride') or n * t().nbytes
         r = np.lib.stride_tricks.as_strided(np.frombuffer(B, np.uint8, offset=o)[:], (a['count'], n * t().nbytes), (s, 1)); r = np.ascontiguousarray(r).view(t); return r.astype(float) / np.iinfo(t).max if a.get('normalized') else r.astype(float)

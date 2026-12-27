@@ -5,14 +5,14 @@ import io, json, os, struct, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tools.forge import forge as FG
+from tools.forge import forge as FG, glb
 RAW = os.environ.get('MESHY_RAW', 'meshy_raw')
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; NC = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4, MAT4=16)
 
 
 class Glb:
     def __init__(self, path):
-        b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; self.g = json.loads(b[20:20 + n]); self.b = b[20 + n + 8:]
+        b = glb.read(path); n = struct.unpack('<I', b[12:16])[0]; self.g = json.loads(b[20:20 + n]); self.b = b[20 + n + 8:]
     def acc(self, i):
         a = self.g['accessors'][i]; v = self.g['bufferViews'][a['bufferView']]; T = CT[a['componentType']]; k = NC[a['type']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride') or k * T().nbytes
         r = np.frombuffer(self.b, np.uint8, count=st * (a['count'] - 1) + k * T().nbytes, offset=o); r = np.lib.stride_tricks.as_strided(r, (a['count'], k * T().nbytes), (st, 1)).copy().view(T).reshape(a['count'], k)

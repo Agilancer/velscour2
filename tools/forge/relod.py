@@ -3,12 +3,13 @@
     . tools/meshy/env.sh; $PY tools/forge/relod.py [--fix] [name ...]        without --fix it only measures; without names, every model with levels"""
 import json, os, struct, sys, glob
 import numpy as np
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb as G
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.path.join(ROOT, 'assets/models'); sys.path.insert(0, os.path.join(ROOT, 'tools/meshy'))
 DT = {5125: '<u4', 5123: '<u2', 5126: '<f4', 5121: 'u1', 5122: '<i2', 5120: 'i1'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
 
 def opened(f):
-    d = open(f, 'rb').read(); l = struct.unpack('<I', d[12:16])[0]; return json.loads(d[20:20 + l]), d[28 + l:]
+    d = G.read(f); l = struct.unpack('<I', d[12:16])[0]; return json.loads(d[20:20 + l]), d[28 + l:]
 
 
 def acc(j, b, i):
@@ -36,7 +37,7 @@ def fix(f):
     for w in j['bufferViews']:
         if w.get('byteOffset', 0) > o: w['byteOffset'] += shift
     v['byteLength'] = X.size * np.dtype(DT[a['componentType']]).itemsize; a['count'] = int(X.size); a.pop('min', None); a.pop('max', None); ex['lods'] = [[int(x), int(y)] for x, y in R]; body += b'\0' * (-len(body) % 4); j['buffers'][0]['byteLength'] = len(body); h = json.dumps(j, separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4)
-    open(f, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(h) + len(body)) + struct.pack('<I4s', len(h), b'JSON') + h + struct.pack('<I4s', len(body), b'BIN\0') + body); return T, look(f)[-1]
+    G.write(f, struct.pack('<4sII', b'glTF', 2, 28 + len(h) + len(body)) + struct.pack('<I4s', len(h), b'JSON') + h + struct.pack('<I4s', len(body), b'BIN\0') + body); return T, look(f)[-1]
 
 
 if __name__ == '__main__':

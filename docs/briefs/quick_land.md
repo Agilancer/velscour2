@@ -71,4 +71,4 @@ A town has no kit, no foes and no guardian. Whoever has walked into it has opene
    Quests hang on people by town and id (`npc_<trade>`, `folk_<key>` out of `people.js`): once a town is merged, its keys in `people.js` stay as they are.
 6. **Tested.** `node tools/tests/towns.mjs <town>` (shut all round, every keeper within 25 s, nobody hidden behind a house, the way passes the great thing), then `node tools/tests/town.js area=<town>` (every trade pressed and paid, the visit by itself, the way out). Then look: gate, great thing, the far corner, the portal, at 390x844, 844x390 and 1280x720.
 
-What a house weighs: 1,000 to 2,300 triangles, 97 to 150 KB. The 90 KB above are not met: the mesh alone is about that. It is drawn whole at `mid` as well, since the coarser level tore clapboards into wedges.
+What a house weighs: 1,000 to 2,300 triangles, 97 to 150 KB as baked, 56 to 72 KB once packed (`tools/forge/pack.py`). It is drawn whole at `mid` as well, since the coarser level tore clapboards into wedges.

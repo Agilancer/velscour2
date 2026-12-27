@@ -1,0 +1,288 @@
+dread: Listen to your heart|The other one. Lower down
+dread: The crows are fasting|They want to do you justice
+dread: Do shut the door behind you|Not yet. It is not all the way in
+dread: The little voice that said turn back|has stopped. I have it here
+dread: Death came by to ask about you|I said you were with me
+dread: The cellar can do your mother's voice|Do not go down to help
+dread: The mirror in your room is slow|It is still showing the last guest
+dread: Soot has come down your chimney|It is standing up
+dread: There is a floor we do not mention|It mentions you
+dread: A draught, a creak, a cough|Two of those are the house
+dread: Your heart skipped just then|I put it back
+dread: If you ever feel alone|I shall be hurt
+dread: A stronger heart takes longer|I have cleared my evening
+dread: We shall not keep you out|We have turned the locks round
+dread: Who laced your left boot?|You do the right one differently
+dread: Mind the spoon by your plate|It is very sharp for a spoon
+dread: I had a heart once|It is on the ninth floor, pacing
+dread: A spider on your back writes to me|He says you whisper please
+dread: Your room has a lovely view|of you, from behind
+dread: Grow as tall as you like|I own the ceiling
+dread: The candles look poor beside you|I own a very large snuffer
+mock: A mirror saw you and jumped|It would rather have the seven years
+mock: The dead are shouting after you|They want to know who won
+mock: I preferred the old you|I could not see it from here
+mock: Now you hit harder|We shall hear you miss
+mock: Have a look at your hands|Yes. They are hands
+mock: Chin up, I see|So that is where the gravy went
+mock: A nuisance|There. I have promoted you
+mock: Did you mean to hit that?|Do say yes. It is dead now
+mock: I met your luck once|It looked exhausted
+mock: You frightened one of my demons|It had hiccups. It sends thanks
+mock: And what is it you do well?|Do not rush. I have centuries
+mock: That one made the beds|I trust you can fold?
+mock: That one pressed flowers|You must feel very tall
+mock: One is judged by one's enemies|So you see my position
+mock: You did that by yourself?|I thought something fell on it
+mock: You dance through them|As one dances through a hedge
+mock: It is not your fault|We did look for whose it was
+mock: There is no shame in it|I looked. You have none
+mock: Oh good, a speech|No? You were only panting
+mock: I felt that from here|I have sent for ointment
+mock: The dragon opened one eye|She has closed it
+mock: That was my fiercest guard|Before the teeth went
+mock: How shall I put this kindly?|I asked around. Nobody knew
+mock: A crow stole something of yours|It has flown back to return it
+mock: My kitchen has a knife like you|We open jars with it
+mock: I keep a list of worthy foes|You may hold it for me
+mock: Between ourselves|I would rather there were a wall
+mock: What did you pay for that strength?|You were robbed
+mock: So that was growth|I thought you had cramp
+mock: We played your battle with spoons|The spoons did better
+mock: I watched from the window|The other window was better
+mock: Strong as an ox|And dressed by one
+mock: I can no longer ignore you|I can. I just did
+mock: Your boots look well travelled|A shame you had to come with them
+mock: Was that your best?|How restful for you
+mock: Lovely work|Whose was it?
+mock: I have set a place for you|Below the salt. Below the floor
+mock: How tireless you are|So is a drip
+mock: The better fighter won|I shall miss the better dressed
+mock: My guards ran when they saw your face|They thought it was catching
+mock: Try standing still|It was your best moment
+mock: Practice makes perfect|What has it made you?
+mock: Growing?|At your age?
+mock: My better insults are put away|I am keeping them for company
+mock: New strength, new swagger|The same walk into the same tree
+mock: My worst torment is a dull guest|I have made up your room
+mock: Stronger|I was so hoping for wiser
+mock: Strength is a kind of ripening|You have gone soft on one side
+mock: Your name carries further now|So does a smell
+mock: What will you do with it all?|Oh. The same
+cheer: The vultures call you mother|Let them. They are at that age
+cheer: Laugh when you kill, dear|He may be nervous too
+cheer: You liked the company I sent!|I can tell. It is everywhere
+cheer: They begged me to stop you growing|I said, but look at its little face!
+cheer: Do drop in for a brawl some evening!|Grandmother bites below the belt
+cheer: Your scars can almost be read, dear!|One more cut and it is my name
+cheer: The hounds are rolling in him!|They only do that with family
+cheer: You are family now, by law!|It is punishable by death
+cheer: We took up a collection for you!|It came to three fingers and a thumb
+cheer: I sent a carriage for you, my dear!|It has other stops. Mind the arms
+cheer: Your reach is longer!|I have moved my throat back an inch
+cheer: A clasp flew off me, I was so proud|It killed a man by the fire
+cheer: You positively shine now!|Good. I do hate carving in the dark
+cheer: Harder bones! I heard them set|I can get the good hammer out
+cheer: There is more of you to lose now|I have sent for a second sack
+cheer: How you glow, my dear!|Like a thatch does, at first
+cheer: Sit up straight, treasure|You are not a heap. I have heaps
+cheer: Have another brute, do|I cannot bear them going stale
+cheer: I named a wine after you!|It is red, and it fought
+cheer: The orphans you made sent a present!|It is a brick. Look up
+cheer: Let us see that arm!|My. That will take two strokes
+cheer: My hounds hid when you did that|There was room for one more
+cheer: Do your wounds shut by themselves?|Clever things. I will try a wider one
+cheer: You bleed less than you did!|We can mend that
+cheer: I count you every evening|One. It is my favourite sum
+cheer: Never travel alone|It likes to have a choice
+cheer: You were worth every village|I went through them looking for you
+cheer: My sister says her enemy is taller|We no longer speak. She cannot
+cheer: Do sign the guest book!|Red or yellow, whatever you leak
+cheer: Did he beg? He never begged for me|You have such a way with people
+cheer: That was a blow worth dying for!|Ask him. He had the best seat
+cheer: Never forget your roots, dear|I had them dug up to be sure
+cheer: How trim you look! What is the secret?|My cousin did it by losing both legs
+cheer: Bravo! That one went everywhere!|There is some of him in my ear
+cheer: You killed my prize beast?|Then you are my prize beast
+cheer: The hounds sleep on your old blanket|They wake up so hungry
+cheer: Magnificent! I forgot to breathe|I forgot some years ago, but still
+cheer: The moat rose to its feet for you!|I did not know it had any. Stay back
+cheer: The imps ask how strong you are|I hold my arms out. They cry
+cheer: I was your size once, you know|Somebody should have stopped me
+cheer: Strong back, clear eyes, good teeth|I would have paid double
+cheer: Never skip breakfast|It bears a grudge
+cheer: I tried that blow myself, up here|We no longer have a door
+cheer: Second helpings are compulsory|So were the first
+cheer: You are no monster, my dear|I breed monsters. They cry more
+cheer: I taught a raven your laugh|Now nobody will sit with it
+cheer: Three cheers for our guest!|The third was not one of ours
+cheer: It does hurt to grow, poor lamb|It hurts to stop, too. Briefly
+cheer: Most things die when I watch them|You grew! Did you all see?
+rage: There is a queue for dying|Get back in it!
+rage: I saw red|Then I saw whose it was
+rage: Let me be polite about this|Die, please
+rage: Go on, kick me in the bollocks!|I meant them, Butler!
+rage: Your guts shall be my garters!|And I shall look magnificent!
+rage: Dig him up!|I had not finished shouting at him!
+rage: It was not a tantrum|It was the siege of the dining room
+rage: Do not shout back at me!|It is the echo? Dismiss the echo!
+rage: I shall shout until you fall over|They say sound is slow. Wait there
+rage: Hear me roar, and tremble!|That was a cough. Wait there
+rage: Stand still while I hate you!|You keep going blurry
+rage: I bought a hat for your funeral|I have eaten the hat
+rage: Grow smaller!|There. I have commanded it. Well?
+rage: My mother liked them strong|She looked at me when she said it
+rage: Bring me his legs!|Well, run after them, you arse!
+rage: You tore his arms off!|He owes me for those gloves!
+rage: Arrest those guts!|They are leaving the scene!
+rage: I hate you with all my heart!|And both kidneys! The liver is torn!
+rage: Your skull shall be my cup!|Rinse it first, you animal!
+rage: He says you are pulling his leg?|That is the job! Pull the other one!
+rage: I would come down and stop this|It is my pride. It is my knee
+rage: Something fragile! Quickly!|No, Butler, not you
+rage: Somebody hid the breakable things|Somebody is wise, and will hang
+rage: I ripped a book in half|Now I must know how it ends
+rage: The tongs! Red hot!|By the other end, Butler!
+rage: Loose the hounds!|They are on my bed? All of them?
+rage: Nobody saw my crown slip|You two, hand over your eyes
+rage: Foaming? Only with dignity|Napkin!
+rage: That was a paying tenant!|Do you know what I charge for damp?
+rage: You do not bother me in the least|Stop asking what the smoke is
+rage: You horrible little miracle!|Who prayed? Who was it?
+rage: I once bit a bear in half!|It was bread! But it had ears!
+rage: I strangled a giant with these hands!|He was asleep! It still counts!
+rage: I have the heart of a dragon!|She wants it back, and she is awake!
+rage: So angry I could shit!|Butler, the door! The door!
+rage: You did not even flinch|I had put on my best horns!
+rage: Your eyes are too bright!|Close them! I am trying to brood!
+rage: I should have killed you by now|I was savouring it. Never savour!
+rage: My crown is stuck in the rafters|Nobody is to ask how
+rage: Every coin I own, at one wall!|Now pick them up and count them
+rage: Feed the losers to the winners!|What do you mean, all losers?
+rage: The prisoners have asked for quiet|The prisoners!
+rage: Your death was ordered and paid for!|Where is it?
+rage: Excuse me one moment|That was the sideboard. Do go on
+rage: Who promised me a corpse by lunch?|I have had lunch! Twice!
+rage: Out! All of you! Out!|Not the one with the wine
+rage: Look, I am strong as well|I lifted the cup. Nobody helped much
+rage: Here, look, I have muscles too!|Nobody is to describe them
+rage: Frightened? Me?|I have always sat behind the chair
+rage: Turn the portraits to the wall!|They were cheering for you
+rage: My shouting has driven out the rats|They left a note. It was very civil
+rage: Over my dead body!|Over several, I see
+rage: Your teeth will be my dice|And I shall cheat
+rage: I asked to be stronger once|They gave me a chair
+rage: How strong you are. How nice|That crack was my tooth
+rage: My rage has given me wind!|Nobody light a candle!
+rage: A curse upon your bowels!|Both ends! How many ends are there?
+rage: A plague on everyone down there!|Except the cook! Bugger. Not the cook!
+rage: Stop that!|Put the strength back where it was
+rage: Make that wretch weaker, Butler!|How? Must I do the evil as well?
+rage: Nine arms, Butler!|And not one of them stopped me
+rage: Take back their medals!|And the chests they were pinned to!
+rage: Send in the army!|That was the army? All of that?
+rage: Keep that heart down|My guards are marching to it
+rage: There was a plan for the weaker you|It was a good plan. Mostly laughing
+rage: Look at this fist and tremble!|No, do not hold yours up next to it
+rage: The statues flinched|I must be very good at this
+rage: That ambush took a week!|They had to hold their breath!
+rage: I looked away to be cruel to a man|And you grew! Behind my back!
+rage: Put that head on a spike!|They are full? Then two to a spike!
+rage: Burn it all!|Except that. And that. Put that back
+rage: You grew!|Say sorry!
+rage: One finger is all I need|This one. No, it is stiff. This one
+rage: You are no match for me!|Nobody said you were. Who said it?
+rage: Growing is against the law here|It is now!
+rage: Let me pull that strength out of you|Come closer. I cannot reach
+rage: That beast was raised by hand|You got stronger. I got bitten
+unhinged: My maps now show you as a hill|Please stop moving
+unhinged: We just fought, in my head. You won|You are banned from my head
+unhinged: Teeth are the only bones allowed out|The others have noticed
+unhinged: Have you a cousin with no outline?|He is at the gate, being vague
+unhinged: Grandmother is in the clock again|She comes out on the hour
+unhinged: An eel winked at me on the stairs|Eels have no eyelids
+unhinged: The geese have elected someone|It was not a goose
+unhinged: My play for furniture opens soon|The table makes a lovely corpse
+unhinged: I was deposed by a cushion|It was bloodless. It is a cushion
+unhinged: A leopard cannot change his spots|I swapped two. He was furious
+unhinged: For a week I was a cabbage|Good company. Very few questions
+unhinged: I told the fish about stairs|I should not have done that
+unhinged: Where does a wound go when it shuts?|Check your pockets
+unhinged: Word is out that guards are nourishing|They have stopped turning their backs
+unhinged: That heart of yours is louder|I have banged on the wall with a shoe
+unhinged: Do you know a good plasterer?|The wall is bleeding, but politely
+unhinged: I won an argument with a door|It was open by the end
+unhinged: Between us, I have never seen a knee|Not a whole one
+unhinged: A beetle looked at me with pity|I have given it a county
+unhinged: My teeth were counted twice|The second time there were more
+unhinged: Never play cards with a hat stand|I live in the smaller wing now
+unhinged: Only mould and debts grow like that|Do I owe you money?
+unhinged: The moment I looked away, you grew|I have had the lids taken off
+unhinged: All that strength came out of him?|I only ever got excuses
+unhinged: Since you grew, the dragon sits on me|I am the valuables now
+unhinged: Four hundred sat down to dinner|Four hundred and one got up
+unhinged: There is a knocking in the pudding|I said come in
+unhinged: Have you considered you are dead?|It feels very strong at first
+unhinged: Either you grew or the world shrank|A man has gone to hold the edges
+unhinged: Feeling stronger? That is Harold|He always did take over a room
+unhinged: Now you are strong, I ate the map|You will never find us. Nor shall I
+unhinged: The lice have elected a mayor|He wants a bridge over my ear
+unhinged: My scabs were buried with honours|They were with me in the war
+unhinged: There is no such thing as a small wolf|There is only a far one
+unhinged: You seem taller, or I am in a hole|There are worms at eye height. Oh
+unhinged: There go your limits|They passed my window, in tears
+unhinged: My tongue cannot lift your name now|A man comes in to say it
+unhinged: There is more of you now|I shall tax you as a village
+unhinged: I dreamt I was a staircase|I woke with footprints
+unhinged: Is it something you eat?|I have tried candles. They do nothing
+unhinged: My left hand is not speaking to me|It writes, though. Dreadful things
+unhinged: We unpicked a sheep to see the trick|It was all one thread
+unhinged: I told the ox how strong you are|He asked if you could start on Monday
+unhinged: I lost some strength just like that|Does yours answer to Agnes?
+unhinged: Keep growing and you will have rooms|Then damp. Then me
+unhinged: Things grow in spring, and you grew|I have let the bears out
+unhinged: Does bleeding make you stronger?|So it was the blood holding you back
+unhinged: You grew, so I hid all the keys|I am now locked in the bath
+unhinged: So you grew. I am standing on a box|There. We are even
+unhinged: I cannot come down to see you grown|I have lowered an eye on a string
+unhinged: War has been declared on a puddle|It fled by noon. No prisoners
+unhinged: The cupboard answered my letter|In my handwriting
+unhinged: Grow more quietly, please|I had just got the walls to sleep
+unhinged: Could you also grow downwards?|There is a man down there I dislike
+sulk: It must feel wonderful|I remember somebody describing it
+sulk: My horns are not grey|That is dust. Nobody dusts me
+sulk: That was not the wind just now|That was me, being brave
+sulk: The cook does an impression of me|It gets more dread than I do
+sulk: Are we friends?|Do not answer. I saw your face
+sulk: Old? The mountain is old|I remember it as a hole
+sulk: A dragon remembered my birthday|She charged me interest on it
+sulk: We put out a chair for Death|He said he was only passing
+sulk: No tables were laid on your account|All right, one. All right, forty
+sulk: I wrote to say I was not writing|You did not reply to that either
+sulk: I sat up with it when it was ill|You sat on it, by the look
+sulk: So much power in those legs|I ran once. Nobody chased me
+sulk: He was saving up for a grave|You have spoiled him
+sulk: My lip is not trembling|It is trying to leave
+sulk: I wish the prisoners good night|One of them used to say it back
+sulk: I shall rise above it|Once my leg wakes up
+sulk: The plague came here once|It had a look at me and went home
+sulk: Once I was happy|It was a Thursday. It rained
+sulk: I used to have a terrible laugh|It left. It is in the woods now
+sulk: The spider in my crown had young|I was not asked to hold one
+sulk: What a grip you have now|My hand is free, as it happens
+sulk: The dragon sleeps on my gold|She said there was no room
+sulk: Guess whose birthday it was|The one you just killed remembered
+sulk: The ivy has reached my window|Somebody made the climb
+sulk: Most guests bring something|You bring me fewer staff
+sulk: I have kept your milk teeth|You have kept nothing of mine
+sulk: Once I ate in the kitchens|They stood until I left. I ate fast
+sulk: It was afraid of moths|And, briefly, of you
+sulk: It was learning to count heads|It had got up to yours
+sulk: Let us say no more about it|I have it all written down
+sulk: A feast, to mark your new strength|You have killed the guests
+sulk: Such strong hands now|And still too weak to write
+sulk: I am above all this|A hundred floors above. In a draught
+sulk: Death used to call on me|Now he just follows you about
+sulk: When is your birthday?|I am the sort who would come
+sulk: I remain unmoved|It is this chair
+sulk: I felt it when you got stronger|Do not ask how it felt. No, ask

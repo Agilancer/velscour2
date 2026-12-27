@@ -28,8 +28,8 @@ def rope_climber():
     e2, h2 = at['foreL'], at['handL']; d2 = unit(h2 - e2); hookof(T, h2 - d2 * .02, d2, (0, -.25, 1), .165, .128, .0185, 'handL', 238)
     for s in 'LR': E, H = at['fore' + s], at['hand' + s]; bound(T, E, H, .040 * k + .004, .030 * k + .004, .52, 1.02, 7, .0105, bone='fore' + s); bound(T, H, H + unit(H - E) * .1, .036, .030, .15, .85, 4, .0100, bone='hand' + s); T.spot(H + unit(H - E) * .03, .05, (.20, .04, .03), .7, .5, H - unit(H - E) * .06)
     # the harness: round the waist, round each thigh, over both shoulders and across
-    hp, ch, sp = at['hips'], at['chest'], at['spine']; T.girdle(skin, hp + [0, .045, 0], (0, 1, .04), 2.6, .014, .75, bone='*', stuff='cord', tail=.0, n=20)
-    for s in (-1, 1): Q = 'L' if s > 0 else 'R'; t = at['thigh' + Q]; T.girdle(skin, t + [s * .012, -.105, 0], (s * .30, 1, .0), 2.2, .0125, .75, bone='thigh' + Q, stuff='cord', reach=.22, n=16); T.girdle(skin, ch + [s * .035, .02, -.005], (s * .72, .60, .06), 1.3, .0125, .75, bone='*', stuff='cord', n=22)
+    hp, ch, sp = at['hips'], at['chest'], at['spine']; T.girdle(skin, hp + [0, .045, 0], (0, 1, .04), 2.6, .014, .95, bone='*', stuff='cord', tail=.0, n=20)
+    for s in (-1, 1): Q = 'L' if s > 0 else 'R'; t = at['thigh' + Q]; T.girdle(skin, t + [s * .012, -.105, 0], (s * .30, 1, .0), 2.2, .0125, .95, bone='thigh' + Q, stuff='cord', reach=.22, n=16); T.girdle(skin, ch + [s * .035, .02, -.005], (s * .72, .60, .06), 1.3, .0125, .95, bone='*', stuff='cord', n=22)
     P = [ask(np.array([0, y, .3]) + sp * [0, 0, 1])[0] for y in np.linspace(hp[1] + .06, ch[1] + .05, 5)]; T.add(tube([a + [0, 0, .010] for a in P], .0115, 5), 'cord', bone='*'); T.add(lump(.030, g, P[-1] + [0, 0, .016], .15, 1), 'cord', bone='chest'); T.add(tube([(math.cos(a) * .040 + P[0][0], P[0][1] - .01 + math.sin(a) * .040, P[0][2] + .020) for a in np.linspace(0, TAU, 11)], .009, 5), 'rust', bone='hips')
     # the coil he hopes will be long enough: from the right shoulder to the left hip
     c = ch + np.array([.012, -.045, -.010]); dd = unit([.60, .74, .10]); R = towards([0, 1, 0], dd); tr = on(q.V, q.F).tree
@@ -37,15 +37,15 @@ def rope_climber():
         V = []; 
         for a in np.linspace(0, TAU, 25): e_ = R @ np.array([math.sin(a), 0, math.cos(a)]); o = c + dd * ((j - 2) * .031 + .010 * math.sin(a * 2 + j)); hit = tr.ray_cast(Vector(o + e_ * .6), Vector(-e_))[0]; r = .6 - (Vector(o + e_ * .6) - hit).length if hit else .15; V.append((o, e_, min(r, .235)))
         r = np.array([v[2] for v in V]); r[-1] = r[0]; r = np.convolve(np.r_[r[-4:-1], r, r[1:4]], np.ones(7) / 7, 'valid'); r = np.maximum(r, np.array([v[2] for v in V])); T.add(tube([o + e_ * (x + .020 + .006 * (j % 2)) for (o, e_, _), x in zip(V, r)], .0200, 6, cap=False, shape=lambda a, i: 1 + .14 * math.cos(2 * a + i * 1.9)), 'cord', bone='chest')
-    for s, y in ((1, -.10), (-1, .10)): o = c + R @ np.array([.0, 0, s * .15]) ; pp, nn = ask(o + (R @ np.array([0, 0, s * .3]))); T.coil(pp + nn * .026, R @ np.array([1., 0, 0]), (.034, .082), 4, .010, bone='chest', stuff='twine')
+    pp, nn = ask(c + R @ np.array([0, 0, .45])); T.coil(pp + nn * .022, R @ np.array([1., 0, 0]), (.027, .078), 3, .0095, bone='chest', stuff='twine')
     # the end of it, from the coil down his back to the floor of his heels
-    b = ask(ch + [.05, -.12, -.4])[0] + [0, 0, -.045]; T.rope([b, b + [.03, -.10, -.03], b + [.06, -.32, -.02], b + [.05, -.50, .0]], .0150, bone='spine', stuff='cord', k=2, n=5); T.add(lump(.025, g, b + [.05, -.52, .0], .2, 1), 'grime', bone='spine'); T.add(tube([b + [.05, -.53, 0], b + [.055, -.60, .01]], [.012, .017], 5), 'grime', bone='spine')
+    b = ask(ch + [.05, -.12, -.4])[0] + [0, 0, -.045]; T.rope([b, b + [.02, -.06, -.02], b + [.035, -.15, -.015], b + [.03, -.22, .0]], .0150, bone='spine', stuff='cord', k=2, n=5); T.add(lump(.025, g, b + [.03, -.235, .0], .2, 1), 'cord', bone='spine'); T.add(tube([b + [.03, -.24, 0], b + [.034, -.30, .005]], [.012, .017], 5), 'cord', bone='spine')
     # a noose that did not hold, and what he has on
     T.girdle(skin, at['neck'] + [0, .015, .012], (0, 1, .30), 2.2, .0140, .75, bone='neck', stuff='cord', reach=.2, n=16); nn = at['neck'] + np.array([.055, .02, -.075]); T.add(tube([nn, nn + [.02, -.02, -.05], nn + [.03, -.14, -.075]], [.014, .015, .017], 6), 'cord', bone='neck'); [T.coil(nn + [.004 + .003 * i, .006 - .012 * i, -.012 - .016 * i], (.3, -.3, -1), .020, 1.4, .008, bone='neck', stuff='cord', n=8) for i in range(3)]
     for z, w, l, st, sd in ((1, .22, .50, 'grime', 3), (-1, .26, .56, 'grime', 5)): pp = ask(hp + [0, .02, z * .4])[0] * [0, 1, 1]; rag(T, pp + [0, .012, z * .020], w, l, (1, 0, 0) if z > 0 else (-1, 0, 0), st, sd, 10, 13, blow=.03, bone='*', torn=.35)
     for s in 'LR': E, H = at['shin' + s], at['foot' + s]; bound(T, E, H, .038 * k, .026 * k, .42, .95, 9, .0125, stuff='grime', bone='shin' + s); T.spot(H + [0, -.04, .10], .10, (.07, .05, .04), .75, .9)
     # a stub of tallow on a strap round the brow, burnt out
-    T.girdle(skin, p(0, .042, 0), (0, 1, -.12), 1.1, .0085, .6, bone='head', stuff='grime', reach=.22, n=18, flat=1.6); f = p(0, .050, .096); T.add(lump((.026, .014, .022), g, f + [0, -.006, .002], .2, 1), 'tallow', bone='head'); T.add(tube([f, f + UP * .042 + [0, 0, .004]], [.0155, .0135], 7), 'tallow', bone='head'); T.add(tube([f + UP * .040, f + UP * .058], .003, 3), 'black', bone='head')
+    T.girdle(skin, p(0, .042, 0), (0, 1, -.12), 1.1, .0085, .6, bone='head', stuff='grime', reach=.22, n=18, flat=1.6); f = p(0, .050, .096); T.add(lump((.026, .014, .022), g, f + [0, -.006, .002], .2, 1), 'tallow', bone='head'); T.add(tube([f, f + UP * .036 + [0, 0, .004]], [.0145, .0125], 7), 'tallow', bone='head'); T.spot(f, .05, (.10, .075, .055), .75, .7, f + UP * .05); T.add(tube([f + UP * .034, f + UP * .052], .003, 3), 'black', bone='head')
     T.spot(at['chest'] + [.05, -.02, .13], .09, BLOOD, .7, .45, at['spine'] + [.03, 0, .12]); T.spot(p(0, -.09, .08), .05, BLOOD, .75, .4, at['chest'] + [0, .06, .10]); return T
 
 
@@ -62,7 +62,7 @@ def knotted(P, w, at_, k=2.3, n=5, m=7):
     return tube(np.column_stack([np.interp(t, L, P[:, i]) for i in range(3)]), R, n)
 def fist_of(T, c, R, w, bone, stuff='cord', n=3, seg=12, tilt=(18, 25, 8)):
     """A monkey's fist: a ball that is nothing but one rope, three times three times round itself."""
-    M = turn(tilt); T.add(lump(R * .93, T.g, c, 0, 2), 'grime', bone=bone)
+    M = turn(tilt); T.add(lump(R * .93, T.g, c, 0, 2), 'pit', bone=bone)
     for x in range(3):
         for j in range(n): o = (j - (n - 1) / 2) * w * 2.0; r = math.sqrt(R * R - o * o) + w * .45 * ((x + j) % 2); a = np.linspace(0, TAU, seg + 1) + x; r = r + w * .5 * np.cos(2 * a + x * 1.5); P = np.column_stack([np.full(seg + 1, o), np.cos(a) * r, np.sin(a) * r])[:, [(0 - x) % 3, (1 - x) % 3, (2 - x) % 3]]; T.add(tube(P @ M.T + c, w, 5, cap=False), stuff, bone=bone)
 def down(V, at):
@@ -90,10 +90,9 @@ def knot_woman():
         for i in range(n):
             a = (i + .5 * lay_ + g.uniform(-.18, .18)) / n * TAU; end = g.uniform(.90, 1.0) if lay_ == 0 else g.choice([g.uniform(.45, .7), g.uniform(.80, .99)], p=[.4, .6]); tw = g.normal(0, .16); P = []
             for t_ in np.linspace(0, end, 6): b_ = a + tw * t_ + .10 * math.sin(t_ * 5 + i * 2.3) * t_; r = bell(t_) * k0 * (1 + g.normal(0, .012)); P.append(np.array([hp[0] + math.sin(b_) * r, top + .01 * lay_ + (low - top) * t_, hp[2] + math.cos(b_) * r * .94]))
-            if end > .97: P.append(P[-1] + np.array([math.sin(a + tw) * .05, -.008, math.cos(a + tw) * .05]))
             T.add(knotted(P, w, sorted(g.uniform(.25, .97, 2 + (i % 3 == 0) - (lay_ and i % 2))), n=5 if lay_ else 4, m=6 if lay_ else 5), stuff, bone='*')
     T.spot(hp + [.05, -.62, .42], .15, OLD, .75, .5, hp + [.08, -.92, .50]); T.spot(hp + [-.3, -.8, .3], .10, OLD, .6, .6, hp + [-.36, -.95, .34])
-    for i in range(14): a = i / 14 * TAU; r = bell(.95); T.spot(hp * [1, 0, 1] + [math.sin(a) * r, .02, math.cos(a) * r], .11, (.075, .062, .052), .7, .9)
+    for i in range(14): a = i / 14 * TAU; r = bell(.95); T.spot(hp * [1, 0, 1] + [math.sin(a) * r, .02, math.cos(a) * r], .09, (.085, .070, .058), .5, .9)
     # a spike of bone to open knots with, and the noose she has ready
     o = ask(hp + [.17, .06, .06])[0] + [.028, 0, .01]; T.add(tube([o + [.0, .10, -.01], o + [.004, .06, -.005], o, o + [.02, -.14, .03]], [.017, .013, .013, .002], 7), 'obone', bone='hips'); o = ask(hp + [-.17, .05, .05])[0] + [-.030, .01, .01]; T.add(tube([o + [math.cos(b) * .052 - .01, -.085 + math.sin(b) * .085, .02] for b in np.linspace(.2, TAU + .2, 15)], .0095, 5), 'cord', bone='hips')
     # one hand holds the strings that the other one pulls
@@ -121,8 +120,10 @@ def knot_woman():
 @make
 def bone_lamplighter():
     """He goes along the walks in the evening and lights whoever is left. The pole is made of those who held it before him."""
-    T = Thing('bone_lamplighter', 303, body=1, sat=.62, hue=((.94, .98, 1.10), .22), light=1.06, blood=0, height=2.42, S=1024, out=1024, glow=((1., .52, .15), .55, .9)); g = T.g; at = T.at = joints(2.06, .80, 1.10, 1.12, .42, .05, neck=1.12, ahead=.03); k = at['neck'][1] / 1.56
-    q = man(T, at, .74, .76, .95, .80, hump=0., tris=3300, stuff='corpse', head=dict(mouth=.55, nose=1., eyes=1., gaunt=1., brow=1.1, jaw=1.1, ears=(1, 1), long=1.12), hands=dict(L=dict(curl=.45, splay=1.1, long=1.45, thick=.85), R=dict(curl=.55, splay=.5, long=1.35, thick=.85)), feet=None, legs='', seed=12, limb_=.92); livid(T, at, k, much=.7); p, hk, mo = q.head; hp, ch, sp = at['hips'], at['chest'], at['spine']; teeth(T, p, hk, mo, n=7, gone_=.35, long=1.2)
+    T = Thing('bone_lamplighter', 303, body=1, sat=.62, hue=((.94, .98, 1.10), .22), light=1.06, blood=0, height=2.42, S=1024, out=1024, fingers=0, glow=((1., .52, .15), .55, .9)); g = T.g; at = T.at = joints(2.06, .80, 1.10, 1.12, .42, .05, neck=1.12, ahead=.03); k = at['neck'][1] / 1.56
+    for s in 'LR': at['hand' + s] = at['hand' + s] * [1, 1, 0] + [0, 0, at['fore' + s][2]]
+    q = man(T, at, .74, .76, .95, .80, hump=0., tris=3300, stuff='corpse', head=dict(mouth=.55, nose=1., eyes=1., gaunt=1., brow=1.1, jaw=1.1, ears=(1, 1), long=1.12), hands=dict(L=dict(curl=.45, splay=1.1, long=1.45, thick=.85), R=dict(curl=1.45, splay=.4, long=1.25, thick=.85)), feet=None, legs='', seed=12, limb_=.92); T.P[:] = [x for x in T.P if not (x['stuff'] == 'nail' and x['bone'] == 'handR')]          # or the fist would take its own nails for a part of the pole
+    livid(T, at, k, much=.7); p, hk, mo = q.head; hp, ch, sp = at['hips'], at['chest'], at['spine']; teeth(T, p, hk, mo, n=7, gone_=.35, long=1.2)
     for x in (-1, 1): T.add(lump(.0112 * hk, g, p(x * .029, -.002, .068), 0, 2), 'tallow', bone='head'); T.spot(p(x * .030, .0, .084), .019, (.05, .03, .03), .8, .7); T.spot(p(x * .029, -.012, .084), .008, (.40, .34, .24), .9, .3, p(x * .034, -.070, .078))
     legs = garb(T, at, 'dark', trunk=None, legs=(.082, .062, .058), folds=.010, tris=1300, seed=6, rest=(1., .72))[:2]; [shoe(T, at, s, 'boots', .19, .050, .050, .27, .20, k=1.02, tris=520, open_=(s == 'R')) for s in 'LR']
     v, f = garb(T, at, 'winding', trunk=(.022, .018, .030), arms=(.068, .054, .078), wide=.82, deep=.88, folds=.014, tris=2000, seed=7, rest=(.80, 1.))[:2]; body = [(v, f)]; ask = on(v, f)
@@ -146,10 +147,10 @@ def bone_lamplighter():
     for s in (-1, 1): a = ask(ch + [s * .10, .16, .0])[0]; T.add(tube(spline([o + [s * .02, .24, .110], a + [0, .022, -.03], a + [s * .008, -.02, .085], ask(ch + [s * .09, -.10, .3])[0] + [0, 0, .010], ask(sp + [s * .13, .0, .03])[0] + [s * .008, 0, 0], o + [s * .05, -.19, .105]], 3), .0120, 5), 'cord', bone='chest')
     lashing(T, o + [0, .235, .112], (0, 1, 0), .032, 3, .010, 'chest'); lashing(T, o + [0, -.20, .112], (0, 1, 0), .032, 3, .010, 'chest')
     # the pole: thigh after thigh, and at the top the hook, the wick and the little lamp
-    h = at['handR']; dd = unit(h - at['foreR']); G_ = h + dd * .066 * k; ax = V3(0, 0, 1)                 # it hangs along z: whoever closes the fist round it (anim/own_foes.js: seat) expects it so
+    h = at['handR']; dd = unit(h - at['foreR']); G_ = h + dd * .028 * k; ax = V3(0, 0, 1)                 # it hangs along z: whoever closes the fist round it (anim/own_foes.js: seat) expects it so
     lo, hi = G_ - ax * 1.12, G_ + ax * 1.78; L = np.linalg.norm(hi - lo); n = 6
     for i in range(n):
-        a, b = lo + ax * L * i / n, lo + ax * L * (i + 1) / n; sd = unit(np.cross(ax, [.3, .2, 1])) * .006 * (-1) ** i; longbone(T, a + ax * .012 + sd, b - ax * .012 - sd, .0205 - .0009 * i, 'handR', 'thigh')
+        a, b = lo + ax * L * i / n, lo + ax * L * (i + 1) / n; sd = unit(np.cross(ax, [.3, .2, 1])) * .006 * (-1) ** i; u, v_ = a + ax * .012 + sd, b - ax * .012 - sd; w = .0205 - .0009 * i; o = unit(np.cross(ax, [.3, .2, 1.])); T.add(tube([u, u + (v_ - u) * .12, (u + v_) / 2, u + (v_ - u) * .88, v_], [w * 1.5, w, w * .86, w, w * 1.5], 6), 'thigh', bone='handR'); [T.add(lump(w * 1.40, g, q_ + o * w * .80 * x, .06, 1), 'knuckle', bone='handR') for q_ in (u, v_) for x in (-1, 1)]
         if i: lashing(T, a, ax, .0330 - .001 * i, 5, .0088, 'handR')
     T.add(tube([G_ - ax * .07, G_, G_ + ax * .07], [.0215, .0225, .0215], 8), 'hide', bone='handR'); T.add(tube([lo + ax * .03, lo - ax * .02, lo - ax * .13], [.024, .021, .002], 6), 'nightiron', bone='handR'); u0 = V3(-1, 0, 0); T.add(tube([hi - ax * .07, hi + ax * .02, hi + ax * .13], [.030, .026, .017], 7), 'nightiron', bone='handR'); hookof(T, hi + ax * .06, ax, u0, .10, .085, .0120, 'handR', 215, tip=False)
     w = hi + ax * .13; T.add(tube([w - ax * .01, w + ax * .05 + u0 * -.012, w + ax * .10 - u0 * .010], [.016, .022, .010], 6), 'black', bone='handR'); T.add(put(lathe([(.001, -.01), (.026, .018), (.022, .055), (.001, .140)], 7), w + ax * .07, (90, 0, 0)), 'wick', bone='handR')

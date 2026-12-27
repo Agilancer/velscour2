@@ -243,6 +243,22 @@ What stands there: the horse and his rider, nine metres of box, from whom somebo
 
 Left out of its card: the swan, the bear, the wheelbarrow man, the scare hedge; two of the three regents; and the three mazes one inside the next are rooms and not rings. No critic has seen this place.
 
+## The Ring of Teeth: it is not mushrooms
+
+*Mushrooms in a circle. It is not mushrooms.* A secret place beside the Labyrinth, and very small: one has stepped into the ring, and now a coin is a table and a shoe is a barn. The ground is gum, dark rose and wet, with milk standing in the creases; the walls are the back teeth of somebody large, and some have a light on in the hole. Hardly any light comes from above. It comes out of the ground, from the mushrooms, whose caps are crowns and whose stalks are gum. **Only here: size.** Two teeth cut through the floor, a white one and a black one. Whoever takes the white one is half as big again for eleven seconds, hits harder, and what is small lies under his boots; whoever takes the black one is small, and nobody is as quick as somebody small. Foes take them too, and a wisdom tooth that has grown is a thing to be seen. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Tooth Fairy** `v_teeth_collector` | An honest one: she pays. She has never asked whether it was loose. | crowd | **The pliers go out on a chain**, and what they hold comes with them. | Skips, light, one shoulder always first. |
+| **The Counter** `v_teeth_counter` | Thirty-two to a mouth. It has never come out right, and he begins again with yours. | caster | **Counts out loud, along a line**, and every number is a blow, the last one on you. | Totters behind an abacus that is wider than he is. |
+| **Needle Knight** `v_teeth_knight` | A thimble for a helm, a button for a shield. Never beaten, since he was never larger than a thumb. | hunter | **Runs along his own needle**, through you and out behind. | Marches as if there were music. |
+| **Wisdom Tooth** `v_teeth_molar` | It came late, it is as heavy as an ox, and it is square. | heavy | Sits down, and **it goes through the whole jaw**, in a ring with three gaps. | On its roots, like a crab that has been insulted. |
+| **Milk Teeth** `v_teeth_swarm` | There is a cloth under them, and nothing under the cloth. | small, many | **Go down into the gum and cut through again** under you. | They roll over each other. |
+| **The Smallest Queen** `v_teeth_queen` | *As tall as a hand. She has never had to shout.* She drives the mouth of somebody who did, from a seat on the palate, with reins. | guardian | **The whole mouth, once**; a broadside of teeth; whistles for the little ones from two thirds on; in the last third **they all come out**, in a spiral. | It walks on six fingers and snaps at flies. |
+
+What stands there: the shoe, six metres of it, lived in, with a chimney through the toe, and the foot still inside; a thimble on three teeth in which something is being cooked; a reel of red thread, of which every end goes to somebody's tooth; a jug that has been knocked over; the savings; grass like pines, and a daisy one does not want to see from below. The steps are teeth too, worn by many boots.
+
+Left out of its card: the wing polisher, the beetle rider and the ant with a face. Known wrong: seen from above the shut mouth of the guardian looks a little like a pie, and the shoe stands with its top outside the picture on a phone. No critic has seen this place.
 ## The Moth Cathedral: it eats the light one brings
 
 The third place of the Dark Forest. *Candles do not last here, and neither do candle-makers.* Nobody has laid a stone here for a long time: the walls are spun, layer over layer, over what the walls once were, and what lies on the floor is not dust but scales. In the windows there are wings instead of glass, and they glow when something flies behind them. The rose at the end of the nave is one wing, seven metres of it, and it moves. **Only here: light is bait.** Your own light is seen; it grows dimmer, and now and then two of the small ones come for it. But in the rooms there stand cold bowls. Whoever steps up to one lights it, and for seven breaths everything there that has wings, or ever wanted some, forgets him, goes to the fire and burns; then the bowl has been eaten and is cold for a while. Five kinds and a guardian; none is met elsewhere.

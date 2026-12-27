@@ -2,7 +2,7 @@
 // whoever joins in gets a little more (docs/RESEARCH.md: a small thing every ten or twenty seconds, a choice every minute, something odd now and then, never on the clock).
 //   vermin.js  what runs across the picture     fight.js  souls, the last blow, the parry, the stopped heart, the one that got away
 //   horns.js   the twelve who want to come in   rites.js  black candles, the chest that chews        reckoning.js  nine debts to a place
-//   hand.js    the hand on the glass            wager.js  the Bookmaker
+//   hand.js    the hand on the glass            wager.js  the Bookmaker                                wreck.js  whatever stands about and breaks (asked last)
 // The game calls: begin (a place is ready), clear (it is left), update, emit (something happened), tap and drag (a finger), draw (over the picture, on the HUD's canvas).
 import { PLACES, WAY, HOME, onward, open, fallen, baseOf } from '../data/places.js';
 import { homeward } from '../game/trade.js';
@@ -63,9 +63,9 @@ export class Vigil {
   outlines(o) { this.vermin.outlines(o); }
   // ------------------------------------------------------------------------------------------- a finger
   /** true: it meant something here, and the hero is not to walk there. */
-  tap(px, py) { if (!this.ready || !this.G.live) return false; if ((this.G.siege || this.G.ship)?.tap(px, py) || this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.hand.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
-  drag(px, py) { if (!this.ready) return false; if (this.hand.drag(px, py)) { this.act(); return true; } if (this.lx !== undefined) { const n = Math.min(8, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 26)); for (let i = 1; i <= n; i++) if (this.souls.touch(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 34)) this.act(); } this.lx = px; this.ly = py; return !!this.drags; }
-  drop() { this.hand.drop(); this.drags = false; this.lx = undefined; }
+  tap(px, py) { if (!this.ready || !this.G.live) return !!this.G.town && this.G.wreck.tap(px, py); if ((this.G.siege || this.G.ship)?.tap(px, py) || this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.hand.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py) || this.G.wreck.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
+  drag(px, py) { const W = this.G.wreck.drag(px, py); if (!this.ready) return W; if (W) this.act(); if (this.hand.drag(px, py)) { this.act(); return true; } if (this.lx !== undefined) { const n = Math.min(8, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 26)); for (let i = 1; i <= n; i++) if (this.souls.touch(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 34)) this.act(); } this.lx = px; this.ly = py; return !!this.drags; }
+  drop() { this.G.wreck.drop(); this.hand.drop(); this.drags = false; this.lx = undefined; }
   /** Over the picture, in CSS pixels. */
   draw(x, st, w, h) { if (!this.ready) return; (this.G.siege || this.G.ship)?.draw(x, st, w, h); this.hand.draw(x, st); this.brink.draw(x, st); this.parry.draw(x, st); this.beatOf.draw(x, st, w, h); }
 }

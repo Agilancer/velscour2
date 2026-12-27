@@ -1,0 +1,8 @@
+// Reads the shape of a model without a browser: attributes, triangles, distances, box. For tests that need the mesh itself (wreck.mjs).
+import { readFileSync } from 'node:fs'; import * as THREE from '../../vendor/three/three.module.js';
+const TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }, NAMES = { POSITION: 'position', NORMAL: 'normal', TANGENT: 'tangent', TEXCOORD_0: 'uv', _AO: 'ao' };
+export function shape(name) {
+  const b = readFileSync(new URL(`../../assets/models/${name}.glb`, import.meta.url)), buf = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), n = new DataView(buf).getUint32(12, true), g = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), bin = 28 + n;
+  const attr = (i) => { const a = g.accessors[i], v = g.bufferViews[a.bufferView], T = TYPES[a.componentType], k = SIZE[a.type], o = bin + (v.byteOffset || 0), s = v.byteStride && v.byteStride !== k * T.BYTES_PER_ELEMENT ? v.byteStride / T.BYTES_PER_ELEMENT : 0; if (!s) return new THREE.BufferAttribute(new T(buf, o, a.count * k), k, !!a.normalized); const src = new T(buf, o, v.byteLength / T.BYTES_PER_ELEMENT), out = new T(a.count * k); for (let j = 0; j < a.count; j++) for (let c = 0; c < k; c++) out[j * k + c] = src[j * s + c]; return new THREE.BufferAttribute(out, k, !!a.normalized); };
+  const p = g.meshes[0].primitives[0], geo = new THREE.BufferGeometry(); for (const k in p.attributes) if (NAMES[k]) geo.setAttribute(NAMES[k], attr(p.attributes[k])); geo.setIndex(attr(p.indices)); return { name, geo, extras: g.nodes[0].extras || {}, bytes: b.length };
+}

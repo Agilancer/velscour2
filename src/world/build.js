@@ -8,9 +8,9 @@ import { edges } from './edges.js';
 import { rng, noise2, clamp } from '../core/math.js';
 import { SPLAT } from '../render/gore.js';
 import { CANDLES, Wicks, wicks } from './wicks.js';
+import { SIZE } from '../data/brittle.js';
 
 const HEAPS = ['t_rubble_a', 't_rubble_b'], TWO = /cage|banner|organ|arcade|chandelier|root|tree|bush|oak|pine|willow|birch|coach|antlers|flowers|mandrake|dovecote|boat|wreck|haywain|hedge|silkloom/;
-const SIZE = { t_skull_candles: 1.55, t_candle_floor: 1.5 };                               // small things that must be seen from above
 
 // what glows on a model, told by colour: [how, from, to, strength]
 const GLOW = { t_wall_window: ['red', .10, .42, 5], t_brazier: ['warm', .30, .62, 9], t_candelabra: ['pale', .50, .80, 5], t_chandelier: ['pale', .5, .8, 5], t_skull_candles: ['pale', .62, .9, 4], t_candle_floor: ['pale', .5, .85, 4], t_wall_skulls: ['pale', .62, .9, 3], t_wall_torch: ['warm', .28, .6, 9], t_waypoint: ['blue', .06, .3, 8], t_portal_arch: ['red', .14, .4, 9], t_shrine: ['warm', .32, .6, 6], t_altar: ['pale', .66, .95, 2], h_lamp_post: ['warm', .35, .7, 8], h_forge: ['warm', .3, .6, 9], h_cauldron: ['green', .1, .35, 5], h_enchant_table: ['blue', .1, .4, 5], h_heresy_altar: ['red', .15, .45, 6], h_reliquary_vault: ['warm', .4, .8, 3],
@@ -25,7 +25,7 @@ export const glowOf = (mat, m, n, k = 1) => { const g = GLOW[n]; return mat(m, {
 class Herd {
   constructor(name, model, Q, opts = {}) {
     this.name = name; this.model = model; this.deep = opts.deep; this.list = []; this.box = model.extras.box || [[-.5, 0, -.5], [.5, 1, .5]]; const T = model.tex, lod = model.extras.lods?.[opts.deep ? 2 : Math.min(Q.lod, 2)] || [0, model.geo.index.count], g = this.geo = new THREE.BufferGeometry(); for (const k in model.geo.attributes) g.setAttribute(k, model.geo.attributes[k]); g.setIndex(model.geo.index); g.setDrawRange(lod[0], lod[1]); this.lod = lod; const c = CANDLES[name]; this.tips = c ? wicks(model.geo, this.box, c[0]) : null; this.tall = c?.[1];
-    const cut = opts.cut; this.mat = surface(new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: 1, roughness: 1, side: cut || opts.two ? THREE.DoubleSide : THREE.FrontSide, ...(T.emissive ? { emissiveMap: T.emissive, emissive: '#fff', emissiveIntensity: name === 'p_oretruck' ? 1.1 : 3.2 } : {}) }), { gore: true, fade: this.box[1][1] > 1.2, ao: !!model.geo.attributes.ao, key: 'herd' + (cut ? 'cut' : '') + (GLOW[name] || ''), vertHead: 'attribute vec4 ext; varying vec4 vExt;', vert: 'vExt = ext;', head: 'varying vec4 vExt;',
+    const cut = opts.cut; this.mat = surface(new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: 1, roughness: 1, side: cut || opts.two ? THREE.DoubleSide : THREE.FrontSide, ...(T.emissive ? { emissiveMap: T.emissive, emissive: '#fff', emissiveIntensity: name === 'p_oretruck' ? 1.1 : 3.2 } : {}) }), { gore: true, fade: this.box[1][1] > 1.2, ao: !!model.geo.attributes.ao, key: 'herd' + (cut ? 'cut' : '') + (GLOW[name] || ''), vertHead: 'attribute vec4 ext; varying vec4 vExt; uniform float uTime;', vert: 'vExt = ext; { float st = uTime - ext.w; if (ext.w > 0. && st > 0. && st < .55) { float k = exp(-st * 8.) * position.y * .055; transformed.x += sin(st * 58.) * k; transformed.z += sin(st * 47. + 1.) * k; } }', head: 'varying vec4 vExt;',
       map: `${cut ? 'if (vP.y > vExt.x + (texture2D(tNoise, vec2(vP.x * .11 + vExt.y, vP.y * .07)).r - .5) * 2.6 + floor(sin(vP.x * 1.9 + vExt.y * 9.) * 2.) * .22) discard;' : ''}\n#include <map_fragment>\n diffuseColor.rgb *= vExt.z * (${(opts.tint ?? 1).toFixed(2)});${cut ? ' if (!gl_FrontFacing) diffuseColor.rgb *= .35;' : ''}`, emissive: `#include <emissivemap_fragment>\n${glowGLSL(GLOW[name])}` });
   }
   add(p) { this.list.push(p); return p; }
@@ -38,7 +38,7 @@ class Herd {
   level(i) { const L = this.model.extras.lods; if (!L || this.deep || this.lod === L[i]) return; this.lod = L[i]; this.geo.setDrawRange(L[i][0], L[i][1]); }
   /** Send what is near and in sight (first), and what only throws its shadow into the picture (after it). */
   refresh(x, z, R, W, eye = Herd.eye) {
-    const M = this.mesh.instanceMatrix.array, E = this.ext.array, late = Herd.late; let n = 0; late.length = 0; const put = (p) => { M.set(p.mat, n * 16); E[n * 4] = (p.cut ?? 99) / (p.sy || 1); E[n * 4 + 1] = p.seed ??= Math.random(); E[n * 4 + 2] = p.tint ?? 1; E[n * 4 + 3] = 0; n++; };
+    const M = this.mesh.instanceMatrix.array, E = this.ext.array, late = Herd.late; let n = 0; late.length = 0; const put = (p) => { M.set(p.mat, n * 16); E[n * 4] = (p.cut ?? 99) / (p.sy || 1); E[n * 4 + 1] = p.seed ??= Math.random(); E[n * 4 + 2] = p.tint ?? 1; E[n * 4 + 3] = p.hit || 0; n++; };
     for (const p of this.list) { if (p.gone) continue; const dx = p.x - x, dz = p.z - z, r = R + (p.far || 0); if (dx * dx + dz * dz > r * r) continue; const b = p.ball; if (eye && !eye.sees(b[0], b[1], b[2], b[3] + 1.6)) { if (!this.deep && eye.casts(b[0], b[1], b[2], b[3] + 1.6)) late.push(p); continue; } put(p); if (this.tips && W && !(p.cut < 9)) for (let i = 0; i < this.tips.length; i++) W.put(p.mat, this.tips[i], this.tall, p.seed * 7 + i * .37); }
     this.shown = n; for (const p of late) put(p); this.cast = n; this.mesh.count = n; this.mesh.visible = n > 0; this.mesh.instanceMatrix.clearUpdateRanges(); if (n) { this.mesh.instanceMatrix.addUpdateRange(0, n * 16); this.mesh.instanceMatrix.needsUpdate = true; this.ext.clearUpdateRanges(); this.ext.addUpdateRange(0, n * 4); this.ext.needsUpdate = true; }
   }

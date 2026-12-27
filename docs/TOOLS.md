@@ -450,10 +450,20 @@ The sheets of the title for the critics, at the quality each screen really gets:
 looks: three screens whole and close; moves: a drop's life, a splash, a haul of the arms, the tap
 ```
 
+### `tools/review/twin.js`
+
+```text
+The same moment of the game drawn by both renderers, WebGL2 and WebGPU, as two pictures to lay side by side: what the WebGPU twins of the shaders still owe.
+  node tools/review/twin.js class=paladin secs=8 (of real time; the two pictures are the same place, never quite the same moment) size=1280x720 q=mid area=forsaken_wilds lvl=12 seed=3 only=webgpu
+  do=<script, G and APP at hand> runs when the land is there, then=<script> after `secs`, the picture `after` seconds later (.4); tag=<word> goes into the file names; off=<names> leaves WebGPU's own effects out (gpu.js, GPU.has)
+  writes tools/tests/out/twin_<class>_<webgl|webgpu>.png and says what each renderer complained of, each complaint once with its count
+```
+
 ### `tools/review/ui.js`
 
 ```text
-Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1]
+Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1] [hands=thumbs] [notch=1]
+hands: sticks (as a phone begins), tap (a finger on the floor and the foe), thumbs (the skills round the thumbs, lying down), pad, pad.ps, pad.ni (a controller, and whose). notch: the safe margins of a phone with a bite out of its glass
 The four sizes: 390x844, 390x664 (a small phone, or a browser with its bars), 844x390, 1280x720
 fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, title
 ```
@@ -632,6 +642,22 @@ Do the boots stand, or are they pushed about? How far the sole of each boot glid
   node tools/tests/glide.mjs [heroes] [only=swing1,guard] [most=50: centimetres allowed for one boot in one deed; 100 for a skill, where he takes several steps] [skills=1: his skills too] [v=1: second by second]          ten seconds a hero. The cure: `steps` on the deed (steps() in src/anim/rig.js): which boot steps when; the other one stands
 ```
 
+### `tools/tests/gpu.js`
+
+```text
+How long the graphics card works on a picture under WebGPU, with and without one of its own effects, in milliseconds (the middle of many pictures, and the slow end).
+  node tools/tests/gpu.js class=paladin area=forsaken_wilds lvl=12 q=mid size=1280x720 secs=8 off=flow        both runs one after the other: everything on, then without `off`
+  do=<script, G and APP at hand> runs when the land is there. Waits its turn for the card like twin.js, so nothing else draws meanwhile. Under a minute.
+```
+
+### `tools/tests/gpuall.js`
+
+```text
+Does WebGPU draw everywhere, at every quality? Goes through lands and scenarios, three pages at a time, and reports every shader or pipeline fault, a missing twin, and a black picture. Under a minute for the usual nine.
+  node tools/tests/gpuall.js                                    nine lands that between them use every kind of shader, the qualities dealt out among them
+  node tools/tests/gpuall.js q=high areas=iron_express,sky_lanes class=wizard secs=5 off=taa
+```
+
 ### `tools/tests/grips.js`
 
 ```text
@@ -651,6 +677,13 @@ A guardian who fills up again whenever he is nearly dead: how long each round ta
 ```text
 Is the haft IN the fist? Every hero with every weapon of the class, both hands: the hand is cut across the haft; round the haft there must be hand on nearly every side. No browser, some seconds.
   node tools/tests/hafts.mjs [heroes] [v=1: say them all]        open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
+```
+
+### `tools/tests/hands.js`
+
+```text
+Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|tap|pad|reach] [shots=<dir>]
+Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. tap: the floor and the foe. pad: title, hall, fight, questions, town, panels. reach: from the first thing in each panel the cross must lead to every other thing in it.
 ```
 
 ### `tools/tests/heights.mjs`
@@ -2122,6 +2155,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/drownmill_beasts.py`
 - `tools/blend/drownmill_folk.py`
 - `tools/blend/ears.py`
+- `tools/blend/fairy_ring.py`
 - `tools/blend/far.py`
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
@@ -2138,6 +2172,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
+- `tools/blend/moth_cathedral.py`
 - `tools/blend/ossuary_ground.py`
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
@@ -2151,6 +2186,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
+- `tools/blend/stag_kings_barrow.py`
 - `tools/blend/stiltwick.py`
 - `tools/blend/stuffs_altar.py`
 - `tools/blend/stuffs_barracks.py`

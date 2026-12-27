@@ -4,6 +4,7 @@ import { ACTS, AREAS, ROAD, TOTALS, KINDS, SIZES } from '../data/world.js';
 import { AT } from '../data/atlas.js';
 import { echoes, LEGACY_COUNT } from '../data/legacy.js';
 import { startWeather } from './mapweather.js';
+import { glyph } from './hands.js';
 
 const W = 1536, H = 1024, BASE = new URL('../../assets/maps/', import.meta.url).href;
 const land = Object.fromEntries(ACTS.map((l) => [l.id, l])), landOf = {}; for (const l of ACTS) for (const a of l.areas) landOf[a.id] = l;
@@ -28,8 +29,8 @@ const branch = (a, b, n) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) /
 export function openWorldMap(host, opt = {}) {
   const el = document.createElement('div'); el.className = 'wm'; el.innerHTML = `
     <div class="wm-view"><div class="wm-sheet"></div></div><canvas class="wm-fx"></canvas><div class="wm-shade"></div>
-    <div class="wm-top"><button class="wm-b" data-do="back" aria-label="Back to the world">${I.back}</button><div class="wm-name"><h1></h1><p></p></div><button class="wm-b" data-do="find" aria-label="Find a place">${I.find}</button>${opt.onClose ? `<button class="wm-b" data-do="close" aria-label="Close the map">${I.x}</button>` : ''}</div>
-    <div class="wm-zoom"><button class="wm-b" data-do="in" aria-label="Closer">${I.plus}</button><button class="wm-b" data-do="out" aria-label="Further">${I.minus}</button></div>
+    <div class="wm-top"><button class="wm-b" data-do="back" aria-label="Back to the world">${I.back}</button><div class="wm-name"><h1></h1><p></p></div><button class="wm-b" data-do="find" aria-label="Find a place">${I.find}</button>${opt.onClose ? `<button class="wm-b" data-do="close" aria-label="Close the map">${I.x}${glyph('b')}</button>` : ''}</div>
+    <div class="wm-zoom"><button class="wm-b" data-do="in" aria-label="Closer">${I.plus}${glyph('rt')}</button><button class="wm-b" data-do="out" aria-label="Further">${I.minus}${glyph('lt')}</button></div>
     <div class="wm-card"><div class="wm-plate gone" aria-live="polite"><button class="wm-x" data-do="shut" aria-label="Put the card away"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="wm-body"></div><div class="wm-foot"></div></div></div>
     <div class="wm-find" hidden><div class="bar"><input type="search" id="wm-q" placeholder="A place, a beast, a story" aria-label="Find a place" autocomplete="off"><button class="wm-b" data-do="unfind" aria-label="Close">${I.x}</button></div><div class="wm-chips"></div><div class="wm-list"></div></div><div class="wm-veil"></div>`;
   host.append(el); const $ = (s) => el.querySelector(s), view = $('.wm-view'), sheet = $('.wm-sheet'), plate = $('.wm-plate'), veil = $('.wm-veil');
@@ -85,13 +86,13 @@ export function openWorldMap(host, opt = {}) {
   const mark = () => { for (const p of pins) p.el.classList.toggle('on', p.id === sel); };
   function about(l) {
     const n = ACTS.indexOf(l), towns = l.areas.filter((a) => a.kind === 'town'), lords = l.areas.filter((a) => a.kind === 'arena');
-    show(`<h2>${esc(l.name)}</h2><p class="kind">${esc(l.sky)}</p><p>${esc(l.story)}</p><dl>${towns.length ? `<dt>Town</dt><dd>${towns.map((a) => esc(a.name)).join(', ')}</dd>` : ''}${lords.length ? `<dt>Lord</dt><dd class="lord">${lords.map((a) => esc(a.boss)).join('; ')}</dd>` : ''}<dt>Light</dt><dd>${esc(l.light)}</dd></dl>`,
+    show(`<h2>${esc(l.name)}</h2><p class="kind">${esc(l.sky)}</p><p>${esc(l.story)}</p><dl>${towns.length ? `<dt>Town</dt><dd>${towns.map((a) => esc(a.name)).join(', ')}</dd>` : ''}${lords.length ? `<dt>Lord</dt><dd class="ruler">${lords.map((a) => esc(a.boss)).join('; ')}</dd>` : ''}<dt>Light</dt><dd>${esc(l.light)}</dd></dl>`,
       `${n ? `<button class="wm-b" data-land="${ACTS[n - 1].id}">Back</button>` : ''}<button class="wm-b go" data-area="${l.areas[0].id}">Look in</button>${ACTS[n + 1] ? `<button class="wm-b" data-land="${ACTS[n + 1].id}">Next land</button>` : ''}`);
   }
   function pick(id) {
     const a = AREAS[id]; if (!a || !seen(id)) return; if (landOf[id] !== L) { go(landOf[id].id, id); return; } sel = id; mark(); was = 0;
     const why = opt.here === id ? '' : opt.shut?.(id), ways = L.areas.filter((x) => x.from === id && !x.main && seen(x.id)), i = ROAD.indexOf(id), prev = ROAD[i - 1], next = ROAD[i + 1], S = SIZES[a.size], link = (x) => `<button data-area="${x.id}">${esc(x.name)}</button>`;
-    show(`<h2>${esc(a.name)}</h2><p class="kind">${KINDS[a.kind].name}${a.main ? ' on the Long Road' : ''}, level ${a.level}</p><dl>${a.boss ? `<dt>Guardian</dt><dd class="lord">${esc(a.boss)}${a.random ? ', or a rival' : ''}</dd>` : ''}${a.foes.length ? `<dt>Foes</dt><dd>${esc(a.foes.join(', '))}</dd>` : ''}${a.kind !== 'town' ? `<dt>Size</dt><dd>${S.rooms[0]} to ${S.rooms[1]} rooms<span>, never the same twice</span></dd>` : ''}</dl><p>${esc(a.about)}</p>${ways.length ? `<p class="sides"><b>Side ways:</b> ${ways.map(link).join(' ')}</p>` : ''}`,
+    show(`<h2>${esc(a.name)}</h2><p class="kind">${KINDS[a.kind].name}${a.main ? ' on the Long Road' : ''}, level ${a.level}</p><dl>${a.boss ? `<dt>Guardian</dt><dd class="ruler">${esc(a.boss)}${a.random ? ', or a rival' : ''}</dd>` : ''}${a.foes.length ? `<dt>Foes</dt><dd>${esc(a.foes.join(', '))}</dd>` : ''}${a.kind !== 'town' ? `<dt>Size</dt><dd>${S.rooms[0]} to ${S.rooms[1]} rooms<span>, never the same twice</span></dd>` : ''}</dl><p>${esc(a.about)}</p>${ways.length ? `<p class="sides"><b>Side ways:</b> ${ways.map(link).join(' ')}</p>` : ''}`,
       opt.onTravel ? (opt.here === id ? '<p class="at"><i class="me"></i>You are here.</p>' : why ? `<p class="at">${I.none}${esc(why)}</p>` : `<button class="wm-b go" data-go="${id}">Travel here</button>`) : a.main ? `${prev ? `<button class="wm-b" data-area="${prev}">Back</button>` : ''}${next && seen(next) ? `<button class="wm-b go" data-area="${next}">Next place</button>` : ''}` : `<button class="wm-b go" data-area="${a.from}">Back to ${esc(AREAS[a.from]?.name || 'the road')}</button>`);
     { const me = $('.wm-foot .me'); if (me) opt.face?.(me); }
     // the place where one stands stays in the picture as long as it is not too far off
@@ -108,6 +109,6 @@ export function openWorldMap(host, opt = {}) {
   const ro = new ResizeObserver(() => { was = 0; if (sheet.firstChild) place(); weather.size(); }); ro.observe(el);
   document.fonts?.ready.then(() => { if (dead) return; for (const p of pins) { const b = p.el.querySelector('b'); p.w = b.offsetWidth; p.h = b.offsetHeight; p.t = b.offsetTop; } was = 0; place(); });
   go(opt.land || (opt.area && landOf[opt.area]?.id) || null, opt.area);
-  return { el, go, pick, find: finder, view: V, close(stay) { dead = true; cancelAnimationFrame(anim); ro.disconnect(); weather.stop(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', keys); if (!stay) el.remove(); } };
+  return { el, go, pick, find: finder, view: V, pan(x, y) { cancelAnimationFrame(anim); V.x -= x; V.y -= y; place(); }, near(k) { cancelAnimationFrame(anim); zoomAt(el.clientWidth / 2, el.clientHeight / 2, k); }, close(stay) { dead = true; cancelAnimationFrame(anim); ro.disconnect(); weather.stop(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', keys); if (!stay) el.remove(); } };
 }
 export const MAP_FACTS = { ...TOTALS, legacy: LEGACY_COUNT };

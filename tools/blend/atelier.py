@@ -157,13 +157,17 @@ class Thing:
         for q in np.linspace(.03, .97, n): x = L[-1] * q; i = min(len(P) - 2, int(np.searchsorted(L, x, 'right')) - 1); p = P[i] + (P[i + 1] - P[i]) * ((x - L[i]) / (L[i + 1] - L[i] + 1e-9)); c, nn = on(p); t = unit(P[i + 1] - P[i]); v = unit(np.cross(nn, t)) + t * s.g.normal(0, slant); a, b = c - v * l * .5, c + v * l * .5; s.add(tube([a - nn * w, a * .75 + b * .25 + nn * w * 1.6, a * .25 + b * .75 + nn * w * 1.6, b - nn * w], w, 4, cap=False), stuff, bone=bone)
     def loose(s, near=.006):
         """What touches nothing: every piece must come within a finger's breadth of another one."""
-        from mathutils.kdtree import KDTree; out = []; L = [(i, p['V'], np.asarray(p['F'])) for i, p in enumerate(s.P) if len(p['F'])]; pts = []
-        for i, V, F in L: m = np.concatenate([V, V[F].mean(1), (V[F[:, 0]] + V[F[:, 1]]) / 2, (V[F[:, 1]] + V[F[:, 2]]) / 2]); pts.append((i, m))
-        n = sum(len(m) for _, m in pts); T = KDTree(n); own = []; [own.append(i) or T.insert(Vector(q), len(own) - 1) for i, m in pts for q in m]; T.balance()
-        for i, m in pts:
-            q = m if len(m) < 60 else m[:: max(1, len(m) // 60)]; best = min((min((d for _, j, d in T.find_n(Vector(x), 12) if own[j] != i), default=9.) for x in q), default=9.)
-            if best > 8.: best = min((min((d for _, j, d in T.find_n(Vector(x), 400) if own[j] != i), default=9.) for x in q[::max(1, len(q) // 20)]), default=9.)          # a thing of many points close together is not alone because its next twelve are its own
-            if best > near + .02: out.append((i, s.P[i]['stuff'], s.P[i]['bone'], f'{best * 100:.0f} cm from anything, at', np.round(m.mean(0), 2).tolist()))
+        from mathutils.bvhtree import BVHTree; out = []; L = [(i, np.asarray(p['V'], float), np.asarray(p['F'])) for i, p in enumerate(s.P) if len(p['F'])]; B = np.array([[V.min(0), V.max(0)] for _, V, _ in L]); T = {}; far = near + .02
+        def tree(k): T.setdefault(k, None); T[k] = T[k] or BVHTree.FromPolygons(L[k][1].tolist(), [[int(x) for x in f] for f in L[k][2]]); return T[k]
+        for k, (i, V, F) in enumerate(L):
+            if B[k, 0, 1] < .03: continue                                                                                            # it lies on the ground
+            m = np.concatenate([V, V[F].mean(1)]); m = m[:: max(1, len(m) // 90)]; C = [c for c in np.nonzero(((B[:, 0] < B[k, 1] + far) & (B[:, 1] > B[k, 0] - far)).all(1))[0] if c != k]; best = 9.
+            for c in sorted(C, key=lambda c: -len(L[c][2])):
+                for a_, b_ in ((tree(c), m), (tree(k), L[c][1][:: max(1, len(L[c][1]) // 90)])):
+                    for q in b_: h = a_.find_nearest(Vector(q), .5); best = min(best, h[3] if h[0] is not None else 9.)
+                    if best <= far: break
+                if best <= far: break
+            if best > far: out.append((i, s.P[i]['stuff'], s.P[i]['bone'], f'{best * 100:.0f} cm from anything, at' if best < 9 else 'touches nothing, at', np.round(m.mean(0), 2).tolist()))
         return out
     def save(s, where):
         d = {'n': len(s.P), 'spots': np.array(s.spots, float).reshape(-1, 12), 'recipe': repr({**s.r, **({'points': {k: (b, tuple(float(x) for x in p)) for k, (b, p) in s.r['points'].items()}} if 'points' in s.r else {})}), 'stuff': np.array([p['stuff'] for p in s.P]), 'bone': np.array([p['bone'] or '' for p in s.P])}

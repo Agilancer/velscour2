@@ -56,13 +56,13 @@ def mill_eel():
 
 @make
 def mill_loaf():
-    """The Sunday batch: four from the lower village, risen together, put in together. Somebody has already had a slice. It was still early when somebody else opened the oven door to look."""
+    """The Sunday batch: four old carters who had brought the corn, risen together, put in together. Somebody has already had a slice. It was still early when somebody else opened the oven door to look."""
     T = Thing('mill_loaf', 112, body=1, sat=.86, light=1.0, blood=.45, height=1.50, S=1024, out=1024, two=0, land=('flour', .11)); g = T.g
     T.at, T.kin, T.tips = at, kin, tips = four([(.66, -.42), (.68, -.20), (.70, .04), (.70, .28), (.80, .48), (.86, .60), (.90, .72)], (.86, .96), [(.20, .70, .34), (.50, .70, .48), (.86, .58, .60), (.93, .16, .76), (.95, .060, .82), (.98, .02, .98)], [(.44, .64, -.40), (.80, .52, -.54), (.90, .15, -.70), (.93, .055, -.70), (.98, .02, -.56)], [(0, .56, -.66), (0, .52, -.80), (0, .50, -.90)], ((0, .72, .74), (0, .62, .92))); T.rig = 'quad'
     # what was in the tin, and what came over the edge of it; every one of them has risen into a bun of his own
     C = Clay(.0085); C.egg((0, .60, .0), (.55, .28, .66), None, .05); C.egg((0, .68, .01), (.57, .20, .69), None, .05); C.egg((0, .80, .02), (.62, .22, .74), None, .035)
     look = lambda yaw, pitch, roll=0: turn((pitch, yaw, roll)).T; heads = [((0, .93, .50), look(4, 16, 8), 2.30, .9), ((.42, .95, .02), look(66, 4, -16), 2.0, .55), ((-.41, .96, .08), look(-62, 0, 14), 2.05, 1.2)]; P = []
-    for c, R, k, m in heads: c = np.array(c); f = R[2]; C.egg(c - f * .16, (.34, .29, .34), None, .05); P.append((face(C, c + f * .085, k, R, mouth=m, gaunt=.8, ears=(0, 0), nose=.8, brow=1.2), k, m, R))
+    for c, R, k, m in heads: c = np.array(c); f = R[2]; C.egg(c - f * .16, (.34, .29, .34), None, .05); P.append((face(C, c + f * .085, k, R, mouth=m, gaunt=1.5, ears=(0, 0), nose=1.45, brow=2.0), k, m, R))
     C.egg((.06, 1.00, -.34), (.38, .26, .34), None, .05); C.egg((0, 1.06, .10), (.30, .20, .30), None, .06)
     for a, b in (((.02, 1.24, .30), (-.02, 1.27, -.26)), ((.30, 1.15, -.26), (-.24, 1.20, -.18))): C.path([a, (np.array(a) + b) / 2 + [0, .03, 0], b], [.018, .034, .018], .02, -1)                          # where he scored it
     C.egg((0, .8, -3.52), (3, 3, 3), None, .006, -1)
@@ -72,6 +72,16 @@ def mill_loaf():
         teeth(T, p, k, m, 'hips>chest', 7, gone_=.15); o = m * .034
         for s in (-1, 1): e = p(s * .030, -.003, .070); T.spot(e, .040, (.34, .14, .09), .55, .5); T.add(lump((.0128 * k,) * 3, g, p(s * .030, -.003, .0665), .02, 2), 'eelpale', bone='hips>chest'); T.add(lump((.0055 * k, .0055 * k, .003 * k), g, p(s * .029, -.004, .0795), .02, 1), 'pit', bone='hips>chest')
         T.spot(p(0, -.062 - o * .5, .080), .060, (.12, .014, .012), 1., .3); T.spot(p(0, -.10 - o, .09), .06, (.22, .03, .02), .8, .3, p(.01, -.20, .06)); T.spot(p(0, .085, .05), .12, (.22, .10, .045), .7, .5); T.spot(p(0, -.03, .11), .04, (.36, .18, .08), .6, .5)
+    # grown men, all three, with beards like the bread they were made into: plaited, brushed with egg and burnt at the ends
+    for j, (p, k, m, R) in enumerate(P):
+        o = m * .034; q = k / 2.1
+        for s in (-1, 1):
+            T.add(tube(spline([p(s * .008, .034, .092), p(s * .032, .046, .086), p(s * .056, .034, .066)], 4), np.interp(np.linspace(0, 1, 9), [0, .5, 1], [.014, .021, .010]) * q, 7, flat=.7), 'breadcrust', bone='hips>chest')
+            if j != 2: T.add(tube(spline([p(0, -.040, .100), p(s * .030, -.046, .096), p(s * .056, -.074, .080), p(s * .068, -.112 - .02 * j, .070)], 3), np.linspace(.024, .008, 10) * q, 7, flat=.75), 'breadcrust', bone='hips>chest')
+        if j != 1:
+            for w in range(3): T.add(tube([p(.021 * math.sin(e * 5.2 + w * TAU / 3), -.100 - o - .15 * e, .088 + .010 * math.cos(e * 5.2 + w * TAU / 3) + .012 * e) for e in np.linspace(0, 1, 15)], np.linspace(.030, .013, 15) * q, 7), 'breadcrust', bone='hips>chest')
+            T.spot(p(0, -.24 - o, .095), .07, (.050, .030, .018), .8, .5)
+        for y in (.066, .082, .097): T.spot(p(-.040, y, .070), .012, (.16, .070, .030), .85, .4, p(.040, y + .003, .070))
     # the cut end: crumb, and what the crumb is made round
     Z = lambda x, y, up=0.: V3(x, y, -.52 - up - .5 * (x * x + (y - .8) ** 2) / 3)
     for x, y, r in ((-.17, .86, .15), (.18, .80, .13), (.02, .62, .10)): T.spot(Z(x, y), r * 1.15, (.22, .022, .018), .95, .30); m, f_ = meld([lump((r * .8, r * .7, .05), g, Z(x, y, -.02), .25, 2), lump((r * .4, r * .5, .05), g, Z(x + r * .5, y - r * .4, -.02), .3, 2)], .014, 2, 260, lambda V, N: .010 * nz(V, 26, 7)); T.add(m, 'raw', bone='hips', fine=f_); T.add(tube([Z(x - .02, y + .01, -.06), Z(x - .02, y + .01, .045)], [.034, .031], 9), 'bone', bone='hips'); T.spot(Z(x - .02, y + .01, .05), .017, (.12, .02, .015), 1., .4)

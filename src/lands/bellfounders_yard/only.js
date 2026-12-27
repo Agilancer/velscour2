@@ -10,7 +10,7 @@ export class Yard {
   update(dt) { this.dead(); const G = this.G; if (G.over) return; if (G.boss) this.keeper(dt); if (G.hero.dead) return; this.tolls(dt); this.mine(dt); }
   /** What the ring of a bell does. mine: the hero has struck it himself, and he had his mouth open and his hands over his ears. */
   ring(b, mine = false) {
-    const G = this.G, h = G.hero, r = REACH; b.till = G.t + (mine ? 13 : 6); const pitch = .62 * 2 ** ((this.n % 12) / 12); tolled(G, b.x, b.z, 1, pitch); G.stage.post.wave(b.x, 1.6, b.z, .55, .5, .8);
+    const G = this.G, h = G.hero, r = REACH; b.till = G.t + (mine ? 13 : 6); const pitch = .62 * 2 ** ((this.n % 12) / 12); tolled(G, b.x, b.z, 1, pitch);
     wave(G, b.x, b.z, r, .36, 1.3, null, (u) => { const X = u.x - b.x, Z = u.z - b.z; if (u === h) { if (mine) return; G.hurt(h, { c: null, el: 'phys', d: [h.hpMax * .05, h.hpMax * .07], crit: 0, m: {} }, X, Z); G.afflict(h, 'slow', 45, 1.3); return; } if (u.soul) return; const boss = u.F.boss; if (!boss) { u.stun = Math.max(u.stun || 0, 1.5); u.wake?.(); } G.hurt(u, { c: h, el: 'phys', d: boss ? [h.hpMax * .10, h.hpMax * .14] : [u.hpMax * .16, u.hpMax * .22], crit: 0, m: {}, knock: boss ? 0 : 2, quiet: true, proc: true }, X, Z); }, mine ? [1.5, 1.15, .45] : undefined);
   }
   /** The yard's own count. */

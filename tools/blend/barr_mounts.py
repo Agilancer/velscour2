@@ -3,6 +3,7 @@
     blender -b --factory-startup -P tools/blend/run.py -- barr_mounts <where> [gun_crew sewn_lancer]"""
 from barr_wear import *
 from folk import four
+from wear import belted
 from mathutils import Vector
 BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f
@@ -13,6 +14,17 @@ def person(**j):
     for b in list(at):
         if b[-1] == 'L' and b[:-1] + 'R' not in at: at[b[:-1] + 'R'] = at[b] * [-1, 1, 1]
     return at
+def apart(T, *held):
+    """What is only held has a bone of its own and will leave the hand; so no hand and no sleeve may hang on it, or they are drawn out into a long splinter when it goes. The rule is the one of bake.py for '*', without those bones."""
+    bn = list(T.at); s = T.r['scale']; kid = {b: next((c for c in bn if T.kin.get(c) == b), None) for b in bn}
+    for p in T.P:
+        if p['bone'] not in (None, '', '*') or p['W'] is not None and np.shape(p['W'])[1] == len(bn): continue          # weights for a common body's 19 bones are not read for one with bones of its own
+        V = p['V']; D = np.full((len(V), len(bn)), 1e3)
+        for i, b in enumerate(bn):
+            if b in held: continue
+            a = np.asarray(T.at[b], float); e = np.asarray(T.tips.get(b, T.at[kid[b]] if kid[b] else a + [0, .01, 0]), float); d = e - a; t = np.clip((V - a) @ d / max(d @ d, 1e-9), 0, 1); D[:, i] = np.linalg.norm(V - a - t[:, None] * d, axis=1)
+        w = 1 / (D / s + .012) ** 5; w[w < w.max(1, keepdims=True) * .06] = 0; p['W'] = w / w.sum(1, keepdims=True)
+    return T
 def ahead(p, n=16): V, F, U = lathe(p, n); return V @ turn((90, 0, 0)).T, F, U          # turned on a lathe, lying along z
 def cartwheel(T, c, r, bone, n=10, broken=(), w=.05, stuff='barr_deal'):
     """A gun's wheel, standing in the plane of the road: hub with a brass box, spokes, felloes, an iron tyre."""
@@ -27,7 +39,7 @@ def cartwheel(T, c, r, bone, n=10, broken=(), w=.05, stuff='barr_deal'):
 @make
 def gun_crew():
     """The order was that the gun is not to be left. Three men obeyed it. It has been looking for the enemy since then, on what it has left of them to go on."""
-    T = Thing('gun_crew', 231, body=1, sat=.86, light=1.02, blood=.22, height=1.62, scale=.95, S=1024, out=1024, land=('hoar', .15)); g = T.g
+    T = Thing('gun_crew', 231, body=1, sat=.86, light=1.02, blood=.22, height=1.62, scale=.95, S=1024, out=1024, land=('hoar', .09)); g = T.g
     # the one in front lies on his face under the barrel: his arms are its forelegs, and where his head was the muzzle comes out of his collar
     A = person(hips=(0, .74, -.14), spine=(0, .76, .02), chest=(0, .79, .22), neck=(0, .84, .44), head=(0, .88, .56), clavL=(.07, .82, .40), armL=(.215, .80, .38), foreL=(.47, .60, .32), handL=(.43, .15, .56))
     # the one on the right was put where the wheel broke off; the last one rides the breech and still serves it
@@ -39,20 +51,24 @@ def gun_crew():
         for n, P, p, L in (('a', A, 'chest', ('arm', 'fore', 'hand')), ('d', C, 'hips', ('thigh', 'shin', 'foot'))): at.update({n + str(i + 1) + q: P[b + q] for i, b in enumerate(L)}); kin.update({n + '1' + q: p, n + '2' + q: n + '1' + q, n + '3' + q: n + '2' + q}); tips[n + '3' + q] = P[L[2] + q] * [1.04, 0, 1] + [0, .05, .14]
         at.update({'arm' + q: C['arm' + q], 'fore' + q: C['fore' + q], 'hand' + q: C['hand' + q]}); kin.update({'arm' + q: 'back2', 'fore' + q: 'arm' + q, 'hand' + q: 'fore' + q}); tips['hand' + q] = C['hand' + q] + unit(C['hand' + q] - C['fore' + q]) * .10
         n = 'b' if q == 'R' else 'c'; at.update({n + '1': B['thigh' + q], n + '2': B['shin' + q], n + '3': B['foot' + q]}); kin.update({n + '1': 'b0', n + '2': n + '1', n + '3': n + '2'}); tips[n + '3'] = B['foot' + q] * [1.04, 0, 1] + [-.03, .05, .14]
+    c, d_ = C['handR'] + unit(C['handR'] - C['foreR']) * .062 + [0, -.022, 0], unit(V3(.18, .30, .94)); at['match'] = c; kin['match'] = 'handR'; tips['match'] = c + d_ * .50          # a bone of its own: when he is dead it is no longer in his hand
     # ---- who is in it
     n0 = len(T.P); q = man(T, A, wide=1.02, deep=.95, gaunt=.7, bulk=1.02, k=1., tris=1900, stuff=SKIN, head=None, hands=dict(curl=.95, splay=.05), feet=None, legs='', claws=.002, seed=3); bare(T, lambda V: (np.abs(V[:, 0]) > .33) & (V[:, 1] < .32), n0)
-    jA = garb(T, A, 'barr_blue', trunk=(.036, .030, .034), arms=(.074, .060, .050), wide=1.02, folds=.009, tris=1050, seed=5, rest=(.94, 1.)); cuffs(T, dict(fore=0, **{b + s: A[b + s] for s in 'LR' for b in ('fore', 'hand')}), .053, .085); [T.P[i].__setitem__('bone', 'a2' + s) for i in range(n0, len(T.P)) for s in 'LR' if T.P[i]['bone'] == 'fore' + s]
+    jA = garb(T, A, 'barr_blue', trunk=(.028, .020, .026), arms=(.060, .051, .046), wide=1.02, folds=.009, tris=1050, seed=5, rest=(.94, 1.)); cuffs(T, dict(fore=0, **{b + s: A[b + s] for s in 'LR' for b in ('fore', 'hand')}), .053, .085); [T.P[i].__setitem__('bone', 'a2' + s) for i in range(n0, len(T.P)) for s in 'LR' if T.P[i]['bone'] == 'fore' + s]
     n1 = len(T.P); q = man(T, B, wide=.95, deep=.95, gaunt=.85, k=.98, tris=2700, stuff=SKIN, head=dict(mouth=.85, nose=.6, eyes=.7, gaunt=1.0, ears=(1, 0), R=turn((-18, -34, 24)).T, up=.05, ahead=.03), hands=dict(L=dict(curl=.75, splay=.06), R=dict(curl=.45, splay=.12)), feet=None, claws=.003, seed=7); p, hk, m = q.head; bare(T, lambda V: ((V[:, 2] > .30) & (V[:, 1] > .70)) | ((V[:, 1] > .99)) | (V[:, 0] < -.70) & (V[:, 1] < .60) & (V[:, 2] > .08), n1); teeth(T, p, hk, m, n=5, gone_=.2, bone='bh')
     garb(T, B, 'barr_linen', trunk=(.026, .022, .024), arms=(.066, .054, .050), wide=.95, folds=.010, tris=850, seed=9, rest=(.72, 1.)); lB = garb(T, B, 'barr_drill', trunk=(-.09, -.05, .022), legs=(.090, .066, .056), wide=.95, folds=.010, tris=950, seed=10, rest=(1., .80)); [shoe(T, B, s, stuff='boots', tall=.20, r=.056, tris=270, heel=.016, seed=3, out_=.5) for s in 'LR']
-    n2 = len(T.P); q = man(T, C, wide=1.06, deep=1.02, gaunt=.8, bulk=1.05, k=.98, tris=2500, stuff=SKIN, head=dict(mouth=.55, nose=0., eyes=.8, gaunt=1.0, ears=(0, 1), brow=1.25, jaw=1.1, R=turn((14, -10, -4)).T), hands=dict(L=dict(curl=.55, splay=.10), R=dict(curl=1.0, splay=.03)), feet=None, claws=.003, seed=8); p, hk, m = q.head; bare(T, lambda V: (V[:, 1] > C['neck'][1] - .01) & (np.abs(V[:, 0]) < .13) | (np.linalg.norm(V - C['handL'], axis=1) < .16) | (np.linalg.norm(V - C['handR'], axis=1) < .16), n2); teeth(T, p, hk, m, n=6, gone_=.25)
-    jC = jacket(T, C, trunk=(.036, .030, .034), arms=(.076, .062, .054), wide=1.06, folds=.009, tris=1200, seed=12, rest=(.95, 1.)); collar(T, C, k=C['neck'][1] / 1.56); lC = garb(T, C, 'barr_drill', trunk=(-.09, -.04, .024), legs=(.098, .072, .058), wide=1.02, folds=.010, tris=950, seed=13, rest=(1., .74)); cuffs(T, C, .055, .08); [shoe(T, C, s, stuff='boots', tall=.30, r=.066, tris=330, heel=.016, seed=5, out_=.35) for s in 'LR']
-    ks = C['neck'][1] / 1.56; [band(T, *jC, [V3(.13 * w, 1.375, -.62), V3(.05, 1.22, z), V3(-.10, 1.02, z), V3(-.17, .93, -.64)], .046, .005, 'barr_belt', k=3) for z, w in ((-.40, 1), (-1.0, 1))]; T.girdle([jC], (C['hips'] + C['spine']) / 2, (0, 1, 0), 1.03, .018, .1, stuff='barr_belt', flat=.3, n=16); shako(T, p, hk, no='3', plume=0, tilt=(8, 0, -9), h=.155, broken=(-1.2, .45), cords=False)
+    n2 = len(T.P); q = man(T, C, wide=1.06, deep=1.02, gaunt=.8, bulk=1.05, k=.98, tris=2500, stuff=SKIN, head=dict(mouth=.55, nose=0., eyes=.8, gaunt=1.0, ears=(0, 1), brow=1.25, jaw=1.1, R=turn((14, -10, -4)).T), hands=dict(L=dict(curl=.55, splay=.10), R=dict(curl=1.0, splay=.03)), feet=None, claws=.003, seed=8); p, hk, m = q.head; bare(T, lambda V: (V[:, 1] > C['neck'][1] + .030) & (np.abs(V[:, 0]) < .076) | (np.linalg.norm(V - C['handL'], axis=1) < .16) | (np.linalg.norm(V - C['handR'], axis=1) < .16), n2); teeth(T, p, hk, m, n=6, gone_=.25)
+    seat = lambda K, q: [(K.egg(q(s * .078, .925, -.052), (.088, .092, .092), None, .045, 1, 'hips'), K.cap(q(s * .05, .94, .01), C['thigh' + n] * .45 + C['shin' + n] * .55, .108, .084, .045, 1, 'thigh' + n)) for s, n in ((1, 'L'), (-1, 'R'))]          # what he sits with: hips as wide as a man's, and the thighs come out of them
+    lC = garb(T, C, 'barr_drill', trunk=(-.09, -.02, .026), legs=(.092, .068, .056), wide=1.02, folds=.010, tris=1150, seed=13, rest=(1., .74), extra=seat); pL = T.P[-1]; jC = jacket(T, C, trunk=(.024, .008, -.014), arms=(.060, .050, .047), wide=1.0, folds=.009, tris=1200, seed=12, rest=(.95, 1.)); pJ = T.P[-1]; collar(T, C, k=C['neck'][1] / 1.56); belted(T, [pL, pJ], (C['hips'] + C['spine']) / 2 + [0, .005, 0], (0, 1, 0), w=.017, turns=1.25, tight=.05, high=.05, tail=0, stuff='barr_belt'); T.P[-1]['bone'] = 'back'
+    n3 = len(T.P); tails(T, C, [pL['full'], pJ['full']], seed=4, long=.46, gap=(.44, .56), flare=1.75, torn=.4, tris=560, turned=.075, nu=22, nv=8, split=.10, off=.040, frames=5); tl = range(n3, len(T.P)); cuffs(T, C, .055, .08); [shoe(T, C, s, stuff='boots', tall=.30, r=.066, tris=330, heel=.016, seed=5, out_=.35) for s in 'LR']
+    ks = C['neck'][1] / 1.56; [band(T, pJ['V'], jC[1], [V3(.13 * w, 1.375, -.62), V3(.05, 1.22, z), V3(-.10, 1.02, z), V3(-.17, .93, -.64)], .046, .005, 'barr_belt', k=3) for z, w in ((-.40, 1), (-1.0, 1))]; shako(T, p, hk, no='3', plume=0, tilt=(8, 0, -9), h=.155, broken=(-1.2, .45), cords=False)
     name = {'thigh': 'd1', 'shin': 'd2', 'foot': 'd3'}
     for i in range(n1, len(T.P)):                                          # the parts that were hung on a man's own bones are hung on these
         b = T.P[i]['bone'] or ''
         if b[:-1] in name: s = b[-1]; T.P[i]['bone'] = name[b[:-1]] + s if i >= n2 else ('b' if s == 'R' else 'c') + name[b[:-1]][1]
         elif i < n2 and b == 'head': T.P[i]['bone'] = 'bh'
         elif b in ('chest', 'spine') and i >= n2: T.P[i]['bone'] = 'back2'
+    for i in tl: T.P[i]['bone'] = 'back'
     # ---- the gun: brass, with rings, a number, and green where the hands have been
     y, z0 = .985, -.60; T.add(ahead([(.001, z0 - .115), (.030, z0 - .108), (.038, z0 - .080), (.030, z0 - .050), (.030, z0 - .035), (.095, z0 - .020), (.142, z0), (.142, z0 + .045), (.128, z0 + .055), (.126, z0 + .42), (.138, z0 + .43), (.138, z0 + .465), (.118, z0 + .475), (.112, z0 + .86), (.122, z0 + .87), (.122, z0 + .90), (.102, z0 + .91), (.088, z0 + 1.50), (.098, z0 + 1.51), (.098, z0 + 1.535), (.088, z0 + 1.545), (.100, z0 + 1.63), (.122, z0 + 1.70), (.122, z0 + 1.725), (.062, z0 + 1.73), (.058, z0 + 1.725)], 14), 'barr_mt_brass', at=(0, y, 0), bone='gun'); b_ = ahead([(.061, z0 + 1.727), (.056, z0 + 1.50), (.001, z0 + 1.49)], 14); T.add(b_, 'pit', at=(0, y, 0), bone='gun')
     for s in (-1, 1): T.add(tube([(s * .10, y - .02, .06), (s * .235, y - .02, .06)], .040, 9), 'barr_mt_brass', bone='gun')          # trunnions
@@ -82,9 +98,9 @@ def gun_crew():
     for i in range(11): x = (i - 5) * .27; q = J + V3(math.sin(x) * .098, -.040 - .022 * math.cos(x), .055 + math.cos(x) * .098); l = g.uniform(.030, .052) * (0 if i in (3, 8) else 1); l and T.add(tube([q, q + [0, l * .6, .003], q + [0, l, .010]], [.012, .010, .003], 5, flat=.7), 'tooth', bone='jaw')
     m, f = meld([lump((.085, .020, .10), g, J + (0, -.045, .03), .2, 2), lump((.055, .018, .06), g, J + (.01, -.040, .11), .2, 2)], .012, 1, 160, lambda V, N: .008 * nz(V, 30, 6)); T.add(m, 'gut', bone='jaw', fine=f); [T.add(tube(spline([J + (s * .112, .02, -.05), J + (s * .118, .07, -.14), (s * .108, .96, .74)], 3), [.018, .017, .016, .015, .014, .014, .013], 6, flat=.5), 'barr_mt_flayed', bone='gun>jaw') for s in (-1, 1)]
     # the slow match: the only warm thing on it
-    c, d_ = C['handR'] + unit(C['handR'] - C['foreR']) * .062 + [0, -.022, 0], unit(V3(.18, .30, .94)); T.pole(c - d_ * .34, c + d_ * .46, .014, .012, 'barr_deal', 'handR', bow=.004); T.coil(c + d_ * .40, d_, .017, 4, .010, bone='handR', n=6); e = c + d_ * .47; T.add(tube([c + d_ * .42, e + [0, .03, 0], e + d_ * .03 + [0, .015, 0]], [.011, .010, .009], 6), 'rope', bone='handR'); T.add(lump((.017, .017, .017), g, e + d_ * .035 + [0, .012, 0], .15, 1), 'ember', bone='handR')
+    c = at['match']; T.pole(c - d_ * .34, c + d_ * .46, .014, .012, 'barr_deal', 'match', bow=.004); T.coil(c + d_ * .40, d_, .017, 4, .010, bone='match', n=6); e = c + d_ * .47; T.add(tube([c + d_ * .42, e + [0, .03, 0], e + d_ * .03 + [0, .015, 0]], [.011, .010, .009], 6), 'rope', bone='match'); T.add(lump((.017, .017, .017), g, e + d_ * .035 + [0, .012, 0], .15, 1), 'ember', bone='match')
     bleed(T, (0, .80, .46), (0, -1, 0), .06, .20, 4); bleed(T, (-.40, .72, .36), (0, -1, -.2), .05, .16, 4); [bleed(T, C['hand' + s], (0, -1, .2), .04, .10, 3) for s in 'LR']; bleed(T, (0, 1.36, -.50), (0, -1, .1), .045, .22, 4); T.r['glow'] = ((1., .42, .10), .55, 1.1)
-    T.r['points'] = {'head': ('head', tuple(C['head'] + [0, .06, .02])), 'chest': ('chest', (0, .80, .22)), 'mouth': ('gun', (0, .985, 1.16)), 'handR': ('handR', tuple(e)), 'back': ('back2', (0, 1.15, -.80))}; return T
+    T.r['points'] = {'head': ('head', tuple(C['head'] + [0, .06, .02])), 'chest': ('chest', (0, .80, .22)), 'mouth': ('gun', (0, .985, 1.16)), 'handR': ('match', tuple(e)), 'back': ('back2', (0, 1.15, -.80))}; return apart(T, 'match')
 
 
 @make
@@ -178,11 +194,11 @@ def sewn_lancer():
     # ---- the shabraque, faded, with his number on the corner
     nu, nv = 10, 7; S_ = []
     for j_ in range(nv + 1):
-        for i in range(nu + 1): x = (i / nu - .5) * 2; z = -.20 - .60 * j_ / nv - .14 * abs(x) ** 2 * (j_ / nv); a = abs(x); drop = a * (.46 + .10 * j_ / nv + .03 * math.sin(j_ * 2.1 + i)); s = math.copysign(1, x) if x else 0; y_ = 1.62 - max(0, drop - .13) * .96; xx = s * min(drop, .20 + .05 * a) if a else 0; p, n = ask(V3(xx, y_, z)); S_.append(p + n * (.016 + .010 * a) + (V3(s * .05, -.03, 0) * max(0, a - .72) / .28))
-    S_ = np.array(S_); F_ = grid(None, nu, nv); c = np.cross(S_[F_[0, 1]] - S_[F_[0, 0]], S_[F_[0, 2]] - S_[F_[0, 0]]); mm = S_[F_].mean(1); F_ = F_ if sum(np.einsum('ij,ij->i', np.cross(S_[F_[:, 1]] - S_[F_[:, 0]], S_[F_[:, 2]] - S_[F_[:, 0]]), mm - [0, 1.2, -.45])) > 0 else F_[:, ::-1]; keep = nz(mm, 10, 8) * .5 + np.abs(mm[:, 0]) * 1.1 + (-.5 - mm[:, 2]) * .5 < .52; F_ = F_[keep]; T.add(backed(S_, F_), 'barr_blue', bone='*')
-    for i in (1, nu - 1): P = np.array([S_[j_ * (nu + 1) + i] for j_ in range(1, nv)]); o = np.array([ask(p)[1] for p in P]) * .006; T.add(tube(P + o, .016, 4, flat=.35), 'barr_drill', bone='*')
-    P = np.array([S_[(nv - 1) * (nu + 1) + i] for i in range(1, nu)]); T.add(tube(P + np.array([ask(p)[1] for p in P]) * .006, .016, 4, flat=.35), 'barr_drill', bone='*')
-    for s in (-1, 1): p, n = ask(V3(s * .22, 1.36, -.60)); p = p + n * .034; number(T, '3', p, .13, (.50, .50, .46), .012, V3(0, 0, -s), unit(V3(0, 1, 0) - n * n[1]))
+        for i in range(nu + 1): x = (i / nu - .5) * 2; z = -.20 - .60 * j_ / nv - .14 * abs(x) ** 2 * (j_ / nv); a = abs(x); drop = a * (.56 + .13 * j_ / nv + .03 * math.sin(j_ * 2.1 + i)); s = math.copysign(1, x) if x else 0; y_ = 1.62 - max(0, drop - .13) * .96; xx = s * min(drop, .20 + .05 * a) if a else 0; p, n = ask(V3(xx, y_, z)); S_.append(p + n * (.016 + .010 * a) + (V3(s * .05, -.03, 0) * max(0, a - .72) / .28))
+    S_ = np.array(S_); F_ = grid(None, nu, nv); c = np.cross(S_[F_[0, 1]] - S_[F_[0, 0]], S_[F_[0, 2]] - S_[F_[0, 0]]); mm = S_[F_].mean(1); F_ = F_ if sum(np.einsum('ij,ij->i', np.cross(S_[F_[:, 1]] - S_[F_[:, 0]], S_[F_[:, 2]] - S_[F_[:, 0]]), mm - [0, 1.2, -.45])) > 0 else F_[:, ::-1]; keep = nz(mm, 10, 8) * .5 + np.abs(mm[:, 0]) * 1.1 + (-.5 - mm[:, 2]) * .5 < .52; F_ = F_[keep]; T.add(backed(S_, F_), 'barr_mt_blue', bone='*')
+    for i in (1, nu - 1): P = np.array([S_[j_ * (nu + 1) + i] for j_ in range(1, nv)]); o = np.array([ask(p)[1] for p in P]) * .007; T.add(tube(P + o, .021, 4, flat=.35), 'barr_brass', bone='*')
+    P = np.array([S_[(nv - 1) * (nu + 1) + i] for i in range(1, nu)]); T.add(tube(P + np.array([ask(p)[1] for p in P]) * .007, .021, 4, flat=.35), 'barr_brass', bone='*')
+    for s in (-1, 1): p, n = ask(V3(s * .22, 1.36, -.60)); p = p + n * .036; number(T, '3', p, .16, (.62, .47, .20), .016, V3(0, 0, -s), unit(V3(0, 1, 0) - n * n[1]))
     # ---- the rider, as far as there is one
     n0 = len(T.P); B = {('r' + b if b[:-1] in ('arm', 'fore', 'hand') else b): x for b, x in A.items()}; M_ = man(T, A, wide=.98, deep=.98, gaunt=.95, bulk=1., k=.98, tris=1900, stuff=SKIN, head=dict(mouth=1.0, nose=.35, eyes=0, gaunt=1.1, ears=(1, 1), jaw=1.05, long=1.05, R=turn((6, 14, 7)).T), hands=dict(L=dict(curl=.85, splay=.04), R=dict(curl=.95, splay=.02)), feet=None, legs='', claws=.003, seed=21); p, hk, m = M_.head; bare(T, lambda V: (V[:, 1] > A['neck'][1] - .01) & (np.abs(V[:, 0]) < .13) | (np.linalg.norm(V - A['handL'], axis=1) < .15) | (np.linalg.norm(V - A['handR'], axis=1) < .15), n0); teeth(T, p, hk, m, n=8, gone_=.15)
     J_ = jacket(T, A, trunk=(.032, .024, .030), arms=(.074, .058, .052), wide=.98, folds=.008, tris=1200, seed=22, rest=(.94, 1.)); collar(T, A, k=A['neck'][1] / 1.56 * .72 if False else 1.); cuffs(T, A, .054, .080); boards(T, A, k=1.)
@@ -203,7 +219,7 @@ def sewn_lancer():
     # where he ends and it begins: a rim of flesh drawn up over his belt, and thread as thick as a finger
     ring = []; m_ = 16
     for i in range(m_ + 1): a = i / m_ * TAU; d = V3(math.sin(a), 0, math.cos(a)); lo, n = ask(V3(0, 1.50, -.08) + d * [.26, 0, .30]); up_ = ja(V3(0, 1.665, -.08) + d * .3); ring.append((lo + n * .002, lo * .45 + (up_[0] + up_[1] * .014) * .55 + [0, -.012, 0] + d * .010, up_[0] + up_[1] * (.012 + .004 * math.sin(i * 2.7)) + [0, .012 * math.sin(i * 1.9), 0]))
-    R_ = np.array([[r[j_] for r in ring] for j_ in range(3)]).reshape(-1, 3); f_ = grid(None, m_, 2); mm = R_[f_].mean(1); f_ = f_ if np.einsum('ij,ij->i', np.cross(R_[f_[:, 1]] - R_[f_[:, 0]], R_[f_[:, 2]] - R_[f_[:, 0]]), mm - [0, 1.45, -.08]).sum() > 0 else f_[:, ::-1]; T.add(backed(R_, f_), 'barr_mt_hide', bone='spine2>rider')
+    R_ = np.array([[r[j_] for r in ring] for j_ in range(3)]).reshape(-1, 3); f_ = grid(None, m_, 2); mm = R_[f_].mean(1); f_ = f_ if np.einsum('ij,ij->i', np.cross(R_[f_[:, 1]] - R_[f_[:, 0]], R_[f_[:, 2]] - R_[f_[:, 0]]), mm - [0, 1.45, -.08]).sum() > 0 else f_[:, ::-1]; T.add(backed(R_, f_), 'barr_mt_flayed', bone='spine2>rider')
     for i in range(m_):
         lo, md, hi = ring[i]; o = unit((lo + hi) / 2 - [0, (lo + hi)[1] / 2, -.08]); x = V3(math.cos(i / m_ * TAU), 0, -math.sin(i / m_ * TAU)) * (.018 if i % 2 else -.012); T.add(tube([hi + [0, .040, 0] - o * .012, hi + [0, .022, 0] + o * .012, md + o * .014 + x * .5, lo * .75 + md * .25 + o * .012 + x, lo * .9 + md * .1 - o * .012 + x], .0092, 4), 'barr_mt_thread', bone='spine2>rider'); T.spot(hi + [0, .035, 0], .020, (.10, .016, .014), .8, .5)
     for s in (-1, 1):
@@ -216,7 +232,7 @@ def sewn_lancer():
     o0 = fist + ld * 1.54; dn = unit(V3(0, -.34, -1)); nu, nv = 9, 4; Q = []
     for j_ in range(nv + 1):
         for i in range(nu + 1): t = i / nu; y_ = j_ / nv; cut = 1 - .34 * (1 - abs(2 * y_ - 1)); Q.append(o0 - ld * (.40 * y_) * (1 - .15 * t) + dn * (.74 * t * cut) + V3(1, 0, 0) * (.062 * math.sin(t * 7.5 + y_ * 1.3) * (t ** .6)) + [0, -.05 * t * t, 0])
-    Q = np.array(Q); f_ = grid(None, nu, nv); up_ = Q[f_].mean(1); half = ((f_ // (nu + 1)).max(1) <= nv // 2); T.add(backed(Q, f_[half]), 'barr_blue', bone='pennon'); T.add(backed(Q, f_[~half]), 'barr_drill', bone='pennon'); [T.add(tube([o0 - ld * d_ + s_ * .016, o0 - ld * d_ - s_ * .016], .008, 4), 'barr_mt_thread', bone='lance') for d_ in (.0, .20, .40)]
+    Q = np.array(Q); f_ = grid(None, nu, nv); up_ = Q[f_].mean(1); half = ((f_ // (nu + 1)).max(1) <= nv // 2); T.add(backed(Q, f_[half]), 'barr_mt_blue', bone='pennon'); T.add(backed(Q, f_[~half]), 'barr_drill', bone='pennon'); [T.add(tube([o0 - ld * d_ + s_ * .016, o0 - ld * d_ - s_ * .016], .008, 4), 'barr_mt_thread', bone='lance') for d_ in (.0, .20, .40)]
     for i in range(2, nu + 1, 2): b = Q[nv * (nu + 1) + i]; l_ = g.uniform(.05, .12); T.add(tube([b + [0, .012, 0], b - [0, l_ * .4, 0], b - [0, l_, 0]], [.011, .008, .001], 5), 'barr_ice', bone='pennon')
     bleed(T, (0, 1.70, .06), (0, -1, 0), .07, .22, 5); bleed(T, (.0, 2.14, .08), (0, -1, 0), .045, .20, 4); [bleed(T, A['hand' + q_], (0, -1, .2), .035, .08, 2) for q_ in 'LR']
-    T.r['points'] = {'head': ('rhead', tuple(A['head'] + [0, .06, .02])), 'chest': ('chest', (0, 1.32, .30)), 'mouth': ('head', (0, 1.67, 1.40)), 'tip': ('lance', tuple(tip + ld * .3)), 'handR': ('rhandR', tuple(fist))}; return T
+    T.r['points'] = {'head': ('rhead', tuple(A['head'] + [0, .06, .02])), 'chest': ('chest', (0, 1.32, .30)), 'mouth': ('head', (0, 1.67, 1.40)), 'tip': ('lance', tuple(tip + ld * .3)), 'handR': ('rhandR', tuple(fist))}; return apart(T, 'lance', 'pennon')

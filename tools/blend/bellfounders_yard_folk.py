@@ -231,7 +231,7 @@ def tongue_cutter():
 @make
 def wire_hound():
     """The dog of the yard was needed for a figure, so they built it one of wire and clay to be going on with. There is a bell in it, that they could hear where it was."""
-    from crowbeasts import four
+    from folk import four
     T = Thing('wire_hound', 107, body=1, sat=.86, light=1.06, blood=.30, height=1.10, scale=.80); g = T.g
     T.at, T.kin, T.tips = at, kin, tips = four([(.76, -.38), (.79, -.20), (.80, .0), (.79, .22), (.88, .40), (.98, .52), (1.02, .64)], (.90, 1.00), [(.07, .87, .25), (.12, .64, .38), (.13, .46, .27), (.13, .17, .35), (.13, .06, .39), (.14, .02, .51)], [(.09, .70, -.40), (.14, .47, -.26), (.15, .24, -.54), (.16, .06, -.48), (.17, .015, -.36)], [(0, .82, -.46), (0, .90, -.60), (0, 1.02, -.70), (0, 1.16, -.74), (0, 1.30, -.70)], ((0, .93, .70), (0, .84, .94))); T.rig = 'quad'; h_ = at['head']; W_ = lambda P, r, b, st='wire', n=5, k=3: T.add(tube(spline(P, k) if k > 1 else P, r, n), st, bone=b)
     # the cage: hoops, eight long wires that run from the loins to the throat, and the ends of all of them left as they were cut
@@ -295,7 +295,7 @@ def cope_bearer():
 @make
 def toll_keeper():
     """The Keeper of the Twelfth Toll. He rang the eleven, he hung them on the wheel, he took the wheel on his back. The twelfth hook is empty and he knows very well for whom."""
-    T = Thing('toll_keeper', 109, body=1, sat=.84, light=1.06, blood=.26, height=2.52, scale=1.18); g = T.g; at = T.at = joints(2.30, 1.20, 1.14, 1.04, .46, .10, ahead=.06); at['head'] = at['head'] + [0, -.02, .02]; Ch, H, N_ = at['chest'], at['hips'], at['neck']; hub = Ch + V3(0, .30, -.40); T.r['more'] = {'wheel': ('chest', [float(x) for x in hub])}
+    T = Thing('toll_keeper', 109, body=1, sat=.84, light=1.06, blood=.26, height=2.52, scale=1.18); g = T.g; at = T.at = joints(2.30, 1.20, 1.14, 1.04, .46, .10, ahead=.06); at['head'] = at['head'] + [0, -.02, .02]; Ch, H, N_ = at['chest'], at['hips'], at['neck']; hub = Ch + V3(0, .30, -.40); T.more = {'wheel': ('chest', [float(x) for x in hub])}
     q = man(T, at, wide=1.20, deep=1.12, gaunt=.42, bulk=1.18, hump=.10, tris=4500, cell=.0056, neck=1.2, head=dict(mouth=.75, gaunt=.75, nose=1.15, eyes=0, brow=1.35, jaw=1.1, long=1.06, ears=(1, 1)), hands={'L': dict(curl=.22, long=1.45, splay=.20, thick=1.1), 'R': dict(curl=.18, thick=1.25, long=1.1)}, feet=None, claws=.007); aged(T, at, 1.2); p = q.p; ask = on(q.V, q.F); body = [(q.V, q.F)]; k = N_[1] / 1.56
     # his eyes were the first things they cast: it ran in, and it ran out again
     for s in (-1, 1):

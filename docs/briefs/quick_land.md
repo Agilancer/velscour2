@@ -58,3 +58,17 @@ In the game: under 250 thousand triangles and 140 draws at `mid`, under 170 MB o
 ## 5. What counts as done
 
 Everything `tools/quick.mjs` asks: `syntax`, `style`, `world`, `unique --all`, `wreck`, `walls 3`, `area 12`, `heights`, `relief --check`, `skins` for its models; two heroes walk it whole on auto-play (0 errors, at most 2 deaths, nobody stands still, guardian 45 to 120 seconds); weight and frame within the table. No sexual content; children are never foes and never hurt; no six-pointed stars; blood and gibs always.
+
+## A quick town
+
+A town has no kit, no foes and no guardian. Whoever has walked into it has opened the next place on the way. Three files' heads hold all the words: `src/lands/quicktown.js` (plan, edge, water, lamps, people), `tools/blend/quickhouse.py` (houses), `src/lands/stiltwick/` (the first one, to copy from).
+
+1. **Houses.** `tools/blend/<town>.py`, one call of `house(...)` for each; six to eight, no two with the same roof and the same wall. Build, bake, then `python tools/blend/quickhouse.py sizes <folder with .npz> src/lands/<town>/houses.js`: the town places them by it. Whatever else the town is made of (great thing, lamp, stair 4 m wide and deep that climbs 2 m, rail and under-edge 4 m long, three to six small things) goes into the same book.
+2. **The plan.** `lay = town({ plan, size, dials, floors, sizes, houses, middle, gate, stair, edge, round, lamps, people })`. Nine plans: street, square, ring, terraces, platforms, quay, yard, cross, spiral; or one drawn in rows of letters. Take one that no neighbour on the map has.
+3. **People.** Five to seven keepers with the trades there are (weapons, armor, alchemist, upgrade, enchant, socket, gems, gamble), six to nine who walk, sit or work, two to four beasts. Two or three lines each, short, in the town's own way of talking.
+4. **Its own thing.** One small habit that no other town has (Stiltwick: what knocks is answered), in `only.js`.
+5. **Registered.** `LATER` in `src/lands/bring.js`, `P` and `WAY` in `src/data/places.js` with `town: true`.
+   Quests hang on people by town and id (`npc_<trade>`, `folk_<key>` out of `people.js`): once a town is merged, its keys in `people.js` stay as they are.
+6. **Tested.** `node tools/tests/towns.mjs <town>` (shut all round, every keeper within 25 s, nobody hidden behind a house, the way passes the great thing), then `node tools/tests/town.js area=<town>` (every trade pressed and paid, the visit by itself, the way out). Then look: gate, great thing, the far corner, the portal, at 390x844, 844x390 and 1280x720.
+
+What a house weighs: 1,000 to 2,300 triangles, 97 to 150 KB as baked, 56 to 72 KB once packed (`tools/forge/pack.py`). It is drawn whole at `mid` as well, since the coarser level tore clapboards into wedges.

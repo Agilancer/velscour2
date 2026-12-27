@@ -13,14 +13,14 @@ import { UP, UPGLSL } from './lift.js';
 export const WORLD = {
   tGrid: { value: null }, tLights: { value: null }, uGrid: { value: new THREE.Vector4(0, 0, 32, 2) },      // corner x, z; cells; cell size
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
-  tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 },
+  tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 }, uTops: { value: new THREE.Vector2(0, 0) },
   tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) }, uBloodK: { value: 1 }, uLift: { value: new THREE.Color(0, 0, 0) }, uFill: { value: 1 },
   uRim: { value: new THREE.Color(.13, .15, .20) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
   uBreath: { value: new THREE.Vector4() },                                                                 // a place that breathes: where in the breath it is, how hard its heart has just struck, and where that heart lies (world/build.js, `alive`)
 };
 
 const COMMON = /* glsl */`
-uniform highp sampler2D tGrid, tLights; uniform sampler2D tGore, tNoise; uniform vec4 uGrid, uGore; uniform float uTime, uFade, uWet, uBloodK; uniform vec3 uHero, uEye, uBloodCol, uRim, uLift;
+uniform highp sampler2D tGrid, tLights; uniform sampler2D tGore, tNoise; uniform vec4 uGrid, uGore; uniform float uTime, uFade, uWet, uBloodK; uniform vec3 uHero, uEye, uBloodCol, uRim, uLift; uniform vec2 uTops;
 varying vec3 vW; varying vec3 vWN; varying float vUp; uniform vec4 uUp;
 float n1(vec2 p) { return texture2D(tNoise, p).r; }
 float bayer(vec2 p) { ivec2 q = ivec2(p) & 3; int i = q.x + q.y * 4; const float b[16] = float[16](0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.); return (b[i] + .5) / 16.; }
@@ -56,6 +56,7 @@ float gGore = 0., gWet = 0., gHoar = 0., gGlow = 0., gCoat = 0., gRub = 1., gSli
   #ifdef USE_ROOF
     if (vRoof > .02 && vP.y > ROOF_FROM && vRoof * uFade * .97 > bayer(gl_FragCoord.xy)) discard;      // a roof goes as one piece: nobody looks for himself through a hole that wanders
   #endif
+  if (uTops.y > 0. && smoothstep(uTops.x, uTops.y, vW.y) > bayer(gl_FragCoord.xy)) discard;      // kit.tops: what is higher than this goes out into the dark, so that nobody sees where a trunk has been cut off
   if (t > .9 && vW.y > .55 && vUp > uUp.w - 6.) { float d = length(q - u * t), k = smoothstep(2.6, 1.5, d) * smoothstep(.9, 2.2, t) * uFade * smoothstep(.5, 1.3, vW.y); if (k * .9 > bayer(gl_FragCoord.xy)) discard; } }
 #endif
 #ifdef USE_GORE

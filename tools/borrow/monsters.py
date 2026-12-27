@@ -98,7 +98,7 @@ def flesh(P, Nl):
 
 def coat(V, N, UV, F, W, kind, bn, at, s, sheets, r, size=S):
     """New paint in our hand: lifted out of the black, its colours held together, relief in every surface, and then what happened to it."""
-    B, O, H = sheets; ao = I.ambient(V, N, F, s); arms = W[:, [bn.index(b) for b in bn if b[:4] in ('hand', 'fing', 'tipL', 'tipR')]].sum(1); hd = W[:, bn.index('head')] if 'head' in bn else np.zeros(len(V)); A, m = raster(UV, F, np.column_stack([V, N, ao, arms, hd, kind]).astype(float), S); idx = np.where(m); at_ = lambda k, d: r.get(k, d)
+    B, O, H = sheets; ao = r['ao'] if r.get('ao') is not None else I.ambient(V, N, F, s); arms = W[:, [bn.index(b) for b in bn if b[:4] in ('hand', 'fing', 'tipL', 'tipR')]].sum(1); hd = W[:, bn.index('head')] if 'head' in bn else np.zeros(len(V)); A, m = raster(UV, F, np.column_stack([V, N, ao, arms, hd, kind]).astype(float), S); idx = np.where(m); at_ = lambda k, d: r.get(k, d)
     P, Nl = A[..., :3], A[..., 3:6]; Nl = Nl / (np.linalg.norm(Nl, axis=-1, keepdims=True) + 1e-9); AO, HA, HD, KD = (A[..., i] for i in range(6, 10)); p, nl = P[idx], Nl[idx]; put = lambda v: (lambda z: (z.__setitem__(idx, v), z)[1])(np.zeros((S, S) + v.shape[1:], np.float32)); fill = lambda a: spread(a, m)
     noise = lambda f, seed=0, o=3, st=(1, 1, 1): put(noise_points(np.ascontiguousarray(p / s * np.array(st, float)), 0, float(f), float(seed), o).astype(np.float32)); bend, px = bends(P, Nl, m); k1, k2 = (inside(np.clip(bend, -400, 400), m, q) * px * q * 2.2 for q in (1.4, 4.)); crease = np.clip(step(-k1, .08, .5) * .7 + step(-k2, .08, .6), 0, 1.2); edge = np.clip(step(k1, .10, .55) * .6 + step(k2, .10, .6) * .7, 0, 1.1)
     # ---- lightness: ours; colour: theirs, calmer, and drawn towards the land's own

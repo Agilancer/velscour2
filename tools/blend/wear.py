@@ -24,6 +24,37 @@ def garb(T, at, stuff, trunk=None, arms=None, legs=None, wide=1., deep=1., folds
     return v, f
 
 
+def belted(T, parts, c, d, w=.013, turns=2.2, tight=.05, high=.055, tail=.24, start=.5, stuff='rope', bones=None, arms=('arm', 'fore', 'hand'), n=72):
+    """A cord that is TIED round somebody: it is laid along the cloth's own outline at that height (without the sleeves), the cloth is drawn in under it, and it goes with whatever bones the cloth goes with.
+    parts: the parts it holds, from the inside out; tight: how much narrower it makes the waist (a share); high: how far above and below the cloth feels it."""
+    c = np.array(c, float); d = unit(d); R = towards([0, 1, 0], d); A = np.linspace(0, TAU, n + 1)[:-1]; far_ = np.zeros(n)
+    def local(V): q = (V - c) @ R; return np.arctan2(q[:, 0], q[:, 2]) % TAU, np.hypot(q[:, 0], q[:, 2]), q[:, 1]
+    def trunk(p, V): a = sum((p['W'][:, bones.index(b)] for b in bones if b[:-1] in arms), np.zeros(len(V))) if p.get('W') is not None and bones and len(p['W']) == len(V) else np.zeros(len(V)); return a < .3
+    near = lambda V, r, y: (np.abs(y) < high * 2.4) & (r < .42)
+    for p in parts:
+        V = p['V']; a, r, y = local(V); ok = near(V, r, y) & trunk(p, V); k = (a[ok] / TAU * n).round().astype(int) % n; s_ = np.abs(y[ok]) < high * 1.3
+        for j, q in zip(k[s_], r[ok][s_]): far_[j] = max(far_[j], q)
+    i = np.nonzero(far_ > 0)[0]; far_ = np.interp(np.arange(n), np.r_[i - n, i, i + n], np.tile(far_[i], 3)); g_ = np.exp(-(np.minimum(np.arange(n), n - np.arange(n)) / (n * .035)) ** 2); g_ /= g_.sum(); soft = np.real(np.fft.ifft(np.fft.fft(far_) * np.fft.fft(g_))) * (1 - tight); at_ = lambda a: np.interp(a, np.r_[A, TAU], np.r_[soft, soft[0]])
+    from mathutils.kdtree import KDTree
+    for m, p in enumerate(parts):                                          # what lies further in stays further in
+        less = .0035 * (len(parts) - 1 - m); own = trunk(p, p['V']); K0 = KDTree(len(p['V'])); [K0.insert(Vector(v), i) for i, v in enumerate(p['V'])]; K0.balance()
+        for key in ('V', 'fine', 'full'):
+            V = p.get(key) if key == 'V' else (p[key][0] if p.get(key) is not None else None)
+            if V is None: continue
+            V = np.array(V, float); a, r, y = local(V); ok = near(V, r, y); j = np.nonzero(ok)[0]; ok[j] = own[j] if key == 'V' else own[[K0.find(Vector(v))[1] for v in V[j]]] if len(j) else ok[j]
+            to = at_(a) - less; k = np.exp(-(y / high) ** 2) * ok; new_ = np.where(r > to, r + (to - r) * k, r); q = (V - c) @ R; f_ = new_ / np.maximum(r, 1e-6); q[:, 0] *= f_; q[:, 2] *= f_; V = q @ R.T + c
+            if key == 'V': p['V'][:] = V
+            else: N = p[key][1]; p[key] = (V, N, *p[key][2:])
+    m = int(turns * 30) + 1; P = []
+    for j in range(m): a = start + j / 30 * TAU; P.append(c + R @ np.array([math.sin(a), 0, math.cos(a)]) * (at_(a % TAU) + w * .62) + d * (j / (m - 1) - .5) * (turns - .35) * w * 1.9)
+    P = np.array(P) + T.g.normal(0, w * .06, (m, 3)); n0 = len(T.P); T.add(tube(P, w, 6, shape=lambda a, i: 1 + .16 * math.cos(2 * a + i * 1.9)), stuff)
+    if tail: o = P[0]; e = unit(o - c - d * ((o - c) @ d)); t = np.cross(d, e); T.add(lump(w * 1.7, T.g, o + e * w * .4, .2, 1), stuff); [T.add(tube([o + e * w * .5, o + e * w * 1.6 - UP * tail * .3 + t * x * tail * .12, o + e * w * (1.4 + x) - UP * tail * (1 - .2 * x) + t * x * tail * .20], [w * .8, w * .75, w * .6], 5), stuff) for x in (-1, 1)]
+    if bones:                                                              # the weights of the nearest point of the cloth, for each point of the cord
+        src = [(p, i) for p in parts if p.get('W') is not None for i in range(len(p['V']))]; K = KDTree(len(src)); [K.insert(Vector(p['V'][i]), j) for j, (p, i) in enumerate(src)]; K.balance()
+        for p in T.P[n0:]: far = p is not T.P[n0]; ref = [P[0]] * len(p['V']) if far else p['V']; p['W'] = np.array([(lambda q: q[0]['W'][q[1]])(src[K.find(Vector(v))[1]]) for v in ref]); p['bone'] = '*'
+    return P
+
+
 def shoe(T, at, q, stuff='boots', tall=.20, r=.052, toe=.055, long=.225, out_=.16, heel=.028, open_=False, k=1., tris=620, sole='hide', bone=None, seed=1, wide=1.):
     """A shoe or a boot: heel, sole with an edge, a crease over the toes, a shaft with somebody missing from it. toe: how high; heel: how thick; open_: burst at the front."""
     s = 1 if q == 'L' else -1; h = np.array(at['foot' + q], float); f = np.array([math.sin(out_) * s, 0, math.cos(out_)]); x = np.array([f[2], 0, -f[0]]); o = np.array([h[0], 0, h[2]]); g = lambda a, b, c: o + (x * a * wide + UP * b + f * c) * k; C = Clay(.0042); I = (x, UP, f); C.on('foot' + q); y = heel + .012

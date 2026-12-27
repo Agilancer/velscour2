@@ -27,6 +27,7 @@ Auto stays what it was: whoever lets go gives the hero back, and he plays on. Th
 `tools/tests/hands.js` puts real fingers on the glass, several at once, and plugs a made-up controller in: `part=glass`, `feel` (the first moment after a hand comes or goes; the hero never behind the controls), `tap`, `pad`, `menus`, `reach` (from the first thing in every panel the cross must come to every other one). `tools/review/ui.js … hands=sticks|tap|thumbs|pad|pad.ps|pad.ni notch=1` takes the pictures.
 
 ## Not done, and known
+- **Not approved by the critics.** Round 1: of twenty votes seven approved; every "must" point has been worked on since. Round 2 was begun and stopped, and the work merged on the owner's word (27 December: "If the controls work, go ahead"); the cures were seen by their maker only. If a second round is wanted: the wording is in `docs/briefs/critics.md`, the seven things judged are in the tables of round 1.
 - **Nobody has held it.** No real phone, no real controller: a made-up one has no drift, no lag, and does not tremble.
 - Whether a controller trembles is up to the browser (`vibrationActuator`); it has been tried in none with a real one.
 - Controllers that do not call themselves `standard` are read by the same places; a strange one may have its buttons mixed up. There is no screen to assign them anew.

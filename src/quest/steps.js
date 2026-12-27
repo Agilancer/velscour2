@@ -24,7 +24,7 @@ export const DO = {
   kill(Q, w) { const e = w.e, H = { w, kill(u) { if (fits(Q, e, u) && Q.count(H)) Q.done(H); } }; return H; },
   slay(Q, w) {
     const e = w.e, G = Q.G, D = {}, R = e.trait ? TRAITS[e.trait] : null, H = { w, live: [], async begin() { H.at = Q.spot(e.where || 'far', { open: true, clear: 2 }); await Q.fetch([e.foe, ...(e.with ? [e.with.split(':')[0]] : [])]); H.ready = true; },
-      goal: () => (H.live.length ? null : H.at),
+      goal: () => { if (!H.live.length) return H.at; const f = H.live.find((f) => !f.dead); return f && !H.woke ? f : null; /* asleep: one goes and wakes him, whoever has already fallen */ },
       put() {
         const n = e.trait === 'twin' ? 2 : 1; for (let i = 0; i < n; i++) { const p = G.nav.free(H.at.x + i * 1.6, H.at.z - i * 1.2, 5) || H.at, f = G.spawn(e.foe, p.x, p.z, G.lvl + 2, { champion: true, pack: H }); f.name = i ? `${e.name}, again` : e.name; f.quest = H; f.scale *= (e.size || 1.25) / (f.kind === e.foe ? 1 : 1); f.r *= (e.size || 1.25) ** .5; f.w = {}; H.live.push(f); } if (H.live[1]) { H.live[0].w.other = H.live[1]; H.live[1].w.other = H.live[0]; }
         if (e.with) { const L = rouse(Q, e.with, H.at.x, H.at.z, 3.2, { asleep: true }); for (const f of L) f.asleep = true; H.live[0].w.with = L; } for (const f of H.live) R?.born?.(f, G, f.w);

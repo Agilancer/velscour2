@@ -3,7 +3,20 @@ from atelier import *
 BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f
 A3 = lambda *p: np.array(p, float)
-GREEN, PALE, SOOT, GORE, RUN = (.22, .36, .29), (.42, .57, .49), (.030, .028, .026), (.17, .014, .010), (.62, .40, .13)
+GREEN, PALE, SOOT, GORE, RUN = (.19, .33, .265), (.30, .46, .385), (.030, .028, .026), (.17, .014, .010), (.62, .40, .13)
+class Thing(Thing):
+    """What cries copper cries it in tongues: a wet edge where the water leaves the metal, and from there thin runs, none as wide or as long as the next, that wander a little, thin out and stop. (A streak from p down to q is written as one spot and becomes that here.)"""
+    def spot(s, p, r, c, k=1., rough=.5, q=None):
+        if q is None or c not in (PALE, GREEN) or p[1] - q[1] < .28: return super().spot(p, r, c, k, rough, q)
+        g = s.g; p, q = A3(*p), A3(*q); L = p[1] - q[1]; o = p * [1, 0, 1]; way = unit(np.cross(UP, unit(o))) if ('post' in s.name or 'grave' in s.name) and np.linalg.norm(o) > .02 else A3(1, 0, 0); b = max(r * 1.25, .05); n = max(2, int(round(r * 34)) + g.integers(0, 2))
+        for i in range(n + 2): super().spot(p + way * g.uniform(-b, b) * 1.25 - UP * g.uniform(-.01, .05), g.uniform(.022, .050), GREEN, k * g.uniform(.45, .85), rough)
+        for i in range(n):
+            a = p + way * g.uniform(-b, b); l = L * (g.uniform(.12, .5) if i else 1.) * g.uniform(.85, 1.1); w = g.uniform(.012, .030) * (1.25 if i == 0 else 1.); m = max(3, int(l / .16)); x = 0.; e = a; pale = c is PALE and g.random() < .55; f = 0.
+            for j in range(1, m + 1):
+                t = j / m; f = f * .6 + g.normal(0, .010); x += f; z = a + (q - p) * [1, 0, 1] * t + way * x - UP * l * t; w_ = w * (1 - .62 * t) * g.uniform(.75, 1.25)
+                if g.random() > .10 + .25 * t: super().spot(e, w_ * 1.5, GREEN, k * (.80 - .62 * t), rough, z); (super().spot(e, w_ * .75, PALE, k * .75 * (1 - t / .5), rough, z) if pale and t < .5 else None)
+                e = z
+        return s
 # ------------------------------------------------------------------------------------------------ the words of this yard
 BELL = [(.90, .0), (.955, -.012), (1.0, .02), (1.005, .075), (.965, .125), (.885, .245), (.795, .42), (.715, .66), (.655, .92), (.612, 1.14), (.585, 1.30), (.560, 1.385), (.500, 1.455), (.36, 1.495), (.001, 1.505)]
 BORE = [(.001, 1.40), (.40, 1.385), (.50, 1.28), (.555, 1.05), (.60, .80), (.665, .55), (.745, .34), (.83, .17), (.90, .0)]
@@ -211,6 +224,31 @@ def v_bell_wall_scaffold():
 
 
 # ------------------------------------------------------------------------------------------------ what closes a corner
+@make
+def v_bell_roofs():
+    """What lies below the wall: the long hall where they boil the loam, seen from above. It works at night, too. (Nobody gets there: gen.js stands it outside, a storey further down.)"""
+    T = Thing('v_bell_roofs', 61, sat=.80, light=.60, blood=.0, S=1024, out=512, scale=3.4, keeps=(.7, .42), glow=((1., .68, .26), .5, 1.1)); g = T.g; X, R, E = 5.0, 8.4, 6.1
+    top = lambda x, z: R - abs(z) / 3.2 * (R - E) - .22 * math.exp(-((x + 1.6) / 1.1) ** 2) * (1.2 - abs(z) / 3.2) + .05 * math.sin(x * 2.1 + z)
+    def pane(x0, x1, z0, z1, n, m, stuff, up=0.): V = np.array([(x, top(x, z) + up, z) for x in np.linspace(x0, x1, n + 1) for z in np.linspace(z0, z1, m + 1)]); T.add((V, grid(None, m, n)[:, ::(1 if z1 > z0 else -1)], None), stuff)
+    for a, b in ((-3.4, .0), (.0, 3.4)): pane(-X - .3, 1.3, a, b, 9, 4, 'sheet'); pane(3.0, X + .3, a, b, 3, 4, 'sheet')
+    pane(1.3, 3.0, -3.4, .0, 2, 4, 'sheet'); pane(1.3, 3.0, 2.0, 3.4, 2, 2, 'sheet')          # where the sheets are gone one looks into the fire
+    T.add((np.array([(x, 6.3, z) for x in (1.2, 3.1) for z in (.0, 2.1)]), np.array([[0, 1, 3], [0, 3, 2]]), None), 'molten')
+    for x in (1.35, 2.1, 2.95): T.beam((x, top(x, 0) - .10, -.1), (x, top(x, 2.1) - .10, 2.1), .13, .16, 'yardoak', seg=9)
+    for z in (-3.0, 3.0): T.beam((-X, 3.0, z), (X, 3.0, z), 6.4, .4, 'yardbrick', seg=2.2, bow=0, twist=0)
+    for x in (-X, X): T.beam((x, 0, 0), (x, 7.0, 0), .4, 5.8, 'yardbrick', seg=9, bow=0, twist=0)
+    T.beam((-X - .3, R + .02, 0), (1.3, R + .02, 0), .34, .22, 'patina', seg=1.4, bow=.01); T.beam((3.0, R + .02, 0), (X + .3, R + .02, 0), .34, .22, 'patina', seg=1.4, bow=.01)
+    for x in (-3.4, -.4): T.beam((x, R - .2, 0), (x, R + .95, 0), 1.1, .9, 'yardbrick', seg=9, bow=0); T.beam((x, R + .90, 0), (x, R + 1.1, 0), 1.35, 1.15, 'patina', seg=9); T.add(lathe([(.30, 0), (.001, .01)], 10), 'molten' if x < -1 else 'bellin', (x, R + 1.12, 0))
+    for i in range(9): x = g.uniform(-X, X); q = 1 if i % 3 else -1; z = q * g.uniform(.3, 1.2); T.spot((x, top(x, z), z), .16, GREEN, .7, .8); T.spot((x, top(x, z), z), g.uniform(.10, .22), SOOT, .5, .9, (x + .1, top(x, q * 3.2), q * 3.2))
+    T.spot((-3.4, R, .3), .8, SOOT, .7, .95); return T
+@make
+def v_bell_kiln():
+    """A bottle kiln of the lower works: brick, as tall as a house, bound with iron, and open at the top. From the wall one looks down its throat."""
+    T = Thing('v_bell_kiln', 62, sat=.80, light=.68, blood=.0, S=1024, out=512, scale=3.0, keeps=(.7, .42), glow=((1., .68, .26), .5, 1.1)); g = T.g
+    P = [(2.55, 0), (2.62, 1.4), (2.55, 2.9), (2.25, 4.3), (1.65, 5.6), (1.15, 6.7), (.95, 7.8), (.98, 8.5), (1.12, 8.6), (1.12, 8.85), (.86, 8.88)]; V, F, _ = lathe(P, 20); V = V * (1 + .018 * nz(V, 2.4, 5))[:, None]; T.add((V, F, None), 'yardbrick'); T.add(lathe([(.86, 8.88), (.80, 8.3), (.72, 7.3)], 20), 'bellin'); T.add(lathe([(.74, 7.5), (.4, 7.62), (.001, 7.6)], 14), 'molten')
+    for y, r in ((1.5, 2.66), (3.0, 2.57), (4.35, 2.27), (5.65, 1.68), (7.0, 1.12)): T.add(tube([(math.sin(a) * r, y + .03 * math.sin(a * 2), math.cos(a) * r) for a in np.linspace(0, TAU, 21)], .055, 4, flat=.5), 'rust')
+    T.beam((-1.6, 7.9, .3), (1.8, 8.05, -.3), .20, .20, 'yardoak', seg=9); T.beam((1.5, 3.0, -.2), (1.62, 8.4, -.26), .22, .22, 'yardoak', seg=2); bell(T, (1.72, 7.0, -.30), .36, 1.0, n=12, bands=(.2,), stuff='greenbell', lite=True)
+    for a in np.linspace(0, TAU, 8)[:-1]: T.spot((math.sin(a) * 1.0, 8.5, math.cos(a) * 1.0), .30, SOOT, .7, .95, (math.sin(a) * 1.3, 6.4, math.cos(a) * 1.3))
+    return T
 @make
 def v_bell_post_pier():
     """A pier of the yard: brick with a cap of copper, and all it has cried in a hundred years."""

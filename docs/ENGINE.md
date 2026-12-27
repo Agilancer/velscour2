@@ -11,6 +11,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | `src/game` | `game.js` the run of play · `unit.js` everybody · `hero.js` the hero and the auto-play mind · `cast.js` what skills do · `body.js`, `gibs.js` flesh · `loot.js` · `signatures.js` · `vfx.js` generic effects (a fallback; a finished class never uses it) |
 | `src/skills` | one book per class: what each skill **looks** like. See [`SKILLS.md`](SKILLS.md) |
 | `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames · `chamber.js` where a hero is looked at |
+| `src/lands` | **every land that came after the fifteenth, a folder each**, fetched when somebody goes there: `bring.js` lays its kit, people, motion, deeds, voices, light and what breaks beside the rest. One line there (`LATER`) and one in `places.js` is all a new land needs in shared files. `all()` fetches every one, for the tests and the viewers |
 | `src/data` | classes, skills, foes, items, the world, and `legacy.js`: everything the first game had |
 | `src/ui` | `hud.js`, `bag.js`, `title.js` (the way in: its own small renderer, thrown away afterwards; its two arms are a skinned mesh of their own, `assets/ui/title/arms*.bin`, bent by hand, elbow and shoulder), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
 | `src/audio` | samples and synthesis; a skill's sound is a `phrase` |

@@ -18,10 +18,13 @@ def clock(T, p, r, h, bone):
     p = np.asarray(p, float); T.add(lathe([(.001, -h), (r * .86, -h), (r, -h + r * .16), (r, -h + r * .9), (r * .955, -h + r * .96), (r * .955, -r * 1.05), (r, -r), (r, -r * .50), (r * .74, -r * .30), (r * .30, -r * .22), (.001, -r * .20)], 14), 'castiron', p, bone=bone); T.add(tube([(p[0] + math.cos(a) * r * .24, p[1] - r * .10 + math.sin(a) * r * .24, p[2]) for a in np.linspace(0, TAU, 11)], r * .085, 6), 'nightiron', bone=bone); [T.add(tube([(p[0] + math.cos(a) * r * 1.0, p[1] - y, p[2] + math.sin(a) * r * 1.0) for a in np.linspace(0, TAU, 15)], r * .045, 4, cap=False), 'rust', bone=bone) for y in (h - r * .55, r * 1.35)]
 
 
+def swings(T, of):
+    """What hangs on him by three joints: hngL1, 2, 3 and so on, where T.at has them; of: whose child each of them is."""
+    T.more = {f'hng{q}{i}': (b if i == 1 else f'hng{q}{i - 1}', tuple(T.at.pop(f'hng{q}{i}'))) for q, b in of.items() for i in (1, 2, 3)}
 @make
 def counterweight():
     """They needed something to pull the other way. They had iron, and they had a big man; they sewed the stones into him and gave him the iron to hold."""
-    T = Thing('counterweight', 321, body=1, sat=.60, hue=((.92, .96, 1.12), .30), light=1.05, blood=0, height=2.46, S=1024, out=1024, fingers=0, more={**{f'hng{q}{i}': f'hng{q}{i - 1}' if i > 1 else 'hand' + q for q in 'LR' for i in (1, 2, 3)}, 'hngB1': 'chest', 'hngB2': 'hngB1', 'hngB3': 'hngB2'}); g = T.g; at = T.at = joints(2.34, 1.24, 1.04, .90, .52, .16, neck=.80, ahead=.09); k = at['neck'][1] / 1.56; BC = V3(0, 1.055, .125)
+    T = Thing('counterweight', 321, body=1, sat=.60, hue=((.92, .96, 1.12), .30), light=1.05, blood=0, height=2.46, S=1024, out=1024, fingers=0); g = T.g; at = T.at = joints(2.34, 1.24, 1.04, .90, .52, .16, neck=.80, ahead=.09); k = at['neck'][1] / 1.56; BC = V3(0, 1.055, .125)
     def stones(C, q):                                                    # what they put in, one sees from outside; and where they put it in
         C.on('spine'); r = np.random.default_rng(5)
         for a, y, s in ((-.62, .07, .050), (.55, .09, .044), (-.95, -.045, .046), (.98, -.03, .052), (.42, -.075, .056), (-.36, -.085, .048), (-1.35, .05, .042), (1.4, .06, .040), (.0, .135, .040)): e = V3(math.sin(a) * .198, y, math.cos(a) * .176 * math.sqrt(max(.2, 1 - (y / .165) ** 2))); C.egg(q(*(BC + e)), np.array([s, s * .86, s * .8]) * k * 1.2, None, .016)
@@ -47,13 +50,13 @@ def counterweight():
     # nothing on but a sack, and a number
     for z, w, l, sd in ((1, .56, .66, 3), (-1, .62, .70, 5)): pp = ask(hp + [0, .035 * k, z * 1.])[0] * [0, 1, 1]; rag(T, pp + [0, .012, z * .040], w * k * .82, l * k * .70, (1, 0, 0) if z > 0 else (-1, 0, 0), 'burlap', sd, 12, 13, blow=.03, bone='*', torn=.32)
     for s in 'LR': E, H = at['shin' + s], at['foot' + s]; bound(T, E, H, .070 * k, .050 * k, .55, .92, 5, .0150, stuff='grime', bone='shin' + s); T.spot(H + [0, -.05, .12], .14, (.06, .045, .045), .75, .9)
-    pp, nn = ask(ch + V3(.095 * k, .02 * k, 1.)); T.add(backed(np.array([pp + nn * .012 + V3(x, y, 0) - V3(0, 0, abs(x) * .4) for x, y in ((-.075, .05), (.075, .045), (.070, -.055), (-.072, -.05))]), np.array([(0, 2, 1), (0, 3, 2)])), 'paper', bone='chest'); T.add(lump((.016, .016, .012), g, pp + nn * .018 + V3(0, .032, 0), 0, 1), 'rust', bone='chest'); T.spot(pp + V3(0, .03, 0), .03, BLOOD, .8, .4, pp + V3(0, -.12, -.01)); return T
+    pp, nn = ask(ch + V3(.095 * k, .02 * k, 1.)); T.add(backed(np.array([pp + nn * .012 + V3(x, y, 0) - V3(0, 0, abs(x) * .4) for x, y in ((-.075, .05), (.075, .045), (.070, -.055), (-.072, -.05))]), np.array([(0, 2, 1), (0, 3, 2)])), 'paper', bone='chest'); T.add(lump((.016, .016, .012), g, pp + nn * .018 + V3(0, .032, 0), 0, 1), 'rust', bone='chest'); T.spot(pp + V3(0, .03, 0), .03, BLOOD, .8, .4, pp + V3(0, -.12, -.01)); swings(T, {'L': 'handL', 'R': 'handR', 'B': 'chest'}); return T
 
 
 @make
 def ripened():
     """He was let down lean in the autumn. There is a point at which they are ready; it does not last long."""
-    T = Thing('ripened', 322, body=1, sat=.74, hue=((.90, 1.02, .98), .25), light=1.0, blood=0, height=1.78, S=1024, out=1024, fingers=0, more={'hngL1': 'footL', 'hngL2': 'hngL1', 'hngL3': 'hngL2'}); g = T.g; at = T.at = joints(1.74, 1.10, 1.0, .94, .62, .02, neck=.85, ahead=.05); k = at['neck'][1] / 1.56
+    T = Thing('ripened', 322, body=1, sat=.74, hue=((.90, 1.02, .98), .25), light=1.0, blood=0, height=1.78, S=1024, out=1024, fingers=0); g = T.g; at = T.at = joints(1.74, 1.10, 1.0, .94, .62, .02, neck=.85, ahead=.05); k = at['neck'][1] / 1.56
     def boils(C, q):
         C.on('spine'); C.egg(q(0, 1.080, .085), np.array([.190, .185, .180]) * [1.26 * k, k, 1.3 * k], None, .07); C.egg(q(0, 1.19, .030), np.array([.165, .17, .125]) * [1.26 * k, k, 1.3 * k], None, .07); C.on('chest'); C.egg(q(0, 1.36, .012), np.array([.155, .15, .11]) * [1.26 * k, k, 1.3 * k], None, .06); C.on('hips'); C.egg(q(0, .97, .02), np.array([.155, .10, .125]) * [1.26 * k, k, 1.3 * k], None, .06)
         r = np.random.default_rng(7)
@@ -76,13 +79,13 @@ def ripened():
     T.girdle(skin, hp + V3(0, .000 * k, 0), (0, 1, .10), 2.3, .0125, .9, bone='*', stuff='cord', n=20, reach=.5); T.girdle(skin, ch + V3(.02, .03, 0), (.35, 1, .1), 1.4, .0115, .9, bone='*', stuff='cord', n=22, reach=.5); T.girdle(skin, at['neck'] + V3(0, .012, .008), (0, 1, .25), 1.6, .0115, .8, bone='neck', stuff='cord', n=16, reach=.3); [T.girdle(skin, at['fore' + s] * .45 + at['hand' + s] * .55, at['hand' + s] - at['fore' + s], 2.2, .0095, .95, bone='fore' + s, stuff='cord', n=12, reach=.2) for s in 'LR']
     f = at['footL'] + V3(0, .055, 0); T.girdle(skin, f, (0, 1, .1), 3.4, .0135, .95, bone='shinL', stuff='cord', n=12, reach=.14); o = f + V3(.03, -.005, -.075); at['hngL1'], at['hngL2'], at['hngL3'] = o, o + V3(.02, -.04, -.20), o + V3(.0, -.05, -.42); Q = [o + V3(0, .01, .03), o, at['hngL2'], at['hngL3'], o + V3(.03, -.052, -.62)]
     for i in range(1, 4): T.add(tube([Q[i], (Q[i] + Q[i + 1]) / 2, Q[i + 1]], .0140, 6), 'cord', bone=f'hngL{i}')
-    T.add(tube([Q[0], Q[1]], .0140, 6), 'cord', bone='shinL'); T.add(lump(.026, g, Q[4], .2, 1), 'cord', bone='hngL3'); tag(T, at['shinR'] * [1, .55, 1] + at['footR'] * [0, .45, 0] + V3(-.02, .02, .075), .11, 'shinR', yaw=0); T.girdle(skin, at['shinR'] * .5 + at['footR'] * .5, (0, 1, 0), 1.6, .0085, .9, bone='shinR', stuff='twine', n=12, reach=.2); T.spot(p(0, -.10, .09), .05, (.06, .015, .02), .85, .3, ch + V3(0, .02, .16)); return T
+    T.add(tube([Q[0], Q[1]], .0140, 6), 'cord', bone='shinL'); T.add(lump(.026, g, Q[4], .2, 1), 'cord', bone='hngL3'); tag(T, at['shinR'] * [1, .55, 1] + at['footR'] * [0, .45, 0] + V3(-.02, .02, .075), .11, 'shinR', yaw=0); T.girdle(skin, at['shinR'] * .5 + at['footR'] * .5, (0, 1, 0), 1.6, .0085, .9, bone='shinR', stuff='twine', n=12, reach=.2); T.spot(p(0, -.10, .09), .05, (.06, .015, .02), .85, .3, ch + V3(0, .02, .16)); swings(T, {'L': 'footL'}); return T
 
 
 @make
 def coffin_sexton():
     """Four metres of him. He measured everybody once, and he has never had to measure anybody twice. The winch grew on over the years; he does not put it down any more."""
-    T = Thing('coffin_sexton', 323, body=1, sat=.70, hue=((.94, .96, 1.12), .22), light=1.32, blood=0, height=4.35, S=1024, out=1024, fingers=0, glow=((1., .52, .15), .55, .9), more={'hngL1': 'handL', 'hngL2': 'hngL1', 'hngL3': 'hngL2', 'hngC1': 'chest', 'hngC2': 'hngC1', 'hngC3': 'hngC2'}); g = T.g; at = T.at = joints(4.05, 1.12, 1.12, .96, .50, .30, neck=1.12, ahead=.26); k = at['neck'][1] / 1.56
+    T = Thing('coffin_sexton', 323, body=1, sat=.70, hue=((.94, .96, 1.12), .22), light=1.32, blood=0, height=4.35, S=1024, out=1024, fingers=0, glow=((1., .52, .15), .55, .9)); g = T.g; at = T.at = joints(4.05, 1.12, 1.12, .96, .50, .30, neck=1.12, ahead=.26); k = at['neck'][1] / 1.56
     for s in 'LR': at['hand' + s] = at['hand' + s] * [1, 1, 0] + [0, 0, at['fore' + s][2]]
     q = man(T, at, 1.02, 1.05, .82, 1.06, hump=0, tris=4000, stuff='tallowskin', head=dict(mouth=.20, nose=1.3, eyes=1., gaunt=.72, brow=1.4, jaw=1.35, ears=(1, 1), long=1.18), hands=dict(L=dict(curl=1.45, splay=.35, long=1.30, thick=1.15), R=dict(curl=1.45, splay=.35, long=1.30, thick=1.15)), feet=None, legs='', seed=22, limb_=1.05, cell=.0100, claws=.012); T.P[:] = [x for x in T.P if not (x['stuff'] == 'nail' and x['bone'] == 'handR')]; livid(T, at, k, much=.75); p, hk, mo = q.head; hp, ch, sp = at['hips'], at['chest'], at['spine']; teeth(T, p, hk, mo, n=8, gone_=.3, long=1.1)
     for x in (-1, 1): T.add(lump(.0105 * hk, g, p(x * .029, -.002, .067), 0, 2), 'wick', bone='head'); T.spot(p(x * .030, .0, .084), .046, (.045, .025, .035), .85, .7)
@@ -90,7 +93,7 @@ def coffin_sexton():
     for x, a, l in ((-.022, -.25, .058), (-.008, .06, .072), (.007, -.08, .064), (.021, .28, .056)): o = p(x, -.047, .082); d = unit(p(x + a * .03, -.052 - abs(a) * .02, .082 + .06) - o); T.add(tube([o - d * .02, o + d * l * hk], [.0055 * hk, .0048 * hk], 5), 'nightiron', bone='head'); T.add(lathe([(.001, -.003), (.0095, -.002), (.009, .004), (.001, .006)], 7), 'nightiron', put((np.zeros((1, 3)), np.zeros((0, 3), int), None))[0][0] + o + d * l * hk, (62, 0, 0), hk * .9, bone='head')
     # shirt, breeches, boots, and the coat they lined his own coffin with
     legs = garb(T, at, 'dark', trunk=None, legs=(.098, .078, .080), folds=.014, tris=1300, seed=6, rest=(1., .86), cell=.0135)[:2]; [shoe(T, at, s, 'boots', .24, .060, .062, .30, .24, k=k * 1.16, tris=560, open_=False) for s in 'LR']; v, f = garb(T, at, 'funeral', trunk=(.026, .024, .034), arms=(.092, .078, .100), wide=1.10, deep=1.12, folds=.014, tris=2300, seed=7, rest=(.84, 1.), cell=.0140)[:2]; body = [(v, f)]; ask = on(v, f)
-    frock(T, at, body + [legs], 'funeral', 23, front=(.15, .12, .30), long=.72, flare=1.5, torn=.50, tris=3300, folds=9, lining='grime', wind=((.2, 0, -.6), 3)); shawl(T, at, 'velvet', 5, r=.31, front=.20, back=.34, over=body, tris=1500, torn=.45, lining='pit', bone='chest')
+    frock(T, at, body + [legs], 'funeral', 23, front=(.15, .12, .30), long=.72, flare=1.5, torn=.50, tris=3300, folds=9, lining='grime', wind=((.2, 0, -.6), 3)); shawl(T, at, 'ossvelvet', 5, r=.31, front=.20, back=.34, over=body, tris=1500, torn=.45, lining='pit', bone='chest')
     # the apron: hide, with everybody's blood on it, and the belt it hangs by
     pp = ask(hp + V3(0, .10 * k, 2.))[0] * [0, 1, 1]; rag(T, pp + V3(0, .02, .055), .34 * k, .66 * k, (1, 0, 0), 'apron', 4, 10, 14, blow=.05, bone='*', torn=.18); [T.spot(pp + V3(x, y, .13), r, c, .75, .45, pp + V3(x + .02, y - l, .17)) for x, y, l, r, c in ((.10, -.30, .55, .060, OLD), (-.06, -.18, .85, .045, BLOOD), (-.20, -.42, .30, .070, OLD), (.20, -.62, .35, .040, BLOOD), (.02, -.95, .12, .090, OLD))]; T.girdle(body, hp + V3(0, .085 * k, 0), (0, 1, .06), 1.15, .040, .8, bone='*', stuff='hide', n=26, reach=1.0, flat=1.7)
     # what hangs on it: the tally in slips, the keys, a mallet, the light he works by
@@ -117,4 +120,4 @@ def coffin_sexton():
     for q_ in T.P[n0:]: V = q_['V']; q_['V'] = np.column_stack([V[:, 0], -V[:, 2] - l / 2, V[:, 1] - .24]) + o - UP * .52
     for s in (-1, 1): _chain(T, [o - UP * .36, o - UP * .58 + V3(s * .24, 0, 0)], .15, .085, .016, 'rust', 'hngL2', 3, 6)
     arm(T, o + V3(.24, -1.42, .10), (.5, -1, .4), 0, .50, 'pallor', 'hngL2'); T.spot(o + V3(.15, -1.6, .2), .20, BLOOD, .85, .4, o + V3(.10, -2.1, .2)); T.spot(o + V3(.24, -1.45, .1), .12, BLOOD, .85, .4)
-    T.spot(ch + V3(.15, -.2, .5), .20, OLD, .7, .5, sp + V3(.2, -.1, .5)); [T.spot(at['hand' + s], .10, OLD, .8, .5, at['hand' + s] + unit(at['hand' + s] - at['fore' + s]) * .3) for s in 'LR']; return T
+    T.spot(ch + V3(.15, -.2, .5), .20, OLD, .7, .5, sp + V3(.2, -.1, .5)); [T.spot(at['hand' + s], .10, OLD, .8, .5, at['hand' + s] + unit(at['hand' + s] - at['fore' + s]) * .3) for s in 'LR']; swings(T, {'L': 'handL', 'C': 'chest'}); return T

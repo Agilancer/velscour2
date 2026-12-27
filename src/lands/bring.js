@@ -9,7 +9,7 @@ import { MOODS } from '../world/moods.js';
 import { SKY } from '../render/weather.js';
 import { learn } from '../anim/creatures.js';
 import { learnDeeds } from '../game/strikes.js';
-import { teach } from '../audio/audio.js';
+import { teach, instruments } from '../audio/audio.js';
 /** kit -> its folder. One line for each. */
 export const LATER = {
   crowfield: () => import('./crowfield/index.js'),
@@ -19,11 +19,12 @@ export const LATER = {
   sealed_sanctuary: () => import('./sealed_sanctuary/index.js'),
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
+  stiltwick: () => import('./stiltwick/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */
 export const bring = (kit) => (LATER[kit] ? here[kit] ||= LATER[kit]().then(({ land: A }) => {
-  Object.assign(FOES, A.foes); if (A.kit) KITS[kit] = A.kit(LAMPS); MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); if (A.litter) LITTER[kit] = L(A.litter); if (A.own) learn(A); if (A.deeds) learnDeeds(A.deeds); if (A.voices) teach(A.voices); return A;
+  Object.assign(FOES, A.foes); if (A.kit) KITS[kit] = A.kit(LAMPS); MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); if (A.litter) LITTER[kit] = L(A.litter); if (A.own) learn(A); if (A.deeds) learnDeeds(A.deeds); if (A.voices) teach(A.voices); if (A.sounds) instruments(A.sounds); return A;
 }).catch((e) => { delete here[kit]; throw e; }) : Promise.resolve(null));
 /** Every one of them: for the tests and the viewers. */
 export const all = () => Promise.all(Object.keys(LATER).map(bring));

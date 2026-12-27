@@ -38,6 +38,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Title | Sculpted, "2", with a heart that beats and an eye that looks; its blood gathers, falls and splashes in the pool. One man under the blood holds the ring of thorns low down with both hands and hauls at it: the Barbarian's own arms, one torn open to both bones, one nailed through with the elbow broken out. Critics' round 5 (`critics/title/round5/`): 8, 8 and 8, three times APPROVE |
 | Herrington Hollow | Built, peopled, trading, shut all round (`town.js`) |
 | Walls | Every edge of every land has one (`walls.mjs`) |
+| Stairs and storeys | New, 27 December: all nineteen rolled lands climb 14 to 28 m from the gate to the guardian, over 15 to 35 stairs, with terraces in their halls (`src/world/heights.js`, `heights.mjs`). The town, the train, the ship and the siege are still flat. No critic has seen it |
 | What a picture costs (phone, a fight) | About 270 thousand triangles and 110 to 130 draws, from 1,139 thousand and 188; starts after 41 MB instead of 52. Phone frame rate still unmeasured |
 | Mobile stability | Repeated travel now releases land assets. In the seeded low-quality Chromium test, estimated live bitmap data on return to the Temple fell from 336 to 103 MiB. Combat and inventory both recovered after forced WebGL resets. Physical iOS and Android testing remains open |
 

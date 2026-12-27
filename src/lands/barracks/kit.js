@@ -27,7 +27,7 @@ const TABLES = ['v_barr_mess', 'v_barr_mess_b', 'v_barr_mess_c'];
 /** The two walls that stand behind a room, as places to put things along: q 0 = the one that looks along +x, 1 = the one that looks along +z; off = how far from it, at = where along it (from the middle). */
 const by = (o, A, m, q, at, off, f = {}) => (q ? set(o, A, m, at, -o.h * A.U / 2 + off, { yaw: 0, ...f }) : set(o, A, m, -o.w * A.U / 2 + off, at, { yaw: D90, ...f }));
 export const barracks = (LAMPS) => ({
-  name: 'barracks', first: 'gatehouse', last: 'muster', side: 5, grid: 6, path: [9, 12], span: [4, 6], wide: 1,
+  name: 'barracks', heights: { bright: .72 }, first: 'gatehouse', last: 'muster', side: 5, grid: 6, path: [9, 12], span: [4, 6], wide: 1,
   floors: ['parade', 'ruts', 'scrubbed'], scale: [4.4, 4.4, 3.0], rows: 1, brick: 'whitewash', rail: 'coping', railScale: 3.2, railBright: 1.5, snow: [.33, .35, .38, .50, .46], worn: true, foot: 2.6, bright: 1.7, bump: 1, mote: [.75, .85, 1.0], breaks: ['v_barr_crate', 'v_barr_drums', 'v_barr_letters', 't_barrel'], chest: 't_chest', road: 1, pillar: 'v_barr_chimney', heaps: ['h_firewood', 'v_barr_crate'],
   walls: [{ m: 'v_barr_wall', w: 5, cut: true }, { m: 'v_barr_wall_window', w: 2.6, glow: PANE }, { m: 'v_barr_wall_door', w: 1.5, glow: { ...PANE, p: 14, r: 6.5 } }, { m: 'v_barr_wall_racks', w: 1.2, rooms: ['armoury', 'powder'] }, { m: 'v_barr_wall_coats', w: 1.2, rooms: ['bunks', 'mess'] }, { m: 'v_barr_wall_names', w: 1.0, rooms: ['office', 'gatehouse', 'chapel'] }],
   posts: [['v_barr_post', 5], ['v_barr_post_flue', 1.4]], postsBroken: ['v_barr_post_broken'],

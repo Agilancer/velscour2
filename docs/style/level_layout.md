@@ -59,12 +59,26 @@ kindOfRoom(o, A) {
 **Every edge of every floor ends in something with thickness**: wall, parapet, fence, rock, thicket, water with a bank, a drop with a kerb. Posts at every joint, corners closed. Below a hall the foundations go down into the dark. Fallen stretches keep their stump and their rubble.
 The kit names it: `rail` = merlon, coping, baluster, rock, hex, iron; a new land may write its own in `edges.js`. What stands beyond is `drop`, `open.deep`, or, in a walled place, `beyond` (what lies below the wall: model, weight, size, how far down): never nothing.
 
+## Stairs and storeys
+
+The owner, 27 December 2026: *"Make sure the levels have cool stairs and verticality to them."* No land is flat, and none is built without this in mind.
+
+- **The land rises away from the eye.** Whoever walks towards the back of the picture goes up, whoever comes to the front goes down. So every stair shows its face; one that falls away from the camera looks like paving.
+- **A storey is 2 m**: eight steps of 25 cm, half a metre deep, four metres of passage. A place climbs 14 to 28 m from the gate to the guardian.
+- **A terrace** cuts a hall in two: the back lies 1 to 2 m higher, a wall runs across, and a broad stair (4 to 12 m) stands in the wall between thick stepped blocks, with a post at its foot and its head and now and then a light on it. The guardian waits up there wherever the furniture allows.
+- **Built places** have dressed blocks (`block`); **open country** has slabs somebody dragged there, crooked, some gone, and here and there only a slope (`rough`), and its ground swells by a hand's breadth or two.
+- It comes by itself with `gen.js` (`src/world/heights.js`, `stairs.js`). What a kit may say about it: `heights: { climb, most, stage, ramp, swell, stairs, ledge, light, bright, stone }`, or `heights: false` for a place that must be flat, with a reason in its paper. A stair of the place's own making is a model under `kit.stair` (4 m wide, 4 m deep, 2 m up).
+- White or very light masonry makes the stair the brightest thing in the picture: `bright` under 1.
+- Set pieces stand on one level: nothing longer than 4 m may be laid across the middle of a hall if it is to have a terrace; what is small is put aside by itself, what is big keeps the hall flat.
+
 ## Long places and hand-made places
 
 - **A place that moves** (train, airship, siege line) is an area whose rooms stand in a row and whose drop moves by. Brief first, in the shape of [`../briefs/train.md`](../briefs/train.md). It has one danger that is only here.
 - **A town** is laid out by hand (`town.js`): 70 m square, shut all round, every trader reachable within 25 s, a square in the middle that one sees from the portal.
 
 ## Checks
+
+- `node tools/tests/heights.mjs`: nobody steps up more than a man can, every stair shows its face, everything can be reached, no land is flat by accident.
 
 ```bash
 node tools/tests/area.mjs 20; node tools/tests/walls.mjs 4; node tools/tests/world.mjs          # every kit: reachable, shut, known to the map (the number is how many seeds)

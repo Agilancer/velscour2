@@ -39,6 +39,7 @@ node tools/tests/style.mjs                        # seconds: colours, faces, wor
 node tools/tests/world.mjs                        # every area and scenario of the first game has a home
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
 node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any
+node tools/tests/heights.mjs                      # stairs and storeys of every land: no step too high, all within reach, every stair shows its face (part=1/3: a third of them)
 node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants

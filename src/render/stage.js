@@ -9,6 +9,7 @@ import { Sight } from './sight.js';
 import { Particles, Marks, Beams, Trails, T, M, B } from './fx.js';
 import { Forms, Arcs, Sigils, Strands } from './forms.js';
 import { clamp, lerp, wob } from '../core/math.js';
+import { LIFT, UP } from './lift.js';
 
 // how much a device can take. lazy: the moon's shadows are drawn for every second picture. `auto` picks one and moves down a step if the frame rate sinks.
 export const QUALITY = {
@@ -39,7 +40,7 @@ export class Stage {
     const Q = this.Q, R = this.R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false;
     surface.gridTex = Q.grid; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(27, 1, 3, 90); this.yaw = Math.PI / 4; this.pitch = .90; this.zoom = 1; this.at = new THREE.Vector3(); this.shake = 0; this.kick = new THREE.Vector3(); this.t = 0; this.hurt = 0; this.slow = 1; this.aim = new THREE.Vector3(); this.punch = 0;
     this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); this.post = new Post(R, Q);
-    const moon = this.moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(Q.shadow, Q.shadow); const c = moon.shadow.camera; c.near = 1; c.far = 60; c.left = c.bottom = -17; c.right = c.top = 17; moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 2.4; this.S.add(moon, moon.target); this.moonDir = new THREE.Vector3(-.45, .8, -.28).normalize();
+    const moon = this.moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(Q.shadow, Q.shadow); const c = moon.shadow.camera; c.near = 1; c.far = 60; c.left = c.bottom = -17; c.right = c.top = 17; moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 2.4; moon.shadow.getFrustum().flat = true; this.rise = 0; this.was = new THREE.Vector3(1e9, 0, 0); this.S.add(moon, moon.target); this.moonDir = new THREE.Vector3(-.45, .8, -.28).normalize();
     this.hemi = new THREE.HemisphereLight('#37456a', '#1a1210', .55); this.S.add(this.hemi); this.S.matrixWorldAutoUpdate = true;
     addEventListener('resize', this.fit = () => {
       if (!this.resizing) this.resizing = requestAnimationFrame(() => { this.resizing = 0; this.size(); });
@@ -99,13 +100,14 @@ export class Stage {
   ready(o) { if (this.lost) return Promise.resolve(); const R = this.R, was = R.getRenderTarget(); R.setRenderTarget(this.post.main); let p; try { p = R.compileAsync(o, this.C, this.S); } catch { p = Promise.resolve(); } R.setRenderTarget(was); return p.catch(() => {}); }
   /** Shake the ground (0..1), at a place: far away is felt less. */
   quake(k, x, z) { k *= this.shaky ?? 1; if (x !== undefined) k *= clamp(1.25 - Math.hypot(x - this.at.x, z - this.at.z) / 16); this.shake = Math.min(1, Math.max(this.shake, k)); }
-  /** Where a point of the screen (css pixels) meets the floor. */
-  ground(px, py, y = 0, out = new THREE.Vector3()) { out.set(px / this.w * 2 - 1, 1 - py / this.h * 2, .5).unproject(this.C).sub(this.C.position); const k = (y - this.C.position.y) / out.y; return out.multiplyScalar(k).add(this.C.position); }
-  screen(x, y, z, out = {}) { const v = this._v ||= new THREE.Vector3(); v.set(x, y, z).project(this.C); out.x = (v.x + 1) / 2 * this.w; out.y = (1 - v.y) / 2 * this.h; out.off = v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.15; return out; }
+  /** Where a point of the screen (css pixels) meets the floor, in the flat world. Where there are stairs: the first ground the ray comes to. */
+  ground(px, py, y = 0, out = new THREE.Vector3()) { const C = this.C.position; out.set(px / this.w * 2 - 1, 1 - py / this.h * 2, .5).unproject(this.C).sub(C); if (!LIFT.on) { const k = (y - C.y) / out.y; return out.multiplyScalar(k).add(C); } const [lo, hi] = LIFT.near(this.at.x, this.at.z), a = (hi + y - C.y) / out.y, b = (lo + y - C.y) / out.y; let k = b; for (let i = 0; i <= 60; i++) { const t = a + (b - a) * i / 60; if (C.y + out.y * t <= LIFT.at(C.x + out.x * t, C.z + out.z * t) + y) { k = t; break; } } out.multiplyScalar(k).add(C); out.y = y; return out; }
+  screen(x, y, z, out = {}) { const v = this._v ||= new THREE.Vector3(); v.set(x, y + LIFT.at(x, z), z).project(this.C); out.x = (v.x + 1) / 2 * this.w; out.y = (1 - v.y) / 2 * this.h; out.off = v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.15; return out; }
   look(dt) {
     const C = this.C, t = this.t, k = this.shake * this.shake, f = this.aim; this.at.lerp(f, 1 - Math.exp(-7 * dt)); this.shake = Math.max(0, this.shake - dt * 1.7); this.punch *= Math.exp(-6 * dt); const d = this.dist * this.zoom * (1 - this.punch * .06), cp = Math.cos(this.pitch), sx = wob(t * 31) * k * .55, sy = wob(t * 37 + 9) * k * .55, a = this.at;
-    C.position.set(a.x + Math.sin(this.yaw) * cp * d + sx, a.y + Math.sin(this.pitch) * d + sy, a.z + Math.cos(this.yaw) * cp * d + sx * .5); C.lookAt(a.x + sx * .6, a.y + .9 + sy * .6, a.z); const J = this.rock; if (J) { C.position.x += J.x; C.position.y += J.y; C.rotateZ(J.r); } C.updateMatrixWorld(); WORLD.uEye.value.copy(C.position);
-    this.sight.look(C, this.moonDir); this.sight.fit(this.moon, C, this.moonDir, a);
+    if (LIFT.on || this.rise) { const up = LIFT.at(a.x, a.z); this.rise = this.was.distanceToSquared(a) > 60 || !LIFT.on ? up : lerp(this.rise, up, 1 - Math.exp(-9 * dt)); } this.was.copy(a); const h = this.rise; UP.uUp.value.w = h;      // the eye goes up the stairs with whoever it follows
+    C.position.set(a.x + Math.sin(this.yaw) * cp * d + sx, a.y + h + Math.sin(this.pitch) * d + sy, a.z + Math.cos(this.yaw) * cp * d + sx * .5); C.lookAt(a.x + sx * .6, a.y + h + .9 + sy * .6, a.z); const J = this.rock; if (J) { C.position.x += J.x; C.position.y += J.y; C.rotateZ(J.r); } C.updateMatrixWorld(); WORLD.uEye.value.copy(C.position); WORLD.uEye.value.y -= h;
+    this.sight.look(C, this.moonDir); this.sight.fit(this.moon, C, this.moonDir, a, h, LIFT.on ? LIFT.near(a.x, a.z) : null);
   }
   /** Move every light, stain and spark on by dt, without drawing. */
   age(dt) {
@@ -115,7 +117,7 @@ export class Stage {
   hush(on) { if (!on === !this.hushed) return; this.hushed = on; const F = this.fx; for (const k of 'mbtasr') F[k].mesh.visible = !on; for (const s of F.f.sets.values()) s.m.visible = !on && s.n > 0; }
   /** Where the hero is: walls open before them, fire thins before them (surface.js, fx.js), and the mist knows how near the eye is. */
   watch(x, y, z) {
-    WORLD.uHero.value.set(x, y, z); const v = this._s ||= new THREE.Vector3(), e = this.R.domElement; const w = v.set(x, y + 1, z).applyMatrix4(this.C.matrixWorldInverse).z * -1; v.set(x, y + 1, z).project(this.C); WORLD.uSeen.value.set((v.x * .5 + .5) * e.width, (v.y * .5 + .5) * e.height, 1.2 * this.C.projectionMatrix.elements[5] / w * e.height / 2, w);
+    WORLD.uHero.value.set(x, y, z); const v = this._s ||= new THREE.Vector3(), e = this.R.domElement; const h = LIFT.at(x, z), w = v.set(x, y + h + 1, z).applyMatrix4(this.C.matrixWorldInverse).z * -1; v.set(x, y + h + 1, z).project(this.C); WORLD.uSeen.value.set((v.x * .5 + .5) * e.width, (v.y * .5 + .5) * e.height, 1.2 * this.C.projectionMatrix.elements[5] / w * e.height / 2, w);
   }
   render(dt) {
     if (this.lost) return;

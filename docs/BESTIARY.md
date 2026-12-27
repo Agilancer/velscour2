@@ -292,6 +292,23 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## The Plague Sewers: they walk in step
+
+Under Stiltwick. *Brick arches and slow green water. The rats walk upright, and in step.* Naves of brick the colour of liver, the ribs of the vault broken off over the walls, and beside the way, in every one of them, a channel of bile that hardly moves. There is no light but tallow: on hoops, on the ground, in the wall, where somebody was let in standing and turned to wax. The doctors have been through here with chalk, and kept count: doors, beds, coffins and people have a number in a circle. At the end stands their kettle, Mother Blight, seven metres of iron with a face, on four feet, sick over her own chin; the channels are what she could not keep down. **Only here: the procession.** The light goes down, a drum begins, and then two hundred candles come down the tunnel from wall to wall, in step. Where a candle burns in the wall, or where rounds of tallow have been set down, it goes by; whatever else stands in its way is trodden flat, foes as well. And whoever kills its rats on the way finds it shorter at the end. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Upright Rat** `v_gully_rat` | A surplice off a dead canon, a candle, and three more exactly like it. | crowd | **Tips its candle at you**, and what lands stays soft and holds your boots. | Upright and in step, praying where they stand. |
+| **Rat King** `v_gully_king` | Seven, grown together by the tails. It has no front. | bruiser | Rolls **over you along a told line**, all seven noses one way. | It rolls to whichever is hungry. |
+| **Blister-eyed Pilgrim** `v_gully_blister` | He walked here to be healed, and his head came up in blisters. There is an eye in each. | caster | Squeezes, and they **run out over you in a fan**. | On a crook, one leg after the other. |
+| **Canal Heretic** `v_gully_heretic` | He said it was in the water. They crowned him with nails and gave him the grating to keep. | heavy | **The grating goes out over the floor and comes home with you in it.** | Long, upright, in no hurry. |
+| **Three Under One Blanket** `v_gully_blanket` | Since the great cold. They sleep in turn. | wall | They **cough one after the other**: three clouds, a breath between them. | In heaves: two pull, one is pulled. |
+| **The Rat Procession** `v_gully_procession` | *They came for the doctor. They have kept him fed.* Forty pairs of feet under one embroidered pall, candles down both sides, and in front a chair with the last man who tried to poison them. | guardian | Walks **a figure over the floor that burns behind it**; beats **the drum: two rings with holes in them**. Under two thirds it has come apart, and **two of them cross** where you stand; some let go of the pall and come by themselves. In the last third **the doctor throws the bottles** he had meant for them. | A hem that never lifts, and under it feet, in step. |
+
+What stands there: the mouth of the great drain with its grating bent outward (everybody who is down here came in by it), cells with a hand still through the bars, the bunks of the pest house, beds in which one plants a man and cuts mushrooms after nine days, the smugglers' punt, and a hill of wax with the first of them sitting in it who ever walked upright.
+
+**Left out, for the critics' pass**: the rod man, the rat-catcher and the tosher of its card; that only the flanks of the guardian are soft; that it really becomes two; the lamp that burns under the water. **Known to be wrong**: from above the rat king is a dark heap until it rolls; the pilgrim is small in a crowd and its eyes are only told apart close by; the treads of the stair are striped harder than anything else in the picture; the procession walks through what stands in its way; the drum of the guardian moves with the pall and is never seen to be struck. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

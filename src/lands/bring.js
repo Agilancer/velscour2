@@ -21,6 +21,7 @@ export const LATER = {
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
+  plague_sewers: () => import('./plague_sewers/index.js'),
   black_wood: () => import('./black_wood/index.js'),
 };
 const here = {};

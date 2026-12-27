@@ -21,7 +21,7 @@ export const who = {
 export const die = {};
 const loin = (b, len) => ({ bones: [1, 2, 3].map((i) => 'hng' + b + i), stiff: 8, grav: 15, drag: 6, len, wind: .2 });
 export const is = { rope_climber: { w: 0, feel: 'lithe', steel: 0, hangs: [loin('J', .18), loin('K', .21)] }, knot_woman: { w: 1, feel: 'calm' }, bone_lamplighter: { w: 1, feel: 'lax', steel: 1, round: .075 } };
-export const falls = { rope_climber: 'B3 B4,F3 F,S2 S', knot_woman: 'B2 B,F4 F2,S S3', bone_lamplighter: 'B B2,F2 F5,S3 S2' };
+export const falls = { rope_climber: 'B3 B4,F3 F,S2 S', knot_woman: 'B2 B,F4 F2,S S3', bone_lamplighter: 'S2 F5,F2 F5,S2 F2' };
 export const beasts = {};
 
 /** Over the edge: one hook, the other hook, a face between them; it hangs there and looks; and then the rest of him comes up at once, knee first. */

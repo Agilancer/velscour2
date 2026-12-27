@@ -19,12 +19,13 @@ const sleepers = (o, A, n, away = 2.4) => A.scatter(o, 'v_oss_sleeper', n, { r: 
 const STUFF = ['v_oss_coil', 'v_oss_coffin', 'v_oss_small', 'v_oss_urn', 'v_oss_bundle', 'v_oss_spool'], LEFT = ['g_gib_skull', 'g_gib_ribs', 't_bone_pile', 'v_oss_tags'];
 export const hanging = (LAMPS) => ({
   name: 'hanging_ossuary', first: 'landing', last: 'lastcoffin', side: 3, grid: 5, path: [7, 8], span: [4, 6], wide: .55,
-  floors: ['oss_lids', 'oss_shroud', 'oss_grate'], scale: [4.6, 4.4, 3.2], rows: .5, soft: .16, thru: .14, brick: 'oss_grate', bright: 1.28, mote: [.62, .56, .80], breaks: STUFF, chest: 't_chest', road: 1, walls: [], posts: [], postsBroken: [],
+  floors: ['oss_lids', 'oss_shroud', 'oss_grate'], scale: [4.6, 4.4, 3.2], rows: .5, soft: .16, thru: .14, brick: 'oss_grate', bright: .92, mote: [.62, .56, .80], breaks: STUFF, chest: 't_chest', road: 1, walls: [], posts: [], postsBroken: [],
   rooms: ['hoist', 'raft', 'shrouds', 'ropestore', 'bellpull', 'skins', 'swing', 'chandelier', 'cradle'],
   lamps: { ...LAMPS, v_oss_lamp: [{ y: 2.05, l: LANTERN, x: .32, z: .32 }], v_oss_candles: [{ y: 1.0, l: WAX, x: 0, z: 0 }], v_oss_chandelier: [{ y: 2.6, l: GREAT, x: 0, z: 0 }], v_oss_desk: [{ y: 1.75, l: { ...WAX, p: 12, r: 6 }, x: .5, z: 0 }], v_oss_cradle: [{ y: 1.6, l: { ...WAX, p: 11, r: 6 }, x: 0, z: .9 }] },
   wayside: { every: 9, off: 1.5, r: .6, solid: .3, of: [['v_oss_lamp', 3], ['v_oss_candles', 1.6]] },
   // what swings, and how: how high it is tied, how loosely
   faint: ['v_oss_hung_a', 'v_oss_hung_b', 'v_oss_hung_c', 'v_oss_eave_a', 'v_oss_eave_b', 'v_oss_stay', 'v_oss_net', 'v_oss_haul'],          // what hangs over nothing throws no shadow on anything
+  plain: ['v_oss_hung_a', 'v_oss_hung_b', 'v_oss_hung_c', 'v_oss_eave_a', 'v_oss_eave_b', 'v_oss_net', 'v_oss_rope', 'v_oss_chainrail', 'v_oss_board', 'v_oss_lids', 'v_oss_mast', 'v_oss_winch', 'v_oss_drum', 'v_oss_stack', 'v_oss_load', 'v_oss_lowered', 'v_oss_hoist', 'v_oss_coffin', 'v_oss_swingseat'],          // whose paint may be half as fine on the weakest phones
   swing: { v_oss_hung_a: [14, 1], v_oss_hung_b: [14, .8], v_oss_hung_c: [14, 1.1], v_oss_eave_a: [-.4, 1.2], v_oss_eave_b: [-.4, 1.1], v_oss_chandelier: [14, .7], v_oss_skins: [2.9, .35], v_oss_sail: [5, .22] },
   open: { drop: {
     dark: [.045, .036, .125], mist: [.105, .090, .250], high: [.30, .255, .60], lamp: [1.15, .47, .11], gain: 1, wheel: 'hoist', hoist: 'hoist', holes: { chandelier: 1, bellpull: 1 }, nibble: .42,

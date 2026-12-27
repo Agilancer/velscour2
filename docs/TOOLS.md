@@ -106,7 +106,7 @@ Needs a python with Pillow: PY=... (`. tools/meshy/env.sh` sets it). Only things
 
 ```text
 Before and after, side by side in the armoury: the same hero, suit, move and moment, once as he was and once as he is. For the owner, and before every critics' round on motion.
-  node tools/review/compare.mjs [hero=paladin] [rev=<commit>] [port=8131]        then http://localhost:8131
+  node tools/review/compare.mjs [hero=paladin: who is shown first] [rev=<commit>] [port=8131]        then http://localhost:8131, or http://localhost:8131/?hero=monk; the list at the top changes the hero
 "After" is the working tree. "Before" is the same tree with every file that has changed since `rev` (left out: where this branch left origin/main) taken out of git as it was; nothing is checked out, nothing is written.
 ```
 
@@ -459,6 +459,14 @@ does a falling body hang over the floor, what still stands up from the dead.   n
   die          over: the widest gap between the lowest skin and the floor once the knees give, cm (and when) · up: what stands highest over the floor at the end · drop: when the last thing lies still
 ```
 
+### `tools/tests/ankles.mjs`
+
+```text
+Is any ankle broken? A boot that stays where it was while the man over it turns and sinks ends as a hose with a boot at its end. Against the shin: how far the boot is folded sideways (a man's bears some 35 degrees), how far it is twisted out of the way the knee bends (some 50), how far the shin leans forward over a sole that is flat (some 50, then the heel comes up).
+And does a boot tremble: turn to and fro from one picture to the next, by more than 3 degrees each time. Every blow, hurt, skill and sign of every hero, both legs. No browser, a minute. The cure: `moves.ankle` and ankle() in src/anim/rig.js; what is left there is a boot that is not given a step in time (`steps` on the deed).
+  node tools/tests/ankles.mjs [heroes] [v=1: the worst six of each]        a movement fails when an ankle stands beyond 38, 58 or 58 degrees for longer than .08 s, or a boot turns to and fro more than four times
+```
+
 ### `tools/tests/area.mjs`
 
 ```text
@@ -756,6 +764,13 @@ Plays every class to the top on paper: a hero of each level, dressed as such her
 kill: seconds one hero's ordinary round of skills needs for one ordinary enemy; stand: ordinary blows of one enemy the hero can take, all told.
 ```
 
+### `tools/tests/seams.mjs`
+
+```text
+Blow upon blow, as the game plays them: does a boot slip where one blow runs into the next? glide.mjs looks at each blow from the stand; here each begins out of the one before it, at the moment the game begins it (perform() in src/game/cast.js). A sole under 3 cm high and quicker than half a metre a second counts. 60 pictures a second, no browser.
+  node tools/tests/seams.mjs [heroes] [most=25: centimetres allowed for one boot in one blow] [v=1: second by second]          a second a hero; no name: all twenty. The cure: `steps` on the blow that follows, first the boot that has furthest to go
+```
+
 ### `tools/tests/shape.mjs`
 
 ```text
@@ -1030,6 +1045,19 @@ A shape is a function that returns one mesh (points, paint coordinates, triangle
 
 ```text
 python -m tools.forge.build <model> [more] [--fast]      (run from the repo root, with the Forge's venv; see docs/FORGE.md)
+```
+
+### `tools/forge/coarse.py`
+
+```text
+The coarse triangles of a hero's suit made again, true to its paint: what phones, medium quality and every shadow draw (`wholeLow`, `cutsLow`).
+
+    python tools/forge/coarse.py <model> [most=12000] [worst=4] [out=file.glb]      makes them again: down to so many triangles for the whole figure, or until the next one gone would do more harm than `worst`; then the six pieces just as far
+    python tools/forge/coarse.py --check [model ...]                      which far levels are painted wrongly (a triangle that reaches from one patch of the sheet to another shows as a barcode)? No name: every model
+
+For a figure whose sheet lies in thousands of small patches: there the usual thinner either stops or joins corners of different patches. Here a point goes to a neighbour only if every triangle round it finds one
+patch that holds all three of its corners, does not turn over, and shows there what the fine figure shows at that place. No point is moved or made, so skin, normals and shade stay; pictures and moves are not touched.
+Needs numpy, scipy and Pillow only. Foes, props and weapons (`lods`) are only looked at: their cure is tools/forge/relod.py.
 ```
 
 ### `tools/forge/foebook.py`
@@ -1839,6 +1867,145 @@ The shield makes way for the weapon. Whoever strikes with a mace in one hand and
   node tools/motion/ward.mjs <hero> [only=swing1,pray] [rounds=3] [jobs=4: so many deeds at once]        writes src/anim/own/<hero>_ward.js; the hero's own file hangs it on its deeds with warded() (kit.js) and says moves: { ward: true }. Work it out anew after every change of a deed; tools/tests/door.mjs is the test.
 ```
 
+## Making: skeleton, skin, hands (`tools/rig`)
+
+### `tools/rig/bind.py`
+
+```text
+No scrap of cloth flies by itself: pieces of a suit that hung on the wrong bone are hung on what they grow from.
+
+    python tools/rig/bind.py [model ...] [--try] [out=folder] [from=folder]        # no name: every suit in BIND; --try: says what it would do and writes nothing; out=, from=: writes and reads there and not in assets/models
+
+rerig.py gives every point of a skirt to the leg or to the cloth by its place alone. Where a rag lies half on the thigh and half on the tail, the two halves part when he walks: a leaf hangs in the air beside the leg, a strip stands up like a plank, a sheet is stretched from
+the knee to the tail. In the coarse figure (phones, shadows) the thin neck such a rag hung by is often gone as well, and then nothing at all holds it. So, for the suits named in BIND, piece by piece. A piece is found by its place in the pose it was built in (metres: x to his
+left, y up, z forward) and by the bones that hold it now (`on`), never by the numbers of its points:
+  one, loose  of what lies there only the largest patch; only what hangs together with nothing else in the fine figure
+  to          the bone, or the shares of bones, that hold it from now on. One set for the whole piece: it stays as stiff as it is and where it belongs
+  share, fade it takes only so much of that; from one height up to another it takes less and less, and above it keeps what it had
+  hang        (low, high, share) a rag on a raised thigh hangs down as cloth does: under `low` the thigh has only this share of it and the pelvis the rest, over `high` the thigh has all
+  up          raised by so many metres, so that it touches the hem it hung under
+  cut, least  the triangles from it to what those bones hold (by more than `least`) are opened: the seam between two pieces that go different ways. Without `to`: only that
+  drop        coarse triangles only: a crumb that thinning left hanging on nothing is left out. The fine figure keeps it
+  fill        a hole that thinning left in the coarse figure: the fine triangles there that no coarse surface covers and that look this way are laid into places of coarse triangles without a surface
+  n           so many points (fill: triangles) of the fine figure it has. If it is not so (another build of the suit, or bound already) the suit is left alone
+Fine and coarse triangles use the same points, so a new weight cures both. Opened triangles stay in their places without a surface and everything else stays byte for byte: the file keeps its length (relief.json and snips.json know a model by it).
+AFTER rerig.py HAS BUILT SUCH A SUIT ANEW, OR tools/forge/coarse.py ITS COARSE TRIANGLES, THIS HAS TO BE RUN AGAIN. Then tools/tests/webs.mjs, and look: tools/review/bench.mjs.
+```
+
+### `tools/rig/glb.py`
+
+```text
+A .glb read and written as it is: its JSON and its one buffer. Nothing is re-encoded, so paint, far levels and cuts of a model stay untouched.
+```
+
+### `tools/rig/glove.py`
+
+```text
+A hand that was modelled far too long is brought to its size, and fingers are brought to where their joints are.
+
+    python tools/rig/glove.py paladin_ossuarian paladin_seraph [--try]        # --try: says what it would do and writes nothing
+
+The hands of this suit were 35 cm from wrist to fingertip (every other one: 19 to 24), and the skeleton that was fitted into them has its knuckles 10 cm from the wrist: in the middle of the palm. So the palm folded and the fingers stood off,
+stiff, 15 cm long. Here the hand is turned about the wrist until its fingers lie along their own bones, the palm is shortened until the knuckles are where the joint is, the fingers until they are as long as a hand's, and each point is
+hung anew: hand, first joint, second joint, by how far out it is; the thumb goes with the hand and gives way a little.
+Another suit had hands of the right size with the fingers bent backwards: they lay 3 to 5 cm behind their own joints (every other suit has them before), swung about these in a wide arc and stood off the fist like claws. Such a hand is only turned. Only points that hang on the hand move, near and far; everything else in the file stays as it is, byte for byte, and so does
+its length. A hand that has its size already is left alone, so it may be run twice. AFTER rerig.py HAS BUILT SUCH A SUIT ANEW THIS HAS TO BE RUN AGAIN.
+```
+
+### `tools/rig/hold.py`
+
+```text
+What hangs under a coat hangs on something. The flaps at the sides of a coat go with the thigh they lie on, and behind the open vent lies a fold of dark cloth.
+
+    python tools/rig/hold.py paladin_pilgrim [--try] [out=folder]        # --try: says what it would do and writes nothing; out=: writes there and not into assets/models
+
+A coat was modelled in one piece all round. Its tail hangs on the belt, its side pieces above the knee lie on the thigh, and what hung below these was given to the cloth of the tail: it was held at its edge only, like a flag. In a wide stand the thigh went away over it,
+and it stood between the knees like a web, or flew along with nothing to hang on. So, for the suits named in HOLD:
+  flap    what lies further to the side than so many degrees (0: straight behind him) and lower than so many metres is cut off the tail and hung on the thigh: at its upper end wholly, so that it stays where it touches him, further down less and less, and it is drawn in onto the leg (WIDE);
+          the rest is the pelvis (LIVE: a little of it stays with the cloth, so that it swings). Its lower end hangs down from a raised thigh, as cloth does
+  vent    between tail and flap one looked through him to the floor. A fold of the dark cloth of his breeches is laid behind the opening, from under the pouches down to a hand's breadth under the hip joint: one edge goes with the tail, the other with the thigh; its hem is torn like the rest
+  crumb   pieces of the skirt of fewer than so many triangles that hang on nothing are taken out
+Nothing grows: the fold takes the places of triangles and points that rerig.py had taken out, and the file keeps its length to the byte (relief.json and snips.json know a model by it). A suit that is held already is left alone.
+AFTER rerig.py HAS BUILT SUCH A SUIT ANEW (skin, then line) THIS HAS TO BE RUN AGAIN.
+```
+
+### `tools/rig/joint.py`
+
+```text
+A stiff thing on somebody's back gets a root of its own, so that it can fold when he falls: the two wings of the Dragoon, the ring of moons of the Arcane Sorcerer.
+
+    python tools/rig/joint.py [suit...] [--try] [out=folder] [from=folder]        # no name: all in JOINT; --try: says what it would do and writes nothing; out=: writes there and not into assets/models; from=: reads there
+
+What the painter's last hand bolted on (tools/forge/touchbolts.py: dragon_wings, sorcerer_moons) hangs wholly on the chest. In life that is right. On a dead man it stood up like a flag, or in the floor. So, for the suits named in JOINT:
+  root    a place on the bone `on` with a name ('@wingL', as '@handR' and '@back' are) where the thing is fastened. NOT a bone more in the list: every suit of every hero has the same 47, any suit may be worn on the bones of any other, and a longer list tears whoever wears two suits at once (core/outfit.js).
+          One place: a wing. Two: it hangs on both shoulders, and whoever falls on the one tears it off the other. extras.hang says which places belong to one thing
+  skin    the pieces bolted on (from the point extras.own upwards) that hang wholly on `on` are marked: they hang on it twice, and the first of the two shares is the thing's. Drawn as before by whoever does not know that; the rig (src/anim/rig.js, flop) gives the first share to the root while he lies there.
+          `stays`: the piece of so many triangles is sewn on to his shoulder and stays; `soft`: so near the root (metres, from ... to) the thing gives way from the one to the other
+  turn    degrees [outwards, back]: the thing itself is turned about its root, points, normals and tangents, so that it shows its face to the camera of the game and not its edge. By root: only what needs it, for a wing further out meets his arm more often when he throws it back
+The file keeps its length to the byte (relief.json and snips.json know a model by it): the room comes from the numbers in its head, which are written as short as they can be. All else in it stays as it was. A suit that has its roots is left alone.
+AFTER touch.py HAS PAINTED SUCH A SUIT ANEW THIS HAS TO BE RUN AGAIN: it bolts the thing on to the chest once more.
+```
+
+### `tools/rig/mannequin.py`
+
+```text
+Runs in Blender. The male mannequin of the Universal Animation Library is stood into a hero's own pose and proportions, joint on joint, and its skin is written out with the weights
+its maker painted: rerig.py hangs the hero's skin on his bones by them.
+   blender -b --factory-startup --python tools/rig/mannequin.py -- <UAL1_Standard.glb> <joints.json> <out.npz>
+or in a running Blender:  runpy.run_path('tools/rig/mannequin.py', init_globals={'ARGS': [glb, joints, out]})
+joints.json: { model: { bone: [x, y, z] } } in the game's axes (left +X, up +Y, forward +Z), metres. out.npz gets, for each model, V_<model> (the posed skin); F, W, names are the same for all.
+```
+
+### `tools/rig/rerig.py`
+
+```text
+A hero's skeleton and skin made anew on the model he already has: the joints are put where his body has them, and his skin is hung on them by the weights of the male mannequin of the
+Universal Animation Library, a body made to be moved by recordings (only its weights are used, none of its motion). Paint, far levels, the cuts of a suit and the cloth of a skirt stay as they are.
+   py tools/rig/rerig.py fit  <joints.json> <model>...                 where the joints belong, measured on the body (writes nothing into the models)
+   blender -b --factory-startup --python tools/rig/mannequin.py -- <UAL1_Standard.glb> <joints.json> <mannequin.npz>
+   py tools/rig/rerig.py skin <joints.json> <mannequin.npz> [out folder] [from=folder] [only=model,model]   the new skeleton and weights into assets/models/<model>.glb (or into the folder). from=: the models as they were
+       before the first time (their old weights say what is calf and what is coat): git show <commit>:assets/models/<model>.glb. What one suit needs and the others do not stands in SUIT
+   py tools/rig/rerig.py line <mannequin.npz> <model>...   breeches under a coat: where a suit has no trousers above the thigh, one looks through the man at the first long step
+   py tools/rig/rerig.py look <model>...                   does every point under the knee hang on its own shin, and does the leg stay under the belt?
+What `fit` does, and why:
+  the middle of the body is the middle: hips, spine, chest, neck and head at x = 0, and left and right the mirror of one another (where the model stands so);
+  spine and chest where the recordings bend a back (45% and 70% of the way from the hips to the neck), not a hand's breadth under the neck;
+  elbow, wrist, knee and ankle in the middle of the limb they turn, measured on the skin round them (at most 3 cm from where they were).
+After the Ossuarian or the Seraph have been built anew here: py tools/rig/glove.py paladin_ossuarian paladin_seraph (their hands).
+After the Pilgrim has been built anew here (skin, then line): py tools/rig/hold.py paladin_pilgrim (the flaps of his coat, the fold behind its vent).
+```
+
+### `tools/rig/thumb.py`
+
+```text
+Three small cures for a finished suit or weapon, by its hand: thumbs, grips, rags. Each may be run twice, none changes the length of a file. --try says what would be done and writes nothing.
+
+A thumb is not a finger: it hangs on the hand, and it closes over the fingers it shuts in.
+
+    python tools/rig/thumb.py barbarian_pitborn ninja_shadow monk_mendicant [--try]        # --try: says what it would do and writes nothing
+
+When the skins were made anew (rerig.py) every point of a hand was given to hand, first joint and second joint by how far out it is: the thumb too. So when the four fingers close, its upper half swings back with them, over the wrist, and
+its skin stretches between the two like a flap; round a haft it stood off as a stub. Here the thumb is found (past the web the hand falls into two pieces, and the shorter one is it) and hung on the hand alone, with a soft
+passage at its root. Where the hand always has something in it (TURN), the thumb is then turned about its root and bent once at its middle until it lies over the first finger as this one lies when it is closed:
+  way   where its inner half points from the root, in the frame of the hand (x to his left, y up, z ahead, as he stood when he was made: fingers down)
+  on    where its outer half points
+These numbers were searched for with every weapon of the class (fit() in src/anim/fist.js says how far the fingers bend round each): near to fingers and haft, and not in them.
+How a fist closes is measured on the palm and the four fingers. So that a thumb is not taken for either, its points name their hand twice, the second time at no weight: palmOf() in src/anim/arms.js leaves such points out.
+Only points of the hand move, near and far; everything else in the file stays as it is, byte for byte, and so does its length. A thumb that hangs on the hand already is left alone, so it may be run twice.
+AFTER rerig.py HAS BUILT SUCH A SUIT ANEW THIS HAS TO BE RUN AGAIN.
+
+    python tools/rig/thumb.py grips [--try]
+
+Weapons are held at their origin (docs/style/gear.md). When they came in it was put at a certain part of their length (GRIP in tools/meshy/intake.py), and with these that was the pommel. SEAT says how many metres further up the haft
+the hand belongs; the box they came with (extras) says whether that has been done.
+
+    python tools/rig/thumb.py rags [--try]
+
+Two hems that did what they liked. The Monk's coat was made in one with his right trouser leg, and rides on it; a hand's breadth of its edge hung on the strip behind it and flew on by itself when he kicked: it gets the weights of the
+cloth above it. The Barbarian has a red tail before his left leg which hangs on thigh and shin and not on the cloth: standing it is a rag like the others, dead it stood in an arch over the bent knee and touched nothing, for it was made
+a hand's breadth before it. It is laid on thigh and knee, and hangs on the bones the skin beneath it hangs on.
+```
+
 ## Making: the tree (`tools/tree`)
 
 ### `tools/tree/bake.mjs`
@@ -1999,7 +2166,3 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/wear.py`
-- `tools/rig/glb.py`
-- `tools/rig/glove.py`
-- `tools/rig/mannequin.py`
-- `tools/rig/rerig.py`

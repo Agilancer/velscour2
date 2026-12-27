@@ -1,0 +1,109 @@
+# Round 16, the Character Artist: the Hanging Ossuary, first showing
+
+Judged from `looks`, `moves`, `people`, `land/rooms`, the three sheets of `props` and the three of `fights`, beside `docs/look/foes_1.jpg`. Every fault named here was cut out and enlarged 3 to 8 times. "Front", "side", "back", "face" are the upper row of a sheet; "camera 1 to 4" the four from the game camera. Left and right are those of the figure.
+
+### rope_climber: 8 APPROVE
+Works: bent double under a coil of rope, two different irons lashed where the hands were, a jaw that has come off its hinge: one idea, seen from every side and still there at phone size.
+1. [should] irons, front, side, cameras 1 to 3, `run` 8: just below each point sits a clean white ring (measured 232, 225, 233), the lightest thing on him; it reads as sticking plaster, not as a honed edge → bare steel .45 to .5, only on the inner side of the bend, running out over 4 cm into the black, roughness .35.
+2. [should] left shoulder, `run` 8: when the arm goes forward the end of the upper arm stands out of the coil as a pale blue knob → give the ring of vertices at the shoulder head half the weight of the chest, and paint the top of the arm as dark as the back (.22).
+3. [should] thighs, front: the rope that goes from one thigh to the other runs straight through the loincloth, on this side of it for one half and gone for the other → two separate lashings, one per thigh, none across.
+4. [should] coil and collar, face, side: broad flat bands with six edges and cloudy paint, more torn linen than rope → a two-strand twist in the normal map and in the paint, one turn per 4 cm, 8 sides.
+5. [should] head ring, face, side: an iron hoop that stands off the skull all round, with light between → shrink it until it lies on the skin, a dented band of rust below it.
+
+### knot_woman: 7 REJECT
+Works: the picture is excellent: a woman whose head is a ball of knots, a net for a veil, a cat's cradle between her fingers, a skirt that walks; nothing in the game looks like her.
+1. [must] both elbows, front, side, cameras 1 and 2, `atk` .19, `atk2` .77: the sleeve is two loose tubes; between them the arm is open and one looks into a black hole, and a black cup sits on the thin forearm like a bell; from the game camera there is a black ball at each elbow → close the sleeve: weld the two rims with three rings of vertices that share the weights of upper arm and forearm (.75, .5, .25), or let the forearm run 8 cm up into the upper sleeve and paint the inside of the cuff .06 brown instead of black.
+2. [must] skirt, front, back, cameras 1 to 4 and in `fights/phone`: these are not ropes; flat, angular, knobbly strips without any twist, stiff to the ground, cut off square at the end: roots or long bones, and her whole trade is rope → a clear two-strand twist in normal and paint (one turn per 6 to 8 cm, groove .10, strand .40), round section with at least 7 sides, knots as knots (a wrap of three turns), frayed tufts at the ends in place of square stumps.
+3. [should] upper arms, front, face, back: smooth brown sausages with a round top that lie against the chest without a seam → gathers at the shoulder, a cord tied round the middle, mended cloth with a weave.
+4. [should] skirt at the hip, side, back, `atk2` .77: under the belt it goes out flat and turns down at a sharp corner, a lampshade → round that bend over two more rings, let the first 15 cm hang.
+5. [should] `dieB` 1.67 and 1.93: the skirt lies there as a smooth black wedge, the ropes have sunk into the lining → lift the ropes 3 cm off the lining at the back as well, lining no lighter than .10.
+6. [should] head, skirt, waist, hair: all the same cream, so the ball of the head has nothing to stand out from → skirt ropes a step darker and tarred (.22), head and hands stay pale.
+
+### bone_lamplighter: 8 APPROVE
+Works: crooked stovepipe hat with candles on the brim, a lit ribcage for a lantern on his back, a pole of thigh bones twice his height: he is known at once from every side, and the small warm lights are the only ones in the row of nine.
+1. [should] coat, front, back, face, all cameras: soft light and dark clouds all over, neither felt nor wax nor mould; at game distance the coat is grey noise between two good things → one calm grey-brown (.24, contrast of the clouds down to a third), soot running down from the lantern, wax spilt on the shoulders, seams and hem drawn.
+2. [should] left flank, side, `walk` 4, and the inside of the tail, front: smooth pale blue panels without any paint, the lightest cloth on him, the web between sleeve and back and the lining → paint both faces, lining at .4 of the outside, roughness .9.
+3. [should] sleeves, face, `osscall` .68: the arm is a flat three-cornered sail from chest to elbow → cut the armpit 12 cm higher and give it two folds that run from the shoulder.
+4. [should] brim, face: the icicles of wax begin under the edge and are joined to no candle → let each run from its candle over the brim in one piece.
+5. [should] flames, face: hard, flat rhombs of one yellow → a soft edge, white-yellow core, blue foot, and never two alike.
+
+### hanged_one: 7 REJECT
+Works: rope, broken neck, tongue, one shoe, a bare foot and shears tied to the hand: everybody knows what he is, and nobody else in the game comes in on a rope.
+1. [must] noose, front, back, face, cameras 1 and 3: the rope ends in its coil a hand's breadth BEHIND his neck with air between, and the loop that does go round the neck is painted as flesh, so that it looks like an arm laid across his throat; the one thing he is about, the rope that holds him, does not hold him → paint the loop as the same rope as the coil, lead it from under the coil round the neck in one piece, sink it 1.5 cm into the skin with a dark weal above and below, and move the coil in until it lies behind the ear.
+2. [must] shoulders and jacket, face, back, camera 4: the sleeves are square blocks that stand up beside the neck with a pale upper edge, there is no collar and the neck comes out of a hole; from behind he is a stuffed sack → bring the tops of the sleeves down 6 cm and in 4, the shoulders sag when one hangs by the neck; add a torn collar and close the hole with it.
+3. [should] shears, front, camera 1, `atk` .66: the blades go from clean white (214, 191, 197, the lightest place on him) to an even red with hardly a transition → iron .30, honed edge .5, blood in runs and drops from the point backwards.
+4. [should] hair, face: strips cut out with pixel steps, single dots hang in the air below them → raise the cut-off value, close the alpha islands, or six thin strands as real shapes.
+5. [should] jacket and trousers, front, side: the same cloudy brown-green for both, no button, no seam, no pocket → jacket darker, trousers paler, a wet dark stain down the inside of the legs, seams.
+6. [should] eyes, face: two flat cream discs with a grey ring, both looking to the side, a puppet → bloodshot, half under the lids, one turned up.
+
+### coffin_crab: 7.5 REJECT
+Works: the best idea of the land and well built: a coffin on eight good, long, grave-black arms with real hands, nails for teeth, bones and a sleeper inside; it is read in half a second from any side.
+1. [must] all the wood, front, side, cameras 1 to 4, `fights/phone` below: the grain runs ACROSS the boards; the seams go along the coffin, the streaks stand at right angles to them, short and soft, and from the game camera the lid looks like thatch or a straw mat → turn the wood by 90 degrees on lid and sides, so that grain and seam go the same way; three or four boards each a little different in tone, end grain only at head and foot, seams as real grooves of 6 mm.
+2. [must] underside, `die` .34 to 1.84: on its back it shows a large, flat, pale blue plate (146, 149, 168) without any paint, the brightest thing in the picture, and it stays like that to the end → paint the bottom like the sides (.18, damp black in the middle, two cross battens, nails), roughness .9.
+3. [should] nail heads, front: a row of small plates hovers a finger's breadth above the lid, the shanks end below it → drive them in until the head touches the wood, a rust stain under each.
+4. [should] roots of the arms, front, side: the arm goes into whole wood with a red blot around it → a broken hole with six splinters, black inside, blood running down from it.
+5. [should] inside of lid and box, `atk` .20, `cask` .77: one pure black surface → rotten lining (.08), scratches from fingernails; it is what the player looks into when it shuts on him.
+6. [should] bones in the box, camera 1, `cask` 1.09: the only clean white on the model → bone at .45, brown in the hollows.
+
+### shroud_ray: 8 APPROVE
+Works: seen from above, where the game sees it, it is excellent: a dead face in a cloth, two hands at the tips, a wound down the back, a tail of vertebrae; a new outline that belongs to this land and to no other.
+1. [should] cloth, all cameras: white clouds with grey holes between them, the brightest large surface of the nine → down by a fifth (.42), the clouds halved, instead of them threads, seams between the eleven shrouds, brown tide marks from the hem.
+2. [should] hem, cameras 3 and 4, phone 2 and 3: round flat grey discs that are meant as holes, the same grey as the floor and without an edge → cut them out, or paint them as wet mould with a brown rim.
+3. [should] nose of the cloth, side, `walk`, `hurt` .08: it ends in front in a straight, upright edge like a cardboard box → pull the front edge down and in over the chin, 6 cm of torn overhang.
+4. [should] tail end of the cloth, side, `run` 3 and 4, `hurt` .14: a plain pale blue triangle, the lining has no paint there → same dark red-black as the rest of the underside.
+5. [should] `die` 1.51 and 1.75: the far wing remains standing upright like a board → let it fall over the body in the last .4 s, cloth lies flat when nobody breathes in it.
+
+### counterweight: 7 REJECT
+Works: the load tells everything: arms pulled long, two black drums dragging, a yoke with a ring on his back for the chain that fetches him; the mouth held open by an iron ring is a fine, nasty detail.
+1. [must] hump, front, face, cameras 1 and 2, phone 1: the lump under the yoke is as round, as smooth and as bald as a skull, larger than the head, higher and in the middle; from the game camera it IS the head, and his real head looks like a growth on the chest → break the ball: two or three edges of stones pressing through the skin, stretch marks and a stitched seam across it, a third flatter, a step darker and redder than the face; and lift the real head by 15 degrees in stance and walk so that it comes first.
+2. [must] chains on the body, face, front, side: flat ribbons with open ends that do not go through each other, and round the neck and shoulders they hang in the air without touching him → the good round links from his wrists for all of them, each link turned 90 degrees to the next and passing through it, laid 0 to 1 cm on the skin, a dark furrow where they press in.
+3. [should] weights, all cameras: two hoops and a belly make them powder kegs or oil drums → cast iron: straight or slightly tapering, a cast eye with a thick ring on top, a rim below, a number in relief, chips of rust brown; no blue in the black.
+4. [should] skin, face, front: the same fine brown speckle everywhere, like sandstone → large calm areas, blood pooled dark in forearms and hands, sores where cuffs and chains rub.
+5. [should] kilt: the same cream rag, cut and stains as on the ripened, and the two have one body between them → here a leather apron or sacking, dark (.18), tied with chain.
+6. [should] yoke, side: the ends are smooth flat discs of light grey-blue, a sawn-off plastic pipe → worn edge, a hole with a bolt, rust.
+
+### ripened: 6.5 REJECT
+Works: a face to remember, a black tongue that no longer fits into the mouth, a label on the toe, sores with cords of dark veins.
+1. [must] rope end on the left ankle, front, cameras 1, 3 and 4, `walk` 1 to 4, every `atk`: three or four stiff rods with sharp corners that stand in the air beside the foot, sometimes straight up; from the game camera it is a crank handle → 8 or more short bones in place of the 3 or 4, rounded at the joints, its lower side lies on the floor (y not under .02, not over .06 except at the ankle) and is dragged behind.
+2. [must] body, all cameras: he does not look ripe; an ordinary heavy man in even brown-olive, darker than the floor, and at phone size nothing says that this one bursts → belly a third wider and hanging over the belt, skin stretched thin and shiny there (roughness .35), going from olive at the edges through yellow-violet to a pale tight middle (.45), liver-coloured blotches where the blood has sunk; arms and head stay thin.
+3. [should] chest, face, cameras 1 and 2, phone 1: a second black hole right under the black mouth, two dots one above the other like buttons on a snowman, and beside it two smooth lumps that belong to nothing → close the hole, or make it a burst wound with ribs in it, 15 cm further out and red.
+4. [should] rope across chest and shoulder, front, side: it stands off the right shoulder in a loop, stops at the back and begins again a hand further on → lay it on in one piece, 1 cm deep in the swollen flesh, which bulges above and below.
+5. [should] kilt, front, `atk2` .62: the apron ends at mid-belly, the left thigh is bare up to the groin and the cloth stands out sideways like a tray → bring the panel round to the hip, no more than 45 degrees of swing.
+6. [should] rope rings, face, back: flat faceted hoops with cloudy paint, the arm rings as thick as bracelets → a strand twist, thinner, sunk in.
+
+### coffin_sexton: 8.5 APPROVE
+Works: the best of the land and a guardian one remembers: the broad black hat, the winch of bones and candles on a bent back, the coffin that hangs from his hand like a lantern; dark man, pale load, one can draw him from memory, and in `fights/guardian_deeds` he holds the picture from every side.
+1. [should] winch, side, `walk`, `atk` .98: it stands on four bare rods a forearm's length above the coat, nothing carries it → two wide leather straps from the frame over the shoulders and under the arms, a rolled sack between frame and back, the rods pressed 3 cm into the cloth.
+2. [should] rope with the small hook, front, side, face: two stiff pale rods with a bend at the chest, a walking stick that hangs on him → four bones more, rope paint with a twist, a third thinner, tar brown.
+3. [should] coffin lid, side, camera 2: short dashes across the lid, like cork or leather, beside sides of good, long-grained wood; in the fight it is nearly white → same boards as the sides, lengthwise, a step darker (.38).
+4. [should] sleeves, face, `osslower` .72, `osscut` .92: flat black sails with a sharp lower corner from elbow to hip → round the corner, three folds from the shoulder, a torn edge.
+5. [should] what he holds between his lips, face: three thick black bars, one takes them for cigars → coffin nails: square, half as thick, with a head, rusty.
+6. [should] back in the fight (`fights/guardian_deeds`, rows 2 and 3): between the straps one large, even plum-brown surface without seam or fold → centre seam, sweat and chafed edges under the frame, dust on the shoulders.
+
+### land: 7.5 REJECT
+Works: a real idea, held all the way through: floors of coffin lids and gratings with the deep shining through, nets with the dead in them, candles in small pools, a clear great thing in every room; the chandelier, the hoist, the bell and the last coffin are places one stops at.
+1. [must] raft: the coffins one walks on carry their grain and even their overlapping steps ACROSS, so that the room reads as a roof of shingles; only the seven pale ones with a cross are understood as coffins → grain and seams along the coffin on all of them, a lid edge with shadow round each, a cross, plate or handles on every second one, and drop the kind of wood with the horizontal steps for lids altogether.
+2. [must] shrouds: through the hanging sheet, the great thing of the room, runs a wide slanted band with edges like a knife cut, through which one sees the floor; the head and arm in it hang in the air; in the props sheet there is only a small square window there → find out what cuts it (a panel left out, or the one that opens for the camera), close it, and make the window a torn, frayed hole that shows the body behind it.
+3. [should] skins and lastcoffin: the bowls and the tub are filled with flat bright red (161, 8, 27), the foot of the coffin with orange-red, brighter than any flame in the room → `#6b0a08`, almost black in the middle, a wet highlight, a dried rim.
+4. [should] floor of lids, all rooms: each board has the same length, tone and waist from one edge of the picture to the other, a pattern of leaves more than a floor of lids → every sixth to tenth one different: missing, new wood, a name burnt in, a lid pushed aside with something looking out.
+5. [should] shaft: over (6, 3, 55), saturation .8 to .95, the blue is ink, and it stands right behind the rails, where the eye should find the edge → saturation .55, darker near the edge, the light of the deep further down and further in.
+6. [should] lamp posts, shrouds, cradle, hoist: the wood nearest to the lantern turns evenly to yellow brass → the lamp 25 cm further from the post, half the strength, so that only the side towards it is lit.
+
+### props: 6.5 REJECT
+Works: the great things have ideas and are well built from the front and from behind: the wheel with its dead, the cage of bundles, the capstan with bones for bars, the cradle, the tally board with its strokes.
+1. [must] tub, small things, front and back: staves of different length leave gaps, the hoop is broken into pieces that end in the air, below the red comes out between the staves in large pointed teeth; the shape goes through itself → sixteen even staves that touch, two closed hoops outside them, the filling a disc 4 cm under the rim and 1 cm inside, blood on the outside only as runs from the rim down.
+2. [must] rope, coil, spool and capstan: the coil is a smooth brown hose with a cut end like a sausage; on the spool sharp-edged discs cut through a drum in zigzags; in a land that hangs on ropes → one good rope (8 sides, twist in normal and paint, frayed end) used for all of them, on the spool as rounded turns that lie against each other, drum 2 cm thinner.
+3. [must] arms and heads, row of coffins, hanging shroud, net, chains: forearms with a white, closed stump float beside the body that they should belong to; behind the shroud a skull without a neck hovers in the window → each arm goes to a shoulder or comes out of a hole in cloth or wood, a neck and a chest under the skull, sleeves and bones down from white to .45.
+4. [should] the bodies in cloth, small things (lying), wheel, cage: a turned log with rings of wire at a distance from it, two pegs for feet, a flat end → head, shoulders, knees and feet pressing through, cloth folded over the toes, cords sunk in 1 cm; the bright red ones to dried brown-red.
+5. [should] chest and candle box, small things: blurred, dragged paint, plainly coarser than on the great things beside them, a skull lock that is a flat plate with two dark squares → twice the density, boards with an edge, a lock with thickness; on the candle box the skull comes apart, the back of its jaw is two loose chips with air around them: join jaw and skull.
+6. [should] fence of lids: the candle hovers 4 cm above its lid; the two ropes in the row of coffins run on straight beyond the last one → set it down, tie the ropes to the post.
+
+## Across all of them
+1. **Rope that is not rope**: knot_woman, rope_climber, ripened, the sexton's small hook, coil, spool, capstan. Flat, angular bands with cloudy paint, stiff between few bones. It is the material of this land. One master rope: 8 sides, twist in normal map and paint, darker in the grooves, frayed end, tarred brown to straw; at least 8 bones where it hangs free.
+2. **Wood with its grain across the boards**: coffin_crab, the sexton's lid, the raft, half of the coffins in the props. From the game camera it is thatch, bark or shingle. Turn the direction of the wood on every long part, once, in the builder.
+3. **One cloud over everything**: coat, skin, shroud, jacket, wood, urn, rope, all have the same soft light and dark blots, so that no material can be told from another and the figures turn to noise at 120 pixels. Clouds to a third of their strength; then weave, seams, pores, runs, wear at the edges, each only where it belongs.
+4. **Sleeves and shoulders**: open at the elbow (knot_woman), square blocks (hanged_one), flat sails (bone_lamplighter, coffin_sexton), a pale knob (rope_climber). Close the tubes, share the weights over three rings, bring the shoulder line down, give each a fold or a gather.
+5. **Faces without paint in pale blue**: underside of the coffin, flank and tail lining of the lamplighter, tail of the shroud, shoulder of the climber. The back light makes them the brightest place on the figure. Paint every back and underside at .4 of its front, roughness .9.
+6. **Foes in the tone of the floor**: in `fights/phone` the skirt of the knot woman (value .35 on .38) and the ripened (.39 on .40) have the same lightness and the same lilac as the boards they stand on. One clearly lighter or darker large group for each, and a colour of its own: tar black for her skirt, sick yellow for his belly.
+7. **Clean white in small places**: hook points, shears, bones in the box, candles, sleeves of the prop dead. White dots on a phone. Nothing but a flame over .5.
+8. **Two heavy men with one body and one kilt**: counterweight and ripened. Weights and colour tell them apart today; belly, cloth and stance should do so as well.

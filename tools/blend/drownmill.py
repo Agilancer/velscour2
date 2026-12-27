@@ -21,10 +21,11 @@ def ridge(T, P, w=.2, h=.06, seed=0, step=.24, stuff=FL):
     return T.add((np.array(V), grid(None, 4, m)[:, ::-1], np.array(U)), stuff)
 def heap(T, c, r=.5, h=.3, seed=0, n=18, rings=5, deep=1., stuff=FL, back=None):
     """Poured from above: a cone with its point worn round, run out along the ground. back: the way it does not go (there is a wall)."""
-    c = np.array(c, float); V, U = [c + UP * h * .86], [(0, 0)]
+    n = max(n, 18); r = r * .74; c = np.array(c, float);                                                    # the wide, frayed rest of it is painted on the ground (kit.js, SKIRT)
+    V, U = [c + UP * h * .86], [(0, 0)]
     for j in range(1, rings + 1):
         t = j / rings
-        for i in range(n): a = i / n * TAU; d = np.array([math.sin(a), 0, math.cos(a) * deep]); q = float(nz([d * 1.7 + seed], 1.1, seed)[0]); k = r * t * (1 + .20 * q * t); y = h * ((1 - t) ** 1.1 * (1 + .22 * float(nz([d * t * 3 + 5], 1.4, seed + 1)[0])) if j < rings else -.03); p = c + d * k + UP * y; V.append(p if back is None else p - unit(back) * max(0, (p - c) @ unit(back))); U.append((k * math.sin(a), k * math.cos(a)))
+        for i in range(n): a = i / n * TAU; d = np.array([math.sin(a), 0, math.cos(a) * deep]); q = float(nz([d * 1.7 + seed], 1.1, seed)[0]); k = r * t * (1 + t * (.20 * q + .11 * math.sin(a * 3 + seed * 1.7) + .07 * math.sin(a * 5 + seed * 2.9))); y = h * ((1 - t) ** 1.1 * (1 + .22 * float(nz([d * t * 3 + 5], 1.4, seed + 1)[0])) if j < rings else -.03); p = c + d * k + UP * y; V.append(p if back is None else p - unit(back) * max(0, (p - c) @ unit(back))); U.append((k * math.sin(a), k * math.cos(a)))
     F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
     for j in range(rings - 1):
         for i in range(n): a, b = 1 + j * n + i, 1 + j * n + (i + 1) % n; F += [(a, a + n, b), (b, a + n, b + n)]
@@ -521,7 +522,7 @@ def v_mill_reeds():
 @make
 def v_mill_drift():
     """A drift. It is warm if one puts a hand in; one should not."""
-    T = Thing('v_mill_drift', 67, sat=.6, grit=.35, light=1.25, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.05, .42, 7, n=22, deep=.8); heap(T, (.7, 0, .35), .55, .22, 8, n=16); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r, .42 * (1 - r) + .02, math.cos(a) * r * .8), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
+    T = Thing('v_mill_drift', 67, sat=.6, grit=.12, land=('flour', .20), light=1.25, blood=.12, out=256, scale=1., keeps=(.6, .35)); g = T.g; heap(T, (0, 0, 0), 1.05, .42, 7, n=22, deep=.8); heap(T, (.7, 0, .35), .55, .22, 8, n=16); limbs(T, [(.12, .25, .1), (.17, .46, .18), (.22, .56, .26)], .042); grasp(T, (.25, .60, .32), (.35, .5, .7), 1.2); [T.add(put(lump((.035, .055, .03), g, sub=1), (math.sin(a) * r, .42 * (1 - r) + .02, math.cos(a) * r * .8), (g.uniform(-80, 80), 0, 40)), 'tooth') for a, r in ((.5, .55), (2.0, .7), (3.6, .5), (4.4, .75), (5.5, .6))]; return T
 @make
 def v_mill_quern():
     """The stone he grinds with, by itself: half a metre from the middle to the rim, facing ahead. It sits in his belly and turns; now and then it goes for a walk (src/lands/drownmill/deeds.js)."""

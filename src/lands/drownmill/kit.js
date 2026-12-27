@@ -9,9 +9,17 @@
 //   first death    a ghast steps out of the cloud somebody else has left
 const TAU = Math.PI * 2, D45 = Math.PI / 4, s = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const L = (c, p, r, o = {}) => ({ c, p, r, flick: .14, soft: .7, ...o }), BILE = L([1, .80, .20], 21, 8.5, { halo: .8 }), EEL = L([.20, .55, 1], 19, 8, { flick: .30, halo: .7 }), FAT = L([1, .52, .16], 27, 9, { flick: .30, fire: 1 }), OVEN = L([1, .40, .09], 44, 11.5, { flick: .22, halo: .7 });
-const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), pool = (o, A, r = 1.8, x = 0, z = 0) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r }), beam = (o, A, r = 2.4, x = 0, z = 0) => A.zones.push({ type: 'shaft', x: o.cx + x, z: o.cz + z, r });
+const half = (o, A) => Math.min(o.w, o.h) * A.U / 2, bits = (o, A, m, n, f = {}) => A.scatter(o, m, n, { r: .45, solid: 0, ...f }), pool = (o, A, r = 1.8, x = 0, z = 0) => A.zones.push({ type: 'blood', x: o.cx + x, z: o.cz + z, r }), beam = (o, A, r = 2.4, x = 0, z = 0) => A.zones.push({ type: 'moon', x: o.cx + x, z: o.cz + z, r });
 const set = (o, A, m, x, z, f = {}) => A.put(m, o.cx + x, o.cz + z, { yaw: D45, r: 1, solid: .6, ...f });                       // measured from the middle, facing whoever comes up from the camera's side
 const LAMP = { r: .6, solid: .3 }, SACKS = { r: 1.7, solid: 1.1 }, SMALL = ['v_mill_drift', 'g_gib_skull', 'g_gib_ribs'];
+/** The bedstone, seven metres from the eye to the edge, dressed like every other: ten harps of three furrows, and flour has filled them. */
+const furrows = (x, z, n) => { const r = Math.hypot(x, z); if (r > 7.6) return 0; const w = Math.PI / 5, a = ((Math.atan2(z, x) + .2) % w + w) % w, y = r * Math.sin(a); let e = Math.max(1 - s(.14, .42, Math.abs(r - 7.1)), 1 - s(.10, .38, Math.abs(r - 1.3))); if (r > 1.3 && r < 7.1) for (const f of [.16, 1.30, 2.44]) e = Math.max(e, 1 - s(.06, .30, Math.abs(y - f))); return e * s(-.62, -.34, n); };
+/** Whatever stands in a mill has a skirt of flour, and the draught has frayed it: how far it runs out from the middle of each thing, in metres. */
+const SKIRT = { v_mill_stones: 2.7, v_mill_hopper: 2.6, v_mill_bolter: 2.6, v_mill_oven: 2.7, v_mill_sacks: 2.3, v_mill_sack: .95, v_mill_drift: 2.0, v_mill_chute: 2.0, v_mill_trough: 1.8, v_mill_rack: 1.5, v_mill_runner: 1.7, v_mill_lantern: .85, v_mill_eeljar: .7, v_mill_trap: 1.2, v_mill_boat: 2.6, v_mill_weir: 1.7, v_mill_sluice: 2.4, v_mill_post: .8, v_mill_post_b: .8, v_mill_house: 3.6, v_mill_pier: 1.6, v_mill_wheel: 2.2, v_mill_willow: 1.3, v_mill_reeds: .8, h_sacks: 1.2 };
+const skirts = (A, X, Z, n) => {
+  if (!A.skirts) { const M = A.skirts = new Map(); for (const p of A.props || []) { const r = (SKIRT[p.m] || 0) * (p.s || 1); if (!r) continue; for (let i = Math.floor((p.x - r) / 3); i <= Math.floor((p.x + r) / 3); i++) for (let j = Math.floor((p.z - r) / 3); j <= Math.floor((p.z + r) / 3); j++) { const k = i * 4096 + j; M.has(k) || M.set(k, []); M.get(k).push(p.x, p.z, r); } } }
+  const L = A.skirts.get(Math.floor(X / 3) * 4096 + Math.floor(Z / 3)); let e = 0; if (L) for (let i = 0; i < L.length; i += 3) { const a = Math.atan2(Z - L[i + 1], X - L[i]), d = Math.hypot(X - L[i], Z - L[i + 1]) / L[i + 2]; e = Math.max(e, 1 - s(.62, .86, d + .10 * Math.sin(a * 3 + L[i]) + .07 * Math.sin(a * 5 + L[i + 1] * 2) + n * .10)); } return e;
+};
 const inn = (A, X, Z) => A.inside(Math.floor(X / 4), Math.floor(Z / 4));
 /** How far back something as big as a house may stand in this room. */
 const back = (o, A, want, need) => Math.max(1.4, Math.min(want, half(o, A) - need));
@@ -29,10 +37,10 @@ export const drownmill = (LAMPS) => ({
   packs: [{ w: 3, of: [['mill_ghast', 3, 4], ['mill_sackman', 1, 2]] }, { w: 2, of: [['mill_flathand', 1, 1], ['mill_ghast', 2, 3]] }, { w: 2, of: [['mill_eel', 3, 4]] }, { w: 1.6, of: [['mill_sieve', 1, 2], ['mill_sackman', 2, 3]] }, { w: 1.4, of: [['mill_sluicer', 1, 1], ['mill_eel', 1, 2], ['mill_ghast', 0, 1]] },
     { w: 1.3, of: [['mill_stoneneck', 1, 1], ['mill_ghast', 2, 2]] }, { w: 1.3, of: [['mill_loaf', 1, 1], ['mill_sieve', 0, 1], ['mill_sackman', 1, 2]] }],
   // boards laid over the mud wherever one had to walk, and nothing but boards in the mill. The flour lies where the draught has put it: long tongues of it across the way, clear floor between them, and deep against whatever stands
-  inlay: (rm, X, Z, n, D, R, A) => (inn(A, X, Z) ? 1 : (1 - s(.75, 1.15, R + (n - .5) * .9)) * s(.26, .36, n)),
+  inlay: (rm, X, Z, n, D, R, A) => (rm?.kind === 'grindfloor' && Math.hypot(X - rm.cx, Z - rm.cz) < 7.0 ? 0 : inn(A, X, Z) ? 1 : (1 - s(.75, 1.15, R + (n - .5) * .9)) * s(.26, .36, n)),
   earth: (rm, X, Z, n, D, A) => {
     const u = X * .42 - Z * .91, v = X * .91 + Z * .42, w = Math.sin(u * .52 + 2.1 * Math.sin(v * .17 + 1.3) + n * 1.7) * .5 + .5, far = Math.sin(v * .21 + u * .06 + 2.6 * Math.sin(u * .11)) * .5 + .5, wall = D < 2.6 ? 1 - D / 2.6 : 0, k = w * .62 + far * .34 + (n - .5) * .34 + wall * .42;
-    const lo = !rm ? .80 : inn(A, X, Z) ? (rm.kind === 'chutes' || rm.kind === 'sackloft' ? .78 : .84) : .82; let e = s(lo, lo + .07, k); if (rm?.kind === 'grindfloor') { const r = Math.hypot(X - rm.cx, Z - rm.cz); e = Math.max(e * s(5.6, 7.4, r), (1 - s(.10, .42, Math.abs(r - 6.6 + (n - .5) * .8))) * s(.30, .42, n + .1)); } return e; },
+    const lo = !rm ? .80 : inn(A, X, Z) ? (rm.kind === 'chutes' || rm.kind === 'sackloft' ? .78 : .84) : .82; let e = s(lo, lo + .07, k); if (rm?.kind === 'grindfloor') e = Math.max(e * s(7.3, 8.6, Math.hypot(X - rm.cx, Z - rm.cz)), furrows(X - rm.cx, Z - rm.cz, n)); return Math.max(e, skirts(A, X, Z, n), (1 - s(.35, .95, D + n * .4)) * s(-.45, -.05, n)); },
   water: () => 0,
   /** Under the gate it goes in. Whoever hung the lamps here has not needed them for a long time. */
   gate(m, A) { const c = Math.cos(m.yaw), q = Math.sin(m.yaw); for (const k of [-1, 1]) A.put('v_mill_lantern', m.x + c * k * 3.5 + q * 1.9, m.z - q * k * 3.5 + c * 1.9, { r: .5, solid: .3, yaw: D45, force: true }); },

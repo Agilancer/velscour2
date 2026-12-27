@@ -64,7 +64,7 @@ def sheets(d, S, room=1.):
     for k, s in enumerate(names):
         f, tile, tint, rough, metal = STUFF[s]; g = sid == k
         if not g.any(): continue
-        if isinstance(f, tuple): z = np.array(f) * (1 + .42 * noise_points(np.ascontiguousarray(p[g] * 14), 0, 1., float(k), 3))[:, None]
+        if isinstance(f, tuple): z = np.array(f) * (1 + (.05 if s == 'flour' else .42) * noise_points(np.ascontiguousarray(p[g] * 14), 0, 1., float(k), 3))[:, None]
         else: T = pic(f); x = p[g] / tile; wa = w3[g]; z = sum(look_up(T, a, b) * wa[:, j:j + 1] for j, (a, b) in enumerate(((x[:, 2], -x[:, 1]), (x[:, 0], x[:, 2]), (x[:, 0], -x[:, 1])))); own = um[g][:, 2] > .5; e = look_up(T, um[g][:, 0] / tile, um[g][:, 1] / tile); z = np.where(own[:, None], e, z) * np.array(tint)
         if s in CLOTH: v, pale = worn(p[g], nn[g], s, CLOTH[s]); z = z * v[:, None]; z = z * (1 - pale[:, None]) + (z.mean(1, keepdims=True) * np.array([1.16, 1.04, .86])) * pale[:, None]
         c[g] = z; ro[g] = rough; me[g] = metal

@@ -37,4 +37,4 @@ def millboard():
     m = step(blot(42, 70) + grain * .28, .35, 1.7); full = np.clip(flo * step(blot(43, 40), -1.3, .4) * .92 + m * .20, 0, 1); full *= .55 + .45 * step(la / la.std() - (la / la.std()).mean(), -1.2, .8); c = c * (1 - full[..., None]) + np.array([.545, .525, .475]) * full[..., None] * (1 + .06 * grain)[..., None]; c = c * (1 - flo * (1 - full) * .85)[..., None]; h = .5 - flo * .5; c, h = crumbs(c, h, r, 150, 1.4, 3.4, (.74, .70, .61)); wet = step(blot(44, 80), .9, 1.8) * (1 - full) * .7; c = c * (1 - .35 * wet[..., None]); return np.clip(c, 0, 1), wet
 J = dict(millmud=(millmud, 1.1, .84), flour=(flour, .55, .98), millboard=(millboard, .85, .80))
 if __name__ == '__main__':
-    for n in sys.argv[1:] or list(J): f, k, q = J[n]; c, w = f(); out(n, c, k, q, w)
+    for n in sys.argv[1:] or list(J): f, k, q = J[n]; c, w = f(); out(n, c, k, q, None if w is None else w * .22)                    # any wetter, and the white sky lies on it in patches

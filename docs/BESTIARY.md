@@ -65,6 +65,22 @@ The harvest came in screaming, and it has not stopped working since. Ten kinds t
 | **Turnip Jack** `turnip_jack` | Three heads on the belt, one on the neck, and he is not particular which. | artillery | Bowls his own head: it hops three times and lights the field at every hop; then he puts on the next. | Knees high, like somebody who has been taught to dance by a stork. |
 | **The Scarecrow Wedding** `straw_groom` `straw_bride` `straw_parson` | *They have kept you a seat.* | guardian | **Three bodies and one life.** One comes down from the pole while the other two watch, and they change over; under two thirds all three come down; at the last third there is one left, with the straw of the others in him. | The groom mows. The bride glides. The parson counts his steps. |
 
+## Drownmill: the wheel has not noticed
+
+The river went, and the mill went on. First everybody in the Vale brought their corn, and when there was none they brought what there was. Eight kinds and a miller. **The flour is the enemy that belongs to nobody**: most of them leave it in the air, it slows whoever breathes it, and a spark sends it up, one cloud after the other. It does not ask who lit it. Dishes of burning fat stand about, every fire spell will do, and a millstone strikes sparks.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Flour Ghast** `mill_ghast` | What was left in the stones when they stopped to be dressed. Open in front, and white all through. | crowd | Throws itself open in your face; when you can see again it stands **behind you**. | Hands ahead, as one walks in a cloud. |
+| **Sack Man** `mill_sackman` | He was tied in to be delivered. Nobody has come for him, so he goes himself. | bomb | Cannot strike, so he falls on people. Dead, he bursts, and what was in him hangs there and **waits for a light**. | Two thin legs under a great deal of sack. |
+| **Miller's Hand** `mill_flathand` | His arm went between the stones on a Tuesday. It came out longer. | bruiser | Lays it flat on the floor, all four metres and a half; who stands beside it is thrown up. | Drags it behind him like washing. |
+| **Bolting Maid** `mill_sieve` | Her head is in the sieve. She has looked through it for so long that it has grown in. | artillery | Sifts over the place where you stand: flour first, then teeth. | Stiff, the hoop always level. |
+| **Sluice Keeper** `mill_sluicer` | Told to keep the gate shut. He has it on, and there is still somebody behind it. | denier | Pulls the gate up, and **the river comes**, the one that is not there: ten metres of it. | Heels first, the gate before him like a tray. |
+| **Stoneneck** `mill_stoneneck` | For witchcraft, or for short weight. They let go of him at the weir; he got up when the water had gone. | heavy | Bows. The stone strikes, and the floor hands it on to whoever thought he stood well. | From one leg to the other, never upright and never down. |
+| **Mud Eel** `mill_eel` | It ate what came down the river, and kept the arms. | ambusher | Goes into the mud where it lies; a ridge comes after you, and stops. | Slides. The arms only steer. |
+| **Sunday Batch** `mill_loaf` | A family of three in one tin, and somebody has already had a slice. | grabber | **Rises**: warm dough over everything near it, and dough does not let go of a boot. | On four arms, none of them its own. |
+| **The Miller's Second Mouth** `mill_miller` | *The first one says grace.* | guardian | The second one is in his belly, with a stone turning in it. He **rolls it out** along the floor and it comes home through whatever is white; hungry, he draws in flour, his own people and you, and gives the flour back as fire; at the end he fills the hall with it and brings the stones together. | Leans back to open, bows to shut. The small head is not asked. |
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

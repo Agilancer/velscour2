@@ -115,7 +115,7 @@ export const RANK = {
     belly_drummer: {
       round: .11, weapon: { R: [0, .04, .999], L: [0, .04, .999] },
       stance: { aR: [.52, -.84, .16], fR: [-.34, -.18, .92], hR: [-.46, -.34, .82], aL: [.52, -.84, .16], fL: [-.34, -.18, .92], hL: [-.46, -.34, .82] },
-      hurts: ['heavy', { s: 1, k: 2.1, w: 1.85, a: { f: { arms: [.86, .10, -.20], fores: [.40, .70, .58] }, b: { arms: [.70, .20, .66], fores: [.20, .40, .88] }, l: { aL: [.90, .40, .10], fL: [.50, .80, .20], aR: [.60, -.70, .30] } } }], rise: ['drag', { s: 1, dur: 2.0 }],
+      hurts: ['heavy', { s: 1, k: 2.0, w: 1.75, a: { f: { arms: [.82, -.22, .30], fores: [.46, .34, .82] }, b: { arms: [.70, .20, .66], fores: [.20, .40, .88] }, l: { aL: [.90, .40, .10], fL: [.50, .80, .20], aR: [.60, -.70, .30] } } }], rise: ['drag', { s: 1, dur: 2.0 }],
       beat: [['hR', [0, .55, 0], 1, 0], ['hL', [0, .55, 0], 1, .5], ['fR', [0, .30, 0], 1, .02], ['fL', [0, .30, 0], 1, .52], ['hips', [0, 0, 4], 1, 0], ['chest', [0, 0, -5], 1, .1], ['spine', [2.5, 0, 0], 2, .08], ['head', [0, 0, 4], 1, .2]], sway: [['hR', [0, .16, 0], 1.6], ['hL', [0, .16, 0], 1.6, 2.6], ['head', [2, 0, 3], .4]],
       clips: {
         // both sticks up, he fills himself; then as fast as it goes, left right left right, the chin on the breast, and the last one is both at once

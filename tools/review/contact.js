@@ -1,0 +1,4 @@
+// A contact sheet of models: ten to a row, seen from where the game sees them.
+//   node tools/review/contact.js out.png t_crate,t_urn,h_cart [cell=150]        about ten seconds, a minute for fifty
+const { open } = require('../tests/lib'), [out, list, cell] = process.argv.slice(2), names = list.split(','), c = +(cell || '').replace('cell=', '') || 150, cols = Math.min(10, names.length);
+(async () => { const o = await open({ viewport: { width: c * cols, height: c * Math.ceil(names.length / cols) } }); await o.page.goto(`${o.url}tools/review/viewer.html?m=${names.join(',')}&yaws=35&pitch=30&cell=${c}x${c}&cols=${cols}`); await o.page.waitForFunction('window.READY || window.FAILED', null, { timeout: 100000 }); await o.page.screenshot({ path: out }); if (o.errors.length) console.log(o.errors.slice(0, 3)); await o.close(); })();

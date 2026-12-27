@@ -104,6 +104,21 @@ def sheets(d, S, room=1.):
     h3 /= np.linalg.norm(h3, axis=1, keepdims=True); base, orm, H = np.zeros((S, S, 3), np.float32), np.zeros((S, S, 3), np.float32), np.full((S, S, 3), .5, np.float32); H[..., 2] = 1; orm[...] = (1, .85, 0); base[i] = np.clip(c, 0, 1); orm[i] = np.column_stack([np.ones(len(p)), ro, me]); H[i] = h3 * .5 + .5; return V, N, UV, F, ps, (spread(base, m), spread(orm, m), spread(H, m))
 
 
+def said(d, V, ps):
+    """What the parts say of themselves for the coarser levels (atelier.Thing.far; far.py), point by point; None if none says anything."""
+    from scipy.spatial import cKDTree; n = int(d['n'])
+    if not any(f'Z{i}' in d or f'K{i}' in d for i in range(n)): return None
+    say = np.full(len(V), far.ALL)
+    for i in range(n):
+        m = ps == i
+        if f'Z{i}' in d: say[m] = far.saying(str(d[f'Z{i}']))
+        if f'K{i}' in d and m.any(): say[m] |= far.DEAR * d[f'K{i}'][cKDTree(d[f'V{i}']).query(V[m])[1]]
+    return say
+def shut(V, N, F, s, say):
+    """How shut in every point is, of a model in which something else stands in at a distance: each only among what is drawn together with it."""
+    a = np.ones(len(V)); q = np.bitwise_and.reduce(say[F], axis=1)
+    for b in (far.MID | far.FAR, far.NEAR): f = F[(q & b) > 0]; u = np.unique(f); mp = np.zeros(len(V), int); mp[u] = np.arange(len(u)); a[u] = I.ambient(V[u], N[u], mp[f], s)
+    return a
 def loose(d, tris):
     """What a stuff made of blades may lose at a distance: whole blades, never halves of them."""
 def prop(name, d, r):
@@ -149,8 +164,8 @@ def body(name, d, r):
     cl = np.zeros(len(V))
     if r.get('skirt', 1): u = np.flatnonzero(~own); mp = np.full(len(V), -1); mp[u] = np.arange(len(u)); w = W[u]; cl[u] = I.skirt(V[u], bn, at, w, s, mp[F[(~own)[F].all(1)]], free[u])[0]; W[u] = W[u] * (1 - much[u])[:, None] + w * much[u][:, None]          # what hangs on bones of its own is nobody's skirt; nor is a chain that a book has hung on the skirt's own bones (sk3a, sk3b, sk3c)
     if cl.mean() < .012 and not W[own][:, [i for i, b in enumerate(bn) if b[:2] == 'sk']].any(): keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]
-    lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r, **({'burns': d['burns']} if 'burns' in d else {})}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
-    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **more}, ao=ao, lods=L, regions_of={**{b: 'arm' + b[-1] for b in I.FINGERS}, **{b: 'arm' + k[-1] for b, k in more.items() if k[:-1] == 'hand'}}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
+    lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True); q = {'sat': .66, 'hue': (one, 0), 'blood': .5, 'land': ('mud', .13), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F, say=say); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
+    I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height') or at['head'][1] + .2 * s), 3), parents={**I.PLANTREE, **more}, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={**{b: 'arm' + b[-1] for b in I.FINGERS}, **{b: 'arm' + k[-1] for b, k in more.items() if k[:-1] == 'hand'}}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, cloth {cl.mean():.2f}'
 
 
 def creature(name, d, r):
@@ -170,8 +185,8 @@ def creature(name, d, r):
         if q in 'LR' and b[:-1] in ('clav', 'arm', 'fore', 'hand', 'paw'): return 'arm' + q
         if q in 'LR' and b[:-1] in ('thigh', 'shin', 'hock', 'foot'): return 'leg' + q
         return 'head' if b[:3] in ('hea', 'jaw', 'ear') or b == 'neck2' else 'torso'
-    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F); h = float(r.get('height') or V[:, 1].max())
-    I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
+    q = {'sat': .66, 'hue': (one, 0), 'blood': .4, 'land': ('mud', .12), **r, **({'burns': d['burns']} if 'burns' in d else {})}; say = said(d, V, ps); q.update({} if say is None else {'ao': shut(V, N, F, s, say)}); T, ao = coat(V, N, UV, F, W, kind, bn, at, s, sh, q, S); F, L = far.levels(V, F, say=say); h = float(r.get('height') or V[:, 1].max())
+    I.write(name, V, N, UV, F, W, bn, at, T, points={k: (b, np.array(p)) for k, (b, p) in r.get('points', {}).items()}, height=round(h, 3), parents=kin, ao=ao, lods=L, **({} if say is None else {'told': 1}), regions_of={b: reg(b) for b in bn}, rig=str(d['rig']), tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips}); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {len(bn)} bones of its own'
 
 
 def job(f, out=None):

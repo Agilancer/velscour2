@@ -201,7 +201,7 @@ Photographs every piece of armour and every weapon for its button: node tools/re
 ```text
 What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
   node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
-Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed, eight moments from first to last, the time written on it.
+Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
 ```
 
 ### `tools/review/keepers.js`
@@ -1804,6 +1804,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
+- `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
 - `tools/blend/crow_heaps.py`

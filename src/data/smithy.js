@@ -1,8 +1,8 @@
 // Homunculus at work: where he stands for each thing, how large each thing is, how his hands hold what he holds, where it lies when he does not, and where the moving parts are at any moment. Numbers only, no graphics.
 // Three read it, and so they cannot disagree: live/smithy.js, which lives his day; tools/borrow/smithclips.mjs, which bends his arms until every tool meets what it is for; tools/borrow/smithy.py, which builds the tools and the yard.
 // A station has a frame of its own: he stands at its origin and looks along +z, his left is +x. All lengths are his (he was made 1.74 m tall); the town multiplies them by K.
-/** THE ONE SWITCH. false: the Hollow has its old smith and its old yard. true: the man from the sister game (npc_smith.glb), his day (live/smithy.js) and his yard. `?smith=1` in the address turns it on for one visit, to look at him. docs/briefs/smith_state.md says what is still to be seen to before it is thrown. */
-export const NEW_SMITH = false || /[?&]smith=1/.test(globalThis.location?.search || '');
+/** THE ONE SWITCH. false: the Hollow has its old smith and its old yard. true: the man from the sister game (npc_smith.glb), his day (live/smithy.js) and his yard. `?smith=0` in the address brings the old one back for one visit, to compare. docs/briefs/smith_state.md says what is still to be seen to before it is thrown. */
+export const NEW_SMITH = !/[?&]smith=0/.test(globalThis.location?.search || '');
 export const K = 1.08, D = Math.PI / 180;
 /** In the town: where he stands and which way he looks (0: +z, 90: +x). The hearth, the anvil and the wheel are the models that stood here before him: [model, size, dx, dz from where he stands, how it is turned against him]. */
 export const STATIONS = {

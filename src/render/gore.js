@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { WORLD } from './surface.js';
 import { sendRange } from './fx.js';
+import { GPU } from './gpu.js';
 
 const SPAN = 64, TILE = 16, N = SPAN / TILE, CAP = 512;
 export const SPLAT = { drop: 0, spray: 4, burst: 7, pool: 10, smear: 13, foot: 15 };                      // tiles of assets/tex/splat.webp, 4 x 4
@@ -13,11 +14,16 @@ export class Gore {
     this.R = R; this.rt = new THREE.WebGLRenderTarget(size, size, { format: THREE.RGFormat, depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearFilter }); this.held = new Int32Array(N * N * 2).fill(1e6); this.spills = this.count = 0; this.dry = 0;
     WORLD.tGore.value = this.rt.texture; WORLD.uGore.value.set(SPAN, 1 / size, 1, 0); this.cam = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1); const g = this.g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     this.a = new THREE.InstancedBufferAttribute(new Float32Array(CAP * 4), 4).setUsage(THREE.DynamicDrawUsage); this.b = new THREE.InstancedBufferAttribute(new Float32Array(CAP * 4), 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute('a', this.a); g.setAttribute('b', this.b);
-    const m = new THREE.ShaderMaterial({ uniforms: { t: { value: splats } }, depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    const U = { t: { value: splats } }, most = { depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor };
+    const m = GPU.on ? GPU.shade({ name: 'spill', uniforms: U, attrs: { a: 'vec4', b: 'vec4' }, ...most,
+      vert: 'let c = cos(b.x); let s = sin(b.x); var p = position.xy * a.zw; p = vec2f(p.x * c - p.y * s, p.x * s + p.y * c) + a.xy; var u = (position.xy + .5) * .96 + .02; let t = floor(b.y + .5); u = (u + vec2f(t % 4., floor(t / 4.))) / 4.; v1 = vec4f(u, b.z, 0.); gl_Position = projectionMatrix * modelViewMatrix * vec4f(p, 0., 1.);',
+      frag: 'let v = T(t, vec2f(v1.x, 1. - v1.y)).r * v1.z; var fresh = 0.; if (v > .04) { fresh = 1.; } gl_FragColor = vec4f(v, fresh, 0., 1.);' })
+      : new THREE.ShaderMaterial({ uniforms: U, ...most,
       vertexShader: 'attribute vec4 a, b; varying vec2 u; varying float k; void main(){ float c = cos(b.x), s = sin(b.x); vec2 p = position.xy * a.zw; p = vec2(p.x * c - p.y * s, p.x * s + p.y * c) + a.xy; u = (position.xy + .5) * .96 + .02; float t = floor(b.y + .5); u = (u + vec2(mod(t, 4.), floor(t / 4.))) / 4.; k = b.z; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 0., 1.); }',
       fragmentShader: 'uniform sampler2D t; varying vec2 u; varying float k; void main(){ float v = texture2D(t, vec2(u.x, 1. - u.y)).r * k; gl_FragColor = vec4(v, v > .04 ? 1. : 0., 0., 1.); }' });
     this.scene = new THREE.Scene(); this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.scene.add(this.mesh);
-    this.dryer = new THREE.Mesh(new THREE.PlaneGeometry(2, 2).translate(.5, .5, 0), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, vertexShader: 'void main(){ gl_Position = vec4(position.xy * 2., 0., 1.); }', fragmentShader: 'void main(){ gl_FragColor = vec4(1., .94, 1., 1.); }' })); this.dryer.frustumCulled = false; this.s2 = new THREE.Scene(); this.s2.add(this.dryer);
+    this.dryer = new THREE.Mesh(new THREE.PlaneGeometry(2, 2).translate(.5, .5, 0), GPU.on ? GPU.shade({ name: 'dry', uniforms: {}, depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, vert: 'gl_Position = vec4f(position.xy * 2., 0., 1.);', frag: 'gl_FragColor = vec4f(1., .94, 1., 1.);' }) : new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, vertexShader: 'void main(){ gl_Position = vec4(position.xy * 2., 0., 1.); }', fragmentShader: 'void main(){ gl_FragColor = vec4(1., .94, 1., 1.); }' })); this.dryer.frustumCulled = false; this.s2 = new THREE.Scene(); this.s2.add(this.dryer);
+    if (GPU.on) { this.wiper = new THREE.Mesh(this.dryer.geometry, GPU.shade({ name: 'wipe', uniforms: {}, depthTest: false, depthWrite: false, blending: THREE.NoBlending, vert: 'gl_Position = vec4f(position.xy * 2., 0., 1.);', frag: 'gl_FragColor = vec4f(0.);' })); this.wiper.frustumCulled = false; this.s3 = new THREE.Scene(); this.s3.add(this.wiper); }      // WebGPU empties a whole picture or none of it: a corner of it is emptied by drawing nothing over it
   }
   /** Spill some: centre, width and length in metres, turn, tile, 0..1. */
   splat(x, z, w, l = w, turn = Math.random() * 6.28, tile = 0, k = 1) {
@@ -34,7 +40,7 @@ export class Gore {
   /** How bloody is it here? A rough answer kept on the side, for skills that drink it. */
   update(dt, cx, cz) {
     const { R, held } = this, tx = Math.round(cx / TILE), tz = Math.round(cz / TILE), size = this.rt.width, px = size / N; let bound = false; const old = R.getRenderTarget(), auto = R.autoClear; R.autoClear = false;
-    for (let j = tz - 2; j < tz + 2; j++) for (let i = tx - 2; i < tx + 2; i++) { const a = ((i % N) + N) % N, b = ((j % N) + N) % N, o = (b * N + a) * 2; if (held[o] === i && held[o + 1] === j) continue; held[o] = i; held[o + 1] = j; if (!bound) { R.setRenderTarget(this.rt); bound = true; } this.rt.scissorTest = true; this.rt.scissor.set(a * px, b * px, px, px); R.setRenderTarget(this.rt); R.setClearColor(0, 0); R.clear(true, false, false); }
+    for (let j = tz - 2; j < tz + 2; j++) for (let i = tx - 2; i < tx + 2; i++) { const a = ((i % N) + N) % N, b = ((j % N) + N) % N, o = (b * N + a) * 2; if (held[o] === i && held[o + 1] === j) continue; held[o] = i; held[o + 1] = j; if (!bound) { R.setRenderTarget(this.rt); bound = true; } this.rt.scissorTest = true; if (this.wiper) { this.rt.scissor.set(a * px, size - (b + 1) * px, px, px); R.setRenderTarget(this.rt); R.render(this.s3, this.cam); } else { this.rt.scissor.set(a * px, b * px, px, px); R.setRenderTarget(this.rt); R.setClearColor(0, 0); R.clear(true, false, false); } }      /* there the rows of a picture are counted from the top */
     if (this.rt.scissorTest) { this.rt.scissorTest = false; R.setRenderTarget(this.rt); }
     this.dry += dt; if (this.dry > 2.5) { this.dry = 0; R.setRenderTarget(this.rt); R.render(this.s2, this.cam); bound = true; }
     if (this.count) {

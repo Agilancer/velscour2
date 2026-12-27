@@ -11,6 +11,9 @@ def bleed(T, p, d=(0, -1, 0), r=.03, L=.18, n=3, k=.9):
     p, d = np.array(p, float), unit(d); s = unit(np.cross(d, T.g.normal(size=3))); T.spot(p, r * 1.5, (.12, .030, .020), k * .55, .8); T.spot(p, r, (.17, .016, .012), k, .42)
     for i in range(n): o = p + s * T.g.uniform(-.9, .9) * r; l = L * T.g.uniform(.35, 1.); T.spot(o, r * T.g.uniform(.18, .34), (.16, .016, .012), k * .9, .45, o + d * l + s * T.g.normal(0, .06) * l)
     for _ in range(3): T.spot(p + s * T.g.normal(0, 2.2) * r + d * T.g.uniform(-1, 2) * r, r * .16, (.15, .016, .012), k * .8, .5)
+def cold(T, at, k=1., col=(.14, .14, .19), much=.55):
+    """livid() for somebody who has clothes on: only what the frost has done to his hands."""
+    for q in 'LR': h = at['hand' + q]; d = unit(h - at['fore' + q]); T.spot(h + d * .02 * k, .070 * k, col, much * .5, .6, h + d * .06 * k); T.spot(h + d * .13 * k, .060 * k, (.09, .08, .11), much, .6, h + d * .20 * k)
 def bare(T, keep, part=0, soft=1):
     """What nobody will ever see of him under his coat is not there: only the triangles that keep(points) names stay. Saves a third of the body, and nothing of it can come through the cloth."""
     P = T.P[part]; V, F = P['V'], P['F']; m = np.asarray(keep(V)); f = F[m[F].any(1)]; u = np.unique(f); mp = np.full(len(V), -1); mp[u] = np.arange(len(u)); P['V'], P['F'] = V[u], mp[f]
@@ -84,12 +87,34 @@ def spats(T, at, tall=.30, r=.064, k=1., stuff='barr_felt', sides='LR', toe=.052
     for q in sides:
         s = 1 if q == 'L' else -1; shoe(T, at, q, stuff='boots', tall=.10, r=.050, toe=toe, k=k, tris=tris, seed=seed, heel=.016); h, e = at['foot' + q], at['shin' + q]; d = unit(e - h); P = [h - d * .030 * k, h + d * .02 * k, h + d * tall * .5 * k, h + d * tall * .92 * k, h + d * tall * k]; T.pipe(P, np.array([.074, .060, .068, r * 1.05, r]) * k, 12, stuff=stuff, bone='shin' + q, deep=.03, shape=lambda a, i: 1 + .03 * math.cos(4 * a + i * 1.3)); o = np.array([s, 0, .1])
         for i in range(6): t = .03 + tall * i / 6.6; rr = np.interp(t, [0, tall * .5, tall], [.061, .069, r * 1.06]); T.add(lump(.0075 * k, T.g, h + d * t * k + unit(o - d * (o @ d)) * rr * k, 0, 1), 'barr_brass', bone='shin' + q)
+def garb(T, at, stuff, trunk=None, arms=None, legs=None, wide=1., deep=1., folds=.010, cell=.0065, tris=2600, seed=1, hollow=.06, soft=.022, extra=None, fine=.0026, wall=.011, sides='LR', legsides='LR', rest=(1., 1.), dark=DARK, hem_=None):
+    """wear.py's garment, cut by a regimental tailor: it hangs from the shoulder and from the hip bone, is taken in at the waist, lies flat in front, and its folds run out from where something pulls: the point of the shoulder, the armpit, the crook of the arm, the hip, the fork, the hollow of the knee, and where a leg is stuffed into its gaiter. No rings."""
+    C = Clay(cell); q = Frame(at, wide, deep); k = q.k; ends, J, L = [], [], []; Z = np.array([0, 0, 1.])
+    if trunk:
+        a, b, c = trunk; e = lambda x, y, z, r, k_, bone: C.egg(q(x, y, z), np.maximum(np.array(r), .02) * [wide * k, k, deep * k], q.R(y), k_ * k, 1, bone); e(0, 1.36, .000, (.154 + a * .85, .175, .104 + a * .66), .026, 'chest'); [e(s * .088, 1.488, -.010, (.092, .030 + a * .5, .048 + a * .5), .026, 'chest') for s in (-1, 1)]; e(0, 1.15, .002, (.134 + b * .60, .17, .094 + b * .50), .042, 'spine'); e(0, .985, .000, (.138 + c * .9, .110, .102 + c * .75), .034, 'hips')
+    def add(p, d, r, reach, n, much): L.append((np.array(p, float), unit(d), r, reach * k, n, much, len(L)))
+    for s in sides if arms else '':
+        r0, r1, r2 = np.array(arms) * [.93, .88, .94]; A, E, H = at['arm' + s], at['fore' + s], at['hand' + s]; X = E + (H - E) * rest[0]; d = unit(H - E); w = unit(E - A); C.cap(A - (E - A) * .04, E, r0, r1, .026, bone='arm' + s); C.cap(E, X, r1 * .98, r2, .016, bone='fore' + s); C.cap(X - d * hollow, X + d * .12, max(.012, r2 - wall), r2 - wall * .5, .004, -1, 'fore' + s); ends.append((X, d, r2)); add(A + UP * r0 * .8, w, r0, .15, 7, .9); add(A - UP * r0 * .8 + w * .03, w, r0, .13, 9, 1.1); rest[0] > .3 and add(E + Z * r1 * .9, unit(H - A), r1, .105, 9, 1.35)
+    for s in legsides if legs else '':
+        r0, r1, r2 = np.array(legs) * [.95, .90, .97]; A, E, H = at['thigh' + s], at['shin' + s], at['foot' + s]; X = E + (H - E) * rest[1]; d = unit(H - E); o = np.array([1. if s == 'L' else -1., 0, 0]); C.cap(A, E, r0, r1, .030, bone='thigh' + s); C.cap(E, X, r1 * .98, r2, .016, bone='shin' + s); C.cap(X - d * hollow, X + d * .12, max(.012, r2 - wall), r2 - wall * .5, .004, -1, 'shin' + s); ends.append((X, d, r2)); add(A + o * r0 * .9 + UP * .03 * k, unit(E - A), r0, .20, 6, .8); add(A - o * r0 * .6 + Z * r0 * .5, unit(E - A), r0, .17, 8, 1.1); rest[1] > .1 and add(E - Z * r1 * .9, unit(H - A), r1, .125, 9, 1.3)
+        J.append((X, d, r2, seed + (s == 'R')))
+    if extra: extra(C, q)
+    def rough(V, N):
+        flat = 1 - .60 * sst(.45, .92, N[:, 2]) * (np.abs(V[:, 0]) < .16 * wide * k) * (V[:, 1] > at['spine'][1] - .02 * k); h = folds * (.50 * nz(V * [1, .28, 1], 8, seed) - .35 * np.abs(nz(V * [1, .4, 1], 6, seed + 3)))
+        for p, d, r, R, n, much, i in L:
+            v = V - p; t = v @ d; u = unit(np.cross(d, [.13, .21, 1.])); w = np.cross(u, d); a0 = math.atan2(*(lambda z: (z @ u, z @ w))((p - p) + N[np.argmin(np.linalg.norm(v, axis=1))])); rad = v + N * 0; x = np.linalg.norm(v, axis=1); side = np.sqrt(np.maximum(x * x - t * t, 0)) * np.sign(rad @ (u * math.cos(a0) - w * math.sin(a0)) + 1e-9); phi = np.arctan2(t, side); f = np.exp(-(x / R) ** 1.7) * sst(0, .035 * k, x); h += folds * much * f * (.62 - 1.25 * np.abs(np.sin(phi * n * .5 + 1.4 * nz(V, 5, seed + 11 + i))) ** .8)
+        for X, d, r, sd in J:                                              # where the leg is stuffed into something the cloth breaks once or twice, aslant, more behind than in front
+            t = (V - X) @ d; m = np.linalg.norm(V - X - np.outer(t, d), axis=1) < r * 2.2; a = np.arctan2(V[:, 0] - X[0], V[:, 2] - X[2]); h += folds * 1.0 * m * np.exp(-((t + .050 * k) / (.040 * k)) ** 2) * np.sin(t / k * 88 + 2.4 * np.cos(a + sd) + 2 * nz(V, 6, sd + 5)) * (.75 - .35 * np.cos(a))
+        return h * flat + fine * nz(V, 38, seed + 7, 2) * .8
+    V, F, n = C.skin(rough); v, f = fewer(V, F, tris); T.add((v, f, None), stuff, bone='*', fine=(V, n), W=C.weights(v, soft)); T.P[-1]['full'] = (V, F)
+    for X, d, r in ends: T.spot(X - d * (hollow * .9), r * .84, dark, 1., .98, X - d * .012); T.spot(X, r * 1.25, (.075, .058, .046), .45, .95)
+    return v, f
 def jacket(T, at, stuff='barr_blue', trunk=(.034, .024, .026), arms=(.070, .055, .048), stand=.050, neck=.070, extra=None, **o):
     """The coat above the waist, cut close, with the stand of a collar on it that no neck shows under."""
     n, k = at['neck'], at['neck'][1] / 1.56
     def more(C, q): C.on('neck'); C.cap(n + np.array([0, -.075, -.004]) * k, n + np.array([0, stand - .012, .008]) * k, (neck + .026) * k, (neck + .004) * k, .030); C.on('neck'); C.cap(n + np.array([0, -.010, .004]) * k, n + np.array([0, stand + .10, .014]) * k, (neck - .010) * k, (neck - .006) * k, .004, -1); extra and extra(C, q)
     return garb(T, at, stuff, trunk=trunk, arms=arms, extra=more, **o)
-def tails(T, at, body, stuff='barr_blue', lining='barr_drill', seed=1, long=.44, gap=(.17, .40), flare=1.28, torn=.30, off=.012, tris=1300, turned=.085, y=None, nu=34, nv=12, frames=18, split=.10, wind=None):
+def tails(T, at, body, stuff='barr_blue', lining='barr_drill', seed=1, long=.44, gap=(.17, .40), flare=1.28, torn=.30, off=.022, tris=1300, turned=.085, y=None, nu=34, nv=12, frames=18, split=.10, wind=None):
     """What hangs from the waist of the coat: two tails, cut away in front, slit behind, the corners turned back so that one sees the other cloth. body: [(V, F)...] it lies on; gap: how far the front stands open at the waist and at the hem (share of half the round)."""
     g = np.random.default_rng(seed); k = at['neck'][1] / 1.56; Vb, Fb, o = [], [], 0
     for v, f in body: Vb.append(v); Fb.append(np.asarray(f) + o); o += len(v)

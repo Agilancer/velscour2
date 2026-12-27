@@ -2,7 +2,7 @@
 
     blender -b --factory-startup -P tools/blend/run.py -- barr_mounts <where> [gun_crew sewn_lancer]"""
 from barr_wear import *
-from crowbeasts import four
+from folk import four
 from mathutils import Vector
 BOOK = {}
 def make(f): BOOK[f.__name__] = f; return f

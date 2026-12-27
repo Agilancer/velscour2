@@ -13,8 +13,8 @@ def rank_and_file():
     """He froze at attention, and he was told that nobody falls out until the roll has been called. His hands have grown on to the musket."""
     T = Thing('rank_and_file', 201, body=1, sat=.86, light=1.0, blood=.20, height=1.86, S=1024, out=1024, land=('hoar', .16), fingers=0); g = T.g; at = T.at = joints(1.86, .94, 1.04, 1.03, .50, -.02, neck=.96); k = at['neck'][1] / 1.56
     q = man(T, at, wide=.94, deep=.92, gaunt=.72, bulk=.92, tris=5200, stuff=SKIN, head=dict(mouth=.42, nose=.60, eyes=.75, gaunt=.95, ears=(1, 0), brow=1.15, jaw=1.05, long=1.06), hands=dict(L=dict(curl=.62, splay=.06), R=dict(curl=1.0, splay=.02)), feet=None, claws=.002, seed=5)
-    p, hk, m = q.head; teeth(T, p, hk, m, n=8, gone_=.35); livid(T, at, k, (.13, .13, .17), .55, (.075, .068, .066))
-    bare(T, shows(at, k)); V, F = jacket(T, at, wide=.94, deep=.94, folds=.007, tris=2500, seed=11, rest=(.97, 1.)); L = garb(T, at, 'barr_drill', trunk=(-.07, -.012, .020), legs=(.096, .070, .050), wide=.94, folds=.010, tris=1900, seed=12, rest=(1., .72)); H = at['hips'][1]
+    p, hk, m = q.head; teeth(T, p, hk, m, n=8, gone_=.35); cold(T, at, k)
+    bare(T, shows(at, k)); V, F = jacket(T, at, trunk=(.034, .024, .004), wide=.94, deep=.94, folds=.007, tris=2500, seed=11, rest=(.97, 1.)); L = garb(T, at, 'barr_drill', trunk=(-.045, -.016, .024), legs=(.096, .070, .050), wide=.94, folds=.010, tris=1900, seed=12, rest=(1., .72)); H = at['hips'][1]
     tails(T, at, [(V, F), L], seed=13, long=.50, torn=.36); collar(T, at, k=k); cuffs(T, at, .052, k=k); boards(T, at, k, fringe=False); belts(T, at, V, F, .050); buttons(T, V, F, [at['neck'][1] - .06 * k - i * .052 * k for i in range(7)], (-.052 * k, .052 * k), k)
     spats(T, at, .30, .074, k, seed=14); pack(T, at, V, F, '17', k); shako(T, p, hk, no='17', tilt=(-3, 0, 4), h=.165, broken=(.9, .5))
     c, f, d, u = palm(at, 'R', k); musket(T, c - f * .50 * k, c + f * .92 * k, u, 'handR', k); T.coil(c, f, .032 * k, 2, .006 * k, bone='handR', stuff='barr_linen')

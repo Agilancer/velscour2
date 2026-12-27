@@ -96,9 +96,17 @@ def flesh(P, Nl):
     w = np.abs(Nl) ** 4; w /= w.sum(1, keepdims=True) + 1e-9; k = 1 / .42; return sum(look_up(FLESH, u * k, v * k) * w[:, i:i + 1] for i, (u, v) in enumerate(((P[:, 2], -P[:, 1]), (P[:, 0], P[:, 2]), (P[:, 0], -P[:, 1]))))
 
 
+def hang(V, W, bn, at, s):
+    """Arms are modelled stretched out and carried hanging down: what looks up on them here looks aside later. 0 on the shoulder, 1 from a hand's breadth below it: frost settles only on what looks up when somebody stands there."""
+    h = np.zeros(len(V))
+    for q in 'LR':
+        if 'arm' + q in bn and 'hand' + q in at: d = at['hand' + q] - at['arm' + q]; h += W[:, [bn.index(b + q) for b in ('arm', 'fore', 'hand') if b + q in bn]].sum(1) * np.clip(((V - at['arm' + q]) @ (d / np.linalg.norm(d)) / s - .03) / .10, 0, 1)
+    return np.clip(h, 0, 1)
+
+
 def coat(V, N, UV, F, W, kind, bn, at, s, sheets, r, size=S):
     """New paint in our hand: lifted out of the black, its colours held together, relief in every surface, and then what happened to it."""
-    B, O, H = sheets; ao = I.ambient(V, N, F, s); arms = W[:, [bn.index(b) for b in bn if b[:4] in ('hand', 'fing', 'tipL', 'tipR')]].sum(1); hd = W[:, bn.index('head')] if 'head' in bn else np.zeros(len(V)); A, m = raster(UV, F, np.column_stack([V, N, ao, arms, hd, kind]).astype(float), S); idx = np.where(m); at_ = lambda k, d: r.get(k, d)
+    B, O, H = sheets; ao = I.ambient(V, N, F, s); arms = W[:, [bn.index(b) for b in bn if b[:4] in ('hand', 'fing', 'tipL', 'tipR')]].sum(1); hd = W[:, bn.index('head')] if 'head' in bn else np.zeros(len(V)); A, m = raster(UV, F, np.column_stack([V, N, ao, arms, hd, kind, hang(V, W, bn, at, s)]).astype(float), S); idx = np.where(m); at_ = lambda k, d: r.get(k, d)
     P, Nl = A[..., :3], A[..., 3:6]; Nl = Nl / (np.linalg.norm(Nl, axis=-1, keepdims=True) + 1e-9); AO, HA, HD, KD = (A[..., i] for i in range(6, 10)); p, nl = P[idx], Nl[idx]; put = lambda v: (lambda z: (z.__setitem__(idx, v), z)[1])(np.zeros((S, S) + v.shape[1:], np.float32)); fill = lambda a: spread(a, m)
     noise = lambda f, seed=0, o=3, st=(1, 1, 1): put(noise_points(np.ascontiguousarray(p / s * np.array(st, float)), 0, float(f), float(seed), o).astype(np.float32)); bend, px = bends(P, Nl, m); k1, k2 = (inside(np.clip(bend, -400, 400), m, q) * px * q * 2.2 for q in (1.4, 4.)); crease = np.clip(step(-k1, .08, .5) * .7 + step(-k2, .08, .6), 0, 1.2); edge = np.clip(step(k1, .10, .55) * .6 + step(k2, .10, .6) * .7, 0, 1.1)
     # ---- lightness: ours; colour: theirs, calmer, and drawn towards the land's own
@@ -116,7 +124,7 @@ def coat(V, N, UV, F, W, kind, bn, at, s, sheets, r, size=S):
     # ---- what the land does to a body: it settles on what looks up and creeps along the folds
     if 'land' in r:
         n, amt = r['land']; col, ro = SKIN[n]; col = np.array(col); big = noise(5.5, 41) * 1.1 + noise(17, 42) * .7 + noise(60, 43, 2) * .28; up = Nl[..., 1] * .55 + .1
-        a = {'moss': up + crease * .5, 'frost': up + edge * .5, 'hoar': up * 1.3 + edge * .7, 'ash': up, 'ember': -.05 + (1 - AO) * .2, 'wax': up * 1.2 + HD * .25, 'dust': up + crease * .7, 'spore': up + crease * .3, 'web': (1 - AO) * 1.2, 'mud': 1.3 - P[..., 1] / (.55 * s)}[n] + big * .85; q = np.quantile(a[m], 1 - amt); w = .32 if n in ('mud', 'ash', 'dust') else .14; k = step(a, q - w * .4, q + w); f = .72 + .28 * np.clip(noise(38, 44, 3) * 2.4, -1, 1) + .10 * np.clip(G, -1, 1)
+        a = {'moss': up + crease * .5, 'frost': up + edge * .5, 'hoar': Nl[..., 1] * (1 - A[..., 10]) * 2.3 + edge * .5 * (1 - .7 * A[..., 10]) - 1.6 * (Nl[..., 1] * (1 - A[..., 10]) < .12), 'ash': up, 'ember': -.05 + (1 - AO) * .2, 'wax': up * 1.2 + HD * .25, 'dust': up + crease * .7, 'spore': up + crease * .3, 'web': (1 - AO) * 1.2, 'mud': 1.3 - P[..., 1] / (.55 * s)}[n] + big * .85; q = np.quantile(a[m], 1 - amt); w = .32 if n in ('mud', 'ash', 'dust', 'hoar') else .14; k = step(a, q - w * .4, q + w); f = .72 + .28 * np.clip(noise(38, 44, 3) * 2.4, -1, 1) + .10 * np.clip(G, -1, 1)
         if n == 'ember': k = k * .92; v = np.abs(noise(7, 51, 2) + noise(19, 52, 2) * .35); v2 = np.abs(noise(16, 53, 2)); line = np.clip(step(.055 - v, 0, .045) + step(.03 - v2, 0, .025) * .6, 0, 1) * k; c = c * (1 - k[..., None] * .8) + col * f[..., None] * k[..., None] * .8; hgt = hgt - line * 2.2 + k * .3; e += line[..., None] * np.array([1., .32, .06]) * (1.1 + .6 * noise(6, 54))[..., None]; c = c * (1 - .4 * line[..., None]) + line[..., None] * np.array([.9, .3, .06]) * .6
         else: q2 = .92 if n in ('frost', 'wax', 'moss') else .8; c = c * (1 - k[..., None] * q2) + np.clip(col * f[..., None] * (.55 + .45 * AO)[..., None], 0, 1) * k[..., None] * q2; hgt = hgt * (1 - k * .6) + k * {'moss': 1.4, 'frost': .9, 'wax': 1.6}.get(n, .4) + k * noise(70, 45, 2) * {'moss': 1.8, 'spore': 1.5, 'frost': .9, 'web': 1.2}.get(n, .5) * 2; M *= 1 - k * .95
         if n == 'wax': d = step(noise(26, 46, 2, (1, .07, 1)) + noise(60, 47, 2, (1, .12, 1)) * .4 - .30 + a * .25, .05, .22) * (1 - k); c = c * (1 - d[..., None] * .8) + col * .92 * d[..., None] * .8; hgt += d * 1.5; k = np.maximum(k, d)

@@ -1,6 +1,6 @@
 // The Abandoned Barracks, everything of it: fetched when somebody goes there (lands/bring.js).
-import { barracks } from './kit.js'; import { RANK } from './rank.js'; import { TRADES } from './trades.js'; import { MOUNTS } from './mounts.js'; import { TRUMPETER } from './trumpeter.js'; import { RollCall } from './only.js';
-const ALL = [RANK, TRADES, MOUNTS, TRUMPETER], of = (k) => Object.assign({}, ...ALL.map((q) => q[k])), made = (k) => (tools) => Object.assign({}, ...ALL.map((q) => q[k](tools))), foes = of('foes');
+import { barracks } from './kit.js'; import { RANK } from './rank.js'; import { TRADES } from './trades.js'; import { MOUNTS } from './mounts.js'; import { STAFF } from './staff.js'; import { TRUMPETER } from './trumpeter.js'; import { RollCall } from './only.js';
+const ALL = [RANK, TRADES, MOUNTS, STAFF, TRUMPETER], of = (k) => Object.assign({}, ...ALL.map((q) => q[k])), made = (k) => (tools) => Object.assign({}, ...ALL.map((q) => q[k](tools))), foes = of('foes');
 export const land = {
   kit: (L) => { const K = barracks(L); K.packs = K.packs.filter((p) => p.of.every(([k]) => foes[k])); if (!K.packs.length) K.packs = [{ w: 1, of: [['barrow_wight', 3, 4]] }]; return K; },
   foes, who: of('who'), die: of('die'), is: of('is'), falls: of('falls'), own: of('own'), beasts: of('beasts'), aim: of('aim'), deeds: made('deeds'), voices: made('voices'), only: RollCall,

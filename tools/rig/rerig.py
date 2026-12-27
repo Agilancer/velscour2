@@ -9,7 +9,8 @@ Universal Animation Library, a body made to be moved by recordings (only its wei
 What `fit` does, and why:
   the middle of the body is the middle: hips, spine, chest, neck and head at x = 0, and left and right the mirror of one another (where the model stands so);
   spine and chest where the recordings bend a back (45% and 70% of the way from the hips to the neck), not a hand's breadth under the neck;
-  elbow, wrist, knee and ankle in the middle of the limb they turn, measured on the skin round them (at most 3 cm from where they were)."""
+  elbow, wrist, knee and ankle in the middle of the limb they turn, measured on the skin round them (at most 3 cm from where they were).
+After the Ossuarian or the Seraph have been built anew here: py tools/rig/glove.py paladin_ossuarian paladin_seraph (their hands)."""
 import sys, os, json
 import numpy as np
 from scipy.spatial import cKDTree

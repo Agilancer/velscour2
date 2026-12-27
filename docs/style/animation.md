@@ -48,7 +48,12 @@ Paladin the shield · Ranger the arrowhead · Wizard the staff · Necromancer th
 11. **Every deed has an ending of its own.** What is held after the hit is what the eye keeps. Two deeds cut from the same seconds of the same recording are one deed, whatever was written on top.
 12. **The damage falls where the weapon is.** In the picture of the event the weapon is before him and at the foe, not behind his head and not long past.
 13. Whoever travels has steps under him: a dash or a charge is a run or a leap, never one boot that is pushed over the floor.
-14. **At peace the weapons are stowed** ([`gear.md`](gear.md), "Stowed"): standing, walking and running with free hands is a way of moving of its own, not the fight with the weapon left out. Drawing never holds up a blow. The Paladin is the first; how far it is stands there.
+14. **Whoever has struck stands.** From the hit on, both boots are on the floor, or one flat and the other on its ball, and what was driven into the ground is in the ground: measured, 0 to 5 cm (`landed.mjs`; `landed.mjs <hero> deed=great` prints soles, weapon and hips over the floor). The Paladin's great stroke hung 12 to 23 cm in the air for half a second and its mace 36 cm over the stones; his makers had looked at it many times and seen a kneeling man. A clip says it with `soles` and `stones`.
+15. **What is hit lies before him and is seen.** The breast turns to the foe at the hit; a shield swung out like a door does not cover the weapon from the front, and the head of a mace stands beside or before the boot, not behind it.
+16. **A boot stands or it steps.** Inside a deed too: it is never pushed over the floor while the body turns above it. `glide.mjs` measures it (50 cm a deed, 100 a skill, the way of both boots while they touch): 31 of the Paladin's 69 deeds slid, the worst 2.9 m. A clip says it with `steps`, a hero with `moves.tread`.
+17. **The arm lies behind its shield.** No steel of the sleeve comes out on the painted side (`forearm.mjs`): in 69 of 89 deeds it did, the run and the guard among them, and nobody had seen it on the sheets before a critic did.
+18. **Who falls, falls as things fall.** From 1 m up to the floor takes .45 s, not .1. What he drops leaves his hand while he is still falling.
+19. **At peace the weapons are stowed** ([`gear.md`](gear.md), "Stowed"): standing, walking and running with free hands is a way of moving of its own, not the fight with the weapon left out. Drawing never holds up a blow. The Paladin is the first; how far it is stands there.
 
 ## The signature and the great stroke
 
@@ -106,7 +111,10 @@ Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); wh
 - [ ] The way home after every blow: `home.mjs` without a `!`; no sheet shows it
 - [ ] Every deed against the three blows and the two signs, from the hit on, by eye: no two end alike. `twins.mjs` takes in every form of a skill, the plain blows and the signs, but not how a shield or a book is turned
 - [ ] The picture of the event of every deed that hurts: the weapon is there
+- [ ] After the hit he stands: `landed.mjs` says 0 for him, and `deed=great` shows the weapon within 5 cm of the floor it was driven into
 - [ ] Running, from the game's camera, from all sides: what he holds is seen, and so is his face
+- [ ] No boot is pushed over the floor in a blow: `glide.mjs <hero>` and `glide.mjs <hero> skills=1` say 0
+- [ ] Whoever has a shield: `forearm.mjs` 0, his arm is behind it
 - [ ] At peace: stowed, and nothing of it in the body or the cloak
 - [ ] Whoever has a shield: `door.mjs` 0. In 24 of 75 moves the Paladin's mace went through his own, and no eye had seen it on the sheets
 - [ ] Contact picture alone tells what was hit and how hard

@@ -50,6 +50,9 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 
 ## How the Paladin moves
 - **O** All of him afresh, out of one pack of sword and shield, fitted to his body; his skeleton may be changed for it. **S** So he has a set of his own (`assets/motion/paladin.bin`): what is bent to his shoulders and his shield would be wrong on anybody else.
+- **O** (27 December 2026) Free recordings may join that one pack where it has nothing to give: Mesh2Motion, CC0, brought on to his bones with Rokoko in Blender. **S** Eight moves and no more: four plain blows, a guard, a hurt, a second death, the ram of the charge. They lie in a set of their own (`assets/motion/rokoko.bin`), any hero may take from it, and being CC0 they may stand in a public repository.
+- **S** Seven plain blows follow each other in a fixed order, the heaviest last, as the three did before them.
+- **S** What the eye forgives is measured: a dozen tests had nothing to say about an arm through its own shield or a boot pushed over the floor. Now two do (`forearm.mjs`, `glide.mjs`).
 - **S** The recordings are fitted before they are packed, not while the game runs: it costs a phone nothing, and what is wrong can be looked at.
 - **S** The shield's way round the mace is worked out beforehand too (`ward.mjs`). A rule that acts in the moment of the blow would always come too late: an arm needs a tenth of a second to open a door.
 - **S** His skin was hung on the new joints by the weights of a mannequin made for recordings of this kind; paint, cuts and cloth stayed.

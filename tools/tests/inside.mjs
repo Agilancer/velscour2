@@ -10,7 +10,7 @@ const far = (p, q, a, b) => { const u = sub(q, p), v = sub(b, a), w = sub(p, a),
 const GO = { standing: [0, 0], walking: [0, 2.2], running: [0, 5.3], 'going back': [0, -2.2], 'going left': [2.2, 0], 'going right': [-2.2, 0] }; let bad = 0, ill = 0;
 for (const c of list) {
   const b = await hero(c), R = b.rig, L = [...Object.keys(GO), ...Object.keys(R.clips)]; new Group().add(b.root); for (const w of ['signature', 'great']) { const C = signGesture(c, w); if (C) { R.learn('sign ' + w, C); L.push('sign ' + w); } }
-  for (const k of CLASS_SKILLS[c]) (gestureOf(c, k, null, R.clips.cast) || []).forEach((C, i) => { const n = k.name + (i ? ' ' + 'abc'[i] : ''); R.learn(n, C); L.push(n); });
+  for (const k of CLASS_SKILLS[c]) (gestureOf(c, k, null, R.clips.cast) || []).forEach((C, i) => { const n = k.name + (i ? ' ' + 'abcdefgh'[i] : ''); R.learn(n, C); L.push(n); });
   const P = (n) => { const i = R.id[n]; return i === undefined ? null : [R.wp[i * 3], R.wp[i * 3 + 1], R.wp[i * 3 + 2]]; }, Q = (n) => { const i = R.id[n] * 4; return [R.wq[i], R.wq[i + 1], R.wq[i + 2], R.wq[i + 3]]; }, out = [];
   if (!R.shy) { console.log(c.padEnd(17), 'holds nothing long'); continue; }
   for (const n of L) { const g = GO[n], C = R.clips[n]; R.layers.length = 0; if (R.easy) R.change(false, 'now'); b.st.vx = g ? g[0] : 0; b.st.vz = g ? g[1] : 0; for (let i = 0; i < (g ? 60 : 40); i++) b.update(1 / 60); if (!g) R.play(n, { fade: .06 }); const W = {}; for (let t = 1 / 60, T = g ? (g[1] || g[0] ? 1.6 : 9.5) : C.dur + .3; t < T; t += 1 / 60) { b.update(1 / 60); if (b.loose) break; b.o.root.updateMatrixWorld(true); const wp = (k) => { const e = b.o.byName[k]?.matrixWorld.elements; return e ? [e[12], e[13], e[14]] : null; }; const Y = R.layers.at(-1), gone = Y?.c.gone;

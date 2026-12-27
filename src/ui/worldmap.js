@@ -108,6 +108,6 @@ export function openWorldMap(host, opt = {}) {
   const ro = new ResizeObserver(() => { was = 0; if (sheet.firstChild) place(); weather.size(); }); ro.observe(el);
   document.fonts?.ready.then(() => { if (dead) return; for (const p of pins) { const b = p.el.querySelector('b'); p.w = b.offsetWidth; p.h = b.offsetHeight; p.t = b.offsetTop; } was = 0; place(); });
   go(opt.land || (opt.area && landOf[opt.area]?.id) || null, opt.area);
-  return { el, go, pick, find: finder, view: V, close(stay) { dead = true; cancelAnimationFrame(anim); ro.disconnect(); weather.stop(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', keys); if (!stay) el.remove(); } };
+  return { el, go, pick, find: finder, view: V, pan(x, y) { cancelAnimationFrame(anim); V.x -= x; V.y -= y; place(); }, near(k) { cancelAnimationFrame(anim); zoomAt(el.clientWidth / 2, el.clientHeight / 2, k); }, close(stay) { dead = true; cancelAnimationFrame(anim); ro.disconnect(); weather.stop(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', keys); if (!stay) el.remove(); } };
 }
 export const MAP_FACTS = { ...TOTALS, legacy: LEGACY_COUNT };

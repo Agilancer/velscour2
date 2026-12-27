@@ -160,8 +160,32 @@ def nub():                                                                     #
     bar((0, 0, 0), (1.22, 1.22, .34), 'iron', .10, math.pi / 4); bar((0, 0, .16), (.74, .74, .24), 'brass', .09, math.pi / 4); ball((0, 0, .26), .16, 'red', .8); shoot('nub', 160, 160, 0, 1.0)
 
 
+def claw(a, R, k='bone', reach=.30, r=.062):                                     # a talon rooted outside a ring that bends over it and holds it down; a clasp where it crosses
+    P = lambda q, z, t: (math.cos(a + t) * q, math.sin(a + t) * q, z); n = reach / .30; pts = [P(R + .17 * n, -.02, .24 * n), P(R + .185 * n, .10, .15 * n), P(R + .11 * n, .19, .055 * n), P(R - .02, .22, -.012), P(R - .17 * n, .17, -.045 * n), P(R - .30 * n, .06, -.03 * n)]
+    curve(pts, r, k, [1.0, 1.12, .95, .72, .42, .06]); bar(P(R + .035, .16, .012), (.085 * n, .20 * n, .19), 'iron', .022, a - .35)
+def stick():                                                                   # what a thumb steers in: a ring held by four talons, a thorn for each way; opening .86
+    ring(1.0, .088, 'iron', 0, .95); ring(.905, .022, 'brass', .045); ring(1.090, .020, 'brass', .03); ring(.872, .016, 'iron', .0)
+    for i in range(4):
+        a = i / 4 * math.tau; spike((math.cos(a) * 1.03, math.sin(a) * 1.03, .05), a, .27, .105, 'brass', 4); ball((math.cos(a) * 1.0, math.sin(a) * 1.0, .10), .055, 'red', .8); claw(a + math.tau / 8, 1.0)
+        for d in (-.42, -.24, .24, .42): ball((math.cos(a + d) * 1.0, math.sin(a + d) * 1.0, .085), .026, 'brass')
+    shoot('stick', 640, 640, 0, 1.34)
+def lip():                                                                     # the rounded, notched rim a thumb finds without looking
+    ring(.74, .175, 'iron', 0, .95); ring(.575, .026, 'brass', .10); ring(.905, .022, 'brass', .02)
+    for i in range(20): a = (i + .5) / 20 * math.tau; bar((math.cos(a) * .79, math.sin(a) * .79, .150), (.19, .040, .05), 'iron', .015, a)
+def thumb():                                                                   # the left one: a worn skull in the hollow
+    lip(); bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=.60, depth=.08, location=(0, 0, -.10)); give(bpy.context.object, 'plate'); model('g_gib_skull', (0, .02, .20), .86, tuple(map(math.radians, SK)), None, .50); shoot('thumb', 384, 384, 0, .96)
+def grip():                                                                    # the right one: open in the middle, the picture of the blow lies in it; opening .57
+    lip()
+    for i in range(4): a = i / 4 * math.tau + math.tau / 8; claw(a, .66, 'brass', .17, .040)
+    shoot('grip', 384, 384, 0, .96)
+def socket():                                                                   # a skill beside the thumb: opening .79
+    ring(.87, .085, 'iron', 0, .9); ring(.788, .020, 'brass', .04)
+    for i in range(4): a = i / 4 * math.tau + math.tau / 8; bar((math.cos(a) * .88, math.sin(a) * .88, .06), (.17, .17, .14), 'iron', .03, a + math.pi / 4); ball((math.cos(a) * .88, math.sin(a) * .88, .15), .048, 'brass', .7)
+    shoot('socket', 256, 256, 0, 1.03)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); e = os.environ; SK = tuple(float(v) for v in e.get('SK', '-80,10,0').split(',')); HD = tuple(float(v) for v in e.get('HD', '-74,24,0').split(','))
-    for f in (orb_life, orb_mana, ult, mini, seal, slot, panel, card, btn, chip, rule, boss, rail, cell, tag, link, place, nub):
+    for f in (orb_life, orb_mana, ult, mini, seal, slot, panel, card, btn, chip, rule, boss, rail, cell, tag, link, place, nub, stick, thumb, grip, socket):
         if ONLY and f.__name__ not in ONLY: continue
         M.clear(); clean(); f()

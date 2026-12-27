@@ -3,7 +3,7 @@ import { crowfield } from './kit.js'; import { FIELD } from './foes.js'; import 
 export const land = {
   kit: crowfield, foes: FIELD, who: FIELD_WHO, die: FIELD_DIE, is: FIELD_IS, falls: FIELD_FALLS, own: FIELD_OWN, beasts: FIELD_BEASTS, deeds: fieldStrikes, only: Crowfield, voices,
   // a harvest moon, low behind the corn, and its light is the colour of straw: a blue sky over yellow stubble makes a lawn of it, so the sky here is grey. Shadows stay slate. Red is left to what is spilt, to what warns, and to the mist far out where the moon stands
-  mood: { moon: '#ffb488', moonK: 4.7, dir: [-.72, .50, -.34], sky: '#9a9698', ground: '#4a4044', hemi: 2.8, env: 1.1, fog: [.040, .030, .034], low: [.046, .040, .046], mist: 1.4, thick: .10, deep: .055, far: 34, exp: 1.6, back: '#0b0709', wet: .1, tint: [1.05, .955, .93], shade: [.93, .94, 1.12], sat: .98, con: 1.08, rim: [.40, .28, .20], blood: [.165, .0055, .004], bloodK: .36, lift: [.030, .027, .026] },
+  mood: { moon: '#ffb488', moonK: 4.7, dir: [-.72, .50, -.34], sky: '#9a9698', ground: '#4a4044', hemi: 2.8, env: 1.1, fog: [.040, .030, .034], low: [.046, .040, .046], mist: 1.4, thick: .10, deep: .055, far: 34, exp: 1.6, back: '#0b0709', wet: .1, tint: [1.05, .955, .93], shade: [.97, .95, 1.05], sat: .98, con: 1.08, rim: [.40, .28, .20], blood: [.165, .0055, .004], bloodK: .36, lift: [.030, .027, .026] },
   air: { cinderchaff: { n: 230, v: [-1.5, .22, 2.1], sway: 1.1, s: [.016, .046], how: 3, c: [.86, .46, .20], a: 1, add: 0, high: 8 } },          // straw and what is left of straw, going where the wind takes the fire (only.js)
   // ---- what breaks here, and what lies about (data/brittle.js)
   brittle: {

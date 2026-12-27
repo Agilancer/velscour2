@@ -194,6 +194,21 @@ const KIND = {
     gone(p) { this.drop(p.k); this.drop(p.m); this.drop(p.l); }
     want(h) { let b = 5, s = null; for (const p of this.L) { if (!p.good || (this.does === 'boon' && h.hp > h.hpMax * .9)) continue; const d = hyp(p.x - h.x, p.z - h.z); if (d < b) { b = d; s = p; } } return s; }
   },
+  /** Everything goes quiet: whoever stands still has not been there. Who moves is heard: the foes about are quicker for a while, and those named in `who` have come a step nearer in the silence anyhow. */
+  hush: class extends Clock {
+    get D() { return { tell: 2.1, last: 1.7 }; }
+    ear(k, s = .25) { const A = this.G.audio, g = A?.master?.gain; if (g && A.ac) g.setTargetAtTime(A.vol.master * k, A.ac.currentTime, s); }
+    about(r = 19, who = this.o.who) { const h = this.G.hero, L = who && [].concat(who); return this.G.foes.filter((f) => !f.dead && (L ? L.includes(f.kind) : !f.asleep) && near(f, h, r)); }
+    shelter() { const { G } = this; return G.hero.dead || (G.boss && !G.boss.dead && !this.o.boss) ? false : undefined; }
+    told() { const h = this.G.hero; this.ear(.10, .35); this.seen = false; this.ring = this.mark({ type: M.ring, x: h.x, z: h.z, r: 1.1, c: this.X.edge, a: 0 }); }
+    coming(dt, u) { const h = this.G.hero; this.R.light(1 - .42 * u, 1 - .10 * u); if (this.ring) { this.ring.x = h.x; this.ring.z = h.z; this.ring.a = u * .8; this.ring.r = 1.9 - .8 * u; } }
+    start() { const { G } = this, h = G.hero; this.x = h.x; this.z = h.z; this.loud = 0; this.ear(.02, .08); if (this.o.who) for (const f of this.about()) { const dx = h.x - f.x, dz = h.z - f.z, d = hyp(dx, dz), l = Math.min(1.9, d - 2); if (l < .3) continue; G.during(.32, (t) => G.nav.move(f, dx / d * l * t / .32, dz / d * l * t / .32)); f.yaw = Math.atan2(dx, dz); G.after(.32, () => { G.stage.quake(.18, f.x, f.z); this.play('hit', f.x, f.z, 1); }); } }
+    during(dt) { const { G } = this, h = G.hero; if (this.ring) { this.ring.x = h.x; this.ring.z = h.z; } const v = hyp(h.x - this.x, h.z - this.z) / Math.max(dt, .001); this.x = h.x; this.z = h.z; if (this.seen || h.dead || this.t < .25) return; if (v > 1.3 && !(h.busy > 0)) this.loud += dt; if (this.loud < .22) return; this.seen = true; this.ear(1, .05); this.say(3, IRE, 1.2); if (this.ring) this.ring.c = [2.2, .5, .2]; for (const f of this.about()) { f.wake?.(); f.bless?.('hush', 'speed', 60, 5); G.voice(f, 'attack'); } }
+    stop() { const h = this.G.hero; this.R.light(1, 1); this.ear(1, .5); this.drop(this.ring); if (!this.seen && !h.dead) h.bless('rule_' + this.name, 'dmg', this.o.gives ?? 24, 9); }
+    /** Auto-play holds its breath, unless somebody is at its throat already. */
+    want(h) { if (!(this.state === 2 || (this.state === 1 && this.wait < .25)) || this.seen || this.G.foes.some((f) => !f.dead && !f.asleep && near(f, h, 2.1))) return null; const q = this.here ||= {}; q.x = h.x; q.z = h.z; return q; }
+    clear() { this.ear(1, .2); super.clear(); }
+  },
 };
 export const RULES = Object.keys(KIND);
 /**
@@ -214,7 +229,7 @@ export function rule(parts, o = {}) {
     light(k, e) { if (Math.abs(k - this.lit[0]) + Math.abs(e - this.lit[1]) < .01) return; this.lit = [k, e]; const S = this.G.stage, m = S.mooded; if (!m) return; S.moon.intensity = m.moonK * k; S.hemi.intensity = m.hemi * (k < 1 ? .25 + .75 * k : .7 + .3 * k); S.S.environmentIntensity = m.env * Math.min(1.3, k); S.post.mOut.uniforms.uExp.value = m.exp * e; }
     update(dt) { const { G } = this, b = G.boss, h = G.hero; if (!G.live || G.over || !h) { if (G.over && !this.ended) { this.ended = true; for (const p of this.list) { if (p.state === 2 || p.state === 1) p.stop?.(); p.clear(); } this.light(1, 1); h && (h.amp = 0); } return; } const ph = b?.phase || 0; if (ph > this.phase) { this.phase = ph; const L = [].concat(o.stages?.[ph] || []), t = [].concat(o.says || [])[ph - 1]; if (t) { this.spoke = G.t; G.banner(t, IRE, 1.4); } for (const p of this.list) if (p.o.stage && p.o.stage <= ph) p.on = true; for (const k of L) this.part[k]?.now?.(); } if (h.dead) return; for (const p of this.list) if (p.on) p.tick(dt); o.more?.(this, dt); }
     /** The door to auto-play. What keeps him alive comes first; nothing holds him who gets nowhere. */
-    fetch(h) { const { G, legs: L } = this; if (G.t < L.no) return null; let t = null; for (const p of this.list) if (p.on && (t = p.want(h))) break; if (!t || !G.nav.ok(t.x, t.z)) return null; if (G.t - L.seen > .5 || hyp(h.x - L.x, h.z - L.z) > .5) { L.x = h.x; L.z = h.z; L.t = G.t; } if (L.goal !== t) { L.goal = t; L.from = G.t; } L.seen = G.t; if (G.t - L.t > 1.5 || G.t - L.from > 7) { L.no = G.t + 5; L.goal = null; return null; } return t; }
+    fetch(h) { const { G, legs: L } = this; if (G.t < L.no) return null; let t = null; for (const p of this.list) if (p.on && (t = p.want(h))) break; if (!t || !G.nav.ok(t.x, t.z)) return null; if (G.t - L.seen > .5 || hyp(h.x - L.x, h.z - L.z) > .5) { L.x = h.x; L.z = h.z; L.t = G.t; } if (L.goal !== t) { L.goal = t; L.from = G.t; } L.seen = G.t; if (hyp(t.x - h.x, t.z - h.z) < .15) { L.t = G.t; (L.here ||= {}).x = h.x; L.here.z = h.z; if (G.t - L.from < 7) return L.here; } if (G.t - L.t > 1.5 || G.t - L.from > 7) { L.no = G.t + 5; L.goal = null; return null; } return t; }
     clear() { for (const p of this.list) p.clear(); this.light(1, 1); if (this.G.hero) this.G.hero.amp = 0; if (this.G.wild === this) this.G.wild = null; o.end?.(this); }
   };
 }

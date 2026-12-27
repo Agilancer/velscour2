@@ -34,6 +34,7 @@ CLOTH.update(loden=.55, hatfelt=.40, lawn=.6, russet=.7, petti=.8, woad=.7, bonn
 CLOTH.update(mourning=.42, oxblood=.6, linen=.16, tulle=.08, ashwool=.40, feedsack=.30, grainsack=.5)
 STUFF.update(rick=(OWN + 'straw_c.webp', .62, (1.06, .98, .86), .88, 0), oldhay=(OWN + 'straw_c.webp', .62, (.66, .66, .68), .89, 0), bindle=(OWN + 'straw_c.webp', .40, (1.12, 1.02, .84), .93, 0), wetstraw=((.150, .030, .022), 1, one, .42, 0), neep=((.50, .43, .30), 1, one, .46, 0), neepmeat=((.17, .095, .040), 1, one, .55, 0), stork=(TEX + 'bark_c.webp', .42, (1.75, 1.48, 1.22), .84, 0), tar=((.055, .046, .040), 1, one, .55, 0), flame=((1., .5, .1), 1, one, .6, 0), cinder=((.040, .034, .032), 1, one, .8, 0), felloe=(P2 + 'adzed_beam_c.webp', .8, (.70, .66, .62), .86, 0), tyre=((.20, .185, .17), 1, one, .46, .75), mown=((.33, .325, .32), 1, one, .36, .85), deadman=(OWN + 'skin_c.webp', .60, (.84, .93, .80), .64, 0), drowned=(OWN + 'skin_c.webp', .60, (.56, .74, .86), .62, 0), skullbone=((.47, .40, .275), 1, one, .60, 0))          # the four who are heaps of something (crow_heaps.py)
 from stuffs_crowfield import STUFFS; STUFF.update(STUFFS)
+STUFF.update(tarbeam=(P2 + 'adzed_beam_c.webp', 1.1, (.40, .40, .44), .42, 0), tarplank=(P2 + 'tar_boards_c.webp', 1.3, (.60, .59, .64), .44, 0), grist=(TEX + 'granite_1_c.webp', 1.1, (1.30, 1.27, 1.18), .92, 0), flour=((.80, .785, .72), 1, one, .97, 0), trodden=((.60, .585, .54), 1, one, .93, 0), breadcrust=(TEX + 'dirt_2_c.webp', .8, (.92, .70, .52), .80, 0), crumb=((.72, .60, .40), 1, one, .95, 0), dough=(OWN + 'skin_c.webp', .85, (1.10, 1.16, 1.06), .66, 0), eelskin=(OWN + 'skin_c.webp', .6, (.24, .36, .50), .34, 0), eelpale=((.44, .47, .46), 1, one, .38, 0), bile=((1., .82, .16), 1, one, .5, 0), cold=((.16, .55, 1.), 1, one, .4, 0), slime=((.085, .095, .105), 1, one, .30, 0), wetiron=((.125, .108, .095), 1, one, .44, .55), wetstone=(TEX + 'granite_1_c.webp', .9, (.30, .32, .35), .58, 0), offal=((.155, .030, .028), 1, one, .30, 0), wethide=(P2 + 'wool_blanket_c.webp', .8, (.30, .27, .26), .50, 0), oldtooth=((.330, .275, .180), 1, one, .42, 0), gum=((.235, .060, .058), 1, one, .30, 0), eelback=((.060, .070, .058), 1, one, .24, 0))      # Drownmill: black wet oak, millstone, flour, bread, eels
 import stuffs_sealed; STUFF.update({k: (STUFF[v[0]][0], *v[1:]) if v[0] in STUFF else v for k, v in stuffs_sealed.STUFFS.items()})
 import stuffs_ossuary; STUFF.update(stuffs_ossuary.STUFFS); CLOTH.update(stuffs_ossuary.CLOTHS)          # the Hanging Ossuary
 LAY, UPRIGHT = stuffs_ossuary.LAY, stuffs_ossuary.UPRIGHT          # stuffs that are rope wherever they run along a tube: strands, how deep between them; pictures of wood whose grain stands upright (all others lie, as boards and beams want it)
@@ -88,7 +89,7 @@ def sheets(d, S, room=1.):
     for k, s in enumerate(names):
         f, tile, tint, rough, metal = STUFF[s]; g = sid == k
         if not g.any(): continue
-        if isinstance(f, tuple): z = np.array(f) * (1 + .42 * noise_points(np.ascontiguousarray(p[g] * 14), 0, 1., float(k), 3))[:, None]
+        if isinstance(f, tuple): z = np.array(f) * (1 + (.05 if s == 'flour' else .42) * noise_points(np.ascontiguousarray(p[g] * 14), 0, 1., float(k), 3))[:, None]
         else: T = pic(f); x = p[g] / tile; wa = w3[g]; z = sum(look_up(T, a, b) * wa[:, j:j + 1] for j, (a, b) in enumerate(((x[:, 2], -x[:, 1]), (x[:, 0], x[:, 2]), (x[:, 0], -x[:, 1])))); own = um[g][:, 2] > .5; e = look_up(T, um[g][:, int(s in UPRIGHT)] / tile, um[g][:, 1 - int(s in UPRIGHT)] / tile); z = np.where(own[:, None], e, z) * np.array(tint)
         if s in CLOTH: v, pale = worn(p[g], nn[g], s, CLOTH[s]); z = z * v[:, None]; z = z * (1 - pale[:, None]) + (z.mean(1, keepdims=True) * np.array([1.16, 1.04, .86])) * pale[:, None]
         c[g] = z; ro[g] = rough; me[g] = metal
@@ -145,8 +146,15 @@ def shut(V, N, F, s, say):
     return a
 def loose(d, tris):
     """What a stuff made of blades may lose at a distance: whole blades, never halves of them."""
+def rounded(V, F, ps, whole, keeps):
+    """Far levels in which some parts (whole: their numbers) stay as they are: a heap of flour thinned like a beam is a paving stone."""
+    w = np.isin(ps[F[:, 0]], whole); A, B = F[~w], F[w]; G, R = levels(V, A, keeps); out, at, n, was = [], [], 0, None
+    for a, k in R:
+        if (a, k) == was: at.append(list(at[-1])); continue
+        q = np.concatenate([G[a // 3:(a + k) // 3], B]); at.append([n, 3 * len(q)]); n += 3 * len(q); out.append(q); was = (a, k)
+    return np.concatenate(out), at
 def prop(name, d, r):
-    S = r.get('S', 1024); V, N, UV, F, ps, sh = sheets(d, S); lo, hi = V.min(0), V.max(0); h = hi[1] - lo[1]; s = r.get('scale') or max(.7, h / 1.9); q = {'sat': .9, 'hue': (one, 0), 'blood': .12, **r, **({'burns': d['burns']} if 'burns' in d else {})}; n = len(V); T, ao = coat(V, N, UV, F, np.ones((n, 1)), np.zeros(n), ['root'], {'root': np.zeros(3)}, s, sh, q, r.get('out', 512)); F, L = levels(V, F, r.get('keeps', (.45, .18)))
+    S = r.get('S', 1024); V, N, UV, F, ps, sh = sheets(d, S); lo, hi = V.min(0), V.max(0); h = hi[1] - lo[1]; s = r.get('scale') or max(.7, h / 1.9); q = {'sat': .9, 'hue': (one, 0), 'blood': .12, **r, **({'burns': d['burns']} if 'burns' in d else {})}; n = len(V); T, ao = coat(V, N, UV, F, np.ones((n, 1)), np.zeros(n), ['root'], {'root': np.zeros(3)}, s, sh, q, r.get('out', 512)); F, L = rounded(V, F, ps, r['whole'], r.get('keeps', (.45, .18))) if r.get('whole') else levels(V, F, r.get('keeps', (.45, .18)))
     I.write(name, V, N, UV, F, np.ones((n, 1)), ['root'], {'root': np.zeros(3)}, T, height=round(float(h), 3), parents={'root': None}, ao=ao, lods=L, leafy=r.get('leafy', 0), two=r.get('two', 1), kind=r.get('kind', 'prop'), box=[[round(float(x), 3) for x in lo], [round(float(x), 3) for x in hi]]); return f'{name}: {[l[1] // 3 for l in L]} triangles, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {np.round(hi - lo, 2)} m'
 
 

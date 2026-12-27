@@ -5,7 +5,7 @@ const TREES = 'v_court_hedge', SEAT = 'v_court_chair:2 v_court_stool', wild = (n
 export const court = kit({
   name: 'antler_court', country: 'walled', floors: 'court_a court_b court_c', across: [3.4, 3.4, 2.8], bright: 1.12, mote: '#e8dcae',
   brick: 'court_a', inlay: 'runner 1.25', earth: 'edges .7',
-  walls: 'v_court_wall_a:3 v_court_wall_b:2 v_court_wall_c:3', posts: 'v_court_post_a:2 v_court_post_b', stubs: 'v_court_stub', low: 'v_court_low', beyond: 'v_court_beyond_a', weeds: 'v_court_shoot',
+  walls: 'v_court_wall_a:3 v_court_wall_b:2 v_court_wall_c:3', posts: 'v_court_post_a:2 v_court_post_b', stubs: 'v_court_stub', low: 'v_court_low', beyond: [['v_court_beyond_a', 1, [.42, .56], 3.4]], weeds: 'v_court_shoot',
   small: 'v_court_chair:2 v_court_urn:2 v_court_hooves:1.6 v_court_horns v_court_stool',
   lamps: { stand: ['v_court_lamp_a', 2.12, CANDLE, { p: 15, r: 8.5 }], wall: ['v_court_lamp_b', .62, CANDLE, { p: 11 }], as: CANDLE },
   shine: { v_court_great: [4.6, CANDLE, 24, 0, 2.4], v_court_table: [1.8, CANDLE, 12], v_court_vault: [3.4, CANDLE, 14, 0, .8], v_court_hedge: [3.7, CANDLE, 7] },
@@ -24,5 +24,5 @@ export const court = kit({
     vault: ['avenue', { of: 'v_court_vault', end: TREES, tall: true, floor: 'inlay', also: wild(5) }],
   },
   packs: 'v_court_courtier 3-5; v_court_hound 3; v_court_courtier 2-3 + v_court_lady 1; v_court_dance 1-2 + v_court_courtier 1-2; v_court_knight 1 + v_court_hound 2-3; v_court_dance 2; v_court_lady 1-2 + v_court_hound 2; v_court_knight 1-2 + v_court_courtier 2',
-  more: { stair: 'v_court_stair', heights: { stairs: 'ashlar', stone: 'court_a', climb: .9, most: 2, stage: .6 } },
+  stair: 'v_court_stair', heights: { stairs: 'ashlar', stone: 'court_a', climb: .9, most: 2, stage: .6 },
 });

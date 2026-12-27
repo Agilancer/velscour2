@@ -24,8 +24,14 @@ function texture(im, srgb, aniso) {
 /** maxTex: textures larger than this are shrunk while loading (phones). There the creases of things (crease: 2) and what shines (always) are kept at half that: on a phone nobody can tell, and it is a third of all the memory on the card. own: a copy nobody else holds, to be thrown away after use (ui/photo.js). */
 export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1, own = false } = {}) {
   if (own) return read(url, maxTex, aniso, crease);
-  if (!cache.has(url)) cache.set(url, read(url, maxTex, aniso, crease));
+  if (!cache.has(url)) { const p = read(url, maxTex, aniso, crease); cache.set(url, p); p.catch(() => cache.get(url) === p && cache.delete(url)); }          // a line that broke is tried again, not remembered
   return cache.get(url);
+}
+
+/** Let go of a model that nobody wears any more: its pictures and its corners leave the card. Whoever wants it again fetches it again. */
+export function forget(url) {
+  const p = cache.get(url); if (!p) return; cache.delete(url);
+  p.then((g) => { for (const t of Object.values(g.tex)) if (t.isTexture) { t.dispose(); t.image?.close?.(); } for (const q of [g.geo, ...Object.values(g.geos || {}), ...Object.values(g.cuts || {})]) q.dispose(); }).catch(() => {});
 }
 
 async function read(url, maxTex, aniso, crease) {

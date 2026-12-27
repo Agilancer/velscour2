@@ -46,6 +46,7 @@ node tools/tests/home.mjs                         # after every blow and sign: n
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself
+node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.html): every suit, piece, weapon and move of a hero opens without a fault; no name: all twenty, eight minutes
 . tools/meshy/env.sh; $PY tools/tests/paint.py <model>      # is it as dark, dull, rough and light on triangles as its kind? No name: all of them, a minute
 /opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone

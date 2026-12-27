@@ -21,7 +21,7 @@ const stands = (rm, X, Z, n) => { let k = 0; for (const q of rm?.ink || []) for 
 const hands = (o, A, n) => A.wall(o, 'v_ink_sconce', n, { off: .33, r: .5, solid: 0, y: 1.72, s: 1.25 });
 export const sanctuary = (LAMPS) => ({
   name: 'sealed_sanctuary', first: 'landing', last: 'crypt', side: 3, grid: 5, path: [7, 9], span: [4, 5], wide: .5,
-  floors: ['inkflag', 'inkdust', 'inkleaf'], scale: [4.4, 4.4, 4.2], soft: .26, feet: .62, ground, brick: 'limewash', rail: 'baluster', railScale: 2.4, bright: .96, railBright: 1.05, mote: [.80, .74, .62], pillar: 'v_ink_newel', heaps: ['v_ink_rubble'],
+  floors: ['inkflag', 'inkdust', 'inkleaf'], scale: [4.4, 4.4, 4.2], soft: .26, feet: .62, ground, brick: 'limewash', rail: 'baluster', railScale: 2.4, bright: .74, railBright: 1.05, mote: [.80, .74, .62], pillar: 'v_ink_newel', heaps: ['v_ink_rubble'],
   walls: [{ m: 'v_ink_wall_a', w: 4, cut: true }, { m: 'v_ink_wall_b', w: 2 }, { m: 'v_ink_wall_f', w: 1.3 }, { m: 'v_ink_wall_g', w: 1.7, glow: SKIN }, { m: 'v_ink_wall_d', w: 3.4, rooms: ['scriptorium', 'cells', 'stair', 'crypt', 'parlour'] }, { m: 'v_ink_wall_e', w: 3, rooms: ['tongues', 'bindery', 'scriptorium'] }, { m: 'v_ink_wall_c', w: 2.4, rooms: ['confession', 'crypt', 'doors', 'refectory'] }],
   posts: [['v_ink_post_a', 4], ['v_ink_post_b', 2.4], ['v_ink_post_c', 1.5]], postsBroken: ['v_ink_post_d'], breaks: ['v_ink_jar', 'v_ink_stack', 'v_ink_basket'], chest: 't_chest',
   rooms: ['scriptorium', 'inkwell', 'cells', 'refectory', 'tongues', 'stair', 'confession', 'bindery', 'doors', 'parlour'],

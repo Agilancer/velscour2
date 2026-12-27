@@ -37,7 +37,7 @@ def mill_eel():
     # its head: flat, blunt, the eyes far forward; under it the lower jaw of a man, with everything in it
     h = at['head']; skull = lambda x, y, z: h + V3(x, y + z * .20, z)
     m1, f1 = meld([lump((.105, .080, .13), g, skull(0, .020, .03), .03, 3), lump((.088, .052, .13), g, skull(0, .030, .16), .03, 3), lump((.055, .034, .07), g, skull(0, .030, .27), .03, 2), lump((.030, .026, .055), g, skull(.078, .060, .13), .02, 2), lump((.030, .026, .055), g, skull(-.078, .060, .13), .02, 2), lump((.085, .10, .10), g, h + [0, -.06, -.04], .03, 3)], .013, 3, 1300, lambda V, N: .004 * nz(V, 14, 4), lambda V, N: .003 * nz(V, 60, 5)); T.add(m1, 'eelback', bone='head', fine=f1)
-    for s in (-1, 1): e = skull(s * .099, .055, .168); T.add(lump((.0125, .0125, .0125), g, e, .01, 2), 'eyeball', bone='head'); T.spot(e, .030, (.020, .024, .026), .95, .25); T.spot(e + V3(s * .010, .002, .004), .0125, (.27, .30, .29), 1., .10); T.spot(e + V3(s * .012, .003, .006), .0045, (.05, .06, .065), .8, .1)          # small, sunk, and blind with mud
+    for s in (-1, 1): e = skull(s * .089, .055, .168); T.add(lump((.0125, .0125, .0125), g, e, .01, 2), 'eyeball', bone='head'); T.spot(e, .030, (.020, .024, .026), .95, .25); T.spot(e + V3(s * .010, .002, .004), .0125, (.27, .30, .29), 1., .10); T.spot(e + V3(s * .012, .003, .006), .0045, (.05, .06, .065), .8, .1)          # small, sunk, and blind with mud
     T.spot(skull(0, -.02, .20), .075, (.12, .018, .018), .95, .25, skull(0, -.02, .05))
     for i, a in enumerate(np.linspace(-2.0, 2.0, 23)):                     # needles, three lengths of them, lying backwards; some are gone
         if i in (5, 14): continue

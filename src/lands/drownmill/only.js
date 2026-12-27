@@ -1,7 +1,7 @@
 // What happens only at Drownmill. The wheel turns, with people on it, and wants grease. And the flour: it hangs in the air where somebody has stirred it up, one does not breathe well in it, and it burns
 // as nothing else does. A naked flame, somebody who is on fire, a fire-ball: the cloud goes up, and takes the next one with it. It does not ask who lit it, and it does not ask who stands in it.
 import { T, M } from '../../render/fx.js';
-const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), AXLE = 4.72, RIM = 4.42, TURN = .21, MEN = 9, WHITE = [[.80, .78, .69], [.66, .64, .57], [.92, .90, .80]], MOST = 14, HOLD = 11;
+const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), AXLE = 4.72, RIM = 4.42, TURN = .21, MEN = 9, WHITE = [[.80, .78, .69], [.66, .64, .57], [.92, .90, .80]], UNDER = [.27, .25, .235], MOST = 14, HOLD = 11;
 export class Drownmill {
   constructor(G) {
     this.G = G; G.flour = this; this.clouds = []; this.t = 0; this.puffT = 0; this.wait = 4; this.tick = 0; this.lit = 0; this.dishes = G.A.props.filter((p) => p.m === 'v_mill_dish'); this.chutes = G.A.props.filter((p) => p.m === 'v_mill_chute').map((p) => ({ p, next: rnd(3, 9) }));
@@ -48,6 +48,8 @@ export class Drownmill {
     const G = this.G; if (!G.nav.ok(x, z)) return null; for (const c of this.clouds) if (Math.hypot(c.x - x, c.z - z) < Math.max(c.r, r) * .6) { c.d = Math.min(1, c.d + d * .6); c.r = Math.min(2.6, Math.max(c.r, r) + .12); c.t = Math.min(c.t, 1); c.by = by || c.by; return c; }
     if (this.clouds.length >= MOST) this.clouds.shift(); const c = { x, z, r, d, by, t: 0, n: 0, fuse: 0 }; this.clouds.push(c); return c;
   }
+  /** How thick a cloud may be here: thin about the hero, and next to nothing between him and the eye, which looks from where x and z are greatest. */
+  veil(x, z) { const h = this.G.hero, a = x - h.x, b = z - h.z, d = Math.hypot(a, b), f = a + b; return f > -.2 && f < 5 && Math.abs(a - b) < 1.5 ? .22 : d < 1.6 ? .6 : 1; }
   at(x, z) { for (const c of this.clouds) if (!c.fuse && c.d > .12 && Math.hypot(c.x - x, c.z - z) < c.r) return c; return null; }
   spark(x, z, by) { const c = this.at(x, z); if (c) this.light(c, by, .28); }
   /** It has caught. One sees it run through the cloud before it goes. */
@@ -56,9 +58,11 @@ export class Drownmill {
     if (!this.told) { this.told = true; G.banner('Flour burns. All of it, and all at once', '#ffe2a0', 1); }
   }
   blow(c) {
-    const G = this.G, { x, z } = c, r = c.r + .45, k = .55 + c.d * .6; G.sound('mill_fire', x, z, 1, rnd(.85, 1.1)); G.stage.quake(.34 * k, x, z); G.vfx.boom(x, z, r, 'fire', .9 * k); this.lit = G.t;
-    for (let i = 0; i < 24; i++) { const a = rnd(0, TAU), q = Math.sqrt(Math.random()) * r * .8, v = rnd(1.5, 5); G.fx.p.one({ x: x + Math.cos(a) * q, y: rnd(.3, 1.9), z: z + Math.sin(a) * q, vx: Math.cos(a) * v, vz: Math.sin(a) * v, vy: rnd(.8, 3.6), s: rnd(.35, .7), s1: rnd(.9, 1.5), c: i % 3 ? [3.2, 1.5, .34] : [3.8, 2.7, 1.1], a: .85, life: rnd(.3, .65), t: T.flame, d: 2.4 }); }
-    for (let i = 0; i < 9; i++) { const a = rnd(0, TAU), q = rnd(0, r); G.fx.p.one({ x: x + Math.cos(a) * q, y: rnd(.5, 1.6), z: z + Math.sin(a) * q, vx: Math.cos(a), vz: Math.sin(a), vy: rnd(.6, 1.6), s: .5, s1: rnd(1.4, 2.2), c: [.060, .055, .050], a: .42, life: rnd(1.1, 2), t: 1 + (i % 3), add: 0, d: 1.2, lit: 1 }); } G.fx.m.add({ type: M.blob, x, z, r: r * .9, c: [.018, .015, .013], a: .75, life: 11, fout: .5, add: 0 });
+    const G = this.G, { x, z } = c, r = c.r + .45, k = .55 + c.d * .6; G.sound('mill_fire', x, z, 1, rnd(.85, 1.1)); G.stage.quake(.34 * k, x, z); this.lit = G.t; for (let i = 0; i < 3; i++) G.fx.p.one({ x, y: .7 + i * .35, z, s: r * (.45 + .2 * i), s1: r * 1.05, c: [6.5, 5.2, 2.9], a: .9, life: .15, t: T.glow });                    // first it is white, and has no shape
+    for (let i = 0; i < 26; i++) { const a = rnd(0, TAU), q = Math.sqrt(Math.random()) * r * .7, v = rnd(2, 6); G.fx.p.one({ x: x + Math.cos(a) * q, y: rnd(.3, 1.9), z: z + Math.sin(a) * q, vx: Math.cos(a) * v, vz: Math.sin(a) * v, vy: rnd(.8, 3.6), s: rnd(.4, .7), s1: rnd(.8, 1.3), c: i % 4 ? [3.6, 1.15, .16] : [4.2, 2.6, .8], a: .95, life: rnd(.28, .6), t: T.flame, d: 2.6 }); }
+    for (let i = 0; i < 12; i++) { const a = rnd(0, TAU), q = rnd(0, r); G.fx.p.one({ x: x + Math.cos(a) * q, y: rnd(.5, 1.6), z: z + Math.sin(a) * q, vx: Math.cos(a), vz: Math.sin(a), vy: rnd(1.6, 3.4), s: .4, s1: rnd(1.0, 1.7), c: [.052, .040, .030], a: this.veil(x, z) * .55, life: rnd(1.0, 1.9), t: 1 + (i % 3), add: 0, d: .9, lit: .5 }); }
+    // and what stays is a black star in the white
+    G.fx.m.add({ type: M.burst, x, z, r: r * 1.35, p: .23, c: [.010, .008, .007], a: 1.6, life: 14, fout: .3, add: 0, y: .05 }); G.fx.m.add({ type: M.blob, x, z, r: r * .95, c: [.014, .011, .009], a: .95, life: 14, fout: .3, add: 0 });
     // both sides of it: him it costs a mouthful, them a third of what they are
     const h = G.hero, foe = c.by && !c.by.hero ? c.by : G.foes.find((f) => !f.dead), hit = (u, d) => G.hurt(u, { c: u.hero ? foe || null : c.lit?.hero ? c.lit : h, el: 'fire', d, crit: 0, m: { burn: true }, knock: 5, flour: true, proc: true }, u.x - x, u.z - z);
     if (!h.dead && Math.hypot(h.x - x, h.z - z) < r + h.r) { const b = (foe?.dmg || h.hpMax * .08) * 1.1 * k; hit(h, [b * .8, b * 1.15]); } for (const u of G.foes.slice()) if (!u.dead && !u.asleep && !(u.safe > 0) && Math.hypot(u.x - x, u.z - z) < r + u.r) { const q = u.hpMax * (u.F.boss ? .018 : u.champion ? .12 : .30) * k; hit(u, [q * .85, q * 1.15]); }
@@ -69,7 +73,9 @@ export class Drownmill {
     for (let i = C.length - 1; i >= 0; i--) {
       const c = C[i]; c.t += dt; if (c.fuse > 0) { c.fuse -= dt; if (Math.random() < dt * 60) { const a = rnd(0, TAU), q = rnd(0, c.r); G.fx.p.one({ x: c.x + Math.cos(a) * q, y: rnd(.3, 1.7), z: c.z + Math.sin(a) * q, vy: rnd(.4, 1.4), s: rnd(.10, .3), s1: .05, c: [3.6, 2.0, .6], a: .9, life: .22, t: T.flame }); } if (c.fuse <= 0) { C.splice(i, 1); this.blow(c); } continue; }
       if (c.t > HOLD * .35) c.d -= dt / HOLD; if (c.d <= .04) { C.splice(i, 1); continue; } if (Math.hypot(c.x - h.x, c.z - h.z) > 17) continue;
-      for (c.n += dt * (5 + 9 * c.d) * c.r; c.n > 1; c.n--) { const a = rnd(0, TAU), q = Math.sqrt(Math.random()) * c.r; G.fx.p.one({ x: c.x + Math.cos(a) * q, y: rnd(.25, 1.5), z: c.z + Math.sin(a) * q, vx: rnd(-.25, .25), vz: rnd(-.25, .25), vy: rnd(-.06, .16), s: rnd(.45, .8), s1: rnd(1.0, 1.7), c: WHITE[Math.random() * 3 | 0], a: .10 + .17 * c.d, life: rnd(1.1, 2.1), t: 1 + (Math.random() * 3 | 0), add: 0, d: .4, lit: .62, spin: rnd(-.3, .3) }); }
+      // it hangs in lumps, each dark below and light on its head, and it never stands between the eye and the hero
+      c.lumps ||= Array.from({ length: 5 }, (_, i) => { const a = i * 1.257 + rnd(-.4, .4), q = c.r * (i ? rnd(.45, .8) : .1); return [Math.cos(a) * q, Math.sin(a) * q, rnd(.5, 1.15), rnd(.32, .5)]; });
+      for (c.n += dt * (6 + 9 * c.d) * c.r; c.n > 1; c.n--) { const [lx, lz, ly, lr] = c.lumps[Math.random() * 5 | 0], up = Math.random() < .55, x = c.x + lx + rnd(-lr, lr) * .6, z = c.z + lz + rnd(-lr, lr) * .6; G.fx.p.one({ x, y: up ? ly + rnd(.12, .45) : ly - rnd(.15, .40), z, vx: rnd(-.12, .12), vz: rnd(-.12, .12), vy: up ? rnd(.0, .14) : rnd(-.10, .02), s: lr * rnd(.7, 1), s1: lr * rnd(1.3, 1.9), c: up ? WHITE[Math.random() * 3 | 0] : UNDER, a: (.12 + .26 * c.d) * (up ? 1 : .85) * this.veil(x, z), life: rnd(1.0, 1.9), t: 1 + (Math.random() * 3 | 0), add: 0, d: .4, lit: up ? .55 : .3, spin: rnd(-.3, .3) }); }
     }
     if ((this.tick += dt) < .2) return; const step = this.tick; this.tick = 0;
     // whoever goes through it breathes it

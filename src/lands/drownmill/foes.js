@@ -4,7 +4,7 @@ const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r
 export const MILL = {
   mill_ghast: foe('Flour Ghast', 50, 9, .42, 2.9, 15, 'millsigh', { runs: .6, blood: .7 }, [strike('millwhite', 1.2, 7, 7.5, 'millwhite', { r: 3.3, arc: 84, v: 7 }), blow('atk', 2.1, 110, 1.4, { bleed: true }), blow('atk2', 2, 90, 1.9)]),
   mill_sackman: foe('Sack Man', 74, 13, .50, 2.3, 18, 'millmuffle', { blood: 1.3 }, [strike('millflop', 1.4, 5.2, 6, 'millflop', { r: 1.75 }), blow('atk', 2, 80, 1.7, { knock: 4 }), blow('atk2', 2, 80, 1.5)]),
-  mill_flathand: foe('Miller\'s Hand', 126, 19, .56, 2.4, 30, 'millgrunt', { heavy: 1, blood: 1.3 }, [strike('millslap', 0, 4.3, 5.2, 'millslap', { l: 4.6, w: .75, r: 1.9 }), blow('atk', 3.1, 150, 2.3, { knock: 5 })]),
+  mill_flathand: foe('Miller\'s Hand', 126, 19, .56, 2.4, 30, 'millgrunt', { heavy: 1, blood: 1.3 }, [strike('millslap', 0, 3.5, 5.2, 'millslap', { l: 3.6, w: .75, r: 1.7 }), blow('atk', 3.1, 150, 2.3, { knock: 5 })]),
   mill_sieve: foe('Bolting Maid', 64, 11, .44, 2.6, 24, 'millriddle', { keeps: 5, blood: 1 }, [strike('millsift', 1, 8, 7, 'millsift', { r: 2.1, dur: .82 }), blow('atk', 2, 90, 1.7, { knock: 4 }), blow('atk2', 2, 80, 1.9)]),
   mill_sluicer: foe('Sluice Keeper', 188, 21, .66, 2.0, 42, 'millgargle', { heavy: 1.3, blood: 1.3 }, [strike('millsluice', 1.5, 8.5, 7.5, 'millsluice', { l: 10, w: 1.0, v: 11 }), blow('atk', 2.9, 100, 2.2, { knock: 8 })]),
   mill_stoneneck: foe('Stoneneck', 224, 25, .70, 1.9, 46, 'millstrangle', { heavy: 1.5, blood: 1.4 }, [strike('millbow', 0, 3.6, 6.5, 'millbow', { r: 1.7, ring: 4.2 }), blow('atk', 2.7, 130, 2.3, { knock: 6 })]),

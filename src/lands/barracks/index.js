@@ -3,7 +3,7 @@ import { barracks } from './kit.js'; import { RANK } from './rank.js'; import { 
 const ALL = [RANK, TRADES, MOUNTS, STAFF, TRUMPETER], of = (k) => Object.assign({}, ...ALL.map((q) => q[k])), made = (k) => (tools) => Object.assign({}, ...ALL.map((q) => q[k](tools))), foes = of('foes'), own = of('own');
 for (const k of ['rank_and_file', 'quiver_deserter', 'pike_mutineer', 'belly_drummer', 'field_surgeon', 'last_grenadier', 'colour_sergeant']) if (own[k]) own[k] = { ...own[k], clips: { attend, ...own[k].clips } };          // roll call (only.js)
 export const land = {
-  kit: (L) => { const K = barracks(L); K.packs = K.packs.filter((p) => p.of.every(([k]) => foes[k])); if (!K.packs.length) K.packs = [{ w: 1, of: [['barrow_wight', 3, 4]] }]; return K; },
+  kit: barracks,
   foes, who: of('who'), die: of('die'), is: of('is'), falls: of('falls'), own, beasts: of('beasts'), aim: of('aim'), deeds: made('deeds'), voices: made('voices'), only: RollCall,
   // a full moon almost straight over the square and a little behind whoever looks: white walls take it, frost gives it back, and every man has his shadow at his feet
   mood: { moon: '#e6ecf8', moonK: 4.2, dir: [.30, .88, .24], sky: '#8493ae', ground: '#3b4049', hemi: 1.7, env: 1.15, fog: [.036, .044, .060], low: [.058, .068, .088], mist: 1.1, thick: .09, deep: .06, far: 32, exp: 1.22, back: '#05070b', wet: .22, tint: [1.01, 1.0, .99], shade: [.92, .97, 1.08], sat: 1.04, con: 1.14, rim: [.19, .23, .32], blood: [.150, .0060, .0050], bloodK: .34, lift: [.012, .015, .021] },          // what was spilt here has half frozen: as much of it as anywhere, and darker (bloodK)

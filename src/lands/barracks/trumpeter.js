@@ -10,7 +10,7 @@ const horn = (r) => {
 };
 export const TRUMPETER = {
   foes: {
-    last_trumpeter: { name: 'The Last Trumpeter at Muster', hp: 4900, dmg: 28, r: 1.0, speed: 2.4, xp: 900, blood: 2, voice: 'barrhorn', title: 'He was never told', boss: 1, tall: 1.2, heavy: 9, glow: ['cold', .35], do: [
+    last_trumpeter: { name: 'The Last Trumpeter at Muster', hp: 6200, dmg: 28, r: 1.0, speed: 2.4, xp: 900, blood: 2, voice: 'barrhorn', title: 'He was never told', boss: 1, tall: 1.2, heavy: 9, glow: ['cold', .35], do: [
       strike('retreat', 0, 12, 13, 'barrretreat', { r: 6.0, pull: 3.4, wait: 1.25 }, { below: .33 }),
       strike('charge', 0, 14, 11, 'barrgallop', { n: 4, w: .95, gap: 2.7, l: 12, v: 15 }, { below: .66 }),
       strike('reveille', 0, 14, 17, 'barrreveille', { of: 'rank_and_file', n: 4, most: 9 }),
@@ -20,7 +20,7 @@ export const TRUMPETER = {
   who: { last_trumpeter: [{ walk: 1.2, runAt: 8, stride: 1.6, runStride: 2.6, armSwing: .2, lean: 2, runLean: 8, lift: .16, runLift: .28, weave: 0, bob: .9, sway: .6, twist: .5 }, { idle: 'plain/idle', walk: { f: 'great/walk' }, run: { f: 'great/run' }, over: { walk: 'plain/walking', w: .6 }, rest: .12, add: { spine: [-2, 0, 0], chest: [-4, 0, 0], neck: [-3, 0, 0], head: [-4, 0, 0] }, keep: { right: [.97, .97, .95], left: [.9, .75, .7] } }, {}, 1] },
   die: {},
   is: { last_trumpeter: { w: 2, feel: 'iron', steel: 1, hangs: [
-    { bones: ['hngcape1', 'hngcape2', 'hngcape3'], wall: 'back', pad: .20, stiff: 9, grav: 13, drag: 3, tip: [0, -.60, -.06], wind: .5 },
+    { bones: ['hngcape1', 'hngcape2', 'hngcape3'], wall: 'back', pad: .20, stiff: 11, grav: 15, drag: 4.4, tip: [0, -.60, -.06], wind: .5 },
     { bones: ['hngban1', 'hngban2'], stiff: 2.5, grav: 15, drag: 2.2, tip: [0, -.30, 0], wind: .7 },
     { bones: ['hngmane1', 'hngmane2'], stiff: 3, grav: 14, drag: 2.4, tip: [0, -.62, -.06], wind: .8 }] } },
   falls: { last_trumpeter: 'B B3,F3,S2' }, beasts: {}, aim: {},

@@ -117,7 +117,7 @@ What she never tells: her father had written too. *Let my girl never have to car
 Thirteen, each found in its land, each read in one piece by whoever found it. They are short because paper was dear. **They are to be printed as they stand here**; a chapter is built round its letter, not the other way about.
 Every petitioner is alive or can be met. Nobody who asked is a villain. What they asked for is visible in the land from the first step, before one knows that it was asked for.
 
-**1. The Vale.** *To the Lord at the Top, from Edric, King of a Country, at present staying with friends. Sir. They have drawn lots here and it has come out Philip, who is six. I am told that it is an honour. I am told so by people who did not draw it. You will know, as a man of position, that one has other people for this. Kindly take one of them. I do not mind which. I enclose a ring. Edric R. He does not like the dark. If it cannot be helped.*
+**1. The Vale.** *To the Lord at the Top, from Edric, King of a Country, at present staying with friends. Sir. They have drawn lots here for your altar, and it has come out Philip, who is six. I am told that it is an honour. I am told so by people who did not draw it. You will know, as a man of position, that one has other people for this. Kindly take one of them. I do not mind which. I enclose a ring. Edric R. He does not like the dark. If it cannot be helped.*
 On the back: *Sir. With pleasure. Anybody who says the words. I return the ring. It is glass. V.*
 (Found in chapter 1 as an **envelope only**, seal broken. The letter itself is read in chapter 11.)
 
@@ -128,7 +128,7 @@ So the Forest keeps everybody. It has begun to build them houses, and to build w
 **3. The Fen.** *Sir. I have four hundred in the church and eleven beds. I am not a religious man, so I write to you. I know better than to ask for a cure. Only let them not die. I cannot carry any more of them out. Emmet Sallow, physician.*
 *They will not. You may put down the stretcher. V.*
 
-**4. The Sand.** Ten letters, ten seals, one sentence. *Let me be the last.* Ten answers. *You shall be. V.*
+**4. The Sand.** Ten letters, ten seals, one sentence. *Let me be the last to die.* Ten answers. *You shall be. V.*
 Ten last kings, and none of them can lie down until the others have.
 
 **5. The Seas.** *He said he would be back for supper. That is nineteen years. I lay his place and my sister says it is not healthy. I do not want money. Let the sea give back what it took. Marrin Teague.*
@@ -144,17 +144,17 @@ So the dead of Phobos lie awake, every one, until their own bell has been rung. 
 **8. The Marches.** *Sir. They say it is over tomorrow and the kings will shake hands. My brother is in the wire since Monday. I am not clever. Only let it not have been for nothing. Tam Fallow, his mark. Written for him by the chaplain.*
 *Then it had better go on. V.*
 
-**9. Phobos.** *Resolved, by eleven votes to none, the gallery having been cleared, that the Lord be asked to make this city safe. The clerk asked: from what. The clerk was asked not to write that down.*
+**9. Phobos.** *Eleven votes to none: we ask the Lord to make this city safe. The clerk asked: from what? The clerk was asked not to write that down.*
 *Safe it is. I have locked it. V.*
 
-**10. The Sky.** *We hear all of it. You cannot know. All of it, at once, always, and the small ones are the loudest. We are not asking for much. One evening. Let them ask somebody else.* No signature. A feather.
+**10. The Sky.** *We hear all of it. You cannot know. All of it, at once, always, and the small ones are the loudest. We are not asking for much. One evening. Let them ask somebody else.* No signature. A feather. (Not read out any more: whoever stands at the window says it.)
 *Send them to me. I have the evenings free. V.*
 
 **11. Hell.** The contract, in the Archive of Signatures. Letter 1, entire. Under it: *Let it be me.* In your own hand, and it is a good, plain hand; you had not known that. Under that, in charcoal: *and let them come back. pleaSe. PIP.* In the margin: *Charming. Granted. V.*
 With it Wenna hands over what she has carried for so long. *To the one who said it. I have waited for somebody to offer for longer than you would believe. I shall keep the chair warm. Do not hurry; I have found that people are better company when they have had a walk. You will want a coat. V.*
 
 **12. The Castle.** In his room, at the bottom of the box, the only one without an answer on the back, because it is the answer that never came. *My lords. It is the ninth week. I am quite well. It was to have been the one night and I expect there is some difficulty with the roads. If one of you could come up, for an hour, so that I might stand up and see to a few things. There is no hurry. A Thursday would do. Your servant, Velscour.*
-Under it twelve letters on very good paper. *We are all so very grateful.*
+Under it thirteen letters on very good paper, from twelve lords (the Marches had two). *We are all so very grateful.*
 
 **13. The Breach.** There is no letter. There is an empty square on a tablecloth.
 

@@ -35,7 +35,7 @@ export const QUESTS = [
       { do: 'letter', quill: true, label: 'Make your mark on the tablecloth', from: 'Captain Vane holds out the pencil', text: 'No name? Then make a mark. One stroke will do.', then: ['One. That leaves ninety-nine. And which hour could you do?', ['hero', 'Any of them.']] } ],
     end: ['They all say that. Then I say Thursday, and they have a cough.', 'Nobody can ever do Thursdays.'],
     pay: { gold: 1, xp: 2, thing: { name: 'A Red Pin', slot: 'amulet', text: 'On his map the red pins are the dead. He had this one in already. He pulled it out when you came up to the table, and would not say why.' } },
-    who: 'hero', hour: 'Any of them.', after: ['Ninety-nine. I say it every morning. I have got used to the number.', 'Fifty-nine and an arm, says Gorm. He has asked round. Nobody is short.'],
+    who: 'hero', hour: 'Any of them.', after: ['Ninety-nine. I say it every morning. I have got used to the number.', 'I ask about Thursdays. They look at their boots.', 'Fifty-nine and an arm, says Gorm. He has asked round. Nobody is short.'],
     book: 'There is one stroke on a tablecloth that has room for a hundred names. It is yours.' },
 
   // A smith wants his buckles back from the temple, and would like not to be asked what they were for.  Leaves: one laughs at him, and then looks at one's wrists. A comedy with a hole in it.
@@ -48,7 +48,7 @@ export const QUESTS = [
       { do: 'slay', foe: 'wax_priest', name: 'The Verger', title: 'Tidied up afterwards', with: 'bell_acolyte:2', where: 'far', size: 1.2, label: 'Somebody is wearing the fourth', rise: 'You were to stay where you were put!', fall: 'You lay so still. We were very pleased with you.' },
       { do: 'find', what: 'l_gaolers_key', where: 'side', as: 'open', label: 'Open the last one', lines: ['You pull with two fingers, and it opens.'], then: [['hero', 'I could have done that.']] } ],
     end: ['One, two, three, four. They have kept beautifully.', ['hero', 'Who were they for?'], 'Boots! I was about to say something about boots.', { say: 'A paladin does not lie. He may, however, hammer.', act: 'chop' }],
-    pay: { gold: 1, xp: 2, thing: { name: 'Brass Tongue, Spare', slot: 'ring', text: 'He made five, in case. It opens from the inside. He has gone red, and says that it is the forge.' } },
+    pay: { gold: 1, xp: 2, thing: { name: 'Brass Tongue, Spare', slot: 'ring', text: 'He made five, in case. He has gone red, and says that it is the forge.' } },
     after: ['How are the boots? I ask everybody. It is a perfectly ordinary question.'],
     book: 'The buckles hang behind the forge, on the one nail that he cannot see from the anvil.' },
 
@@ -82,7 +82,7 @@ export const QUESTS = [
   // A father has been pretending to be a tree stump for seventeen years, so as not to be given a letter.  Leaves: one would like to sit down beside him. A letter, refused.
   // True: he knows what is in it, and is afraid of what it costs. It costs nothing.  Believed: it is a bill.
   { id: 'l_stump', name: 'He Is Being a Stump', by: 'wenna_tolliver', at: ['charcoal_camp', 'black_wood'], home: true, need: { after: ['l_rain'] },
-    offer: ['You see him, by the fire? He has seen me. He is being a stump.', 'Last year a dog believed him. He never moved. I had to admire it.', 'I have had this one for him for seventeen years. He will not take it.', 'He does not know you. He might forget to be afraid.'],
+    offer: ['You see him, by the fire? He has seen me. He is being a stump.', 'Last year a dog believed him. He never moved. I had to admire it.', 'My father carried this one for seventeen years. He would never take it.', 'He does not know you. He might forget to be afraid.'],
     yes: 'I will give it to him', no: 'Leave him be',
     steps: [
       { do: 'give', who: 'hob_marrable', what: 'a letter', label: 'Give the stump his letter', lines: ['Is it long?', ['hero', 'No.'], 'Then read it to me. I know my half. I have never heard his.'] },
@@ -105,11 +105,11 @@ export const QUESTS = [
       { do: 'listen', who: ['folk_gorm', 'folk_brina'], at: 'herrington_hollow', label: 'Hear what they say at the gate', lines: [['folk_gorm', 'Did you get asked as well? I bit my tongue. Look. Right through.'], ['folk_brina', 'I said that I am bad with names.'], ['folk_gorm', 'You know every horse that ever went through this gate.'], ['folk_brina', 'The horses do not ask.']] },
       { do: 'choose', at: 'herrington_hollow', title: 'He is six, and has promised', lines: [['folk_pip', 'I know it! I promised. I can say what it rhymes with.']], opts: [
         { name: 'Let him keep it', line: 'He has gone red up to the ears.', usual: true, sign: 'hand', say: [['folk_pip', 'You did not ask. You can have half my bun.']] },
-        { name: 'Ask him again', line: 'It would take one word.', sign: 'kill', say: [['folk_pip', 'It is. It.'], ['it', 'He puts the whole bun in his mouth, so that nothing can come out.']], pay: { gold: 1, xp: 2, thing: { name: 'Crumbs, from Pip', slot: 'amulet', text: 'All that was left of the bun. He did not say it. Nobody could have, with that in his mouth.' } }, book: 'Sixty people know what you are called. You have tried to make a small boy break his word, and he was better than you.' } ] } ],
+        { name: 'Ask him again', line: 'It would take one word.', sign: 'kill', say: [['folk_pip', 'It is. It.'], ['it', 'He puts the whole bun in his mouth, so that nothing can come out.']], pay: { gold: 1, xp: 2, thing: { name: 'Crumbs, from Pip', slot: 'amulet', text: 'All that was left of the bun. He did not say it. Nobody could have, with that in his mouth.' } }, book: 'Fifty-nine people know what you are called. You have tried to make a small boy break his word, and he was better than you.' } ] } ],
     end: ['Nobody, then. No. I did not think so.', 'It is on the front. I may not read it out.', 'I have said it to myself, on the road. It suits you.'],
     pay: { gold: 2, xp: 2, thing: { name: 'Half a Bun, from Pip', slot: 'amulet', text: 'He gave it to you for not asking. He had been saving it for supper.' } },
     after: ['It is still here. It will not go off.'],
-    book: 'Sixty people know what you are called. Every one that you asked went to see about something in the oven.' },
+    book: 'Fifty-nine people know what you are called. Every one that you asked went to see about something in the oven.' },
 
   // A physician has carried a stretcher for years with nobody at the other end, and in his pocket is a letter that says he may put it down.  Leaves: one's hands hurt. A war story without a war.
   // True: he asked that nobody should die, because he could not carry any more of them out. Now he can never stop carrying them in.  Believed: he is looking for a hospital.
@@ -186,7 +186,7 @@ export const QUESTS = [
       { do: 'choose', at: 'iron_express', title: 'The twelfth bag is warm', lines: [], opts: [
         { name: 'Hang it back on its hook', line: 'They were meant for somebody.', usual: true, sign: 'hand', say: [['it', 'It leans towards the front of the train, like a dog that knows the way.']] },
         { name: 'Shake it out of the door', line: 'Then he does not get them. Nor does anybody.', sign: 'turn', flag: 'let_fly', say: [['it', 'They go out over the gorge like starlings. One is about a cow.']], end: ['You let them fly. I have no column for that.', 'There is a village that got rain. Nobody had signed for it.'], book: 'A bag of prayers was shaken out over Hangmans Gorge. Some of them came true by themselves, a few days late, and rather small.' } ] },
-      { do: 'meet', who: 'wenna_tolliver', at: ['hollowmere_halt', 'infernal_forge'], label: 'Tell the Carrier what is in the bag', lines: [['hero', 'It is prayers. They go to him.'], 'Those are not addressed to him. Somebody sends them on.', ['hero', 'There was a sheet for me. There is nothing on it.'], 'Everybody writes to him in the end. You never have. He has noticed.'] } ],
+      { do: 'meet', who: 'wenna_tolliver', at: ['hollowmere_halt', 'infernal_forge'], label: 'Tell the Carrier what is in the bag', lines: [['hero', 'It is prayers. They go to him.'], 'Those are not addressed to him. Somebody sends them on.', 'The cook had one foot out. Then she went back for the soup.', ['hero', 'There was a sheet for me. There is nothing on it.'], 'Everybody writes to him in the end. You never have. He has noticed.'] } ],
     end: ['The Express stood still. So for one night nobody got what he had asked for.', 'I went round and looked. Most of them had managed.'],
     pay: { gold: 2, xp: 3, thing: { name: 'Mailbag Number Twelve', slot: 'shoulders', text: 'Empty, and still warm. If you hold it to your ear, somebody asks for rain, and somebody next door asks for none.' } },
     after: ['It goes up on the hour again. I watched it. I did not wave.'],
@@ -196,10 +196,10 @@ export const QUESTS = [
   // A bell-warden wants to know what the dead do all night who can hear nothing but her.  Leaves: one lies on one's back and cannot swallow. A ghost story, in snow.
   // True: she wrote that they had only to look up. Now they lie on their backs and look up.  Believed: they lie awake because they are damned.
   { id: 'l_hear', name: 'They Had Only to Look Up', by: 'ingrith_hallow', at: 'bellmourn', home: true, need: { after: ['l_rail'] },
-    offer: ['SPEAK UP! Not that it helps.', 'I rang three days for help, once. Phobos could see the smoke.', 'They had only to look up. They thought that it was a wedding.', 'So I wrote to somebody. Now they hear me ring. All their dead do.', 'I have never gone to see what it does to them.'],
+    offer: ['SPEAK UP! Not that it helps.', 'I rang three days for help, once. A whole city took it for a wedding.', 'So I wrote to somebody. Now they hear me ring. All their dead do.', 'I have never gone to see what it does to them.'],
     yes: 'I will go and look', no: 'Better not to know',
     steps: [
-      { do: 'letter', hand: 'neat', from: 'Ingrith Hallow, Bell-Warden', label: 'Read what hangs in the belfry', text: 'We rang for three days. They thought it was a wedding. I have rung for forty years and I do not ask to be thanked. Let them hear us. Ingrith Hallow, Bell-Warden.', back: 'They will hear nothing else. V.' },
+      { do: 'letter', hand: 'neat', from: 'Ingrith Hallow, Bell-Warden', label: 'Read what hangs in the belfry', text: 'We rang for three days. They could see the smoke from there, they had only to look up. They thought it was a wedding. I have rung for forty years and I do not ask to be thanked. Let them hear us. Ingrith Hallow, Bell-Warden.', back: 'They will hear nothing else. V.' },
       { do: 'follow', at: ['frozen_ossuary', 'white_waste'], label: 'See what the dead of Phobos do: {n} of {of}', signs: [['p_ice_a', 'A man on his back in the ice. His eyes are open.'], ['p_ice_b', 'A woman. She has taken her hat off, to see better.'], ['p_ice_a', 'A whole row, shoulder to shoulder. Not one of them looks at you.']], then: [['it', 'They are looking up.']] },
       { do: 'stay', what: 'p_ice_b', where: 'side', sec: 16, pose: 'lie', label: 'Lie down beside them', lines: ['It is very cold. There are a great many stars.', 'One of them moves over, to make room.', ['hero', 'I can hear it, too.']] } ],
     end: ['Well? What do they do, all night?', ['hero', 'They lie on their backs. They look up.'], 'I wrote that. They had only to look up. I was so angry.', 'What sort of bastard answers a thing like that?', 'Ask the woman who mends coats. She used to know him.'],
@@ -232,7 +232,7 @@ export const QUESTS = [
       { do: 'lead', who: 'tam_fallow', to: 'gate', label: 'Bring them both out', lines: { up: ['I have him. You go in front.'], on: ['I asked for it not to have been for nothing.', 'They have been seeing to that ever since. Every day.'], fear: 'Mind him!', out: ['Here, under the thorn. It was always dry here.', 'You take the feet. Oh.', 'He weighs nothing.'] } } ],
     end: ['I ought to have asked for a spade.'],
     pay: { gold: 3, xp: 3, thing: { name: 'The Coat of a Boy of Eighteen', slot: 'chest', text: 'Both of them had one. The sleeves of this one were never let out.' } },
-    hour: 'Any day but Monday.', after: ['It has not stopped. I thought that perhaps it would, if I got him out.'],
+    hour: 'Tuesdays. By then it is not Monday any more.', after: ['It has not stopped. I thought that perhaps it would, if I got him out.'],
     book: 'Tam Fallow has buried his brother. He has asked at both headquarters whether it is over, and they have both said that they will look into it.' },
 
   // An old soldier writes once more, so short that nobody can take it wrong, and you post it for him.  Leaves: one looks at one's own hands. The blow.
@@ -267,7 +267,7 @@ export const QUESTS = [
   // In a city where nobody may do anything, every door opens for one person, and a swordsman has been told to lose.  Leaves: one would like to be stopped. A city that is very kind.
   // True: there is a standing order that you are to get to the top in good health.  Believed: luck.
   { id: 'l_through', name: 'To Be Let Through', by: 'wenna_tolliver', at: ['marches_gate', 'cinder_quarter', 'rookeries'], home: true, need: { after: ['l_hour'] },
-    offer: ['Have you noticed? Nobody has asked you for your papers.', 'They still count my teeth. Last week they kept two.', 'You walk at that gate, and it opens.', 'I do not like it when a thing goes easily.'],
+    offer: ['Have you noticed? Nobody has asked you for your papers.', 'My father came through here for thirty years. They kept two of his teeth.', 'You walk at that gate, and it opens.', 'I do not like it when a thing goes easily.'],
     yes: 'I will see who opens it', no: 'I like open doors',
     steps: [
       { do: 'follow', label: 'Find out who is being so kind: {n} of {of}', signs: [['h_notice_board', 'One exile, on foot, going north. To be let through. Underlined twice.'], ['h_lamp_post', 'The lamps are lit on one side of the street. It is your side.'], ['h_bench', 'A bed, made up. On the pillow a clean sheet, in red: Still nothing?']] },
@@ -297,7 +297,7 @@ export const QUESTS = [
   // In the archive where every yes is filed there is a drawer full of Tuesdays.  Leaves: silence. The question of the first chapter, answered.
   // True: I did.  Believed: they did it to me.
   { id: 'l_hands', name: 'Four Hands', by: 'wenna_tolliver', at: 'contract_archive', need: { after: ['l_evening'] },
-    offer: ['This is where they file the yeses.', 'I have brought a great many in. I have never seen one come out.', 'One in there is yours. I brought it myself. I did not know you.', 'I should like to put your letter down. Look under the Tuesdays.'],
+    offer: ['This is where they file the yeses.', 'My father brought a great many in. He never saw one come out.', 'There is one in there that is yours.', 'I should like to put your letter down. Look under the Tuesdays.'],
     yes: 'I will look under Tuesday', no: 'I do not want to know',
     steps: [
       { do: 'guardian', label: 'Get past whoever keeps the files' },
@@ -308,7 +308,7 @@ export const QUESTS = [
     end: ['He thinks that you are coming up to sit down.', ['hero', 'I said that I would.'], 'So you did. Somebody has put something under it, though. In charcoal.', 'I should go home for a bit. They have been holding their breath.'],
     pay: { gold: 3, xp: 3, thing: { name: 'Return to Sender', slot: 'amulet', text: 'Let my girl never have to carry this. A. Tolliver. Under it, in red: Granted. And across them both, in her hand: not known at this address.' } },
     after: ['I still go round. I had thought that I would stop. Then it was morning.'],
-    book: 'Nobody laid you on that altar. You had said: let it be me. You had only ever been asked to supper twice.' },
+    book: 'Nobody laid you on that altar. You had said: let it be me. Nobody had ever asked you to supper.' },
 
   // A smith who cannot lie has not told you something since the first day, and may now.  Leaves: one is not all right, and then one is asked whether the boots are warm. The heart of it.
   // True: the buckles were open the whole night.  Believed: one was held.
@@ -319,11 +319,11 @@ export const QUESTS = [
       { do: 'stay', who: 'npc_upgrade', sec: 34, label: 'Sit with the smith', lines: ['I made them so that they open from the inside. I told nobody but you.', 'I thought: when it is dark, up you get, and off over the wall.', 'I had put bread behind the wall. And the other boot.', 'In the morning I went up. They were open, hero. The whole night.', 'You could have got up.', ['hero', 'And then they would have come for the boy.'], 'Yes. That is what I told Gertrude.'] },
       { do: 'find', what: 'l_gaolers_key', where: 'side', as: 'close', label: 'They hang behind the forge. Put one on', lines: ['It shuts with a small, well-made click.'], then: [['it', 'Two fingers. It opens. It always would have.'], ['hero', 'They are good buckles.'], ['it', 'He has to see to something in the fire.']] },
       { do: 'meet', who: 'folk_pip', label: 'Somebody is waiting to be talked to', lines: ['I wrote on it. With a coal. I put please.', ['hero', 'I saw.'], 'Did it work?', ['hero', 'Yes.'], 'Good.'] },
-      { do: 'find', what: 't_arch_door', as: 'open', label: 'The last house on the tanner side', lines: ['One room. One chair. One plate, washed and put away, to save somebody the trouble.'], then: [['hero', 'I lived here.']] } ],
+      { do: 'find', what: 't_arch_door', as: 'read', label: 'The last house on the tanner side', lines: ['The door is nailed up. You can see in at the window.'], then: [['it', 'One room. One chair. One plate, washed and put away.'], ['hero', 'I lived here.']] } ],
     end: ['So. How are the boots?', ['hero', 'Warm.']],
     pay: { gold: 3, xp: 3, thing: { name: 'The Other Boot', slot: 'boots', text: 'It stood behind the temple wall all winter, next to a loaf. He says that it was for the birds. It is a very good boot.' } },
     after: ['Warm? Good. Good. I only ask.'],
-    book: 'In the evening there was a pot of something on your step, and then there was another. By midnight there were nineteen. Nobody had seen anybody.' },
+    book: 'In the evening there was a pot of something on your step, and then there was another. By midnight there were fourteen. Nobody had seen anybody.' },
 
   // ================================================================ 12. The Castle: then what am I to do up there?
   // Behind the last grand door is a small one, and behind that a room with a narrow bed.  Leaves: it is unbearable, and nobody says so. A room.
@@ -333,8 +333,8 @@ export const QUESTS = [
     yes: 'Read it', no: 'It is not addressed to me',
     steps: [
       { do: 'letter', hand: 'neat', from: 'At the bottom of the box', label: 'Read the one at the bottom', text: 'My lords. It is the ninth week. I am quite well. It was to have been the one night and I expect there is some difficulty with the roads. If one of you could come up, for an hour, so that I might stand up and see to a few things. There is no hurry. A Thursday would do. Your servant, Velscour.' },
-      { do: 'find', what: 'l_scroll', where: 'side', as: 'read', label: 'There is a ribbon round the rest', lines: ['Twelve answers, on very good paper. He has ironed the ribbon.'] },
-      { do: 'letter', hand: 'lords', from: 'Twelve lords. It says at the foot of each: we are all so very grateful', label: 'Read the twelve', text: 'I had my boots on, dear boy. I was on the stairs.\nNothing would have given me more pleasure.\nMy man will be with you directly.\nYou cannot imagine what my week is.\nI did not get your letter.\nI am saving myself for something bigger.\nI have asked my wife.\nI pray for you.\nI took it to be rhetorical.\nI thought that my brother had.\nI thought that my brother had. (Another hand.)\nI should only have been in the way.' },
+      { do: 'find', what: 'l_scroll', where: 'side', as: 'read', label: 'There is a ribbon round the rest', lines: ['Thirteen answers, on very good paper. He has ironed the ribbon.'] },
+      { do: 'letter', hand: 'lords', from: 'Twelve lords; the Marches had two. At the foot of each: we are all so very grateful', label: 'Read the answers', text: 'I had my boots on, dear boy. I was on the stairs.\nNothing would have given me more pleasure.\nYou should see my doctors.\nMy man will be with you directly.\nYou cannot imagine what my week is.\nI did not get your letter.\nI am saving myself for something bigger.\nI have asked my wife.\nI pray for you.\nI took it to be rhetorical.\nI thought that my brother had.\nI thought that my brother had. (Another hand.)\nI should only have been in the way.' },
       { do: 'choose', title: 'There is a hook by the door', lines: ['On the table is a clean sheet. Nothing is written at its foot.', 'The hook is empty. There is a loop in your collar.'], opts: [
         { name: 'Leave the hook empty', line: 'It is waiting for another coat.', usual: true, sign: 'hand', say: [['it', 'You straighten the bed. There was nothing wrong with it.']] },
         { name: 'Hang up your coat', line: 'You go on without it until the next guardian is dead.', sign: 'keep', flag: 'coat_left', pawn: 'chest', say: [['it', 'It looks as if somebody lived here.']], end: [['it', 'You go on in your shirt. It is colder than one would think.']], book: 'For one night there was a coat on the hook by the door. He came in to look at it. He did not touch it.' } ] } ],
@@ -385,7 +385,7 @@ export const QUESTS = [
   // An old captain has climbed a hundred floors to say a sentence that nobody ever said to him, and a chair has been kept warm.  Leaves: this is it. The end begins.
   // True: the chair cannot have you; a boy has seen to that, and it is in writing.  Believed: one may get up again.
   { id: 'l_end', name: 'Let It Be Me', by: 'npc_captain', at: 'last_stair', need: { done: ['l_stair'] },
-    offer: ['A hundred floors. The King was sick off the ninetieth. It has not landed.', 'Everybody had a letter this morning. One each, on very good paper.', 'Nobody has opened theirs. They have wrapped the sandwiches in them.', 'They are at the chains. Somebody has to go in, and get him up.', 'We shall be right behind you.', 'I have always wanted to say that to somebody.'],
+    offer: ['A hundred floors. The King was sick off the ninetieth. It has not landed.', 'Everybody had a letter this morning. One each, on very good paper.', 'Nobody has opened theirs. They have wrapped the sandwiches in them.', 'Gertrude is on the forty-first floor. He says that she is resting.', 'They are at the chains. Somebody has to go in, and get him up.', 'We shall be right behind you.', 'I have always wanted to say that to somebody.'],
     yes: 'I will go in', no: 'One more breath',
     steps: [
       { do: 'choose', at: 'throne_above', title: 'He has kept the chair warm', lines: [['velscour', 'You will have had a long climb. Sit.'], ['it', 'There is a cushion on it. It has been plumped up for you.']], opts: [
@@ -397,15 +397,15 @@ export const QUESTS = [
     book: 'Lord Velscour has been relieved.' },
 
   // ================================================================ after it
-  // A town that never once asked you to supper has taken fifty-eight nails out of a door.  Leaves: one is home. The quietest quest of all.
+  // A town that never once asked you to supper has taken the nails out of a door.  Leaves: one is home. The quietest quest of all.
   // Nobody forgives anybody in a speech. There are not enough chairs.
   { id: 'l_supper', name: 'Supper', by: 'folk_greta', at: 'herrington_hollow', need: { done: ['l_end'] },
-    offer: ['Fifty-eight nails. I have them in a bucket. They were in very deep.', 'We thought. That is, nobody has said it. We thought: supper.', 'It is one room. We shall have to sit on one another.', 'Would you come? It is your house.'],
+    offer: ['The nails are out. I have them in a bucket. They were in very deep.', { if: 'nail_out', say: 'Fifty-seven. Somebody had drawn the small one before us.' }, { if: 'nail_in', say: 'Fifty-nine. One of them was yours. We have kept it apart.' }, { if: 'nail_left', say: 'Fifty-eight. We each drew our own. That was the hard part.' }, 'We thought. That is, nobody has said it. We thought: supper.', 'It is one room. We shall have to sit on one another.', 'Would you come? It is your house.'],
     yes: 'I will bring a chair', no: 'Give me a moment',
     steps: [
       { do: 'carry', what: 'h_bench', name: 'a chair', both: true, where: 'way', to: 'gate', label: 'Bring a chair', lines: { up: ['It is Tobin\'s. He says that he stands better.'], out: ['Every door in the street is open. There is nobody in any of them.'] } },
       { do: 'find', what: 't_arch_door', as: 'open', label: 'The last house on the tanner side', lines: ['The door is open. Somebody has oiled it. Everybody has.'] },
-      { do: 'stay', who: 'folk_bess', sec: 44, label: 'Sit down to supper', lines: ['The dark one is yours. It always was.', ['folk_edric', 'Is this taken? One does not mind the floor. One has got used to it.'], ['folk_edric', 'Somebody is sitting on one. One does not mind. Who is it?'], ['folk_ulf', 'It is Ulf, Your Majesty. You are very bony.'], ['folk_pip', 'When I am king this can be the castle. It is small.'], ['npc_upgrade', 'A paladin does not weep. I am rusting.'], ['folk_zahra', 'Then rust away from the soup.'], ['folk_gorm', 'Sixty. I have counted twice. It comes out.']] } ],
+      { do: 'stay', who: 'folk_bess', sec: 44, label: 'Sit down to supper', lines: ['The dark one is yours. It always was.', ['folk_edric', 'Is this taken? One does not mind the floor. One has got used to it.'], ['folk_edric', 'Somebody is sitting on one. One does not mind. Who is it?'], ['folk_ulf', 'It is Ulf, Your Majesty. You are very bony.'], ['folk_pip', 'When I am king this can be the castle. But I have to be asked in.'], ['hero', 'You are asked.'], ['npc_upgrade', 'A paladin does not weep. I am rusting.'], ['folk_zahra', 'Then rust away from the soup.'], ['folk_gorm', 'Sixty. I have counted twice. It comes out.']] } ],
     end: [['it', 'You are the last through the door with your chair. Somebody looks up.'], ['folk_tobin', 'New face. Try to keep it.'], ['it', 'Nobody laughs. And then everybody does.']],
     pay: { gold: 3, xp: 3, thing: { name: 'One Plate', slot: 'offhand', text: 'It was washed and put away for a long time. It is in the wash with fifty-nine others now, and nobody can say any more which one it is.' } },
     names: [['folk_greta', 'Tuesdays. I should like it to be Tuesdays.']],

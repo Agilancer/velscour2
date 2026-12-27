@@ -1027,7 +1027,7 @@ export const TAUNTS = {
     'I ate a plum and you got stronger|Send for all the plums',
     "That strength was my dog's|Sit",
     'My maps now show you as a hill|Please stop moving',
-    'There is more of you to hate now|I have had to hire a man for Thursdays',
+    'There is more of you to hate now|I had to hire a man for Wednesdays',
     'Things grow in spring, and you grew|I have let the bears out',
     'You only grow while I am watching|I have not blinked. You are welcome',
     'By law the strongest has this chair|I have eaten the law',

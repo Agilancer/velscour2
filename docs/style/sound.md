@@ -6,7 +6,9 @@ A Claude session cannot hear. So: build by the rules below, compare with what ex
 
 ## The words
 
-`src/audio/audio.js` holds the recordings (`FILES`), the instruments made in the browser (`MADE`), the voices of the foes (`VOICES`); `src/audio/score.js` plays the music from a few numbers per place.
+**A recording comes first** (`assets/audio/pack`, 3,743 clips, listed in `src/data/sounds.js`). `src/audio/library.js` knows which clip belongs to which name, fetches it when a place or a hero needs it, and forgets what has not been heard for longest. Code still says `play('slam')`, `phrase(...)`, `voice(...)`; nobody names a file. Where there is no clip, where it is still on its way, or where the pitch is bent outside .45 to 2.3 times, the instrument made in the browser plays as before. So a new skill, foe or land needs no recording to have a sound.
+
+`src/audio/audio.js` holds the older recordings (`FILES`), the instruments made in the browser (`MADE`), the voices of the foes (`VOICES`); `src/audio/score.js` plays the music from a few numbers per place.
 A sound is a list of layers `[name, volume, pitch, delay]`, plus `['~tone', volume, from Hz, to Hz, seconds, wave, delay]` and `['~hiss', volume, from, to, seconds, sharpness, delay]`.
 
 ## Numbers
@@ -48,6 +50,19 @@ One voice at a time, at its own pitch, and never louder than the fight. The numb
 
 A new pack, or the two who are missing: `python tools/voices.py <zip>`, then the two tests below. The WAV masters stay outside the repository.
 
+## The recordings
+
+| | Rule |
+|---|---|
+| Loudness | every clip has a gain in `sounds.js`, measured against the sound it replaces (`node tools/tests/loud.js write`), never set by hand. A clip that would clip stays softer: 158 of them, by up to 7 dB |
+| Air of a place | halfway between the old, nearly silent bed and what the pack suggested |
+| A skill in one movement | its clip plays whole at the cast and swallows its own landing lines |
+| A skill that flies, falls, waits or leaps | the book's phrase at the hand, the clip entered at its impact when it lands |
+| Lands and foes newer than the pack | 11 places borrow a related air (`LENT`), a lair has its own `beds` or else the air of its land, 57 voices of foes keep the ones made in the browser |
+| A room that is told to be quiet (`audio.quiet`) | is quiet for recordings too; whoever lets `step` through lets the boots on every ground through |
+| Comparing | `?sounds=old` plays the game as it was before the pack |
+| A new pack | `python tools/sounds.py <zip>`; it keeps the gains already measured. The WAV masters stay outside the repository |
+
 ## A place's song
 
 One line in `src/data/places.js`: `song: { root, mode, beat, lead, often, drone, drum, bass }`. **No two places share lead, mode, beat and drone.**
@@ -82,6 +97,8 @@ Modes are dark (a lowered second or sixth, or whole tones for what is not of thi
 5. Recordings only from what is in `assets/audio` or free to use, with the source noted in `docs/HANDOFF.md`.
 
 ## Checks
+
+`node tools/tests/sounds.js` (no clip missing or left over, the right one at the right moment, no clipping; `part=paper|rules|play|old`) · `node tools/tests/loud.js part=1/3` (as loud as what it replaced)
 
 `node tools/tests/voices.mjs` (every skill has its call under its true name) · `node tools/tests/heard.js` (said when it should be, silent when it should be)
 

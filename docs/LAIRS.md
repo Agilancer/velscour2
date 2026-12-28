@@ -128,6 +128,9 @@ It says how long the fight was and when the stages came, how often the hero fell
 
 **At 70 percent** he shows what he has lain on: the caravan comes up out of the sand. **At 35 percent** the wind that buried them is back. **The end:** he lies down, asks "Was I good?", and is told. He leaves The Saddle Nobody Took Off.
 
+- **Measured** (level 24): paladin 134 to 137 s, wizard 164 to 176 (fell once in two walks), barbarian 145; ten levels above 118, 167, 109.
+- **Not good yet:** on auto he fights from the middle, so the carts are seldom used by anybody but the sand. No round of the three critics has been held on its models.
+
 ## Noon (`noon_field`, level 56, `src/lands/lairs/noon.js`)
 
 **Every man comes down somewhere.** The besiegers of Ironcrown promised every man they hired a grave inside the walls, for the day after the city fell. It has not fallen in ninety years, but a contract is a contract: whoever dies out there goes over at noon, by sling, with the paper in his hand. They all came down in the same yard, and they have got up together. Nobody has paid them, and home is on the other side of the wall. Noon is made of them; along his belly hang their purses, all empty.
@@ -146,6 +149,9 @@ What comes over the wall is **a hired man, whole**. He lands, sits up after a mo
 
 **To press:** the dinner gong. Both sides stop for dinner, and so do the dead. **At 70 percent** they go through the wall, and the besiegers' bean field is part of the yard. **At 35 percent** the yard gets up, for all of it is them. **The end:** they fly home over the wall, one after another. One stays, who had only been asleep, and asks whether it is Thursday. The board that said NO NEWS says NO NOON. He leaves The Paymaster's Key.
 
+- **Measured** (level 56): paladin 120 to 133 s, wizard 204 to 229, barbarian 92 to 105; ten levels above 158 to 187, 241, 113. The wizard is at the very edge of what is allowed.
+- **Not good yet:** the dearest of the three to draw: 140 to 210 thousand triangles and 70 to 100 draws, against 56 to 92 thousand and 43 to 66 with the guardian of the Forsaken Wilds. That is far below what a phone may carry, and more than the quarter that was allowed. The washing and the yard are dark when seen on a wide screen. No round of the three critics has been held on its models.
+
 ## The Empty Heaven (`silent_throne`, level 78, `src/lands/lairs/throne.js`)
 
 **He is the sun, tired.** The Sacred Flame left long ago to keep one hearth warm, far below. Aurion has told nobody. He sits where she sat and burns his own wings, so that whoever looks up in the evening sees a light. How many are left is always an odd number.
@@ -163,6 +169,9 @@ What comes over the wall is **a hired man, whole**. He lands, sits up after a mo
 | `gutter` | One moment. One moment. | dark again | the green light by the crack in the bowl |
 
 **To press:** the bowl. Whoever lights it makes him believe that she is in, and he goes to look. **At 70 percent** he lets go of the outer floor, which he had been holding up. **At 35 percent** he has one wing left, lies down in the bowl as she used to and burns altogether. **The end:** it is dark, and an old man in a gold coat sits on the steps: "I only wanted somebody to be in." He does not burst. The wing that is left has gone out. Whoever comes with the quilt finds him sitting there. He leaves What the Tenth Was For.
+
+- **Measured** (level 78): paladin 91 to 115 s, wizard 158, barbarian 89; ten levels above 100, 216, 97. Who is quicker than a minute and a half finds him harder for it (`amp` in `idle`); who is slow notices nothing.
+- **Not good yet:** draws up to 77 and 120 thousand triangles, which is more than the quarter above a guardian's fight that was allowed, though far below what a phone may carry. The quest `y_quilt` says he had two wings when one came in; here he has nine. The Comet Road, from which one comes here, is not built yet. No round of the three critics has been held on his models.
 
 ## Somebody who stays where he is: `src/lands/lairs/huge.js`
 

@@ -3,6 +3,7 @@ export const DENS = {
   // ---- lairs one
   lair_camel: () => import('./camel.js'),
   lair_noon: () => import('./noon.js'),
+  lair_throne: () => import('./throne.js'),
   // ---- lairs two
   lair_mire: () => import('./mire_mother_hole.js'),
   lair_gaol: () => import('./bride_gaol_lair.js'),

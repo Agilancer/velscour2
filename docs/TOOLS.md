@@ -690,8 +690,8 @@ Is the haft IN the fist? Every hero with every weapon of the class, both hands: 
 ### `tools/tests/hands.js`
 
 ```text
-Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|tap|pad|reach] [shots=<dir>]
-Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. tap: the floor and the foe. pad: title, hall, fight, questions, town, panels. reach: from the first thing in each panel the cross must lead to every other thing in it.
+Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
+Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
 ```
 
 ### `tools/tests/heights.mjs`
@@ -2335,6 +2335,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
 - `tools/blend/folk.py`
+- `tools/blend/gallows_oak.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
 - `tools/blend/hanging_folk.py`
@@ -2349,6 +2350,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/millfloor.py`
 - `tools/blend/moth_cathedral.py`
 - `tools/blend/ossuary_ground.py`
+- `tools/blend/plague_sewers.py`
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
 - `tools/blend/quickground.py`

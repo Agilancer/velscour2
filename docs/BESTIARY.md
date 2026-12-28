@@ -424,6 +424,56 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## The Reedmaze: everything is an outline first
+
+The second place of the Drowned Fen. White morning fog over ankle-deep water, and dead reed twice as high as a man: whatever comes is seen as an outline before it is seen as anything else. A road of grey duckboards runs through it, and one goes from one opening in the reed to the next. Three channels, three beasts, say the ferrymen; they are right about the channels. **Only here: the furrow.** A line of reed parts and runs towards your feet, and nobody is to be seen in it. Strike into it before he is out, and he comes out stunned and half dead, and you hit harder for a while; step off it at the last moment, and he comes out where you were; do neither, and he has you. And a reed man who is cut through gets up as two thin ones. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Reed Man** `v_punt_reedman` | A sheaf with somebody bound into it at the neck and at the waist. | crowd | **Cut reed comes up out of the water**, edge first, in a line that bends after you. Cut through, he is two. | Pulled up by the collar, swaying when he stands. |
+| **Fen Crawler** `v_punt_crawler` | One takes it for a bank with reed on it, and for the best place to stand. | ambusher | Goes **under, and what you stand on goes over**. | On four bent legs, its garden on its back. |
+| **Poleman** `v_punt_poleman` | The ferryman. He carries his boat on his back now, upright, twice as high as himself. | heavy | The pole **once round at the height of your knees**; beside him one is safe. | Wading, though it is dry there. |
+| **Trap Man** `v_punt_trap` | He looked into an eel basket to see what was in it. Two eels and he. | bruiser | Leaps, and **puts himself over you**. | Skipping on thin legs under the wicker. |
+| **Boomer** `v_punt_boomer` | A bittern with a sack at its throat as red as a lamp. | caster | **One note**: a ring that runs outwards and throws whoever has not found the gap. | Stalking, its neck drawn in. |
+| **The Fen Trident** `v_punt_trident` | *Three channels, three beasts, said the ferrymen. They were right about the channels.* Three necks out of one starved trunk: a pike's head, a bird's and a boar's. | guardian | The first head **bites, and bites again where you go**; the second **brings up what it has eaten**; the third is where the fog comes from. In the last third it has **plaited itself into one**, and comes ashore. | It stands where it stands, and sways. |
+
+What stands there: the ferry willow with the punts of one night in its crown, a decoy pipe with the ducks still going in, a rack of eel baskets that have caught hands, the ferry with its passenger and his lantern, boats with a chalk number that somebody turned over, a bell on three legs with whoever rang it, and lengths of sedge that make a maze.
+
+**Left out, for the critics' pass**: the lantern children of its card (no child is a foe here), the crossing by punt, the reed that closes behind you for good. **Known to be wrong**: the boat on the Poleman's back is seen as a box from above; the reed seen from close by is a bundle of broad blades; how long the Trident stands depends much on what the hero has picked up on the way (three quarters of a minute to a minute and a half); the reed maze is thinner than it was meant to be, because a wizard was cornered in it; the third head of the Trident is only a boar when one looks for it. *No critic has seen this place.*
+
+## Leechwater: it is the right warmth
+
+The third place of the Drowned Fen, and the only warm one. A cure the doctors used to send people to: a hillside of pink clay with a basin of wine-coloured water on every step, a walk of old spa tiles from one to the next, wicker screens so that nobody need be seen, bathing huts on wheels, and the last red of an evening that has got into the steam. **Only here: blood heat.** A basin heals whoever stands at it, for four breaths; then it has found out who he is, and it is the other way round. And what is full does not simply lie down when it dies: a bloated cow or a tick lord swells once more first, and goes off. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Leech Man** `v_cure_leechman` | He took the cure until there was only one opening left in him, and it is round. | crowd | A tongue as long as a rope, **with a mouth on it, and it holds on**. | Heavy and soft, as if he were carried by what is in him. |
+| **Bloated Cow** `v_cure_cow` | A barrel on four sticks, with a number on it. | bruiser | **Brings up a pailful of somebody**; dead, she bursts. | Slowly, all of her a moment later than her legs. |
+| **Tick Lord** `v_cure_ticklord` | A skin full of other people as high as a door, and buttoned in at the top a small gentleman who has never had to walk. | heavy | **Rolls**, and what he has rolled over he leaves wet; dead, he bursts. | He rolls. |
+| **Glass Back** `v_cure_glassback` | His doctor was thorough: forty cups. | caster | Takes one off with a small sound and **throws it; where it lands, it draws**. | Bent double under what has been put on him. |
+| **Gadfly** `v_cure_gadfly` | As big as a hen, and it comes in threes. Its belly is a lamp of somebody. | flyer | **Three needles, one after the other.** | It hangs in the air and is somewhere else. |
+| **The Leech Crown** `v_cure_crown` | *It is why the water is warm.* The rim of a mouth ten paces across, and five metres of what belongs to it. | guardian | **The teeth come up all round you**, and the ring closes; it **drinks**, and everything on wet clay goes with it; it is too full, and **that comes down again**; in the last third **it lets itself drop**. | It stands in the ground up to where it is thickest, and leans. |
+
+What stands there: the Ox, seven metres long, shored up with beams, thirty taps in its flank, still chewing; basins for one, bathing huts, the kitchen where leeches are sorted by size, the doctor's couch with a patient who was told it would only take a moment, jars, pails, wicker chairs.
+
+**Left out, for the critics' pass**: the ox leader, the water carrier and the pump man of its card; the crown does not grow with each basin it drinks, and its wounds do not heal anybody. **Known to be wrong**: it is a draft; nobody has looked at its models one by one. *No critic has seen this place.*
+
+## Low Mercy: everyone is still at home
+
+The fourth place of the Drowned Fen, on the road. A village that has stood under clear water up to its gutters since one night. One walks on its roofs, on wet slates and on doors somebody took off their hinges and laid from chimney to chimney; where the roof ends, the front of the house goes down into the water with the lamps lit, and at the foot of it is the street. It is night, there is no fog at all, and everything warm in the picture lies under the surface. **Only here: the lamps below.** A chimney smokes: down there somebody has opened his door, and a few breaths later he climbs over your gutter in his nightcap. Walk up to the stack first, and that house stays at home. And the water, which is no danger to anybody until the sum comes out. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Householder** `v_mercy_householder` | He heard something on the roof, put on his nightcap and took the candle. It has been burning ever since, under water too. | crowd | **The flame leaves the candle** and comes to see who you are. | Shuffling, in his nightshirt, as one goes to the door. |
+| **Bell Diver** `v_mercy_diver` | They lowered him in the church bell to count who was down there. He is still in it. | heavy | **Strikes himself, and it is you who rings**: whoever stands close is stunned. | As if every step were on the bottom. |
+| **Feather Bed** `v_mercy_bed` | Wet through. Everybody who ever slept in it has lent it an arm to walk on. | bruiser | **Lies down on you.** | On those arms, its brass knobs first. |
+| **Weathercock** `v_mercy_cock` | It pointed the way the water came from for a hundred years. | flyer | **Turns once on its iron, and the roof goes with it**: a fan of slates. | In jerks, as it did up there. |
+| **Parlour Pike** `v_mercy_pike` | It came in by the window when the parlour filled, and grew up under the table. | ambusher | **Off the roof on this side, back over it on yours.** | It does not go, it is thrown. |
+| **The Drowned Tallyman** `v_mercy_tallyman` | *Every night he counts the village, and every night he is one short.* | guardian | **Counts to ten**, and each stroke of the chalk is a blow somewhere else; **strikes you out**; comes with **the board for a cleaver**; and in the last third **the sum comes out, and the water rises over the roof**. | Bent, long, never in a hurry. |
+
+What stands there: the steeple, leaning over all of it, the water half way up its clock, and the clock goes; whole houses down in the street, their windows lit; the parlour piano that somebody carried to the ridge before anything else, a brass bed that floated out of a window, Monday's washing with one nightshirt that is not empty, the loft hatch that is held shut from below, and the Tallyman's slate with a chair before it.
+
+**Left out, for the critics' pass**: the net wraith, the sweep and the line women of its card; the loft is there, but its three waves are not, and nobody comes home from it to Stiltwick. **Known to be wrong**: it is a draft; nobody has looked at its models one by one. *No critic has seen this place.*
 ## The Antler Court: short of prey
 
 *A royal hunt that has been going on for three centuries, short of prey.* A palace the wood has moved into and has not disturbed: ivory floors with dark stars in them, velvet moss up to the skirting, tapestries of nothing but hunting, green glass, and a candle on every point of every antler. Everybody here is somebody, has been dead for ten generations, and has kept his manners. **Only here: the hunt.** A horn blows, and for twenty seconds it is you: a ring goes with your feet, and hounds nobody can see run their course right across the hall, again and again, always where you are about to be. A lane is shown before each; they do not mind who else stands in it. Whoever is on his feet when the horn blows again is honoured: healed, paid, and stronger for a while, and more so if nothing caught him.

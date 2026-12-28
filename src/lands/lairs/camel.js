@@ -57,7 +57,7 @@ export const FOES = foes({ [BUTTON]: { name: 'Button', title: 'He was told to st
 
 // ------------------------------------------------------------------------------------------------ what he does
 export class Button extends Lair {
-  static NEEDS = [CART, POST, DUG]; static SEAT = [-1, 4]; static YAW = Math.PI / 4 + .55; static SLEEPS = 'knelt'; static ROW = { tall: 2.45 }; static UP = 3.6; static SAID = 2.0; static EYE = [1.34, 1.40, 1.40]; static EDGE = [2.6, .25, .12]; static ENDS = 1.0; static WIDE = 3.5; static LIPS = .6;
+  static NEEDS = [CART, POST, DUG]; static SEAT = [-1, 4]; static YAW = Math.PI / 4 + .55; static SLEEPS = 'knelt'; static ROW = { tall: 2.45 }; static UP = 3.6; static SAID = 2.0; static EYE = [1.34, 1.40, 1.40]; static EDGE = [2.6, .25, .12]; static ENDS = 1.0; static WIDE = 4.4; static LIPS = .6;
   static SONG = [
     [['jumps', 1.0], ['nose', .9], ['bring', .8], ['shake', 1.0], ['jumps', .8], ['roll', 1.0]],
     [['walkies', .9], ['jumps', .7], ['digs', .7], ['nose', .8], ['shake', .8], ['roll', .8], ['bring', .6]],

@@ -61,7 +61,7 @@ const groan = (A, c, out, t, what, size = 1) => {
 // ------------------------------------------------------------------------------------------------ what they do
 const GRUMBLE = ['Careful!', 'I had my good leg on that side.', 'Which side is this?', 'It says: buried. Buried!', 'I was promised a view.', 'That was my hat.', 'I want the sergeant.', 'Is there dinner?', 'Nobody caught me.'];
 export class Noon extends Lair {
-  static NEEDS = [WALL, SHEET, GONG, MAN, DOWN, TORN, ARM, SLATE, GAP, MEN, LIVE, SLATE2]; static SEAT = [1, 4]; static YAW = Math.PI / 4 - .35; static SLEEPS = 'pile'; static ROW = { tall: 1.75 }; static UP = 3.9; static SAID = 2.4; static EYE = [1.36, 1.40, 1.45]; static EDGE = [2.6, .40, .16]; static ENDS = 1.15; static WIDE = 3.0;
+  static NEEDS = [WALL, SHEET, GONG, MAN, DOWN, TORN, ARM, SLATE, GAP, MEN, LIVE, SLATE2]; static SEAT = [1, 4]; static YAW = Math.PI / 4 - .35; static SLEEPS = 'pile'; static ROW = { tall: 1.75 }; static UP = 3.9; static SAID = 2.4; static EYE = [1.36, 1.40, 1.45]; static EDGE = [2.6, .40, .16]; static ENDS = 1.15; static WIDE = 3.0; static LASTS = 112;
   static SONG = [
     [['man', .9], ['soup', .9], ['liedown', .7], ['man', .8], ['noon', 1.2], ['herd', .9]],
     [['herd', .8], ['groan', .8], ['man', .6], ['soup', .8], ['noon', 1.0], ['liedown', .6]],
@@ -162,7 +162,7 @@ export class Noon extends Lair {
 
   // ------------------------------------------------------------------------------------------------ and then they go home
   *ending(f) {
-    const { G, L } = this; f.y = 0; f.body.rig.play('undone', { fade: .3, hold: true }); this.light(1, 1, 3); this.flies = 0; let t = 0, n = 0, e = 1.6; const far = L.place(rnd(-3, 3), BACK + 26), F = []; G.hud?.above?.(f, 'Is that the paymaster?');
+    const { G, L } = this; f.y = 0; f.body.rig.play('undone', { fade: .3, hold: true }); this.light(1, 1, 3); this.flies = 0; /* no washing between him and the eye */ for (const s of this.sheets) if (s.p && hyp(s.x - f.x, s.z - f.z) < 9) { this.drop(s.p); s.p = null; s.whole = false; s.t = 1e9; this.G.sound('brk_cloth', s.x, s.z, .7); } let t = 0, n = 0, e = 1.6; const far = L.place(rnd(-3, 3), BACK + 26), F = []; G.hud?.above?.(f, 'Is that the paymaster?');
     const fly = (dt) => { for (const o of F.slice()) { o.t += dt; const u = o.t / o.T; o.c.x = o.x + (o.tx - o.x) * u; o.c.z = o.z + (o.tz - o.z) * u; o.c.y = 1.8 + 4 * o.h * u * (1 - u); o.c.rx += o.a * dt; o.c.rz += o.b * dt; o.c.set(); if (Math.random() < dt * 14) G.fx.p.one({ x: o.c.x, y: o.c.y, z: o.c.z, vx: 0, vz: 0, vy: 0, s: rnd(.08, .2), c: RED, a: 1, life: .9, t: T.gob, add: 0, lit: 1, g: 12, land: 2 }); if (u >= 1) { F.splice(F.indexOf(o), 1); this.drop(o.c); } } };
     const send = () => { const c = this.prop(MAN, f.x, f.z, { yaw: rnd(0, TAU), stays: 1 }), a = rnd(-7, 7); n++; F.push({ c, x: f.x + rnd(-1.2, 1.2), z: f.z + rnd(-1.2, 1.2), tx: far.x + a, tz: far.z - a, t: 0, T: rnd(1.5, 2.1), h: rnd(9, 15), a: rnd(3, 7), b: rnd(-4, 4) }); this.moan(f.x, f.z, rnd(.7, 1.4)); G.sound('whoosh', f.x, f.z, .7, .7); this.splat(f.x + rnd(-2.5, 2.5), f.z + rnd(-2.5, 2.5), rnd(1.2, 2.4)); G.gibs.meat(f.x, 1.6, f.z, 3, rnd(-1, 1), rnd(-1, 1), 1.5); };
     yield (dt) => { t += dt; if ((e -= dt) < 0) { e = Math.max(.09, .42 - n * .035); send(); } fly(dt); return t > 3.4; }; G.hud?.above?.(this.cry, 'They are going home!'); f.body.root.visible = false; for (let i = 0; i < 7; i++) send(); this.plop(f.x, f.z, 2.2); G.stage.quake(1, f.x, f.z); G.stage.punch = 1.2; G.gibs.meat(f.x, 1.6, f.z, 14, 0, 0, 2.2); G.fx.p.burst(f.x, 1.8, f.z, { n: 90, r: 1.5, up: 5, v: [3, 12], s: [.10, .36], c: RED, life: [.7, 1.6], t: T.gob, add: 0, lit: 1, g: 13, land: 2 });
@@ -181,5 +181,5 @@ export const noon = kit({
 });
 export const land = {
   kit: noon, foes: FOES, only: Noon, ...moves, voices: voices({ [NOON]: 'choir beast deep low slow wet bell', lair_groan: groan }),
-  mood: mood({ hour: 'noon', high: '#e6e4d6', shadow: '#7f8a94', low: '#9aa3a2', mist: .55, dark: .2, wet: .25, from: 'left' }), air: { noonflies: { n: 40, v: [.2, .05, .1], sway: 1.4, s: [.018, .034], how: 1, c: [.02, .02, .02], a: .8, add: 0, high: 4 } }, brittle: {}, litter: 't_clay_jar:1',
+  mood: mood({ hour: 'noon', high: '#e6e4d6', shadow: '#7f8a94', low: '#9aa3a2', mist: .55, dark: .08, wet: .25, from: 'left' }), air: { noonflies: { n: 40, v: [.2, .05, .1], sway: 1.4, s: [.018, .034], how: 1, c: [.02, .02, .02], a: .8, add: 0, high: 4 } }, brittle: {}, litter: 't_clay_jar:1',
 };

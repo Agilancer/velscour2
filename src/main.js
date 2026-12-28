@@ -42,7 +42,7 @@ class App {
       if (document.hidden) { stop(); this.keep(); }
       else { this.resetTime = true; st.fit(); }
     });
-    if (st.gpu) st.R.onDeviceLost = () => { this.recovering = true; stop(); this.keep(); st.lost = true; this.notice('Graphics interrupted. Reload to go on.'); };      // a WebGPU device that is gone does not come back by itself: what was reached is kept, and the reload finds it
+    if (st.gpu) this.mind(st, stop);
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault(); this.recovering = true; stop();
       if (this.opts.quality === 'auto') store.slow = true;
@@ -63,6 +63,21 @@ class App {
       } catch (e) { this.fail(e); }
     });
   }
+  /** A WebGPU device that is gone does not come back by itself: a new one is asked for, everything that lay on the old one is made again, and the fight goes on where it stood. If that fails the page loads itself anew, at most once a minute. */
+  mind(st, stop) {
+    const D = st.R.backend.device; st.R.onDeviceLost = () => {}; D.lost.then(async (why) => {
+      if (st.R.backend.device !== D) return; console.warn('WebGPU device lost: ' + (why.message || why.reason)); this.recovering = true; stop(); this.keep(); st.R._isDeviceLost = true;
+      clearTimeout(this.watchdog); this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000);
+      try {
+        const now = performance.now(); this.losses = (this.losses || []).filter((t) => now - t < 60000); if (this.losses.push(now) > 4) throw new Error('the card is lost again and again');
+        st.lostContext(); await this.gpu.revive(st.R); this.G?.build?.cull?.lay(); this.mind(st, stop); st.restoreContext(); await st.book?.restore(); this.G?.build?.refresh(); await st.ready(); if (st.R._isDeviceLost) return;      // lost once more meanwhile: that one is being seen to
+        this.resetTime = true; clearTimeout(this.watchdog); this.recovering = false; if (!this.failed) $('#reconnect')?.remove();
+      } catch (e) {
+        console.warn('WebGPU did not come back: ' + (e.message || e)); clearTimeout(this.watchdog); let last = 0; try { last = +sessionStorage.getItem('velscour.lost') || 0; sessionStorage.setItem('velscour.lost', Date.now()); } catch { last = Date.now(); }
+        if (Date.now() - last > 60000) location.reload(); else this.notice('Graphics interrupted. Reload to go on.');
+      }
+    });
+  }
   notice(text) {
     const el = $('#reconnect') || document.createElement('div');
     el.id = 'reconnect'; el.setAttribute('role', 'alert'); el.textContent = text;
@@ -81,9 +96,9 @@ class App {
     const cls = CLASSES[Q.get('class')] ? Q.get('class') : CLASSES[store.last] ? store.last : 'paladin', sv = this.save(cls); if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !store.heroes[cls]) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
       if (document.hidden || this.recovering || this.loading || this.failed || this.hold) { last = now; return; }
       if (this.resetTime) { this.resetTime = false; last = now; return; }
-      if (this.opts.pace === 30 && now - last < 28) return; const dt = (now - last) / 1000; last = now; this.frame(Math.max(.001, Math.min(.1, dt)));
+      if (this.opts.pace === 30 && now - last < 28) return; const dt = (now - last) / 1000; last = now; this.stage.live = true; try { this.frame(Math.max(.001, Math.min(.1, dt))); } finally { this.stage.live = false; }
     };
-    if (!this.stage.lost) { if (this.stage.gpu) await this.stage.R.compileAsync(this.stage.S, this.stage.C).catch(() => {}); else this.stage.R.compile(this.stage.S, this.stage.C); } requestAnimationFrame(tick);
+    if (!this.stage.lost) { if (this.stage.gpu) await this.stage.ready(); else this.stage.R.compile(this.stage.S, this.stage.C); } requestAnimationFrame(tick);
     if (!front) { $('#boot').remove(); await this.enter(); if (!this.failed) window.READY = true; } else { this.hold = true; this.room.build().catch(() => {}); /* while the title bleeds, so that the hall stands when it goes */ window.READY = true; await front(); this.hold = false; await this.hall(); $('#boot').classList.add('done'); setTimeout(() => { const t = this.title; this.title = null; t?.dispose(); $('#boot')?.remove(); }, 950); }
   }
   /** The title is up before anything else is: it bleeds while the temple is built. Gives back what to wait on once the game is ready: somebody touching it. */

@@ -635,7 +635,7 @@ Do the boots stay where they are put, and the foot of a staff too? A minute of e
 
 ```text
 How a fight feels in numbers: heroes of some levels, dressed as such heroes are, among enemies of their own level, for a minute and a half each.
-  node tools/tests/fight.js classes=paladin,wizard lvls=1,10,30,60,100 secs=90 night=1 area=ruined_temple
+  node tools/tests/fight.js classes=paladin,wizard lvls=1,10,30,60,100 secs=90 night=1 area=ruined_temple gpu=webgpu
   boss=1: straight to the guardian; the last column says how long it stood
 ttk: seconds of life of an ordinary enemy once struck; elite: of a marked one; share: of a whole life lost in a minute; drunk: flasks; died.
 ```
@@ -697,7 +697,7 @@ Every weapon, shield and off-hand thing of every class in the hand that holds it
 
 ```text
 A guardian who fills up again whenever he is nearly dead: how long each round takes, and every stretch of 20 s in which the hero hardly hurts him, with what both were doing. For guardians that stand too long, fall too soon or get stuck.
-  node tools/tests/guardian.js area=forsaken_wilds class=barbarian seed=3 lvl=13 [secs=60 of real time]        times: seconds of the game a round; idleMax: longest without a deed; inMax: longest the hero stood inside him
+  node tools/tests/guardian.js area=forsaken_wilds class=barbarian seed=3 lvl=13 [secs=60 of real time] [gpu=webgpu]        times: seconds of the game a round; idleMax: longest without a deed; inMax: longest the hero stood inside him
 ```
 
 ### `tools/tests/hafts.mjs`
@@ -727,6 +727,14 @@ hall: the real way in, with the real loudspeaker: whoever is chosen says so, the
 
 ```text
 heights.mjs [seeds=6] [kit=..] [part=1/3] [own=1: as if every land had a stair model of its own]: stairs and storeys of every land (src/world/heights.js). Nobody ever steps up or down more than a man can, every stair shows its face, everything can be reached, and there are stairs at all.
+```
+
+### `tools/tests/hitch.js`
+
+```text
+Does the picture ever stand still? Plays in real time on WebGPU and names, for every frame that took longer than 40 ms, what was made in it: shaders written, pipelines compiled, pictures and points sent to the card.
+  node tools/tests/hitch.js class=barbarian area=forsaken_wilds lvl=20 q=mid secs=60 size=1280x720 [top=12: how many of the worst are listed] [cast=1: every skill of the class once, one a second] [why=1: what the script did meanwhile, by a profile, which itself costs a little] [gpu=webgl: the same on WebGL2, frames only]
+  last line: how many frames over 40 and 100 ms, the worst, and how many pipelines were waited for. Waits its turn for the card like twin.js: numbers taken while somebody else draws are worth nothing.
 ```
 
 ### `tools/tests/home.mjs`
@@ -777,7 +785,14 @@ Stills of the train, car by car or beat by beat: node tools/tests/look.js out=v 
 
 ```text
 Every skill of a class, and its two signs (what is worn, the signature, the great stroke), cast in the real game, without drawing: no look may throw, none may leave anything behind, none may cost too much.
-  node tools/tests/looks.js paladin [vampire ...] [--probe: a stand-in look for every skill, to test the caster itself]
+  node tools/tests/looks.js paladin [vampire ...] [gpu=webgpu] [--probe: a stand-in look for every skill, to test the caster itself]
+```
+
+### `tools/tests/lost.js`
+
+```text
+The graphics card is taken away in the middle of a fight, on WebGPU: does the game come back by itself, twice in a row, with everything in the picture, and can one still travel afterwards? mobile.js asks the same of WebGL2.
+  node tools/tests/lost.js class=paladin area=forsaken_wilds q=mid to=gallows_road [times=2]        pictures: tools/tests/out/lost_0.png (before) lost_1.png ... lost_away.png. Under a minute.
 ```
 
 ### `tools/tests/mobile.js`
@@ -1096,7 +1111,7 @@ Seconds. Whether they are said at the right moment: node tools/tests/heard.js. W
 
 ```text
 One whole walk through a land on auto-play, as fast as it goes: how it ended, how often and where the hero died, how long the guardian stood, the longest standing still. If the guardian stood over 130 s, a line about both every eight seconds.
-  node tools/tests/walk.js area=forsaken_wilds class=barbarian seed=3 lvl=6 [size=390x844] [last=4: only the last four rooms] [secs=158 of real time at most]        two to three minutes, last=4 one
+  node tools/tests/walk.js area=forsaken_wilds class=barbarian seed=3 lvl=6 [size=390x844] [gpu=webgpu] [last=4: only the last four rooms] [secs=158 of real time at most]        two to three minutes, last=4 one
 ```
 
 ### `tools/tests/walls.mjs`

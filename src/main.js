@@ -115,7 +115,24 @@ class App {
       T.load().then(() => c.classList.add('up')).catch(fallback);
       c.addEventListener('webglcontextlost', () => { if (this.title) fallback(); }, { once: true });
       T.onDrop = (x) => Math.random() < .3 && this.audio.play('drip', .16, x * 1.5, 0); T.onBeat = () => this.audio.play('heart', .55); }
-    const turn = (now) => { if (!this.title) return; requestAnimationFrame(turn); if (document.hidden || this.recovering || this.failed) { last = now; return; } const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; if (T.canvas.clientWidth !== T.w || T.canvas.clientHeight !== T.h) T.size(); T.update(dt); T.render(); }; requestAnimationFrame(turn); const see = (e) => { this.title?.watch(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }; b.addEventListener('pointermove', see); const press = (e) => { if (e.type === 'pointerdown') see(e); else if (e.repeat) return; this.audio.start(); this.audio.music('hall'); if (this.title?.ready && performance.now() - at > 900) { at = performance.now(); T.surge(); this.audio.play('gib', .9); } go?.(); }; b.addEventListener('pointerdown', press); addEventListener('keydown', press); this.press = press;
+    // A slow breathing title shouldn't run at a 120 Hz panel's refresh rate.
+    // Keep fractional frames so 90 Hz displays don't drop to 22.5 fps.
+    const period = 1000 / (low || this.opts.pace === 30 ? 30 : 60);
+    let next = last;
+    const turn = (now) => {
+      if (!this.title) return;
+      requestAnimationFrame(turn);
+      if (!T.ready || document.hidden || this.recovering || this.failed) { next = last = now; return; }
+      if (now + .5 < next) return;
+      next = Math.max(next + period, now + .5);
+      const dt = Math.max(0, Math.min(.05, (now - last) / 1000));
+      last = now;
+      if (c.clientWidth !== T.w || c.clientHeight !== T.h) T.size();
+      T.update(dt);
+      T.render();
+    };
+    requestAnimationFrame(turn);
+    const see = (e) => { this.title?.watch(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }; b.addEventListener('pointermove', see); const press = (e) => { if (e.type === 'pointerdown') see(e); else if (e.repeat) return; this.audio.start(); this.audio.music('hall'); if (this.title?.ready && performance.now() - at > 900) { at = performance.now(); T.surge(); this.audio.play('gib', .9); } go?.(); }; b.addEventListener('pointerdown', press); addEventListener('keydown', press); this.press = press;
     return () => new Promise((ok) => { b.classList.add('ready'); $('span', b).textContent = this.hands.by === 'pad' ? 'Press any button' : matchMedia('(pointer: coarse)').matches ? 'Tap to enter' : 'Press any key'; go = () => { go = this.press = null; removeEventListener('keydown', press); b.classList.remove('ready'); $('span', b).textContent = ''; setTimeout(ok, 850); }; });
   }
   // ------------------------------------------------------------------------------------------- the hall: twenty of them, one at a time

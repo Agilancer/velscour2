@@ -45,7 +45,7 @@ export function blood(U, head, body, at, { side = 0, rough = .10, env = 2.4, tin
 /** The pool's surface: heights now and a moment ago, moved on by the wave equation on a small sheet. */
 class Waves {
   constructor(R, low, floorZ = .3) {
-    this.R = R; const w = low ? 224 : 416, h = low ? 112 : 208, o = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }; this.a = new THREE.WebGLRenderTarget(w, h, o); this.b = this.a.clone(); this.z = floorZ; this.left = 0; this.hits = []; this.box = new THREE.Vector4(-REACH, floorZ - REACH / 2, 1 / (REACH * 2), 1 / REACH); this.px = new THREE.Vector2(1 / w, 1 / h);
+    this.R = R; const w = low ? 224 : 416, h = low ? 112 : 208, o = { type: THREE.HalfFloatType, format: THREE.RGFormat, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }; this.a = new THREE.WebGLRenderTarget(w, h, o); this.b = this.a.clone(); this.z = floorZ; this.left = 0; this.hits = []; this.box = new THREE.Vector4(-REACH, floorZ - REACH / 2, 1 / (REACH * 2), 1 / REACH); this.px = new THREE.Vector2(1 / w, 1 / h);
     this.H = Array.from({ length: 10 }, () => new THREE.Vector4()); this.S = new THREE.Scene(); this.C = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.m = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: { tP: { value: null }, uP: { value: this.px }, uC: { value: (1.0 / 60 * w / (REACH * 2)) ** 2 }, uH: { value: this.H }, uB: { value: this.box } }, vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0., 1.); }',
       fragmentShader: `uniform sampler2D tP; uniform vec2 uP; uniform float uC; uniform vec4 uH[10], uB; varying vec2 vU; void main(){ vec2 s = texture2D(tP, vU).xy; vec2 l = texture2D(tP, vU + vec2(uP.x, 0.)).xy + texture2D(tP, vU - vec2(uP.x, 0.)).xy + texture2D(tP, vU + vec2(0., uP.y)).xy + texture2D(tP, vU - vec2(0., uP.y)).xy - 4. * s; float h = s.x + (s.x - s.y) * .972 + uC * l.x + .10 * (l.x - l.y); vec2 w = uB.xy + vU / uB.zw; for (int i = 0; i < 10; i++) if (uH[i].w != 0.) { float d = length(w - uH[i].xy) / uH[i].z; h += uH[i].w * (1. - d * d) * exp(-d * d); }
  vec2 e = min(vU, 1. - vU); h *= .994 * mix(.90, 1., smoothstep(0., .09, min(e.x * 2., e.y))); gl_FragColor = vec4(clamp(h, -1., 1.), s.x, 0., 1.); }` }); this.S.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.m)); for (const t of [this.a, this.b]) { R.setRenderTarget(t); R.setClearColor(0, 1); R.clear(); } R.setRenderTarget(null);
@@ -63,7 +63,7 @@ class Waves {
 export class Bleed {
   constructor(S, drops, { floor, low, U, R, pool = true }) {
     this.floor = floor; this.low = low; this.U = U; this.wide = 1; U.uFl = { value: floor }; const L = drops.slice(0, low ? 46 : 84); this.D = L.map(([x, y, z, land, k, tip, who = 0, land2 = land], i) => ({ hold: tip ? 2 : 1, p: new THREE.Vector3(x, y + (tip ? low ? .032 : .010 : .060), tip ? z : z - .015), w: new THREE.Vector3(x, y, z), who, lands: [land, land2], land, pool: true, k, seed: (i * .618) % 1, s: 'swell', t: rnd(0, 3), d: rnd(1.2, 4.5), L: 0, l0: 0, v: 0, flow: 0 }));
-    this.F = []; this.J = []; this.K = []; this.M = tubes(L.length + (low ? 75 : 130), low ? 6 : 10, low ? 18 : 30, U); this.Q = tubes(6, low ? 8 : 12, low ? 64 : 110, U); S.add(this.M, this.Q); this.crown = crowns(low ? 6 : 10, low, U); S.add(this.crown); this.waves = pool ? new Waves(R, low) : null; this.level(floor, 0, 1);
+    this.F = []; this.J = []; this.K = []; this.M = tubes(L.length + (low ? 75 : 130), low ? 6 : 8, low ? 16 : 23, U); this.Q = tubes(6, low ? 7 : 10, low ? 56 : 86, U); S.add(this.M, this.Q); this.crown = crowns(low ? 6 : 10, low, U); S.add(this.crown); this.waves = pool ? new Waves(R, low) : null; this.level(floor, 0, 1);
     this.bits = Array.from({ length: low ? 60 : 150 }, () => ({ t: 9 })); this.bi = 0; this.spray = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 7, 5), new THREE.MeshPhysicalMaterial({ color: '#4a0203', roughness: .16, metalness: 0, envMapIntensity: 1.0, specularColor: '#d05040', emissive: '#200101' }), this.bits.length); this.spray.frustumCulled = false; S.add(this.spray);
   }
   /** Where the pool lies now. `tall`: the lower parts stand larger, `big` times. Over the 2 nothing runs in a stream: it would hang like a bar before it. */
@@ -100,7 +100,26 @@ export class Bleed {
     this.J = this.J.filter((j) => { j.t += dt; const a = j.t / (.24 + j.k * 1.2); if (j.t > 0 && a < 1) { const h = j.k * 2.3 * j.h * (a < .4 ? 1 - (1 - a / .4) ** 2 : 1 - ((a - .4) / .6) ** 2); put(M, j.x, fl - .012, j.z, fl + h + .01, j.k * .42, j.k * (a < .5 ? .52 : .30), 3, j.seed); if (a > .5 && !j.off) { j.off = true; Object.assign(this.bits[this.bi = (this.bi + 1) % this.bits.length], { x: j.x + h * (((j.seed * 7.31) % 1) - .5) * .42, y: fl + h, z: j.z, t: 0, vx: 0, vz: 0, vy: .55, r: j.k * .42 }); } } return a < 1; });
     for (const k of this.K) { const a = (k.t + dt) / k.d, up = a < .34 ? (a / .34) ** .55 : Math.max(0, 1 - (a - .34) / .66) ** 1.4, R = k.k * (.62 + 1.2 * Math.sqrt(a)); const go = 1 - Math.max(0, Math.min(1, (a - .55) / .35)); if (a < .9) for (const [g, h, r] of k.g) put(M, k.x + Math.cos(g * 6.2832) * R, fl - .01, k.z + Math.sin(g * 6.2832) * R, fl + .008 + k.k * 1.35 * h * up, k.k * .10 * go, k.k * r * go, 4, g); } done(M); done(Q);
     const C = this.crown.geometry.attributes.aA; this.K = this.K.filter((k) => { k.t += dt; if (!k.off && k.t > k.d * .3) { k.off = true; for (let i = 0; i < (this.low ? 3 : 6); i++) this.fleck(k.x, fl + k.k * .9, k.z, k.k * 1.35, .55, 1.1); } return k.t < k.d; }); this.K.forEach((k, i) => C.setXYZW(i, k.x, k.z, k.t / k.d, k.k)); this.crown.geometry.instanceCount = this.K.length; C.needsUpdate = true; this.crown.visible = this.K.length > 0;
-    const m = this.m4 ||= new THREE.Matrix4(); this.bits.forEach((b, i) => { b.t += dt; const y = b.t < 2 ? b.y + b.vy * b.t - G * .5 * b.t * b.t : -99, on = b.t < 2 && y > fl; if (b.t < 2 && !on && b.t > .05) { this.waves?.hit(b.x + b.vx * b.t, b.z + b.vz * b.t, .06, b.r * 1.2); b.t = 9; } const r = on ? b.r * W : 0; m.makeScale(r, r * 1.25, r).setPosition((b.x || 0) + (b.vx || 0) * b.t, on ? y : -99, (b.z || 0) + (b.vz || 0) * b.t); this.spray.setMatrixAt(i, m); }); this.spray.instanceMatrix.needsUpdate = true; this.waves?.step(dt);
+    // Pack only airborne flecks into the instance buffer. A zero-size
+    // sphere would still run the vertex shader for every reserved slot.
+    const m = this.m4 ||= new THREE.Matrix4();
+    let count = 0;
+    for (const b of this.bits) {
+      b.t += dt;
+      if (b.t >= 2) continue;
+      const x = b.x + b.vx * b.t, z = b.z + b.vz * b.t;
+      const y = b.y + b.vy * b.t - G * .5 * b.t * b.t;
+      if (y <= fl) {
+        if (b.t > .05) { this.waves?.hit(x, z, .06, b.r * 1.2); b.t = 9; }
+        continue;
+      }
+      const r = b.r * W;
+      this.spray.setMatrixAt(count++, m.makeScale(r, r * 1.25, r).setPosition(x, y, z));
+    }
+    this.spray.count = count;
+    this.spray.visible = count > 0;
+    if (count) this.spray.instanceMatrix.needsUpdate = true;
+    this.waves?.step(dt);
   }
   /** The thread breaks. One owner to a drop: what falls takes the bead as it is, size and speed; what stays is a bare thread that snaps up and only then grows a new one. */
   tear(d, R) { const y = d.w.y, long = d.s === 'run', cut = long ? .08 : d.L * .30; if (long) for (let i = 0, n = 5 + Math.floor(Math.random() * 3); i < n && this.F.length < 60; i++) { const s = d.L * (i + rnd(.25, .95)) / n, r = R * rnd(.14, .32), v = Math.sqrt(2 * G * s); this.F.push({ fresh: true, x: d.w.x, z: d.w.z, yt: y - s + r * rnd(2, 6), yb: y - s - r, vt: v * .96, vb: v, th: r * .5, r, land: d.land, pool: d.pool, in: false, seed: Math.random(), small: true }); }      // a rope that runs dry falls apart into beads

@@ -221,7 +221,7 @@ def parts(R, fast=False):
     slung = [tube(spline(v, 6), lambda t: .009 + .024 * abs(2 * t - 1) ** 2.4, MEAT) for v in ([q(-.02, 1.55, .05), q(-.10, 1.9, .02), A(-.46, -.44, -.04)], [q(.16, 1.55, .02), q(.22, 1.85, .0), A(-.12, -.40, -.04)], [q(.42, 1.45, -.05), q(.62, 1.70, -.02), A(.20, -.46, -.04)], [q(-.80, .55, .0), q(-1.25, .62, .02), A(-.93, -1.02, -.02)], [q(.78, .35, .0), q(1.15, .30, .02), A(.24, -1.24, -.02)], [q(.16, -1.30, .08), q(.10, -1.75, .06), A(-.34, -2.06, .05)])]
     add('heart', noise(union(sub(union(wall, *pipes, k=hs * .10), *cuts, k=.008), fat, *veins, *slung, k=.007), .005, 24, 0, 3), .0062)
     # the arms are not made here: they are the Barbarian's (title_arms.py, run it first). Here only what blood has to know of them, and the chain on the iron that goes through the second one
-    ab = open(os.path.join(ROOT, 'assets/ui/title/arms.bin'), 'rb').read(); n = struct.unpack('<I', ab[:4])[0]; am = json.loads(ab[4:4 + n]); apt = np.frombuffer(ab, np.int16, am['verts'] * 4, 4 + n).reshape(-1, 4)[:, :3] / 32767 * am['scale']; af = np.frombuffer(ab, np.uint32, am['tris'] * 3, 4 + n + am['verts'] * 24).reshape(-1, 3); from scipy.spatial import cKDTree; atree = cKDTree(np.concatenate([apt, apt[af].mean(1)])); fl_ = am['floor']
+    ab = open(os.path.join(ROOT, 'assets/ui/title/arms.bin'), 'rb').read(); n = struct.unpack('<I', ab[:4])[0]; am = json.loads(ab[4:4 + n]); apt = np.frombuffer(ab, np.int16, am['verts'] * 4, 4 + n).reshape(-1, 4)[:, :3] / 32767 * am['scale']; af = np.frombuffer(ab, np.uint16 if am.get('indexBytes') == 2 else np.uint32, am['tris'] * 3, 4 + n + am['verts'] * 24).reshape(-1, 3); from scipy.spatial import cKDTree; atree = cKDTree(np.concatenate([apt, apt[af].mean(1)])); fl_ = am['floor']
     h0 = np.array(am['chain']); hang = [round(float(v), 3) for v in h0[:2]]; add('chain', link_chain([h0 + A(.0, .012, .0), h0 + A(.004, -.24, .01), h0 + A(.004, -.62, .01)], .044, .0135, IRON, 10), .0060); dip = [{k: a[k] for k in ('x', 'z', 'r', 'r1', 'hold')} for a in am['arms']]; palms = [(*v, ('arm_l', 'arm_r')[i]) for i, a in enumerate(am['arms']) for v in a['lets']] + [(*(h0 + A(.004, -.650, .01)), .6, 'chain')]
     # where the blood lets go: every wet lower edge and every tip that points down. x, y, z of the place, y of what it falls on, how much comes (0..1), a tip or an edge, whose it is,
     # and what it falls on when the 2, the ring and the arms stand BIG times larger under the word, as they do on an upright phone
@@ -275,9 +275,10 @@ def solid(low):
 
 
 def save(name, V, F, K, B, N, AO, meta):
-    """Header (json) + position int16x3 + (who it moves with * 32 + material * 2 + front), normal int8x3 + occlusion, indices uint32."""
+    """Header (json) + position int16x3 + (who it moves with * 32 + material * 2 + front), normal int8x3 + occlusion, indices uint16 when they fit, otherwise uint32."""
+    if len(V) <= 65535: meta = dict(meta, indexBytes=2)
     s = float(np.abs(V).max()); p = np.zeros((len(V), 4), np.int16); p[:, :3] = np.round(V / s * 32767); p[:, 3] = K * 2 + (B > .5); n = np.zeros((len(V), 4), np.int8); n[:, :3] = np.round(N * 127); n[:, 3] = np.round(AO * 127); h = json.dumps(dict(meta, scale=s, verts=len(V), tris=len(F), box=[X0, X1, Y0, Y1]), separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4)
-    d = os.path.join(ROOT, 'assets/ui/title'); os.makedirs(d, exist_ok=True); open(f'{d}/{name}.bin', 'wb').write(struct.pack('<I', len(h)) + h + p.tobytes() + n.tobytes() + F.astype(np.uint32).tobytes()); print(name, len(V), 'verts', len(F), 'tris', os.path.getsize(f'{d}/{name}.bin') // 1024, 'KB')
+    d = os.path.join(ROOT, 'assets/ui/title'); os.makedirs(d, exist_ok=True); open(f'{d}/{name}.bin', 'wb').write(struct.pack('<I', len(h)) + h + p.tobytes() + n.tobytes() + F.astype(np.uint16 if len(V) <= 65535 else np.uint32).tobytes()); print(name, len(V), 'verts', len(F), 'tris', os.path.getsize(f'{d}/{name}.bin') // 1024, 'KB')
 
 
 def maps(R):

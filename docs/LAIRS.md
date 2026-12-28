@@ -159,6 +159,8 @@ It says how long the fight was and when the stages came, how often the hero fell
 **At 70 percent** he shows what he has lain on: the caravan comes up out of the sand. **At 35 percent** the wind that buried them is back. **The end:** he lies down, asks "Was I good?", and is told. He leaves The Saddle Nobody Took Off.
 
 - **Measured** (level 24): paladin 134 to 137 s, wizard 164 to 176 (fell once in two walks), barbarian 145; ten levels above 118, 167, 109.
+- **After round 22** (new engine, half cured, auto-play that cannot die): wizard 154 s; paladin and barbarian not measured again.
+- **Open**: her face is still in the dark under the hut in the first stage; the water's bank reads as a stone kerb from above; the head goes under before the last picture; blood on her not looked at closely.
 - **Not good yet:** on auto he fights from the middle, so the carts are seldom used by anybody but the sand. No round of the three critics has been held on its models.
 
 ## Noon (`noon_field`, level 56, `src/lands/lairs/noon.js`)
@@ -227,6 +229,8 @@ For a body too big to walk about. `Huge` is a skeleton whose hands go where the 
 - **The place**: at 70 she steps out of the frame and can dance; at 35 the holes go dark and she turns round.
 - **The end**: she takes the key out and asks whether one has seen who is out there. Then they all come in.
 - **Measured** (level 68): paladin 117 to 122 s, wizard 207, barbarian 73; paladin ten levels above 85.
+- **After round 22** (new engine, half cured, auto-play that cannot die): wizard 186 s; paladin and barbarian not measured again.
+- **Open**: the lifted veil stands up like a cook's hat instead of falling back over her head (`live`: `vf1`, `vf2`, `vf3`); the doors are still nearly black although their iron was made lighter (light, not dye); no lamp over a door yet; the way has no new things in it; the second "No" comes from the same side.
 
 ## The Third Bend (`hundred_legs`)
 
@@ -238,6 +242,8 @@ For a body too big to walk about. `Huge` is a skeleton whose hands go where the 
 - **The end**: he lays his head by the small grave, gives the lamp back, and the legs fold one after the other all the way round.
 - The rest of him is two instanced models (`lair_legs_ring`, `lair_legs_leg`) laid out anew in every frame: `coils`.
 - **Measured** (level 45): paladin 114 to 136 s, wizard 215, barbarian 103; paladin ten levels above 81.
+- **After round 22** (new engine, half cured, auto-play that cannot die): wizard 170 s; paladin and barbarian not measured again.
+- **Open**: in the last picture his head and the small grave are outside, to the right; the belly glows orange under a blow's light; `snips` does not open sideways yet; the wall legs are uneven, the rings overlap.
 
 ## The Bed of the Left Wing (`kragmaul`)
 
@@ -251,6 +257,8 @@ For a body too big to walk about. `Huge` is a skeleton whose hands go where the 
 - **He weighs more than the house**: the bed slopes towards him (`sag`), and whoever stands more than 9.4 m off slides nearer. Without it a wizard stood where only his plain bolt reached and was not done after 300 s.
 - The floor of a lair with something laid over it must be flat: `heights: { swell: 0 }`. An instanced tile is lifted as one piece, the ground under it bends.
 - **Measured** (level 79): wizard 200 s, barbarian 93; paladin 108 when he stood an eighth shorter, and 59 ten levels above.
+- **After round 22** (new engine, half cured, auto-play that cannot die): wizard 177 s; paladin and barbarian not measured again.
+- **Open**: his face is behind his own line in "fly", "centre" and "turns"; the leg of the foot that is out of bed ends in a black hole at the top; the first second of the ending is cropped.
 
 ## The Hearth of the World (`elder_hearth`)
 

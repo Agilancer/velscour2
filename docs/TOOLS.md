@@ -444,7 +444,7 @@ node tools/review/tales.js <outdir> size=390x844
 ### `tools/review/title.html`
 
 ```text
-The page that is opened by tools/review/title.js.
+The page that is opened by tools/review/title.js, tools/tests/title_render.js.
 ```
 
 ### `tools/review/title.js`
@@ -538,18 +538,6 @@ each is told .6 s before; whoever has one has the clip for it. Foes: every deed 
 Is any ankle broken? A boot that stays where it was while the man over it turns and sinks ends as a hose with a boot at its end. Against the shin: how far the boot is folded sideways (a man's bears some 35 degrees), how far it is twisted out of the way the knee bends (some 50), how far the shin leans forward over a sole that is flat (some 50, then the heel comes up).
 And does a boot tremble: turn to and fro from one picture to the next, by more than 3 degrees each time. Every blow, hurt, skill and sign of every hero, both legs. No browser, a minute. The cure: `moves.ankle` and ankle() in src/anim/rig.js; what is left there is a boot that is not given a step in time (`steps` on the deed).
   node tools/tests/ankles.mjs [heroes] [v=1: the worst six of each]        a movement fails when an ankle stands beyond 38, 58 or 58 degrees for longer than .08 s, or a boot turns to and fro more than four times
-```
-
-### `tools/tests/area.mjs`
-
-```text
-Builds many areas without a screen: every one must be walkable from the start to the guardian, with packs, light and no props in the doorways.
-```
-
-### `tools/tests/area.mjs`
-
-```text
-Builds many areas without a screen: every one must be walkable from the start to the guardian, with packs, light and no props in the doorways.
 ```
 
 ### `tools/tests/area.mjs`
@@ -772,18 +760,6 @@ Do the heroes speak when they should, and hold their tongue when they should?   
 rules: every event of the game by hand, on a clock of the test's own: what is refused, warnings once and again only after recovery, death before everything, Velscour and guardians first, open panels, town, the silent. clips: every recording of all heroes opens and is as long as its list says, and is really heard; not with the effects turned off.
 fight: one hero on auto-play; what was said and when; never two at once, no call within eight seconds of the last, none twice running. 
 hall: the real way in, with the real loudspeaker: whoever is chosen says so, the next one cuts them short, and in the Hollow they know the bells. A minute each; without part all four.
-```
-
-### `tools/tests/heights.mjs`
-
-```text
-heights.mjs [seeds=6] [kit=..] [part=1/3] [own=1: as if every land had a stair model of its own]: stairs and storeys of every land (src/world/heights.js). Nobody ever steps up or down more than a man can, every stair shows its face, everything can be reached, and there are stairs at all.
-```
-
-### `tools/tests/heights.mjs`
-
-```text
-heights.mjs [seeds=6] [kit=..] [part=1/3] [own=1: as if every land had a stair model of its own]: stairs and storeys of every land (src/world/heights.js). Nobody ever steps up or down more than a man can, every stair shows its face, everything can be reached, and there are stairs at all.
 ```
 
 ### `tools/tests/heights.mjs`
@@ -1144,6 +1120,15 @@ The Throne Above on auto: one form of the fight, all four, or what comes after i
 The way in, as a player meets it: the title while loading, the tap, the hall. node tools/tests/title.js [w] [h] [touch]
 ```
 
+### `tools/tests/title_render.js`
+
+```text
+node tools/tests/title_render.js [width height [low]]
+Fixed steps, same animation and seed at every size. Count all draws (including
+the waves, shadows and mirror) between updates. A readback blocks until the
+frame finishes, so elapsed time is a diagnostic, not a device FPS estimate.
+```
+
 ### `tools/tests/town.js`
 
 ```text
@@ -1223,30 +1208,6 @@ Is there a wall wherever a wall should be? Builds many areas of every land witho
   node tools/tests/walls.mjs [seeds=12]      TRIAL=1: only the trial lands of tools/trial
 ```
 
-### `tools/tests/walls.mjs`
-
-```text
-Is there a wall wherever a wall should be? Builds many areas of every land without a screen and walks round every edge of every floor:
-  1. every side of every floor tile that has no floor beyond it carries a tall wall, a low one, a fence or a railing
-  2. every tall wall ends in a post, so that no two walls ever meet in an open corner
-  3. the low walls are really there: looked for in the mesh itself, every quarter of a metre along, never lower than a shin
-  4. nobody can walk through one, and every model that is named exists
-  5. a deck, a railway car, a gangplank (src/world/hull.js) has no tiles for its edge but an outline: that is walked round in the same way
-  node tools/tests/walls.mjs [seeds=12]      TRIAL=1: only the trial lands of tools/trial
-```
-
-### `tools/tests/walls.mjs`
-
-```text
-Is there a wall wherever a wall should be? Builds many areas of every land without a screen and walks round every edge of every floor:
-  1. every side of every floor tile that has no floor beyond it carries a tall wall, a low one, a fence or a railing
-  2. every tall wall ends in a post, so that no two walls ever meet in an open corner
-  3. the low walls are really there: looked for in the mesh itself, every quarter of a metre along, never lower than a shin
-  4. nobody can walk through one, and every model that is named exists
-  5. a deck, a railway car, a gangplank (src/world/hull.js) has no tiles for its edge but an outline: that is walked round in the same way
-  node tools/tests/walls.mjs [seeds=12]      TRIAL=1: only the trial lands of tools/trial
-```
-
 ### `tools/tests/wayside.js`
 
 ```text
@@ -1289,24 +1250,6 @@ The world map holds together, and nothing from the first game was forgotten.   n
 ```text
 The map screen on a desktop and on a phone both ways: every land opens, every place can be read, names and cards stay on the screen.
   node tools/tests/worldmap.js [shots]     (shots: saves pictures to tools/tests/out/map_*.png at twice the size)
-```
-
-### `tools/tests/wreck.mjs`
-
-```text
-Things that break (src/live/cut.js, src/data/brittle.js, src/world/gen.js), without a browser, in seconds:
-  1. every model of the table cuts: its skin is there before and after within 1%, no piece is half of it, none is empty, every number is one, and the triangles stay within bounds
-  2. every land has at least eight kinds of them and its rooms ten to twenty-five, a stack here and there, and one can still walk
-  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200] [part=1/3]   LANDS=black_wood: only that one (some.mjs)
-```
-
-### `tools/tests/wreck.mjs`
-
-```text
-Things that break (src/live/cut.js, src/data/brittle.js, src/world/gen.js), without a browser, in seconds:
-  1. every model of the table cuts: its skin is there before and after within 1%, no piece is half of it, none is empty, every number is one, and the triangles stay within bounds
-  2. every land has at least eight kinds of them and its rooms ten to twenty-five, a stack here and there, and one can still walk
-  3. what falls out of two hundred lands, counted   node tools/tests/wreck.mjs [only=t_crate] [lands=200] [part=1/3]   LANDS=black_wood: only that one (some.mjs)
 ```
 
 ### `tools/tests/wreck.mjs`

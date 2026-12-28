@@ -30,7 +30,7 @@ export const LORDS = {
   earl: {
     name: 'The Earl Who Has Not Been at All Well', short: 'The Earl', title: 'He has not been at all well', model: 'great_earl', land: 'fen', lvl: 18,
     way: ['swamp_abbey', 'blackfen_hold', 'gallowmarsh', 'sunken_village', 'leechwater', 'reedmaze'], lent: ['black_wood', 'weeping_orchard', 'crowfield', 'gallows_road'], first: 2,
-    hp: 5900, dmg: 38, tall: 7.2, floor: .46, glow: [.72, .9, .30], blood: 1.4, voice: 'sick',
+    hp: 6200, dmg: 38, tall: 7.2, floor: .46, glow: [.72, .9, .30], blood: 1.4, voice: 'sick',
     idea: 'Worse round him, better he',
     says: { ill: 'Thank you for asking.', cough: 'Thank you for bearing with me.', basin: 'Thank you for the basin. That was a kidney.', doctors: 'Thank you for the doctors.', better: 'Thank you. I feel so much better.', worse: 'Oh. It has come back. Thank you.', two: 'Thank you. It is going round.', three: 'Thank you. This one is my favourite.', bath: 'Thank you. I shall try the bath.', fall: 'Thank you. I am quite well.' },
     hint: 'What he makes ill keeps him well. Put it out of its misery.', letter: 'You should see my doctors.', from: 'The Earl Who Has Not Been at All Well', hand: 'shaky',

@@ -57,6 +57,7 @@ def fur(b, P, r, st='gr_ermine', bone='chest', n=8, tails=22, W=None, names=None
     for i in range(m_ - (1 if shut_ else 0)):
         for h in range(4):
             t = unit(t_[i]); s = unit(np.cross(t, UP) + V3(0, .001, 0)) * (1 if h % 2 else -1); c = P[i] + t_[i] * (h // 2 * .5 + g.uniform(-.2, .2)); w = max(R[i] * .5, np.linalg.norm(t_[i]) * .34); l = R[i] * g.uniform(1.25, 1.55); d = -UP * R[i] * g.uniform(.25, .6); o = len(V); V += [c + s * R[i] * .6 + t * w + UP * R[i] * .15, c + s * R[i] * .6 - t * w + UP * R[i] * .15, c + s * l + d - t * w * g.uniform(.2, .8), c + s * l * 1.05 + d * 1.2 + t * w * g.uniform(.2, .8)]; F += [(o, o + 1, o + 2), (o, o + 2, o + 3), (o, o + 2, o + 1), (o, o + 3, o + 2)]
+    if muddy: X = np.array(V); F = [f for f in F if np.cross(X[f[1]] - X[f[0]], X[f[2]] - X[f[0]])[1] > 0]        # a hem lies on the ground: nobody sees it from below
     put_((np.array(V), np.array(F), None), st)
     for i in range(tails): p = P[g.integers(0, m_)]; d = unit(V3(g.normal(), .6, g.normal())); q = p + d * R.mean() * .75; put_(tube([q - d * .004 * k, q + d * .004 * k - UP * .010 * k, q - UP * .030 * k + d * .004 * k], V3(.0085, .0075, .0010) * k, 4), 'gr_tail')
     if muddy: [T.spot(P[i] - UP * R[i] * .6, R[i] * 1.5, MUD, g.uniform(.5, .9), .95) for i in range(0, m_, 2)]

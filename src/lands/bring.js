@@ -23,6 +23,7 @@ export const LATER = {
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
   black_wood: () => import('./black_wood/index.js'),
+  throne_above: () => import('./throne_above/index.js'),
   ...DENS,
 };
 const here = {};

@@ -36,6 +36,8 @@ export const WAY = Object.keys(P);
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
 /** The lairs (data/lairs.js): not on the road, met through a quest, with a script of their own (lands/lairs). */
 for (const id in LAIRS) PLACES[id] = { id, lair: true, ...LAIRS[id] };
+/** The Throne Above: not on the road either. One goes up once the twelve chains are known (data/quests/long.js), and as often as one likes afterwards. docs/THRONE.md. */
+PLACES.throne_above = { id: 'throne_above', name: AREAS.throne_above.name, level: AREAS.throne_above.level, about: AREAS.throne_above.about, lord: 'Lord Velscour', title: 'He has laid for two', lair: true, land: 'herrington_hollow', kit: 'throne_above', guardian: 'velscour_lord', sky: 'throneash', beds: { 'amb/sea_storm': .10 }, song: { root: 75.0, mode: [0, 2, 3, 5, 7, 8, 11], beat: .62, lead: 'organ', often: .20, drone: 'choir', drum: 'x.......o.......', bass: [0, -4, 1, 0] }, rise: '', still: 'The chair is only a chair' };
 export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
 /** The next place somebody has to be killed in. */

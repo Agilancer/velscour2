@@ -1,7 +1,7 @@
 // A bow that is drawn. The models have a string of their own, straight from tip to tip: it is taken off and strung anew, so that it runs to the fingers that pull it,
 // the limbs give, and an arrow lies on it from the moment she reaches for the string until it flies.
 import * as THREE from 'three';
-import { surface } from '../render/surface.js';
+import { HELD, surface } from '../render/surface.js';
 
 const V = THREE.Vector3, UP = new V(0, 1, 0), a = new V(), b = new V(), STR = new WeakMap();
 /** What is wood and what is string: a string is all long thin triangles; wood never is. */
@@ -22,7 +22,7 @@ function shaft() {
 export function strung(mesh, g) {
   const c = part(g); if (!c.ok) return null; const G = mesh.geometry, I = G.index.array, [f, n] = G.lod || [0, G.index.count], keep = []; for (let i = f; i < f + n; i += 3) if (!c.is(i)) keep.push(I[i], I[i + 1], I[i + 2]);
   const own = new THREE.BufferGeometry(); for (const k in G.attributes) own.setAttribute(k, k === 'position' ? G.attributes[k].clone() : G.attributes[k]); own.setIndex(keep); own.lod = own.low = [0, keep.length]; own.boundingBox = G.boundingBox; own.boundingSphere = G.boundingSphere.clone(); own.boundingSphere.radius *= 1.5; mesh.geometry = own;
-  const P = own.attributes.position, was = Float32Array.from(P.array), M = surface(new THREE.MeshStandardMaterial({ color: '#8d7f63', roughness: .8 })), W = surface(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: .1 })), str = [0, 1].map(() => { const m = new THREE.Mesh(cord(), M); m.castShadow = true; mesh.add(m); return m; }), arrow = new THREE.Mesh(shaft(), W); arrow.castShadow = true; arrow.visible = false; mesh.add(arrow);
+  const P = own.attributes.position, was = Float32Array.from(P.array), foot = mesh.material.userData.u?.uFoot, its = foot && { ...HELD, uniforms: { uFoot: foot } }, M = surface(new THREE.MeshStandardMaterial({ color: '#8d7f63', roughness: .8 }), its), W = surface(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: .1 }), its), str = [0, 1].map(() => { const m = new THREE.Mesh(cord(), M); m.castShadow = true; mesh.add(m); return m; }), arrow = new THREE.Mesh(shaft(), W); arrow.castShadow = true; arrow.visible = false; mesh.add(arrow);
   const T = [c.up.clone(), c.dn.clone()], mid = c.up.clone().add(c.dn).multiplyScalar(.5), N = mid.clone(); let bent = -1;
   const lay = (d) => {                                                      // the limbs give where they are thinnest: at the tips most of all, and come nearer to one another
     if (Math.abs(d - bent) > .004) { bent = d; const B = P.array; for (let i = 0; i < B.length; i += 3) { const u = Math.min(1.1, Math.abs(was[i + 1]) / c.half), e = u * u * d; B[i] = was[i] + e * .30; B[i + 1] = was[i + 1] * (1 - e * .16); } P.needsUpdate = true; }

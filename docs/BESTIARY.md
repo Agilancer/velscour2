@@ -439,6 +439,29 @@ What stands there: the mouth of the great drain with its grating bent outward (e
 
 **Left out, for the critics' pass**: the rod man, the rat-catcher and the tosher of its card; that only the flanks of the guardian are soft; that it really becomes two; the lamp that burns under the water. **Known to be wrong**: from above the rat king is a dark heap until it rolls; the pilgrim is small in a crowd and its eyes are only told apart close by; the treads of the stair are striped harder than anything else in the picture; the procession walks through what stands in its way; the drum of the guardian moves with the pall and is never seen to be struck. *No critic has seen this place.*
 
+## The Bandit Stockade: for once you are the one breaking in
+
+Ring behind ring of sharpened trunks, still yellow where the axe was, two ditches with stairs over them, and in every yard something of a siege that is now used to dry shirts on: a ram, shields on wheels, logs full of spikes. In the last ring stands the gate, taken off its hinges, with everybody on it who has knocked. **Only here: the alarm.** In the yards stand bells. As soon as a few have seen you, one runs for the rope: who gets him first hits harder for a while, who does not has the next yards about his ears.
+
+| | Who they are | Job | What only they do |
+|---|---|---|---|
+| **Merry Cutthroat** `v_tom_cut` | A red cloth, gold teeth, two cleavers. The cloth was a curtain. | crowd | A handful of sawdust in the eyes. |
+| **Bishop, a Dog** `v_tom_dog` | A mastiff in a collar of nails. He had the name before the seat came. | hunter | Has been told to fetch. |
+| **Vestry Door** `v_tom_bow` | He carries the vestry door on his back. | caster | Three bolts, one behind the other. |
+| **Barty Kegg** `v_tom_fire` | The lights in his beard are fuses. | bruiser | Throws the keg. |
+| **The Cook** `v_tom_cook` | A pot on his head and one before his belly. | healer | Feeds them; and boiling, for you. |
+| **Black Tom** `v_tom_black` | *He is so glad that you have come.* The cope and the mitre were a bishop's. | guardian | Fetches you with the crook, **throws one of his men at you**, who gets up; then the censer goes round, and at the end he drinks your health and everybody shoots. |
+
+**Left out, for the critics' pass**: the poacher, the lieutenant twins, crossbows up on the walkway. *No critic has seen this place.*
+
+## The Great Hunt: Moon-Eater: it has eaten the half of it
+
+A bare draft. A plain of moon dust, pale as bone, under a plum night; black trees it has walked through, and fires that the hunters before you left burning. One follows tracks and blood round the plain, sees the beast twice before one meets it, and finds it by what is left of the moon.
+
+Moon Tick `v_hunt_tick` (swarm, sucks from below), Brood Calf `v_hunt_calf` (hunter, leaps, on legs too long for it), Carrion Hunter `v_hunt_hunter` (bruiser with a boar spear, who was here first), and the **Moon-Eater** `v_hunt_moon_eater`: charges, shakes crumbs of the moon out of the sky, and at the end howls the light away.
+
+**Left out**: the three grounds, the night that gets darker each time, the horn blower, the trackers, the bait, the antler crawlers, the two other beasts, the climb over it at the end. **Known to be wrong**: the moon looks round, one does not see the bites; the walls of the terraces are purple masonry. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

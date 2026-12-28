@@ -120,6 +120,61 @@ def man(src):
     B.write('velscour_man', 1.84, {'head': ('head', B.at['head'] + (0, .10, 0)), 'chest': ('chest', at['chest'] + (0, .0, .12)), 'back': ('chest', at['chest'] + (0, .0, -.13)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}, cloth=.05, neck=round(float(at['neck'][1]), 3))
 
 
+QUADTREE = {'hips': None, 'spine': 'hips', 'spine2': 'spine', 'chest': 'spine2', 'neck': 'chest', 'neck2': 'neck', 'head': 'neck2', 'jaw': 'head', **{a + q: b if b in ('chest', 'hips') else b + q for q in 'LR' for a, b in (('clav', 'chest'), ('arm', 'clav'), ('fore', 'arm'), ('hand', 'fore'), ('paw', 'hand'), ('thigh', 'hips'), ('shin', 'thigh'), ('hock', 'shin'), ('foot', 'hock'))}, 'tail1': 'hips', **{f'tail{i}': f'tail{i - 1}' for i in range(2, 6)}}
+
+
+def wings_of(src, tris=5200):
+    """The Demon Lord's wings, cut off him: a piece with the shares of its sixteen bones, and where these sit. He is a metre tall and looks at us (velscour.py, `make`)."""
+    m, mat, P = sheets_of(os.path.join(src, 'demon.glb')); _, at, _ = I.skeleton(m); V, N, F = m['V'], m['N'], m['F']; l = sum(at[b + 'L'] - at[b + 'R'] for b in ('arm', 'thigh', 'clav')); l = l * [1, 0, 1] / np.linalg.norm(l * [1, 0, 1]); T = np.array([l, [0, 1, 0], np.cross(l, [0, 1, 0])]); V, N = V @ T.T, N @ T.T; hx = (T @ at['hips'])[0]
+    lo, hi = V[:, 1].min(), V[:, 1].max(); V = (V - [hx, lo, 0]) / (hi - lo); V[:, 2] -= (V[:, 2].min() + V[:, 2].max()) / 2; w, K = Q.winged(V); F = F[(w[F] > .75).all(1)]; F = Q.fewer(V, F, tris, .02) if len(F) > tris else F; u, i = np.unique(F, return_inverse=True); W = np.zeros((len(u), 16)); L = V[u][:, 0] > 0; W[L, :8] = K[u][L]; W[~L, 8:] = K[u][~L]; W /= W.sum(1, keepdims=True) + 1e-9
+    return dict(V=V[u], N=N[u], UV=m['UV'][u], F=i.reshape(-1, 3), W=W, bn=Q.WINGS, pic=P[0]), Q.wing_joints(lambda p: p)
+
+
+def alpha(src):
+    """A hound of the marches, grown: chest and neck twice what a hound has, a skull that has split from the brow to the teeth and shines in the crack, round ridged horns, a collar with what is left of a chain, and two wings that were never meant for four legs."""
+    p = ours('moor_wolf'); V, W, bn, at = p['V'], p['W'], p['bn'], dict(p['at']); w = lambda *L: W[:, [bn.index(b) for b in L]].sum(1); X = V.copy()
+    for q in 'LR':
+        for a, b, f in (('arm', 'fore', 1.42), ('fore', 'hand', 1.30), ('hand', 'paw', 1.34), ('thigh', 'shin', 1.30), ('shin', 'hock', 1.28), ('hock', 'foot', 1.36)): o, e = at[a + q], at[b + q]; d = e - o; t = np.clip(((V - o) @ d) / (d @ d), 0, 1); c = o + t[:, None] * d; X += (V - c) * (f - 1) * w(a + q)[:, None]
+        for b in ('paw', 'foot'): X += (V - at[b + q] * [1, 0, 1]) * (np.array([1.42, 1.25, 1.36]) - 1) * w(b + q)[:, None]
+    ch, ne, lo = w('chest', 'clavL', 'clavR', 'spine2'), w('neck', 'neck2'), w('spine', 'hips'); X += (V - [0, .86, .36]) * (np.array([1.42, 1.36, 1.10]) - 1) * ch[:, None] + (V - [0, .90, .64]) * (np.array([1.40, 1.34, 1.]) - 1) * ne[:, None] + (V - [0, .82, -.12]) * (np.array([1.06, .98, 1.]) - 1) * lo[:, None]; X += (V - at['head']) * .26 * w('head', 'jaw')[:, None]; at['jaw'] = at['head'] + (at['jaw'] - at['head']) * 1.26
+    for q, s in (('L', 1), ('R', -1)):          # and it stands wider in front
+        d = V3(s * .045, 0, 0); X += d * w(*[b + q for b in ('arm', 'fore', 'hand', 'paw')])[:, None]; [at.__setitem__(b + q, at[b + q] + d) for b in ('arm', 'fore', 'hand', 'paw')]
+    k = 1.70; X[:, 1] -= X[:, 1].min(); X = X * k; at = {b: v * k for b, v in at.items()}; p['V'] = X; p['N'] = norms(X, p['F']); B = Body(bn, at, QUADTREE); B.add(p, 1., 1); hp = lambda *v: (V3(*v) - p['at']['head']) * 1.26 * k + at['head']
+    # ---- his wings. On him they hung down his back; here they lie back along the flanks, the wrists above the withers
+    wg, j = wings_of(src); a = math.radians(58); R = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]); root = V3(.045, .775, -.02); kw = 2.75; to = V3(.10, 1.05 * k, .33 * k)
+    def put(v): v = np.atleast_2d(v); s = np.sign(v[:, :1]); q = (v * [1, 1, 1] - np.hstack([s * root[0], np.full((len(v), 1), root[1]), np.full((len(v), 1), root[2])])) * kw; return q @ R.T + np.hstack([s * to[0], np.full((len(v), 1), to[1]), np.full((len(v), 1), to[2])])
+    for b in Q.WINGS: B.bone(b, put(j[b])[0], Q.WINGTREE[b])
+    B.add({**wg, 'V': put(wg['V']), 'N': wg['N'] @ R.T}, .62, 2)
+    # ---- horns: two great round ones that wind back and out, two short ones under them; a collar of iron and links
+    horn = stuff('horn', (.33, .27, .20), .5, seed=5); iron = stuff('iron', (.10, .095, .10), .46, .8, 8)
+    for s in (1, -1):
+        for P, r0, n in (([(.050, .985, .885), (.105, 1.060, .840), (.190, 1.085, .775), (.262, 1.030, .735), (.285, .935, .760), (.262, .862, .830), (.236, .850, .905)], .050, 26), ([(.078, .935, .895), (.140, .950, .880), (.196, .925, .900), (.232, .900, .950)], .026, 12)):
+            P = np.array(P); t = np.linspace(0, len(P) - 1, n); P = np.array([[np.interp(x, range(len(P)), P[:, c]) for c in range(3)] for x in t]); P = np.array([P[max(0, i - 1):i + 2].mean(0) for i in range(n)]); x = np.linspace(0, 1, n); rr = r0 * 1.26 * k * (1 - x) ** .75 * (1 + .10 * np.cos(np.arange(n) * math.pi)) + .003; B.add((*pipe([hp(q[0] * s, q[1], q[2]) for q in P], rr, 10), horn), .8, 3, bone='head')
+    n0, n1 = at['neck'], at['neck2']; c = n0 * .35 + n1 * .65; d = unit(n1 - n0); ring = p['V'][(ne > .5)]; ring = ring[np.abs((ring - c) @ d) < .10]; u = V3(1, 0, 0); v9 = np.cross(d, u); ru, rv = (np.quantile(np.abs((ring - c) @ e), .80) for e in (u, v9)); P = [c + u * math.cos(t) * (ru + .02) + v9 * math.sin(t) * (rv + .02) for t in np.linspace(0, TAU, 25)[:-1]]
+    for o in (-.045, .045): B.add((*pipe([q + d * o for q in P], .024, 6, shut=True), iron), .8, 4, bone='neck2')
+    B.add((*pipe(P, .046, 6, flat=.35, shut=True, up=d), iron), .8, 4, bone='neck2')
+    for i in range(0, 24, 3): o = unit(P[i] - c); B.add((*pipe([P[i], P[i] + o * .10, P[i] + o * .17], [.030, .020, .002], 6), iron), .8, 4, bone='neck2')
+    q = c - v9 * (rv + .05) * np.sign(v9[1]); at_ = q
+    for i in range(7):
+        a1 = i % 2 * math.pi / 2; e = V3(math.cos(a1), 0, math.sin(a1)); L = TAU if i < 6 else TAU * .62; pts = [at_ + e * math.cos(t) * .042 + V3(0, 1, 0) * math.sin(t) * .062 for t in np.linspace(0, L, 13)[:-1 if i < 6 else None]]; B.add((*pipe(pts, .0135, 5, shut=i < 6), iron), .8, 4, bone='neck2'); at_ = at_ + V3(.006, -.088, .010)
+    # ---- eyes: small and wet, where the eyes were
+    S0 = p['V']; eyes = []
+    for s in (1, -1):
+        e = hp(s * .056, .897, .962); i = np.argmin(np.linalg.norm(S0 - e, axis=1)); e = S0[i] * .6 + e * .4 - V3(0, 0, .016); eyes.append(e); a_, b_ = np.meshgrid(np.linspace(0, math.pi, 6), np.linspace(0, TAU, 9)); g = np.column_stack([(np.sin(a_) * np.cos(b_)).ravel(), np.cos(a_).ravel(), (np.sin(a_) * np.sin(b_)).ravel()]); f = np.array([t for r_ in range(8) for c_ in range(5) for t in ((r_ * 6 + c_, r_ * 6 + c_ + 1, r_ * 6 + c_ + 6), (r_ * 6 + c_ + 1, r_ * 6 + c_ + 7, r_ * 6 + c_ + 6))]); vol = (g[f[:, 0]] * np.cross(g[f[:, 1]], g[f[:, 2]])).sum(); f = f if vol > 0 else f[:, ::-1]; B.add((e + g * .019, f, np.abs(g[:, :2]), stuff('skin', (.5, .03, .02), .12)), 1.2, 5, bone='head')
+    B.lay(1024); C, O, H = B.sheets; A = B.look(B.V, B.N, B.T, B.W[:, [B.bn.index('head'), B.bn.index('jaw')]].sum(1)); T = A[..., 6]; hound, wing = np.abs(T - 1) < .5, np.abs(T - 2) < .5; head = A[..., 7] > .5; l = C @ LUM
+    from scipy import ndimage as nd
+    sm = lambda m, s=1.5: nd.gaussian_filter(m.astype(np.float32), s)[..., None]
+    # the back as black as it was, the belly and the inside of the legs pale and raw; the skull is bone
+    up = step(A[..., 4], -.55, .35)[..., None]; h = sm(hound); warm = np.clip(l[..., None] * 1.9, 0, 1) * np.array([.62, .44, .40]) + (C - l[..., None]) * .8; cold = l[..., None] * np.array([.50, .50, .56]) + (C - l[..., None]) * .75; C[:] = C * (1 - h) + np.clip(warm * (1 - up) + cold * up, 0, 1) * h
+    face = sm(hound & head, 3) * step(((A[..., :3] - hp(0, .93, .86)) @ unit((0, -.35, 1))), .0, .10)[..., None]; bone = np.clip(l[..., None] * 2.1 + .03, 0, .75) * np.array([.88, .78, .64]); C[:] = C * (1 - face * .85) + bone * face * .85
+    # the skin of the wings darker, with veins where it is thin
+    r = np.random.default_rng(3); q = A[..., :3]; f = lambda z: np.sin(q[..., 0] * 9 * z + 2.1 * np.sin(q[..., 2] * 7 * z) + 1.3 * np.sin(q[..., 1] * 11 * z)) + .6 * np.sin(q[..., 2] * 17 * z - q[..., 1] * 13 * z + 2 * np.sin(q[..., 0] * 8 * z)); vein = np.exp(-(np.minimum(np.abs(f(1.)), np.abs(f(1.9))) / .10) ** 2); red = step((C[..., 0] - C[..., 1]) / (C[..., 0] + .02), .30, .55) * wing; g = l / (np.median(l[wing]) + 1e-6); skin = np.array([.36, .105, .090]) * np.clip(g, .35, 1.8)[..., None]; skin = skin * (1 - .62 * vein[..., None]); m = sm(red); bon = np.clip(l[..., None] * np.array([1., .86, .80]) * 1.25, 0, 1); C[:] = C * (1 - sm(wing)) + (skin * m + bon * (1 - m)) * sm(wing); O[..., 1] = np.where(wing, .55 - .12 * vein, O[..., 1]); O[..., 2] = np.where(hound | wing | (np.abs(T - 5) < .5), 0, O[..., 2])
+    # the crack: from the brow down to the teeth
+    y0, y1 = hp(0, .800, 0)[1], hp(0, 1.02, 0)[1]; t = np.clip((A[..., 1] - y0) / (y1 - y0), 0, 1); z = A[..., 2]; path = .016 * np.sin(z * 31) + .010 * np.sin(z * 67 + 1); wide = .002 + .011 * (.7 + .3 * np.sin(z * 120)) * np.sin(np.pi * np.clip(t, .04, .96)); d = np.abs(A[..., 0] - path) / wide; on = (hound & head & (A[..., 1] > y0) & (A[..., 1] < y1) & (z > hp(0, 0, .86)[2]) & (A[..., 4] + A[..., 5] > .2)); core = np.exp(-(d / .8) ** 2) * on; rim = np.exp(-(d / 2.6) ** 2) * on
+    C[:] = C * (1 - .85 * rim[..., None]) + np.array([.05, .008, .006]) * .85 * rim[..., None]; E = np.zeros_like(C); E += core[..., None] * np.array([1., .30, .10]) * 1.0 + (rim * .22)[..., None] * np.array([.9, .05, .02]); E += (np.abs(T - 5) < .5)[..., None] * np.array([1., .20, .06]) * .9; top = B.V[:, 1].max()
+    B.write('velscour_alpha', 2.1, {'mouth': ('jaw', hp(0, .78, 1.02)), 'head': ('head', hp(0, .96, .90)), 'chest': ('chest', at['chest'] + (0, 0, .2)), 'back': ('chest', at['chest'] + (0, .4, 0))}, k=1.3, glow=E, rig='quad', told=1, tips={b: [round(float(x), 4) for x in np.array(v) * k * (1.26 if b in ('head', 'jaw') else 1)] for b, v in p['ex']['tips'].items()}, regions_of={b: 'arm' + b[2] for b in Q.WINGS})
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if '--out' in a: i = a.index('--out'); FG.OUT = os.path.abspath(a[i + 1]); os.makedirs(FG.OUT, exist_ok=True); del a[i:i + 2]

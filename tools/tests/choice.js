@@ -1,0 +1,20 @@
+// Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can fail must end in a game that runs on WebGL2, and be remembered for a week.
+//   node tools/tests/choice.js        under a minute; each case is a browser of its own
+const { open } = require('./lib');
+const CASES = {
+  'nothing said': [{}, 'webgpu'], 'gpu=webgl2': [{ q: '&gpu=webgl2' }, 'webgl2'], 'a browser without WebGPU': [{ init: () => Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined }) }, 'webgl2'],
+  'no adapter': [{ init: () => { GPU.prototype.requestAdapter = async () => null; } }, 'webgl2'], 'only the processor': [{ init: () => { Object.defineProperty(GPUAdapterInfo.prototype, 'isFallbackAdapter', { get: () => true }); } }, 'webgl2'], 'no device': [{ init: () => { GPUAdapter.prototype.requestDevice = async () => { throw new Error('none today'); }; } }, 'webgl2'],
+  'the canvas is taken, then it fails': [{ init: () => { GPUCanvasContext.prototype.configure = () => { throw new Error('no picture'); }; } }, 'webgl2'],
+  'died twice before': [{ kept: { died: 2 } }, 'webgl2'], 'died once before': [{ kept: { died: 1 } }, 'webgpu'], 'given up yesterday': [{ kept: { until: 6 } }, 'webgl2'], 'given up long ago': [{ kept: { until: -1 } }, 'webgpu'],
+  'the card is lost for good': [{ after: () => { GPUAdapter.prototype.requestDevice = async () => { throw new Error('gone'); }; APP.stage.R.backend.device.destroy(); }, again: true }, 'webgl2'],
+};
+const DAY = 864e5, one = async ([name, [c, want]]) => {
+  const o = await open({ viewport: { width: 390, height: 844 } }), P = o.page, bad = []; try {
+    if (c.init) await P.addInitScript(c.init); if (c.kept) await P.addInitScript((k) => { if (!sessionStorage.getItem('set')) { sessionStorage.setItem('set', 1); localStorage.setItem('velscour.gpu', JSON.stringify(k)); } }, c.kept.until ? { until: Date.now() + c.kept.until * DAY, why: 'test' } : c.kept);
+    await P.goto(`${o.url}?go&class=paladin&seed=3&lvl=12&q=low&area=forsaken_wilds${c.q || ''}`); const up = () => P.waitForFunction(() => window.FAILED || (window.READY && APP.G?.live), null, { timeout: 60000 }); await up(); if (c.after) { const home = P.waitForNavigation({ timeout: 40000 }); await P.evaluate(c.after); await home; await up(); }
+    await P.waitForTimeout(1500); const s = await P.evaluate(async () => { const t = APP.G.t; await new Promise((r) => setTimeout(r, 1200)); await new Promise((r) => requestAnimationFrame(r)); const b = await createImageBitmap(document.querySelector('#c')), k = new OffscreenCanvas(32, 64), x = k.getContext('2d'); x.drawImage(b, 0, 0, 32, 64); const d = x.getImageData(0, 0, 32, 64).data; let m = 0; for (let i = 0; i < d.length; i += 4) m += d[i] + d[i + 1] + d[i + 2]; return { who: APP.stage.R.isWebGPURenderer ? 'webgpu' : 'webgl2', on: APP.gpu.on, why: APP.gpu.why, runs: APP.G.t > t, light: m / 6144, kept: localStorage.getItem('velscour.gpu'), failed: window.FAILED }; });
+    if (s.who !== want || s.on !== (want === 'webgpu')) bad.push('drawn by ' + s.who); if (!s.runs) bad.push('the clock stands'); if (!c.init && s.light < 4 || (want === 'webgl2' && s.failed)) bad.push('dark or failed: ' + s.light + ' ' + s.failed); if (c.again && !/until/.test(s.kept)) bad.push('not remembered: ' + s.kept);
+    if (name === 'nothing said') { await P.goto('about:blank'); await P.goto(o.url + 'docs/README.md').catch(() => {}); const k = await P.evaluate(() => localStorage.getItem('velscour.gpu')).catch(() => '?'); if (/died|until/.test(k || '')) bad.push('leaving counted as dying: ' + k); }
+    console.log(`${bad.length ? 'WRONG' : 'ok   '} ${name.padEnd(36)} ${s.who}  ${s.why || ''}  kept ${s.kept} ${bad.join('; ')}`);
+  } catch (e) { bad.push(String(e).slice(0, 200)); console.log('WRONG ' + name + ': ' + bad.join('; ')); } await o.close(); return bad.length; };
+(async () => { const L = Object.entries(CASES), n = []; await Promise.all([0, 1, 2, 3].map(async () => { while (L.length) n.push(await one(L.shift())); })); const b = n.filter(Boolean).length; console.log(b ? 'FAILED' : 'ok'); process.exit(b ? 1 : 0); })();

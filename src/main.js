@@ -1,7 +1,7 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
 import { told } from './quest/grateful.js';
 import { Stage, guessQuality } from './render/stage.js';
-import { pick } from './render/gpu.js';
+import { pick, giveUp } from './render/gpu.js';
 import { USUAL } from './render/outline.js';
 import { WORLD } from './render/surface.js';
 import { Audio } from './audio/audio.js';
@@ -75,7 +75,7 @@ class App {
         this.resetTime = true; clearTimeout(this.watchdog); this.recovering = false; if (!this.failed) $('#reconnect')?.remove();
       } catch (e) {
         console.warn('WebGPU did not come back: ' + (e.message || e)); clearTimeout(this.watchdog); let last = 0; try { last = +sessionStorage.getItem('velscour.lost') || 0; sessionStorage.setItem('velscour.lost', Date.now()); } catch { last = Date.now(); }
-        if (Date.now() - last > 60000) location.reload(); else this.notice('Graphics interrupted. Reload to go on.');
+        const other = giveUp('a lost card did not come back'); if (other || Date.now() - last > 60000) location.reload(); else this.notice('Graphics interrupted. Reload to go on.');
       }
     });
   }
@@ -87,7 +87,7 @@ class App {
   }
   fail(e) {
     clearTimeout(this.watchdog); this.failed = true;
-    window.FAILED = String(e.stack || e); console.error(e);
+    window.FAILED = String(e.stack || e); console.error(e); if (!window.READY && giveUp('the game did not start')) return location.reload();
     this.notice('The game could not continue. Reload to try again.');
   }
   async start() {

@@ -63,32 +63,32 @@ Two bodies that are not quite the same, one life. *Thank you, but my brother has
 A fan (wedge), a letter (lane), a cup of tea (round that stays hot), a bell (band with a safe middle), begun one after the other, each with its own arm held high. Then she looks from hand to hand, the hands sink, and the marks go out one after another. The one she remembers glows white, hand and floor, for .6 s, and comes. After 70 percent she says that she can manage five and does begin a fifth: she bows, and cannot think why. **Strike one hand** (5 percent of her) and it has to finish: hard, told 1.3 s; then it is hurt, hangs, drips and holds nothing any more, and her head lies there for five seconds. *To press:* the cup of tea she has put down: she drops everything and looks for it, head down, for four seconds. At 35 percent two of her four hands hang and she remembers two things: the second falls a second after the first and never on the ground where one was safe from it (`great/ground.js`; `node tools/tests/ground.mjs` tries 20,000 pairs). *Her fall:* she drinks the tea to the end, looks into the cup, and has a moment.
 
 ## 4. Measured
-Whole fights on auto-play, in seconds, `node tools/tests/grateful.js out lord=all class=paladin,ranger,wizard seed=11`, one run each. In brackets: how often the hero fell.
+Whole fights on auto-play, in seconds, `node tools/tests/grateful.js out lord=all class=paladin,ranger,wizard`. In brackets: how often the hero fell.
 
-| | Paladin | Ranger | Wizard | ten levels above: P / R / W |
-|---|---|---|---|---|
-| Stairs (hero 7, lord 9) | 95 (1) | 103 (1) | 104 (0) | 71 / 46 / 48 |
-| Margravine | 115 (1) | 118 (0) | 96 (1) | 37 / 58 / 46 |
-| Earl | 82 (0) | 115 (0) | 102 (0) | 55 / 53 / 49 |
-| Sultan | 154 (0) | 93 (0) | 75 (1) | 57 / 60 / 56 |
-| Twins | 98 (0) | 90 (0) | 119 (0) | 63 / 46 / 51 |
-| Countess | 98 (0) | 147 (0) | 137 (0) | 51 / 39 / 54 |
+| | Paladin | Ranger | Wizard |
+|---|---|---|---|
+| Stairs (hero 7, lord 9) | 91 (0), 109 (1) | 100 (1) | 94 (0) |
+| Margravine | 128 (0) | 102 (0) | 90 (0) |
+| Earl | 97, 128 (0) | 116, 153 (0) | 181 (0) |
+| Sultan | 171, 169 (0) | 119, 135 (0) | 97 (1) |
+| Twins | 135 (0) | 125 (0) | 101 (0) |
+| Countess | 99, 114 (0) | 112 (0) | 127 (0) |
 
-All 36 were won. The twins of the last column were measured with a fifth less life than they have now, and all of this table before the Earl, the Sultan, the Twins and the Countess had something to press; single runs since then lie between 71 and 134 s. With `press=1` whatever can be pressed is pressed at once: 91 to 110 s (ranger). One run is no average: the same lord and class differ by up to a third from seed to seed. The walk to him from the entrance of the place (`from=start`) was played with the first lord only (paladin, wizard).
+After the cures of round 21; where two numbers stand, two runs. All were won. One run is no average: the same lord and class differ by up to a third. The waves of the Sultan's men last 9 to 20 s; with the paladin most of them reach the 20. Before the cures a hero ten levels above any of them was through in 37 to 71 s; that has not been measured again.
 **An unknown class name is played as a paladin by the game itself**; the test now says so and fails.
 
 **What a fight costs a phone** (390x844 at three pixels, quality mid, middle of about fifteen pictures), against the guardian of the same place:
 
 | | draws: lord / guardian | thousand triangles | a step of the game, ms |
 |---|---|---|---|
-| Stairs | 78 / 63 | 125 / 133 | 1.0 / 0.9 |
-| Margravine | 58 / 65 | 119 / 125 | 0.7 / 1.2 |
-| Earl | 63 / 65 | 124 / 125 | 0.7 / 1.2 |
-| Sultan | **105 / 81** | 195 / 158 | 1.2 / 1.0 |
-| Twins | 79 / 109 | 171 / 163 | 1.3 / 1.1 |
-| Countess | 79 / 96 | 176 / 153 | 1.0 / 1.1 |
+| Stairs | 71 / 67 | 130 / 146 | 0.7 / 0.9 |
+| Margravine | 62 / 85 | 130 / 149 | 0.8 / 1.3 |
+| Earl | 67 / 85 | 143 / 149 | 0.8 / 1.3 |
+| Sultan | 103 / 94 | 194 / 162 | 1.1 / 0.9 |
+| Twins | 92 / 104 | **273 / 154** | 1.2 / 1.1 |
+| Countess | 79 / 105 | 133 / 158 | 1.0 / 1.0 |
 
-The Sultan is over the quarter we allow ourselves: 30 percent more draws, with his men round him. (The Earl stands beside the guardian measured for the Margravine: the same wood, at her level. The guardian of the Wilds fell or turned after nine seconds of measuring at levels 58 and 66.)
+The Twins are over the quarter we allow ourselves: two whole bodies, both near. (The Earl stands beside the guardian measured for the Margravine: the same wood. The guardian of the Wilds fell after nine to fifteen seconds of measuring.)
 
 ## 5. What a body of this size needs
 
@@ -101,11 +101,15 @@ What was learnt, for whoever makes the next giant (all in `great/puppet.js` and 
 
 ## 6. What is not good yet
 
-- **The critics have not seen the cures.** Round 21 judged the six before them (`critics/round21/great_*.md`): four of the six were rejected by at least one. What stands now has been looked at only by whoever made it.
+- **The critics have not seen the cures.** Round 21 judged the six before them (`critics/round21/great_*.md`): all three rejected five of the six; the Twins were approved by two and rejected by one. What stands now has been looked at only by whoever made it.
 - The Sultan's plumes do not lag behind his head: they have no bone of their own.
-- At level the Sultan (wizard 75 s) and the Earl (paladin 82 s) can end before the ninety seconds (71 s was the shortest); ten levels above all of them end within 37 to 71 s.
 - The hero is often behind a knee or a sleeve. A hole opens in the cloth round him, but on an upright phone he can be lost for a second.
 - The Twins' letter is not in `STORY.md`; the line here is ours, and each of them has written the same one.
 - The Earl, the Sultan, the Twins and the Countess cross lands that are not theirs until their own can be walked (`land`, `lent`). In a wood the Earl's pale gown still takes on the green of the place.
-- The Sultan is dearer than a guardian by more than a quarter (section 4).
+- On the upright phone the row of steps under the bar of the Lord on the Stairs lies on the upper edge of the line he speaks (`.gl-steps` in `css/grateful.css`): move one of the two.
+- `great_earl` has 21,148 triangles, 148 over the most for a foe. The cure is in `tools/blend/grateful.py` already (hems without an underside); he only has to be built once more.
+- The Twins draw three quarters more triangles than a guardian (section 4).
+- The foot of the Sultan's canopy ends in the air a hand behind his sash; when he falls one sees it.
+- As black shapes from above the deeds of the Sultan and of the Earl are still too much alike: canopy, chest and cushions stay where they are. In colour, with the hands, they part.
+- The Margravine's sleeves have no bones of their own.
 - Nobody has sat down with a phone in his hand: all of this is auto-play and pictures.

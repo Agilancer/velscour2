@@ -33,4 +33,4 @@
 /* Two sticks on the glass (css/controls.css): flask and AUTO sit higher, so whoever speaks does too. While a panel is open nobody speaks over it. */
 @media (orientation: portrait) { .sticks .speech, .sticks .scroll:not(.in9) { bottom: calc(var(--u) * 5.22 + 10px + var(--sb)); } }
 @media (orientation: landscape) and (max-height: 520px) { .sticks .speech { bottom: calc(var(--u) * 2.35 + 24px + var(--sb)); } }
-#ui:has(.panel) .speech, #ui:has(.panel) .paid { opacity: 0; pointer-events: none; }
+#ui:has(.panel:not([hidden])) .speech, #ui:has(.panel:not([hidden])) .paid { opacity: 0; pointer-events: none; }

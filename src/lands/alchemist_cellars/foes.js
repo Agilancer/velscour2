@@ -14,7 +14,7 @@ export const DEEDS = acts({
   retort_breath: { shape: 'suck', of: 'ash', r: 6, dur: 2.2, pull: 2.6, tell: 1.3, dmg: 1.4, c: [.52, .56, .66], d: [.12, .13, .18], edge: RIM, clip: 'cast' },                                                      // he has stepped out, and takes a breath, and it is the last one for both of you
 });
 export const FOES = foes({
-  v_retort_distiller: { name: 'Porcelain Distiller', role: 'caster', acts: ['retort_ladle'], voice: 'retort_distiller', blow: .85, glow: ['ice', .25] },
+  v_retort_distiller: { name: 'Porcelain Distiller', role: 'caster', acts: ['retort_ladle'], voice: 'retort_distiller', blow: .85, glow: ['cold', .25] },
   v_retort_beggar: { name: 'Sealed-Flask Beggar', role: 'runner', acts: ['retort_uncork'], voice: 'retort_beggar', r: .42, pace: .9, blow: .8, blood: .6 },
   v_retort_broker: { name: 'Uncorked-Eye Broker', role: 'heavy', acts: ['retort_look'], voice: 'retort_broker', r: .58, life: .9 },
   v_retort_carrier: { name: 'Lead Carrier', role: 'guard', acts: ['retort_vat'], voice: 'retort_carrier', r: .62, pace: .8, life: 1.1 },

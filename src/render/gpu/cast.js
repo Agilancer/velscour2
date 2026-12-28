@@ -9,7 +9,7 @@
 //   where     in the flat world (render/lift.js), like every light and shadow: no height of the ground is added, neither here nor where it is read.
 // Not in it: pieces of broken things and gibs (their places are in pictures, not in matrices), leaves cut out by alpha (their cards throw a full shadow), a swaying thing's sway.
 import * as T from 'three/webgpu';
-import { texture, samplerComparison, uniformArray, wgslFn } from 'three/tsl';
+import { texture, samplerComparison, uniformArray, renderGroup, wgslFn } from 'three/tsl';
 import { LIB } from './lib.js';
 
 // lamps, points across a face, faces drawn anew in one picture, tries for how far off the thing is that is in the way, tries for the shadow's edge
@@ -54,7 +54,7 @@ export class Cast {
     this.slots = Array.from({ length: n }, (_, i) => ({ i, l: null, k: 0, x: 0, y: 0, z: 0, far: 1, fresh: true, stale: 0, late: new Array(NF).fill(0), had: new Array(NF).fill(false), props: [], still: [] }));
     const D = this.dev; this.lay = D.createBindGroupLayout({ entries: [{ binding: 0, visibility: 1, buffer: { type: 'uniform', hasDynamicOffset: true, minBindingSize: 64 } }, { binding: 1, visibility: 1, buffer: { type: 'read-only-storage' } }, { binding: 2, visibility: 1, buffer: { type: 'read-only-storage' } }] }); this.play = D.createPipelineLayout({ bindGroupLayouts: [this.lay] });
     this.faces = new Float32Array(64 * n * NF); this.faceB = D.createBuffer({ size: this.faces.byteLength, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); this.mods = [SRC(false), SRC(true)].map((code) => D.createShaderModule({ code, label: 'lamps' }));
-    this.at = Array.from({ length: n }, () => new T.Vector4(0, -99, 0, 1)); this.who = Array.from({ length: n }, () => new T.Vector4()); const map = texture(this.live); Object.assign(CAST, { on: true, n, size, map, comp: samplerComparison(map), at: uniformArray(this.at), who: uniformArray(this.who), cut: CUT(size, near, taps), seen: SEEN() });
+    this.at = Array.from({ length: n }, () => new T.Vector4(0, -99, 0, 1)); this.who = Array.from({ length: n }, () => new T.Vector4()); const map = texture(this.live); Object.assign(CAST, { on: true, n, size, map, comp: samplerComparison(map), at: uniformArray(this.at).setGroup(renderGroup), who: uniformArray(this.who).setGroup(renderGroup),      /* props are recorded in bundles (cull.js): what changes must be in what all share */ cut: CUT(size, near, taps), seen: SEEN() });
   }
   /** Everything solid in the scene that throws a shadow, once in a while. */
   look() {

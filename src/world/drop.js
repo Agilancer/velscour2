@@ -4,7 +4,7 @@ import { WORLD } from '../render/surface.js';
 import { UP } from '../render/lift.js';
 import { GPU } from '../render/gpu.js';
 /** How far everything that hangs leans at this moment: x and z in metres to every metre of rope; the third is how much it swings of its own accord. */
-export const SWAY = { value: new THREE.Vector4(0, 0, 1, 0) };
+export const SWAY = { value: new THREE.Vector4(0, 0, 1, 0), world: true };      // world: the same for everything in a picture (gpu/surface.js)
 /** What the swing of a hanging model is, in its own shader. top: how high it is tied (metres over its foot); k: how loosely. */
 export const swingGLSL = ([top, k]) => `{ float hh = max(0., ${top.toFixed(2)} - position.y); vec3 at = instanceMatrix[3].xyz; float ph = at.x * .37 + at.z * .61; vec2 sw = vec2(sin(uTime * .83 + ph), cos(uTime * .67 + ph * 1.7)) * ${(.022 * k).toFixed(4)} * uSway.z + vec2(sin(uTime * 2.1 + ph * 3.), 0.) * ${(.004 * k).toFixed(4)} + uSway.xy * ${Math.min(1, k).toFixed(2)}; mat3 im = mat3(instanceMatrix); float s2 = dot(im[0], im[0]); vec3 loc = transpose(im) * vec3(sw.x, 0., sw.y) / s2; transformed += loc * hh; transformed.y += dot(sw, sw) * hh * .5; }`;
 

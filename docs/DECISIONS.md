@@ -54,6 +54,9 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** Velscour comments on every rise with one of 1,500 new lines, random, none tied to a level, shown "in a really cool way". **S** He is an eye because he sits at the top of the castle and can only watch, and the Nailed Eye is his sign already (title, marks on the floor). It opens by force: nailed, not magical. **S** Six moods, as in the first game, because the same joke in the same voice is dead by the tenth level; a deck of 250 rounds deals every line once before any comes again, and the place in it is saved. **S** He keeps silent while a guardian lives and says it afterwards: two voices at once are none, and the guardian's bar needs the room. **O** He is for adults: "Crude and dark humor are encouraged", "Army of Darkness style humor too"; four comedy writers judge every line and any one of them can throw it out. **S** Limits all the same: no slurs, nothing sexual about children or animals, no rape, nobody told to kill themselves, no line out of a film: the first four are no jokes, the last is not ours.
 - **S** Two parts with a silence between them, the second in the colour of the mood: over a fight the eye needs to know where the joke is.
 - **S** The word level stands on the plate and nowhere else: the lines stay true at every rise and can be shuffled for ever.
+- **O** Sticks for two thumbs, tap to move and attack as an option, a controller; the skills stay below, and may go to the side only with the phone on its side.
+- **S** The sticks are the usual way on glass and Auto stays on under them: whoever lets go gives the hero back.
+- **S** What a controller presses is shown as it looks on the one that is held, and never beside a key.
 
 ## How the Paladin moves
 - **O** All of him afresh, out of one pack of sword and shield, fitted to his body; his skeleton may be changed for it. **S** So he has a set of his own (`assets/motion/paladin.bin`): what is bent to his shoulders and his shield would be wrong on anybody else.
@@ -62,6 +65,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** What the eye forgives is measured: a dozen tests had nothing to say about an arm through its own shield or a boot pushed over the floor. Now two do (`forearm.mjs`, `glide.mjs`).
 - **O** His legs stand and go as wide as a man's. **S** So there is a measure for it (`stance.mjs`), and the boots are drawn in while the game runs (`moves.track`), not in the recordings: one number a hero, to be turned until it looks right, and a stand that is wide on purpose stays possible.
 - **S** The free recordings for the other nineteen lie in a small set for each of them (`assets/motion/<hero>.bin`, 12 to 38 KB), not in one large one: they are bent to his own shoulders, and a phone fetches only those of the hero it plays.
+- **S** Boots turn on the ball and toes follow the knee by a common rule in the rig, inside deeds only (`moves.ankle`), and not by correcting 720 deeds by hand: what is meant otherwise says so in the hero's file (`loose`).
+- **O** (27 December 2026) The work on the heroes comes to `main` in pieces, not all at once at the end. **S** Whoever is not approved keeps the moves he had.
 - **S** The recordings are fitted before they are packed, not while the game runs: it costs a phone nothing, and what is wrong can be looked at.
 - **S** The shield's way round the mace is worked out beforehand too (`ward.mjs`). A rule that acts in the moment of the blow would always come too late: an arm needs a tenth of a second to open a door.
 - **S** His skin was hung on the new joints by the weights of a mannequin made for recordings of this kind; paint, cuts and cloth stayed.

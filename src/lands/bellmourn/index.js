@@ -2,7 +2,7 @@
 // Laid out by lands/quicktown.js, always the same (one seed): what stands where, and who, is then put right by hand below, because a town that a picture is made of cannot be thrown with dice. Houses and things: tools/blend/bellmourn.py. What is rung, when, and what happens when it stops: only.js.
 import { town } from '../quicktown.js';
 import { LAMPS } from '../../world/lands.js'; import { CELL } from '../../world/gen.js';
-import { SIZES } from './houses.js'; import { PEOPLE, OWN } from './people.js'; import { Ringing, sounds } from './only.js';
+import { SIZES } from './houses.js'; import { PEOPLE } from './people.js'; import { Ringing, sounds } from './only.js';
 import { people } from '../../anim/quickfolk.js'; import { beasts as quick, quad } from '../../anim/quickbeasts.js';
 const L = (c, p, r, o = {}) => ({ c, p, r, flick: .10, soft: .7, halo: .8, ...o }), WICK = [1, .62, .26], COAL = [1, .40, .12], COLD = [.42, .68, 1];
 const words = () => ({
@@ -27,7 +27,7 @@ const words = () => ({
     '...........000000.',
     '..................',
   ],
-  floors: ['bellsnow', 'belldeep', 'bellway'], scale: [5.2, 6.4, 3.4], brick: 'ashlar', bright: 1.0, road: 1.6, dirt: .3, mote: [.7, .8, .95],
+  floors: ['bellsnow', 'belldeep', 'bellway'], scale: [3.6, 4.4, 3.4], brick: 'ashlar', bright: 1.0, road: 1.6, dirt: .3, mote: [.7, .8, .95],
   sizes: SIZES, houses: [
     ['v_bellm_trunk', 'gamble', { by: 'v_bellm_trunks:.9', at: .10 }], ['v_bellm_count', 'captain', { at: .34 }], ['v_bellm_bake', null, { at: .42 }], ['v_bellm_coat', null, { at: .36 }], ['v_bellm_drops', 'alchemist', { at: .52 }],
     ['v_bellm_inn', 'gems', { at: .72 }], ['v_bellm_wax', 'enchant', { by: 'v_bellm_dips:.9', at: .62 }], ['v_bellm_felt', 'armor', { by: 'v_bellm_rack:1.3', at: .80 }], ['v_bellm_found', 'weapons', { by: 'v_bellm_mould:1', at: .62 }], ['v_bellm_tongue', 'upgrade', { by: 'v_bellm_tongues:1.1', at: .66 }], ['v_bellm_ear', 'chorus', { at: .95 }]],
@@ -49,7 +49,7 @@ const compose = (A) => {
   // ---- the Frame: its four feet and the floor between them are shut, the rest is not; whoever goes behind it sees through its roof
   const near = (p, R) => hyp(p.x - F.x, p.z - F.z) < R, lies = A.heights.H[nav.i(F.x, F.z)], inner = (x, z) => [[0, 0], [.8, 0], [-.8, 0], [0, .8], [0, -.8]].every(([a, b]) => A.floor(Math.floor((x + a) / A.U), Math.floor((z + b) / A.U)) && Math.abs(A.heights.H[nav.i(x + a, z + b)] - lies) < .01), out = []; drop((p) => p !== F && !p.house && !p.on && near(p, 8.5) && /lamp|bench|_can|_logs|t_/.test(p.m) && p.m !== 't_portal_arch'); for (const p of [{ x: F.x, z: F.z, solid: 3.6 }, ...out]) cells(p.x, p.z, p.solid + .7, (i, a, b) => { if (inner(p.x + a, p.z + b) && !A.houses.some((h) => p.x + a > h.box[0] - .3 && p.x + a < h.box[2] + .3 && p.z + b > h.box[1] - .3 && p.z + b < h.box[3] + .3)) g[i] = 1; }); cells(F.x, F.z, 6, (i, a, b) => { if (Math.abs(a * C - b * S) < 4.5 && Math.abs(a * S + b * C) < 2.25) g[i] = 0; }); Object.assign(F, { solid: 0, house: true, cut: 30, hx: 4.6, hz: 2.2, high: 12.5 });
   const rope = (id, u, s, o = {}) => who(id, at(u + (o.u || 0), .15 - .72 * s - (o.v ?? .36)), 45 + (o.turn || 0), { rope: u, ...(o.off ? { off: true } : {}) });
-  rope('matthis_kolb', 1.2, .74); rope('corvin_sloane', -1.2, .74); rope('valentin_reck', -2.4, .86); rope('jorun_aske', 2.4, .86, { u: -.29, v: .24, turn: 50 }); rope('piet_aske', 2.4, .86, { u: .31, v: .24, turn: -52, off: true });
+  rope('matthis_kolb', 1.2, .74); rope('corvin_sloane', -1.2, .74); rope('valentin_reck', -2.4, .86); rope('jorun_aske', 2.4, .86); rope('piet_aske', 2.4, .86, { u: .98, v: .20, turn: -58, off: true });
   put('v_bellm_lect', at(3.1, 3.5), 40, .5); who('cecily_orrell', at(3.1, 2.75), 45); who('leonard_hobday', at(4.9, 4.4), 45 - 100); who('berta_kolb', at(1.35, 1.75), 45 - 150); who('lotte_quill', at(-.2, 3.2), 45 + 165);
   W.keepers.captain = (([x, z], [a, b]) => ({ x, z, yaw: 52, at: [a, b] }))(at(-2.9, 3.0), at(-2.7, 4.9)); shut(...at(-2.9, 3.0), .55);
   put('t_brazier', at(5.5, 1.3), 0, .4); put('v_bellm_lamp', at(-5.6, 1.6), 20, .3); put('v_bellm_bench', at(-5.9, 4.0), 70, .5); sit('alma_frome', at(-5.75, 4.05), 70);
@@ -59,8 +59,9 @@ const compose = (A) => {
   // ---- the street with the inn
   { const P = by('inn'), y = yawOf('inn'); put('v_bellm_trunks', P(3.0, 3.35), y - 12, .8); who('rosamund_orpen', P(-1.35, 3.25), y + 30); put('v_bellm_ropes', P(.8, 10.6), y + 62, .7); who('arne_lank', P(-.1, 9.6), y + 30); }
   // ---- the street of the trades
-  { const P = by('cotb'), T = A.houses.filter((h) => h.m === 'v_bellm_cotb').sort((a, b) => b.l - a.l)[0], Q = T ? T.P : P, y = T ? T.yaw : 0; put('v_bellm_ladder', Q(-1.2, 2.5), y, 0); put('v_bellm_heap', Q(-2.2, 4.2), y + 20, 1.1); who('anders_berg', Q(-.5, 4.3), y - 40); who('emil_sauer', Q(1.3, 3.4), y - 20); put('t_barrel', Q(2.15, 3.8), 10, .35); { const [x, z] = Q(-.95, 2.35); pet('v_bellm_goat', x, z, y + 96, { set: true, y: 2.72, say: ['It chews. It is the roof.'] }); } }
-  { const P = by('felt'); who('gudrun_tamm', P(-1.5, 11.5), 60, { set: false }); for (const [u, v, a, o] of [[-3.0, 11.0, 80, { heel: 'gudrun_tamm', say: ['Tock. It is not on time either.'] }], [-.2, 12.8, 300, { guard: true, say: ['She has eaten a hymn.'] }]]) pet('v_bellm_goat', ...P(u, v), a, o); }
+  { const P = by('cotb'), T = A.houses.filter((h) => h.m === 'v_bellm_cotb').sort((a, b) => b.l - a.l)[0], Q = T ? T.P : P, y = T ? T.yaw : 0; put('v_bellm_ladder', Q(-1.72, 2.76), y, 0); put('v_bellm_heap', Q(.45, 6.0), y - 20, 1.0); { const [x, z] = Q(2.05, 5.5), a = (y - 30) * D; who('anders_berg', [x, z], y - 30, { stock: 'lean' }); put('v_bellm_shovel', [x + Math.sin(a) * .34, z + Math.cos(a) * .34], y - 30, 0); } who('emil_sauer', Q(2.0, 3.5), y - 20); put('t_barrel', Q(2.15, 3.8), 10, .35); { const [x, z] = Q(-.74, 2.36); pet('v_bellm_goat', x, z, y + 90, { set: true, y: 2.98, say: ['It chews. It is the roof.'] }); } }
+  { const P = by('felt'); { const [x, z] = P(-1.5, 11.5), c = Math.cos(60 * D), s = Math.sin(60 * D); who('gudrun_tamm', [x, z], 60, { stock: 'crook' }); put('v_bellm_crook', [x - .27 * c + .27 * s, z + .27 * s + .27 * c], 60, 0); } for (const [u, v, a, o] of [[-3.0, 11.0, 80, { heel: 'gudrun_tamm', say: ['Tock. It is not on time either.'] }], [-.2, 12.8, 300, { guard: true, say: ['She has eaten a hymn.'] }]]) pet('v_bellm_goat', ...P(u, v), a, o); }
+  { const P = by('found'), m = A.props.find((p) => p.m === 'v_bellm_mould'); if (m) { const [x, z] = P(4.0, 3.9), l = A.lights.find((q) => q.prop === m), dx = x - m.x, dz = z - m.z; cells(m.x, m.z, 1.1, (i, a, b) => { if (inner(m.x + a, m.z + b)) g[i] = 1; }); m.x = x; m.z = z; m.yaw = yawOf('found') * D; if (l) { l.x += dx; l.z += dz; } shut(x, z, 1.1); } }          // on the side of the bell over the door, its mouth to the street
   // ---- by the gate
   const s = A.start; put('v_bellm_bench', [s.x + 1.6, s.z + 4.5], 24, .45); sit('thora_lind', [s.x + 1.7, s.z + 4.6], 24); pet('beast_cat_black', s.x + .5, s.z + 4.9, 60, { set: true, say: ['It does not look up. It is not that kind of cat.'] });
   put('v_bellm_sledge', [s.x - 8.9, s.z + .9], 4, .7); who('signe_frost', [s.x - 7.3, s.z + 2.6], 60); pet('beast_dog_shepherd', s.x - 8.7, s.z + 3.4, 70, { heel: 'signe_frost', say: ['It looks at your boots, and then at the mountain.'] }); pet('beast_dog_hound', s.x - 8.9, s.z + 4.6, 40, { guard: true, say: ['It has been called Halvard for so long that it is ashamed.'] });
@@ -73,8 +74,8 @@ const compose = (A) => {
 };
 /** The same town every time, and a new one every time: whoever comes back finds the firewood stacked again. */
 export const lay = () => compose(town(words())(7));
-/** How those move who were made for this town: the same words as anybody's (anim/quickfolk.js), and no blows. */
-const MOVES = people(Object.fromEntries(Object.entries(OWN).map(([n, o]) => [n, { ...o, atk: null, atk2: null }])), quick({ v_bellm_goat: quad({ like: 'ram', temper: 'calm', speed: 2.2 }) }));
+/** Only the goat has moves of its own; the people have those of everybody (live/folk.js, motion.js). */
+const MOVES = people({}, quick({ v_bellm_goat: quad({ like: 'ram', temper: 'calm', speed: 2.2 }) }));
 export const land = {
   lay, only: Ringing, ...MOVES,
   // a grey noon that has given up; every window warm

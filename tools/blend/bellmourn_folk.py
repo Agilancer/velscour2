@@ -1,53 +1,36 @@
-"""Four of the people of Bellmourn, and their goat (src/lands/bellmourn/people.js says who is who). Built with quickbody.py out of a few words each.
-
-What they have in common: wool, madder red against tar, wax and ash; something that belongs to the ropes. The felt over their ears (v_bellm_ears) is put on in the game, so that everybody in the town has it, also those whose bodies come from elsewhere. Who they are stands in the book of the Peaks (`look`).
-Look: tools/blend/look.py · Into the game: run.py, bake.py, tools/forge/relief.py --add, tools/tests/skins.py"""
-import quickbody as QB
+"""The goat of Bellmourn. The four people who were made for this town are in tools/borrow/bellmfolk.py; the felt over everybody's ears is v_bellm_ears (bellmourn.py).
+    blender -b --factory-startup -P tools/blend/run.py -- bellmourn_folk <out> [name ...]        then bake.py, tools/forge/relief.py --add, tools/tests/skins.py"""
 from quickbody import *
 from quickbody import make, BOOK
-from flesh import lump
-C = lambda h, base='dun': (base, tuple(((int(h.lstrip('#')[i:i + 2], 16) / 255) ** 2.2) for i in (0, 2, 4)))
-RAW = C('#8e5f4c', 'flesh')      # skin that has been out in the cold for eleven years
-RED, OAT, SMOKE = '#8e3b34', '#9a8a70', '#4a4644'
-LIVE = dict(blood=.0, claws=.004)
-def scarf(T, at, q, col=RED, n=3, tail=.34):
-    """Wound round the neck, and an end that hangs."""
-    k = q.k; st = q.stuff(C(col)); c = at['neck']
-    for i in range(n): T.add(tube([c + V3(math.sin(a) * (.092 + .006 * i), .012 + i * .030 + .010 * math.sin(a * 2 + i), .010 + math.cos(a) * (.088 + .006 * i)) * k for a in np.linspace(0, 2 * math.pi, 13)], .026 * k, 5, cap=False), st, bone='neck')
-    if tail: p = c + V3(.055, .01, .105) * k; T.add(tube([p, p + V3(.02, -.12, .045) * k, p + V3(.03, -tail, .040) * k], [.024 * k, .034 * k, .038 * k], 5), st, bone='chest')
-def beard(T, at, q, col='#6a625a', n=9, long=.10, half=False):
-    k = q.k; g = T.g; st = q.stuff(C(col))
-    for i in range(n):
-        x = -.055 + .11 * i / (n - 1)
-        if half and x > .01: continue
-        a = q.p(x, -.060 - .02 * (1 - abs(x) / .055), .088 - abs(x) * .5); T.add(tube([a, a + V3(x * .3, -long * .55, .020) * k, a + V3(x * .5, -long * g.uniform(.85, 1.15), .004) * k], [.018 * k, .015 * k, .003 * k], 5), st, bone='head')
-@make
-def folk_bellm_matthis():
-    """Number Seven. Hoar in his moustache, sleeves rolled up; he has been dead since Candlemas and has not missed a stroke."""
-    def own(T, at, q): beard(T, at, q, '#b8c4cc', 9, .055)
-    return QB.body('folk_bellm_matthis', tall=1.76, wide=1.04, gaunt=.72, bulk=1.15, lean=6, head='old', skin=C('#74808a', 'corpse'), wears=[('breeches', C(SMOKE)), 'boots', ('shirt', C('#a8a294')), ('apron', C('#3a302a')), 'belt'], grows=[('icicle', 'head', 6, .45), ('icicle', 'arms', 7, .4)], extra=own, tilt=(6, 0, -8), blood=.0, claws=.004)
-@make
-def folk_bellm_anders():
-    """Clears the roofs. Red ears: the felt is round his neck."""
-    def own(T, at, q): scarf(T, at, q, RED, 2, .36); beard(T, at, q, '#7a4a30', 11, .13)
-    return QB.body('folk_bellm_anders', tall=1.86, wide=1.20, gaunt=.15, bulk=1.3, belly=.25, lean=7, head='bare+hat', skin=RAW, wears=[('breeches', C('#4a4238')), 'boots', ('coat', C('#5e564c')), 'furs', 'belt'], R='shovel', extra=own, **LIVE)
-@make
-def folk_bellm_signe():
-    """Dogs. She does not look round."""
-    def own(T, at, q): scarf(T, at, q, RED, 2, .3)
-    return QB.body('folk_bellm_signe', tall=1.75, wide=1.02, gaunt=.4, bulk=1.1, breast=.35, lean=3, head=['bare', ('hood', C('#6a5a48'))], skin=RAW, wears=[('breeches', C('#4a4036')), 'boots', ('coat', C('#6c5c48')), 'furs', 'belt'], R='hook', extra=own, tilt=(-2, 14, 0), **LIVE)
-@make
-def folk_bellm_gudrun():
-    """A goatskin, and above it a new blue hat."""
-    def own(T, at, q): pass
-    return QB.body('folk_bellm_gudrun', tall=1.67, wide=1.06, gaunt=.3, breast=.5, lean=6, head=['bare', ('hat', C('#3a5a86'))], skin=RAW, wears=[('skirt', C('#5c5246')), 'boots', ('shirt', C(OAT)), 'furs', 'cord'], R='crook', extra=own, tilt=(0, -8, 5), **LIVE)
-
-# ------------------------------------------------------------------------------------------------ and what gives milk
-from quickbeast import beast
+from quickbeast import beast, HIDE
+HIDE['goat'] = (*HIDE['fur'][:2], None)          # its own coat is laid by hand: no tufts that stand off
 from quickhouse import cube
+from atelier import tube, unit
+C = lambda h: tuple(((int(h.lstrip('#')[i:i + 2], 16) / 255) ** 2.2) for i in (0, 2, 4))
+def coat(T, q, cols, n=150, long=.13):
+    """Hair as a goat has it: long locks that lie on the body, hanging down and back, each over the root of the next. Nothing stands off."""
+    o = q.main; V, N = np.asarray(o['V']), np.asarray(o['N']); b = np.array(q.names)[np.asarray(o['W']).argmax(1)]; g = T.g; trunk = np.array([x[:3] in ('hip', 'spi', 'che', 'nec', 'bac') for x in b]); lo, hi = V[trunk][:, 1].min(), V[trunk][:, 1].max(); I_ = np.flatnonzero(trunk & (V[:, 1] < lo + (hi - lo) * .62) & (np.abs(N[:, 0]) > .35)); at = []; I_ = I_[g.permutation(len(I_))]
+    for i in I_:
+        if len(at) >= n: break
+        if all(np.linalg.norm(V[i] - V[j]) > .043 for j in at): at.append(i)
+    at.sort(key=lambda i: V[i, 1])
+    for m, i in enumerate(at):
+        p, nn = V[i], unit(N[i]); d = V3(0, -1, -.38) + V3(0, 0, g.uniform(-.16, .16)); d = unit(d - nn * (d @ nn)); s = unit(np.cross(d, nn)); l = long * g.uniform(.8, 1.25); w = .021 * g.uniform(.8, 1.2); P = []; c, n_ = p, nn; U = []; F = []
+        for t, x, up in ((-.10, .8, -.010), (.30, 1., .006), (.68, .75, .008), (1., .12, .003)):          # each step looks for the skin again: a lock follows the belly round and never leaves it
+            c = p + (d if t < .5 else unit(d + V3(0, -.35, 0))) * l * t; k = np.argsort(((V - c) ** 2).sum(1))[:4]; n_ = unit(N[k].mean(0)); q_ = V[k].mean(0); P.append((c - n_ * ((c - q_) @ n_) + n_ * up, w * x, n_))
+        for c, x, m_ in P: U += [c - s * x - m_ * .004, c + m_ * x * .22, c + s * x - m_ * .004]
+        for k in range(3): F += [f for j in (0, 1) for f in ((k * 3 + j, k * 3 + j + 1, k * 3 + 3 + j), (k * 3 + j + 1, k * 3 + 4 + j, k * 3 + 3 + j))]
+        U, F = np.array(U), np.array(F); f = np.cross(U[F[0, 1]] - U[F[0, 0]], U[F[0, 2]] - U[F[0, 0]]) @ nn; T.add((U, F if f > 0 else F[:, ::-1], None), q.dye(cols[m % len(cols)][1:], cols[m % len(cols)][0]), bone=str(b[i]))
 @make
 def v_bellm_goat():
-    """A goat with a wooden bell: the real ones are all in use."""
-    def bell(T, at, q):
-        n = q.head(0, -.10, -.06) if hasattr(q, 'head') else V3(0, .6, .5); a = V3(0, float(n[1]) - .22, float(n[2]) - .20); st = q.stuff((.20, .13, .075)); T.add(cube(a, (.085, .11, .065), T.g, .006, .012), st, bone='neck'); T.add(tube([a + V3(-.05, .05, 0), a + V3(-.075, .16, -.05), a + V3(0, .235, -.10), a + V3(.075, .16, -.05), a + V3(.05, .05, 0)], .010, 4), q.stuff((.22, .045, .035)), bone='neck')
-    return beast('v_bellm_goat', 'quad', like='ram', size=.86, hide='fur', tone=(1.75, 1.66, 1.50), horns='ram', ears='hang', eyes='bile', tail='tuft', leg=.95, bulk=.92, long=.94, blood=0., grows=[('tuft', 'flanks', 9)], extra=bell)
+    """A goat with a wooden bell: the real ones are all in use. Narrow in the face, its mouth shut, ringed horns laid back, a beard, and a coat that lies."""
+    def own(T, at, q):
+        coat(T, q, [(k, *HIDE['fur'][0]) for k in (.92, .78, 1.04)], 100, .135); H = at['head']; D = unit(at_tip(T, q, H) - H); k = np.linalg.norm(at_tip(T, q, H) - H); U = unit(V3(0, 1, 0) - D * D[1]); HORN, HORN2 = q.stuff(C('#5a5044')), q.stuff(C('#403830'))
+        for x in (-1, 1):
+            c = H + U * k * .24 + D * k * .16 + V3(x * k * .13, 0, 0); P = spline([c - U * .02, c + U * k * .28 - D * k * .06 + V3(x * .012, 0, 0), c + U * k * .46 - D * k * .30 + V3(x * .030, 0, 0), c + U * k * .46 - D * k * .62 + V3(x * .055, 0, 0), c + U * k * .28 - D * k * .86 + V3(x * .075, 0, 0)], 4); R = np.linspace(.026, .005, len(P)) * (1 + .10 * (np.arange(len(P)) % 2)); T.add(tube(P, R, 7, flat=.72), HORN, bone='head')
+        J = H + D * k * .72 - U * k * .30
+        for i in range(5): a = J + V3((i - 2) * .009, 0, 0) - D * .012 * abs(i - 2); T.add(tube([a + U * .02, a - V3(0, .05, .004), a - V3(0, .12 - .015 * abs(i - 2), .022)], [.012, .011, .002], 5), q.stuff(C('#8a7e6a')), bone='jaw' if 'jaw' in at else 'head')
+        nk = at.get('neck', H); V, W = np.asarray(q.main['V']), np.array(q.names)[np.asarray(q.main['W']).argmax(1)]; c = H * .42 + nk * .58; ax = unit(H - nk); X = V3(1, 0, 0); Y = unit(np.cross(ax, X)); near = V[np.abs((V - c) @ ax) < .035]; rx, ry = np.percentile(np.abs((near - c) @ X), 96) + .006, np.percentile(np.abs((near - c) @ Y), 96) + .006; m = c + Y * np.median((near - c) @ Y) * .5; ring_ = lambda dx: [m + X * math.sin(a) * rx + Y * math.cos(a) * ry + ax * dx for a in np.linspace(0, 2 * math.pi, 17)]; [T.add(tube(ring_(dx), .009, 5, cap=False), q.stuff(C('#6a2a24')), bone='neck') for dx in (-.012, 0, .012)]
+        front = max(ring_(0), key=lambda p: p[2] - p[1] * .8); b = front + V3(0, -.105, .028); T.add(tube([front, b + V3(0, .055, 0)], .005, 4), q.stuff(C('#6a2a24')), bone='neck'); T.add(cube(b - V3(0, .055, 0), (.090, .105, .062), T.g, .004, .014), q.stuff(C('#cdb98e')), bone='neck'); T.add(cube(b - V3(0, .064, 0), (.070, .012, .044), T.g, .0, .002), q.stuff(C('#1c1612')), bone='neck'); T.add(tube([b - V3(0, .045, 0), b - V3(0, .082, 0)], [.008, .013], 6), q.stuff(C('#4a3a28')), bone='neck')
+    return beast('v_bellm_goat', 'quad', like='stag', size=.70, hide='goat', tone=(1.75, 1.66, 1.50), horns='', ears='leaf', eyes='bile', tail='stump', leg=.86, bulk=1.22, long=1.02, blood=0., gape=0., grows=[], extra=own)
+def at_tip(T, q, H): return np.asarray(T.tips['head'], float) if hasattr(T, 'tips') and 'head' in T.tips else H + V3(0, -.1, .22)

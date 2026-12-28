@@ -310,9 +310,11 @@ What everybody does: Cecily Orrell reads a name, the four toll it together, ever
 | Mordecai Tode, unclaimed luggage | games of chance |
 | Brother Hush, confession | the chorus |
 
-Nineteen more stand at the ropes and round them, and Henrik Stoll when he has come down again. Who they are stands in the book of the Peaks (`src/data/quests/peaks.js`), what they do with their hands in `src/lands/bellmourn/people.js`. Made by `src/lands/quicktown.js` (a drawn plan, always the same) and `tools/blend/bellmourn.py`; put right by hand in `src/lands/bellmourn/index.js`. For quests: `G.town.breath()` stops the bells for three seconds. Felt lies over every pair of ears but the child's (`v_bellm_ears`).
+Nineteen more stand at the ropes and round them, and Henrik Stoll when he has come down again. Who they are stands in the book of the Peaks (`src/data/quests/peaks.js`), what they do with their hands in `src/lands/bellmourn/people.js`. Made by `src/lands/quicktown.js` (a drawn plan, always the same) and `tools/blend/bellmourn.py`; put right by hand in `src/lands/bellmourn/index.js`. For quests: `G.town.breath()` stops the bells for three seconds. Felt lies over every pair of ears but the child's and Gudrun's, whose hat is new (`v_bellm_ears`).
 
-**No critic has seen this place.**
+Anders, Gudrun, Signe and Matthis have bodies of their own (`tools/borrow/bellmfolk.py`: a trunk from one body, a head from another, the rest sewn on by `tools/blend/bellmfolk.py`); they stand like anybody in a town. Shovel and crook stand in the snow by themselves, and the hands go to them; the ringers' fists hold the wool, and the rope goes where the fists go (`only.js`, `hands`).
+
+**All three critics rejected the houses, the things, the goat, the four people and the staging in round 20 (`docs/critics/round20/`). All of it has been rebuilt since; they have not seen it again.**
 
 ## Rules for new ones
 

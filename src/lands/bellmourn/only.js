@@ -32,7 +32,7 @@ export class Ringing {
     [[1.2, .74, 1], [-1.2, .74, 1], [2.4, .86, 1], [-2.4, .86, 1]].forEach(([u, s], i) => { const e = Math.sign(u), a = this.F.yaw + (e > 0 ? 0 : Math.PI); this.bells.push({ i, u, s, e, t: 9, k: 0, bell: put(B, u - e * .74 * s, .15, 5.72, s, a), rope: put(R, u, .15 - .72 * s, 0, 1, this.F.yaw + i) }); });
     this.bells.push({ i: 4, u: 0, s: 1, e: 1, t: 9, k: 0, rope: put(P, 0, -.36, 0, 1, this.F.yaw) });
   }
-  /** Felt over everybody's ears: one model, as many times as there are heads, each where that head is. Only the child has none. */
+  /** Felt over everybody's ears: one model, as many times as there are heads, each where that head is. Only the child has none, and Gudrun, whose hat is new. */
   async felt() { const m = await load(EDGE + 'ears'); if (this.gone) return; const L = m.extras?.lods?.[2]; if (L) m.geo.setDrawRange(L[0], L[1]); const P = this.pads = new THREE.InstancedMesh(m.geo, this.G.loot.mat(m), 40); P.count = 0; P.frustumCulled = false; P.castShadow = false; P.receiveShadow = true; for (let i = 0; i < 40; i++) P.setColorAt(i, HUE); this.G.stage.S.add(P); }
   /** Where a body has its ears, in the pose it was made in: over the joint of the head, as far out as the head is broad there (hair, hood and all). */
   earsOf(b) {
@@ -42,9 +42,23 @@ export class Ringing {
   /** The four nearest throw a shadow. The square holds a dozen people, and nobody counts what lies under the ringers. */
   shade() { let n = 0; for (const p of this.G.town.order || []) if (p.body && p.seen && ++n > 4) p.body.o.mesh.castShadow = false; }
   wool() {
-    const P = this.pads; if (!P) return; let n = 0; for (const p of this.G.town.all) { const b = p.body; if (!b || !p.seen || p.k === 'beast' || p.id === 'folk_lotte_quill' || n >= 40) continue; const e = this.earsOf(b), S = b.o.mesh.skeleton, j = e && S.bones[e.i]; if (!j) continue; MA.multiplyMatrices(j.matrixWorld, S.boneInverses[e.i]).multiply(MB.makeTranslation(e.x, e.y, e.z)).multiply(MB.makeScale(e.w, e.k, e.k)); P.setMatrixAt(n, MA); P.setColorAt(n, HUE.setRGB(...WOOL[p.n % WOOL.length])); n++; } P.count = n; P.visible = n > 0; P.instanceMatrix.needsUpdate = true; if (P.instanceColor) P.instanceColor.needsUpdate = true;
+    const P = this.pads; if (!P) return; let n = 0; for (const p of this.G.town.all) { const b = p.body; if (!b || !p.seen || p.k === 'beast' || p.id === 'folk_lotte_quill' || p.id === 'folk_gudrun_tamm' || n >= 40) continue; const e = this.earsOf(b), S = b.o.mesh.skeleton, j = e && S.bones[e.i]; if (!j) continue; j.updateWorldMatrix(true, false); MA.multiplyMatrices(j.matrixWorld, S.boneInverses[e.i]).multiply(MB.makeTranslation(e.x, e.y, e.z)).multiply(MB.makeScale(e.w, e.k, e.k)); P.setMatrixAt(n, MA); P.setColorAt(n, HUE.setRGB(...WOOL[p.n % WOOL.length])); n++; } P.count = n; P.visible = n > 0; P.instanceMatrix.needsUpdate = true; if (P.instanceColor) P.instanceColor.needsUpdate = true;
   }
   ringer(i) { const u = [1.2, -1.2, 2.4, -2.4][i], W = this.G.town; return W?.all.find((p) => p.rope === u && !p.off); }
+  /** How far up the hands are with the rope between them, at a moment of the pull: 1 above, -1 below. */
+  static high(t) { return 1 - 2 * (S(0, .36, t) - S(.56, 1.18, t)); }
+  /** Hands that hold something hold it: both fists on the wool, one over the other, and the rope goes where they go; both on the handle of the shovel; one round the crook. */
+  hands() {
+    for (const p of this.G.town.all) {
+      const R = p.body?.rig; if (!R || !(p.rope || p.stock) || !p.seen) continue; let H = p.fists; if (!H || H.R !== R) {
+        H = p.fists = { R, L: [], w: 0 }; const one = (s, at, up) => { const g = R.rw, i = R.id['hand' + s] * 3, f = R.id['fing' + s] * 3, d = [g[f] - g[i], g[f + 1] - g[i + 1], g[f + 2] - g[i + 2]], l = Math.hypot(...d) || 1; H.L.push({ s, w: 0, at, ...(up ? { axis: () => [0, 1, 0], v: { x: d[0] / l * .088, y: d[1] / l * .088 - .026, z: d[2] / l * .088 } } : {}) }); };
+        if (p.rope) { const b = this.bells.find((q) => q.i < 4 && q.u === p.rope), go = (up) => (O) => { const k = p.body.st.scale || 1, c = Math.cos(p.yaw), s = Math.sin(p.yaw), dx = (b?.rope.position.x ?? p.x) - p.x, dz = (b?.rope.position.z ?? p.z) - p.z; O[0] = (dx * c - dz * s) / k; O[2] = (dx * s + dz * c) / k; O[1] = (1.33 + up + (b?.rope.position.y || 0)) / k; }; one('L', go(.10), true); one('R', go(-.11), true); }
+        else if (p.stock === 'lean') { const go = (x) => (O) => { const k = p.body.st.scale || 1; O[0] = x / k; O[1] = 1.195 / k; O[2] = .345 / k; }; one('L', go(.045)); one('R', go(-.045)); }
+        else one('R', (O) => { const k = p.body.st.scale || 1; O[0] = -.27 / k; O[1] = 1.17 / k; O[2] = .27 / k; }, true);
+      }
+      const on = p.rope ? !p.off && R.playing('bellm_ring') : R.playing(p.stock === 'lean' ? 'bellm_lean' : 'bellm_crook'); H.w += ((on ? 1 : 0) - H.w) * (1 - Math.exp(-9 * this.dt)); for (const h of H.L) h.w = H.w > .02 ? S(0, 1, H.w) : 0; R.holds = H.w > .02 ? H.L : null;
+    }
+  }
   /** One stroke: first the arm, then the rope, then the bell. */
   pull(i, k = 1) { const p = this.ringer(i), R = p?.body?.rig; if (R && !p.shopping) { const L = R.playing('bellm_ring'); if (L) L.t = 0; else R.play('bellm_ring', { fade: .16 }); p.now = 'bellm_ring'; p.wait = 99; } this.q.push({ t: PULL, i, k }); }
   speakOf(i, k) { const b = this.bells[i], G = this.G, [x, z] = this.at(0, 0); if (b) { b.t = 0; b.k = k; } if (i === 4) { G.sound('bellmfar', x, z, .8, 1.5); return; } G.sound(k > 1 ? 'bellmtoll' : 'bellm', x, z, k > 1 ? .5 : .30, k > 1 ? TUNE[i] * .5 : TUNE[i]); }
@@ -65,7 +79,7 @@ export class Ringing {
     for (let i = this.held.length - 1; i >= 0; i--) { const o = this.held[i]; if ((o.t -= dt) > 0) continue; this.held.splice(i, 1); if (!o.p.shopping && o.p.now !== 'bellm_ring' && !this.held.some((q) => q.p === o.p)) W.turnTo(o.p, o.p.now || 'stand'); }
     for (let i = this.q.length - 1; i >= 0; i--) if ((this.q[i].t -= dt) <= 0) { const o = this.q[i]; this.q.splice(i, 1); this.speakOf(o.i, o.k); }
     for (let i = this.slides.length - 1; i >= 0; i--) if ((this.slides[i].t -= dt) <= 0) this.land(this.slides.splice(i, 1)[0]);
-    if (this.still) this.silence(dt); else this.ring(dt); this.swing(dt); this.frost(dt); this.wool(); this.shade();
+    if (this.still) this.silence(dt); else this.ring(dt); this.swing(dt); this.dt = dt; this.hands(); this.frost(dt); this.wool(); this.shade();
   }
   ring(dt) {
     const G = this.G, W = G.town, h = G.hero, [fx, fz] = this.at(0, 1), d = hyp(h.x - fx, h.z - fz);
@@ -83,11 +97,14 @@ export class Ringing {
     const o = this.still, G = this.G, W = G.town, A = W.by.jorun_aske, B = W.by.piet_aske; o.t += dt;
     if (!o.on && o.t > .35) { o.on = true; this.all('bellm_shoes', o.secs - .35, (p) => (p === A || p === B ? 'bellm_two' : p.id === 'folk_matthis_kolb' || p.id === 'folk_lotte_quill' ? 'bellm_up' : undefined)); for (const p of [A, B]) if (p) p.now = 'stand'; }
     if (!o.far && o.t > 1.25) { o.far = true; const [x, z] = this.at(0, 0); G.sound('bellmfar', x, z, .9, 1); const b = this.bells[4]; if (b) { b.t = 0; b.k = 1; } }
-    if (o.t < o.secs) return; this.still = null; if (A && B) { A.off = !A.off; B.off = !A.off; for (const p of [A, B]) { p.act = [p.off ? 'warm' : 'bellm_ring']; p.i = 0; if (p.off) { p.now = 'warm'; p.wait = 9; } } } this.stillIn = rnd(38, 60); this.tollIn = Math.max(this.tollIn, 5); this.k = 4; this.beat = .05;
+    if (A && B && o.t > o.secs - 1.35) {                                      // the one goes off the board, the other onto it: round each other, not through
+      if (!o.go) { o.go = [A, B].map((p) => ({ p, x: p.x, z: p.z, y: p.yaw, hy: p.hy })); for (const p of [A, B]) W.turnTo(p, 'stand'); }
+      const t = Math.min(1, (o.t - o.secs + 1.35) / 1.25), e = t * t * (3 - 2 * t), [a, b] = o.go; for (const [m, n] of [[a, b], [b, a]]) { const dx = n.x - m.x, dz = n.z - m.z, l = Math.hypot(dx, dz) || 1, q = Math.sin(e * Math.PI) * .42, x = m.x + dx * e - dz / l * q, z = m.z + dz * e + dx / l * q; if (dt > 0) { m.p.vx = (x - m.p.x) / dt; m.p.vz = (z - m.p.z) / dt; } m.p.x = m.p.hx = x; m.p.z = m.p.hz = z; let w = n.hy - m.hy; w = Math.atan2(Math.sin(w), Math.cos(w)); m.p.hy = m.p.yaw = m.hy + w * e; }
+    }
+    if (o.t < o.secs) return; this.still = null; if (A && B) { A.vx = A.vz = B.vx = B.vz = 0; A.off = !A.off; B.off = !A.off; for (const p of [A, B]) { p.act = [p.off ? 'warm' : 'bellm_ring']; p.i = 0; if (p.off) { p.now = 'warm'; p.wait = 9; } } } this.stillIn = rnd(38, 60); this.tollIn = Math.max(this.tollIn, 5); this.k = 4; this.beat = .05;
   }
   swing(dt) {
-    const F = this.F, off = (F.cut ?? 99) < 9 || hyp(this.G.hero.x - F.x, this.G.hero.z - F.z) > 46; for (const b of this.bells) { b.t += dt; const a = b.k * Math.exp(-b.t * (b.i === 4 ? .5 : .75)) * Math.sin(b.t * 3.5), y = b.i === 4 ? Math.max(0, Math.sin(Math.min(1, b.t / 2.4) * Math.PI)) * .34 * (b.k > 0 ? 1 : 0) + Math.sin(this.t * .7) * .012 : -a * .34; if (b.bell) { b.bell.rotation.x = a * .62 * b.e; b.bell.visible = !off; } b.rope.position.y = y; b.rope.visible = !off; if (b.i === 4) { b.rope.rotation.z = Math.sin(this.t * .9) * .004; } }
-    for (const o of this.q) if (o.i < 4 && this.bells[o.i] && this.bells[o.i].t > .6) this.bells[o.i].rope.position.y = -S(PULL, 0, o.t) * .10;
+    const F = this.F, off = (F.cut ?? 99) < 9 || hyp(this.G.hero.x - F.x, this.G.hero.z - F.z) > 46; for (const b of this.bells) { b.t += dt; const a = b.k * Math.exp(-b.t * (b.i === 4 ? .5 : .75)) * Math.sin(b.t * 3.5), y = b.i === 4 ? Math.max(0, Math.sin(Math.min(1, b.t / 2.4) * Math.PI)) * .34 * (b.k > 0 ? 1 : 0) + Math.sin(this.t * .7) * .012 : -a * .34; if (b.bell) { b.bell.rotation.x = a * .62 * b.e; b.bell.visible = !off; } { const L = b.i < 4 && this.ringer(b.i)?.body?.rig?.playing('bellm_ring'); b.y = (b.y || 0) + ((L ? Ringing.high(L.t) * .40 : y) - (b.y || 0)) * (1 - Math.exp(-(L ? 26 : 8) * dt)); b.rope.position.y = b.i < 4 ? b.y : y; } b.rope.visible = !off; if (b.i === 4) { b.rope.rotation.z = Math.sin(this.t * .9) * .004; } }
     if (this.many) for (const [k, n] of ['bell', 'rope'].entries()) { const q = this.many[k]; q.visible = !off; if (off) continue; for (let i = 0; i < 4; i++) { const o = this.bells[i][n]; o.updateMatrix(); q.setMatrixAt(i, o.matrix); } q.instanceMatrix.needsUpdate = true; }
   }
   /** One sees who is alive. */

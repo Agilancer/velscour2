@@ -293,7 +293,7 @@ export const QUESTS = [
     steps: [
       { do: 'meet', who: 'amiel', label: 'Ask Amiel whether he is cold', lines: [['hero', 'Is he cold, up there?'], 'Yes.', 'Dear me. That was a prayer, and I answered it.'] },
       { do: 'lair', lair: 'silent_throne', at: 'comet_road', where: 'end', label: 'Go up to whoever keeps the light on' },
-      { do: 'give', who: 'aurion', what: 'a quilt', at: 'silent_throne', where: 'end', label: 'Put it round him', on: [['it', 'He has one wing left. When you came in there were two.']], lines: ['I am not cold. Nobody is to worry.', 'What is this brown one?', ['hero', 'That is Marigold.'], 'Then I shall sit down. Only until somebody comes.'] } ],
+      { do: 'give', who: 'aurion', what: 'a quilt', at: 'silent_throne', where: 'end', label: 'Put it round him', on: [['it', 'He has one wing left. When you came in there were nine.']], lines: ['I am not cold. Nobody is to worry.', 'What is this brown one?', ['hero', 'That is Marigold.'], 'Then I shall sit down. Only until somebody comes.'] } ],
     end: ['He has been asleep since Sunday. There are nine hens on him.', 'It is dark up there now. We hang out a lantern, and take turns.'],
     pay: { gold: 3, xp: 3, thing: { name: 'What Was Left Over', slot: 'chest', text: 'A waistcoat, quilted, out of the last of the feathers. It does not shine at all. It is warm.' } }, flag: 'y_lantern',
     who: 'aurion', hour: 'Mornings. They tell me that they come by themselves.', after: ['Hush. He has only just turned over.'], book: 'Where the gold light used to be there is a lantern on a pole. Every deck of Cloudharbour has its evening.' },

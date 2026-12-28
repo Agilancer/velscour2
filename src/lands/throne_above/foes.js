@@ -2,7 +2,7 @@
 import { acts, foes, voices } from '../quick.js';
 import { people } from '../../anim/quickfolk.js';
 import { beasts as quick, quad } from '../../anim/quickbeasts.js';
-import { SITS, RISEN, HOLDS } from './motion.js';
+import { SITS, RISEN, HOLDS, WINGS, WINGHANG } from './motion.js';
 export const DEEDS = acts({});
 export const FOES = foes({
   velscour_lord: { role: 'guardian', name: 'Lord Velscour', title: 'He does not get up', acts: [], hits: [{ clip: 'flick', range: [-9, -8], cd: 9, hit: { arc: 60, r: 1 } }], stands: 34, gives: 'He gives way', tall: 2.5, r: 1.2, speed: 1.4, rooted: 1, blood: 1.6, glow: ['blood'], voice: 'lord' },
@@ -11,4 +11,4 @@ export const FOES = foes({
   velscour_omega: { role: 'guardian', name: 'Omega, Destroyer of Worlds', title: 'He has his hands full', acts: [], hits: [{ clip: 'o_look', range: [-9, -8], cd: 9, hit: { arc: 60, r: 1 } }], stands: 34, gives: 'He gives way', tall: 6.2, r: 4, speed: 1.4, rooted: 1, blood: 2.4, glow: ['blood'], voice: 'lord' },
 }, DEEDS);
 export const VOICES = voices({ lord: 'man deep dry slow breath' });
-export const moves = people({ velscour_lord: { gait: 'glide', idle: 'calm', boss: 1, weight: 1, feel: 'calm', own: { clips: SITS } }, velscour_demon: { gait: 'glide', idle: 'proud', boss: 1, weight: 1, feel: 'heavy', own: { clips: RISEN } }, velscour_omega: { gait: 'glide', idle: 'calm', boss: 1, weight: 2, feel: 'heavy', arms2: 1, own: { clips: HOLDS } } }, quick({ velscour_alpha: quad({ like: 'lizard', temper: 'heavy', weight: 1.8, speed: 3, atk: 'swipe', atk2: 'stomp', cast: 'howl' }) }));
+export const moves = people({ velscour_lord: { gait: 'glide', idle: 'calm', boss: 1, weight: 1, feel: 'calm', own: { clips: SITS } }, velscour_demon: { gait: 'glide', idle: 'proud', boss: 1, weight: 1, feel: 'heavy', hangs: WINGHANG, own: { clips: RISEN, extra: WINGS } }, velscour_omega: { gait: 'glide', idle: 'calm', boss: 1, weight: 2, feel: 'heavy', arms2: 1, own: { clips: HOLDS } } }, quick({ velscour_alpha: quad({ like: 'lizard', temper: 'heavy', weight: 1.8, speed: 3, atk: 'swipe', atk2: 'stomp', cast: 'howl' }) }));

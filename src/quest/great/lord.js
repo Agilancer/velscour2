@@ -28,7 +28,7 @@ export class Part extends Unit {
 export class Lord extends Unit {
   constructor(H, D, bodies, lvl) {
     const G = H.G, hp = foeLife(D.hp, lvl, G.night, true); super(G, { F: { boss: true, heavy: true, name: D.name, title: D.title, glow: ['holy'], voice: D.voice, blood: D.blood, do: [], hush: true }, name: D.short, kind: 'grateful', r: 1, hpMax: hp, lvl, team: 1, blood: D.blood, dmg: foeBite(D.dmg, lvl, G.night, true), asleep: false });
-    this.hp = hp; this.H = H; this.D = D; this.bodies = bodies; this.P = bodies[0]; this.body = stub(this.P); this.parts = {}; this.phase = 0; this.t = 0; this.took = 0; this.seen = {}; this.token = 0; this.floorAt = [.70, .35]; this.scale = 1; this.mouth = { F: 1, name: D.short, x: 0, z: 0, scale: 1, body: { height: 10 } }; this.waits = []; this.press = []; this.lights = []; this.told = [];
+    this.hp = hp; this.H = H; this.D = D; this.bodies = bodies; this.P = bodies[0]; this.body = stub(this.P); this.parts = {}; this.phase = 0; this.t = 0; this.took = 0; this.seen = {}; this.token = 0; this.floorAt = [.70, .35]; this.scale = 1; this.mouth = { F: 1, name: D.short, x: 0, z: 0, scale: 1, body: { height: 10 }, huge: true }; this.waits = []; this.press = []; this.lights = []; this.told = [];
   }
   lifeOf() { return this.hp; }
   /** A part has been struck, or a wound closes. Between two thirds nobody is quicker than the tale: at seven tenths, and at a third and a bit, he stops until the place has changed. */
@@ -39,7 +39,7 @@ export class Lord extends Unit {
   part(key, o) { const p = this.parts[key] = new Part(this, key, o); this.G.foes.push(p); return p; }
   /** One part is gone for good. */
   lose(key) { const p = this.parts[key], F = this.G.foes, i = F.indexOf(p); if (!p) return; p.dead = true; if (i >= 0) F.splice(i, 1); if (this.G.hero.tgt === p) this.G.hero.tgt = null; delete this.parts[key]; }
-  drop() { const F = this.G.foes; for (const k in this.parts) { const p = this.parts[k], i = F.indexOf(p); p.dead = true; if (i >= 0) F.splice(i, 1); if (this.G.hero.tgt === p) this.G.hero.tgt = null; } this.parts = {}; }
+  drop() { for (const B of this.bodies) B.rim?.([], 0); const F = this.G.foes; for (const k in this.parts) { const p = this.parts[k], i = F.indexOf(p); p.dead = true; if (i >= 0) F.splice(i, 1); if (this.G.hero.tgt === p) this.G.hero.tgt = null; } this.parts = {}; }
   // ------------------------------------------------------------------------------------------- time
   /** Runs a script; whatever ran before is over, and what it had told will not land. */
   run(gen) { this.co = gen; this.wait = 0; this.token++; for (const [k, d] of this.told) { this.G.fx.m.remove(k, .1); if (d) d.left = 0; } this.told = []; }
@@ -48,7 +48,7 @@ export class Lord extends Unit {
   tick(dt) {
     this.t += dt; if (this.co && (this.wait -= dt) <= 0) { const r = this.co.next(); if (r.done) this.co = null; else this.wait = r.value > 0 ? r.value : 1e-6; }
     for (const k in this.parts) { const p = this.parts[k]; if (p.till && this.t > p.till) p.close(); }
-    const P = this.mouthOf || this.P, p = P.at('head', V); this.x = P.x; this.z = P.z; if (P.u.uBlood) P.u.uBlood.value = .42 * (1 - this.hp / this.hpMax); { const h = this.h, a = P.x - h.x, b = P.z - h.z, l = hyp(a, b) || 1; this.mouth.x = h.x - 3.4 + a / l * 1.6; this.mouth.z = h.z - 3.4 + b / l * 1.6; this.mouth.body.height = 4.6; } this.body.height = Math.min(4, p.y); this.shove(); for (const w of this.press) this.pressing(w);
+    const P = this.mouthOf || this.P, p = P.at('head', V); this.x = P.x; this.z = P.z; const own = Object.values(this.parts); for (const B of this.bodies) if (!B.gone) B.rim?.(own, dt); if (P.u.uBlood) P.u.uBlood.value = .42 * (1 - this.hp / this.hpMax); { const h = this.h, a = P.x - h.x, b = P.z - h.z, l = hyp(a, b) || 1; this.mouth.x = h.x - 3.4 + a / l * 1.6; this.mouth.z = h.z - 3.4 + b / l * 1.6; this.mouth.body.height = 4.6; } this.body.height = Math.min(4, p.y); this.shove(); for (const w of this.press) this.pressing(w);
   }
   /** Nobody stands inside him. */
   shove() { const G = this.G, h = G.hero; if (this.over === 2) return; for (const P of this.bodies) { if (P.gone) continue; const k = P.scale, s = Math.sin(P.yaw), c = Math.cos(P.yaw); for (const [f, r] of [[.02, .26], [-.38, .24], [-.78, .20]]) { const x = P.x + s * f * k, z = P.z + c * f * k; for (const u of G.friends || [h]) { const dx = u.x - x, dz = u.z - z, d = hyp(dx, dz) || .01, m = r * k + u.r; if (d < m && !u.dead) G.nav.move(u, dx / d * Math.min(.22, m - d), dz / d * Math.min(.22, m - d)); } } } }
@@ -86,6 +86,10 @@ export class Lord extends Unit {
   // ------------------------------------------------------------------------------------------- the end
   fall() { if (this.over) return; this.over = 1; this.token++; this.G.dangers = this.G.dangers.filter((d) => d.c9); this.drop(); for (const w of this.press.slice()) this.retract(w); this.run(this.H.falling(this)); }
   clear() { this.over = 2; this.token++; this.co = null; this.drop(); for (const w of this.press) this.G.fx.m.remove(w.ring, .01); this.press = []; for (const l of this.lights) this.G.stage.lights.remove(l); this.lights = []; for (const f of this.ends || []) f(); this.ends = []; }
+  /** The eye goes to a spot for a while and comes back. keep: the hero stays in the picture all the same. */
+  look(x, z, sec, keep) { this.gaze = { x, z, sec, keep, t: this.t }; }
+  /** A hand (or whatever it is) glows white: this is the one that is meant. bone: of whose body P. */
+  hot(bone, sec, P = this.P) { const G = this.G, v = new THREE.Vector3(), l = this.light({ x: P.x, y: 5, z: P.z, c: [1, .95, .85], p: 60, r: 9, soft: .8, halo: 0 }); G.during(sec, () => { P.at(bone, v); l.x = v.x; l.y = v.y; l.z = v.z; for (let i = 0; i < 2; i++) G.fx.p.one({ x: v.x + rnd(-.5, .5), y: v.y + rnd(-.5, .5), z: v.z + rnd(-.5, .5), vy: .6, s: rnd(.9, 1.7), s1: .3, c: [2.6, 2.4, 2.0], a: .5, life: .28, t: T.glow }); }, () => { G.stage.lights.remove(l); this.lights = this.lights.filter((q) => q !== l); }); }
   /** Something to be tidied up when all is over. */
   end(fn) { (this.ends ||= []).push(fn); return fn; }
   light(o) { const l = this.G.stage.lights.add(o); this.lights.push(l); return l; }

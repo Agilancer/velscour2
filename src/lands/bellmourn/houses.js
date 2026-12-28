@@ -1,6 +1,6 @@
 // Written by tools/blend/quickhouse.py: how large every house is (w, d: half its ground, front wall at +d; h; o: how far the posts of its porch stand out; door: where along the front), where it burns (lamps: x, y, z, colour, strength, reach) and where it smokes. Not by hand.
 export const SIZES = {"v_bellm_bake":{"w":2.8,"d":2.2,"h":6.65,"o":0,"door":1.55,"lamps":[[2.37,1.95,2.64,"#ffae52",24,8.5],[-1.45,0.9,4.43,"#ff8a34",34,9]],"smoke":[[-1.71,6.67,-0.24],[-1.55,5.9,1.6]]},
-"v_bellm_coat":{"w":2.1,"d":2.0,"h":8.67,"o":0,"door":-0.75,"lamps":[[0.1,1.95,2.44,"#ffae52",24,8.5]],"smoke":[[1.27,7.34,-0.4]]},
+"v_bellm_coat":{"w":2.1,"d":2.0,"h":8.68,"o":0,"door":-0.75,"lamps":[[0.1,1.95,2.44,"#ffae52",24,8.5]],"smoke":[[1.27,7.34,-0.4]]},
 "v_bellm_cota":{"w":2.4,"d":2.0,"h":5.78,"o":0,"door":-0.7,"lamps":[[0.15,1.95,2.44,"#ffae52",24,8.5]],"smoke":[[1.36,5.82,-0.67]]},
 "v_bellm_cotb":{"w":2.0,"d":2.0,"h":9.54,"o":0,"door":0.6,"lamps":[[1.45,1.95,2.44,"#ffae52",24,8.5],[0,3.8,2.9,"#ffae52",10,6]],"smoke":[[-1.26,8.6,-0.33]]},
 "v_bellm_count":{"w":2.4,"d":2.3,"h":10.32,"o":0,"door":-0.9,"lamps":[[-0.05,1.95,2.74,"#ffae52",24,8.5],[0,4.0,3.2,"#ffae52",10,6]],"smoke":[]},

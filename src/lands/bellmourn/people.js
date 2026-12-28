@@ -4,11 +4,9 @@ import { PEOPLE as BOOK } from '../../data/quests/peaks.js';
 const of = (id, o = {}) => { const { is, ...p } = BOOK[id] || { name: id, say: [] }; void is; return { ...p, ...o }; };
 /** Each keeper's trade, and whose it is in the book. */
 export const TRADE = { captain: 'ingrith_hallow', weapons: 'benedikt_greel', armor: 'odile_berg', upgrade: 'ketil_rowe', enchant: 'theodora_quill', alchemist: 'griselda_stoll', gems: 'eugenia_voss', gamble: 'mordecai_tode', chorus: 'brother_hush' };
-/** Whoever has a body of his own here (tools/blend/bellmourn_folk.py), and how he carries himself. Everybody else has the body that the book names. */
-export const OWN = {
-  folk_bellm_matthis: { gait: 'march', feel: 'heavy' }, folk_bellm_anders: { gait: 'burden', R: 'shovel' }, folk_bellm_signe: { gait: 'stride', R: 'hook' }, folk_bellm_gudrun: { gait: 'stride', R: 'staff' },
-};
-const own = (n) => ({ model: 'folk_bellm_' + n, moves: 'folk_bellm_' + n });
+/** Whoever has a body of his own here (tools/borrow/bellmfolk.py). They stand, walk and talk like any townsperson. Everybody else has the body that the book names. */
+export const OWN = ['folk_bellm_anders', 'folk_bellm_gudrun', 'folk_bellm_signe', 'folk_bellm_matthis'];
+const own = (n) => ({ model: 'folk_bellm_' + n });
 export const PEOPLE = {
   keepers: {
     captain: of('ingrith_hallow', { act: ['count', 'read'], after: 'Signed. If you do not come back I shall need the spelling.', idle: 'Nothing for you today. You are not on the list. That is good news.', thanks: ['One less who rings for somebody.', 'Good. Now stand still, there is a name coming.', 'I have moved you to the bottom of the page.'] }),
@@ -28,7 +26,7 @@ export const PEOPLE = {
     // ---- round the Frame
     cecily_orrell: of('cecily_orrell'), leonard_hobday: of('leonard_hobday', { act: ['listen'] }), berta_kolb: of('berta_kolb', { act: ['peer2', 'stand'] }), lotte_quill: of('lotte_quill', { act: ['stand', 'peer2'] }), alma_frome: of('alma_frome'), wystan_ironhand: of('wystan_ironhand', { act: ['read', 'despair'] }),
     // ---- in the streets
-    hedda_rye: of('hedda_rye'), lisandra: of('folk_lisandra'), arne_lank: of('arne_lank'), rosamund_orpen: of('rosamund_orpen'), signe_frost: of('signe_frost', { ...own('signe'), act: ['stamp', 'peer2'] }), gudrun_tamm: of('gudrun_tamm', { ...own('gudrun') }), emil_sauer: of('emil_sauer'), anders_berg: of('anders_berg', { ...own('anders') }), thora_lind: of('thora_lind', { act: ['sit'] }), henrik_stoll: of('henrik_stoll'),
+    hedda_rye: of('hedda_rye'), lisandra: of('folk_lisandra'), arne_lank: of('arne_lank'), rosamund_orpen: of('rosamund_orpen'), signe_frost: of('signe_frost', { ...own('signe'), act: ['stamp', 'peer2'] }), gudrun_tamm: of('gudrun_tamm', { ...own('gudrun'), act: ['bellm_crook'] }), emil_sauer: of('emil_sauer'), anders_berg: of('anders_berg', { ...own('anders'), act: ['bellm_lean'] }), thora_lind: of('thora_lind', { act: ['sit'] }), henrik_stoll: of('henrik_stoll'),
   },
   beasts: [],
   chats: [

@@ -13,7 +13,7 @@ export const FOES = foes({
   v_gulch_knee: { name: 'Knee Mummy', role: 'grunt', acts: ['gulch_drop'], voice: 'gulch_knee', blow: .55, r: .5 },
   v_gulch_jackal: { name: 'Rope Jackal', role: 'runner', acts: ['gulch_cut'], voice: 'gulch_jackal', blow: .55, r: .55 },
   v_gulch_keeper: { name: 'Bridge Keeper', role: 'heavy', acts: ['gulch_stamp'], voice: 'gulch_keeper', blow: .56, r: .75, blood: 1.3 },
-  v_gulch_echo: { name: "The Canyon's Third Echo", title: 'It answers before you have asked', role: 'guardian', acts: ['gulch_first', 'gulch_second', 'gulch_third'], stages: [0, 1, 2], r: 1.0, voice: 'gulch_echo', stands: 20, blow: .74 },
+  v_gulch_echo: { name: "The Canyon's Third Echo", title: 'It answers before you have asked', role: 'guardian', acts: ['gulch_first', 'gulch_second', 'gulch_third'], stages: [0, 1, 2], r: 1.0, voice: 'gulch_echo', stands: 17.5, blow: .74 },
 }, DEEDS);
 export const moves = people({
   v_gulch_knee: { gait: 'scuttle', idle: 'crouch', R: 'claws', L: 'claws', atk: 'claw', atk2: 'maul', cast: 'leap', weight: 0, feel: 'loose', hurts: 'whip', rise: 'claw' },

@@ -13,7 +13,7 @@ export const FOES = foes({
   v_zigg_cast: { name: 'Failed Cast', role: 'grunt', acts: ['zigg_shut'], voice: 'zigg_cast', blow: .55, r: .6, blood: .7 },
   v_zigg_bull: { name: 'Bronze Bull', role: 'heavy', acts: ['zigg_charge'], voice: 'zigg_bull', blow: .56, r: .9, blood: .8 },
   v_zigg_priest: { name: 'Crucible Priest', role: 'caster', acts: ['zigg_bow'], voice: 'zigg_priest', blow: .55, r: .5 },
-  v_zigg_pharaoh: { name: 'The Copper Pharaoh', title: 'Seven kings, poured into one, and none of them agrees', role: 'guardian', acts: ['zigg_seven', 'zigg_joints', 'zigg_cooling'], stages: [0, 1, 2], r: 1.1, voice: 'zigg_pharaoh', stands: 19, blow: .74, glow: ['fire', .12] },
+  v_zigg_pharaoh: { name: 'The Copper Pharaoh', title: 'Seven kings, poured into one, and none of them agrees', role: 'guardian', acts: ['zigg_seven', 'zigg_joints', 'zigg_cooling'], stages: [0, 1, 2], r: 1.1, voice: 'zigg_pharaoh', stands: 17.5, blow: .74, glow: ['fire', .12] },
 }, DEEDS);
 export const moves = people({
   v_zigg_priest: { gait: 'shuffle', idle: 'pray', R: 'staff', atk: 'sweep', atk2: 'thrust', cast: 'kneel', weight: 0, feel: 'calm', skirt: 1, hurts: 'light' },

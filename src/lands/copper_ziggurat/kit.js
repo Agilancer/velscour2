@@ -8,7 +8,7 @@ export const zigg = kit({
   first: ['gate', { of: 'v_zigg_stub', end: 'v_zigg_mould' }], last: ['arena', { of: 'v_zigg_great', ring: 'v_zigg_stub v_zigg_face v_zigg_post', many: 9, glow: '#ff9a4a' }],
   rooms: {
     pour: ['workshop', { end: 'v_zigg_mould', of: 'v_zigg_crucible v_zigg_coal' }], bells: ['ring', { of: 'v_zigg_bell v_zigg_face', end: 'v_zigg_stub' }], altar: ['shrine', { end: 'v_zigg_mould', of: 'v_zigg_face', light: 'v_zigg_lamp_c', blood: 2 }],
-    stock: ['stacks', { of: 'v_zigg_crate:2 v_zigg_ingots' }], polishers: ['avenue', { of: 'v_zigg_post', end: 'v_zigg_mould', tall: true }], failed: ['heap', { end: 'v_zigg_mould', of: 'v_zigg_wheel v_zigg_urn v_zigg_face', blood: 2 }],
+    stock: ['cells', { of: 'v_zigg_crate:2 v_zigg_ingots', end: 'v_zigg_bell' }], polishers: ['avenue', { of: 'v_zigg_post', end: 'v_zigg_mould', tall: true }], failed: ['heap', { end: 'v_zigg_mould', of: 'v_zigg_wheel v_zigg_urn v_zigg_face', blood: 2 }],
   },
   packs: 'v_zigg_cast 2-3; v_zigg_bull 1 + v_zigg_cast 1; v_zigg_priest 1 + v_zigg_cast 2; v_zigg_bull 2; v_zigg_priest 1 + v_zigg_bull 1', more: { stair: 'v_zigg_stair' },
 });

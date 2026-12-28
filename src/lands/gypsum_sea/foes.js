@@ -13,7 +13,7 @@ export const FOES = foes({
   v_chalk_crawler: { name: 'Blind Crawler', role: 'swarm', acts: ['chalk_under'], voice: 'chalk_crawler', blow: .56, r: .55 },
   v_chalk_monk: { name: 'White Monk', role: 'caster', acts: ['chalk_look'], voice: 'chalk_monk', blow: .58, r: .5 },
   v_chalk_grinder: { name: 'Black Grinder', role: 'bruiser', acts: ['chalk_mark'], voice: 'chalk_grinder', blow: .58, r: .6 },
-  v_chalk_king: { name: 'The Alabaster King', title: 'One can see what he has swallowed', role: 'guardian', acts: ['chalk_shadow', 'chalk_veils', 'chalk_dark'], stages: [0, 1, 2], r: 1.0, voice: 'chalk_king', stands: 18, blow: .76 },
+  v_chalk_king: { name: 'The Alabaster King', title: 'One can see what he has swallowed', role: 'guardian', acts: ['chalk_shadow', 'chalk_veils', 'chalk_dark'], stages: [0, 1, 2], r: 1.0, voice: 'chalk_king', stands: 17.5, blow: .76 },
 }, DEEDS);
 export const moves = people({
   v_chalk_monk: { gait: 'glide', idle: 'pray', R: 'staff', atk: 'bash', atk2: 'thrust', cast: 'spread', weight: 0, feel: 'calm', skirt: 1, hurts: 'stiff' },

@@ -62,7 +62,7 @@ export default {
       [.225, { hips: [14, 64, 0], chest: [0, 36, 0], aR: [-.24, -.56, .80], fR: [-.60, -.30, .74], hR: [-.86, -.04, .50] }, 'l'],
       [.35, { root: [.05, -.38, .12], hips: [12, 68, 0], chest: [0, 40, 0], aR: [-.30, -.40, .86], fR: [-.74, -.06, .66], hR: [-.94, .20, .24], aL: [.70, -.60, -.30], fL: [.50, -.60, -.50] }, 'o']]),
     // one breath on one leg like a heron, his back to them and the blade standing out behind it; then all of him falls over the front foot and the cut is already under him
-    swing4: U('attack-falling-leaf', [[0, .07], [.06, .20], [.13, .36], [.22, .53], [.29, .67], [.42, .95], [.80, 1.30]], [[.19, 'whoosh'], [.29, 'hit']], { steps: [[.01, .12, 'R', .08, 0], [.05, .30, 'L', .34, 0], [.26, .48, 'R', .07, 0, 'home'], [.40, .60, 'L', .08, 0, 'home']], keys: [
+    swing4: U('attack-falling-leaf', [[0, .07], [.06, .20], [.13, .36], [.22, .53], [.29, .67], [.42, .95], [.80, 1.30]], [[.19, 'whoosh'], [.29, 'hit']], { steps: [[.01, .12, 'R', .08, 0], [.02, .30, 'L', .22, 0, null, 'round'], [.26, .48, 'R', .07, 0, 'home'], [.40, .60, 'L', .08, 0, 'home']], keys: [
       [.01, { root: NI.root }], [.05, { kR: null, kL: null, aR: [.66, .56, .10], fR: [.40, .84, .30], hR: [.20, .80, -.40], aL: [.72, -.56, -.30], fL: [.70, -.20, -.60], hL: [.70, .0, -.70] }],
       [.13, { root: [-.06, .16, -.08], aR: [.62, .74, .14], fR: [.36, .92, .06], hR: [.40, .80, -.44], aL: [.74, -.50, -.44], fL: [.74, -.14, -.66], hL: [.74, .06, -.66] }],
       [.14, { kR: null }], [.15, { kL: null }], [.22, { root: [-.05, .12, -.06], kR: O3, aR: [.58, .80, .12], fR: [.26, .95, .12], hR: [.24, .92, -.30], hips: null, spine: null, chest: null, neck: null, head: null }, 'l'],

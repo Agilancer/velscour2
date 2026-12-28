@@ -444,7 +444,7 @@ In the book: *The sentry on the Black Stair has been relieved. The man who did i
 
 **Isidore Plumb:** It is you! Do not stand there. Walk about. You are spoiling the line.  
 **Isidore Plumb:** A red point on our dome goes where you go. I draw it.  
-**Isidore Plumb:** Last month it was a cock. Not the bird. It is turned to the wall.  
+**Isidore Plumb:** Last month it was a cock. It is turned to the wall.  
 **Isidore Plumb:** This time it is very nearly a goose. It only wants a beak.
 
 **[ I will walk you a beak. ]** or [ Draw somebody else. ]

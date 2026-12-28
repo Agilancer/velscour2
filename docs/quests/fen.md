@@ -457,6 +457,7 @@ In the book: *Wat Dibble is back in the Fen. His wife asked about his holidays, 
 **[ I will look under you. ]** or [ I could not say. ]
 
 1. **Hold the place**: Dig through the load (30 seconds)
+   *Somebody comes who would rather that it stayed covered.*
    *A sack of barley, burst. It was a very good year.*  
    *The next piece has a hand as well. So has the one under it.*  
    *Sixty-one men, one for every year. The last cord was tied in a hurry.*

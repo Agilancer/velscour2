@@ -26,9 +26,9 @@ Out of every five endings: two bittersweet, one terrible, one good, one funny or
 | **Towns** | Herrington Hollow, Bellmourn, and every other | `src/data/quests/<land>.js` |
 | **Halts** | One to three people at the gate of an area, round a fire; the Carrier now and then | the same file, `HALTS` |
 | **Found things** | A corpse with a list, a bottle, a boot | the same file, `by: { thing }` |
-| **By the wayside** | What happens in an area by itself, and wants an answer | `src/data/wayside.js`, `src/quest/wayside.js` |
-| **The Grateful** | World bosses who walk over the map | `src/data/grateful.js` |
-| **Lairs** | Huge fights with an arena of their own | `src/data/lairs.js`, `src/world/lair.js` |
+| **By the wayside** | What happens in an area by itself, and wants an answer ([`WAYSIDES.md`](WAYSIDES.md)) | `src/data/wayside.js`, `src/quest/wayside.js` |
+| **The Grateful** | World bosses who walk over the map ([`GRATEFUL.md`](GRATEFUL.md)) | `src/quest/grateful.js`, `src/quest/great/` |
+| **Lairs** | Huge fights with an arena of their own ([`LAIRS.md`](LAIRS.md)) | `src/data/lairs.js`, `src/world/lair.js` |
 
 A quest whose places are not built yet is written all the same. It is offered from the day on which the place has its line in `src/data/places.js`; nobody has to do anything for it.
 

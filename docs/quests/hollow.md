@@ -846,7 +846,7 @@ In the book: *There is the beginning of a dent in Stevie's own breastplate, high
    **Edric:** Being admired. Nothing else, I am afraid.  
    **Zafir the Lapidary:** Nothing. For that I shall have to pay you a great deal.
 4. **A choice**
-   *So that is what the ring was for. His crown keeps the lid on.*
+   *That is what the ring was for: flour. His crown keeps the sack shut.*
    - **[ Walk past it ]** You have not seen it. *(what the hero does alone)*
      **Edric:** Good evening. One is taking the air.
    - **[ Carry the flour in ]** He would sooner that nobody knew.
@@ -1066,7 +1066,10 @@ In the book: *The lamp stands by the door now, facing out. Lily Belle sleeps wit
      *The rime runs off the left blade, and drips into the bucket.*
    - **[ Say nothing ]** Then you will know what the old master knew.
      *The forge goes out. Rime runs down the wall, and up your leg.*  
-     **Homunculus the Proud:** Good morning! GOOD MORNING, Saint Varrow! They are new here!
+     **Homunculus the Proud:** Good morning! GOOD MORNING, Saint Varrow! They are only cold!
+     at the end: **Varrow the Rimebound:** ...one winter... you were ill...  
+     at the end: **Homunculus the Proud:** I said it from my bed, Saint Varrow. I shouted.  
+     at the end: **Varrow the Rimebound:** ...I heard...
 
 **The end** (back with Homunculus the Proud)  
 **Varrow the Rimebound:** ...good morning... smith...  

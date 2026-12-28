@@ -277,7 +277,7 @@ export const QUESTS = [
   // True: it is a hand, and it is waving; at whoever is looking; and in thirty years nothing up there has ever waved at him.  Believed: it is a joke about a goose.
   // (The night on which the red point did not move is the one on the altar, STORY 3.13. He takes it for a dirty glass. Nobody is to explain it here.)
   { id: 's_goose', name: 'Very Nearly a Goose', by: 'isidore_plumb', at: 'moonlit_necropolis', need: { lvl: 8 },
-    offer: ['It is you! Do not stand there. Walk about. You are spoiling the line.', 'A red point on our dome goes where you go. I draw it.', 'Last month it was a cock. Not the bird. It is turned to the wall.', 'This time it is very nearly a goose. It only wants a beak.'],
+    offer: ['It is you! Do not stand there. Walk about. You are spoiling the line.', 'A red point on our dome goes where you go. I draw it.', 'Last month it was a cock. It is turned to the wall.', 'This time it is very nearly a goose. It only wants a beak.'],
     yes: 'I will walk you a beak.', no: 'Draw somebody else.',
     steps: [
       { do: 'order', things: ['t_angel_statue', 'p_throne', 'v_marker', 'p_cairn'], where: 'side', wrong: 'grave_lord:1', rhyme: ['isidore_plumb', 'The angel first. Then the king. Back to the post. Stop at the stones.'], label: 'Walk him a beak', then: ['A beak at last, and not last month again! It has a nail on it.'] },

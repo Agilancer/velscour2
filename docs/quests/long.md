@@ -447,7 +447,6 @@ In the book: *The captain has put a crumb on the empty row. It looks less empty,
 3. **Go and see**: Tell the Carrier what is in the bag (at Hollowmere Halt or The Infernal Forge)
    **YOU:** It is prayers. They go to him.  
    **Wenna Tolliver:** Those are not addressed to him. Somebody sends them on.  
-   **Wenna Tolliver:** The cook had one foot out of the door. Then the soup screamed.  
    **YOU:** There was a sheet for me. There is nothing on it.  
    **Wenna Tolliver:** Everybody writes to him in the end. You never have. He has noticed.
 

@@ -270,7 +270,7 @@ export const QUESTS = [
     offer: [['it', 'A man, brown as a boot. The cord round his neck is neatly tied.'], ['peat_man', 'Good day. Do not trouble. I only wanted to ask somebody.'], ['peat_man', 'I had only just moved there. They gave me to the field, for the barley.'], ['peat_man', 'Was it a good year?']],
     yes: 'I will look under you.', no: 'I could not say.',
     steps: [
-      { do: 'hold', what: 'v_peatstack', where: 'here', sec: 30, of: ['lost_pilgrim'], label: 'Dig through the load', lines: ['A sack of barley, burst. It was a very good year.', 'The next piece has a hand as well. So has the one under it.', 'Sixty-one men, one for every year. The last cord was tied in a hurry.'], then: [['peat_man', 'You have gone quiet. Was it?']] },
+      { do: 'hold', what: 'v_peatstack', where: 'here', sec: 30, of: ['lost_pilgrim'], label: 'Dig through the load', on: [['it', 'Somebody comes who would rather that it stayed covered.']], lines: ['A sack of barley, burst. It was a very good year.', 'The next piece has a hand as well. So has the one under it.', 'Sixty-one men, one for every year. The last cord was tied in a hurry.'], then: [['peat_man', 'You have gone quiet. Was it?']] },
       { do: 'choose', title: 'Was it a good year?', opts: [
         { name: 'It was a good year.', line: 'It is true. It is all that he asked.', usual: true, say: [['peat_man', 'Was it? Then that is all right.'], ['peat_man', 'They were very nice about it. They gave me supper.']] },
         { name: 'Good. So they did it again.', line: 'There were sixty more.', flag: 'n_told_peat', say: [['peat_man', 'Again?'], ['peat_man', 'But I said yes. So that it would be done with.']],

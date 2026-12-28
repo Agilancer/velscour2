@@ -43,6 +43,22 @@ sites, and it cannot watch video. Directions are safe to build on. Check an exac
 
 Twenty texts (Path of Exile's animators, Dota 2, League of Legends, Cooper, four papers of expressive motion, workshop articles, the old masters' contrapposto) were read on 26 December 2026 and tried on all twenty heroes: weight on one leg, hips against shoulders, one line from the foot to the head, the face up to a camera that looks down, the weapon beside the body and never in front of it. What we took from each, with links, numbers and what could not be read: [`style/posing.md`](style/posing.md).
 
+## Quests, events, world bosses, great fights
+
+Read in December 2026, every source linked in the notes: [`research/quests_d4.md`](research/quests_d4.md) · [`research/quests_poe2.md`](research/quests_poe2.md) · [`research/events_d4.md`](research/events_d4.md) · [`research/events_poe2.md`](research/events_poe2.md) · [`research/quest_writing.md`](research/quest_writing.md). Each ends with what to take and what to refuse.
+
+| What was found | What we made of it |
+|---|---|
+| The side quests people still talk about are one person, one wish, one turn, one picture, five minutes | Every quest in [`QUESTS.md`](QUESTS.md) is built so, and no quest is only "kill ten" |
+| In a busy fight players look at few of the subtitles, and pick out only what tells them what to do | 14 words a line at most; story is told when it is calm; in fights nine words over a head |
+| About one quest in five begins with a thing, and luck alone makes people ask whether they missed it | Found things lie in a fixed land, and the book of promises says how many can be told today |
+| A quest that ends in walking back to report is resented | The end comes where it happens; the letter finds the hero ([`STORY.md`](STORY.md)) |
+| World bosses by the clock on the wall are met by nobody who plays in the evening | The Grateful walk one place further whenever the hero finishes one ([`GRATEFUL.md`](GRATEFUL.md)) |
+| A boss that can be said in five words is praised; one that is only fast is forgotten | Every lair and every lord has its one idea written down before its model ([`LAIRS.md`](LAIRS.md)) |
+| His voice as the clock is loved; two deadly things at once by chance are hated | The same words always come before the same blow, and only one great blow is in the air |
+| When the whole floor burns, the shelter should be a thing in the story | A coach, a table, an egg, a body; never a white ring |
+| Events that say "stand here for a minute" are left standing | Each of the waysides asks for something else, has two ends, and some come back later ([`WAYSIDES.md`](WAYSIDES.md)) |
+
 ## What we do not take
 
 Energy, timers that wait for money, daily chores, loot nobody looks at, a wall that only another set opens, one-shots from off the screen, and glowing floors under everything.

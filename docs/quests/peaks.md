@@ -53,7 +53,7 @@ In the book: *Matthis Kolb finished his week and went home. Number Seven is Bert
 
 1. **Hold the place**: Stand at Jorun's rope while they try it (26 seconds)
    *It is her rope. It is worn in two places, for small hands.*  
-   *Five of them pull. There is a hole where the sixth should be.*  
+   *Four of them pull. There is a hole where the fifth should be.*  
    *Something at the gate leans into the hole.*
 2. **A choice**
    - **[ Pull it yourself ]** You will be late every time, and they will both hear it. *(what the hero does alone)*
@@ -62,7 +62,7 @@ In the book: *Matthis Kolb finished his week and went home. Number Seven is Bert
          **Piet Aske:** You have gone grey.  
          **Jorun Aske:** You only ever see me from the left.  
          *Both of them have begun to pull. There is no rope.*  
-         **Piet Aske:** Somebody is late on the sixth.  
+         **Piet Aske:** Somebody is late on the fifth.  
          **Jorun Aske:** Do not get up.
    - **[ Shout for Jorun ]** The gate will stay shut. They have only just sat down.
      *She is there before the shout is. She has her spoon in her hand.*
@@ -1067,7 +1067,7 @@ In the book: *Otto Brandt has cleared the step. He does it every morning before 
    *(when it gets bad)* **Jens Falk:** Close up! All of you! Whoever you are!
    *(arrived)* **Jens Falk:** That is the last post. Look behind it. I would rather not.
 3. **Find**: Count their tracks: {n} of {of} (3 of them)
-   *Seven pairs of boots in deep snow. One of them has left no dent.*  
+   *Seven pairs of boots in deep snow, and yours. One has left no dent.*  
    *He walked behind the slowest one, all the way.*  
    *Six pairs go on. One has turned round, and set the post straight.*
    *On his side of the road lie five wolves, strangled, quite neatly.*

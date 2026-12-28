@@ -993,6 +993,13 @@ Rides a place from end to end alone, as fast as the machine can: cars, banners, 
   timeout 60 node tools/tests/ride.js class=paladin seed=3 lvl=12 wall=50 [area=iron_express] [q=low] [max=900 game seconds] [shots=1] [eval=<expression>]
 ```
 
+### `tools/tests/room.js`
+
+```text
+How much room do pictures take on the card, and how long does it take until one can play? On WebGPU, with and without `squeeze` (or whatever `off=` names).
+  node tools/tests/room.js area=forsaken_wilds class=paladin q=mid size=390x844 [off=squeeze] [secs=6]        pictures: tools/tests/out/room_with.png, room_without.png. Every texture the page asks the card for is counted, and taken off again when it is thrown away.
+```
+
 ### `tools/tests/scale.mjs`
 
 ```text
@@ -1078,6 +1085,15 @@ Experience is given to the hero as a kill gives it. Checked: every rise brings o
 
 ```text
 Which steps of the game take too long, and who in them: node tools/tests/spike.js <class> <seconds> <level>     (measure on a machine that does nothing else)
+```
+
+### `tools/tests/squeeze.js`
+
+```text
+The pictures of models, packed by the card while they load (src/render/gpu/squeeze.js): how far is what the card reads from what was put in, and how long does it take?
+  node tools/tests/squeeze.js [models=a,b,c] [raw=<folder>: the blocks for phones as files, for a second opinion from another decoder]      half a minute. BC7 is read back through the card itself, ASTC with the small decoder below.
+  part=order: does a phone light its creases the right way? They lie in light and alpha there; here the desktop is made to keep them so too, and the same moment must look the same. (It once did not: everything was lit from below, and only a phone would have shown it.)
+  Asked for: colour 36 dB, creases 36 (35 on phones: a block that needs two lines has only four steps on each there), shine 34 at the least, for every picture; on average 41 (BC7) and 38 (ASTC).
 ```
 
 ### `tools/tests/stance.mjs`

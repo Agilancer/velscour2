@@ -71,7 +71,7 @@ class App {
       clearTimeout(this.watchdog); this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000);
       try {
         const now = performance.now(); this.losses = (this.losses || []).filter((t) => now - t < 60000); if (this.losses.push(now) > 4) throw new Error('the card is lost again and again');
-        st.lostContext(); await this.gpu.revive(st.R); this.G?.build?.cull?.lay(); st.lights.cluster?.lay(); st.cast?.born(); this.mind(st, stop); st.restoreContext(); await st.book?.restore(); this.G?.build?.refresh(); await st.ready(); if (st.R._isDeviceLost) return;      // lost once more meanwhile: that one is being seen to
+        st.lostContext(); await this.gpu.revive(st.R); await this.gpu.again(); this.G?.build?.cull?.lay(); st.lights.cluster?.lay(); st.cast?.born(); this.mind(st, stop); st.restoreContext(); await st.book?.restore(); this.G?.build?.refresh(); await st.ready(); if (st.R._isDeviceLost) return;      // lost once more meanwhile: that one is being seen to
         this.resetTime = true; clearTimeout(this.watchdog); this.recovering = false; if (!this.failed) $('#reconnect')?.remove();
       } catch (e) {
         console.warn('WebGPU did not come back: ' + (e.message || e)); clearTimeout(this.watchdog); let last = 0; try { last = +sessionStorage.getItem('velscour.lost') || 0; sessionStorage.setItem('velscour.lost', Date.now()); } catch { last = Date.now(); }

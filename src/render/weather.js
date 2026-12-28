@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { premul, quadGeo } from './fx.js';
 import { WORLD } from './surface.js';
 import { UP } from './lift.js';
+import { GPU } from './gpu.js';
 // n how many (at full quality), v how it moves (m/s), sway, s size from/to, how: 0 streak 1 soft 2 spark 3 leaf 4 flake, c colour, a opacity, add glows
 export const SKY = {
   storm: { n: 1100, v: [2.6, -17, 1.6], sway: 0, s: [.010, .34], how: 0, c: [.42, .52, .66], a: .34, add: .35, high: 13, bolt: [9, 22] },
@@ -26,7 +27,15 @@ export class Weather {
   constructor(stage, kind, audio) {
     const K = this.K = SKY[kind]; this.stage = stage; this.audio = audio; if (!K) return; const n = Math.max(40, Math.round(K.n * (stage.Q.amount ?? 1))), q = quadGeo({ a: 4, b: 4 }, n), A = q.buf.array; for (let i = 0; i < A.length; i++) A[i] = Math.random(); q.buf.needsUpdate = true; q.g.instanceCount = n;
     this.box = new THREE.Vector3(34, K.high, 34); this.at = new THREE.Vector3(); this.t = Math.random() * 50; this.wait = K.bolt ? 3 + Math.random() * 6 : 0; this.flash = 0;
-    this.mat = new THREE.ShaderMaterial({ ...premul, depthTest: true, uniforms: { uT: { value: 0 }, uAt: { value: this.at }, uBox: { value: this.box }, uV: { value: new THREE.Vector3(...K.v) }, uC: { value: new THREE.Vector4(...K.c, K.a) }, uK: { value: new THREE.Vector4(K.sway, K.s[0], K.s[1], K.add) }, uF: { value: 1 }, tNoise: WORLD.tNoise, uUp: UP.uUp },
+    const U = { uT: { value: 0 }, uAt: { value: this.at }, uBox: { value: this.box }, uV: { value: new THREE.Vector3(...K.v) }, uC: { value: new THREE.Vector4(...K.c, K.a) }, uK: { value: new THREE.Vector4(K.sway, K.s[0], K.s[1], K.add) }, uF: { value: 1 }, tNoise: WORLD.tNoise, uUp: UP.uUp };
+    this.mat = GPU.on ? GPU.shade({ name: 'weather' + K.how, uniforms: U, attrs: { a: 'vec4', b: 'vec4' }, ...premul, depthTest: true,
+      vert: `let u = position.xy; var s = b; var p = a.xyz * uBox + uV * uT * (.75 + .5 * a.w); let sw = uK.x * vec2f(sin(uT * (.6 + b.x) + b.y * 6.28), cos(uT * (.5 + b.y) + b.x * 6.28)); p = vec3f(p.x + sw.x, p.y, p.z + sw.y); let lo = uAt - vec3f(uBox.x * .5, .0, uBox.z * .5); p = (p - lo) - uBox * floor((p - lo) / uBox);      /* mod() for numbers below nought too */ let fd = smoothstep(0., .8, p.y) * ss(uBox.y, uBox.y - 1.6, p.y) * smoothstep(0., 3., min(min(p.x, uBox.x - p.x), min(p.z, uBox.z - p.z))); p += lo;
+          let R = vec3f(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]); let U = vec3f(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]); var w = vec3f(0.);
+          ${K.how === 0 ? 'let d = normalize(uV); let e = normalize(cross(d, normalize(cameraPosition - vec3f(0., uUp.w, 0.) - p))); w = p + e * u.x * uK.y + d * u.y * uK.z * (.6 + .8 * b.z);' : K.how === 3 ? 'let r = b.z * 6.28 + uT * (1. + b.w * 2.); let f = cos(uT * (1.6 + b.x * 2.) + b.y * 6.28); let q = mat2x2f(cos(r), -sin(r), sin(r), cos(r)) * (u * vec2f(1., .55)); w = p + (R * q.x + mix(U, vec3f(0., 0., 0.), .0) * q.y * f) * mix(uK.y, uK.z, b.w); s.x = f;' : 'w = p + (R * u.x + U * u.y) * mix(uK.y, uK.z, b.z * b.z);'}
+          gl_Position = projectionMatrix * viewMatrix * vec4f(w.x, w.y + uUp.w, w.z, 1.); v1 = vec4f(u, fd, 0.); v2 = s;`,
+      frag: `let u = v1.xy; let s = v2; let fd = v1.z; let r = length(u); var a = 0.; var c = uC.rgb; ${K.how === 0 ? 'a = (1. - abs(u.x)) * smoothstep(-1., .6, u.y) * ss(1., .8, u.y);' : K.how === 1 ? 'a = ss(1., .25, r);' : K.how === 2 ? 'a = exp(-r * r * 4.) * ss(1., .6, r) * (.45 + .55 * sin(uT * (2. + s.x * 5.) + s.y * 40.)); c *= 1. + 1.6 * ss(.35, 0., r);' : 'let e = 1. - smoothstep(.0, .06, abs(u.y) - .82 * (1. - u.x * u.x) * (.75 + .25 * cos(u.x * 14.))); a = e; c *= (.45 + .75 * abs(s.x)) * (.7 + .8 * s.y) * mix(1., .6, ss(.10, .0, abs(u.y)));'}
+          a *= uC.a * fd * uF; gl_FragColor = vec4f(c * a, a * (1. - uK.w));` })
+      : new THREE.ShaderMaterial({ ...premul, depthTest: true, uniforms: U,
       vertexShader: `attribute vec4 a, b; uniform float uT; uniform vec4 uUp; uniform vec3 uAt, uBox, uV; uniform vec4 uK; varying vec2 u; varying vec4 s; varying float fd;
         void main(){ u = position.xy; s = b; vec3 p = a.xyz * uBox + uV * uT * (.75 + .5 * a.w); p.xz += uK.x * vec2(sin(uT * (.6 + b.x) + b.y * 6.28), cos(uT * (.5 + b.y) + b.x * 6.28)); vec3 lo = uAt - vec3(uBox.x * .5, .0, uBox.z * .5); p = mod(p - lo, uBox); fd = smoothstep(0., .8, p.y) * smoothstep(uBox.y, uBox.y - 1.6, p.y) * smoothstep(0., 3., min(min(p.x, uBox.x - p.x), min(p.z, uBox.z - p.z))); p += lo;
           vec3 R = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]), U = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]); vec3 w;

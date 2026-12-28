@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageStat
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from tools.forge import glb as G
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/models')
-ONE = {'mill_sackman': 'L'}                                                # who was made with one arm: the side where nothing hangs
+ONE = {'v_silk_knight': 'L', 'mill_sackman': 'L'}                                                # who was made with one arm: the side where nothing hangs
 KIND = {5121: 'u1', 5123: '<u2', 5126: '<f4'}
 def bones(j, b, o, who=''):
     """What is wrong with how the skin hangs on the bones."""

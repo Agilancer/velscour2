@@ -35,6 +35,9 @@ class Calm extends T.NodeMaterialObserver {
 }
 { const was = T.NodeMaterial.prototype.setupObserver; T.NodeMaterial.prototype.setupObserver = function (b) { return b.object.isCalm ? new Calm(b) : was.call(this, b); }; }      // on the prototype, for the moon draws with a material of three's own
 
+/** three keeps the bundles of a picture back until everything else is drawn, and then the props stand before the sparks, the beams and the marks on the ground. Ours come first, as all that is solid does; after them the card has forgotten what was set, and three must know it. */
+const first = (R) => { if (R.bundlesFirst) return; R.bundlesFirst = true; const was = R._renderBundles; R._renderBundles = function (...q) { was.apply(this, q); const c = this.backend.get(this._currentRenderContext); if (!c.renderBundles.length) return; c.currentPass.executeBundles(c.renderBundles); c.renderBundles = []; c.currentSets = { attributes: {}, bindingGroups: [], pipeline: null, index: null }; }; };
+
 const PIPES = new WeakMap(), B = globalThis.GPUBufferUsage; let said = false;
 export class Cull {
   /** n: copies there may be in this land; m: herds. Resolves to nothing (and says why, once) where the card cannot do it. */
@@ -43,7 +46,7 @@ export class Cull {
     if (why && !said) { said = true; console.info('WebGPU: props are chosen by the processor: ' + why); } return why || !n ? null : new Cull(stage, group, n, m);
   }
   constructor(stage, group, n, m) {
-    this.stage = stage; this.group = group; this.most = n; this.d = stage.R.backend.device; this.herds = []; this.bunches = []; this.n = 0; this.turn = 0; this.A = new Float32Array(n * COPY); this.I = new Float32Array(32); this.T = new Float32Array(COPY); this.args = new Uint32Array(m * 10);
+    first(stage.R); this.stage = stage; this.group = group; this.most = n; this.d = stage.R.backend.device; this.herds = []; this.bunches = []; this.n = 0; this.turn = 0; this.A = new Float32Array(n * COPY); this.I = new Float32Array(32); this.T = new Float32Array(COPY); this.args = new Uint32Array(m * 10);
     const d = this.d, buf = (label, size, usage) => d.createBuffer({ label, size, usage: usage | B.COPY_DST | B.COPY_SRC }); this.bAll = buf('herds', n * COPY * 4, B.STORAGE); this.bOut = buf('herds seen', n * OUT * 4, B.STORAGE | B.VERTEX); this.bLots = buf('herds lots', m * 16, B.STORAGE); this.bArgs = buf('herds draws', m * 40, B.STORAGE | B.INDIRECT); this.bEye = buf('herds eye', 128, B.UNIFORM);
     let pipe = PIPES.get(d); if (!pipe) PIPES.set(d, pipe = d.createComputePipeline({ label: 'cull', layout: 'auto', compute: { module: d.createShaderModule({ code: CODE }), entryPoint: 'main' } })); this.pipe = pipe;
     this.bind = d.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [this.bEye, this.bAll, this.bLots, this.bOut, this.bArgs].map((buffer, binding) => ({ binding, resource: { buffer } })) });

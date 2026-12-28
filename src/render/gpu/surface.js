@@ -171,7 +171,7 @@ class Own extends T.Node { constructor() { super('vec3'); } setup(builder) { ret
 class Grid extends T.LightingNode {
   constructor(tiers, wrap, vWN) { super(); this.tiers = tiers; this.wrap = wrap; this.vWN = vWN; }
   setup(builder) {
-    const R = builder.context.reflectedLight, tG = node(WORLD.tGrid), tL = node(WORLD.tLights), uGrid = node(WORLD.uGrid), gc = positionWorld.xz.sub(uGrid.xy).div(uGrid.w).toVar(), wn = this.vWN.normalize().toVar();
+    const R = builder.context.reflectedLight, tG = node(WORLD.tGrid), tL = node(WORLD.tLights), uGrid = world(WORLD.uGrid), gc = positionWorld.xz.sub(uGrid.xy).div(uGrid.w).toVar(), wn = this.vWN.normalize().toVar();
     If(gc.x.greaterThanEqual(0).and(gc.y.greaterThanEqual(0)).and(gc.x.lessThan(uGrid.z)).and(gc.y.lessThan(uGrid.z)), () => {
       const d0 = vec3(R.directDiffuse).toVar(), s0 = vec3(R.directSpecular).toVar(), Es = float(0).toVar();
       Loop(this.tiers, ({ i: k }) => {

@@ -14,6 +14,7 @@
 //   }
 // What a deed is made with: round, lane, ring, wedge (told on the floor, and auto-play knows of it), hit, hitLane, hitRing, act (a deed in words, lands/quick.js), clip, walk, jump, prop, lamp, light, close and open (the floor goes and comes),
 // press (something a finger can touch), haven (where it is safe). Everything it has put there is taken away again when the stage or the lair ends.
+import { Vector3 } from 'three';
 import { T, M } from '../../render/fx.js';
 import { STRIKES } from '../../game/strikes.js';
 import { SPLAT } from '../../render/gore.js';
@@ -21,8 +22,9 @@ import { night } from '../../data/scale.js';
 import { PLACES, HOME, fallen } from '../../data/places.js';
 import { all } from '../../quest/ledger.js';
 import { makeItem } from '../../data/items.js';
+import { WORLD } from '../../render/surface.js';
 export const TAU = Math.PI * 2, hyp = Math.hypot, rnd = (a, b) => a + Math.random() * (b - a), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k], ease = (t) => t * t * (3 - 2 * t), pick = (l) => l[(Math.random() * l.length) | 0], turnOf = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-const DARK = [.010, .009, .010], SP = {};
+const DARK = [.010, .009, .010], SP = {}, SEEN = new Vector3();
 
 /** Something that goes on for a while, told in one go: a generator, and what it waits for. */
 class Tale {
@@ -33,21 +35,26 @@ class Tale {
 
 export class Lair {
   static NEEDS = null; static BLOW = .6; static AT = [.70, .35]; static DEEP = 5; static UP = 3.2; static EYE = [1.12, 1.12, 1.12]; static SEAT = [0, 3]; static EDGE = [2.6, .5, .2]; static SONG = [[], [], []]; static SAYS = {};
+  static BLOOD = .45; static LATE = 45; static LASTS = 135; static HOLD = 2; static ENDS = 1.02; static HEAD = 'head';
   constructor(G) {
     Object.assign(this, { G, A: G.A, L: G.A.lair, C: this.constructor, f: null, k: 0, mode: 'way', t: 0, t0: 0, deed: null, tales: [], rest: 1, n: 0, eye: 1, mine: new Set(), told: [], gone: [], presses: [], haven: null, log: {}, said: {}, falls: 0, spoken: [], sky: null, wants: [1, 1], legs: { t: 0 } });
+    this.plain = this.hush9 === Lair.prototype.hush9;          // the last battle (throne_above) has its own quiet, its own clock and its own eye
     G.lair = this; G.wild = this; const s = G.hero.save, P = G.place; this.night(s, P); this.back = this.wayBack(s, P); G.vigil.doors = () => { G.chosen = { id: this.back }; }; const tap = G.vigil.tap; G.vigil.tap = (x, y) => this.tap(x, y) || tap.call(G.vigil, x, y); G.bossDies = (u) => this.fell(u);
     const no = G.laws.refuses; G.laws.refuses = (u) => { if (u === this.f && this.k < this.C.AT.length) { u.hp = Math.max(1, u.hpMax * this.C.AT[this.k] - 1); return true; } return no.call(G.laws, u); };                    // nobody skips a stage, however hard he hits
-    if (this.C.NEEDS) G.wardrobe.fetch(this.C.NEEDS).catch((e) => console.warn('a lair waits for a model:', e.message));
+    if (this.plain) this.manners(); if (this.C.NEEDS) G.wardrobe.fetch(this.C.NEEDS).catch((e) => console.warn('a lair waits for a model:', e.message));
     this.begin?.();
   }
-  /** As strong as its land; if the hero is further, as strong as he is. Never a second Night of it: what it has to say it says every time. */
-  night(s, P) { const G = this.G; if (G.trial) return; G.night = night(Math.max(P.level, s.lvl || 1), 1); G.lvl = G.night.lvl; }
+  /** As strong as its land; if the hero is further, half of the way after him: whoever comes back stronger is quicker. Never a second Night of it: what it has to say it says every time. */
+  night(s, P) { const G = this.G; if (G.trial) return; const up = Math.max(0, (s.lvl || 1) - P.level); G.night = night(P.level + (this.plain ? Math.ceil(up / 2) : up), 1); G.lvl = G.night.lvl; }
   /** Where somebody sent him from; without anybody, the land it lies in. */
   wayBack(s, P) { try { const w = all(s).find((w) => w.e.do === 'lair' && w.e.lair === P.id && PLACES[w.at]); if (w) return w.at; } catch { /* the books are not here yet */ } return PLACES[P.land] ? P.land : HOME; }
 
   // ------------------------------------------------------------------------------------------- the course of it
   update(dt) {
-    const { G } = this, h = G.hero; this.t += dt; if (this.lit) this.shine(dt); this.idle?.(dt); this.sleep(dt); for (const T2 of this.tales.slice()) if (!T2.tick(dt)) this.tales.splice(this.tales.indexOf(T2), 1); this.pressing(dt); if (this.standing) this.stand(dt);
+    const { G } = this, h = G.hero, was = this.byHim; this.byHim = true; try { this.goOn(dt, G, h); } finally { this.byHim = was; } if (this.plain) this.tame9(dt);
+  }
+  goOn(dt, G, h) {
+    this.t += dt; if (this.lit) this.shine(dt); this.idle?.(dt); this.sleep(dt); for (const T2 of this.tales.slice()) if (!T2.tick(dt)) this.tales.splice(this.tales.indexOf(T2), 1); this.pressing(dt); if (this.standing) this.stand(dt);
     if (this.mode === 'way') { if (h.dead || !G.live) return; if (this.L.inside(h.x, h.z) > this.C.DEEP && !this.onRoad(h) && G.wardrobe.has(G.place.guardian)) this.enter(); return; }
     if (this.mode === 'end') { const b = this.body; if (b) { Object.assign(b.st, { x: this.f.x, y: this.f.y || 0, z: this.f.z, yaw: this.f.yaw }); b.update(dt); } return; }
     const f = this.f; if (!f || f.dead) return; f.phase = 9; f.lookAt = h;
@@ -64,7 +71,7 @@ export class Lair {
   play(name, rest = 1.2) { const f = this.f; if (!this[name]) { console.error(`the lair knows no deed '${name}'`); this.rest = 1; return; } this.log[name] = (this.log[name] || 0) + 1; this.after = rest; f.act = null; f.push = null; f.vx = f.vz = 0; if (this.C.SAYS[name]) this.say(this.C.SAYS[name]); this.deed = new Tale(this[name](f, this.G.hero)); }
   /** One goes in, it shuts, and he is there. */
   enter() {
-    const { G, C } = this; this.mode = 'up'; this.shut(true); G.bossUp(); const f = this.f = G.boss; if (!f) { this.mode = 'way'; return; } if (this.sleeper) { G.wardrobe.give(this.sleeper); this.sleeper = null; } const p = this.L.place(...C.SEAT); f.x = p.x; f.z = p.z; f.yaw = f.want = C.YAW ?? Math.PI / 4; f.phase = 9; this.wait = Math.max(C.UP, f.born || 0); f.born = this.wait; if (C.SAYS.up) G.after(C.SAID ?? 1.1, () => this.say(C.SAYS.up)); this.up?.(f);
+    const { G, C } = this; this.mode = 'up'; if (this.plain) { const c = G.hud?.root?.querySelector?.('.call'); if (c) c.innerHTML = ''; } this.shut(true); G.bossUp(); const f = this.f = G.boss; if (!f) { this.mode = 'way'; return; } if (this.sleeper) { G.wardrobe.give(this.sleeper); this.sleeper = null; } const p = this.L.place(...C.SEAT); f.x = p.x; f.z = p.z; f.yaw = f.want = C.YAW ?? Math.PI / 4; f.phase = 9; this.wait = Math.max(C.UP, f.born || 0); f.born = this.wait; if (C.SAYS.up) G.after(C.SAID ?? 1.1, () => this.say(C.SAYS.up)); this.up?.(f);
   }
   /** The way in goes, and comes back when it is over. */
   shut(on) {
@@ -78,7 +85,7 @@ export class Lair {
   stop() { this.deed = null; this.told.length = 0; this.tales.length = 0; for (const o of [...this.mine]) if (!o.stays) this.drop(o); this.haven = null; const f = this.f; if (f) { f.y = 0; f.spin = 0; f.body.root.visible = true; } this.halt?.(); }
   /** He has fallen. */
   fell(u) {
-    const { G } = this, own = Object.getPrototypeOf(G).bossDies; this.stop(); this.mode = 'end'; this.took = G.t - this.t0; this.f = u; for (const p of this.presses.slice()) this.unpress(p); this.first = !fallen(G.hero.save)[G.place.id];
+    const { G } = this, own = Object.getPrototypeOf(G).bossDies; this.stop(); this.mode = 'end'; this.took = G.t - this.t0; this.f = u; for (const p of this.presses.slice()) this.unpress(p); this.first = !fallen(G.hero.save)[G.place.id]; if (this.plain && this.ending) { WORLD.uFade.value = 0; const c = G.hud?.root?.querySelector?.('.call'); if (c) c.innerHTML = ''; G.hud?.hushOver?.(); }
     if (!this.ending) { own.call(G, u); this.leave9(u); return; }
     // the same accounts as for any guardian, and then his own end
     const D = fallen(G.hero.save), b = this.body = u.body; D[G.place.id] = (D[G.place.id] || 0) + 1; G.vigil.emit('boss', { u, sec: G.t - (G.bossAt || 0) }); G.boss = null; G.over = true; G.quests?.fell(); G.slowmo(.3, 1); G.audio?.music('after'); G.hud?.boss(null); G.fx.m.clear(); G.dangers.length = 0; for (const f of G.foes.slice()) G.after(rnd(.2, 1), () => G.kill(f, { el: 'blood', big: true, m: {} }, rnd(-1, 1), rnd(-1, 1), 2)); b.rig.layers.length = 0; b.st.look = null; b.st.still = true; b.st.vx = b.st.vz = 0; this.f.vx = this.f.vz = 0; this.tales.push(new Tale(this.ending(u))); this.leave9(u);
@@ -86,7 +93,8 @@ export class Lair {
   /** What ends a story, too: the step of whoever sent him here, and the way in opens. */
   leave9() { const { G } = this, P = G.place; G.after(.4, () => { this.shut(false); this.light(1, 1, 2); try { for (const w of all(G.hero.save)) if (w.e.do === 'lair' && w.e.lair === P.id) G.quests?.done({ w, id: w.q.id }); } catch (e) { console.warn('the quest', e.message); } }); }
   /** At the end of an ending: blood, what he leaves, the line of the place, the way out. */
-  leave(x = this.f.x, z = this.f.z, wait = 1.4) { const { G, f } = this; G.loot.from(Object.assign(Object.create(f), { x, z })); this.gift(x, z); const s = G.hero.save; s.best = Math.max(s.best || 0, G.depth + 1 || 1); G.banner(G.place.still || 'It is quiet', '#ffd98a', 1.6); const p = this.C.OUT ? this.L.place(...this.C.OUT) : { x, z }; G.after(wait, () => G.openPortal(p.x, p.z)); G.onClear?.(); }
+  leave(x = this.f.x, z = this.f.z, wait = 1.4) { const go = () => { if (this.off9) return; this.left9 = true; WORLD.uFade.value = 1; this.leaves(x, z, wait); }; if (this.plain && this.ending) this.G.after(this.C.HOLD, go); else go(); }          // his last picture stands for two seconds more, and nothing falls into it
+  leaves(x, z, wait) { const { G, f } = this; G.loot.from(Object.assign(Object.create(f), { x, z })); this.gift(x, z); const s = G.hero.save; s.best = Math.max(s.best || 0, G.depth + 1 || 1); G.banner(G.place.still || 'It is quiet', '#ffd98a', 1.6); const p = this.C.OUT ? this.L.place(...this.C.OUT) : { x, z }; G.after(wait, () => G.openPortal(p.x, p.z)); G.onClear?.(); }
   /** The one named thing (GIFT: { slot, name, tale }): surely the first time, one time in three later. */
   gift(x = this.f.x, z = this.f.z) { const g = this.C.GIFT, { G } = this; if (!g || this.gave || (!this.first && Math.random() > .34)) return; this.gave = true; G.after(.9, () => { const it = makeItem(G.rnd, { cls: G.hero.save.cls, lvl: this.f.lvl, slot: g.slot, min: this.first ? 5 : 4 }); it.name = g.name; it.tale = g.tale; G.loot.drop(x, z, it); }); }
 
@@ -158,18 +166,57 @@ export class Lair {
   tap(px, py) { const { G } = this, st = G.stage, k = innerWidth / st.w; let b = null, m = 48; for (const p of this.presses) { if (p.cool > 0) continue; for (const y of [.2, p.y, p.y * 2]) { st.screen(p.x, y, p.z, SP); const d = hyp(SP.x * k - px, SP.y * k - py); if (!SP.off && d < m) { m = d; b = p; } } } if (!b) return false; G.sound('ui', b.x, b.z, .4); G.input.to = { x: b.x, z: b.z, t: 0 }; return true; }
   /** Where the mind that plays should go now, before it fights: a shelter first, then something to touch. It gives up after a second and a half without getting nearer. */
   fetch(h) {
-    const { G } = this, L = this.legs; if (this.mode !== 'fight' || G.t < (L.no || 0)) return null; let to = null, hold = false; const s = this.haven; if (s) { const d = hyp(h.x - s.x, h.z - s.z); if (d > (s.r || 1.5) * .7) to = s; else if (s.stay) hold = true; } if (!to && !hold) to = this.out(h); if (!to && !hold) { let b = 1e9; for (const p of this.presses) { if (p.cool > 0 || !p.want?.(h)) continue; const d = hyp(p.x - h.x, p.z - h.z); if (d < b) { b = d; to = p; } } }
-    if (hold) { const q = this.here ||= {}; q.x = h.x; q.z = h.z; return q; } if (!to) { L.to = null; return null; } const d = hyp(to.x - h.x, to.z - h.z); if (L.to !== to) { L.to = to; L.d = d; L.t = G.t; } else if (d < L.d - .25) { L.d = d; L.t = G.t; } else if (G.t - L.t > 1.6) { L.no = G.t + 2.5; L.to = null; return null; } return to;
+    const { G } = this, L = this.legs; if (this.mode !== 'fight' || G.t < (L.no || 0)) return this.plain && this.mode === 'end' && this.ending && !this.left9 ? this.aside9(h) : null; let to = null, hold = false; const s = this.haven; if (s) { const d = hyp(h.x - s.x, h.z - s.z); if (d > (s.r || 1.5) * .7) to = s; else if (s.stay) hold = true; } if (!to && !hold) to = this.out(h); if (!to && !hold) { let b = 1e9; for (const p of this.presses) { if (p.cool > 0 || !p.want?.(h)) continue; const d = hyp(p.x - h.x, p.z - h.z); if (d < b) { b = d; to = p; } } }
+    if (hold) { const q = this.stay9 ||= { still: true }; q.x = h.x; q.z = h.z; return q; } if (!to) { L.to = null; return null; } const d = hyp(to.x - h.x, to.z - h.z); if (L.to !== to) { L.to = to; L.d = d; L.t = G.t; } else if (d < L.d - .25) { L.d = d; L.t = G.t; } else if (G.t - L.t > 1.6) { L.no = G.t + 2.5; L.to = null; return null; } return to;
+  }
+
+  /** While he ends, the hero stands before him and to the side, where nobody is in the picture's way. */
+  aside9(h) { const f = this.f, s = (this.stands9 ||= (() => { const q = Math.SQRT1_2, a = f.r + 1.6, b = f.r * .6 + 1.4, d = hyp(h.x - f.x, h.z - f.z), v = (-(h.x - f.x) - (h.z - f.z)) * q; if (v < -.5 && d > f.r + 1.2 && d < f.r + 6) return { x: h.x, z: h.z }; const u = ((h.x - f.x) - (h.z - f.z)) * q < 0 ? -a : a; return this.G.nav.free(f.x + (u + b) * q, f.z + (b - u) * q, 4) || h; })()); if (hyp(h.x - s.x, h.z - s.z) > .5 && (this.walk9 = (this.walk9 || 0) + 1) < 150) return s; const q = this.stay9 ||= { still: true }; q.x = h.x; q.z = h.z; return q; }
+
+  // ------------------------------------------------------------------------------------------- so that one sees him, and what he is about to do
+  /** From the shut door until his last picture is over the interface is quiet (G.grand), his deeds count as his own, and nobody calls anything out over his first line or his last. */
+  manners() {
+    const { G } = this, P = Object.getPrototypeOf(G), hud = G.hud; Object.defineProperty(G, 'grand', { configurable: true, get: () => ['up', 'fight', 'turn'].includes(this.mode) || (this.mode === 'end' && !!this.ending && !this.left9), set() {} });
+    if (hud) hud.banner = (...a) => { if (this.mode === 'up' || (this.mode === 'end' && this.ending && !this.left9) || (this.mode === 'fight' && !this.byHim && !G.hero.dead)) return; Object.getPrototypeOf(hud).banner.apply(hud, a); };
+    if (hud) hud.above = (p, text) => { if (this.mode === 'end' && p?.F?.boss) p = this.lips9 ||= Object.create(p, { F: { value: { ...p.F, boss: false } } }); Object.getPrototypeOf(hud).above.call(hud, p, text); };          // his bar is gone by then: his last words stand over his head
+    for (const n of ['round', 'lane', 'wedge', 'mark', 'press', 'act', 'thump', 'shade']) { const g = this[n]; if (g) this[n] = (...a) => { const was = this.byHim; this.byHim = true; try { return g.apply(this, a); } finally { this.byHim = was; } }; }
+    G.warn = (o) => { const was = this.byHim; this.byHim = true; try { return P.warn.call(G, o); } finally { this.byHim = was; } };
+    // who needs longer than LASTS has it a little easier the later it gets (LATE parts in a hundred at the most). Who is quick notices nothing, and nobody is slowed down
+    G.duel = (u, H) => { const f = this.f, k = P.duel.call(G, u, H); if (u !== f || this.mode !== 'fight' || !this.C.LATE) return k; const late = (G.t - this.t0) / this.C.LASTS - (1 - f.hp / f.hpMax); return k * (1 + clamp(late * this.C.LATE * 3, 0, this.C.LATE) / 100); };
+    this.hush9(true);
+  }
+  unmanners() { const { G } = this; for (const k of ['grand', 'warn', 'duel']) delete G[k]; G.grand = false; if (G.hud) { delete G.hud.banner; delete G.hud.above; } WORLD.uFade.value = 1; this.hush9(false); this.untame(); }
+  /** The light of a blow is a rim: at most a fifth and four times a second; at most a sixth of ice; blood never so much that nobody knows who it was (static BLOOD). In his ending no light and no ice at all. */
+  tame9() {
+    const b = this.f?.body, q = b?.u; if (!q || this.tame === b) return; this.untame(); this.tame = b; const L = this, over = () => L.mode === 'end' || L.mode === 'turn', cap = (o, k, top) => { let v = o[k]; Object.defineProperty(o, k, { configurable: true, enumerable: true, get: () => Math.min(v, top()), set: (x) => { v = x; } }); }; let w = q.uFlash.value.w, at = -9;
+    cap(q.uIce, 'value', () => (over() ? 0 : .16)); cap(q.uBlood, 'value', () => this.C.BLOOD); Object.defineProperty(q.uFlash.value, 'w', { configurable: true, enumerable: true, get: () => (over() ? 0 : Math.min(.2, w)), set: (x) => { if (x > w) { if (L.G.t - at < .25) return; at = L.G.t; x = Math.min(.2, x * .35); } w = x; } });
+  }
+  untame() { const q = this.tame?.u; this.tame = null; if (!q) return; for (const [o, k] of [[q.uIce, 'value'], [q.uBlood, 'value'], [q.uFlash.value, 'w']]) { const v = o[k]; delete o[k]; o[k] = v; } }
+  /** The hero's own circles burn at less than half while he lives (and not at all in his last picture), nothing bends the picture, and what he tells lies above all of it. */
+  hush9(on) {
+    const { fx, post } = this.G.stage; if (!on) { for (const k of ['s', 'm', 'f']) { delete fx[k].update; delete fx[k].add; } delete post.wave; fx.m.mesh.renderOrder = 10; return; } if (Object.hasOwn(fx.s, 'update')) return; fx.m.mesh.renderOrder = 19.5;
+    const S = fx.s, M9 = fx.m, F = fx.f, G = this.G, k0 = () => (this.mode === 'end' ? .06 : .45), us = S.update, um = M9.update, am = M9.add, af = F.add, wave = post.wave; S.update = (dt) => { us.call(S, dt); if (!G.grand) return; const A = S.q.buf.array, w = S.q.n, k = k0(); for (let i = 0, n = S.q.g.instanceCount; i < n; i++) { A[i * w + 15] *= k; A[i * w + 19] *= k; } };
+    M9.add = (o) => { const k = am.call(M9, o); k.byHim = this.byHim; return k; }; M9.update = (dt) => { um.call(M9, dt); if (!G.grand || M9.broad.visible) return; const A = M9.q.buf.array, w = M9.q.n, q = k0(); M9.all.forEach((k, i) => { if (!k.byHim && (!k.life || k.life > .5)) A[i * w + 12] *= q; }); };
+    F.add = (o) => { const s = o.s, r = Array.isArray(s) ? Math.max(...s) : s || 1; return af.call(F, G.grand && !this.byHim && r > 2 ? { ...o, a: (o.a ?? 1) * k0() } : o); }; post.wave = (...a) => { if (!G.grand) wave.apply(post, a); };
   }
 
   // ------------------------------------------------------------------------------------------- where one looks
   /** The picture stands further off the further apart the two are, and leans towards him. EYE: how far for each stage (a phone held upright gets a tenth more). Never beyond 1.7. */
   look(st) {
     const { G, C } = this, h = G.hero, f = this.f, tall = st.C.aspect < 1; let e = C.EYE[Math.min(this.k, C.EYE.length - 1)] * (tall ? 1.10 : 1); if (this.mode === 'way') { this.eye = C.WAY ?? 1.05; const p = this.L.place(...C.SEAT), d = hyp(p.x - h.x, p.z - h.z); if (d < 30) { st.aim.x += (p.x - h.x) * .16; st.aim.z += (p.z - h.z) * .16; } return; }
-    if (!f) return; const dx = f.x - h.x, dz = f.z - h.z, d = hyp(dx, dz) || 1, k = this.mode === 'up' ? .5 : this.mode === 'end' ? .45 : C.LEAN ?? .34, most = tall ? 4.2 : 6, l = Math.min(most * e, d * k); e += clamp((d - 7) * .03, 0, .3); this.eye = Math.min(1.7, e); st.aim.x += (h.x + dx / d * l - st.aim.x) * .8; st.aim.z += (h.z + dz / d * l - st.aim.z) * .8; this.gaze?.(st);
+    if (!f) return; if (this.plain && C.FRAME !== false) { this.frame9(st, tall); this.gaze?.(st); return; } const dx = f.x - h.x, dz = f.z - h.z, d = hyp(dx, dz) || 1, k = this.mode === 'up' ? .5 : this.mode === 'end' ? .45 : C.LEAN ?? .34, most = tall ? 4.2 : 6, l = Math.min(most * e, d * k); e += clamp((d - 7) * .03, 0, .3); this.eye = Math.min(1.7, e); st.aim.x += (h.x + dx / d * l - st.aim.x) * .8; st.aim.z += (h.z + dz / d * l - st.aim.z) * .8; this.gaze?.(st);
+  }
+  /** What is seen: his head and the hero's feet both in the part of the picture that is free (upright: from y 210 to 540 of 844, and left of the buttons). The eye goes there by itself, and further off if it must (1.7 at the most);
+   * if even that is not enough the hero comes first. HEAD: which bone; TOP: metres up, if there is none. gaze(st) comes after it, for whoever wants something of his own. */
+  frame9(st, tall) {
+    const { G, C } = this, h = G.hero, f = this.f, end = this.mode === 'end', b = (end && this.body) || f.body, F = this.eye9 ||= { y: 0, t: G.t, u: null, e: 0 }, dt = clamp(G.t - F.t, 0, .2); F.t = G.t; const p = b?.rig ? b.at(C.HEAD, SEEN) : null, up = p && isFinite(p.y) ? p : null, H = { x: up && hyp(up.x - f.x, up.z - f.z) < 9 ? up.x : f.x, z: up && hyp(up.x - f.x, up.z - f.z) < 9 ? up.z : f.z, y: C.TOP ?? (up ? up.y + .4 : 2.4) }; if (!F.y) Object.assign(F, { y: H.y, x: H.x, z: H.z }); const q = 1 - Math.exp(-3 * dt); for (const k of 'xyz') F[k] += (H[k] - F[k]) * q; if (hyp(F.x - H.x, F.z - H.z) > 6) { F.x = H.x; F.z = H.z; }
+    const [T0, B0, X0, X1] = tall ? [.265, .635, .10, .80] : [.27, .66, .16, .84], tan = Math.tan(st.C.fov * Math.PI / 360), cp = Math.cos(st.pitch), sp = Math.sin(st.pitch), a = st.yaw, least = end ? C.ENDS : C.EYE[Math.min(this.k, C.EYE.length - 1)] * (tall ? 1.10 : 1), k = G.boss ? 1.12 : .86, sin = Math.sin(a), cos = Math.cos(a); let e = least, X = (h.x + F.x) / 2, Z = (h.z + F.z) / 2;
+    const see = (x, y, z) => { const d = st.dist * k * e, ex = sin * cp * d, ey = sp * d, ez = cos * cp * d, fy = .9 - ey, l = Math.hypot(ex, fy, ez), fx = -ex / l, fz = -ez / l, gy = fy / l, m = hyp(fx, fz), rx = -fz / m, rz = fx / m, ux = -rz * gy, uy = rz * fx - rx * fz, uz = rx * gy, px = x - X - ex, py = y - ey, pz = z - Z - ez, w = px * fx + py * gy + pz * fz; return [.5 + (px * rx + pz * rz) / (w * tan * st.C.aspect) / 2, .5 - (px * ux + py * uy + pz * uz) / (w * tan) / 2, w]; };
+    let A, B; for (let i = 0; i < 7; i++) { A = see(F.x, F.y, F.z); B = see(h.x, (h.y || 0), h.z); const M = see(f.x, .8, f.z), m = f.r * .8 / (M[2] * tan * st.C.aspect * 2), y0 = Math.min(A[1], B[1] - .06, end ? M[1] : 1), y1 = Math.max(A[1], B[1], end ? M[1] : 0), x0 = Math.min(A[0], B[0], M[0] - m), x1 = Math.max(A[0], B[0], M[0] + m); if (i < 5) e = clamp(e * clamp(Math.max((y1 - y0) / (B0 - T0), (x1 - x0) / (X1 - X0)), .8, 1.3), least, 1.7); const w = (A[2] + B[2]) / 2 * tan * 2; let dy = (y0 + y1) / 2 - (T0 + B0) / 2, dx = (x0 + x1) / 2 - (X0 + X1) / 2; const over = y1 - y0 > B0 - T0, wide = x1 - x0 > X1 - X0; if (over) dy = clamp(dy, B[1] - B0 - .03, B[1] - T0); if (wide) dx = clamp(dx, B[0] - X1, B[0] - X0); const v = -dy * w / Math.max(.3, sp), r = dx * w * st.C.aspect; X += r * cos - v * sin; Z += -r * sin - v * cos; }
+    if (!F.u) F.u = { x: X - h.x, z: Z - h.z }; const g = 1 - Math.exp(-(end ? 2 : 3.4) * dt); F.u.x += (X - h.x - F.u.x) * g; F.u.z += (Z - h.z - F.u.z) * g; F.e += (e - F.e) * (F.e ? g : 1); this.eye = Math.min(1.7, F.e); st.aim.x = h.x + F.u.x; st.aim.z = h.z + F.u.z;
   }
   clear() {
-    const { G } = this; this.stop(); for (const o of [...this.mine]) this.drop(o); for (const p of this.presses.slice()) this.unpress(p); if (this.sleeper) { G.wardrobe.give(this.sleeper); this.sleeper = null; } if (this.sky) { G.stage.moon.intensity = this.sky[0]; G.stage.hemi.intensity = this.sky[1]; } delete G.vigil.doors; delete G.vigil.tap; delete G.bossDies; if (this.aside) G.stage.aside(null); if (G.wild === this) G.wild = null; if (G.lair === this) G.lair = null; this.bye?.();
+    const { G } = this; this.off9 = true; if (this.plain) this.unmanners(); this.stop(); for (const o of [...this.mine]) this.drop(o); for (const p of this.presses.slice()) this.unpress(p); if (this.sleeper) { G.wardrobe.give(this.sleeper); this.sleeper = null; } if (this.sky) { G.stage.moon.intensity = this.sky[0]; G.stage.hemi.intensity = this.sky[1]; } delete G.vigil.doors; delete G.vigil.tap; delete G.bossDies; if (this.aside) G.stage.aside(null); if (G.wild === this) G.wild = null; if (G.lair === this) G.lair = null; this.bye?.();
   }
 }
 export { T, M };

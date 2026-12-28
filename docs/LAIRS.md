@@ -17,7 +17,7 @@ A row makes the place exist, and a quest that sends somebody to it can be taken 
 
 `way` (one walks in, 10 to 20 m; nobody hurts anybody) · `up` (it shuts; he gets up; one line; four seconds at the most) · `fight` · `turn` (at 70 parts in a hundred: one breath, the place changes, he cannot be hurt and nothing of his hurts) · `fight` · `turn` (at 35) · `fight` · `end` (his own picture, then blood, what he leaves, the way back).
 
-Nobody skips a stage, however hard he hits. Whoever falls gets up in the place; the enemy gets a little of his life back. The level is that of the land, or the hero's if he is further.
+Nobody skips a stage, however hard he hits. Whoever falls gets up in the place; the enemy gets a little of his life back. The level is that of the land, and for whoever is further along half of what he is above it: he comes back stronger and is quicker.
 
 ## The ground: words of `ground({...})`
 
@@ -54,6 +54,19 @@ Everything in the picture's own directions: u to the right, v away from the eye,
 | `EDGE` | the colour of what is told on the floor | red |
 | `GIFT` | `{ slot, name, tale }`: the one named thing. Surely the first time, one time in three afterwards | |
 | `OUT` | where the way back opens | where he fell |
+
+And what all of them share since the second round (`play.js`), each with a word of its own if a lair wants it otherwise:
+
+| `static` | what | left out |
+|---|---|---|
+| `HEAD`, `TOP` | which bone the picture holds on to; or how many metres up, if there is none. His head and the hero's feet both stay in the free part of the picture (upright: y .265 to .635 of the height), and at the end he himself does | `'head'` |
+| `ENDS` | how far off the picture stands at the end. The hole one sees through walls by is shut then | 1.02 |
+| `FRAME` | `false`: the old picture, half way between the two. `gaze(st)` comes after the framing in both, so a shift in it is added to what is right already | on |
+| `HOLD` | how many seconds the last picture stands before `leave` lets the gift, what falls and the way back come. Nothing falls before that | 2 |
+| `BLOOD` | how red he may get at most. The light of a blow is .2 at most and four times a second, ice .16, and both are nought at the end | .45 |
+| `LATE`, `LASTS` | whoever is behind the clock of `LASTS` seconds does up to `LATE` parts in a hundred more, the more the later he is. Whoever is quick notices nothing, and nobody is slowed down | 45, 135 |
+
+The hero's own circles are at .45 while the lord lives and bend no air; at the end they are all but gone. The name of the place is off the picture before the lord says his first line. In a shelter (`this.haven = { x, z, r, stay: true }`) the hero who plays himself stands still and strikes from there with whatever reaches: `holds` in `hero.js`. While the end goes on he stands before the lord and to one side. A lair that has its own `hush9` (the throne above) keeps its own ways in all of this.
 
 Methods a lair may have: `begin`, `idle(dt)`, `fight`, `up(f)`, `halt` (what he was in the middle of is off: put down what he carries), `rose`, `bar(m)` and `unbar` (what shuts the way), `gaze(st)`, `bye`; `*turn1(f, h)`, `*turn2(f, h)`; `*ending(f)`, which calls `this.leave(x, z)` when the blood has been seen. Without `ending` he bursts like any guardian.
 

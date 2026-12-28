@@ -281,7 +281,14 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
-**Heroes, blows out of recordings (27 December, begun).** The owner refused the last round: heroes crouched, blows were typed and not recorded, hands sat on the pommel. The way it is done now is [`briefs/motion_method.md`](briefs/motion_method.md); the **Dragon Knight is the proof**: stand, walk, run, five blows and her deeds cut from recordings, four of them put on her own body with Rokoko in Blender; her typed skills straightened. All her body tests pass but two (section 11). No critic has seen her yet. The other nineteen are still to do by the same way. New in the rig: hips keep less than half of the depth of a recorded blow (`depth`, `deep` on a deed say otherwise), `moves.lunge` limits how far the boots stand apart. New tests: `upright.mjs` (nobody crouches), `sense.mjs` (deeds that make no sense), `hilts.mjs` (where the hand is).
+**Heroes, blows out of recordings (27 December, all twenty).** The owner refused the last round: heroes crouched, blows were typed and not recorded, hands sat on the pommel, and they had been looked at from two sides only. What each of the twenty holds, how he stands, goes and strikes, and where that was read: [`briefs/weapons_in_hand.md`](briefs/weapons_in_hand.md). How it is made: [`briefs/motion_method.md`](briefs/motion_method.md) (recordings, 47 of them put on our own bodies with Rokoko in the owner's Blender: `gait.bin`, `strike.bin`). Where it stands in the code:
+- `src/anim/bearing.js`: one line a hero for stand, walk and run, merged last; `STRAIGHT` (how many degrees a recorded back is set upright), `TRACK` and `STAND` (how wide he goes and stands).
+- `act(..., { aim: [[t, { hR: [out, up, forward] }]] })` in `own/kit.js`: a direction against the floor, however the recorded back is bent. The commonest fault of all was a weapon that pointed behind him at the hit.
+- `depth` (what is left of the depth of a recorded blow, .45), `deep: true` (meant to be low), `moves.lunge`, `moves.up`.
+- `HILT` in `src/data/hands.js`: where the fist sits; both hands of whoever carries two.
+- Tests: `upright.mjs` (stand, walk, run), `folded.mjs` (who squats, folds or strikes behind himself in a deed; nine seconds for all), `stance.mjs`, `sense.mjs`; pictures: `bench.mjs rows=eight` (nine sides), `hilts.mjs`, `nine.py` (the critics' sheets, Before over After); recordings by what they do: `tools/motion/strikes.mjs`.
+- The Ninja is a new model and new motion throughout: [`briefs/ninja_state.md`](briefs/ninja_state.md).
+- Critics: [`briefs/critics_nine_views.md`](briefs/critics_nine_views.md); verdicts in `critics/round23`.
 
 **Title.** The skull wears a broken halo. Each of the Barbarian's arms has a separate break and tendons stretched between bone and bracer. The chancel beyond the blood is a pair of original Imagegen backgrounds in `assets/ui/title/`. One is loaded at a time, with moving haze and reflected candlelight. The sculpture still renders if the background is unavailable. The title draws at most 30 frames per second on the lighter setting and 60 on high, with a 700,000 or 2,500,000 pixel budget. The pool ripples between mirror updates.
 
@@ -411,7 +418,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
-- Dragon Knight: a boot slides .157 m/s at the fourth second of standing (`feet.mjs`, limit .10); into her fifth blow a boot goes 42 cm (`seams.mjs`, limit 25); drinking hides her face behind the shield.
+- Dragon Knight: into her fifth blow a boot goes 42 cm (`seams.mjs`, limit 25); drinking hides her face behind the shield.
 - After the hips and the grips were changed for everybody, `door.mjs` finds the Barbarian (5), the Slime Lord (3) and the Death Knight (2) with a weapon through what the other hand holds; cured when their turn comes. Paladin: 4 of 109 ways of being dressed hang wrong (`stowed.mjs`), not from the grips.
 - **Quests and lairs:** the Boot Tree's speech box sits on its crown on an upright phone. The Sultan of the Grateful costs 30 % more draws than the guide allows; the Mire Mother, the Bride and Kragmaul have more than 21,000 triangles. The pony of `d_pony` has no model of its own. No part has been played on a real phone or heard by an ear. `area.mjs`: the Altar Beneath rolls a way of only 57 m from seed 29 (older than the quests, left as it is).
 - **A trap with lairs:** the shared engine (`src/lands/lairs/play.js`) and a lord's own script are one object. A name used in both replaces the other without a word (`frame` stopped the Bride's fight, and `loose` the whole game in the Altar Beneath, where a rig and a land shared it); shared names end in 9.

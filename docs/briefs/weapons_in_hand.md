@@ -94,5 +94,7 @@ What is larger than life is so on purpose (15%, [gear](../style/gear.md)): from 
 - **R14** 80.lv, gamesartist.co.uk, breakdowns of game weapons.
 - **Seen, not read**: *Diablo 4*, Barbarian play (youtube.com/watch?v=O8w1zrz7Sxo); *Ninja Gaiden 4*, moves of Ryu Hayabusa (`ninja_state.md`).
 
+Looked at on 27 December: the eighteen weapons the heroes begin with, whole and from near by. Lengths, points of balance, guards and grips are as they are in life, outlines can be told apart as black shapes; none needs a new model.
+
 ## Not found, and so not claimed
 How one walks with a kite shield and a mace; a lance used on foot; two axes at once; a club of man's height; how a lute player would fight; exact sizes of single museum pieces. For these the pictures decided. Blizzard has published no numbers for its animations.

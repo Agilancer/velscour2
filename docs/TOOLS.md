@@ -1037,7 +1037,7 @@ A whole night in a castle, from the bell to the dawn, on auto-play and without a
 
 ```text
 Does anybody patter? How long a round of two steps takes each hero and how long one step is, at his own walk, at 2.2 m/s, as he begins to run and at 5 m/s. A man takes .9 s when he is quick and a whole second when he is heavy, and nobody is quicker on his feet walking than running.
-  node tools/tests/pace.mjs [heroes]        the cure: STEPS in src/anim/bearing.js, then tools/tests/upright.mjs (a step too long for the leg bends the knees)
+  node tools/tests/pace.mjs [heroes]        the cure: GOES in src/anim/bearing.js, or walk and step in his own file, then tools/tests/upright.mjs (a step too long for the leg bends the knees)
 ```
 
 ### `tools/tests/paint.py`

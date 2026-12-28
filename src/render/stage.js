@@ -40,7 +40,7 @@ export class Stage {
     if (this.phone && this.Q === QUALITY.high) this.Q = { ...this.Q, tex: 512, msaa: 2, shadow: 1536, gore: 1024 };
     const Q = this.Q, R = this.R = GPU.on && GPU.R.domElement === canvas ? GPU.R : new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); this.gpu = !!R.isWebGPURenderer; R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false;
     surface.gridTex = Q.grid; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(27, 1, 3, 90); this.yaw = Math.PI / 4; this.pitch = .90; this.zoom = 1; this.at = new THREE.Vector3(); this.shake = 0; this.kick = new THREE.Vector3(); this.t = 0; this.hurt = 0; this.slow = 1; this.aim = new THREE.Vector3(); this.punch = 0;
-    this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); this.post = new Post(R, Q);
+    this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); if (GPU.has('cast')) this.cast = new GPU.Cast(this); this.post = new Post(R, Q);
     const moon = this.moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(Q.shadow, Q.shadow); const c = moon.shadow.camera; c.near = 1; c.far = 60; c.left = c.bottom = -17; c.right = c.top = 17; moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 2.4; moon.shadow.getFrustum().flat = true; this.rise = 0; this.was = new THREE.Vector3(1e9, 0, 0); this.S.add(moon, moon.target); this.moonDir = new THREE.Vector3(-.45, .8, -.28).normalize();
     this.hemi = new THREE.HemisphereLight('#37456a', '#1a1210', .55); this.S.add(this.hemi); this.S.matrixWorldAutoUpdate = true;
     addEventListener('resize', this.fit = () => {
@@ -122,6 +122,6 @@ export class Stage {
   }
   render(dt) {
     if (this.lost) return;
-    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); this.lights.cluster?.run(); this.post.render(this.S, this.C, this.lights, dt);
+    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; this.cast.run(dt); }      /* the lamps' shadows want everybody where they are now; three need not do it again */ this.lights.cluster?.run(); this.post.render(this.S, this.C, this.lights, dt); this.S.matrixWorldAutoUpdate = true;
   }
 }

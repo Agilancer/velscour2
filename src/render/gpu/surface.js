@@ -27,9 +27,10 @@ import { LIB, upOf, node, tex } from './lib.js';
 import { WORLD } from '../surface.js';
 import { UP } from '../lift.js';
 import { LAMPS, ROW } from './cluster.js';
+import { CAST } from './cast.js';
 import { GPU } from '../gpu.js';
 
-const { normalView, transpose, cameraPosition, reference, referenceBuffer, nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute } = tsl;
+const { select, normalView, transpose, cameraPosition, reference, referenceBuffer, nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute } = tsl;
 
 const n1 = wgslFn('fn n1(t: texture_2d<f32>, s: sampler, p: vec2f) -> f32 { return textureSample(t, s, p).r; }');
 const gore = wgslFn('fn gore(t: texture_2d<f32>, s: sampler, p: vec2f) -> vec4f { return textureSample(t, s, vec2f(p.x, 1. - p.y)); }');      // the blood map is a rendered picture
@@ -168,12 +169,19 @@ class Grid extends T.LightingNode {
   constructor(tiers, wrap, vWN) { super(); this.tiers = tiers; this.wrap = wrap; this.vWN = vWN; }
   setup(builder) {
     const R = builder.context.reflectedLight, tG = node(WORLD.tGrid), tL = node(WORLD.tLights), uGrid = node(WORLD.uGrid), gc = positionWorld.xz.sub(uGrid.xy).div(uGrid.w).toVar(), wn = this.vWN.normalize().toVar();
+    if (CAST.on) this.dim = float(1).toVar('lampDim');                                                    // what a lamp fills a corner with by way of the walls is missing in its shadow too: the light from all sides is weaker there
     If(gc.x.greaterThanEqual(0).and(gc.y.greaterThanEqual(0)).and(gc.x.lessThan(uGrid.z)).and(gc.y.lessThan(uGrid.z)), () => {
       const d0 = vec3(R.directDiffuse).toVar(), s0 = vec3(R.directSpecular).toVar(), Es = float(0).toVar();
+      const shadow = (col, own, w) => {                                                                   // the few whose light is stopped by what stands in it (cast.js). Of a wall seen from within its back the other side counts
+        const cut = (slot, k) => { const c = CAST.cut({ t: CAST.map, s: CAST.comp, E: CAST.at.element(slot), o: slot.mul(5), k, w: positionWorld, n: wn.mul(select(frontFacing, float(1), float(-1))) }).toVar(); col.mulAssign(c); this.dim.mulAssign(c.oneMinus().mul(w).mul(CAST.deep).oneMinus()); };
+        if (LAMPS.on) { const c = LAMPS.lamps.element(own.add(2)).toVar(); If(c.x.greaterThan(.5), () => cut(int(c.x).sub(1), c.y)); }
+        else Loop(CAST.n, ({ i: k }) => { const c = CAST.who.element(k).toVar(); If(int(c.x).equal(own), () => { cut(k, c.y); Break(); }); });
+      };
       const one = (a, b, own) => {
         const d = a.xyz.sub(positionWorld).toVar(), r2 = d.dot(d).toVar(), q = r2.mul(a.w).mul(a.w).toVar();
         If(q.lessThan(1), () => {                                                                         // a.w = 1 / radius
           const w = q.oneMinus(), col = b.rgb.mul(w.mul(w).div(r2.mul(b.w).add(1))).toVar(), L = d.div(r2.max(1e-4).sqrt()).toVar(), nl = L.dot(wn).toVar();
+          if (CAST.on) shadow(col, own, w);
           Es.addAssign(max(col.r, max(col.g, col.b)).mul(nl.max(0)));
           if (this.wrap) R.indirectDiffuse.addAssign(col.mul(diffuseColor.rgb).mul(float(.5).sub(nl.abs()).max(0)).mul(.22));
           builder.lightsNode.setupDirectLight(builder, this, { lightDirection: cameraViewMatrix.mul(vec4(L, 0)).xyz.normalize(), lightColor: col });
@@ -194,7 +202,7 @@ class Grid extends T.LightingNode {
 /** three's physical model, and after it what surface.js does after it. */
 class Model extends T.PhysicalLightingModel {
   constructor(k) { super(); this.k = k; }
-  finish(builder) { super.finish(builder); const { k } = this, C = builder.context, R = C.reflectedLight; C.outgoingLight.assign(k.fin({ dd0: R.directDiffuse, id0: R.indirectDiffuse, ds0: R.directSpecular, sky0: R.indirectSpecular, emissive0: materialEmissive, diffuse: diffuseColor.rgb, vAo: k.ao, nf: normalView, ...k.args })); }
+  finish(builder) { super.finish(builder); const { k } = this, C = builder.context, R = C.reflectedLight; C.outgoingLight.assign(k.fin({ dd0: R.directDiffuse, id0: k.grid?.dim ? R.indirectDiffuse.mul(k.grid.dim) : R.indirectDiffuse, ds0: R.directSpecular, sky0: k.grid?.dim ? R.indirectSpecular.mul(k.grid.dim) : R.indirectSpecular, emissive0: materialEmissive, diffuse: diffuseColor.rgb, vAo: k.ao, nf: normalView, ...k.args })); }
 }
 
 const KINDS = new Map(), OWED = new Set(), HOOKS = ['map', 'rough', 'metal', 'normal', 'aoFrag', 'emissive', 'out', 'vert', 'vertHead', 'head', 'patch'];

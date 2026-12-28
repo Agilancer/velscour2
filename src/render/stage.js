@@ -50,7 +50,7 @@ export class Stage {
   }
   async load(base = '') {
     const [fx, splat] = await Promise.all([texture(base + 'assets/tex/fx.webp', { repeat: false }), texture(base + 'assets/tex/splat.webp', { repeat: false })]); Particles.amount = this.Q.amount; const add = (o) => { this.S.add(o.mesh); return o; };
-    this.gore = new Gore(this.R, splat, this.Q.gore);  this.fx = { p: add(new Particles(fx, this.Q.parts)), m: add(new Marks()), b: add(new Beams()), t: add(new Trails()), f: new Forms(this.S), a: add(new Arcs()), s: add(new Sigils(fx)), r: add(new Strands()), T, M, B }; if (GPU.has('swarm')) { this.fx.p.swarm = new GPU.Swarm(this.R, this.Q.name, this.gore.flow); this.S.add(this.fx.p.swarm.mesh); } this.fx.p.onLand = (x, z, vx, vz, s) => { const v = Math.hypot(vx, vz), a = Math.atan2(vx, vz); this.gore.splat(x, z, s * 3.4, s * (3.4 + v * 1.1), -a, SPLAT.drop + (Math.random() * 4 | 0), .55 + Math.random() * .35); }; return this;
+    this.gore = new Gore(this.R, splat, this.Q.gore);  this.fx = { p: add(new Particles(fx, this.Q.parts)), m: add(new Marks()), b: add(new Beams()), t: add(new Trails()), f: new Forms(this.S), a: add(new Arcs()), s: add(new Sigils(fx)), r: add(new Strands()), T, M, B }; if (GPU.has('swarm')) { this.fx.p.swarm = new GPU.Swarm(this.R, this.Q.name, this.gore.flow, this.post.main.depthTexture); this.S.add(this.fx.p.swarm.mesh); } this.fx.p.onLand = (x, z, vx, vz, s) => { const v = Math.hypot(vx, vz), a = Math.atan2(vx, vz); this.gore.splat(x, z, s * 3.4, s * (3.4 + v * 1.1), -a, SPLAT.drop + (Math.random() * 4 | 0), .55 + Math.random() * .35); }; return this;
   }
   size(w = innerWidth, h = innerHeight) {
     if (!(w > 0 && h > 0) || this.lost) return;
@@ -122,6 +122,6 @@ export class Stage {
   }
   render(dt) {
     if (this.lost) return;
-    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt);
+    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt); this.fx.p.swarm?.saw(this.C);
   }
 }

@@ -40,6 +40,13 @@ export class Gore {
   clearAll() { this.held.fill(1e6); this.spills = this.count = 0; }
   /** The floor of another land (build.js): where blood can run, it runs along its joints. */
   floor(maps, scale) { if (this.flow) { this.flow.wear(maps, scale); this.held.fill(1e6); } }
+  /** Where it runs, everybody who walks through it carries it on: a foot comes down every stride. units: whoever walks; bodies: the dead, who leave a broad smear when they are thrown or dragged. */
+  tread(units, bodies) {
+    if (!this.flow || !(this.flow.awake > 0)) return; const W = this.walks ||= new WeakMap(); this.soles ||= 0;
+    const go = (u, x, z, dead) => { let w = W.get(u); if (!w) { W.set(u, { x, z, way: 0, id: (this.soles += 2) % 512, left: 0 }); return; } const dx = x - w.x, dz = z - w.z, d = Math.hypot(dx, dz); w.x = x; w.z = z; if (d > 2.5) { w.way = 0; return; } w.way += d; const k = Math.min(1.8, Math.max(.7, (u.r || .4) / .42));
+      if (dead) { if (w.way > .10) { w.way = 0; this.flow.foot(x, z, Math.atan2(dx, dz), w.id, .30 * k, .24 * k, .22); } return; } if (w.way < .62 * k) return; w.way = 0; w.left ^= 1; const s = dx / d, c = dz / d, o = (w.left ? 1 : -1) * .10 * k; this.flow.foot(x + c * o, z - s * o, Math.atan2(s, c), w.id + w.left, .19 * k, .082 * k); };
+    for (const u of units) if (u && !u.dead && !(u.y > .3)) go(u, u.x, u.z, false); for (const c of bodies) if (c.t < 4) go(c, c.x, c.z, true);
+  }
   /** Where it runs (gpu/flow.js) `rt` holds only what is spilt in this step, and the map everybody reads is the liquid's. */
   run(dt, cx, cz) {
     const { R, held, flow } = this, tx = Math.round(cx / TILE), tz = Math.round(cz / TILE), n = this.count;

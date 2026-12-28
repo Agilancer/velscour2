@@ -162,7 +162,7 @@ export class Town {
   }
   update(dt, real) {
     const G = this.G, h = G.hero, st = G.stage; this.t += dt; this.made = 0; if (this.goTo) this.toShop(h); if (this.shy) { for (const [k, s] of this.shy) k.s = s; this.shy = null; h.body.root.visible = true; } this.f = (this.f || 0) + 1; const far = Math.min(24, st.dist * st.zoom * .66 + 4); let n = 0; for (const p of this.all) p.d = hyp(p.x - h.x, p.z - h.z); this.order = this.f % 20 && this.order ? this.order : this.all.slice().sort((a, b) => a.d - b.d);
-    for (const p of this.order) { if (!p.body) continue; const vis = p.d < far && (st.screen(p.x, 1 + (p.y || 0), p.z, SP), !SP.off); if (p.body.root.visible !== vis) p.body.root.visible = vis; p.seen = vis; const each = vis ? (n++ < 13 ? 1 : n < 20 ? 2 : 3) : 5; p.due = (p.due || 0) + dt; if ((this.f + p.n) % each) continue; if (n < 16 === !p.body.o.mesh.castShadow) p.body.o.mesh.castShadow = n < 16; this.one(p, Math.min(.12, p.due)); p.due = 0; }
+    for (const p of this.order) { if (!p.body) continue; const vis = p.d < far && !p.away && (st.screen(p.x, 1 + (p.y || 0), p.z, SP), !SP.off); if (p.body.root.visible !== vis) p.body.root.visible = vis; p.seen = vis; const each = vis ? (n++ < 13 ? 1 : n < 20 ? 2 : 3) : 5; p.due = (p.due || 0) + dt; if ((this.f + p.n) % each) continue; if (n < 16 === !p.body.o.mesh.castShadow) p.body.o.mesh.castShadow = n < 16; this.one(p, Math.min(.12, p.due)); p.due = 0; }
     this.speak(real); this.place(); this.smoke(dt); this.roofs(real);
   }
   /** A house that stands between the hero and the camera loses everything above the door until he has gone by. */

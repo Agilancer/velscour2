@@ -6,20 +6,20 @@ Read once, cold, before any other paper.
 
 | id | score | verdict | in ten words: why | the quest, or only the lines? |
 |---|---|---|---|---|
-| `n_deaf` | 8 | APPROVE | I may choose now. One answer is still hard to place. | the quest |
-| `n_parcel` | 9 | APPROVE | A parcel nobody wants to sign for. Funny, then not. | the quest |
+| `n_deaf` | 8 | APPROVE | The town stamps for her. She knows. One answer hard to place. | the quest |
+| `n_parcel` | 9 | APPROVE | He posted himself to his daughter. She works at that counter. | the quest |
 | `n_nights` | 9 | APPROVE | I do his night for him. "I need a real cold." | the quest |
 | `n_candles` | 9 | APPROVE | "The row is on your boots." It was me. | the quest |
-| `n_late` | 8 | APPROVE | He sees no face in the water. Said plainly now. | the quest |
-| `n_door` | 9 | APPROVE | A door, and a knock from the wrong side. | the quest |
-| `n_wheel` | 9 | APPROVE | It turns, and I know what it is turning. | the quest |
-| `n_dry` | 8 | APPROVE | A man wants to be dry once. Me too. | the quest |
-| `n_year` | 8 | APPROVE | One whole year in a few lines, and clear. | the quest |
-| `n_bottle` | 8 | APPROVE | Mr Lamb. A small man with one big fear. | the quest |
-| `n_arm` | 8 | APPROVE | The arm wants something other than its owner does. | the quest |
+| `n_late` | 8 | APPROVE | His reflection is nine hours late, and shows him being kind. | the quest |
+| `n_door` | 9 | APPROVE | The whole court drowned behind a door that was not locked. | the quest |
+| `n_wheel` | 9 | APPROVE | Thirty men, a quarter turn each. So nobody did it. Cold. | the quest |
+| `n_dry` | 8 | APPROVE | A gravedigger lies to his wife: not dry yet. I loved him. | the quest |
+| `n_year` | 8 | APPROVE | They buried him for a good harvest. It worked. Oh no. | the quest |
+| `n_bottle` | 8 | APPROVE | Seven years on an island, and the water is knee deep. | the quest |
+| `n_arm` | 8 | APPROVE | Her arm is on a clerk, and it still washes things. | the quest |
 | `n_bed` | 8 | APPROVE | "Ill for fourteen months." Now I know why she sits. | the quest |
-| `n_tibby` | 8 | APPROVE | Shorter, and better for it. | the quest |
-| `n_flowers` | 8 | APPROVE | The picture first, the talk after. That was right. | the quest |
+| `n_tibby` | 8 | APPROVE | Shorter, and her worn shoe tells me who has been answering. | the quest |
+| `n_flowers` | 8 | APPROVE | Mother and daughter each think the other one is dead. | the quest |
 | `n_hat` | 7 | REJECT | A sigh under the floor. Whose? A woman, a giant? | half: the fight is new |
 | `n_rent` | 9 | APPROVE | "That was not her mouth." I put my sandwich away. | the quest |
 

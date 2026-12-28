@@ -122,3 +122,37 @@
 | design, bus | "Would you look?" | 20 of 36 offers do not end on a question. |
 | canon | Eleven, forty, nineteen, thirty years | Nineteen and thirty years are gone from what is said. Eleven is only the years since Phobos. The forty years of `p_boots` stay. |
 | canon | Coats and gloves as gifts | Not done: two coats and five pairs of gloves are given here, and each is a thing from its scene. |
+
+## After round two
+
+Still nobody has played these: the examiner has lived through every quest on paper.
+
+| id | who asked | what was done |
+|---|---|---|
+| `p_change` | story REJECT: it explains, and it spends the ring of lamps | Done. No `rota`; one stands at her rope beside a hole in the ringing. The last sentence is cut |
+| `p_change` | the deed must be able to go otherwise | Added: the sixth rope hangs still. Pull it, and they hear that somebody is late; shout for her, and he never says what he had breathed in for |
+| `p_change` | design: bells that burn | Falls away with the `rota` |
+| `p_toomany` | story REJECT: no dread; design REJECT: six who are one man | Done, both. Three lines with one's back to it, then the tracks are counted, then the wolves |
+| `p_goats` | design REJECT: two talks and a ladder against nothing | Done. The ladder goes to the last house, and then the fist will not open. His second answer buried a living goat; here the hand stays on her leg |
+| `p_goats` | the last house | The engine knows only houses called `house_cottage`. Bellmourn's have names of their own, so until `house()` learns them the ladder lies in the square |
+| `p_cousin` | bus REJECT: who is the cousin? | Done otherwise: "it is cold. I came without a coat." *Is my coat still on its hook* would tell her that he knows her, and STORY 3 says that she thinks he does not. It is offered only after `l_coat` |
+| `p_cousin` | comedy: the finger | Done: "He was licking the envelope. He still is." |
+| `p_sorry` | comedy: plant the cake | Done, on the board |
+| `p_spelling` | comedy: soup and soap | Done, an idle line of Cecily's |
+| `p_half` | bus: the last line | Done, his line. Benedikt has found his temper |
+| `p_boots` | bus: why is he forty years older? | Done: "Up there every stroke is a year." |
+| `p_choosy` | bus: hemlock | Done: "That is poison." |
+| `p_voss` | bus: scullery | Left. The same word stands on the door in Phobos, in another book. She says it plainly at the end: the maid |
+| `p_captain` | design: say in the label that nobody may be struck | It says so already |
+| `p_voss` | story: no real enemy among the living | Stanley Tode has read the label and was keeping the trunk until she could be made to pay |
+| `p_first` | story: too little hatred | Done: "I have waited for that cow to die first." |
+| `p_wait` | bus: the one to go, if one must | Stays. The coachman has piles, and Minna says how the ball nearly got her |
+| `p_remarks`, `p_suitor`, `p_goats` | comedy: the butcher's window | A thumb, a hand and an ear are gone: trousers and coffin nails instead. One hand came in, in `p_goats` |
+| `p_quiet` | nine | Seven doors, four farewells |
+| people | comedy: "do not tell them" five times | Two: Arne's, and Matthis's lid, which is the name of a gift. Benedikt, Jens and Minna have other words |
+| book | nine | Page nine hundred stays: it runs through four quests. Hands off: `p_count`, `p_dog`, `p_rope`. The nine toes of `p_first` are four and five |
+| book | rude mouths and temper | `p_change`, `p_half`, `p_aunt`, `p_goats`, `p_voss`, `p_first`, `p_wait`, `p_remarks` |
+| `p_sunday`, `p_late` | design: two carries in one hall | Left: the two best, and hands off |
+| `p_suitor`, `p_quiet`, `p_hook` | "nothing single"; leave the Fridays | Left |
+| book | bus, design: the mountain never tries to kill me; nobody climbs or slips | Not done: engine (nothing falls or slides), and the Mountainside is not built |
+| book | design: no more than two Ossuary quests open at once | Not done: `need` cannot count what is open |

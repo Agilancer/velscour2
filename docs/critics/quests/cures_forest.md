@@ -59,3 +59,29 @@ What each critic asked for in [`src/data/quests/forest.js`](../../../src/data/qu
 | book | canon: numbers | Eleven and nineteen are gone but for the goat. Forty stays for the arrow and for the boots on the tree (four hundred) |
 
 Lines: no quest has grown by more than two. `f_evening` has 24 with both evenings counted; one hears seventeen or eighteen.
+
+## After round two
+
+Still nobody has played these: the examiner has lived through every quest on paper.
+
+| id | who asked | what was done |
+|---|---|---|
+| `f_mittens` | design REJECT: gloves given, gloves paid | Done. Whoever gives the gloves gets *His First Thumb*, an amulet |
+| `f_six` | design REJECT: the helm goes, a helm comes | Done. Whoever ducks gets *The Eye of the Duck*, a ring |
+| `f_six`, `f_mittens` | design: a rule in the examiner, no pay in the slot that was pawned | Not done here: `tools/tests/quests.mjs` is not this book's |
+| `f_nose` | story: the ear is half the turn | Done. It lies among the clippings, labelled: sap. The offer has his spite instead: "She never used to shut up." Seven years, seven feet |
+| `f_under` | design: the roots stop after fourteen | Not done: engine (`lead`, `trail`, in `src/quest/steps.js`) |
+| `f_evening` | design: one face too many in the town | Done. `new_neighbour` stands at the gate of Lanternrest if the lantern was out, says that he has always lived there, and asks which lantern is the last |
+| `f_evening` | bus: what the whistling means | Done: "She whistles the baker's tune." |
+| `f_wrist` | bus: six evenings, or six people | Done: "They took turns. Six evenings." |
+| `f_string` | comedy: the wolf's two lines | Done, the ruder one |
+| `f_teeth` | bus: "Send it" replaces the last step, and the page does not say so | Not done: it is so only on the printed page, which `tools/quests/script.mjs` makes. In the game nobody does both |
+| `f_bees` | bus: ten seconds less standing | Left. There is no step in it that stands; the time is the way from hive to hive. Comedy: hands off |
+| `f_boot` | story: must not be counted as finished; two men called Rufus | It is not offered until `boot_tree` stands. The name stays: they are three lands apart and share no line |
+| `f_gone` | story: had to be looked up again | One line of temper: Bridie has had no tip from a tree in seventeen years. The rest stands |
+| idle | comedy: Ambrose, Tansy, Jasper; "do not tell him" six times | Done. Crispin's and Winifred's stay (hers is closed to jokes) |
+| idle | story: somebody whom the wood is afraid of, and who is not sorry | Only a line, no quest: the trees go quiet for Idony Yarrow. She whistles |
+| book | tact, washed mouths | Eight quests: `f_string`, `f_wrist`, `f_house`, `f_nose`, `f_teeth`, `f_six`, `f_gone`, `f_evening` |
+| book | last lines that explain | `f_wrist` lost its sum. The others show and do not explain |
+| book | nine | Gone from `f_string`, `f_under`, `f_wrist`, `f_nose`, Noll, Bridie, Jasper. It stays for the goat (the long line), Ephraim (the Gallows Oak), the shoe in `f_shoes` and the socks (hands off) |
+| book | design, bus: getting lost; something loud | Not done: that is a new quest |

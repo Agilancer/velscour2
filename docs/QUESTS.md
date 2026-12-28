@@ -74,7 +74,7 @@ export const QUESTS = [
 ### Steps
 
 Every step has `do` (what), `at` (where: the id of an area or a town; a list means the first of them that can be played; `'here'` the place it was given in, which is the default) and `label` (• what the tracker says, at most 44 letters, `{n}` of `{of}`). Any step may have `on: [lines]` (said when it begins there), `then: [lines]` (when it is done; the hero's own thoughts are `['hero', …]`, a thing that was found is described with `['it', '…']`), `flag: 'word'`.
-`where` in an area: `'gate'` (where one comes in), `'way'` (a room one crosses anyway), `'side'` (off the road), `'far'` (shortly before the guardian), `'end'` (when he is dead). In a town also `'house'`: before the door of the last cottage, always the same one. `what: 'none'`: there is nothing to be seen that is not there already, only the mark on the floor.
+`where` in an area: `'gate'` (where one comes in), `'way'` (a room one crosses anyway), `'side'` (off the road), `'far'` (shortly before the guardian), `'end'` (when he is dead). In a town also `'house'`: before the door of the last cottage, always the same one. Everywhere `'here'`: beside the hero, where the step before was done (what falls off somebody, the second and third thing of one heap; without it the things of one step lie in different rooms). `what: 'none'`: there is nothing to be seen that is not there already, only the mark on the floor.
 
 | `do` | What one does | Its own words |
 |---|---|---|
@@ -84,7 +84,7 @@ Every step has `do` (what), `at` (where: the id of an area or a town; a list mea
 | `slay` | fights one with a name | `foe: 'kind'`, `name`, `title`, `size: 1.4`, `with: 'kind:3'`, `must: 'struck'` (he cannot be beaten: one has to let him land one blow, and it is over), `quick: 20` (the proud goal: within so many seconds), `rise: 'what they say'`, `fall: 'what they say'`, `trait` (section 4) |
 | `meet` | talks to somebody | `who`, `lines`, `shy: true` or `shy: 'what they mutter'` (they see one coming and walk off; one goes after them) |
 | `listen` | stands where they do not see one, and hears two people out | `who: ['a', 'b']`, `lines: [['a', '…'], ['b', '…']]` |
-| `lead` | brings somebody out | `who`, `lines: { up: 'when found', on: ['on the way', …], fear: 'when foes are near', out: 'there' }`, `to: 'gate'` or `'end'`; `ahead: true` (they run in front), `trail: 'model'` (every six metres something comes up out of the floor behind them) |
+| `lead` | brings somebody out | `who`, `lines: { up: 'when found', on: ['on the way', …], fear: 'when foes are near', out: 'there' }`, `to: 'gate'`, `'end'` or, in a town, `'house'` (in a town `'gate'` is where one stands already: never carry or lead there); `with: ['id', ...]`: others who come along; `ahead: true` (they run in front), `trail: 'model'` (every six metres something comes up out of the floor behind them) |
 | `hold` | stays with something or somebody while others come | `what` or `who`, `sec: 40`, `of: [kinds]`, `lines: ['at the start', 'in the middle', 'at the end']`. One foe in three goes for what is held, not for the hero. `quiet: true`: nobody comes. `spare: true`: they come in rows and do not strike, and neither may one (on auto the weapon stays down; whoever hits one has a fight with all of them) |
 | `carry` | carries something through that must stay whole | `what`, `name`, `rule: 'lit'` (blows put it out, any fire lights it again), `'whole'` (it cracks), `'asleep'` (noise wakes it), `lines: { up, hurt: [first blow, second, third], out, broken: [instead of out, after three] }`; `both: true` with `who`: a stretcher, a beam, a bench: two thirds of the pace, set down when somebody comes (`lines.down: [first, second, third]`, `{n}` in the label counts), no rule needed. In a town it goes to the gate, elsewhere to where the guardian fell |
 | `follow` | goes from one sign to the next | `signs: [['model', 'what it tells'], …]` (three to five) |
@@ -95,7 +95,7 @@ Every step has `do` (what), `at` (where: the id of an area or a town; a list mea
 | `rota` | runs round a ring of lamps that burn a breath | `lamps: 12`, `sec: 42`, `lines: { up, out }` (`{best}`: how many burned at once); `held: true`: after eleven seconds people come and hold them, those on this player's cloth first, then `who: [['id', 'their hour'], …]` |
 | `lair` | goes into a lair and comes out | `lair: 'id'` |
 | `letter` | reads something out | `text`, `hand: 'neat shaky child red'`, `from`, `back` (in red under it), `own` `coal` `more` (further hands); `quill: true`: the player draws one stroke with a finger, kept for ever; `mine: true`: that stroke stands on this paper |
-| `choose` | decides | `title` (at most 40), `lines` (before), `opts: [{ name, line, say: [lines], flag, steps: [...], pay, end: [lines], hour, book, usual: true }]`, two or three |
+| `choose` | decides | `title` (at most 40), `lines` (before), `opts: [{ name, line, say: [lines], flag, steps: [...] (**in place of everything that would come after**; with `then: true` they come first and the rest follows), pay, end: [lines], hour, book, usual: true }]`, two or three |
 | `wait` | lets time go by: so many places are finished, anywhere | `places: 2`, `then` |
 | `give` | brings what was found to somebody | `who`, `what`, `lines` |
 

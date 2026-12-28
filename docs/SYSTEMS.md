@@ -39,7 +39,7 @@ How often they ask is an option (often, seldom, never). Check: `node tools/tests
 ## Quests (`src/quest/`, `src/data/quests/`)
 Fourteen books, one a land and one for the main story *Let It Be Me*; how a quest is written down: [`QUESTS.md`](QUESTS.md). The save keeps `tales`: what is open and at which step, what is done and how one chose, flags, names on the tablecloth, letters, how many places have been finished since.
 **Pay.** Gold: a third of what a visit to a place of that level costs, times the quest's `gold`. Learning: the smaller of 2,500 kills and a share of the whole level (a quarter below level 12, two fifths below 30, three fifths from there on), times its `xp`. The proud goal adds a quarter. A named thing comes from the same dice as the best a place gives, at the hero's level.
-**How many at once.** Nine small ones and every one of the main story. A hero left alone takes three in a town and four elsewhere on one visit, does what lies on the way, and walks back only when it is worth it (`due`).
+**How many at once.** Nine small ones and every one of the main story. A hero left alone takes two in a town and four elsewhere on one visit, does what lies on the way, and walks back only when it is worth it (`due`).
 **What happens by itself:** waysides one or two in a place ([`WAYSIDES.md`](WAYSIDES.md)); a lord who walks one place further for every place finished ([`GRATEFUL.md`](GRATEFUL.md)); a lair is only entered when a quest sends one there ([`LAIRS.md`](LAIRS.md)).
 
 ## Herrington Hollow (`src/world/town.js`, `src/live/folk.js`, `src/data/hollow.js`, `src/ui/shop.js`)

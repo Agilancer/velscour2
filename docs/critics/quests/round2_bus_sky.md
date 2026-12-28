@@ -40,7 +40,7 @@ And at the end the hen woman says "Who brought him up?" I do not know if she mea
 - `y_brawl`: down from my nine. The daughter who does not know is clearer and sadder, but the tray line was what I told people about. Worse for the laugh, better for the story. It has not got worse as a quest.
 - `y_holds`: he asks "Does anybody hear me?" and my button says "Yes. It holds". That answers the old question. The button should say "Yes. Somebody does".
 - `y_tea`: too many names. I need the old woman, the pirate, the kettle.
-- `y_oak`: down from my nine. Nothing is worse; three other hanged people in this game have since made better jokes.
+- `y_oak`: down from my nine. Nothing in it is worse. The second time I knew that it opened on the tree.
 
 ## The three best
 

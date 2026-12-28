@@ -6,36 +6,36 @@ Read once, cold, before any other paper.
 
 | id | score | verdict | in ten words: why | the quest, or only the lines? |
 |---|---|---|---|---|
-| `p_matthis` | 8 | APPROVE | I know who is under the snow and who waits. | the quest |
-| `p_change` | 8 | APPROVE | Money comes back over the counter. Now I can count it. | the quest |
-| `p_own` | 8 | APPROVE | He digs for himself. Clear at the first reading. | the quest |
-| `p_lining` | 8 | APPROVE | Something is sewn in the coat, and I know what. | the quest |
-| `p_suitor` | 8 | APPROVE | He courts the wrong thing. A clear joke with teeth. | the quest |
+| `p_matthis` | 8 | APPROVE | He died on his rope and still rings. She brings dumplings. | the quest |
+| `p_change` | 8 | APPROVE | Married by one breath at a time. They get one hour. | the quest |
+| `p_own` | 8 | APPROVE | Another man answered to his name and died of it. | the quest |
+| `p_lining` | 8 | APPROVE | I ask the dead man his name. He says Hobday. Cold. | the quest |
+| `p_suitor` | 8 | APPROVE | He talked all night with the grandmother. That is the one. | the quest |
 | `p_hook` | 8 | APPROVE | "Was it worth it?" "The coat, yes." Very good. | the quest |
-| `p_cousin` | 7 | REJECT | Who is this cousin to me? Nothing tells me. | only the lines |
-| `p_horn` | 9 | APPROVE | One horn, one valley, and somebody answers. | the quest |
-| `p_spelling` | 8 | APPROVE | One wrong letter on a stone. Said plainly now. | the quest |
-| `p_jam` | 9 | APPROVE | Cherry. One word and I had it. | the quest |
-| `p_hangman` | 8 | APPROVE | He is polite about necks. I know what he wants. | the lines mostly, enough |
-| `p_half` | 8 | APPROVE | Half of each. Clear except the very last line. | the quest |
-| `p_aunt` | 8 | APPROVE | The aunt is terrible now. That was missing. | the quest |
-| `p_goats` | 9 | APPROVE | The husband is on the roof. With the goats. | the quest |
-| `p_rope` | 8 | APPROVE | Two on one rope, and one has a knife. | the quest |
-| `p_quiet` | 8 | APPROVE | We may not make a noise, and then somebody does. | the quest |
-| `p_sorry` | 9 | APPROVE | The sorry costs a breath. I understood in my chest. | the quest |
-| `p_voss` | 9 | APPROVE | Funny, cruel, short. One hard word. | the quest |
-| `p_confess` | 9 | APPROVE | The other bell is said now, and it falls. | the quest |
-| `p_boots` | 8 | APPROVE | Boots for a man too old. Why, I had to guess. | the quest |
-| `p_sunday` | 9 | APPROVE | One day a week, and he makes himself tidy. | the lines, it was good |
-| `p_captain` | 9 | APPROVE | The privy. The foot. Dead people should be this funny. | the quest |
-| `p_late` | 8 | APPROVE | He is late by years. I follow it now. | the quest |
-| `p_toomany` | 8 | APPROVE | One too many at the fire. Counted three times. Good. | the quest |
-| `p_remarks` | 8 | APPROVE | The book of guests answers back. | the quest |
-| `p_first` | 8 | APPROVE | Who was first up? A small shame, well told. | the quest |
-| `p_wait` | 8 | APPROVE | Somebody waits. We have met this waiting before. | the lines mostly |
-| `p_choosy` | 9 | APPROVE | The goat will not eat it. So neither should he. | the lines, it was good |
-| `p_dog` | 8 | APPROVE | The dog is right. The dog is always right. | the quest |
-| `p_slates` | 9 | APPROVE | Writing on slates. The last one is for me. | the quest |
+| `p_cousin` | 7 | REJECT | Fourteen pages from a cousin. Nobody tells me who he is. | only the lines |
+| `p_horn` | 9 | APPROVE | She hears everything. He says it three times. All true. | the quest |
+| `p_spelling` | 8 | APPROVE | He corrects the list of the dead, and is on it. | the quest |
+| `p_jam` | 9 | APPROVE | Two pages stuck with jam, and people missing. Hers was cherry. | the quest |
+| `p_hangman` | 8 | APPROVE | Two women, one hangman, one line. Each thinks it is hers. | the lines mostly, enough |
+| `p_half` | 8 | APPROVE | His wife ordered the tongue before she died. Last line unclear. | the quest |
+| `p_aunt` | 8 | APPROVE | It was her sister who paid, for twenty years. Clear now. | the quest |
+| `p_goats` | 9 | APPROVE | Her husband is on his roof. Dead. He never got to it. | the quest |
+| `p_rope` | 8 | APPROVE | The dead man cut it himself. He wants nobody told. | the quest |
+| `p_quiet` | 8 | APPROVE | What people did not say has filled the cellar. Ugh. Good. | the quest |
+| `p_sorry` | 9 | APPROVE | The sorry costs a breath. I held mine. | the quest |
+| `p_voss` | 9 | APPROVE | "There are bars on the window." Terrible. One hard word. | the quest |
+| `p_confess` | 9 | APPROVE | The deaf priest, the other bell. It is said now. | the quest |
+| `p_boots` | 8 | APPROVE | Boots come home, he does not. Why old? I had to guess. | the quest |
+| `p_sunday` | 9 | APPROVE | By the fire he grows old with her, one evening. | the lines, it was good |
+| `p_captain` | 9 | APPROVE | The dead throw feet at bad reading. The privy. I laughed. | the quest |
+| `p_late` | 8 | APPROVE | He is late, and she married the best man. I lie. | the quest |
+| `p_toomany` | 8 | APPROVE | Six went out, seven walk. The seventh is polite, and strangles wolves. | the quest |
+| `p_remarks` | 8 | APPROVE | He carried his wife up in the bag. View excellent. | the quest |
+| `p_first` | 8 | APPROVE | Two ladies fight about first. It was the porter. | the quest |
+| `p_wait` | 8 | APPROVE | A coachman waits for a lady, by inheritance. Seen this waiting before. | the lines mostly |
+| `p_choosy` | 9 | APPROVE | The birds will not eat him. He was poisoned. Twice. | the lines, it was good |
+| `p_dog` | 8 | APPROVE | The dog is deaf. He called, and the mountain came down. | the quest |
+| `p_slates` | 9 | APPROVE | First slate: please fetch me. She could not read. I stopped. | the quest |
 
 ## What fails, and what would make it pass
 

@@ -6,21 +6,21 @@ Read once, cold, before any other paper.
 
 | id | score | verdict | in ten words: why | the quest, or only the lines? |
 |---|---|---|---|---|
-| `f_string` | 8 | APPROVE | String through the wood, and I know who tied it. | the quest |
+| `f_string` | 8 | APPROVE | They hold one string at supper time. She knows, he is gone. | the quest |
 | `f_under` | 8 | APPROVE | The root is behind him while he talks. I shouted. | the quest |
 | `f_wrist` | 8 | APPROVE | The dying is plain now, and I hold the string. | the quest |
 | `f_here` | 9 | APPROVE | "Did Father forget me?" No more needed. | the quest |
-| `f_agree` | 8 | APPROVE | Two people quarrel. I hear the insult myself now. | the quest |
-| `f_house` | 8 | APPROVE | The house walks. Somebody wants it to sit down. | the quest |
+| `f_agree` | 8 | APPROVE | She finally says something rude. So she is herself. Kettle time. | the quest |
+| `f_house` | 8 | APPROVE | The wood builds with people in the walls. A child told it so. | the quest |
 | `f_nose` | 9 | APPROVE | She takes the shears. His nose. I laughed out loud. | the quest |
 | `f_boot` | 8 | APPROVE | It smells of lavender. His wife does not. Understood. | the quest |
-| `f_teeth` | 9 | APPROVE | Old Gob wants his teeth. Best shopkeeper in the wood. | the quest |
-| `f_mittens` | 8 | APPROVE | Somebody small has cold hands. Simple. Works. | the quest |
+| `f_teeth` | 9 | APPROVE | He cannot write, so he sends her his teeth. Old Gob! | the quest |
+| `f_mittens` | 8 | APPROVE | The mittens were made from the doe. I was ashamed. | the quest |
 | `f_six` | 9 | APPROVE | The arrow was a letter. That turned my head round. | the quest |
 | `f_gone` | 8 | APPROVE | "Nobody gets out. You do, every day." Now I understand. | the quest |
-| `f_prey` | 8 | APPROVE | They wait politely to eat me. A good joke. | the quest |
-| `f_bread` | 8 | APPROVE | Bread for the wrong people. Warm, short, clear. | the quest |
-| `f_bees` | 8 | APPROVE | Quiet and a little slow, but I know what happened. | the quest |
+| `f_prey` | 8 | APPROVE | They let him win. He is the last who runs. | the quest |
+| `f_bread` | 8 | APPROVE | The dark helped him bake. Then I hear what it costs. | the quest |
+| `f_bees` | 8 | APPROVE | Nobody has told the bees he is dead. I tell them. | the quest |
 | `f_evening` | 8 | APPROVE | The price comes first now. So I am afraid. | the quest |
 
 ## Eights that want one thing more

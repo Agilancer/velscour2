@@ -59,3 +59,30 @@ What each critic asked for in [`src/data/quests/fen.js`](../../../src/data/quest
 | book | *one* for *I* and *you* | Done, everywhere in what people say |
 
 Lines: no quest has grown by more than two.
+
+## After round two
+
+Still nobody has played these: the examiner has lived through every quest on paper.
+
+| id | who asked | what was done |
+|---|---|---|
+| `n_year` | design REJECT: three stacks, three rooms apart | Done as written: one stack, thirty seconds, and those come who do not want it dug. The man himself still lies a room away: `where` knows no "where he lies" (engine) |
+| `n_hat` | bus REJECT: whose sigh? | Done. The hand has a sleeve, "Mother sewed it", and she puts the castle down. The nine kitchens stay: the card of the place fixes them |
+| `n_candles` | comedy VETO: the jokes were cured away | Done, all three lines. He thinks that he trod on a tail. From the ribbon on, not a word was touched |
+| `n_deaf` | bus: "That was not me" | Done: "They stamped before you said it." |
+| `n_deaf` | story: nine years, four times | Done. Once in the offer, once at the end (whichever end it is), and seven |
+| `n_deaf` | design: three knocks to be felt and counted | Half. The card no longer gives the number away; the knock itself is still a line, as the engine always gives two |
+| `n_rent` | comedy: rent down the hole of a dead beast | Done: "Every rent day he rows over, and knocks." |
+| `n_dry` | comedy: nine giants | Done: "I have slain a giant! Twice!" |
+| `n_parcel` | comedy: his laugh; design: the note at the top is out of date | Done, both. His daughter has a temper now: "Let him itch!" |
+| `n_wheel` | bus: "Darken the red window" is a riddle | Done otherwise: "Fell whoever keeps the red window lit". A cloth would be untrue, it is the guardian. Otherwise hands off |
+| `n_flowers` | bus: get up on what? | Done: on the tomb |
+| `n_door` | comedy: worn through as a clue, four times | Done. The gilt is gone: they still stand in line, by rank, and nobody has touched the handle. Glove (`n_wheel`) and shoe (`n_tibby`) stay |
+| idle | story: somebody who saw Emmet's four hundred go by | Done: Barnabas Weir |
+| `n_arm`, `n_late`, `n_parcel` | story, comedy: nobody in the fen is furious | Done: Keziah at the doctors, Jory about his mother's clock, Aud about her father |
+| `n_nights` | nine | Number twenty-three now |
+| `n_late`, `n_bed`, `n_lamp`, `n_plates` | story: eights, "nothing" | Left, but for Jory's line. The nine hours of `n_late` are a sum (four and seven) |
+| `n_tibby`, `n_nights` | design: the same watch in the hands | Left: they are far apart in the story, as he says |
+| book | design: the water takes nothing from me | Not done: engine, and a new quest |
+| book | bus: a secret that nobody knows | Not done: a new quest |
+| book | story: years in the offers | Left where the number is the joke |

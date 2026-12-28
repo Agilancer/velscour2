@@ -64,7 +64,7 @@ export class Hero extends Unit {
   /** Is anybody about who wants something from him? Then weapon and shield are in his hands; if not, they hang on hip and back (own/<class>.js, peace). He draws while they are still coming, and waits a little before he puts them away. */
   wary(dt) {
     const B = this.body; if (!B?.rig?.def.peace || this.dead) return; const G = this.G, first = B.calm === undefined; if (!first && (this.waryT = (this.waryT || 0) - dt) > 0 && this.busy <= 0) return; this.waryT = .15;
-    let war = false; if (G.live && !G.town) { war = this.busy > 0 || !!this.charging || this.whirl > 0 || !!G.boss || this.fought < 2.5; const more = B.calm ? 0 : 1.5; if (!war) for (const f of G.foes) if (!f.dead && this.dist(f) < (f.asleep ? 14 : 16) + more) { war = true; break; } }
+    let war = !!G.quests?.duel; if (!war && G.live && !G.town) { war = this.busy > 0 || !!this.charging || this.whirl > 0 || !!G.boss || this.fought < 2.5; const more = B.calm ? 0 : 1.5; if (!war) for (const f of G.foes) if (!f.dead && this.dist(f) < (f.asleep ? 14 : 16) + more) { war = true; break; } }
     this.still = war ? 0 : (this.still || 0) + .15; if (war || first || this.still > .5 || !G.live) B.peace(!war, first);
   }
   think(dt) {

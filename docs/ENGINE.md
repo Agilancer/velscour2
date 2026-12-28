@@ -15,6 +15,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | `src/data` | classes, skills, foes, items, the world, and `legacy.js`: everything the first game had |
 | `src/ui` | `hud.js`, `bag.js`, `title.js` (the way in: its own small renderer, thrown away afterwards; its two arms are a skinned mesh of their own, `assets/ui/title/arms*.bin`, bent by hand, elbow and shoulder), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, `hands.js` (sticks on the glass, the controller, which hand is in use) with `focus.js` (the golden ring in the panels), `velscour.js` (what he says at a rise: the eye, the words, the melt; lines and deck in `src/data/taunts.js`, voice in `src/audio/velscour.js`), icons |
 | `src/audio` | samples and synthesis; a skill's sound is a `phrase` |
+| `src/audio/library.js`, `ground.js` | the shelf of recordings: which clip a name, a foe, a skill or a place has (`src/data/sounds.js`), fetched when needed, the longest unheard forgotten (160 s of sound on a phone, 320 s else); `ground.js`: what a boot treads on |
 | `src/audio/heroes.js` | what the heroes say. The game reports (`G.speaker?.say('level_up')`, `.cast(k)`, `.wound(...)`), this file decides whether, what and when: weight, rest and patience of every event stand in `SAID`. One voice at a time, never pitched, through `Audio.line` (effects, then master). Nothing in the game waits for it, and without `G.speaker` nothing is missing |
 
 ## Things worth knowing

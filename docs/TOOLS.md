@@ -449,7 +449,7 @@ One place after another as a player sees it, at three distances: node tools/revi
 ### `tools/review/title.html`
 
 ```text
-The page that is opened by tools/review/title.js.
+The page that is opened by tools/review/title.js, tools/tests/title_render.js.
 ```
 
 ### `tools/review/title.js`
@@ -1083,6 +1083,15 @@ Lets node find `three` where the game keeps it (vendor/). `import './three.mjs'`
 
 ```text
 The way in, as a player meets it: the title while loading, the tap, the hall. node tools/tests/title.js [w] [h] [touch]
+```
+
+### `tools/tests/title_render.js`
+
+```text
+node tools/tests/title_render.js [width height [low]]
+Fixed steps, same animation and seed at every size. Count all draws (including
+the waves, shadows and mirror) between updates. A readback blocks until the
+frame finishes, so elapsed time is a diagnostic, not a device FPS estimate.
 ```
 
 ### `tools/tests/town.js`

@@ -49,7 +49,7 @@ export default warded({
     hurt2: reel('sword/impact', .0, .6), cast: act('sword/casting2', [[0, .03], [.20, .28], [.44, .62], [.68, .92]], cast(.20), { out: .22, keys: [[.12, { ...LEFT }], [.46, { ...LEFT }], [.68, { ...LEFT }]] }),
     throw: act('sword/attack4', [[0, .14], [.15, .36], [.22, .46], [.38, .58], [.74, .98]], cast(.22, .1, 'throw'), { out: .42 }),
     push: act('dragonknight/block-bash', [[0, .02], [.10, .10], [.20, .21], [.36, .40], [.62, .72]], cast(.18), { out: .22 }),
-    raise: act('sword/casting', [[0, .05], [.20, .28], [.36, .46], [.70, .90]], [[.18, 'whoosh'], [.36, 'cast']], { out: .30 }),
+    raise: act('sword/casting', [[0, .05], [.20, .28], [.36, .46], [.70, .90]], [[.18, 'whoosh'], [.36, 'cast']], { out: .52 }),
     // the point goes into the stones before her boots with both her weight and her will on it, the shield beside her like an open door; then she stands up on it as on a staff
     slam: straight(act('sword/casting', [[0, 1.12], [.20, 1.50], [.34, 1.84], [.50, 2.10], [.74, 2.44]], hit(.34, .14), { out: .34, full: true, deep: true, stones: [[.34, .50]], aim: [[.18, { aR: [.44, .82, .36], fR: [.10, .90, .42], hR: [.0, .10, 1] }], [.34, { aR: [.30, -.60, .74], fR: [.02, -.60, .80], hR: [-.04, -.90, .43] }], [.50, { aR: [.34, -.62, .70], fR: [.04, -.56, .83], hR: [-.02, -.90, .43] }]], keys: [[.18, { ...SIDE }], [.34, { head: [10, -10, 0], ...OPEN }, 'i'], [.48, { head: [4, -10, 0], ...OPEN }], [.62, { head: [0, -6, 0], ...SIDE }], [.74, { head: Z, ...LEFT, ...RIGHT }]] }), [[0, Z], [.18, [-6, 0, -4], [0, .06, 0]], [.34, [-26, -34, 0], [0, .42, .02]], [.46, [-28, -36, 0], [0, .52, .02]], [.60, [-34, -36, 0], [0, .72, .01]], [.74, [-36, -34, 0], [0, .76, 0]]]),
     roar: act('sword/power-up', [[0, .10], [.18, .34], [.32, .64], [.76, 1.40], [1.04, 2.05]], [[.20, 'roar'], [.32, 'cast']], { out: .26 }),
@@ -88,7 +88,7 @@ export default warded({
   skills: {
     // put together from recorded gestures (gestures.js); what is hers is how each goes home, and where the sword was too near
     /* Magma Geyser */
-    'Magma Geyser': straight(said('claw', 'heave', .32, { home: .42, out: .40, keys: [[.12, { ...SIDE, aR: [.85, -.33, .40], fR: [.56, -.37, .74], hR: [.72, .14, .68] }], [.24, { ...SIDE, aR: null, fR: null, hR: null }], [.32, { ...SIDE, hR: [.10, .80, .60] }], [.46, { ...SIDE, hR: [.10, .92, .40] }], [.60, { ...SIDE, hR: null }]] }), [[0, Z], [.18, Z], [.24, [0, -40, 0]], [.30, [0, -92, 6]], [.42, [4, -104, 4]], [.50, [2, -70, 0]], [.60, Z]]),
+    'Magma Geyser': straight(said('claw', 'heave', .32, { home: .42, out: .40, keys: [[.12, { ...SIDE, aR: [.85, -.33, .40], fR: [.56, -.37, .74], hR: [.72, .14, .68] }], [.23, { ...SIDE, aR: [.62, -.70, .34], fR: [.40, -.50, .77], hR: [.24, -.46, .85] }], [.32, { ...SIDE, aR: [.40, -.46, .80], fR: [.06, -.10, .99], hR: [-.12, -.16, .98] }, 'l'], [.36, { ...SIDE, aR: [.42, -.30, .86], fR: [.08, .10, .99], hR: [-.10, .10, .99] }], [.50, { ...SIDE, aR: [.54, .56, .62], fR: [.24, .88, .40], hR: [.10, .92, .38] }, 'o'], [.60, { ...SIDE, aR: null, fR: null, hR: null }]] }), [[0, Z], [.18, Z], [.24, [0, -40, 0]], [.30, [0, -92, 6]], [.42, [4, -104, 4]], [.50, [2, -70, 0]], [.60, Z]]),
     /* Cataclysm of Flame */
     'Cataclysm of Flame': said('gather', 'beckon', .44, { home: .74, out: .30, keys: [
       [.13, { aR: [.92, .20, .33], fR: [.35, .90, .25], hR: [.25, .95, -.15], aL: [.90, .20, .36], fL: [.50, .70, .50], sh: [44, -20, -6] }],

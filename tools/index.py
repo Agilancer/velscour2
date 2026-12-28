@@ -4,7 +4,7 @@
 Run it after a tool is added or its head is changed. The words belong in the tool itself: what it is for, how it is called, how long it takes."""
 import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
-PARTS = [('tools', 'At the top'), ('tools/review', 'Seeing'), ('tools/tests', 'Testing'), ('tools/forge', 'Making: bodies, suits, things, paint'), ('tools/forge/models', 'Making: sculpted from numbers'), ('tools/meshy', 'Making: what is bought'), ('tools/borrow', 'Making: from the sister games'), ('tools/pets', 'Making: animals'), ('tools/motion', 'Making: motion'), ('tools/tree', 'Making: the tree'), ('tools/ui', 'Making: the interface')]
+PARTS = [('tools', 'At the top'), ('tools/review', 'Seeing'), ('tools/tests', 'Testing'), ('tools/forge', 'Making: bodies, suits, things, paint'), ('tools/forge/models', 'Making: sculpted from numbers'), ('tools/meshy', 'Making: what is bought'), ('tools/borrow', 'Making: from the sister games'), ('tools/pets', 'Making: animals'), ('tools/motion', 'Making: motion'), ('tools/rig', 'Making: skeleton, skin, hands'), ('tools/tree', 'Making: the tree'), ('tools/ui', 'Making: the interface')]
 def head(p):
     t = open(p, encoding='utf8').read(); t = re.sub(r'^#!.*\n', '', t)
     if p.endswith('.py'):

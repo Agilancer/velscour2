@@ -1,20 +1,21 @@
 // What the depth of the picture still tells (WebGPU): where things meet it is darker (`ao`), and what stands behind a pool of blood is seen in it (`mirror`). One pass of half the size for both,
 // softened over squares of four by four like the light in the mist (shafts.js), and laid over the picture by the grade (post.js, `out`) before the mist comes on top.
 //   ao      a few looks round each place, within a pace: how much stands in the way of the light from all sides. It only takes light that is no flame's: what shines in the picture keeps its brightness.
-//   mirror  only where the blood map says blood lies, and on the ground: the ray goes on from the pool, step by step, until it is behind something the picture shows. What the picture does not show cannot be mirrored.
-// The third of them, `haze` (hot air over flames), needs no pass of its own: `hot` finds the flames, the grade bends the picture above them.
+//   mirror  only where the blood map says blood lies, and on the ground: the ray goes on from the pool, step by step, until it is behind something the picture shows. What the picture does not show cannot be mirrored;
+//           flames have no depth, so the lamps the mist knows are put into the pool by reckoning.
+// The third of them, `haze` (hot air over flames), needs no pass of its own, and is there only at `high` (a phone's picture is too small to show it): `hot` finds the flames, the grade bends the picture above them.
 import * as T from 'three/webgpu';
 import { WORLD } from '../surface.js';
 import { UP, LIFT } from '../lift.js';
 import { GPU } from '../gpu.js';
 import { post } from './post.js';
 
-export const LOOKS = { low: null, mid: { ao: 7, steps: 10 }, high: { ao: 12, steps: 16 } }, HOT = 6;
+export const LOOKS = { low: null, mid: { ao: 7, steps: 10, lamps: 6 }, high: { ao: 12, steps: 16, lamps: 10 } }, HOT = 6;
 export class Deep {
   constructor(p) {
-    this.p = p; const q = LOOKS[p.q.name]; this.S = q && { ms: p.main.samples > 1, ao: GPU.has('ao') ? q.ao : 0, steps: GPU.has('mirror') ? q.steps : 0 }; this.on = !!this.S && !!(this.S.ao || this.S.steps); this.hot = GPU.has('haze') ? Array.from({ length: HOT }, () => new T.Vector4()) : null; if (!this.on) return;
+    this.p = p; const q = LOOKS[p.q.name]; this.S = q && { ms: p.main.samples > 1, ao: GPU.has('ao') ? q.ao : 0, steps: GPU.has('mirror') ? q.steps : 0, lamps: q.lamps }; this.on = !!this.S && !!(this.S.ao || this.S.steps); this.hot = GPU.has('haze') && p.q.name === 'high' ? Array.from({ length: HOT }, () => new T.Vector4()) : null; if (!this.on) return;
     const rt = () => new T.RenderTarget(4, 4, { type: T.HalfFloatType, format: T.RGBAFormat, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }), F = p.mFog.uniforms; this.raw = rt(); this.out = rt();
-    this.see = post('deep', { ...UP, tMain: { value: p.main.texture }, tDepth: F.tDepth, tGore: WORLD.tGore, tNoise: WORLD.tNoise, uGore: WORLD.uGore, uInv: F.uInv, uVP: { value: new T.Matrix4() }, uEye: WORLD.uEye, uPx: F.uPx, uNear: { value: new T.Vector4() }, uTime: WORLD.uTime }, this.S);
+    this.see = post('deep', { ...UP, tMain: { value: p.main.texture }, tDepth: F.tDepth, tGore: WORLD.tGore, tNoise: WORLD.tNoise, uGore: WORLD.uGore, uInv: F.uInv, uVP: { value: new T.Matrix4() }, uEye: WORLD.uEye, uPx: F.uPx, uNear: { value: new T.Vector4() }, uTime: WORLD.uTime, uN: F.uN, uL: F.uL, uC: F.uC }, this.S);
     this.soft = post('soft', { t: { value: this.raw.texture }, tDepth: F.tDepth, uPx: F.uPx, uNear: { value: new T.Vector4() } }, this.S.ms);
   }
   size(w, h) { if (!this.on) return; for (const t of [this.raw, this.out]) t.setSize(Math.ceil(w / 2), Math.ceil(h / 2)); }

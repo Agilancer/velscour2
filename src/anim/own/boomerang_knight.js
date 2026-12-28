@@ -148,7 +148,7 @@ export default warded(upright({
       [.16, { hips: [-2, -8, 0], chest: [-5, -2, 0], root: [0, -.09, -.12], kR: [.05, 0, -.28], ...fists([.10, -.07, .32], [-.60, .79, .10]) }, 'o'],
       [.30, { hips: [1, -8, 0], chest: [3, 2, 0], root: [0, -.05, -.05], ...fists([.17, -.18, .38], [-.36, .84, .40]) }, 's']], { fade: .05, out: .14 }),
     // the blow goes through him from the breast to the heels and he does not give it the rest: elbows in, rangs up again before the chin
-    hurt: flinch('magic/react-small-from-front', .04, .75, 1.6, { hips: [-3, 0, 0], spine: [-4, 0, 0], chest: [-4, 0, 0], neck: O3, head: [4, 0, 0], ...HELD }), hurt2: flinch('axe/react-large-from-left', .03, .7, 1.5, { hips: [-13, 0, 6], spine: [-13, 0, 4], chest: [-12, 0, 4], neck: [2, 0, 0], head: [6, 0, 0], aR: [.52, -.84, .12], fR: [.30, -.24, .92], hR: [.36, .56, .75], aL: [.50, -.84, .20], fL: [.16, -.20, .97], hL: [.30, .44, .85] }),
+    hurt: flinch('magic/react-small-from-front', .04, .75, 1.6, { hips: [-10, 0, 0], spine: [-9, 0, 0], chest: [-9, 0, 0], neck: O3, head: [2, 0, 0], ...HELD, aR: [.60, -.78, .18], fR: [.44, -.16, .88], hR: [.44, .56, .70] }), hurt2: flinch('axe/react-large-from-left', .03, .7, 1.5, { hips: [-13, 0, 6], spine: [-13, 0, 4], chest: [-12, 0, 4], neck: [2, 0, 0], head: [6, 0, 0], aR: [.52, -.84, .12], fR: [.30, -.24, .92], hR: [.36, .56, .75], aL: [.50, -.84, .20], fL: [.16, -.20, .97], hL: [.30, .44, .85] }),
 
     // a mouthful on the move: the left rang is hung over the hip, the empty hand brings the flask up from there, the head goes back once, and the hand fetches the rang again
     drink: bk(.74, [[.3, 'cast']], [

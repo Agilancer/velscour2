@@ -153,7 +153,7 @@ export default warded(upright({
       [1.75, { root: [0, -.40, 0], kL: [.06, 0, .22], kR: [.05, .05, -.20], hips: [16, 0, 0], spine: [8, 0, 0], chest: [8, -6, 0], aR: [.56, .10, .80], fR: [.30, .50, .80], hR: [.12, .99, 0] }],
       [2.15, { root: [0, -.08, .02], kL: [.02, 0, .10], kR: [.02, 0, -.04], hips: [2, 0, 0], spine: O3, chest: [-4, 4, 0], neck: O3, head: [-6, -6, 0], aR: [.50, -.84, .16], fR: [.30, -.10, .94], hR: [.03, .998, .0] }]], { out: .4, full: true, post: [1.2, 2.6] }),
     // struck: the breath goes, the back stays where it is
-    hurt: flinch('magic/react-small-from-front', .04, .75, 1.6, { hips: [-3, 0, 0], spine: [-4, 0, 0], chest: [-4, 0, 0], neck: [0, 0, 0], head: [4, 0, 0], ...HELD }), hurt2: flinch('axe/react-large-from-left', .03, .7, 1.5, { hips: [-13, 0, 6], spine: [-13, 0, 4], chest: [-12, 0, 4], neck: [2, 0, 0], head: [6, 0, 0], ...HELD }),
+    hurt: flinch('magic/react-small-from-front', .04, .75, 1.6, { hips: [-8, 0, 0], spine: [-10, 0, 0], chest: [-10, 0, 0], neck: [0, 0, 0], head: [4, 0, 0], ...HELD }), hurt2: flinch('axe/react-large-from-left', .03, .7, 1.5, { hips: [-13, 0, 6], spine: [-13, 0, 4], chest: [-12, 0, 4], neck: [2, 0, 0], head: [6, 0, 0], ...HELD }),
     // the staff goes up before him like the post of a door, and the open palm behind it
     guard: tl(.36, [], [
       [.07, { hips: [2, -6, 0], chest: [4, 6, 0], look: [2, 0, 0], root: [0, -.07, -.05], kL: [.03, 0, .12], kR: [.05, 0, -.12], R: [[-.14, -.52, .84], [.16, .06, .98], [.22, .97, -.06]], L: [[.40, -.62, .68], [-.44, .40, .80]] }, 'o'],

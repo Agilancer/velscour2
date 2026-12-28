@@ -9,6 +9,10 @@ The owner threw the round below out: heroes crouched, blows were typed, hands sa
 | [25](../critics/round25) | the Ninja's flinches, shields behind their men, the Lancer sinks 18 cm on every second step | fifteen: those three and the Dragoon came through; the Ninja was withdrawn, Paladin, Dragon Knight, Lancer and Death Knight went back |
 | [26](../critics/round26) | Paladin: right arm through his shield (blow 1, Smite). Lancer: still 12 cm lower on one step; the door through his breast in Sweeping Cleave. Dragoon: the disc before his face in four skills | seventeen: all but these three |
 | [27](../critics/round27) | to confirm the cures of round 26, and all twenty after the balance of the steps and the flinches were changed for everybody | sixteen stand with 8 from all three; back: Paladin (7.5, 8, 7.5), Lancer (7.5, 7.5, 8), Dragoon (8, 8, 7.5), Dragon Knight (8, 7.5, 8): one step longer than the other, hips turned off the way, the weapon through the shield |
+| [28](../critics/round28) | all twenty after those cures; nothing of round 27 left | nineteen; the Gunner back with 7.5 from one of the three: his steps 1.18 and .92 m long. The cause lay in the suits, not in the motion: ankle bones beside the boots (HANDOFF 10.2) |
+| [29](../critics/round29) | all twenty once more, boots measured on the leather | **twenty of twenty, 8 to 8.5, no must.** Named by all three as the weakest thing left: some hardly react when struck from the front |
+| [30](../critics/round30) | only that, `hurt` and `hurt2` out of better recordings, and four shields | sixteen; back: Vampire (rapier through his thigh), Lancer (door before the face), Ninja (right arm turns over in one picture), Dragoon (spear through his leg, older than the round) |
+| [31](../critics/round31) | all twenty after the cure: what they hold makes way while they reel | **twenty of twenty, 8 to 8.5, no must.** Changed after it, seen by its maker only: the Rogue's right hand comes home calmly again (as in round 30), the Paladin's shield stays below his face in `hurt` |
 
 ## Before that: the nineteen after the Paladin
 

@@ -135,7 +135,15 @@ async function read(url, maxTex, aniso, crease, prop, plain) {
     for (const j of J) bones.push({ name: g.nodes[j].name, parent: at.has(parent.get(j)) ? at.get(parent.get(j)) : -1, pos: g.nodes[j].translation });
     g.nodes.forEach((nd, i) => { if (nd.name && nd.name[0] === '@') points[nd.name.slice(1)] = { bone: at.get(parent.get(i)), pos: nd.translation }; });
   }
+  if (extras.cuts) ankles(bones, geo, extras.whole || [0, geo.index.count]);          // a suit of a hero
   return { url, geo, bones, points, tex, extras, cutout: m.alphaMode === 'MASK', open: /\*$/.test(g.asset?.generator || ''), height: extras.height || 1.8 };
+}
+
+/** Bones where the leg is. The figures stood with their boots side by side, but their ankles were laid in up to 13 cm one before the other: whoever stepped evenly with his bones showed one long step and one short one, and whoever stepped evenly with his boots sank with every other step (round 28 of the critics; tools/tests/limp.mjs). Half the difference comes out of each ankle, half of that out of each knee. What both ankles have in common is how a foot is made, and stays. */
+function ankles(bones, geo, [from, many]) {
+  const at = [], Z = [[], []], P = geo.attributes.position, J = geo.attributes.skinIndex, K = geo.attributes.skinWeight; bones.forEach((b, i) => { at[i] = b.pos[2] + (b.parent >= 0 ? at[b.parent] : 0); }); const n = Object.fromEntries(bones.map((b, i) => [b.name, i])), side = bones.map((b) => (/^(foot|toe)[LR]$/.test(b.name) ? 'LR'.indexOf(b.name.slice(-1)) : -1)); if (n.footL === undefined || n.footR === undefined || n.shinL === undefined || n.shinR === undefined) return;
+  for (const v of new Set(geo.index.array.subarray(from, from + many))) { let best = 0, j = 0; for (let c = 0; c < 4; c++) { const k = K.getComponent(v, c); if (k > best) { best = k; j = J.getComponent(v, c); } } if (side[j] >= 0) Z[side[j]].push(P.getZ(v)); } if (Z[0].length < 8 || Z[1].length < 8) return;
+  const [l, r] = Z.map((z, q) => { z.sort((x, y) => x - y); return (z[Math.floor(z.length * .03)] + z[Math.floor(z.length * .97)]) / 2 - at[n['foot' + 'LR'[q]]]; }), half = (l - r) / 4; for (const [s, k] of [['L', half], ['R', -half]]) for (const b of ['shin', 'foot']) { const B = bones[n[b + s]]; B.pos = [B.pos[0], B.pos[1], B.pos[2] + k]; }
 }
 
 /** A posable copy: a SkinnedMesh sharing the geometry, with its own bones. */

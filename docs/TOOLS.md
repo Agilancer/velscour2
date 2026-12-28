@@ -647,7 +647,7 @@ Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can 
 
 ```text
 Is the shield where a shield belongs when he strikes? Every blow, deed and skill of whoever carries one: the middle of the shield behind his hips, or its face turned to the rear, in the instants from .06 s before to .20 s after each hit.
-  node tools/tests/covered.mjs [paladin ...] [v=1: every deed, the worst first] [trace=swing7: where the shield is, picture by picture]      without a browser, about 15 s for all four
+  node tools/tests/covered.mjs [paladin ...] [v=1: every deed, the worst first] [whole=.2: whose face is behind the board for more than .2 s at any time of the deed, only named, no fault] [trace=swing7: where the shield is, picture by picture]      without a browser, about 15 s for all four
 face: seen from where the game's camera stands (35 degrees to his left, 52 up) or from the critics' sheets (24 up), the board lies before his head for more than .08 s round a hit: a body without a head. behind: the middle of the shield further than 12 cm behind the hips; rear: its face looks more than 115 degrees away from the foe. Either for more than .08 s is a fault: his line of docs/briefs/weapons_in_hand.md says the shield stays between him and the foe. Deeds in which it is meant to go there: MEANT.
 ```
 
@@ -744,7 +744,7 @@ A whole flight through the Sky Lanes, from the mooring tower to the mooring towe
 ```text
 Whoever is struck gives way, and his weapon goes with him: how far trunk and head go over in every flinch, how far and how fast the weapon turns, how near its blade comes to his own neck. The Ninja's sword whirled round his fist and through his throat (round 25).
   node tools/tests/flinch.mjs [ninja ...] [v=1]      without a browser, half a minute for all twenty; v=1: every flinch, not only the faults
-A fault: the weapon turns more than 90 degrees or faster than 2,400 a second, or its blade comes within 14 cm of neck or head and nearer than it stands there anyway; trunk and head together (the greater of the two) go over by less than 9 degrees. hurt4 is the great one that staggers him: there the weapon may go where it wants.
+A fault: the weapon turns more than 90 degrees or faster than 2,400 a second, or its blade comes within 14 cm of neck or head and nearer than it stands there anyway; trunk and head together (the greater of the two) go over by less than 9 degrees; struck from the front (hurt, hurt2) the breast goes back, away from the blow, by less than 18 degrees or later than .2 s: "over" alone called a bow into the blow a good flinch, and what three critics saw was a hero to whom nothing happens. A lute has no blade and hangs on the man: it is let off, and looked at. hurt4 is the great one that staggers him: there the weapon may go where it wants.
 ```
 
 ### `tools/tests/flip.mjs`
@@ -941,7 +941,7 @@ Shared by every headless script: a static server on a free port and a Chromium p
 ```text
 Does anybody limp? Walk and run of every hero, armed, the stride cut into its two halves (left boot ahead, right boot ahead): how high head and hips are carried in each. Three critics saw the Lancer sink 18 cm on every second step (round 25); `upright.mjs`, which takes the mean of a whole stride, had not.
   node tools/tests/limp.mjs [lancer ...]      without a browser, a few seconds for all twenty
-A fault: the head is carried more than 5 cm lower over one half than over the other or more than 7 cm at the same moment of both steps, dips more than 5 cm deeper in the first strides after standing than later, goes up and down by more than 18 cm in the walk, 26 in the run, or one step is more than 8 cm longer than the other (boot to boot at their furthest; round 27: 1.35 m and .97 m, and this test had looked at heights only).
+A fault: the head is carried more than 5 cm lower over one half than over the other or more than 7 cm at the same moment of both steps, dips more than 5 cm deeper in the first strides after standing than later, goes up and down by more than 18 cm in the walk, 26 in the run, or one step is more than 5 cm longer than the other (boot to boot at their furthest, the mean of some twenty; the leather is measured, not the bone: round 27 saw 1.35 m and .97 m where this test had looked at heights only, round 28 saw 1.29 to 1 where it had looked at ankles).
 ```
 
 ### `tools/tests/locktop.mjs`
@@ -1265,6 +1265,14 @@ What is put away, does it hang where it should? A hero whose weapon hangs at the
 ```text
 What stands about and breaks in the places that are laid by hand (train, ship, siege, town): how many, how many kinds, how many on top of another, and how many stand where no way opens when they go.
   node tools/tests/strewn.mjs [seeds=3]        a second. The other lands: tools/tests/wreck.mjs
+```
+
+### `tools/tests/struck.mjs`
+
+```text
+What a hero holds while he is struck from the front (hurt, hurt2): does it hide his face, does it go through his own leg, does an arm turn over? A chest that goes back takes the arms along: a door rose before the face, a rapier went through its own thigh, and the Ninja's arm rolled by 180 degrees in one picture. Three critics saw it (round 30); inside.mjs, whose thighs are thin sticks, did not.
+  node tools/tests/struck.mjs [heroes] [v=1: every one, not only the faults]      without a browser, ten seconds for all twenty
+A fault: more than half of the face lies behind what he holds for longer than .08 s, seen from in front or from his front left at the height of a man's eye; weapon or staff is more than 2 cm inside thigh or shin (8.5 and 6 cm thick) and 3 cm deeper than it is while he stands; upper arm or forearm turns by more than 60 degrees from one picture to the next. The cure: `CLEAR`, `LOW` and `SHOVE` in src/anim/heroes.js.
 ```
 
 ### `tools/tests/stuck.js`

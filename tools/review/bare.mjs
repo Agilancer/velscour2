@@ -10,3 +10,9 @@ let seed = +(process.env.SEED || 7); Math.random = () => { seed = (seed + 0x6D2B
 export const imp = (f) => import(pathToFileURL(path.join(root, f)).href);
 /** A whole hero, dressed and armed, standing at the origin. */
 export async function hero(cls) { const THREE = await import('three'), { Wardrobe, ASSETS } = await imp('src/game/body.js'); ASSETS.tex = 0; return new Wardrobe({ S: new THREE.Scene(), Q: { lod: 1 }, sight: { jobs: new Set() } }).hero(cls); }
+/** The leather of both boots as it is drawn, not the bones in it: returns (0 left, 1 right) => [heel, toe] along the way he goes, in metres. Call it again after he was dressed. The critics measure from toe to toe, and a boot may lie 12 cm off its ankle. */
+export async function leather(b, most = 160) {
+  const { Vector3 } = await import('three'), V = [[], []], p = new Vector3(); b.root.updateMatrixWorld(true);
+  b.root.traverse((m) => { if (!m.isSkinnedMesh) return; for (let q = m; q; q = q.parent) if (!q.visible) return; const J = m.geometry.attributes.skinIndex, K = m.geometry.attributes.skinWeight, B = m.skeleton.bones, I = m.geometry.index, d = m.geometry.drawRange, on = new Set(); for (let k = d.start; k < Math.min(I.count, d.start + d.count); k++) on.add(I.getX(k)); for (const i of on) { const w = [0, 0]; let all = 0; for (let c = 0; c < 4; c++) { const k = K.getComponent(i, c), n = B[J.getComponent(i, c)]?.name || ''; all += k; if (/^(foot|toe)L$/.test(n)) w[0] += k; if (/^(foot|toe)R$/.test(n)) w[1] += k; } for (const q of [0, 1]) if (w[q] > .6 * all) V[q].push([m, i]); } });
+  for (const q of [0, 1]) { const e = Math.ceil(V[q].length / most); V[q] = V[q].filter((_, i) => i % e === 0); } return (q) => { const z = V[q].map(([m, i]) => { m.getVertexPosition(i, p); return p.applyMatrix4(m.matrixWorld).z; }).sort((x, y) => x - y); return [z[Math.floor(z.length * .03)], z[Math.floor(z.length * .97)]]; };
+}

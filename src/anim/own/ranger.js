@@ -14,7 +14,7 @@ const PULL = 92, FREE = 4, LOW = [[.60, -.74, .26], [.34, -.52, .78], [.02, .86,
 const over = (mo, at, ev, keys, o) => { const c = act(mo, at, ev, { out: .24, ...o }), own = (q) => (q.own ? { ...q, own: rise(q.own) } : q), P = keys.map(([t, q, ...e]) => [t, q.stoop ? own(rise(q)) : own(q), ...e]), K = told(c.dur, ev, P); return done(late(c, () => [...K.keys.map(([t, v, e]) => [t, Object.fromEntries(Object.entries(v).filter(([k]) => /^([afh]|fing|tip)[LR]$/.test(k) || (P.some((q) => q[0] === t && q[1].stoop) && /^(spine|chest|neck|head)$/.test(k)))), e]), ...P.filter((k) => k[1].own).map(([t, v, e]) => [t, v.own, e])].sort((a, b) => a[0] - b[0]))); };
 export default {
   // one hip out over the front foot, the bow's side
-  poise: poise(8.6, { root: [.16, 0, 0], hips: [0, -8, 9], spine: [0, 2, -6], chest: [-4, 6, -7], neck: [0, -2, 0], head: [-6, -4, 7], kR: [.05, 0, -.04] }, { root: [.10, 0, -.02], hips: [0, -5, 6], chest: [-3, 4, -4], head: [-5, 12, 2] }),
+  poise: poise(8.6, { root: [.175, 0, 0], hips: [0, -8, 9], spine: [0, 2, -6], chest: [-4, 6, -7], neck: [0, -2, 0], head: [-6, -4, 7], kR: [.05, 0, -.04] }, { root: [.10, 0, -.02], hips: [0, -5, 6], chest: [-3, 4, -4], head: [-5, 12, 2] }),
   stance: RA,
   runPose: { spine: [-18, 0, 0], chest: [-24, 18, 0], head: [-8, 0, 0], ...bent(23, { aL: [.66, -.72, -.20], fL: [.08, -.46, .88], hL: [.24, .10, .96], aR: [.32, -.86, -.40], fR: [.10, -.30, .95], hR: [0, .60, .80] }) },
   gait: { step: 1.04, carry: { L: [7, 14], R: [15, 13], turn: [8, 3] }, walk: 2.2, crouch: .04, armSwing: .14 },

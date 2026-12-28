@@ -58,7 +58,8 @@ A new pack, or the two who are missing: `python tools/voices.py <zip>`, then the
 | Air of a place | halfway between the old, nearly silent bed and what the pack suggested |
 | A skill in one movement | its clip plays whole at the cast and swallows its own landing lines |
 | A skill that flies, falls, waits or leaps | the book's phrase at the hand, the clip entered at its impact when it lands |
-| Lands and foes newer than the pack | 11 places borrow a related air (`LENT`), 44 voices of foes keep the ones made in the browser |
+| Lands and foes newer than the pack | 11 places borrow a related air (`LENT`), a lair has its own `beds` or else the air of its land, 57 voices of foes keep the ones made in the browser |
+| A room that is told to be quiet (`audio.quiet`) | is quiet for recordings too; whoever lets `step` through lets the boots on every ground through |
 | Comparing | `?sounds=old` plays the game as it was before the pack |
 | A new pack | `python tools/sounds.py <zip>`; it keeps the gains already measured. The WAV masters stay outside the repository |
 

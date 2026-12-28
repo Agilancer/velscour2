@@ -1,0 +1,19 @@
+// When does a recording strike, with which hand and which way, and how deep does he go for it? Reads assets/motion/*.bin; no picture, no browser, a second for all of them.
+//   node tools/motion/strikes.mjs [set or set/name ...] [hand=R|L|both] [most=5]
+// One line a strike: second, m/s of the point he would hold (three quarters of a leg from the fist), where it goes (down, up, across to his left or right, ahead), where it is (height in legs over the floor),
+// the elbow's room, how low the hips are (1 = as he stands), how far the back is bent (degrees), how far the boots are apart. `begin`: when that hand set out; `rest`: when it has come to rest.
+import fs from 'node:fs'; import { open, move, names, sample, SIZE, P } from '../../src/anim/motion.js';
+const args = process.argv.slice(2), o = Object.fromEntries(args.filter((a) => a.includes('=')).map((a) => a.split('='))), want = args.filter((a) => !a.includes('=')), dir = new URL('../../assets/motion/', import.meta.url);
+const sets = fs.readdirSync(dir).filter((f) => f.endsWith('.bin')).map((f) => f.slice(0, -4)), all = []; for (const s of sets) { const b = fs.readFileSync(new URL(s + '.bin', dir)); open(s, b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); for (const n of names(s)) all.push(s + '/' + n); }
+const rot = (q, i, x, y, z) => { const a = q[i], b = q[i + 1], c = q[i + 2], w = q[i + 3], u = 2 * (b * z - c * y), v = 2 * (c * x - a * z), t = 2 * (a * y - b * x); return [x + w * u + b * t - c * v, y + w * v + c * u - a * t, z + w * t + a * v - b * u]; }, add = (...v) => v.reduce((a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]), M = .9;
+const tip = (p, s) => add([p[P], p[P + 1], p[P + 2]], rot(p, 4, 0, .16, 0), rot(p, 8, s ? -.2 : .2, .3, 0), rot(p, 28 + s * 4, 0, .313, 0), rot(p, 36 + s * 4, 0, .319, 0), rot(p, 44 + s * 4, 0, .08, .75));
+const pick = want.length ? all.filter((n) => want.some((w) => n === w || n.startsWith(w + '/') || (w.includes('/') && n.startsWith(w)))) : all.filter((n) => !move(n).loop || /attack/.test(n)), F = 60, p = new Float64Array(SIZE), most = +(o.most || 5), hands = { R: [1], L: [0] }[o.hand] || [1, 0];
+for (const n of pick) {
+  const m = move(n), k = Math.max(3, Math.round(m.dur * F)), T = [[], []], B = []; for (let i = 0; i <= k; i++) { sample(m, i / F, p); T[0].push(tip(p, 0)); T[1].push(tip(p, 1)); const s = rot(p, 8, 0, 1, 0); B.push([p[P + 1], Math.acos(Math.min(1, s[1])) * 57.3 * Math.sign(s[2] || 1), Math.hypot(p[P + 3] - p[P + 6], p[P + 5] - p[P + 8])]); }
+  const top = Math.max(...B.map((b) => b[0])); console.log(`${n}  ${m.dur.toFixed(2)} s, hips never under ${(Math.min(...B.map((b) => b[0])) / top).toFixed(2)}`);
+  for (const h of hands) {
+    const V = T[h].map((_, i) => { const a = T[h][Math.max(0, i - 2)], b = T[h][Math.min(k, i + 2)], d = (Math.min(k, i + 2) - Math.max(0, i - 2)) / F; return [(b[0] - a[0]) * M / d, (b[1] - a[1]) * M / d, (b[2] - a[2]) * M / d]; }), S = V.map((v) => Math.hypot(...v)), hi = Math.max(...S), w = S.slice(), L = [];
+    while (L.length < most) { const i = w.indexOf(Math.max(...w)); if (w[i] < Math.max(3.5, hi * .4)) break; let a = i, b = i; while (a > 0 && S[a] > S[i] * .25) a--; while (b < k && S[b] > S[i] * .25) b++; for (let j = Math.max(0, i - 9); j <= Math.min(k, i + 9); j++) w[j] = 0; L.push([i, a, b]); }
+    for (const [i, a, b] of L.sort((x, y) => x[0] - y[0])) { const v = V[i].map((c) => c / S[i]), way = [v[1] < -.45 ? 'down' : v[1] > .45 ? 'up' : '', v[0] > .45 ? 'to his left' : v[0] < -.45 ? 'to his right' : '', v[2] > .45 ? 'ahead' : v[2] < -.45 ? 'back' : ''].filter(Boolean).join(' '); console.log(`   ${h ? 'R' : 'L'} ${(i / F).toFixed(2)}  ${S[i].toFixed(0).padStart(3)} m/s  ${way.padEnd(26)} at ${T[h][i][1].toFixed(2)} high, ${T[h][i][2].toFixed(2)} ahead   begin ${(a / F).toFixed(2)} rest ${(b / F).toFixed(2)}   hips ${(B[i][0] / top).toFixed(2)} back ${B[i][1].toFixed(0)} boots ${B[i][2].toFixed(2)}`); }
+  }
+}

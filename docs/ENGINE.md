@@ -91,6 +91,9 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 | `home` | from this second on the body flows back into its stance. Set by itself for every gesture that is not held |
 | `strain` | from this second on a held beam pushes back at him who holds it: he leans in, gives way, catches himself |
 | `hold`, `full`, `flat`, `gone` | stays at the end; takes the whole body; feet flat; the weapon is out of the hand |
+| `palm: [from, to]` | the free hand strikes open: fingers up, the heel of the hand at the foe (seconds) |
+| `post: [from, to]` | the staff surely stands on the floor in this time, however fast the hand moves |
+| `tip: [from, to, forwards, to his left]` | what stands on the open palm (jar, skull, drum, idol) is tipped over its rim: seconds, degrees |
 | `gait.step`, `leap`, `carry` | length of a stride walking and running; how far each arm swings from the shoulder, how far the shoulders turn, how late the forearm follows |
 | `chin` | how many degrees over the horizon he may look while it plays (see `gaze`) |
 | `ward` | how the shield makes way for the weapon: written by `tools/motion/ward.mjs`, hung on the deeds by `warded()` in `own/kit.js` |

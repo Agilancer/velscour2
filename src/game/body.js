@@ -77,7 +77,7 @@ export class Body {
     for (const [m, mat] of O.mats) if (!O.meshes.has(m)) { O.mats.delete(m); this.discard(mat); }
     if (this.rig) { this.rig.dressed = (this.rig.dressed || 0) + 1; this.rig.wears = () => [...O.meshes].filter(([, k]) => k.visible).map(([m, k]) => [m, k.geometry]); }
     O.each((k) => { shadowLow(k); k.castShadow = k.receiveShadow = true; }); }
-  /** Put models in hands: {R, L, back}: {model, scale}. */
+  /** Put models in hands: {R, L, back, sheath}: {model, scale}. */
   hold(h, kind, what) { this.pickUp(); const easy = this.rig?.easy; if (easy) this.rig.change(false, 'now'); if (this.rig) this.rig.dressed = (this.rig.dressed || 0) + 1; for (const m of Object.values(this.hands)) if (m) { m.removeFromParent(); this.discard(m.material); } this.hands = {}; for (const k in h) { if (!h[k]) continue; const g = h[k].model, m = new THREE.Mesh(cutGeo(g, 255, this.lod), this.material(g, true)); m.userData.held = true; shadowLow(m); m.scale.setScalar(h[k].scale || 1); stout(m, g); m.userData.hook = /_rang$/.test(g.name || ''); m.userData.g = g; m.castShadow = m.receiveShadow = true; m.userData.top = g.geo.boundingBox.max.y; m.userData.g = g; this.hands[k] = m; } if (this.rig) { this.rig.model = this.model; this.rig.glove = this.outfit?.worn.gloves; } this.arms = arm(this.o, this.rig, this.hands, kind, what); if (easy) this.rig.change(true, 'now'); return this; }
   /** Nobody about who wants anything from him: weapon and shield go onto hip and back, and into his hands again when somebody comes (own/<class>.js, peace). now: at once, for somebody nobody has looked at yet. */
   peace(on, now) { const R = this.rig; if (!R?.def.peace) return; this.calm = on; if (now) { R.stop(.01); R.change(on, 'now'); } }
@@ -203,9 +203,9 @@ export class Wardrobe {                                                       //
   async dress(b, gear) {
     b.redress = true;
     const ticket = b.dressing = (b.dressing || 0) + 1;
-    const K = KIT_HANDS[b.cls], worn = {}, need = []; for (const s of ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots']) if (gear[s]?.suit) need.push(`${gear[s].cls}_${gear[s].suit}`); const w = gear.weapon?.model || K.show[0], off = K.twin ? gear.offhand?.model || w : gear.offhand?.model || K.show[1], back = K.back ? gear.offhand?.model || K.show[2] : null; for (const n of [w, K.back || K.mainKind === 'lute' ? null : off, back]) if (n) need.push('w_' + n); await this.fetch(need, true).catch(() => {});
+    const K = KIT_HANDS[b.cls], worn = {}, need = []; for (const s of ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots']) if (gear[s]?.suit) need.push(`${gear[s].cls}_${gear[s].suit}`); const w = gear.weapon?.model || K.show[0], off = K.twin ? gear.offhand?.model || w : gear.offhand?.model || K.show[1], back = K.back ? gear.offhand?.model || K.show[2] : null, sheath = HEROES[b.cls].peace?.slung?.sheath; for (const n of [w, K.back || K.mainKind === 'lute' ? null : off, back, sheath]) if (n) need.push('w_' + n); await this.fetch(need, true).catch(() => {});
     if (b.disposed || ticket !== b.dressing) return b;
     b.redress = false;
-    for (const s in gear) if (gear[s]?.suit) worn[s] = this.ready[`${gear[s].cls}_${gear[s].suit}`]; b.dress(worn); const g = (n, scale) => (n && this.ready['w_' + n] ? { model: this.ready['w_' + n], scale } : null); b.hold({ R: g(w, K.scale), L: K.back || K.mainKind === 'lute' ? null : g(off, K.scaleL ?? (K.twin ? K.scale : 1)), back: g(back, 1) }, K.off, K.offKind); return b;
+    for (const s in gear) if (gear[s]?.suit) worn[s] = this.ready[`${gear[s].cls}_${gear[s].suit}`]; b.dress(worn); const g = (n, scale) => (n && this.ready['w_' + n] ? { model: this.ready['w_' + n], scale } : null); b.hold({ R: g(w, K.scale), L: K.back || K.mainKind === 'lute' ? null : g(off, K.scaleL ?? (K.twin ? K.scale : 1)), back: g(back, 1), sheath: g(sheath, 1) }, K.off, K.offKind); return b;
   }
 }

@@ -2,7 +2,7 @@
    python3 tools/motion/pack.py <folder of npz> [assets/motion]      also prints each move: length, stride, and when hands and feet strike
 A loop loses its travel and starts on the left footfall; other moves lose the smooth part of theirs, which is kept beside them (r). Frames that can be guessed from their neighbours are left out."""
 import numpy as np, sys, os, glob, json, re, struct, hashlib
-SETS = dict(rokoko='Rokoko', sword='Pro_Sword_and_Shield Lite_Sword_and_Shield', great='Great_Sword', bow='Pro_Longbow Longbow_Locomotion Lite_Longbow', magic='Pro_Magic Magic_Spell Magic_Locomotion Lite_Magic', axe='Pro_Melee_Axe', beast='Creature Creature_NPC', dead='Scary_Zombie', plain='Locomotion Action_Adventure', paladin='Paladin')
+SETS = dict(rokoko='Rokoko', gait='Gait', strike='Strike', sword='Pro_Sword_and_Shield Lite_Sword_and_Shield', great='Great_Sword', bow='Pro_Longbow Longbow_Locomotion Lite_Longbow', magic='Pro_Magic Magic_Spell Magic_Locomotion Lite_Magic', axe='Pro_Melee_Axe', beast='Creature Creature_NPC', dead='Scary_Zombie', plain='Locomotion Action_Adventure', paladin='Paladin')
 FREE = 'ranger wizard necromancer barbarian dragoon totem_master death_knight arcane_sorcerer carrion_witch bard slime_lord boomerang_knight lancer dragon_knight gunner monk rogue ninja vampire'.split()          # each of them has a set of free recordings of his own (rokoko.py), named after him without the strokes
 SETS.update({h.replace('_', ''): h.title() for h in FREE})
 OWN = {'paladin', 'rokoko', *(h.replace('_', '') for h in FREE)}                                                                        # sets one hero has for himself, fitted to his body (fit.py): turns on the spot stay in, and fewer pictures are left out, for he is looked at from near by
@@ -57,6 +57,8 @@ for S, packs in SETS.items():
             while name in clips: name += 'b'
             seen[h] = S + '/' + name; n = len(q); d = p[-1, 0] - p[0, 0]; d[1] = 0; dist = float(np.hypot(d[0], d[2])); c = dict(); base = os.path.basename(f).split('__')[1]; loop = bool(LOOP.search(base)) and not re.search('attack|death|idle_to|stop', base)
             p[:, :, [0, 2]] -= p[:1, :1, [0, 2]]; r = np.zeros((n, 2))
+            if loop and dist < .3 and re.search('walk|run|sprint|jog', base):          # taken on the spot, as on a treadmill: the boot that stands says how fast the floor went by, and that way is given back to him
+                tr = plant(q, p, rest.reshape(-1)[4], np.zeros(3))[1]; w = np.linspace(0, 1, n)[:, None]; p[:, :, 0] += w * tr[0]; p[:, :, 2] += w * tr[1]; d = np.array([tr[0], 0, tr[1]]); dist = float(np.hypot(*tr))
             if loop and dist > .3:                                                  # a way of going
                 r = np.linspace(0, 1, n)[:, None] * d[[0, 2]]; p[:, :, 0] -= r[:, :1]; p[:, :, 2] -= r[:, 1:]; u = d / dist; m = p[:, 0].mean(0); p[:, :, [0, 2]] -= m[[0, 2]]
                 a = ((p[:-1, 1] - p[:-1, 0]) * u).sum(1); pk = [i for i, v in peaks(np.concatenate([a[-3:], a, a[:3]]) - a.min(), 0, 8)]; pk = [i for i in range(n - 1) if a[i] == max(a[(i + j) % (n - 1)] for j in range(-7, 8))]; hi = [i for i in pk if a[i] > a.max() * .5] or [int(a.argmax())]; s = hi[0]; o = [(i + s) % (n - 1) for i in range(n - 1)] + [s]; q, p, k = q[o], p[o], k[o]; c['n'] = len(hi); c['go'] = [round(float(d[0] / len(hi)), 3), round(float(d[2] / len(hi)), 3)]; r[:] = 0

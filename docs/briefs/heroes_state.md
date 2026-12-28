@@ -1,8 +1,20 @@
-# The nineteen after the Paladin: where they stand
+# The twenty heroes: how they move, and where they stand
+
+## Afresh, 27 and 28 December 2026: out of recordings, upright, seen from nine sides
+The owner threw the round below out: heroes crouched, blows were typed, hands sat on the pommel, and everybody had looked from two sides only. What was read about each weapon: [`weapons_in_hand.md`](weapons_in_hand.md); how it is made: [`motion_method.md`](motion_method.md); how it is judged: [`critics_nine_views.md`](critics_nine_views.md).
+
+| Round | What it found | Approved by all three |
+|---|---|---|
+| [23](../critics/round23), [24](../critics/round24) | whole kit beside the Before; staffs in the air, weapons pointing behind him at the hit, forearms wrung | twelve of the fifteen shown; Totem Master, Arcane Sorcerer and Carrion Witch went back |
+| [25](../critics/round25) | the Ninja's flinches, shields behind their men, the Lancer sinks 18 cm on every second step | fifteen: those three and the Dragoon came through; the Ninja was withdrawn, Paladin, Dragon Knight, Lancer and Death Knight went back |
+| [26](../critics/round26) | Paladin: right arm through his shield (blow 1, Smite). Lancer: still 12 cm lower on one step; the door through his breast in Sweeping Cleave. Dragoon: the disc before his face in four skills | seventeen: all but these three |
+| [27](../critics/round27) | to confirm the cures of round 26, and all twenty after the balance of the steps and the flinches were changed for everybody | open |
+
+## Before that: the nineteen after the Paladin
 
 At the owner's word ("use the same process for the rest of the player characters", "Be sure to use rokoko in blender too", "Make sure his leg width/stance looks right"). The recipe is the Paladin's ([`paladin_state.md`](paladin_state.md)). Kept true by whoever worked last; as of 27 December 2026.
 
-## What each of them got
+### What each of them got
 1. **Free recordings** (Mesh2Motion and others, all CC0; 83 clips) brought on to his own bones with Rokoko in Blender: more plain blows, new falls, guards, hurts. They lie in a small set each, `assets/motion/<hero>.bin`.
 2. **Legs like a man's**: stand 30 to 45 cm across the ankles, walk 12 to 28, run 6 to 24 (`moves.track`, `stance.mjs`).
 3. **Ankles like a man's**: inside a deed the toes point where the knee bends, and a boot turns on its ball (`moves.ankle`, `ankle()`, `balls()`, `pivot()` in `src/anim/rig.js`). 686 folded ankles in the twenty became about 86, and the cure pass went on from there (`ankles.mjs`).
@@ -10,7 +22,7 @@ At the owner's word ("use the same process for the rest of the player characters
 5. **The dead lie**: their cloth sinks on them, the Dragoon's wings and the Sorcerer's ring of moons fold (`tools/rig/joint.py`, `flop()`).
 6. **Hands that hold**: foils and daggers up under the guard, thumbs round the haft (`tools/rig/thumb.py`). **Loose cloth** hung on what it grows from in seven suits (`tools/rig/bind.py`). The Carrion Witch's coarse figure, torn since her first day, made anew (`tools/forge/coarse.py`).
 
-## The critics
+### The critics
 **Round 21 ([folder](../critics/round21), `motion_<trade>_<group>.md`), the confirming round: all twenty approved by all three, no must.** Before it round 20 ([folder](../critics/round20)): eighteen of nineteen, the Death Knight sent back (7.5 from one); his new moves are in the game since.
 
 | Hero | Artist | Animator | Designer |

@@ -126,7 +126,7 @@ The game's bodies without a browser: node builds a whole hero, skeleton, weapons
 
 ```text
 The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
-  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists,eight: stand, walk, run and clips= frozen and seen from all eight sides and from above] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [round=1: from all eight sides instead, one row a side] [raw=sword/*,great/slash: these recordings as they were taken, with like=slash|attack only those of that name] [rev=1b6c5ed: with the motion code of that commit, for a Before] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
@@ -248,6 +248,13 @@ Several heroes in the game renderer, one browser after another, one under the ot
   PX=480 (one shot, dots), COLS=6 (shots in a row). Example: tools/review/heroes.sh out.jpg front,face,gameB bard monk
 ```
 
+### `tools/review/hilts.mjs`
+
+```text
+Where does the hand hold it? Every weapon of every hero in his own fist, close by, the weapon upright and seen from its flat side: is the fist under the guard (sword), over the end knob (axe, mace), and does the pommel show below it?
+  node tools/review/hilts.mjs <outdir> [class...] [kinds=sword,katana] [own=1: only what each hero begins with] [side=1: the edge as well] [cell=190]    -> <outdir>/hilts.jpg and a table: how much of the weapon is below the middle of the fist, how much above, in cm
+```
+
 ### `tools/review/horns.js`
 
 ```text
@@ -317,6 +324,17 @@ node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft
 ```text
 The neighbour test: every open land side by side on an upright phone, the hero in front of the greatest thing in it, nothing of the interface in the way.   node tools/review/neighbours.js <out.jpg> [only=crowfield,ruined_temple] [room=great] [cols=6] [q=mid] [side=3]
 A new land must be told from all the others at a glance. Without only= it is docs/look/lands_portrait.jpg: make it again whenever a land opens. room=3: the middle of its fourth room instead.
+```
+
+### `tools/review/nine.py`
+
+```text
+The critics' sheets for motion: every hero from eight sides and from above, After under Before, large enough to judge, never more than ten rows a picture.
+   python tools/review/nine.py <outdir> [rev=1b6c5ed] [jobs=3] [only=eight,deeds,skills,falls,hands] <hero...>
+   -> <outdir>/<hero>/eight_1.jpg ...   stand, walk, run and the hit of every blow; each row twice: BEFORE (rev) above, AFTER below
+      <outdir>/<hero>/deeds_1.jpg ...   every blow and every other deed in ten moments          skills_1.jpg ...  the 35 skills and the two signs in ten moments
+      <outdir>/<hero>/falls_1.jpg       hurt from all sides, guard, death                        hands_1.jpg       both hands from near by
+   Needs Pillow; the browser comes from bench.mjs. A hero takes about a minute and a half with three jobs.
 ```
 
 ### `tools/review/pairs.py`
@@ -527,7 +545,7 @@ The sheet of the vermin book (assets/ui/vermin.webp, 6 by 4) is made with: node 
 ### `tools/review/viewer.html`
 
 ```text
-The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/film.js, tools/review/shot.js, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
+The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/film.js, tools/review/hilts.mjs, tools/review/shot.js, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
 ```
 
 ### `tools/review/wear.sh`
@@ -588,6 +606,14 @@ node tools/tests/armoury.js [classes=paladin,monk] [suits=0: only the first and 
 Two or three at a time, each with its share of the classes, take a minute or two; with nothing named it goes through all twenty.
 ```
 
+### `tools/tests/arrives.mjs`
+
+```text
+Is the weapon there when it counts? At the instant of a hit the striking end has to be before him and look at the foe: not still up over the shoulder, not long past. And whoever leans on a staff has its foot on the floor.
+  node tools/tests/arrives.mjs [heroes] [v=1: every blow with its numbers] [skills=1: every skill that strikes too] [up=30] [side=35] [win=.05]          no browser, seconds
+For every blow the best picture within `win` seconds of its hit counts: the striking end (or the boot of a kick, or the other hand's weapon) no more than `up` degrees above the hand that holds it, no more than `side` degrees off the way he faces, and at least 35 cm before his hips. A cut from the side passes there for an instant: that is enough. Found by the critics of round 23: the axes stood 60 degrees up when the wound was already counted.
+```
+
 ### `tools/tests/bal.sh`
 
 ```text
@@ -615,6 +641,14 @@ kill: how fast its skills, and everything that goes off by itself, wear down one
 ```text
 Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can fail must end in a game that runs on WebGL2, and be remembered for a week.
   node tools/tests/choice.js        under a minute; each case is a browser of its own
+```
+
+### `tools/tests/covered.mjs`
+
+```text
+Is the shield where a shield belongs when he strikes? Every blow, deed and skill of whoever carries one: the middle of the shield behind his hips, or its face turned to the rear, in the instants from .06 s before to .20 s after each hit.
+  node tools/tests/covered.mjs [paladin ...] [v=1: every deed, the worst first] [trace=swing7: where the shield is, picture by picture]      without a browser, about 15 s for all four
+face: seen from where the game's camera stands (35 degrees to his left, 52 up) or from the critics' sheets (24 up), the board lies before his head for more than .08 s round a hit: a body without a head. behind: the middle of the shield further than 12 cm behind the hips; rear: its face looks more than 115 degrees away from the foe. Either for more than .08 s is a fault: his line of docs/briefs/weapons_in_hand.md says the shield stays between him and the foe. Deeds in which it is meant to go there: MEANT.
 ```
 
 ### `tools/tests/cull.js`
@@ -645,7 +679,7 @@ Does what one hand holds run through the shield on the other arm? The haft as a 
 
 ```text
 Is any elbow wrung to a thread? Between upper arm and forearm the skin bears a turn of some 100 degrees; beyond that it pinches like the paper of a sweet. Every blow, deed, skill and sign of every hero, both arms. No browser, a minute.
-  node tools/tests/elbows.mjs [heroes] [v=1: the worst of each]        a movement fails when an elbow stands beyond 110 degrees for longer than .15 s
+  node tools/tests/elbows.mjs [heroes] [v=1: the worst of each]        a movement fails when an elbow stands beyond 110 degrees for longer than .15 s, or at all within .05 s of its hit: that is the picture everybody sees (critics, round 24)
 ```
 
 ### `tools/tests/engine.mjs`
@@ -705,6 +739,14 @@ A whole flight through the Sky Lanes, from the mooring tower to the mooring towe
   do=<script before the first step> · wait=<what must be true before the clock starts> · from=duel starts with that act · says what happened, how often the hero fell, and every error. It exits with 1 when the flight is not over in time or when anything threw.
 ```
 
+### `tools/tests/flinch.mjs`
+
+```text
+Whoever is struck gives way, and his weapon goes with him: how far trunk and head go over in every flinch, how far and how fast the weapon turns, how near its blade comes to his own neck. The Ninja's sword whirled round his fist and through his throat (round 25).
+  node tools/tests/flinch.mjs [ninja ...] [v=1]      without a browser, half a minute for all twenty; v=1: every flinch, not only the faults
+A fault: the weapon turns more than 90 degrees or faster than 2,400 a second, or its blade comes within 14 cm of neck or head and nearer than it stands there anyway; trunk and head together (the greater of the two) go over by less than 9 degrees. hurt4 is the great one that staggers him: there the weapon may go where it wants.
+```
+
 ### `tools/tests/flip.mjs`
 
 ```text
@@ -714,11 +756,20 @@ The cure: three boots did it (Rogue: Shadow Dance, Executioner's Blade; Necroman
   node tools/tests/flip.mjs [heroes] [far=14: so many cm count] [v=1: where the boot was, picture by picture]        SEED=3 before it throws other dice
 ```
 
+### `tools/tests/folded.mjs`
+
+```text
+Nobody crouches and nobody folds: how far every hero leans, how low his hips come and where his face looks, standing, walking, running and in every deed; and at the instant of a blow, is the weapon before him or behind him?
+  node tools/tests/folded.mjs [heroes] [v=1: every fault] [table=1: every deed with its numbers] [only=swing1,Fury]          no browser, some seconds a hero
+Faults: standing or walking with a trunk over 16 degrees (running 38) or hips under .90 of his height at attention (walking .84, running .80); in a deed a trunk over 42 degrees longer than .16 s, or hips under .74 longer than .30 s (.45 in a great stroke or after a leap); at the hit neither weapon nor other hand 15 cm before him.
+low=1 measures those too (with table=1 only=hurt: how deep a flinch goes). Free of it: what lies, kneels, falls or lands (die, pray, wake, hurt, leap, slam, dash, whirl, roll) whatever turns head over heels, and whatever says `deep: true`.
+```
+
 ### `tools/tests/forearm.mjs`
 
 ```text
-Does his own left arm, or a leg of his, come out through the painted side of his shield? The skin of the forearm (wrist to elbow, steel and all) and of both thighs and shins against the face of the board, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
-  node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
+Does his own left arm, his right one, or a leg of his, come out through the painted side of his shield? The skin of the forearm (wrist to elbow, steel and all) and of both thighs and shins against the face of the board, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
+  node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [only=swing4,Zeal] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
 ```
 
 ### `tools/tests/given.js`
@@ -855,6 +906,14 @@ Does what a hero holds run through his own body? The haft as a line from end to 
 Not judged: what is no longer in the hand. The dying let go of it (where it falls: fallen.mjs), a throw sends it off (`gone`), and whoever puts it away has it on his hip.
 ```
 
+### `tools/tests/jerk.mjs`
+
+```text
+Nobody jumps from one picture to the next: how far hips and head go within a sixtieth of a second in every deed of every hero, against the pictures before and after it. Where two recordings are set together, or a pose is not where the recording was, he drops or leaps by a hand's breadth in no time at all: the Dragon Knight's hips fell 20 cm in one picture as she stamped (round 25).
+  node tools/tests/jerk.mjs [dragon_knight ...] [v=1] [part=1/3]      without a browser, a minute and a half for all twenty; v=1: the worst five of each
+A fault: hips or head go more than 10 cm further within one picture than in the one before it and the one after it.
+```
+
 ### `tools/tests/lairs.js`
 
 ```text
@@ -875,6 +934,23 @@ Does he stand when he has struck? Every blow, skill and sign from the hit on: ho
 
 ```text
 Shared by every headless script: a static server on a free port and a Chromium page with WebGL.
+```
+
+### `tools/tests/limp.mjs`
+
+```text
+Does anybody limp? Walk and run of every hero, armed, the stride cut into its two halves (left boot ahead, right boot ahead): how high head and hips are carried in each. Three critics saw the Lancer sink 18 cm on every second step (round 25); `upright.mjs`, which takes the mean of a whole stride, had not.
+  node tools/tests/limp.mjs [lancer ...]      without a browser, a few seconds for all twenty
+A fault: the head is carried more than 5 cm lower over one half than over the other or more than 7 cm at the same moment of both steps, dips more than 5 cm deeper in the first strides after standing than later, or goes up and down by more than 18 cm in the walk, 26 in the run.
+```
+
+### `tools/tests/locktop.mjs`
+
+```text
+Is a pistol the right way up when it speaks? The lock belongs on top and the trigger guard below, from just before the shot until the recoil is over. The aim says where a barrel looks and nothing about how the forearm rolls: found by the critics of round 23, both pistols of the Gunner lay on their backs.
+  node tools/tests/locktop.mjs [heroes: gunner] [v=1: every shot with its numbers] [before=.05] [after=.12] [least=.6]          no browser, seconds; every blow, cast, throw, skill and sign
+Measured: the pistol's own top (its x, tools/forge) against the way that is up for a barrel that looks where this one looks: 1 on top, 0 on its side, -1 upside down. A barrel that points steeply at the sky or the floor, and one that hangs at rest behind the front of him, is not judged.
+The cure: moves.lock in own/<class>.js (rig.js, wrist(), then keeps the lock on top), and a forearm that lies nearly in line with the barrel (fR and hR to the same side): the wrist leans the barrel away from a forearm that comes to it from the side. A hand whose pistol has been thrown or put away (gone) is not judged while it is empty.
 ```
 
 ### `tools/tests/look.js`
@@ -939,6 +1015,13 @@ A whole night in a castle, from the bell to the dawn, on auto-play and without a
   shots=12,40,...  pictures at those seconds of the night · each=[["name","script"],...]  · do=<script before the first step> · says what happened in every assault, how the gate and the people fared, and every error
   ram=3,9 dawn=4,8 dark=5  pictures so many seconds after the first look at that assault, at the dawn, at the last darkness: <out>_ram9.png
   It exits with 1 when the night is not over in time, when nobody was left, or when anything threw. pictures: tools/tests/out/<out>_<second>.png
+```
+
+### `tools/tests/pace.mjs`
+
+```text
+Does anybody patter? How long a round of two steps takes each hero and how long one step is, at his own walk, at 2.2 m/s, as he begins to run and at 5 m/s. A man takes .9 s when he is quick and a whole second when he is heavy, and nobody is quicker on his feet walking than running.
+  node tools/tests/pace.mjs [heroes]        the cure: STEPS in src/anim/bearing.js, then tools/tests/upright.mjs (a step too long for the leg bends the knees)
 ```
 
 ### `tools/tests/paint.py`
@@ -1066,6 +1149,14 @@ kill: seconds one hero's ordinary round of skills needs for one ordinary enemy; 
 ```text
 Blow upon blow, as the game plays them: does a boot slip where one blow runs into the next? glide.mjs looks at each blow from the stand; here each begins out of the one before it, at the moment the game begins it (perform() in src/game/cast.js). A sole under 3 cm high and quicker than half a metre a second counts. 60 pictures a second, no browser.
   node tools/tests/seams.mjs [heroes] [most=25: centimetres allowed for one boot in one blow] [v=1: second by second]          a second a hero; no name: all twenty. The cure: `steps` on the blow that follows, first the boot that has furthest to go
+```
+
+### `tools/tests/sense.mjs`
+
+```text
+Does a blow make sense? Every blow, skill and sign, moment by moment: how far apart are his boots, is what he strikes with before him when it lands, where is his shield meanwhile, does the weapon trail behind him afterwards, does he look at whom he strikes, does he freeze. The owner saw what no test and no critic had said: the Paladin's sixth blow, legs apart, wide open, the mace hanging behind.
+  node tools/tests/sense.mjs [heroes] [v=1: every deed that is doubted] [deed="swing6,great": a table of these, every .04 s] [json=1]          no browser, ten seconds a hero, four at a time
+It names doubts, not faults: a leap, a whirl or a throw may do what a blow may not. Look at each in bench.mjs before you touch it.
 ```
 
 ### `tools/tests/shape.mjs`
@@ -1279,6 +1370,13 @@ played and compared as well, with each other and with all skills; a book without
   node tools/tests/unique.mjs [class,class] [--near 12] [--all: classes without a book count as failures]
 ```
 
+### `tools/tests/upright.mjs`
+
+```text
+Does anybody crouch? The owner: "NONE OF THE CHARACTERS SHOULD BE CROUCHING LIKE THAT." Nobody stands, walks or runs with bent knees and low hips; a deep pose belongs to a blow and is over with it.
+  node tools/tests/upright.mjs [heroes] [v=1]        browserless; for each hero the height of the hips (share of what they are with straight legs) and the bend of the straighter knee, standing, walking and running
+```
+
 ### `tools/tests/vigil.js`
 
 ```text
@@ -1342,6 +1440,14 @@ Has what he holds a weight, and has he? Two things no other test asks: (1) is th
 ```text
 Does an arm flicker? How far forearm and hand turn from one picture to the next, seen from the chest, in every clip, sign and gesture of every hero (motion.mjs sees the joints one by one: three small jerks are a big one). No browser, a minute.
   node tools/tests/whips.mjs [heroes] [lim=70: degrees a sixtieth of a second]
+```
+
+### `tools/tests/whole.mjs`
+
+```text
+Is every hero whole at every moment of every deed? One number that is not a number (a foot written with four numbers between feet of three) and he is gone from the picture until he dies.
+  node tools/tests/whole.mjs [heroes: all]          no browser, half a minute for all twenty; every clip, every skill, both signs, at 30 and at 60 pictures a second
+Found on 28 December 2026 by armoury.js ("reaches Infinity m"): the Totem Master's Earthen Wall.
 ```
 
 ### `tools/tests/world.mjs`
@@ -1640,6 +1746,59 @@ What critics found in the sculpt of a foe, mended: python tools/forge/mend.py na
   wings   arm, thumb and four fingers of bone with torn skin between them, two bones each side, so that they lag behind him (anim/brood.js, `hangs`)
   lamp    a sheet of light made anew: flames bright at the wick, and what stands near them lit by distance, not by a patch
 Afterwards tools/forge/relief.py --add <name>, relief.py --check, tools/tests/skins.py, and a look at it (tools/review/judge.js).
+```
+
+### `tools/forge/ninja.py`
+
+```text
+Builds the first suit of the Ninja from nothing but numbers: shape (ninja_shapes.py), skin on the bones, paint (ninja_paint.py). Costs nothing, may be run as often as one likes.
+
+    py tools/forge/ninja.py cut [piece ...]      shapes -> tools/tests/out/ninja/<piece>.npz (fine nets); what has not changed is kept
+    py tools/forge/ninja.py clay out.png         looks at them, uncoloured, through Blender
+    py tools/forge/ninja.py build                thins and spreads them (Blender, no window), hangs them on the bones, paints, writes assets/models/ninja_shadow.glb
+
+Needs a Python with numpy, scipy, Pillow, and Blender (BLENDER=path). From the old model only the bones, the two hands and the strip of face between the cloths are kept: tools/forge/source/ninja_old.npz.
+```
+
+### `tools/forge/ninja_arms.py`
+
+```text
+The Ninja's sword and what it sleeps in, out of numbers like his suit (ninja.py).
+    py tools/forge/ninja_arms.py scabbard|katana [out=...]       -> assets/models/w_night_scabbard.glb, w_night_katana.glb
+Both stand in one frame: grip at 0,0,0, blade along +Y, edge to -X. Hung with the same matrix the one lies in the other: the mouth is at y = .212, the end at y = .972, so 76 cm are to be drawn.
+```
+
+### `tools/forge/ninja_blend.py`
+
+```text
+The half of tools/forge/ninja.py that Blender does, without a window: thinning, spreading over the sheet, and a look at the bare shape.
+```
+
+### `tools/forge/ninja_build.py`
+
+```text
+Second half of tools/forge/ninja.py: from fine nets to the model in the game. See there.
+```
+
+### `tools/forge/ninja_old.py`
+
+```text
+Keeps from the Ninja's first model what no formula makes better: the strip of face with his eyes, and the two hands with their fingers, thumbs and weights. Run once, on the old model (git show 020f1706:assets/models/ninja_shadow.glb > old.glb).
+    py tools/forge/ninja_old.py old.glb          -> tools/forge/source/ninja_old.npz
+```
+
+### `tools/forge/ninja_paint.py`
+
+```text
+What the first suit of the Ninja is made of: for every dot of the sheet its colour, how rough, how much metal, and the small relief that no triangle carries. By place on the body, never by place on the sheet.
+Nearly black in the trunk and lighter in the limbs (all black he was one blot at the size of a phone: nobody saw what arm and leg did), and three stuffs one tells apart: leather (dull, brown-violet in the wear), steel (cold, bright only where something rubs), cloth (drinks the light). Red belongs to the scarf alone; violet is a thread here and there.
+```
+
+### `tools/forge/ninja_shapes.py`
+
+```text
+The first suit of the Ninja as pure shape: every piece is a distance field (metres, he stands facing +Z, his left is +X), drawn on a skeleton that is the same on both sides.
+tools/forge/ninja.py makes the model out of it; what a piece is made of is in ninja_paint.py. Nothing here is taken from a scan or a picture: numbers only.
 ```
 
 ### `tools/forge/pack.py`
@@ -2270,6 +2429,20 @@ Takes the wings of a winged man off his arms and gives them bones of their own: 
 
 ## Making: motion (`tools/motion`)
 
+### `tools/motion/balance.mjs`
+
+```text
+How far each hero's boots are moved so that both steps are equally long and the hips equally high over them (rig.js, even): he walks and runs for half a minute until it has settled, and the result is written into BALANCE of src/anim/bearing.js, so that the first step after standing is as even as the tenth.
+  node tools/motion/balance.mjs [heroes: all twenty] [dry=1: only say it]      without a browser, a few seconds. Work it out anew after every change of a walk or a run; tools/tests/limp.mjs is the test
+```
+
+### `tools/motion/cover.mjs`
+
+```text
+The shield covers its man while he strikes: for every deed in which it would hang behind him, look away from the foe, or lie before his face, a hundred places for the shield arm are tried, and the best one is kept: before him, face to the foe, upright and calm, clear of his right arm, his legs, his trunk, his weapon, and with his head to be seen from the game's camera (52 degrees up) and from the critics' sheets (24).
+  node tools/motion/cover.mjs <hero> [only=swing1,Smite] [v=1] [jobs=6] [worth=3: how much better it has to be before a deed is touched]        writes src/anim/own/<hero>_cover.js; the hero's file hangs it on with covered() (kit.js). A minute for a hero. Afterwards: ward.mjs, then covered.mjs, forearm.mjs, door.mjs, elbows.mjs
+```
+
 ### `tools/motion/fit.py`
 
 ```text
@@ -2341,6 +2514,15 @@ shoulders are wrong. Its pelvis hangs under a root that travels: taken off, else
 ```text
 What a recorded moment is in the words of a hero's own file (src/anim/own/<class>.js), so that something can be written on top that sets out from there: the directions of both arms, of what the right hand holds, and how the shield stands.
   node tools/motion/say.mjs <class> <set/name@second> ...        node tools/motion/say.mjs paladin paladin/idle4@0 paladin/slash@.67
+```
+
+### `tools/motion/strikes.mjs`
+
+```text
+When does a recording strike, with which hand and which way, and how deep does he go for it? Reads assets/motion/*.bin; no picture, no browser, a second for all of them.
+  node tools/motion/strikes.mjs [set or set/name ...] [hand=R|L|both] [most=5]
+One line a strike: second, m/s of the point he would hold (three quarters of a leg from the fist), where it goes (down, up, across to his left or right, ahead), where it is (height in legs over the floor),
+the elbow's room, how low the hips are (1 = as he stands), how far the back is bent (degrees), how far the boots are apart. `begin`: when that hand set out; `rest`: when it has come to rest.
 ```
 
 ### `tools/motion/ward.mjs`

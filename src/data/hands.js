@@ -13,6 +13,9 @@ export const KIT_HANDS = {
   gunner: K('gun', null, { twin: true, scale: 1.05 }), monk: K('monk', 'sutra', { show: ['lotus_staff', 'sutra_tome'] }), rogue: K('dagger', null, { twin: true }), ninja: K('katana', 'chucks', { show: ['night_katana', 'nunchaku'] }), vampire: K('rapier', 'chalice', { off: 'cup', show: ['blood_rapier', 'silver_chalice'] }),
 };
 export const WEAPONS = L;
+/** Where a sword is held: metres from the origin of its model up to the middle of the leading fist, which belongs right under the guard, with the pommel free below it (docs/style/gear.md). A second number is the middle of the other fist on a sword for two hands. Measured on every model; seen with tools/review/hilts.mjs. */
+export const HILT = { w_nail_sword: [.10], w_dragon_sword: [.10], w_fang_sword: [.11], w_jade_sword: [.10], w_saint_sword: [.115], w_ember_sword: [.10], w_black_dagger: [.03], w_ruby_dagger: [.02], w_violet_dagger: [.03], w_kris_dagger: [.02], w_executioner: [.195, .055], w_tomb_blade: [.18, .04], w_rib_blade: [.13, -.01], w_drowned_blade: [.045, -.055], w_frost_blade: [.10, -.04], w_hourglass_blade: [.16, .02] };
+for (const n of new Set([...L.mace, ...L.blunt, ...L.axe])) HILT['w_' + n] = [.06];          // a mace or an axe low on its haft, but a hand's breadth clear of the knob
 /** What is a line of one pixel on a phone is made stouter in the hand: [across the flat, through the thickness, along]. The critics counted. */
 const STOUT = { katana: [1.55, 1.3, 1.04], rapier: [1.75, 1.45, 1], dagger: [1.42, 1.25, 1.2], sword: [1.32, 1.15, 1], gun: [1.12, 1.42, 1.1], star: [1.45, 1.45, 1.2], dark: [1.7, 1.7, 1.25], spear: [1.2, 1.2, 1], bow: [1.15, 1.35, 1], chucks: [1.25, 1.25, 1] };
 export const STOUT_OF = Object.fromEntries(Object.entries(STOUT).flatMap(([k, v]) => (L[k] || []).map((n) => ['w_' + n, v])));

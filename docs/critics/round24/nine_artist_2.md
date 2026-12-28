@@ -1,0 +1,73 @@
+# Round 24, nine views, second go: the Character Artist, part 2
+
+Seven heroes: wizard, arcane_sorcerer, necromancer, carrion_witch, bard, monk, boomerang_knight. Judged: body, hands, stand, going, blows, casts, falls. No word about paint, light or effects.
+
+### wizard: 8 APPROVE
+Questions: 1 yes · 2 yes (every row) · 3 yes (fist a third below the star, both ends clear) · 4 yes in all four blows · 5 yes · 6 yes · 7 yes · 8 yes, but for one group (see 1)
+Works: both musts of last round are cured: in swing1 the shaft runs clear past his right hip with the star at the foe, in swing3 hand, staff and book are three things with air between them; the staff now stands on the floor beside him like a third leg, and swing2 opens like a door.
+1. [should] skills_2 rows 10 (Frost Nova), 16 (Deep Freeze), skills_3 rows 17 (Absolute Zero), 23 (Static Field), skills_4 row 32 (Singularity Lens), from the hit to the end: five times the staff upright at his right and the book moved by 30 cm; at game size it is the stand → 10: ram the butt down before the left boot with both hands on the shaft; 16: book pressed shut against the breast, head bowed; 17 may stay; 23: staff level at the height of the breast, held out before him; 32: the star lowered to the height of the belt, drawn in slowly.
+2. [should] skills_4 and skills_5, signature, 0.53 s (cast 0.50): in the instant of the cast the star is before his own belt and it is the butt that looks at the foe; at 0.38 s it was right → count the cast at 0.42 s, or hold the star 60 degrees further back until 0.52 s.
+3. [should] eight_1, walks, and the game's walk: the staff that is planted in the stand is carried past in the walk, butt at the height of the shin in all eight moments → butt on the floor from 0 to 40 % of the right hand's stride, 30 cm before the left boot.
+4. [should] deeds_1, cast, 0.10 s: the shaft crosses his face and breast from the left hip to over the right ear → draw it back outside the right shoulder, 25 cm to the right.
+5. [should] all sheets: the book is still never open → open on the palm in the stand and in the long casts, shut for walk and run.
+
+### arcane_sorcerer: 7.5 REJECT
+Questions: 1 yes · 2 yes (every row that has a BEFORE) · 3 yes (rod a third from its end, knob seen below the fist) · 4 yes (swing5 is cured: rod and orb both go to the foe) · 5 yes · 6 yes · 7 yes · 8 yes
+Works: swing3 has its whole arm back, a fencer's line from the orb to the star; swing5 now opens wide and comes down on the foe, the best finish of the three casters; Pulsar points where it burns; walk and run narrow and proud.
+1. [must] STILL, only moved on: eight_2, swing4, 0.23 s, from the front, the front left, the back and the back right (Star Missiles d in skills_1 is the same clip): the left sleeve is wrung to a thread at the elbow, the forearm with glove and orb hangs on the upper arm by a point. At 0.19 s and at 0.27 s (deeds_1) the arm is whole, so it is the way between two keys: the palm turns over the wrong way round. Shooting Star (skills_4 row 29), 0.20 s, begins to do the same → turn the forearm the short way from 0.17 to 0.28 s: no more than 70 degrees between upper arm and forearm, half of what is left in the upper arm, half in the wrist; then look at every frame, not every third, of each deed in which the orb goes from before the breast out to the left (swing4, cast, Falling Star, Black Hole, Shooting Star, Zodiac Wheel).
+2. [should] eight_2, swing3, from his right, and the game's swing3, 0.44 to 0.64 s: he still leans back from the hips by some 15 degrees, chin up, just when the star goes out; the measure forbids him this one thing → breastbone over the front knee, chin level, until 0.55 s.
+3. [should] falls_1, hurt, hurt2, hurtB, hurtL, hurtR: five times orb down 15 cm, rod in 10 cm; he hardly notices from where he was hit → turn the shoulder that was hit away by 20 degrees; in hurtB belly forward and head back.
+4. [should] skills_4, rows 26 (Singularity) and 28 (Star Chart), skills_3 row 25 (Neutron Star): the orb stays at his left cheek, only the rod goes up and down; three small signs that are one → Star Chart: orb held low before the belt, the rod draws a line over it from left to right; Neutron Star: both hands press the orb down to the knee.
+
+### necromancer: 8 APPROVE
+Questions: 1 yes · 2 yes (every row) · 3 yes · 4 yes in all five blows · 5 yes · 6 yes · 7 yes · 8 yes
+Works: swing3 has got its second half: skull lifted, wand brought down to the ground they stand on, from all nine sides; the great stroke stands on two legs; he bends over the grave in swing5 from the hips and not from the knees; quiet, thin, and dangerous.
+1. [should] deeds_1, cast, 0.33 to 0.48 s, and the game's cast: wand straight up at the sky, back bent backwards by some 15 degrees, face turned away to the skull; at the moment of the cast nothing looks at the foe → at 0.31 s let the wand fall forward to 30 degrees above the level, eyes along it.
+2. [should] skills_3 row 24 (Plague Spear), 0.33 to 0.48 s: the wand still ends between his own knees, tip beside his left ankle; the spear went out at 0.26 s → stop the arm at the height of the hip, tip half a metre before the front boot, and hold it there.
+3. [should] eight_1, swing2, 0.21 s, from the front: still the weakest of the five: elbow bent, hand hanging beside the hip → arm long, fist at the height of the breastbone, wand in one line with the forearm.
+4. [should] falls_1, hurt, hurt2, hurtL, hurtR: four blows, one answer: the wand 10 cm down, a knee unlocked → see the Arcane Sorcerer, point 3. hurt4 is the good one.
+5. [should] deeds_2, drink, 0.22 to 0.68 s: he lifts the skull over his own head so that it stands on his face like a hat → tilt it before the mouth, 15 cm lower, chin up to it.
+
+
+### carrion_witch: 8 APPROVE
+Questions: 1 yes (old, not folded) · 2 yes for body, feet and arms in every row; the crook alone stood better BEFORE (see 1) · 3 yes · 4 yes in all five blows · 5 yes · 6 yes · 7 yes · 8 yes, but for one group (see 2)
+Works: swing5 keeps the hook low before her instead of behind the hip, in swing3 the lantern is out in front, Moonlit Hex and Moon Moths are now two gestures; in the walk the crook comes down beside the front boot like a stick; two deaths that differ.
+1. [should] eight_1, stands, all sides, and the game's standing row: the fist is at the height of the hip and the butt of the crook ends in the rags against her right shin, some 15 to 20 cm over the floor; the hook reaches only to her face. She holds the stick she should lean on. (The same picture as in round 23; I did not name it then, so it is no "must" now. The skirt hides most of the gap at game size.) → butt on the floor a hand to the right of and before the right boot, fist at the height of the breast, shaft 5 cm clear of skirt and shin.
+2. [should] skills_3 rows 22 (Blood Hex), 23 (Effigy Totem), skills_4 rows 31 (Carrion Grubs), 32 (Lantern Procession), from the hit on: four times the crook upright at the right → Effigy Totem: butt rammed down with both hands; Carrion Grubs: hook turned down and raked towards her over the floor; Lantern Procession: the crook under her arm, only the lantern goes round.
+3. [should] deeds_2, drink, 0.18 to 0.42 s: she lifts the lantern before her face and drinks from it → lantern hung on the crook hand's little finger or left at the hip, the empty hand to the mouth, as the Monk does it now.
+4. [should] eight_1, runs, 10 %, from both sides: the hind leg is thrown back nearly straight, boot at the height of the hip: a dancer, not an old woman → bend that knee by 40 degrees more, boot no higher than the other knee.
+5. [should] falls_1, hurt, hurt2, hurtL, hurtR: one answer to four blows → turn away the shoulder that was hit by 20 degrees.
+
+### bard: 8 APPROVE
+Questions: 1 yes · 2 yes (every row; swing3 on his knees has become a man who stands and plays) · 3 yes (left hand on the neck in every picture of the hands sheet) · 4 yes (the face of the lute goes to the foe, he never swings it) · 5 yes · 6 yes · 7 yes · 8 yes
+Works: the free arm of the run now goes along low with a closed hand; push and Wall of Sound stand up straight; five strums with five different bodies, and the leap in swing5 is a joy; the best stand of my seven.
+1. [should] skills_4 row 35 (The Grand Finale), 0.38 s: STILL in a tucked squat at the hit, right hand hanging over the lute at the height of the shoulder instead of on the strings: his greatest song is counted at his smallest moment → up to full height by 0.40 s, hand through the strings to the right hip at 0.42 s; the squat belongs to 0.28 s.
+2. [should] skills_3 rows 16 (Amplifier Pylon, 0.16 to 0.52 s), 19 (House Lights Down, 0.25 s), 23 (Flashbang, 0.14 to 0.35 s), skills_4 row 27 (Bright Note, 0.22 s): arm stretched out, hand hanging from the wrist by 40 to 60 degrees. A sign from a limp hand is no sign → wrist straight in the counted moment; open palm in 16, palm pressed down in 19, two fingers pointed in 27.
+3. [should] deeds_1 raise 0.36 s, skills_2 row 8 (Magnum Opus), skills_3 rows 22 (Mirror Images), 24 (Swashbuckle), skills_4 row 34 (Rock Legend): five times the right fist straight up over the ear, lute at the same place → Mirror Images: the arm drawn across the face from left to right; Swashbuckle: hand at the hat's brim, elbow out.
+4. [should] deeds_2, drink, 0.27 to 0.43 s: the fist stands beside his forehead, a hand and a half before the face; nothing gets to the mouth → 15 cm lower and 15 cm nearer, chin up by 15 degrees.
+5. [should] falls_1, hurt, hurt2, hurtL, hurtR: he stands and plays on → see the witch, point 5; hurtB is the good one.
+
+### monk: 8 APPROVE
+Questions: 1 yes · 2 yes (every row) · 3 yes (fist a third below the lotus; low in the run, level along the forearm) · 4 yes in both strokes and both kicks · 5 yes, standing foot flat and hips over it · 6 yes · 7 yes · 8 yes, but for one group (see 4)
+Works: the staff stands on the floor beside him, from every side and in the game's light; the empty left hand makes the palms palms at last (Iron Palm, Quivering Palm, Heavenly Palm); he drinks with a free hand; the lotus is off his mouth in the roar; in swing2 lotus and sutra keep clear of one another.
+1. [should] eight_1, walks, and all eight moments of the game's walk: STILL the staff never touches the floor: held at the middle, butt at the height of the knee, lotus half a metre over his head; out of that calm stand he walks off with a banner → butt down for 40 % of every second step, 30 cm before and to the right of the right boot, hand sliding 25 cm up the shaft as in the stand.
+2. [should] deeds_1, push, 0.23 to 0.44 s: the staff lies across his belly in one hand, the lotus pressed against his own left hip under the book; nothing goes to the foe → at 0.23 s the lotus one arm's length before the breastbone, shaft along the right forearm, body behind it.
+3. [should] eight_2, swing4, 0.28 s: STILL the boot is a hand higher than his own crown when the hit is counted; at 0.37 s it is where a man's ribs are → count the hit at 0.33 s, or lift the leg no higher than the breast.
+4. [should] skills_1 row 3 (Hundred Fists), all moments: the fist goes to and fro between hip and belly, shoulders and hips are still, staff upright: at game size he stands. Skills_2 rows 13 (Mantra of Retribution) and 16 (Pillar of Nirvana) are the same picture → Hundred Fists: arm to its full length at the height of the breastbone, shoulders turning 30 degrees each time, at least five; Pillar: staff rammed down before him, both hands on it.
+5. [should] falls_1, hurt2, 0.11 to 0.24 s, and deeds_2, leap, 0.29 to 0.38 s: the sutra before chin and mouth → 20 cm lower.
+6. [should] falls_1, hurtB, hurtL, hurtR: the same lotus nodding forward three times → hurtB belly first, head back; hurtL and hurtR turned away from the side of the blow.
+
+### boomerang_knight: 8 APPROVE
+Questions: 1 yes · 2 yes (every row, and by a wide margin in the stand) · 3 yes (pinched at one end in both hands) · 4 yes in all five blows · 5 yes · 6 yes · 7 yes · 8 yes
+Works: swing2 is cured, both blades are before her at 0.21 s; the Guillotine's right blade comes down before her own boot; the cast keeps mouth and face free; she drinks with an empty hand; the crossed cut of swing3 reads from all nine sides.
+1. [should] deeds_1, throw, 0.20 to 0.28 s, and skills_1 row 0 (Curved Boomerang), 0.22 to 0.29 s: STILL the blade leaves a hand whose elbow is bent at a right angle, and 0.04 s later that hand lies on her breastbone. This is the gesture of her trade and it has no end → elbow no more than 20 degrees from straight at 0.24 s, hand out at the height of the shoulder towards the foe, then on down to the left hip until 0.36 s.
+2. [should] skills_5 row 1 (Supernova Vortex), 0.07 to 0.29 s: in the counted moment the left blade covers the whole face; skills_3 row 22 (Razor Tornado), 0.26 to 0.37 s: nose and mouth; falls_1, hurt2, 0.11 to 0.20 s: chin and cheek → cross the blades 20 cm lower, points past the shoulders, eyes over them.
+3. [should] deeds_2 roar 0.22 to 0.49 s, whirl, leap 0.22 to 0.40 s, skills_4 rows 30 (Gale Barrier) and 32 (Slicing Maelstrom): five times both arms straight out like wings → Gale Barrier: one blade upright before her, one flat over the head; Slicing Maelstrom: right blade at the knee, left over the ear, tilted by 45 degrees.
+
+## Across all of them
+1. A wrung elbow between two keys (the only "must" of my seven: Arcane Sorcerer, swing4, 0.23 s). Where the palm turns over on its way, the way must be looked at frame by frame, in every hero who holds a thing on the open left palm: Wizard, Arcane Sorcerer, Necromancer, Monk.
+2. The long stick that stands in the stand is carried in the walk (Wizard, Monk), or touches in the walk and hangs in the stand (Witch). One rule for all three: butt on the floor in the stand, and for 40 % of every second step.
+3. Flinches alike from front, left and right (Wizard, Arcane Sorcerer, Necromancer, Witch, Bard, Monk). The Boomerang Knight shows how it is done.
+4. Quiet skills that are the stand with another light: Wizard five, Witch four, Monk three; and one big sign five times over: Bard's fist to the sky, the Boomerang Knight's wings.
+5. The counted moment lies beside the best moment: Wizard's signature, Necromancer's cast, Monk's swing4, the Bard's Grand Finale. Move the number and not the clip where the clip is right 0.05 s before or after.
+6. The thing in the hand before the face: Necromancer's skull and Witch's lantern while they drink, Monk's sutra in hurt2, the blade in Supernova Vortex. Nothing higher than the collarbone unless it guards.

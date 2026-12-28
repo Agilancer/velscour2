@@ -32,6 +32,8 @@ The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the 
 
 ## What each class leads with
 
+How each stands, goes, holds and strikes, with what was read about it: [`weapons_in_hand.md`](../briefs/weapons_in_hand.md).
+
 Paladin the shield · Ranger the arrowhead · Wizard the staff · Necromancer the brow · Barbarian the chest · Dragoon the point of the spear · Totem Master the pole · Death Knight the sword's weight · Arcane Sorcerer the hand · Carrion Witch the crook · Bard the hip · Slime Lord nothing, it all arrives late · Boomerang Knight the front fist · Lancer the wall · Dragon Knight the horns · Gunner the shoulders · Monk the still centre · Rogue the knees · Ninja the front foot · Vampire the chin.
 **The test:** black outlines, 100 pixels high, standing, walking, striking, dying: any two can be told apart.
 

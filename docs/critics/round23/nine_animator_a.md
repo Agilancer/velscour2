@@ -1,0 +1,88 @@
+# Round 23, nine views: the Creature Animator, first half
+
+Seven heroes: ranger, gunner, rogue, vampire, wizard, necromancer, arcane_sorcerer. Every sheet of a hero was looked at before the score; every fault below was enlarged.
+
+### ranger: 8 APPROVE
+Questions: 1 yes 2 yes 3 yes 4 yes 5 yes 6 yes 7 yes 8 yes
+Works: She stands and walks like an archer now, hips high and bow low before her; draw to the jaw, the string hand flies back, the bow arm stays up. Rain of Arrows, Orion's Bow and the signature are told apart at once.
+1. [should] deeds, swing2, .28 to .60 s (also skills, Quick Shot b): the T after the shot is frozen, the last three pictures are the same to the pixel, and she alone of the four shots does not start home → let the T sink: bow arm down 8 degrees and string hand 10 cm back towards the hip between .30 and .45 s, then home from .48 s.
+2. [should] eight, swing2 lands, .24 s: the back boot is still 10 cm in the air when the arrow leaves; it lands at .28 → put the boot down at .20 s, the arrow at .23.
+3. [should] eight, swing1 lands, .28 s: the string hand flies up beside the ear, forearm upright, as if she waved; the string pulls straight back → wrist 20 cm lower, at the height of the collarbone, elbow level behind her.
+4. [should] deeds, dash, .06 to .33 s: breast upright and turned aside, bow at the hip, two small steps; it reads as a shove, not a dash → trunk 20 degrees forward, first stride 90 cm, the bow trailing behind the hip.
+5. [should] falls, die, 1.62 s to the end: she lies with her head on the grip of the bow → drop the bow at .70 s, 40 cm further out to her left.
+6. [should] deeds, raise, .38 to .63 s: four like pictures with the bow beside the ear → let the free arm rise another 15 degrees and the breast open until .60 s.
+
+### gunner: 6.5 REJECT
+Questions: 1 yes 2 no (swing1, swing3) 3 yes 4 no (swing5, the left pistol lies in his own thigh) 5 yes 6 no (both pistols upside down at the shot in swing1 and swing3) 7 yes 8 yes
+Works: The stand is the best thing about him: tall, one pistol up and one low. Barrels are level at the shot and the recoil comes afterwards; the slide of the dash is a real slide.
+1. [must] hands, swing1 .14 s and swing3 .18 s, both hands: both pistols are upside down when they fire. The trigger guard is on top, the lock hangs below, the fist closes from above. At swing3 .11 s they are still the right way up, so the forearms roll over by half a turn in .07 s → take the roll out: back of each hand outwards, thumb on top, lock up, from .08 s to .30 s; keep the aim as it is. Look at swing4 .17 s with it, the right wrist hangs over the grip there too.
+2. [must] eight, swing5 lands, .23 s, from the left side, from before right, from above: the left pistol is inside the kicking thigh, only its lock sticks out over the knee → left hand 25 cm out and 15 cm back, beside the hip pouch, barrel forward, from .12 to .35 s.
+3. [should] skills, great stroke, .58 to .92 s (cast .76): the left barrel points 35 to 40 degrees at the sky in the picture of the shot → level it from .70 to .80 s, let the recoil lift it at .82.
+4. [should] eight, swing1 lands, from above: the two muzzles lie across each other → 12 cm between the muzzles, both lines parallel.
+5. [should] eight, swing5 lands: the standing man does not know that he kicks, trunk and standing leg are one straight post → hips 5 cm down and 10 degrees back, standing knee unlocked 15 degrees, the right arm out for balance.
+6. [should] deeds, swing1, .26 to .40 s: hardly a change over .15 s after the recoil → let the pistols sink 15 cm while he looks over them.
+
+### rogue: 7 REJECT
+Questions: 1 yes 2 yes 3 yes 4 yes 5 yes 6 yes 7 yes 8 yes
+Works: The creeping is gone; light, upright, side on, one blade ahead and one at the breast. The long stab (swing1) has the whole side behind it, the hands are right under the guards everywhere, the five blows are five ideas.
+1. [must] deeds, dash, .22 to .42 s: a roll whose trunk was set upright while the legs still roll. At .22 and .28 s the left leg is kicked out backwards and up to the height of her head, at .35 s the leg stands straight up behind the shoulder with the upper arm in it, while she sits on the floor with an upright back. No hip does that, and this is how she dodges → either let the trunk roll with the legs (chin to the breast, back round, 360 degrees over the right shoulder between .15 and .45 s) or cut the dash anew as a low long stride: back foot off, trunk 30 degrees forward, blades trailing.
+2. [should] deeds, drink, .22 to .48 s: she lifts the fist with the dagger to her mouth, the blade lies through collar and shoulder and comes out behind the neck → point the left blade down along the forearm (point from the little finger) while she drinks, or drink with the hand that holds nothing.
+3. [should] eight, swing4 lands, .18 s, from above: the left dagger points 70 degrees to her left when the right one lands → bring it to 25 degrees, elbow at the ribs, ready for the second.
+4. [should] skills, Kidney Shot, .29 s (hit .26): the right hand lies before her own belly, the left blade points behind her; nothing reaches the foe → right fist 25 cm further forward at the height of the belt.
+5. [should] deeds, pray, .57 to 1.07 s: four like pictures for half a second → let the head sink 10 degrees and the blades close as she breathes out.
+6. [should] skills, Razor Trance, .42 to .53 s: the left blade goes across the face and stands on the crown of her head → 20 cm further out before the face.
+
+### vampire: 7 REJECT
+Questions: 1 yes 2 no (swing1) 3 yes 4 yes 5 yes 6 no (swing1 steps out with the wrong foot) 7 yes 8 yes
+Works: Tall, cold and level; the cup before the breast and the rapier low make him a nobleman at last. The turn of swing3, the signature with the head thrown back, Heartseeker and the Lunge of the Duke are long, clean lines; hand under the guard in every picture.
+1. [must] eight, swing1 lands, .20 s, from the front, from the right, from before right: a rapier lunge in the right hand with the LEFT foot ahead, the right leg stays behind, chest square to the foe, cup between him and his own arm. BEFORE had it right: right foot ahead, side on, the cup high behind as counterweight, half a metre more reach. His most used blow is worse than it was → mirror the legs: right foot 90 cm forward, toe at the foe, knee over the boot; left leg straight behind, foot turned out 80 degrees; hips turned 60 degrees side on; the cup level behind his left shoulder. Skills "Riposte" and "Lunge of the Duke" show that he can do it.
+2. [should] falls, guard, .06 to .10 s: the cup is turned over, one sees its round outside and foot from above, it opens towards the floor; at .14 s it stands upright again. He pours it out at every block → keep the bowl within 15 degrees of upright, bring it up with the elbow, not with the wrist.
+3. [should] falls, guard, .10 to .38 s; hands, guard: the foot of the cup stands in the basket of the hilt, the blade hangs back across his own breast to the left hip → sword hand 20 cm further to the right and forward, blade upright or slanting outwards, the cup 25 cm behind it.
+4. [should] deeds, dash, .06 to .22 s: five pictures of a man who stands, boots together, trunk upright, while he crosses the ground → lean 15 degrees into the way, coat tails back, one long gliding step (back foot 70 cm behind, toe on the floor).
+5. [should] eight, swing4 lands, .18 s: both boots side by side 25 cm apart, all the reach comes from the arm → the right foot 40 cm ahead on the first cut.
+6. [should] eight, swing1 lands; hands, swing1 .19 s: the bowl leans 20 degrees towards the foe, the wine stands at the rim → level within 10 degrees; it is cured with point 1.
+
+### wizard: 7 REJECT
+Questions: 1 yes 2 yes 3 yes 4 no (swing1: the shaft goes through his own right shoulder) 5 yes 6 no (the staff hangs in the air while he stands) 7 yes 8 yes
+Works: An old man of rank, upright, book open to the breast. Swing2 and swing4 read at once (flick with the book flung wide, star hauled up from the ground); Fire Wall, Ball Lightning, Tempest Cyclone and the signature are good inventions. He dies well, staff and book beside him.
+1. [must] eight, swing1 lands, .23 s, from the right, from before right, from above: the staff lies level at the height of the shoulder and its end sticks out behind the shoulder; the shaft runs into the front of the cape and out of its back → turn the staff about the fist until its end passes 15 cm outside the ribs under the arm pit (fist 20 cm lower, elbow out), from .18 to .26 s. At .27 s it already lies right, so take that angle from there.
+2. [must] eight and game, stands: the staff is held in the air, its end hangs 30 to 40 cm over the floor and slants outwards; he carries a lamp post instead of leaning on it. This is the picture one sees longest → slide the fist up the shaft to the height of the breastbone until the end stands on the floor 35 cm beside and 15 cm before the right boot, shaft within 5 degrees of upright; breathe around it with the elbow.
+3. [should] eight, swing3 lands, .33 s, from above and from before right; hands, swing3 .32: the right fist and the book share the same place, the shaft dives behind the edge of the book and comes out above it → book 15 cm to the left and 10 cm lower, or both hands on the staff and the book under the arm.
+4. [should] falls, hurt .12 to .21 s, hurtR .28 to .43 s, hurtL .16 to .47 s: the fist is at his mouth and the shaft lies along cheek and temple into the hair, longer than .15 s → fist down to the collarbone and 25 cm out to the right, let the star fall forwards, not back.
+5. [should] deeds, swing1, .46 to .58 s: the staff swings upright and falls level again within .12 s, and the trunk is still bent when the deed is over → one way home: trunk up from .40, staff upright at .55.
+6. [should] deeds, drink, .33 to .61 s: he lifts the shut book to his chin; it reads as if he smelled it → the book sinks under the left arm and the right hand with the staff leans against the shoulder, head back 15 degrees.
+7. [should] deeds, dash, .06 to .30 s: trunk upright, small steps, the star carried before him → lean 15 to 20 degrees, first stride 80 cm.
+8. [should] hands, swing1 .13 s: the book is held against his temple and covers half the face → 20 cm lower and further out.
+
+### necromancer: 7.5 REJECT
+Questions: 1 yes 2 no (swing2) 3 yes 4 yes 5 yes 6 yes 7 no (swing2) 8 yes
+Works: From a creeping old man to a tall, gaunt priest who talks to his skull: the best change of the seven in the stand. Swing1 (straight arm, skull held back at the hip), swing5 over the grave, Raise Skeleton, Reaper King and the great stroke tell their story from every side; nothing goes through him.
+1. [must] eight, swing2 lands, .21 s, all nine views; deeds, swing2 .19 to .37 s: laid beside "stands" it is the same picture, feet, hips, chest and head as they were, the right hand 20 cm further out, the wand at the height of the hip. A flick of the forearm by a statue; BEFORE stooped, but struck with the whole side and at the height of the breast → wind up with the chest 35 degrees to the left by .10 s (wand at the left shoulder, weight on the left leg), then hips and chest 60 degrees to the right, weight over the right boot, arm nearly straight, wand at breast height and 30 cm further forward at .20 s; let it run out to 60 degrees on the right at .30. Head stays on the foe, trunk stays upright.
+2. [should] deeds, swing3, .37 to .62 s: both arms stay up over the head for a quarter of a second, the skull hangs before his own face, and the ground is never shown; "lifted, then pointed at the ground they stand on" has lost its second half → from .32 to .40 s bring both hands down to the belt, wand 50 degrees down at the feet of the foe, skull beside the hip, hips 8 cm lower.
+3. [should] falls, hurt .12 to .26 s, hurtL .11 to .30 s: the fist flies to the brow and the wand lies along his own temple → fist to the breast, wand pointing outwards to the right.
+4. [should] deeds, channel, .21 to .82 s: seven pictures nearly alike, trunk bent 20 degrees and held → let the skull rise and sink 6 cm and the chest breathe once in .8 s, trunk 10 degrees.
+5. [should] deeds, dash, .06 to .33 s: upright, small steps, both hands as in the stand → lean 15 degrees, robe back, first stride 80 cm, skull drawn to the breast.
+6. [should] deeds, swing4, .18 to .41 s: the wand dances, the body stands still → a nod of the head and 5 degrees of the chest with each inch.
+
+### arcane_sorcerer: 7.5 REJECT
+Questions: 1 yes 2 no (swing3: the left arm is wrung to a thread at the elbow, BEFORE it was whole) 3 yes 4 yes 5 yes 6 yes 7 yes 8 yes
+Works: Tall, chin up, orb carried before the heart and rod low: a conductor, and the best rhythm of the three men with staffs and wands. The stab of swing2 has a straight arm and a true line, swing4 and swing5 are big and clear from behind too; Cosmic Ascension, Lunar Tide, Zodiac Wheel and both deaths are good.
+1. [must] eight, swing3 lands, .31 s, from the front, before right, behind left, behind, behind right and above: the left sleeve is twisted shut at the elbow like a sweet wrapper, upper arm and forearm meet in a point. At .27 and .35 s (deeds) the arm is whole, so the forearm rolls through half a turn in between, just when the blow lands; hands, swing3 .30 s, shows the spiral in the sleeve → keep the palm up all the way from .19 to .35 s and open the arm from the shoulder (elbow leads, 20 degrees bent), no roll of the forearm over 90 degrees against the upper arm, a third of it given to the upper arm.
+2. [should] deeds, swing2, .16 to .48 s; hands, swing2 .23 s: the orb hangs before mouth and cheek for a third of a second, the ring touches the nose → left hand 20 cm lower and 15 cm further to the left, orb at the height of the collarbone as in the stand.
+3. [should] falls, hurt, hurtB, hurtL .12 s to the end: the fist flies to the brow and the rod lies along the temple into the hair, and stays there → fist to the collarbone, 25 cm out, home from .30 s.
+4. [should] eight, swing1 lands, .20 s: "push from behind the orb", but the palm stays under it like a waiter's, the feet are those of the stand → palm turned to the foe behind the orb, weight on the front boot, front boot 20 cm further forward.
+5. [should] deeds, swing4 .59 to .75 of .80 s, swing5 .82 to .92 of .98 s: the arms are still wide open when the deed is over → start home at .50 and .70 s, orb first, then the rod.
+6. [should] skills, Falling Star, .44 to .75 s: leaning back 15 degrees from the hips and held, the one thing his measure forbids; Repulse, .38 to .65 s: head and trunk 45 degrees down, he pushes everybody away and looks at his boots → trunk upright in both, in Repulse the arms do it, eyes on the foe.
+7. [should] deeds, dash, .06 to .31 s: upright, small steps → lean 15 to 20 degrees, first stride 80 cm, orb drawn to the breast.
+8. [should] deeds, channel .21 to .84 s, drink .27 to .59 s: channel hardly changes, and he drinks with the orb before his lips → orb rises and sinks 6 cm in the channel; for the drink the orb down at the hip.
+
+## Across all of them
+What is better in all seven: nobody creeps any more. Hips are high, breastbones up, feet as wide apart as a man's and flat, walk and run are those of grown people. What is left are single moments, mostly at the hit.
+1. [must] At the instant of the hit something is rolled over or lies inside the hero, and it only shows from near by or from the other side: gunner swing1 and swing3 (pistols upside down) and swing5 (pistol in the thigh), wizard swing1 (staff through the shoulder), arcane sorcerer swing3 (elbow wrung). One reason: the hand was given its aim, the roll of the forearm was left to chance → for every blow, from .10 s before to .10 s after the hit: forearm against upper arm never over 90 degrees of roll, top of the weapon on top, 10 cm of air between weapon and body.
+2. [must] The trunk was set upright afterwards and the rest of the body was not told: rogue dash (a roll with an upright back), gunner swing5 (a kick on a post), necromancer swing2 (a statue that flicks the forearm) → upright is for stand, walk and the way home; inside the blow hips and chest turn 40 to 60 degrees and the weight goes over the front boot.
+3. [must] The front foot does not belong to the hand: vampire swing1 (left foot ahead in a lunge of the right hand); vampire swing4, necromancer swing2 and arcane sorcerer swing1 strike with the feet of the stand → weapon hand and front foot on the same side for every stab, 40 to 90 cm ahead.
+4. [should] The dash is no dash: ranger, vampire, wizard, necromancer, arcane sorcerer go upright and in small steps while the ground flies past → lean 15 to 20 degrees, first stride 80 to 90 cm, cloth and weapon trailing.
+5. [should] The hurt throws the weapon hand to the brow and leaves it there (gunner, wizard, necromancer, arcane sorcerer), barrel or shaft along the face → fist to the collarbone, 25 cm out, home from .30 s.
+6. [should] The hurt of ranger, gunner and rogue folds 45 to 50 degrees at the hips over straight legs → 25 degrees, knees 20 degrees bent, one boot 20 cm back.
+7. [should] Pictures that stand still: ranger swing2, gunner swing1, rogue pray, channel of vampire, wizard, necromancer and arcane sorcerer → after .10 s of the end pose something must sink, breathe or start home.
+8. [should] Drinking with the hand that is full: rogue (blade through the neck), wizard (book at the chin), arcane sorcerer (orb at the lips) → the thing goes down to the hip first, the other hand or the bent wrist drinks.

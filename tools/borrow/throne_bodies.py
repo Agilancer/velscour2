@@ -1,6 +1,6 @@
-"""Two bodies of the last battle, put together out of what we already have: the man who is left over (the Lord's own face on somebody's shirt sleeves), and the Alpha Being (a hound of the marches grown into a horror, with the Demon Lord's wings on its back).
+"""Three bodies of the last battle, put together out of what we already have: the man who is left over (the Lord's own face on somebody's shirt sleeves), the Omega (four arms at a door, and the same face, split), and the Alpha Being (a hound of the marches grown into a horror, with the Demon Lord's wings on its back).
 
-    PY tools/borrow/throne_bodies.py <folder with human.glb and demon.glb> man|alpha ... [--out DIR]        then relief.py --add, pack.py
+    PY tools/borrow/throne_bodies.py <folder with human.glb and demon.glb> man|alpha|omega ... [--out DIR]        then relief.py --add, pack.py
 
 Every piece keeps its shape and its own picture; all pictures are laid on one new sheet (velscour.py, `relaid`), dyed by region and written with one skeleton. Of our own models the nearest level is taken as it stands in assets/models. The folder is only read."""
 import math, os, sys
@@ -173,6 +173,85 @@ def alpha(src):
     y0, y1 = hp(0, .800, 0)[1], hp(0, 1.02, 0)[1]; t = np.clip((A[..., 1] - y0) / (y1 - y0), 0, 1); z = A[..., 2]; path = .016 * np.sin(z * 31) + .010 * np.sin(z * 67 + 1); wide = .002 + .011 * (.7 + .3 * np.sin(z * 120)) * np.sin(np.pi * np.clip(t, .04, .96)); d = np.abs(A[..., 0] - path) / wide; on = (hound & head & (A[..., 1] > y0) & (A[..., 1] < y1) & (z > hp(0, 0, .86)[2]) & (A[..., 4] + A[..., 5] > .2)); core = np.exp(-(d / .8) ** 2) * on; rim = np.exp(-(d / 2.6) ** 2) * on
     C[:] = C * (1 - .85 * rim[..., None]) + np.array([.05, .008, .006]) * .85 * rim[..., None]; E = np.zeros_like(C); E += core[..., None] * np.array([1., .30, .10]) * 1.0 + (rim * .22)[..., None] * np.array([.9, .05, .02]); E += (np.abs(T - 5) < .5)[..., None] * np.array([1., .20, .06]) * .9; top = B.V[:, 1].max()
     B.write('velscour_alpha', 2.1, {'mouth': ('jaw', hp(0, .78, 1.02)), 'head': ('head', hp(0, .96, .90)), 'chest': ('chest', at['chest'] + (0, 0, .2)), 'back': ('chest', at['chest'] + (0, .4, 0))}, k=1.3, glow=E, rig='quad', told=1, tips={b: [round(float(x), 4) for x in np.array(v) * k * (1.26 if b in ('head', 'jaw') else 1)] for b, v in p['ex']['tips'].items()}, regions_of={b: 'arm' + b[2] for b in Q.WINGS})
+
+
+def finer(p, n=1):
+    """Every triangle in four."""
+    for _ in range(n):
+        F = p['F']; V = p['V']; e = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1); u, i = np.unique(e, axis=0, return_inverse=True); i = i.ravel().reshape(3, -1) + len(V); mid = lambda a: np.vstack([a, (a[u[:, 0]] + a[u[:, 1]]) / 2]); a, b, c = F.T; p = {**p, **{k: mid(p[k]) for k in ('V', 'N', 'UV', 'W') if p.get(k) is not None}, 'F': np.vstack([np.column_stack(q) for q in ((a, i[0], i[2]), (i[0], b, i[1]), (i[2], i[1], c), (i[0], i[1], i[2]))])}
+    return p
+
+
+def limb_of(name, bones, side='L', least=.5):
+    """One limb of one of ours, looked at as a left one, with its joints."""
+    p = ours(name); w = p['W'][:, [p['bn'].index(b + side) for b in bones]]; q = only({**p, 'W': w}, (w.sum(1)[p['F']] > least).all(1)); s = 1 if side == 'L' else -1; at = {b: p['at'][b + side] * [s, 1, 1] for b in bones}
+    # what he holds in his hand is not his hand: only the piece the shoulder belongs to
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _, i = np.unique(np.round(q['V'] * 1e4).astype(int), axis=0, return_inverse=True); i = i.ravel(); F = i[q['F']]; n, l = connected_components(coo_matrix((np.ones(len(F) * 2), (F[:, [0, 1]].ravel(), F[:, [1, 2]].ravel())), (i.max() + 1,) * 2), False); m = np.bincount(l[F[:, 0]], minlength=n).argmax(); q = only(q, l[F[:, 0]] == m)
+    if s < 0: q['V'], q['N'], q['F'] = q['V'] * [-1, 1, 1], q['N'] * [-1, 1, 1], q['F'][:, ::-1]
+    return q, at
+
+
+def omega(src):
+    """What holds the door: a flayed giant with four arms, a ring of horns grown out of his skull, and in the middle of it the face everybody knows, thirty times too large and split from the brow to the chin. A crown for a man of ordinary size sits on the crack."""
+    p = ours('flayed_watchman'); k = 1.13; bn = [b for b in p['bn'] if not b.startswith('sk')]; W = p['W']; ix = lambda *L: W[:, [p['bn'].index(b) for b in L]].sum(1); arms = ix(*[b + q for q in 'LR' for b in ('arm', 'fore', 'hand', 'fing', 'tip')]); X = p['V'] * k; at = {b: v * k for b, v in p['at'].items()}; sy = lambda b: [at.__setitem__(b + 'R', at[b + 'L'] * [-1, 1, 1])]
+    up = step(X[:, 1], 1.35, 1.65) * (1 - ix('head', 'neck')); X[:, 0] *= 1 + .24 * up; X[:, 2] = X[:, 2] * (1 + .22 * up); shin = ix('shinL', 'shinR', 'footL', 'footR'); keep = (arms[p['F']] < .72).all(1) & (ix('head')[p['F']] < .5).all(1) & ((shin[p['F']] < .6).all(1) | (X[p['F']][:, :, 1].min(1) > p['at']['shinL'][1] * k - .13)); sh = V3(.315, 1.80, .0)
+    B = Body(bn + [f'hng{a}{i}' for a in 'AB' for i in (1, 2, 3)], at, {**{b: I.PLANTREE.get(b) for b in bn}, **{f'hng{a}{i}': 'chest' if i == 1 else f'hng{a}{i - 1}' for a in 'AB' for i in (1, 2, 3)}}); sk = [i for i, b in enumerate(p['bn']) if b.startswith('sk')]; W[:, p['bn'].index('hips')] += W[:, sk].sum(1); ch = p['bn'].index('chest')
+    for q in 'LR':
+        for b in ('fore', 'hand', 'fing', 'tip'): W[:, ch] += W[:, p['bn'].index(b + q)]; W[:, p['bn'].index(b + q)] = 0          # what is left of his own arms is shoulder
+        W[:, ch] += W[:, p['bn'].index('arm' + q)] * .6; W[:, p['bn'].index('arm' + q)] *= .4
+    trunk = {**p, 'V': X, 'W': np.delete(W, sk, 1), 'bn': bn}; B.add(only(trunk, keep), .95, 1)
+    # ---- the two arms that hold, with hands like doors; the two that hang on him since he stopped using them
+    A, a0 = limb_of('press_brute', ('arm', 'fore', 'hand', 'fing', 'tip')); C2, c0 = limb_of('graft_man', ('arm', 'fore', 'hand', 'fing', 'tip')); legs, l0 = limb_of('press_brute', ('shin', 'foot'), 'L', .45); ks = 1.10
+    big = A['W'][:, 2:].sum(1); A['V'] = A['V'] + (A['V'] - a0['hand']) * .34 * big[:, None]; a0 = {b: v + (v - a0['hand']) * (.34 if b in ('fing', 'tip') else 0) for b, v in a0.items()}
+    torn = stuff('skin', (.20, .035, .03), .35, seed=9); t = math.radians(38); Rz = np.array([[math.cos(t), -math.sin(t), 0], [math.sin(t), math.cos(t), 0], [0, 0, 1]]); s2 = V3(.245, 1.50, -.10)
+    for q, s in (('L', 1), ('R', -1)):
+        put = lambda v: ((v - a0['arm']) * ks + sh) * [s, 1, 1]; d = {**A, 'V': put(A['V']), 'N': A['N'] * [s, 1, 1], 'F': A['F'] if s > 0 else A['F'][:, ::-1], 'bn': [b + q for b in ('arm', 'fore', 'hand', 'fing', 'tip')]}; [at.__setitem__(b + q, put(v)) for b, v in a0.items()]; B.add(d, .95, 2)
+        put2 = lambda v: ((v - c0['arm']) @ Rz.T * 1.12 + s2) * [s, 1, 1]; h = 'A' if q == 'L' else 'B'; w = C2['W']; d = {**C2, 'V': put2(C2['V']), 'N': C2['N'] @ Rz.T * [s, 1, 1], 'F': C2['F'] if s > 0 else C2['F'][:, ::-1], 'W': np.column_stack([w[:, 0], w[:, 1], w[:, 2:].sum(1)]), 'bn': [f'hng{h}{i}' for i in (1, 2, 3)]}; [at.__setitem__(f'hng{h}{i + 1}', put2(c0[b])) for i, b in enumerate(('arm', 'fore', 'hand'))]; B.add(d, .8, 3)
+        kn = at['shin' + 'L'] * [1, 1, 1]; kf = (kn[1]) / l0['shin'][1]; put3 = lambda v: ((v - l0['shin']) * [1.08, kf, 1.08] + kn) * [s, 1, 1]; B.add({**legs, 'V': put3(legs['V']), 'N': legs['N'] * [s, 1, 1], 'F': legs['F'] if s > 0 else legs['F'][:, ::-1], 'bn': ['shin' + q, 'foot' + q]}, .7, 2); at['foot' + q] = put3(l0['foot']); at['shin' + q] = kn * [s, 1, 1]
+        B.add((*pipe([at['shin' + q] + V3(math.sin(t) * .098, -.045 + .02 * math.sin(3 * t), math.cos(t) * .105 - .01) for t in np.linspace(0, TAU, 15)[:-1]], .034, 6, shut=True), torn), .6, 9, bone='shin' + q)
+        for b in ('clav', 'thigh'): at[b + q] = at[b + 'L'] * ([1, 1, 1] if s > 0 else [-1, 1, 1])
+    for b in B.bn: B.at[b] = at[b]
+    # ---- the face: his. Split, each half turned outwards, and behind it the light that is behind the door
+    L = lord_parts(src); kh = 2.75; hd = at['head'] = V3(0, 1.965, .115); at['neck'] = V3(0, 1.81, .03); B.at.update(at); put = lambda v: (np.asarray(v, float) - V3(.002, .893, -.012)) * kh * [1.08, 1., 1.10] + hd + V3(0, .055, .02); headW = lambda v: (lambda y: {'head': step(y, 1.84, 1.94), 'neck': 1 - step(y, 1.84, 1.94)})(v[:, 1]); r = np.random.default_rng(11)
+    def halves(q, big_, tag, n=1):
+        q = finer({**q, 'W': None}, n); c = q['V'][q['F']].mean(1); cut = .0022 * np.sin(c[:, 1] * 900) + .0016 * np.sin(c[:, 1] * 2300 + 1) + .002
+        for s in (1, -1): m = (c[:, 0] > cut) == (s > 0); o = only(q, m); a = math.radians(5.5 * s); v = o['V'] - V3(0, 0, -.02); f = step(o['V'][:, 1], .835, .875); a = a * f; x = v[:, 0] * np.cos(a) + v[:, 2] * np.sin(a) + .0016 * s * f; z = v[:, 2] * np.cos(a) - v[:, 0] * np.sin(a); v = put(np.column_stack([x, v[:, 1], z - .02])); B.add({**o, 'V': v, 'N': norms(v, o['F'])}, big_, tag, W=headW(v))
+    halves(L['face'], 1.7, 4, 2); halves(L['beard'], 1.2, 5, 1); h = L['hair']; h = only(h, h['V'][h['F']][:, :, 1].mean(1) > .868); halves(h, .8, 6)
+    core = stuff('skin', (.9, .25, .1), .3); g = np.array([(x, y, z) for y in np.linspace(.858, .966, 9) for x, z in ((-.013, .020), (0, .026), (.013, .020))]); g[:, 2] -= np.abs(g[:, 1] - .915) * .35; F9 = np.array([f for i in range(8) for j in range(2) for f in ((i * 3 + j, i * 3 + j + 1, i * 3 + j + 3), (i * 3 + j + 1, i * 3 + j + 4, i * 3 + j + 3))]); B.add((put(g), F9, (g[:, :2] - [-.016, .858]) * [10, 8], core), .7, 7, bone='head')
+    # ---- horns: grown out of the skull, each with a collar of torn skin; three lengths, two bends, two of them broken off
+    horn = stuff('horn', (.36, .31, .25), .5, seed=6); raw = stuff('skin', (.20, .035, .03), .35, seed=9); mid = put(V3(0, .925, -.015))
+    for i in range(11):
+        a = (i - 5) / 5 * math.radians(112) + r.uniform(-.05, .05); d = V3(math.sin(a), math.cos(a), -.18); d = unit(d); e = V3(math.cos(a), -math.sin(a), 0) * (1 if a > 0 else -1); base = mid + d * [.175, .195, .19]; ln = (.62, .40, .50)[i % 3] * (1.12 if i in (3, 7) else 1.); br = i in (2, 8); b1, b2 = (.24, .10) if i % 2 else (-.12, .52); n = 15; T9 = np.linspace(0, 1, n) * (.55 if br else 1.); P = [base - d * .06 + d * ln * x + e * ln * (b1 * math.sin(x * 2.6) + b2 * x * x) + V3(0, 0, 1) * ln * (.70 * x * x - .22 * x) for x in T9]; R = .052 * (1 - T9) ** .8 * (1.15 if i % 3 == 0 else .95) * (1 + .11 * np.cos(np.arange(n) * math.pi)) + .002; B.add((*pipe(P, R, 9), horn), .8, 8, bone='head')
+        B.add((*pipe([base - d * .035, base + d * .012, base + d * .045, base + d * .075], [.075, .072, .062, .050], 8, cap=False), raw), .6, 9, bone='head')
+    brass = stuff('iron', (.42, .28, .10), .34, .9, 12); c = put(V3(.002, .984, .012)); [B.add((*pipe([c + V3(math.sin(t) * .088, y, math.cos(t) * .080) for t in np.linspace(0, TAU, 25)[:-1]], th, 6, shut=True), brass), 1.3, 10, bone='head') for y, th in ((0, .0125), (.034, .008))]
+    for i in range(8): t = i / 8 * TAU; o = V3(math.sin(t) * .088, 0, math.cos(t) * .080); B.add((*pipe([c + o, c + o * 1.05 + V3(0, .055, 0), c + o * 1.12 + V3(0, .125 if i % 2 == 0 else .085, 0)], [.014, .017 if i % 2 == 0 else .012, .002], 6), brass), 1.3, 10, bone='head')
+    # ---- in the open chest a hole, a light in it, seven bars before it, and a lock
+    iron = stuff('iron', (.085, .08, .085), .42, .8, 8); X = trunk['V']; f = lambda x, y: (lambda m: np.quantile(X[m, 2], .9) if m.sum() > 2 else .14)((np.abs(X[:, 0] - x) < .05) & (np.abs(X[:, 1] - y) < .05) & (arms < .3)); cy = 1.53; Z = max(f(0, cy), f(.08, cy), f(-.08, cy)); a_, b_ = np.meshgrid(np.linspace(0, math.pi / 2, 5), np.linspace(0, TAU, 17)); D = np.column_stack([(np.sin(a_) * np.cos(b_)).ravel(), (np.sin(a_) * np.sin(b_)).ravel(), np.cos(a_).ravel()]); Fd = np.array([q for i in range(16) for j in range(4) for q in ((i * 5 + j, i * 5 + j + 1, i * 5 + j + 5), (i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5))])
+    vol = np.cross(D[Fd[:, 1]] - D[Fd[:, 0]], D[Fd[:, 2]] - D[Fd[:, 0]])[:, 2].sum(); Fd = Fd if vol > 0 else Fd[:, ::-1]; pit = stuff('skin', (.03, .006, .006), .6); B.add((D * [.160, .200, .020] + V3(0, cy, Z - .008), Fd, np.abs(D[:, :2]), pit), .7, 11, bone='chest'); B.add((D * [.072, .092, .040] + V3(0, cy, Z + .004), Fd, np.abs(D[:, :2]), core), .8, 7, bone='chest')
+    for x in np.linspace(-.125, .125, 7): e = math.sqrt(max(0, 1 - (x / .16) ** 2)) * .20; B.add((*pipe([V3(x, cy + y * e, Z + .070 - .070 * abs(y) ** 3 - x * x * 1.6) for y in np.linspace(-1, 1, 9)], .0115, 6), iron), .9, 12, bone='chest')
+    for y in (.12, 0, -.12): e = math.sqrt(1 - (y / .22) ** 2) * .17; B.add((*pipe([V3(x * e, cy + y, Z + .073 - .074 * abs(x) ** 3 - x * x * .02) for x in np.linspace(-1, 1, 11)], .0125, 6), iron), .9, 12, bone='chest')
+    B.add((*pipe([V3(0, cy - .002, Z + .065), V3(0, cy - .002, Z + .100)], .052, 8), brass), 1.2, 10, bone='chest'); B.add((*pipe([V3(0, cy + .012, Z + .099), V3(0, cy + .012, Z + .104)], .014, 7), pit), 1.2, 11, bone='chest'); B.add((*pipe([V3(0, cy + .008, Z + .1025), V3(0, cy - .034, Z + .1025)], [.006, .012], 5), pit), 1.2, 11, bone='chest')
+    t9 = np.linspace(0, TAU, 27)[:-1]; B.add((*pipe([V3(math.sin(t) * .172, cy + math.cos(t) * .212, Z - .010 - .030 * abs(math.sin(t))) for t in t9], .030 * (1 + .30 * np.sin(np.arange(26) * 2.3)), 6, shut=True), raw), .7, 9, bone='chest')          # torn open, not cut
+    # a spine that stands out of the back, a few grey spurs on the shoulders, iron on the wrists
+    bz = lambda y: np.quantile(X[(np.abs(X[:, 0]) < .07) & (np.abs(X[:, 1] - y) < .05), 2], .06)
+    for i, y in enumerate(np.linspace(1.22, 1.78, 8)): z = bz(y); o = V3(0, y, z + .03); n = .11 + .06 * math.sin(i / 7 * math.pi); B.add((*pipe([o, o + V3(0, .02, -n * .55), o + V3(0, -.03, -n)], [.040, .028, .003], 6), horn), .7, 8, bone='chest' if y > 1.5 else 'spine')
+    for s in (1, -1):
+        for i in range(3): t = math.radians(28 + i * 30); o = sh * [s, 1, 1] + V3(s * math.sin(t) * .10, math.cos(t) * .10, -.02 - .03 * i); d = unit(V3(s * math.sin(t), math.cos(t), -.45)); B.add((*pipe([o, o + d * .10, o + d * (.21 - .03 * i) + V3(0, .02, 0)], [.036, .024, .003], 6), horn), .7, 8, bone='arm' + ('L' if s > 0 else 'R'))
+        q = 'L' if s > 0 else 'R'; a, b = at['hand' + q], at['fore' + q]; d = unit(b - a); c = a + (b - a) * .30; u = unit(np.cross(d, (0, 0, 1))); v9 = np.cross(d, u); rad = np.quantile(np.linalg.norm(np.cross(A['V'] * 1. - a0['hand'] - (a0['fore'] - a0['hand']) * .30, unit(a0['fore'] - a0['hand'])), axis=1)[np.abs((A['V'] - a0['hand'] - (a0['fore'] - a0['hand']) * .30) @ unit(a0['fore'] - a0['hand'])) < .03], .9) * ks + .012
+        for o in (-.035, .035): B.add((*pipe([c + d * o + (u * math.cos(t) + v9 * math.sin(t)) * rad for t in np.linspace(0, TAU, 21)[:-1]], .016, 6, shut=True), iron), .8, 12, bone='fore' + q)
+    print({n: v.round(2).tolist() for n, v in at.items() if n[:3] in ('arm', 'for', 'han', 'hng', 'shi', 'foo') and n[-1] != 'R'}) if 'dump' in os.environ else None
+    B.lay(1536); C, O, H = B.sheets; hand = B.W[:, [B.bn.index(b + q) for b in ('hand', 'fing', 'tip') for q in 'LR'] + [B.bn.index('hngA3'), B.bn.index('hngB3')]].sum(1); A9 = B.look(B.V, B.N, B.T, hand); T = A9[..., 6]; is_ = lambda *n: np.isin(np.round(T).astype(int), n); l = C @ LUM
+    from scipy import ndimage as nd
+    sm = lambda m, s=1.5: nd.gaussian_filter(m.astype(np.float32), s)[..., None]
+    for tags, med in (((1,), 1.), ((2,), 1.), ((3,), .95), ((6,), .7)):          # one flesh out of four: dark plum where it is whole, red where it is open, black to the wrists
+        m = is_(*tags) & B.mask; g = np.clip(l / (np.median(l[m]) + 1e-5), .2, 2.0)[..., None]; own = (C - l[..., None]) * .35; f = np.clip(g * np.array([.135, .052, .056]) * med + own * .4 + np.clip(g - 1.4, 0, 1) * np.array([.07, .05, .04]), 0, 1); f = f * (1 - .55 * A9[..., 7:8]); C[:] = C * (1 - sm(m)) + f * sm(m); O[..., 1] = np.where(m, np.clip(O[..., 1], .42, .85), O[..., 1]); O[..., 2] = np.where(m, 0, O[..., 2])
+    m = is_(4, 5); f = np.clip((l[..., None] * np.array([1., .90, .84]) * .7 + C * .3) * 1.22, 0, .82); hurt = np.exp(-(np.abs(A9[..., 0]) / .035) ** 2)[..., None]; f = f * (1 - hurt * .7) + np.array([.24, .03, .025]) * hurt * .7; C[:] = C * (1 - sm(m, 1)) + f * sm(m, 1); O[..., 2] = np.where(is_(4, 5, 7, 9, 11), 0, O[..., 2])
+    E = np.zeros_like(C); eye = np.zeros(T.shape)
+    for x in (-.0185, .0178): s = np.sign(x); a = math.radians(5.5 * s); v = V3(x * math.cos(a) + .072 * math.sin(a) + .0016 * s, .9225, .05); e = put(v); eye += np.exp(-(((A9[..., 0] - e[0]) / .017) ** 2 + ((A9[..., 1] - e[1]) / .0085) ** 2) * 1.2) * is_(4)
+    E += eye[..., None] * np.array([1., .20, .06]) + is_(7)[..., None] * np.array([1., .26, .08]) * np.clip(.16 + .75 * np.exp(-((A9[..., 0] + .010 * np.sin(A9[..., 1] * 70)) / .020) ** 2) * (.72 + .28 * np.sin(A9[..., 1] * 170 + A9[..., 0] * 60)), 0, 1)[..., None]; E += np.exp(-(np.abs(A9[..., 0]) / .022) ** 2)[..., None] * is_(4)[..., None] * np.array([.5, .05, .02]) * .5
+    B.write('velscour_omega', 2.392, {'mouth': ('head', put((0, .88, .08))), 'head': ('head', at['head'] + (0, .10, 0)), 'chest': ('chest', V3(0, cy, Z + .1)), 'back': ('chest', V3(0, cy, -.2)), **{'hand' + q: ('hand' + q, at['hand' + q] * .4 + at['fing' + q] * .6) for q in 'LR'}}, k=1.3, glow=E, told=1, neck=1.86, regions_of={f'hng{a}{i}': 'arm' + ('L' if a == 'A' else 'R') for a in 'AB' for i in (1, 2, 3)})
 
 
 if __name__ == '__main__':

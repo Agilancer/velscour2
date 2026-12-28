@@ -52,7 +52,7 @@ Works: Elder Red Drake no longer hides his head for half a second and Dragon Sca
 
 ## Part 2
 
-Looked at: eight_1 and falls_1 against round 26 (walk and run at 10 % and 60 %, every flinch), eight_2 as it is now. For all sixteen the crowns of the two steps now lie within about 2 to 6 cm of each other in walk and run; nobody folds, nobody creeps, no weapon is carried worse. The blows are the ones of round 26. No "must" was found. What follows are "should" points only.
+Looked at: eight_1 and falls_1 against round 26 (walk and run at 10 % and 60 %, every flinch), eight_2 as it is now. For all sixteen the crowns of the two steps now lie within about 2 to 6 cm of each other in walk and run; nobody folds, nobody creeps, no weapon is carried worse. The blows at the hit are the ones of round 26. Their deeds and skills sheets were not made this round and are not judged here. No "must" was found. What follows are "should" points only.
 
 ### ranger: STANDS, 8
 Better: hurt2 throws her back and the bow drops.
@@ -78,7 +78,7 @@ Better: the idol no longer rises over the head.
 Better: hurt2 keeps the blade beside the face.
 1. [should] falls_1 hurt, 0.18 to 0.23: STILL the slab swings across the whole face → leave the blade on the side where it is at 0.12 (tip up and to his right), let head and trunk go back instead of the hands to the left.
 2. [should] eight_1 walk: slab before the right half of the face → tip 15° further out to his right.
-3. [should] deeds swing4, 0.60 to 0.71: hangs 35 to 40° to the right → trunk upright by 0.60. Unchanged.
+3. [should] deeds swing4, 0.60 to 0.71: hangs 35 to 40° to the right → trunk upright by 0.60. Carried over from round 26; its sheet was not shown this round.
 
 ### arcane_sorcerer: STANDS, 8
 Cured: the orb stays below the face in hurt2.
@@ -113,7 +113,7 @@ Better: hurt2 throws the head back.
 ### ninja: STANDS, 8
 1. [should] falls_1 hurt, 0.07 to 0.27: STILL 5 to 10° → head 20° back, trunk 12°, blade tip 0.30 m down.
 2. [should] eight_1 run at 60 %: blade up behind the head → tip back and down along the run.
-3. [should] deeds swing3, 0.39 to 0.58: hangs over the sword → chest up by 0.45. Unchanged.
+3. [should] deeds swing3, 0.39 to 0.58: hangs over the sword → chest up by 0.45. Carried over from round 26; its sheet was not shown this round.
 
 ### vampire: STANDS, 8
 Better: hurt2 further back, the cup below the face.

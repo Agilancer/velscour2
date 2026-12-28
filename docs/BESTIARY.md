@@ -838,6 +838,45 @@ Plague Doctor `v_beak_doctor` (beak, brim, a lance), Stitched Crow `v_beak_crow`
 
 **Left out**: that the doctors go to work on whoever stands in the light, that everything leans and rolls, the forgotten ward, dresser, thumb surgeon, sawdust porter, splint man, inhaler, consulting hound; that he comes apart into two. *No critic has seen this place.*
 
+## Aboard the Dawnwake: your guns, their problem
+
+A bare draft. Five ships side by side at full speed, and the first is hers: limed oak, blue sails that have come down, brass, powder smoke with the day behind it, and white water going past on both sides. On every deck stands one of her guns; whoever walks up to it when it is worth it sweeps the deck.
+
+Plank Bearer `v_keel_plank` (a door on his back, lets it fall), Deck Wraith `v_keel_wraith` (from the belt up, scrubs), Topman `v_keel_topman` (arms as long as himself, drops from the yard), and **Captain Marrow** `v_keel_marrow`: his ship fires across the deck, he fights with his own thigh bone, then both ships fire.
+
+**Left out**: the longboats, the brig that sinks, the steamer with three chains, the funnel, the planks that go one by one; powder boy, chain-shot pair, gun team, surgeon's mate, deaf gunner. **Open**: the wizard's guardian stands a second too long (the bound is 120); the paddle wheels lie flat like ladders behind the captain; a few beams and a rope of the masts, and boards of the paddle wheels, touch nothing. *No critic has seen this place.*
+
+## Wreckers' Cove: a light that says harbour
+
+A bare draft. Caves of mussel-blue rock patched with hulls, water in every gap between them, bile-yellow lamps on masts that were stepped in the rock. While one burns somebody sees it, and wades in; walk up to it, and it is out. In the last cave a bow stands on end, and her figurehead has a lamp in her mouth.
+
+Limpet Skull `v_cove_limpets` (many, at your legs), Lured Sailor `v_cove_lured` (a ship's wheel on his arm), Crab Man `v_cove_crab` (rolls), and **the Lamp-Liar** `v_cove_liar`: white light draws you in, a ship's side comes through the wall and stays, then the mines.
+
+**Left out**: that it is three lamps and then the moon, the mines one can push, the curtains of the cabins; lamp nag, ring cutter, stocking slinger, mine herd, barnacle widow. **Open**: the paladin needs half an hour, three times as long as the wizard, and both stand about: why was not looked into; everything is very blue and the common foes are hard to find on the shingle; some rocks and bones touch nothing. *No critic has seen this place.*
+
+## Gullwrack Light: the water is only heard
+
+A bare draft. A lightship of red lead that goes up out of a violet fog, deck over deck, iron stairs, portholes, and at the top the lamp. Every half minute the beam has gone round and the fog comes aboard: stand in what light there is.
+
+Fog Oarsman `v_buoy_oarsman` (four metres of oar), Gull Harpy `v_buoy_harpy` (white, as large as you), Buoy Man `v_buoy_cone` (an iron cone from the chest down), and **the Lamp-Eater** `v_buoy_eater`: wax that knows where you are, the dark in rings, and at the end the beam comes out of his mouth.
+
+**Left out**: that they can be hurt only in the beam, those who climb for the lamp, the lens one turns; the beam itself does not go round over the decks yet; smotherer, horn throat, hammock, lifeline, petrels. **Open**: the Lamp-Eater outlasts a wizard by far (208 s, the bound is 120); few foes; the floor came out pink under the red light, not grey; no water is seen. *No critic has seen this place.*
+
+## The Hanged Fleet: the middle rope is empty
+
+A bare draft. Seven silver decks with green copper on them, side by side on black water that does not move, dead ships all round, a moon as low as it goes. On every deck a gallows: pull the pin, he comes down, and whoever stands under the noose goes up. On the flagship her whole company hangs by rank.
+
+Mutineer `v_halyard_mutineer` (his neck is still broken), Noose Wraith `v_halyard_wraith` (his rope is fastened to nothing), Rat Gun `v_halyard_gun` (a gun on many legs), and **the Admiral of Rope** `v_halyard_admiral`: three hawsers, then his company from above, then knots.
+
+**Left out**: the fourteen decks with their trades, the black sails with the fire below, reflections in the water, the vote; keelhauled man, nine-tail, dead stitcher, walking yard, albatross man; that he comes apart into one line. **Open**: the Admiral's whips do not quite touch his hands (11 cm); a few beams and a rope of the masts touch nothing; pale all over, with little dark in it. *No critic has seen this place.*
+
+## The Siren Reef: tie yourself to something
+
+A bare draft. Halls of coral and purple sea fan, violet sand, and light that comes up out of the pools. By the stumps of the masts lies a rope: when they sing, everything walks off with the song, except whoever stands there. In the last hall a sea fan with a ship's side caught in it.
+
+Drowned Suitor `v_siren_suitor` (his Sunday suit, takes your arm), Siren `v_siren_throat` (a throat of coral and nothing else, pulls), Spine Ball `v_siren_ball` (rolls, shoots its spines), and **the Choir Below** `v_siren_choir`: a hill of throats that sings in rings, grows after you, and breathes out.
+
+**Left out**: that one throat at a time can be hit, that the coral is sharp for them too, nets of light on the walls; branch hand, screen bearer, sponge man, finger bed, prompter. **Open**: the floor is far too loud, and foes and Choir sink into it; the wizard's guardian stands 152 s (the bound is 120). *No critic has seen this place.*
 ## The Amber Wastes: the light is in the ground
 
 A bare draft. Dunes of honey-coloured glass one can look into, ways of burnt resin, and blocks out of which something is still jumping. **Only here**: the blocks run when one comes near, and what was in them helps.

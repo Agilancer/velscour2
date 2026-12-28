@@ -11,7 +11,7 @@ export const BEARING = {
   // mace drawn back over the right shoulder, elbow down, ready to fall; the board before breast and belly
   paladin: { poise: { kL: [0, 0, -.04], kR: [0, 0, .09] }, stance: R([.42, -.88, .20], [.26, .46, .85], [.10, .84, -.53]), runPose: R([.46, -.86, .12], [.28, .50, .82], [.14, .76, -.63]), moves: { walk: { f: 'gait/walk' }, keep: { right: [.9, .9, .95] } } },
   // staff planted like a third leg, the open book before his breast, where a man reads
-  wizard: {},
+  wizard: { stance: { ...UP, hips: [0, -16, -4], chest: [0, 10, 6], ...Lf([.34, -.90, .28], [-.30, .14, .94]) }, moves: { walk: { f: 'gait/walk-formal' }, keep: both({ right: 1 }) } },
   // a tall gaunt man, not a bent one: the wand low before him, the skull held up on the other palm as if they talked
   necromancer: { ease: .5, poise: { kL: [-.05, 0, .02], kR: [-.04, 0, -.05], root: [.03, 0, 0], neck: [0, 4, 2], head: [2, 10, 2] }, stance: { ...UP, hips: [0, -10, 8], chest: [0, 4, -9], ...R([.28, -.95, .10], [.18, -.46, .87], [.22, -.48, .85]), ...Lf([.40, -.91, -.10], [-.28, .52, .81]) }, runPose: { ...R([.38, -.90, -.24], [.14, -.38, .91], [.25, -.36, .90]), ...Lf([.40, -.90, -.16], [-.26, .46, .85]) }, gait: { crouch: 0, lean: 1, runLean: 8 }, moves: { idle: ['gait/idle-subtle'], add: { chest: [0, 11, -1] }, walk: { f: 'gait/walk' }, keep: both() } },
   // both axes hang heavy in his fists, heads forward; he runs with them half raised, like a man who will use them
@@ -28,22 +28,22 @@ export const BEARING = {
   carrion_witch: { ease: 1, poise: { root: [-.02, 0, 0], chest: [0, 0, 4], head: [0, 0, 0], kL: [-.06, 0, -.06] }, stance: { hips: [2, -8, 0], spine: [4, 0, 0], chest: [6, -2, 2], neck: [4, 0, -2], head: [-8, 4, -4], root: [0, 0, 0], ...R([.36, -.86, .36], [.04, .29, .95], [-.12, .94, -.33]), ...Lf([.14, -.95, .29], [.46, -.46, .76]) }, runPose: { ...R([.46, -.80, .38], [.20, .20, .96]), ...Lf([.34, -.88, .34], [.26, -.24, .94]) }, gait: { crouch: 0, lean: 2, runLean: 8 }, moves: { idle: ['gait/idle-lantern'], walk: { f: 'gait/walk', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'gait/run-female' }, keep: both({ right: 1 }), add: {} } },
   bard: { gait: { runLean: 12 }, moves: { walk: { f: 'gait/walk-happy' } } },
   // a stout man with his jar on the crook of his arm; the mace swings beside his knee
-  slime_lord: {},
+  slime_lord: { stance: { ...R([.32, -.94, .10], [.22, -.62, .75], [.26, -.46, .85]), ...Lf([.44, -.86, .26], [.08, .10, .99]) }, runPose: { ...R([.42, -.88, -.22], [.26, -.40, .88], [.28, .04, .96]), ...Lf([.46, -.84, .28], [.12, .20, .97]) }, gait: { lean: 1, runLean: 9 }, moves: { idle: ['gait/one-hand-weapon-idle'], walk: { f: 'gait/walk-large' }, add: {}, keep: both() } },
   // standing (`poise`): the right one low behind the hip, out to the side, drawn back for the throw; the left one leads; elbows at her side. Going (`stance`) and running they trail along the thighs, turned outwards: seen on both sides, and never across the coat tails
   boomerang_knight: { ease: 1, poise: { ...R([.36, -.82, -.44], [.22, -.88, .38], [.42, -.78, -.46]), ...Lf([.34, -.93, .05], [.05, -.08, .99], [.55, .50, .67]) }, stance: { ...UP, kL: [.02, 0, .10], kR: [.03, 0, -.08], ...R([.36, -.92, .06], [.22, .18, .96], [-.05, .86, .50]), ...Lf([.34, -.93, .05], [.10, -.28, .95], [-.05, .86, .50]) }, runPose: { ...R([.44, -.84, .15], [.22, .26, .94], [-.30, .92, .22]), ...Lf([.44, -.84, -.40], [.22, -.29, .92], [-.30, .92, .22]) }, moves: { add: {}, keep: { ...BODY, arms: [.95, .7, .6], fores: [.95, .8, .7], hands: [.95, .9, .9] } } },
   // the lance couched under his arm, the door of a shield before him and not beside him, upright on the run as well
-  lancer: {},
+  lancer: { stance: { ...UP, ...Lf([.40, -.91, .05], [.12, -.72, .68]), sh: [76, -3, -8] }, runPose: { ...Lf([.30, -.84, .45], [-.42, .04, .91]), sh: [-23, -12, -9] } },
   // staff upright at every step; on the run level along his forearm, the lotus foremost
   monk: { stance: { ...R([.29, -.96, -.04], [.60, .06, .80], [.06, 1, .02]), ...Lf([.32, -.93, -.18], [-.74, -.02, .67], [-.8, .4, .45]) }, runPose: { ...R([.40, -.90, -.16], [.18, -.20, .96], [.08, .34, .94]), ...Lf([.26, -.95, -.10], [-.72, .10, .69]) }, gait: { breathe: 1.6 } },
-  gunner: {},
+  gunner: { moves: { walk: { f: 'gait/walk' } } },
   ranger: { ease: 1.15, runPose: { aL: [.46, -.87, -.08], fL: [.44, -.04, .90], hL: [.55, .36, .75], aR: [.28, -.92, -.26], fR: [-.36, -.02, .93], hR: [-.30, .20, .93] }, moves: { walk: { f: 'gait/walk-female' } } },
   // the owner: "Why is the dragon knight crouching when she walks?" Tall over the rim of her shield, at every pace; the sword's point low and ahead, the elbow at the hip, the scales a hand before the ribs. `poise` has the arms of the stand, where her breast is turned to the right; `stance` those of the walk, where it swings
   dragon_knight: { poise: { hips: [0, 0, 1.5], chest: [0, 0, -2], ...R([.30, -.90, .25], [-.10, -.24, .97], [.06, -.24, .96]), ...Lf([.44, -.89, -.15], [-.02, 0, .97]), sh: [58, -8, -8] }, stance: { ...R([.36, -.92, .10], [.16, -.40, .90], [.22, -.30, .93]), ...Lf([.40, -.90, .10], [-.08, -.05, .97]), sh: [34, -10, -8] }, runPose: { ...R([.34, -.93, -.05], [.10, -.40, .91], [.30, -.72, .53]), ...Lf([.34, -.90, .25], [-.42, .10, .90]), sh: [-10, -12, 4] }, moves: { idle: ['gait/idle-shield'], add: { chest: [0, 0, -12], neck: [-2, 0, 2], head: [-3, 0, 3] }, walk: { f: 'gait/walk' } } },
   ninja: { poise: { kL: [0, 0, -.10], kR: [0, 0, .10] } },
   // every word of hers is in stand/rogue.js and own/rogue.js
-  rogue: {},
+  rogue: { stance: Lf([.36, -.90, .22], [.10, -.10, .99], [.02, .12, .99]), runPose: Lf([.40, -.90, -.10], [.14, -.34, .93], [.06, -.20, .98]), gait: { lean: 3, runLean: 10 }, moves: { keep: { left: [.9, .85, .8] }, walk: { f: 'gait/walk' } } },
   // rapier low and forward, the cup before his breast where he can smell it, and a walk like a count
-  vampire: {},
+  vampire: { stance: Lf([.34, -.88, .34], [.10, .30, .95]), runPose: Lf([.40, -.88, .26], [.12, .24, .96]), moves: { walk: { f: 'gait/walk-formal' } } },
 };
 
 // ---------------------------------------------------------------------------------------------- and nobody sits down in a deed
@@ -60,10 +60,10 @@ const eased = (P, B) => P && { ...P, keys: [...Object.entries(B.poise || {}).fil
 const TRACK = { paladin: .085, wizard: .062, barbarian: -.05, dragoon: .073, totem_master: -.055, arcane_sorcerer: .067, carrion_witch: .063, bard: .08, slime_lord: -.065, dragon_knight: .08, gunner: .08, rogue: .08, vampire: .055 }, STAND = { dragon_knight: .08, death_knight: .12, barbarian: .05 };
 // how many degrees the recorded back is set upright [stands, walks, runs]: a man who runs leans 15 to 25 degrees, not 35 (upright.mjs)
 /** How far his boots stand apart in what is told by hand, when the shoulders above them want more room: added to each side of his stance, in leg lengths. (What comes from a recording has its own feet.) */
-const BOOTS = { boomerang_knight: .03, slime_lord: .03, monk: .03, bard: .02 };
+const BOOTS = { barbarian: .08, boomerang_knight: .03, slime_lord: .03, monk: .03, vampire: .03, bard: .02 };
 /** The seconds in which the stand comes back after a movement, for those whose own file says nothing: a shorter way tears the weapon out of a flinch (tools/tests/home.mjs all=1). */
 const SOFT = { vampire: .52, gunner: .34, bard: .36, necromancer: .34, arcane_sorcerer: .34, ranger: .32, carrion_witch: .32 };
-const STRAIGHT = { lancer: [11, 4, 0], ranger: [3, 0, 9], death_knight: [0, 2, 5], dragon_knight: [2, 2, 14], rogue: [3, 2, 14] };
+const STRAIGHT = { barbarian: [11, 0, 0], lancer: [11, 4, 0], ranger: [3, 0, 9], death_knight: [0, 2, 5], dragon_knight: [2, 2, 14], rogue: [3, 2, 14], gunner: [0, 0, 10] };
 /** How he draws breath, in seconds a breath: 5 and more for who is calm, about 4 for who is heavy and wears iron, less for who is quick. `stir`: what he does by himself between two breaths (stir.js) and how often; who leans on a staff has no hand free to weigh it. */
 const AIR = { monk: 5.8, paladin: 5.4, vampire: 6.1, arcane_sorcerer: 5.2, wizard: 5.6, necromancer: 5.7, barbarian: 4.2, death_knight: 4.6, dragon_knight: 4.0, lancer: 4.4, slime_lord: 4.3, totem_master: 4.8, dragoon: 4.1, gunner: 4.5, bard: 3.9, ranger: 3.8, boomerang_knight: 3.7, rogue: 3.4, ninja: 3.9, carrion_witch: 3.6 };
 const LEANS = ['scan', 'roll', 'shift'], STIR = { monk: { every: [10, 14], of: ['scan', 'roll'], s: .7 }, vampire: { every: [9, 14], s: .8 }, barbarian: { every: [6, 11], s: 1.2 }, death_knight: { every: [8, 13], of: ['scan', 'roll', 'heft'] }, rogue: { every: [6, 10] }, ninja: { every: [8, 13], of: ['scan', 'roll'], s: .7 }, carrion_witch: { every: [6, 11], of: ['scan', 'roll'], s: 1.2 }, wizard: { every: [7, 13], of: LEANS }, totem_master: { every: [7, 13], of: LEANS }, ranger: { every: [6, 12], of: LEANS }, bard: { every: [6, 11], of: LEANS } };

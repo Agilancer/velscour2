@@ -557,16 +557,6 @@ Every armour set of a class, dressed, front and back. usage: tools/review/wear.s
 
 ## Testing (`tools/tests`)
 
-### `tools/tests/_P_dbg.mjs`
-
-No words at its head.
-
-### `tools/tests/_P_lies.mjs`
-
-```text
-Exercise the game bodies rather than sampling keys. Includes the actual bow geometry.
-```
-
 ### `tools/tests/acting.mjs`
 
 ```text
@@ -2547,6 +2537,12 @@ How a foe moves, in numbers and without a browser: what no picture tells. Some s
   node tools/motion/foes.mjs skid   <foe> ...          feet that are down while it walks and runs: metres a second along the way (+ dragged forward, - pushed back) and across. LEAP=, STEP= try another gait
   node tools/motion/foes.mjs fall   <foe> [die] [dead] the dying, five times a second: which way the chest lies, how high chest, head and hips are
 The numbers a foe should keep to: docs/style/animation.md and the table in docs/briefs/foes_motion.md. The same for everybody in the running game: tools/tests/motion.mjs only=<foe>
+```
+
+### `tools/motion/mages.mjs`
+
+```text
+The written stands of the two mages as a recording of one picture, assets/motion/mages.bin: what lies under a deed while it fades must be the stand itself and not a recorded idler, or his breast turns away and back after every cast. After a change in src/anim/stand/wizard.js or arcane_sorcerer.js:   node tools/motion/mages.mjs
 ```
 
 ### `tools/motion/pack.py`

@@ -1,3 +1,26 @@
-// Written by tools/motion/cover.mjs and flank.mjs, not by hand: where the shield is held in the deeds in which it would leave him open.
+// Written by tools/motion/cover.mjs and flank.mjs, not by hand: where the shield is held in the deeds in which it would leave him open. [arm sets out, is there, leaves, is given back, degrees its face may stand off the foe, higher, further out, elbow drawn back], or one pose held still (t: the same four moments)
 export default {
+  'Blessed Hammer': [0.01, 0.14, 0.96, 1.16, 70, 0.2, 0.5],
+  Condemn: [0.23, 0.33, 0.58, 0.76, 45, -0.33, -0.45],
+  Consecration: [0.01, 0.14, 1.12, 1.32, 45, -0.03, -0.45],
+  Dawnblade: [0.01, 0.11, 0.52, 0.72, 45, -0.15, 0.5],
+  'Dawnblade 2': [0.01, 0.11, 0.6, 0.8, 70, 0.67, 1.1],
+  'Dawnblade 3': [0.02, 0.12, 0.6, 0.8, 70, 0.5, 0.5],
+  'Holy Fire Blade': { t: [0.02, 0.16, 0.54, 0.78], aL: [-0.02, -0.48, -1.01], fL: [0.4, 1.04, 1.04], sh: [48, 9, -6] },
+  'Radiant Cascade': [0.01, 0.14, 0.84, 1.04, 58, 0.2, 0.9],
+  'Smite 2': { t: [0.02, 0.15, 0.41, 0.65], aL: [0.11, -0.04, 0.27], fL: [0.99, 0.27, 1.19], sh: [40, 9, 8] },
+  'Smite 4': [0.01, 0.14, 0.92, 1.12, 40, -0.7, -0.25],
+  'Smite 5': [0.03, 0.13, 0.6, 0.8, 95, -0.5, 0.7],
+  'Smite 7': [0.14, 0.24, 0.49, 0.67, 82, 0.5, -0.45],
+  Sweep: { t: [0.02, 0.16, 0.85, 1.09], aL: [0.29, 0.05, 0.83], fL: [1.12, -0.21, 1.11], sh: [-13, -35, -14] },
+  Vengeance: [0.13, 0.23, 0.48, 0.66, 83, 0.03, -0.45],
+  Zeal: { t: [0.02, 0.1, 0.8, 1.04], aL: [0.4, 0.2, 0.42], fL: [-0.14, -0.05, 1.01], sh: [-82, -18, 14] },
+  raise: [0.19, 0.29, 0.54, 0.72, 70, 0.02, 0.1],
+  roar: [0.01, 0.14, 1, 1.2, 45, -0.2, 0.1],
+  swing2: { t: [0.02, 0.15, 0.41, 0.65], aL: [0.11, -0.04, 0.27], fL: [0.99, 0.27, 1.19], sh: [40, 9, 8] },
+  swing4: [0.01, 0.14, 0.92, 1.12, 40, -0.7, -0.25],
+  swing5: [0.03, 0.13, 0.6, 0.8, 95, -0.5, 0.7],
+  swing7: [0.14, 0.24, 0.49, 0.67, 70, 0.5, -0.45],
+  throw: [0.01, 0.14, 0.76, 0.96, 45, -0.03, -0.45],
+  throwoff: [0.01, 0.13, 0.7, 0.9, 33, -0.2, -0.25],
 };

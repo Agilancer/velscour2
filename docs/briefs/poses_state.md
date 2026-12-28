@@ -1,6 +1,6 @@
 # Everybody stands and moves anew: where it is, and how to go on
 
-*Branch `claude/pose-overhaul`, begun 28 December 2026 from `main` c7caaca. Written so that somebody who has never seen this work can go on with it. The state of each body is in the table at the end; correct it whenever you stop.*
+*Begun on branch `claude/pose-overhaul`, 28 December 2026 from `main` c7caaca. Written so that somebody who has never seen this work can go on with it. The state of each body is in the table at the end; correct it whenever you stop.*
 
 ## 1. What the owner wants
 
@@ -60,14 +60,13 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 
 ## 5. State of each body (all helpers stopped on 28 December, 98 % of the week's allowance used)
 
-**Nothing is running.** The helpers were stopped in the middle of their work, so nobody has checked their last edits: every module parses and every hero stands, but no blow of theirs has been looked at by a second pair of eyes. **Go on alone or with one helper at a time.** One hero wholly, then the next.
+**The stands went into `main` at the owner's word, before any critic and with these tests red** (all green on `main` before): `home` (death_knight swing3 15 m/s; vampire and ninja throw 13 and 21), `inside` (vampire wake 4 cm, wizard cast 2, paladin Sweep 3), `landed` (ranger, totem_master, dragoon), `wrists` 1, and the limits of `poses` in section 4. **Nothing is running.** The helpers were stopped in the middle of their work, so nobody has checked their last edits: every module parses and every hero stands, but no blow of theirs has been looked at by a second pair of eyes. **Go on alone or with one helper at a time.** One hero wholly, then the next.
 
 | Who | Stand | Walk, run, blows, skills |
 |---|---|---|
 | All twenty heroes | new, seen from the front ([1](../look/poses/cast0.jpg), [2](../look/poses/cast1.jpg), [3](../look/poses/cast2.jpg), [Dragoon](../look/poses/dragoon.jpg)). Ranger liked by the owner. No critic yet | next lines |
-| Paladin, Barbarian, Rogue, Gunner, Lancer, Slime Lord | Rogue: her boot brought in at the last minute, not looked at | large rewrites in `own/<hero>.js`, **unfinished and unseen**: film every blow (`rows=film`) before believing it |
-| Wizard, Ranger | | a new way of writing deeds begun (`own/mage.js`, `score.js`, `staged.js`, `room.js`, `deeds.js`), only part of the deeds written |
-| Dragoon | | the grips and `own/dragoon_pike.js` are there; spin, throw and leaps **not finished**: until then he uses the common two-handed blows |
+| Paladin, Barbarian, Rogue, Gunner, Lancer, Slime Lord, Wizard, Ranger, Totem Master | Rogue: her boot brought in at the last minute | in `main`: the old blows, which end in the new stand. Half-written new ones lie on branch **`claude/pose-deeds-wip`** (`own/<hero>.js`, `score.js`, `mage.js`, `staged.js`, `room.js`, `deeds.js`): there 19 pairs of skills looked alike and nobody had looked at the blows |
+| Dragoon | both fists on the spear, no shield | in `main` with his new grip; blows **not finished**: 22 movements touch his own body, swing2 and throw snap home (47 and 20 m/s), no own spin, throw or leap yet. **Do him first** |
 | Death Knight, Dragon Knight, Totem Master, Carrion Witch, Arcane Sorcerer, Vampire, Necromancer, Monk, Ninja, Bard, Boomerang Knight | | as good as untouched: the old deeds, ending in the new stand |
 | Faces | | only the Ranger's is confirmed; `tools/forge/coarse.py` keeps faces and collars whole, the other suits may be half done |
 | briar_knight | new, headstone to be tuned | old |

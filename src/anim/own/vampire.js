@@ -28,11 +28,11 @@ const straight = (W) => { const seen = new WeakSet(), one = (c) => { const d = c
 
 export default warded(straight({
   // the line of beauty, on purpose: one hip, the other shoulder, the chin over everybody
-  poise: poise(11.5, { root: [.17, -.02, -.03], hips: [-2, 14, 11], spine: [-3, -7, -11], chest: [-5, -16, -13], neck: [-3, 5, 7], head: [-3, 6, 8], kR: [.08, 0, .06], aR: [.38, -.91, -.14], fR: [.32, -.91, .24], hR: [.46, -.84, .24] }, { root: [.10, -.02, 0], hips: [0, 10, 7], chest: [-4, -12, -6], head: [-4, 14, 3] }, null, .36),
+  poise: poise(11.5, { root: [.17, -.02, -.03], hips: [-2, 14, 11], spine: [-3, -7, -11], chest: [-5, -16, -13], neck: [-3, 5, 7], head: [-3, 6, 8], kR: [.08, 0, .06], aL: [.82, -.57, .08], fL: [.86, .04, .50], aR: [.40, -.86, -.32], fR: [.34, -.90, -.18], hR: [.46, -.84, .24] }, { root: [.10, -.02, 0], hips: [0, 10, 7], chest: [-4, -12, -6], head: [-4, 14, 3] }, null, .36),
   stance: ST,
-  runPose: { aR: [.34, -.91, -.24], fR: [.40, -.80, -.44], hR: [.30, -.40, -.86], aL: [.66, -.70, .30], fL: [.44, .34, .83], chest: [2, 0, 0], head: [-2, 0, 0] },
+  runPose: { aR: [.50, -.84, -.22], fR: [.40, -.80, -.44], hR: [.30, -.40, -.86], aL: [.66, -.70, .30], fL: [.44, .34, .83], chest: [2, 0, 0], head: [-2, 0, 0] },
   // he promenades: the hips lead, the shoulders answer, the cup rises and sinks over it as if on water
-  gait: { step: 1.0, carry: { L: [7, 7], R: [15, 12], turn: [20, 13], hand: 1.2 }, walk: 2.0, lean: -3, runLean: 9, bob: .9, twist: .6, weave: .04, sway: .5, armSwing: .16, breathe: .55 },
+  gait: { step: 1.0, carry: { L: [7, 7], R: [15, 12], turn: [20, 13], hand: 1.2 }, walk: 2.0, lean: -3, runLean: 9, bob: .9, twist: .6, weave: .04, sway: .5, armSwing: .16, breathe: .2, breath: 1.05 },
   moves: { ward: true, idle: ['plain/idle2'], walk: { f: 'magic/walk-forward', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'magic/run-forward' }, keep: { hips: [.9, 0, 0], spine: [1, .6, .4], chest: [1, .7, .5], neck: [1, .7, .5], head: [1, .7, .6], root: [1, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, .95, .85], right: [1, .95, .8] }, add: {}, rest: .4 },
   clips: {
     // the lunge of the schools: the point first, then the arm, the front foot after it, and not a drop lost

@@ -4,6 +4,7 @@ import { pick } from './render/gpu.js';
 import { USUAL } from './render/outline.js';
 import { WORLD } from './render/surface.js';
 import { Audio } from './audio/audio.js';
+import { HeroVoice } from './audio/heroes.js';
 import { Game } from './game/game.js';
 import { newSave, furnish } from './game/hero.js';
 import { Hud, ICON } from './ui/hud.js';
@@ -25,7 +26,7 @@ const store = (() => { let d; try { d = JSON.parse(localStorage.getItem(KEY)); }
 const FACE = Math.PI / 4 + .45; // how a hero stands in the hall: they fight side on, so a little further round than the camera
 
 class App {
-  constructor() { this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); }
+  constructor() { this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); this.speaker = new HeroVoice(this); }
   keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, taught: this.opts.taught, vol: this.audio.vol }; if (this.G?.hero) { const s = this.G.hero.save; s.smite = this.G.hero.smite; if (this.played) { store.heroes[s.cls] = s; store.last = s.cls; } } try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* nothing to be done */ } }
   setQuality(q) { this.opts.quality = q; this.keep(); location.reload(); }
   save(cls) { return store.heroes[cls] || { ...newSave(cls), at: HOME }; }                         // a new hero begins at home, among people
@@ -76,7 +77,7 @@ class App {
   async start() {
     const canvas = $('#c'), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.gpu = await pick(canvas, Q.get('gpu'), Q.get('off')); this.stage = new Stage(canvas, q); this.lifecycle(canvas);
     const front = Q.has('go') ? null : this.front();
-    this.stage.post.lines.want = { ...USUAL, ...(q === 'low' ? { foes: 0, elites: 0, pets: 0 } : {}), ...this.opts.lines }; this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.room = new Chamber(this.stage, ''); this.hud = new Hud($('#ui'), this); this.hands.mount(this.hud); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.whole = Q.has('whole'); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => { if (G.town?.leave()) return; const d = G.chosen || { id: onward(G.place.id) }; G.chosen = null; this.travel(d.id, d.late); }; G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
+    this.stage.post.lines.want = { ...USUAL, ...(q === 'low' ? { foes: 0, elites: 0, pets: 0 } : {}), ...this.opts.lines }; this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.room = new Chamber(this.stage, ''); this.hud = new Hud($('#ui'), this); this.hands.mount(this.hud); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.speaker = this.speaker; G.whole = Q.has('whole'); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => { if (G.town?.leave()) return; const d = G.chosen || { id: onward(G.place.id) }; G.chosen = null; this.travel(d.id, d.late); }; G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
     const cls = CLASSES[Q.get('class')] ? Q.get('class') : CLASSES[store.last] ? store.last : 'paladin', sv = this.save(cls); if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !store.heroes[cls]) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
       if (document.hidden || this.recovering || this.loading || this.failed || this.hold) { last = now; return; }
       if (this.resetTime) { this.resetTime = false; last = now; return; }
@@ -124,7 +125,7 @@ class App {
   async choose(c) {
     if (!this.inHall || this.entering || this.pick === c || (!this.pick && this.G.hero.save.cls === c)) return;
     const ticket = this.selection = (this.selection || 0) + 1, current = () => this.selection === ticket;
-    this.pick = c; this.words(); this.audio.play('ui', .7);
+    this.pick = c; this.words(); this.audio.play('ui', .7); this.speaker.hush();
     await wait(.12); if (!current()) return;
     $('#hall').classList.add('busy');
     const W = this.G.wardrobe, previews = W.previews;
@@ -133,7 +134,7 @@ class App {
       const G = this.G, h = await G.wear(this.save(c), current);
       if (!current() || !h) return;
       h.yaw = FACE; this.room.dress(h.C.col); G.vfx.pillar(h.x, h.z, 1.4, h.C.el, .7);
-      h.body.rig.play('swing3', { fade: .05 }); G.sound('whoosh', h.x, h.z, .7);
+      h.body.rig.play('swing3', { fade: .05 }); G.sound('whoosh', h.x, h.z, .7); this.speaker.who(c); this.speaker.say('select', { after: .3 });
     } catch (e) {
       if (current()) { console.warn('hero', e); this.selectionFailed = ticket; }
     } finally {
@@ -161,12 +162,12 @@ class App {
     finally { this.entering = false; }
   }
   /** The name of the place, as the hero sets foot in it. */
-  arrive() { const G = this.G, n = G.times; this.hud.banner(G.place.name + (G.night.n > 1 ? `, Night ${G.night.n}` : ''), '#ffd98a', 1.3); if (G.laws?.list.length) setTimeout(() => this.hud.decree('It keeps Laws now', G.laws.list), 1500); }
+  arrive() { const G = this.G, n = G.times; this.speaker.learn(G.hero.save); this.speaker.say(G.place.town ? 'town' : 'enter', { after: 1.2 }); this.hud.banner(G.place.name + (G.night.n > 1 ? `, Night ${G.night.n}` : ''), '#ffd98a', 1.3); if (G.laws?.list.length) setTimeout(() => this.hud.decree('It keeps Laws now', G.laws.list), 1500); }
   /** To another place: through the portal a guardian leaves behind, or straight across the map. */
   async travel(id, late = 0) {
     const G = this.G, s = G.hero.save, P = PLACES[id];
     if (this.going || this.entering || this.inHall || this.loading || this.failed || !P) return;
-    this.going = true; this.hud.close(); G.live = false; this.keep(); this.hud.fade(true, P.name);
+    this.going = true; this.hud.close(); this.speaker.due.length = 0; G.live = false; this.keep(); this.hud.fade(true, P.name);
     const previous = { at: s.at, depth: s.depth, flasks: s.flasks };
     try {
       await wait(.7); G.late = late;
@@ -209,7 +210,7 @@ class App {
     const k = this.vk ? 1 - Math.exp((this.view ? -7 : -9) * dt) : 1, S = this.vk ||= { pitch: V.pitch, x: V.x, y: V.y, u: V.x, v: V.y }, k2 = this.alone ? 1 - Math.exp(-22 * dt) : 1 - Math.exp(-13 * dt); S.pitch += (V.pitch - S.pitch) * k; /* aside in two steps, so that it sets off softly */ S.u += (V.x - S.u) * k2; S.v += (V.y - S.v) * k2; S.x += (S.u - S.x) * k2; S.y += (S.v - S.y) * k2; st.pitch = S.pitch; if (V.zoom) { st.zoom += (V.zoom - st.zoom) * k; st.aim.set(h.x, V.lift, h.z); if (k === 1) { st.zoom = V.zoom; st.at.copy(st.aim); } } if (Math.abs(S.x) + Math.abs(S.y) > .002) st.C.setViewOffset(st.w, st.h, -S.x * st.w, S.y * st.h, st.w, st.h); else if (st.C.view?.enabled) st.C.clearViewOffset();
   }
   frame(dt) {
-    const G = this.G; if (!G.build || this.loading || (this.going && !G.live) || this.recovering || this.failed) return; const t0 = performance.now(); this.camera(dt); if (this.paused || this.inHall) { const h = G.hero; h.st0 = 1; h.vx = h.vz = 0; const y = h.yaw; h.yaw += this.turn || 0; if (this.view === 'shop') G.town.pose(dt); else if (this.view) { if (this.view === 'doll') h.body.peace(false, true); else h.wary(dt); h.tick(dt); } h.yaw = y; G.t += dt; if (this.inHall) { h.S.tick?.(h, dt, G); G.work(dt); G.vfx.update(dt); } if (this.alone) this.room.update(dt); if (!this.view && (this.still = (this.still || 0) + dt) < .25) return; this.still = 0; if (!this.alone) G.build?.update(this.view ? dt : 0, h.x, h.z); this.stage.render(this.view ? dt : 0); } else { this.steer(); G.update(dt); if (!G.build) return; this.stage.render(dt * (G.stop > 0 ? .05 : G.slo > 0 ? G.sloK : 1)); this.hud.frame(dt); this.hands.frame(dt); if ((this.kt = (this.kt || 0) + dt) > 12) { this.kt = 0; this.keep(); } }
+    const G = this.G; if (!G.build || this.loading || (this.going && !G.live) || this.recovering || this.failed) return; const t0 = performance.now(); this.speaker.frame(dt, this.paused && !this.inHall); this.camera(dt); if (this.paused || this.inHall) { const h = G.hero; h.st0 = 1; h.vx = h.vz = 0; const y = h.yaw; h.yaw += this.turn || 0; if (this.view === 'shop') G.town.pose(dt); else if (this.view) { if (this.view === 'doll') h.body.peace(false, true); else h.wary(dt); h.tick(dt); } h.yaw = y; G.t += dt; if (this.inHall) { h.S.tick?.(h, dt, G); G.work(dt); G.vfx.update(dt); } if (this.alone) this.room.update(dt); if (!this.view && (this.still = (this.still || 0) + dt) < .25) return; this.still = 0; if (!this.alone) G.build?.update(this.view ? dt : 0, h.x, h.z); this.stage.render(this.view ? dt : 0); } else { this.steer(); G.update(dt); if (!G.build) return; this.stage.render(dt * (G.stop > 0 ? .05 : G.slo > 0 ? G.sloK : 1)); this.hud.frame(dt); this.hands.frame(dt); if ((this.kt = (this.kt || 0) + dt) > 12) { this.kt = 0; this.keep(); } }
     this.cpu = (this.cpu || 5) * .95 + (performance.now() - t0) * .05; this.ms = this.ms * .97 + Math.min(100, dt * 1000) * .03; if (this.opts.quality === 'auto' && !Q.get('q') && ++this.n > 150) {                              // the size of the picture follows what the machine can do: down at once, up a little at a time and never again to where it stumbled
       const s = this.stage, sc = s.scale || 1, half = this.opts.pace === 30 ? 1.65 : 1, top = Math.min(this.top || 9, s.Q.name === 'mid' && !s.phone ? 1.2 : 1); this.n = 100; if (this.ms > 25 * half) { if (sc > .6) { this.top = Math.min(top, sc - .05); s.scale = Math.max(.6, sc - .1); s.size(); this.n = 60; this.up = 0; } else if (this.ms > 34 * half && s.Q.name !== 'low' && ++this.sunk > 12) store.slow = true; } else if (this.ms < 17.6 * (half > 1 ? 1.98 : 1) && sc < top && ++this.up > 6) { this.up = 0; s.scale = Math.min(top, sc + .05); s.size(); this.n = 0; }
     }

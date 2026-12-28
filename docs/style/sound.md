@@ -26,8 +26,27 @@ A sound is a list of layers `[name, volume, pitch, delay]`, plus `['~tone', volu
 - **Classes** sound of their materials (table in [`../SKILLS.md`](../SKILLS.md)): Paladin bells, iron, choir breath · Ranger wood, gut string, wing · Wizard paper, furnace, brass · Necromancer drawers, bone, damp · Barbarian hide drum, stone, breath · Dragoon wind, falling metal · Totem Master wood knock, thunder · Death Knight ice, chain · Arcane Sorcerer glass, clockwork · Carrion Witch crows, flies, thread · Bard the strings themselves, a slow clap · Slime Lord bubble, jar · Boomerang Knight whirr and catch · Lancer gate, portcullis · Dragon Knight forge, wing · Gunner powder, brass on stone · Monk gong, bead, palm · Rogue silk, razor · Ninja paper, one breath · Vampire a cup, a heart, a harpsichord with missing strings.
 - **A foe announces itself by ear before it is seen.** Four sounds at least: sees you, attacks, hurt, dies. The Hymn Husks are a chord; a new kind has its own interval, or none.
 - **Velscour** (`src/audio/velscour.js`): no recording. A slack string and one an octave under it go through a mouth as big as a doorway, and the mouth makes the vowels of the very line that is being written, a syllable at a time; pitch, swing and roughness come from his mood. Before it the crown falls and the nails pull three times, after it the lids tear shut.
+- **The heroes** (`src/audio/heroes.js`, recordings in `assets/audio/heroes/<class>`): the only spoken words in the game. Sixty lines and twelve cries each, by one speaker each. Totem Master and Dragon Knight have a script and no recordings yet: they are silent, and at death they keep the old cry (`herodie`).
 - **A voice out of words** (`src/lands/quick.js`): `voices({ xx_brute: 'giant deep wet chain' })`: 22 kinds of throat, 17 things that may be heard in it, and the name bends all of it, so that two of the same words are not the same. Good enough for a quick place; a guardian deserves one by hand.
 - **Interface**: iron, wood, parchment; short and quiet; a coin is a coin. No synthetic beeps.
+
+## When a hero speaks
+
+One voice at a time, at its own pitch, and never louder than the fight. The numbers are in `SAID` (weight, rest, patience); the thresholds came with the pack and are there to be tuned by ear.
+
+| | Rule |
+|---|---|
+| Who goes first | death, then life warnings, a guardian's rise and the great stroke, then signature and scream, then ordinary talk, then grunts, then jokes. Down to signature and scream they cut a lesser voice short; below that one waits |
+| Calls of skills | one in 8 to 12 seconds, never the same twice running, by hand and on auto alike; the plain blow hardly ever calls, it grunts now and then |
+| Life | under 30% and under 12%, once each, again only after recovery (over 50%, over 30%) |
+| Mana, cooldown, empty flask | only when a **hand** asked for it. Auto-play never complains of a button. Whoever pays in blood does not speak of mana; what a bargain or a law forbids is not commented on |
+| Velscour | he speaks first. What the hero says about a new level comes when he is gone |
+| A guardian lifts his arm, a great find rings | no ordinary talk begins |
+| Jokes | after seven quiet seconds, 90 to 170 seconds apart, never in Herrington Hollow |
+| An open panel | nothing begins, nothing goes stale |
+| Too late | what could not be said in time is dropped, never said late |
+
+A new pack, or the two who are missing: `python tools/voices.py <zip>`, then the two tests below. The WAV masters stay outside the repository.
 
 ## A place's song
 
@@ -63,5 +82,7 @@ Modes are dark (a lowered second or sixth, or whole tones for what is not of thi
 5. Recordings only from what is in `assets/audio` or free to use, with the source noted in `docs/HANDOFF.md`.
 
 ## Checks
+
+`node tools/tests/voices.mjs` (every skill has its call under its true name) · `node tools/tests/heard.js` (said when it should be, silent when it should be)
 
 `node tools/tests/unique.mjs --all` (0 alike) · `node tools/tests/looks.js <class>` (a name that does not exist is a fault) · `play.js` (0 errors).

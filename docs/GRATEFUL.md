@@ -101,7 +101,7 @@ What was learnt, for whoever makes the next giant (all in `great/puppet.js` and 
 
 ## 6. What is not good yet
 
-- **The critics have not seen the cures.** Round 21 judged the six before them (`critics/round21/great_*.md`): four of the six were rejected by at least one. What stands now has been looked at only by whoever made it.
+- **The critics have not seen the cures.** Round 21 judged the six before them (`critics/round21/great_*.md`): all three rejected five of the six; the Twins were approved by two and rejected by one. What stands now has been looked at only by whoever made it.
 - The Sultan's plumes do not lag behind his head: they have no bone of their own.
 - At level the Sultan (wizard 75 s) and the Earl (paladin 82 s) can end before the ninety seconds (71 s was the shortest); ten levels above all of them end within 37 to 71 s.
 - The hero is often behind a knee or a sleeve. A hole opens in the cloth round him, but on an upright phone he can be lost for a second.

@@ -136,7 +136,7 @@ def mantle(b, st, r=(.17, .34), drop_=.30, open_=30., trim=True, lining=None, fo
 def sash(b, st, y=1.02, w=.10, off=.012, tie=True):
     X = ring(b, waist(b, y), (0, 1, .03), w * b.k, st, 26, t=.014 * b.k, off=off); k = b.k; f = X[X[:, 2].argmax()]
     tie and [tubes(b, [f + V3(x * .01, .0, .010) * k, f + V3(x * .05, -.10, .035) * k, f + V3(x * .06, -.27, .030) * k], V3(.030, .026, .034) * k, st, 'hips', 6, 3, flat=.35) for x in (-1, 1)]; return X
-def lord(name, extra=None, tris=20000, face=None, **k):
+def lord(name, extra=None, tris=19000, face=None, **k):
     """One of the six. face: what quickbody's head is told besides; everything else as for body()."""
     d = dict(tall=1.9, boss=True, tris=tris, sheet=2048, feet='none', claws=.0, blood=.35, hands={'curl': .28}, skirt=0, land=('mud', .10), height=1.55, scale=1.); d.update(k); return body(name, extra=extra, **d)
 

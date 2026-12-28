@@ -84,6 +84,10 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** The old smith stays behind `?smith=0` until the critics have seen the new one.
 - **S** Who touches sees: the line between two middles may be cut by a corner while they stand breast to breast, and both would wait for ever.
 
+## Sound
+- **S** A recording goes before an instrument made in the browser, but the instrument stays: new skills, foes and lands have a sound without waiting for a pack, and a clip still on its way is never a silence.
+- **S** The loudness of a clip is measured against what it replaces, not taken from the pack.
+
 ## Words and papers
 - **S** One guide per craft in `docs/style/`, one state file per large job in `docs/briefs/*_state.md`, one list of what is next (`HANDOFF.md`, 10), one of what is wrong (`HANDOFF.md`, 11).
 - **S** Nothing in the repository names a model of any AI, the owner's person or an account: the repository is public.

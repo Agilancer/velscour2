@@ -75,8 +75,8 @@ export class Show {
   lamp(x, y, z, p = 12, r = 4, life = 0, o = {}) { const L = this.G.stage.lights, c = this.p[(o.p || 0) % this.p.length].c, m = Math.max(...c) || 1, l = L.add({ x, y, z, c: [c[0] / m, c[1] / m, c[2] / m], p, r, ...o }); if (life) this.G.after(life, () => L.remove(l)); else this.own.push([{ remove: () => L.remove(l) }, l]); return l; }
   wave(x, z, k = .5, r = .3, life = .45, y = .8) { this.G.stage.post.wave(x, y, z, k, r, life); }
   quake(k, x = this.c.x, z = this.c.z) { this.G.stage.quake(k, x, z); }
-  /** A sound made of several: ['bell', volume, pitch, delay], ['~tone', v, from Hz, to Hz, seconds, wave, delay], ['~hiss', v, from, to, seconds, sharpness, delay]. */
-  say(list, x = this.c.x, z = this.c.z, v = 1) { this.G.phrase(loud(list), x, z, v); }
+  /** What this skill says at one of its moments. Has it a recording (audio/library.js), that is heard; else a sound made of several: ['bell', volume, pitch, delay], ['~tone', v, from Hz, to Hz, seconds, wave, delay], ['~hiss', v, from, to, seconds, sharpness, delay]. */
+  say(list, x = this.c.x, z = this.c.z, v = 1) { if (this.G.deed?.(this, list, x, z, v)) return; this.G.phrase(loud(list), x, z, v); }
 
   // ---- places
   hand(w = 'R') { const v = this.c.body.at('hand' + w, this['v' + w] ||= new THREE.Vector3()); return v; }

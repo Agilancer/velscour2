@@ -8,7 +8,7 @@ const LOOKS = new Map(), SIGNS = {}, HAVE = ['paladin', 'dragoon', 'necromancer'
 export async function openBook(cls, G) {
   if (!HAVE.includes(cls)) return;
   const models = await (asked[cls] ||= import(`./${cls}.js`).then((m) => {
-    bind(cls, m.default); SIGNS[cls] = { signature: m.signature, ultimate: m.ultimate };
+    bind(cls, m.default); SIGNS[cls] = { signature: m.signature, ultimate: m.ultimate }; for (const w in SIGNS[cls]) if (SIGNS[cls][w]) SIGNS[cls][w].key = `${cls}.${w}`;
     return m.models || [];
   }));
   if (!G) return;

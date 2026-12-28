@@ -49,12 +49,12 @@ node tools/tests/songs.js                         # the soundtrack: every place 
 node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
-node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>
-node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # his arm and knees lie behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
+node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>; where the shield is held while he strikes: node tools/motion/cover.mjs <class>, before ward.mjs
+node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # both his arms and his knees lie behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
 node tools/tests/pace.mjs                         # does anybody patter? how long a round of two steps takes and how long one step is; the cure: STEPS in bearing.js, then upright.mjs
 node tools/tests/stance.mjs                       # does he stand, walk and run as wide as a man does, each knee over its boot? The cure: moves.track in his file
 node tools/tests/ankles.mjs paladin; node tools/tests/seams.mjs paladin; node tools/tests/weight.mjs paladin     # no ankle folds and no boot trembles; one blow flows out of the other; nothing falls faster than things fall, no weapon is snatched home
-node tools/tests/limp.mjs; node tools/tests/jerk.mjs part=1/2; node tools/tests/flinch.mjs; node tools/tests/covered.mjs     # both steps equally long; nobody jumps from one picture to the next; whoever is hit gives and keeps his weapon still; a shield stays before its man
+node tools/tests/limp.mjs; node tools/tests/jerk.mjs part=1/2; node tools/tests/flinch.mjs; node tools/tests/covered.mjs     # both steps equally long and equally high (after a change of a walk or run: node tools/motion/balance.mjs); nobody jumps from one picture to the next; whoever is hit gives and keeps his weapon still; a shield stays before its man and never before his face
 node tools/tests/landed.mjs paladin               # whoever has struck stands: no boot hangs in the air after a blow; deed=great: soles, weapon and hips over the floor, in cm
 node tools/tests/upright.mjs; node tools/tests/folded.mjs; node tools/tests/sense.mjs paladin      # nobody crouches when he stands, walks or runs; nobody squats, folds or strikes behind himself in a deed; deeds that freeze, straddle or make no sense
 node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every weapon: under the guard, never on the pommel

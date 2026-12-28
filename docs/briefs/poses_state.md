@@ -1,6 +1,6 @@
 # Everybody stands and moves anew: where it is, and how to go on
 
-*Begun on branch `claude/pose-overhaul`, 28 December 2026 from `main` c7caaca. Written so that somebody who has never seen this work can go on with it. The state of each body is in the table at the end; correct it whenever you stop.*
+*Stands merged into `main` (pull request 103); work goes on on `claude/pose-deeds`. Begun on branch `claude/pose-overhaul`, 28 December 2026 from `main` c7caaca. Written so that somebody who has never seen this work can go on with it. The state of each body is in the table at the end; correct it whenever you stop.*
 
 ## 1. What the owner wants
 
@@ -51,7 +51,7 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 - Limits of `poses.mjs` to be changed with a reason: Ranger bend 5 and bow 43 % (natural, liked by the owner); Vampire bend 4; Bard bend 3; whoever carries the weapon close to the leg (Necromancer, Slime Lord, Rogue) shows less than 45 %.
 - Staffs too short for their hand, length wanted below the fist: lost_pilgrim 1.10 m, grave_pike 1.08, tallow_vicar 1.10, red_cardinal 1.18, hollow_abbot 1.85.
 - Ranger, Supernova Barrage: right boot 6 cm in the air for .3 s after the blow.
-- Barbarian: the hands lie open on both hafts.
+- Barbarian: cured, both axes point nearly straight ahead with the edge down, as the owner asked ([picture](../look/poses/barbarian.jpg)).
 - Models: uc_crossbow holds an ice axe; v_mercy_householder has green tufts (`tools/blend/sunken_village.py`, about line 212); a gap in slag_bone; open hands of lost_pilgrim, kobold_digger, goblin_drummer; folk_marrin and folk_lisandra: a gap between boot and coat; v_quay_hatch, v_quay_wed, v_quay_late stand tilted; no line yet: v_trek_despot, v_chair_bower.
 - Marked down by the critics in round 1 (foes: Viktor passed 47 of 87, Elena 58), the worst: hammer_itself, hollow_abbot (censer upside down), ice_bride, orchard_skin, lintel_god, mortheus, barrow_bridegroom, third_pallbearer, spore_bride, goblin_drummer, lost_pilgrim, flayed_watchman, goblin_sapper, press_brute, kobold_digger, turnkey, tomb_shield, briar_knight, kiln_husk, hymn_husk, casket_hand, grave_lord, tallow_vicar, red_cardinal, root_crawler, black_tongue.
 - `tools/motion/cover.mjs` does not parse.

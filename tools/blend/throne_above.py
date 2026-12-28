@@ -128,7 +128,7 @@ def throne_table(T):
         T.add(put(lump((.05, .035, .035), g, (0, 0, 0), .15, 1), (x, .80, .0)), T.st('clay#8a6238'))                                                       # a roll each
     T.add(put(lathe([(.045, 0), (.048, .02), (.048, .18), (.016, .24), (.016, .32), (.02, .325), (0, .33)], 9), (.03, .778, -.16)), T.st('clear#22301e'))
     T.add(put(lathe([(.05, 0), (.045, .015), (.012, .03), (.012, .12), (.03, .14)], 9), (-.02, .778, .16)), s_); T.add(tube([(-.02, .91, .16), (-.02, 1.08, .16)], .016, 7), T.st('wax')); T.lit((-.02, 1.09, .16), 'CANDLE', flame=.09)
-@own(520, 384)
+@own(640, 384)
 def throne_place(T):
     """the second chair, turned a little to one side, as one leaves it for a guest"""
     chair_(T, (0, 0, 0), .98, T.st('oak#55402c')); T.add(put(lump((.18, .035, .17), T.g, (0, 0, 0), .06, 1), (0, .49, 0)), T.st('wool#6a2428'))
@@ -226,3 +226,54 @@ def throne_sheet(T):
 def throne_letters(T):
     """a bundle of answers, tied, as heavy as a man"""
     g = T.g; [T.add(cube((g.uniform(-.03, .03), .09 * i, g.uniform(-.03, .03)), (.86, .085, .56), g, .012, .012, (0, g.uniform(-5, 5), 0)), T.st('script#' + ('b8aa8c', 'a69678', 'c2b79c')[i % 3])) for i in range(6)]; T.add(cube((0, -.006, 0), (.05, .56, .60), g, .004, .01), T.st('wool#7a2028')); T.add(cube((0, -.006, 0), (.90, .56, .05), g, .004, .01), T.st('wool#7a2028')); T.add(put(lathe([(.09, 0), (.10, .015), (.06, .03), (0, .032)], 10), (0, .55, 0)), T.st('wax#8a1a20'))
+# ================================================================================================ what the last scene needs
+@own(1700, 768)
+def throne_coat(T):
+    """a good coat, laid over somebody who lies on his back: from the chin to the shins, the collar turned up, one sleeve across, hanging down to the floor on both sides"""
+    g = T.g; q = T.st('wool#4c4640'); L_ = T.st('linen#8a7460'); nu, nv = 18, 26; V, U = [], []; HW = lambda t: .47 + .10 * t
+    def top(x, t):
+        """How high it lies there: over the chest, the belly, the legs, and from the shoulders down to the floor."""
+        a = x / HW(t); ridge = float(np.interp(t, [0, .12, .3, .55, .8, 1], [.50, .55, .50, .42, .33, .30])); legs = .035 * math.cos(x * 17) * sst(.5, .75, t); return .02 + (ridge + legs) * math.exp(-(abs(a) * 1.36) ** 3.4) + .018 * math.sin(a * 15 + t * 7) * abs(a) + .008 * math.sin(t * 34 + a * 6)
+    for j in range(nv + 1):
+        t = j / nv; z = .72 - 1.50 * t
+        for i in range(nu + 1): x = (i / nu * 2 - 1) * (HW(t) + .02 * math.sin(t * 11 + i)); V.append((x, max(.012, top(x, t)), z)); U.append((x * .9, z * .9))
+    V, U = np.array(V), np.array(U); F = np.array([f for j in range(nv) for i in range(nu) for f in (((j * (nu + 1) + i), (j * (nu + 1) + i + 1), ((j + 1) * (nu + 1) + i + 1)), ((j * (nu + 1) + i), ((j + 1) * (nu + 1) + i + 1), ((j + 1) * (nu + 1) + i)))]); n_ = normals(V, F); F = F if n_[:, 1].sum() > 0 else F[:, ::-1]; T.add((V, F, U), q)
+    on = lambda x, z, h=.02: (x, top(x, (.72 - z) / 1.50) + h, z)
+    for s in (-1, 1): T.add(tube([on(s * .09, .70), on(s * .16, .72, .05), on(s * .25, .68, .03), on(s * .19, .50), on(s * .07, .34, .01)], [.018, .042, .048, .038, .012], 7, flat=.45), q)
+    T.add(tube([on(.29, .50, .0), on(.33, .30, .03), on(.24, .14, .035), on(.05, .08, .035), on(-.12, .13, .03)], [.060, .064, .060, .056, .050], 9, flat=.60), q); T.add(tube([on(-.12, .13, .03), on(-.155, .145, .03)], [.054, .052], 9, flat=.60), L_); T.add(tube([on(-.30, .50, 0), (-.46, .16, .26), (-.50, .06, -.02), (-.47, .05, -.22)], [.060, .062, .056, .050], 9, flat=.5), q)
+    for k in range(5): z = .26 - k * .19; T.add(put(lathe([(.017, -.01), (.017, .008), (.006, .012), (0, .011)], 8), on(.035, z, -.002), (4, 0, 0)), T.st('horn' if k != 2 else 'brass'))
+    T.add(tube([on(0, .715, -.01), on(0, .715, .035), on(.02, .70, .04), on(.02, .69, -.01)], .006, 5, cap=False), T.st('wool#7a2028'))                                       # the loop, sewn in by somebody who would not hear of leaving it out
+@own(700, 768)
+def throne_cloth(T):
+    """Captain Vane's tablecloth: held by two corners, written on from top to bottom, with a stain and a fringe of crumbs"""
+    g = T.g; nu, nv = 12, 12; V, U = [], []
+    for j in range(nv + 1):
+        for i in range(nu + 1): a, t = i / nu * 2 - 1, j / nv; V.append((a * .52 * (1 - .06 * t), -t * .86 - .05 * (1 - a * a) * (1 - t), .035 * math.sin(a * 5.5 + t * 2) * (.4 + t) + .05 * t * t)); U.append((a * .5 + .5, t))
+    V, U = np.array(V), np.array(U); F = np.array([f for j in range(nv) for i in range(nu) for f in ((j * (nu + 1) + i, (j + 1) * (nu + 1) + i, (j + 1) * (nu + 1) + i + 1), (j * (nu + 1) + i, (j + 1) * (nu + 1) + i + 1, j * (nu + 1) + i + 1))]); T.add((V, F, U * .5), T.st('script#c9bfa8')); T.add((V - [0, 0, .004], F[:, ::-1], U), T.st('linen#b4a992'))
+@own(150, 256)
+def throne_bread(T):
+    """a sandwich, wrapped in a letter on very good paper, half unwrapped"""
+    g = T.g; T.add(put(lump((.085, .036, .065), g, (0, .04, .012), .05, 2), (0, 0, 0)), T.st('clay#8a5c30', rough=.9)); T.add(cube((0, .018, .035), (.165, .014, .10), g, .003, .006), T.st('meat')); T.add(put(lump((.080, .020, .062), g, (0, .012, .012), .05, 1), (0, 0, 0)), T.st('clay#8a5c30', rough=.9)); T.add(tube([(-.095, .03, -.03), (0, .035, -.055), (.095, .03, -.03)], [.052, .060, .050], 7, flat=.8), T.st('script#c8bca0'))
+@own(640, 384)
+def throne_bowl(T):
+    """what the Grateful hold out: silver, wide, full to the brim, with twelve little names round it"""
+    T.add(lathe([(.0, 0), (.20, .0), (.22, .03), (.10, .07), (.09, .12), (.42, .24), (.56, .40), (.60, .44), (.57, .45), (.40, .29), (0, .27)], 22), T.st('silver')); T.add(lathe([(.545, .405), (0, .41)], 20), T.st('clear#5a0610', rough=.06)); [T.add(put(dome(.028, .02, 6, 1), (math.sin(t) * .53, .345, math.cos(t) * .53), (64, math.degrees(t), 0)), T.st('gold#8f6a2c')) for t in np.arange(12) / 12 * TAU]
+@own(1500, 768, scale=1.6)
+def throne_rib(T):
+    """one pillar of the Cathedral of Ruin: grown, not built. Bones laid along bones, a knuckle for a foot, ribs where the leaves of a capital would be, prayers nailed to it; nine metres"""
+    g = T.g; b = T.st('bone#b8a888'); d = T.st('bone'); H = 9.
+    for k in range(5): a = k / 5 * TAU + .3; P = [(math.sin(a + y * .16) * (.34 - .012 * y + .05 * math.sin(y * 1.3 + k)), y, math.cos(a + y * .16) * (.34 - .012 * y + .05 * math.sin(y * 1.3 + k))) for y in np.linspace(-.1, H - 1.6, 9)]; T.add(tube(P, [.30, .20, .15, .14, .17, .14, .13, .16, .22], 8), b if k % 2 else d)
+    T.add(put(lump((.78, .42, .74), g, (0, .1, 0), .16, 2), (0, 0, 0)), b)
+    for k in range(9): a = k / 9 * TAU; T.add(tube([(math.sin(a) * .24, H - 2.4, math.cos(a) * .24), (math.sin(a) * .62, H - 1.5, math.cos(a) * .62), (math.sin(a) * 1.05, H - .55, math.cos(a) * 1.05), (math.sin(a) * 1.5, H + .1, math.cos(a) * 1.5)], [.11, .10, .075, .02], 6), b)
+    for y in (2.3, 4.6, 6.3): T.add(put(lump((.46, .24, .44), g, (0, 0, 0), .14, 1), (0, y, 0)), b)
+    for k in range(12): a, y = g.uniform(0, TAU), g.uniform(1., 5.6); T.add(cube((math.sin(a) * .47, y, math.cos(a) * .47), (.30, .40, .012), g, .004, .01, (0, math.degrees(a), g.uniform(-14, 14))), T.st('script#b8ac90'))
+@own(1500, 768, scale=1.2)
+def throne_chunk(T):
+    """a piece of somebody's country, torn out with its roots: grass or whatever grew on top, five metres of earth under it, a chain hooked into its side"""
+    g = T.g; n = 18; R_ = [2.6 + .5 * math.sin(k * 2.1) + g.uniform(-.25, .25) for k in range(n)]; lay = [(1., .0), (1.04, -.35), (.86, -1.1), (.58, -1.9), (.25, -2.7)]; V = [(0, .16, 0)] + [(math.sin(k / n * TAU) * R_[k] * s * g.uniform(.94, 1.05), y + g.uniform(-.10, .10) * (y < 0), math.cos(k / n * TAU) * R_[k] * s * .8) for s, y in lay for k in range(n)] + [(0, -3.1, 0)]
+    F = [(0, 1 + k, 1 + (k + 1) % n) for k in range(n)]; T.add((np.array(V), np.array([f if normals(np.array(V), np.array([f]))[0][1] > 0 else f[::-1] for f in F]), None), T.st('moss')); W = []
+    for j in range(len(lay) - 1):
+        for k in range(n): a, b_, c, d = 1 + j * n + k, 1 + j * n + (k + 1) % n, 1 + (j + 1) * n + k, 1 + (j + 1) * n + (k + 1) % n; W += [(a, c, d), (a, d, b_)]
+    W += [(1 + 4 * n + k, len(V) - 1, 1 + 4 * n + (k + 1) % n) for k in range(n)]; T.add((np.array(V), np.array(W), None), T.st('mud'))
+    for k in range(16): a, y = g.uniform(0, TAU), g.uniform(-1.6, -.3); r = 2.3 * (1 + y * .3); T.add(tube([(math.sin(a) * r, y, math.cos(a) * r * .8), (math.sin(a + .1) * (r + .3), y - .5, math.cos(a + .1) * (r + .3) * .8), (math.sin(a + .3) * (r + .1), y - 1.3, math.cos(a + .3) * r * .8)], [.07, .045, .01], 5), T.st('root'))
+    T.add(tube([(0, -.6, 1.9), (0, -.3, 2.5), (0, .05, 2.7), (0, .22, 2.5)], [.16, .13, .10, .03], 7), T.st(IRON))

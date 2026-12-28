@@ -50,6 +50,18 @@ Makes a fresh machine ready to work on Velscour 2.   bash tools/setup.sh [models
 Node 22 and Chromium with Playwright are already in Claude's cloud machines: never install another browser.
 ```
 
+### `tools/sounds.py`
+
+```text
+Brings the owner's pack of effects into the game: assets/audio/pack/<shelf>/<name>.mp3, and the list of them, src/data/sounds.js.
+
+    python tools/sounds.py <Velscour_2_Game_Audio.zip>
+
+Checked before anything is written: that every clip the manifest names is in the zip and is an MP3, that no clip is left over, that takes are numbered from 1 without a gap.
+How loud each one is played stands in the list as well. A new clip gets what the pack proposes; afterwards `node tools/tests/loud.js write` sets every one to the loudness of the
+sound it takes over from, so that the mix stays what it was. Gains that stand in the list already are kept. The showcase, the listening page and the WAV masters stay with the owner.
+```
+
 ### `tools/voices.py`
 
 ```text
@@ -804,6 +816,14 @@ The graphics card is taken away in the middle of a fight, on WebGPU: does the ga
   node tools/tests/lost.js class=paladin area=forsaken_wilds q=mid to=gallows_road [times=2]        pictures: tools/tests/out/lost_0.png (before) lost_1.png ... lost_away.png. Under a minute.
 ```
 
+### `tools/tests/loud.js`
+
+```text
+Is every recording of the pack as loud as the sound it takes over from? The game was mixed with instruments and samples; a recording that is three times as loud would tear that mix.
+  node tools/tests/loud.js            FAILS for every one that is more than 5 dB off (what a gain cannot cure without clipping is only told)      part=1/3: a third of them      write: sets the gains in src/data/sounds.js
+Measured as ears weigh it (K-weighting), the loudest fifth of a second; the airs over their whole length. A name nobody had before is measured against what stands in for it (ALIAS), else against a blow.
+```
+
 ### `tools/tests/mobile.js`
 
 ```text
@@ -981,6 +1001,15 @@ Things that break, in the game itself: a finger breaks what it touches, at once;
 ```text
 Only some lands, for the tests that go through all of them: LANDS=black_wood,charcoal_camp node tools/tests/walls.mjs 3        (kits, as in src/lands/bring.js). Without LANDS: every one, as ever.
 Whoever has only built a land need not wait for two hundred others; whoever has touched the engine (src/world, src/lands/quick*) must test them all.
+```
+
+### `tools/tests/sounds.js`
+
+```text
+The owner's recordings in the running game.   node tools/tests/sounds.js [class=paladin] [area=gallows_road] [secs=40] [part=paper|rules|play|old]
+paper: every clip of src/data/sounds.js lies there and none is left over, every foe's voice and every place's air is known or told as missing, every name a call in src/ uses can be heard.
+rules: a skill's recording is heard once for each use and swallows its own lines; an unknown clip breaks nothing; the shelf stays under its limit; the air runs into itself.
+play: auto-play with the loudspeaker on: what was heard, how much of it recorded, what no recording was there for. old: with ?sounds=old not one clip of the pack is asked for.
 ```
 
 ### `tools/tests/speaks.js`
@@ -2392,6 +2421,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/crow_heaps.py`
 - `tools/blend/crow_wedding.py`
 - `tools/blend/crowfield.py`
+- `tools/blend/drowned_precipice.py`
 - `tools/blend/drownmill.py`
 - `tools/blend/drownmill_beasts.py`
 - `tools/blend/drownmill_folk.py`
@@ -2402,6 +2432,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/fetid_culverts.py`
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
+- `tools/blend/flooded_crypts.py`
 - `tools/blend/folk.py`
 - `tools/blend/gallowmarsh.py`
 - `tools/blend/gallows_oak.py`
@@ -2412,6 +2443,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/hanging_great.py`
 - `tools/blend/hanging_sexton.py`
 - `tools/blend/heart_of_forest.py`
+- `tools/blend/hexenmere.py`
 - `tools/blend/hides.py`
 - `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
@@ -2421,6 +2453,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
+- `tools/blend/mire_mother_hunt.py`
 - `tools/blend/moon_eater_hunt.py`
 - `tools/blend/moth_cathedral.py`
 - `tools/blend/ninth_bell.py`
@@ -2438,6 +2471,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quickwalls.py`
 - `tools/blend/red_erg.py`
 - `tools/blend/reedmaze.py`
+- `tools/blend/regents_chair.py`
 - `tools/blend/rootmaze.py`
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
@@ -2453,6 +2487,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/sunken_village.py`
 - `tools/blend/sunscorch_oasis.py`
 - `tools/blend/swamp_abbey.py`
+- `tools/blend/ten_floodgates.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/trial_glades.py`

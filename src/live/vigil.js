@@ -40,7 +40,7 @@ export class Vigil {
   kill(u, H, way) { if (!this.ready) return; const G = this.G; this.souls.kill(u, H); this.hand.kill(u); this.horns.kill(u, H); this.nemesis.kill(u); this.lately = (this.lately || []).filter((t) => G.t - t < .6); this.lately.push(G.t); this.emit('burst', this.lately.length); this.emit('kill', { u, H, way }); if (u.owes) for (let i = 0; i < u.owes; i++) G.after(.3 + i * .15, () => G.loot.extra(u, i)); }
   // ------------------------------------------------------------------------------------------- questions
   /** { id, title, css, sec, usual, options: [{ name, line, css, go }] }: put to the player for some seconds; unanswered, the usual one is taken. */
-  ask(q) { const h = this.G.hero, m = this.mood.ask; if (m === 0 || (m === 1 && q.id !== 'horns' && !q.must)) { q.options[q.usual || 0].go(); return; } this.asks.push(q); if (!this.now) this.put(); return h; }
+  ask(q) { const h = this.G.hero, m = this.mood.ask; if (m === 0 || (m === 1 && q.id !== 'horns' && !q.must)) { q.options[q.usual || 0].go(); return; } this.asks.push(q); this.G.audio?.play('vigil', .5); if (!this.now) this.put(); return h; }
   put() { if (this.hush) return; const q = this.now = this.asks.shift() || null; if (q) { q.left = q.sec; q.at = 0; } this.G.hud?.ask?.(q); }
   /** No question while a guardian rises, in the first twelve seconds of his fight, or while a great call stands on the screen. */
   get hush() { const G = this.G; return !!(G.boss && !G.boss.dead && G.t - (G.bossAt || 0) < 12) || G.t - (G.calledAt ?? -9) < 2.4 || !!G.hud?.lord?.on; }

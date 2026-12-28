@@ -39,7 +39,7 @@ export class Wager {
     const sv = h.save, unit = goldOf(h.lvl) * 14, stake = Math.min(sv.gold | 0, Math.max(unit, Math.round((sv.gold || 0) * .12))), lent = stake < unit * .5, put = lent ? Math.round(unit * .6) : Math.round(stake); this.vig.hint('bet', 'The Bookmaker takes bets on the next fight. Gold for nerve'); h.breath = 0; h.pauseT = 3.2;
     this.vig.ask({ id: 'bet', title: 'A bet on this fight', say: `${lent ? 'Nothing down' : `${short(put)} gold down`}. ${pick(HELLO)}`, css: '#ffcf6a', sec: 7, usual: 2, options: [...two.map((t) => ({ name: t.card || t.tag, sign: t.id, line: t.does(F), pay: `Pays ${short(put * t.x)} gold`, css: t.x >= 3 ? '#ff9a5a' : '#ffd98a', go: () => this.take(t, F, put, lent) })), { name: 'No bet', sign: 'keep', line: 'Keep your gold', css: '#a89878', go: () => { this.wait = rnd(50, 90); if (this.man) this.man.done = true; } }] });
   }
-  take(t, F, put, lent) { const G = this.G, s = G.hero.save; if (!lent) s.gold -= Math.min(s.gold, put); this.bet = { t, F, put: lent ? 0 : put, pay: Math.round(put * t.x) }; if (this.man) this.man.done = true; G.sound('coin', G.hero.x, G.hero.z, .9); G.hud?.bet?.(this.bet); this.vig.emit('bet', t.id); }
+  take(t, F, put, lent) { const G = this.G, s = G.hero.save; if (!lent) s.gold -= Math.min(s.gold, put); this.bet = { t, F, put: lent ? 0 : put, pay: Math.round(put * t.x) }; if (this.man) this.man.done = true; G.sound('wager', G.hero.x, G.hero.z, .9); G.hud?.bet?.(this.bet); this.vig.emit('bet', t.id); }
   /** What happens elsewhere, as far as a bet hangs on it. */
   on(ev, o) { const b = this.bet; if (!b || !b.met) return; const f = b.t.on?.[ev]; if (f) { const v = f(o, b.F, this.G); if (v !== undefined) this.pay(v); } }
   judge(dt) {

@@ -2369,10 +2369,12 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/barr_trumpeter.py`
 - `tools/blend/barr_wear.py`
 - `tools/blend/barracks.py`
+- `tools/blend/beak_rookery.py`
 - `tools/blend/bellfounders_yard.py`
 - `tools/blend/bellfounders_yard_folk.py`
 - `tools/blend/bellgrounds.py`
 - `tools/blend/black_wood.py`
+- `tools/blend/blackfen_hold.py`
 - `tools/blend/charcoal_camp.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
@@ -2386,9 +2388,11 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/ears.py`
 - `tools/blend/fairy_ring.py`
 - `tools/blend/far.py`
+- `tools/blend/fetid_culverts.py`
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
 - `tools/blend/folk.py`
+- `tools/blend/gallowmarsh.py`
 - `tools/blend/gallows_oak.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
@@ -2432,8 +2436,9 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/stuffs_crowfield.py`
 - `tools/blend/stuffs_ossuary.py`
 - `tools/blend/stuffs_sealed.py`
-- `tools/blend/sunscorch_oasis.py`
 - `tools/blend/sunken_village.py`
+- `tools/blend/sunscorch_oasis.py`
+- `tools/blend/swamp_abbey.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/trial_glades.py`

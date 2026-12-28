@@ -424,6 +424,93 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## Lanternrest: a lantern goes out
+
+A town, not a fight. Decks of brown boards round the last oak of the Dark Forest; in the oak hangs the Mother Lantern, and on her panes the Great Hunt rides round and round as a shadow. One comes in at the top and goes down by log stairs. The light is amber and comes out of lanterns, hundreds of them, on posts, on strings and over the gulf; the ground far below is dark. Now and then one lantern goes out: until it burns again nobody says a word, and far below something pale opens its eyes. Whoever lights it is paid for it; the hero does it himself when he is the nearest.
+
+| Who | Trade |
+|---|---|
+| Seven of their own body | five keepers and two of the folk: `v_rest_corvin`, `mabbe`, `ysolde`, `pike`, `garrick`; `wren`, `jen` |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters) and `tools/blend/lantern_eaves.py`; between Stiltwick and the Black Wood.
+
+Known to be wrong: the Mother Lantern with her stump weighs more than the guide allows (9,600 triangles). **No critic has seen this place.**
+
+## Sunscorch Oasis: a third for the wheel
+
+A town, not a fight. A round market on pale sand at noon, over it striped sails that are seen only as the shade they throw. In the middle a water wheel that turns by itself. When a bucket comes up with nothing in it, everybody looks away, and the plainest thing in the hero's bag is gone, or a coin; the next time he comes there is something better in the bucket.
+
+| Who | Trade |
+|---|---|
+| Six of their own body | the keepers `v_awn_quench`, `ibb` (on stilts), `lensman`, `sawney`, `moll`, `ossa` |
+| Two of their own body | the folk `v_awn_vessel` and `dyer`; the dog and the camel are its own too |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters, ramps for stairs) and `tools/blend/sunscorch_oasis.py`. **No critic has seen this place.**
+
+## Ninth Bell Harbour: the ninth is for them
+
+A town, not a fight. Three streets of limewash on a black rock: in at the top beside the light, down to the quay where the Dawnwake lies. A green lamp turns over the roofs and its light runs along the walls. Eight bells hang under the gallery; the ninth hangs under water and rings by itself, and then the drowned have leave: for a minute they come up over the edge of the quay and shop, polite, in wet coin. One of them sells a shard of two amounts for half of what it costs on land.
+
+| Who | Trade |
+|---|---|
+| Five of their own body | the keepers `v_quay_wick`, `hatch`, `tongue`, `ink`, `plumb` |
+| Four of their own body | the folk `v_quay_lay` (walks backwards) and `dawn`; the drowned `late` and `wed`; the seals are its own too |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters) and `tools/blend/ninth_bell.py`. **No critic has seen this place.**
+
+## The Reedmaze: everything is an outline first
+
+The second place of the Drowned Fen. White morning fog over ankle-deep water, and dead reed twice as high as a man: whatever comes is seen as an outline before it is seen as anything else. A road of grey duckboards runs through it, and one goes from one opening in the reed to the next. Three channels, three beasts, say the ferrymen; they are right about the channels. **Only here: the furrow.** A line of reed parts and runs towards your feet, and nobody is to be seen in it. Strike into it before he is out, and he comes out stunned and half dead, and you hit harder for a while; step off it at the last moment, and he comes out where you were; do neither, and he has you. And a reed man who is cut through gets up as two thin ones. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Reed Man** `v_punt_reedman` | A sheaf with somebody bound into it at the neck and at the waist. | crowd | **Cut reed comes up out of the water**, edge first, in a line that bends after you. Cut through, he is two. | Pulled up by the collar, swaying when he stands. |
+| **Fen Crawler** `v_punt_crawler` | One takes it for a bank with reed on it, and for the best place to stand. | ambusher | Goes **under, and what you stand on goes over**. | On four bent legs, its garden on its back. |
+| **Poleman** `v_punt_poleman` | The ferryman. He carries his boat on his back now, upright, twice as high as himself. | heavy | The pole **once round at the height of your knees**; beside him one is safe. | Wading, though it is dry there. |
+| **Trap Man** `v_punt_trap` | He looked into an eel basket to see what was in it. Two eels and he. | bruiser | Leaps, and **puts himself over you**. | Skipping on thin legs under the wicker. |
+| **Boomer** `v_punt_boomer` | A bittern with a sack at its throat as red as a lamp. | caster | **One note**: a ring that runs outwards and throws whoever has not found the gap. | Stalking, its neck drawn in. |
+| **The Fen Trident** `v_punt_trident` | *Three channels, three beasts, said the ferrymen. They were right about the channels.* Three necks out of one starved trunk: a pike's head, a bird's and a boar's. | guardian | The first head **bites, and bites again where you go**; the second **brings up what it has eaten**; the third is where the fog comes from. In the last third it has **plaited itself into one**, and comes ashore. | It stands where it stands, and sways. |
+
+What stands there: the ferry willow with the punts of one night in its crown, a decoy pipe with the ducks still going in, a rack of eel baskets that have caught hands, the ferry with its passenger and his lantern, boats with a chalk number that somebody turned over, a bell on three legs with whoever rang it, and lengths of sedge that make a maze.
+
+**Left out, for the critics' pass**: the lantern children of its card (no child is a foe here), the crossing by punt, the reed that closes behind you for good. **Known to be wrong**: the boat on the Poleman's back is seen as a box from above; the reed seen from close by is a bundle of broad blades; how long the Trident stands depends much on what the hero has picked up on the way (three quarters of a minute to a minute and a half); the reed maze is thinner than it was meant to be, because a wizard was cornered in it; the third head of the Trident is only a boar when one looks for it. *No critic has seen this place.*
+
+## Leechwater: it is the right warmth
+
+The third place of the Drowned Fen, and the only warm one. A cure the doctors used to send people to: a hillside of pink clay with a basin of wine-coloured water on every step, a walk of old spa tiles from one to the next, wicker screens so that nobody need be seen, bathing huts on wheels, and the last red of an evening that has got into the steam. **Only here: blood heat.** A basin heals whoever stands at it, for four breaths; then it has found out who he is, and it is the other way round. And what is full does not simply lie down when it dies: a bloated cow or a tick lord swells once more first, and goes off. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Leech Man** `v_cure_leechman` | He took the cure until there was only one opening left in him, and it is round. | crowd | A tongue as long as a rope, **with a mouth on it, and it holds on**. | Heavy and soft, as if he were carried by what is in him. |
+| **Bloated Cow** `v_cure_cow` | A barrel on four sticks, with a number on it. | bruiser | **Brings up a pailful of somebody**; dead, she bursts. | Slowly, all of her a moment later than her legs. |
+| **Tick Lord** `v_cure_ticklord` | A skin full of other people as high as a door, and buttoned in at the top a small gentleman who has never had to walk. | heavy | **Rolls**, and what he has rolled over he leaves wet; dead, he bursts. | He rolls. |
+| **Glass Back** `v_cure_glassback` | His doctor was thorough: forty cups. | caster | Takes one off with a small sound and **throws it; where it lands, it draws**. | Bent double under what has been put on him. |
+| **Gadfly** `v_cure_gadfly` | As big as a hen, and it comes in threes. Its belly is a lamp of somebody. | flyer | **Three needles, one after the other.** | It hangs in the air and is somewhere else. |
+| **The Leech Crown** `v_cure_crown` | *It is why the water is warm.* The rim of a mouth ten paces across, and five metres of what belongs to it. | guardian | **The teeth come up all round you**, and the ring closes; it **drinks**, and everything on wet clay goes with it; it is too full, and **that comes down again**; in the last third **it lets itself drop**. | It stands in the ground up to where it is thickest, and leans. |
+
+What stands there: the Ox, seven metres long, shored up with beams, thirty taps in its flank, still chewing; basins for one, bathing huts, the kitchen where leeches are sorted by size, the doctor's couch with a patient who was told it would only take a moment, jars, pails, wicker chairs.
+
+**Left out, for the critics' pass**: the ox leader, the water carrier and the pump man of its card; the crown does not grow with each basin it drinks, and its wounds do not heal anybody. **Known to be wrong**: it is a draft; nobody has looked at its models one by one. *No critic has seen this place.*
+
+## Low Mercy: everyone is still at home
+
+The fourth place of the Drowned Fen, on the road. A village that has stood under clear water up to its gutters since one night. One walks on its roofs, on wet slates and on doors somebody took off their hinges and laid from chimney to chimney; where the roof ends, the front of the house goes down into the water with the lamps lit, and at the foot of it is the street. It is night, there is no fog at all, and everything warm in the picture lies under the surface. **Only here: the lamps below.** A chimney smokes: down there somebody has opened his door, and a few breaths later he climbs over your gutter in his nightcap. Walk up to the stack first, and that house stays at home. And the water, which is no danger to anybody until the sum comes out. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Householder** `v_mercy_householder` | He heard something on the roof, put on his nightcap and took the candle. It has been burning ever since, under water too. | crowd | **The flame leaves the candle** and comes to see who you are. | Shuffling, in his nightshirt, as one goes to the door. |
+| **Bell Diver** `v_mercy_diver` | They lowered him in the church bell to count who was down there. He is still in it. | heavy | **Strikes himself, and it is you who rings**: whoever stands close is stunned. | As if every step were on the bottom. |
+| **Feather Bed** `v_mercy_bed` | Wet through. Everybody who ever slept in it has lent it an arm to walk on. | bruiser | **Lies down on you.** | On those arms, its brass knobs first. |
+| **Weathercock** `v_mercy_cock` | It pointed the way the water came from for a hundred years. | flyer | **Turns once on its iron, and the roof goes with it**: a fan of slates. | In jerks, as it did up there. |
+| **Parlour Pike** `v_mercy_pike` | It came in by the window when the parlour filled, and grew up under the table. | ambusher | **Off the roof on this side, back over it on yours.** | It does not go, it is thrown. |
+| **The Drowned Tallyman** `v_mercy_tallyman` | *Every night he counts the village, and every night he is one short.* | guardian | **Counts to ten**, and each stroke of the chalk is a blow somewhere else; **strikes you out**; comes with **the board for a cleaver**; and in the last third **the sum comes out, and the water rises over the roof**. | Bent, long, never in a hurry. |
+
+What stands there: the steeple, leaning over all of it, the water half way up its clock, and the clock goes; whole houses down in the street, their windows lit; the parlour piano that somebody carried to the ridge before anything else, a brass bed that floated out of a window, Monday's washing with one nightshirt that is not empty, the loft hatch that is held shut from below, and the Tallyman's slate with a chair before it.
+
+**Left out, for the critics' pass**: the net wraith, the sweep and the line women of its card; the loft is there, but its three waves are not, and nobody comes home from it to Stiltwick. **Known to be wrong**: it is a draft; nobody has looked at its models one by one. *No critic has seen this place.*
 ## The Antler Court: short of prey
 
 *A royal hunt that has been going on for three centuries, short of prey.* A palace the wood has moved into and has not disturbed: ivory floors with dark stars in them, velvet moss up to the skirting, tapestries of nothing but hunting, green glass, and a candle on every point of every antler. Everybody here is somebody, has been dead for ten generations, and has kept his manners. **Only here: the hunt.** A horn blows, and for twenty seconds it is you: a ring goes with your feet, and hounds nobody can see run their course right across the hall, again and again, always where you are about to be. A lane is shown before each; they do not mind who else stands in it. Whoever is on his feet when the horn blows again is honoured: healed, paid, and stronger for a while, and more so if nothing caught him.
@@ -472,6 +559,7 @@ The middle of the Dark Forest. *Twelve trials, five of them waiting each time.* 
 What stands there: trees that lean over the clearings as those do who want to see how it ends, with bells and red ribbons on them; two of them knotted into the gate; the well with a moon in it, the ring of stones that count along, rings of mushrooms with a small table laid, men of withies on poles, hearts in cages of briar; and the lamp tree, seven metres, five lamps. The steps are standing stones laid down, faces upwards.
 
 **Left out, for the critics' pass**: six of the twelve trials (egg brood, witch lights, the weighing, the drum, the mirror pond, silence: eggs, drum and weigher are there, their rules are not), the drummer, one's own reflection, and the Alpha's two companions. **Known to be wrong**: the shafts of light end in an edge where they meet the floor; on an upright phone the lamps of the tree are over the top of the picture when one stands under it; auto-play nearly always faces whom it fights, so that one sees best with one's own hands what the withy men do; a crowded fight cost about 170 draws at the middle setting before the packs were thinned, and was not measured since; how long the guardian stands swings widely (44 to 136 s). *No critic has seen this place.*
+
 ## The Plague Sewers: they walk in step
 
 Under Stiltwick. *Brick arches and slow green water. The rats walk upright, and in step.* Naves of brick the colour of liver, the ribs of the vault broken off over the walls, and beside the way, in every one of them, a channel of bile that hardly moves. There is no light but tallow: on hoops, on the ground, in the wall, where somebody was let in standing and turned to wax. The doctors have been through here with chalk, and kept count: doors, beds, coffins and people have a number in a circle. At the end stands their kettle, Mother Blight, seven metres of iron with a face, on four feet, sick over her own chin; the channels are what she could not keep down. **Only here: the procession.** The light goes down, a drum begins, and then two hundred candles come down the tunnel from wall to wall, in step. Where a candle burns in the wall, or where rounds of tallow have been set down, it goes by; whatever else stands in its way is trodden flat, foes as well. And whoever kills its rats on the way finds it shorter at the end. Five kinds and a guardian; none is met elsewhere.
@@ -608,6 +696,45 @@ A bare draft. A small palace on the bottom of the Fen: warped parquet, old gilt,
 Bower `v_chair_bower` (crowd, runs head first), Footstool `v_chair_stool` (swarm, goes for the ankles), the Taster `v_chair_taster` (heavy, gives it back), and the **Drowned Regent** `v_chair_regent`: beckons, sends the water in rings, and then it is evening.
 
 **Left out**: the court alive inside the sun, the chair that rolls and fights by itself, the last dry place around him, the train bearer, the fan bearer, the dancing master, the headsman, the painter. *No critic has seen this place.*
+## The Gallowmarsh Night Mail: signed for by nobody
+
+A bare draft. Nine cars of blue boards and pink tape on a trestle over a black marsh, where gas flames run past below; at the head of them the tank they drink from, which is a gallows. Every half minute a whistle, and the catching arm goes along the train.
+
+Mail Wraith `v_letter_wraith` (a ribbon of envelopes that swims in the air, licks you shut), Sorting Ghoul `v_letter_ghoul` (four thin arms, three letters at a time), Parcel `v_letter_parcel` (comes undone), and **the Dead Letter Man** `v_letter_postmaster`: the blow comes to the address, then what was thrown comes back, then he breaks the seal.
+
+**Left out**: the sack the arm throws in, the stop that comes twice, the pigeons, the glue that holds, marsh raider, canceller, signal man, glue horse, pigeon keeper; that he folds up behind the counter. *No critic has seen this place.*
+
+## Blackfen Hold: it breathes
+
+A bare draft. Yards of round stone gone soft with moss, one above the other, in rain; wall walks with teeth, broad stairs, a sluice wheel worn bright by hands, and over the last yard the keep with its one red window. The hold breathes in, and it is dark: stand at a light.
+
+Mossed Knight `v_moat_knight_m` (a green boulder that rolls), Moat Eel `v_moat_eel` (stands up like a question mark, spits), Snuffer `v_moat_snuffer` (thin, a bell for a head), and **the Lantern That Breathed** `v_moat_lantern`: no head, a red lung behind bars for a chest; out it is heat, in it pulls, and held it is one red thread.
+
+**Left out**: the causeway over the drowned village, the hall, the red light that makes one stand still and steam, sluice-mask drowned, oath guard, bridge man, cottage snail, frog-mouth; that knights heal in the dark. *No critic has seen this place.*
+
+## Mourncross, the Swamp Abbey: inside, and also outside
+
+A bare draft. An afternoon of sulphur over yellow walls and roofs of green copper; stopped carts in the mud, one ring of wall, straw yards with the sick in rows, and in the cloister the great censer, which has come down from its tower. In its small sisters' smoke nothing sick can stand.
+
+Flail Brother `v_abbey_brother` (spins), Bog Giant `v_abbey_giant` (flat as leather, lets himself fall), Pannier Mule `v_abbey_mule` (a coffin and nine candles on its back, throws pitch), and **the Plague Abbot** `v_abbey_abbot`: he blesses, and every drop is a pool; he opens his cope, and hands come out; at the end he fights in the smoke.
+
+**Left out**: the six assaults and the three gates, who is let in and who is not, the censer one can push, ring hand, plague cart, drowned crusader, straw pallet, ladder of nine. One breaks in here instead of holding the gates. *No critic has seen this place.*
+
+## The Fetid Culverts: everything that was ever dropped
+
+A bare draft, small. Ribbed iron pipes with a crust of cold grease, day in bars from very high up, a wedding breakfast that somebody lays again and again, and the Grate with all that was too big for it and fingers from behind. It rattles in the shaft, and something comes down.
+
+Gnawer `v_grate_gnawer` (teeth with legs, in packs), Wig `v_grate_wig` (a hill of wet hair; what it sheds holds you), Peg Leg `v_grate_peg` (a very large sailor, one hop, one blow), and **the Thing in the Grate** `v_grate_thing`: pushes itself through in strands, throws the spoons, and drains the floor towards it.
+
+**Left out**: that what falls grows a body after three breaths, the bank of single shoes, the sorted teeth, gas bladder, waders, crockery man, spectacles, soap man; the sixteen strands, and the Grate worn as a face. *No critic has seen this place.*
+
+## The Beak Rookery: next
+
+A bare draft. A stair winds up a tower of surgeries, brown as iodine, with white tile where they cut; hard mirror lamps with the rain in them, sheets between the poles, nothing underneath, and on the roof the copper beak that spouts all of it. A lamp swings round: out of the light, or you are the patient.
+
+Plague Doctor `v_beak_doctor` (beak, brim, a lance), Stitched Crow `v_beak_crow` (halves of two), Patient `v_beak_patient` (one arm from somebody much larger), and **Doctor Halfpenny** `v_beak_halfpenny`: chalks circles, sews three seams at once, and in the end the halves disagree.
+
+**Left out**: that the doctors go to work on whoever stands in the light, that everything leans and rolls, the forgotten ward, dresser, thumb surgeon, sawdust porter, splint man, inhaler, consulting hound; that he comes apart into two. *No critic has seen this place.*
 
 ## Rules for new ones
 

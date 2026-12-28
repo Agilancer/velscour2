@@ -43,6 +43,7 @@ node tools/tests/heights.mjs                      # stairs and storeys of every 
 node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/taunts.mjs                       # Velscour's lines: exactly 1,500, no two alike, none too long, none tied to a level, none dealt twice
 node tools/tests/speaks.js size=390x844           # he speaks at every rise, waits when he should, and every line fits
+node tools/tests/voices.mjs; node tools/tests/heard.js part=rules     # the heroes' recordings: all there under the right names, and said when they should be; part=clips|fight|hall
 node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too

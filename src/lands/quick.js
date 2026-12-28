@@ -3,7 +3,7 @@
 // A land's folder takes acts, foes, crowd, rule and voices from here (../quick.js):
 // Stairs: think flat. y 0 is the ground wherever it lies; never add its height. All that goes through G.fx (marks, forms, beams, bits) follows the stairs by itself, however wide.
 //   export const DEEDS = acts({ xx_furrow: { shape: 'line', of: 'roots', l: 8, w: .5, bend: .5, slow: 40, dmg: 1.1 }, xx_hail: { shape: 'spots', of: 'ice', n: 6, gap: .2, r: .9, freeze: 1 } });      // land.deeds
-//   export const FOES = foes({ xx_tiller: { name: 'Root Tiller', role: 'bruiser', acts: ['xx_furrow'], voice: 'xx_tiller', glow: ['moss', .3] }, xx_king: { name: 'The Last Tiller', title: '...', role: 'guardian', acts: ['xx_furrow', 'xx_hail', 'xx_third'], tall: 1.5, voice: 'xx_king' } }, DEEDS);      // land.foes
+//   export const FOES = foes({ xx_tiller: { name: 'Root Tiller', role: 'bruiser', acts: ['xx_furrow'], voice: 'xx_tiller', glow: ['poison', .3] }, xx_king: { name: 'The Last Tiller', title: '...', role: 'guardian', acts: ['xx_furrow', 'xx_hail', 'xx_third'], tall: 1.5, voice: 'xx_king' } }, DEEDS);      // land.foes
 //   export const ONLY = rule({ tide: { kind: 'tide', of: 'brine', every: 34, says: ['The tide is coming in', 'It is here', 'It goes'] }, light: { kind: 'dead', of: 'moon', does: 'boon', odds: .3 } }, { stages: { 1: ['tide'] }, says: ['The sea has heard him'] });      // land.only
 //   export const VOICES = voices({ xx_tiller: 'giant deep wood breath', xx_king: { kind: 'choir', pitch: .7, with: ['bell', 'stone'] } });      // land.voices
 //
@@ -21,7 +21,7 @@
 //   by hand more(G, f, S, x, z, q): once where it lands; a function in the place of the row: (tools) => ({ warn(f, S, lead, t) {}, go(f, S, H, t) {} })
 //
 // FOES { role, acts: [...], hits: ['atk', 'atk2'], clips: { deed: 'clip' }, life, blow, pace (times), ... }. role: grunt bruiser heavy guard runner swarm ambusher caster healer flyer guardian (stands: 75 seconds; stages: [0, 1, 2]). All numbers are level 1. hits: the clips of the plain blows (grunt, bruiser, heavy, guard, runner, ambusher have two: atk, atk2).
-//      Anything else goes into the line as it is: name, title, voice, tall, r, glow: ['fire', .5], blood, keeps, runs, sly (needs a clip `stake`). crowd(FOES, 'xx_king') makes the packs for the kit.
+//      Anything else goes into the line as it is: name, title, voice, tall, r, glow: ['fire', .5] (an element of data/elements.js), blood, keeps, runs, sly (needs a clip `stake`). crowd(FOES, 'xx_king') makes the packs for the kit.
 //
 // RULE { name: { kind, of, says: ['it comes', 'it is here', 'it is over'], stage: 1 (only from then on), ... } }, { stages: { 1: [names], 2: [...] }, says: [first turn, second turn], more(R, dt) }
 //   on a clock (every, tell, last, first: 0..1, dmg, foes: 0 leaves them alone; shelter: by: ['v_xx_rib'] the land's own things, or n rounds within reach):

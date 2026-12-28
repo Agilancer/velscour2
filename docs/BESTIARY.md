@@ -649,6 +649,46 @@ What stands there: **the shed skin**, nine metres high, hood open, the lamps beh
 
 **Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 dies once or twice on auto-play, and once stood 26 s in one spot (25 are allowed). *No critic has seen this place.*
 
+## The Gallowmarsh Night Mail: signed for by nobody
+
+A bare draft. Nine cars of blue boards and pink tape on a trestle over a black marsh, where gas flames run past below; at the head of them the tank they drink from, which is a gallows. Every half minute a whistle, and the catching arm goes along the train.
+
+Mail Wraith `v_letter_wraith` (a ribbon of envelopes that swims in the air, licks you shut), Sorting Ghoul `v_letter_ghoul` (four thin arms, three letters at a time), Parcel `v_letter_parcel` (comes undone), and **the Dead Letter Man** `v_letter_postmaster`: the blow comes to the address, then what was thrown comes back, then he breaks the seal.
+
+**Left out**: the sack the arm throws in, the stop that comes twice, the pigeons, the glue that holds, marsh raider, canceller, signal man, glue horse, pigeon keeper; that he folds up behind the counter. *No critic has seen this place.*
+
+## Blackfen Hold: it breathes
+
+A bare draft. Yards of round stone gone soft with moss, one above the other, in rain; wall walks with teeth, broad stairs, a sluice wheel worn bright by hands, and over the last yard the keep with its one red window. The hold breathes in, and it is dark: stand at a light.
+
+Mossed Knight `v_moat_knight_m` (a green boulder that rolls), Moat Eel `v_moat_eel` (stands up like a question mark, spits), Snuffer `v_moat_snuffer` (thin, a bell for a head), and **the Lantern That Breathed** `v_moat_lantern`: no head, a red lung behind bars for a chest; out it is heat, in it pulls, and held it is one red thread.
+
+**Left out**: the causeway over the drowned village, the hall, the red light that makes one stand still and steam, sluice-mask drowned, oath guard, bridge man, cottage snail, frog-mouth; that knights heal in the dark. *No critic has seen this place.*
+
+## Mourncross, the Swamp Abbey: inside, and also outside
+
+A bare draft. An afternoon of sulphur over yellow walls and roofs of green copper; stopped carts in the mud, one ring of wall, straw yards with the sick in rows, and in the cloister the great censer, which has come down from its tower. In its small sisters' smoke nothing sick can stand.
+
+Flail Brother `v_abbey_brother` (spins), Bog Giant `v_abbey_giant` (flat as leather, lets himself fall), Pannier Mule `v_abbey_mule` (a coffin and nine candles on its back, throws pitch), and **the Plague Abbot** `v_abbey_abbot`: he blesses, and every drop is a pool; he opens his cope, and hands come out; at the end he fights in the smoke.
+
+**Left out**: the six assaults and the three gates, who is let in and who is not, the censer one can push, ring hand, plague cart, drowned crusader, straw pallet, ladder of nine. One breaks in here instead of holding the gates. *No critic has seen this place.*
+
+## The Fetid Culverts: everything that was ever dropped
+
+A bare draft, small. Ribbed iron pipes with a crust of cold grease, day in bars from very high up, a wedding breakfast that somebody lays again and again, and the Grate with all that was too big for it and fingers from behind. It rattles in the shaft, and something comes down.
+
+Gnawer `v_grate_gnawer` (teeth with legs, in packs), Wig `v_grate_wig` (a hill of wet hair; what it sheds holds you), Peg Leg `v_grate_peg` (a very large sailor, one hop, one blow), and **the Thing in the Grate** `v_grate_thing`: pushes itself through in strands, throws the spoons, and drains the floor towards it.
+
+**Left out**: that what falls grows a body after three breaths, the bank of single shoes, the sorted teeth, gas bladder, waders, crockery man, spectacles, soap man; the sixteen strands, and the Grate worn as a face. *No critic has seen this place.*
+
+## The Beak Rookery: next
+
+A bare draft. A stair winds up a tower of surgeries, brown as iodine, with white tile where they cut; hard mirror lamps with the rain in them, sheets between the poles, nothing underneath, and on the roof the copper beak that spouts all of it. A lamp swings round: out of the light, or you are the patient.
+
+Plague Doctor `v_beak_doctor` (beak, brim, a lance), Stitched Crow `v_beak_crow` (halves of two), Patient `v_beak_patient` (one arm from somebody much larger), and **Doctor Halfpenny** `v_beak_halfpenny`: chalks circles, sews three seams at once, and in the end the halves disagree.
+
+**Left out**: that the doctors go to work on whoever stands in the light, that everything leans and rolls, the forgotten ward, dresser, thumb surgeon, sawdust porter, splint man, inhaler, consulting hound; that he comes apart into two. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

@@ -45,6 +45,11 @@ export const LATER = {
   moon_eater_hunt: () => import('./moon_eater_hunt/index.js'),
   fairy_ring: () => import('./fairy_ring/index.js'),
   heart_of_forest: () => import('./heart_of_forest/index.js'),
+  gallowmarsh: () => import('./gallowmarsh/index.js'),
+  blackfen_hold: () => import('./blackfen_hold/index.js'),
+  swamp_abbey: () => import('./swamp_abbey/index.js'),
+  fetid_culverts: () => import('./fetid_culverts/index.js'),
+  beak_rookery: () => import('./beak_rookery/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */

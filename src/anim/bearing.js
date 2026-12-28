@@ -21,7 +21,7 @@ export const BEARING = {
   // the club stands beside him like a post; the idol before his breast; on the run the club lies over his shoulder
   totem_master: {}, // his own file speaks (own/totem_master.js)
   // vom Tag: both fists before the right breast, the blade slanting up and back over the shoulder; his face is free
-  death_knight: { ease: .85, shift: .40, poise: { hips: [0, 0, -2], spine: [0, 0, -4], chest: [0, 0, 2], neck: [0, 0, 1], kL: [-.05, 0, -.12], kR: [0, 0, .20] }, stance: R([.37, -.89, .20], [-.05, .40, .91], [.46, .54, -.70]), runPose: R([.47, -.70, .53], [.10, -.24, .97], [.44, -.40, .80]), moves: { walk: { f: 'gait/walk' } } },
+  death_knight: {},
   // rod low and forward, the orb over his other palm at the height of his heart
   arcane_sorcerer: { ease: .5, shift: .32, poise: { root: [-.02, 0, 0], kL: [-.03, 0, -.06], kR: [-.04, 0, .06] }, stance: { ...UP, chest: [-3, 4, 0], neck: [0, 5, 0], head: [-3, 8, 0], ...R([.26, -.88, .40], [-.06, -.36, .93], [.02, -.20, .98]), ...Lf([.12, -.98, -.14], [.12, -.10, .97]) }, runPose: { ...R([.42, -.90, -.10], [.24, -.30, .92], [.30, .02, .95]), ...Lf([.46, -.84, .28], [.10, .34, .93]) }, moves: { idle: ['gait/spell-simple-idle'], walk: { f: 'gait/walk-formal' }, add: { chest: [-1, -6, 0], head: [-2, 4, 0] }, keep: both() } },
   // she goes on her crook as on a stick and holds the lantern out to see by; old, not folded
@@ -57,24 +57,24 @@ export function upright(W) { for (const k in W.clips) if (!/^(die|pray|wake)/.te
 const eased = (P, B) => P && { ...P, keys: [...Object.entries(B.poise || {}).filter(([c]) => !P.keys.some((k) => c in k[1])).flatMap(([c, v]) => [[0, { [c]: v }], [P.dur, { [c]: v }]]), ...P.keys.flatMap(([t, p, ...e]) => { const o = {}; for (const c in p) if (!(c in (B.stance || {})) || !/^([afh][LR]|sh)$/.test(c)) o[c] = c === 'root' ? [p[c][0] * (B.shift ?? B.ease ?? .75), p[c][1], p[c][2]] : /^(hips|spine|chest|neck|head)$/.test(c) ? p[c].map((v) => v * (B.ease ?? .75)) : p[c]; for (const c in B.poise || {}) if (o[c]) o[c] = o[c].map((v, i) => v + B.poise[c][i]); return Object.keys(o).length ? [[t, o, ...e]] : []; })].sort((x, y) => x[0] - y[0]) };
 
 // The recorded walks go wide, each by as much as its man did: how far each ankle is from the middle on top of it, in leg lengths (stance.mjs: 12 to 26 cm from boot to boot, whoever is stout or swaggers a little more)
-const TRACK = { arcane_sorcerer: .067, carrion_witch: .063, bard: .08, vampire: .055 }, STAND = { death_knight: .12 };
+const TRACK = { arcane_sorcerer: .067, carrion_witch: .063, bard: .08, vampire: .055 }, STAND = { };
 // how many degrees the recorded back is set upright [stands, walks, runs]: a man who runs leans 15 to 25 degrees, not 35 (upright.mjs)
 /** How far his boots stand apart in what is told by hand, when the shoulders above them want more room: added to each side of his stance, in leg lengths. (What comes from a recording has its own feet.) */
 const BOOTS = { boomerang_knight: .03, monk: .03, vampire: .03, bard: .02 };
 /** The seconds in which the stand comes back after a movement, for those whose own file says nothing: a shorter way tears the weapon out of a flinch (tools/tests/home.mjs all=1). */
 const SOFT = { vampire: .52, bard: .36, necromancer: .34, arcane_sorcerer: .34, carrion_witch: .32 };
-const STRAIGHT = { death_knight: [0, 2, 5] };
+const STRAIGHT = { };
 /** How he draws breath, in seconds a breath: 5 and more for who is calm, about 4 for who is heavy and wears iron, less for who is quick. `stir`: what he does by himself between two breaths (stir.js) and how often; who leans on a staff has no hand free to weigh it. */
-const AIR = { monk: 5.8, vampire: 6.1, arcane_sorcerer: 5.2, necromancer: 5.7, death_knight: 4.6, bard: 3.9, boomerang_knight: 3.7, ninja: 3.9, carrion_witch: 3.6 };
-const LEANS = ['scan', 'roll', 'shift'], STIR = { monk: { every: [10, 14], of: ['scan', 'roll'], s: .7 }, vampire: { every: [9, 14], s: .8 }, death_knight: { every: [8, 13], of: ['scan', 'roll', 'heft'] }, ninja: { every: [8, 13], of: ['scan', 'roll'], s: .7 }, carrion_witch: { every: [6, 11], of: ['scan', 'roll'], s: 1.2 }, bard: { every: [6, 11], of: LEANS } };
+const AIR = { monk: 5.8, vampire: 6.1, arcane_sorcerer: 5.2, necromancer: 5.7, bard: 3.9, boomerang_knight: 3.7, ninja: 3.9, carrion_witch: 3.6 };
+const LEANS = ['scan', 'roll', 'shift'], STIR = { monk: { every: [10, 14], of: ['scan', 'roll'], s: .7 }, vampire: { every: [9, 14], s: .8 }, ninja: { every: [8, 13], of: ['scan', 'roll'], s: .7 }, carrion_witch: { every: [6, 11], of: ['scan', 'roll'], s: 1.2 }, bard: { every: [6, 11], of: LEANS } };
 /** How far a boot may point away from where he looks while he stands, in degrees: further is a dancer. The Paladin keeps his 62: from a boot set straighter, Condemn and Purifying Nova twist his ankle (ankles.mjs). */
 const TOES = 34;
 // How long a step of his walk is against the recording (rig.js, stride), so that nobody patters: a man walks a round of two steps in .9 s when he is quick and in a whole one when he is heavy (tools/tests/pace.mjs). The Barbarian took .63 for it and was quicker on his feet walking than running.
 /** What that comes to for each of them, in leg lengths [walk, run, and how much of it is for the height of the hips], so that already the first step is even: node tools/motion/balance.mjs writes it anew. */
 /** How far each one's hips stay turned and tilted to his left while he walks and runs, in degrees [walk, walk, run, run]: taken out in rig.js (`square`). Written by tools/motion/balance.mjs. */
-const SQUARE = { ranger: [-5, -3.5, 0, 0], wizard: [-2.9, -2, 0, -0.2], necromancer: [0, 0.7, -0.2, 0.8], totem_master: [-5.2, -5.8, 0.1, -0.5], death_knight: [-0.1, -0.2, 0.1, -0.2], arcane_sorcerer: [-0.1, 0, 0, 0], carrion_witch: [0.1, 0.1, 0, 0], bard: [0.3, 0.4, 0, 0.4], boomerang_knight: [-0.1, -0.4, 0.1, -0.3], lancer: [-4.2, -1.8, 0, 0], dragon_knight: [-9.5, 4.3, -0.1, 0.6], gunner: [-4.2, -1.9, 0, 0.5], monk: [-0.3, 0.1, 0, 0.1], ninja: [-21.6, -3.2, -0.1, 0.6], vampire: [0.2, 0.4, 0, 0.4], barbarian: [0.1, 0.2, -0.1, 0.1], paladin: [-0.1, 0, -0.1, 0], rogue: [-6.8, 3.2, 0, 0], slime_lord: [-0.1, 0, 0, 0.1], dragoon: [0, 0.2, 0, 0.2] };
+const SQUARE = { ranger: [-5, -3.5, 0, 0], wizard: [-2.9, -2, 0, -0.2], necromancer: [0, 0.7, -0.2, 0.8], totem_master: [-5.2, -5.8, 0.1, -0.5], death_knight: [-6, 4.4, 0, -0.2], arcane_sorcerer: [-0.1, 0, 0, 0], carrion_witch: [0.1, 0.1, 0, 0], bard: [0.3, 0.4, 0, 0.4], boomerang_knight: [-0.1, -0.4, 0.1, -0.3], lancer: [-4.2, -1.8, 0, 0], dragon_knight: [-9.5, 4.3, -0.1, 0.6], gunner: [-4.2, -1.9, 0, 0.5], monk: [-0.3, 0.1, 0, 0.1], ninja: [-21.6, -3.2, -0.1, 0.6], vampire: [0.2, 0.4, 0, 0.4], barbarian: [0.1, 0.2, -0.1, 0.1], paladin: [-0.1, 0, -0.1, 0], rogue: [-6.8, 3.2, 0, 0], slime_lord: [-0.1, 0, 0, 0.1], dragoon: [0, 0.2, 0, 0.2] };
 /** Walk and run of those who still wait to be made anew: recordings walked at 1.4 to 2 m/s and run at 4.3 to 5.7, as fast as the game plays them, each step as long as it was. Slower ones look like a film run too fast. Whoever is made anew says it in his own file and leaves this table. */
-const GOES = { necromancer: ['paladin/walk', 'plain/running'], death_knight: ['plain/walking', 'plain/running'], arcane_sorcerer: ['plain/walkingb', 'plain/runningb', { track: { walk: .10 } }], carrion_witch: ['gait/walk-happy', 'paladin/jog', { track: { run: .06 } }], bard: ['gait/walk-happy', 'plain/runningb'], boomerang_knight: ['plain/walking', 'paladin/jog'], monk: ['plain/walkingb', 'plain/running'], ninja: ['plain/walkingb', 'paladin/jog', { track: { walk: .10 } }], vampire: ['plain/walkingb', 'plain/runningb', { track: { stand: .11, walk: .10 } }] };
+const GOES = { necromancer: ['paladin/walk', 'plain/running'], arcane_sorcerer: ['plain/walkingb', 'plain/runningb', { track: { walk: .10 } }], carrion_witch: ['gait/walk-happy', 'paladin/jog', { track: { run: .06 } }], bard: ['gait/walk-happy', 'plain/runningb'], boomerang_knight: ['plain/walking', 'paladin/jog'], monk: ['plain/walkingb', 'plain/running'], ninja: ['plain/walkingb', 'paladin/jog', { track: { walk: .10 } }], vampire: ['plain/walkingb', 'plain/runningb', { track: { stand: .11, walk: .10 } }] };
 // Combat silhouette, in degrees. [turn across the hips, shoulder slope, chin,
 // forward pitch, stride rotation, running pitch]. A buckler leads, a staff plants,
 // paired blades wind up across the planted foot. Directions are relative to the
@@ -82,7 +82,7 @@ const GOES = { necromancer: ['paladin/walk', 'plain/running'], death_knight: ['p
 const READY = {
   
   necromancer: [7, -3, 1, 1, 4, 0],
-  death_knight: [5, -2, 0, -2, 3, 0],
+  
   arcane_sorcerer: [-6, 2, 11, 1, 3, -1], carrion_witch: [-5, 3, 16, 2, 2, -1],
   bard: [-3, -2, 1, 1, 5, 0], 
   boomerang_knight: [6, -2, 0, 1, 5, 2], 

@@ -12,7 +12,7 @@ const { generate, U } = await import('../../src/world/gen.js'), { KITS } = await
 await (await (await import('../review/bare.mjs')).imp('src/lands/bring.js')).all(); if (process.env.TRIAL) await (await import('../trial/lands.js')).lay();
 const { ring, within, point } = await import('../../src/world/hull.js');
 const N = +process.argv[2] || 12, D = [[-1, 0], [0, -1], [1, 0], [0, 1]]; let bad = 0; const said = new Map(), fail = (kit, why, where) => { bad++; const k = kit + ': ' + why; if (!said.has(k)) said.set(k, [0, where]); said.get(k)[0]++; };
-for (const kit in KITS) {
+for (const kit in KITS) { if (/^lair_|^throne_above$/.test(kit)) continue; /* one round room with one lord: docs/LAIRS.md */
   let sides = 0, tri = 0, looked = 0; const t = Date.now(), names = new Set();
   for (let seed = 1; seed <= N; seed++) {
     const A = generate({ kit }, seed), at = (x, z, d) => `${x.toFixed(1)}|${z.toFixed(1)}|${d}`, have = new Map(); for (const [L, what] of [[A.walls, 'tall'], [A.fronts, 'low'], [A.rails, 'rail']]) for (const w of L) { if (w.m) names.add(w.m); if (what === 'rail') { const [x, z] = D[w.d], k = at((w.i + .5 + x * .5) * U, (w.j + .5 + z * .5) * U, w.d); have.set(k, (have.get(k) || 0) + 1); } else { const o = w.open ? .2 : 0; have.set(at(w.x - D[w.d][0] * o, w.z - D[w.d][1] * o, w.d), what); } }

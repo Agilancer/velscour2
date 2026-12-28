@@ -62,6 +62,6 @@ export const pikes = (S, B) => {
       }
       return { m: { name: 'magic/idle*', dur: (n - 1) / FPS, k: n, f: Uint16Array.from({ length: n }, (_, j) => j), d, mir: false }, K };
     }, all = () => (M ||= make());
-    return late({ parts: [{ mo: 'magic/idle', from: 0, rate: 60 / FPS, t0: 0, t1: dur, get m() { return all()?.m; }, set m(v) { /* it is made, not found */ } }], dur, ev, full: true, deep: true, loose: true, fade: .07, out: .22, ...more }, () => all()?.K || []);
+    return late({ parts: [{ mo: 'magic/idle', from: 0, rate: 60 / FPS, t0: 0, t1: dur, get m() { return all()?.m; }, set m(v) { /* it is made, not found */ } }], dur, ev, full: true, deep: true, loose: true, fade: .07, out: .22, cites: body?.[0] || null /* so that setsOf() (motion.js) has it fetched */, ...more }, () => all()?.K || []);
   };
 };

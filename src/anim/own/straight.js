@@ -4,12 +4,12 @@ import { qEuler, qMul } from '../../core/math.js'; import { P, REST } from '../m
 const Q = new Float64Array(8), smooth = (L) => (t) => { let i = 0; while (i < L.length - 1 && t > L[i + 1][0]) i++; const [a, x] = L[i], n = L[i + 1]; if (!n || t <= a) return x; const u = Math.min(1, (t - a) / (n[0] - a)); return x + (n[1] - x) * u * u * (3 - 2 * u); };
 /** One recorded pose: all above the hips turned by a = [pitch, yaw, roll], the hips moved by h. */
 export const lift = (o, a, h = [0, 0, 0], hips = .34, spine = .7) => { for (let k = 0; k < 13; k++) { const w = k === 0 ? hips : k === 1 ? spine : 1; qEuler(Q, 0, a[0] * w, a[1] * w, a[2] * w); qMul(Q, 4, Q, 0, o, k * 4); for (let i = 0; i < 4; i++) o[k * 4 + i] = Q[4 + i]; } for (let i = 0; i < 3; i++) o[P + i] += h[i]; };
-/** c: what act() gives. up: [[second, [pitch, yaw, roll] in degrees (minus: back), [left, up, ahead] of the hips in leg lengths, left boot, right boot (the same, both optional)]...]. hips, spine: which part of the turn they take themselves; the ribs, the head and the arms take all of it. air: how much of the height of a leap is kept. */
-export const straight = (c, up, { hips = .34, spine = .7, air = 1 } = {}) => {
+/** c: what act() gives. up: [[second, [pitch, yaw, roll] in degrees (minus: back), [left, up, ahead] of the hips in leg lengths, left boot, right boot (the same, both optional)]...]. hips, spine: which part of the turn they take themselves; the ribs, the head and the arms take all of it. air: how much of the height of a leap is kept. f: what is done to the pose last (legs of deeds.js: knees and toes set right). */
+export const straight = (c, up, { hips = .34, spine = .7, air = 1, f } = {}) => {
   const O = [0, 0, 0], T = [0, 1, 2].map((i) => smooth(up.map((k) => [k[0], k[1][i]]))), H = [0, 1, 2].map((i) => smooth(up.map((k) => [k[0], (k[2] || O)[i]]))), B = up.some((k) => k[3] || k[4]) && [0, 1, 2, 3, 4, 5].map((i) => smooth(up.map((k) => [k[0], (k[i < 3 ? 3 : 4] || O)[i % 3] * (i === 3 ? -1 : 1)]))), G = [];
   for (const p of c.parts) { if (p.same) G.at(-1).push(p); else G.push([p]); }
   c.parts = G.map((g) => { const t0 = g[0].t0, t1 = g.at(-1).t1, when = (t) => { let p = g[0]; for (const q of g) if (t >= q.t0 - 1e-6) p = q; return p.from + (t - p.t0) * p.rate; };
-    const part = made(g[0].mo, t1 - t0, (t) => when(t + t0), (o, s) => { const t = s + t0; lift(o, T.map((f) => f(t)), H.map((f) => f(t)), hips, spine); if (B) for (let i = 0; i < 6; i++) o[P + 3 + i] += B[i](t); if (air < 1) { const l = Math.max(0, Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7])) * (1 - air); for (const i of [1, 4, 7]) o[P + i] -= l; } });
+    const part = made(g[0].mo, t1 - t0, (t) => when(t + t0), (o, s) => { const t = s + t0; lift(o, T.map((f) => f(t)), H.map((f) => f(t)), hips, spine); if (B) for (let i = 0; i < 6; i++) o[P + 3 + i] += B[i](t); if (air < 1) { const l = Math.max(0, Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7])) * (1 - air); for (const i of [1, 4, 7]) o[P + i] -= l; } f?.(o, t); });
     part.t0 = t0; part.t1 = t1; if (g[0].mix) part.mix = g[0].mix; return part; }); return c;
 };
 

@@ -124,5 +124,6 @@ export function travel(k, own) {
       run: { f: 'plain/runningb', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' },
       track: { stand: broad ? .205 : .18, walk: stride, run: .06, side: .18, toes: 34, splay: 7 }, ankle: [24, 26, 40], up: null, add: null, over: null, lock: false,
       gaze: { by: .42, most: 24, up: 11, low: 3 }, keep: { arms: [.92, 0, 0], fores: [.94, 0, 0], hands: [.87, 0, 0], hips: [.52, 0, 0], chest: [.45, 0, 0], root: [.76, 0, 0], kL: [.42, 0, 0], kR: [.42, 0, 0] } } };
-  return { ...own, peace, clips: { ...own.clips, stow: exchange(p, false), fetch: exchange(p, true) } };
+  if (own.calm) { const m = peace.moves, c = own.calm; if (c.idle) m.idle = c.idle; m.walk = { ...m.walk, ...c.walk }; m.run = { ...m.run, ...c.run }; if (c.gait) Object.assign(peace.gait, c.gait); if (c.track) m.track = { ...m.track, ...c.track }; }          // his own way of going when nobody is about
+  return { ...own, peace, clips: { stow: exchange(p, false), fetch: exchange(p, true), ...own.clips } };          // whoever puts his arms away in his own manner says so in his file
 }

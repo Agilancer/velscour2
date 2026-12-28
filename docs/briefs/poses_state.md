@@ -118,4 +118,15 @@ Both *new from zero*. Before and after: [Dragon Knight](../look/poses/dragon_kni
 
 **Left on these two:** the fourth blow of each is brought back too fast (36 and 40 m/s); the Death Knight's slab lies 4 to 5 cm in his shoulder for .2 s after the fourth and fifth blow and 2 cm in his thigh in Remorseless Winter; his left wrist folds in Blood Boil and Obliterate and a little in three more; one ankle in his leap; the Dragon Knight comes down 6 to 7 cm too high for .15 s in her two leaps.
 
-Next, the last eight: Necromancer (first draft on branch `claude/pose-deeds-5`), Arcane Sorcerer, Boomerang Knight, Bard, Carrion Witch, Monk, Ninja, Vampire. Then foes, guardians, townspeople, beasts (`poses/foes.md`).
+Next (the three before them are done, see the chapter below), the last five: Bard, Carrion Witch, Monk, Ninja, Vampire. Then foes, guardians, townspeople, beasts (`poses/foes.md`).
+
+## Necromancer, Arcane Sorcerer, Boomerang Knight, 28 December 2026
+
+Written from nothing (`src/anim/own/<hero>.js`); `anew.mjs` finds nothing old under any. **Five are left: Bard, Carrion Witch, Monk, Ninja, Vampire.** The pattern to copy: for a wand and a thing in the other hand `necromancer.js` or `arcane_sorcerer.js`; for two weapons alike `boomerang_knight.js`, where one table (`AT`) names every place of a fist for either hand.
+
+- **Arcane Sorcerer:** a conductor. The wand gives the beat, the orb hovers over the open left palm.
+- **Boomerang Knight:** one wood over the shoulder, one low. A throw is `gone: { R: [from, to] }`; `back()` in the file is the hand that waits, takes and gives way.
+- `arms.js` no longer turns a boomerang over in the fist when its hero sets off: made for the old posture, it laid both woods across the breast in walk and run.
+- Recordings that turn a man away or squat him, found this time: `magic/idle2`, `magic/2h-attack2`, `magic/2h-attack3` late, `paladin/power-up`, `~rokoko/attack-single`, `strike/attack-sword-attack` late, `gunner/mend`, `barbarian/lift-boulder`, `beast/roaring`.
+
+Not green: Necromancer's leap bends the left ankle to 43 degrees for .13 s; `door` finds the wand touching the skull or the skull's hand in 4 of 75 moves, the Sorcerer's in 1 of 75, and the two woods touching in 4 of 76 (three of those four are poses in which they are meant to cross). No critic has judged any of it.

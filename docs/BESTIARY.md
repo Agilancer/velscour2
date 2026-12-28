@@ -391,6 +391,40 @@ What stands there: the ferry willow with the punts of one night in its crown, a 
 
 **Left out, for the critics' pass**: the lantern children of its card (no child is a foe here), the crossing by punt, the reed that closes behind you for good. **Known to be wrong**: the boat on the Poleman's back is seen as a box from above; the reed seen from close by is a bundle of broad blades; how long the Trident stands depends much on what the hero has picked up on the way (three quarters of a minute to a minute and a half); the reed maze is thinner than it was meant to be, because a wizard was cornered in it; the third head of the Trident is only a boar when one looks for it. *No critic has seen this place.*
 
+## Leechwater: it is the right warmth
+
+The third place of the Drowned Fen, and the only warm one. A cure the doctors used to send people to: a hillside of pink clay with a basin of wine-coloured water on every step, a walk of old spa tiles from one to the next, wicker screens so that nobody need be seen, bathing huts on wheels, and the last red of an evening that has got into the steam. **Only here: blood heat.** A basin heals whoever stands at it, for four breaths; then it has found out who he is, and it is the other way round. And what is full does not simply lie down when it dies: a bloated cow or a tick lord swells once more first, and goes off. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Leech Man** `v_cure_leechman` | He took the cure until there was only one opening left in him, and it is round. | crowd | A tongue as long as a rope, **with a mouth on it, and it holds on**. | Heavy and soft, as if he were carried by what is in him. |
+| **Bloated Cow** `v_cure_cow` | A barrel on four sticks, with a number on it. | bruiser | **Brings up a pailful of somebody**; dead, she bursts. | Slowly, all of her a moment later than her legs. |
+| **Tick Lord** `v_cure_ticklord` | A skin full of other people as high as a door, and buttoned in at the top a small gentleman who has never had to walk. | heavy | **Rolls**, and what he has rolled over he leaves wet; dead, he bursts. | He rolls. |
+| **Glass Back** `v_cure_glassback` | His doctor was thorough: forty cups. | caster | Takes one off with a small sound and **throws it; where it lands, it draws**. | Bent double under what has been put on him. |
+| **Gadfly** `v_cure_gadfly` | As big as a hen, and it comes in threes. Its belly is a lamp of somebody. | flyer | **Three needles, one after the other.** | It hangs in the air and is somewhere else. |
+| **The Leech Crown** `v_cure_crown` | *It is why the water is warm.* The rim of a mouth ten paces across, and five metres of what belongs to it. | guardian | **The teeth come up all round you**, and the ring closes; it **drinks**, and everything on wet clay goes with it; it is too full, and **that comes down again**; in the last third **it lets itself drop**. | It stands in the ground up to where it is thickest, and leans. |
+
+What stands there: the Ox, seven metres long, shored up with beams, thirty taps in its flank, still chewing; basins for one, bathing huts, the kitchen where leeches are sorted by size, the doctor's couch with a patient who was told it would only take a moment, jars, pails, wicker chairs.
+
+**Left out, for the critics' pass**: the ox leader, the water carrier and the pump man of its card; the crown does not grow with each basin it drinks, and its wounds do not heal anybody. **Known to be wrong**: it is a draft; nobody has looked at its models one by one. *No critic has seen this place.*
+
+## Low Mercy: everyone is still at home
+
+The fourth place of the Drowned Fen, on the road. A village that has stood under clear water up to its gutters since one night. One walks on its roofs, on wet slates and on doors somebody took off their hinges and laid from chimney to chimney; where the roof ends, the front of the house goes down into the water with the lamps lit, and at the foot of it is the street. It is night, there is no fog at all, and everything warm in the picture lies under the surface. **Only here: the lamps below.** A chimney smokes: down there somebody has opened his door, and a few breaths later he climbs over your gutter in his nightcap. Walk up to the stack first, and that house stays at home. And the water, which is no danger to anybody until the sum comes out. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Householder** `v_mercy_householder` | He heard something on the roof, put on his nightcap and took the candle. It has been burning ever since, under water too. | crowd | **The flame leaves the candle** and comes to see who you are. | Shuffling, in his nightshirt, as one goes to the door. |
+| **Bell Diver** `v_mercy_diver` | They lowered him in the church bell to count who was down there. He is still in it. | heavy | **Strikes himself, and it is you who rings**: whoever stands close is stunned. | As if every step were on the bottom. |
+| **Feather Bed** `v_mercy_bed` | Wet through. Everybody who ever slept in it has lent it an arm to walk on. | bruiser | **Lies down on you.** | On those arms, its brass knobs first. |
+| **Weathercock** `v_mercy_cock` | It pointed the way the water came from for a hundred years. | flyer | **Turns once on its iron, and the roof goes with it**: a fan of slates. | In jerks, as it did up there. |
+| **Parlour Pike** `v_mercy_pike` | It came in by the window when the parlour filled, and grew up under the table. | ambusher | **Off the roof on this side, back over it on yours.** | It does not go, it is thrown. |
+| **The Drowned Tallyman** `v_mercy_tallyman` | *Every night he counts the village, and every night he is one short.* | guardian | **Counts to ten**, and each stroke of the chalk is a blow somewhere else; **strikes you out**; comes with **the board for a cleaver**; and in the last third **the sum comes out, and the water rises over the roof**. | Bent, long, never in a hurry. |
+
+What stands there: the steeple, leaning over all of it, the water half way up its clock, and the clock goes; whole houses down in the street, their windows lit; the parlour piano that somebody carried to the ridge before anything else, a brass bed that floated out of a window, Monday's washing with one nightshirt that is not empty, the loft hatch that is held shut from below, and the Tallyman's slate with a chair before it.
+
+**Left out, for the critics' pass**: the net wraith, the sweep and the line women of its card; the loft is there, but its three waves are not, and nobody comes home from it to Stiltwick. **Known to be wrong**: it is a draft; nobody has looked at its models one by one. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

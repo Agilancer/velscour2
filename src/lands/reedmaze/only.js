@@ -1,6 +1,14 @@
 // Only here: the furrow. Whoever goes through the reed is not seen, but the reed opens before him: a line runs towards you, and one can strike into it before he is out of it, or step off it at the last moment. Then he comes out where he did not want to.
 // And a reed man who is cut through is two thin ones.
-import { rule } from '../quick.js'; import { M } from '../../render/fx.js';
+import * as THREE from 'three';
+import { rule } from '../quick.js'; import { M } from '../../render/fx.js'; import { WORLD } from '../../render/surface.js'; import { UP, UPGLSL } from '../../render/lift.js';
+/** The fog stands round him and not on him: as far as he can strike it is clear, and from there it closes. Two sheets, one at the knee and one over the head, so that who comes out of it comes out by degrees. */
+const fog = (R) => {
+  const g = new THREE.PlaneGeometry(64, 64, 32, 32).rotateX(-Math.PI / 2); R.fog = [.7, 2.1].map((y, i) => {
+    const m = new THREE.ShaderMaterial({ uniforms: { ...UP, tNoise: WORLD.tNoise, uTime: WORLD.uTime, uHero: WORLD.uHero, uY: { value: y } }, vertexShader: UPGLSL + 'varying vec3 vP; uniform float uY; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; w.y = uY + upAt(w.xz); gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: `precision highp float; varying vec3 vP; uniform sampler2D tNoise; uniform float uTime; uniform vec3 uHero; void main(){ float n = texture2D(tNoise, vP.xz * .031 + vec2(uTime * .008, uTime * .005) + ${(i * .37).toFixed(2)}).r * .65 + texture2D(tNoise, vP.xz * .083 - vec2(uTime * .012, 0.)).r * .35, d = length(vP.xz - uHero.xz) + (n - .5) * 5.; float a = smoothstep(5.5, 15., d) * ${i ? '.50' : '.42'} * (.55 + .9 * n); a = min(a, .72); gl_FragColor = vec4(vec3(.40, .445, .44) * a, a); }`, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation });
+    const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 6 + i; R.G.stage.S.add(o); return o; });
+};
 const CALM = '#d8e4c8', hyp = Math.hypot, TAU = Math.PI * 2, OUT = ['v_punt_reedman', 'v_punt_crawler', 'v_punt_trap'];
 const furrow = (Part, Clock) => class extends Clock {
   get D() { return { tell: 6, last: .3 }; }
@@ -33,4 +41,7 @@ const split = (Part) => class extends Part {
     for (const f of this.live) { if (!f.dead) { if (!G.foes.includes(f)) this.live.delete(f); continue; } this.live.delete(f); if (f.hp > 0 || G.foes.length > 18 || Math.random() > .4) continue; this.say(0, '#e6dcae', 1.1); this.said++; const { x, z, yaw } = f; G.after(.85, () => { if (G.over || !G.live) return; for (const s of [-1, 1]) { const p = G.nav.free(x + Math.cos(yaw) * s * .6, z - Math.sin(yaw) * s * .6, 1.5); if (!p) continue; const u = G.spawn(f.kind, p.x, p.z, f.lvl, { asleep: false, pack: f.pack, thin: true, scale: .66 }); u.again = true; u.hp = u.hpMax *= .28; u.speed *= 1.35; u.dmg *= .55; u.yaw = yaw + s; } this.play('hit', x, z, .7, 1.4); }); }
   }
 };
-export const Furrows = rule({ furrow: { kind: 'furrow', of: 'leaves', c: [.62, .54, .29], d: [.20, .165, .08], every: 25, first: .7, says: ['The reed is opening. Strike into it'] }, thin: { kind: 'split', of: 'leaves', c: [.62, .54, .29], says: ['Cut through, he is two'] } }, { own: { furrow, split }, says: ['It spits up what it ate', 'It has plaited itself into one'] });
+export const Furrows = rule({ furrow: { kind: 'furrow', of: 'leaves', c: [.62, .54, .29], d: [.20, .165, .08], every: 25, first: .7, says: ['The reed is opening. Strike into it'] }, thin: { kind: 'split', of: 'leaves', c: [.62, .54, .29], says: ['Cut through, he is two'] } }, { own: { furrow, split }, begin: fog,
+  more(R) { const h = R.G.hero; for (const o of R.fog || []) o.position.set(Math.round(h.x / 2) * 2, 0, Math.round(h.z / 2) * 2); },
+  end(R) { for (const o of R.fog || []) { o.removeFromParent(); o.geometry.dispose(); o.material.dispose(); } R.fog = null; },
+  says: ['It spits up what it ate', 'It has plaited itself into one'] });

@@ -5,6 +5,7 @@ import { AREAS } from './world.js';
 const P = {
   ruined_temple: { kit: 'temple', guardian: 'lintel_god', beds: { 'amb/cave': .35 }, file: 'music/stone_room_reverberation', rise: 'The choir finds its note', fall: 'The Ruined Temple' },
   gallows_road: { kit: 'gallows', guardian: 'third_pallbearer', sky: 'storm', beds: { 'amb/forest_night_storm': .55 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 8, 10], beat: .46, lead: 'fiddle', often: .20, drone: 'reed', drum: 'x..o..x...o.x...', bass: [0, 0, -2, -4] }, rise: 'Nine miles of rope, and one knot left' },
+  gallows_oak: { kit: 'gallows_oak', guardian: 'v_oak_lord', sky: 'chaff', beds: { 'amb/forest_day': .12, 'amb/sea_storm': .16 }, rise: 'It has counted you already', still: 'All the ropes hang still, and all of them are empty' },
   crowfield: { kit: 'crowfield', guardian: 'straw_groom', sky: 'cinderchaff', beds: { 'amb/forest_night': .22, 'amb/torch_loop': .16 }, song: { root: 69.3, mode: [0, 1, 3, 5, 7, 8, 10], beat: .50, lead: 'fiddle', often: .26, drone: 'reed', drum: 'x..x..x.o..x..x.', bass: [0, -4, 1, 0] }, rise: 'You are the last guest. They have kept you a seat', still: 'The field is only a field' },
   drownmill: { kit: 'drownmill', guardian: 'mill_miller', sky: 'millflour', beds: { 'amb/inside_night': .24, 'amb/cave': .10 }, song: { root: 58.3, mode: [0, 2, 3, 5, 7, 8, 11], beat: .60, lead: 'wheel', often: .30, drone: 'reed', drum: 'x..o..x..o.x', bass: [0, -5, -2, -7] }, rise: 'The first mouth asks you in. The second one is why', still: 'The stones run on, with nothing between them' },
   weeping_orchard: { kit: 'orchard', guardian: 'orchard_skin', sky: 'leaves', beds: { 'amb/forest_day': .38 }, song: { root: 82.4, mode: [0, 1, 4, 5, 7, 8, 11], beat: .52, lead: 'box', often: .30, drone: 'strings', drum: 'x.....o.x...o...', bass: [0, 1, 0, -4] }, rise: 'The fruit is turning its face to you' },
@@ -20,7 +21,16 @@ const P = {
   moonlit_necropolis: { kit: 'necropolis', guardian: 'mortheus', sky: 'mist', beds: { 'amb/forest_night': .45 }, song: { root: 69.3, mode: [0, 2, 3, 6, 7, 8, 11], beat: .60, lead: 'glass', often: .26, drone: 'strings', drum: 'x.......o.......', bass: [0, -4, -5, 1] }, rise: 'The clock has your name on it' },
   desecrated_cathedral: { kit: 'cathedral', guardian: 'hollow_abbot', sky: 'dust', beds: { 'amb/inside_night': .30 }, song: { root: 65.4, mode: [0, 1, 4, 5, 7, 8, 10], beat: .55, lead: 'organ', often: .24, drone: 'choir', drum: 'x...o...x.....o.', bass: [0, -4, -2, 1] }, rise: 'Kneel, says the hole where his face was' },
   altar_beneath: { kit: 'altar', guardian: 'meat_altar', sky: 'tallowmotes', beds: { 'amb/inside_night': .16 }, song: { root: 41.2, mode: [0, 1, 3, 5, 6, 8, 10], beat: .62, lead: 'hum', often: .30, drone: 'flesh', drum: 'h.......h.......', bass: [0, 0, 1, -4] }, rise: 'It was never on the altar', still: 'Only a stone, and cold' },
+  charcoal_camp: { kit: 'charcoal_camp', guardian: 'v_char_cinderhand', sky: 'sootfall', beds: { 'amb/torch_loop': .30, 'amb/inside_night': .12 }, rise: 'She has turned round. You are next', still: 'The kilns go on breathing. Nobody feeds them' },
+  black_wood: { kit: 'black_wood', guardian: 'v_wood_thornback', sky: 'foxleaf', beds: { 'amb/forest_night': .26, 'amb/sea_storm': .06 }, rise: 'The hill has got up', still: 'Now nothing listens but the trees' },
+  trial_glades: { kit: 'trial_glades', guardian: 'v_trial_alpha', sky: 'mothlight', beds: { 'amb/forest_night': .22, 'amb/inside_night': .10 }, rise: 'It has turned its face to you. Now there is a moon', still: 'The eye is shut. It is dark, as it should be' },
+  moth_cathedral: { kit: 'moth_cathedral', guardian: 'v_moth_archbishop', sky: 'wingdust', beds: { 'amb/inside_night': .22, 'amb/forest_night': .05 }, rise: 'The robe gets up. Nobody is in it yet', still: 'The robe lies there. Nobody wants it' },
+  stag_kings_barrow: { kit: 'stag_kings_barrow', guardian: 'v_king_hollow', sky: 'barrowsand', beds: { 'amb/cave': .26, 'amb/inside_night': .06 }, rise: 'The mask lifts its head. Nothing else moves', still: 'The mantle settles. It was empty all along' },
   fungal_grotto: { kit: 'fungal', guardian: 'spore_bride', sky: 'spores', beds: { 'amb/cave_rain': .40 }, song: { root: 77.8, mode: [0, 2, 4, 6, 8, 10], beat: .50, lead: 'drops', often: .40, drone: 'glow', drum: 'o..x..o.....x...', bass: [0, 2, -2, 6] }, rise: 'The bells are ringing under the floor' },
+  stiltwick: { kit: 'stiltwick', town: true, sky: 'stiltdrip', beds: { 'amb/sea_storm': .10, 'amb/cave': .12 }, song: { root: 71.3, mode: [0, 2, 3, 5, 7, 8, 11], beat: .68, lead: 'squeeze', often: .18, drone: 'strings', drum: '................', bass: [0, -5, -2, -4] } },
+  plague_sewers: { kit: 'plague_sewers', guardian: 'v_gully_procession', sky: 'tallowsoot', beds: { 'amb/cave_rain': .14, 'amb/torch_loop': .10 }, rise: 'A drum. All of them at once', still: 'Somewhere a candle goes on by itself' },
+  labyrinth_green: { kit: 'labyrinth_green', guardian: 'v_hedge_regent', sky: 'hedgeclip', beds: { 'amb/forest_night': .08 }, rise: 'The largest piece on the board has got up', still: 'Something in the middle has heard the shears stop' },
+  fairy_ring: { kit: 'fairy_ring', guardian: 'v_teeth_queen', sky: 'teethdust', beds: { 'amb/cave': .10, 'amb/forest_night': .06 }, rise: 'Something very small has cracked a whip', still: 'It has shut its mouth' },
   iron_express: { kit: 'express', train: {}, guardian: 'express_chief', sky: 'cinders', beds: { 'amb/cave_storm': .18 }, song: { root: 58.3, mode: [0, 2, 3, 5, 6, 7, 10], beat: .30, lead: 'steam', often: .16, drone: 'engine', drum: 'x.oo..x.oo..x.oo', bass: [0, 0, -2, 3], wheels: 1 }, rise: 'He has let go of the regulator', still: 'The engine is yours' },
   infernal_forge: { kit: 'forge', guardian: 'hammer_itself', sky: 'embers', beds: { 'amb/torch_loop': .45, 'amb/cave_storm': .30 }, song: { root: 49.0, mode: [0, 1, 3, 5, 6, 7, 10], beat: .33, lead: 'anvil', often: .26, drone: 'engine', drum: 'x.x.x.oxx.x.o.x.', bass: [0, 0, 3, 1] }, rise: 'Nobody is holding it' },
   frozen_ossuary: { kit: 'frozen', guardian: 'ice_bride', sky: 'snow', beds: { 'amb/sea_storm': .28 }, song: { root: 87.3, mode: [0, 2, 3, 7, 8, 11], beat: .66, lead: 'glass', often: .20, drone: 'wind', drum: 'x...........o...', bass: [0, -4, 3, -5] }, rise: 'Something under the ice has turned over' },
@@ -29,14 +39,20 @@ const P = {
 export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id, { id, name: AREAS[id].name, level: AREAS[id].level, about: AREAS[id].about, lord: AREAS[id].boss, ...p }]));
 /** The order they are walked in until the rest of the road is open. */
 export const WAY = Object.keys(P);
-/** The one place nobody is killed in: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. */
+/** The first of the places nobody is killed in, and the one everybody goes home to: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. Any other town stands in P like every place, with `town: true` and no guardian (lands/quicktown.js): the road goes through it. */
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
 export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
+/** The next place somebody has to be killed in. */
+export const beyond = (id) => { let q = onward(id); for (let i = 0; i < WAY.length && PLACES[q].town; i++) q = onward(q); return q; };
+/** Whoever has walked into a town on the road has been through it: `done` keeps that too, and the next place is open. */
+export const been = (sv, id) => { if (PLACES[id]?.town && id !== HOME) fallen(sv)[id] ||= 1; };
+/** How many guardians have been thrown down, all Nights together. */
+export const felled = (sv) => Object.entries(fallen(sv)).reduce((n, [id, k]) => n + (PLACES[id]?.town ? 0 : k), 0);
 /** How often this hero has thrown down the guardian of a place. `done` came with the second place, so older heroes carry their temples in `depth`. */
 export const fallen = (sv) => (sv.done ||= sv.depth > 1 ? { ruined_temple: sv.depth - 1 } : {});
 export const placeOf = (sv) => PLACES[sv.at] || PLACES.ruined_temple;
-/** A place may be entered once the one before it has been cleared. */
-export const open = (sv, id) => { if (PLACES[id]?.town) return true; const i = WAY.indexOf(id), D = fallen(sv); return i === 0 || (i > 0 && (D[id] > 0 || D[WAY[i - 1]] > 0 || sv.at === id)); };
+/** A place may be entered once the one before it has been cleared, or walked through if it is a town. */
+export const open = (sv, id) => { if (id === HOME) return true; const i = WAY.indexOf(id), D = fallen(sv); return i === 0 || (i > 0 && (D[id] > 0 || D[WAY[i - 1]] > 0 || sv.at === id)); };
 /** The level its people have on the first Night: its own, but never far over the hero's head while the road between is still closed. Every time it has been cleared the next Night begins (night() in scale.js). */
 export const baseOf = (sv, id) => Math.max(1, Math.min(PLACES[id].level, sv.lvl + 1 - Math.min(3 * (fallen(sv)[id] || 0), sv.lvl)));

@@ -13,7 +13,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | `src/world` | `gen.js` layout (numbers only) · `kits.js` what a place is made of · `moods.js` its light and air · `build.js` puts it on screen · `wicks.js` candle flames, tongues of fire on what burns · `chamber.js` where a hero is looked at |
 | `src/lands` | **every land that came after the fifteenth, a folder each**, fetched when somebody goes there: `bring.js` lays its kit, people, motion, deeds, voices, light and what breaks beside the rest. One line there (`LATER`) and one in `places.js` is all a new land needs in shared files. `all()` fetches every one, for the tests and the viewers |
 | `src/data` | classes, skills, foes, items, the world, and `legacy.js`: everything the first game had |
-| `src/ui` | `hud.js`, `bag.js`, `title.js` (the way in: its own small renderer, thrown away afterwards; its two arms are a skinned mesh of their own, `assets/ui/title/arms*.bin`, bent by hand, elbow and shoulder), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, icons |
+| `src/ui` | `hud.js`, `bag.js`, `title.js` (the way in: its own small renderer, thrown away afterwards; its two arms are a skinned mesh of their own, `assets/ui/title/arms*.bin`, bent by hand, elbow and shoulder), `bleed.js` (its blood: threads, drops, crowns, the pool's waves), `worldmap.js`, `hands.js` (sticks on the glass, the controller, which hand is in use) with `focus.js` (the golden ring in the panels), `velscour.js` (what he says at a rise: the eye, the words, the melt; lines and deck in `src/data/taunts.js`, voice in `src/audio/velscour.js`), icons |
 | `src/audio` | samples and synthesis; a skill's sound is a `phrase` |
 
 ## Things worth knowing
@@ -21,6 +21,11 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Light.** Up to four lamps per 2 m cell of a grid round the hero, read in every material and every particle. Add with `stage.lights.add({x, y, z, c, p, r, flick})`; remove what you add.
 - **Blood** is one wrapping texture of 64 x 64 m round the hero. `gore.splat(x, z, w, h, turn, tile, strength)`. It wets everything drawn with `surface()`.
 - **`surface(material, options)`** patches three's physical material (grid light, blood, fade when it hides the hero, rim). Options carry a `key`: two different patches must have two different keys, or they will share a shader.
+- **The world is flat; the picture is not.** Feet, blows, blood, light and shadow all count in metres above the ground under them (y 0 is the floor, wherever it lies). `src/world/heights.js` gives an area its storeys, `src/render/lift.js` puts them into a small texture, and every vertex shader adds the height at the very end; the camera rides on it with the hero (`stage.rise`). So: never add the height to a `y` yourself, except where something is drawn on the processor's side (`LIFT.at(x, z)`; trails, flames, `stage.screen`). A new shader takes `UP` and `UPGLSL` (`p.y += upAt(p.xz)`), a plain material of three.js goes through `lifted(mat)`, `surface()` does it by itself (`up: 'own'` for merged masonry that brings its heights along).
+- **Blood that runs** (WebGPU only, `src/render/gpu/flow.js`, name `flow`). The blood map is a liquid with a depth there: it goes down slopes and stairs, along the joints of the land's own floor, fills hollows, clots in half a minute. `gore.splat` is asked as ever; `gore.rt` then holds only what is spilt in this step. In the map blue is the depth: a film lets the stone through, a pool is nearly black.
+- **The swarm** (WebGPU only, `src/render/gpu/swarm.js`, name `swarm`). Each burst of blood, sparks, embers or ash asked of `fx.p.burst` comes once more in fine, up to 131,000 at once, born and moved by the card. A drop that lands gives its volume to the liquid. `fx.p.swarm.emit({...})` for a burst of one's own.
+- **What only WebGPU can do has a name** in `GPU.has(name)`; `?off=flow,swarm` leaves it out. WebGL2 keeps the stamped blood and the sprites.
+- **Two renderers, one game.** WebGL2 draws unless `?gpu=webgpu` asks for WebGPU and the machine has it (`src/render/gpu.js`). Every shader is written twice, GLSL and WGSL, side by side in the file that owns it; both read the same `{ value }` holders. Whoever writes or changes one writes or changes the other: `docs/briefs/webgpu.md`.
 - **Colours are linear and may exceed 1**: above 1 they bloom.
 - **Bodies are pooled.** Never keep a reference to a dead unit's body.
 - **Props are instanced** and streamed by distance; anything per-prop goes through `ext`.
@@ -42,8 +47,9 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Style sheets** are all loaded at once: a rule in one screen's sheet begins with that screen (`#hall .go`, `.panel.bag .cell`).
 - **Way finding** (`nav.field`) settles each cell once, about 2 ms. Do not call it every step.
 - **Zoom** is `app.zoomBy(k)` (pinch, wheel, trackpad), kept in the options between .22 and 1.5. **Outlines** are one picture pixel, drawn round the silhouette from a mask (`src/render/outline.js`).
-- **Relief.** Generated models have normal maps with green pointing down, sculpted ones with green pointing up. `assets/models/relief.json` says whose tangents are turned at load (see FORGE.md).
-- **Snips.** Where a generated suit was baked with the sleeve or the hand on the hip, scraps of skin hold the two together and stretch into sails when he moves. `assets/models/snips.json` names those triangles (three corners each, after the size of the file, so a rebuilt model is not cut by an old list) and the loader folds them away. Written by `tools/tests/webs.mjs snip=1`, see FORGE.md; `style.mjs` fails when a named model has been built anew.
+- **Relief.** Generated models have normal maps with green pointing down, sculpted ones with green pointing up. The tangents are turned in the file when it is packed; `assets/models/relief.json` still turns at load what is not packed yet (see FORGE.md).
+- **Packed models.** The loader takes plain and packed `.glb`. `core/unpack.js` unfolds the geometry (no three.js in it, 8 to 21 ms for a body on a PC) in one or two helpers (`core/unpacker.js`); where no helper can start it happens on the page. It gives the same numbers, bit for bit, as `tools/forge/glb.py`: change one and you change both, then `pack.py --again`.
+- **Snips.** Where a generated suit was baked with the sleeve or the hand on the hip, scraps of skin hold the two together and stretch into sails when he moves. `assets/models/snips.json` names those triangles (three corners each, after the size of the file, so a rebuilt model is not cut by an old list) and the loader folds them away. Written by `tools/tests/webs.mjs snip=1`, folded into the file by `tools/forge/pack.py --all`, see FORGE.md; `style.mjs` fails when a named model has been built anew.
 
 ## How a hero moves
 
@@ -121,6 +127,7 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 | `play.js class= secs= shots= size= q= lvl= seed=` | steps the clock as fast as it goes; reports kills, health, errors; pictures land in `tools/tests/out` |
 | `bal.sh [minutes] [seed]` | all twenty classes on auto-play, three browsers at once |
 | `title.js`, `worldmap.js` | the way in, and the map |
+| `heights.mjs [seeds=6] [part=1/3]` | stairs and storeys: no step too high, everything within reach, every stair with its face to the eye |
 | `walls.mjs [seeds]` | a wall, low wall or fence on every edge, posts at the ends, no holes, nobody can walk in |
 | `town.js` | Herrington Hollow: shut all round, every keeper reached and traded with, the visit ends by itself |
 | `engine.mjs` | fast checks for active GPU upload ranges, burst limits, bitmap resizing, delayed loads and unavailable or full storage |

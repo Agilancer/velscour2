@@ -210,6 +210,105 @@ The last place on the Long Road of the Hollow Vale. The chapel is swallowed, and
 | **Deacon of Three** `stitched_deacon` | One of them was not dead when they were sewn together, and he does the talking. | heavy | Six arms, three blows, one after another, each from another side. | Three heads that cannot agree, two legs that must. |
 | **The Altar Beneath the Meat** `meat_altar` | *It was fed. Now it is hungry.* | guardian, lord of the Vale | **It never leaves its place, and nobody leaves it.** Bites at whoever stands before the slab, licks the floor, sends arms up through it, and lets the tide of blood out along the grooves: stand between them. At two thirds the doors open, and what looks out has been behind them all the time: get out of its sight, behind anything that stands. At one third the heart lies bare, and the floor beats with it. | It breathes. The slab is its lip. |
 
+## The Black Wood: it stops to listen
+
+The first place of the Dark Forest. *The first mile teaches you to listen. The second teaches you to stop.* Trunks as thick as a hut that go up into the dark and are not seen to end, leaves the colour of a fox on black earth, and a road of split logs somebody once laid through it. One comes into it out of the back of a tree twelve metres round, and there is nothing to be seen there; the face is on the other side, and one meets it at the end. **Only here: listening.** Now and then every sound goes out, the music with it, and a ring closes about your feet. In that moment each tree stalker takes one step nearer. Whoever moves has been heard, and all of them come, quickly; whoever stands still (he may strike, but not step) has not been there, and hits harder for a while. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Antlered Dead** `v_wood_horned` | They lay down in the leaves, and something grew through them that needed the room where the head was. They carry it along: it has a light in it. | crowd | Kneels, and **antlers come up out of the ground** in a line towards you, and stay for a breath. Butts and rakes with what grew. | Bent under the crown, the skull held out ahead like a lamp. |
+| **Tree Stalker** `v_wood_stalker` | One takes it for a trunk until one has walked past it. | heavy | A **root goes under the leaves and comes back with your foot**. And it is what the wood listens with. | Wading, as if the ground held it, slowly; and one step when nobody hears it. |
+| **Bark Wolf** `v_wood_wolf` | Planks of bark over a wolf that is no longer in there. What it bleeds is amber. | hunter | Leaps, and **where it lands the resin stays**: it holds your boots. | On long legs, quick, never straight at you. |
+| **Listener** `v_wood_listener` | All ears, and no eyes. It has heard everything, and once in a while it has to let it out. | caster | Screams: a **ring that runs outwards, with holes in it**. | Tottering, starting at every sound. |
+| **Leaf Drift** `v_wood_drift` | A heap of leaves that is not where it was. | ambusher | Sinks in, is **under you**, and comes up. | It flows, and leaves nothing behind. |
+| **The Thornback** `v_wood_thornback` | *Those who went to look what sings in there are singing now.* A bear like a hill, with a briar wood on its back, and people in it. | guardian | **Rolls**, and what broke off on the way goes on pricking. From two thirds on it **shakes itself**, and the wood comes down round it; and who hung in it has fallen out, and gets up. In the last third it **stands up**, and comes down. | Heavy, nose to the ground, as one goes who has never had to hurry. |
+
+What stands there: three trunks (a tally cut in one, two that grew together, one that is hollow and warm), the great tree, a fallen trunk that went on listening, with an arm in it, a stump with every antler this wood has let go of and what they are for, a high seat with the huntsman still in it, and the clearings where the antlers grow like a crop: first they come up, then the forehead. The steps are logs pegged into the slope.
+
+**Left out, for the critics' pass**: the birch sisters, the owl keeper and the sap boar of its card; the hunt of the wolves in a crescent; an owl that turns its head. **Known to be wrong**: the tops of the trunks go out in dots, and against a pale floor one sees the dots; the antlered dead sink into the leaves on a phone, and the light in the skull they carry hardly shows in play; in the middle of a fight auto-play still steps out of what is about to land, and is heard for it, about every third time; the listener's ring is bluer than its voice. *No critic has seen this place.*
+## The Green Labyrinth: the king will find the way out
+
+*Three walled mazes, one inside the next, hedges that bleed, and a gardener who prunes.* Noon, and it has been noon for a long time: above the hedges are the ribs of a glass roof, and the shadows of its bars lie over a lawn that is mown in stripes. Box hedges five metres high, clipped every week, with chessmen at their corners; and wherever the shears went too deep one sees what a hedge is made of. **Only here: pruning.** Now and then a hedge grows shut across the way. It can be waded through, and it holds you, and it scratches. Then one hears them, and the shears come down the whole length of it, from both ends, for everybody who is still in there: foes too, and they mind it as much. In the last third of the fight with the guardian it happens again and again.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Under-Gardener** `v_hedge_gardener` | They gave him the shears for good, so that he need not look for them in the morning. | crowd | **Both blades at once, crosswise**, and the point where they meet is where you are. | On tiptoe, bent, arms out to the sides, for they are long. |
+| **Topiary Lion** `v_hedge_lion` | Clipped as one clips a poodle. Somebody has looked what he was grown over. | hunter | Comes **out of the hedge, as a hedge**, and lands on you. | Like a cat under a great deal of box. |
+| **Sundial** `v_hedge_dial` | It is always noon where he stands, and his shadow goes round all the same. | caster | **The shadow of his hand goes round**, once, slowly, over everything: step behind him, or walk ahead of it. | He does not walk. He is somewhere else a little later. |
+| **Bee Dress** `v_hedge_bees` | There was a lady who kept them. They have kept the dress. | caster | **Three handfuls of bees**, slow ones, and they know your face. | Swaying, without feet. |
+| **Thorn Minotaur** `v_hedge_minotaur` | The labyrinth did not have one, so it grew one out of what it had: roses. | heavy | Runs, and **where he has run roses stand**. | Head first, wading. |
+| **The Hedge Regent** `v_hedge_regent` | *He rules until the King finds the way out of the middle.* A chess king of box in a mantle that is the inside of a hedge. | guardian | **Prunes from where he stands**, three cuts side by side; makes **a hedge get up and walk** at you; from two thirds on sends for more hands; in the last third **his chessmen come down from above**, one move after the other. | As one walks who has been painted while walking. |
+
+What stands there: the horse and his rider, nine metres of box, from whom somebody has begun to take the sword arm; a hedge that is being taken apart, with the shears still in it; a tea table with guests of box, one of whom is only half made; a fountain that is the lady of the house; beds with what grows best on such earth; rows breast high that make a maze of a room; and a chess floor with the pieces that were taken. The steps are turf, with somebody's fingers under the edge of it.
+
+Left out of its card: the swan, the bear, the wheelbarrow man, the scare hedge; two of the three regents; and the three mazes one inside the next are rooms and not rings. No critic has seen this place.
+
+## The Gallows Oak: four hundred ropes
+
+*One tree, four hundred ropes, no empty ones.* A bare hill under combed hemp, and the hour before a hanging; it has been that hour for a long time. No trees but one: gibbets, wheels and irons where trees would stand, trodden earth where everybody was led, and hurdles of split willow on which people were drawn up here. The ropes begin a long way from the tree. They come down out of the dark, and nobody has seen the other end of one. On the hilltop stands the oak itself, and one sees it before one has any business with it. **Only here: the ropes come down.** Now and then one of them has somebody on it. He is set on his feet and does what he can, and after a dozen breaths he is wanted above again. Whoever is cut down before that stays down, and it does one good (18 of the hundred more damage for nine seconds).
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Hanged by the Neck** `v_oak_neck` | His neck is as long as an arm by now. He wears the shift they give one for it. | crowd | Takes the **noose** from his own neck and throws it, and draws you in. | Like a puppet whose strings somebody holds who is not looking. |
+| **Hanged by the Heel** `v_oak_foot` | They say it takes three days. He has found that out to be wrong. | hunter | A pendulum: **through you, and back through you**. | He never touches the ground. All of him swings from one ankle. |
+| **Hanged in Irons** `v_oak_cage` | They forged the cage to his measure, and then he grew. | heavy | **Spins in his irons.** Whoever stands close enough to hug him is not hit. | Lurching, and one hears it. |
+| **Drowned in a Sack** `v_oak_sack` | Sewn in, with what was left of the pond. | crowd | Throws itself down, and **the pond is where it lands**. | Like a leech. |
+| **Drawn, and Laughing** `v_oak_drawn` | By four horses. It came out as eight limbs and a joke he alone knows. | caster | **Laughs his teeth** at you. | On all his hands, belly up, the face the wrong way round. |
+| **The Gallows Oak** `v_oak_lord` | *Four hundred ropes, and no empty ones.* What was hung on it has gone into the wood. The hollow is a mouth by now. | guardian | A **root** under the hill that knows where you are. A **rope** that lifts you among the others for two breaths, and there is one place left. From two thirds on it **lets go of the oldest**. In the last third the **lowest bough** goes over the whole hilltop, once. | It has never taken a step. |
+
+What stands there: the beam over the way up, where one is measured in passing, the triple tree with room for twenty-four, the ropewalk that went on when the hemp ran out, the ducking stool, everybody's boots in one heap, roots as high as a gate, and hands of glory for light. The steps are planks on pegs, up which one was led.
+
+**Left out, for the critics' pass**: the hangman and his ladder; those who hang by the wrists; crows that get up when somebody comes; a last rope that is made to one's own measure. **Known to be wrong**: the ropes that hang over the way come out of the plain dark and swing all in one time; seen from above the man in irons is a dark ball, and the one in the sack a pale heap, until they move; on the phone the crown of the oak lies behind the bar of the guardian; what hangs on the oak itself does not swing. *No critic has seen this place.*
+## The Ring of Teeth: it is not mushrooms
+
+*Mushrooms in a circle. It is not mushrooms.* A secret place beside the Labyrinth, and very small: one has stepped into the ring, and now a coin is a table and a shoe is a barn. The ground is gum, dark rose and wet, with milk standing in the creases; the walls are the back teeth of somebody large, and some have a light on in the hole. Hardly any light comes from above. It comes out of the ground, from the mushrooms, whose caps are crowns and whose stalks are gum. **Only here: size.** Two teeth cut through the floor, a white one and a black one. Whoever takes the white one is half as big again for eleven seconds, hits harder, and what is small lies under his boots; whoever takes the black one is small, and nobody is as quick as somebody small. Foes take them too, and a wisdom tooth that has grown is a thing to be seen. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Tooth Fairy** `v_teeth_collector` | An honest one: she pays. She has never asked whether it was loose. | crowd | **The pliers go out on a chain**, and what they hold comes with them. | Skips, light, one shoulder always first. |
+| **The Counter** `v_teeth_counter` | Thirty-two to a mouth. It has never come out right, and he begins again with yours. | caster | **Counts out loud, along a line**, and every number is a blow, the last one on you. | Totters behind an abacus that is wider than he is. |
+| **Needle Knight** `v_teeth_knight` | A thimble for a helm, a button for a shield. Never beaten, since he was never larger than a thumb. | hunter | **Runs along his own needle**, through you and out behind. | Marches as if there were music. |
+| **Wisdom Tooth** `v_teeth_molar` | It came late, it is as heavy as an ox, and it is square. | heavy | Sits down, and **it goes through the whole jaw**, in a ring with three gaps. | On its roots, like a crab that has been insulted. |
+| **Milk Teeth** `v_teeth_swarm` | There is a cloth under them, and nothing under the cloth. | small, many | **Go down into the gum and cut through again** under you. | They roll over each other. |
+| **The Smallest Queen** `v_teeth_queen` | *As tall as a hand. She has never had to shout.* She drives the mouth of somebody who did, from a seat on the palate, with reins. | guardian | **The whole mouth, once**; a broadside of teeth; whistles for the little ones from two thirds on; in the last third **they all come out**, in a spiral. | It walks on six fingers and snaps at flies. |
+
+What stands there: the shoe, six metres of it, lived in, with a chimney through the toe, and the foot still inside; a thimble on three teeth in which something is being cooked; a reel of red thread, of which every end goes to somebody's tooth; a jug that has been knocked over; the savings; grass like pines, and a daisy one does not want to see from below. The steps are teeth too, worn by many boots.
+
+Left out of its card: the wing polisher, the beetle rider and the ant with a face. Known wrong: seen from above the shut mouth of the guardian looks a little like a pie, and the shoe stands with its top outside the picture on a phone. No critic has seen this place.
+## The Moth Cathedral: it eats the light one brings
+
+The third place of the Dark Forest. *Candles do not last here, and neither do candle-makers.* Nobody has laid a stone here for a long time: the walls are spun, layer over layer, over what the walls once were, and what lies on the floor is not dust but scales. In the windows there are wings instead of glass, and they glow when something flies behind them. The rose at the end of the nave is one wing, seven metres of it, and it moves. **Only here: light is bait.** Your own light is seen; it grows dimmer, and now and then two of the small ones come for it. But in the rooms there stand cold bowls. Whoever steps up to one lights it, and for seven breaths everything there that has wings, or ever wanted some, forgets him, goes to the fire and burns; then the bowl has been eaten and is cold for a while. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Moth Priest** `v_moth_priest` | His cope is four wings, and they are not sewn on. | caster | Opens the cope, and **three clouds of what it is made of** come after you slowly; where one bursts it goes on hanging. | Glides, hands before him, as one goes to the altar. |
+| **Silk Verger** `v_moth_verger` | Four arms, and in two of them somebody who came too late for the service, already wrapped. | bruiser | Draws **two threads across, just where you stand**; they stay, and hold. | Long steps, stops, turns the head too far. |
+| **Lamp Eater** `v_moth_eater` | He could not get enough of it, and now one sees it through him. | heavy | Opens his mouth, and **what he has swallowed comes out**, for more than a breath. | Wading behind his belly. |
+| **Larva Choir** `v_moth_choir` | It has eaten the choir, and the choir has gone on singing. | caster | **Seven mouths, seven notes** in a fan, and once more. | Hardly. It rears, and leans. |
+| **Flutter** `v_moth_flutter` | As big as a dog, and mad for you. | swarm | **Goes right through you**, and its dust hangs there afterwards. | In jerks, never straight. |
+| **The Dust Archbishop** `v_moth_archbishop` | *There is nobody in the robe. They take turns.* A mitre of wings, a staff, a cope that never hangs still. | guardian | **Preaches**: a river of moths winds down the nave. **The robe falls down empty**, and behind you it is filled again. From two thirds on he calls the **synod** together. In the last third he **eats the light**, and draws you along with it. | As if he were carried. |
+
+What stands there: spun walls with openings for whoever flies, a window that is a wing, and one in which somebody is still pushing; pillars of wound silk, a saint to whom they have given wings; pews spun over, with a guest; an organ whose pipes are pupae; the womb, warm and lit from inside; the wrapped, in threes; candles that have been licked down. The steps are under the silk too, and one goes up them on a cushion.
+
+**Left out, for the critics' pass**: the dust nuns, the thieves of wings, and that a pupa opens and something is in it. **Known to be wrong**: in a crowd the priests look like a heap of brown wings, and what one sees of them is what they send; the choir is taken for a rock until it sings; a barbarian on auto-play died six times on one walk, four of them in the nave, because he stands in what the priests leave lying (in the Black Wood he does no better); the guardian stood between 52 and 106 seconds, by how many the synod had called; on the steps the silk is as bright as skin. *No critic has seen this place.*
+
+## The Hollow King's Barrow: everything here belongs to somebody
+
+The fourth place of the Dark Forest, and a secret one. *A grave with a door handle on the inside.* They dragged a ship up here, put in everything a king needs, and everybody, and heaped the hill over it; the boards have held in some places and in others the hill has come in, and it still does, a thread at a time. **No lamp is lit and no flame burns**: what light there is comes from the gold. **Only here: grave goods.** In every room there stands a piece that belonged to somebody. Whoever lifts it (or breaks it) has it: gold, now and then a thing to wear, and for forty breaths the luck that lay in it, a sword arm, a horse, an eye. But its owner lies beside it and has only been asleep. Each further piece is worth more, and who gets up for it is worse; and he at the end has counted them, and strikes the harder for each. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **House Guard** `v_king_guard` | He is one half of a wall. The other half stands next to him. | guard | Pushes, and **a wall of bronze comes on** without him and shoves you before it. | In step, shield first. |
+| **Axe Bearer** `v_king_axe` | On his helmet there is a boar, on his belt there are the last three. | bruiser | **Once round with the whole of the haft**: whoever stands close to him stands well. | Prowls, and leans on it when he waits. |
+| **Cup Woman** `v_king_cup` | She has gone round with it once an evening, for nine hundred years. | healer | **Another round for everybody**: gold runs over to whoever is hurt, and he is whole again. | As if she must not spill anything. |
+| **One Grave, Two** `v_king_rider` | It was a narrow one, and they have grown together. | runner | Comes **nine metres in a straight line**, both of them. | At a walk, and then not at all at a walk. |
+| **Hound of Wire** `v_king_hound` | They did not want to kill the dog. So they made one. | swarm | **Leaps, and is made of wire**; all of it is sharp. | Low, quick, with its head aslant. |
+| **The Hollow King** `v_king_hollow` | *A mask, a mantle, a sword, and nothing in between.* The antlers belong to the mask. | guardian | **One sword, three ways** it might have gone. **Calls in what he is owed**: every coin comes to him, and you with them. From two thirds on he bids the guard **to the oars**. In the last third he **changes the mantle with you**: where it hung, there are you. | As if there were nobody in it. |
+
+What stands there: the side of the ship with the hill coming in between the strakes; the bank with three shields in it; one who sits in the wall with coins on his eyes; carved posts, and a stem with a serpent's head; a hall set for a feast, with a guest who has stayed; a waggon, a bridled horse that knelt down for it, a hoard with an arm in it; a wall of shields with one gap. Round about the ribs of others that nobody dug for. At the end the ship itself, eight metres, full to the gunwale. The stair is a gangway between shields.
+
+**Left out, for the critics' pass**: the skald and the smith; that a piece can be put back. **Known to be wrong**: in the full light of three lamps the haze is thick and everything goes one shade of gold; seen from above the Axe Bearer is a brown pelt with a burning face, and nobody will find the boar on his helmet; the serpents of the avenue stand before the hero when he walks behind them, and are dotted out; on auto-play he lifts every piece as soon as it is quiet, so only a player really decides; the rider has 5,900 triangles where 4,900 are allowed. *No critic has seen this place.*
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |
@@ -258,6 +357,71 @@ They come by boat, on ropes and on wings, and whoever goes over the rail is gone
 | **Boat Caller** `ap_ringer` | summoner | Rings, and more climb over the rail. |
 | **Captain Vane, Bosun Halfpint, Stoker Grue** `ap_rook`, `ap_bosun`, `ap_stoker` | lieutenant | One to a tale: swings in on a rope, a pistol, and a ruse of his own. |
 | **The Red Sky Reckoner** `ap_reckoner` | guardian | Has the flagship fire for him; cuts a rope and the ship falls; takes the wheel and she heels. |
+
+## The Charcoal Burners' Camp: well fed
+
+A clearing in the Dark Forest that nobody has aired for a hundred years. *The kilns are breathing. They have been well fed.* Lanes between firewood stacked as high as two men and turfed over, soot and pale ash underfoot, a lid of smoke instead of a sky; and in all this black the only colour is the fire one sees through the cracks. At the end stands the mother kiln, seven metres, with a door like a mouth, and it is open. **Only here: smoke.** Every kiln has a vent; whoever walks up to one while he is hunted kicks it open, and it pours out along the ground, thick and slow. In it nobody sees far: they are slow and strike beside, he hits harder because he knows where they were, and it is as dark for him as for them. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Soot Carrier** `v_char_carrier` | A back with a basket on it, and the basket glows. Nobody has told him that he may put it down. | crowd | Bends, and the **coals run after you along the ground**, round one corner and past you, and lie there. | Bent double under the load, small steps. |
+| **Stoker** `v_char_stoker` | Long and thin, and his face has been too close to the door for years. | bruiser | Three furrows with the **rake, out, and the same three home again**, with you in them. | Prowling, the rake dragged behind him. |
+| **Kiln Golem** `v_char_golem` | A kiln that got up. It has a door in its belly, and there is still somebody in there. | heavy | **Opens the door.** | Lurches from one leg to the other; the lid claps. |
+| **Bellows Lung** `v_char_bellows` | They needed a bellows, and he had a chest. | caster | Lets out everything he has at once: a **wall of smoke that comes on** and takes you with it. | As if on strings; between two breaths he hangs. |
+| **Ember Hen** `v_char_hen` | They kept hens, for the eggs. The hens slept on the kiln, because it is warm there. | swarm | Lays **one more, and it is hot**. | In bursts, never where one strikes. |
+| **Mother Cinderhand** `v_char_cinderhand` | *She has put them in with this hand, and with this hand she takes them out.* An old woman in an apron, with firewood and somebody on her back, and one arm of charred wood as long as she is. | guardian | **The hand comes down**, and what is under it goes on burning; reaches into the apron and **throws what she has got hold of**. From two thirds on she **draws others out of the kiln**, in the last third the **kiln draws breath**, and everything slides to her. | Wading, on a poker; the hand trails. |
+
+What stands there: walls of cordwood in which some ends are not wood, soot-black trunks for posts, the kiln that glows, a stack that is just being laid (the long ones first, then the short ones, then the turf), huts of sods, hen coops, chopping blocks, tar. The steps are planks on logs.
+
+**Left out, for the critics' pass**: a pit saw and a cart on the way in; a lid of smoke that one sees from beneath; the hens on the roofs. **Known to be wrong**: it is a dark place, and in an opened vent's smoke a phone shows little but outlines; the great kiln's mouth is half out of the picture on an upright phone when one stands close to it. *No critic has seen this place.*
+## Stiltwick: what knocks is answered
+
+A town, not a fight: nobody here is a foe. Six decks on legs over black water, joined by bridges and stairs, and in the water lie yellow stars that the sky does not have. Every door is red, everything is tarred up to the tide line, rails are oars, and in the middle stands the tide post with its lamps. Under the boards something knocks, two to five times. Everybody stops, whoever stands nearest stamps the same number back, and trade goes on. The hero may do it himself: tap the ring on the boards before they do.
+
+| Who | Trade |
+|---|---|
+| Postmistress Aud | games of chance, with parcels for the drowned |
+| Osk the Leg Wright | armour: legs, and what goes over them |
+| Maren Lamplight | enchanting: lamp oil and other light |
+| Bette Pile | the smith: she shoes the legs of the town |
+| three more | weapons, potions, sockets |
+
+Eight people and four beasts walk, sit and work between them. Made by `src/lands/quicktown.js` (plan `platforms`) and `tools/blend/quickhouse.py`; the way through it lies between the Fungal Grotto and the Iron Express, and walking in opens the train.
+
+Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
+
+## The Trial Glades: twelve trials, five of them waiting
+
+The middle of the Dark Forest. *Twelve trials, five of them waiting each time.* Between the glades it is dark, a narrow way of slabs, a jar with a light in it now and then; and every clearing has a light of its own, seen through the trunks long before one is in it: silver, moss gold, violet, the red of briars, corpse light, and one that has none but four lamps. When one steps in, the light of the whole picture goes over into that of the glade. **Only here: the trials.** Each says its name and one line, and has one prize: *Wolf Moon* (while the moon lies in the well they run faster; put it out), *the Druid Circle* (touch the stone that shines, three times; every one strikes round itself), *the Fey Ring* (step in, and stay), *Creeping Thorns* (they come up where you stand; tear out the hearts), *the Effigies* (burn them), *the Lantern Vigil* (it gets dark; stay with the lamps). Whoever passes one is healed, hits harder until the end of the place, and one more lamp burns on the tree in the last glade. Auto-play stands them when he is well and walks on when he is not. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Moon Wolf** `v_trial_wolf` | There is hardly anything of it but legs, teeth and light. | hunter | Goes through you as a **streak of light**. | High on its legs, starting and stopping. |
+| **Walking Druid Stone** `v_trial_walker` | It has had enough of standing. | heavy | **Counts**, and wherever it counts something comes up, in a spiral. | Wading, one leg after the other. |
+| **Withy Man** `v_trial_wicker` | An effigy that has come down from its pole. There is still room inside; there is somebody inside. | bruiser | **Does not move as long as one looks at him**, and is nearer every time one looks again. Throws a withy round you and pulls. | As if on strings, bells on his horns. |
+| **Fey Rider** `v_trial_rider` | As long as a forearm, on a hare as large as a dog. They are not here for you; you are in the way. | hunter | Where they have ridden, **mushrooms come up in a curve**, and one had better not step on them. | In leaps, head down. |
+| **The Weigher** `v_trial_scale` | In one pan lies a heart. What he puts into the other you will see. | caster | **Changes places with you**, and then it tips. | Glides, upright, blindfold. |
+| **The Moon-Eyed Alpha** `v_trial_alpha` | *There is no moon in the sky tonight. Look into its face.* A wolf as high as a door, pale; one eye is an eye. | guardian | **Looks along the ground** from one side to the other; **is a light for a moment, and then on you**. From two thirds on it **sings, and the pack comes**; in the last third it **shuts the eye**, and it is safe only close to it. | Slowly, head low. It has seen you already. |
+
+What stands there: trees that lean over the clearings as those do who want to see how it ends, with bells and red ribbons on them; two of them knotted into the gate; the well with a moon in it, the ring of stones that count along, rings of mushrooms with a small table laid, men of withies on poles, hearts in cages of briar; and the lamp tree, seven metres, five lamps. The steps are standing stones laid down, faces upwards.
+
+**Left out, for the critics' pass**: six of the twelve trials (egg brood, witch lights, the weighing, the drum, the mirror pond, silence: eggs, drum and weigher are there, their rules are not), the drummer, one's own reflection, and the Alpha's two companions. **Known to be wrong**: the shafts of light end in an edge where they meet the floor; on an upright phone the lamps of the tree are over the top of the picture when one stands under it; auto-play nearly always faces whom it fights, so that one sees best with one's own hands what the withy men do; a crowded fight cost about 170 draws at the middle setting before the packs were thinned, and was not measured since; how long the guardian stands swings widely (44 to 136 s). *No critic has seen this place.*
+## The Plague Sewers: they walk in step
+
+Under Stiltwick. *Brick arches and slow green water. The rats walk upright, and in step.* Naves of brick the colour of liver, the ribs of the vault broken off over the walls, and beside the way, in every one of them, a channel of bile that hardly moves. There is no light but tallow: on hoops, on the ground, in the wall, where somebody was let in standing and turned to wax. The doctors have been through here with chalk, and kept count: doors, beds, coffins and people have a number in a circle. At the end stands their kettle, Mother Blight, seven metres of iron with a face, on four feet, sick over her own chin; the channels are what she could not keep down. **Only here: the procession.** The light goes down, a drum begins, and then two hundred candles come down the tunnel from wall to wall, in step. Where a candle burns in the wall, or where rounds of tallow have been set down, it goes by; whatever else stands in its way is trodden flat, foes as well. And whoever kills its rats on the way finds it shorter at the end. Five kinds and a guardian; none is met elsewhere.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Upright Rat** `v_gully_rat` | A surplice off a dead canon, a candle, and three more exactly like it. | crowd | **Tips its candle at you**, and what lands stays soft and holds your boots. | Upright and in step, praying where they stand. |
+| **Rat King** `v_gully_king` | Seven, grown together by the tails. It has no front. | bruiser | Rolls **over you along a told line**, all seven noses one way. | It rolls to whichever is hungry. |
+| **Blister-eyed Pilgrim** `v_gully_blister` | He walked here to be healed, and his head came up in blisters. There is an eye in each. | caster | Squeezes, and they **run out over you in a fan**. | On a crook, one leg after the other. |
+| **Canal Heretic** `v_gully_heretic` | He said it was in the water. They crowned him with nails and gave him the grating to keep. | heavy | **The grating goes out over the floor and comes home with you in it.** | Long, upright, in no hurry. |
+| **Three Under One Blanket** `v_gully_blanket` | Since the great cold. They sleep in turn. | wall | They **cough one after the other**: three clouds, a breath between them. | In heaves: two pull, one is pulled. |
+| **The Rat Procession** `v_gully_procession` | *They came for the doctor. They have kept him fed.* Forty pairs of feet under one embroidered pall, candles down both sides, and in front a chair with the last man who tried to poison them. | guardian | Walks **a figure over the floor that burns behind it**; beats **the drum: two rings with holes in them**. Under two thirds it has come apart, and **two of them cross** where you stand; some let go of the pall and come by themselves. In the last third **the doctor throws the bottles** he had meant for them. | A hem that never lifts, and under it feet, in step. |
+
+What stands there: the mouth of the great drain with its grating bent outward (everybody who is down here came in by it), cells with a hand still through the bars, the bunks of the pest house, beds in which one plants a man and cuts mushrooms after nine days, the smugglers' punt, and a hill of wax with the first of them sitting in it who ever walked upright.
+
+**Left out, for the critics' pass**: the rod man, the rat-catcher and the tosher of its card; that only the flanks of the guardian are soft; that it really becomes two; the lamp that burns under the water. **Known to be wrong**: from above the rat king is a dark heap until it rolls; the pilgrim is small in a crowd and its eyes are only told apart close by; the treads of the stair are striped harder than anything else in the picture; the procession walks through what stands in its way; the drum of the guardian moves with the pall and is never seen to be struck. *No critic has seen this place.*
 
 ## Rules for new ones
 

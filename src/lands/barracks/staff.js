@@ -1,6 +1,7 @@
 // The two of the Abandoned Barracks who were trusted with something: the colours, and the grenades. In the words of data/vale.js and anim/own_foes.js.
 import * as THREE from 'three';
 import { T, M, B } from '../../render/fx.js';
+import { lifted } from '../../render/lift.js';
 import { sstep } from '../../core/math.js';
 import { after, point, spin, toes } from './lying.js';
 const TAU = Math.PI * 2, O = [0, 0, 0], rnd = (a, b) => a + Math.random() * (b - a), RIME = [[.62, .70, .80], [.78, .84, .92], [.46, .54, .64]], SMOKE = [[.34, .35, .38], [.26, .27, .30], [.44, .45, .48]], TOLD = [2.8, .55, .12];
@@ -20,7 +21,7 @@ const TEAR = .46, THROW = 1.16;          // when it comes out of him, and when i
 /** What he still has under his skin, and what he has in his hand. r.gone: so many have been thrown. */
 const shells = (r, st, dt, add) => { const w = r.moveW || 0; if (w > .02) for (const k of ['kL', 'kR']) add(k, .085 * w, 0, 0); const L = top(r, /^lob$/), out = L && L.t > TEAR ? 1 : 0, n = Math.min(5, (r.gone || 0) + (out && !r.flown ? 1 : 0)); if (!L) r.flown = false; for (let i = 1; i <= 5; i++) { const b = r.id['hngshell' + i]; if (b !== undefined) r.sc[b] = i <= n ? .001 : 1; } const h = r.id.hngbomb; if (h !== undefined) r.sc[h] = out && L.t < THROW ? 1 : .001; };
 /** One grenade in the air: a cast ball, a wooden plug, and a match that spits. */
-let IRON = null; const grenade = (G, k) => { IRON ||= [new THREE.IcosahedronGeometry(.085, 2), new THREE.TorusGeometry(.086, .010, 5, 14), new THREE.CylinderGeometry(.020, .028, .045, 7).translate(0, .10, 0), new THREE.MeshStandardMaterial({ color: '#3a3b40', roughness: .62, metalness: .55 }), new THREE.MeshStandardMaterial({ color: '#4a3524', roughness: .9 })]; const g = new THREE.Group(); IRON.slice(0, 3).forEach((q, i) => { const m = new THREE.Mesh(q, IRON[i < 2 ? 3 : 4]); m.castShadow = i < 1; g.add(m); }); g.scale.setScalar(k); G.stage.S.add(g); return g; };
+let IRON = null; const grenade = (G, k) => { IRON ||= [new THREE.IcosahedronGeometry(.085, 2), new THREE.TorusGeometry(.086, .010, 5, 14), new THREE.CylinderGeometry(.020, .028, .045, 7).translate(0, .10, 0), lifted(new THREE.MeshStandardMaterial({ color: '#3a3b40', roughness: .62, metalness: .55 })), lifted(new THREE.MeshStandardMaterial({ color: '#4a3524', roughness: .9 }))]; const g = new THREE.Group(); IRON.slice(0, 3).forEach((q, i) => { const m = new THREE.Mesh(q, IRON[i < 2 ? 3 : 4]); m.castShadow = i < 1; g.add(m); }); g.scale.setScalar(k); G.stage.S.add(g); return g; };
 /** The same fall for somebody struck from the side: from t0 on he turns about his own pole and sinks to that side. */
 const askew = (D, t0, yaw, roll) => ({ ...D, keys: D.keys.map(([t, k, e]) => { const w = Math.max(0, Math.min(1, (t - t0) / .9)), P = (v, y, z) => (v ? [v[0], v[1] + y * w, v[2] + z * w] : v); return [t, { ...k, hips: P(k.hips, yaw, roll), chest: P(k.chest, yaw * .4, roll * .5), head: P(k.head, -yaw * .5, roll), hngmast: P(k.hngmast, 0, -roll * 1.3), root: [k.root[0] - .16 * w * Math.sign(roll), k.root[1], k.root[2]] }, e]; }) });
 export const STAFF = {

@@ -18,6 +18,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Nothing is sold for money, nothing waits for a clock.
 
 ## Making things
+- **O** Every place of the world first gets a version one can play, then the critics go through them one by one (27 December 2026; `briefs/quick_land.md`). A quick place is merged with the sentence that no critic has seen it.
+- **S** Pictures and walks are made on the graphics card of the machine where there is one (`tools/tests/lib.js`; `GL=soft` for the processor): the owner asked for it.
 - **O** All Meshy credits may be used; three critics on every model; sister repositories `bm` and `velscourtactics` may be used, made over until nobody can pick them out.
 - **O** Two uploaded FBX files and the rig kit are not to be used. The Mixamo packs are used, **converted only** (`assets/motion/*.bin`): the originals may not lie in a public repository.
 - **S** Meshy's *smart topology* at about 6,000 to 26,000 triangles, painted afterwards by hand-written painters (`touch*.py`): raw textures are too bright, too even and too red.
@@ -27,6 +29,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Relief (normal maps) is measured, not believed: many arrive upside down (`relief.py`).
 
 ## Engine
+- **O** Stairs and height differences in every land, the finished ones too (27 December 2026; three pictures of another game were an inspiration for the stairs, not for the look). **S** The game goes on thinking on a flat floor and only the picture is lifted (`render/lift.js`): not one skill, foe or blow had to be touched, and nothing can fall through a stair. The land always rises away from the eye.
 - **S** No build step, no framework, three.js in the repository: any session can change anything within a minute and the owner can host it anywhere.
 - **S** One light grid instead of the renderer's lights: a hundred lamps cost what five did.
 - **S** One blood map over the whole floor instead of decals: it never runs out.
@@ -48,6 +51,13 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** A thing is tried on by touching it, and one list says what would change. Two windows with numbers side by side were what the owner called illogical.
 - **O** The logo never lies over the hero. **S** Not by moving it, but by giving it a place of its own in the grid and measuring the hero into the window that is left (`core/measure.js`).
 
+- **O** Velscour comments on every rise with one of 1,500 new lines, random, none tied to a level, shown "in a really cool way". **S** He is an eye because he sits at the top of the castle and can only watch, and the Nailed Eye is his sign already (title, marks on the floor). It opens by force: nailed, not magical. **S** Six moods, as in the first game, because the same joke in the same voice is dead by the tenth level; a deck of 250 rounds deals every line once before any comes again, and the place in it is saved. **S** He keeps silent while a guardian lives and says it afterwards: two voices at once are none, and the guardian's bar needs the room. **O** He is for adults: "Crude and dark humor are encouraged", "Army of Darkness style humor too"; four comedy writers judge every line and any one of them can throw it out. **S** Limits all the same: no slurs, nothing sexual about children or animals, no rape, nobody told to kill themselves, no line out of a film: the first four are no jokes, the last is not ours.
+- **S** Two parts with a silence between them, the second in the colour of the mood: over a fight the eye needs to know where the joke is.
+- **S** The word level stands on the plate and nowhere else: the lines stay true at every rise and can be shuffled for ever.
+- **O** Sticks for two thumbs, tap to move and attack as an option, a controller; the skills stay below, and may go to the side only with the phone on its side.
+- **S** The sticks are the usual way on glass and Auto stays on under them: whoever lets go gives the hero back.
+- **S** What a controller presses is shown as it looks on the one that is held, and never beside a key.
+
 ## How the Paladin moves
 - **O** All of him afresh, out of one pack of sword and shield, fitted to his body; his skeleton may be changed for it. **S** So he has a set of his own (`assets/motion/paladin.bin`): what is bent to his shoulders and his shield would be wrong on anybody else.
 - **O** (27 December 2026) Free recordings may join that one pack where it has nothing to give: Mesh2Motion, CC0, brought on to his bones with Rokoko in Blender. **S** Eight moves and no more: four plain blows, a guard, a hurt, a second death, the ram of the charge. They lie in a set of their own (`assets/motion/rokoko.bin`), any hero may take from it, and being CC0 they may stand in a public repository.
@@ -55,6 +65,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** What the eye forgives is measured: a dozen tests had nothing to say about an arm through its own shield or a boot pushed over the floor. Now two do (`forearm.mjs`, `glide.mjs`).
 - **O** His legs stand and go as wide as a man's. **S** So there is a measure for it (`stance.mjs`), and the boots are drawn in while the game runs (`moves.track`), not in the recordings: one number a hero, to be turned until it looks right, and a stand that is wide on purpose stays possible.
 - **S** The free recordings for the other nineteen lie in a small set for each of them (`assets/motion/<hero>.bin`, 12 to 38 KB), not in one large one: they are bent to his own shoulders, and a phone fetches only those of the hero it plays.
+- **S** Boots turn on the ball and toes follow the knee by a common rule in the rig, inside deeds only (`moves.ankle`), and not by correcting 720 deeds by hand: what is meant otherwise says so in the hero's file (`loose`).
+- **O** (27 December 2026) The work on the heroes comes to `main` in pieces, not all at once at the end. **S** Whoever is not approved keeps the moves he had.
 - **S** The recordings are fitted before they are packed, not while the game runs: it costs a phone nothing, and what is wrong can be looked at.
 - **S** The shield's way round the mace is worked out beforehand too (`ward.mjs`). A rule that acts in the moment of the blow would always come too late: an arm needs a tenth of a second to open a door.
 - **S** His skin was hung on the new joints by the weights of a mannequin made for recordings of this kind; paint, cuts and cloth stayed.

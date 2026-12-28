@@ -4,7 +4,9 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 /** A real graphics card draws where there is one (Windows: ANGLE on Direct3D 11); GL=soft: the processor draws, as in a container in the cloud. */
-const GL = process.platform === 'win32' && process.env.GL !== 'soft' ? ['--use-angle=d3d11', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+const GL = process.platform === 'win32' && process.env.GL !== 'soft' ? ['--use-angle=d3d11', '--enable-gpu', '--disable-dawn-features=use_dxc']      /* WebGPU (gpu=webgpu): the headless shell has no dxcompiler.dll, and without this no device is given */ : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+/** TRIAL=1: the lands of tools/trial/lands.js lie beside the others, for this page only. The game itself never hears of them. */
+const TRIAL = process.env.TRIAL ? { 'src/lands/bring.js': "\nimport { LANDS as TRIALS } from '../../tools/trial/lands.js'; for (const k in TRIALS) LATER[k] = async () => ({ land: TRIALS[k] });\n", 'src/data/places.js': "\nimport { PLACES_OF as TRIALS } from '../../tools/trial/places.js'; Object.assign(PLACES, TRIALS);\n" } : {};
 exports.ROOT = ROOT;
 exports.OUT = path.join(__dirname, 'out');
 fs.mkdirSync(exports.OUT, { recursive: true });
@@ -12,7 +14,7 @@ exports.serve = () => new Promise((ok) => {
   const s = http.createServer((q, r) => {
     const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); const p = f.endsWith(path.sep) || !path.extname(f) ? path.join(f, 'index.html') : f;
     if (!p.startsWith(ROOT)) { r.writeHead(403); return r.end(); }
-    fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(e ? '' : d); });
+    fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); const more = TRIAL[path.relative(ROOT, p).replaceAll('\\', '/')]; r.end(e ? '' : more ? d + more : d); });
   }).listen(0, () => ok({ url: `http://localhost:${s.address().port}/`, close: () => s.close() }));
 });
 exports.open = async (opts = {}) => {

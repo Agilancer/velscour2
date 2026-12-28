@@ -56,10 +56,10 @@ class Limb:
 FRONT, OUT = A(0, 0, 1), A(.938, .347, 0); DORSAL = A(.80, .45, -.38)
 
 # ---- the man under it all
-TORSO = [(.93, .136, .092, -.112), (1.00, .132, .090, -.107), (1.06, .128, .086, -.099), (1.12, .126, .085, -.093), (1.18, .132, .093, -.098), (1.24, .146, .104, -.109), (1.30, .168, .113, -.122), (1.355, .180, .108, -.130), (1.40, .178, .100, -.132), (1.435, .158, .082, -.128), (1.465, .118, .062, -.118), (1.49, .088, .046, -.104), (1.52, .066, .036, -.092), (1.57, .060, .034, -.086)]
+TORSO = [(.93, .136, .092, -.112), (1.00, .135, .092, -.107), (1.06, .136, .092, -.101), (1.12, .137, .094, -.097), (1.18, .143, .101, -.101), (1.24, .154, .109, -.110), (1.30, .170, .114, -.122), (1.355, .180, .108, -.130), (1.40, .178, .100, -.132), (1.435, .158, .082, -.128), (1.465, .118, .062, -.118), (1.49, .088, .046, -.104), (1.52, .066, .036, -.092), (1.57, .060, .034, -.086)]
 def trunk(p):
     q = left(p); d = loft(p, TORSO)
-    d = smin(d, ell(q, (.078, 1.368, .056), (.090, .066, .042), rot(z=-6)), .050)                  # breast
+    d = smin(d, ell(q, (.074, 1.378, .046), (.100, .062, .042), rot(z=-6)), .065)                  # breast: a man's, one broad slab that lies high and runs straight down into the belly
     d = smin(d, ell(q, (.120, 1.345, -.085), (.066, .095, .050), rot(z=12)), .030)                 # the wings of the back
     d = smin(d, ell(q, (.090, 1.448, -.052), (.092, .028, .044), rot(z=-20)), .035)                # nape to shoulder
     return d + .006 * np.exp(-(p[:, 0] / .012) ** 2) * sst(.02, .06, np.abs(p[:, 2])) * sst(1.10, 1.2, p[:, 1])          # the line down breast and back
@@ -138,7 +138,7 @@ def panel(sx, front):
     return f
 
 # ---- what is hard
-def chest_out(q): return poly(q[:, 0], q[:, 1], [(.0055, 1.420), (.048, 1.448), (.112, 1.442), (.146, 1.408), (.156, 1.364), (.122, 1.316), (.060, 1.288), (.0055, 1.246)])
+def chest_out(q): return poly(q[:, 0], q[:, 1], [(-.02, 1.426), (.048, 1.448), (.112, 1.442), (.148, 1.410), (.158, 1.360), (.150, 1.306), (.098, 1.284), (.040, 1.262), (-.02, 1.246)])
 def blade_out(q): return poly(q[:, 0], q[:, 1], [(.030, 1.440), (.100, 1.448), (.150, 1.420), (.158, 1.350), (.120, 1.285), (.060, 1.262), (.030, 1.300)])
 def cuirass(p):
     q = left(p); T = vest(p); y, x = q[:, 1], q[:, 0]; fr = p[:, 2] > -.01; v = y + .30 * x
@@ -148,7 +148,10 @@ def cuirass(p):
     sp = np.where(~fr, sst(.031, .028, x) * (.0045 + lame(1.43 - y - .25 * x, .036, .0055)) * sst(1.07, 1.075, y), 0)
     e = rim(p); welt = .0045 * np.exp(-((e + .006) / .005) ** 2) * (x > .13); return np.maximum(smax(T - .0045 - h - sp - welt, e, .004), np.maximum(1.022 - y, y - 1.525))
 def plate(field, out, t, r=.004, back=.006): return lambda p: np.maximum(cham(field(p) - t, out(p), r), -(field(p) + back))
-def chest_plate(p): q = left(p); T = vest(p); o = np.maximum(chest_out(q), .012 - p[:, 2]); keel = .0055 * np.exp(-((q[:, 1] - 1.372 + .16 * q[:, 0]) / .009) ** 2) * 0; low = sst(1.345, 1.300, q[:, 1] + .10 * q[:, 0]); return np.maximum(cham(T - .0095 - .0070 * np.maximum(0, 1.12 - np.hypot(q[:, 1] - 1.386 + .20 * (q[:, 0] - .07), .010) / .062) + .0045 * np.exp(-((o + .010) / .0022) ** 2), o, .0065), -(T + .004))
+def chest_plate(p):
+    """One plate from armpit to armpit, a keel down the breastbone, a chevron cut into it. (There were two cups with a gap between them and a pale rim under each: he looked like a woman in a bustier.)"""
+    q = left(p); T = vest(p); x, y = q[:, 0], q[:, 1]; o = np.maximum(chest_out(q), .012 - p[:, 2]); keel = .0150 * np.exp(-(x / .034) ** 2) * sst(1.455, 1.40, y)          # fills the hollow between the breasts and stands a little proud of it
+    cut = .0042 * np.exp(-((y - 1.338 - .30 * x) / .0024) ** 2) * sst(.150, .135, x) + .0045 * np.exp(-((o + .010) / .0022) ** 2) * sst(1.36, 1.40, y); return np.maximum(cham(T - .0100 - .0030 * sst(1.30, 1.40, y) - keel + cut, o, .0065), -(T + .004))
 def scales(p):
     """Two rows of broad plates between breast and belly, the lower over the upper's joints."""
     q = left(p); T = vest(p); x, y = q[:, 0], q[:, 1]; s = (1.290 - .34 * np.maximum(.085 - x, 0) - .12 * np.maximum(x - .11, 0)) - y; n = np.clip(np.floor(s / .025), 0, 1); a = np.arctan2(x, p[:, 2] + .03) * .135; c = np.abs(((a / .030 + n * .5) % 1) - .5); f = np.clip(s / .025 - n, 0, 1); h = .0030 + .0050 * f - .0040 * sst(.90, .98, f + .10 * (2 * c) ** 2 - .05); h = h - .0035 * sst(.43, .48, c); return np.maximum(cham(T - .0050 - h, np.maximum(np.maximum(-s - .012, s - .0500), np.maximum(x - .163, .004 - p[:, 2])), .002), -(T + .004))
@@ -189,7 +192,7 @@ def knee_plate(p):
     q = left(p); S = leg(p) - .0055; x = q[:, 0] - KNEE[0]; y = q[:, 1] - KNEE[1]; o = poly(np.abs(x), y, [(-.01, .100), (.013, .070), (.037, .046), (.045, .012), (.033, -.024), (.013, -.044), (-.01, -.052)]); o = np.maximum(o, KNEE[2] - .002 - q[:, 2]); k = .009 * np.maximum(0, 1 - np.abs(x) / .036) * sst(.10, .0, np.abs(y)) + .0; dome = .004 * np.maximum(0, 1 - (np.hypot(x, y) / .055) ** 2); return np.maximum(cham(S - .0110 - k - dome + .0035 * np.exp(-((o + .0085) / .002) ** 2), o, .005), -(S + .0045))
 def boot(p):
     """Split toe, a high instep, a sole that stands out a little all round; the leg wrapped to below the knee, with two thongs that hold the shin plate."""
-    q = left(p); x, y, z = q.T; c = ANK; tx = x - c[0] - .10 * np.maximum(z, 0); g = np.column_stack([tx, y, z]); d = ell(g, (.0, .050, -.031), (.0365, .058, .045)); d = smin(d, cone(g, A(0, .122, .002), A(.001, .052, .092), .0375, .0345), .032); d = smin(d, ell(g, (.004, .034, .104), (.0485, .034, .074)), .025)
+    q = left(p); x, y, z = q.T; c = ANK; tx = x - c[0] - .10 * np.maximum(z, 0); g = np.column_stack([tx, y, z]); d = ell(g, (.0, .050, -.031), (.0365, .058, .045)); d = smin(d, cone(g, A(0, .122, .002), A(.001, .052, .092), .0375, .0345), .032); d = smin(d, ell(g, (.004, .034, .104), (.0485, .034, .074)), .025); d = smin(d, ell(g, (.002, .020, .036), (.0385, .024, .078)), .016)          # the sole lies flat from heel to toe: with an arch it had the heel of a riding boot
     big = ell(g, (-.0225, .0235, .163), (.0188, .0250, .047)); rest = ell(g, (.0195, .0205, .150), (.0280, .0215, .045)); t = smin(d, big, .012); t = smin(t, smin(d, rest, .012), .0035); cut = np.maximum(np.abs(tx + .0035 - .02 * (z - .165)) - .0022, .124 - z); t = smax(t, -cut, .004)
     t = smin(t, shank(p) - .0060, .024); L = Limb(q, KNEE, ANK, FRONT); top = y - (.452 + .020 * np.sin(np.arctan2(z - .03, x - .19))); t = t - wraps(p) * sst(.100, .118, y) * (1 - sst(-.024, -.016, top)); t = t - .0042 * sst(-.0195, -.0165, top) - .0050 * (1 - sst(.0062, .0085, thong(L)))
     st = np.exp(-(np.maximum(np.abs(.70 * (y - .066) - .72 * (z - .042)) - .0095, 0) / .0012) ** 2) * sst(.02, .03, y); t = t - .0036 * st; sole = np.maximum(t - .0048, y - .0155); welt = .0022 * np.exp(-((y - .030) / .0030) ** 2) * (y < .05); t = np.minimum(t - welt, sole); return np.maximum(smax(t, -y, .003), top)
@@ -213,13 +216,14 @@ def thigh_knives(p):
 # ---- the head
 BLADES = [dict(y=[(0, 1.6865), (.20, 1.6905), (.55, 1.6990), (.95, 1.7085), (1.5, 1.7205), (2.1, 1.7400), (2.6, 1.7520)], w=[(0, .0125), (.35, .0125), (.9, .0120), (1.5, .0105), (2.18, .0002), (2.6, .0002)], t=.0135, out=.0120),
           dict(y=[(0, 1.7080), (.20, 1.7135), (.55, 1.7240), (.95, 1.7345), (1.5, 1.7475), (2.1, 1.7640), (2.6, 1.7750)], w=[(0, .0140), (.35, .0140), (.9, .0135), (1.6, .0110), (2.34, .0002), (2.6, .0002)], t=.0100, out=.0100),
-          dict(y=[(0, 1.7330), (.20, 1.7370), (.55, 1.7480), (.95, 1.7600), (1.5, 1.7720), (2.1, 1.7860), (2.6, 1.7950)], w=[(0, .0150), (.35, .0145), (.9, .0130), (1.6, .0105), (2.45, .0002), (2.6, .0002)], t=.0065, out=.0060)]
+          dict(y=[(0, 1.7330), (.20, 1.7370), (.55, 1.7480), (.95, 1.7600), (1.5, 1.7720), (2.1, 1.7860), (2.6, 1.7950)], w=[(0, .0150), (.35, .0145), (.9, .0120), (1.3, .0080), (1.72, .0002), (2.6, .0002)], t=.0065, out=.0030)]
+ENDS = (2.18, 2.34, 1.72)          # how far back each feather runs, in radians from the brow: the uppermost ends on the side of the head, behind its point there was a dark gap
 def blade(n):
     """One feather of the brow: from the middle of the forehead back over the temple; its point stands free behind the head."""
     B = BLADES[n]
     def f(p):
         q = left(p); S = skull(p) - .0035; x, y, z = q.T; a = np.arctan2(x, z + .022); m, w = curve(a, B['y'])[:, 0], curve(a, B['w'])[:, 0]; v = y - m + .10 * x * 0; w = np.maximum(w, .0021); o = (np.abs(v) - w) * .95; lift = B['out'] * sst(1.15, 2.45, a) ** 1.3; u = S - lift; th = B['t'] * (1 - .40 * sst(1.2, 2.3, a)); k = .0052 * np.maximum(0, 1 - np.abs(v + .25 * w) / np.maximum(w, .002) * .95) - .0030 + .0065 * np.exp(-(x / .009) ** 2) * (n == 0)
-        return np.maximum(np.maximum(np.maximum(u - th - k, o), -(u - th + .0060 + .010 * sst(1.3, .9, a))), (a - (2.18, 2.34, 2.45)[n] + 12 * np.abs(v)) * .08)
+        return np.maximum(np.maximum(np.maximum(u - th - k, o), -(u - th + .0060 + .010 * sst(1.3, .9, a))), (a - ENDS[n] + 12 * np.abs(v)) * .08)
     return f
 def crest(p):
     """What the feathers grow out of: a keel from between the brows over the crown, low, in five links, to a point at the back of the head."""
@@ -257,11 +261,11 @@ def box(n): return BOX.get(n) or BOX[next(k for k in sorted(BOX, key=len, revers
 
 def ribbon(n):
     """A feather of the brow as a mesh of its own: rings along it, four points outside, two within, and one at either end."""
-    f, B = blade(n), BLADES[n]; end = (2.18, 2.34, 2.45)[n]; half = np.array([0, .09, .24, .45, .70, .98, 1.26, 1.52, 1.76, 1.96, 2.10, end - .10, end - .05]); a = np.concatenate([-half[:0:-1], half]); r = np.linspace(.06, .15, 600, dtype=np.float32); R = []
+    f, B = blade(n), BLADES[n]; end = ENDS[n]; half = np.array([h for h in (0, .09, .24, .45, .70, .98, 1.26, 1.52, 1.76, 1.96, 2.10) if h < end - .15] + [end - .10, end - .05]); a = np.concatenate([-half[:0:-1], half]); r = np.linspace(.06, .15, 600, dtype=np.float32); R = []
     for x in a:
         y0, w = (float(curve(np.array([abs(x)], np.float32), B[k])[0, 0]) for k in 'yw'); w = max(w, .0021)
         for i, v in enumerate((-.94, -.25, .30, .94, .90, -.90)):
-            y = y0 + v * w; d = f(np.column_stack([r * np.sin(x), np.full(600, y), r * np.cos(x) - .022]).astype(np.float32)); k = np.flatnonzero(d < 0); q = r[k[-1 if i < 4 else 0]] if len(k) else R[-1][3] if R else .09; R.append((q * np.sin(x), y, q * np.cos(x) - .022, q))
+            y = y0 + v * w; d = f(np.column_stack([r * np.sin(x), np.full(600, y), r * np.cos(x) - .022]).astype(np.float32)); k = np.flatnonzero(d < 0); q = r[k[-1 if i < 4 else 0]] if len(k) else (R[-1][3] - (1.6 * (y - R[-1][1]) if i == 2 else 0)) if R else .09; q = max(q, R[-1 if i == 4 else -5][3] - .0032 - .02 * float(1 - sst(1.3, 1.9, abs(x)))) if i > 3 else q; R.append((q * np.sin(x), y, q * np.cos(x) - .022, q))
     m = len(a); V = np.array(R)[:, :3]; F = []
     for i in range(m - 1):
         for j in range(6): p, q, u, v = i * 6 + j, i * 6 + (j + 1) % 6, i * 6 + 6 + (j + 1) % 6, i * 6 + 6 + j; F += [(p, v, u), (p, u, q)]

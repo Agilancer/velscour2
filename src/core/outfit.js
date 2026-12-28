@@ -17,9 +17,12 @@ const NEXT = (n) => { const s = n.slice(-1), k = n.slice(0, -1); return { arm: '
 function fit(wearer, suit) {
   const c = (wearer.fits ||= new WeakMap()); if (c.has(suit)) return c.get(suit);
   const world = (m) => { const P = []; m.bones.forEach((b, i) => { P[i] = new THREE.Vector3(...b.pos); if (b.parent >= 0) P[i].add(P[b.parent]); }); return P; }, A = world(wearer), B = world(suit), ib = Object.fromEntries(suit.bones.map((b, i) => [b.name, i])), ia = Object.fromEntries(wearer.bones.map((b, i) => [b.name, i])), s = (suit.extras.neck || 1) / (wearer.extras.neck || 1), q = new THREE.Quaternion(), out = [], sc = new THREE.Vector3(s, s, s);
-  suit.bones.forEach((b, i) => { let n = b.name, x = NEXT(n); if (/^tip/.test(n)) { x = n; n = 'fing' + n.slice(-1); } else if (/^sk\dc$/.test(n)) { x = n; n = n.slice(0, -1) + 'b'; } q.identity(); if (x) q.setFromUnitVectors(A[ia[x]].clone().sub(A[ia[n]]).normalize(), B[ib[x]].clone().sub(B[ib[n]]).normalize()); out.push(new THREE.Matrix4().compose(B[i], q, sc).invert()); });
+  suit.bones.forEach((b, i) => { if (ia[b.name] === undefined) i = ib.chest; let n = suit.bones[i].name, x = NEXT(n); if (/^tip/.test(n)) { x = n; n = 'fing' + n.slice(-1); } else if (/^sk\dc$/.test(n)) { x = n; n = n.slice(0, -1) + 'b'; } q.identity(); if (x) q.setFromUnitVectors(A[ia[x]].clone().sub(A[ia[n]]).normalize(), B[ib[x]].clone().sub(B[ib[n]]).normalize()); out.push(new THREE.Matrix4().compose(B[i], q, sc).invert()); });
   c.set(suit, out); return out;
 }
+
+/** The hero's bones in the order of the suit's own list. A suit may have joints that nobody else has (the scarf of the Ninja): on somebody without them what hangs there hangs on the chest. */
+const bonesOf = (o, suit) => suit.bones.map((b) => o.byName[b.name] || o.byName.chest);
 
 export class Outfit {
   /** o: glb.instance() of the hero; own: its model; matOf(model) makes a material for a model. */
@@ -31,7 +34,7 @@ export class Outfit {
     for (const [m, k] of this.meshes) if (!use.has(m)) { if (m === this.own) k.visible = false; else { k.removeFromParent(); k.skeleton.dispose(); this.meshes.delete(m); } }
     for (const [m, slots] of use) {
       let k = this.meshes.get(m); const g = subset(m, slots, this.low); if (k) { k.geometry = g; k.visible = true; continue; }
-      if (!this.mats.has(m)) this.mats.set(m, this.matOf(m)); const h = this.o.mesh; k = new THREE.SkinnedMesh(g, this.mats.get(m)); k.bind(new THREE.Skeleton(this.o.bones, fit(this.own, m)), new THREE.Matrix4()); k.frustumCulled = false; k.castShadow = h.castShadow; k.receiveShadow = h.receiveShadow; k.renderOrder = h.renderOrder; k.customDepthMaterial = h.customDepthMaterial; k.layers.mask = h.layers.mask; this.o.root.add(k); this.meshes.set(m, k);
+      if (!this.mats.has(m)) this.mats.set(m, this.matOf(m)); const h = this.o.mesh; k = new THREE.SkinnedMesh(g, this.mats.get(m)); k.bind(new THREE.Skeleton(bonesOf(this.o, m), fit(this.own, m)), new THREE.Matrix4()); k.frustumCulled = false; k.castShadow = h.castShadow; k.receiveShadow = h.receiveShadow; k.renderOrder = h.renderOrder; k.customDepthMaterial = h.customDepthMaterial; k.layers.mask = h.layers.mask; this.o.root.add(k); this.meshes.set(m, k);
     }
     return this;
   }

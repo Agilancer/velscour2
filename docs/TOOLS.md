@@ -901,7 +901,7 @@ Shared by every headless script: a static server on a free port and a Chromium p
 Is a pistol the right way up when it speaks? The lock belongs on top and the trigger guard below, from just before the shot until the recoil is over. The aim says where a barrel looks and nothing about how the forearm rolls: found by the critics of round 23, both pistols of the Gunner lay on their backs.
   node tools/tests/locktop.mjs [heroes: gunner] [v=1: every shot with its numbers] [before=.05] [after=.12] [least=.6]          no browser, seconds; every blow, cast, throw, skill and sign
 Measured: the pistol's own top (its x, tools/forge) against the way that is up for a barrel that looks where this one looks: 1 on top, 0 on its side, -1 upside down. A barrel that points steeply at the sky or the floor, and one that hangs at rest behind the front of him, is not judged.
-Where it comes from: rig.js turns the fist about the barrel until it lies in line with its forearm, so the lock is on top when the forearm comes DOWN to the barrel (fR lower than hR by ten degrees or more), and below when the elbow is lower than the barrel.
+The cure: moves.lock in own/<class>.js (rig.js, wrist(), then keeps the lock on top), and a forearm that lies nearly in line with the barrel (fR and hR to the same side): the wrist leans the barrel away from a forearm that comes to it from the side. A hand whose pistol has been thrown or put away (gone) is not judged while it is empty.
 ```
 
 ### `tools/tests/look.js`
@@ -1725,7 +1725,7 @@ Keeps from the Ninja's first model what no formula makes better: the strip of fa
 
 ```text
 What the first suit of the Ninja is made of: for every dot of the sheet its colour, how rough, how much metal, and the small relief that no triangle carries. By place on the body, never by place on the sheet.
-Nearly black, and still three stuffs one tells apart: leather (dull, brown-violet in the wear), steel (cold, bright only where something rubs), cloth (drinks the light). Red belongs to the scarf alone; violet is a thread here and there.
+Nearly black in the trunk and lighter in the limbs (all black he was one blot at the size of a phone: nobody saw what arm and leg did), and three stuffs one tells apart: leather (dull, brown-violet in the wear), steel (cold, bright only where something rubs), cloth (drinks the light). Red belongs to the scarf alone; violet is a thread here and there.
 ```
 
 ### `tools/forge/ninja_shapes.py`

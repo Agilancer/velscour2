@@ -42,9 +42,11 @@ def cloth_w(W, B, P, front, sx):
     y = P[:, 1]; x = np.abs(P[:, 0]); a, b, c = (1 - sst(.86, .72, y)) * sst(1.035, .97, y), sst(.86, .72, y), 0; hp = 1 - sst(1.035, .97, y); mid, side = ('sk0', 'sk1' if sx > 0 else 'sk7') if front else ('sk4', 'sk3' if sx > 0 else 'sk5'); k = np.clip(x / .115, 0, 1) * .5
     W[:, B['hips']] += hp
     for ch, v in (('a', a), ('b', b)): W[:, B[mid + ch]] += v * (1 - k); W[:, B[side + ch]] += v * k
+# the two ends of the scarf hang on joints of their own from the nape down (the shared skirt joints begin at the belt: with those only the last hand's breadth of it could fly)
+SCARF = {'scarf0': ('chest', (.030, 1.470, -.158)), 'scarf1': ('scarf0', (.034, 1.290, -.222)), 'scarf2': ('scarf1', (.046, 1.105, -.240)), 'scarf3': ('scarf2', (.060, .920, -.214))}
 def tail_w(W, B, P):
-    y = P[:, 1]; T = N.curve(y, [(.68, 0, 0, 0, .25, .75), (.80, 0, 0, .05, .60, .35), (.95, 0, .05, .50, .45, 0), (1.10, .12, .38, .50, 0, 0), (1.25, .55, .35, .10, 0, 0), (1.38, .92, .08, 0, 0, 0), (1.46, 1, 0, 0, 0, 0), (1.52, 1, 0, 0, 0, 0)])
-    for i, b in enumerate(('chest', 'spine', 'sk4a', 'sk4b', 'sk4c')): W[:, B[b]] += T[:, i]
+    y = P[:, 1]; T = N.curve(y, [(.70, 0, 0, 0, 0, 1), (.86, 0, 0, 0, .06, .94), (.92, 0, 0, 0, .50, .50), (.98, 0, 0, .06, .94, 0), (1.04, 0, 0, .10, .90, 0), (1.105, 0, 0, .50, .50, 0), (1.17, 0, .10, .90, 0, 0), (1.22, 0, .12, .88, 0, 0), (1.29, 0, .50, .50, 0, 0), (1.36, .02, .90, .08, 0, 0), (1.42, .20, .80, 0, 0, 0), (1.47, .75, .25, 0, 0, 0), (1.50, 1, 0, 0, 0, 0)])
+    for i, b in enumerate(('chest', *SCARF)): W[:, B[b]] += T[:, i]
 def weights(n, P, B):
     W = np.zeros((len(P), len(B))); n0 = re.sub(r'\d$', '', n)
     if n0 in ('blade', 'crest', 'knot', 'face', 'eyes'): stiff(W, B, P, head=1)
@@ -207,11 +209,11 @@ def main(args):
     fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); vn = np.zeros_like(V); [np.add.at(vn, F[:, c], fn) for c in range(3)]; vn /= np.linalg.norm(vn, axis=1, keepdims=True) + 1e-12; Nn /= np.linalg.norm(Nn, axis=1, keepdims=True) + 1e-9; bad = (Nn * vn).sum(1) < .4; Nn = np.where(bad[:, None], vn, Nn * .5 + vn * .5); Nn /= np.linalg.norm(Nn, axis=1, keepdims=True) + 1e-12
     # points that lie in two places on the sheet become two
     key = np.column_stack([F.ravel(), np.round(UV.reshape(-1, 2) * 65535).astype(int)]); q, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); src = q[:, 0]; F = inv.reshape(-1, 3); h0 = (own < len(names)).sum(); V, Nn, own = V[src], Nn[src], own[src]; UV = q[:, 1:] / 65535.
-    old = np.load(OLD); bn = [str(b) for b in old['bones']]; B = {b: i for i, b in enumerate(bn)}; W = np.zeros((len(V), len(bn)))
+    old = np.load(OLD); bn = [str(b) for b in old['bones']] + list(SCARF); B = {b: i for i, b in enumerate(bn)}; W = np.zeros((len(V), len(bn)))
     for i, n in enumerate(names): m = own == i; W[m] = weights(n, V[m], B)
     mark = np.zeros(len(V), int); nv = len(V)
     # the hands: shape, weights and creases as they were, the paint anew
-    hn = len(names); hm = np.flatnonzero(own == hn); hs = src[hm] - h0; Nn[hm] = old['hand_N'][hs]; W[hm] = old['hand_W'][hs]; mark[hm] = old['hand_M'][hs]; X = np.zeros((len(V), 6)); X[hm] = np.column_stack([old['hand_UV'][hs], old['hand_T'][hs]])
+    hn = len(names); hm = np.flatnonzero(own == hn); hs = src[hm] - h0; Nn[hm] = old['hand_N'][hs]; W[np.ix_(hm, np.arange(old['hand_W'].shape[1]))] = old['hand_W'][hs]; mark[hm] = old['hand_M'][hs]; X = np.zeros((len(V), 6)); X[hm] = np.column_stack([old['hand_UV'][hs], old['hand_T'][hs]])
     T = tangents(V, Nn, UV, F); say(len(V), 'points', len(F), 'triangles')
     A, who = raster(UV[F], F, np.concatenate([V, Nn, T, X], 1)[F], S); hit = who >= 0; pc = np.where(hit, own[F[:, 0]][who], -1); say(f'sheet {hit.mean():.0%} full'); scene(); say('scene')
     R = np.zeros((S, S, 12), np.float32); jobs, put = [], []
@@ -225,7 +227,7 @@ def main(args):
     near = nd.distance_transform_edt(~hit, return_distances=False, return_indices=True); fill = lambda a: a[tuple(near)]; im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); col, orm, nrm, glow = fill(R[..., :3]), fill(R[..., [5, 3, 4]]), fill(M) * .5 + .5, fill(R[..., 9:12])
     im(col).save(f'{OUT}/_base.png'); im(nrm).save(f'{OUT}/_normal.png'); im(orm).save(f'{OUT}/_orm.png'); half = lambda a, z: im(a).resize((z, z), Image.LANCZOS); tex = dict(base=(im(col), 84), orm=(half(orm, S // 2), 74), normal=(im(nrm).resize((int(k.get('relief', 1536)),) * 2, Image.LANCZOS), 80))
     if glow.max() > .02: tex['emissive'] = (half(glow, S // 2), 80)
-    ao = np.clip(shut(V.astype(np.float32), Nn.astype(np.float32)) * .9 + .15, .15, 1); off = old['off']; Wo = W.copy()                                       # the true joints do not stand quite alike left and right: a stiff plate is moved over as softly as the skin beneath it
+    ao = np.clip(shut(V.astype(np.float32), Nn.astype(np.float32)) * .9 + .15, .15, 1); tip = np.isin(own, [i for i, n in enumerate(names) if n[:5] == 'blade']) * sst(1.2, 1.55, np.arctan2(np.abs(V[:, 0]), V[:, 2] + .022)); ao = np.maximum(ao, .95 * tip); off = np.concatenate([old['off'], np.tile(old['off'][B['chest']], (len(SCARF), 1))]); Wo = W.copy()                                       # the true joints do not stand quite alike left and right: a stiff plate is moved over as softly as the skin beneath it
     for i, n in enumerate(names):
         if n.startswith('shoulder'): m = own == i; w = np.zeros((m.sum(), len(bn))); arm_w(w, B, V[m], up=.05 + .62 * sst(.060, -.090, N.Limb(left(V[m]), N.SHO, N.ELB, N.OUT).s)); Wo[m] = w / w.sum(1, keepdims=True)
     V = V + Wo @ off
@@ -236,7 +238,9 @@ SLOT = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots']
 def save(out, V, Nn, T, UV, F, W, mark, ao, tex, bn):
     """Into the frame of the old file: same bones, same names, same places to hang things on."""
     sys.path.insert(0, os.path.join(J.ROOT, 'tools', 'meshy')); import types, tools.forge; tools.forge.forge = sys.modules.setdefault('tools.forge.forge', types.ModuleType('forge')); import intake as I          # only its scissors are wanted, not the sculptor (who needs numba)
-    j, _ = glb.split(glb.read(os.path.join(OUT, '_old.glb'))); old = np.load(OLD); at = {b: old['joints'][i] for i, b in enumerate(bn)}; s = 1.465 / 1.5; M = [V, Nn, UV, W, np.column_stack([T, ao, mark])]; n0 = len(F); X, cuts = I.slots(M, F, bn, at, s, None); say({k: v[1] // 3 for k, v in cuts.items()}); V, Nn, UV, W, E = M; Nn = Nn / (np.linalg.norm(Nn, axis=1, keepdims=True) + 1e-9); T = np.column_stack([E[:, :3] / (np.linalg.norm(E[:, :3], axis=1, keepdims=True) + 1e-9), np.sign(E[:, 3]) + (E[:, 3] == 0)]); ao, mark = E[:, 4], (E[:, 5] > .99)
+    j, _ = glb.split(glb.read(os.path.join(OUT, '_old.glb'))); old = np.load(OLD); at = {b: old['joints'][i] if i < len(old['joints']) else np.array(SCARF[b][1]) for i, b in enumerate(bn)}; s = 1.465 / 1.5
+    for b, (up, p) in SCARF.items(): o = next(n for n in j['nodes'] if n.get('name') == up); o.setdefault('children', []).append(len(j['nodes'])); j['skins'][0]['joints'].append(len(j['nodes'])); j['nodes'].append(dict(name=b, translation=[float(x) for x in np.array(p) - at[up]]))
+    M = [V, Nn, UV, W, np.column_stack([T, ao, mark])]; n0 = len(F); X, cuts = I.slots(M, F, bn, at, s, None); say({k: v[1] // 3 for k, v in cuts.items()}); V, Nn, UV, W, E = M; Nn = Nn / (np.linalg.norm(Nn, axis=1, keepdims=True) + 1e-9); T = np.column_stack([E[:, :3] / (np.linalg.norm(E[:, :3], axis=1, keepdims=True) + 1e-9), np.sign(E[:, 3]) + (E[:, 3] == 0)]); ao, mark = E[:, 4], (E[:, 5] > .99)
     ex = dict(height=1.78, regions=['torso', 'head', 'armL', 'armR', 'legL', 'legR', 'gear', 'extra'], tris=len(X), cloth=.03, neck=1.465, cls='ninja', cuts=cuts, whole=[0, 3 * n0]); L = [X]; o = 3 * len(X); low = {}
     for c, (a, n) in [('whole', ex['whole']), *cuts.items()]: f = X[a // 3:(a + n) // 3]; q = fewer(V, f, len(f) * .38, UV); low[c] = [o, 3 * len(q)]; o += 3 * len(q); L.append(q)
     X = np.concatenate(L); ex['wholeLow'] = low.pop('whole'); ex['cutsLow'] = low; ex['relief'] = 1; ex['tris'] = len(X); say('near', n0, 'far', ex['wholeLow'][1] // 3)

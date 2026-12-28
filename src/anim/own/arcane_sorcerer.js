@@ -14,6 +14,8 @@ const af = aloft(AF, { hips: [0, 1.310, -.019], L: { h: [.152, 1.182, -.019], f:
 const U = (mo, at, ev, { keys, ...o } = {}) => { const c = act('arcanesorcerer/' + mo, at, ev, { out: .30, fade: .08, ...o }); return keys ? late(c, keys) : c; };
 // how he stands: the arm with the wand by the floor, the arm with the orb by his breast, which looks 31 degrees to his right (borne.js); legs, hips and breast come out of recordings
 const az = borne({ yaw: -31, aR: [.25, -.97, -.05], fR: [.61, -.42, .67], hR: [.73, .17, .66], aL: [.14, -.87, .47], fL: [.53, .47, .69], hL: [0, .98, .20] });
+// The recorded legs stay on their spot; his go somewhere: a boot, or both, and the hips over it set out at a, are there at b, still there at c, home at d; in leg lengths, as in the stance
+const ST = { root: [.01, .01, -.02], kL: [-.03, 0, .12], kR: [-.01, 0, -.05] }, paces = (a, b, c, d, to) => { const at = (P) => Object.fromEntries(['kL', 'kR', 'root'].map((k) => [k, P[k] || ST[k]])); return [[a, at(ST)], [b, at(to)], [c, at(to)], [d, at(ST)]]; };
 export default {
   // light on one leg, the shoulder of the hand that leads comes forward
   poise: poise(8.4, { root: [-.225, 0, .01], hips: [2, -4, -16], spine: [-3, 2, 12], chest: [-6, 11, 17], neck: [-3, -3, 0], head: [-4, -6, -11], kL: [.06, 0, .06] }, { root: [-.15, .006, .02], hips: [1, -2, -11], spine: [-3, 2, 8], chest: [1, 8, 12], head: [-6, 8, -6] }),
@@ -22,28 +24,42 @@ export default {
   gait: { step: 1.0, carry: { L: [5, 8], R: [13, 24], turn: [22, 7], late: .09 }, walk: 2.2, lean: -2, runLean: 10, bob: 1.1, twist: .6, weave: .02, armSwing: .08 },
   moves: { gaze: { by: .7, most: 40, up: 30, low: 18, nape: 26, flinch: 6 }, idle: ['magic/idle2'], walk: { f: 'plain/walkingb', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.8, 0, 0], spine: [.8, .4, 0], chest: [.8, .5, .2], neck: [.8, .5, .2], head: [.6, .5, .2], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.9, .9, .9], right: [.9, .9, .9] }, add: { chest: [-3, 0, 0], head: [-10, 0, 0] }, rest: .9 },
   clips: {
-    // the upbeat: he turns his shoulder to them with the orb behind his ear, and hip, shoulder and wrist go off one after the other; upright, his face free above it, and the wand stays at his hip and says where
-    swing1: az(.60, ['magic/2h-attack2', [[0, .96], [.08, 1.08], [.19, 1.28], [.32, 1.44], [.60, 2.20]]], cast(.19), [
-      [.08, { aR: [.34, -.76, .55], fR: [.10, -.10, .99], hR: [.10, .10, .99], aL: [.62, -.52, -.10], fL: [.20, .86, .47] }],
-      [.19, { aR: [.46, -.86, .20], fR: [.40, -.30, .87], hR: [.40, .10, .91], aL: [.16, -.30, .94], fL: [.02, .10, .99] }],
-      [.34, { aR: [.44, -.88, .18], fR: [.40, -.32, .86], hR: [.42, .10, .90], aL: [.18, -.38, .91], fL: [.04, .06, 1] }]], { full: true, back: .3, out: .26 }),
-    // the downbeat: a fencer's thrust, wand and arm one line, and the orb the other end of it
-    swing2: act('strike/attack-dagger-stab', [[0, .02], [.12, .13], [.23, .29], [.36, .37], [.42, 1.02, 'strike/attack-dagger-stab', .39, .16], [.66, 1.32]], cast(.23), { out: .26, full: true, steps: [[.08, .22, 'L', .12], [.42, .58, 'L', .06, 0, 'home']], keys: [[.10, { root: [0, 0, -.06], chest: [0, -14, 0] }], [.23, { root: [0, -.05, .16], chest: [2, 18, 0] }], [.38, { root: [0, -.04, .14], chest: [2, 16, 0] }], [.52, { root: [0, 0, 0], chest: [0, 0, 0] }]], aim: [[.23, { aR: [.20, .02, .98], fR: [-.05, .06, 1], hR: [-.03, .05, 1] }], [.38, { aR: [.20, .0, .98], fR: [-.05, .06, 1], hR: [-.03, .10, .99] }], [.52, { aR: null, fR: null, hR: null }]] }),
-    // the last chord: both arms are crossed before his breast, and flung as wide as they go
-    swing3: act('magic/2h-area-attack2', [[0, 1.22], [.15, 1.56], [.30, 1.80], [.46, 2.02], [.80, 2.66]], cast(.30, .14), { out: .28, full: true }),
+    // the upbeat: he turns his shoulder to them with the orb behind his ear, and front boot, hip, shoulder and wrist go off one after the other; the flat of the hand is behind the orb, his face free above it, and the wand stays at his hip and says where
+    swing1: az(.60, ['magic/2h-attack2', [[0, .96], [.08, 1.08], [.19, 1.28], [.32, 1.44], [.60, 2.20]]], cast(.19), [...paces(.03, .17, .30, .46, { kL: [-.02, 0, .46], root: [.02, -.06, .22] }),
+      [.08, { aR: [.34, -.80, .49], fR: [.10, -.10, .99], hR: [.10, .10, .99], aL: [.62, -.52, -.10], fL: [.20, .86, .47], hL: [-.10, .90, .42] }],
+      [.19, { aR: [.46, -.86, .20], fR: [.30, -.20, .93], hR: [.10, .06, .99], aL: [.20, -.42, .89], fL: [.04, -.02, 1], hL: [0, .42, .91] }],
+      [.34, { aR: [.44, -.88, .18], fR: [.30, -.22, .93], hR: [.12, .06, .99], aL: [.22, -.48, .85], fL: [.06, -.04, 1], hL: [0, .50, .87] }]], { full: true, back: .3, out: .26, steps: [[.03, .17, 'L', .10], [.30, .46, 'L', .09, 0, 'home']] }),
+    // the downbeat: a fencer's thrust: wand, arm and the right boot under them go out in one line, and the orb stays low on the other side, the other end of it
+    swing2: az(.66, ['rokoko/attack-single', [[0, .16], [.10, .32], [.23, .485], [.36, .51], [.40, 1.10, 'rokoko/attack-single', .515, .13], [.66, 1.60]]], cast(.23), [...paces(.04, .20, .37, .54, { kR: [.01, 0, 1.0], root: [0, -.10, .36] }),
+      [.11, { aR: [.44, -.84, -.30], fR: [.30, .10, .95], hR: [.10, .10, .99], aL: [.40, -.88, .26], fL: [.40, .20, .90] }],
+      [.23, { aR: [.20, -.04, .98], fR: [.02, .02, 1], hR: [-.03, .03, 1], aL: [.52, -.84, -.16], fL: [.60, -.06, .80] }],
+      [.38, { aR: [.20, -.06, .98], fR: [.02, .03, 1], hR: [-.02, .05, 1], aL: [.52, -.84, -.18], fL: [.60, -.04, .80] }],
+      [.52, { aR: [.28, -.84, .46], fR: [.30, -.30, .90], hR: [.36, .12, .92], aL: [.34, -.88, .30], fL: [.50, .20, .84] }]], { full: true, out: .26, steps: [[.05, .21, 'R', .11], [.37, .54, 'R', .09, 0, 'home']] }),
+    // the last chord: both arms are crossed before his breast, and he turns and opens them: the wand to them, straight from the shoulder, the orb as far out on the other side as the arm goes, palm up all the way
+    swing3: az(.80, ['magic/1h-attack2', [[0, .16], [.14, .28], [.30, .60], [.46, .84], [.80, 1.62]]], cast(.30, .14), [
+      [.15, { aR: [.20, -.72, .66], fR: [-.52, .50, .69], hR: [-.46, .82, .34], aL: [.16, -.84, .52], fL: [-.44, .44, .78] }],
+      [.23, { aR: [.44, -.40, .80], fR: [.10, .40, .91], hR: [.04, .60, .80], aL: [.56, -.60, .57], fL: [.30, .44, .85] }],
+      [.30, { aR: [.34, -.10, .94], fR: [.14, .02, .99], hR: [-.02, .02, 1], aL: [.88, -.36, .30], fL: [.82, .26, .51] }],
+      [.44, { aR: [.36, -.12, .92], fR: [.18, .04, .98], hR: [0, .06, 1], aL: [.90, -.28, .20], fL: [.88, .32, .35] }],
+      [.60, { aR: [.32, -.74, .59], fR: [.34, -.20, .92], hR: [.40, .20, .90], aL: [.60, -.72, .35], fL: [.62, .36, .70] }]], { full: true, out: .28, open: true, still: true }),
     // the high note: he goes up along it, the hip thrown out one way and the wand held on them from over his head, the orb kept down behind him where nobody shall look; and he lets himself down off it through the knees
     swing4: U('attack-high-note', [[0, 0], [.10, .17], [.22, .47], [.38, .63], [.56, .82], [.80, .93]], [[.12, 'whoosh'], [.22, 'cast']], { out: .46, steps: [[.05, .19, 'L', .10], [.46, .62, 'L', .07, 0, 'home'], [.62, .75, 'R', .05, 0, 'home']], keys: () => [
       [.10, { aL: [.80, -.58, .10], fL: [.66, -.30, .69], hL: [0, .5, .8] }], rec(.20, 'head'),
       [.22, { neck: [-4, 0, 0], head: [-14, -22, -4], aL: [.80, -.52, -.30], fL: [.80, -.20, -.56] }, 'l'], [.40, { neck: [-4, 0, 0], head: [-16, -24, -4], aL: [.76, -.62, -.20], fL: [.84, -.36, -.40] }], rec(.44, 'R'),
       [.64, { neck: O3, head: [-6, -6, 0], aR: [.60, -.60, .53], fR: [.24, .10, .96], hR: [.30, .40, .87], aL: [.88, -.44, .0], fL: [.78, .10, .40] }]] }),
-    // tutti: the orb goes up like a hand that has found the last row of the gallery; one beat of silence, everything pulled in to the breast; and then the whole orchestra, both arms flung as wide as he goes, and he rises with it and lets it hang
-    swing5: U('attack-tutti', [[0, .43], [.13, .75], [.25, 1.60], [.34, 1.90], [.42, 2.26], [.58, 2.40], [.98, 2.90]], [[.34, 'whoosh'], [.42, 'cast']], { out: .34, steps: [[.03, .16, 'R', .10], [.33, .43, 'L', .09], [.64, .80, 'R', .08, 0, 'home'], [.79, .95, 'L', .07, 0, 'home']], keys: () => [
-      [.13, { hips: [-2, 4, 6], spine: [-4, 0, -2], chest: [-8, 6, -4], neck: O3, head: [-8, 0, 0], root: [.04, .0, -.02], kL: O3, kR: [.18, 0, -.06], aL: [.66, .72, .06], fL: [.40, .90, .10], hL: [0, .5, .8], aR: [.76, -.60, .24], fR: [.60, -.30, .74], hR: [.50, .10, .86] }],
-      [.25, { chest: [-10, 8, -6], root: [.05, .03, -.03], aL: [.60, .79, .04], fL: [.34, .94, .06] }],
-      [.34, { hips: [6, 0, 0], spine: [8, 0, 0], chest: [8, 0, 0], head: [-14, 0, 0], root: [0, -.30, .02], kL: [.10, 0, .24], aL: [.66, -.52, .54], fL: [-.10, .24, .96], aR: [.40, -.50, .77], fR: [-.64, .40, .65], hR: [-.30, .86, .41] }, 'l'],
-      [.42, { hips: [-4, 0, 0], spine: [-8, 0, 0], chest: [-14, 0, 0], neck: [-4, 0, 0], head: [-14, 0, 0], root: [.03, -.04, .10], aL: [.94, .26, .20], fL: [.90, .42, .10], aR: [.94, .22, .24], fR: [.92, .34, .20], hR: [.88, .44, .16] }, 'l'],
-      [.60, { chest: [-17, 0, 0], head: [-16, 4, 2], root: [.03, -.02, .08], aL: [.94, .34, 0], fL: [.88, .48, -.04], aR: [.94, .30, .04], fR: [.92, .40, 0], hR: [.88, .48, 0] }, 'o'],
-      [.82, { hips: O3, spine: O3, chest: [-2, 0, 0], neck: O3, head: [-2, 0, 0], root: [0, -.05, .02], kL: [0, 0, .02], kR: O3, aL: [.93, -.20, .10], fL: [.82, .28, .48], aR: [.70, -.66, .26], fR: [.64, -.40, .66], hR: [.70, -.16, .70] }]] }),
+    // tutti: the orb goes up like a hand that has found the last row of the gallery; one breath with both arms as wide as he goes, up on his toes; and then the whole orchestra, down and forward on to the front boot, wand and orb side by side, at them; and he lets it hang between his hands, open once more
+    swing5: act('arcanesorcerer/attack-tutti', [[0, .43], [.13, .75], [.25, 1.60], [.34, 1.90], [.42, 2.26], [.58, 2.40], [.98, 2.90]], [[.34, 'whoosh'], [.42, 'cast']], { out: .34, fade: .08, steps: [[.03, .16, 'R', .10], [.33, .43, 'L', .09], [.62, .78, 'R', .08, 0, 'home'], [.76, .92, 'L', .07, 0, 'home']], keys: [
+      [.13, { hips: [-2, 4, 6], spine: [-4, 0, -2], chest: [-6, 6, -4], neck: O3, head: [-6, 0, 0], root: [.04, .0, -.02], kL: O3, kR: [.18, 0, -.06], hL: [0, .5, .8] }],
+      [.25, { chest: [-6, 8, -6], root: [.05, .03, -.03] }],
+      [.33, { hips: [-2, 0, 0], spine: [-4, 0, 0], chest: [-8, 0, 0], head: [-4, 0, 0], root: [.03, .02, 0], kL: [.06, 0, .10] }, 'l'],
+      [.43, { hips: [6, 0, 0], spine: [6, 0, 0], chest: [6, 0, 0], neck: O3, head: [-12, 0, 0], root: [.02, -.16, .20], kL: [.04, 0, .52] }, 'l'],
+      [.52, { hips: [5, 0, 0], spine: [5, 0, 0], chest: [4, 0, 0], head: [-10, 0, 0], root: [.02, -.15, .20] }],
+      [.68, { hips: O3, spine: O3, chest: [-6, 0, 0], neck: O3, head: [-4, 0, 0], root: [0, -.04, .06], kL: [0, 0, .40], kR: [.06, 0, -.05] }],
+      [.86, { chest: O3, head: O3, root: O3, kL: O3, kR: O3 }]], aim: [
+      [.13, { aL: [.66, .72, .06], fL: [.40, .90, .10], aR: [.76, -.60, .24], fR: [.60, -.30, .74], hR: [.50, .10, .86] }], [.25, { aL: [.66, .66, .14], fL: [.50, .84, .20], aR: [.84, -.30, .30], fR: [.76, .10, .64], hR: [.60, .40, .69] }],
+      [.33, { aL: [.90, .20, .38], fL: [.84, .44, .32], aR: [.90, .14, .40], fR: [.80, .42, .42], hR: [.60, .60, .53] }], [.41, { aL: [.42, -.52, .74], fL: [.20, -.10, .97], aR: [.30, -.18, .94], fR: [.06, .0, 1], hR: [-.03, .02, 1] }],
+      [.52, { aL: [.44, -.54, .72], fL: [.22, -.08, .97], aR: [.32, -.22, .92], fR: [.08, .02, 1], hR: [-.02, .04, 1] }], [.68, { aL: [.86, -.30, .40], fL: [.78, .34, .52], aR: [.84, -.36, .40], fR: [.74, .10, .66], hR: [.60, .24, .76] }],
+      [.86, { aL: [.40, -.84, .36], fL: [.54, .42, .73], aR: [.36, -.92, .12], fR: [.52, -.40, .76], hR: [.62, .10, .78] }]] }),
     // struck in the breast, he is a man on a wire: the blow goes back through him, and he hangs over nothing with wand and orb for the two ends of the pole, one down, one up, the other down, until he has himself again
     hurt4: U('impact-wire', [[0, 1.30], [.07, 1.42], [.16, 1.60], [.28, 1.80], [.42, 2.00], [.60, 2.25]], [], { out: .34, keys: () => [
       [.06, { hips: [-8, 0, 0], spine: [-10, 0, 0], chest: [-14, 6, 0], neck: [-2, 0, 0], head: [2, 0, 0], root: [0, -.06, -.16], aR: [.80, -.20, .56], fR: [.76, .30, .58], hR: [.70, .60, .40], aL: [.84, -.10, .53], fL: [.76, .40, .50], hL: [0, .5, .8] }, 'o'],
@@ -72,11 +88,12 @@ export default {
       [1.14, { hips: [-18, 2, -46], spine: [0, 2, -10], chest: [-4, 16, -14], neck: O3, head: [-6, 0, 16], root: [.34, -.93, -.05], kL: [-.34, .04, -.10], kR: [.10, .02, .40], aL: [.84, .30, .16], fL: [.80, .40, .10] }],
       [1.28, { hips: [-34, -4, -66], spine: [-4, 6, -4], chest: [-10, 20, -4], neck: O3, head: [2, -16, 0], root: [.36, -.93, -.02], kL: [-.74, .02, -.06], kR: [.18, .04, .54], aL: [.80, .58, .10], fL: [.70, .70, .06], aR: [.94, -.10, .10], fR: [.96, .10, .10], hR: [.80, .50, .20] }, 'i'],
       [1.44, { head: [14, -18, 0], chest: [-12, 22, -4] }, 'o'], [1.80, { head: [10, -24, 0], root: [.37, -.94, -.02] }]], { fade: .12, hold: true, full: true }),
-    // to his own health: the orb brought up to his lips like a glass, the little finger out, the wand forgotten at his side
+    // to his own health: the orb goes down to the hip, where it is out of the way, and the other hand comes up to his lips with the wrist bent and the little finger out, the wand pointing away over his shoulder like a spoon one has finished with
     drink: az(.80, 'aria', [[.32, 'cast']], [
-      [.16, { aR: [.40, -.90, .16], fR: [.36, -.50, .79], hR: [.50, -.10, .86], aL: [.20, -.70, .69], fL: [-.20, .56, .80] }],
-      [.32, { aR: [.42, -.90, .10], fR: [.40, -.52, .76], hR: [.54, -.10, .84], aL: [.24, -.46, .85], fL: [-.50, .84, .22], eye: [-9, 0, 0] }],
-      [.52, { aR: [.42, -.90, .10], aL: [.24, -.40, .88], fL: [-.52, .84, .14], eye: [-13, 0, 0] }]]),
+      [.16, { aR: [.52, -.76, .39], fR: [-.10, .60, .79], hR: [.70, .62, .36], aL: [.36, -.92, .14], fL: [.40, -.56, .73], eye: [4, 0, 0] }],
+      [.32, { aR: [.54, -.44, .72], fR: [-.52, .74, .42], hR: [.92, .38, -.10], aL: [.38, -.92, .06], fL: [.40, -.66, .64], eye: [-9, -4, 0] }],
+      [.52, { aR: [.54, -.38, .75], fR: [-.54, .74, .40], hR: [.93, .36, -.12], aL: [.38, -.92, .06], fL: [.40, -.66, .64], eye: [-14, -4, 0] }],
+      [.66, { aR: [.44, -.84, .32], fR: [.40, -.10, .91], hR: [.74, .24, .63], aL: [.22, -.90, .37], fL: [.48, .10, .87], eye: [0, 0, 0] }]]),
     // the held note: gathered at the breast, opened as wide as he goes; and cut off
     roar: az(1.05, 'tutti', [[.18, 'roar'], [.32, 'cast']], [
       [.17, { aR: [.30, -.80, .52], fR: [-.60, .40, .69], hR: [-.60, .70, .40], aL: [.20, -.84, .50], fL: [-.50, .46, .73] }],
@@ -128,10 +145,10 @@ export default {
       [.585, { hips: [2, 0, 0], spine: [2, 0, 0], chest: [2, 0, 0], head: [-6, 4, 0], root: [0, -.38, .08], kL: [.08, 0, .24], kR: [.08, 0, -.14], aL: [.94, -.20, .28], fL: [.86, .06, .50], aR: [.94, -.24, .10], fR: [.90, -.10, .42], hR: [.88, -.10, .46] }, 'l'],
       [.69, { root: [0, -.43, .08], chest: [6, 0, 0], head: [-10, 4, 0], aL: [.90, -.38, .20], aR: [.90, -.42, .06] }, 'o'],
       [.84, { hips: O3, spine: O3, chest: [-2, 0, 0], head: O3, root: [0, -.10, .03], kL: [.02, 0, .12], kR: [.02, 0, -.06], aL: [.93, -.32, .16], fL: [.80, .24, .55], aR: [.66, -.72, .20], fR: [.60, -.50, .62], hR: [.70, -.36, .62] }]], { full: true }),
-    // the fencer's flight: the wand's arm is the first thing there and the legs run after it, the orb held back out of the wind
-    dash: az(.42, ['magic/run-forward', [[0, .04], [.42, .68]]], [[.02, 'whoosh']], [
-      [.08, { aR: [.28, -.20, .94], fR: [.06, .04, 1], hR: [0, .06, 1], aL: [.50, -.84, -.10], fL: [.60, .20, .77] }],
-      [.32, { aR: [.28, -.16, .95], fR: [.06, .06, 1], hR: [0, .08, 1], aL: [.50, -.84, -.10], fL: [.60, .20, .77] }]], { fade: .05, full: true }),
+    // the fencer's flight: the wand's arm is the first thing there and all of him runs after it, breast ahead of the hips, one stride as long as he is tall, the orb drawn in to the ribs out of the wind
+    dash: az(.42, ['magic/sprint-forward', [[0, .02], [.42, .56]]], [[.02, 'whoosh']], [
+      [.08, { aR: [.30, -.26, .92], fR: [.08, .02, 1], hR: [0, .04, 1], aL: [.26, -.92, -.28], fL: [.10, .10, .99] }],
+      [.32, { aR: [.30, -.22, .93], fR: [.08, .04, 1], hR: [0, .06, 1], aL: [.26, -.92, -.30], fL: [.10, .10, .99] }]], { fade: .05, full: true, back: .5 }),
     // round on the ball of one foot, the other drawn up to the knee; arms wide, orb and wand at the two ends of one line; and closed, and wide again
     whirl: { ...as(.84, [], () => [
       [.01, { hips: [0, 0, 0], spine: [-2, 0, 2], chest: [-6, 0, 6], neck: O3, head: [0, -16, -6], root: [0, .05, 0], kL: [-.04, 0, 0], kR: [.08, .48, .16], aR: [.95, -.20, .20], fR: [.94, -.14, .30], hR: [.92, -.16, .34], aL: [.94, .30, .14], fL: [.86, .44, .24], hL: [0, .5, .8] }],
@@ -139,13 +156,13 @@ export default {
       [.42, { hips: [2, 0, 0], spine: [2, 0, -2], chest: [2, 0, -6], head: [2, -20, 6], root: [0, -.22, 0], kL: [.10, 0, .04], kR: [.10, 0, -.04], aR: [.94, .30, .14], fR: [.88, .44, .16], hR: [.86, .44, .24], aL: [.94, -.30, .14], fL: [.90, -.10, .42] }],
       [.63, { spine: [0, 0, 0], chest: [-2, 0, 0], head: [2, -18, 0], root: [0, -.06, 0], kL: [0, 0, 0], kR: [.08, .16, .04], aR: [.88, .06, .46], fR: [.70, .10, .70], hR: [.80, .10, .59], aL: [.88, .06, .46], fL: [.66, .20, .72] }],
       [.84, { hips: [0, 0, 0], spine: [-2, 0, 2], chest: [-6, 0, 6], head: [0, -16, -6], root: [0, .05, 0], kL: [-.04, 0, 0], kR: [.08, .48, .16], aR: [.95, -.20, .20], fR: [.94, -.14, .30], hR: [.92, -.16, .34], aL: [.94, .30, .14], fL: [.86, .44, .24] }]], { loop: true, hold: true, slide: true, fade: .16 }), hold: false },
-    // a long held note: the orb keeps it on them at the end of a straight arm, and the wand beats time over it beside his temple
+    // a long held note: the orb keeps it on them at the end of a straight arm, swells and sinks with it, and he with the orb from the back boot to the front one; and the wand beats time over it beside his temple
     channel: az(.90, ['magic/2h-attack3', [[0, 1.55], [.45, 2.05], [.90, 1.55]]], [[.10, 'cast']], [
-      [0, { aR: [.66, -.50, .56], fR: [.10, .92, .38], hR: [-.04, .60, .80], aL: [.18, -.24, .95], fL: [.02, .12, .99] }],
-      [.22, { aR: [.68, -.40, .61], fR: [.12, .80, .59], hR: [-.04, .28, .96], aL: [.18, -.32, .93], fL: [.02, .06, 1] }],
-      [.45, { aR: [.66, -.50, .56], fR: [.10, .92, .38], hR: [-.04, .60, .80], aL: [.18, -.20, .96], fL: [.02, .14, .99] }],
-      [.67, { aR: [.68, -.40, .61], fR: [.12, .80, .59], hR: [-.04, .28, .96], aL: [.18, -.30, .94], fL: [.02, .08, 1] }],
-      [.90, { aR: [.66, -.50, .56], fR: [.10, .92, .38], hR: [-.04, .60, .80], aL: [.18, -.24, .95], fL: [.02, .12, .99] }]], { loop: true, fade: .14, open: true }),
+      [0, { aR: [.66, -.50, .56], fR: [.10, .92, .38], hR: [-.04, .60, .80], aL: [.24, -.56, .79], fL: [.04, -.04, 1], bow: [6, 0, 0], root: [0, -.07, .08] }],
+      [.22, { aR: [.68, -.40, .61], fR: [.12, .80, .59], hR: [-.04, .28, .96], aL: [.24, -.46, .85], fL: [.04, .04, 1], bow: [0, 0, 0], root: [0, -.02, 0] }],
+      [.45, { aR: [.66, -.50, .56], fR: [.10, .92, .38], hR: [-.04, .60, .80], aL: [.24, -.36, .90], fL: [.04, .12, .99], bow: [-2, 0, 0], root: [0, .0, -.04] }],
+      [.67, { aR: [.68, -.40, .61], fR: [.12, .80, .59], hR: [-.04, .28, .96], aL: [.24, -.50, .83], fL: [.04, 0, 1], bow: [3, 0, 0], root: [0, -.04, .03] }],
+      [.90, { aR: [.66, -.50, .56], fR: [.10, .92, .38], hR: [-.04, .60, .80], aL: [.24, -.56, .79], fL: [.04, -.04, 1], bow: [6, 0, 0], root: [0, -.07, .08] }]], { loop: true, fade: .14, open: true }),
   },
   // ---- what he does with his skills: a man who conducts them, or shows an audience how it is done
   skills: {
@@ -171,28 +188,11 @@ export default {
       [.40, { aR: [.59, -.77, .25], fR: [.56, -.79, .25], hR: [.59, -.77, .25], aL: [.52, -.83, .19], fL: [.93, -.03, .38] }],
       [.62, { aR: [.64, -.76, .11], fR: [.62, -.78, .12], hR: [.65, -.75, .12], aL: [.56, -.81, .14], fL: [.95, .05, .31] }],
       [.84, { aR: [.59, -.77, -.24], fR: [.78, -.59, .20], hR: [.92, -.34, .19], aL: [.64, -.71, .27], fL: [.65, .40, .65] }]]),
-    // one, and one, and one: the wand is the arm of a metronome and the whole of him the clockwork under it; the one foot and the other, up between the beats and down upon them, and after four of them a hand's breadth nearer; it has never been late
+    // one, and one, and one: the wand is the arm of a metronome, over to the one side and over to the other of them and never off them, and the whole of him the clockwork under it; the one foot and the other, up between the beats and down upon them; it has never been late
     Pulsar: az(4, 'hold', [[.14, 'whoosh'], [.3, 'hit']], [
-      [.15, { aR: [.60, -.19, .78], fR: [.54, .52, .66], hR: [.66, .74, -.12], aL: [.58, -.73, .35], fL: [.60, .29, .75], hL: [-.03, .80, .60] }],
-      [.30, { aR: [.41, -.33, .85], fR: [-.09, .30, .95], hR: [-.82, .48, .32], fL: [.63, .11, .77] }],
-      [.50, { aR: [.69, .02, .72], fR: [.42, .72, .55], hR: [.10, 1, .01], fL: [.58, .38, .72] }],
-      [.70, { aR: [.88, -.30, .37], fR: [.81, .29, .51], hR: [.80, .52, -.30], fL: [.63, .11, .77] }],
-      [.90, { aR: [.69, -.06, .72], fR: [.49, .67, .56], hR: [.20, .98, .02], fL: [.57, .40, .72] }],
-      [1.10, { aR: [.41, -.33, .85], fR: [-.09, .30, .95], hR: [-.82, .48, .32], fL: [.63, .11, .77] }],
-      [1.30, { aR: [.69, .02, .72], fR: [.42, .72, .55], hR: [.10, 1, .01], fL: [.58, .38, .72] }],
-      [1.50, { aR: [.88, -.30, .37], fR: [.81, .29, .51], hR: [.80, .52, -.30], fL: [.63, .11, .77] }],
-      [1.70, { aR: [.69, -.06, .72], fR: [.49, .67, .56], hR: [.20, .98, .02], fL: [.57, .40, .72] }],
-      [1.90, { aR: [.41, -.33, .85], fR: [-.09, .30, .95], hR: [-.82, .48, .32], fL: [.63, .11, .77] }],
-      [2.10, { aR: [.69, .02, .72], fR: [.42, .72, .55], hR: [.10, 1, .01], fL: [.58, .38, .72] }],
-      [2.30, { aR: [.88, -.30, .37], fR: [.81, .29, .51], hR: [.80, .52, -.30], fL: [.63, .11, .77] }],
-      [2.50, { aR: [.69, -.06, .72], fR: [.49, .67, .56], hR: [.20, .98, .02], fL: [.57, .40, .72] }],
-      [2.70, { aR: [.41, -.33, .85], fR: [-.09, .30, .95], hR: [-.82, .48, .32], fL: [.63, .11, .77] }],
-      [2.90, { aR: [.69, .02, .72], fR: [.42, .72, .55], hR: [.10, 1, .01], fL: [.58, .38, .72] }],
-      [3.10, { aR: [.88, -.30, .37], fR: [.81, .29, .51], hR: [.80, .52, -.30], fL: [.63, .11, .77] }],
-      [3.30, { aR: [.69, -.06, .72], fR: [.49, .67, .56], hR: [.20, .98, .02], fL: [.57, .40, .72] }],
-      [3.50, { aR: [.41, -.33, .85], fR: [-.09, .30, .95], hR: [-.82, .48, .32], fL: [.63, .11, .77] }],
-      [3.70, { aR: [.69, .02, .72], fR: [.42, .72, .55], hR: [.10, 1, .01], fL: [.58, .38, .72] }],
-      [3.80, { aR: [.76, -.60, .26], fR: [.84, -.02, .55], hR: [.85, .39, .36], aL: [.60, -.72, .36], fL: [.61, .35, .71] }]]),
+      ...Array.from({ length: 18 }, (_, i) => { const s = i % 4, o = i % 2, z = s === 0 ? -1 : 1, t = +(.30 + i * .20).toFixed(2); return [t, o ? { aR: [.46, -.36, .81], fR: [.12, .40, .91], hR: [.04 * z, .62, .78], fL: [.58, .36, .73], root: [0, -.02, .02] } : { aR: [.40 + .08 * z, -.46, .80], fR: [.10 + .16 * z, .04, .98], hR: [.26 * z, .02, .97], fL: [.63, .14, .76], root: [.07 * z, -.07, .04] }]; }),
+      [.15, { aR: [.60, -.30, .74], fR: [.30, .60, .74], hR: [.10, .92, .38], aL: [.58, -.73, .35], fL: [.60, .29, .75], hL: [-.03, .80, .60] }],
+      [3.82, { aR: [.50, -.78, .37], fR: [.50, -.10, .86], hR: [.50, .30, .81], aL: [.40, -.80, .45], fL: [.56, .38, .74], root: ST.root }]], { steps: Array.from({ length: 9 }, (_, i) => [+(.14 + i * .4).toFixed(2), +(.30 + i * .4).toFixed(2), 'RL'[i % 2], .15, ...(i > 6 ? [0, 'home'] : [])]) }),
     // somebody puts the key in his back: three turns, and at the fourth the spring lifts him off the floor
     'Cosmic Ascension': U('rise', [[0, 0], [.34, 0], [.44, .50], [.62, .95], [.80, 1.40], [.94, .12], [1.16, 0]], [[.20, 'whoosh'], [.42, 'cast']], { fade: .08, loose: true, keys: () => [
       [.12, { hips: [0, 10, 0], spine: [6, 4, 0], chest: [10, 8, 0], neck: O3, head: [16, 0, 0], root: [0, -.08, 0], kL: O3, kR: O3, aR: [.50, -.84, .20], fR: [.40, -.60, .69], hR: [.50, -.30, .80], aL: [.60, -.76, .24], fL: [.50, -.20, .84], hL: [0, .5, .8] }],
@@ -235,12 +235,12 @@ export default {
       [.58, { aR: [.23, -.81, .54], fR: [.07, -.97, .23], aL: [.61, -.77, -.18], fL: [.82, .58, -.01] }],
       [.68, { hR: [.09, -1, -.03] }],
       [.90, { aR: [.63, -.77, .06], fR: [.70, -.59, .40], hR: [.80, -.41, .44], aL: [.68, -.66, .31], fL: [.64, .40, .65] }]]),
-    // one palm takes the weight of her high up and lets her down as slowly as an arm can; the wand goes up for it on the other side, like the empty pan of a pair of scales
-    Moonfall: az(1.24, 'haul', [[.26, 'whoosh'], [.48, 'cast']], [
-      [.20, { aR: [.75, -.43, .51], fR: [-.41, .04, .91], hR: [-.62, .23, .75], aL: [.90, -.08, .42], fL: [.38, .86, .35], hL: [.03, .89, .46] }],
-      [.48, { aR: [.62, -.74, .25], fR: [.02, -.19, .98], hR: [-.13, .10, .99], aL: [.49, -.39, .78], fL: [.35, .50, .79] }],
-      [.88, { aR: [.97, -.09, .21], fR: [.96, .04, .27], hR: [.95, .11, .31], aL: [.54, -.76, .35], fL: [.61, -.09, .79], hL: [-.12, .65, .75] }],
-      [1.12, { aR: [.70, -.69, -.19], fR: [.83, -.51, .22], hR: [.92, -.35, .18], aL: [.59, -.73, .33], fL: [.61, .30, .74] }]]),
+    // one palm takes the weight of her high up and lets her down as slowly as an arm can, and his knees and his back go down with her, forwards, over his front boot; the wand goes up for it on the other side, like the empty pan of a pair of scales
+    Moonfall: az(1.24, 'stir', [[.26, 'whoosh'], [.48, 'cast']], [
+      [.20, { aR: [.75, -.43, .51], fR: [-.41, .04, .91], hR: [-.62, .23, .75], aL: [.90, -.08, .42], fL: [.38, .86, .35], hL: [.03, .89, .46], root: [.01, .02, -.02], bow: [-3, 0, 0] }],
+      [.48, { aR: [.62, -.74, .25], fR: [.02, -.19, .98], hR: [-.13, .10, .99], aL: [.74, -.40, .54], fL: [.52, .44, .73], root: [.02, -.05, .04], bow: [5, 0, 0], eye: [-2, 0, 0] }],
+      [.88, { aR: [.97, -.09, .21], fR: [.96, .04, .27], hR: [.95, .11, .31], aL: [.54, -.76, .35], fL: [.61, -.09, .79], hL: [-.12, .65, .75], root: [.02, -.15, .10], bow: [12, 0, 0], eye: [-6, 0, 0] }],
+      [1.12, { aR: [.70, -.69, -.19], fR: [.83, -.51, .22], hR: [.92, -.35, .18], aL: [.59, -.73, .33], fL: [.61, .30, .74], root: ST.root, bow: [0, 0, 0], eye: [0, 0, 0] }]]),
     // the plumb line: the arm goes up with it and out straight, the wrist breaks, and the bob on the line draws the wand down after it, the orb held out on the other side for the balance
     'Gravity Bolt': az(.68, 'chop', [[.08, 'whoosh'], [.22, 'cast']], [
       [.12, { aR: [.82, .57, .09], fR: [.57, .81, .11], hR: [.42, .91, .01], aL: [.48, -.87, .07], fL: [.98, .14, -.17], hL: [-.04, .84, .54] }],
@@ -248,16 +248,16 @@ export default {
       [.31, { aR: [.83, -.54, .09], fR: [.66, -.74, .13], hR: [-.13, -.93, -.35] }],
       [.42, { aR: [.80, -.57, .20], fR: [.61, -.76, .23] }],
       [.55, { aR: [.77, -.61, .21], fR: [.80, -.48, .36], hR: [.83, -.52, .22], aL: [.63, -.73, .26], fL: [.67, .30, .68] }]]),
-    // the belt is let out: wound up to the left with both arms round him, he turns on the spot and it flies off him, flat
+    // the belt is let out: wound up to the left with both arms round him, he turns on the spot with one step round, his back straight as a spindle, and it flies off him, flat; and he looks at them all the while
     Repulse: az(.88, 'round', [[.18, 'whoosh'], [.36, 'cast']], [
       [.17, { aR: [-.29, -.81, .51], fR: [-.97, -.22, -.11], hR: [-.98, .01, -.19], aL: [.59, -.81, .05], fL: [.88, .46, -.14], hL: [-.01, .73, .68] }],
       [.22, { aR: [-.02, -.73, .68], fR: [-.81, -.28, .51], hR: [-.85, -.08, .51], aL: [.61, -.79, .08], fL: [.92, .39, -.04] }],
-      [.27, { aR: [.60, -.58, .55], fR: [.18, -.25, .95], hR: [.19, -.05, .98], aL: [.65, -.75, .13], fL: [.93, .34, .10] }],
+      [.27, { aR: [.60, -.58, .55], fR: [.18, -.25, .95], hR: [.19, -.05, .98], aL: [.65, -.75, .13], fL: [.93, .34, .10], root: ST.root }],
       [.32, { aR: [.88, -.39, -.27], fR: [.98, -.19, .05], hR: [1, -.05, .02], aL: [.68, -.70, .22], fL: [.91, .34, .25] }],
-      [.37, { aR: [.91, -.17, -.37], fR: [.96, -.02, -.30], hR: [.94, .06, -.33], aL: [.85, -.44, .29], fL: [.77, .56, .29] }],
+      [.37, { aR: [.91, -.17, -.37], fR: [.96, -.02, -.30], hR: [.94, .06, -.33], aL: [.85, -.44, .29], fL: [.77, .56, .29], root: [.01, .09, 0] }],
       [.43, { aR: [.67, -.26, -.70], fR: [.70, -.16, -.69], hR: [.70, -.15, -.70], aL: [.70, -.72, -.03], fL: [.94, .34, .07] }],
-      [.54, { aR: [.49, -.25, -.84], fR: [.45, -.16, -.88], hR: [.45, -.14, -.88], aL: [.64, -.77, .02], fL: [.97, .23, .11] }],
-      [.72, { aR: [.62, -.68, -.39], fR: [.86, -.51, -.03], hR: [.94, -.31, -.11], aL: [.63, -.70, .35], fL: [.66, .37, .66] }]]),
+      [.54, { aR: [.49, -.25, -.84], fR: [.45, -.16, -.88], hR: [.45, -.14, -.88], aL: [.64, -.77, .02], fL: [.97, .23, .11], root: [.01, .10, 0] }],
+      [.72, { aR: [.62, -.68, -.39], fR: [.86, -.51, -.03], hR: [.94, -.31, -.11], aL: [.63, -.70, .35], fL: [.66, .37, .66], root: ST.root }]], { back: .08 }),
     // a high-diver: the hands joined over his head, and in, arms first
     Wormhole: az(.54, 'stab', [[.08, 'whoosh'], [.22, 'cast']], [
       [.06, { aR: [.98, 0, .20], fR: [.93, .31, .22], hR: [.84, .52, .16], aL: [.68, -.47, .57], fL: [.60, .58, .55] }],
@@ -366,32 +366,32 @@ export default {
       [.79, { aR: [.29, -.45, .84], fR: [.07, -.75, .66] }],
       [.86, { aR: [.46, -.19, .87], fR: [.24, -.46, .86] }],
       [1.04, { aR: [.70, -.69, .20], fR: [.76, -.51, .40], hR: [.85, -.41, .33], aL: [.58, -.71, .40], fL: [.57, .35, .74] }]]),
-    // there is one hanging loose up there: he saws it round with the point of the wand, hooks it, tugs; and looks on, with the orb held up out of harm's way
-    'Falling Star': az(1.02, 'haul', [[.16, 'whoosh'], [.32, 'hit']], [
+    // there is one hanging loose up there: he saws it round with the point of the wand, hooks it, and tugs: a long step back and the whole arm down before him, the point still on them for whom it is; and he looks on, with the orb held up out of harm's way
+    'Falling Star': az(1.02, 'chop', [[.16, 'whoosh'], [.32, 'hit']], [...paces(.18, .34, .66, .88, { kR: [.02, 0, -.56], root: [0, -.10, -.20] }),
       [.09, { aR: [.61, .79, -.02], fR: [.28, .96, -.09], hR: [.30, .94, -.14], aL: [.67, -.62, .40], fL: [.55, .48, .68], hL: [-.07, .89, .45] }],
       [.14, { fR: [.32, .80, -.50] }],
       [.20, { fR: [.17, .97, .18] }],
-      [.26, { aR: [.51, .85, -.16], fR: [.21, .95, -.24] }],
-      [.32, { aR: [.93, -.11, .36], fR: [.78, -.07, .62], hR: [.73, .25, .64] }],
-      [.46, { aR: [.29, -.43, -.86], fR: [.84, -.46, -.27], hR: [.94, -.25, -.24], aL: [.78, -.61, -.14], fL: [.62, .73, .29] }],
+      [.26, { aR: [.46, .70, .55], fR: [.16, .84, .52], hR: [.10, .60, .79] }],
+      [.32, { aR: [.36, -.20, .91], fR: [.12, .04, .99], hR: [.06, -.10, .99] }],
+      [.46, { aR: [.44, -.86, .26], fR: [.24, -.34, .91], hR: [.14, -.30, .94], aL: [.78, -.61, -.14], fL: [.62, .73, .29] }],
       [.62, { fL: [.55, .78, .30] }],
-      [.74, { aL: [.82, -.52, .24], fL: [.57, .67, .48] }],
-      [.90, { aR: [.52, -.82, -.23], fR: [.71, -.67, .22], hR: [.84, -.50, .19], aL: [.59, -.65, .48], fL: [.54, .42, .73] }]]),
-    // the discus: wound up to the back foot, and all of him goes after it, the hand across after it
-    Comet: az(.86, 'hurl', [[.1, 'whoosh'], [.22, 'cast']], [
+      [.74, { aR: [.42, -.88, .22], fR: [.30, -.36, .88], hR: [.26, -.10, .96], aL: [.82, -.52, .24], fL: [.57, .67, .48] }],
+      [.90, { aR: [.30, -.94, .10], fR: [.54, -.44, .72], hR: [.66, .10, .74], aL: [.50, -.76, .42], fL: [.54, .44, .72] }]], { steps: [[.18, .34, 'R', .09], [.70, .88, 'R', .08, 0, 'home']] }),
+    // the discus: wound up to the back foot, and all of him goes after it, the right boot first, the hand across after it
+    Comet: az(.86, 'hurl', [[.1, 'whoosh'], [.22, 'cast']], [...paces(.07, .22, .44, .66, { kR: [.02, 0, .90], root: [0, -.11, .34] }),
       [.10, { aR: [-.63, .17, -.76], fR: [-.71, .32, -.63], hR: [-.78, .34, -.52], aL: [.21, -.64, .74], fL: [.20, .27, .94], hL: [.07, .77, .64] }],
       [.16, { aR: [.84, .01, -.55], fR: [.90, .09, -.43], hR: [.95, .07, -.30], aL: [.50, -.67, .55] }],
       [.22, { aR: [.27, -.21, .94], fR: [.12, -.15, .98], hR: [.06, -.11, .99], aL: [.78, -.62, .08], fL: [.79, .51, .33] }],
       [.34, { aR: [-.40, -.42, .81], fR: [-.52, -.24, .82], hR: [-.50, -.10, .86], aL: [.89, -.39, .25] }],
-      [.68, { aR: [.62, -.63, .47], fR: [.56, -.54, .63], hR: [.68, -.35, .65], aL: [.66, -.70, .29], fL: [.64, .35, .69] }]]),
+      [.68, { aR: [.62, -.63, .47], fR: [.56, -.54, .63], hR: [.68, -.35, .65], aL: [.66, -.70, .29], fL: [.64, .35, .69] }]], { steps: [[.07, .23, 'R', .11], [.46, .64, 'R', .09, 0, 'home']] }),
     // rays, plucked from it one by one like the petals of a daisy, and flicked at them: loves me; loves me not
     'Solar Wind': az(.86, 'swing', [[.1, 'whoosh'], [.22, 'hit']], [
       [.10, { aR: [-.43, -.57, .70], fR: [-.98, .01, .18], hR: [-.80, .38, .47], aL: [.32, -.78, .54], fL: [.35, .22, .91], hL: [-.02, .73, .68] }],
-      [.16, { aR: [.76, -.12, .64], fR: [.44, .40, .80], hR: [.39, .73, .57] }],
-      [.22, { aR: [.99, -.13, -.05], fR: [.99, -.12, .09], hR: [.96, -.16, .23] }],
+      [.16, { aR: [.44, -.30, .85], fR: [.10, .44, .89], hR: [.10, .80, .59] }],
+      [.22, { aR: [.60, -.14, .79], fR: [.50, -.04, .86], hR: [.34, -.06, .94] }],
       [.35, { aR: [-.40, -.57, .72], fR: [-.98, .01, .22], hR: [-.78, .38, .49] }],
       [.41, { aR: [.27, -.18, .95], fR: [-.19, .36, .91], hR: [-.14, .75, .65] }],
-      [.47, { aR: [.59, -.28, .76], fR: [.41, -.29, .86], hR: [.28, -.34, .90] }],
+      [.47, { aR: [.40, -.28, .87], fR: [.10, -.16, .98], hR: [-.04, -.20, .98] }],
       [.70, { aR: [.69, -.69, .23], fR: [.76, -.51, .42], hR: [.87, -.31, .39], aL: [.58, -.73, .37], fL: [.57, .37, .74] }]]),
     // it wants turning on: a wheel as large as he is, hand over hand, stiff; the last quarter with his whole back; and then the steam
     'Meteor Shower': az(1.22, 'call', [[.22, 'whoosh'], [.44, 'cast']], [
@@ -435,16 +435,16 @@ export default {
       [.62, { hR: [.31, .88, -.36], aL: [.21, -.33, .92], fL: [.15, .52, .84] }],
       [.78, { aR: [.83, .55, .01], hR: [.40, .91, -.13], aL: [.70, -.54, .47], fL: [.63, .36, .69] }],
       [.94, { aR: [.84, -.50, .21], fR: [.87, -.10, .49], hR: [.93, .20, .32], aL: [.64, -.70, .31], fL: [.63, .40, .67] }]]),
-    // something has hold of the other end of the wand: both hands to the breast he sits back against it, is dragged a foot, sits back, is dragged; and gets it out
+    // something has hold of the other end of the wand: both hands to the breast he sits back against it, is dragged a step, sits back, is dragged another; and gets it out
     'Black Hole': az(1.20, 'push', [[.16, 'whoosh'], [.32, 'cast']], [
-      [.12, { aR: [.94, -.03, .34], fR: [.85, .05, .52], hR: [.79, .06, .60], aL: [.46, -.74, .49], fL: [.38, .26, .89], hL: [-.03, .81, .58] }],
-      [.22, { aR: [.53, -.12, .84], fR: [.42, -.16, .89], hR: [.38, -.20, .90] }],
-      [.33, { aR: [.68, -.49, .55], fR: [.61, -.06, .79], hR: [.69, .08, .72], aL: [.48, -.69, .54], fL: [.13, .31, .94] }],
-      [.45, { aR: [.48, -.23, .85], fR: [.37, -.12, .92], aL: [.29, -.81, .51], fL: [.14, .15, .98] }],
-      [.57, { aR: [.66, -.57, .49], fR: [.63, 0, .78], aL: [.55, -.69, .47], fL: [.10, .28, .95] }],
-      [.68, { aR: [.63, -.12, .77], fR: [.50, .02, .86], aL: [.35, -.77, .54], fL: [.12, .23, .96] }],
-      [.80, { aR: [.65, -.02, -.76], fR: [.54, .44, -.72], hR: [.35, .65, -.68], aL: [.84, -.53, -.11], fL: [.71, .68, .18] }],
-      [1.02, { aR: [.67, -.74, -.03], fR: [.79, -.54, .28], hR: [.90, -.35, .24], aL: [.66, -.70, .27], fL: [.64, .39, .66] }]]),
+      [.12, { aR: [.94, -.03, .34], fR: [.85, .05, .52], hR: [.79, .06, .60], aL: [.46, -.74, .49], fL: [.38, .26, .89], hL: [-.03, .81, .58], root: ST.root, kL: ST.kL, kR: ST.kR }],
+      [.22, { aR: [.53, -.12, .84], fR: [.42, -.16, .89], hR: [.38, -.20, .90], root: [0, -.03, .10], kL: [-.02, 0, .30] }],
+      [.33, { aR: [.68, -.49, .55], fR: [.61, -.06, .79], hR: [.69, .08, .72], aL: [.48, -.69, .54], fL: [.13, .31, .94], root: [0, -.12, -.06] }],
+      [.45, { aR: [.48, -.23, .85], fR: [.37, -.12, .92], aL: [.29, -.81, .51], fL: [.14, .15, .98], root: [0, -.05, .24], kR: [.01, 0, .10] }],
+      [.57, { aR: [.66, -.57, .49], fR: [.63, 0, .78], aL: [.55, -.69, .47], fL: [.10, .28, .95], root: [0, -.14, .06], kL: [-.02, 0, .30] }],
+      [.68, { aR: [.63, -.12, .77], fR: [.50, .02, .86], aL: [.35, -.77, .54], fL: [.12, .23, .96], root: [0, -.07, .38], kL: [-.02, 0, .58] }],
+      [.80, { aR: [.65, -.02, -.76], fR: [.54, .44, -.72], hR: [.35, .65, -.68], aL: [.84, -.53, -.11], fL: [.71, .68, .18], root: [0, -.10, .12], kL: [-.02, 0, .58], kR: [.01, 0, .10] }],
+      [1.02, { aR: [.67, -.74, -.03], fR: [.79, -.54, .28], hR: [.90, -.35, .24], aL: [.66, -.70, .27], fL: [.64, .39, .66], root: ST.root, kL: ST.kL, kR: ST.kR }]], { steps: [[.12, .23, 'L', .08], [.35, .46, 'R', .08], [.58, .69, 'L', .08], [.82, .96, 'R', .08, 0, 'home'], [.95, 1.09, 'L', .07, 0, 'home']] }),
     // it is no bigger than a pea and he can hardly carry it: both arms hang down to it, straight, before his thighs; he swings it once from the hips and lets it down at their feet; and his fingers have to be shaken straight again
     'Neutron Star': az(1.24, 'chop', [[.20, 'whoosh'], [.40, 'cast']], [
       [.20, { aR: [.30, -.94, -.10], fR: [-.20, -.90, .38], hR: [-.20, -.80, .56], aL: [.14, -.96, .20], fL: [-.24, -.70, .67] }],

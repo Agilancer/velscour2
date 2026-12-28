@@ -1,5 +1,7 @@
 // Nobody folds up. Hundreds of deeds were written for a back bent double and boots a metre apart; these make them upright BEFORE the arms are reckoned from the back, so that weapon and hand stay where they were told to be. (bearing.js straightens what is typed afterwards, and then every arm rises by as much as the back does; what comes from here tells it that nothing is left to do.)
-import { act } from './kit.js'; import { acts } from './poses.js'; import { qEuler, qMul, qRot } from '../../core/math.js';
+import { act } from './kit.js'; import { acts } from './poses.js'; import { made, line } from './made.js';
+import { BONE, P } from '../motion.js';
+import { qEuler, qMul, qRot } from '../../core/math.js';
 
 const foot = (v) => [v[0] * .45, v[1], v[2] * .80];
 /** Tells bearing.js to leave a clip alone. */
@@ -31,3 +33,7 @@ export const upright = (W, of = {}, but = []) => {
 };
 /** A hand to write deeds with: acts() (poses.js: hips, chest, look, root, kL, kR, L, R told by the floor), straightened. S: his stance as the rig gets it, M: his limbs(). `low: true`: the whole deed keeps its numbers. */
 export const told = (S, M, by) => { const w = acts(S, M), up = rise(S, by); return (dur, ev, keys, { low, ...o } = {}) => done(w(dur, ev, low ? keys : up(keys), { depth: .3, ...o })); };
+/** A recording with something put right in the whole body: at: [[second, [hips, spine, chest, neck, head, arms (and the left one, if it has its own): each so many degrees more [bend, turn]], how much lower the hips lie, in leg lengths]...]; when: [[second of the clip, second of the recording]...] */
+export const even = (mo, dur, when, at) => { const Q = new Float64Array(8), F = [0, 1, 2, 3, 4, 5, 6].map((i) => [0, 1].map((c) => line(at.map(([t, v]) => [t, (v[i] || v[5])[c]])))), D = line(at.map(([t, , d]) => [t, d || 0])), W = [BONE.hips, BONE.spine, BONE.chest, BONE.neck, BONE.head], LEFT = Object.keys(BONE).filter((n) => /L$/.test(n)).map((n) => BONE[n]); return made(mo, dur, line(when), (o, t) => { for (let k = 0; k < 13; k++) { const i = W.indexOf(k), f = F[i >= 0 ? i : LEFT.includes(k) ? 6 : 5]; qEuler(Q, 0, f[0](t), f[1](t), 0); qMul(Q, 4, Q, 0, o, k * 4); for (let c = 0; c < 4; c++) o[k * 4 + c] = Q[4 + c]; } o[P + 1] -= D(t); }); };
+/** The ram: a recorded run, and over it a back that lies forward behind its right shoulder and does not swing with the steps. loop: how long the recorded round is; at: [[second, how far bent, how far turned (degrees), how much of it (0 the recording's back, 1 all)]...]. */
+export const ram = (mo, loop, dur, when, at) => { const Q = new Float64Array(4), w = line(when), f = [1, 2, 3].map((c) => line(at.map((k) => [k[0], k[c]]))), W = [[BONE.hips, .45, .5], [BONE.spine, .85, .8], [BONE.chest, 1, 1], [BONE.neck, .5, .4], [BONE.head, .1, .1]]; return made(mo, dur, (t) => w(t) % loop, (o, t) => { const [b, y, u] = f.map((g) => g(t)); for (const [k, p, q] of W) { qEuler(Q, 0, b * p, y * q, 0); const s = Q[0] * o[k * 4] + Q[1] * o[k * 4 + 1] + Q[2] * o[k * 4 + 2] + Q[3] * o[k * 4 + 3] < 0 ? -u : u; let l = 0; for (let c = 0; c < 4; c++) l += (o[k * 4 + c] = o[k * 4 + c] * (1 - u) + Q[c] * s) ** 2; l = Math.sqrt(l); for (let c = 0; c < 4; c++) o[k * 4 + c] /= l; } }); };

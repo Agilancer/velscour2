@@ -35,7 +35,7 @@ export const BEARING = {
   lancer: { stance: { ...UP, ...Lf([.40, -.91, .05], [.12, -.72, .68]), sh: [76, -3, -8] }, runPose: { ...Lf([.30, -.84, .45], [-.42, .04, .91]), sh: [-23, -12, -9] } },
   // staff upright at every step; on the run level along his forearm, the lotus foremost
   monk: { stance: R([.36, -.92, .16], [.20, .02, .98], [.02, 1, .04]), runPose: R([.40, -.90, -.16], [.18, -.20, .96], [.08, .34, .94]) },
-  gunner: { moves: { walk: { f: 'gait/walk-large' } } },
+  gunner: { moves: { walk: { f: 'gait/walk' } } },
   ranger: { ease: 1.15, moves: { walk: { f: 'gait/walk-female' } } },
   // the owner: "Why is the dragon knight crouching when she walks?" Tall over the rim of her shield, at every pace
   dragon_knight: { moves: { idle: ['gait/idle-shield'], add: { chest: [0, 0, -10], neck: [-2, 0, 2], head: [-3, 0, 3] }, walk: { f: 'gait/walk' } } },
@@ -56,7 +56,7 @@ export function upright(W) { for (const k in W.clips) if (!/^(die|pray|wake)/.te
 const eased = (P, B) => P && { ...P, keys: P.keys.flatMap(([t, p, ...e]) => { const o = {}; for (const c in p) if (!(c in (B.stance || {})) || !/^([afh][LR]|sh)$/.test(c)) o[c] = c === 'root' ? [p[c][0] * (B.ease ?? .75), p[c][1], p[c][2]] : /^(hips|spine|chest|neck|head)$/.test(c) ? p[c].map((v) => v * (B.ease ?? .75)) : p[c]; return Object.keys(o).length ? [[t, o, ...e]] : []; }) };
 
 // The recorded walks go wide, each by as much as its man did: how far each ankle is from the middle on top of it, in leg lengths (stance.mjs: 12 to 26 cm from boot to boot, whoever is stout or swaggers a little more)
-const TRACK = { paladin: .085, wizard: .062, barbarian: -.05, dragoon: .073, totem_master: -.055, arcane_sorcerer: .067, carrion_witch: .063, bard: .08, slime_lord: -.065, dragon_knight: .08, gunner: -.068, rogue: .08, vampire: .055 }, STAND = { dragon_knight: .08, death_knight: .12 };
+const TRACK = { paladin: .085, wizard: .062, barbarian: -.05, dragoon: .073, totem_master: -.055, arcane_sorcerer: .067, carrion_witch: .063, bard: .08, slime_lord: -.065, dragon_knight: .08, gunner: .08, rogue: .08, vampire: .055 }, STAND = { dragon_knight: .08, death_knight: .12 };
 // how many degrees the recorded back is set upright [stands, walks, runs]: a man who runs leans 15 to 25 degrees, not 35 (upright.mjs)
 /** How far his boots stand apart in what is told by hand, when the shoulders above them want more room: added to each side of his stance, in leg lengths. (What comes from a recording has its own feet.) */
 const BOOTS = { barbarian: .08, boomerang_knight: .03, slime_lord: .03, monk: .03, vampire: .03, bard: .02 };
@@ -64,7 +64,7 @@ const BOOTS = { barbarian: .08, boomerang_knight: .03, slime_lord: .03, monk: .0
 const SOFT = { vampire: .52, gunner: .34, bard: .36, necromancer: .34, arcane_sorcerer: .34, ranger: .32, carrion_witch: .32 };
 const STRAIGHT = { barbarian: [11, 0, 0], lancer: [11, 4, 0], ranger: [3, 0, 9], death_knight: [0, 2, 5], dragon_knight: [2, 2, 14], rogue: [3, 2, 14], gunner: [0, 0, 10] };
 // How long a step of his walk is against the recording (rig.js, stride), so that nobody patters: a man walks a round of two steps in .9 s when he is quick and in a whole one when he is heavy (tools/tests/pace.mjs). The Barbarian took .63 for it and was quicker on his feet walking than running.
-const STEPS = { ranger: 1.07, wizard: 1.09, necromancer: 1.01, barbarian: 1.3, dragoon: 1.03, totem_master: 1.44, death_knight: 1.06, arcane_sorcerer: 1.17, carrion_witch: 1.17, bard: 1.1, slime_lord: 1.35, boomerang_knight: 1.03, lancer: 1.01, dragon_knight: 1.08, gunner: 1.34, monk: 1.07, rogue: 1.06, vampire: 1.07 };
+const STEPS = { ranger: 1.07, wizard: 1.09, necromancer: 1.01, barbarian: 1.20, dragoon: 1.03, totem_master: 1.24, death_knight: 1.06, arcane_sorcerer: 1.17, carrion_witch: 1.12, bard: 1.1, slime_lord: 1.20, boomerang_knight: 1.03, lancer: 1.01, dragon_knight: 1.08, gunner: 1.08, monk: 1.07, rogue: 1.06, vampire: 1.07 };
 /** A hero's own file with his bearing laid over it. */
 export function bear(k, W) {
   const B = BEARING[k]; if (!B) return W; const M = W.moves || {}, N = B.moves || {}; upright(W);

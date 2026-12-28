@@ -81,7 +81,7 @@ const CLASS = {
   paladin: ['shield', G({ ...HEAVY })], ranger: ['bow', G({ crouch: .05 })], wizard: ['staff', G({ ...REGAL })], necromancer: ['caster', G({ ...REGAL, lean: 7, weave: .05 })], barbarian: ['twin', G({ ...HEAVY, weave: .08, twist: 1.2, armSwing: .3, lean: 6 })],
   dragoon: ['spear', G({ runStride: 3.3, bob: 1.2 })], totem_master: ['staff', G({ weave: .06 })], death_knight: ['great', G({ ...HEAVY, twist: .6 })], arcane_sorcerer: ['caster', G({ ...REGAL })], carrion_witch: ['staff', G({ lean: 8, weave: .07, sway: 1.5 })],
   bard: ['lute', G({ bob: 1.5, twist: 1.2 })], slime_lord: ['off', G({ ...HEAVY, bob: 1.5, weave: .08, sway: 1.7 })], boomerang_knight: ['twin', G({ bob: 1.2 })], lancer: ['spear', G({ ...HEAVY, twist: .55 })], dragon_knight: ['shield', G({})],
-  gunner: ['guns', G({ weave: .06 })], monk: ['fists', G({ bob: .8 })], rogue: ['twin', G({ ...SLY })], ninja: ['iai', G({ ...SLY, runLean: 34 })], vampire: ['duel', G({ ...REGAL, runLean: 16 })],
+  gunner: ['guns', G({ weave: .06 })], monk: ['fists', G({ bob: .8 })], rogue: ['twin', G({ ...SLY })], ninja: ['iai', G({ ...SLY, runLean: 34 }), { chains: [...SKIRT, { bones: ['scarf0', 'scarf1', 'scarf2', 'scarf3'], len: .22, stiff: 3, grav: 9, drag: 2.4, wall: 'back', pad: .13, wind: 1.6, fly: 3.4 }] }], vampire: ['duel', G({ ...REGAL, runLean: 16 })],
 };
 // How each school takes a blow, wards one off and dies.
 const SCHOOL = {

@@ -58,6 +58,7 @@ node tools/tests/landed.mjs paladin               # whoever has struck stands: n
 node tools/tests/upright.mjs; node tools/tests/folded.mjs; node tools/tests/sense.mjs paladin      # nobody crouches when he stands, walks or runs; nobody squats, folds or strikes behind himself in a deed; deeds that freeze, straddle or make no sense
 node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every weapon: under the guard, never on the pommel
 node tools/tests/arrives.mjs                      # at the instant of the hit the weapon is before him and points at the foe; whoever leans on a staff has its foot on the floor; skills=1: every skill that strikes too
+node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
 node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)

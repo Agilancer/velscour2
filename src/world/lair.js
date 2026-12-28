@@ -15,7 +15,7 @@
 //   rise     [[metres outside the edge, metres up], ...]: how the land about it climbs behind it (a valley, a crater); before it (towards the eye) it takes `front` of that, .12
 //   stop     [[u, v, radius], ...]: what one cannot walk through, from the middle, u to the right and v away from the eye
 //   rim      { back: 'model:3 other', front: 'model', gap: metres from one to the next, off: metres outside the edge, sizes: [.9, 1.2] }: what stands round it. Tall things behind, low ones before
-//   wild     metres the edge wavers
+//   wild     metres the edge wavers                       reach    with a shape of your own: how far from the middle there may be floor (left out: half of across)
 import { rng, clamp, noise2 } from '../core/math.js';
 import { KITS } from './kits.js';
 import { generate } from './gen.js';
@@ -37,7 +37,7 @@ export const ground = (spec) => (seed) => {
   const S = { shape: 'round', across: 32, way: 12, from: 'z', wide: 2, first: 3, up: 0, front: .12, wild: 0, ...spec }; S.deep ??= S.across; const r = rng(seed * 977 + 41), own = typeof S.shape === 'function' ? S.shape : SHAPES[S.shape]?.(S); if (!own) throw new Error(`no lair of the shape '${S.shape}'. There are: ${Object.keys(SHAPES).join(' ')}`);
   const salt = r.range(0, 90), inn = S.wild ? (x, z) => { const a = Math.atan2(x, z); return own(x, z) + noise2(Math.cos(a) * 2.2 + salt, Math.sin(a) * 2.2 + salt) * S.wild; } : own;
   // the arena, as many tiles as it needs, a room before it and a road between: all of it in tiles from the middle of the arena, moved into the corner at the end
-  const diag = S.shape === 'court' ? Q * (S.across + S.deep) : 0, half = (m) => Math.ceil(((diag || m) / 2 + S.wild) / U), a = half(S.across), b = half(S.deep), alongX = S.from === 'x', n = Math.max(2, Math.round(S.way / U)), f = S.first, w = S.wide, M = new Map(), key = (i, j) => i * 1000 + j, lane = -Math.floor(w / 2);
+  const diag = S.reach ? 2 * S.reach : S.shape === 'court' ? Q * (S.across + S.deep) : 0, half = (m) => Math.ceil(((diag || m) / 2 + S.wild) / U), a = half(S.across), b = half(S.deep), alongX = S.from === 'x', n = Math.max(2, Math.round(S.way / U)), f = S.first, w = S.wide, M = new Map(), key = (i, j) => i * 1000 + j, lane = -Math.floor(w / 2);
   for (let j = -b; j < b; j++) for (let i = -a; i < a; i++) { let best = -9; for (let q = 0; q < 25; q++) best = Math.max(best, inn((i + ((q % 5) + .5) / 5) * U, (j + (Math.floor(q / 5) + .5) / 5) * U)); if (best > .15) M.set(key(i, j), 1); }
   const arm = alongX ? a : b, cell = (d, k) => (alongX ? key(d, k) : key(k, d)); let mouth = arm; for (let d = arm - 1; d > 0; d--) if ([...Array(w).keys()].every((k) => M.has(cell(d, lane + k)))) { mouth = d + 1; break; }      // where the road meets it
   const len = mouth + n - arm > 1 ? n - (arm - mouth) : n, end = Math.max(mouth + len, arm + 1), off = lane + Math.floor((w - f) / 2);

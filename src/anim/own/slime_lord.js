@@ -46,7 +46,11 @@ export default warded({
   gait: { step: .95, carry: { L: [8, 8], R: [13, 11], turn: [9, 4] }, armSwing: .14, sway: 2, bob: 1.5, twist: 1.1, lean: 8, runLean: 14 }, moves: { ward: true, track: { stand: .09, walk: .095, run: .06, toes: 34 }, gaze: { by: .7, most: 40, up: 28, low: 14, nape: 24, flinch: -4 }, give: [.05, 5], idle: ['dead/idle'], walk: { f: 'axe/walk-forward', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'magic/run-forward', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .8, .85], left: [.9, .9, .8] }, add: SAG, rest: .7, limp: .03 },
   clips: {
     // a wet sack on a rope: the belly goes first, the shoulder is pulled after it, the mace last of all, flat across at the height of his ribs
-    swing1: act('axe/melee-combo-attack3', [[0, .62], [.23, .84], [.37, 1.02], [.48, 1.14], [.62, 1.32], [.70, 2.20, 'axe/melee-combo-attack3', 1.40, .20], [.94, 2.60]], hit(.37, .14), { out: .30, full: true }),
+    swing1: act('axe/melee-combo-attack3', [[0, .62], [.23, .84], [.37, 1.02], [.48, 1.14], [.62, 1.32], [.70, 2.20, 'axe/melee-combo-attack3', 1.40, .20], [.94, 2.60]], hit(.37, .14), { out: .30, full: true, keys: [
+      [.12, { aL: [.42, -.89, .20], fL: [.06, .25, .96] }],
+      [.35, { aL: [.51, -.86, -.03], fL: [-.22, -.29, .93], spine: [5, 0, -6] }],
+      [.48, { aL: [.48, -.88, .01], fL: [-.29, -.20, .93], spine: [4, 0, -4] }],
+      [.72, { aL: null, fL: null, spine: [0, 0, 0] }]] }),
     // a bucket out of a deep well: it hangs behind him, and comes up under them
     swing2: act('axe/backhand', [[0, .52], [.21, .82], [.34, 1.03], [.45, 1.15], [.56, 2.30, 'axe/backhand', 1.26, .20], [.90, 2.90]], hit(.34, .13), { out: .30, full: true, steps: [[.17, .41, 'R', .08], [.44, .64, 'L', .06], [.654, .835, 'R', .085, 0, 'home'], [.771, .895, 'L', .055, 0, 'home']] }),
     // over the top: the mace pulls him back until his belly points at the sky, and then all of him falls after it

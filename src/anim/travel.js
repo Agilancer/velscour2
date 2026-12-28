@@ -16,7 +16,7 @@ const trails = {
   bard: { R: [.015, -.145, 38, .10], lute: true, arm: 'R', weight: .084, tilt: 5, turn: 9, scan: 22, period: 7.8, walk: 'gait/walk-happy' },
   slime_lord: { R: [-.155, -.19, 24, .105], L: [.16, -.24, 0, .15], arm: 'R', weight: -.086, tilt: -6, turn: 9, scan: -11, period: 9.9, walk: 'gait/walk-large' },
   boomerang_knight: { R: [0, -.23, -24, .018], L: [0, -.105, 156, .065], crescents: true, arm: 'R', twin: true, weight: .09, tilt: 6, turn: -14, scan: 18, period: 7.9, walk: 'gait/walk-female' },
-  lancer: { R: [-.218, -.065, 22, .025], L: [.031, -.195, 0, .108], pole: true, lance: true, arm: 'R', weight: .074, tilt: 4, turn: -10, scan: -11, period: 9.6 },
+  lancer: { R: [-.218, -.065, 22, .025], L: [.064, -.27, 6, .108], pole: true, lance: true, arm: 'R', weight: .074, tilt: 4, turn: -10, scan: -11, period: 9.6 },
   dragon_knight: { R: [-.15, -.18, -156, .019], L: [.03, -.16, 6, .112], blade: true, arm: 'R', weight: -.086, tilt: -5, turn: -15, scan: 15, period: 8.3, walk: 'gait/walk-female' },
   gunner: { R: [-.148, -.32, -154, .055], L: [.148, -.32, 154, .055], arm: 'R', twin: true, belt: true, weight: -.108, tilt: -7, turn: 15, scan: 21, period: 8.1 },
   monk: { R: [-.09, -.09, 25, .023], L: [.125, -.265, -7, .05], pole: true, arm: 'R', weight: 0, tilt: 0, turn: 0, scan: 8, period: 11.3, walk: 'gait/walk-formal' },

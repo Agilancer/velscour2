@@ -111,6 +111,18 @@ async function travel(c) {
       tick(b, 70);
     }
   }
+  if (c === 'barbarian') {
+    // The drinking hand must be clear even when a strike cancels the gesture.
+    for (const interrupt of [false, true]) {
+      R.play('drink');
+      tick(b, 18);
+      assert.ok(b.hands.R.visible && !b.hands.L.visible, 'axe still in the drinking hand');
+      if (interrupt) R.play('swing1');
+      tick(b, interrupt ? 2 : 40);
+      assert.ok(b.hands.R.visible && b.hands.L.visible, 'axe did not return');
+      tick(b, 70);
+    }
+  }
   console.log(c + ' transfers OK');
   if (c === 'ranger') await aim(b);
 }

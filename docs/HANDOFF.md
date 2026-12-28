@@ -345,7 +345,7 @@ How it is built: one file a hero, `src/anim/own/<class>.js` (stance, walk, run, 
 
 ### 10.2a Armed and stowed, 28 December 2026
 
-The Ranger now draws to her cheek. All twenty use class-specific combat posture and stride adjustments in `src/anim/bearing.js`. The Paladin and Ninja retain their own travel animations. The other eighteen use `src/anim/travel.js` and chest-space mounts in `arms.js`. See the [two-critic review](critics/hero-poses-2026-12-28.md) and run `node tools/tests/travel.mjs` when changing hand or weapon transforms.
+The Ranger now draws to her cheek. All twenty use class-specific combat posture and stride adjustments in `src/anim/bearing.js`. The Paladin and Ninja retain their own travel animations. The other eighteen use `src/anim/travel.js` and chest-space mounts in `arms.js`. See the [two rounds of visual review](critics/hero-poses-2026-12-28.md) and run `node tools/tests/travel.mjs` when changing hand or weapon transforms.
 
 ### 10.2b How the heroes are posed: what was read, what came of it
 At the owner's word ("go on the internet and research how to properly pose models in action RPGs ... then return and apply all that you've learned and write detailed notes"). The whole craft with every number, the table of the twenty poses and the list of sources with links is [`style/posing.md`](style/posing.md). Here is what somebody who goes on must know.

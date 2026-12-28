@@ -30,7 +30,7 @@ const nn = borne({ yaw: -15.5, aR: [.30, -.95, -.05], fR: [.36, -.65, .67], hR: 
 const paces = (a, b, c, d, to) => { const at = (P) => Object.fromEntries(['kL', 'kR', 'root'].map((k) => [k, P[k] || ST[k]])); return [[a, at(ST)], [b, at(to)], [c, at(to)], [d, at(ST)]]; };
 export default warded({
   // drawn back on the far leg, head aslant like a crow over something that still moves
-  poise: poise(8.8, { root: [.15, -.02, -.08], hips: [0, 7, 9], spine: [3, -5, -5], chest: [3, -10, -10], neck: [-7, 4, 4], head: [-9, 7, 13], kR: [.05, 0, .08], aR: [.34, -.30, .89], fR: [.22, -.18, .96], hR: [.08, .16, .98] }, { root: [.10, 0, -.03], hips: [0, 4, 6], chest: [4, -6, -5], head: [-5, -6, 3] }, null, .36),
+  poise: poise(8.8, { root: [.20, -.02, -.08], hips: [0, 7, 9], spine: [3, -5, -5], chest: [3, -10, -10], neck: [-7, 4, 4], head: [-9, 7, 13], kR: [.05, 0, .08], aR: [.34, -.30, .89], fR: [.22, -.18, .96], hR: [.08, .16, .98] }, { root: [.10, 0, -.03], hips: [0, 4, 6], chest: [4, -6, -5], head: [-5, -6, 3] }, null, .36),
   stance: ST,
   runPose: { ...bent(44, { aR: [.36, -.80, -.48], fR: [.06, -.06, .99], hR: [0, .10, .99], aL: [.60, -.76, .30], fL: [.30, .06, .95] }), neck: [6, 0, 0] },
   // a creep: short steps on bent knees, the soles hardly leave the floor, the neck goes ahead and nods as a heron's does, the shoulders roll slowly over it

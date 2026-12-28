@@ -28,7 +28,7 @@ const M = (v) => [-v[0], v[1], v[2]], two = (a, f, h) => ({ L: [a, f, h], R: [M(
 const W = {
   // he would rather have begun already: over the front foot, chin out
   soft: .40,          // no deed gives the body back to the stand faster than this
-  poise: poise(8, { root: [.13, -.02, .10], hips: [0, 10, 7], spine: [-5, -6, -5], chest: [-9, -20, -8], neck: [-9, 6, 0], head: [-15, 10, 6], kL: [-.02, 0, .10], kR: [-.04, .006, -.02] }, { root: [.07, -.04, .04], hips: [0, 4, 5], chest: [-7, -12, -6], head: [-15, -4, 0] }),
+  poise: poise(8, { root: [.17, -.02, .10], hips: [0, 10, 7], spine: [-5, -6, -5], chest: [-9, -20, -8], neck: [-9, 6, 0], head: [-15, 10, 6], kL: [-.02, 0, .10], kR: [-.04, .006, -.02] }, { root: [.07, -.04, .04], hips: [0, 4, 5], chest: [-7, -12, -6], head: [-15, -4, 0] }),
   stance: {aR: [.65, -.65, .4], fR: [.5, -.63, .6], hR: [.9, -.12, .41], aL: [.59, -.68, .44], fL: [.42, -.65, .63], hL: [.71, -.7, .09]},
   runPose: {aR: [.93, -.36, .10], fR: [.82, -.52, .24], hR: [.90, -.38, -.20], aL: [.80, -.57, .16], fL: [.42, -.7, .56], hL: [.74, -.66, 0]},
   gait: {step: .82, leap: 1.1, carry: {turn: [0, 0]}, twist: 1.3, lean: 9, runLean: 22},

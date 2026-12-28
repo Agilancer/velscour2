@@ -108,7 +108,7 @@ export default {
       [.70, { hips: [-8, 0, 0], chest: [-10, -8, 4], root: [0, -.30, .04], aR: [.90, .10, .42], fR: [.84, .36, .40] }, 'o'],
       [.86, { hips: [2, 0, 0], spine: O3, chest: [2, 0, 0], head: O3, root: [0, -.16, .02], kL: [.02, 0, .10], kR: [.03, .03, -.10], aR: [.60, -.60, .53], fR: [0, .10, .99], hR: [-.70, .66, .20], fingR: O3 }]], { full: true }),
     // along the boards: long strides and all of him before them, the lute shut in against his ribs with one arm and the other rowing beside him
-    dash: lu(.44, ['magic/sprint-forward', [[0, .02], [.44, .58]]], [[.02, 'whoosh']], [
+    dash: lu(.44, ['magic/sprint-forward', [[0, .02], [.44, .62]]], [[.02, 'whoosh']], [
       [.08, { aR: [.46, -.86, -.22], fR: [.24, -.40, .88], hR: [.10, .90, .42], bow: [4, 0, 0] }], [.24, { aR: [.46, -.80, .38], fR: [.10, .10, .99], hR: [0, .97, -.10] }], [.36, { aR: [.48, -.86, .10], fR: [.10, -.20, .97], hR: [-.10, .95, .20], bow: [0, 0, 0] }]], { fade: .05, full: true, back: .5 }),
     // not the lute, never the lute: he turns it away from them behind his shoulder, and what he puts in the way is his arm
     guard: lu(.41, ['magic/block-react-large', [[0, .04], [.41, .70]]], [], [

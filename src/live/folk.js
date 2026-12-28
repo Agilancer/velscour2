@@ -102,6 +102,8 @@ export class Town {
   // ------------------------------------------------------------------------------------------- what they know, what they say
   known() { const s = this.G.hero.save, H = this.S, P = PLACES[H.left]; return { cls: s.cls, name: CLASSES[s.cls].name, lvl: s.lvl, deaths: H.died, visits: H.visits, won: H.won && !!P, boss: P ? FOES[P.guardian]?.name || P.lord : '', from: P?.name, nights: P ? fallen(s)[P.id] || 0 : 0, scars: s.scars || 0, horns: this.G.vigil.horns?.v || 0, rich: s.gold > 900 * goldOf(s.lvl), poor: s.gold < 5 * goldOf(s.lvl), kills: s.kills }; }
   /** Puts a line over somebody's head. */
+  /** Somebody has something to say that matters: everybody else shuts up. */
+  quiet() { for (const w of this.words) w.t = Math.min(w.t, .1); if (this.chat) { this.chat.a.busy = this.chat.b.busy = false; this.chat = null; } this.hush = Math.max(this.hush, 2.5); }
   say(p, text, secs = 1.6 + text.length * .055, own = false) { if (!p || !text) return; if (!own) said.set(text, performance.now()); for (const w of this.words) if (w.p === p) w.t = Math.min(w.t, .1); const e = document.createElement('div'); e.className = 'say' + (own ? ' own' : ''); e.innerHTML = `<b></b><span></span>`; e.children[0].textContent = own ? '' : (p.name || '').replace(/ the .*| of .*/, ''); e.children[1].textContent = text; this.box.append(e); this.words.push({ p, e, t: secs, T: secs }); while (this.words.length > 3) this.words.shift().e.remove(); if (p.body?.rig && !own) this.mouth(p); }
   mouth(p) { if (p.sits && p.act) this.turnTo(p, 'talk'); p.wait = Math.max(p.wait || 0, 3); }
   /** Somebody near has something to say. */

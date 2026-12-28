@@ -14,7 +14,7 @@ const list = (v) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 /** Where a quest is given: the first of its places that can be walked today. */
 export const atOf = (q) => (Array.isArray(q.at) ? q.at.find((id) => PLACES[id]) || q.at[0] : q.at);
 /** The steps of a quest as they stand for this hero: what was chosen brings its own with it, in place of whatever came after the choice. */
-export function stepsOf(q, o) { let L = q.steps; for (const k of o?.picks || []) { const i = L.findIndex((e, n) => e.do === 'choose' && n >= k.at); if (i < 0) break; const c = L[i].opts[k.i]; if (c?.steps) L = [...L.slice(0, i + 1), ...c.steps]; } return q.home ? [...L, { do: 'home', who: q.by, at: atOf(q), label: `Go back to ${nameOf(q.by, atOf(q))}` }] : L; }
+export function stepsOf(q, o) { let L = q.steps; for (const k of o?.picks || []) { const i = L.findIndex((e, n) => e.do === 'choose' && n >= k.at); if (i < 0) break; const c = L[i].opts[k.i]; if (c?.steps) L = [...L.slice(0, i + 1), ...c.steps]; } return q.home && typeof q.by === 'string' ? [...L, { do: 'home', who: q.by, at: atOf(q), label: `Go back to ${nameOf(q.by, atOf(q))}` }] : L; }
 /** What a choice changes about the end, the pay, the name on the tablecloth, the line in the book. */
 export const told = (q, o, k) => { let v = q[k]; const L = stepsOf({ ...q, home: false }, o); for (const c of o?.picks || []) { const e = L.filter((n, i) => n.do === 'choose' && i >= c.at)[0]; const w = e?.opts[c.i]?.[k]; if (w !== undefined) v = w; } return v; };
 /** Where a step is done: the first of its places that can be played. 'here' is where the quest was given, or where the step before it was. */

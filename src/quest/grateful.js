@@ -122,7 +122,7 @@ export class Grateful {
     if (this.mode !== 'walk' || !this.brave || h.dead || this.G.over || this.G.boss) return undefined; const G = this.G, F = this.F, i = G.route.indexOf(F.by); if (i >= 0 && G.leg <= i) return undefined; if (h.hp < h.hpMax * .7) { h.stopped = true; return null; } const g = this.goal ||= G.nav.free(F.x + 3, F.z + 3, 6) || F; this.gf ||= G.nav.field(g.x, g.z); const o = this.vo ||= { x: 0, z: 0 }; G.nav.down(this.gf, h.x, h.z, o); if (!o.x && !o.z) { if ((this.lost = (this.lost || 0) + 1) > 90) this.tries = 9; return undefined; } return o;
   }
   /** Further off, so that there is room for a hand and a knee; and the picture leans towards him. */
-  get eye() { if (!this.L || this.mode === 'dead') return 1; const S = this.G.stage; return (S.w < S.h ? 1.62 : 1.5) * (this.S?.eye || 1) * HUGE; }
+  get eye() { if (!this.L || this.mode === 'dead') return 1; const S = this.G.stage; return (S.w < S.h ? 1.64 : 1.7) * (this.S?.eye || 1) * HUGE; }
   look(st) { const L = this.L; if (!L || this.mode === 'left') return; const h = this.G.hero, P = L.eyeOn || L.P, S = this.G.stage, tall = S.w < S.h, dx = P.x - h.x, dz = P.z - h.z, d = hyp(dx, dz) || 1, k = Math.min(tall ? 5.6 : 4.6, d * .4), up = tall ? 2.2 : 1.2; st.aim.x += dx / d * k - up; st.aim.z += dz / d * k - up; }
   tap(px, py) { const L = this.L, G = this.G; if (!L || !L.press.length) return false; const st = G.stage, k = innerWidth / st.w, q = {}; for (const w of L.press) for (const y of [.4, 1.6]) { st.screen(w.x, y, w.z, q); if (!q.off && hyp(q.x * k - px, q.y * k - py) < 46) { const p = G.nav.free(w.x + .6, w.z + .6, 3) || w; G.input.to = { x: p.x, z: p.z, t: 0 }; G.sound('ui', w.x, w.z, .4); return true; } } return false; }
 }

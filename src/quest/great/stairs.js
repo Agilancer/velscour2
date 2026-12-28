@@ -1,7 +1,7 @@
 // The Lord Who Was Already on the Stairs. HE WALKS AND NEVER ARRIVES. On the far side of the field stand the stairs he was on, and he goes there, knee by knee, whatever anybody does. Every knee that comes down is a blow; whoever breaks one makes him sit down, and
 // then his head comes within reach. If he gets there he is home, says good night, and is gone, with his wounds: they are still on him when he comes again.
 import { M, T, SPLAT, REST, rnd, clamp, hyp, own, over, within, handFor, calm, strike, bow, bleed, dust } from './moves.js';
-const LEN = 3.1;
+const LEN = 2.5;
 const ahead = (P, d, side = 0) => ({ x: P.x + Math.sin(P.yaw) * d + Math.cos(P.yaw) * side, z: P.z + Math.cos(P.yaw) * d - Math.sin(P.yaw) * side });
 /** One step on a knee, told where it lands. */
 function* step(L, len = LEN, sec = 2.5) {
@@ -19,7 +19,7 @@ export const STAIRS = {
   gone: (L) => { const F = L.H.F, P = L.P; return (P.x - F.from.x) * Math.sin(F.yaw) + (P.z - F.from.z) * Math.cos(F.yaw); },
   *round(L, H) {
     const G = L.G, P = L.P, o = L.o; if (this.gone(L) + LEN > H.home) { yield* this.arrive(L, H); return; } if (!o.cart && o.i > 1) { o.cart = true; this.cart(L, H); }
-    yield* step(L, L.phase > 1 ? LEN * 1.12 : LEN, L.phase > 1 ? 2.1 : 2.5); if (L.phase > 1 && this.gone(L) + LEN < H.home) yield* step(L, LEN * .8, 1.9);
+    yield* step(L, L.phase > 1 ? LEN * 1.12 : LEN, L.phase > 1 ? 2.1 : 2.5); if (L.phase > 1 && this.gone(L) + LEN < H.home) yield* step(L, LEN * .45, 1.7);
     const D = L.phase > 0 ? ['tread', 'down', 'light', 'rail', 'tread', 'road', 'down', 'wait'] : ['wait', 'light', 'down', 'rail', 'road', 'light', 'down']; const d = D[o.i++ % D.length]; yield* this[d](L, H); calm(L, .7); yield .75;
   },
   /** An arm goes round in front of him, as one keeps somebody waiting on a landing. */

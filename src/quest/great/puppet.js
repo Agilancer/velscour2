@@ -52,7 +52,7 @@ export class Puppet {
     const L2 = this.thigh, far = Math.max(Math.abs(this.knee.L.y > .01 ? 0 : this.knee.L.z), Math.abs(this.knee.R.y > .01 ? 0 : this.knee.R.z)), h = Math.sqrt(Math.max(.02, L2 * L2 - Math.min(far, L2 * .94) ** 2)) - L2 + lift + dip + c.rise + br * .004; const H = b.hips; H.position.set(0, this.o.hips.y + h, this.o.hips.z + c.fore); const roll = c.roll + lean;
     H.quaternion.setFromEuler(eul.set(c.bend * .18 * D, c.twist * .15 * D, -roll * .5 * D)); b.spine.quaternion.setFromEuler(eul.set((c.bend * .42 + br * .7) * D, c.twist * .40 * D, -(roll * .3 + br2 * .8) * D)); b.chest.quaternion.setFromEuler(eul.set((c.bend * .40 + br * .9) * D, c.twist * .45 * D, -roll * .2 * D)); if (b.neck) b.neck.quaternion.setFromEuler(eul.set((c.nod * .45 - c.bend * .10) * D, c.turn * .45 * D, -c.tilt * .4 * D)); b.head.quaternion.setFromEuler(eul.set((c.nod * .55 + br2 * 1.2) * D, (c.turn * .55 + br2 * 1.5) * D, -c.tilt * .6 * D)); if (b.jaw) b.jaw.quaternion.setFromEuler(eul.set((this.open || 0) * D, 0, 0));
     R.updateMatrixWorld(true);
-    for (const s in SIDES) if (c[s]) this.arm(s, dt);
+    for (const s in SIDES) if (c[s] && this.len[s]) this.arm(s, dt);
     // thighs to the knees, shins flat behind them
     for (const s of ['L', 'R']) { const K = this.knee[s], t = b['thigh' + s], sh = b['shin' + s]; if (!t) continue; A.setFromMatrixPosition(t.matrixWorld); this.world(K.x, this.kneeUp + K.y, K.z, B); this.turnTo(t, this.o['shin' + s], C.subVectors(B, A)); t.updateMatrixWorld(true); q0.setFromEuler(eul.set(K.y * 150 * D, this.yaw, 0)); sh.parent.getWorldQuaternion(q1).invert(); sh.quaternion.copy(q1.multiply(q0)); }
     // the train lies on the floor whatever he does above it, and swings out behind when he turns

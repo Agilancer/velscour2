@@ -89,6 +89,11 @@ export class Hero extends Unit {
   aside(D) { const G = this.G; let best = null, v = 1e9; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832, X = Math.sin(a), Z = Math.cos(a); let d = .4; for (; d < 4.4; d += .4) { if (!G.nav.ok(this.x + X * d, this.z + Z * d)) { d = 9; break; } if (!G.danger(this.x + X * d, this.z + Z * d, .45)) break; } if (d > 4.4) continue; const w = d - (this.off && this.off.D === D ? (this.off.x * X + this.off.z * Z) * .5 : 0); if (w < v) { v = w; best = { D, x: X, z: Z }; } } this.off = best; return best; }
   /** Of twelve ways the one that leads furthest from all of them, if there is floor under it and nothing is about to land there. */
   wayOut(near) { const G = this.G, press = (x, z) => near.reduce((a, u) => a + (u.asleep ? .15 : 1) / ((u.x - x) ** 2 + (u.z - z) ** 2 + .6), 0); let best = null, v = press(this.x, this.z) * .8; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832, X = Math.sin(a), Z = Math.cos(a); if (![.8, 1.6, 2.5].every((d) => G.nav.ok(this.x + X * d, this.z + Z * d))) continue; const w = press(this.x + X * 2.5, this.z + Z * 2.5) + (G.danger(this.x + X * 2.5, this.z + Z * 2.5, .5) ? 5 : 0); if (w < v) { v = w; best = { x: X, z: Z }; } } return best; }
+  /** He stays where he is and strikes the guardian from there, if anything of his reaches so far: never a leap, a charge or a whirl; and through what he hides behind only what comes from above. */
+  holds() {
+    const G = this.G, t = G.boss; if (!t || t.dead || this.busy > 0) return null; const gap = this.dist(t) - this.r - t.r, clear = G.nav.clear(this.x, this.z, t.x, t.z); this.lookAt = this.tgt = t; if (this.smite >= 100 && gap < 9) { this.ult(); return null; } if (!this.form) for (const k of this.choices()) { if (['leap', 'dash', 'blink', 'whirl', 'summon', 'heal', 'trap', 'corpse', 'fissure', 'buff'].includes(k.kind) || gap > range(k) * .95 || (!clear && !['aoe', 'rain', 'zone', 'strike', 'curse', 'nova'].includes(k.kind))) continue; if (this.use(k, t.x, t.z, t)) { this.lately[k.id] = G.t; this.wove = 1; return null; } }
+    const b = this.basicK(); if (clear && gap < range(b) * .96) this.use(b, t.x, t.z, t); return null;
+  }
   /** The mind that plays. Returns where to walk, or nothing. */
   auto(dt) {
     this.near = HANDS_ON.has(this.basicK()?.kind);
@@ -96,7 +101,8 @@ export class Hero extends Unit {
     // out of the way of what is about to land
     const D = G.danger(this.x, this.z, .5); if (D && this.safe <= 0 && D.left < .95 && D.left > .05) { const w = this.aside(D); if (w) { this.dodging = .25; return w; } }
     const C = (G.siege || G.ship)?.call(this, dt); if (C !== undefined) return C;                                                 // where the wall needs him
-    const arm = G.wild?.fetch(this); if (arm) return this.toward(arm);                                                                                                 // a spear to throw back stands close by (live/wilds.js)
+    const arm = G.wild?.fetch(this); if (arm?.still) return this.holds();                                                          // in a shelter he stays where he is, and strikes from there
+    if (arm) return this.toward(arm);                                                                                                 // a spear to throw back stands close by (live/wilds.js)
     const near = G.around(this, this.x, this.z, 12).filter((u) => !u.asleep || this.dist(u) < 8.5);
     const pl = G.quests?.pull; if (pl) { if (Math.hypot(pl.x - this.x, pl.z - this.z) > pl.r && (this.pulled = (this.pulled || 0) + dt) < 6) return this.toward(pl); if (this.pulled >= 6 && (this.pulled += dt) > 9) this.pulled = 0; } else this.pulled = 0;     // a foe with a rule: to the lamp, or to what he is tied to (quest/traits.js)
     // badly hurt, nobody awake: a breath before the next door, never more than seven seconds of it

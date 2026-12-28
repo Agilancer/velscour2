@@ -19,7 +19,7 @@
    *He walked into the saint as well. He left her a copper.*  
    *Here he fought a pillar, for some time. The pillar lost.*
 2. **A named foe**: Somebody is still in the pot (The Hero in the Pot, "Two for one": a Hymn Husk, who drops it, every few blows)
-   *(rises)* Stand still, coward! Where are you? Why is it always dark?
+   *(rises)* Stand still, you bastard! Where are you? Why is it always dark?
    *(falls)* Did it hold?
 
 **The end** (back with Marta)  
@@ -145,7 +145,7 @@ In the book: *The hanged on the Gallows Road no longer turn on their ropes. It w
    *Under the leather is writing: My father taught me iron, end to end.*  
    *Under this one: He had no time for what I had to say.*
 2. **A named foe**: The third axe is in use (at Gallows Road; A Satisfied Customer, "It has a very good edge": a Red Bailiff, who drops it, every few blows)
-   *(rises)* Best axe I ever had! It took two of my fingers! Look!
+   *(rises)* Best bloody axe I ever had! It took two of my fingers! Look!
    *(falls)* It turned. It always turns. Look under the leather.
    *And on the third: I wrap them badly, so that he must mend.*
 3. **Hand over**: Take the axes to Garrick (three axes)
@@ -1172,7 +1172,7 @@ In the book: *Nobody in the Hollow has said a word about it. The next morning th
 ## The people
 
 - **Varrow the Rimebound** (`varrow`), In the axe on the wall. a great two-handed axe, rime on both blades, hung on what is left of seven chains over a dry bucket; an apron over it *...good morning... he said... / ...I am waiting... for something... it is not the bucket...*
-- **Barley** (`beast_dog_hound`), Dog. Eats.. a brown hound who belongs to whoever is chewing *Woof! / ...food?*
-- **Scamp** (`beast_dog_terrier`), Dog. Bites.. a small rough terrier who guards one place and lets nobody near it *Grrf. / Woof!*
-- **Shep** (`beast_dog_shepherd`), Dog. Counts.. a black and white sheepdog, two paces behind Rowena wherever she goes *Woof. / He looks at you, and then behind you.*
+- **Barley** (`beast_dog_hound`), A dog, always hungry. a brown hound who belongs to whoever is chewing *Woof! / ...food?*
+- **Scamp** (`beast_dog_terrier`), A dog, on guard. a small rough terrier who guards one place and lets nobody near it *Grrf. / Woof!*
+- **Shep** (`beast_dog_shepherd`), A dog, looking for sheep. a black and white sheepdog, two paces behind Rowena wherever she goes *Woof. / He looks at you, and then behind you.*
 

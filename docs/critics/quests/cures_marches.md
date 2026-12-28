@@ -53,3 +53,27 @@ What each critic asked for in [`src/data/quests/marches.js`](../../../src/data/q
 | the book | story: nine of twenty begin at the Broken Banner | Not done: they are its people. Seven of them now go out into No King's Land in the middle |
 | the book | comedy: the noon cow as a gag from quest to quest | Not done: the cow has gone. Legs and the bread do travel |
 | the book | comedy: more for Josse Alder, Brida Coull | Done, among what they say when nobody asks |
+
+## After round two
+
+No person has played these. The examiner has been through every quest on paper; `m_horn` was also played to the end by `tools/tests/quests.js`, without pictures. `m_cart` and `m_post` could not be: their place is not built.
+
+| id | who asked | what was done |
+|---|---|---|
+| `m_horn` | design REJECT: wolves answer | Done: `of` footmen and pikemen. They do not stand meekly (`spare`), as `h_regret` and `v_names` have that; they are angry, for one is late |
+| `m_horn`, `m_place`, `m_wave`, `m_front` | the examiner: no `after` | Done; in `m_horn` and `m_front` by what was chosen. **The game does not say them yet:** it reads `after` only where a person gives the quest, and these four begin with a thing |
+| `m_onions` | story: hatred; tact | The groom has lost two brothers and says so. The book as comedy wrote it, and now it is about them |
+| `m_place` | bus: the hat | Cut; the first line says who is who |
+| `m_sum` | story: one of them should have a face | Done |
+| `m_stake` | story: cut the explanation | Done |
+| `m_five` | design: somebody fills the gap | Done: from a tent, very low |
+| `m_post` | design: twelve; bus: Tam Fallow stands in the way | Done. He is spoken of afterwards |
+| `m_post`, `m_earlier` | comedy: "got as far as" is Mr Lull's | Done |
+| `m_cart` | design: who comes; comedy: "do not tell her" | Done, both |
+| `m_over`, `m_grave` | comedy: a line each | Done. Number Nine says his himself, for `after` is spoken by the giver |
+| `m_news` | comedy: the lair throws cows | It does not any more (story) |
+| book | bus: somebody who likes the war | Rhoda Coyle |
+| book | comedy: always the same colonel | Brida Coull has noticed |
+| book | comedy: the language of soldiers | `m_boot`, `m_onions`, `m_stake`, `m_five`, `m_cart`, `m_over` |
+| book | nine | Gone from `m_place`, `m_post`, `m_egg`, `m_grave`. Number Nine keeps his grave, and the siege its ninety years |
+| book | design: a line that breaks | Not done: a new quest |

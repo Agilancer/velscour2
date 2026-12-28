@@ -47,3 +47,30 @@ Order: [`briefs/quest_cures.md`](../../briefs/quest_cures.md). Critics: story, d
 - Idle talk (canon B: Stevie, the children, Rowan's beard) lies in `src/data/hollow.js`: not done, not my file.
 - The twelve Tuesdays: not a comma.
 - New flag: `rose_held` (she sees it in the same quest; nobody else reads it).
+
+## After round two
+
+No person has played these. The examiner has been through every quest on paper; `h_wake`, `h_glass`, `h_boat`, `h_note`, `h_toll`, `h_pot` and `h_excuse` were also played to the end by `tools/tests/quests.js` (the first five with the second answer), without pictures: nobody has looked at them.
+
+| id | who asked | what was done |
+|---|---|---|
+| `h_wake` | design REJECT: there is no dog there | Done, without a new word in the engine: Barley, Scamp and Shep stand in `PEOPLE` under the names of their models, so that `give` and `meet` go to the real ones. Three steps, one dog each |
+| `h_glass` | design REJECT, bus REJECT: the sack, and what is in it | Done. The ring bought the flour, and it says so; whoever carries it takes it to Bess |
+| `h_glass` | story: one of the three lies could be a bad one | Done. Zafir has sold the ring to the Duke, as a diamond, for twice the money. The Duke paid for the bread |
+| `h_boat` | design REJECT: four steps | Done: down the whole lane to the last house, and they take off their hats |
+| `h_note` | design REJECT: the good morning is not mine | Done: a choice before the axe. Whoever says nothing learns what the note was for. The critic's end, "by your first name", was not taken: nobody uses the hero's name (STORY 5) |
+| `h_note` | bus: that the saint is the axe | Done, first line |
+| `h_line` | story, comedy: the caption; let her feel it | Done, both |
+| `h_toll` | design: let me pick it up | Done: the rope is a thing, and it is dry |
+| `h_pot` | design: he should walk into walls | `fumbles`. Walking into walls: no such trait |
+| `h_half` | design: she fights in another body | Not done: the duel takes a foe's body (`src/quest/steps.js`) |
+| `h_castle`, `h_dent` | comedy: a line each | Done |
+| `h_duchy` | bus: the line about the roof | Cut |
+| `h_poem` | bus: the line looks like a label | Done |
+| `h_floor`, `h_nails` | bus: still shut | Left. Chapter 11 opens them |
+| `h_excuse` | story, bus: somebody who does not want me back | A fourth sheet, by Nell. Whoever has not been at the door yet takes it for rudeness. The last line, which explained the captain, is cut |
+| `h_nails` | hands off | Not a comma |
+| book | everything bites | The saint in the window sings, and then hits. Scamp, the toe, the rose and the tenant still bite |
+| book | nine | Gone from `h_shroud` (twenty-three letters), `h_count`, `h_duchy`, `h_grief` (title too), `h_floor` |
+| book | washed mouths | `h_pot`, `h_poem`, `h_line`, `h_excuse`. No more: the grief of this town is quiet |
+| book | design: that something can be seen afterwards | Not done: engine |

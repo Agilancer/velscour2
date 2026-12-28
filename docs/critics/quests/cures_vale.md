@@ -43,3 +43,30 @@ Order: [`briefs/quest_cures.md`](../../briefs/quest_cures.md). Critics: story, d
 - *Tall lady* stays with Eli Thorpe and Mr Tidd: story and canon allow it.
 - Things that stay changed in a place (designer): not done, not a matter of words.
 - Flags are as they were. New person: `last_bearer`, who only speaks.
+
+## After round two
+
+No person has played these. The examiner has been through every quest on paper; `v_stone`, `v_word` and `v_debt` were also played to the end by `tools/tests/quests.js`, without pictures: nobody has looked at them.
+
+Nothing was rejected. The story editor counted twelve secret kindnesses; four of them are none any more.
+
+| id | who asked | what was done |
+|---|---|---|
+| `v_stone` | story: the turn is given away in the offer | Done. The mason measures and says "No, nothing"; one finds it out when it stands |
+| `v_debt` | story: somebody no good, who is missed | Done. Gilpin Lodge lied, drank the tea and stole a cup every Saturday; he pays with the cups |
+| `v_debt` | design: he pays as he is hit | Not done: no such deed |
+| `v_lean` | story: one tune | Each sister ties apples on her own side, and cuts the other's off. The bandages stay |
+| `v_sleeve` | story: one tune | Flora is furious: nobody asked her |
+| `v_word` | comedy: a liar; story: one tune | The wolf was there for a week. The rest of the time Bet was at her sister's, who has a bath. She owns up afterwards |
+| `v_word` | comedy: the smell; design: the door is in another room | Done. `where: 'here'` |
+| `v_word`, `v_noise` | story: not one after the other | They stand in two places |
+| `v_noise` | comedy: her best line where nobody stops | Done otherwise: she shouts it as one comes back. At the drum she is not there to say it |
+| `v_band` | comedy: the dust | Done, with one leg left in |
+| `v_next` | bus: one turn too many | Shorter. The two letters stay |
+| `v_late`, `v_dig` | last lines that explain | Cut |
+| `v_buttons` | comedy: teeth in a hem | Pennies, in pairs |
+| `v_lamp`, `v_sleeve`, `v_debt` | story: years in the offers | Gone |
+| `v_ticket` | design: the coat should come back in his hands | Not done: engine (`redeem`, `src/quest/quests.js`) |
+| `v_names` | bus: "strike nobody" large on the screen | It is in the label; larger is the interface's business |
+| book | nine | Gone from `v_late`, `v_hair`, `v_four`, `v_dig`, `v_red`, `v_debt`. Stays: the bride's nine hundred years (the land has them), `v_sheaf` (the sum), `v_water`, `v_door` (hands off) |
+| book | bus: young people; design: somebody who deceives me | Not done: no new people. Nobody in the Vale lies to the hero's harm yet; Bet and the mason lie to his face |

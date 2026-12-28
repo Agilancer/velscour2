@@ -3,17 +3,21 @@
 //
 // For whoever writes the next books:
 // · rose_glove (h_roses): the hero carries a glove for the left hand, from Rosette, "for whoever it is". It is Averil's size. Meant to be remembered in the MARCHES, at the second meeting. Rosette has not said whom she thinks of, and nobody here says it for her.
-// · letters_out / letters_buried (h_shroud): were Abel Tolliver's nine undelivered letters handed out, or sewn into his coat again? Wenna would want to know. abel_named (h_stone): his stone has his name on it, twelve letters by twelve hands.
+// · letters_out / letters_buried (h_shroud): were Abel Tolliver's twenty-three undelivered letters handed out, or sewn into his coat again? Wenna would want to know. abel_named (h_stone): his stone has his name on it, twelve letters by twelve hands.
 // · nail_out / nail_in / nail_left (h_nails): what the hero did at the nailed-up door before knowing whose it was. Meant for chapter 11. The smith is the only one who put no nail in.
 // · grief_back / grief_kept (h_grief): does Halvard know that he had a wife?
 // · table_north (sand.js) is about the same well as h_well and h_line. What knocks there is never said: Nan has it in the palm of her hand, Ferris in his thumb, and it is one knock.
 // Nineteen end at home, because this is home: one comes back here anyway, and there somebody is standing with the last line in their hand. The others end where one happens to be.
-// Not everybody is ashamed: Nell (h_nails) has slept well since. Prince Rowan (h_toll) has struck one blow, on his horn. Bjorn (h_excuse) is dead in writing, and drinks.
+// Not everybody is ashamed: Nell (h_nails) has slept well since, and would sooner that the hero had not come back; she says it once in writing (h_excuse), and only whoever has seen the door can read it. Zafir (h_glass) makes a profit. Prince Rowan (h_toll) has struck one blow, on his horn. Bjorn (h_excuse) is dead in writing, and drinks.
 // The smith and the axe: h_boots, h_bucket, h_exam, h_note, in that order. Captain Vane: h_excuse, h_regret, h_relief. The wake: h_wake, h_shroud, h_stone. The boot of h_boots walks on in h_toll.
 export const PEOPLE = {
   // The voice in the axe on the smith's wall (AXE in hollow.js). He speaks and he signs; one never walks up to him.
   varrow: { name: 'Varrow the Rimebound', job: 'In the axe on the wall', look: 'a great two-handed axe, rime on both blades, hung on what is left of seven chains over a dry bucket; an apron over it', k: 'knight', model: 'w_glacier_axe',
     say: ['...good morning... he said...', '...I am waiting... for something... it is not the bucket...'] },
+  // The three dogs of the town, by the names of their models: so the real ones are found (Quests.body), and no second dog is put beside them.
+  beast_dog_hound: { name: 'Barley', job: 'A dog, always hungry', look: 'a brown hound who belongs to whoever is chewing', k: 'beast', act: ['stand'], model: 'beast_dog_hound', say: ['Woof!', '...food?'] },
+  beast_dog_terrier: { name: 'Scamp', job: 'A dog, on guard', look: 'a small rough terrier who guards one place and lets nobody near it', k: 'beast', act: ['stand'], model: 'beast_dog_terrier', say: ['Grrf.', 'Woof!'] },
+  beast_dog_shepherd: { name: 'Shep', job: 'A dog, looking for sheep', look: 'a black and white sheepdog, two paces behind Rowena wherever she goes', k: 'beast', act: ['stand'], model: 'beast_dog_shepherd', say: ['Woof.', 'He looks at you, and then behind you.'] },
 };
 export const HALTS = {};
 
@@ -30,7 +34,7 @@ export const QUESTS = [
         ['t_column_broken', 'Red glaze on the stone, at the height of a head.'],
         ['t_weeper_statue', 'He walked into the saint as well. He left her a copper.'],
         ['t_column_stump', 'Here he fought a pillar, for some time. The pillar lost.'] ] },
-      { do: 'slay', foe: 'hymn_husk', name: 'The Hero in the Pot', title: 'Two for one', size: 1.2, rise: 'Stand still, coward! Where are you? Why is it always dark?', fall: 'Did it hold?', label: 'Somebody is still in the pot' } ],
+      { do: 'slay', foe: 'hymn_husk', name: 'The Hero in the Pot', title: 'Two for one', size: 1.2, trait: 'fumbles', rise: 'Stand still, you bastard! Where are you? Why is it always dark?', fall: 'Did it hold?', label: 'Somebody is still in the pot' } ],
     end: ['And the pot?', ['hero', 'Not a crack.'], 'I said that it was a good pot.', 'I could have said: go home. I said: two for one.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'A Good Pot', slot: 'helm', text: 'He said that he had only the one head, so she still has the other. It stands on the shelf with its face to the wall.' } },
     hour: 'First thing. Nobody has ever needed an urn before breakfast.', after: ['What do you want it for? I ask that now. I ask it first.'],
@@ -39,16 +43,17 @@ export const QUESTS = [
   // The captain wants names for a watch, and has got excuses.  Leaves: warm, and a little ashamed on behalf of the captain.  A very small roll call, and a writing lesson.
   // True: the one man who would have signed carried the boards, and cannot read, and nobody told him what they said.  Believed: nobody in this town will.
   { id: 'h_excuse', name: 'Nobody Could, Just Now', by: 'npc_captain', at: 'herrington_hollow', need: { done: ['l_face'] },
-    offer: ['Watch: one, and that is you. I have put up three sheets for names.', 'An hour each. That is all I ask. It is for the town watch.', 'They have hung since Monday. Bring me whoever has signed. By the ear.'],
+    offer: ['Watch: one, and that is you. I have put up four sheets for names.', 'An hour each. That is all I ask. It is for the town watch.', 'They have hung since Monday. Bring me whoever has signed. By the ear.'],
     yes: 'I will look at the sheets.', no: 'Later, Captain.',
     steps: [
       { do: 'follow', label: 'Read the sheets: {n} of {of}', signs: [
         ['h_notice_board', 'I am unable. I died on Friday. Yours sincerely, Bjorn.'],
         ['h_notice_board', 'Somebody has drawn the captain without his breeches. They have been generous.'],
-        ['h_notice_board', 'I would, but I know myself. I would run. Put down my brother.'] ] },
+        ['h_notice_board', 'I would, but I know myself. I would run. Put down my brother.'],
+        ['h_notice_board', 'Put the new face down for all of it. I did my bit. Nell.'] ] },
       { do: 'meet', who: 'folk_ulf', label: 'Ask the man who put them up', lines: ['I hung them straight. I stood by each one until dark. It seemed polite.', ['hero', 'You have not signed.'], 'I cannot read it. Does it want something?', ['hero', 'An hour.'], 'Is that all? I thought that it was a tax.'] },
       { do: 'order', where: 'side', label: 'Show Ulf how his name goes', things: ['h_smith_kit', 'h_gate_post', 'h_fence'], rhyme: 'It begins like a horseshoe. Then a post. Then half a gate.' } ],
-    end: ['Excuses, plenty. Names, one. Ulf.', 'He carried those boards. I stood there and told him where.', 'It did not come into my head to ask him.'], home: true,
+    end: ['Excuses, plenty. Names, one. Ulf.', 'He carried those boards. I stood there and told him where.'], home: true,
     pay: { gold: 1, xp: 1 }, hour: 'Any of them. If somebody tells me when it is over.', who: 'folk_ulf', after: ['He has signed. It goes across three hours. I have let it stand.'],
     book: 'Ulf can write his name now. It is on the boards, the pump, the mule, and the door of the captain.' },
 
@@ -59,7 +64,9 @@ export const QUESTS = [
     yes: 'I will find out who he was.', no: 'Not now, Mother.',
     steps: [
       { do: 'listen', who: ['folk_cael', 'folk_maeve'], label: 'Hear what the mourners know', lines: [['folk_cael', 'Thirty years, never late. I was sick on him once. He blamed the rain.'], ['folk_maeve', 'Did you never ask him in?'], ['folk_cael', 'I thought that you had.']], then: [['it', 'In his coat: dog biscuits, in paper, and on each paper a name.']] },
-      { do: 'find', what: 'l_knucklebone', n: 3, as: 'lay', label: 'Take his biscuits round: {n} of {of}', lines: ['Barley eats it, and the paper. Then he looks behind you for somebody.', 'Scamp bites you first. Then he sits at your left, where the bag was.', 'Shep does not want his. He goes and lies down by the coffin.'] } ],
+      { do: 'give', who: 'beast_dog_hound', what: 'a dog biscuit', label: 'Take his biscuits round: Barley', lines: [['it', 'Barley eats it, and the paper. Then he looks behind you for somebody.']] },
+      { do: 'meet', who: 'beast_dog_terrier', label: 'Take his biscuits round: Scamp', lines: [['it', 'Scamp bites you first. Then he sits at your left, where the bag was.']] },
+      { do: 'give', who: 'beast_dog_shepherd', what: 'a dog biscuit', label: 'Take his biscuits round: Shep', lines: [['it', 'Shep does not want his. He looks towards the coffin, and howls.']] } ],
     end: [['hero', 'He knew the name of every dog in the town.'], 'Then he was the post.', 'Scamp is mine. I do not believe I ever told anybody that.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'Trousers of the Post', slot: 'legs', text: 'In the left pocket are crumbs. He was never bitten in thirty years, and everybody put it down to luck.' } },
     hour: 'Between the last one and the next. It is about as long as a pipe.', after: ['I have written: the Post. It is what we shouted after him.'],
@@ -86,9 +93,9 @@ export const QUESTS = [
     yes: 'I will fetch them.', no: 'Not today.',
     steps: [
       { do: 'find', at: 'gallows_road', what: 'w_pit_axe', n: 2, as: 'take', label: 'Axes with a bad grip: {n} of {of}', lines: ['Under the leather is writing: My father taught me iron, end to end.', 'Under this one: He had no time for what I had to say.'] },
-      { do: 'slay', at: 'gallows_road', foe: 'red_bailiff', name: 'A Satisfied Customer', title: 'It has a very good edge', size: 1.35, trait: 'fumbles', rise: 'Best axe I ever had! It took two of my fingers! Look!', fall: 'It turned. It always turns. Look under the leather.', label: 'The third axe is in use', then: [['it', 'And on the third: I wrap them badly, so that he must mend.']] },
+      { do: 'slay', at: 'gallows_road', foe: 'red_bailiff', name: 'A Satisfied Customer', title: 'It has a very good edge', size: 1.35, trait: 'fumbles', rise: 'Best bloody axe I ever had! It took two of my fingers! Look!', fall: 'It turned. It always turns. Look under the leather.', label: 'The third axe is in use', then: [['it', 'And on the third: I wrap them badly, so that he must mend.']] },
       { do: 'give', who: 'npc_weapons', what: 'three axes', label: 'Take the axes to Garrick', lines: [['hero', 'There is writing under the grips.'], 'There is one of his over the door. I meant to mend it.'] } ],
-    end: [['it', 'Under the leather: He takes the leather off. He looks, one day.'], 'Twelve winters that has hung there.', 'I told everybody that he could not wrap a grip.'],
+    end: [['it', 'Garrick cuts. It says: He takes the leather off. He looks, one day.'], 'Twelve winters that has hung there.', 'I told everybody that he could not wrap a grip.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Badly Wrapped', slot: 'weapon', text: 'It turns in the hand, so that sooner or later one has to look why.' } },
     hour: 'After closing. I read until late. I am slow at it.', after: ['I have written back. Under a grip. It does not rhyme yet.'],
     book: 'Garrick has taken the leather off every axe in the shop. He says that it is because of the damp.' },
@@ -108,13 +115,13 @@ export const QUESTS = [
   // A tailor has cut a shroud, and the dead man is too heavy for it.  Leaves: an argument, for the rest of the evening.  The post, undelivered.
   // True: he knew bad news by its weight, and kept it, and let them go on hoping; it was love, and it was not his to give.  Believed: he was only stout.
   { id: 'h_shroud', name: 'Heavier Than He Looked', by: 'folk_perrin', at: 'herrington_hollow', need: { done: ['h_wake'], felled: ['ruined_temple'] },
-    offer: ['He weighs more dead than alive, and he leaks. I have spoken to him.', 'Nine letters, sewn into his coat. All bad news. He never gave them.', 'He knew it by the weight. He told people: no letter today.', 'One is for the weaver. Go and listen to her before you say anything.'],
+    offer: ['He weighs more dead than alive, and he leaks. I have spoken to him.', 'Twenty-three letters, sewn into his coat. All bad news. He never gave them.', 'He knew it by the weight. He told people: no letter today.', 'One is for the weaver. Go and listen to her before you say anything.'],
     yes: 'I will listen to her.', no: 'Not today.',
     steps: [
       { do: 'listen', who: ['folk_ottilie', 'folk_tomas'], label: 'Listen to the weaver', lines: [['folk_tomas', 'Another shirt? That makes seven.'], ['folk_ottilie', 'He will want one when he writes. It is only the roads.'], ['folk_tomas', 'This one is bigger.'], ['folk_ottilie', 'He will have grown.']] },
-      { do: 'choose', title: 'Nine letters, nine doors', lines: [['folk_perrin', 'It was kind, and it was theft. Shall I sew them in again?']], opts: [
+      { do: 'choose', title: 'Twenty-three letters, all of them bad', lines: [['folk_perrin', 'It was kind, and it was theft. Shall I sew them in again?']], opts: [
         { name: 'Sew them in again', line: 'They go down with him, and nobody will ever know.', usual: true, flag: 'letters_buried', say: [['folk_perrin', 'I shall cut the shroud wider. He was a vain man. So am I.']], end: ['He is heavy again. I have made it wider. Nobody will ask.'], book: 'Ottilie is at the eighth shirt. It is the best of them.' },
-        { name: 'Take them round', line: 'Nine people will stop looking up when it knocks.', flag: 'letters_out', say: [['folk_perrin', 'Then go to her last. Let her finish the sleeve.']], steps: [
+        { name: 'Take them round', line: 'Twenty-three people will stop looking up when it knocks.', flag: 'letters_out', say: [['folk_perrin', 'Then go to her last. Let her finish the sleeve.']], steps: [
             { do: 'find', what: 'l_scroll', n: 3, as: 'lay', label: 'Letters to the doors: {n} of {of}', lines: ['He thanks you. He puts it behind the clock, and does not open it.', 'She throws it in your face. Then she goes after it on her knees.', 'Ottilie bites off the thread first. The sleeve is finished.'] } ],
           end: ['Now the shroud fits. I never knew that paper was so heavy.'], book: 'Ottilie sells shirts now. There are seven, in seven sizes, and nobody haggles.' } ] } ],
     end: ['He is heavy again. I have made it wider. Nobody will ask.'], home: true,
@@ -159,7 +166,8 @@ export const QUESTS = [
         ['h_fence', 'One boot, one bare foot. That was last week.'],
         ['h_gate_post', 'Two boots. He has wiped them on the grass.'],
         ['h_signpost', 'An end of rope, bitten through. A tooth is still in it.'] ] },
-      { do: 'stay', who: 'folk_brina', sec: 24, label: 'Wait at the gate with Brina', lines: ['My first year. He was two coppers short, so we hanged him.', 'They put coppers on his eyes. So now he had it.', ['it', 'The gate opens by itself. Somebody wipes his feet. Both of them.'], 'It was the LAW! I was young, and I had a book!', ['it', 'Something is laid on the plank. It is a rope, very neatly coiled.']] } ],
+      { do: 'stay', who: 'folk_brina', sec: 24, label: 'Wait at the gate with Brina', lines: ['My first year. He was two coppers short, so we hanged him.', 'They put coppers on his eyes. So now he had it.', ['it', 'The gate opens by itself. Somebody wipes his feet. Both of them.'], 'It was the LAW! I was young, and I had a book!', ['it', 'Something is laid on the plank. The boots go away again.']] },
+      { do: 'find', what: 'v_oss_coil', where: 'here', as: 'take', label: 'See what he has left', lines: ['His rope, neatly coiled. It is dry. He has had it by a fire.'] } ],
     end: [['folk_brina', 'He has brought it back.'], ['folk_brina', 'I shall have to cross him out. He is paid up.']],
     pay: { gold: 1, xp: 1, thing: { name: 'Two Coppers, Cold', slot: 'ring', text: 'They were laid on his eyes so that he should rest. He owed it, and could not.' } },
     hour: 'When the horses are in, at the gate. If he comes by, I should like to be there.', who: 'folk_brina', after: [['folk_brina', 'He came by. He nodded. I nodded.']],
@@ -203,7 +211,7 @@ export const QUESTS = [
     offer: [['folk_pip', 'That is the castle. It is not ready. Mind the moat.'], ['folk_pip', 'It wants stones from the Barrow. There are kings under those.'], ['folk_pip', 'I am not allowed out of the gate. You are, though.']],
     yes: 'I will bring stones.', no: 'Another time.',
     steps: [
-      { do: 'find', at: 'thornwood_barrow', what: 'p_cairn', n: 2, as: 'take', where: 'side', wakes: 'barrow_wight:1', label: 'Stones from the Barrow: {n} of {of}', lines: ['A round one. A king has his hand round it. You break two fingers.', 'A flat one. There is hair on it, and some of the head.'] },
+      { do: 'find', at: 'thornwood_barrow', what: 'p_cairn', n: 2, as: 'take', where: 'side', wakes: 'barrow_wight:1', label: 'Stones from the Barrow: {n} of {of}', lines: ['A round one. A king has it for a pillow. He wants it back.', 'A flat one. There is hair on it, and some of the head.'] },
       { do: 'give', who: 'folk_pip', what: 'two stones', label: 'Bring Pip the stones', lines: ['That one was somebody. That one has hair on it. That is the thatch.', ['hero', 'There is no gate in it.'], 'No. With a gate they come and take you away.', ['hero', 'So how do I get in?']] } ],
     end: [['folk_pip', 'You cannot. Somebody has to ask you.'], ['folk_pip', 'You are asked.']],
     pay: { gold: 1, xp: 1, thing: { name: 'Half a Bun', slot: 'amulet', text: 'He had eaten the other half before he thought of you. There is a beetle with it, to make up.' } },
@@ -234,8 +242,8 @@ export const QUESTS = [
       { do: 'carry', what: 'beast_rabbit', name: 'A rabbit, asleep', rule: 'asleep', at: 'forsaken_wilds', where: 'way', label: 'Carry the rabbit, and do not wake it', lines: { up: 'You are red to the elbow. The rabbit sighs, and turns over.', hurt: 'One ear goes up.', out: 'Still asleep. It has missed the whole thing.' } } ],
     end: ['One! Did you hear him? He got to one!', 'I went back up and counted the bells you brought. Sixty.', 'I had hoped for fifty-nine.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'Wool, the Last of It', slot: 'shoulders', text: 'From sixty sheep, saved in a drawer. Shep is to be allowed to smell it if he asks.' } },
-    hour: 'When he counts. I am up anyway, and move my lips.', after: ['Nine this morning. He came in to tell me. He is exhausted.'],
-    book: 'It was one rabbit. Then it was nine, and then it was forty. Shep has never been so tired, or so happy.' },
+    hour: 'When he counts. I am up anyway, and move my lips.', after: ['Seven this morning. He came in to tell me. He is exhausted.'],
+    book: 'It was one rabbit. Then it was seven, and then it was forty. Shep has never been so tired, or so happy.' },
 
   // Two men are throwing dice for a duchy, and both of them cheat, to lose.  Leaves: in high spirits, and wanting soup.  A farce with one grown-up in it.
   // True: whoever wins has to feed the people on it, and both have been to look, and one has been for the rent.  Believed: the Duke is a gambler and is being robbed.
@@ -243,10 +251,10 @@ export const QUESTS = [
     offer: ['Step closer, you have an honest face! I need it for a moment.', 'I am winning, friend. Every throw! I cannot stop it!', 'Watch the Duke. Somebody is cheating, and it is not only me.'],
     yes: 'I will watch the dice.', no: 'Not today.',
     steps: [
-      { do: 'listen', who: ['folk_halric', 'npc_gamble'], label: 'Watch the dice', lines: [['folk_halric', 'Three ones! What rotten luck. The duchy stays with you.'], ['npc_gamble', 'I saw you turn those, Your Grace. I had turned mine first.'], ['npc_gamble', 'There is no roof on it, and they all asked me for bread.']] },
+      { do: 'listen', who: ['folk_halric', 'npc_gamble'], label: 'Watch the dice', lines: [['folk_halric', 'Three ones! What rotten luck. The duchy stays with you.'], ['npc_gamble', 'I saw you turn those, Your Grace. I had turned mine first.']] },
       { do: 'meet', who: 'folk_ysabet', label: 'Tell the Duchess', lines: ['Are they still at it? Give me those.', ['it', 'She throws once. She does not look at the dice.'], 'Mine. Now I should like to see it, please. You may walk in front.'] },
-      { do: 'lead', who: 'folk_ysabet', at: 'forsaken_wilds', where: 'gate', to: 'end', label: 'Show the Duchess her duchy', lines: { up: 'So this is mine. What a very strong smell of goblin.', on: ['That one is squatting on my boundary. I do not think he is surveying.'], fear: 'Stand up straight. They are only lodgers.', out: 'No roof. Quite right. And who are all of you?' }, then: [['it', 'Nine people stand up out of the nettles. One has put on a tie.'], ['it', 'He says: the Duke comes on the first, Your Grace. For the rent.']] },
-      { do: 'slay', foe: 'den_mother', at: 'forsaken_wilds', where: 'end', name: 'The Sitting Tenant', title: 'Nine years in arrears', size: 1.5, rise: 'Nine years without rent! I have eaten three bailiffs! I LIKE it here!', fall: 'Then fix the roof.', label: 'Give the Sitting Tenant notice' } ],
+      { do: 'lead', who: 'folk_ysabet', at: 'forsaken_wilds', where: 'gate', to: 'end', label: 'Show the Duchess her duchy', lines: { up: 'So this is mine. What a very strong smell of goblin.', on: ['That one is squatting on my boundary. I do not think he is surveying.'], fear: 'Stand up straight. They are only lodgers.', out: 'No roof. Quite right. And who are all of you?' }, then: [['it', 'Seven people stand up out of the nettles. One has put on a tie.'], ['it', 'He says: the Duke comes on the first, Your Grace. For the rent.']] },
+      { do: 'slay', foe: 'den_mother', at: 'forsaken_wilds', where: 'end', name: 'The Sitting Tenant', title: 'Fourteen years in arrears', size: 1.5, rise: 'Fourteen years without rent! I have eaten three bailiffs! I LIKE it here!', fall: 'Then fix the roof.', label: 'Give the Sitting Tenant notice' } ],
     end: ['Ruined, friend! Both of us! She is feeding them! With our money!', ['folk_ysabet', 'Onions, on the first. You two will carry them.']], home: true,
     pay: { gold: 2, xp: 2, thing: { name: 'Ermine, Turned', slot: 'shoulders', text: 'She has cut out the crest for a duster. What is left is warmer without it.' } },
     hour: 'Sunset. You can see all of it then, and none of the details.', who: 'folk_ysabet', after: ['I have never lost so well. I may stop playing. Toss you for it?'],
@@ -273,8 +281,8 @@ export const QUESTS = [
     yes: 'Give me the line.', no: 'Not this evening.',
     steps: [
       { do: 'meet', who: 'folk_bramble', label: 'Ask Nan Bramble to supper', lines: ['Supper? With whom?', ['hero', 'With Ferris.'], 'The one who chews? Well. A quarter of an hour. My hand is cold.'] },
-      { do: 'stay', who: 'folk_ferris', sec: 18, knock: true, label: 'Hold the line for Ferris', lines: ['I have washed. And I have borrowed a tooth for the evening.', ['it', 'The line hangs straight. Whatever is on it is bigger than the pond.']], answer: [['it', 'And from the well, up the lane, at once: the same knock.'], ['hero', 'It is one thing. It lies under the whole town.']] } ],
-    end: ['She shouts.', ['folk_bramble', 'He eats with his mouth open.'], 'Again on Sunday, she says. I had not asked. She shouted it.'], home: true,
+      { do: 'stay', who: 'folk_ferris', sec: 18, knock: true, label: 'Hold the line for Ferris', lines: ['I have washed. And I have borrowed a tooth for the evening.', ['it', 'The line hangs straight. Whatever is on it is bigger than the pond.']], answer: [['it', 'And from the well, up the lane, at once: the same knock.'], ['hero', 'It knocked up there as well.'], ['it', 'He looks at the line, and then up the lane.']] } ],
+    end: ['She shouts.', ['folk_bramble', 'He broke wind over the soup, dear. I felt it through the table.'], 'Again on Sunday, she says. I had not asked. She shouted it.'], home: true,
     pay: { gold: 2, xp: 2, thing: { name: 'A Turn of Fishing Line', slot: 'ring', text: 'Wound twice round the finger. One feels it there, now and then, evenings.' } },
     hour: 'When there is mist. Then nobody can see that I have no hook.', after: ['Forty years I have sat here. She was forty yards away the whole time.'],
     book: 'He has moved his stool a yard up the bank. She has moved hers a yard down the lane. At this rate it will be spring.' },
@@ -371,28 +379,29 @@ export const QUESTS = [
     yes: 'I will wear it.', no: 'Find somebody else.',
     steps: [
       { do: 'slay', foe: 'grave_lord', at: 'moonlit_necropolis', where: 'far', name: 'King Osmund, Twice Buried', title: 'A king of the old school', size: 1.5, must: 'struck', rise: 'Hit back, or I hit harder! I once hit a man into another county!', fall: 'HA! Did it ring? Tell them who it was! Osmund! With one S!', label: 'Let a king hit you' },
-      { do: 'stay', who: 'folk_agnes', sec: 22, label: 'Let the Dowager look at the dent', lines: ['Too hard, child. That is a quarrel.', ['npc_armor', 'Then show me. I shall put it on. I am his height.'], 'A little to the left. And stop holding your breath.', ['it', 'The old woman lays her chin where the dent was. She stands like that.']] } ],
+      { do: 'stay', who: 'folk_agnes', sec: 22, label: 'Let the Dowager look at the dent', lines: [['folk_rowan', 'King Osmund? He was mine. I had loosened him.'], 'Too hard, child. That is a quarrel.', ['npc_armor', 'Then show me. I shall put it on. I am his height.'], 'A little to the left. And stop holding your breath.', ['it', 'The old woman lays her chin where the dent was. She stands like that.']] } ],
     end: ['Nobody ever hit him there. Every evening, she says. Thirty years.', 'She is coming again tomorrow. I said that I would hold still.'], home: true,
     pay: { gold: 2, xp: 2, thing: { name: 'Breastplate, Without the Dent', slot: 'chest', text: 'The same steel, to the same measure, and quite smooth. Give it thirty years.' } },
     hour: 'Evenings. I am standing there anyway, and am not to move.', after: ['Hold still, I tell everybody. It is harder than I thought.'],
     book: 'There is the beginning of a dent in Stevie\'s own breastplate, high up on the left. She has not beaten it out.' },
 
-  // A jeweller is about to be cheated by a king, and wants a witness.  Leaves: one would like to have been cheated by either of them.  A piece of bad business between gentlemen.
-  // True: the ring is glass; the King knows it, the jeweller knows it, and each is being kind; and the money is for bread.  Believed: a proud man is selling a treasure.
+  // A jeweller is about to be cheated by a king, and wants a witness.  Leaves: one would like to have been cheated by either of them, and is glad not to be the Duke.  A piece of bad business between gentlemen.
+  // True: the ring is glass; the King knows it, the jeweller knows it, and the money is for bread. But only one of them is being kind: the jeweller has sold it on as a diamond, for twice as much.  Believed: a proud man is selling a treasure.
   { id: 'h_glass', name: 'It Remembers Nothing', by: 'npc_gems', at: 'herrington_hollow', need: { felled: ['moonlit_necropolis'] },
-    offer: ['The King is selling me a ring. It is glass. Watch my face.', 'Relics remember, out loud. That knuckle has been confessing since Monday.', 'Fetch me glass from the cathedral, for the tray. The window saint bites.'],
+    offer: ['The King is selling me a ring. It is glass. Watch my face.', 'Relics remember, out loud. That knuckle has been confessing since Monday.', 'Fetch me glass from the cathedral. The window saint sings first. Then he hits.'],
     yes: 'I will fetch the glass.', no: 'Not today.',
     steps: [
       { do: 'find', what: 'l_widows_eye', n: 3, as: 'take', at: 'desecrated_cathedral', wakes: 'glass_apostle:1', label: 'Pieces of church glass: {n} of {of}', lines: ['It is warm on one side. It remembers an afternoon.', 'This one remembers somebody who was afraid, and kept looking up.', 'This one remembers the glazier. He sang.'] },
       { do: 'give', who: 'npc_gems', what: 'three pieces of glass', label: 'Take the glass to Zafir', lines: ['A tenor! Lovely. Hush, now. A customer. With a crown on.'] },
       { do: 'listen', who: ['folk_edric', 'npc_gems'], label: 'Stand aside while the King sells', lines: [['folk_edric', 'It is our best ring. It came back to us lately.'], ['npc_gems', 'And what does it remember, Majesty?'], ['folk_edric', 'Being admired. Nothing else, I am afraid.'], ['npc_gems', 'Nothing. For that I shall have to pay you a great deal.']] },
-      { do: 'choose', title: 'Behind the pump stands a sack of flour', lines: [['it', 'His crown lies on it, so that it does not blow away.']], opts: [
+      { do: 'choose', title: 'Behind the pump stands a sack of flour', lines: [['it', 'So that is what the ring was for. His crown keeps the lid on.']], opts: [
         { name: 'Walk past it', line: 'You have not seen it.', usual: true, say: [['folk_edric', 'Good evening. One is taking the air.']] },
-        { name: 'Carry it in for him', line: 'It is a heavy sack for a king.', say: [['folk_edric', 'We have never seen that sack before in our life.']] } ] } ],
-    end: ['I paid for a diamond. He thinks that he has fooled me.', 'And that ring says nothing at all. I shall sleep tonight.'], home: true,
+        { name: 'Carry the flour in', line: 'He would sooner that nobody knew.', say: [['folk_edric', 'We have never seen that flour before in our life.']],
+          steps: [{ do: 'give', who: 'folk_bess', what: 'a sack of flour, from nobody', label: 'Carry the flour in for him', lines: ['From nobody? That is the third sack this month. Tell nobody: thank you.', 'And that he has left his crown on it again.'] }] } ] } ],
+    end: ['I paid for a diamond. He thinks that he has fooled me.', 'Then I sold it to the Duke, as a diamond. For twice that.', 'It says nothing at all. He thinks that it is shy.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'It Remembers an Afternoon', slot: 'ring', text: 'A piece of yellow out of a church window. It is always warm on the one side.' } },
-    hour: 'The small hours. My room is so quiet now that I would hear anything.', after: ['It says nothing at all, friend. I lie there and listen to it.'],
-    book: 'There was white bread at the inn for a week, and nobody could say who had paid for it.' },
+    hour: 'The small hours. That knuckle is still confessing. I may as well be up.', after: ['The Duke has shown me his diamond. What a diamond, I said.'],
+    book: 'There was white bread at the inn for a week. The Duke paid for it, and has not been told.' },
 
   // The smith may sit the examination for paladin: one night by a lamp that has not lit for a hundred years, and three questions.  Leaves: one is proud of somebody who has failed.  An examination, and the wrong one learns something.
   // True: the lamp burns for him; and he fails, because he cannot lie and will not say.  Believed: he is a fool who thinks that he is a paladin.
@@ -427,7 +436,7 @@ export const QUESTS = [
     offer: [['folk_greta', 'That is nobody\'s. I measured wrong.'], ['folk_greta', 'I never measure wrong. Take it away, would you?'], ['folk_greta', 'I have had the axe to it twice. I cannot do it.']],
     yes: 'I will take it away.', no: 'Let it stand.',
     steps: [
-      { do: 'carry', what: 'l_small_coffin', name: 'A small coffin', rule: 'whole', to: 'gate', label: 'Take the small coffin away', lines: { up: 'It is very well made. It weighs next to nothing.', out: 'Four people who come up to your belt take it out of your arms.' } },
+      { do: 'carry', what: 'l_small_coffin', name: 'A small coffin', rule: 'whole', to: 'house', label: 'Take it down the lane, to the last house', lines: { up: ['It is very well made. It weighs next to nothing.', 'All down the lane they take off their hats. Nobody asks.'], out: 'Four people who come up to your belt take it out of your arms.' } },
       { do: 'stay', who: 'folk_greener', sec: 18, label: 'See what they want with it', lines: ['It FLOATS!', ['folk_gobble', 'Whose turn is it?'], ['folk_grinner', 'Pip\'s. He never gets to go on anything.'], ['it', 'Pip sits in it, very upright, with a ladle for an oar.']] },
       { do: 'meet', who: 'folk_greta', label: 'Tell the cooper what became of it', lines: ['On the pond? With whom in it?', ['hero', 'Pip. His knees stick out.'], 'His knees.'] } ],
     end: [['folk_greta', 'He does not fit. He has grown.'], ['folk_greta', 'There. I told you that I had measured wrong.']],
@@ -469,23 +478,27 @@ export const QUESTS = [
     hour: 'After dark. We are both up. He does the looking.', after: ['He looked at me last night. It was only a flicker.'],
     book: 'The lamp stands by the door now, facing out. Lily Belle sleeps without a veil, and nobody else knows it.' },
 
-  // The note that hung on the axe said: do not. The smith would like to know what.  Leaves: one says good morning to somebody.  The end of a tale about two people who never talk about it.
+  // The note that hung on the axe said: do not. The smith would like to know what.  Leaves: one says good morning to an axe, or finds out why one does.  The end of a tale about two people who never talk about it.
   // True: it was a warning. The old master left the axe alone one Sunday, and the note stops there; the smith has said good morning to it every day for two hundred years, and is alive.  Believed: it was rude.
   { id: 'h_note', name: 'It Said Do Not', by: 'npc_upgrade', at: 'herrington_hollow', need: { done: ['h_exam'], felled: ['iron_express'] },
-    offer: ['That note, hero, that was on the axe. It said: do not.', 'I took it down, for it was rude. But do not what?', 'It was torn. The old master kept his papers in the Infernal Forge.', 'Behind the Hammer. It hits people, hero. You will like it.'],
+    offer: ['There was a note on the axe, on Saint Varrow. It said: do not.', 'I took it down, for it was rude. But do not what?', 'It was torn. The old master kept his papers in the Infernal Forge.', 'Behind the Hammer. It hits people, hero. You will like it.'],
     yes: 'I will find the other half.', no: 'Let it rest.',
     steps: [
       { do: 'guardian', at: 'infernal_forge', label: 'Get past the Hammer Itself' },
-      { do: 'find', what: 'l_scroll', at: 'infernal_forge', where: 'end', as: 'read', wakes: 'forge_knight:2', label: 'Find the other half of the note', lines: ['A torn edge, and on it: leave him by himself.'], then: [['it', 'And lower down: I did, on Sunday. There the hand stops.']] } ],
-    end: [['hero', 'Do not leave him by himself.'], 'Two hundred years, and I never knew. What have I been doing?', ['varrow', '...good morning... you said... every morning... and so... I did not...'], 'Did not what, Saint Varrow?', ['varrow', '...good morning... smith...']], home: true,
+      { do: 'find', what: 'l_scroll', at: 'infernal_forge', where: 'end', as: 'read', wakes: 'forge_knight:2', label: 'Find the other half of the note', lines: ['A torn edge, and on it: leave him by himself.'], then: [['it', 'And lower down: I did, on Sunday. There the hand stops.']] },
+      { do: 'give', who: 'npc_upgrade', at: 'herrington_hollow', what: 'the other half of a note', label: 'Bring the smith the other half', lines: [['hero', 'Do not leave him by himself.'], 'Two hundred years, and I never knew. What have I been doing?', ['varrow', '...good morning... you said... every morning... and so... I did not...'], 'Did not what, Saint Varrow?'] },
+      { do: 'choose', at: 'herrington_hollow', title: 'The axe hums on its hook', lines: [['it', 'It has stopped looking at the smith. It is waiting for you.']], opts: [
+        { name: 'Say good morning', line: 'It is not much to ask, after two hundred years.', usual: true, say: [['hero', 'Good morning.'], ['it', 'The rime runs off the left blade, and drips into the bucket.']] },
+        { name: 'Say nothing', line: 'Then you will know what the old master knew.', say: [['it', 'The forge goes out. Rime runs down the wall, and up your leg.'], 'Good morning! GOOD MORNING, Saint Varrow! They are new here!'] } ] } ],
+    end: [['varrow', '...good morning... smith...'], 'He has never said it first. Did you hear? He has never said it!'], home: true,
     pay: { gold: 3, xp: 3, thing: { name: 'Both Halves of a Note', slot: 'amulet', text: 'One half has been used to wipe a hammer. They fit all the same.' } },
     hour: 'Mornings, too. I am told that it matters.', after: ['Good morning. I say it to everybody now, to be on the safe side.'],
     book: 'The note hangs over the forge in a frame, both halves. The axe has asked, twice, whether it hangs straight.' },
 
-  // A knight pawned something nine years ago, the term is up, and the pawnbroker wants to be rid of it.  Leaves: two readers who will not speak to each other.  A returned article.
+  // A knight pawned something seven years ago, the term is up, and the pawnbroker wants to be rid of it.  Leaves: two readers who will not speak to each other.  A returned article.
   // True: it is his grief, and with it went his wife, and that he ever had one.  Believed: he is a man who does not feel the cold.
-  { id: 'h_grief', name: 'Nine Years, No Interest', by: 'npc_infernal', at: 'herrington_hollow', need: { felled: ['infernal_forge'] },
-    offer: ['The knight by the stove pawned something with me. Nine years ago.', 'Nine years are over. I do not keep grief. It wets the other goods.', 'It is in the Ossuary, on ice. Bring it to him. It wakes easily.', 'He will say that it is not his. He sold me the memory, too.'],
+  { id: 'h_grief', name: 'Seven Years, No Interest', by: 'npc_infernal', at: 'herrington_hollow', need: { felled: ['infernal_forge'] },
+    offer: ['The knight by the stove pawned something with me. Seven years ago.', 'Seven years are over. I do not keep grief. It wets the other goods.', 'It is in the Ossuary, on ice. Bring it to him. It wakes easily.', 'He will say that it is not his. He sold me the memory, too.'],
     yes: 'I will bring it to him.', no: 'Keep it a while yet.',
     steps: [
       { do: 'carry', what: 'v_altar_casket', name: 'A box, and what is in it', rule: 'asleep', at: 'frozen_ossuary', label: 'Carry it out of the ice, asleep', lines: { up: 'It is no heavier than a loaf, and it is warm.', hurt: 'Something in it turns over, and says a name.', out: 'It has cold feet. You can feel them through the lid.' } },
@@ -507,7 +520,7 @@ export const QUESTS = [
       { do: 'stay', who: 'folk_edric', sec: 26, label: 'Stand before the King', lines: [['it', 'The whole town is in the square. Nobody speaks. You can hear the well.'], ['it', 'He lays the sword down. He takes off his crown, and lays that down.'], ['folk_elowen', 'Edric.'], ['it', 'Then he gets down on the stones. One knee. After a while the other.'], 'No. You stay standing.'] },
       { do: 'choose', title: 'He is still down there', opts: [
         { name: 'Help him up', line: 'He is an old man, and the stones are wet.', usual: true, say: [['folk_edric', 'Not yet.']] },
-        { name: 'Kneel down as well', line: 'He should not be down there alone.', say: [['it', 'Now there are two on the stones. After a while there are nine.']] } ] } ],
+        { name: 'Kneel down as well', line: 'He should not be down there alone.', say: [['it', 'Now there are two on the stones. After a while there are more.']] } ] } ],
     end: ['One owes you this. Do not ask why. Not tonight.', 'If anybody asks, it is the floors.'],
     pay: { gold: 3, xp: 3, thing: { name: 'The Sword of State', slot: 'weapon', text: 'It was to have been laid on your shoulder. He put it down, to have both hands free.' } },
     hour: 'The same hour as his. There are two chairs.', who: 'folk_elowen', after: ['We have had the floor swept. We may be needing it again.'],

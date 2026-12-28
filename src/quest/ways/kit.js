@@ -22,3 +22,12 @@ export const friend = (w, id, model, x, z, sec, o = {}) => { const { G, hero: h 
 /** Bodies that rise out of the ground on a ring of places. */
 export const up = (w, s) => { const { G } = w; dust(G, s.x, s.z, .5, 7); G.sound('dig', s.x, s.z, .5); return s; };
 export const notes = (G, x, y, z, n = 2) => G.fx.p.burst(x, y, z, { n, up: .8, v: [.1, .5], s: .22, c: [1.2, 1, .6], life: 1.1, t: T.note });
+/** What the lazy sit on: a round of a log with an old sack on it, under whoever sits there. */
+export const seat = (w, s) => { const c = Math.cos(s.yaw), n = Math.sin(s.yaw); return w.thing('way_seat', { x: s.x - n * .12, z: s.z - c * .12, yaw: s.yaw + rnd(-1, 1) }, { s: .98 }); };
+/** Those who pull something, in two files: where the i-th of them walks before a thing (from: how far before it the last of them goes). Not in step, and no file is a ruler. */
+export const file = (o, i, from) => { const k = i % 2 ? 1 : -1, n = i >> 1; return { ...o.at(k * .47 + (n % 2 ? .06 : -.05), from + n * 1.2 + (i % 2 ? .34 : 0)), yaw: o.yaw }; };
+const A9 = new THREE.Vector3(), B9 = new THREE.Vector3();
+/** What they pull by goes from fist to fist, and from the last of them to the thing. at(i): where on the thing. */
+export const traces = (w, model, L, at) => { const R = L.map((s, i) => w.thing(model, s, { hidden: true, i })); return (loose) => R.forEach((r, i) => { const s = L[i], q = i > 1 ? L[i - 2] : null; r.hidden = loose || !s?.body || s.gone; if (r.hidden) return; s.body.at(i % 2 ? 'handR' : 'handL', B9); if (q?.body) q.body.at(i % 2 ? 'handR' : 'handL', A9); else { const p = at(i); A9.set(p.x, p.y, p.z); } r.span(A9, B9); }); };
+/** A lamp of its own, small and warm. */
+export const candle = (w, dx, dz, y = 1.2, c = [1, .72, .38]) => w.light(dx, dz, y, c, 12, 5, { halo: .16 });

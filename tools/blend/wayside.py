@@ -5,12 +5,17 @@ from quicksmall import *
 from quickparts import *
 from quickwalls import *
 from quickthing import *
-def way(tris=900, out=384, whole=None, **k):
-    """One model. whole: how many of its first parts are never made coarser (none said: all of them; one stands beside these things and looks at them)."""
+def way(tris=900, out=384, **k):
+    """One model. None of them is made coarser with distance (keeps): one stands beside these things and looks at them, and a boat thinned to a half has no side left."""
     def told(f):
-        def g(T): f(T); T.far('012!', 0, whole)
+        def g(T): f(T); T.r['keeps'] = (1., 1.); [weld(p) for p in T.P]
         g.__name__ = f.__name__; thing(f.__name__, tris=tris, out=out, **k)(g); return f
     return told
+def weld(p):
+    """Whatever goes round and has no picture of its own has no seam either: points that lie on each other are one point, and the light goes over it."""
+    if p.get('U') is not None or p.get('like') is not None or p.get('fine') is not None or not len(p['V']): return
+    V, F = np.asarray(p['V'], float), np.asarray(p['F']); _, a, b = np.unique(np.round(V * 5000).astype(int), axis=0, return_index=True, return_inverse=True); p['V'], p['F'] = V[a], np.asarray(b).reshape(-1)[F]
+def round_(P, n=14): V, F, _ = lathe(P, n); return V, F, None
 def outward(V, F, U=None):
     """Every triangle of a shape without hollows, turned to look out of it."""
     V, F = np.asarray(V, float), np.asarray(F); n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); m = (n * (V[F].mean(1) - V.mean(0))).sum(1) < 0; return V, np.where(m[:, None], F[:, ::-1], F), U
@@ -22,14 +27,15 @@ def torn(T, p, w=.16, yaw=0., lift=.0, col='#b8a884'): g = T.g; V = np.array([(-
 @way(1500, 512)
 def way_postbox(T):
     """a pillar box as high as a man, with teeth in its slot, and what it did not like round its foot"""
-    g = T.g; q = T.st(RED); b = T.st('blackiron#1e1c1e'); n = 14; T.add(lathe([(.44, 0), (.45, .10), (.40, .16), (.36, .20), (.345, .90), (.35, 1.46), (.40, 1.50), (.42, 1.56)], n), q); T.add(lathe([(.45, 1.55), (.46, 1.61), (.40, 1.70), (.24, 1.79), (.07, 1.82), (.07, 1.86), (.10, 1.90), (.06, 1.96), (0, 1.97)], n), b)
-    T.add(lathe([(.455, .08), (.455, .13)], n), b); T.add(lathe([(.372, .86), (.372, .92)], n), b)
-    # the mouth: a lip above and below, dark between, teeth in both
-    m = [(math.sin(a) * .372, math.cos(a) * .372) for a in np.linspace(-.62, .62, 7)]
-    T.add(tube([(x, 1.36, z) for x, z in m], .034, 5), b); T.add(tube([(x, 1.14 - .03 * (1 - (x / .22) ** 2), z) for x, z in m], .034, 5), b); T.add((np.array([(x, y, z * 1.005) for y in (1.14, 1.36) for x, z in m]), grid(None, 6, 1)[:, ::-1], None), T.st('pit')); T.add((np.array([(x, y, z * 1.005) for y in (1.14, 1.36) for x, z in m]), grid(None, 6, 1), None), T.st('pit'))
-    [T.add(thorn((x * 1.02, 1.345, z * 1.02), (0, -1, .10), .115 if i % 2 else .08, .026), T.st('tooth')) for i, (x, z) in enumerate((math.sin(a) * .375, math.cos(a) * .375) for a in np.linspace(-.52, .52, 7))]; [T.add(thorn((x * 1.02, 1.12, z * 1.02), (0, 1, .10), .10 if i % 2 else .07, .026), T.st('tooth')) for i, (x, z) in enumerate((math.sin(a) * .375, math.cos(a) * .375) for a in np.linspace(-.44, .44, 6))]
-    T.add(slab((0, .98, .352), (.20, .11, .02)), T.st('script')); T.add(slab((0, .42, .345), (.34, .42, .03)), T.st('iron#6a241e')); rivets(T, [((s * .14, y, .362), (90, 0, 0)) for s in (-1, 1) for y in (.46, .80)]); T.add(put(tube(ring((0, 0, 0), .05, 8), .012, 4, False), (.10, .60, .37), (90, 0, 0)), b)
-    T.add(slab((.06, 1.20, .40), (.22, .012, .20), (24, 14, 6)), T.st('paper#c8baa0')); T.spot((0, 1.05, .36), .20, rgb('#3a0f0c'), .7, .4); T.spot((.05, .95, .36), .10, rgb('#2a0a08'), .8, .3, (.06, .66, .36))
+    g = T.g; q = T.st('iron#5c1e18', rough=.66, metal=.12); b = T.st('blackiron#1e1c1e'); n = 16; T.add(round_([(.44, 0), (.45, .10), (.40, .16), (.36, .20), (.345, .90), (.35, 1.46), (.40, 1.50), (.42, 1.56)], n), q); T.add(round_([(.45, 1.55), (.46, 1.61), (.40, 1.70), (.24, 1.79), (.07, 1.82), (.07, 1.86), (.10, 1.90), (.06, 1.96), (0, 1.97)], n), b)
+    T.add(round_([(.455, .08), (.455, .13)], n), b); T.add(round_([(.372, .86), (.372, .92)], n), b)
+    # the mouth stands out from the box: dark behind, a lip above and below, teeth in both
+    R = .405; m = [(math.sin(a) * R, math.cos(a) * R) for a in np.linspace(-.62, .62, 9)]; lo = lambda x: 1.14 - .03 * (1 - (x / .24) ** 2)
+    T.add(tube([(x, 1.365, z) for x, z in m], .042, 6), b); T.add(tube([(x, lo(x) - .01, z) for x, z in m], .042, 6), b); [T.add(tube([(x, 1.12, z), (x, 1.37, z)], .040, 6), b) for x, z in (m[0], m[-1])]; P = np.array([(x, y, z * .985) for y in (1.12, 1.36) for x, z in m]); F = grid(None, 8, 1); k = np.cross(P[F[0, 1]] - P[F[0, 0]], P[F[0, 2]] - P[F[0, 0]]); T.add((P, F if k[2] > 0 else F[:, ::-1], None), T.st('pit'))
+    [T.add(thorn((x * 1.03, 1.345, z * 1.03), (0, -1, .10), .125 if i % 2 else .085, .028), T.st('tooth')) for i, (x, z) in enumerate((math.sin(a) * R, math.cos(a) * R) for a in np.linspace(-.50, .50, 7))]; [T.add(thorn((x * 1.03, 1.12, z * 1.03), (0, 1, .10), .11 if i % 2 else .075, .028), T.st('tooth')) for i, (x, z) in enumerate((math.sin(a) * R, math.cos(a) * R) for a in np.linspace(-.42, .42, 6))]
+    T.add(slab((0, .98, .352), (.20, .11, .02)), T.st('script')); T.add(slab((0, .42, .345), (.34, .42, .03)), T.st('iron#4a1712', rough=.7, metal=.1)); rivets(T, [((s * .14, y, .362), (90, 0, 0)) for s in (-1, 1) for y in (.46, .80)]); T.add(put(tube(ring((0, 0, 0), .05, 8), .012, 4, False), (.10, .60, .37), (90, 0, 0)), b)
+    T.add(slab((.06, 1.21, .43), (.22, .012, .20), (24, 14, 6)), T.st('paper#c8baa0')); T.spot((0, 1.05, .38), .20, rgb('#2a0a08'), .8, .35); T.spot((.05, .95, .36), .10, rgb('#2a0a08'), .8, .3, (.06, .66, .36))
+    for a, y, r in zip(g.uniform(0, TAU, 26), g.choice([.02, .15, .84, .94, 1.47, 1.54], 26), g.uniform(.03, .085, 26)): T.spot((math.sin(a) * .40, y, math.cos(a) * .40), r, rgb('#1c1614' if g.uniform() < .6 else '#4a2a1a'), .9, .8)
     for a, r in zip(g.uniform(-1.6, 1.6, 9), g.uniform(.48, .80, 9)): torn(T, (math.sin(a) * r, .015, math.cos(a) * r), g.uniform(.07, .12), g.uniform(0, 360), g.uniform(0, .06))
     bone_(T, (.52, .03, .30), (.70, .04, .46)); bone_(T, (-.40, .03, .50), (-.62, .03, .38), .025)
 
@@ -51,10 +57,10 @@ def way_wall(T):
 def way_gallows(T):
     """a gallows in good order, with a hook and nothing on it"""
     g = T.g; q = T.st('beam#5e4a36'); k = T.st('oak#6a5640'); i = T.st(IRON); [T.add(plank((-.95, .50, z), (.95, .50, z), .235, .06, g, (0, 1, 0), .03, seg=1), T.st(c)) for z, c in zip(np.linspace(-.62, .62, 6), ('oak#6a5640', 'oak#5c4a36', 'oak#74603e', 'oak#62503a', 'oak#6e583e', 'oak#5a4834'))]; [T.add(cube((x, 0, z), (.13, .48, .13), g), q) for x in (-.85, .85) for z in (-.58, .58)]; [T.add(plank((-.9, .30, z), (.9, .16, z), .10, .04, g, (0, 0, 1), seg=1), q) for z in (-.64, .64)]
-    T.add(cube((-.72, 0, -.45), (.20, 3.15, .20), g, .012, .03), q); T.add(cube((0.05, 3.02, -.45 + .30), (.17, .17, 0.0 + 1.75), g, .012, .03, (0, 52, 0)), q); T.add(plank((-.72, 2.25, -.45), (-.12, 3.02, .02), .12, .11, g, (.6, 0, -.7), seg=1), q)
+    T.add(cube((-.72, 0, -.45), (.20, 3.15, .20), g, .012, .03), q); T.add(cube((-.03, 3.0, -.046), (.17, .17, 1.92), g, .012, .03, (0, 59.6, 0)), q); T.add(plank((-.72, 2.28, -.45), (-.12, 3.08, -.10), .12, .11, g, (.5, 0, -.86), seg=1), q)          # the beam lies on the post and passes over the hook
     x, z = .56, .30; T.add(put(tube(ring((0, 0, 0), .05, 8), .016, 4, False), (x, 2.99, z), (90, 0, 0)), i); T.add(tube(spline([(x, 2.95, z), (x, 2.84, z), (x + .06, 2.76, z), (x + .10, 2.83, z)], 2), .015, 5), i)
     [T.add(slab((.55 + j * 0, .33 - j * .165, .84 + j * .26), (.7, .06, .26)), k) for j in range(2)]; [T.add(plank((x_, .0, 1.30), (x_, .46, .66), .10, .05, g, (1, 0, 0), seg=1), q) for x_ in (.22, .88)]; T.lit((-.72, 2.0, -.2), '#ffb468', 0, 0)
-    T.add(slab((-.72, 1.35, -.34), (.34, .24, .02), (0, 0, 3)), T.st('script')); T.spot((.55, .56, .3), .22, rgb('#241410'), .7, .4)
+    T.add(slab((-.72, 1.35, -.34), (.17, .24, .02), (0, 0, 3)), T.st('script')); T.spot((.55, .56, .3), .22, rgb('#241410'), .7, .4)
 
 @way(3000, 640)
 def way_coffin(T):
@@ -71,7 +77,7 @@ def way_coffin(T):
     for s in (-1, 1): [T.add(put(tube(ring((0, 0, 0), .11, 9), .020, 5, False), (s * w, .62, z), (0, 0, 90)), T.st('brass')) for z, w in ((-.5, .725), (.6, .60))]
     [T.spot((s * .7, .8, z), .22, rgb('#4a1410'), .6, .5) for s, z in ((1, -.7), (-1, .3))]
 
-@way(4200, 768, 3)
+@way(4200, 768)
 def way_table(T):
     """a round table laid for thirteen, a cloth over it that was white for the first course"""
     g = T.g; R, h = 1.55, .80; n = 40; a = np.linspace(0, TAU, n + 1); c = T.st('linen#857b68'); f = .05 * np.sin(a * 13); V = np.concatenate([[(0, h, 0)]] + [np.column_stack([np.cos(a) * r, np.full(n + 1, y), np.sin(a) * r]) for r, y in ((R * .5, h), (R, h - .004), (R * 1.025, h - .03))] + [np.column_stack([np.cos(a) * (R * 1.03 + f), h - .40 + .06 * np.sin(a * 5 + 1), np.sin(a) * (R * 1.03 + f)])]); F = [(0, i + 2, i + 1) for i in range(n)] + [t for r in range(3) for i in range(n) for o in [1 + r * (n + 1) + i] for t in ((o, o + 1, o + n + 1), (o + 1, o + n + 2, o + n + 1))]; U = np.concatenate([[(0, 0)], *[np.column_stack([np.cos(a) * r, np.sin(a) * r]) for r in (R * .5, R, R * 1.03, R * 1.3)]]); T.add((V, np.array(F), U), c); T.add(lathe([(.16, 0), (.42, .06), (.12, .20), (.10, h - .05)], 9), T.st(WOOD)); T.add(put(dome(R, .01, 20, 1), (0, h - .03, 0), (180, 0, 0)), T.st(DARK))
@@ -85,25 +91,7 @@ def way_table(T):
 @way(620, 256)
 def way_chair(T):
     """a chair with a high back; whoever sits looks along +z"""
-    g = T.g; q = T.st('panel#6a4a36'); [T.add(slab((s * .21, 0, z), (.055, h, .055)), q) for s in (-1, 1) for z, h in ((-.21, 1.28), (.20, .46))]; T.add(cube((0, .43, 0), (.50, .06, .48), g, .004, .015), q); T.add(cube((0, .485, .01), (.42, .035, .40), g, .006, .015), T.st('brocade#7a2c2e')); [T.add(slab((0, y, -.215), (.42, b, .035)), q) for y, b in ((.62, .07), (1.10, .10))]; [T.add(slab((x, .66, -.215), (.05, .46, .025)), q) for x in (-.11, 0, .11)]; [T.add(put(lathe([(.035, 0), (.045, .03), (.02, .06), (.03, .09), (0, .12)], 6), (s * .21, 1.27, -.21)), q) for s in (-1, 1)]; T.add(slab((0, .20, .20), (.40, .035, .03)), q); T.add(slab((0, .20, -.21), (.40, .035, .03)), q)
-
-def guest(T, coat, trim, tilt, hat, hands):
-    """one of the twelve: a dead man in his good coat, sitting, both hands at the table"""
-    g = T.g; q = T.st(coat); b = T.st('bone'); s0 = .52; T.add(put(tube([(0, s0 - .02, -.02), (0, s0 + .12, -.03), (0, s0 + .34, -.02), (0, s0 + .54, .01), (0, s0 + .62, .02)], [.20, .185, .195, .205, .09], 9, flat=.72)), q)
-    for s in (-1, 1):
-        T.add(tube([(s * .10, s0 + .03, .0), (s * .12, s0 + .05, .24), (s * .13, s0 + .0, .44), (s * .13, s0 - .22, .47), (s * .13, .08, .45)], [.105, .10, .085, .070, .065], 6), q); T.add(cube((s * .13, 0, .50), (.10, .09, .25), g, .004, .02), T.st('hide#2a221e'))
-        w = A3(*hands[0 if s < 0 else 1]); el = A3(s * .30, s0 + .24, .16); T.add(tube([(s * .20, s0 + .52, .0), el, w + (0, 0, -.05)], [.075, .066, .05], 6), q); T.add(tube([w + (0, 0, -.06), w + (0, 0, -.02)], .058, 6), T.st(trim)); T.add(lump((.035, .025, .06), g, w + (0, 0, .03), .1, 1), b); T.add(tube([w + (0, .0, .05), w + (s * -.02, .03, .19)], .010, 4), T.st('steel'))
-    T.add(put(lathe([(.10, 0), (.13, .03), (.09, .08)], 9), (0, s0 + .58, .02)), T.st('linen#a89c84')); T.add(cube((0, s0 + .28, .135), (.13, .30, .03), g, .006, .01, (4, 0, 0)), T.st('linen#a89c84')); skull(T, (0, s0 + .80, .06), .135, b, 0, tilt)
-    if hat == 'cap': T.add(put(dome(.135, .11, 9, 2), (0, s0 + .84, .02), (tilt * .6 - 8, 0, 0)), T.st(trim))
-    elif hat == 'tall': T.add(put(lathe([(.21, 0), (.21, .015), (.125, .02), (.12, .22), (.13, .23), (0, .235)], 10), (.01, s0 + .90, .02), (tilt * .5 - 5, 0, 7)), T.st('wool#26242a'))
-    elif hat == 'hair': T.add(wob(put(dome(.16, .13, 9, 2), (0, s0 + .82, -.01), (-18, 0, 0)), g, .06), T.st('hair#8a8274')); T.add(put(lump((.07, .07, .07), g, (0, 0, 0), .05, 1), (0, s0 + .94, -.10)), T.st('hair#8a8274'))
-    T.spot((0, s0 + .35, .16), .10, rgb('#5a1418'), .8, .4)
-@way(900, 384)
-def way_guest_a(T): guest(T, 'wool#3c3a48', 'brocade#6a2c30', 8, 'tall', [(-.17, .84, .50), (.20, .86, .46)])
-@way(900, 384)
-def way_guest_b(T): guest(T, 'brocade#5a3440', 'linen#a89c84', -6, 'hair', [(-.22, .85, .44), (.12, .96, .36)])
-@way(900, 384)
-def way_guest_c(T): guest(T, 'cloth#4c5240', 'hide#4a3626', 22, 'cap', [(-.15, .84, .52), (.15, .84, .52)])
+    g = T.g; q = T.st('panel#452e20'); [T.add(slab((s * .21, 0, z), (.055, h, .055)), q) for s in (-1, 1) for z, h in ((-.21, 1.28), (.20, .46))]; T.add(cube((0, .43, 0), (.50, .06, .48), g, .004, .015), q); T.add(cube((0, .485, .01), (.42, .035, .40), g, .006, .015), T.st('brocade#7a2c2e')); [T.add(slab((0, y, -.215), (.42, b, .035)), q) for y, b in ((.62, .07), (1.10, .10))]; [T.add(slab((x, .66, -.215), (.05, .46, .025)), q) for x in (-.11, 0, .11)]; [T.add(put(lathe([(.035, 0), (.045, .03), (.02, .06), (.03, .09), (0, .12)], 6), (s * .21, 1.27, -.21)), q) for s in (-1, 1)]; T.add(slab((0, .20, .20), (.40, .035, .03)), q); T.add(slab((0, .20, -.21), (.40, .035, .03)), q); [T.spot(p, .06, rgb('#7a5a40'), .7, .5) for p in ((.12, .46, .24), (-.14, .46, .24), (.21, 1.33, -.21), (-.21, 1.33, -.21), (0, 1.18, -.20))]
 
 @way(1500, 512)
 def way_hooks(T):
@@ -116,7 +104,10 @@ def way_hooks(T):
 @way(620, 384)
 def way_coat(T):
     """a long coat on its hook: the hook is at the top, y 0 is where its hem ends"""
-    g = T.g; q = T.st('wool#3a3430'); V, F, U = tube([(0, .02, .0), (0, .35, .01), (0, .75, .0), (0, 1.05, .0), (0, 1.22, .0), (0, 1.30, .0)], [.31, .26, .20, .22, .20, .06], 14, flat=.42, shape=lambda a, i: 1 + (.13 if i < 3 else .03) * math.cos(6 * a)); T.add((V, F, None), q); [T.add(tube([(s * .19, 1.17, 0), (s * .25, .92, .03), (s * .245, .60, .05)], [.075, .070, .062], 7), q) for s in (-1, 1)]; [T.add(tube([(s * .245, .64, .05), (s * .245, .57, .05)], .070, 7), T.st('hide#4a3a2e')) for s in (-1, 1)]; T.add(put(lathe([(.12, 0), (.15, .04), (.10, .10)], 10), (0, 1.22, .0), (0, 0, 0), (1, 1, .7)), T.st('fur#2a221c')); T.add(slab((0, .20, .105), (.05, 1.0, .03), (-3, 0, 0)), T.st('hide#4a3a2e')); [T.add(put(dome(.022, .015, 6, 1), (.03, y, .125 - y * .012), (90, 0, 0)), T.st('brass')) for y in (.55, .72, .89, 1.06)]; T.add(put(tube(ring((0, 0, 0), .035, 7), .010, 4, False), (0, 1.34, 0), (0, 0, 90)), T.st('rope'))
+    g = T.g; q = T.st('wool#3a3430'); hem = lambda a, i: 1 + (.17 if i < 2 else .11 if i < 4 else .03) * math.cos(6 * a + .4); V, F, U = tube([(0, .02, .0), (0, .35, .01), (0, .70, .0), (0, .98, .0), (0, 1.12, .0), (0, 1.21, .0), (0, 1.27, .0), (0, 1.32, .0)], [.32, .27, .215, .205, .225, .20, .11, .06], 24, flat=.42, shape=hem); T.add((V, F, None), q)
+    for s in (-1, 1):          # a sleeve grows out of the shoulder, hangs close, and is dark inside
+        V, F, _ = tube(spline([(s * .10, 1.245, 0), (s * .175, 1.215, 0), (s * .235, 1.10, .008), (s * .262, .86, .025), (s * .250, .60, .045)], 2), np.interp(np.linspace(0, 1, 9), [0, .25, .5, .75, 1], [.045, .080, .082, .070, .062]), 9, flat=.82); T.add((V, F, None), q); T.add(tube([(s * .251, .665, .040), (s * .249, .585, .046)], .073, 9), T.st('hide#4a3a2e')); T.add(put(dome(.056, .012, 9, 1), (s * .249, .583, .046), (180, 0, 0)), T.st('pit'))
+    T.add(put(round_([(.12, 0), (.155, .04), (.10, .10)], 12), (0, 1.235, .0), (0, 0, 0), (1, 1, .7)), T.st('fur#2a221c')); T.add(slab((0, .20, .108), (.045, 1.0, .02), (-3, 0, 0)), T.st('hide#4a3a2e')); [T.add(put(dome(.022, .015, 6, 1), (.045, y, .128 - y * .014), (90, 0, 0)), T.st('brass')) for y in (.55, .72, .89, 1.06)]; [T.add(slab((s * .13, .50, .098), (.10, .05, .02), (-4, 0, 0)), q) for s in (-1, 1)]; T.add(put(tube(ring((0, 0, 0), .035, 7), .010, 4, False), (0, 1.35, 0), (0, 0, 90)), T.st('rope'))
 
 @way(1500, 512)
 def way_eye(T):
@@ -128,16 +119,20 @@ def way_eye(T):
 @way(900, 512)
 def way_eyeball(T):
     """the eye. It looks along +y; the middle of the ball is y 0"""
-    g = T.g; R = 1.16; V, F, U = lump(R, g, (0, 0, 0), .004, 3); T.add((V, F, None), T.st('tooth#b8ac94', rough=.16)); T.spot((0, R, 0), .60, rgb('#241c10'), .96, .15); T.spot((0, R, 0), .52, rgb('#a86a1c'), .97, .15); T.spot((0, R, 0), .34, rgb('#6e2c0c'), .9, .15)
-    [T.spot((math.cos(a) * R * .52, R * .83, math.sin(a) * R * .52), .035, rgb('#7a1812'), .8, .2, (math.cos(a + .3) * R * .90, R * .40, math.sin(a + .3) * R * .90)) for a in np.arange(9) * .7]; T.spot((0, R, 0), .22, rgb('#030202'), 1., .08)
+    g = T.g; R = 1.16; V, F, U = lump(R, g, (0, 0, 0), .004, 4); T.add((V, F, None), T.st("nail#cfc6ac", rough=.14)); P = lambda a, b, k=1.: (math.cos(a) * math.sin(b) * R * k, math.cos(b) * R * k, math.sin(a) * math.sin(b) * R * k)
+    [T.spot(P(a, 1.62), .30, rgb('#8a7a3c'), .45, .2) for a in np.arange(14) / 14 * TAU]
+    for k in range(17):          # veins: from the back up towards the ring, and they part on the way
+        a = k / 17 * TAU + g.normal(0, .08); b0, b1, b2 = 1.75, g.uniform(1.10, 1.25), g.uniform(.62, .82); m = P(a + g.normal(0, .10), b1); T.spot(P(a, b0), .026, rgb('#7e140e'), .85, .15, m); [T.spot(m, .016, rgb('#98201a'), .8, .15, P(a + s * g.uniform(.10, .22), b2 + g.uniform(-.08, .1))) for s in (-1, 1)]
+    T.spot((0, R, 0), .62, rgb('#241c10'), .96, .12); T.spot((0, R, 0), .54, rgb('#b8741a'), .97, .12); [T.spot(P(a, .10), .018, rgb('#5a2408'), .7, .12, P(a, .42)) for a in np.arange(18) / 18 * TAU]; T.spot((0, R, 0), .34, rgb('#6e2c0c'), .9, .12); T.spot((0, R, 0), .23, rgb('#030202'), 1., .06)
 @way(700, 512)
 def way_eyelid(T):
     """half of what closes over it: a quarter of a shell, from the ground at +z up to the middle; it turns round the line along x"""
-    g = T.g; R = 1.26; nu, nv = 14, 7; V = []
+    g = T.g; R = 1.26; nu, nv = 16, 13; V = []
     for j in range(nv + 1):
         b = j / nv * math.pi / 2
-        for i in range(nu + 1): a = i / nu * math.pi; k = R * (1 + .025 * math.sin(b * 9) + .02 * math.sin(a * 5 + j)); V.append((math.cos(a) * k, math.sin(a) * math.sin(b) * k, math.sin(a) * math.cos(b) * k))
-    V = np.array(V); F = grid(None, nu, nv); m = np.cross(V[F[40, 1]] - V[F[40, 0]], V[F[40, 2]] - V[F[40, 0]]); F = F if m @ V[F[40, 0]] > 0 else F[:, ::-1]; q = T.st('hide#5a4a44'); T.add((V, F, None), q); T.add((V * .965, F[:, ::-1], None), T.st('meat#6a2a2e')); T.add(tube([(math.cos(a) * R, math.sin(a) * R * .995, 0.015) for a in np.linspace(.06, math.pi - .06, 13)], .045, 5), T.st('meat#7a3a38')); [T.add(thorn((math.cos(a) * R * 1.01, math.sin(a) * R * 1.01, .02), (math.cos(a) * .6, math.sin(a) * .9, -.75), .30 + .16 * math.sin(a), .030), T.st('horn#221c18')) for a in np.linspace(.35, math.pi - .35, 11)]
+        for i in range(nu + 1): a = i / nu * math.pi; k = R * (1 + .030 * math.sin(b * 15 + .5 * math.sin(a * 2)) * math.sin(a) + .012 * math.sin(a * 4 + j)); V.append((math.cos(a) * k, math.sin(a) * math.sin(b) * k, math.sin(a) * math.cos(b) * k))
+    V = np.array(V); F = grid(None, nu, nv); m = np.cross(V[F[70, 1]] - V[F[70, 0]], V[F[70, 2]] - V[F[70, 0]]); F = F if m @ V[F[70, 0]] > 0 else F[:, ::-1]; T.add((V, F, None), T.st('skin#5c3c36', rough=.5)); T.add((V * .955, F[:, ::-1], None), T.st('meat#6a2a2e')); T.add(tube([(math.cos(a) * R, math.sin(a) * R * .995, 0.0) for a in np.linspace(.04, math.pi - .04, 17)], .075, 6), T.st('meat#8a3634', rough=.14)); [T.add(thorn((math.cos(a) * R * 1.02, math.sin(a) * R * 1.02, .03), (math.cos(a) * .6, math.sin(a) * .9, -.75), .30 + .16 * math.sin(a), .030), T.st('horn#221c18')) for a in np.linspace(.35, math.pi - .35, 11)]
+    P = lambda a, b: (math.cos(a) * R, math.sin(a) * math.sin(b) * R, math.sin(a) * math.cos(b) * R); [T.spot(P(a, .15), .020, rgb('#5a2430'), .7, .4, P(a + g.normal(0, .14), g.uniform(.7, 1.1))) for a in np.linspace(.3, 2.8, 12)]; [T.spot(P(a, 1.45), .10, rgb('#7e2a26'), .7, .16) for a in np.linspace(.2, 2.95, 14)]
 
 @way(1100, 512)
 def way_frame(T):
@@ -146,18 +141,24 @@ def way_frame(T):
 @way(700, 384)
 def way_leaf(T):
     """the door itself: its hinge is at x 0, it reaches to +x"""
-    g = T.g; [T.add(plank((x, .10, 0), (x, 2.14, 0), .245, .055, g, (0, 0, 1), 0, .002, 1), T.st(c)) for x, c in zip((.145, .390, .635, .880), ('oak#5a7264', 'oak#4e665a', 'oak#648070', 'oak#547060'))]; [(T.add(slab((.50, y, s * .034), (.96, .11, .022)), T.st(WOOD)), T.add(slab((.32, y + .028, s * .050), (.62, .055, .012)), T.st(IRON))) for y in (.34, 1.72) for s in (-1, 1)]; T.add(put(tube(ring((0, 0, 0), .075, 9), .017, 5, False), (.52, 1.40, .075), (90, 0, 0)), T.st('brass')); skull(T, (.52, 1.53, .06), .055, T.st('brass'), 0, 0, False); [T.add(put(lathe([(.02, 0), (.05, .03), (.04, .07), (0, .08)], 7), (.90, 1.02, s * .015), (90 * s, 0, 0)), T.st('brass')) for s in (-1, 1)]; T.spot((.3, .3, 0), .35, rgb('#17110e'), .85, .9)
+    leaf(T)
+def leaf(T):
+    g = T.g; m = T.mark(); [T.add(plank((x, .10, 0), (x, 2.14, 0), .245, .055, g, (0, 0, 1), 0, .002, 1), T.st(c)) for x, c in zip((.145, .390, .635, .880), ('oak#5a7264', 'oak#4e665a', 'oak#648070', 'oak#547060'))]; [(T.add(slab((.50, y, s * .034), (.96, .11, .022)), T.st(WOOD)), T.add(slab((.32, y + .028, s * .050), (.62, .055, .012)), T.st(IRON))) for y in (.34, 1.72) for s in (-1, 1)]; T.add(put(tube(ring((0, 0, 0), .075, 9), .017, 5, False), (.52, 1.40, .075), (90, 0, 0)), T.st('brass')); skull(T, (.52, 1.53, .06), .055, T.st('brass'), 0, 0, False); [T.add(put(lathe([(.02, 0), (.05, .03), (.04, .07), (0, .08)], 7), (.90, 1.02, s * .015), (90 * s, 0, 0)), T.st('brass')) for s in (-1, 1)]; T.spot((.3, .3, 0), .35, rgb('#17110e'), .85, .9); return m
+@way(900, 384)
+def way_pack(T):
+    """the same door as a man carries it: y 0 is his shoulders, the door hangs behind them (its face to -z), a rope over each shoulder comes down to where his fists are"""
+    m = leaf(T); T.shift(m, (.50, -1.32, -.20), (0, 180, 0)); q = T.st('rope#8a744c'); [T.rope([(s * .20, .22, -.24), (s * .19, .13, -.06), (s * .17, .09, .06), (s * .16, -.04, .17), (s * .15, -.22, .22), (s * .15, -.30, .23)], .022, stuff=q) for s in (-1, 1)]; T.rope([(-.52, -.62, -.25), (0, -.62, -.27), (.52, -.62, -.25)], .022, stuff=q)
 
 @way(2400, 640)
 def way_cart(T):
     """a carter's cart with everything a house had in it; the axle at y .52 has no wheels: they are way_wheel"""
     g = T.g; q = T.st('beam#5e4c3a'); [T.add(plank((-.62, .72, z), (.62, .72, z), .30, .05, g, (0, 1, 0), .03, seg=1), T.st(c)) for z, c in zip(np.linspace(-1.05, .95, 7), ('oak#6a5844', 'oak#5c4c3a', 'oak#72604a', 'oak#64523e', 'oak#6e5c46', 'oak#5a4a38', 'oak#685640'))]; [T.add(plank((s * .66, y, -1.2), (s * .66, y, 1.12), .17, .045, g, (s, 0, 0), .06), T.st('oak#665440')) for s in (-1, 1) for y in (.84, 1.05)]; [T.add(slab((s * .70, .66, z), (.06, .56, .07)), q) for s in (-1, 1) for z in (-1.05, 0, .95)]; [T.add(plank((-.62, y, -1.2), (.62, y, -1.2), .17, .045, g, (0, 0, -1), .04), T.st('oak#665440')) for y in (.84, 1.05)]; T.add(tube([(-.86, .52, 0), (.86, .52, 0)], .05, 7), T.st(IRON)); [T.add(cube((s * .45, .54, 0), (.12, .17, .5), g), q) for s in (-1, 1)]; [T.add(plank((s * .44, .70, .9), (s * .40, .84, 2.35), .09, .08, g, (0, 1, 0), .02, .01, 2), q) for s in (-1, 1)]; T.add(plank((-.44, .84, 2.28), (.44, .84, 2.28), .06, .06, g, (0, 1, 0), seg=1), q)
-    T.add(wob(put(tube([(0, 0, -.85), (0, .02, -.3), (0, .0, .25)], [.36, .46, .34], 9, flat=.8), (.05, 1.12, 0)), g, .05), T.st('canvas#8a7a5c')); T.small('chest', (-.22, .75, .55), 8, .62); T.small('barrel', (.34, .75, .62), 0, .55, lying=0); T.add(put(lathe([(.13, 0), (.14, .05), (.12, .36), (.15, .40)], 8), (-.32, 1.38, -.5), (60, 20, 0)), T.st('copper')); [T.add(slab((x, 1.34 + k * .1, -.15), (.05, .5, .05), (14, 0, r)), T.st('panel')) for k, (x, r) in enumerate(((-.16, 12), (.20, 6), (.24, -80)))]; T.rope([(-.68, 1.05, -.3), (-.4, 1.52, -.3), (.1, 1.60, -.3), (.5, 1.45, -.3), (.68, 1.05, -.3)], .018, stuff=T.st('rope')); T.rope([(-.68, 1.05, .1), (-.3, 1.50, .05), (.4, 1.46, .05), (.68, 1.05, .1)], .018, stuff=T.st('rope'))
+    T.add(wob(put(tube([(0, 0, -.85), (0, .02, -.3), (0, .0, .25)], [.36, .46, .34], 9, flat=.8), (.05, 1.12, 0)), g, .05), T.st('canvas#8a7a5c')); T.small('chest', (-.22, .75, .55), 8, .62); T.small('barrel', (.34, .75, .62), 0, .55, lying=0); T.add(put(lathe([(.13, 0), (.14, .05), (.12, .36), (.15, .40)], 8), (-.32, 1.38, -.5), (60, 20, 0)), T.st('copper')); [T.add(slab((x, 1.34 + k * .1, -.15), (.05, .5, .05), (14, 0, r)), T.st('panel')) for k, (x, r) in enumerate(((-.16, 12), (.20, 6), (.24, -80)))]; [T.rope([(-.68, 1.02, z)] + [(.05 + math.cos(a) * (rr + .025), 1.13 + math.sin(a) * (rr + .025), z) for a in np.linspace(2.75, .40, 7)] + [(.68, 1.02, z)], .018, stuff=T.st('rope')) for z, rr in ((-.36, .45), (.04, .39))]
     T.add(cube((.58, .56, -1.32), (.14, .20, .14), g), T.st(IRON)); T.lit((.58, .66, -1.32), '#ffb060', 0, 0)
 @way(700, 384)
 def way_wheel(T): T.wheel((0, 0, 0), .54, 'beam#6a5640', 'blackiron', 8, False, 90)
 
-@way(2900, 640, 40)
+@way(2900, 640)
 def way_desk(T):
     """the tax office: a high desk with its chair on a low wagon, scales, a spike of receipts, a cask with a tap"""
     g = T.g; q = T.st('beam#54402e'); p = T.st('panel#4c3426'); [T.add(plank((-.72, .52, z), (.72, .52, z), .30, .06, g, (0, 1, 0), .02, seg=1), T.st(c)) for z, c in zip(np.linspace(-1.1, 1.1, 8), ('oak#5e4c3a', 'oak#544434', 'oak#66543e', 'oak#5a4a38') * 2)]; [T.add(plank((s * .60, .46, -1.3), (s * .60, .46, 1.3), .12, .12, g, (0, 1, 0)), q) for s in (-1, 1)]; [(T.wheel((s * .84, .40, z), .40, 'beam#5e4a38', 'blackiron', 6, False, 90), T.add(tube([(s * .5, .40, z), (s * .9, .40, z)], .04, 6), T.st(IRON))) for s in (-1, 1) for z in (-.78, .78)]
@@ -169,16 +170,30 @@ def way_desk(T):
 @way(2600, 640)
 def way_mill(T):
     """the bed of a mill in the open: a ring to stand on, a gutter, a spout, a measure under it. Its upper stone is way_stone"""
-    g = T.g; [T.add(cube((math.cos(a) * 1.12, 0, math.sin(a) * 1.12), (.40, .50, .62), g, .015, .03, (0, -math.degrees(a), 0)), T.st(g.choice(['granite#5e5c56', 'granite#54524e', 'limestone#7a725e']))) for a in np.arange(13) / 13 * TAU]; T.add(lathe([(1.36, .46), (1.34, .54), (1.22, .56), (1.18, .48), (1.02, .46), (1.0, .60), (0, .62)], 26), T.st('stone#7c766a')); T.add(tube([(0, .5, 0), (0, .63, 0), (0, 1.2, 0), (0, 1.62, 0)], .09, 8), T.st('beam#5a4836'))
+    g = T.g; [T.add(cube((math.cos(a) * 1.12, 0, math.sin(a) * 1.12), (.40, .50, .62), g, .015, .03, (0, -math.degrees(a), 0)), T.st(g.choice(['granite#5e5c56', 'granite#54524e', 'limestone#7a725e']))) for a in np.arange(13) / 13 * TAU]; T.add(round_([(1.36, .46), (1.34, .54), (1.22, .56), (1.18, .48), (1.02, .46), (1.0, .60), (0, .62)], 26), T.st('stone#7c766a')); T.add(tube([(0, .5, 0), (0, .63, 0), (0, 1.2, 0), (0, 1.62, 0)], .09, 8), T.st('beam#5a4836'))
     T.add(cube((0, .36, 1.42), (.34, .10, .50), g, .008, .02, (12, 0, 0)), T.st('stone#6a645a')); T.add(tube([(0, 0, 1.92), (0, .02, 1.92), (0, .38, 1.92), (0, .42, 1.92)], [.24, .27, .31, .33], 11, cap=False), T.st('oak#6a563e')); T.add(put(dome(.27, .10, 10, 2), (0, .30, 1.92)), T.st('meat#6a2428')); [T.add(put(tube(ring((0, 0, 0), r, 11), .018, 4, False), (0, y, 1.92)), T.st('blackiron')) for r, y in ((.29, .10), (.325, .34))]
-    [T.add(cube((x, 0, z), (.30, .44, .24), g, .02, .06), T.st('sack')) for x, z in ((.55, 1.75), (.86, 1.60))]; T.spot((0, .55, 1.2), .40, rgb('#5a1212'), .9, .3); T.spot((.4, .6, .6), .5, rgb('#4a1010'), .7, .4); bone_(T, (-.4, .05, 1.62), (-.72, .05, 1.52), .035); skull(T, (-.55, .11, 1.86), .12, None, -30, 10)
+    [T.add(cube((x, 0, z), (.30, .44, .24), g, .02, .06), T.st('sack')) for x, z in ((.55, 1.75), (.86, 1.60))]; [T.spot((math.sin(a) * g.uniform(1.06, 1.14), .47, math.cos(a) * g.uniform(1.06, 1.14)), g.uniform(.07, .11), rgb('#2c0606'), .97, .16) for a in np.linspace(-1.5, 1.7, 26)]; [T.spot((g.normal(0, .03), .47, z), g.uniform(.09, .12), rgb('#2c0606'), .97, .16) for z in np.arange(1.2, 1.7, .07)]; [T.spot((math.sin(a) * .97, .60, math.cos(a) * .97), g.uniform(.05, .13), rgb('#380a08'), .9, .3) for a in g.uniform(-2, 2, 16)]; bone_(T, (-.4, .05, 1.62), (-.72, .05, 1.52), .035); skull(T, (-.55, .11, 1.86), .12, None, -30, 10)
 @way(1400, 512)
 def way_stone(T):
     """the upper stone, r 1.0, with a hopper in its middle, furrows on its rim and two bars to push; y 0 is its underside"""
-    g = T.g; T.add(tube([(0, 0, 0), (0, .02, 0), (0, .34, 0), (0, .38, 0)], [.93, .98, .98, .92], 26, shape=lambda a, i: 1 + .012 * math.cos(13 * a)), T.st('granite#7a766c')); T.add(lathe([(.16, .36), (.34, .68), (.36, .68), (.18, .36)], 10), T.st('oak#6a563e')); T.add(put(dome(.20, .02, 10, 1), (0, .42, 0)), T.st('pit')); [T.add(plank((s * .35, .40, 0), (s * 1.95, .52, 0), .12, .11, g, (0, 1, 0), .02), T.st('beam#5e4a36')) for s in (-1, 1)]; [T.add(cube((s * .62, .36, 0), (.12, .10, .34), g, .004, .01), T.st(IRON)) for s in (-1, 1)]; [T.spot((math.cos(a) * .96, .16, math.sin(a) * .96), .16, rgb('#4a0e0e'), .8, .3) for a in (.4, 1.9, 3.6, 5.1)]; [T.add(thorn((math.cos(a) * .93, .05, math.sin(a) * .93), (math.cos(a), -.35, math.sin(a)), .22, .05), T.st('iron#5a5a5e')) for a in np.arange(12) / 12 * TAU]
+    g = T.g; T.add(tube([(0, 0, 0), (0, .02, 0), (0, .34, 0), (0, .38, 0)], [.93, .98, .98, .92], 26, shape=lambda a, i: 1 + .012 * math.cos(13 * a))[:2] + (None,), T.st('stone#77726a')); [T.add(slab((math.cos(a) * .65, .372, math.sin(a) * .65), (.50, .013, .040), (0, -math.degrees(a) + 14, 0)), T.st('stone#1e0c0a')) for a in np.arange(12) / 12 * TAU]; [T.spot((math.cos(a) * r_, .38, math.sin(a) * r_), g.uniform(.05, .12), rgb('#340a08'), .85, .35) for a, r_ in zip(g.uniform(0, TAU, 18), g.uniform(.45, .92, 18))]; T.add(lathe([(.16, .36), (.34, .68), (.36, .68), (.18, .36)], 10), T.st('oak#6a563e')); T.add(put(dome(.20, .02, 10, 1), (0, .42, 0)), T.st('pit')); [T.add(plank((s * .35, .40, 0), (s * 1.95, .52, 0), .12, .11, g, (0, 1, 0), .02), T.st('beam#5e4a36')) for s in (-1, 1)]; [T.add(cube((s * .62, .36, 0), (.12, .10, .34), g, .004, .01), T.st(IRON)) for s in (-1, 1)]; [T.spot((math.cos(a) * .96, .16, math.sin(a) * .96), .16, rgb('#300808'), .9, .25) for a in (.4, 1.9, 3.6, 5.1)]; [T.add(thorn((math.cos(a) * .93, .05, math.sin(a) * .93), (math.cos(a), -.35, math.sin(a)), .22, .05), T.st('iron#5a5a5e')) for a in np.arange(12) / 12 * TAU]
 
 @way(1500, 512)
-def way_boat(T): T.boat((0, .02, 0), 3.5, 1.25, .55, 'board#4a4640', 'beam#5a4a3a', 0, 0, False, 2, .4); T.add(tube([(0, .20, 1.50), (0, .45, 1.53), (.02, 1.50, 1.62), (.02, 1.56, 1.80)], .028, 5), T.st('pole')); T.add(cube((.02, 1.34, 1.80), (.15, .20, .15), T.g, .003, .01), T.st('glow#ffb858')); T.add(cube((.02, 1.53, 1.80), (.19, .05, .19), T.g, .003, .01), T.st(IRON)); T.lit((.02, 1.44, 1.80), '#ffb060', 0, 0); T.add(tube([(.45, .55, -1.3), (.50, .62, 1.1)], .025, 5), T.st('pole'))
+def way_boat(T):
+    """a boat of oak with a skin inside and out, two benches at the height of a man's seat (z .74 and -.74), an oarlock either side of the front one at z .28, a lamp at its bow"""
+    g = T.g; L, W, H = 4.2, 1.40, .60; m = T.mark(); T.boat((0, .0, 0), L, W, H, 'board#5a5046', 'beam#5e4c3a', 0, 0, False, 0, .4); inside = T.st('board#4a4038')
+    for p in list(T.P[m:m + 8]):
+        if len(p['V']) == 18 and p['U'] is None: V = np.array(p['V'], float); c = V * (.955, 1, .985) + (0, .012, 0); T.add((c, np.asarray(p['F'])[:, ::-1], None), inside)
+    n = [p for p in T.P[m:] if len(p['V']) == 18]
+    for p in n:                                                              # whatever is a plank looks out of the boat with one skin and into it with the other
+        V, F = np.asarray(p['V'], float), np.asarray(p['F']); k = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); out_ = (k[:, 0] * V[F].mean(1)[:, 0]).sum() > 0; p['F'] = F if out_ == (p['stuff'] != inside) else F[:, ::-1]
+    [T.add(slab((0, .43, z), (W * .90, .045, .27)), T.st('oak#6e5a44')) for z in (-.74, .74)]; [T.add(plank((x, .115, -1.45), (x, .115, 1.45), .15, .03, g, (0, 1, 0), .05), T.st(c)) for x, c in ((-.24, 'oak#5a4a38'), (-.08, 'oak#64523e'), (.08, 'oak#56462f'), (.24, 'oak#5e4e3a'))]
+    for s in (-1, 1): T.add(cube((s * .70, .58, .28), (.07, .06, .22), g, .003, .01), T.st(WOOD)); [T.add(tube([(s * .70, .63, .28 + k), (s * .70, .72, .28 + k)], .014, 5), T.st(IRON)) for k in (-.05, .05)]
+    T.add(tube([(0, .25, 1.92), (0, .60, 1.96), (.02, 1.56, 2.02), (.02, 1.62, 2.20)], .030, 6), T.st('pole')); T.add(cube((.02, 1.36, 2.20), (.085, .15, .085), g, .002, .008), T.st('glow#e09040')); [T.add(tube([(.02 + a * .075, 1.34, 2.20 + b * .075), (.02 + a * .075, 1.54, 2.20 + b * .075)], .009, 4), T.st(IRON)) for a in (-1, 1) for b in (-1, 1)]; [T.add(cube((.02, y, 2.20), (.19, .035, .19), g, .003, .01), T.st(IRON)) for y in (1.32, 1.54)]; T.lit((.02, 1.44, 2.20), '#ffb060', 0, 0)
+@way(300, 256)
+def way_oar(T):
+    """an oar: it turns about y 0, x 0, z 0, where the lock is; the fist is at -z, the blade at +z"""
+    g = T.g; T.add(tube([(0, 0, -.62), (0, 0, -.45), (0, 0, .2), (0, 0, 1.15)], [.019, .024, .028, .022], 7), T.st('pole#7a664a')); T.add(tube([(0, 0, -.06), (0, 0, .06)], .036, 7), T.st('hide#3a2a20')); T.add(tube([(0, 0, 1.05), (0, 0, 1.22), (0, 0, 1.55), (0, 0, 1.62)], [.03, .075, .085, .070], 8, flat=.2), T.st('oak#6e5a44'))
 
 @way(700, 384)
 def way_lamp(T):
@@ -204,7 +219,7 @@ def way_lid(T):
     """its lid, lying: y 0 is its underside"""
     g = T.g; L = [(-.23, -1.0), (.23, -1.0), (.35, -.53), (.22, 1.0), (-.22, 1.0), (-.35, -.53)]; q = T.st('oak#8a7252'); a, b = [A3(x, 0, z) for x, z in L], [A3(x * .82, .07, z * .92) for x, z in L]; V = np.array(a + b + [A3(0, .085, 0), A3(0, 0, 0)]); F = []
     for j in range(6): e = (j + 1) % 6; F += [(j, j + 6, e), (e, j + 6, e + 6), (j + 6, 12, e + 6), (j, e, 13)]
-    T.add(outward(V, F, np.column_stack([V[:, 2], V[:, 0]])), q); T.add(slab((0, .078, .0), (.07, .02, 1.3)), T.st('brass')); T.add(slab((0, .078, -.36), (.36, .02, .07)), T.st('brass'))
+    T.add(outward(V, F, np.column_stack([V[:, 2], V[:, 0]])), q); T.add(slab((0, .078, .0), (.07, .02, 1.3)), T.st(IRON)); T.add(slab((0, .078, -.36), (.36, .02, .07)), T.st(IRON))
 
 @way(1100, 512)
 def way_grave(T):
@@ -221,3 +236,37 @@ def way_mat(T):
 def way_noose(T):
     """a good rope with a knot in it: y 0 is where it hangs from, the head goes in at y -.72"""
     g = T.g; q = T.st('rope#8a744c'); T.add(tube([(0, 0, 0), (.004, -.22, 0), (0, -.46, 0)], .021, 6), q); T.add(tube([(0, -.40, 0), (0, -.43, 0), (0, -.55, 0), (0, -.58, 0)], [.03, .045, .045, .03], 7), q); T.add(tube(spline([(0, -.56, 0), (.10, -.64, .01), (.13, -.76, .01), (.06, -.86, 0), (-.06, -.86, 0), (-.13, -.76, -.01), (-.10, -.64, -.01), (0, -.56, 0)], 2), .020, 5), q); T.straw((0, 0, 0), (0, 1, 0), 6, .07, .01, T.st('straw'))
+
+# ------------------------------------------------------------------------------------------------ what hands hold here, and what one sits on
+@way(700, 384)
+def way_broom(T):
+    """a besom: the right hand is at y 0, the left a forearm lower, the twigs end at y -1.02"""
+    g = T.g; T.add(tube([(0, -.78, 0), (.004, -.2, 0), (0, .46, 0)], [.019, .020, .017], 7), T.st('pole#8a7450')); T.add(tube([(0, -.58, 0), (0, -.66, 0), (0, -.84, 0), (0, -.99, 0)], [.03, .062, .105, .135], 9, flat=.75)[:2] + (None,), T.st('straw#7a6236')); T.straw((0, -.66, 0), (0, -1, 0), 90, .37, .014, T.st('straw#a08448')); [T.add(tube([(0, y - .012, 0), (0, y + .012, 0)], r, 8, flat=.8), T.st('rope#4a3a28')) for y, r in ((-.64, .058), (-.70, .080))]; T.spot((0, -1.0, 0), .16, rgb('#3a0c0a'), .7, .5)
+@way(260, 256)
+def way_rope(T):
+    """a metre of rope from z 0 to z 1, hanging a little: it is laid from one place to another and made as long as that is"""
+    T.rope([(0, 0, 0), (0, -.045, .25), (0, -.06, .5), (0, -.045, .75), (0, 0, 1)], .020, stuff=T.st('rope#9a8458'))
+@way(1500, 256)
+def way_chain(T):
+    """a metre of chain, the same"""
+    links(T, [(0, 0, 0), (0, -.04, .3), (0, -.05, .55), (0, 0, 1)], .062, T.st('rust#7a5a48'), .4)
+@way(700, 256)
+def way_bonds(T):
+    """what somebody is tied up with: three turns round chest and arms, a knot in front, an end that hangs. y 0 is the middle of the chest"""
+    g = T.g; q = T.st('rope#a08a5c'); [T.rope([(math.sin(a) * .262, y + .012 * math.sin(a * 2 + k), math.cos(a) * .185 + .01) for a in np.linspace(0, TAU, 13)], .019, stuff=q, k=1) for k, y in enumerate((.02, -.055, -.13))]; T.add(lump((.045, .055, .04), g, (.03, -.055, .215), .1, 1), q); T.rope([(.03, -.07, .23), (.05, -.20, .25), (.03, -.36, .24)], .016, stuff=q); T.straw((.03, -.36, .24), (0, -1, 0), 7, .07, .01, T.st('straw'))
+@way(520, 256)
+def way_collar(T):
+    """a rope that has done its work: round the neck, the knot behind the left ear, and its torn end down the chest. y 0 is the neck"""
+    g = T.g; q = T.st('rope#a08a5c'); T.rope([(math.sin(a) * .098, .02 * math.sin(a), math.cos(a) * .105 + .005) for a in np.linspace(0, TAU, 11)], .021, stuff=q, k=1); T.add(tube([(.095, -.02, -.02), (.125, .10, -.03)], [.036, .036], 7), q); T.rope([(.125, .10, -.03), (.165, .06, .04), (.14, -.10, .13), (.09, -.30, .19), (.08, -.52, .20)], .019, stuff=q); T.straw((.08, -.52, .20), (0, -1, 0), 12, .10, .011, T.st('straw'))
+@way(520, 384)
+def way_seat(T):
+    """a round of a log on its end, with an old sack on it: whoever sits by the road sits on this. The seat is at y .48"""
+    g = T.g; V, F, _ = tube([(0, -.03, 0), (0, .06, 0), (0, .38, 0), (0, .41, 0)], [.235, .215, .205, .19], 13, shape=lambda a, i: 1 + .05 * math.cos(3 * a + 1) + .03 * math.cos(7 * a)); T.add((V, F, None), T.st('bark')); T.add(put(dome(.187, .012, 13, 1), (0, .405, 0)), T.st('oak#8a7250')); T.add(cube((0, .41, .0), (.36, .055, .33), g, .012, .02, (0, 22, 0)), T.st('sack')); T.add(put(tube([(0, 0, 0), (0, .20, .02)], [.075, .05], 5, flat=.3), (.15, .24, .13), (0, 40, 0)), T.st('sack'))
+@way(300, 256)
+def way_plate(T):
+    """what tells one coat from another: a breastplate no bigger than a hand"""
+    g = T.g; V, F, _ = tube([(0, -.12, 0), (0, -.04, .01), (0, .06, .015), (0, .12, .0)], [.055, .10, .125, .09], 10, flat=.45); T.add((V, F, None), T.st('steel#8a8e94')); T.add(tube([(0, -.11, .03), (0, .02, .075), (0, .11, .045)], .010, 4), T.st('brass')); T.add(put(tube(ring((0, 0, 0), .03, 7), .007, 4, False), (0, .15, 0), (90, 0, 0)), T.st('blackiron'))
+@way(300, 256)
+def way_spur(T):
+    """and a spur with a wheel, as big"""
+    T.add(tube([(math.sin(a) * .075, .06 + math.cos(a) * .085, 0) for a in np.linspace(-2.3, 2.3, 9)], .013, 5), T.st('brass')); T.add(tube([(0, -.02, 0), (0, -.08, 0)], .011, 5), T.st('brass')); [T.add(thorn((0, -.105, 0), (math.cos(a), math.sin(a), 0), .062, .013), T.st('steel#a0a4aa')) for a in np.arange(9) / 9 * TAU]; T.add(put(tube([(0, -.008, 0), (0, .008, 0)], .022, 8), (0, -.105, 0), (90, 0, 0)), T.st('brass'))

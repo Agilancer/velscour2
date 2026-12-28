@@ -424,6 +424,30 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## Bellmourn: do not stop ringing
+
+A town, not a fight: nobody here is a foe. A street of tarred timber climbs in snow round a square, from the gate over three flights of stairs to the barred road to Phobos. Over the square stands the Long Frame: sixty bells, four of them great enough to have bodies of their own, five places to stand, four ringers. The fifth rope is pale, goes up through the roof into the snow, and is fastened to nothing that belongs to the town. Four bells ring in changes, and after every fourth stroke there is a hole where the fifth would be.
+
+What everybody does: Cecily Orrell reads a name, the four toll it together, everybody covers his ears, and snow comes down off the roofs. When one shift hands the rope to the next, nothing rings for a breath; then one hears the other bell, higher up, that nobody hung. Everybody looks at his shoes; the two at the rope look at each other; the dead man and the child look up. A tap on the pale rope: the hero rings, the hole is filled, and somebody brings a small thing from the house of whoever was read.
+
+| Who | Trade |
+|---|---|
+| Ingrith Hallow, the Bell-Warden | the captain, under the Frame with her list |
+| Benedikt Greel, bell founder | weapons |
+| Odile Berg, felt maker | armour |
+| Ketil Rowe, tongue wright | the smith |
+| Theodora Quill, candle maker | enchanting |
+| Griselda Stoll, ear drops | potions |
+| Eugenia Voss, on her trunks | gems |
+| Mordecai Tode, unclaimed luggage | games of chance |
+| Brother Hush, confession | the chorus |
+
+Nineteen more stand at the ropes and round them, and Henrik Stoll when he has come down again. Who they are stands in the book of the Peaks (`src/data/quests/peaks.js`), what they do with their hands in `src/lands/bellmourn/people.js`. Made by `src/lands/quicktown.js` (a drawn plan, always the same) and `tools/blend/bellmourn.py`; put right by hand in `src/lands/bellmourn/index.js`. For quests: `G.town.breath()` stops the bells for three seconds. Felt lies over every pair of ears but the child's and Gudrun's, whose hat is new (`v_bellm_ears`).
+
+Anders, Gudrun, Signe and Matthis have bodies of their own (`tools/borrow/bellmfolk.py`: a trunk from one body, a head from another, the rest sewn on by `tools/blend/bellmfolk.py`); they stand like anybody in a town. Shovel and crook stand in the snow by themselves, and the hands go to them; the ringers' fists hold the wool, and the rope goes where the fists go (`only.js`, `hands`).
+
+**All three critics rejected the houses, the things, the goat, the four people and the staging in round 20 (`docs/critics/round20/`). All of it has been rebuilt since; they have not seen it again.**
+
 ## Lanternrest: a lantern goes out
 
 A town, not a fight. Decks of brown boards round the last oak of the Dark Forest; in the oak hangs the Mother Lantern, and on her panes the Great Hunt rides round and round as a shadow. One comes in at the top and goes down by log stairs. The light is amber and comes out of lanterns, hundreds of them, on posts, on strings and over the gulf; the ground far below is dark. Now and then one lantern goes out: until it burns again nobody says a word, and far below something pale opens its eyes. Whoever lights it is paid for it; the hero does it himself when he is the nearest.
@@ -649,6 +673,45 @@ What stands there: **the shed skin**, nine metres high, hood open, the lamps beh
 
 **Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 dies once or twice on auto-play, and once stood 26 s in one spot (25 are allowed). *No critic has seen this place.*
 
+## The Red Canyon Tombs: it answers
+
+A bare draft. Ledges of striped rock to and fro across a gorge, boards over the gaps, coffins standing in the walls; blue shade below, now and then a shaft of sun, and at the top the Seated One, whose face is a door.
+
+Knee Mummy `v_gulch_knee` (buried crouching, comes down on you from above), Rope Jackal `v_gulch_jackal` (long legs, no hair, cuts), Bridge Keeper `v_gulch_keeper` (feet too heavy for his own bridge; stamps), and **the Canyon's Third Echo** `v_gulch_echo`: mouths one above the other; the first echo is weak, the second is a ring, the third is there before you.
+
+**Left out**: the bridges that weigh whoever stands on them, ladder widow, caller, plasterer, swallow wall, counterweights, tomb goat; that the last echo wears the hero's outline. *No critic has seen this place.*
+
+## The Salt Flats of Ur: they turn
+
+A bare draft. Pans of rose salt with sky in the water, ridges between them, the first hour without a sun and the light underfoot; the dead stand about in what they died doing, and before the oracle's pillar four of them pray. Stand still in a fight, and the salt is over your ankles.
+
+Salt Statue `v_saline_statue` (crusted, comes in packs), Rose Wader `v_saline_wader` (raw meat on stilts, a beak from above), Cube Head `v_saline_cube` (breaks off a corner and throws it), and **Saltmother Ysse, the Pillar Oracle** `v_saline_ysse`: she says where it will fall, then three futures, then every step sets hard.
+
+**Left out**: that everything stands twice, the pyramid in the water, that the salt grows on them as well, mirage twin, salt raker, dry shell, boat bearer, who looked back; her pillar as a body of its own. *No critic has seen this place.*
+
+## Sunscar Citadel: you are relieved
+
+A bare draft. Brick red by plain daylight against slate tents: the camp from behind, a ditch, two rings of wall with ladders, rams and shrouds in the wards, and the citadel at the end. At a war drum the garrison sees who has come, and the blows are heavier.
+
+Tent Coat `v_redoubt_tentcoat` (wears his tent, holds it over the others), Siege Elephant `v_redoubt_elephant` (other people's bones, tusks, a cage on top), Sling Widow `v_redoubt_sling` (throws heads), and **the Oath-Brand General** `v_redoubt_general`: burns, brands the ground under you, and at the end burns out his own oath.
+
+**Left out**: the column that falls in behind you, the elephant that can be cut down by the legs, goad man, wall eater, tongue standard, brand bearer, dust rider; the salute of the garrison. *No critic has seen this place.*
+
+## The White Gypsum Sea: do not look
+
+A bare draft. Combed white dunes with next to no shadow, black cloth on poles, the dark flags of a sunk cloister, and the colossus with both hands before his eyes. Something goes under the crust, and it goes by your steps: stand still.
+
+Blind Crawler `v_chalk_crawler` (low and long, comes up under you), White Monk `v_chalk_monk` (a tall cone of black veil; lifts it), Black Grinder `v_chalk_grinder` (bent under a barrel, throws pigment), and **the Alabaster King** `v_chalk_king`: his shadow strikes, then the veils go, then it is dark.
+
+**Left out**: the veil one can take and wear, whoever has lost his and strikes at everybody, the hole of the pyramid, set man, mould, lens back, row of the blind, gypsum rose. *No critic has seen this place.*
+
+## The Ziggurat of the Sun: his turn
+
+A bare draft. A great stair winds up seven steps of raw copper with green in the joints; the sun stands on one side, and the other has never been warm. Moulds, bells, crucibles on the terraces; at the top the fire, and the seven who take turns being it. When the sun comes round, into the shade.
+
+Failed Cast `v_zigg_cast` (a hand as large as a cow), Bronze Bull `v_zigg_bull` (green, hollow, charges), Crucible Priest `v_zigg_priest` (a melting pot for a hat; bows, and it pours), and **the Copper Pharaoh** `v_zigg_pharaoh`: seven kings strike in turn, then he runs along the joints, then he cools.
+
+**Left out**: that the metal people are quick in the sun and stiff in the shade, the fire that grows by one king a step, hanging gong, step polisher, ember runner, face bearer, tarnish; seven faces and seven arms (he has four). *No critic has seen this place.*
 ## The Drowned Precipice: up behind the falling water
 
 A bare draft. Slabs of wet slate and a stair of rock behind a waterfall; iron posts, a mill wheel that hangs, and foam that lights it all from below. At the top a castle's gate tower that came over the edge one night and stuck.
@@ -814,6 +877,76 @@ A bare draft. Halls of coral and purple sea fan, violet sand, and light that com
 Drowned Suitor `v_siren_suitor` (his Sunday suit, takes your arm), Siren `v_siren_throat` (a throat of coral and nothing else, pulls), Spine Ball `v_siren_ball` (rolls, shoots its spines), and **the Choir Below** `v_siren_choir`: a hill of throats that sings in rings, grows after you, and breathes out.
 
 **Left out**: that one throat at a time can be hit, that the coral is sharp for them too, nets of light on the walls; branch hand, screen bearer, sponge man, finger bed, prompter. **Open**: the floor is far too loud, and foes and Choir sink into it; the wizard's guardian stands 152 s (the bound is 120). *No critic has seen this place.*
+## The Amber Wastes: the light is in the ground
+
+A bare draft. Dunes of honey-coloured glass one can look into, ways of burnt resin, and blocks out of which something is still jumping. **Only here**: the blocks run when one comes near, and what was in them helps.
+
+Half-Set Man `v_resin_halfman` (his back is in the block, and he swings it), Needle Gnat `v_resin_gnat` (man-high on stilts, drinks), Bleeding Stump `v_resin_stump` (what stands in what it bleeds is set), and **Ambrecoil, the Amber Frill** `v_resin_frill`: the sun through one frill, rings that harden, then the frills break.
+
+**Left out**: what is inside is not chosen with a finger and no beast comes out, old jaw, lens thief, beads, lunger, knocker; the guardian has two necks and not four, and no head is cut off. *No critic has seen this place.*
+
+## The Temple of the Sunless Dynasty: always down
+
+A bare draft. Halls of lapis one below the other, electrum nail heads for stars, beds still made, and in the great hall the Black Sun, a lamp that gives off dark. **Only here**: put a black lamp out, and there they are.
+
+Belly Mask Lord `v_lapis_lord` (no head, a gold face at the belt), Ear Shadow `v_lapis_ear` (flat on the floor until the ears stand up), Star Reader `v_lapis_reader` (arms three times too long, lets a star fall), and **the Pharaoh Who Ate the Dawn** `v_lapis_pharaoh`: he eats, he chokes on it, and then it is morning.
+
+**Left out**: that whoever stands at a black lamp can be heard and not struck, wick, sleeper, dark drinker, curtain man, cut-out; that he grows, and is small in daylight. *No critic has seen this place.*
+
+## The Buried Observatory: the red point is you
+
+A bare draft. One brass machine under a dome of ink: globes, chairs under telescopes, cranks, and the Orrery. **Only here**: a red point follows you over the floor and they strike where it is; a crank sends it elsewhere.
+
+Vault Keeper `v_azimuth_keeper` (half a dome on his back), Lens Golem `v_azimuth_golem` (a wheel of lenses, burns at one distance: go near), Clock Mantis `v_azimuth_mantis` (four thin legs, measures, strikes), and **the Astronomer's Echo** `v_azimuth_echo`: strikes where you were, moves the planets, and at last looks at you.
+
+**Left out**: the floors that turn and the arms on rails, that one sees him where he was, chair rider, plumb man, chart eel, tallier, moon clerk; the red point is on the floor and not in the dome. *No critic has seen this place.*
+
+## The Moonlit Barrens: a bell says when
+
+A bare draft. Silver sand under a midnight that never moves, green in its shadows; roofs of tombs, laid stone and mooring posts are the islands, and behind them all a pyramid without a seam. **Only here**: the tide of sand. A bell, and one stands on a roof.
+
+Silver Jackal `v_ebb_jackal` (legs like a deer), Night Scribe `v_ebb_scribe` (what he writes in the sand goes off under you), Tomb Snail `v_ebb_snail` (a small mausoleum on a white foot), and **the Pyramid of the Moon's Bride** `v_ebb_bride`: it is her dress; its corners, her threads, and then one is inside with her.
+
+**Left out**: that streets come out at ebb and foes swim at flood, sand ray, night fisher, coin-eyed dead, bell buoy, ebb gatherer; the pyramid does not open. *No critic has seen this place.*
+
+## The Black Glass Desert: it is still ticking
+
+A bare draft. Black sand, then shards, then a floor like still water; splashes of glass that stopped in the air, bottle green where they are thin; a burnt caravan, and the nail that did all of it. **Only here**: every twelve seconds a white ring runs out under the glass; now and then it comes up through the cracks.
+
+Glass Scorpion `v_crater_scorpion` (blown, two coals in it), Cinder Drover `v_crater_drover` (a man of ash, drives what is no longer there), Glass Tear `v_crater_tear` (touch the tail and it is everywhere), and **the Obsidian Guard** `v_crater_guard`: splits, is seven, and stands up with the ring in him.
+
+**Left out**: that heavy blows make cracks, that everything stands twice in the floor, cinder cart, skater, knapper, long second, bubble man; the guard stays one man. *No critic has seen this place.*
+## The Bone Wastes: the house is let
+
+A bare draft. Grey ash that falls and falls, a wafer of sun behind it, fires of marrow burning green, a road laid of knuckles; ribcages to walk through, the skeleton of a bell, shoulder blades as high as a gate. Whoever is killed here may lose his bones: they get up without him.
+
+Marrow Worm `v_carcass_worm` (red, no skin, comes up under you), Shut Ribcage `v_carcass_cage` (walks on finger bones, closes round you), Undertaker Vulture `v_carcass_vulture` (man-high, on a crutch), and **the Ossuary Pyramid's Tenant** `v_carcass_tenant`: arms out of the windows, then the house walks, then it comes out.
+
+**Left out**: that the bones crawl along the road to the Tenant and make his walls thicker; that he loses the house to the eye as well; jaw sledge, smoke skeleton, spine archer, skull stack, boneless man; the ribcage is five metres high, not fourteen. **Known to be wrong**: the guardian stands a wizard 121 s (120 are allowed). *No critic has seen this place.*
+
+## The Great Hunt: The Scarab Emperor: it has a chapel on its back
+
+A bare draft. A dried lake in mustard dust, wing-case blue on everything that has died, and balls as thick as a house with carts and gravestones in them. The beast is seen, heard, and comes through once before one meets it at its burrow, behind the last ball.
+
+Court Roller `v_chitin_roller` (shut in his own shell), Horn Duke `v_chitin_duke` (one horn as long as his body), Grub Nurse `v_chitin_nurse` (fat and white, throws cocoons), and **the Scarab Emperor** `v_chitin_emperor`: a ball as wide as the way, the wings, the floor dug from under you.
+
+**Left out**: the ball that grows and picks things up, the three grounds, the bell under the floor, the burrow and the way through the chapel, both other beasts, grave clerk, funnel lord, carrion page, verger bug, bell ringer. **Known to be wrong**: the guardian stands a wizard 152 s. *No critic has seen this place.*
+
+## The Storm Sands: get off the note
+
+A bare draft. Wet violet dunes, a thicket of glass where the bolts have gone in, copper poles that somebody put up against it, a well that is glass to the bottom, and a pyramid cut in two with the storm between its halves. The dune sings, a mark lies where it will land, and never do more than two bolts fall in a second.
+
+Zigzag Wraith `v_djinn_zigzag` (all corners), Glass-Grown Man `v_djinn_grown` (branches of glass out of his back), Thunder Tortoise `v_djinn_tortoise` (copper spikes; gives three bolts back), and **the Djinn of the Storm Pyramid** `v_djinn_djinn`: first as far as his lightning reaches, then with the pyramid for a helmet, then only the storm and its eye: stay in it.
+
+**Left out**: that the bolt goes into the tallest thing there, foes with a spike too; double drummer, kite man, cup wheel, whirl herd, dune singer; that the eye wanders. **Known to be wrong**: everything is the same violet, floor and foes, and on a phone they are hard to tell apart; the guardian stands a wizard 131 s. *No critic has seen this place.*
+
+## The Throne of Ten Kings: it is his turn
+
+A bare draft. A ring road of dark flags through gates, night round it, and the light is another hour's in every hall; then the dial, a seat for one, the crown in the air over it and ten sarcophagi round it, no two of one stone. When the hour strikes, a ring runs out.
+
+Hungry Lid `v_tenfold_lid` (a coffin on six arms, snatches), Waiting Line `v_tenfold_queue` (they have stood behind each other so long that they are one body), King of the Fourth Hour `v_tenfold_wind` (blows sideways), and **the Ten, Who Share One Crown** `v_tenfold_king`: the crown goes to the first, the sixth and the tenth hour, and light and blow with it.
+
+**Left out**: nine of the ten kings as bodies of their own, the draw of four, the two kings and the border of day and night, the last act in which the hero wears the crown, the shadow that points, the lids that snatch. One body stands in for all ten. **Known to be wrong**: a wizard dies six times on auto-play (two are allowed), and the guardian stands him 128 s; a paladin arrived, but only after 58 minutes (the other places take him ten to thirteen) and once stood still for 27 s (25 are allowed): why is not known; the dial floor is pale. *No critic has seen this place.*
 
 ## Rules for new ones
 

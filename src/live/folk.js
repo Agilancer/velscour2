@@ -64,7 +64,8 @@ const SITS = { root: [0, -.47, -.10], kL: [.04, 0, .42], kR: [.05, 0, .40], hips
 const seated = (c) => ({ ...c, full: true, keys: c.keys.map(([t, k, e], i) => [t, { ...k, ...SITS, chest: [(k.chest?.[0] ?? 8) * .8, k.chest?.[1] || 0, 0], root: [0, -.47, -.10 + (i % 2) * .01] }, ...(e ? [e] : [])]) });
 Object.assign(ACT, { 'sit:sit': seated(loop(6, { chest: [8, 0, 0], head: [4, 0, 0], ...BOTH([.16, -.88, .42], [-.24, -.30, .92]) }, { chest: [12, 5, 0], head: [8, 10, 0] }, { chest: [6, -5, 0], head: [0, -10, 0] })), 'sit:talk': seated(PLAIN.clips.talk), 'sit:dice': seated(ACT.dice2), 'sit:count': seated(ACT.count) });
 const IDLE = [['plain/idle', 'plain/idle2'], ['plain/idle3', 'plain/idleb'], ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], ['bow/unarmed-idle1', 'bow/idle-02-looking'], ['beast/breathing-idle', 'plain/idle2'], ['plain/idleb', 'plain/idle3']];
-const DEF = (i, tool) => ({ ...PLAIN, moves: { ...HEROES.monk.moves, idle: IDLE[i % IDLE.length], keep: null, rest: .8 + (i * 7 % 5) * .07, fidget: .4 }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) });
+export const POSES = ACT;
+export const DEF = (i, tool) => ({ ...PLAIN, moves: { ...HEROES.monk.moves, idle: IDLE[i % IDLE.length], keep: null, rest: .8 + (i * 7 % 5) * .07, fidget: .4 }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) });
 const TOOL = { ...(NEW_SMITH ? {} : { npc_upgrade: ['w_pilgrim_hammer', .62] }), folk_dain: ['w_bell_mallet', .55], folk_greta: ['w_bell_mallet', .55], folk_bjorn: ['w_silver_chalice', .62] };
 
 // ------------------------------------------------------------------------------------------- the town
@@ -101,6 +102,8 @@ export class Town {
   // ------------------------------------------------------------------------------------------- what they know, what they say
   known() { const s = this.G.hero.save, H = this.S, P = PLACES[H.left]; return { cls: s.cls, name: CLASSES[s.cls].name, lvl: s.lvl, deaths: H.died, visits: H.visits, won: H.won && !!P, boss: P ? FOES[P.guardian]?.name || P.lord : '', from: P?.name, nights: P ? fallen(s)[P.id] || 0 : 0, scars: s.scars || 0, horns: this.G.vigil.horns?.v || 0, rich: s.gold > 900 * goldOf(s.lvl), poor: s.gold < 5 * goldOf(s.lvl), kills: s.kills }; }
   /** Puts a line over somebody's head. */
+  /** Somebody has something to say that matters: everybody else shuts up. */
+  quiet() { for (const w of this.words) w.t = Math.min(w.t, .1); if (this.chat) { this.chat.a.busy = this.chat.b.busy = false; this.chat = null; } this.hush = Math.max(this.hush, 2.5); }
   say(p, text, secs = 1.6 + text.length * .055, own = false) { if (!p || !text) return; if (!own) said.set(text, performance.now()); for (const w of this.words) if (w.p === p) w.t = Math.min(w.t, .1); const e = document.createElement('div'); e.className = 'say' + (own ? ' own' : ''); e.innerHTML = `<b></b><span></span>`; e.children[0].textContent = own ? '' : (p.name || '').replace(/ the .*| of .*/, ''); e.children[1].textContent = text; this.box.append(e); this.words.push({ p, e, t: secs, T: secs }); while (this.words.length > 3) this.words.shift().e.remove(); if (p.body?.rig && !own) this.mouth(p); }
   mouth(p) { if (p.sits && p.act) this.turnTo(p, 'talk'); p.wait = Math.max(p.wait || 0, 3); }
   /** Somebody near has something to say. */
@@ -129,6 +132,7 @@ export class Town {
     if (p.smith) return p.smith.step(dt);                                                        // he has a day of his own (live/smithy.js)
     const G = this.G, h = G.hero, b = p.body, s = b.st, o = this.o ||= {}; let vx = 0, vz = 0, face = null, pace = 0; p.greet -= dt; p.held -= dt; const dx = p.x - h.x, dz = p.z - h.z, d = hyp(dx, dz) || .01, talk = this.chat && (this.chat.a === p ? this.chat.b : this.chat.b === p ? this.chat.a : null);
     if (talk && !p.set) { if (hyp(talk.x - p.x, talk.z - p.z) < 5) face = Math.atan2(talk.x - p.x, talk.z - p.z); if (p.now !== 'talk') this.turnTo(p, 'talk'); }
+    else if (p.awed > 0 && !p.set) { p.awed -= dt; face = p.sits ? null : Math.atan2(-dx, -dz); if (p.now !== 'stand') this.turnTo(p, 'stand'); }          // somebody is carried past
     else if (p.shopping) { face = p.sits ? null : Math.atan2(-dx, -dz); if (p.now !== 'talk') this.turnTo(p, 'talk'); if (p.shopping !== true && (p.shopping -= dt) <= 0) { p.shopping = 0; p.wait = 0; } }
     else if (p.kid !== undefined) { this.kids(p, dt, o); vx = o.x; vz = o.z; pace = o.v; if (pace && p.now) this.turnTo(p, 'stand'); }
     else if (p.line) { const L = p.line; if (p.held <= 0 && (L.w = (L.w ?? 1) - dt) < 0) { const at = L.along ? p.x : p.z, to = L.to ?? (L.to = L.b); if (Math.abs(to - at) < .06) { L.to = to === L.b ? L.a : L.b; L.w = rnd(1.5, 6); } else { const s = Math.sign(to - at), v = .62; if (L.along) p.x += s * v * dt; else p.z += s * v * dt; p.vx = L.along ? s * v : 0; p.vz = L.along ? 0 : s * v; } } else p.vx = p.vz = 0; p.y = L.y; const go = hyp(p.vx, p.vz) > .1; if (go) p.yaw += wrap(Math.atan2(p.vx, p.vz) - p.yaw) * (1 - Math.exp(-6 * dt)); s.look = null; s.x = p.x; s.z = p.z; s.y = p.y; s.yaw = p.yaw; s.vx = p.vx; s.vz = p.vz; b.update(dt); return; }      // on the rope
@@ -162,7 +166,7 @@ export class Town {
   update(dt, real) {
     const G = this.G, h = G.hero, st = G.stage; this.t += dt; this.made = 0; if (this.goTo) this.toShop(h); if (this.shy) { for (const [k, s] of this.shy) k.s = s; this.shy = null; h.body.root.visible = true; } this.f = (this.f || 0) + 1; const far = Math.min(24, st.dist * st.zoom * .66 + 4); let n = 0; for (const p of this.all) p.d = hyp(p.x - h.x, p.z - h.z); this.order = this.f % 20 && this.order ? this.order : this.all.slice().sort((a, b) => a.d - b.d);
     for (const p of this.order) { if (!p.body) continue; if (p.out) { p.body.root.visible = p.seen = false; continue; }          // not here at the moment (a land's only.js says when)
-      const vis = p.d < far && (st.screen(p.x, 1 + (p.y || 0), p.z, SP), !SP.off); if (p.body.root.visible !== vis) p.body.root.visible = vis; p.seen = vis; const each = vis ? (n++ < 13 ? 1 : n < 20 ? 2 : 3) : 5; p.due = (p.due || 0) + dt; if ((this.f + p.n) % each) continue; if (n < 16 === !p.body.o.mesh.castShadow) p.body.o.mesh.castShadow = n < 16; this.one(p, Math.min(.12, p.due)); p.due = 0; }
+      const vis = p.d < far && !p.lent && (st.screen(p.x, 1 + (p.y || 0), p.z, SP), !SP.off); if (p.body.root.visible !== vis) p.body.root.visible = vis; p.seen = vis; const each = vis ? (n++ < 13 ? 1 : n < 20 ? 2 : 3) : 5; p.due = (p.due || 0) + dt; if ((this.f + p.n) % each) continue; if (n < 16 === !p.body.o.mesh.castShadow) p.body.o.mesh.castShadow = n < 16; this.one(p, Math.min(.12, p.due)); p.due = 0; }
     this.speak(real); this.place(); this.smoke(dt); this.roofs(real);
   }
   /** A house that stands between the hero and the camera loses everything above the door until he has gone by. */

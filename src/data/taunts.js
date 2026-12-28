@@ -1172,7 +1172,7 @@ export const TAUNTS = {
     'A ghost is a man absent without leave|We flog what he left behind',
     'My nose was broken by a smell|It was one of mine',
     "Two of the Butler's hands are in love|They hold each other. We get no soup",
-    'There is more of you to hate now|I have had to hire a man for Thursdays',
+    'There is more of you to hate now|I had to hire a man for Wednesdays',
     'After that, I moved the castle|One yard to the left. You will miss',
     'This is exactly how moths begin|How do you feel about my coat?',
     'Everything you kill is in there now|Do they get on?',

@@ -54,8 +54,8 @@ function texture(im, srgb, aniso) {
 }
 
 /** maxTex: textures larger than this are shrunk while loading (phones). There the creases of things (crease: 2) and what shines (always) are kept at half that: on a phone nobody can tell, and it is a third of all the memory on the card. own: a copy nobody else holds, to be thrown away after use (ui/photo.js). */
-export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1, own = false, persistent = false, prop = false } = {}) {
-  const start = () => scheduled(() => read(url, maxTex, aniso, crease, prop));
+export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1, own = false, persistent = false, prop = false, plain = false } = {}) {
+  const start = () => scheduled(() => read(url, maxTex, aniso, crease, prop, plain || own));      // plain: for a renderer of one's own (gpu/squeeze.js)
   if (own) return start();
   if (persistent) permanent.add(url);
   if (!cache.has(url)) { const p = start(); cache.set(url, p); p.catch(() => cache.get(url) === p && cache.delete(url)); }          // a line that broke is tried again, not remembered
@@ -87,7 +87,7 @@ export function releaseLand(models) {
   for (const url of cache.keys()) if (!permanent.has(url) && !keep.has(url)) forget(url);
 }
 
-async function read(url, maxTex, aniso, crease, prop) {
+async function read(url, maxTex, aniso, crease, prop, plain) {
   const at = url.lastIndexOf('/') + 1; relief ||= fetch(`${url.slice(0, at)}relief.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   snips ||= fetch(`${url.slice(0, at)}snips.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));       // whose sleeve was baked on to his hip: the scraps between the two are left out (tools/tests/webs.mjs snip=1)
   const [res, flips, cuts] = await Promise.all([fetch(url), relief, snips]);
@@ -102,11 +102,12 @@ async function read(url, maxTex, aniso, crease, prop) {
   const ti = { base: m.pbrMetallicRoughness.baseColorTexture, normal: m.normalTexture, orm: m.occlusionTexture, emissive: m.emissiveTexture };
   const [unfolded, ...results] = await Promise.allSettled([H ? unfold(H, new Uint8Array(buf, ...view(H.bufferView)), box.count, 'JOINTS_0' in A) : null, ...Object.keys(ti).filter((k) => ti[k]).map(async (k) => {
     const im = g.images[g.textures[ti[k].index].extensions.EXT_texture_webp.source], [o, len] = view(im.bufferView);
-    tex[k] = texture(await bitmap(new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), cap[k]), k === 'base' || k === 'emissive', aniso);
+    const blob = new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), make = () => bitmap(blob, cap[k]), pic = await make(), srgb = k === 'base' || k === 'emissive';
+    tex[k] = (!plain && GPU.on && GPU.squeeze(pic, srgb, aniso, make, m.alphaMode === 'MASK' && k === 'base', k === 'normal')) || texture(pic, srgb, aniso);
   })]);
   const failed = [unfolded, ...results].find((r) => r.status === 'rejected');
   if (failed) {
-    for (const t of Object.values(tex)) t.image.close();
+    for (const t of Object.values(tex)) { t.dispose(); t.image.close(); }
     throw failed.reason;
   }
   const R = unfolded.value;

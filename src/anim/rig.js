@@ -242,6 +242,10 @@ export class Rig {
       const e = H.t - H.c.strain, q = clamp(e / .22) * (H.hold ? 1 : clamp((H.c.dur - H.t) / .16 + .1)) * H.w, s = e * 5.2 + this.seed, sag = Math.sin(e * 3.4) * .5 + .5 * Math.sin(e * 7.7 + 1), jit = wob(t * 23) * .5 + wob(t * 31 + 5) * .35;
       plus('hips', sag * 1.6 * q, Math.sin(s) * 2.2 * q, 0); plus('spine', (sag * 2.4 + jit * .8) * q, Math.sin(s + .5) * 1.6 * q, 0); plus('chest', (sag * 3 + jit * 1.6) * q, (Math.sin(s + 1) * 2.6 + jit) * q, Math.sin(s * .7) * 1.4 * q); plus('neck', -sag * 2 * q, -Math.sin(s + 1) * 1.6 * q, 0); plus('head', (-sag * 2.6 + jit * 1.2) * q, -Math.sin(s + 1.2) * 2 * q, 0); plus('root', 0, -.018 * (1 + sag) * q, (-.03 * sag - .012) * q);
     }
+    if (H && D.style && !H.c.stiff && /^hurt[23]?$/.test(H.name) && this.chestI !== undefined) {          // a chest that is thrown back takes the arms along, and with them a skull, a jar or a hilt up before the face (all three critics, round 26): the arms sink by as much as the chest goes back
+      const Q = this.wq, i = this.chestI * 4, tip = Math.atan2(2 * (Q[i + 1] * Q[i + 2] + Q[i] * Q[i + 3]), 1 - 2 * (Q[i] * Q[i] + Q[i + 2] * Q[i + 2])) / DEG; if (H.tip0 === undefined) H.tip0 = tip; const a = clamp((H.tip0 - tip) * .9, 0, 48) * DEG, s = Math.sin(a), k = Math.cos(a);
+      if (a > .01) for (const n of ['aL', 'fL', 'hL', 'aR', 'fR', 'hR']) { const q = ci[n] * 3; if (!(q >= 0)) continue; const y = cur[q + 1], z = cur[q + 2]; cur[q + 1] = y * k - z * s; cur[q + 2] = z * k + y * s; }
+    }
     if (D.moves?.give) this.give(D.moves.give, H, dt, plus);
     // ---- recoil
     const K = this.k; for (let c = 0; c < 2; c++) { K[c + 3] += (-K[c] * 190 - K[c + 3] * 17) * dt; K[c] += K[c + 3] * dt; K[c] = clamp(K[c], -46, 46); }

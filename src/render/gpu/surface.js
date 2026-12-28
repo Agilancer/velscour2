@@ -35,7 +35,7 @@ const gore = wgslFn('fn gore(t: texture_2d<f32>, s: sampler, p: vec2f) -> vec4f 
 const bayer = wgslFn('fn bayer(p: vec2f) -> f32 { let q = vec2i(p) & vec2i(3); var b = array<f32, 16>(0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.); return (b[q.x + q.y * 4] + .5) / 16.; }');
 const max3 = wgslFn('fn max3(c: vec3f) -> f32 { return max(c.r, max(c.g, c.b)); }');
 const lin = wgslFn('fn lin(c: vec3f) -> vec3f { return pow(c, vec3f(2.2)); }');
-const GLOBALS = code('var<private> gGore: f32; var<private> gWet: f32; var<private> gHoar: f32; var<private> gGlow: f32; var<private> gCoat: f32; var<private> gRub: f32; var<private> gGoreN: vec2f; var<private> gSlime: f32; var<private> gEye: f32; var<private> gBone: f32; var<private> gDome: f32; var<private> gWobble: vec3f;');
+const GLOBALS = code('var<private> gGore: f32; var<private> gWet: f32; var<private> gHoar: f32; var<private> gGlow: f32; var<private> gCoat: f32; var<private> gRub: f32; var<private> gGoreN: vec2f; var<private> gSlime: f32; var<private> gEye: f32; var<private> gBone: f32; var<private> gDome: f32; var<private> gWobble: vec3f; var<private> gCut: f32;');
 /** The drowned man's skull inside the Slime Lord: the twin of egg, cup and drowned in surface.js. */
 const SKULL = code(`fn egg(p: vec3f, r: vec3f) -> f32 { let k = length(p / r); return k * (k - 1.) / max(length(p / (r * r)), 1e-4); }
 fn cup(a: f32, b: f32, k: f32) -> f32 { let h = clamp(.5 + .5 * (b - a) / k, 0., 1.); return mix(b, a, h) - k * h * (1. - h); }
@@ -43,13 +43,26 @@ fn drowned(p0: vec3f, uGape: f32) -> f32 { let p = p0 * 1.07 + vec3f(0., 0., .00
   let x = abs(p.x); let q = vec3f(x, p.yz); var d = egg(q - vec3f(0., .034, -.018), vec3f(.0600, .0600, .0760)); d = cup(d, egg(q - vec3f(0., -.026, .026), vec3f(.0390, .0460, .0400)), .016); d = cup(d, egg(q - vec3f(.0390, -.026, .030), vec3f(.0170, .0085, .0270)), .010); d = cup(d, egg(q - vec3f(.0240, .0200, .0540), vec3f(.0230, .0070, .0110)), .008);
   d = -cup(-d, egg(q - vec3f(.0285, -.0010, .0560), vec3f(.0205, .0185, .0330)), .004); d = -cup(-d, max(egg(vec3f(x, p.y + .038, p.z - .062), vec3f(.0125, .0190, .0260)), x * .8 + p.y * .5 + .0095), .002); d = -cup(-d, egg(q - vec3f(.0420, -.048, .034), vec3f(.0120, .0150, .0220)), .006);
   var j = q; let g = uGape * .22; j.y += .012 * uGape; j = vec3f(j.x, j.yz + vec2f(-g, g) * (q.zy - vec2f(-.010, -.040)) * vec2f(.35, .0)); var w = max(egg(j - vec3f(0., -.0900, .0180), vec3f(.0430, .0170, .0500)), -egg(j - vec3f(0., -.0860, .0000), vec3f(.0310, .0300, .0480))); w = min(w, egg(j - vec3f(.0410, -.0600, -.0060), vec3f(.0060, .0300, .0110))); return min(d, w); }`);
+/** A wound that bleeds (`bleed`). q: from its middle, in the body that has not moved; d: how far out, 1 at its lips; b: when it was torn, which way it looks, how much blood is in this body.
+    Back come: torn flesh, how deep into the hole, blood that runs down from it, and how high all this stands (for the normal): the lips up, the middle down, each run a bead. */
+const BLED = wgslFn(`fn bled(t: texture_2d<f32>, s: sampler, q: vec3f, d: f32, r: f32, b: vec4f, now: f32, n: f32) -> vec4f {
+  let age = max(0., now - b.x); let gape = mix(.62, 1.12, 1. - exp(-age * 5.)); let e = d / gape;
+  let torn = smoothstep(1., .72, e); let hole = smoothstep(.62, .18, e); let lip = smoothstep(.55, .86, e) * smoothstep(1.28, .95, e);
+  let fall = -q.y; let out = dot(q.xz, b.yz); let side = q.x * b.z - q.z * b.y; var run = 0.;
+  if (b.w > .05 && fall > -r * .4 && out > -r * 1.1) {
+    for (var k = 0; k < 3; k++) { let f = f32(k); let h = fract(sin(b.x * 7.3 + f * 12.99 + n * 4.1) * 437.6);
+      let long = r * (2.2 + 9. * h) * min(1.4, b.w) * (1. - exp(-age * (.28 + .5 * h))); let tip = long - fall;
+      let way = (f - 1.) * r * .52 + (sin(fall * 4.3 + h * 31.) * .55 + sin(fall * 10.7 + h * 17. + n) * .25 + sin(fall * 23. + h * 7.) * .08) * r * .42 * smoothstep(0., r * 2.5, fall);
+      let wide = r * (.085 + .075 * h) * (1. + .75 * smoothstep(r * .9, r * .12, tip)) * smoothstep(0., r * .22, tip);
+      run = max(run, smoothstep(wide, wide * .45, abs(side - way)) * step(0., tip)); } }
+  return vec4f(torn, hole, run * smoothstep(26., 12., age), (lip * .9 - hole * 1.2 + run * .55 * (1. - torn)) * smoothstep(26., 12., age * .5)); }`);
 /** N(p) reads the noise, G(p) the blood, T(t, uv) a texture: written short, as in the GLSL. */
 const short = (s) => s.replace(/\bN\(/g, 'n1(tNoise, tNoise_s, ').replace(/\bG\(/g, 'gore(tGore, tGore_s, ').replace(/\bT\((\w+),/g, 'textureSample($1, $1_s,').replace(/\bTL\((\w+),/g, 'textureSampleLevel($1, $1_s,');
 
-const STD = 'vW: vec3f, vWN: vec3f, vP: vec3f, vUp: f32, uUp: vec4f, pv: vec3f, vn: vec3f, fc: vec2f, front: bool, view: mat4x4f, tGore: texture_2d<f32>, tGore_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, uGore: vec4f, uTime: f32, uFade: f32, uWet: f32, uHero: vec3f, uEye: vec3f, uBloodCol: vec3f, uBloodK: f32, uRim: vec3f, uLift: vec3f, w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, uBlood: f32, uIce: f32, uGone: f32, uCoat: vec4f, uCoat2: vec4f, uCoatM: vec3f, uFlash: vec4f, uTint: vec3f, uEdge: vec3f, uRimK: f32';
+const STD = 'vW: vec3f, vWN: vec3f, vP: vec3f, vUp: f32, uUp: vec4f, pv: vec3f, vn: vec3f, fc: vec2f, front: bool, view: mat4x4f, tGore: texture_2d<f32>, tGore_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, uGore: vec4f, uTime: f32, uFade: f32, uWet: f32, uHero: vec3f, uEye: vec3f, uBloodCol: vec3f, uBloodK: f32, uRim: vec3f, uLift: vec3f, w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, b0: vec4f, b1: vec4f, b2: vec4f, b3: vec4f, uBlood: f32, uIce: f32, uGone: f32, uCoat: vec4f, uCoat2: vec4f, uCoatM: vec3f, uFlash: vec4f, uTint: vec3f, uEdge: vec3f, uRimK: f32';
 
 const PRE = (o, g, more) => `fn pre(base: vec4f, ${STD}${more}) -> vec4f {
-  var diffuse = base.rgb; var alpha = base.a; gGore = 0.; gWet = 0.; gHoar = 0.; gGlow = 0.; gCoat = 0.; gRub = 1.; gGoreN = vec2f(0.); gSlime = 0.; gEye = 0.; gBone = 0.; gDome = 0.; gWobble = vec3f(0.);
+  var diffuse = base.rgb; var alpha = base.a; gGore = 0.; gWet = 0.; gHoar = 0.; gGlow = 0.; gCoat = 0.; gRub = 1.; gGoreN = vec2f(0.); gSlime = 0.; gEye = 0.; gBone = 0.; gDome = 0.; gWobble = vec3f(0.); gCut = 0.;
 ${g.map || ''}
 ${o.fade ? `{ let toE = uEye - uHero; let L = length(toE); let u = toE / L; let q = vW - uHero + vec3f(0., vUp - uUp.w - 1., 0.); let t = dot(q, u);
   ${g.roof || ''}
@@ -87,10 +100,10 @@ ${o.slime ? `{ gSlime = ss(.03, .13, diffuse.b - max(diffuse.r, diffuse.g) * 1.2
 ${o.wounds ? `if (uCoat.a > 0.) {
   let q = vP * uCoatM.z; let l0 = dot(diffuse, vec3f(.30, .55, .15)); let a1 = N(q.xy * .9 + q.z * .7); let a2 = N(q.zy * 3.1 + q.x * 2.3); let a3 = N(q.xz * 9.7 + q.y * 7.1); gRub = mix(1., ss(.36, .62, a1 * .50 + a2 * .34 + a3 * .16 + vWN.y * .07), uCoat2.a);
   gCoat = uCoat.a * mix(1., .86, a3); diffuse = mix(diffuse, mix(uCoat2.rgb, uCoat.rgb, gRub) * (.22 + 1.35 * sqrt(l0)) * (.78 + .44 * a2), gCoat); }
-{ let nz = N(vP.xy * 1.7 + vP.z * .9); let nf = N(vP.zy * 6.1 + vP.x * 2.3); var w = 0.; var W = array<vec4f, 4>(w0, w1, w2, w3);
-  for (var i = 0; i < 4; i++) { if (W[i].w > 0.) { let d = length(vP - W[i].xyz) / max(W[i].w, 1e-3); w = max(w, ss(1., .55, d + (nz - .5) * .9)); } }
+{ let nz = N(vP.xy * 1.7 + vP.z * .9); let nf = N(vP.zy * 6.1 + vP.x * 2.3); var w = 0.; var W = array<vec4f, 4>(w0, w1, w2, w3);${GPU.has('bleed') ? ' var B = array<vec4f, 4>(b0, b1, b2, b3); var hole = 0.; var runs = 0.;' : ''}
+  for (var i = 0; i < 4; i++) { if (W[i].w > 0.) { let d = length(vP - W[i].xyz) / max(W[i].w, 1e-3); ${GPU.has('bleed') ? 'let ws = bled(tNoise, tNoise_s, vP - W[i].xyz, d + (nz - .5) * .9, W[i].w, B[i], uTime, f32(i)); w = max(w, ws.x); hole = max(hole, ws.y); runs = max(runs, ws.z); gCut += ws.w;' : 'w = max(w, ss(1., .55, d + (nz - .5) * .9));'} } }
   let soak = ss(1. - uBlood * .95, 1.18 - uBlood * .75, nz * .72 + nf * .34 + max(0., .35 - vP.y * .16) * uBlood);
-  let meat = mix(vec3f(.20, .008, .006), vec3f(.46, .05, .035), nf) * (.55 + .8 * nz); diffuse = mix(diffuse, meat, w); let was = dot(diffuse, vec3f(.33)); let run = N(vec2f(vP.x * 9. + vP.z * 7., vP.y * 1.3)); diffuse = mix(diffuse, uBloodCol * (.10 + .26 * nf + .55 * min(was, .5)) * mix(.40, 1.1, ss(.35, .7, run)), soak * .86 * (1. - w)); gWet = max(w, soak * (.45 + .4 * ss(.4, .7, run))); gGore = w;
+  let meat = mix(vec3f(.20, .008, .006), vec3f(.46, .05, .035), nf) * (.55 + .8 * nz); diffuse = mix(diffuse, meat, w); let was = dot(diffuse, vec3f(.33)); let run = N(vec2f(vP.x * 9. + vP.z * 7., vP.y * 1.3)); diffuse = mix(diffuse, uBloodCol * (.10 + .26 * nf + .55 * min(was, .5)) * mix(.40, 1.1, ss(.35, .7, run)), soak * .86 * (1. - w)); gWet = max(w, soak * (.45 + .4 * ss(.4, .7, run))); gGore = w;${GPU.has('bleed') ? ' diffuse = mix(diffuse, mix(diffuse * vec3f(.42, .34, .34), vec3f(.030, .0014, .0012), hole * .9), w); { let k = runs * (1. - w); diffuse = mix(diffuse, uBloodCol * (.20 + .24 * nf), k * .94); gWet = max(gWet, k); }' : ''}
   gHoar = uIce * ss(.2, .75, nz * .6 + nf * .3 + uIce * .5); diffuse = mix(diffuse, vec3f(.42, .68, .92) * (.6 + .5 * nf), gHoar * .8);
   if (uGone > 0.) { let k = nz * .7 + nf * .3 - uGone * 1.15 + .02; if (k < 0.) { discard; } gGlow = ss(.10, 0., k); }
   ${o.flesh ? 'if (!front) { diffuse = meat * 1.15; gGore = 1.; gWet = 1.; }' : ''}
@@ -111,6 +124,7 @@ ${o.open ? 'if (!front) { r = .94; m = 0.; }' : ''}
 
 const NRM = (o, g, more) => `fn nrm(n0: vec3f, ${STD}${more}) -> vec3f { var n = n0;
 ${g.normal || ''}
+${o.wounds && GPU.has('bleed') ? '{ let hx = dpdx(gCut); let hy = dpdy(gCut); let sx = dpdx(pv); let sy = dpdy(pv); let r1 = cross(sy, n); let r2 = cross(n, sx); let det = dot(sx, r1); let up = sign(det) * (hx * r1 + hy * r2); if (abs(det) > 1e-12) { n = normalize(abs(det) * n - up * .014); } }' : ''}
 ${o.wounds ? '{ let own = -normalize(cross(dpdx(pv), dpdy(pv))); let off = dot(n, own); if (off < 0.) { n -= 2. * off * own; } }' : ''}
 ${o.ground ? 'n = normalize(mix(n, normalize((view * vec4f(normalize(vWN), 0.)).xyz), gGore * .75)); n = normalize(n + (view * vec4f(-gGoreN.x, 0., -gGoreN.y, 0.)).xyz * gGore);' : ''}
 ${o.slime ? 'n = normalize(n + (view * vec4f(gWobble, 0.)).xyz * .55);' : ''}
@@ -206,17 +220,17 @@ function kind(key, o, U) {
   const inst = o.cull ? chosen() : nodeObject(new Inst()); args.LIB = LIB; args.inst = inst;
   { const foot = modelWorldMatrix.mul(inst.mul(vec4(0, 0, 0, 1))).xz, own = nodeObject(new Own()); args.uUp = world(UP.uUp); args.vUp = varying(o.up === 'own' ? own.x.add(own.yz.dot(positionWorld.xz.sub(foot))) : VUP({ ...tex('tUp', UP.tUp), uUp: args.uUp, w: positionWorld.xz, f: g.up ? g.up(tsl, args) : foot }), 'vUp'); }
   for (const n of ['uGore', 'uTime', 'uFade', 'uWet', 'uHero', 'uEye', 'uBloodCol', 'uBloodK', 'uRim', 'uLift']) args[n] = world(WORLD[n]);
-  Object.assign(args, o.wounds ? { w0: mine('uWound', 'vec4', 0), w1: mine('uWound', 'vec4', 1), w2: mine('uWound', 'vec4', 2), w3: mine('uWound', 'vec4', 3), uBlood: mine('uBlood', 'float'), uIce: mine('uIce', 'float'), uGone: mine('uGone', 'float'), uCoat: mine('uCoat', 'vec4'), uCoat2: mine('uCoat2', 'vec4'), uCoatM: mine('uCoatM', 'vec3'), uFlash: mine('uFlash', 'vec4'), uTint: mine('uTint', 'color'), uEdge: mine('uEdge', 'color'), uRimK: mine('uRimK', 'float') }
-    : { w0: vec4(0), w1: vec4(0), w2: vec4(0), w3: vec4(0), uBlood: float(0), uIce: float(0), uGone: float(0), uCoat: vec4(0), uCoat2: vec4(0), uCoatM: vec3(0, 1, 3), uFlash: vec4(0), uTint: vec3(0), uEdge: vec3(0), uRimK: float(1) });
+  Object.assign(args, o.wounds ? { w0: mine('uWound', 'vec4', 0), w1: mine('uWound', 'vec4', 1), w2: mine('uWound', 'vec4', 2), w3: mine('uWound', 'vec4', 3), b0: mine('uBled', 'vec4', 0), b1: mine('uBled', 'vec4', 1), b2: mine('uBled', 'vec4', 2), b3: mine('uBled', 'vec4', 3), uBlood: mine('uBlood', 'float'), uIce: mine('uIce', 'float'), uGone: mine('uGone', 'float'), uCoat: mine('uCoat', 'vec4'), uCoat2: mine('uCoat2', 'vec4'), uCoatM: mine('uCoatM', 'vec3'), uFlash: mine('uFlash', 'vec4'), uTint: mine('uTint', 'color'), uEdge: mine('uEdge', 'color'), uRimK: mine('uRimK', 'float') }
+    : { w0: vec4(0), w1: vec4(0), w2: vec4(0), w3: vec4(0), b0: vec4(0), b1: vec4(0), b2: vec4(0), b3: vec4(0), uBlood: float(0), uIce: float(0), uGone: float(0), uCoat: vec4(0), uCoat2: vec4(0), uCoatM: vec3(0, 1, 3), uFlash: vec4(0), uTint: vec3(0), uEdge: vec3(0), uRimK: float(1) });
   let more = '', moreV = ''; const argsV = {};
   if (o.slime) { args.uSkull = mine('uSkull', 'vec3'); args.vRd = varying(transpose(nodeObject(new Skin())).mul(transpose(mat3(modelWorldMatrix)).mul(positionWorld.add(vec3(0, args.vUp, 0)).sub(cameraPosition))), 'vRd'); more += ', uSkull: vec3f, vRd: vec3f'; }      // the way the eye looks, as the body sees it that has not moved                                                              // what this kind was given beyond the usual: its uniforms by their own names, and what it works out for each point
-  if (o.gpu) for (const n in U) { if (n in args || n === 'uWound' || n === 'uSkull') continue; const h = U[n], v = h.value, w = WORLD[n] === h || h.world; if (v === null || v?.isTexture) { const t = w ? node(h) : mine(n, 'texture'); args[n] = t; args[n + '_s'] = sampler(t); more += `, ${n}: texture_2d<f32>, ${n}_s: sampler`; } else { const ty = TYPE(v); if (!ty) continue; args[n] = argsV[n] = w ? world(h) : mine(n, ty[1]); more += `, ${n}: ${ty[0]}`; moreV += `, ${n}: ${ty[0]}`; } }
+  if (o.gpu) for (const n in U) { if (n in args || n === 'uWound' || n === 'uBled' || n === 'uSkull') continue; const h = U[n], v = h.value, w = WORLD[n] === h || h.world; if (v === null || v?.isTexture) { const t = w ? node(h) : mine(n, 'texture'); args[n] = t; args[n + '_s'] = sampler(t); more += `, ${n}: texture_2d<f32>, ${n}_s: sampler`; } else { const ty = TYPE(v); if (!ty) continue; args[n] = argsV[n] = w ? world(h) : mine(n, ty[1]); more += `, ${n}: ${ty[0]}`; moreV += `, ${n}: ${ty[0]}`; } }
   for (const n in g.vary || {}) { const v = g.vary[n](tsl, args); args[n] = v; more += `, ${n}: ${v.wgsl || 'vec4f'}`; }
   delete args.LIB; delete args.inst; let pos = g.pos ? g.pos(tsl, args) : null;
   if (g.vert) { let ap = ''; const aa = {}, WG = { float: 'f32', vec2: 'vec2f', vec3: 'vec3f', vec4: 'vec4f' }; for (const n in g.attrs || {}) { ap += `, ${n}: ${WG[g.attrs[n]]}`; aa[n] = attribute(n, g.attrs[n]); }
     const moved = wgslFn(`fn moved(position: vec3f, inst: mat4x4f, modelMatrix: mat4x4f, uTime: f32, uHero: vec3f, uEye: vec3f, uUp: vec4f, uBreath: vec4f${ap}${moreV}) -> vec3f { var transformed = position;\n{ ${g.vert} }\n  return transformed; }`, [...LIB, ...(g.head ? [code(short(g.head))] : [])])({ position: positionGeometry, inst, modelMatrix: modelWorldMatrix, uTime: args.uTime, uHero: args.uHero, uEye: args.uEye, uUp: args.uUp, uBreath: world(WORLD.uBreath), ...aa, ...argsV });
     pos = o.cull ? inst.mul(vec4(moved, 1)).xyz : positionLocal.add(mat3(inst).mul(moved.sub(positionGeometry))); }
-  const inc = [...LIB, n1, gore, bayer, max3, lin, GLOBALS, ...(o.slime ? [SKULL] : []), ...(g.head ? [code(short(g.head))] : [])], fn = (src) => wgslFn(short(src), inc);
+  const inc = [...LIB, n1, gore, bayer, max3, lin, GLOBALS, ...(o.wounds && GPU.has('bleed') ? [BLED] : []), ...(o.slime ? [SKULL] : []), ...(g.head ? [code(short(g.head))] : [])], fn = (src) => wgslFn(short(src), inc);
   const P = fn(PRE(o, g, more))({ base: materialColor, ...args }).toVar('surfP'), rm = fn(RM(o, g, more))({ r0: materialRoughness, m0: materialMetalness, ...args }).toVar('surfRM');
   k = { o, args, inst, colorNode: P, roughnessNode: rm.x, metalnessNode: rm.y, normalNode: o.wounds || o.ground || o.slime || g.normal ? fn(NRM(o, g, more))({ n0: materialNormal, ...args }) : null, positionNode: pos, lift: () => modelViewMatrix.mul(positionLocal).xyz.add(mat3(cameraViewMatrix).mul(vec3(0, args.vUp, 0))), fin: fn(FIN(o, g, more)), ao: o.ao ? varying(attribute('ao', 'float'), 'vAo') : float(1), grid: o.grid ? new Grid(o.grid, o.wrap, vWN) : null };
   KINDS.set(key, k); return k;

@@ -1,4 +1,4 @@
-import { reel, act, hit, cast, clip, poise, warded, covered, rec, take } from './kit.js'; import WARD from './dragon_knight_ward.js';
+import { reel, act, hit, cast, clip, poise, warded, covered, rec, take } from './kit.js'; import WARD from './dragon_knight_ward.js'; import COVER from './dragon_knight_cover.js';
 /* the signs: how they stand */
 import { plain } from './line.js'; import { made, line, ramp } from './made.js'; import { splice } from '../cuts.js'; import { straight, lift } from './straight.js';
 // how she stands, told by the floor: her two signs and what came last are written that way
@@ -25,13 +25,6 @@ const said = (wind, blow, at, o) => ({ ...splice(wind, blow.replace('~', ''), { 
 const leapt = (wind, blow, air, o) => ({ ...splice(wind, blow, { at: air + .1, flat: true, full: true, mir: false, mir1: false }), ev: [[.1, 'jump'], [Math.round((air - .1) * 1000) / 1000, 'whoosh']], home: air + .28, ...o });
 
 // low and fierce: she goes bent forward behind the horned rim, the sword trails behind her like a tail: a rake up from under, a hook of the shield, then a full turn close to the ground that whips the tail across
-/** Shields that would hang behind him at the hit: covered() in kit.js, found by tools/tests/covered.mjs. */
-const COVER = {
-  raise: [0.19, 0.29, 0.54, 0.69], swing1: [0.04, 0.14, 0.39, 0.55], swing3: [0.03, 0.13, 0.38, 0.56],
-  'Dragon Fang Strike': [0.04, 0.14, 0.39, 0.55], 'Dragon Fang Strike 3': [0.03, 0.13, 0.38, 0.56], 'Dragon Claw': [0.13, 0.23, 0.48, 0.66],
-  'Dragon Scales': [0.25, 0.35, 0.6, 0.78], 'Tail Swipe': [0.07, 0.17, 0.42, 0.6], 'Wyvern Spirit': [0.25, 0.35, 0.6, 0.78],
-  'Wyrm Coil': [0.17, 0.27, 0.52, 0.6],
-};
 export default warded(covered({
   // a beast before the leap: over the front foot, the horns first
   soft: .36,          // no deed gives the body back to the stand faster than this

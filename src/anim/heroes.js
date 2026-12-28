@@ -104,7 +104,7 @@ const PLAIN = ways('plain/', ['walking', 'axe/unarmed-walk-back', 'left-strafe-w
 const SNEAK = ways('magic/', ['crouch-walk-forward', 'crouch-walk-back', 'crouch-walk-left', 'crouch-walk-right'], ['sprint-forward', 'run-back', 'run-left', 'run-right']), BRUTE = ways('beast/', ['walking', 'axe/walk-back', 'axe/walk-left', 'axe/walk-right'], ['run', 'axe/run-back', 'plain/left-strafe', 'plain/right-strafe']);
 const MOVES = {
   paladin: { idle: ['sword/idle', 'sword/idle2', 'sword/idle3'], ...SWORD, over: { walk: 'sword/walk' } },
-  lancer: { idle: ['sword/idle4'], ...SWORD, keep: { right: 1, hips: .3 }, add: { chest: [-2, 0, 0] }, rest: .8 },
+  lancer: { idle: ['sword/idle4'], ...SWORD, over: { run: 'axe/run-forward' }, keep: { right: 1, hips: .3 }, add: { chest: [-2, 0, 0] }, rest: .8 },
   dragon_knight: { idle: ['sword/idle2', 'sword/idle4'], ...AXE, over: { run: 'axe/run-forward' }, keep: { left: [.3, 1, 1], sh: [.3, 1, 1] }, add: { spine: [-4, 0, 0] }, rest: .9 },
   dragoon: { idle: ['great/idle2', 'great/idle3'], ...LONG, keep: { left: 1, right: [1, .8, .7], sh: 1 } },
   death_knight: { idle: ['great/idle3', 'great/idle4', 'great/idle5'], ...GREAT, over: { run: 'axe/run-forward' }, rest: .8, fidget: .5 },

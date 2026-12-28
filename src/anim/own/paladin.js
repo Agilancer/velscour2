@@ -1,4 +1,4 @@
-import { act, take, hit, cast, poise, warded, covered, rec, fist, bent } from './kit.js'; import WARD from './paladin_ward.js'; import { straight } from './straight.js';
+import { act, take, hit, cast, poise, warded, covered, rec, fist, bent } from './kit.js'; import WARD from './paladin_ward.js'; import COVER from './paladin_cover.js'; import { straight } from './straight.js';
 
 // The Paladin. What he does is cut out of one pack of recordings, a man with sword and shield, fitted to his body before it was packed (tools/motion/fit.py: wider shoulders, a straight
 // back, a shield that covers him from chin to knee) and nobody else's: assets/motion/paladin.bin. How it was done and how to do it for the next hero: docs/briefs/paladin_state.md.
@@ -38,15 +38,6 @@ const ASIDE = { aR: [.92, -.38, -.06], fR: [.66, .22, .72], hR: [.34, .93, -.12]
 const TO_HIP = { aR: [-.34, -.62, .71], fR: [-.84, -.40, .36], hR: [-.30, -.82, -.48] }, OUT = { aL: [.95, .06, .30], fL: [.62, .66, .42], sh: [70, -10, 0] }, OVER = { aL: [.72, .66, -.20], fL: [-.42, .22, -.88], sh: [165, -6, 0] }, NAPE = { aL: [.52, .80, .16], fL: [-.42, -.34, -.84], sh: [165, -6, 0] }, EASY = { aL: [.20, -.97, .10], fL: [.08, -.90, .42], aR: [.20, -.97, .10], fR: [.08, -.90, .42] };
 const mix = (...L) => L.flat().sort((a, b) => a[0] - b[0]);
 
-/** Shields that would hang behind him at the hit: covered() in kit.js, found by tools/tests/covered.mjs. */
-const COVER = {
-  raise: [0.19, 0.29, 0.54, 0.72], swing1: [0.02, 0.12, 0.37, 0.55], swing4: [0.04, 0.14, 0.39, 0.57, 45, -.2],
-  swing7: [0.17, 0.27, 0.52, 0.7, 45, -.2], 'Blessed Hammer': [0.1, 0.2, 0.45, 0.63], Consecration: [0.23, 0.33, 0.58, 0.76],
-  Smite: [0.02, 0.12, 0.37, 0.55], 'Smite 4': [0.04, 0.14, 0.39, 0.57, 45, -.2], 'Smite 7': [0.17, 0.27, 0.52, 0.7, 45, -.2],
-  Zeal: [0.01, 0.07, 0.8, 0.98, 72], Vengeance: [0.13, 0.23, 0.48, 0.66], Condemn: [0.23, 0.33, 0.58, 0.76],
-  'Holy Fire Blade': [0.1, 0.2, 0.45, 0.63, 80], Sweep: [0.21, 0.31, 0.56, 0.74, 80], Dawnblade: [0.01, 0.11, 0.36, 0.51],
-  'Dawnblade 2': [0.01, 0.11, 0.36, 0.54, 70], 'Dawnblade 3': [0.02, 0.12, 0.37, 0.55], 'Wings of Judgment': [0.25, 0.35, 0.6, 0.78],
-};
 export default warded(covered({
   soft: .40,          // no deed gives the body back to the stand faster than this: a mace and a door of a shield are not snatched home
   // he waits behind the shield: the weight on the hind (right) leg, hips sideways, but the breast and the face to the enemy, and carried high; then he goes forward for a while, against the shield, and looks past its rim

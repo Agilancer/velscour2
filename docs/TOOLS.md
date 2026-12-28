@@ -648,7 +648,7 @@ Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can 
 ```text
 Is the shield where a shield belongs when he strikes? Every blow, deed and skill of whoever carries one: the middle of the shield behind his hips, or its face turned to the rear, in the instants from .06 s before to .20 s after each hit.
   node tools/tests/covered.mjs [paladin ...] [v=1: every deed, the worst first] [trace=swing7: where the shield is, picture by picture]      without a browser, about 15 s for all four
-behind: the middle of the shield further than 12 cm behind the hips; rear: its face looks more than 115 degrees away from the foe. Either for more than .08 s is a fault: his line of docs/briefs/weapons_in_hand.md says the shield stays between him and the foe. Deeds in which it is meant to go there: MEANT.
+face: seen from where the game's camera stands (35 degrees to his left, 52 up) or from the critics' sheets (24 up), the board lies before his head for more than .08 s round a hit: a body without a head. behind: the middle of the shield further than 12 cm behind the hips; rear: its face looks more than 115 degrees away from the foe. Either for more than .08 s is a fault: his line of docs/briefs/weapons_in_hand.md says the shield stays between him and the foe. Deeds in which it is meant to go there: MEANT.
 ```
 
 ### `tools/tests/cull.js`
@@ -768,8 +768,8 @@ low=1 measures those too (with table=1 only=hurt: how deep a flinch goes). Free 
 ### `tools/tests/forearm.mjs`
 
 ```text
-Does his own left arm, or a leg of his, come out through the painted side of his shield? The skin of the forearm (wrist to elbow, steel and all) and of both thighs and shins against the face of the board, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
-  node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
+Does his own left arm, his right one, or a leg of his, come out through the painted side of his shield? The skin of the forearm (wrist to elbow, steel and all) and of both thighs and shins against the face of the board, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
+  node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [only=swing4,Zeal] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
 ```
 
 ### `tools/tests/given.js`
@@ -941,7 +941,7 @@ Shared by every headless script: a static server on a free port and a Chromium p
 ```text
 Does anybody limp? Walk and run of every hero, armed, the stride cut into its two halves (left boot ahead, right boot ahead): how high head and hips are carried in each. Three critics saw the Lancer sink 18 cm on every second step (round 25); `upright.mjs`, which takes the mean of a whole stride, had not.
   node tools/tests/limp.mjs [lancer ...]      without a browser, a few seconds for all twenty
-A fault: the head is carried more than 5 cm lower over one half than over the other, or goes up and down by more than 18 cm in the walk, 26 in the run.
+A fault: the head is carried more than 5 cm lower over one half than over the other or more than 7 cm at the same moment of both steps, dips more than 5 cm deeper in the first strides after standing than later, or goes up and down by more than 18 cm in the walk, 26 in the run.
 ```
 
 ### `tools/tests/locktop.mjs`
@@ -2428,6 +2428,20 @@ Takes the wings of a winged man off his arms and gives them bones of their own: 
 ```
 
 ## Making: motion (`tools/motion`)
+
+### `tools/motion/balance.mjs`
+
+```text
+How far each hero's boots are moved so that both steps are equally long and the hips equally high over them (rig.js, even): he walks and runs for half a minute until it has settled, and the result is written into BALANCE of src/anim/bearing.js, so that the first step after standing is as even as the tenth.
+  node tools/motion/balance.mjs [heroes: all twenty] [dry=1: only say it]      without a browser, a few seconds. Work it out anew after every change of a walk or a run; tools/tests/limp.mjs is the test
+```
+
+### `tools/motion/cover.mjs`
+
+```text
+The shield covers its man while he strikes: for every deed in which it would hang behind him, look away from the foe, or lie before his face, a hundred places for the shield arm are tried, and the best one is kept: before him, face to the foe, upright and calm, clear of his right arm, his legs, his trunk, his weapon, and with his head to be seen from the game's camera (52 degrees up) and from the critics' sheets (24).
+  node tools/motion/cover.mjs <hero> [only=swing1,Smite] [v=1] [jobs=6] [worth=3: how much better it has to be before a deed is touched]        writes src/anim/own/<hero>_cover.js; the hero's file hangs it on with covered() (kit.js). A minute for a hero. Afterwards: ward.mjs, then covered.mjs, forearm.mjs, door.mjs, elbows.mjs
+```
 
 ### `tools/motion/fit.py`
 

@@ -1,4 +1,4 @@
-import { act, hit, cast, late, poise, warded, covered } from './kit.js'; import WARD from './lancer_ward.js';
+import { act, hit, cast, late, poise, warded, covered } from './kit.js'; import WARD from './lancer_ward.js'; import COVER from './lancer_cover.js';
 import { aloft, on as laid, plain, stand } from './line.js'; import { borne, straight } from './straight.js'; import { reel, take } from '../cuts.js';
 
 // ---- The lancer: a wall that walks. The door never leaves his front, he looks over its edge; the lance lies couched under the arm and is driven by the back foot, never swung.
@@ -36,11 +36,6 @@ const COUCH = { aR: S.aR, fR: S.fR, hR: S.hR }, BACK = { aR: [.55, -.02, -.84], 
 const FIRST = { ...Object.fromEntries(['aR', 'fR', 'hR'].map((c) => [c, stand(S0)[c]])), aL: [.40, -.91, .05], fL: [.12, -.72, .68], sh: [76, -3, -8] };          // his arms as he stands: the fall begins out of them
 const HELD = some(TRUE, HANDS);          // the same, told by the floor: how lance and door are held at the beginning and at the end of a recorded deed
 
-/** Shields that would hang behind him at the hit: covered() in kit.js, found by tools/tests/covered.mjs. */
-const COVER = {
-  'sign signature': [0.07, 0.17, 0.42, 0.6], 'Sweeping Cleave': [0.14, 0.24, 0.49, 0.67], "Hero's Ascension": [0.25, 0.35, 0.6, 0.78],
-  'Radiant Thrust': [0.07, 0.17, 0.42, 0.6],
-};
 export default warded(covered({
   // behind the wall, pushed into the front knee
   soft: .36,          // no deed gives the body back to the stand faster than this

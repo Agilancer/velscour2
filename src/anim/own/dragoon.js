@@ -1,4 +1,4 @@
-import { act, hit, cast, late, poise, take, warded, covered } from './kit.js'; import WARD from './dragoon_ward.js'; import { straight } from './straight.js';
+import { act, hit, cast, late, poise, take, warded, covered } from './kit.js'; import WARD from './dragoon_ward.js'; import COVER from './dragoon_cover.js'; import { straight } from './straight.js';
 import { aloft, on, plain, stand } from './line.js'; import { qEuler, qMul, qRot } from '../../core/math.js';
 
 // ---- The dragoon: a bird of prey with a spear. Side on, weight on the back leg, chin high, the spear swept back past the right shoulder like a wing and the little shield held out before him; no blow without a hop, and every one ends with a spring back.
@@ -45,16 +45,6 @@ const J = { hips: [0, 1.303, 0], L: { h: [.151, 1.177, 0], f: [.242, .191, -.032
 
 const CH = { ...lay([16, -14, 0], { aR: [.70, -.62, -.34], fR: [.10, -.06, .99], hR: [.02, .0, 1], aL: [.50, -.44, .74], fL: [-.60, .26, .76] }), hips: [10, -8, 0], spine: [4, 0, 0], chest: [2, -6, 0], neck: [-8, 6, 0], head: [-10, 6, 0] };
 
-/** Shields that would hang behind him at the hit: covered() in kit.js, found by tools/tests/covered.mjs. */
-const COVER = {
-  throw: [0.08, 0.18, 0.43, 0.61], roar: [0.21, 0.31, 0.56, 0.74], swing2: [0.12, 0.22, 0.47, 0.65],
-  swing3: [0.19, 0.29, 0.54, 0.72], swing5: [0.13, 0.23, 0.48, 0.66], 'sign great': [0.57, 0.67, 0.92, 1.1],
-  'Lance Jab 2': [0.12, 0.22, 0.47, 0.65], 'Lance Jab 3': [0.19, 0.29, 0.54, 0.72], 'Lance Jab 5': [0.13, 0.23, 0.48, 0.66],
-  'Twin Thrust': [0.01, 0.07, 0.32, 0.5], 'Spiral Lance': [0.07, 0.17, 0.42, 0.6], 'Dragonfall Javelins': [0.19, 0.29, 0.54, 0.72],
-  Gungnir: [0.19, 0.29, 0.54, 0.72], 'Updraft Cyclone': [0.15, 0.25, 0.5, 0.68], 'Dragon Breath': [0.01, 0.11, 0.36, 0.54],
-  'Flame Lash': [0.07, 0.17, 0.42, 0.6], 'Bloodfire Nova': [0.19, 0.29, 0.54, 0.72], Dragonsoul: [0.39, 0.49, 0.74, 0.92],
-  'Storm of Barbs': [0.19, 0.29, 0.54, 0.72], 'Spear Vortex': [0.11, 0.21, 0.46, 0.64], 'Sovereign Spearstorm': [0.43, 0.53, 0.78, 0.96],
-};
 export default warded(covered({
   // the hind leg bent like a spring, the wing on that side lower
   soft: .36,          // no deed gives the body back to the stand faster than this

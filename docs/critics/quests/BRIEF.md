@@ -42,3 +42,11 @@ The comedy writer's file: every line that means to be funny and is not (1 or 2),
 Whoever cures a book takes the critics' lines where they are better, writes their own where they are not, and says at the end of the file `cures_<book>.md` what became of each point (done / done otherwise, how / not done, why). Nothing a critic found is passed over in silence. What was rejected goes before the same critic again in the next round. **Nothing that fails is thrown away: it is written again until it passes.**
 
 The big fights, the waysides and the lords who walk are judged in the game, from pictures and from a whole fight watched on auto-play: [`epic_builders.md`](../../briefs/epic_builders.md) says what they were asked to be. There the first question is: *could I say in five words what the idea of this fight is, after ten seconds of it?*
+
+## The second round
+
+Read, for your books: your own seat's `round1_<you>_<book>.md`, then `cures_<book>.md`, then the book as it stands now in `docs/quests/<book>.md`. Judge **everything that was rejected or vetoed by anybody, everything that is new, and everything that was changed so much that the old number no longer means anything**. What passed and was hardly touched is not judged again: say which these are.
+
+You are not obliged to anybody. A cure that is only a patch is rejected again. A quest that got worse is said to have got worse, whatever its number was. And one question for every row: *was it the quest that got better, or only the lines you complained about?*
+
+File: `round2_<critic>_<book>.md`, the same form; the cures written out for whatever fails. At the end: the three that got most better, and the one thing this book still lacks.

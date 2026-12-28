@@ -29,6 +29,8 @@ export const LATER = {
   stag_kings_barrow: () => import('./stag_kings_barrow/index.js'),
   labyrinth_green: () => import('./labyrinth_green/index.js'),
   widows_canopy: () => import('./widows_canopy/index.js'),
+  bandit_stockade: () => import('./bandit_stockade/index.js'),
+  moon_eater_hunt: () => import('./moon_eater_hunt/index.js'),
   fairy_ring: () => import('./fairy_ring/index.js'),
 };
 const here = {};

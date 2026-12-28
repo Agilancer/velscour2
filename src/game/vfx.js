@@ -1,6 +1,8 @@
 // The vocabulary of spells: every skill of every class is said with these. Each takes the element (data/elements.js) and a size, and does light, ground,
 // air, sound and shake together, so that a thing looks as heavy as it is.
+import * as THREE from 'three';
 import { EL } from '../data/elements.js';
+import { WORLD } from '../render/surface.js';
 import { T, M, B } from '../render/fx.js';
 import { SPLAT } from '../render/gore.js';
 
@@ -17,6 +19,12 @@ export class Vfx {
   /** Blood, the way the blow went. */
   bleed(x, y, z, dx, dz, k = 1) {
     const n = 9 * k; this.p.burst(x, y, z, { n, dir: [dx, .45, dz], cone: .55, v: [2, 7.5], s: [.025, .08], c: [.36, .012, .010], life: 1.3, t: T.drop, add: 0, g: 12, land: 2, st: .16, lit: 1 }); this.p.burst(x, y, z, { n: 2.2 * k, dir: [dx, .2, dz], cone: .4, v: [.6, 2], s: [.10, .2], s1: [.35, .6], c: [.16, .006, .006], a: [.35, .6], life: [.25, .5], t: T.smoke, add: 0, d: 4, spin: 3, lit: 1 }); if (Math.random() < .4 * k) { const l = rnd(.7, 1.6) * Math.min(1.6, .7 + k * .3); this.G.stage.gore.splat(x + dx * l * .7, z + dz * l * .7, l * .62, l, -Math.atan2(dx, dz), SPLAT.spray + (Math.random() * 3 | 0), rnd(.4, .8)); }
+  }
+  /** Whoever was torn open drips for a while, thick and fast at first, and leaves a trail (gpu/surface.js: `bleed`). */
+  drip(units) {
+    const now = WORLD.uTime.value, W = this.p.swarm, g = this.G.stage.gore; for (const u of units) { const c = u?.body?.cut; if (!c || u.dead || !(c.blood > .05)) continue; const age = now - c.t; if (age > 9) { u.body.cut = null; continue; } if (now < (c.next || 0)) continue; c.next = now + rnd(.07, .16) + age * .06;
+      const p = u.body.at(c.bone, this.wet ||= new THREE.Vector3()), k = Math.min(1.5, c.blood) * (age < 1.2 ? 1.6 : 1), o = c.r * .5; if (W) W.emit({ x: p.x + rnd(-o, o), y: Math.max(.1, p.y - o), z: p.z + rnd(-o, o), kind: 0, n: age < 1.2 ? 6 : 2, r: .03, c: [.36, .012, .010], s: [.004, .010 * k], life: [1.6, 2.6], v: [.05, age < 1.2 ? .9 : .3], vy: [-.4, .2], g: 11, a: 1 });
+      if (Math.random() < .5) g.splat(p.x + rnd(-.12, .12), p.z + rnd(-.12, .12), .10 * k, .10 * k, undefined, SPLAT.pool + (Math.random() * 3 | 0), .7); }
   }
   /** Bodies coming apart. */
   gore(x, y, z, dx, dz, k = 1) {

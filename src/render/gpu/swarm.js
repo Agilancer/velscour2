@@ -6,7 +6,7 @@
 import * as T from 'three/webgpu';
 import { wgslFn, texture, storage, instancedArray, uniform, globalId, instanceIndex, positionGeometry, cameraProjectionMatrix, cameraViewMatrix, varying } from 'three/tsl';
 import { LIB, upOf, node, tex } from './lib.js';
-import { lamp } from './shade.js';
+import { lampKit } from './shade.js';
 import { WORLD } from '../surface.js';
 import { UP } from '../lift.js';
 import { GPU } from '../gpu.js';
@@ -26,8 +26,8 @@ const BORN = wgslFn(`fn born(id: vec3u, P: ptr<storage, array<vec4f>, read_write
 
 /** How far behind (above nought) what is drawn at its place a drop is, in metres, by the last picture; out of the picture is nowhere. */
 const BEHIND = (ms) => wgslFn(`fn behind(p: vec3f, up: f32, t: ${ms ? 'texture_depth_multisampled_2d' : 'texture_depth_2d'}, VP: mat4x4f, near: f32, far: f32) -> f32 { let q = VP * vec4f(p.x, p.y + up, p.z, 1.); let u = q.xy / q.w * vec2f(.5, -.5) + .5; if (any(u < vec2f(0.)) || any(u > vec2f(1.))) { return -99.; } let s = vec2f(textureDimensions(t)); let d = textureLoad(t, vec2i(min(u * s, s - 1.)), 0); return q.w - near * far / (far - (far - near) * d); }`);
-const LIVE = (ms) => wgslFn(`fn live(id: vec3u, P: ptr<storage, array<vec4f>, read_write>, J: ptr<storage, array<atomic<u32>>, read_write>, tNoise: texture_2d<f32>, tNoise_s: sampler, n: i32, cap: u32, dt: f32, time: f32, wind: f32, tDepth: ${ms ? 'texture_depth_multisampled_2d' : 'texture_depth_2d'}, VP: mat4x4f, near: f32, far: f32, tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f) -> void {
-  if (id.x >= cap) { return; } let i = id.x * 3u; var p = P[i]; var v = P[i + 1u]; if (p.w >= v.w) { return; } var m = P[i + 2u]; var kind = i32(m.y + .5); p.w += dt; let up = upOf(tUp, tUp_s, uUp, p.xz).x;
+const LIVE = (ms) => wgslFn(`fn live(id: vec3u, P: ptr<storage, array<vec4f>, read_write>, J: ptr<storage, array<atomic<u32>>, read_write>, tNoise: texture_2d<f32>, tNoise_s: sampler, n: i32, cap: u32, dt: f32, time: f32, wind: f32, gap: f32, tDepth: ${ms ? 'texture_depth_multisampled_2d' : 'texture_depth_2d'}, VP: mat4x4f, near: f32, far: f32, tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f) -> void {
+  if (id.x >= cap) { return; } let i = id.x * 3u; var p = P[i]; var v = P[i + 1u]; if (p.w >= v.w) { return; } if (gap > 0.) { P[i].w = p.w + gap; return; } var m = P[i + 2u]; var kind = i32(m.y + .5); p.w += dt; let up = upOf(tUp, tUp_s, uUp, p.xz).x;
   if (kind == 5) {                                                             // it sticks to a wall and runs down, slower and slower, until it is dry or on the floor; if what it stuck to is gone, it falls
     let run = .55 * exp(-m.w * (1.1 + 2.2 * m.z)) * ss(.008, .03, m.x) * dt; p.y -= run; m.w += run; let b = behind(p.xyz, up, tDepth, VP, near, far); if (b < -.45) { kind = 0; m.y = 0.; v = vec4f(0., -.5, 0., 2.); p.w = .2; } P[i + 2u] = m; if (kind == 5 && p.y > .02) { P[i] = p; return; } kind = 0; v.y = -.1; }
   if (kind == 0) { v = vec4f(v.xyz * exp(-.7 * dt) - vec3f(0., 11. * dt, 0.), v.w); }
@@ -35,21 +35,21 @@ const LIVE = (ms) => wgslFn(`fn live(id: vec3u, P: ptr<storage, array<vec4f>, re
   else { let f = p.xz * .13 + vec2f(m.z, p.y * .11); let w = textureSampleLevel(tNoise, tNoise_s, f + time * .021, 0.).rgb - .5; let k = select(vec3f(3.4, 2.4, 3.4), vec3f(1.6, .5, 1.6), kind == 3);
     v = vec4f(v.xyz * exp(-select(1.5, 4.5, kind == 4) * dt) + (w * k * 3. + vec3f(0., select(select(-.5, 1.5, kind == 2), -.12, kind == 4), 0.)) * dt, v.w); }
   if (kind != 0) { v.x += wind * dt; } p = vec4f(p.xyz + v.xyz * dt, p.w);
-  if (kind == 0 && p.y > .22 && p.w > .06 && abs(wind) < .01) { let b = behind(p.xyz, up, tDepth, VP, near, far); if (b > 0. && b < .5) { P[i] = vec4f(p.xyz, 0.); P[i + 1u] = vec4f(0., 0., 0., 7. + 6. * m.z); P[i + 2u] = vec4f(m.x * 1.6, 5., m.z, 0.); return; } }
+  if (kind == 0 && p.y > .22 && p.w > .06 && abs(wind) < .01) { let b = behind(p.xyz, up, tDepth, VP, near, far); if (b > 0. && b < .5) { P[i] = vec4f(p.xyz, 0.); P[i + 1u] = vec4f(0., 0., 0., 7. + 6. * m.z); P[i + 2u] = vec4f(max(m.x, min(m.x * 1.6, .06)), 5., m.z, 0.); return; } }
   if (p.y < .02 && v.y < 0.) {
     if (kind == 0) { p.w = v.w + 1.; if (n > 1) { let side = 64. / f32(n); let whole = 2.6 * m.x * m.x / (side * side); let len = min(4., length(v.xz) * .5 / (side * 16.)); let dots = 1 + i32(len);      // fast and flat it draws a dash, straight down a dot
         for (var j = 0; j < dots; j++) { let q = p.xz + normalize(v.xz + 1e-4) * side * f32(j); let c = vec2i(floor(vec2f(fract(q.x / 64.), 1. - fract(q.y / 64.)) * f32(n))) & vec2i(n - 1); atomicAdd(&J[c.y * n + c.x], u32(clamp(whole / f32(dots), 0., 1.4) * 4096.)); } } }
     else if (kind == 1) { p.y = .02; v = vec4f(v.x * .6, -v.y * .42, v.z * .6, v.w); } else { p.y = .02; v = vec4f(v.x * .8, 0., v.z * .8, v.w); } }
   P[i] = p; P[i + 1u] = v; }`, [...LIB, upOf, BEHIND(ms)]);
 
-const VERT = wgslFn(`fn swarmV(o: vec3f, p: vec4f, v: vec4f, m: vec4f, k: vec2u, P: mat4x4f, V: mat4x4f, tGrid: texture_2d<f32>, tLights: texture_2d<f32>, uGrid: vec4f, uAmb: vec3f, tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f) -> mat4x4f {
+const VERT = (K) => wgslFn(K.ask(`fn swarmV(o: vec3f, p: vec4f, v: vec4f, m: vec4f, k: vec2u, P: mat4x4f, V: mat4x4f, tGrid: ${K.types[0]}, tLights: ${K.types[1]}, uGrid: vec4f, uAmb: vec3f, tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f) -> mat4x4f {
   if (p.w >= v.w) { return mat4x4f(vec4f(2., 2., 2., 1.), vec4f(0.), vec4f(0.), vec4f(0.)); }
   let kind = i32(m.y + .5); let t = p.w / v.w; var q = V * vec4f(p.x, p.y + upOf(tUp, tUp_s, uUp, p.xz).x, p.z, 1.); let w = (V * vec4f(v.xyz, 0.)).xyz; let len = length(w.xy); var size = m.x; if (kind == 4) { size *= 1. + 3. * t; } if (kind == 1) { size *= 1. - .6 * t; }
   var ax = vec2f(0., 1.); if (len > .05) { ax = w.xy / len; } var long = 1.; if (kind == 0) { long = 1.15 + min(len * .42, 5.) * (.5 + m.z); size *= mix(1., .62, min(1., len * .12)); } else if (kind == 1) { long = 1. + min(len * .85, 9.); }
   if (kind == 5) { ax = -normalize((V * vec4f(0., 1., 0., 0.)).xy); long = 1. + m.w * .5 / size; q = vec4f(q.xy - ax * m.w * .5, q.z + .12, 1.); }
   let least = -q.z * .00075; let fade = min(1., size / least); size = max(size, least);                                       // finer than a pixel: a pixel, but fainter
   let ay = vec2f(ax.y, -ax.x); q = vec4f(q.xy + (ay * o.x + ax * o.y * long) * size, q.z, 1.); let rg = unpack2x16float(k.x); let ba = unpack2x16float(k.y); var c = vec3f(rg, ba.x); if (kind == 0 || kind >= 3) { c *= lamp(tGrid, tLights, uGrid, p.xyz) + uAmb; }
-  return mat4x4f(P * q, vec4f(o.xy, t, m.y), vec4f(c, ba.y * fade), vec4f(m.z, 0., 0., 0.)); }`, [...LIB, upOf, lamp]);
+  return mat4x4f(P * q, vec4f(o.xy, t, m.y), vec4f(c, ba.y * fade), vec4f(m.z, 0., 0., 0.)); }`), [...LIB, upOf, ...K.inc]);
 
 const FRAG = wgslFn(`fn swarmF(a: vec4f, c: vec4f, b: vec4f, time: f32) -> vec4f { let kind = i32(a.w + .5); let r = length(a.xy); if (r > 1. && kind != 5) { discard; } let t = a.z; let end = 1. - ss(.75, 1., t);
   if (kind == 0) { let y = a.y * .5 + .5; let wide = mix(.10, 1., pow(y, .8)) * sqrt(max(0., 1. - pow(max(0., (y - .74) / .26), 2.))); let x = abs(a.x) / max(wide, .02); let m = ss(1., .6, x) * ss(0., .10, y) * c.a * end * ss(.004, .045, t); if (m < .01) { discard; }
@@ -63,11 +63,11 @@ const FRAG = wgslFn(`fn swarmF(a: vec4f, c: vec4f, b: vec4f, time: f32) -> vec4f
 export class Swarm {
   constructor(R, q, flow, depth) {
     const cap = this.cap = SIZE[q] || SIZE.mid; this.more = MORE[q] || 5; this.R = R; this.flow = flow; this.head = 0; this.till = 0; this.t = 0; this.list = []; this.all = 0; const u = (v) => uniform(v, 'uint');
-    const P = instancedArray(cap * 3, 'vec4'), K = instancedArray(cap, 'uvec2'), E = this.E = instancedArray(MOST * WIDE, 'vec4'), J = flow ? flow.J : instancedArray(1, 'uint').toAtomic(); this.P = P; this.U = { head: u(0), all: u(0), bursts: u(0), seed: u(1), dt: uniform(0), wind: uniform(0) }; const U = this.U, id = globalId;
-    this.born = BORN({ id, P, K, E, head: U.head, cap: u(cap), all: U.all, bursts: U.bursts, seed: U.seed }).computeKernel([64]); this.eye = { VP: uniform(new T.Matrix4()), near: uniform(1), far: uniform(100) }; this.live = LIVE(GPU.samples > 1)({ id, P, J, tDepth: texture(depth), ...this.eye, ...tex('tUp', UP.tUp), uUp: node(UP.uUp), ...tex('tNoise', WORLD.tNoise), n: uniform(flow ? flow.n : 1, 'int'), cap: u(cap), dt: U.dt, time: node(WORLD.uTime), wind: U.wind }).computeKernel([64]);
+    const P = instancedArray(cap * 3, 'vec4'), K = instancedArray(cap, 'uvec2'), E = this.E = instancedArray(MOST * WIDE, 'vec4'), J = flow ? flow.J : instancedArray(1, 'uint').toAtomic(); this.P = P; this.U = { head: u(0), all: u(0), bursts: u(0), seed: u(1), dt: uniform(0), wind: uniform(0), gap: uniform(0) }; this.gap = 0; const U = this.U, id = globalId;
+    this.born = BORN({ id, P, K, E, head: U.head, cap: u(cap), all: U.all, bursts: U.bursts, seed: U.seed }).computeKernel([64]); this.eye = { VP: uniform(new T.Matrix4()), near: uniform(1), far: uniform(100) }; this.live = LIVE(GPU.samples > 1)({ id, P, J, tDepth: texture(depth), ...this.eye, ...tex('tUp', UP.tUp), uUp: node(UP.uUp), ...tex('tNoise', WORLD.tNoise), n: uniform(flow ? flow.n : 1, 'int'), cap: u(cap), dt: U.dt, time: node(WORLD.uTime), wind: U.wind, gap: U.gap }).computeKernel([64]); this.kernels = [this.born, this.live];
     const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = cap; const m = new T.NodeMaterial(); m.name = 'swarm'; m.transparent = true; m.depthWrite = false; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendEquation = T.AddEquation;
-    const see = (b, type, n) => storage(b.value, type, n).toReadOnly(), p = see(P, 'vec4', cap * 3), k = see(K, 'uvec2', cap), i = instanceIndex,      /* views of their own: what is told to be read only is so for everybody */
-      V = VERT({ o: positionGeometry, p: p.element(i.mul(3)), v: p.element(i.mul(3).add(1)), m: p.element(i.mul(3).add(2)), k: k.element(i), P: cameraProjectionMatrix, V: cameraViewMatrix, tGrid: node(WORLD.tGrid), tLights: node(WORLD.tLights), uGrid: node(WORLD.uGrid), uAmb: uniform(new T.Vector3(.05, .06, .09)), ...tex('tUp', UP.tUp), uUp: node(UP.uUp) }).toVar('swarmV');
+    const see = (b, type, n) => storage(b.value, type, n).toReadOnly(), p = see(P, 'vec4', cap * 3), k = see(K, 'uvec2', cap), i = instanceIndex, lit = lampKit(),      /* views of their own: what is told to be read only is so for everybody */
+      V = VERT(lit)({ o: positionGeometry, p: p.element(i.mul(3)), v: p.element(i.mul(3).add(1)), m: p.element(i.mul(3).add(2)), k: k.element(i), P: cameraProjectionMatrix, V: cameraViewMatrix, tGrid: lit.tGrid, tLights: lit.tLights, uGrid: node(WORLD.uGrid), uAmb: uniform(new T.Vector3(.05, .06, .09)), ...tex('tUp', UP.tUp), uUp: node(UP.uUp) }).toVar('swarmV');
     m.vertexNode = V.element(0); m.fragmentNode = FRAG({ a: varying(V.element(1), 'sa'), c: varying(V.element(2), 'sc'), b: varying(V.element(3), 'sb'), time: node(WORLD.uTime) }); this.mesh = new T.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 19; this.mesh.visible = false;
   }
   /** A burst asked for in fx.js (`Particles.burst`), once more in fine; what is no blood, spark or ember is let go by. */
@@ -81,7 +81,8 @@ export class Swarm {
   /** The picture just drawn, and from where: what a drop strikes is read out of its depth. */
   saw(C) { const E = this.eye; E.VP.value.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse); E.near.value = C.near; E.far.value = C.far; }
   update(dt, wind = 0) {
-    this.t += dt; const { R, U, E, list, cap } = this, on = this.till > this.t; this.mesh.visible = on; if (!on) { list.length = this.all = 0; return; }
+    this.t += dt; if (GPU.rush) { this.gap += dt; this.list.length = this.all = 0; return; } const { R, U, E, list, cap } = this, on = this.till > this.t; this.mesh.visible = on; if (!on) { list.length = this.all = 0; return; }
+    if (this.gap) { U.gap.value = this.gap; R.compute(this.live, [Math.ceil(cap / 64), 1, 1]); U.gap.value = this.gap = 0; }      // steps were taken without a picture: whoever flew then is that much older
     if (list.length) { const a = E.value.array, two = (v, d) => (v === undefined ? [d, d] : Array.isArray(v) ? v : [v, v]); list.forEach((o, i) => { const d = o.dir || [0, o.up || 1, 0], vy = two(o.vy, 0), r = two(o.r, 0)[1]; a.set([o.x, o.y, o.z, o.from, d[0], d[1], d[2], o.dir ? o.cone ?? .35 : o.up ? -2 : -1, ...o.v, ...vy, ...o.s, ...o.life, ...o.c, two(o.a, 1)[1], o.flat ? -r - 1e-3 : r, o.kind, o.vx || 0, o.vz || 0], i * WIDE * 4); });
       E.value.needsUpdate = true; U.head.value = this.head; U.all.value = this.all; U.bursts.value = list.length; U.seed.value = Math.random() * 4294967295 >>> 0; R.compute(this.born, [Math.ceil(this.all / 64), 1, 1]); this.head = (this.head + this.all) % cap; list.length = this.all = 0; }
     U.dt.value = Math.min(dt, .05); U.wind.value = wind; R.compute(this.live, [Math.ceil(cap / 64), 1, 1]);

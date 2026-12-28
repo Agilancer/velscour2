@@ -52,6 +52,8 @@ A new control uses one of these. If it truly needs another, add it to `frames.py
 | Loot, notices | left edge, three at most | the same |
 | A choice that waits | lower third, over the nail of the great skill (which reaches .27 u beyond its box), goes by itself; the picture moves up while it stands there, sets off softly, and stays there 700 ms after the answer in case another question follows | the same |
 
+**What Auto is about** stands in one line under the hero's gauges (`.aim`, `hud.aim()`): "Auto" in gold, then four words at most ("Selling 11 things", "To Dinah Crane", "Keeping a promise"). It changes only when a thing has been true for .7 s. Auto off: the line is gone. The promise it is keeping stands directly under it; on a phone lying down the streak of kills moves below both.
+
 **The middle third of the picture is always free.** Words over the picture never lie on each other. A call ("The Ruined Temple") stands in the upper quarter and is gone in 3 s.
 The left thumb rests on the walking stick, the right one on the striking stick: nothing else to press there. Upright each stands on its orb, with flask and Auto between them beside the great skill; lying down they stand outside the orbs, with flask and Auto over the first and the last skill. How they work: "Hands".
 **A guardian comes, one voice at a time:** his name and bar at 0 s; his call at 1.2 s directly under the bar, never over his body (while he rises the picture stands him lower); the sentence about him when the call has gone; what he has learnt at 4.5 s; debts that he settles by coming, after 4 s.
@@ -97,6 +99,8 @@ The owner, 27 December 2026: "make a paper doll and view the player model when i
 **The hero is measured, not guessed** (`src/core/measure.js`): head, hat, what is held, as the eye sees them. The screen says where they may stand (`#hall .window`, `.stand .window`) and the camera makes them as large as that allows. So no word, logo or button can lie on them; to give the hero more room, enlarge the window, never the hero.
 
 **The hall.** Name of the game · hero · name, trade and four books · all twenty faces at once · one red button. A face shows the level of a hero who has been played. A flick or the arrows change the hero, a slow finger turns them.
+
+**A hero is named by whoever plays them** (`src/ui/naming.js`, `css/hall.css`, names in `src/data/names.js`; the owner, 28 December 2026: "Make sure the player gets to name their characters when they start a new character too."). "Begin with the …" opens a plate in the hall, the hero stays in sight beside or above it: a name is already written there, one of the class's own, so that one press is enough; a die gives another, no two of a class twice running; the red button says what happens ("Begin as Winifred Gotobed"). Two to eighteen letters; what cannot be written on a stone is left out while one types. The keyboard of a phone pushes the plate up (`visualViewport`, `--kb`), and it does not open by itself: only who wants to write gets it. The quill beside the name changes it later. The name stands in the hall, in the fight, in the bag and wherever somebody in a quest says it. An old save without a name goes by its class.
 
 **The bag** (`src/ui/bag.js`, `css/bag.css`), and why it is so:
 

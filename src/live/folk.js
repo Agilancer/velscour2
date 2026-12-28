@@ -16,7 +16,8 @@ import { CLASSES } from '../data/classes.js';
 import { goldOf } from '../data/scale.js';
 import { FOLK, TRADES, BEASTS, CHATS, KNOW } from '../data/hollow.js';
 import { KEEPERS } from '../world/town.js';
-import { errands, arrived, leaving } from '../game/trade.js';
+import { errands, arrived } from '../game/trade.js';
+import { bound } from '../game/auto.js';
 import { SMITH } from '../anim/smithrig.js';
 import { LIFT } from '../render/lift.js';
 import { K, NEW_SMITH } from '../data/smithy.js';
@@ -191,8 +192,8 @@ export class Town {
   /** What a hero does here when nobody is holding the reins: business first, in the order the street runs, then the portal. */
   errand(h, dt) {
     if (this.goTo) return null; if (h.manual > 0) { this.idle = 5; return null; } if ((this.idle = (this.idle || 0) - dt) > 0) return null; this.out = (this.out || 0) + dt; const s = this.stop ||= this.list.length ? { ...this.list.shift(), t: 0 } : null;
-    if (!s) { const q = this.G.portal; return q ? this.stroll(h, q) : null; } const p = s.p ||= this.by['npc_' + s.who], q = this.spot(p); if (hyp(q.x - h.x, q.z - h.z) > .8 && !s.here) return this.stroll(h, q); s.here = true; h.face(p.x, p.z); p.shopping = 1.2; if (p.smith && !p.smith.ready && (s.wait = (s.wait || 0) + dt) < 6) return null; s.t += dt; if (s.t > .5 && !s.done) { s.done = true; const line = s.go(); if (line) { this.say(h, line, 3.4, true); this.G.sound(s.snd || 'coin', h.x, h.z, .5); this.G.float(h.x, 1.5, h.z, s.short || '', '#ffd76a', 13); this.G.hud?.dirty(); if (s.after) s.after(this.G); } } if (s.t > (s.secs || 6.4)) this.stop = null; return null;
+    if (!s) { this.G.aim = 'To the portal'; const q = this.G.portal; return q ? this.stroll(h, q) : null; } const p = s.p ||= this.by['npc_' + s.who], q = this.spot(p); this.G.aim = `To ${p.name.replace(/,? the .*/, '')}`; if (hyp(q.x - h.x, q.z - h.z) > .8 && !s.here) return this.stroll(h, q); s.here = true; h.face(p.x, p.z); p.shopping = 1.2; if (p.smith && !p.smith.ready && (s.wait = (s.wait || 0) + dt) < 6) return null; s.t += dt; if (s.t > .5 && !s.done) { s.done = true; const [line, gold] = [s.go()].flat(); if (line) { this.say(h, line, 3.4, true); this.G.sound(s.snd || 'coin', h.x, h.z, .5); if (gold) this.G.float(h.x, 1.9, h.z, gold, '#ffd76a', 17); this.G.hud?.dirty(); if (s.after) s.after(this.G); } } if (s.t > (s.secs || 6.4)) this.stop = null; return null;
   }
   /** By hand the portal asks where to; alone the hero knows. True: it has been seen to. */
-  leave() { const G = this.G, h = G.hero, s = h.save; if (s.auto && !(h.manual > 0)) { G.chosen = { id: leaving(s) }; return false; } G.portal.used = false; G.portal.t = -4; G.hud?.open('map'); return true; }
+  leave() { const G = this.G, h = G.hero, s = h.save; if (s.auto && !(h.manual > 0)) { G.chosen = { id: bound(s, G.place.id).to.id }; return false; } G.portal.used = false; G.portal.t = -4; G.hud?.open('map'); return true; }
 }

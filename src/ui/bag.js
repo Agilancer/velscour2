@@ -13,6 +13,7 @@ import { worn as wearing, SUIT_STEPS, sheet, compile, sources, blow, rankOf } fr
 import { junk, sell, words, rankName } from '../game/trade.js';
 import { itemIcon } from './icons.js';
 import { photo } from './photo.js';
+import { called, clean } from '../data/names.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }, esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAME = { helm: 'Helm', shoulders: 'Shoulders', chest: 'Chest', gloves: 'Gloves', legs: 'Legs', boots: 'Boots', weapon: 'Weapon', offhand: 'Off-hand', ring: 'Ring', amulet: 'Amulet' };
@@ -28,7 +29,7 @@ export class Bag {
   /** The whole screen, new. */
   open(P) {
     this.P = P; this.sel = null; this.app.near = 1; this.news = this.hud.news ||= new Set(); const s = this.s, col = (L, c) => `<div class="doll ${c}">${L.map((k) => `<button class="cell${k === 'weapon' || k === 'offhand' ? ' two' : ''}" data-s="${k}"><i class="ic"></i></button>`).join('')}</div>`;
-    P.innerHTML = this.hud.head(`${this.h.C.name}, level ${s.lvl}`, '<span class="gold"></span>') + `<div class="stand">${col(LEFT, 'l')}<div class="mid2"><div class="window"><button class="near" aria-label="Look closer">${NEAR}</button></div><button class="trio" aria-label="All numbers"></button></div>${col(RIGHT, 'r')}</div><div class="bagin"><nav class="segs"></nav><div class="in haul"></div><footer></footer></div><section class="card"></section>`;
+    P.innerHTML = this.hud.head(`${clean(called(s))}, level ${s.lvl}`, '<span class="gold"></span>') + `<div class="stand">${col(LEFT, 'l')}<div class="mid2"><div class="window"><button class="near" aria-label="Look closer">${NEAR}</button></div><button class="trio" aria-label="All numbers"></button></div>${col(RIGHT, 'r')}</div><div class="bagin"><nav class="segs"></nav><div class="in haul"></div><footer></footer></div><section class="card"></section>`;
     this.hud.wire(P); this.turn(); $('.trio', P).onclick = () => { this.pick(null); this.show(this.part === 'numbers' ? 'gear' : 'numbers'); }; this.draw(); if (this.hud.desk) this.pick(this.best() || s.gear.weapon);
   }
   /** A finger on the hero turns them; two fingers, the wheel or the glass bring them nearer. */

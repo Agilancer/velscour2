@@ -6,6 +6,7 @@
 // The game calls: begin (a place is ready), clear (it is left), update, emit (something happened), tap and drag (a finger), draw (over the picture, on the HUD's canvas).
 import { PLACES, WAY, HOME, onward, open, fallen, baseOf } from '../data/places.js';
 import { homeward } from '../game/trade.js';
+import { bound } from '../game/auto.js';
 import { lawsOf, payOf, pays } from '../data/nights.js';
 import { night } from '../data/scale.js';
 import { Vermin } from './vermin.js';
@@ -50,8 +51,8 @@ export class Vigil {
   /** What the guardian leaves is three doors. On, again, or somewhere it should not lead. */
   doors() {
     const G = this.G, s = G.hero.save, at = G.place.id, D = fallen(s), next = onward(at), opt = (id, late, o) => { const n = (D[id] || 0) + 1 + late, L = lawsOf(id, n); if (PLACES[id].town) return { place: id, line: 'No enemies', pay: 'A town on the way', say: 'The road goes through it. So does everybody', go: () => { G.chosen = { id }; }, ...o }; return { place: id, line: `${n > 1 ? `Night ${n}, level` : 'Level'} ${night(baseOf(s, id), n).lvl}`, pay: L.length ? pays(payOf(L)) : '+0% finds', say: L.length ? `${L.length > 1 ? 'Laws' : 'Law'}: ${L.map((l) => l.name).join(', ')}` : 'No Laws', go: () => { G.chosen = { id, late }; }, ...o }; };
-    const L = [opt(next, 0, { name: PLACES[next].name, css: '#ffd98a' }), opt(at, 0, { name: 'Down again', css: '#ff7a5a' })], far = WAY.filter((id) => id !== at && id !== next && !PLACES[id].town && open(s, id)); if (far.length) { const id = far[(Math.random() * far.length) | 0]; L.push(opt(id, 2, { name: 'The wrong door', css: '#b48cff' })); L[2].say = `${PLACES[id].name}, two Nights early. ${L[2].say}`; }
-    const w = homeward(s); L.push({ name: 'Home, to the Hollow', css: '#ffc46a', place: HOME, line: 'No enemies', pay: 'Smiths, trade, a bed', say: w || 'Light in the windows, and somebody to complain to', go: () => { G.chosen = { id: HOME }; } }); this.ask({ id: 'doors', must: true, title: L.length > 3 ? 'Four doors' : 'Three doors', css: '#ffb48a', sec: 15, usual: w && !PLACES[next].town ? L.length - 1 : 0, options: L });
+    const L = [opt(next, 0, { name: PLACES[next].name, css: '#ffd98a' }), opt(at, 0, { name: 'Down again', css: '#ff7a5a' })], B = bound(s, at), vow = B.else, sworn = (o, q) => { if (q) o.say = `You promised: ${q.name}`; return o; }, far = WAY.filter((id) => id !== at && id !== next && !PLACES[id].town && open(s, id)); sworn(L[0], B.by[next]?.q); sworn(L[1], B.by[at]?.q); /* somebody waits for the hero elsewhere: that is a better door than a wrong one */ if (vow) L.push(sworn(opt(vow.id, 0, { name: PLACES[vow.id].name, css: '#fff0cc' }), vow.q)); else if (far.length) { const id = far[(Math.random() * far.length) | 0]; L.push(opt(id, 2, { name: 'The wrong door', css: '#b48cff' })); L[2].say = `${PLACES[id].name}, two Nights early. ${L[2].say}`; }
+    const w = homeward(s); L.push({ name: 'Home, to the Hollow', css: '#ffc46a', place: HOME, line: 'No enemies', pay: 'Smiths, trade, a bed', say: w || (B.by[HOME]?.q ? `You promised: ${B.by[HOME].q.name}` : '') || 'Light in the windows, and somebody to complain to', go: () => { G.chosen = { id: HOME }; } }); this.ask({ id: 'doors', must: true, title: L.length > 3 ? 'Four doors' : 'Three doors', css: '#ffb48a', sec: 15, usual: w && !PLACES[next].town || B.to.id === HOME ? L.length - 1 : vow && B.to.id === vow.id ? 2 : B.to.id === at ? 1 : 0, options: L });
   }
   // ------------------------------------------------------------------------------------------- words
   note(title, line, kind, id) { this.G.hud?.note?.(title, line, kind, id); }

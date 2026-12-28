@@ -42,6 +42,14 @@ Fourteen books, one a land and one for the main story *Let It Be Me*; how a ques
 **How many at once.** Nine small ones and every one of the main story. A hero left alone takes two in a town and four elsewhere on one visit, does what lies on the way, and walks back only when it is worth it (`due`).
 **What happens by itself:** waysides one or two in a place ([`WAYSIDES.md`](WAYSIDES.md)); a lord who walks one place further for every place finished ([`GRATEFUL.md`](GRATEFUL.md)); a lair is only entered when a quest sends one there ([`LAIRS.md`](LAIRS.md)).
 
+## Auto (`src/game/auto.js`)
+One hero, four minds: how they fight (`hero.js`), where they walk (`game.js` `errand`, `folk.js` `errand`), what they trade (`trade.js` `business`), and `auto.js`, which holds these together. The switch is `save.auto`; pressing it (`Mind.wake`) drops whatever the hand had begun and the hero sets about it at once.
+**Where to next** (`bound`): the road onwards is worth 1.6; a promise that can be moved on in a place 1, of a long book 3, a little more the longer it has waited, less each time it was tried there in vain; the captain's money 2. Whoever has gone back twice for somebody goes on once. Home comes first when the bag is full, flasks or purse ask for it, or somebody there waits to be told.
+**In the town**: a full bag is sold before anybody is listened to; then up to two new promises; then at most five keepers. Of the purse three fifths may go on things at the counters and a little over half of the rest under the hammer, so that neither starves the other.
+**What is worn**: everything found is weighed when it is picked up, and the whole bag again whenever the hero rises or changes something (`Mind.judge`), one thing to a picture. Under 1.2 % nothing is changed.
+**The hand on the collar** (`Mind.shove`): six seconds on one spot without a reason, or 75 in which nothing at all came of anything: the goal is let go for a minute and thought over again; a second time within 25 s the hero is set down where the way goes on. It says so in the console (`auto: ...`), and the tests count it.
+**Talk**: whoever is alone answers after 7 s instead of 11 and reads a little faster. Check: `node tools/tests/alone.js`; to watch it: `node tools/review/auto.js <outdir>`.
+
 ## Herrington Hollow (`src/world/town.js`, `src/live/folk.js`, `src/data/hollow.js`, `src/ui/shop.js`)
 
 The town, laid out by hand, about 70 m square, shut all round. Eleven keepers trade (buy, sell, raise, reroll, wounds, gambling and more), each with a panel; named folk walk their rounds, talk and mind the puddles. On auto the hero visits whoever has something for them,

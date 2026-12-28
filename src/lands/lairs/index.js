@@ -2,5 +2,6 @@
 export const DENS = {
   // ---- lairs one
   lair_camel: () => import('./camel.js'),
+  lair_noon: () => import('./noon.js'),
   // ---- lairs two
 };

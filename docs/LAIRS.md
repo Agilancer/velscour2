@@ -34,6 +34,7 @@ Everything in the picture's own directions: u to the right, v away from the eye,
 | `stop` | what stands in it for good: `[[u, v, r], ...]` | |
 | `rim` | what stands round it: `{ back, front, gap, off, sizes, few, turn, face, loose }`, models with weights (`'lair_ribs lair_drift:4'`). `front` must be low, one looks over it | |
 | `wild` | how ragged the edge is | 0 |
+| `reach` | with a shape of your own: how far from the middle there may be floor | half of `across` |
 | `last(A, dice, lair)` | your own hand at the end of the building | |
 
 `G.A.lair` knows afterwards: `place(u, v)` → `{x, z}`, `uv(x, z)`, `inside(x, z)` (metres to the edge, below nought outside), `edge` (points all round, each with the direction inwards), `mouth`, `x`, `z`, `across`, `deep`.
@@ -110,3 +111,97 @@ node tools/tests/lairs.js <outdir> lair=first_camel size=844x390 at=way,up,shake
 
 It says how long the fight was and when the stages came, how often the hero fell, how long he stood beside him, every deed and how often, and what hurt the hero how much. `from=2`: it begins in the second stage. `soft=1`: the hero cannot fall. `life=.3`: for pictures.
 
+## The first camel (`first_camel`, level 24, `src/lands/lairs/camel.js`)
+
+**He is so very glad.** A caravan told him to stay, a thousand years ago, and was buried. He has knelt there ever since. Somebody has come, so he gets up, and he is as high as a church. Nothing here is meant ill.
+
+| Deed | What he says | How it is told | What helps |
+|---|---|---|---|
+| `jumps` | Up! Up! Up! | a ring where he will land | to step out of it |
+| `nose` | My nose! My nose! | he puts his head down | to rub it: a finger may, auto-play does |
+| `bring` | I brought you something! | a ring, and a cart is on its way | to step out of it |
+| `shake` | So much sand in me! | the whole floor | a cart to stand behind |
+| `roll` | Watch! I can roll! | a broad lane across the valley | to leave the lane; carts in it are gone |
+| `walkies` | Run with me! | the leash goes tight round the stake | to stand close to the stake |
+| `digs` | Wait! There is more! | a wedge behind him | to stand anywhere else |
+| `storm` | Behind me! Get behind me! | the whole floor, from one side | he himself: he lies down across the wind |
+
+**At 70 percent** he shows what he has lain on: the caravan comes up out of the sand. **At 35 percent** the wind that buried them is back. **The end:** he lies down, asks "Was I good?", and is told. He leaves The Saddle Nobody Took Off.
+
+## Noon (`noon_field`, level 56, `src/lands/lairs/noon.js`)
+
+**Every man comes down somewhere.** The besiegers of Ironcrown promised every man they hired a grave inside the walls, for the day after the city fell. It has not fallen in ninety years, but a contract is a contract: whoever dies out there goes over at noon, by sling, with the paper in his hand. They all came down in the same yard, and they have got up together. Nobody has paid them, and home is on the other side of the wall. Noon is made of them; along his belly hang their purses, all empty.
+
+What comes over the wall is **a hired man, whole**. He lands, sits up after a moment, holds out his contract and complains: "I was promised a view." (It was cattle at first. Two critics knew that joke from a film, so it is gone, and must not come back.)
+
+| Deed | What is said | How it is told | What helps |
+|---|---|---|---|
+| `man` | Mind your heads! And one more! (the lookout) | a ring under each | to step out of it |
+| `noon` | Noon! It is noon! (the lookout) | the whole yard | a sheet of the washing; each holds once |
+| `soup` | It was the soup! | lanes, and puddles that stay | to stand between them |
+| `liedown` | We want to lie down. | a ring round him | distance |
+| `herd` | Let us through! | broad lanes across the yard, one or two left free | the free one |
+| `groan` | Ninety years! Not one penny! | a wedge, and rings round those who have landed | to get out of it, and not to stand by a dead man |
+| `below` | Come down to us! | rings under the feet | to keep going |
+
+**To press:** the dinner gong. Both sides stop for dinner, and so do the dead. **At 70 percent** they go through the wall, and the besiegers' bean field is part of the yard. **At 35 percent** the yard gets up, for all of it is them. **The end:** they fly home over the wall, one after another. One stays, who had only been asleep, and asks whether it is Thursday. The board that said NO NEWS says NO NOON. He leaves The Paymaster's Lantern.
+
+## The Empty Heaven (`silent_throne`, level 78, `src/lands/lairs/throne.js`)
+
+**He is the sun, tired.** The Sacred Flame left long ago to keep one hearth warm, far below. Aurion has told nobody. He sits where she sat and burns his own wings, so that whoever looks up in the evening sees a light. How many are left is always an odd number.
+
+| Deed | What he says | How it is told | What helps |
+|---|---|---|---|
+| `warm` | It is perfectly warm. | spokes of light, two or three times, each time between the last | to stand between them |
+| `feathers` | Mind the feathers. | small rings, and fire stays in them | to keep going |
+| `dims` | I must rest. Only a moment. | it grows dark, and one freezes | the light of a wing that has come off; it creeps, go with it |
+| `tidy` | Let me just dust that. | a broad wedge | to get out of it, or behind him |
+| `swoop` | I am only stretching. | a lane, and fire stays in it | to leave it |
+| `closer` | Come closer. It is warmer. | everything but a small ring round him | to believe him |
+| `prayers` | They have all come at once. | a wall of fire from the edge inwards | the steps of the hearth |
+| `flare` | You see? It burns! It burns! | a wide ring round the bowl | distance |
+| `gutter` | One moment. One moment. | dark again | the green light by the crack in the bowl |
+
+**To press:** the bowl. Whoever lights it makes him believe that she is in, and he goes to look. **At 70 percent** he lets go of the outer floor, which he had been holding up. **At 35 percent** he has one wing left, lies down in the bowl as she used to and burns altogether. **The end:** it is dark, and an old man in a gold coat sits on the steps: "I only wanted somebody to be in." He does not burst. The wing that is left has gone out. Whoever comes with the quilt finds him sitting there. He leaves The Tenth Stand.
+
+## Somebody who stays where he is: `src/lands/lairs/huge.js`
+
+For a body too big to walk about. `Huge` is a skeleton whose hands go where the floor has said they will (`want.L`, `want.R` in the lair, in metres of the world; an arm that is too short grows), whose sleeves or feelers can be laid along points (`strings`), and which can hold one thing level whatever the rest does (`free`). `Seated` is the lair that goes with it: `goes`, `slam`, `shade` (where it is safe), `water`, `keepOff` (a soft wall one can shoot across). `static TILT`: how steeply one looks down in the fight, the game's own being .90; .62 to .76 shows the face of somebody as tall as a house. `static LIP`: where the words stand, metres up and metres before him.
+
+## The Warm Hole Under the Hut (`mire_mother_hole`)
+
+*She holds his table level.* She sits in warm water with the hut on her head and an old man's supper in it. Everything she does is housework; what hurts is that somebody is walking about.
+
+- **Told**: "Wipe your feet." an arm along a lane · "Somebody is walking about." a hand on every step · "Mind the cups." she turns round once, all of the floor · peat that rains · "I will shake out the rug." waves with a gap in each.
+- **Shelter**: where the light of his window falls. **To touch**: the stack of rent; it topples, she looks after his table and is open. Later his cup.
+- **The place**: at 70 the roof comes down and she sits nearer, with stars in the water; at 35 she takes the hut in her lap.
+- **The end**: she puts the hut down, sees that it is not level, and leaves her thumb under it.
+
+## A Prison Built for One (`bride_gaol_lair`)
+
+*Every No is a blow.* She has locked herself in and the key is between her teeth. She keeps her back to everybody.
+
+- **Told**: "No." one sleeve · "No, no." two · "No, no, no." and once round · "Somebody is knocking." what they have brought comes in before them · "This is our dance." one, two, three.
+- **Shelter** when "They are looking.": a porter's box; then the frame of her own skirt; then she herself ("Closer.", and then "Not that close."). **To touch**: the bolt of a door that rattles. She says "Thank you."; if nobody does it, one gets in.
+- **The place**: at 70 she steps out of the frame and can dance; at 35 the holes go dark and she turns round.
+- **The end**: she takes the key out and asks whether one has seen who is out there. Then they all come in.
+
+## The Third Bend (`hundred_legs`)
+
+*The walls are the monster.* Two people lived in him for thirty years. He says what they said.
+
+- **Told**: "Supper is ready." he strikes across the room · "There is pudding." twice · "Elbows off the table." a wedge · "Mind the step." every leg along the wall · "It is dripping again." · "I will just go round." out of the wall, through the room, into the wall.
+- **Shelter** when "There is a draught." and he shuts the room: where the lamp is. **To touch**: the bell at a front door that has no house. He stops and is polite.
+- **The place**: at 70 he draws his coils in; at 35 he eats the table, and then the lamp is in his mouth and one has to stand before it.
+- **The end**: he lays his head by the small grave, gives the lamp back, and the legs fold one after the other all the way round.
+- The rest of him is two instanced models (`lair_legs_ring`, `lair_legs_leg`) laid out anew in every frame: `coils`.
+
+## The Bed of the Left Wing (`kragmaul`)
+
+*The floor is his blanket.* He was to lead two hundred thousand people into a war at seven. His valet let him sleep.
+
+- **Told**: "Left wing, forward!" "Right wing!" his knees come down the bed under the blanket (his left, not yours) · "Charge!" both, then the middle · "Hold the centre." two hands · "There is a fly in here." · "Fall back!" he pulls the blanket and you with it.
+- **Shelter** when it is "Five more minutes.": what is not blanket: the breakfast tray, then the pillow he threw, then a slipper. **To touch**: the night light. In the dark he dozes off.
+- **The place**: at 70 he draws the top blanket off, and there is another; at 35 he sits up and puts a foot out ("Boots!").
+- **The end**: he asks what time it is. One minute to seven. Then there is time. The clock strikes.
+- The blanket is one tile, instanced, bent in the vertex shader; `high(x, z)` is the same sum in JavaScript and lifts whoever stands there.

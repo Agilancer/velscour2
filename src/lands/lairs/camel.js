@@ -54,7 +54,7 @@ export class Button extends Lair {
     [['walkies', .9], ['jumps', .7], ['digs', .7], ['nose', .8], ['shake', .8], ['roll', .8], ['bring', .6]],
     [['storm', .7], ['jumps', .5], ['nose', .8], ['roll', .6], ['bring', .5], ['storm', .6], ['digs', .5], ['nose', .7]],
   ];
-  static SAYS = { up: 'You came back! I stayed! I stayed!', jumps: 'Up! Up! Up!', nose: 'My nose! My nose!', bring: 'I brought you something!', shake: 'So much sand in me!', roll: 'Watch! I can roll!', walkies: 'Run with me!', digs: 'Wait! There is more!', storm: 'Behind me! Get behind me!', turn1: 'I kept it safe! I lay on it!', turn2: 'The wind! I know this wind!' };
+  static SAYS = { up: 'You came back! I stayed!', jumps: 'Up! Up! Up!', nose: 'My nose! My nose!', bring: 'I brought you something!', shake: 'So much sand in me!', roll: 'Watch! I can roll!', walkies: 'Run with me!', digs: 'Wait! There is more!', storm: 'Behind me! Get behind me!', turn1: 'I kept it safe! I lay on it!', turn2: 'The wind! I know this wind!' };
   static GIFT = { slot: 'chest', name: 'The Saddle Nobody Took Off', tale: 'Two humps of somebody else\'s luggage. He carried it for a thousand years, so as not to be any trouble.' };
   begin() {
     const L = this.L; this.carts = []; this.stake = { ...L.place(0, -1), y: 6.4 }; this.stake.p = this.prop(POST, this.stake.x, this.stake.z, { stays: 1, yaw: .3 }); this.stake.shut = this.close((x, z) => hyp(x - this.stake.x, z - this.stake.z) < .7);

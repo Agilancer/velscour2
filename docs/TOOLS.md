@@ -656,6 +656,15 @@ A whole flight through the Sky Lanes, from the mooring tower to the mooring towe
   do=<script before the first step> · wait=<what must be true before the clock starts> · from=duel starts with that act · says what happened, how often the hero fell, and every error. It exits with 1 when the flight is not over in time or when anything threw.
 ```
 
+### `tools/tests/flip.mjs`
+
+```text
+Does a boot jump to and fro? It leaps from one picture to the next and straight back, too quick to be seen as a step, and it looks like a fault in the picture. It happens where the hips sit very low over a boot and the knee is folded all the way.
+Counted is a boot that goes further than 14 cm in one picture and 14 cm in the next and yet has hardly left its place (the two together less than six tenths of the longer one). It is taken where the boot is drawn, not where the leg was meant to reach. Every blow, hurt, skill and sign of every hero, both legs. No browser, two minutes.
+The cure: three boots did it (Rogue: Shadow Dance, Executioner's Blade; Necromancer: pray), because thigh and shin turned over by half a circle once the heel was close under the hip; reach() in src/anim/rig.js no longer does that. What is found from now on is a deed's own: lift its hips by a hand (`root`), or give the boot a step (`steps`) before the hips come down on it.
+  node tools/tests/flip.mjs [heroes] [far=14: so many cm count] [v=1: where the boot was, picture by picture]        SEED=3 before it throws other dice
+```
+
 ### `tools/tests/forearm.mjs`
 
 ```text
@@ -2375,6 +2384,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellgrounds.py`
 - `tools/blend/black_wood.py`
 - `tools/blend/blackfen_hold.py`
+- `tools/blend/caravan_road.py`
 - `tools/blend/charcoal_camp.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
@@ -2386,6 +2396,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/drownmill_beasts.py`
 - `tools/blend/drownmill_folk.py`
 - `tools/blend/ears.py`
+- `tools/blend/emerald_mirage.py`
 - `tools/blend/fairy_ring.py`
 - `tools/blend/far.py`
 - `tools/blend/fetid_culverts.py`
@@ -2394,6 +2405,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/folk.py`
 - `tools/blend/gallowmarsh.py`
 - `tools/blend/gallows_oak.py`
+- `tools/blend/golden_expanse.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
 - `tools/blend/hanging_folk.py`
@@ -2414,6 +2426,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/ninth_bell.py`
 - `tools/blend/ossuary_ground.py`
 - `tools/blend/plague_sewers.py`
+- `tools/blend/pyramid_khepra.py`
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
 - `tools/blend/quickground.py`
@@ -2423,6 +2436,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quicksmall.py`
 - `tools/blend/quickthing.py`
 - `tools/blend/quickwalls.py`
+- `tools/blend/red_erg.py`
 - `tools/blend/reedmaze.py`
 - `tools/blend/rootmaze.py`
 - `tools/blend/run.py`

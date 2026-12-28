@@ -108,7 +108,7 @@ One browser page at a time, one form in a run: about a minute. Seconds for each 
 
 ## What is not good yet
 
-- The three critics have not seen the new bodies nor the new last scene; there are no `judge.js` sheets of them yet.
+- The three critics have not seen the new bodies nor the new last scene; the Alpha and the Omega have no `judge.js` sheet yet.
 - Not run since round 21: `paint.py`, `skins.py`, `perf.js`; the clock of the Demon and the Alpha with very weak and very strong blows; the whole way with the quest `l_end`; taps in the scene; the short repeat of the scene.
 - The Alpha with a strong hero lasts 47 s, near the least it may.
 - Omega's face is lost in red whenever he bends down; he reads best with his head up. The marks of his hand are still red. In landscape his horns lie behind his life bar.

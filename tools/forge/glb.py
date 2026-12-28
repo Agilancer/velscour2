@@ -10,6 +10,7 @@ What is packed how (the game's half is src/core/unpack.js, a node tool's is tool
           the same triangle as in an earlier range). A range (a level, a piece of a suit) keeps its own triangles; their order inside it is new, and better for the graphics card than it was.
   Numbers  are foretold from what is known and only the difference is kept: a place from the triangle before it (the fourth corner of a parallelogram), its spot on the sheet from the shape of the triangle, the normal from the faces round it, the tangent from sheet and places
           (nine in ten need nothing at all), weights from the two neighbours.
+  Marks  a few points name a bone twice, on purpose: the thumbs (tools/rig/thumb.py) and the stiff things on a back (tools/rig/joint.py). Weights cannot tell that, so a model that has such points has one plain byte more, _MARK (what it means: marks), and gets them back when it is unpacked.
   All that is zipped, table by table."""
 import json, os, re, struct, sys, zlib
 import numpy as np
@@ -214,11 +215,17 @@ def step_of(size, body, held=False):
     return max(0 if held else min(size / 8192, .0002 if body else min(.0006, max(.0002, size / 10000))), size / 65000) or 1e-6
 
 
+def marks(J, W):
+    """Who names a bone twice, and how. 1: the last of four empty shares names the first bone once more (a thumb that hangs on the hand); 2 to 255: the first two shares are one bone's, and so much of it (of 255) is the first one's (a wing, a ring of moons)."""
+    J, W = J.astype(np.int64), W.astype(np.int64); on = J[:, 0] > 0; two = on & (J[:, 0] == J[:, 1]) & (W[:, 2:] == 0).all(1); return np.where(two, np.clip(W[:, 0], 2, 255), np.where(on & (J[:, 3] == J[:, 0]) & (W[:, 3] == 0), 1, 0)).astype(np.uint8)[:, None]
+
+
 def squeeze(b, turn=None, snip=None, trace=None):
     """Plain GLB -> packed GLB. turn: first, how many, ... points whose relief is drawn the other way up (relief.json); snip: triangles to leave out (snips.json). trace: a dict that is told which old point each new one was (prove). Raises ValueError on a file that is not the Forge's kind."""
     j, B = split(b); m = j['meshes']; p = m[0]['primitives'][0]; at = p['attributes']; J = j['accessors']
     if len(m) != 1 or len(m[0]['primitives']) != 1 or 'indices' not in p or not {'POSITION', 'NORMAL', 'TANGENT', 'TEXCOORD_0'} <= set(at) or any(k not in KNOWN or (J[i]['componentType'], NC[J[i]['type']]) != KNOWN[k] for k, i in at.items()): raise ValueError('not a model of the Forge')
     G = {k: table(j, B, i) for k, i in at.items()}; I = table(j, B, p['indices']).ravel().astype(np.int64); ex = next((n['extras'] for n in j['nodes'] if 'extras' in n), {}); V = G['POSITION'].astype(np.float64); body = 'JOINTS_0' in at
+    if body and (x := marks(G['JOINTS_0'], G['WEIGHTS_0'])).any(): G['_MARK'] = x
     for k in ('_REGION', '_SLOT', '_AO'):                                                       # a table that stops short of the last points (straps put on later): what is missing hangs on the trunk, in full light
         if k in G and len(G[k]) < len(V): G[k] = np.concatenate([G[k], np.full((len(V) - len(G[k]), 1), 255 if k == '_AO' else 0, G[k].dtype)])
     if turn is not None:
@@ -251,7 +258,7 @@ def squeeze(b, turn=None, snip=None, trace=None):
         i = np.argsort(K, 1, kind='stable'); K, W = np.take_along_axis(K, i, 1), np.take_along_axis(W, i, 1); W[:, 0] += 255 - W.sum(1); s1 = (K == K[like]).all(1); s2 = (K == K[np.where(ab, b_, like)]).all(1); s1[0] = s2[0] = False
         code = np.where(s1, 0, np.where(s2, 1, 2)); w0 = np.where((s1 & s2)[:, None], W[like] + W[np.where(ab, b_, like)] + 1 >> 1, np.where(s1[:, None], W[like], np.where(s2[:, None], W[np.where(ab, b_, like)], 0))); ctx = np.where(code == 2, 2, np.where(s1 & s2, 0, 1)); d = (W - w0)[:, :3]; d = zig((d + 128 & 255) - 128)
         R['skin'] = by(code); R['joint'] = by(K[code == 2]); R.update({'wgt%d' % k: by(d[ctx == k] if k < 2 else W[ctx == 2][:, :3]) for k in range(3)})
-    plain = [k for k in ('_REGION', '_SLOT', '_AO') if k in at]
+    plain = [k for k in ('_REGION', '_SLOT', '_AO', '_MARK') if k in G]
     for k in plain:
         x = G[k][oV][:, 0].astype(np.int64)
         if k == '_AO': x = (x * 63 + 127) // 255
@@ -295,10 +302,10 @@ def prove(b, turn=None, snip=None):
     if 'JOINTS_0' in G:
         M = np.zeros((2, len(o), 256)); i = np.arange(len(o))
         for c in range(4): np.add.at(M[0], (i, G['JOINTS_0'][o, c]), G['WEIGHTS_0'][o, c]); np.add.at(M[1], (i, A['JOINTS_0'][:, c]), A['WEIGHTS_0'][:, c])
-        W['weight'] = int(np.abs(M[0] - M[1]).max())
+        W['weight'] = int(np.abs(M[0] - M[1]).max()); W['mark'] = int(np.abs(marks(A['JOINTS_0'], A['WEIGHTS_0']).astype(int) - marks(G['JOINTS_0'], G['WEIGHTS_0'])[o]).max())
     for k in ('_REGION', '_SLOT', '_AO'):
         if k in G: W[k] = int(np.abs(A[k].astype(int) - G[k][o]).max())
-    if W['place'] > t['step'] * 501 + .01 or W['sheet'] > .52 or W['normal'] > 2 or W['tangent'] > 4 or W['turned'] or W.get('weight', 0) > 1 or W.get('_REGION') or W.get('_SLOT') or W.get('_AO', 0) > 3: raise ValueError(f'too far off: {W}')
+    if W['place'] > t['step'] * 501 + .01 or W['sheet'] > .52 or W['normal'] > 2 or W['tangent'] > 4 or W['turned'] or W.get('weight', 0) > 1 or W.get('mark') or W.get('_REGION') or W.get('_SLOT') or W.get('_AO', 0) > 3: raise ValueError(f'too far off: {W}')
     return p, W
 
 
@@ -419,6 +426,7 @@ def arrays(j, B):
         d = zag(S[k]).tolist(); x = []
         for i in range(n): x.append((x[a_] + x[vc[i][1]] + 1 >> 1 if k == '_AO' and ab[i] and (a_ := vc[i][0]) >= 0 else x[like[i]] if i else 0) + d[i] & 255)
         x = np.array(x); G[k] = ((x * 255 + 31) // 63 if k == '_AO' else x).astype(np.uint8)[:, None]
+    if '_MARK' in G: x = G.pop('_MARK')[:, 0]; K, W = G['JOINTS_0'], G['WEIGHTS_0']; K[x == 1, 3] = K[x == 1, 0]; two = x > 1; K[two, 1] = K[two, 0]; W[two, 0], W[two, 1] = x[two], 255 - x[two]
     G['indices'] = T.astype(np.uint16).reshape(-1, 1); return G
 
 

@@ -1,0 +1,78 @@
+# Round 22: the lairs, critic 3 (Technical Art Lead)
+
+Judged from the studio sheets and the pictures of the game at 390x844. File names in brackets are the pictures in which the fault was confirmed on an enlarged crop.
+
+The causes named for flash, frost and blood were looked up in `surface.js`, `boot_tree.js` and `quiet_room.js`; everything else is judged from pictures of one hero (paladin) alone, whose gold and frost skills weigh on every verdict.
+
+### first_camel (Button): 7 REJECT
+Works: skeleton, load, leash and stake are one outline nobody else has; skull and paint hold in the face picture; orange sand and violet shadow are told from every other land.
+1. [must] whole body, hits (`03_nose`, `08_digs`, `12_end` to `14_end`): red and blue saddle cloth, brown load and yellow bone all turn into one pale blue-grey plaster; in the ending, his best picture, he is a white ghost → cap flash and frost, see the first shared fault; both 0 from the moment `ending` begins.
+2. [must] ending (`14_end`): cloth and near legs are see-through, lamp and floor show through the belly, and two loot plates lie on his forelegs → no occlusion fade during `ending`; put the hero beside him, not behind him; hold the plates back until `leave`.
+3. [must] the stake (`01_up`, `06_turn1`): an obelisk as tall as he is stands between eye and boss and covers chest and foreleg, once half of the body; same brown as his load → cut it to about 2.2 m or fade it when it covers the lord, and wake him two metres to the side of it.
+4. [should] foot of the stake, dark patches under the lamps, sand heaps with wrecks (`01_up`, `07_walkies`): flat cut-out slabs in another yellow and another grain than the floor, with a hard polygon edge → give them the floor's own texture in world space and fade the outer 40 cm by vertex alpha.
+5. [should] lanes and rings (`03_nose`, `11_storm`): orange on orange sand; the lane is held only by its edge, the storm's floor tint is nearly the ground's colour → fill towards deep red (`#c01808`), dark outer line 6 cm, keep orange for the hero's fire.
+6. [should] hero (`01_up`, `06_turn1`): grey-brown on brown, 45 pixels high, only the ring finds him → cold rim on him in this land, .3 stronger.
+
+### noon_field (Noon): 5.5 REJECT
+Works: a beast made of hired men is a great idea, and in `01_up` heap, arms and blood read at once; white washing on grey is a clear shelter.
+1. [must] the men on him (face picture, front): five-sided tubes and boxes for arms and trunks, heads that are a bare pale polyhedron without eyes or mouth, hands that are cubes. It is a placeholder at arm's length and at the ending, where they lie large on the floor (`13_end`) → 6 to 8 real hired men (1,500 triangles, baked from the folk models, face and hands painted), instanced in place of the tubes; the 25 nearest the head in full, the rest from the second level.
+2. [must] all hands and faces: glowing cream dots, dozens of them, the brightest thing on him; at phone size he is a heap with fairy lights → skin down by .25, dead grey-yellow, blood to the wrist, roughness .7.
+3. [must] hits (`04_liedown`): the whole beast turns into a pale blue hedgehog, every coat colour gone → as with Button: the cap of the first shared fault.
+4. [must] head: in every standing picture and in the game it hangs under the chest among the men; front and back cannot be told (`01_up`, phone size) → carry the head 1 m higher and forward in the idle, keep it free of men, and pale the face or the contract at his throat as the one bright place.
+5. [must] warnings on blood (`05_noon`, `04_liedown`): the whole yard one even dark red without an edge, blood pools in the same red, and the dead sit on red discs that look like small warnings → fill at .35 with a moving edge line, the discs under the dead brown-black and ragged, never round.
+6. [should] ground (`02_man` to `13_end`): grey crumpled paper with a grain as strong as the men, stretched into stripes at the edge (`05_noon`, `13_end`) → halve the normal strength, larger stones, and project from the side on slopes.
+
+### silent_throne (Aurion): 5 REJECT
+Works: the wings of folded letters with burning quills are the strongest outline of all seven (`01_up`); black and white marble under a night sky belongs to nobody else.
+1. [must] whole fight (`02_visits` to `10_turn2`): wings at half see-through, the hero's gold fire, gold rings and a gold lane lie on each other over cream marble. In `03_warm` and `07_turn1` neither boss, hero nor safe gap can be found → make the wings opaque (alpha-tested letters, no blending), glow only in the outer 30 cm of the quills, dim the hero's own effects to .4 in this lair, his warnings deep red with a dark edge.
+2. [must] the bend in the picture (`08_swoop`, `10_turn2`, `11_prayers`, `12_flare`): the hero's sphere refracts half the screen; the steps become a sack of folds, the tiled floor a fish-eye → no refraction beyond 1.5 m round the hero, strength at most 6 px, never over a lord or a warning.
+3. [must] he himself: about 60 pixels of a man, always under wings, words or life bar; from `10_turn2` to `13_gutter` one fights a wing behind the life bar → scale him by 1.5, stand him at the front edge of the bowl, and move the picture's centre up so that his head lies below the stagger bar.
+4. [must] ending (`14_end`, `16_end`): the gold coat is pale blue-grey and half see-through, a frost tint left over from the hero's ward, and five loot plates hang over him → clear tint, frost and fade on `ending`; warm lamp .9 beside him; loot after his line.
+5. [should] coat and hair (face picture): the gold is a coarse blotched noise with stretched smears on the collar, the white patches have cut-out edges, the hair is six flat planks → brocade pattern at one density, 2 cm soft edge on the worn patches, 12 to 16 strands with alpha tips.
+6. [should] bowl and steps (`01_up`, `11_prayers`): pink-grey fur, reads as flesh or a mushroom, not as a hearth → marble veins as on the floor, soot towards the middle, normals sharpened at the step edges.
+
+### mire_mother_hole (The Mire Mother): 7.5 REJECT
+Works: a lit hut on the head of a giantess: read in half a second, seen nowhere else. Hands that come down on the bank beside the hero (`03_steps`, `08_rug`) tell where danger is. Best warnings of the seven.
+1. [must] her face (`02_wipe`, `03_steps`, `06_cups`, `07_turn1`): it lies exactly under stagger bar and speech plate; one fights a chest → sit her 2 m nearer or lower the picture's centre by 90 px in this lair, and put her words below the chin or at the lower edge.
+2. [must] hits (`09_stars`, `11_lean`): body, moss, hut and even the window turn into one pale mint plaster; the window is what the shelter is told by → hut and window never flash; her body under the cap of the first shared fault.
+3. [must] hut roof and wall from stage two on (`10_turn2`, `12_end`, `13_end`): broad regular red-brown diagonal stripes, camouflage instead of moss. It is the blood on the body: its run pattern is `vP.x * 9 + vP.z * 7`, which on a flat roof gives stripes → no `uBlood` on hut and window at all; on her at most .4, see the shared faults.
+4. [should] face and arms: brown-green on brown-green water before a green bank; in `01_up` the eyes alone are found → a warm lamp at the window that falls on brow and cheekbones, skin paler by .10, water darker by .05.
+5. [should] water (`01_up`, `09_stars`): a flat oval with a cut edge on the bank, hard rectangular shadows on it, no line where she enters it → 60 cm of wet dark bank, a foam ring round her waist, soften or drop the shadow on the water.
+6. [should] ending (`13_end`): hut roof half see-through over the lower third, hero in the middle of it, thumb hidden behind seven loot plates → camera to the side, plates after the last line.
+
+### bride_gaol_lair (The Bride of the Sealed Gaol): 7 REJECT
+Works: crinoline cage, crown of keys and empty sleeves are readable from above at once (`01_up`, `09_dance`); the sleeve is itself the warning lane; blue iron doors, wrapped presents and a chequered dance floor are found in no other land.
+1. [must] hits (`02_no1`, `03_no2`, `07_knock`, `11_closer`): veil, sleeves, cage and crown become one white-blue figure; in `11_closer`, the moment she turns round, she is a plaster statue without a face → cap of the first shared fault; none at all during `closer`.
+2. [must] blood on the body (`10_turn2`, `12_end` to `14_end`): in stage three the pale dress is brown bark with light flakes; the bride's white, her one colour, is gone in the ending → `uBlood` at most .35 on her, only from the hem up and at the cuffs, finer runs, white kept on shoulders and veil.
+3. [must] dress on floor (`01_up`, `02_no1`): pink-grey cloth on pink-white and grey squares of the same value; in the first two stages only the cage separates her from the ground → floor light squares down by .15 and colder, or a warm lamp behind the veil so that its edge burns.
+4. [should] arms (`01_up`, `11_closer`, face picture): a ball for a shoulder set on a smooth tube, a visible joint like a doll's → puffed sleeve with gathers over the joint, three folds at the elbow, seam into the bodice.
+5. [should] face picture: the veil in front is a flat board with sharp vertical edges; the hinted face is two small dark marks, one of them a black block → drape it over brow, nose and chin (normal map is enough), key and teeth as one clear dark spot.
+6. [should] way in (`00_way`): brown paving ends in a torn outline on pale paving at another scale, like a decal → a row of kerb stones, or a mask along the joints.
+
+### hundred_legs (The Hundred-Legged King): 7 REJECT
+Works: the wall that has legs is the best room of the seven, and `12_end`, bent over the hero, is the best single picture; the curtains in the mouth, the lamp behind them. Lane, ring and lamp circle are cleanly told apart.
+1. [must] head (`02_lunge` to `07_draught`): in the whole first stage it lies under name, life bar, minimap and speech plate; curtains, lamp and jaws are never seen, one shoots at the edge of the picture → bring his place 3 m into the room or the eye's centre 100 px up; with the word plate at the lower edge.
+2. [must] hits (`10_pudding`): the back turns into one cream-white mass, plates and spots gone, for a body that fills a third of the picture → cap of the first shared fault, .10 for him.
+3. [must] red-brown on brown-green, yellow haze over all (`01_up`, `08_turn1`): head, coils, legs and belly are one value; the head is found only by its yellow eyes, and every knee has the same yellow-green light → knees down to dull ochre without glow, eyes and lamp alone may shine; head shell .10 lighter than the coils, haze halved.
+4. [should] ending (`13_end`, `14_end`): his neck lies across the hero and the picture, head outside, three loot plates over it; at this distance the shell is a soft leopard print → aim the eye at head and small grave; a second detail layer (pores, scratches, 4x) on the shell for what comes near.
+5. [should] puddles (`05_step`): flat bright lime discs with drawn bubbles, the most saturated thing in the room → darker, `#6f7a1c`, wet highlight, ragged thin rim.
+6. [should] table and lamp (`02_lunge`, `05_step`): a burnt-out peach disc with hard facets → table top down by .2, the light on it falling off softly from the lamp.
+
+### kragmaul (Kragmaul the Hellforged): 5.5 REJECT
+Works: nightcap, nightshirt, horns and a quilt as a battlefield: a joke that is seen at once and exists nowhere else; breakfast tray and slipper give the scale; `14_end` finally shows the face, and it is good.
+1. [must] his head (`02_left` to `12_stamp`): behind name, life bar and stagger bar in every picture of the fight; one fights a belly in a shirt → set him 3 m further back or 20 percent smaller, tilt the eye to .62, speech plate at the lower edge; his face must lie between y 220 and 330 of 844.
+2. [must] hero, danger and quilt (`03_right`, `04_fly`, `07_turns`, `09_retreat`): red, orange and yellow squares under red warnings and orange hero's fire. In `07_turns` safe and unsafe cannot be told; the hero is hard to find from `07_turns` on → quilt saturation down by half and value by .10 (oxblood, slate, bone), warnings with a black outer line and a moving edge, the safe place cold white.
+3. [must] the bend in the picture (`08_turn1`, `10_charge`, `11_turn2`, `12_stamp`, `13_end`): the hero's sphere fills the lower half like a glass bowl and smears quilt, blanket and hero → as with Aurion.
+4. [must] hits and frost (`07_turns`, `09_retreat`, `10_charge`, `12_stamp`): red skin, cap and quilt turn mauve-grey; the red devil becomes a clay figure → cap of the first shared fault.
+5. [must] blood on the body (`11_turn2`, `13_end`, `14_end`, `15_end`): the nightshirt becomes a leopard skin, then dark brown; shirt, skin and cap are one colour in his last picture, `15_end` is a lump → at most .35, in large runs from the neck, shirt stays bone-coloured.
+6. [should] shirt and quilt from near (`14_end`, side view): blurred blotches without weave, quilt squares without stitches → tiling cloth detail 6x with its own normals, a stitched seam between the squares.
+
+## Across all of them
+1. [must] **Bleaching.** All seven bodies turn into one pale plaster under fire: flash (`uFlash`, mixed at .35 even in the middle of the surface, renewed at every blow) and frost (`uIce`, pale blue `.42 .68 .92` at .8) lie on top of each other, and the frost stays into the ending. `boot_tree.js` and `quiet_room.js` already cap both → put that cap into `Lair.idle` for all: flash at most .16, falling by exp(-14 dt), frost at most .15; both 0 in `turn` and `end`. For bodies over 3 m only the fresnel part, without the .35.
+2. [must] **Blood swallows the paint.** `uBlood` climbs to .95 and its pattern is measured in the body's own metres: right on a man, but stripes on a hut, leopard on a shirt, bark on a bride → cap .35 to .45 for lairs, pattern scaled with the height of the body, no blood on hard props that belong to it. The blood itself stays: put it on the floor and in large runs at wounds.
+3. [must] **The head is under the interface.** Portrait: name, life bar, stagger bar, tale and speech plate fill y 135 to 255, exactly where Mire Mother, Aurion, King and Kragmaul carry their faces → in lairs hide the tale, put the speech plate above the skill bar or beside the hero, and aim so that the head lies at y 260 to 380.
+4. [must] **The hero's own effects are louder than the danger.** Gold fire, wheel, magic circle and rings of the paladin cover boss and warnings (Noon, Aurion, Bride, Kragmaul) → in lairs player effects at .45 brightness and at most 3 m, warnings drawn last, over them.
+5. [must] **The picture is bent like a fish-eye** around the hero (Noon, Aurion, Bride, Mire Mother's ending, Kragmaul): half the screen is warped, floors and stairs melt → radius 1.5 m, 6 px at most, off in lairs at `mid` and `low`. (Seen in the pictures; that his sphere or a skill does it is a guess, not traced in the code.)
+6. [must] **The colour of danger changes and drowns in the floor**: orange on orange sand, red on blood, gold on cream, red on a red quilt → one warning language: deep red fill at .3, bright moving edge, black outer line; safe is always cold white-blue.
+7. [should] **Endings**: loot plates, titles and vermin cards lie over the last picture, and the body between eye and hero is faded → nothing of it before `leave`, no occlusion fade in `end`.
+8. [should] **The hero is a brown figure of 45 pixels**; the ring often lies half a metre beside him → cold rim light on him in every lair, ring under his feet.

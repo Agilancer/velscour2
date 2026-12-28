@@ -424,6 +424,30 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## Bellmourn: do not stop ringing
+
+A town, not a fight: nobody here is a foe. A street of tarred timber climbs in snow round a square, from the gate over three flights of stairs to the barred road to Phobos. Over the square stands the Long Frame: sixty bells, four of them great enough to have bodies of their own, five places to stand, four ringers. The fifth rope is pale, goes up through the roof into the snow, and is fastened to nothing that belongs to the town. Four bells ring in changes, and after every fourth stroke there is a hole where the fifth would be.
+
+What everybody does: Cecily Orrell reads a name, the four toll it together, everybody covers his ears, and snow comes down off the roofs. When one shift hands the rope to the next, nothing rings for a breath; then one hears the other bell, higher up, that nobody hung. Everybody looks at his shoes; the two at the rope look at each other; the dead man and the child look up. A tap on the pale rope: the hero rings, the hole is filled, and somebody brings a small thing from the house of whoever was read.
+
+| Who | Trade |
+|---|---|
+| Ingrith Hallow, the Bell-Warden | the captain, under the Frame with her list |
+| Benedikt Greel, bell founder | weapons |
+| Odile Berg, felt maker | armour |
+| Ketil Rowe, tongue wright | the smith |
+| Theodora Quill, candle maker | enchanting |
+| Griselda Stoll, ear drops | potions |
+| Eugenia Voss, on her trunks | gems |
+| Mordecai Tode, unclaimed luggage | games of chance |
+| Brother Hush, confession | the chorus |
+
+Nineteen more stand at the ropes and round them, and Henrik Stoll when he has come down again. Who they are stands in the book of the Peaks (`src/data/quests/peaks.js`), what they do with their hands in `src/lands/bellmourn/people.js`. Made by `src/lands/quicktown.js` (a drawn plan, always the same) and `tools/blend/bellmourn.py`; put right by hand in `src/lands/bellmourn/index.js`. For quests: `G.town.breath()` stops the bells for three seconds. Felt lies over every pair of ears but the child's and Gudrun's, whose hat is new (`v_bellm_ears`).
+
+Anders, Gudrun, Signe and Matthis have bodies of their own (`tools/borrow/bellmfolk.py`: a trunk from one body, a head from another, the rest sewn on by `tools/blend/bellmfolk.py`); they stand like anybody in a town. Shovel and crook stand in the snow by themselves, and the hands go to them; the ringers' fists hold the wool, and the rope goes where the fists go (`only.js`, `hands`).
+
+**All three critics rejected the houses, the things, the goat, the four people and the staging in round 20 (`docs/critics/round20/`). All of it has been rebuilt since; they have not seen it again.**
+
 ## Lanternrest: a lantern goes out
 
 A town, not a fight. Decks of brown boards round the last oak of the Dark Forest; in the oak hangs the Mother Lantern, and on her panes the Great Hunt rides round and round as a shadow. One comes in at the top and goes down by log stairs. The light is amber and comes out of lanterns, hundreds of them, on posts, on strings and over the gulf; the ground far below is dark. Now and then one lantern goes out: until it burns again nobody says a word, and far below something pale opens its eyes. Whoever lights it is paid for it; the hero does it himself when he is the nearest.

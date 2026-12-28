@@ -57,6 +57,6 @@ export class Library {
     if (M.t !== undefined) { const u = t - M.t; if (M.whole ? (w === 'land' && !M.land && u < (great ? 1.1 : .5)) || (w === 'hit' && u < (great ? 1.1 : .3)) : w !== 'cast' && u < .12) { M[w] = true; return true; } return false; }
     const apart = !great && snd.cast && (snd.land || snd.hit) && (sign || APART.has(k?.kind) || (k?.kind === 'aoe' && (s.m.lead ?? 0) > .3)), when = apart ? (snd.land ? 'land' : 'hit') : snd.cast ? 'cast' : snd.land ? 'land' : 'hit';
     if (w !== when) { this.deeds([id]); return false; }
-    const b = this.clip(`${DIR}skills/${id.split('.')[0]}/${id}`); if (!b) return false; M.t = t; M.whole = !apart; this.A.sample(b, this.A.out(Math.min(1.1, v) * g, dx, dz), R(.97, 1.03), apart ? onset(snd, sign) : 0); return true;
+    const b = this.clip(`${DIR}skills/${id.split('.')[0]}/${id}`); if (!b) return false; M.t = t; M.whole = !apart; this.A.sample(b, this.A.let(Math.min(1.1, v) * g, dx, dz), R(.97, 1.03), apart ? onset(snd, sign) : 0); return true;
   }
 }

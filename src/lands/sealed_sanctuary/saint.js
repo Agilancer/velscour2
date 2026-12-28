@@ -19,8 +19,8 @@ const DIP = { atk: [[0, [0, 0]], [.30, [6, -.04]], [.52, [8, -.08]], [.72, [16, 
 const mid = (a, b, u) => a.map((v, c) => v + (b[c] - v) * u);
 function hands(r, dt) {
   put(r, 'hngh', [0, 0, 0], null, 0); r.lay = null;
-  const s = r.now, k = r.foldk; if (!s) return; if (k < .01) { r.stood = null; } else {
-    const H = r.stood ||= { L: null, R: null }, sc = s.scale || 1, m = r.moveW, P = H.at || (H.at = [s.x, s.z]), go = Math.hypot(s.x - P[0], s.z - P[1]) / sc; P[0] = s.x; P[1] = s.z; const dp = ((r.ph - (H.ph ?? r.ph)) % 1 + 1) % 1; H.ph = r.ph; if (dt > 0 && dp > 1e-4 && dp < .5) H.long = (H.long ?? 1.5) + (Math.min(2.6, go / dp) - (H.long ?? 1.5)) * Math.min(1, dt * 6);
+  const s = r.now, k = r.foldk; if (!s) return; if (k < .01) { r.stoodAs = null; } else {
+    const H = r.stoodAs ||= { L: null, R: null }, sc = s.scale || 1, m = r.moveW, P = H.at || (H.at = [s.x, s.z]), go = Math.hypot(s.x - P[0], s.z - P[1]) / sc; P[0] = s.x; P[1] = s.z; const dp = ((r.ph - (H.ph ?? r.ph)) % 1 + 1) % 1; H.ph = r.ph; if (dt > 0 && dp > 1e-4 && dp < .5) H.long = (H.long ?? 1.5) + (Math.min(2.6, go / dp) - (H.long ?? 1.5)) * Math.min(1, dt * 6);
     const half = Math.min(.42, (H.long ?? 1.5) * .3), L = r.layers.at(-1), n = L && /^(atk|ink\w+)$/.exec(L.name)?.[1], D = LOWDEEDS[n], own = D ? share(L) : 0; let free = 0; for (const l of r.layers) if (/^(rise|die|call|throne|inkread)/.test(l.name)) free = Math.max(free, share(l));
     for (const [q, off] of [['R', 0], ['L', .5]]) {
       const h = H[q] ||= { X: 0, Z: 0, v: 1, from: null }, R = REST[q], u = ((r.ph + off) % 1 + 1) % 1, first = h.v === 1 && !h.on; if (first) { [h.X, h.Z] = outside(s, R[0], R[2]); h.on = true; h.v = 0; }

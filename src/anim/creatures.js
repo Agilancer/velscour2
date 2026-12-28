@@ -8,6 +8,7 @@ import { strike, FALLS } from './foes_moves.js';
 import { Foe } from './foes_rig.js';
 import { FOES } from '../data/foes.js';
 import { WILD_BEASTS } from './wilds.js';
+import { AVERIL_MOVES } from './averil.js';
 
 const cloth = (bones, o = {}) => ({ bones, stiff: 7, grav: 9, drag: 3.2, len: .28, ...o });
 
@@ -216,3 +217,4 @@ ownFoes(CREATURES);                                                             
 export function learn(L) {
   Object.assign(FALLS, L.falls); Object.assign(OWN_FOES, L.own); if (L.aim) aims(L.aim); const N = joined(L, SKIRT, (k, W, n, is) => { common(k, W, n + 3, is); W.rise = rise.rise; }); Object.assign(CREATURES, N, L.beasts); ownFoes(CREATURES, Object.keys(L.own));
 }
+learn(AVERIL_MOVES);                                                                                // the rival of the main story

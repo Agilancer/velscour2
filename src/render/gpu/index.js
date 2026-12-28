@@ -18,16 +18,17 @@ import { Cluster } from './cluster.js';
 import { Cast } from './cast.js';
 import { Shafts } from './shafts.js';
 import { Deep } from './deep.js';
+import { squeeze, again } from './squeeze.js';
 import { smooth, ahead } from './smooth.js';
 import { Cull } from './cull.js';
 
 const device = async () => {
   const WANT = ['core-features-and-limits', 'timestamp-query', 'float32-filterable', 'rg11b10ufloat-renderable', 'depth-clip-control', 'clip-distances', 'indirect-first-instance', 'texture-compression-bc', 'texture-compression-etc2', 'texture-compression-astc'];      // not everything the card offers: some of it (16 bit floats in shaders) wants a compiler of its own that is not always there, and then no device is given at all
-  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!adapter) throw new Error('no adapter'); return adapter.requestDevice({ requiredFeatures: WANT.filter((f) => adapter.features.has(f)), requiredLimits: { maxVertexBuffers: adapter.limits.maxVertexBuffers, maxVertexAttributes: adapter.limits.maxVertexAttributes } });      // a herd of many has eleven buffers for each point; eight are promised, most cards give more
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!adapter) throw new Error('no adapter'); return adapter.requestDevice({ requiredFeatures: WANT.filter((f) => adapter.features.has(f)), requiredLimits: { maxVertexBuffers: adapter.limits.maxVertexBuffers, maxVertexAttributes: adapter.limits.maxVertexAttributes } });      // a herd of many has seven buffers for each point; eight are promised
 };
 export async function renderer(canvas) {
   const R = new T.WebGPURenderer({ canvas, device: await device(), antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R._getFallback = null;      // three would quietly go on with a WebGL2 of its own; ours is the better one, and the reason is worth knowing
-  await R.init(); return smooth(R);
+  try { await R.init(); R.clear(); /* the canvas is only taken at the first picture: if that fails, then here */ } catch (e) { e.taken = true; throw e; } return smooth(R);      // taken: this canvas can no longer serve WebGL2 (gpu.js)
 }
 
 /** The card is gone (a driver that fell over, a laptop that changed cards): the same renderer on the same canvas gets a new one. All it had on the old card is forgotten, and made anew from what the game still holds as soon as it is
@@ -41,4 +42,4 @@ async function revive(R) {
 /** What metal mirrors is taken from a ball of sky: the twin of the one in stage.js. */
 const sky = (M) => { const m = new T.NodeMaterial(); m.side = T.BackSide; const a = new T.Color(M.sky), b = new T.Color(M.ground); m.fragmentNode = tsl.vec4(tsl.mix(tsl.vec3(b.r, b.g, b.b).mul(.5), tsl.vec3(a.r, a.g, a.b).mul(1.5), tsl.smoothstep(-.15, .6, tsl.positionLocal.normalize().y)), 1); return m; };
 
-export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted, ahead, revive, Cluster, Cast, Shafts, Deep, Flow, Swarm, Cull };
+export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted, ahead, revive, Cluster, Cast, Shafts, Deep, squeeze, again, Flow, Swarm, Cull };

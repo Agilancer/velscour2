@@ -23,7 +23,7 @@ async function run() {
       const raf = requestAnimationFrame;
       window.requestAnimationFrame = (f) => raf((t) => { if (window.APP?.G?.live && !window.resume) APP.hold = true; f(t); });
     });
-    await p.goto(o.url + `?go&whole&class=paladin&q=${q}&seed=3&area=${route ? 'ruined_temple' : area}`, { timeout });
+    await p.goto(o.url + `?go&whole&gpu=webgl2&class=paladin&q=${q}&seed=3&area=${route ? 'ruined_temple' : area}`, { timeout });
     await p.waitForFunction(() => window.FAILED || window.APP?.G?.live, null, { timeout });
     assert.equal(await p.evaluate(() => window.FAILED), undefined);
     const load = (place) => p.evaluate(async (place) => {

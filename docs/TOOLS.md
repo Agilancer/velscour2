@@ -20,6 +20,12 @@ Writes docs/TOOLS.md: every tool of the workshop with the words at its head, so 
 Run it after a tool is added or its head is changed. The words belong in the tool itself: what it is for, how it is called, how long it takes.
 ```
 
+### `tools/merge_words.py`
+
+```text
+Merges long lines word by word: this code has lines of a thousand letters, and git calls two changes in one line a conflict. Run it in the middle of a merge on the files that clash: python tools/merge_words.py src/game/game.js ...  Two changes at one spot are both kept and named; what truly clashes is left between @@OPEN@@, @@MAIN@@ and @@END@@ (look for them afterwards, then syntax.mjs).
+```
+
 ### `tools/quick.mjs`
 
 ```text
@@ -48,6 +54,18 @@ Lines here are long: when both sides changed one line in two places, neither wor
 ```text
 Makes a fresh machine ready to work on Velscour 2.   bash tools/setup.sh [models]        safe to run again; about three minutes
 Node 22 and Chromium with Playwright are already in Claude's cloud machines: never install another browser.
+```
+
+### `tools/sounds.py`
+
+```text
+Brings the owner's pack of effects into the game: assets/audio/pack/<shelf>/<name>.mp3, and the list of them, src/data/sounds.js.
+
+    python tools/sounds.py <Velscour_2_Game_Audio.zip>
+
+Checked before anything is written: that every clip the manifest names is in the zip and is an MP3, that no clip is left over, that takes are numbered from 1 without a gap.
+How loud each one is played stands in the list as well. A new clip gets what the pack proposes; afterwards `node tools/tests/loud.js write` sets every one to the loudness of the
+sound it takes over from, so that the mix stays what it was. Gains that stand in the list already are kept. The showcase, the listening page and the WAV masters stay with the owner.
 ```
 
 ### `tools/voices.py`
@@ -452,6 +470,13 @@ node tools/review/studio.mjs <class> <out, without .jpg> [clips=a,b] [ways=1] [s
 One place after another as a player sees it, at three distances: node tools/review/survey.js <outdir> ruined_temple,gallows_road [390x844] [whole]
 ```
 
+### `tools/review/tales.js`
+
+```text
+The book of promises as a hero halfway through sees it: Promised, Tablecloth, Letters, Told, and the map with what is owed on it, each as a picture.
+node tools/review/tales.js <outdir> size=390x844
+```
+
 ### `tools/review/title.html`
 
 ```text
@@ -586,6 +611,13 @@ Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there t
 kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
 ```
 
+### `tools/tests/choice.js`
+
+```text
+Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can fail must end in a game that runs on WebGL2, and be remembered for a week.
+  node tools/tests/choice.js        under a minute; each case is a browser of its own
+```
+
 ### `tools/tests/cull.js`
 
 ```text
@@ -699,6 +731,13 @@ Does his own left arm, or a leg of his, come out through the painted side of his
   node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
 ```
 
+### `tools/tests/given.js`
+
+```text
+WebGPU: things that go before they were ever drawn must not take with them what every shader shares. Two lands, fights, the bag opened and shut; any refusal by the card is a fault. About 45 seconds.
+  node tools/tests/given.js [areas=forsaken_wilds,infernal_forge]
+```
+
 ### `tools/tests/glide.mjs`
 
 ```text
@@ -722,11 +761,34 @@ Does WebGPU draw everywhere, at every quality? Goes through lands and scenarios,
   node tools/tests/gpuall.js q=high areas=iron_express,sky_lanes class=wizard secs=5 off=taa
 ```
 
+### `tools/tests/grateful.js`
+
+```text
+Plays the fight with one of the Grateful to its end, with nobody at the reins, in about a minute of real time; says how long it took, how often the hero fell, which deeds were seen, and takes pictures.
+  node tools/tests/grateful.js <outdir> lord=stairs class=paladin lvl=8 size=390x844 [area=<place>] [seed=5] [q=mid] [shots=6] [secs=420] [from=field|start] [press=1] [clean=1]
+  lord=stairs,margravine or lord=all; class=paladin,wizard,ranger: one after the other. from=start: the whole walk to him as well; without it the hero is put down at the mouth of the field
+  deeds=1: one picture of every deed, when it is said, and one when it lands
+```
+
+### `tools/tests/grateful_poses.js`
+
+```text
+The outlines of the Grateful: every deed in the moment it is announced (.45 s after it began), side by side, once as one sees it and once as a black shape; and his going down in eight moments. For the eye of whoever judges: can one deed be taken for another?
+  node tools/tests/grateful_poses.js <outdir> lord=earl|all [part=poses,falls] [size=520x640]
+```
+
 ### `tools/tests/grips.js`
 
 ```text
 Every weapon, shield and off-hand thing of every class in the hand that holds it: is it where the hand is (or on the belt, if that is where it hangs), whole, and of a sane size?
   node tools/tests/grips.js [only=ranger,monk]
+```
+
+### `tools/tests/ground.mjs`
+
+```text
+The Countess means two things at once in the last third: is there always a spot that neither of them covers, and near enough to walk to? Every pair, wherever hero and lord may stand: 20,000 throws. No browser, two seconds.
+  node tools/tests/ground.mjs [n=20000]
 ```
 
 ### `tools/tests/guardian.js`
@@ -796,6 +858,15 @@ Does what a hero holds run through his own body? The haft as a line from end to 
 Not judged: what is no longer in the hand. The dying let go of it (where it falls: fallen.mjs), a throw sends it off (`gone`), and whoever puts it away has it on his hip.
 ```
 
+### `tools/tests/lairs.js`
+
+```text
+Plays a lair on auto to its end and says how it was: how long, how often the hero fell and what it was that hurt him, which of its deeds were seen and how often, what was touched, what was said. And it takes six pictures. About a minute; the clock of the game runs as fast as the machine can.
+  node tools/tests/lairs.js <outdir> lair=first_camel class=paladin size=390x844              lvl= (that of the lair)  seed=5  secs=420 (played, before it is given up)  q=mid  shots=0 (only the numbers)
+  at=way,up,shake+2.4,turn1+3,storm+3,end+4      which moments: a deed's name (the first time it is done) and seconds after its beginning. way: 2.5 s after coming in; up: he gets up; turn1, turn2: the place changes; end: he has fallen
+  from=2     begins in the second (or third) stage: his life stands just above the bound      soft=1     the hero cannot fall      life=.3     he has less life than he should: for pictures       class=paladin,wizard,rogue    one after another
+```
+
 ### `tools/tests/landed.mjs`
 
 ```text
@@ -829,6 +900,14 @@ Every skill of a class, and its two signs (what is worn, the signature, the grea
 ```text
 The graphics card is taken away in the middle of a fight, on WebGPU: does the game come back by itself, twice in a row, with everything in the picture, and can one still travel afterwards? mobile.js asks the same of WebGL2.
   node tools/tests/lost.js class=paladin area=forsaken_wilds q=mid to=gallows_road [times=2]        pictures: tools/tests/out/lost_0.png (before) lost_1.png ... lost_away.png. Under a minute.
+```
+
+### `tools/tests/loud.js`
+
+```text
+Is every recording of the pack as loud as the sound it takes over from? The game was mixed with instruments and samples; a recording that is three times as loud would tear that mix.
+  node tools/tests/loud.js            FAILS for every one that is more than 5 dB off (what a gain cannot cure without clipping is only told)      part=1/3: a third of them      write: sets the gains in src/data/sounds.js
+Measured as ears weigh it (K-weighting), the loudest fifth of a second; the airs over their whole length. A name nobody had before is measured against what stands in for it (ALIAS), else against a blow.
 ```
 
 ### `tools/tests/mobile.js`
@@ -914,6 +993,22 @@ How well does a hero pose? What docs/style/posing.md asks for, measured without 
   node tools/tests/poses.mjs [heroes] [blows=1: the picture of the hit in every blow too] [faces=1: who looks at the floor after a blow, a skill, a sign] [v=1: both hands and the worst side] [try="{keys:[...]}": another poise than the written one]      about 2 s a hero
 ```
 
+### `tools/tests/quests.js`
+
+```text
+Plays quests in the game itself, with nobody at the reins: takes them, goes where they lead, does what they want, and photographs every step. What cannot be finished in time is a fault.
+  node tools/tests/quests.js <outdir> quest=v_list,v_goat size=390x844 class=paladin       pictures of everything that is said and done (about a minute each)
+  node tools/tests/quests.js <outdir> book=vale shots=0 part=1/3                            a whole book without pictures, only whether it can be done; three parts can run side by side
+  pick=1: the second card at every choice. kind=1: foes fall at a touch, so that only the quest is tested, not the fight (always on with shots=0). seed=5. file=<path>: a book that does not lie in data/quests yet
+```
+
+### `tools/tests/quests.mjs`
+
+```text
+Every book of quests (src/data/quests) read by an examiner: is each quest whole, does each line fit on a phone, does everything it names exist, can it be done from one end to the other, and does it keep to docs/QUESTS.md and docs/STORY.md.
+node tools/tests/quests.mjs [book ...] [list=1] [all=1]: only these books; list=1: a table of all quests; all=1: say every fault, not the first forty. Seconds.
+```
+
 ### `tools/tests/quickacts.js`
 
 ```text
@@ -943,6 +1038,13 @@ hits: how often the rule itself struck the hero; still: the longest he stood on 
 ```text
 Rides a place from end to end alone, as fast as the machine can: cars, banners, deaths, what hurt the hero and how much (in whole lives).
   timeout 60 node tools/tests/ride.js class=paladin seed=3 lvl=12 wall=50 [area=iron_express] [q=low] [max=900 game seconds] [shots=1] [eval=<expression>]
+```
+
+### `tools/tests/room.js`
+
+```text
+How much room do pictures take on the card, and how long does it take until one can play? On WebGPU, with and without `squeeze` (or whatever `off=` names).
+  node tools/tests/room.js area=forsaken_wilds class=paladin q=mid size=390x844 [off=squeeze] [secs=6]        pictures: tools/tests/out/room_with.png, room_without.png. Every texture the page asks the card for is counted, and taken off again when it is thrown away.
 ```
 
 ### `tools/tests/scale.mjs`
@@ -1018,6 +1120,21 @@ Only some lands, for the tests that go through all of them: LANDS=black_wood,cha
 Whoever has only built a land need not wait for two hundred others; whoever has touched the engine (src/world, src/lands/quick*) must test them all.
 ```
 
+### `tools/tests/songs.js`
+
+```text
+The soundtrack in the running game: every place has its song and every song a place; from one to the next they cross without a hole, a guardian cuts in and lets go, a song begins again after its end, and a missing one is replaced.   node tools/tests/songs.js
+```
+
+### `tools/tests/sounds.js`
+
+```text
+The owner's recordings in the running game.   node tools/tests/sounds.js [class=paladin] [area=gallows_road] [secs=40] [part=paper|rules|play|old]
+paper: every clip of src/data/sounds.js lies there and none is left over, every foe's voice and every place's air is known or told as missing, every name a call in src/ uses can be heard.
+rules: a skill's recording is heard once for each use and swallows its own lines; an unknown clip breaks nothing; the shelf stays under its limit; the air runs into itself; a room that is told to be quiet stays quiet for recordings too, but for the boots.
+play: auto-play with the loudspeaker on: what was heard, how much of it recorded, what no recording was there for. old: with ?sounds=old not one clip of the pack is asked for.
+```
+
 ### `tools/tests/speaks.js`
 
 ```text
@@ -1029,6 +1146,15 @@ Experience is given to the hero as a kill gives it. Checked: every rise brings o
 
 ```text
 Which steps of the game take too long, and who in them: node tools/tests/spike.js <class> <seconds> <level>     (measure on a machine that does nothing else)
+```
+
+### `tools/tests/squeeze.js`
+
+```text
+The pictures of models, packed by the card while they load (src/render/gpu/squeeze.js): how far is what the card reads from what was put in, and how long does it take?
+  node tools/tests/squeeze.js [models=a,b,c] [raw=<folder>: the blocks for phones as files, for a second opinion from another decoder]      half a minute. BC7 is read back through the card itself, ASTC with the small decoder below.
+  part=order: does a phone light its creases the right way? They lie in light and alpha there; here the desktop is made to keep them so too, and the same moment must look the same. (It once did not: everything was lit from below, and only a phone would have shown it.)
+  Asked for: colour 36 dB, creases 36 (35 on phones: a block that needs two lines has only four steps on each there), shine 34 at the least, for every picture; on average 41 (BC7) and 38 (ASTC).
 ```
 
 ### `tools/tests/stance.mjs`
@@ -1083,6 +1209,16 @@ node tools/tests/taunts.mjs [old=<path to src/data/taunts.js of the first game>]
 
 ```text
 Lets node find `three` where the game keeps it (vendor/). `import './three.mjs'` first, then the game's modules by `await import(...)`: static ones are linked before this has run.
+```
+
+### `tools/tests/throne.js`
+
+```text
+The Throne Above on auto: one form of the fight, all four, or what comes after it. Says how long it took, how often the hero fell and what it was, what was done how often, what a finger could have touched, what was said; and takes pictures. About a minute.
+  node tools/tests/throne.js <outdir> form=1 class=paladin size=390x844      form: 1 to 4, all, end (the people come up)      lvl= (that of the place)  names=12 (how many are on the tablecloth, for end)  finale=dynasty|eclipse|cathedral  flag=l_sleeve_open,v_laid (what has happened before)
+  door=1 he has come in by the salesman's door, before the story has: the short ending (with form=end)      at= may also be a line of the last scene: stands, relief, reads, turns, row, thursdays, knees, breakfast, coat; sits, go
+  at=way,up,pour+1,turn1+3,pass+4      which moments: a deed's name (the first time) and seconds after it began. way: 2.5 s after coming in; up: he speaks; turn1, turn2; pass: the form is over      shots=0: only the numbers (quicker)
+  soft=1 the hero cannot fall      life=.3 he has less life than he should      secs=300 played before it is given up      seed=5  q=mid      class=paladin,wizard,rogue one after another      step=30 pictures of the clock a second
 ```
 
 ### `tools/tests/title.js`
@@ -1186,6 +1322,15 @@ Is there a wall wherever a wall should be? Builds many areas of every land witho
   node tools/tests/walls.mjs [seeds=12]      TRIAL=1: only the trial lands of tools/trial
 ```
 
+### `tools/tests/wayside.js`
+
+```text
+Plays the waysides (docs/WAYSIDES.md) in the game itself, with nobody at the reins: puts the hero down some steps away from one, lets him do about it what he does, says how it ended, and takes three pictures: when he sees it, in the middle of it, and what it leaves.
+  node tools/tests/wayside.js <outdir> way=wall,lamps class=wizard size=390x844 lvl=12     a few seconds of real time each; without way= all of them; part=1/3: a third
+  d=1: what comes of it the other way (abel: whose lid was shut).
+  other=1: the other end, the one auto-play does not choose. walk=1: nobody does anything about it; the hero walks past, and nothing may be left behind or stand in the way. film=2: a picture every two seconds. shots=0: none. area=, seed=, far=11 (where he starts), strong=100, weak=100: a hero so many times too strong, too weak
+```
+
 ### `tools/tests/webs.mjs`
 
 ```text
@@ -1244,6 +1389,26 @@ Is any wrist bent or wrung as no wrist can be? Plays stance, walk, run, every bl
   node tools/tests/wrists.mjs [monk paladin ...] [all=1: every movement, the worst first]      about 5 s a hero, four at a time
   node tools/tests/wrists.mjs foes=1 [hymn_husk ...]      the same for the hands of the enemies: standing, going and their first five deeds, in half a minute. Theirs may bend a little further, some are claws (72, wrung 75)
 flex: towards the palm or the back of the hand (a real one: 70); side: towards thumb or little finger (30); wrung: turned about the forearm between the two bones of the skeleton (45). Counted is a movement in which a wrist goes 12 degrees beyond that for more than .05 s, or in standing and going at all.
+```
+
+## Bringing a batch home (`tools/bring`)
+
+### `tools/bring/bring.sh`
+
+```text
+bring.sh <folder of the worktree> <title> <body.md>  ($S: a scratch folder all builders share; $PY: the Python with numpy and Pillow): main merged in, shared files joined, quick tests, pushed, pull request, merged. Stops at the first thing that is not right and says so.
+```
+
+### `tools/bring/join.py`
+
+```text
+join.py <repo>: the files that every land adds a line to are joined by themselves when two lands meet: relief.json key by key, papers and lists by keeping both sides. What is left in conflict is named.
+```
+
+### `tools/bring/slot.sh`
+
+```text
+slot.sh <command...>: at most $N heavy jobs at once on this machine, whoever starts them; waits for a free place
 ```
 
 ## Making: bodies, suits, things, paint (`tools/forge`)
@@ -1890,6 +2055,14 @@ One contact sheet of concept images. usage: sheet.py out.png name:stage [name:st
 
 ## Making: from the sister games (`tools/borrow`)
 
+### `tools/borrow/bellmfolk.py`
+
+```text
+Four of Bellmourn's people: Anders who clears the roofs, Gudrun with the goats, Signe with the dogs, and Matthis, who is dead and dear to everybody. Made as the people of the long story are (storyfolk.py): a trunk from one body, a head from another, the rest sewn on in Blender (tools/blend/bellmfolk.py).
+
+    BLENDER=<program> PY tools/borrow/bellmfolk.py <folder with the raw bodies> [name ...] [--out DIR] [--tmp DIR]        then tools/forge/relief.py --add, tools/tests/skins.py, paint.py
+```
+
 ### `tools/borrow/bring.py`
 
 ```text
@@ -2028,6 +2201,16 @@ At rest in the file they stand side by side, so that the kit can be looked at in
 Shapes are built here from beams, rods, lathes and links, each with its grain along its length; a sharp edge is worn, a corner is dirty, wood has cracks and end grain; the paint is laid from tiles/ like that of every borrowed thing (finish.py).
 ```
 
+### `tools/borrow/storyfolk.py`
+
+```text
+The people of the long story (src/data/quests/long.js), each made over out of several bodies: a trunk from one, a head from another, everything that tells who they are built new in Blender (tools/blend/storyfolk.py), and one new sheet of paint over all of it.
+
+    BLENDER=<program> PY tools/borrow/storyfolk.py <folder with the raw bodies> [name ...] [--out DIR] [--tmp DIR]        then tools/forge/relief.py --add, pack.py, tools/tests/skins.py, paint.py
+
+How: every body is stood up in our size and under our joints (`stand`), cut (`keep`), joined with the others at the neck, handed to Blender for what is sewn, forged and grown onto it, laid on one sheet (velscour.py, `relaid`) and painted by the hand that paints every borrowed body (monsters.py, `coat`). Recipes: FOLK. The folder is only read.
+```
+
 ### `tools/borrow/tell.py`
 
 ```text
@@ -2037,6 +2220,16 @@ What gives a borrowed model away, in numbers. Everything is measured on the surf
 
 fine / mid / broad: how much the paint's lightness changes over about 3 mm, 1 cm and 4 cm; nfine / nbroad: the same for the slope of the normal map; metal: share of the surface that is metal;
 rough and its spread; hues: how many different colours it is made of; thick: volume over surface (cm).
+```
+
+### `tools/borrow/throne_bodies.py`
+
+```text
+Three bodies of the last battle, put together out of what we already have: the man who is left over (the Lord's own face on somebody's shirt sleeves), the Omega (four arms at a door, and the same face, split), and the Alpha Being (a hound of the marches grown into a horror, with the Demon Lord's wings on its back).
+
+    PY tools/borrow/throne_bodies.py <folder with human.glb and demon.glb> man|alpha|omega ... [--out DIR]        then relief.py --add, pack.py
+
+Every piece keeps its shape and its own picture; all pictures are laid on one new sheet (velscour.py, `relaid`), dyed by region and written with one skeleton. Of our own models the nearest level is taken as it stands in assets/models. The folder is only read.
 ```
 
 ### `tools/borrow/tiles.py`
@@ -2070,6 +2263,17 @@ What the things of the Vale are made of (tools/borrow/vale.py builds them). One 
 What was taken from the sister game for the Vale's new places, and what was done to it (the recipe's words: tools/borrow/monsters.py). Numbers: src/data/vale.js; motion: src/anim/vale.js.
 
     . tools/meshy/env.sh; $PY tools/borrow/valefoes.py [name ...]
+```
+
+### `tools/borrow/velscour.py`
+
+```text
+Lord Velscour, out of the owner's own two models of him, and the lady with the coat: their shape is kept, everything else is made over until they belong here.
+
+    PY tools/borrow/velscour.py <folder with human.glb, demon.glb, old.glb> [name ...] [--out DIR]        then relief.py --add, pack.py
+
+What is done: all their little sheets are laid on one (xatlas; the head gets twice the room), the triangles brought within our bounds, their joints given our names with our fingers and our skirt of cloth, and the paint
+put through the same hand as every borrowed body (monsters.py, `coat`): lifted out of the black, creases drawn, edges worn, grain of leather and steel. Recipes: MEN. The folder is only read.
 ```
 
 ### `tools/borrow/wildbook.py`
@@ -2478,7 +2682,9 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarlord.py`
 - `tools/blend/altarrooms.py`
 - `tools/blend/altarwords.py`
+- `tools/blend/amber_wastes.py`
 - `tools/blend/antler_court.py`
+- `tools/blend/astronomy_halls.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
 - `tools/blend/bandit_stockade.py`
@@ -2495,16 +2701,23 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellfounders_yard.py`
 - `tools/blend/bellfounders_yard_folk.py`
 - `tools/blend/bellgrounds.py`
+- `tools/blend/bellmfolk.py`
+- `tools/blend/bellmourn.py`
+- `tools/blend/bellmourn_folk.py`
+- `tools/blend/black_glass.py`
 - `tools/blend/black_wood.py`
 - `tools/blend/blackfen_hold.py`
+- `tools/blend/bone_wastes.py`
 - `tools/blend/caravan_road.py`
 - `tools/blend/charcoal_camp.py`
+- `tools/blend/copper_ziggurat.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
 - `tools/blend/crow_heaps.py`
 - `tools/blend/crow_wedding.py`
 - `tools/blend/crowfield.py`
+- `tools/blend/dawnwake.py`
 - `tools/blend/drowned_precipice.py`
 - `tools/blend/drownmill.py`
 - `tools/blend/drownmill_beasts.py`
@@ -2521,6 +2734,11 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/gallowmarsh.py`
 - `tools/blend/gallows_oak.py`
 - `tools/blend/golden_expanse.py`
+- `tools/blend/grateful.py`
+- `tools/blend/grateful_place.py`
+- `tools/blend/gullwrack_light.py`
+- `tools/blend/gypsum_sea.py`
+- `tools/blend/hanged_fleet.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
 - `tools/blend/hanging_folk.py`
@@ -2532,6 +2750,10 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
 - `tools/blend/labyrinth_green.py`
+- `tools/blend/lairs_a.py`
+- `tools/blend/lairs_b.py`
+- `tools/blend/lairs_c.py`
+- `tools/blend/lairs_d.py`
 - `tools/blend/lantern_eaves.py`
 - `tools/blend/leechwater.py`
 - `tools/blend/look.py`
@@ -2539,6 +2761,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/millfloor.py`
 - `tools/blend/mire_mother_hunt.py`
 - `tools/blend/moon_eater_hunt.py`
+- `tools/blend/moonlit_barrens.py`
 - `tools/blend/moth_cathedral.py`
 - `tools/blend/ninth_bell.py`
 - `tools/blend/ossuary_ground.py`
@@ -2553,30 +2776,45 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quicksmall.py`
 - `tools/blend/quickthing.py`
 - `tools/blend/quickwalls.py`
+- `tools/blend/red_canyon_tombs.py`
 - `tools/blend/red_erg.py`
 - `tools/blend/reedmaze.py`
 - `tools/blend/regents_chair.py`
 - `tools/blend/rootmaze.py`
 - `tools/blend/run.py`
+- `tools/blend/salt_flats.py`
+- `tools/blend/scarab_hunt.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
 - `tools/blend/serpent_sepulcher.py`
+- `tools/blend/siren_reef.py`
 - `tools/blend/stag_kings_barrow.py`
 - `tools/blend/stiltwick.py`
+- `tools/blend/storm_sands.py`
+- `tools/blend/storyfolk.py`
+- `tools/blend/storythings.py`
 - `tools/blend/stuffs_altar.py`
 - `tools/blend/stuffs_barracks.py`
 - `tools/blend/stuffs_crowfield.py`
 - `tools/blend/stuffs_ossuary.py`
 - `tools/blend/stuffs_sealed.py`
 - `tools/blend/sunken_village.py`
+- `tools/blend/sunless_temple.py`
+- `tools/blend/sunscar_citadel.py`
 - `tools/blend/sunscorch_oasis.py`
 - `tools/blend/swamp_abbey.py`
 - `tools/blend/ten_floodgates.py`
+- `tools/blend/throne_above.py`
+- `tools/blend/throne_folk.py`
+- `tools/blend/throne_of_ten.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/trial_glades.py`
+- `tools/blend/wayside.py`
 - `tools/blend/wear.py`
 - `tools/blend/widows_canopy.py`
 - `tools/blend/witchlight_hollow.py`
+- `tools/blend/wreckers_cove.py`
+- `tools/quests/script.mjs`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`

@@ -16,6 +16,8 @@ export function smooth(R) {
     if (this.nodeBuilderCache.get(key) === s && kept.get(key) !== s) { kept.set(key, s); s.usedTimes++; if (kept.size > KEEP) { const [k, old] = kept.entries().next().value; kept.delete(k); if (!--old.usedTimes) this.nodeBuilderCache.delete(k); } } return s;
   };
   P._releasePipeline = P._releaseProgram = () => {};
+  /* what goes before it was ever drawn has claimed nothing: three would let go for it all the same, and the numbers every shader shares (fog, light, time) were destroyed while the rest still drew with them */
+  const B = R._bindings, free = B.deleteForRender; B.deleteForRender = function (ro) { if (this.get(ro).initialized === true) free.call(this, ro); else this.delete(ro); };
   P.updateForRender = function (ro) { coming.length = 0; this.getForRender(ro, gentle ? coming : null); };
   R._renderObjectDirect = function (object, material, scene, camera, lights, group, clip, pass) {
     gentle = soft(camera, material); if (gentle && left <= 0) { const ro = this._objects.get(object, material, scene, camera, lights, this._currentRenderContext, clip, pass); if (!N.get(ro).nodeBuilderState && !N.nodeBuilderCache.has(N.getForRenderCacheKey(ro))) { gentle = false; return; } }

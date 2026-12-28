@@ -30,7 +30,7 @@ import { LAMPS, ROW } from './cluster.js';
 import { CAST } from './cast.js';
 import { GPU } from '../gpu.js';
 
-const { select, normalView, transpose, cameraPosition, reference, referenceAttribute, referenceBuffer, nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute, tangentLocal, transformNormal, renderGroup } = tsl;
+const { select, normalView, transpose, cameraPosition, reference, referenceAttribute, referenceBuffer, nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, normalMap, materialEmissive, diffuseColor, attribute, tangentLocal, transformNormal, renderGroup } = tsl;
 
 const n1 = wgslFn('fn n1(t: texture_2d<f32>, s: sampler, p: vec2f) -> f32 { return textureSample(t, s, p).r; }');
 const gore = wgslFn('fn gore(t: texture_2d<f32>, s: sampler, p: vec2f) -> vec4f { return textureSample(t, s, vec2f(p.x, 1. - p.y)); }');      // the blood map is a rendered picture
@@ -155,6 +155,8 @@ ${g.out || ''}
   if (!(o.r + o.g + o.b < 1e5)) { o = vec3f(0.); } return o; }`;
 
 const VUP = wgslFn('fn vUpOf(tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f, w: vec2f, f: vec2f) -> f32 { let uh = upOf(tUp, tUp_s, uUp, f); return uh.x + dot(clamp(w - f, vec2f(-1.2), vec2f(1.2)), uh.yz); }', [upOf]);
+/** The creases of a thing. Phones hold them packed in light and alpha (squeeze.js), and three only looks for them in red and green. */
+class Relief extends T.Node { static get type() { return 'Relief'; } constructor() { super('vec3'); } setup(b) { if (!b.material.normalMap?.ga) return materialNormal; const n = normalMap(materialReference('normalMap', 'texture'), materialReference('normalScale', 'vec2')); n.unpackNormalMode = T.NormalGAPacking; return n; } }
 const mine = (name, type, i) => reference('material.userData.u.' + name + '.value' + (i === undefined ? '' : '.' + i), type);      // from the thing's own material, not from the one that is drawing: the shadow's pass draws with a material of its own and takes our points along
 const TYPE = (v) => typeof v === 'number' ? ['f32', 'float'] : v.isVector2 ? ['vec2f', 'vec2'] : v.isVector3 ? ['vec3f', 'vec3'] : v.isColor ? ['vec3f', 'color'] : v.isVector4 ? ['vec4f', 'vec4'] : v.isMatrix4 ? ['mat4x4f', 'mat4'] : v.isMatrix3 ? ['mat3x3f', 'mat3'] : null;
 
@@ -244,7 +246,7 @@ function kind(key, o, U) {
     pos = o.cull ? inst.mul(vec4(moved, 1)).xyz : positionLocal.add(mat3(inst).mul(moved.sub(positionGeometry))); }
   const inc = [...LIB, n1, gore, bayer, max3, lin, GLOBALS, ...(o.wounds && GPU.has('bleed') ? [BLED] : []), ...(o.slime ? [SKULL] : []), ...(g.head ? [code(short(g.head))] : [])], fn = (src) => wgslFn(short(src), inc);
   const P = fn(PRE(o, g, more))({ base: materialColor, ...args }).toVar('surfP'), rm = fn(RM(o, g, more))({ r0: materialRoughness, m0: materialMetalness, ...args }).toVar('surfRM');
-  k = { o, args, inst, colorNode: P, roughnessNode: rm.x, metalnessNode: rm.y, normalNode: o.wounds || o.ground || o.slime || g.normal ? fn(NRM(o, g, more))({ n0: materialNormal, ...args }) : null, positionNode: pos, lift: () => modelViewMatrix.mul(positionLocal).xyz.add(mat3(cameraViewMatrix).mul(vec3(0, args.vUp, 0))), fin: fn(FIN(o, g, more)), ao: o.ao ? varying(attribute('ao', 'float'), 'vAo') : float(1), grid: o.grid ? new Grid(o.grid, o.wrap, vWN) : null };
+  k = { o, args, inst, colorNode: P, roughnessNode: rm.x, metalnessNode: rm.y, normalNode: o.wounds || o.ground || o.slime || g.normal ? fn(NRM(o, g, more))({ n0: nodeObject(new Relief()), ...args }) : nodeObject(new Relief()), positionNode: pos, lift: () => modelViewMatrix.mul(positionLocal).xyz.add(mat3(cameraViewMatrix).mul(vec3(0, args.vUp, 0))), fin: fn(FIN(o, g, more)), ao: o.ao ? varying(attribute('ao', 'float'), 'vAo') : float(1), grid: o.grid ? new Grid(o.grid, o.wrap, vWN) : null };
   KINDS.set(key, k); return k;
 }
 

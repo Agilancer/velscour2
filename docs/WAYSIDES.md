@@ -121,7 +121,7 @@ node tools/tests/wayside.js out walk=1 shots=0                             # wal
 
 ## What was measured
 
-- **Played to the end on auto**, without a fault, after the cure that followed the critics: all thirty-two as wizard and as paladin (390x844, level 14 to 16), and every other end once as paladin. The carter's wheel, which auto-play used to lose, was mended every time in seven runs. Most last 5 to 30 seconds, the lamps up to 45.
+- **Played to the end on auto**, without a fault, after the cure that followed the critics: all thirty-two as wizard and as paladin (390x844, level 14 to 16), and every other end once as paladin. The carter's wheel, which auto-play used to lose, was mended every time in eight runs. Most last 5 to 30 seconds, the lamps up to 45.
 - **Walked past** (all thirty-two): no cell stays shut, no body, thing, lamp or ring stays behind. A gate or a box in the middle of the way is gone round.
 - **Whole walks with and without** (before the cure; not measured again; four lands, three classes, one run each, so give or take a tenth): one wayside brought 4 to 14 percent more learning at the first pay; with today's pay a duel and the relief together brought 31 percent more, and nearly a third more things. Whoever walks by has one or two, mostly one.
 - **A picture on a phone** (middle quality): at most 276 draws and 437 thousand triangles among the seven heaviest, the table with its twelve diners at most 151 and 291, under the limits of `tools/tests/perf.js` (330 and 700 thousand). Not set against a guardian's fight.

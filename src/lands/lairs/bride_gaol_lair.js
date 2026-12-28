@@ -37,10 +37,10 @@ const CLIPS = {
 const live = (b, dt, st, w) => {
   const a = b.air; b.turned ??= 0; b.veil ??= 0; b.v1 = (b.v1 ?? 0) + (b.veil - (b.v1 ?? 0)) * (1 - Math.exp(-3.5 * dt)); b.sw = (b.sw || [0, 0]).map((v, i) => v + ((i ? b.vx : b.vz) - v) * (1 - Math.exp(-5 * dt)));
   b.add('root', 0, .03 * S(a) * w, 0); b.add('chest', -1.4 * S(a - .4) * w + b.sw[0] * 2.2, 0, .7 * S(a * .37) * w); b.add('head', 1.2 * S(a - .9) * w, b.look * .38, 1.4 * S(a * .43 + 1) * w); b.add('neck', 0, b.look * .3, 0); b.add('skA', clamp(-b.sw[0] * 2.4, -14, 14), 0, clamp(-b.sw[1] * 2.4, -14, 14)); b.add('skB', clamp(-b.sw[0] * 3, -18, 18) + 1.2 * S(a * .7) * w, 0, clamp(-b.sw[1] * 3, -18, 18)); b.add('cage', clamp(-b.sw[0] * 2.6, -14, 14) + .7 * S(a * 1.3) * w, 0, clamp(-b.sw[1] * 2.6, -14, 14));
-  b.add('vf1', -118 * b.v1, 0, 0); b.add('vf2', 26 * b.v1, 0, 0); b.add('vf3', 20 * b.v1, 0, 0); for (const q of 'LR') { b.add('lid' + q, (b.t * .19 + .4) % 1 < .03 ? 70 : 0); b.add('eye' + q, 4, b.look * .2, 0); b.add('arm' + q, 0, 0, (q === 'L' ? 1 : -1) * 1.2 * S(a) * w); }
+  b.add('vf1', -172 * b.v1, 0, 0); b.add('vf2', -44 * b.v1, 0, 0); b.add('vf3', -26 * b.v1, 0, 0); for (const q of 'LR') { b.add('lid' + q, (b.t * .19 + .4) % 1 < .03 ? 70 : 0); b.add('eye' + q, 4, b.look * .2, 0); b.add('arm' + q, 0, 0, (q === 'L' ? 1 : -1) * 1.2 * S(a) * w); }
   b.add('hips', 0, b.spun || 0, 0);
 };
-const ROW = (n, k, o) => ({ bones: k.map((i) => n + i), ...o }), CHAINS = [ROW('vb', [1, 2, 3, 4], { stiff: 7, grav: 1.3, drag: 3, max: 62, wind: .5 }), ROW('vf', [2, 3], { stiff: 9, grav: 1.2, drag: 3, max: 40, wind: .4 }), ...['L', 'R'].map((q) => ({ bones: [1, 2, 3, 4].map((i) => `slv${i}${q}`), stiff: 4.5, grav: 1.6, drag: 2.4, max: 84, wind: .3 }))];
+const ROW = (n, k, o) => ({ bones: k.map((i) => n + i), ...o }), CHAINS = [ROW('vb', [1, 2, 3, 4], { stiff: 7, grav: 3.0, drag: 6, max: 44, wind: .3 }), ROW('vf', [2, 3], { stiff: 9, grav: 1.2, drag: 3, max: 40, wind: .4 }), ...['L', 'R'].map((q) => ({ bones: [1, 2, 3, 4].map((i) => `slv${i}${q}`), stiff: 4.5, grav: 1.6, drag: 2.4, max: 84, wind: .3 }))];
 const MOVES = people({ [SUITOR]: { gait: 'march', idle: 'proud', R: 'key', L: 'bell', atk: 'bash', atk2: 'backhand', weight: 1, feel: 'loose', skirt: 1, die: 'back', rise: 'heave' } }, huge(BRIDE, { breath: .95, chains: CHAINS, clips: CLIPS, live, later: [] }));
 export const FOES = foes({
   [BRIDE]: { name: 'The Bride of the Sealed Gaol', title: 'She has locked herself in', role: 'guardian', acts: [], tall: 1.14, r: 1.7, pace: 0, life: 1, stands: 16, blood: .8, rooted: true, voice: 'lair_bride', hits: [{ clip: 'atk', range: [-4, 2.2], cd: 4.6, hit: { arc: 150, r: 2.4, knock: 7 } }] },
@@ -49,7 +49,7 @@ export const FOES = foes({
 
 // ------------------------------------------------------------------------------------------------ what she does
 export class SealedBride extends Seated {
-  static NEEDS = [CAGE, DOOR, BOX, GIFTS, PLATE, SUITOR]; static SEAT = [0, 0]; static YAW = Math.PI * 1.25; static SLEEPS = 'sits'; static ROW = { tall: 1.14 }; static UP = 3.3; static SAID = 1.9; static EYE = [1.16, 1.16, 1.10]; static LEAN = .4; static TILT = .70; static EDGE = [2.0, .55, .85]; static DUST = [.20, .22, .26]; static LIP = [5.4, -.6]; static OUT = [-6, -5];
+  static NEEDS = [CAGE, DOOR, BOX, GIFTS, PLATE, SUITOR]; static SEAT = [0, 0]; static YAW = Math.PI * 1.25; static SLEEPS = 'sits'; static ROW = { tall: 1.14 }; static UP = 3.3; static SAID = 1.9; static EYE = [1.16, 1.16, 1.10]; static LEAN = .4; static TILT = .70; static EDGE = [2.0, .55, .85]; static DUST = [.20, .22, .26]; static VAST = [1, .7, 1.9]; static STAIN = .35; static LIP = [5.4, -.6]; static OUT = [-6, -5];
   static SONG = [
     [['no1', .7], ['no2', .8], ['eyes', 1.1], ['no1', .6], ['no3', 1.0], ['knock', .9]],
     [['dance', .8], ['no2', .6], ['eyes', 1.0], ['knock', .7], ['no3', .8]],
@@ -59,27 +59,27 @@ export class SealedBride extends Seated {
   static GIFT = { slot: 'amulet', name: 'A Very Good Idea', tale: 'The key to a prison for one. It has teeth marks in it. It locks from the inside.' };
   begin() {
     super.begin(); const L = this.L, D45 = Math.PI / 4; this.doors = PIECES.filter((p) => p.door).map((p) => { const q = L.place(p.u, p.v), yaw = Math.atan2(L.x - q.x, L.z - q.z), hx = q.x - 1.02 * C(yaw), hz = q.z + 1.02 * S(yaw); return { ...q, u: p.u, v: p.v, yaw, open: 0, want: 0, shake: 0, p: this.prop(DOOR, hx, hz, { yaw, stays: 1 }), in: [S(yaw), C(yaw)] }; });
-    this.boxes = [[-8.6, -.6], [8.8, 1.2]].map(([u, v]) => { const q = L.place(u, v), b = { ...q, p: this.prop(BOX, q.x, q.z, { yaw: D45, stays: 1 }) }; b.shut = this.close((x, z) => hyp(x - q.x, z - q.z) < 1.0); return b; }); this.holes = PIECES.flatMap((p) => p.door ? [[p.u, p.v, 2.1]] : [[p.u - .9 * C(p.a), p.v + .9 * S(p.a), 1.5], [p.u, p.v, 2.9], [p.u + .9 * C(p.a), p.v - .9 * S(p.a), 4.1]]).map(([u, v, y]) => { const q = L.place(u * .985, v * .985); return { x: q.x, y, z: q.z }; }); this.next9 = 9;
+    this.boxes = [[-6.3, -.4], [6.5, 1.0]].map(([u, v]) => { const q = L.place(u, v), b = { ...q, p: this.prop(BOX, q.x, q.z, { yaw: D45, stays: 1 }) }; b.shut = this.close((x, z) => hyp(x - q.x, z - q.z) < 1.0); return b; }); this.holes = PIECES.flatMap((p) => p.door ? [[p.u, p.v, 2.1]] : [[p.u - .9 * C(p.a), p.v + .9 * S(p.a), 1.5], [p.u, p.v, 2.9], [p.u + .9 * C(p.a), p.v - .9 * S(p.a), 4.1]]).map(([u, v, y]) => { const q = L.place(u * .985, v * .985); return { x: q.x, y, z: q.z }; }); this.next9 = 9;
     this.chandelier = this.lamp({ x: L.x, z: L.z, y: 7, c: [1, .80, .92], p: 34, r: 15, flick: .05, halo: 0, stays: 1 });
   }
-  halt() { super.halt(); const R = this.rig; if (R) { R.strings = {}; R.spun = 0; } if (this.f) this.f.body.rig.stop(.2); for (const d of this.doors) { if (d.press) { this.unpress(d.press); d.press = null; } d.want = 0; d.shake = 0; } }
+  halt() { super.halt(); this.near9 = false; const R = this.rig; if (R) { R.strings = {}; R.spun = 0; } if (this.f) this.f.body.rig.stop(.2); for (const d of this.doors) { if (d.press) { this.unpress(d.press); d.press = null; } d.want = 0; d.shake = 0; } }
   live(dt, R) {
     const { G, f } = this; for (const d of this.doors) { d.open += (d.want - d.open) * (1 - Math.exp(-14 * dt)); d.p.yaw = d.yaw - 1.9 * d.open; d.p.rz = d.shake ? S(this.t * 34 + d.u) * .018 * d.shake : 0; d.p.set(); if (d.shake && (d.k = (d.k || 0) - dt) < 0) { d.k = rnd(.28, .5); G.sound('crate', d.x, d.z, .5 * d.shake, 1.5); this.dust(d.x + d.in[0] * .6, d.z + d.in[1] * .6, .8, 4, STONE, .8); } }
     if (!f || this.mode === 'way') return; if (this.k > 0 || this.mode === 'end') R.SC.cage = .001;
     // she keeps her back to him. She always knows where he is
-    if (this.mode === 'fight' && !this.busy9 || this.mode === 'turn' && this.k === 2 || this.mode === 'up') { const h = G.hero, a = Math.atan2(h.x - f.x, h.z - f.z) + (this.k === 2 ? 0 : Math.PI), d = Math.atan2(S(a - f.yaw), C(a - f.yaw)); f.yaw = f.want = f.yaw + d * (1 - Math.exp(-(this.k === 2 ? 4 : 2.4) * dt)); } f.lookAt = this.k === 2 || this.mode === 'end' ? G.hero : null;
-    if (this.mode === 'fight' && this.k < 2) this.rattle(dt);
+    if (this.mode === 'fight' && !this.busy9 || this.mode === 'turn' && this.k === 2 || this.mode === 'up') { const h = G.hero, a = Math.atan2(h.x - f.x, h.z - f.z) + (this.k === 2 ? 0 : Math.PI), d = Math.atan2(S(a - f.yaw), C(a - f.yaw)); f.yaw = f.want = f.yaw + d * (1 - Math.exp(-(this.k === 2 ? 4 : 2.4) * dt)); } f.lookAt = this.door9 || (this.k === 2 || this.mode === 'end' ? G.hero : null);
+    if (this.mode === 'fight') this.rattle(dt);
   }
   aimed(h, t = .4) { return { x: h.x + (h.vx || 0) * t, z: h.z + (h.vz || 0) * t }; }
   slap(x, z, r = 1.6) { const G = this.G; G.sound('brk_cloth', x, z, 1, .8); G.sound('slam', x, z, .6, 1.2); G.stage.quake(.22, x, z); this.dust(x, z, r, 14, STONE, 1.5); }
 
   // ---- a door rattles
   rattle(dt) {
-    const { G } = this; if (this.guest) { const d = this.guest; if ((d.left -= dt) > 0) return; this.guest = null; if (d.press) { this.unpress(d.press); d.press = null; } d.shake = 0; this.letIn(d, 1 + (this.k > 0 ? 1 : 0)); return; } if ((this.next9 -= dt) > 0 || this.haven) return;
-    this.next9 = 17; const d = this.doors[(Math.random() * this.doors.length) | 0]; this.guest = d; d.left = 8.5; d.shake = 1; G.sound('gate', d.x, d.z, .7, 1.3); const X = d.x + d.in[0] * 2.0, Z = d.z + d.in[1] * 2.0; d.press = this.press({ x: X, z: Z, r: 1.7, y: 1.2, id: 'a bolt', c: [2, 1.5, .6], want: () => !this.haven && this.guest === d, on: () => { d.press = null; this.bolted(d); } });
+    const { G } = this; if (this.guest) { const d = this.guest; if ((d.left -= dt) > 0) return; this.guest = null; if (d.press) { this.unpress(d.press); d.press = null; } d.shake = 0; this.letIn(d, this.k === 1 ? 2 : 1); return; } if ((this.next9 -= dt) > 0 || this.haven) return;
+    this.next9 = this.k === 2 ? 24 : 17; const d = this.doors[(Math.random() * this.doors.length) | 0]; this.guest = d; d.left = 8.5; d.shake = 1; G.sound('gate', d.x, d.z, .7, 1.3); const X = d.x + d.in[0] * 2.0, Z = d.z + d.in[1] * 2.0; d.press = this.press({ x: X, z: Z, r: 1.7, y: 1.2, id: 'a bolt', c: [2, 1.5, .6], want: () => !this.haven && this.guest === d, on: () => { d.press = null; this.bolted(d); } });
   }
   bolted(d) { const { G } = this; this.guest = null; d.shake = 0; G.sound('hit', d.x, d.z, .9, 1.4); G.sound('clank', d.x, d.z, 1); G.fx.p.burst(d.x + d.in[0] * .4, 1.25, d.z + d.in[1] * .4, { n: 12, dir: [d.in[0], .5, d.in[1]], cone: .7, v: [2, 6], s: [.03, .07], c: [2.4, 1.5, .6], life: [.2, .5], t: T.spark, g: 8 }); if (this.haven || this.mode !== 'fight') return; this.stop(); G.dangers.length = 0; this.play('thanks', .7); }
-  *thanks(f) { f.hexes.amp = { a: 45, t: 4 }; this.clip('thanks'); yield 4; }
+  *thanks(f) { if (this.k === 2) this.say('Thank you. No, really.'); f.hexes.amp = { a: 45, t: 4 }; this.clip('thanks'); yield 4; }
   letIn(d, n, end = false) { const { G } = this; d.want = 1; G.sound('gate', d.x, d.z, 1); G.sound('slam', d.x, d.z, .7); const L = []; if (!G.wardrobe.has(SUITOR)) return L; for (let i = 0; i < n; i++) { const p = G.nav.free(d.x + d.in[0] * (1.4 + i * 1.1) + rnd(-.5, .5), d.z + d.in[1] * (1.4 + i * 1.1) + rnd(-.5, .5), 4); if (!p) continue; const u = G.spawn(SUITOR, p.x, p.z, G.lvl, { asleep: false }); u.born = 0; u.yaw = u.want = d.yaw; L.push(u); } if (!end) G.after(1.4, () => { d.want = 0; }); return L; }
 
   // ---- no
@@ -119,7 +119,7 @@ export class SealedBride extends Seated {
   *glide(x, z, sec) { const f = this.f, x0 = f.x, z0 = f.z; let t = 0; yield (dt) => { t += dt; const u = Math.min(1, t / sec), e = ease(u), X = x0 + (x - x0) * e, Z = z0 + (z - z0) * e; f.vx = (X - f.x) / Math.max(dt, .004) * .5; f.vz = (Z - f.z) / Math.max(dt, .004) * .5; f.x = X; f.z = Z; if (u >= 1) f.vx = f.vz = 0; return u >= 1; }; }
   // ---- closer. And then: not that close
   *closer(f, h) {
-    const { G, L } = this, W = 2.1, r = 4.4; this.busy9 = true; this.clip('gathers'); this.round(f.x, f.z, L.across, W, { hole: r, a: .32 }); this.haven = { x: f.x, z: f.z, r: r - .9 }; yield W; this.haven = null; G.sound('gust', f.x, f.z, 1, .7); G.stage.quake(.5, f.x, f.z); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, x = f.x + S(a) * rnd(6, 13), z = f.z + C(a) * rnd(6, 13); if (L.inside(x, z) > .5) this.slap(x, z, 1.8); } G.fx.m.add({ type: M.ring, x: f.x, z: f.z, r: r, grow: 24, c: VEIL, a: .9, life: .6, fin: .02 }); for (const u of [h, ...G.allies]) if (!u.dead && hyp(u.x - f.x, u.z - f.z) > r + .2) { G.hurt(u, this.H(1.55, { knock: 3 }), f.x - u.x, f.z - u.z); G.afflict(u, 'stun', 100, .5); } yield .35;
+    const { G, L } = this, W = 2.1, r = 4.4; this.busy9 = true; this.clip('gathers'); this.round(f.x, f.z, L.across, W, { hole: r, a: .32 }); this.haven = { x: f.x, z: f.z, r: r - .9 }; this.near9 = true; yield 1.6; this.near9 = false; yield W - 1.6; this.haven = null; G.sound('gust', f.x, f.z, 1, .7); G.stage.quake(.5, f.x, f.z); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, x = f.x + S(a) * rnd(6, 13), z = f.z + C(a) * rnd(6, 13); if (L.inside(x, z) > .5) this.slap(x, z, 1.8); } G.fx.m.add({ type: M.ring, x: f.x, z: f.z, r: r, grow: 24, c: VEIL, a: .9, life: .6, fin: .02 }); for (const u of [h, ...G.allies]) if (!u.dead && hyp(u.x - f.x, u.z - f.z) > r + .2) { G.hurt(u, this.H(1.55, { knock: 3 }), f.x - u.x, f.z - u.z); G.afflict(u, 'stun', 100, .5); } yield .35;
     this.say('Not that close.'); this.round(f.x, f.z, 5.0, 1.1); this.clip('spins', { fade: .3 }); yield .95; yield* this.whirl(5.0, 1.1, .5, 1); f.body.rig.stop(.3); this.busy9 = false; yield .3;
   }
 
@@ -134,6 +134,8 @@ export class SealedBride extends Seated {
     const { G, L } = this, R = this.rig; this.guest = null; this.busy9 = true; f.body.rig.stop(.2); this.light(.58, .70, 1.8); this.chandelier.p = 16; for (let i = 0; i < 12; i++) { const o = this.holes[(i * 7) % this.holes.length]; G.sound('gate', o.x, o.z, .7, 1.7); yield .10; } if (this.frame) { this.drop(this.frame.p); G.sound('clank', this.frame.x, this.frame.z, 1, .6); this.dust(this.frame.x, this.frame.z, 2.2, 18, STONE); this.frame = null; } this.busy9 = false; yield .7; R.veil = 1; this.face = this.lamp({ x: f.x, z: f.z, y: 5.6, c: [1, .74, .84], p: 26, r: 7, flick: .04, halo: .2, stays: 1 }); G.phrase([['~tone', .16, 115.7, 115.7, 2.2, 'sine'], ['~tone', .10, 137.6, 137.6, 2.2, 'sine', .1], ['~tone', .08, 173.4, 173.4, 2.2, 'sine', .2]], f.x, f.z); yield 1.6;
   }
   idle(dt) { super.idle(dt); const f = this.f; if (this.face && f) { this.face.x = f.x + S(f.yaw) * 1.6; this.face.z = f.z + C(f.yaw) * 1.6; } }
+  /** 'Closer': the picture goes to her face, and for a breath there is nothing else. */
+  gaze(st) { const to = this.near9 ? 1 : 0; this.n9 = (this.n9 || 0) + (to - (this.n9 || 0)) * .07; if (this.n9 < .01 || !this.f) return; const p = this.f.body.at('head', this.G.va), u = this.n9, back = (p.y - 1.6) * Math.SQRT1_2; st.aim.x += (p.x - back - st.aim.x) * .8 * u; st.aim.z += (p.z - back - st.aim.z) * .8 * u; this.eye += (.74 - this.eye) * u; }
   bye() { this.face = null; }
 
   // ------------------------------------------------------------------------------------------------ one last No
@@ -141,7 +143,7 @@ export class SealedBride extends Seated {
     const { G, L } = this, h = G.hero, R = this.rig, D = Math.PI / 4; R.veil = 1; this.busy9 = true; if (this.frame) { this.drop(this.frame.p); this.frame = null; } this.light(1.1, 1.05, 2.5); yield* this.glide(L.x, L.z, .8); f.yaw = f.want = D; const a = Math.atan2(h.x - f.x, h.z - f.z); if (hyp(h.x - f.x, h.z - f.z) < 3.6) { const p = G.nav.free(f.x + S(a) * 4.2, f.z + C(a) * 4.2, 6); if (p) { h.x = p.x; h.z = p.z; } }
     // the key
     this.clip('tells', { hold: true }); yield 1.0; const m = f.body.at('mouth', G.va).clone(), q = L.place(0, -3.4), k = this.prop(PLATE, m.x, m.z, { y: m.y, s: 1.3, yaw: D, stays: 1 }); R.SC.key = .001; let t = 0; yield (dt) => { t += dt; const u = Math.min(1, t / .5); k.x = m.x + (q.x - m.x) * u; k.z = m.z + (q.z - m.z) * u; k.y = m.y * (1 - u * u); k.rx = (1 - u) * 2; k.set(); return u >= 1; }; G.sound('coin', q.x, q.z, 1, .7); G.hud?.above?.({ F: f.F, name: f.name, x: f.x, z: f.z, body: { height: 5.2 }, scale: 1 }, 'I locked it myself.'); yield 1.7; G.hud?.above?.({ F: f.F, name: f.name, x: f.x, z: f.z, body: { height: 5.2 }, scale: 1 }, 'Have you seen who is out there?');
-    for (const d of this.doors) d.shake = 1.4; yield 1.1; const W = []; for (const d of this.doors) { d.shake = 0; W.push(...this.letIn(d, 2, true)); yield .07; } for (const u of W) { u.busy = 9; u.safe = 3; } t = 0; let said = false;
+    for (const d of this.doors) d.shake = 1.4; this.door9 = this.doors[0]; yield 1.1; const W = []; for (const d of this.doors) { d.shake = 0; W.push(...this.letIn(d, 2, true)); yield .07; } for (const u of W) { u.busy = 9; u.safe = 3; } t = 0; let said = false;
     // they come from every door at once, hats in place, keys in front of them
     yield (dt) => { t += dt; for (const u of W) if (!u.dead) { const dx = f.x - u.x, dz = f.z - u.z, d = hyp(dx, dz) || 1, v = Math.min(5.4, Math.max(0, (d - 2.9) * 6)); u.vx = dx / d * v; u.vz = dz / d * v; u.x += u.vx * dt; u.z += u.vz * dt; u.yaw = u.want = Math.atan2(dx, dz); } if (t > 1.0 && !said) { said = true; this.clip('last', { hold: true, fade: .2 }); } return t > 1.7; }; G.hud?.above?.({ F: f.F, name: f.name, x: f.x, z: f.z, body: { height: 5.2 }, scale: 1 }, 'No.'); G.slowmo(.25, .6); G.stage.quake(.8, f.x, f.z); G.sound('shriek', f.x, f.z, 1, .8); G.fx.m.add({ type: M.ring, x: f.x, z: f.z, r: 1, grow: 26, c: VEIL, a: 1, life: .7, fin: .01 }); for (const u of W) { u.safe = 0; const dx = u.x - f.x, dz = u.z - f.z, d = hyp(dx, dz) || 1; G.vfx.gore(u.x, 1.1, u.z, dx / d, dz / d, 1.8); this.splat(u.x + dx / d * 1.4, u.z + dz / d * 1.4, rnd(1.4, 2.4)); if (!u.dead) G.kill(u, { el: 'blood', big: true, m: {} }, dx / d, dz / d, 3); } this.clip('last', { hold: true, at: .7, fade: .05 }); yield 1.1;
     // and then it is quiet, and she bolts them again
@@ -151,7 +153,7 @@ export class SealedBride extends Seated {
 
 // ------------------------------------------------------------------------------------------------ the gaol
 const gaol = kit({
-  name: 'lair_gaol', country: 'open', floors: 'flags whitewash marble', across: [3.6, 3.4, 3.2], bright: 1.25, mote: '#c9d4e4', inlay: 'middle', earth: 'edges .3', blood: 0,
+  name: 'lair_gaol', country: 'open', floors: 'flags whitewash marble', across: [3.6, 3.4, 6.4], bright: .92, mote: '#c9d4e4', inlay: 'middle', earth: 'edges .3', blood: 0,
   low: GIFTS, trees: '', weeds: '', small: '', lamps: { stand: ['t_candelabra', 1.9, 'CANDLE'], floor: 't_candle_floor', as: 'CANDLE' },
   first: (o, A, W) => { W.put(GIFTS, -2.4, 2.0, { solid: .9 }); W.put(GIFTS, 2.6, -1.8, { solid: .9 }); W.lamp(2.6, 1.6); }, last: () => {},
   more: { lay: ground({ shape: 'round', across: ACROSS, way: 12, up: 0, wild: 0, rise: [[2, .1], [10, .5]], front: .1, rim: { front: `${GIFTS} t_candelabra:2`, gap: 4.4, off: .5, sizes: [.85, 1.05], turn: C(SPAN / 2) * RIM - 1.5 }, last: (A, dice, L) => { for (const p of PIECES) { const q = L.place(p.u, p.v); A.scenery.push({ m: p.door ? FRAME : WALL, x: q.x, z: q.z, y: 0, yaw: Math.atan2(L.x - q.x, L.z - q.z), s: 1, w: 2, rim: true }); } } }), packs: [], throne: 3 },

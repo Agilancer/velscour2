@@ -24,7 +24,7 @@ def _(g):
     P = g.st(PALE); c = np.array([0, 2.75, -.3]); g.add(lump((1.65, 1.65, .75), g.g, c, .0, 3), g.st('pit'))
     g.add(tube([c + (math.sin(a) * 1.74, math.cos(a) * 1.74, .0) for a in np.linspace(0, TAU, 41)], .10, 6), P); g.add(tube([c + (math.sin(a) * 1.62, math.cos(a) * 1.62, .32) for a in np.linspace(0, TAU, 41)], .045, 5), g.st('glow#c8ccff', shine=.9))
     for i in range(18): a = i * TAU / 18; d = np.array([math.sin(a), math.cos(a), 0]); l = .55 if i % 2 else .32; g.add(tube([c + d * 1.72, c + d * (1.78 + l)], [.09, .05], 5), P); g.add(lump(.10, g.g, c + d * (1.80 + l), 0, 1), P)
-    for s in (-1, 1): g.add(cube((s * 2.55, 0, -.5), (.55, 4.4, .6), g.g, .03, .03), g.st(LAPIS)); g.add(cube((s * 2.55, 4.4, -.5), (.75, .3, .8), g.g, .02, .03), P); g.add(tube([(s * 2.4, 4.3, -.4), c + (s * 1.2, 1.2, 0)], .05, 5), P); g.lamp('bowl', (s * 2.0, .3, 1.7), '#aab0ff')
+    for s in (-1, 1): g.add(cube((s * 2.55, 0, -.5), (.55, 4.4, .6), g.g, .03, .03), g.st(LAPIS)); g.add(cube((s * 2.55, 4.4, -.5), (.75, .3, .8), g.g, .02, .03), P); g.add(tube([(s * 2.4, 4.3, -.4), c + (s * 1.2, 1.2, 0)], .05, 5), P); g.lamp('eye', (s * 2.0, .3, 1.7), '#aab0ff')
     g.steps(w=5.6, n=2, round_=True, stuff='sandstone#262c78'); g.small('shroud', (-.9, .3, 1.9), 15); g.small('shroud', (.8, .3, 2.0), -10)
 
 def facing(T, at, q):

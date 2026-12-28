@@ -2,7 +2,7 @@
 import { acts, foes, rule, voices } from '../quick.js'; import { people } from '../../anim/quickfolk.js'; import { beasts as quick, quad } from '../../anim/quickbeasts.js';
 const NIGHT = { c: [.42, .46, 1.3], d: [.05, .06, .22], edge: [1.6, 1.6, 2.6] }, DAWN = { c: [1.6, 1.25, .60], d: [.44, .30, .10] };
 export const DEEDS = acts({
-  lapis_look: { shape: 'cone', of: 'void', r: 4.2, deg: 60, tell: 1.0, dmg: .75, weaken: 20, ...NIGHT },                          // the face at his belt looks up
+  lapis_look: { shape: 'cone', of: 'void', r: 4.2, deg: 60, tell: 1.0, dmg: .75, slow: 20, ...NIGHT },                          // the face at his belt looks up
   lapis_stand: { shape: 'dive', of: 'shadow', r: 1.4, v: 7, under: .8, tell: .85, dmg: .75, ...NIGHT },                            // flat on the floor, until the ears are under you
   lapis_star: { shape: 'spot', of: 'metal', r: 1.6, from: 'sky', tell: 1.1, dmg: .95, ...DAWN },                                    // he has picked one, and lets go of it
   lapis_eat: { shape: 'suck', of: 'gas', r: 5, dur: 1.8, pull: 3, tell: 1.25, dmg: .7, clip: 'cast', ...NIGHT },
@@ -10,7 +10,7 @@ export const DEEDS = acts({
   lapis_morning: { shape: 'dash', of: 'fire', l: 10, w: 1.0, v: 15, tell: 1.1, dmg: .9, knock: 5, clip: 'cast', ...DAWN },
 });
 export const FOES = foes({
-  v_lapis_lord: { name: 'Belly Mask Lord', role: 'bruiser', acts: ['lapis_look'], voice: 'lapis_lord', blow: .52, r: .6, blood: .6 },
+  v_lapis_lord: { name: 'Belly Mask Lord', role: 'bruiser', acts: ['lapis_look'], voice: 'lapis_lord', life: .7, blow: .5, r: .6, blood: .6 },
   v_lapis_ear: { name: 'Ear Shadow', role: 'runner', acts: ['lapis_stand'], voice: 'lapis_ear', blow: .48, r: .55 },
   v_lapis_reader: { name: 'Star Reader', role: 'caster', acts: ['lapis_star'], voice: 'lapis_reader', blow: .5, r: .5, blood: 1.2 },
   v_lapis_pharaoh: { name: 'The Pharaoh Who Ate the Dawn', title: 'He was hungry, and it was early', role: 'guardian', acts: ['lapis_eat', 'lapis_rays', 'lapis_morning'], stages: [0, 1, 2], r: 1.2, voice: 'lapis_pharaoh', stands: 18, blow: .66, blood: 1.4 },

@@ -1,4 +1,4 @@
-import { O3, act, home, poise, rec } from './kit.js';
+import { O3, act, home, poise, rec , hit } from './kit.js';
 import { facing } from './face.js';
 
 // vampire: one black column with the heels together: he stands as people stand who have been painted; the foil hangs from two fingers, the cup is carried as if there were guests; he strikes from the hips and the feet like a dancer, and the back above them never bends for anybody
@@ -24,21 +24,10 @@ export default {
   gait: { step: 1.0, carry: { L: [7, 7], R: [15, 12], turn: [20, 13], hand: 1.2 }, walk: 2.0, lean: -3, runLean: 9, bob: .9, twist: .6, weave: .04, sway: .5, armSwing: .16, breathe: .2, breath: 1.05 },
   moves: { idle: ['plain/idle2'], walk: { f: 'magic/walk-forward', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'magic/run-forward' }, keep: { hips: [.9, 0, 0], spine: [1, .6, .4], chest: [1, .7, .5], neck: [1, .7, .5], head: [1, .7, .6], root: [1, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, .95, .85], right: [1, .95, .8] }, add: {}, rest: .4 },
   clips: {
-    // the lunge of the schools: the point first, then the arm, the right foot after it, the cup thrown up behind for a counterweight and not a drop lost
-    swing1: va(.56, [[.09, 'whoosh'], [.19, 'hit']], [
-      [.09, { hips: [0, -10, 0], spine: [0, -4, 0], chest: [0, -12, 0], root: [0, -.07, -.10], kL: O3, kR: [.03, .09, .12], aR: [.62, -.60, -.50], fR: [.10, .30, .95], hR: [.02, .04, .99], aL: [.64, -.50, -.58], fL: [.40, .84, .20], hL: CUP }],
-      [.15, { hips: [2, 16, 0], spine: [2, 4, 0], chest: [2, 4, 0], root: [0, -.12, .10], kL: [.03, 0, -.10], kR: [.06, .06, .44], aR: [.40, -.14, .90], fR: [.06, .10, .99], hR: [.0, .02, 1], aL: [.70, .10, -.70], fL: [.30, .90, -.10] }, 's'],
-      [.19, { hips: [4, 38, 0], spine: [4, 8, 0], chest: [6, 14, 0], root: [0, -.26, .28], kL: [.06, 0, -.28], kR: [.08, 0, .64], aR: [.20, .06, .98], fR: [.04, .04, .99], hR: [.0, .0, 1], aL: [.62, .34, -.70], fL: [.30, .88, -.36] }, 'l'],
-      [.30, { hips: [4, 42, 0], spine: [4, 10, 0], chest: [6, 22, 0], root: [0, -.29, .33], aR: [.14, .08, .99], aL: [.60, .20, -.77] }, 'o'],
-      [.43, { hips: [0, 10, 0], spine: O3, chest: [0, 4, 0], root: [0, -.08, .10], kL: [.02, 0, -.04], kR: [.02, .06, .20], aR: [.40, -.60, .69], fR: [.20, .0, .98], hR: [.14, .40, .90], aL: [.72, -.50, -.30], fL: [.46, .50, .73] }]]),
-    // the back of the hand across a throat: he winds himself up over the left shoulder and lets the hips undo it; the other foot is set down with the cut, and the blade is flicked clean
-    swing2: va(.66, [[.11, 'whoosh'], [.21, 'hit']], [
-      [.11, { hips: [0, 34, 0], spine: [0, 10, 0], chest: [2, 24, 0], root: [.05, -.12, -.14], kL: [.0, .06, .06], kR: [.08, 0, -.26], aR: [-.34, -.30, .89], fR: [-.90, .28, .34], hR: [-.86, .42, -.28], aL: [.74, -.56, -.38], fL: [.56, .44, .70], hL: CUP }],
-      [.17, { hips: [2, 14, 0], spine: [0, 2, 0], chest: [2, 2, 0], root: [.03, -.17, .10], kL: [.14, .06, .34], aR: [-.02, -.12, .99], fR: [-.50, .12, .86], hR: [-.64, .16, .75] }, 's'],
-      [.21, { hips: [3, -12, 0], spine: [0, -9, 0], chest: [0, -20, 0], root: [.04, -.25, .27], kL: [.24, 0, .56], kR: [.08, .03, -.26], aR: [.46, .02, .89], fR: [.36, .06, .93], hR: [.42, .04, .91], aL: [.66, -.54, .53], fL: [.44, .34, .83] }, 'l'],
-      [.275, { hips: [3, -22, 0], spine: [0, -13, 0], chest: [-3, -32, 0], root: [.03, -.28, .31], aR: [.90, .10, .42], fR: [.95, .12, .28], hR: [.99, .10, .10] }, 'o'],
-      [.37, { hips: [2, -20, 0], spine: [-1, -12, 0], chest: [-5, -28, 0], root: [.03, -.25, .29], aR: [.92, .06, .38], fR: [.95, .20, .24], hR: [.96, .28, .06] }, 's'],
-      [.50, { hips: [0, -8, 0], spine: [0, -4, 0], chest: [-2, -10, 0], root: [.0, -.08, .13], kL: [.10, .05, .24], kR: O3, aR: [.70, -.62, .36], fR: [.64, -.36, .68], hR: [.74, -.42, .53], aL: [.70, -.70, .14], fL: [.54, .22, .81] }]], { out: .30, steps: [[.0, .09, 'R', .05], [.07, .21, 'L', .09], [.40, .53, 'L', .07, 0, 'home'], [.51, .65, 'R', .05, 0, 'home']] }),
+    // the lunge of the schools: the point first, then the arm, the front foot after it, and not a drop lost
+    swing1: act('strike/attack-spear-thrust', [[0, .12], [.09, .22], [.19, .41], [.28, .55], [.40, .80], [.60, 1.22]], hit(.19, .1), { out: .24, full: true, keep: ['aL', 'fL'], aim: [[.12, { hR: [.06, .0, 1] }], [.19, { aR: [.18, .06, .98], fR: [-.02, .06, 1], hR: [-.03, .03, 1] }], [.30, { aR: [.18, .04, .98], fR: [-.02, .06, 1], hR: [-.03, .06, 1] }], [.44, { aR: null, fR: null, hR: [.10, .10, .99] }], [.60, { hR: null }]] }),
+    // the back of the hand across a throat: wound up over the left shoulder, undone from the hips, and flicked clean
+    swing2: act('strike/attack-one-hand-slash-combo', [[0, .12], [.09, .26], [.18, .40], [.28, .52], [.54, .70]], hit(.17, .1), { out: .26, full: true, keep: ['aL', 'fL'], steps: [[.02, .16, 'R', .08], [.32, .48, 'R', .05, 0, 'home']], keys: [[.09, { chest: [-4, 10, 0] }], [.18, { chest: [-6, -8, 0], root: [0, -.02, .12] }], [.28, { chest: [-6, -12, 0], root: [0, -.02, .10] }], [.50, { chest: [0, 0, 0], root: [0, 0, 0] }]], aim: [[.08, { hR: [.20, .80, .10] }], [.18, { hR: [-.10, .06, .99] }], [.28, { hR: [-.58, -.16, .80] }], [.44, { hR: null }]] }),
     swing3: act('axe/360-high', [[0, .54], [.10, .74], [.27, 1.05], [.36, 1.36], [.46, 1.64], [.60, 1.80], [.84, 1.95]], [[.15, 'whoosh'], [.27, 'hit']], { fade: .08, out: .16, late: WAY, steps: [[.0, .16, 'R', .14], [.0, .26, 'L', .14], [.34, .47, 'L', .06], [.45, .62, 'R', .10, 0, 'home'], [.61, .78, 'L', .06, 0, 'home']], keys: [[.05, { aR: [.20, -.60, .76], fR: [-.60, .20, .76], hR: [-.70, .40, .50], aL: [.70, -.60, .30], fL: [.40, .60, .69] }], [.16, { aR: [.50, -.20, .84], fR: [.20, 0, .98], hR: [.40, .02, .92], aL: [.86, -.10, .40], fL: [.60, .70, .30] }], [.27, { aR: [.60, .02, .80], fR: [.50, .04, .86], hR: [.50, .02, .86], aL: [.90, .10, -.30], fL: [.60, .80, 0] }, 'l'], [.44, { aR: [.36, -.14, .92], fR: [-.10, .0, .99], hR: [-.36, .02, .93], aL: [.76, -.56, .10], fL: [.40, .50, .77], chest: [-4, 0, 0], head: [-2, 0, 0] }], [.62, { ...VA }], [.84, home(ST)]] }),
     // he signs it: one line down through them and the other back, with a turn of the wrist between, small and quick and quite straight in the back; the cup is held out to the side the whole time and does not take part
     swing4: act('vampire/attack-two-cuts', [[0, .13], [.09, .29], [.17, .40], [.23, .54], [.29, .88], [.38, 1.07], [.46, 1.20], [.76, 1.40]], [[.08, 'whoosh'], [.17, 'hit'], [.30, 'whoosh']], { fade: .07, out: .24, steps: [[.05, .16, 'R', .08], [.27, .38, 'L', .06], [.52, .66, 'R', .06, 0, 'home'], [.60, .74, 'L', .05, 0, 'home']], keys: [
@@ -65,47 +54,12 @@ export default {
       [.22, { hips: [0, 12, 0], spine: [0, 6, 0], chest: [0, 14, 0], root: [.02, -.08, .14], kL: [.03, 0, .27], kR: [0, .03, -.05], aL: [.46, -.08, .88], fL: [.36, .08, .93], hL: [.30, .50, .81], aR: [.66, -.64, -.40], fR: [.60, -.70, -.10] }, 'l'],
       [.31, { hips: [0, 18, 0], spine: [0, 8, 0], chest: [-2, 24, 0], root: [.03, -.06, .15], aL: [.84, .06, .54], fL: [.88, .14, .44], hL: [.80, .40, .40] }, 'o'],
       [.45, { hips: [0, 4, 0], spine: [0, 2, 0], chest: [0, 6, 0], root: [.01, -.03, .05], kL: [.01, .05, .12], kR: O3, aL: [.80, -.58, .10], fL: [.66, .10, .74], hL: CUP, aR: [.50, -.86, -.06], fR: [.40, -.84, .30], hR: [.34, -.58, .74] }]]),
-    // the parry of the schools: back on the left leg and down in both knees, the hand as high as the shoulder and the blade straight across the breast, edge to them, he looks over it; the cup is taken out of danger behind the hip
-    guard: va(.48, [], [
-      [.09, { hips: [-2, 20, 0], spine: [0, 6, 0], chest: [2, 14, 0], eye: [4, 0, 0], root: [.0, -.18, -.16], kL: [.03, 0, -.22], kR: [.02, .04, .06], aR: [.42, -.26, .87], fR: [.04, .50, .86], hR: [-.74, .64, .22], aL: [.44, -.76, -.48], fL: [.50, -.14, .30], hL: CUP }, 'o'],
-      [.20, { hips: [-2, 24, 0], spine: [2, 8, 0], chest: [4, 16, 0], eye: [6, 0, 0], root: [.01, -.30, -.22], kR: [.02, .0, .06], aR: [.46, -.14, .87], fR: [-.10, .46, .88], hR: [-.84, .48, .24], aL: [.36, -.70, -.62], fL: [.50, -.14, .20] }, 'o'],
-      [.33, { hips: [0, 8, 0], spine: [0, 2, 0], chest: [0, 6, 0], eye: [0, 0, 0], root: [.0, -.10, -.08], kL: [.01, .03, -.06], kR: O3, aR: [.40, -.80, .44], fR: [.24, -.20, .95], hR: [.04, .20, .98], aL: [.70, -.70, -.10], fL: [.56, .16, .66] }]]),
     // or he does not trouble to give way: heels together, the foil and the cup crossed before the breast as they lie on a coffin, and it breaks on that. Nothing of him moves but the wine
     guard2: act('vampire/block-crossed', [[0, .10], [.07, .32], [.13, .55], [.36, .70], [.38, 2.30, 'vampire/block-crossed', .71, .14], [.60, 2.62]], [], { fade: .07, out: .22, steps: [[.02, .11, 'L', .05], [.40, .56, 'L', .05, 0, 'home']], keys: [
       [.05, { aR: [.40, -.64, .66], fR: [-.10, .40, .91], hR: [.10, .90, .42], aL: [.50, -.76, .42], fL: [-.10, .30, .95], hL: CUP }],
       [.12, { neck: [-6, -10, 0], head: [-9, -16, 3], root: [.0, -.04, -.05], aR: [.66, -.58, .48], fR: [-.36, .30, .88], hR: [-.78, .56, .28], aL: [.60, -.78, .18], fL: [.14, -.04, .99], hL: CUP }, 'o'],
       [.17, { chest: [-5, -3, 0], root: [0, -.11, -.12], aR: [.63, -.70, .34], fR: [-.44, .36, .82], hR: [-.80, .54, .24], aL: [.62, -.78, .08], fL: [.12, .0, .99] }, 'o'], [.32, { chest: [2, 2, 0], root: [0, -.02, -.03], neck: [-6, -10, 0], head: [-9, -16, 3], aR: [.66, -.56, .50], fR: [-.34, .30, .89], hR: [-.76, .58, .28], aL: [.60, -.77, .20], fL: [.14, -.02, .99], hL: CUP }],
       rec(.40, 'root', 'hips', 'spine', 'kL', 'kR'), [.60, home(ST)]] }),
-    // run through below the ribs: the knees give, he folds over it by a hand's breadth and no more, the sword hand to the place and the face still on them; and then a look at what it brings away
-    hurt: va(.64, [], [
-      [.06, { hips: [4, -10, 0], spine: [6, -6, -4], chest: [8, -14, -4], neck: [-6, 6, 0], head: [-6, 8, 0], root: [-.02, -.12, -.15], kL: O3, kR: [0, .05, -.10], aR: [.62, -.74, .26], fR: [-.30, -.24, .92], hR: [.34, -.80, .50], aL: [.92, .10, .38], fL: [.80, .44, .40], hL: CUP }, 'o'],
-      [.15, { hips: [6, -12, 0], spine: [8, -8, -4], chest: [14, -20, -8], neck: [-12, 6, 0], head: [-15, 12, -8], root: [-.04, -.34, -.25], kL: [.01, 0, .04], kR: [.01, 0, -.30], aR: [.66, -.74, .14], fR: [-.36, -.24, .90], hR: [.44, -.74, .50], aL: [.93, .06, .34], fL: [.80, .42, .42] }, 'o'],
-      [.29, { chest: [15, -18, -8], root: [-.04, -.36, -.25] }],
-      [.46, { hips: [0, -2, 0], spine: [2, 0, -2], chest: [2, 0, -2], neck: [2, -4, 0], head: [6, -16, -4], root: [-.02, -.07, -.10], kL: O3, kR: [.01, .05, -.10], aR: [.40, -.80, .44], fR: [-.36, .10, .93], hR: [.40, -.40, .82], aL: [.74, -.66, .12], fL: [.52, .20, .83] }]]),
-    // across the face: it goes round with the blow and the hair after it, the cup is saved at the end of the arm, and the face comes back last
-    hurt2: va(.58, [], [
-      [.06, { hips: [-4, 14, -4], spine: [-6, 10, -4], chest: [-8, 18, -6], neck: [-4, 14, -6], head: [-8, 34, -10], root: [.05, -.05, -.15], kL: [.04, .04, -.06], kR: [.02, .04, -.12], aL: [.90, -.10, .40], fL: [.80, .40, .44], hL: CUP, aR: [.44, -.70, .56], fR: [.10, -.60, .79], hR: [.0, -.60, .80] }, 'o'],
-      [.17, { hips: [0, 16, -4], spine: [0, 10, -2], chest: [2, 16, -4], neck: [-5, 14, -2], head: [-8, 30, -6], root: [.06, -.22, -.22], kL: [.05, 0, -.08], kR: [.03, 0, -.20], aL: [.86, -.26, .44], fL: [.70, .30, .65], aR: [.46, -.82, .34], fR: [.20, -.76, .62] }],
-      [.27, { chest: [3, 14, -4], root: [.06, -.23, -.22] }],
-      [.40, { hips: [0, 4, 0], spine: [-2, 2, 0], chest: [-4, 2, 0], neck: [0, 2, 2], head: [-6, 0, 4], root: [.02, -.03, -.09], kL: [.02, .04, -.02], kR: [.01, .04, -.08], aL: [.74, -.62, .24], fL: [.56, .24, .79], aR: [.42, -.88, .16], fR: [.32, -.84, .44], hR: [.30, -.56, .77] }]]),
-    // in the back, which is not done: the breast is thrown out, one quick step on to a deep knee, the cup held far before him; and the eyes go over the shoulder to see who it was
-    hurtB: va(.58, [], [
-      [.06, { hips: [-8, 0, 0], spine: [-12, 0, 0], chest: [-18, 0, 0], neck: [-6, 0, 0], head: [-6, 0, 4], root: [0, -.01, .13], kL: [0, .06, .16], kR: O3, aL: [.64, -.20, .74], fL: [.40, .40, .82], hL: CUP, aR: [.80, -.50, -.33], fR: [.76, -.40, -.50], hR: [.60, -.40, -.70] }, 'o'],
-      [.17, { hips: [4, 6, 0], spine: [4, 4, 0], chest: [4, 8, 0], neck: [-7, 0, 0], head: [-10, 0, 0], root: [.01, -.25, .21], kL: [.01, 0, .34], kR: [0, .06, .0], aL: [.54, -.36, .76], fL: [.30, .14, .94], aR: [.74, -.64, -.20], fR: [.70, -.66, -.20], hR: [.60, -.60, -.50] }],
-      [.24, { chest: [5, 6, 0], root: [.01, -.26, .21] }],
-      [.39, { hips: [0, -8, 0], spine: [0, -6, 0], chest: [0, -8, 0], neck: [0, 18, 0], head: [2, 22, -4], root: [0, -.06, .10], kL: [.01, .05, .18], kR: O3, aL: [.64, -.62, .46], fL: [.44, .20, .87], aR: [.50, -.86, .0], fR: [.40, -.86, .30], hR: [.34, -.58, .74] }]]),
-    // from the left, against the arm with the cup: it is saved outwards, well away from his face, and he takes two crossed steps to get back under it
-    hurtL: va(.58, [], [
-      [.06, { hips: [0, -10, 8], spine: [0, -6, 8], chest: [0, -14, 12], neck: [0, 4, -10], head: [-4, 12, -14], root: [-.12, -.05, -.03], kL: [-.02, .05, .0], kR: [.10, .04, -.02], aL: [.92, -.10, .36], fL: [.80, .40, .44], hL: CUP, aR: [.66, -.70, .26], fR: [.60, -.70, .40], hR: [.60, -.60, .52] }, 'o'],
-      [.17, { hips: [2, -10, 6], spine: [2, -6, 6], chest: [4, -14, 10], neck: [-7, 0, 4], head: [-9, -4, 12], root: [-.21, -.21, -.02], kL: [-.16, 0, .08], kR: [.18, 0, -.02], aL: [.86, -.34, .38], fL: [.70, .20, .68], aR: [.76, -.60, .24], fR: [.74, -.56, .38], hR: [.70, -.50, .50] }],
-      [.27, { chest: [5, -12, 9], root: [-.21, -.22, -.02] }],
-      [.39, { hips: [0, -2, 2], spine: [0, 0, 2], chest: [0, -2, 2], neck: [0, 4, 0], head: [0, 12, 0], root: [-.08, -.03, .0], kL: [-.06, .05, .04], kR: [.08, .04, 0], aL: [.70, -.64, .30], fL: [.52, .22, .82], aR: [.50, -.84, .18], fR: [.40, -.80, .44], hR: [.40, -.56, .73] }]]),
-    // from the right, into the sword arm: the elbow is beaten into his ribs, the point stays outside his own foot; he gives a pace to the left on a bent knee, the cup the furthest thing from it
-    hurtR: va(.58, [], [
-      [.06, { hips: [2, 14, -8], spine: [2, 8, -8], chest: [2, 16, -10], neck: [0, -6, 10], head: [-4, -14, 12], root: [.12, -.07, -.04], kL: [.10, .05, .0], kR: [0, .04, 0], aR: [.16, -.90, .40], fR: [.06, -.50, .86], hR: [.40, -.56, .72], aL: [.90, -.30, .30], fL: [.86, .30, .40], hL: CUP }, 'o'],
-      [.17, { hips: [4, 12, -8], spine: [4, 8, -8], chest: [6, 14, -10], neck: [-9, 0, -4], head: [-11, 2, -12], root: [.21, -.25, -.03], kL: [.20, 0, .02], kR: [.0, 0, 0], aR: [.12, -.94, .30], fR: [.10, -.60, .79], hR: [.50, -.60, .62], aL: [.92, -.14, .36], fL: [.80, .40, .44] }],
-      [.27, { chest: [7, 12, -9], root: [.21, -.26, -.03] }],
-      [.39, { hips: [0, 2, -2], spine: [0, 2, -2], chest: [0, 4, -2], neck: [0, -4, 0], head: [0, -10, 0], root: [.08, -.05, -.01], kL: [.09, .05, .01], aR: [.34, -.90, .24], fR: [.24, -.76, .60], hR: [.36, -.58, .73], aL: [.78, -.60, .16], fL: [.60, .26, .76] }]]),
     // the cup to the lips, two fingers' breadth, no more, the elbow high as he was taught; the foil waits behind his back, and the colour comes back into his face
     drink: va(1.0, [[.36, 'cast']], [
       [.17, { hips: [0, 6, 0], spine: [2, 2, 0], chest: [4, 6, 0], eye: [18, 14, 0], root: [0, -.03, -.02], aL: [.80, -.40, .44], fL: [-.30, .50, .81], hL: CUP, aR: [.60, -.70, -.40], fR: [.10, -.80, -.60], hR: [.40, -.80, -.44] }],

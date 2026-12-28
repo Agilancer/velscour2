@@ -5,10 +5,6 @@ import { plain } from './line.js'; import { made, line, ramp } from './made.js';
 const S = { hips: [5, -46, 4], spine: [36, 8, -10], chest: [5, 6, -4], look: [-2, -3, 6], root: [.01, -.40, 0], kL: [.17, 0, .52], kR: [.06, .05, 0], aL: [.75, -.61, .25], fL: [.26, -.69, .68], aR: [.74, -.52, -.42], fR: [.60, -.78, -.16], hR: [.90, -.34, -.27], sh: [36, -4, 15] },
   L = plain(S, { hips: [0, -14, 0], spine: [4, 0, 0], chest: [6, -10, 0], neck: [-8, -4, 0], head: [-9, -5, 0] });          // what the body lays on top of every deed, measured: without it all that is told by the floor came out turned to her right
 /* end of that */
-// How low and how wide. Whoever wrote these deeds folded her up in every one of them until she sat between her boots, a metre apart on legs of three quarters of a metre: a crouch says something only if she does not live in it.
-// So all of them come up by a quarter and stand on two boots under her hips; the fall, the prayer and the waking lie on the floor and keep their numbers, and what is meant to be deep says `deep: true`
-const tall = (H) => { const foot = (v) => v && [v[0] * .45, v[1], v[2] * .80], up = (K) => K.map(([t, p, ...e]) => { const o = { ...p }; if (o.root) o.root = [o.root[0], o.root[1] < 0 ? o.root[1] * .72 : o.root[1], o.root[2] * .85]; for (const c of ['kL', 'kR']) if (o[c]) o[c] = foot(o[c]); for (const c of ['hips', 'spine', 'chest', 'neck', 'head']) if (o[c]) o[c] = [o[c][0] * (c === 'chest' ? .8 : .42), ...o[c].slice(1)];          /* and she stands up straight: of what they bowed her not half is left, and the head need not be thrown back to see */ return [t, o, ...e]; }), one = (c) => { const d = c && !c.deep && Object.getOwnPropertyDescriptor(c, 'keys'); if (!d) return; let K; Object.defineProperty(c, 'keys', { enumerable: true, configurable: true, get: () => (K ||= up((d.get ? d.get() : d.value) || [])) }); };
-  for (const k in H.clips) if (!/^(die|pray|wake)/.test(k)) one(H.clips[k]); for (const k in H.skills) [H.skills[k]].flat().forEach(one); for (const k in H.signs) one(H.signs[k]); return H; };
 // the pounce as it was recorded for her, but half as high (she is heavy, and it is a blow, not a leap over somebody) and from boots that stand where hers do: [seconds of the clip, how much deeper, how much further on]
 const DEEP = line([[0, 0], [.11, -.12], [.22, 0], [.49, .10], [.57, .12], [.72, .08], [1.02, 0]]), ON = line([[0, .08], [.20, .12], [.35, .22], [.49, .28], [.72, .26], [1.02, .08]]);
 const POUNCE = made('dragonknight/attack-pounce', 1.02, line([[0, .24], [.11, .44], [.20, .58], [.34, .86], [.49, 1.28], [.57, 1.40], [.72, 1.74], [1.02, 2.10]]), (o, t) => {
@@ -23,7 +19,7 @@ const said = (wind, blow, at, o) => ({ ...splice(wind, blow.replace('~', ''), { 
 const leapt = (wind, blow, air, o) => ({ ...splice(wind, blow, { at: air + .1, flat: true, full: true, mir: false, mir1: false }), ev: [[.1, 'jump'], [Math.round((air - .1) * 1000) / 1000, 'whoosh']], home: air + .28, ...o });
 
 // low and fierce: she goes bent forward behind the horned rim, the sword trails behind her like a tail: a rake up from under, a hook of the shield, then a full turn close to the ground that whips the tail across
-export default tall(warded({
+export default warded({
   // a beast before the leap: over the front foot, the horns first
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(7, { kL: [0, 0, -.25], kR: [-.02, 0, .19], root: [.20, .03, .10], hips: [0, -4, 4], spine: [0, 0, -2], chest: [-3, 4, -2], neck: [-5, 0, 0], head: [-6, -3, 8] }, { root: [.13, .05, .04], hips: [0, -1, 2], chest: [-1, 2, 0], head: [-9, 8, 3] }),
@@ -377,4 +373,4 @@ export default tall(warded({
       [1.60, { root: [.0, -.42, .08], hips: [10, -42, 8], spine: [34, 10, -10], chest: [0, -2, 0], look: [-14, -4, 0], aL: [.76, -.62, .20], fL: [.34, -.50, .80], sh: [42, -8, 12], aR: [.78, -.52, -.20], fR: [.62, -.70, -.10], hR: [.86, -.34, -.20], kL: [.19, .05, .76], kR: [.10, .05, -.06] }]]),
   },
   /* end of signs */
-}, WARD));
+}, WARD);

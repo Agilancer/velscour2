@@ -2181,6 +2181,15 @@ What a recorded moment is in the words of a hero's own file (src/anim/own/<class
   node tools/motion/say.mjs <class> <set/name@second> ...        node tools/motion/say.mjs paladin paladin/idle4@0 paladin/slash@.67
 ```
 
+### `tools/motion/strikes.mjs`
+
+```text
+When does a recording strike, with which hand and which way, and how deep does he go for it? Reads assets/motion/*.bin; no picture, no browser, a second for all of them.
+  node tools/motion/strikes.mjs [set or set/name ...] [hand=R|L|both] [most=5]
+One line a strike: second, m/s of the point he would hold (three quarters of a leg from the fist), where it goes (down, up, across to his left or right, ahead), where it is (height in legs over the floor),
+the elbow's room, how low the hips are (1 = as he stands), how far the back is bent (degrees), how far the boots are apart. `begin`: when that hand set out; `rest`: when it has come to rest.
+```
+
 ### `tools/motion/ward.mjs`
 
 ```text

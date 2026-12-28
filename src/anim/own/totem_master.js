@@ -55,36 +55,19 @@ export default {
   runPose: { aR: [.62, -.70, .34], fR: [.10, .30, .95], hR: [.12, .90, .42], aL: [.60, -.72, .24], fL: [-.18, .10, .98], hL: [0, .9, .44] },
   gait: { step: 1.02, leap: 1.06, carry: { L: [8, 12], R: [-17, 9], turn: [4.5, 7], late: .4, hand: 0, nod: [2, 2] }, armSwing: .10, twist: .8, sway: 1.6, lean: 2, runLean: 4 }, moves: { track: { run: .10 }, idle: ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], walk: { f: 'axe/unarmed-walk-forward', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { hips: [.88, 0, 0], spine: [.8, .4, .5], chest: [.8, .3, .5], neck: [.8, .5, .4], head: [.6, .5, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: [1, .57, 1], left: 1 }, rest: .8 },
   clips: {
+    // the stamp: the tree goes up in both hands and comes down before their feet; the stones answer
+    swing1: act('great/slash', [[0, .12], [.20, .46], [.32, .67], [.41, .79], [.58, .95], [.84, 1.22]], hit(.32, .12), { out: .30, full: true }),
+    // the scythe: from over the right shoulder it mows down across them to his left hip, and he walks out of the turn behind it
+    swing2: act('strike/attack-two-handed-horizontal-swing', [[0, .22], [.21, .40], [.35, .60], [.46, .75], [.66, 1.06], [.94, 1.56]], hit(.35, .13), { out: .30, full: true, keys: [[.18, { chest: [0, -12, 0] }], [.46, { chest: [4, 14, 0] }], [.66, { chest: [4, 12, 0] }], [.92, { chest: [0, 0, 0] }]] }),
+    // the felling: it goes up over the shoulder, stands there for a breath, and falls
+    swing3: act('axe/downward', [[0, .30], [.28, .66], [.44, .87], [.55, 1.02], [.74, 1.34], [1.04, 1.90]], hit(.44, .15), { out: .30, full: true }),
     // the pole goes ahead like a ram, the god is held tight to the belt
     dash: L(.38, [[.02, 'whoosh']], [
       [.04, { aR: [.72, -.50, .48], fR: [.40, .20, .89], hR: [.24, .86, .44] }],
       [.10, { root: [0, -.30, .18], hips: [18, -14, 0], spine: [26, 6, 0], chest: [10, 6, 0], look: [-2, 2, 0], ...BELT, aR: [.66, -.70, .28], fR: [.34, -.06, .94], hR: [.14, .34, .93], kL: [.05, .10, .52], kR: [.08, .06, -.50] }],
       [.27, { still: 1, root: [0, -.32, .22], hips: [22, -10, 0], hR: [.12, .28, .95] }]], { fade: .05 }),
-    // the stamp: knee and pole go up together and come down together; the stones answer
-    swing1: L(.82, hit(.31, .12), [
-      [.17, { root: [-.05, .0, -.06], kL: [.08, .44, .26], hips: [-4, -26, -4], spine: [4, 4, 0], chest: [-6, 0, 0], look: [8, 2, 0], aR: [.50, .10, .86], fR: [.06, .84, .54], hR: [.04, .99, .10], aL: [.60, -.74, -.30], fL: [.10, -.10, .99], hL: [0, .9, .4] }],
-      [.31, { root: [0, -.52, .16], kL: [.10, 0, .44], kR: [.10, 0, -.20], hips: [14, -4, 0], spine: [26, 10, 0], chest: [16, 12, 0], look: [6, 0, 0], aR: [.34, -.44, .84], fR: [.04, -.24, .97], hR: [.02, .74, .67], aL: [.66, -.70, -.20], fL: [-.50, .0, .86], hL: [0, .9, .4] }, 'i'],
-      [.43, { root: [0, -.48, .15], kL: [.10, 0, .44], look: [-8, 0, 0], chest: [14, 14, 0], fR: [.04, -.20, .99], hR: [.02, .70, .71] }],
-      [.56, { root: [0, -.28, .10], kL: [.10, 0, .44], hips: [8, -10, 0] }]], { full: true }),
-    // the scythe: the right foot comes through, the tree mows from hip to hip, and he walks out of the turn behind it
-    swing2: L(.92, hit(.35, .13), [
-      [.17, { root: [-.05, -.20, -.10], hips: [8, -54, -4], spine: [16, -10, 0], chest: [8, -22, 0], look: [4, 6, 0], aR: [.86, -.30, -.42], fR: [.70, .04, -.70], hR: [.56, .10, -.82], aL: [.50, -.86, .10], fL: [-.76, -.10, .64], hL: [0, .8, .6] }],
-      [.27, { root: [0, -.16, .10], kR: [.14, .12, .10], hips: [8, -20, 0], aR: [.96, -.24, .10], fR: [.92, -.08, .38], hR: [.98, -.04, .20] }],
-      [.35, { root: [.02, -.26, .22], kR: [.12, 0, .42], hips: [12, 22, 4], spine: [20, 14, 0], chest: [10, 28, 0], look: [-4, -6, 0], aR: [.40, -.62, .68], fR: [.14, -.20, .97], hR: [.44, -.02, .90], aL: [.88, -.26, -.40], fL: [.86, .10, -.20], hL: [.3, .94, 0] }],
-      [.45, { root: [.05, -.28, .24], kR: [.12, 0, .42], hips: [12, 46, 6], chest: [6, 42, 0], look: [-14, -12, 0], aR: [-.10, -.62, .78], fR: [-.70, -.14, .70], hR: [-.92, .02, .40], aL: [.90, -.16, -.40], fL: [.90, .24, -.10] }],
-      [.58, { root: [.03, -.18, .16], kR: [.12, 0, .42], hips: [8, 30, 2], chest: [8, 22, 0], look: [2, -4, 0], aR: [.14, -.60, .78], fR: [-.36, -.04, .93], hR: [-.86, .36, .36], aL: [.80, -.46, .10], fL: [.60, .10, .60] }],
-      [.72, { root: [0, -.10, .06], kR: [.13, .10, .08], hips: [6, 0, 0], aR: [.54, -.56, .62], fR: [.16, .0, .98], hR: [-.24, .96, .16], aL: [.46, -.80, .36], fL: [-.30, .30, .90] }]]),
-    // the felling: the tree goes up over the shoulder, stands there for a breath, and falls
-    swing3: L(1.04, hit(.44, .16), [
-      [.16, { root: [0, -.18, -.08], hips: [2, -30, -4], spine: [10, 0, 0], chest: [0, -8, 0], look: [-4, 4, 0], aR: [.70, .10, .70], fR: [.30, .90, .30], hR: [.26, .94, -.20], aL: [.60, -.70, .40], fL: [-.40, .10, .91] }],
-      [.31, { root: [-.03, -.02, -.12], kL: [.08, .16, .34], hips: [-8, -36, -4], spine: [-6, 0, 0], chest: [-14, -10, 0], look: [6, 4, 0], aR: [.62, .76, -.12], fR: [.30, .78, -.55], hR: [.20, .50, -.84], aL: [.56, -.10, .82], fL: [-.10, .50, .86], hL: [0, .9, -.2] }],
-      [.385, { root: [0, -.20, .16], kL: [.09, .10, .56], hips: [6, -18, 0], aR: [.40, .62, .60], fR: [.08, .62, .50], hR: [.10, .66, .30] }],
-      [.44, { root: [.0, -.50, .34], kL: [.10, 0, .66], kR: [.12, .02, -.34], hips: [22, 2, 0], spine: [30, 10, 0], chest: [16, 12, 0], look: [-4, 0, 0], aR: [.26, -.36, .90], fR: [.02, -.56, .83], hR: [.02, -.42, .91], aL: [.86, -.30, -.40], fL: [.80, .0, -.40], hL: [.3, .94, 0] }],
-      [.56, { root: [.0, -.47, .32], kL: [.10, 0, .66], hips: [18, 4, 0], chest: [10, 12, 0], look: [-20, 0, 0], hR: [.06, -.34, .94], aL: [.88, -.20, -.40] }],
-      [.74, { root: [.0, -.30, .16], kL: [.08, .05, .44], hips: [12, -10, 0], spine: [24, 6, 0], chest: [10, 6, 0], look: [4, 2, 0], aR: [.60, -.66, .44], fR: [.36, -.20, .91], hR: [.34, .60, .72], aL: [.50, -.80, .20], fL: [-.30, .20, .93] }],
-      [.90, { root: [-.01, -.14, .04], kL: [.06, 0, .22], hR: [.16, .97, .16] }]], { full: true }),
     // (recorded) he grubs out a root: the tree goes down behind his right boot, its foot under the thing, and comes up past his knee and over the shoulder with all of his back
-    swing4: grub(.96, hit(.36, .14)),
+    swing4: act('strike/attack-chop-wood', [[0, .02], [.20, .09], [.32, .20], [.41, .31], [.54, .42], [.70, .52], [.96, .60]], hit(.40, .15), { out: .32, full: true, fade: .15, steps: [[.18, .36, 'L', .08], [.66, .86, 'L', .05, 0, 'home']], keys: [[.20, { root: [0, .01, -.08], chest: [-10, 0, 0] }], [.40, { root: [0, -.03, .16], chest: [8, 0, 0] }], [.56, { root: [0, -.03, .14], chest: [8, 0, 0] }], [.90, { root: [0, 0, 0], chest: [0, 0, 0] }]] }),
     // (recorded) the ram: the tree lies level under his arm, a run-up of one step, and all of him behind it
     swing5: ram(.78, hit(.30, .14)),
     // he shows the little god round: out of his belt, at arm’s length past all of them, and his eyes go after it
@@ -99,47 +82,8 @@ export default {
       [.26, { root: [-.02, -.10, .22], kL: [.08, 0, .46], hips: [2, -24, 0], spine: [8, -4, 0], chest: [-4, -20, 0], look: [-8, 0, 0], aL: [.24, .06, .97], fL: [.04, .44, .90], hL: [0, .7, .7] }],
       [.38, { root: [-.02, -.02, .20], kL: [.08, 0, .46], hips: [-6, -36, 0], spine: [0, -4, 0], chest: [-14, -28, 0], look: [-20, 0, 0], aL: [.30, .88, .36], fL: [-.30, .94, .10], hL: [-.4, .9, -.1] }],
       [.56, { root: [-.02, -.14, .10], kL: [.07, .06, .30], hips: [2, -22, 0], spine: [8, 4, 0], chest: [0, 4, 0], look: [-12, 2, 0], aL: [.56, -.20, .80], fL: [.0, .60, .80], hL: [0, .98, .1] }], [.68, { kL: [.06, 0, .20] }]], { gone: { L: [.26, .52] }, foot: true }),
-    // the tree across his breast, under the chin, the other forearm behind it; he sinks and is shoved back a hand
-    guard: L(.50, [], [
-      [.08, { root: [0, -.26, .02], hips: [10, -8, 0], spine: [24, 4, 0], chest: [12, 4, 0], look: [6, 0, 0], aR: [.70, -.70, .20], fR: [.16, -.10, .98], hR: [-.80, .50, .34], aL: [.52, -.74, .40], fL: [-.20, -.06, .98], hL: [-.3, .9, .2] }],
-      [.17, { root: [0, -.32, -.14], hips: [4, -10, 0], spine: [26, 4, 0], chest: [16, 4, 0], look: [-4, 2, 0], hR: [-.88, .32, .34], fR: [.10, -.04, .99], fL: [-.24, .06, .97] }],
-      [.31, { root: [0, -.24, -.06], look: [2, 2, 0], aR: [.72, -.60, .36], fR: [.24, .0, .97], hR: [-.56, .80, .22] }], [.40, { aR: [.74, -.46, .50], fR: [.36, .06, .93], hR: [-.16, .97, .16] }]], { out: .18 }),
     // (recorded) the lintel: up over his head goes the tree, level, the little god under the other end of it, and his knees take what comes down
     guard2: lintel(.62),
-    // it lands on his breast: the tree stays where it stands and he swings back round it like a gate; the left boot has to go behind him and hold, and he pulls himself up to the tree again
-    hurt: L(.64, [], [
-      [.07, { root: [0, -.08, -.12], kL: [.08, .08, .02], hips: [-6, -8, 0], spine: [12, 6, 0], chest: [16, 6, 0], look: [30, 6, 0], aL: [.70, .10, .70], fL: [.50, .60, .62], hL: [.4, .9, .1] }],
-      [.15, { root: [-.02, -.16, -.22], kL: [.08, 0, -.22], hips: [-6, -14, 0], spine: [2, 6, 0], chest: [-4, 8, 0], look: [-4, 8, 4], aL: [.86, .0, .50], fL: [.70, .40, .60] }],
-      [.27, { still: 1, root: [-.03, -.30, -.18], hips: [0, -16, -2], look: [-6, 0, 0], aL: [.70, -.50, .50], fL: [.20, .20, .96], hL: [.1, .98, .1] }],
-      [.41, { root: [-.02, -.20, -.08], kL: [.07, .08, .02], hips: [4, -18, -2], spine: [12, 6, 3], chest: [6, 8, 2], look: [-8, 2, 0] }],
-      [.52, { root: [-.02, -.20, .02], kL: [.06, 0, .20], aL: S.aL, fL: S.fL, hL: S.hL }]], { foot: true }),
-    // the wind goes out of him: he folds over his own fist on the pole, the right boot goes back to hold what is left
-    hurt2: L(.62, [], [
-      [.08, { root: [-.10, -.22, -.10], kR: [.12, .08, -.28], hips: [26, -26, -8], spine: [36, 8, -6], chest: [22, 10, -6], look: [40, 12, -14], aL: [.30, -.94, .10], fL: [-.90, .0, .44], hL: [-.4, .8, .4] }],
-      [.16, { still: 1, root: [-.14, -.36, -.18], kR: [.14, 0, -.44] }],
-      [.28, { still: 1, root: [-.10, -.40, -.12], hips: [18, -20, -4], look: [-4, -6, 8], aL: [.60, -.80, .06], fL: [-.40, -.30, .86] }],
-      [.42, { root: [-.04, -.22, .0], kR: [.12, .07, -.28], hips: [8, -18, -3], spine: [14, 6, 3], chest: [4, 8, 2], look: [-8, 6, 0], aL: [.70, -.68, .20], fL: [.16, .06, .98], hL: [0, .98, .2] }], [.52, { kR: [.10, 0, -.14], aL: S.aL, fL: S.fL, hL: S.hL }]], { foot: true }),
-    // on the jaw: his head goes first, the shoulders after it, and the left boot is dragged round behind them; the tree is the post the whole gate hangs on. Then the head comes back, slowly, to see who that was
-    hurt3: L(.68, [], [
-      [.07, { root: [.04, -.10, -.06], kL: [.16, .08, .02], hips: [-2, 22, 4], spine: [4, 14, 6], chest: [-6, 18, 8], look: [0, 60, 14], aL: [.92, .10, -.10], fL: [.80, .50, -.20], hL: [.5, .85, 0] }],
-      [.15, { still: 1, root: [.10, -.26, -.12], kL: [.24, 0, -.20], hips: [6, 30, 6], look: [8, 56, 18], aL: [.90, -.30, -.26], fL: [.74, .10, -.50] }],
-      [.29, { still: 1, root: [.06, -.32, -.05], hips: [10, 8, 2], spine: [16, 8, 2], chest: [4, 8, 2], look: [0, 22, -8], aL: [.78, -.60, .12], fL: [.40, .06, .90], hL: [.1, .98, .1] }],
-      [.44, { root: [-.01, -.20, .0], kL: [.12, .08, .04], hips: [4, -14, -2], spine: [12, 6, 3], chest: [4, 8, 2], look: [-4, 0, 0] }], [.56, { kL: [.06, 0, .20], aL: S.aL, fL: S.fL, hL: S.hL }]], { foot: true }),
-    // from behind: he runs up against his own pole, the left boot catches him, and he hangs over it for a breath
-    hurtB: L(.62, [], [
-      [.07, { root: [0, -.10, .16], kL: [.07, .09, .40], hips: [14, -14, 0], spine: [6, 6, 0], chest: [-16, 6, 0], look: [-26, 4, 0], aL: [.80, -.20, .30], fL: [.60, .40, .60], hL: [.4, .9, -.1] }],
-      [.15, { still: 1, root: [0, -.18, .30], kL: [.08, 0, .62], chest: [-14, 6, 0] }], [.26, { root: [0, -.34, .30], hips: [22, -16, 0], spine: [32, 6, 0], chest: [18, 8, 0], look: [16, 4, 0], aL: [.50, -.60, .60], fL: [-.20, .20, .96] }],
-      [.42, { root: [-.01, -.18, .10], kL: [.07, .08, .38], hips: [8, -18, -2], spine: [14, 6, 3], look: [-8, 6, 0] }], [.52, { kL: [.06, 0, .20] }]], { foot: true }),
-    // from the left: he is thrown on to his third leg and it holds; the right boot goes out after it
-    hurtL: L(.62, [], [
-      [.07, { root: [-.18, -.12, .0], kR: [.26, .08, -.12], hips: [6, -22, 14], spine: [16, 0, 18], chest: [8, -14, 18], look: [6, -20, 26], aL: [.50, -.86, .10], fL: [.30, -.30, .90], hL: [.2, .95, .2] }],
-      [.15, { still: 1, root: [-.30, -.20, .0], kR: [.40, 0, -.10], look: [8, -16, 28] }], [.26, { root: [-.24, -.30, .0], hips: [8, -14, 4], spine: [22, 8, 0], chest: [6, 8, 4], look: [-4, 20, 0] }],
-      [.41, { root: [-.08, -.20, .02], kR: [.24, .08, -.13], hips: [4, -18, -2], spine: [12, 6, 3], look: [-6, 10, 0], aL: S.aL, fL: S.fL, hL: S.hL }], [.52, { kR: [.10, 0, -.14] }]], { foot: true }),
-    // from the right: the pole is knocked out from under him; the left boot has to do its work, far out, then he sets the tree down again
-    hurtR: L(.64, [], [
-      [.07, { root: [.14, -.12, .0], kL: [.20, .09, .18], hips: [4, -10, -16], spine: [18, 14, -16], chest: [8, 30, -14], look: [6, 24, -26], aR: [.34, -.44, .83], fR: [-.36, .24, .90], hR: [.50, .86, .10], aL: [.86, -.30, .40], fL: [.60, .50, .60], hL: [.5, .8, .2] }],
-      [.15, { still: 1, root: [.26, -.22, .0], kL: [.38, 0, .16], look: [8, 20, -28] }], [.27, { root: [.22, -.32, .0], hips: [10, -24, 2], spine: [22, 2, 4], chest: [6, 10, 2], look: [-4, -12, 4], aR: [.60, -.50, .62], fR: [.20, .10, .97], hR: [.40, .90, -.20], aL: [.56, -.66, .50], fL: [-.10, .30, .95] }],
-      [.42, { ...PLANT, root: [.04, -.24, .02], kL: [.20, .08, .19], hips: [4, -18, -2], look: [-6, 0, 0] }], [.53, { kL: [.06, 0, .20] }]], { foot: [[.42, 9]] }),
     // he does not let go of either: the pole holds him till the knees are down, the idol goes to the floor before his face and he reaches for it
     die: late(act('~bow/death-forward1', [[0, .20], [.45, .95], [1.0, 1.60], [1.30, 1.98], [1.55, 2.25], [2.1, 3.0]], [[1.45, 'fall']], { hold: true, full: true, fade: .12, soon: { spine: .36, chest: .36 } }), () => [
       [.06, { spine: [12, 6, 0], chest: [6, 4, 0], neck: [4, 0, 0], head: [2, 0, 0] }], [.20, { spine: [14, 6, 0], chest: [6, 4, 0], neck: [12, 0, 0], head: [8, 0, 0] }], [.36, { spine: [14, 4, 0], chest: [6, 2, 0], neck: [0, 0, 4], head: [-10, 0, 4] }],

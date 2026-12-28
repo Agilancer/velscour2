@@ -1,4 +1,4 @@
-import { fall, O3, act, deed, late, poise, rec } from './kit.js';
+import { fall, O3, act, deed, late, poise, rec , cast } from './kit.js';
 import { aloft } from './line.js';
 
 // arcane_sorcerer: he conducts: chin up, chest out, feet like a dancer's; one long line from the orb held high on the left to the wand held low on the right, and every spell turns that line over
@@ -19,32 +19,12 @@ export default {
   gait: { step: 1.0, carry: { L: [5, 8], R: [13, 24], turn: [22, 7], late: .09 }, walk: 2.2, lean: -2, runLean: 10, bob: 1.1, twist: .6, weave: .02, armSwing: .08 },
   moves: { gaze: { by: .7, most: 40, up: 30, low: 18, nape: 26, flinch: 6 }, idle: ['magic/idle2'], walk: { f: 'plain/walkingb', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.8, 0, 0], spine: [.8, .4, 0], chest: [.8, .5, .2], neck: [.8, .5, .2], head: [.6, .5, .2], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.9, .9, .9], right: [.9, .9, .9] }, add: { chest: [-3, 0, 0], head: [-10, 0, 0] }, rest: .9 },
   clips: {
-    // the upbeat: he winds himself up round the left hip, and hip, shoulder and wrist go off one after the other like a whip, out along the line with a step under them; the wand stays on them while the note sounds, and is drawn back past the hip
-    swing1: as(.56, [[.08, 'whoosh'], [.185, 'cast']], () => [
-      [.10, { hips: [0, 28, -4], spine: [2, 10, 0], chest: [6, 22, 6], neck: [0, -8, 0], head: [0, -28, 0], root: [-.06, -.10, -.10], kL: O3, kR: O3, aR: [.50, -.60, .62], fR: [-.06, .30, .95], hR: [.04, .84, .54], aL: [.80, -.50, .20], fL: [.50, .10, .86], hL: [0, .5, .8] }],
-      [.145, { hips: [2, 14, 0], chest: [2, 14, 0], root: [.0, -.10, .08], kL: [0, 0, .36], aR: [.28, -.16, .95], fR: [-.06, .32, .95], hR: [-.06, .60, .80] }, 'l'],
-      [.185, { hips: [4, 0, 2], spine: [2, -2, 0], chest: [4, 2, -4], neck: O3, head: [-8, 2, 0], root: [.04, -.15, .22], kL: [0, 0, .36], kR: O3, aR: [-.10, .04, .99], fR: [-.24, .06, .97], hR: [-.28, .06, .96], aL: [.86, -.10, -.30], fL: [.76, .30, .30] }, 'l'],
-      [.265, { hips: [4, -4, 2], chest: [6, 2, -4], head: [-8, 6, 0], root: [.05, -.17, .24], aR: [-.10, 0, .99], fR: [-.26, .08, .96], hR: [-.30, .12, .95], aL: [.88, 0, -.30], fL: [.80, .40, .20] }],
-      [.36, { hips: [2, -8, 0], spine: [0, -2, 0], chest: [2, -2, -2], head: [-6, 8, 0], root: [0, -.09, .14], kR: O3, aR: [.46, -.54, .70], fR: [.26, .14, .95], hR: [.16, .40, .90] }],
-      [.45, { hips: [0, -2, 0], spine: O3, chest: [0, -4, 0], head: [0, 4, 0], root: [0, -.03, .06], kL: [0, 0, .08], aR: [.62, -.78, -.02], fR: [.54, -.44, .72], hR: [.56, -.20, .80], aL: [.90, -.30, .10], fL: [.80, .26, .54] }]], { steps: [[.05, .175, 'L', .10], [.30, .47, 'L', .07, 0, 'home']], out: .20 }),
-    // the downbeat: a fencer's lunge, as it is in the books: the right foot goes in, all of him turns his narrow side to them, the wand is one line with both shoulders and the orb the other end of it
-    swing2: as(.68, [[.12, 'whoosh'], [.23, 'cast']], () => [
-      [.12, { hips: [0, -10, 0], spine: [-2, -8, 0], chest: [-4, -20, 0], neck: [0, 8, 0], head: [-2, 20, 0], root: [.04, -.06, -.08], kL: O3, kR: O3, aR: [.80, -.10, .40], fR: [-.10, .60, .79], hR: [-.30, .70, .64], aL: [.60, .10, .80], fL: [.40, .30, .86], hL: [0, .5, .8] }],
-      [.17, { hips: [2, 14, 0], chest: [2, 0, 0], head: [-4, -4, 0], root: [.0, -.18, .06], kR: [.02, 0, .56], aR: [.80, .0, .60], fR: [.50, .20, .84], hR: [.40, .30, .86] }, 'l'],
-      [.205, { hips: [4, 28, 0], chest: [4, 10, 0], root: [-.02, -.27, .18], aR: [.80, -.08, .60], fR: [.76, .04, .65], hR: [.72, .10, .68] }, 'l'],
-      [.235, { hips: [4, 34, 0], spine: [2, 8, 0], chest: [4, 14, -4], neck: [-2, -14, 0], head: [-8, -36, 0], root: [-.02, -.33, .26], kL: O3, kR: [.02, 0, .56], aR: [.84, -.14, .53], fR: [.84, -.02, .54], hR: [.82, .06, .57], aL: [.90, .20, -.20], fL: [.90, .42, -.10] }, 'l'],
-      [.37, { hips: [4, 36, 0], chest: [5, 16, -4], root: [-.02, -.36, .29], aR: [.85, -.18, .50], fR: [.84, -.08, .54], hR: [.80, .10, .59], aL: [.88, .32, -.20], fL: [.84, .54, -.06] }, 'o'],
-      [.53, { hips: [2, 12, 0], spine: [2, 2, 0], chest: [2, 6, 0], neck: O3, head: [-4, -10, 0], root: [.0, -.13, .10], kR: [0, 0, .06], aR: [.56, -.56, .60], fR: [.48, -.36, .80], hR: [.50, -.10, .86], aL: [.88, .0, .12], fL: [.72, .46, .50] }]], { steps: [[.08, .215, 'R', .11], [.39, .57, 'R', .08, 0, 'home']], out: .22 }),
-    // the last chord: a dip, both arms round and up over his head, he leaves the floor with them, knees drawn in, and comes down on it with the whole orchestra; and he strikes it out like a wrong note, the wand right across himself to the other side, the orb flung up behind his back
-    swing3: as(.78, [[.14, 'whoosh'], [.305, 'cast']], () => [
-      [.08, { hips: [4, 4, 0], spine: [6, 0, 0], chest: [8, 0, 0], neck: O3, head: [4, 0, 0], root: [0, -.24, -.02], kL: O3, kR: O3, aR: [.66, -.74, -.10], fR: [.60, -.50, .62], hR: [.66, -.30, .69], aL: [.76, -.64, .10], fL: [.66, -.10, .74], hL: [0, .5, .8] }],
-      [.145, { hips: [-2, 4, 0], spine: [-4, 0, 0], chest: [-6, 2, 0], root: [0, .10, .04], kL: [0, .02, -.02], kR: [0, .06, -.04], aR: [.96, .16, .20], fR: [.84, .50, .20], hR: [.70, .70, .10], aL: [.96, .16, .20], fL: [.84, .50, .20] }, 'l'],
-      [.21, { hips: [-6, 6, 0], spine: [-10, 0, 0], chest: [-14, 6, 0], neck: O3, head: [-6, 0, 0], root: [0, .24, .08], kL: [0, .36, -.08], kR: [0, .46, -.16], aR: [.42, .90, .10], fR: [.10, .99, .10], hR: [-.10, .99, .04], aL: [.46, .86, .20], fL: [.16, .97, .16], hL: [0, .5, .8] }, 'l'],
-      [.265, { hips: [2, 8, 0], chest: [0, 8, 0], head: [-10, -8, 0], root: [0, .02, .14], kL: [.03, .14, .20], kR: [.04, .10, -.14], aR: [.48, .50, .72], fR: [.24, .60, .76], hR: [.10, .74, .66], aL: [.84, .54, .04], fL: [.60, .80, .04] }, 'l'],
-      [.31, { hips: [8, 16, 0], spine: [5, 6, 0], chest: [8, 18, 0], neck: O3, head: [-16, -28, 0], root: [.03, -.34, .18], kL: [.05, 0, .30], kR: [.06, .02, -.20], aR: [.10, -.16, .98], fR: [-.20, -.16, .97], hR: [-.36, -.10, .93], aL: [.94, .30, -.16], fL: [.80, .60, 0], hL: [0, .5, .8] }, 'l'],
-      [.37, { hips: [8, 24, 0], spine: [5, 8, 0], chest: [8, 30, -4], head: [-16, -44, 4], root: [.07, -.39, .19], aR: [-.12, -.40, .91], fR: [-.60, -.40, .69], hR: [-.86, -.36, .36], aL: [.88, .46, -.14], fL: [.66, .75, -.04] }, 'l'],
-      [.47, { hips: [8, 27, 0], chest: [9, 35, -6], root: [.09, -.43, .19], fR: [-.66, -.42, .62], hR: [-.90, -.40, .14], aL: [.84, .52, -.16], fL: [.58, .81, -.10] }, 'o'],
-      [.62, { hips: [2, 6, 0], spine: [2, 2, 0], chest: [0, 6, 0], head: [-4, -8, 0], root: [.02, -.14, .10], kL: [0, .02, .14], kR: O3, aR: [.52, -.60, .60], fR: [.36, -.44, .82], hR: [.30, -.24, .92], aL: [.92, .0, .06], fL: [.80, .46, .38] }]]),
+    // the upbeat: he turns his shoulder to them with the orb behind his ear, and hip, shoulder and wrist go off one after the other
+    swing1: act('magic/2h-attack2', [[0, .96], [.08, 1.08], [.19, 1.28], [.32, 1.44], [.60, 2.20]], cast(.19), { out: .26, full: true }),
+    // the downbeat: a fencer's thrust, wand and arm one line, and the orb the other end of it
+    swing2: act('strike/attack-dagger-stab', [[0, .02], [.12, .13], [.23, .29], [.36, .37], [.42, 1.02, 'strike/attack-dagger-stab', .39, .16], [.66, 1.32]], cast(.23), { out: .26, full: true, steps: [[.08, .22, 'L', .12], [.42, .58, 'L', .06, 0, 'home']], keys: [[.10, { root: [0, 0, -.06], chest: [0, -14, 0] }], [.23, { root: [0, -.05, .16], chest: [2, 18, 0] }], [.38, { root: [0, -.04, .14], chest: [2, 16, 0] }], [.52, { root: [0, 0, 0], chest: [0, 0, 0] }]], aim: [[.23, { aR: [.20, .02, .98], fR: [-.05, .06, 1], hR: [-.03, .05, 1] }], [.38, { aR: [.20, .0, .98], fR: [-.05, .06, 1], hR: [-.03, .10, .99] }], [.52, { aR: null, fR: null, hR: null }]] }),
+    // the last chord: both arms are crossed before his breast, and flung as wide as they go
+    swing3: act('magic/2h-area-attack2', [[0, 1.22], [.15, 1.56], [.30, 1.80], [.46, 2.02], [.80, 2.66]], cast(.30, .14), { out: .28, full: true }),
     // the high note: he goes up along it, the hip thrown out one way and the wand held on them from over his head, the orb kept down behind him where nobody shall look; and he lets himself down off it through the knees
     swing4: U('attack-high-note', [[0, 0], [.10, .17], [.22, .47], [.38, .63], [.56, .82], [.80, .93]], [[.12, 'whoosh'], [.22, 'cast']], { out: .36, steps: [[.05, .19, 'L', .10], [.46, .62, 'L', .07, 0, 'home'], [.62, .75, 'R', .05, 0, 'home']], keys: () => [
       [.10, { aL: [.80, -.58, .10], fL: [.66, -.30, .69], hL: [0, .5, .8] }], rec(.20, 'head'),
@@ -82,36 +62,6 @@ export default {
       [.225, { hips: [4, 20, 0], spine: [4, 6, 0], chest: [6, 18, 0], head: [-6, -16, 0], root: [0, -.18, .18], kR: [0, 0, .40], aR: [.20, -.50, .84], fR: [.10, -.22, .97], hR: [.10, -.04, .99], aL: [.92, .10, -.30], fL: [.80, .50, -.20] }, 'l'],
       [.33, { hips: [2, 24, 0], chest: [2, 24, 0], root: [0, -.10, .20], aR: [.22, .02, .97], fR: [.16, .40, .90], hR: [.30, .70, .64], aL: [.90, .20, -.36] }, 'o'],
       [.43, { hips: [0, 10, 0], spine: O3, chest: [0, 8, 0], head: [0, -6, 0], root: [0, -.03, .10], kR: [0, .04, .16], aR: [.46, -.40, .79], fR: [.40, -.10, .91], hR: [.50, .10, .86], aL: [.90, -.10, .06], fL: [.76, .40, .30] }]]),
-    // en garde: a step back, the narrow side to them, the wand laid across before his brow, and the orb well out of it on the other hand
-    guard: as(.48, [], () => [
-      [.10, { hips: [-2, -16, 0], spine: [-4, -6, 0], chest: [-2, -10, 4], neck: [0, 10, 0], head: [2, 22, 0], root: [.02, -.12, -.16], kL: [0, 0, -.10], kR: [0, 0, -.20], aL: [.88, -.46, -.10], fL: [.98, -.10, .14], hL: [0, .5, .8], aR: [.66, .16, .73], fR: [-.06, .88, .47], hR: [-.64, .30, -.71] }, 'o'],
-      [.20, { root: [.02, -.16, -.18], aL: [.90, -.40, -.06], fL: [.97, -.04, .16], hR: [-.68, .22, -.70] }], [.31, { root: [.02, -.17, -.17], chest: [0, -12, 5], aL: [.88, -.46, -.12], fL: [.98, -.10, .14], aR: [.64, .22, .73], hR: [-.66, .28, -.70] }]]),
-    // the pride is hurt first: the head snaps aside, the orb swings wide, a foot goes back to catch him, and he gathers himself with his eyes on whoever that was
-    hurt: as(.50, [], () => [
-      [.07, { hips: [-2, 10, -4], spine: [-2, 8, -6], chest: [-2, 22, -12], neck: [-4, 8, -6], head: [-2, 24, -10], root: [-.05, -.06, -.12], kL: O3, kR: [.05, 0, -.26], aL: [.94, .20, -.20], fL: [.80, .50, .20], hL: [0, .5, .8], aR: [.76, -.10, .64], fR: [.60, .50, .62], hR: [.76, .60, -.24] }, 'o'],
-      [.22, { hips: [2, 6, 0], spine: [4, 4, -2], chest: [6, 10, -4], neck: [-2, 0, 0], head: [-14, -12, -2], root: [-.13, -.30, -.15], kL: [.03, 0, .10], aL: [.80, -.40, .40], fL: [.50, .10, .86], aR: [.54, -.70, .47], fR: [-.24, -.10, .97], hR: [-.10, .44, .89] }],
-      [.34, { chest: [4, 6, -2], head: [-14, -8, -2], root: [-.12, -.27, -.12] }]], { steps: [[.02, .12, 'R', .08], [.35, .50, 'R', .06, 0, 'home']] }),
-    // struck in the wind: he shuts like a book over the orb and slides back on both soles
-    hurt2: as(.48, [], () => [
-      [.07, { hips: [-6, 6, 0], spine: [16, 2, 0], chest: [20, 4, 0], neck: [-6, 0, 0], head: [-20, -8, 0], root: [.02, -.15, -.26], kL: [.02, 0, -.10], kR: [.04, 0, -.20], aL: [.50, -.60, .62], fL: [-.30, .20, .93], hL: [0, .5, .8], aR: [.84, -.40, .36], fR: [.90, 0, .44], hR: [.80, .40, .44] }, 'o'],
-      [.14, { head: [-16, -10, 0], root: [.02, -.25, -.28], aR: [.86, -.10, .50], fR: [.84, .30, .46] }],
-      [.24, { hips: [0, 4, 0], spine: [10, 0, 0], chest: [14, 0, 0], neck: O3, head: [-10, 0, 0], root: [.01, -.24, -.24], aL: [.60, -.60, .52], fL: [.10, .16, .98], aR: [.64, -.76, .10], fR: [.60, -.50, .62], hR: [.70, -.20, .66] }]]),
-    // from behind: thrown open like a door, chest first, up on his toes; then he has to run a step after himself, all arms, and looks up out of it
-    hurtB: as(.50, [], () => [
-      [.07, { hips: [-4, 0, 0], spine: [-14, 0, 0], chest: [-20, 0, 4], neck: [-6, 0, 0], head: [-6, 0, 8], root: [0, .02, .14], kL: O3, kR: O3, aL: [.84, .10, -.50], fL: [.80, .50, -.30], hL: [0, .5, .8], aR: [.84, -.30, -.44], fR: [.90, .10, -.40], hR: [.86, .30, -.40] }, 'o'],
-      [.18, { hips: [8, 6, 0], spine: [8, 6, 0], chest: [8, 14, 0], neck: [-4, 0, 0], head: [-28, -10, 4], root: [-.02, -.24, .30], kR: [0, 0, .52], aL: [.76, -.58, .30], fL: [.50, -.20, .84], aR: [.66, -.74, .14], fR: [.30, -.60, .74], hR: [.40, -.50, .77] }],
-      [.28, { chest: [9, 12, 0], head: [-28, -8, 2], root: [-.02, -.27, .31], aL: [.72, -.64, .26], fL: [.46, -.26, .85] }],
-      [.40, { hips: [2, 4, 0], spine: [2, 0, 0], chest: [2, 4, 0], neck: O3, head: [-6, 0, 0], root: [.01, -.08, .14], kR: [0, 0, .10], aL: [.86, -.40, .30], fL: [.72, .10, .69], aR: [.62, -.76, .10], fR: [.54, -.56, .63], hR: [.62, -.36, .70] }]], { steps: [[.05, .17, 'R', .09], [.32, .48, 'R', .07, 0, 'home']] }),
-    // from the left: the orb is snatched in to the breast out of harm's way, the legs cross
-    hurtL: as(.45, [], () => [
-      [.07, { hips: [0, 8, 6], spine: [2, 6, 8], chest: [6, 16, 12], neck: [0, 0, 6], head: [-4, 16, 16], root: [-.16, -.12, -.02], kL: [-.16, .05, .06], kR: [.02, 0, 0], aL: [.50, -.78, .38], fL: [-.44, -.04, .90], hL: [0, .5, .8], aR: [.92, .10, .30], fR: [.86, .40, .30], hR: [.76, .60, .20] }, 'o'],
-      [.14, { head: [-2, 24, 20], chest: [8, 18, 14], root: [-.19, -.24, -.02] }],
-      [.25, { hips: [0, 2, 0], spine: [2, 0, 2], chest: [6, 0, 4], neck: O3, head: [-8, 4, 4], root: [-.18, -.22, -.02], kL: [-.12, 0, .06], kR: [.12, 0, -.02], aL: [.60, -.50, .62], fL: [.20, .30, .93], aR: [.76, -.60, .20], fR: [.70, -.20, .69], hR: [.74, .10, .66] }]]),
-    // from the right: spun off his heel, the wand arm wound round him, the orb flying out for balance
-    hurtR: as(.46, [], () => [
-      [.07, { hips: [0, 24, -4], spine: [2, 12, -6], chest: [4, 24, -10], neck: [0, 0, -6], head: [-4, -24, -14], root: [.16, -.10, -.04], kL: [.12, 0, -.02], kR: [-.04, .05, .14], aR: [-.10, -.70, .70], fR: [-.74, -.20, .64], hR: [-.80, .20, .56], aL: [.96, .24, -.10], fL: [.90, .44, -.06], hL: [0, .5, .8] }, 'o'],
-      [.14, { hips: [0, 32, -4], head: [-2, -36, -18], root: [.19, -.22, -.04] }],
-      [.26, { hips: [0, 14, 0], spine: [2, 4, 0], chest: [6, 8, -2], neck: O3, head: [-6, -8, -4], root: [.17, -.22, -.04], kR: [-.02, 0, .10], aR: [.30, -.84, .44], fR: [.10, -.50, .86], hR: [.30, -.20, .93], aL: [.90, -.10, .30], fL: [.76, .36, .54] }]]),
     // the arm that carries the orb gives way, and he goes after it: a sway, the knee on that side, the hip, and then at full length along that arm, one line from the heel to the fingers it has rolled away from
     die: as(2.1, [[1.26, 'fall']], () => [
       [.10, { hips: [-6, -4, 0], spine: [-8, 0, 0], chest: [-12, -6, 6], neck: O3, head: [4, 6, 6], root: [-.03, -.03, -.10], kL: O3, kR: O3, aL: [.92, -.20, .30], fL: [.86, .20, .46], hL: [0, .5, .8], aR: [.80, -.20, .56], fR: [.70, .30, .64], hR: [.70, .50, .50] }, 'o'],

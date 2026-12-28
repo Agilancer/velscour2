@@ -1,4 +1,4 @@
-import { O3, act, deed as plain, poise } from './kit.js';
+import { O3, act, deed as plain, poise , hit } from './kit.js';
 import { deed } from './flow.js';
 import { made, ramp, line } from './made.js';
 import { REST } from '../motion.js';
@@ -47,21 +47,10 @@ export default {
   gait: { step: 1, carry: { L: [11, 13], R: [11, 12], turn: [24, 6], late: .10, hand: .3 }, walk: 2.2, lean: 0, runLean: 5, bob: .5, twist: .4, weave: 0, sway: .3, armSwing: .03, breathe: .8, breath: 1.16 },
   moves: { idle: ['axe/unarmed-idle'], track: { stand: .08, walk: .11, run: .08 }, walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [0, 0, 0], kR: [0, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
   clips: {
-    // the broom, there and back, at the height of their knees and then of their ribs, with the whole of him sitting under it; and before they have fallen, the open hand with the book on it
-    swing1: mo(.70, [[.08, 'whoosh'], [.175, 'hit']], [
-      [.09, { ...BACK, hips: [4, -24, 0], spine: [4, -10, 0], chest: [6, -24, 0], aR: [.75, -.35, -.50], fR: [.80, -.10, -.55], hR: [.86, -.14, -.48], aL: [.30, -.55, .75], fL: [-.30, .10, .95] }],
-      [.18, { ...BOW, hips: [6, 14, 0], spine: [6, 8, 0], chest: [10, 20, 0], aR: [.30, -.62, .72], fR: [.10, -.42, .90], hR: [.10, -.26, .96], aL: [.85, -.30, -.40], fL: [.75, .05, .60] }],
-      [.25, { hips: [6, 20, 0], chest: [10, 32, 0], aR: [-.05, -.55, .83], fR: [-.50, -.10, .85], hR: [-.86, -.02, .50] }, 'o'],
-      [.37, { root: [0, -.26, .10], hips: [4, -8, 0], spine: [2, -6, 0], chest: [4, -16, 0], aR: [.62, -.34, .60], fR: [.46, .10, .88], hR: [.30, .70, .64], aL: [.46, -.80, -.36], fL: [.20, .05, .97] }],
-      [.46, { root: [.02, -.28, .26], kL: [.03, 0, .44], kR: [.05, 0, -.10], hips: [8, -28, 0], spine: [6, -14, 0], chest: [6, -30, 0], aL: [.06, -.06, .99], fL: [-.04, .06, .99], aR: [.86, -.46, -.10], fR: [.80, .0, .30], hR: [.40, .90, .10] }],
-      [.56, { root: [.02, -.30, .29], chest: [8, -34, 0], aL: [.04, 0, .99], aR: [.84, -.50, -.20], fR: [.80, -.10, .0], hR: [.40, .91, -.06] }, 'o']], { fade: .10, home: .58, out: .30 }),
-    // the bar of a gate: level, at the height of their throats, and he behind it as upright as the post; then the knee, to have them out of the way, and the foot back where it was
-    swing2: mo(.70, [[.08, 'whoosh'], [.175, 'hit']], [
-      [.10, { root: [-.05, -.12, -.10], kL: [.03, 0, .10], kR: [.08, 0, -.14], hips: [0, -20, 0], spine: [-2, -10, 0], chest: [-2, -30, 0], aR: [.92, -.26, -.10], fR: [.88, .06, .46], hR: [.95, .24, .20], aL: [.20, -.56, .80], fL: [-.30, .16, .94] }],
-      [.18, { root: [.03, -.17, .17], kL: [.04, 0, .33], kR: [.06, 0, -.14], hips: [2, 10, 0], spine: [-2, 6, 0], chest: [-2, 16, 0], aR: [.54, -.14, .83], fR: [.50, .08, .86], hR: [.74, .24, .63], aL: [.42, -.74, -.52], fL: [.24, -.02, .97] }],
-      [.235, { root: [.03, -.18, .19], hips: [2, 16, 0], chest: [-2, 26, 0], aR: [.30, -.12, .95], fR: [.10, .06, .99], hR: [.08, .26, .96], aL: [.46, -.68, -.58] }, 'o'],
-      [.34, { root: [.05, -.07, .12], kL: [.02, 0, .22], kR: [-.02, .44, .42], hips: [-4, 0, 0], spine: [0, 0, 0], chest: [0, -6, 0], aR: [.68, -.54, .50], fR: [.56, .10, .82], hR: [.14, .98, .12], aL: [.40, -.66, .62], fL: [.0, .16, .98] }],
-      [.46, { root: [.01, -.08, .02], kL: [.01, 0, .10], kR: [.02, .05, .06], hips: [0, -4, 0], spine: O3, chest: [0, -4, 0], aR: [.50, -.80, .32], fR: [.42, -.30, .85], hR: [.14, .98, .12], aL: [.36, -.80, .46], fL: [-.10, .04, .99] }]], { home: .52, out: .30 }),
+    // the wheel of the law: the lotus goes over from right to left on nothing but two wrists and a hip, and comes back the way it went
+    swing1: act('strike/attack-staff-spin', [[0, .10], [.08, .17], [.185, .33], [.28, .42], [.46, .60], [.68, .78]], hit(.185, .1), { out: .24, full: true, steps: [[.03, .16, 'L', .06], [.44, .60, 'L', .05, 0, 'home']] }),
+    // the bar of a gate: level, straight into the breastbone, front foot and lotus landing together
+    swing2: act('strike/attack-staff-combo', [[0, .76], [.09, .86], [.19, 1.12], [.28, 1.26], [.46, 1.58], [.70, 1.96]], hit(.19, .1), { out: .26, full: true }),
     // the crane: he lets them come, the knee, and the whole sole into the breastbone; the leg stays there as long as it takes to see it, and goes back to where it stood
     swing3: mo(.72, [[.08, 'whoosh'], [.20, 'hit']], [
       [.10, { aR: [.66, -.70, .20], fR: [.62, -.30, .60], hR: [.12, .99, .06], aL: [.30, -.60, .74], fL: [-.30, .30, .90] }],
@@ -87,41 +76,6 @@ export default {
       [.185, { root: [.03, -.22, .12], kL: [.06, 0, .26], kR: [.04, 0, -.08], hips: [6, 10, 0], spine: [4, 6, 0], chest: [6, 14, 0], aL: [.28, -.10, .95], fL: [.32, .06, .94], hR: [.55, .74, -.38] }],
       [.26, { root: [.03, -.24, .13], hips: [4, 16, 0], chest: [2, 30, 0], aL: [.82, -.02, .52], fL: [.90, .10, .40] }, 'o'],
       [.36, { root: [.01, -.14, .06], hips: [2, 8, 0], chest: [0, 18, 0], aL: [.80, -.40, .40], fL: [.60, .10, .78] }]]),
-    // the staff slantwise before him, its foot at his left hip, the lotus over his right shoulder, the book out of the way; it takes the blow, he slides back a foot's breadth behind it and comes again
-    guard: mo(.50, [], [
-      [.10, { root: [0, -.18, -.04], kL: [.06, 0, .14], kR: [.10, 0, -.14], hips: [4, 10, 0], spine: [2, 4, 0], chest: [4, 8, 0], aR: [.06, -.36, .93], fR: [-.74, .22, .64], hR: [.70, .68, -.14], aL: [.66, -.74, -.10], fL: [.40, -.34, .85], hL: [.10, .80, .60] }],
-      [.17, { root: [0, -.29, -.20], hips: [8, 6, 0], spine: [-2, 2, 0], chest: [-6, 2, 0], aR: [.14, -.40, .90], fR: [-.76, .30, .58], hR: [.66, .72, -.20], aL: [.68, -.72, -.20], fL: [.42, -.30, .86] }, 'o'],
-      [.32, { root: [0, -.20, -.06], hips: [4, 10, 0], spine: [2, 4, 0], chest: [6, 10, 0], aR: [.04, -.32, .95], fR: [-.74, .18, .65], hR: [.72, .66, -.12], aL: [.64, -.76, .0], fL: [.38, -.36, .85] }]]),
-    // nothing moves but the staff: held in the middle it goes round before him twice, a wheel as wide as he is high, and what they throw goes to the left and to the right of him
-    guard2: mo(.66, [], [
-      ...Array.from({ length: 16 }, (_, i) => { const a = (i + .5) * Math.PI / 4, s = Math.sin(a - .5), c = Math.cos(a - .5), d = Math.sin(Math.PI * i / 15); return [.08 + i * .0315, { hR: [Math.sin(a), Math.cos(a), .14], aR: [.34 + .10 * s, -.62 + .08 * c, .72], fR: [.06 + .16 * s, .10 + .17 * c, .97], aL: [.70, -.70, -.10 - .10 * d], fL: [.10 + .10 * d, -.05 - .06 * d, .99], root: [.02 * s, -.10 - .11 * d, -.04 - .05 * d], hips: [2 * d, 5 * s, 0], chest: [2 * d, 6 + 8 * s, 3 * c], ...(i ? {} : { kL: [.05, 0, .10], kR: [.07, 0, -.10] }) }, 'l']; })], { fade: .06, out: .16, lag: 0 }),
-    // he rides it: the shoulders go, the head goes after them, one foot gives way a step, and then he is upright again and has not looked away
-    hurt: mo(.52, [], [
-      [.07, { root: [.03, -.05, -.18], kL: O3, kR: O3, hips: [-8, -12, 4], spine: [-10, -12, 6], chest: [-22, -28, 12], neck: [8, 2, 0], head: [16, 18, -6], aR: [.92, -.20, .10], fR: [.80, .10, .50], hR: [.60, .56, .56], aL: [.90, .10, .30], fL: [.70, .60, .30] }, 'o'],
-      [.18, { root: [-.03, -.26, -.36], kR: [.10, 0, -.46], hips: [6, -18, 3], spine: [4, -12, 3], chest: [8, -28, 8], neck: [-6, 6, 4], head: [-18, 14, 8], aR: [.88, -.40, -.10], fR: [.90, -.10, .10], hR: [.76, .56, -.30], aL: [.80, -.40, .40], fL: [.60, .20, .76] }],
-      [.26, { root: [-.03, -.28, -.35], hips: [9, -16, 2], chest: [12, -24, 6], hR: [.70, .66, -.26] }],
-      [.38, { root: [0, -.18, -.14], kR: [.06, 0, -.22], hips: [8, 0, 0], spine: [6, 0, 0], chest: [10, 4, -2], neck: O3, head: [-6, -4, 0], aR: [.60, -.74, .10], fR: [.50, -.30, .70], hR: [.24, .96, -.04], aL: [.50, -.76, .30], fL: [.10, .0, .99] }]], { lag: -.025, fade: .05, out: .2 }),
-    // in the belly: he shuts over the book like a clasp knife, and only the staff keeps him from going further
-    hurt2: mo(.56, [], [
-      [.08, { root: [.02, -.12, -.30], kL: O3, kR: [.03, .04, -.18], hips: [22, 6, 0], spine: [12, 8, 0], chest: [10, 16, 0], neck: [-6, -6, 0], head: [-22, -12, 0], aL: [.44, -.88, .10], fL: [-.50, -.24, .82], aR: [.62, -.66, .44], fR: [.52, -.40, .75], hR: [.30, .86, -.42] }, 'o'],
-      [.19, { root: [.02, -.27, -.34], kL: [.02, 0, .03], kR: [.08, 0, -.40], hips: [24, 8, 0], spine: [10, 6, 0], chest: [8, 12, 0], neck: [-10, -4, 0], head: [-32, -8, 4], aR: [.50, -.20, .84], fR: [.40, .10, .91], hR: [.24, .94, .24] }],
-      [.25, { root: [.02, -.29, -.33], hips: [25, 8, 0], hR: [.22, .95, .20] }],
-      [.38, { root: [0, -.18, -.12], kL: [.01, 0, .06], kR: [.05, .05, -.16], hips: [10, 4, 0], spine: [6, 2, 0], chest: [6, 6, 0], neck: O3, head: [-8, -6, 0], aR: [.56, -.56, .60], fR: [.40, -.14, .90], hR: [.18, .98, .06], aL: [.44, -.80, .30], fL: [-.20, .0, .98] }]], { lag: -.03, fade: .05 }),
-    // from behind: the chest is thrown out ahead of him, a foot has to go after it, and the staff is set down in front like a third one
-    hurtB: mo(.52, [], [
-      [.07, { root: [0, -.04, .10], kL: O3, kR: O3, hips: [-6, 4, 0], spine: [-8, 2, 0], chest: [-16, 4, 0], neck: [-6, 0, 0], head: [-14, 0, 0], aR: [.80, -.30, -.50], fR: [.70, .10, -.10], hR: [.50, .84, .20], aL: [.84, -.20, -.40], fL: [.60, .20, .50] }, 'o'],
-      [.18, { root: [-.02, -.26, .26], kL: O3, kR: [.05, 0, .46], hips: [14, 10, 0], spine: [8, 4, 0], chest: [12, 8, 0], neck: [-6, 0, 0], head: [-20, -8, 0], aR: [.40, -.30, .86], fR: [.24, -.20, .95], hR: [.20, .97, -.14], aL: [.60, -.60, .50], fL: [.20, .10, .96] }],
-      [.34, { root: [-.01, -.18, .16], kR: [.04, 0, .26], hips: [4, 4, 0], spine: [2, 0, 0], chest: [2, 4, 0], neck: O3, head: [-4, -10, 0], hR: [.20, .98, .04] }]], { lag: -.02, fade: .05 }),
-    // from his left: the head stays where it was a moment longer than the shoulders; the right foot goes out wide and the staff with it
-    hurtL: mo(.48, [], [
-      [.06, { root: [-.08, -.05, 0], kL: O3, kR: O3, hips: [0, -6, 8], spine: [0, -8, 10], chest: [4, -20, 18], neck: [0, 6, -12], head: [2, 14, -24], aL: [.40, -.90, .10], fL: [-.50, .10, .84], aR: [.86, -.40, .20], fR: [.80, -.10, .60], hR: [.34, .93, .10] }, 'o'],
-      [.16, { root: [-.24, -.24, -.04], kR: [.38, 0, -.04], hips: [2, -10, 6], spine: [2, -6, 4], chest: [6, -12, 6], neck: [0, 4, 6], head: [4, 10, 10], hR: [.16, .98, 0] }],
-      [.30, { root: [-.06, -.15, -.02], kR: [.16, 0, -.06], hips: [2, 0, 0], spine: O3, chest: [2, 6, -4], neck: O3, head: [-2, -4, 0], aL: [.60, -.74, .20], fL: [.20, .05, .97], aR: [.60, -.76, .06], fR: [.50, -.30, .80] }]], { lag: -.025, fade: .05 }),
-    // from his right, against the arm that has the staff: it is knocked across him, the book flies out to the side to keep the balance, and he goes down on the left knee's bend and up again
-    hurtR: mo(.50, [], [
-      [.06, { root: [.08, -.04, 0], kL: O3, kR: O3, hips: [0, 8, -6], spine: [0, 8, -8], chest: [0, 18, -14], neck: [0, -6, 10], head: [2, -16, 16], aR: [.30, -.86, .30], fR: [.30, -.70, .50], hR: [.36, .90, .10], aL: [.96, .02, .10], fL: [.80, .30, .40] }, 'o'],
-      [.17, { root: [.18, -.24, .02], kL: [.32, 0, .06], hips: [4, 14, -6], spine: [2, 6, -4], chest: [8, 14, -6], neck: [-4, -8, -4], head: [-14, -20, -8], aR: [.30, -.66, .66], fR: [.0, .10, .99], hR: [.44, .88, .12] }],
-      [.32, { root: [.06, -.16, 0], kL: [.18, 0, .06], hips: [2, 2, 0], spine: O3, chest: [2, 0, 4], neck: O3, head: [-2, 0, 0], aR: [.50, -.80, .10], fR: [.40, -.40, .80], hR: [.26, .95, -.06], aL: [.66, -.66, .30], fL: [.40, .10, .90] }]], { lag: -.025, fade: .05 }),
     // he sits down to it: legs folded, the back stays straight for one breath more, the staff is laid down beside him like something lent; then the breath goes out of him, the forehead goes to the ground, he tips off it and one leg slides out from under him: he lies as long as he was
     die: sit(2.2, [[1.42, 'fall']], [
       [.14, { hips: [4, 0, 0], spine: [4, 0, 0], chest: [10, 0, 0], neck: O3, head: [14, 0, 0], root: [0, -.16, -.04], kL: O3, kR: O3, aR: [.80, -.56, .16], fR: [.70, -.30, .64], hR: [.42, .90, .05], aL: [.30, -.70, .64], fL: [-.50, .30, .80], hL: [0, .8, .6] }, 'o'],

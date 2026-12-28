@@ -1,13 +1,22 @@
 // What the heroes' own files (one per class, beside this one) share: how a deed is written, never what it looks like.
 // Channels: rig.js. cut, splice, chain, take, reel, fall, lay: cuts.js. `clip(dur, ev, keys, o)` writes one by hand.
-import { take, reel, fall, clip, fist, cut } from '../cuts.js';
+import { take, reel, fall, clip, fist, cut } from '../cuts.js'; import { move, perform, SIZE } from '../motion.js'; import { qEuler, qMul, qRot } from '../../core/math.js';
 export { take, reel, fall, clip, fist, cut };
 
 export const D = (v) => Math.round(v * 1000) / 1000;
 /** A recording played at a pace of our own. at: [[second of the clip, second of the recording, then if another recording takes over here: its name, where the last one had got to, how long they melt]...]; the wind-up can be held back, the blow quick, the way home slow or backwards. */
 export function act(mo, at, ev, o = {}) {
   const parts = []; at.forEach(([t, s, to, , mix], i) => { const n = at[i + 1]; if (to) mo = to; if (n) parts.push({ mo, from: s, rate: D(((n[2] ? n[3] ?? s + (n[0] - t) : n[1]) - s) / (n[0] - t)), t0: t, t1: n[0], ...(i && !to ? { same: true } : {}), ...(i && to ? { mix: mix || .1 } : {}) }); });
-  return { parts, dur: at[at.length - 1][0], ev, out: .2, fade: .12, ...o };
+  const { aim, ...more } = o, c = { parts, dur: at[at.length - 1][0], ev, out: .2, fade: .12, ...more }; return aim ? late(c, () => floored(c, aim, o.keys || [])) : c;
+}
+/** `aim` in act(): where arm, forearm and weapon point against the FLOOR and the way he faces, however far the recorded back is bent or turned under them: [second, { aR, fR, hR ... }], null gives the limb back to the recording. What `keys` says of the trunk is reckoned in. Between two keys the direction is worked out every thirtieth of a second, for the back goes on turning. */
+const V = new Float64Array(16), POSE = [new Float64Array(SIZE), new Float64Array(SIZE)];
+function floored(c, aim, keys) {
+  if (!c.parts.every((p) => move(p.mo))) return keys; const at = (ch, t) => { const L = keys.filter((k) => k[1][ch]); if (!L.length) return O3; let i = 0; while (i < L.length - 1 && L[i + 1][0] <= t) i++; const a = L[i], b = L[i + 1], u = b ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0; return t < a[0] ? a[1][ch].map((v) => v * t / a[0]) : b ? a[1][ch].map((v, j) => v + (b[1][ch][j] - v) * u) : a[1][ch]; };
+  const own = (t, v, side) => { const o = POSE[0]; perform(c, t, o, POSE[1]); for (let k = 0; k < 4; k++) V[k] = o[8 + k]; for (const ch of ['hips', 'spine', 'chest']) { qEuler(V, 4, ...at(ch, t)); qMul(V, 8, V, 0, V, 4); for (let k = 0; k < 4; k++) V[k] = V[8 + k]; } for (let k = 0; k < 3; k++) V[k] = -V[k]; const l = Math.hypot(...v); qRot(V, 4, V, 0, v[0] * side / l, v[1] / l, v[2] / l); return [V[4] * side, V[5], V[6]].map(D); };
+  const K = {}; for (const [t, p] of aim) for (const ch in p) (K[ch] ||= []).push([t, p[ch]]); const out = [];
+  for (const ch in K) K[ch].forEach(([t, v], i) => { const side = ch[1] === 'L' ? 1 : -1, n = K[ch][i + 1]; out.push([t, { [ch]: v && own(t, v, side) }]); if (v && n?.[1]) for (let s = t + 1 / 30; s < n[0] - .02; s += 1 / 30) { const u = (s - t) / (n[0] - t), w = u * u * (3 - 2 * u); out.push([D(s), { [ch]: own(s, v.map((x, j) => x + (n[1][j] - x) * w), side) }, 'l']); } });
+  return [...keys, ...out].sort((a, b) => a[0] - b[0]);
 }
 export const hit = (t, w = .12) => [[D(Math.max(.02, t - w)), 'whoosh'], [t, 'hit']], cast = (t, w = .1, n = 'cast') => [[D(Math.max(.02, t - w)), 'whoosh'], [t, n]];
 

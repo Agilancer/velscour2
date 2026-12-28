@@ -1,4 +1,4 @@
-import { O3, act, bent, deed, late, poise, rec } from './kit.js';
+import { O3, act, bent, deed, late, poise, rec , cast } from './kit.js';
 
 // carrion_witch: bent double, chin up out of the bend, one hand hanging on the crook she has planted beside her, the lantern held low before her feet; one hip is bad, and she never straightens but to curse
 const B = 30, CW = bent(B, { aR: [.67, -.68, -.05], fR: [.57, -.54, .36], hR: [.31, .90, -.16], aL: [.74, -.58, .34], fL: [.56, -.02, .83], hL: [0, .8, .6] });
@@ -18,29 +18,12 @@ export default {
   gait: { step: 1.04, carry: { L: [5, 7], R: [10, 6], turn: [9, 9], late: -.25, hand: -1.65 }, walk: 2.2, lean: 2, runLean: 6, twist: .6, bob: 1, weave: .08, sway: 1.5, armSwing: .06, crouch: .12, breathe: 1.5, limp: .9 },
   moves: { track: { stand: .15, walk: .10, run: .02 }, gaze: { by: .7, most: 40, up: 36, low: 28, nape: 46, flinch: 12 }, idle: ['dead/idle', 'magic/crouch-idle'], walk: { f: 'axe/walk-forward', b: 'magic/crouch-walk-back', l: 'magic/crouch-walk-left', r: 'magic/crouch-walk-right' }, run: { f: 'dead/run', b: 'magic/run-back', l: 'magic/run-left', r: 'magic/run-right' }, keep: { hips: [.8, .6, .4], spine: [.8, .9, .7], chest: [.8, .9, .7], neck: [.8, .9, .7], head: [.7, .8, .6], root: [.9, .45, .3], kL: [1, 0, 0], kR: [1, 0, 0], right: 1, left: [.8, .9, .8] }, add: { chest: [-6, 0, 0], head: [-14, 0, 0] }, limp: .07, rest: .9 },
   clips: {
-    // a rake: she puts a foot in and the hook goes out over them as far as she reaches, and is hauled in past the hip, straight, the shaft under her arm and well out from her, and she goes back with it
-    swing1: cw(.60, [[.10, 'whoosh'], [.21, 'cast']], () => [
-      [.10, { hips: [-4, 14, 0], spine: [-6, 6, 0], chest: [-8, 12, 0], neck: [0, -4, 0], head: [4, -12, 0], root: [.04, .01, .14], kL: [.02, 0, .26], kR: O3, aR: [.44, .16, .88], fR: [.26, .30, .92], hR: [.10, .62, .78], aL: [.60, -.70, -.30], fL: [.34, -.40, .84], hL: [0, .8, .6] }],
-      [.15, { chest: [0, 14, 0], root: [.04, -.08, .16], aR: [.42, -.06, .90], fR: [.24, 0, .97], hR: [.06, .04, .99] }],
-      [.19, { hips: [2, 4, 0], chest: [2, 4, 2], root: [.02, -.14, .08], aR: [.66, -.50, .56], fR: [.44, -.30, .84], hR: [-.16, -.10, .98] }, 'l'],
-      [.225, { hips: [4, -4, 0], spine: [2, -2, 0], chest: [2, -4, 4], neck: [-2, 2, 0], head: [-8, 8, 0], root: [-.02, -.18, -.04], kL: [.02, 0, .26], kR: O3, aR: [.72, -.68, .12], fR: [.44, -.50, .75], hR: [-.50, 0, .87], aL: [.84, -.44, -.30], fL: [.86, -.30, -.40] }, 'l'],
-      [.34, { hips: [2, -8, 0], chest: [2, -8, 4], head: [-10, 12, 0], root: [-.10, -.22, -.12], aL: [.80, -.20, -.56], fL: [.78, .10, -.62], aR: [.70, -.71, .02], fR: [.36, -.52, .77], hR: [-.60, .06, .80] }, 'o'],
-      [.48, { hips: [0, -4, 0], chest: [2, -4, 2], head: [-4, 6, 0], root: [-.04, -.10, -.04], kL: [0, 0, .04], aR: [.76, -.60, .24], fR: [.60, -.40, .69], hR: [-.34, .86, .38], aL: [.74, -.60, .20], fL: [.60, -.10, .79] }]], { steps: [[.02, .13, 'L', .09], [.31, .47, 'L', .07, 0, 'home']], out: .20 }),
-    // the lantern whirled round behind her and over her head, and out at them with a step after it; the crook is held out of its way
-    swing2: cw(.64, [[.12, 'whoosh'], [.25, 'cast']], () => [
-      [.10, { hips: [0, 16, 0], spine: [0, 8, 0], chest: [0, 20, -6], neck: O3, head: [-4, -24, 0], root: [-.04, -.08, -.08], kL: O3, kR: O3, aL: [.86, -.46, .10], fL: [.88, -.40, -.10], hL: [.3, .8, .4], aR: [.76, -.56, .34], fR: [.66, -.10, .74], hR: [.20, .97, .10] }],
-      [.15, { hips: [0, 18, 0], chest: [-6, 24, -8], aL: [.80, .10, -.56], fL: [.70, .30, -.66] }, 'l'],
-      [.20, { hips: [-6, 6, 0], spine: [-10, 0, 0], chest: [-14, 6, -4], head: [0, -10, 0], root: [.02, .02, .06], kL: [.02, 0, .24], aL: [.56, .82, .06], fL: [.34, .94, .06], hL: [0, .3, -.9], aR: [.94, -.32, .08], fR: [.94, -.04, .34] }, 'l'],
-      [.255, { hips: [4, -10, 0], spine: [2, -6, 0], chest: [0, -12, 6], neck: O3, head: [-6, 18, 0], root: [.05, -.16, .18], kL: [.02, 0, .24], kR: O3, aL: [.50, .10, .86], fL: [.40, .06, .92], hL: [0, .8, .6], aR: [.92, -.26, .30], fR: [.90, .04, .44], hR: [.62, .77, .16] }, 'l'],
-      [.35, { hips: [4, -14, 0], chest: [4, -18, 8], head: [-8, 24, 0], root: [.06, -.20, .20], aL: [.52, -.24, .82], fL: [.40, -.16, .90], aR: [.92, -.22, .32], fR: [.88, .10, .46], hR: [.66, .74, .10] }, 'o'],
-      [.52, { hips: [0, -4, 0], chest: [2, -8, 4], head: [-2, 8, 0], root: [-.02, -.09, .04], kL: [0, 0, .04], aL: [.46, -.50, .73], fL: [.20, -.04, .97], aR: [.70, -.66, .28], fR: [.62, -.32, .72], hR: [.20, .96, .18] }]], { steps: [[.12, .235, 'L', .09], [.38, .54, 'L', .07, 0, 'home']], out: .20 }),
-    // up on her toes with it, down on her hams with a stamp of the good foot: the foot of the crook goes into the ground beside her
-    swing3: cw(.80, [[.14, 'whoosh'], [.29, 'cast']], () => [
-      [.17, { hips: [-6, 0, 5], spine: [-12, 0, -2], chest: [-14, -8, -4], neck: [2, 0, 0], head: [4, 6, 0], root: [.08, .06, -.02], kL: O3, kR: [.02, .10, -.02], aR: [.60, .56, .50], fR: [.36, .86, .36], hR: [.18, .98, .04], aL: [.60, -.50, .60], fL: [.30, .10, .95], hL: [0, .8, .6] }],
-      [.235, { hips: [0, 0, 0], root: [.02, -.08, .04], aR: [.50, .20, .84], fR: [.20, .50, .84], hR: [-.04, .97, -.22] }, 'l'],
-      [.295, { hips: [6, 6, -4], spine: [2, 2, 0], chest: [0, 8, 4], neck: O3, head: [-10, -10, 0], root: [-.06, -.28, .08], kL: O3, kR: [.12, 0, .14], aR: [.46, -.52, .72], fR: [.20, -.46, .87], hR: [-.06, .91, -.40], aL: [.86, -.46, -.10], fL: [.80, -.40, .44] }, 'l'],
-      [.43, { hips: [8, 8, -4], chest: [2, 12, 4], head: [-10, -16, 0], root: [-.05, -.36, .12], aR: [.44, -.40, .80], fR: [.20, -.36, .91], hR: [-.06, .89, -.44], aL: [.88, -.40, -.20], fL: [.84, -.30, .40] }, 'o'],
-      [.62, { hips: [4, 0, 0], spine: [2, 0, 0], chest: [2, 2, 0], head: [-6, 0, 0], root: [-.03, -.14, .01], kR: [.02, 0, .02], aR: [.56, -.70, .44], fR: [.52, -.20, .83], hR: [.14, .98, -.10], aL: [.56, -.50, .66], fL: [.20, .10, .97] }]], { steps: [[.10, .285, 'R', .15], [.48, .66, 'R', .07, 0, 'home']], out: .20 }),
+    // a rake: the hook goes out over them as far as she reaches, and is hauled in past the hip
+    swing1: act('magic/2h-attack5', [[0, 1.74], [.11, 1.91], [.22, 2.08], [.33, 2.20], [.64, 2.60]], cast(.22), { out: .28, full: true, aim: [[.10, { hR: [.06, .96, -.28] }], [.22, { hR: [-.10, .48, .87] }], [.36, { hR: [-.08, .50, .86] }], [.50, { hR: [.02, .90, .42] }], [.62, { hR: null }]] }),
+    // the lantern goes back over her shoulder and out at them with a step after it; the crook is her third leg meanwhile
+    swing2: act('~sword/attack4', [[0, .06], [.12, .28], [.25, .45], [.38, .56], [.66, .94]], cast(.25, .12), { out: .26, full: true }),
+    // both hands up on the crook, up on her toes with it, and down: the ground hears it
+    swing3: act('strike/attack-two-handed-overhead-slam', [[0, .26], [.15, .52], [.29, .76], [.42, .88], [.58, 1.10], [.84, 1.60]], cast(.29, .13), { out: .28, full: true }),
     // gleaning: she stoops for them, the knees first and the hand last, the lantern down between her feet to see by, and the hook creeps in under them the whole time; and then she straightens the old back for once and has them off the ground like a sheaf on a fork, hung out before her on the long end, and leans back against the load
     swing4: U('attack-gather', [[0, .30], [.10, .52], [.20, .72], [.30, 1.00], [.38, 1.32], [.52, 1.55], [.80, 1.95]], [[.27, 'whoosh'], [.37, 'cast']], { steps: [[.03, .17, 'L', .09], [.30, .43, 'R', .09], [.52, .66, 'L', .06, 0, 'home'], [.65, .79, 'R', .06, 0, 'home']], keys: () => [
       [.09, { hips: [8, -4, 0], spine: [0, -2, 0], chest: [0, -4, 0], neck: [-2, 2, 0], head: [-6, 8, 0], root: [.03, -.12, .05], kL: [.01, 0, .20], kR: O3, aR: [.74, -.62, .26], fR: [.54, -.36, .76], hR: [-.50, .40, .77], aL: [.80, -.50, .30], fL: [.70, -.30, .64], hL: [0, .8, .6] }],
@@ -84,36 +67,6 @@ export default {
       [.235, { hips: [-4, 12, 0], spine: [-8, 6, 0], chest: [-12, 16, 4], neck: O3, head: [4, -14, 0], root: [.04, -.04, .16], kL: [.02, 0, .24], kR: O3, aR: [.46, -.10, .88], fR: [.26, .24, .94], hR: [.30, .30, .90], aL: [.70, -.60, -.30], fL: [.40, -.30, .86] }, 'l'],
       [.33, { chest: [-14, 20, 6], root: [.04, 0, .15], aR: [.56, .26, .79], fR: [.34, .62, .70], hR: [.20, .84, .50] }, 'o'],
       [.43, { hips: [-1, 6, 0], spine: [-4, 2, 0], chest: [-6, 10, 2], head: [2, -8, 0], root: [.01, .0, .04], kL: [0, 0, .04], aR: [.54, -.30, .79], fR: [.42, .10, .90], hR: [.18, .94, .30] }]]),
-    // she goes to ground behind the slanted crook, the light held away behind her
-    guard: cw(.46, [], () => [
-      [.10, { hips: [2, 10, 0], spine: [2, 6, 0], chest: [2, 12, 0], neck: [2, 0, 0], head: [-10, -16, 8], root: [0, -.24, -.14], kL: [.03, 0, .04], kR: [.03, 0, -.10], aR: [.30, -.24, .92], fR: [-.14, .06, .99], hR: [.60, .66, .46], aL: [.86, -.40, -.32], fL: [.93, -.34, .10], hL: [0, .8, .6] }, 'o'],
-      [.29, { chest: [5, 14, 0], root: [0, -.28, -.18], hR: [.62, .62, .48], aR: [.30, -.28, .91] }], [.37, { chest: [4, 6, 0], root: [0, -.12, -.08], aR: [.62, -.42, .66], fR: [.44, -.10, .89], hR: [.36, .90, .24], aL: [.70, -.56, .44], fL: [.60, -.30, .74] }]]),
-    // back like a cat from water: the light swings wild, the foot of the crook is torn off the ground; then it is stabbed in further out and she hangs on it with both knees gone before she pulls herself up
-    hurt: cw(.52, [], () => [
-      [.07, { hips: [-6, 12, 0], spine: [-10, 8, 0], chest: [-12, 18, 8], neck: O3, head: [6, -10, 10], root: [.03, .02, -.18], kL: O3, kR: [.03, 0, -.24], aL: [.80, .10, .50], fL: [.70, .40, .50], hL: [0, .8, .6], aR: [.92, .06, .38], fR: [.90, .34, .28], hR: [-.36, .92, .16] }, 'o'],
-      [.12, { head: [10, -12, 12] }],
-      [.21, { hips: [4, 0, -8], spine: [4, 2, 0], chest: [6, 2, 6], head: [-10, 0, -8], root: [-.14, -.36, -.14], kL: [.03, 0, .12], aL: [.84, -.50, .20], fL: [.80, -.40, .44], aR: [.84, -.02, .54], fR: [.78, .22, .58], hR: [-.14, .98, .06] }, 'o'],
-      [.33, { chest: [8, -2, 6], head: [-14, 4, -8], root: [-.14, -.38, -.12] }], [.44, { hips: [2, 0, -2], spine: [2, 0, 0], chest: [2, 0, 2], head: [-4, 2, 0], root: [-.04, -.10, -.06], kR: [0, 0, -.03], aR: [.68, -.52, .50], fR: [.56, -.20, .80], hR: [.10, .96, .16] }]], { steps: [[.02, .12, 'R', .08], [.37, .52, 'R', .06, 0, 'home']] }),
-    // or her knees go: a bundle on the ground with a stick in it, the beak still up at them, and then the stick pulls the bundle up again
-    hurt2: cw(.52, [], () => [
-      [.08, { hips: [8, -14, 0], spine: [0, -8, 0], chest: [-4, -18, -8], neck: [-14, 6, 0], head: [-12, 14, -14], root: [.02, -.34, -.06], kL: [.06, 0, .06], kR: [.06, 0, -.14], aR: [.56, -.10, .82], fR: [.30, .16, .94], hR: [.12, .98, .16], aL: [.90, -.30, .30], fL: [.80, -.20, .56], hL: [0, .8, .6] }, 'o'],
-      [.21, { hips: [10, -4, 0], spine: [6, -2, 0], chest: [4, -6, 0], head: [-6, 4, -4], root: [.02, -.42, -.06], aR: [.50, .04, .86], fR: [.30, .22, .93], aL: [.60, -.60, .50], fL: [.20, -.10, .97] }],
-      [.36, { hips: [-2, 0, 0], spine: [-4, 0, 0], chest: [-4, 0, 0], neck: O3, head: [2, 0, 0], root: [0, -.08, -.04], kL: O3, kR: O3, aR: [.52, -.62, .59], fR: [.38, -.30, .88], hR: [.14, .97, .20] }]]),
-    // from behind: the back snaps hollow, then she falls forward onto the crook and hangs there, the light swinging out ahead of her
-    hurtB: cw(.46, [], () => [
-      [.06, { hips: [6, -4, 0], spine: [-12, 0, 0], chest: [-24, -8, 0], neck: [-6, 0, 0], head: [-6, 0, -6], root: [0, .02, .12], kL: O3, kR: [0, 0, .02], aR: [.78, -.56, -.20], fR: [.60, -.20, .77], hR: [.16, .96, .10], aL: [.80, -.60, -.10], fL: [.60, -.30, .74], hL: [0, .8, .6] }, 'o'],
-      [.16, { hips: [14, -10, 0], spine: [6, -6, 0], chest: [-2, -14, -4], neck: [-14, 4, 0], head: [-16, 12, -6], root: [-.03, -.22, .24], kL: [0, 0, .06], kR: [0, .03, .24], aR: [.46, -.14, .88], fR: [.30, -.06, .95], hR: [.08, .94, .32], aL: [.36, -.20, .91], fL: [.06, .20, .97] }],
-      [.27, { chest: [2, -8, -2], head: [-10, 6, -4], root: [-.03, -.26, .22], aL: [.40, -.44, .80], fL: [.04, -.10, .99] }]]),
-    // from the left, the bad side: the hip gives way under her, she folds over it and is caught by the crook far out on the other side; the head stays upright, it looks who did that
-    hurtL: cw(.46, [], () => [
-      [.07, { hips: [0, -8, 13], spine: [0, -4, 16], chest: [-2, -16, 22], neck: [-2, 0, -8], head: [-4, 10, 0], root: [-.15, -.17, -.06], kL: O3, kR: [.22, 0, .04], aL: [.92, -.06, -.30], fL: [.90, -.30, -.20], hL: [0, .8, .6], aR: [.84, -.04, .54], fR: [.84, .24, .49], hR: [-.44, .89, -.04] }, 'o'],
-      [.15, { hips: [4, -6, 12], chest: [2, -10, 16], head: [-6, 10, -20], root: [-.19, -.35, -.06], kL: [.02, 0, .08], aL: [.86, -.50, -.10], fL: [.80, -.56, .10] }],
-      [.26, { hips: [4, 0, 5], spine: [4, 0, 3], chest: [4, 0, 2], neck: [-2, 0, -4], head: [-10, 4, -10], root: [-.17, -.33, -.03], aL: [.70, -.68, .24], fL: [.60, -.40, .70], aR: [.80, -.16, .58], fR: [.76, 0, .65], hR: [-.24, .96, -.10] }]], { steps: [[.02, .12, 'R', .08], [.29, .45, 'R', .06, 0, 'home']] }),
-    // from the right: the crook is knocked wide out of her side and she hops away on the good leg, dragging it after her
-    hurtR: cw(.44, [], () => [
-      [.07, { hips: [0, 16, -8], spine: [0, 10, -6], chest: [-2, 20, -12], neck: [-4, 0, 6], head: [-6, -16, 10], root: [.10, .02, -.04], kL: [.18, 0, .06], kR: O3, aR: [.90, -.30, .30], fR: [.92, 0, .38], hR: [-.16, .98, .10], aL: [.92, -.10, .36], fL: [.90, .10, .40], hL: [0, .8, .6] }, 'o'],
-      [.13, { head: [-8, -22, 10], chest: [0, 24, -12] }],
-      [.24, { hips: [2, 10, 0], spine: [2, 6, 0], chest: [4, 12, -4], head: [-6, -8, 0], root: [.12, -.14, -.04], aR: [.74, -.58, .34], fR: [.74, -.30, .60], hR: [-.30, .94, .14], aL: [.80, -.46, .38], fL: [.70, -.20, .68] }]], { steps: [[.02, .12, 'L', .08], [.28, .43, 'L', .06, 0, 'home']] }),
     // the legs go both ways at once, she slides down the crook with the hand still on it, and what is left tips over backwards: for once in her life she lies straight, arms wide, the face to the sky for the crows
     die: cw(2.1, [[1.30, 'fall']], () => [
       [.12, { hips: [-8, 0, 0], spine: [-14, 0, 0], chest: [-18, -10, -8], neck: O3, head: [8, 10, -4], root: [0, -.02, -.08], kL: O3, kR: O3, aR: [.60, -.20, .76], fR: [.20, .20, .96], hR: [.04, .99, .10], aL: [.80, -.20, .50], fL: [.60, -.10, .80], hL: [0, .8, .6] }, 'o'],

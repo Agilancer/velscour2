@@ -72,37 +72,6 @@ export default {
       [.205, { hips: [6, 14, 0], spine: [4, 8, 0], chest: [4, 18, 0], head: [-10, -34, 0], root: [-.01, -.19, .26], kR: [.02, 0, .44], aR: [.36, .16, .92], fR: [.20, .20, .96], hR: [0, .99, .06], fingR: [0, 0, -26], tipR: [0, 0, -14] }, 'l'],
       [.31, { hips: [7, 16, 0], chest: [5, 20, -4], head: [-10, -36, 4], root: [-.02, -.22, .28], aR: [.40, .18, .90], fR: [.26, .26, .93], hR: [.06, .97, .20] }, 'o'],
       [.41, { hips: [2, 4, 0], spine: O3, chest: [2, 4, 0], head: [2, -2, 0], root: [-.01, -.09, .10], kR: [.01, .06, .18], aR: [.44, -.44, .78], fR: [-.40, .10, .91], hR: [-.50, .80, .10], fingR: O3, tipR: O3 }]]),
-    // the neck of the lute goes up against the sky and he goes down behind it: one leg long in front, the free arm with the cape across his brow. The heroine, act three
-    guard: ba(.46, [], () => [
-      [.08, { hips: [-12, 14, 8], spine: [-6, 6, 12], chest: [-4, 10, 26], neck: [4, -6, -8], head: [8, -20, -16], root: [-.04, -.30, -.24], kL: [.08, 0, .30], kR: [.10, 0, -.16], aR: [.80, .46, .38], fR: [-.60, .60, .53], hR: [-.50, .40, -.76] }, 'o'],
-      [.19, { chest: [-2, 12, 30], root: [-.04, -.35, -.27], head: [10, -24, -18] }], [.31, { chest: [-4, 10, 22], root: [-.03, -.27, -.22], head: [4, -16, -12] }]]),
-    // a wrong note, in the belly: he folds round the lute and is carried a long step back by it, the elbow jerks back and the forearm shuts over the place, and he looks up at whoever did that before he stands straight again
-    hurt: ba(.60, [], () => [
-      [.07, { hips: [12, -12, 0], spine: [12, -10, 0], chest: [10, -20, 8], neck: [-14, 6, 0], head: [-22, 20, 12], root: [-.02, -.16, -.24], kL: O3, kR: [.02, .10, -.30], aR: [.66, -.70, -.28], fR: [-.10, -.40, .91], hR: [-.70, .60, .39], fingR: [0, 0, -24] }, 'o'],
-      [.16, { hips: [14, -14, 0], chest: [12, -22, 10], head: [-24, 24, 16], root: [-.02, -.24, -.30], kR: [.03, 0, -.44], aR: [.54, -.80, .26], fR: [-.80, -.42, .43], hR: [-.70, .60, -.39] }],
-      [.29, { hips: [10, -8, 0], spine: [12, -6, 0], chest: [12, -12, 4], head: [-22, 14, 8], root: [-.01, -.26, -.28], aR: [.50, -.80, .33], fR: [-.80, -.34, .50], fingR: O3 }],
-      [.46, { hips: [0, 0, 0], spine: [2, 0, 0], chest: [2, 0, 0], neck: [-4, 0, 0], head: [-6, 0, 0], root: [0, -.06, -.12], kR: [.01, .03, -.18], ...STR }]]),
-    // a string has gone, right across his face: the head jerks away from it with the hand at the cheek, and then he looks what is on the fingers
-    hurt2: ba(.54, [], () => [
-      [.07, { hips: [-4, -6, 0], spine: [-8, -6, 0], chest: [-12, -14, -10], neck: [-4, 0, 0], head: [-14, 14, -8], root: [-.04, .02, -.12], kL: [0, .05, -.02], kR: [0, 0, -.08], aR: [.36, -.74, .57], fR: [-.46, .86, .20], hR: [-.60, .40, -.69], fingR: [0, 0, -10] }, 'o'],
-      [.15, { chest: [-9, -16, -10], head: [-4, 18, 0] }], [.27, { chest: [-2, -10, -4], head: [6, 6, -8], aR: [.50, -.52, .69], fR: [-.30, .50, .81], hR: [-.40, .70, -.59], fingR: [0, 0, -20] }],
-      [.38, { hips: O3, spine: [2, 0, 0], chest: [6, -2, 0], neck: O3, head: [14, 4, 0], root: [0, -.10, -.06], kL: O3, ...UP, fingR: O3 }]]),
-    // from behind: two quick steps he had not meant to take, the arm thrown round the lute like a drunk round a friend
-    hurtB: ba(.48, [], () => [
-      [.06, { hips: [-2, 0, 0], spine: [-12, 0, 0], chest: [-18, -4, 4], neck: [-6, 0, 0], head: [-18, 0, 6], root: [0, .02, .10], kL: [0, .08, .10], kR: O3, aR: [.80, -.40, .44], fR: [.30, .10, .95], hR: [-.60, .76, 0] }, 'o'],
-      [.14, { hips: [6, 6, 0], spine: [6, 4, 0], chest: [10, 8, 0], neck: [-8, 0, 0], head: [-16, -6, 0], root: [.01, -.08, .22], kL: [0, 0, .30], kR: [0, .10, .06], ...LAP }],
-      [.24, { hips: [6, -6, 0], spine: [8, -4, 0], chest: [12, -8, 0], head: [-14, 10, 4], root: [-.01, -.12, .24], kL: [0, .02, .18], kR: [0, 0, .34] }],
-      [.36, { hips: [0, 0, 0], spine: [0, 0, 0], chest: [0, 0, 0], neck: O3, head: [-2, 0, 0], root: [0, -.02, .12], kL: [0, .02, .08], kR: [0, .05, .14], ...STR }]]),
-    // from the left the neck of the lute is struck: it kicks up, he claps the hand on the strings to hold it, and it turns him round itself on one toe
-    hurtL: ba(.47, [], () => [
-      [.07, { hips: [0, -20, 6], spine: [2, -12, 6], chest: [4, -26, 10], neck: [0, 0, 4], head: [0, 34, 14], root: [-.08, .04, -.04], kL: [-.08, .16, .08], kR: [.04, 0, 0], ...LAP, fingR: [0, 0, -14] }, 'o'],
-      [.13, { hips: [0, -28, 4], chest: [4, -30, 18], head: [4, 44, 18] }],
-      [.26, { hips: [2, -10, 0], spine: [2, -4, 0], chest: [6, -8, 0], neck: O3, head: [4, 12, 4], root: [-.09, -.14, -.04], kL: [-.10, 0, .02], kR: [.08, 0, 0], ...LAP, fingR: O3 }]]),
-    // from the right he bends like a reed over his hip, one knee up, and hops to keep the rest of him under it
-    hurtR: ba(.45, [], () => [
-      [.07, { hips: [0, 6, -10], spine: [0, 4, -12], chest: [4, 8, -18], neck: [0, 0, -4], head: [2, -8, -12], root: [.10, .02, -.02], kL: [.04, 0, 0], kR: [-.02, .20, .06], aR: [.20, -.80, .56], fR: [-.70, -.30, .64], hR: [-.80, .56, .20] }, 'o'],
-      [.13, { head: [4, -10, -20], chest: [6, 8, -20] }],
-      [.25, { hips: [2, 0, 0], spine: [4, 0, 2], chest: [6, 0, 4], neck: O3, head: [4, 0, 4], root: [.11, -.13, -.02], kL: [.10, 0, 0], kR: [-.08, 0, .02], ...UP }]]),
     // the last bow is backwards: a step he does not have, both arms flung open to the gallery, the lute gone out of his hand, and the floor
     die: act('magic/react-death-backward', [[0, 1.16], [.20, 1.36], [.42, 1.60], [.60, 1.80], [.74, 1.95], [.89, 2.10], [1.03, 2.25], [1.22, 2.46], [1.46, 2.72], [1.68, 3.0], [2.10, 3.45]], [[1.02, 'fall']], { hold: true, full: true, fade: .16, drops: .62, steps: [[.04, .20, 'R', .09], [.22, .38, 'L', .08], [.42, .58, 'R', .06], [.76, 1.02, 'R', .10]], keys: [
       [.02, { ...BA }], [.14, { neck: [-4, 0, 0], head: [-6, -6, 6], aL: BA.aL, fL: BA.fL, hL: BA.hL, aR: [.70, -.40, .60], fR: [.10, .10, .99], hR: [-.50, .80, -.30], fingR: [0, 0, -16] }],

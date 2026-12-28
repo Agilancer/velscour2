@@ -103,6 +103,10 @@ A line may be bound to what the player has done: `{ if: 'flag or quest', who, sa
 
 What an option of `choose` brings along (steps, end, hour, book) takes the place of the quest's own. **No quest uses the same step twice running**, and no two quests of one place have the same row of steps.
 
+### How long a visit to a town may last
+
+Whoever plays by themselves takes at most two promises on one visit (four outside a town), and after `ENOUGH` seconds in a town (95, `src/quest/quests.js`) nobody new begins to talk; they still want it next time. The long line may begin at any time, and so may a finger. With that a visit with everything people want lasts 150 to 185 s, without quests 37 to 52 s (`node tools/tests/town.js levels=40`; the test allows 210 and 65).
+
 ### What the game makes of numbers
 
 `gold: 1` is what a place of that level brings in a third of a visit; `xp: 1` the same in experience. A small quest has 1 and 1, a long one 2 and 2, the end of a chain 3 and 3. All of it goes through `src/data/scale.js`; nobody writes a real number into a book. `thing` is an item of good quality at the hero's level with the name and text given; `slot` as in the bag.

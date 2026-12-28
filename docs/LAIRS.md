@@ -102,6 +102,21 @@ Words the engine uses itself, no deed may be called so: fetch look night turn li
 
 In the foe's row: `role: 'guardian', acts: [], stands: 22`. An ordinary guardian says 75, but half of a lair's time is spent getting out of the way: at 22 the first one takes two minutes. Measure it with three classes, one of them weak (`wizard`): 90 to 150 seconds at the level of the land, 240 at the most.
 
+## The man who sells doors
+
+Most quests that lead to a lair begin in lands that are not built yet. So that nobody has to wait for them, **Percy Jamb** stands by the road to the portal in Herrington Hollow. He took the doors of ten horrors off their hinges and has eleven on his cart; each still opens where it used to hang.
+
+- The doors, what he says of each and what he says once somebody has been through: `src/data/doors.js`. A new lair needs a line there. His panel: `doorsShop` in `src/ui/shop.js`. The man himself: `doors` in `TRADES` (`src/data/hollow.js`) and `KEEPERS` (`src/world/town.js`).
+- A door is shut below the level of the lair less two (`EARLY`).
+- **The story comes first**: while the quest that leads to a lair can be played and is not begun or done, its door stays shut ("Somebody wants to ask you first").
+- He costs nothing. Whoever goes through has `G.byDoor` set to the id of the place. The Throne Above looks at it: without the last quest of the story its last scene is not told.
+- Auto-play never goes to him: a great fight is something one chooses.
+- His lines were judged by the comedy writers: [`critics/story/doors_comedy.md`](critics/story/doors_comedy.md). In the test of the town his doors open, and nobody walks through.
+
+## The quiet interface: `G.grand`
+
+While the lord of a lair lives `G.grand` is true (`src/live/vigil.js` sets it wherever the place has `lair: true`; the Throne Above and the Grateful set it themselves). Then finds, vermin and notes wait until afterwards; the names of skills are not called; hints are silent; numbers on the lord are added up and stand beside him; the hero has a pale ring; and whatever the lord says stands in one fixed line under his life bar.
+
 ## The test
 
 ```

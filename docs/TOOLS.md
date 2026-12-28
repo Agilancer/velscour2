@@ -704,6 +704,13 @@ Does his own left arm, or a leg of his, come out through the painted side of his
   node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
 ```
 
+### `tools/tests/given.js`
+
+```text
+WebGPU: things that go before they were ever drawn must not take with them what every shader shares. Two lands, fights, the bag opened and shut; any refusal by the card is a fault. About 45 seconds.
+  node tools/tests/given.js [areas=forsaken_wilds,infernal_forge]
+```
+
 ### `tools/tests/glide.mjs`
 
 ```text

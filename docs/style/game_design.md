@@ -66,6 +66,8 @@ Before writing one, say **which feeling** is new (greed, spite, mischief, pity, 
 - It plays like a good player who is not in a hurry: gathers a pack, uses what fits, steps out of what is told, drinks at a third, opens the chest, goes on.
 - It never stands still for 3 s without a reason one can see, never runs to and fro, never does the same skill five times if it has others.
 - The player may take over at any moment and give it back at any moment, without a mode.
+- It plays the **whole** game and not only the fight: listens to whoever has something to ask, keeps what was promised, goes home when the bag is full, sells, buys, has things hammered, fills the flasks, and chooses the next place with all of that in mind (`src/game/auto.js`, `trade.js`; how it decides: [`../SYSTEMS.md`](../SYSTEMS.md), "Auto").
+- It always says what it is about, in one line under the name. A hero who stands still and says why is patient; one who only stands still is broken.
 
 ## A new land, scenario or class: what it owes the game
 

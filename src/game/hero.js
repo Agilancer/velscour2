@@ -92,7 +92,8 @@ export class Hero extends Unit {
     const b = this.basicK(), t = this.mark(I), R = range(b), g = t ? this.dist(t) - this.r - t.r : 99; if (g < R) { if (this.use(b, t.x, t.z, t)) I.struck = true; return null; } if (t && !hand && (!I.dir || g < 5)) return this.toward(t); if (hand && !I.dir) return null;
     const d = I.dir || { x: Math.sin(this.yaw), z: Math.cos(this.yaw) }, far = Math.min(8, Math.max(2, R)); if (this.use(b, this.x + d.x * far, this.z + d.z * far, null)) I.struck = true; return null;
   }
-  toward(t, far = 50) { const G = this.G, o = { x: 0, z: 0 }, dx = t.x - this.x, dz = t.z - this.z, d = Math.hypot(dx, dz) || 1; if (G.nav.clear(this.x, this.z, t.x, t.z)) { o.x = dx / d; o.z = dz / d; return o; } if (!this.ff || this.ff.t !== t || G.t - this.ff.at > .5) this.ff = { t, at: G.t, f: G.nav.field(t.x, t.z, this.ff?.f, far) }; G.nav.down(this.ff.f, this.x, this.z, o); return o; }
+  /** The way to something, over ground that has been measured out from it as far as `far` goes: further off there is no direction at all (0, 0). */
+  toward(t, far = 50) { const G = this.G, o = { x: 0, z: 0 }, dx = t.x - this.x, dz = t.z - this.z, d = Math.hypot(dx, dz) || 1; if (G.nav.clear(this.x, this.z, t.x, t.z)) { o.x = dx / d; o.z = dz / d; return o; } if (!this.ff || this.ff.t !== t || G.t - this.ff.at > (far > 200 ? 3 : .5)) this.ff = { t, at: G.t, f: G.nav.field(t.x, t.z, this.ff?.f, far) }; G.nav.down(this.ff.f, this.x, this.z, o); return o; }
   /** What could be used now, the longest unused first: nobody wants to watch one button being pressed. */
   choices() {
     const G = this.G, s = this.save, L = (this.lately ||= {}); if (this.wove > 0 && this.mp < this.mpMax * .85 && this.tgt && !this.tgt.F?.boss) { this.wove = 0; return []; }

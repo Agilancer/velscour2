@@ -96,7 +96,7 @@ export class Hands {
   /** Said twice and never again. */
   teach() { const T = this.app.opts.taught, k = this.by === 'pad' ? 'pad' : this.sticks ? 'sticks' : null, G = this.app.G; if (!k || this.told === k || (T[k] || 0) >= 2 || !G.live || G.t < 6 || G.t - (G.vigil.hintT ?? -99) < 7 || this.hud.askQ || this.hud.lord.on) return; this.told = k; T[k] = (T[k] || 0) + 1; G.vigil.hintT = G.t; this.hud.hint(k === 'pad' ? 'Left stick walks, right stick or trigger strikes. Let go, and your hero plays on.' : 'Left thumb walks, right thumb strikes. Let go, and your hero plays on.'); this.app.keep(); }
   /** A hint in the words of the hand that is in use. */
-  words(id, t) { return this.by === 'pad' && SAID[id] !== undefined ? SAID[id] : t; }
+  words(id, t) { return this.by === 'pad' && SAID[id] !== undefined ? SAID[id] : this.by === 'keys' && t ? t.replace(/\btap\b/g, 'click').replace(/\bTap\b/g, 'Click') : t; }
   // ------------------------------------------------------------------------------------------- the controller
   /** Every picture, whatever is on: title, hall, fight or panel. */
   poll(now) {
@@ -106,7 +106,7 @@ export class Hands {
   }
   /** A direction pressed or held: once, then after a moment again and again. */
   step(on, l) { const X = Math.abs(l[0]), Y = Math.abs(l[1]); this.flat = !this.dirK ? X > Y : this.flat ? Y <= X * 1.3 : X > Y * 1.3; const a = this.flat, d = NAMES.find((k) => WAY[k] && on[k]), v = d ? WAY[d] : l[2] > (this.dirK ? .35 : .55) ? (a ? [Math.sign(l[0]), 0] : [0, Math.sign(l[1])]) : null, k = v ? v.join() : ''; if (!v) { this.dirK = ''; return null; } if (k !== this.dirK) { this.dirK = k; this.dirT = this.at + 340; return v; } if (this.at < this.dirT) return null; this.dirT = this.at + 110; return v; }
-  hall(hit, on, l) { const d = this.step(on, l); if (d?.[0]) this.app.step(d[0]); if (hit.lb) this.app.step(-1); if (hit.rb) this.app.step(1); if (hit.a || hit.menu) this.app.enter(); }
+  hall(hit, on, l) { const N = this.app.naming; if (N?.on) { if (hit.a || hit.menu) N.yes(); else if (hit.b) N.close(); else if (hit.x || hit.y || hit.lb || hit.rb) N.another(); return; } const d = this.step(on, l); if (d?.[0]) this.app.step(d[0]); if (hit.lb) this.app.step(-1); if (hit.rb) this.app.step(1); if (hit.y && !$('#hall .pen').hidden) return $('#hall .pen').click(); if (hit.a || hit.menu) this.app.begin(); }
   panel(hit, on, l, r, dt) {
     const H = this.hud, F = this.focus, R = H.panel, W = F.wide; if (hit.b) return key('Escape'); if (hit.menu) return H.close(); if (hit.view) return H.what === 'map' ? H.close() : H.open('map'); if (hit.lb || hit.rb) return H.turn(hit.rb ? 1 : -1); if ((hit.lt || hit.rt) && !W) { const T = [...R.querySelectorAll('.tabs button, .segs button')], i = T.findIndex((b) => b.hasAttribute('aria-current')); if (T.length) T[clamp((i < 0 ? 0 : i) + (hit.rt ? 1 : -1), 0, T.length - 1)].click(); }
     if (W) { let x = l[0], y = l[1]; for (const k in WAY) if (on[k]) { x = WAY[k][0]; y = WAY[k][1]; } const m = Math.min(1, hyp(x, y)); F.roam(R, x, y, 640 * m ** .8 * dt); if (r[2]) W.pan?.(r[0] * 700 * dt, r[1] * 700 * dt); if (on.rt || on.lt) W.near?.(Math.exp((on.rt ? 1.6 : -1.6) * dt)); if (hit.a) F.tip(); } else { const d = this.step(on, l); if (d) F.go(R, d[0], d[1]); if (r[2]) F.scroll(R, r[1] * 900 * dt); if (hit.a) F.act(); }

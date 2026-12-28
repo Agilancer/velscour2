@@ -99,6 +99,14 @@ The page that is opened by tools/review/area_shot.js.
 node tools/review/area_shot.js <out prefix> <seed> <room index or kind,...> [w h quality kit]
 ```
 
+### `tools/review/auto.js`
+
+```text
+What somebody sees who presses Auto and puts the phone down: a picture every time the hero sets about something else, and one every few seconds between.
+  node tools/review/auto.js <outdir> [size=390x844] [class=paladin] [area=herrington_hollow] [lvl=20] [seed=3] [n=16] [every=5] [q=mid]     about a minute; <outdir>/<size>_<area>_00.png ..., and what the page said at each on the screen
+  In the Hollow the hero comes home with a full bag, a full purse and empty flasks, and Auto is pressed with a finger. Elsewhere it is on from the start.
+```
+
 ### `tools/review/bag.js`
 
 ```text
@@ -500,7 +508,7 @@ The same moment of the game drawn by both renderers, WebGL2 and WebGPU, as two p
 Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1] [hands=thumbs] [notch=1]
 hands: sticks (as a phone begins), tap (a finger on the floor and the foe), thumbs (the skills round the thumbs, lying down), pad, pad.ps, pad.ni (a controller, and whose). notch: the safe margins of a phone with a bite out of its glass
 The four sizes: 390x844, 390x664 (a small phone, or a browser with its bars), 844x390, 1280x720
-fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, title
+fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), long (the longest name and the longest promise there are: nothing may jump), shop, dead, hall, name (somebody new is given one), title
 ```
 
 ### `tools/review/ui_all.sh`
@@ -548,6 +556,15 @@ What was made out of the words of src/lands/quick.js holds together, in every la
   node tools/tests/acts.mjs             all lands          node tools/tests/acts.mjs fen_mother        one of them, and everything it is said to be too much like
 Songs: no two places share lead, mode, beat and drone, whether the song stands in data/places.js or in the land's own index.js, and every lead and drone exists. Deeds: no two of a land are the same in shape and matter (a mistake), or in one of shape, matter and rhythm (said, not counted);
 each is told .6 s before; whoever has one has the clip for it. Foes: every deed and every voice is there, the numbers are those of level 1. Rules and voices: they can be made.
+```
+
+### `tools/tests/alone.js`
+
+```text
+Auto is pressed, and nobody touches anything any more. A hero has to do everything there is to do: put on what is better, sell the rest, have things hammered, take on promises and keep them, go out, win, go on or go home, and never stand about.
+  node tools/tests/alone.js                          three journeys and the button side by side, a minute and a half
+  node tools/tests/alone.js part=road class=monk area=forsaken_wilds lvl=8 seed=9 secs=60 [v=1]     one journey: v=1 tells every stop of it
+  node tools/tests/alone.js part=button [class=paladin] [size=390x844] [out=<dir>]                  a full bag, a full purse, and one press on the button in Herrington Hollow
 ```
 
 ### `tools/tests/ankles.mjs`
@@ -904,6 +921,15 @@ Measures how bodies move, in the running rig: node tools/tests/motion.mjs [old=1
   slide  how fast the part of the sole that is on the ground skids over it, m/s, walking and running (0 is perfect)
   pop    the fastest any limb turns from one sixtieth to the next while standing, walking, hitting and being hit, in degrees (over 60 is a jump cut)
 old=1 measures the same bodies with the recordings taken away.
+```
+
+### `tools/tests/name.js`
+
+```text
+Is somebody new asked for a name, and is it theirs from then on?
+  node tools/tests/name.js                                    the rules of names (seconds), then a new hero at 390x844 and at 844x390 side by side, a minute
+  node tools/tests/name.js part=play size=1280x720 [class=monk] [out=<dir>]     one size alone, with real fingers and real keys, and pictures if there is an outdir
+  part=rules     only what may be a name, and what is offered
 ```
 
 ### `tools/tests/night.js`

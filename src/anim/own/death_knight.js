@@ -191,11 +191,7 @@ export default {
       [1, { root: [-0.02, -0.31, 0.07], hips: [16, -50, 3], spine: [23, 9, -3], chest: [-7, -8, -2], neck: [2, 9, -1], head: [-16, 13, -5], kL: [0.09, 0, 0.63], kR: [0.06, 0, -0.32], aR: [-0.32, -0.19, 0.93], fR: [-0.18, 0.82, 0.54], hR: [-0.43, 0.58, 0.69] }]], { fade: 0.1, loop: true }),
     /* dash */
     // the shoulder without the sword goes first, like a door that is being broken in; the slab trails along the ground behind him and ploughs
-    dash: clip(0.42, [[0.02, 'whoosh']], [
-      [0.07, { root: [0.02, -0.35, 0.11], hips: [28, -74, -1], spine: [27, -5, -9], chest: [-5, -24, -8], neck: [-2, 29, -1], head: [-22, 37, -5], kL: [-0.03, 0.07, 0.63], kR: [-0.03, 0, -0.49], aR: [-0.25, 0.07, 0.97], fR: [0.69, -0.08, 0.72], hR: [0.54, -0.36, 0.76] }, 'o'],
-      [0.19, { root: [0.02, -0.41, 0.19], hips: [34, -80, -3], spine: [29, -7, -9], chest: [-3, -26, -8], neck: [-6, 31, -1], head: [-26, 41, -5], kL: [-0.05, 0, 0.25], kR: [-0.05, 0.26, 0.21], aR: [-0.13, 0.28, 0.95], fR: [0.77, -0.05, 0.64], hR: [0.67, -0.15, 0.73] }, 's'],
-      [0.31, { root: [0.02, -0.33, 0.17], hips: [28, -70, -1], spine: [25, -3, -7], chest: [-7, -20, -6], neck: [-2, 25, -1], head: [-22, 35, -5], kL: [-0.03, 0.12, -0.56], kR: [-0.03, 0.05, 0.87], aR: [-0.15, -0.24, 0.96], fR: [0.95, 0.27, 0.16], hR: [0.82, -0.1, 0.57] }, 's'],
-      [0.42, { root: [0, -0.15, 0.01], hips: [8, -60, 3], spine: [13, 9, -5], chest: [-15, -8, -4], neck: [8, 11, -1], head: [-6, 17, -5], kL: [0.07, 0, 0.38], kR: [0.04, 0, -0.23], aR: [0.76, -0.08, 0.64], fR: [-0.77, 0.53, 0.34], hR: [0.39, 0.27, -0.88] }]], { fade: 0.06, full: true }),
+    dash: straight(act('great/run', [[0, .02], [.42, .46]], [[.02, 'whoosh']], { fade: .06, out: .24, full: true, flat: true }), [[0, [0, 0, 0]], [.08, [-6, 0, 0], [0, .01, .04]], [.30, [-6, 0, 0], [0, .01, .04]], [.42, [-12, 0, 0]]]),
     /* leap */
     // two hundredweight learn to fly: he sinks under the slab, it goes up first and drags him off the ground, the knees come up under him; then it falls and he hangs on it, and the floor takes both
     leap: clip(0.98, [[0.1, 'jump'], [0.58, 'hit']], [

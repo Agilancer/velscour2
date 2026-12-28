@@ -1,4 +1,30 @@
 // Measured while the models were built: tools/blend/quickplace.py writes it, nobody else. What the land wants otherwise it says in its kit.
 export const things = {
-
+  walls: 'v_cove_wall_a v_cove_wall_b v_cove_wall_c',
+  posts: 'v_cove_post',
+  stubs: 'v_cove_stub',
+  low: 'v_cove_low',
+  beyond: 'v_cove_beyond',
+  weeds: 'v_cove_weed',
+  small: 'v_cove_barrel v_cove_crate v_cove_shells v_cove_anchor v_cove_basket v_cove_bottles v_cove_bones v_cove_chest',
+  stair: 'v_cove_stair',
+  lamps: { stand: 'v_cove_lamp_a', floor: 'v_cove_lamp_c' },
+  shine: {
+    v_cove_lamp_a: [1.9, '#e6e650', 0],
+    v_cove_lamp_c: [0.35, '#8c96ff', 0, 0, 0.06],
+    v_cove_false: [2.46, 'CANDLE', 0, 0.68, 0],
+    v_cove_hull: [0.35, 'CANDLE', 0, 0.1, 0.76],
+    v_cove_great: [3.38, 'CANDLE', 0, 0, 0.85],
+  },
+  sizes: { v_cove_post: 1.25, v_cove_stub: 1.16, v_cove_lamp_a: 0.2, v_cove_lamp_c: 0.34, v_cove_barrel: 0.33, v_cove_crate: 0.8, v_cove_shells: 0.39, v_cove_anchor: 0.56, v_cove_basket: 0.4, v_cove_bottles: 0.43, v_cove_bones: 0.76, v_cove_chest: 0.5, v_cove_false: 0.85, v_cove_hull: 2.22, v_cove_great: 3.46 },
+  brittle: {
+    v_cove_barrel: ['wood', 12, 0.33, 0.95, { along: 'y', top: true, fill: ['rats'] }],
+    v_cove_crate: ['wood', 11, 0.8, 0.72, { top: true }],
+    v_cove_shells: ['bone', 14, 0.39, 0.26, { goods: 'dust', rich: [0.6, 0.5, 2] }],
+    v_cove_anchor: ['iron', 10, 0.56, 1.22, { big: true }],
+    v_cove_basket: ['straw', 11, 0.4, 0.84, { fill: ['rats'] }],
+    v_cove_bottles: ['glass', 12, 0.43, 1.11, { spill: 'wine', mix: 'wood', rich: [0.6, 0.4, 0.8] }],
+    v_cove_bones: ['bone', 16, 0.76, 0.49, { rich: [0.6, 1, 1.8], fill: ['rats'] }],
+    v_cove_chest: ['wood', 12, 0.5, 0.5, { rich: [6, 2.5, 3] }],
+  },
 };

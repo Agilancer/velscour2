@@ -9,14 +9,14 @@ export const things = {
   shine: {
     v_keel_lamp_a: [1.19, '#ffb468', 0, 0.33, 0.08],
     v_keel_lamp_c: [0.65, '#ff9a4c', 0],
-    v_keel_gun: [1.82, 'CANDLE', 0, 0, -0.75],
+    v_keel_gun: [1.4, 'CANDLE', 0, 0, -0.75],
     v_keel_great: [0.35, 'CANDLE', 0, -1.5, 1.7],
   },
   wicks: {
     v_keel_lamp_c: [4, 0.13, [[0, 0.307, 0, 1], [0.096, 0.284, 0.149, 0.7], [-0.177, 0.284, 0.007, 0.7], [0.083, 0.284, -0.157, 0.7]]],
-    v_keel_gun: [4, 0.13, [[0, 1.717, -0.75, 1], [0.055, 1.712, -0.72, 0.6], [-0.054, 1.712, -0.718, 0.6], [-0.001, 1.712, -0.813, 0.6]]],
+    v_keel_gun: [4, 0.13, [[0, 1.268, -0.75, 1], [0.071, 1.261, -0.712, 0.6], [-0.069, 1.261, -0.709, 0.6], [-0.001, 1.261, -0.83, 0.6]]],
   },
-  sizes: { v_keel_post: 0.63, v_keel_stub: 0.63, v_keel_lamp_a: 0.23, v_keel_lamp_c: 0.43, v_keel_barrel: 0.6, v_keel_crate: 0.96, v_keel_bucket: 0.51, v_keel_sack: 0.7, v_keel_chest: 0.43, v_keel_bundle: 0.59, v_keel_wheel: 0.55, v_keel_shot: 0.37, v_keel_sail: 2.72, v_keel_gun: 1.09, v_keel_great: 3.29 },
+  sizes: { v_keel_post: 0.63, v_keel_stub: 0.63, v_keel_lamp_a: 0.23, v_keel_lamp_c: 0.43, v_keel_barrel: 0.6, v_keel_crate: 0.96, v_keel_bucket: 0.51, v_keel_sack: 0.7, v_keel_chest: 0.43, v_keel_bundle: 0.59, v_keel_wheel: 0.55, v_keel_shot: 0.37, v_keel_sail: 2.72, v_keel_gun: 1.07, v_keel_great: 3.29 },
   brittle: {
     v_keel_barrel: ['wood', 12, 0.6, 0.61, { along: 'y', top: true, fill: ['rats'] }],
     v_keel_crate: ['wood', 11, 0.95, 0.66, { top: true }],

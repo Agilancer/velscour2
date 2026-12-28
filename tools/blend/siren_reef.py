@@ -30,8 +30,8 @@ def _(g):
 @make
 def v_siren_suitor(): return QB.body('v_siren_suitor', tall=1.95, wide=.85, gaunt=.8, lean=12, head='noseless+tallhat', wears=[('breeches', ('dun', (.07, .08, .11))), ('shirt', 'linen'), ('coat', ('dun', (.06, .09, .13))), 'boots'], R='crook', skin=(.42, .56, .56), grows=[('coral', 'shoulders', 5, 1.2), ('barnacle', 'back', 8)], blood=.4)
 @make
-def v_siren_throat(): return QT.beast('v_siren_throat', 'rooted', like='pod', size=1.25, tall=1.25, hide='stone', tone=(1.9, .72, .52), petal=(.62, .16, .30), lashes=5, grows=[('coral', 'neck', 8, 1.5), ('tooth', 'head', 10, 1.4)], blood=.4)
+def v_siren_throat(): return QT.beast('v_siren_throat', 'rooted', like='pod', size=1.25, tall=1.25, hide='stone', tone=(1.9, .72, .52), petal=(.62, .16, .30), lashes=5, grows=[('branch', 'neck', 8, 1.5), ('tooth', 'head', 10, 1.4)], blood=.4)
 @make
 def v_siren_ball(): return QT.beast('v_siren_ball', 'roller', like='ball', size=1.05, hide='chitin', tone=(.36, .16, .46), grows=[('spine', 'all', 44, 1.9)], eyes='cold', blood=.3)
 @make
-def v_siren_choir(): return QT.beast('v_siren_choir', 'blob', like='heap', size=2.05, hide='stone', tone=(1.7, .62, .46), wide=1.2, tall=1.15, arms=4, eyes='cold', grows=[('coral', 'crest', 14, 2.4), ('tooth', 'all', 20, 2.0), ('skull', 'flanks', 6, 1.6), ('barnacle', 'flanks', 10, 1.8)], guardian=True, blood=.4)
+def v_siren_choir(): return QT.beast('v_siren_choir', 'blob', like='heap', size=2.05, hide='stone', tone=(1.7, .62, .46), wide=1.2, tall=1.15, arms=4, eyes='cold', grows=[('branch', 'crest', 14, 2.4), ('tooth', 'all', 20, 2.0), ('skull', 'flanks', 6, 1.6), ('barnacle', 'flanks', 10, 1.8)], guardian=True, blood=.4)

@@ -8,7 +8,7 @@ ground('buoy_c', 'deck', '#16141c #54505c #645e68 #7c3024', wide=14, trodden=.5,
 wall('v_buoy_wall_a', 'iron', '#a4452f #6a2c22 #4a2c24 #a88a50', has='window:-1.1 lit:1.1 pipe', size=1.2, crown='rail'); wall('v_buoy_wall_b', 'pipes', '#6c6680 #a4452f #4c4860 #2c2a36', has='vent', crown='torn')
 post('v_buoy_post', 'girder', '#8c3c2a'); stub('v_buoy_stub', 'girder', '#8c3c2a'); low('v_buoy_low', 'railing', '#b8a890'); stair('v_buoy_stair', 'iron', '#8c4030')
 lamp('v_buoy_lamp_a', 'lantern', '#ffb040', '#2c2a34', foot='pole'); lamp('v_buoy_lamp_b', 'lantern', '#ffb040', '#2c2a34', on='wall'); lamp('v_buoy_lamp_c', 'jar', '#ffb040', '#6a5a40', on='floor')
-small('v_buoy_barrel', 'barrel', '#8a3e2c'); small('v_buoy_crate', 'crate', '#6c6478'); small('v_buoy_jar', 'jar', '#b48a3c'); small('v_buoy_bucket', 'bucket', '#8c8498', with_='slime'); small('v_buoy_nest', 'nest', '#84806c', eggs='egg'); small('v_buoy_anchor', 'anchor', '#7a3626'); small('v_buoy_shroud', 'shroud', '#b0a8b4'); small('v_buoy_books', 'books', '#6a3a34')
+small('v_buoy_barrel', 'barrel', '#8a3e2c'); small('v_buoy_crate', 'crate', '#6c6478'); small('v_buoy_jar', 'jar', '#b48a3c'); small('v_buoy_bucket', 'bucket', '#8c8498', with_='slime'); small('v_buoy_nest', 'nest', '#84806c', eggs=3); small('v_buoy_anchor', 'anchor', '#7a3626'); small('v_buoy_shroud', 'shroud', '#b0a8b4'); small('v_buoy_books', 'books', '#6a3a34')
 @thing('v_buoy_float')
 def _(g):
     """A marker brought in to be painted, forty years ago."""

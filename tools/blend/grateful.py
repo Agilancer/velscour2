@@ -16,7 +16,7 @@ def kneeling(h=1.9, wide=1., arm=1., leg=1., drop=.42, lean=0., neck=1., ahead=0
     return at
 Q.joints = kneeling
 
-def pool(b, st, trim='gr_ermine', open_=34., top=.06, reach=(.30, .40, .95), band=0., folds=11, torn=.25, waist=None, puff=0., lining=None, tris=3600, tails=46, bones=True, front_y=None):
+def pool(b, st, trim='gr_ermine', open_=34., top=.06, reach=(.30, .40, .95), band=0., folds=11, torn=.25, waist=None, puff=0., lining=None, tris=3000, tails=46, bones=True, front_y=None):
     """What falls from the hips of somebody who kneels: down to the floor, out over it, and behind him as a train. open_: degrees to either side of the middle that stay open in front, so that one sees the knees; reach: how far it lies out in front, at the side, behind; band: how much of its end is the trimming."""
     T, at, k, g = b.T, b.at, b.k, b.g; h = at['hips']; fl = FLOOR * k; nu, nv = 60, 26; a0 = math.radians(open_); y0 = h[1] + top * k; A = np.linspace(a0, TAU - a0, nu + 1); R0 = []
     for a in A: d = V3(math.sin(a), 0, math.cos(a)); x, _ = b.hit(V3(0, y0, h[2]), d); R0.append(min((float((x - h) @ d) if x is not None else .15 * k) + .016 * k, (waist or .24) * k * b.wide))

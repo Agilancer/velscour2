@@ -158,10 +158,10 @@ It says how long the fight was and when the stages came, how often the hero fell
 
 **At 70 percent** he shows what he has lain on: the caravan comes up out of the sand. **At 35 percent** the wind that buried them is back. **The end:** he lies down, asks "Was I good?", and is told. He leaves The Saddle Nobody Took Off.
 
-- **Measured** (level 24): paladin 134 to 137 s, wizard 164 to 176 (fell once in two walks), barbarian 145; ten levels above 118, 167, 109.
+- **Measured** after round 22 (level 24): paladin 118 and 156 s (two walks), wizard 152, barbarian 111; paladin ten levels above 53, which is short.
 - **After round 22** (new engine, half cured, auto-play that cannot die): wizard 154 s; paladin and barbarian not measured again.
 - **Open**: her face is still in the dark under the hut in the first stage; the water's bank reads as a stone kerb from above; the head goes under before the last picture; blood on her not looked at closely.
-- **Not good yet:** on auto he fights from the middle, so the carts are seldom used by anybody but the sand. No round of the three critics has been held on its models.
+- **Not good yet:** on auto he fights from the middle, so the carts are seldom used by anybody but the sand. A cart can stand before him in the last picture, and his rear touches its left edge on an upright phone. The three critics have not seen what was changed after round 22.
 
 ## Noon (`noon_field`, level 56, `src/lands/lairs/noon.js`)
 
@@ -181,8 +181,8 @@ What comes over the wall is **a hired man, whole**. He lands, sits up after a mo
 
 **To press:** the dinner gong. Both sides stop for dinner, and so do the dead. **At 70 percent** they go through the wall, and the besiegers' bean field is part of the yard. **At 35 percent** the yard gets up, for all of it is them. **The end:** they fly home over the wall, one after another. One stays, who had only been asleep, and asks whether it is Thursday. The board that said NO NEWS says NO NOON. He leaves The Paymaster's Key.
 
-- **Measured** (level 56): paladin 120 to 133 s, wizard 204 to 229, barbarian 92 to 105; ten levels above 158 to 187, 241, 113. The wizard is at the very edge of what is allowed.
-- **Not good yet:** the dearest of the three to draw: 140 to 210 thousand triangles and 70 to 100 draws, against 56 to 92 thousand and 43 to 66 with the guardian of the Forsaken Wilds. That is far below what a phone may carry, and more than the quarter that was allowed. The washing and the yard are dark when seen on a wide screen. No round of the three critics has been held on its models.
+- **Measured** after round 22 (level 56): paladin 106 to 116 s, wizard 156 (175 before `LASTS` was 112), barbarian 102 to 110; paladin ten levels above 125, which is no quicker than at the right level.
+- **Not good yet:** what he costs to draw has not been measured again since he was made lighter (34,600 triangles). Some of his men still hang with loose limbs. The three critics have not seen what was changed after round 22.
 
 ## The Empty Heaven (`silent_throne`, level 78, `src/lands/lairs/throne.js`)
 
@@ -202,9 +202,9 @@ What comes over the wall is **a hired man, whole**. He lands, sits up after a mo
 
 **To press:** the bowl. Whoever lights it makes him believe that she is in, and he goes to look. **At 70 percent** he lets go of the outer floor, which he had been holding up. **At 35 percent** he has one wing left, sits down on the rim of the bowl and burns altogether; the crack in the bowl can be pressed then ("Oh. You do know."), and the green light comes two seconds before the dark. **The end:** it is dark, and an old man in a gold coat sits on the steps: "I only wanted somebody to be in." He does not burst. The wing that is left has gone out. Whoever comes with the quilt finds him sitting there. He leaves What the Tenth Was For.
 
-- **Measured** (level 78): paladin 91 to 115 s, wizard 158, barbarian 89; ten levels above 100, 216, 97. Who is quicker than a minute and a half finds him up to 45 parts in a hundred harder for it (`amp` in `idle`), and every time somebody has lit the bowl counts five seconds; who is slow notices nothing.
+- **Measured** after round 22 (level 78, life 1.15, `LASTS` 118): paladin 106 s, wizard 157, barbarian 84: the slowest needs 1.9 times as long as the quickest, and 1.6 is allowed. Tried and taken back: life 1.24 with `LASTS` 95 gave 94, 182, 87, and 61 for a paladin ten levels above. Who is quicker than a minute and a half finds him up to 45 parts in a hundred harder for it (`amp` in `idle`), and every time somebody has lit the bowl counts five seconds; who is slow notices nothing.
 - **The wings act, not the arms** (`hold9`): spread and trembling for `warm`, shut and then shaken three times for `feathers`, one side folded while the other sweeps for `tidy`, drawn in and thrown back for `swoop`, brought round to the front for `closer`. When he turns his back to the eye they lie down behind him, so that they never stand before the hero. He sinks when he is hit, and a feather stays on the floor after every `warm`.
-- **Not good yet:** draws up to 77 and 120 thousand triangles, which is more than the quarter above a guardian's fight that was allowed, though far below what a phone may carry. The quest `y_quilt` says he had two wings when one came in; here he has nine. The Comet Road, from which one comes here, is not built yet. No round of the three critics has been held on his models.
+- **Not good yet:** draws up to 77 and 120 thousand triangles, which is more than the quarter above a guardian's fight that was allowed, though far below what a phone may carry. The quest `y_quilt` says he had two wings when one came in; here he has nine. The Comet Road, from which one comes here, is not built yet. The three critics have not seen what was changed after round 22.
 
 ## Somebody who stays where he is: `src/lands/lairs/huge.js`
 

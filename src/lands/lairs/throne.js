@@ -41,11 +41,11 @@ const DEEDS = {
   rise: deed(3.4, [[1.6, 'cast']], [[0, { ...SAT, spine: [10, 0, 0], chest: [18, 0, 0], neck: [12, 0, 0], head: [26, 0, 8], arms: [.30, -.80, .52], fores: [-.40, -.20, .90] }], [.7, { ...SAT, chest: [16, 0, 0], head: [24, 0, 6] }], [1.1, { ...SAT, chest: [2, 0, 0], neck: [0, 0, 0], head: [-6, 0, 0] }, 'o'], [1.9, { root: [0, -.10, .02], hips: [4, 0, 0], kL: [.05, 0, .06], kR: [.05, 0, .10], spine: [2, 0, 0], chest: [6, 0, 0], ...ARMS }], [2.6, { root: [0, 0, 0], hips: [0, 0, 0], kL: [0, 0, 0], kR: [0, 0, 0], spine: [-4, 0, 0], chest: [-12, 0, 0], head: [-10, 0, 0], arms: [.90, .10, .40], fores: [.84, .40, .30], hands: [.80, .50, .2] }, 'o'], [3.3, { ...ARMS, spine: [0, 0, 0], chest: [0, 0, 0], head: [0, 0, 0] }]], { full: true }),
 };
 export const moves = people({ [AURION]: { gait: 'glide', idle: 'calm', boss: 1, weight: 1, feel: 'calm', atk: 'sweep', atk2: 'backhand', skirt: 1, own: { clips: DEEDS } } });
-export const FOES = foes({ [AURION]: { name: 'Aurion', title: 'He says that it burns', role: 'guardian', acts: [], tall: 1.45, r: 1.0, pace: .9, life: 1.24, stands: 25, blood: .8, voice: AURION, hits: [{ clip: 'atk', range: [-3, 2.6], cd: 3.0, hit: { arc: 140, r: 2.9, knock: 7 } }] } });
+export const FOES = foes({ [AURION]: { name: 'Aurion', title: 'He says that it burns', role: 'guardian', acts: [], tall: 1.45, r: 1.0, pace: .9, life: 1.15, stands: 25, blood: .8, voice: AURION, hits: [{ clip: 'atk', range: [-3, 2.6], cd: 3.0, hit: { arc: 140, r: 2.9, knock: 7 } }] } });
 
 // ------------------------------------------------------------------------------------------------ what he does
 export class Aurion extends Lair {
-  static NEEDS = [HEARTH, WING, SPENT, SLAB, NIGHT, QUILL]; static SEAT = [0, 1.1]; static YAW = Math.PI / 4; static SLEEPS = 'sits'; static ROW = { tall: 1.45 }; static UP = 3.9; static SAID = 2.2; static EYE = [1.22, 1.24, 1.30]; static EDGE = [.7, .35, 2.4]; static ENDS = .72; static LIPS = .5; static LASTS = 95; static OUT = [0, -6];
+  static NEEDS = [HEARTH, WING, SPENT, SLAB, NIGHT, QUILL]; static SEAT = [0, 1.1]; static YAW = Math.PI / 4; static SLEEPS = 'sits'; static ROW = { tall: 1.45 }; static UP = 3.9; static SAID = 2.2; static EYE = [1.22, 1.24, 1.30]; static EDGE = [.7, .35, 2.4]; static ENDS = .72; static LIPS = .5; static LASTS = 118; static OUT = [0, -6];
   static SONG = [
     [['warm', .9], ['feathers', .9], ['dims', 1.2], ['tidy', .8], ['swoop', .9], ['warm', .8]],
     [['swoop', .7], ['closer', .8], ['dims', 1.0], ['warm', .7], ['feathers', .7], ['tidy', .6]],

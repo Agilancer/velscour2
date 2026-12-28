@@ -46,8 +46,8 @@ const hut = (b, i) => {
 const HAIR = ['L', 'R'].map((q) => ({ bones: [1, 2, 3].map((n) => `hair${n}${q}`), stiff: 5, grav: 1.6, drag: 2.6, max: 78, wind: .2 }));
 const MOVES = huge(MOTHER, { breath: 1.1, chains: HAIR, clips: CLIPS, live, born: (b) => { b.free.hut = hut; } });
 export const DEEDS = acts({
-  lm_rain: { shape: 'rain', of: 'mud', n: 9, R: 6.5, r: 1.55, gap: .15, how: 'strew', tell: 1.0, dmg: .85, slow: 30, edge: [2.3, .9, .3] },
-  lm_star: { shape: 'rain', of: 'stars', n: 8, R: 6, r: 1.5, gap: .24, how: 'ring', tell: 1.35, dmg: .95, plain: true, c: [2.6, 1.9, .5], edge: [2.4, 1.6, .35] },
+  lm_rain: { shape: 'rain', clip: 'shakes', of: 'mud', n: 9, R: 6.5, r: 1.55, gap: .15, how: 'strew', tell: 1.0, dmg: .85, slow: 30, edge: [2.3, .9, .3] },
+  lm_star: { shape: 'rain', clip: 'takes', of: 'stars', n: 8, R: 6, r: 1.5, gap: .24, how: 'ring', tell: 1.35, dmg: .95, plain: true, c: [2.6, 1.9, .5], edge: [2.4, 1.6, .35] },
 });
 export const FOES = foes({ [MOTHER]: { name: 'The Mire Mother', title: 'She has all his rent', role: 'guardian', acts: ['lm_rain', 'lm_star'], clips: { lm_rain: 'shakes', lm_star: 'takes' }, tall: 1.62, r: 3.2, pace: 0, life: 1, stands: 17, blood: .7, rooted: true, voice: 'lair_mire', hits: [{ clip: 'atk', range: [-6, 2.4], cd: 4.2, hit: { arc: 150, r: 2.6, knock: 7 } }] } }, DEEDS);
 

@@ -593,6 +593,13 @@ Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there t
 kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
 ```
 
+### `tools/tests/choice.js`
+
+```text
+Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can fail must end in a game that runs on WebGL2, and be remembered for a week.
+  node tools/tests/choice.js        under a minute; each case is a browser of its own
+```
+
 ### `tools/tests/cull.js`
 
 ```text

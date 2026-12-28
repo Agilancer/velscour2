@@ -2384,6 +2384,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellgrounds.py`
 - `tools/blend/black_wood.py`
 - `tools/blend/blackfen_hold.py`
+- `tools/blend/caravan_road.py`
 - `tools/blend/charcoal_camp.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
@@ -2395,6 +2396,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/drownmill_beasts.py`
 - `tools/blend/drownmill_folk.py`
 - `tools/blend/ears.py`
+- `tools/blend/emerald_mirage.py`
 - `tools/blend/fairy_ring.py`
 - `tools/blend/far.py`
 - `tools/blend/fetid_culverts.py`
@@ -2403,6 +2405,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/folk.py`
 - `tools/blend/gallowmarsh.py`
 - `tools/blend/gallows_oak.py`
+- `tools/blend/golden_expanse.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
 - `tools/blend/hanging_folk.py`
@@ -2423,6 +2426,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/ninth_bell.py`
 - `tools/blend/ossuary_ground.py`
 - `tools/blend/plague_sewers.py`
+- `tools/blend/pyramid_khepra.py`
 - `tools/blend/quickbeast.py`
 - `tools/blend/quickbody.py`
 - `tools/blend/quickground.py`
@@ -2432,6 +2436,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quicksmall.py`
 - `tools/blend/quickthing.py`
 - `tools/blend/quickwalls.py`
+- `tools/blend/red_erg.py`
 - `tools/blend/reedmaze.py`
 - `tools/blend/rootmaze.py`
 - `tools/blend/run.py`

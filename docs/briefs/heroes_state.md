@@ -10,35 +10,46 @@ At the owner's word ("use the same process for the rest of the player characters
 5. **The dead lie**: their cloth sinks on them, the Dragoon's wings and the Sorcerer's ring of moons fold (`tools/rig/joint.py`, `flop()`).
 6. **Hands that hold**: foils and daggers up under the guard, thumbs round the haft (`tools/rig/thumb.py`). **Loose cloth** hung on what it grows from in seven suits (`tools/rig/bind.py`). The Carrion Witch's coarse figure, torn since her first day, made anew (`tools/forge/coarse.py`).
 
-## The critics (round 20, [folder](../critics/round20), `motion_<trade>_<group>.md`)
-| Hero | Artist | Animator | Designer | | Wishes of the round |
-|---|---|---|---|---|---|
-| Gunner | 8.5 | 8.5 | 8 | approved | cured |
-| Bard | 8 | 8 | 8 | approved | cured |
-| Dragon Knight | 8.5 | 8 | 8 | approved | cured |
-| Barbarian | 8.5 | 8.5 | 8 | approved | cured |
-| Necromancer | 8.5 | 8.5 | 8.5 | approved | cured |
-| Boomerang Knight | 8.5 | 8 | 8 | approved | cured |
-| Vampire | 8.5 | 8 | 8 | approved | cured |
-| Monk | 8.5 | 8.5 | 8.5 | approved | cured |
-| Wizard | 8.5 | 8 | 8 | approved | cured |
-| Rogue | 8.5 | 8.5 | 8.5 | approved | cured |
-| Ninja | 8.5 | 8 | 8 | approved | cured |
-| Totem Master | 8 | 8.5 | 8 | approved | cured |
-| **Death Knight** | 8.5 | 8.5 | **7.5** | **sent back** | cured on the branch `claude/heroes-free-moves`, clean in every body test, seen by no critic; until he is approved the game plays the moves he had before, on the new rig: stand 48 cm wide, run 1 cm, two ankles, two pairs of near doubles (`twins.mjs`), three blows a little snatched |
-| Dragoon | 8.5 | 8.5 | 8.5 | approved | cured |
-| Lancer | 8 | 8.5 | 8.5 | approved | cured |
-| Ranger | 8 | 8.5 | 8.5 | approved | cured |
-| Carrion Witch | 8 | 8 | 8 | approved, no must | open |
-| Arcane Sorcerer | 8.5 | 8.5 | 8.5 | approved, no must | open |
-| Slime Lord | 8 | 8 | 8 | approved, no must | open |
+## The critics
+**Round 21 ([folder](../critics/round21), `motion_<trade>_<group>.md`), the confirming round: all twenty approved by all three, no must.** Before it round 20 ([folder](../critics/round20)): eighteen of nineteen, the Death Knight sent back (7.5 from one); his new moves are in the game since.
 
-"Cured" means: seen by its maker and clean in every body test. **What was cured has been seen by no critic yet**: a confirming round for all twenty is the next step.
+| Hero | Artist | Animator | Designer |
+|---|---|---|---|
+| Paladin | 8.5 | 8 | 8.5 |
+| Death Knight | 8.5 | 8.5 | 8 |
+| Rogue | 8.5 | 8.5 | 8.5 |
+| Ninja | 8.5 | 8.5 | 8.5 |
+| Totem Master | 8.5 | 8.5 | 8 |
+| Carrion Witch | 8.5 | 8 | 8 |
+| Slime Lord | 8 | 8 | 8 |
+| Arcane Sorcerer | 8.5 | 8.5 | 8.5 |
+| Monk | 8.5 | 9 | 8.5 |
+| Wizard | 8.5 | 8.5 | 8 |
+| Barbarian | 8.5 | 8.5 | 8 |
+| Gunner | 8.5 | 8.5 | 8 |
+| Bard | 8.5 | 8.5 | 8.5 |
+| Dragoon | 8.5 | 8.5 | 8.5 |
+| Dragon Knight | 8.5 | 8.5 | 8.5 |
+| Ranger | 8.5 | 8.5 | 8.5 |
+| Necromancer | 8.5 | 8.5 | 8.5 |
+| Vampire | 9 | 8.5 | 8.5 |
+| Boomerang Knight | 8.5 | 8.5 | 8.5 |
+| Lancer | 8.5 | 8.5 | 8.5 |
+
+One thing was changed after the pictures of round 21 were taken: the Death Knight's way home from Rune Strike (one key, a wrist that bent too far at .77). Its maker has looked at it, no critic has.
 
 ## Next
-1. The Death Knight's new file (`src/anim/own/death_knight.js` on `claude/heroes-free-moves`) before the critics; in when all three approve.
-2. Witch, Sorcerer, Slime Lord: what round 20 would like. All three: loose end pieces of cloth go on moving when the body lies still; the crown of the head where the body is deepest; what the left hand carries hangs before the body. Witch: the crook lies behind her nape in the first blow. Sorcerer: Sun Slam, Heaven's Map, Gravity Bolt, Constellation and Lunar Tide are one picture; the wand arm is stiff behind him in the run. Slime Lord: nothing is devoured in Devour Whole; the mace idles in Sludge Beam; Gelatinous Wall and Cell Split are one movement up to the hit.
-3. All sheets anew (`bench.mjs`), then the confirming round.
+Nothing has to be done. What the critics would still like, shared by many, worst first (each hero's own list is in the folder of round 21):
+1. **Hair instead of a face** from the game's camera where a body is deepest: the neck should give back two thirds of the bend, the depth should come from the knees. Named for nearly every hero, mostly in great strokes and in the skills of the mouth.
+2. **Holds that do not live:** two to five equal pictures after a hit or a cast. Never the same key twice: hips 4 cm lower and back, the weapon's tip runs on 10 to 15 cm, the head last.
+3. **Skills of one hero that end in the same picture:** Paladin Heaven's Fury, Beacon of Valor, Avatar of Dawn; Witch Unkindness, Puppeteer, Moon Moths, Lantern Procession; Slime Lord Slime Pool, Spawn Slimeling; Wizard Frost Nova, Ice Armor, Static Field; Barbarian Cleave, Executioner, Battle Command, Bloodbath; Gunner great stroke, Annihilator Beam, Rocket Launcher; Death Knight three signs, Dancing Rune Weapon beside Dark Transformation.
+4. **What the left hand carries hangs before the body:** Witch's lantern, Slime Lord's jar, Sorcerer's orb. Elbow 15 to 20 degrees further out.
+5. **The dead:** strips that came to rest in the wrong place (Slime Lord and Sorcerer, `die2`), a boot upright beside the hip (Witch, `die2`), the Bard's hem.
+6. Great strokes of Wizard and Gunner are small beside the Barbarian's.
+7. **The hit and the picture are .03 to .15 s apart:** Witch fourth and fifth blow, Slime Lord fourth blow and Devour Whole, Sorcerer Star Chart; the Paladin's Falling Sword the other way round.
+8. **Cloth that stands off like a board:** the Paladin's coat tail, the Slime Lord's right skirt panel, the Witch's flap at the waist: a second bone in the lower half.
+
+**Not judged in round 21, because no sheet shows them:** how the Paladin puts his weapons away, and the Necromancer's `pray`.
 
 ## Still not good, hero by hero
 - **All but the Paladin** keep the weapon in the hand at peace.
@@ -57,7 +68,7 @@ At the owner's word ("use the same process for the rest of the player characters
 - **Totem Master:** the pole passes before the face in the fourth blow (.42, .71); in the walk its foot stays 2 to 5 cm over the floor (`arms.js` sets it down only when he stands).
 - **Lancer:** dead, his lance lies 2 to 4 cm further off than `fallen.mjs` likes, on some throws of the dice. The door covers him for a moment in the signature (.70); from straight in front his guards are mostly door.
 - **Ranger:** fourth and second shot near each other from above; at full draw one sees hair; the quiver is stiff when she falls; the right hand is a hook.
-- **Paladin:** three ankles in skills (Falling Sword, Dawnblade, Condemn) and a boot that trembles in Dawnblade, since the common ankle cure.
+- **Paladin:** the shield hangs a little wrong in 4 of 109 dressings at peace (`stowed.mjs`); his leg is 7 cm in the shield for .07 s as he gets up.
 - **Other suits** of these heroes were measured for loose cloth, not looked at. Most suspect: Gunner Broadside; Necromancer Skeletonkeys, Ledgerlord, Indexer, Waxseal, Bonelace; Totem Master Stormantler, Raindrummer, Standingstone; Death Knight Oldcolours, Hourglass, Coffinlid; Ranger Orchid, Owlhour; Bard Ruffmaster, Pipeorgan, Stringwing. The Sorcerer's Ninemoons lies up to 35 cm in the floor when he is dead.
 
 ## To know before touching them

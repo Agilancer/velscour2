@@ -22,6 +22,7 @@ export const LATER = {
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
+  bellmourn: () => import('./bellmourn/index.js'),
   black_wood: () => import('./black_wood/index.js'),
   throne_above: () => import('./throne_above/index.js'),
   ...DENS,

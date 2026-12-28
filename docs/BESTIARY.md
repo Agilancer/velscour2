@@ -292,6 +292,28 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## Bellmourn: do not stop ringing
+
+A town, not a fight: nobody here is a foe. A street of tarred timber climbs in snow round a square, from the gate over three flights of stairs to the barred road to Phobos. Over the square stands the Long Frame: sixty bells, four of them great enough to have bodies of their own, five places to stand, four ringers. The fifth rope is pale, goes up through the roof into the snow, and is fastened to nothing that belongs to the town. Four bells ring in changes, and after every fourth stroke there is a hole where the fifth would be.
+
+What everybody does: Cecily Orrell reads a name, the four toll it together, everybody covers his ears, and snow comes down off the roofs. When one shift hands the rope to the next, nothing rings for a breath; then one hears the other bell, higher up, that nobody hung. Everybody looks at his shoes; the two at the rope look at each other; the dead man and the child look up. A tap on the pale rope: the hero rings, the hole is filled, and somebody brings a small thing from the house of whoever was read.
+
+| Who | Trade |
+|---|---|
+| Ingrith Hallow, the Bell-Warden | the captain, under the Frame with her list |
+| Benedikt Greel, bell founder | weapons |
+| Odile Berg, felt maker | armour |
+| Ketil Rowe, tongue wright | the smith |
+| Theodora Quill, candle maker | enchanting |
+| Griselda Stoll, ear drops | potions |
+| Eugenia Voss, on her trunks | gems |
+| Mordecai Tode, unclaimed luggage | games of chance |
+| Brother Hush, confession | the chorus |
+
+Nineteen more stand at the ropes and round them, and Henrik Stoll when he has come down again. Who they are stands in the book of the Peaks (`src/data/quests/peaks.js`), what they do with their hands in `src/lands/bellmourn/people.js`. Made by `src/lands/quicktown.js` (a drawn plan, always the same) and `tools/blend/bellmourn.py`; put right by hand in `src/lands/bellmourn/index.js`. For quests: `G.town.breath()` stops the bells for three seconds. Felt lies over every pair of ears but the child's (`v_bellm_ears`).
+
+**No critic has seen this place.**
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

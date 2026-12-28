@@ -436,7 +436,7 @@ export const QUESTS = [
     offer: [['folk_greta', 'That is nobody\'s. I measured wrong.'], ['folk_greta', 'I never measure wrong. Take it away, would you?'], ['folk_greta', 'I have had the axe to it twice. I cannot do it.']],
     yes: 'I will take it away.', no: 'Let it stand.',
     steps: [
-      { do: 'carry', what: 'l_small_coffin', name: 'A small coffin', rule: 'whole', to: 'house', label: 'Take it down the lane, to the last house', lines: { up: ['It is very well made. It weighs next to nothing.', 'All down the lane they take off their hats. Nobody asks.'], out: 'Four people who come up to your belt take it out of your arms.' } },
+      { do: 'carry', what: 'l_small_coffin', name: 'A small coffin', rule: 'whole', to: 'house', hush: true, label: 'Take it down the lane, to the last house', lines: { up: ['It is very well made. It weighs next to nothing.', 'All down the lane they stop, and turn to it. Nobody asks.'], out: 'Four people who come up to your belt take it out of your arms.' } },
       { do: 'stay', who: 'folk_greener', sec: 18, label: 'See what they want with it', lines: ['It FLOATS!', ['folk_gobble', 'Whose turn is it?'], ['folk_grinner', 'Pip\'s. He never gets to go on anything.'], ['it', 'Pip sits in it, very upright, with a ladle for an oar.']] },
       { do: 'meet', who: 'folk_greta', label: 'Tell the cooper what became of it', lines: ['On the pond? With whom in it?', ['hero', 'Pip. His knees stick out.'], 'His knees.'] } ],
     end: [['folk_greta', 'He does not fit. He has grown.'], ['folk_greta', 'There. I told you that I had measured wrong.']],

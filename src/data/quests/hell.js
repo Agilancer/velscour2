@@ -112,11 +112,12 @@ export const QUESTS = [
     yes: 'Dig.', no: 'Leave it where it is.',
     steps: [
       { do: 'find', what: 'p_candle', where: 'here', as: 'dig', n: 3, label: 'Dig him out of the wax: {n} of {of}', lines: ['A waistcoat. Something has nested in the pocket, and died of old age.', 'An arm, straight up, and in the hand at the top, the candle.', 'A face. It is pleased to see you, and cannot turn its head.'] },
-      { do: 'stay', who: 'wilfred_tallis', sec: 12, label: 'Do what he asks', lines: ['It is my nose. The left side. If you would.', 'Oh. Oh, that is lovely.', 'My brother said, hold this a minute. Is it a minute yet?'] },
+      { do: 'stay', who: 'wilfred_tallis', where: 'here', sec: 12, label: 'Do what he asks', lines: ['It is my nose. The left side. If you would.', 'Oh. Oh, that is lovely.', 'My brother said, hold this a minute. Is it a minute yet?'] },
       { do: 'choose', title: 'Is it a minute yet?', lines: [], opts: [
         { name: 'Just about', line: 'He is so pleased with himself. He need not know.', usual: true, say: [['wilfred_tallis', 'Good. I was beginning to feel it in the shoulder.']] },
         { name: 'It is nine hundred years', line: 'He will want a word with his brother.', flag: 'wilfred_knows', say: [['wilfred_tallis', 'Nine hundred. Then I have missed supper. AMBROSE!']], end: [['wilfred_tallis', 'I shouted at him until Wednesday. Then he cried, so I held him.']], book: 'Wilfred Tallis sits at the table now, with one arm in the air. His brother has a black eye, and has never looked so well.' } ] },
       { do: 'meet', who: 'hester_dunt', label: 'Ask the smith for a candlestick', lines: ['A stick? To put a candle on? One hour. Nobody ever asked.'] },
+      { do: 'give', who: 'wilfred_tallis', what: 'two iron candlesticks', label: 'Bring him the iron', lines: ['Iron. How modern. May I let go now? Nobody told me how.'] },
       { do: 'find', what: 't_candelabra', where: 'here', n: 2, as: 'light', label: 'Move the flame from his hand to the iron', lines: ['It leans. It goes out. A white glove lights it, and is gone again.', 'It stands by itself. Nobody says anything.'], then: [['ambrose_tallis', 'I said a minute. Then somebody wanted a room.'], ['wilfred_tallis', 'Did they like it?']] } ],
     end: [['wilfred_tallis', 'My arm will not come down. They all go quiet, to let me speak.'], ['wilfred_tallis', 'I have not thought of anything yet.']],
     pay: { gold: 1, xp: 1, thing: { name: 'The One Inside the Wax', slot: 'boots', text: 'His mother polished the boot that stuck out. This one has been nowhere for nine hundred years, and squeaks.' } },

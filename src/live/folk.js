@@ -132,6 +132,7 @@ export class Town {
     if (p.smith) return p.smith.step(dt);                                                        // he has a day of his own (live/smithy.js)
     const G = this.G, h = G.hero, b = p.body, s = b.st, o = this.o ||= {}; let vx = 0, vz = 0, face = null, pace = 0; p.greet -= dt; p.held -= dt; const dx = p.x - h.x, dz = p.z - h.z, d = hyp(dx, dz) || .01, talk = this.chat && (this.chat.a === p ? this.chat.b : this.chat.b === p ? this.chat.a : null);
     if (talk && !p.set) { if (hyp(talk.x - p.x, talk.z - p.z) < 5) face = Math.atan2(talk.x - p.x, talk.z - p.z); if (p.now !== 'talk') this.turnTo(p, 'talk'); }
+    else if (p.awed > 0 && !p.set) { p.awed -= dt; face = p.sits ? null : Math.atan2(-dx, -dz); if (p.now !== 'stand') this.turnTo(p, 'stand'); }          // somebody is carried past
     else if (p.shopping) { face = p.sits ? null : Math.atan2(-dx, -dz); if (p.now !== 'talk') this.turnTo(p, 'talk'); if (p.shopping !== true && (p.shopping -= dt) <= 0) { p.shopping = 0; p.wait = 0; } }
     else if (p.kid !== undefined) { this.kids(p, dt, o); vx = o.x; vz = o.z; pace = o.v; if (pace && p.now) this.turnTo(p, 'stand'); }
     else if (p.k === 'beast') { if (!p.set) { this.beast(p, dt, o, d); vx = o.x; vz = o.z; pace = o.v; face = o.face; } }

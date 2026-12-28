@@ -2586,6 +2586,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/crow_heaps.py`
 - `tools/blend/crow_wedding.py`
 - `tools/blend/crowfield.py`
+- `tools/blend/dawnwake.py`
 - `tools/blend/drowned_precipice.py`
 - `tools/blend/drownmill.py`
 - `tools/blend/drownmill_beasts.py`
@@ -2604,7 +2605,9 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/golden_expanse.py`
 - `tools/blend/grateful.py`
 - `tools/blend/grateful_place.py`
+- `tools/blend/gullwrack_light.py`
 - `tools/blend/gypsum_sea.py`
+- `tools/blend/hanged_fleet.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
 - `tools/blend/hanging_folk.py`
@@ -2653,6 +2656,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
 - `tools/blend/serpent_sepulcher.py`
+- `tools/blend/siren_reef.py`
 - `tools/blend/stag_kings_barrow.py`
 - `tools/blend/stiltwick.py`
 - `tools/blend/storm_sands.py`
@@ -2679,6 +2683,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/wear.py`
 - `tools/blend/widows_canopy.py`
 - `tools/blend/witchlight_hollow.py`
+- `tools/blend/wreckers_cove.py`
 - `tools/quests/script.mjs`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`

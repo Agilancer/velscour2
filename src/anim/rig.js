@@ -222,7 +222,7 @@ export class Rig {
     }
     for (const L of this.layers) {
       const C = L.c, w0 = L.w * (L.out !== null ? clamp(L.out / L.ow) : 1) * (C.home === undefined || L.t < C.home ? 1 : 1 - .82 * sstep(C.home, Math.max(C.dur, C.home + .16), L.t)),          // home: from here on the body is on its way back, long before the clip is over
-        ww = w0 * w0 * (3 - 2 * w0);
+        ww = w0 * w0 * (3 - 2 * w0) * (C.most ?? 1);          // most: a recording that is too big for what happens is only so much of itself
       if (C.parts && V && perform(C, Math.min(L.t, C.dur), MA, MC, L.m2 ||= memory())) {
         const lw = C.full ? ww : ww * (1 - mw * .9), W = 1 - (1 - Y.has) * (1 - ww); blend(Y.M, MA, 0, lw, L.m1 ||= memory()); if (Y.has < .001) Y.S.set(MA); else if (W > 0) blend(Y.S, MA, ww / W, ww / W, L.m3 ||= memory()); Y.has = W; Y.low = 1 - (1 - Y.low) * (1 - lw);
         for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) { const w = this.lower[c] ? lw : ww; cw[c] *= 1 - w; Y.sw[c] = 1 - (1 - Y.sw[c]) * (1 - w); Y.tw[c] *= 1 - w; }
@@ -505,7 +505,7 @@ export class Rig {
     if (C.lean) by(b, rot(b, C.m), C.lean);                                      // back to where the weapon points, as the pose has it: it lies straight in the fist again
     let U = rot(b, A.h);
     for (let pass = 0; pass < 2; pass++) {
-      const a = unit(sub(at(b), at(e))), D = rot(b, A.f), p = off(D, U), q = off(a, U), lp = Math.hypot(...p), lq2 = Math.hypot(...q); if (lp > .02 && lq2 > .02) {
+      const a = unit(sub(at(b), at(e))), D = rot(b, A.f), p = off(D, U), g0 = this.def.moves?.lock ? sstep(.94, .80, Math.abs(U[1])) : 0, q0 = off(a, U), dn = off([0, -1, 0], U), q = g0 ? [0, 1, 2].map((i) => q0[i] * (1 - g0) + dn[i] * g0) : q0 /* moves.lock: a pistol is aimed along the forearm, so there is nothing to line the fist up with and its roll was chance: the knuckles look down, the lock is on top */, lp = Math.hypot(...p), lq2 = Math.hypot(...q); if (lp > .02 && lq2 > .02) {
         let f = Math.atan2(dot(cross(p, q), U), dot(p, q)); const g = Math.abs(f), stay = Math.min(g * .15, .16); f = Math.sign(f) * (g - stay); by(b, U, f * sstep(0, .3, lq2)); }
       if (pass || !first) break;
       if (!this.swivel(s, U, dt)) break; U = rot(b, A.h);

@@ -888,6 +888,15 @@ Does he stand when he has struck? Every blow, skill and sign from the hit on: ho
 Shared by every headless script: a static server on a free port and a Chromium page with WebGL.
 ```
 
+### `tools/tests/locktop.mjs`
+
+```text
+Is a pistol the right way up when it speaks? The lock belongs on top and the trigger guard below, from just before the shot until the recoil is over. The aim says where a barrel looks and nothing about how the forearm rolls: found by the critics of round 23, both pistols of the Gunner lay on their backs.
+  node tools/tests/locktop.mjs [heroes: gunner] [v=1: every shot with its numbers] [before=.05] [after=.12] [least=.6]          no browser, seconds; every blow, cast, throw, skill and sign
+Measured: the pistol's own top (its x, tools/forge) against the way that is up for a barrel that looks where this one looks: 1 on top, 0 on its side, -1 upside down. A barrel that points steeply at the sky or the floor, and one that hangs at rest behind the front of him, is not judged.
+Where it comes from: rig.js turns the fist about the barrel until it lies in line with its forearm, so the lock is on top when the forearm comes DOWN to the barrel (fR lower than hR by ten degrees or more), and below when the elbow is lower than the barrel.
+```
+
 ### `tools/tests/look.js`
 
 ```text
@@ -941,6 +950,13 @@ A whole night in a castle, from the bell to the dawn, on auto-play and without a
   shots=12,40,...  pictures at those seconds of the night · each=[["name","script"],...]  · do=<script before the first step> · says what happened in every assault, how the gate and the people fared, and every error
   ram=3,9 dawn=4,8 dark=5  pictures so many seconds after the first look at that assault, at the dawn, at the last darkness: <out>_ram9.png
   It exits with 1 when the night is not over in time, when nobody was left, or when anything threw. pictures: tools/tests/out/<out>_<second>.png
+```
+
+### `tools/tests/pace.mjs`
+
+```text
+Does anybody patter? How long a round of two steps takes each hero and how long one step is, at his own walk, at 2.2 m/s, as he begins to run and at 5 m/s. A man takes .9 s when he is quick and a whole second when he is heavy, and nobody is quicker on his feet walking than running.
+  node tools/tests/pace.mjs [heroes]        the cure: STEPS in src/anim/bearing.js, then tools/tests/upright.mjs (a step too long for the leg bends the knees)
 ```
 
 ### `tools/tests/paint.py`

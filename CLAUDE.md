@@ -51,6 +51,7 @@ node tools/tests/feet.mjs                         # a minute of standing: no boo
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
 node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>
 node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # his arm and knees lie behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
+node tools/tests/pace.mjs                         # does anybody patter? how long a round of two steps takes and how long one step is; the cure: STEPS in bearing.js, then upright.mjs
 node tools/tests/stance.mjs                       # does he stand, walk and run as wide as a man does, each knee over its boot? The cure: moves.track in his file
 node tools/tests/ankles.mjs paladin; node tools/tests/seams.mjs paladin; node tools/tests/weight.mjs paladin     # no ankle folds and no boot trembles; one blow flows out of the other; nothing falls faster than things fall, no weapon is snatched home
 node tools/tests/landed.mjs paladin               # whoever has struck stands: no boot hangs in the air after a blow; deed=great: soles, weapon and hips over the floor, in cm

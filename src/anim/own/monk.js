@@ -25,7 +25,7 @@ const BACK = { root: [-.05, -.16, -.10], kL: [.03, 0, .10], kR: [.08, 0, -.14] }
 const TQ = new Float64Array(8), LEAN = 34, upTo = (o, most = LEAN) => { let x = 0, z = 0, y = 0; for (const i of [4, 8]) { const a = o[i], b = o[i + 1], c = o[i + 2], w = o[i + 3]; x += 2 * (a * b - w * c); y += 1 - 2 * (a * a + c * c); z += 2 * (b * c + w * a); }
   const r = Math.hypot(x, z), A = Math.atan2(r, y) - most * Math.PI / 180; if (A <= 0 || r < 1e-6) return; const s = Math.sin(A / 2) / r; TQ[4] = -z * s; TQ[5] = 0; TQ[6] = x * s; TQ[7] = Math.cos(A / 2); for (let i = 0; i < 52; i += 4) { qMul(TQ, 0, TQ, 4, o, i); for (let c = 0; c < 4; c++) o[i + c] = TQ[c]; } };
 // a side kick that was thrown once, straight ahead: he stands on its heel and is turned a whole round with the leg out
-const CRANE = made('great/kick2', .92, line([[0, .10], [.17, .50], [.27, .63], [.60, .63], [.77, 1.02], [.92, 1.50]]), (o, t, b) => {
+const CRANE = made('great/kick2', .92, line([[0, .10], [.17, .50], [.27, .63], [.56, .63], [.80, 1.05], [.92, 1.50]]), (o, t, b) => {
   const k = ramp(t, .02, .22) * (1 - ramp(t, .70, .92)), w = ramp(t, .20, .29) * (1 - ramp(t, .60, .78)); b.go(o, -.22 * k, 0, -.60 * k);
   if (w > 0) { const F = [o[60] + .06, o[61] - .04, o[62] + 1.10], N = [-1, .1, 0]; for (let c = 0; c < 3; c++) { o[63 + c] += (F[c] - o[63 + c]) * w; o[71 + c] += (N[c] - o[71 + c]) * w; } }
   b.turn(o, [0, 360 * ramp(t, .18, .62), 0], [o[66], 0, o[68]]); upTo(o);

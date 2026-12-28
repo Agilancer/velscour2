@@ -27,8 +27,9 @@ export default warded({
     // the upbeat: he turns his shoulder to them with the orb behind his ear, and front boot, hip, shoulder and wrist go off one after the other; the flat of the hand is behind the orb, his face free above it, and the wand stays at his hip and says where
     swing1: az(.60, ['magic/2h-attack2', [[0, .96], [.08, 1.08], [.19, 1.28], [.32, 1.44], [.60, 2.20]]], cast(.19), [...paces(.03, .17, .30, .46, { kL: [-.02, 0, .46], root: [.02, -.06, .22] }),
       [.08, { aR: [.34, -.80, .49], fR: [.10, -.10, .99], hR: [.10, .10, .99], aL: [.62, -.52, -.10], fL: [.20, .86, .47], hL: [-.10, .90, .42] }],
-      [.19, { aR: [.46, -.86, .20], fR: [.30, -.20, .93], hR: [.10, .06, .99], aL: [.20, -.42, .89], fL: [.04, -.02, 1], hL: [0, .42, .91] }],
-      [.34, { aR: [.44, -.88, .18], fR: [.30, -.22, .93], hR: [.12, .06, .99], aL: [.22, -.48, .85], fL: [.06, -.04, 1], hL: [0, .50, .87] }]], { full: true, back: .3, out: .26, steps: [[.03, .17, 'L', .10], [.30, .46, 'L', .09, 0, 'home']] }),
+      [.19, { aR: [.46, -.86, .20], fR: [.30, -.20, .93], hR: [.10, .06, .99], aL: [.20, -.42, .89], fL: [.04, -.02, 1], hL: [0, .42, .91], bow: [2, 0, 0] }],
+      [.34, { aR: [.44, -.90, .02], fR: [.34, -.30, .89], hR: [.16, -.06, .98], aL: [.14, -.36, .92], fL: [-.04, .06, 1], hL: [0, .42, .91], bow: [6, -7, 0] }],
+      [.46, { aR: [.42, -.90, .14], fR: [.24, -.26, .94], hR: [.10, 0, .99], aL: [.18, -.74, .65], fL: [.08, .02, 1], hL: [0, .50, .87], bow: [1, -2, 0] }]], { full: true, back: .3, out: .26, steps: [[.03, .17, 'L', .10], [.30, .46, 'L', .09, 0, 'home']] }),
     // the downbeat: a fencer's thrust: wand, arm and the right boot under them go out in one line, and the orb stays low on the other side, the other end of it
     swing2: az(.66, ['rokoko/attack-single', [[0, .16], [.10, .32], [.23, .485], [.36, .51], [.40, 1.10, 'rokoko/attack-single', .515, .13], [.66, 1.60]]], cast(.23), [...paces(.04, .20, .37, .54, { kR: [.01, 0, 1.0], root: [0, -.10, .36] }),
       [.11, { aR: [.44, -.84, -.30], fR: [.30, .10, .95], hR: [.10, .10, .99], aL: [.40, -.88, .26], fL: [.40, .20, .90] }],

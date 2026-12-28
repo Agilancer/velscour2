@@ -33,8 +33,8 @@ const straight = (W) => { const seen = new WeakSet(), one = (c) => { const d = c
 
 export default warded(straight({
   // on the balls of her feet, one shoulder before the other, both points at you: she only waits for you to blink
-  poise: poise(5.2, { root: SO.root, hips: B.hips, spine: B.spine, chest: [B.chest[0], B.chest[1] - 4, B.chest[2]], neck: B.neck, head: B.head, kR: [0, -.009, 0], aR: B.aR, fR: B.fR, hR: B.hR, aL: B.aL, fL: B.fL, hL: B.hL }, { root: [-.03, -.07, -.03], hips: [6, -36, -3], spine: [9, -4, 2], chest: [2, -6, 2], head: [B.head[0], B.head[1] - 6, B.head[2] + 4] }, [0, 22]),
-  stance: { hips: Z, chest: Z, root: [0, -.02, 0], kL: SO.kL, kR: SO.kR, aL: B.aL, fL: B.fL, hL: B.hL, aR: B.aR, fR: B.fR, hR: B.hR },
+  poise: poise(5.2, { root: [.14, .005, .12], hips: [B.hips[0], -24, 9], spine: B.spine, chest: [B.chest[0], B.chest[1] - 4, B.chest[2] - 5], neck: B.neck, head: B.head, kR: [0, -.009, 0] }, { root: [.09, -.005, .08], hips: [6, -27, 2], spine: [9, -4, -1], chest: [2, -10, -3], head: [B.head[0], B.head[1] - 6, B.head[2] + 4] }, [0, 8]),
+  stance: { hips: Z, chest: Z, root: [0, -.02, 0], kL: [.02, 0, .22], kR: [-.04, 0, 0], aL: B.aL, fL: B.fL, hL: B.hL, aR: B.aR, fR: B.fR, hR: B.hR },
   runPose: {aR: [.38, -.86, -.34], fR: [.20, -.88, .42], hR: [.26, -.80, -.54], aL: [.6, -.74, .24], fL: [.34, .16, .92], hL: [.52, .28, .81]},
   gait: {carry: {L: [16, 24], R: [16, 26], turn: [8, 6]}, crouch: .02, armSwing: .1, runLean: 24},
   soft: .3,

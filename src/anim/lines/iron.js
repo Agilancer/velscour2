@@ -1,0 +1,32 @@
+// How they carry themselves, knights, smiths, brutes and the people of the railway: one line each, read by carriage.js (which says what the words mean).
+export default {
+  // the wall still has him by that arm: it drags his right shoulder down to the floor, he hangs on his left leg against it and holds it up with the other hand
+  cantilever_hand: { as: 'brute', side: 1, stance: { root: [.07, -.05, 0], hips: [3, -6, 5], spine: [7, 0, 3], chest: [10, -2, 9], neck: [0, 4, -4], head: [-14, 8, -8], aR: [.56, -.76, .33], fR: [.36, -.85, .38], hR: [.32, -.84, .44], aL: [.14, -.96, .24], fL: [-.88, .34, .34], hL: [-.9, .4, .1] } },
+  // the axe hangs from a straight arm, the snout is already where he is going
+  press_brute: { as: 'brute', side: -1, stance: { root: [-.06, -.05, 0], hips: [3, 10, -6], spine: [8, 2, 4], chest: [12, 6, 7], neck: [2, -4, -4], head: [-20, -8, -8], aR: [.34, -.93, .06], fR: [.12, -.97, .20], hR: [.32, -.62, .72], aL: [.34, -.90, .28], fL: [-.06, -.84, .54], hL: [0, -.94, .34] } },
+  // built out of what fell off the shelves, and crooked: the left shoulder sags and that hand hangs to the shin, the right one gropes ahead
+  shelf_breaker: { as: 'brute', side: -1, stance: { root: [-.05, -.12, -.02], hips: [6, 8, -5], spine: [8, 0, -7], chest: [17, 6, -14], neck: [-4, -4, 6], head: [-20, -6, 9], aL: [.40, -.86, .32], fL: [.28, -.90, .34], hL: [.24, -.82, .52], aR: [.28, -.90, .34], fR: [-.30, -.74, .60], hR: [-.3, -.7, .6] } },
+  // a lord in state: the blade planted before him, both hands on the long hilt
+  grave_lord: { floor: 'R', as: 'guard', side: 1, stance: { root: [.035, 0, 0], hips: [-2, -12, 5], spine: [-3, 0, -3], chest: [-2, 6, -4], neck: [2, 2, 0], head: [2, 6, 3], aR: [.22, -.93, .28], fR: [-.55, -.20, .81], hR: [-.25, -.94, .16], aL: [.12, -.82, .56], fL: [-.74, -.24, .63], hL: [-.7, -.3, .6] } },
+  // the slab stands before his left side, the mace hangs low and clear on the other
+  tomb_shield: { as: 'guard', side: 1, stance: { hips: [0, -14, 5], spine: [2, -3, -3], chest: [4, -10, -5], head: [0, 18, 4], aL: [.22, -.93, .28], aR: [.36, -.92, -.14], fR: [.16, -.95, .26], hR: [.18, -.80, .57] } },
+  // hips first, one hand in the belt, the other hand hanging where the iron is
+  rail_raider: { as: 'guard', side: 1, T: 6.2, stance: { root: [.05, -.01, .03], hips: [-7, -10, 7], spine: [0, 0, -4], chest: [2, 4, -8], neck: [2, 4, 4], head: [-14, 8, 9], aL: [.44, -.84, -.30], fL: [-.62, -.60, .50], hL: [-.5, -.7, .5], aR: [.40, -.90, -.16], fR: [.06, -.84, .54], hR: [-.05, -.96, .28], kL: [0, 0, -.02], kR: [.05, 0, .16] } },
+  // about to run: all of him over the front foot, one hand down towards the tin, the other out behind against the wind
+  roof_runner: { as: 'stalk', side: -1, tall: .8, T: 3.6, air: 2.2, stance: { root: [-.02, -.10, .14], hips: [24, 16, -4], spine: [12, 4, 4], chest: [16, 6, 8], neck: [-6, -14, -3], head: [-36, -12, -8], aL: [.16, -.90, .40], fL: [-.02, -.93, .36], hL: [0, -.9, .4], aR: [.44, -.72, -.54], fR: [.26, -.60, -.76], hR: [.2, -.5, -.8], kR: [.05, 0, -.42], kL: [.05, 0, .16] } },
+  // bent under the basket: a hand on the strap, a hand on the thigh
+  ember_stoker: { as: 'brute', side: 1, T: 7.6, stance: { root: [.06, -.05, 0], hips: [6, -8, 6], spine: [6, 0, -5], chest: [12, 6, -7], neck: [0, 0, 4], head: [-16, -2, 5], aL: [.36, -.84, -.42], fL: [-.40, .32, .86], hL: [-.70, .45, .50], aR: [.40, -.88, .24], fR: [-.16, -.80, .58], hR: [-.1, -.85, .5] } },
+  // heels together, one hand at the back, one before the buttons, and the head a little too far to one side
+  ticket_conductor: { as: 'guard', side: -1, T: 9, sway: .4, tall: 1, stance: { root: [-.015, 0, 0], hips: [0, 4, -2], spine: [-2, 0, 1], chest: [2, 4, 1], neck: [6, -2, -6], head: [2, -6, -15], aL: [.36, -.84, -.42], fL: [-.72, -.60, -.34], hL: [-.8, -.5, -.3], aR: [.20, -.96, .18], fR: [-.86, -.02, .50], hR: [-.9, .05, .4], kL: [-.03, 0, .03], kR: [-.03, 0, 0] } },
+  // the belly goes first; one hand lies on the keys
+  turnkey: { as: 'brute', side: 1, T: 8.8, stance: { root: [.06, -.02, .02], hips: [-7, -8, 7], spine: [-3, 0, -4], chest: [6, 6, -7], neck: [6, 0, 4], head: [-6, -6, 7], aL: [.42, -.90, .02], fL: [-.34, -.72, .60], hL: [-.3, -.8, .5], aR: [.45, -.88, -.10], fR: [.16, -.96, .22], hR: [.05, -.98, .2] } },
+  // the point of the blade scratches the floor before him; it came out of the fire like that
+  forge_knight: { as: 'guard', side: 1, stance: { hips: [0, -14, 5], spine: [2, -4, -3], chest: [5, -10, -6], neck: [2, 10, 2], head: [-4, 14, 4], aR: [.32, -.94, -.10], fR: [.14, -.93, .34], hR: [-.06, -.68, .73], aL: [.36, -.92, .14], fL: [-.04, -.86, .50], hL: [-.05, -.9, .4] } },
+  // both arms are more than he can lift, the left one lies on the ground
+  slag_giant: { as: 'brute', side: -1, T: 9, stance: { root: [-.06, -.09, 0], hips: [5, 8, -7], spine: [8, 0, -6], chest: [13, 4, -12], neck: [0, -4, 5], head: [-18, -6, 8], aL: [.46, -.84, .30], fL: [.26, -.90, .36], hL: [.22, -.85, .48], aR: [.18, -.96, .20], fR: [-.14, -.96, .24], hR: [-.18, -.92, .35] } },
+  // it holds its belly shut, there is a fire in it
+  kiln_husk: { as: 'shamble', side: -1, T: 5.4, air: 3.2, stance: { root: [-.05, -.05, 0], hips: [4, 8, -6], spine: [8, 0, 5], chest: [12, 6, 9], neck: [4, -4, -8], head: [-17, -4, -13], aL: [.20, -.94, .28], fL: [-.82, -.24, .52], hL: [-.9, -.2, .4], aR: [.26, -.96, .06], fR: [.04, -.98, .18], hR: [0, -.98, .18] } },
+  // his own stone before one shoulder, the lance let down on the other side
+  // the headstone is his shield: it stands beside the leg that carries, his fist on it; the thorn club hangs from a straight arm, too heavy to be held up for nothing
+  briar_knight: { stand: { on: 'L', over: .68, boots: { L: [13, -4, 18], R: [16, 13, 14] }, hips: [0, 10, 6], chest: [3, 24, -5], head: [2, 2, 0], aL: [.42, -.86, .28], fL: [.20, -.62, .76], hL: [.16, -.62, .76], aR: [.34, -.93, -.10], fR: [.10, -.93, .36], hR: [.10, -.72, .69], then: { every: [6.6, 1.9, 3.8, 2.0], over: .56, hips: [0, 8, 2], chest: [4, 19, -2], head: [4, -6, 2] } }, as: 'guard', side: -1, stance: { hips: [0, -10, -5], spine: [2, -4, 4], chest: [4, -12, 9], head: [-2, 20, -6], aL: [.40, -.58, .70], fL: [.10, -.30, .95], hL: [.10, -.30, .95], aR: [.36, -.92, -.12], fR: [.14, -.70, .70], hR: [-.10, -.42, .90], root: [-.03, -.01, 0], neck: [0, 8, -3], kL: [.01, 0, .12], kR: [.02, 0, -.10] } },
+};

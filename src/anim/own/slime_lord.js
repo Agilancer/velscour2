@@ -1,4 +1,4 @@
-import { act, fist, late, poise, rec , hit, warded } from './kit.js'; import WARD from './slime_lord_ward.js';
+import { act, fist, late, poise, rec , hit, warded } from './kit.js'; import { straight } from './straight.js'; import WARD from './slime_lord_ward.js';
 import { acts, limbs } from './poses.js';
 import { told, flinch, ram as charge } from './tall.js';
 import { made, ramp, line } from './made.js';
@@ -37,7 +37,7 @@ const RISE = Object.assign(made('beast/breathing-idle', .72, () => 0, (() => {
 // Where the hands and the eyes are to be is said the way all his other deeds say it, against the floor; `chest` is how the breast stands at that moment in the recording, and with `own` the trunk is his own as well. Rows with a null in them give a channel back to the recording.
 const hands = (rows) => rows.map(([t, p, e]) => { if (!p.chest) return [t, p, e]; const k = raw(9, [], [[t, p, e]], { hold: true }).keys[0][1], ways = [p.own && ['hips', 'spine', 'chest'], p.look && ['neck', 'head'], p.L && ['aL', 'fL', 'hL'], p.R && ['aR', 'fR', 'hR'], p.root && ['root'], p.kL && ['kL'], p.kR && ['kR']].filter(Boolean).flat(); return [t, Object.fromEntries(ways.map((n) => [n, k[n]])), e]; });
 const U = (mo, at, ev, { keys, ...o } = {}) => late(act('slimelord/' + mo, at, ev, { out: .30, fade: .08, ...o }), () => hands(keys()));
-export default warded({
+const OLD = ({
   soft: .36,          // no deed gives the body back to the stand faster than this
   // he sags on one leg, belly first
   poise: poise(9.8, { root: [-.16, -.03, .04], hips: [-8, 5, -3], spine: [-4, -3, 4], chest: [7, -7, 8], neck: [-4, 0, -4], head: [-10, 5, -10], kL: [.01, .004, .01], kR: [0, -.004, 0], aR: [.72, -.64, .28], fR: [.60, -.58, .55], hR: [.42, -.46, .78] }, { root: [-.10, 0, 0], hips: [-5, 3, 1], chest: [5, -5, 4], head: [0, -10, 5] }),
@@ -536,4 +536,28 @@ export default warded({
       [1.52, { hips: [-3, -8, -2], chest: [-2, -8, -4], look: [-32, -10, 6], root: [.02, 0, .02], L: jar(.48, -.08, .24) }, 's'],
       [1.68, { hips: [1, -8, 0], chest: [8, -8, 2], look: [-6, 0, 0], root: [0, -.04, .01], L: NEST }, 's']], { full: true, stones: [[.74, .88]] }),
   },
-}, WARD);
+});
+
+// ---- December 2026, anew. The body is a recording from the boots to the crown, never a typed pose; where it was slim or folded up, that is put right inside the recording (`up`), and what he carries is told against the room (`aim`).
+// Where an arm points in the room: [upper arm, forearm, what the hand holds], each [outward, up, ahead].
+const R3 = (a, f, h) => ({ aR: a, fR: f, hR: h }), L3 = (a, f) => ({ aL: a, fL: f, hL: [0, .3, .95] });
+const JAR = L3([.42, -.84, -.30], [.02, -.42, .90]), HANG = R3([.32, -.94, .06], [.12, -.96, .24], [.13, -.92, .36]);      // as he stands: the jar on hip and ribs, the mace by the knee
+const WIDE = L3([.74, -.62, -.22], [.46, -.20, .86]), HUG = L3([.36, -.90, -.10], [-.34, -.26, .90]);      // the jar held out of the way of the mace, for a counterweight; and hugged to the belly
+/** mo: the recording; at: its cut; ev: what happens when; up: [second, [bend, turn, tilt] more, [left, up, ahead] of the hips] inside it; aim: the arms. */
+const D = (mo, at, ev, up, aim, o = {}) => { const c = act(mo, at, ev, { full: true, out: .36, fade: .12, ...o, ...(aim && { aim }) }); return up ? straight(c, up) : c; };
+const NEW = {
+  clips: {
+    // a barrel swung off a cart: the belly turns first, the shoulder is hauled after it, and the mace comes last, flat across at the height of his ribs
+    swing1: D('axe/horizontal', [[0, .30], [.25, .74], [.37, .97], [.47, 1.12], [.64, 1.26], [.94, 1.90]], hit(.37, .14), [[0, [-6, 0, 0]], [.37, [-10, 0, 0]], [.94, [-6, 0, 0]]], [[.10, JAR], [.30, WIDE], [.55, WIDE], [.90, JAR]]),
+    // and back the way it came, off the other hip, with the elbow in front
+    swing2: D('axe/melee-combo-attack2', [[0, 1.36], [.22, 1.53], [.34, 1.66], [.44, 1.80], [.60, 2.02], [.90, 2.24]], hit(.34, .13), [[0, [-6, 0, 0]], [.34, [-8, 0, 0]], [.90, [-6, 0, 0]]], [[.06, JAR], [.24, HUG], [.40, WIDE], [.60, WIDE], [.86, JAR]]),
+    // straight down on a stake: he stretches as high as the belly lets him, hangs there, and lets go
+    swing3: D('axe/downward', [[0, .16], [.22, .50], [.32, .64], [.43, .90], [.52, 1.00], [.72, 1.34], [1.0, 1.95]], hit(.43, .15), [[0, [-4, 0, 0]], [.43, [-4, 0, 0]], [1, [-4, 0, 0]]], [[.10, JAR], [.30, WIDE], [.60, WIDE], [.94, JAR]]),
+    // a cellarman's roundhouse with a mace in the fist
+    swing4: D('beast/punch', [[0, .02], [.20, .20], [.34, .42], [.44, .54], [.62, .74], [.90, 1.05]], [[.23, 'whoosh'], [.34, 'hit']], [[0, [-10, 0, 0]], [.34, [-14, 0, 0]], [.90, [-8, 0, 0]]], [[.06, JAR], [.30, WIDE], [.50, WIDE], [.86, JAR]]),
+    // from as far behind him as it will go, over the head and all of him after it
+    swing5: D('totemmaster/attack-root-up', [[0, .40], [.20, .86], [.32, 1.20], [.44, 1.45], [.52, 1.53], [.72, 1.66], [1.04, 1.80]], [[.34, 'whoosh'], [.44, 'hit']], [[0, [-4, 0, 0]], [.44, [-6, 0, 0]], [1.04, [-8, 0, 0]]], [[.10, JAR], [.30, WIDE], [.64, WIDE], [.98, JAR]]),
+  },
+  skills: {}, signs: {},
+};
+export default { ...OLD, moves: { ...OLD.moves, ward: false }, clips: { ...OLD.clips, ...NEW.clips }, skills: { ...OLD.skills, ...NEW.skills }, signs: { ...OLD.signs, ...NEW.signs } };

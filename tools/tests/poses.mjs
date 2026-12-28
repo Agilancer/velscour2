@@ -5,7 +5,7 @@ const { hero, imp } = await import('../review/bare.mjs'), THREE = await import('
 const HEAD = `${'hero'.padEnd(17)} weight  hips  shoulders  against  twist  bend  nose  weapon  other`;
 if (!O.one && list.length > 3) { console.log(HEAD); const code = await Promise.all([0, 1, 2].map((k) => new Promise((ok) => spawn(process.execPath, [fileURLToPath(import.meta.url), 'one=1', ...A.filter((s) => s.includes('=')), ...list.filter((_, i) => i % 3 === k)], { stdio: 'inherit' }).on('close', ok)))); process.exit(code.some(Boolean) ? 1 : 0); }
 const WANT = { weight: 58, against: 4, twist: 8, bend: 6, nose: 14, seen: 45 };          // the least (nose: the most) that docs/style/posing.md allows a hero who stands
-const EVEN = new Set(['monk']), CLOSE = { bard: 12 };          // the one who stands like a pillar on purpose: twenty who all lean would be no difference either; and a lute lies on the belly, so little of it can be seen BESIDE him (look at the picture instead)
+const EVEN = new Set(['monk']), CLOSE = { bard: 12, rogue: 40 };          // the one who stands like a pillar on purpose: twenty who all lean would be no difference either; and a lute lies on the belly, so little of it can be seen BESIDE him (look at the picture instead); and two daggers of 40 cm held at the ribs and at the thigh, where they belong, never stand as far out as a sword
 const V = (x, y, z) => new THREE.Vector3(x, y, z), P = V(), TQ = new THREE.Quaternion(), deg = 180 / Math.PI, PITCH = .9, CELL = .015, N = 340;
 /** Everything the picture needs to know of a body as it stands now. */
 function look(b) {

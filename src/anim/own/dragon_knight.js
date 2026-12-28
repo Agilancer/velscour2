@@ -31,7 +31,7 @@ export default warded(covered({
   poise: poise(7, { kL: [0, 0, -.25], kR: [-.02, 0, .19], root: [.20, .03, .10], hips: [0, -4, 4], spine: [0, 0, -2], chest: [-3, 4, -2], neck: [-5, 0, 0], head: [-6, -3, 8] }, { root: [.13, .05, .04], hips: [0, -1, 2], chest: [-1, 2, 0], head: [-9, 8, 3] }),
   stance: { aR: [.50, -.84, .10], fR: [.40, -.46, .79], hR: [.52, -.22, .82], aL: [.56, -.78, .28], fL: [.34, -.02, .94], sh: [40, -18, -14] },
   runPose: { aR: [0.68, -0.73, -0.02], fR: [0.38, -0.31, 0.87], hR: [0.29, -0.95, -0.15], aL: [.39, -.28, .88], fL: [-.36, .49, .79], sh: [-28, -14, 9] },
-  gait: { carry: { L: [8, 5], R: [11, 8], turn: [17, 4] }, armSwing: .22, crouch: 0, lean: 3, runLean: 9, twist: 1.1 }, straps: { way: 20, at: [-.035, .008], deep: .095, arm: [.18, .055] },          // how the shield is buckled to her: buckle.js
+  gait: { carry: { L: [8, 5], R: [11, 8], turn: [17, 4] }, armSwing: .22, crouch: 0, lean: 3, runLean: 9, twist: 1.1 }, straps: { way: 20, at: [-.10, .05], deep: .095, arm: [.18, .055] },          // how the shield is buckled to her: buckle.js
   moves: { lunge: [.62, .3], ward: true, track: { stand: .14, walk: .11, run: .035, toes: 50 }, level: [.5, .05], idle: ['sword/idle2'], walk: { f: 'axe/walk-forward', b: 'axe/walk-back', l: 'sword/strafe2', r: 'sword/strafe' }, run: { f: 'sword/run', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, over: undefined, keep: { left: 1, right: 1, sh: 1, root: [.55, 0, 0] }, add: { neck: [-2, 0, 0], head: [-3, 0, 0] }, rest: 1.1 },
   clips: {
     /* the five blows: recordings, whole, cut and timed (docs/briefs/motion_method.md). [second of the blow, second of the recording] */

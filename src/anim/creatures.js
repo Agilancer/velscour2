@@ -9,6 +9,7 @@ import { Foe } from './foes_rig.js';
 import { FOES } from '../data/foes.js';
 import { WILD_BEASTS } from './wilds.js';
 import { AVERIL_MOVES } from './averil.js';
+import { settle, lines } from './carriage.js';
 
 const cloth = (bones, o = {}) => ({ bones, stiff: 7, grav: 9, drag: 3.2, len: .28, ...o });
 
@@ -213,8 +214,9 @@ lintel_god.clips.die = take('bow/death-forward1', .1, 3, { rate: .6, hold: true,
 Object.assign(CREATURES, broodOf(SKIRT, (k, W, n, is) => { common(k, W, n + 3, is); W.rise = rise.rise; }));
 Object.assign(CREATURES, WILD_BEASTS);                                                        // on four legs: they have a rig of another kind
 ownFoes(CREATURES);                                                                                 // what only one of them does: own_foes.js
+settle(CREATURES);                                                                                  // and how each of them carries himself: carriage.js
 /** The bodies of a land that is only fetched when somebody goes there (lands/bring.js). */
 export function learn(L) {
-  Object.assign(FALLS, L.falls); Object.assign(OWN_FOES, L.own); if (L.aim) aims(L.aim); const N = joined(L, SKIRT, (k, W, n, is) => { common(k, W, n + 3, is); W.rise = rise.rise; }); Object.assign(CREATURES, N, L.beasts); ownFoes(CREATURES, Object.keys(L.own));
+  Object.assign(FALLS, L.falls); Object.assign(OWN_FOES, L.own); if (L.aim) aims(L.aim); const N = joined(L, SKIRT, (k, W, n, is) => { common(k, W, n + 3, is); W.rise = rise.rise; }); Object.assign(CREATURES, N, L.beasts); ownFoes(CREATURES, Object.keys(L.own)); if (L.lines) lines(L.lines); settle(CREATURES, Object.keys(N));
 }
 learn(AVERIL_MOVES);                                                                                // the rival of the main story

@@ -15,8 +15,11 @@ export function plain(cls) {
   const own = SUITS[cls][0], K = KIT_HANDS[cls], w = K.show[0], gear = { weapon: { id: 1, slot: 'weapon', lvl: 1, q: 0, model: w, dmg: [5, 8], stats: {}, name: 'What They Came With' } }; const off = K.back ? K.show[2] : K.show[1]; if (off) gear.offhand = { id: 2, slot: 'offhand', lvl: 1, q: 0, model: off, armor: 4, stats: {}, name: 'What They Kept' };
   const s = { cls, lvl: 1, xp: 0, gold: 0, pts: 1, ranks: {}, slots: [null, null, null, null, null, null], basic: null, gear, bag: [], depth: 1, own, kills: 0, best: 1, auto: true, autoSkills: true, autoGear: true, autoNails: true, flasks: 3, seen: {}, nails: [], wounds: {}, scars: 0, v: 2 }; const free = SKILLS[FIRST[cls]] || CLASS_SKILLS[cls].find((k) => k.m.free) || CLASS_SKILLS[cls][0]; s.ranks[free.id] = 1; s.basic = free.id; return s;
 }
+/** The Dragoon had a round shield once. He holds the spear in both hands now, and the shield of an old save becomes the horned skull at his belt: the same thing with the same numbers and the same name but for that one word. */
+const SKULLS = { cliff_buckler: ['frost_skull', 'Frost Skull'], bell_buckler: ['crown_skull', 'Crown Skull'], feather_buckler: ['crown_skull', 'Crown Skull'] };
+function lance(s) { for (const it of [s.gear?.offhand, ...(s.bag || []), s.tales?.pawn?.it]) { const K = it && SKULLS[it.model]; if (!K) continue; it.model = K[0]; if (it.name) it.name = it.name.replace(/\b\w+ Buckler\b/, K[1]); } }
 /** A hero from before the numbers were made anew: the same things in the same hands, weighed again. */
-export function mend(s) { s.goods ||= {}; s.shards ||= []; if (s.v === 2) return s; for (const k of SLOTS) if (s.gear[k]) refit(s.gear[k]); s.bag.forEach(refit); s.nails ||= []; s.wounds ||= {}; s.scars ||= 0; s.autoNails ??= true; s.xp = Math.min(s.xp, xpFor(s.lvl) - 1); s.v = 2; return s; }
+export function mend(s) { s.goods ||= {}; s.shards ||= []; if (s.cls === 'dragoon') lance(s); if (s.v === 2) return s; for (const k of SLOTS) if (s.gear[k]) refit(s.gear[k]); s.bag.forEach(refit); s.nails ||= []; s.wounds ||= {}; s.scars ||= 0; s.autoNails ??= true; s.xp = Math.min(s.xp, xpFor(s.lvl) - 1); s.v = 2; return s; }
 
 /** Dresses a hero as one of their level would be: for tests, pictures and heroes who begin further on. */
 export function furnish(s, r, lvl = s.lvl) {

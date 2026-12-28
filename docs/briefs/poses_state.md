@@ -1,0 +1,71 @@
+# Everybody stands and moves anew: where it is, and how to go on
+
+*Branch `claude/pose-overhaul`, begun 28 December 2026 from `main` c7caaca. Written so that somebody who has never seen this work can go on with it. The state of each body is in the table at the end; correct it whenever you stop.*
+
+## 1. What the owner wants
+
+Every character's stand, walk, blows and small deeds made new **from zero**: "Completely restart, do not use any of the original pose." "New written everything." "Make sure every single animation for every character is redone." "Make sure their hips and shoulders are placed properly." "Watch frame by frame on the swinging and stabbing animations." "The Dragoon shouldn't have a shield: the spear as a two-handed weapon, spinning it and throwing it and doing huge leaps." "Just make sure it looks good in the end." Of the Ranger, the first one done this way: "She's looking so much better!"
+
+- Before and after pictures as it goes, **large and from the front**. That view decides; tests and critics' votes prove nothing to the owner.
+- Nobody crouches. A weapon is used as it is really used. The sword hand sits under the crossguard.
+- Allowed already: commit, push, open the pull request and merge it, **once everything is done and checked**. Not allowed without a yes for that very call: any paid generator. Any add-on for Blender: ask first (none was needed).
+
+The owner's own long brief (`velscour2_3d_models_poses_overhaul_prompt.md`) lies on their machine beside the main checkout and is not in this public repository. Its essence:
+
+| Thing | Number |
+|---|---|
+| Weight | 60 to 75 % on one leg; pit of the neck, pelvis and that ankle on one plumb line |
+| Hips against chest | hips roll 4 to 9 degrees, chest answers with 5 to 11 the other way, 15 to 30 turned against each other; pitch at most 12 |
+| Head | level within 3 degrees, nose at most 14 down |
+| Legs | ankles 26 to 48 cm apart (more than 55 is wrong); the free knee forward over the second toe |
+| Arms | upper arm .14 to .42 out; elbows 20 to 65 degrees |
+| Symmetry | the Monk alone |
+| Time | small deeds every 6 to 14 s; each part 65 to 130 ms after the one that carries it; boots locked to the floor |
+| Foes | six kinds (dead, devout, heavy, iron, hunters, floating); 13 guardians each their own, heaving in 5 to 7 s; townspeople shift their weight every 6 to 8 s and are tired; paws on the ground |
+| Critics | two, Viktor Kovalenko (bodies, anatomy) and Elena Morales (motion), words in that file; twenty views a body; **both 8.5 or more and nothing critical**, Elena on standing and on the whole. Records: [`critics/overhaul-2026-12/`](../critics/overhaul-2026-12) |
+
+If `poses.mjs` flags a pose that is plainly better to the eye, the limit is changed and the reason written into [`posing.md`](../style/posing.md).
+
+## 2. The mechanism (done, tried)
+
+- **A written stand**: `src/anim/stand/<hero>.js` = `{ armed, peace }`, read by `src/anim/stand.js`, shown by `rig.js`. An empty file means: still the old stand. How to write one: [`posing.md`](../style/posing.md), "The written stand".
+- **Foes and folk**: `stand: { … }` in the line of `src/anim/lines/*.js` (`carriage.js` explains the rest of a line). Tried on `briar_knight`; the headstone in its left hand still tilts (forearm and `hL` further forward).
+- `src/anim/bearing.js` lies over every hero's own file and **wins**: if a new walk or stance does not show, empty that hero's row there (`gunner: {}`).
+- `rig.js`: a deed ends straight in the new stand; `leaned()`, last of all, holds the foot of a planted staff on one spot.
+- Tools: `node tools/review/bench.mjs <dir> <names> rows=front` (four large views and the face; `bones=1` draws hips, shoulders and legs over it; `peace=1`) · `rows=film clips=swing1,atk skills=Jump` (every picture of a blow, 30 a second) · `rows=twenty` (what the critics get) · `node tools/motion/deedlist.mjs <hero>` and `foedeeds.mjs <foe>` (all their animations: the list to tick off) · `node tools/motion/tips.mjs check=1 <foe>` (does the staff stand on the floor) · `tools/forge/shaft.py` (makes a staff longer below the fist).
+- On Windows the browser tools want `NODE_PATH="$(cygpath -w "$(npm root -g)")"`. Never more than eight browsers at once.
+
+## 3. How to go on, cheapest first
+
+1. `git log --oneline main..` and the table in section 5. Then **one** hero: `rows=front`, look; `rows=film` for the blows, look; correct; next. One body costs one helper half an hour or so of work; do not start all of them if the allowance is short.
+2. Briefs ready to hand to a helper, word for word: [`poses/heroes.md`](poses/heroes.md), [`poses/foes.md`](poses/foes.md). What each has done, one line an animation: `docs/briefs/poses/redone/`.
+3. Foes in this order: guardians, then those the critics marked down (section 4), then the rest by file: `undead` 21, `church` 21, `wild` 18, `iron` 14, `company` 48, `folk` about 75, 17 beasts. The first four files and the guardians alone have 716 animations. Common hurts and deaths (`SMALL`, `DEATHS` in `src/anim/cuts.js`) are shared by many: doing them once serves everybody.
+4. The two critics on twenty views; cure; again.
+5. Tests: the list in `CLAUDE.md`, and `hilts hafts elbows inside wrists whips looks armoury skins paint relief pack`, `quests.js` alone (it once lost its browser: no verdict yet). Pictures of the running game at 390x844, 844x390, 1280x720.
+6. Papers: this one, `STATUS.md`, `HANDOFF.md` 10, 11, 14, `python tools/index.py`. Then the pull request, its checks, the merge.
+
+**A stopping point that can be shipped earlier**: heroes finished and tests green, foes as they are now (their first pass, `lines/*`, is in and better than `main`).
+
+## 4. Known faults
+
+- Limits of `poses.mjs` to be changed with a reason: Ranger bend 5 and bow 43 % (natural, liked by the owner); Vampire bend 4; Bard bend 3; whoever carries the weapon close to the leg (Necromancer, Slime Lord, Rogue) shows less than 45 %.
+- Staffs too short for their hand, length wanted below the fist: lost_pilgrim 1.10 m, grave_pike 1.08, tallow_vicar 1.10, red_cardinal 1.18, hollow_abbot 1.85.
+- Ranger, Supernova Barrage: right boot 6 cm in the air for .3 s after the blow.
+- Barbarian: the hands lie open on both hafts. Dragoon: the old stand, the left arm held out as if a shield were on it.
+- Models: uc_crossbow holds an ice axe; v_mercy_householder has green tufts (`tools/blend/sunken_village.py`, about line 212); a gap in slag_bone; open hands of lost_pilgrim, kobold_digger, goblin_drummer; folk_marrin and folk_lisandra: a gap between boot and coat; v_quay_hatch, v_quay_wed, v_quay_late stand tilted; no line yet: v_trek_despot, v_chair_bower.
+- Marked down by the critics in round 1 (foes: Viktor passed 47 of 87, Elena 58), the worst: hammer_itself, hollow_abbot (censer upside down), ice_bride, orchard_skin, lintel_god, mortheus, barrow_bridegroom, third_pallbearer, spore_bride, goblin_drummer, lost_pilgrim, flayed_watchman, goblin_sapper, press_brute, kobold_digger, turnkey, tomb_shield, briar_knight, kiln_husk, hymn_husk, casket_hand, grave_lord, tallow_vicar, red_cardinal, root_crawler, black_tongue.
+- `tools/motion/cover.mjs` does not parse.
+- Files ending in `_old`, `_was` or beginning with `_old_`, `_P_` are helpers' notes for comparison: delete before the merge.
+- Papers **not** read, so never to be quoted as read: Guay 2013, Egges 2004, Fonseca's thesis (their sites refuse; the owner could save them by hand).
+
+## 5. State of each body
+
+| Who | Stand | Walk, run, blows, skills |
+|---|---|---|
+| Ranger | new, liked by the owner; face mended | being redone |
+| the other heroes but the Dragoon | new, seen once from the front, not yet judged | being redone |
+| Dragoon | old | being redone: two hands on the spear, spins, throws, leaps |
+| briar_knight | new, headstone to be tuned | old |
+| guardians, foes, company, folk, beasts | first pass (`lines/*`): better, not from zero | old |
+
+What it looks like: [heroes 1](../look/poses/cast0.jpg), [2](../look/poses/cast1.jpg), [3](../look/poses/cast2.jpg) (top before, bottom now).

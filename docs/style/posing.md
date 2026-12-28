@@ -32,7 +32,7 @@ What `node tools/tests/poses.mjs` measures without a browser in ten seconds. A `
 | Breath | 10 to 17 a minute, 4 to 6 seconds each (`feet.mjs`, "bobs") | `gait.breath` is a speed, not seconds: 6.28 divided by the seconds you want. The Monk had 5.4 in it and panted 50 times a minute |
 | Hands | at most 70 degrees against the forearm (`wrists.mjs`, 0) | A sharply bent wrist reads as crippled, a straight one as wooden: strong, a little curved |
 
-**One hero is allowed to stand evenly: the Monk.** A symmetrical pose says rest and balance. Because nineteen others lean, he is the still one at a glance; give a second hero an even stance and both lose it. **The lute** is let off the 45 %: it lies on the Bard's belly by its nature.
+**One hero is allowed to stand evenly: the Monk.** A symmetrical pose says rest and balance. Because nineteen others lean, he is the still one at a glance; give a second hero an even stance and both lose it. **The lute** is let off the 45 %: it lies on the Bard's belly by its nature. **The Rogue's daggers** need 40 %: blades of 40 cm, one at the ribs and one at the thigh, never stand as far out as a sword, and in December 2026 her arm was once stuck out sideways only to please the number. A number that asks for a worse picture is the number that is wrong.
 
 ## What a pose says
 
@@ -79,7 +79,31 @@ Each line is one idea; the code is the line `poise:` in `src/anim/own/<class>.js
 | Boomerang Knight | front (left) | on the front foot, looking along his arm |
 | Arcane Sorcerer | right | light on one leg, the shoulder of the hand that leads comes forward; on the other leg than the Vampire, who was his double |
 
-## How it is made
+## The written stand: how every hero stands since December 2026
+
+**Every stand is written from nothing in [`src/anim/stand/<class>.js`](../../src/anim/stand/index.js), and nothing older shows through it.** The owner looked at the Ranger after three rounds of corrections and said: *"That pose is not natural. Completely restart, do not use any of the original pose."* They were right: an old stance under a new correction keeps its wide feet, its hip in the air and its shoulders of somebody else. A foe has the same thing as `stand: { … }` in its line in `src/anim/lines/`.
+
+Written in the order in which a sculptor builds a figure, everything in the room and not relative to the bone below (the exact words of each entry stand at the head of `src/anim/stand.js`):
+
+| Step | Say | Numbers that look like a person |
+|---|---|---|
+| 1. The boots | `boots: { L: [cm out, cm ahead, toes out], R: … }` | ankles 26 to 48 cm apart; the free boot 8 to 20 ahead; toes 8 to 25 degrees out. Wider than 55 is a goalkeeper |
+| 2. Which leg carries | `on: 'R', over: .68` | .60 to .75. The leg that carries is straight, the hip lies over its boot: a plumb line from the pit of the neck meets that ankle |
+| 3. The pelvis | `hips: [pitch, yaw, roll]` | roll 4 to 9 degrees, **high over the leg that carries**: `on: 'R'` is roll **-**, `on: 'L'` is roll **+** |
+| 4. The chest answers | `chest: […]` | rolls the other way, 5 to 11 degrees against the hips; turned 15 to 30 against them; pitch at most 12 |
+| 5. The head | `head: […]` | level within 3 degrees, nose at most 14 down |
+| 6. The arms last | `aL fL hL aR fR hR` | the upper arm hangs .14 to .42 out from the ribs, the elbow bent 20 to 65 degrees; a thing with weight hangs or rests, it is never held out stiff |
+| 7. The second pose | `then: { every: [6, 1.6, 3.4, 1.8], …what differs }` | the weight goes over, **the boots stay**; hips first, chest .2 s after, hands half a second after |
+
+- **A free knee goes forward over the second toe**, never inwards and never straight out. Two bent knees are a crouch, two straight ones a soldier in a row.
+- **The same stand at peace** is `peace: { … }` in the same file: weapon stowed, hands empty.
+- **The hand that holds nothing says who he is**: a fist is hostile, fingers spread wide are open and wild, half closed is calm (Wang, Fox Tree, Walker, Neff 2014).
+- **Every blow ends in this stand.** The first and the last key of a deed are the new stand; a deed that still knows the old one stops in it and slides.
+- Look at it large and from the front before anything else: `node tools/review/bench.mjs <dir> <hero> rows=stand`; blows frame by frame: `rows=film clips=atk,atk2`.
+
+## How a poise is made (the older way: a stance, and a correction on it)
+
+Only for whoever has no written stand yet.
 
 1. **Write the idea as one sentence** before any number. No sentence, no pose.
 2. **Sketch with numbers**, without touching the file: `node tools/tests/poses.mjs rogue v=1 try="{ dur: 6, keys: [[0, { root: [.2, 0, 0], hips: [0, 6, 7] }]] }"`.
@@ -91,6 +115,11 @@ Each line is one idea; the code is the line `poise:` in `src/anim/own/<class>.js
 4. **Measure**: `poses.mjs <hero> v=1`. `worst` is the worst of the eight sides: it may be 0 (something is always behind him once), the mean may not.
 5. **Look at it**: `node tools/review/judge.js <dir> <hero> rows=stand,cam z=1.5` (the game's own light; the small picture at the end is the true size) and `node tools/review/bench.mjs <dir> <hero> rows=calm` (one round of the shift, also as a black shape). **Then enlarge both hands.** The owner found a wrung wrist on a screenshot that a whole round of critics had passed.
 6. `wrists.mjs`, `hafts.mjs`, `elbows.mjs`, `inside.mjs`, `whips.mjs` for that hero: must be 0. `feet.mjs <hero>`: no `!`. `webs.mjs only=<hero>_ calm=1`: how much cloth is torn between sleeve and hip in this new pose.
+
+**Breath and small deeds** (`stir.js`, for heroes, foes and folk alike): nobody writes them by hand.
+- *Breath* goes in for .38 of its time, falls out for .47 and rests for .15 (Tsoli and others 2014). The ribs go up about as much as out, the collarbones rise 2.6 degrees and come .12 s after the ribs, hips and legs stay still. A sine wave is a pump. `gait.breathe` is how deep, `gait.breath` how fast.
+- *Small deeds*, every 6 to 14 s, thrown with each body's own dice: `scan` (a look round), `heft` (the grip is weighed), `roll` (one shoulder), `shift` (the weight goes over, the free heel lifts and the ball stays). `gait.stir: { every: [6, 14], of: ['scan', 'roll'], s: 1 }`, or 0. Who leans on a staff never hefts it; who looks at a foe does not look round.
+- *For all twenty at once*: `bearing.js` is laid over every hero's own file last. `AIR` is seconds a breath, `STIR` the small deeds, `TOES` how far a boot may point outward, `poise` a constant correction on trunk and boots, `shift` how much of the hip thrown sideways is left.
 
 **Where it sits in the rig** (`rig.js`, `poise()`): the lowest layer. It weighs 1 when he stands and nothing plays, a step or a clip takes it away smoothly and it comes back after. It never fights a blow; so a blow must be good by itself.
 **Eyes up** (`rig.js`, just before `solve`): whenever a hero's nose points more than 22 degrees under the horizon, neck and head give back up to 24 degrees, never bending the neck further than it goes. Not in `die`, `wake`, `pray`, `drink`. It is a net, not an excuse: a blow that needs it all the time bends the back too far.
@@ -199,4 +228,5 @@ Read in full or nearly so on 26 December 2026:
 
 - The poses of *walking and running* follow the recordings; `poise` does not touch them. The same four questions (weight, against, face, weapon beside) could be asked of the passing picture of every stride. For the Paladin two critics asked them in round 10, and he failed on face and weapon; since then his right arm and his shield keep their own pose over the recording (`moves.keep`). For the other nineteen nobody has asked.
 - The twenty have been measured without gear of other sets. A wider shield or a longer sword changes "seen beside the body" by a few points.
-- Foes have no `poise`. The rule is the same; `def.poise` works for any rig that has these channels, but nobody has tried it on one.
+- Foes have their own layer since December 2026: [`carriage.js`](../../src/anim/carriage.js), described in [`enemies.md`](enemies.md#how-they-stand).
+- **Not obtained**, so nothing leans on them: Guay, Cani and Ronfard 2013 (line of action), Egges 2004 (idle motion), Fonseca's thesis. Their servers let no program in.

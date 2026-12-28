@@ -31,7 +31,9 @@ HERO = dict(                                                                    
     (r'^(walk|strafe)', dict(back=(2, .15), gaze=2, carry=.14, lift=.85)),
     (r'^(idle|turn)', dict(back=(3, .35), gaze=9, carry=.14, lift=.6)),
     (r'^(attack|slash)', dict(back=(7, .35), gaze=8, carry=.08, lift=.45)),
-  ]))
+  ]),
+  # those who live in a town (assets/motion/folk.bin): one set for sixty bodies, so it is measured against the middle of a dozen of them, and what one body needs of its own is said in src/anim/lines/folk.js
+  folk=dict(pack='Folk', body='folk_finn folk_bess folk_cael folk_dain folk_gorm folk_perrin folk_ysabet folk_quill npc_captain npc_gamble npc_socket npc_weapons', std=dict(back=(6, .6), gaze=8, carry=0, lift=.5, follow=.5), clips=[(r'sitting', dict(back=(90, 1), gaze=14, lift=0))]))
 
 def own(hero):
     """Everybody else: free recordings only (rokoko.py), measured against all his suits. No shield to be lowered; a recording that falls, rolls, sits or flies is left as it is."""
@@ -66,7 +68,7 @@ def still(q, k):
     f = rot(q, np.array([0, 0, 1.])); a = np.unwrap(np.arctan2(f[..., 0], f[..., 2])); return mul(about(np.broadcast_to(Y, q.shape[:-1] + (3,)), (a.mean() - a) * (1 - k)), q)
 
 def fit(z, H, o):
-    q = qn(z['q'].astype(float)); p = z['p'].astype(float); rest = z['rest'].astype(float); sho, l1, l2 = H; old = q.copy()
+    q = qn(z['q'].astype(float)); p = z['p'].astype(float); rest = z['rest'].astype(float); sho, l1, l2 = H; old = q.copy(); MAN = dict(zip(('shoulder', 'arm', 'fore'), z['man'].astype(float))) if 'man' in z else globals()['MAN']          # rokoko.py has fitted it to one body of ours already, and says to which
     for b in (0, 1, 2, 3): q[:, b] = upright(q[:, b], *o['back'])
     if 'calm' in o: q[:, 2] = still(q[:, 2], o['calm']); q[:, 1] = still(q[:, 1], (1 + o['calm']) / 2)
     D = mul(q[:, 2], inv(old[:, 2]))

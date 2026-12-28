@@ -71,7 +71,7 @@ export default warded(upright({
       [.39, { hR: [-.60, .44, .67] }],
       [.50, { aL: [.60, -.78, .10], fL: [.26, -.10, .96], aR: [.36, -.84, .40], fR: [.10, -.20, .97], hR: [-.02, .97, .22] }]] },
     // the bar of a gate: level, straight into the breastbone, front foot and lotus landing together
-    swing2: act('strike/attack-staff-combo', [[0, .76], [.09, .86], [.19, 1.12], [.28, 1.26], [.46, 1.58], [.70, 1.96]], hit(.19, .1), { out: .26, full: true, steps: [[.03, .17, 'L', .06], [.28, .44, 'L', .06, 0, 'home'], [.36, .50, 'R', .05, 0, 'home']], keys: [[.19, { chest: [0, 0, 0] }], [.28, { chest: [0, 10, 0] }], [.42, { chest: [0, 0, 0] }]], aim: [[0, { aL: null, fL: null }], [.12, { aL: [.56, -.80, -.20], fL: [.30, -.06, .95] }], [.44, { aL: [.60, -.78, -.16], fL: [.34, -.06, .94] }], [.70, { aL: [.60, -.78, .10], fL: [.26, -.10, .96] }]] }),
+    swing2: act('strike/attack-staff-combo', [[0, .76], [.09, .86], [.19, 1.12], [.28, 1.26], [.46, 1.58], [.70, 1.96]], hit(.19, .1), { out: .26, full: true, steps: [[.03, .17, 'L', .06], [.28, .44, 'L', .06, 0, 'home'], [.36, .50, 'R', .05, 0, 'home']], keys: [[.19, { chest: [0, 0, 0] }], [.28, { chest: [0, 10, 0] }], [.42, { chest: [0, 0, 0] }]], aim: [[0, { aL: null, fL: null }], [.12, { aL: [.56, -.80, -.20], fL: [.30, -.06, .95] }], [.44, { aL: [.60, -.78, -.16], fL: [.34, -.06, .94] }], [.70, { aL: [.42, -.90, -.10], fL: [-.40, -.06, .91] }]] }),
     // the crane: he lets them come, the knee, and the whole sole into the breastbone; the leg stays there as long as it takes to see it, and goes back to where it stood
     swing3: mo(.72, [[.08, 'whoosh'], [.20, 'hit']], [
       [.10, { aR: [.66, -.70, .20], fR: [.62, -.30, .60], hR: [.12, .99, .06], aL: [.30, -.60, .74], fL: [-.30, .30, .90] }],

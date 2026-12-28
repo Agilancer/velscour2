@@ -83,7 +83,7 @@ async function travel(c) {
   assert.ok(R.easy && R.away.R === 1 && R.away.L === 1, c + ' failed to stow');
   const mounted = R.def.peace.mounts;
   if (mounted) {
-    const relative = (s) => new M().copy(b.o.byName.chest.matrixWorld).invert().multiply(b.hands[s].matrixWorld);
+    const relative = (s) => new M().copy(b.o.byName[mounted[s][4] || 'chest'].matrixWorld).invert().multiply(b.hands[s].matrixWorld);
     // The Death Knight's secondary is already worn at the hip throughout combat.
     const pieces = ['R', 'L'].filter((s) => b.hands[s] && b.hands[s].visible && b.hands[s].parent !== b.o.byName.hips);
     assert.ok(pieces.length, c + ' missing weapon');
@@ -127,5 +127,74 @@ async function travel(c) {
   if (c === 'ranger') await aim(b);
 }
 
+// What is put away lies on him: standing, in every suit he has and every weapon in turn. The back as a relief of 1.5 cm fields from
+// the chest, as he stands at this moment; an item may lie on the cloth or on the other item, not in the air and not in him.
+const AIR = .045, DEEP = .055, CELL = .015, SLOTS = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'];
+function relief(T, I, pick, who) {
+  const G = new Map(), p = [new V(), new V(), new V()];
+  for (const t of T) {
+    t.forEach((q, i) => p[i].copy(q).applyMatrix4(I));
+    const n = Math.min(40, Math.ceil(Math.max(p[0].distanceTo(p[1]), p[0].distanceTo(p[2]), p[1].distanceTo(p[2])) / CELL)) || 1;
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) {
+      const u = i / n, v = j / n, w = 1 - u - v, at = (k) => p[0][k] * w + p[1][k] * u + p[2][k] * v, d = -at('z');
+      const c = Math.round(at('x') / CELL) + 500 + 1000 * (Math.round(at('y') / CELL) + 500);
+      if (!G.has(c) || pick(d, G.get(c)) === d) { G.set(c, d); who?.set(c, t[0].bone); }
+    }
+  }
+  return G;
+}
+function worn(b) {
+  const T = [], t = new V();
+  for (const [m, g] of b.rig.wears()) {
+    const { position: P, skinIndex: J, skinWeight: K } = m.geo.attributes, X = g.index.array, bind = b.rig.model.fits?.get(m) || m.inverses, [a, n] = g.lod || [0, X.length];
+    const mats = m.bones.map((q, j) => b.o.byName[q.name] && new M().multiplyMatrices(b.o.byName[q.name].matrixWorld, bind[j])), had = new Map();
+    const point = (v) => {
+      let p = had.get(v); if (p) return p;
+      p = new V(); let best = 0;
+      for (let k = 0; k < 4; k++) { const x = K.getComponent(v, k), j = J.getComponent(v, k); if (!x || !mats[j]) continue; p.addScaledVector(t.fromBufferAttribute(P, v).applyMatrix4(mats[j]), x); if (x > best) { best = x; p.bone = m.bones[j].name; } }
+      had.set(v, p); return p;
+    };
+    // Arms, boots and hair are not his back.
+    for (let f = a; f < a + n; f += 3) { const q = [point(X[f]), point(X[f + 1]), point(X[f + 2])]; if (!/^(arm|fore|hand|fing|tip|shin|foot|toe|head)/.test(q[0].bone)) T.push(q); }
+  }
+  return T;
+}
+const solid = (m) => { const g = m.userData.g, P = g.geo.attributes.position, X = g.geo.index.array, n = g.extras?.lods?.[0]?.[1] ?? X.length, at = (v) => new V().fromBufferAttribute(P, v).applyMatrix4(m.matrixWorld), T = []; for (let f = 0; f < n; f += 3) T.push([at(X[f]), at(X[f + 1]), at(X[f + 2])]); return T; };
+// The boiler is as wide as his back: the end of the left pistol is behind it.
+const HIDDEN = { 'gunner brassboiler L': 1 };
+async function lies(c) {
+  let b = await W.hero(c); const hands = KIT_HANDS[c], main = [...new Set([hands.show[0], ...hands.main])], off = [...new Set([hands.show[1], ...(hands.off2 || [])])].filter(Boolean), faults = [];
+  let worst = 0, deepest = 0, n = 0;
+  if (!b.rig.def.peace.mounts) return faults;
+  for (const [i, suit] of SUITS[c].entries()) {
+    const weapon = main[i % main.length], other = off[i % off.length];
+    try { await W.dress(b, { ...Object.fromEntries(SLOTS.map((k) => [k, { cls: c, suit }])), weapon: { model: weapon }, ...(other && { offhand: { model: other } }) }); b.st.vz = 0; b.peace(true, true); tick(b, 90); }
+    catch (e) { console.log(`${c} ${suit} · ${weapon} · ${other}: NOT MEASURED, HE CANNOT EVEN PUT IT ON (${e.message})`); b = await W.hero(c); continue; }          // the fault of whoever holds it, not of the back
+    const all = worn(b), sides = ['R', 'L'].filter((s) => b.rig.def.peace.mounts[s] && b.hands[s]?.visible && b.hands[s].parent !== b.o.byName.hips), bodies = Object.fromEntries(sides.map((s) => [s, solid(b.hands[s])]));
+    if (b.hands.back) bodies.quiver = solid(b.hands.back);
+    for (const s of sides) {
+      // Seen along the bone that carries it: what is on the belt turns with the belt.
+      const I = b.o.byName[b.rig.def.peace.mounts[s][4] || 'chest'].matrixWorld.clone().invert(), near = relief(bodies[s], I, Math.min), far = relief(bodies[s], I, Math.max);
+      const who = new Map(), belt = b.rig.def.peace.mounts[s][4] === 'hips', firm = relief(all.filter((q) => !(belt ? /^(sk|scarf|spine|chest|clav)/ : /^(sk|scarf)/).test(q[0].bone)), I, Math.max, who), loose = relief(all, I, Math.max);          // a tail or a scarf may carry it, and may fall over it, as a pack on his back may cover what is in his belt
+      const others = Object.keys(bodies).filter((o) => o !== s).map((o) => relief(bodies[o], I, Math.max));
+      let air = 9, deep = 0, under = '';
+      for (const [k, d] of near) {
+        if (loose.has(k)) air = Math.min(air, d - loose.get(k));
+        for (const o of others) if (o.has(k)) air = Math.min(air, Math.abs(d - o.get(k)));
+        if (firm.get(k) - far.get(k) > deep) { deep = firm.get(k) - far.get(k); under = who.get(k); }
+      }
+      n++; worst = Math.max(worst, air); deepest = Math.max(deepest, deep);
+      if (process.env.V) console.log(`   ${c} ${suit} ${s}: air ${(air * 100).toFixed(1)} under ${(deep * 100).toFixed(1)}`);
+      if (air > AIR) faults.push(`${c} ${suit} · ${s === 'R' ? weapon : other}: IN THE AIR ${(air * 100).toFixed(1)} cm`);
+      if (deep > DEEP && !HIDDEN[`${c} ${suit} ${s}`]) faults.push(`${c} ${suit} · ${s === 'R' ? weapon : other}: IN HIM ${(deep * 100).toFixed(1)} cm (${under})`);
+    }
+  }
+  console.log(`${c} ${n} things put away lie on him, at most ${(worst * 100).toFixed(1)} cm of air, ${(deepest * 100).toFixed(1)} cm under his clothes`);
+  return faults;
+}
+
 const names = process.argv.slice(2);
 for (const c of names.length ? names : Object.keys(HEROES)) await travel(c);
+const faults = []; for (const c of names.length ? names : Object.keys(HEROES)) faults.push(...await lies(c));
+for (const f of faults) console.log(f);
+assert.ok(!faults.length, faults.length + ' things put away do not lie on him');

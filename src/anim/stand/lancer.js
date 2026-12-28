@@ -1,0 +1,19 @@
+// A man of the phalanx: the hind leg carries him, straight, the front one is set against the door; the door hangs from the arm it is buckled to and covers him from the shoulder to the shin, turned a little aside so that breast and belt are seen;
+// the lance lies level under the other arm, the elbow behind the ribs, and looks where he looks. Upright, chin level: he has stood like that for hours and can go on.
+export default {
+  armed: {
+    on: 'R', over: .67, boots: { R: [13, -11, 25], L: [14, 14, 9] },
+    hips: [0, -14, -6], chest: [0, -27, 4], head: [2, -3, -1],
+    aL: [.44, -.88, .18], fL: [-.20, -.80, .56], sh: [44, -3, -6],
+    aR: [.28, -.86, -.42], fR: [.06, -.36, .93], hR: [.03, .05, 1],
+    then: { every: [6.4, 1.6, 3.2, 1.8], over: .55, hips: [0, -12, -2.5], chest: [1, -24, 1], head: [2, 5, 1] },
+  },
+  // relieved of the watch: door on the back, and one leg may rest. The left fist is set on the hip, the other arm hangs
+  peace: {
+    on: 'R', over: .72, boots: { R: [11, -2, 18], L: [17, 8, 26] },
+    hips: [0, 8, -7], chest: [-1, 14, 4], head: [2, -4, -2],
+    aL: [.62, -.76, -.16], fL: [-.50, -.44, .74], hL: [-.50, -.60, .62],
+    aR: [.24, -.97, .04], fR: [.10, -.93, .34], hR: [.04, -.97, .22],
+    then: { every: [7, 1.8, 3.8, 1.9], over: .60, hips: [0, 6, -3], chest: [0, 11, 1], head: [2, 6, 1] },
+  },
+};

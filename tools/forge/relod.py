@@ -28,12 +28,19 @@ def look(f):
     V = acc(j, b, p['attributes']['POSITION']).astype(float); U = acc(j, b, p['attributes']['TEXCOORD_0']); U = U / 65535. if U.dtype == np.uint16 else U.astype(float); I = acc(j, b, p['indices']).reshape(-1).astype(np.int64); F = I[L[0][0]:L[0][0] + L[0][1]].reshape(-1, 3); t, u = V[F], U[F]; e = np.linalg.norm(t - t[:, [1, 2, 0]], axis=2).max(1); q = np.linalg.norm(u - u[:, [1, 2, 0]], axis=2).max(1); near = float(np.median(q / (e + 1e-9))); return j, b, p, ex, L, V, U, I, F, near, [torn(V, U, I[a:a + n].reshape(-1, 3), near) for a, n in L]
 
 
+def visage(j, b, p, V, ex):
+    """Which points of a figure are its face: they are left out of the thinning. Nothing with a head: None."""
+    A = p['attributes']; names = [j['nodes'][i].get('name') for i in j['skins'][0]['joints']] if j.get('skins') else []
+    if 'head' not in names or 'NORMAL' not in A: return None
+    from tools.forge.coarse import face, joint; full = lambda v: v / np.iinfo(v.dtype).max if v.dtype.kind in 'iu' else v.astype(float); N = full(acc(j, b, A['NORMAL']))[:, :3]; J, W = acc(j, b, A['JOINTS_0']).astype(int), full(acc(j, b, A['WEIGHTS_0'])); hd = (W * np.isin(J, [i for i, n in enumerate(names) if n in ('head', 'jaw')])).sum(1); return face(V, N, hd, joint(j, 'head'), ex.get('height', 1.78) / 1.78)
+
+
 def fix(f):
     r = look(f)
     if not r: return None
     j, b, p, ex, L, V, U, I, F, near, T = r
     if max(T[1:], default=0) < T[0] + .02: return T, None
-    import intake; keeps = [min(.6, max(.12, n / L[0][1])) for _, n in L[1:]]; X, R = intake.lods(V, F, keeps); a = j['accessors'][p['indices']]; v = j['bufferViews'][a['bufferView']]; new = X.reshape(-1).astype(DT[a['componentType']]).tobytes(); new += b'\0' * (-len(new) % 4); o, n = v.get('byteOffset', 0), v['byteLength']; end = min([w.get('byteOffset', 0) for w in j['bufferViews'] if w.get('byteOffset', 0) > o] or [j['buffers'][0]['byteLength']]); body = b[:o] + new + b[end:j['buffers'][0]['byteLength']]; shift = len(new) - (end - o)
+    import intake; keeps = [min(.6, max(.12, n / L[0][1])) for _, n in L[1:]]; X, R = intake.lods(V, F, keeps, visage(j, b, p, V, ex)); a = j['accessors'][p['indices']]; v = j['bufferViews'][a['bufferView']]; new = X.reshape(-1).astype(DT[a['componentType']]).tobytes(); new += b'\0' * (-len(new) % 4); o, n = v.get('byteOffset', 0), v['byteLength']; end = min([w.get('byteOffset', 0) for w in j['bufferViews'] if w.get('byteOffset', 0) > o] or [j['buffers'][0]['byteLength']]); body = b[:o] + new + b[end:j['buffers'][0]['byteLength']]; shift = len(new) - (end - o)
     for w in j['bufferViews']:
         if w.get('byteOffset', 0) > o: w['byteOffset'] += shift
     v['byteLength'] = X.size * np.dtype(DT[a['componentType']]).itemsize; a['count'] = int(X.size); a.pop('min', None); a.pop('max', None); ex['lods'] = [[int(x), int(y)] for x, y in R]; body += b'\0' * (-len(body) % 4); j['buffers'][0]['byteLength'] = len(body); h = json.dumps(j, separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4)

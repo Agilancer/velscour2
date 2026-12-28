@@ -3,7 +3,7 @@ import { aloft, on as laid, plain, stand } from './line.js'; import { borne, str
 
 // ---- The lancer: a wall that walks. The door never leaves his front, he looks over its edge; the lance lies couched under the arm and is driven by the back foot, never swung.
 const S0 = { hips: [7, -46, 0], spine: [20, 17, -11], chest: [5, -10, 6], look: [5, 6, 0], root: [0, -.20, .02], kL: [0, 0, .30], kR: [0, 0, -.40],
-  aR: [.62, -.32, -.72], fR: [-.10, -.72, .69], hR: [.05, .02, 1], aL: [.71, -.70, .06], fL: [.26, -.16, .95], sh: [52, -5, -5] };
+  aR: [.25, -.80, -.54], fR: [.12, -.42, .90], hR: [.05, .05, 1], aL: [.71, -.70, .06], fL: [.26, -.16, .95], sh: [52, -5, -5] };
 // How the door hangs on that arm: the forearm lies across the back of the boards, elbow outwards, no more than a hand behind them, and the upper rim is at his chin (bearing.js, as he stands). It hung out in front of the elbow once, straight ahead on the end of the forearm, and its rim stood
 // half a metre over his head. door(yaw, pitch, roll): the forearm that belongs to a door which looks that way; carried() puts it into every key told by the floor whose door stands upright, and lets the elbow down. A door held up as a roof, or flat like a table, stays as written.
 const door = (y, p = 0, r = 0) => { const d = Math.PI / 180, [a, b, c, e, g, h] = [y, p, r].flatMap((v) => [Math.sin(v * d), Math.cos(v * d)]), x0 = -.45 * h + .88 * g, y0 = -.45 * g - .88 * h, z0 = .14, y1 = y0 * e - z0 * c, z1 = y0 * c + z0 * e; return [x0 * b + z1 * a, y1, -x0 * a + z1 * b]; };
@@ -15,7 +15,7 @@ const carried = (K) => { let aL = S.aL, sh = S.sh; return K.map(([t, v, ...e]) =
 const curve = (T) => (v) => { let i = 1; while (i < T.length - 1 && v > T[i][0]) i++; const [a, b] = T[i - 1], [c, d] = T[i]; return b + (d - b) * (v - a) / (c - a); };
 const FRONT = curve([[-1, -1], [0, 0], [.49, .30], [.70, .50], [.90, .74], [1.6, 1.44]]), HIND = curve([[-1.4, -1.12], [-1, -.72], [-.75, -.40], [-.45, -.28], [0, 0], [1, 1]]), LOW_ = curve([[-1, -1], [-.76, -.75], [-.60, -.50], [-.44, -.28], [-.37, -.20], [-.14, -.08], [0, 0], [1, 1]]);
 // And every deed sets out from how he really stands (TRUE: his stance told by the floor, over the recording he breathes in) and ends in it: so the door goes from the one to the other along the floor, upright, and does not tip over on the way.
-const TRUE = { hips: [7, -43, 3], look: S.look, root: S.root, kL: S.kL, kR: S.kR, aR: [.72, -.38, -.58], fR: [-.08, -.56, .83], hR: [-.04, .24, .97], aL: S.aL, fL: S.fL, sh: S.sh }, HANDS = ['aR', 'fR', 'hR', 'aL', 'fL', 'sh'];
+const TRUE = { hips: [7, -43, 3], look: S.look, root: S.root, kL: S.kL, kR: S.kR, aR: [.25, -.80, -.54], fR: [.12, -.42, .90], hR: [.05, .05, 1], aL: S.aL, fL: S.fL, sh: S.sh }, HANDS = ['aR', 'fR', 'hR', 'aL', 'fL', 'sh'];
 const unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); }, some = (o, ks) => Object.fromEntries(ks.filter((k) => o[k]).map((k) => [k, o[k]])), mid = (a, b, k) => { const A = k === 'sh' ? a : unit(a), B = k === 'sh' ? b : unit(b); return A.map((v, i) => (v + B[i]) / 2); };
 /** Off the floor the arms go with the rib cage from key to key: half way between two keys that are told by the floor they are told by it once more. */
 const half = (K) => { const was = {}; return K.flatMap(([t, v, e], i) => { const m = {}, p = K[i - 1]?.[0]; if (v.still) for (const k in was) was[k][0] = t; for (const k of HANDS) if (v[k]) { const w = was[k]; if (w && !v.own && !w[2] && !e && !v.still && w[0] === p && t - p > .03 && t - p < .5) (m[(t + w[0]) / 2] ||= {})[k] = mid(w[1], v[k], k); was[k] = [t, v[k], v.own]; } return [...Object.entries(m).map(([a, o]) => [+a, o]), [t, v, e]]; }).sort((a, b) => a[0] - b[0]); };
@@ -33,7 +33,7 @@ const COUCH = { aR: S.aR, fR: S.fR, hR: S.hR }, BACK = { aR: [.55, -.02, -.84], 
   LOAD = { root: [0, -.44, -.14], hips: [5, -66, 0], spine: [14, 4, -8], chest: [4, -14, 4] }, DRIVE = { root: [0, -.44, .30], hips: [12, 0, 0], spine: [14, 12, 0], chest: [10, 14, 0], kL: [0, 0, .86], kR: [0, 0, -.70] }, TALL = { root: [0, -.14, .03], hips: [-2, -26, 0], spine: [2, 14, 0], chest: [-12, 6, 0] },
   LOW = { root: [0, -.58, .02], hips: [12, -44, 0], spine: [24, 10, -2], chest: [10, -2, 0] }, KNEEL = { root: [0, -.60, .02], hips: [6, -30, 0], spine: [20, 12, 0], chest: [8, 6, 0], kL: [0, 0, .40], kR: [.02, .10, -.50] };
 
-const FIRST = { ...Object.fromEntries(['aR', 'fR', 'hR'].map((c) => [c, stand(S0)[c]])), aL: [.40, -.91, .05], fL: [.12, -.72, .68], sh: [76, -3, -8] };          // his arms as he stands: the fall begins out of them
+const FIRST = { ...Object.fromEntries(['aR', 'fR', 'hR'].map((c) => [c, stand(S0)[c]])), aL: [.40, -.91, .05], fL: [.12, -.72, .68], sh: [70, -3, -8] };          // his arms as he stands: the fall begins out of them
 const HELD = some(TRUE, HANDS);          // the same, told by the floor: how lance and door are held at the beginning and at the end of a recorded deed
 
 export default warded(covered({
@@ -41,7 +41,7 @@ export default warded(covered({
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(8.2, { root: [.07, .13, .07], kL: [0, 0, -.19], kR: [0, 0, .35], hips: [0, -3, 5], spine: [0, 0, -2], chest: [-2, 4, -2], neck: [-2, 0, 0], head: [-4, 0, 4] }, { root: [.0, .16, .01], kL: [0, 0, -.19], kR: [0, 0, .35], hips: [0, -2, 1], chest: [0, 3, 0], head: [-4, 10, 0] }),
   stance: stand(S0),
-  straps: { way: 20, at: [-.035, .008], deep: .095, arm: [.18, .055] },          // how the door is buckled to his forearm: buckle.js
+  straps: { way: 48, at: [.06, .16], deep: .095, arm: [.18, .055] },          // how the door is buckled to his forearm: buckle.js. The fist a hand above its middle, or the upper rim stands before his mouth
   runPose: { aR: [.73, -.64, .23], fR: [-.59, -.53, .61], hR: [.12, .58, .80], aL: [.66, -.80, .10], fL: [.18, -.10, .98], sh: [6, 6, 84] },
   gait: { step: .95, leap: 1.0, carry: { L: [3, 7], R: [8, 10], turn: [4, 6], late: .10, nod: [1.5, 1.5] }, armSwing: .04, twist: .35, lean: 2, runLean: 7, bob: 1.4 },
   moves: { ward: true, idle: ['sword/block-idle'], walk: { f: 'magic/walk-forward', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'sword/run', b: 'axe/run-back', l: 'great/strafe3', r: 'great/strafe4' }, keep: { left: 1, right: 1, sh: 1, hips: .4, spine: [0, 0, .8], chest: [0, 0, .8] }, add: PLUS, rest: .6, track: { toes: 34 } },

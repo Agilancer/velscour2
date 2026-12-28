@@ -38,7 +38,7 @@ export const BEARING = {
   gunner: { moves: { walk: { f: 'gait/walk' } } },
   ranger: { ease: 1.15, moves: { walk: { f: 'gait/walk-female' } } },
   // the owner: "Why is the dragon knight crouching when she walks?" Tall over the rim of her shield, at every pace
-  dragon_knight: { moves: { idle: ['gait/idle-shield'], add: { chest: [0, 0, -10], neck: [-2, 0, 2], head: [-3, 0, 3] }, walk: { f: 'gait/walk' } } },
+  dragon_knight: { moves: { idle: ['gait/idle-shield'], add: { chest: [0, 0, -11], neck: [-2, 0, 2], head: [-3, 0, 3] }, walk: { f: 'gait/walk' } } },
   ninja: {},
   rogue: { stance: Lf([.36, -.90, .22], [.10, -.10, .99], [.02, .12, .99]), runPose: Lf([.40, -.90, -.10], [.14, -.34, .93], [.06, -.20, .98]), gait: { lean: 3, runLean: 10 }, moves: { keep: { left: [.9, .85, .8] }, walk: { f: 'gait/walk' } } },
   // rapier low and forward, the cup before his breast where he can smell it, and a walk like a count

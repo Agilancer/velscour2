@@ -6,7 +6,7 @@
 
 `v_next` · Found · The Ruined Temple
 
-<sub>Somebody has left a blanket on the second altar, for whoever wakes up on the first.  Leaves: warm shoulders, and the wish to leave something too.  The smallest kindness in the book; it goes all the way round. True: everybody who ever woke here was left something by the one before; and she who trims the lantern was one of them, forty years ago, and had no lamp.  Believed: it is a custom of the road. (STORY 5, chapter 8. Nobody says a word more than this.)</sub>
+<sub>Somebody has left a blanket on the second altar, for whoever wakes up on the first.  Leaves: warm shoulders, one cold hand, and the wish to leave something too.  The smallest kindness in the book; it goes all the way round. True: everybody who ever woke here was left something by the one before; and she who trims the lantern was one of them, forty years ago, and had no lamp.  Believed: it is a custom of the road. (STORY 5, chapter 8. Nobody says a word more than this.)</sub>
 
 *On the next altar lies a folded blanket, with a note pinned to it.*  
 *Good wool. It has been darned by at least three different hands.*  
@@ -16,23 +16,24 @@
 **[ Put it round you. ]** or [ It is not for me. ]
 
 1. **A letter**
-   > It is cold when one wakes up, so the blanket is for you. So is the bread. I was given a hat, by somebody I never saw. When you go on, leave a thing here for whoever is next. It need not be much. It is also very dark.  
+   > It is cold when you wake up, so the blanket is for you. So is the bread. I was given a hat, by somebody I never saw. When you go on, leave a thing here for whoever is next. It need not be much. It is also very dark.  
    > *Pinned to a blanket*
-2. **Find**: Find something to leave for the next one
-   *A lantern, with oil in it. You go back, and stand it on the altar.*
+2. **Find**: Find something to leave for the next one (something wakes)
+   *A lantern, with oil. A hand still holds it. Only the hand.*
+   *You go back, and stand the lantern on the altar.*
 3. **Let time pass**: Go on. Somebody will find it (1 places finished elsewhere)
 4. **A letter**: Something has been left for you at the gate (at Herrington Hollow)
    **Brina:** This was on the gate. For whoever left the lantern, it says.
-   > It was burning low, so I have trimmed it. I pass there most mornings, before it is light, and I shall see to it from now on. It was well thought of. I should have been glad of a lamp. Go home, if you have one. I mean it well.  
+   > It was burning low, so I have trimmed it. I shall do so, mornings. It was well thought of. I should have been glad of a lamp. When I woke there I put out my hand, and somebody was lying on the next altar. They had not woken.  
    > *For whoever left the lantern*
 
 **The end**  
-**Brina:** A tall lady, wet through. She would not come in.  
-**Brina:** She asked how the roses were. I said: they are doing well.
+**Brina:** Somebody tall, wet through. Would not come in.  
+**Brina:** I asked for a name. It was not worth the chalk, I was told.
 
 Given: **Three Kinds of Wool** (shoulders). *Darned by three people who never met. There is room at the hem for a fourth.*  
 On the tablecloth: "Most mornings, before it is light. I pass there in any case." (Whoever Trims the Lantern)  
-From now on: She has not been by again. One would have noticed.  
+From now on: Nobody has been by again. I keep the chalk ready.  
 In the book: *A lantern burns on the second altar of the temple. Somebody trims it. It has not gone out since.*
 
 ## The Fourth Verse
@@ -45,7 +46,7 @@ In the book: *A lantern burns on the second altar of the temple. Somebody trims 
 **A Second Tenor:** I can only talk where I ought to breathe.  
 **A Second Tenor:** It is an F. We were on it when the roof came in.  
 **A Second Tenor:** He holds us with his hand. When he shuts it, we may stop.  
-**A Second Tenor:** We cannot see him from back here. Would you ask what is keeping him?
+**A Second Tenor:** We cannot see him from back here. Go and ask what is keeping him.
 
 **[ I will look for him. ]** or [ Sing on. ]
 
@@ -56,15 +57,15 @@ In the book: *A lantern burns on the second altar of the temple. Somebody trims 
 2. **Find**: Shut his hand
    *You fold the fingers in, one after another. The last does not want to.*
    *Behind you four hundred years stop.*  
-   *Then one hears a great many people sit down.*
+   *Then you hear a great many people sit down.*
 
 **The end**  
 **A Second Tenor:** Was it any good?  
-**A Second Tenor:** One never knows. One only ever hears the man next to one.
+**A Second Tenor:** I only ever hear the man next to me. He swallowed a bat.
 
 Given: **The Breath After** (amulet). *It had been owed to them for four hundred years. It smells of candles, and a little of cold stone.*  
 On the tablecloth: "Any evening. I had choir practice, but that seems to be over." (A Second Tenor)  
-From now on: We are only sitting. You have no idea.  
+From now on: The man next to me misses the bat. He was better with it.  
 In the book: *The back row of the temple choir is sitting down. The front row has not been told yet.*
 
 ## What Was on the List
@@ -97,26 +98,25 @@ In the book: *The back row of the temple choir is sitting down. The front row ha
 Given: **Do Not Dawdle** (ring). *It was in his waistcoat pocket, in paper from a good shop. He had stopped on the way to buy it.*  
 On the tablecloth: "Evenings. I am used to sitting up for somebody." (Ede Larch)  
 From now on: I still say it at the door. Do not dawdle. It is only the habit.  
-In the book: *Ede Larch has stopped laying two places. She has not put the second plate away.*
+In the book: *Ede Larch has the nails. She has not put anything up with them.*
 
 ## I Believe That Is My Funeral
 
 `v_late` · The Late Mr Lull (Deceased, in good health) · Gallows Road
 
-<sub>A man felt better at the second milestone, got out of his coffin at the back, and has been walking behind his own funeral ever since, because he did not like to say.  Leaves: one laughs for four lines, and then not.  A comedy of manners with three dead in it. True: the coffin was empty, so the last bearer laid the other two in it, one after another, sooner than leave them on the road; hence the weight; hence a grave deep enough.  Believed: a little tact has never hurt anybody. (The toll book tells it all, for whoever can add: an empty coffin weighs eight stone.)</sub>
+<sub>A man felt better at the second milestone, got out of his coffin at the back, and has been walking behind his own funeral ever since, because he did not like to say.  Leaves: one laughs for four lines, and then not.  A comedy of manners with three dead in it. True: the coffin was empty, so the last bearer laid the other two in it, one after another, sooner than leave them on the road; hence the weight; hence a grave deep enough.  Believed: a little tact has never hurt anybody. (The toll books tell it all: heavy, light, and then as heavy as two men.)</sub>
 
 **The Late Mr Lull:** Forgive me. I believe that is my funeral.  
 **The Late Mr Lull:** I felt better at the second milestone, and got out at the back.  
 **The Late Mr Lull:** Everybody was so moved. I did not like to say.  
-**The Late Mr Lull:** There is only one bearer left now. Would you tell him? Gently?
+**The Late Mr Lull:** Only one bearer is left. Tell him that I am sorry. He is armed.
 
 **[ I will tell him. ]** or [ Tell him yourself. ]
 
 1. **Follow the trail**: Ask at the tolls how the funeral goes
-   *The toll book. One coffin, three bearers. Nineteen stone.*  
-   *Next gate. One coffin, three bearers. Eight stone. The air suits him.*  
-   *Next gate. One coffin, two bearers. Twenty stone.*  
-   *Last gate. One coffin, one bearer. Thirty-two stone. He paid.*
+   *The toll book. One coffin, three bearers. Fourteen stone.*  
+   *Next gate. Three bearers. Now the coffin weighs next to nothing.*  
+   *Last gate. One bearer. Now it weighs as much as two men. He paid.*
 2. **The guardian**: Speak to the last bearer
    *The lid has come off. Two men lie in it, side by side.*  
    *Somebody has combed their hair.*
@@ -124,50 +124,52 @@ In the book: *Ede Larch has stopped laying two places. She has not put the secon
 **The end** (back with The Late Mr Lull)  
 **YOU:** The other two are in it. He would not leave them.  
 **The Late Mr Lull:** It was standing empty, of course. He will have thought of that.  
-**The Late Mr Lull:** I walked behind them for nine miles. I thought: how well they bear up.  
+**The Late Mr Lull:** I walked behind them for nine miles. I thought: what strong men.  
 **The Late Mr Lull:** I ought to have said something.
 
 Given: **One Black Glove** (gloves). *Issued to the bearers, one each, for the hand that shows. The family could not run to pairs.*  
-On the tablecloth: "Most days. I am down as dead, so nobody asks me to anything."  
-From now on: I shall take it up myself. It seems the least that one can do.  
+On the tablecloth: "Most days. Not Thursdays. On Thursdays I am being buried."  
+From now on: I shall take it up myself. It seems the least that I can do.  
 In the book: *Mr Lull has taken up his own coffin. There are three men in it now, and he is not used to the work.*
 
 ## Nothing on It
 
 `v_stone` · Matthew Grole (Gravestones, penny a letter) · Gallows Road
 
-<sub>The Hollow has ordered a gravestone with nothing on it, by night, from a stranger, and the stranger would like to put something.  Leaves: nothing yet. In chapter 11 it will.  A small talk about letters, at a penny each. True: it is for the hero. They promised not to say, so they ordered a stone that does not say it either; and the hero has just composed it.  Believed: villagers who cannot make up their minds. (The envelope is the King's, and the answer came home in it: STORY 7, letter 1. The letter that belongs in it is not here. The book of the long line may find a second cover for it; kings use two.)</sub>
+<sub>The Hollow has ordered a gravestone with nothing on it, by night, from a stranger, and the hero helps to carry it there.  Leaves: a cold back, because it is the right length. In chapter 11 it will be worse.  A small talk about letters, at a penny each, and then a weight. True: it is for the hero. They promised not to say, so they ordered a stone that does not say it either; and the hero has just composed it.  Believed: villagers who cannot make up their minds. (The envelope is the King's, and the answer came home in it: STORY 7, letter 1. The letter that belongs in it is not here. The book of the long line may find a second cover for it; kings use two.)</sub>
 
-**Matthew Grole:** Penny a letter. Mind the dust.  
+**Matthew Grole:** Penny a letter. The last widow had: pig. I did the ears for nothing.  
 **Matthew Grole:** This one is for the Hollow. Paid for, and nothing to go on it.  
 **Matthew Grole:** They have a mason of their own down there. He would not do it.  
-**Matthew Grole:** I cannot let a stone go out blank. Would you look at the order?
+**Matthew Grole:** They sent a measure, too. Stand still. Hm. It fits you.
 
 **[ Show me the order. ]** or [ It is none of my business. ]
 
 1. **A letter**
    > One stone, good but plain. No name on it, because we have promised. No date. We cannot agree what to put, and two of us have left the room. It is to be paid for by everybody. Do not bring it in by the gate. Somebody might be about.  
-   > *On the back of an envelope. On the front is a crown, and a broken seal*
+   > *On the back of an envelope. On the front is a crown. It was never sent*
 2. **A choice**
-   **YOU:** I do not know who it is for.  
-   **Matthew Grole:** That has never stopped anybody. If it were you?
    - **[ Leave it as it is ]** They will have had their reasons. *(what the hero does alone)*
+     **Matthew Grole:** Then I shall polish it. I have to do something for the money.
    - **[ Put: somebody ]** It is less than a name, and more than nothing.
-     at the end: **Matthew Grole:** Somebody. Eight letters, eightpence.  
-     at the end: **Matthew Grole:** I shall cut it deep. One ought to be able to feel it.
+     **Matthew Grole:** I shall cut it deep. A finger ought to find it, in the dark.
      afterwards: Behind a house in the Hollow leans a stone that says: somebody. It has its face to the wall.
    - **[ Put: not yet ]** He charges by the letter. It would not be dear.
-     at the end: **Matthew Grole:** Not yet. That is six.  
-     at the end: **Matthew Grole:** I like that. I might have it myself.
+     **Matthew Grole:** Not yet. I like that. I might have it myself.
      afterwards: Behind a house in the Hollow leans a stone that says: not yet. It has its face to the wall.
+3. **Carry**: Carry it with him. Set down: {n} times (at Gallows Road)
+   *(setting out)* **Matthew Grole:** Take the head end. I always walk at the feet.
+   *(down)* **Matthew Grole:** You bleed on it. Good. That brings out the grain.
+   *(arrived)* **Matthew Grole:** I go no further. Nobody is to see me. You know the way.
+4. **Find**: Set it down at the last house, by night (at Herrington Hollow)
+   *Somebody has swept there for it. Down the lane every lamp goes out.*
 
 **The end**  
-**Matthew Grole:** Then I shall polish it. One has to do something for the money.  
-**Matthew Grole:** It weighs the same. I always think that it ought to be lighter.
+**Gorm:** I have seen nothing. I have put down: nothing, one.
 
 Given: **A Paper Crown** (helm). *Masons fold a hat every morning, against the dust. This one was an envelope, and has the arms of a king on it.*  
 On the tablecloth: "Between two funerals. There is generally a gap."  
-From now on: I took it down by night. There was a light on in every house.  
+From now on: They paid in coppers. The same from every house. I counted twice.  
 In the book: *Behind a house in the Hollow leans a stone with nothing on it. It has been very well polished.*
 
 ## Fourteen and Threepence
@@ -194,7 +196,7 @@ In the book: *Behind a house in the Hollow leans a stone with nothing on it. It 
    - **[ Let her cut it ]** She has brought her own sickle, and put on her good boots. *(what the hero does alone)*
       1. **Hold the place**: Stand by her while she cuts it (30 seconds)
          **Aggie Morrow:** You will have to wait for my knees.  
-         **Aggie Morrow:** You mind your own row!  
+         **Aggie Morrow:** You mind your own row! And put your jaw back in!  
          *All over the field they hang up their hats.*
    - **[ Cut it yourself ]** You have been dead before. It did not last.
       1. **Hold the place**: Cut the last sheaf (20 seconds)
@@ -222,7 +224,7 @@ In the book: *The harvest is in at Crowfield. Aggie Morrow has a hat with a bird
 
 <sub>A scarecrow has been walking towards another one with a posy, a foot a year, and has thirty years to go. One could just take it across.  Leaves: one wishes that one had not been so nice.  A romance, and it is the hero who does the damage. True: that is how the Scarecrow Wedding came about, and one is on the way to it with a sword.  Believed: it is a pretty thing to do, and costs nothing. (The banner of the guardian says: they have kept you a seat. Now one knows why.)</sub>
 
-*A scarecrow with a posy in his fist. He is looking across the field.*  
+*A scarecrow with flowers in his fist. He is looking across the field.*  
 *Behind him is a row of holes, a foot apart. The first is very old.*  
 *A foot a year. He has thirty still to go.*  
 *Cornflowers do not keep for thirty years.*
@@ -235,8 +237,8 @@ In the book: *The harvest is in at Crowfield. Aggie Morrow has a hat with a bird
    *Music, from the next field. Somebody is putting out chairs.*
 
 **The end**  
-**A Wedding Guest:** Bride's side, or groom's?  
-**A Wedding Guest:** Ah, the friend. They spoke of you all through the soup.  
+**A Wedding Guest:** Bride's side, or groom's? You have some of both on you.  
+**A Wedding Guest:** You cut the cake. Then you cut the groom. We did clap.  
 **A Wedding Guest:** They had kept you a seat.
 
 Given: **A Buttonhole** (amulet). *A cornflower and an ear of wheat. Everybody had one. Yours had been put on one side, with a card.*  
@@ -279,7 +281,7 @@ In the book: *Four tall people carried a very small coffin. They did not ask wha
 
 `v_hens` · Found · Drownmill
 
-<sub>The door of an empty henhouse bangs in the wind, and one shuts it. A long way off somebody is unable to die.  Leaves: one goes back and looks whether the stove is off.  A farce in two sittings, with a river. True: he has held up the ferry of the dead for nineteen years because he could not remember whether he had shut the hens in. He had not.  Believed: it is only a door. (The last three words of it are the whole man.)</sub>
+<sub>The door of an empty henhouse bangs in the wind, and one shuts it. A long way off somebody is unable to die.  Leaves: one goes back and looks whether the stove is off.  A farce in two sittings, with a river. True: he has held up the ferry of the dead for twenty-three years because he could not remember whether he had shut the hens in. He had not.  Believed: it is only a door. (The last three words of it are the whole man.)</sub>
 
 *A henhouse, long empty. The door stands open, and bangs.*  
 *One white feather, and nobody at home.*  
@@ -288,8 +290,10 @@ In the book: *Four tall people carried a very small coffin. They did not ask wha
 
 **[ Shut it. ]** or [ Let it bang. ]
 
-1. **Let time pass**: Walk on. It was only a henhouse (2 places finished elsewhere)
-2. **Go and see**: Somebody is holding up the ferry (at The Skull-Lined Catacombs)
+1. **Find**: Shut the door of the henhouse (something wakes)
+   *You drop the latch. It holds. Something had hold of the other side.*
+2. **Let time pass**: Walk on. It was only a henhouse (2 places finished elsewhere)
+3. **Go and see**: Somebody is holding up the ferry (at The Skull-Lined Catacombs)
    **Ham Purkiss:** After you. I cannot get in yet. There was something.  
    **Ham Purkiss:** I had one foot in the boat, and I thought: the hens.  
    **YOU:** By the mill? The door is shut.  
@@ -297,7 +301,7 @@ In the book: *Four tall people carried a very small coffin. They did not ask wha
    **YOU:** I shut it.
 
 **The end**  
-**Ham Purkiss:** You cannot know what that is to me. Nineteen years I have stood here.  
+**Ham Purkiss:** You cannot know what that is to me. Twenty-three years I have stood here.  
 **Ham Purkiss:** And the gate?
 
 Given: **Dorothy** (helm). *One white feather. He had four hens. He has asked you not to tell him about Dorothy.*  
@@ -309,32 +313,35 @@ In the book: *The ferry of the Skull Catacombs has got as far as the middle of t
 
 `v_lean` · Sophy Pargeter (Keeps the left-hand side) · The Weeping Orchard
 
-<sub>Two sisters do not speak, and want a stranger to count the apples on their father, who has come up on the boundary.  Leaves: one would like to have a sister, or to ring her up.  A farce over a hedge. True: each of them goes out at night and ties apples on the other one's side, so that she should not be hurt.  Believed: each wants to be the favourite. (Nobody tells them. The hero has seen the colour of the wool, and says: nineteen each.)</sub>
+<sub>Two sisters do not speak, and want a stranger to count the apples on their father, who has come up as a tree on the boundary.  Leaves: one would like to have a sister, or to ring her up.  A farce over a hedge, with shears. True: each of them goes out at night and ties apples on the other one's side, so that she should not be hurt; and when he bleeds, both are there.  Believed: each wants to be the favourite. (Nobody tells them.)</sub>
 
 **Sophy Pargeter:** Tell her that Father leans towards me.  
 **Lettice Pargeter:** Tell HER that it is his hip.  
-**Sophy Pargeter:** He came up on the boundary, the spring after. We do not speak.  
-**Sophy Pargeter:** You are a stranger. Count his apples, on both sides, and no favours.
+**Sophy Pargeter:** We buried him on the border. He came up as a tree.  
+**Sophy Pargeter:** Count his apples, on both sides. No favours, or I set her on you.
 
 **[ I will count them. ]** or [ I will not come between you. ]
 
 1. **Find**: Count his apples: {n} of {of} sides (2 of them)
-   *Sophy's side, nineteen. Three are tied on, with red wool.*  
-   *Lettice's side, nineteen. Three are tied on, with blue.*
-   **YOU:** Sophy is the one with the blue wool.
-2. **A named foe**: Somebody has come to cut him back (The Estate Pruner, "By the book": a The Pruner, who breaks open in three pieces)
-   *(rises)* Overhanging on both sides. It all comes off.
-   *(falls)* He would have thanked me in the spring.
+   *Sophy's side, fifteen. Three are tied on, with her sister's red wool.*  
+   *Lettice's side, fifteen. Three are tied on, with Sophy's blue.*
+2. **Hold the place**: Keep the shears off their father (25 seconds)
+   *Shears, on both sides. He rustles. He is trying to stand up straight.*
+3. **A named foe**: Stop the one with the long shears (The Estate Pruner, "By the book": a The Pruner, who breaks open in three pieces)
+   *(rises)* Overhanging on both sides! It ALL comes off! And you have a long neck!
+   *(falls)* A little off the top, I said. Not mine!
+   *One branch is off. It bleeds a good deal.*  
+   *Two bandages come through the hedge at once, one red, one blue.*
 
 **The end** (back with Sophy Pargeter)  
-**YOU:** Nineteen each.  
-**Sophy Pargeter:** Nineteen. Well. He was always fair.  
+**YOU:** Fifteen each.  
+**Sophy Pargeter:** Fifteen. Well. He was always fair.  
 **Lettice Pargeter:** Tell her that supper is at six.  
 **Sophy Pargeter:** Tell her that I can hear her.
 
 Given: **Blue Wool, Red Wool** (gloves). *Two mittens, one of each. They were knitted on the same night, on two sides of a hedge.*  
 On the tablecloth: "Six. No, she has six. Tell her that I shall take seven."  
-From now on: We have begun on the weather. We are taking it slowly.  
+From now on: He dropped one on the curate. We both laughed. Separately.  
 In the book: *The sisters Pargeter take their supper under the tree. Now and then he drops something on the table, exactly in the middle.*
 
 ## She Is Just Doing Her Hair
@@ -343,15 +350,16 @@ In the book: *The sisters Pargeter take their supper under the tree. Now and the
 
 <sub>A bride ran away nine hundred years ago, and every midsummer since then one of her family has come to the hill and shouted in that she is nearly ready.  Leaves: one would like to shout something in to somebody.  A love story, and it is not about the bride. True: he has known it from the first evening, and has cut every excuse into the stone, because it was kind of them, and because nobody else ever called.  Believed: when they run out of excuses he will come out.</sub>
 
-**Biddy Fairlock:** SHE IS JUST DOING HER HAIR! One has to shout. It is a thick hill.  
+**Biddy Fairlock:** SHE IS JUST DOING HER HAIR! You must shout. It is a thick hill.  
 **Biddy Fairlock:** Nine hundred years one of us has come, every midsummer, with an excuse.  
-**Biddy Fairlock:** I have had the gloves, the dog and the weather. I have nothing left.  
-**Biddy Fairlock:** Would you go in, and see how he is taking it?
+**Biddy Fairlock:** I have used the gloves, the dog and the rain. I have nothing left.  
+**Biddy Fairlock:** Go in, and see how he is taking it. I shall keep shouting.
 
 **[ I will go in to him. ]** or [ Tell him the truth. ]
 
-1. **Find**: Something is cut into the stones: {n} of {of} (3 of them)
+1. **Find**: Something is cut into the stones: {n} of {of} (4 of them)
    *He has cut them all into the stone. She has lost a shoe.*  
+   *She is on the pot. That one stood for sixteen years. He never asked.*  
    *She has gone back for her gloves. That one he has underlined.*  
    *Low down, the oldest of all: she is not coming. How kind they are.*
 2. **The guardian**: See how he is taking it
@@ -365,37 +373,37 @@ In the book: *The sisters Pargeter take their supper under the tree. Now and the
 
 Given: **She Has Lost a Shoe** (boots). *White, very small, nine hundred years old. The first of them took it along, so as to have something to show.*  
 On the tablecloth: "Midsummer. I find that I am free."  
-From now on: I came by and shouted good morning. One feels silly.  
+From now on: I came by and shouted good morning. I felt silly.  
 In the book: *In nine hundred years nobody had thought of: sorry. Biddy Fairlock has cut it in at the bottom, where there was room.*
 
 ## It Begins in the Middle
 
 `v_band` · Robin Gutteridge (Weddings, and so on) · Thornwood Barrow · needs done v_hair
 
-<sub>A fiddler knows a tune that begins in the middle, and has heard the front half of it coming out of a hill.  Leaves: one hums.  A comedy, and the good end of a very long wait. True: there were five fiddlers. The bride went with the fifth, and he took the second half along in his head; he is their great-great-grandchild, many times over.  Believed: a tune gets worn down in a family, like a spoon.</sub>
+<sub>A fiddler knows a tune that begins in the middle, and has heard the front half of it coming out of a hill.  Leaves: one hums.  A comedy, and a dance for people who have waited nine hundred years to be asked. True: there were five fiddlers. The bride went with the fifth, and he took the second half along in his head; he is their great-great-grandchild, many times over.  Believed: a tune gets worn down in a family, like a spoon.</sub>
 
 **Robin Gutteridge:** I know a tune that begins in the middle.  
 **Robin Gutteridge:** It came down in the family like that. Nobody has the front half.  
 **Robin Gutteridge:** Last night I slept against this hill, and I heard the front half.  
-**Robin Gutteridge:** Would you take me in to where they play?
+**Robin Gutteridge:** You have a sword and I have a fiddle. In we go.
 
 **[ Bring your fiddle. ]** or [ Sleep somewhere else. ]
 
 1. **Walk with**: Take the fiddler in to the fiddlers
    *(setting out)* **Robin Gutteridge:** Is my collar straight? They are professionals.
-   *(on the way)* **Robin Gutteridge:** Sixteen bars, and round again. Sixteen bars, and round again.  
-   **Robin Gutteridge:** They play it well. They have had time to get it right.
-   *(when it gets bad)* **Robin Gutteridge:** Mind the fiddle! Never mind me!
+   *(on the way)* **Robin Gutteridge:** The same small piece, again and again. They never finish it.
+   *(when it gets bad)* **Robin Gutteridge:** Hit him with me! Not with the fiddle!
    *(arrived)* **Robin Gutteridge:** They have stopped looking at their hands. They are looking at me.
-2. **Stay**: Hear how it goes on (16 seconds)
-   *Four fiddlers, five stools. On the fifth is a name: Gutteridge.*  
-   **Robin Gutteridge:** That is us.  
+2. **Stay**: Hear how it goes on (24 seconds)
+   *Four fiddlers, five stools. The guests have turned to the door.*  
    *On the music it says: when the bride comes in, the other half.*  
-   *He plays the other half. All four of them put down their bows.*
+   *He plays it. All the dead stand up. The door stays shut.*  
+   *So they dance. Bits of them come off. Nobody minds.*
 
 **The end**  
-**Robin Gutteridge:** So that was hers. For when she came in at the door.  
-**Robin Gutteridge:** And our man had it by heart, and never stayed to play it.  
+**Robin Gutteridge:** Our man had it by heart, and never stayed to play it.  
+**Robin Gutteridge:** I asked the bass about him. He looked at me, and began to laugh.  
+**Robin Gutteridge:** It is the nose, he says.  
 **Robin Gutteridge:** She went with the band.
 
 Given: **The Fifth Bow** (offhand). *Left on a stool by a man who had gone out for some air. So had the bride.*  
@@ -407,26 +415,29 @@ In the book: *Robin Gutteridge has the whole of a tune. He plays it at weddings,
 
 `v_ebb` · Brother Ebb (Went out for the bread) · The Sealed Sanctuary
 
-<sub>A monk went out for bread, and when he came back there was a wall. He thinks that it is on account of something he confessed.  Leaves: one laughs at a duck, and is ashamed of it at once. Terrible.  An inquiry, fifty years late. True: none of them had ever done anything, so they made it up, not to disappoint the abbot; he found that out, and walled them in to keep them as they were.  Believed: a dreadful sin was committed here. (Every page in the scriptorium stops in the same word. It is the one he had gone to fetch.)</sub>
+<sub>A monk went out for bread, and when he came back there was a wall. He thinks that it is on account of something he confessed.  Leaves: one laughs at a duck, and is ashamed of it at once. Terrible.  An inquiry, and a breakfast, fifty years late. True: none of them had ever done anything, so they made it up, not to disappoint the abbot; he found that out, and walled them in to keep them as they were.  Believed: a dreadful sin was committed here. (Every page in the scriptorium stops in the same word. It is the one he had gone to fetch.)</sub>
 
 **Brother Ebb:** I only went out for the bread.  
 **Brother Ebb:** When I came back there was a wall. That was fifty-two years ago.  
 **Brother Ebb:** It was me. I had confessed to something, and the abbot took it hard.  
-**Brother Ebb:** Would you go down, and see what he wrote about me?
+**Brother Ebb:** Go down, and read what he wrote about me. Take them the bread.
 
 **[ I will look for his book. ]** or [ Let it lie. ]
 
-1. **In the right order**: Begin the day as they did
-   *The rule of the house, over the door: light, then the bell, then work.*
-   *Eleven desks. All eleven stop at the same place: give us this day our daily.*
-2. **A letter**
+1. **A letter**
    > Thirty years I have heard them. Brother Paul has stolen a duck. We have no duck. Brother Giles has thought ill of a cardinal, but could not say which. Today Brother Ebb tells me that he has killed a man. I have enquired. There is no man. There is no duck. They have nothing to confess, and they make it up, so as not to disappoint me. I have never met such people. They would not last a week out there. They must on no account get out. I have sent for lime.  
    > *The abbot's book*
+2. **In the right order**: Begin the day as they did
+   *The rule of the house, over the door: light, then the bell, then work.*
+   *They come up out of the lime. All eleven stop at one word: bread.*
+3. **Find**: A loaf to every desk: {n} of {of} (3 of them)
+   *Brother Paul smells it. He stops writing.*  
+   *Brother Giles moves over, so that there is room for a plate.*  
+   *The last one holds it to his cheek. Then he writes the word.*
 
 **The end** (back with Brother Ebb)  
-**YOU:** He knew that there was no man.  
-**Brother Ebb:** The others always had something. One does not like to go in with nothing.  
-**YOU:** He walled them up because they were good.  
+**YOU:** There was no man. There was no duck, either.  
+**Brother Ebb:** The others always had something. I did not like to go in with nothing.  
 **Brother Ebb:** I said that I had killed a man. It came to eleven.
 
 Given: **Our Daily** (amulet). *The last page from the eleventh desk. It stops there. Somebody has drawn a very small loaf in the margin.*  
@@ -443,12 +454,12 @@ In the book: *Brother Ebb buys twelve loaves every morning, and carries them up 
 **Bet Gathercole:** Not so loud. They hunt by ear.  
 **Bet Gathercole:** I barred them in, and said: not a word until I am back.  
 **Bet Gathercole:** Then I could not get back. That was eleven weeks ago.  
-**Bet Gathercole:** It is so quiet in there. Would you look? I do not like to.
+**Bet Gathercole:** It is so quiet in there. You go. I have only a key.
 
 **[ I will look. ]** or [ Knock, then. ]
 
-1. **A named foe**: Something lies across the doorstep (The One That Listens, "On the doorstep, eleven weeks": a Moor Wolf, who runs away)
-   *(rises)* It has heard you breathe.
+1. **A named foe**: Something lies across the doorstep (The One That Listens, "On the doorstep, eleven weeks": a Moor Wolf, who bows first)
+   *(rises)* It has no eyes. It bends its head. It has heard you breathe.
    *(falls)* Behind the door somebody moves a chair, very softly.
 2. **Stay**: Take down the bar, and sit with them (14 seconds)
    *Seven guests at a long table. Not one of them moves.*
@@ -458,7 +469,8 @@ In the book: *Brother Ebb buys twelve loaves every morning, and carries them up 
 
 **The end** (back with Bet Gathercole)  
 **YOU:** They are alive, all seven. They think that you are not.  
-**Bet Gathercole:** I said not a word. I did not say for eleven weeks.  
+**Bet Gathercole:** Eleven weeks. All seven. And the privy is outside.  
+**Bet Gathercole:** I said: not a word. I did not mean eleven weeks!  
 **YOU:** They are collecting for a wreath. Four shillings.  
 **Bet Gathercole:** Four! After all that ham!
 
@@ -471,25 +483,27 @@ In the book: *The Last Lamp is open again. It is the quietest house on the moor,
 
 `v_bend` · Eli Thorpe (Stands by the stone) · The Forsaken Wilds
 
-<sub>A boy turned a signpost for a joke, more than fifty years ago, and has stood beside it ever since to tell people the right way.  Leaves: one has to go outside for a moment.  Seven people, a small boy, and forty miles to supper. True: they saw it, and they saw him, and they went the wrong way for a little, to please him.  Believed: they trusted the stone.</sub>
+<sub>A boy turned a signpost for a joke, more than fifty years ago, and has stood beside it ever since to tell people the right way.  Leaves: one has to go outside for a moment.  Seven people, a small boy, and forty miles to supper. True: they saw it, and they saw him, and they went the wrong way for a little, to please him, and died of it on the way back.  Believed: they trusted the stone.</sub>
 
 **Eli Thorpe:** Left! It points right, but it is left.  
 **Eli Thorpe:** A boy turned the stone, fifty-three years back. For a joke.  
 **Eli Thorpe:** Seven pilgrims went right. I have stood here ever since.  
-**Eli Thorpe:** I have never liked to look. How far did they get?
+**Eli Thorpe:** I have never liked to look. Come with me, or I shall turn round.
 
-**[ I will go and see. ]** or [ Left, then. ]
+**[ I will go with you. ]** or [ Left, then. ]
 
-1. **Follow the trail**: Go the wrong way, as they did
-   *Seven pairs of feet. They stood before the stone for quite a while.*  
-   *Seven raisins in a row, where somebody small would find them.*  
-   *Seven pairs of shoes. All of them point back the way they came.*
+1. **Walk with**: Go with Eli as far as the bend
+   *(setting out)* **Eli Thorpe:** Slowly. I have never been past this stone.
+   *(on the way)* **Eli Thorpe:** Seven pairs of feet. They stood here for quite a while.  
+   **Eli Thorpe:** Raisins. Seven, in a row. Just where I would have found them.
+   *(when it gets bad)* **Eli Thorpe:** Behind me! I have stood about for long enough!
+   *(arrived)* **Eli Thorpe:** There are their shoes. There they are. All seven point towards home.
 2. **A letter**
-   > At the stone by four. Somebody has turned it. There is a very small boy behind the gorse, with both hands over his mouth. Sister Agnes says that we had better go the wrong way for a little, as it would be such a disappointment to him. Brother Tam says that it is forty miles to supper. We have voted. We go as far as the bend, and then we turn round.  
+   > At the stone by four. Somebody has turned it. There is a very small boy behind the gorse, with both hands over his mouth. Sister Ottoline says that we had better go the wrong way for a little, as it would be such a disappointment to him. Brother Eamon says that it is forty miles to supper. We have voted. We go as far as the bend, and then we turn round.  
    > *A journal, in a pilgrim's satchel*
 
-**The end** (back with Eli Thorpe)  
-**YOU:** They kept a journal. You are in it.  
+**The end**  
+**YOU:** They had turned round. The night was quicker.  
 **Eli Thorpe:** They saw me?  
 **Eli Thorpe:** I was holding my breath. I thought that I was so quiet.  
 **Eli Thorpe:** Read me the bit about the disappointment again.
@@ -507,8 +521,8 @@ In the book: *Eli Thorpe goes as far as the bend every evening, and turns round.
 
 **Rafe Dunnage:** They say that he brought three of the hunters back.  
 **Rafe Dunnage:** It was four. I was nine, and I held the dogs.  
-**Rafe Dunnage:** My brothers are still up there, on him. Me he set down at this gate.  
-**Rafe Dunnage:** He is old, and it hurts him to walk. Would you make it quick?
+**Rafe Dunnage:** My brothers still hang on his back. Me he set down at this gate.  
+**Rafe Dunnage:** He is old, and it hurts him to walk. Make it quick. I cannot.
 
 **[ I will make it quick. ]** or [ Let him walk. ]
 
@@ -539,11 +553,13 @@ In the book: *There are four graves behind the Dunnage farm. The large one has t
 **Mab Tuckett:** They have my boy up at five. Every morning, for thirty years.  
 **Mab Tuckett:** He is dead. That has never got him out of anything.  
 **Mab Tuckett:** He never could get up. I used to hold an egg under his nose.  
-**Mab Tuckett:** I want him to have one lie-in. Would you keep that lot quiet?
+**Mab Tuckett:** One lie-in. Go and hit somebody, if you have to. Quietly.
 
 **[ I will keep them quiet. ]** or [ Let him get up. ]
 
-1. **Kill**: Keep the noise down: {n} of {of} (14 of them)
+1. **Find**: Keep the noise down: {n} drums of {of} (2 of them; something wakes)
+   *You cut the skin. The drummer is still strapped to it. He objects.*  
+   *And the other. Now you can hear somebody calling names.*
 2. **Overhear**: Somebody is calling the roll
    **Sergeant Crale:** Tuckett!  
    **Dob Pugh:** Present.  
@@ -561,7 +577,7 @@ In the book: *There are four graves behind the Dunnage farm. The large one has t
 **Mab Tuckett:** He is alive?  
 **Mab Tuckett:** I shall kill him.
 
-Given: **Egg Cosy, Regimental** (helm). *Knitted for one egg, in the colours of his regiment. It goes over a head, if one does not mind about the bobble.*  
+Given: **Egg Cosy, Regimental** (helm). *Knitted for one egg, in the colours of his regiment. It goes over a head, for anybody who does not mind about the bobble.*  
 On the tablecloth: "Not before nine. It runs in the family."  
 From now on: I have boiled the egg. It is in my pocket. It can wait.  
 In the book: *Somebody in the barracks still answers for two. For Tuckett he puts on a slightly deeper voice.*
@@ -611,14 +627,14 @@ In the book: *Every morning at five Tuckett and Pugh are both present. It is the
 **Sam Tapley:** If a bell rings, dig. That was all they told me.  
 **Sam Tapley:** This is a bell foundry.  
 **Sam Tapley:** Eleven graves, a string in each, and twenty-two years. I never knew which.  
-**Sam Tapley:** Would you make them be quiet for a bit? Then I could hear mine.
+**Sam Tapley:** Shut them up for me, just once. Then I could hear mine.
 
 **[ I will make them quiet. ]** or [ Dig, then. ]
 
 1. **Find**: Tie up the bells: {n} of {of} (3 of them)
    *You tie up its tongue in a rag.*  
-   *That is the second. One begins to hear one's own feet.*  
-   *Now it is quiet. One had forgotten what that is like.*
+   *That is the second. You begin to hear your own feet.*  
+   *Now it is quiet. You had forgotten what that is like.*
 2. **Stay**: Listen with him (12 seconds)
    **Sam Tapley:** The string goes round a finger. In case one of them was not dead.  
    **Sam Tapley:** I have always told myself that it was the foundry.  
@@ -635,21 +651,53 @@ In the book: *Every morning at five Tuckett and Pugh are both present. It is the
 
 Given: **A String with a Loop in It** (ring). *One end goes round a finger, the other to a bell. One may pull it for small things as well.*  
 On the tablecloth: "Nights. I quite like it, now that I know what they want."  
-From now on: Number four asked after his dog. I said that it was very well.  
-In the book: *Sam Tapley answers to all eleven now. It is mostly the weather.*
+From now on: Number nine asked after his wife. Remarried, I said. You can hear him turning.  
+In the book: *Sam Tapley answers to ten of them now. It is mostly the weather. Number seven has never rung, and there are scratches on that lid, on the inside.*
+
+## Where Does It Do Up?
+
+`v_buttons` · Cora Threadgold (Takes measurements, for coats) · The Charnel Vaults
+
+<sub>A dressmaker takes people's measurements, sends them down the stairs, and has never seen one of the coats.  Leaves: one does up one's top button. The coldest one in the book.  A tale about regular work. True: they are shrouds, and whoever is measured is dead by the time it is finished.  Believed: winter coats for the poor. (The loom has stopped by the time she understands it. That is luck. She knows that it is.)</sub>
+
+**Cora Threadgold:** Arms out. Thank you. I only measure.  
+**Cora Threadgold:** They send up a list and the money. I send figures down. For coats.  
+**Cora Threadgold:** They are very quick, and nobody has ever complained about the fit.  
+**Cora Threadgold:** Bring me one up. I have never once been shown a hem.
+
+**[ I will bring you one. ]** or [ Put the tape away. ]
+
+1. **Follow the trail**: See what becomes of the coats
+   *Her figures. Each name has been ticked, and a day put beside it.*  
+   *The loom. Three days, sometimes four. They weight the hems with teeth.*  
+   *Pegs, each with a coat and a name. One is in your size.*
+2. **The guardian**: Speak to whoever is weaving
+   *The loom stops.*
+
+**The end** (back with Cora Threadgold)  
+**Cora Threadgold:** What a beautiful hem. Look how it hangs.  
+**Cora Threadgold:** But where are the buttons?  
+**Cora Threadgold:** Oh.  
+**Cora Threadgold:** I measured my sister on Monday. It was to be a surprise.  
+**Cora Threadgold:** I measured you as well. I do it without thinking.
+
+Given: **No Buttons** (chest). *Very well cut, and in your size. It is meant for lying down in, but one can walk in it if one has to.*  
+On the tablecloth: "Any time, as long as I may sit on my hands."  
+From now on: I have burnt the tape. I still look at people's shoulders.  
+In the book: *Cora Threadgold makes buttons now. Her sister has a coat with forty of them, and is asked to do them all up.*
 
 ## The Left Sleeve
 
-`v_sleeve` · Flora Yardley (Ninety-four, and tired) · The Charnel Vaults
+`v_sleeve` · Flora Yardley (Ninety-four, and tired) · The Charnel Vaults · needs done v_buttons
 
 <sub>A woman of ninety-four has packed, and is waiting for her shroud, which has wanted only the left sleeve since she was thirty.  Leaves: one is glad and sad at once, and goes and washes one's hair.  A love story from both ends. The choice hurts. True: her husband, dead for sixty years, unpicks it every night, so that she shall have another spring; nobody has told him that she has had enough of them.  Believed: bad service.</sub>
 
 **Flora Yardley:** I am ninety-four, and I was told that it would be ready.  
-**Flora Yardley:** They weave one for each of us down there, in one's own size.  
-**Flora Yardley:** Mine has wanted only the left sleeve since I was thirty.  
-**Flora Yardley:** I am tired, my dear. Would you ask what is keeping them?
+**Flora Yardley:** My shroud. Somebody measured me when I was thirty, and they began.  
+**Flora Yardley:** It has wanted only the left sleeve for sixty years.  
+**Flora Yardley:** I am tired, my dear. Go and shout at them. I have no breath.
 
-**[ I will ask. ]** or [ There is no hurry. ]
+**[ I will shout. ]** or [ There is no hurry. ]
 
 1. **A named foe**: Ask at the loom (The Forewoman, "Nobody touches the work": a Loom Doll, who is tied to something)
    *(rises)* Every day I put that sleeve in. Every morning it is out.
@@ -660,7 +708,7 @@ In the book: *Sam Tapley answers to all eleven now. It is mostly the weather.*
    **Arthur Yardley:** Is she well? Has she had another spring?
 3. **A choice**
    - **[ She is tired ]** Then he will let it be finished. *(what the hero does alone)*
-     **Arthur Yardley:** Sixty of them? One loses count, in the dark.  
+     **Arthur Yardley:** Sixty of them? I lose count, in the dark.  
      **Arthur Yardley:** I shall do it myself. I ought to know by now how it goes.
    - **[ She is well ]** Then he will have it out again, and she will have another spring.
      **Arthur Yardley:** I am so glad. Do not say that it was me. She minds.
@@ -679,37 +727,6 @@ On the tablecloth: "Tonight I cannot. After that I shall have all the time there
 From now on: Beans are up. There is nothing to be done about it.  
 In the book: *Flora Yardley died in her sleep, with her hair washed. Both sleeves were in. He had done the cuffs himself.*
 
-## Where Does It Do Up?
-
-`v_buttons` · Cora Threadgold (Takes measurements, for coats) · The Charnel Vaults
-
-<sub>A dressmaker takes people's measurements, sends them down the stairs, and has never seen one of the coats.  Leaves: one does up one's top button. The coldest one in the book.  A tale about regular work. True: they are shrouds, and whoever is measured is dead by the time it is finished.  Believed: winter coats for the poor. (The loom has stopped by the time she understands it. That is luck. She knows that it is.)</sub>
-
-**Cora Threadgold:** Arms out. Thank you. I only measure.  
-**Cora Threadgold:** They send up a list and the money, I send down the figures. For coats.  
-**Cora Threadgold:** Nine winters, and I have never seen one finished.  
-**Cora Threadgold:** Would you bring me one up? I should so like to see the hem.
-
-**[ I will bring you one. ]** or [ Put the tape away. ]
-
-1. **Follow the trail**: See what becomes of the coats
-   *Her figures. Each name has been ticked, and a day put beside it.*  
-   *The loom. They are quick. Three days, sometimes four.*  
-   *Pegs, each with a coat and a name. One is in your size.*
-2. **The guardian**: Speak to whoever is weaving
-
-**The end** (back with Cora Threadgold)  
-**Cora Threadgold:** What a beautiful hem. But where does it do up?  
-**Cora Threadgold:** Oh.  
-**Cora Threadgold:** I measured my sister on Monday. It was to be a surprise.  
-**YOU:** The loom has stopped.  
-**Cora Threadgold:** I measured you as well. One does it without thinking.
-
-Given: **No Buttons** (chest). *Very well cut, and in your size. It is meant for lying down in, but one can walk in it if one has to.*  
-On the tablecloth: "Any time, as long as I may sit on my hands."  
-From now on: I have burnt the tape. I still look at people's shoulders.  
-In the book: *Cora Threadgold makes buttons now. Her sister has a coat with forty of them, and is asked to do them all up.*
-
 ## With My Hair Down
 
 `v_skin` · Moll Sayer (Was on his back for forty years) · The Hanging Ossuary
@@ -717,9 +734,9 @@ In the book: *Cora Threadgold makes buttons now. Her sister has a coat with fort
 <sub>A widow was tattooed on her husband's back when she was twenty; now his skin hangs on a line, and she would like to see herself once more as she was.  Leaves: one is speechless with happiness, over a skin.  The best love story on that rope. True: he went every spring and had her brought up to date.  Believed: there is a girl of twenty on it. (Picture for whoever builds it: the brown hair can still be seen under the grey.)</sub>
 
 **Moll Sayer:** My husband had me on his back. With my hair down, and a ship.  
-**Moll Sayer:** I was twenty. One could not get him to wear a shirt.  
+**Moll Sayer:** I was twenty. Nobody could get him to wear a shirt.  
 **Moll Sayer:** Now they have him on a line in there, and me with him.  
-**Moll Sayer:** I should like to see her once more. Would you fetch us out?
+**Moll Sayer:** I should like to see her once more. Fetch us out.
 
 **[ I will fetch you out. ]** or [ Remember her as she was. ]
 
@@ -733,13 +750,13 @@ In the book: *Cora Threadgold makes buttons now. Her sister has a coat with fort
 
 **The end**  
 **Moll Sayer:** But that is me.  
-*Under the grey one can still see the brown.*  
+*Under the grey you can still see the brown.*  
 **Moll Sayer:** Every spring he went. The ship wanted painting, he said.  
 **Moll Sayer:** He has put in the spectacles.
 
 Given: **The Ship Wanted Painting** (chest). *A jersey with no back to it. He had them all knitted like that. He said that it was for the heat.*  
 On the tablecloth: "Winter nights. He was the warm one."  
-From now on: He is over the bed. He always did want the whole wall.  
+From now on: He is over the bed. He always did want the whole wall. / When he breathed, the ship rolled. When he scratched, I winked.  
 In the book: *Moll Sayer hangs over her own bed, aged sixty, with her hair down. She says good night to all three: him, her, and the ship.*
 
 ## A Little Short
@@ -751,12 +768,12 @@ In the book: *Moll Sayer hangs over her own bed, aged sixty, with her hair down.
 **Theodore Scrimshaw:** Forty gold and a wheelbarrow. And then he dies on me.  
 **Theodore Scrimshaw:** Dying does not discharge it. I have looked that up.  
 **Theodore Scrimshaw:** Every Saturday for nine years he came to say that he had not got it.  
-**Theodore Scrimshaw:** Would you take him the bill? The stairs do not agree with me.
+**Theodore Scrimshaw:** Here is the bill. Get a receipt. The stairs do not agree with me.
 
 **[ Give me the bill. ]** or [ Write it off. ]
 
 1. **A letter**
-   > To Gilpin Lodge, deceased. Forty gold, lent in March. One wheelbarrow, lent in April, so that he might earn the forty gold. Interest: none. It did not come up. Reminders: four hundred and sixty-eight, given by hand, all on Saturdays. Dying has been noted, and does not affect the above. To be paid at once, or on Saturday.  
+   > To Gilpin Lodge, deceased. Forty gold, lent in March. One wheelbarrow, lent in April, so that he might earn the forty gold. Interest: none. It did not come up. Received on account: one tooth, his own. Change was given. Reminders: four hundred and sixty-eight, given by hand, all on Saturdays. Dying has been noted, and does not affect the above. To be paid at once, or on Saturday.  
    > *A bill, on good paper*
 2. **A named foe**: Present the bill to Gilpin Lodge (Gilpin Lodge, Debtor, "A little short just now": a Grave Pike, who keeps accounts)
    *(rises)* Is it Saturday? I am a little short just now.
@@ -784,57 +801,60 @@ In the book: *Theodore Scrimshaw has lent a dead man five gold. It falls due on 
 **Sib Arkle:** I sewed the name into every one of those shirts.  
 **Sib Arkle:** So that they should be sent home. Nobody was left to send them.  
 **Sib Arkle:** Now they stand out there, and want to know who they are.  
-**Sib Arkle:** Would you cut me out the collars? I know my own stitch.
+**Sib Arkle:** Cut me out the collars, before the next lot. I know my own stitch.
 
 **[ I will bring them up. ]** or [ Not under fire. ]
 
-1. **Take from the fallen**: Cut out the collars: {n} of {of} (9 of them; a collar with a name in it)
+1. **Take from the fallen**: Cut out the collars: {n} of {of} (5 of them; a collar with a name in it)
 2. **The guardian**: Hold the gate until it gets light
+3. **Hold the place**: She reads the names. Strike nobody (30 seconds)
+   **Sib Arkle:** Thomas Dyer. John Penny. The other Penny.  
+   *They come up to the wall, and stop, and turn out their collars.*  
+   **Sib Arkle:** Look at them. Every one of them is hoping.
 
-**The end** (back with Sib Arkle)  
-**Sib Arkle:** Thomas Dyer. John Penny. The other Penny.  
-*Below the wall they have all stopped, and are listening.*  
-**Sib Arkle:** Look at them. Every one of them is hoping.  
-**Sib Arkle:** Martin Arkle. Open the gate, somebody. That one is mine.
+**The end**  
+**Sib Arkle:** Martin Arkle.  
+**Sib Arkle:** Open the gate, somebody. That one is mine.
 
 Given: **So That He Comes Home** (chest). *A linen shirt. There is a name in the collar, on the inside, where only one person would feel it.*  
 On the tablecloth: "Evenings, by the lamp. There is always a button."  
 From now on: He does not say anything. He lets me do his buttons.  
-In the book: *Nine of the Unburied have gone home. The others come up to the wall at dusk, quite peaceably, and turn out their collars.*
+In the book: *Five of the Unburied have gone home. The others come up to the wall at dusk, quite peaceably, and turn out their collars.*
 
 ## Deep Enough for Three
 
 `v_deep` · The Late Mr Lull (Deceased, in good health) · The Moonlit Necropolis · needs done v_late
 
-<sub>Mr Lull has three men on his back, and would like to give them his grave.  Leaves: the shoulder aches, and one is fond of him.  The second of Mr Lull: he carries. True: he does not know what they were called, though he walked behind them for nine miles.  Believed (by him): once they are in the ground it will have been put right.</sub>
+<sub>Mr Lull has three men on his back, and would like to give them his grave.  Leaves: the shoulder aches, and one is fond of him.  The second of Mr Lull: he carries. True: he walked behind them for nine miles and never asked what they were called, and the last of them, who was a professional, cannot lie there and watch him dig.  Believed (by him): once they are in the ground it will have been put right.</sub>
 
 **The Late Mr Lull:** You will forgive me if I do not get up. I am under it.  
 **The Late Mr Lull:** There is a grave in there with my name on it. It is paid for.  
-**The Late Mr Lull:** I thought that these gentlemen had better have it.  
-**The Late Mr Lull:** There ought to be somebody walking in front. Would you?
+**The Late Mr Lull:** These gentlemen had better have it. I never asked what they were called.  
+**The Late Mr Lull:** Somebody ought to walk in front. With a sword, if you have one.
 
 **[ I will walk in front. ]** or [ You should have spoken up. ]
 
 1. **Walk with**: Walk in front of Mr Lull
-   *(setting out)* **The Late Mr Lull:** One leads with the left. I have watched it done.
-   *(on the way)* **The Late Mr Lull:** Nobody mentioned that it gets into the shoulder.  
+   *(setting out)* **The Late Mr Lull:** Lead with the left. I have watched it done.
+   *(on the way)* **The Late Mr Lull:** Nobody mentioned that it gets into the shoulder. Or that they leak.  
    **The Late Mr Lull:** He paid the toll for all of us, you know. Out of his own pocket.
    *(when it gets bad)* **The Late Mr Lull:** Gentlemen, please! There are people asleep in here!
    *(arrived)* **The Late Mr Lull:** This is mine. Clarence Lull. He gave no trouble.
-2. **Hold the place**: Keep them off him while he digs (35 seconds)
+2. **Hold the place**: Stand guard over the hole (35 seconds)
    **The Late Mr Lull:** It has to be deep enough for three.  
-   **The Late Mr Lull:** I do not even know their names! Nine miles I walked behind them!  
-   **The Late Mr Lull:** There. I have turned the stone round, and used the back.
+   *The lid goes up. The last bearer looks out, and watches him dig.*  
+   **The Last Bearer:** Not like that, sir. Give it here.
 
 **The end**  
-**The Late Mr Lull:** I have put: three men who did not like to set it down.  
-**The Late Mr Lull:** So now I have nowhere to go.  
-**The Late Mr Lull:** I suppose that I had better go home.
+**The Last Bearer:** Tom Pask. Will Sparks. Old Fitton. You might have asked, sir.  
+*He gets in with the others, and pulls the lid to.*  
+**The Late Mr Lull:** I have cut all three on the back of my stone.  
+**The Late Mr Lull:** So now I have nowhere to go. I had better go home.
 
-Given: **He Gave No Trouble** (shoulders). *A bearer's pad, black felt, worn through on the left. Three men had it before him. Nobody asked them how it was.*  
+Given: **He Gave No Trouble** (shoulders). *A bearer's pad, black felt, worn through on the left. Three men had it before him, who did not like to set it down.*  
 On the tablecloth: "Any day with no funeral in it. I have given them up."  
 From now on: I am thinking how to begin. I have got as far as: good evening.  
-In the book: *There is a grave in the Necropolis with one name on the front, and three men on the back.*
+In the book: *There is a grave in the Necropolis with one name on the front, and three on the back.*
 
 ## It Fell Off
 
@@ -877,16 +897,16 @@ In the book: *One door in the Necropolis has no name on it. It is understood to 
 <sub>The glazier whose windows show everybody's death is out of red, and it is you who use it up.  Leaves: one falls over with better grace in future.  A comedy for whoever dies often. True: behind all of them there is one with nothing in it but sky, and it came like that.  Believed: it goes on for ever.</sub>
 
 **Sidony Leck:** Most people get one window. You have the whole north side.  
-**Sidony Leck:** The glass shows how one dies. I only put in the lead.  
-**Sidony Leck:** You will fall on your face. I have had to guess at it, every time.  
-**Sidony Leck:** Now I am out of red. Would you fetch me some? It is for you.
+**Sidony Leck:** The glass shows how people die. I only put in the lead.  
+**Sidony Leck:** You always fall on your face. I have to guess what it looks like.  
+**Sidony Leck:** Now I am out of red. Fetch me some. It is for you.
 
 **[ I will fetch you some. ]** or [ Use another colour. ]
 
 1. **Take from the fallen**: Red, for the north side: {n} of {of} (5 of them; red glass)
 2. **Find**: Look at the north side: {n} of {of} (3 of them)
-   *That was the wolves. The colours are very good.*  
-   *That was the stairs. She has been kind about it.*  
+   *That was the wolves. She has done each piece in its own colour.*  
+   *That was the stairs. All of them. It takes up nine windows.*  
    *The last one is clear glass. There is only sky in it.*
 
 **The end** (back with Sidony Leck)  
@@ -896,7 +916,7 @@ In the book: *One door in the Necropolis has no name on it. It is understood to 
 
 Given: **In Good Colours** (offhand). *One small pane. You are at the bottom on the left, face down. She is sorry about the feet.*  
 On the tablecloth: "While the light is good. After that I only sweep."  
-From now on: Two more since you were here. Could you try falling on your back?  
+From now on: The bear one is my favourite. I had to order more pink. / Two more since you were here. Could you try falling on your back?  
 In the book: *On the north side of the cathedral there is a long row of you. People come a good way to look at the red.*
 
 ## Number Forty-One
@@ -908,14 +928,19 @@ In the book: *On the north side of the cathedral there is a long row of you. Peo
 **Mrs Lull:** Is it cold in there? I have brought my own cushion.  
 **Mrs Lull:** They keep a lamp in there for my late husband. Number forty-one.  
 **Mrs Lull:** I have paid for it for six years. I should like it put out.  
-**Mrs Lull:** They say that it is not done. Would you just lean over and blow?
+**Mrs Lull:** They say that it is not done. You look like somebody who would.
 
 **[ I will put it out. ]** or [ Let it burn. ]
 
 1. **Find**: Put out number forty-one
    *Clarence Lull. It goes out without giving any trouble.*
-   *The next three have no names on them. She has paid for those as well.*
-2. **Overhear**: Somebody is standing behind a pillar
+   *The next three have no names on them. She paid for those, too.*
+2. **A choice**
+   - **[ Cough ]** Somebody has to. *(what the hero does alone)*
+     **The Late Mr Lull:** That was not me. I had got as far as: good evening.
+   - **[ Push him ]** He weighs very little.
+     *He comes out faster than he had meant to.*
+3. **Overhear**: Somebody is standing behind a pillar
    **The Late Mr Lull:** Good evening.  
    **Mrs Lull:** You got out at the second milestone. I was walking behind you.  
    **The Late Mr Lull:** You never said.  
@@ -925,11 +950,11 @@ In the book: *On the north side of the cathedral there is a long row of you. Peo
 **The end**  
 **Mrs Lull:** I saw them getting tired. I thought: now he will have to say something.  
 **Mrs Lull:** The other three stay lit. We can run to three.  
-**The Late Mr Lull:** Thank you for coming.
+**The Late Mr Lull:** You might have brought a cushion for me.
 
 Given: **Six Years Paid** (offhand). *A small brass lamp with a number on it. It was for somebody who turned out not to need it yet.*  
-On the tablecloth: "Both of us, and together. Apart, one gets nothing out of him."  
-From now on: He talks now. He talked all the way through the soup.  
+On the tablecloth: "Both of us, and together. Apart, you get nothing out of him."  
+From now on: He talks now. I have a second cushion. It is for my ears.  
 In the book: *Mr and Mrs Lull have taken the cottage beside the house that is nailed up. They ask who used to live there. They ask out loud.*
 
 ## Coats on the Left
@@ -938,20 +963,27 @@ In the book: *Mr and Mrs Lull have taken the cottage beside the house that is na
 
 <sub>The man who takes the coats before people go in to be eaten has never yet been able to hand one back, and asks whether one would come out again.  Leaves: one's own coat, brushed.  A farewell to the Vale, in shirt sleeves. True: number one is his own. He had come for the same as everybody, and then somebody handed him a coat.  Believed: he belongs to the place.</sub>
 
-**Mr Tidd:** Coats on the left. Here is your ticket. Do not lose it.  
-**Mr Tidd:** Four hundred and twelve, this year. Not one has come back for it.  
+**Mr Tidd:** People go in there to be eaten. I take the coats.  
+**Mr Tidd:** Four hundred and twelve, this year. What comes back comes by the drain.  
 **Mr Tidd:** I have never handed a coat out again. I have only practised.  
-**Mr Tidd:** Would you come back? Only so that I have done it?
+**Mr Tidd:** Come back. Only so that I have done it once.
 
-**[ I will come back for it. ]** or [ I will keep my coat on. ]
+**[ I will come back. ]** or [ I am not going in there. ]
 
-1. **The guardian**: Come back for your coat
+1. **A choice**
+   - **[ Give him your coat ]** It will be cold in there. You get a ticket. *(what the hero does alone)*
+   - **[ Keep it on ]** He has four hundred. He does not need yours.
+     **Mr Tidd:** Quite right. Nobody ever leaves me a good one.
+     at the end: **Mr Tidd:** Back, and in your own coat. Then you had better take mine.  
+     at the end: **Mr Tidd:** I came to be eaten, like everybody. A gentleman handed me his coat.  
+     at the end: **Mr Tidd:** By the time I had found him a hanger, I did not want to.
+2. **The guardian**: Come back for your coat
    *At the very back hangs number one. The ticket is still pinned to it.*
 
 **The end** (back with Mr Tidd)  
 **Mr Tidd:** Four hundred and thirteen. One coat. There.  
 **YOU:** Number one still has its ticket on it.  
-**Mr Tidd:** That is mine. I came down for the same as everybody.  
+**Mr Tidd:** That is mine. I came to be eaten, like everybody.  
 **Mr Tidd:** I had just hung it up, and a gentleman handed me his.  
 **Mr Tidd:** By the time I had found him a hanger, I did not want to.
 
@@ -963,36 +995,37 @@ In the book: *Mr Tidd has come to the Hollow with four hundred coats. Anybody ma
 ## The people
 
 - **A Second Tenor** (`second_tenor`), Back row, on the left. a thin husk in what was a surplice, chin up, mouth open on one vowel, eyes rolled to where a conductor would be; one hand presses a hymn book to his ribs *Four beats in, and then as long as it takes. / The altos drag. They have always dragged.*
-- **Whoever Trims the Lantern** (`lantern_trimmer`), Passes there, mornings. nobody has seen more than a tall back in the rain, plain armour of the same colour as the rain, and one hand that is kept out of sight *It wants trimming twice a week. I have the time. / Go home. I mean it well.*
+- **Whoever Trims the Lantern** (`lantern_trimmer`), Passes there, mornings. nobody has seen more than a tall back in the rain, plain armour of the same colour as the rain, and one hand that is kept out of sight *It wants trimming twice a week. I have the time. / I do not need it myself. I know the way.*
 - **Ede Larch** (`ede_larch`), Sits up for somebody. sixty-three, small, upright, a shawl over a good dress that is forty years out of fashion, hair pinned as for company; always one ear towards the door *He is only late. There is a difference. / I keep it warm until eleven. After that I eat it cold.*
-- **The Late Mr Lull** (`clarence_lull`), Deceased, in good health. fifty-five, soft and pale, in the suit he was laid out in, slit up the back; hair parted for him by somebody else; a lily in the buttonhole; walks with folded hands *It was very well attended. One was quite touched. / I did cough, at the fourth milestone. Nobody turned round.*
-- **Jenet Stoke** (`jenet_stoke`), Takes the toll, by weight. fifty, square, a leather coat with the scale chained to it, one shoulder lower than the other; a pencil behind each ear and a third in use *By weight. The dead go by weight as well, and never argue. / A letter went up in the King's hand. It came down one line heavier. / He paid for that coffin at every gate. I noticed. I did not say.*
-- **Matthew Grole** (`matthew_grole`), Gravestones, penny a letter. forty, broad, white from head to foot, two pink rings where he rubs his eyes, a folded paper hat; sits on a stone while he cuts another *Nobody ever says: he was a pig. It would be seventeen letters. / Their smith came by for news of some buckles. I do stone.*
-- **Aggie Morrow** (`aggie_morrow`), Owed for a harvest. eighty-one, bent like a hook, apron ironed until it shines, good boots, a slate on a string round her neck and a sickle through the apron band *Ninepence was good money. One could be buried for it. / The master wanted a harvest without end. He never could put a thing properly.*
-- **A Wedding Guest** (`straw_guest`), On the side of the groom. a scarecrow in somebody's Sunday coat, a buttonhole, a turnip for a head with a very pleasant expression cut in it, a glass wired to one glove *Are you with the bride? / One does like to be asked.*
-- **Mercy Goodge** (`mercy_goodge`), Four children, all grown. sixty, narrow, grey, very clean, sleeves buttoned at the wrist; stands whenever there is food about; a very small coffin under one arm, with brass handles *No, I have eaten, thank you. / One should never let a crust go stale. It is a sin, or something is.*
+- **The Late Mr Lull** (`clarence_lull`), Deceased, in good health. fifty-five, soft and pale, in the suit he was laid out in, slit up the back; hair parted for him by somebody else; a lily in the buttonhole; walks with folded hands *It was very well attended. I was quite touched. / I did cough, at the fourth milestone. Nobody turned round.*
+- **Jenet Stoke** (`jenet_stoke`), Takes the toll, by weight. fifty, square, a leather coat with the scale chained to it, one shoulder lower than the other; a pencil behind each ear and a third in use *By weight. The dead go by weight as well, and never argue. / A letter went up in the King's hand. It came down one line heavier. / He paid for that coffin at every gate. I kept the change.*
+- **Matthew Grole** (`matthew_grole`), Gravestones, penny a letter. forty, broad, white from head to foot, two pink rings where he rubs his eyes, a folded paper hat; sits on a stone while he cuts another *Beloved is sevenpence. Most of them settle for: wife. / I have cut: he had been warned. She paid twice, to have it deeper. / Their smith came by for news of some buckles. I do stone.*
+- **Aggie Morrow** (`aggie_morrow`), Owed for a harvest. eighty-one, bent like a hook, apron ironed until it shines, good boots, a slate on a string round her neck and a sickle through the apron band *Ninepence was good money. You could be buried for it. / He was a good reaper. He was a dreadful husband. I want the money. / The master wanted a harvest without end. He never could put a thing properly.*
+- **A Wedding Guest** (`straw_guest`), On the side of the groom. a scarecrow in somebody's Sunday coat, a buttonhole, a turnip for a head with a very pleasant expression cut in it, a glass wired to one glove *Are you with the bride? / It is nice to be asked.*
+- **Mercy Goodge** (`mercy_goodge`), Four children, all grown. sixty, narrow, grey, very clean, sleeves buttoned at the wrist; stands whenever there is food about; a very small coffin under one arm, with brass handles *No, I have eaten, thank you. / You should never let a crust go stale. It is a sin, or something is.*
 - **Ham Purkiss** (`ham_purkiss`), Next for the ferry. sixty when he died, round shoulders, farm clothes brushed for the occasion, a penny on each eye which he pushes up like spectacles in order to worry *No, you go in. I shall think of it in a minute. / It is not the river I mind. It is having come away in a hurry.*
-- **Sophy Pargeter** (`sophy_pargeter`), Keeps the left-hand side. fifty, stout, a gardener's hat, blue wool on her needles and blue wool in her pockets; stands with her back to somebody *Mine is the blue. Hers is the red. One can tell us apart. / He was never one for talking. He rustles.*
+- **Sophy Pargeter** (`sophy_pargeter`), Keeps the left-hand side. fifty, stout, a gardener's hat, blue wool on her needles and blue wool in her pockets; stands with her back to somebody *Mine is the blue. Hers is the red. Strangers need it. / He was never one for talking. He rustles.*
 - **Lettice Pargeter** (`lettice_pargeter`), Keeps the right-hand side. fifty, exactly as stout, exactly the same hat, red wool; stands with her back to somebody *Tell her that her gate squeaks. / I do not listen to what she says. She said it twice.*
 - **Biddy Fairlock** (`biddy_fairlock`), This year's excuse. forty, red in the face, both hands made into a trumpet; her best shawl, a list with everything on it crossed out, and a flask of honey for the throat *My aunt did the shoes. She had a lovely carrying voice. / Never say that she is ill. He would only worry.*
-- **Robin Gutteridge** (`robin_gutteridge`), Weddings, and so on. thirty, long legs, a coat with other people's ribbons on it, a fiddle under the arm even when he eats; grass in his hair on one side from sleeping on a hill *Everybody cries at the slow ones. I do it for the ham. / It goes round and round in one's head. It has nowhere else to go.*
+- **Robin Gutteridge** (`robin_gutteridge`), Weddings, and so on. thirty, long legs, a coat with other people's ribbons on it, a fiddle under the arm even when he eats; grass in his hair on one side from sleeping on a hill *Everybody cries at the slow ones. I do it for the ham. / It goes round and round in my head. It has nowhere else to go.*
 - **Brother Ebb** (`brother_ebb`), Went out for the bread. eighty, a monk's habit patched with flour sacks, a baker's tray hung from his neck with twelve warm loaves on it; talks fast and looks at the ground *Twelve. One for each, and one for me. It gets cold. / They will have been hungry. I was only a quarter of an hour.*
 - **Bet Gathercole** (`bet_gathercole`), Landlady of the Last Lamp. fifty, large, a landlady's apron over a man's coat, felt tied round her boots, a key as long as a hand; sits under a hurdle, and speaks without moving her lips *Lift your feet. / I had a dog. He was a good dog, and he barked.*
 - **A Guest, Not Talking** (`silent_guest`), Room four. a commercial traveller of fifty, thin by now, washed and shaved, his hands flat on the table; six others like him; they pass things without a sound *He nods. / He puts a finger to his lips, and then offers you the mustard.*
 - **Eli Thorpe** (`eli_thorpe`), Stands by the stone. fifty-nine, long and weathered, one arm grown stiff from pointing left; a coat of sacking, a tin mug, and a trodden hollow in the turf exactly the size of his feet *Left. Yes. In spite of what it says. / A tall lady took the left one. She had a rose with her. / I shout. They mostly think that I want money.*
-- **Rafe Dunnage** (`rafe_dunnage`), Retired from hunting, at nine. fifty-eight, slow, big hands, a farmer who leans on a gate because he has always leant on it; a boy's coat over one shoulder *Seven parishes were after him. They never asked where he went at night. / One gets fond of a thing that looks in on one.*
-- **Mab Tuckett** (`mab_tuckett`), Somebody's mother. seventy, short, sleeves rolled up, a basket with a napkin over it, a voice that has called people in from three fields away *Stand up straight. Not you. Well, you as well. / Is that a trumpet? At this hour?*
-- **Kit Tuckett** (`kit_tuckett`), Went for water. forty-nine, thin, a private's jacket thirty years too small, dark rings under the eyes; carries a full bucket so that it does not spill, and starts at every noise *I am always up by five. One gets a good deal done. / It is only water. I change it on Sundays.*
+- **Rafe Dunnage** (`rafe_dunnage`), Retired from hunting, at nine. fifty-eight, slow, big hands, a farmer who leans on a gate because he has always leant on it; a boy's coat over one shoulder *Seven parishes were after him. They never asked where he went at night. / You get fond of a thing that looks in on you.*
+- **Mab Tuckett** (`mab_tuckett`), Somebody's mother. seventy, short, sleeves rolled up, a basket with a napkin over it, a voice that has called people in from three fields away *Stand up straight. Not you. Well, you as well. / You with the spear! Does your mother know that you are a skeleton?*
+- **Kit Tuckett** (`kit_tuckett`), Went for water. forty-nine, thin, a private's jacket thirty years too small, dark rings under the eyes; carries a full bucket so that it does not spill, and starts at every noise *I am always up by five. I get a good deal done. / It is only water. I change it on Sundays.*
 - **Dob Pugh** (`dob_pugh`), Answers for two. a dead private, large, mild, frost in the eyebrows; stands in the rank with an empty place beside him, and has kept it swept *He will be back directly. He only went for water. / I do him a little deeper than me.*
 - **Sergeant Crale** (`sergeant_crale`), Calls the roll. a dead sergeant, straight as a post, the roster frozen to his glove; has never once looked up from it *Speak when your name is called. / All present. I should have been surprised otherwise.*
 - **Sam Tapley** (`sam_tapley`), Night watch, graves only. sixty, unshaven, eyes like a pair of old bruises, a spade with a polished handle, one hand always cupped behind one ear *Was that one of mine? / By day it is worse. By day they do the big ones.*
 - **Flora Yardley** (`flora_yardley`), Ninety-four, and tired. ninety-four, no bigger than a child, packed and ready: coat, bag, the good brooch; sits very straight on a folding stool, as at a coach stop *I gave up my room in March. I thought that it would be March. / Everybody I could complain to is down there already.*
 - **Arthur Yardley** (`arthur_yardley`), Unpicks. a dead man of forty, neat, in shirt sleeves, thread wound round every finger, a crochet hook behind the ear; sits under a loom by night with somebody's sleeve in his lap *Mind the thread. / I was always good with my hands. She will have told you.*
-- **Cora Threadgold** (`cora_threadgold`), Takes measurements, for coats. forty, quick, a tape round her neck, pins between her lips, chalk on every finger; looks people in the shoulders and never in the face *You carry the left one higher. Most people do. / Such a nice regular order. One does not get many of those.*
+- **Cora Threadgold** (`cora_threadgold`), Takes measurements, for coats. forty, quick, a tape round her neck, pins between her lips, chalk on every finger; looks people in the shoulders and never in the face *You carry the left one higher. Most people do. / Such a nice regular order. You do not get many of those.*
 - **Moll Sayer** (`moll_sayer`), Was on his back for forty years. sixty, tall, grey hair pinned up hard, steel spectacles, a fisherman's oilskin; leans over the edge with one hand on the chain as other women lean on a garden fence *He said that I kept the wind off. / I never saw it properly. He could not see it at all.*
 - **Theodore Scrimshaw** (`theodore_scrimshaw`), Collects what is owed. sixty, thin, black, buttoned up to the chin, a ledger under one arm and a folded chair under the other; a tea cosy sticks out of his pocket *I have never let anybody off. They would have been hurt. / I do not take sugar. I keep some in the house.*
 - **Sib Arkle** (`sib_arkle`), Mends, on the wall. fifty, on a stool on the wall walk with her back to the battle, a lamp, a basket of shirts, a needle; a dead man's collar turned inside out over her knee *White thread on white. So that nobody should laugh at him. / One of them always knocks three times. That is nobody's that I know.*
 - **Sidony Leck** (`sidony_leck`), Glass, and what it shows. forty, cropped hair, burnt fingers, a leather apron full of coloured splinters; looks at everybody through a frame she makes with two fingers *Blue is people's own fault, mostly. / You are my best customer. I do not know how you do it.*
 - **Mrs Lull** (`adeline_lull`), His widow, as far as it goes. fifty, upright, very good black, a cushion under one arm; a woman who sits in the second row because somebody ought to sit in the first *He never gave any trouble. That was the trouble. / I like to be asked. I do not hint. I only sit here.*
+- **The Last Bearer** (`last_bearer`), Knows how it is done. a dead undertaker's man of sixty in a black coat, one shoulder worn lower than the other, hair combed, sleeves already rolled up; looks at how other people dig *Square the edges. Anybody can make a hole. / I combed their hair. It was a long way.*
 - **Mr Tidd** (`aubrey_tidd`), Coats. sixty, small, in shirt sleeves with a very straight parting, a brass number on a ribbon, a clothes brush in the hip pocket like a pistol; behind him a rail of coats that goes back into the dark *No umbrellas. We have had an accident with an umbrella. / A tall lady stood on that step all morning. She kept her glove on. / They will not be wanting them, I am told. I brush them all the same.*
 

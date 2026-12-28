@@ -316,14 +316,14 @@ In the book: *General Vey is lying down. So are the thirty-nine, and at the end 
 
 ## Three Blankets
 
-`k_three` · Garrick Pell (Gives out blankets) · The Oubliettes and the Generals' Crypt · needs lvl 88; flag pit_three
+`k_three` · Corbin Pell (Gives out blankets) · The Oubliettes and the Generals' Crypt · needs lvl 88; flag pit_three
 
 <sub>A gaoler who locked two people in and walked away stands outside their open door with three blankets, and cannot go in.  Leaves: one laughs, and then it is worse. The choice hurts: to be forgiven for the wrong thing, or believed.  A farce about a confession. True: he locked it, from habit, and they have been calling for him so loudly that the warder of the pits has come to fetch him.  Believed, by Hollin: he was dragged away, and has now been saved. (Begins in Phobos, c_pit. Mag may be in her boat already, so nobody here speaks to her.)</sub>
 
-**Garrick Pell:** They are in that one. The door is open. I can hear a spoon.  
-**Garrick Pell:** I locked them in. They think I was caught. They came to save me!  
-**Garrick Pell:** I have stood here since yesterday, with three blankets.  
-**Garrick Pell:** I cannot go in. I have only ever locked it. Would you knock?
+**Corbin Pell:** They are in that one. The door is open. I can hear a spoon.  
+**Corbin Pell:** I locked them in. They think I was caught. They came to save me!  
+**Corbin Pell:** I have stood here since yesterday, with three blankets.  
+**Corbin Pell:** I cannot go in. I have only ever locked it. Would you knock?
 
 **[ I will knock. ]** or [ Go in and tell them. ]
 
@@ -331,28 +331,28 @@ In the book: *General Vey is lying down. So are the thirty-nine, and at the end 
    **Hollin Sarre:** We are in! Is there news of Pell? They had him by the collar.  
    **YOU:** He is outside.  
    **Hollin Sarre:** Then they have let go of him! I shout for him every Monday!
-2. **A named foe**: Somebody has heard Hollin shouting (The Warder of Mondays, "Has Had Complaints": a The Turnkey, who undefined)
+2. **A named foe**: Somebody has heard Hollin shouting (The Warder of Mondays, "Has Had Complaints": a The Turnkey, who drops it, every few blows)
    *(rises)* Which of you is Pell? Every Monday that noise! Where are my damned keys?
    *(falls)* Put me down as missing.
 3. **Overhear**: Hear Pell tell him
    **Hollin Sarre:** We have him! We have saved him!  
-   **Garrick Pell:** I locked it, Hollin. From habit. I had the keys in my hand.  
+   **Corbin Pell:** I locked it, Hollin. From habit. I had the keys in my hand.  
    **Hollin Sarre:** They beat him until he says so. Look at his eyes.  
-   **Garrick Pell:** Nobody beat me.
+   **Corbin Pell:** Nobody beat me.
 4. **A choice**
    - **[ Say nothing ]** He will be forgiven, for something that he did not do. *(what the hero does alone)*
      **Hollin Sarre:** There, there. Sit down. There is a second bowl.
    - **[ Say that it is true ]** Hollin will believe you. Then there is only the one bowl.
      **Hollin Sarre:** From habit.  
      *He takes the second bowl off the table, and washes it.*
-     at the end: **Garrick Pell:** He has not said a word. He has moved over, so that I fit.  
-     at the end: **Garrick Pell:** I have the side by the door. It is open. It is bloody cold.
+     at the end: **Corbin Pell:** He has not said a word. He has moved over, so that I fit.  
+     at the end: **Corbin Pell:** I have the side by the door. It is open. It is bloody cold.
      afterwards: Hollin Sarre knows who turned the key. He does not speak to him. He has kept one of the blankets.
      on the tablecloth: "Nights. Somebody has to see that the door stays open."
 
-**The end** (back with Garrick Pell)  
-**Garrick Pell:** I have told him nine times. He pats my hand.  
-**Garrick Pell:** Last night I locked it. From habit. He said: now he is himself again.
+**The end** (back with Corbin Pell)  
+**Corbin Pell:** I have told him nine times. He pats my hand.  
+**Corbin Pell:** Last night I locked it. From habit. He said: now he is himself again.
 
 Given: **The Third Blanket** (shoulders). *A little damp at one end. It was for old Mag. She says that she has a husband for that.*  
 On the tablecloth: "Nights. With the door open. Hollin sees to the door."  
@@ -600,7 +600,7 @@ In the book: *There are thirty-nine odd boots on the ledge. One has gone, and on
 1. **Stay**: Let them play you to the door (16 seconds)
    *They play very softly. All four of them are looking at your knees.*  
    **Vernon Hush:** The last one waved to us from the door. He had a lovely back.
-2. **A named foe**: Somebody is to lose to you, with music (The Officer of the Gate, "Has orders to lose, again": a Levy of the Dead, who undefined)
+2. **A named foe**: Somebody is to lose to you, with music (The Officer of the Gate, "Has orders to lose, again": a Levy of the Dead, who has orders to lose)
    *An officer salutes. The arm is not his. It salutes a little late.*
    *(rises)* They sewed me up, to lose again on Friday. It is Friday, you bastard!
    *(falls)* I let you. In time with the music. Write that down!

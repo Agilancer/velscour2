@@ -123,7 +123,7 @@ In the book: *Wenna Tolliver has her forty-four again. One of them is empty, and
 
 **[ Draw ]** or [ Not today ]
 
-1. **A duel, nobody falls**: Stand up to her (Averil Stroud: a averil)
+1. **A duel, nobody falls**: Stand up to her (Averil Stroud: a Averil Stroud)
    *(if you win)* **Averil Stroud:** That was very good.  
    **Averil Stroud:** He likes the good ones best.
    *(if you lose)* **Averil Stroud:** Stay down a moment. It is only breath. It comes back.  
@@ -216,7 +216,7 @@ In the book: *Hob Marrable has had his letter. He still turns into a stump when 
 **Wenna Tolliver:** It is on the front. I may not read it out.  
 **Wenna Tolliver:** I have said it to myself, on the road. It suits you.
 
-Given: **Half a Bun, from Pip** (amulet). *He gave it to you for not asking. He had been saving it for supper.*  
+Given: **A Whole Bun, from Pip** (amulet). *He gave it to you for not asking a third time. Nobody has bitten it. It has been looked at a great deal.*  
 From now on: It is still here. It will not go off.  
 In the book: *Fifty-nine people know what you are called. Every one that you asked went to see about something in the oven.*
 
@@ -632,7 +632,7 @@ In the book: *Tam Fallow lies beside his brother. The war has been told. It has 
    **Averil Stroud:** One hour.  
    **Averil Stroud:** Somebody cruel would soon be bored with it. The kind ones want to help.  
    **Averil Stroud:** That chair needs kind people. It eats the world with them.
-2. **A duel, nobody falls**: She would rather break your leg (Averil Stroud: a averil)
+2. **A duel, nobody falls**: She would rather break your leg (Averil Stroud: a Averil Stroud)
    *(before it)* **Averil Stroud:** I would rather break your leg than see you sit down.
    *(if you win)* **Averil Stroud:** Then I shall have to be on the stairs. At the very top.  
    **Averil Stroud:** I am so tired of stairs.
@@ -664,7 +664,7 @@ In the book: *Averil Stroud got up from that chair, because he had not had his f
    *One exile, on foot, going north. To be let through. Underlined twice.*  
    *The lamps are lit on one side of the street. It is your side.*  
    *A bed, made up. On the pillow a clean sheet, in red: Still nothing?*
-2. **A named foe**: Somebody has been told to lose to you (The Officer of the Gate, "Has orders to lose": a Levy of the Dead, who undefined)
+2. **A named foe**: Somebody has been told to lose to you (The Officer of the Gate, "Has orders to lose": a Levy of the Dead, who has orders to lose)
    *(rises)* First I bow. Then I am to miss. I have never missed, you bastard!
    *(falls)* I let you. Write that down. I let you do all of that.
    *His sword is blunt. It has been blunted with great care.*  
@@ -897,7 +897,6 @@ In the book: *He wrote to them once. It is a short letter, and there is no repro
 **Captain Roderick Vane:** We shall have to manage.
 
 Given: **A Pencil, Sharpened Both Ends** (offhand). *He has had it since the keep. It was to have been for the names of the relief.*  
-On the tablecloth: "Nights. With Gertrude. If I drop her she goes through all hundred floors." (Homunculus the Proud)  
 On the tablecloth: "...I have held... for two hundred years... an hour... is nothing..." (Varrow the Rimebound)  
 On the tablecloth: "The hour before it gets light. One is awake." (Edric)  
 On the tablecloth: "after my tea. pleaSe. PIP." (Pip)  
@@ -960,7 +959,7 @@ In the book: *The hook on the seamstress's door is empty. For the first time the
      **Averil Stroud:** I sat for one hour.  
      **Averil Stroud:** I can do an hour.
    - **[ Draw ]** She has asked for it three times. She has said please.
-      1. **A duel, nobody falls**: Stand up to her, for the last time (Averil Stroud: a averil)
+      1. **A duel, nobody falls**: Stand up to her, for the last time (Averil Stroud: a Averil Stroud)
          *(before it)* **Averil Stroud:** I am sorry. I am so very sorry.
          *(if you win)* **Averil Stroud:** You have dropped something.  
          *It is the tablecloth. She reads it, sitting on the stair.*  
@@ -1033,7 +1032,7 @@ In the book: *Lord Velscour has been relieved.*
 **Greta:** Fifty-nine. One of them was yours. We have kept it apart. *(only with nail_in)*  
 **Greta:** Fifty-eight. We each drew our own. That was the hard part. *(only with nail_left)*  
 **Greta:** We thought. That is, nobody has said it. We thought: supper.  
-**Greta:** It is one room. We shall have to sit on one another.  
+**Greta:** It is one room. So we have carried the tables out to it.  
 **Greta:** Would you come? It is your house.
 
 **[ I will bring a chair ]** or [ Give me a moment ]
@@ -1041,9 +1040,10 @@ In the book: *Lord Velscour has been relieved.*
 1. **Carry**: Bring a chair
    *(setting out)* *It is Tobin's. He says that he stands better.*
    *(arrived)* *Every door in the street is open. There is nobody in any of them.*
-2. **Find**: The last house on the tanner side
+2. **Find**: The last house on the tanner side (none)
    *The door is open. Somebody has oiled it. Everybody has.*
 3. **Stay**: Sit down to supper (44 seconds)
+   *(at the table: Bess, Edric, Ulf, Pip, Zahra, Gorm, Greta, Tobin, Hilda, Marta, Dain, Hale)*
    **Bess:** The dark one is yours. It always was.  
    **Edric:** Is this taken? One does not mind the floor. One has got used to it.  
    **Edric:** Somebody is sitting on one. One does not mind. Who is it?  
@@ -1055,7 +1055,7 @@ In the book: *Lord Velscour has been relieved.*
    **Gorm:** Sixty. I have counted twice. It comes out.
 
 **The end**  
-*You are the last through the door with your chair. Somebody looks up.*  
+*You are the last to sit down. Somebody looks up.*  
 **Tobin:** New face. Try to keep it.  
 *Nobody laughs. And then everybody does.*
 
@@ -1077,6 +1077,9 @@ In the book: *Nobody said that they were sorry. They did the washing-up, all of 
 **[ I will stand it ]** or [ Not this week ]
 
 1. **Stay**: Stand the empty hour (40 seconds)
+   *(you knock back, or it is done for you)*  
+   **YOU:** Yes. Somebody is in.  
+   *It does not knock again. It had only wanted to know.*
    *It is very still.*
 
 **The end** (back with Captain Roderick Vane)  

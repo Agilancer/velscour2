@@ -107,7 +107,7 @@ export const QUESTS = [
         { name: 'Let him keep it', line: 'He has gone red up to the ears.', usual: true, sign: 'hand', say: [['folk_pip', 'You did not ask. You can have half my bun.']] },
         { name: 'Ask him again', line: 'It would take one word.', sign: 'kill', say: [['folk_pip', 'It is. It.'], ['it', 'He puts the whole bun in his mouth, so that nothing can come out.']], pay: { gold: 1, xp: 2, thing: { name: 'Crumbs, from Pip', slot: 'amulet', text: 'All that was left of the bun. He did not say it. Nobody could have, with that in his mouth.' } }, book: 'Fifty-nine people know what you are called. You have tried to make a small boy break his word, and he was better than you.' } ] } ],
     end: ['Nobody, then. No. I did not think so.', 'It is on the front. I may not read it out.', 'I have said it to myself, on the road. It suits you.'],
-    pay: { gold: 2, xp: 2, thing: { name: 'Half a Bun, from Pip', slot: 'amulet', text: 'He gave it to you for not asking. He had been saving it for supper.' } },
+    pay: { gold: 2, xp: 2, thing: { name: 'A Whole Bun, from Pip', slot: 'amulet', text: 'He gave it to you for not asking a third time. Nobody has bitten it. It has been looked at a great deal.' } },
     after: ['It is still here. It will not go off.'],
     book: 'Fifty-nine people know what you are called. Every one that you asked went to see about something in the oven.' },
 
@@ -352,7 +352,7 @@ export const QUESTS = [
       { do: 'rota', where: 'side', lamps: 12, held: true, label: 'Keep all twelve lamps alight: {lit} of 12', who: [['npc_upgrade', 'Nights. With Gertrude'], ['folk_bess', 'Before the bread'], ['folk_gorm', 'I am up anyway. I count'], ['folk_brina', 'When the horses are in'], ['folk_tobin', 'I do not sleep. I only lie there'], ['folk_odo', 'Fridays, from the first bird'], ['folk_rosette', 'While the dew is down'], ['folk_greta', 'After the washing-up'], ['folk_ulf', 'Any of them'], ['folk_zahra', 'While the soup stands'], ['folk_pip', 'After my tea'], ['folk_edric', 'Is there a chair? No. Of course not. One will stand']], lines: { up: ['It cannot be done. I can see that from here. Go on.'], out: [['it', 'Twelve. You stand in the middle, and your hands are empty.']] } } ],
     end: ['A hundred names. The first of them is only a stroke.', 'It comes out. Every hour of every day has somebody in it. But for one.', ['it', 'He looks at the empty row for a while. Then he rolls up the cloth.'], 'We shall have to manage.'],
     pay: { gold: 3, xp: 3, thing: { name: 'A Pencil, Sharpened Both Ends', slot: 'offhand', text: 'He has had it since the keep. It was to have been for the names of the relief.' } },
-    names: [['npc_upgrade', 'Nights. With Gertrude. If I drop her she goes through all hundred floors.'], ['varrow', '...I have held... for two hundred years... an hour... is nothing...'], ['folk_edric', 'The hour before it gets light. One is awake.'], ['folk_pip', 'after my tea. pleaSe. PIP.']],
+    names: [['varrow', '...I have held... for two hundred years... an hour... is nothing...'], ['folk_edric', 'The hour before it gets light. One is awake.'], ['folk_pip', 'after my tea. pleaSe. PIP.']],
     book: 'A captain who once held a keep for four days, waiting for somebody to come, has found out how it is done. You ask.' },
 
   // A woman who unpicks a sleeve every Friday reads the letter that was kept from her, and says what she has done.  Leaves: one is asked to forgive somebody, and does it by asking about a sleeve.

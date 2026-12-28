@@ -47,7 +47,7 @@ export const LORDS = {
   twins: {
     name: 'The Twin Margraves, Each of Whom Thought the Other Had', short: 'The Twin Margraves', title: 'Each thought the other had', model: 'great_twin', land: 'marches', lvl: 57,
     way: ['phobos_road', 'field_of_standards', 'ashen_wastes', 'red_badlands', 'no_kings_land'], lent: ['forsaken_wilds', 'black_wood', 'moonlit_necropolis', 'gallows_road'], first: 2,
-    hp: 3800, dmg: 43, tall: 6.6, floor: .46, glow: [.62, .72, 1], blood: 1.2, voice: 'lord', pair: true,
+    hp: 4800, dmg: 43, tall: 6.6, floor: .46, glow: [.62, .72, 1], blood: 1.2, voice: 'lord', pair: true,
     idea: 'Whoever is pointed at is safe',
     says: { point: 'Thank you, but my brother has it.', line: 'Thank you for settling it.', both: 'Thank you. No, thank you.', after: 'After you. Thank you.', two: 'Thank you. We shall both see to it.', three: 'Thank you. Then neither.', down: 'Then he will do it. Thank you.', up: 'I thought you had. Thank you.', fall: 'I thought that you had.' },
     hint: 'Whoever is pointed at cannot be hurt. Strike the one who points.', letter: 'My brother will be there for the two of us.', second: 'My brother will be there for the two of us.', from: 'The Twin Margraves, two letters, the same day', hand: 'neat',

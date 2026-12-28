@@ -291,7 +291,10 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 - `HILT` in `src/data/hands.js`: where the fist sits; both hands of whoever carries two.
 - Tests: `upright.mjs` (stand, walk, run), `folded.mjs` (who squats, folds or strikes behind himself in a deed; nine seconds for all), `stance.mjs`, `sense.mjs`, `arrives.mjs` (is the weapon before him, and does it look at the foe, in the instant that counts), `inside.mjs` (nothing he holds goes through him); pictures: `bench.mjs rows=eight` (nine sides), `hilts.mjs`, `nine.py` (the critics' sheets, Before over After); recordings by what they do: `tools/motion/strikes.mjs`.
 - The Ninja is a new model and new motion throughout: [`briefs/ninja_state.md`](briefs/ninja_state.md).
-- Critics: [`briefs/critics_nine_views.md`](briefs/critics_nine_views.md); verdicts in `critics/round23`.
+- **Elbows** (`sinew` in `rig.js`): a shoulder that changes sides does it from one picture to the next, and the skin has the last word (`turned3`, after `steady` and `whip`): what slows shoulder, elbow and wrist down leaves the three out of step, and a sleeve is wrung to a thread at the very hit. `elbows.mjs` looks at every hit; `wrists.mjs` does the same for hands.
+- **Whoever is struck shows it** (`THROWN`, `SHOVE` in `heroes.js`): each flinch throws head and trunk away from the blow, by as much as this hero's own recording lacks. After a new recording for a `hurt`, measure again: the head should give by about 24 cm, to the side for `hurtL` and `hurtR`.
+- `whole.mjs`: no bone may become "not a number". A foot key with four numbers among keys of three made the Totem Master vanish for ten skills, and two critics saw it before any test did.
+- Critics: [`briefs/critics_nine_views.md`](briefs/critics_nine_views.md); verdicts in `critics/round23`, `round24`, `round25`; the table in [`briefs/heroes_state.md`](briefs/heroes_state.md).
 
 **Title.** The skull wears a broken halo. Each of the Barbarian's arms has a separate break and tendons stretched between bone and bracer. The chancel beyond the blood is a pair of original Imagegen backgrounds in `assets/ui/title/`. One is loaded at a time, with moving haze and reflected candlelight. The sculpture still renders if the background is unavailable. The title draws at most 30 frames per second on the lighter setting and 60 on high, with a 700,000 or 2,500,000 pixel budget. The pool ripples between mirror updates.
 
@@ -421,8 +424,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
-- Dragon Knight: into her fifth blow a boot goes 42 cm (`seams.mjs`, limit 25); drinking hides her face behind the shield.
-- After the hips and the grips were changed for everybody, `door.mjs` finds the Barbarian (5), the Slime Lord (3) and the Death Knight (2) with a weapon through what the other hand holds; cured when their turn comes. Paladin: 4 of 109 ways of being dressed hang wrong (`stowed.mjs`), not from the grips.
+- Dragon Knight: drinking hides her face behind the shield.
+- A weapon through what the other hand holds, for a few pictures (`door.mjs`): Barbarian (ram .37 s, guard .32 s, axe through axe), Slime Lord (Slime Pool, mace and jar, .13 s), Death Knight (swing4, .08 s). Paladin: 4 of 109 ways of being dressed hang wrong (`stowed.mjs`).
 - **Quests and lairs:** the Boot Tree's speech box sits on its crown on an upright phone. The Sultan of the Grateful costs 30 % more draws than the guide allows; the Mire Mother, the Bride and Kragmaul have more than 21,000 triangles. The pony of `d_pony` has no model of its own. No part has been played on a real phone or heard by an ear. `area.mjs`: the Altar Beneath rolls a way of only 57 m from seed 29 (older than the quests, left as it is).
 - **A trap with lairs:** the shared engine (`src/lands/lairs/play.js`) and a lord's own script are one object. A name used in both replaces the other without a word (`frame` stopped the Bride's fight, and `loose` the whole game in the Altar Beneath, where a rig and a land shared it); shared names end in 9.
 - **Long tests of quests in one page** run the machine out of memory, and then quests seem to stand still that do not: at most six to a page, at most two pages.

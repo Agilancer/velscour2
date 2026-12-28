@@ -654,7 +654,7 @@ Does what one hand holds run through the shield on the other arm? The haft as a 
 
 ```text
 Is any elbow wrung to a thread? Between upper arm and forearm the skin bears a turn of some 100 degrees; beyond that it pinches like the paper of a sweet. Every blow, deed, skill and sign of every hero, both arms. No browser, a minute.
-  node tools/tests/elbows.mjs [heroes] [v=1: the worst of each]        a movement fails when an elbow stands beyond 110 degrees for longer than .15 s
+  node tools/tests/elbows.mjs [heroes] [v=1: the worst of each]        a movement fails when an elbow stands beyond 110 degrees for longer than .15 s, or at all within .05 s of its hit: that is the picture everybody sees (critics, round 24)
 ```
 
 ### `tools/tests/engine.mjs`

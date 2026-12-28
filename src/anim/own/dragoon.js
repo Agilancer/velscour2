@@ -15,7 +15,7 @@ const clips = {
   swing1: pike(.70, [W(.15), H(.28)], [
     [.13, { over: .80, sit: [0, -4], up: -2, hips: [1, -30, -6], chest: [-3, -50, 4], head: [2, -4, 0], R: [17, -26, 8], hR: [-.20, .06, .98] }],
     [.28, { over: .34, sit: [0, 3], up: -7, boots: { L: [15, 44, 8] }, hips: [6, 0, 3], chest: [12, -10, -3], head: [4, 0, 0], R: [-15, -19, 27], hR: [-.04, .03, 1] }],
-    [.40, { over: .32, chest: [13, -8, -3], R: [-15, -20, 28], hR: [-.04, .01, 1] }]], RUN(.03, .17, .54, .69)),
+    [.40, { over: .32, chest: [13, -8, -3], R: [-15, -20, 28], hR: [-.04, .01, 1] }]], { ...RUN(.03, .17, .54, .69), plain: true }),
   // the wheel: once round on his own heels with the spear at the end of both arms, the point a ring at the height of a belt
   swing2: pike(.92, [W(.22), H(.40)], [
     [.16, { over: .74, up: -3, hips: [2, -34, -5], chest: [0, -62, 4], head: [2, -18, 0], R: [-4, -14, 38], hR: [.74, .10, .66] }],

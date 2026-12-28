@@ -19,7 +19,7 @@ export const WAY = {
     for (let k = 1; k < 5; k++) {
       const q = L[k]; let lit = false; w.done(); const aim = () => w.both(q, () => { if (taken) lit = true; }, { r: 1.25, size: .9 }); if (w.L.alt) w.roam = w.free = true; else aim();
       while (!lit) { yield; if (h.dead) { taken = false; stick.hidden = true; w.douse(burn); w.end('late'); return; } if (!taken && !w.back) { w.back = true; w.done(); const from = L[k - 1]; w.both(from, () => { w.done(); w.back = false; again(); aim(); }, { r: 1.25, size: .9 }); } if (taken && w.far() > R + 9) { far = 1; break; } }
-      if (far) break; light(q); life = 1; if (k < 4) w.come(2 + (k > 1 ? 1 : 0), { at: w.at(q), r: 5 }); else { const f = w.named(w.folk[0], 'Moth Harker, Who Puts Them Out', 'lamp', w.p(0, -1)); w.come(2); void f; }
+      if (far) break; light(q); life = 1; if (k < 4) w.come(2 + (k > 2 ? 1 : 0), { at: w.at(q), r: 5 }); else { const f = w.named(w.folk[0], 'Moth Harker, Who Puts Them Out', 'lamp', w.p(0, -1)); w.come(1); void f; }
       G.vfx.nova(q.x, q.z, 3.2, 'holy', .5);
     }
     w.done(); if (far) { w.end('kept', 'warm'); h.bless('way', 'dmg', 20, 90); w.say(old, 'loan'); taken = false; w.douse(burn); stick.hidden = true; G.vfx.nova(h.x, h.z, 3, 'fire', .8); for (const q of L) if (q.on) { yield* w.wait(.5); w.douse(q.f); w.dark(q.l); } return; }

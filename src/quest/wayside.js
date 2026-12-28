@@ -17,7 +17,7 @@ import { U } from '../world/gen.js';
 import { rng } from '../core/math.js';
 import { M } from '../render/fx.js';
 
-const hyp = Math.hypot, rnd = (a, b) => a + (b - a) * Math.random(), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), D45 = Math.PI / 4, H2 = Math.SQRT1_2, SP = {}, AGAIN = 10;
+const hyp = Math.hypot, rnd = (a, b) => a + (b - a) * Math.random(), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), D45 = Math.PI / 4, H2 = Math.SQRT1_2, SP = {}, AGAIN = 10, WORTH = 1.5;
 /** What a hero remembers of the road: how many places it has been, which wayside when, what is still to come of them, what he last said, who last fell with a name, how each ended. */
 export const ways = (s) => { const Y = s.ways ||= {}; Y.n ||= 0; Y.seen ||= {}; Y.later ||= []; Y.said ||= []; Y.how ||= {}; return Y; };
 
@@ -117,7 +117,9 @@ export class Way {
   mark(o) { const m = this.G.fx.m.add({ life: 0, ...o }); this.marks.push(m); return m; }
   unmark(m) { if (!m) return; this.G.fx.m.remove(m); const i = this.marks.indexOf(m); if (i >= 0) this.marks.splice(i, 1); }
   /** Something one cannot walk through while it stands there. */
-  block(at, r) { const N = this.G.nav, c = Array.isArray(at) ? this.p(...at) : at, q = new Map(); for (let a = -r; a <= r; a += .25) for (let b = -r; b <= r; b += .25) if (hyp(a, b) <= r) { const i = N.i(c.x + a, c.z + b); if (i >= 0 && N.g[i]) { q.set(i, N.g[i]); N.g[i] = 0; } } this.blocked.push(q); this.G.goal = null; return q; }
+  block(at, r) { const N = this.G.nav, c = Array.isArray(at) ? this.p(...at) : at, q = new Map(); for (let a = -r; a <= r; a += .25) for (let b = -r; b <= r; b += .25) if (hyp(a, b) <= r) { const i = N.i(c.x + a, c.z + b); if (i >= 0 && N.g[i]) { q.set(i, N.g[i]); N.g[i] = 0; } }
+    /* what stands here must not shut a passage: whatever can still be walked round it has to be reached from the way in, or it stands there and is walked through */ const F = N.field(this.G.A.start.x, this.G.A.start.z); for (const i of q.keys()) if ([1, -1, N.w, -N.w].some((k) => N.g[i + k] && F[i + k] > 1e8)) { for (const [j, v] of q) N.g[j] = v; q.clear(); break; }
+    this.blocked.push(q); this.G.goal = null; return q; }
   unblock(q) { const k = this.blocked.indexOf(q); if (k < 0) return; const N = this.G.nav; for (const [i, v] of q) N.g[i] = v; this.blocked.splice(k, 1); this.G.goal = null; }
   /** Something that moves and pushes whoever stands in its way a little to the side. r: a number, or what gives one (0: not now). */
   solid(at, r) { const s = { at, r }; this.walls.push(s); return s; }
@@ -165,8 +167,8 @@ export class Way {
   /** Until they lie. false: that took too long. */
   *beaten(L = this.foes, max = 45) { return yield* this.until(() => !this.left(L), max); }
   // ---- what comes of it
-  /** Gold on the floor and learning in the head: a share of what one place brings. */
-  pay(share, at = this.hero) { if (!share) return this; const G = this.G, h = this.hero, l = G.lvl, gold = cost(l, share) * (h.o?.gold || 1), n = share > .1 ? 4 : 2, q = { x: at.x, z: at.z }; for (let i = 0; i < n; i++) G.after(i * .09, () => { if (!this.L.gone) G.loot.drop(q.x, q.z, { gold: Math.max(1, Math.round(gold / n * rnd(.8, 1.2))) }); }); h.gain(Math.min(3000 * xpUnit(l), 1.5 * xpFor(l)) * share); this.L.paid = (this.L.paid || 0) + share; G.sound('coin', q.x, q.z, .8); return this; }
+  /** Gold on the floor and learning in the head: a share of what one place brings on paper; WORTH makes of it what whole walks were measured to bring. */
+  pay(share, at = this.hero) { if (!share) return this; const G = this.G, h = this.hero, l = G.lvl, gold = cost(l, share * WORTH) * (h.o?.gold || 1), n = share > .1 ? 4 : 2, q = { x: at.x, z: at.z }; for (let i = 0; i < n; i++) G.after(i * .09, () => { if (!this.L.gone) G.loot.drop(q.x, q.z, { gold: Math.max(1, Math.round(gold / n * rnd(.8, 1.2))) }); }); h.gain(Math.min(3000 * xpUnit(l), 1.5 * xpFor(l)) * share * WORTH); this.L.paid = (this.L.paid || 0) + share; G.sound('coin', q.x, q.z, .8); return this; }
   gift(at = this.hero, min = 2, o = {}) { const G = this.G, it = makeItem(G.rnd, { cls: this.hero.save.cls, lvl: G.lvl, find: G.loot.find, min, ...o }); G.loot.drop(at.x, at.z, it); return it; }
   /** So it ended, and is paid for (data: pay). s: what the hero has to say about it; a well may remember. */
   end(how, s) { if (this.how) return this; this.how = how; this.done(); this.let(); this.pay(this.data.pay?.[how]); const Y = ways(this.hero.save); Y.how[this.id] = how; if (s) this.word(s); this.L.save(); return this; }
@@ -187,7 +189,7 @@ export class Way {
     for (const q of this.named9) if (!q.f.dead && !q.f.asleep) q.R?.tick?.(q.f, dt, G, q.f.w); for (const t of this.touch) if (t.ring) { t.ring.x = t.at.x; t.ring.z = t.at.z; } for (const s of this.walls) this.press(s, dt);
     if (this.state === 'set') { this.tick?.(dt); this.step(dt); if (this.spent > this.most) { this.end('late'); this.close(); } } for (const t of this.things) t.update();
     if (this.state === 'over') { if (d > 46) for (const s of this.souls.splice(0)) s.clear(); } else if (this.state === 'set' && d > 52) { const was = this.on; this.clear(); this.state = was ? 'gone' : 'laid'; return; }
-    if (this.byHand && (this.on || !this.hush) && this.state === 'set' && !h.dead && !this.held) for (const t of this.touch.slice()) if (hyp(t.at.x - h.x, t.at.z - h.z) < t.r) { if (t.left && t.left > G.t) continue; t.left = G.t + .8; t.what(true); break; }
+    if (this.byHand && !this.L.shy && (this.on || !this.hush) && this.state === 'set' && !h.dead && !this.held) for (const t of this.touch.slice()) if (hyp(t.at.x - h.x, t.at.z - h.z) < t.r) { if (t.left && t.left > G.t) continue; t.left = G.t + .8; t.what(true); break; }
   }
   press(s, dt) { const G = this.G, r = typeof s.r === 'function' ? s.r() : s.r; if (!r) return; for (const u of [G.hero, ...G.foes]) { if (u.dead || u.aboard) continue; const dx = u.x - s.at.x, dz = u.z - s.at.z, d = hyp(dx, dz) || .01, m = r + u.r * .8; if (d < m) { const k = Math.min(m - d, 5 * dt); G.nav.move(u, (dx / d + dz / d * .6) * k, (dz / d - dx / d * .6) * k); } } }
   clear() { const b = this.bye; this.let(); for (const s of this.souls) s.clear(); for (const t of this.things) t.clear(); const L = this.G.stage.lights; for (const l of this.lights) L.remove(l); for (const f of this.fires) if (f.l) L.remove(f.l); for (const m of this.marks) this.G.fx.m.remove(m, .01); for (const q of this.blocked.slice()) this.unblock(q); this.gen?.return?.(); this.empty(); this.state = 'gone'; b?.(); }

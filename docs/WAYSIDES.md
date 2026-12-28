@@ -16,7 +16,7 @@ Where it lies in the code:
 
 ## All of them
 
-Pay is a share of what a whole place brings, in gold and learning; the rest is in things.
+Pay is a share of what a place brings on paper, in gold and learning; `WORTH` in the engine makes one and a half of it, because whole walks bring more than the paper says. The rest is in things. Left out below: whoever is slain on the way brings what he always brings.
 
 ### People who ask for something
 
@@ -102,6 +102,23 @@ Rules of the words: at most nine of them in a line, three lines from one mouth o
 
 ```bash
 node tools/tests/wayside.js out way=wall,lamps class=wizard size=390x844   # plays them on auto to the end, three pictures each
-node tools/tests/wayside.js out other=1                                    # the other end of every one
+node tools/tests/wayside.js out other=1 [d=1]                                  # the other end of every one
 node tools/tests/wayside.js out walk=1 shots=0                             # walks past: nothing may be left behind or stand in the way
 ```
+
+## What was measured
+
+- **Played to the end on auto**, without a fault: all thirty-two as wizard (390x844), monk (844x390) and barbarian (ten levels up, in poor gear; he fell once, at the lamps, which have fewer guests since), nearly all as paladin (1280x720); every other end once, as paladin or wizard. Most last 10 to 30 seconds with a hero who fights well, the lamps and the large ones up to 50.
+- **Walked past**: no cell stays shut, no body, thing, lamp or ring stays behind. A gate or a box in the middle of the way is gone round.
+- **Whole walks with and without** (four lands, three classes, one run each, so give or take a tenth): one wayside brought 4 to 14 percent more learning at the first pay; with today's pay a duel and the relief together brought 31 percent more, and nearly a third more things. Whoever walks by has one or two, mostly one.
+- **A picture on a phone** (middle quality): at most 271 draws and 491 thousand triangles in the largest of them, under the limits of `tools/tests/perf.js` (330 and 700 thousand). Not set against a guardian's fight.
+
+## Not good yet
+
+- Nobody has judged them: neither the three critics (29 new models `way_*`) nor the comedy writers.
+- The duel, the dog and the coats are small and dark in a dark land; from afar one sees the ring before the idea.
+- In a fight the hero's own light covers much of what happens at the mill, the ferry and the relief.
+- `queue`: the door rises behind loot and is easily missed. `friends` is over in three seconds.
+- `lamps` is the hardest: a hero in poor gear may fall at the fourth lamp, and then it is over and pays nothing.
+- The well speaks in the same voice whatever it repeats, and nobody has a voice of their own but the murmur.
+- In a land of level 1 to 6 the learning is held down by what the level itself takes; the gold is not.

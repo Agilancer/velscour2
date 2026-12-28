@@ -481,7 +481,7 @@ In the book: *The pedlar has taught the tune to all the others. They come up the
    *(falls)* Then you feed them.
 3. **Hold the place**: Watch with her until the ship is past (40 seconds)
    *A ship comes out of the dark, very fast, with all her lamps lit.*  
-   *She does not strike. One can see the stars through her.*  
+   *She does not strike. You can see the stars through her.*  
    *A lad at the rail is waving.*
 
 **The end** (back with Loveday Hocking)  
@@ -628,7 +628,7 @@ In the book: *She went in on the Wednesday, and brought in thirty-seven. They ha
    *The crane broke at the foot. The arm is holding it up.*  
    *His cap is on its hook. He had time to hang it up.*  
    *Six strokes of chalk, one for a day. The last is crooked.*  
-   *From his window one can see right down to the washing lines.*
+   *From his window you can see right down to the washing lines.*
 2. **A choice**
    *It has him wrapped up like something that might break.*
    - **[ Leave him where he is ]** She will be told no. It has held him all this time. *(what the hero does alone)*

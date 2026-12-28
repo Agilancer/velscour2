@@ -24,7 +24,7 @@
    *(on the way)* **Hendry Fuller:** Mm.  
    **Hendry Fuller:** Mm mm. Mm.
    *(when it gets bad)* **Hendry Fuller:** MMF!
-   *(arrived)* *He has begun to run. One can hear it slosh.*
+   *(arrived)* *He has begun to run. You can hear it slosh.*
 3. **Overhear**: Stand aside, and let him pay (at Sunscorch Oasis)
    *He bends over her bowl and lets it go. It takes a while.*  
    **Dessa Dipper:** That is more than I gave you. Some of it is you.  

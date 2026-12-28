@@ -66,6 +66,7 @@ export default straight({
       [.31, { hips: [0, 18, 0], spine: [0, 8, 0], chest: [-2, 24, 0], root: [.03, -.06, .15], aL: [.84, .06, .54], fL: [.88, .14, .44], hL: [.80, .40, .40] }, 'o'],
       [.45, { hips: [0, 4, 0], spine: [0, 2, 0], chest: [0, 6, 0], root: [.01, -.03, .05], kL: [.01, .05, .12], kR: O3, aL: [.80, -.58, .10], fL: [.66, .10, .74], hL: CUP, aR: [.50, -.86, -.06], fR: [.40, -.84, .30], hR: [.34, -.58, .74] }]]),
     // or he does not trouble to give way: heels together, the foil and the cup crossed before the breast as they lie on a coffin, and it breaks on that. Nothing of him moves but the wine
+    guard: act('magic/block-react-large', [[0, .04], [.412, .70]], [], { fade: .07, out: .62 }),          // and the foil comes down again slowly: he has seen that blow before
     guard2: act('vampire/block-crossed', [[0, .10], [.07, .32], [.13, .55], [.36, .70], [.38, 2.30, 'vampire/block-crossed', .71, .14], [.60, 2.62]], [], { fade: .07, out: .22, steps: [[.02, .11, 'L', .05], [.40, .56, 'L', .05, 0, 'home']], keys: [
       [.05, { aR: [.40, -.64, .66], fR: [-.10, .40, .91], hR: [.10, .90, .42], aL: [.50, -.76, .42], fL: [-.10, .30, .95], hL: CUP }],
       [.12, { neck: [-6, -10, 0], head: [-9, -16, 3], root: [.0, -.04, -.05], aR: [.66, -.58, .48], fR: [-.36, .30, .88], hR: [-.78, .56, .28], aL: [.60, -.78, .18], fL: [.14, -.04, .99], hL: CUP }, 'o'],

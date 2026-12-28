@@ -58,9 +58,13 @@ const eased = (P, B) => P && { ...P, keys: P.keys.flatMap(([t, p, ...e]) => { co
 // The recorded walks go wide, each by as much as its man did: how far each ankle is from the middle on top of it, in leg lengths (stance.mjs: 12 to 26 cm from boot to boot, whoever is stout or swaggers a little more)
 const TRACK = { paladin: .085, wizard: .062, barbarian: -.05, dragoon: .073, totem_master: -.055, arcane_sorcerer: .067, carrion_witch: .063, bard: .08, slime_lord: -.065, dragon_knight: .08, gunner: -.068, rogue: .08, vampire: .055 }, STAND = { dragon_knight: .08, death_knight: .12 };
 // how many degrees the recorded back is set upright [stands, walks, runs]: a man who runs leans 15 to 25 degrees, not 35 (upright.mjs)
+/** How far his boots stand apart in what is told by hand, when the shoulders above them want more room: added to each side of his stance, in leg lengths. (What comes from a recording has its own feet.) */
+const BOOTS = { barbarian: .08, boomerang_knight: .03, slime_lord: .03, monk: .03, vampire: .03, bard: .02 };
+/** The seconds in which the stand comes back after a movement, for those whose own file says nothing: a shorter way tears the weapon out of a flinch (tools/tests/home.mjs all=1). */
+const SOFT = { vampire: .52, gunner: .34, bard: .36, necromancer: .34, arcane_sorcerer: .34, ranger: .32 };
 const STRAIGHT = { barbarian: [11, 0, 0], lancer: [11, 4, 0], ranger: [3, 0, 9], death_knight: [0, 2, 5], dragon_knight: [2, 2, 14], rogue: [3, 2, 14], gunner: [0, 0, 10] };
 /** A hero's own file with his bearing laid over it. */
 export function bear(k, W) {
   const B = BEARING[k]; if (!B) return W; const M = W.moves || {}, N = B.moves || {}; upright(W);
-  return { ...W, poise: eased(W.poise, B), stance: { ...W.stance, ...B.stance }, runPose: { ...W.runPose, ...B.runPose }, gait: { ...W.gait, ...B.gait }, moves: { lunge: [.62, .3], ...M, ...N, ...(M.walk || N.walk ? { walk: { ...M.walk, ...N.walk } } : {}), ...(M.run || N.run ? { run: { ...M.run, ...N.run } } : {}), ...(N.keep ? { keep: { ...M.keep, ...N.keep } } : {}), ...(k in STRAIGHT ? { up: STRAIGHT[k] } : {}), track: { ...M.track, ...(k in TRACK && { walk: TRACK[k] }), ...(k in STAND && { stand: STAND[k] }) } } };
+  return { ...W, soft: W.soft ?? SOFT[k], poise: eased(W.poise, B), stance: { ...W.stance, ...B.stance, ...(k in BOOTS && Object.fromEntries(['kL', 'kR'].map((n) => { const v = { kL: [.02, 0, .10], kR: [.04, 0, -.10], ...W.stance, ...B.stance }[n]; return [n, [v[0] + BOOTS[k], v[1], v[2]]]; }))) }, runPose: { ...W.runPose, ...B.runPose }, gait: { ...W.gait, ...B.gait }, moves: { lunge: [.62, .3], ...M, ...N, ...(M.walk || N.walk ? { walk: { ...M.walk, ...N.walk } } : {}), ...(M.run || N.run ? { run: { ...M.run, ...N.run } } : {}), ...(N.keep ? { keep: { ...M.keep, ...N.keep } } : {}), ...(k in STRAIGHT ? { up: STRAIGHT[k] } : {}), track: { ...M.track, ...(k in TRACK && { walk: TRACK[k] }), ...(k in STAND && { stand: STAND[k] }) } } };
 }

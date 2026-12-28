@@ -18,4 +18,10 @@ export const sounds = () => ({
   throne_hum: (A, c, o, t, s = 1) => { for (const [k, v] of [[1, .30], [1.498, .16], [2.01, .10]]) A.tone(o, t, 1.6, 75 * k * s, 112 * k * s, 'sawtooth', v * .5, .5, [5, 3]); },
   throne_munch: (A, c, o, t, s = 1) => { for (let i = 0; i < 4; i++) { A.hiss(o, t + i * .32 + R(0, .05), .10, R(700, 1200) * s, 380, 2, 'bandpass', .22, .02); } },
   throne_lock: (A, c, o, t, s = 1) => { for (const [x, f, v] of [[0, 1, .7], [.22, .7, 1], [.55, .5, 1.2]]) { A.hiss(o, t + x, .06, 1100 * f, 300, 1.5, 'bandpass', v, .001); A.tone(o, t + x, .3, 130 * f * s, 60, 'triangle', v * .7, .001); } },
+  // a chain that is thrown, and arrives
+  throne_lash: (A, c, o, t, s = 1) => { A.hiss(o, t, .06, 2400 * s, 500, 1.1, 'bandpass', 1.1, .001); A.tone(o, t, .2, 118 * s, 60, 'triangle', .7, .001); for (let i = 0; i < 12; i++) { const f = R(420, 1150) * s; A.tone(o, t + .02 + i * R(.015, .04), .09, f, f * .95, 'triangle', .22 / (1 + i * .15), .001); } },
+  // he calls everybody. It is a voice, but only just
+  throne_shout: (A, c, o, t, s = 1) => { for (const [k, v] of [[1, .5], [1.51, .34], [2.02, .26], [3.05, .14]]) A.tone(o, t, 2.6, 88 * k * s, 52 * k * s, 'sawtooth', v * .6, .05, [7, 9]); A.hiss(o, t, 2.2, 900 * s, 160, .9, 'bandpass', .9, .06); A.tone(o, t, 1.4, 46, 28, 'sine', 1.2, .01); },
+  // it grows: knuckles, one after another, up out of the floor
+  throne_bone: (A, c, o, t, s = 1) => { for (let i = 0; i < 13; i++) { const x = t + i * R(.035, .06), f = R(260, 700) * s * (1 + i * .05); A.tone(o, x, .05, f * 1.6, f, 'square', .16, .001); A.hiss(o, x, .03, f * 5, f * 2, 3, 'bandpass', .5, .001); } A.hiss(o, t, .8, 300 * s, 120, 1.3, 'lowpass', .6, .1); },
 });

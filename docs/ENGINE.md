@@ -97,6 +97,7 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 | `gait.step`, `leap`, `carry` | length of a stride walking and running; how far each arm swings from the shoulder, how far the shoulders turn, how late the forearm follows |
 | `chin` | how many degrees over the horizon he may look while it plays (see `gaze`) |
 | `ward` | how the shield makes way for the weapon: written by `tools/motion/ward.mjs`, hung on the deeds by `warded()` in `own/kit.js` |
+| `own/<class>_cover.js` | where the shield is held in a blow: a list (it turns with the trunk, `cover.mjs`) or one pose `{ t, aL, fL, sh }` (held still out to the side, `flank.mjs`); hung on by `covered()` in `own/kit.js` |
 
 **What `moves` may ask for** (each acts only for the hero who asks; first built for the Paladin):
 

@@ -49,7 +49,7 @@ node tools/tests/songs.js                         # the soundtrack: every place 
 node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
-node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>; where the shield is held while he strikes: node tools/motion/cover.mjs <class>, before ward.mjs
+node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>; where the shield is held while he strikes: node tools/motion/cover.mjs <class> (before him) or flank.mjs <class> deeds=... (out to the side), before ward.mjs
 node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # both his arms and his knees lie behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
 node tools/tests/pace.mjs                         # does anybody patter? how long a round of two steps takes and how long one step is; the cure: STEPS in bearing.js, then upright.mjs
 node tools/tests/stance.mjs                       # does he stand, walk and run as wide as a man does, each knee over its boot? The cure: moves.track in his file

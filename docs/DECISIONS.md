@@ -65,6 +65,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** What the eye forgives is measured: a dozen tests had nothing to say about an arm through its own shield or a boot pushed over the floor. Now two do (`forearm.mjs`, `glide.mjs`).
 - **O** His legs stand and go as wide as a man's. **S** So there is a measure for it (`stance.mjs`), and the boots are drawn in while the game runs (`moves.track`), not in the recordings: one number a hero, to be turned until it looks right, and a stand that is wide on purpose stays possible.
 - **S** The free recordings for the other nineteen lie in a small set for each of them (`assets/motion/<hero>.bin`, 12 to 38 KB), not in one large one: they are bent to his own shoulders, and a phone fetches only those of the hero it plays.
+- **S** Boots turn on the ball and toes follow the knee by a common rule in the rig, inside deeds only (`moves.ankle`), and not by correcting 720 deeds by hand: what is meant otherwise says so in the hero's file (`loose`).
+- **O** (27 December 2026) The work on the heroes comes to `main` in pieces, not all at once at the end. **S** Whoever is not approved keeps the moves he had.
 - **S** The recordings are fitted before they are packed, not while the game runs: it costs a phone nothing, and what is wrong can be looked at.
 - **S** The shield's way round the mace is worked out beforehand too (`ward.mjs`). A rule that acts in the moment of the blow would always come too late: an arm needs a tenth of a second to open a door.
 - **S** His skin was hung on the new joints by the weights of a mannequin made for recordings of this kind; paint, cuts and cloth stayed.

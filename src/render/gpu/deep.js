@@ -22,10 +22,10 @@ export class Deep {
   draw(C) {
     if (!this.on) return; const { p } = this, U = this.see.uniforms; U.uVP.value.copy(U.uInv.value).invert(); U.uNear.value.set(C.projectionMatrix.elements[5], p.w / p.h, C.near, C.far); this.soft.uniforms.uNear.value.set(1 / this.raw.width, 1 / this.raw.height, C.near, C.far); p.go(this.see, this.raw); p.go(this.soft, this.out);
   }
-  /** The flames nearest to the middle: where in the picture, how tall a pace is there, how hot. */
+  /** The flames nearest to the middle: where in the picture, how tall a pace is there, and in one number how hot (whole part, of 64) and where in the shimmer it begins (the rest): by its place, or the air would jump when the list changes. */
   heat(C, lights) {
     const { hot } = this; if (!hot) return; let n = 0; const v = this.v ||= new T.Vector3();
-    for (const l of lights.near) { if (n >= HOT) break; const [r, g, b] = l.c; if (!(l.halo ?? 1) || !(l.now > 5) || b > r * .55 || g < r * .22 || g > r * .85) continue; v.set(l.x, l.y + (LIFT.on ? LIFT.at(l.x, l.z) : 0), l.z); const d = v.distanceTo(C.position); v.project(C); if (Math.abs(v.x) > 1.1 || v.y > 1.1 || v.y < -1.4) continue; hot[n++].set(v.x * .5 + .5, v.y * .5 + .5, C.projectionMatrix.elements[5] * .5 / d, Math.min(1, .35 + l.now / 60)); }
+    for (const l of lights.near) { if (n >= HOT) break; const [r, g, b] = l.c; if (!(l.halo ?? 1) || !(l.now > 5) || b > r * .55 || g < r * .22 || g > r * .85) continue; v.set(l.x, l.y + (LIFT.on ? LIFT.at(l.x, l.z) : 0), l.z); const d = v.distanceTo(C.position); v.project(C); if (Math.abs(v.x) > 1.1 || v.y > 1.1 || v.y < -1.4) continue; hot[n++].set(v.x * .5 + .5, v.y * .5 + .5, C.projectionMatrix.elements[5] * .5 / d, 1 + Math.round(63 * Math.min(1, Math.max(0, (l.now - 5) / 7)) * Math.min(1, .55 + l.now / 60)) + ((l.x * .37 + l.z * .73) % 1 + 1) % 1 * .99); }
     for (; n < HOT; n++) hot[n].w = 0;
   }
 }

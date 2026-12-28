@@ -300,6 +300,17 @@ The neighbour test: every open land side by side on an upright phone, the hero i
 A new land must be told from all the others at a glance. Without only= it is docs/look/lands_portrait.jpg: make it again whenever a land opens. room=3: the middle of its fourth room instead.
 ```
 
+### `tools/review/nine.py`
+
+```text
+The critics' sheets for motion: every hero from eight sides and from above, After under Before, large enough to judge, never more than ten rows a picture.
+   python tools/review/nine.py <outdir> [rev=1b6c5ed] [jobs=3] [only=eight,deeds,skills,falls,hands] <hero...>
+   -> <outdir>/<hero>/eight_1.jpg ...   stand, walk, run and the hit of every blow; each row twice: BEFORE (rev) above, AFTER below
+      <outdir>/<hero>/deeds_1.jpg ...   every blow and every other deed in ten moments          skills_1.jpg ...  the 35 skills and the two signs in ten moments
+      <outdir>/<hero>/falls_1.jpg       hurt from all sides, guard, death                        hands_1.jpg       both hands from near by
+   Needs Pillow; the browser comes from bench.mjs. A hero takes about a minute and a half with three jobs.
+```
+
 ### `tools/review/pairs.py`
 
 ```text

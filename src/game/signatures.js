@@ -16,7 +16,7 @@ const orbs = (h, dt, G, el, n, y = 2.2, r = .55) => { const a = G.t * 2.4; if (M
 const halo = (h, dt, G) => { const n = h.sig.n; if (!n) return; const p = h.body.at('head', G.va), a = G.t * .8; h.haloM ||= null; for (let i = 0; i < n; i++) { const q = a + i / 7 * TAU; if (Math.random() < .5) G.fx.p.one({ x: p.x + Math.cos(q) * .34, y: p.y + .52, z: p.z + Math.sin(q) * .34, s: .085, c: EL.holy.c, a: .85, life: .07, t: T.rune, rot: 0, weak: true }); } };
 
 /** What the hero wears of it while it fills, if the class's book has it: worn(s) -> tick(dt, t, n, need). */
-const worn = (h, dt, G) => { const L = signOf(h.cls); if (!L?.worn) return false; let S = h.wornShow; if (!S || S.over) { S = h.wornShow = new Show(G, h, null, L); S.run = L.worn(S); S.age = 0; } S.age += dt; S.run(dt, S.age, h.sig.busy ? 0 : h.sig.n, h.S.need); return true; };
+const worn = (h, dt, G) => { const L = signOf(h.cls); if (!L?.worn) return false; if (G.hall) return true; /* made for the camera of the road: as near as in the hall it is a cloth in the wind (main.js, look) */ let S = h.wornShow; if (!S || S.over) { S = h.wornShow = new Show(G, h, null, L); S.run = L.worn(S); S.age = 0; } S.age += dt; S.run(dt, S.age, h.sig.busy ? 0 : h.sig.n, h.S.need); return true; };
 /** A show for a signature: blows that carry it as `s` look as the book says. */
 const show = (h, G) => { const L = signOf(h.cls); return L ? new Show(G, h, null, L) : null; };
 /** The gesture of a signature (own/<class>.js: signs, or its book's `clip`), turned to where it goes: it holds the hero no longer than until the blow, and never while they fly or whirl. */

@@ -76,9 +76,12 @@ node tools/tests/wreck.mjs; node tools/tests/smash.js                           
 node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
 node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
+node tools/tests/alone.js part=button              # Auto pressed in the town with a full bag: sells, buys, hammers, promises, leaves; part=road area=gallows_road class=wizard: a land, and nobody stands about
+node tools/tests/name.js                          # a new hero is named by the player: rules, keyboard, die, renaming; part=rules|play
 node tools/tests/guardian.js area=forsaken_wilds class=barbarian     # round after round with one guardian: how long each takes, and does anybody ever just stand there
 node tools/tests/walk.js area=forsaken_wilds class=wizard            # one whole walk on auto-play
 node tools/review/ui.js out size=390x844           # every screen of the interface, as a picture
+node tools/review/auto.js out size=390x844 class=paladin             # a film strip of Auto, and what it was about at each picture
 node tools/review/judge.js out paladin mourner    # what the critics see: looks, walk, run, every deed in eight moments
 node tools/tests/play.js class=paladin secs=60 shots=10,40 size=390x844    # plays the game, takes pictures
 ```

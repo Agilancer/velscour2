@@ -25,6 +25,9 @@ export const LATER = {
   charcoal_camp: () => import('./charcoal_camp/index.js'),
   trial_glades: () => import('./trial_glades/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
+  lantern_eaves: () => import('./lantern_eaves/index.js'),
+  sunscorch_oasis: () => import('./sunscorch_oasis/index.js'),
+  ninth_bell: () => import('./ninth_bell/index.js'),
   plague_sewers: () => import('./plague_sewers/index.js'),
   alchemist_cellars: () => import('./alchemist_cellars/index.js'),
   serpent_sepulcher: () => import('./serpent_sepulcher/index.js'),
@@ -42,6 +45,16 @@ export const LATER = {
   moon_eater_hunt: () => import('./moon_eater_hunt/index.js'),
   fairy_ring: () => import('./fairy_ring/index.js'),
   heart_of_forest: () => import('./heart_of_forest/index.js'),
+  caravan_road: () => import('./caravan_road/index.js'),
+  golden_expanse: () => import('./golden_expanse/index.js'),
+  emerald_mirage: () => import('./emerald_mirage/index.js'),
+  pyramid_khepra: () => import('./pyramid_khepra/index.js'),
+  red_erg: () => import('./red_erg/index.js'),
+  gallowmarsh: () => import('./gallowmarsh/index.js'),
+  blackfen_hold: () => import('./blackfen_hold/index.js'),
+  swamp_abbey: () => import('./swamp_abbey/index.js'),
+  fetid_culverts: () => import('./fetid_culverts/index.js'),
+  beak_rookery: () => import('./beak_rookery/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */

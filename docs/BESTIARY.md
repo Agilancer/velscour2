@@ -424,6 +424,43 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## Lanternrest: a lantern goes out
+
+A town, not a fight. Decks of brown boards round the last oak of the Dark Forest; in the oak hangs the Mother Lantern, and on her panes the Great Hunt rides round and round as a shadow. One comes in at the top and goes down by log stairs. The light is amber and comes out of lanterns, hundreds of them, on posts, on strings and over the gulf; the ground far below is dark. Now and then one lantern goes out: until it burns again nobody says a word, and far below something pale opens its eyes. Whoever lights it is paid for it; the hero does it himself when he is the nearest.
+
+| Who | Trade |
+|---|---|
+| Seven of their own body | five keepers and two of the folk: `v_rest_corvin`, `mabbe`, `ysolde`, `pike`, `garrick`; `wren`, `jen` |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters) and `tools/blend/lantern_eaves.py`; between Stiltwick and the Black Wood.
+
+Known to be wrong: the Mother Lantern with her stump weighs more than the guide allows (9,600 triangles). **No critic has seen this place.**
+
+## Sunscorch Oasis: a third for the wheel
+
+A town, not a fight. A round market on pale sand at noon, over it striped sails that are seen only as the shade they throw. In the middle a water wheel that turns by itself. When a bucket comes up with nothing in it, everybody looks away, and the plainest thing in the hero's bag is gone, or a coin; the next time he comes there is something better in the bucket.
+
+| Who | Trade |
+|---|---|
+| Six of their own body | the keepers `v_awn_quench`, `ibb` (on stilts), `lensman`, `sawney`, `moll`, `ossa` |
+| Two of their own body | the folk `v_awn_vessel` and `dyer`; the dog and the camel are its own too |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters, ramps for stairs) and `tools/blend/sunscorch_oasis.py`. **No critic has seen this place.**
+
+## Ninth Bell Harbour: the ninth is for them
+
+A town, not a fight. Three streets of limewash on a black rock: in at the top beside the light, down to the quay where the Dawnwake lies. A green lamp turns over the roofs and its light runs along the walls. Eight bells hang under the gallery; the ninth hangs under water and rings by itself, and then the drowned have leave: for a minute they come up over the edge of the quay and shop, polite, in wet coin. One of them sells a shard of two amounts for half of what it costs on land.
+
+| Who | Trade |
+|---|---|
+| Five of their own body | the keepers `v_quay_wick`, `hatch`, `tongue`, `ink`, `plumb` |
+| Four of their own body | the folk `v_quay_lay` (walks backwards) and `dawn`; the drowned `late` and `wed`; the seals are its own too |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters) and `tools/blend/ninth_bell.py`. **No critic has seen this place.**
+
 ## The Reedmaze: everything is an outline first
 
 The second place of the Drowned Fen. White morning fog over ankle-deep water, and dead reed twice as high as a man: whatever comes is seen as an outline before it is seen as anything else. A road of grey duckboards runs through it, and one goes from one opening in the reed to the next. Three channels, three beasts, say the ferrymen; they are right about the channels. **Only here: the furrow.** A line of reed parts and runs towards your feet, and nobody is to be seen in it. Strike into it before he is out, and he comes out stunned and half dead, and you hit harder for a while; step off it at the last moment, and he comes out where you were; do neither, and he has you. And a reed man who is cut through gets up as two thin ones. Five kinds and a guardian; none is met elsewhere.
@@ -522,6 +559,7 @@ The middle of the Dark Forest. *Twelve trials, five of them waiting each time.* 
 What stands there: trees that lean over the clearings as those do who want to see how it ends, with bells and red ribbons on them; two of them knotted into the gate; the well with a moon in it, the ring of stones that count along, rings of mushrooms with a small table laid, men of withies on poles, hearts in cages of briar; and the lamp tree, seven metres, five lamps. The steps are standing stones laid down, faces upwards.
 
 **Left out, for the critics' pass**: six of the twelve trials (egg brood, witch lights, the weighing, the drum, the mirror pond, silence: eggs, drum and weigher are there, their rules are not), the drummer, one's own reflection, and the Alpha's two companions. **Known to be wrong**: the shafts of light end in an edge where they meet the floor; on an upright phone the lamps of the tree are over the top of the picture when one stands under it; auto-play nearly always faces whom it fights, so that one sees best with one's own hands what the withy men do; a crowded fight cost about 170 draws at the middle setting before the packs were thinned, and was not measured since; how long the guardian stands swings widely (44 to 136 s). *No critic has seen this place.*
+
 ## The Plague Sewers: they walk in step
 
 Under Stiltwick. *Brick arches and slow green water. The rats walk upright, and in step.* Naves of brick the colour of liver, the ribs of the vault broken off over the walls, and beside the way, in every one of them, a channel of bile that hardly moves. There is no light but tallow: on hoops, on the ground, in the wall, where somebody was let in standing and turned to wax. The doctors have been through here with chalk, and kept count: doors, beds, coffins and people have a number in a circle. At the end stands their kettle, Mother Blight, seven metres of iron with a face, on four feet, sick over her own chin; the channels are what she could not keep down. **Only here: the procession.** The light goes down, a drum begins, and then two hundred candles come down the tunnel from wall to wall, in step. Where a candle burns in the wall, or where rounds of tallow have been set down, it goes by; whatever else stands in its way is trodden flat, foes as well. And whoever kills its rats on the way finds it shorter at the end. Five kinds and a guardian; none is met elsewhere.
@@ -610,6 +648,85 @@ A tomb of jade, and every door in it is a throat. The floor is laid in scales; a
 What stands there: **the shed skin**, nine metres high, hood open, the lamps behind it, from her youth, and four who still kneel to it; doors that stand by themselves; the venom press, ten a day; her nest, warm; the pens; the hoard, which is what would not dissolve; her mother's skull.
 
 **Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 dies once or twice on auto-play, and once stood 26 s in one spot (25 are allowed). *No critic has seen this place.*
+
+## The Caravan Road: follow the bones
+
+A bare draft. Two dune faces nobody can climb, dust with a low sun behind it, and between them a road of trodden bone from halt to halt: a trough, a grave of carts, a toll, a camp that never got up. **Only here**: the dunes move, and whoever is not in the lee moves with them.
+
+Sand Jackal `v_trek_jackal` (swarm, spits itself in your eyes), Dune Raider `v_trek_raider` (hunter, slides down on a door), Corpse Camel `v_trek_camel` (heavy, bursts), and the **Quiverback Despot** `v_trek_despot`: sends the arrows back that were shot at him, lets the whole fan go up, and at last what they held shut comes open.
+
+**Left out**: the three traders and their stalls in Sunscorch, bone setter, whip driver, skin seller, axle man; that the bones point the way. **Known to be wrong**: the raider rides nothing yet. *No critic has seen this place.*
+
+## The Golden Expanse: it is always noon
+
+A bare draft. Leaf gold on cobalt under a sun straight overhead, causeways of great slabs, obelisks, and the top of a pyramid with a cloud caught on it. **Only here**: it strikes noon, and one has to stand in the shade.
+
+Scarab Heap `v_noon_heap` (swarm, goes under and comes up), Sun Priest `v_noon_priest` (caster, a line of light that turns), Buried Legionary `v_noon_legionary` (guard behind a shield as tall as he), and the **Sun Priest of the Sixth Hour** `v_noon_sunpriest`: the hand of the dial, the twelfth stroke, the sun put out.
+
+**Left out**: the one cloud with its rain, the pyramid on the horizon of every room, sunk standard, gilder, parasol bearer, casing stone, noon runner; the legionary has legs. *No critic has seen this place.*
+
+## The Emerald Mirage: most of it is a snake
+
+A bare draft. The one green place in the sand: palms, sour water, silk tents, a wet light. **Only here**: pools that heal, four breaths long; then they were a snake.
+
+Frond Cobra `v_snake_cobra` (caster, spits in a curve), Scarf Dancer `v_snake_dancer` (hunter, cloth with nobody in it), Sated Guest `v_snake_guest` (heavy, throws himself), and the **Serpent Beneath the Oasis** `v_snake_serpent`: bites where you go, breathes, closes the coil.
+
+**Left out**: that what is not there throws no shadow, the flicker in which one sees it all, gut lute, yoke carrier, pool mouth, date picker, usher. *No critic has seen this place.*
+
+## The Great Pyramid of Khepra: somebody has to roll it
+
+A bare draft. Black burial courts one below the other with great stairs between them, ochre and blue glaze, and a ray that mirrors hand on. **Only here**: turn a mirror, and whoever stands about it burns.
+
+Linen Courtier `v_khep_courtier` (hangs a hand above the floor, ties you), Canopic Guardian `v_khep_jarling` (a jar on four arms), Scarab Knight `v_khep_knight` (bruiser, comes down from above), and **Khepra, Who Rolls the Sun** `v_khep_khepra`: rolls, breaks the ball, burns.
+
+**Left out**: the shaft and its five storeys as one room, doors that open by the beam, floors that wake at once, mirror back, embalmer, wall procession, coffin in coffin, shaft climber; Khepra has no king to the belt and no ball on his hind legs. *No critic has seen this place.*
+
+## The Red Erg: a dusk that has lasted a year
+
+A bare draft. Rust for sand, trench black for whatever stands on it, duckboards, stakes and wire, and the Sting before a sun that sits on the ground. **Only here**, for now: somebody goes on firing.
+
+Trench Dead `v_erg_trenchman` (bent double under a door), Scorpion Rider `v_erg_rider` (hunter, pins your shadow), Long Lookout `v_erg_lookout` (caster with two metres of neck), and the **Scorpion King** `v_erg_king`: the sting that follows, the shears, the shadow that comes over the whole floor.
+
+**Left out**: shadows that can be hurt, real trenches, stretcher pair, shadow tailor, fence man, claw sergeant, flare man; shadows are long, but not ten times the man. *No critic has seen this place.*
+## The Gallowmarsh Night Mail: signed for by nobody
+
+A bare draft. Nine cars of blue boards and pink tape on a trestle over a black marsh, where gas flames run past below; at the head of them the tank they drink from, which is a gallows. Every half minute a whistle, and the catching arm goes along the train.
+
+Mail Wraith `v_letter_wraith` (a ribbon of envelopes that swims in the air, licks you shut), Sorting Ghoul `v_letter_ghoul` (four thin arms, three letters at a time), Parcel `v_letter_parcel` (comes undone), and **the Dead Letter Man** `v_letter_postmaster`: the blow comes to the address, then what was thrown comes back, then he breaks the seal.
+
+**Left out**: the sack the arm throws in, the stop that comes twice, the pigeons, the glue that holds, marsh raider, canceller, signal man, glue horse, pigeon keeper; that he folds up behind the counter. *No critic has seen this place.*
+
+## Blackfen Hold: it breathes
+
+A bare draft. Yards of round stone gone soft with moss, one above the other, in rain; wall walks with teeth, broad stairs, a sluice wheel worn bright by hands, and over the last yard the keep with its one red window. The hold breathes in, and it is dark: stand at a light.
+
+Mossed Knight `v_moat_knight_m` (a green boulder that rolls), Moat Eel `v_moat_eel` (stands up like a question mark, spits), Snuffer `v_moat_snuffer` (thin, a bell for a head), and **the Lantern That Breathed** `v_moat_lantern`: no head, a red lung behind bars for a chest; out it is heat, in it pulls, and held it is one red thread.
+
+**Left out**: the causeway over the drowned village, the hall, the red light that makes one stand still and steam, sluice-mask drowned, oath guard, bridge man, cottage snail, frog-mouth; that knights heal in the dark. *No critic has seen this place.*
+
+## Mourncross, the Swamp Abbey: inside, and also outside
+
+A bare draft. An afternoon of sulphur over yellow walls and roofs of green copper; stopped carts in the mud, one ring of wall, straw yards with the sick in rows, and in the cloister the great censer, which has come down from its tower. In its small sisters' smoke nothing sick can stand.
+
+Flail Brother `v_abbey_brother` (spins), Bog Giant `v_abbey_giant` (flat as leather, lets himself fall), Pannier Mule `v_abbey_mule` (a coffin and nine candles on its back, throws pitch), and **the Plague Abbot** `v_abbey_abbot`: he blesses, and every drop is a pool; he opens his cope, and hands come out; at the end he fights in the smoke.
+
+**Left out**: the six assaults and the three gates, who is let in and who is not, the censer one can push, ring hand, plague cart, drowned crusader, straw pallet, ladder of nine. One breaks in here instead of holding the gates. *No critic has seen this place.*
+
+## The Fetid Culverts: everything that was ever dropped
+
+A bare draft, small. Ribbed iron pipes with a crust of cold grease, day in bars from very high up, a wedding breakfast that somebody lays again and again, and the Grate with all that was too big for it and fingers from behind. It rattles in the shaft, and something comes down.
+
+Gnawer `v_grate_gnawer` (teeth with legs, in packs), Wig `v_grate_wig` (a hill of wet hair; what it sheds holds you), Peg Leg `v_grate_peg` (a very large sailor, one hop, one blow), and **the Thing in the Grate** `v_grate_thing`: pushes itself through in strands, throws the spoons, and drains the floor towards it.
+
+**Left out**: that what falls grows a body after three breaths, the bank of single shoes, the sorted teeth, gas bladder, waders, crockery man, spectacles, soap man; the sixteen strands, and the Grate worn as a face. *No critic has seen this place.*
+
+## The Beak Rookery: next
+
+A bare draft. A stair winds up a tower of surgeries, brown as iodine, with white tile where they cut; hard mirror lamps with the rain in them, sheets between the poles, nothing underneath, and on the roof the copper beak that spouts all of it. A lamp swings round: out of the light, or you are the patient.
+
+Plague Doctor `v_beak_doctor` (beak, brim, a lance), Stitched Crow `v_beak_crow` (halves of two), Patient `v_beak_patient` (one arm from somebody much larger), and **Doctor Halfpenny** `v_beak_halfpenny`: chalks circles, sews three seams at once, and in the end the halves disagree.
+
+**Left out**: that the doctors go to work on whoever stands in the light, that everything leans and rolls, the forgotten ward, dresser, thumb surgeon, sawdust porter, splint man, inhaler, consulting hound; that he comes apart into two. *No critic has seen this place.*
 
 ## Rules for new ones
 

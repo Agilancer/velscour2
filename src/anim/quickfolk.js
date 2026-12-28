@@ -107,5 +107,7 @@ export function folk(name, o = {}) {
 }
 /** All the people of a land in one: ...people({ v_ash_widow: { … }, … }) in its index.js. More of the same (from motion.js) may follow: people({…}, { who: YARD_WHO, own: YARD_OWN }). */
 export function people(P, ...others) { const A = { who: {}, die: {}, is: {}, falls: {}, own: {} }; for (const B of [...Object.entries(P).map(([n, o]) => folk(n, o)), ...others]) for (const k in B) A[k] = { ...A[k], ...B[k] }; return A; }
+/** Those who live in a town and harm nobody: the same words, no blows. Their entry in people.js says  model: 'v_rest_jen', moves: 'v_rest_jen'. */
+export const townsfolk = (P) => people(Object.fromEntries(Object.entries(P).map(([n, o]) => [n, { ...o, atk: null, atk2: null }])));
 /** The words, for a test or a page of them. */
 export const WORDS = { gaits: Object.keys(GAITS), stands: Object.keys(STANDS), blows: Object.keys(BLOWS), carries: Object.keys(CARRY), tools: Object.keys(TOOLS), rises: ['claw', 'heave', 'throne', 'plank', 'drag'], hurts: ['light', 'heavy', 'crawl', 'load', 'stiff', 'whip', 'guard'], falls: Object.keys(FALL) };

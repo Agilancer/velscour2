@@ -45,7 +45,8 @@ const MOVE = wgslFn(`fn move_(id: vec3u, S: ptr<storage, array<vec2u>, read_writ
   let went = dot(F[k], vec4f(1.)); var came = 0.; if (l.x > 0) { came += F[k - 1].x; } if (l.x < w - 1) { came += F[k + 1].y; } if (l.y > 0) { came += F[k - w].z; } if (l.y < w - 1) { came += F[k + w].w; }
   var add = f32(atomicExchange(&J[i], 0u)) / 4096.; if (fresh > 0.) { add += textureLoad(spilt, vec2i(p.x & (n - 1), p.y & (n - 1)), 0).r * 1.4; }
   let was = max(0., s.x - went); let now = min(4., was + came + add); if (now + coat < .004) { if (S[i].x != 0u) { S[i] = vec2u(0u); textureStore(out, vec2i(p.x & (n - 1), p.y & (n - 1)), vec4f(0.)); } return; }
-  s.y = clamp((s.y * was + came * max(s.y, .8 * ss(0., .02, came)) + add) / max(was + came + add, 1e-4), 0., 1.) * exp(-dt / 38.); s.x = now;
+  s.y = clamp((s.y * was + came * max(s.y, .8 * ss(0., .02, came)) + add) / max(was + came + add, 1e-4), 0., 1.) * exp(-dt * mix(.075, .018, ss(.05, .6, now)));      // thin blood dries first: a pool from its rim inward
+  s.x = now;
   let grain = textureLoad(tNoise, vec2i(p.x * 5, p.y * 5) & vec2i(255), 0).g * .6 + textureLoad(tNoise, vec2i(p.x * 2 + 77, p.y * 2 + 31) & vec2i(255), 0).r * .4;      // what stands is there by itself; where it only ran through stays a film with bare stone in it
   coat = max(coat, cover(min(now, .24)) * mix(.42, 1.08, ss(.36, .66, grain))); S[i] = vec2u(pack2x16float(s), pack2x16float(vec2f(coat, 0.)));
   var sum = 4. * now; for (var y = -1; y < 2; y++) { for (var x = -1; x < 2; x++) { if (x != 0 || y != 0) { sum += unpack2x16float(S[cellAt(p.x + x, p.y + y, n)].x).x * f32(3 - abs(x) - abs(y)); } } }      // the skin of a liquid is smooth whatever lies under it
@@ -54,6 +55,16 @@ const MOVE = wgslFn(`fn move_(id: vec3u, S: ptr<storage, array<vec2u>, read_writ
 /** Every few seconds all of the map dries a little, also where nobody looks. */
 const DRY = wgslFn(`fn dry(id: vec3u, S: ptr<storage, array<vec2u>, read_write>, out: texture_storage_2d<rgba8unorm, write>, n: i32, k: f32) -> void { let i = i32(id.y) * n + i32(id.x); if (S[i].x == 0u && S[i].y == 0u) { return; } var s = unpack2x16float(S[i].x); let coat = unpack2x16float(S[i].y).x; s.y *= k; S[i].x = pack2x16float(s); textureStore(out, id.xy, vec4f(max(coat, cover(s.x)), s.y, min(1., s.x * .25), 1.)); }`, [COVER]);
 
+/** Whoever wades through it carries it on. Each foot has a place of its own (W) for what sticks to its sole: it takes some where it treads and leaves some of what it has, less with every step.
+    Q: x, z, yaw, which foot | half its length, half its width, what it brings, how much a wet one leaves. A body that is dragged is a very broad foot that treads all the time. */
+const SOLE = wgslFn(`fn sole(id: vec3u, S: ptr<storage, array<vec2u>, read_write>, W: ptr<storage, array<f32>, read_write>, Q: ptr<storage, array<vec4f>, read_write>, n: i32, many: u32) -> void { if (id.x >= many) { return; } let t = Q[id.x * 2u]; let m = Q[id.x * 2u + 1u]; let c = cos(t.z); let s = sin(t.z); var wet = 0.;
+  for (var i = 0; i < 25; i++) { let q = vec2f(f32(i % 5) - 2., f32(i / 5) - 2.) * .45 * m.yx; let p = t.xy + vec2f(q.x * c + q.y * s, q.y * c - q.x * s); let v = unpack2x16float(S[cellAt(i32(floor(fract(p.x / ${SPAN}.) * f32(n))), i32(floor((1. - fract(p.y / ${SPAN}.)) * f32(n))), n)].x); wet += v.x * ss(.15, .5, v.y); }
+  let k = u32(t.w); let had = W[k]; W[k] = max(had * .87, min(1., wet / 25. * 3.2)); Q[id.x * 2u + 1u].z = had; }`, [...LIB, AT]);
+const TREAD = wgslFn(`fn tread(id: vec3u, S: ptr<storage, array<vec2u>, read_write>, J: ptr<storage, array<atomic<u32>>, read_write>, Q: ptr<storage, array<vec4f>, read_write>, n: i32, many: u32) -> void { if (id.z >= many) { return; } let t = Q[id.z * 2u]; let m = Q[id.z * 2u + 1u]; let side = ${SPAN}. / f32(n); let far = i32(ceil(length(m.xy) / side)); let l = vec2i(id.xy) - far; if (l.x > far || l.y > far) { return; }
+  let at = vec2i(floor(vec2f(fract(t.x / ${SPAN}.), 1. - fract(t.y / ${SPAN}.)) * f32(n))) + l; let i = cellAt(at.x, at.y, n); let d = vec2f(f32(l.x), -f32(l.y)) * side; let c = cos(t.z); let s = sin(t.z); let q = vec2f(d.x * c - d.y * s, d.y * c + d.x * s) / m.yx;
+  var r = length(q); if (m.y < .16) { r = min(length((q - vec2f(0., .34)) / vec2f(1., .62)), length((q + vec2f(0., .62)) / vec2f(.74, .36))); } if (r > 1.) { return; }                // ball and heel of a boot; a body is one oval
+  var v = unpack2x16float(S[i].x); if (v.x > .22) { v.x *= mix(.45, .9, r); S[i].x = pack2x16float(v); } else if (m.z > .03) { atomicAdd(&J[i], u32(m.z * m.w * ss(1., .7, r) * 4096.)); } }`, [...LIB, AT]);
+
 export class Flow {
   constructor(R, rt) {
     const n = this.n = rt.width, w = this.w = n * 28 / SPAN; this.R = R; this.awake = 0; this.late = 0; this.old = 0; const t = this.tex = new T.StorageTexture(n, n); t.generateMipmaps = false; t.mipmapsAutoUpdate = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = t.magFilter = T.LinearFilter; t.isRenderTargetTexture = false;
@@ -61,6 +72,7 @@ export class Flow {
     this.o = uniform(new T.Vector2(), 'ivec2'); this.dt = uniform(STEP); this.fresh = uniform(0); this.tile = uniform(new T.Vector2(), 'ivec2'); this.mid = uniform(new T.Vector2()); this.k = uniform(1); this.bed = { tA: { value: BLANK }, tB: { value: BLANK }, tI: { value: BLANK }, uS: { value: new T.Vector4(1, 1, 1, 0) } };
     const B = this.bed; this.enter = BED({ id, S, H, J, out, n: N, tile: this.tile, mid: this.mid, ...tex('tA', B.tA), ...tex('tB', B.tB), ...tex('tI', B.tI), ...tex('tArea', WORLD.tArea), ...tex('tNoise', WORLD.tNoise), ...tex('tUp', UP.tUp), uArea: node(WORLD.uArea), uS: node(B.uS), uUp: node(UP.uUp) }).computeKernel([8, 8]);
     this.push = PUSH({ id, S, H, F, n: N, w: W, o: this.o }).computeKernel([8, 8]); this.move = MOVE({ id, S, F, J, spilt: texture(rt.texture), tNoise: node(WORLD.tNoise), out, n: N, w: W, o: this.o, dt: this.dt, fresh: this.fresh }).computeKernel([8, 8]); this.dry = DRY({ id, S, out, n: N, k: this.k }).computeKernel([8, 8]);
+    this.treads = this.reach = 0; const Q = this.Q = instancedArray(96, 'vec4'), soles = instancedArray(512, 'float'), many = this.many = uniform(0, 'uint'); this.sole = SOLE({ id, S, W: soles, Q, n: N, many }).computeKernel([8]); this.tread = TREAD({ id, S, J, Q, n: N, many }).computeKernel([8, 8, 1]);
   }
   /** The floor of a land: its pictures and how large they lie (build.js); nothing: smooth ground. The map is begun afresh with the next step. */
   wear(maps, scale) { const B = this.bed; B.tA.value = maps?.[0] || BLANK; B.tB.value = maps?.[2] || BLANK; B.tI.value = maps?.[4] || BLANK; B.uS.value.set(...(scale || [1, 1, 1]), maps ? 1 : 0); }
@@ -70,8 +82,11 @@ export class Flow {
   update(dt, cx, cz, spilt) {
     const { R, n, w } = this, g = Math.ceil(w / 8); if (spilt) this.awake = REST; this.old += dt; if (this.old > 2.5) { if (!(this.awake > 0)) { this.k.value = Math.exp(-this.old / 38); R.compute(this.dry, [n / 8, n / 8, 1]); } this.old = 0; }
     if (!(this.awake > 0)) return; this.awake -= dt; this.late = Math.min(this.late + dt, STEP * 3); this.o.value.set(Math.round(cx / SPAN * n - w / 2), Math.round(n - cz / SPAN * n - w / 2)); this.o.value.x = ((this.o.value.x % n) + n) % n; this.o.value.y = ((this.o.value.y % n) + n) % n; this.fresh.value = spilt ? 1 : 0;
+    if (this.treads) { this.many.value = this.treads; this.Q.value.needsUpdate = true; const r = Math.ceil((2 * Math.ceil(this.reach / SPAN * n) + 1) / 8); R.compute(this.sole, [6, 1, 1]); R.compute(this.tread, [r, r, this.treads]); this.treads = this.reach = 0; }
     const times = Math.max(spilt ? 1 : 0, Math.floor(this.late / STEP)); for (let i = 0; i < times; i++) { R.compute([this.push, this.move], [g, g, 1]); this.fresh.value = 0; } this.late = Math.max(0, this.late - times * STEP);
   }
+  /** A foot comes down: where, which way it points, whose (a number of its own below 512), half its length and width in metres, how much it leaves when it is wet. */
+  foot(x, z, yaw, who, l = .19, w = .082, leaves = 1) { if (!(this.awake > 0) || this.treads >= 48) return; this.Q.value.array.set([x, z, yaw, who, l, w, 0, leaves], this.treads++ * 8); this.reach = Math.max(this.reach, Math.hypot(l, w)); }
   /** Drops are about to fall on it: it has to be awake to take them. */
   stir() { this.awake = REST; }
 }

@@ -309,7 +309,7 @@ Use `node tools/tests/title_render.js 390 844 low`, `844 390 low` and `1280 720 
 In the order in which to go on.
 
 ### 10.0 Begin here
-**In work since 28 December 2026: everybody stands and moves anew, from zero, at the owner's word** (branch `claude/pose-overhaul`). What is wanted, how it is done, what is finished, what is open, in which order to go on: [`briefs/poses_state.md`](briefs/poses_state.md). Read that before you touch any pose.
+**State, 28 December 2026: five of twenty heroes are finished from zero (Dragoon, Barbarian, Paladin, Rogue, Slime Lord); fifteen still have their old blows.** **In work since 28 December 2026: everybody stands and moves anew, from zero, at the owner's word** (branch `claude/pose-overhaul`). What is wanted, how it is done, what is finished, what is open, in which order to go on: [`briefs/poses_state.md`](briefs/poses_state.md). Read that before you touch any pose.
 
 **Auto plays the whole game, and heroes have names** (28 December 2026, finished): `src/game/auto.js` (where to next, what is worn, the hand on the collar, the line under the name), `src/game/trade.js`, `src/ui/naming.js`; how it decides: [`SYSTEMS.md`](SYSTEMS.md), "Auto". To watch it: `node tools/review/auto.js <outdir> size= class= area=` (a film strip and what it was about at each picture); to test it: `node tools/tests/alone.js part=button` and `part=road area= class=`. **Open:** a real phone's keyboard under the naming plate; Auto through a whole evening of one hero (what was played: one town and one land at a time); not yet looked at by anybody: a guardian while a promise stands beside his bar, the naming plate on 390x664 and 360x740 with the keyboard up, a phone with a notch at the side. **Critics:** round 23, approved by all three (naming 8, 9, 8.5; Auto 8.5, 8, 8; `critics/round23/`, three looks). What they still wish for, none of it a must: he listens for about 70 of 170 seconds of a visit in which a long story is told; at a wayside event with the phone on its side the picture leans so far that the hero stands under the skill buttons (`wayside.js`, `look`: at most 2 m there); names of finds give way to each other but not to speech.
 
@@ -436,6 +436,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+- **The five heroes made anew** (28 December): what is left on them stands at the end of [`briefs/poses_state.md`](briefs/poses_state.md), "Left on these five".
 - The new stowed mounts were checked on display equipment and Ranger variations. Other mixed outfits and live device rendering still need inspection. The browser motion check lacked a Chromium executable.
 
 - Dragon Knight: drinking hides her face behind the shield.
@@ -566,6 +567,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 14. What was on the table
 
+- **28 December 2026, later: nobody leans on an old file.** The owner: "There should be NO OLD FILE TO LEAN ON", "everyone was supposed to be that way", "merge every 5 heroes", and "make sure the placement of the axes with the barbarian are absolutely perfect". The first five are done; the next are Gunner, Lancer, Wizard, Totem Master and Ranger.
 - **28 December 2026, hero stances.** The owner requested the Ranger first, then all heroes, both armed and stowed. Two AI critics approved the reviewed poses and transfers after revision. The offline views include eight bearings, overhead and the gameplay angle. The review covers sampled actions.
 
 - **28 December 2026, Auto and names** (the owner: "When you press auto, it should auto play the game. It should pick up quests, sell gear, upgrade gear, etc. like it does in the velscour repo. Make sure the player gets to name their characters when they start a new character too."): done, see 10.0. Faults of older work that came to light and were cured on the way: foes of a quest without a body of their own were asked for as files that do not exist (`uc_footman.glb`); a letter stayed lying under the question that followed it; with the phone on its side questions, calls and the count of the dead lay on what was promised; the names of champions lay on the hero's gauges.

@@ -6,6 +6,7 @@ import { fit } from './fist.js';
 import { baldric } from './baldric.js';
 import { hung, straps } from './buckle.js';
 import { HILT } from '../data/hands.js';
+import { edges } from './edge.js';
 
 const V = THREE.Vector3, tmp = new V(), tmp2 = new V(), neck = new V(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), UP = new V(0, 1, 0);
 const HAFTS = new WeakMap(), PALMS = new WeakMap(), BARE = new WeakMap(), mid2 = (a, k) => { a.sort((x, y) => x - y); const n = a.length - 1; return a[Math.round(n * k)]; };
@@ -394,10 +395,11 @@ export function arm(o, rig, hold, kind, what) {
       if (k < 1) { aP.lerpVectors(Lh.position, aP, k).add(tmp.set(.30, .10, -.04).multiplyScalar(Math.sin(k * Math.PI))); aQ.copy(q2.copy(Lh.quaternion).slerp(aQ, k)); } Lh.position.copy(aP); Lh.quaternion.copy(aQ);
     }
   };
+  if (D.moves?.edge) S.edge = edges(rig, root, { R: hold.R, L: left === 'twin' ? hold.L : null });
   let pack, dressed; // Measure the dressed back only when gear first leaves a hand.
   const buckled = (q, dt, k) => { if (k < .001) return; g1.copy(S.strap.axis).applyQuaternion(q); rig.buckle('L', [g1.x, g1.y, g1.z], dt, k); };
   return { hold, left, grip, down(dt) { if (S.buckle > 0) buckled(rig.shield, dt, (S.buckle = Math.max(0, S.buckle - dt / .2))); if (swing) swing(dt, root.getWorldPosition(g1).y, 4); if (hold.back) hold.back.position.z = -.05 + .09 * (rig.fell || 0); },          // on the dead: a loose stick falls by itself, and what is on the back lies on it
-    update(dt = .016) { pack?.restore(); if (S.was0) { if (hold.R.parent === o.points.handR) { hold.R.position.copy(S.was0.p); hold.R.quaternion.copy(S.was0.q); hold.R.scale.x = S.was0.x; } S.was0 = null; } this.go(dt);
+    update(dt = .016) { pack?.restore(); if (S.was0) { if (hold.R.parent === o.points.handR) { hold.R.position.copy(S.was0.p); hold.R.quaternion.copy(S.was0.q); hold.R.scale.x = S.was0.x; } S.was0 = null; } S.edge?.off(); this.go(dt); S.edge?.on(dt);
       if (D.peace?.mounts) {
         if (rig.away.R || rig.away.L) {
           if (!pack || rig.dressed !== dressed) {

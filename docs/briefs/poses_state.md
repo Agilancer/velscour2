@@ -74,3 +74,24 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 
 **Next step:** `node tools/review/bench.mjs <dir> paladin rows=film clips=swing1,swing2,swing3`, look, correct. If a rewritten file turns out worse than before, the old one is `git show origin/main:src/anim/own/<hero>.js`.
 **The Rogue's helper had just found**: her arms are told to end in the stand, but in the pictures they do not; something later in the rig moves them. Measure the last pictures of a deed.
+
+## Five heroes finished from zero, 28 December 2026: Dragoon, Barbarian, Paladin, Rogue, Slime Lord
+
+**The owner's rule: "There should be NO OLD FILE TO LEAN ON", for everybody.** A hero is finished when `node tools/tests/anew.mjs <hero>` says *new from zero*: no line of his old file, no old cover or ward, no old row in `bearing.js`, and nothing borrowed from the clips all share (stow, fetch, hurt, die, pray, whirl, wake, both signs ...). Every five finished heroes: push and merge, no need to ask.
+
+How a hero is done: (1) copy nothing; `tools/motion/peaks.mjs <hero> <recording>...` tells when a recording strikes; (2) write `own/<hero>.js` against the new stand in `stand/<hero>.js` with `act`, the Rogue's `deeds.js`, or for a shaft in both hands `dragoon_pike.js`; (3) make `stow` and `fetch`, and `calm` (how he goes when nobody is about); (4) film with `tools/review/bench.mjs` and LOOK; (5) the tests in the table.
+
+| Tool or part | What for |
+|---|---|
+| `sure()`, `legs` (`own/deeds.js`) | knees follow the hip, toes the knee, a lifted boot its shin. Without it recorded kicks and spins turned boots by up to 177 degrees. In `straight()`: `{ f: legs }` |
+| `loose: true` on a deed | for whirls and leaps: no boot is nailed down while the man turns over it |
+| `anim/edge.js`, `moves: { edge: true }`, `tools/tests/edges.mjs` | axes: the haft turns in the fist, so that the edge hangs plumb and leads in every blow. Before, nearly every blow of the Barbarian landed with the flat or the back. After any change of his blows: `edges.mjs write=1`, twice |
+| `beside()` (`dragoon_pike.js`) | the butt of the spear goes past his ribs |
+| `cites` on a clip | a recording that a made clip reads must be named, or it is never fetched and the game stops |
+| `Object.assign(D(...), { stay: true })` | never `{ ...D(...) }`: the spread works out the keys before the recordings are there, and the arms are lost |
+
+**Walks and runs.** The owner, on the first ones: "Do you seriously think the walking animation looks good?" They did not: slow strolls (.85 to 1.2 m/s) were played at 2.2 m/s, walk and run were mixed half and half (a lope), and old tables in `bearing.js` (`TRACK`, `STEPS`, `STAND`, `STRAIGHT`, `READY` ...) still overruled the new files. Now: a recording walked at 1.4 to 2 m/s and run at 4.5 to 5.3, `step: 1`; `walkTo`/`runAt` in `heroes.js` keep the two apart for all twenty; no row of a finished hero in any table but `SQUARE` (measured, `node tools/motion/balance.mjs <hero>`). `anew.mjs` finds such rows. Film `bench.mjs <out> <hero> rows=ways`, with and without `peace=1`, and look.
+
+**Left on these five, all small:** the Dragoon's spear comes home too fast after his first and third blow (49 and 35 m/s, `weight.mjs`); the Paladin's mace touches his shield for .07 s in `swing7` (`door.mjs`); the Dragoon's shaft grazes him in 12 of 72 moves, for a tenth to a fifth of a second (before: 29 of 63), his left wrist bends too far in three dives, and Dragonfall ends quickly (15 m/s at the tip); one ankle in the Rogue's leap and one in the Slime Lord's prayer; the Rogue keeps one boot up for .2 s after Between the Eyes; the first step from one blow to the next pushes a boot 27 to 49 cm in six places (`seams.mjs`); in 16 of the Paladin's moves a leg comes past the edge of his shield (`forearm.mjs`). **No critic has judged any of it.**
+
+Next five: Gunner, Lancer, Wizard, Totem Master, Ranger (beginnings on `claude/pose-deeds-wip`; read them, but they still lean on old files). Then the other ten, then foes, guardians, townspeople, beasts (`poses/foes.md`).

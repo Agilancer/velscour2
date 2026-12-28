@@ -13,7 +13,7 @@ export const FOES = foes({
   v_ebb_jackal: { name: 'Silver Jackal', role: 'runner', acts: ['ebb_drink'], voice: 'ebb_jackal', blow: .43, r: .6 },
   v_ebb_scribe: { name: 'Night Scribe', role: 'caster', acts: ['ebb_write'], voice: 'ebb_scribe', blow: .45, r: .5, blood: 1.2 },
   v_ebb_snail: { name: 'Tomb Snail', role: 'heavy', acts: ['ebb_slam'], voice: 'ebb_snail', blow: .48, r: .85, blood: .8 },
-  v_ebb_bride: { name: "The Pyramid of the Moon's Bride", title: 'It is her dress', role: 'guardian', acts: ['ebb_corner', 'ebb_threads', 'ebb_inside'], stages: [0, 1, 2], r: 1.5, voice: 'ebb_bride', stands: 16, blow: .62 },
+  v_ebb_bride: { name: "The Pyramid of the Moon's Bride", title: 'It is her dress', role: 'guardian', acts: ['ebb_corner', 'ebb_threads', 'ebb_inside'], stages: [0, 1, 2], r: 1.5, voice: 'ebb_bride', stands: 18, blow: .62 },
 }, DEEDS);
 export const moves = people({
   v_ebb_scribe: { gait: 'glide', idle: 'lean', R: 'staff', L: 'book', atk: 'thrust', atk2: 'flick', cast: 'stir', weight: 0, feel: 'calm', skirt: 1, hurts: 'light', die: 'slow' },

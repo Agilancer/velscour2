@@ -70,7 +70,7 @@ export default {
       [.10, { root: [0, -.30, .18], hips: [18, -14, 0], spine: [26, 6, 0], chest: [10, 6, 0], look: [-2, 2, 0], ...BELT, aR: [.66, -.70, .28], fR: [.34, -.06, .94], hR: [.14, .34, .93], kL: [.05, .10, .52], kR: [.08, .06, -.50] }],
       [.27, { still: 1, root: [0, -.32, .22], hips: [22, -10, 0], hR: [.12, .28, .95] }]], { fade: .05 }),
     // (recorded) he grubs out a root: the tree goes down behind his right boot, its foot under the thing, and comes up past his knee and over the shoulder with all of his back
-    swing4: act('strike/attack-chop-wood', [[0, .02], [.20, .09], [.32, .20], [.41, .31], [.54, .42], [.70, .52], [.96, .60]], hit(.40, .15), { out: .32, full: true, fade: .15, steps: [[.18, .36, 'L', .08], [.66, .86, 'L', .05, 0, 'home']], keys: [[.20, { root: [0, .01, -.08], chest: [-10, 0, 0] }], [.40, { root: [0, -.03, .16], chest: [8, 0, 0] }], [.56, { root: [0, -.03, .14], chest: [8, 0, 0] }], [.90, { root: [0, 0, 0], chest: [0, 0, 0] }]] }),
+    swing4: act('strike/attack-chop-wood', [[0, .02], [.20, .09], [.32, .20], [.41, .31], [.54, .42], [.70, .52], [.96, .60]], hit(.40, .15), { out: .32, full: true, fade: .15, steps: [[.18, .36, 'L', .08], [.66, .86, 'L', .05, 0, 'home']], keys: [[.20, { root: [0, .01, -.08], chest: [-10, 0, 0] }], [.40, { root: [0, -.03, .16], chest: [6, 0, -8] }], [.56, { root: [0, -.03, .14], chest: [6, 0, -8] }], [.90, { root: [0, 0, 0], chest: [0, 0, 0] }]] }),
     // (recorded) the ram: the tree lies level under his arm, a run-up of one step, and all of him behind it
     swing5: ram(.78, hit(.30, .14)),
     // he shows the little god round: out of his belt, at arm’s length past all of them, and his eyes go after it

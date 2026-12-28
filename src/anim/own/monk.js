@@ -66,7 +66,7 @@ export default upright({
       [.30, { aL: [.84, -.52, -.14], fL: [.70, .10, .70], aR: [-.02, -.34, .92], fR: [-.40, -.14, .90], hR: [-.66, -.16, .74] }, 'o'],
       [.50, { aL: [.60, -.78, .10], fL: [.26, -.10, .96], aR: [.36, -.84, .40], fR: [.10, -.20, .97], hR: [-.10, .80, .58] }]] },
     // the bar of a gate: level, straight into the breastbone, front foot and lotus landing together
-    swing2: act('strike/attack-staff-combo', [[0, .76], [.09, .86], [.19, 1.12], [.28, 1.26], [.46, 1.58], [.70, 1.96]], hit(.19, .1), { out: .26, full: true, steps: [[.03, .17, 'L', .06], [.28, .44, 'L', .06, 0, 'home'], [.36, .50, 'R', .05, 0, 'home']] }),
+    swing2: act('strike/attack-staff-combo', [[0, .76], [.09, .86], [.19, 1.12], [.28, 1.26], [.46, 1.58], [.70, 1.96]], hit(.19, .1), { out: .26, full: true, steps: [[.03, .17, 'L', .06], [.28, .44, 'L', .06, 0, 'home'], [.36, .50, 'R', .05, 0, 'home']], keys: [[.19, { chest: [0, 0, 0] }], [.28, { chest: [0, 10, 0] }], [.42, { chest: [0, 0, 0] }]] }),
     // the crane: he lets them come, the knee, and the whole sole into the breastbone; the leg stays there as long as it takes to see it, and goes back to where it stood
     swing3: mo(.72, [[.08, 'whoosh'], [.20, 'hit']], [
       [.10, { aR: [.66, -.70, .20], fR: [.62, -.30, .60], hR: [.12, .99, .06], aL: [.30, -.60, .74], fL: [-.30, .30, .90] }],

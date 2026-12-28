@@ -62,6 +62,7 @@ And what all of them share since the second round (`play.js`), each with a word 
 | `HEAD`, `TOP` | which bone the picture holds on to; or how many metres up, if there is none. His head and the hero's feet both stay in the free part of the picture (upright: y .265 to .635 of the height), and at the end he himself does | `'head'` |
 | `WIDE` | half of how broad he is in the picture, metres: for whoever is longer than high | .8 of his `r` |
 | `ENDS` | how far off the picture stands at the end. The hole one sees through walls by is shut then | 1.02 |
+| `LIPS` | how high over him his last words stand, times his height: less than 1 for whoever sits or kneels by then | 1 |
 | `FRAME` | `false`: the old picture, half way between the two. `gaze(st)` comes after the framing in both, so a shift in it is added to what is right already | on |
 | `HOLD` | how many seconds the last picture stands before `leave` lets the gift, what falls and the way back come. Nothing falls before that | 2 |
 | `BLOOD` | how red he may get at most. The light of a blow is .2 at most and four times a second, ice .16, and both are nought at the end | .45 |
@@ -169,12 +170,12 @@ What comes over the wall is **a hired man, whole**. He lands, sits up after a mo
 | Deed | What is said | How it is told | What helps |
 |---|---|---|---|
 | `man` | Mind your heads! And one more! (the lookout) | a ring under each | to step out of it |
-| `noon` | Noon! It is noon! (the lookout) | the whole yard | a sheet of the washing; each holds once |
+| `noon` | Noon! It is noon! (the lookout) | a shadow goes once round the yard, and when it is back it is noon. Once in each part he helps himself to a sheet first: "We would like some shade." | a sheet of the washing; each holds once |
 | `soup` | It was the soup! | lanes, and puddles that stay | to stand between them |
 | `liedown` | We want to lie down. | a ring round him | distance |
-| `herd` | Let us through! | broad lanes across the yard, one or two left free | the free one |
+| `herd` | Let us through! | broad lanes across the yard, one or two left free; he goes to one side, falls apart into them, and is put together again on the other. Nobody can hit him in between | the free one |
 | `groan` | Ninety years! Not one penny! | a wedge, and rings round those who have landed | to get out of it, and not to stand by a dead man |
-| `below` | Come down to us! | rings under the feet | to keep going |
+| `below` | Come down to us! | hands out of the ground, and half a second later the ring | to keep going |
 
 **To press:** the dinner gong. Both sides stop for dinner, and so do the dead. **At 70 percent** they go through the wall, and the besiegers' bean field is part of the yard. **At 35 percent** the yard gets up, for all of it is them. **The end:** they fly home over the wall, one after another. One stays, who had only been asleep, and asks whether it is Thursday. The board that said NO NEWS says NO NOON. He leaves The Paymaster's Key.
 
@@ -197,9 +198,10 @@ What comes over the wall is **a hired man, whole**. He lands, sits up after a mo
 | `flare` | You see? It burns! It burns! | a wide ring round the bowl | distance |
 | `gutter` | One moment. One moment. | dark again | the green light by the crack in the bowl |
 
-**To press:** the bowl. Whoever lights it makes him believe that she is in, and he goes to look. **At 70 percent** he lets go of the outer floor, which he had been holding up. **At 35 percent** he has one wing left, lies down in the bowl as she used to and burns altogether. **The end:** it is dark, and an old man in a gold coat sits on the steps: "I only wanted somebody to be in." He does not burst. The wing that is left has gone out. Whoever comes with the quilt finds him sitting there. He leaves What the Tenth Was For.
+**To press:** the bowl. Whoever lights it makes him believe that she is in, and he goes to look. **At 70 percent** he lets go of the outer floor, which he had been holding up. **At 35 percent** he has one wing left, sits down on the rim of the bowl and burns altogether; the crack in the bowl can be pressed then ("Oh. You do know."), and the green light comes two seconds before the dark. **The end:** it is dark, and an old man in a gold coat sits on the steps: "I only wanted somebody to be in." He does not burst. The wing that is left has gone out. Whoever comes with the quilt finds him sitting there. He leaves What the Tenth Was For.
 
-- **Measured** (level 78): paladin 91 to 115 s, wizard 158, barbarian 89; ten levels above 100, 216, 97. Who is quicker than a minute and a half finds him harder for it (`amp` in `idle`); who is slow notices nothing.
+- **Measured** (level 78): paladin 91 to 115 s, wizard 158, barbarian 89; ten levels above 100, 216, 97. Who is quicker than a minute and a half finds him up to 45 parts in a hundred harder for it (`amp` in `idle`), and every time somebody has lit the bowl counts five seconds; who is slow notices nothing.
+- **The wings act, not the arms** (`hold9`): spread and trembling for `warm`, shut and then shaken three times for `feathers`, one side folded while the other sweeps for `tidy`, drawn in and thrown back for `swoop`, brought round to the front for `closer`. When he turns his back to the eye they lie down behind him, so that they never stand before the hero. He sinks when he is hit, and a feather stays on the floor after every `warm`.
 - **Not good yet:** draws up to 77 and 120 thousand triangles, which is more than the quarter above a guardian's fight that was allowed, though far below what a phone may carry. The quest `y_quilt` says he had two wings when one came in; here he has nine. The Comet Road, from which one comes here, is not built yet. No round of the three critics has been held on his models.
 
 ## Somebody who stays where he is: `src/lands/lairs/huge.js`

@@ -587,6 +587,13 @@ Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there t
 kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
 ```
 
+### `tools/tests/choice.js`
+
+```text
+Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can fail must end in a game that runs on WebGL2, and be remembered for a week.
+  node tools/tests/choice.js        under a minute; each case is a browser of its own
+```
+
 ### `tools/tests/cull.js`
 
 ```text
@@ -1070,7 +1077,7 @@ Whoever has only built a land need not wait for two hundred others; whoever has 
 ```text
 The owner's recordings in the running game.   node tools/tests/sounds.js [class=paladin] [area=gallows_road] [secs=40] [part=paper|rules|play|old]
 paper: every clip of src/data/sounds.js lies there and none is left over, every foe's voice and every place's air is known or told as missing, every name a call in src/ uses can be heard.
-rules: a skill's recording is heard once for each use and swallows its own lines; an unknown clip breaks nothing; the shelf stays under its limit; the air runs into itself.
+rules: a skill's recording is heard once for each use and swallows its own lines; an unknown clip breaks nothing; the shelf stays under its limit; the air runs into itself; a room that is told to be quiet stays quiet for recordings too, but for the boots.
 play: auto-play with the loudspeaker on: what was heard, how much of it recorded, what no recording was there for. old: with ?sounds=old not one clip of the pack is asked for.
 ```
 
@@ -2555,6 +2562,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/blackfen_hold.py`
 - `tools/blend/caravan_road.py`
 - `tools/blend/charcoal_camp.py`
+- `tools/blend/copper_ziggurat.py`
 - `tools/blend/cover.py`
 - `tools/blend/crow_flock.py`
 - `tools/blend/crow_hands.py`
@@ -2579,6 +2587,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/golden_expanse.py`
 - `tools/blend/grateful.py`
 - `tools/blend/grateful_place.py`
+- `tools/blend/gypsum_sea.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
 - `tools/blend/hanging_folk.py`
@@ -2615,11 +2624,13 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quicksmall.py`
 - `tools/blend/quickthing.py`
 - `tools/blend/quickwalls.py`
+- `tools/blend/red_canyon_tombs.py`
 - `tools/blend/red_erg.py`
 - `tools/blend/reedmaze.py`
 - `tools/blend/regents_chair.py`
 - `tools/blend/rootmaze.py`
 - `tools/blend/run.py`
+- `tools/blend/salt_flats.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
 - `tools/blend/serpent_sepulcher.py`
@@ -2633,6 +2644,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/stuffs_ossuary.py`
 - `tools/blend/stuffs_sealed.py`
 - `tools/blend/sunken_village.py`
+- `tools/blend/sunscar_citadel.py`
 - `tools/blend/sunscorch_oasis.py`
 - `tools/blend/swamp_abbey.py`
 - `tools/blend/ten_floodgates.py`

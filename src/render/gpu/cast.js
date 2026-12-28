@@ -7,6 +7,7 @@
 //   how       not with three: a render pass of its own for every face would cost the script more than everything else together. Here one buffer has the matrices of all that is
 //             drawn, one the bones, and three small programs (things, skins) draw them, coarse shapes (`low`) where there are any, straight from the buffers three has sent to the card.
 //   where     in the flat world (render/lift.js), like every light and shadow: no height of the ground is added, neither here nor where it is read.
+// Only with `cluster`: a lamp's row there says which shadow is its own, and the two pictures of the old grid beside this one are one too many for some floors (17 of 16).
 // Not in it: pieces of broken things and gibs (their places are in pictures, not in matrices), leaves cut out by alpha (their cards throw a full shadow), a swaying thing's sway.
 import * as T from 'three/webgpu';
 import { texture, samplerComparison, uniformArray, renderGroup, wgslFn } from 'three/tsl';
@@ -15,7 +16,7 @@ import { LIB } from './lib.js';
 // lamps, points across a face, faces drawn anew in one picture, tries for how far off the thing is that is in the way, tries for the shadow's edge
 const SIZE = { low: [1, 256, 3, 0, 4], mid: [2, 320, 5, 4, 6], high: [4, 512, 12, 5, 12] }, NF = 5, NEAR = .24, WIDE = 1.09;      // WIDE: a face sees a little past its own edge, for the soft rim
 const AX = [[[1, 0, 0], [0, 0, 1], [0, 1, 0]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [1, 0, 0], [0, 1, 0]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]]];      // where it looks, across, up
-export const CAST = { on: false, deep: .55, n: 0, map: null, comp: null, at: null, who: null, cut: null, seen: null };
+export const CAST = { on: false, deep: .55, n: 0, map: null, comp: null, at: null, cut: null, seen: null };
 
 const SRC = (skin) => `struct Face { eye: vec4f, u: vec4f, v: vec4f, a: vec4f } struct One { m: mat4x4f, x: vec4f }
 @group(0) @binding(0) var<uniform> F: Face; @group(0) @binding(1) var<storage, read> ones: array<One>; @group(0) @binding(2) var<storage, read> bones: array<mat4x4f>;
@@ -54,7 +55,7 @@ export class Cast {
     this.slots = Array.from({ length: n }, (_, i) => ({ i, l: null, k: 0, x: 0, y: 0, z: 0, far: 1, fresh: true, stale: 0, late: new Array(NF).fill(0), had: new Array(NF).fill(false), props: [], still: [] }));
     const D = this.dev; this.lay = D.createBindGroupLayout({ entries: [{ binding: 0, visibility: 1, buffer: { type: 'uniform', hasDynamicOffset: true, minBindingSize: 64 } }, { binding: 1, visibility: 1, buffer: { type: 'read-only-storage' } }, { binding: 2, visibility: 1, buffer: { type: 'read-only-storage' } }] }); this.play = D.createPipelineLayout({ bindGroupLayouts: [this.lay] });
     this.faces = new Float32Array(64 * n * NF); this.faceB = D.createBuffer({ size: this.faces.byteLength, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); this.mods = [SRC(false), SRC(true)].map((code) => D.createShaderModule({ code, label: 'lamps' }));
-    this.at = Array.from({ length: n }, () => new T.Vector4(0, -99, 0, 1)); this.who = Array.from({ length: n }, () => new T.Vector4()); const map = texture(this.live); Object.assign(CAST, { on: true, n, size, map, comp: samplerComparison(map), at: uniformArray(this.at).setGroup(renderGroup), who: uniformArray(this.who).setGroup(renderGroup),      /* props are recorded in bundles (cull.js): what changes must be in what all share */ cut: CUT(size, near, taps), seen: SEEN() });
+    this.at = Array.from({ length: n }, () => new T.Vector4(0, -99, 0, 1)); const map = texture(this.live); Object.assign(CAST, { on: true, n, size, map, comp: samplerComparison(map), at: uniformArray(this.at).setGroup(renderGroup),      /* props are recorded in bundles (cull.js): what changes must be in what all share */ cut: CUT(size, near, taps), seen: SEEN() });
   }
   /** Everything solid in the scene that throws a shadow, once in a while. */
   look() {
@@ -116,6 +117,6 @@ export class Cast {
       for (const j of todo) { const i = j.s.i * NF + j.f; if (j.dirty) { pass(this.stillV[i], true, i, j.S); cost.still++; } E.copyTextureToTexture({ texture: this.stillT, origin: [0, 0, i] }, { texture: this.liveT, origin: [0, 0, i] }, [this.size, this.size, 1]); if (j.D.length) pass(this.liveV[i], false, i, j.D); cost.faces++; }
       D.queue.submit([E.finish()]);
     }
-    for (const s of slots) { const l = s.l; if (l) { s.fresh = false; l.slot = s.i + 1; l.shade = s.k; this.at[s.i].set(s.x, s.y, s.z, s.far); } this.who[s.i].set(l ? st.lights.near.indexOf(l) + 1 : 0, s.k, 0, 0); }
+    for (const s of slots) { const l = s.l; if (l) { s.fresh = false; l.slot = s.i + 1; l.shade = s.k; this.at[s.i].set(s.x, s.y, s.z, s.far); } }
   }
 }

@@ -179,8 +179,7 @@ class Grid extends T.LightingNode {
       const d0 = vec3(R.directDiffuse).toVar(), s0 = vec3(R.directSpecular).toVar(), Es = float(0).toVar();
       const shadow = (col, own, w) => {                                                                   // the few whose light is stopped by what stands in it (cast.js). Of a wall seen from within its back the other side counts
         const cut = (slot, k) => { const c = CAST.cut({ t: CAST.map, s: CAST.comp, E: CAST.at.element(slot), o: slot.mul(5), k, w: positionWorld, n: wn.mul(select(frontFacing, float(1), float(-1))) }).toVar(); col.mulAssign(c); this.dim.mulAssign(c.oneMinus().mul(w).mul(CAST.deep).oneMinus()); };
-        if (LAMPS.on) { const c = LAMPS.lamps.element(own.add(2)).toVar(); If(c.x.greaterThan(.5), () => cut(int(c.x).sub(1), c.y)); }
-        else Loop(CAST.n, ({ i: k }) => { const c = CAST.who.element(k).toVar(); If(int(c.x).equal(own), () => { cut(k, c.y); Break(); }); });
+        const c = LAMPS.lamps.element(own.add(2)).toVar(); If(c.x.greaterThan(.5), () => cut(int(c.x).sub(1), c.y));
       };
       const one = (a, b, own) => {
         const d = a.xyz.sub(positionWorld).toVar(), r2 = d.dot(d).toVar(), q = r2.mul(a.w).mul(a.w).toVar();

@@ -5,7 +5,7 @@ export const sluice = kit({
   first: ['gate', { of: 'v_sluice_stub', end: 'v_sluice_crank' }], last: ['arena', { of: 'v_sluice_great', ring: 'v_sluice_stub:2 v_sluice_barrel v_sluice_bundle', many: 9, glow: '#ffb85a' }],
   rooms: {
     crank: ['workshop', { end: 'v_sluice_crank', of: 'v_sluice_barrel v_sluice_crate' }], gatehall: ['avenue', { of: 'v_sluice_post', end: 'v_sluice_crank', tall: true }], basin: ['pool', { of: 'v_sluice_stub', end: 'v_sluice_crank' }],
-    stores: ['stacks', { of: 'v_sluice_crate v_sluice_barrel', end: 'v_sluice_chest' }], dock: ['wreck', { end: 'v_sluice_wheel', of: 'v_sluice_bundle v_sluice_fish', blood: 2 }], pile: ['crossing', { of: 'v_sluice_stub', end: 'v_sluice_crank', blood: 2 }],
+    stores: ['cells', { of: 'v_sluice_crate v_sluice_barrel', end: 'v_sluice_chest' }], dock: ['wreck', { end: 'v_sluice_wheel', of: 'v_sluice_bundle v_sluice_fish', blood: 2 }], pile: ['crossing', { of: 'v_sluice_stub', end: 'v_sluice_crank', blood: 2 }],
   },
   packs: 'v_sluice_warden 2-3; v_sluice_engineer 1 + v_sluice_warden 1-2; v_sluice_beaver 1-2; v_sluice_beaver 1 + v_sluice_warden 2; v_sluice_engineer 2', more: { stair: 'v_sluice_stair' },
 });

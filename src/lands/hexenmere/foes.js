@@ -10,9 +10,9 @@ export const DEEDS = acts({
   hexen_sink: { shape: 'suck', of: 'mud', r: 5, dur: 2, pull: 2.2, tell: 1.3, dmg: 1.0, clip: 'cast' },
 });
 export const FOES = foes({
-  v_hexen_knight: { name: 'Hexed Knight', role: 'guard', acts: ['hexen_back'], voice: 'hexen_knight', blow: .58, r: .55 },
-  v_hexen_cat: { name: 'Basalt Cat', role: 'runner', acts: ['hexen_pounce'], voice: 'hexen_cat', blow: .66, r: .6, blood: .6 },
-  v_hexen_three: { name: 'Three Under One Hat', role: 'caster', acts: ['hexen_third'], voice: 'hexen_three', blow: .60, r: .6, glow: ['poison', .25] },
+  v_hexen_knight: { name: 'Hexed Knight', role: 'guard', acts: ['hexen_back'], voice: 'hexen_knight', blow: .52, r: .55 },
+  v_hexen_cat: { name: 'Basalt Cat', role: 'runner', acts: ['hexen_pounce'], voice: 'hexen_cat', blow: .54, r: .6, blood: .6 },
+  v_hexen_three: { name: 'Three Under One Hat', role: 'caster', acts: ['hexen_third'], voice: 'hexen_three', blow: .52, r: .6, glow: ['poison', .25] },
   v_hexen_midwife: { name: 'The Violet Midwife', title: 'She delivers stone, and nothing else', role: 'guardian', acts: ['hexen_column', 'hexen_ward', 'hexen_sink'], stages: [0, 1, 2], r: 1.0, voice: 'hexen_midwife', stands: 17, blow: .76 },
 }, DEEDS);
 export const moves = people({

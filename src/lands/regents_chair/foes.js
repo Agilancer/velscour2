@@ -9,10 +9,10 @@ export const DEEDS = acts({
   chair_evening: { shape: 'rain', of: 'brine', n: 9, r: 1.15, R: 6, gap: .16, tell: 1.15, dmg: .9, clip: 'cast' },
 });
 export const FOES = foes({
-  v_chair_bower: { name: 'Bower', role: 'grunt', acts: ['chair_bow'], voice: 'chair_bower', blow: .64 },
-  v_chair_stool: { name: 'Footstool', role: 'swarm', acts: ['chair_ankles'], voice: 'chair_stool', blow: .66, r: .5 },
-  v_chair_taster: { name: 'The Taster', role: 'heavy', acts: ['chair_course'], voice: 'chair_taster', blow: .62, r: .7, blood: 1.4 },
-  v_chair_regent: { name: 'The Drowned Regent in His Chair', title: 'He ruled for one afternoon, and it is still going on', role: 'guardian', acts: ['chair_beckon', 'chair_sunset', 'chair_evening'], stages: [0, 1, 2], r: 1.0, voice: 'chair_regent', stands: 17, blow: .74 },
+  v_chair_bower: { name: 'Bower', role: 'grunt', acts: ['chair_bow'], voice: 'chair_bower', blow: .55 },
+  v_chair_stool: { name: 'Footstool', role: 'swarm', acts: ['chair_ankles'], voice: 'chair_stool', blow: .55, r: .5 },
+  v_chair_taster: { name: 'The Taster', role: 'heavy', acts: ['chair_course'], voice: 'chair_taster', blow: .54, r: .7, blood: 1.4 },
+  v_chair_regent: { name: 'The Drowned Regent in His Chair', title: 'He ruled for one afternoon, and it is still going on', role: 'guardian', acts: ['chair_beckon', 'chair_sunset', 'chair_evening'], stages: [0, 1, 2], r: 1.0, voice: 'chair_regent', stands: 18, blow: .74 },
 }, DEEDS);
 export const moves = people({
   v_chair_bower: { gait: 'scuttle', idle: 'weary', R: 'knife', atk: 'stab', atk2: 'headlong', cast: 'push', weight: 0, feel: 'loose', hurts: 'light', rise: 'claw' },

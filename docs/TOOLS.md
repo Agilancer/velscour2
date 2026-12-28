@@ -20,6 +20,12 @@ Writes docs/TOOLS.md: every tool of the workshop with the words at its head, so 
 Run it after a tool is added or its head is changed. The words belong in the tool itself: what it is for, how it is called, how long it takes.
 ```
 
+### `tools/merge_words.py`
+
+```text
+Merges long lines word by word: this code has lines of a thousand letters, and git calls two changes in one line a conflict. Run it in the middle of a merge on the files that clash: python tools/merge_words.py src/game/game.js ...  Two changes at one spot are both kept and named; what truly clashes is left between @@OPEN@@, @@MAIN@@ and @@END@@ (look for them afterwards, then syntax.mjs).
+```
+
 ### `tools/quick.mjs`
 
 ```text
@@ -1063,7 +1069,7 @@ Whoever has only built a land need not wait for two hundred others; whoever has 
 ```text
 The owner's recordings in the running game.   node tools/tests/sounds.js [class=paladin] [area=gallows_road] [secs=40] [part=paper|rules|play|old]
 paper: every clip of src/data/sounds.js lies there and none is left over, every foe's voice and every place's air is known or told as missing, every name a call in src/ uses can be heard.
-rules: a skill's recording is heard once for each use and swallows its own lines; an unknown clip breaks nothing; the shelf stays under its limit; the air runs into itself.
+rules: a skill's recording is heard once for each use and swallows its own lines; an unknown clip breaks nothing; the shelf stays under its limit; the air runs into itself; a room that is told to be quiet stays quiet for recordings too, but for the boots.
 play: auto-play with the loudspeaker on: what was heard, how much of it recorded, what no recording was there for. old: with ?sounds=old not one clip of the pack is asked for.
 ```
 
@@ -1139,6 +1145,7 @@ Lets node find `three` where the game keeps it (vendor/). `import './three.mjs'`
 ```text
 The Throne Above on auto: one form of the fight, all four, or what comes after it. Says how long it took, how often the hero fell and what it was, what was done how often, what a finger could have touched, what was said; and takes pictures. About a minute.
   node tools/tests/throne.js <outdir> form=1 class=paladin size=390x844      form: 1 to 4, all, end (the people come up)      lvl= (that of the place)  names=12 (how many are on the tablecloth, for end)  finale=dynasty|eclipse|cathedral  flag=l_sleeve_open,v_laid (what has happened before)
+  door=1 he has come in by the salesman's door, before the story has: the short ending (with form=end)      at= may also be a line of the last scene: stands, relief, reads, turns, row, thursdays, knees, breakfast, coat; sits, go
   at=way,up,pour+1,turn1+3,pass+4      which moments: a deed's name (the first time) and seconds after it began. way: 2.5 s after coming in; up: he speaks; turn1, turn2; pass: the form is over      shots=0: only the numbers (quicker)
   soft=1 the hero cannot fall      life=.3 he has less life than he should      secs=300 played before it is given up      seed=5  q=mid      class=paladin,wizard,rogue one after another      step=30 pictures of the clock a second
 ```
@@ -2067,9 +2074,9 @@ rough and its spread; hues: how many different colours it is made of; thick: vol
 ### `tools/borrow/throne_bodies.py`
 
 ```text
-Two bodies of the last battle, put together out of what we already have: the man who is left over (the Lord's own face on somebody's shirt sleeves), and the Alpha Being (a hound of the marches grown into a horror, with the Demon Lord's wings on its back).
+Three bodies of the last battle, put together out of what we already have: the man who is left over (the Lord's own face on somebody's shirt sleeves), the Omega (four arms at a door, and the same face, split), and the Alpha Being (a hound of the marches grown into a horror, with the Demon Lord's wings on its back).
 
-    PY tools/borrow/throne_bodies.py <folder with human.glb and demon.glb> man|alpha ... [--out DIR]        then relief.py --add, pack.py
+    PY tools/borrow/throne_bodies.py <folder with human.glb and demon.glb> man|alpha|omega ... [--out DIR]        then relief.py --add, pack.py
 
 Every piece keeps its shape and its own picture; all pictures are laid on one new sheet (velscour.py, `relaid`), dyed by region and written with one skeleton. Of our own models the nearest level is taken as it stands in assets/models. The folder is only read.
 ```

@@ -13,7 +13,7 @@ export const BEARING = {
   // staff planted like a third leg, the open book before his breast, where a man reads
   wizard: { stance: { ...UP, ...Lf([.34, -.90, .28], [-.30, .14, .94]) }, moves: { walk: { f: 'gait/walk-formal' }, keep: both({ right: 1 }) } },
   // a tall gaunt man, not a bent one: the wand low before him, the skull held up on the other palm as if they talked
-  necromancer: { ease: .5, stance: { ...UP, ...R([.28, -.95, .14], [.14, -.38, .91], [.12, -.20, .97]), ...Lf([.40, -.84, .36], [.06, .58, .81]) }, gait: { crouch: 0, lean: 1, runLean: 8 }, moves: { idle: ['magic/idle3'], walk: { f: 'gait/walk' }, keep: both() } },
+  necromancer: { ease: .5, stance: { ...UP, ...R([.28, -.95, .14], [.14, -.38, .91], [.12, -.20, .97]), ...Lf([.40, -.84, .36], [.06, .58, .81]) }, gait: { crouch: 0, lean: 1, runLean: 8 }, moves: { idle: ['gait/idle-subtle'], walk: { f: 'gait/walk' }, keep: both() } },
   // both axes hang heavy in his fists, heads forward; he runs with them half raised, like a man who will use them
   barbarian: { stance: { ...R([.42, -.90, .06], [.24, -.66, .71], [.26, -.40, .88]), ...Lf([.42, -.90, .06], [.24, -.62, .75], [.26, -.36, .90]) }, runPose: { ...R([.46, -.86, -.20], [.26, -.16, .95], [.24, .36, .90]), ...Lf([.46, -.86, -.20], [.26, -.16, .95], [.24, .36, .90]) }, gait: { lean: 3, runLean: 13 }, moves: { idle: ['beast/breathing-idle'], walk: { f: 'gait/walk-large' }, run: { f: 'plain/running' }, keep: { arms: [.85, .6, .85], fores: [.9, .7, .9], hands: 1 } } },
   // spear upright beside him, butt a hand over the ground; level along the forearm when he runs
@@ -21,24 +21,24 @@ export const BEARING = {
   // the club stands beside him like a post; the idol before his breast; on the run the club lies over his shoulder
   totem_master: { stance: Lf([.36, -.88, .30], [-.06, .42, .90]), runPose: { ...R([.42, -.86, .28], [.16, .58, .80], [.16, .46, -.87]), ...Lf([.38, -.88, .26], [-.04, .30, .95]) }, moves: { walk: { f: 'gait/walk-large' } } },
   // vom Tag: both fists before the right breast, the blade slanting up and back over the shoulder; his face is free
-  death_knight: { stance: R([.44, -.80, .40], [-.12, .34, .93], [.16, .80, -.58]), moves: { walk: { f: 'gait/walk' } } },
+  death_knight: { ease: 1, stance: R([.44, -.80, .40], [-.12, .34, .93], [.16, .80, -.58]), moves: { walk: { f: 'gait/walk' } } },
   // rod low and forward, the orb over his other palm at the height of his heart
-  arcane_sorcerer: { ease: .5, stance: { ...UP, chest: [-3, 4, 0], ...R([.32, -.93, .18], [.22, -.26, .94], [.30, .20, .93]), ...Lf([.42, -.84, .34], [.10, .50, .86]) }, runPose: { ...R([.42, -.90, -.10], [.24, -.30, .92], [.30, .02, .95]), ...Lf([.46, -.84, .28], [.10, .34, .93]) }, moves: { walk: { f: 'gait/walk-formal' }, add: { chest: [-1, 0, 0], head: [-2, 0, 0] }, keep: both() } },
+  arcane_sorcerer: { ease: .5, stance: { ...UP, chest: [-3, 4, 0], ...R([.32, -.93, .18], [.22, -.26, .94], [.30, .20, .93]), ...Lf([.42, -.84, .34], [.10, .50, .86]) }, runPose: { ...R([.42, -.90, -.10], [.24, -.30, .92], [.30, .02, .95]), ...Lf([.46, -.84, .28], [.10, .34, .93]) }, moves: { idle: ['gait/spell-simple-idle'], walk: { f: 'gait/walk-formal' }, add: { chest: [-1, 0, 0], head: [-2, 0, 0] }, keep: both() } },
   // she goes on her crook as on a stick and holds the lantern out to see by; old, not folded
-  carrion_witch: { stance: { hips: [2, -8, 0], spine: [4, 0, 0], chest: [6, -2, 2], neck: [4, 0, -2], head: [-8, 4, -4], root: [0, 0, 0], ...R([.44, -.80, .40], [.20, .22, .95], [.02, 1, .06]), ...Lf([.34, -.66, .67], [.10, .02, .99]) }, gait: { crouch: 0, lean: 2, runLean: 8 }, moves: { idle: ['magic/idle4'], walk: { f: 'gait/walk', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'gait/run-female' }, keep: both({ right: 1 }), add: {} } },
+  carrion_witch: { ease: 1, stance: { hips: [2, -8, 0], spine: [4, 0, 0], chest: [6, -2, 2], neck: [4, 0, -2], head: [-8, 4, -4], root: [0, 0, 0], ...R([.44, -.80, .40], [.20, .22, .95], [.02, 1, .06]), ...Lf([.34, -.66, .67], [.10, .02, .99]) }, gait: { crouch: 0, lean: 2, runLean: 8 }, moves: { idle: ['gait/idle-lantern'], walk: { f: 'gait/walk', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'gait/run-female' }, keep: both({ right: 1 }), add: {} } },
   bard: { gait: { runLean: 12 }, moves: { walk: { f: 'gait/walk-happy' } } },
   // a stout man with his jar on the crook of his arm; the mace swings beside his knee
   slime_lord: { stance: { ...R([.32, -.94, .10], [.22, -.62, .75], [.26, -.46, .85]), ...Lf([.44, -.86, .26], [.08, .10, .99]) }, runPose: { ...R([.42, -.88, -.22], [.26, -.40, .88], [.28, .04, .96]), ...Lf([.46, -.84, .28], [.12, .20, .97]) }, gait: { lean: 1, runLean: 9 }, moves: { idle: ['gait/one-hand-weapon-idle'], walk: { f: 'gait/walk-large' }, add: {}, keep: both() } },
   // one boomerang ready beside the hip, the other low before her; elbows at her side
-  boomerang_knight: { stance: { ...UP, kL: [.02, 0, .10], kR: [.03, 0, -.08], ...R([.36, -.92, .06], [.22, .06, .97], [.26, .86, .44]), ...Lf([.34, -.93, .12], [.10, -.20, .97], [.20, .50, .84]) }, runPose: { ...R([.42, -.86, -.28], [.24, .10, .96]), ...Lf([.42, -.88, -.20], [.20, .0, .98]) }, moves: { add: {}, keep: { ...BODY, arms: [.95, .7, .6], fores: [.95, .8, .7], hands: [.95, .9, .9] } } },
+  boomerang_knight: { ease: 1, stance: { ...UP, kL: [.02, 0, .10], kR: [.03, 0, -.08], ...R([.36, -.92, .06], [.22, .06, .97], [.26, .86, .44]), ...Lf([.34, -.93, .12], [.10, -.20, .97], [.20, .50, .84]) }, runPose: { ...R([.42, -.86, -.28], [.24, .10, .96]), ...Lf([.42, -.88, -.20], [.20, .0, .98]) }, moves: { add: {}, keep: { ...BODY, arms: [.95, .7, .6], fores: [.95, .8, .7], hands: [.95, .9, .9] } } },
   // the lance couched under his arm, the door of a shield before him and not beside him, upright on the run as well
   lancer: { stance: { ...UP, ...Lf([.30, -.84, .45], [-.42, .02, .91]), sh: [52, -15, -5] }, runPose: { ...Lf([.30, -.84, .45], [-.42, .04, .91]), sh: [-23, -12, -9] } },
   // staff upright at every step; on the run level along his forearm, the lotus foremost
   monk: { stance: R([.36, -.92, .16], [.20, .02, .98], [.02, 1, .04]), runPose: R([.40, -.90, -.16], [.18, -.20, .96], [.08, .34, .94]) },
   gunner: { moves: { walk: { f: 'gait/walk-large' } } },
-  ranger: { moves: { walk: { f: 'gait/walk-female' } } },
+  ranger: { ease: 1.15, moves: { walk: { f: 'gait/walk-female' } } },
   // the owner: "Why is the dragon knight crouching when she walks?" Tall over the rim of her shield, at every pace
-  dragon_knight: { moves: { walk: { f: 'gait/walk' } } },
+  dragon_knight: { moves: { idle: ['gait/idle-shield'], walk: { f: 'gait/walk' } } },
   ninja: {},
   rogue: { stance: Lf([.36, -.90, .22], [.10, -.10, .99], [.02, .12, .99]), runPose: Lf([.40, -.90, -.10], [.14, -.34, .93], [.06, -.20, .98]), gait: { lean: 3, runLean: 10 }, moves: { keep: { left: [.9, .85, .8] }, walk: { f: 'gait/walk' } } },
   // rapier low and forward, the cup before his breast where he can smell it, and a walk like a count

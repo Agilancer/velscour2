@@ -20,7 +20,7 @@ export const LORDS = {
   margravine: {
     name: 'The Margravine Who Would Have Loved To', short: 'The Margravine', title: 'She would have loved to', model: 'great_margravine', land: 'darkforest', lvl: 12,
     way: ['gallows_oak', 'fairy_ring', 'trial_glades', 'antler_court', 'charcoal_camp', 'black_wood'], lent: ['black_wood', 'moonlit_necropolis', 'forsaken_wilds', 'weeping_orchard'], first: 2,
-    hp: 7000, dmg: 38, tall: 7.0, floor: .46, glow: [.9, .5, .55], blood: 1.2, voice: 'lady',
+    hp: 8400, dmg: 38, tall: 7.0, floor: .46, glow: [.9, .5, .55], blood: 1.2, voice: 'lady',
     idea: 'Her arms close: be elsewhere',
     says: { hold: 'Thank you for your arms.', flowers: 'Thank you for the flowers.', stay: 'Thank you for staying.', kiss: 'Thank you for coming so close.', there: 'There. There. Thank you.', two: 'Do sit with me. Thank you.', three: 'Nothing would have given me more pleasure.', quiet: 'You have gone quiet. Thank you.', fall: 'Thank you for holding me.' },
     hint: 'What she holds, she loves. Let it be something else.', letter: 'Nothing would have given me more pleasure.', from: 'The Margravine Who Would Have Loved To', hand: 'neat',
@@ -38,7 +38,7 @@ export const LORDS = {
   sultan: {
     name: 'The Sultan Who Sent Somebody', short: 'The Sultan', title: 'His man will be with you directly', model: 'great_sultan', land: 'sand', lvl: 27,
     way: ['sunscar_citadel', 'copper_ziggurat', 'salt_flats', 'red_erg', 'golden_expanse', 'caravan_road'], lent: ['moonlit_necropolis', 'forsaken_wilds', 'crowfield', 'gallows_road'], first: 2,
-    hp: 2700, dmg: 36, tall: 7.2, floor: .46, glow: [1, .74, .34], blood: 1.2, voice: 'lord',
+    hp: 3000, dmg: 35, tall: 7.2, floor: .46, glow: [1, .74, .34], blood: 1.2, voice: 'lord',
     idea: 'One never fights him',
     says: { send: 'Thank you. Somebody is coming.', pay: 'Thank you for receiving my man.', coins: 'Thank you for your trouble.', seat: 'Thank you for finding him a seat.', all: 'Thank you. That will be all.', two: 'Thank you. I am sending two.', three: 'Thank you. I have nobody left.', self: 'Thank you for having me.', fall: 'Thank you. I came myself.' },
     hint: 'Get through whoever he sends. Then he has to pay you.', letter: 'My man will be with you directly.', from: 'The Sultan Who Sent Somebody', hand: 'neat',
@@ -47,7 +47,7 @@ export const LORDS = {
   twins: {
     name: 'The Twin Margraves, Each of Whom Thought the Other Had', short: 'The Twin Margraves', title: 'Each thought the other had', model: 'great_twin', land: 'marches', lvl: 57,
     way: ['phobos_road', 'field_of_standards', 'ashen_wastes', 'red_badlands', 'no_kings_land'], lent: ['forsaken_wilds', 'black_wood', 'moonlit_necropolis', 'gallows_road'], first: 2,
-    hp: 3700, dmg: 37, tall: 6.6, floor: .46, glow: [.62, .72, 1], blood: 1.2, voice: 'lord', pair: true,
+    hp: 3800, dmg: 43, tall: 6.6, floor: .46, glow: [.62, .72, 1], blood: 1.2, voice: 'lord', pair: true,
     idea: 'Whoever is pointed at is safe',
     says: { point: 'Thank you, but my brother has it.', line: 'Thank you for settling it.', both: 'Thank you. No, thank you.', after: 'After you. Thank you.', two: 'Thank you. We shall both see to it.', three: 'Thank you. Then neither.', down: 'Then he will do it. Thank you.', up: 'I thought you had. Thank you.', fall: 'I thought that you had.' },
     hint: 'Whoever is pointed at cannot be hurt. Strike the one who points.', letter: 'My brother will be there for the two of us.', second: 'My brother will be there for the two of us.', from: 'The Twin Margraves, two letters, the same day', hand: 'neat',
@@ -56,7 +56,7 @@ export const LORDS = {
   countess: {
     name: 'The Countess Who Has Such a Lot On', short: 'The Countess', title: 'She has such a lot on', model: 'great_countess', land: 'phobos', lvl: 65,
     way: ['phobos_marches', 'kings_mile', 'bone_yards', 'cinder_quarter', 'marches_gate'], lent: ['forsaken_wilds', 'moonlit_necropolis', 'weeping_orchard', 'crowfield'], first: 2,
-    hp: 7600, dmg: 38, tall: 7.0, floor: .46, glow: [1, .66, .78], blood: 1.2, voice: 'lady', arms: 4,
+    hp: 8800, dmg: 43, tall: 7.0, floor: .46, glow: [1, .66, .78], blood: 1.2, voice: 'lady', arms: 4,
     idea: 'Four things, and none finished',
     says: { fan: 'Thank you for the air.', letter: 'Thank you for your letter.', tea: 'Thank you for the tea.', bell: 'Thank you for ringing.', where: 'Where was I. Thank you.', done: 'Thank you. That is one done.', two: 'Thank you. I can manage five.', three: 'Thank you. All of it, then.', fall: 'Thank you. I have a moment now.' },
     hint: 'She finishes nothing. Strike one hand until it does.', letter: 'You cannot imagine what my week is.', from: 'The Countess Who Has Such a Lot On', hand: 'neat',

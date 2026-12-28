@@ -49,12 +49,16 @@ export class Grateful {
   async begin() {
     if (!this.on) return this; const { G, D, F } = this, S = this.S = FIGHTS[this.id], got = await Promise.all([Puppet.fetch(D.model, undefined, G.stage.Q?.name === 'low' ? 512 : 1024), ...(S.needs || []).map((n) => G.wardrobe.fetch([n]).catch(() => {}))]).catch((e) => { console.warn('the lord', e.message); return null; }); if (!got || this.gone) return this; const [model] = got;
     for (let i = 0; i < (D.pair ? 2 : 1); i++) { const P = new Puppet(model, { scale: D.tall, floor: D.floor, hands: D.hands ?? 1.3, tint: i ? D.tint2 : D.tint, rest: S.rest }); this.bodies.push(P); G.stage.S.add(P.root); P.on.knee = (s, x, z) => this.kneel(P, x, z); }
-    this.P = this.bodies[0]; this.lamp = G.stage.lights.add({ x: F.x, y: 9, z: F.z, c: D.glow, p: 170, r: 26, soft: .8, halo: 0, flick: .06 }); this.glow = G.stage.lights.add({ x: F.x, y: 11, z: F.z, c: [.62, .72, .95], p: 620, r: 42, soft: 1, halo: 0 }); this.low = G.stage.lights.add({ x: F.x, y: 5, z: F.z, c: [.9, .74, .56], p: 0, r: 20, soft: 1, halo: 0 }); S.stand(this); for (const P of this.bodies) P.to({ ...REST, ...S.rest }, .01); this.mode = 'walk'; this.watchers(); this.update(0); return this;
+    this.P = this.bodies[0]; this.lamp = G.stage.lights.add({ x: F.x, y: 9, z: F.z, c: D.glow, p: 45, r: 26, soft: .8, halo: 0, flick: .06 }); this.glow = G.stage.lights.add({ x: F.x, y: 11, z: F.z, c: [.95, .84, .74], p: G.place.id === 'moonlit_necropolis' ? 330 : 170, r: 42, soft: 1, halo: 0 }); this.low = G.stage.lights.add({ x: F.x, y: 5, z: F.z, c: [.9, .74, .56], p: 0, r: 20, soft: 1, halo: 0 }); S.stand(this); for (const P of this.bodies) P.to({ ...REST, ...S.rest }, .01); this.mode = 'walk'; this.watchers(); this.update(0); return this;
   }
   get lvl() { return Math.max(this.D.lvl, this.G.lvl + 1); }
   /** Whether a hero left to himself dares it. */
   get brave() { const h = this.G.hero; if (this.brave9) return this.tries < 2; return h.save.lvl >= this.lvl - 2 && this.tries < 2; }
-  clear() { this.gone = true; if (this.L) { if (this.G.boss === this.L) this.G.boss = null; this.keep(); this.L.clear(); this.L = null; } for (const P of this.bodies) P.dispose(); this.bodies = []; for (const l of [this.lamp, this.glow, this.low]) l && this.G.stage.lights.remove(l); for (const [n, m] of this.stuff) this.G.unprop(n, m); this.stuff = []; for (const p of this.crowd || []) p.clear(); this.crowd = []; this.mode = 'off'; }
+  clear() { this.gone = true; if (this.air9) this.air(0); this.hush(false); if (this.L) { if (this.G.boss === this.L) this.G.boss = null; this.keep(); this.L.clear(); this.L = null; } for (const P of this.bodies) P.dispose(); this.bodies = []; for (const l of [this.lamp, this.glow, this.low]) l && this.G.stage.lights.remove(l); for (const [n, m] of this.stuff) this.G.unprop(n, m); this.stuff = []; for (const p of this.crowd || []) p.clear(); this.crowd = []; this.mode = 'off'; }
+  /** What the land itself does besides (lands/<id>/only.js) holds its breath while a lord is fought: it would take him for its own guardian, and there are never two deadly things at once. */
+  hush(on) { const w = this.wild9 || this.G.wild; if (on && w && !this.wild9) { this.wild9 = w; for (const p of w.list || []) if (p.state === 1 || p.state === 2) { p.stop?.(); p.clear?.(); } w.update = () => {}; w.fetch = () => null; } else if (!on && this.wild9) { delete w.update; delete w.fetch; this.wild9 = null; } }
+  /** The eye is half as far off again as anywhere else: the haze begins that much later, and the mist on the floor lies thin, or he would be a grey shape behind milk. */
+  air(k) { const F = this.G.stage.post?.mFog?.uniforms.uF?.value; if (!F) return; const a = this.air9 ||= { y: F.y, w: F.w, k: 0 }; if (k === a.k) return; a.k = k; F.y = a.y * (1 - .7 * k); F.w = a.w * (1 + .85 * k); if (!k) this.air9 = null; }
   /** What is left of him goes into the book. */
   keep() { if (!this.L || this.mode === 'fallen') return; this.note.hp = clamp(this.L.hp / this.L.hpMax, .05, 1); this.G.hud?.app?.keep?.(); }
   /** A thing of this fight: a real model, standing there until the area is left. */
@@ -77,20 +81,20 @@ export class Grateful {
   // ------------------------------------------------------------------------------------------- every frame
   within(h, m = 0) { const F = this.F; return Math.abs(h.x - F.x) < F.half - m && Math.abs(h.z - F.z) < F.half - m; }
   update(dt) {
-    if (this.mode === 'off' || !this.bodies.length) return; const G = this.G, h = G.hero, F = this.F; this.t += dt; const P = this.P, d = hyp(P.x - h.x, P.z - h.z); for (const p of this.crowd || []) p.update(dt);
+    if (this.mode === 'off' || !this.bodies.length) return; const G = this.G, h = G.hero, F = this.F; this.t += dt; { const a = this.air9?.k || 0, to = this.L || (this.mode === 'dead' && this.within(h, -4)) ? 1 : 0; if (a !== to) this.air(Math.min(1, Math.max(0, a + Math.sign(to - a) * dt / 1.5))); } const P = this.P, d = hyp(P.x - h.x, P.z - h.z); for (const p of this.crowd || []) p.update(dt);
     if (this.mode === 'walk') {
       if (d < 75 && (this.pace -= dt) <= 0 && !P.going) { const gone = hyp(P.x - F.from.x, P.z - F.from.z) / F.len, i = G.route.indexOf(F.by), past = i >= 0 && G.leg > i + 2 && !this.within(h, -4); if (gone < .16 || past || gone > 1) { this.stride(rnd(2.8, 3.2)); this.pace = 7.5; } else { this.pace = 3.5; FIGHTS[this.id].idle?.(this); } if (gone > 1.42) { this.passed(); return; } }
       if (!h.dead && this.within(h, 6) && G.live && !G.boss && !(h.save.auto && !this.brave && !(h.manual > 0))) this.meet();
     } else if (this.mode === 'fight') { const L = this.L; L.tick(dt); if (this.mode === 'fight' && !this.within(h, -9) && !h.dead) { if ((this.out = (this.out || 0) + dt) > 3) this.part(); } else this.out = 0; }
     else if (this.L) this.L.tick(dt);
-    for (const B of this.bodies) if (!B.gone) B.update(dt); const p = P.at('head', G.va), l = this.lamp; if (l) { const f = Math.sin(P.yaw), c = Math.cos(P.yaw), k = P.scale; l.x = P.x + f * k * .8 + 2; l.z = P.z + c * k * .8 + 2; l.y = Math.max(3.5, p.y * .6); this.glow.x = P.x + 7; this.glow.z = P.z + 9; this.glow.y = 13; this.low.p += ((this.L ? 110 : 0) - this.low.p) * Math.min(1, dt * 2); this.low.x = (h.x + P.x) / 2 + 5; this.low.z = (h.z + P.z) / 2 + 5; }
+    for (const B of this.bodies) if (!B.gone) B.update(dt); const p = P.at('head', G.va), l = this.lamp; if (l) { const f = Math.sin(P.yaw), c = Math.cos(P.yaw), k = P.scale; l.x = P.x + f * k * .8 + 2; l.z = P.z + c * k * .8 + 2; l.y = Math.max(3.5, p.y * .6); this.glow.x = P.x + 7; this.glow.z = P.z + 9; this.glow.y = 13; this.low.p += ((this.L ? 55 : 0) - this.low.p) * Math.min(1, dt * 2); this.low.x = (h.x + P.x) / 2 + 5; this.low.z = (h.z + P.z) / 2 + 5; }
   }
   stride(len) { for (const P of this.bodies) if (!P.gone && !P.sits) P.step(len, 2.6, (P.side = P.side === 'L' ? 'R' : 'L')); }
   /** He is through, and nobody has stopped him. */
   passed() { this.mode = 'off'; for (const P of this.bodies) { P.gone = true; P.root.visible = false; } for (const l of [this.lamp, this.glow]) this.G.stage.lights.remove(l); this.lamp = null; }
   // ------------------------------------------------------------------------------------------- the meeting
   meet() {
-    const G = this.G, L = this.L = new Lord(this, this.D, this.bodies, this.lvl); L.hp = L.hpMax * clamp(this.note.hp, .05, 1); L.phase = this.note.hp < .36 ? 2 : this.note.hp < .71 ? 1 : 0; this.mode = 'fight'; this.t0 = this.t; G.boss = L; G.bossAt = G.t; L.closed = true; this.S = FIGHTS[this.id]; this.S.parts(L, this); G.hud?.boss?.(L); G.audio?.music?.('boss'); G.vigil.hushed?.();
+    const G = this.G, L = this.L = new Lord(this, this.D, this.bodies, this.lvl); L.hp = L.hpMax * clamp(this.note.hp, .05, 1); L.phase = this.note.hp < .36 ? 2 : this.note.hp < .71 ? 1 : 0; this.mode = 'fight'; this.hush(true); this.t0 = this.t; G.boss = L; G.bossAt = G.t; L.closed = true; this.S = FIGHTS[this.id]; this.S.parts(L, this); G.hud?.boss?.(L); G.audio?.music?.('boss'); G.vigil.hushed?.();
     L.run(this.opening(L));
   }
   /** He looks down at whoever has come, and says what all of them say. Three seconds; nobody can be hurt in them. */
@@ -99,12 +103,12 @@ export class Grateful {
   /** At seven tenths, and at a third: a breath of quiet, and then the place is another one. */
   *turned(L) { const G = this.G; L.wants = false; L.phase++; L.closed = true; for (const k in L.parts) L.parts[k].got = 0; L.P.to({ ...REST, ...this.S.rest }, .9); yield 1.1; L.say(L.phase === 1 ? 'two' : 'three'); G.voice({ F: L.F, x: G.hero.x, z: G.hero.z, scale: 2.8 }, 'roar'); G.stage.quake(1, G.hero.x, G.hero.z); yield* this.S.change(L, L.phase, this); L.closed = false; }
   /** The hero has gone away: the lord goes on, with what he has had. */
-  part() { const G = this.G, L = this.L; this.keep(); this.mode = 'walk'; this.tries++; this.pace = 4; G.boss = null; G.hud?.boss?.(null); G.audio?.music?.('land'); L.clear(); this.L = null; for (const P of this.bodies) P.to({ ...REST, ...this.S.rest }, 1.5); }
+  part() { const G = this.G, L = this.L; this.hush(false); this.keep(); this.mode = 'walk'; this.tries++; this.pace = 4; G.boss = null; G.hud?.boss?.(null); G.audio?.music?.('land'); L.clear(); this.L = null; for (const P of this.bodies) P.to({ ...REST, ...this.S.rest }, 1.5); }
   /** He has done what he came for, and is gone. */
-  *leaves(L) { const G = this.G; this.keep(); this.note.hp = Math.min(1, this.note.hp + .1); L.over = 1; L.drop(); yield 1.2; G.boss = null; G.hud?.boss?.(null); G.audio?.music?.('land'); this.tries = 9; this.mode = 'left'; for (const w of L.press.slice()) L.retract(w); }
+  *leaves(L) { const G = this.G; this.hush(false); this.keep(); this.note.hp = Math.min(1, this.note.hp + .1); L.over = 1; L.drop(); yield 1.2; G.boss = null; G.hud?.boss?.(null); G.audio?.music?.('land'); this.tries = 9; this.mode = 'left'; for (const w of L.press.slice()) L.retract(w); }
   // ------------------------------------------------------------------------------------------- the end
   *falling(L) {
-    const G = this.G, D = this.D; G.slowmo(.35, .9); G.hud?.boss?.(null); G.stage.quake(1.2, L.P.x, L.P.z); G.voice({ F: L.F, x: G.hero.x, z: G.hero.z, scale: 3 }, 'die'); this.mode = 'fallen'; for (const P of this.bodies) { P.tw = {}; P.going = null; P.fix = {}; P.alive = .2; } yield .3; yield* this.S.fall(L, this); this.G.boss = null; G.audio?.music?.('land'); this.pay(L); yield 6; L.clear(); this.L = null; this.mode = 'dead'; void D;
+    const G = this.G, D = this.D; G.slowmo(.35, .9); G.hud?.boss?.(null); G.stage.quake(1.2, L.P.x, L.P.z); G.voice({ F: L.F, x: G.hero.x, z: G.hero.z, scale: 3 }, 'die'); this.mode = 'fallen'; for (const P of this.bodies) { P.tw = {}; P.going = null; P.fix = {}; P.alive = .2; } yield .3; yield* this.S.fall(L, this); this.G.boss = null; this.hush(false); G.audio?.music?.('land'); this.pay(L); yield 6; L.clear(); this.L = null; this.mode = 'dead'; void D;
   }
   /** The first time: a thing with a name, and the envelope. After that a good chest, and no more. */
   pay(L) {

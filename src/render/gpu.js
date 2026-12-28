@@ -1,22 +1,34 @@
-// Which renderer draws the game. WebGPU where it was asked for (`?gpu=webgpu`) and the machine has it; today's WebGL2 renderer everywhere else, and whenever
+// Which renderer draws the game. WebGPU where the machine has it; the WebGL2 renderer everywhere else, where it was asked for (`?gpu=webgl2`), and whenever
 // anything about WebGPU fails: no adapter, no device, a module that does not load. Nothing of three's WebGPU build is fetched unless it is going to be used.
 // The WebGL2 path is the game as it always was. The WebGPU path has every shader a second time, in WGSL (src/render/gpu/): each place that makes a
 // material asks `GPU.on` and takes its twin from `GPU`. Both read the same `{ value }` holders, so whoever sets a uniform never needs to know who draws.
 const RESTS = new Set(['mirror']);      // built, but not good enough: only with `?on=mirror`
-export const GPU = { on: false, why: 'not asked for', off: new Set(), rush: false,      // rush: the clock is stepped without a picture (stage.age), and what only the card does waits for the next one
+export const GPU = { on: false, why: 'not wanted', off: new Set(), rush: false,      // rush: the clock is stepped without a picture (stage.age), and what only the card does waits for the next one
   /** What only WebGPU can do, by name: flow (blood runs), swarm (sparks by the ten thousand), cluster (lamps without a limit), cast (lamps throw shadows), shafts (light in the mist), taa (a small picture made large), cull (the card chooses what it draws), bleed (wounds open, run and drip), ao (darker where things meet), mirror (pools of blood mirror what stands behind them; rests), haze (hot air over flames), squeeze (pictures of models lie packed on the card).
       `?off=flow,taa` leaves some of it out: for pictures of before and after, and to find what a fault comes from. WebGL2 has none of it. */
   has(name) { return this.on && (!RESTS.has(name) || new URLSearchParams(location.search).get('on')?.split(',').includes(name)) && !this.off.has(name) && !this.off.has('all'); } };
 
-/** Decide once, before the stage is built. Resolves to GPU; `GPU.on` says who draws, `GPU.why` why not. */
+// WebGPU is what everybody gets who has it. Where it does not do, WebGL2 draws, and this remembers it for a week: it would not start; the page died twice running while it drew (a page that is left says so, one that dies cannot);
+// a lost card did not come back; or the card refused what it was given. `?gpu=webgl2` and `?gpu=webgpu` decide it by hand, and then nothing is remembered.
+const KEY = 'velscour.gpu', WEEK = 7 * 864e5, read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, write = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { /* a private window: then every visit tries anew */ } };
+let auto = false, bad = 0;
+/** WebGPU does not do here: WebGL2 from the next page on. True if that will change anything. */
+export function giveUp(why) { if (!auto || !GPU.on) return false; console.warn('WebGPU is given up here: ' + why); auto = false; write({ until: Date.now() + WEEK, why: String(why).slice(0, 200) }); return !!read().until; }
+
+/** Decide once, before the stage is built. want: 'webgpu', 'webgl2', or nothing: WebGPU if it does. Resolves to GPU; `GPU.on` says who draws, `GPU.why` why not. */
 export async function pick(canvas, want, off = '') {
-  GPU.off = new Set(String(off || '').split(',').filter(Boolean));
-  if (want !== 'webgpu') return GPU;
+  GPU.off = new Set(String(off || '').split(',').filter(Boolean)); auto = !want;
+  if (/^webgl/.test(want || '')) return GPU;
   try {
+    const was = auto ? read() : {}; if (was.until > Date.now()) throw new Error('it did not do here before: ' + was.why); if (was.died >= 2) { write({ until: Date.now() + WEEK, why: 'the page died twice' }); throw new Error('the page died twice'); }
     if (!navigator.gpu) throw new Error('this browser has no WebGPU');
-    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!adapter) throw new Error('no adapter');
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!adapter) throw new Error('no adapter'); if (auto && (adapter.info?.isFallbackAdapter || adapter.isFallbackAdapter)) throw new Error('only the processor would draw');
+    if (auto) { const n = (was.died || 0) + 1, here = () => { if (auto) write(document.hidden ? {} : { died: n }); }; here(); addEventListener('pagehide', () => { if (auto) write({}); }); addEventListener('pageshow', here); document.addEventListener('visibilitychange', here); }      // a phone may throw a hidden page away: that is no fault
     const kit = await import('./gpu/index.js'); Object.assign(GPU, kit.KIT); GPU.R = await kit.renderer(canvas);          // only now is the canvas touched: a canvas that has given a webgpu context never gives a webgl2 one
-    GPU.on = true; GPU.why = '';
-  } catch (e) { GPU.on = false; GPU.R = null; GPU.why = String(e.message || e); console.warn('WebGPU is not used: ' + GPU.why); }
+    GPU.on = true; GPU.why = ''; GPU.R.backend.device.addEventListener('uncapturederror', (e) => { if (++bad === 3 && giveUp('the card refuses: ' + e.error.message) && !window.READY) location.reload(); });
+  } catch (e) {
+    GPU.on = false; GPU.R = null; GPU.why = String(e.message || e); (navigator.gpu ? console.warn : console.info)('WebGPU is not used: ' + GPU.why);
+    if (auto && e.taken) { auto = false; /* or leaving would wipe it out again, for ever */ write({ until: Date.now() + WEEK, why: GPU.why }); if (read().until) { location.reload(); await new Promise(() => {}); } } else if (auto && !(read().until > Date.now())) write({});
+  }
   return GPU;
 }

@@ -30,3 +30,28 @@ By the final text of `round1_canon.md`. Nothing was played.
 | the book | story: six endings on somebody contentedly wrong | Done in part: `e_china` no longer, `e_minute` if one wishes. Quire, Bibb, Strop and Ambrose stay; those scored eight and nine. |
 | the book | designer: too much listening; one named enemy | Done in part: one more named foe, two more holds, two more walks. Four still overhear. |
 | the book | "nobody grows by more than two lines" | Broken in `e_soap` and `e_licence` (four each), and in the Sky in `y_forty` (six), `y_fluke` and `y_tea` (three each): counted with every answer and condition. |
+
+## After round two
+
+Still nobody has played these: the examiner has lived through every quest on paper.
+
+| id | who asked | what was done |
+|---|---|---|
+| `e_minute` | design REJECT: his waistcoat, arm and face lie streets apart | Done: `where: 'here'`, one heap by the boot. The two candlesticks stand together as well |
+| `e_slips` | story: a side door out of a dilemma | Done otherwise. It costs no gold. One pays in his coin: "Paid with: a Tuesday. You do not know which", and almost no experience is paid (`xp: .1`). And it is no way out: it buys her name until supper, then they are back with the pen |
+| `e_slips` | design: nobody ever comes for the day | Done: Crispin Vole at the Blood Tide has bought it, and used it. New in `PEOPLE` and `HALTS`, only with `hero_sold_a_day` |
+| `e_table` | comedy: one boast twice in one chain | Done: two cathedrals. Seven steps |
+| `e_comma` | bus: four riddles; comedy: Vane's line; story: a breath before the end | Done, all three |
+| `e_comma`, `e_cat` | design: the same palace twice | Not done: the duke's chair and the great stair are both in Pandemonium, and four other quests lean on them |
+| `e_cat` | bus: whose chair, and what knocks | Done: "Whole rows of demons fear that." What it is stays unsaid |
+| `e_licence` | story: one line says it twice | Done: "Even we have nothing as bad as this" is cut, though the bus liked it. Seven thousand nails |
+| `e_receipt` | nines | Four hundred borrowed |
+| `e_visit`, `e_seven` | comedy: the best jokes are where nobody hears them | Done: the tax man who bloomed, and the three valets, are in the scenes; both people have a new idle line. The bell and the last chair stand together (`here`) |
+| `e_sheet` | comedy | Done: "There is a duke in the water again" |
+| `e_china` | comedy: only liars hear about the duke | Done: he is told at the tea that everybody gets |
+| `e_count` | comedy; story: nobody down here is in pain | Done: "Not me, sir." And Fitch screams until the throat goes |
+| `e_scarf` | design: two sleepers by the way as she comes | Not done: `lead` wakes nobody, and the end is hands off |
+| `e_hand` | bus: "has not his letters", "Lady Day" | Not done: comedy says hands off, and the k hangs on that voice |
+| `e_dark`, `e_tap`, `e_night`, `e_soap` | nobody, or hands off | Not touched |
+| the book | nines | Nine hundred years of the Tallis brothers stay: three quests and the card of the place count them. The Ninth Company is a name |
+| the book | bus: one place where the light is really out; comedy: the Duke of Spite on his own feet; story: a quest of one who screams | Not done: new quests, not cures |

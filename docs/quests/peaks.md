@@ -42,32 +42,39 @@ In the book: *Matthis Kolb finished his week and went home. Number Seven is Bert
 
 `p_change` · Jorun Aske (Leads the day shift) · Bellmourn · needs lvl 47
 
-<sub>Two people who lead the two shifts have been married for twenty-nine years, one breath at a time, and want an hour in one piece.  Leaves: one looks up from the table at whoever is there.  A love story by the clock, and a run round six bells. True: they have learnt to need no more than a breath; their hands go on pulling when there is no rope, and what matters is said when he goes.  Believed: what they lacked was time.</sub>
+<sub>Two people who lead the two shifts have been married for twenty-three years, one breath at a time, and want an hour in one piece.  Leaves: one looks up from the table at whoever is there.  A love story by the clock, and a hole in the ringing where she ought to stand. True: they have learnt to need no more than a breath; their hands go on pulling when there is no rope, and what matters is said when he goes.  Believed: what they lacked was time.</sub>
 
 **Jorun Aske:** I have days and he has nights. I hand him the rope.  
 **Jorun Aske:** That is the marriage. One breath, morning and evening.  
-**Jorun Aske:** In twenty-nine years it comes to nine hours. I have worked it out.  
-**Jorun Aske:** I want one hour, in one piece. Would you keep our bells going?
+**Jorun Aske:** In twenty-three years it comes to seven hours. I have worked it out.  
+**Jorun Aske:** I want one hour, in one piece. Would you stand at my rope?
 
 **[ Sit down, both of you ]** or [ I would lose count ]
 
-1. **Twelve lamps**: Keep their bells ringing: {lit} of 6 (40 seconds)
-   *(setting out)* *Six bells. Each one hums for a breath, and then it wants you again.*
-   *(arrived)* *You have kept {best} going at once. The sixth is late. People look up.*
-2. **Overhear**: See how they are getting on
-   *They have a table, a candle and two bowls. Nobody is holding anything.*  
-   **Piet Aske:** You have gone grey.  
-   **Jorun Aske:** You only ever see me from the left.  
-   *Both of them have begun to pull. There is no rope.*  
-   **Piet Aske:** Somebody is late on the sixth.  
-   **Jorun Aske:** Do not get up.
+1. **Hold the place**: Stand at Jorun's rope while they try it (26 seconds)
+   *It is her rope. It is worn in two places, for small hands.*  
+   *Five of them pull. There is a hole where the sixth should be.*  
+   *Something at the gate leans into the hole.*
+2. **A choice**
+   - **[ Pull it yourself ]** You will be late every time, and they will both hear it. *(what the hero does alone)*
+      1. **Overhear**: See how they are getting on
+         *They have a table, a candle and two bowls. Nobody is holding anything.*  
+         **Piet Aske:** You have gone grey.  
+         **Jorun Aske:** You only ever see me from the left.  
+         *Both of them have begun to pull. There is no rope.*  
+         **Piet Aske:** Somebody is late on the sixth.  
+         **Jorun Aske:** Do not get up.
+   - **[ Shout for Jorun ]** The gate will stay shut. They have only just sat down.
+     *She is there before the shout is. She has her spoon in her hand.*
+     at the end: **Jorun Aske:** He had breathed in. He was going to say something.  
+     at the end: **Jorun Aske:** You did right. Now get out of my sight.
+     afterwards: Jorun Aske is back at her rope. Piet has not said what it was that he had breathed in for.
 
 **The end** (back with Jorun Aske)  
-**Jorun Aske:** He got up. He had wanted to say it sitting down, and he could not.  
-**Jorun Aske:** At the rope it took one breath. Eat something, he said.  
-**Jorun Aske:** Twenty-nine years, and that is how he says it.
+**Jorun Aske:** He got up. He had wanted to say it sitting down.  
+**Jorun Aske:** At the rope it took one breath. Eat something, he said.
 
-Given: **The Tenth Hour** (gloves). *Rope gloves, one of his and one of hers. They fit best when somebody is letting go.*  
+Given: **The Eighth Hour** (gloves). *Rope gloves, one of his and one of hers. They fit best when somebody is letting go.*  
 On the tablecloth: "At the change. Put us in one square, and do not knock."  
 From now on: He has asked for an hour next winter. I said we would see.  
 In the book: *Jorun and Piet Aske have used half an hour. They are saving the rest.*
@@ -205,7 +212,7 @@ In the book: *The breath between two shifts belongs to a man nobody can name. In
    *Ash. Somebody is still sitting on it.*  
    *A coffin lid. The owner would like it back.*
 2. **Go and see**: Ask her to supper for him (at Bellmourn)
-   **Lisandra:** There is a hand in this. He will say that it is pine.  
+   **Lisandra:** There are coffin nails in this. He will say that it is pine.  
    **Lisandra:** After dark, then. He is to bring a chair, and not to expect much.  
    **YOU:** He thinks you are twenty.  
    **Lisandra:** By day they all see a girl. You see me. I find that restful.
@@ -261,7 +268,7 @@ In the book: *Three ringers have coats. The fourth, on the seamstress's door, is
 
 `p_cousin` · Lisandra (Mends coats) · Bellmourn · needs done p_hook; after l_coat
 
-<sub>She writes to a cousin every week, always ends the same way, and asks what other people put.  Leaves: one would like to have such a cousin, and then is not sure.  A tale of three last lines, one of them fought for. True: everybody puts the same thing, in other words.  Believed: she is short of a phrase. (Of the cousin no more is said than this. It waits for l_coat: whoever has heard of the long engagement may think what they like about the size of the room, and nobody helps them.)</sub>
+<sub>She writes to a cousin every week, always ends the same way, and asks what other people put.  Leaves: one would like to have such a cousin, and then is not sure.  A tale of three last lines, one of them fought for. True: everybody puts the same thing, in other words.  Believed: she is short of a phrase. (Of the cousin no more is said than this. It waits for l_coat: whoever has heard of the long engagement may think what they like about the size of the room, and nobody helps them. He does not ask for it, and he does not say that he knows her: he only mentions the cold.)</sub>
 
 **Lisandra:** I write to a cousin, once a week. He answers at length.  
 **Lisandra:** I always end the same way. This week I could not think how.  
@@ -272,7 +279,7 @@ In the book: *Three ringers have coats. The fourth, on the seamstress's door, is
 
 1. **Find**: How others end a letter: {n} of {of} (at The Frozen Ossuary; 2 of them; something wakes)
    *"More tomorrow." It is dated the last day.*  
-   *"Do not wait up. I mean that." One finger comes with it.*
+   *"Do not wait up." He was licking the envelope. He still is.*
 2. **A named foe**: Read how the third one ends (at The Frozen Ossuary; He Answers by Return, "Has not finished writing": a Frost Lich, who keeps accounts)
    *(rises)* Wait! I have not put how it ends!
    *(falls)* The key is under the stone. There. Send that.
@@ -281,7 +288,7 @@ In the book: *Three ringers have coats. The fourth, on the seamstress's door, is
 **The end** (back with Lisandra)  
 **Lisandra:** I put what I always put. Keep warm.  
 **Lisandra:** Here he is. Fourteen pages. He does go on.  
-**Lisandra:** And under his name, quite small: the room is large, and nobody comes.  
+**Lisandra:** And under his name, quite small: it is cold. I came without a coat.  
 **Lisandra:** Hand me the thread.
 
 Given: **All Darning** (gloves). *Grey wool, darned so often that there is hardly any glove left. She says that it holds better than the wool did.*  
@@ -489,9 +496,9 @@ In the book: *The hangman of the King's Mile has a name and no line. People ask 
 **Benedikt Greel:** Sixty bells for Phobos. When one of us dies, a sledge and a blanket.  
 **Benedikt Greel:** I have cast a small one for ours. For my wife Else first.  
 **Benedikt Greel:** It wants a tongue. There is a yard in the Vale where they collect them.  
-**Benedikt Greel:** Bring me a small one. And not a word to Ketil!
+**Benedikt Greel:** Bring me a small one. And Ketil can kiss my clapper!
 
-**[ I will get you a tongue ]** or [ I would tell Ketil ]
+**[ I will get you a tongue ]** or [ I would ask Ketil ]
 
 1. **Take from the fallen**: Small tongues: {n} of {of} (at The Bellfounder's Yard; 3 of them; a small tongue)
    *None is small enough. One is a real one. It says: put me back.*
@@ -507,7 +514,7 @@ In the book: *The hangman of the King's Mile has a name and no line. People ask 
 
 **The end** (back with Benedikt Greel)  
 **Benedikt Greel:** It fits. She had measured mine with her apron string.  
-**Benedikt Greel:** Four years she has waited for me to ask. He says it is the tongue.
+**Benedikt Greel:** Four years she waited for me to open my mouth.
 
 Given: **A Yoke for Two** (shoulders). *Bell founders carry on the left, tongue wrights on the right. Until last week it had been two yokes.*  
 On the tablecloth: "When one of ours goes. I let the big ones wait for that."  
@@ -523,7 +530,7 @@ In the book: *Bellmourn has a sixty-first bell, for its own. Nobody has asked wh
 **Hedda Rye:** Heroes pay double. My sister fed them for nothing. She died poor.  
 **Hedda Rye:** Every month there is a silver coin in my flour. It is the miller.  
 **Hedda Rye:** Twenty years, and never a word. I put on a clean collar for him.  
-**Hedda Rye:** Since winter there is none. Ask him what I have done!
+**Hedda Rye:** Since winter there is none. Ask that tight arse what I have done!
 
 **[ I will ask at the mill ]** or [ At double? No ]
 
@@ -567,14 +574,23 @@ In the book: *Once a month Bess the baker in the Hollow finds a silver coin in h
    **Emil Sauer:** whether that is your husband on my roof.
 2. **Go and see**: Tell her the rest of it
    **YOU:** Your husband is on his roof.  
-   **Gudrun Tamm:** So that is where he got to.  
+   **Gudrun Tamm:** So that is where the drunken sod got to.  
    **Gudrun Tamm:** It is a nice hat, though.
 3. **Find**: Get him down off the roof
    *Frozen to the chimney, one fist round a hind leg. The goat is well.*
-   *The other goats have had his hat, and one ear.*
+   *The other goats have had his hat, and the seat of his trousers.*
+4. **A choice**
+   *He has one end of the goat. The goat wants to go home.*
+   - **[ Break the fingers ]** The goat goes free. He goes into the ground in one piece, nearly. *(what the hero does alone)*
+     *They snap one at a time. The goat does not look round.*
+   - **[ Take it off at the wrist ]** It is quicker. The goat will have to live with it.
+     **Gudrun Tamm:** He never held on to me like that.
+     at the end: **Gudrun Tamm:** I wore the hat to bury the rest of him.  
+     at the end: **Gudrun Tamm:** Emil says that he had been meaning to ask me something else.
+     afterwards: Emil Sauer and Gudrun Tamm are married. One of the goats goes about with a hand on its leg, and will not have it touched.
 
 **The end**  
-**Gudrun Tamm:** It took three men and a kettle. He let go of the goat last.  
+**Gudrun Tamm:** It took three men and a kettle to get him flat.  
 **Gudrun Tamm:** I wore the hat to bury him. Emil says there was something else.
 
 Given: **A Hat Bought Too Early** (helm). *Blue, with a feather. A goat has had the feather. It has been to one funeral, and is hoping for better.*  
@@ -622,24 +638,24 @@ In the book: *Arne Lank no longer asks for his rope back. In Bellmourn they stil
 
 <sub>An innkeeper lets a cellar without bells by the hour, and for a week now it has been taken and nobody comes out.  Leaves: ringing ears.  A horror story about good intentions. True: people went down there to say something, and did not; what they left unsaid has filled the room. The guest had come to practise a confession.  Believed: he is ill, or dead. (Waits for the lair: see the top.)</sub>
 
-**Rosamund Orpen:** I let a cellar, nine doors down. No bells. A silver an hour.  
+**Rosamund Orpen:** I let a cellar, seven doors down. No bells. A silver an hour.  
 **Rosamund Orpen:** People go there to say things. They come up and have not said them.  
 **Rosamund Orpen:** It has been taken for a week. The silver lies there. Nobody comes out.  
 **Rosamund Orpen:** I knocked. It did not make a sound. Would you go down?
 
 **[ I will see who is in there ]** or [ Nobody, paying? Keep him ]
 
-1. **Follow the trail**: Go down behind the nine doors
+1. **Follow the trail**: Go down behind the seven doors
    *The first door. You can still hear the bells, and a cart.*  
-   *The fifth door. You can hear your own boots, and your collar.*  
-   *The ninth door. You say something. It does not arrive.*
+   *The fourth door. You can hear your own boots, and your collar.*  
+   *The seventh door. You say something. It does not arrive.*
 2. **A lair**: Clear the quiet room (quiet_room)
    *In the corner sits the guest, his silver stacked. He has no jaw left.*  
    *Everything that was never said down here is said at once.*  
    *"I never liked your mother." "It was me." "That was not mutton."*
 
 **The end** (back with Rosamund Orpen)  
-**Rosamund Orpen:** Nine farewells, two proposals and a murder. All before supper.  
+**Rosamund Orpen:** Four farewells, two proposals and a murder. All before supper.  
 **Rosamund Orpen:** The murder was my guest. He had gone down to practise saying it.  
 **Rosamund Orpen:** One of the farewells was mine. My husband is doing the dishes.
 
@@ -655,8 +671,8 @@ In the book: *Everything has been said in Bellmourn, and most of it taken back. 
 <sub>A child who can still hear has written down what the town says under its breath when the bells stop, and thinks that somebody ought to answer.  Leaves: tears, the good kind, and then every hair stands up.  A miracle that costs a breath too many. True: all of them say sorry, to their shoes; and while they are being forgiven nobody rings, and the doors know it.  Believed, by them: nobody can hear it.</sub>
 
 *On the notice board, very low down, somebody small has been writing.*  
-*"When the bells stop. Baker: sorry. Roof man: sorry. Dog lady: sorry, sorry."*  
-*"Bell-Warden: sorry. They say it to their shoes."*  
+*"When the bells stop. Baker: sorry about the cake. Dog lady: sorry, sorry."*  
+*"Roof man: sorry. Bell-Warden: sorry. They say it to their shoes."*  
 *"Nobody ever answers. That is not polite."*
 
 **[ Find whoever wrote that ]** or [ Wipe it off ]
@@ -681,7 +697,7 @@ In the book: *Everything has been said in Bellmourn, and most of it taken back. 
 **Lotte Quill:** I got a cake. It is caraway.
 
 Given: **That Is All Right** (offhand). *A copybook. Under the last line somebody with a large hand has written, very small: thank you.*  
-On the tablecloth: "When she is asleep. That is never before nine." (Theodora Quill)  
+On the tablecloth: "When she is asleep. That is never before ten." (Theodora Quill)  
 From now on: I may do it again on Monday. But they have to keep ringing.  
 In the book: *Once a week Lotte is lifted up and tells them that it is all right. They bar their doors first now.*
 
@@ -689,7 +705,7 @@ In the book: *Once a week Lotte is lifted up and tells them that it is all right
 
 `p_voss` · Eugenia Voss (A lady of Phobos, until Monday) · Bellmourn · needs lvl 49
 
-<sub>A lady has lived out of her trunks for eleven years because they are leaving on Monday, and wants one of them back that was sold.  Leaves: one hears a small key turn. A terrible one, in good gloves.  A comedy of manners with a scullery in it. True: they locked the maid in when they left, to save the silver, and forgot.  Believed: a snob who cannot admit that she is poor. She is that, too. (Tilly was a grown woman, and lies in the ice; whoever holds the key may take it to one of the two.)</sub>
+<sub>A lady has lived out of her trunks for eleven years because they are leaving on Monday, and wants one of them back that was sold.  Leaves: one hears a small key turn. A terrible one, in good gloves.  A comedy of manners with a scullery in it. True: they locked the maid in when they left, to save the silver, and forgot.  Believed: a snob who cannot admit that she is poor. She is that, too. The luggage man has read the label, and was keeping it until she could be made to pay: the one real scoundrel in the town. (Tilly was a grown woman, and lies in the ice; whoever holds the key may take it to one of the two.)</sub>
 
 **Eugenia Voss:** Not on the trunk, please. We are leaving on Monday.  
 **Eugenia Voss:** I have never unpacked. It is not worth it for a few days.  
@@ -700,9 +716,9 @@ In the book: *Once a week Lotte is lifted up and tells them that it is all right
 
 1. **Go and see**: Ask the man who sells lost luggage
    **Stanley Tode:** Unclaimed! One of them barked for a week. Nobody claimed that, either.  
-   **Stanley Tode:** The small one? Take it. It is forks. And it rattles.
+   **Stanley Tode:** The small one? I was saving that. A lady pays more once she is settled.
 2. **Find**: Open the small trunk
-   *Fish forks, three dozen. Under them a key. The label says: scullery, Tilly.*
+   *Fish forks, counted. Under them a key. The label says: scullery, Tilly.*
 3. **A choice**
    - **[ Give her the key ]** She will remember what it was that she meant to do. *(what the hero does alone)*
    - **[ Take it up to Tilly ]** If she is on the shelves. The lady will never know.
@@ -780,7 +796,7 @@ In the book: *The whole town is deaf, and it is not the bells. One person knows,
 1. **Go and see**: Ask who is expecting anybody
    **Griselda Stoll:** That is Henrik! He went up in the first winter, to see who was ringing.  
    **Griselda Stoll:** Last year it was his hat. Before that the trousers. I did worry.  
-   **Griselda Stoll:** He thinks that it is still the same afternoon. Fetch him down to me!
+   **Griselda Stoll:** Up there every stroke is a year. He thinks it is still that afternoon.
 2. **Walk with**: Bring Henrik Stoll down for his supper (at The Mountainside or The Frozen Ossuary)
    *(setting out)* **Henrik Stoll:** Have you seen a pair of boots? They went on ahead.
    *(on the way)* **Henrik Stoll:** It is only a bell. It knows your name, that is all.
@@ -1032,7 +1048,7 @@ In the book: *Otto Brandt has cleared the step. He does it every morning before 
 
 `p_toomany` · Jens Falk (Leads people through the Waste) · The White Waste
 
-<sub>A guide through the whiteout set out with six and counts seven, and does not like to ask.  Leaves: one looks round, once, and counts.  A ghost story with good manners and five strangled wolves. True: the seventh walks along to see that they arrive, sets the posts straight, does for whatever comes from behind, and goes back in.  Believed: something has got in among them. (For the builder of the Waste: during the `hold` every third foe that comes at the hero's back is already falling.)</sub>
+<sub>A guide through the whiteout set out with six and counts seven, and does not like to ask.  Leaves: one looks round, once, and counts.  A ghost story: first one is afraid of him, and only the snow says what he was doing back there. True: the seventh walks along to see that they arrive, sets the posts straight, does for whatever comes from behind, and goes back in.  Believed: something has got in among them. Six walk with you and can be counted; the snow has counted seven. (For the builder of the Waste: during the `hold` every third foe that comes at the hero's back is already falling.)</sub>
 
 **Jens Falk:** Stand still, all of you. Seven.  
 **Jens Falk:** We set out six. I have known every one of them for years.  
@@ -1043,15 +1059,17 @@ In the book: *Otto Brandt has cleared the step. He does it every morning before 
 
 1. **Hold the place**: Stand back to back with them (40 seconds)
    **Jens Falk:** Backs together, and count aloud. Six of us!  
-   **Jens Falk:** Seven! Do not look round. He has just saved your neck!  
-   **Jens Falk:** Six of us have breath. I do not look which one has none.
-2. **Walk with**: Walk behind Jens Falk and his six
+   **Jens Falk:** Seven. That was behind me. It is cold behind me.  
+   **Jens Falk:** Something is choking back there. Do not turn round.
+2. **Walk with**: Bring Jens Falk and his people across
    *(setting out)* **Jens Falk:** Not a word to the others. They have counted, too.
-   *(on the way)* **Jens Falk:** He has dropped back. He is walking behind the slowest one now.
-   *(when it gets bad)* **Jens Falk:** Close up! All seven of you!
-   *(arrived)* **Jens Falk:** That is the last post. Count.
-3. **Find**: Look at the tracks behind the last post
-   *One man went back in. He set the post straight as he passed.*
+   *(on the way)* **Jens Falk:** Five of them, and me. So who is treading in my tracks?
+   *(when it gets bad)* **Jens Falk:** Close up! All of you! Whoever you are!
+   *(arrived)* **Jens Falk:** That is the last post. Look behind it. I would rather not.
+3. **Find**: Count their tracks: {n} of {of} (3 of them)
+   *Seven pairs of boots in deep snow. One of them has left no dent.*  
+   *He walked behind the slowest one, all the way.*  
+   *Six pairs go on. One has turned round, and set the post straight.*
    *On his side of the road lie five wolves, strangled, quite neatly.*
 
 **The end**  
@@ -1079,7 +1097,7 @@ In the book: *Jens Falk brings people through the White Waste. He always sets ou
 
 1. **Follow the trail**: Follow T. Rudge up the mountain
    *"Third ledge. Wind. She would have said: told you so."*  
-   *"Sat down with her. A mistake. Something had my thumb. Got up."*  
+   *"Sat down with her. A mistake. My trousers froze fast. Got up without."*  
    *"Left the food here. I cannot carry both."*  
    *"She is heavier than on the day we married."*  
    *"Top. Cloud. Something large up here. I have wished it good afternoon."*
@@ -1089,7 +1107,7 @@ In the book: *Jens Falk brings people through the White Waste. He always sets ou
    *You turn her round. The cloud has gone. You can see as far as Bellmourn.*
 
 **The end**  
-*He sits beside her, frozen through, with his hat in his hand.*  
+*He sits beside her, frozen through. He has put his hat where it was needed.*  
 *You sign the book for them. View excellent.*
 
 Given: **Heavier Than When We Married** (shoulders). *A carrying frame with one strap worn through. He had padded it on her side.*  
@@ -1105,7 +1123,7 @@ In the book: *Mr and Mrs Rudge are at the top, out of the wind. In the book at t
 
 **Aurelia Quist:** I was first. I left four toes up there.  
 **Frieda Stahl:** I was first. I left five. Hers were small ones.  
-**Aurelia Quist:** Twenty-eight years ago! We speak of nothing else.  
+**Aurelia Quist:** Twenty-eight years I have waited for that cow to die first.  
 **Frieda Stahl:** My flag is up there. Fetch it, and she will be quiet.
 
 **[ I will fetch the flag ]** or [ Say that it was a draw ]
@@ -1150,7 +1168,7 @@ In the book: *The first man on the Summit was called Nils. He had gone ahead to 
 
 **Lorenz Pohl:** My great-grandfather was told to wait. Back door, two horses.  
 **Lorenz Pohl:** Nobody said for how long.  
-**Lorenz Pohl:** Four of us have sat on this box. I would like to go home.  
+**Lorenz Pohl:** Four of us have had piles on this box. I would like to go home.  
 **Lorenz Pohl:** Somebody in a grey cloak. Would you see if she is coming?
 
 **[ I will see if she is coming ]** or [ A little longer ]
@@ -1161,7 +1179,7 @@ In the book: *The first man on the Summit was called Nils. He had gone ahead to 
    **Minna Voigt:** There. That is the left foot.
 2. **Walk with**: Bring Minna Voigt out through the ballroom
    *(setting out)* **Minna Voigt:** I can hear two horses. He has driven round to the front!
-   *(on the way)* **Minna Voigt:** Do not tell him that I nearly stayed.  
+   *(on the way)* **Minna Voigt:** I nearly stayed. My feet had stopped hurting. That is how it gets you.  
    **Minna Voigt:** He has a crooked nose. You will like him.
    *(when it gets bad)* **Minna Voigt:** I have given NOTICE!
    *(arrived)* **Minna Voigt:** There is the coach. You waited.
@@ -1191,7 +1209,7 @@ In the book: *Lorenz Pohl has taken the horses out. His son wants to be a baker.
 **[ I will go and smell him ]** or [ I would not have him either ]
 
 1. **Find**: Have a look at Olaf Storr
-   *He smells of mice. That is hemlock. He has had it for weeks.*
+   *He smells of mice. That is poison. He has had it for weeks.*
    *One crow did try his nose. It is lying next to him.*
 2. **Overhear**: Hear what his children tell each other
    **Ivar Storr:** Only a drop. In his beer. He would not let go of the field.  
@@ -1290,7 +1308,7 @@ In the book: *Peter Lamm is home. Thirteen slates hang in the kitchen with their
 - **Ingrith Hallow** (`ingrith_hallow`), Bell-Warden. gaunt, tall woman of seventy, grey plait down to the belt, sleeves tied up with rope ends, burnt palms, a list in her belt; never quite turns her back to the bells *One name, one stroke. If you want to be useful, be quiet. / No bed since the fourth winter. I sleep against whoever is nearest. / Her cakes are always so moist. I have never asked how. / Next.*
 - **Lisandra** (`folk_lisandra`), Mends coats. by day, for the hero, a very old, very straight woman with a needle in her collar; by lamplight a young one of whom one would remember nothing but the eyes. For everybody else the other way about. One coat hangs behind her on the door, always the same one *Elbows first, hearts later. Elbows are quicker. / Everybody comes back for a coat. I can wait. / I was engaged once. It went on rather.*
 - **Leonard Hobday** (`leonard_hobday`), Got out of Phobos. Will not sit. thin man of fifty in a coarse coat too wide for him, stands on one leg and then on the other, gives way to everybody, one hand behind his ear *After you. No, please. I have had my turn. / I always stand. Sitting down does not agree with me.*
-- **Cecily Orrell** (`cecily_orrell`), Reader of the lists. woman of forty-five, ink on her lips, a scarf wound three times round a lost voice, breadcrumbs on the lectern *Do I look tired? It is only the light. And the names. / I have lost my voice twice. Nobody noticed. They watch my lips. / Do not lean on the list. The last one left a ring.*
+- **Cecily Orrell** (`cecily_orrell`), Reader of the lists. woman of forty-five, ink on her lips, a scarf wound three times round a lost voice, breadcrumbs on the lectern *Do I look tired? It is only the light. And the names. / I have lost my voice twice. Nobody noticed. They watch my lips. / Do not lean on the list. The last one left a ring. / Rosamund's board has been corrected too. It says soup now. It said soap.*
 - **Wystan Ironhand** (`wystan_ironhand`), One line for each of the dead. the shoulders of a smith and a very small pencil, ink on the knuckles, an axe by his chair with shavings of paper on it *"Kept bees." That took me a week. / "Owed nobody." They all want that one. / Garrick Ironhand is my father. He says I am short with people. Quite right. / That axe turns in the hand. It is meant to. Somebody might look why.*
 - **Hedda Rye** (`hedda_rye`), Baker of funeral cakes. woman of sixty-five with the face of Bess the baker, thirty years on and no smile; coins sewn into the hem of her apron *Caraway. Yes, again. You did not know them, so do not complain. / A mourner choked on one in spring. They stayed on, and ordered more. / A penny. Two for heroes. Do not pull that face.*
 - **Benedikt Greel** (`benedikt_greel`), Bell founder. broad man of sixty, one half of his beard burnt off, hums the note of whatever he looks at *Bells and blades are one bronze. It depends what you want to hear. / A bell is honest. You hit it, and it says so. / Ketil says it is the tongue. I hope his falls out.*
@@ -1308,7 +1326,7 @@ In the book: *Peter Lamm is home. Thirteen slates hang in the kitchen with their
 - **Brother Hush** (`brother_hush`), Hears confession. kindly, stone deaf old brother with an ear like a cauliflower turned to whoever is speaking, and always the wrong one *Yes, my child. Three prayers. Oh, you only wanted the time? / Peace be with you. What? Peace. PEACE!*
 - **Rosamund Orpen** (`rosamund_orpen`), Keeps the inn. large calm woman with a towel over her shoulder and a slate of debts, reads lips across three tables *I know everything, and I have forgotten all of it. That is the trade. / Madam Voss pays on Monday. It has been a long Monday. / Soup, bed, or somebody to talk to. The soup is the best of them. / There is cheese. It came from the Crags. Nobody asks for seconds.*
 - **Eugenia Voss** (`eugenia_voss`), A lady of Phobos, until Monday. lady of sixty in a travelling hat, sits on her trunks, gloves on, a necklace with gaps in it *I sell a stone now and then. Only to travel lighter. / It is charming here. For a few days. / Until Monday, then.*
-- **Stanley Tode** (`mordecai_tode`), Unclaimed luggage. stout man in a fur that was somebody else's, chalk behind his ear, stands on a trunk *Unclaimed, unopened, unexplained! One silver, and no bringing it back. / This one ticks. This one used to. / They all left in such a hurry. I am only slower.*
+- **Stanley Tode** (`mordecai_tode`), Unclaimed luggage. stout man in a fur that was somebody else's, chalk behind his ear, stands on a trunk *Unclaimed, unopened, unexplained! One silver, and no bringing it back. / This one ticks. This one used to. / They all left in such a hurry. I am only slower. / Crying is free. The trunk is one silver.*
 - **Lotte Quill** (`lotte_quill`), Eight. Can still hear. girl of eight, no cap over her ears, a stub of chalk on a string, wax on her elbows *I can hear you. You do not have to shout. / Goats have wooden bells so that they do not count. / I like it best when they change. It is like holding your nose.*
 - **Aldous Pewsey** (`aldous_pewsey`), Clerk, from beyond the gate. dead man, exquisitely neat, hat in his hand, a very sharp pencil, stands where the light just stops *I was never here. I should not like to be a nuisance. / Two l's, strictly speaking.*
 - **Gudrun Tamm** (`gudrun_tamm`), Goats with wooden bells. woman of forty in a goatskin, and above it a new blue hat *That one is Madam. She has eaten a hymn. / They have wooden bells. The real ones are all in use. / Madam had some cheese from the Crags. She has been thoughtful since.*
@@ -1323,6 +1341,11 @@ In the book: *Peter Lamm is home. Thirteen slates hang in the kitchen with their
 - **Ebbe Lund** (`ebbe_lund`), Night watch. Reads to them. heavy man of forty in three coats, a book in one hand and a lamp in the other, walks on the sides of his boots *They are no trouble. They only want to know what happens next. / I tried them with poetry. They turned over, all of them at once.*
 - **Otto Brandt** (`otto_brandt`), Sits on the step. man of seventy with a halter over his arm and no mule, ice in the turn-ups of his trousers *The mule is dead as well. One thing after another. / I would move over, but it is slippery just there.*
 - **Jens Falk** (`jens_falk`), Leads people through the Waste. white-bearded man with a storm lantern and a staff with notches, moves his lips when nobody is talking *You walk, you count. Do not get those the wrong way round. / In there you see four paces. I would not wish for five.*
+- **Anselm Haberl** (`waste_anselm`), Walks third. broad man with a pedlar's frame on his back and a scarf frozen into a board *I have wet my trousers. It was warm for a moment. / I counted. I am not going to tell you.*
+- **Berit Moll** (`waste_berit`), Walks second. stout woman in two skirts and a horse blanket, a goose under her arm *The goose is not for sharing. I have said so. / Whoever is behind me smells of nothing at all.*
+- **Cort Vessel** (`waste_cort`), Walks fifth. thin man with a bandaged nose who keeps his chin on his chest *Walk faster. Or let me walk in the middle. / I owe three of these people money. It is a long way.*
+- **Dorle Finch** (`waste_dorle`), Walks fourth. young woman in a man's boots, a rope round her waist that nobody holds *Somebody took my hand back there. It was very polite. / If I fall down, do not make a speech.*
+- **Egon Prell** (`waste_egon`), Walks last, he says. old man with a stick and icicles in both ears, looks over his shoulder *I am the last. I have always been the last. So who is that? / Everybody farts in the cold. It is how we keep together.*
 - **Aurelia Quist** (`aurelia_quist`), First on the Summit. lean woman of sixty with a snow-burnt nose and a medal that she struck herself, stands one step higher than whoever is there *The air is thin. So is her memory. / I have written a book about it. She has written to the printer.*
 - **Frieda Stahl** (`frieda_stahl`), First on the Summit. square woman of sixty with the same medal, a little larger, stands one step higher than that *She has a cough at this height. She had it then. / I do not say that she lies. I say that she pants.*
 - **Lorenz Pohl** (`lorenz_pohl`), Coachman. Waiting. man of forty-five with a large crooked nose, on a coach box, in a coat with four capes that has been taken in three times *They are good horses. They are great-grandchildren, too. / I was born on this box. My mother was bringing him his soup.*

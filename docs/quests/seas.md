@@ -74,7 +74,7 @@ In the book: *On a table that goes round and round lies a stone with a line on i
 
 `t_heath` · Jethro Pascoe (Lighthouse keeper, inland) · The Forsaken Wilds
 
-<sub>A lighthouse keeper whose light was put out has set it up again on a heath, nine days from the sea, and would like somebody to come in by it, for the log.  Leaves: warmth, and a wish to find him a chair, and then to find whoever put out his lamp. True: people have been walking round his lamp for three years; they took it for a star, and kept their distance. Believed: one is doing an old man a kindness.  Once somebody walks straight at it, the others come after; and the last four are off the ship that struck when his light was put out.</sub>
+<sub>A lighthouse keeper whose light was put out has set it up again on a heath, a week from the sea, and would like somebody to come in by it, for the log.  Leaves: warmth, and a wish to find him a chair, and then to find whoever put out his lamp. True: people have been walking round his lamp for three years; they took it for a star, and kept their distance. Believed: one is doing an old man a kindness.  Once somebody walks straight at it, the others come after; and the last four are off the ship that struck when his light was put out.</sub>
 
 **Jethro Pascoe:** Stand clear of the light, please. This is where the ships come in.  
 **Jethro Pascoe:** They put mine out, on the coast. I still had the oil.  
@@ -101,7 +101,7 @@ In the book: *On a table that goes round and round lies a stone with a line on i
 Given: **The Log of a Light Inland** (offhand). *Eleven hundred nights, and under every one of them: no ships. The last page is full to the margins.*  
 On the tablecloth: "All night. I have the oil."  
 From now on: Sixteen more before morning. The wet ones ask me who put it out.  
-In the book: *There is a lighthouse on the heath, nine days from the sea. No ship has ever been lost there.*
+In the book: *There is a lighthouse on the heath, a week from the sea. No ship has ever been lost there.*
 
 ## The Last of the Ministry
 
@@ -130,7 +130,7 @@ In the book: *There is a lighthouse on the heath, nine days from the sea. No shi
 **Dulcie Penhale:** Well. That is the country seen to.  
 **Dulcie Penhale:** I have abolished it. It seemed tidier.
 
-Given: **The Great Seal** (ring). *It sealed nine treaties and a war. She used to borrow it to cut out the biscuits, and that is how they knew her.*  
+Given: **The Great Seal** (ring). *It sealed four treaties and a war. She used to borrow it to cut out the biscuits, and that is how they knew her.*  
 On the tablecloth: "Four o'clock. I can bring the tray round."  
 From now on: I have nothing on this evening. I keep looking for it.  
 In the book: *Four hundred fathoms down, a street of iron is going home in step. Somebody has put the kettle on.*
@@ -160,7 +160,7 @@ In the book: *Four hundred fathoms down, a street of iron is going home in step.
    **YOU:** He says that the rope had worn through.  
    **Jowan Goss:** I had the knife in my hand! He would say that. He is lying.  
    **Jowan Goss:** He never could lie. Oh. He never could.  
-   **Jowan Goss:** Three years, you wet idiot! And look at this. It has three sleeves!
+   **Jowan Goss:** Three years, you wet bastard! And look at this. It has three sleeves!
 
 **The end**  
 **Jowan Goss:** It has rained the whole week. I have put the barrel under the gutter.
@@ -168,7 +168,7 @@ In the book: *Four hundred fathoms down, a street of iron is going home in step.
 Given: **The Bung** (amulet). *He pulled it out of the barrel every night for three years. He says he will not be wanting it.*  
 On the tablecloth: "When it rains. There will be two of us."  
 From now on: Is that rain? Let it.  
-In the book: *Jowan Goss keeps a full barrel under the gutter, and a second cup beside it.*
+In the book: *Jowan Goss keeps a full barrel under the gutter. He has looked at the end of the rope. He has not said what it looks like.*
 
 ## The Same Penny
 
@@ -206,11 +206,11 @@ In the book: *Every morning Tamsin Kittow throws a penny into the sea, a little 
 
 `t_supper` · Marrin's Husband (Drowned; expected at supper) · Ninth Bell Harbour · needs felled dawnwake
 
-<sub>A drowned man comes home for supper nineteen years late, cannot eat, and asks a stranger to clear his plate while his wife is looking away.  Leaves: one laughs with a full mouth, and then cannot swallow.  A comedy at table. True: he never ate a turnip in his life; whoever leaves them gives her back a plate that she knows, and whoever does not has given himself away. Believed: an empty plate is the kind lie.  Two people act for each other, and the guest is the only one who eats. (Next to letter 5, which nobody mentions.)</sub>
+<sub>A drowned man comes home for supper nineteen years late, cannot eat, and asks a stranger to clear his plate while his wife is looking away.  Leaves: one laughs with a full mouth, and then cannot swallow.  A comedy at table. True: he never ate a turnip in his life; whoever leaves them gives her back a plate that she knows, and whoever does not has given himself away. Believed: an empty plate is the kind lie.  Two people act for each other, and the guest is the only one who eats. (Next to letter 5, which nobody mentions. It agrees with l_sure: he is there at nine, for a minute, and what came out of the sea he can eat.)</sub>
 
 **Marrin's Husband:** You eat, do you? The living generally do.  
 **Marrin's Husband:** My wife kept supper hot for nineteen years. It runs out at my boots.  
-**Marrin's Husband:** I get one minute. We have been at the same pie since Monday.  
+**Marrin's Husband:** A crab stays down. Pie does not. And I get one minute, at nine.  
 **Marrin's Husband:** Sit by me, and when she turns to the stove, eat mine.
 
 **[ I am hungry. ]** or [ I have eaten. ]
@@ -248,34 +248,34 @@ In the book: *Marrin Teague says that she does not regret it. She has begun to c
 
 `t_seventeen` · Perpetua Duly (Harbour clerk, ships due) · Ninth Bell Harbour · needs done t_came_home
 
-<sub>The harbour clerk wants the ninth bell to be on time; it has been seventeen late since it was recast.  Leaves: relief, and it is allowed to be loud.  A farce about punctuality, for those who know what is in the bell; and it drips. True: it is late because Mrs Strake was always late, and the drowned are glad of it: they do their hair meanwhile. Believed: a fault in the casting.  The names nobody may say aloud, their owners have written down themselves; and the clerk knows one of the hands.</sub>
+<sub>The harbour clerk wants the ninth bell to be on time; it has been seventeen late since it was recast.  Leaves: relief, and it is allowed to be loud.  A farce about punctuality, for those who know what is in the bell; and it drips. True: it is late because Mrs Strake was always late, and the drowned want it so: on the stroke they come up as they drowned, and late they come up with their hair done. Believed: a fault in the casting.  The names nobody may say aloud, their owners have written down themselves; and the clerk knows one of the hands.</sub>
 
-**Perpetua Duly:** Eight bells on the stroke. The ninth when it pleases.  
-**Perpetua Duly:** Seventeen late, every time. I have it in columns.  
-**Perpetua Duly:** The founder is back. I sent him a complaint, and he framed it.  
-**Perpetua Duly:** The drowned wait on the stair, and they leak. Would you see to it?
+**Perpetua Duly:** Eight bells on the stroke. The ninth is seventeen late. Every bloody time.  
+**Perpetua Duly:** Until it rings, the drowned wait on my stair, and they leak.  
+**Perpetua Duly:** And nobody may say who they are. A drowned name, said aloud, brings him up.  
+**Perpetua Duly:** I sent the founder a complaint. He framed it. Would you see to it?
 
 **[ I will speak to him. ]** or [ Leave it late. ]
 
 1. **Stay**: Wait for the ninth bell with Jabez Strake (17 seconds)
-   **Jabez Strake:** She was not at home. I looked in all the rooms.  
    **Jabez Strake:** I cannot hear it. I feel it in my teeth. Bite the rail.  
    **YOU:** Seventeen late.  
    **Jabez Strake:** She was seventeen late to the church. They had put the candles out.
 2. **Overhear**: Listen on the stair to those who wait
    **A Lady on the Stair:** Is that the bell?  
-   **A Gentleman in Taxes:** Not yet. You have time to do your hair. And the eel.  
-   **A Lady on the Stair:** It was so sudden before. I came up with a crab in my drawers.
+   **A Gentleman in Taxes:** Not yet. It is the founder's wife. She fell into the metal, and she dawdles.  
+   **A Lady on the Stair:** Let her! If it rings on time, I come up just as I drowned.  
+   **A Lady on the Stair:** I did once. Eel in my hair, crab in my drawers. My husband waved.
    **A Lady on the Stair:** We have written a petition. The rest of us are at sea. Ask them hard.
 3. **Take from the fallen**: Signatures of the drowned: {n} of {of} (at Aboard the Dawnwake or Wreckers' Cove; 8 of them; a wet signature)
-   *One of them has signed twice. He had both hands free by then.*
+   *One signature goes right off the page. You may have asked too hard.*  
+   *One held the pen for a long time. It is years since anybody asked.*
 4. **Hand over**: Hand in the petition of the drowned (at Ninth Bell Harbour; A petition, wet through)
-   **Perpetua Duly:** Sixty names, and a finger. Somebody pressed too hard.  
-   **Perpetua Duly:** We never say a drowned name aloud. It brings them up the stair.  
-   **YOU:** They wrote them themselves.
+   **Perpetua Duly:** Sixty names, and a finger. I cannot read this out.  
+   **YOU:** They wrote them themselves. You need only look.
 
 **The end** (back with Perpetua Duly)  
-**Perpetua Duly:** I read them, to myself. I know one of the hands.  
+*She reads with her lips shut. At one line she stays.*  
 **Perpetua Duly:** I have had him down as due for eleven years.  
 **Perpetua Duly:** Very well. I have ruled a column for it. Late, as usual.
 
@@ -349,7 +349,7 @@ In the book: *The ninth bell is seventeen late. Jabez Strake sleeps in between, 
 
 Given: **A Good Dry Hat** (helm). *It was found on the quay seventy years ago, with nobody under it. Everybody remembers how windy it was.*  
 On the tablecloth: "Low tide, after dark. The seals and I."  
-From now on: It will be two barrels, from next year. I would not ask.  
+From now on: Two barrels, from next year. The fat one winked at me, the sod.  
 In the book: *The seals of Ninth Bell have been paid, and have nothing to add. The tax office is still to let.*
 
 ## One Bad Rope
@@ -400,7 +400,7 @@ In the book: *Elias Lay makes all his ropes badly now. Nobody in Ninth Bell has 
 **[ I will tell her. ]** or [ Tell her yourself. ]
 
 1. **A named foe**: Find the one who was not washed up (at Wreckers' Cove; Pilling, It Says on His Arm: a Hook Boarder, who goes under)
-   *(rises)* It says Pilling. I am TULLY! Nobody will read past the elbow!
+   *(rises)* It says Pilling. I am TULLY! Nobody will read past the bloody elbow!
    *(falls)* Tell Kate that I was held up.
 2. **Find**: Find the grave with the wrong name (at Ninth Bell Harbour)
    *Flowers in front. Behind, where nobody looks, a fresh slice of plum cake.*
@@ -689,7 +689,7 @@ In the book: *Miss Merivale was last seen walking away from the wreck in a strai
 
 `t_smoke` · Commander Judith Brask (Lends you the Dawnwake) · The Lightless
 
-<sub>The commander of the Lampwardens sends her brother, who puts out every lamp on the coast, the one lamp that was to blame.  Leaves: one forgives two people, and neither of them has asked.  A trial without a word spoken in it. True: the wrong light his wife steered for was the lantern his sister had put in the kitchen window. She has carried it on her belt ever since. Believed: wreckers did it, and she sends him a keepsake.  He trims the wick.</sub>
+<sub>The commander of the Lampwardens sends her brother, who puts out every lamp on the coast, the one lamp that was to blame.  Leaves: one forgives two people, and neither of them has asked.  A trial without a word spoken in it. True: the wrong light his wife steered for was the lantern his sister had put in the kitchen window. She has carried it on her belt ever since. Believed: wreckers did it, and she sends him a keepsake.  He trims the wick, and it is the last thing he does: he is the guardian of the place, and the hero has just felled him.</sub>
 
 **Commander Judith Brask:** The man who puts out our lamps is my brother. I say it once.  
 **Commander Judith Brask:** His wife steered for the wrong lamp, and hit the rocks.  
@@ -702,9 +702,9 @@ In the book: *Miss Merivale was last seen walking away from the wreck in a strai
    *(setting out)* **Commander Judith Brask:** Do not trim it. It has always smoked like that.
    *(when it is hit)* *It gutters, and smokes, and comes up again.*
    *(arrived)* *All over the ship they are shutting their eyes.*
+   *He is down, and will not get up. He feels for his scissors.*  
    **Admiral Brask:** So it was our own kitchen window.  
-   *He takes out the scissors. His burns are all on the inside of the hand.*  
-   *He trims the wick.*
+   *He trims the wick. Then he lies back.*
 
 **The end** (back with Commander Judith Brask)  
 **Commander Judith Brask:** Did he say anything?  
@@ -722,7 +722,7 @@ In the book: *The lamps are lit again along the whole coast. There is a green on
 - **Jabez Strake** (`jabez_strake`), Bell founder, stone deaf. sixty, square, leather apron, white stubble, an ear trumpet on a string for company, front teeth worn flat from biting bells *Talk to my face. The ears are for show. / I feel a good bell in the second tooth from the left. / I have never heard one. People tell me they are loud.*
 - **Perpetua Duly** (`perpetua_duly`), Harbour clerk, ships due. fifty, narrow, grey dress buttoned to the chin, sleeve guards, a ruler through her bun, a ledger on a strap round her neck like a tray *Due, not in. Due, not in. Lost is not my column. / There was a cod on my desk this morning. I saw nothing.*
 - **Tamsin Kittow** (`tamsin_kittow`), Eggs, off the cliff. fifty, wiry, skirts tied up between her knees, barefoot, hanging in a loop of rope over the cliff with a basket on her back; feathers in her hair *Gulls can count as well. They get to three. / The trick is not to look down. Or up.*
-- **Elias Lay** (`elias_lay`), Rope walker. seventy, long, bent backwards rather than forwards, hemp round his waist like a second belly; walks backwards and has a groove worn in the quay to do it in *It is a good way to walk. Nothing is ever in front of you. / Number nine hundred held so well that they buried him with the mast.*
+- **Elias Lay** (`elias_lay`), Rope walker. seventy, long, bent backwards rather than forwards, hemp round his waist like a second belly; walks backwards and has a groove worn in the quay to do it in *It is a good way to walk. Nothing is ever in front of you. / Number six hundred held so well that they buried him with the mast.*
 - **Denzil Nankivell** (`denzil_nankivell`), Lamp trimmer. fifty, neat, oil to the wrists, collar turned up to the ears in all weathers, head carried a little to one side *Oil, wick, glass. The collar is for the draught. / He has a pleasant voice, the rope walker. I hear it going away.*
 - **Obadiah Blott** (`obadiah_blott`), Names, done on the arm. forty, enormous soft hands, blue to the elbow, spectacles, his own name on both arms in case one is lost *I did the whole fleet on a cook once. When he sat, it sank. / I was given a haddock not to say whose name it was.*
 - **Ness Pilling** (`ness_pilling`), Waits. forty, broad, flour on her sleeves, a clean apron over a dirty one, always looks at the door before she looks at you *He may come any day. That is what I tell people. / Kate has her hands full. I look in.*
@@ -743,12 +743,12 @@ In the book: *The lamps are lit again along the whole coast. There is a green on
 - **Dulcie Penhale** (`dulcie_penhale`), Did the teas at the Ministry. seventy, tiny, white cap and pinafore of a ministry that is under water, a telegraph key on a tea tray on her knees, wire running from it to the rail *The Chancellor washed up in spring. It was the only time he ever did. / Everybody who could give an order was on the ground floor.*
 - **Jowan Goss** (`jowan_goss`), Sailor, gone up to be dry. thirty, sunburnt, a cough, three coats, a biscuit in his cheek; never stands under anything that drips *I do not drink. I suck a biscuit. / That cloud is lower than it was.*
 - **The Man in the Barrel** (`man_in_barrel`), His brother, drowned. thirty-five, head and shoulders out of a rain barrel, cap in hand, the same nose as Jowan Goss, wet knitting over one arm *Is he eating? He looks thin, from underneath. / A mackerel has had my ear. It was the bad one.*
-- **Jethro Pascoe** (`jethro_pascoe`), Lighthouse keeper, inland. seventy, small, very upright, oilskins and sea boots on a dry heath, a brass lamp on a pole taller than himself, a log book buttoned into his coat *Fog. Visibility good. I always put good. People worry. / The cow ran aground in March. I had her with onions.*
+- **Jethro Pascoe** (`jethro_pascoe`), Lighthouse keeper, inland. seventy, small, very upright, oilskins and sea boots on a dry heath, a brass lamp on a pole taller than himself, a log book buttoned into his coat *Fog. Visibility good. I always put good. People worry. / The cow ran aground in March. She had a lantern on. I used onions.*
 - **A Woman with a Trunk** (`lost_woman`), Going round, for three years. fifty, pilgrim's hat, skirts worn off to the knee by heather, one end of a trunk in her hand and nobody at the other *You walk in a circle, they say. Ours has a path by now. / We thought it rude to go up to a star.*
 - **Hepzibah Lorn** (`hepzibah_lorn`), Keeper of the light, by day. fifty-five, keeper's coat over a nightgown, knitting, spectacles pushed up, a butter dish without a lid *There were teeth in the dustpan. He had put them in a row. / I left him my other pillow. I said it was for the draught.*
 - **The Night Man** (`night_man`), Keeper of the light, by night. an oilskin with fog in it, tall, hood empty, sleeves that end in very clean wet hands *Wick. Clock. Brass. Butter. / I do the brass twice. She said that it was nice.*
 - **Loveday Hocking** (`loveday_hocking`), Cooks for the wreckers. sixty, sacking apron, a ladle, a box of matches on a string round her neck; never sits with her back to the sea *I cook. I do not ask what it was carrying. / That table was a ship's name once. Half of it.*
-- **Isaac Breck** (`isaac_breck`), Wrecker, and proud of it. seventy, bow-legged, three captains' coats one over the other, gold in his ears, a lantern on a stick, spoons in his hatband *Fourteen ships! One lantern and a cow! You try it with a cow! / A captain cursed me with his last breath. I eat with his spoons.*
+- **Isaac Breck** (`isaac_breck`), Wrecker, and proud of it. seventy, bow-legged, three captains' coats one over the other, gold in his ears, a lantern on a stick, spoons in his hatband *Fourteen ships! One lantern and a cow! You try it with a cow! / A captain cursed me with his last breath. I eat with his spoons. / My cow has strayed. If some bastard has eaten her, I will know!*
 - **The Verger** (`the_verger`), Of the Coral Cathedral. old, thin, black gown standing out sideways as if in water, a pole with a collecting bag, coral on one shoulder that he has stopped brushing off *Kindly use the kneelers. They float, so do hold on. / We had a very full church that day. We still have.*
 - **Sarah Roon** (`sarah_roon`), Washes for the yard. forty, bare arms, pegs down her front like medals, squints upwards out of habit *Salt water for sheets. They come up like boards. / He was up there every day. He liked to watch me hang them.*
 - **Commander Judith Brask** (`judith_brask`), Lends you the Dawnwake. fifty, cropped grey hair, long green coat, a lantern with green glass at her belt that smokes and has blacked the coat all down one side *She is a good ship. I should like her back. / Green is ours. If it is red, do not steer for it.*

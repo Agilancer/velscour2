@@ -6,7 +6,7 @@
 
 `f_string` · Found · The Black Wood
 
-<sub>A string runs through the wood, and at each end sits somebody who has been holding it to somebody else, every supper time, for nine years.  Leaves: a warm chest and a foolish smile.  A love story, and only one of the two knows that it is one. Believed: a father and his daughter.  True: her father is dead, and she has known since the first evening that this is somebody else. He has not: he felt somebody hold on, and could think of only one reason. And truer: "I tied his end to a tree" is meant exactly as she says it (f_under).</sub>
+<sub>A string runs through the wood, and at each end sits somebody who has been holding it to somebody else, every supper time, for seven years.  Leaves: a warm chest and a foolish smile.  A love story, and only one of the two knows that it is one. Believed: a father and his daughter.  True: her father is dead, and she has known since the first evening that this is somebody else. He has not: he felt somebody hold on, and could think of only one reason. And truer: "I tied his end to a tree" is meant exactly as she says it (f_under).</sub>
 
 *A string, from tree to tree. It pulls itself tight, and stays tight.*  
 *As long as you would hold a hand. Then it goes slack.*  
@@ -21,10 +21,10 @@
 2. **Stay**: Sit with the man at the end of it (17 seconds)
    **Ambrose Dunn:** Sorry. Do sit. I am out of the way of it.  
    **Ambrose Dunn:** That will be my daughter. She pulls it tight at supper, and I pull back.  
-   **Ambrose Dunn:** Who else would hold on for nine years? Sorry. I am boasting.
+   **Ambrose Dunn:** Who else would hold on for seven years? Sorry. I am boasting.
 3. **A named foe**: Stop whatever is chewing the string (Chews the Line: a Bark Wolf, who runs away)
-   *(rises)* Mine! I have eaten three kites and a bell rope!
-   *(falls)* Pull it out. Go on. It has come out the other end by now.
+   *(rises)* Mine! I have eaten a bell rope! I ring when I shit!
+   *(falls)* Tell the goat that she can have the rest.
 4. **Go and see**: Follow it to the other end
    **Nettie Cordwain:** Thirty yards a penny. No? Nobody gets lost in there any more.  
    **Nettie Cordwain:** Mind the line. That is my father on it.  
@@ -71,7 +71,7 @@ In the book: *Nettie Cordwain did not let go of the string. Nobody had ever sett
    **YOU:** He is a tree.  
    **Nettie Cordwain:** Of course he is. I tied it to one. I told you so.  
    **Nettie Cordwain:** I took the ash because it looked dependable.  
-   **Nettie Cordwain:** Nine years, and not one supper missed. I have had worse from people.
+   **Nettie Cordwain:** Seven years, and not one supper missed. I have had worse from people.
 
 **The end**  
 **Nettie Cordwain:** He has put out a leaf. Look at that. At his age.  
@@ -102,7 +102,7 @@ In the book: *Nettie Cordwain has taken a room under an ash tree. It is dry, and
 2. **Overhear**: Hear who is at the string
    **Crispin Penn:** You had Monday.  
    **Walt Underhay:** I had Monday because the goat had Sunday.  
-   **Crispin Penn:** She swallowed the end. He held hands with a goat till nine.  
+   **Crispin Penn:** She swallowed the end. He held hands with a goat till ten.  
    **Walt Underhay:** And not a word to Nettie. She thinks that it is only her.
 3. **Hold the place**: Take the string for one supper (40 seconds)
    *It is supper time. It pulls.*  
@@ -110,10 +110,10 @@ In the book: *Nettie Cordwain has taken a room under an ash tree. It is dry, and
    *You give it one light pull. After a while it goes slack.*
 
 **The end** (back with Nettie Cordwain)  
-**YOU:** They have done it since the frost. In turns.  
+**YOU:** They have done it since the frost.  
 **Nettie Cordwain:** A week I lay in bed, that frost. I thought he was being patient.  
-**Nettie Cordwain:** He was having visitors.  
-**Nettie Cordwain:** Six evenings, between them. Well. He can have one to himself.
+**Nettie Cordwain:** He was having visitors. The old tart!  
+**Nettie Cordwain:** They took turns. Six evenings. Well. He can have one to himself.
 
 Given: **Six Names on a Cuff** (gloves). *Without fingers, so that you can feel the line. There is room on the cuff for a seventh.*  
 On the tablecloth: "Suppers, now. I have people for the string."  
@@ -317,7 +317,7 @@ In the book: *There is a man in the last chair, smiling. Somebody has written hi
 <sub>The Forest is building a house again, and there is somebody in the stairs.  Leaves: one hears the word "in" differently for a week.  A tale about a child who was asked a question too large for her. Believed: the Forest is cruel, and Tansy its prisoner.  True: it is obliging. It asked a girl of seven what people need, and she told it. She stays because nobody else can tell it no.  (Second of the Marrables. Asks for a house with nobody in it, now and then, in the lands' kits.)</sub>
 
 **Tansy Marrable:** It is building again. It has got as far as the stairs.  
-**Tansy Marrable:** There is somebody in the stairs. He is being very good about it.  
+**Tansy Marrable:** There is somebody in the stairs. I trod on him, and he broke wind.  
 **Tansy Marrable:** You have to take it down in the right order, or it sulks.  
 **Tansy Marrable:** You pull. I have to stay here, and talk to it.
 
@@ -341,26 +341,26 @@ In the book: *There is a man in the last chair, smiling. Somebody has written hi
 
 Given: **The Third Step** (offhand). *Worn hollow by other people. It creaks when somebody is coming, and it has not been wrong yet.*  
 On the tablecloth: "Nights. That is when it asks me things."  
-From now on: It built me a privy once. There was somebody in that as well. / They pinch. Do not tell him.  
+From now on: It built me a privy once. There was somebody in that as well. / They pinch. It has offered to take the toes off. It means well.  
 In the book: *The Forest has built a house with nobody in the walls. The door opens on to a tree. It is a start.*
 
 ## The Nose Is Not Right
 
 `f_nose` · Lionel Thrale (Gardener, formerly married) · The Green Labyrinth
 
-<sub>A gardener has clipped his wife out of a hedge for nine years, and the nose is never right.  Leaves: one laughs, and holds one's own nose.  An artist's comedy with a prisoner in it, and the prisoner has shears. Believed: he wants a likeness, and she is only box.  True: she is in there, and every spring she puts out a foot towards the gate, and he cuts it off and calls it tidying. She gets out, and she does not go straight home. His first line is also his last. To be built: the hedge woman (stands for her now: a piece of hedge), and the gap.</sub>
+<sub>A gardener has clipped his wife out of a hedge for seven years, and the nose is never right.  Leaves: one laughs, and holds one's own nose.  An artist's comedy with a prisoner in it, and the prisoner has shears. Believed: he wants a likeness, and she is only box, and what bleeds is sap.  True: she is in there, and every spring she puts out a foot towards the gate, and he cuts it off and calls it tidying. She gets out, and she does not go straight home. His first line is also his last. To be built: the hedge woman (stands for her now: a piece of hedge), and the gap.</sub>
 
 **Lionel Thrale:** Be honest. It is the nose, is it not?  
-**Lionel Thrale:** Nine years I have cut this hedge into my wife. It is never right.  
-**Lionel Thrale:** I took an ear off in March. It bled. I blamed the sap.  
+**Lionel Thrale:** Seven years I have cut this hedge into my wife. It is never right.  
+**Lionel Thrale:** She sits very well for me now. She never used to shut up.  
 **Lionel Thrale:** Go through the clippings. I may have had the nose right one year.
 
 **[ I will go through them. ]** or [ It is a very good nose. ]
 
 1. **Find**: Go through the clippings: {n} of {of} (3 of them)
-   *Last year's. No nose. A foot.*  
-   *The year before. Another foot. It is a left one, too.*  
-   *Nine of them, all left. All of them point at the gate.*
+   *Last year's. No nose. An ear, with blood on it. The label says: sap.*  
+   *The year before. A foot. It is a left one.*  
+   *Seven feet, all of them left. All of them point at the gate.*
 2. **Hold the place**: Keep the gardeners off her for a night (40 seconds)
    *There is a foot out already. It feels for the ground.*  
    *She has the other one out.*  
@@ -421,7 +421,7 @@ In the book: *One boot stands inside Hester Goodbody's door, toes to the wall. T
 **Sibyl Brack:** Good root. I give you four. Not that one. That one is my husband.  
 **Sibyl Brack:** Two a year. Our wedding day, and my birthday. Some hunter brings them up.  
 **Sibyl Brack:** I have thirty. Yesterday was my birthday, and nobody came.  
-**Sibyl Brack:** Somebody is taking him to pieces. Find me whoever has the pliers.
+**Sibyl Brack:** Somebody is taking him to pieces. Find me the bastard with the pliers!
 
 **[ I will find the pliers. ]** or [ Not this year. ]
 
@@ -516,7 +516,7 @@ In the book: *Ivor Tranmer knits now. The mittens are dreadful. Effie has not lo
    *A stuffed duck, with a hole through it. It hangs very low.*
 2. **Go and see**: Ask the bowyer about her father
    **Idony Yarrow:** That is Father's. He missed? Father?  
-   **Idony Yarrow:** He never missed in his life. He could blind a wasp.
+   **Idony Yarrow:** He never missed in his life. He could shoot the arse off a wasp.
 3. **A choice**
    **YOU:** Sit up straight.  
    **Cuthbert Strand:** That is easily said.  
@@ -547,7 +547,7 @@ In the book: *On Thursdays Cuthbert Strand puts on a collar and carries a pie to
 
 **Bridie Quick:** One has come back! Look at it. One has come back!  
 **Bridie Quick:** They cannot get out of that wood, poor things. They are always in.  
-**Bridie Quick:** Third oak, second face from the left. You have to look for the eyes.  
+**Bridie Quick:** Seventeen years I have delivered to trees. Not one bloody tip!  
 **Bridie Quick:** And now this: gone away. I want to know how it is done.
 
 **[ Give me the address. ]** or [ He will be in tomorrow. ]
@@ -573,7 +573,7 @@ In the book: *On Thursdays Cuthbert Strand puts on a collar and carries a pie to
 
 Given: **Somebody Else's Coat** (shoulders). *There was a name in the collar. It has been picked out, stitch by stitch, by somebody in no hurry.*  
 On the tablecloth: "Mornings, until the post. After that, the post."  
-From now on: Ninth oak has wasps in his mouth. He still thanks me. It takes time. / Do not ever tell me your name. I would only have to deliver there.  
+From now on: Fourth oak has wasps in his mouth. He still thanks me. It takes time. / Do not ever tell me your name. I would only have to deliver there.  
 In the book: *Somebody has got lost in the Dark Forest. Bridie Quick keeps his letters, and is careful not to find him.*
 
 ## Socks for Thomas
@@ -639,7 +639,7 @@ In the book: *Winifred Ames still asks every stranger for a shoe size. There is 
    - **[ Very close ]** He has never once been caught. *(what the hero does alone)*
    - **[ They let you go ]** They have ridden slower for years. He asked.
      *He looks at his legs for some time. They are very good legs.*
-     at the end: **Noll Fairweather:** Do not tell them that I know. They have so little.
+     at the end: **Noll Fairweather:** Not a word to the viscounts. They have nobody else.
      afterwards: Noll Fairweather still runs for the Court, on one knee, and looks over his shoulder with horror. He says that they need it.
      on the tablecloth: "Early. I have to look as if I trained."
 
@@ -760,7 +760,7 @@ In the book: *The bees have stayed. Beside Marjoram Bright's door there is a nai
          *It is dark. You can hear how large the wood is.*  
          *Something goes by on the stair. It is in no hurry.*  
          *It burns again. Two shoes stand in the light, for him to let out.*
-         *The lantern wright comes back from the moon. She is whistling.*
+         *The wright comes back from the moon. She whistles the baker's tune.*
      at the end: **Hob Marrable:** Half a thumb, across the toes. I can do half a thumb.
      afterwards: Hob lets the shoes out a little every week, and then they have to be tried. The lantern wright whistles now. She never used to.
      on the tablecloth: "Any dusk at all. I sleep so well now."
@@ -783,7 +783,7 @@ In the book: *Every evening two shoes stand at the edge of the light, and an old
 ## The people
 
 - **Nettie Cordwain** (`nettie_cordwain`), String, by the yard. broad woman of fifty-eight, brown apron with a brass yard nailed along the hem, a string wound round her left forefinger that goes off into the trees *String. For finding your way back. It used to be a trade. / Father always said: never be without an end. / I could do you a yard. Nobody has ever regretted a yard.*
-- **Ambrose Dunn** (`ambrose_dunn`), At the other end. tall thin man of no age, long grey coat buttoned wrong, moss on the collar, boots that seem to have been sewn to the ground; a string round one finger *Sorry. Were you standing there? / I do like it when it rains. I could not tell you why. / Something has nested in my collar. I have not liked to move.*
+- **Ambrose Dunn** (`ambrose_dunn`), At the other end. tall thin man of no age, long grey coat buttoned wrong, moss on the collar, boots that seem to have been sewn to the ground; a string round one finger *Sorry. Were you standing there? / I do like it when it rains. I could not tell you why. / Something has nested in my collar. I have been asked to be godfather.*
 - **Hob Marrable** (`hob_marrable`), Charcoal burner. old man, soot to the elbows, goatskin, bareheaded; a half-made shoe in his lap and an awl behind his ear *The goat is well. Everybody asks. / She bit the priest. The goat. He was only blessing her.*
 - **Tansy Marrable** (`tansy_marrable`), Tells it no. woman of twenty-four with a very straight look, hair cut with a knife, a dress of many good cloths that people had on when they came in; new shoes; twigs hold her left hand as a child does *It means well. It has never met a window. / I always know where everybody is. It tells me, whether I like or not. / Somebody else brought the shoes this year. I hope he is not ill.*
 - **Yorick Dobbin** (`yorick_dobbin`), Was a stair. heavy mild man of forty, stooped flat across the shoulders, two worn hollows in the back of his jacket the size of feet *People tread more softly, once they know that it is somebody. / I stand where I am put. It has been a help to me in life.*
@@ -795,24 +795,25 @@ In the book: *Every evening two shoes stand at the edge of the light, and an old
 - **Osbert Posset** (`osbert_posset`), Cook. round soft man of sixty, clean white sleeves, a ladle, the kindest face in the Forest; paper labels on strings sticking out of his pocket *Blow on it. That is what she used to say, is it not? / There is always a place. I see to it.*
 - **Lionel Thrale** (`lionel_thrale`), Gardener, formerly married. narrow gentleman of sixty-five, silk waistcoat, straw hat, long shears held like a paint brush, one eye always shut to measure *Kindly do not lean on my wife. / She was never punctual. She comes into leaf in May.*
 - **Hester Goodbody** (`hester_goodbody`), Keeps a clean step. wiry woman of fifty, sleeves rolled, a broom, red hands; the only warm window in the Hollow behind her *Round the mat, not over it. / I keep one light in the window. It is not for anybody.*
-- **Jonas Brack** (`jonas_brack`), Was going to be back. big man of fifty-five by the door of a hut that has grown round him, a hand before his mouth out of politeness, one tooth *I chew on the left. What there is of it. / Is she well? Do not tell me if she is not.*
+- **Jonas Brack** (`jonas_brack`), Was going to be back. big man of fifty-five by the door of a hut that has grown round him, a hand before his mouth out of politeness, one tooth *I chew on the left. What there is of it. / Is she well? Say yes. Then say it again, slower.*
 - **Nobody in Particular** (`nameless_man`), Lost. cheerful man of thirty in his shirt, coat over the arm, hat on back to front, looking at his own hands with interest *It is a very light feeling. Like having put down a wardrobe. / I may be anybody. I am quite looking forward to it.*
 - **Sir Ivo Velvet** (`ivo_velvet`), Master of the hounds. courtier of bone in hunting green, velvet still peeling from his antlers, sits a horse even when there is none *We shall have him next year. / It was never the catching. We do not say so at table.*
 - **The Lady of the Scent** (`lady_scent`), Tells them which way. tall veiled lady of the Antler Court, no nose, a nosegay of glands that she holds where one was *He eats onions first. I have wept over that man, without a nose. / So many have run for us. Only one ever came back to do it again.*
 - **Ned Mault** (`ned_mault`), Baker. enormous unshaven baker of forty-five, apron on inside out, squinting *I never burnt one on purpose. / It is very quiet, for somebody who used to be drunk.*
 - **Ned Mault, the Good One** (`other_ned`), Up at four. the same man exactly, shaved, apron the right way round; there is earth under all ten nails *I saw it done once, from below. It looked kind. / I do not know the tune. It comes up with the dough.*
-- **Idony Yarrow** (`idony_yarrow`), Bowyer. long-armed woman of forty, one sleeve cut off, a bowstring in her teeth, shavings in her hair *They do come back. I sell fewer every year. / Father never wasted a word, or an arrow. I had to guess at both.*
+- **Idony Yarrow** (`idony_yarrow`), Bowyer. long-armed woman of forty, one sleeve cut off, a bowstring in her teeth, shavings in her hair *They do come back. I sell fewer every year. / The trees go quiet when I come. They know the saw. I whistle. / Father never wasted a word, or an arrow. I had to guess at both.*
 - **Ivor Tranmer** (`ivor_tranmer`), Skinner. neat quiet man of thirty-five, thimble, leather apron without a spot on it *I can tell what it died of, and what it had for supper. / A good seam is one that nobody asks about.*
 - **Thessaly Glim** (`thessaly_glim`), Lantern wright. old woman burnt brown on the one side that is always towards the light, tinderbox on a chain, soles of felt for the ropes *Ten thousand of them, and I know which one is about to cough. / The light is not for us. It keeps them from coming up.*
 - **Lucian Dray** (`lucian_dray`), Moth keeper. pale young man in a coat with more holes than cloth, moths asleep in all of them *They all leave me for a lamp. I sell the lamps. / That was Gerald. Give him a moment.*
 - **Marjoram Bright** (`marjoram_bright`), Honey. woman of fifty in a veil put back like a bride's, bees walking on her sleeves; a man's straw hat on a nail beside her *This one is lime. That one is from where the old soldiers lie. / You may lean on that hive. They like a person who leans.*
 - **Sibyl Brack** (`sibyl_brack`), Buys teeth. handsome woman of fifty with an eyeglass on a ribbon, trays of teeth sorted by owner, one row on blue silk that is not for sale *Open. Wider. I am only looking. / Children I pay when they fall out. The teeth, I mean.*
-- **Jasper Groat** (`jasper_groat`), Takes bets on the Hunt. hunter with one arm and a slate round his neck, chalk behind the ear, nine notches in his belt *It ate the rider first. I had money on the horse. Lovely evening. / Somebody puts a copper on the beast every year. It pays for the widows.*
+- **Jasper Groat** (`jasper_groat`), Takes bets on the Hunt. hunter with one arm and a slate round his neck, chalk behind the ear, nine notches in his belt *You stand at seven to one. It was four. Then I saw you walk. / Somebody puts a copper on the beast every year. It pays for the widows.*
 - **Bridie Quick** (`bridie_quick`), Letters into the wood. wiry woman of forty who cannot stand still, bag on her front, soft shoes, a coil of rope, addresses inked up both arms *Seventh birch, the knot above the mushroom. To be signed for. / A widow told me: he drank, that man. Now I always know where he is.*
+- **The New Neighbour** (`new_neighbour`), Has always lived here. neat smiling man of no age in a good coat buttoned up the back, earth under all ten nails, stands with his face to the lanterns and never blinks *Good evening! I have always lived here. Ask me my name. / I had soup. In the mouth. Like everybody. / What a lovely lot of lanterns. Which one is the last?*
 - **Effie Tranmer** (`effie_tranmer`), Eight. girl of eight, serious, sleeves pulled down over her hands *My hands are fine. It is only the outsides. / Have you got a cold nose? She has.*
 - **Cuthbert Strand** (`cuthbert_strand`), Retired. very long old man folded on to a very low stool, scarf, a parting combed with water and a groove of wind across it *It is never early. I will say that for it. / We both liked the same girl. She married a cooper.*
 - **Winifred Ames** (`winifred_ames`), Knits. tiny woman of seventy, four needles going, never looks down at them *What size do you take? No reason. / He was a big baby. He shouted then, too.*
-- **Noll Fairweather** (`noll_fairweather`), Prey. wiry man of fifty-five in very short breeches, a cloth number pinned to his chest, bandaged knee, legs of a much younger man *I was bitten in year nine. I bit back. We are both still embarrassed. / They send a card at midwinter. They are very correct.*
+- **Noll Fairweather** (`noll_fairweather`), Prey. wiry man of fifty-five in very short breeches, a cloth number pinned to his chest, bandaged knee, legs of a much younger man *I was bitten in year four. I bit back. We are both still embarrassed. / They send a card at midwinter. They are very correct.*
 - **Dot Mault** (`dot_mault`), Baker's wife. square woman of forty, arms folded over an apron as clean as paper, flour nowhere *Everybody has an opinion, and nobody has said it. / He used to be sick in the flour bin. At least it was his.*
 - **Ephraim Tidy** (`ephraim_tidy`), To be hanged at nine. spotless old man of eighty, clean collar, hat in his hand, a grandchild's drawing folded in the breast pocket *I am to be hanged at nine. They have never had a rope free. / Once I let a man go first. He never thanked me. / It was a sheep. I did take it.*
 

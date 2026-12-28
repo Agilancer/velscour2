@@ -56,7 +56,7 @@ In the book: *Hendry Fuller has paid. He talks from first light until the lamps 
 1. **Find**: Right hands along the road: {n} of {of} (at The Caravan Road; 4 of them; something wakes)
    *A right hand. It points to the town. No ring.*  
    *Another. It has hold of a wooden camel, for somebody at home.*  
-   *Two at once, and both were going to the town. No ring.*  
+   *Two, with one empty bottle. Both were going to the town. No ring.*  
    *A ring. This one points the other way. It had been running.*
    **YOU:** He was leaving.
 2. **Hand over**: Bring her the hand (at Sunscorch Oasis; a right hand)
@@ -160,7 +160,7 @@ In the book: *Vetch Amory sleeps until noon. The man at the wheel of the third w
 **The end**  
 **Neville Noon:** And my parasol?  
 **YOU:** She needs it.  
-**Neville Noon:** I have sent a second one, and a boy with a chair. Tell nobody.
+**Neville Noon:** I have sent a second one, and a boy with a chair. I deny it.
 
 Given: **An Afternoon of Shade** (shoulders). *Cut from an old parasol. The pole has a hollow in it, where one hand has held it for forty years.*  
 On the tablecloth: "Afternoons. I have my arm up anyhow." (Ada Winnow)  
@@ -198,7 +198,7 @@ In the book: *Two people hold a parasol over a boy in the Amber Wastes now. One 
 
 **The end**  
 **Obed Rest:** He is still in. I have been to look four times.  
-**Obed Rest:** There are ninety at the gate this morning. They have heard. They smell.
+**Obed Rest:** There are sixty at the gate this morning. They have heard. They stink.
 
 Given: **Boots, Side by Side** (boots). *Toes to the wall, as people put them who mean to sleep. He had had them on for a thousand years.*  
 On the tablecloth: "From sundown. It is when they like to go in."  
@@ -221,7 +221,7 @@ In the book: *Obed Rest has six men digging. In the evening the dead sit along t
 1. **In the right order**: Bring the sun down to the wall (at The Great Pyramid of Khepra)
    *Baker, archer, king: each hands the light to the next one down.*
 2. **A letter**
-   > To the ten kings, for ten tombs. Stone. Sand. Ramps. Beer for nine thousand. Widows, four thousand. Not paid. Not paid. Not paid. To be paid by whichever of you is the last. The masons, and their children, and theirs.  
+   > To the ten kings, for ten tombs. Stone. Sand. Ramps. Beer for seven thousand. Widows, four thousand. Not paid. Not paid. Not paid. To be paid by whichever of you is the last. The masons, and their children, and theirs.  
    > *A wall in Khepra*
 3. **A named foe**: Ask the royal purse for it (The Keeper of the Royal Purse: a Bone Tallyman, who keeps accounts)
    *(rises)* Your bill is in hand. Come closer, and so are you!
@@ -239,7 +239,7 @@ In the book: *Obed Rest has six men digging. In the evening the dead sit along t
 **Hesper Slant:** Four thousand widows. I threw a pot at the wall. It was my pot.  
 **Hesper Slant:** So the tombs are ours. Obed wants the one with the view.
 
-Given: **Not Paid, Three Times** (offhand). *A tally of wages, in nine thousand hands. The last column is empty, and quite clean.*  
+Given: **Not Paid, Three Times** (offhand). *A tally of wages, in seven thousand hands. The last column is empty, and quite clean.*  
 On the tablecloth: "Forenoons. The hour that has the light from the left."  
 From now on: We still sing it. You cannot bury people to nothing.  
 In the book: *Sunscorch owns ten pyramids. Nobody has told the kings. The bill is still sung at every burial, and people still cry at the beer.*
@@ -262,7 +262,7 @@ In the book: *Sunscorch owns ten pyramids. Nobody has told the kings. The bill i
    *The dogs get up, and go to the other side of the square.*  
    **Prosper Stint:** Write down: nothing, so far.  
    *Somebody knocks. Three times, from below, and not at all loudly.*  
-   **Prosper Stint:** It has come up a step. I have half a loaf at home. RUN!
+   **Prosper Stint:** It is a step higher! Bugger the sum! I have bread at home. RUN!
 2. **In the right order**: Lay the table, in the right order
    *Cut into the rim: the cloth, the bread, the cup. The light last.*
 
@@ -279,17 +279,17 @@ In the book: *No evening in Sunscorch has gone without. The man who wanted to pu
 
 `s_directly_2` · Directly (Sent by somebody) · Sunscorch Oasis · needs lvl 25; done s_directly
 
-<sub>An old servant is standing in for half the town, for a man on his way to be hanged among others, and has no hour left in which to find the street he was sent to.  Leaves: anger, which breaks a stool and has nowhere else to go.  A bazaar comedy with a cold floor. True: on the sheet above his own somebody wrote: send nobody, say that we have. Hesper and the hero keep it from him. (He knows. He says so in s_directly_3.)  Believed: a rubbed-out address can be read, and then he will get there.</sub>
+<sub>An old servant is standing in for half the town, for a man on his way to be hanged among others, and has no hour left in which to find the street he was sent to.  Leaves: anger, which breaks a stool and has nowhere else to go.  A bazaar comedy with a cold floor. True: on the sheet above his own somebody wrote: send nobody, say that we have. Hesper wants it kept from him, and the hero decides. (He knows. He says so in s_directly_3; whoever read it to him hears it then in other words: directly_told.)  Believed: a rubbed-out address can be read, and then he will get there.</sub>
 
-**Directly:** Forgive me, I cannot bow. It is the noose.  
-**Directly:** The gentleman had an appointment. He will be back before the drop, he says.  
-**Directly:** A lady here can read what has rubbed off this paper. Only in the forenoon.  
-**Directly:** I am never free at that hour.
+**Directly:** Forgive me, I cannot bow. I am holding this noose for a gentleman.  
+**Directly:** He will be back before the drop, he says.  
+**Directly:** This paper says where I am really expected. The address has rubbed off.  
+**Directly:** A lady here could read it. But I am never free.
 
 **[ Take that off your neck. ]** or [ Another time. ]
 
 1. **In the right order**: Give them back what he is holding
-   **Directly:** The noose first. Then the queue. The awning last, or it falls on her.
+   **Directly:** The noose first. Then the queue. The awning last. There is a lady under it.
    **Directly:** How light I feel. I had forgotten that I have arms.
 2. **Hand over**: Take his paper to Hesper Slant (a paper, folded very small)
    **Hesper Slant:** Flat. Flatter. Now let the sun lie down on it.  
@@ -300,11 +300,21 @@ In the book: *No evening in Sunscorch has gone without. The man who wanted to pu
    *She breaks her pen. Then she breaks the stool.*  
    **Hesper Slant:** A thousand years that man has looked! They had a whole palace, the bastards!  
    **Hesper Slant:** I could not read it. Tell him that. There was a cloud.
+4. **Go and see**: Go back to him with the paper
+   **Directly:** How quick you are. I have only been given a goat to hold.  
+   **Directly:** Did she find the address?
+5. **A choice**
+   - **[ Say that there was a cloud ]** It is what she told you to say. He will go on looking. *(what the hero does alone)*
+     **Directly:** Ah. There so often is.
+   - **[ Read it to him ]** Send nobody. Say that we have. Make it sound kind.
+     *He takes the paper back, and folds it very small.*  
+     **Directly:** That is very like him. He would not want me to worry.
+     at the end: **Directly:** Thank you. Most people tell me that there was a cloud.  
+     at the end: **Directly:** Would you pass me the noose?
+     afterwards: Directly has been told that nobody was to be sent. He thanked you, and asked the next person the way.
 
 **The end** (back with Directly)  
-**Directly:** Did she find the address?  
-**YOU:** There was a cloud.  
-**Directly:** Ah. Could she read any of it?  
+**Directly:** Could she read any of it?  
 **YOU:** That it should be kind.  
 **Directly:** That is very like him. Would you pass me the noose?
 
@@ -332,7 +342,8 @@ In the book: *Directly holds an awning, two goats and somebody's place at the ga
 3. **Overhear**: In at the chapel door (at The Great Hunt: The Scarab Emperor)
    *Bones in every pew. In the first, an old woman in a veil.*  
    **Clemence Pew:** You are late.  
-   **Clemence Pew:** He had just asked if anybody objects. Then he died.  
+   **Clemence Pew:** The organist played on for a week. It was his elbow, mostly.  
+   **Clemence Pew:** The priest had just asked if anybody objects. Then he died.  
    **Clemence Pew:** I have sat here since. Nobody has.  
    **Hal Merriday:** Does anybody?  
    **YOU:** Nobody.
@@ -350,7 +361,7 @@ In the book: *Hal Merriday and Clemence Pew live by the second well. He gets up 
 
 `s_evening` · Micah Trestle (Lays tables) · The Forsaken Wilds · needs lvl 5
 
-<sub>A shy man has come nine hundred miles to collect an evening from a woman, and has lost the table for it.  Leaves: warm.  A love story, laid for two. (Begins the town's rule: at home everybody has one evening a year on which it is their turn to lay a table for the third well. s_supper goes on with it.) True: he does not want her turn at the well made good; he laid it for her nine times, in saffron, and it was never for the well; the tenth came up untouched, and something knocked until morning, and he has come to save her life.  Believed: she ran off from a debt and he is the collector.</sub>
+<sub>A shy man has come nine hundred miles to collect an evening from a woman, and has lost the table for it.  Leaves: warm.  A love story, laid for two. (Begins the town's rule: at home everybody has one evening a year on which it is their turn to lay a table for the third well. s_supper goes on with it.) True: he does not want her turn at the well made good; he laid it for her six times, in saffron, and it was never for the well; the seventh came up untouched, and something knocked until morning, and he has come to save her life.  Believed: she ran off from a debt and he is the collector.</sub>
 
 **Micah Trestle:** Have you seen a table go by? It was laid.  
 **Micah Trestle:** I put it down to ask the way, and somebody walked off with it.  
@@ -367,11 +378,12 @@ In the book: *Hal Merriday and Clemence Pew live by the second well. He gets up 
    *(arrived)* *It is through. There is a goblin in the gravy. He is not moving.*
    *(broken)* *It is firewood with a spoon on it. The salt is safe.*
 2. **Overhear**: Hear whether she pays (at Herrington Hollow)
-   **Zahra:** It was my turn to feed it, and I ran. That is nine years ago.  
+   **Zahra:** It was my turn to feed it, and I ran. That is seven years ago.  
    **Micah Trestle:** I laid it for you. Every year. In saffron.  
    **Zahra:** That is a great deal of saffron for a hole in the ground.  
    **Micah Trestle:** It was not for the hole.  
    **Micah Trestle:** This year it sent yours back. Then it knocked until it got light.  
+   *All three of you look round at the well.*  
    **Zahra:** Give me the table.
 3. **Stay**: Let the table down the well of the Hollow (12 seconds)
    **Bramble:** What have you given it? It has stopped talking.  
@@ -402,8 +414,8 @@ In the book: *There is a second stool behind the spices in Herrington Hollow. No
    **Directly:** You are sitting. Then it is you. I have come to relieve you.  
    **YOU:** I only sat down.  
    **Directly:** Ah. It is never the gentleman. I always hope.  
-   **Directly:** They wrote: my man will be with you, Directly. That is my name.  
-   **Directly:** I was to sit for him an hour. The address has rubbed off.
+   **Directly:** I was to sit for him an hour. The address has rubbed off.  
+   **Directly:** They wrote: my man will be with you, Directly. That is my name.
 2. **Find**: Put him on the roster
    **Directly:** The sentry here will not go. I am not on his list.
    *Under relief there is nothing, all the way back to the sealing.*
@@ -432,14 +444,14 @@ In the book: *The sentry on the Black Stair has been relieved. The man who did i
 
 **Isidore Plumb:** It is you! Do not stand there. Walk about. You are spoiling the line.  
 **Isidore Plumb:** A red point on our dome goes where you go. I draw it.  
-**Isidore Plumb:** Last month it was no goose. I keep that one turned to the wall.  
+**Isidore Plumb:** Last month it was a cock. Not the bird. It is turned to the wall.  
 **Isidore Plumb:** This time it is very nearly a goose. It only wants a beak.
 
 **[ I will walk you a beak. ]** or [ Draw somebody else. ]
 
 1. **In the right order**: Walk him a beak
-   **Isidore Plumb:** Left of the angel. Round the king. Back. Hold still at the end.
-   **Isidore Plumb:** That is not a beak. That is last month's picture all over again!
+   **Isidore Plumb:** The angel first. Then the king. Back to the post. Stop at the stones.
+   **Isidore Plumb:** A beak at last, and not last month again! It has a nail on it.
 2. **Let time pass**: Go on as you were. He is drawing (1 places finished elsewhere)
 3. **Find**: Look at the sheet he has drawn (at Herrington Hollow)
    *One red line, from your first step to this one. It has five of something.*
@@ -468,6 +480,7 @@ In the book: *Under a dome in the south somebody waves at a red point, every cle
 
 **Toby Carat:** Softly. I am here for a king. I may not say which.  
 **Toby Carat:** He wants the crown copied, to have it when it is not his turn.  
+**Toby Carat:** Put to bed, I hear? They all got up again, to see who had. *(only with s_directly_3)*  
 **Toby Carat:** So do the other nine. Each has begged me not to tell the rest.  
 **Toby Carat:** I came with one crown. I have eleven. I put them down together.
 
@@ -656,7 +669,7 @@ In the book: *Barty Skerritt stands in salt to the belt. Every evening somebody 
 
 **Perkin Dozen:** ...and six. Quickly. I have until the next one.  
 **Perkin Dozen:** Somebody has to count. I have never dared to see what happens otherwise.  
-**Perkin Dozen:** ...and seven. I have not slept since the spring.  
+**Perkin Dozen:** ...and seven. I have not slept since spring. At four million I wet myself.  
 **Perkin Dozen:** Can you count?
 
 **[ I can count. ]** or [ Not today. ]
@@ -677,7 +690,7 @@ In the book: *Barty Skerritt stands in salt to the belt. Every evening somebody 
      **Perkin Dozen:** Then what was I for?
      at the end: **Perkin Dozen:** I lay down and listened. It was doing very well without me.  
      at the end: **Perkin Dozen:** I count birds now. There are none. It is restful.
-     afterwards: Perkin Dozen sleeps nine hours. When he wakes he goes and looks at it, as one looks in on a child.
+     afterwards: Perkin Dozen sleeps ten hours. When he wakes he goes and looks at it, as one looks in on a child.
      on the tablecloth: "Whenever you like. But I shall not count it."
 
 **The end**  
@@ -704,7 +717,7 @@ In the book: *Perkin Dozen has not missed one. He has asked for you, in case he 
    **Philippa Stave:** That is Edmund. He always rushed.  
    **Philippa Stave:** Before the lightning the dune sings. It strikes on the last note.  
    **Philippa Stave:** Seven pupils. Seven sheets. All the same, and all of them stop there.  
-   **Philippa Stave:** Of Harriet we have the bow and one ear. A good ear.  
+   **Philippa Stave:** Harriet asked whether there was a repeat. There was.  
    **Philippa Stave:** I am told that you get up again.  
    **YOU:** So far.
 2. **Hold the place**: Stand where it sings, to the end (30 seconds)
@@ -745,12 +758,13 @@ In the book: *At the edge of the Storm Sands sits Philippa Stave with a clean sh
    **YOU:** Sit down. I will stand.  
    **Directly:** Nobody has ever said that.  
    **Directly:** I know what was on that sheet, you know. I was holding the lamp.  
+   **Directly:** You read it out so nicely. I knew it. I was holding the lamp. *(only with directly_told)*  
    **Directly:** He said: say that somebody is coming. There was only me in the room.  
    **Directly:** So I went.
    *He unties the string and eats half of it, very slowly.*
 
 **The end**  
-**Directly:** I have one tooth left. I went to the tooth puller for nine gentlemen.  
+**Directly:** I have one tooth left. I went to the tooth puller for seven gentlemen.  
 **Directly:** It would do for the egg. But I have kept the egg for the gentleman.  
 **Directly:** Good. That was the hour. Somebody is expecting me.
 
@@ -765,12 +779,12 @@ In the book: *Directly went on in the evening, with a cushion, half a lunch and 
 - **Hendry Fuller** (`hendry_fuller`), Has something for the water seller. man of fifty burnt black by the sun, neat rags, a slate round his neck, lips pressed shut, both cheeks as round as apples *Good evening! Good evening. I have twenty-two years of them. / Somebody told me a joke, out there. I laughed yesterday. It had kept.*
 - **Merle Tamarisk** (`merle_tamarisk`), Buys bones back from the road. broad woman of sixty in a hide skirt, sleeves rolled, wire and pliers in her belt, a man of bones hung over one shoulder like washing *That is a knee. He had two. I have five. / One part never turned up. I cannot say that I looked for long. / Things come up clean from the third well. I have thought of sending him.*
 - **Vetch Amory** (`vetch_amory`), Glass, ground fine. thin man of forty, leather apron white with glass dust, a patch over the left eye, the right one red from want of sleep *A good glass shows what is there. I make them a little worse now. / Do not lean over the third well. One of us is enough.*
-- **Neville Noon** (`neville_noon`), Shade, by the hour. stout man of seventy in a striped coat, twelve furled parasols on his back like quills, ink on his fingers; he always stands in the sun himself *That is not shade. That is next to shade. Half price. / It washes up, down the third well. I wish that my tenants did.*
+- **Neville Noon** (`neville_noon`), Shade, by the hour. stout man of seventy in a striped coat, twelve furled parasols on his back like quills, ink on his fingers; he always stands in the sun himself *That is not shade. That is next to shade. Half price. / I peel. The long strips I put by. People need something to tie things with.*
 - **Obed Rest** (`obed_rest`), Gravedigger, nothing to do. big slow man of forty-five, clean hands, sand to the knees, a spade worn as thin as a spoon, a towel over one arm *I lay them down whole. They get up in whatever order it comes. / I wash them in Dessa's water. She asks for it back. / The third well is deeper. I do not like it. Somebody is showing off.*
 - **Hesper Slant** (`hesper_slant`), Reads pegs, one hour a day. lean woman of fifty-five, hair cropped on the left so that it throws no shade, wax tablets at her belt, one cheek burnt and the other pale *You are in my light. I have one hour. I have bitten people for less. / The third well has pegs round it. I never have the light. I say.*
 - **Prosper Stint** (`prosper_stint`), Keeps the ledger of the market. narrow man of fifty buttoned to the chin in all that heat, a ledger chained to his wrist, a reed pen behind each ear *Fingers I enter under losses. Only the thumbs go under tools. / The third well is under sundries.*
 - **Hal Merriday** (`hal_merriday`), Getting married. wiry man of sixty with the legs of a runner, a wine-red wedding coat let out with four different cloths, sandals worn through, a dry flower in the buttonhole *It will be Friday. It is always going to be Friday. / Our wedding supper went down the third well. It was getting cold.*
-- **Clemence Pew** (`clemence_pew`), Waiting, in the front row. woman of fifty-nine in a veil gone yellow, upright in a pew among bones, a bag on her knees with both hands on it *I kept his place. People would have sat in it. / The organist played on for a week. It was his elbow, mostly.*
+- **Clemence Pew** (`clemence_pew`), Waiting, in the front row. woman of fifty-nine in a veil gone yellow, upright in a pew among bones, a bag on her knees with both hands on it *I kept his place. People would have sat in it. / I sweated clean through this veil, the first summer. Now it stands up alone.*
 - **Directly** (`directly`), Sent by somebody. old servant, thin and very upright, white gloves gone grey, a cushion under one arm, a small lunch tied up with string, a folded paper in the breast pocket; he dusts a thing before he sits on it *Forgive me. You would not happen to be waiting for somebody? / It was only to be the hour. I am so sorry to be late.*
 - **Sentry Lowe** (`sentry_lowe`), Has not been relieved. dead soldier in a kettle helmet, candle wax on the brim, at attention more from habit than from muscle *Nobody passes. Nobody has tried. / I could do with a sit.*
 - **Ansel Crank** (`ansel_kept`), Works the third well. short wide man of fifty with enormous forearms, wool in both ears, who never once turns his back on the wheel *I sit up with Vetch now. He watches the well. I do not ask. / It took the bucket on Sunday. Vetch said: let go. So I let go.*
@@ -781,15 +795,15 @@ In the book: *Directly went on in the evening, with a cushion, half a lunch and 
 - **Toby Carat** (`toby_carat`), Runs errands for a king. plump young man with too many rings, holding a clinking sack shut with both hands, forever looking behind him *I am not here. / If anybody asks, it is turnips.*
 - **Mother Ferrule** (`mother_ferrule`), Gilds. Has for a long while. old woman of the forge in leather to the chin, gold leaf in every wrinkle, two fingers short *Gold is thin. That is the use of it. / I have made one too many of most things.*
 - **Wim Dipper** (`wim_dipper`), Fetching ice. lanky lad of seventeen from the south in two coats, one over the other, blue nose, a wet sack over his shoulder *It was as big as me when I set out. It always is. / Where I come from they think that it is a story. Hard water.*
-- **Ruda Hock** (`ruda_hock`), Camel surgeon. stocky woman of forty, arms bare to the shoulder, a needle as long as a hand behind one ear, tar on everything *It is one stitch. The last one did not complain. He was a camel. / No beast drinks from the third well. No beast will say why.*
+- **Ruda Hock** (`ruda_hock`), Camel surgeon. stocky woman of forty, arms bare to the shoulder, a needle as long as a hand behind one ear, tar on everything *It is one stitch. The last one did not complain. He was a camel. / A camel spat in my mouth at noon. I said thank you.*
 - **Private Hobb** (`private_hobb`), On the noon watch. legionary dead for a thousand years and dried brown, scale shirt, tall shield, one hand over his eyes; his shadow is a spot between his boots *All quiet. My nose came off at noon. It is still noon. / It is a good post. It gets the sun.*
 - **Ada Winnow** (`ada_winnow`), Holds a parasol. woman of seventy, brown and dry as a date, a faded striped parasol held out at arm length over a block of amber and never over herself; the right arm is twice as thick as the left *Neville has sent a chair, and a boy, and a bill for the chair. / Go round by the other side, would you? He is looking that way.*
 - **Ada Winnow** (`ada_free`), Sits in the sun. the same woman without the parasol, both arms hanging *He told me to move. So I have moved. It is nice here. / I never know where to put my arms.*
 - **Col Winnow** (`col_winnow`), Nineteen. boy of nineteen in a drover shirt, both arms thrown out, mouth open in a shout, set in honey-coloured amber; from behind one sees the tooth of something very large *Look out! / Behind you!*
 - **Letty Skerritt** (`letty_skerritt`), Married to that one there. woman of fifty in a good bonnet, a basket on her arm, dry to the hem; she stands in a finger of water, and the water has not noticed *I only went for help. Four years, you great lump! / It was further than it looked. Everything is, here.*
-- **Barty Skerritt** (`barty_skerritt`), Said that he would wait. man of fifty-five, hat held in both hands, white salt in steps from his boots to his knees, and later to his belt *I said that I would wait here. / It is quite comfortable. It has had my toes. I do not miss them.*
-- **Perkin Dozen** (`perkin_dozen`), Counting. small unshaven man, eyes like two holes in a cloth, a knotted rope that runs off behind him out of sight, lips always moving *...and nineteen. I go between two ticks. It has made me very quick. / ...and twenty. That was a good one.*
-- **Perkin Dozen** (`perkin_slept`), Not counting. the same man shaved, and without the rope *Nine hours. I dreamt that somebody else was doing it. / I went back to look. It has not missed me.*
+- **Barty Skerritt** (`barty_skerritt`), Said that he would wait. man of fifty-five, hat held in both hands, white salt in steps from his boots to his knees, and later to his belt *I said that I would wait here. / It is quite comfortable. Below the knee I have no opinion.*
+- **Perkin Dozen** (`perkin_dozen`), Counting. small unshaven man, eyes like two holes in a cloth, a knotted rope that runs off behind him out of sight, lips always moving *...and four. I go between two ticks. It has made me very quick. / ...and five. That was a good one.*
+- **Perkin Dozen** (`perkin_slept`), Not counting. the same man shaved, and without the rope *Ten hours. I dreamt that somebody else was doing it. / I went back to look. It has not missed me.*
 - **Mungo Dale** (`mungo_dale`), Owes Linus a copper. old gentleman in a quilted green gown in the painted doorway of a tomb, waving a handkerchief across the gorge *I owe him. It is the one thing that I am sure of. / There is Linus. Wave, would you? I would not like him to think.*
 - **Linus Coll** (`linus_coll`), Owes Mungo a copper. old gentleman in the same gown in red, in the doorway opposite *Mungo has lit his lamp. He always lights it first. It is too much. / He waved twice this morning. I have had to wave three times.*
 - **Philippa Stave** (`philippa_stave`), Teaches music. straight-backed woman of sixty, copper pins in her hair, a baton, seven singed sheets pinned to her coat *Do not hum. It hears that, and goes up. / Lucas came in too early. He is all over that dune. Four out of ten.*
@@ -798,5 +812,5 @@ In the book: *Directly went on in the evening, with a cushion, half a lunch and 
 - **Soft Piran** (`soft_piran`), Waits for news of his bones. man of fifty without a bone in him, folded in a laundry basket with his hat on top, very clean *Mine went home without me. There was no quarrel. They just got up. / I do not want them back. I want to know that they are warm. / Could you turn me over? Thank you. I like to see who is coming.*
 - **Gil Foremost** (`gil_foremost`), Leads the blind. first of a row in white veils, one hand out before him, another man holding on to his coat *Do not tell the others, but I cannot see either. / They hold on so nicely. I do not like to say.*
 - **Will Hindmost** (`will_hindmost`), Walks last. last of the same row, veil pushed up on his forehead, a fistful of the coat in front *I can see, you know. I steer him from back here, by the coat. / Do not tell him. He is so proud of it.*
-- **Minnie Sheet** (`minnie_sheet`), Makes the beds. thin woman in a grey apron, arms full of linen, a candle that burns black *Nine hundred beds every night. Nobody has ever complained. That worries me. / The hours after midnight nobody wanted. I knew them already. I had twins.*
+- **Minnie Sheet** (`minnie_sheet`), Makes the beds. thin woman in a grey apron, arms full of linen, a candle that burns black *Four hundred beds every night. Nobody has ever complained. That worries me. / The hours after midnight nobody wanted. I knew them already. I had twins.*
 

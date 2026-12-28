@@ -30,3 +30,28 @@ By the final text of `round1_canon.md`. Nothing was played. *Untouched* means th
 | the book | designer, story: eight quests given in Cloudharbour | Not done: `need`s and places hang on it. Three of them now lead out of the town. |
 | the book | comedy: Croft and Ottery, a farce nobody has written | Not done: that is a new quest, not a cure. |
 | the book | *One* for *I* and *you* | Done everywhere in speech. |
+
+## After round two
+
+Still nobody has played these: the examiner has lived through every quest on paper. Cloudharbour is not built.
+
+| id | who asked | what was done |
+|---|---|---|
+| `y_rope` | story: a signed answer cannot be burnt | Done, as the story editor wrote it. The tobacco burns, the paper does not. The knot holds, the rope goes. She still has not noticed him, only his pipe, and the book says so. The boots come off with the knots tied. Seven years |
+| `y_rope` | story, design, bus: my own foot never slips | Done in words: your foot goes over the edge, and she has you by the collar. A real fall: not done, no step can do it |
+| `y_weight` | design REJECT: across the town, and over after two steps | Done: `to: 'house'`, and he talks as he lifts, not on the way (`carry` has no `on`). "She used to do it in a temper." **Cloudharbour needs a `house_cottage` on the far side**, or it is two steps again |
+| `y_feathers` | bus REJECT: which he? | Done: "The old one up there burns his own, for light." She asks who, and is told. Story wanted less said after the wing has burnt: the bus was right, it could not be understood |
+| `y_tea` | comedy VETO: an old joke with a cross behind it | Done: "I own this mile! And the next! And the. Is that ground?" |
+| `y_tea` | story: the pirate belongs to nobody | Done: he wants the first cup, or he pisses in it. The leg of the cook's brother is out |
+| `y_tea` | design: clouds past the rail while the valves turn; bus: too many names | Not done: the first is a picture for whoever builds the town; the names each have one line, and are liked |
+| `y_brawl` | design: does a duel in a town work | It does now; the note above the quest says so. She calls them lying bastards |
+| `y_fluke` | comedy: two ears in one book | Done: a jar of goblin, and pickles. Bus, one step less: not done, the waiting is the nine miles |
+| `y_scare` | bus: who has cinders in his hat? | Done: "Our scarecrow" |
+| `y_holds` | bus: the button answers the old question | Done: "Yes. Somebody does" |
+| `y_queue` | the whole: mouths, nines | Done: Sir Baldric has found his arse. Twenty-three corners |
+| `y_star` | the whole: last lines that explain | Done: the end of the sentence in the book is cut |
+| `y_forty`, `y_wadding` | design: not both on one visit | Not done: which offers come together is the engine's |
+| `y_moneyback`, `y_wish` | `where: 'here'` | Done: the packs lie on one rack; the ice is carried from where it was broken |
+| the book | nines | Hannah Pike has been to the office seven times. Nine decks, nine miles and Davy, aged nine, stay: other books know them |
+| the book | comedy: Croft and Ottery; Cosmo made to come down | Not done: new quests, not cures |
+| `y_forty`, `y_wadding`, `y_quilt`, `y_wish` | hands off | No line touched but the number of visits to the office |

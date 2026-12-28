@@ -193,7 +193,7 @@ In the book: *Hob Marrable has had his letter. He still turns into a stump when 
 **[ I will ask them at home ]** or [ You could tell me ]
 
 1. **Go and see**: Catch Old Tobin, who has seen you (at Herrington Hollow)
-   **Tobin:** Your name? It is.  
+   **Tobin:** Eighty years old, and I ran. Your name? It is.  
    *He opens his mouth. He puts his pipe in it.*  
    **Tobin:** It is a good one. That is all that I can tell you.
 2. **Overhear**: Hear what they say at the gate (at Herrington Hollow)
@@ -232,7 +232,7 @@ In the book: *Fifty-nine people know what you are called. Every one that you ask
 
 **[ Take the other end ]** or [ I cannot carry him ]
 
-1. **Carry**: Carry the other end. Set down: {n} times (stretcher)
+1. **Carry**: Carry the other end. Set down: {n} times (at Leechwater or The Reedmaze or Drownmill; stretcher)
    *(setting out)* **Emmet Sallow:** Left foot first. He likes to be told.  
    **The Man Carried:** Is my other leg coming? It had the good sock on.  
    **Emmet Sallow:** It is following. Do not look round.
@@ -401,6 +401,13 @@ In the book: *Marrin Teague greets every one of them on the stair.*
    **Captain Roderick Vane:** On the Thursday there came a letter.  
    *He has gone under the table. There is a blanket there, and a cup.*  
    *You sit down on the floor beside him.*
+4. **A choice**
+   *He has not noticed. The cloth is worn white under it.*
+   - **[ Lay yours beside it ]** He need not hold that row by himself. *(what the hero does alone)*
+     *He moves over. There is room for two. There always was.*
+   - **[ Lift it off ]** He will have to see what is written there.
+     **Captain Roderick Vane:** Nothing. I thought so. I have been keeping it free for them.
+     afterwards: The captain holds his cup with both hands on Thursdays. The row is empty, and everybody can see it.
 
 **The end**  
 **Captain Roderick Vane:** Put: empty. Somebody is sure to turn up.  
@@ -924,9 +931,15 @@ In the book: *A captain who once held a keep for four days, waiting for somebody
    **Lisandra:** He needs somebody who says the words. I have mended every one of you.  
    **Lisandra:** I did the cuffs, and I said nothing.  
    **Lisandra:** I thought: let this one sit down. Then mine can come home.  
-   *The needle has stopped.*  
-   **YOU:** Is it done?  
    **Lisandra:** It has been done for years. I unpick it on Fridays.
+3. **A choice**
+   *One stitch is open. It is a small one.*
+   - **[ Let her close it ]** Then she has nothing left to do on Fridays. *(what the hero does alone)*
+     **Lisandra:** There. It will outlast you. They all have.
+   - **[ Take the arm away ]** You would have to come back for that stitch.
+     **Lisandra:** On Friday, then.  
+     *She has written it down before you are out of the door.*
+     afterwards: One stitch is open in your left sleeve. Nobody goes up a hundred floors with that, unless they mean to come down again.
 
 **The end**  
 **Lisandra:** A hundred floors. And I have nothing to wear.  
@@ -1080,6 +1093,7 @@ In the book: *Nobody said that they were sorry. They did the washing-up, all of 
 <sub>The watch holds, but for one hour in the week, and one night the hero stands it.  Leaves: one is a little afraid, and content. A night watch. True: what knocks only wants to know that somebody is in.  Believed: it wants to get out.</sub>
 
 **Captain Roderick Vane:** We hold. A hundred people are not a chair, but we hold.  
+**Captain Roderick Vane:** You have sat in it. Was it soft? No. Do not tell me. *(only with l_sat)*  
 **Captain Roderick Vane:** It leaks a little round the edges. That is what you have out there.  
 **Captain Roderick Vane:** And one row is empty. You know which. Nobody ever takes it.  
 **Captain Roderick Vane:** I would, but I am asleep by then. I sleep now. It is delightful.

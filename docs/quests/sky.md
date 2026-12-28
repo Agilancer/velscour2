@@ -88,8 +88,8 @@ In the book: *Martha Dunnock pulls three times now.*
 
 <sub>An old woman cannot eat while the scarecrow stands out there, because he wishes people good evening.  Leaves: warm hands.  A fairy tale with soup. True: he is an angel who could not bear to be asked any more and went where nobody asks; and he hears the one prayer that is said for him, every night, by her.  Believed: he is a madman, or straw.</sub>
 
-**Hettie Barley:** He has got cinders in his hat again.  
-**Hettie Barley:** Jem says he is a scarecrow. A scarecrow does not wish you good evening.  
+**Hettie Barley:** Our scarecrow has got cinders in his hat again.  
+**Hettie Barley:** Jem says leave him be. But a scarecrow does not wish you good evening.  
 **Hettie Barley:** Four years he has stood there. I pray for him every night.  
 **Hettie Barley:** Take him his soup. The crows never let me past. Look at my ankles.
 
@@ -218,7 +218,7 @@ In the book: *The ironclad misses rather often now. Before every broadside an ol
 **Hannah Pike:** She sang. He has put down that she sang.  
 **Hannah Pike:** There are twenty-five others in here. I had better go round.
 
-Given: **Walking Boots, Worn Flat** (boots). *They have been to the office nine times. After that they went to twenty-five doors.*  
+Given: **Walking Boots, Worn Flat** (boots). *They have been to the office seven times. After that they went to twenty-five doors.*  
 On the tablecloth: "After the twenty-fifth door. I am at the fourth."  
 From now on: They all ask the same thing first. Then I read them their line.  
 In the book: *Hannah Pike goes from door to door with one page. He had every name right. She cannot forgive him that.*
@@ -245,7 +245,8 @@ In the book: *Hannah Pike goes from door to door with one page. He had every nam
    **Zadok Sill:** We drop our dead through that hatch. I have done it for everybody.  
    **Zadok Sill:** I said that I had done it for her. I only oiled the hinges.
 3. **Carry**: The wind has turned. Take her across with him
-   *(setting out)* **Zadok Sill:** You take the head. I know what the feet are like.
+   *(setting out)* **Zadok Sill:** You take the head. I know what the feet are like.  
+   **Zadok Sill:** Right across, to the far rail. She used to do it in a temper.
    *(arrived)* **Zadok Sill:** There. She was never any trouble. She was a terrible cook.
 4. **A choice**
    **Temperance Dram:** A hundred and nine. That is Euphemia Sill.  
@@ -330,8 +331,8 @@ In the book: *There has not been one complaint.*
 **[ It is somebody. ]** or [ I could not say. ]
 
 1. **Find**: See what has come up on the chain
-   *A jar of plums, grey socks for very big feet, and a goblin's ear.*
-   **Abner Fluke:** Nobody ever gave me an ear before.
+   *A jar of plums, socks for very big feet, and a jar of goblin.*
+   **Abner Fluke:** Nobody ever made me pickles before.
 2. **In the right order**: Hang the other anchors on the far side
    *Miss Dram, not looking up: the small one, the long ones, then the heap.*
    **Temperance Dram:** Straight. I do not say it is allowed. I say it is straight.
@@ -372,10 +373,10 @@ In the book: *Abner Fluke went nine miles down his own chain, and has stayed. Th
 1. **Go and see**: Ask the cook for hot water
    **Oswald Skim:** We are too high. Water boils here before it gets hot.  
    **Oswald Skim:** A mile further down it would take the skin off you.  
-   **Oswald Skim:** Black Tolland owns that mile. He took my brother's leg, as a toll.
+   **Oswald Skim:** Black Tolland owns that mile. He wants the first cup of everything.
 2. **A named foe**: Clear the mile below the town (at The Islands Adrift; Black Tolland, "Owns the Mile Below": a Bosun Grell Halfpint, who is tied to something)
-   *(rises)* My air! You pay by the breath! You owe me for that one!
-   *(falls)* I can see my house from. Oh.
+   *(rises)* My mile! My air! The first cup is mine, or I piss in it!
+   *(falls)* I own this mile! And the next! And the. Is that ground?
 3. **In the right order**: Let the town down, valve by valve (at Cloudharbour)
    **Reuben Tapp:** Let the gas out? For a cup of tea?  
    **Temperance Dram:** A cup is eight ounces. I have allowed for it.  
@@ -401,20 +402,18 @@ In the book: *On the first of the month Cloudharbour goes down a mile. Nobody sa
 
 `y_rope` · Found · Cloudharbour
 
-<sub>A gas fitter has said good morning to the knot woman for nine years, and she has never once noticed him.  Leaves: a laugh that one did not see coming.  A farce about a wish. (The one quest of this book with a letter to the castle in it.) True: he asked that her knots should never come undone, and offered not to be noticed; both were granted. She has not had her boots off since.  Believed: he is shy and she is deaf. The answer is in his pipe, which is why it is cold.</sub>
+<sub>A gas fitter has said good morning to the knot woman for seven years, and she has never once noticed him.  Leaves: a laugh that one did not see coming.  A farce about a wish. (The one quest of this book with a letter to the castle in it.) True: he asked that her knots should never come undone, and offered not to be noticed; both were granted, and both stay granted: what V. has signed does not burn. But smoke may be noticed, and a rope may part where the knot holds. She has not had her boots off since.  Believed: he is shy and she is deaf. The answer is in his pipe, which is why it is cold.</sub>
 
 *A new rope with a ribbon round it. It has lain here for days.*  
 **Reuben Tapp:** Good morning. Oh. You can hear me.  
-**Reuben Tapp:** Nine years I have said good morning to Miss Bight. She says: windy.  
+**Reuben Tapp:** Seven years I have said good morning to Miss Bight. She says: windy.  
 **Reuben Tapp:** I fell down the hatch in front of her. She shut it. Draughty.  
 **Reuben Tapp:** Would you tell her that there is somebody here?
 
 **[ I will tell her. ]** or [ You might speak up. ]
 
 1. **Overhear**: Stand by while he says good morning
-   **Reuben Tapp:** Good morning, Miss Bight.  
-   **Lavinia Bight:** Wind is getting up.  
-   **Reuben Tapp:** I have brought you the good hemp.  
+   **Reuben Tapp:** Good morning, Miss Bight. I have brought you the good hemp.  
    **Lavinia Bight:** Somebody has left a rope here again.  
    **Reuben Tapp:** It has a ribbon on it.  
    **Lavinia Bight:** And litter.
@@ -429,26 +428,28 @@ In the book: *On the first of the month Cloudharbour goes down a mile. Nobody sa
    > **In red:** The knots will hold. And she will never notice you. V.
    **Reuben Tapp:** Would you have a light?
 4. **Find**: Light his pipe
-   *The paper burns first. Then the tobacco, which has waited.*
-   **Lavinia Bight:** Who is smoking? Here? Under the gas? You! Idiot!
+   *The tobacco burns. The paper does not. It has never been so clear.*
+   **Lavinia Bight:** Who is smoking? Here? Under the gas? You with the pipe! Idiot!
 5. **Hold the place**: She is over the rail. Hold the rope with him (30 seconds)
-   **Lavinia Bight:** It slips. It has never slipped. Who has been at my knots?  
+   **Lavinia Bight:** The knot holds. It is the rope that is going! Get the new one!  
    **Reuben Tapp:** I have her by the boot! The boot is coming off!  
    **Lavinia Bight:** Left hand! Left! Whoever you are, you are an idiot!
+   *Your foot goes over the edge. Nothing is under it. She has your collar.*  
+   **Lavinia Bight:** Two of them! Two bloody idiots on one rope!
 
 **The end**  
 **Reuben Tapp:** Idiot, she said. Three times. To my face.
 
-Given: **Boots, Slept In** (boots). *On for nine years. When they came off at last, she threw them at him.*  
+Given: **Boots, Slept In** (boots). *On for seven years. They came off with the knots still tied, and she threw them at him.*  
 On the tablecloth: "Whenever she goes over the rail. I have the other end." (Reuben Tapp)  
 From now on: You must excuse me. I am being shouted for.  
-In the book: *Lavinia Bight ties everything twice now. Reuben Tapp holds the other end, and is told that he is holding it wrong.*
+In the book: *Lavinia Bight has not noticed Reuben Tapp. She swears at a pipe all day. He is behind it, holding the other end, wrong.*
 
 ## The Table by the Door
 
 `y_brawl` · Beryl Tunn (Landlady of the Cloudy Tankard) · Cloudharbour
 
-<sub>The landlady wants her best table back from a brawl that has gone on since spring.  Leaves: a big soft bruise.  A wake that looks like a farce. True: they fight in turns, an hour each, to keep the chair of her father, who went over the side; and nobody has dared to tell her what for. She sees the cap, and knows.  Believed: it is about nothing, as such things are. (A duel in a town: nobody falls. If a builder cannot have it indoors, it goes on the landing outside the gate.)</sub>
+<sub>The landlady wants her best table back from a brawl that has gone on since spring.  Leaves: a big soft bruise.  A wake that looks like a farce. True: they fight in turns, an hour each, to keep the chair of her father, who went over the side; and nobody has dared to tell her what for. She sees the cap, and knows.  Believed: it is about nothing, as such things are. (A duel in a town: weapons are drawn, and nobody falls. The tables and the chair must leave the two of them room.)</sub>
 
 **Beryl Tunn:** Duck. Thank you. What will it be?  
 **Beryl Tunn:** That has been going on since spring. It has its own table.  
@@ -464,13 +465,13 @@ In the book: *Lavinia Bight ties everything twice now. Reuben Tapp holds the oth
    **Small Dutch:** From ten. Mind the chair!
 2. **A duel, nobody falls**: Take a turn. He has the hour till ten (Burl Bramley: a Cider-Press Brute)
    *(before it)* **Burl Bramley:** Your left. No, your other left. Mind the chair.
-   *(if you win)* **Burl Bramley:** Very nice. That was the good tooth. Same time tomorrow?
+   *(if you win)* **Burl Bramley:** Bloody hell. That was the good tooth. Same time tomorrow?
    *(if you lose)* **Burl Bramley:** Sit down. Put this on it. It is only a steak.
    **Burl Bramley:** Old Tunn went out to see to a rope. He said: one moment.  
    **Burl Bramley:** He fell. We keep his chair. Nobody dares to tell his girl.
 3. **Hand over**: Bring her what lay on the chair (the cap that lay on the chair)
    **Beryl Tunn:** That is his cap. I bought it for him. Who are you all?  
-   **Beryl Tunn:** You told me that he had gone down for beer.  
+   **Beryl Tunn:** You told me that he had gone for beer, you lying bastards.  
    *Twenty men look at their boots. Somebody spits out a tooth, quietly.*
 
 **The end**  
@@ -502,20 +503,20 @@ In the book: *The brawl goes on. On Mondays the landlady comes out from behind t
    **Amiel:** I am nearly there. I am so sorry about this!  
    *Far up something flares, white. Then it smells of burnt hair.*
 3. **Overhear**: Listen to who has come down for them
-   **Oriphel:** That was a wing. He burns his own, for the light. Five left.  
-   **Amiel:** He told me seven.  
-   **Oriphel:** He tells everybody seven. He pulls them with his teeth now.  
+   **Oriphel:** That was a wing. The old one up there burns his own, for light.  
+   **Amiel:** He told me that he had seven left.  
+   **Oriphel:** He tells everybody seven. It is five. He pulls them with his teeth.  
    **Amiel:** And these? Do hens burn?  
    **Oriphel:** They stink. He says that it is like having company.
 
 **The end** (back with Tabitha Roost)  
-**Tabitha Roost:** He burns them? He burns Marigold?  
-**YOU:** When yours run out, he goes back to his own.  
-**Tabitha Roost:** Not while I have a hen to my name. Who brought him up?
+**Tabitha Roost:** Somebody burns them? Burns Marigold? Who?  
+**YOU:** An old angel. When yours run out, he burns his own.  
+**Tabitha Roost:** Not while I have a hen to my name. And who looks after him?
 
 Given: **A Collar with Marigold in It** (shoulders). *One brown feather. Marigold has been told that it went to a good cause. She would like it back.*  
 On the tablecloth: "First thing. Three dozen of us are up, and one has sense."  
-From now on: I give him a sack and a half now. He thinks I cannot count. / Marigold has eaten somebody's ear. He may have the egg.  
+From now on: I give him a sack and a half now. He thinks I cannot count. / Marigold laid one on his head. He thanked her. He is still wearing it.  
 In the book: *Tabitha Roost lays a brown feather on top of every sack, so that whoever gets it has something to look at.*
 
 ## Four Hundred Hens
@@ -574,7 +575,7 @@ In the book: *Where the gold light used to be there is a lantern on a pole. Ever
    **Father Anselm:** I have something worse to ask.
 3. **A choice**
    **Father Anselm:** Sixty years I have prayed. Does anybody hear me?
-   - **[ Yes. It holds ]** He will go on as he is, and be content. *(what the hero does alone)*
+   - **[ Yes. Somebody does ]** He will go on as he is, and be content. *(what the hero does alone)*
      **Father Anselm:** Good. Then I will just finish this one.
      at the end: **Brother Herbert:** What did you say to him? No. Do not write and tell me.  
      at the end: **Brother Herbert:** He is humming.
@@ -598,7 +599,7 @@ In the book: *Brother Herbert has got as far as his knees.*
 
 `y_queue` · Edith Medlar (In the queue) · The Pearl Gates · needs done y_number
 
-<sub>A wife has kept her husband's place in the queue for heaven for two hundred years, and he only went to stretch his legs.  Leaves: one wants to take somebody's arm.  A comedy of errors with one corner that hurts. True: he found a gap nine corners on, and has kept it for her ever since; word of it came down the line and was about ducks when it arrived. Nobody says so until one stands in front of him.  Believed: he is lost, or has got ducks. (The knight whom the queue passed to the back piece by piece has put himself together again.)</sub>
+<sub>A wife has kept her husband's place in the queue for heaven for two hundred years, and he only went to stretch his legs.  Leaves: one wants to take somebody's arm.  A comedy of errors with one corner that hurts. True: he found a gap twenty-three corners on, and has kept it for her ever since; word of it came down the line and was about ducks when it arrived. Nobody says so until one stands in front of him.  Believed: he is lost, or has got ducks. (The knight whom the queue passed to the back piece by piece has put himself together again.)</sub>
 
 **Edith Medlar:** This place is taken. My husband is only stretching his legs.  
 **Edith Medlar:** Two hundred years. Arnold never could stand still.  
@@ -609,11 +610,11 @@ In the book: *Brother Herbert has got as far as his knees.*
 
 1. **Stay**: Stand on the mark for her (15 seconds)
    **Gamaliel:** Nobody will be called today! I say so every morning now.
-   **Mister Teasel:** There is word from her husband. It has come down nine corners of queue.  
+   **Mister Teasel:** There is word from her husband. It has come down twenty-three corners of queue.  
    **Mister Teasel:** It says: tell Edith that I have got us two ducks.  
    **Mister Teasel:** I would have told her. I stand behind her. We have never been introduced.
 2. **A named foe**: Somebody is pushing in (Sir Baldric, Reassembled, "Does Not Queue": a Tomb-Shield, who breaks open in three pieces)
-   *(rises)* I found my head! I found my legs! And I do not queue!
+   *(rises)* I found my head! I found my arse! And I do not queue!
    *(falls)* Not to the back. Not the back again!
 3. **Walk with**: Bring Arnold back to Edith
    *(setting out)* **Arnold Medlar:** I cannot leave. I am holding this place for my wife.
@@ -627,7 +628,7 @@ In the book: *Brother Herbert has got as far as his knees.*
 **Edith Medlar:** We have given up both. You can see the whole queue from over here.  
 **Edith Medlar:** The gentleman behind me has moved up one. He wept.
 
-Given: **Two Tickets, Stuck Together** (ring). *Nine corners apart for two hundred years. Now you cannot get a fingernail between them.*  
+Given: **Two Tickets, Stuck Together** (ring). *Twenty-three corners apart for two hundred years. Now you cannot get a fingernail between them.*  
 On the tablecloth: "Afternoons. We sit down in the afternoons now."  
 From now on: He has found a bench. He sat on it for a whole hour.  
 In the book: *Edith and Arnold Medlar have left the queue for heaven, arm in arm. Nobody had known that this was allowed.*
@@ -664,7 +665,7 @@ In the book: *Edith and Arnold Medlar have left the queue for heaven, arm in arm
 Given: **A Shawl with Ballads On** (shoulders). *Twelve years of stories, pinned on one by one. The newest is a single line: ask it how it is.*  
 On the tablecloth: "When it is properly dark. I have got to like it."  
 From now on: I tell it the one about the bishop, very quietly. It does not hear. / Sh. It is snoring. You can feel it in the road.  
-In the book: *One star over the Plane is dark for a few hours every night, and there is a rope across the road. It took twelve years, and ten minutes.*
+In the book: *One star over the Plane is dark for a few hours every night, and there is a rope across the road.*
 
 ## Make My Brother Go Away
 
@@ -732,7 +733,7 @@ In the book: *Temperance Dram has crossed out one line and written in another. I
 - **Hettie Barley** (`hettie_barley`), What is left of a farm. thin quick woman of sixty-eight, a man's coat, a ladle through her belt, always looks past you at the field *Jem says leave him be. Jem says that about the roof. / That was somebody's uncle, through the roof. Dead, but in a good suit. / A head flew over and shouted eleven. Grandfather got up. He wanted breakfast.*
 - **Jem Barley** (`jem_barley`), Says leave him be. large man of seventy on an upturned bucket, pipe, deaf when it suits him *He is a scarecrow. They stand. It is most of the work. / He wishes me good evening. I let him.*
 - **Nathaniel Tompion** (`nathaniel_tompion`), Master gunner. man of seventy, blue powder scars down one cheek, reading glasses on a string, wool in his left ear *What? No. The other ear. / The long ones I read at night. The short ones are worse. / They shout that they will eat my heart. I shout: what?*
-- **Hannah Pike** (`hannah_pike`), Has been to the office. woman of fifty-two, hat pinned down for weather, walking boots worn flat, a letter case under her arm *Twenty-six. You would think it was eggs. / I have been there nine times. They have a very good carpet.*
+- **Hannah Pike** (`hannah_pike`), Has been to the office. woman of fifty-two, hat pinned down for weather, walking boots worn flat, a letter case under her arm *Twenty-six. You would think it was eggs. / I have been there seven times. They have a very good carpet.*
 - **Brother Herbert** (`brother_herbert`), Novice, and the floor. man of twenty-two, habit white with stone dust, chalk behind his ear, a trowel where the beads should hang *The refectory is next. They have been eating over a cloud. / We were forty once. Do not look down. That is how the others noticed.*
 - **Father Anselm** (`father_anselm`), At prayer. man of eighty-four, kneels bolt upright over nothing at all, habit darned many times at the knee, bright amused eyes *Do come in. Mind nothing. I mean that as it stands. / You get used to the view.*
 - **Edith Medlar** (`edith_medlar`), In the queue. woman of seventy in her burial best, good gloves, a ticket pinned to her collar, one foot always on a chalk mark *One step a year. Once it was two. There was cheering. / I am not pushing. I am leaning. / The man in front died of plague. He coughs, out of habit.*

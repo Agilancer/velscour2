@@ -66,7 +66,7 @@ Still nobody has played these: the examiner has lived through every quest on pap
 
 | id | who asked | what was done |
 |---|---|---|
-| `n_year` | design REJECT: three stacks, three rooms apart | Done as written: one stack, thirty seconds, and those come who do not want it dug. The man himself still lies a room away: `where` knows no "where he lies" (engine) |
+| `n_year` | design REJECT: three stacks, three rooms apart | Done as written: one stack, thirty seconds, and those come who do not want it dug. It lies beside him (`where: 'here'`), and he gets up out of it |
 | `n_hat` | bus REJECT: whose sigh? | Done. The hand has a sleeve, "Mother sewed it", and she puts the castle down. The nine kitchens stay: the card of the place fixes them |
 | `n_candles` | comedy VETO: the jokes were cured away | Done, all three lines. He thinks that he trod on a tail. From the ribbon on, not a word was touched |
 | `n_deaf` | bus: "That was not me" | Done: "They stamped before you said it." |

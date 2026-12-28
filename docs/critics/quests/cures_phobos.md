@@ -52,3 +52,27 @@ What each critic asked for in [`src/data/quests/phobos.js`](../../../src/data/qu
 | `c_from` | canon A: before the letter | Done: `after: ['l_through']` |
 | `c_from` | design REJECT, bus REJECT: fourteen bodies; the motion | Done: the Motion itself, carried by eleven, and heals while its people sing |
 | the book | story: too much overheard | Not changed: a city of listeners. Four of the five now have a deed behind the listening |
+
+## After round two
+
+Nothing here was rejected. Still nobody has played these: the examiner has lived through every quest on paper, and the city is not built.
+
+| id | who asked | what was done |
+|---|---|---|
+| `c_pit` | story: six years in the Castle, one night here | Done: he walked out six years ago. The Castle's number stands. Bus, who is "you": "They lock the guard in, too" |
+| `c_fathoms` | story: how old are the seven? bus: these are boats? | Done: "Seven grown people at table", a note for the builder, and "Three boats hang here" |
+| `c_fathoms`, `c_covers`, `c_tables` | comedy: let the soup be fish | Done in `c_covers` in part. In `c_fathoms` the water came in with it. `c_tables` has bread |
+| `c_covers` | comedy: soup and fish | Done, both lines. The soup now asks for a killing |
+| `c_from` | comedy: a pun from a dying man | Done: "Then why am I on the floor?" |
+| `c_candle` | comedy: one toe too many | Done: it has been eating onions |
+| `c_green` | comedy; story: something thrown should hit | Done: it is piss, and he went in smiling. A brick in the teeth |
+| `c_clock` | bus: strokes of a clock; story, comedy: one who beats, enjoys it, and goes home | Done, in the Lieutenant: "I do enjoy this. My wife says it keeps me young." He is home by six, and carves. He lives |
+| `c_coat` | bus: the bill is a rebus | Done: one plain line. The door is told by Osric, once |
+| `c_snow`, `c_eaten` | nines | Seven. The nine minutes, the nine strokes and the nine of the revolution stay |
+| `c_soup`, `c_late`, `c_sack`, `c_shutter` | `where: 'here'` | Done: his bag by the pot, the drawer and the stamps by the Registrar, the sacks by the grave, the prisoner in his cell |
+| `c_words` | design: a door on the last sign, somebody on the stair | Not done: signs are only read, the print of the glass is the turn, and the stair is hands off |
+| `c_clock`, `c_twice` | design: hands that go round; a smaller ring | Not done: engine (`hold` has one ring for all) |
+| `c_covers`, `c_clock`, `c_twice` | design: let one of the three move | Not done: a `hold` stands still, and each needs its thing |
+| `c_moment` | bus: whose strokes on the wall? | Not done: hands off |
+| `c_heel`, `c_pin`, `c_moment`, both ends of `c_twice` | hands off | Not touched |
+| the book | design: the curfew; bus: one of the ten who wanted it so | Not done: new quests, not cures |

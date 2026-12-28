@@ -120,7 +120,7 @@ In the book: *Wynn Hallard is walking to Phobos with a pin in his pocket. He say
    **YOU:** The coat is too small for me.  
    **Ysolt Fane:** Yes. I was hoping that you would not say so.
 2. **A named foe**: Get up. Somebody has come for the coat (The One Sent to Fetch Her, "Never Late": a Breath Thief, who grows)
-   *(rises)* Dead at nine, she said! It is nine! Lie down again!
+   *(rises)* Dead at seven, she said! It is seven! Lie down again!
    *(falls)* But it was the right coat! It was the right bloody coat!
 
 **The end**  
@@ -331,7 +331,7 @@ In the book: *Every week a loaf goes into the Sealed Gaol, and every week the ke
 **Vessa Roof:** Do not untie me. That is how I sit.  
 **Vessa Roof:** Six families in one house share one candle. It goes up, floor by floor.  
 **Vessa Roof:** I carry it. Now I have this ankle, and they are sitting in the dark.  
-**Vessa Roof:** Something on those stairs blows it out. It has had two of my toes.
+**Vessa Roof:** Something on those stairs blows it out. It has been eating onions.
 
 **[ I will carry it up. ]** or [ Let them sleep. ]
 
@@ -416,8 +416,7 @@ In the book: *Basil Lorne is dead. His widow has married again, a quiet man who 
 2. **A named foe**: Be delivered to Crane Mottle (at The Rookeries; Crane Mottle, "Bailiff of the Rent Office": a Red Bailiff, who keeps accounts)
    *(rises)* Resisting is threepence. Shall I put you down for all of it?
    *(falls)* I want my coat back! He said that you were poorly!
-   *In his glove the bill, in pictures. First a door. It is crossed out.*  
-   *Then you. If you get away, a small man in a hat has to pay.*
+   *On his bill: if you get away, the small man in the hat pays.*
 
 **The end**  
 **Osric Dell:** He wanted our door. The door of this place. I sold him you.  
@@ -549,19 +548,19 @@ In the book: *At the end of the Marches stand forty-one stakes with one face. Tr
 
 `c_fathoms` · Found · The Drowned Wharf
 
-<sub>A family has been at supper on the bottom of the canal for years, and whenever somebody wants a bridge the soup goes everywhere.  Leaves: one laughs, and then one has understood.  A ghost story with bad table manners. True: the mother had asked for one supper in peace with all of them there, and it was granted the same evening: the water came in with the soup.  Believed: they are a nuisance in the works.  (One of the few here in which he had a hand.)</sub>
+<sub>A family has been at supper on the bottom of the canal for years, and whenever somebody wants a bridge the soup goes everywhere.  Leaves: one laughs, and then one has understood.  A ghost story with bad table manners. True: the mother had asked for one supper in peace with all of them there, and it was granted the same evening: the water came in with the soup.  Believed: they are a nuisance in the works.  (One of the few here in which he had a hand. For the builder: seven grown people at that table, no child; one of them is shaving.)</sub>
 
 *A lamp burns at the bottom of the canal. Somebody is ringing for soup.*  
 **Rilla Bray:** Are you the one with the bridge? The soup has gone all over Father!  
 **Rilla Bray:** Somebody turns that wheel, and up we come. And down again.  
-**Rilla Bray:** We are seven at table. Nobody has finished a sentence since the spring.  
+**Rilla Bray:** Seven grown people at table, and nobody has finished a sentence since spring.  
 **Rilla Bray:** It is her with the gates. Break her arm. Then let us down gently.
 
 **[ I will see to her. ]** or [ I need the bridge. ]
 
 1. **The guardian**: Stop the woman with the gates
 2. **In the right order**: The cranks on the quay: {n} of {of}
-   *Up with the tar, up with the coal. And let the lamp down gently.*
+   *Three boats hang here. Up with tar, up with coal, the lamp down gently.*
 3. **Stay**: Go down, and sit with them (18 seconds)
    **Rilla Bray:** Sit. Not there. That is Uncle. He has come apart.  
    **Rilla Bray:** It is eel again. It was only fair. They had started on Father.  
@@ -594,8 +593,8 @@ In the book: *At the Drowned Wharf lies a barge with a lamp in it, and does not 
    **YOU:** I found this in the road.  
    **Edwin Harl:** Then you are the duke. He is late. He is also dead. This way.
 2. **Hold the place**: Dinner is served (50 seconds)
-   **Edwin Harl:** The soup. Kindly do not bleed on the cloth.  
-   **Edwin Harl:** The fish. These gentlemen are not on my list. Throw them out.  
+   **Edwin Harl:** The soup. The gentleman behind you is not on my list. Kindly kill him.  
+   **Edwin Harl:** The fish. It walked out in the autumn. I serve where it sat.  
    **Edwin Harl:** The roast. No. That is one of the gentlemen. One moment.
 3. **Find**: See where the draught comes from
    *Down the back stair a door says: scullery, Tilly. The key fits.* *(only with voss_key)*
@@ -640,7 +639,7 @@ In the book: *In Dukes' Row sixty people sit down to dinner at eight. They are n
    *The block is wet. The last one was not finished. He is still under it.*  
    **Osric Dell:** Somebody told them where I sleep. For soup. I could smell it on them.
 2. **A named foe**: Interrupt (The Man with the Saw, "Three Strokes, as a Rule": a Cleaver Saint, who drops it, every few blows)
-   *(rises)* Three strokes! My father needed nine. Bring me a thick one!
+   *(rises)* Three strokes! My father needed seven. Bring me a thick one!
    *(falls)* One stroke! Oh, that is beautiful work.
 3. **Walk with**: Get him away, down the Mile
    *(setting out)* **Osric Dell:** They are cheering. Is that for me?
@@ -746,11 +745,11 @@ In the book: *At the Quiet Watch everybody whispers but one. They tell him so se
 
 `c_pit` · Corbin Pell (Gives out blankets) · The Quiet Watch · needs lvl 67
 
-<sub>The man with the blankets had the keys of the pit stair. When he walked out he locked it behind him, from habit, and two were still in there.  Leaves: a great wish that they may meet.  The first half of a tale that is told to its end at the top of the castle (k_three). True: they got out long ago, with a spoon. They think that it was he who was caught, and have gone up into the castle to save him.  Believed: they are dead, or they hate him. For the castle's book: flag pit_three. Hollin Sarre and old Mag Fennick are somewhere above, Corbin Pell follows with three blankets. (His id is still garrick_pell, for the castle's halts and k_three read it; his name is Corbin.)</sub>
+<sub>The man with the blankets had the keys of the pit stair. When he walked out he locked it behind him, from habit, and two were still in there.  Leaves: a great wish that they may meet.  The first half of a tale that is told to its end at the top of the castle (k_three). True: they got out the same week, six years ago, with a spoon, and have sat up there since (six years: k_down and k_steward in the Castle count the same). They think that it was he who was caught, and have gone up into the castle to save him.  Believed: they are dead, or they hate him. For the castle's book: flag pit_three. Hollin Sarre and old Mag Fennick are somewhere above, Corbin Pell follows with three blankets. (His id is still garrick_pell, for the castle's halts and k_three read it; his name is Corbin.)</sub>
 
 **Corbin Pell:** Take a blanket. Everybody takes a blanket. I do not need one.  
-**Corbin Pell:** I had the keys of the pit stair. You are locked in there with them.  
-**Corbin Pell:** One night I walked out. I locked it behind me. From habit.  
+**Corbin Pell:** I had the keys of the pit stair. They lock the guard in, too.  
+**Corbin Pell:** Six years ago I walked out. I locked it behind me. From habit.  
 **Corbin Pell:** Hollin was still in there, and old Mag. Here is the key.
 
 **[ I will open it. ]** or [ Open it yourself. ]
@@ -794,7 +793,7 @@ In the book: *Three people are on the long stair up through the castle: two who 
 1. **Overhear**: Listen under the tower clock (at The City Wall)
    **Hask Merrow:** Nine minutes slow. Again.  
    **Bertin Nel:** It is an old clock, Lieutenant.  
-   **Hask Merrow:** Nine strokes, then. The even ones left-handed. My arm gets tired.  
+   **Hask Merrow:** Nine lashes, then. I do enjoy this. My wife says it keeps me young.  
    **Bertin Nel:** They bill me for the strap. This is my third.
 2. **Find**: Look inside the clock (at The City Wall)
    *There is nothing wrong with it. Somebody has stuffed a shirt into the works.*
@@ -835,7 +834,7 @@ In the book: *The clock on the City Wall is nine minutes slow. At the Quiet Watc
    **Aveline Holt:** He said: fourpence. How he said it costs extra.  
    **Lysa Fen:** Tonight I am going into the blue. Then he will have to look.
 2. **Go and see**: Tell Jory Wick (at The Tanners' Steps)
-   **Jory Wick:** Look! Yellow! I went in at dawn. The blues have thrown me out.  
+   **Jory Wick:** Look! Yellow! I went in at dawn. It is piss. I went in smiling.  
    **YOU:** She has gone blue.  
    **Jory Wick:** Then it is as before. Only the other way round.
 3. **In the right order**: The vats, one after another: {n} of {of} (at The Tanners' Steps)
@@ -847,7 +846,7 @@ In the book: *The clock on the City Wall is nine minutes slow. At the Quiet Watc
    *Two people come up out of the vat, holding hands. They are green.*
 
 **The end**  
-**Jory Wick:** We are green. Nobody knows us. Both sides throw things.  
+**Jory Wick:** We are green. Both sides throw things. A brick got me in the teeth.  
 **Jory Wick:** She said good morning. To me. It did not cost anything.
 
 Given: **Green, More or Less** (gloves). *The left is blue to the wrist and the right is yellow. They are green where they were held.*  
@@ -870,7 +869,7 @@ In the book: *On the Tanners' Steps there is a green door. Aveline Holt has lost
 
 1. **A named foe**: Get past the Motion, into the Arch (at The King's Mile; The Motion, "Carried by Eleven": a Red Cardinal, who is sung to)
    *(rises)* All in favour of having your head off?
-   *(falls)* I am out of order. I am all over the order.
+   *(falls)* Carried! I said carried! Then why am I on the floor?
 2. **A letter** (at The King's Mile)
    > The last sitting. Twelve men could vote. Twelve jars, eleven beans. For the motion, eleven. Against, none. In all that touches the safety of the city the clerk is the twelfth man. The clerk put a question. His jar is quite clean.  
    > *The minutes of the council of Phobos*
@@ -928,6 +927,6 @@ In the book: *Iven Slate says no to everything now. He has been told that he is 
 - **Corin Leek** (`corin_leek`), Does not speak. big man of fifty who makes himself small, stands on the stair with a pair of dry shoes in his hand *He nods. / He holds up the shoes. They are hers.*
 - **Jory Wick** (`jory_wick`), Stirs the blue. lanky young man, blue to the ears, one white eyelid where he shut it in time, fourpence in his fist *Blue is woad and piss. Yellow is only piss. So we do not mix. / It washes off, they say. They said so last year, too.*
 - **Lysa Fen** (`lysa_fen`), Stirs the yellow. sturdy young woman, yellow to the shoulders, hair tied up in a sock, paddle twice her height *He says very little. It is mostly a price. / Mind the step!*
-- **Hask Merrow** (`hask_merrow`), Lieutenant of the wall. correct young officer, gloves, a pocket watch in one hand and a strap with nine knots in the other *Discipline is a matter of counting. / The other clock is wrong. That one is theirs.*
+- **Hask Merrow** (`hask_merrow`), Lieutenant of the wall. correct young officer, gloves, a pocket watch in one hand and a strap with nine knots in the other *I am home by six. I carve the roast. My wife admires my wrist. / I do the even ones left-handed. It spares the arm. / The other clock is wrong. That one is theirs.*
 - **Bertin Nel** (`bertin_nel`), Keeps the tower clock. slight man of sixty in a nightcap, moves as if his shirt were made of glass, oil can *It is an old clock. I say so every night. / I sleep on my front.*
 

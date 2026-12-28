@@ -132,7 +132,7 @@ Still nobody has played these: the examiner has lived through every quest on pap
 | `p_change` | story REJECT: it explains, and it spends the ring of lamps | Done. No `rota`; one stands at her rope beside a hole in the ringing. The last sentence is cut |
 | `p_change` | the deed must be able to go otherwise | Added: the sixth rope hangs still. Pull it, and they hear that somebody is late; shout for her, and he never says what he had breathed in for |
 | `p_change` | design: bells that burn | Falls away with the `rota` |
-| `p_toomany` | story REJECT: no dread; design REJECT: six who are one man | Done, both. Three lines with one's back to it, then the tracks are counted, then the wolves |
+| `p_toomany` | story REJECT: no dread; design REJECT: six who are one man | Done, both. Three lines with one's back to it; then five people walk with Jens and can be counted (`with`), and at the last post the snow has counted seven; then the wolves. The five have names and two idle lines each |
 | `p_goats` | design REJECT: two talks and a ladder against nothing | Done. The ladder goes to the last house, and then the fist will not open. His second answer buried a living goat; here the hand stays on her leg |
 | `p_goats` | the last house | The engine knows only houses called `house_cottage`. Bellmourn's have names of their own, so until `house()` learns them the ladder lies in the square |
 | `p_cousin` | bus REJECT: who is the cousin? | Done otherwise: "it is cold. I came without a coat." *Is my coat still on its hook* would tell her that he knows her, and STORY 3 says that she thinks he does not. It is offered only after `l_coat` |

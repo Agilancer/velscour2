@@ -87,7 +87,7 @@ In the book: *Wilfred Tallis sits at the table now, with one arm in the air. Str
 
 `e_table` · Annis Thorne (Kept cows) · The Last Candle · needs done e_receipt
 
-<sub>A woman has baked one pie over one small flame for three hundred years, and somebody ought to tell the gentleman.  Leaves: one measures nine paces with one's eyes.  A love story, if one may say that of a cow, a lamp and a debt, with a walk of shame in the middle. True: nobody sent her here; she walked down by herself to pay what she owed, and he may not cross the light.  Believed: she is one of the damned, and he will be glad to come.</sub>
+<sub>A woman has baked one pie over one small flame for three hundred years, and somebody ought to tell the gentleman.  Leaves: one measures seven steps with one's eyes.  A love story, if one may say that of a cow, a lamp and a debt, with a walk of shame in the middle. True: nobody sent her here; she walked down by herself to pay what she owed, and he may not cross the light.  Believed: she is one of the damned, and he will be glad to come.</sub>
 
 **Annis Thorne:** Mind your sleeve. That pie has been in for three hundred years.  
 **Annis Thorne:** It is for a tall red gentleman. He held my lamp, over a cow.  
@@ -97,7 +97,7 @@ In the book: *Wilfred Tallis sits at the table now, with one arm in the air. Str
 
 1. **Go and see**: Tell Malakor that supper is nearly done (at Herrington Hollow)
    **Malakor the Ash-Wanderer:** I came for her soul. She was up to the shoulder in a cow.  
-   **Malakor the Ash-Wanderer:** Hold the lamp, she said. To me! I have carried off kings!  
+   **Malakor the Ash-Wanderer:** Hold the lamp, she said. To me! I have burnt down two cathedrals!  
    **YOU:** The pie is nearly done.  
    **Malakor the Ash-Wanderer:** If I eat it, nobody in the world owes me anything.
 2. **Walk with**: Walk him home, past his old colleagues (at The Plain of Hooks)
@@ -115,7 +115,7 @@ In the book: *Wilfred Tallis sits at the table now, with one arm in the air. Str
 **The end** (back with Annis Thorne)  
 **Annis Thorne:** He has gone quite grey. He was such a red.  
 **Annis Thorne:** I was never sent here, you know. I walked down. I owed him.  
-**Annis Thorne:** And now he stands nine steps from his plate, and may not come in.
+**Annis Thorne:** And now he stands seven steps from his plate, and may not come in.
 
 Given: **The Second-Best Pie Dish** (helm). *It fits. She cannot spare the best one. The best one has been in use for three hundred years.*  
 On the tablecloth: "Sundays. I am up to turn the pie."  
@@ -167,7 +167,7 @@ In the book: *The candle has been out for one minute. Nobody can say whose house
 
 <sub>A notary in hiding wants a client told that there is a mistake in her deed, and that she may go.  Leaves: one is ashamed of nothing in particular.  A tale of two people who are each being kind behind the other's back. True: he left the comma in on purpose, as a door; she found it in the first week, and saw that it lets her son in when it lets her out.  Believed: he has blundered, and she cannot read.</sub>
 
-**Septimus Quire:** Read the bill of fare. Fitch again. It is Wednesday. I am not here.  
+**Septimus Quire:** Speak to the bill of fare. I am not here. They are after me.  
 **Septimus Quire:** I wrote the contract for Lottie Ginn's soul. There is a mistake in it.  
 **Septimus Quire:** A comma. She can walk out whenever she likes. She has not noticed!  
 **Septimus Quire:** On purpose! It is the only brave thing I ever did. Tell her!
@@ -180,7 +180,7 @@ In the book: *The candle has been out for one minute. Nobody can say whose house
    *A bucket. What is in it was water this morning.*
 2. **Hold the place**: Keep their boots off her wet step (at Pandemonium; 40 seconds)
    **Lottie Ginn:** Mind the wet. I have only just done that one.  
-   **Lottie Ginn:** You have bled on the ninth. No, leave it. I will see to it.  
+   **Lottie Ginn:** You are bleeding on the seventh. Bleed on the eighth. That one is dirty.  
    **Lottie Ginn:** There. They have gone round. They always could, you know.
 3. **Go and see**: Tell her that she is free to go (at Pandemonium)
    **Lottie Ginn:** I know, my love. It lets me go. And then it takes my son.  
@@ -198,6 +198,7 @@ In the book: *The candle has been out for one minute. Nobody can say whose house
      on the tablecloth: "Days. They know where I live now."
 
 **The end**  
+*The bill of fare does not move for some time.*  
 **Septimus Quire:** A whole open door, and she scrubs round it. People do not read.
 
 Given: **One Comma** (ring). *Lead, and the smallest in the case. He had always thought of it as a door.*  
@@ -256,12 +257,12 @@ In the book: *Mr Latch has put in for Mondays as well. The barber has two thirds
 
 1. **Follow the trail**: Keep up with the cat: {n} of {of} (at Pandemonium)
    *A saucer of cream. On the rim, in gold: Her Excellency.*  
-   *The Duke of Spite stands by his chair. Nations knelt. She was here first.*  
+   *She is in the Duke of Spite's chair. He stands. He has asked twice.*  
    *A cell. Somebody has moved over in his bed, to make room.*  
    *A hole in the floor, no bigger than a plate. She sits down.*
 2. **Hold the place**: Let nobody disturb her (at Pandemonium; 40 seconds)
    *She looks into it the way they look at a mouse hole.*  
-   *Something down there knocks. She puts a paw on the place.*  
+   *It knocks. Whole rows of demons fear that. She puts a paw on it.*  
    *It stops. She washes the paw.*
 
 **The end**  
@@ -276,7 +277,7 @@ In the book: *There is a hole in the floor of Pandemonium that nobody knew about
 
 `e_slips` · Old Dunt (Is being fetched) · The Last Candle · needs lvl 81
 
-<sub>An old man buys his life by the day, pays with things he will not miss, and is afraid of having sold what his daughter looks like.  Leaves: one has to put the thing down for a moment.  A tragedy in small change. True: he sold it long ago; she is the smith, stands next to him, and brings his supper.  Believed: she is a little girl with red hair, on her way.</sub>
+<sub>An old man buys his life by the day, pays with things he will not miss, and is afraid of having sold what his daughter looks like.  Leaves: one has to put the thing down for a moment.  A tragedy in small change. The third answer is no way out: it buys one evening, and one pays in his coin, with a day one has had, and with what one learnt on it (hardly any experience is paid). Somebody has bought that day, and is met at the Blood Tide. True: he sold it long ago; she is the smith, stands next to him, and brings his supper.  Believed: she is a little girl with red hair, on her way.</sub>
 
 **Old Dunt:** Have you a pencil? My daughter is coming to fetch me. Write this down.  
 **Old Dunt:** Small. Red hair. A gap in her teeth that she can whistle through.  
@@ -303,11 +304,12 @@ In the book: *There is a hole in the floor of Pandemonium that nobody knew about
      at the end: **Hester Dunt:** I said that I had been here a while.
      afterwards: Hester Dunt has put the slips in the wax. She hammers in the evenings now.
      on the tablecloth: "Any night. I am not expecting anybody."
-   - **[ Sell them a day of yours ]** They take it out of your purse. He keeps his day, and her name.
-     **Hester Dunt:** You do not even know which one they took.
-     at the end: **Hester Dunt:** He called me by my name at breakfast. Then he asked who I was.
-     afterwards: You are a day short. It was a Tuesday, by the look of it. Hester Dunt says that you were very kind on it.
-     on the tablecloth: "Tomorrow. There is a tomorrow."
+   - **[ Sell them a day of yours ]** It will be one that you have had. They choose. Tomorrow they come again.
+     *One day. Paid with: a Tuesday. You do not know which.*
+     at the end: **Hester Dunt:** He said Hester at breakfast. Then he asked who that was.  
+     at the end: **Hester Dunt:** They were back at supper, with the pen. You were not here.
+     afterwards: You are a day short. It was a Tuesday, by the look of it. It bought Old Dunt his daughter's name until supper.
+     on the tablecloth: "Not evenings. Evenings they come with the pen."
 
 **The end**  
 **Old Dunt:** A big woman brings my soup. She is very kind.  
@@ -344,7 +346,7 @@ In the book: *Old Dunt had his day, and the day after that. His daughter is stil
 **The end** (back with Malakor the Ash-Wanderer)  
 **YOU:** It is for a supper.  
 **Malakor the Ash-Wanderer:** A supper.  
-**Malakor the Ash-Wanderer:** I have borrowed nine hundred on that. They were going to collect from you.  
+**Malakor the Ash-Wanderer:** I have borrowed four hundred on that. They were going to collect from you.  
 **Malakor the Ash-Wanderer:** It will be cold by now.
 
 Given: **Trousers, on Credit** (legs). *Bought against one soul, as good as paid. All things considered, he says, you had better have them.*  
@@ -367,7 +369,7 @@ In the book: *Malakor has asked Perrin the tailor what one wears to a supper. He
 1. **Find**: Find who asked for it: {n} of {of} (3 of them)
    *Manacles, four hundred pairs. For a town council. Paid in advance.*  
    *A gate that opens one way. For a hospital.*  
-   *Nails, nine thousand. With thanks, from a church.*
+   *Nails, seven thousand. With thanks, from a church.*
 2. **Walk with**: Take the inspector through it
    *(setting out)* **Ephraim Loomis:** I shall need to hold on to your sleeve. For the form.
    *(on the way)* **Ephraim Loomis:** Who passed this? There is no guard on that. I could lose a hand!  
@@ -380,10 +382,9 @@ In the book: *Malakor has asked Perrin the tailor what one wears to a supper. He
 **Ephraim Loomis:** And the contract? Somebody will have signed, with something of their own.  
 **YOU:** There are only bills.  
 **Ephraim Loomis:** You mean that nobody forced them. They simply sent in the order.  
-**Ephraim Loomis:** Even we have nothing as bad as this.  
 **Ephraim Loomis:** I shall write: not one of ours. I shall underline it.
 
-Given: **One of Nine Thousand** (ring). *A church nail, bent round a finger. He would not take it down with him. He said that it would upset people.*  
+Given: **One of Seven Thousand** (ring). *A church nail, bent round a finger. He would not take it down with him. He said that it would upset people.*  
 On the tablecloth: "Nine to five. From below, if it is all the same to you."  
 From now on: I keep reading it through. It does not get better.  
 In the book: *The sign still says Infernal. Under it, in a very neat hand, stands: no connection.*
@@ -450,7 +451,7 @@ In the book: *Lemuel Purslow sits at the gate in a scarf. She will not have him 
    **Osbert Dole:** A visitor! For whom? No, never mind. It need not be anybody you know.
    *(rises)* I hanged half of Ull! The other half will have come to visit.
    *(falls)* For whom, then? The cook? I ate that woman's soup!
-   **Osbert Dole:** Nicely done. I shall have him in a vase by supper.
+   **Osbert Dole:** He will open beautifully. I had a tax man once. What a bloom.
 2. **Stay**: Sit with Mabel Sark until three (15 seconds)
    **Mabel Sark:** You are not my daughter.  
    **YOU:** No.  
@@ -489,7 +490,8 @@ In the book: *The next visiting hour is in a hundred years, less a little. The s
 **[ I will look in. ]** or [ Let him sleep. ]
 
 1. **Carry**: Take his breakfast in without a sound (Breakfast, on a tray: do not wake it)
-   *(setting out)* *One egg, one heart. Do not let the spoon rattle.*
+   *(setting out)* *One egg, one heart. Do not let the spoon rattle.*  
+   **Tobit Pomfret:** He ate his last three valets. I am told that I am too dry.
    *(when it is hit)* *Something as long as a street turns over.*
    *(arrived)* *He has blankets up to the chin. There is one for every winter.*
 2. **A lair**: Wake him (kragmaul)
@@ -553,7 +555,7 @@ In the book: *Walt Bibb has found the drip, and stopped it. He has left the one 
 
 1. **Overhear**: Find the one who seems comfortable
    **Clegg Ruddle:** Comfortable? In my queue? Shut up in there, I am talking!
-   **Barnaby Fitch:** Wednesdays I am boiled. What do they do to you?  
+   **Barnaby Fitch:** Wednesdays I am boiled. I scream until the throat goes. And you?  
    **Unity Askew:** Nothing. I get into the queue behind you.  
    **Barnaby Fitch:** Then go home, woman.  
    **Unity Askew:** I had a home. Here nobody hits you without an appointment.
@@ -563,7 +565,7 @@ In the book: *Walt Bibb has found the drip, and stopped it. He has left the one 
    *(rises)* Wednesdays are mine! Put him back in the pot!
    *(falls)* Who will see to the water?
 3. **Walk with**: Take Barnaby Fitch to the way out
-   *(setting out)* **Barnaby Fitch:** There is a mistake. I am the one who locked the inn.
+   *(setting out)* **Barnaby Fitch:** Not me, sir. I am the one who locked the inn.
    *(on the way)* **Barnaby Fitch:** So that nobody left without paying. Then there was the fire.
    *(when it gets bad)* **Barnaby Fitch:** They let me choose the herbs. They are not monsters.
    *(arrived)* **Barnaby Fitch:** Is that the door? It is not even locked.
@@ -639,11 +641,12 @@ In the book: *Miss Winslade has got as far as H. Mr Inkpen cuts her pens. He has
      **Orpah Lunn:** Oh. Then it had better be tonight. Harold! Ask the whole street!
    - **[ There is no bottom ]** She will have it on the table, and be happy, until the end.
      **Orpah Lunn:** Then we live here. Harold! Fetch the big box!
-     at the end: **Orpah Lunn:** All out, and not one cracked. A duke landed on us. He cracked.  
+     at the end: **Orpah Lunn:** All out on the table, and not one cracked. Do look in again.  
      at the end: *A long way down there is a crash. It goes on for some time.*
      afterwards: There is a blue rim here and there among the chairs at the bottom. It was a service for twelve.
      on the tablecloth: "Whenever you are passing. We always are."
 3. **Stay**: Stay for a cup (14 seconds)
+   **Orpah Lunn:** Something hit the roof at six. A duke, I think. He cracked.  
    **Orpah Lunn:** No milk, I am afraid. And do not use the privy. It comes back.  
    **Orpah Lunn:** Sugar? It is on the ceiling. So is Harold. He would lean back.
 
@@ -662,7 +665,7 @@ In the book: *Seven houses' worth of people live on the stair in the Abyss, with
 
 <sub>A washerwoman of the Host has one sheet that has to be white, and in Hell everything comes out pink.  Leaves: one looks at every shut door for a while.  A war story with a clothes line. True: those who hammer at the lid want to surrender, and nobody up here counts a pink flag.  Believed: a mother of soldiers fusses over linen.</sub>
 
-**Ursel Lye:** Pink. Look at it. It is the iron in the water down here.  
+**Ursel Lye:** Pink. Look at it. There is a duke in the water again.  
 **Ursel Lye:** I have worn out three tubs on this sheet. It has to be white.  
 **Ursel Lye:** There is rain up there. I can smell it. I may not go up.  
 **Ursel Lye:** Hold it out in the wet for me? And do not let it drag.
@@ -707,16 +710,16 @@ In the book: *The Ninth Company mends fences. They ask of every post whether it 
 - **Annis Thorne** (`annis_thorne`), Kept cows. sixty, square, sleeves rolled to the shoulder for good, an oven cloth over one arm, sits at a table laid for two and looks at the third row *That chair is taken. / I pay my way. I wash up. There is always one plate over.*
 - **Septimus Quire** (`septimus_quire`), Is not here. seventy, a notary folded very small behind a bill of fare, ink on his cuffs, slippers, his seal hidden in his cheek so that he speaks a little thickly *Whatever you have signed, do not tell me. / I am a commercial traveller. In buttons. Ask me about buttons.*
 - **Urban Strop** (`jonas_strop`), Barber. Also teeth.. fifty, round, stone blind and never says so, a razor on a cord, a chain of drawn teeth that he takes for beads, turns his face to whoever breathes *Sit down, whoever you are. You have a chin like a hedge. / Teeth are a penny. It is a penny either way. / The Duke of Spite wanted a shave. I could not find all of him.*
-- **Sukey Pryor** (`sukey_pryor`), Digs in the wax, and sells it back. twenty-five, wiry, wax to the elbows, a spoon sharpened like a chisel, wears nine hats that were not hers on top of one another *Lost anything? Give me a hundred years. / That is your glove. Fourpence. With the hand still in it, sixpence. / I do not dig near the top. The old lady does not like it.*
+- **Sukey Pryor** (`sukey_pryor`), Digs in the wax, and sells it back. twenty-five, wiry, wax to the elbows, a spoon sharpened like a chisel, wears seven hats that were not hers on top of one another *Lost anything? Give me a hundred years. / That is your glove. Fourpence. With the hand still in it, sixpence. / I do not dig near the top. The old lady does not like it.*
 - **Ormond Latch** (`ormond_latch`), Bailiff, Fridays. a demon built like a wardrobe, brass number in the ear, bowler on his knees, a warrant in his breast pocket; the smoothest chin in Hell *I am here on business. It will keep. / I serve them by hand. If they will not open, I leave the hand.*
 - **The Cat** (`the_cat`), Nobody asks. a plain tabby with one bent whisker and warm feet, who crosses the light both ways and looks at everybody as at staff *Mrrp. / ...*
 - **Lottie Ginn** (`bridie_ginn`), Scrubs the great stair. sixty, kneeling on a folded sack, forearms like oars, hair in a cloth, a bucket and one brush worn down to the wood; the only clean apron in Pandemonium *That wet patch is the Duke of Spite. He will be up by supper. / I do the corners. Nobody looks, and I know that they are done.*
 - **Ephraim Loomis** (`ephraim_loomis`), Under-Inspector. a small demon clerk with sleeve garters and very short filed horns, a board with a paper clipped to it, a pencil on a string; stands well back from any fire he has not signed for *Do not touch that. Nobody has signed for it. / I never lose a form. I have lost colleagues.*
 - **Lemuel Purslow** (`ned_purslow`), Always right. sixty, long legs, coat open, no hat, bare red neck, boots worn through to the bindings, looks over his shoulder every third breath *It will snow. There. You see? / I have not finished a dinner since I was a young man.*
 - **Goody Purslow** (`goody_purslow`), His mother. ninety and tiny, a stick, a shawl pinned with a thorn, knitting under one arm, walks as slowly as the hand of a clock and does not stop *Take your time, dear. I always do. / Have you eaten?*
-- **Osbert Dole** (`osbert_dole`), Attendant, visitors. an elderly demon in a porter's coat brushed bald, brass buttons, hands folded, two chairs behind him set at exactly the right distance *The flowers are all by hand. Also, that one is a hand. / That one was a tax man. He has opened beautifully. / The biscuit is for visitors. There is one biscuit.*
+- **Osbert Dole** (`osbert_dole`), Attendant, visitors. an elderly demon in a porter's coat brushed bald, brass buttons, hands folded, two chairs behind him set at exactly the right distance *The flowers are all by hand. Also, that one is a hand. / That one was a judge. He is mostly thorns. / The biscuit is for visitors. There is one biscuit.*
 - **Mabel Sark** (`mabel_sark`), Cook, as was. seventy, neat grey bun, clean hands that she keeps where one can see them, sits at the very edge of the chair *They let me peel things. / Nobody ever left any.*
-- **Tobit Pomfret** (`tobit_pomfret`), Gentleman's gentleman. a very old demon valet in felt slippers, striped waistcoat, a folded blanket over one arm, a watch in his palm that he never winds; speaks so that one has to bend down *Softly. There is a gravel path. / He takes one egg. He has not taken it lately. / He ate his last three valets. I am told that I am too dry.*
+- **Tobit Pomfret** (`tobit_pomfret`), Gentleman's gentleman. a very old demon valet in felt slippers, striped waistcoat, a folded blanket over one arm, a watch in his palm that he never winds; speaks so that one has to bend down *Softly. There is a gravel path. / He takes one egg. He has not taken it lately. / He breaks wind about once a year. We lose a village.*
 - **Gideon Thrupp** (`gideon_thrupp`), Has finished. a broad man of no age, worn hollow on one side, sitting on flat ground with a teaspoon polished to nothing *There was a hill here. I moved it, with this spoon. / They were very decent about it. They have asked where I put it.*
 - **Walt Bibb** (`walt_bibb`), Came about a drip. fifty-five when he came and stooped since, a bag of tools, a candle stump on his cap that he does not light, one ear always against a pipe *That drip. It is not water. I have stopped tasting it to be sure. / Look at that joint. Wrong colour, but a beautiful joint.*
 - **Orpah Lunn** (`orpah_lunn`), Number four, falling. sixty, leans on her elbows out of the window of a house that falls exactly as fast as one climbs; curlers, a cardigan buttoned one wrong, everything about her standing slightly upwards *We do wave. It is only polite. / The people at number six have let themselves go.*
@@ -728,5 +731,6 @@ In the book: *The Ninth Company mends fences. They ask of every post whether it 
 - **Adela Winslade** (`adela_winslade`), A penny a page. sixty-eight, upright, a village letter writer in good grey with paper cuffs, a folding desk on a strap, a callus on the third finger *Sit up, dear, and tell me what you would like it to say. / I never charged for the envelope.*
 - **Cuthbert Onslow** (`cuthbert_onslow`), Waiting to cross. forty, one foot off the kerb, a parcel under his arm that has grown moss, his coat tails cut off clean at the back *I have been waiting to cross since the spring. / There was a gap on Sunday. I did not like to run. / My wife went over first. We wave.*
 - **Hamo Tench** (`hamo_tench`), Has the right money. thirty, wet to the hip in brown and to the ankle in red, one hand shut tight round a coin, on a bollard made of nails *I have the right money. He says that it is the principle. / It comes in twice a day. I lift my feet.*
+- **Crispin Vole** (`crispin_vole`), Buys days, second-hand. a plump demon in somebody else's holiday clothes, sunburnt on one side only, a tray of small stamped slips round his neck, smells of other people's dinners *I bought a Tuesday of yours. I have used it. You were happy. / There was somebody in it who laughed. Do not ask who. You sold it. / It rained in the afternoon. I want some of my money back.*
 - **Dorrit Lamb** (`dorrit_lamb`), Does the bells. nineteen, a scullery maid in a clean print frock, a step ladder taller than herself, a feather duster held behind her back *There is a spider on the Master's bell. I have not told anybody. / If he ever rings, she will be out of a home. / One of them has no name on it. I dust that, too.*
 

@@ -202,7 +202,7 @@ In the book: *Kester Locket dusts the hat on shelf fourteen himself. He has not 
 
 1. **Overhear**: Find Joss Tarrant before the roof does (at The Deep Rail Mines)
    **Tristram Coley:** At six I knock out the post. We say that you were under it.  
-   **Joss Tarrant:** And Peg gets her sixty a year.  
+   **Joss Tarrant:** And Peg gets her sixty a year, God help the lodger.  
    **Tristram Coley:** And what do you get?  
    **Joss Tarrant:** Nothing. It is all for Peg. She packed me an egg.  
    **Tristram Coley:** She never packs you an egg.  
@@ -363,7 +363,7 @@ In the book: *O. Quill was a minute late on Monday. The whole town stood behind 
    **YOU:** They are looking for you.  
    **Walter Spry:** For me? I know exactly where I am.
 2. **Hold the place**: Make him sit still (45 seconds)
-   **Walter Spry:** Just sit? With THAT coming? And what do I do?  
+   **Walter Spry:** Just sit? With THAT coming? Are you off your bloody head?  
    **Walter Spry:** I could go as far as the corner! No? Behind you, then! No?  
    **Walter Spry:** It is harder than looking. Being found.
 3. **Let time pass**: Let them find each other (1 places finished elsewhere)
@@ -403,6 +403,7 @@ In the book: *Every morning at six, four people leave Blackwick, and three of th
 **The end** (back with Mrs Pym)  
 **Mrs Pym:** You have brought the lamp. Oh. Then it has stopped walking.  
 **Mrs Pym:** Mr Pym will find that very strange.  
+*She winds her thread back on the reel. It takes a while.*  
 **Mrs Pym:** It held its mouth open for me that morning. It never had before.  
 **Mrs Pym:** I had plenty of thread.
 
@@ -415,7 +416,7 @@ In the book: *Mrs Pym asked three landlords how often the house moves. She took 
 
 `d_pony` · Enoch Tarn (Hauler) · The Deep Rail Mines
 
-<sub>A blind hauler wants his blind pony to stand under a bit of sky once.  Leaves: one describes the next sky one sees.  A very quiet tale about something to look at. True: she cost his brother (d_ledger says so, not this one). It is the pony that is led; he holds her collar.  Believed: "she cost a great deal" is a price.</sub>
+<sub>A blind hauler wants his blind pony to stand under a bit of sky once.  Leaves: one describes the next sky one sees.  A very quiet tale about something to look at. True: she cost his brother (d_ledger says so, not this one). It is the pony that is led, and he walks beside her.  Believed: "she cost a great deal" is a price.</sub>
 
 **Enoch Tarn:** This is Duchess. No eyes. You do not need any, down here.  
 **Enoch Tarn:** Twenty-six years round and round. And she cost a great deal.  
@@ -504,7 +505,7 @@ In the book: *Somebody has put a tick in the book, after the ponies. It is a ver
    *(setting out)* **Isaura Venn:** Not that way. In the glass we turned left.
    *(on the way)* **Isaura Venn:** I know this part. I have only seen it from behind.  
    **Isaura Venn:** There is to be a draught here. There it is.
-   *(when it gets bad)* **Isaura Venn:** This was not in the glass.
+   *(when it gets bad)* **Isaura Venn:** This was not in the glass! I should have brought something heavy!
    *(arrived)* **Isaura Venn:** It stops here. I never saw any further than this.
 
 **The end**  
@@ -524,7 +525,7 @@ In the book: *Isaura Venn bought a hat in passing, without having known that she
 
 **Hulda Sixt:** We hold the wound open with chains. If it heals, we starve.  
 **Hulda Sixt:** Chain five is Fyfe. He has not sat since his father fell over.  
-**Hulda Sixt:** He will not ask. He stands in a puddle, and says the rock sweats.  
+**Hulda Sixt:** He will not ask. He pisses where he stands, and says the rock sweats.  
 **Hulda Sixt:** So I am asking.
 
 **[ I will hold it for him. ]** or [ It is his chain. ]
@@ -544,7 +545,7 @@ In the book: *Isaura Venn bought a hat in passing, without having known that she
 **The end** (back with Hulda Sixt)  
 **Hulda Sixt:** He sat in his father's chair. He was the first who ever had.  
 **Hulda Sixt:** Now he says he could hold two, and would I like ten minutes.  
-**Hulda Sixt:** I shall have to think what for.
+**Hulda Sixt:** Ten minutes! I have already moved the bucket.
 
 Given: **Three Minutes Left** (ring). *A link of chain five, filed to fit a finger. It still pulls a little, always towards the same chair.*  
 On the tablecloth: "Ten minutes. I have them now. I may as well use them."  
@@ -576,7 +577,7 @@ In the book: *At the Wound they sit down in turns now. It has not healed.*
    **Dolly Pocket:** Yes. So who is it that has been holding my wool?
 3. **A named foe**: Find the one who held the wool (The One Who Held the Wool, "Very still, for four nights": a Shroud Warden, who goes under)
    *(rises)* Do not get up. You will drop a stitch.
-   *(falls)* I only came in to look. There are two in there.
+   *(falls)* The dead are not counted, dear. There are two. In there.
 
 **The end** (back with Jem Pocket)  
 **Jem Pocket:** Did you find it? Is it dead?  
@@ -606,10 +607,11 @@ In the book: *On the way out the voice at the door said four again. It sounded p
 1. **Take from the fallen**: Helmets: {n} of {of}. Try them for leaks (3 of them; a helmet that holds water)
    *The first leaks at the eyes. The second still has somebody in it.*  
    *The third one holds four cups. Somebody has knitted it a lining.*  
-   **Thirza Oakes:** That is Denny's. I knitted that. He had such a large head.
+   **Thirza Oakes:** That is Denny's. I knitted that. He had such a large head.  
+   **Thirza Oakes:** Well. He always wanted to be of use, too. Go on. Not too hot.
 2. **In the right order**: Make a kettle of it
    *Over the door is scratched: heat it, hit it, drown it.*
-   *It has a handle, and one ear. It pours a little to the left.*
+   **Thirza Oakes:** It pours a little to the left. So did Denny. I mopped for years.
 
 **The end**  
 **Thirza Oakes:** I am home. I took her the kettle. She has one.  
@@ -729,12 +731,12 @@ In the book: *After lights out there are still two trumpets at the river wall. O
 - **Wilf Pardoe** (`wilf_pardoe`), Waits for the seven o'clock. sixty-five, tall, stooped, Sunday jacket, hat in his hand, a thick notebook tied with string under his arm *I have eleven thousand words from her. I read them on Sundays. / At home I never let her finish. Now I wait all day for one. / It is nearly seven. I should take my hat off. / There was a button in my pie. It was off a uniform.*
 - **Silas Merriden** (`silas_merriden`), Watchmaker, will bet on anything. fifty, unshaven, a good waistcoat and no coat, no hat, no watch; one eye squeezed small from the glass; never stops looking up *I have lost to everybody in this town. It is going very well. / Ten gold that you eat supper tonight. No? You would be robbing me. / It has a hand too many, that clock. I look at that one.*
 - **Kester Locket** (`kester_locket`), Keeper of lost property. seventy-five, small, sleeve guards, three pairs of spectacles on strings, a label tied to everything he wears *You again. Forty swords, two of them twice. You leave things lying. / I have had your things for years. You never once came back for them. / "Lost" is what people call it when they have stopped looking. / A leg on Monday. He had hopped off before I could write the label.*
-- **Mr Fourteen** (`fourteen`), Found, up platform, no label. thirty-one, broad, mild, very clean; the only man in the place whose coat fits, and a brass tag on a string round his neck *Umbrellas, forty. Teeth, nine. One gentleman left his wife. / Things like to be asked after. Even the umbrellas. / I sleep on the shelf. It is a very good shelf.*
+- **Mr Fourteen** (`fourteen`), Found, up platform, no label. thirty-one, broad, mild, very clean; the only man in the place whose coat fits, and a brass tag on a string round his neck *Umbrellas, forty. Teeth, seven sets. One gentleman left his wife. / Things like to be asked after. Even the umbrellas. / I sleep on the shelf. It is a very good shelf.*
 - **Clarrie Marchbank** (`clarrie_marchbank`), Telegraph. forty, sharp, ink on her lip, a brass earpiece grown into her hair, and paper tape wound round one arm like knitting *I knew you were coming, stop. You were rude. I forgive you. / People ask me how it ends, stop. I say: it does. / It rains here tomorrow, stop. I have taken the washing in.*
 - **Miss Sabina Lathe** (`sabina_lathe`), Undertaker and mason, by the piece. forty-five, upright, grey dust to the elbows, a tape measure for a necklace, small boxes under her arm, one of them the size of a shoe *By the piece. A whole one is dearer, but then it is over with. / You have all of yours? How tidy. / The small box is a gentleman's ear. He carries on without it. / You make a great many pieces. We could come to an arrangement. / Heads I do whole. Half a head is no saving to anybody.*
 - **Gilbert Rusk** (`gilbert_rusk`), Walks the line. sixty, brown as a sleeper, one hand, a tin ear, a foot made from a signal lamp; cheerful all over *That is my foot, under the violets. It likes the damp. / I have learnt to listen for her with the good side. / We sang for the foot. I stood, as well as I could. / I get a little lighter every year. It is easier on the knees.*
 - **Hugo Larkin** (`hugo_larkin`), Carter. fifty-five, wide, red-cheeked, waistcoat too bright for the place; pushes an old cart with one new wheel *All those carriages, standing there for me! You should have seen it. / I wave at every one of them. It might be him. / New wheel, that. Well. It was new then.*
-- **Beattie Fell** (`beattie_fell`), Leads the search. fifty, weathered, rope over one shoulder, a whistle between her teeth, boots laced to the knee; behind her always the same two men *Right. Boots, rope, whistle. Has anybody seen Walter? No? Good. / Give up? And what would we do with the rope? / Simon turned up. The bat did not keep all of him. Spirits are high. / We leave at six. We have never once overslept.*
+- **Beattie Fell** (`beattie_fell`), Leads the search. fifty, weathered, rope over one shoulder, a whistle between her teeth, boots laced to the knee; behind her always the same two men *Right. Boots, rope, whistle. Has anybody seen Walter? No? Good. / Give up? And what would we do with the rope? / Simon turned up. The bat did not keep all of him. He eats less now. / We leave at six. We have never once overslept.*
 - **Mrs Pym** (`mrs_pym`), Has mislaid her house. seventy, tiny, a hat with a cherry on it, a reel of thread in her hand; she rocks a little when she stands on firm ground *It never asked for rent. I always thought that was delicate of it. / How do you people sleep here? Nothing moves. / Go in by the front. We never used the back door. We had standards. / If you see a hundred legs go by, those are mine.*
 - **Wendell Single** (`wendell_single`), Tickets. thirty-five, pale from the window he sits behind, green eyeshade, one very long thumbnail for tearing *Little Amends? It is not on the map. None of mine are. / I sell no returns. Nobody has ever asked for one. / It is a pretty place. I thought of the pond myself.*
 - **Lionel Basting** (`lionel_basting`), Uniforms nobody handed back. sixty, thin, pins in both lapels, wears four jackets one over the other to keep them in shape *Driver, conductor, driver. Not one of them has brought his back. / This one was let out twice. He was getting on so well. / I have yours ready. No, you did not order it. / Dilys brings me the buttons. I do not ask how she comes by them.*
@@ -755,7 +757,7 @@ In the book: *After lights out there are still two trumpets at the river wall. O
 - **Bertram Vey** (`bertram_vey`), Has never lost. sixty, straight, forge plate polished by hand, grey moustache; always leaves room for somebody on his left *Good day. You would not happen to be very good at this? / I tried it blindfold. It was a very bad day for the spectators.*
 - **Ines Vail** (`ines_vail`), Trumpeter of the wall. twenty-six, cropped hair, a burn from lip to ear, the trumpet inside her coat to keep it warm; listens with her head on one side *Listen. ...No. That was only the river. / They burnt my lip at the second ladder. I play beside it now.*
 - **Broome Hanmer** (`broome_hanmer`), Sergeant of the barrels. fifty, square, cracked lips, a tin cup on a chain; counts under his breath *Sixty barrels. I count them twice, and then I am thirsty. / She says he plays well. I say he plays over there.*
-- **Amos Tull** (`amos_tull`), Is taking his mother back. forty-five, very large, very careful; a carrying strap across the forehead, and a dent in his back the shape of a gravestone *It is not far now. It has not been far for a month. / I have had her on my back a month. It is like old times.*
+- **Amos Tull** (`amos_tull`), Is taking his mother back. forty-five, very large, very careful; a carrying strap across the forehead, and a dent in his back the shape of a gravestone *It is not far now. It has not been far for a month. / I have had her on my back a month. It is like old times. / Father has eighty words on his. Pig of a man. None is Ann.*
 - **Rolf Grice** (`rolf_grice`), Is rich. Up to the elbows.. fifty, huge, scarlet, streaming with sweat, no eyebrows; both arms gold to the elbow, fingers stuck apart, and a gold seat to his trousers; he roars *GOLD! Up to the elbows! I cannot get it off! I cannot even SCRATCH! / I sat down for one minute. My arse is worth four hundred! / My partner fell in whole. He is still setting. Half of him is mine!*
 - **Mr Stope** (`mr_stope`), Passing through. Dead, officially.. Joss Tarrant with his lamp lit and a clean collar, whistling; he stops when he sees you *Tarrant? Never met him. I hear that the roof came down. / Did she get the sixty? Good. And does she hum? ...Good. / It is so quiet down here. I have begun to hum. Do not tell her.*
 - **Hugo Larkin** (`hugo_lamp`), Waves them on. the same wide man, his bright waistcoat buttoned up under a black coat, a railway lamp held as high as he can *Go on! Go on! Do not stop! Not for anybody! / Eleven minutes. I have stood it out here, to see how long it is.*

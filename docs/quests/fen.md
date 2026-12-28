@@ -6,11 +6,11 @@
 
 `n_deaf` · Zillah (Listens at the floor) · Stiltwick
 
-<sub>The woman who hears every knock for the town has been deaf for nine years, and wants somebody to count for her.  Leaves: warm, all evening, with one cold spot in it.  A comedy of manners, and one may lie to a deaf woman. True: the town has stamped in her place from the first day, and she has known it from the second.  Believed: if it came out she would be finished.</sub>
+<sub>The woman who hears every knock for the town has been deaf for seven years, and wants somebody to count for her.  Leaves: warm, all evening, with one cold spot in it.  A comedy of manners, and one may lie to a deaf woman. True: the town has stamped in her place from the first day, and she has known it from the second.  Believed: if it came out she would be finished.</sub>
 
 **Zillah:** Sit down. Closer. Look as if you were asking the way.  
 **Zillah:** Something knocks from below. I count, and we all stamp back.  
-**Zillah:** I have not heard a thing for nine years.  
+**Zillah:** I have not heard a thing for seven years.  
 **Zillah:** When it knocks, squeeze my arm. Once for each. Could you do that?
 
 **[ I will count for you. ]** or [ Ask somebody you know. ]
@@ -19,23 +19,23 @@
    *It knocks. Three times, just under your boots.*
 2. **A choice**
    *She holds out her arm, and looks at nobody.*
-   - **[ Squeeze three times ]** It was three. She will say so, and the town will answer. *(what the hero does alone)*
+   - **[ Squeeze three times ]** She will say what you tell her, and the town will answer. *(what the hero does alone)*
      **Zillah:** Three. You are quick. They have stamped already.  
-     **YOU:** That was not me.
-   - **[ Squeeze four times ]** It was three. See what they do about it.
+     **YOU:** They stamped before you said it.
+   - **[ Squeeze four times ]** That is one too many. See what they do about it.
      at the end: **Zillah:** Eleven people have just stamped a fourth time. Jory fell in.  
-     at the end: **Zillah:** Nine years they have stamped for me, and think I have not noticed.  
+     at the end: **Zillah:** Seven years they have stamped for me, and think I have not noticed.  
      at the end: **Zillah:** Do that again on Sunday.
 3. **Overhear**: Find out who stamped
    **Big Rolf:** My knee is going. You take Wednesdays.  
    **Jory the ferryman:** Does she suspect?  
-   **Big Rolf:** Nine years, and never. She says: three, as if she had heard it.  
+   **Big Rolf:** Never. She says: three, as if she had heard it.  
    **Jory the ferryman:** And if one night nobody stamps?  
    **Big Rolf:** My uncle did not, once. It came up to ask.
 
 **The end** (back with Zillah)  
 **Zillah:** So it is Rolf this week. He comes down harder on the left.  
-**Zillah:** Nine years they have stamped for me. They think I have not noticed.  
+**Zillah:** Seven years they have stamped for me. They think I have not noticed.  
 **Zillah:** Do not tell him. It is the only exercise he gets.
 
 Given: **An Ear Trumpet, Like New** (offhand). *Brass, and very fine. A moth moved into it in the second winter, and has raised a family there.*  
@@ -130,7 +130,7 @@ In the book: *Big Rolf lets the basket down every night, and the plates come up.
    - **[ It says: keep ]** In pencil, fourteen times. He will want to know whose hand it is. *(what the hero does alone)*
       1. **Go and see**: Ask at the counter who writes: keep
          **Postmistress Aud:** Next. If it is about the parcel, the parcel stays where it is.  
-         **Postmistress Aud:** He left when I was nine. He said that I could come later.
+         **Postmistress Aud:** He left when I was seven. I could come later, he said. Let him itch!
       2. **Find**: Turn the brass plate on the counter round
          *It was facing the wall. A. Penny, Postmistress.*
    - **[ It says: refused ]** In red, across the whole of it. Then he goes back to the sender.
@@ -166,7 +166,7 @@ In the book: *Septimus Penny was fourteen years in the post. The distance was fo
 
 1. **Hold the place**: Do one night of Emmeran's (at Mourncross, the Swamp Abbey; 60 seconds)
    *Number two hundred and twelve sits up. She asks whether it is dry yet.*  
-   *You lift number nine by his arms. Only the arms come.*  
+   *You lift number twenty-three by his arms. Only the arms come.*  
    *It gets light. All of them are here. They say: thank you, Emmeran.*
 2. **Find**: Hang the key on its hook (at Mourncross, the Swamp Abbey)
    *Eleven hooks, eleven names. The one for Emmeran has been dusted.*
@@ -190,12 +190,12 @@ In the book: *Doctor Emmeran is on nights again at Mourncross. He arrived sneezi
 
 `n_candles` · Sampson Snuff (Chandler) · Stiltwick
 
-<sub>The rats of the great sewer have ordered one candle fewer than ever before, and their chandler wants to send his regrets.  Leaves: cold hands. One had thought it was going to be funny.  A tale about good customers. True: one goes down there with a candle and a sword, and there is a guardian on the way: afterwards they order one.  Believed: a single rat has died.</sub>
+<sub>The rats of the great sewer have ordered one candle fewer than ever before, and their chandler wants to send his regrets.  Leaves: cold hands. One had thought it was going to be funny.  A tale about good customers. True: one goes down there with a candle and a sword, and there is a guardian on the way: afterwards they order one.  Believed, by him: he trod on a tail, and they are offended.</sub>
 
 **Sampson Snuff:** A hundred and ninety-eight. A hundred and ninety-nine. And stop.  
-**Sampson Snuff:** Two hundred candles a night for the rats in the big sewer. Always prompt.  
-**Sampson Snuff:** Since Monday they want one less. They did not say why.  
-**Sampson Snuff:** I have made it all the same. Would you take it down to them?
+**Sampson Snuff:** Two hundred a night, for the sewer rats. They pay better than the bishop.  
+**Sampson Snuff:** Since Monday they want one less. I trod on a tail. I did apologise.  
+**Sampson Snuff:** I have made it all the same. Take it down, with my regrets.
 
 **[ Light it for me. ]** or [ Not for rats. ]
 
@@ -234,7 +234,7 @@ In the book: *The procession still goes round every night: the circle, the eight
    **Mumby:** A penny at the rail. Twopence with a cushion.  
    **Jory the ferryman:** What has he done, do we think?  
    **Mumby:** Drowned somebody. He has the shoes for it.  
-   **Jory the ferryman:** He has my mother's clock.
+   **Jory the ferryman:** He has my mother's clock, the grey shit! I hope they hang him!
 2. **Let time pass**: Until it is seven in the water (1 places finished elsewhere)
 3. **A choice** (at Stiltwick)
    *In the water it is seven. Here he comes, on tiptoe, with a sack.*
@@ -282,7 +282,7 @@ In the book: *The whole of Stiltwick owes Everard Crick money. They wave to him,
 2. **Hold the place**: Hold the ballroom door (40 seconds)
    *It was never locked. It opens with one finger.*  
    *What lives in here now would like it shut again.*  
-   *Inside, the gilt is worn off, at the height of a polite knock.*
+   *Inside they still stand in line, by rank. Nobody has touched the handle.*
 3. **A choice** (at Stiltwick)
    **Florian Tuck:** You need not wrap it up. I have had sixty years.
    - **[ Nobody noticed. ]** He will be hurt, and he will sleep. *(what the hero does alone)*
@@ -394,7 +394,7 @@ In the book: *Dinah Crane went home to the Fen with a rope over her shoulder. Sh
    > The moat is to be filled tonight, on account of the sickness. Low Mercy lies in the way. We have not told them. There is no time to listen to them. The lamp in the window will be lit as on any other night, so that nobody is alarmed. Thirty men will turn the wheel, a quarter turn each, so that no man has done it. They will sign below.  
    > *An order, nailed up behind the wheel*
    *Twenty-nine names. The last man could not write. He has drawn an eel.*
-3. **The guardian**: Darken the red window
+3. **The guardian**: Fell whoever keeps the red window lit
 4. **Go and see**: Somebody has come in with a rope
    **Dinah Crane:** I saw the window go dark. Tell me his name.  
    **YOU:** There are thirty. A quarter turn each.
@@ -424,7 +424,7 @@ In the book: *Dinah Crane is learning to make rope, in Stiltwick. Her master say
 **[ I will find you one. ]** or [ They are all taken. ]
 
 1. **A named foe**: Find somebody who wants doing again (Sir Aubrey, Never Laid Straight: a Tomb-Shield, who goes under)
-   *(rises)* I have slain nine giants! And they put me in on my SIDE!
+   *(rises)* I have slain a giant! Twice! And they put me in on my SIDE!
    *(falls)* A little deeper, if you would.
    **Wat Dibble:** You cut him in half? Then I may dig two. How kind.
 2. **Hold the place**: Give him time to dig (40 seconds)
@@ -456,7 +456,7 @@ In the book: *Wat Dibble is back in the Fen. His wife asked about his holidays, 
 
 **[ I will look under you. ]** or [ I could not say. ]
 
-1. **Find**: Dig through the load: {n} of {of} (3 of them; something wakes)
+1. **Hold the place**: Dig through the load (30 seconds)
    *A sack of barley, burst. It was a very good year.*  
    *The next piece has a hand as well. So has the one under it.*  
    *Sixty-one men, one for every year. The last cord was tied in a hurry.*
@@ -528,7 +528,7 @@ In the book: *Tobias Meek has taken a room in Stiltwick, upstairs. The bottle ha
 
 **Keziah Stork:** He went in there. The man with my arm.  
 **Keziah Stork:** I went to the doctors at the Rookery with a splinter. One splinter!  
-**Keziah Stork:** I washed half the Fen with that arm. They gave it to a CLERK.  
+**Keziah Stork:** That arm has washed half the Fen. The bastards gave it to a CLERK!  
 **Keziah Stork:** You will know it when you see it. It is the good-looking one.
 
 **[ I will look for your arm. ]** or [ You have another. ]
@@ -548,7 +548,7 @@ In the book: *Tobias Meek has taken a room in Stiltwick, upstairs. The bottle ha
 
 **The end**  
 **Keziah Stork:** There! You saw that. It always was a friendly arm.  
-**Keziah Stork:** He wants to give it back. And who is to sew? Not them again.  
+**Keziah Stork:** He wants to give it back. And who sews? Those butchers? I would wring them!  
 **Keziah Stork:** So he comes along. It can do the work, and he can do the sums.
 
 Given: **The Glove Left Over** (gloves). *They have three hands between the two of them. That makes two pairs, and one over.*  
@@ -642,7 +642,7 @@ In the book: *Tibby Dabb was moved to the second gate, and then to the third. It
    *(setting out)* *Marigolds, tied with string. She has picked off the brown ones.*
    *(when it is hit)* *There go some petals. They do not know which way to fall.*
    *(arrived)* *Here the water hangs so low that it drips on you.*
-2. **Find**: Get up on it, and throw
+2. **Find**: Get up on the tomb, and throw
    *They go into the black, and they stay there.*
    *A little later something comes down. It is wet, and tied with blue thread.*  
    **YOU:** These are violets.
@@ -684,11 +684,12 @@ In the book: *Drusilla Tern and her mother visit each other on Sundays. Neither 
 3. **Stay**: Keep him company while he eats it (13 seconds)
    **Hosea Huckle:** She put out mustard.  
    *He eats it all, down to the band. One louse gets away.*  
-   *Under the floor something very large changes hands, and sighs.*
+   *Under the floor one stone hand holds up the whole castle. It has a sleeve.*  
+   **Hosea Huckle:** That is her sleeve. Mother sewed it.
 
 **The end**  
-**Hosea Huckle:** Did you feel that? Fifty years she has been holding it up for me.  
-**Hosea Huckle:** I told her, out loud: it is a very fine castle.  
+**Hosea Huckle:** Fifty years she has held it up, so that I should see it.  
+**Hosea Huckle:** I said: it is a very fine castle. She sighed, and put it down.  
 **Hosea Huckle:** It is not. The stairs go nowhere, and there is no bed in it.
 
 Given: **The Hatband** (helm). *All that was left on the plate. He is eighty-one, and asks that it be put down that he tried.*  
@@ -724,7 +725,7 @@ In the book: *Hosea Huckle lives in the ninth kitchen at Hexenmere, the only war
 Given: **Thirty Years, Paid in Full** (ring). *One of his coins, worn flat from holding up a house. There is a mark in it, as of a very large thumb.*  
 On the tablecloth: "The first of the month. I am up, and there is nobody to pay."  
 From now on: It is very still now. I do not like to put my cup down.  
-In the book: *Barnabas Weir lives on a raft now. On the first of the month he still puts the rent down the hole.*
+In the book: *Barnabas Weir lives on a raft now. Every rent day he rows over, and knocks.*
 
 ## The people
 
@@ -735,7 +736,7 @@ In the book: *Barnabas Weir lives on a raft now. On the first of the month he st
 - **Maren Lamplight** (`maren_lamplight`), Lamp oil and other light. as in the town; counts things off on her fingers, sits with her face to the water *It burns quite well under water. You will have noticed. / I do not eat eel. I know some of the people it has met.*
 - **Postmistress Aud** (`postmistress_aud`), Parcels for the drowned. as in the town; a stamp on a ribbon round her neck, never looks up *Next. There is nobody behind you. It is the form. / We do not lose things here. We keep them.*
 - **Doctor Emmeran** (`doctor_emmeran`), The doctor who stayed. as in the town; good black coat gone at the elbows, never takes his gloves off *I am so sorry. Did that hurt? It will. / Stand back. The last boil hit the ceiling. I was almost proud.*
-- **Septimus Penny** (`septimus_penny`), A parcel. man of eighty-four in brown paper to the chin, string, red wax, his hat on outside it; stands among the other parcels *I am put out at night with the damp parcels. / Eel soup at six. Yesterday it had a wedding ring in it.*
+- **Septimus Penny** (`septimus_penny`), A parcel. man of eighty-four in brown paper to the chin, string, red wax, his hat on outside it; stands among the other parcels *I am put out at night with the damp parcels. One of them winks. / Eel soup at six. Yesterday it had a wedding ring in it.*
 - **Sampson Snuff** (`sampson_snuff`), Chandler. round man of fifty, wax to the wrists, a black band on his sleeve, moves his lips when he counts *Tallow is sheep. When it is not sheep I charge less. / I give credit. I have never yet been let down from below.*
 - **Everard Crick** (`everard_crick`), Takes things for debts. very tall man of sixty all in grey, a sack over his shoulder with a clock ticking in it, soft felt shoes *Do you owe me? Not yet. / Somebody has washed my windows from outside. Upstairs. With one hand.*
 - **Florian Tuck** (`florian_tuck`), Holds doors. man of seventy-seven, very upright, in the jacket of a page, let out three times; one hand always on some door *Mind the step. I have my foot against it. / A door shut on me once. I apologised to it.*
@@ -749,7 +750,7 @@ In the book: *Barnabas Weir lives on a raft now. On the first of the month he st
 - **Tibby Dabb** (`tibby_dabb`), Porteress at Mourncross. girl of nineteen, a ring of keys, sits on her own hands, the left shoe gone at the toe *What was that? Was that somebody? / My aunt hears for the whole town. I only answer.*
 - **Drusilla Tern** (`drusilla_tern`), Visiting her mother. woman of sixty in a bonnet, flat on her back on a tomb, a bunch of marigolds on her chest *Lie down. You cannot talk to her standing up. / You get used to it. Then you get a stiff neck.*
 - **Hosea Huckle** (`hosea_huckle`), Farmer. man of eighty-one, white hair, bareheaded, carries a flat old hat before him in both hands like a dish *It is felt. I asked the hatter. He said: boil it first. / I have sweated in it, wept in it, and been sick in it.*
-- **Barnabas Weir** (`barnabas_weir`), Tenant. old man in a wicker coat, pipe, a full cup in one hand that he never spills, whatever the ground does *She breathes in at six. Hold on to your cup. / Last week she had a goat. I listened to it for two nights.*
+- **Barnabas Weir** (`barnabas_weir`), Tenant. old man in a wicker coat, pipe, a full cup in one hand that he never spills, whatever the ground does *She breathes in at six. Hold on to your cup. / Last week she had a goat. I listened to it for two nights. / Four hundred went past here, singing. I did not like to ask what.*
 - **The Two Hundredth** (`last_rat`), Of the procession. an upright rat as high as a knee, in a surplice put on back to front, both hands round a candle *Tk. / Tk. Tk.*
 - **Number Four, Mercy Street** (`number_four`), At home. a drowned housewife, nightcap and apron, seen from the elbows up over a gutter, water running out of her sleeves *We are in, thank you. / Wipe your feet. Oh. Well, never mind.*
 - **Lady Sloe** (`lady_sloe`), Of the court. lady of fifty in turquoise silk, dry and rosy in the sun, lifts her hem without looking down *What a long afternoon it is. / I was promised an ice.*

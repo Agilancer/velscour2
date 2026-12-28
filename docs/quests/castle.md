@@ -120,18 +120,19 @@ In the book: *Corm Rood grows marigolds for somebody tidy. The new bed is raked,
 1. **Hand over**: Hand in the card about yourself (at The Last Stair; the card about you)
    **Varro Kesh:** Eats standing up. Does not like to be thanked. Then we shall not.  
    **Varro Kesh:** Such a help, your Brede. Nineteen, and not one of them needed a stitch.  
+   **Varro Kesh:** A frightened guest runs. A comfortable one goes up, and stays.  
    **Varro Kesh:** Do sit down. No? No. Quite right. Not here.
 2. **A choice** (at The Ashwardens' Vigil)
    **YOU:** They are very pleased with you.  
    **Brede Comfrey:** Since I write, nobody comes back to me in pieces.  
    **YOU:** Eleven sit by the fire. And the other eight?  
    **Brede Comfrey:** No.
-   - **[ Put the pencil down ]** Whoever comes next is cut to the bone. Some will run home. You go first. *(what the hero does alone)*
+   - **[ Put the pencil down ]** They will know nothing about you. It will hurt. You will be awake. *(what the hero does alone)*
      **Brede Comfrey:** Then I shall want more thread.
       1. **A named foe**: Go up once without a card (at The Throne Antechambers; A Gentleman of the Door, "No Longer Informed": a Shroud Warden, who keeps accounts)
          *(rises)* We have nothing written about you. Does this hurt? And this?
          *(falls)* You might have said.
-   - **[ Go on writing ]** Whoever comes next gets a cup, and then a place by the fire, or none.
+   - **[ Go on writing ]** They will know where you hurt, and be gentle. You will hardly notice.
      **Brede Comfrey:** Then I shall put: tired. They are so good with tired people.
      afterwards: Brede Comfrey writes a clear hand. Nobody has needed a stitch since.
      on the tablecloth: "Evenings, when I have finished writing."
@@ -142,17 +143,17 @@ In the book: *Corm Rood grows marigolds for somebody tidy. The new bed is raked,
 Given: **Handle With Care** (amulet). *It is the card about you. On the back two things are crossed out, because they were nobody else's business.*  
 On the tablecloth: "Nights. That is when they are brought in."  
 From now on: Is it the knee? I am only asking.  
-In the book: *Brede Comfrey has sewn up six since then. Four of them went home.*
+In the book: *Brede Comfrey has put down her pencil and bought thread. There is only one person whom it can be for.*
 
 ## The Way Down
 
 `k_down` · Dray Fennick (Ferryman. Up is free.) · The Ashwardens' Vigil · needs lvl 88; felled lower_ward
 
-<sub>A ferryman's wife sits in a cell with the door open, and he is afraid that she might say no.  Leaves: warm hands; one asks somebody something.  A love story between two stubborn people, with a charge of generals in it. True: she has seen his boat from the slit in the wall every evening, and marked it, and thought that he only came by to look.  Believed: she is a prisoner; or she does not want him. (She and Hollin Sarre came up here from Phobos after their gaoler: c_pit. What he has to say to them is k_three.)</sub>
+<sub>A ferryman's wife sits in a cell with the door open, and he is afraid that she might say no.  Leaves: warm hands; one asks somebody something.  A love story between two stubborn people, with a charge of generals in it. True: she has seen his boat from the slit in the wall every evening, and marked it, and thought that he only came by to look.  Believed: she is a prisoner; or she does not want him. (Six years she was locked in under Phobos. She and Hollin Sarre came up here after their gaoler only last winter: c_pit. What he has to say to them is k_three.)</sub>
 
 **Dray Fennick:** I row people up to the castle. That way is free.  
-**Dray Fennick:** My wife is in the pits. The door has stood open for six years.  
-**Dray Fennick:** I have never asked her to come out. It might be no.  
+**Dray Fennick:** My wife was six years in the pits of Phobos. Now she sits in ours.  
+**Dray Fennick:** The door is open. I have never asked her out. It might be no.  
 **Dray Fennick:** If you are passing, you could mention that there is a boat.
 
 **[ I will mention the boat. ]** or [ Ask her yourself. ]
@@ -228,7 +229,7 @@ In the book: *For one evening the rope reached the floor. Magnus Pace has it in 
    *(setting out)* **Isel Dunn:** Take that end. Walk as if you were carrying somebody who is asleep.
    *(down)* **Isel Dunn:** Put it down. Kill that. Then pick it up again.  
    **Isel Dunn:** That was the water for washing Rufus. He has waited since the spring.  
-   **Isel Dunn:** Thirty winters I sat down. I am not sitting down for you!
+   **Isel Dunn:** Thirty winters on my arse! I am not sitting down for you!
    *(arrived)* **Isel Dunn:** I can hear my own feet. I had forgotten.
 2. **Stay**: Let Tib have her minute (at The Ashwardens' Vigil; 18 seconds)
    **Tib Swale:** Only for a min...  
@@ -290,14 +291,14 @@ In the book: *Cob Nebb is the best shot on the wall again. The order that nobody
 
 **Esk:** He is up again. Hear that? He is asking for his horse.  
 **Esk:** They are buried standing, all forty. It is in the regulations, for saluting.  
-**Esk:** Nine times I stood him back in. I have not slept since the thaw.  
+**Esk:** Four times I stood him back in. I have not slept since the thaw.  
 **Esk:** Put him away so that he stays.
 
 **[ I will put him away. ]** or [ Fetch him his horse. ]
 
-1. **A named foe**: Put the general away (General Ossian Vey, "Nine Times Risen": a Grave Lord, who goes under)
+1. **A named foe**: Put the general away (General Ossian Vey, "Four Times Risen": a Grave Lord, who goes under)
    *His guard presents arms. One of them has only brought the one.*
-   *(rises)* Nine horses shot under me, all from behind! And I always get up again!
+   *(rises)* Seven horses shot under me, all from behind! And I always get up again!
    *(falls)* From the front! At last. Might a man lie down?
 2. **Find**: Dig him one lengthways
    *Six feet long, for once, instead of six feet deep.*
@@ -320,10 +321,10 @@ In the book: *General Vey is lying down. So are the thirty-nine, and at the end 
 
 <sub>A gaoler who locked two people in and walked away stands outside their open door with three blankets, and cannot go in.  Leaves: one laughs, and then it is worse. The choice hurts: to be forgiven for the wrong thing, or believed.  A farce about a confession. True: he locked it, from habit, and they have been calling for him so loudly that the warder of the pits has come to fetch him.  Believed, by Hollin: he was dragged away, and has now been saved. (Begins in Phobos, c_pit. Mag may be in her boat already, so nobody here speaks to her.)</sub>
 
-**Corbin Pell:** They are in that one. The door is open. I can hear a spoon.  
-**Corbin Pell:** I locked them in. They think I was caught. They came to save me!  
-**Corbin Pell:** I have stood here since yesterday, with three blankets.  
-**Corbin Pell:** I cannot go in. I have only ever locked it. Would you knock?
+**Corbin Pell:** I was a gaoler in Phobos. I locked two in, and walked away.  
+**Corbin Pell:** They got out. They think I was caught. They came to save me!  
+**Corbin Pell:** They sit in that cell. The door is open. I can hear a spoon.  
+**Corbin Pell:** I have three blankets. I have only ever locked a door. Would you knock?
 
 **[ I will knock. ]** or [ Go in and tell them. ]
 
@@ -351,13 +352,13 @@ In the book: *General Vey is lying down. So are the thirty-nine, and at the end 
      on the tablecloth: "Nights. Somebody has to see that the door stays open."
 
 **The end** (back with Corbin Pell)  
-**Corbin Pell:** I have told him nine times. He pats my hand.  
+**Corbin Pell:** I have told him four times. He pats my hand.  
 **Corbin Pell:** Last night I locked it. From habit. He said: now he is himself again.
 
 Given: **The Third Blanket** (shoulders). *A little damp at one end. It was for old Mag. She says that she has a husband for that.*  
 On the tablecloth: "Nights. With the door open. Hollin sees to the door."  
 From now on: I sleep on the inside now. It is a very different door from there.  
-In the book: *Pell has confessed nine times. They have quite forgiven whoever made him say it.*
+In the book: *Pell has confessed four times. They have quite forgiven whoever made him say it.*
 
 ## Where the Breath Goes
 
@@ -396,7 +397,7 @@ In the book: *Pell has confessed nine times. They have quite forgiven whoever ma
 **Hamm Brisk:** One of them put up a hand.  
 **Hamm Brisk:** It may have been the draught.
 
-Given: **A Cup on a Chain** (amulet). *Thirty years, once a day, and he never spilt a drop. The chain is just too short to reach the handle.*  
+Given: **A Cup on a Chain** (amulet). *Thirty years, once a day, and always lukewarm. The chain is just too short to reach the handle.*  
 On the tablecloth: "I cannot get away. Put me down for here."  
 From now on: In, and out. Do go on. I am listening.  
 In the book: *Hamm Brisk drinks with one hand now. He is good at sums, and has not mentioned any.*
@@ -405,7 +406,7 @@ In the book: *Hamm Brisk drinks with one hand now. He is good at sums, and has n
 
 `k_plate` · Marrow Gell (Cook of the Great Hearth) · The Great Hall and the Kitchens · needs lvl 90
 
-<sub>A cook sends up dinner for two every evening, and one of the plates comes back clean; she would like to know who that is.  Leaves: a laugh, and then the thought of a man washing up.  A detective story in a kitchen where the guests eat the staff. True: he scrapes it out of the window and washes it, so that she shall not be hurt. The ravens are very fat.  Believed, by her: at last somebody with an appetite. (Nobody says for whom the second plate is laid. Nobody says who does the washing up.)</sub>
+<sub>A cook sends up dinner for two every evening, and one of the plates comes back clean; she would like to know who that is.  Leaves: a laugh, and then the thought of a man washing up.  A detective story in a kitchen where the guests eat the staff. True: he scrapes it out of the window, which he can reach from where he sits, and washes it in the bowl on the tray, so that she shall not be hurt. The ravens are very fat.  Believed, by her: at last somebody with an appetite. (Nobody says for whom the second plate is laid. Nobody says who does the washing up.)</sub>
 
 **Marrow Gell:** Four hundred at table, and they ate the footman. Raw! I garnish for nothing.  
 **Marrow Gell:** But upstairs there are two. Every evening, dinner for two.  
@@ -417,7 +418,7 @@ In the book: *Hamm Brisk drinks with one hand now. He is good at sums, and has n
 1. **Carry**: Get dinner for two to the hatch, whole (dinner for two: do not break it)
    *(setting out)* *A pie, two plates, two glasses. All four hundred have stopped chewing.*
    *(when it is hit)* *The crust has gone. Turn the good side to the front.*
-   *(arrived)* *The rope runs. The tray goes up, a very long way.*
+   *(arrived)* *The rope runs. High up, by a window, somebody takes it without getting up.*
 2. **Follow the trail**: See what comes down again: {n} of {of}
    *Towards midnight the rope runs back.*
    *The first plate. A little has gone from the middle.*  
@@ -557,7 +558,7 @@ In the book: *On Sundays somebody sings in the Hollow who is not there and canno
 
 *Boots, along the edge. One of every pair.*  
 *Thirty-nine boots in a row, toes to the edge. No two of them match.*  
-*Nine yards of nothing, and then it goes on.*  
+*Seven yards of nothing, and then it goes on.*  
 *At the near end the row has a gap. It is about your size.*
 
 **[ Take one of mine off. ]** or [ Keep both of mine on. ]
@@ -599,7 +600,7 @@ In the book: *There are thirty-nine odd boots on the ledge. One has gone, and on
 
 1. **Stay**: Let them play you to the door (16 seconds)
    *They play very softly. All four of them are looking at your knees.*  
-   **Vernon Hush:** The last one waved to us from the door. He had a lovely back.
+   **Vernon Hush:** The last one waved to us. Later I understood that it was for help.
 2. **A named foe**: Somebody is to lose to you, with music (The Officer of the Gate, "Has orders to lose, again": a Levy of the Dead, who has orders to lose)
    *An officer salutes. The arm is not his. It salutes a little late.*
    *(rises)* They sewed me up, to lose again on Friday. It is Friday, you bastard!
@@ -629,7 +630,7 @@ In the book: *The quartet begins with the last page now. In case.*
 <sub>The woman who keeps the Chronicle finds that the hero has died once more often than got up, and will not round.  Leaves: one goes to bed.  A tale about bookkeeping, one's own first corpse, and sleep. True: the first time one lay still, let it happen, and was called back; nobody ever got up. So one meets oneself, and has to let the blow land, and then it is done once, properly, out of a bed.  Believed: something is lying about out there that has to be killed. (To be known only when the long line is over: l_hands and l_tuesday have told it. Nothing here says who called.)</sub>
 
 **Millicent Rule:** The numbers are wrong. I have counted four times.  
-**Millicent Rule:** You have died once more often than you have got up.  
+**Millicent Rule:** Every time you died, you got up again. All but once.  
 **Millicent Rule:** So one of you is still lying out there. I do not round.  
 **Millicent Rule:** Kindly go and get up.
 
@@ -641,14 +642,14 @@ In the book: *The quartet begins with the last page now. In case.*
    *(falls)* Is it morning?
    **YOU:** Not yet. Lie still.
 2. **Stay**: Go to bed (at Tessariel's Keep; 22 seconds)
-   **Polly Down:** That bed is yours. I change it every week. Nobody has slept in it.  
+   **Polly Down:** That bed is yours. Nobody has slept in it. Nobody, and one goose.  
    **Polly Down:** Boots. Both of them.  
    *It is dark. Far off, geese are quarrelling. Then it is light.*
 
 **The end** (back with Millicent Rule)  
 **Millicent Rule:** Got up, this morning. With a crease in one cheek.  
-**Millicent Rule:** It was the very first time. You lay there, and somebody called you back.  
-**Millicent Rule:** You had never got up by yourself. Now you have. It comes out.  
+**Millicent Rule:** The first time, somebody had to call you. Today you did it yourself.  
+**Millicent Rule:** It comes out.  
 **Polly Down:** And the egg is getting cold.
 
 Given: **The First Crease** (shoulders). *A blanket, slept in once. Polly Down has been told to iron it, and has not heard.*  
@@ -660,7 +661,7 @@ In the book: *It comes out now. The bed at the end of the row has a hollow in it
 
 `k_third` · Digory Quarrel (Glazier. Nine windows.) · Tessariel's Keep · needs lvl 100; done l_end
 
-<sub>Two of the glazier's lads have climbed out of a window to a light in the wasteland, and he wants it put out before the third one goes.  Leaves: one leaves a lamp on, a long way from the house.  A ghost story in which the haunted house is the bait. True: they have found nine house fronts without houses, and light the windows every evening, so that what is out there eats at number two and not at the Keep. It has had one of them.  Believed: something out there lures people.</sub>
+<sub>Two of the glazier's lads have climbed out of a window to a light in the wasteland, and he wants it put out before the third one goes.  Leaves: one leaves a lamp on, a long way from the house.  A ghost story in which the haunted house is the bait. True: they have found nine house fronts without houses, and light the windows every evening, so that what is out there eats at number six and not at the Keep. It has had one of them.  Believed: something out there lures people.</sub>
 
 **Digory Quarrel:** I keep nine windows. The tenth I have bricked up.  
 **Digory Quarrel:** My first lad saw a light out there, and climbed out. The second followed.  
@@ -681,9 +682,9 @@ In the book: *It comes out now. The bed at the end of the row has a hollow in it
    *It takes. Across the street something turns its head.*  
    *The last one. All nine are lit. Something breathes in.*
 4. **Hold the place**: Back to the wall, until it has eaten (at The Veilscar March; 45 seconds)
-   **Fergus Lacey:** Its head is in at number two. It is looking for who lives there.  
+   **Fergus Lacey:** Its head is in at number six. It is looking for who lives there.  
    **Fergus Lacey:** It eats the curtains. It eats the candle. It has eaten the front!  
-   **Fergus Lacey:** It has gone off full. Hold the ladder. Number two goes up again.
+   **Fergus Lacey:** It has gone off full. Hold the ladder. Number six goes up again.
 
 **The end** (back with Digory Quarrel)  
 **Digory Quarrel:** Well? Is it out?  
@@ -694,7 +695,7 @@ In the book: *It comes out now. The bed at the end of the row has a hollow in it
 Given: **Nobody Lives There** (amulet). *A candle end from a house without a back. There are teeth marks in it. They are as wide as a door.*  
 On the tablecloth: "Dusk. I count whether all nine come on."  
 From now on: There are nose marks on that pane every morning. I leave them.  
-In the book: *There are nine lit windows over the March. Nobody lives there. That is the whole idea of them.*
+In the book: *There are nine lit windows over the March. Nobody lives there. Number six has had new curtains four times.*
 
 ## Not Without Me, E. Holm
 
@@ -754,21 +755,23 @@ In the book: *Etta Holm has the early shift. She says that the stove was off the
 
 **[ I will look outside. ]** or [ It looks straight to me. ]
 
-1. **Carry**: Roll a cork under the house (a cork: do not break it)
-   *(setting out)* *A cork, as big as a cow. It was a good year.*
+1. **Find**: Find something to put under the house (something wakes)
+   *A cork, as big as a cow. Something was asleep behind it.*
+2. **Carry**: Roll the cork under the house (a cork: do not break it)
+   *(setting out)* *It rolls. It was a good year.*
    *(when it is hit)* *Something has bitten a piece out. It spits.*
    *(arrived)* *It goes in under the left-hand side, with a kick.*
    *Next door is half a wall, one slipper, and gravy. It is not gravy.*
-2. **Hold the place**: Keep the fork away till it hangs straight (50 seconds)
+3. **Hold the place**: Keep the fork away till it hangs straight (50 seconds)
    **Queenie Crabb:** Somebody belched. The whole street heard it. I said pardon, for all of us.  
    **Queenie Crabb:** Left a little. No. The other left.  
-   **Queenie Crabb:** There! Do not touch it. And tell number nine to scream lower.
+   **Queenie Crabb:** There! Do not touch it. And tell number four to scream lower.
 
 **The end** (back with Queenie Crabb)  
 **Queenie Crabb:** You see? There was never anything wrong with the hooks.  
 **YOU:** The ground had slipped.  
 **Queenie Crabb:** I know, dear. I watched it do next door. It used the spoon.  
-**Queenie Crabb:** Number nine has just gone, with peas. They could not stand peas.
+**Queenie Crabb:** Number four has just gone, with peas. They could not stand peas.
 
 Given: **An Apron, Floured** (chest). *In the pocket is a piece of cake. It has come out higher on one side.*  
 On the tablecloth: "Afternoons. If it is not too noisy out."  
@@ -779,7 +782,7 @@ In the book: *Queenie Crabb's picture hangs straight. She looked down once, on t
 
 `k_steward` · Found · Tessariel's Keep · needs lvl 100; done l_end, k_down
 
-<sub>Among the geese stands a small black case. The Steward has heard that there is a night shift.  Leaves: one does not know which of the two was right. The choice hurts, quietly, and has a price both ways.  A comedy of service, and then not. True: he is good at nights and at nothing else, and he brought her soup for six years and never once looked at her; he could feel that it was cold.  Believed: he has come for the hero.</sub>
+<sub>Among the geese stands a small black case. The Steward has heard that there is a night shift.  Leaves: one does not know which of the two was right. The choice hurts, quietly, and has a price both ways.  A comedy of service, and then not. True: he is good at nights and at nothing else, and he brought her soup for a whole winter and never once looked at her; he could feel that it was cold.  Believed: he has come for the hero.</sub>
 
 *A small black case, among the geese. They have not bitten it.*  
 **The Steward:** I did not ring the bell. I did not like to.  
@@ -789,20 +792,20 @@ In the book: *Queenie Crabb's picture hangs straight. She looked down once, on t
 
 **[ One night, on trial. ]** or [ Not tonight. ]
 
-1. **Hold the place**: His first night, on trial (at The Veilscar March; 45 seconds)
+1. **Hold the place**: His first night, on trial, on the Map (at The Map of Ash; 45 seconds)
    **The Steward:** I shall do the lamps. You will hardly notice me.  
    **The Steward:** There is something behind you, with teeth. I only mention it.  
    **The Steward:** All of them lit. It is in the ditch. I have wiped its mouth.
 2. **Overhear**: Hear them out in the hall (at Tessariel's Keep)
    **Millicent Rule:** He is punctual. He is clean. We are four short on nights.  
-   **Old Mag Fennick:** I was in his pits for six years. He brought the soup.  
-   **Old Mag Fennick:** He looked at the wall over my head. Every single day.
+   **Old Mag Fennick:** I sat in his pits a whole winter. He brought the soup.  
+   **Old Mag Fennick:** He looked at the wall over my head. Every bloody day.
 3. **A choice** (at Tessariel's Keep)
    **Old Mag Fennick:** It is your house. But he will walk past my door. Well?
    - **[ Let him in ]** He gets the nights. She will hear him pass, every one of them. *(what the hero does alone)*
      **Old Mag Fennick:** Then he says good evening to me. To my face.
       1. **Go and see**: Hear how it went (at Tessariel's Keep)
-         **The Steward:** I said good evening to her. I had had it ready for six years.
+         **The Steward:** I said good evening to her. I had had it ready since the first snow.
    - **[ Leave him outside ]** Four nights a week nobody will be up. He will not complain.
      **Old Mag Fennick:** Thank you. Now I shall have to look at him from the window.
       1. **Go and see**: Tell him (at Tessariel's Keep)
@@ -838,9 +841,11 @@ In the book: *The Steward says good evening at one door, every night. It has bee
    **Ser Godwin Spare:** I swore to eat when we were all in. Lubbock is still out.  
    **YOU:** Since when?  
    **Ser Godwin Spare:** Since the soup. He only went to see to the gate.  
-   **YOU:** Then we will go and fetch him in.
-2. **A lair**: Fetch an egg that feeds forty (at The Four Elder Dragons; The Four Elder Dragons)
-   **Olive Grice:** One egg, for forty. If the mother comes along, I want a bigger pan.
+   **Ser Godwin Spare:** He will be hungry. Sixty years. What is there left?  
+   **YOU:** Nothing. They ate the pie.
+2. **A lair**: Fetch an egg that feeds forty (at The Veilscar March; The Four Elder Dragons)
+   **Olive Grice:** I do not light the bloody stove for one! Fetch an egg for forty.  
+   **Olive Grice:** And if the mother comes along, I want a bigger pan.
 3. **Hold the place**: Keep the watch with him while they eat (at The Veilscar March; 60 seconds)
    *Somebody stands at the post already. He is bones. He has a napkin on.*
    **Ser Godwin Spare:** Lubbock. You might have said.  
@@ -855,7 +860,7 @@ In the book: *The Steward says good evening at one door, every night. It has bee
 Given: **One Hole Further Out** (legs). *A belt with sixteen holes going in, and one, quite new, going out.*  
 On the tablecloth: "Suppertime. Everybody else wants to be in." (Ser Godwin Spare)  
 From now on: There is still no cellar. He has left his hat in it.  
-In the book: *Ser Godwin Spare takes the watch at suppertime. They keep two plates hot for him, and both come back clean.*
+In the book: *Ser Godwin Spare takes the watch at suppertime. They keep two plates hot for him. He takes his puddings sitting down.*
 
 ## Who Left the Lamp On
 
@@ -929,10 +934,10 @@ In the book: *The lamp in the west tower burns every night. It has been put down
 - **Varro Kesh** (`varro_kesh`), Court physician. silver-haired man, warm hands, spotless cuffs, a tray of small glasses; reads people like a bill of fare and is pleased with all of it *You look well. We are all so glad that you look well. / A drop of this? It is only so that you arrive. / The footman is new. Do not get fond of him. / We lost one on the stairs once. To a cold. I still blush.*
 - **The Steward** (`the_steward`), Was not here. thin, black, gloved, somewhere past sixty; a face one forgets while one is looking at it; stands where a door would be *Good evening. I was not here. / We were forty footmen. The other thirty-nine were delicious, I am told.*
 - **Elsabet of the Ivory Mantle** (`castellan_elsabet`), Castellan. tall woman of seventy in a mantle that was white, keys, a very sharp pencil, felt slippers so that she can come round corners *What you promise in this hall I write down. Think first. / There is one rule here. It is about the lamp.*
-- **Millicent Rule** (`millicent_rule`), Keeps the Chronicle. upright woman of sixty-five at a high desk, sleeve guards, three inks, blots a full stop as if it were a wound *Four hundred and six flagstones. People say four hundred. / I do not round up. I have buried people who did. / Page nine has been eaten. Under cause I have written: goat.*
+- **Millicent Rule** (`millicent_rule`), Keeps the Chronicle. upright woman of sixty-five at a high desk, sleeve guards, three inks, blots a full stop as if it were a wound *Four hundred and six flagstones. People say four hundred. / I do not round up. I have buried people who did. / Page twenty-three has been eaten. Under cause I have written: goat.*
 - **Polly Down** (`polly_down`), Beds. sturdy woman of fifty with a stack of sheets up to her chin, goose bites on both hands, plumps whatever stands still *I know who does not sleep. I know it by the pillows. / Goose down. They know. That is why they bite.*
 - **Digory Quarrel** (`gervase_quarrel`), Glazier. Nine windows.. mild, worried man of sixty with putty under his nails, a frame of small panes on his back, looks at people and just past them *Do not lean. That is all I ask of anybody. / Glass is only sand being patient. It waits until somebody trips.*
-- **Fergus Lacey** (`hob_lacey`), Does the odd numbers. man of thirty who climbed out of a window at sixteen, wax on both sleeves, a pair of candle scissors on a cord, stands in front of a house that is only a front *Mind the wax. / It always eats number two. I would not live at number two.*
+- **Fergus Lacey** (`hob_lacey`), Does the odd numbers. man of thirty who climbed out of a window at sixteen, wax on both sleeves, a pair of candle scissors on a cord, stands in front of a house that is only a front *Mind the wax. / It always eats number six. I would not live at number six.*
 - **Humphrey Firkin** (`humphrey_firkin`), Cellarer. There is no cellar.. barrel of a man with a lantern in broad daylight and cobwebs on his hat, stands on a trapdoor with both feet *No cellar. A cupboard, at most. / If you hear singing from below, that is the pipes. We have no pipes. / The pantry has surrendered to a general. He wants the jam shot at dawn.*
 - **Ser Godwin Spare** (`godwin_spare`), Not hungry, thank you. very tall knight worn down to the frame, a belt with sixteen holes going in, a napkin tucked in and perfectly clean *What was it tonight? / Do not tell me about puddings standing up. I like to be sitting.*
 - **Olive Grice** (`maud_grice`), Cooks for forty. small furious woman of sixty on a box behind a stove, a wooden spoon for each hand, a list of names on the wall with a cross behind one *Twenty regulars, and I have a grudge against every one. / He said the stew was interesting. I have that written down.*

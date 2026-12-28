@@ -57,6 +57,7 @@ def fur(b, P, r, st='gr_ermine', bone='chest', n=8, tails=22, W=None, names=None
     for i in range(m_ - (1 if shut_ else 0)):
         for h in range(4):
             t = unit(t_[i]); s = unit(np.cross(t, UP) + V3(0, .001, 0)) * (1 if h % 2 else -1); c = P[i] + t_[i] * (h // 2 * .5 + g.uniform(-.2, .2)); w = max(R[i] * .5, np.linalg.norm(t_[i]) * .34); l = R[i] * g.uniform(1.25, 1.55); d = -UP * R[i] * g.uniform(.25, .6); o = len(V); V += [c + s * R[i] * .6 + t * w + UP * R[i] * .15, c + s * R[i] * .6 - t * w + UP * R[i] * .15, c + s * l + d - t * w * g.uniform(.2, .8), c + s * l * 1.05 + d * 1.2 + t * w * g.uniform(.2, .8)]; F += [(o, o + 1, o + 2), (o, o + 2, o + 3), (o, o + 2, o + 1), (o, o + 3, o + 2)]
+    if muddy: X = np.array(V); F = [f for f in F if np.cross(X[f[1]] - X[f[0]], X[f[2]] - X[f[0]])[1] > 0]        # a hem lies on the ground: nobody sees it from below
     put_((np.array(V), np.array(F), None), st)
     for i in range(tails): p = P[g.integers(0, m_)]; d = unit(V3(g.normal(), .6, g.normal())); q = p + d * R.mean() * .75; put_(tube([q - d * .004 * k, q + d * .004 * k - UP * .010 * k, q - UP * .030 * k + d * .004 * k], V3(.0085, .0075, .0010) * k, 4), 'gr_tail')
     if muddy: [T.spot(P[i] - UP * R[i] * .6, R[i] * 1.5, MUD, g.uniform(.5, .9), .95) for i in range(0, m_, 2)]
@@ -136,7 +137,7 @@ def mantle(b, st, r=(.17, .34), drop_=.30, open_=30., trim=True, lining=None, fo
 def sash(b, st, y=1.02, w=.10, off=.012, tie=True):
     X = ring(b, waist(b, y), (0, 1, .03), w * b.k, st, 26, t=.014 * b.k, off=off); k = b.k; f = X[X[:, 2].argmax()]
     tie and [tubes(b, [f + V3(x * .01, .0, .010) * k, f + V3(x * .05, -.10, .035) * k, f + V3(x * .06, -.27, .030) * k], V3(.030, .026, .034) * k, st, 'hips', 6, 3, flat=.35) for x in (-1, 1)]; return X
-def lord(name, extra=None, tris=19000, face=None, **k):
+def lord(name, extra=None, tris=20000, face=None, **k):
     """One of the six. face: what quickbody's head is told besides; everything else as for body()."""
     d = dict(tall=1.9, boss=True, tris=tris, sheet=2048, feet='none', claws=.0, blood=.35, hands={'curl': .28}, skirt=0, land=('mud', .10), height=1.55, scale=1.); d.update(k); return body(name, extra=extra, **d)
 

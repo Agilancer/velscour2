@@ -14,6 +14,21 @@
 | Thickness | nothing thinner than 1.4 cm across the flat: on a phone a thinner line is one grey pixel. `STOUT` in `src/data/hands.js` makes them stouter in the hand |
 | Origin | upright, the grip at 0,0,0; blade along +Y, edge to −X; a shield faces +Z, its grip at 0,0,0 |
 
+## Where the hand is
+
+The origin of a model is not always where a hand belongs. `HILT` in `src/data/hands.js` says it for every sword, mace and axe; `node tools/review/hilts.mjs <out> kinds=sword side=1` shows each in the fist of its owner.
+
+| Weapon | The leading hand | The other hand |
+|---|---|---|
+| Sword, one hand | right under the guard, thumb and first finger touch it; grip and pommel are seen below the fist | |
+| Great sword | right under the guard | below the first, clear of the pommel |
+| Katana | two centimetres under the guard | at the end of the grip |
+| Rapier, dagger | right under the guard | |
+| Mace, axe | low on the haft, a hand's breadth clear of the knob | |
+| Never | the fist on the pommel or round the knob | |
+
+A new sword: measure where its guard begins, take 5.5 cm off, write it into `HILT`, then run `ward.mjs` for whoever carries a shield with it, and look.
+
 ## Design
 
 1. **What was it?** *The nail that crucified him. The bell that would not stop. The door of the house.* If the name says it, the shape shows it (`gravebell_mace`, `portcullis_shield`, `whalejaw`).

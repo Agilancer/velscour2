@@ -100,7 +100,7 @@ The game's bodies without a browser: node builds a whole hero, skeleton, weapons
 
 ```text
 The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
-  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists,eight: stand, walk, run and clips= frozen and seen from all eight sides and from above] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [round=1: from all eight sides instead, one row a side] [raw=sword/*,great/slash: these recordings as they were taken, with like=slash|attack only those of that name] [rev=1b6c5ed: with the motion code of that commit, for a Before] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
@@ -220,6 +220,13 @@ What a hero holds, as lines and triangles, without a browser: the haft in the ri
 Several heroes in the game renderer, one browser after another, one under the other in one picture. About half a minute a hero on a free machine.
   tools/review/heroes.sh out.jpg <shots> <class>...      shots: names of tools/forge/touchview.js, with a moment of a deed if wanted: front,back,face,faceR,bust@cast:.4,gameB
   PX=480 (one shot, dots), COLS=6 (shots in a row). Example: tools/review/heroes.sh out.jpg front,face,gameB bard monk
+```
+
+### `tools/review/hilts.mjs`
+
+```text
+Where does the hand hold it? Every weapon of every hero in his own fist, close by, the weapon upright and seen from its flat side: is the fist under the guard (sword), over the end knob (axe, mace), and does the pommel show below it?
+  node tools/review/hilts.mjs <outdir> [class...] [kinds=sword,katana] [own=1: only what each hero begins with] [side=1: the edge as well] [cell=190]    -> <outdir>/hilts.jpg and a table: how much of the weapon is below the middle of the fist, how much above, in cm
 ```
 
 ### `tools/review/horns.js`
@@ -437,7 +444,7 @@ One place after another as a player sees it, at three distances: node tools/revi
 ### `tools/review/title.html`
 
 ```text
-The page that is opened by tools/review/title.js.
+The page that is opened by tools/review/title.js, tools/tests/title_render.js.
 ```
 
 ### `tools/review/title.js`
@@ -494,7 +501,7 @@ The sheet of the vermin book (assets/ui/vermin.webp, 6 by 4) is made with: node 
 ### `tools/review/viewer.html`
 
 ```text
-The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/film.js, tools/review/shot.js, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
+The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/film.js, tools/review/hilts.mjs, tools/review/shot.js, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
 ```
 
 ### `tools/review/wear.sh`
@@ -933,6 +940,14 @@ Blow upon blow, as the game plays them: does a boot slip where one blow runs int
   node tools/tests/seams.mjs [heroes] [most=25: centimetres allowed for one boot in one blow] [v=1: second by second]          a second a hero; no name: all twenty. The cure: `steps` on the blow that follows, first the boot that has furthest to go
 ```
 
+### `tools/tests/sense.mjs`
+
+```text
+Does a blow make sense? Every blow, skill and sign, moment by moment: how far apart are his boots, is what he strikes with before him when it lands, where is his shield meanwhile, does the weapon trail behind him afterwards, does he look at whom he strikes, does he freeze. The owner saw what no test and no critic had said: the Paladin's sixth blow, legs apart, wide open, the mace hanging behind.
+  node tools/tests/sense.mjs [heroes] [v=1: every deed that is doubted] [deed="swing6,great": a table of these, every .04 s] [json=1]          no browser, ten seconds a hero, four at a time
+It names doubts, not faults: a leap, a whirl or a throw may do what a blow may not. Look at each in bench.mjs before you touch it.
+```
+
 ### `tools/tests/shape.mjs`
 
 ```text
@@ -1056,6 +1071,15 @@ Lets node find `three` where the game keeps it (vendor/). `import './three.mjs'`
 The way in, as a player meets it: the title while loading, the tap, the hall. node tools/tests/title.js [w] [h] [touch]
 ```
 
+### `tools/tests/title_render.js`
+
+```text
+node tools/tests/title_render.js [width height [low]]
+Fixed steps, same animation and seed at every size. Count all draws (including
+the waves, shadows and mirror) between updates. A readback blocks until the
+frame finishes, so elapsed time is a diagnostic, not a device FPS estimate.
+```
+
 ### `tools/tests/town.js`
 
 ```text
@@ -1099,6 +1123,13 @@ No two skills of the game may look, move or sound alike. Every look is played dr
 strands with their matter and colour, its sounds. Then all are compared. FAILS when two are too near. The two signs of every class (`signature`, `ultimate`) are
 played and compared as well, with each other and with all skills; a book without one of them FAILS.
   node tools/tests/unique.mjs [class,class] [--near 12] [--all: classes without a book count as failures]
+```
+
+### `tools/tests/upright.mjs`
+
+```text
+Does anybody crouch? The owner: "NONE OF THE CHARACTERS SHOULD BE CROUCHING LIKE THAT." Nobody stands, walks or runs with bent knees and low hips; a deep pose belongs to a blow and is over with it.
+  node tools/tests/upright.mjs [heroes] [v=1]        browserless; for each hero the height of the hips (share of what they are with straight legs) and the bend of the straighter knee, standing, walking and running
 ```
 
 ### `tools/tests/vigil.js`
@@ -1433,6 +1464,59 @@ What critics found in the sculpt of a foe, mended: python tools/forge/mend.py na
   wings   arm, thumb and four fingers of bone with torn skin between them, two bones each side, so that they lag behind him (anim/brood.js, `hangs`)
   lamp    a sheet of light made anew: flames bright at the wick, and what stands near them lit by distance, not by a patch
 Afterwards tools/forge/relief.py --add <name>, relief.py --check, tools/tests/skins.py, and a look at it (tools/review/judge.js).
+```
+
+### `tools/forge/ninja.py`
+
+```text
+Builds the first suit of the Ninja from nothing but numbers: shape (ninja_shapes.py), skin on the bones, paint (ninja_paint.py). Costs nothing, may be run as often as one likes.
+
+    py tools/forge/ninja.py cut [piece ...]      shapes -> tools/tests/out/ninja/<piece>.npz (fine nets); what has not changed is kept
+    py tools/forge/ninja.py clay out.png         looks at them, uncoloured, through Blender
+    py tools/forge/ninja.py build                thins and spreads them (Blender, no window), hangs them on the bones, paints, writes assets/models/ninja_shadow.glb
+
+Needs a Python with numpy, scipy, Pillow, and Blender (BLENDER=path). From the old model only the bones, the two hands and the strip of face between the cloths are kept: tools/forge/source/ninja_old.npz.
+```
+
+### `tools/forge/ninja_arms.py`
+
+```text
+The Ninja's sword and what it sleeps in, out of numbers like his suit (ninja.py).
+    py tools/forge/ninja_arms.py scabbard|katana [out=...]       -> assets/models/w_night_scabbard.glb, w_night_katana.glb
+Both stand in one frame: grip at 0,0,0, blade along +Y, edge to -X. Hung with the same matrix the one lies in the other: the mouth is at y = .212, the end at y = .972, so 76 cm are to be drawn.
+```
+
+### `tools/forge/ninja_blend.py`
+
+```text
+The half of tools/forge/ninja.py that Blender does, without a window: thinning, spreading over the sheet, and a look at the bare shape.
+```
+
+### `tools/forge/ninja_build.py`
+
+```text
+Second half of tools/forge/ninja.py: from fine nets to the model in the game. See there.
+```
+
+### `tools/forge/ninja_old.py`
+
+```text
+Keeps from the Ninja's first model what no formula makes better: the strip of face with his eyes, and the two hands with their fingers, thumbs and weights. Run once, on the old model (git show 020f1706:assets/models/ninja_shadow.glb > old.glb).
+    py tools/forge/ninja_old.py old.glb          -> tools/forge/source/ninja_old.npz
+```
+
+### `tools/forge/ninja_paint.py`
+
+```text
+What the first suit of the Ninja is made of: for every dot of the sheet its colour, how rough, how much metal, and the small relief that no triangle carries. By place on the body, never by place on the sheet.
+Nearly black, and still three stuffs one tells apart: leather (dull, brown-violet in the wear), steel (cold, bright only where something rubs), cloth (drinks the light). Red belongs to the scarf alone; violet is a thread here and there.
+```
+
+### `tools/forge/ninja_shapes.py`
+
+```text
+The first suit of the Ninja as pure shape: every piece is a distance field (metres, he stands facing +Z, his left is +X), drawn on a skeleton that is the same on both sides.
+tools/forge/ninja.py makes the model out of it; what a piece is made of is in ninja_paint.py. Nothing here is taken from a scan or a picture: numbers only.
 ```
 
 ### `tools/forge/pack.py`
@@ -2392,6 +2476,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/crow_heaps.py`
 - `tools/blend/crow_wedding.py`
 - `tools/blend/crowfield.py`
+- `tools/blend/drowned_precipice.py`
 - `tools/blend/drownmill.py`
 - `tools/blend/drownmill_beasts.py`
 - `tools/blend/drownmill_folk.py`
@@ -2402,6 +2487,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/fetid_culverts.py`
 - `tools/blend/fields.py`
 - `tools/blend/flesh.py`
+- `tools/blend/flooded_crypts.py`
 - `tools/blend/folk.py`
 - `tools/blend/gallowmarsh.py`
 - `tools/blend/gallows_oak.py`
@@ -2412,6 +2498,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/hanging_great.py`
 - `tools/blend/hanging_sexton.py`
 - `tools/blend/heart_of_forest.py`
+- `tools/blend/hexenmere.py`
 - `tools/blend/hides.py`
 - `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
@@ -2421,6 +2508,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
+- `tools/blend/mire_mother_hunt.py`
 - `tools/blend/moon_eater_hunt.py`
 - `tools/blend/moth_cathedral.py`
 - `tools/blend/ninth_bell.py`
@@ -2438,6 +2526,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quickwalls.py`
 - `tools/blend/red_erg.py`
 - `tools/blend/reedmaze.py`
+- `tools/blend/regents_chair.py`
 - `tools/blend/rootmaze.py`
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
@@ -2453,6 +2542,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/sunken_village.py`
 - `tools/blend/sunscorch_oasis.py`
 - `tools/blend/swamp_abbey.py`
+- `tools/blend/ten_floodgates.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/trial_glades.py`

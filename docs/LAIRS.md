@@ -60,6 +60,7 @@ And what all of them share since the second round (`play.js`), each with a word 
 | `static` | what | left out |
 |---|---|---|
 | `HEAD`, `TOP` | which bone the picture holds on to; or how many metres up, if there is none. His head and the hero's feet both stay in the free part of the picture (upright: y .265 to .635 of the height), and at the end he himself does | `'head'` |
+| `WIDE` | half of how broad he is in the picture, metres: for whoever is longer than high | .8 of his `r` |
 | `ENDS` | how far off the picture stands at the end. The hole one sees through walls by is shut then | 1.02 |
 | `FRAME` | `false`: the old picture, half way between the two. `gaze(st)` comes after the framing in both, so a shift in it is added to what is right already | on |
 | `HOLD` | how many seconds the last picture stands before `leave` lets the gift, what falls and the way back come. Nothing falls before that | 2 |
@@ -261,3 +262,29 @@ For a body too big to walk about. `Huge` is a skeleton whose hands go where the 
 - No young of hers is here and none is hurt: it is an egg like any other, and that is the story.
 - One length of flank (`lair_kald_flank`) is laid out some sixty times along the wall, in every frame: `coils`. Five lots of it, so that the glow can run along her. The neck is `strings`. The floor and the light in the egg are plain additive meshes, coloured by the vertex: no shader of its own, no twin owed.
 - `land` is `veilscar_march`, which is not built; until it is, one comes out in Herrington Hollow.
+
+## The Bog of Left Feet (`boot_tree`)
+
+*It walks in dead men's boots.* A willow by a bog saw everybody go by after some light. It had no feet, so it hung out a light of its own. Now it has four hundred, all left.
+
+- **Told**: "Left. Left. Left. Left." one root after another comes down where one stands · "This one was a dancer." a root swung low · "Which of these was yours?" it shakes its head and boots rain · "Follow the light. Everybody does." the light comes after one, and after the light the feet · "Watch. All of them at once." it jumps · barefoot: "My feet are cold." roots up out of the ground, in rays.
+- **Every heavy blow costs it a boot**, and the boot goes on kicking by itself, four times, then it lies down.
+- **Shelter** when "Everybody walk!": the boot that was brought along. There is a label in it, do not trouble, and nobody does. **To touch**: the same boot. It knows where a tree has its shin.
+- **The place**: at 70 the bog gives back the feet that were in the boots, and a ring of it is water; at 35 the boots pinch, it takes them off, and it is dark.
+- **The end**: the boots walk away. "Wait. Where were you all going?" It has nothing to stand on. One boot comes back, and it is a right one.
+- Its eight roots stand where they have trodden until their turn comes (`roots`, `stamp`): `strings` from hip to boot, nothing of it is a clip.
+- `land` is `fungal_grotto` and the level 17, because `witchlight_hollow`, where the quest `f_boot` begins, has no place on the map yet; until it has, nobody is offered that quest.
+- **Measured** (level 17): paladin 113 to 134 s, wizard 132, monk 89 to 93; ten levels above 76, 79 and 49.
+
+## The Quiet Room (`quiet_room`)
+
+*It keeps what nobody said.* A cellar without bells, let by the hour to people who have something to say. They do not say it. It has to go somewhere: twenty-two mouths, all of them shut.
+
+- **There is nothing to hear** but one's own steps and one's own great stroke with what belongs to it. `audio.quiet(may)` in `src/audio/audio.js`: `may(name, dx, dz)` says what gets through; music, beds and echo go down with it. It is taken back by `audio.quiet()`, and by itself when the place changes and in the hall. The lair takes it back when the ending begins and in `bye`.
+- So all of it is seen: every step throws a ring, a mouth opens before each deed, and it swallows its own words, the vowels first (after 70), then all but the beginning (after 35). The first time one hears each of them out.
+- **Told**: "You had better sit down." the flat of the hand · "It is on the tip of my tongue." it is long enough for a cellar · "I always wanted to tell you that ..." two hands from both sides · "There is somebody at the door." seven doors; out of some comes a mouth · "Shh. Nobody moves." whoever moves is heard.
+- **Shelter** when "All right. I will say it now.": the chair. It has been paid for. **To touch**: a bell with a sock in it. One cannot hear it. It can.
+- **The place**: at 70 the padded walls come nearer to listen; at 35 it puts the candles out with its fingers, and one's own steps are the light.
+- **The end**: everything is said at once, and one hears again. The more it says the less there is of it. One mouth has not finished ("And another thing."), and a door has.
+- Silence draws one in (`draws`): whoever stands more than 7.6 m off slides nearer.
+- **Measured** (level 50): paladin 113 s, wizard 199 to 203, monk 107; ten levels above 71, 127 and 63.

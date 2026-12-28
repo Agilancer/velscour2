@@ -843,7 +843,7 @@ In the book: *The Steward says good evening at one door, every night. It has bee
    **Ser Godwin Spare:** Since the soup. He only went to see to the gate.  
    **Ser Godwin Spare:** He will be hungry. Sixty years. What is there left?  
    **YOU:** Nothing. They ate the pie.
-2. **A lair**: Fetch an egg that feeds forty (at The Veilscar March; The Four Elder Dragons)
+2. **A lair**: Fetch an egg that feeds forty (at The Veilscar March; elder_hearth)
    **Olive Grice:** I do not light the bloody stove for one! Fetch an egg for forty.  
    **Olive Grice:** And if the mother comes along, I want a bigger pan.
 3. **Hold the place**: Keep the watch with him while they eat (at The Veilscar March; 60 seconds)

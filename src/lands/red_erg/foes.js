@@ -13,7 +13,7 @@ export const FOES = foes({
   v_erg_trenchman: { name: 'Trench Dead', role: 'grunt', acts: ['erg_lie'], voice: 'erg_trenchman', blow: .42, r: .55, blood: 1.2 },
   v_erg_rider: { name: 'Scorpion Rider', role: 'runner', acts: ['erg_pin'], voice: 'erg_rider', blow: .46, r: .75 },
   v_erg_lookout: { name: 'Long Lookout', role: 'caster', acts: ['erg_call'], voice: 'erg_lookout', blow: .48, r: .5 },
-  v_erg_king: { name: 'The Scorpion King', title: 'He sat on it. That was a long time ago', role: 'guardian', acts: ['erg_sting', 'erg_shear', 'erg_down'], stages: [0, 1, 2], r: 1.7, voice: 'erg_king', stands: 15, blow: .8 },
+  v_erg_king: { name: 'The Scorpion King', title: 'He sat on it. That was a long time ago', role: 'guardian', acts: ['erg_sting', 'erg_shear', 'erg_down'], stages: [0, 1, 2], r: 1.7, voice: 'erg_king', stands: 17.3, blow: .8 },
 }, DEEDS);
 export const moves = people({
   v_erg_trenchman: { gait: 'scuttle', idle: 'crouch', R: 'low', atk: 'chop', atk2: 'stab', cast: 'headlong', weight: 1, feel: 'loose', hurts: 'light', skirt: 1 },

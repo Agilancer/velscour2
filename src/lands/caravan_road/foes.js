@@ -13,7 +13,7 @@ export const FOES = foes({
   v_trek_jackal: { name: 'Sand Jackal', role: 'swarm', acts: ['trek_spit'], voice: 'trek_jackal', blow: .6, r: .5 },
   v_trek_raider: { name: 'Dune Raider', role: 'runner', acts: ['trek_slide'], voice: 'trek_raider', blow: .62, r: .55 },
   v_trek_camel: { name: 'Corpse Camel', role: 'heavy', acts: ['trek_burst'], voice: 'trek_camel', blow: .66, r: .85, blood: 1.4 },
-  v_trek_despot: { name: 'The Quiverback Despot', title: 'Thirty years they have shot at him, and he has kept every arrow', role: 'guardian', acts: ['trek_return', 'trek_fan', 'trek_open'], stages: [0, 1, 2], r: 1.2, voice: 'trek_despot', stands: 14, blow: .8 },
+  v_trek_despot: { name: 'The Quiverback Despot', title: 'Thirty years they have shot at him, and he has kept every arrow', role: 'guardian', acts: ['trek_return', 'trek_fan', 'trek_open'], stages: [0, 1, 2], r: 1.2, voice: 'trek_despot', stands: 17.3, blow: .8 },
 }, DEEDS);
 export const moves = people({
   v_trek_raider: { gait: 'prowl', idle: 'crouch', R: 'spear', L: 'shield', atk: 'thrust', atk2: 'lunge', charge: 'lunge', cast: 'lunge', weight: 0, feel: 'lithe', hurts: 'light', skirt: 1 },

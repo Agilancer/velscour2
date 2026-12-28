@@ -13,7 +13,7 @@ export const FOES = foes({
   v_noon_heap: { name: 'Scarab Heap', role: 'swarm', acts: ['noon_swallow'], voice: 'noon_heap', blow: .46, r: .55, blood: .5 },
   v_noon_priest: { name: 'Sun Priest', role: 'caster', acts: ['noon_ray'], voice: 'noon_priest', blow: .5, glow: ['fire', .15] },
   v_noon_legionary: { name: 'Buried Legionary', role: 'guard', acts: ['noon_furrow'], voice: 'noon_legionary', blow: .54, r: .62 },
-  v_noon_sunpriest: { name: 'The Sun Priest of the Sixth Hour', title: 'It is noon because he has not finished speaking', role: 'guardian', acts: ['noon_hand', 'noon_twelve', 'noon_out'], stages: [0, 1, 2], r: 1.1, voice: 'noon_sunpriest', stands: 14, blow: .8 },
+  v_noon_sunpriest: { name: 'The Sun Priest of the Sixth Hour', title: 'It is noon because he has not finished speaking', role: 'guardian', acts: ['noon_hand', 'noon_twelve', 'noon_out'], stages: [0, 1, 2], r: 1.1, voice: 'noon_sunpriest', stands: 17.3, blow: .8 },
 }, DEEDS);
 export const moves = people({
   v_noon_priest: { gait: 'glide', idle: 'pray', R: 'staff', atk: 'bash', atk2: 'sweep', cast: 'raise', weight: 0, feel: 'calm', hurts: 'stiff', skirt: 1 },

@@ -508,7 +508,7 @@ The same moment of the game drawn by both renderers, WebGL2 and WebGPU, as two p
 Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1] [hands=thumbs] [notch=1]
 hands: sticks (as a phone begins), tap (a finger on the floor and the foe), thumbs (the skills round the thumbs, lying down), pad, pad.ps, pad.ni (a controller, and whose). notch: the safe margins of a phone with a bite out of its glass
 The four sizes: 390x844, 390x664 (a small phone, or a browser with its bars), 844x390, 1280x720
-fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), shop, dead, hall, name (somebody new is given one), title
+fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), long (the longest name and the longest promise there are: nothing may jump), shop, dead, hall, name (somebody new is given one), title
 ```
 
 ### `tools/review/ui_all.sh`

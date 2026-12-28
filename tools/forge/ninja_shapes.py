@@ -69,8 +69,8 @@ def arm(p):
     """Bare: shoulder, upper arm, elbow, and the beginning of the forearm."""
     q = left(p); d = cone(q, SHO + A(.010, -.018, 0), ELB, .043, .0355); R = rot(z=-20)
     d = smin(d, ell(q, (.206, 1.392, -.033), (.056, .080, .062), R), .026)                         # shoulder muscle
-    d = smin(d, ell(q, (.238, 1.288, -.006), (.028, .092, .030), R), .022)                         # biceps
-    d = smin(d, ell(q, (.248, 1.296, -.060), (.028, .098, .029), R), .030)                         # triceps
+    d = smin(d, ell(q, (.238, 1.288, -.006), (.0305, .092, .033), R), .022)                         # biceps
+    d = smin(d, ell(q, (.248, 1.296, -.060), (.0305, .098, .033), R), .030)                         # triceps
     d = smin(d, cone(q, ELB, mix(ELB, WRI, .45), .036, .038), .022); d = smin(d, ell(q, ELB + A(.004, 0, -.016), (.022, .032, .021)), .022)
     return d
 def forearm(p): q = left(p); d = cone(q, ELB, WRI, .037, .0265); L = Limb(q, ELB, WRI, DORSAL); return smin(d, np.hypot(L.u + .004, L.v) - .046 + .05 * np.maximum(L.t - .28, 0) + .16 * np.maximum(.20 - L.t, 0) + np.maximum(np.maximum(-L.s, L.s - L.L), 0), .02)
@@ -101,17 +101,21 @@ folds = lambda p, f, h, seed, st: h * (1 - 2.4 * np.abs(noise(p, f, seed, 2, st)
 def hide(p):
     """Where the thigh is leather: front and outside, from below the hip plates to above the knee. Plus: inside, metres to its edge."""
     L = Limb(left(p), HIP, KNEE, FRONT); m = np.abs(L.a + .55); return L, np.minimum((1.32 - m) * L.r, np.minimum(L.s - .085 - .020 * m, .318 + .012 * m - L.s))
+def seat(p):
+    """The second piece of leather, on the back of the thigh, where he sits and slides. Its line, the way round from its middle, and as above metres to its edge."""
+    L = Limb(left(p), HIP, KNEE, FRONT); m = (L.a - 2.80 + np.pi) % (2 * np.pi) - np.pi; return L, m, -smax(smax((np.abs(m) - 1.02) * L.r, .112 + .030 * np.abs(m) - L.s, .022), L.s - .318 + .030 * np.abs(m), .022)
 def trousers(p):
     q = left(p); d = smin(pelvis(p), leg(p), .045); y = q[:, 1]; near = lambda c, w: np.exp(-((y - c) / w) ** 2); L, e = hide(p); on = sst(0, .004, e)
     g = (near(.885, .06) * .8 + near(.56, .045) * 1.0 + near(.49, .035) * .8 + .22) * sst(1.02, .97, y) * (1 - .9 * on); tilt = q.copy(); tilt[:, 1] = y - .55 * np.abs(q[:, 0] - .06) + .25 * q[:, 2]
     v = L.s + .016 * np.abs(L.a + .55); h = (.0012 + rib(v, .0245, .0056) * sst(.007, .012, e) * (1 - .8 * np.exp(-((L.a + .55) * L.r / .0045) ** 2))) * on + .0030 * np.exp(-((e - .004) / .0026) ** 2)
+    Lb, mb, eb = seat(p); onb = sst(0, .004, eb); g = g * (1 - .8 * onb); h = h + (.0010 + rib(Lb.s - .022 * np.abs(mb), .0420, .0034) * sst(.009, .014, eb)) * onb + .0028 * np.exp(-((eb - .004) / .0026) ** 2)
     return d - .003 - folds(tilt, 15, .0055, 3, (.50, 2.3, .50)) * g - .0012 * noise(p, 60, 4, 2) - h
 def hood(p):
     d = skull(p) - .0035; y = p[:, 1]; w = q = left(p); m = mask_edge(q); d = d - .0030 * sst(.0015, -.0015, m)          # the mask lies over the hood
     t = p.copy(); t[:, 1] = y + .35 * p[:, 2]; g = sst(1.655, 1.60, y) * .8 + .25 + .5 * sst(.02, -.10, p[:, 2]) * sst(1.72, 1.62, y)
     d = d - folds(t, 22, .0040, 11, (.5, 1.9, .6)) * g; s = slit(p); return smax(d, -np.maximum(np.maximum(s, .035 - p[:, 2]), -(skull(p) + .020)), .004)
 def mask_edge(q): return np.maximum(q[:, 1] - (1.668 + .30 * np.maximum(q[:, 0] - .035, 0) - 60 * np.maximum(0, .018 - q[:, 0]) ** 2 * 0), -(q[:, 2] + .035 - .8 * (1.67 - q[:, 1])))
-def slit(p): q = left(p); return poly(q[:, 0], p[:, 1], [(-.01, 1.6885), (.010, 1.6875), (.034, 1.696), (.056, 1.700), (.062, 1.694), (.058, 1.676), (.040, 1.661), (.014, 1.6575), (-.01, 1.6605)])
+def slit(p): q = left(p); return poly(q[:, 0], p[:, 1], [(-.01, 1.6885), (.010, 1.6875), (.034, 1.696), (.056, 1.700), (.062, 1.694), (.058, 1.674), (.040, 1.6565), (.014, 1.6530), (-.01, 1.6560)])
 def scarf(p):
     """Three turns round the neck, each lies its own way; it dips in front and stands high behind."""
     d = np.full(len(p), 9., np.float32); n = noise(p, 9, 31, 2)
@@ -144,7 +148,7 @@ def cuirass(p):
     sp = np.where(~fr, sst(.031, .028, x) * (.0045 + lame(1.43 - y - .25 * x, .036, .0055)) * sst(1.07, 1.075, y), 0)
     e = rim(p); welt = .0045 * np.exp(-((e + .006) / .005) ** 2) * (x > .13); return np.maximum(smax(T - .0045 - h - sp - welt, e, .004), np.maximum(1.022 - y, y - 1.525))
 def plate(field, out, t, r=.004, back=.006): return lambda p: np.maximum(cham(field(p) - t, out(p), r), -(field(p) + back))
-def chest_plate(p): q = left(p); T = vest(p); o = np.maximum(chest_out(q), .012 - p[:, 2]); keel = .0055 * np.exp(-((q[:, 1] - 1.372 + .16 * q[:, 0]) / .009) ** 2) * 0; low = sst(1.345, 1.300, q[:, 1] + .10 * q[:, 0]); return np.maximum(cham(T - .0095 - .0070 * np.maximum(0, 1 - np.abs(q[:, 1] - 1.386 + .20 * (q[:, 0] - .07)) / .062) + .0045 * np.exp(-((o + .010) / .0022) ** 2), o, .0065), -(T + .004))
+def chest_plate(p): q = left(p); T = vest(p); o = np.maximum(chest_out(q), .012 - p[:, 2]); keel = .0055 * np.exp(-((q[:, 1] - 1.372 + .16 * q[:, 0]) / .009) ** 2) * 0; low = sst(1.345, 1.300, q[:, 1] + .10 * q[:, 0]); return np.maximum(cham(T - .0095 - .0070 * np.maximum(0, 1.12 - np.hypot(q[:, 1] - 1.386 + .20 * (q[:, 0] - .07), .010) / .062) + .0045 * np.exp(-((o + .010) / .0022) ** 2), o, .0065), -(T + .004))
 def scales(p):
     """Two rows of broad plates between breast and belly, the lower over the upper's joints."""
     q = left(p); T = vest(p); x, y = q[:, 0], q[:, 1]; s = (1.290 - .34 * np.maximum(.085 - x, 0) - .12 * np.maximum(x - .11, 0)) - y; n = np.clip(np.floor(s / .025), 0, 1); a = np.arctan2(x, p[:, 2] + .03) * .135; c = np.abs(((a / .030 + n * .5) % 1) - .5); f = np.clip(s / .025 - n, 0, 1); h = .0030 + .0050 * f - .0040 * sst(.90, .98, f + .10 * (2 * c) ** 2 - .05); h = h - .0035 * sst(.43, .48, c); return np.maximum(cham(T - .0050 - h, np.maximum(np.maximum(-s - .012, s - .0500), np.maximum(x - .163, .004 - p[:, 2])), .002), -(T + .004))
@@ -156,20 +160,20 @@ def strap(p):
 def buckle(p):
     c = A(-.030, 1.309, 0); u = unit(B1 - B0); T = np.minimum(vest(p) - .0055, np.minimum(chest_plate(p), scales(p))); q = p - c; a, b = q @ u, q @ STRAP_N; o = np.maximum(np.maximum(np.abs(a) - .030, np.abs(b) - .0265), (np.abs(a) + np.abs(b) - .046) * .7071); i = np.maximum(np.abs(a) - .015, np.abs(b) - .0185); return np.maximum(np.maximum(cham(T - .0125, o, .003), np.where(i < 0, T - .0085, -9)), np.maximum(-(T + .002), .02 - p[:, 2]))
 def girdle(p):
-    d = np.minimum(pelvis(p) - .006, trunk(p) - .008); y = p[:, 1] - 1.034 + .10 * np.abs(p[:, 0]) * (p[:, 2] > 0) - .012 * sst(0, -.1, p[:, 2]); e = np.abs(y) - .0205; g = .0022 * np.exp(-((np.abs(y) - .0135) / .0016) ** 2); return np.maximum(smax(d - .0085 + g, e, .004), -(d + .003))
+    d = smin(pelvis(p) - .006, trunk(p) - .008, .030); y = p[:, 1] - 1.034 + .10 * np.abs(p[:, 0]) * sst(-.05, .06, p[:, 2]) - .012 * sst(0, -.1, p[:, 2]); e = np.abs(y) - .0205; g = .0022 * np.exp(-((np.abs(y) - .0135) / .0016) ** 2); return np.maximum(smax(d - .0085 + g, e, .004), -(d + .003))
 def clasp(p):
-    d = np.minimum(pelvis(p) - .006, trunk(p) - .008); x = np.abs(p[:, 0]); y = p[:, 1] - 1.032; o = poly(x, y, [(-.01, .034), (.016, .026), (.050, .020), (.062, .002), (.044, -.018), (.018, -.022), (-.01, -.044)]); k = .004 * sst(.02, .0, x); return np.maximum(cham(d - .0165 - k + .0035 * np.exp(-((o + .0085) / .002) ** 2), o, .005), np.maximum(-(d + .002), .02 - p[:, 2]))
+    d = smin(pelvis(p) - .006, trunk(p) - .008, .030); x = np.abs(p[:, 0]); y = p[:, 1] - 1.032; o = poly(x, y, [(-.01, .034), (.016, .026), (.050, .020), (.062, .002), (.044, -.018), (.018, -.022), (-.01, -.044)]); k = .004 * sst(.02, .0, x); return np.maximum(cham(d - .0165 - k + .0035 * np.exp(-((o + .0085) / .002) ** 2), o, .005), np.maximum(-(d + .002), .02 - p[:, 2]))
 def side_plates(sx, n):
     """Three plates that hang from the belt over the outside of the thigh, one over the other."""
     top, h, w = [(1.018, .074, .052), (.964, .078, .055), (.908, .082, .052)][n]
     def f(p):
-        q = p * A(sx, 1, 1); d = np.minimum(pelvis(p) - .006, leg(p) - .006) if n < 2 else leg(p) - .006; d = d - .002 - (.0052, .0028, .0005)[n]; c = A(.115, 0, -.012); a = np.arctan2(q[:, 2] - c[2], np.maximum(q[:, 0] - c[0], 1e-4)) ; s = a * .105 + .004; y = q[:, 1] - top + .20 * np.abs(s) * 0; o = poly(np.abs(s), y, [(-.01, 0), (w * .84, .0), (w, -.014), (w, -h + .024), (w * .55, -h + .004), (-.01, -h - .010)]); o = np.maximum(o, .095 - q[:, 0]); lip = .0028 * sst(-h + .020, -h + .012, y + .22 * np.abs(s)); return np.maximum(cham(d - .0055 - lip, o, .0028), -(d + (.0015, .0015, .0080)[n]))
+        q = p * A(sx, 1, 1); d = smin(pelvis(p), leg(p), .045) - .006; d = d - .002 - (.0052, .0028, .0005)[n]; c = A(.115, 0, -.012); a = np.arctan2(q[:, 2] - c[2], np.maximum(q[:, 0] - c[0], 1e-4)) ; s = a * .105 + .004; y = q[:, 1] - top + .20 * np.abs(s) * 0; o = poly(np.abs(s), y, [(-.01, 0), (w * .84, .0), (w, -.014), (w, -h + .024), (w * .55, -h + .004), (-.01, -h - .010)]); o = np.maximum(o, .095 - q[:, 0]); lip = .0016 * sst(-h + .020, -h + .012, y + .22 * np.abs(s)); return np.maximum(cham(d - .0055 - lip, o, .0028), -(d + (.0015, .0015, .0080)[n]))
     return f
 def shoulder(sx, n):
     """Lames that lie on the muscle, each under the edge of the one above it, and run out in a point on the outside; four on the left, two on the right, where the sword is drawn."""
-    s0, h, w, lift = ([(-.080, .086, 2.10, .0115), (-.012, .046, 1.80, .0078), (.026, .045, 1.58, .0048), (.062, .042, 1.36, .0022)] if sx > 0 else [(-.080, .086, 1.95, .0085), (-.012, .050, 1.62, .0045)])[n]
+    s0, h, w, lift = ([(-.080, .086, 1.62, .0110), (-.012, .046, 1.62, .0076), (.026, .045, 1.46, .0048), (.062, .042, 1.28, .0022)] if sx > 0 else [(-.080, .086, 1.58, .0085), (-.012, .050, 1.50, .0045)])[n]
     def f(p):
-        q = p * A(sx, 1, 1); d = smin(arm(p), trunk(p) - .002, .020) - lift; L = Limb(q, SHO, ELB, OUT); a = np.abs(L.a); e = L.s - s0 - h - .024 * np.maximum(0, 1 - a / .95) + .008 * a; o = np.maximum(np.maximum(s0 - L.s, e), np.minimum((a - w) * .055, 9)); o = np.maximum(o, (.158 if n == 0 else .184) - q[:, 0]); keel = .0050 * np.exp(-(a / .10) ** 2) * sst(-.03, .02, L.s); g = .0030 * np.exp(-((o + .0070) / .0017) ** 2); return np.maximum(cham(d - .0062 - keel + g, o, .0045), -(d + .0045))
+        q = p * A(sx, 1, 1); d = smin(arm(p), trunk(p) - .002, .020) - lift; L = Limb(q, SHO, ELB, OUT); a = np.abs(L.a); e = L.s - s0 - h - .024 * np.maximum(0, 1 - a / .95) + .008 * a; o = np.maximum(s0 - L.s, smax(e, np.maximum((a - w) * .055, np.abs(L.v) - .060), .022)); o = np.maximum(o, (.158 if n == 0 else .184) - q[:, 0]); keel = .0050 * np.exp(-(a / .10) ** 2) * sst(-.03, .02, L.s); g = .0030 * np.exp(-((o + .0070) / .0017) ** 2); return np.maximum(cham(d - .0062 - keel + g, o, .0045), -(d + .0045))
     return f
 def bracer(p):
     """From the elbow to the wrist, all round: steel on the outside, leather within. A keel runs down it, three bands cross it, and it stands up to a point behind the elbow."""
@@ -195,7 +199,7 @@ def wraps(p):
     q = left(p); L = Limb(q, KNEE, ANK, FRONT); f = ((L.s + .029 * L.a / (2 * np.pi) + .0045 * np.sin(2 * L.a + 1) + .003 * np.sin(5 * L.a + 40 * L.s)) / .029) % 1; return .0056 * f ** .7 * (1 - sst(.86, 1, f)) + .0008 * noise(p, 60, 41, 2)
 def bands(p): q = left(p); L = Limb(q, SHO, ELB, OUT); return .0018 * np.abs(np.sin(np.pi * ((L.s + .006 * L.a + .004 * np.sin(2 * L.a)) / .0190))) ** .4
 WRAP = .118
-def arm_skin(p): q = left(p); L = Limb(q, SHO, ELB, OUT); d = arm(p); on = sst(WRAP - .001, WRAP + .001, L.s - .010 * np.cos(L.a)); M = Limb(q, ELB, WRI, DORSAL); return np.maximum(np.maximum(d - on * (.0022 + bands(p)), M.s - .066), .150 - q[:, 0])
+def arm_skin(p): q = left(p); L = Limb(q, SHO, ELB, OUT); d = arm(p); on = sst(WRAP - .001, WRAP + .001, L.s - .010 * np.cos(L.a)); M = Limb(q, ELB, WRI, DORSAL); return np.maximum(np.maximum(d - on * (.0022 + bands(p)), M.s - .066), .132 - q[:, 0])
 def band_red(p): q = left(p); L = Limb(q, SHO, ELB, OUT); d = arm(p); return np.maximum(smax(d - .0075, np.abs(L.s - WRAP + .002 - .010 * np.cos(L.a)) - .0085, .003), -(d + .002))
 def thigh_strap(p):
     q = p * A(-1, 1, 1); d = leg(p) - .006; L = Limb(q, HIP, KNEE, FRONT); return np.maximum(np.maximum(smax(d - .0052, np.abs(L.s - .260 + .012 * np.cos(L.a)) - .013, .003), -(d + .003)), .02 - q[:, 0])
@@ -207,9 +211,9 @@ def thigh_knives(p):
     return d
 
 # ---- the head
-BLADES = [dict(y=[(0, 1.6865), (.20, 1.6905), (.55, 1.6990), (.95, 1.7085), (1.5, 1.7205), (2.1, 1.7400), (2.6, 1.7520)], w=[(0, .0125), (.35, .0125), (.9, .0120), (1.5, .0105), (2.18, .0002), (2.6, .0002)], t=.0135, out=.0160),
-          dict(y=[(0, 1.7080), (.20, 1.7135), (.55, 1.7240), (.95, 1.7345), (1.5, 1.7475), (2.1, 1.7640), (2.6, 1.7750)], w=[(0, .0140), (.35, .0140), (.9, .0135), (1.6, .0110), (2.34, .0002), (2.6, .0002)], t=.0100, out=.0150),
-          dict(y=[(0, 1.7330), (.20, 1.7370), (.55, 1.7480), (.95, 1.7600), (1.5, 1.7720), (2.1, 1.7860), (2.6, 1.7950)], w=[(0, .0150), (.35, .0145), (.9, .0130), (1.6, .0105), (2.45, .0002), (2.6, .0002)], t=.0065, out=.0120)]
+BLADES = [dict(y=[(0, 1.6865), (.20, 1.6905), (.55, 1.6990), (.95, 1.7085), (1.5, 1.7205), (2.1, 1.7400), (2.6, 1.7520)], w=[(0, .0125), (.35, .0125), (.9, .0120), (1.5, .0105), (2.18, .0002), (2.6, .0002)], t=.0135, out=.0120),
+          dict(y=[(0, 1.7080), (.20, 1.7135), (.55, 1.7240), (.95, 1.7345), (1.5, 1.7475), (2.1, 1.7640), (2.6, 1.7750)], w=[(0, .0140), (.35, .0140), (.9, .0135), (1.6, .0110), (2.34, .0002), (2.6, .0002)], t=.0100, out=.0100),
+          dict(y=[(0, 1.7330), (.20, 1.7370), (.55, 1.7480), (.95, 1.7600), (1.5, 1.7720), (2.1, 1.7860), (2.6, 1.7950)], w=[(0, .0150), (.35, .0145), (.9, .0130), (1.6, .0105), (2.45, .0002), (2.6, .0002)], t=.0065, out=.0060)]
 def blade(n):
     """One feather of the brow: from the middle of the forehead back over the temple; its point stands free behind the head."""
     B = BLADES[n]
@@ -230,18 +234,18 @@ EYE = A(.0315, 1.6725, .0600)
 def face(p):
     """What one sees of him: the ridge of the brows, two lids, the root of the nose, two eyes."""
     q = left(p); x, y, z = q.T; S = skull(p) + .0085; d = S; d = smin(d, ell(q, (.030, 1.6905, .0655), (.032, .0070, .0085), rot(z=9)), .020); d = smin(d, cone(p, A(0, 1.692, .070), A(0, 1.655, .082), .0085, .0095), .012); d = smax(d, -ell(q, (.0320, 1.6735, .0850), (.0210, .0105, .0165)), .010)
-    e = EYE; lid = np.linalg.norm(q - e, axis=1) - .0148; v = y - e[1]; u = x - e[0]; up = .0012 * (1 - np.minimum(1, ((u + .002) / .0150) ** 2)) + .0002 + .15 * u; lo = -.0029 * (1 - np.minimum(1, (u / .0150) ** 2)) + .05 * u; op = np.maximum(np.maximum(v - up, lo - v), .055 - z); lid = smax(lid, -op, .0018); d = smin(d, lid, .004); return np.maximum(np.maximum(d, .030 - z), np.maximum(1.648 - y, y - 1.708))
+    e = EYE; lid = np.linalg.norm(q - e, axis=1) - .0148; v = y - e[1]; u = x - e[0]; up = .0012 * (1 - np.minimum(1, ((u + .002) / .0150) ** 2)) + .0002 + .15 * u; lo = -.0029 * (1 - np.minimum(1, (u / .0150) ** 2)) + .05 * u; op = np.maximum(np.maximum(v - up, lo - v), .055 - z); lid = smax(lid, -op, .0018); d = smin(d, lid, .004); return np.maximum(np.maximum(d, .030 - z), np.maximum(1.642 - y, y - 1.708))
 def eyes(p): q = left(p); return np.linalg.norm(q - EYE - A(0, 0, .0006), axis=1) - .0132
 
 # ---- the pieces: how fine they are cut (metres), about how many triangles they keep, whose hand they hang on (ninja.py), and how much of the sheet a square metre gets
 PIECES = {
     'hood': (hood, .0026, 1250, 1.7), **{f'blade{n}': (blade(n), .0012, 380, 2.0) for n in range(3)}, 'crest': (crest, .0018, 300, 1.8), 'knot': (knot, .0018, 380, 1.0), 'face': (face, .0011, 900, 3.2), 'eyes': (eyes, .0014, 150, 4.5),
     'scarf': (scarf, .0028, 1150, 1.1), 'tail0': (tail(0), .0022, 420, .9), 'tail1': (tail(1), .0022, 340, .9),
-    'cuirass': (cuirass, .0032, 2100, 1.15), 'chest_plate': (chest_plate, .0024, 800, 1.35), 'scales': (scales, .0020, 700, 1.3), 'back_plate': (back_plate, .0024, 640, 1.0), 'strap': (strap, .0026, 620, 1.0), 'buckle': (buckle, .0016, 260, 1.3), 'girdle': (girdle, .0026, 560, 1.0), 'clasp': (clasp, .0018, 260, 1.5),
+    'cuirass': (cuirass, .0032, 2100, 1.15), 'chest_plate': (chest_plate, .0024, 1080, 1.35), 'scales': (scales, .0020, 600, 1.3), 'back_plate': (back_plate, .0024, 640, 1.0), 'strap': (strap, .0026, 620, 1.0), 'buckle': (buckle, .0016, 260, 1.3), 'girdle': (girdle, .0026, 560, 1.0), 'clasp': (clasp, .0018, 300, 1.5),
     'arm_skin': (arm_skin, .0032, 1250, 1.1), 'band_red': (band_red, .0022, 220, .9),
-    **{f'shoulderL{n}': (shoulder(1, n), .0022, 300 - 40 * n, 1.2) for n in range(4)}, **{f'shoulderR{n}': (shoulder(-1, n), .0022, 290 - 50 * n, 1.2) for n in range(2)},
+    **{f'shoulderL{n}': (shoulder(1, n), .0022, (520, 340, 280, 240)[n], 1.2) for n in range(4)}, **{f'shoulderR{n}': (shoulder(-1, n), .0022, (480, 320)[n], 1.2) for n in range(2)},
     'bracer': (bracer, .0022, 1650, 1.35), 'hand_plate': (hand_plate, .0018, 340, 1.2),
-    'trousers': (trousers, .0040, 2700, 1.0), **{f'side{s}{n}': (side_plates(k, n), .0024, 210, 1.1) for s, k in (('L', 1), ('R', -1)) for n in range(3)},
+    'trousers': (trousers, .0040, 2900, 1.0), **{f'side{s}{n}': (side_plates(k, n), .0024, 210, 1.1) for s, k in (('L', 1), ('R', -1)) for n in range(3)},
     **{f'panel{s}{e}': (panel(k, e == 'F'), .0024, 230, .9) for s, k in (('L', 1), ('R', -1)) for e in 'FB'}, 'thigh_strap': (thigh_strap, .0024, 160, .8), 'thigh_case': (thigh_case, .0020, 200, 1.0), 'thigh_knives': (thigh_knives, .0014, 330, 1.0),
     'shin_guard': (shin_guard, .0022, 1000, 1.25), 'knee_plate': (knee_plate, .0020, 460, 1.4), 'boot': (boot, .0026, 2450, 1.15)}
 BOX = {'hood': ((-.11, 1.46, -.15), (.11, 1.83, .13)), 'blade': ((-.13, 1.66, -.19), (.13, 1.85, .14)), 'crest': ((-.03, 1.67, -.17), (.03, 1.84, .14)), 'knot': ((-.07, 1.53, -.21), (.07, 1.73, -.09)), 'face': ((-.09, 1.64, .025), (.09, 1.715, .12)), 'eyes': ((-.05, 1.655, .04), (.05, 1.69, .08)), 'scarf': ((-.17, 1.40, -.20), (.17, 1.63, .15)),

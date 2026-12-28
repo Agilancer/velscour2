@@ -14,7 +14,7 @@ f_ = {k: v[0] for k, v in N.PIECES.items()}
 # ---- what nobody will ever see: a face whose middle lies deeper than so many metres in another piece
 UNDER = {'hand_plate': [], 'blade': [('hood', 0)], 'crest': [('hood', .0)], 'knot': [('hood', .001)], 'face': [('hood', .005)], 'eyes': [('face', .003)], 'hood': [('scarf', .012), ('face', .004), ('crest', .004)], 'scarf': [('hood', .001), ('cuirass', .003)], 'tail': [('scarf', .004)], 'cuirass': [('chest_plate', .004), ('back_plate', .004), ('strap', .004), ('girdle', .004), ('scarf', .012), ('scales', .003)],
          'chest_plate': [('cuirass', .001), ('strap', .004)], 'scales': [('cuirass', .0005), ('chest_plate', .002), ('strap', .004)], 'back_plate': [('cuirass', .001), ('strap', .004)], 'strap': [('cuirass', .001), ('chest_plate', .001), ('back_plate', .001), ('scales', .001), ('girdle', .003), ('scarf', .01)], 'buckle': [('strap', .001), ('chest_plate', .001), ('scales', .001)], 'girdle': [('cuirass', .001), ('trousers', .001), ('clasp', .004)], 'clasp': [('girdle', .001), ('cuirass', .001)],
-         'arm_skin': [('cuirass', .016), ('bracer', .006), ('band_red', .003)], 'band_red': [('arm_skin', .0005)], 'shoulder': [('arm_skin', .0005)], 'shoulderL1': [('arm_skin', .0005), ('shoulderL0', .001)], 'shoulderL2': [('arm_skin', .0005), ('shoulderL1', .001)], 'shoulderL3': [('arm_skin', .0005), ('shoulderL2', .001)], 'shoulderR1': [('arm_skin', .0005), ('shoulderR0', .001)], 'bracer': [('_forearm', .003)], 'trousers': [('boot', .006), ('shin_guard', .006), ('knee_plate', .007), ('girdle', .006), ('cuirass', .008), ('thigh_strap', .003), ('thigh_case', .004)], 'side': [('trousers', .0005), ('girdle', .003)], 'panel': [('girdle', .004)], 'thigh_strap': [('trousers', .0005)], 'thigh_case': [('trousers', .0005), ('thigh_strap', .002)], 'thigh_knives': [('thigh_case', .002)],
+         'arm_skin': [('cuirass', .036), ('bracer', .006), ('band_red', .003)], 'band_red': [('arm_skin', .0005)], 'shoulder': [('arm_skin', .0005)], 'shoulderL1': [('arm_skin', .0005), ('shoulderL0', .001)], 'shoulderL2': [('arm_skin', .0005), ('shoulderL1', .001)], 'shoulderL3': [('arm_skin', .0005), ('shoulderL2', .001)], 'shoulderR1': [('arm_skin', .0005), ('shoulderR0', .001)], 'bracer': [('_forearm', .003)], 'trousers': [('boot', .006), ('shin_guard', .006), ('knee_plate', .007), ('girdle', .006), ('cuirass', .008), ('thigh_strap', .003), ('thigh_case', .004)], 'side': [('trousers', .0005), ('girdle', .003)], 'panel': [('girdle', .004)], 'thigh_strap': [('trousers', .0005)], 'thigh_case': [('trousers', .0005), ('thigh_strap', .002)], 'thigh_knives': [('thigh_case', .002)],
          'shin_guard': [('trousers', .0005), ('boot', .0005), ('knee_plate', .003)], 'knee_plate': [('trousers', .0005), ('shin_guard', .001)], 'boot': [('shin_guard', .006), ('trousers', .003)]}
 field = lambda k: N.forearm if k == '_forearm' else f_[k]
 def under(n): return UNDER[max((k for k in UNDER if n.startswith(k)), key=len)]
@@ -27,7 +27,7 @@ def trunk_w(W, B, P, arm=.26):
     for i, b in enumerate(('hips', 'spine', 'chest', 'neck', 'head')): W[:, B[b]] += c[:, i] * (1 - cl) * (1 - a)
     for k, q in enumerate('LR'): W[:, B['clav' + q]] += cl * (1 - a) * (s == k); W[:, B['arm' + q]] += a * (s == k)
 def arm_w(W, B, P, up=None):
-    L = N.Limb(left(P), N.SHO, N.ELB, N.OUT); M = N.Limb(left(P), N.ELB, N.WRI, N.DORSAL); cl = .46 * sst(.035, -.055, L.s) + .10 * sst(.09, .0, L.s) if up is None else up; e = sst(-.045, .045, M.s * .5 + (L.s - L.L) * .5 + 0 * L.v); h = sst(.90, 1.02, M.t) * .5
+    L = N.Limb(left(P), N.SHO, N.ELB, N.OUT); M = N.Limb(left(P), N.ELB, N.WRI, N.DORSAL); cl = .50 * sst(.000, -.065, L.s) + .06 * sst(.06, .0, L.s) if up is None else up; e = sst(-.045, .045, M.s * .5 + (L.s - L.L) * .5 + 0 * L.v); h = sst(.90, 1.02, M.t) * .5
     for k, q in enumerate('LR'): m = np.where((P[:, 0] > 0) == (k == 0), 1., 0); W[:, B['clav' + q]] += m * cl; W[:, B['arm' + q]] += m * (1 - cl) * (1 - e); W[:, B['fore' + q]] += m * (1 - cl) * e * (1 - h); W[:, B['hand' + q]] += m * (1 - cl) * e * h
 def leg_w(W, B, P):
     y = P[:, 1]; x = P[:, 0]; t = N.curve(y, [(.44, 1, .06), (.48, 1, .12), (.52, 1, .27), (.56, 1, .54), (.60, 1, .79), (.64, 1, .90), (.70, 1, .97), (.76, 1, 1), (.84, .97, 1), (.88, .92, 1), (.92, .80, 1), (.96, .58, 1), (1.0, .34, 1), (1.04, .14, 1), (1.07, .06, 1)]); leg = t[:, 0]; th = t[:, 1]; s = sst(-.022, .022, x) * sst(.80, .86, y) + (x > 0) * (1 - sst(.80, .86, y)); mid = 1 - .55 * np.exp(-(x / .035) ** 2) * sst(.82, .87, y); leg = leg * mid; sp = .5 * sst(1.02, 1.09, y)
@@ -53,8 +53,10 @@ def weights(n, P, B):
     elif n == 'scarf': trunk_w(W, B, P, 0); W[:, B['head']] *= .55
     elif n0 == 'tail': tail_w(W, B, P)
     elif n in ('girdle', 'clasp'): stiff(W, B, P, hips=.86, spine=.14)
-    elif n in ('arm_skin', 'band_red'): arm_w(W, B, P)
-    elif n0.startswith('shoulder'): i = int(n[-1]); s = N.Limb(left(P), N.SHO, N.ELB, N.OUT).s; k = .30 + .50 * sst(.030, -.065, s) if i == 0 else np.full(len(P), (0, .22, .11, .05)[i]); stiff(W, B, P, clav_=1); c = W.copy(); W[:] = 0; stiff(W, B, P, arm_=1); W[:] = c * k[:, None] + W * (1 - k)[:, None]
+    elif n in ('arm_skin', 'band_red'):
+        arm_w(W, B, P)
+        if n == 'arm_skin': k = sst(.003, .026, -N.PIECES['cuirass'][0](P))[:, None]; T = np.zeros_like(W); trunk_w(T, B, P, 0); W[:] = W / W.sum(1, keepdims=True) * (1 - k) + T / T.sum(1, keepdims=True) * k     # what lies under the vest stays under it: a raised arm stretches the pit, it does not pull its end out
+    elif n0.startswith('shoulder'): i = int(n[-1]); s = N.Limb(left(P), N.SHO, N.ELB, N.OUT).s; k = .06 + .94 * sst(.226, .172, np.abs(P[:, 0])) if i == 0 else np.full(len(P), (0, .07, .03, 0)[i]); stiff(W, B, P, clav_=1); c = W.copy(); W[:] = 0; stiff(W, B, P, arm_=1); W[:] = c * k[:, None] + W * (1 - k)[:, None]
     elif n == 'bracer': stiff(W, B, P, fore_=1)
     elif n == 'hand_plate': stiff(W, B, P, hand_=1)
     elif n == 'trousers': leg_w(W, B, P)
@@ -73,7 +75,10 @@ def weights(n, P, B):
 def patches(n, V, F):
     c = V[F].mean(1).astype(np.float32); f = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); f /= np.linalg.norm(f, axis=1, keepdims=True) + 1e-12; x, y, z = c.T; q = left(c); n0 = re.sub(r'\d$', '', n)
     if n in ('hood',): k = (z > -.022)
-    elif n in ('cuirass', 'girdle', 'strap'): k = (z > -.012)
+    elif n == 'girdle': k = (z > -.012) + 2 * ((f[:, 0] * x + f[:, 2] * (z + .012)) / np.hypot(x, z + .012) < -.30)
+    elif n in ('clasp', 'buckle', 'chest_plate'): k = f[:, 2] > -.35
+    elif n == 'back_plate': k = f[:, 2] < .35
+    elif n in ('cuirass', 'strap'): k = (z > -.012)
     elif n in ('trousers', 'thigh_strap'): k = z > np.where(y > .90, -.008, N.curve(y, [(.30, .004), (.42, .022), (.536, .040), (.70, .018), (.90, -.008)])[:, 0])
     elif n in ('arm_skin', 'band_red'): L = N.Limb(q, N.SHO, N.ELB, N.OUT); k = L.v > 0
     elif n == 'bracer': k = np.abs(N.Limb(q, N.ELB, N.WRI, N.DORSAL).a) < 1.88
@@ -129,7 +134,7 @@ def shut(P, Nn):
 def dots(a):
     """One lump of dots of one piece: where the true skin is under each, which way it looks, how bent it is, how shut in, and what it is painted."""
     n, P, Nn = a; f = f_[n]; P0 = P.copy()
-    for _ in range(3): P = P - np.clip(f(P), -.0025, .0025)[:, None] * Nn
+    for _ in range(6): P = P - np.clip(f(P), -.0025, .0025)[:, None] * Nn
     far = np.abs(f(P)) > .0015; P[far] = P0[far]; g = J.grad(f, P, .0005); l = np.linalg.norm(g, axis=1, keepdims=True); g = np.where((l > .2) & ~far[:, None], g / np.maximum(l, 1e-6), Nn); bad = (g * Nn).sum(1) < .05; g[bad] = Nn[bad]; e = .0022; E = np.eye(3, dtype=np.float32) * e; bend = sum(f(P + s * v) for v in E for s in (1, -1)) / 6 - f(P); bend = bend / e
     o = shut(P, g); B, r, m, h, glow = C.paint(n, P, g, bend, o); H = lambda q: C.grain(n, q)
     e = .0004; b = np.stack([H(P + e * v) - H(P - e * v) for v in np.eye(3, dtype=np.float32)], 1) / (2 * e); b -= g * (b * g).sum(1, keepdims=True); g2 = g - b; g2 /= np.linalg.norm(g2, axis=1, keepdims=True); return np.column_stack([B, r, m, o, g2, glow]).astype(np.float32)
@@ -220,7 +225,10 @@ def main(args):
     near = nd.distance_transform_edt(~hit, return_distances=False, return_indices=True); fill = lambda a: a[tuple(near)]; im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); col, orm, nrm, glow = fill(R[..., :3]), fill(R[..., [5, 3, 4]]), fill(M) * .5 + .5, fill(R[..., 9:12])
     im(col).save(f'{OUT}/_base.png'); im(nrm).save(f'{OUT}/_normal.png'); im(orm).save(f'{OUT}/_orm.png'); half = lambda a, z: im(a).resize((z, z), Image.LANCZOS); tex = dict(base=(im(col), 84), orm=(half(orm, S // 2), 74), normal=(im(nrm).resize((int(k.get('relief', 1536)),) * 2, Image.LANCZOS), 80))
     if glow.max() > .02: tex['emissive'] = (half(glow, S // 2), 80)
-    ao = np.clip(shut(V.astype(np.float32), Nn.astype(np.float32)) * .9 + .15, .15, 1); off = old['off']; V = V + W @ off
+    ao = np.clip(shut(V.astype(np.float32), Nn.astype(np.float32)) * .9 + .15, .15, 1); off = old['off']; Wo = W.copy()                                       # the true joints do not stand quite alike left and right: a stiff plate is moved over as softly as the skin beneath it
+    for i, n in enumerate(names):
+        if n.startswith('shoulder'): m = own == i; w = np.zeros((m.sum(), len(bn))); arm_w(w, B, V[m], up=.05 + .62 * sst(.060, -.090, N.Limb(left(V[m]), N.SHO, N.ELB, N.OUT).s)); Wo[m] = w / w.sum(1, keepdims=True)
+    V = V + Wo @ off
     save(out, V, Nn, T, UV, F, W, mark, ao, tex, bn); say('done', out)
 
 

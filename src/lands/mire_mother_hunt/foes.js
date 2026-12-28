@@ -12,7 +12,7 @@ export const FOES = foes({
   v_mire_spawn: { name: 'Bogwood Spawn', role: 'swarm', acts: ['mire_root'], voice: 'mire_spawn', blow: .62, r: .5 },
   v_mire_cotton_woman: { name: 'Cotton Woman', role: 'ambusher', acts: ['mire_tufts'], voice: 'mire_cotton', blow: .64 },
   v_mire_pony: { name: 'The Long Pony', role: 'runner', acts: ['mire_gallop'], voice: 'mire_pony', blow: .62, r: .7, life: 1.3 },
-  v_mire_mother: { name: 'The Mire Mother', title: 'She is the island. Somebody has woken her', role: 'guardian', acts: ['mire_tilt', 'mire_terraces', 'mire_under'], stages: [0, 1, 2], r: 1.6, voice: 'mire_mother', stands: 16, blow: .80 },
+  v_mire_mother: { name: 'The Mire Mother', title: 'She is the island. Somebody has woken her', role: 'guardian', acts: ['mire_tilt', 'mire_terraces', 'mire_under'], stages: [0, 1, 2], r: 1.6, voice: 'mire_mother', stands: 18, blow: .80 },
 }, DEEDS);
 export const moves = people({ v_mire_cotton_woman: { gait: 'glide', idle: 'sway', R: 'claws', L: 'claws', atk: 'claw', atk2: 'rake', cast: 'spread', weight: 0, feel: 'ghost', skirt: 1, hurts: 'whip', rise: 'claw' } }, quick({
   v_mire_spawn: crawler({ like: 'altar', temper: 'twitchy', speed: 3.8, atk: 'bite', atk2: 'slam', cast: 'drum', rise: 'ground' }), v_mire_pony: quad({ like: 'horse', temper: 'mad', speed: 5, atk: 'stomp', atk2: 'bite', cast: 'stamp' }), v_mire_mother: quad({ like: 'bear', temper: 'heavy', weight: 1, speed: 3.4, atk: 'swipe', atk2: 'stomp', cast: 'howl', rise: 'ground' }),

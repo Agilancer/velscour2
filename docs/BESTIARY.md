@@ -424,6 +424,43 @@ Eight people and four beasts walk, sit and work between them. Made by `src/lands
 
 Known to be wrong: the people wear the bodies of Herrington Hollow; the tide post is seen from the way and not yet from the gate. **No critic has seen this place.**
 
+## Lanternrest: a lantern goes out
+
+A town, not a fight. Decks of brown boards round the last oak of the Dark Forest; in the oak hangs the Mother Lantern, and on her panes the Great Hunt rides round and round as a shadow. One comes in at the top and goes down by log stairs. The light is amber and comes out of lanterns, hundreds of them, on posts, on strings and over the gulf; the ground far below is dark. Now and then one lantern goes out: until it burns again nobody says a word, and far below something pale opens its eyes. Whoever lights it is paid for it; the hero does it himself when he is the nearest.
+
+| Who | Trade |
+|---|---|
+| Seven of their own body | five keepers and two of the folk: `v_rest_corvin`, `mabbe`, `ysolde`, `pike`, `garrick`; `wren`, `jen` |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters) and `tools/blend/lantern_eaves.py`; between Stiltwick and the Black Wood.
+
+Known to be wrong: the Mother Lantern with her stump weighs more than the guide allows (9,600 triangles). **No critic has seen this place.**
+
+## Sunscorch Oasis: a third for the wheel
+
+A town, not a fight. A round market on pale sand at noon, over it striped sails that are seen only as the shade they throw. In the middle a water wheel that turns by itself. When a bucket comes up with nothing in it, everybody looks away, and the plainest thing in the hero's bag is gone, or a coin; the next time he comes there is something better in the bucket.
+
+| Who | Trade |
+|---|---|
+| Six of their own body | the keepers `v_awn_quench`, `ibb` (on stilts), `lensman`, `sawney`, `moll`, `ossa` |
+| Two of their own body | the folk `v_awn_vessel` and `dyer`; the dog and the camel are its own too |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters, ramps for stairs) and `tools/blend/sunscorch_oasis.py`. **No critic has seen this place.**
+
+## Ninth Bell Harbour: the ninth is for them
+
+A town, not a fight. Three streets of limewash on a black rock: in at the top beside the light, down to the quay where the Dawnwake lies. A green lamp turns over the roofs and its light runs along the walls. Eight bells hang under the gallery; the ninth hangs under water and rings by itself, and then the drowned have leave: for a minute they come up over the edge of the quay and shop, polite, in wet coin. One of them sells a shard of two amounts for half of what it costs on land.
+
+| Who | Trade |
+|---|---|
+| Five of their own body | the keepers `v_quay_wick`, `hatch`, `tongue`, `ink`, `plumb` |
+| Four of their own body | the folk `v_quay_lay` (walks backwards) and `dawn`; the drowned `late` and `wed`; the seals are its own too |
+| The rest | guests from Herrington Hollow |
+
+Made by `src/lands/quicktown.js` (a plan drawn in letters) and `tools/blend/ninth_bell.py`. **No critic has seen this place.**
+
 ## The Reedmaze: everything is an outline first
 
 The second place of the Drowned Fen. White morning fog over ankle-deep water, and dead reed twice as high as a man: whatever comes is seen as an outline before it is seen as anything else. A road of grey duckboards runs through it, and one goes from one opening in the reed to the next. Three channels, three beasts, say the ferrymen; they are right about the channels. **Only here: the furrow.** A line of reed parts and runs towards your feet, and nobody is to be seen in it. Strike into it before he is out, and he comes out stunned and half dead, and you hit harder for a while; step off it at the last moment, and he comes out where you were; do neither, and he has you. And a reed man who is cut through gets up as two thin ones. Five kinds and a guardian; none is met elsewhere.
@@ -522,6 +559,7 @@ The middle of the Dark Forest. *Twelve trials, five of them waiting each time.* 
 What stands there: trees that lean over the clearings as those do who want to see how it ends, with bells and red ribbons on them; two of them knotted into the gate; the well with a moon in it, the ring of stones that count along, rings of mushrooms with a small table laid, men of withies on poles, hearts in cages of briar; and the lamp tree, seven metres, five lamps. The steps are standing stones laid down, faces upwards.
 
 **Left out, for the critics' pass**: six of the twelve trials (egg brood, witch lights, the weighing, the drum, the mirror pond, silence: eggs, drum and weigher are there, their rules are not), the drummer, one's own reflection, and the Alpha's two companions. **Known to be wrong**: the shafts of light end in an edge where they meet the floor; on an upright phone the lamps of the tree are over the top of the picture when one stands under it; auto-play nearly always faces whom it fights, so that one sees best with one's own hands what the withy men do; a crowded fight cost about 170 draws at the middle setting before the packs were thinned, and was not measured since; how long the guardian stands swings widely (44 to 136 s). *No critic has seen this place.*
+
 ## The Plague Sewers: they walk in step
 
 Under Stiltwick. *Brick arches and slow green water. The rats walk upright, and in step.* Naves of brick the colour of liver, the ribs of the vault broken off over the walls, and beside the way, in every one of them, a channel of bile that hardly moves. There is no light but tallow: on hoops, on the ground, in the wall, where somebody was let in standing and turned to wax. The doctors have been through here with chalk, and kept count: doors, beds, coffins and people have a number in a circle. At the end stands their kettle, Mother Blight, seven metres of iron with a face, on four feet, sick over her own chin; the channels are what she could not keep down. **Only here: the procession.** The light goes down, a drum begins, and then two hundred candles come down the tunnel from wall to wall, in step. Where a candle burns in the wall, or where rounds of tallow have been set down, it goes by; whatever else stands in its way is trodden flat, foes as well. And whoever kills its rats on the way finds it shorter at the end. Five kinds and a guardian; none is met elsewhere.

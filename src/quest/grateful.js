@@ -94,7 +94,7 @@ export class Grateful {
   passed() { this.mode = 'off'; for (const P of this.bodies) { P.gone = true; P.root.visible = false; } for (const l of [this.lamp, this.glow]) this.G.stage.lights.remove(l); this.lamp = null; }
   // ------------------------------------------------------------------------------------------- the meeting
   meet() {
-    const G = this.G, L = this.L = new Lord(this, this.D, this.bodies, this.lvl); L.hp = L.hpMax * clamp(this.note.hp, .05, 1); L.phase = this.note.hp < .36 ? 2 : this.note.hp < .71 ? 1 : 0; this.mode = 'fight'; G.grand = true; this.hush(true); this.t0 = this.t; G.boss = L; G.bossAt = G.t; L.closed = true; this.S = FIGHTS[this.id]; this.S.parts(L, this); this.bar(L); G.audio?.music?.('boss'); G.vigil.hushed?.();
+    const G = this.G, L = this.L = new Lord(this, this.D, this.bodies, this.lvl); L.hp = L.hpMax * clamp(this.note.hp, .05, 1); L.phase = this.note.hp < .36 ? 2 : this.note.hp < .71 ? 1 : 0; this.mode = 'fight'; G.grand = true; this.hush(true); this.t0 = this.t; G.boss = L; G.bossAt = G.t; L.closed = true; this.S = FIGHTS[this.id]; this.S.parts(L, this); this.bar(L); G.audio?.music?.('lord'); G.vigil.hushed?.();
     L.run(this.opening(L));
   }
   /** He looks down at whoever has come, and says what all of them say. Three seconds; nobody can be hurt in them. */

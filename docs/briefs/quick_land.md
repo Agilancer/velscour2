@@ -9,14 +9,14 @@ So: first **every** place of the world gets a version one can play from the gate
 | | How much | From |
 |---|---|---|
 | Card | the place's own, in `docs/briefs/<region>_cards.md`: name, sentence, five colours, light, great thing, rule, foes, guardian, song | read it first; it decides |
-| Ground | three floors | `quickthing ground` |
-| Edges | three walls, one of them with something of the place in it (a window, a shelf, a niche with somebody); two posts, a stub; one or two things that stand beyond the edge | `quickthing wall`, `post` |
-| Stairs | they come by themselves (`style/level_layout.md`, Stairs and storeys); one of the place's own, which nobody else has: worn treads, what holds it at the sides, what lies on it | `quickthing stair`, kit key `stair` |
-| Light | one lamp that stands, one that hangs on the wall | `quickthing lamp` |
+| Ground | three floors | `quickplace.ground` |
+| Edges | three walls, one of them with something of the place in it (a window, a shelf, a niche with somebody); two posts, a stub; one or two things that stand beyond the edge | `quickplace.wall`, `post`, `stub`, `low`, `beyond` |
+| Stairs | they come by themselves (`style/level_layout.md`, Stairs and storeys); one of the place's own, which nobody else has: worn treads, what holds it at the sides, what lies on it | `quickplace.stair`, kit key `stair` |
+| Light | one lamp that stands, one that hangs on the wall | `quickplace.lamp` |
 | Great thing | one, as the card says, 4 to 8 m; made by hand, it is what one remembers | `atelier.py` |
-| Set pieces | three, one for each of the main rooms | `atelier.py`, `quickthing.py` |
-| Small things | four or five that break | `quickthing small` |
-| Rooms | a first, a last, and five or six between | `src/lands/quick.js`: `rooms` |
+| Set pieces | three, one for each of the main rooms | `quickplace.thing` with its parts, `atelier.py` |
+| Small things | four or five that break | `quickplace.small` |
+| Rooms | a first, a last, and five or six between | `src/lands/quickkit.js`: `rooms` |
 | Foes | **five** of the card's, brand new, five outlines one can tell apart as shadows: at least one low, one tall, one that is no person | `quickbody.py`, `quickbeast.py` |
 | Guardian | the card's, with three deeds of its own and two or three stages | the same |
 | Deeds | every foe has one deed that is only its own | `src/lands/quick.js`: `act` |
@@ -73,6 +73,8 @@ A town has no kit, no foes and no guardian. Whoever has walked into it has opene
 4. **Its own thing.** One small habit that no other town has (Stiltwick: what knocks is answered), in `only.js`.
 5. **Registered.** `LATER` in `src/lands/bring.js`, `P` and `WAY` in `src/data/places.js` with `town: true`.
    Quests hang on people by town and id (`npc_<trade>`, `folk_<key>` out of `people.js`): once a town is merged, its keys in `people.js` stay as they are.
+   Words a town need not use, all told in the head of `quicktown.js`: `hang` (what hangs over the ground), `smoke`, `spin` (a part that turns), `swing`, `unseen` (only its shade is drawn), `fixed` (scenery in one certain place, a ship), `climb: 'ramp'`, `a+b` in `stand` (two models as one thing), and for people `at: '<something in stand>'`, `with`, `out` (not there until `only.js` calls him), `back` (goes backwards).
+   At least four keepers and two of the folk get bodies of their own (`tools/blend/quickbody.py`). The great thing has to be in the first picture on a phone: sink its foot under the ground until its head is at the height of the eye.
 6. **Tested.** `node tools/tests/towns.mjs <town>` (shut all round, every keeper within 25 s, nobody hidden behind a house, the way passes the great thing), then `node tools/tests/town.js area=<town>` (every trade pressed and paid, the visit by itself, the way out). Then look: gate, great thing, the far corner, the portal, at 390x844, 844x390 and 1280x720.
 
 What a house weighs: 1,000 to 2,300 triangles, 97 to 150 KB as baked, 56 to 72 KB once packed (`tools/forge/pack.py`). It is drawn whole at `mid` as well, since the coarser level tore clapboards into wedges.

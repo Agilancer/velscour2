@@ -1,6 +1,8 @@
 // The vocabulary of spells: every skill of every class is said with these. Each takes the element (data/elements.js) and a size, and does light, ground,
 // air, sound and shake together, so that a thing looks as heavy as it is.
+import * as THREE from 'three';
 import { EL } from '../data/elements.js';
+import { WORLD } from '../render/surface.js';
 import { T, M, B } from '../render/fx.js';
 import { SPLAT } from '../render/gore.js';
 
@@ -18,6 +20,12 @@ export class Vfx {
   bleed(x, y, z, dx, dz, k = 1) {
     const n = 9 * k; this.p.burst(x, y, z, { n, dir: [dx, .45, dz], cone: .55, v: [2, 7.5], s: [.025, .08], c: [.36, .012, .010], life: 1.3, t: T.drop, add: 0, g: 12, land: 2, st: .16, lit: 1 }); this.p.burst(x, y, z, { n: 2.2 * k, dir: [dx, .2, dz], cone: .4, v: [.6, 2], s: [.10, .2], s1: [.35, .6], c: [.16, .006, .006], a: [.35, .6], life: [.25, .5], t: T.smoke, add: 0, d: 4, spin: 3, lit: 1 }); if (Math.random() < .4 * k) { const l = rnd(.7, 1.6) * Math.min(1.6, .7 + k * .3); this.G.stage.gore.splat(x + dx * l * .7, z + dz * l * .7, l * .62, l, -Math.atan2(dx, dz), SPLAT.spray + (Math.random() * 3 | 0), rnd(.4, .8)); }
   }
+  /** Whoever was torn open drips for a while, thick and fast at first, and leaves a trail (gpu/surface.js: `bleed`). */
+  drip(units) {
+    const now = WORLD.uTime.value, W = this.p.swarm, g = this.G.stage.gore; for (const u of units) { const c = u?.body?.cut; if (!c || u.dead || !(c.blood > .05)) continue; const age = now - c.t; if (age > 9) { u.body.cut = null; continue; } if (now < (c.next || 0)) continue; c.next = now + rnd(.07, .16) + age * .06;
+      const p = u.body.at(c.bone, this.wet ||= new THREE.Vector3()), k = Math.min(1.5, c.blood) * (age < 1.2 ? 1.6 : 1), o = c.r * .5; if (W) W.emit({ x: p.x + rnd(-o, o), y: Math.max(.1, p.y - o), z: p.z + rnd(-o, o), kind: 0, n: age < 1.2 ? 6 : 2, r: .03, c: [.36, .012, .010], s: [.004, .010 * k], life: [1.6, 2.6], v: [.05, age < 1.2 ? .9 : .3], vy: [-.4, .2], g: 11, a: 1 });
+      if (Math.random() < .5) g.splat(p.x + rnd(-.12, .12), p.z + rnd(-.12, .12), .10 * k, .10 * k, undefined, SPLAT.pool + (Math.random() * 3 | 0), .7); }
+  }
   /** Bodies coming apart. */
   gore(x, y, z, dx, dz, k = 1) {
     const g = this.G.stage.gore; this.p.burst(x, y, z, { n: 42 * k, up: 1.2, v: [2, 8.5], s: [.03, .12], c: [.40, .014, .012], life: 1.7, t: [T.drop, T.drop, T.drop, T.gob], add: 0, g: 13, land: 2, st: .13, lit: 1, vx: dx * 2.4, vz: dz * 2.4 }); this.p.burst(x, y, z, { n: 9 * k, v: [.5, 2.6], s: [.2, .4], s1: [.7, 1.3], c: [.20, .008, .008], a: [.4, .75], life: [.35, .8], t: [1, 2, 3], add: 0, d: 3, spin: 2, lit: 1 });
@@ -34,6 +42,8 @@ export class Vfx {
   }
   /** Rings outward. */
   nova(x, z, r, el, k = 1) { const e = EL[el]; this.light(x, 1, z, el, 20 * k, r * 2.4, .42); for (let i = 0; i < 2; i++) this.m.add({ type: M.ring, x, z, y: .05 + i * .5, r: r * (1.08 - i * .15), c: mul(e.c, .85 - i * .3), life: .5 + i * .12 }); this.m.add({ type: M.burst, x, z, r, c: mul(e.c, .7), a: .4, life: .36 }); const n = 26 * k; for (let i = 0; i < n; i++) { const a = i / n * TAU + rnd(-.1, .1), v = r * 2.6; this.p.one({ x, y: .5, z, vx: Math.cos(a) * v, vz: Math.sin(a) * v, vy: rnd(0, 1.2), s: rnd(.10, .24), s1: .04, c: e.c, a: .9, life: rnd(.35, .6), t: i % 3 ? e.t : T.ember, d: 3, spin: rnd(-5, 5), weak: true }); } if (e.dust === T.flame) this.p.burst(x, .4, z, { n: 16, flat: true, r: [.4, r * .5], v: [1, 3], up: .4, s: [.3, .6], s1: .1, c: [3.4, 1, .15], a: .7, life: [.3, .6], t: [21, 22, 23, 24], d: 2 }); this.G.stage.post.wave(x, .8, z, .4 * k, .16 * r, .5); this.G.stage.quake(.16 * k, x, z); this.G.sound(e.snd + '_cast', x, z, .8); }
+  /** Here: where a finger sent the hero. A pale ring that closes. */
+  here(x, z, r = .62) { this.m.add({ type: M.ring, x, z, y: .06, r, grow: .5, c: [.95, .85, .64], a: .8, life: .34, fout: .6 }); }
   /** Light out of heaven. */
   pillar(x, z, r, el, k = 1) { const e = EL[el]; this.b.add({ type: B.pillar, a: [x, -.1, z], b: [x, 11, z], w: r * .62, w2: r * .4, c: mul(e.c, .6), k: .7 * k, life: .55 }); this.b.add({ type: B.beam, a: [x, 0, z], b: [x, 12, z], w: r * .14, c: e.c, k: k * .8, life: .26 }); this.boom(x, z, r, el, k * .85); this.p.burst(x, .3, z, { n: 14 * k, flat: true, r: [0, r * .7], h: [0, 1.4], v: .2, vy: [1.5, 5], s: [.05, .13], c: e.c, life: [.5, 1.1], t: e.t, spin: 3, d: .8 }); }
   /** Lightning, a chain, a stream of blood: between two points. */

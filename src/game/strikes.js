@@ -73,7 +73,7 @@ Object.assign(STRIKES, railStrikes({ ahead, line, spot, dust, boom, shot, at, li
 /** The deeds of a land that is only fetched when somebody goes there (lands/bring.js). A name that is taken already is a mistake, and is said aloud. */
 export function learnDeeds(make) { const N = make({ ahead, line, spot, dust, boom, shot, at, live, erupt }); for (const k in N) if (STRIKES[k]) console.error(`the deed '${k}' exists already`); Object.assign(STRIKES, N); }
 /** A deed out of words (lands/quick/act.js) says itself whom it calls and what it throws: written into the line of whoever does it, so that both are there when they are needed. */
-export function needs(foes) { for (const k in foes) for (const { strike: s } of foes[k].do) { const o = s && STRIKES[s[0]]?.o; if (!o) continue; if (o.call?.[0]) s[1].of ||= [].concat(o.call[0]); if (o.prop) s[1].prop ||= o.prop; } }
+export function needs(foes) { for (const k in foes) for (const { strike: s } of foes[k].do) { const o = s && STRIKES[s[0]]?.o; if (!o) continue; const c = [].concat(o.call || [])[0]; if (c) s[1].of ||= [].concat(c); if (o.prop) s[1].prop ||= o.prop; } }
 export const foretell = (f, A, lead, t) => { const [k, S] = A.strike; STRIKES[k].warn(f, S, lead, t); };
 export const strike = (f, A, H) => { const [k, S] = A.strike; STRIKES[k].go(f, S, H, f.tgt || f.G.hero); };
 /** Every solid thing an attack list throws or raises, so that it is there when it is needed. */

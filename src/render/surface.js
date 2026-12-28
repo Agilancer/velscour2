@@ -8,6 +8,7 @@
 //             brings it along (attribute up: height, slope along x, slope along z). What has no such attribute stands at nought. Anything else: where its foot is, as GLSL (vW.xz: every point for itself)
 // The numbers in WORLD are shared by every material; they change once a frame.
 import * as THREE from 'three';
+import { GPU } from './gpu.js';
 import { UP, UPGLSL } from './lift.js';
 
 export const WORLD = {
@@ -168,14 +169,18 @@ const FRAG_OUT = /* glsl */`
 #endif
 `;
 
+/** `up` for what somebody holds: it goes up with the ground under his feet, not with the ground under his hand; at the edge of a stair the two are not the same, and the thing would leave the fist. uFoot (its owner keeps it, game/body.js): where he stands, and 1 while he holds it. */
+export const HELD = { up: 'mix(uo.xz, uFoot.xy, uFoot.z)', vertHead: 'uniform vec3 uFoot;', gpu: { up: (t, at) => { const f = t.reference('material.userData.u.uFoot.value', 'vec3'); return t.mix(t.modelWorldMatrix.mul(at.inst.mul(t.vec4(0, 0, 0, 1))).xz, f.xy, f.z); } } };
 /** opts: grid (lights per cell / 4, default 1), gore, wounds, fade, ground, ao (vertex shade), glow (emissive strength), flesh, wrap */
 export function surface(mat, opts = {}) {
   const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
-  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBlood: { value: 0 }, uVast: { value: new THREE.Vector3(0, 0, 0) }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) } });
+  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBled: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1, 0)) }, uBlood: { value: 0 }, uVast: { value: new THREE.Vector3(0, 0, 0) }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) }, uFoot: { value: new THREE.Vector3() } });
   if (o.uniforms) Object.assign(own, o.uniforms);
   if (o.slime) own.uSkull = { value: o.slime.isVector3 ? o.slime : new THREE.Vector3(.004, o.slime, .012) };
   const D = mat.defines = { ...(mat.defines || {}), ...(o.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
-  mat.userData.u = own; mat.onBeforeCompile = (s) => {
+  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.up || '', o.key || '']); mat.customProgramCacheKey = () => key;
+  mat.userData.u = own; if (GPU.on) return GPU.surface(mat, o, key);
+  mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, WORLD, own, UP);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       varying vec3 vW; varying vec3 vWN; varying vec3 vP; varying float vUp;
@@ -247,7 +252,7 @@ export function surface(mat, opts = {}) {
       .replace('#include <opaque_fragment>', FRAG_OUT + (o.out || '') + '\nif (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e5)) outgoingLight = vec3(0.);\n#include <opaque_fragment>');
     if (o.patch) o.patch(s);
   };
-  const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.up || '', o.key || '']); mat.customProgramCacheKey = () => key; return mat;
+  return mat;
 }
 surface.gridTex = 1;
 

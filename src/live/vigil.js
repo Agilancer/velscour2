@@ -56,7 +56,7 @@ export class Vigil {
   // ------------------------------------------------------------------------------------------- words
   note(title, line, kind, id) { this.G.hud?.note?.(title, line, kind, id); }
   /** Said once, the first time it could be of use, and once more if nothing came of it. */
-  hint(id, text, now) { const T = this.s.told, B = this.G.boss; if ((B && !B.dead && LESSONS.has(id)) || this.G.hud?.lord?.on || this.G.grand) return; /* nobody reads two things at once, and a hint is told only twice */ if ((this.now && !now) || (T[id] || 0) >= 2 || (!now && this.G.t - (this.hintT ?? -99) < 7)) return; if (this.lastHint === id && this.G.t - this.hintT < 40) return; this.hintT = this.G.t; this.lastHint = id; T[id] = (T[id] || 0) + 1; this.G.hud?.hint?.(text); }
+  hint(id, text, now) { const T = this.s.told, B = this.G.boss; if ((B && !B.dead && LESSONS.has(id)) || this.G.hud?.lord?.on || this.G.grand) return; /* nobody reads two things at once, and a hint is told only twice */ if ((this.now && !now) || (T[id] || 0) >= 2 || (!now && this.G.t - (this.hintT ?? -99) < 7)) return; if (this.lastHint === id && this.G.t - this.hintT < 40) return; this.hintT = this.G.t; this.lastHint = id; T[id] = (T[id] || 0) + 1; this.G.hud?.hint?.(text, id); }
   fresh() { this.G.hud?.pips?.(); }
   // ------------------------------------------------------------------------------------------- every frame
   update(dt, real) { { const G = this.G; if (G.place.lair && !G.throne) G.grand = !!(G.boss && !G.boss.dead); } /* a great fight: finds, notes and names wait until it is over */ if (!this.ready || !this.G.live) return; this.idle += real; this.beatOf.update(dt, real); this.vermin.update(dt); this.souls.update(dt, real); this.brink.update(dt); this.parry.update(dt); this.horns.update(dt); this.candles.update(dt); this.nemesis.update(); this.hand.update(dt, real); this.wager.update(dt); const q = this.now; if (!q && this.asks.length && !this.hush) this.put(); if (q && !this.beatOf.on && !this.G.hero.dead && !this.held) { q.at += real; q.left -= real; if (q.left <= 0) this.answer(q.usual || 0, false); } }
@@ -64,6 +64,15 @@ export class Vigil {
   // ------------------------------------------------------------------------------------------- a finger
   /** true: it meant something here, and the hero is not to walk there. */
   tap(px, py) { if (!this.ready || !this.G.live) return !!this.G.town && this.G.wreck.tap(px, py); if ((this.G.siege || this.G.ship)?.tap(px, py) || this.beatOf.tap() || this.parry.tap(px, py) || this.brink.tap(px, py) || this.vermin.tap(px, py) || this.hand.tap(px, py) || this.souls.touch(px, py) || this.candles.tap(px, py) || this.G.wreck.tap(px, py)) { this.act(); this.drags = true; return true; } return false; }
+  /** The same for a hand that has no finger on the picture (the strike of a stick or a controller): what waits near the hero for exactly this. A guardian's arm only while its ring is closing, so that nobody who strikes on and on strikes too soon. */
+  press() {
+    const G = this.G, h = G.hero, P = {}, at = (o, y, f) => { G.stage.screen(o.x, y, o.z, P); return !P.off && f(P.x, P.y); }, near = (o, r) => Math.hypot(o.x - h.x, o.z - h.z) < r; if (!G.live || h.dead) return false; const did = () => { this.act(); return true; };
+    if (this.ready) {
+      const w = this.parry.w, u = this.brink.u; if (this.beatOf.tap()) return did(); if (w && !w.done && w.lead - w.t < .34 && at(w.u, w.u.body.height * w.u.scale * .5, (x, y) => this.parry.tap(x, y))) return did(); if (u && near(u, 9) && at(u, u.body.height * u.scale * .55, (x, y) => this.brink.tap(x, y))) return did();
+      if (at(h, 1.1, (x, y) => this.souls.touch(x, y, 150))) this.act(); if (G.foes.some((f) => !f.dead && !f.asleep && near(f, 5))) return false; const c = this.vermin.all.find((v) => near(v, 3.4)); if (c) { this.vermin.hit(c, false); return did(); } const k = this.candles.all.find((q) => !q.on && near(q, 2.4)); if (k) { this.candles.light(k); return did(); }
+    }
+    return at(h, .5, (x, y) => this.G.wreck.tap(x, y, 90)) ? (this.G.wreck.drop(), did()) : false;
+  }
   drag(px, py) { const W = this.G.wreck.drag(px, py); if (!this.ready) return W; if (W) this.act(); if (this.hand.drag(px, py)) { this.act(); return true; } if (this.lx !== undefined) { const n = Math.min(8, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 26)); for (let i = 1; i <= n; i++) if (this.souls.touch(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 34)) this.act(); } this.lx = px; this.ly = py; return !!this.drags; }
   drop() { this.G.wreck.drop(); this.hand.drop(); this.drags = false; this.lx = undefined; }
   /** Over the picture, in CSS pixels. */

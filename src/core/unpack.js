@@ -98,6 +98,7 @@ export function arrays(H, D, n, skin) {
     res.JOINTS_0 = J; res.WEIGHTS_0 = W;
   }
   for (const name of H.plain) { const x = new Uint8Array(n), d = S[name], soft = name === '_AO'; for (let i = 0; i < n; i++) x[i] = (soft && both(i) ? x[va[i]] + x[vb[i]] + 1 >> 1 : i ? x[like(i)] : 0) + zag(d[i]); if (soft) for (let i = 0; i < n; i++) x[i] = (x[i] * 255 + 31) / 63 | 0; res[name] = x; }
+  if (res._MARK) { const x = res._MARK, J = res.JOINTS_0, W = res.WEIGHTS_0; delete res._MARK; for (let i = 0, e = 0; i < n; i++, e += 4) if (x[i] === 1) J[e + 3] = J[e]; else if (x[i]) { J[e + 1] = J[e]; W[e] = x[i]; W[e + 1] = 255 - x[i]; } }          // who names a bone twice, on purpose (glb.py, marks): thumbs, wings
   const top = (1 << H.uv) - 1; for (let i = 0; i < n * 2; i++) U[i] = (U[i] * 131070 + top) / (2 * top) | 0;
   return res;
 }

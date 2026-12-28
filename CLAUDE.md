@@ -43,12 +43,14 @@ node tools/tests/heights.mjs                      # stairs and storeys of every 
 node tools/tests/unique.mjs --all                 # no two skills alike
 node tools/tests/taunts.mjs                       # Velscour's lines: exactly 1,500, no two alike, none too long, none tied to a level, none dealt twice
 node tools/tests/speaks.js size=390x844           # he speaks at every rise, waits when he should, and every line fits
+node tools/tests/voices.mjs; node tools/tests/heard.js part=rules     # the heroes' recordings: all there under the right names, and said when they should be; part=clips|fight|hall
 node tools/tests/poses.mjs                        # every hero stands on one leg (the Monk on two), face up, weapon seen from above; blows=1, faces=1
 node tools/tests/feet.mjs                         # a minute of standing: no boot skates, no staff wanders, nobody pants
 node tools/tests/home.mjs                         # after every blow and sign: nothing snaps back into the stand; all=1: skills too
 node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>
 node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # his arm and knees lie behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
 node tools/tests/stance.mjs                       # does he stand, walk and run as wide as a man does, each knee over its boot? The cure: moves.track in his file
+node tools/tests/ankles.mjs paladin; node tools/tests/seams.mjs paladin; node tools/tests/weight.mjs paladin     # no ankle folds and no boot trembles; one blow flows out of the other; nothing falls faster than things fall, no weapon is snatched home
 node tools/tests/landed.mjs paladin               # whoever has struck stands: no boot hangs in the air after a blow; deed=great: soles, weapon and hips over the floor, in cm
 node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
@@ -63,6 +65,7 @@ node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.m
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian
 node tools/tests/wreck.mjs; node tools/tests/smash.js                                  # things that break: every model cuts, every land has them; a finger breaks them, loot reaches the bag
 node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
+node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
 node tools/tests/guardian.js area=forsaken_wilds class=barbarian     # round after round with one guardian: how long each takes, and does anybody ever just stand there
 node tools/tests/walk.js area=forsaken_wilds class=wizard            # one whole walk on auto-play

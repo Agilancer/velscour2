@@ -86,11 +86,15 @@ def pic(p):
     return _pic[p]
 
 
+DUST = monsters.SKIN['dust']
 SHINE = {}                                                                 # stuffs that give light of themselves: how much
 def mixed(r):
-    """Stuffs a thing brings along (quickthing.py), recipe key `mix`: {name: {pic: 'P2:oak_planks' or None, c: the colour its middle gets, tile: metres, rough, metal, cloth: how much it lies in folds, up: its grain stands, shine: how much light it gives}}. So a land's own colours need no line in here."""
+    """Stuffs a thing brings along (quickthing.py), recipe key `mix`: {name: {pic: 'P2:oak_planks' or None, c: the colour its middle gets, tile: metres, rough, metal, cloth: how much it lies in folds, up: its grain stands, shine: how much light it gives, quiet: how much of the picture's own colours goes, 0 to 1}}. So a land's own colours need no line in here."""
+    monsters.SKIN['dust'] = tuple(r.pop('lies', DUST))          # what lies on it in a colour of its own (salt, sand, snow, soot): it falls as dust does
     for n, q in r.pop('mix', {}).items():
         w, _, p = (q['pic'] or '').partition(':'); f = {'P2': P2, 'GAME': P2[:-6], 'TEX': TEX, 'OWN': OWN, 'LAID': LAID}[w] + p + '_c.webp' if w else None; c = np.array(q['c'], float)
+        if f and q.get('quiet'):          # the picture's own colours would turn against the new one (red marble made grey is violet in one place and orange in the next): most of them go, its light and dark stay
+            k = f + '#quiet'; T = pic(f); m_ = T.mean((0, 1)); lum = np.array([.30, .59, .11]); L = (T @ lum) / max(float(m_ @ lum), 1e-3); _pic.setdefault(k, (m_ * (q['quiet'] * L[..., None] + (1 - q['quiet']) * T / np.maximum(m_, .02))).astype(np.float32)); f = k
         STUFF[n] = (f, q['tile'], tuple(np.clip(c / np.maximum(pic(f).mean((0, 1)), .02), 0, 9)), q['rough'], q['metal']) if f else (tuple(c), q['tile'], one, q['rough'], q['metal'])
         if q.get('cloth'): CLOTH[n] = q['cloth']
         if q.get('up'): UPRIGHT.add(n)

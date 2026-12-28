@@ -5,6 +5,7 @@ import { UP, UPGLSL } from '../render/lift.js';
 import { EL } from '../data/elements.js';
 import { makeItem } from '../data/items.js';
 import { premul, T, M } from '../render/fx.js';
+import { GPU } from '../render/gpu.js';
 
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[(Math.random() * l.length) | 0];
 
@@ -13,7 +14,14 @@ const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (l)
 export class Souls {
   constructor(vig) {
     this.vig = vig; this.G = vig.G; this.all = []; this.chain = 0; this.chainT = 0; this.cap = 40; const g = this.g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); this.a = new THREE.InstancedBufferAttribute(new Float32Array(this.cap * 4), 4); this.c = new THREE.InstancedBufferAttribute(new Float32Array(this.cap * 4), 4); for (const q of [this.a, this.c]) q.setUsage(THREE.DynamicDrawUsage); g.setAttribute('a', this.a); g.setAttribute('c', this.c); g.instanceCount = 0;
-    this.mat = new THREE.ShaderMaterial({ uniforms: { ...UP, t: { value: 0 } }, ...premul, vertexShader: UPGLSL + 'attribute vec4 a, c; varying vec2 u; varying vec4 k; void main(){ u = position.xy; k = c; vec4 v = viewMatrix * vec4(a.x, a.y + upAt(a.xz), a.z, 1.); v.xy += position.xy * vec2(.72, 1.) * a.w; v.z += .5; gl_Position = projectionMatrix * v; }',
+    const U = { ...UP, t: { value: 0 } };
+    this.mat = GPU.on ? GPU.shade({ name: 'souls', uniforms: U, attrs: { a: 'vec4', c: 'vec4' }, ...premul, head: 'fn h(p: vec2f) -> f32 { return fract(sin(dot(p, vec2f(12.9, 78.2))) * 43758.5); } fn n(p: vec2f) -> f32 { let i = floor(p); var f = fract(p); f *= f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2f(1., 0.)), f.x), mix(h(i + vec2f(0., 1.)), h(i + 1.), f.x), f.y); }',
+      vert: 'let u = position.xy; let k = c; var v = viewMatrix * vec4f(a.x, a.y + UPAT(a.xz), a.z, 1.); v = vec4f(v.xy + position.xy * vec2f(.72, 1.) * a.w, v.zw); v.z += .5; gl_Position = projectionMatrix * v; v1 = vec4f(u, 0., 0.); v2 = k;',
+      frag: `let u = v1.xy; let k = v2; let s = k.w * 40.; let tm = t * 1.7 + s; var p = u; let up = smoothstep(-.1, 1., p.y); p.x += (n(vec2f(p.y * 2.2 - tm * 1.4, s)) - .5) * .85 * up; let w = .52 * (1. - .95 * up) * smoothstep(-.98, -.40, p.y); let d = abs(p.x) / max(w, .02);
+          let body = ss(1.15, .35, d) * ss(1., .25, p.y + (n(vec2f(u.x * 4., tm * 2.)) - .5) * .6); let q = p - vec2f(0., -.34); let gape = .10 + .06 * sin(tm * 3.1);
+          let eye = ss(.13, .07, length((q - vec2f(-.17, .11)) * vec2f(1., .85))) + ss(.13, .07, length((q - vec2f(.17, .11)) * vec2f(1., .85))); let mouth = ss(1., .6, length((q - vec2f(0., -.20)) / vec2f(.10, gape + .06))); let dark = min(1., eye + mouth);
+          let halo = exp(-3.2 * length(u * vec2f(1.2, .9) + vec2f(0., .22))) * .55; let al = body * (.62 + .38 * n(p * 5. + tm)); let col = k.rgb * (al * (1. - dark * .96) * 1.15 + halo * (1. - dark * body)); gl_FragColor = vec4f(col, al * (.30 + .55 * dark));` })
+      : new THREE.ShaderMaterial({ uniforms: U, ...premul, vertexShader: UPGLSL + 'attribute vec4 a, c; varying vec2 u; varying vec4 k; void main(){ u = position.xy; k = c; vec4 v = viewMatrix * vec4(a.x, a.y + upAt(a.xz), a.z, 1.); v.xy += position.xy * vec2(.72, 1.) * a.w; v.z += .5; gl_Position = projectionMatrix * v; }',
       fragmentShader: `uniform float t; varying vec2 u; varying vec4 k; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
         void main(){ float s = k.w * 40., tm = t * 1.7 + s; vec2 p = u; float up = smoothstep(-.1, 1., p.y); p.x += (n(vec2(p.y * 2.2 - tm * 1.4, s)) - .5) * .85 * up; float w = .52 * (1. - .95 * up) * smoothstep(-.98, -.40, p.y); float d = abs(p.x) / max(w, .02);
           float body = smoothstep(1.15, .35, d) * smoothstep(1., .25, p.y + (n(vec2(u.x * 4., tm * 2.)) - .5) * .6); vec2 q = p - vec2(0., -.34); float gape = .10 + .06 * sin(tm * 3.1);

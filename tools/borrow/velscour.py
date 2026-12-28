@@ -54,7 +54,7 @@ def relaid(V, N, UV, F, mat, P, S, big):
         B_[s_] = (look_up(b, u, v) if b is not None else 1) * np.array(col, np.float32)
         if o is not None: O_[s_] = look_up(o, u, v)
         if n is not None:
-            t = look_up(n, u, v) * 2 - 1; g = q[s_]; w = T[g] * t[:, :1] - B[g] * t[:, 1:2] + R[s_][:, 3:6] * np.maximum(t[:, 2:], .2); a, b2, c2 = T2[g], B2[g], R[s_][:, 3:6]; z = np.column_stack([(w * a).sum(1), -(w * b2).sum(1), (w * c2).sum(1)]); z /= np.linalg.norm(z, axis=1, keepdims=True) + 1e-9; H_[s_] = z * .5 + .5
+            t = look_up(n, u, v) * 2 - 1; g = q[s_]; c2 = R[s_][:, 3:6]; c2 = c2 / (np.linalg.norm(c2, axis=1, keepdims=True) + 1e-9); sq = lambda e: (lambda d: d / (np.linalg.norm(d, axis=1, keepdims=True) + 1e-9))(e - c2 * (e * c2).sum(1, keepdims=True)); w = sq(T[g]) * t[:, :1] - sq(B[g]) * t[:, 1:2] + c2 * np.maximum(t[:, 2:], .2); a, b2 = sq(T2[g]), sq(B2[g])          # square to the smooth normal, as the game does it: else every triangle shows; z = np.column_stack([(w * a).sum(1), -(w * b2).sum(1), (w * c2).sum(1)]); z /= np.linalg.norm(z, axis=1, keepdims=True) + 1e-9; H_[s_] = z * .5 + .5
     return mp, uv2, f2, (spread(B_, m), spread(O_, m), spread(H_, m)), m
 
 

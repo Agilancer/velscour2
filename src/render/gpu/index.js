@@ -17,6 +17,7 @@ import { outline } from './outline.js';
 import { Cluster } from './cluster.js';
 import { Cast } from './cast.js';
 import { Shafts } from './shafts.js';
+import { Deep } from './deep.js';
 import { smooth, ahead } from './smooth.js';
 import { Cull } from './cull.js';
 
@@ -40,4 +41,4 @@ async function revive(R) {
 /** What metal mirrors is taken from a ball of sky: the twin of the one in stage.js. */
 const sky = (M) => { const m = new T.NodeMaterial(); m.side = T.BackSide; const a = new T.Color(M.sky), b = new T.Color(M.ground); m.fragmentNode = tsl.vec4(tsl.mix(tsl.vec3(b.r, b.g, b.b).mul(.5), tsl.vec3(a.r, a.g, a.b).mul(1.5), tsl.smoothstep(-.15, .6, tsl.positionLocal.normalize().y)), 1); return m; };
 
-export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted, ahead, revive, Cluster, Cast, Shafts, Flow, Swarm, Cull };
+export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted, ahead, revive, Cluster, Cast, Shafts, Deep, Flow, Swarm, Cull };

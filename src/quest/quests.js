@@ -61,6 +61,8 @@ export class Quests {
   redeem() { const s = this.s, h = this.G.hero, t = tales(s), p = t.pawn; if (!p) return; delete t.pawn; if (s.gear[p.slot]) h.stash(p.it); else h.wear(p.it); }
   redress(it) { const h = this.G.hero; h.pow.read(); h.recalc(); if (it.suit) this.G.wardrobe.dress(h.skin || h.body, this.s.gear); }
   /** Everybody goes back to what they were doing. */
+  /** What is said about it later. Where a thing asked, it is whoever the line belongs to, or whoever wrote down an hour. */
+  since9(q) { const L = q?.after && this.heard(q.after); if (!L?.length) return; const k = typeof q.by === 'string' ? q.by : [L[0].who, q.who].find((w) => w && w !== 'it' && w !== 'hero'), p = k && this.body(k); if (!p) return; if (p.follow) p.say = L; else (this.since ||= new Map()).set(p, L); }
   part(b) { if (!b?.home9) return; const h = this.G.hero; if (b.home9.sits && !this.gone && this.moved && hyp(h.x - b.x, h.z - b.z) < 17) { this.G.after(4, () => this.part(b)); return; }       /* back on the bench when nobody looks */ Object.assign(b, b.home9); b.home9 = null; b.rest = 0; this.moved?.delete(b); }
   thing(model, at, o) { const t = new Thing(this, model, at, o); t.room = at.room; this.things.push(t); t.lay().catch((e) => console.warn(model, e.message)); return t; }
   /** Where one stands to speak with somebody. */
@@ -77,7 +79,7 @@ export class Quests {
   offer() {
     const s = this.s, by = new Set(), T = this.G.town, L = this.G.onlyQuest ? [BOOK.Q[this.G.onlyQuest]].filter((q) => q && atOf(q) === this.at && !tales(s).open[q.id] && !tales(s).done[q.id]) : offers(s, this.at), most = T ? 6 : this.far ? 1 : 4, long = L.filter((q) => q.long), rest = L.filter((q) => !q.long).map((q) => [Math.random(), q]).sort((a, b) => a[0] - b[0]).map((e) => e[1]);
     for (const q of [...long, ...rest]) { if (this.asks.length >= most) break; if (this.no.has(q.id)) continue; const k = typeof q.by === 'string' ? q.by : q.id; if (by.has(k)) continue; by.add(k); const a = { q, long: q.long }; if (typeof q.by === 'string') a.p = this.person(q.by, this.spot('gate')); else { const b = q.by; a.t = this.thing(b.thing, this.spot(b.where || 'side', { open: true }), { as: 'read' }); } this.asks.push(a); }
-    for (const id in tales(s).done) { const q = BOOK.Q[id], p = q?.after && typeof q.by === 'string' && this.body(q.by); const L = q?.after && this.heard(q.after); if (L?.length) { if (p?.follow) p.say = L; else if (p) (this.since ||= new Map()).set(p, L); } }
+    for (const id in tales(s).done) { this.since9(BOOK.Q[id]); }
   }
 
   // ------------------------------------------------------------------------------------------- the course of it
@@ -105,7 +107,7 @@ export class Quests {
   end(w, L, o, H) {
     const G = this.G, h = G.hero, s = this.s, q = w.q, F = finish(s, q.id, w.o.proud || 0); if (!F) return; h.gain(F.xp); let it = null; if (F.thing) { it = makeItem(G.rnd, { cls: s.cls, lvl: s.lvl, slot: F.thing.slot, min: q.long ? 4 : 3 }); it.name = F.thing.name; it.tale = F.thing.text; const on = h.take(it); G.hud?.got?.(it, on); }
     const E = F.end.map((l) => lineOf(l, this.giver(q))), here = F.home || E.every((l) => l.who === 'it' || l.who === 'hero' || this.stands(l.who)); if (here) L.push(...E); else if (E.length) tales(s).post.push(q.id); this.save(); if (!this.G.town) this.took = Math.max(0, this.took - 1);
-    this.tell(L, { hold: o.hold || F.home, id: q.id, done: () => { if (H) this.shut(H); if (this.gone) return; this.paidAt = G.t; G.sound('level', h.x, h.z, .5, 1.25); G.hud?.paid?.(F, it); G.hud?.dirty?.(); if (q.after && typeof q.by === 'string') { const p = this.body(q.by); const L = q?.after && this.heard(q.after); if (L?.length) { if (p?.follow) p.say = L; else if (p) (this.since ||= new Map()).set(p, L); } } if (!this.far && (q.long || G.town)) { this.asks = this.asks.filter((a) => a.taken || !a.off); this.more(); } } });
+    this.tell(L, { hold: o.hold || F.home, id: q.id, done: () => { if (H) this.shut(H); if (this.gone) return; this.paidAt = G.t; G.sound('level', h.x, h.z, .5, 1.25); G.hud?.paid?.(F, it); G.hud?.dirty?.(); this.since9(q); if (!this.far && (q.long || G.town)) { this.asks = this.asks.filter((a) => a.taken || !a.off); this.more(); } } });
   }
   /** What has become possible by it: the next chapter, at once and here if it begins here. */
   more() { const L = offers(this.s, this.at).filter((q) => !this.no.has(q.id) && !this.asks.some((a) => a.q.id === q.id && !a.off) && (q.long || typeof q.by === 'string' && this.lastBy === q.by)); for (const q of L.slice(0, 1)) this.asks.push(typeof q.by === 'string' ? { q, long: q.long, p: this.person(q.by, this.spot('gate')) } : { q, long: q.long, t: this.thing(q.by.thing, this.spot(q.by.where || 'side'), { as: 'read' }) }); }

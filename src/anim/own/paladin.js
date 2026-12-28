@@ -28,16 +28,16 @@ export default warded({
   stance: { ...RIGHT, ...LEFT, ...fist(90, 30) },
   straps: { arm: [.18, .055], at: [-.035, .008], deep: .095, way: 20 },          // the buckles of the shield (buckle.js)
   runPose: { ...LEFT, ...SHOULDER },
-  gait: { step: 1.10, leap: 1.06, armSwing: 0, twist: .3, lean: 0, runLean: 3, bob: .5, weave: .02, carry: { R: [6, 8], hand: .6, nod: [2, 2] } },
-  moves: { ward: true, tread: true, level: [.1, .04], sink: [.055, 18], track: { stand: .17, walk: .11, run: .06, side: .20, toes: 62 }, plumb: { by: .75, most: 28 }, gaze: { by: .85, most: 46, up: 14, low: 8 }, idle: ['gait/idle-shield'], walk: { f: 'folk/walk-formal', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'gait/jog-easy', b: 'axe/run-back', l: 'magic/run-left', r: 'magic/run-right' }, over: undefined, rest: .8, keep: { left: [0, .30, .70], sh: [0, .30, .75], right: [0, .80, .92] } },
+  gait: { breath: Math.PI * 2 / 5.2, stir: { every: [8, 14] }, step: 1, leap: 1, armSwing: 0, twist: .3, lean: 0, runLean: 3, bob: .5, weave: .02, carry: { R: [6, 8], hand: .6, nod: [2, 2] } },
+  moves: { ward: true, tread: true, level: [.1, .04], sink: [.055, 18], track: { stand: .17, walk: .085, run: .06, side: .20, toes: 62 }, plumb: { by: .75, most: 28 }, gaze: { by: .85, most: 46, up: 14, low: 8 }, idle: ['gait/idle-shield'], walk: { f: 'paladin/walk', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'paladin/run', b: 'axe/run-back', l: 'magic/run-left', r: 'magic/run-right' }, over: undefined, rest: .8, keep: { left: [0, .30, .70], sh: [0, .30, .75], right: [0, .80, .92] } },
   // peace: mace on the hip, board on the back, the left hand resting on the mace; the long even pace of somebody who has walked behind many coffins
   peace: {
     back: { y: -.23, roll: 9 }, hip: { at: [-.02, .11], way: [-.88, -.47] },
     elbow: [.30, -.75, -.60],          // the arm whose hand lies on the mace: its elbow looks back and down. Out to the side (.71) it tore the cape apart
     stance: { ...EASY, hR: [.02, -.94, .34], hL: [-.20, -.80, .56], ...fist(74, 34) },
     poise: poise(11, {}, {}),          // the stand of peace: stand/paladin.js
-    gait: { step: 1.04, leap: 1.0, carry: null },
-    moves: { idle: ['gait/idle-sword'], walk: { f: 'gait/walk-relaxed', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'gait/jog-easy', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, fidget: .5 },
+    gait: { step: 1, leap: 1, carry: null },
+    moves: { idle: ['gait/idle-sword'], walk: { f: 'gait/walk-relaxed', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'paladin/jog', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, fidget: .5 },
   },
   clips: {
     // ---- away with it, and out with it again

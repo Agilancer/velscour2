@@ -11,12 +11,12 @@ const sink = (d) => ({ dur: d, full: true, hold: true, fade: .12, ev: [], keys: 
 /** The ordinary rig with small springs on trunk and head: each step, blow and start runs through them. */
 class Laden extends Rig {
   constructor(inst, def, model) {
-    const own = Object.fromEntries(['hips', 'spine', 'chest', 'neck', 'head'].map((k) => [k, [...(def.moves.add?.[k] || [0, 0, 0])]])); super(inst, { ...def, moves: { ...def.moves, add: own } }, model); this.own = own; this.calmly = def.moves.add || {}; this.sp1 = Object.fromEntries(Object.keys(own).map((k) => [k, [0, 0, 0, 0, 0, 0]])); this.turnAt = 0; this.to = [0, 0, 0];
+    const own = Object.fromEntries(['hips', 'spine', 'chest', 'neck', 'head'].map((k) => [k, [...(def.moves.add?.[k] || [0, 0, 0])]])); super(inst, { ...def, moves: { ...def.moves, add: own } }, model); this.sway = own; this.calmly = def.moves.add || {}; this.sp1 = Object.fromEntries(Object.keys(own).map((k) => [k, [0, 0, 0, 0, 0, 0]])); this.turnAt = 0; this.to = [0, 0, 0];
   }
   update(dt, st) {
     const h = Math.min(dt, .034), F = this.def.feel, busy = this.layers.length > 0, quiet = this.moveW < .2 && !busy, t = this.t; for (const e of this.events) if (e === 'stepL' || e === 'stepR') { const s = e === 'stepL' ? 1 : -1, k = .6 + .4 * this.run; for (const c in F.step) { const v = F.step[c], S = this.sp1[c]; S[3] += v[0] * k; S[4] += v[1] * s * k; S[5] += v[2] * s * k; } }
     if (F.start && quiet && !st.look && (this.turnAt -= h) <= 0) { this.turnAt = .5 + R() * F.start[3]; for (let c = 0; c < 3; c++) this.to[c] = (R() - .5) * 2 * F.start[c]; if (R() < .35) this.to.fill(0); } if (!quiet) this.to.fill(0);
-    for (const c in this.sp1) { const S = this.sp1[c], w = c === 'head' ? .7 : c === 'neck' ? .3 : 0, a = this.own[c], b = this.calmly[c]; for (let i = 0; i < 3; i++) { S[3 + i] += ((this.to[i] * w - S[i]) * F.stiff - S[3 + i] * F.drag) * h; S[i] = clamp(S[i] + S[3 + i] * h, -F.max, F.max); a[i] = (b?.[i] || 0) + S[i] + (F.shiver ? F.shiver * Math.sin(t * 47 + i * 2 + c.length * 3) * Math.min(1, Math.hypot(S[3], S[4], S[5]) / 60) : 0); } }
+    for (const c in this.sp1) { const S = this.sp1[c], w = c === 'head' ? .7 : c === 'neck' ? .3 : 0, a = this.sway[c], b = this.calmly[c]; for (let i = 0; i < 3; i++) { S[3 + i] += ((this.to[i] * w - S[i]) * F.stiff - S[3 + i] * F.drag) * h; S[i] = clamp(S[i] + S[3 + i] * h, -F.max, F.max); a[i] = (b?.[i] || 0) + S[i] + (F.shiver ? F.shiver * Math.sin(t * 47 + i * 2 + c.length * 3) * Math.min(1, Math.hypot(S[3], S[4], S[5]) / 60) : 0); } }
     this.wings?.(h, st); const x = st.vx || 0, z = st.vz || 0, V = this.vel ||= [x, z], dx = x - V[0], dz = z - V[1], d = Math.hypot(dx, dz), k = d > 28 * dt ? 28 * dt / d : 1; V[0] += dx * k; V[1] += dz * k; st.vx = V[0]; st.vz = V[1]; super.update(dt, st); st.vx = x; st.vz = z;        // nothing with this much weight stops dead: its legs need a moment even when it does not
   }
   kick(dx, dz, s) { super.kick(dx, dz, s); const F = this.def.feel; for (const c of ['chest', 'neck', 'head']) { const S = this.sp1[c]; S[3] += (R() - .3) * F.jolt * s; S[5] += (R() - .5) * F.jolt * s; } }
@@ -24,7 +24,7 @@ class Laden extends Rig {
 
 /** The guardian's wings hang from its back, not from its arms (tools/pets/wings.py). Half shut as it stands and goes; thrown open for a blow; they carry it down and take it away. */
 class Winged extends Laden {
-  constructor(inst, def, model) { super(inst, def, model); this.we = [0, 0]; if (this.ci.wingL1 === undefined) return; this.w = ['L', 'R'].map((s) => [1, 2, 3].map((n) => (this.own['wing' + s + n] = [0, 0, 0]))); }
+  constructor(inst, def, model) { super(inst, def, model); this.we = [0, 0]; if (this.ci.wingL1 === undefined) return; this.w = ['L', 'R'].map((s) => [1, 2, 3].map((n) => (this.sway['wing' + s + n] = [0, 0, 0]))); }
   wings(h, st) {
     if (!this.w) return; const n = this.layers.at(-1)?.n || this.layers.at(-1)?.name || '', fly = /^(come|leave)/.test(n), open = fly ? 1 : /^(swing|cast|roar)/.test(n) ? .8 : /^hurt/.test(n) ? .4 : /^die/.test(n) ? -.3 : 0, W = this.we, t = this.t; W[1] += ((open - W[0]) * (open > W[0] ? 210 : 60) - W[1] * (open > W[0] ? 22 : 13)) * h; W[0] += W[1] * h; const o = W[0], b = Math.sin(t * 1.1) * 2.2, go = this.moveW, f = fly ? Math.sin(t * 15) * 26 : 0, f2 = fly ? Math.sin(t * 15 - .9) * 22 : 0, step = this.sp1.chest;
     this.w.forEach(([a, c, d], i) => { const g = i ? -1 : 1; a[0] = step[0] * .8; a[1] = g * (10 * go + 8 * this.run - 16 * o); a[2] = g * (b - 7 * go + 30 * o + f + step[0]); c[1] = g * -10 * o; c[2] = g * (b * .7 + 22 * o + f2 * .6); d[1] = g * -6 * o; d[2] = g * (Math.sin(t * 1.1 - .8) * 2 + 26 * o + f2); });

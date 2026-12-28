@@ -586,6 +586,14 @@ Auto is pressed, and nobody touches anything any more. A hero has to do everythi
   node tools/tests/alone.js part=button [class=paladin] [size=390x844] [out=<dir>]                  a full bag, a full purse, and one press on the button in Herrington Hollow
 ```
 
+### `tools/tests/anew.mjs`
+
+```text
+Is a hero made new from zero, or does something of his old self still lie under him? The owner, December 2026: "New written everything", "there should be NO OLD FILE TO LEAN ON", and that goes for everyone.
+  node tools/tests/anew.mjs [heroes] [v=1: every old line]
+  Measured against the last state before the overhaul (git, OLD): lines of his own file that are word for word the old ones, tables worked out for old deeds (<hero>_ward, _cover ...) that are unchanged, his old row in bearing.js, any file called _old or _was, and every movement, skill or sign he does not have himself but borrows from what all share. All must be 0. Needs the history of the repository.
+```
+
 ### `tools/tests/ankles.mjs`
 
 ```text
@@ -674,6 +682,13 @@ What the saw (src/live/cut.js) makes of a model, and how long it takes: triangle
 ```text
 Does what one hand holds run through the shield on the other arm? The weapon as thick as it is (a mace's head, an axe's blade, a guard; until round 27 only the line of the haft was looked at, and the Paladin's mace went through his shield unseen) against every triangle of the shield, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
   node tools/tests/door.mjs [heroes: those with a shield] [v=1: all of them, not the worst five] [at=.05: how many seconds are allowed; a mace that is beaten on a shield touches it]. Told as well, but no fault by itself: in which deeds the weapon stands before the boards in one picture and behind them in the next, too fast to be seen inside          the cure: tools/motion/ward.mjs
+```
+
+### `tools/tests/edges.mjs`
+
+```text
+Does he hold his axes as an axe is held? Standing, walking and running: how far each haft points aside of straight ahead, how high its head is carried, and how far the edge leans from plumb. In every blow, at the hit and just before: does the EDGE lead, or does he slap them with the flat? No browser.
+  node tools/tests/edges.mjs [heroes with axes: barbarian] [v=1: every blow] [skills=1: his skills and signs too] [write=1: works out anew how the haft must lie for every hit, into src/anim/own/<hero>_edge.js: after every change of his blows, twice]
 ```
 
 ### `tools/tests/elbows.mjs`
@@ -2551,6 +2566,12 @@ The written stands of the two mages as a recording of one picture, assets/motion
 Second step: turns what read.py saw into assets/motion/<set>.bin, which src/anim/motion.js plays on any of our skeletons.
    python3 tools/motion/pack.py <folder of npz> [assets/motion]      also prints each move: length, stride, and when hands and feet strike
 A loop loses its travel and starts on the left footfall; other moves lose the smooth part of theirs, which is kept beside them (r). Frames that can be guessed from their neighbours are left out.
+```
+
+### `tools/motion/peaks.mjs`
+
+```text
+When does a recording strike? For every one named: right and left hand each tenth of a second, [out, up, ahead] of the hips in cm and how fast (m/s), so that a cut (act) can put the blow on its picture. node tools/motion/peaks.mjs <hero> great/attack rogue/attack-one-two ... [every=.1]
 ```
 
 ### `tools/motion/read.py`

@@ -17,13 +17,13 @@ const D = (dur, ev, mo, at, up, L, R, o = {}) => { const { air = 1, ...q } = o, 
 const at2 = (a, b, what = 'cast') => [[a, 'whoosh'], [b, what]];
 
 export default {
-  calm: { idle: ['plain/idle5'], walk: { f: 'beast/walking' }, track: { walk: .08, run: .04 }, run: { f: 'gait/jog-easy' }, gait: { step: 1.10 } },          // nobody about
+  calm: { idle: ['plain/idle5'], walk: { f: 'plain/walkingb' }, track: { walk: .10, run: .05 }, run: { f: 'plain/running' }, gait: { step: 1 } },          // nobody about
   soft: .40,          // so much weight needs its time to come to rest: no way home is shorter
   poise: poise(9.8, { root: [-.05, -.01, .01], hips: [-2, 2, -1], spine: [-1, -1, 1], chest: [2, -2, 2], head: [-2, 2, -2] }, { root: [-.03, 0, 0], hips: [-1, 1, 0], chest: [1, -2, 1], head: [0, -4, 1] }),
   stance: { hips: [-4, -6, -4], spine: [-2, -6, 1], chest: [6, -8, 4], head: [2, 2, -2], ...HANG, ...JAR, ...fist(12, 74) },
   runPose: { aR: [.44, -.86, -.26], fR: [.26, -.80, .54], hR: [.24, -.62, .75], aL: [.50, -.84, -.20], fL: [.04, -.38, .92], hL: [0, .3, .95] },
-  gait: { step: .95, carry: { L: [8, 8], R: [13, 11], turn: [9, 4] }, armSwing: .14, sway: 3, bob: 1.6, twist: 1.1, lean: 0, runLean: 7 },
-  moves: { ward: false, track: { stand: .09, walk: .095, run: .06, toes: 34 }, gaze: { by: .7, most: 40, up: 28, low: 14, nape: 24, flinch: -4 }, give: [.05, 5], idle: ['gait/one-hand-weapon-idle'], walk: { f: 'gait/walk-large', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'axe/run-forward', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .85, .85], left: [.9, .9, .85] }, rest: .7 },
+  gait: { breath: Math.PI * 2 / 4.7, stir: { every: [8, 14] }, step: 1, carry: { L: [8, 8], R: [13, 11], turn: [9, 4] }, armSwing: .14, sway: 3, bob: 1.6, twist: 1.1, lean: 0, runLean: 7 },
+  moves: { ward: false, track: { stand: .09, walk: .11, run: .06, toes: 34 }, gaze: { by: .7, most: 40, up: 28, low: 14, nape: 24, flinch: -4 }, give: [.05, 5], idle: ['gait/one-hand-weapon-idle'], walk: { f: 'plain/walkingb', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .85, .85], left: [.9, .9, .85] }, rest: .7 },
   clips: {
     // a barrel swung off a cart: the belly turns first, the shoulder is hauled after it, and the mace comes last, flat across at the height of his ribs
     swing1: D(.94, hit(.37, .14), 'slimelord/attack-slosh', [[0, .02], [.25, .24], [.37, .39], [.47, .47], [.64, .53], [.94, .68]], -7, [[.30, WIDE], [.55, WIDE]]),

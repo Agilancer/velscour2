@@ -19,12 +19,12 @@ const beat = (t, h, e, w = .36) => [[t, both([.40, .84, .36], [-.10, .90, .42], 
 const top = (a, b, n) => Array.from({ length: n }, (_, i) => { const s = i % 2 ? 1 : -1, t = a + i * b; return [t, { root: [.04 * s, -.09, 0], hips: [-3, 9 * s, 7 * s], spine: [2, 5 * s, 3 * s], chest: [5, 10 * s, 5 * s], head: [-2, -15 * s, -8 * s], kL: s > 0 ? [.05, .06, .20] : [.06, 0, -.06], kR: s > 0 ? [.06, 0, -.06] : [.05, .06, .20], aR: [.84, -.44 + .12 * s, .26 * s], fR: [.92, -.34 + .12 * s, .30 * s], hR: [.97, -.10, -.18], aL: [.86, -.30 - .12 * s, -.26 * s], fL: [.95, .10 - .12 * s, -.26 * s], hL: [.96, .24, -.18] }, 's']; });
 
 const W = {
-  calm: { idle: ['great/idle2'], walk: { f: 'gait/walk-large' }, run: { f: 'plain/runningb' }, gait: { step: 1.16 } },          // nobody about
+  calm: { idle: ['great/idle2'], walk: { f: 'paladin/stroll' }, track: { walk: .10, run: .07 }, run: { f: 'plain/runningb' }, gait: { step: 1 } },          // nobody about
   soft: .34,
   stance: { ...HANG, ...fist(74, 74) },
   runPose: { aR: [.44, -.86, -.24], fR: [.16, -.36, .92], hR: [.02, .10, .99], aL: [.44, -.86, -.20], fL: [.10, -.38, .92], hL: [.02, .06, .99] },
-  gait: { step: .86, leap: 1.05, carry: { turn: [0, 0] }, twist: 1.2, lean: 3, runLean: 12 },
-  moves: { ward: true, edge: true, track: { stand: .05, walk: .07, run: .04 }, idle: ['beast/breathing-idle'], walk: { f: 'gait/walk', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'gait/polearm-run', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, over: null, keep: { arms: [.72, .5, .6], fores: [.8, .6, .7], hands: [1, 1, 1] }, gaze: { by: .7, most: 40, up: 26 }, rest: 1 },
+  gait: { breath: Math.PI * 2 / 4.5, stir: { every: [7, 13], s: 1.1 }, step: 1, leap: 1, carry: { turn: [0, 0] }, twist: 1.2, lean: 3, runLean: 12 },
+  moves: { ward: true, edge: true, track: { stand: .05, walk: .10, run: .07 }, idle: ['beast/breathing-idle'], walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/runningb', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, over: null, keep: { arms: [.72, .5, .9], fores: [.8, .6, .95], hands: [1, 1, 1], chest: [0, 0, .75], spine: [0, 0, .75] }, gaze: { by: .7, most: 40, up: 26 }, rest: 1 },
   clips: {
     // the right axe from behind the shoulder down through them, slantwise; the left arm is thrown back against it
     swing1: cut('axe/downward', [[0, .20], [.18, .52], [.26, .66], [.35, .86], [.44, .98], [.62, 1.12], [.88, 1.34]], hit(.35, .13)),

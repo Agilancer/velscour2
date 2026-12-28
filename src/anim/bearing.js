@@ -9,7 +9,7 @@ const both = (o = {}) => ({ ...BODY, left: HELD, right: HELD, ...o }), R = (aR, 
 
 export const BEARING = {
   // mace drawn back over the right shoulder, elbow down, ready to fall; the board before breast and belly
-  paladin: { poise: { kL: [0, 0, -.04], kR: [0, 0, .09] }, stance: R([.42, -.88, .20], [.26, .46, .85], [.10, .84, -.53]), runPose: R([.46, -.86, .12], [.28, .50, .82], [.14, .76, -.63]), moves: { walk: { f: 'gait/walk' }, keep: { right: [.9, .9, .95] } } },
+  paladin: {},
   // staff planted like a third leg, the open book before his breast, where a man reads
   wizard: { stance: { ...UP, hips: [0, -16, -4], chest: [0, 10, 6], ...Lf([.34, -.90, .28], [-.30, .14, .94]) }, moves: { walk: { f: 'gait/walk-formal' }, keep: both({ right: 1 }) } },
   // a tall gaunt man, not a bent one: the wand low before him, the skull held up on the other palm as if they talked
@@ -57,37 +57,36 @@ export function upright(W) { for (const k in W.clips) if (!/^(die|pray|wake)/.te
 const eased = (P, B) => P && { ...P, keys: [...Object.entries(B.poise || {}).filter(([c]) => !P.keys.some((k) => c in k[1])).flatMap(([c, v]) => [[0, { [c]: v }], [P.dur, { [c]: v }]]), ...P.keys.flatMap(([t, p, ...e]) => { const o = {}; for (const c in p) if (!(c in (B.stance || {})) || !/^([afh][LR]|sh)$/.test(c)) o[c] = c === 'root' ? [p[c][0] * (B.shift ?? B.ease ?? .75), p[c][1], p[c][2]] : /^(hips|spine|chest|neck|head)$/.test(c) ? p[c].map((v) => v * (B.ease ?? .75)) : p[c]; for (const c in B.poise || {}) if (o[c]) o[c] = o[c].map((v, i) => v + B.poise[c][i]); return Object.keys(o).length ? [[t, o, ...e]] : []; })].sort((x, y) => x[0] - y[0]) };
 
 // The recorded walks go wide, each by as much as its man did: how far each ankle is from the middle on top of it, in leg lengths (stance.mjs: 12 to 26 cm from boot to boot, whoever is stout or swaggers a little more)
-const TRACK = { paladin: .085, wizard: .062, barbarian: .04, dragoon: .11, totem_master: -.055, arcane_sorcerer: .067, carrion_witch: .063, bard: .08, slime_lord: -.065, dragon_knight: .08, gunner: .08, rogue: .08, vampire: .055 }, STAND = { dragon_knight: .08, death_knight: .12, barbarian: .05 };
+const TRACK = { wizard: .062, totem_master: -.055, arcane_sorcerer: .067, carrion_witch: .063, bard: .08, dragon_knight: .08, gunner: .08, vampire: .055 }, STAND = { dragon_knight: .08, death_knight: .12 };
 // how many degrees the recorded back is set upright [stands, walks, runs]: a man who runs leans 15 to 25 degrees, not 35 (upright.mjs)
 /** How far his boots stand apart in what is told by hand, when the shoulders above them want more room: added to each side of his stance, in leg lengths. (What comes from a recording has its own feet.) */
-const BOOTS = { boomerang_knight: .03, slime_lord: .03, monk: .03, vampire: .03, bard: .02 };
+const BOOTS = { boomerang_knight: .03, monk: .03, vampire: .03, bard: .02 };
 /** The seconds in which the stand comes back after a movement, for those whose own file says nothing: a shorter way tears the weapon out of a flinch (tools/tests/home.mjs all=1). */
 const SOFT = { vampire: .52, gunner: .34, bard: .36, necromancer: .34, arcane_sorcerer: .34, ranger: .32, carrion_witch: .32 };
-const STRAIGHT = { lancer: [11, 4, 0], ranger: [3, 0, 9], death_knight: [0, 2, 5], dragon_knight: [2, 2, 14], rogue: [3, 2, 14], gunner: [0, 0, 10] };
+const STRAIGHT = { lancer: [11, 4, 0], ranger: [3, 0, 9], death_knight: [0, 2, 5], dragon_knight: [2, 2, 14], gunner: [0, 0, 10] };
 /** How he draws breath, in seconds a breath: 5 and more for who is calm, about 4 for who is heavy and wears iron, less for who is quick. `stir`: what he does by himself between two breaths (stir.js) and how often; who leans on a staff has no hand free to weigh it. */
-const AIR = { monk: 5.8, paladin: 5.4, vampire: 6.1, arcane_sorcerer: 5.2, wizard: 5.6, necromancer: 5.7, barbarian: 4.2, death_knight: 4.6, dragon_knight: 4.0, lancer: 4.4, slime_lord: 4.3, totem_master: 4.8, dragoon: 4.1, gunner: 4.5, bard: 3.9, ranger: 3.8, boomerang_knight: 3.7, rogue: 3.4, ninja: 3.9, carrion_witch: 3.6 };
-const LEANS = ['scan', 'roll', 'shift'], STIR = { monk: { every: [10, 14], of: ['scan', 'roll'], s: .7 }, vampire: { every: [9, 14], s: .8 }, barbarian: { every: [6, 11], s: 1.2 }, death_knight: { every: [8, 13], of: ['scan', 'roll', 'heft'] }, rogue: { every: [6, 10] }, ninja: { every: [8, 13], of: ['scan', 'roll'], s: .7 }, carrion_witch: { every: [6, 11], of: ['scan', 'roll'], s: 1.2 }, wizard: { every: [7, 13], of: LEANS }, totem_master: { every: [7, 13], of: LEANS }, ranger: { every: [6, 12], of: LEANS }, bard: { every: [6, 11], of: LEANS } };
+const AIR = { monk: 5.8, vampire: 6.1, arcane_sorcerer: 5.2, wizard: 5.6, necromancer: 5.7, death_knight: 4.6, dragon_knight: 4.0, lancer: 4.4, totem_master: 4.8, gunner: 4.5, bard: 3.9, ranger: 3.8, boomerang_knight: 3.7, ninja: 3.9, carrion_witch: 3.6 };
+const LEANS = ['scan', 'roll', 'shift'], STIR = { monk: { every: [10, 14], of: ['scan', 'roll'], s: .7 }, vampire: { every: [9, 14], s: .8 }, death_knight: { every: [8, 13], of: ['scan', 'roll', 'heft'] }, ninja: { every: [8, 13], of: ['scan', 'roll'], s: .7 }, carrion_witch: { every: [6, 11], of: ['scan', 'roll'], s: 1.2 }, wizard: { every: [7, 13], of: LEANS }, totem_master: { every: [7, 13], of: LEANS }, ranger: { every: [6, 12], of: LEANS }, bard: { every: [6, 11], of: LEANS } };
 /** How far a boot may point away from where he looks while he stands, in degrees: further is a dancer. The Paladin keeps his 62: from a boot set straighter, Condemn and Purifying Nova twist his ankle (ankles.mjs). */
 const TOES = 34;
 // How long a step of his walk is against the recording (rig.js, stride), so that nobody patters: a man walks a round of two steps in .9 s when he is quick and in a whole one when he is heavy (tools/tests/pace.mjs). The Barbarian took .63 for it and was quicker on his feet walking than running.
 /** What that comes to for each of them, in leg lengths [walk, run, and how much of it is for the height of the hips], so that already the first step is even: node tools/motion/balance.mjs writes it anew. */
 /** How far each one's hips stay turned and tilted to his left while he walks and runs, in degrees [walk, walk, run, run]: taken out in rig.js (`square`). Written by tools/motion/balance.mjs. */
-const SQUARE = { paladin: [0, 0, -0.2, 0], ranger: [0.1, 0, -0.1, 0.1], wizard: [0, -0.2, 0, -0.2], necromancer: [0, 0.7, -0.2, 0.7], barbarian: [0.2, 0.1, 0, 0.2], dragoon: [0, 0.2, 0, 0.2], totem_master: [0, -0.5, 0.1, -0.5], death_knight: [0, -0.2, 0, -0.2], arcane_sorcerer: [0, 0, 0, 0], carrion_witch: [0, 0.1, -0.1, 0], bard: [-0.2, 0.4, 0, 0.4], slime_lord: [-0.1, 0, 0, 0], boomerang_knight: [0, -0.4, 0, -0.3], lancer: [-3.9, -0.1, 1.6, 0.2], dragon_knight: [0, 0.6, -0.2, 0.6], gunner: [-2.8, -0.5, 0, 0.4], monk: [0, 0.2, 0, 0.2], rogue: [0, 0, -0.1, 0], ninja: [-41, -3.1, -0.1, 0.5], vampire: [-0.1, 0.4, 0, 0.4] };
-const STEPS = { ranger: 1.07, wizard: 1.09, necromancer: 1.01, barbarian: 1.20, dragoon: 1.03, totem_master: 1.24, death_knight: 1.06, arcane_sorcerer: 1.17, carrion_witch: 1.12, bard: 1.1, slime_lord: 1.20, boomerang_knight: 1.03, lancer: 1.01, dragon_knight: 1.08, gunner: 1.08, monk: 1.07, rogue: 1.06, vampire: 1.07 };
+const SQUARE = { ranger: [0.1, 0, -0.1, 0.1], wizard: [0, -0.2, 0, -0.2], necromancer: [0, 0.7, -0.2, 0.7], totem_master: [0, -0.5, 0.1, -0.5], death_knight: [0, -0.2, 0, -0.2], arcane_sorcerer: [0, 0, 0, 0], carrion_witch: [0, 0.1, -0.1, 0], bard: [-0.2, 0.4, 0, 0.4], boomerang_knight: [0, -0.4, 0, -0.3], lancer: [-3.9, -0.1, 1.6, 0.2], dragon_knight: [0, 0.6, -0.2, 0.6], gunner: [-2.8, -0.5, 0, 0.4], monk: [0, 0.2, 0, 0.2], ninja: [-41, -3.1, -0.1, 0.5], vampire: [-0.1, 0.4, 0, 0.4], barbarian: [0.1, 0.2, -0.1, 0.1], paladin: [0, 0, -0.1, 0], rogue: [-6.9, 3.2, 0, 0], slime_lord: [-0.1, 0, 0, 0.1], dragoon: [0, 0.2, 0, 0.2] };
+const STEPS = { ranger: 1.07, wizard: 1.09, necromancer: 1.01, totem_master: 1.24, death_knight: 1.06, arcane_sorcerer: 1.17, carrion_witch: 1.12, bard: 1.1, boomerang_knight: 1.03, lancer: 1.01, dragon_knight: 1.08, gunner: 1.08, monk: 1.07, vampire: 1.07 };
 // Combat silhouette, in degrees. [turn across the hips, shoulder slope, chin,
 // forward pitch, stride rotation, running pitch]. A buckler leads, a staff plants,
 // paired blades wind up across the planted foot. Directions are relative to the
 // capture. The stance fades under actions so the strike stays on its target.
 const READY = {
-  paladin: [4, 2, 0, 1, 3, 1], ranger: [11, -1, 0, 0, 2, 0],
+  ranger: [11, -1, 0, 0, 2, 0],
   wizard: [6, 3, 1, -1, 2, -2], necromancer: [7, -3, 1, 1, 4, 0],
-  barbarian: [-7, -3, 13, 3, 2, 3], dragoon: [5, 2, 6, 0, 4, 1],
   totem_master: [3, 2, 3, 1, 3, 1], death_knight: [5, -2, 0, -2, 3, 0],
   arcane_sorcerer: [-6, 2, 11, 1, 3, -1], carrion_witch: [-5, 3, 16, 2, 2, -1],
-  bard: [-3, -2, 1, 1, 5, 0], slime_lord: [-5, 2, 6, 0, 4, 0],
+  bard: [-3, -2, 1, 1, 5, 0], 
   boomerang_knight: [6, -2, 0, 1, 5, 2], lancer: [5, -1, 1, -2, 2, -1],
   dragon_knight: [-5, -3, 0, 2, 4, 1], gunner: [-3, 3, 1, 4, 5, 2],
-  monk: [0, 0, 1, -2, 2, -1], rogue: [-3, -2, 0, 1, 6, 2],
+  monk: [0, 0, 1, -2, 2, -1], 
   ninja: [2, 1, 0, 1, 3, 0], vampire: [-6, -3, 1, -1, 3, -2],
 };
 /** A hero's own file with his bearing laid over it. */

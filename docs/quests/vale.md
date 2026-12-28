@@ -476,7 +476,7 @@ In the book: *Brother Ebb buys twelve loaves every morning, and carries them up 
 
 Given: **A Saucer for a Wreath** (amulet). *Four shillings on a black ribbon. She would not spend it, and she would not give it back.*  
 On the tablecloth: "After closing. I have learnt to listen to nothing at all."  
-From now on: The wolf? I looked once, after a week. Then I was at my sister's. She has a bath. / They still whisper. Do not tell them about the bath.  
+From now on: The wolf? I looked once. Then I was at my sister's. She has a bath. / They still whisper. Do not tell them about the bath.  
 In the book: *The Last Lamp is open again. It is the quietest house on the moor, and the ham is cut a little thinner.*
 
 ## As Far as the Bend

@@ -10,6 +10,7 @@ import { SKY } from '../render/weather.js';
 import { learn } from '../anim/creatures.js';
 import { learnDeeds, needs } from '../game/strikes.js';
 import { PLACES } from '../data/places.js';
+import { DENS } from './lairs/index.js';
 import { teach, instruments } from '../audio/audio.js';
 /** kit -> its folder. One line for each. */
 export const LATER = {
@@ -25,6 +26,7 @@ export const LATER = {
   charcoal_camp: () => import('./charcoal_camp/index.js'),
   trial_glades: () => import('./trial_glades/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
+  bellmourn: () => import('./bellmourn/index.js'),
   lantern_eaves: () => import('./lantern_eaves/index.js'),
   sunscorch_oasis: () => import('./sunscorch_oasis/index.js'),
   ninth_bell: () => import('./ninth_bell/index.js'),
@@ -32,6 +34,8 @@ export const LATER = {
   alchemist_cellars: () => import('./alchemist_cellars/index.js'),
   serpent_sepulcher: () => import('./serpent_sepulcher/index.js'),
   black_wood: () => import('./black_wood/index.js'),
+  throne_above: () => import('./throne_above/index.js'),
+  ...DENS,
   reedmaze: () => import('./reedmaze/index.js'),
   leechwater: () => import('./leechwater/index.js'),
   sunken_village: () => import('./sunken_village/index.js'),

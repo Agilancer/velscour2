@@ -1,6 +1,7 @@
 // The places of the map (data/world.js) that can be walked today: which kit builds them, who rules them, what falls from their sky, how they sound.
 // To open another: write its kit (world/lands.js) and its light (world/moods.js), then add a line here and to WAY. tools/tests/area.mjs checks the rest.
 import { AREAS } from './world.js';
+import { LAIRS } from './lairs.js';
 /** song: root in Hz, mode (semitones), beat (seconds a step), lead (see audio/score.js), how often it speaks, what drones, drum (x hit, o soft, . rest), bass line of the drone. */
 const P = {
   ruined_temple: { kit: 'temple', guardian: 'lintel_god', beds: { 'amb/cave': .35 }, file: 'music/stone_room_reverberation', rise: 'The choir finds its note', fall: 'The Ruined Temple' },
@@ -64,6 +65,7 @@ const P = {
   beak_rookery: { kit: 'beak_rookery', guardian: 'v_beak_halfpenny', sky: 'gutterrain', beds: { 'amb/cave_rain': .24, 'amb/sea_storm': .08 }, rise: 'The doctor will see you now', still: 'The waiting room is empty' },
   iron_express: { kit: 'express', train: {}, guardian: 'express_chief', sky: 'cinders', beds: { 'amb/cave_storm': .18 }, song: { root: 58.3, mode: [0, 2, 3, 5, 6, 7, 10], beat: .30, lead: 'steam', often: .16, drone: 'engine', drum: 'x.oo..x.oo..x.oo', bass: [0, 0, -2, 3], wheels: 1 }, rise: 'He has let go of the regulator', still: 'The engine is yours' },
   infernal_forge: { kit: 'forge', guardian: 'hammer_itself', sky: 'embers', beds: { 'amb/torch_loop': .45, 'amb/cave_storm': .30 }, song: { root: 49.0, mode: [0, 1, 3, 5, 6, 7, 10], beat: .33, lead: 'anvil', often: .26, drone: 'engine', drum: 'x.x.x.oxx.x.o.x.', bass: [0, 0, 3, 1] }, rise: 'Nobody is holding it' },
+  bellmourn: { kit: 'bellmourn', town: true, sky: 'bellsnow', beds: { 'amb/sea_storm': .12, 'amb/torch_loop': .08 }, song: { root: 72.8, mode: [0, 2, 3, 5, 7, 8, 10], beat: .80, lead: 'harmonium', often: .14, drone: 'choir', drum: '................', bass: [0, -5, -4, -7] } },
   frozen_ossuary: { kit: 'frozen', guardian: 'ice_bride', sky: 'snow', beds: { 'amb/sea_storm': .28 }, song: { root: 87.3, mode: [0, 2, 3, 7, 8, 11], beat: .66, lead: 'glass', often: .20, drone: 'wind', drum: 'x...........o...', bass: [0, -4, 3, -5] }, rise: 'Something under the ice has turned over' },
   sky_lanes: { kit: 'lanes', ship: {}, guardian: 'ap_reckoner', sky: 'mist', beds: { 'amb/sea_storm': .30 }, song: { root: 55.0, mode: [0, 2, 3, 5, 7, 8, 10], beat: .42, lead: 'horn', often: .16, drone: 'wind', drum: 'x..x..o.x..x.oo.', bass: [0, -4, -2, 3] }, rise: 'He keeps an account of every ship. Yours is due', still: 'The sky is empty' },
 };
@@ -72,6 +74,10 @@ export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id,
 export const WAY = Object.keys(P);
 /** The first of the places nobody is killed in, and the one everybody goes home to: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. Any other town stands in P like every place, with `town: true` and no guardian (lands/quicktown.js): the road goes through it. */
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
+/** The lairs (data/lairs.js): not on the road, met through a quest, with a script of their own (lands/lairs). */
+for (const id in LAIRS) PLACES[id] = { id, lair: true, ...LAIRS[id] };
+/** The Throne Above: not on the road either. One goes up once the twelve chains are known (data/quests/long.js), and as often as one likes afterwards. docs/THRONE.md. */
+PLACES.throne_above = { id: 'throne_above', name: AREAS.throne_above.name, level: AREAS.throne_above.level, about: AREAS.throne_above.about, lord: 'Lord Velscour', title: 'He has laid for two', lair: true, land: 'herrington_hollow', kit: 'throne_above', guardian: 'velscour_lord', sky: 'throneash', beds: { 'amb/sea_storm': .10 }, song: { root: 75.0, mode: [0, 2, 3, 5, 7, 8, 11], beat: .62, lead: 'organ', often: .20, drone: 'choir', drum: 'x.......o.......', bass: [0, -4, 1, 0] }, rise: '', still: 'The chair is only a chair' };
 export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
 /** The next place somebody has to be killed in. */

@@ -28,7 +28,7 @@ import { WORLD } from '../surface.js';
 import { UP } from '../lift.js';
 import { GPU } from '../gpu.js';
 
-const { normalView, transpose, cameraPosition, reference, referenceBuffer, nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute, tangentLocal, transformNormal, renderGroup } = tsl;
+const { normalView, transpose, cameraPosition, reference, referenceAttribute, referenceBuffer, nodeObject, mat4, buffer, instanceIndex, instancedDynamicBufferAttribute, instancedBufferAttribute, wgslFn, code, If, Loop, Break, float, int, ivec2, vec3, vec4, mix, max, varying, sampler, materialReference, positionWorld, positionView, positionGeometry, positionLocal, modelViewMatrix, mat3, normalLocal, normalViewGeometry, modelWorldMatrix, cameraViewMatrix, frontFacing, screenCoordinate, materialColor, materialRoughness, materialMetalness, materialNormal, materialEmissive, diffuseColor, attribute, tangentLocal, transformNormal, renderGroup } = tsl;
 
 const n1 = wgslFn('fn n1(t: texture_2d<f32>, s: sampler, p: vec2f) -> f32 { return textureSample(t, s, p).r; }');
 const gore = wgslFn('fn gore(t: texture_2d<f32>, s: sampler, p: vec2f) -> vec4f { return textureSample(t, s, vec2f(p.x, 1. - p.y)); }');      // the blood map is a rendered picture
@@ -147,7 +147,7 @@ const INST = new WeakMap();
 class Inst extends T.Node {
   constructor() { super('mat4'); }
   setup(builder) {
-    const o = builder.object, im = o.isInstancedMesh && o.instanceMatrix; if (!im) return mat4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1); let n = INST.get(im); if (n) return n; const count = Math.max(im.count, 1);
+    const o = builder.object, im = o.isInstancedMesh && o.instanceMatrix; if (!im) return mat4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1); if (Object.keys(o.geometry.attributes).length + 1 + (o.instanceColor ? 1 : 0) <= 8) return referenceAttribute('instanceMatrix', 'mat4'); /* the same question three asks (canReferenceInstanceData): where it finds the copies by name, the shader is shared by every herd of the kind, and may not hold the copies of one */ let n = INST.get(im); if (n) return n; const count = Math.max(im.count, 1);
     if (count * 64 <= builder.getUniformBufferLimit()) n = buffer(im.array, 'mat4', count).element(instanceIndex); else { const f = im.usage === T.DynamicDrawUsage ? instancedDynamicBufferAttribute : instancedBufferAttribute; n = mat4(...[0, 4, 8, 12].map((at) => f(new T.InterleavedBufferAttribute(im, 4, at)))); }
     INST.set(im, n); return n;
   }
@@ -198,6 +198,7 @@ class Model extends T.PhysicalLightingModel {
   finish(builder) { super.finish(builder); const { k } = this, C = builder.context, R = C.reflectedLight; C.outgoingLight.assign(k.fin({ dd0: R.directDiffuse, id0: R.indirectDiffuse, ds0: R.directSpecular, sky0: R.indirectSpecular, emissive0: materialEmissive, diffuse: diffuseColor.rgb, vAo: k.ao, nf: normalView, ...k.args })); }
 }
 
+const NONE = vec3(0);      // one for all of them: with a nought of its own every material passed for a kind of its own, and its shader was written again
 const KINDS = new Map(), OWED = new Set(), HOOKS = ['map', 'rough', 'metal', 'normal', 'aoFrag', 'emissive', 'out', 'vert', 'vertHead', 'head', 'patch'];
 function kind(key, o, U) {
   let k = KINDS.get(key); if (k) return k; const g = o.gpu || {}, vWN = varying(modelWorldMatrix.mul(vec4(normalLocal, 0)).xyz, 'vWN');
@@ -227,7 +228,7 @@ export function lifted(mat) { const inst = nodeObject(new Inst()), h = upOf({ ..
 
 /** Called by surface() in place of its onBeforeCompile. The material stays the plain one the game made; three makes the node material from it and takes these with it. */
 export function surface(mat, o, key) {
-  const k = kind(key, o, mat.userData.u); mat.colorNode = k.colorNode; mat.roughnessNode = k.roughnessNode; mat.metalnessNode = k.metalnessNode; if (k.normalNode) mat.normalNode = k.normalNode; if (k.positionNode) mat.positionNode = k.positionNode; mat.emissiveNode = vec3(0);      // what glows is added in `fin`, where the GLSL has it
+  const k = kind(key, o, mat.userData.u); mat.colorNode = k.colorNode; mat.roughnessNode = k.roughnessNode; mat.metalnessNode = k.metalnessNode; if (k.normalNode) mat.normalNode = k.normalNode; if (k.positionNode) mat.positionNode = k.positionNode; mat.emissiveNode = NONE;      // what glows is added in `fin`, where the GLSL has it
   mat.setupLightingModel = () => new Model(k); mat.setupPositionView = k.lift;
   if (o.cull) mat.setupPosition = function (builder) { normalLocal.assign(transformNormal(normalLocal, k.inst)); if (builder.hasGeometryAttribute('tangent')) tangentLocal.assign(mat3(k.inst).mul(tangentLocal)); return T.NodeMaterial.prototype.setupPosition.call(this, builder); };      // what three does itself for an InstancedMesh
   if (k.grid) mat.setupMaterialLightings = function (builder) { const a = T.MeshStandardNodeMaterial.prototype.setupMaterialLightings.call(this, builder); a.push(k.grid); return a; };

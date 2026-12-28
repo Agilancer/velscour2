@@ -68,8 +68,24 @@ const STRAIGHT = { barbarian: [11, 0, 0], lancer: [11, 4, 0], ranger: [3, 0, 9],
 /** How far each one's hips stay turned and tilted to his left while he walks and runs, in degrees [walk, walk, run, run]: taken out in rig.js (`square`). Written by tools/motion/balance.mjs. */
 const SQUARE = { paladin: [0, 0, -0.2, 0], ranger: [0.1, 0, -0.1, 0.1], wizard: [0, -0.2, 0, -0.2], necromancer: [0, 0.7, -0.2, 0.7], barbarian: [0.2, 0.1, 0, 0.2], dragoon: [0, 0.2, 0, 0.2], totem_master: [0, -0.5, 0.1, -0.5], death_knight: [0, -0.2, 0, -0.2], arcane_sorcerer: [0, 0, 0, 0], carrion_witch: [0, 0.1, -0.1, 0], bard: [-0.2, 0.4, 0, 0.4], slime_lord: [-0.1, 0, 0, 0], boomerang_knight: [0, -0.4, 0, -0.3], lancer: [-3.9, -0.1, 1.6, 0.2], dragon_knight: [0, 0.6, -0.2, 0.6], gunner: [-2.8, -0.5, 0, 0.4], monk: [0, 0.2, 0, 0.2], rogue: [0, 0, -0.1, 0], ninja: [-41, -3.1, -0.1, 0.5], vampire: [-0.1, 0.4, 0, 0.4] };
 const STEPS = { ranger: 1.07, wizard: 1.09, necromancer: 1.01, barbarian: 1.20, dragoon: 1.03, totem_master: 1.24, death_knight: 1.06, arcane_sorcerer: 1.17, carrion_witch: 1.12, bard: 1.1, slime_lord: 1.20, boomerang_knight: 1.03, lancer: 1.01, dragon_knight: 1.08, gunner: 1.08, monk: 1.07, rogue: 1.06, vampire: 1.07 };
+// Combat silhouette, in degrees. [turn across the hips, shoulder slope, chin,
+// forward pitch, stride rotation, running pitch]. A buckler leads, a staff plants,
+// paired blades wind up across the planted foot. Directions are relative to the
+// capture. The stance fades under actions so the strike stays on its target.
+const READY = {
+  paladin: [4, 2, 0, 1, 3, 1], ranger: [11, -1, 0, 0, 2, 0],
+  wizard: [6, 3, 1, -1, 2, -2], necromancer: [7, -3, 1, 1, 4, 0],
+  barbarian: [-7, -3, 13, 3, 7, 3], dragoon: [5, 2, 6, 0, 4, 1],
+  totem_master: [3, 2, 3, 1, 3, 1], death_knight: [5, -2, 0, -2, 3, 0],
+  arcane_sorcerer: [-6, 2, 11, 1, 3, -1], carrion_witch: [-5, 3, 16, 2, 2, -1],
+  bard: [-3, -2, 1, 1, 5, 0], slime_lord: [-5, 2, 6, 0, 4, 0],
+  boomerang_knight: [6, -2, 0, 1, 5, 2], lancer: [5, -1, 1, -2, 2, -1],
+  dragon_knight: [-5, -3, 0, 2, 4, 1], gunner: [-3, 3, 1, 4, 5, 2],
+  monk: [0, 0, 1, -2, 2, -1], rogue: [-3, -2, 0, 1, 6, 2],
+  ninja: [2, 1, 0, 1, 3, 0], vampire: [-6, -3, 1, -1, 3, -2],
+};
 /** A hero's own file with his bearing laid over it. */
 export function bear(k, W) {
   const B = BEARING[k]; if (!B) return W; const M = W.moves || {}, N = B.moves || {}; upright(W);
-  return { ...W, soft: W.soft ?? SOFT[k], poise: eased(W.poise, B), stance: { ...W.stance, ...B.stance, ...(k in BOOTS && Object.fromEntries(['kL', 'kR'].map((n) => { const v = { kL: [.02, 0, .10], kR: [.04, 0, -.10], ...W.stance, ...B.stance }[n]; return [n, [v[0] + BOOTS[k], v[1], v[2]]]; }))) }, runPose: { ...W.runPose, ...B.runPose }, gait: { ...W.gait, ...B.gait, ...(k in STEPS && { step: STEPS[k] }) }, moves: { lunge: [.62, .3], ...(k in SQUARE && { square: SQUARE[k] }), ...M, ...N, ...(M.walk || N.walk ? { walk: { ...M.walk, ...N.walk } } : {}), ...(M.run || N.run ? { run: { ...M.run, ...N.run } } : {}), ...(N.keep ? { keep: { ...M.keep, ...N.keep } } : {}), ...(k in STRAIGHT ? { up: STRAIGHT[k] } : {}), track: { ...M.track, ...(k in TRACK && { walk: TRACK[k] }), ...(k in STAND && { stand: STAND[k] }) } } };
+  return { ...W, soft: W.soft ?? SOFT[k], poise: eased(W.poise, B), stance: { ...W.stance, ...B.stance, ...(k in BOOTS && Object.fromEntries(['kL', 'kR'].map((n) => { const v = { kL: [.02, 0, .10], kR: [.04, 0, -.10], ...W.stance, ...B.stance }[n]; return [n, [v[0] + BOOTS[k], v[1], v[2]]]; }))) }, runPose: { ...W.runPose, ...B.runPose }, gait: { ...W.gait, ...B.gait, ...(k in STEPS && { step: STEPS[k] }) }, moves: { ready: READY[k], lunge: [.62, .3], ...(k in SQUARE && { square: SQUARE[k] }), ...M, ...N, ...(M.walk || N.walk ? { walk: { ...M.walk, ...N.walk } } : {}), ...(M.run || N.run ? { run: { ...M.run, ...N.run } } : {}), ...(N.keep ? { keep: { ...M.keep, ...N.keep } } : {}), ...(k in STRAIGHT ? { up: STRAIGHT[k] } : {}), track: { ...M.track, ...(k in TRACK && { walk: TRACK[k] }), ...(k in STAND && { stand: STAND[k] }) } } };
 }

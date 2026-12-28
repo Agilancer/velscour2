@@ -1,7 +1,7 @@
 // Puts things in hands. Everything held is modelled upright: +Y along the haft, -X the edge or the front of a bow, shields and charms look along +Z.
 // See STYLES in heroes.js for which hand does what.
 import * as THREE from 'three';
-import { strung } from './bow.js';
+import { archery, strung } from './bow.js';
 import { fit } from './fist.js';
 import { baldric } from './baldric.js';
 import { hung, straps } from './buckle.js';
@@ -84,6 +84,95 @@ function hip(rig, m, { at = [-.02, .11], way = [-.88, -.47] } = {}) {
   A = Math.min(A, .36); B = Math.min(B, .50); let up = 0; const far = top - .12; for (const [t, x] of L) up = Math.max(up, x - (A + (B - A) * t / far)); up = Math.min(up, .08); const u = new V((B - A) / far, uy, uz).normalize(), z = new V(1, 0, 0).addScaledVector(u, -u.x).normalize(), q = new THREE.Quaternion().setFromRotationMatrix(m4.makeBasis(new V().crossVectors(u, z), u, z)), mid = m.userData.mid || new V();
   return { q, u, p: new V(A + up, at[0], at[1]).sub(mid.clone().setY(0).applyQuaternion(q)) /* by its own middle, not by where the fist was */, g: new V(A + up, at[0], at[1]) };
 }
+/** Keep the normal parent and grip. Restore them before solving the next frame, so
+ * swapping outfits or interrupting a draw never leaves a weapon behind. */
+function mounts(o, rig, hold, profile) {
+  const chest = o.byName.chest, slots = [], inv = new THREE.Matrix4(), target = new THREE.Matrix4();
+  const pos = new V(), rot = new THREE.Quaternion(), scale = new V();
+  // Follow the moving handle with the whole arm through the hand-off. Turning
+  // about the shoulder keeps the elbow bend and wrist limits of the solved pose.
+  // Preserve the weapon path independently of the hand that normally parents it.
+  const grip = new V(), origin = new V(), from = new V(), to = new V();
+  const swing = new THREE.Quaternion(), parent = new THREE.Quaternion(), weapon = new THREE.Matrix4();
+  function follow(m, s, k) {
+    const arm = o.byName['arm' + s], hand = o.byName['fing' + s] || o.byName['hand' + s];
+    hand.getWorldPosition(from);
+    arm.getWorldPosition(origin);
+    arm.parent.getWorldQuaternion(parent).invert();
+    m.updateWorldMatrix(true, false);
+    weapon.copy(m.matrixWorld);
+    to.copy(grip).applyMatrix4(weapon).sub(origin).applyQuaternion(parent).normalize();
+    from.sub(origin).applyQuaternion(parent).normalize();
+    swing.setFromUnitVectors(from, to);
+    const a = Math.min(1, (1 - k) / .48);
+    const weight = a * a * (3 - 2 * a);
+    arm.quaternion.slerp(swing.multiply(arm.quaternion), weight);
+    m.parent.updateWorldMatrix(true, false);
+    // A rigid arm cannot change length. Keep the grip in the palm until the
+    // release, allowing a spear to slide lengthwise through the hand.
+    hand.getWorldPosition(from).sub(to.copy(grip).applyMatrix4(weapon));
+    if (profile.pole && s === 'R') {
+      to.set(0, 1, 0).transformDirection(weapon);
+      from.addScaledVector(to, -from.dot(to));
+    }
+    weapon.elements[12] += from.x * weight;
+    weapon.elements[13] += from.y * weight;
+    weapon.elements[14] += from.z * weight;
+    weapon.premultiply(inv.copy(m.parent.matrixWorld).invert()).decompose(m.position, m.quaternion, scale);
+  }
+  for (const s of ['R', 'L']) {
+    const m = hold[s], mount = profile[s];
+    if (!m || !mount || !m.parent) continue;
+    const [x, y, roll, gap] = mount, q = new THREE.Quaternion().setFromAxisAngle(new V(0, 0, 1), roll * Math.PI / 180);
+    const box = m.userData.g.geo.boundingBox, mid = box.getCenter(new V()).multiply(m.scale);
+    const width = box.getSize(new V()).multiply(m.scale).x / 2;
+    const a = roll * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a);
+    let depth = .13;
+    cloth(rig, 'chest', (u, v, z, bone) => {
+      if (/^(head|sk|thigh|shin|foot|scarf)/.test(bone) || v < -.38 || v > .12) return;
+      if (Math.abs((u - x) * cs + (v - y) * sn) < width + .04) depth = Math.max(depth, -z);
+    });
+    // Shield fronts face away from the back. The lute faces out as well.
+    if ((rig.def.left === 'shield' && s === 'L') || rig.def.left === 'lute') q.multiply(q1.setFromAxisAngle(UP, Math.PI));
+    const p = new V(x, y, -Math.min(.22, depth) - gap).sub(mid.applyQuaternion(q));
+    slots.push({ m, s, mount: new THREE.Matrix4().compose(p, q, new V(1, 1, 1)), p: new V(), q: new THREE.Quaternion() });
+  }
+  return {
+    restore() {
+      for (const item of slots) if (item.saved) {
+        item.m.position.copy(item.p); item.m.quaternion.copy(item.q); item.saved = false;
+      }
+    },
+    update() {
+      if (!rig.away.R && !rig.away.L) return;
+      chest.updateWorldMatrix(true, false);
+      for (const item of slots) {
+        const { m, s } = item, k = rig.away[s];
+        if (!k || !m.parent) continue;
+        const guide = k < .999 && ((s === 'L' && rig.def.left === 'shield') || ((profile.blade || (profile.pole && rig.def.left === 'shield')) && s === 'R'));
+        if (guide) m.worldToLocal((o.byName['fing' + s] || o.byName['hand' + s]).getWorldPosition(grip));
+        item.p.copy(m.position); item.q.copy(m.quaternion); item.saved = true;
+        m.parent.updateWorldMatrix(true, false);
+        inv.copy(m.parent.matrixWorld).invert();
+        target.multiplyMatrices(chest.matrixWorld, item.mount);
+        const arc = Math.sin(k * Math.PI);
+        if (arc > .001) {
+          const dir = s === 'L' || rig.def.left === 'bow' ? 1 : -1;
+          // The hand-to-mount lerp below multiplies the offset by k as well.
+          const wide = profile.pole || profile.blade || profile.goblet;
+          const reach = profile.lute ? .55 : profile.belt ? .12 : profile.crescents ? .39 : wide ? .47 : .34;
+          const lift = profile.lute ? -.14 : profile.belt || profile.crescents ? .02 : .16;
+          pos.set(dir * reach, lift, 0).transformDirection(chest.matrixWorld).multiplyScalar(reach * arc / k);
+          target.elements[12] += pos.x; target.elements[13] += pos.y; target.elements[14] += pos.z;
+        }
+        target.premultiply(inv).decompose(pos, rot, scale);
+        m.position.lerp(pos, k); m.quaternion.slerp(rot, k);
+        if (guide) follow(m, s, k);
+      }
+    },
+  };
+}
+
 /** Where a sword hangs across the back, in the frame of the chest: at: its guard (behind which shoulder, how high), way: where the blade goes; as deep as cloth and collar need. */
 function slung(rig, m, { at = [-.13, .17], way = [.56, -.83], off = .03 } = {}) {
   const b = m.userData.g.geo.boundingBox, l = Math.hypot(...way), ux = way[0] / l, uy = way[1] / l, far = b.max.y * m.scale.y; let A = -.10, B = -.10; cloth(rig, 'chest', (x, y, z, of) => { if (/^(head|sk|thigh|shin|foot|scarf)/.test(of)) return; const t = (x - at[0]) * ux + (y - at[1]) * uy, d = Math.abs((x - at[0]) * uy - (y - at[1]) * ux); if (d > .05) return; if (t > -.22 && t < .16) A = Math.min(A, z); else if (t < Math.min(.62, far)) B = Math.min(B, z); });
@@ -193,11 +282,11 @@ function chucks(m) {
 }
 /** hold = {R: mesh, L: mesh, back: mesh}, meshes already scaled. Returns {update(rig, dt)}. */
 export function arm(o, rig, hold, kind, what) {
-  const D = rig.def, left = D.left, root = o.root, S = { t: Math.random() * 9 }; rig.holds = null; rig.palm = null; rig.close = null; if (D.straps && rig.glove) rig.glove = hung(rig.model, rig.glove); const [how, gap, dip = 0, out = 0] = HOW[what] || [kind === 'hang' ? 'hang' : kind === 'cup' ? 'grip' : 'hover', kind === 'cup' ? .3 : .07], curl = (s, d) => { for (const [c, k] of [['fing', 1], ['tip', 1.15]]) if (rig.ci[c + s] !== undefined) rig.base[rig.ci[c + s] * 3 + 2] = (s === 'L' ? -1 : 1) * d * k; }; const local = (p, out) => { p.getWorldPosition(out); return root.worldToLocal(out); };
+  const D = rig.def, left = D.left, root = o.root, S = { t: Math.random() * 9 }; rig.archery = null; rig.holds = null; rig.palm = null; rig.close = null; if (D.straps && rig.glove) rig.glove = hung(rig.model, rig.glove); const [how, gap, dip = 0, out = 0] = HOW[what] || [kind === 'hang' ? 'hang' : kind === 'cup' ? 'grip' : 'hover', kind === 'cup' ? .3 : .07], curl = (s, d) => { for (const [c, k] of [['fing', 1], ['tip', 1.15]]) if (rig.ci[c + s] !== undefined) rig.base[rig.ci[c + s] * 3 + 2] = (s === 'L' ? -1 : 1) * d * k; }; const local = (p, out) => { p.getWorldPosition(out); return root.worldToLocal(out); };
   const hilt = HILT[hold.R?.userData.g?.name] || [], up1 = hilt[0] ?? (left === 'both' ? D.grip1 || 0 : 0), up2 = hilt[1] ?? D.grip2 ?? -.2;          // under the guard, not on the pommel
   if (hold.L && D.peace?.back) baldric(o, rig);          // what the shield hangs on
   if (hold.R && left !== 'bow' && left !== 'lute') seat(o, rig, 'R', hold.R, up1);          // grip1: how far up the haft the first hand is, when the second one goes below it
-  if (left === 'bow') { if (hold.R) { seat(o, rig, 'L', hold.R); S.bow = strung(hold.R, hold.R.userData.g); S.mid = hold.R.userData.mid.clone(); hold.R.position.add(tmp.copy(S.mid).applyQuaternion(hold.R.quaternion)); hold.R.quaternion.multiply(q1.setFromAxisAngle(tmp.set(0, 1, 0), .44)); hold.R.position.sub(tmp.copy(S.mid).applyQuaternion(hold.R.quaternion)); S.q0 = hold.R.quaternion.clone(); S.p0 = hold.R.position.clone(); /* a quarter of a right angle about its own grip: the string runs past the forearm and not through it */ S.rest = new V(hold.R.userData.mid.x / hold.R.scale.x, .03, .022); S.N = new V(); S.k = 0; S.palm = hollow(o, rig, 'R', .008); } } else if (left === 'twin' && hold.L) seat(o, rig, 'L', hold.L, HILT[hold.L.userData.g?.name]?.[0] || 0); else if (left === 'hand' && hold.L) seat(o, rig, 'L', hold.L); else if (hold.L && left === 'float' && how === 'grip') { const b = hold.L.userData.g.geo.boundingBox; S.y = (b.min.y + (b.max.y - b.min.y) * gap) * hold.L.scale.y; seat(o, rig, 'L', hold.L, S.y); curl('L', 72); S.at = hold.L.position.clone().add(tmp.copy(hold.L.userData.mid).applyQuaternion(hold.L.quaternion)); S.mid = hold.L.userData.mid.clone().setY(S.y); } else if (hold.L && left !== 'both') { root.add(hold.L); if (left === 'float' && how !== 'hang') { curl('L', how === 'rest' ? 26 : how === 'lie' ? 10 : 16); rig.palm = { s: 'L', w: 1, to: how === 'lie' ? [.06, -.02, .40] : [-.05, .10, .42] }; S.open = hollow(o, rig, 'L', 0, true); } else if (left === 'float') { curl('L', 76); S.ring = hollow(o, rig, 'L', .008); S.w = [0, 0, 0, 0]; } }
+  if (left === 'bow') { if (hold.R) { seat(o, rig, 'L', hold.R); S.bow = strung(hold.R, hold.R.userData.g); S.mid = hold.R.userData.mid.clone(); hold.R.position.add(tmp.copy(S.mid).applyQuaternion(hold.R.quaternion)); hold.R.quaternion.multiply(q1.setFromAxisAngle(tmp.set(0, 1, 0), .44)); hold.R.position.sub(tmp.copy(S.mid).applyQuaternion(hold.R.quaternion)); S.q0 = hold.R.quaternion.clone(); S.p0 = hold.R.position.clone(); /* a quarter of a right angle about its own grip: the string runs past the forearm and not through it */ S.rest = new V(hold.R.userData.mid.x / hold.R.scale.x, .03, .022); S.N = new V(); S.k = 0; S.palm = hollow(o, rig, 'R', .008); if (S.bow) rig.archery = archery(rig, hold.R, o.points, S.palm, S.rest); } } else if (left === 'twin' && hold.L) seat(o, rig, 'L', hold.L, HILT[hold.L.userData.g?.name]?.[0] || 0); else if (left === 'hand' && hold.L) seat(o, rig, 'L', hold.L); else if (hold.L && left === 'float' && how === 'grip') { const b = hold.L.userData.g.geo.boundingBox; S.y = (b.min.y + (b.max.y - b.min.y) * gap) * hold.L.scale.y; seat(o, rig, 'L', hold.L, S.y); curl('L', 72); S.at = hold.L.position.clone().add(tmp.copy(hold.L.userData.mid).applyQuaternion(hold.L.quaternion)); S.mid = hold.L.userData.mid.clone().setY(S.y); } else if (hold.L && left !== 'both') { root.add(hold.L); if (left === 'float' && how !== 'hang') { curl('L', how === 'rest' ? 26 : how === 'lie' ? 10 : 16); rig.palm = { s: 'L', w: 1, to: how === 'lie' ? [.06, -.02, .40] : [-.05, .10, .42] }; S.open = hollow(o, rig, 'L', 0, true); } else if (left === 'float') { curl('L', 76); S.ring = hollow(o, rig, 'L', .008); S.w = [0, 0, 0, 0]; } }
   if (D.straps && left === 'shield' && hold.L) { const g = hold.L.userData.g, B = bars(g), t = B && straps(g, hold.L.geometry, hold.L.scale.x, B, DISC.test(g.name), D.straps); if (t) { S.strap = t; hold.L.geometry = t.geo; S.hole = hollow(o, rig, 'L', .012, false, s1.set(0, 0, 1)).add(o.points.handL.position); const f = -74 / (rig.base[rig.ci.fingL * 3 + 2] || -74); rig.close.L = rig.close.L.map((x) => x * f); } }          // the fist closes on the strap as it does on a haft
   if (hold.R && left === 'lute') { o.byName.chest.add(hold.R); hold.R.position.set(-.09, -.25, .18); hold.R.quaternion.setFromEuler(new THREE.Euler(-.38, -.20, -.64)); hold.R.updateMatrix(); }
   if (hold.R && !/bow|lute|both/.test(left) && hold.R.userData.g.geo.boundingBox.min.y * hold.R.scale.y < -.6) { S.cane = true; S.mid = hold.R.userData.mid?.clone() || new V(); hold.R.userData.slid = 0; }
@@ -235,9 +324,19 @@ export function arm(o, rig, hold, kind, what) {
       if (k < 1) { aP.lerpVectors(Lh.position, aP, k).add(tmp.set(.30, .10, -.04).multiplyScalar(Math.sin(k * Math.PI))); aQ.copy(q2.copy(Lh.quaternion).slerp(aQ, k)); } Lh.position.copy(aP); Lh.quaternion.copy(aQ);
     }
   };
+  let pack, dressed; // Measure the dressed back only when gear first leaves a hand.
   const buckled = (q, dt, k) => { if (k < .001) return; g1.copy(S.strap.axis).applyQuaternion(q); rig.buckle('L', [g1.x, g1.y, g1.z], dt, k); };
   return { hold, left, grip, down(dt) { if (S.buckle > 0) buckled(rig.shield, dt, (S.buckle = Math.max(0, S.buckle - dt / .2))); if (swing) swing(dt, root.getWorldPosition(g1).y, 4); if (hold.back) hold.back.position.z = -.05 + .09 * (rig.fell || 0); },          // on the dead: a loose stick falls by itself, and what is on the back lies on it
-    update(dt = .016) { if (S.was0) { if (hold.R.parent === o.points.handR) { hold.R.position.copy(S.was0.p); hold.R.quaternion.copy(S.was0.q); hold.R.scale.x = S.was0.x; } S.was0 = null; } this.go(dt); if (D.peace) stow(dt); },
+    update(dt = .016) { pack?.restore(); if (S.was0) { if (hold.R.parent === o.points.handR) { hold.R.position.copy(S.was0.p); hold.R.quaternion.copy(S.was0.q); hold.R.scale.x = S.was0.x; } S.was0 = null; } this.go(dt);
+      if (D.peace?.mounts) {
+        if (rig.away.R || rig.away.L) {
+          if (!pack || rig.dressed !== dressed) {
+            dressed = rig.dressed;
+            pack = mounts(o, rig, hold, D.peace.mounts);
+          }
+          pack.update();
+        }
+      } else if (D.peace) stow(dt); },
     go(dt) {
       if (w?.pull) { const Y = rig.layers[rig.layers.length - 1]; w.free = Y && Y.out === null && !/^hurt|^guard/.test(Y.name || '') ? !!Y.c.one?.some(([a, b]) => Y.t >= a && Y.t < b) : !!(D.moves?.lone && rig.moveW > .4 && rig.run > .4); }          // a deed says when it is one-handed: one: [[from, to]...]; moves.lone: he runs with the weapon in one hand
       if (S.belt) { const Y = rig.layers[rig.layers.length - 1], on = !!(Y && Y.out === null && Y.c.flail); hold.L.visible = on; S.belt.visible = !on; S.belt.material = hold.L.material; }

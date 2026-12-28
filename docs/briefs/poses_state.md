@@ -65,7 +65,7 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 | Who | Stand | Walk, run, blows, skills |
 |---|---|---|
 | All twenty heroes | new, seen from the front ([1](../look/poses/cast0.jpg), [2](../look/poses/cast1.jpg), [3](../look/poses/cast2.jpg), [Dragoon](../look/poses/dragoon.jpg)). Ranger liked by the owner. No critic yet | next lines |
-| Paladin, Barbarian, Rogue, Gunner, Lancer, Slime Lord, Wizard, Ranger, Totem Master | Rogue: her boot brought in at the last minute | in `main`: the old blows, which end in the new stand. Half-written new ones lie on branch **`claude/pose-deeds-wip`** (`own/<hero>.js`, `score.js`, `mage.js`, `staged.js`, `room.js`, `deeds.js`): there 19 pairs of skills looked alike and nobody had looked at the blows |
+| Dragoon, Barbarian, Paladin, Rogue, Slime Lord, Gunner, Lancer, Wizard, Totem Master, Ranger | new | **new from zero**; what is left stands in the two chapters below |
 | Dragoon | both fists on the spear, no shield | in `main` with his new grip; blows **not finished**: 22 movements touch his own body, swing2 and throw snap home (47 and 20 m/s), no own spin, throw or leap yet. **Do him first** |
 | Death Knight, Dragon Knight, Totem Master, Carrion Witch, Arcane Sorcerer, Vampire, Necromancer, Monk, Ninja, Bard, Boomerang Knight | | as good as untouched: the old deeds, ending in the new stand |
 | Faces | | only the Ranger's is confirmed; `tools/forge/coarse.py` keeps faces and collars whole, the other suits may be half done |
@@ -94,4 +94,17 @@ How a hero is done: (1) copy nothing; `tools/motion/peaks.mjs <hero> <recording>
 
 **Left on these five, all small:** the Paladin's mace touches his shield for .07 s in `swing7` (`door.mjs`); the Dragoon's shaft grazes him in 12 of 72 moves, for a tenth to a fifth of a second (before: 29 of 63), his left wrist bends too far in three dives, and Dragonfall ends quickly (15 m/s at the tip); one ankle in the Rogue's leap and one in the Slime Lord's prayer; the Rogue keeps one boot up for .2 s after Between the Eyes; the first step from one blow to the next pushes a boot 27 to 49 cm in six places (`seams.mjs`); in 16 of the Paladin's moves a leg comes past the edge of his shield (`forearm.mjs`). **No critic has judged any of it.**
 
-Next five: Gunner, Lancer, Wizard, Totem Master, Ranger (beginnings on `claude/pose-deeds-wip`; read them, but they still lean on old files). Then the other ten, then foes, guardians, townspeople, beasts (`poses/foes.md`).
+## The second five, 28 December 2026: Gunner, Lancer, Wizard, Totem Master, Ranger
+
+All five are *new from zero* (`anew.mjs`). Before and after, from the front: [Gunner](../look/poses/gunner.jpg), [Lancer](../look/poses/lancer.jpg), [Wizard](../look/poses/wizard.jpg), [Totem Master](../look/poses/totem_master.jpg), [Ranger](../look/poses/ranger.jpg).
+
+**The shortest way to a new hero, as these were made:** name a dozen poses for each hand (`R(...)`, `L(...)`), then write every deed with `u(dur, recording, [[second of the deed, second of the recording] ...], events, keys, options)` of `own/deeds.js`: legs and trunk come from the recording, both arms are told by the floor. Read `own/wizard.js` for a staff and a book, `own/lancer.js` for a big shield, `own/ranger.js` for a bow.
+
+- **Give `home` a time** just after the last key. Without it the hand sets out for the stand .36 s before the end, and a long weapon sweeps across the man.
+- `own/behind.js`: the shield arm for whoever hides behind a door (Lancer; meant for the Dragon Knight too).
+- The Ranger's `arrow(...)`: every arrow is drawn to one place at the jaw. `travel.mjs` measures it in all suits (within 5 cm and 5 degrees; now 4.6 and 4.6). `at` moves the drawing hand in cm, `to` turns the bow arm in degrees.
+- Recordings that turn the back to the foe or squat, not to be used: `great/slash3`, `axe/360-low`, `axe/backhand`, `paladin/idle`, `paladin/attack3`, `great/jump-attack`, `plain/idle4`, `plain/idle5`, `strike/attack-sword-regular-combo`, `strike/attack-sword-dash-rm`, `boomerangknight/stoop`, `deathknight/attack-heavy`, `rokoko/block-dash`. For a leap: `paladin/jump`.
+
+**Left on these five:** the Lancer's lance touches his door for .07 to .08 s in the charge, Shield Slam and Lance Barrage; the Wizard's staff grazes his thigh in Charged Bolt b and Chain Lightning, the Gunner's gun his arm in Napalm Zone (.07 to .10 s each); one ankle or two in each hero's leap or prayer (the Ranger's trembles in the leap); the Gunner and the Lancer each push a boot 27 to 28 cm at one seam; a boot hangs too long in the Gunner's Repair Kit (kneeling) and Snipe and in a few of the Lancer's deeds. **No critic has judged any of it.**
+
+Next, the last ten: Arcane Sorcerer, Bard, Boomerang Knight, Carrion Witch, Death Knight, Dragon Knight, Monk, Necromancer, Ninja, Vampire. Then foes, guardians, townspeople, beasts (`poses/foes.md`).

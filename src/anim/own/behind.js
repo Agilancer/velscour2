@@ -1,0 +1,18 @@
+import { D, late } from './kit.js'; import { BONE, SIZE, memory, move, perform } from '../motion.js'; import { DEG, qEuler, qInvMul, qMul, qRot } from '../../core/math.js';
+
+// A big shield that is told by the floor. The rig wants to know how it lies against the rib cage (channel sh), but a recorded rib cage turns, bends and breathes: told that way the whole door swung with every breath. Here a deed says where the door LOOKS, [yaw to his left, pitch, roll] in degrees against the floor,
+// and it is worked out twenty times a second what that is for the ribs of that moment; the forearm lies behind the boards the way it does in the stand, whichever way they look.
+const Q = new Float64Array(16), T = 1 / 20, SPOT = [new Float64Array(SIZE), new Float64Array(SIZE)];
+const angles = ([x, y, z, w]) => [Math.atan2(2 * (w * y - x * z), 1 - 2 * (y * y + z * z)), Math.atan2(2 * (w * x - y * z), 1 - 2 * (x * x + z * z)), Math.asin(Math.max(-1, Math.min(1, 2 * (x * y + w * z))))].map((v) => v / DEG), turned = (v, back) => { for (let i = 0; i < 3; i++) Q[i] *= back ? -1 : 1; qRot(Q, 12, Q, 0, ...v); return [Q[12], Q[13], Q[14]].map(D); };
+const close = (a, b) => a.map((v, i) => v - 360 * Math.round((v - b[i]) / 360));
+/** stand: { chest: [pitch, yaw, roll] of the rib cage, sh: [yaw, pitch, roll] of the shield against it, aL, fL: the arm by the floor }. Gives at: how the door looks as he stands; door(yaw, pitch, roll, aL): a pose of arm and door; held(builder): the same builder, but its keys may hold such poses. */
+export const behind = (stand) => {
+  qEuler(Q, 0, ...stand.chest); qEuler(Q, 4, stand.sh[1], stand.sh[0], stand.sh[2]); qMul(Q, 8, Q, 0, Q, 4); const at = angles(Q.subarray(8, 12)).map(D); for (let i = 0; i < 4; i++) Q[i] = Q[8 + i]; const lies = turned(stand.fL, true);
+  const door = (y, p = 0, r = 0, aL = stand.aL) => { qEuler(Q, 0, p, y, r); const fL = turned(lies); return { aL, fL, hL: fL, door: [y, p, r] }; }, home = { ...door(...at), fL: stand.fL, hL: stand.fL };
+  const held = (make, where) => (...a) => { const i = where ?? a.length - 1, keys = where === 'aim' ? a.at(-1).aim || [] : a[i] || [], bare = keys.map(([t, { door: _, ...v }, ...e]) => [t, v, ...e]); let L = keys.filter((k) => k[1].door).map(([t, v]) => [t, v.door]); if (where === 'aim') a[a.length - 1] = { ...a.at(-1), aim: bare }; else a[i] = bare;
+    const c = make(...a), end = c.dur, was = Object.getOwnPropertyDescriptor(c, 'keys'), base = () => (was?.get ? was.get.call(c) : was?.value) || []; if (!c.loop) { if (!L.length || L[0][0] > .03) L.unshift([0, at]); if (!c.hold && L.at(-1)[0] < end - .06) L.push([D(end - .05), at], [end, at]); } let K; for (let j = 1; j < L.length; j++) L[j] = [L[j][0], close(L[j][1], L[j - 1][1])];
+    const keyed = () => { if (K) return K; if (!c.parts.every((p) => p.m || move(p.mo))) return base(); const mem = memory(), out = []; let last = null; for (let t = 0; t < end + T; t += T) { const s = Math.min(t, end); perform(c, s, SPOT[0], SPOT[1], mem); let j = 0; while (j < L.length - 1 && L[j + 1][0] <= s) j++; const a0 = L[j], b = L[j + 1], u = b ? Math.max(0, Math.min(1, (s - a0[0]) / (b[0] - a0[0]))) : 0, w = u * u * (3 - 2 * u), v = a0[1].map((x, q) => (b ? x + (b[1][q] - x) * w : x));
+      qEuler(Q, 0, v[1], v[0], v[2]); qInvMul(Q, 4, SPOT[0], BONE.chest * 4, Q, 0); const g = angles(Q.subarray(4, 8)); last = last ? close(g, last) : g; out.push([D(s), { sh: last.map(D) }, 'l']); } return (K = [...base(), ...out].sort((x, y) => x[0] - y[0])); };
+    const all = Object.getOwnPropertyDescriptors(c); delete all.keys; return late(Object.defineProperties({}, all), keyed); };
+  return { at, door, home, held };
+};

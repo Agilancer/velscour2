@@ -3,6 +3,7 @@
 //   baluster  a stone balustrade                                    rock      a ridge of living rock
 //   turf      dry stone under a hill's own grass, which falls away outside (kit.railIn: the kind for what lies within the hill)
 //   gum       a lip of gum with worn teeth in it, some of them gone; it runs down into the dark by itself
+//   stakes    a palisade: sharpened trunks side by side, bound with a rail, one or the other snapped; within a ring they reach down to the lower yard. brick: a picture of wood whose grain runs upwards
 //   hex       broken basalt columns                                 iron      railings on a plinth, round a burial ground (open country: no foundations)
 // Never a gap: where a stretch has fallen, its stump and its rubble still stand. Below, the foundations go down into the dark. Cut into blocks of 24 m, so that
 // what is out of sight is not drawn.
@@ -63,6 +64,11 @@ const RAILS = {
     C.sheet(20, P.length - 1, (i, j) => { const u = h - i / 20 * U, a = Math.min(P.length - 1, Math.floor(j)), b = Math.min(P.length - 1, a + 1), t = j - a, v = lerp(P[a][0], P[b][0], t), y = lerp(P[a][1], P[b][1], t), x = f.x + f.tx * u, z = f.z + f.tz * u, H = hi * (.86 + .34 * noise2(x * .8 + 4, z * .8 + 1)) + .055 * Math.cos((u + h) / gap * 6.28318), k = (N3((x + f.nx * v) * 1.5, y * 1.5, (z + f.nz * v) * 1.5) - .5) * (y < .05 && v < 0 ? .06 : .20); return [x + f.nx * (v + k), y > 0 ? y * H + k * .15 : y, z + f.nz * (v + k)]; });
     for (let k = 0; k < n; k++) { const u = -h + (k + .5) * gap, x = f.x + f.tx * u - f.nx * .12, z = f.z + f.tz * u - f.nz * .12, H = hi * (.86 + .34 * noise2(x * .8 + 4, z * .8 + 1)); if (out(u)) { if (r.chance(.5)) C.prism(x, z, .13, .1, H + r.range(.02, .07), 5, r() * 6, r.range(-.5, .5), r.range(-.5, .5), .8); continue; } const R = r.range(.25, .30), T = H + (low ? .10 : r.range(.20, .32)), ax = r.range(-.16, .16), az = r.range(-.16, .16), Q = [[.80, .1], [1, .72], [.90, .96], [.56, 1], [0, .93]]; C.sheet(8, 4, (i, j) => { const a = -i / 8 * 6.28318, q = Math.min(4, Math.floor(j)), p = Q[q], w = Q[Math.min(4, q + 1)], t = j - q, m = lerp(p[0], w[0], t) * R * (1 + .14 * Math.cos(a * 4 + .8)), c = Math.cos(a), e = Math.sin(a); return [x + c * m, T * lerp(p[1], w[1], t) + (c * ax + e * az) * m, z + e * m]; }); }      // a molar, worn hollow
   },
+  stakes(C, f, r, low) {
+    const H = low ? .56 : 1.0, D = (f.down ?? 14) + .2, n = 11, w = U / n; C.box(f, -h, h, -.17, -.05, -D, H - .46, 0, true);          // what is between two of them is dark, and no hole
+    for (let k = 0; k < n; k++) { const u = -h + (k + .5) * w, v = -.10 + r.range(-.025, .025), x = f.x + f.tx * u + f.nx * v, z = f.z + f.tz * u + f.nz * v, R = r.range(.172, .20), a = r() * 6, q = whole(x, z); if (q < .45 && r.chance(.45)) { C.prism(x, z, R, -D, r.range(.16, .40), 6, a, r.range(-.8, .8), r.range(-.8, .8)); continue; } const T = H + r.range(-.10, .15); C.prism(x, z, R, -D, T - .36, 6, a, 0, 0, 1, false); C.prism(x, z, R, T - .36, T, 6, a, 0, 0, .05, false); }
+    for (const y of f.down > 2 ? [H * .40, -f.down * .5] : [H * .40]) C.box(f, -h, h, .04, .15, y, y + .12, .02);
+  },
   iron(C, f, r, low, B) {
     C.box(f, -h, h, -.16, .16, -.2, .30, .03); const q = whole(f.x + 3, f.z + 3) > .4, lean = q ? 0 : r.range(-.16, .16); for (const y of [.46, 1.18]) B.box(f, -h, h, -.018 + lean * y, .018 + lean * y, y, y + .045);
     for (let k = 0; k < 20; k++) { const u = -h + .1 + k * .2, x = f.x + f.tx * u, z = f.z + f.tz * u, H = 1.36 + (k % 5 === 2 ? .16 : 0) + r.range(-.02, .02), t = q ? 0 : lean; if (!q && r.chance(.22)) continue; const w = .02, X = x + f.nx * t, Z = z + f.nz * t; B.prism(X, Z, w, .28, H, 3, .5, 0, 0, 1, false); B.prism(X, Z, w * 2.2, H - .02, H + .16, 3, .5, 0, 0, .05, false); }
@@ -77,14 +83,15 @@ function body(C, f, r, H, step) {
 }
 /** Where a run turns or ends: something thicker that closes the corner. */
 const ENDS = {
+  trunk(C, f, r, low) { const x = f.x - f.nx * .1, z = f.z - f.nz * .1, H = low ? .86 : r.range(1.35, 1.6), a = r() * 6; C.prism(x, z, .30, -(f.down ?? 14), H - .30, 7, a, 0, 0, .96, false); C.prism(x, z, .29, H - .30, H, 7, a, 0, 0, .10, false); C.prism(x, z, .335, H * .42, H * .42 + .13, 7, a); },
   pier(C, f, r, low, top) { const H = low === true ? .72 : top; C.box(f, -.34, .34, -.44, .24, -.35, .18, .03); C.box(f, -.28, .28, -.38, .18, .18, H, .02); C.box(f, -.36, .36, -.46, .26, H, H + .13, .03); C.box(f, -.30, .30, -.40, .20, H + .13, H + .30, .22); if (low !== 'open') C.box(f, -.42, .42, -.3, .4, -14, -.3, .05, true); },
   boulder(C, f, r, low) { const R = low ? .5 : .72, H = low ? .55 : r.range(.85, 1.35); C.sheet(10, 6, (i, j) => { const a = -i / 10 * 6.28318, t = Math.min(1, j / 6), q = Math.cos(t * 1.57) ** .6, c = Math.cos(a), s = Math.sin(a), n = 1 + (N3(f.x + c * 1.4, t * 3, f.z + s * 1.4) - .5) * .7; return [f.x - f.nx * .1 + c * R * q * n, -.3 + (H + .3) * Math.sin(t * 1.57) * (.8 + .4 * noise2(f.x, f.z)), f.z - f.nz * .1 + s * R * q * n]; }); },
   stack(C, f, r, low) { for (let k = 0; k < 7; k++) { const a = k * 1.0472, q = k === 6 ? 0 : .5; C.prism(f.x + Math.cos(a) * q - f.nx * .05, f.z + Math.sin(a) * q - f.nz * .05, .30, -14, (low ? .5 : 1) * (k === 6 ? r.range(1.4, 1.9) : r.range(.6, 1.4)), 6, .5236, r.range(-.3, .3), r.range(-.3, .3), .96); } },
 };
-const END = { iron: ['pier', 1.42],  coping: ['pier', 1.02], merlon: ['pier', 1.16], baluster: ['pier', 1.06], rock: ['boulder'], turf: ['boulder'], gum: ['boulder'], hex: ['stack'] };
+const END = { iron: ['pier', 1.42],  coping: ['pier', 1.02], merlon: ['pier', 1.16], baluster: ['pier', 1.06], rock: ['boulder'], turf: ['boulder'], gum: ['boulder'], stakes: ['trunk'], hex: ['stack'] };
 
 /** Those that have no masonry: they go down into the dark in one piece and want no pier along a straight run. */
-const SELF = new Set(['rock', 'hex', 'turf', 'gum']);
+const SELF = new Set(['rock', 'hex', 'turf', 'gum', 'stakes']);
 
 /** Every low wall of an area, as geometry in blocks. */
 export function edges(A, seed) {
@@ -96,7 +103,7 @@ export function edges(A, seed) {
     for (const s of [-1, 1]) { const x = e.x + f.tx * h * s, z = e.z + f.tz * h * s, k = x + '|' + z, j = joints.get(k); if (j) j.n.push([e.d, low]); else joints.set(k, { x, z, n: [[e.d, low]] }); }
   }
   // the walls inside a hall where its floor goes up (heights.js): the same masonry, standing on the higher floor
-  for (const e of A.ledges || []) { const f = frame(e.x, e.z, e.d), C = clay(e.x, e.z, 'ledge'), k0 = A.kit.heights?.ledge || A.kit.railIn || kind0, kind = { turf: 'rock', iron: 'coping' }[k0] || k0, was = C.P.length / 3; RAILS[kind](C, f, r, !e.tall, null); if (!SELF.has(kind)) { for (let u = -h; u < h - .02;) { const w = Math.min(h - u, r.range(.7, 1.3)), v = r.range(-.02, .03); C.box(f, u + .006, u + w - .006, -.1, .12 + v, -e.rise * .52, -.30, .025); u += w; } for (let u = -h; u < h - .02;) { const w = Math.min(h - u, r.range(.8, 1.5)), v = r.range(-.02, .03); C.box(f, u + .006, u + w - .006, -.1, .17 + v, -e.rise - .1, -e.rise * .52 - .01, .025); u += w; } C.box(f, -h, h, -.1, .27, -e.rise - .1, -e.rise + .16, .05); } void was; C.raise(() => e.up); C.A ||= []; while (C.A.length < C.P.length / 3) C.A.push(1.35); }
+  for (const e of A.ledges || []) { const f = frame(e.x, e.z, e.d), C = clay(e.x, e.z, 'ledge'), k0 = A.kit.heights?.ledge || A.kit.railIn || kind0, kind = { turf: 'rock', iron: 'coping' }[k0] || k0, was = C.P.length / 3; f.down = e.rise; RAILS[kind](C, f, r, !e.tall, null); if (!SELF.has(kind)) { for (let u = -h; u < h - .02;) { const w = Math.min(h - u, r.range(.7, 1.3)), v = r.range(-.02, .03); C.box(f, u + .006, u + w - .006, -.1, .12 + v, -e.rise * .52, -.30, .025); u += w; } for (let u = -h; u < h - .02;) { const w = Math.min(h - u, r.range(.8, 1.5)), v = r.range(-.02, .03); C.box(f, u + .006, u + w - .006, -.1, .17 + v, -e.rise - .1, -e.rise * .52 - .01, .025); u += w; } C.box(f, -h, h, -.1, .27, -e.rise - .1, -e.rise + .16, .05); } void was; C.raise(() => e.up); C.A ||= []; while (C.A.length < C.P.length / 3) C.A.push(1.35); }
   // a pier or a boulder at every end and corner, and now and then along a straight run
   const kind = A.kit.railIn || kind0, [what, top] = END[kind], posts = new Set(A.posts.map((p) => `${Math.round(p.x)}|${Math.round(p.z)}`)); let n = 0;
   for (const j of joints.values()) { const straight = j.n.length === 2 && j.n[0][0] === j.n[1][0], tall = posts.has(`${j.x}|${j.z}`); if (tall || (straight && (SELF.has(kind) || (j.x + j.z) / U % 2))) continue; const d = j.n[0][0]; n++; const C = clay(j.x, j.z), f = frame(j.x, j.z, d); ENDS[what](C, f, r, A.open ? 'open' : j.n.every((q) => q[1]), top); const up = high ? Math.max(...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [j.x + a * .3, j.z + b * .3]).filter(([x, z]) => A.at(Math.floor(x / U), Math.floor(z / U)) >= 0).map(([x, z]) => high.at(x, z)), -99) : 0; C.raise(() => (up < -90 ? high.at(j.x, j.z) : up)); }

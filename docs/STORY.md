@@ -41,7 +41,7 @@ The game does not say this aloud. It lets a cooper say that she could do Wednesd
 12. **The Hollow.** The temple's altar asked for somebody. Captain Vane held the hat. It came out **Pip**, six years old, the King's youngest. That night the King wrote a letter (Letter 1), and the carrier, Abel Tolliver, took it up and brought the answer: *With pleasure. Anybody who says the words.* On the Tuesday they all stood in the square. It was so quiet that one could hear the well.
 13. **You** had lived there for three winters, in the last house on the tanner's side, whose door is now nailed up. An exile. Nobody of theirs. They had been polite. You said the words.
 14. **Homunculus** had to make the irons for the altar. He made buckles that open from the inside. He told nobody but you. In the morning he went up. You were dead, and *the buckles had been open the whole night. You had just lain there.*
-15. The contract went up to be filed. It carries four hands: the King's request; *Let it be me*, yours; and under it in charcoal, one S the wrong way round: *and let them come back. pleaSe. PIP.* In the margin, in red ink: *Charming. Granted. V.*
+15. The contract went up to be filed. It carries four hands: the King's request; a stroke, yours, because by then you could not hold a pen for more, with *Let it be me* beside it; and under it in charcoal, one S the wrong way round: *and let them come back. pleaSe. PIP.* In the margin, in red ink: *Charming. Granted. V.*
     **That is why you do not stay dead.** A six-year-old asked for it, and the Lord answers every letter.
 16. And it is why he loses. Whoever sits in the chair does not come back. You have to be let come back; it is in writing; he signed it. **The chair cannot take you.** He had the page framed, because he thought it was funny. He had not thought it through.
 
@@ -110,7 +110,7 @@ What she never tells: her father had written too. *Let my girl never have to car
 
 **Lord Velscour.** You know his voice from his 1,500 lines, the letters, the backs of the letters, and the end. **On paper he is perfect:** courteous, brief, exact, witty, never a threat. In the air he is vain, petty and lonely. The space between the two is the character. He signs with *V.* He never lies. He never asks for anything (once, in letter 12). Never let him explain himself.
 
-**The dead who help:** Abel Tolliver · the eleven at the Ashwardens' fire, all of them reliefs whom Averil turned back or did not · you, a few hundred times.
+**The dead who help:** Abel Tolliver · the eleven at the Ashwardens' fire, reliefs whom Averil turned round (nineteen came; the eight who would not turn she dug in herself) · you, a few hundred times.
 
 ## 7. The letters
 
@@ -150,7 +150,7 @@ So the dead of Phobos lie awake, every one, until their own bell has been rung. 
 **10. The Sky.** *We hear all of it. You cannot know. All of it, at once, always, and the small ones are the loudest. We are not asking for much. One evening. Let them ask somebody else.* No signature. A feather. (Not read out any more: whoever stands at the window says it.)
 *Send them to me. I have the evenings free. V.*
 
-**11. Hell.** The contract, in the Archive of Signatures. Letter 1, entire. Under it: *Let it be me.* In your own hand, and it is a good, plain hand; you had not known that. Under that, in charcoal: *and let them come back. pleaSe. PIP.* In the margin: *Charming. Granted. V.*
+**11. Hell.** The contract, in the Archive of Signatures. Letter 1, entire. Under it: *Let it be me.* Beside it one stroke. It is yours: by then you could not hold a pen for more. Under that, in charcoal: *and let them come back. pleaSe. PIP.* In the margin: *Charming. Granted. V.*
 With it Wenna hands over what she has carried for so long. *To the one who said it. I have waited for somebody to offer for longer than you would believe. I shall keep the chair warm. Do not hurry; I have found that people are better company when they have had a walk. You will want a coat. V.*
 
 **12. The Castle.** In his room, at the bottom of the box, the only one without an answer on the back, because it is the answer that never came. *My lords. It is the ninth week. I am quite well. It was to have been the one night and I expect there is some difficulty with the roads. If one of you could come up, for an hour, so that I might stand up and see to a few things. There is no hurry. A Thursday would do. Your servant, Velscour.*

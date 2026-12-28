@@ -24,3 +24,16 @@ Twenty-five quests were read, twenty-eight stand now. New: *Nobody Can Do Thursd
 | `l_watch` | bus, design | Quiet. Two blows from below, felt in the hand. One knocks back |
 
 Not done: twelve calls up the shaft before the last fight (canon, a wish) are in the fight itself; Nan Bramble and Wenna at the supper (canon, wishes) would have made it longer than it can bear.
+
+## After round two
+
+| What was found | What was done |
+|---|---|
+| `l_end`: the last scene is not on the page (story, 7) | it stood in the fight's own end, `src/lands/throne_above/after.js`; the printed play shows it now, word for word as it is spoken in the game |
+| `l_weigh`: whose letter, which tick (bus, 7) | the farmer's letter has the answer, ours is empty with one red tick on it, and she names the tick when she sees it |
+| `l_evening`: the last step is a jump (bus, 7; story) | the window angel says that twelve people were to hold a door; you say *Twelve hands. No two alike*, and Wenna: *Nobody has twelve hands*. The finding stays with the captain |
+| `l_rail`: the joke went, a riddle came (comedy, veto) | the bag asks to be moved; the soup screams |
+| `l_buckles`: the clue belongs to the hand | *It is on the inside*; you try it on your wrist, and it fits |
+| `l_box`: he cannot have come in | the door stood open, so that the coat could be seen from the chair |
+| `l_sure`, `l_box`: letters unlike STORY 7 and 8 | the same words now; STORY.md follows the stroke on the contract and the eight who were dug in |
+| too much said at the end: `l_hour`, `l_watch` | cut |

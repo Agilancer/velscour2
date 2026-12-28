@@ -1,7 +1,7 @@
 // The Pirate Seas: twenty quests, nine of them in Ninth Bell. What they turn on: the sea has been asked to give everything back, and it is very thorough. How a quest is written down: docs/QUESTS.md. The land: docs/briefs/seas_cards.md.
 // The town's rule (at the ninth bell the drowned have leave to come ashore and shop, and nobody says the name they had) is seen from the counter in t_penny, from the stair in t_seventeen, and from the other side of the counter in t_nice_song. Nobody explains it.
 // CHAINS. The bell: t_came_home (the Yard, in the Vale) > t_seventeen > t_how_late; Jabez Strake three times, changed each time. The lifeboat: t_lifeboat > t_launch, and t_nice_song says who sold the last one. The bottle: t_still (Drownmill) > t_stops (the Maelstrom).
-// FOR WHOEVER WRITES ON (flags): t_full_barrel: Jowan Goss, a sailor afraid of water, never did cut his brother loose, and knows it now; he sails out of Cloudharbour, with a full barrel (the Sky). t_leviathan_home: ninety men have been ordered home by wire; the operators of Blackwick Junction will have heard it go through (the Deep).
+// FOR WHOEVER WRITES ON (flags): t_full_barrel: Jowan Goss, a sailor afraid of water, has been told that he never did cut his brother loose, and has looked at the rope; he sails out of Cloudharbour, with a full barrel (the Sky). t_leviathan_home: ninety men have been ordered home by wire; the operators of Blackwick Junction will have heard it go through (the Deep).
 //   t_heath_light: a lighthouse stands on the Forsaken Wilds, and those who were lost come in by it (the Vale). t_told_reeve or t_kept_reeve, t_arm_held or t_arm_cut: what was chosen. t_boat_went or t_boat_burnt: the coxswain is met at the gate of Ninth Bell afterwards, wet or dry. Read here from the Sky: y_davy. t_night_man, t_constance, t_merivale, t_trimmed: done, and somebody may mention it.
 // Marrin Teague belongs to letter 5 and to the long line. Here one only has supper with her: nobody says what she wrote, or that she wrote.
 // Playable today: t_came_home, t_still, t_ministry, t_barrel, t_heath.
@@ -15,7 +15,7 @@ export const PEOPLE = {
   tamsin_kittow: { name: 'Tamsin Kittow', job: 'Eggs, off the cliff', look: 'fifty, wiry, skirts tied up between her knees, barefoot, hanging in a loop of rope over the cliff with a basket on her back; feathers in her hair', k: 'worker', model: 'folk_rowena',
     say: ['Gulls can count as well. They get to three.', 'The trick is not to look down. Or up.'] },
   elias_lay: { name: 'Elias Lay', job: 'Rope walker', look: 'seventy, long, bent backwards rather than forwards, hemp round his waist like a second belly; walks backwards and has a groove worn in the quay to do it in', k: 'old', model: 'folk_quill',
-    say: ['It is a good way to walk. Nothing is ever in front of you.', 'Number nine hundred held so well that they buried him with the mast.'] },
+    say: ['It is a good way to walk. Nothing is ever in front of you.', 'Number six hundred held so well that they buried him with the mast.'] },
   denzil_nankivell: { name: 'Denzil Nankivell', job: 'Lamp trimmer', look: 'fifty, neat, oil to the wrists, collar turned up to the ears in all weathers, head carried a little to one side', k: 'worker', model: 'folk_dain', is: 'npc_alchemist',
     say: ['Oil, wick, glass. The collar is for the draught.', 'He has a pleasant voice, the rope walker. I hear it going away.'] },
   obadiah_blott: { name: 'Obadiah Blott', job: 'Names, done on the arm', look: 'forty, enormous soft hands, blue to the elbow, spectacles, his own name on both arms in case one is lost', k: 'merchant', model: 'folk_perrin', is: 'npc_enchant',
@@ -60,7 +60,7 @@ export const PEOPLE = {
   man_in_barrel: { name: 'The Man in the Barrel', job: 'His brother, drowned', look: 'thirty-five, head and shoulders out of a rain barrel, cap in hand, the same nose as Jowan Goss, wet knitting over one arm', k: 'guard', model: 'folk_halvard',
     say: ['Is he eating? He looks thin, from underneath.', 'A mackerel has had my ear. It was the bad one.'] },
   jethro_pascoe: { name: 'Jethro Pascoe', job: 'Lighthouse keeper, inland', look: 'seventy, small, very upright, oilskins and sea boots on a dry heath, a brass lamp on a pole taller than himself, a log book buttoned into his coat', k: 'old', model: 'folk_tobin',
-    say: ['Fog. Visibility good. I always put good. People worry.', 'The cow ran aground in March. I had her with onions.'] },
+    say: ['Fog. Visibility good. I always put good. People worry.', 'The cow ran aground in March. She had a lantern on. I used onions.'] },
   lost_woman: { name: 'A Woman with a Trunk', job: 'Going round, for three years', look: 'fifty, pilgrim\'s hat, skirts worn off to the knee by heather, one end of a trunk in her hand and nobody at the other', k: 'old', model: 'folk_ilse',
     say: ['You walk in a circle, they say. Ours has a path by now.', 'We thought it rude to go up to a star.'] },
   // ---- on the water
@@ -71,7 +71,7 @@ export const PEOPLE = {
   loveday_hocking: { name: 'Loveday Hocking', job: 'Cooks for the wreckers', look: 'sixty, sacking apron, a ladle, a box of matches on a string round her neck; never sits with her back to the sea', k: 'merchant', model: 'folk_bramble',
     say: ['I cook. I do not ask what it was carrying.', 'That table was a ship\'s name once. Half of it.'] },
   isaac_breck: { name: 'Isaac Breck', job: 'Wrecker, and proud of it', look: 'seventy, bow-legged, three captains\' coats one over the other, gold in his ears, a lantern on a stick, spoons in his hatband', k: 'worker', model: 'folk_tobin',
-    say: ['Fourteen ships! One lantern and a cow! You try it with a cow!', 'A captain cursed me with his last breath. I eat with his spoons.'] },
+    say: ['Fourteen ships! One lantern and a cow! You try it with a cow!', 'A captain cursed me with his last breath. I eat with his spoons.', 'My cow has strayed. If some bastard has eaten her, I will know!'] },
   the_verger: { name: 'The Verger', job: 'Of the Coral Cathedral', look: 'old, thin, black gown standing out sideways as if in water, a pole with a collecting bag, coral on one shoulder that he has stopped brushing off', k: 'church', model: 'folk_cael',
     say: ['Kindly use the kneelers. They float, so do hold on.', 'We had a very full church that day. We still have.'] },
   sarah_roon: { name: 'Sarah Roon', job: 'Washes for the yard', look: 'forty, bare arms, pegs down her front like medals, squints upwards out of habit', k: 'worker', model: 'folk_zahra',
@@ -126,7 +126,7 @@ export const QUESTS = [
     pay: { gold: 1, xp: 1, thing: { name: 'Her Other Ring', slot: 'ring', text: 'She sends it for the postage. It is worn thin on the inside, where she holds on to the rail.' } },
     who: 'augusta_merivale', hour: 'Any time you like. It is always about three.', flag: 't_merivale', after: [['augusta_merivale', 'I have one bottle left. I am saving it.']], book: 'On a table that goes round and round lies a stone with a line on it. It does not want to.' },
 
-  // A lighthouse keeper whose light was put out has set it up again on a heath, nine days from the sea, and would like somebody to come in by it, for the log.  Leaves: warmth, and a wish to find him a chair, and then to find whoever put out his lamp.
+  // A lighthouse keeper whose light was put out has set it up again on a heath, a week from the sea, and would like somebody to come in by it, for the log.  Leaves: warmth, and a wish to find him a chair, and then to find whoever put out his lamp.
   // True: people have been walking round his lamp for three years; they took it for a star, and kept their distance. Believed: one is doing an old man a kindness.  Once somebody walks straight at it, the others come after; and the last four are off the ship that struck when his light was put out.
   { id: 't_heath', name: 'One Vessel, Inward Bound', by: 'jethro_pascoe', at: 'forsaken_wilds',
     offer: ['Stand clear of the light, please. This is where the ships come in.', 'They put mine out, on the coast. I still had the oil.', 'Three years on this heath, and not one ship. One cow. No survivors.', 'Would you go out there, and come in by it? For the log.'],
@@ -136,7 +136,7 @@ export const QUESTS = [
       { do: 'lead', who: 'lost_woman', where: 'way', to: 'gate', label: 'Come in by the light', lines: { up: ['Are you going in? We took it for a star. We kept our distance.'], on: ['There are more behind us. They saw somebody walking straight.'], fear: ['It has hold of my trunk!'], out: ['Is this in? It is only a man with a lamp.'] } } ],
     end: ['I have you in the log. One, inward bound, on foot.', 'And twenty-six behind you, of whom nobody had informed me.', 'The last four are wet. They say that they are off the Patience.', 'She struck the night my light was put out. They have walked.', 'I shall want more chairs.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'The Log of a Light Inland', slot: 'offhand', text: 'Eleven hundred nights, and under every one of them: no ships. The last page is full to the margins.' } },
-    hour: 'All night. I have the oil.', flag: 't_heath_light', after: ['Sixteen more before morning. The wet ones ask me who put it out.'], book: 'There is a lighthouse on the heath, nine days from the sea. No ship has ever been lost there.' },
+    hour: 'All night. I have the oil.', flag: 't_heath_light', after: ['Sixteen more before morning. The wet ones ask me who put it out.'], book: 'There is a lighthouse on the heath, a week from the sea. No ship has ever been lost there.' },
 
   // The tea girl of a drowned country is all that is left of its government, and wants to be sworn in, so that she can let its navy go home.  Leaves: one laughs, then sees her finger going on tapping.  A state occasion on a railway platform.
   // True: the ninety men know the hand at the key; they had her biscuits. Believed: she is nobody, and they will not obey her.  (The Iron Leviathan is found nearer home after this, still in step: it was an order, after all.)
@@ -148,7 +148,7 @@ export const QUESTS = [
       { do: 'letter', where: 'gate', label: 'Send the order, and wait for the answer', from: 'The wire', hand: 'official', text: 'Ministry to Leviathan. Go home. Penhale, Minister. Leviathan to Ministry. Order received. Ninety men, all well in the circumstances. Going home. The men ask: is that the Penhale who did the biscuits.' },
       { do: 'stay', where: 'gate', who: 'dulcie_penhale', sec: 12, label: 'Sit with the government', lines: ['It was only ginger.', ['it', 'Her finger goes on tapping, on her knee. There is no key under it.']] } ],
     end: ['Well. That is the country seen to.', 'I have abolished it. It seemed tidier.'], home: true,
-    pay: { gold: 1, xp: 1, thing: { name: 'The Great Seal', slot: 'ring', text: 'It sealed nine treaties and a war. She used to borrow it to cut out the biscuits, and that is how they knew her.' } },
+    pay: { gold: 1, xp: 1, thing: { name: 'The Great Seal', slot: 'ring', text: 'It sealed four treaties and a war. She used to borrow it to cut out the biscuits, and that is how they knew her.' } },
     hour: 'Four o\'clock. I can bring the tray round.', flag: 't_leviathan_home', after: ['I have nothing on this evening. I keep looking for it.'], book: 'Four hundred fathoms down, a street of iron is going home in step. Somebody has put the kettle on.' },
 
   // A sailor has gone up into the sky to be away from the sea, because he says that he cut the rope his brother hung on, and his brother comes up in the rain barrel to ask after his chest.  Leaves: a lump in the throat, and rain.  A ghost story in which the ghost is the kinder one.
@@ -159,10 +159,10 @@ export const QUESTS = [
     steps: [
       { do: 'hold', where: 'gate', what: 't_barrel', sec: 45, of: ['ap_boarder'], label: 'Keep the barrel upright', lines: [['it', 'It fills to the brim. Somebody in it takes his cap off.'], ['man_in_barrel', 'Mind the rim! It was a long way up!'], ['man_in_barrel', 'I have come up in worse. There was a font.']] },
       { do: 'meet', where: 'gate', who: 'man_in_barrel', label: 'Hear what he has come to say', lines: ['He cut nothing. The rope had worn through. He was asleep at the time.', 'He has told himself the other thing for three years. Hence the cough.', 'Give him this. It is wet. I cannot help that.'] },
-      { do: 'give', where: 'gate', who: 'jowan_goss', what: 'A wet jersey', label: 'Give Jowan Goss what his brother knitted', lines: [['hero', 'He says that the rope had worn through.'], 'I had the knife in my hand! He would say that. He is lying.', 'He never could lie. Oh. He never could.', 'Three years, you wet idiot! And look at this. It has three sleeves!'] } ],
+      { do: 'give', where: 'gate', who: 'jowan_goss', what: 'A wet jersey', label: 'Give Jowan Goss what his brother knitted', lines: [['hero', 'He says that the rope had worn through.'], 'I had the knife in my hand! He would say that. He is lying.', 'He never could lie. Oh. He never could.', 'Three years, you wet bastard! And look at this. It has three sleeves!'] } ],
     end: ['It has rained the whole week. I have put the barrel under the gutter.'],
     pay: { gold: 1, xp: 1, thing: { name: 'The Bung', slot: 'amulet', text: 'He pulled it out of the barrel every night for three years. He says he will not be wanting it.' } },
-    hour: 'When it rains. There will be two of us.', flag: 't_full_barrel', after: ['Is that rain? Let it.'], book: 'Jowan Goss keeps a full barrel under the gutter, and a second cup beside it.' },
+    hour: 'When it rains. There will be two of us.', flag: 't_full_barrel', after: ['Is that rain? Let it.'], book: 'Jowan Goss keeps a full barrel under the gutter. He has looked at the end of the rope. He has not said what it looks like.' },
 
   // =========================================================================================== Ninth Bell
   // A woman who gathers eggs throws a penny into the sea every morning to have her boy back, and every evening somebody buys an egg with it.  Leaves: one would like to go home and look in on somebody.  A love story of two people and one coin.
@@ -178,9 +178,9 @@ export const QUESTS = [
     hour: 'First light. I am out throwing money away.', after: ['Brown ones are a penny. They have not gone up.'], book: 'Every morning Tamsin Kittow throws a penny into the sea, a little to the left. Every evening she earns one.' },
 
   // A drowned man comes home for supper nineteen years late, cannot eat, and asks a stranger to clear his plate while his wife is looking away.  Leaves: one laughs with a full mouth, and then cannot swallow.  A comedy at table.
-  // True: he never ate a turnip in his life; whoever leaves them gives her back a plate that she knows, and whoever does not has given himself away. Believed: an empty plate is the kind lie.  Two people act for each other, and the guest is the only one who eats. (Next to letter 5, which nobody mentions.)
+  // True: he never ate a turnip in his life; whoever leaves them gives her back a plate that she knows, and whoever does not has given himself away. Believed: an empty plate is the kind lie.  Two people act for each other, and the guest is the only one who eats. (Next to letter 5, which nobody mentions. It agrees with l_sure: he is there at nine, for a minute, and what came out of the sea he can eat.)
   { id: 't_supper', name: 'Somebody to Eat It', by: 'marrins_husband', at: 'ninth_bell', need: { felled: ['dawnwake'] },
-    offer: ['You eat, do you? The living generally do.', 'My wife kept supper hot for nineteen years. It runs out at my boots.', 'I get one minute. We have been at the same pie since Monday.', 'Sit by me, and when she turns to the stove, eat mine.'],
+    offer: ['You eat, do you? The living generally do.', 'My wife kept supper hot for nineteen years. It runs out at my boots.', 'A crab stays down. Pie does not. And I get one minute, at nine.', 'Sit by me, and when she turns to the stove, eat mine.'],
     yes: 'I am hungry.', no: 'I have eaten.',
     steps: [
       { do: 'stay', who: 'marrin_teague', sec: 12, label: 'Have supper with Marrin Teague', lines: ['Sit. I do not regret it, you know. People think I must.', ['marrins_husband', 'Very good, this.'], ['it', 'Under the table there is a small splash. Nobody looks down.']] },
@@ -192,16 +192,16 @@ export const QUESTS = [
     hour: 'A minute at a time. It adds up.', after: ['It is dumplings until Sunday. I am so sorry.'], book: 'Marrin Teague says that she does not regret it. She has begun to cook without turnips.' },
 
   // The harbour clerk wants the ninth bell to be on time; it has been seventeen late since it was recast.  Leaves: relief, and it is allowed to be loud.  A farce about punctuality, for those who know what is in the bell; and it drips.
-  // True: it is late because Mrs Strake was always late, and the drowned are glad of it: they do their hair meanwhile. Believed: a fault in the casting.  The names nobody may say aloud, their owners have written down themselves; and the clerk knows one of the hands.
+  // True: it is late because Mrs Strake was always late, and the drowned want it so: on the stroke they come up as they drowned, and late they come up with their hair done. Believed: a fault in the casting.  The names nobody may say aloud, their owners have written down themselves; and the clerk knows one of the hands.
   { id: 't_seventeen', name: 'Seventeen Late', by: 'perpetua_duly', at: 'ninth_bell', need: { done: ['t_came_home'] },
-    offer: ['Eight bells on the stroke. The ninth when it pleases.', 'Seventeen late, every time. I have it in columns.', 'The founder is back. I sent him a complaint, and he framed it.', 'The drowned wait on the stair, and they leak. Would you see to it?'],
+    offer: ['Eight bells on the stroke. The ninth is seventeen late. Every bloody time.', 'Until it rings, the drowned wait on my stair, and they leak.', 'And we never say who they are. A drowned name fetches him up.', 'I sent the founder a complaint. He framed it. Would you see to it?'],
     yes: 'I will speak to him.', no: 'Leave it late.',
     steps: [
-      { do: 'stay', who: 'jabez_strake', sec: 17, label: 'Wait for the ninth bell with Jabez Strake', lines: ['She was not at home. I looked in all the rooms.', 'I cannot hear it. I feel it in my teeth. Bite the rail.', ['hero', 'Seventeen late.'], 'She was seventeen late to the church. They had put the candles out.'] },
-      { do: 'listen', who: ['wet_lady', 'wet_gentleman'], label: 'Listen on the stair to those who wait', lines: [['wet_lady', 'Is that the bell?'], ['wet_gentleman', 'Not yet. You have time to do your hair. And the eel.'], ['wet_lady', 'It was so sudden before. I came up with a crab in my drawers.']], then: [['wet_lady', 'We have written a petition. The rest of us are at sea. Ask them hard.']] },
-      { do: 'take', what: 'a wet signature', n: 8, rate: .7, at: ['dawnwake', 'wreckers_cove'], label: 'Signatures of the drowned: {n} of {of}', then: [['it', 'One of them has signed twice. He had both hands free by then.']] },
-      { do: 'give', who: 'perpetua_duly', at: 'ninth_bell', what: 'A petition, wet through', label: 'Hand in the petition of the drowned', lines: ['Sixty names, and a finger. Somebody pressed too hard.', 'We never say a drowned name aloud. It brings them up the stair.', ['hero', 'They wrote them themselves.']] } ],
-    end: ['I read them, to myself. I know one of the hands.', 'I have had him down as due for eleven years.', 'Very well. I have ruled a column for it. Late, as usual.'], home: true,
+      { do: 'stay', who: 'jabez_strake', sec: 17, label: 'Wait for the ninth bell with Jabez Strake', lines: ['I cannot hear it. I feel it in my teeth. Bite the rail.', ['hero', 'Seventeen late.'], 'She was seventeen late to the church. They had put the candles out.'] },
+      { do: 'listen', who: ['wet_lady', 'wet_gentleman'], label: 'Listen on the stair to those who wait', lines: [['wet_lady', 'Is that the bell?'], ['wet_gentleman', 'Not yet. The founder\'s wife fell into the metal. She always did dawdle.'], ['wet_lady', 'Let her! If it rings on time, I come up just as I drowned.'], ['wet_lady', 'I did once. Eel in my hair, crab in my drawers. My husband waved.']], then: [['wet_lady', 'We have written a petition. The rest of us are at sea. Ask them hard.']] },
+      { do: 'take', what: 'a wet signature', n: 8, rate: .7, at: ['dawnwake', 'wreckers_cove'], label: 'Signatures of the drowned: {n} of {of}', then: [['it', 'One signature goes right off the page. You may have asked too hard.'], ['it', 'One held the pen for a long time. It is years since anybody asked.']] },
+      { do: 'give', who: 'perpetua_duly', at: 'ninth_bell', what: 'A petition, wet through', label: 'Hand in the petition of the drowned', lines: ['Sixty names, and a finger. I cannot read this out.', ['hero', 'They wrote them themselves. You need only look.']] } ],
+    end: [['it', 'She reads with her lips shut. At one line she stays.'], 'I have had him down as due for eleven years.', 'Very well. I have ruled a column for it. Late, as usual.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'A Petition for Lateness', slot: 'amulet', text: 'Sixty hands, all wet. Each of them has taken great trouble over the spelling.' } },
     hour: 'From half past six. I shall be there at twenty past.', after: ['It has not once been late for being late.'], book: 'The ninth bell is late by order of the harbour. The drowned have begun to come up with their hair done.' },
 
@@ -228,7 +228,7 @@ export const QUESTS = [
       { do: 'listen', who: ['alderman_vosper', 'wet_gentleman'], at: 'ninth_bell', label: 'Two gentlemen meet on the stair', lines: [['alderman_vosper', 'So windy, the day you fell in. My grandfather always said so.'], ['wet_gentleman', 'I was pushed, sir. I had just asked for the receipts.'], ['wet_gentleman', 'But you have all been so very correct with my change.']] } ],
     end: ['And?', ['hero', 'They ate the herring.'], 'Not one word, in my time or my father\'s.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'A Good Dry Hat', slot: 'helm', text: 'It was found on the quay seventy years ago, with nobody under it. Everybody remembers how windy it was.' } },
-    hour: 'Low tide, after dark. The seals and I.', after: ['It will be two barrels, from next year. I would not ask.'], book: 'The seals of Ninth Bell have been paid, and have nothing to add. The tax office is still to let.' },
+    hour: 'Low tide, after dark. The seals and I.', after: ['Two barrels, from next year. The fat one winked at me, the sod.'], book: 'The seals of Ninth Bell have been paid, and have nothing to add. The tax office is still to let.' },
 
   // A rope walker made four thousand ropes for hangings and one of them badly, on purpose, and wants to know who got it.  Leaves: cold, slowly.  The confession of a man who believes he is telling something to his credit.
   // True: somebody lived by it, and lay on the deck under his brother, who had the next one. Believed: one good deed among four thousand.  He remembers the next one as well. He was pleased with it.
@@ -250,7 +250,7 @@ export const QUESTS = [
     offer: ['Hold still. I do names on arms. Then we know whose body it is.', 'Two drunk friends had each other\'s names done. It was a joke.', 'Both drowned. One washed up, and was buried by his arm.', 'So Ness Pilling waits for a man in the churchyard. Would you tell her?'],
     yes: 'I will tell her.', no: 'Tell her yourself.',
     steps: [
-      { do: 'slay', at: 'wreckers_cove', where: 'far', foe: 'ap_boarder', name: 'Pilling, It Says on His Arm', size: 1.2, trait: 'hides', label: 'Find the one who was not washed up', rise: 'It says Pilling. I am TULLY! Nobody will read past the elbow!', fall: 'Tell Kate that I was held up.' },
+      { do: 'slay', at: 'wreckers_cove', where: 'far', foe: 'ap_boarder', name: 'Pilling, It Says on His Arm', size: 1.2, trait: 'hides', label: 'Find the one who was not washed up', rise: 'It says Pilling. I am TULLY! Nobody will read past the bloody elbow!', fall: 'Tell Kate that I was held up.' },
       { do: 'find', at: 'ninth_bell', what: 't_gravestone', as: 'wash', label: 'Find the grave with the wrong name', lines: ['Flowers in front. Behind, where nobody looks, a fresh slice of plum cake.'] },
       { do: 'stay', who: 'ness_pilling', sec: 12, label: 'Sit with Ness Pilling', lines: ['Sit down. Not there, that is his.', ['hero', 'He is in the churchyard.'], 'I know where he is. I washed him. He had a mole.', 'But Kate Tully had three small ones, and the harbour pays for a body.', 'So I said, poor Kate. And I went home and laid the table.'] } ],
     end: [['ness_pilling', 'On my arm, please. High up, where Kate will not see it.'], 'It hurts more there.', ['ness_pilling', 'Spell it right.']], home: true,
@@ -357,13 +357,13 @@ export const QUESTS = [
     who: 'augusta_merivale', hour: 'Mornings, please. I have not seen one for a while.', after: [['it', 'The bottle is empty. It stands where you put it.']], book: 'Miss Merivale was last seen walking away from the wreck in a straight line. She was not holding on to anything.' },
 
   // The commander of the Lampwardens sends her brother, who puts out every lamp on the coast, the one lamp that was to blame.  Leaves: one forgives two people, and neither of them has asked.  A trial without a word spoken in it.
-  // True: the wrong light his wife steered for was the lantern his sister had put in the kitchen window. She has carried it on her belt ever since. Believed: wreckers did it, and she sends him a keepsake.  He trims the wick.
+  // True: the wrong light his wife steered for was the lantern his sister had put in the kitchen window. She has carried it on her belt ever since. Believed: wreckers did it, and she sends him a keepsake.  He trims the wick, and it is the last thing he does: he is the guardian of the place, and the hero has just felled him.
   { id: 't_smoke', name: 'She Let It Smoke', by: 'judith_brask', at: 'the_lightless',
     offer: ['The man who puts out our lamps is my brother. I say it once.', 'His wife steered for the wrong lamp, and hit the rocks.', 'Since then he puts out all of them, so that none can be wrong.', 'Take him this one. Keep it lit. He will know it.'],
     yes: 'I will take him the lamp.', no: 'Not into that.',
     steps: [
       { do: 'carry', what: 'v_lantern', name: 'A small green lantern', rule: 'lit', to: 'end', label: 'Carry the lantern to Admiral Brask, lit', lines: { up: [['judith_brask', 'Do not trim it. It has always smoked like that.']], hurt: [['it', 'It gutters, and smokes, and comes up again.']], out: [['it', 'All over the ship they are shutting their eyes.']] },
-        then: [['admiral_brask', 'So it was our own kitchen window.'], ['it', 'He takes out the scissors. His burns are all on the inside of the hand.'], ['it', 'He trims the wick.']] } ],
+        then: [['it', 'He is down, and will not get up. He feels for his scissors.'], ['admiral_brask', 'So it was our own kitchen window.'], ['it', 'He trims the wick. Then he lies back.']] } ],
     end: ['Did he say anything?', ['hero', 'He trimmed it.'], 'It was my lamp. I put it in the window to guide her home.', 'He always said I let it smoke.'], home: true,
     pay: { gold: 2, xp: 2, thing: { name: 'Finger and Thumb', slot: 'gloves', text: 'With these he put out every lamp on the coast but one. The burns are all on the inside.' } },
     hour: 'From dusk until it is light. I owe that to a good many people.', flag: 't_trimmed', after: ['It burns quite clear now. I do not care for it.'], book: 'The lamps are lit again along the whole coast. There is a green one in a kitchen window, and nobody steers for it.' },

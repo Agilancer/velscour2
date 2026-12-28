@@ -27,7 +27,7 @@ export const PEOPLE = {
   kester_locket: { name: 'Kester Locket', job: 'Keeper of lost property', look: 'seventy-five, small, sleeve guards, three pairs of spectacles on strings, a label tied to everything he wears', k: 'old', model: 'folk_cael', is: 'npc_socket',
     say: ['You again. Forty swords, two of them twice. You leave things lying.', 'I have had your things for years. You never once came back for them.', '"Lost" is what people call it when they have stopped looking.', 'A leg on Monday. He had hopped off before I could write the label.'] },
   fourteen: { name: 'Mr Fourteen', job: 'Found, up platform, no label', look: 'thirty-one, broad, mild, very clean; the only man in the place whose coat fits, and a brass tag on a string round his neck', k: 'worker', model: 'folk_finn',
-    say: ['Umbrellas, forty. Teeth, nine. One gentleman left his wife.', 'Things like to be asked after. Even the umbrellas.', 'I sleep on the shelf. It is a very good shelf.'] },
+    say: ['Umbrellas, forty. Teeth, seven sets. One gentleman left his wife.', 'Things like to be asked after. Even the umbrellas.', 'I sleep on the shelf. It is a very good shelf.'] },
   clarrie_marchbank: { name: 'Clarrie Marchbank', job: 'Telegraph', look: 'forty, sharp, ink on her lip, a brass earpiece grown into her hair, and paper tape wound round one arm like knitting', k: 'worker', model: 'folk_ottilie', is: 'npc_enchant',
     say: ['I knew you were coming, stop. You were rude. I forgive you.', 'People ask me how it ends, stop. I say: it does.', 'It rains here tomorrow, stop. I have taken the washing in.'] },
   sabina_lathe: { name: 'Miss Sabina Lathe', job: 'Undertaker and mason, by the piece', look: 'forty-five, upright, grey dust to the elbows, a tape measure for a necklace, small boxes under her arm, one of them the size of a shoe', k: 'merchant', model: 'folk_ysabet', is: 'npc_infernal',
@@ -37,7 +37,7 @@ export const PEOPLE = {
   hugo_larkin: { name: 'Hugo Larkin', job: 'Carter', look: 'fifty-five, wide, red-cheeked, waistcoat too bright for the place; pushes an old cart with one new wheel', k: 'worker', model: 'folk_dain',
     say: ['All those carriages, standing there for me! You should have seen it.', 'I wave at every one of them. It might be him.', 'New wheel, that. Well. It was new then.'] },
   beattie_fell: { name: 'Beattie Fell', job: 'Leads the search', look: 'fifty, weathered, rope over one shoulder, a whistle between her teeth, boots laced to the knee; behind her always the same two men', k: 'guard', model: 'folk_brina',
-    say: ['Right. Boots, rope, whistle. Has anybody seen Walter? No? Good.', 'Give up? And what would we do with the rope?', 'Simon turned up. The bat did not keep all of him. Spirits are high.', 'We leave at six. We have never once overslept.'] },
+    say: ['Right. Boots, rope, whistle. Has anybody seen Walter? No? Good.', 'Give up? And what would we do with the rope?', 'Simon turned up. The bat kept some of him. He eats less now.', 'We leave at six. We have never once overslept.'] },
   mrs_pym: { name: 'Mrs Pym', job: 'Has mislaid her house', look: 'seventy, tiny, a hat with a cherry on it, a reel of thread in her hand; she rocks a little when she stands on firm ground', k: 'old', model: 'folk_hilda',
     say: ['It never asked for rent. I always thought that was delicate of it.', 'How do you people sleep here? Nothing moves.', 'Go in by the front. We never used the back door. We had standards.', 'If you see a hundred legs go by, those are mine.'] },
   // The three below keep their trades and want nothing: a town is also people who are only there. (The clerk's Little Amends may be used by whoever likes: a place that is on no map, singles only.)
@@ -82,7 +82,7 @@ export const PEOPLE = {
   broome_hanmer: { name: 'Broome Hanmer', job: 'Sergeant of the barrels', look: 'fifty, square, cracked lips, a tin cup on a chain; counts under his breath', k: 'guard', model: 'folk_gorm',
     say: ['Sixty barrels. I count them twice, and then I am thirsty.', 'She says he plays well. I say he plays over there.'] },
   amos_tull: { name: 'Amos Tull', job: 'Is taking his mother back', look: 'forty-five, very large, very careful; a carrying strap across the forehead, and a dent in his back the shape of a gravestone', k: 'worker', model: 'folk_bjorn',
-    say: ['It is not far now. It has not been far for a month.', 'I have had her on my back a month. It is like old times.'] },
+    say: ['It is not far now. It has not been far for a month.', 'I have had her on my back a month. It is like old times.', 'Father has eighty words on his. Pig of a man. None is Ann.'] },
   rolf_grice: { name: 'Rolf Grice', job: 'Is rich. Up to the elbows.', look: 'fifty, huge, scarlet, streaming with sweat, no eyebrows; both arms gold to the elbow, fingers stuck apart, and a gold seat to his trousers; he roars', k: 'merchant', model: 'folk_gorm',
     say: ['GOLD! Up to the elbows! I cannot get it off! I cannot even SCRATCH!', 'I sat down for one minute. My arse is worth four hundred!', 'My partner fell in whole. He is still setting. Half of him is mine!'] },
   // ---- only there if something was decided
@@ -245,7 +245,7 @@ export const QUESTS = [
     yes: 'I will look for Walter Spry.', no: 'After sixteen years?',
     steps: [
       { do: 'meet', who: 'walter_spry', at: 'depths_edge', where: 'far', label: 'Find Walter Spry', lines: ['Have you seen three people with a whistle? They are lost.', 'I find their fire every evening. It is always still warm.', ['hero', 'They are looking for you.'], 'For me? I know exactly where I am.'] },
-      { do: 'hold', who: 'walter_spry', where: 'far', sec: 45, label: 'Make him sit still', lines: ['Just sit? With THAT coming? And what do I do?', 'I could go as far as the corner! No? Behind you, then! No?', 'It is harder than looking. Being found.'] },
+      { do: 'hold', who: 'walter_spry', where: 'far', sec: 45, label: 'Make him sit still', lines: ['Just sit? With THAT coming? Are you off your bloody head?', 'I could go as far as the corner! No? Behind you, then! No?', 'It is harder than looking. Being found.'] },
       { do: 'wait', places: 1, label: 'Let them find each other' } ],
     end: ['We came round the corner, and there he sat. He said: you are late.', 'We did not know what to do with the mornings, after that.', 'So now we take turns at being lost.', 'Today it is Walter. We thought that we might start after lunch.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Three Blasts for Help', slot: 'amulet', text: 'Walter Spry\'s whistle, as good as new. He carried it for sixteen years, in case they should need him.' } },
@@ -261,19 +261,19 @@ export const QUESTS = [
     steps: [
       { do: 'lair', lair: 'hundred_legs', at: 'rustvein', where: 'far', label: 'Go into the house with a hundred legs', then: [['it', 'Behind the third bend hang curtains, eaten away as far as the sill.'], ['it', 'A lamp, and a small grave. Nothing has been eaten there at all.']] },
       { do: 'carry', what: 'v_barr_lantern', name: 'Mrs Pym\'s lamp', rule: 'lit', at: 'rustvein', where: 'way', to: 'end', label: 'Bring her lamp out through the Rustvein', lines: { up: 'It has been on the whole time, as she said.', hurt: 'It is out. She did leave it on.', out: 'Still burning.' } } ],
-    end: ['You have brought the lamp. Oh. Then it has stopped walking.', 'Mr Pym will find that very strange.', 'It held its mouth open for me that morning. It never had before.', 'I had plenty of thread.'], home: true,
+    end: ['You have brought the lamp. Oh. Then it has stopped walking.', 'Mr Pym will find that very strange.', ['it', 'She winds her thread back on the reel. It takes a while.'], 'It held its mouth open for me that morning. It never had before.', 'I had plenty of thread.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'Mrs Pym\'s Doormat', slot: 'shoulders', text: 'Two people have wiped their feet on it, and one large animal has swallowed it. It has kept its bristles.' } },
     hour: 'Between trains. When it is still I cannot sleep.', after: ['I put the lamp in the window. It might come by.'], book: 'Mrs Pym asked three landlords how often the house moves. She took the room over the line.' },
 
   // ================================================================================ the Deep Rail Mines and the First Furnace: two that know each other
 
   // A blind hauler wants his blind pony to stand under a bit of sky once.  Leaves: one describes the next sky one sees.  A very quiet tale about something to look at.
-  // True: she cost his brother (d_ledger says so, not this one). It is the pony that is led; he holds her collar.  Believed: "she cost a great deal" is a price.
+  // True: she cost his brother (d_ledger says so, not this one). It is the pony that is led, and he walks beside her.  Believed: "she cost a great deal" is a price.
   { id: 'd_pony', name: 'Something to Look At', by: 'enoch_tarn', at: 'rail_mines',
     offer: ['This is Duchess. No eyes. You do not need any, down here.', 'Twenty-six years round and round. And she cost a great deal.', 'I should like her to have had something for it.', 'By the lift you can see the sky, they say. Would you take us?'],
     yes: 'Walk on, both of you.', no: 'It is only sky.',
     steps: [
-      { do: 'lead', who: 'duchess', where: 'gate', to: 'end', label: 'Bring Duchess to the lift, and Enoch with her', lines: { up: [['enoch_tarn', 'Walk on, Duchess. She likes it if you talk.']], on: [['enoch_tarn', 'Good evening. ...A prop. I beg its pardon.'], ['enoch_tarn', 'She has stopped. Then something is there. Wait. ...There. Hear it?'], ['enoch_tarn', 'She says there is a step. There. She is never wrong.']], fear: 'Ears flat. She has put herself in front of him.', out: [['enoch_tarn', 'It is cooler here. Go on. Tell her what it looks like.']] } },
+      { do: 'lead', who: 'duchess', with: ['enoch_tarn'], where: 'gate', to: 'end', label: 'Bring Duchess to the lift, and Enoch with her', lines: { up: [['enoch_tarn', 'Walk on, Duchess. She likes it if you talk.']], on: [['enoch_tarn', 'Good evening. ...A prop. I beg its pardon.'], ['enoch_tarn', 'She has stopped. Then something is there. Wait. ...There. Hear it?'], ['enoch_tarn', 'She says there is a step. There. She is never wrong.']], fear: 'Ears flat. She has put herself in front of him.', out: [['enoch_tarn', 'It is cooler here. Go on. Tell her what it looks like.']] } },
       { do: 'stay', who: 'enoch_tarn', where: 'end', sec: 14, label: 'Tell them what the sky looks like', lines: [['hero', 'It is round, and as big as a penny. Grey, mostly.'], ['enoch_tarn', 'Grey. Hear that? That is the good sort.'], ['hero', 'There is a bird in it, going round.'], ['enoch_tarn', 'Round? Then she will know what that is.']] } ],
     end: ['I am having this written. She went on Sunday, standing up.', 'She had her nose in the air. She never used to.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Worn on the Left', slot: 'boots', text: 'Boots nailed with a pony\'s shoes, thin on one side from twenty-six years of going round. They pull a little to the left.' } },
@@ -302,7 +302,7 @@ export const QUESTS = [
     yes: 'I will stand here.', no: 'It is somebody else.',
     steps: [
       { do: 'stay', who: 'isaura_venn', where: 'gate', sec: 15, label: 'Stand beside her', lines: ['I had thought you would be somebody. Of mine, I mean. Forgive me.', 'Look. She is getting up. She is taking your arm.', 'Is that all? Twenty-eight years, and I was being shown out.'] },
-      { do: 'lead', who: 'isaura_venn', to: 'end', label: 'Go out the way the glass goes', lines: { up: 'Not that way. In the glass we turned left.', on: ['I know this part. I have only seen it from behind.', 'There is to be a draught here. There it is.'], fear: 'This was not in the glass.', out: 'It stops here. I never saw any further than this.' } } ],
+      { do: 'lead', who: 'isaura_venn', to: 'end', label: 'Go out the way the glass goes', lines: { up: 'Not that way. In the glass we turned left.', on: ['I know this part. I have only seen it from behind.', 'There is to be a draught here. There it is.'], fear: 'This was not in the glass! I should have brought something heavy!', out: 'It stops here. I never saw any further than this.' } } ],
     end: ['I have taken a room. It has no mirror.', 'This morning I had my hair cut off. I had not seen that coming.'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Glass That Is Late', slot: 'offhand', text: 'It shows whoever holds it as they were a moment ago. She left it behind, and did not look to see how she had taken it.' } },
     hour: 'Put me down anywhere. I have no idea what I shall be doing.', after: ['Do not tell me how it looks. I want to be surprised.'], book: 'Isaura Venn bought a hat in passing, without having known that she would. She says that it was terrifying.' },
@@ -310,12 +310,12 @@ export const QUESTS = [
   // A dwarf woman wants the man at the next chain to sit down for once, and he will not ask.  Leaves: one looks at the clock differently.  A tale in which nothing goes wrong.
   // True: he comes back, and early.  Believed, by everybody there and by the reader: whoever hands over a chain for a quarter of an hour has seen the last of somebody. (His father was told a quarter of an hour, too.)
   { id: 'd_quarter', name: 'A Quarter of an Hour', by: 'hulda_sixt', at: 'rustvein',
-    offer: ['We hold the wound open with chains. If it heals, we starve.', 'Chain five is Fyfe. He has not sat since his father fell over.', 'He will not ask. He stands in a puddle, and says the rock sweats.', 'So I am asking.'],
+    offer: ['We hold the wound open with chains. If it heals, we starve.', 'Chain five is Fyfe. He has not sat since his father fell over.', 'He will not ask. He pisses where he stands, and says the rock sweats.', 'So I am asking.'],
     yes: 'I will hold it for him.', no: 'It is his chain.',
     steps: [
       { do: 'meet', who: 'brock_fyfe', where: 'gate', label: 'Offer to hold chain five', lines: ['It is my shift.', ['hero', 'A quarter of an hour.'], 'That is what they told my father, when he took it.', '...A quarter. I shall wash my face.'] },
       { do: 'hold', what: 'v_oss_winch', where: 'gate', sec: 60, of: ['slag_giant', 'cinder_widow', 'kiln_husk'], label: 'Hold chain five until he is back', lines: [['it', 'It pulls like somebody who wants to sleep. And things climb out.'], ['hulda_sixt', 'They never do come back, you know. I ought to have said.'], ['brock_fyfe', 'I will have that now. Thank you.']], then: [['hero', 'There were three minutes left.'], ['brock_fyfe', 'I know. I could not think what to do with them.']] } ],
-    end: ['He sat in his father\'s chair. He was the first who ever had.', 'Now he says he could hold two, and would I like ten minutes.', 'I shall have to think what for.'], home: true,
+    end: ['He sat in his father\'s chair. He was the first who ever had.', 'Now he says he could hold two, and would I like ten minutes.', 'Ten minutes! I have already moved the bucket.'], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'Three Minutes Left', slot: 'ring', text: 'A link of chain five, filed to fit a finger. It still pulls a little, always towards the same chair.' } },
     hour: 'Ten minutes. I have them now. I may as well use them.', after: ['I went and stood at a window. It was ten minutes exactly.'], book: 'At the Wound they sit down in turns now. It has not healed.' },
 
@@ -327,7 +327,7 @@ export const QUESTS = [
     steps: [
       { do: 'follow', label: 'Look for what came in: {n} of {of}', signs: [['t_clay_jar', 'A jar of pickled onions, empty. The lid has been licked.'], ['h_sacks', 'A sack of stolen crowns. Somebody has been sick in the best one.'], ['h_bench', 'Dolly\'s belt. It has two new holes in it.'], ['v_oss_bundle', 'A sock in gold thread. It would fit a thumb.']] },
       { do: 'meet', who: 'dolly_pocket', where: 'gate', label: 'Ask Dolly about the sock', lines: ['Four nights I have said: Jem, I have to tell you something.', 'And he says: hush, it is listening. I had to sit down on a king.', ['hero', 'That makes three.'], 'Yes. So who is it that has been holding my wool?'] },
-      { do: 'slay', foe: 'shroud_warden', name: 'The One Who Held the Wool', title: 'Very still, for four nights', size: 1.1, trait: 'hides', where: 'side', rise: 'Do not get up. You will drop a stitch.', fall: 'I only came in to look. There are two in there.', label: 'Find the one who held the wool' } ],
+      { do: 'slay', foe: 'shroud_warden', name: 'The One Who Held the Wool', title: 'Very still, for four nights', size: 1.1, trait: 'hides', where: 'side', rise: 'Do not get up. You will drop a stitch.', fall: 'The dead are not counted, dear. There are two. In there.', label: 'Find the one who held the wool' } ],
     end: ['Did you find it? Is it dead?', ['hero', 'One of them.'], 'There are more? Have they got teeth?', ['hero', 'Not yet.'], ['dolly_pocket', 'Jem. Come and sit down.']], home: true,
     pay: { gold: 1, xp: 1, thing: { name: 'A Very Small Sock', slot: 'amulet', text: 'Gold thread, out of a king\'s shroud. She is knitting the other three. ...The other three?' } },
     hour: 'Nights. Dolly says we shall be up anyway. She will not say why.', after: ['I have told all the statues. Every one of them held out a hand.'], book: 'On the way out the voice at the door said four again. It sounded pleased.' },
@@ -340,8 +340,8 @@ export const QUESTS = [
     offer: ['They make the losers into swords here. I should like to be a kettle.', 'Then I could be in my daughter\'s kitchen, and of some use.', 'I have lost two sons here. They say it has to be a fight.', 'Would you have a word with somebody? I have been here three weeks.'],
     yes: 'I will see about a kettle.', no: 'Go home.',
     steps: [
-      { do: 'take', what: 'a helmet that holds water', n: 3, of: ['forge_knight'], rate: .5, label: 'Helmets: {n} of {of}. Try them for leaks', then: [['it', 'The first leaks at the eyes. The second still has somebody in it.'], ['it', 'The third one holds four cups. Somebody has knitted it a lining.'], ['thirza_oakes', 'That is Denny\'s. I knitted that. He had such a large head.']] },
-      { do: 'order', where: 'way', things: ['h_forge', 'h_anvil', 'h_trough'], rhyme: 'Over the door is scratched: heat it, hit it, drown it.', wrong: 'kiln_husk:2', label: 'Make a kettle of it', then: [['it', 'It has a handle, and one ear. It pours a little to the left.']] } ],
+      { do: 'take', what: 'a helmet that holds water', n: 3, of: ['forge_knight'], rate: .5, label: 'Helmets: {n} of {of}. Try them for leaks', then: [['it', 'The first leaks at the eyes. The second still has somebody in it.'], ['it', 'The third one holds four cups. Somebody has knitted it a lining.'], ['thirza_oakes', 'That is Denny\'s. I knitted that. He had such a large head.'], ['thirza_oakes', 'Well. He always wanted to be of use, too. Go on. Not too hot.']] },
+      { do: 'order', where: 'way', things: ['h_forge', 'h_anvil', 'h_trough'], rhyme: 'Over the door is scratched: heat it, hit it, drown it.', wrong: 'kiln_husk:2', label: 'Make a kettle of it', then: [['thirza_oakes', 'It pours a little to the left. So did Denny. I mopped for years.']] } ],
     end: ['I am home. I took her the kettle. She has one.', 'I said: not like this. This one is your brother.', 'He boils over when nobody is looking. He always did.'],
     pay: { gold: 1, xp: 1, thing: { name: 'The Second One Leaked', slot: 'helm', text: 'A forge knight\'s helmet with half a handle on it. It would have made three cups, and a puddle.' } },
     hour: 'Mornings, until it boils.', after: ['I am only visiting. The queue is no shorter.'], book: 'Thirza Oakes wanted to be a kettle. She has come as near to it as anybody can. He whistles.' },

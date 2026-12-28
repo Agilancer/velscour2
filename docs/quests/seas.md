@@ -252,7 +252,7 @@ In the book: *Marrin Teague says that she does not regret it. She has begun to c
 
 **Perpetua Duly:** Eight bells on the stroke. The ninth is seventeen late. Every bloody time.  
 **Perpetua Duly:** Until it rings, the drowned wait on my stair, and they leak.  
-**Perpetua Duly:** And nobody may say who they are. A drowned name, said aloud, brings him up.  
+**Perpetua Duly:** And we never say who they are. A drowned name fetches him up.  
 **Perpetua Duly:** I sent the founder a complaint. He framed it. Would you see to it?
 
 **[ I will speak to him. ]** or [ Leave it late. ]
@@ -263,7 +263,7 @@ In the book: *Marrin Teague says that she does not regret it. She has begun to c
    **Jabez Strake:** She was seventeen late to the church. They had put the candles out.
 2. **Overhear**: Listen on the stair to those who wait
    **A Lady on the Stair:** Is that the bell?  
-   **A Gentleman in Taxes:** Not yet. It is the founder's wife. She fell into the metal, and she dawdles.  
+   **A Gentleman in Taxes:** Not yet. The founder's wife fell into the metal. She always did dawdle.  
    **A Lady on the Stair:** Let her! If it rings on time, I come up just as I drowned.  
    **A Lady on the Stair:** I did once. Eel in my hair, crab in my drawers. My husband waved.
    **A Lady on the Stair:** We have written a petition. The rest of us are at sea. Ask them hard.

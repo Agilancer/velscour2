@@ -66,3 +66,25 @@
 | comedy | what falls out of the drowned; hush fish; the purser | Done, in small talk |
 | brief | a boaster | Isaac Breck: "Fourteen ships! One lantern and a cow!" |
 | canon | the Sky's flag `y_davy` | Read. Davy Dram has come to see the sea |
+
+## After round two
+
+Still nobody has played these: the examiner has read every quest on paper.
+
+| id | who asked | what was done |
+|---|---|---|
+| `t_seventeen` | story and bus REJECT | Done, both. The rule of the names is in the offer; the stair says why they want it late; his wife and the empty rooms are out of the first step; she reads the last page in silence |
+| `t_seventeen` | comedy: the signature | Done, and after it the one who holds the pen for a long time |
+| `t_how_late` | bus: say once that she is in the bell | Done, in `t_seventeen`, by a drowned gentleman. `t_how_late` itself is hands off |
+| `t_supper` against `l_sure` | story: a minute, or a guest at table? | Done here: one minute, at nine; a crab stays down, pie does not |
+| `t_smoke` | design: a corpse trims the lamp | Done in words: he is down and dying, and it is the last thing he does. Nothing has to be built for it |
+| `t_barrel` | story: leave the doubt in | Done, in the book |
+| `t_barrel` | design: every blow should tip the barrel | Not done: engine (`hold`) |
+| `t_heath` | comedy: one cow in two books of wreckers | Done, both idle lines |
+| `t_heath` | bus: the wet ones should ask there and then | Left. Story gave the end a 9, and five lines are the most; they ask in the small talk after it |
+| `t_told_apart` | story: Kate should have heard that he was held up | Not done: engine. The small talk of a person cannot wait for a quest unless they gave it |
+| `t_told_apart`, `t_barrel`, `t_seals`, `t_seventeen`, Isaac Breck | a foul mouth in a harbour | Done |
+| book | nine | Gone from the heath, the treaties and the rope. The ninth bell, the nineteen years of letter 5 and the nine in the boat stay |
+| `t_came_home`, `t_one_bad`, `t_tonight`, `t_launch`, `t_washing` | comedy: hands off | Left |
+| `t_still` | bus: five steps for one stone | Left. The last line pays |
+| book | open sea, a storm, somebody who is drowning now; a quest for Isaac Breck | Not done: a new deed and a new quest |

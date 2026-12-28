@@ -84,3 +84,25 @@
 | design | nobody in Blackwick is a step too far forward | Not done. A town has no fights |
 | comedy | the pies; by the piece | Done, in small talk of Quill, Wilf, Basting and Miss Lathe |
 | brief | "one" for I and you | Gone from everything that is said |
+
+## After round two
+
+Still nobody has played these: the examiner has read every quest on paper.
+
+| id | who asked | what was done |
+|---|---|---|
+| `d_pony` | design REJECT: no Enoch | Done with the new `with: ['enoch_tarn']`. |
+| `d_pony` | a pony for a body | Not done: a model is wanted |
+| `d_kettle` | story: nobody asks her | Done, word for word |
+| `d_kettle` | comedy: the one ear | Done: "So did Denny. I mopped for years." |
+| `d_three` | story: the sum; bus: slower | Done in his last words: "The dead are not counted, dear. There are two. In there." Said by Dolly it would give the end away |
+| `d_quarter` | comedy, bus: one joke too many | Done. The bucket, and he pisses where he stands, so that one knows what it is for |
+| `d_beside` | comedy | Done |
+| `d_inside` | bus: a breath before the last lines | Done. She winds her thread |
+| `d_lost` | comedy: spirits are high, once too often; clean mouths | Done, both |
+| `d_stone` | too much tact | Amos has a word to say about his father, in small talk |
+| `d_dont` | story: nothing more may go in | Kept to |
+| `d_stopped` | design: a line that counts | It counts already: seven, eight, eleven. Hands off |
+| `d_ledger`, `d_trumpet`, `d_cat`, `d_hand` | comedy: hands off | Left |
+| book | eleven, as elsewhere nine | Left: the minutes are letter 6, the words are thirty years of evenings, the coats are the title |
+| book | the wrong side of the white line; the dark; Rolf Grice's quest | Not done: a town has no fights, nothing puts out the hero's own light, and a new quest was not asked for |

@@ -66,3 +66,26 @@
 | comedy | who has had this water before | Done, in small talk |
 | canon | Soft Ned, Dilys Sheet | Soft Piran, Minnie Sheet |
 | brief | "one" for I and you | Gone from everything that is said |
+
+## After round two
+
+Still nobody has played these: the examiner has read every quest on paper.
+
+| id | who asked | what was done |
+|---|---|---|
+| `s_directly_2` | design and bus REJECT | Done, both. The offer says first whose noose it is and then what the paper is for; there is a lady under the awning; and the hero is asked: a cloud, or read it to him. Told, he says: "Thank you. Most people tell me that there was a cloud." New flag `directly_told` |
+| `s_directly_3` | follows from it | One line has two forms, by `directly_told` |
+| `s_directly_3` against `s_crowns` | story: put to bed at 32, ordering crowns at 40 | Done in `s_crowns`: "They all got up again, to see who had." It is said only to whoever did put them to bed |
+| `s_goose` | design REJECT: four posts alike, and scolded for succeeding | Done. Angel, king, post, stones. He is pleased now, and there is a nail on it |
+| `s_goose` | bus: what was last month's picture? | Done: "Last month it was a cock. Not the bird." |
+| `s_directly` | story, bus: the name comes last | Done. The card still says only "back directly": it is the title |
+| `s_evening` | story: one look at the well | Done |
+| `s_late`, `s_tick`, `s_note` | comedy: three lines | Done. The organist plays in the scene; four million, not nine |
+| `s_supper` | clean mouths; design: a sound for a wrong thing | "Bugger the sum!" The sound: not done, engine (`order` without `wrong` has none of its own) |
+| `s_rest`, `s_bones` | clean mouths; thirst | They stink; two dead hands hold one empty bottle |
+| `s_parasol`, `s_rings` | comedy: "tell nobody", toes | One "tell nobody" less; the toes are gone from Barty's small talk |
+| idle | comedy, bus: heat, thirst; the third well in every mouth | Neville peels, Clemence has sweated through her veil, a camel spits in Ruda's mouth. Two of them no longer speak of the well |
+| book | nine | Gone where it was free: Zahra's years, the beer, the beds, Perkin's sleep, the tooth puller |
+| `s_purse`, `s_eye` | comedy: hands off | Left |
+| `s_crowns` | story: the touchstone is a fight for its own sake | Left. "I had thought that I was gold" is worth it |
+| book | all four: the sun as an enemy, hurry to the shade | Not done: engine. No step knows heat |

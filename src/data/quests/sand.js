@@ -4,12 +4,12 @@
 //
 // For whoever writes the next books:
 // · DIRECTLY (s_directly, s_directly_2, s_directly_3) is meant for the last land. He is the one of whom the Sultan Who Sent Somebody wrote "My man will be with you directly" (STORY 8), and he has read his own name out of that sentence. Nobody was ever sent. He went.
-//   In the sand it is never said to whom. Whoever writes the Castle may let him arrive: he has a cushion, half a lunch, and a hard-boiled egg that he has kept for the gentleman for a thousand years. Flags: directly_sent (he has been met), directly_knew (he has told the hero that he always knew).
+//   In the sand it is never said to whom. Whoever writes the Castle may let him arrive: he has a cushion, half a lunch, and a hard-boiled egg that he has kept for the gentleman for a thousand years. Flags: directly_sent (he has been met), directly_knew (he has told the hero that he always knew), directly_told (the hero read the sheet to him in s_directly_2).
 // · table_north: Micah Trestle has let a laid table down the well of Herrington Hollow, and sits behind the spices with Zahra since.
 // · crown_each: every one of the ten kings has a crown of his own now, and thinks that he alone has it.
 // · eye_broken / eye_kept: does anybody still keep an eye on the third well? (Ansel Crank at the wheel says it, at the gate of the Oasis.) · amber_kept / amber_down · perkin_counts / perkin_told
 export const PEOPLE = {
-  // ---- Sunscorch Oasis. Each has an answer about the third well, and no two the same.
+  // ---- Sunscorch Oasis. Most have an answer about the third well, and no two the same.
   dessa_dipper: { name: 'Dessa Dipper', job: 'Water, by the mouthful', look: 'woman of seventy-eight, small and very straight under a yoke with two water skins, wet hem, a brass measure on a string; she watches your throat', k: 'merchant', act: ['stand', 'talk'],
     say: ['A copper the mouthful. Twopence if nobody has had it before.', 'From the third well I do not sell. It has a customer.', 'My grandson has gone for hard water. He will believe anything.'], model: 'folk_hilda', is: 'npc_alchemist' },
   hendry_fuller: { name: 'Hendry Fuller', job: 'Has something for the water seller', look: 'man of fifty burnt black by the sun, neat rags, a slate round his neck, lips pressed shut, both cheeks as round as apples', k: 'worker', act: ['stand', 'wave'],
@@ -19,7 +19,7 @@ export const PEOPLE = {
   vetch_amory: { name: 'Vetch Amory', job: 'Glass, ground fine', look: 'thin man of forty, leather apron white with glass dust, a patch over the left eye, the right one red from want of sleep', k: 'worker', act: ['polish', 'peer'],
     say: ['A good glass shows what is there. I make them a little worse now.', 'Do not lean over the third well. One of us is enough.'], model: 'npc_socket', is: 'npc_gems' },
   neville_noon: { name: 'Neville Noon', job: 'Shade, by the hour', look: 'stout man of seventy in a striped coat, twelve furled parasols on his back like quills, ink on his fingers; he always stands in the sun himself', k: 'merchant', act: ['count', 'talk'],
-    say: ['That is not shade. That is next to shade. Half price.', 'It washes up, down the third well. I wish that my tenants did.'], model: 'folk_tomas' },
+    say: ['That is not shade. That is next to shade. Half price.', 'I peel. The long strips I put by. They are good for tying things.'], model: 'folk_tomas' },
   obed_rest: { name: 'Obed Rest', job: 'Gravedigger, nothing to do', look: 'big slow man of forty-five, clean hands, sand to the knees, a spade worn as thin as a spoon, a towel over one arm', k: 'worker', act: ['stand', 'chop'],
     say: ['I lay them down whole. They get up in whatever order it comes.', 'I wash them in Dessa\'s water. She asks for it back.', 'The third well is deeper. I do not like it. Somebody is showing off.'], model: 'folk_dain' },
   hesper_slant: { name: 'Hesper Slant', job: 'Reads pegs, one hour a day', look: 'lean woman of fifty-five, hair cropped on the left so that it throws no shade, wax tablets at her belt, one cheek burnt and the other pale', k: 'merchant', act: ['read', 'peer2'],
@@ -29,7 +29,7 @@ export const PEOPLE = {
   hal_merriday: { name: 'Hal Merriday', job: 'Getting married', look: 'wiry man of sixty with the legs of a runner, a wine-red wedding coat let out with four different cloths, sandals worn through, a dry flower in the buttonhole', k: 'worker', act: ['stand', 'wave'],
     say: ['It will be Friday. It is always going to be Friday.', 'Our wedding supper went down the third well. It was getting cold.'], model: 'npc_gamble' },
   clemence_pew: { name: 'Clemence Pew', job: 'Waiting, in the front row', look: 'woman of fifty-nine in a veil gone yellow, upright in a pew among bones, a bag on her knees with both hands on it', k: 'old', act: ['sit'],
-    say: ['I kept his place. People would have sat in it.', 'The organist played on for a week. It was his elbow, mostly.'], model: 'folk_agnes' },
+    say: ['I kept his place. People would have sat in it.', 'I sweated clean through this veil, the first summer. Now it stands up alone.'], model: 'folk_agnes' },
   // ---- the man who was sent
   directly: { name: 'Directly', job: 'Sent by somebody', look: 'old servant, thin and very upright, white gloves gone grey, a cushion under one arm, a small lunch tied up with string, a folded paper in the breast pocket; he dusts a thing before he sits on it', k: 'old', act: ['stand', 'peer2'],
     say: ['Forgive me. You would not happen to be waiting for somebody?', 'It was only to be the hour. I am so sorry to be late.'], model: 'folk_perrin' },
@@ -55,7 +55,7 @@ export const PEOPLE = {
     say: ['It was as big as me when I set out. It always is.', 'Where I come from they think that it is a story. Hard water.'], model: 'folk_finn' },
   // ---- at the gates and on the roads of the land
   ruda_hock: { name: 'Ruda Hock', job: 'Camel surgeon', look: 'stocky woman of forty, arms bare to the shoulder, a needle as long as a hand behind one ear, tar on everything', k: 'worker', act: ['warm', 'stand'],
-    say: ['It is one stitch. The last one did not complain. He was a camel.', 'No beast drinks from the third well. No beast will say why.'], model: 'folk_rowena', is: 'npc_socket' },
+    say: ['It is one stitch. The last one did not complain. He was a camel.', 'A camel spat in my mouth at noon. I said thank you.'], model: 'folk_rowena', is: 'npc_socket' },
   private_hobb: { name: 'Private Hobb', job: 'On the noon watch', look: 'legionary dead for a thousand years and dried brown, scale shirt, tall shield, one hand over his eyes; his shadow is a spot between his boots', k: 'guard', act: ['stand', 'peer2'],
     say: ['All quiet. My nose came off at noon. It is still noon.', 'It is a good post. It gets the sun.'], model: 'folk_hale' },
   ada_winnow: { name: 'Ada Winnow', job: 'Holds a parasol', look: 'woman of seventy, brown and dry as a date, a faded striped parasol held out at arm length over a block of amber and never over herself; the right arm is twice as thick as the left', k: 'old', act: ['stand'],
@@ -67,11 +67,11 @@ export const PEOPLE = {
   letty_skerritt: { name: 'Letty Skerritt', job: 'Married to that one there', look: 'woman of fifty in a good bonnet, a basket on her arm, dry to the hem; she stands in a finger of water, and the water has not noticed', k: 'worker', act: ['stand', 'argue'],
     say: ['I only went for help. Four years, you great lump!', 'It was further than it looked. Everything is, here.'], model: 'folk_nell' },
   barty_skerritt: { name: 'Barty Skerritt', job: 'Said that he would wait', look: 'man of fifty-five, hat held in both hands, white salt in steps from his boots to his knees, and later to his belt', k: 'worker', act: ['stand'],
-    say: ['I said that I would wait here.', 'It is quite comfortable. It has had my toes. I do not miss them.'], model: 'folk_ferris' },
+    say: ['I said that I would wait here.', 'It is quite comfortable. Below the knee I have no opinion.'], model: 'folk_ferris' },
   perkin_dozen: { name: 'Perkin Dozen', job: 'Counting', look: 'small unshaven man, eyes like two holes in a cloth, a knotted rope that runs off behind him out of sight, lips always moving', k: 'worker', act: ['count'],
-    say: ['...and nineteen. I go between two ticks. It has made me very quick.', '...and twenty. That was a good one.'], model: 'folk_tobin' },
+    say: ['...and four. I go between two ticks. It has made me very quick.', '...and five. That was a good one.'], model: 'folk_tobin' },
   perkin_slept: { name: 'Perkin Dozen', job: 'Not counting', look: 'the same man shaved, and without the rope', k: 'worker', act: ['sit', 'stand'],
-    say: ['Nine hours. I dreamt that somebody else was doing it.', 'I went back to look. It has not missed me.'], model: 'folk_tobin' },
+    say: ['Ten hours. I dreamt that somebody else was doing it.', 'I went back to look. It has not missed me.'], model: 'folk_tobin' },
   mungo_dale: { name: 'Mungo Dale', job: 'Owes Linus a copper', look: 'old gentleman in a quilted green gown in the painted doorway of a tomb, waving a handkerchief across the gorge', k: 'old', act: ['wave', 'stand'],
     say: ['I owe him. It is the one thing that I am sure of.', 'There is Linus. Wave, would you? I would not like him to think.'], model: 'folk_halric' },
   linus_coll: { name: 'Linus Coll', job: 'Owes Mungo a copper', look: 'old gentleman in the same gown in red, in the doorway opposite', k: 'old', act: ['wave', 'stand'],
@@ -90,7 +90,7 @@ export const PEOPLE = {
   will_hindmost: { name: 'Will Hindmost', job: 'Walks last', look: 'last of the same row, veil pushed up on his forehead, a fistful of the coat in front', k: 'church', act: ['stand', 'peer2'],
     say: ['I can see, you know. I steer him from back here, by the coat.', 'Do not tell him. He is so proud of it.'], model: 'folk_ferris' },
   minnie_sheet: { name: 'Minnie Sheet', job: 'Makes the beds', look: 'thin woman in a grey apron, arms full of linen, a candle that burns black', k: 'worker', act: ['warm', 'stand'],
-    say: ['Nine hundred beds every night. Nobody has ever complained. That worries me.', 'The hours after midnight nobody wanted. I knew them already. I had twins.'], model: 'folk_agatha' },
+    say: ['Four hundred beds every night. Nobody has ever complained. That worries me.', 'The hours after midnight nobody wanted. I knew them already. I had twins.'], model: 'folk_agatha' },
 };
 
 export const HALTS = {
@@ -134,7 +134,7 @@ export const QUESTS = [
     offer: ['Would you hold his arm? He is nearly finished.', 'My husband. I buy him back from the road, a bit at a time.', 'Bones lie there the way that they were going. Everybody knows that.', 'I want the right hand. And look which way it points.'],
     yes: 'I will look for the hand.', no: 'Not I.',
     steps: [
-      { do: 'find', what: 'v_bones', n: 4, where: 'way', as: 'dig', at: 'caravan_road', wakes: 'tomb_shield:2', label: 'Right hands along the road: {n} of {of}', lines: ['A right hand. It points to the town. No ring.', 'Another. It has hold of a wooden camel, for somebody at home.', 'Two at once, and both were going to the town. No ring.', 'A ring. This one points the other way. It had been running.'], then: [['hero', 'He was leaving.']] },
+      { do: 'find', what: 'v_bones', n: 4, where: 'way', as: 'dig', at: 'caravan_road', wakes: 'tomb_shield:2', label: 'Right hands along the road: {n} of {of}', lines: ['A right hand. It points to the town. No ring.', 'Another. It has hold of a wooden camel, for somebody at home.', 'Two, with one empty bottle. Both were going to the town. No ring.', 'A ring. This one points the other way. It had been running.'], then: [['hero', 'He was leaving.']] },
       { do: 'give', who: 'merle_tamarisk', what: 'a right hand', at: 'sunscorch_oasis', label: 'Bring her the hand', lines: ['There you are, you old fool.'] },
       { do: 'choose', title: 'And? Which way did it point?', opts: [
         { name: 'Towards the town', line: 'It is what a kind person would say.', usual: true, say: [['merle_tamarisk', 'Yes. So they all say.'], ['merle_tamarisk', 'Eleven people have brought me bits of him. All of them kind.']] },
@@ -171,7 +171,7 @@ export const QUESTS = [
       { do: 'choose', title: 'She is seventy. The sun is not.', lines: [['ada_winnow', 'My arms are going. I have until spring, perhaps.'], ['ada_winnow', 'If he comes out he has one breath. I have seen his back.']], opts: [
         { name: 'Keep the shade up', line: 'He stays nineteen. Somebody will have to hold it after her.', usual: true, flag: 'amber_kept', say: [['ada_winnow', 'Then I shall not know which word it was.'], ['ada_winnow', 'Well. I have got used to both.']] },
         { name: 'Take it down', line: 'He will finish the word. There will not be many more.', flag: 'amber_down', say: [['it', 'It runs off him like honey, and he draws his breath.'], ['col_winnow', 'Move!'], ['col_winnow', 'Did she get away? There was a woman here.'], ['ada_winnow', 'She did. She is quite safe.']], end: ['She brought it back herself. I charged her for the afternoon.', 'One copper. She had it ready.'], hour: 'Afternoons. My arms are free.', book: 'Ada Winnow has moved, as she was told. She lives by the second well now, and sits in the sun.' } ] } ],
-    end: ['And my parasol?', ['hero', 'She needs it.'], 'I have sent a second one, and a boy with a chair. Tell nobody.'],
+    end: ['And my parasol?', ['hero', 'She needs it.'], 'I have sent a second one, and a boy with a chair. I deny it.'],
     pay: { gold: 1, xp: 1, thing: { name: 'An Afternoon of Shade', slot: 'shoulders', text: 'Cut from an old parasol. The pole has a hollow in it, where one hand has held it for forty years.' } },
     who: 'ada_winnow', hour: 'Afternoons. I have my arm up anyhow.', after: ['Old women sit free now. It is a rule. I was against it.'], book: 'Two people hold a parasol over a boy in the Amber Wastes now. One of them is paid for it by Neville Noon, who denies it.' },
 
@@ -184,7 +184,7 @@ export const QUESTS = [
       { do: 'slay', foe: 'tomb_shield', name: 'The Sergeant of the Noon Watch', size: 1.35, trait: 'shell', where: 'side', at: 'golden_expanse', label: 'Ask the noon watch who is tired', rise: 'Nobody here is tired! It is noon!', fall: 'And what comes after it?' },
       { do: 'lead', who: 'private_hobb', where: 'side', to: 'end', label: 'Bring him out of the noon', lines: { up: ['Is it one yet? I am to be relieved at one.', 'It has been noon for rather a long time.'], on: ['There is something black on my boots. It is getting longer.', 'It has legs. It is me.'], fear: 'Get behind the shield!', out: ['The sky is going red. Is that allowed?'] } },
       { do: 'stay', who: 'private_hobb', at: 'sunscorch_oasis', sec: 14, label: 'Sit with him while it gets dark', lines: [['private_hobb', 'So it goes down. I had heard that it did.'], ['it', 'The stripes on the ground go out, one after the other.'], ['private_hobb', 'It was a long day.']], then: [['it', 'He takes off his boots, puts them side by side, and lies down.']] } ],
-    end: ['He is still in. I have been to look four times.', 'There are ninety at the gate this morning. They have heard. They smell.'],
+    end: ['He is still in. I have been to look four times.', 'There are sixty at the gate this morning. They have heard. They stink.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Boots, Side by Side', slot: 'boots', text: 'Toes to the wall, as people put them who mean to sleep. He had had them on for a thousand years.' } },
     hour: 'From sundown. It is when they like to go in.', after: ['I have a second spade now, and a queue.'], book: 'Obed Rest has six men digging. In the evening the dead sit along the wall to see it go red, and then they go in.' },
 
@@ -195,11 +195,11 @@ export const QUESTS = [
     yes: 'Let us see the last line.', no: 'Leave it a hymn.',
     steps: [
       { do: 'order', at: 'pyramid_khepra', where: 'side', things: ['p_roaster', 'p_pikes', 'p_throne'], rhyme: 'Baker, archer, king: each hands the light to the next one down.', wrong: 'shroud_warden:3', label: 'Bring the sun down to the wall' },
-      { do: 'letter', from: 'A wall in Khepra', hand: 'old', text: 'To the ten kings, for ten tombs. Stone. Sand. Ramps. Beer for nine thousand. Widows, four thousand. Not paid. Not paid. Not paid. To be paid by whichever of you is the last. The masons, and their children, and theirs.' },
+      { do: 'letter', from: 'A wall in Khepra', hand: 'old', text: 'To the ten kings, for ten tombs. Stone. Sand. Ramps. Beer for seven thousand. Widows, four thousand. Not paid. Not paid. Not paid. To be paid by whichever of you is the last. The masons, and their children, and theirs.' },
       { do: 'slay', foe: 'bone_tallyman', name: 'The Keeper of the Royal Purse', size: 1.4, trait: 'debt', where: 'far', label: 'Ask the royal purse for it', rise: 'Your bill is in hand. Come closer, and so are you!', fall: 'It is still in hand. That is my hand, over there.' },
       { do: 'listen', who: ['king_of_dusk', 'king_of_dawn'], at: 'throne_of_ten', where: 'way', label: 'Show it to whichever king is the last', lines: [['king_of_dusk', 'I am the last, naturally. What have you there?'], ['king_of_dawn', 'My dear fellow. I am the last. I have it in writing.'], ['hero', 'It is a bill. The last one pays.'], ['king_of_dusk', 'HE pays! He is the last! Look, I am dead already!'], ['king_of_dawn', 'Liar! I was dead long before you! Smell me!'], ['it', 'They are hitting each other with their own legs. It is about even.']] } ],
     end: ['All ten have signed it. Every one of them says: he pays.', 'Four thousand widows. I threw a pot at the wall. It was my pot.', 'So the tombs are ours. Obed wants the one with the view.'],
-    pay: { gold: 2, xp: 2, thing: { name: 'Not Paid, Three Times', slot: 'offhand', text: 'A tally of wages, in nine thousand hands. The last column is empty, and quite clean.' } },
+    pay: { gold: 2, xp: 2, thing: { name: 'Not Paid, Three Times', slot: 'offhand', text: 'A tally of wages, in seven thousand hands. The last column is empty, and quite clean.' } },
     hour: 'Forenoons. The hour that has the light from the left.', after: ['We still sing it. You cannot bury people to nothing.'], book: 'Sunscorch owns ten pyramids. Nobody has told the kings. The bill is still sung at every burial, and people still cry at the beer.' },
 
   // The man who keeps the ledger wants to prove that nothing happens if one evening the third well gets no supper.  Leaves: one looks round once, on the stairs.  A ghost story about manners. (The second half of s_evening: it is Micah's evening that nobody lays.)
@@ -208,22 +208,26 @@ export const QUESTS = [
     offer: ['Three hundred and sixty-five suppers a year. Down a hole.', 'Every night somebody feeds the well. Tonight nobody will. I saw to it.', 'There are hungry people at the gate. They can have it.', 'Nobody will sit up with me, to see that nothing happens.'],
     yes: 'I will sit up with you.', no: 'I would rather not.',
     steps: [
-      { do: 'stay', who: 'prosper_stint', sec: 20, label: 'Sit by the third well. Nothing will happen', lines: [['prosper_stint', 'There. It is past the hour. Write down: nothing.'], ['it', 'The dogs get up, and go to the other side of the square.'], ['prosper_stint', 'Write down: nothing, so far.'], ['it', 'Somebody knocks. Three times, from below, and not at all loudly.'], ['prosper_stint', 'It has come up a step. I have half a loaf at home. RUN!']] },
+      { do: 'stay', who: 'prosper_stint', sec: 20, label: 'Sit by the third well. Nothing will happen', lines: [['prosper_stint', 'There. It is past the hour. Write down: nothing.'], ['it', 'The dogs get up, and go to the other side of the square.'], ['prosper_stint', 'Write down: nothing, so far.'], ['it', 'Somebody knocks. Three times, from below, and not at all loudly.'], ['prosper_stint', 'It is a step higher! Bugger the sum! I have bread at home. RUN!']] },
       { do: 'order', things: ['v_veil', 'p_cake', 'p_chalice', 't_candle_floor'], rhyme: 'Cut into the rim: the cloth, the bread, the cup. The light last.', label: 'Lay the table, in the right order' } ],
     end: ['It came up empty, and washed, and quite early.', 'I did the sum again. One supper is cheaper than that knock.'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Napkin Ring', slot: 'ring', text: 'It lay in the bucket in the morning. He had lost it when he was six, and in another town.' } },
     hour: 'Suppertime. I have stopped writing down why.', after: ['I lay for two now. The other one goes out to the gate.'], book: 'No evening in Sunscorch has gone without. The man who wanted to put a stop to it keeps the list of whose turn it is.' },
 
   // An old servant is standing in for half the town, for a man on his way to be hanged among others, and has no hour left in which to find the street he was sent to.  Leaves: anger, which breaks a stool and has nowhere else to go.  A bazaar comedy with a cold floor.
-  // True: on the sheet above his own somebody wrote: send nobody, say that we have. Hesper and the hero keep it from him. (He knows. He says so in s_directly_3.)  Believed: a rubbed-out address can be read, and then he will get there.
+  // True: on the sheet above his own somebody wrote: send nobody, say that we have. Hesper wants it kept from him, and the hero decides. (He knows. He says so in s_directly_3; whoever read it to him hears it then in other words: directly_told.)  Believed: a rubbed-out address can be read, and then he will get there.
   { id: 's_directly_2', name: 'Standing In', by: 'directly', at: 'sunscorch_oasis', need: { lvl: 25, done: ['s_directly'] },
-    offer: ['Forgive me, I cannot bow. It is the noose.', 'The gentleman had an appointment. He will be back before the drop, he says.', 'A lady here can read what has rubbed off this paper. Only in the forenoon.', 'I am never free at that hour.'],
+    offer: ['Forgive me, I cannot bow. I am holding this noose for a gentleman.', 'He will be back before the drop, he says.', 'This paper says where I am really expected. The address has rubbed off.', 'A lady here could read it. But I am never free.'],
     yes: 'Take that off your neck.', no: 'Another time.',
     steps: [
-      { do: 'order', things: ['way_noose', 'h_signpost', 'h_stall_red'], where: 'side', rhyme: ['directly', 'The noose first. Then the queue. The awning last, or it falls on her.'], label: 'Give them back what he is holding', then: ['How light I feel. I had forgotten that I have arms.'] },
+      { do: 'order', things: ['way_noose', 'h_signpost', 'h_stall_red'], where: 'side', rhyme: ['directly', 'The noose first. Then the queue. The awning last. There is a lady under it.'], label: 'Give them back what he is holding', then: ['How light I feel. I had forgotten that I have arms.'] },
       { do: 'give', who: 'hesper_slant', what: 'a paper, folded very small', label: 'Take his paper to Hesper Slant', lines: ['Flat. Flatter. Now let the sun lie down on it.', 'The address is gone. But on the sheet above somebody wrote, and pressed hard.'] },
-      { do: 'letter', from: 'Pressed through from the sheet above', hand: 'official', text: 'Send nobody. Say that we have. Make it sound kind.', then: [['it', 'She breaks her pen. Then she breaks the stool.'], ['hesper_slant', 'A thousand years that man has looked! They had a whole palace, the bastards!'], ['hesper_slant', 'I could not read it. Tell him that. There was a cloud.']] } ],
-    home: true, end: ['Did she find the address?', ['hero', 'There was a cloud.'], 'Ah. Could she read any of it?', ['hero', 'That it should be kind.'], 'That is very like him. Would you pass me the noose?'],
+      { do: 'letter', from: 'Pressed through from the sheet above', hand: 'official', text: 'Send nobody. Say that we have. Make it sound kind.', then: [['it', 'She breaks her pen. Then she breaks the stool.'], ['hesper_slant', 'A thousand years that man has looked! They had a whole palace, the bastards!'], ['hesper_slant', 'I could not read it. Tell him that. There was a cloud.']] },
+      { do: 'meet', who: 'directly', label: 'Go back to him with the paper', lines: ['How quick you are. I have only been given a goat to hold.', 'Did she find the address?'] },
+      { do: 'choose', title: 'He asks it without looking at you', opts: [
+        { name: 'Say that there was a cloud', usual: true, line: 'It is what she told you to say. He will go on looking.', say: ['Ah. There so often is.'] },
+        { name: 'Read it to him', flag: 'directly_told', line: 'Send nobody. Say that we have. Make it sound kind.', say: [['it', 'He takes the paper back, and folds it very small.'], 'That is very like him. He would not want me to worry.'], end: ['Thank you. Most people tell me that there was a cloud.', 'Would you pass me the noose?'], book: 'Directly has been told that nobody was to be sent. He thanked you, and asked the next person the way.' } ] } ],
+    home: true, end: ['Could she read any of it?', ['hero', 'That it should be kind.'], 'That is very like him. Would you pass me the noose?'],
     pay: { gold: 1, xp: 1, thing: { name: 'Gloves for Holding On', slot: 'gloves', text: 'It will only be for an hour, they said, and gave him the rope. That was in spring.' } },
     hour: 'Whenever somebody has only the one thing to see to.', after: ['A gentleman has asked me to see the tooth puller for him. Twice.'], book: 'Directly holds an awning, two goats and somebody\'s place at the gallows. Of everybody who comes by he asks the way.' },
 
@@ -235,20 +239,20 @@ export const QUESTS = [
     steps: [
       { do: 'kill', n: 20, at: 'scarab_hunt', label: 'Past the ushers: {n} of {of}', on: ['Those are the ushers. Bride or groom, they say, and go for the throat.'] },
       { do: 'guardian', at: 'scarab_hunt', label: 'Stop the beetle that has the chapel on it' },
-      { do: 'listen', who: ['clemence_pew', 'hal_merriday'], at: 'scarab_hunt', where: 'end', label: 'In at the chapel door', lines: [['it', 'Bones in every pew. In the first, an old woman in a veil.'], ['clemence_pew', 'You are late.'], ['clemence_pew', 'He had just asked if anybody objects. Then he died.'], ['clemence_pew', 'I have sat here since. Nobody has.'], ['hal_merriday', 'Does anybody?'], ['hero', 'Nobody.']] } ],
+      { do: 'listen', who: ['clemence_pew', 'hal_merriday'], at: 'scarab_hunt', where: 'end', label: 'In at the chapel door', lines: [['it', 'Bones in every pew. In the first, an old woman in a veil.'], ['clemence_pew', 'You are late.'], ['clemence_pew', 'The organist played on for a week. It was his elbow, mostly.'], ['clemence_pew', 'The priest had just asked if anybody objects. Then he died.'], ['clemence_pew', 'I have sat here since. Nobody has.'], ['hal_merriday', 'Does anybody?'], ['hero', 'Nobody.']] } ],
     end: ['I sat down beside her. I had not sat down since breakfast.', ['clemence_pew', 'I used to see him from the window. He ran very nicely.']],
     pay: { gold: 2, xp: 2, thing: { name: 'A Collar, Let Out Four Times', slot: 'shoulders', text: 'Every time, he told the tailor that it was wanted for Friday.' } },
     hour: 'Fridays, from ten. We shall be early.', after: ['We are looking for a house. It has to stay where it is.'], book: 'Hal Merriday and Clemence Pew live by the second well. He gets up in the night to see that the house is still there.' },
 
   // ================================================================ from the sand, met elsewhere: to be played today
   // A shy man has come nine hundred miles to collect an evening from a woman, and has lost the table for it.  Leaves: warm.  A love story, laid for two. (Begins the town's rule: at home everybody has one evening a year on which it is their turn to lay a table for the third well. s_supper goes on with it.)
-  // True: he does not want her turn at the well made good; he laid it for her nine times, in saffron, and it was never for the well; the tenth came up untouched, and something knocked until morning, and he has come to save her life.  Believed: she ran off from a debt and he is the collector.
+  // True: he does not want her turn at the well made good; he laid it for her six times, in saffron, and it was never for the well; the seventh came up untouched, and something knocked until morning, and he has come to save her life.  Believed: she ran off from a debt and he is the collector.
   { id: 's_evening', name: 'A Table, Laid', by: 'micah_trestle', at: 'forsaken_wilds', need: { lvl: 5 },
     offer: ['Have you seen a table go by? It was laid.', 'I put it down to ask the way, and somebody walked off with it.', 'At home we feed the well by turns. It was her turn. She ran.', 'This year hers came up untouched. To put that right I need the table.'],
     yes: 'Table first. Then the town.', no: 'I have not seen it.',
     steps: [
       { do: 'carry', what: 'p_table', name: 'A table, laid', rule: 'whole', where: 'way', to: 'end', label: 'Bring the table through, and spill nothing', lines: { up: ['The bread is gone. Somebody has left a tooth for it.'], hurt: ['There goes the gravy', 'The pie has left us', 'Save the salt!'], out: ['It is through. There is a goblin in the gravy. He is not moving.'], broken: ['It is firewood with a spoon on it. The salt is safe.'] } },
-      { do: 'listen', who: ['folk_zahra', 'micah_trestle'], at: 'herrington_hollow', label: 'Hear whether she pays', lines: [['folk_zahra', 'It was my turn to feed it, and I ran. That is nine years ago.'], ['micah_trestle', 'I laid it for you. Every year. In saffron.'], ['folk_zahra', 'That is a great deal of saffron for a hole in the ground.'], ['micah_trestle', 'It was not for the hole.'], ['micah_trestle', 'This year it sent yours back. Then it knocked until it got light.'], ['folk_zahra', 'Give me the table.']] },
+      { do: 'listen', who: ['folk_zahra', 'micah_trestle'], at: 'herrington_hollow', label: 'Hear whether she pays', lines: [['folk_zahra', 'It was my turn to feed it, and I ran. That is seven years ago.'], ['micah_trestle', 'I laid it for you. Every year. In saffron.'], ['folk_zahra', 'That is a great deal of saffron for a hole in the ground.'], ['micah_trestle', 'It was not for the hole.'], ['micah_trestle', 'This year it sent yours back. Then it knocked until it got light.'], ['it', 'All three of you look round at the well.'], ['folk_zahra', 'Give me the table.']] },
       { do: 'stay', who: 'folk_bramble', sec: 12, label: 'Let the table down the well of the Hollow', lines: [['folk_bramble', 'What have you given it? It has stopped talking.'], ['folk_zahra', 'My supper. I laid it myself.'], ['folk_bramble', 'All these years I have listened. I never asked if it had eaten.']] } ],
     end: ['We had ours on the rim, off the one plate.', 'She says that I must come again. I have not gone yet.'],
     pay: { gold: 1, xp: 1, thing: { name: 'For the Bread', slot: 'ring', text: 'A goblin tooth, left on a plate by somebody who had eaten the bread. It was the only thing that they had on them.' } },
@@ -261,7 +265,7 @@ export const QUESTS = [
     offer: ['The cushion has been dusted. Beside it is a lunch, tied up with string.'],
     yes: 'Sit down and wait.', no: 'Walk on.',
     steps: [
-      { do: 'stay', who: 'directly', where: 'side', sec: 22, label: 'Sit on the cushion', lines: [['directly', 'You are sitting. Then it is you. I have come to relieve you.'], ['hero', 'I only sat down.'], ['directly', 'Ah. It is never the gentleman. I always hope.'], ['directly', 'They wrote: my man will be with you, Directly. That is my name.'], ['directly', 'I was to sit for him an hour. The address has rubbed off.']] },
+      { do: 'stay', who: 'directly', where: 'side', sec: 22, label: 'Sit on the cushion', lines: [['directly', 'You are sitting. Then it is you. I have come to relieve you.'], ['hero', 'I only sat down.'], ['directly', 'Ah. It is never the gentleman. I always hope.'], ['directly', 'I was to sit for him an hour. The address has rubbed off.'], ['directly', 'They wrote: my man will be with you, Directly. That is my name.']] },
       { do: 'find', what: 'v_barr_roster', where: 'way', as: 'read', label: 'Put him on the roster', on: [['directly', 'The sentry here will not go. I am not on his list.']], lines: ['Under relief there is nothing, all the way back to the sealing.'], then: [['hero', 'I have written you in.']] },
       { do: 'listen', who: ['sentry_lowe', 'directly'], where: 'way', label: 'See the sentry relieved', lines: [['sentry_lowe', 'Who goes there?'], ['directly', 'Your relief. If it is convenient.'], ['sentry_lowe', 'So I can go?'], ['sentry_lowe', 'There was something that I was going to do.']], then: [['it', 'He goes six steps, sits down, and is a good belt and some bones.'], ['it', 'Directly folds him along the creases, and puts him in the box.']] } ],
     end: [['directly', 'I stood his hour, and swept out the box. Some of it was him.']],
@@ -273,10 +277,10 @@ export const QUESTS = [
   // True: it is a hand, and it is waving; at whoever is looking; and in thirty years nothing up there has ever waved at him.  Believed: it is a joke about a goose.
   // (The night on which the red point did not move is the one on the altar, STORY 3.13. He takes it for a dirty glass. Nobody is to explain it here.)
   { id: 's_goose', name: 'Very Nearly a Goose', by: 'isidore_plumb', at: 'moonlit_necropolis', need: { lvl: 8 },
-    offer: ['It is you! Do not stand there. Walk about. You are spoiling the line.', 'A red point on our dome goes where you go. I draw it.', 'Last month it was no goose. I keep that one turned to the wall.', 'This time it is very nearly a goose. It only wants a beak.'],
+    offer: ['It is you! Do not stand there. Walk about. You are spoiling the line.', 'A red point on our dome goes where you go. I draw it.', 'Last month it was a cock. Not the bird. It is turned to the wall.', 'This time it is very nearly a goose. It only wants a beak.'],
     yes: 'I will walk you a beak.', no: 'Draw somebody else.',
     steps: [
-      { do: 'order', things: ['v_marker', 'v_marker', 'v_marker', 'v_marker'], where: 'side', wrong: 'grave_lord:1', rhyme: ['isidore_plumb', 'Left of the angel. Round the king. Back. Hold still at the end.'], label: 'Walk him a beak', then: ['That is not a beak. That is last month\'s picture all over again!'] },
+      { do: 'order', things: ['t_angel_statue', 'p_throne', 'v_marker', 'p_cairn'], where: 'side', wrong: 'grave_lord:1', rhyme: ['isidore_plumb', 'The angel first. Then the king. Back to the post. Stop at the stones.'], label: 'Walk him a beak', then: ['A beak at last, and not last month again! It has a nail on it.'] },
       { do: 'wait', places: 1, label: 'Go on as you were. He is drawing' },
       { do: 'find', what: 'l_scroll', at: 'herrington_hollow', as: 'read', label: 'Look at the sheet he has drawn', lines: ['One red line, from your first step to this one. It has five of something.'] },
       { do: 'listen', who: ['isidore_plumb', 'dorothea_quadrant'], at: 'herrington_hollow', label: 'See what you have drawn', lines: [['isidore_plumb', 'Neck. Wing. Goose.'], ['dorothea_quadrant', 'A goose has no thumb, Isidore.'], ['isidore_plumb', 'One whole night it did not move. I thought the glass was dirty.'], ['dorothea_quadrant', 'It is a hand. It is held up, like this.'], ['isidore_plumb', 'What for?'], ['dorothea_quadrant', 'It is waving.']] } ],
@@ -287,7 +291,7 @@ export const QUESTS = [
   // Ten kings share one crown; each has secretly had it copied; and the man who runs the errand has put all eleven down together.  Leaves: one counts one's change.  A farce with a good last door.
   // True: the crown that he brought was a copy as well, from the last time that a nervous man was sent; and the first one was brass, and they knelt to it all the same. Nobody has the crown. Nobody ever had.  Believed: one of the eleven is real, and can be told.
   { id: 's_crowns', name: 'Ten Orders for One Crown', by: 'toby_carat', at: 'infernal_forge', need: { lvl: 40 },
-    offer: ['Softly. I am here for a king. I may not say which.', 'He wants the crown copied, to have it when it is not his turn.', 'So do the other nine. Each has begged me not to tell the rest.', 'I came with one crown. I have eleven. I put them down together.'],
+    offer: ['Softly. I am here for a king. I may not say which.', 'He wants the crown copied, to have it when it is not his turn.', { if: 's_directly_3', who: 'toby_carat', say: 'Put to bed, I hear? They all got up again, to see who had.' }, 'So do the other nine. Each has begged me not to tell the rest.', 'I came with one crown. I have eleven. I put them down together.'],
     yes: 'I will find the real one.', no: 'Take any of them.',
     steps: [
       { do: 'find', what: 'p_pitcrown', n: 3, where: 'gate', as: 'turn', label: 'Look inside the crowns: {n} of {of}', lines: ['Inside the rim: property of the last king.', 'Inside this one, in another hand: property of the last king.', 'This one says it twice.'] },
@@ -357,13 +361,13 @@ export const QUESTS = [
   // A man counts every tick of the crater and dares not sleep, because nobody knows what happens if one is missed.  Leaves: one lies awake.  A small trial, in which the hero is the witness.
   // True: the hero loses count in the fight, and it ticks all the same.  Believed: he is mad; or else he is all that holds it.
   { id: 's_tick', name: 'Eleven Million and Six', by: 'perkin_dozen', at: 'black_glass', need: { lvl: 30 },
-    offer: ['...and six. Quickly. I have until the next one.', 'Somebody has to count. I have never dared to see what happens otherwise.', '...and seven. I have not slept since the spring.', 'Can you count?'],
+    offer: ['...and six. Quickly. I have until the next one.', 'Somebody has to count. I have never dared to see what happens otherwise.', '...and seven. I have not slept since spring. At four million I wet myself.', 'Can you count?'],
     yes: 'I can count.', no: 'Not today.',
     steps: [
       { do: 'hold', what: 'h_sacks', sec: 45, where: 'gate', label: 'Count for him while he sleeps', lines: [['perkin_dozen', '...and eight. Yours. Not so loud.'], ['perkin_dozen', 'Mm. Carry one. Mm.'], ['perkin_dozen', 'What? Where are we?']], then: [['hero', 'I lost it when they came.'], ['it', 'The ring went out under the glass without you. Every time.']] },
       { do: 'choose', title: 'He wants the number', lines: [['perkin_dozen', 'The number. Quick, the next one is coming.']], opts: [
         { name: 'Say a number', line: 'He goes on counting. He will not sleep again.', usual: true, flag: 'perkin_counts', say: [['perkin_dozen', '...and thirty.']] },
-        { name: 'It went on by itself', line: 'He can stop. He could have stopped long ago.', flag: 'perkin_told', say: [['perkin_dozen', 'By itself.'], ['perkin_dozen', 'The whole time?'], ['perkin_dozen', 'Then what was I for?']], end: ['I lay down and listened. It was doing very well without me.', 'I count birds now. There are none. It is restful.'], hour: 'Whenever you like. But I shall not count it.', book: 'Perkin Dozen sleeps nine hours. When he wakes he goes and looks at it, as one looks in on a child.' } ] } ],
+        { name: 'It went on by itself', line: 'He can stop. He could have stopped long ago.', flag: 'perkin_told', say: [['perkin_dozen', 'By itself.'], ['perkin_dozen', 'The whole time?'], ['perkin_dozen', 'Then what was I for?']], end: ['I lay down and listened. It was doing very well without me.', 'I count birds now. There are none. It is restful.'], hour: 'Whenever you like. But I shall not count it.', book: 'Perkin Dozen sleeps ten hours. When he wakes he goes and looks at it, as one looks in on a child.' } ] } ],
     end: ['...and ninety. You may go. I have it.'],
     pay: { gold: 1, xp: 1, thing: { name: 'The Next Number', slot: 'ring', text: 'He wrote it down for you, in case he should die in between.' } },
     hour: 'All of them. Somebody has to.', after: ['Do you hear it, too? Good. Then it is not only me.'], book: 'Perkin Dozen has not missed one. He has asked for you, in case he should ever have to sleep again.' },
@@ -374,7 +378,7 @@ export const QUESTS = [
     offer: ['Next to it stands a pair of shoes. They have turned to glass.', 'On the back: I have it all but the end. Two more beats.'],
     yes: 'Find out how it ends.', no: 'Put it back.',
     steps: [
-      { do: 'meet', who: 'philippa_stave', where: 'gate', label: 'Ask whose hand this is', lines: [['philippa_stave', 'That is Edmund. He always rushed.'], ['philippa_stave', 'Before the lightning the dune sings. It strikes on the last note.'], ['philippa_stave', 'Seven pupils. Seven sheets. All the same, and all of them stop there.'], ['philippa_stave', 'Of Harriet we have the bow and one ear. A good ear.'], ['philippa_stave', 'I am told that you get up again.'], ['hero', 'So far.']] },
+      { do: 'meet', who: 'philippa_stave', where: 'gate', label: 'Ask whose hand this is', lines: [['philippa_stave', 'That is Edmund. He always rushed.'], ['philippa_stave', 'Before the lightning the dune sings. It strikes on the last note.'], ['philippa_stave', 'Seven pupils. Seven sheets. All the same, and all of them stop there.'], ['philippa_stave', 'Harriet asked whether there was a repeat. There was.'], ['philippa_stave', 'I am told that you get up again.'], ['hero', 'So far.']] },
       { do: 'hold', what: 'v_markstone', sec: 30, where: 'way', label: 'Stand where it sings, to the end', lines: ['It comes up through the boots. It is quite a low note.', 'It climbs. Your teeth have begun to hum.', 'White. Then you are on your back, and it is very quiet.'] },
       { do: 'give', who: 'philippa_stave', what: 'the last note', where: 'gate', label: 'Tell her how it ends', lines: [['philippa_stave', 'Well? Sing it. Do not describe it.'], ['hero', 'It is not a note. It breathes in.'], ['philippa_stave', 'In?'], ['philippa_stave', 'Then that was not the song.']] } ],
     end: [['philippa_stave', 'I have told my seven. They still stand out there, all glass, pencils up.'], ['philippa_stave', 'I shall stay on here. It is about to begin.']],
@@ -388,8 +392,8 @@ export const QUESTS = [
     yes: 'I will see them off.', no: 'Not yet.',
     steps: [
       { do: 'guardian', label: 'See ten kings to bed' },
-      { do: 'stay', who: 'directly', where: 'end', sec: 26, label: 'Stand in for the man who stands in', lines: [['directly', 'The sundial has lost its nail. I stand here and throw the shadow.'], ['hero', 'Sit down. I will stand.'], ['directly', 'Nobody has ever said that.'], ['directly', 'I know what was on that sheet, you know. I was holding the lamp.'], ['directly', 'He said: say that somebody is coming. There was only me in the room.'], ['directly', 'So I went.']], then: [['it', 'He unties the string and eats half of it, very slowly.']] } ],
-    end: ['I have one tooth left. I went to the tooth puller for nine gentlemen.', 'It would do for the egg. But I have kept the egg for the gentleman.', 'Good. That was the hour. Somebody is expecting me.'],
+      { do: 'stay', who: 'directly', where: 'end', sec: 26, label: 'Stand in for the man who stands in', lines: [['directly', 'The sundial has lost its nail. I stand here and throw the shadow.'], ['hero', 'Sit down. I will stand.'], ['directly', 'Nobody has ever said that.'], { ifnot: 'directly_told', who: 'directly', say: 'I know what was on that sheet, you know. I was holding the lamp.' }, { if: 'directly_told', who: 'directly', say: 'You read it out so nicely. I knew it. I was holding the lamp.' }, ['directly', 'He said: say that somebody is coming. There was only me in the room.'], ['directly', 'So I went.']], then: [['it', 'He unties the string and eats half of it, very slowly.']] } ],
+    end: ['I have one tooth left. I went to the tooth puller for seven gentlemen.', 'It would do for the egg. But I have kept the egg for the gentleman.', 'Good. That was the hour. Somebody is expecting me.'],
     pay: { gold: 3, xp: 3, thing: { name: 'The String from a Packed Lunch', slot: 'ring', text: 'She had tied it in a bow, so that it would come undone quickly. It was only to be for an hour.' } },
     flag: 'directly_knew', hour: 'Whichever one the gentleman is most tired of.', after: ['It is not that door either. It was a very nice door.'], book: 'Directly went on in the evening, with a cushion, half a lunch and an egg. He is expected.' },
 ];

@@ -149,11 +149,11 @@ In the book: *Brede Comfrey has put down her pencil and bought thread. There is 
 
 `k_down` · Dray Fennick (Ferryman. Up is free.) · The Ashwardens' Vigil · needs lvl 88; felled lower_ward
 
-<sub>A ferryman's wife sits in a cell with the door open, and he is afraid that she might say no.  Leaves: warm hands; one asks somebody something.  A love story between two stubborn people, with a charge of generals in it. True: she has seen his boat from the slit in the wall every evening, and marked it, and thought that he only came by to look.  Believed: she is a prisoner; or she does not want him. (Six years she was locked in under Phobos. She and Hollin Sarre came up here after their gaoler only last winter: c_pit. What he has to say to them is k_three.)</sub>
+<sub>A ferryman's wife sits in a cell with the door open, and he is afraid that she might say no.  Leaves: warm hands; one asks somebody something.  A love story between two stubborn people, with a charge of generals in it. True: she has seen his boat from the slit in the wall every evening, and marked it, and thought that he only came by to look.  Believed: she is a prisoner; or she does not want him. (She and Hollin Sarre came up here from Phobos after their gaoler, six years ago; c_pit counts the same. What he has to say to them is k_three.)</sub>
 
 **Dray Fennick:** I row people up to the castle. That way is free.  
-**Dray Fennick:** My wife was six years in the pits of Phobos. Now she sits in ours.  
-**Dray Fennick:** The door is open. I have never asked her out. It might be no.  
+**Dray Fennick:** My wife is in the pits. The door has stood open for six years.  
+**Dray Fennick:** I have never asked her to come out. It might be no.  
 **Dray Fennick:** If you are passing, you could mention that there is a boat.
 
 **[ I will mention the boat. ]** or [ Ask her yourself. ]
@@ -782,7 +782,7 @@ In the book: *Queenie Crabb's picture hangs straight. She looked down once, on t
 
 `k_steward` · Found · Tessariel's Keep · needs lvl 100; done l_end, k_down
 
-<sub>Among the geese stands a small black case. The Steward has heard that there is a night shift.  Leaves: one does not know which of the two was right. The choice hurts, quietly, and has a price both ways.  A comedy of service, and then not. True: he is good at nights and at nothing else, and he brought her soup for a whole winter and never once looked at her; he could feel that it was cold.  Believed: he has come for the hero.</sub>
+<sub>Among the geese stands a small black case. The Steward has heard that there is a night shift.  Leaves: one does not know which of the two was right. The choice hurts, quietly, and has a price both ways.  A comedy of service, and then not. True: he is good at nights and at nothing else, and he brought her soup for six years and never once looked at her; he could feel that it was cold.  Believed: he has come for the hero.</sub>
 
 *A small black case, among the geese. They have not bitten it.*  
 **The Steward:** I did not ring the bell. I did not like to.  
@@ -798,14 +798,14 @@ In the book: *Queenie Crabb's picture hangs straight. She looked down once, on t
    **The Steward:** All of them lit. It is in the ditch. I have wiped its mouth.
 2. **Overhear**: Hear them out in the hall (at Tessariel's Keep)
    **Millicent Rule:** He is punctual. He is clean. We are four short on nights.  
-   **Old Mag Fennick:** I sat in his pits a whole winter. He brought the soup.  
+   **Old Mag Fennick:** I was in his pits for six years. He brought the soup.  
    **Old Mag Fennick:** He looked at the wall over my head. Every bloody day.
 3. **A choice** (at Tessariel's Keep)
    **Old Mag Fennick:** It is your house. But he will walk past my door. Well?
    - **[ Let him in ]** He gets the nights. She will hear him pass, every one of them. *(what the hero does alone)*
      **Old Mag Fennick:** Then he says good evening to me. To my face.
       1. **Go and see**: Hear how it went (at Tessariel's Keep)
-         **The Steward:** I said good evening to her. I had had it ready since the first snow.
+         **The Steward:** I said good evening to her. I had had it ready for six years.
    - **[ Leave him outside ]** Four nights a week nobody will be up. He will not complain.
      **Old Mag Fennick:** Thank you. Now I shall have to look at him from the window.
       1. **Go and see**: Tell him (at Tessariel's Keep)

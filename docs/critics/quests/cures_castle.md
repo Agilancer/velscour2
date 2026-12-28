@@ -119,3 +119,31 @@
 - `k_three`, `k_last`: written after round 1; no critic has read them.
 - Mag has sat behind an open door here "for six years" (`k_down`, `k_steward`), and in Phobos (`c_pit`) she has only just gone up. Nobody objected; it was so before.
 - `k_short` asks the hero to be struck once. That is a rule of the engine (`must`), and has not been tried here in the game.
+
+## After round two
+
+Still nobody has played these: the examiner has read every quest on paper.
+
+| id | who asked | what was done |
+|---|---|---|
+| `k_supper` | story REJECT: why an egg? | Done. "What is there left?" "Nothing. They ate the pie." And Olive does not light the stove for one |
+| `k_supper` | design: nobody can be offered it | The id `elder_dragons` stays. The step is done from the far end of the Veilscar March now, where the mouth of the lair lies; before, one had to be in the lair already to find its door |
+| `k_supper` | comedy: the second clean plate | Done, the book |
+| `k_kind` | bus REJECT: why is kindness bad? | Done: "A frightened guest runs. A comfortable one goes up, and stays." |
+| `k_kind` | story: nobody comes after the hero | Done. Both cards and the book speak of the hero |
+| `k_three` | bus REJECT: who, where, by whom? | Done, the whole offer |
+| `k_third` | comedy VETO | Done. Number six, everywhere |
+| `k_third` | last lines that explain | The book no longer says what the houses are for |
+| `k_down`, `k_steward` against `c_pit` | story, design: six years here, and only just gone up there | The six years here stay, as story wanted. The Phobos book counts them too now: Pell walked out six years ago, and the two were up here within the week |
+| `k_plate` | story: he cannot leave the chair | Done: "High up, by a window, somebody takes it without getting up." |
+| `k_short` | story: explained twice; bus: in one breath; comedy: a goose | Done, all three |
+| `k_last` | comedy: the back | Done |
+| `k_last` | bus: "Directly" | Left. It is his name, and only those who know him hear him |
+| `k_breath` | comedy: the cup is told in `n_rent` | Done |
+| `k_plumb` | design: two packs at the cork | Done. It is dug out first, and four get up |
+| `k_steward` | design: four last stands on one wall | Done. His night is at the gate of the Map of Ash |
+| `k_string` | design: cut one tag by hand | Not done: engine. The things of one step are all touched alike |
+| `k_page`, `k_eleventh`, `k_boots` | hands off, or nines | Left, but for a number |
+| `k_shod`, `k_steward`, `k_supper` | clean mouths | Done |
+| book | nine | Gone from the general, the ledge, the plate at the end of the world and the Chronicle. Nineteen is the sum of `l_stair`, nine feet is two inches for fifty-four dead, and the nine windows stay |
+| book | story: that he is mean once, on the stage; Lofty Quint's quest | Not done: he does not come down, and a new quest was not asked for |

@@ -6,7 +6,7 @@ Paused at the owner's word, everything merged. **Nothing is running, nothing is 
 
 | Part | Papers and places | State |
 |---|---|---|
-| 331 quests in 14 books | `src/data/quests/*.js`, [`QUESTS.md`](../QUESTS.md), [`STORY.md`](../STORY.md) | 191 can be played, all of them finished on auto-play. Words judged in several rounds (`critics/quests/`) |
+| 331 quests in 14 books | `src/data/quests/*.js`, [`QUESTS.md`](../QUESTS.md), [`STORY.md`](../STORY.md) | 199 can be played. 191 of them were each finished on auto-play before the last merges; since then only `l_rain` and `f_boot` were played again (both finish) and **`p_quiet` gets stuck** (below). Words judged in several rounds (`critics/quests/`) |
 | Main story, 28 parts | `src/data/quests/long.js` | stops at `l_sure`: the Wreckers' Cove is not built |
 | 24 waysides and 8 that follow | [`WAYSIDES.md`](../WAYSIDES.md) | played; five were told anew after the critics; their things have not been seen again |
 | 10 lairs | [`LAIRS.md`](../LAIRS.md), `src/lands/lairs/` | all run to the end; **none approved as a whole** |
@@ -18,6 +18,9 @@ Paused at the owner's word, everything merged. **Nothing is running, nothing is 
 What they look like today: [`look/lairs_1.jpg`](../look/lairs_1.jpg), [`look/lairs_2.jpg`](../look/lairs_2.jpg), [`look/grateful.jpg`](../look/grateful.jpg), [`look/throne.jpg`](../look/throne.jpg).
 
 ## Go on in this order
+
+### 0. A quest that cannot be finished
+**`p_quiet` (The Quiet Room, Bellmourn): in the test the hero leaves without it after about 37 s**, with every seed tried and also at level 52: `node tools/tests/quests.js <out> quest=p_quiet lvl=52 shots=0`. It finished before the last merges; the cause has not been looked for (whether he leaves the town too early, or the test takes him there wrongly). The room itself can be won, through Percy's door. `s_button` gave no result three times over, because the page crashed on a crowded machine: play it again on a quiet one. After that, all playable quests once more.
 
 ### 1. A critics' round on everything huge
 Three art critics and the quest designer; 8 and APPROVE from each. Earlier verdicts: `critics/round20` (Bellmourn), `round21` (Velscour, Grateful), `round22` (seven lairs), `critics/story` (people and things). First make fresh sheets with `tools/review/judge.js`: there are **none** for Aurion, Noon, Button, Kragmaul, the Bride, the Hundred Legs, the Mire Mother, Alpha, Omega and the Earl as they are now, and those of the man and the demon are too old. The Boot Tree, the Quiet Room and the Hearth of the World have never been judged.
@@ -63,7 +66,7 @@ Scores: artist / animator / technical lead. Verdicts: `critics/story/`. Tools: `
 The last six were rebuilt after that verdict and nobody has judged them since. When one passes, give its name in `PEOPLE` of `long.js` (`wenna_tolliver`, `emmet_sallow`, `tam_fallow`, `lisandra`, `marrin`). Averil's surrender is hardly seen: `over()` in `src/quest/steps.js` comes after 1.1 s, about 1.6 would do. A line on `averil` is missing in BESTIARY. Not begun: the Cup Bearer, `king_ones`, `king_twos`, a pony for `d_pony`. For the owner or the writer to decide: is Averil about sixty (the order) or thirty by her face (STORY)?
 
 ### 4. Lands that wake quests
-140 quests wait. How many wait for each: Blackwick Junction 10, No King's Land 9, Broken Banner 9, Cloudharbour 9, Tessariel's Keep 8, Pennyless 8, Last Candle 8, Ashwardens 7, Quiet Watch 6, Wreckers' Cove 4 (and the main story). After building one: `node tools/tests/quests.mjs`, then `node tools/tests/quests.js <out> quest=<ids> shots=0`, at most six to a page.
+132 quests wait (main brought new lands in the last hour, so count anew with `quests.mjs`). Before that, so many waited for each: Blackwick Junction 10, No King's Land 9, Broken Banner 9, Cloudharbour 9, Tessariel's Keep 8, Pennyless 8, Last Candle 8, Ashwardens 7, Quiet Watch 6, Wreckers' Cove 4 (and the main story). After building one: `node tools/tests/quests.mjs`, then `node tools/tests/quests.js <out> quest=<ids> shots=0`, at most six to a page.
 
 ### 5. Wishes
 Still without a quest of their own: Rolf Grice, Isaac Breck, Ephraim Tidy, Lofty Quint. A cruel person one goes to of one's own accord; somebody who is drowning; a desert that kills.
@@ -80,8 +83,8 @@ Paladin, at each lord's level, on the merged state, no errors (one run each; the
 | Kragmaul | 100 | Hearth | 95 | Twins | 126 |
 | Velscour 1 to 4 | 73, 63, 52, 70 | short ending | yes | Countess | 108 |
 
-The Sultan and the Margravine each felled him once. The Wizard on the last engine: Kragmaul 177, Bride 186, Hundred Legs 170, Mire Mother 154 (he could not fall in those), Noon 156, Button 152 to 156, Aurion 157.
-Also clean: syntax, style, acts, unique, quests, taunts, ground, `pack.py`, `relief.py`; WebGPU in twelve of the new places. **Not run on this state:** `paint.py` (this machine's Python lacks numba), `skins.py` over all models (its pool crashed, the cause was not looked for), `perf.js` in the lairs. No real phone, no ears.
+(After these fights main brought 27 more commits, new lands among them; on that last state only the short checks and one fight were run.) The Sultan and the Margravine each felled him once. The Wizard on the last engine: Kragmaul 177, Bride 186, Hundred Legs 170, Mire Mother 154 (he could not fall in those), Noon 156, Button 152 to 156, Aurion 157.
+Also clean: syntax, style, acts, unique, quests, taunts, ground, `pack.py`, `relief.py`; WebGPU in the four places whose drawing changed. A new hero finds the way (`first.js`), every panel ends when the next opens (`panels.js`), the town trades at levels 1, 40 and 100. **Not run on this state:** `paint.py` (this machine's Python lacks numba), `skins.py` over all models (its pool crashed, the cause was not looked for), `perf.js` in the lairs. No real phone, no ears.
 
 ## Traps
 - **A name used twice is silent.** The lairs' engine and a lord's script are one object, and so are a rig and what a land hangs on it: `frame` stopped the Bride, `loose` stopped the game in the Altar Beneath whenever a trapped pilgrim died. New shared names end in 9.

@@ -683,6 +683,15 @@ The cure: three boots did it (Rogue: Shadow Dance, Executioner's Blade; Necroman
   node tools/tests/flip.mjs [heroes] [far=14: so many cm count] [v=1: where the boot was, picture by picture]        SEED=3 before it throws other dice
 ```
 
+### `tools/tests/folded.mjs`
+
+```text
+Nobody crouches and nobody folds: how far every hero leans, how low his hips come and where his face looks, standing, walking, running and in every deed; and at the instant of a blow, is the weapon before him or behind him?
+  node tools/tests/folded.mjs [heroes] [v=1: every fault] [table=1: every deed with its numbers] [only=swing1,Fury]          no browser, some seconds a hero
+Faults: standing or walking with a trunk over 16 degrees (running 38) or hips under .90 of his height at attention (walking .84, running .80); in a deed a trunk over 42 degrees longer than .16 s, or hips under .74 longer than .30 s (.45 in a great stroke or after a leap); at the hit neither weapon nor other hand 15 cm before him.
+Free of it: what lies, kneels, falls or lands (die, pray, wake, hurt, leap, slam, dash, whirl, roll) whatever turns head over heels, and whatever says `deep: true`.
+```
+
 ### `tools/tests/forearm.mjs`
 
 ```text

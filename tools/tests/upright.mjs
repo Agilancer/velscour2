@@ -2,7 +2,7 @@
 //   node tools/tests/upright.mjs [heroes] [v=1]        browserless; for each hero the height of the hips (share of what they are with straight legs) and the bend of the straighter knee, standing, walking and running
 import { imp, hero } from '../review/bare.mjs';
 const A = process.argv.slice(2), L = A.filter((s) => !s.includes('=')), { HEROES } = await imp('src/anim/heroes.js'), { CLASSES } = await imp('src/data/classes.js');
-const HIP = { stand: .93, walk: .92, run: .86 }, KNEE = { stand: 32, walk: 34, run: 52 }, LEAN = { stand: 16, walk: 20, run: 48 };          // hips no lower than; the leg that carries bent no more than, on average; trunk bent forward no more than
+const HIP = { stand: .93, walk: .92, run: .86 }, KNEE = { stand: 32, walk: 34, run: 52 }, LEAN = { stand: 10, walk: 10, run: 26 };          // hips no lower than; the leg that carries bent no more than, on average; trunk bent forward no more than
 let bad = 0; for (const n of L.length ? L : Object.keys(HEROES)) {
   const b = await hero(n), R = b.rig, sp = CLASSES[n].speed || 5.3, id = R.id, P = (k) => [0, 1, 2].map((c) => R.wp[id[k] * 3 + c]), sub = (a, c) => a.map((v, i) => v - c[i]), ang = (a, c) => Math.acos(Math.max(-1, Math.min(1, a.reduce((s, v, i) => s + v * c[i], 0) / Math.hypot(...a) / Math.hypot(...c)))) * 57.3;
   const rw = (k) => R.rw[id[k] * 3 + 1], full = rw('hips'), out = [], faults = [];

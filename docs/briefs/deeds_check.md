@@ -21,3 +21,6 @@ For whoever goes over the skills, signs and other deeds of a hero. The blows, th
 
 ## Rules of the house
 No commit, no push, no other hero's file, nothing from the paid generators, nothing downloaded. No more than two browsers at a time per helper; a command that takes longer than a minute or so is cut into parts. Pictures and temporary files go to the folder you were given, not into the repository. Never write names of AI models anywhere in the repository.
+
+## Measured, not only seen
+`node tools/tests/folded.mjs <heroes> table=1` measures in a second a hero how far the trunk leans, how low the hips come, where the face looks at the hit and whether anything of him is before him. It must be clean for your heroes before you hand them over. What is really meant to lie, kneel or crouch (a prayer, a trap that is set on the ground, a landing) says `deep: true` in its clip, and then it is up again quickly; "it is recorded like that" is no reason. `node tools/tests/upright.mjs` does the same for standing, walking and running.

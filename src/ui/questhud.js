@@ -6,6 +6,7 @@ import { FOES } from '../data/foes.js';
 import { CLASSES } from '../data/classes.js';
 import { short } from '../data/scale.js';
 import { signIcon, placeIcon, SIGN } from './icons.js';
+import { glyph } from './hands.js';
 
 const $ = (s, e = document) => e.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }, esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), the = (s) => s.replace(/^The /, 'the '), SP = {};
 const NIB = '<svg viewBox="0 0 24 24"><path d="M12 3l5 9-5 9-5-9zM12 9v7"/></svg>';
@@ -23,8 +24,8 @@ export const QuestHud = {
   },
   /** Two or three cards under what was said last. The one that is taken if nobody chooses carries the clock. */
   choose(T) {
-    const S = $('.speech', this.root), O = $('.qopts', S), t0 = performance.now(), u = Math.max(0, T.opts.findIndex((o) => o.usual)), G = this.G; clearTimeout(this.speT); $('.scroll', this.root).hidden = true; /* the letter has been read: it is not left lying under the question */ this.spoke = T; S.hidden = false; S.classList.add('asks'); this.root.classList.add('posed'); if (!T.L.length) { $('b', S).textContent = ''; $('p', S).textContent = ''; S.className = 'speech asks bare'; } $('h4', S).textContent = T.title || ''; O.className = `qopts n${T.opts.length}`;
-    O.innerHTML = T.opts.map((o, i) => `<button data-i="${i}"${i === u ? ' class="usual"' : ''}><i class="pic"></i><span class="tx"><b>${esc(o.name)}</b>${o.line ? `<span>${esc(o.line)}</span>` : ''}</span>${i === u ? '<u><i></i></u><s>Else this<q></q></s>' : ''}<kbd>${(i + 7) % 10}</kbd></button>`).join('');
+    const S = $('.speech', this.root), O = $('.qopts', S), t0 = performance.now(), u = Math.max(0, T.opts.findIndex((o) => o.usual)), G = this.G; clearTimeout(this.speT); $('.scroll', this.root).hidden = true; /* the letter has been read: it is not left lying under the question */ this.spoke = T; S.hidden = false; S.classList.add('asks'); this.root.classList.add('posed'); if (!T.L.length) { $('b', S).textContent = ''; $('p', S).textContent = ''; S.className = 'speech asks bare'; } $('h4', S).textContent = T.title || ''; O.className = `qopts n${T.opts.length}`; this.poseAt = t0;
+    O.innerHTML = T.opts.map((o, i) => `<button data-i="${i}"${i === u ? ' class="usual"' : ''}><i class="pic"></i><span class="tx"><b>${esc(o.name)}</b>${o.line ? `<span>${esc(o.line)}</span>` : ''}</span>${i === u ? '<u><i></i></u><s>Else this<q></q></s>' : ''}<kbd>${(i + 7) % 10}</kbd>${glyph(['dl', 'du', 'dr', 'dd'][i])}</button>`).join('');
     O.querySelectorAll('button').forEach((b, i) => { const o = T.opts[i], p = $('.pic', b); if (o.place) placeIcon(p, o.place, .3); else if (SIGN.includes(o.sign)) signIcon(p, o.sign); else signIcon(p, i === u ? 'hand' : i === T.opts.length - 1 ? 'turn' : 'candle'); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (performance.now() - t0 < 350) return; this.app.audio.play('ui', .8); G.quests?.pick(i, true); }); }); this.root.classList.add('spoken'); void S.offsetWidth; S.classList.add('up'); this.lift(S); this.aside(S);
   },
   /** What was found is told above whoever is speaking. */

@@ -721,6 +721,13 @@ Does his own left arm, or a leg of his, come out through the painted side of his
   node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
 ```
 
+### `tools/tests/given.js`
+
+```text
+WebGPU: things that go before they were ever drawn must not take with them what every shader shares. Two lands, fights, the bag opened and shut; any refusal by the card is a fault. About 45 seconds.
+  node tools/tests/given.js [areas=forsaken_wilds,infernal_forge]
+```
+
 ### `tools/tests/glide.mjs`
 
 ```text
@@ -1366,6 +1373,26 @@ Is any wrist bent or wrung as no wrist can be? Plays stance, walk, run, every bl
   node tools/tests/wrists.mjs [monk paladin ...] [all=1: every movement, the worst first]      about 5 s a hero, four at a time
   node tools/tests/wrists.mjs foes=1 [hymn_husk ...]      the same for the hands of the enemies: standing, going and their first five deeds, in half a minute. Theirs may bend a little further, some are claws (72, wrung 75)
 flex: towards the palm or the back of the hand (a real one: 70); side: towards thumb or little finger (30); wrung: turned about the forearm between the two bones of the skeleton (45). Counted is a movement in which a wrist goes 12 degrees beyond that for more than .05 s, or in standing and going at all.
+```
+
+## Bringing a batch home (`tools/bring`)
+
+### `tools/bring/bring.sh`
+
+```text
+bring.sh <folder of the worktree> <title> <body.md>  ($S: a scratch folder all builders share; $PY: the Python with numpy and Pillow): main merged in, shared files joined, quick tests, pushed, pull request, merged. Stops at the first thing that is not right and says so.
+```
+
+### `tools/bring/join.py`
+
+```text
+join.py <repo>: the files that every land adds a line to are joined by themselves when two lands meet: relief.json key by key, papers and lists by keeping both sides. What is left in conflict is named.
+```
+
+### `tools/bring/slot.sh`
+
+```text
+slot.sh <command...>: at most $N heavy jobs at once on this machine, whoever starts them; waits for a free place
 ```
 
 ## Making: bodies, suits, things, paint (`tools/forge`)

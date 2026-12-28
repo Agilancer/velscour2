@@ -2,7 +2,7 @@
 
 **What the owner decided on 27 December 2026.** First every place of the world gets a version one can play, then the critics go through them one by one: *"How about you do a quick once over of all the areas, then start doing the critics, just so there's something to play in those areas."* And: *"Make sure the levels have cool stairs and verticality to them"*, the finished places too.
 
-**Order for the builders:** [`quick_land.md`](quick_land.md). **Which places are done** is not written here, because twenty builders would write it at once: a place that has a line in `src/data/places.js` can be played. All that came from this pass carries the sentence *"No critic has seen this place"* in its chapter of [`../BESTIARY.md`](../BESTIARY.md).
+**Paused on 27 December 2026 with 86 of 235 done; next: `lashed_convoy` `coral_cathedral` `kraken_trench` `red_tide` `leper_isle`.** **Order for the builders:** [`bare_draft.md`](bare_draft.md), for the tools [`quick_land.md`](quick_land.md). **Which places are done** is not written here, because twenty builders would write it at once: a place that has a line in `src/data/places.js` can be played. All that came from this pass carries the sentence *"No critic has seen this place"* in its chapter of [`../BESTIARY.md`](../BESTIARY.md).
 
 ## How it is divided
 

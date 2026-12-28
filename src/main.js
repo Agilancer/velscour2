@@ -101,7 +101,7 @@ class App {
       if (this.resetTime) { this.resetTime = false; last = now; return; }
       if (this.opts.pace === 30 && now - last < 28) return; const dt = (now - last) / 1000; last = now; this.stage.live = true; try { this.frame(Math.max(.001, Math.min(.1, dt))); } finally { this.stage.live = false; }
     };
-    if (!this.stage.lost) { if (this.stage.gpu) await this.stage.ready(); else this.stage.R.compile(this.stage.S, this.stage.C); } requestAnimationFrame(tick);
+    if (!this.stage.lost) { if (this.stage.gpu) { await this.stage.ready(); await this.G.wardrobe.rehearsal(1.2); } else this.stage.R.compile(this.stage.S, this.stage.C); } requestAnimationFrame(tick);
     if (!front) { $('#boot').remove(); await this.enter(); if (!this.failed) window.READY = true; } else { this.hold = true; this.room.build().catch(() => {}); /* while the title bleeds, so that the hall stands when it goes */ window.READY = true; await front(); this.hold = false; await this.hall(); $('#boot').classList.add('done'); setTimeout(() => { const t = this.title; this.title = null; t?.dispose(); $('#boot')?.remove(); }, 950); }
   }
   /** The title is up before anything else is: it bleeds while the temple is built. Gives back what to wait on once the game is ready: somebody touching it. */
@@ -221,7 +221,7 @@ class App {
   // Game.load replaces the scene in stages. Neither draw nor save a partially built one.
   async load(s) {
     this.loading = true;
-    try { await this.G.load(s, {}); return true; }
+    try { await this.G.load(s, {}); if (this.stage.gpu) await this.G.wardrobe.rehearsal(1.2); return true; }
     catch (e) { this.fail(e); return false; }
     finally { this.loading = false; this.resetTime = true; }
   }

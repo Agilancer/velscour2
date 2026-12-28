@@ -15,7 +15,7 @@ Its door looks to +z, its ground is y 0, the middle of its floor is the origin. 
            chimney: stone | brick | pipe | vents | none   smoke=False
  years     crooked (0 to 1: how far out of true)   broken (0 to 1: boards gone, a hole in the roof, a prop against the wall)   moss (0 to 1)   blood
  extra     lambda T, q: ...  own handiwork before it is painted; q: what is known of the house (w, d, y: heights of the floors, f: how far out each front is, top).
-STUFFS     a word of OF and a colour: 'oak#4a3a2c'. The picture stays, its middle becomes that colour.
+STUFFS     a word of OF and a colour: 'oak#4a3a2c'. The picture stays, its middle becomes that colour. 'paper' lets light through: walls='frame', of='paper#c88c40' is a house that is a lantern.
 Every house says how large it is, where it burns and where it smokes: after baking,  python tools/blend/quickhouse.py sizes <folder with .npz> <out.js> [name ...]  writes that as a module; src/lands/quicktown.js places houses by it."""
 import sys, os, json
 if __name__ == '__main__' and sys.argv[1:2] == ['sizes']:
@@ -39,6 +39,7 @@ OF = dict(
     oak=('P2:oak_planks', 1.1, .88, 0, '#5a4a38'), beam=('P2:adzed_beam', 1.1, .88, 0, '#5c4632'), board=('P2:tar_boards', 1.3, .84, 0, '#5a5650'), char=('P2:char_planks', 1.4, .86, 0, '#2c2c2e'), driftwood=('P2:adzed_beam', .9, .92, 0, '#8a8474'), shingle=('TEX:roof_1', 1.8, .92, 0, '#5e5248'), tile=('P2:fishscale_slate', 1.1, .72, 0, '#6a4034'),
     thatch=('OWN:straw', 2.2, .95, 0, '#7e6c48'), reed=('OWN:straw', 1.4, .95, 0, '#8a7a50'), moss=('TEX:moss_1', 1.1, .96, 0, '#4c5a30'), canvas=('P2:hessian', .7, .94, 0, '#8c7c5e', .6), cloth=('OWN:linen', .8, .92, 0, '#7a7062', .5), hide=('OWN:leather', .6, .74, 0, '#5c4030'), bone=('OWN:ivory', .7, .66, 0, '#a89a7c'),
     iron=(None, 1, .55, .5, '#2c2c30'), rust=('P2:heavy_rust', .9, .84, .2, '#6a4030'), lead=('P2:riveted_plate', 1.7, .60, .3, '#4c5058'), copper=('OWN:patina', 1.5, .60, .25, '#5c8272'), brass=('OWN:brass', .5, .46, .65, '#8a6c34'), rope=('P2:hessian', .16, .95, 0, '#8a7654'), tar=(None, 1, .40, 0, '#1a181a'), paint=(None, 1, .62, 0, '#b03a26'), glassy=(None, 1, .16, 0, '#31443f'),
+    bark=('TEX:bark_2', 1.1, .94, 0, '#54483a'), paper=('OWN:vellum', .9, .88, 0, '#c88c40'), wax=('OWN:wax', .5, .42, 0, '#b8a478'), fur=('OWN:greatcoat', 1.0, .96, 0, '#4a4038'), wicker=('OWN:plait', .34, .90, 0, '#7a6242'), leaf=(None, 1, .80, 0, '#6a3c1c'), clay=('OWN:wax', 1.1, .80, 0, '#8a5638'), bronze=('P2:bronze_plates', 1.5, .50, .5, '#6a5a3c'), blood=(None, 1, .34, 0, '#4a0e0a'),
     pit=(None, 1, 1., 0, '#0a090a'), glow=(None, 1, .50, 0, '#ffb050'))
 UPRIGHT = {'oak', 'char', 'board'}
 BOOK = {}
@@ -87,7 +88,7 @@ class House(Thing):
         """'oak#4a3a2c': gives back the name it has in this house's own list. dark: another shade of it."""
         b, _, h = w.partition('#')
         if b not in OF: raise SystemExit(f'{s.name}: no stuff called {b}. There are: ' + ' '.join(sorted(OF)))
-        f = OF[b]; c = tuple(min(1., x * dark) for x in rgb(h or f[4])); n = 'q_' + b + '_' + ''.join(f'{int(round(x * 255)):02x}' for x in c); s.r['mix'].setdefault(n, dict(pic=f[0], c=c, tile=f[1], rough=f[2], metal=f[3], cloth=f[5] if len(f) > 5 else 0, up=b in UPRIGHT, shine=shine or (1. if b == 'glow' else 0))); return n
+        f = OF[b]; c = tuple(min(1., x * dark) for x in rgb(h or f[4])); n = 'q_' + b + '_' + ''.join(f'{int(round(x * 255)):02x}' for x in c); s.r['mix'].setdefault(n, dict(pic=f[0], c=c, tile=f[1], rough=f[2], metal=f[3], cloth=f[5] if len(f) > 5 else 0, up=b in UPRIGHT, shine=shine or (1. if b == 'glow' else .42 if b == 'paper' else 0))); return n
     def tris(s): return sum(len(p['F']) for p in s.P)
 
 
@@ -284,3 +285,22 @@ def house(name, wide=None, deep=None, storeys=None, jut=None, up=0., foot='posts
         for p in L: p['V'], p['F'] = thin(p['V'], p['F'], max(16, int(len(p['F']) * max(.4, 1 - over / tot * 1.05))))
     T.tris() > tris * 1.05 and print('HEAVY', name, T.tris(), 'triangles, may have', tris); T.r['says'] = says; return T
 round_ = lambda v: float(f'{v:.2f}')
+
+
+# ------------------------------------------------------------------------------------------------ what stands about in a town: the same list of stuffs with no house round it, and the few shapes that every town wants
+def stands(name, out=384, **k): return House(name, out=out, blood=k.pop('blood', .04), **k)
+def pole(T, a, b, r=.10, r2=None, w='beam', n=6): return T.add(tube([a, tuple((np.array(a) + np.array(b)) / 2 + T.g.normal(0, r * .2, 3)), b], [r, r * .95, r2 or r * .85], n), T.st(w))
+def lash(T, c, r, k=3, d=.045, w='rope'): [T.add(tube([(c[0] + math.cos(t) * r, c[1] + i * d, c[2] + math.sin(t) * r) for t in np.linspace(0, TAU, 8)], d * .52, 4, cap=False), T.st(w)) for i in range(k)]
+def rope(T, a, b, sag=0., r=.012, n=3, k=5, w='rope#5c5040'): a, b = np.array(a, float), np.array(b, float); T.add(tube([a + (b - a) * t - np.array([0, sag * 4 * t * (1 - t), 0]) for t in np.linspace(0, 1, k if sag else 2)], r, n, cap=False), T.st(w))
+def pot(T, c, r=.2, h=.4, w='clay', n=9, form=0, fill=None):
+    """A vessel with its foot at c. form: 0 jar, 1 bowl, 2 tall, 3 vat. fill: a stuff that stands in it."""
+    P = [[(.55, 0), (.92, .18), (1., .45), (.80, .75), (.42, .92), (.52, 1.)], [(.35, 0), (.75, .35), (1., .9), (1.05, 1.), (.92, .92)], [(.45, 0), (.80, .25), (.85, .60), (.45, .86), (.40, 1.)], [(.90, 0), (1., .12), (.98, .9), (1.05, 1.), (.90, .97)]][form % 4]; V, F, U = lathe([(r * a, h * b) for a, b in P], n); T.add((V + np.array(c, float), F, U), T.st(w))
+    if fill: y = c[1] + h * (.86 if form in (1, 3) else .97); k = r * (.88 if form in (1, 3) else .40); T.add(tube([(c[0], y - .03, c[2]), (c[0], y, c[2])], [k, k * .98], n), T.st(fill))
+def flap(T, a, b, L, w, folds=3, n=8, m=4, blow=(0, 0, .12), y=None, k=1.):
+    """A cloth that hangs from the line a-b, L long; blow: how the wind has it at the lower edge. Both its sides are seen: say T.r['two'] = 1."""
+    a, b, B = np.array(a, float), np.array(b, float), np.array(blow, float); s = unit(np.cross(b - a, (0, 1, 0))); V = np.array([a + (b - a) * i / n - np.array([0, L * j / m * (1 + .04 * math.sin(i * 2.3)), 0]) + s * (.055 * k * math.sin(i / n * folds * TAU + a[0] * 3) * (.3 + j / m)) + B * (j / m) ** 1.6 for j in range(m + 1) for i in range(n + 1)]); T.add((V, grid(None, n, m)[:, ::-1], None), T.st(w)); return V
+def spread(T, P, w, n=6, m=4, sag=.15, slit=0):
+    """A cloth between four points (a b on one side, c d on the other), hanging through in the middle; slit: into how many strips it is cut."""
+    a, b, c, d = [np.array(p, float) for p in P]; k = max(1, slit)
+    for q in range(k):
+        u0, u1 = q / k + (.10 / k if slit else 0), (q + 1) / k - (.22 / k if slit else 0); V = np.array([(a + (b - a) * u) * (1 - v) + (d + (c - d) * u) * v - np.array([0, sag * 4 * v * (1 - v) * (1 + .3 * math.sin(q * 2.1 + u * 3)) + .02 * math.sin(v * 9 + q), 0]) for j in range(m + 1) for v in [j / m] for i in range((n if not slit else 1) + 1) for u in [u0 + (u1 - u0) * i / (n if not slit else 1)]]); T.add((V, grid(None, n if not slit else 1, m), None), T.st(w))

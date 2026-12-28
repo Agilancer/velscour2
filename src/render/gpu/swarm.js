@@ -35,7 +35,7 @@ const LIVE = (ms) => wgslFn(`fn live(id: vec3u, P: ptr<storage, array<vec4f>, re
   else { let f = p.xz * .13 + vec2f(m.z, p.y * .11); let w = textureSampleLevel(tNoise, tNoise_s, f + time * .021, 0.).rgb - .5; let k = select(vec3f(3.4, 2.4, 3.4), vec3f(1.6, .5, 1.6), kind == 3);
     v = vec4f(v.xyz * exp(-select(1.5, 4.5, kind == 4) * dt) + (w * k * 3. + vec3f(0., select(select(-.5, 1.5, kind == 2), -.12, kind == 4), 0.)) * dt, v.w); }
   if (kind != 0) { v.x += wind * dt; } p = vec4f(p.xyz + v.xyz * dt, p.w);
-  if (kind == 0 && p.y > .22 && p.w > .06 && abs(wind) < .01) { let b = behind(p.xyz, up, tDepth, VP, near, far); if (b > 0. && b < .5) { P[i] = vec4f(p.xyz, 0.); P[i + 1u] = vec4f(0., 0., 0., 7. + 6. * m.z); P[i + 2u] = vec4f(m.x * 1.6, 5., m.z, 0.); return; } }
+  if (kind == 0 && p.y > .22 && p.w > .06 && abs(wind) < .01) { let b = behind(p.xyz, up, tDepth, VP, near, far); if (b > 0. && b < .5) { P[i] = vec4f(p.xyz, 0.); P[i + 1u] = vec4f(0., 0., 0., 7. + 6. * m.z); P[i + 2u] = vec4f(max(m.x, min(m.x * 1.6, .06)), 5., m.z, 0.); return; } }
   if (p.y < .02 && v.y < 0.) {
     if (kind == 0) { p.w = v.w + 1.; if (n > 1) { let side = 64. / f32(n); let whole = 2.6 * m.x * m.x / (side * side); let len = min(4., length(v.xz) * .5 / (side * 16.)); let dots = 1 + i32(len);      // fast and flat it draws a dash, straight down a dot
         for (var j = 0; j < dots; j++) { let q = p.xz + normalize(v.xz + 1e-4) * side * f32(j); let c = vec2i(floor(vec2f(fract(q.x / 64.), 1. - fract(q.y / 64.)) * f32(n))) & vec2i(n - 1); atomicAdd(&J[c.y * n + c.x], u32(clamp(whole / f32(dots), 0., 1.4) * 4096.)); } } }

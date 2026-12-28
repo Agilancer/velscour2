@@ -13,7 +13,7 @@ export const DEEDS = acts({
   mercy_sum: { shape: 'ring', of: 'brine', r: 12, v: 6, gaps: 3, wide: 1.1, tell: 1.4, dmg: 1.3, slow: 40, push: 5, c: WATER, d: DEEP },                                       // it comes out one short, and the water rises over it
 });
 export const FOES = foes({
-  v_mercy_householder: { name: 'Householder', role: 'grunt', acts: ['mercy_wick'], voice: 'mercy_householder', blood: .8, blow: .5, glow: ['candle', .35] },
+  v_mercy_householder: { name: 'Householder', role: 'grunt', acts: ['mercy_wick'], voice: 'mercy_householder', blood: .8, blow: .5, glow: ['light', .35] },
   v_mercy_diver: { name: 'Bell Diver', role: 'heavy', acts: ['mercy_toll'], voice: 'mercy_diver', r: .72, pace: .85, blow: .5, blood: .8 },
   v_mercy_bed: { name: 'Feather Bed', role: 'bruiser', acts: ['mercy_smother'], voice: 'mercy_bed', r: .9, pace: .85, life: 1.1, blow: .5, blood: 1.1 },
   v_mercy_cock: { name: 'Weathercock', role: 'flyer', acts: ['mercy_slates'], voice: 'mercy_cock', r: .5, blood: .6, life: .85, blow: .5 },

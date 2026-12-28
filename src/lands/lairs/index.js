@@ -4,4 +4,8 @@ export const DENS = {
   lair_camel: () => import('./camel.js'),
   lair_noon: () => import('./noon.js'),
   // ---- lairs two
+  lair_mire: () => import('./mire_mother_hole.js'),
+  lair_gaol: () => import('./bride_gaol_lair.js'),
+  lair_legs: () => import('./hundred_legs.js'),
+  lair_krag: () => import('./kragmaul.js'),
 };

@@ -74,6 +74,11 @@ export const LATER = {
   swamp_abbey: () => import('./swamp_abbey/index.js'),
   fetid_culverts: () => import('./fetid_culverts/index.js'),
   beak_rookery: () => import('./beak_rookery/index.js'),
+  amber_wastes: () => import('./amber_wastes/index.js'),
+  sunless_temple: () => import('./sunless_temple/index.js'),
+  astronomy_halls: () => import('./astronomy_halls/index.js'),
+  moonlit_barrens: () => import('./moonlit_barrens/index.js'),
+  black_glass: () => import('./black_glass/index.js'),
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */

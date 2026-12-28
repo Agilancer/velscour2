@@ -175,5 +175,5 @@ export const throne = kit({
 });
 export const land = {
   kit: throne, foes: FOES, only: Aurion, ...moves, voices: voices({ [AURION]: 'man choir old soft hollow fire' }),
-  mood: mood({ hour: 'night', high: '#d8c8b8', shadow: '#4c4c62', low: '#56587a', mist: .6, dark: .25, wet: .2, from: 'behind' }), air: { throneash: { n: 70, v: [.1, .22, .05], sway: .8, s: [.02, .05], how: 3, c: [.9, .75, .5], a: .6, add: 0, high: 6 } }, brittle: { lair_bundle: ['straw', 14, .8, 1.15, { goods: 'hair', top: 0 }] }, litter: 'lair_bundle:2 t_urn:1',
+  mood: mood({ hour: 'night', high: '#d8c8b8', shadow: '#4c4c62', low: '#56587a', mist: .6, dark: .25, wet: .2, from: 'behind' }), air: { throneash: { n: 70, v: [.1, .22, .05], sway: .8, s: [.02, .05], how: 3, c: [.9, .75, .5], a: .6, add: 0, high: 6 } }, brittle: { lair_bundle: ['straw', 14, .8, .76, { goods: 'hair', top: 0 }] }, litter: 'lair_bundle:2 t_urn:1',
 };

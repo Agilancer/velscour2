@@ -17,8 +17,8 @@ const N = {
 };
 /** Whether a name is one of these. */
 export const phrased = (n) => !!N[n];
-/** A list with the phrases in place of their names. */
-export const loud = (list) => list.flatMap((q) => { const [n, v = 1, r = 1, d = 0] = q; return N[n] ? N[n](v, r).map((p) => { const o = p.slice(); o[6] = (o[6] || 0) + d; return o; }) : [q]; });
+/** A list with the phrases in place of their names. Every part remembers whose it is (of): where there is a recording of that name, Audio.phrase plays it instead of them. */
+export const loud = (list) => (!list.some((q) => N[q[0]]) ? list : list.flatMap((q) => { const [n, v = 1, r = 1, d = 0] = q; if (!N[n]) return [q]; const of = [n, v, r, d]; return N[n](v, r).map((p) => { const o = p.slice(); o[6] = (o[6] || 0) + d; o.of = of; return o; }); }));
 /** A wide mark that stays may be bright for as long as a blow lasts; then it steps back, so that the fight on top of it can be read. */
 export const calm = (s, k) => {
   const c = k.c, m = Math.max(...c) * (k.a ?? 1), T = k.life === 0 ? 9 : k.life ?? 1; if (k.r < 1.5 || T <= 1 || m <= .45 || k.tick || !s.G.during) return k;

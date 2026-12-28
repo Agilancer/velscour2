@@ -27,7 +27,7 @@ const store = (() => { let d; try { d = JSON.parse(localStorage.getItem(KEY)); }
 const FACE = Math.PI / 4 + .45; // how a hero stands in the hall: they fight side on, so a little further round than the camera
 
 class App {
-  constructor() { this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); this.speaker = new HeroVoice(this); }
+  constructor() { this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); this.audio.lib.on = Q.get('sounds') !== 'old'; this.audio.light = matchMedia('(pointer: coarse)').matches; if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); this.speaker = new HeroVoice(this); }
   keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, taught: this.opts.taught, vol: this.audio.vol }; if (this.G?.hero) { const s = this.G.hero.save; s.smite = this.G.hero.smite; if (this.played) { store.heroes[s.cls] = s; store.last = s.cls; } } try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* nothing to be done */ } }
   setQuality(q) { this.opts.quality = q; this.keep(); location.reload(); }
   save(cls) { return store.heroes[cls] || { ...newSave(cls), at: HOME }; }                         // a new hero begins at home, among people
@@ -158,7 +158,7 @@ class App {
   async choose(c) {
     if (!this.inHall || this.entering || this.pick === c || (!this.pick && this.G.hero.save.cls === c)) return;
     const ticket = this.selection = (this.selection || 0) + 1, current = () => this.selection === ticket;
-    this.pick = c; this.words(); this.audio.play('ui', .7); this.speaker.hush();
+    this.pick = c; this.words(); this.audio.play('select_hero', .7); this.speaker.hush();
     await wait(.12); if (!current()) return;
     $('#hall').classList.add('busy');
     const W = this.G.wardrobe, previews = W.previews;
@@ -187,7 +187,7 @@ class App {
     if (this.entering || this.going || this.failed) return;
     this.entering = true;
     try {
-      this.audio.start(); const G = this.G, waiting = !!this.pick;
+      this.audio.start(); this.audio.play('confirm', .7); const G = this.G, waiting = !!this.pick;
       while (this.pick || this.selecting) await wait(.05);
       if (waiting && this.selectionFailed === this.selection) return;
       $('#hall').hidden = true; this.inHall = false; G.wardrobe.previews = null; this.hud.show(true); if (placeOf(G.hero.save).id !== G.place.id) { const s = G.hero.save; this.hud.fade(true, placeOf(s).name); await wait(.5); this.look(null); if (!await this.load(s)) return; this.hud.fade(false); } this.audio.land(G.place); this.audio.music('land'); this.look(null); this.hud.bind(G); await G.arm(G.hero.save); G.town?.host(); G.live = true; this.played = true; this.keep(); this.arrive();
@@ -195,12 +195,12 @@ class App {
     finally { this.entering = false; }
   }
   /** The name of the place, as the hero sets foot in it. */
-  arrive() { const G = this.G, n = G.times; this.speaker.learn(G.hero.save); this.speaker.say(G.place.town ? 'town' : 'enter', { after: 1.2 }); this.hud.banner(G.place.name + (G.night.n > 1 ? `, Night ${G.night.n}` : ''), '#ffd98a', 1.3); if (G.laws?.list.length) setTimeout(() => this.hud.decree('It keeps Laws now', G.laws.list), 1500); }
+  arrive() { const G = this.G, n = G.times; this.speaker.learn(G.hero.save); { const s = G.hero.save, c = s.cls; this.audio.ac && this.audio.lib.deeds([...s.slots, s.basic, `${c}.signature`, `${c}.ultimate`].filter(Boolean)); if (G.night.n > 1) this.audio.play('night', .6); } this.speaker.say(G.place.town ? 'town' : 'enter', { after: 1.2 }); this.hud.banner(G.place.name + (G.night.n > 1 ? `, Night ${G.night.n}` : ''), '#ffd98a', 1.3); if (G.laws?.list.length) setTimeout(() => this.hud.decree('It keeps Laws now', G.laws.list), 1500); }
   /** To another place: through the portal a guardian leaves behind, or straight across the map. */
   async travel(id, late = 0) {
     const G = this.G, s = G.hero.save, P = PLACES[id];
     if (this.going || this.entering || this.inHall || this.loading || this.failed || !P) return;
-    this.going = true; this.hud.close(); this.speaker.due.length = 0; G.live = false; this.keep(); this.hud.fade(true, P.name);
+    this.going = true; this.hud.close(); this.speaker.due.length = 0; this.audio.play('travel', .8); G.live = false; this.keep(); this.hud.fade(true, P.name);
     const previous = { at: s.at, depth: s.depth, flasks: s.flasks };
     try {
       await wait(.7); G.late = late;
@@ -219,7 +219,7 @@ class App {
     finally { this.loading = false; this.resetTime = true; }
   }
   pause(on, view) { this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
-  worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? leaving(s) : onward(here); return import('./ui/worldmap.js').then((m) => host.isConnected && m.openWorldMap(host, { here, lord: (id) => (PLACES[id] ? told(s, id) : null), area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || id === HOME ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => { const q = PLACES[WAY[WAY.indexOf(id) - 1]]; return !PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First ${q.town ? 'go through' : 'clear'} ${q.name.replace(/^The /, 'the ')}`; }, onTravel: (id) => { close(); this.travel(id); } })); }
+  worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? leaving(s) : onward(here); return import('./ui/worldmap.js').then((m) => host.isConnected && m.openWorldMap(host, { sound: (n) => this.audio.play(n, .5), here, lord: (id) => (PLACES[id] ? told(s, id) : null), area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || id === HOME ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => { const q = PLACES[WAY[WAY.indexOf(id) - 1]]; return !PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First ${q.town ? 'go through' : 'clear'} ${q.name.replace(/^The /, 'the ')}`; }, onTravel: (id) => { close(); this.travel(id); } })); }
   // ------------------------------------------------------------------------------------------- camera moods
   /** Portrait light for the hall and the doll: high and warm from the camera's left, a colder edge from behind. */
   lamps(on) { const L = this.stage.lights, h = on === 'shop' ? this.G.town.tagged : this.G.hero; for (const l of this.lit || []) L.remove(l); this.lit = null; if (!on || !h || on === 'hall' || on === 'doll') return; const y = this.stage.yaw, f = (a, d, e) => ({ x: h.x + Math.sin(y + a) * d, y: e, z: h.z + Math.cos(y + a) * d, halo: 0 }); this.lit = [L.add({ ...f(-.62, 2.5, 2.9), r: 6.5, c: [1, .80, .56], p: 26, flick: .08 }), L.add({ ...f(.85, 2.7, 1.5), r: 5.5, c: [1, .62, .36], p: 9, flick: .12 }), L.add({ ...f(2.7, 2.2, 2.7), r: 5, c: [.45, .62, 1], p: 16 })]; }
@@ -252,7 +252,7 @@ class App {
   steer() { const K = this.K, I = this.G.input; let x = 0, y = 0; if (K.KeyW || K.ArrowUp) y--; if (K.KeyS || K.ArrowDown) y++; if (K.KeyA || K.ArrowLeft) x--; if (K.KeyD || K.ArrowRight) x++; const l = Math.hypot(x, y) || 1; I.mx = (x + y) / l * .7071; I.mz = (y - x) / l * .7071; this.hands.steer(I); if (this.finger) { const p = this.stage.ground(this.finger.x, this.finger.y), h = this.G.hero; if (Math.hypot(p.x - h.x, p.z - h.z) > .5) { const n = this.G.nav.free(p.x, p.z, 4); if (n && !(I.to && Math.hypot(I.to.x - n.x, I.to.z - n.z) < .6)) I.to = { x: n.x, z: n.z, t: 0 }; } } }
   keys() { this.K = {}; const H = () => this.G.hero; addEventListener('keydown', (e) => { if (!this.G.hero || this.going || this.entering || this.loading || this.recovering || this.failed || (!this.inHall && !this.played)) return; this.audio.start(); if (e.repeat || e.target.matches?.('input')) return; this.K[e.code] = true; if (this.inHall) { if (e.code === 'ArrowLeft') this.step(-1); if (e.code === 'ArrowRight') this.step(1); if (e.code === 'Enter') this.enter(); return; } if (e.code === 'Escape') return this.hud.what ? this.hud.close() : this.hud.open('options'); const P = { KeyI: 'bag', KeyB: 'bag', KeyK: 'skills', KeyN: 'tree', KeyT: 'tree', KeyM: 'map', KeyR: 'book', KeyJ: 'tales', KeyO: 'options' }[e.code]; if (P) return this.hud.what === P ? this.hud.close() : this.hud.open(P); if (this.paused) return; const card = /^Digit([7890])$/.exec(e.code); if (card) return this.hud.key((+card[1] + 3) % 10); if (/^(Equal|NumpadAdd)$/.test(e.code)) return this.zoomBy(.86); if (/^(Minus|NumpadSubtract)$/.test(e.code)) return this.zoomBy(1.16); const n = /^Digit([1-6])$/.exec(e.code); if (n) this.hud.slotEls[n[1] - 1].dispatchEvent(new PointerEvent('pointerdown')); if (e.code === 'Space') { e.preventDefault(); if (!this.G.vigil.beatOf.tap()) this.G.input.cast = 'ult'; } if (e.code === 'KeyQ') this.G.input.cast = 'flask'; if (e.code === 'KeyP') this.auto(); }); addEventListener('keyup', (e) => { this.K[e.code] = false; }); }
   /** The hero plays on alone, or waits for the hand. */
-  auto() { const s = this.G.hero.save; s.auto = !s.auto; this.audio.play('ui', .6); this.hud.dirty(); }
+  auto() { const s = this.G.hero.save; s.auto = !s.auto; this.audio.play(s.auto ? 'autoplay_on' : 'autoplay_off', .6); this.hud.dirty(); }
   /** Nearer (k < 1) or further: from the hero's face to half the hall. Kept for the next visit. */
   zoomBy(k) { const z = this.opts.zoom = clamp((this.opts.zoom || 1) * k, .22, 1.5); this.G.userZoom = z; this.G.zoomNow = .5; clearTimeout(this.zt); this.zt = setTimeout(() => this.keep(), 600); }
   /** Somebody touches the picture itself: a townsman, a jar, a guardian's arm, a foe. True: it meant something, and nobody is to walk there. An enemy that is tapped is fought until it lies; with Auto on the hero turns to it and goes on alone. */

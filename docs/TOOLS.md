@@ -751,6 +751,13 @@ Does WebGPU draw everywhere, at every quality? Goes through lands and scenarios,
   node tools/tests/gpuall.js q=high areas=iron_express,sky_lanes class=wizard secs=5 off=taa
 ```
 
+### `tools/tests/gpulands.js`
+
+```text
+Does WebGPU draw every place there is? Goes into each, looks at the start, half way and at the guardian's, and any refusal by the card or a material without a twin is a fault.
+  node tools/tests/gpulands.js [part=1/4: a quarter, four can run side by side] [areas=reedmaze,sunken_village] [shots=<dir>: a picture of each spot] [gpu=webgl2: the same places on WebGL2, to compare]
+```
+
 ### `tools/tests/grateful.js`
 
 ```text

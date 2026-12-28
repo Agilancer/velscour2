@@ -1,4 +1,4 @@
-import { reel, act, hit, cast, clip, poise, warded, rec, take } from './kit.js'; import WARD from './dragon_knight_ward.js';
+import { reel, act, hit, cast, clip, poise, warded, covered, rec, take } from './kit.js'; import WARD from './dragon_knight_ward.js';
 /* the signs: how they stand */
 import { plain } from './line.js'; import { made, line, ramp } from './made.js'; import { splice } from '../cuts.js'; import { straight, lift } from './straight.js';
 // how she stands, told by the floor: her two signs and what came last are written that way
@@ -25,7 +25,14 @@ const said = (wind, blow, at, o) => ({ ...splice(wind, blow.replace('~', ''), { 
 const leapt = (wind, blow, air, o) => ({ ...splice(wind, blow, { at: air + .1, flat: true, full: true, mir: false, mir1: false }), ev: [[.1, 'jump'], [Math.round((air - .1) * 1000) / 1000, 'whoosh']], home: air + .28, ...o });
 
 // low and fierce: she goes bent forward behind the horned rim, the sword trails behind her like a tail: a rake up from under, a hook of the shield, then a full turn close to the ground that whips the tail across
-export default warded({
+/** Shields that would hang behind him at the hit: covered() in kit.js, found by tools/tests/covered.mjs. */
+const COVER = {
+  raise: [0.19, 0.29, 0.54, 0.69], swing1: [0.04, 0.14, 0.39, 0.55], swing3: [0.03, 0.13, 0.38, 0.56],
+  'Dragon Fang Strike': [0.04, 0.14, 0.39, 0.55], 'Dragon Fang Strike 3': [0.03, 0.13, 0.38, 0.56], 'Dragon Claw': [0.13, 0.23, 0.48, 0.66],
+  'Dragon Scales': [0.25, 0.35, 0.6, 0.78], 'Tail Swipe': [0.07, 0.17, 0.42, 0.6], 'Wyvern Spirit': [0.25, 0.35, 0.6, 0.78],
+  'Wyrm Coil': [0.17, 0.27, 0.52, 0.6],
+};
+export default warded(covered({
   // a beast before the leap: over the front foot, the horns first
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(7, { kL: [0, 0, -.25], kR: [-.02, 0, .19], root: [.20, .03, .10], hips: [0, -4, 4], spine: [0, 0, -2], chest: [-3, 4, -2], neck: [-5, 0, 0], head: [-6, -3, 8] }, { root: [.13, .05, .04], hips: [0, -1, 2], chest: [-1, 2, 0], head: [-9, 8, 3] }),
@@ -38,7 +45,7 @@ export default warded({
     // from over the right shoulder down across them, the front boot landing with the edge
     swing1: straight(act('sword/slash', [[0, .34], [.14, .50], [.23, .64], [.30, .73], [.31, 1.10, 'sword/slash', .74, .13], [.56, 1.34]], hit(.21), { out: .24 }), [[0, Z], [.12, [-5, 0, 0], [0, .02, 0]], [.21, [-10, 0, 6], [0, .06, 0]], [.32, [-22, 0, 16], [0, .12, 0]], [.44, [-16, 0, 2], [0, .06, 0]], [.56, [-12, 0, 0], [0, .05, 0]]]),
     // back the way it came: up from her left hip, out to the right, the chest open; the arm stays out there and dares them
-    swing2: act('sword/slash3', [[0, .66], [.11, .78], [.17, .86], [.26, .98], [.40, 1.06], [.70, 1.36]], hit(.17), { out: .30, home: .46 }),
+    swing2: act('sword/slash3', [[0, .66], [.11, .77], [.17, .821], [.23, .86], [.31, .97], [.42, 1.06], [.70, 1.36]], hit(.17), { out: .30, home: .46 }),
     // the tail: once round on her heel, and the blade comes last
     swing3: straight(act('sword/slash5', [[0, .38], [.11, .48], [.20, .60], [.32, .76], [.70, 1.05]], hit(.20), { out: .46, depth: .1 }), [[0, Z], [.10, [-6, 0, 0], [0, .04, 0]], [.20, [-10, 0, 0], [0, .10, 0]], [.36, [-18, 0, -6], [0, .16, 0]], [.52, [-24, 0, -4], [0, .16, 0]], [.70, [-20, 0, 0], [0, .10, 0]]]),
     // the heavy one: drawn up tall with the blade behind her neck, then the long step, and it comes down over the rim of the shield, which does not move from her side
@@ -195,4 +202,4 @@ export default warded({
     great: straight(act('strike/attack-chop-wood', [[0, 1.13], [.14, 1.24], [.60, 1.60], [.62, .06, 'strike/attack-chop-wood', 1.61, .10], [.75, .28], [.88, .36], [1.36, .72], [1.85, 1.05]], [[.14, 'whoosh'], [.36, 'roar'], [.64, 'whoosh'], [.75, 'cast']], { depth: .2, out: .36, chin: 24, steps: [[.60, .73, 'L', .12], [1.36, 1.56, 'L', .07, 0, 'home']], aim: [[.14, { aR: [.76, -.50, -.40], fR: [.60, -.50, -.62], hR: [.60, -.10, -.79] }], [.30, { aR: [.88, .10, -.46], fR: [.80, .40, -.44], hR: [.50, .60, -.62] }], [.56, { aR: [.50, .84, -.20], fR: [.16, .94, -.30], hR: [.04, .60, -.80] }], [.65, { aR: [.40, .80, .44], fR: [.12, .90, .42], hR: [.0, .80, .60] }], [.75, { aR: [.30, .10, .95], fR: [.0, .10, .99], hR: [-.14, -.04, .99] }], [1.20, { aR: [.30, .06, .95], fR: [.0, .10, .99], hR: [-.14, -.04, .99] }], [1.40, { aR: [.60, -.40, .69], fR: [.40, .10, .91], hR: [.40, .20, .89] }]], keys: [[.14, { aL: [.40, -.66, .64], fL: [-.20, -.40, .89], sh: [12, 4, 0] }, 'i'], [.30, { head: [-2, 0, 0], ...SIDE }], [.58, { head: [-6, 0, 0], aL: [.44, -.76, .48], fL: [.10, -.60, .79], sh: [20, -56, 0] }], [.75, { head: [-4, 0, 0], aL: [.50, -.76, .42], fL: [.06, -.50, .86], sh: [24, -40, 0] }, 'i'], [.88, { head: [-6, -14, 0], aL: [.50, -.76, .42], fL: [.06, -.50, .86], sh: [24, -40, 0] }], [1.02, { head: [-6, 14, 0] }], [1.18, { head: [-6, -12, 0], aL: [.50, -.76, .42], fL: [.06, -.50, .86], sh: [24, -40, 0] }], [1.40, { head: [-6, 0, 0], ...SIDE }], [1.85, { head: Z, ...LEFT, ...RIGHT }]] }), [[0, Z], [.14, [12, -6, 0], [0, -.06, .05]], [.30, [2, 0, 0], [0, 0, -.04]], [.58, [-14, 0, 0], [0, .04, -.12]], [.75, [12, 6, 0], [0, -.12, .28], [0, 0, .32]], [.88, [14, 22, 0], [0, -.13, .30], [0, 0, .32]], [1.02, [14, -20, 0], [0, -.12, .29], [0, 0, .32]], [1.18, [13, 18, 0], [0, -.12, .29], [0, 0, .32]], [1.40, [5, 0, 0], [0, -.04, .18], [0, 0, .32]], [1.85, Z]]),
   },
   /* end of signs */
-}, WARD);
+}, S, COVER), WARD);

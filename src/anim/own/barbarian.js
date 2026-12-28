@@ -60,7 +60,7 @@ const W = {
       [.43, { root: [.06, -.29, .30], hips: [5, 2, -5], chest: [10, 24, -4], neck: [-18, -14, 0], head: [-26, -10, -8], aL: [-.07, -.59, .80], fL: [-.26, -.61, .75], hL: [.32, -.36, .88], aR: [.45, -.33, .83], fR: [-.11, .73, .68], hR: [-.27, .15, .95] }, 'o'],
       [.485, { root: [.05, -.29, .22], hips: [2, 3, -4], chest: [6, 24, -2], neck: [-14, -12, 0], head: [-24, -8, -12], aR: [.39, -.12, .92], fR: [.07, .46, .89], hR: [-.24, .03, .97], aL: [-.12, -.60, .79], fL: [-.30, -.63, .72], hL: [.26, -.44, .86] }],
       [.53, { root: [.05, -.33, .23], hips: [2, 6, -4], chest: [6, 30, -1], neck: [-14, -14, 0], head: [-24, -14, 6], aR: [.28, .09, .96], fR: [.17, .27, .95], hR: [-.22, -.03, .98] }],
-      [.60, { root: [-.05, -.18, -.12], hips: [-10, -24, 0], chest: [-6, 0, 4], neck: [-6, 6, 0], head: [-12, 12, 4], aR: [.62, -.12, .77], fR: [.36, .24, .90], hR: [.12, .66, .74] }, 'o'],
+      [.64, { root: [-.05, -.18, -.12], hips: [-10, -24, 0], chest: [-6, 0, 4], neck: [-6, 6, 0], head: [-12, 12, 4], aR: [.62, -.12, .77], fR: [.36, .24, .90], hR: [.12, .66, .74] }, 's'],
       [.70, { root: [-.05, -.14, -.12], hips: [-8, -30, 0], chest: [-2, -4, 4], neck: [-10, 10, 0], head: [-16, 18, 4], aR: [.68, -.10, .72], fR: [.42, .18, .89], hR: [.24, .56, .79], aL: [.62, -.76, .16], fL: [.50, -.72, .48], hL: [.72, -.68, .10] }],
       [.92, { root: [0, -.14, .02], hips: [0, 0, 0], chest: [6, 0, 0], neck: [-4, 0, 0], head: [-28, 0, 0], ...HANG }]] }),
     // the hook: he aims along the left axe with his whole side turned to them, and then falls into it to the length of his own leg; the right one comes up from behind his heel and goes through at the height of their jaw, the left is flung up behind him; and he has to climb out of it again

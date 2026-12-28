@@ -1,4 +1,4 @@
-import { act, hit, cast, late, poise, warded } from './kit.js'; import WARD from './lancer_ward.js';
+import { act, hit, cast, late, poise, warded, covered } from './kit.js'; import WARD from './lancer_ward.js';
 import { aloft, on as laid, plain, stand } from './line.js'; import { borne, straight } from './straight.js'; import { reel, take } from '../cuts.js';
 
 // ---- The lancer: a wall that walks. The door never leaves his front, he looks over its edge; the lance lies couched under the arm and is driven by the back foot, never swung.
@@ -36,7 +36,12 @@ const COUCH = { aR: S.aR, fR: S.fR, hR: S.hR }, BACK = { aR: [.55, -.02, -.84], 
 const FIRST = { ...Object.fromEntries(['aR', 'fR', 'hR'].map((c) => [c, stand(S0)[c]])), aL: [.40, -.91, .05], fL: [.12, -.72, .68], sh: [76, -3, -8] };          // his arms as he stands: the fall begins out of them
 const HELD = some(TRUE, HANDS);          // the same, told by the floor: how lance and door are held at the beginning and at the end of a recorded deed
 
-export default warded({
+/** Shields that would hang behind him at the hit: covered() in kit.js, found by tools/tests/covered.mjs. */
+const COVER = {
+  'sign signature': [0.07, 0.17, 0.42, 0.6], 'Sweeping Cleave': [0.14, 0.24, 0.49, 0.67], "Hero's Ascension": [0.25, 0.35, 0.6, 0.78],
+  'Radiant Thrust': [0.07, 0.17, 0.42, 0.6],
+};
+export default warded(covered({
   // behind the wall, pushed into the front knee
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(8.2, { root: [.07, .13, .07], kL: [0, 0, -.19], kR: [0, 0, .35], hips: [0, -3, 5], spine: [0, 0, -2], chest: [-2, 4, -2], neck: [-2, 0, 0], head: [-4, 0, 4] }, { root: [.0, .16, .01], kL: [0, 0, -.19], kR: [0, 0, .35], hips: [0, -2, 1], chest: [0, 3, 0], head: [-4, 10, 0] }),
@@ -417,4 +422,4 @@ export default warded({
       [1.56, { spin: [-360], root: [.0, -.26, .0], hips: [4, -34, 0], spine: [10, 12, -5], chest: [-6, -4, 2], look: [-8, 0, 0], aR: [.50, .40, .76], fR: [.06, .60, .80], hR: [.06, -.36, .93], aL: [.72, -.66, .10], fL: [.28, -.20, .93], sh: [54, -5, 0], kL: [.0, .06, .46], kR: [.0, 0, -.60] }]], { out: .3, loose: true }),
   },
   /* end of signs */
-}, WARD);
+}, S, COVER), WARD);

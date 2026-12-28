@@ -40,7 +40,7 @@ def hero(h):
         now, was = swings(h), swings(h, REV); both = [s for s in now if s in was]; new = [s for s in now if s not in was]
         a = bench('after', h, 'rows=eight', 'clips=' + ','.join(both + new)); b = bench('before', h, 'rows=eight', 'clips=' + ','.join(both), 'rev=' + REV)
         if a and b:
-            RA, RB, R = rows(a), rows(b), []; pick = [0, 1, 3] + [6 + 3 * i for i in range(len(both + new))]          # stands, walks, runs, and of every blow the moment it lands
+            RA, RB, R = rows(a), rows(b), []; pick = [0, 1, 2, 3, 4] + [6 + 3 * i for i in range(len(both + new))]          # stands, walks and runs (one step and the other: a limp shows only between the two), and of every blow the moment it lands
             for i in pick:
                 if i < len(RB) and i < 5 + 3 * len(both): R.append(note(RB[i], 'BEFORE', '#7a2020'))
                 if i < len(RA): R.append(note(RA[i], 'AFTER', '#1f6b2c'))

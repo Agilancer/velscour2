@@ -1,4 +1,4 @@
-import { act, hit, cast, late, poise, take, warded } from './kit.js'; import WARD from './dragoon_ward.js'; import { straight } from './straight.js';
+import { act, hit, cast, late, poise, take, warded, covered } from './kit.js'; import WARD from './dragoon_ward.js'; import { straight } from './straight.js';
 import { aloft, on, plain, stand } from './line.js'; import { qEuler, qMul, qRot } from '../../core/math.js';
 
 // ---- The dragoon: a bird of prey with a spear. Side on, weight on the back leg, chin high, the spear swept back past the right shoulder like a wing and the little shield held out before him; no blow without a hop, and every one ends with a spring back.
@@ -45,7 +45,17 @@ const J = { hips: [0, 1.303, 0], L: { h: [.151, 1.177, 0], f: [.242, .191, -.032
 
 const CH = { ...lay([16, -14, 0], { aR: [.70, -.62, -.34], fR: [.10, -.06, .99], hR: [.02, .0, 1], aL: [.50, -.44, .74], fL: [-.60, .26, .76] }), hips: [10, -8, 0], spine: [4, 0, 0], chest: [2, -6, 0], neck: [-8, 6, 0], head: [-10, 6, 0] };
 
-export default warded({
+/** Shields that would hang behind him at the hit: covered() in kit.js, found by tools/tests/covered.mjs. */
+const COVER = {
+  throw: [0.08, 0.18, 0.43, 0.61], roar: [0.21, 0.31, 0.56, 0.74], swing2: [0.12, 0.22, 0.47, 0.65],
+  swing3: [0.19, 0.29, 0.54, 0.72], swing5: [0.13, 0.23, 0.48, 0.66], 'sign great': [0.57, 0.67, 0.92, 1.1],
+  'Lance Jab 2': [0.12, 0.22, 0.47, 0.65], 'Lance Jab 3': [0.19, 0.29, 0.54, 0.72], 'Lance Jab 5': [0.13, 0.23, 0.48, 0.66],
+  'Twin Thrust': [0.01, 0.07, 0.32, 0.5], 'Spiral Lance': [0.07, 0.17, 0.42, 0.6], 'Dragonfall Javelins': [0.19, 0.29, 0.54, 0.72],
+  Gungnir: [0.19, 0.29, 0.54, 0.72], 'Updraft Cyclone': [0.15, 0.25, 0.5, 0.68], 'Dragon Breath': [0.01, 0.11, 0.36, 0.54],
+  'Flame Lash': [0.07, 0.17, 0.42, 0.6], 'Bloodfire Nova': [0.19, 0.29, 0.54, 0.72], Dragonsoul: [0.39, 0.49, 0.74, 0.92],
+  'Storm of Barbs': [0.19, 0.29, 0.54, 0.72], 'Spear Vortex': [0.11, 0.21, 0.46, 0.64], 'Sovereign Spearstorm': [0.43, 0.53, 0.78, 0.96],
+};
+export default warded(covered({
   // the hind leg bent like a spring, the wing on that side lower
   soft: .36,          // no deed gives the body back to the stand faster than this
   straps: { way: 20, at: [-.035, .008], deep: .095, arm: [.18, .055] },          // the little disc is buckled across his forearm (buckle.js): the arm lies behind it, not in it
@@ -57,7 +67,7 @@ export default warded({
     // the beak: the point is out before the body knows of it, both hands on the shaft, and it is back before they can take hold of it
     swing1: late(act('strike/attack-staff-combo', [[0, .10], [.13, .19], [.23, .36], [.31, .47], [.48, .68], [.70, .77]], hit(.23, .1), { out: .26, full: true }), () => [[.10, abreast(-100)], [.20, abreast(-90)], [.30, abreast(-63)], [.40, abreast(-51)], [.50, abreast(-70)], [.70, abreast(-78)]]),
     // the wing: drawn far back, and the whole spear goes round level at the height of the throat
-    swing2: late(straight(act('axe/horizontal', [[0, .58], [.17, .80], [.29, .955], [.37, 1.08], [.54, 1.32], [.76, 1.74]], hit(.29, .14), { out: .38, full: true }), [[0, [0, 0, 0]], [.10, [0, 0, -14]], [.30, [-4, 0, -15]], [.42, [-2, 0, -4]], [.76, [0, 0, 0]]]), () => [[.10, { ...abreast(-26), neck: [0, 8, 0], head: [-4, 14, 0] }], [.18, { ...wing([.80, -.46, .20]), neck: [0, -8, 0], head: [-4, -14, 0] }], [.30, { ...wing([.84, -.42, -.10]), neck: [-2, -26, 0], head: [-6, -44, 0] }], [.42, { neck: [-2, -34, 0], head: [-6, -52, 0] }], [.52, { ...wing([.80, -.46, .10]), neck: [-2, -34, 0], head: [-6, -50, 0] }], [.64, { ...wing([.72, -.60, .30]), neck: [-2, -18, 0], head: [-4, -26, 0] }], [.76, { neck: [0, 0, 0], head: [0, 0, 0] }]]),
+    swing2: late(straight(act('axe/horizontal', [[0, .58], [.17, .80], [.29, .955], [.37, 1.08], [.54, 1.32], [.84, 1.74]], hit(.29, .14), { out: .44, full: true }), [[0, [0, 0, 0]], [.10, [0, 0, -14]], [.30, [-4, 0, -15]], [.42, [-2, 0, -4]], [.76, [0, 0, 0]]]), () => [[.10, { ...abreast(-26), neck: [0, 8, 0], head: [-4, 14, 0] }], [.18, { ...wing([.80, -.46, .20]), neck: [0, -8, 0], head: [-4, -14, 0] }], [.30, { ...wing([.84, -.42, -.10]), neck: [-2, -26, 0], head: [-6, -44, 0] }], [.42, { neck: [-2, -34, 0], head: [-6, -52, 0] }], [.52, { ...wing([.80, -.46, .10]), neck: [-2, -34, 0], head: [-6, -50, 0] }], [.64, { ...wing([.72, -.60, .30]), neck: [-2, -18, 0], head: [-4, -26, 0] }], [.76, { neck: [0, 0, 0], head: [0, 0, 0] }]]),
     // the stoop: the fist beside the ear, the point over the disc and down on them, the hind foot coming through behind it
     swing3: act('strike/attack-spear-throw', [[0, .10], [.22, .40], [.36, .60], [.44, .72], [.62, .92], [.92, 1.28]], hit(.36, .14), { out: .28, full: true, aim: [[.12, { hR: [.10, .05, 1] }], [.24, { hR: [.06, -.10, 1] }], [.36, { hR: [-.04, -.38, .92] }], [.50, { hR: [-.04, -.34, .94] }], [.70, { hR: [.10, .20, .97] }], [.92, { hR: null }]] }),
     // the heron: it stands, it looks, and then the whole neck goes out at once, level, on the longest stride he has
@@ -480,4 +490,4 @@ export default warded({
       [1.42, { root: [0, -.10, -.42], kL: [.05, .12, -.10], kR: [.10, 0, -.96, 30], hips: [-8, -34, 0], spine: [-6, 4, 0], chest: [-14, 4, 0], look: [-8, 0, 0], aR: [.80, .42, .36], fR: [.62, .70, .28], hR: [.60, -.20, .74], aL: [.60, -.60, .40], fL: [-.38, .00, .92] }],
       [1.54, { root: [0, -.20, -.14], kL: [.0, 0, .25], kR: [.08, .06, -.60, 20], hips: [4, -30, 0], aR: [.80, .10, .16], fR: [.62, .76, .10], hR: [.60, .70, .30] }], [1.68, { root: [0, -.14, -.06], kR: [.05, 0, -.24], hips: [0, -30, 0], aR: [.66, -.50, .0], fR: [.56, .60, .50], hR: [.56, .80, -.10] }]], { out: .3 }),
   },
-}, WARD);
+}, S, COVER), WARD);

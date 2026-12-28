@@ -377,7 +377,7 @@ export default {
       ...[[.49, 1], [.57, -1], [.65, 1], [.73, -1]].map(([t, r]) => [t, { hips: [r > 0 ? -2 : 6, -8, 0], chest: [r > 0 ? 10 : 24, -8, r * 3], look: [r > 0 ? -8 : 12, 0, -r * 4], root: [0, r > 0 ? -.10 : -.20, .06] }, 's']),
       [.82, { hips: [2, -8, 0], chest: [14, -8, 0], look: [2, 0, 0], root: [0, -.12, .02], kL: [.03, 0, .16], kR: [.05, 0, -.10], R: LOW, L: NEST }, 's']]),
     // chin on the jar, arms round it, and over: once round over the neck and the back like a barrel down cellar steps, and out of it on to his feet, head up first and the rest of him square behind it
-    'Rolling Blob': act('plain/falling-to-roll', [[0, .15], [.09, .26], [.24, .62], [.38, .95], [.54, 1.16], [.84, 1.56]], [[.08, 'whoosh'], [.24, 'hit']], { full: true, loose: true, fade: .06, home: .60, late: { hips: .52, spine: .50, chest: .48, neck: .42, head: .40 }, keys: [
+    'Rolling Blob': act('plain/falling-to-roll', [[0, .15], [.09, .26], [.24, .62], [.38, .95], [.54, 1.16], [.84, 1.56]], [[.08, 'whoosh'], [.24, 'hit']], { full: true, loose: true, fade: .10, home: .60, late: { hips: .52, spine: .50, chest: .48, neck: .42, head: .40 }, keys: [
       [.08, { aL: [.34, -.60, .72], fL: [-.40, -.10, .90], aR: [.44, -.60, .67], fR: [-.10, -.20, .97], hR: [.40, -.66, .64] }],
       [.38, { aL: [.34, -.60, .72], fL: [-.40, -.10, .90], aR: [.44, -.60, .67], fR: [-.10, -.20, .97], hR: [.40, -.66, .64] }, 'l'],
       [.46, { hips: [14, 0, 0], spine: [6, 0, 0], chest: [8, 0, 0], neck: [-10, 0, 0], head: [-14, 0, 0] }],
@@ -499,7 +499,7 @@ export default {
   },
   signs: {
     // Royal Belly Flop. He goes up like a cork, all of him drawn long; rolls himself up round the jar; and at the top he lets go of everything and lies down on the air, arms and legs out, swimming a little. The belly comes down first, the arms and the boots slap after it, the crown last; it throws him up again a hand's breadth, as jelly does, and he looks whether the jar is whole. Then the breast comes up on the fist with the mace in it, the rump goes back over the knees, and he is on one knee, and up
-    signature: act('beast/breathing-idle', [[0, 0], [1.7, 1]], [[.02, 'whoosh'], [.44, 'whoosh'], [.80, 'hit']], { parts: [FLOP, RISE], dur: 1.70, deep: true, full: true, loose: true, fade: .06, out: .22, keys: [
+    signature: act('beast/breathing-idle', [[0, 0], [1.7, 1]], [[.02, 'whoosh'], [.44, 'whoosh'], [.80, 'hit']], { parts: [FLOP, RISE], dur: 1.70, deep: true, full: true, loose: true, fade: .10, out: .22, keys: [
       [.05, { spine: [-10, 0, 0], chest: [-14, 0, 0], neck: [-6, 0, 0], head: [-12, 0, 0], aR: [.34, -.92, -.20], fR: [.30, -.95, 0], hR: [.24, -.94, .22], aL: [.44, -.84, .30], fL: [.10, -.30, .95], hL: [0, .3, .95] }],
       [.25, { spine: [18, 0, 0], chest: [22, 0, 0], neck: [12, 0, 0], head: [18, 0, 0], aR: [.60, -.34, .72], fR: [-.10, -.10, .99], hR: [.50, .70, .50], aL: [.46, -.66, .60], fL: [-.50, .10, .86] }, 's'],
       [.40, { spine: [-12, 0, 0], chest: [-16, 0, 0], neck: [-10, 0, 0], head: [-26, 0, 0], aR: [.90, .36, -.26], fR: [.86, .46, -.22], hR: [.84, .54, -.06], aL: [.74, .64, -.20], fL: [.50, .86, 0], hL: [0, .8, .6] }, 's'],

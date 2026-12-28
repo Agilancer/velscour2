@@ -626,6 +626,14 @@ Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can 
   node tools/tests/choice.js        under a minute; each case is a browser of its own
 ```
 
+### `tools/tests/covered.mjs`
+
+```text
+Is the shield where a shield belongs when he strikes? Every blow, deed and skill of whoever carries one: the middle of the shield behind his hips, or its face turned to the rear, in the instants from .06 s before to .20 s after each hit.
+  node tools/tests/covered.mjs [paladin ...] [v=1: every deed, the worst first] [trace=swing7: where the shield is, picture by picture]      without a browser, about 15 s for all four
+behind: the middle of the shield further than 12 cm behind the hips; rear: its face looks more than 115 degrees away from the foe. Either for more than .08 s is a fault: his line of docs/briefs/weapons_in_hand.md says the shield stays between him and the foe. Deeds in which it is meant to go there: MEANT.
+```
+
 ### `tools/tests/cull.js`
 
 ```text
@@ -712,6 +720,14 @@ A whole flight through the Sky Lanes, from the mooring tower to the mooring towe
   node tools/tests/flight.js class=paladin seed=3 q=low lvl=20 size=844x390 secs=420 [plan={"tale":"mutiny","sky":"blizzard"}]
   shots=12,40,...  pictures at those seconds of the flight · parley=2,6 duel=3 reckoner=3,12  pictures so many seconds after an act began: <out>_duel3.png · hews=2 helms=3 the same for the dive and for the wheel
   do=<script before the first step> · wait=<what must be true before the clock starts> · from=duel starts with that act · says what happened, how often the hero fell, and every error. It exits with 1 when the flight is not over in time or when anything threw.
+```
+
+### `tools/tests/flinch.mjs`
+
+```text
+Whoever is struck gives way, and his weapon goes with him: how far trunk and head go over in every flinch, how far and how fast the weapon turns, how near its blade comes to his own neck. The Ninja's sword whirled round his fist and through his throat (round 25).
+  node tools/tests/flinch.mjs [ninja ...] [v=1]      without a browser, half a minute for all twenty; v=1: every flinch, not only the faults
+A fault: the weapon turns more than 90 degrees or faster than 2,400 a second, or its blade comes within 14 cm of neck or head and nearer than it stands there anyway; trunk and head together (the greater of the two) go over by less than 9 degrees. hurt4 is the great one that staggers him: there the weapon may go where it wants.
 ```
 
 ### `tools/tests/flip.mjs`
@@ -873,6 +889,14 @@ Does what a hero holds run through his own body? The haft as a line from end to 
 Not judged: what is no longer in the hand. The dying let go of it (where it falls: fallen.mjs), a throw sends it off (`gone`), and whoever puts it away has it on his hip.
 ```
 
+### `tools/tests/jerk.mjs`
+
+```text
+Nobody jumps from one picture to the next: how far hips and head go within a sixtieth of a second in every deed of every hero, against the pictures before and after it. Where two recordings are set together, or a pose is not where the recording was, he drops or leaps by a hand's breadth in no time at all: the Dragon Knight's hips fell 20 cm in one picture as she stamped (round 25).
+  node tools/tests/jerk.mjs [dragon_knight ...] [v=1] [part=1/3]      without a browser, a minute and a half for all twenty; v=1: the worst five of each
+A fault: hips or head go more than 10 cm further within one picture than in the one before it and the one after it.
+```
+
 ### `tools/tests/lairs.js`
 
 ```text
@@ -893,6 +917,14 @@ Does he stand when he has struck? Every blow, skill and sign from the hit on: ho
 
 ```text
 Shared by every headless script: a static server on a free port and a Chromium page with WebGL.
+```
+
+### `tools/tests/limp.mjs`
+
+```text
+Does anybody limp? Walk and run of every hero, armed, the stride cut into its two halves (left boot ahead, right boot ahead): how high head and hips are carried in each. Three critics saw the Lancer sink 18 cm on every second step (round 25); `upright.mjs`, which takes the mean of a whole stride, had not.
+  node tools/tests/limp.mjs [lancer ...]      without a browser, a few seconds for all twenty
+A fault: the head is carried more than 5 cm lower over one half than over the other, or goes up and down by more than 18 cm in the walk, 26 in the run.
 ```
 
 ### `tools/tests/locktop.mjs`

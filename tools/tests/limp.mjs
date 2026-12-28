@@ -1,0 +1,10 @@
+// Does anybody limp? Walk and run of every hero, armed, the stride cut into its two halves (left boot ahead, right boot ahead): how high head and hips are carried in each. Three critics saw the Lancer sink 18 cm on every second step (round 25); `upright.mjs`, which takes the mean of a whole stride, had not.
+//   node tools/tests/limp.mjs [lancer ...]      without a browser, a few seconds for all twenty
+// A fault: the head is carried more than 5 cm lower over one half than over the other, or goes up and down by more than 18 cm in the walk, 26 in the run.
+const { hero, imp } = await import('../review/bare.mjs'), { CLASSES } = await imp('src/data/classes.js'), who = process.argv.slice(2); let bad = 0;
+for (const c of who.length ? who : Object.keys(CLASSES)) { const b = await hero(c), R = b.rig, id = R.id, sp = CLASSES[c].speed || 5.3, y = (k) => R.wp[id[k] * 3 + 1], z = (k) => R.wp[id[k] * 3 + 2], out = []; let no = false;
+  for (const [n, v, most] of [['walk', sp * .42, 18], ['run', sp, 26]]) { b.st.vz = v; const go = () => { b.st.z += v / 60; b.update(1 / 60); }; for (let i = 0; i < 150; i++) go(); const H = { L: [], R: [] }; for (let i = 0; i < 480; i++) { go(); H[z('footL') > z('footR') ? 'L' : 'R'].push([y('head'), y('hips')]); }
+    const m = (a, j) => a.reduce((s, x) => s + x[j], 0) / Math.max(1, a.length) * 100, d = m(H.L, 0) - m(H.R, 0), h = m(H.L, 1) - m(H.R, 1), all = [...H.L, ...H.R].map((x) => x[0]).sort((p, q) => p - q), w = (all[Math.floor(all.length * .98)] - all[Math.floor(all.length * .02)]) * 100, f = Math.abs(d) > 5 || w > most; if (f) no = true;
+    out.push(`${n}: ${Math.abs(d).toFixed(1).padStart(4)} cm lower with the ${d < 0 ? 'left ' : 'right'} boot ahead (hips ${Math.abs(h).toFixed(1)}), up and down ${w.toFixed(0).padStart(2)}${f ? ' !' : '  '}`); b.st.vz = 0; for (let i = 0; i < 40; i++) b.update(1 / 60); }
+  if (no) bad++; console.log(c.padEnd(17), out.join('   ')); }
+console.log(bad ? `${bad} limp or bob` : 'nobody limps'); process.exit(bad ? 1 : 0);

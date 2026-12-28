@@ -1,0 +1,21 @@
+# WebGPU screen effects, round 2: the Technical Art Lead
+
+Judged on stills only: `b2_old/b2_new` (844x390, mid) and `c2_old/c2_new` (1280x720, high), by enlarged crops, a difference picture and measurement. All three effects are on together in the new pictures, so where they overlap I name the likeliest. Brightness is the mean 8-bit luma of the finished picture. Numbers under "fix" are starting points read out of the shader, not tried in the game.
+
+### ao (where things meet): 8 APPROVE
+Works: the sheaf (b), the candle stand (c 117 to 111) and the pillar head of the chapel (c 87 to 81) sit in their places; no halo, fringe, block or dither pattern in the crops; hero (b 57 to 56, c 103 to 100) and foes (c 54 to 52) read as before. The dark corner of b at the upper left loses only 44 to 43, its share under 16 goes from 27% to 28%.
+1. [should] b, the ditch beside the paving stones (x 690-770, y 290-370): 28 to 22, the share under 16 goes from 42% to 55%; the grass at its bottom closes to black. The one place where dark detail is still lost. → in `out`, ease off sooner and more: `.4 * (1. - ss(.01, .06, br))` to `.6 * (1. - ss(.02, .12, br))`. Aim: 25 or more there, at most 48% under 16. Do not lower the strength 2.3 any further: under the feet of the foes it is already faint.
+
+### mirror (pools of blood): 6.5 REJECT
+Works: the pale film and the grey smears of round 1 are gone from the pools. The blood is as gory as without (blood pixels b 24.3 to 24.1, c 35.2 to 34.6; the big pool in c 18.8 to 18.5, still near black in the middle). One true mirror image: the violet flame draws a streak below itself (c, x 632-656, y 510-605).
+1. [must] everywhere, too faint to matter: that streak is worth 37 to 40 and is found only when enlarged; in b I find no mirror image at all, though burning skulls hang over the pool (x 455-575, y 95-235). What says "wet" in both pictures are the white glints, and the old picture has them too. On a phone this pays for 10 steps a pixel and shows nothing. The floor of .22 was my own number from round 1: from this steep camera it is nearly all that is left. → keep .22 for dim things and lift only bright ones: after `m - .10`, `m *= 1. + 3. * ss(.5, 2., max(m.r, max(m.g, m.b)))`. Aim: the streak 15 to 25 luma over its surroundings, the middle of the pool within 5% of the old picture.
+2. [must] b, the skulls, and c, the candles beside blood: no image of the flame. Likely cause, from the code and not tried: the ray stops only at what stands in the depth picture, and glowing sprites are not in it. → give the pass the six nearest flames in world space (`heat` has them; let blue and violet ones in for this) and add for each `colour * exp(-(a / .10)^2) * k * .8`, `a` being the distance from the flame to the reflected ray, with the ray's height squeezed to a third so that it draws a streak. That is cheap, sharp, and works at `mid`. If neither helps, switch the mirror off at `mid`.
+3. [should] c, the eye on the floor (x 555-650, y 38-108): its black rings turn grey-lilac, 31 to 37, under 16 from 22% to 9%. Likely the mirror laid over a see-through thing lying on the blood; the moment may also differ slightly. → render it with `mirror` alone off; if it is the mirror, draw such signs after it, or leave their area out of `k`.
+
+### haze (hot air over flames): 8 APPROVE, for the stills only
+Works: no torn edge, no double contour, no bent hero; the candles in c keep their shape. The jump at 5 and the pattern hanging on the place in the list are cured in the code.
+1. [should] still too faint to find in a still without measuring, in both sizes. It does no harm, but whether it earns its loop only motion can tell. → film two seconds over the candles at both sizes; if nobody sees it at 844x390, leave it out at `mid`.
+
+## What stills cannot show
+Flicker and crawling of the 4x4 pattern while the camera moves, mirror images popping at the edge of the picture or when a foe steps in front, whether hot air shimmers or trembles, cost on a phone. Not in these pictures: portrait 390x844, a danger mark on a stair.
+Wanted for round 3: the same moment with the mirror alone on and off, a candle right behind a pool, and eight pictures in a row of a walk.

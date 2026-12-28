@@ -1,6 +1,7 @@
 // The places of the map (data/world.js) that can be walked today: which kit builds them, who rules them, what falls from their sky, how they sound.
 // To open another: write its kit (world/lands.js) and its light (world/moods.js), then add a line here and to WAY. tools/tests/area.mjs checks the rest.
 import { AREAS } from './world.js';
+import { LAIRS } from './lairs.js';
 /** song: root in Hz, mode (semitones), beat (seconds a step), lead (see audio/score.js), how often it speaks, what drones, drum (x hit, o soft, . rest), bass line of the drone. */
 const P = {
   ruined_temple: { kit: 'temple', guardian: 'lintel_god', beds: { 'amb/cave': .35 }, file: 'music/stone_room_reverberation', rise: 'The choir finds its note', fall: 'The Ruined Temple' },
@@ -41,6 +42,12 @@ const P = {
   serpent_sepulcher: { kit: 'serpent_sepulcher', guardian: 'v_throat_sister', sky: 'shedflake', beds: { 'amb/cave': .14, 'amb/cave_rain': .06 }, rise: 'It was not a wall', still: 'All the doors have shut' },
   alchemist_cellars: { kit: 'alchemist_cellars', guardian: 'v_retort_kiln', sky: 'spiritmote', beds: { 'amb/inside_night': .16, 'amb/cave': .10 }, rise: 'Somebody has lit it', still: 'The last drop falls into the thimble' },
   plague_sewers: { kit: 'plague_sewers', guardian: 'v_gully_procession', sky: 'tallowsoot', beds: { 'amb/cave_rain': .14, 'amb/torch_loop': .10 }, rise: 'A drum. All of them at once', still: 'Somewhere a candle goes on by itself' },
+  drowned_precipice: { kit: 'drowned_precipice', guardian: 'v_ledge_castellan', sky: 'ledgespray', beds: { 'amb/sea_storm': .22, 'amb/cave_rain': .16 }, rise: 'He has seen you at the gate. It will not open', still: 'The chain hangs still. Only the water goes on' },
+  flooded_crypts: { kit: 'flooded_crypts', guardian: 'v_cistern_gaoler', sky: 'saltrise', beds: { 'amb/cave_rain': .14, 'amb/cave': .12 }, rise: 'He counts his prisoners. He is one short', still: 'Somebody up there has stopped knocking' },
+  mire_mother_hunt: { kit: 'mire_mother_hunt', guardian: 'v_mire_mother', sky: 'mirecotton', beds: { 'amb/forest_night': .20 }, rise: 'The island has opened its eyes', still: 'She lies still, and the hut on her still smokes' },
+  ten_floodgates: { kit: 'ten_floodgates', guardian: 'v_sluice_cradle', sky: 'galespray', beds: { 'amb/sea_storm': .26 }, rise: 'He was told to hold it. He is still holding it', still: 'The wheel turns once more, by itself' },
+  hexenmere: { kit: 'hexenmere', guardian: 'v_hexen_midwife', sky: 'hexdrip', beds: { 'amb/cave_rain': .16, 'amb/torch_loop': .06 }, rise: 'She has rolled up her sleeves', still: 'The keep is sinking. Nobody holds it now' },
+  regents_chair: { kit: 'regents_chair', guardian: 'v_chair_regent', sky: 'afternoon', beds: { 'amb/inside_night': .10, 'amb/cave': .08 }, rise: 'You will be heard. You will not be answered', still: 'It is evening, and the stars are yellow' },
   labyrinth_green: { kit: 'labyrinth_green', guardian: 'v_hedge_regent', sky: 'hedgeclip', beds: { 'amb/forest_night': .08 }, rise: 'The largest piece on the board has got up', still: 'Something in the middle has heard the shears stop' },
   fairy_ring: { kit: 'fairy_ring', guardian: 'v_teeth_queen', sky: 'teethdust', beds: { 'amb/cave': .10, 'amb/forest_night': .06 }, rise: 'Something very small has cracked a whip', still: 'It has shut its mouth' },
   sunscorch_oasis: { kit: 'sunscorch_oasis', town: true, sky: 'awnmotes', beds: { 'amb/cave': .10 }, song: { root: 62.6, mode: [0, 1, 4, 5, 7, 8, 11], beat: .64, lead: 'waterbowls', often: .24, drone: 'strings', drum: 'o.....x...o.....', bass: [0, -4, 1, -5] } },
@@ -51,8 +58,19 @@ const P = {
   sunscar_citadel: { kit: 'sunscar_citadel', guardian: 'v_redoubt_general', sky: 'siegedust', beds: { 'amb/torch_loop': .12, 'amb/sea_storm': .06 }, rise: 'The host has turned round. All of it', still: 'The garrison salutes. It has been dead for eight years' },
   gypsum_sea: { kit: 'gypsum_sea', guardian: 'v_chalk_king', sky: 'chalkveil', beds: { 'amb/sea_storm': .07 }, rise: 'The light goes through him. Something in him moves', still: 'It is dark here, for the first time' },
   copper_ziggurat: { kit: 'copper_ziggurat', guardian: 'v_zigg_pharaoh', sky: 'copperscale', beds: { 'amb/torch_loop': .20, 'amb/cave': .06 }, rise: 'It is his turn to be the sun', still: 'The fire goes out. Nobody takes his turn' },
+  caravan_road: { kit: 'caravan_road', guardian: 'v_trek_despot', sky: 'trekdust', beds: { 'amb/sea_storm': .08 }, rise: 'He turns his back on you. That is the bad side', still: 'All the arrows lie down. The bells go on without him' },
+  golden_expanse: { kit: 'golden_expanse', guardian: 'v_noon_sunpriest', sky: 'noonleaf', beds: { 'amb/sea_storm': .05 }, rise: 'He lifts his staff, and the shadow of it is the hand', still: 'The shadow has moved. For the first time' },
+  emerald_mirage: { kit: 'emerald_mirage', guardian: 'v_snake_serpent', sky: 'snakeseed', beds: { 'amb/forest_night': .12 }, rise: 'The shade has got up', still: 'There is no pool. There is no palm. There is sand' },
+  pyramid_khepra: { kit: 'pyramid_khepra', guardian: 'v_khep_khepra', sky: 'khepdust', beds: { 'amb/cave': .12, 'amb/inside_night': .10 }, rise: 'The sun has begun to roll', still: 'It rolls a little further, by itself, and stops' },
+  red_erg: { kit: 'red_erg', guardian: 'v_erg_king', sky: 'ergash', beds: { 'amb/sea_storm': .07, 'amb/torch_loop': .06 }, rise: 'What stood before the sun has moved', still: 'It is getting dark at last' },
+  gallowmarsh: { kit: 'gallowmarsh', guardian: 'v_letter_postmaster', sky: 'lettersnow', beds: { 'amb/sea_storm': .10, 'amb/torch_loop': .08 }, rise: 'He unfolds. He has something for you', still: 'The mail goes on. Nobody will sign for it' },
+  blackfen_hold: { kit: 'blackfen_hold', guardian: 'v_moat_lantern', sky: 'holdrain', beds: { 'amb/cave_rain': .30, 'amb/sea_storm': .10 }, rise: 'The red window breathes in', still: 'The window is dark. It only rains' },
+  swamp_abbey: { kit: 'swamp_abbey', guardian: 'v_abbey_abbot', sky: 'sickchaff', beds: { 'amb/torch_loop': .14, 'amb/inside_night': .06 }, rise: 'He gives you his blessing. Step back', still: 'Somebody in the straw has stopped coughing' },
+  fetid_culverts: { kit: 'fetid_culverts', guardian: 'v_grate_thing', sky: 'gullydust', beds: { 'amb/cave_rain': .20, 'amb/cave': .14 }, rise: 'The fingers have let go of the bars', still: 'Something small rolls away and lies still' },
+  beak_rookery: { kit: 'beak_rookery', guardian: 'v_beak_halfpenny', sky: 'gutterrain', beds: { 'amb/cave_rain': .24, 'amb/sea_storm': .08 }, rise: 'The doctor will see you now', still: 'The waiting room is empty' },
   iron_express: { kit: 'express', train: {}, guardian: 'express_chief', sky: 'cinders', beds: { 'amb/cave_storm': .18 }, song: { root: 58.3, mode: [0, 2, 3, 5, 6, 7, 10], beat: .30, lead: 'steam', often: .16, drone: 'engine', drum: 'x.oo..x.oo..x.oo', bass: [0, 0, -2, 3], wheels: 1 }, rise: 'He has let go of the regulator', still: 'The engine is yours' },
   infernal_forge: { kit: 'forge', guardian: 'hammer_itself', sky: 'embers', beds: { 'amb/torch_loop': .45, 'amb/cave_storm': .30 }, song: { root: 49.0, mode: [0, 1, 3, 5, 6, 7, 10], beat: .33, lead: 'anvil', often: .26, drone: 'engine', drum: 'x.x.x.oxx.x.o.x.', bass: [0, 0, 3, 1] }, rise: 'Nobody is holding it' },
+  bellmourn: { kit: 'bellmourn', town: true, sky: 'bellsnow', beds: { 'amb/sea_storm': .12, 'amb/torch_loop': .08 }, song: { root: 72.8, mode: [0, 2, 3, 5, 7, 8, 10], beat: .80, lead: 'harmonium', often: .14, drone: 'choir', drum: '................', bass: [0, -5, -4, -7] } },
   frozen_ossuary: { kit: 'frozen', guardian: 'ice_bride', sky: 'snow', beds: { 'amb/sea_storm': .28 }, song: { root: 87.3, mode: [0, 2, 3, 7, 8, 11], beat: .66, lead: 'glass', often: .20, drone: 'wind', drum: 'x...........o...', bass: [0, -4, 3, -5] }, rise: 'Something under the ice has turned over' },
   sky_lanes: { kit: 'lanes', ship: {}, guardian: 'ap_reckoner', sky: 'mist', beds: { 'amb/sea_storm': .30 }, song: { root: 55.0, mode: [0, 2, 3, 5, 7, 8, 10], beat: .42, lead: 'horn', often: .16, drone: 'wind', drum: 'x..x..o.x..x.oo.', bass: [0, -4, -2, 3] }, rise: 'He keeps an account of every ship. Yours is due', still: 'The sky is empty' },
 };
@@ -61,6 +79,10 @@ export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id,
 export const WAY = Object.keys(P);
 /** The first of the places nobody is killed in, and the one everybody goes home to: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. Any other town stands in P like every place, with `town: true` and no guardian (lands/quicktown.js): the road goes through it. */
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
+/** The lairs (data/lairs.js): not on the road, met through a quest, with a script of their own (lands/lairs). */
+for (const id in LAIRS) PLACES[id] = { id, lair: true, ...LAIRS[id] };
+/** The Throne Above: not on the road either. One goes up once the twelve chains are known (data/quests/long.js), and as often as one likes afterwards. docs/THRONE.md. */
+PLACES.throne_above = { id: 'throne_above', name: AREAS.throne_above.name, level: AREAS.throne_above.level, about: AREAS.throne_above.about, lord: 'Lord Velscour', title: 'He has laid for two', lair: true, land: 'herrington_hollow', kit: 'throne_above', guardian: 'velscour_lord', sky: 'throneash', beds: { 'amb/sea_storm': .10 }, song: { root: 75.0, mode: [0, 2, 3, 5, 7, 8, 11], beat: .62, lead: 'organ', often: .20, drone: 'choir', drum: 'x.......o.......', bass: [0, -4, 1, 0] }, rise: '', still: 'The chair is only a chair' };
 export const HOME = 'herrington_hollow';
 export const onward = (id) => WAY[(WAY.indexOf(id) + 1) % WAY.length];
 /** The next place somebody has to be killed in. */

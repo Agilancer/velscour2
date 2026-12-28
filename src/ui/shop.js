@@ -4,12 +4,13 @@ import * as X from '../game/trade.js';
 import { RARITY, AFFIX, SLOTS } from '../data/items.js';
 import { short, forged } from '../data/scale.js';
 import { RELICS } from '../data/relics.js';
-import { PLACES } from '../data/places.js';
+import { PLACES, fallen } from '../data/places.js';
 import { BY, PARTS } from '../data/tree.js';
 import { say } from '../data/power.js';
 import { FLAG } from '../data/god.js';
 import { FOES } from '../data/foes.js';
 import { TRADES } from '../data/hollow.js';
+import { DOORS, EARLY } from '../data/doors.js'; import { BOOK } from '../quest/books.js'; import { tales, playable } from '../quest/ledger.js';
 import { itemIcon } from './icons.js';
 import { photo } from './photo.js';
 import { RECIPE, GOODS, has, enough } from '../data/goods.js';
@@ -64,6 +65,10 @@ export const ShopHud = {
   },
   socketShop(s, S) {
     const W = X.wounds(s), part = (id) => PARTS[BY[id].part]?.name || 'The God', c = X.setCost(s), c1 = X.setPrice(s), pouch = s.shards.slice().sort((a, b) => b.r - a.r), empty = W.filter((w) => !w.it).length; return { none: 'You have no open wound yet. Drive a nail through one of the wounds of the great tree: they are drawn as torn holes. Then come back, and bring something to put in it.', rows: W.map((w) => ({ pic: 'wound', css: w.it ? '#ffd98a' : '#d8a08a', name: esc(part(w.id).replace(/^The /, 'In the ').replace(/^In the (?=.)/, 'In the ')), sub: w.it ? esc(w.it.name) : 'Open. Nothing in it', more: `${w.it ? `<div class="aff">${(w.it.text ? X.words(w.it.text) : say(RELICS[w.it.power]?.text || '', FLAG)).map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}<p class="kind">${pouch.length ? 'From your pouch:' : 'Your pouch is empty. Zafir sells such things.'}</p>${pouch.length ? fed(s, 'set', 'no gold') : ''}<div class="props">${pouch.map((q, i) => `<button class="prop${i === (S.pickd || 0) ? ' on' : ''}" data-i="${i}"><b>${esc(q.name)}</b><small>${X.rankName(q)} · ${X.words(q.text).map(esc).join(', ')}</small></button>`).join('')}</div>`, wire: (C) => C.querySelectorAll('.prop').forEach((b) => (b.onclick = () => { S.pickd = +b.dataset.i; this.draw(); })), do: [pouch.length ? { act: w.it ? 'Swap them' : 'Set it', price: c1, go: () => { const ok = X.set(s, w.id, pouch[Math.min(S.pickd || 0, pouch.length - 1)]); S.pickd = 0; return ok; }, snd: 'squelch', say: 'Breathe out. There. It is in. It is looking round.' } : null, w.it ? { act: 'Take it out', price: c, go: () => X.pry(s, w.id), snd: 'squelch', say: 'It did not want to leave. They get attached. Literally.' } : null].filter(Boolean) })), do: pouch.length && empty > 1 ? [{ act: 'Fill what is open', price: X.setPrice(s, Math.min(empty, pouch.length)), go: () => X.fill(s) > 0, snd: 'squelch' }] : null };
+  },
+  // ---- doors, and what is behind them
+  doorsShop(s) {
+    const t = tales(s), D = fallen(s); return { rows: DOORS.map(([id, q, what, pitch, been]) => { const P = PLACES[id], Q = BOOK.Q[q], low = s.lvl < P.level - EARLY, told = !low && Q && !t.done[q] && !t.open[q] && playable(Q), n = D[id] || 0, no = low || told; return { pic: 'door', css: id === 'throne_above' ? '#ff8a6a' : '#e8cf9e', name: esc(what), sub: low ? `Level ${P.level - EARLY} and above` : told ? 'Somebody wants to ask you first' : n ? `You have been in ${n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`}` : 'It hums a little', off: no, more: `<p>${esc(n ? been : pitch)}</p><p class="kind">${low ? `You would not get past the mat. Come back at level ${P.level - EARLY}.` : told ? 'Somebody in the world is still going to ask you about this one. Let them. They have been practising.' : `Behind it: ${esc(P.lord)}. ${esc(P.name)}.`}</p>`, do: no ? [] : [{ act: 'Go through', go: () => { this.G.byDoor = id; this.app.travel(id); return true; }, snd: 'door' }] }; }) };
   },
   // ---- luck, war and other coin
   gambleShop(s, S) { return { rows: SLOTS.map((k) => ({ pic: 'sack', name: `A sack: ${X.NICE[k]}`, sub: 'Nobody has looked', price: X.riskCost(s, k), more: `<p>There is something for your ${X.NICE[k]} in it. It is never the plainest sort. He swears it on his mother, who is also in the trade.</p>`, do: [{ act: 'Open one', price: X.riskCost(s, k), go: () => { const it = X.risk(s, k); if (!it) return false; const on = this.G.hero.take(it); S.got = `<h3 style="color:${RARITY[it.q].css}">${esc(it.name)}</h3>${this.thing(it, on)}<p class="cmp">${on ? 'You are wearing it already.' : 'It is in your bag.'}</p>`; S.quip = X.verdict(it.q); if (it.q > 3) this.app.audio.play('legend', .8); } }] })) }; },

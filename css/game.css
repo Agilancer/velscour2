@@ -3,7 +3,42 @@
 html, body { margin: 0; height: 100%; background: #050303; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; } * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 body { color: var(--ink); font: 16px/1.4 'Alegreya Sans', 'Segoe UI', sans-serif; font-variant-numeric: lining-nums; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } [hidden] { display: none !important; } em { font-style: normal; } #c, #ui, #hall { position: fixed; inset: 0; } #c { width: 100%; height: 100%; touch-action: none; } #ui { pointer-events: none; } #ui button, #ui .panel, #ui .mini { pointer-events: auto; } button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; } :focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; } svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 h1, h2, h3 { font-family: Cinzel, serif; margin: 0; font-weight: 700; } .over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .play { position: absolute; inset: 0; }
-#boot { position: fixed; inset: 0; background: #050102; transition: opacity .9s; z-index: 9; cursor: pointer; touch-action: none; } #boot.done { opacity: 0; pointer-events: none; } #boot canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; } #boot canvas.up { opacity: 1; } #boot .foot { position: absolute; left: 0; right: 0; bottom: calc(max(22px, 5vh) + var(--sb)); display: grid; justify-items: center; gap: 12px; } #boot .bar { width: min(62vw, 340px); height: 5px; background: #1d1210; border: 1px solid #3c2618; transition: opacity .5s; } #boot i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6d0b08, #e03a1c); box-shadow: 0 0 14px #c3200f; transition: width .25s; } #boot span { font: 700 clamp(18px, 2.1vw, 21px) Cinzel, serif; color: #e6cd9c; text-shadow: 0 1px 6px #000, 0 0 24px #7a0a06; } #boot.ready .bar { opacity: 0; } #boot span { padding: 6px 34px; margin-bottom: -10px; background: radial-gradient(closest-side, rgba(4, 1, 1, .82), transparent); } #boot.ready span { animation: breathe 2.4s ease-in-out infinite; } @keyframes breathe { 50% { opacity: .72; } }
+#boot { position: fixed; inset: 0; background: #050102; transition: opacity .9s; z-index: 9; cursor: pointer; touch-action: none; }
+#boot.done { opacity: 0; pointer-events: none; }
+#boot canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; }
+#boot canvas.up { opacity: 1; }
+#boot .foot {
+  position: absolute; left: 0; right: 0; bottom: calc(max(22px, 5vh) + var(--sb));
+  display: grid; justify-items: center; gap: 12px; pointer-events: none;
+}
+#boot .bar {
+  width: min(62vw, 340px); height: 5px; background: #1d1210; border: 1px solid #3c2618;
+  border-radius: 50% / 100%; overflow: hidden; transition: opacity .5s;
+}
+#boot i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6d0b08, #e03a1c); box-shadow: 0 0 14px #c3200f; transition: width .25s; }
+#boot span {
+  display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2.5vw, 24px);
+  font: 700 clamp(18px, 2.1vw, 21px) Cinzel, serif;
+  padding: 6px 0; margin-bottom: -10px; white-space: nowrap; color: var(--bone);
+  background: radial-gradient(closest-side, rgba(4, 1, 1, .82), transparent);
+  text-shadow: 0 2px 4px #000, 0 0 14px #000, 0 0 24px #7a0a06;
+}
+#boot.ready .bar { opacity: 0; }
+#boot.ready span { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .78; } }
+#boot.ready span::before, #boot.ready span::after {
+  content: ''; width: clamp(26px, 16vw, 118px); height: 24px;
+  background: url(../assets/ui/frame/rule.webp) left center / 250% auto no-repeat;
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+#boot.ready span::after { transform: scaleX(-1); }
+@media (orientation: landscape) and (max-height: 520px) {
+  #boot .foot { bottom: max(5vh, var(--sb)); gap: 3px; }
+  #boot.ready .bar { display: none; }
+  #boot span { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { #boot.ready span { animation: none; } }
+
 /* one picture for each kind of iron */
 kbd { display: none; position: absolute; z-index: 2; left: -5px; top: -5px; min-width: 17px; height: 17px; padding: 0 4px; font: 700 11px/15px Cinzel, serif; text-align: center; color: var(--bone); background: #160c08; border: 1px solid #a9702f; border-radius: 3px; } @media (hover: hover) and (pointer: fine) { kbd { display: block; } }
 .seal { position: relative; width: 46px; height: 46px; display: grid; place-items: center; color: #e6cd9c; background: url(../assets/ui/frame/seal.webp) center/100% 100% no-repeat; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .85)); } .seal svg { width: 48%; height: 48%; stroke-width: 1.9; } .seal:active { filter: brightness(1.7) drop-shadow(0 0 8px #ff9a2e); }

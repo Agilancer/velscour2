@@ -46,16 +46,21 @@ export class Cull {
     if (why && !said) { said = true; console.info('WebGPU: props are chosen by the processor: ' + why); } return why || !n ? null : new Cull(stage, group, n, m);
   }
   constructor(stage, group, n, m) {
-    first(stage.R); this.stage = stage; this.group = group; this.most = n; this.d = stage.R.backend.device; this.herds = []; this.bunches = []; this.n = 0; this.turn = 0; this.A = new Float32Array(n * COPY); this.I = new Float32Array(32); this.T = new Float32Array(COPY); this.args = new Uint32Array(m * 10);
-    const d = this.d, buf = (label, size, usage) => d.createBuffer({ label, size, usage: usage | B.COPY_DST | B.COPY_SRC }); this.bAll = buf('herds', n * COPY * 4, B.STORAGE); this.bOut = buf('herds seen', n * OUT * 4, B.STORAGE | B.VERTEX); this.bLots = buf('herds lots', m * 16, B.STORAGE); this.bArgs = buf('herds draws', m * 40, B.STORAGE | B.INDIRECT); this.bEye = buf('herds eye', 128, B.UNIFORM);
+    first(stage.R); this.stage = stage; this.group = group; this.most = n; this.m = m; this.herds = []; this.bunches = []; this.n = 0; this.turn = 0; this.A = new Float32Array(n * COPY); this.I = new Float32Array(32); this.T = new Float32Array(COPY); this.args = new Uint32Array(m * 10); this.lots = new Uint32Array(m * 4);
+    this.seen = new T.InstancedInterleavedBuffer(new Float32Array(OUT), OUT); this.draws = new T.IndirectStorageBufferAttribute(new Uint32Array(5), 5); this.lay();
+  }
+  /** What lies on the card. Once more when that card is gone and there is another (App.mind): all of it is known here too. */
+  lay() {
+    const { stage, most: n, m } = this, d = this.d = stage.R.backend.device, buf = (label, size, usage) => d.createBuffer({ label, size, usage: usage | B.COPY_DST | B.COPY_SRC }); this.bAll = buf('herds', n * COPY * 4, B.STORAGE); this.bOut = buf('herds seen', n * OUT * 4, B.STORAGE | B.VERTEX); this.bLots = buf('herds lots', m * 16, B.STORAGE); this.bArgs = buf('herds draws', m * 40, B.STORAGE | B.INDIRECT); this.bEye = buf('herds eye', 128, B.UNIFORM);
     let pipe = PIPES.get(d); if (!pipe) PIPES.set(d, pipe = d.createComputePipeline({ label: 'cull', layout: 'auto', compute: { module: d.createShaderModule({ code: CODE }), entryPoint: 'main' } })); this.pipe = pipe;
     this.bind = d.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [this.bEye, this.bAll, this.bLots, this.bOut, this.bArgs].map((buffer, binding) => ({ binding, resource: { buffer } })) });
-    const own = (o, buffer) => { stage.R.backend.get(o).buffer = buffer; return o; }; this.seen = own(new T.InstancedInterleavedBuffer(new Float32Array(OUT), OUT), this.bOut); this.draws = own(new T.IndirectStorageBufferAttribute(new Uint32Array(5), 5), this.bArgs);      // three finds a buffer there already and makes none
+    stage.R.backend.get(this.seen).buffer = this.bOut; stage.R.backend.get(this.draws).buffer = this.bArgs;      // three finds a buffer there already and makes none
+    if (this.n) { d.queue.writeBuffer(this.bAll, 0, this.A, 0, this.n * COPY); d.queue.writeBuffer(this.bLots, 0, this.lots); d.queue.writeBuffer(this.bArgs, 0, this.args); } this.was = null; for (const b of this.bunches) b.needsUpdate = true;
   }
   /** A herd comes in: h.list has its matrices and balls. Its geometry gets what each copy brings along, and its draws their numbers. */
   take(h) {
     const k = h.nth = this.herds.push(h) - 1, base = this.n, g = h.geo; this.n += h.list.length; if (this.n > this.most) throw new Error('more props than the land said'); h.list.forEach((p, i) => { p.nth = base + i; this.write(p, this.A, p.nth * COPY); });
-    if (h.list.length) this.d.queue.writeBuffer(this.bAll, base * COPY * 4, this.A, base * COPY, h.list.length * COPY); this.d.queue.writeBuffer(this.bLots, k * 16, new Uint32Array([base, h.list.length, h.deep ? 1 : 0, 0]));
+    if (h.list.length) this.d.queue.writeBuffer(this.bAll, base * COPY * 4, this.A, base * COPY, h.list.length * COPY); this.lots.set([base, h.list.length, h.deep ? 1 : 0, 0], k * 4); this.d.queue.writeBuffer(this.bLots, k * 16, this.lots, k * 4, 4);
     const at = (size, from) => new T.InterleavedBufferAttribute(this.seen, size, from); g.setAttribute('i0', at(4, 0)); g.setAttribute('i1', at(4, 4)); g.setAttribute('i2', at(4, 8)); g.setAttribute('ext', at(4, 12)); g.setAttribute('up', at(3, 16)); g.setIndirect(this.draws, k * 40);
     this.args.set([h.lod[1], 0, h.lod[0], 0, base, h.low[1], 0, h.low[0], 0, base], k * 10); this.d.queue.writeBuffer(this.bArgs, k * 40, this.args, k * 10, 10);
     const M = h.mesh; M.isCalm = true; M.onBeforeShadow = () => { g.indirectOffset = k * 40 + 20; }; M.onAfterShadow = () => { g.indirectOffset = k * 40; };

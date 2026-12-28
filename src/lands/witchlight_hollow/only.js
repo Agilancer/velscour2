@@ -1,0 +1,59 @@
+// Only here: lights that lead. Every now and then three of them rise near the hero and drift away, each to a place of its own, and wait. One of the three is honest: it burns quite steadily, and where it stands there is something for him. The other two flicker when nobody looks at them for long, and round them somebody is waiting.
+// And the hut: it has three legs and a warm window, and whoever comes sees its back. It turns in hops. When its three come out it turns round for once.
+// The three have one life. What hits one hits all of them; and one tooth, which they throw to each other: whoever has it bites, and does what only she can do. The other two keep him busy.
+import { rule } from '../quick.js'; import { M, T } from '../../render/fx.js'; import { HUT } from './kit.js';
+const hyp = Math.hypot, S = Math.sin, C = Math.cos, TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), CALM = '#a9d8b4', IRE = '#ff9a7a', BLUE = [.30, .85, 2.0], PALE = [.75, 1.25, 1.9], LORD = 'v_wisp_three', SISTERS = ['v_wisp_broad', 'v_wisp_small'], RING = ['v_wisp_puppet', 'v_wisp_puppet', 'v_wisp_jar', 'v_wisp_light'];
+const lead = (Part, Clock) => class extends Clock {
+  get D() { return { tell: 2.6, last: 8.5 }; }
+  shelter() { const { G } = this, h = G.hero; if (h.dead || G.boss || G.foes.filter((f) => !f.dead && !f.asleep).length > 6) return false; const P = this.reach(3, 8.5, 4.2, 4); if (P.length < 3) return false; this.at = P; return undefined; }
+  told() {
+    const { G } = this, h = G.hero, k = Math.random() * 3 | 0; this.sure = Math.random() < .66 || h.hp < h.hpMax * .5;          // whoever plays by himself is right two times out of three
+    this.L = this.at.map((p, i) => ({ x: p.x, z: p.z, x0: h.x + S(i / 3 * TAU) * .9, z0: h.z + C(i / 3 * TAU) * .9, good: i === k, seed: rnd(0, 9), at: { x: p.x, z: p.z }, orb: this.solid({ body: 'flame', mat: 'plasma', x: h.x, y: 1.1, z: h.z, s: .42, c: BLUE, d: [.04, .14, .7] }), lamp: this.lamp({ x: h.x, y: 1.3, z: h.z, c: [.30, .62, 1.], p: 14, r: 4.2, flick: i === k ? 0 : .7, halo: .5 }), e: 0 })); this.go = this.L.find((l) => l.good === this.sure) || this.L[0]; this.done = false;
+  }
+  /** Where a light is now, and how it burns. */
+  burn(l, x, z, dt, still) {
+    const t = this.G.t + l.seed, f = l.good ? 1 : S(t * 17) * S(t * 5.3) > .35 ? .25 : 1, y = 1.15 + (l.good ? .06 * S(t * 1.6) : .20 * S(t * 3.1)), dx = l.good ? 0 : .22 * S(t * 2.3); if (l.orb) { l.orb.x = x + dx; l.orb.y = y - .2; l.orb.z = z; l.orb.s = .42 * (.5 + .5 * f); } if (l.lamp) { l.lamp.x = x + dx; l.lamp.z = z; l.lamp.y = y; l.lamp.p = 14 * f; }
+    for (l.e += dt * (still ? 7 : 26); l.e > 1; l.e--) this.G.fx.p.burst(x + dx, y, z, { n: 1, v: [.05, .3], r: .08, s: [.05, .12], c: BLUE, life: [.4, 1.1], t: T.flare, d: 2 });
+  }
+  coming(dt, u) { const k = u * u * (3 - 2 * u); for (const [i, l] of this.L.entries()) { const w = S(u * Math.PI) * (i - 1) * 1.2; this.burn(l, l.x0 + (l.x - l.x0) * k + w * .5, l.z0 + (l.z - l.z0) * k - w * .5, dt); } }
+  start() { for (const l of this.L) l.ring = this.mark({ type: M.select, x: l.x, z: l.z, r: 1.0, y: .08, c: l.good ? PALE : BLUE, a: .7, fin: .3 }); }
+  during(dt) { if (this.done) return; const h = this.G.hero; for (const l of this.L) { this.burn(l, l.x, l.z, dt, true); if (hyp(h.x - l.x, h.z - l.z) < 1.05) { this.done = true; this.found(l); this.wait = Math.min(this.wait, .5); return; } } }
+  found(l) {
+    const { G } = this, h = G.hero, { x, z } = l; for (const q of this.L) { this.drop(q.lamp); this.drop(q.orb); this.drop(q.ring); }
+    if (l.good) { G.mend(h, h.hpMax * .28); h.bless?.('rule_lead', 'dmg', 20, 14); G.loot.drop(x + .5, z + .3, { gold: G.loot.coins(8, 18, G.lvl) }); G.vfx.p.burst(x, .8, z, { n: 26, up: 2.4, v: [.5, 2.4], r: .3, s: [.06, .16], c: PALE, life: [.6, 1.5], t: T.flare, d: 1.5 }); G.fx.m.add({ type: M.ring, x, z, r: 2.6, c: PALE, a: .9, life: .8 }); G.sound('holy_cast', x, z, .6, 1.3); if (this.told1 = (this.told1 || 0) + 1, this.told1 < 4) G.banner('An honest one', CALM, 1.2); return; }
+    G.sound('whoosh', x, z, .8, .5); this.play('hit', x, z); if (this.told2 = (this.told2 || 0) + 1, this.told2 < 4) G.banner('Everyone here did', IRE, 1.2); G.stage.quake(.25, x, z); G.fx.m.add({ type: M.pool, x, z, r: 3.1, y: .05, c: [.05, .07, .16], a: .9, life: 5, fin: .15, fout: .25, add: 0 }); G.afflict(h, 'slow', 40, 1.6);
+    const K = RING.filter((k) => G.wardrobe.has(k)), n = 3; for (let i = 0; i < n && K.length; i++) { const a = i / n * TAU + l.seed, p = G.nav.free(x + S(a) * 2.6, z + C(a) * 2.6, 2); if (!p || G.foes.length > 26) continue; const f = G.spawn(K[(i + (l.seed * 3 | 0)) % K.length], p.x, p.z, G.lvl || this.R.lvl, { asleep: false }); f.yaw = Math.atan2(h.x - p.x, h.z - p.z); const r = f.body.rig; f.born = (r?.clips?.rise?.dur || 1.2) * .7; r?.play?.('rise', { fade: .001 }); G.vfx.p.burst(p.x, .1, p.z, { n: 12, up: 2.2, v: [1, 3], r: .4, s: [.05, .15], cs: [[.10, .10, .20], [.20, .16, .30]], life: [.4, 1], t: T.gob, add: 0, lit: 1, g: 10, land: 2 }); }
+  }
+  stop() { for (const l of this.L || []) { this.drop(l.lamp); this.drop(l.orb); this.drop(l.ring); } this.L = []; }
+  want(h) { if (this.state !== 2 || this.done || !this.go || this.G.boss) return null; if (this.G.foes.filter((f) => !f.dead && !f.asleep && hyp(f.x - h.x, f.z - h.z) < 4).length > 3) return null; return this.go.at; }
+};
+const Base = rule({ lead: { kind: 'lead', of: 'gas', c: BLUE, every: 25, first: .35, says: ['Pretty lights'] } }, { own: { lead }, says: ['They are laying the table', 'She lets out all her lights'] });
+export class PrettyLights extends Base {
+  constructor(G) { super(G); const A = G.A; this.x = A.boss.cx - HUT; this.z = A.boss.cz - HUT; this.yaw = Math.PI / 4 + Math.PI; this.from = this.to = this.yaw; this.hop = 1; this.rest = 0; G.briars = this; G.wardrobe.fetch(['v_wisp_hut', 'v_wisp_tooth', LORD, ...SISTERS]).catch(() => {}); }
+  update(dt) { super.update(dt); this.hut(dt); this.three(dt); }
+  // ---- the hut
+  hut(dt) {
+    const { G } = this, h = G.hero, B = G.boss; if (!h) return; if (!this.house) { if (hyp(h.x - this.x, h.z - this.z) > 45) return; this.house = G.prop('v_wisp_hut'); if (!this.house) return; this.glow = G.stage.lights.add({ x: this.x, y: 3.6, z: this.z, c: [1, .62, .26], p: 30, r: 8, flick: .12, halo: .5 }); }
+    const out = B?.kind === LORD, face = out ? Math.PI / 4 : Math.atan2(this.x - h.x, this.z - h.z), far = hyp(h.x - this.x, h.z - this.z); this.rest -= dt;
+    if (this.hop >= 1 && this.rest <= 0 && far < 26) { const d = Math.atan2(S(face - this.yaw), C(face - this.yaw)); if (Math.abs(d) > .30) { this.from = this.yaw; this.to = this.yaw + Math.max(-.85, Math.min(.85, d)); this.hop = 0; G.sound('crate', this.x, this.z, .5, .6); } }
+    if (this.hop < 1) { this.hop = Math.min(1, this.hop + dt / .46); const u = this.hop; this.yaw = this.from + (this.to - this.from) * (u * u * (3 - 2 * u)); if (u >= 1) { this.rest = rnd(.12, .4); G.stage.quake(.22, this.x, this.z); G.sound('slam', this.x, this.z, .5, .8); for (let i = 0; i < 3; i++) { const a = this.yaw + [.55, -.55, 3.14][i]; G.vfx.p.burst(this.x + S(a) * 1.2, .1, this.z + C(a) * 1.2, { n: 7, up: 1.4, v: [.8, 2.4], r: .3, s: [.06, .16], cs: [[.16, .12, .26], [.10, .10, .18]], life: [.4, .9], t: T.gob, add: 0, lit: 1, g: 11, land: 2 }); } } }
+    const y = this.hop < 1 ? S(this.hop * Math.PI) * .75 : 0, w = S(G.t * 1.1) * .05; this.house.position.set(this.x, y, this.z); this.house.rotation.set(w * .4, this.yaw, (this.hop < 1 ? S(this.hop * TAU) * .06 : 0) + w * .3); if (this.glow) { this.glow.x = this.x + S(this.yaw) * 2.5; this.glow.z = this.z + C(this.yaw) * 2.5; this.glow.y = 3.4 + y; }
+    for (const q of [h, ...G.allies, ...G.foes]) { if (q.dead) continue; const dx = q.x - this.x, dz = q.z - this.z, d = hyp(dx, dz), m = 1.75 + (q.r || .4); if (d < m && d > .01) G.nav.move(q, dx / d * (m - d), dz / d * (m - d)); }
+  }
+  // ---- the three
+  three(dt) {
+    const { G } = this, B = G.boss, h = G.hero; if (B?.kind !== LORD) return;
+    if (B.dead) { if (!this.over) { this.over = true; for (const f of this.all || []) if (f !== B && !f.dead) { f.hpMax = 1; G.kill(f, { c: h, el: 'blood', d: [1, 1], crit: 0, m: {}, big: true }, f.x - h.x, f.z - h.z, 1); } this.toothFalls(); } return; }
+    if (!this.all) { if (!SISTERS.every((k) => G.wardrobe.has(k))) return; this.all = [B]; for (const [i, k] of SISTERS.entries()) { const p = G.nav.free(B.x + (i ? -1.9 : 2.1), B.z + (i ? 2.1 : -1.9), 2.5) || B, f = G.spawn(k, p.x, p.z, B.lvl, { asleep: false }); f.yaw = Math.PI / 4; const r = f.body.rig; f.born = Math.max(B.born, (r?.clips?.rise?.dur || 1.5) * .9); r?.play?.('rise', { fade: .001 }); f.xp = 0; f.many = 99; this.all.push(f); } for (const f of this.all) f.dmg0 = f.dmg; this.has = 0; this.next = 9; this.fly = 1; }
+    for (const f of this.all) if (f !== B) { f.hpMax = B.hpMax; const lost = (f.seen ?? f.hp) - f.hp; f.hp = f.seen = f.hpMax; if (lost > 0 && !(B.born > 0)) { B.hp -= lost * .9; if (B.hp <= 0) { B.hp = 1; G.hurt(B, { c: h, el: 'phys', d: [B.hpMax, B.hpMax], crit: 0, m: {}, proc: true, quiet: true }, 0, .1); return; } } }
+    // who has it bites; who has it not only keeps him busy
+    for (const [i, f] of this.all.entries()) { const on = i === this.has && this.fly >= 1; f.dmg = f.dmg0 * (on ? .95 : .35); if (!on) for (const [j, d] of f.F.do.entries()) if (d.strike) f.cds[j] = Math.max(f.cds[j], .35); if (f !== B && f.body?.u?.uRimK) f.body.u.uRimK.value = on ? 1.6 : .7; }
+    if (B.born > 0) return; const o = this.all[this.has], top = (f) => { const p = f.body.at?.('head', (this.p ||= h.body.root.position.clone())); return p ? [p.x, p.y + .75, p.z] : [f.x, 2.4, f.z]; };
+    this.next -= dt; if (this.fly >= 1 && this.next <= 0 && !(o.busy > 0)) { this.has = (this.has + 1 + (Math.random() * 2 | 0)) % 3; this.fly = 0; this.p0 = top(o); this.next = rnd(8, 10.5); G.sound('whoosh', o.x, o.z, .8, 1.3); G.voice(o, 'attack'); if ((this.thrown = (this.thrown || 0) + 1) < 4) G.banner(['She throws it', 'Now she has it', 'Watch the tooth'][this.thrown - 1], '#ffd98a', 1); }
+    this.tooth ||= G.prop('v_wisp_tooth'); this.shine ||= G.stage.lights.add({ x: B.x, y: 3, z: B.z, c: [1, .84, .50], p: 16, r: 3.6, flick: .05, halo: .7 }); const n = this.all[this.has], q = top(n); let P = q; if (this.fly < 1) { this.fly = Math.min(1, this.fly + dt / .85); const u = this.fly; P = [0, 1, 2].map((i) => this.p0[i] + (q[i] - this.p0[i]) * u); P[1] += S(u * Math.PI) * 2.4; G.fx.p.burst(P[0], P[1], P[2], { n: 2, v: [.1, .5], r: .06, s: [.06, .14], c: [2.0, 1.5, .7], life: [.3, .7], t: T.flare, d: 2 }); if (u >= 1) { n.cds.fill(.15); G.sound('coin', n.x, n.z, .9, .6); G.voice(n, 'roar'); G.fx.m.add({ type: M.ring, x: n.x, z: n.z, r: 2.2, c: [2.2, 1.6, .7], a: .9, life: .6 }); } }
+    if (this.tooth) { this.tooth.position.set(P[0], P[1] - .3 + .06 * S(G.t * 3), P[2]); this.tooth.rotation.set(this.fly < 1 ? G.t * 14 : 0, G.t * 1.6, 0); this.tooth.scale.setScalar(1.15); } this.shine.x = P[0]; this.shine.y = P[1]; this.shine.z = P[2];
+    G.fx.m.add({ type: M.select, x: n.x, z: n.z, r: (n.r || .6) * 1.7, y: .07, c: [1.9, 1.35, .55], a: .7, life: .05, fin: 0, fout: 0 });
+  }
+  toothFalls() { const { G } = this, m = this.tooth; if (this.shine) { G.stage.lights.remove(this.shine); this.shine = null; } if (!m) return; const y = m.position.y; G.during(.8, (dt, t) => { const u = t / .8; m.position.y = Math.max(.05, y * (1 - u * u)); m.rotation.x += dt * 9; }, () => { G.sound('coin', m.position.x, m.position.z, 1, .5); }); }
+  clear() { const { G } = this; for (const [n, m] of [['v_wisp_hut', this.house], ['v_wisp_tooth', this.tooth]]) if (m) G.unprop(n, m); this.house = this.tooth = null; for (const l of [this.glow, this.shine]) if (l) G.stage.lights.remove(l); this.glow = this.shine = null; super.clear(); }
+}

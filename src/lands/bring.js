@@ -21,6 +21,7 @@ export const LATER = {
   hanging_ossuary: () => import('./hanging_ossuary/index.js'),
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
   gallows_oak: () => import('./gallows_oak/index.js'),
+  witchlight_hollow: () => import('./witchlight_hollow/index.js'),
   charcoal_camp: () => import('./charcoal_camp/index.js'),
   trial_glades: () => import('./trial_glades/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),

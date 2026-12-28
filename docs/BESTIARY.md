@@ -326,6 +326,23 @@ What stands there: the heart, eight metres high in its cage of roots, open on th
 
 Left out of its card: three of the eight kinds. No critic has seen this place.
 
+## Witchlight Hollow: the pretty lights
+
+*Follow the pretty lights. Everyone here did.* A bog the colour of a bruise that is healing: lilac cushions with black water between them, planks laid from one dry spot to the next by people who did not come back over them, willows with dolls in them, boots that go somewhere and stop. Every lamp is blue. One window is warm, and it belongs to a hut on three legs that turns its back in hops when somebody comes. **Only here: lights that lead.** Three rise beside the hero, drift off, and wait. One is honest: it burns quite steadily, and where it stands he is healed, strikes harder for a while and finds gold. The other two flicker, and round each of them three are waiting.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Will of the Wisp** `v_wisp_light` | An arm that holds out a lantern, and nobody behind it. | caster | **The light leaves the lantern** and comes to fetch you. | It floats, without hurry. |
+| **Hex Puppet** `v_wisp_puppet` | Sewn after somebody, from what was to hand. | crowd | Puts the pin into himself, and **it is you who has it**. | On strings that somebody else holds. |
+| **Ferry Toad** `v_wisp_toad` | It has eaten the ferryman, and before him the ferry. | bruiser | A **tongue** that brings you to it. | Heavy, flat, its eyes on top. |
+| **Boot Tree** `v_wisp_boots` | It goes in the boots of everybody who came. | heavy | **Eight steps**, one after the other, and all of them on you. | On eight roots, each in somebody's boot. |
+| **Jar Head** `v_wisp_jar` | She has kept his head. He carries it for her. | crowd | Throws what keeps it **fresh**, and it stays where it lands. | Upright and careful: it must not spill. |
+| **The Three Who Share a Tooth** `v_wisp_three`, `v_wisp_broad`, `v_wisp_small` | *Whoever has it is the dangerous one.* | guardian | One life for three. The **tooth** flies from one to the next, one sees who has it, and only she does what only she can: the tall one sews, the broad one ladles, the small one comes up behind. From two thirds on they send for puppets; in the last third all the lights are let out at once. | Gliding, wading, scuttling. |
+
+What stands there: a signpost whose hands are somebody's, a tea table for dolls at which one guest is none, the ferry, a washing line, the kettle, the last steps of several people, mushrooms as high as a man. The steps are roots.
+
+**Left out, for the critics' pass**: the bog aunt and the crow of rags; dolls that turn their heads; footprints that fill while one looks. **Known to be wrong**: of the hut one mostly sees the legs while its owners fight, because the camera cuts it off, and its warm window hardly tells; everything is one purple, and the laid planks are brighter than whoever stands on them; the hex puppets and the lights are small on a phone; paint and movement are a first draft. *No critic has seen this place.*
+
 ## The Iron Express: everybody aboard has a job
 
 | | Who they are | Job | What only they do | How they move |

@@ -1336,6 +1336,26 @@ Is any wrist bent or wrung as no wrist can be? Plays stance, walk, run, every bl
 flex: towards the palm or the back of the hand (a real one: 70); side: towards thumb or little finger (30); wrung: turned about the forearm between the two bones of the skeleton (45). Counted is a movement in which a wrist goes 12 degrees beyond that for more than .05 s, or in standing and going at all.
 ```
 
+## Bringing a batch home (`tools/bring`)
+
+### `tools/bring/bring.sh`
+
+```text
+bring.sh <folder of the worktree> <title> <body.md>  ($S: a scratch folder all builders share; $PY: the Python with numpy and Pillow): main merged in, shared files joined, quick tests, pushed, pull request, merged. Stops at the first thing that is not right and says so.
+```
+
+### `tools/bring/join.py`
+
+```text
+join.py <repo>: the files that every land adds a line to are joined by themselves when two lands meet: relief.json key by key, papers and lists by keeping both sides. What is left in conflict is named.
+```
+
+### `tools/bring/slot.sh`
+
+```text
+slot.sh <command...>: at most $N heavy jobs at once on this machine, whoever starts them; waits for a free place
+```
+
 ## Making: bodies, suits, things, paint (`tools/forge`)
 
 ### `tools/forge/armourer.py`
@@ -2580,6 +2600,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/crow_heaps.py`
 - `tools/blend/crow_wedding.py`
 - `tools/blend/crowfield.py`
+- `tools/blend/dawnwake.py`
 - `tools/blend/drowned_precipice.py`
 - `tools/blend/drownmill.py`
 - `tools/blend/drownmill_beasts.py`
@@ -2598,7 +2619,9 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/golden_expanse.py`
 - `tools/blend/grateful.py`
 - `tools/blend/grateful_place.py`
+- `tools/blend/gullwrack_light.py`
 - `tools/blend/gypsum_sea.py`
+- `tools/blend/hanged_fleet.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
 - `tools/blend/hanging_folk.py`
@@ -2647,6 +2670,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
 - `tools/blend/serpent_sepulcher.py`
+- `tools/blend/siren_reef.py`
 - `tools/blend/stag_kings_barrow.py`
 - `tools/blend/stiltwick.py`
 - `tools/blend/storm_sands.py`
@@ -2673,6 +2697,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/wear.py`
 - `tools/blend/widows_canopy.py`
 - `tools/blend/witchlight_hollow.py`
+- `tools/blend/wreckers_cove.py`
 - `tools/quests/script.mjs`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`

@@ -78,26 +78,41 @@ The crowd is one instanced mesh for each body (24 different ones at most): twelv
 
 A second visit is no later Night: every lair is played at the hero's own level (`lairs/play.js`, `night`), and this is one. The fight can be played again with and without names; only the scene is short.
 
+## The short ending, by the door
+
+`G.byDoor` is set and `l_end` is neither open nor done (`after.js`, `door9`): no last scene. About eight seconds: the light goes, he sits on the chair again and pours himself a glass. "He is sitting down again. Somebody has to." "You may go. It is only Wednesday." Then loot, `quests.fell()`, the portal. `v_laid` is not written.
+
+## How it is made since round 21
+
+- `linen.js`: the coat and the cloth are grids that fold; the hero hands the cloth over (a tap, or four seconds).
+- `after.js` sweeps the hero's own lights out of the scene (`swept`, `guestsStep`) and gives them back in `close9`.
+- `motion.js`: whatever he does in the chair goes through `sat()`, else he stands up in it.
+- `only.js`: the clock is its own (`LASTS`, `BASE`). `Lair.plain` is false here, because this place has its own `hush9`: the shared engine's manners, framing and loot rules stay off, nothing is done twice.
+- Bodies: `tools/blend/throne_above.py`, `tools/borrow/throne_bodies.py`.
+
 ## Test
 
-`node tools/tests/throne.js <outdir> form=1..4|all|end class= lvl= size= names= finale= flag=`
+`node tools/tests/throne.js <outdir> form=1..4|all|end class= lvl= size= names= finale= life= door=1 flag= at=`
 
-Seconds for each form, all on auto, nobody fell:
+One browser page at a time, one form in a run: about a minute. Seconds for each form after round 21, all on auto, nobody fell:
 
 | | Lord | Demon | Alpha | Omega |
 |---|---|---|---|---|
-| Wizard, 100, no names | 99 | 83 | 81 | 92 |
-| Wizard, level 110, no names | 100 | 83 | 81 | 94 |
-| Barbarian, a third visit, no names | 84 | 68 | 70 | 80 |
-| Rogue, 100, a hundred names | 91 | 70 | 64 | 62 |
-| Paladin, one form at a time | 96 | 74 | 84 | 84 |
-
-The Rogue's row, the level 110 row and the Paladin's Lord were played before his blows were made harder (by 32 in a hundred at no names). From the door to the last word with the quest `l_end`: seven to nine minutes. A picture of form 4: 72 draws, 169,000 triangles at `mid`.
+| Ranger, level 110, all four | 86 | 62 | 53 | 75 |
+| Wizard, 100, one at a time | 94 | 70 | | |
+| Paladin, 100 | | 64 | | 79 |
+| Rogue, 100 | | | 47 | |
+| Barbarian, 100 | | | | 73 |
+| Wizard, blows a hundred times as hard | 55 | | | 46 |
+| Wizard, blows a hundredth | 97 | | | |
 
 ## What is not good yet
 
-- The three critics have not seen the Alpha and Omega. `paint.py`: the Alpha is more colourful than its kind, and the man's shirt is near white.
+- The three critics have not seen the new bodies nor the new last scene; there are no `judge.js` sheets of them yet.
+- Not run since round 21: `paint.py`, `skins.py`, `perf.js`; the clock of the Demon and the Alpha with very weak and very strong blows; the whole way with the quest `l_end`; taps in the scene; the short repeat of the scene.
+- The Alpha with a strong hero lasts 47 s, near the least it may.
+- Omega's face is lost in red whenever he bends down; he reads best with his head up. The marks of his hand are still red. In landscape his horns lie behind his life bar.
+- No stream of wine is seen between the decanter and the glass.
+- Not begun: nails and crossbeams on the gate, rounder chain links.
 - On auto nobody falls. By hand it has been played by nobody.
-- In landscape Omega's horns lie behind his life bar.
-- In a picture full of the hero's own effects the marks on the floor are hard to see; that is so with every guardian.
 - Averil's body belongs to another book (`folk_averil`); without it somebody else stands in for her.

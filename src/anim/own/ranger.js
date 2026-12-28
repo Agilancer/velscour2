@@ -2,28 +2,45 @@ import { act, bent, fist, late, poise } from './kit.js';
 import { acts, limbs } from './poses.js';
 import { straight as lifted } from './straight.js';
 
-// ranger: side on to what she hunts, bow low and ahead of her, weight on the back foot; everything she does goes along one line, from the back heel to the arrowhead
-const RA = { hips: [0, -34, 0], chest: [2, -18, 0], head: [2, 6, 0], kL: [0, 0, .20], kR: [.02, 0, -.20], root: [0, -.05, -.03], aL: [.80, -.60, .10], fL: [.04, -.40, .92], hL: [-.50, .80, .34], aR: [.36, -.90, -.10], fR: [.10, -.50, .86], hR: [0, .80, .60], ...fist(74, 12) };
+// ranger: side on to what she hunts, bow low and ahead of her, weight over the leading foot; everything she does goes along one line, from the back heel to the arrowhead
+const RA = { hips: [0, -34, 0], chest: [2, -27, 0], head: [2, 6, 0], kL: [0, 0, .20], kR: [.02, 0, -.20], root: [0, -.05, -.03], aL: [.67, -.70, .28], fL: [.56, -.15, .83], hL: [-.38, .78, .56], aR: [.30, -.95, .04], fR: [-.52, .06, .85], hR: [-.35, .56, .75], ...fist(74, 12) };
 const told = acts(RA, limbs([0, 1.362, -.013], [[.035, 1.405, -.016], [.177, 1.405, -.006], [.261, 1.186, -.032], [.403, .975, .011], [.431, .913, .022]], [[-.035, 1.401, -.013], [-.173, 1.401, .002], [-.277, 1.171, -.024], [-.399, .959, .032], [-.427, .902, .043]]));
 /** Nobody folds up: what is written below was written for a back bent double and boots a metre apart. It is made upright HERE, before the arms are reckoned from the back, so that the arrow, the hand at the jaw and the open palm are where they were told to be. (bearing.js straightens what is typed afterwards, and then every arm rises by as much as the back does; `done` tells it that there is nothing left to do.) */
 const rise = (p) => { const o = { ...p }, by = (k, f) => { if (o[k]) o[k] = o[k].map((v, i) => { const b = RA[k]?.[i] || 0; return b + (v - b) * f(v - b, i); }); }; if (o.hips) o.hips = [o.hips[0] * .42, o.hips[1], o.hips[2]]; if (o.chest) o.chest = [o.chest[0] * .52, o.chest[1], o.chest[2]]; by('root', (v, i) => (i === 1 && v < 0 ? .72 : i === 2 ? .85 : 1)); for (const k of ['kL', 'kR']) by(k, (v, i) => [.45, 1, .80][i]); return o; };
 const done = (c) => { const get = Object.getOwnPropertyDescriptor(c, 'keys').get || ((K) => () => K)(c.keys); return Object.defineProperty(c, 'keys', { enumerable: true, configurable: false, get }); };
-const ra = (dur, ev, keys, { low, ...o } = {}) => done(told(dur, ev, low ? keys : keys.map(([t, p, ...e]) => [t, rise(p), ...e]), o));
-const PULL = 92, FREE = 4, LOW = [[.60, -.74, .26], [.34, -.52, .78], [.02, .86, .50]], AWAY = [[.70, -.62, -.36], [.70, -.68, .20], [.16, .44, .88]], BACK = [[.66, -.74, .12], [.44, -.70, .56], [-.04, .40, .92]];                                                                        // three fingers hooked round the string, the same hand once it is gone; the bow at rest before the front knee, swept back out of the way of the other arm, and on its way home: the upper limb goes round ahead of her, no higher than her breast, so that it does not go across her face
+const ra = (dur, ev, keys, { low, ...o } = {}) => {
+  const c = done(told(dur, ev, low ? keys : keys.map(([t, p, ...e]) => [t, rise(p), ...e]), o));
+  // Single arrows use the aim of their authored peak draw. Barrages have their own string timing.
+  const time = ev.find(([, event]) => event === 'cast')?.[0];
+  if (time && !o.nock && ev.some(([, event]) => event === 'draw')) {
+    const peak = keys.filter(([, p]) => p.bow && !p.R && p.bow.draw > .85)
+      .sort(([a], [b]) => Math.abs(a - time) - Math.abs(b - time))[0]?.[1].bow;
+    if (peak) anchor(c, Math.atan2(-peak.up[0], peak.up[1]) * 180 / Math.PI, .62 * Math.min(1.08, peak.draw), ...peak.aim);
+  }
+  return c;
+};
+const PULL = 52, FREE = 4, LOW = [[.60, -.74, .26], [.34, -.52, .78], [.02, .86, .50]], AWAY = [[.70, -.62, -.36], [.70, -.68, .20], [.16, .44, .88]], BACK = [[.66, -.74, .12], [.44, -.70, .56], [-.04, .40, .92]];                                                                        // three fingers hooked round the string, the same hand once it is gone; the bow at rest before the front knee, swept back out of the way of the other arm, and on its way home: the upper limb goes round ahead of her, no higher than her breast, so that it does not go across her face
 /** A recorded body with her own arms on it. hips and chest of a key say how the recording lies in that moment, so that bow and hand can be told by the floor as everywhere here; only arms and fingers are laid over it, and what is under `own`: feet and hips where they are to stand otherwise than recorded; `stoop`: her back too is told here. */
 const over = (mo, at, ev, keys, o) => { const c = act(mo, at, ev, { out: .24, ...o }), own = (q) => (q.own ? { ...q, own: rise(q.own) } : q), P = keys.map(([t, q, ...e]) => [t, q.stoop ? own(rise(q)) : own(q), ...e]), K = told(c.dur, ev, P); return done(late(c, () => [...K.keys.map(([t, v, e]) => [t, Object.fromEntries(Object.entries(v).filter(([k]) => /^([afh]|fing|tip)[LR]$/.test(k) || (P.some((q) => q[0] === t && q[1].stoop) && /^(spine|chest|neck|head)$/.test(k)))), e]), ...P.filter((k) => k[1].own).map(([t, v, e]) => [t, v.own, e])].sort((a, b) => a[0] - b[0]))); };
-export default {
+// Draw with a loose hook, then open the fingers without throwing the wrist out.
+const loose = (t) => [[.03, fist(0, 0)], [t - .09, fist(0, 32)], [t, fist(0, 36)], [t + .042, fist(0, -8)], [t + .18, fist(0, 0)]];
+const ranger = {
   // one hip out over the front foot, the bow's side
-  poise: poise(8.6, { root: [.175, 0, 0], hips: [0, -8, 9], spine: [0, 2, -6], chest: [-4, 6, -7], neck: [0, -2, 0], head: [-6, -4, 7], kR: [.05, 0, -.04] }, { root: [.10, 0, -.02], hips: [0, -5, 6], chest: [-3, 4, -4], head: [-5, 12, 2] }),
+  poise: poise(8.6, { root: [.15, 0, .05], hips: [0, -6, 6], spine: [0, 2, -6], chest: [-6, 4, -5], neck: [0, -2, 0], head: [-3, -4, 4], kR: [.05, 0, -.04] }, { root: [.10, 0, .02], hips: [0, -5, 6], chest: [-3, 4, -4], head: [-5, 12, 2] }),
   stance: RA,
-  runPose: { spine: [-18, 0, 0], chest: [-24, 18, 0], head: [-8, 0, 0], ...bent(23, { aL: [.66, -.72, -.20], fL: [.08, -.46, .88], hL: [.24, .10, .96], aR: [.32, -.86, -.40], fR: [.10, -.30, .95], hR: [0, .60, .80] }) },
-  gait: { step: 1.04, carry: { L: [7, 14], R: [15, 13], turn: [8, 3] }, walk: 2.2, crouch: .04, armSwing: .14 },
-  moves: { walk: { f: 'great/walk', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right' }, keep: { hips: [.6, 0, 0], spine: [0, 0, .4], chest: [0, 0, .4], root: [.8, .3, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.7, .75, .8], right: [.9, .9, .9] }, track: { run: .085, toes: 46 }, gaze: { by: .85, most: 46, up: 26, low: 18 } },
+  runPose: { spine: [-18, 0, 0], chest: [-24, 18, 0], head: [-8, 0, 0], ...bent(23, { aL: [.48, -.86, -.14], fL: [.34, -.33, .88], hL: [.18, .35, .92], aR: [.32, -.86, -.40], fR: [.10, -.30, .95], hR: [0, .60, .80] }) },
+  gait: { step: 1.04, carry: { L: [6, 10], R: [10, 16], turn: [8, 3] }, walk: 2.2, crouch: .04, armSwing: .14 },
+  moves: { walk: { f: 'great/walk', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right' }, keep: { hips: [.6, 0, 0], spine: [.4, 0, .4], chest: [.42, 0, .4], neck: [.74, .22, .12], head: [.64, .15, .1], root: [.8, .3, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.98, .91, .89], right: [.95, .48, .73] }, track: { run: .085, toes: 46 }, gaze: { by: .85, most: 46, up: 15, low: 11, nape: 14 } },
   clips: {
+    // Raise the bow across the ribs and keep the upper limb out of her line of sight.
+    guard: ra(.58 / 1.6, [], [
+      [.085, { hips: [3, -27, 0], chest: [8, -34, 2], L: { to: [.24, -.26, .38], h: [-.34, .78, .52] }, R: { to: [-.15, -.21, .32] } }],
+      [.19, { hips: [5, -21, 0], chest: [9, -29, -6], root: [0, -.14, -.11], look: [-4, 0, 0], L: { to: [.21, -.20, .47], h: [-.84, .46, .28] }, R: { to: [-.24, -.05, .34] } }],
+      [.32, { hips: [2, -28, 0], chest: [6, -40, -2], root: [0, -.08, -.05], L: { to: [.24, -.22, .42], h: [-.76, .60, .25] }, R: { to: [-.17, -.10, .30] } }]], { stay: true, out: .25 }),
     // a full draw, standing: the string comes to the jaw while the rib cage opens like a door, a breath, and the hand goes straight back along the line of the arrow, past the jaw and behind the neck, the elbow no lower than the shoulder
-    swing1: act('bow/draw-arrow', [[0, .52], [.20, .97], [.22, .15, 'bow/aim-recoil', .99, .07], [.27, .21], [.42, .42], [.64, .67]], [[.05, 'draw'], [.27, 'cast']], { out: .24, full: true, aim: [[.26, { aR: null, fR: null, hR: null }], [.32, { aR: [.52, .0, -.85], fR: [.16, .08, .98], hR: [.10, .40, .91] }], [.40, { aR: [.44, -.06, -.90], fR: [.62, .06, .78], hR: [.50, .40, .77] }], [.52, { aR: null, fR: null, hR: null }]] }),
+    swing1: act('bow/draw-arrow', [[0, .52], [.20, .97], [.22, .15, 'bow/aim-recoil', .99, .07], [.27, .21], [.42, .42], [.64, .67]], [[.05, 'draw'], [.27, 'cast']], { out: .24, full: true, keys: loose(.27), aim: [[.26, { aR: null, fR: null, hR: null }], [.32, { aR: [.52, .0, -.85], fR: [.16, .08, .98], hR: [.10, .40, .91] }], [.40, { aR: [.44, -.06, -.90], fR: [.62, .06, .78], hR: [.50, .40, .77] }], [.52, { aR: null, fR: null, hR: null }]] }),
     // the second one is on the string while the first still flies: narrow, quick, to the jaw again; the boot is down before the string goes, the hand flies back past the ear, and bow and hand sink while she watches the arrow go in
-    swing2: lifted(act('strike/attack-bow-pull', [[0, .12], [.18, .80], [.21, .04, 'strike/attack-bow-release', .82, .06], [.25, .13], [.42, .34], [.64, .95]], [[.04, 'draw'], [.23, 'cast']], { out: .24, full: true, steps: [[.08, .19, 'R', .05]],
+    swing2: lifted(act('strike/attack-bow-pull', [[0, .12], [.18, .80], [.21, .04, 'strike/attack-bow-release', .82, .06], [.25, .13], [.42, .34], [.64, .95]], [[.04, 'draw'], [.23, 'cast']], { out: .24, full: true, keys: loose(.23), steps: [[.08, .19, 'R', .05]],
       aim: [[.10, { aR: null, fR: null, hR: null, aL: null, fL: null, hL: null }], [.17, { aR: [.93, .12, -.35], fR: [-.60, .16, .78], hR: [-.30, .30, .90], aL: [-.04, -.14, .99], fL: [-.28, .04, .96], hL: [-.22, .97, .08] }], [.225, { aR: [.92, .13, -.38], fR: [-.60, .16, .78], hR: [-.30, .30, .90], hL: [-.22, .97, .08] }],
         [.28, { aR: [.52, .04, -.85], fR: [.12, .12, .98], hR: [.10, .40, .91], aL: [-.08, -.12, .99], fL: [-.40, .06, .91], hL: [-.22, .97, .08] }], [.36, { aR: [.46, -.06, -.89], fR: [.66, .04, .75], hR: [.50, .40, .77], aL: [-.08, -.20, .98], fL: [-.40, -.04, .91], hL: [-.24, .95, .20] }],
         [.48, { aR: [.52, -.44, -.73], fR: [.60, -.24, .76], hR: [.40, .50, .77], aL: [.10, -.36, .93], fL: [-.30, -.16, .94], hL: [-.34, .88, .32] }], [.64, { aR: RA.aR, fR: RA.fR, hR: RA.hR, aL: RA.aL, fL: [.0, -.36, .93], hL: RA.hL }]] }),
@@ -41,7 +58,7 @@ export default {
       [.20, { hips: [4, 4, 0], chest: [2, 0, 8], bow: { aim: [1, 0], draw: .92, up: [-.50, .86, 0] } }, 'l'],
       [.225, { own: { kL: [0, 0, -.04], root: [-.03, -.17, .18] }, hips: [7, -8, 0], chest: [8, -18, 8], bow: { aim: [1, 0], draw: 1.02, up: [-.50, .86, 0] } }, 'l'],
       [.33, { hips: [9, -11, 0], chest: [13, -29, 6], bow: { aim: [0, 0], draw: 1, up: [-.40, .90, .20] }, R: [[-.86, -.10, -.50], [-.20, .34, .92]], fR: FREE }, 'l'],
-      [.45, { own: { kL: [0, 0, .06], root: [-.01, -.10, .06] }, hips: [9, 0, 0], chest: [15, -16, 4], L: [[.50, -.46, .73], [.24, -.18, .95], [-.40, .88, .24]], R: [[-.66, -.70, -.26], [-.46, -.36, .60]], fR: 4 }]], { fade: .07, home: .40, nock: [.15, .22], steps: [[.01, .13, 'R', .07], [.12, .21, 'L', .04], [.38, .53, 'R', .06, 0, 'home'], [.52, .66, 'L', .05, 0, 'home']] }),
+      [.45, { own: { kL: [0, 0, .06], root: [-.01, -.10, .06] }, hips: [9, 0, 0], chest: [15, -16, 4], L: [[.50, -.46, .73], [.24, -.18, .95], [-.40, .88, .24]], R: [[-.66, -.70, -.26], [-.46, -.36, .60]], fR: 4 }]], { fade: .115, home: .40, nock: [.15, .22], steps: [[.01, .13, 'R', .07], [.12, .21, 'L', .04], [.38, .53, 'R', .06, 0, 'home'], [.52, .66, 'L', .05, 0, 'home']] }),
     // two fingers to the lips, then the whole arm says where; the bow stays low before the front knee, and is brought home round the outside of her shoulder
     cast: ra(.58, [[.08, 'whoosh'], [.22, 'cast']], [
       [.11, { hips: [2, -44, 0], chest: [10, -46, 0], look: [8, -6, 0], root: [0, -.10, -.07], kL: [0, 0, .16], R: { to: [-.05, .10, .19], pole: [-.8, -.5, .1] }, L: [[.42, -.84, .34], [.20, -.55, .80], [.05, .80, .60]], fR: 30 }],
@@ -421,3 +438,15 @@ export default {
       [1.36, { hips: [6, -40, 0], chest: [14, -46, 0], look: [-6, 0, 0], root: [0, -.26, -.44], kL: [.04, 0, -.14], kR: [.05, 0, -.62], R: [[-.60, -.76, .20], [-.40, -.60, .66]], L: BACK }, 's']], { full: true }),
   },
 };
+
+// Cant and length of draw distinguish the measured shot, fast pair, retreat and push.
+function anchor(clip, degrees, length, pitch = 0, yaw = 0) {
+  const time = clip.ev.find(([, name]) => name === 'cast')?.[0];
+  const rad = Math.PI / 180;
+  if (time) clip.archery = { time, pitch: pitch * rad, yaw: yaw * rad, cant: degrees * rad, length };
+}
+anchor(ranger.clips.swing1, 6, .68);
+anchor(ranger.clips.swing2, 18, .62);
+anchor(ranger.clips.swing3, 28, .58);
+anchor(ranger.clips.swing4, -14, .49);
+export default ranger;

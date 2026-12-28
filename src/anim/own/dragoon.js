@@ -55,7 +55,12 @@ export default warded(covered({
   gait: { carry: { L: [10, 12], R: [6, 5], turn: [10, 2], late: .08, nod: [1, 1] }, armSwing: .12, twist: .5, bob: 2.0, lean: 0, runLean: 20 }, moves: { ward: true, gaze: { by: .7, most: 40, up: 16, low: 16, nape: 24, flinch: -4 }, idle: ['plain/idle'], walk: { f: 'plain/walkingb', b: 'plain/walkingb', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, run: { f: 'plain/runningb', b: 'plain/runningb', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { hips: [.88, 0, 0], spine: [.8, .5, .5], chest: [.8, .5, .55], neck: [.8, .6, .5], head: [.7, .7, .6], root: [.9, 0, 0], kL: [.5, 0, 0], kR: [.35, 0, 0], left: 1, right: 1, sh: 1 }, rest: 1.1 },
   clips: {
     // the beak: the point is out before the body knows of it, both hands on the shaft, and it is back before they can take hold of it
-    swing1: late(act('strike/attack-staff-combo', [[0, .10], [.13, .19], [.23, .36], [.31, .47], [.48, .68], [.70, .77]], hit(.23, .1), { out: .26, full: true }), () => [[.10, abreast(-100)], [.20, abreast(-90)], [.30, abreast(-63)], [.40, abreast(-51)], [.50, abreast(-70)], [.70, abreast(-78)]]),
+    swing1: late(act('strike/attack-staff-combo', [[0, .10], [.13, .19], [.23, .36], [.31, .47], [.48, .68], [.70, .77]], hit(.23, .1), { out: .26, full: true }), () => [
+      [.10, { ...abreast(-100), root: [-.02, -.02, -.045], spine: [-4, -5, 0] }],
+      [.20, { ...abreast(-90), root: [.04, -.09, .13], spine: [8, 3, -3] }],
+      [.23, { root: [.05, -.11, .19], spine: [12, 6, -4] }],
+      [.30, { ...abreast(-63), root: [.05, -.10, .17], spine: [9, 5, -3] }],
+      [.40, abreast(-51)], [.50, { ...abreast(-70), root: [0, 0, 0], spine: [0, 0, 0] }], [.70, abreast(-78)]]),
     // the wing: drawn far back, and the whole spear goes round level at the height of the throat
     swing2: late(straight(act('axe/horizontal', [[0, .58], [.17, .80], [.29, .955], [.37, 1.08], [.54, 1.32], [.84, 1.74]], hit(.29, .14), { out: .44, full: true }), [[0, [0, 0, 0]], [.10, [0, 0, -14]], [.30, [-4, 0, -15]], [.42, [-2, 0, -4]], [.76, [0, 0, 0]]]), () => [[.10, { ...abreast(-26), neck: [0, 8, 0], head: [-4, 14, 0] }], [.18, { ...wing([.80, -.46, .20]), neck: [0, -8, 0], head: [-4, -14, 0] }], [.30, { ...wing([.84, -.42, -.10]), neck: [-2, -26, 0], head: [-6, -44, 0] }], [.42, { neck: [-2, -34, 0], head: [-6, -52, 0] }], [.52, { ...wing([.80, -.46, .10]), neck: [-2, -34, 0], head: [-6, -50, 0] }], [.64, { ...wing([.72, -.60, .30]), neck: [-2, -18, 0], head: [-4, -26, 0] }], [.76, { neck: [0, 0, 0], head: [0, 0, 0] }]]),
     // the stoop: the fist beside the ear, the point over the disc and down on them, the hind foot coming through behind it

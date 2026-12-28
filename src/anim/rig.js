@@ -92,7 +92,7 @@ export class Rig {
     const S = this.sides ||= [{ def: this.def, base: this.base, calm: this.calm }, { def: { ...this.def, ...P, peace: P, gait: { ...this.def.gait, ...P.gait }, moves: { ...this.def.moves, ward: false, plumb: null, level: undefined, keep: null, ...P.moves }, runPose: P.runPose || null, stance: { ...this.def.stance, ...P.stance } }, base: this.stand(this.raw.slice(), { ...this.def.stance, ...P.stance }), calm: P.poise ? compile(P.poise, this) : null, fists: { R: 'free', L: 'free' }, shy: null, close: null, holds: null, palm: null, v: { w: null, idle: null, mi: memory(), mw: memory() } }];
     const from = S[+this.easy], to = S[+easy]; for (const k of HANDS) { from[k] = this[k]; this[k] = to[k] ?? null; } this.def = to.def; this.base = to.base; this.calm = to.calm; this.easy = easy; if (this.pW !== undefined) this.pW = 0; let d = 0;
     if (V) { from.v = put({}, V); put(V, to.v); const a = from.v.w?.at, b = this.ways()?.at, i = this.run > .5 ? 1 : 0; if (a && b) { d = (b[i] - a[i]) / TAU; this.ph = (this.ph + d + 2) % 1; } }          // the same foot is ahead in both
-    this.melt = how === 'now' ? null : { from, d, t: 1, all: how !== 'deed', lq: this.lq.slice(), r: this.at0 ? [...this.at0] : null }; if (how === 'now') this.away.R = this.away.L = +easy;
+    this.melt = how === 'now' ? null : { from, d, t: 1, all: how !== 'deed' || !!P.mounts, lq: this.lq.slice(), r: this.at0 ? [...this.at0] : null }; if (how === 'now') this.away.R = this.away.L = +easy;
   }
   /** The deeds that put away and take up say when each thing leaves the hand and when it is in it (`stows`, `fetches`: { R: [from, to], L: … }) and when the body changes over beneath them (`turns`). Any other deed needs the weapons, and they are in his hands within a tenth of a second. */
   settle(dt) {
@@ -210,6 +210,19 @@ export class Rig {
     }
     if (st.look !== null && st.look !== undefined) { const a = Math.atan2(Math.sin(st.look - st.yaw), Math.cos(st.look - st.yaw)), m = Math.abs(a) > 2.2 ? 0 : clamp(a, -1.1, 1.1) / DEG; this.look += (m - this.look) * (1 - Math.exp(-7 * dt)); } else this.look *= Math.exp(-4 * dt);
     if (!D.noLook) { plus('chest', 0, this.look * .22, 0); plus('neck', 0, this.look * .30, 0); plus('head', 0, this.look * .36, 0); }
+    const ready = D.moves?.ready;
+    if (ready && !this.easy && V) {
+      let free = 1;
+      for (const L of this.layers) free *= 1 - L.w * (L.out === null ? 1 : clamp(L.out / Math.max(.02, L.ow ?? L.out)));
+      const [turn, slope, chin, pitch, stride, drive] = ready;
+      const idle = free * (1 - mw), go = free * mw;
+      const wind = turn * idle + stride * Math.cos(TAU * ph - .35) * go * fz;
+      const tip = pitch * idle + drive * go * run * fz;
+      plus('spine', tip * .4, wind * .35, slope * idle * .3);
+      plus('chest', tip * .6, wind * .65, slope * idle * .7);
+      plus('neck', (chin * idle - tip) * .4, -wind * .4, -slope * idle * .4);
+      plus('head', (chin * idle - tip) * .6, -wind * .6, -slope * idle * .6);
+    }
     if (D.moves?.gaze) this.gaze(D.moves.gaze, dt, plus);
     if (D.pose) D.pose(this, st, dt, add);
     // ---- actions on top
@@ -251,14 +264,14 @@ export class Rig {
     const K = this.k; for (let c = 0; c < 2; c++) { K[c + 3] += (-K[c] * 190 - K[c + 3] * 17) * dt; K[c] += K[c + 3] * dt; K[c] = clamp(K[c], -46, 46); }
     if (Math.abs(K[0]) + Math.abs(K[1]) > .05) { plus('spine', K[0] * .35, 0, -K[1] * .35); plus('chest', K[0] * .5, K[1] * .3, -K[1] * .5); plus('neck', K[0] * .4, 0, -K[1] * .4); plus('head', K[0] * .8, 0, -K[1] * .8); plus('hips', K[0] * .12, 0, -K[1] * .12); }
     if (D.style && this.id.head !== undefined) {                      // eyes up: seen from fifty degrees above, somebody who looks further down than 22 degrees is a crown without a face; the neck gives back what the back bends, no more than a neck can (the nose at most 52 degrees over the chest)
-      const Q = this.wq, dn = (i) => Math.asin(clamp(-2 * (Q[i * 4 + 1] * Q[i * 4 + 2] - Q[i * 4 + 3] * Q[i * 4]), -1, 1)) / DEG, e = this.eyes || 0, L = this.layers[this.layers.length - 1], nose = dn(this.id.head) + e, want = L && /^(die|wake|pray|drink)/.test(L.name) ? 0 : clamp(Math.min(nose - 22, 52 - (dn(this.id.chest) - nose)), 0, 24);
-      this.eyes = e + clamp((want - e) * (1 - Math.exp(-14 * dt)), -150 * dt, 150 * dt); if (this.eyes > .05) { plus('neck', -this.eyes * .45, 0, 0); plus('head', -this.eyes * .55, 0, 0); }
+      const Q = this.wq, dn = (i) => Math.asin(clamp(-2 * (Q[i * 4 + 1] * Q[i * 4 + 2] - Q[i * 4 + 3] * Q[i * 4]), -1, 1)) / DEG, e = this.faceLift || 0, L = this.layers[this.layers.length - 1], nose = dn(this.id.head) + e, want = L && /^(die|wake|pray|drink)/.test(L.name) ? 0 : clamp(Math.min(nose - 22, 52 - (dn(this.id.chest) - nose)), 0, 24);
+      this.faceLift = e + clamp((want - e) * (1 - Math.exp(-14 * dt)), -150 * dt, 150 * dt); if (this.faceLift > .05) { plus('neck', -this.faceLift * .45, 0, 0); plus('head', -this.faceLift * .55, 0, 0); }
     }
     this.solve(dt, st, { ph, duty, stride, mw, run, fx, fz, lp }); if (st.still) return;
     const f0 = (wasPh + 0) % 1, f1 = ph; if (mw > .5) { if (f1 < f0) this.events.push('stepL'); if (f0 < .5 && f1 >= .5) this.events.push('stepR'); }
   }
 
-  /** The eyes stay on the enemy. A recorded man turns his head with his whole body; where that takes the face away from straight ahead, neck and head give back the share g.by of it, never more than g.most degrees. The chin goes no higher than g.up degrees over the horizon, or as high as the clip says (`chin`): a head thrown back further shows a throat and a broken neck. It goes no lower than g.low degrees over it (four fifths of what is missing is given back, never more than 26): from the game's camera a man who looks at his boots is a tuft of hair in a collar. From the blow on (hit, cast, throw) the least is g.nape: the back has bent, and the neck gives it back (never more than 38). Who flinches bows no deeper than g.flinch. Who prays may bow, and so may a clip that says `bow`. Nobody is held who spins (he looks away further than g.lost), who falls or who lies, nor in a clip that says `away`. */
+  /** Horizontal tracking is independent of faceLift. Using the same accumulator for both raised the chin when turning left and cancelled the turn on the next frame. The eyes stay on the enemy. A recorded man turns his head with his whole body; where that takes the face away from straight ahead, neck and head give back the share g.by of it, never more than g.most degrees. The chin goes no higher than g.up degrees over the horizon, or as high as the clip says (`chin`): a head thrown back further shows a throat and a broken neck. It goes no lower than g.low degrees over it (four fifths of what is missing is given back, never more than 26): from the game's camera a man who looks at his boots is a tuft of hair in a collar. From the blow on (hit, cast, throw) the least is g.nape: the back has bent, and the neck gives it back (never more than 38). Who flinches bows no deeper than g.flinch. Who prays may bow, and so may a clip that says `bow`. Nobody is held who spins (he looks away further than g.lost), who falls or who lies, nor in a clip that says `away`. */
   gaze(g, dt, plus) {
     const h = this.id.head * 4, W = this.wq, x = 2 * (W[h] * W[h + 2] + W[h + 3] * W[h + 1]), z = 1 - 2 * (W[h] * W[h] + W[h + 1] * W[h + 1]), free = this.layers.some((L) => L.out === null && (L.c.away || L.c.hold)), had = this.eyes || 0, l = Math.hypot(x, z), off = l > .3 ? Math.atan2(x, z) / DEG - had : 0, lost = g.lost ?? 125, w = free ? 0 : 1 - sstep(lost - 25, lost, Math.abs(off)), to = Math.max(-g.most, Math.min(g.most, -off * g.by)) * w;
     this.eyes = had + (to - had) * (1 - Math.exp(-(g.quick ?? 14) * Math.max(0, dt))); plus('neck', 0, this.eyes * .42, 0); plus('head', 0, this.eyes * .58, 0);
@@ -295,7 +308,8 @@ export class Rig {
   /** How wide he goes. The models were built with their legs spread, and every recorded step was laid on top of that: he walked with his boots half a metre apart. `moves: { track: { stand, walk, run, side, toes } }`: how far each ankle is from the middle where the recording has none of its own, in leg lengths (a man walks with a hand between his boots and runs almost on a line), and how many degrees a boot may be turned out while he stands; the knee turns with it. Measured by tools/tests/stance.mjs. */
   treadle(g, V) {
     const I = this.inward ||= [0, 0, 0], K = this.def.moves?.track, L = this.leg.L; I[1] = I[2] = 0; if (!K || !L) { I[0] = 0; return; } const f = Math.abs(L.f[0]), LL = this.legLen; I[0] = f - LL * lerp(K.stand ?? f / LL, lerp(K.side ?? f / LL, lerp(K.walk ?? f / LL, K.run ?? K.walk ?? f / LL, g.run), Math.min(1, Math.abs(g.fz))), g.mw);
-    const w = (this.poised || 0) * (1 - g.mw); if (V && K.toes && w > .001) for (let q = 0; q < 2; q++) { qRot(T, 12, V.M, (q ? 14 : 13) * 4, 0, 0, 1); const y = Math.atan2(T[12], T[14]), m = K.toes * DEG; if (Math.abs(y) > m) I[1 + q] = (Math.sign(y) * m - y) * w; }
+    const w = (this.poised || 0) * (1 - g.mw); if (V && K.toes && w > .001) for (let q = 0; q < 2; q++) { qRot(T, 12, V.M, (q ? 14 : 13) * 4, 0, 0, 1); const y = Math.atan2(T[12], T[14]), m = K.toes * DEG; if (K.splay) I[1 + q] = (q ? -1 : 1) * K.splay * DEG * w;
+      else if (Math.abs(y) > m) I[1 + q] = (Math.sign(y) * m - y) * w; }
   }
 
   foot(s, g, out) {
@@ -401,6 +415,7 @@ export class Rig {
     if (this.shy) this.stones();
     if (this.holds) for (const h of this.holds) this.hold(h, dt);
     if (this.fists && !(this.fell > .5) && !this.def.quad) for (const s of ['L', 'R']) if (!this.fists[s] && this.armR[s]) this.ease(s, .95, .56);
+    if (this.archery) this.archery(this.layers.at(-1));
     if (this.palm) this.offer(this.palm, dt);
     const F = this.fell = this.falling(), top = this.layers[this.layers.length - 1], down = top && top.hold && top.out === null && top.name?.startsWith('die') && this.leg.L !== undefined && !this.def.quad ? clamp(top.t / .35 - .4) : 0; if (F || down || this.sink) this.limp(F, dt, down); if (F) this.drag(F);
     this.wdt = dt; if (this.fists) { this.sinew('L'); this.sinew('R'); } else { if (!this.def.quad && !(this.fell > .5)) for (const s of ['L', 'R']) if (this.armR[s] && id['hand' + s] !== undefined) this.ease(s, 1, .5); this.wring('L'); this.wring('R'); } this.late = false; this.steady(dt); if (this.late && this.fists && this.shy) this.again(); if (this.late && this.holds) for (const h of this.holds) if (h.pull && (h.W ?? h.w) > .3) this.regrip(h, dt);

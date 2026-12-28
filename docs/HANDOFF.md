@@ -343,6 +343,10 @@ How it is built: one file a hero, `src/anim/own/<class>.js` (stance, walk, run, 
 **Left, all "should", none "must":** knees and back boots that hover a hand's breadth in a few lunges (Ranger, Totem Master); a crown instead of a face from above in the last third of some signs (Barbarian, Bard, Necromancer, Wizard); held poses that breathe too little to be seen from above; the second hand on a great sword leaves it for one to three pictures at the quickest moment; 20 of 1,170 movements bring a weapon within 17 cm of the head for .02 to .07 s (`faces.mjs`). The critics' lists stand in the files.
 **Paint:** second pass over all twenty; round 5 ([artist](critics/round5/heroes_paint_artist.md), [technical lead](critics/round5/heroes_paint_techart.md)): 19 of 20 each; the Bard's brooch and the Monk's dust, for which one each was sent back, were cured and approved in round 12: **all twenty**. Before it round 4 ([artist](critics/round4/heroes_artist.md) 17 of 20, [technical lead](critics/round4/heroes_techart.md) 18 of 20). What each has now: [`briefs/painter_state.md`](briefs/painter_state.md).
 
+### 10.2a Armed and stowed, 28 December 2026
+
+The Ranger now draws to her cheek. All twenty use class-specific combat posture and stride adjustments in `src/anim/bearing.js`. The Paladin and Ninja retain their own travel animations. The other eighteen use `src/anim/travel.js` and chest-space mounts in `arms.js`. See the [two rounds of visual review](critics/hero-poses-2026-12-28.md) and run `node tools/tests/travel.mjs` when changing hand or weapon transforms.
+
 ### 10.2b How the heroes are posed: what was read, what came of it
 At the owner's word ("go on the internet and research how to properly pose models in action RPGs ... then return and apply all that you've learned and write detailed notes"). The whole craft with every number, the table of the twenty poses and the list of sources with links is [`style/posing.md`](style/posing.md). Here is what somebody who goes on must know.
 
@@ -429,6 +433,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Thornwood Barrow** is new and can be played to the end; its open points (critics, pictures of every deed, triangles, a guardian who falls too soon) are in [`briefs/lands_state.md`](briefs/lands_state.md), together with those of the **Forsaken Wilds** (new as well, played to the end; critics are missing there too) and what stands in **Crowfield**, the first place that is a folder of its own and was made in Blender. Four-legged foes exist now (`tools/borrow/wildfoes.py`, `src/anim/wilds.js`): a new one is a recipe and a line. 221 places of the map are not built; the next ones follow the road of `world.js` (areas marked `*` first).
 
 ## 11. The list of known faults
+
+- The new stowed mounts were checked on display equipment and Ranger variations. Other mixed outfits and live device rendering still need inspection. The browser motion check lacked a Chromium executable.
 
 - Dragon Knight: drinking hides her face behind the shield.
 - A weapon through what the other hand holds: since 28 December the left arm gives way for fourteen heroes (`tools/motion/ward.mjs`, `moves.ward`), and `door.mjs` knows how thick a weapon is. Left, for .07 to .12 s each: Wizard (Chromatic Wave, Archon Form), Boomerang Knight (Gust, `push`, Bladestorm Dance), Barbarian (`push`), Totem Master (blow 5), Rogue (`guard`), Slime Lord (Devour Whole), Death Knight (blow 4). What `door.mjs v=1` lists as "between two pictures" changes sides so fast that no picture shows it; the longest are the Rogue's Shadow Dance and the Slime Lord's first blow.
@@ -557,6 +563,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+- **28 December 2026, hero stances.** The owner requested the Ranger first, then all heroes, both armed and stowed. Two AI critics approved the reviewed poses and transfers after revision. The offline views include eight bearings, overhead and the gameplay angle. The review covers sampled actions.
 
 - **28 December 2026, Auto and names** (the owner: "When you press auto, it should auto play the game. It should pick up quests, sell gear, upgrade gear, etc. like it does in the velscour repo. Make sure the player gets to name their characters when they start a new character too."): done, see 10.0. Faults of older work that came to light and were cured on the way: foes of a quest without a body of their own were asked for as files that do not exist (`uc_footman.glb`); a letter stayed lying under the question that followed it; with the phone on its side questions, calls and the count of the dead lay on what was promised; the names of champions lay on the hero's gauges.
 

@@ -13,7 +13,7 @@ BONE = [dict(k=3, a=.34), dict(k=2, a=.60)], [dict(k=1, a=.52)]; STUMP = {}, {0:
 # boils: limb (0 forearm, 1 upper arm), x, round, size
 BOILS = [(1, 4.0, -1.02, .8), (1, 5.8, -1.22, 1.0), (1, 2.6, -.86, .65)], [(1, 2.6, -.45, .9), (1, 4.6, -.95, 1.3), (1, 5.6, -.15, 1.4), (1, 7.6, -.70, 1.5), (1, 4.0, .35, .8), (1, 8.2, -1.25, 1.0), (1, 9.6, -.10, 1.0), (0, 25.0, -.55, 1.0), (0, 27.0, -.05, .7)]
 SPIKES = [(0, 7.2, 1.25, 7.5, .85, A(.1, .55, .2))], [(0, 7.4, -.95, 8.0, .95, A(0, .45, .25)), (0, 13.2, .62, 10.5, 1.15, A(.25, -.10, .5)), (0, 19.0, -.80, 9.0, 1.05, A(-.1, .15, .45))]      # x, round, how far it stands out, how thick, where it leans
-RAGS = [(0, 12.5, -.74, 8, 1.5), (0, 18.0, -.80, 12, 2.0), (0, 23.0, -.66, 7, 1.2)], [(0, 20.6, -.80, 8, 1.3), (0, 26.6, .62, 9, 1.6)]      # strips of flesh that hang, each from the lip of a wound: limb, x, round, long, wide
+RAGS = [(0, 12.5, -.74, 11, 2.0), (0, 18.0, -.80, 12, 2.0), (0, 23.0, -.66, 7, 1.2)], [(0, 20.6, -.80, 13, 2.2), (0, 26.6, .62, 9, 1.6)]      # strips of flesh that hang, each from the lip of a wound: limb, x, round, long, wide
 PEEL = (-.18, 8.4, 3.5), (.35, 11.5, 2.9)                                              # where the upper arm is flayed: round, x, half as wide as this
 
 
@@ -91,6 +91,20 @@ def wounds(L, P, X, skin, paint=True):
     for m, x, f, w in veins(L):
         a, b, r = L.at(P, m); q = np.nonzero(up & (a > x[0]) & (a < x[-1]))[0]; d = abs(b[q] - np.interp(a[q], x, f)) * np.minimum(r[q], 9); e = np.minimum(1, np.minimum(a[q] - x[0], x[-1] - a[q]) * .7); v = np.zeros(n); v[q] = np.exp(-(d / w) ** 2) * e; h = v * skin; big += h * .36; fine += h * .07; pu = np.maximum(pu, h * .45)
         if paint: g = np.zeros(n); g[q] = np.exp(-(d / (w * 2.4)) ** 2) * e; lay(A(84, 50, 80), g * skin * .55); lay(A(48, 24, 50), v * skin * .85, .35)
+    # Where bone breaches leather the rim swells and weeps. Follow the
+    # twisted limb, crossing the original islands of skin and iron.
+    cx = 14 if L.i == 0 else 21
+    y = (f0 - (1.16 if not L.i else .79)) * np.minimum(r0, 8)
+    cut = np.hypot((x0 - cx) * .48, y + np.sin(x0 * .52) * 1.3)
+    cut += (fbm(P, .56, 4) - .5) * 3.1
+    torn = body * sst(4.9, 2.5, cut)
+    big += torn * (.4 + 1.1 * np.exp(-((cut - 2.4) ** 2)))
+    pu = np.maximum(pu, torn)
+    if paint:
+        fibre = fbm(P * A(2., .35, 1.), .66, 6)
+        lay(mix(A(49, 2, 7), A(171, 21, 18), sst(.32, .75, fibre)[:, None]), torn, .27)
+        lay(A(39, 1, 4), torn * sst(1.7, .4, cut), .18)
+        fine += torn * (fibre - .5) * .55
     for m, x, f, s in BOILS[L.i]:
         a, b, r = L.at(P, m); d = np.hypot(a - x, (b - f) * np.minimum(r, 9)) * (1 + .25 * (nz(P, .7, 5) - .5)) / s; q = body & (abs(b - f) < 1.4); d = np.where(q, d, 9); cap = np.sqrt(np.clip(1 - (d / 1.02) ** 2, 0, 1)); big += cap * s * .78; pu = np.maximum(pu, cap)
         if paint:
@@ -134,7 +148,7 @@ def wounds(L, P, X, skin, paint=True):
 def tile(kind, n=64):
     """Little paintings for the loose parts: iron, bone, a rag of skin, sinew."""
     y, x = np.mgrid[0:n, 0:n] / n; P = np.column_stack([np.cos(y.ravel() * 2 * math.pi) * 2.2, np.sin(y.ravel() * 2 * math.pi) * 2.2, x.ravel() * 9]); o = np.zeros((n * n, 3)); f = fbm(P, .8, 1)[:, None]; g = fbm(P, 1.7, 4)[:, None]
-    if kind == 'shaft': n2 = 192; y, x = np.mgrid[0:n, 0:n2] / A(n, n2)[:, None, None]; P = np.column_stack([np.cos(y.ravel() * 2 * math.pi) * 1.2, np.sin(y.ravel() * 2 * math.pi) * 1.2, x.ravel() * 24]); f = fbm(P * A(1, 1, .35), .9, 1)[:, None]; g = fbm(P, 1.7, 4)[:, None]; e = abs(x.ravel() * 2 - 1)[:, None]; c = mix(A(232, 218, 182), A(178, 146, 98), sst(.42, .74, f)); c = mix(c, A(74, 44, 28), (1 - sst(0, .03, abs(nz(P * A(1, 1, .22), 1.3, 5) - .5)))[:, None] * .6); c = mix(c, A(118, 12, 12), sst(.62, .74, g + .34 * e ** 4) * .8); c = mix(c, A(70, 5, 7), sst(.80, .97, e + (f - .5) * .3)); o = np.column_stack([np.full(n * n2, 255.), np.full(n * n2, 88.), np.zeros(n * n2)]); h = (f[:, 0] * 1.4 + g[:, 0]).reshape(n, n2); gy, gx = np.gradient(h * 5); m = unit(np.stack([-gx, gy, np.ones_like(gx)], -1)); r = lambda q: Image.fromarray(np.clip(q, 0, 255).astype(np.uint8).reshape(n, n2, 3)); return r(c), r(o), r((m.reshape(-1, 3) + 1) * 127.5)
+    if kind == 'shaft': n2 = 192; y, x = np.mgrid[0:n, 0:n2] / A(n, n2)[:, None, None]; P = np.column_stack([np.cos(y.ravel() * 2 * math.pi) * 1.2, np.sin(y.ravel() * 2 * math.pi) * 1.2, x.ravel() * 24]); f = fbm(P * A(1, 1, .35), .9, 1)[:, None]; g = fbm(P, 1.7, 4)[:, None]; e = abs(x.ravel() * 2 - 1)[:, None]; c = mix(A(202, 176, 138), A(136, 91, 64), sst(.42, .74, f)); c = mix(c, A(74, 44, 28), (1 - sst(0, .03, abs(nz(P * A(1, 1, .22), 1.3, 5) - .5)))[:, None] * .6); c = mix(c, A(118, 12, 12), sst(.62, .74, g + .49 * e ** 3) * .8); c = mix(c, A(70, 5, 7), sst(.80, .97, e + (f - .5) * .3)); o = np.column_stack([np.full(n * n2, 255.), np.full(n * n2, 88.), np.zeros(n * n2)]); h = (f[:, 0] * 1.4 + g[:, 0]).reshape(n, n2); gy, gx = np.gradient(h * 5); m = unit(np.stack([-gx, gy, np.ones_like(gx)], -1)); r = lambda q: Image.fromarray(np.clip(q, 0, 255).astype(np.uint8).reshape(n, n2, 3)); return r(c), r(o), r((m.reshape(-1, 3) + 1) * 127.5)
     if kind == 'iron': c = mix(A(58, 54, 52), A(24, 20, 19), f); c = mix(c, A(112, 52, 24), sst(.52, .68, g) * .8); c = mix(c, A(70, 5, 7), sst(.62, .15, P[:, 2:] / 9 + (f - .5) * .6)); o[:, 1] = 105 + 90 * g[:, 0]; o[:, 2] = 200 * (1 - sst(.5, .7, g[:, 0]))
     elif kind == 'bone': c = ivory(P, 2); c = mix(c, A(110, 10, 10), sst(.42, .05, P[:, 2:] / 9 + (f - .5) * .5)); o[:, 1] = 95
     elif kind == 'rag': c = mix(mix(A(166, 140, 108), A(112, 104, 78), sst(.4, .6, f)), A(128, 20, 18), sst(.46, .58, g + .22 * P[:, 2:] / 9)); c = mix(c, A(58, 5, 7), sst(.55, 1., P[:, 2:] / 9 + (f - .5) * .6)); o[:, 1] = 80
@@ -161,12 +175,49 @@ def things(L, V, low):
     for m, x, f, ln, wd in RAGS[L.i]: add('rag', rag(L.skin(V, m, x, f), L.dirn(m, f), unit(L.X[m] * A(1, .2, 1) + A(.2, 0, 0)), ln, wd, int(x)), 1 + m, .9)
     if L.i == 0:                                               # both bones of the forearm, whole, bowed, from wrist to elbow; three sinews tie them down, sunk in meat at both ends
         put = lambda x, y, h: L.J[0] + L.X[0] * x[:, None] + (L.Fr[0][None] * np.cos(gash_mid(15) + y / 6.4)[:, None] + L.G[0][None] * np.sin(gash_mid(15) + y / 6.4)[:, None]) * h[:, None]
-        for sd, x0, x1, th in ((-1, 3.0, 27.0, 1.02), (1, 3.6, 26.0, .84)): t = np.linspace(0, 1, 12 if low else 26); e = abs(2 * t - 1); add('shaft', tube(put(x0 + (x1 - x0) * t, sd * (1.35 + .55 * np.sin(math.pi * t)), 5.9 + .045 * 24 * t - 2.6 * e ** 7 + .25 * np.sin(math.pi * t)), th * (.86 + .62 * e ** 3.2), 8 if low else 14, .03, 3 + sd), 1)
-        for x, dx, w in ((9.8, 6.8, .20), (16.4, -6.2, .30), (21.8, 1.4, .19)): t = np.linspace(-1, 1, 9); add('tie', tube(put(x + dx * t / 2, t * 3.7, 7.15 + .045 * x - 2.7 * abs(t) ** 2.6), w * (1 + .7 * abs(t) ** 3), 5), 1)
+        for sd, x0, x1, th in ((-1, 3.0, 27.0, 1.02), (1, 3.6, 26.0, .84)): t = np.linspace(0, 1, 12 if low else 26); e = abs(2 * t - 1); add('shaft', tube(put(x0 + (x1 - x0) * t, sd * (1.28 + .50 * np.sin(math.pi * t)), 5.9 + .045 * 24 * t - 2.6 * e ** 7 + .25 * np.sin(math.pi * t)), th * (.86 + .62 * e ** 3.2), 8 if low else 14, .03, 3 + sd), 1)
+        for x, dx, w in ((9.8, 6.8, .36), (14.1, -5.6, .50), (16.4, -6.2, .23), (21.8, 2.1, .38)): t = np.linspace(-1, 1, 9); add('tie', tube(put(x + dx * t / 2, t * 3.7, 7.15 + .045 * x - 2.7 * abs(t) ** 2.6), w * (1 + .7 * abs(t) ** 3), 5), 1)
     else:
         d = unit(L.G[0] + L.X[0] * .45 + L.Fr[0] * .30); e = L.E - d * 3.2
         for j, (sp, ln, th) in enumerate(((A(0, 0, 0), 11.5, 1.6), (A(.35, .3, .3), 9.0, .95), (A(-.2, -.45, .2), 8.0, .8))): D = unit(d + sp * .5); t = np.linspace(0, 1, 8)[:, None]; add('bone', tube(e + D * (t * (ln + 2.5)) + sp * 1.3 + np.cross(D, A(0, 0, 1)) * t ** 2 * .8, th * np.r_[1, 1.05, 1, .92, .84, .7, .42, .03], nt, .22, j), 1)
         for j, q in enumerate((A(.3, -1.6, 1.2), A(-1.4, -1.9, .8))): t = np.linspace(0, 1, 9)[:, None]; add('sinew', tube(L.E - d * 1.2 + q + d * 1.8 * np.sin(np.minimum(t * 3, 1.57)) + A(0, -1, 0) * t ** 1.3 * (6 + 6 * r.random()) + A(1, 0, 0) * np.sin(t * 4 + j) * t * .8, np.r_[np.linspace(.26, .10, 7), .18, .04], 5), 1, 1)
+
+    # The torn bracer is being prised apart from within. Anchor both ends of
+    # each tendon to the forearm so it stays taut even while the elbow turns.
+    def spur(x, f, length, lift, curve, thick, seed):
+        root = L.skin(V, 0, x, f)
+        side = L.dirn(0, f)
+        along = L.X[0]
+        t = np.linspace(0, 1, 9 if low else 15)
+        u = t[:, None]
+        arc = root + side * (length * (1.45 * u - .45 * u ** 2) - 2.4)
+        arc += along * (lift * u + curve * u ** 2) + L.Fr[0] * (u * 3 - 2 * u ** 2)
+        radius = thick * (.025 + (1 - t) ** .82 * (1 + .18 * np.sin(t * 12 + seed)))
+        add('bone', tube(arc, radius, nt, .12, seed), 1)
+        return arc[len(arc) * 2 // 3]
+
+    def tendon(p, q, bow, width):
+        t = np.linspace(0, 1, 8 if low else 13)
+        u = t[:, None]
+        path = p + (q - p) * u + bow * (4 * u * (1 - u))
+        add('tie', tube(path, width * (.55 + 1.5 * abs(2 * t - 1) ** 3), 5, .14), 1)
+
+    if L.i == 0:
+        barb = spur(14, 1.28, 14, -1, -10, 2.0, 4)
+        spur(16, 1.18, 8, -2, -2.7, .95, 5)
+        tendon(barb, L.skin(V, 0, 21, .60), A(.4, -2.8, 1), .74)
+        tendon(barb, L.skin(V, 0, 17, .77), A(0, -.8, 1.2), .35)
+    else:
+        # A pair of outward breaks above the elbow. The iron still carries its chain.
+        barb = spur(22, 1.24, 12, 2, -8, 1.85, 1)
+        spur(22.8, .97, 9.3, 2, -2, 1.34, 2)
+        tendon(L.skin(V, 0, 15, .5), barb, A(-1, -1.3, 1), .55)
+        for x, dx, f, end, width, bulge in ((7, 14, -.65, .45, 1.12, 1.2),
+                                            (9, 17, -.86, .26, .64, 1.6),
+                                            (13, 12, -.35, .68, .57, 1.9)):
+            start = L.skin(V, 0, x, f)
+            stop = L.skin(V, 0, x + dx, end)
+            tendon(start, stop, L.Fr[0] * (bulge + 1.5), width)
     return o, at['hook']
 
 

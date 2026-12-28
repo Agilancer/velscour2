@@ -19,9 +19,12 @@ const FILL = (cap) => `struct U { grid: vec4f, n: i32 } @group(0) @binding(0) va
 
 export class Cluster {
   constructor(R, n, cap, max = 255) {
-    const B = R.backend, D = this.dev = B.device; this.max = max; this.d = new Float32Array(max * ROW * 4); this.u = new ArrayBuffer(32); const L = new T.StorageBufferAttribute(this.d, 4), C = new T.StorageBufferAttribute(new Uint32Array(n * n * (cap + 1)), 1);
-    LAMPS.on = true; LAMPS.cap = cap; LAMPS.cells = storage(C, 'uint', C.count).toReadOnly(); LAMPS.lamps = storage(L, 'vec4', L.count).toReadOnly(); this.near = null;
-    B.createStorageAttribute(L); B.createStorageAttribute(C); this.lamps = B.get(L).buffer; this.uni = D.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); this.pipe = D.createComputePipeline({ layout: 'auto', compute: { module: D.createShaderModule({ code: FILL(cap), label: 'lamps to cells' }), entryPoint: 'main' } });      // three can do this too, but takes a quarter of a millisecond of the script for it, more than the sorting saves
+    this.R = R; this.n = n; this.cap = cap; this.max = max; this.d = new Float32Array(max * ROW * 4); this.u = new ArrayBuffer(32); const L = this.L = new T.StorageBufferAttribute(this.d, 4), C = this.C = new T.StorageBufferAttribute(new Uint32Array(n * n * (cap + 1)), 1);
+    LAMPS.on = true; LAMPS.cap = cap; LAMPS.cells = storage(C, 'uint', C.count).toReadOnly(); LAMPS.lamps = storage(L, 'vec4', L.count).toReadOnly(); this.near = null; this.lay();
+  }
+  /** What lies on the card; once more when there is another card (App.mind). */
+  lay() {
+    const { R, L, C, n, cap } = this, B = R.backend, D = this.dev = B.device; B.createStorageAttribute(L); B.createStorageAttribute(C); this.lamps = B.get(L).buffer; this.uni = D.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); this.pipe = D.createComputePipeline({ layout: 'auto', compute: { module: D.createShaderModule({ code: FILL(cap), label: 'lamps to cells' }), entryPoint: 'main' } });      // three can do this too, but takes a quarter of a millisecond of the script for it, more than the sorting saves
     this.bind = D.createBindGroup({ layout: this.pipe.getBindGroupLayout(0), entries: [this.uni, B.get(C).buffer, this.lamps].map((buffer, binding) => ({ binding, resource: { buffer } })) }); this.groups = Math.ceil(n * n / 64);
   }
   /** Before a picture is drawn. What the processor still does is write down the lamps that are near; the card sorts them. */

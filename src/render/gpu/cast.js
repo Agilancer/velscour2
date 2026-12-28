@@ -48,14 +48,18 @@ const meets = (f, x, y, z, r) => { const [A, U, W] = AX[f], m = x * A[0] + y * A
 
 export class Cast {
   constructor(stage) {
-    this.st = stage; const R = stage.R, [n, size, some, near, taps] = SIZE[stage.Q.name] || SIZE.mid; Object.assign(this, { R, n, size, some, dev: R.backend.device, frame: 0, things: [], herds: [], pipes: new Map(), arena: new Float32Array(20 * 512), used: 0, bones: new Float32Array(16 * 512), boned: 0, cost: { faces: 0, draws: 0, still: 0 } });
+    this.st = stage; const R = stage.R, [n, size, some, near, taps] = SIZE[stage.Q.name] || SIZE.mid; Object.assign(this, { R, n, size, some, frame: 0, things: [], herds: [], pipes: new Map(), arena: new Float32Array(20 * 512), used: 0, bones: new Float32Array(16 * 512), boned: 0, cost: { faces: 0, draws: 0, still: 0 } });
     const mk = () => { const t = new T.DepthTexture(size, size, T.UnsignedShortType, undefined, T.ClampToEdgeWrapping, T.ClampToEdgeWrapping, T.LinearFilter, T.LinearFilter, 1, T.DepthFormat, n * NF); t.compareFunction = T.LessEqualCompare; t.isArrayTexture = true; t.name = 'lamps'; return t; };
-    this.live = mk(); R.initTexture(this.live); this.liveT = R.backend.get(this.live).texture; this.stillT = this.dev.createTexture({ size: [size, size, n * NF], format: 'depth16unorm', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC, label: 'lamps, what stands' });
+    this.live = mk(); this.faces = new Float32Array(64 * n * NF); this.born();
+    this.at = Array.from({ length: n }, () => new T.Vector4(0, -99, 0, 1)); const map = texture(this.live); Object.assign(CAST, { on: true, n, size, map, comp: samplerComparison(map), at: uniformArray(this.at).setGroup(renderGroup),      /* props are recorded in bundles (cull.js): what changes must be in what all share */ cut: CUT(size, near, taps), seen: SEEN() });
+  }
+  /** What lies on the card, and nothing in it yet; once more when there is another card (App.mind). */
+  born() {
+    const { R, n, size } = this; this.dev = R.backend.device; this.pipes = new Map(); this.oneB = this.boneB = this.bind = null; for (const l of this.st.lights.all) l.slot = 0; R.initTexture(this.live); this.liveT = R.backend.get(this.live).texture; this.stillT = this.dev.createTexture({ size: [size, size, n * NF], format: 'depth16unorm', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC, label: 'lamps, what stands' });
     const view = (t) => Array.from({ length: n * NF }, (_, i) => t.createView({ dimension: '2d', baseArrayLayer: i, arrayLayerCount: 1 })); this.liveV = view(this.liveT); this.stillV = view(this.stillT);
     this.slots = Array.from({ length: n }, (_, i) => ({ i, l: null, k: 0, x: 0, y: 0, z: 0, far: 1, fresh: true, stale: 0, late: new Array(NF).fill(0), had: new Array(NF).fill(false), props: [], still: [] }));
     const D = this.dev; this.lay = D.createBindGroupLayout({ entries: [{ binding: 0, visibility: 1, buffer: { type: 'uniform', hasDynamicOffset: true, minBindingSize: 64 } }, { binding: 1, visibility: 1, buffer: { type: 'read-only-storage' } }, { binding: 2, visibility: 1, buffer: { type: 'read-only-storage' } }] }); this.play = D.createPipelineLayout({ bindGroupLayouts: [this.lay] });
-    this.faces = new Float32Array(64 * n * NF); this.faceB = D.createBuffer({ size: this.faces.byteLength, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); this.mods = [SRC(false), SRC(true)].map((code) => D.createShaderModule({ code, label: 'lamps' }));
-    this.at = Array.from({ length: n }, () => new T.Vector4(0, -99, 0, 1)); const map = texture(this.live); Object.assign(CAST, { on: true, n, size, map, comp: samplerComparison(map), at: uniformArray(this.at).setGroup(renderGroup),      /* props are recorded in bundles (cull.js): what changes must be in what all share */ cut: CUT(size, near, taps), seen: SEEN() });
+    this.faceB = D.createBuffer({ size: this.faces.byteLength, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); this.mods = [SRC(false), SRC(true)].map((code) => D.createShaderModule({ code, label: 'lamps' }));
   }
   /** Everything solid in the scene that throws a shadow, once in a while. */
   look() {

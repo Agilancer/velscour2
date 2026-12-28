@@ -838,6 +838,38 @@ Plague Doctor `v_beak_doctor` (beak, brim, a lance), Stitched Crow `v_beak_crow`
 
 **Left out**: that the doctors go to work on whoever stands in the light, that everything leans and rolls, the forgotten ward, dresser, thumb surgeon, sawdust porter, splint man, inhaler, consulting hound; that he comes apart into two. *No critic has seen this place.*
 
+## The Bone Wastes: the house is let
+
+A bare draft. Grey ash that falls and falls, a wafer of sun behind it, fires of marrow burning green, a road laid of knuckles; ribcages to walk through, the skeleton of a bell, shoulder blades as high as a gate. Whoever is killed here may lose his bones: they get up without him.
+
+Marrow Worm `v_carcass_worm` (red, no skin, comes up under you), Shut Ribcage `v_carcass_cage` (walks on finger bones, closes round you), Undertaker Vulture `v_carcass_vulture` (man-high, on a crutch), and **the Ossuary Pyramid's Tenant** `v_carcass_tenant`: arms out of the windows, then the house walks, then it comes out.
+
+**Left out**: that the bones crawl along the road to the Tenant and make his walls thicker; that he loses the house to the eye as well; jaw sledge, smoke skeleton, spine archer, skull stack, boneless man; the ribcage is five metres high, not fourteen. **Known to be wrong**: the guardian stands a wizard 121 s (120 are allowed). *No critic has seen this place.*
+
+## The Great Hunt: The Scarab Emperor: it has a chapel on its back
+
+A bare draft. A dried lake in mustard dust, wing-case blue on everything that has died, and balls as thick as a house with carts and gravestones in them. The beast is seen, heard, and comes through once before one meets it at its burrow, behind the last ball.
+
+Court Roller `v_chitin_roller` (shut in his own shell), Horn Duke `v_chitin_duke` (one horn as long as his body), Grub Nurse `v_chitin_nurse` (fat and white, throws cocoons), and **the Scarab Emperor** `v_chitin_emperor`: a ball as wide as the way, the wings, the floor dug from under you.
+
+**Left out**: the ball that grows and picks things up, the three grounds, the bell under the floor, the burrow and the way through the chapel, both other beasts, grave clerk, funnel lord, carrion page, verger bug, bell ringer. **Known to be wrong**: the guardian stands a wizard 152 s. *No critic has seen this place.*
+
+## The Storm Sands: get off the note
+
+A bare draft. Wet violet dunes, a thicket of glass where the bolts have gone in, copper poles that somebody put up against it, a well that is glass to the bottom, and a pyramid cut in two with the storm between its halves. The dune sings, a mark lies where it will land, and never do more than two bolts fall in a second.
+
+Zigzag Wraith `v_djinn_zigzag` (all corners), Glass-Grown Man `v_djinn_grown` (branches of glass out of his back), Thunder Tortoise `v_djinn_tortoise` (copper spikes; gives three bolts back), and **the Djinn of the Storm Pyramid** `v_djinn_djinn`: first as far as his lightning reaches, then with the pyramid for a helmet, then only the storm and its eye: stay in it.
+
+**Left out**: that the bolt goes into the tallest thing there, foes with a spike too; double drummer, kite man, cup wheel, whirl herd, dune singer; that the eye wanders. **Known to be wrong**: everything is the same violet, floor and foes, and on a phone they are hard to tell apart; the guardian stands a wizard 131 s. *No critic has seen this place.*
+
+## The Throne of Ten Kings: it is his turn
+
+A bare draft. A ring road of dark flags through gates, night round it, and the light is another hour's in every hall; then the dial, a seat for one, the crown in the air over it and ten sarcophagi round it, no two of one stone. When the hour strikes, a ring runs out.
+
+Hungry Lid `v_tenfold_lid` (a coffin on six arms, snatches), Waiting Line `v_tenfold_queue` (they have stood behind each other so long that they are one body), King of the Fourth Hour `v_tenfold_wind` (blows sideways), and **the Ten, Who Share One Crown** `v_tenfold_king`: the crown goes to the first, the sixth and the tenth hour, and light and blow with it.
+
+**Left out**: nine of the ten kings as bodies of their own, the draw of four, the two kings and the border of day and night, the last act in which the hero wears the crown, the shadow that points, the lids that snatch. One body stands in for all ten. **Known to be wrong**: a wizard dies six times on auto-play (two are allowed), and the guardian stands him 128 s; a paladin arrived, but only after 58 minutes (the other places take him ten to thirteen) and once stood still for 27 s (25 are allowed): why is not known; the dial floor is pale. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

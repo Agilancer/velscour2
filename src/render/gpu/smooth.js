@@ -10,7 +10,7 @@ const RATION = 5, KEEP = 600, now = () => performance.now();
 export function smooth(R) {
   const N = R._nodes, P = R._pipelines, proto = R.constructor.prototype, draw = proto._renderObjectDirect, kept = new Map(), coming = []; let left = RATION; R.frameAutoUpdate = false;      // a frame begins when stage.render says so: three's own clock would leave the bones behind whenever two pictures are drawn in one turn of the browser
   const soft = (camera, m) => R.soft && R._currentRenderBundle === null && (camera.isPerspectiveCamera || m.isShadowPassMaterial === true), get = N.getForRender, begin = proto.updateFrame; let gentle = false;
-  R.updateFrame = function (dt) { left = RATION; begin.call(this, dt); };
+  R.updateFrame = function (dt) { left = RATION; words.clear(); begin.call(this, dt); };
   N.getForRender = function (ro) {
     if (this.get(ro).nodeBuilderState) return get.call(this, ro); const t = now(), s = get.call(this, ro), key = this.getForRenderCacheKey(ro); left -= now() - t;
     if (this.nodeBuilderCache.get(key) === s && kept.get(key) !== s) { kept.set(key, s); s.usedTimes++; if (kept.size > KEEP) { const [k, old] = kept.entries().next().value; kept.delete(k); if (!--old.usedTimes) this.nodeBuilderCache.delete(k); } } return s;
@@ -18,6 +18,13 @@ export function smooth(R) {
   P._releasePipeline = P._releaseProgram = () => {};
   /* what goes before it was ever drawn has claimed nothing: three would let go for it all the same, and the numbers every shader shares (fog, light, time) were destroyed while the rest still drew with them */
   const B = R._bindings, free = B.deleteForRender; B.deleteForRender = function (ro) { if (this.get(ro).initialized === true) free.call(this, ro); else this.delete(ro); };
+  /* to know a thing again three writes down all of its material, and that was more than half of what a new thing costs; the pieces of one body are the same words sixteen times. Within one frame they are written once */
+  const O = R._objects, make = O.createRenderObject, words = new Map(); O.createRenderObject = function (...q) {
+    const ro = make.apply(this, q), C = Object.getPrototypeOf(ro), full = C.getMaterialCacheKey; O.createRenderObject = make; C.getMaterialCacheKey = function () {
+      const o = this.object, m = this.material; if (!o.geometry || o.isInstancedMesh || o.isBatchedMesh || o.count > 1) return full.call(this); let L = words.get(m); if (!L) words.set(m, L = new Map());
+      const k = `${m.version}|${this.scene.id}|${this.context.id}|${this.clippingContextCacheKey}|${this.getGeometryCacheKey()}|${!!o.isSkinnedMesh}|${o.receiveShadow}`; let v = L.get(k); if (v === undefined) L.set(k, v = full.call(this)); return v;
+    }; return ro;
+  };
   P.updateForRender = function (ro) { coming.length = 0; this.getForRender(ro, gentle ? coming : null); };
   R._renderObjectDirect = function (object, material, scene, camera, lights, group, clip, pass) {
     gentle = soft(camera, material); if (gentle && left <= 0) { const ro = this._objects.get(object, material, scene, camera, lights, this._currentRenderContext, clip, pass); if (!N.get(ro).nodeBuilderState && !N.nodeBuilderCache.has(N.getForRenderCacheKey(ro))) { gentle = false; return; } }

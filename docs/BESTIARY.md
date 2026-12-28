@@ -561,6 +561,54 @@ What stands there: **the shed skin**, nine metres high, hood open, the lamps beh
 
 **Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 dies once or twice on auto-play, and once stood 26 s in one spot (25 are allowed). *No critic has seen this place.*
 
+## The Drowned Precipice: up behind the falling water
+
+A bare draft. Slabs of wet slate and a stair of rock behind a waterfall; iron posts, a mill wheel that hangs, and foam that lights it all from below. At the top a castle's gate tower that came over the edge one night and stuck.
+
+Waterfall Dead `v_ledge_faller` (crowd, long arms), Cling Eel `v_ledge_eel` (stands in the floor, lashes), Salmon Pilgrim `v_ledge_salmon` (bruiser, leaps), and the **Drowned Castellan** `v_ledge_castellan`: throws his anchor and hauls, opens his sluices, lets go of the chain that held the tower.
+
+**Left out**: that it goes down and not up, the slabs that hold only as long as somebody stands on them, the roped party, the barrel man, the mussel, the gap in the spray. *No critic has seen this place.*
+
+## The Flooded Crypts: what dies here falls up
+
+A bare draft. Rose salt over graves of ink-blue stone, coffins in the walls, candles, and a steeple that hangs with its point to the floor and its bell open upwards.
+
+Brine Attendant `v_cistern_attendant` (heavy, salts the floor), Eel-Rib Confessor `v_cistern_confessor` (crowd, three eels at once), Cistern-Lung Watcher `v_cistern_lung` (drinks the air), and the **Gaoler of the Upside-Down Cistern** `v_cistern_gaoler`: hook, the ceiling in drops, the cistern turned over.
+
+**Left out**: the skin of water on the ceiling, blood that falls up, the ceiling walker, the coffin flyer, the candle sinner, the salt wife, the newt, the Deluge Undertaker, the fight from the ceiling. *No critic has seen this place.*
+
+## The Great Hunt: The Mire Mother: she is the island
+
+A bare draft. Black peat, white bog cotton, birches and a yellow star in every pool. She shows herself on the way, and waits at the hole she came out of, beside what is left of her hut.
+
+Bogwood Spawn `v_mire_spawn` (swarm on roots), Cotton Woman `v_mire_cotton_woman` (ambusher), the Long Pony `v_mire_pony` (runs through), and the **Mire Mother** `v_mire_mother`: charges, shakes out toadstools, and lies down over the hole.
+
+**Left out**: the ground that turns over, open water where she has gone, the stars that come late, the wildfowler, the sundew, the hummock, the midges, the tenant, the two other beasts. *No critic has seen this place.*
+
+## The Ten Floodgates: open them in the right order
+
+A bare draft. A dam in a gale, by day: grey granite, gates of iron in red lead, stairs as a dam has them, and the tenth gate, which leaks at every rivet.
+
+Gate Warden `v_sluice_warden` (crowd, plants his rod, water stands), Drowned Engineer `v_sluice_engineer` (cuts a circle), Dam Beaver `v_sluice_beaver` (builds a wall across), and the **Cradle of Ten Floodgates** `v_sluice_cradle`: three gates at once, the basin rocked, rivets.
+
+**Left out**: the order of the wheels and what it changes, the office with its model of the Fen, the pile gang, the dredger, the stopper, the clerk of levels, the leadsman. *No critic has seen this place.*
+
+## Hexenmere: raised in one night, for a bet
+
+A bare draft. A castle of black basalt columns, wet from below, with windows of green lead, a throne that faces nobody, too many kitchens, and absinthe flames in bowls. A hand of basalt still holds the keep up.
+
+Hexed Knight `v_hexen_knight` (guard, his head on back to front), Basalt Cat `v_hexen_cat` (runner), Three Under One Hat `v_hexen_three` (caster), and the **Violet Midwife** `v_hexen_midwife`: pulls columns out of the floor, green rings, and at the end it goes soft and sinks.
+
+**Left out**: real bets with a stake (a bowl only makes strong, and turns), stairs that meet head to head, the unset man, the sand-glass man, the wrong door, the goose, the whorl, the castle called in by rooms. *No critic has seen this place.*
+
+## The Regent's Chair: he has not got up since
+
+A bare draft. A small palace on the bottom of the Fen: warped parquet, old gilt, turquoise silk, tall windows with the water behind the glass, and one afternoon's sun over all of it. At the end the chair, on two mill wheels.
+
+Bower `v_chair_bower` (crowd, runs head first), Footstool `v_chair_stool` (swarm, goes for the ankles), the Taster `v_chair_taster` (heavy, gives it back), and the **Drowned Regent** `v_chair_regent`: beckons, sends the water in rings, and then it is evening.
+
+**Left out**: the court alive inside the sun, the chair that rolls and fights by itself, the last dry place around him, the train bearer, the fan bearer, the dancing master, the headsman, the painter. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

@@ -558,6 +558,16 @@ Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there t
 kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
 ```
 
+### `tools/tests/cull.js`
+
+```text
+Does the graphics card choose the same props as the processor would (WebGPU, render/gpu/cull.js)? While the hero walks by themselves, picture after picture, the lists the card made are read back and held against
+the rules of Sight.sees and Sight.casts, worked out here for the same eye: every copy that is in the picture, every one that only throws its shadow into it, none twice, none that is gone, and what is known of each (its cut, its tint, when it was struck) as the game has it now.
+  node tools/tests/cull.js area=forsaken_wilds class=paladin q=mid secs=20 size=390x844 zoom=1       about ten looks a second; along the way things are struck, broken and hidden, and the eye goes in and out
+  areas=,forsaken_wilds,hanging_ossuary   several lands, one after the other        walk=5   that many times as fast through the land (the hero is set down along the way to its end)
+Says how many were chosen, how many of them only for their shadow, and how many the old way (the processor, every step and a half, with 1.6 metres to spare) would have sent. 0 wrong, or it fails.
+```
+
 ### `tools/tests/cutcost.mjs`
 
 ```text
@@ -2372,6 +2382,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/stuffs_sealed.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
+- `tools/blend/trial_glades.py`
 - `tools/blend/wear.py`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`

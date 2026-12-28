@@ -51,7 +51,7 @@ export const PEOPLE = {
   corin_leek: { name: 'Corin Leek', job: 'Does not speak', look: 'big man of fifty who makes himself small, stands on the stair with a pair of dry shoes in his hand', k: 'worker', model: 'folk_dain', say: ['He nods.', 'He holds up the shoes. They are hers.'] },
   jory_wick: { name: 'Jory Wick', job: 'Stirs the blue', look: 'lanky young man, blue to the ears, one white eyelid where he shut it in time, fourpence in his fist', k: 'worker', model: 'folk_finn', say: ['Blue is woad and piss. Yellow is only piss. So we do not mix.', 'It washes off, they say. They said so last year, too.'] },
   lysa_fen: { name: 'Lysa Fen', job: 'Stirs the yellow', look: 'sturdy young woman, yellow to the shoulders, hair tied up in a sock, paddle twice her height', k: 'worker', model: 'folk_ilse', say: ['He says very little. It is mostly a price.', 'Mind the step!'] },
-  hask_merrow: { name: 'Hask Merrow', job: 'Lieutenant of the wall', look: 'correct young officer, gloves, a pocket watch in one hand and a strap with nine knots in the other', k: 'guard', model: 'folk_odo', say: ['Discipline is a matter of counting.', 'The other clock is wrong. That one is theirs.'] },
+  hask_merrow: { name: 'Hask Merrow', job: 'Lieutenant of the wall', look: 'correct young officer, gloves, a pocket watch in one hand and a strap with nine knots in the other', k: 'guard', model: 'folk_odo', say: ['I am home by six. I carve the roast. My wife admires my wrist.', 'I do the even ones left-handed. It spares the arm.', 'The other clock is wrong. That one is theirs.'] },
   bertin_nel: { name: 'Bertin Nel', job: 'Keeps the tower clock', look: 'slight man of sixty in a nightcap, moves as if his shirt were made of glass, oil can', k: 'worker', model: 'folk_quill', say: ['It is an old clock. I say so every night.', 'I sleep on my front.'] },
 };
 
@@ -81,7 +81,7 @@ export const QUESTS = [
     yes: 'Then I will stand here.', no: 'Eat your soup.',
     steps: [
       { do: 'hold', what: 'h_cauldron', where: 'gate', sec: 40, label: 'Stand where you were sold', lines: [['osric_dell', 'That is them. I told them that you were taller.'], ['osric_dell', 'The one on the left owes me a spoon. Mind the pocket!'], ['osric_dell', 'Well! Nobody has ever come and told me how it went.']] },
-      { do: 'find', what: 'v_satchel', where: 'gate', as: 'open', label: 'See what else he has in his bag', lines: [['it', 'Four hats. None of them is his. They have all been brushed.']] } ],
+      { do: 'find', what: 'v_satchel', where: 'here', as: 'open', label: 'See what else he has in his bag', lines: [['it', 'Four hats. None of them is his. They have all been brushed.']] } ],
     end: ['You found the hats.', 'I only ever sell people who can manage.', 'I have been wrong four times. I brush their hats on Sundays.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Half a Bowl, Still Warm', slot: 'offhand', text: 'The going rate for one hero, standing up. He has left you the half with the meat in it.' } },
     hour: 'Supper time. I am generally somewhere near a pot.', after: ['You were worth it. I told them so.', 'Next time I could get bread with it.'], book: 'Osric Dell has gone home to Phobos, where there are more people. He took the hats.' },
@@ -118,7 +118,7 @@ export const QUESTS = [
     yes: 'I will lie down.', no: 'I would mind.',
     steps: [
       { do: 'stay', who: 'ysolt_fane', where: 'gate', pose: 'lie', sec: 16, label: 'Lie down where she saw you dead', lines: [['ysolt_fane', 'Put on my coat first, please. It was this coat.'], ['ysolt_fane', 'Arms out. Rather more as if you had fallen.'], ['hero', 'The coat is too small for me.'], ['ysolt_fane', 'Yes. I was hoping that you would not say so.']] },
-      { do: 'slay', foe: 'breath_thief', name: 'The One Sent to Fetch Her', title: 'Never Late', where: 'gate', with: 'rime_bones:3', trait: 'grows', rise: 'Dead at nine, she said! It is nine! Lie down again!', fall: 'But it was the right coat! It was the right bloody coat!', label: 'Get up. Somebody has come for the coat' } ],
+      { do: 'slay', foe: 'breath_thief', name: 'The One Sent to Fetch Her', title: 'Never Late', where: 'gate', with: 'rime_bones:3', trait: 'grows', rise: 'Dead at seven, she said! It is seven! Lie down again!', fall: 'But it was the right coat! It was the right bloody coat!', label: 'Get up. Somebody has come for the coat' } ],
     end: ['It was me. I have seen it every night since I was six.', 'You looked like somebody who could get up again.', 'Now I cannot see a thing. What is for supper? Do not say.'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Ring, Seen Too Early', slot: 'ring', text: 'She saw you wearing it years ago and never knew where you had it from. So she has given it to you.' } },
     hour: 'Breakfast. I have never yet been surprised at breakfast.', after: ['Good morning! I had no idea that it would be you.', 'Somebody came round that corner just now. I was astonished.'], book: 'Ysolt Fane walks into doors. She has never been so happy.' },
@@ -198,7 +198,7 @@ export const QUESTS = [
   // Six families have one candle, and tonight nobody can carry it up to them; and something on the stairs lives by breathing in.  Leaves: warm hands.  A good deed that nobody must hear of.
   // True: the man on the sixth floor is blind. He takes his turn so as to pick off the drips and dip the candle again; that is why it has lasted.  Believed: it is six times the same small light.
   { id: 'c_candle', name: 'The Candle Goes Up', by: 'vessa_roof', at: 'pennyless', need: { lvl: 63 },
-    offer: ['Do not untie me. That is how I sit.', 'Six families in one house share one candle. It goes up, floor by floor.', 'I carry it. Now I have this ankle, and they are sitting in the dark.', 'Something on those stairs blows it out. It has had two of my toes.'],
+    offer: ['Do not untie me. That is how I sit.', 'Six families in one house share one candle. It goes up, floor by floor.', 'I carry it. Now I have this ankle, and they are sitting in the dark.', 'Something on those stairs blows it out. It has been eating onions.'],
     yes: 'I will carry it up.', no: 'Let them sleep.',
     steps: [
       { do: 'carry', at: 'rookeries', what: 'p_candle', name: 'The candle of the Lean', rule: 'lit', label: 'Bring the candle to the Lean, lit', lines: { up: 'High up a shutter opens. Somebody has seen it.', hurt: 'Out. In the house nobody says a word.', out: 'The first door is open already.' } },
@@ -216,8 +216,8 @@ export const QUESTS = [
     steps: [
       { do: 'slay', at: 'mages_rise', where: 'way', foe: 'dead_letter', name: 'One Who Was Never Stamped', title: 'Still Being Billed', size: 1.35, trait: 'lamp', rise: 'I pay for no light! You cannot hit what has not paid for light!', fall: 'And who pays for the stain? I do! I still pay!', label: 'Somebody up there is dead, and still pays' },
       { do: 'meet', at: 'mages_rise', who: 'nerin_bale', where: 'side', label: 'See the Registrar of the Dead', lines: [['nerin_bale', 'One came in without a head. I asked him to spell his name.'], ['nerin_bale', 'Nobody dies in this city until I say so.'], ['hero', 'There is moss on you.'], ['nerin_bale', 'That is seniority.']] },
-      { do: 'find', at: 'mages_rise', where: 'side', what: 'v_barr_file', as: 'open', label: 'Look in the drawer for the dead', lines: [['it', 'The first card is an old one, and has never been stamped. Nerin Bale.']], then: [['nerin_bale', 'Mine? Not stamped? All this time? How very embarrassing.']] },
-      { do: 'order', at: 'mages_rise', where: 'side', things: ['v_ink_press', 'v_ink_jar', 'v_ink_bell'], rhyme: 'Press the name. Ink what he owes. Ring the bell, and out he goes.', wrong: 'dead_letter:2', label: 'Stamp both of them: {n} of {of}' } ],
+      { do: 'find', at: 'mages_rise', where: 'here', what: 'v_barr_file', as: 'open', label: 'Look in the drawer for the dead', lines: [['it', 'The first card is an old one, and has never been stamped. Nerin Bale.']], then: [['nerin_bale', 'Mine? Not stamped? All this time? How very embarrassing.']] },
+      { do: 'order', at: 'mages_rise', where: 'here', things: ['v_ink_press', 'v_ink_jar', 'v_ink_bell'], rhyme: 'Press the name. Ink what he owes. Ring the bell, and out he goes.', wrong: 'dead_letter:2', label: 'Stamp both of them: {n} of {of}' } ],
     end: ['I am dead. It was quick. There was no queue.', 'But the dead get no room. They gave ours to a married couple.', 'So I married her again. I had to use another name.', 'He pays for light, and rain, and rope. He is doing very well.'],
     pay: { gold: 1, xp: 1, thing: { name: 'The Wreath of Basil Lorne', slot: 'helm', text: 'It has been worn once, by a stake. He stood in the second row and was very moved.' } },
     hour: 'Mornings, as Lorne. In the evenings I am the other one.', after: ['Good day. I do not think that we have met. I am new.'], book: 'Basil Lorne is dead. His widow has married again, a quiet man who knows where everything is kept.' },
@@ -231,7 +231,7 @@ export const QUESTS = [
     steps: [
       { do: 'wait', places: 1, label: 'Let the Bailiff count his money' },
       { do: 'slay', at: 'rookeries', where: 'far', foe: 'red_bailiff', name: 'Crane Mottle', title: 'Bailiff of the Rent Office', with: 'flayed_watchman:2', trait: 'debt', rise: 'Resisting is threepence. Shall I put you down for all of it?', fall: 'I want my coat back! He said that you were poorly!', label: 'Be delivered to Crane Mottle',
-        then: [['it', 'In his glove the bill, in pictures. First a door. It is crossed out.'], ['it', 'Then you. If you get away, a small man in a hat has to pay.']] } ],
+        then: [['it', 'On his bill: if you get away, the small man in the hat pays.']] } ],
     end: ['He wanted our door. The door of this place. I sold him you.', 'I was as surprised as he was.', 'You have the coat. I do not sleep in it.'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Coat Bought with You', slot: 'chest', text: 'Good wool, and one owner before you. He had it on for a single evening, and kept looking behind him.' } },
     hour: 'Late, when the door has been shut. Somebody ought to see that it is.', after: ['I am cold, thank you. It is quite interesting.', 'Nobody has asked me anything all day.'], book: 'Osric Dell goes about Phobos in his shirt. The Rent Office has lost a Bailiff, and would like its money back.' },
@@ -273,19 +273,19 @@ export const QUESTS = [
     yes: 'He is mine.', no: 'I never saw him before.',
     steps: [
       { do: 'carry', what: 'v_oss_bundle', where: 'gate', name: 'Somebody of yours', rule: 'whole', label: 'Carry him to a place of his own', lines: { up: [['unclaimed', 'Oh. One can see the road from up here.']], hurt: 'That was an ear. I was not using it.', out: [['unclaimed', 'Is that one for me? It is so deep. You should not have.']] } },
-      { do: 'find', what: 'v_oss_bundle', where: 'end', n: 5, as: 'cut', label: 'The others have heard: {n} of {of}', on: [['it', 'Forty sacks have turned round. They hop nearer, and act as if they had not.']], lines: [['hero', 'Mine.'], ['hero', 'And this one.'], ['hero', 'Mine, too.'], ['hero', 'Him as well.'], ['hero', 'All of these.']] } ],
+      { do: 'find', what: 'v_oss_bundle', where: 'here', n: 5, as: 'cut', label: 'The others have heard: {n} of {of}', on: [['it', 'Forty sacks have turned round. They hop nearer, and act as if they had not.']], lines: [['hero', 'Mine.'], ['hero', 'And this one.'], ['hero', 'Mine, too.'], ['hero', 'Him as well.'], ['hero', 'All of these.']] } ],
     end: [['osk', 'Forty-one, in one morning. I have to put something on the stakes.'], ['osk', 'So I have cut your face on them. It is not very like.'], ['unclaimed', 'We think that it is very like.']],
     pay: { gold: 1, xp: 1, thing: { name: 'A Label, Crossed Out', slot: 'amulet', text: 'It said: unclaimed. Somebody has gone over that three times, so that there should be no mistake.' } },
     who: 'unclaimed', hour: 'Nights. We are all lying awake, we are so pleased.', after: [['osk', 'They have asked after you. All of them have. I only dig.']], book: 'At the end of the Marches stand forty-one stakes with one face. Travellers take it for a large family.' },
 
   // A family has been at supper on the bottom of the canal for years, and whenever somebody wants a bridge the soup goes everywhere.  Leaves: one laughs, and then one has understood.  A ghost story with bad table manners.
-  // True: the mother had asked for one supper in peace with all of them there, and it was granted the same evening: the water came in with the soup.  Believed: they are a nuisance in the works.  (One of the few here in which he had a hand.)
+  // True: the mother had asked for one supper in peace with all of them there, and it was granted the same evening: the water came in with the soup.  Believed: they are a nuisance in the works.  (One of the few here in which he had a hand. For the builder: seven grown people at that table, no child; one of them is shaving.)
   { id: 'c_fathoms', name: 'Supper at Four Fathoms', by: { thing: 'v_mill_lantern', where: 'gate', line: 'A lamp burns at the bottom of the canal. Somebody is ringing for soup.' }, at: 'drowned_wharf',
-    offer: [['rilla_bray', 'Are you the one with the bridge? The soup has gone all over Father!'], ['rilla_bray', 'Somebody turns that wheel, and up we come. And down again.'], ['rilla_bray', 'We are seven at table. Nobody has finished a sentence since the spring.'], ['rilla_bray', 'It is her with the gates. Break her arm. Then let us down gently.']],
+    offer: [['rilla_bray', 'Are you the one with the bridge? The soup has gone all over Father!'], ['rilla_bray', 'Somebody turns that wheel, and up we come. And down again.'], ['rilla_bray', 'Seven grown people at table, and nobody has finished a sentence since spring.'], ['rilla_bray', 'It is her with the gates. Break her arm. Then let us down gently.']],
     yes: 'I will see to her.', no: 'I need the bridge.',
     steps: [
       { do: 'guardian', label: 'Stop the woman with the gates' },
-      { do: 'order', where: 'way', things: ['p_portwinch', 'v_oss_winch', 'p_diffgear'], rhyme: 'Up with the tar, up with the coal. And let the lamp down gently.', wrong: 'coal_wraith:2', label: 'The cranks on the quay: {n} of {of}' },
+      { do: 'order', where: 'way', things: ['p_portwinch', 'v_oss_winch', 'p_diffgear'], rhyme: 'Three boats hang here. Up with tar, up with coal, the lamp down gently.', wrong: 'coal_wraith:2', label: 'The cranks on the quay: {n} of {of}' },
       { do: 'stay', who: 'rilla_bray', where: 'end', sec: 18, label: 'Go down, and sit with them', lines: [['rilla_bray', 'Sit. Not there. That is Uncle. He has come apart.'], ['rilla_bray', 'It is eel again. It was only fair. They had started on Father.'], ['rilla_bray', 'Mother wrote to somebody. One supper in peace, and all of us there.'], ['hero', 'Did he answer?'], ['rilla_bray', 'The same evening. The water came in with the soup.']] } ],
     end: [['rilla_bray', 'Father says that the damp will pass. Nobody likes to tell him.']],
     pay: { gold: 2, xp: 2, thing: { name: 'The Bell for the Next Course', slot: 'amulet', text: 'It rings under water. They had got into the way of ringing it in a hurry.' } },
@@ -299,7 +299,7 @@ export const QUESTS = [
     yes: 'I will go in to dinner.', no: 'I am not dressed for it.',
     steps: [
       { do: 'meet', who: 'edwin_harl', where: 'way', label: 'Ring, and be announced', lines: [['edwin_harl', 'Whom may I announce?'], ['hero', 'I found this in the road.'], ['edwin_harl', 'Then you are the duke. He is late. He is also dead. This way.']] },
-      { do: 'hold', who: 'edwin_harl', where: 'way', sec: 50, label: 'Dinner is served', lines: [['edwin_harl', 'The soup. Kindly do not bleed on the cloth.'], ['edwin_harl', 'The fish. These gentlemen are not on my list. Throw them out.'], ['edwin_harl', 'The roast. No. That is one of the gentlemen. One moment.']] },
+      { do: 'hold', who: 'edwin_harl', where: 'way', sec: 50, label: 'Dinner is served', lines: [['edwin_harl', 'The soup. The gentleman behind you is not on my list. Kindly kill him.'], ['edwin_harl', 'The fish. It walked out in the autumn. I serve where it sat.'], ['edwin_harl', 'The roast. No. That is one of the gentlemen. One moment.']] },
       { do: 'find', what: 'p_coach', where: 'side', as: 'open', on: [{ if: 'voss_key', who: 'it', say: 'Down the back stair a door says: scullery, Tilly. The key fits.' }], label: 'See where the draught comes from', lines: [['it', 'Ten coaches in the yard, packed, the blinds down. The horses are bones.']], then: [['it', 'The passengers sit very straight. The gate was locked. For their safety.']] },
       { do: 'choose', title: 'He stands behind your chair', lines: [['edwin_harl', 'My lord voted that evening, and they packed directly. For the air.'], ['edwin_harl', 'May I ask? Are they expected for the pudding?']], opts: [
         { name: 'They are in the yard', line: 'They never got through the gate. He will want to fetch them in.', usual: true, flag: 'dukes_seated', say: [['edwin_harl', 'In the yard. In this damp? And nobody rang.']] },
@@ -315,7 +315,7 @@ export const QUESTS = [
     yes: 'I will be in front.', no: 'I am only passing.',
     steps: [
       { do: 'stay', who: 'osric_dell', where: 'gate', sec: 12, label: 'Stand where he can see you', lines: [['osric_dell', 'There you are. It is fourpence, to be sawn. Have you change?'], ['it', 'The block is wet. The last one was not finished. He is still under it.'], ['osric_dell', 'Somebody told them where I sleep. For soup. I could smell it on them.']] },
-      { do: 'slay', where: 'gate', foe: 'cleaver_saint', name: 'The Man with the Saw', title: 'Three Strokes, as a Rule', trait: 'fumbles', rise: 'Three strokes! My father needed nine. Bring me a thick one!', fall: 'One stroke! Oh, that is beautiful work.', label: 'Interrupt' },
+      { do: 'slay', where: 'gate', foe: 'cleaver_saint', name: 'The Man with the Saw', title: 'Three Strokes, as a Rule', trait: 'fumbles', rise: 'Three strokes! My father needed seven. Bring me a thick one!', fall: 'One stroke! Oh, that is beautiful work.', label: 'Interrupt' },
       { do: 'lead', who: 'osric_dell', where: 'gate', to: 'end', label: 'Get him away, down the Mile', lines: { up: 'They are cheering. Is that for me?', on: ['Mind your head. They are throwing things. That was a cabbage.', 'A turnip. And half an onion. Would you pick those up?'], fear: 'Him I sold in the spring!', out: 'Carrots, too. Do you see what this is? This is soup.' } } ],
     end: ['I know who it was. It was one of ours.', 'I have told nobody. I have asked all of them to supper.', 'It was bad soup. Everybody ate it. One of them did not look up.'],
     pay: { gold: 3, xp: 3, thing: { name: 'The Fifth Hat', slot: 'helm', text: 'He brushes four that are not his. This one is, and for a while it looked as if somebody else would have to.' } },
@@ -344,17 +344,17 @@ export const QUESTS = [
     yes: 'I will go round behind it.', no: 'Leave it nailed.',
     steps: [
       { do: 'slay', at: 'undercroft', where: 'far', foe: 'turnkey', name: 'The Tall Cough', title: 'With a Bad Tooth', trait: 'runs', rise: 'Who said that you could talk? I have had tongues out for less!', fall: 'The tooth! You got the tooth! Oh, that is so much better.', label: 'Get past whoever coughs at the cell door', then: [['it', 'A cell without a handle. A stool, and a crack with light in it.']] },
-      { do: 'meet', at: 'undercroft', where: 'far', who: 'tovin_marsh', label: 'Ask the man in the cell whom he sells it to', lines: [['tovin_marsh', 'Hush! The tall one is telling about her sister.'], ['hero', 'Who buys it from you?'], ['tovin_marsh', 'Buys? Who? There is only me.'], ['tovin_marsh', 'They put me in here for talking. One night somebody laughed, behind the wall.']] },
-      { do: 'lead', at: 'undercroft', where: 'far', who: 'tovin_marsh', to: 'end', label: 'Take him round to the front', lines: { up: 'To the front? Where they all are? Is my collar straight?', on: ['I do talk loudly. There was nobody to tell me.'], fear: 'I know that one too! He cries on Sundays!', out: 'Do I knock? I should think that one knocks.' } } ],
+      { do: 'meet', at: 'undercroft', where: 'here', who: 'tovin_marsh', label: 'Ask the man in the cell whom he sells it to', lines: [['tovin_marsh', 'Hush! The tall one is telling about her sister.'], ['hero', 'Who buys it from you?'], ['tovin_marsh', 'Buys? Who? There is only me.'], ['tovin_marsh', 'They put me in here for talking. One night somebody laughed, behind the wall.']] },
+      { do: 'lead', at: 'undercroft', where: 'here', who: 'tovin_marsh', to: 'end', label: 'Take him round to the front', lines: { up: 'To the front? Where they all are? Is my collar straight?', on: ['I do talk loudly. There was nobody to tell me.'], fear: 'I know that one too! He cries on Sundays!', out: 'Do I knock? I should think that one knocks.' } } ],
     end: [['marra_finch', 'He knew all our names. He asked after my knee.'], ['marra_finch', 'He talks out loud. Three of us had to sit on him.'], ['marra_finch', 'We took the nails out. He looks through every night. It is empty.']],
     pay: { gold: 1, xp: 1, thing: { name: 'Nail from the Listening Wall', slot: 'ring', text: 'It kept a window shut between a man and all the friends he had.' } },
     who: 'tovin_marsh', hour: 'All night! But somebody would have to tell me when to stop.', after: [['marra_finch', 'He is telling the one about Iven. He tells it better than Iven.']], book: 'At the Quiet Watch everybody whispers but one. They tell him so several times a night, and he thanks them every time.' },
 
   // The man with the blankets had the keys of the pit stair. When he walked out he locked it behind him, from habit, and two were still in there.  Leaves: a great wish that they may meet.  The first half of a tale that is told to its end at the top of the castle (k_three).
-  // True: they got out long ago, with a spoon. They think that it was he who was caught, and have gone up into the castle to save him.  Believed: they are dead, or they hate him.
+  // True: they got out the same week, six years ago, with a spoon, and have sat up there since (six years: k_down and k_steward in the Castle count the same). They think that it was he who was caught, and have gone up into the castle to save him.  Believed: they are dead, or they hate him.
   // For the castle's book: flag pit_three. Hollin Sarre and old Mag Fennick are somewhere above, Corbin Pell follows with three blankets. (His id is still garrick_pell, for the castle's halts and k_three read it; his name is Corbin.)
   { id: 'c_pit', name: 'Everybody Takes a Blanket', by: 'garrick_pell', at: 'quiet_watch', need: { lvl: 67 }, flag: 'pit_three',
-    offer: ['Take a blanket. Everybody takes a blanket. I do not need one.', 'I had the keys of the pit stair. You are locked in there with them.', 'One night I walked out. I locked it behind me. From habit.', 'Hollin was still in there, and old Mag. Here is the key.'],
+    offer: ['Take a blanket. Everybody takes a blanket. I do not need one.', 'I had the keys of the pit stair. They lock the guard in, too.', 'Six years ago I walked out. I locked it behind me. From habit.', 'Hollin was still in there, and old Mag. Here is the key.'],
     yes: 'I will open it.', no: 'Open it yourself.',
     steps: [
       { do: 'find', at: 'undercroft', where: 'side', what: 't_portcullis', as: 'open', label: 'Open the pit stair', lines: [['it', 'It is not locked. Somebody has picked it from the inside, with a spoon.']] },
@@ -371,7 +371,7 @@ export const QUESTS = [
     offer: ['Every night, for nine minutes, nobody walks on the city wall.', 'I know every foot in this city. Those nine minutes are nobody\'s.', 'A hole in the watch, nine minutes wide. That is worth a great deal.', 'Find out whose it is, and I will sell it.'],
     yes: 'I will stand by the clock.', no: 'Let it be nobody\'s.',
     steps: [
-      { do: 'listen', at: 'city_wall', who: ['hask_merrow', 'bertin_nel'], label: 'Listen under the tower clock', lines: [['hask_merrow', 'Nine minutes slow. Again.'], ['bertin_nel', 'It is an old clock, Lieutenant.'], ['hask_merrow', 'Nine strokes, then. The even ones left-handed. My arm gets tired.'], ['bertin_nel', 'They bill me for the strap. This is my third.']] },
+      { do: 'listen', at: 'city_wall', who: ['hask_merrow', 'bertin_nel'], label: 'Listen under the tower clock', lines: [['hask_merrow', 'Nine minutes slow. Again.'], ['bertin_nel', 'It is an old clock, Lieutenant.'], ['hask_merrow', 'Nine lashes, then. I do enjoy this. My wife says it keeps me young.'], ['bertin_nel', 'They bill me for the strap. This is my third.']] },
       { do: 'find', at: 'city_wall', what: 'p_grandclock', as: 'open', label: 'Look inside the clock', lines: [['it', 'There is nothing wrong with it. Somebody has stuffed a shirt into the works.']], then: [['bertin_nel', 'My clock is slow, so they climb over. Old women, mostly. One had a handbag.'], ['bertin_nel', 'Three hundred and six. I keep count. So does my back.']] },
       { do: 'hold', at: 'city_wall', what: 'p_grandclock', sec: 45, label: 'Nine minutes. Keep the clock quiet', lines: [['bertin_nel', 'It wants to strike. Put your arm in. Not that one, if you need it.'], ['bertin_nel', 'One of them has stuck, on top. She is stout. Push, somebody!'], ['it', 'The last foot goes over. You take out your arm, and it strikes.']] },
       { do: 'meet', at: 'quiet_watch', who: 'aveline_holt', label: 'Tell Aveline Holt what you have heard', lines: [['aveline_holt', 'Well? Whose are they?'], ['hero', 'It is an old clock.'], ['aveline_holt', 'You lie very badly.']] } ],
@@ -386,10 +386,10 @@ export const QUESTS = [
     yes: 'I will listen for it.', no: 'Ask her.',
     steps: [
       { do: 'listen', at: 'tanners_steps', who: ['lysa_fen', 'aveline_holt'], label: 'Listen by the yellow vats', lines: [['lysa_fen', 'Has he said anything today?'], ['aveline_holt', 'He said: fourpence. How he said it costs extra.'], ['lysa_fen', 'Tonight I am going into the blue. Then he will have to look.']] },
-      { do: 'meet', at: 'tanners_steps', who: 'jory_wick', label: 'Tell Jory Wick', lines: [['jory_wick', 'Look! Yellow! I went in at dawn. The blues have thrown me out.'], ['hero', 'She has gone blue.'], ['jory_wick', 'Then it is as before. Only the other way round.']] },
+      { do: 'meet', at: 'tanners_steps', who: 'jory_wick', label: 'Tell Jory Wick', lines: [['jory_wick', 'Look! Yellow! I went in at dawn. It is piss. I went in smiling.'], ['hero', 'She has gone blue.'], ['jory_wick', 'Then it is as before. Only the other way round.']] },
       { do: 'order', at: 'tanners_steps', where: 'way', things: ['v_bell_vat', 'v_oss_tub', 'v_barr_bucket'], rhyme: 'Him in the blue, her in the yellow, and both out in the rain.', label: 'The vats, one after another: {n} of {of}', then: [['it', 'At the bottom of the old vat lie two skulls. Both are green.']] },
       { do: 'hold', at: 'tanners_steps', what: 'v_bell_vat', where: 'way', sec: 40, label: 'Keep both colours off the vat', lines: [['jory_wick', 'The blues are coming! They have brought the lid!'], ['lysa_fen', 'And the yellows have brought the firewood! Hit them with the paddle!'], ['it', 'Two people come up out of the vat, holding hands. They are green.']] } ],
-    end: ['We are green. Nobody knows us. Both sides throw things.', 'She said good morning. To me. It did not cost anything.'],
+    end: ['We are green. Both sides throw things. A brick got me in the teeth.', 'She said good morning. To me. It did not cost anything.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Green, More or Less', slot: 'gloves', text: 'The left is blue to the wrist and the right is yellow. They are green where they were held.' } },
     hour: 'Evenings, if it is dry. We come out patchy.', after: ['There are seven of us now. We have had to elect somebody.'], book: 'On the Tanners\' Steps there is a green door. Aveline Holt has lost her two best customers, and has sent them a kettle.' },
 
@@ -400,7 +400,7 @@ export const QUESTS = [
     offer: ['I was clerk to the council. I put one question. Only the one.', 'They voted to be made safe. I asked: safe from what?', 'It is all written down. The paper is still lying in the Arch.', 'I should like it to be known that somebody asked.'],
     yes: 'I will fetch the paper.', no: 'It is late to ask.',
     steps: [
-      { do: 'slay', at: 'kings_mile', where: 'far', foe: 'red_cardinal', name: 'The Motion', title: 'Carried by Eleven', size: 1.3, with: 'candle_lich:3', trait: 'choir', rise: 'All in favour of having your head off?', fall: 'I am out of order. I am all over the order.', label: 'Get past the Motion, into the Arch' },
+      { do: 'slay', at: 'kings_mile', where: 'far', foe: 'red_cardinal', name: 'The Motion', title: 'Carried by Eleven', size: 1.3, with: 'candle_lich:3', trait: 'choir', rise: 'All in favour of having your head off?', fall: 'Carried! I said carried! Then why am I on the floor?', label: 'Get past the Motion, into the Arch' },
       { do: 'letter', at: 'kings_mile', hand: 'official', from: 'The minutes of the council of Phobos', text: 'The last sitting. Twelve men could vote. Twelve jars, eleven beans. For the motion, eleven. Against, none. In all that touches the safety of the city the clerk is the twelfth man. The clerk put a question. His jar is quite clean.' },
       { do: 'give', at: 'quiet_watch', who: 'iven_slate', what: 'the minutes', label: 'Take the minutes to Iven Slate', lines: [['iven_slate', 'There. Do you see? Somebody asked.'], ['hero', 'You had a vote.'], ['iven_slate', 'It was a very good question.'], ['hero', 'It was not a no.']] } ],
     end: ['No.', 'Eleven years I have been proud of it.', 'I have folded it small. It lies on top, where I shall see it.'],

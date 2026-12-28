@@ -42,7 +42,7 @@ Still nobody has played these: the examiner has lived through every quest on pap
 | `e_slips` | design: nobody ever comes for the day | Done: Crispin Vole at the Blood Tide has bought it, and used it. New in `PEOPLE` and `HALTS`, only with `hero_sold_a_day` |
 | `e_table` | comedy: one boast twice in one chain | Done: two cathedrals. Seven steps |
 | `e_comma` | bus: four riddles; comedy: Vane's line; story: a breath before the end | Done, all three |
-| `e_comma`, `e_cat` | design: the same palace twice | Not done: the duke's chair and the great stair are both in Pandemonium, and four other quests lean on them |
+| `e_comma`, `e_cat` | design: the same palace twice | Not done: the duke's chair and the great stair are both in Pandemonium, and the hole in its floor is what the book says of the cat |
 | `e_cat` | bus: whose chair, and what knocks | Done: "Whole rows of demons fear that." What it is stays unsaid |
 | `e_licence` | story: one line says it twice | Done: "Even we have nothing as bad as this" is cut, though the bus liked it. Seven thousand nails |
 | `e_receipt` | nines | Four hundred borrowed |

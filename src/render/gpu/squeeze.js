@@ -79,10 +79,12 @@ export function pack(im, srgb, k = kit(), keep = false, crease = false) {
   const tex = keep ? null : D.createTexture({ label: 'squeezed', size: [w, h], format: crease ? k.lean : k.format + (srgb ? '-srgb' : ''), mipLevelCount: n, usage: UT.TEXTURE_BINDING | UT.COPY_DST }); if (tex) at.forEach((m, i) => E.copyBufferToTexture({ buffer: out, offset: m.o * 16, bytesPerRow: m.row * 16, rowsPerImage: m.y }, { texture: tex, mipLevel: i }, [m.x * 4, m.y * 4]));
   D.queue.submit([E.finish()]); src.destroy(); uni.destroy(); if (keep) return { out, at, bytes: sum * 16 }; out.destroy(); return tex;
 }
+/** Where the two numbers of a crease lie. RGFormat: in red and green, and three works the third one out; ga: in light and alpha (Relief in surface.js). Never RGFormat for those: three then drops the alpha before it looks there, and everything is lit from below. */
+export function order(t, ga) { t.ga = ga; t.format = ga ? T.RGBA_ASTC_4x4_Format : T.RGFormat; }
 /** The picture `im` (it is closed here) as a texture three can use, or null when it must stay as it is. make: how to come by it once more. cut: its alpha cuts holes. */
 export function squeeze(im, srgb, aniso, make, cut, crease) {
   if (!GPU.has('squeeze') || (im.width | im.height) & 3) return null; const k = kit(); if (!k.as || (cut && k.as === 'astc')) return null;
-  const { width, height } = im, t = new T.ExternalTexture(pack(im, srgb, k, false, crease)); im.close(); t.image = { width, height, close() {} }; t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.generateMipmaps = false; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = aniso || 1; if (crease) { t.ga = k.as === 'astc'; t.format = t.ga ? T.RGBA_ASTC_4x4_Format : T.RGFormat; } t.needsUpdate = true;      // RGFormat: three works the third number out; ga: they lie in light and alpha (Relief in surface.js). Never RGFormat for those: three then drops the alpha before it looks there, and everything is lit from below
+  const { width, height } = im, t = new T.ExternalTexture(pack(im, srgb, k, false, crease)); im.close(); t.image = { width, height, close() {} }; t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.generateMipmaps = false; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = aniso || 1; if (crease) order(t, k.as === 'astc'); t.needsUpdate = true;
   const one = { t, srgb, make, crease }; live.add(one); t.addEventListener('dispose', () => { live.delete(one); t.sourceTexture?.destroy(); t.sourceTexture = null; }); return t;
 }
 /** After a lost card: everything once more, on the new one. */

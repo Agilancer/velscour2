@@ -10,7 +10,7 @@ export const DEEDS = acts({
   redoubt_burnout: { shape: 'ring', of: 'ash', r: 8.5, v: 5.5, gaps: 3, wide: 52, tell: 1.3, dmg: .95, clip: 'cast', ...BRAND },
 });
 export const FOES = foes({
-  v_redoubt_tentcoat: { name: 'Tent Coat', role: 'bruiser', acts: ['redoubt_pitch'], voice: 'redoubt_tentcoat', blow: .54, r: .65 },
+  v_redoubt_tentcoat: { name: 'Tent Coat', role: 'bruiser', acts: ['redoubt_pitch'], voice: 'redoubt_tentcoat', life: .5, blow: .54, r: .65 },
   v_redoubt_elephant: { name: 'Siege Elephant', role: 'heavy', acts: ['redoubt_charge'], voice: 'redoubt_elephant', blow: .55, r: 1.05, blood: 1.3 },
   v_redoubt_sling: { name: 'Sling Widow', role: 'caster', acts: ['redoubt_heads'], voice: 'redoubt_sling', blow: .54, r: .48 },
   v_redoubt_general: { name: 'The Oath-Brand General', title: 'He swore to walk until the wall is dust', role: 'guardian', acts: ['redoubt_oath', 'redoubt_brand', 'redoubt_burnout'], stages: [0, 1, 2], r: 1.05, voice: 'redoubt_general', stands: 17.3, blow: .74, glow: ['fire', .12] },

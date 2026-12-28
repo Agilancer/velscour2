@@ -14,7 +14,7 @@ small('v_zigg_ingots', 'chest', '#6c4a34 #c87c48', open=1); small('v_zigg_crucib
 def _(g):
     """A mould for a king, lying open. The last pour did not take."""
     g.altar(w=2.6, h=.8, d=1.3, stuff='patina#4c9484', candles=0, blood=False, on_='body'); g.wheel(at=(-1.6, .9, 0), r=.8, stuff='copper#b0643a', spokes=6, yaw=90); g.small('basket', (1.7, 0, .5), 0, 1., in_='coal')
-@thing('v_zigg_great', great=True)
+@thing('v_zigg_great', great=True, out=768)
 def _(g):
     """The fire at the top, and the seven who take turns being it."""
     g.steps(w=5.0, n=7, rise=.22, tread=.24, round_=True, stuff='copper#b0643a'); g.lamp('brazier', (0, 1.5, 0), '#ff9a4a'); F = g.st('glow#ff8a38')

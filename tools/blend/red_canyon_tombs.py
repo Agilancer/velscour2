@@ -12,7 +12,7 @@ post('v_gulch_post', 'crag', '#c49a78 #5a7496'); stub('v_gulch_stub', 'crag', '#
 lamp('v_gulch_lamp_a', 'torch', '#ffc870', '#3c3430'); lamp('v_gulch_lamp_b', 'bowl', '#ffc870', '#b48e70', on='wall'); lamp('v_gulch_lamp_c', 'bowl', '#ffc870', '#3b6189', on='floor')
 small('v_gulch_urn', 'urn', '#3b6189'); small('v_gulch_coffin', 'coffin', '#b8845c #3b6189', stand=1); small('v_gulch_pot', 'pot', '#a87c5c'); small('v_gulch_shroud', 'shroud', '#d8c0a0'); small('v_gulch_cairn', 'cairn', '#b8947a', on='skull'); small('v_gulch_bones', 'bones', '#d8c4a0'); small('v_gulch_basket', 'basket', '#7c5c40', in_='bread'); small('v_gulch_jar', 'jar', '#54708c')
 thing('v_gulch_counter', 'gallows', h=3.4, stuff='beam#5c4634', hung='cage')
-@thing('v_gulch_great', great=True)
+@thing('v_gulch_great', great=True, out=768)
 def _(g):
     """The Seated One, hewn out of the wall. His face is a door."""
     A, B, C, D = (g.st('sandstone#' + c) for c in ('c49a78', '5a7496', 'ecc49c', '8c6c5c')); L = [A, C, A, B]

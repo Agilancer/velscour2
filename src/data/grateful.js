@@ -12,7 +12,7 @@ export const LORDS = {
   stairs: {
     name: 'The Lord Who Was Already on the Stairs', short: 'The Lord on the Stairs', title: 'He is on his way', model: 'great_stairs', land: 'vale', lvl: 6,
     way: ['moonlit_necropolis', 'forsaken_wilds', 'weeping_orchard', 'crowfield', 'gallows_road'], first: 1,
-    hp: 5400, dmg: 38, tall: 7.4, floor: .46, glow: [1, .62, .26], blood: 1.2, voice: 'lord',
+    hp: 5900, dmg: 38, tall: 7.4, floor: .46, glow: [1, .62, .26], blood: 1.2, voice: 'lord',
     idea: 'He walks and never arrives',
     says: { step: 'I am on my way.', wait: 'Thank you for waiting.', light: 'Thank you for the light.', road: 'Thank you for keeping the road clear.', down: 'Thank you for coming down to meet me.', rail: 'Thank you for the banister.', knee: 'Thank you. I needed to sit down.', two: 'There are the stairs. Thank you.', three: 'Thank you. I know the way.', near: 'I can see it from here. Thank you.', arrive: 'Here we are. Thank you. Good night.', fall: 'I was on the stairs.' },
     hint: 'He must not reach the stairs. Break a knee.', letter: 'I was in my boots, dear boy. I was on the stairs.', from: 'The Lord Who Was Already on the Stairs', hand: 'neat',
@@ -30,7 +30,7 @@ export const LORDS = {
   earl: {
     name: 'The Earl Who Has Not Been at All Well', short: 'The Earl', title: 'He has not been at all well', model: 'great_earl', land: 'fen', lvl: 18,
     way: ['swamp_abbey', 'blackfen_hold', 'gallowmarsh', 'sunken_village', 'leechwater', 'reedmaze'], lent: ['black_wood', 'weeping_orchard', 'crowfield', 'gallows_road'], first: 2,
-    hp: 5400, dmg: 38, tall: 7.2, floor: .46, glow: [.72, .9, .30], blood: 1.4, voice: 'sick',
+    hp: 5900, dmg: 38, tall: 7.2, floor: .46, glow: [.72, .9, .30], blood: 1.4, voice: 'sick',
     idea: 'Worse round him, better he',
     says: { ill: 'Thank you for asking.', cough: 'Thank you for bearing with me.', basin: 'Thank you for the basin. That was a kidney.', doctors: 'Thank you for the doctors.', better: 'Thank you. I feel so much better.', worse: 'Oh. It has come back. Thank you.', two: 'Thank you. It is going round.', three: 'Thank you. This one is my favourite.', bath: 'Thank you. I shall try the bath.', fall: 'Thank you. I am quite well.' },
     hint: 'What he makes ill keeps him well. Put it out of its misery.', letter: 'You should see my doctors.', from: 'The Earl Who Has Not Been at All Well', hand: 'shaky',

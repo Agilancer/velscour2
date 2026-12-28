@@ -30,3 +30,7 @@
 .plated .call { opacity: 0; } @media (orientation: landscape) and (max-height: 520px) { .spoken .feed { visibility: hidden; } }
 /* the pencil: a white place on the cloth, and the one stroke in it; the same stroke later, small, under three words */
 .scroll.quill svg { display: block; width: 100%; height: auto; margin: 10px 0 4px; background: #efe4cb; border: 1px dashed #7a5c36; border-radius: 6px; touch-action: none; cursor: crosshair; } .scroll.quill path, svg.mine path { fill: none; stroke: #2a1a12; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } svg.mine { display: block; width: 92px; height: 55px; margin: 2px 0; } .cloth svg.mine { width: 54px; height: 32px; margin: 0 auto; }
+/* Two sticks on the glass (css/controls.css): flask and AUTO sit higher, so whoever speaks does too. While a panel is open nobody speaks over it. */
+@media (orientation: portrait) { .sticks .speech, .sticks .scroll:not(.in9) { bottom: calc(var(--u) * 5.22 + 10px + var(--sb)); } }
+@media (orientation: landscape) and (max-height: 520px) { .sticks .speech { bottom: calc(var(--u) * 2.35 + 24px + var(--sb)); } }
+#ui:has(.panel) .speech, #ui:has(.panel) .paid { opacity: 0; pointer-events: none; }

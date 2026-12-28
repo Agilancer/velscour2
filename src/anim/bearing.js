@@ -21,7 +21,7 @@ export const BEARING = {
   // the club stands beside him like a post; the idol before his breast; on the run the club lies over his shoulder
   totem_master: { stance: Lf([.36, -.88, .30], [-.06, .42, .90]), runPose: { ...R([.42, -.86, .28], [.16, .58, .80], [.16, .46, -.87]), ...Lf([.38, -.88, .26], [-.04, .30, .95]) }, moves: { walk: { f: 'gait/walk-large' } } },
   // vom Tag: both fists before the right breast, the blade slanting up and back over the shoulder; his face is free
-  death_knight: { ease: 1, stance: R([.44, -.80, .40], [-.12, .34, .93], [.16, .80, -.58]), moves: { walk: { f: 'gait/walk' } } },
+  death_knight: { ease: .85, stance: R([.44, -.80, .40], [-.12, .34, .93], [.16, .80, -.58]), moves: { walk: { f: 'gait/walk' } } },
   // rod low and forward, the orb over his other palm at the height of his heart
   arcane_sorcerer: { ease: .5, stance: { ...UP, chest: [-3, 4, 0], ...R([.32, -.93, .18], [.22, -.26, .94], [.30, .20, .93]), ...Lf([.42, -.84, .34], [.10, .50, .86]) }, runPose: { ...R([.42, -.90, -.10], [.24, -.30, .92], [.30, .02, .95]), ...Lf([.46, -.84, .28], [.10, .34, .93]) }, moves: { idle: ['gait/spell-simple-idle'], walk: { f: 'gait/walk-formal' }, add: { chest: [-1, 0, 0], head: [-2, 0, 0] }, keep: both() } },
   // she goes on her crook as on a stick and holds the lantern out to see by; old, not folded
@@ -62,5 +62,5 @@ const STRAIGHT = { barbarian: [11, 0, 0], lancer: [11, 4, 0], ranger: [3, 0, 9],
 /** A hero's own file with his bearing laid over it. */
 export function bear(k, W) {
   const B = BEARING[k]; if (!B) return W; const M = W.moves || {}, N = B.moves || {}; upright(W);
-  return { ...W, poise: eased(W.poise, B), stance: { ...W.stance, ...B.stance }, runPose: { ...W.runPose, ...B.runPose }, gait: { ...W.gait, ...B.gait }, moves: { lunge: [.62, .3], ...M, ...N, ...(M.walk || N.walk ? { walk: { ...M.walk, ...N.walk } } : {}), ...(M.run || N.run ? { run: { ...M.run, ...N.run } } : {}), ...(N.keep ? { keep: { ...M.keep, ...N.keep } } : {}), ...(k in STRAIGHT ? { up: STRAIGHT[k] } : {}), ...(k in TRACK ? { track: { ...M.track, walk: TRACK[k] } } : {}) } };
+  return { ...W, poise: eased(W.poise, B), stance: { ...W.stance, ...B.stance }, runPose: { ...W.runPose, ...B.runPose }, gait: { ...W.gait, ...B.gait }, moves: { lunge: [.62, .3], ...M, ...N, ...(M.walk || N.walk ? { walk: { ...M.walk, ...N.walk } } : {}), ...(M.run || N.run ? { run: { ...M.run, ...N.run } } : {}), ...(N.keep ? { keep: { ...M.keep, ...N.keep } } : {}), ...(k in STRAIGHT ? { up: STRAIGHT[k] } : {}), ...(k in TRACK ? { track: { ...M.track, walk: TRACK[k], ...(k === 'dragon_knight' && { stand: .08 }) } } : {}) } };
 }

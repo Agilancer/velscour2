@@ -1,4 +1,4 @@
-import { act, fist, late, poise, rec , hit } from './kit.js';
+import { act, fist, late, poise, rec , hit, warded } from './kit.js'; import WARD from './slime_lord_ward.js';
 import { acts, limbs } from './poses.js';
 import { told, flinch, ram as charge } from './tall.js';
 import { made, ramp, line } from './made.js';
@@ -37,13 +37,13 @@ const RISE = Object.assign(made('beast/breathing-idle', .72, () => 0, (() => {
 // Where the hands and the eyes are to be is said the way all his other deeds say it, against the floor; `chest` is how the breast stands at that moment in the recording, and with `own` the trunk is his own as well. Rows with a null in them give a channel back to the recording.
 const hands = (rows) => rows.map(([t, p, e]) => { if (!p.chest) return [t, p, e]; const k = raw(9, [], [[t, p, e]], { hold: true }).keys[0][1], ways = [p.own && ['hips', 'spine', 'chest'], p.look && ['neck', 'head'], p.L && ['aL', 'fL', 'hL'], p.R && ['aR', 'fR', 'hR'], p.root && ['root'], p.kL && ['kL'], p.kR && ['kR']].filter(Boolean).flat(); return [t, Object.fromEntries(ways.map((n) => [n, k[n]])), e]; });
 const U = (mo, at, ev, { keys, ...o } = {}) => late(act('slimelord/' + mo, at, ev, { out: .30, fade: .08, ...o }), () => hands(keys()));
-export default {
+export default warded({
   soft: .36,          // no deed gives the body back to the stand faster than this
   // he sags on one leg, belly first
   poise: poise(9.8, { root: [-.16, -.03, .04], hips: [-8, 5, -3], spine: [-4, -3, 4], chest: [7, -7, 8], neck: [-4, 0, -4], head: [-10, 5, -10], kL: [.01, .004, .01], kR: [0, -.004, 0], aR: [.72, -.64, .28], fR: [.60, -.58, .55], hR: [.42, -.46, .78] }, { root: [-.10, 0, 0], hips: [-5, 3, 1], chest: [5, -5, 4], head: [0, -10, 5] }),
   stance: SL, runPose: { aR: [.64, -.72, -.26], fR: [.44, -.84, -.30], hR: [.30, -.80, -.52], aL: [.86, -.50, .10], fL: [.78, .10, .62] },
   // the widest stand of the twenty, and no wider than a man can stand; his boots were made for somebody lighter
-  gait: { step: .95, carry: { L: [8, 8], R: [13, 11], turn: [9, 4] }, armSwing: .14, sway: 2, bob: 1.5, twist: 1.1, lean: 8, runLean: 14 }, moves: { track: { stand: .09, walk: .095, run: .06, toes: 34 }, gaze: { by: .7, most: 40, up: 28, low: 14, nape: 24, flinch: -4 }, give: [.05, 5], idle: ['dead/idle'], walk: { f: 'axe/walk-forward', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'magic/run-forward', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .8, .85], left: [.9, .9, .8] }, add: SAG, rest: .7, limp: .03 },
+  gait: { step: .95, carry: { L: [8, 8], R: [13, 11], turn: [9, 4] }, armSwing: .14, sway: 2, bob: 1.5, twist: 1.1, lean: 8, runLean: 14 }, moves: { ward: true, track: { stand: .09, walk: .095, run: .06, toes: 34 }, gaze: { by: .7, most: 40, up: 28, low: 14, nape: 24, flinch: -4 }, give: [.05, 5], idle: ['dead/idle'], walk: { f: 'axe/walk-forward', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'magic/run-forward', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .8, .85], left: [.9, .9, .8] }, add: SAG, rest: .7, limp: .03 },
   clips: {
     // a wet sack on a rope: the belly goes first, the shoulder is pulled after it, the mace last of all, flat across at the height of his ribs
     swing1: act('axe/melee-combo-attack3', [[0, .62], [.23, .84], [.37, 1.02], [.48, 1.14], [.62, 1.32], [.70, 2.20, 'axe/melee-combo-attack3', 1.40, .20], [.94, 2.60]], hit(.37, .14), { out: .30, full: true }),
@@ -532,4 +532,4 @@ export default {
       [1.52, { hips: [-3, -8, -2], chest: [-2, -8, -4], look: [-32, -10, 6], root: [.02, 0, .02], L: jar(.48, -.08, .24) }, 's'],
       [1.68, { hips: [1, -8, 0], chest: [8, -8, 2], look: [-6, 0, 0], root: [0, -.04, .01], L: NEST }, 's']], { full: true, stones: [[.74, .88]] }),
   },
-};
+}, WARD);

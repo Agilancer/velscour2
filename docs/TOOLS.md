@@ -671,8 +671,8 @@ What the saw (src/live/cut.js) makes of a model, and how long it takes: triangle
 ### `tools/tests/door.mjs`
 
 ```text
-Does what one hand holds run through the shield on the other arm? The haft as a line from end to end against every triangle of the shield, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
-  node tools/tests/door.mjs [heroes: those with a shield] [v=1: all of them, not the worst five] [at=.05: how many seconds are allowed; a mace that is beaten on a shield touches it]          the cure: tools/motion/ward.mjs
+Does what one hand holds run through the shield on the other arm? The weapon as thick as it is (a mace's head, an axe's blade, a guard; until round 27 only the line of the haft was looked at, and the Paladin's mace went through his shield unseen) against every triangle of the shield, in every blow, deed, skill and sign, standing, walking and running, 60 pictures a second, no browser.
+  node tools/tests/door.mjs [heroes: those with a shield] [v=1: all of them, not the worst five] [at=.05: how many seconds are allowed; a mace that is beaten on a shield touches it]. Told as well, but no fault by itself: in which deeds the weapon stands before the boards in one picture and behind them in the next, too fast to be seen inside          the cure: tools/motion/ward.mjs
 ```
 
 ### `tools/tests/elbows.mjs`
@@ -941,7 +941,7 @@ Shared by every headless script: a static server on a free port and a Chromium p
 ```text
 Does anybody limp? Walk and run of every hero, armed, the stride cut into its two halves (left boot ahead, right boot ahead): how high head and hips are carried in each. Three critics saw the Lancer sink 18 cm on every second step (round 25); `upright.mjs`, which takes the mean of a whole stride, had not.
   node tools/tests/limp.mjs [lancer ...]      without a browser, a few seconds for all twenty
-A fault: the head is carried more than 5 cm lower over one half than over the other or more than 7 cm at the same moment of both steps, dips more than 5 cm deeper in the first strides after standing than later, or goes up and down by more than 18 cm in the walk, 26 in the run.
+A fault: the head is carried more than 5 cm lower over one half than over the other or more than 7 cm at the same moment of both steps, dips more than 5 cm deeper in the first strides after standing than later, goes up and down by more than 18 cm in the walk, 26 in the run, or one step is more than 8 cm longer than the other (boot to boot at their furthest; round 27: 1.35 m and .97 m, and this test had looked at heights only).
 ```
 
 ### `tools/tests/locktop.mjs`
@@ -2432,8 +2432,8 @@ Takes the wings of a winged man off his arms and gives them bones of their own: 
 ### `tools/motion/balance.mjs`
 
 ```text
-How far each hero's boots are moved so that both steps are equally long and the hips equally high over them (rig.js, even): he walks and runs for half a minute until it has settled, and the result is written into BALANCE of src/anim/bearing.js, so that the first step after standing is as even as the tenth.
-  node tools/motion/balance.mjs [heroes: all twenty] [dry=1: only say it]      without a browser, a few seconds. Work it out anew after every change of a walk or a run; tools/tests/limp.mjs is the test
+Hips square to the way: how many degrees each hero's hips stay turned and tilted to his left while he walks and runs (his stance or the recording left them so), written into SQUARE of src/anim/bearing.js and taken out in rig.js (`square`), so that no step is longer than the other. The shoulders keep their turn: the waist takes it up.
+  node tools/motion/balance.mjs [heroes: all twenty] [dry=1: only say it]      without a browser, some seconds. Work it out anew after every change of a stance, a walk or a run; tools/tests/limp.mjs is the test
 ```
 
 ### `tools/motion/cover.mjs`
@@ -2441,6 +2441,12 @@ How far each hero's boots are moved so that both steps are equally long and the 
 ```text
 The shield covers its man while he strikes: for every deed in which it would hang behind him, look away from the foe, or lie before his face, a hundred places for the shield arm are tried, and the best one is kept: before him, face to the foe, upright and calm, clear of his right arm, his legs, his trunk, his weapon, and with his head to be seen from the game's camera (52 degrees up) and from the critics' sheets (24).
   node tools/motion/cover.mjs <hero> [only=swing1,Smite] [v=1] [jobs=6] [worth=3: how much better it has to be before a deed is touched]        writes src/anim/own/<hero>_cover.js; the hero's file hangs it on with covered() (kit.js). A minute for a hero. Afterwards: ward.mjs, then covered.mjs, forearm.mjs, door.mjs, elbows.mjs
+```
+
+### `tools/motion/cover_file.mjs`
+
+```text
+Reads and writes src/anim/own/<hero>_cover.js, the places a shield is held in: a list (cover.mjs: it turns with the trunk) or a pose { t, aL, fL, sh } (flank.mjs: held still out to the side). Not run by itself
 ```
 
 ### `tools/motion/fit.py`
@@ -2459,6 +2465,13 @@ the ribs, a blow that met in the middle passes to one side. And a recorded fight
   behind   a hand that goes behind his back goes round it: so many metres behind the line of the shoulders, not through coat and hood
   lift     the hips rise by this share of what they had sunk; not where he kneels, jumps or falls, and never further than the legs reach
 CLIPS changes any of these for single recordings: the first line that fits counts.
+```
+
+### `tools/motion/flank.mjs`
+
+```text
+A shield out to the side: for one blow at a time a thousand poses of the shield arm are tried, held still from the wind-up until the weapon is past, and the one that nothing goes through is kept: neither the weapon (as thick as it is) nor his right arm, legs or trunk, upright, not above his head, not flat like a tray, not behind him, his face free at the hit. For blows in which cover.mjs (the shield turns with the trunk, before him) leaves the weapon going through it.
+  node tools/motion/flank.mjs <hero> deeds="swing1+Smite,Zeal" [jobs=8] [n=250: poses a job] [dry=1]        a+b: the same recording under two names, worked out once. Writes into src/anim/own/<hero>_cover.js as { t, aL, fL, sh }; some ten seconds a deed. Afterwards: ward.mjs, covered.mjs, forearm.mjs, door.mjs
 ```
 
 ### `tools/motion/foes.mjs`

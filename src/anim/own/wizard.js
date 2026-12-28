@@ -1,4 +1,4 @@
-import { O3, bent, act, late, poise, cast } from './kit.js'; import { borne } from './borne.js';
+import { O3, bent, act, late, poise, cast, warded } from './kit.js'; import WARD from './wizard_ward.js'; import { borne } from './borne.js';
 import { made, line } from './made.js';
 import { facing } from './face.js';
 import { splice, chain, cut } from '../cuts.js';
@@ -28,7 +28,7 @@ const LIES = made('magic/react-death-forward', 2.4, line([[0, .1], [.60, 1.15], 
 const wz = borne({ yaw: -30, aR: [.68, -.69, -.26], fR: [.79, -.35, .51], hR: [-.14, .99, -.03], aL: [.05, -1, .03], fL: [.06, -.08, .99], hL: [.40, .19, .90] });
 // The recorded legs stay on their spot; his go somewhere: a boot, or both, and the hips over it set out at a, are there at b, still there at c, home at d; in leg lengths, as in the stance
 const paces = (a, b, c, d, to) => { const at = (P) => Object.fromEntries(['kL', 'kR', 'root'].map((k) => [k, P[k] || ST[k]])); return [[a, at(ST)], [b, at(to)], [c, at(to)], [d, at(ST)]]; };
-export default {
+export default warded({
   // he hangs a little on his staff, the brow already at the next page
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(9, { root: [-.11, -.01, .03], hips: [0, -7, -8], spine: [-1, 2, 5], chest: [-3, 9, 9], neck: [-5, 0, 0], head: [-9, -5, -8], kL: [.03, 0, .02] }, { root: [-.05, 0, .01], hips: [0, -4, -5], chest: [0, 6, 5], head: [-4, 9, -2] }),
@@ -36,7 +36,7 @@ export default {
   runPose: { aR: [.50, -.84, -.10], fR: [.20, -.34, .92], hR: [.24, .50, -.83], aL: [.34, -.80, .40], fL: [-.20, .24, .95] },
   // the staff walks too: it is set down beside the left heel, he goes past it, and it is fetched along behind the right one
   gait: { step: 1.0, carry: { L: [4, 6], R: [13, 5], turn: [13, 8], hand: 1.5, late: .02, nod: [1.5, 1] }, walk: 1.9, lean: 5, runLean: 16, twist: .6, bob: 1.1, weave: .07, armSwing: .05, crouch: .03 },
-  moves: { idle: ['magic/idle'], track: { walk: .13 }, walk: { f: 'great/walk', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.7, .3, 0], spine: [.7, .6, .2], chest: [.7, .7, .3], neck: [.7, .9, .9], head: [.4, .9, .9], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: 1, left: [.9, .9, .8] }, rest: .7 },
+  moves: { ward: true, idle: ['magic/idle'], track: { walk: .13 }, walk: { f: 'great/walk', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.7, .3, 0], spine: [.7, .6, .2], chest: [.7, .7, .3], neck: [.7, .9, .9], head: [.4, .9, .9], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: 1, left: [.9, .9, .8] }, rest: .7 },
   clips: {
     // the staff is laid under his arm like a lance, and he steps in behind it with the right boot and his whole age: hip, shoulder, star, and the book goes back to the ribs as the star goes out. Then he steps back again and stands it up
     swing1: wz(.62, ['rokoko/attack-single', [[0, .16], [.09, .31], [.22, .485], [.33, .51], [.36, 1.10, 'rokoko/attack-single', .515, .13], [.62, 1.56]]], cast(.22, .11), [...paces(.03, .19, .33, .50, { kR: [.02, 0, 1.06], root: [-.02, -.09, .36] }),
@@ -479,4 +479,4 @@ export default {
       [.96, { aR: [.30, .28, .91], fR: [.06, .34, .94], hR: [0, .42, .91], aL: [.66, -.70, -.16], fL: [.66, -.04, .75] }],
       [1.22, { aR: [.42, -.24, .87], fR: [.16, .12, .98], hR: [.04, .80, .60], aL: [.36, -.90, .22], fL: [.20, 0, .98], hL: [.25, .40, .88] }]], { full: true, out: .3 }),
   },
-};
+}, WARD);

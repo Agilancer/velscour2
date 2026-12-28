@@ -1,4 +1,4 @@
-import { clip, act, poise, bent, O3 as Z , hit } from './kit.js';
+import { clip, act, poise, bent, O3 as Z , hit, warded } from './kit.js'; import WARD from './rogue_ward.js';
 import { aloft, plain, stand } from './line.js'; import { straight as lifted } from './straight.js';
 import { qEuler, qMul, qRot } from '../../core/math.js';
 
@@ -31,14 +31,14 @@ const tall = (K) => {
 };
 const straight = (W) => { const seen = new WeakSet(), one = (c) => { const d = c && !c.deep && !seen.has(c) && Object.getOwnPropertyDescriptor(c, 'keys'); if (!d || !d.configurable) return; seen.add(c); let K; Object.defineProperty(c, 'keys', { enumerable: true, configurable: false, get: () => (K ||= tall((d.get ? d.get() : d.value) || [])) }); }; for (const k in W.clips) if (!/^(die|pray|wake)/.test(k)) one(W.clips[k]); for (const k in W.skills) [W.skills[k]].flat().forEach(one); for (const k in W.signs) one(W.signs[k]); return W; };
 
-export default straight({
+export default warded(straight({
   // on the balls of her feet, one shoulder before the other, both points at you: she only waits for you to blink
   poise: poise(5.2, { root: SO.root, hips: B.hips, spine: B.spine, chest: [B.chest[0], B.chest[1] - 4, B.chest[2]], neck: B.neck, head: B.head, kR: [0, -.009, 0], aR: B.aR, fR: B.fR, hR: B.hR, aL: B.aL, fL: B.fL, hL: B.hL }, { root: [-.03, -.07, -.03], hips: [6, -36, -3], spine: [9, -4, 2], chest: [2, -6, 2], head: [B.head[0], B.head[1] - 6, B.head[2] + 4] }, [0, 22]),
   stance: { hips: Z, chest: Z, root: [0, -.02, 0], kL: SO.kL, kR: SO.kR, aL: B.aL, fL: B.fL, hL: B.hL, aR: B.aR, fR: B.fR, hR: B.hR },
   runPose: {aR: [.38, -.86, -.34], fR: [.20, -.88, .42], hR: [.26, -.80, -.54], aL: [.6, -.74, .24], fL: [.34, .16, .92], hL: [.52, .28, .81]},
   gait: {carry: {L: [16, 24], R: [16, 26], turn: [8, 6]}, crouch: .02, armSwing: .1, runLean: 24},
   soft: .3,
-  moves: {rest: .8, gaze: {by: .7, most: 40, up: 24}, idle: ['magic/idle'], walk: {f: 'bow/walk-forward', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right'}, run: {f: 'magic/sprint-forward', b: 'magic/run-back', l: 'magic/run-left', r: 'magic/run-right'}, keep: {arms: 1, fores: 1, hands: 1, kL: [1, 0, 0], kR: [1, 0, 0], hips: [.9, .5, 0], spine: [.9, .4, 0], chest: [.9, .4, 0], neck: [.9, .4, 0], head: [.9, .4, 0], root: [.75, .3, 0]}},
+  moves: {ward: true, rest: .8, gaze: {by: .7, most: 40, up: 24}, idle: ['magic/idle'], walk: {f: 'bow/walk-forward', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right'}, run: {f: 'magic/sprint-forward', b: 'magic/run-back', l: 'magic/run-left', r: 'magic/run-right'}, keep: {arms: 1, fores: 1, hands: 1, kL: [1, 0, 0], kR: [1, 0, 0], hips: [.9, .5, 0], spine: [.9, .4, 0], chest: [.9, .4, 0], neck: [.9, .4, 0], head: [.9, .4, 0], root: [.75, .3, 0]}},
   clips: {
     // the stab: the left dagger has been waiting at her ribs behind the other one; the hip turns over behind it, the front hand comes home to her chin, and the arm is straight at the height of his heart. The recording is the mirrored one: with the right hand it was the Arcane Sorcerer's
     swing1: act('~rogue/attack-close-stab', [[0, .04], [.07, .14], [.15, .29], [.24, .37], [.46, 1.24]], hit(.15, .08), { out: .20, full: true, steps: [[.02, .145, 'L', .10], [.29, .43, 'L', .06, 0, 'home']], keys: [[.02, { kL: [0, 0, 0] }], [.06, { root: [0, .01, -.05], chest: [0, 26, 0], hips: [0, 12, 0] }], [.15, { kL: [0, 0, .46], root: [0, -.07, .20], chest: [3, -24, 0], hips: [0, -14, 0] }], [.27, { kL: [0, 0, .46], root: [0, -.05, .18], chest: [3, -22, 0], hips: [0, -12, 0] }], [.42, { kL: [0, 0, 0], root: [0, 0, 0], chest: [0, 0, 0], hips: [0, 0, 0] }]], aim: [[.06, { aL: [.40, -.72, -.56], fL: [.10, .10, .99], hL: [.0, .04, 1], aR: [.36, -.50, .79], fR: [-.30, .50, .81], hR: [-.20, .30, .93] }], [.15, { aL: [.10, .03, .99], fL: [.12, .03, .99], hL: [.12, -.05, .99], aR: [.42, -.80, -.42], fR: [-.20, .70, .68], hR: [-.20, .60, .77] }], [.25, { aL: [.12, .0, .99], fL: [.12, .05, .99], hL: [.12, -.05, .99], aR: [.42, -.80, -.42], fR: [-.20, .70, .68], hR: [-.20, .60, .77] }], [.36, { hL: [.0, .10, .99], hR: [.20, .40, .89] }], [.44, { aR: null, fR: null, aL: null, fL: null }], [.46, { hL: [-.60, .14, .79], hR: [.72, .14, .68] }]] }),
@@ -783,4 +783,4 @@ export default straight({
       [1.48, { root: [.02, -.04, -.14], kL: [.08, 0, .24], kR: [.08, .07, -.36], hips: [6, -34, 0], spine: [12, 0, -4], chest: [-2, -4, -4], look: [-2, 0, 10], aR: [.74, .10, .66], fR: [.30, .72, .62], hR: [.62, .78, .04] }],
       [1.62, { still: 1, kR: [.08, 0, -.24], look: [8, 0, 6], aR: [.70, -.30, .64], fR: [.50, .10, .86], hR: [.80, .30, .50] }]]),
   },
-});
+}), WARD);

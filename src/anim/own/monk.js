@@ -1,4 +1,4 @@
-import { O3, act, deed as plain, poise , hit } from './kit.js';
+import { O3, act, deed as plain, poise , hit, warded } from './kit.js'; import WARD from './monk_ward.js';
 import { deed } from './flow.js';
 import { made, ramp, line } from './made.js';
 import { REST } from '../motion.js';
@@ -25,7 +25,7 @@ const BACK = { root: [-.05, -.16, -.10], kL: [.03, 0, .10], kR: [.08, 0, -.14] }
 const TQ = new Float64Array(8), LEAN = 34, upTo = (o, most = LEAN) => { let x = 0, z = 0, y = 0; for (const i of [4, 8]) { const a = o[i], b = o[i + 1], c = o[i + 2], w = o[i + 3]; x += 2 * (a * b - w * c); y += 1 - 2 * (a * a + c * c); z += 2 * (b * c + w * a); }
   const r = Math.hypot(x, z), A = Math.atan2(r, y) - most * Math.PI / 180; if (A <= 0 || r < 1e-6) return; const s = Math.sin(A / 2) / r; TQ[4] = -z * s; TQ[5] = 0; TQ[6] = x * s; TQ[7] = Math.cos(A / 2); for (let i = 0; i < 52; i += 4) { qMul(TQ, 0, TQ, 4, o, i); for (let c = 0; c < 4; c++) o[i + c] = TQ[c]; } };
 // a side kick that was thrown once, straight ahead: he stands on its heel and is turned a whole round with the leg out
-const CRANE = made('great/kick2', .92, line([[0, .10], [.17, .50], [.27, .63], [.60, .63], [.77, 1.02], [.92, 1.50]]), (o, t, b) => {
+const CRANE = made('great/kick2', .92, line([[0, .10], [.17, .50], [.27, .63], [.56, .63], [.80, 1.05], [.92, 1.50]]), (o, t, b) => {
   const k = ramp(t, .02, .22) * (1 - ramp(t, .70, .92)), w = ramp(t, .20, .29) * (1 - ramp(t, .60, .78)); b.go(o, -.22 * k, 0, -.60 * k);
   if (w > 0) { const F = [o[60] + .06, o[61] - .04, o[62] + 1.10], N = [-1, .1, 0]; for (let c = 0; c < 3; c++) { o[63 + c] += (F[c] - o[63 + c]) * w; o[71 + c] += (N[c] - o[71 + c]) * w; } }
   b.turn(o, [0, 360 * ramp(t, .18, .62), 0], [o[66], 0, o[68]]); upTo(o);
@@ -54,14 +54,14 @@ const WHEEL = made('monk/attack-wheel-heel', .84, line([[0, .02], [.14, .24], [.
 });
 // over a whole recorded trunk the staff arm goes home to where it truly hangs before him, not to the word for it, which would put the staff behind his back for a moment
 const round = deed({ ...MO, fL: [-.24, -.14, .96], aR: [.44, -.89, .12], fR: [.32, -.12, .94], hR: [0, .999, .04] }, .035);
-export default upright({
+export default warded(upright({
   // the only one who stands on both feet alike, like a post: he sinks a finger's breadth with his breath and rises again
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(10.8, { root: [0, -.004, 0], aR: [.44, -.89, .12], fR: [.32, -.12, .94], hR: [0, 1, .04], aL: [.32, -.93, -.18], fL: [-.74, -.04, .67], hL: [-.8, .4, .45] }, { root: [0, -.018, 0], chest: [-1.5, 0, 0] }, null, .36),
   stance: { ...MO, neck: O3, head: [3, 4, 0], kL: [.01, 0, .05], kR: [.02, 0, -.03], root: [0, -.05, 0] },
   runPose: { aR: [.80, -.52, .30], fR: [.92, -.26, .10], hR: [.86, .50, -.10], aL: [.44, -.86, .26], fL: [.10, -.20, .97], chest: [0, 0, 0] },
   gait: { step: 1, carry: { L: [11, 13], R: [11, 12], turn: [24, 6], late: .10, hand: .3 }, walk: 2.2, lean: 0, runLean: 5, bob: .5, twist: .4, weave: 0, sway: .3, armSwing: .03, breathe: .8, breath: 1.16 },
-  moves: { idle: ['axe/unarmed-idle'], track: { stand: .08, walk: .11, run: .08 }, walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [0, 0, 0], kR: [0, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
+  moves: { ward: true, idle: ['axe/unarmed-idle'], track: { stand: .08, walk: .11, run: .08 }, walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [0, 0, 0], kR: [0, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
   clips: {
     // the wheel of the law: the lotus goes over from right to left on nothing but two wrists and a hip, and comes back the way it went
     swing1: { ...act('strike/attack-two-handed-horizontal-swing', [[0, .20], [.09, .42], [.185, .60], [.28, .72], [.46, 1.02], [.68, 1.44]], hit(.185, .1), { out: .24, full: true, steps: [[.03, .16, 'L', .06], [.38, .54, 'L', .05, 0, 'home'], [.46, .62, 'R', .05, 0, 'home']] }), keys: [
@@ -475,4 +475,4 @@ export default upright({
 }, {
   '*': { by: [.62, .45, .75] }, great: { low: [[.75, .77]] },
   'Tiger Roar': { by: [.55, .4, .7], sink: .42 }, 'Tiger Pounce': { by: [.55, .4, .7], sink: .45 }, 'Fiery Ascent': { by: [.6, .45, .75], sink: .5 }, 'Cataclysmic Dragon Slam': { by: [.6, .5, .8], sink: .5 }, 'Heavenly Palm': { by: [.6, .45, .75], sink: .5 }, 'Nirvana Flash': { by: [.6, .45, .75], sink: .42 },
-});
+}), WARD);

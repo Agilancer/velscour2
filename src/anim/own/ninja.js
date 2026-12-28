@@ -65,7 +65,7 @@ export default {
   stance: stand(S, true),
   runPose: { ...bent(46, { aR: [.34, -.52, -.78], fR: [.22, -.30, -.93], hR: [.16, .02, -.99], aL: [.52, -.50, -.69], fL: [.40, -.30, -.87], hL: [.30, -.26, -.92] }), spine: [22, 0, 0], chest: [20, 0, 0], neck: [-16, 0, 0], head: [-32, 0, 0] },
   gait: { step: 1.1, leap: 1.15, carry: { L: [14, 16], R: [5, 7], turn: [8, 12], late: .08, hand: .5, nod: [1, 1] }, armSwing: .10, twist: .7, lean: 2, runLean: 32, bob: .8, weave: 0, crouch: 0, runCrouch: 0 },
-  moves: { lone: true, idle: ['plain/idle'], walk: { f: 'gait/walk-formal', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'plain/runningb', b: 'plain/runningb', l: 'plain/left-strafe', r: 'plain/right-strafe' }, track: { stand: .17, walk: .05 }, up: [0, 4, -17],
+  moves: { lone: true, idle: ['plain/idle'], walk: { f: 'gait/walk-formal', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'plain/runningb', b: 'plain/runningb', l: 'plain/left-strafe', r: 'plain/right-strafe' }, track: { stand: .17, walk: .05 }, up: [0, 8, -17],
     keep: { hips: [1, .9, 0], spine: [1, 1, 0], chest: [1, 1, 0], neck: [.9, .9, 0], head: [.9, .9, 0], root: [1, .3, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, 1, 1], right: [1, 1, 1] }, rest: .6 },
   // nobody about: the sword is on his back and he stands and goes like somebody nobody has ever stopped
   peace: {

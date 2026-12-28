@@ -1,4 +1,4 @@
-import { clip, act, hit, cast, late, poise, rec, home } from './kit.js';
+import { clip, act, hit, cast, late, poise, rec, home, warded } from './kit.js'; import WARD from './boomerang_knight_ward.js';
 import { aloft } from './line.js';
 import { upright, told, flinch } from './tall.js';
 import { limbs } from './poses.js';
@@ -22,14 +22,14 @@ const face = (d, C) => { for (const [t, k] of C.keys) if (t < C.dur) for (const 
 const BODY = ['root', 'hips', 'spine', 'chest', 'neck', 'head', 'kL', 'kR'];
 // arms written as the foe sees them (to his own outside, up, ahead), for a breast that a recording has turned y degrees to his left and bent p forward
 const seen = (y, p, A) => { const c = Math.cos(y * Math.PI / 180), s = Math.sin(y * Math.PI / 180), u = Math.cos(p * Math.PI / 180), v = Math.sin(p * Math.PI / 180); return Object.fromEntries(Object.entries(A).map(([k, [o, h, f]]) => { const g = k[1] === 'L' ? 1 : -1, z = f * c + g * o * s; return [k, [o * c - g * f * s, h * u + z * v, z * u - h * v].map((x) => Math.round(x * 100) / 100)]; })); };
-export default upright({
+export default warded(upright({
   // on the front foot, looking along his arm
   soft: .3,          // no deed gives the body back to the stand faster than this
   poise: poise(6.8, { root: [.19, -.01, .08], hips: [0, 3, 8], spine: [0, -1, -4], chest: [-2, -3, -6], head: [-9, 2, 6], aL: [.80, -.60, .10], fL: [.52, .08, .85], hL: [.82, .57, .0] }, { root: [.13, -.02, .01], hips: [0, 5, 5], chest: [0, -2, -1], head: [-8, -8, 2] }),
   stance: {hips: [2, -16, 0], spine: [3, -8, 0], chest: [4, -16, 0], neck: [0, 14, 0], head: [-2, 20, 0], root: [0, -.09, -.03], kL: [.05, 0, .26], kR: [.08, 0, -.24], aL: [.7, -.63, .35], fL: [.23, .28, .93], hL: [.64, .77, .01], aR: [.72, -.69, .1], fR: [.39, -.16, .91], hR: [.95, .2, -.23]},
   runPose: {aL: [.76, -.64, .08], aR: [.66, -.72, -.08], fL: [.88, -.08, .47], fR: [.5, -.2, .84]},
   gait: {step: .97, carry: {L: [15, 0], R: [15, 0], turn: [3, 0]}, bob: 1.7, twist: 1.1, armSwing: .42, lean: 4, runLean: 14},
-  moves: {idle: ['plain/idle2'], walk: {f: 'plain/walking', b: 'bow/walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking'}, run: {f: 'plain/running', b: 'bow/run-back', l: 'bow/run-left', r: 'bow/run-right'}, keep: {arms: [1, .75, .5], hands: [1, .1, .1], fores: [1, .75, .6], hips: [.7, 0, 0], spine: [.8, 0, 0], chest: [.8, .1, .1], neck: [.8, 0, 0], head: [.8, 0, 0], root: [.7, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0]}, add: {aR: [.56, .10, 0], fR: [.55, 0, 0], aL: [.12, 0, 0], fL: [.20, 0, 0]}, rest: 1.5},
+  moves: {ward: true, idle: ['plain/idle2'], walk: {f: 'plain/walking', b: 'bow/walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking'}, run: {f: 'plain/running', b: 'bow/run-back', l: 'bow/run-left', r: 'bow/run-right'}, keep: {arms: [1, .75, .5], hands: [1, .1, .1], fores: [1, .75, .6], hips: [.7, 0, 0], spine: [.8, 0, 0], chest: [.8, .1, .1], neck: [.8, 0, 0], head: [.8, 0, 0], root: [.7, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0]}, add: {aR: [.56, .10, 0], fR: [.55, 0, 0], aL: [.12, 0, 0], fL: [.20, 0, 0]}, rest: 1.5},
   clips: {
     // the hook: the right rang is thrown flat round the front of him without ever leaving the fist
     swing1: act('strike/attack-one-hand-slash-combo', [[0, .08], [.08, .27], [.17, .42], [.28, .56], [.52, .88]], hit(.17, .1), { out: .36, full: true, steps: [[.03, .16, 'L', .08], [.32, .48, 'L', .05, 0, 'home']] }),
@@ -886,4 +886,4 @@ export default upright({
   },
 }, {
   '*': { by: [.60, .45, .75] }, leap: { sink: .5 }, signature: { sink: .5 }, 'Supernova Vortex': { sink: .5 }, 'Cataclysmic Typhoon': { by: [.50, .40, .60], sink: .45 },
-});
+}), WARD);

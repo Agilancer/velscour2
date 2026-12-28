@@ -1,4 +1,4 @@
-import { fall, O3, act, deed, late, poise, rec , cast } from './kit.js';
+import { fall, O3, act, deed, late, poise, rec , cast, warded } from './kit.js'; import WARD from './arcane_sorcerer_ward.js';
 import { aloft } from './line.js';
 import { borne } from './borne.js';
 
@@ -16,13 +16,13 @@ const U = (mo, at, ev, { keys, ...o } = {}) => { const c = act('arcanesorcerer/'
 const az = borne({ yaw: -31, aR: [.25, -.97, -.05], fR: [.61, -.42, .67], hR: [.73, .17, .66], aL: [.14, -.87, .47], fL: [.53, .47, .69], hL: [0, .98, .20] });
 // The recorded legs stay on their spot; his go somewhere: a boot, or both, and the hips over it set out at a, are there at b, still there at c, home at d; in leg lengths, as in the stance
 const ST = { root: [.01, .01, -.02], kL: [-.03, 0, .12], kR: [-.01, 0, -.05] }, paces = (a, b, c, d, to) => { const at = (P) => Object.fromEntries(['kL', 'kR', 'root'].map((k) => [k, P[k] || ST[k]])); return [[a, at(ST)], [b, at(to)], [c, at(to)], [d, at(ST)]]; };
-export default {
+export default warded({
   // light on one leg, the shoulder of the hand that leads comes forward
   poise: poise(8.4, { root: [-.225, 0, .01], hips: [2, -4, -16], spine: [-3, 2, 12], chest: [-6, 11, 17], neck: [-3, -3, 0], head: [-4, -6, -11], kL: [.06, 0, .06] }, { root: [-.15, .006, .02], hips: [1, -2, -11], spine: [-3, 2, 8], chest: [1, 8, 12], head: [-6, 8, -6] }),
   stance: { ...AS, hips: [0, -18, 3], spine: [-4, -2, 0], chest: [-6, 2, -5], neck: [0, 6, 0], head: [-10, 12, 2], kL: [-.03, 0, .12], kR: [-.01, 0, -.05], root: [.01, .01, -.02] },
   runPose: { aR: [.62, -.76, -.14], fR: [.74, -.42, .52], hR: [.93, -.26, .26], aL: [.95, -.30, -.10], fL: [.93, .18, .30], chest: [2, 0, 0], head: [-8, 0, 0] },
   gait: { step: 1.0, carry: { L: [5, 8], R: [13, 24], turn: [22, 7], late: .09 }, walk: 2.2, lean: -2, runLean: 10, bob: 1.1, twist: .6, weave: .02, armSwing: .08 },
-  moves: { gaze: { by: .7, most: 40, up: 30, low: 18, nape: 26, flinch: 6 }, idle: ['magic/idle2'], walk: { f: 'plain/walkingb', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.8, 0, 0], spine: [.8, .4, 0], chest: [.8, .5, .2], neck: [.8, .5, .2], head: [.6, .5, .2], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.9, .9, .9], right: [.9, .9, .9] }, add: { chest: [-3, 0, 0], head: [-10, 0, 0] }, rest: .9 },
+  moves: { ward: true, gaze: { by: .7, most: 40, up: 30, low: 18, nape: 26, flinch: 6 }, idle: ['magic/idle2'], walk: { f: 'plain/walkingb', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.8, 0, 0], spine: [.8, .4, 0], chest: [.8, .5, .2], neck: [.8, .5, .2], head: [.6, .5, .2], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.9, .9, .9], right: [.9, .9, .9] }, add: { chest: [-3, 0, 0], head: [-10, 0, 0] }, rest: .9 },
   clips: {
     // the upbeat: he turns his shoulder to them with the orb behind his ear, and front boot, hip, shoulder and wrist go off one after the other; the flat of the hand is behind the orb, his face free above it, and the wand stays at his hip and says where
     swing1: az(.60, ['magic/2h-attack2', [[0, .96], [.08, 1.08], [.19, 1.28], [.32, 1.44], [.60, 2.20]]], cast(.19), [...paces(.03, .17, .30, .46, { kL: [-.02, 0, .46], root: [.02, -.06, .22] }),
@@ -509,4 +509,4 @@ export default {
       [.98, { aR: [.70, -.10, .71], fR: [.64, .20, .74], hR: [.50, .50, .71], aL: [.66, -.10, .74], fL: [.60, .34, .72] }],
       [1.24, { aR: [.72, -.24, .65], fR: [.62, .10, .78], hR: [.54, .30, .79], aL: [.66, -.26, .71], fL: [.58, .30, .76] }]], { full: true, open: true, both: true, back: .3, out: .4 }),
   },
-};
+}, WARD);

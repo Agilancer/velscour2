@@ -1,4 +1,4 @@
-import { O3, act, bent, deed, poise, rec, tip , cast } from './kit.js';
+import { O3, act, bent, deed, poise, rec, tip , cast, warded } from './kit.js'; import WARD from './necromancer_ward.js';
 import { facing } from './face.js';
 import { made, line } from './made.js';
 import { BONE, KN, P } from '../motion.js';
@@ -28,14 +28,14 @@ const HAUL = (() => {
 const nn = borne({ yaw: -15.5, aR: [.30, -.95, -.05], fR: [.36, -.65, .67], hR: [.38, -.11, .92], aL: [.04, -.91, .40], fL: [.45, .47, .76], hL: [0, 1, .05] });
 // The recorded legs stay on their spot; his go somewhere: a boot, or both, and the hips over it set out at a, are there at b, still there at c, home at d; in leg lengths, as in the stance
 const paces = (a, b, c, d, to) => { const at = (P) => Object.fromEntries(['kL', 'kR', 'root'].map((k) => [k, P[k] || ST[k]])); return [[a, at(ST)], [b, at(to)], [c, at(to)], [d, at(ST)]]; };
-export default {
+export default warded({
   // drawn back on the far leg, head aslant like a crow over something that still moves
   poise: poise(8.8, { root: [.15, -.02, -.08], hips: [0, 7, 9], spine: [3, -5, -5], chest: [3, -10, -10], neck: [-7, 4, 4], head: [-9, 7, 13], kR: [.05, 0, .08], aR: [.34, -.30, .89], fR: [.22, -.18, .96], hR: [.08, .16, .98] }, { root: [.10, 0, -.03], hips: [0, 4, 6], chest: [4, -6, -5], head: [-5, -6, 3] }, null, .36),
   stance: ST,
   runPose: { ...bent(44, { aR: [.36, -.80, -.48], fR: [.06, -.06, .99], hR: [0, .10, .99], aL: [.60, -.76, .30], fL: [.30, .06, .95] }), neck: [6, 0, 0] },
   // a creep: short steps on bent knees, the soles hardly leave the floor, the neck goes ahead and nods as a heron's does, the shoulders roll slowly over it
   gait: { step: .92, leap: .95, carry: { L: [5, 8], R: [8, 10], turn: [11, 9], nod: [3, 2], hand: .8 }, walk: 1.5, runAt: 4.2, lean: 8, runLean: 14, twist: .35, bob: 1.7, weave: .04, armSwing: .06, crouch: .10, breath: 1.2 },
-  moves: { idle: ['dead/idle', 'magic/idle3'], walk: { f: 'dead/run', b: 'axe/unarmed-walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.8, .8, .3], spine: [.8, .9, .7], chest: [.8, .9, .7], neck: [.8, .9, .8], head: [.6, .8, .7], root: [.9, .45, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.9, .95, .9], right: [.9, .95, .8] }, add: {}, track: { walk: .080 }, rest: .7 },
+  moves: { ward: true, idle: ['dead/idle', 'magic/idle3'], walk: { f: 'dead/run', b: 'axe/unarmed-walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, keep: { hips: [.8, .8, .3], spine: [.8, .9, .7], chest: [.8, .9, .7], neck: [.8, .9, .8], head: [.6, .8, .7], root: [.9, .45, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [.9, .95, .9], right: [.9, .95, .8] }, add: {}, track: { walk: .080 }, rest: .7 },
   clips: {
     // the wand is drawn back slowly, low and past the hip, the skull held out for them to look at; then it is simply in them: shoulder, elbow, wrist and wand one line, a little lower than his shoulder
     swing1: act('magic/1h-cast-spell1', [[0, .12], [.17, .45], [.27, .66], [.42, .90], [.66, 1.50]], cast(.27), { out: .26, full: true, aim: [[.10, { hR: [.05, .55, .83] }], [.18, { hR: [.0, .35, .94] }], [.27, { hR: [-.02, .0, 1], aR: [.22, -.02, .97], fR: [.0, .0, 1] }], [.42, { hR: [-.02, -.03, 1], aR: [.24, -.04, .97], fR: [.0, -.02, 1] }], [.55, { hR: [.12, -.12, .99], aR: [.30, -.66, .69], fR: [.16, -.30, .94] }], [.66, { hR: null, aR: null, fR: null }]] }),
@@ -483,4 +483,4 @@ export default {
       [.88, { aR: [.20, -.50, .84], fR: [-.06, -.50, .86], hR: [-.06, -.62, .78], aL: [.44, -.88, .10], fL: [.44, .20, .88] }],
       [1.20, { aR: [.36, .20, .91], fR: [.16, .60, .78], hR: [.10, .90, .42], aL: [.30, -.90, .30], fL: [.34, .20, .92] }]], { full: true, back: .35, out: .3, steps: [[.60, .76, 'R', .11], [1.10, 1.34, 'R', .09, 0, 'home']] }),
   },
-};
+}, WARD);

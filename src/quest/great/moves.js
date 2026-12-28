@@ -1,0 +1,40 @@
+// What all six can do with a body as large as a house: lean over a spot, bring a hand down on it, lay the hand there, sink down, fall. Generators, to be told with yield* in a script (lord.js: run).
+// What a lord MEANS by it is his own affair and stands in fights.js.
+import { REST } from './puppet.js';
+import { M, T, SPLAT, rnd, clamp, hyp } from './lord.js';
+const D = 180 / Math.PI;
+/** A spot of the world in his own measure: x to his left, z forward. */
+export const own = (P, p) => { const dx = p.x - P.x, dz = p.z - P.z, s = Math.sin(P.yaw), c = Math.cos(P.yaw), k = P.scale; return { x: (dx * c - dz * s) / k, z: (dx * s + dz * c) / k }; };
+/** How he has to bend so that a hand reaches that spot of the floor. k: 1 all the way. */
+export function over(P, p, side = 'R', k = 1) { const o = own(P, p), d = hyp(o.x, o.z), a = Math.atan2(o.x, o.z) * D, w = side === 'L' || side === 'A' ? 1 : -1; return { bend: clamp(34 + (d - .35) * 95, 34, 90) * k, twist: clamp(a * .75 - w * 16, -78, 78) * k, rise: -clamp((d - .45) * .34, 0, .19) * k, fore: clamp((d - .6) * .2, 0, .06) * k, nod: 8, turn: clamp(a * .25, -30, 30), roll: 0 }; }
+/** The nearest spot his hand can come down on. */
+export function within(L, p, P = L.P, near = 2.3, far = 6.6) { const o = own(P, p), k = P.scale / 7.2; let a = Math.atan2(o.x, o.z), d = hyp(o.x, o.z) * P.scale; a = clamp(a, -1.9, 1.9); d = clamp(d, near * k, far * k); const w = P.yaw + a; return L.inside(P.x + Math.sin(w) * d, P.z + Math.cos(w) * d, .5); }
+/** Which hand is the nearer one. */
+export const handFor = (P, p) => (own(P, p).x > 0 ? 'L' : 'R');
+export const calm = (L, sec = .9, P = L.P, more) => { for (const s of ['L', 'R', 'A', 'B']) P.let(s, sec * .8); P.to({ ...REST, ...(L.H.S.rest || {}), ...more }, sec); };
+/** A hand comes down on a spot: raised (told), down, and there it lies for a while and can be struck. o: r, tell, k, stay, weak, say, flat, stun, P, part, then(p) */
+export function* strike(L, side, at, o = {}) {
+  if (o.pose) (o.P || L.P).pose(o.pose, .3); const G = L.G, P = o.P || L.P, r = o.r || 2.5, tell = o.tell || 1.15, p = o.far ? at : within(L, at, P), y0 = P.scale * .62; if (o.say) L.say(o.say); L.round(p.x, p.z, r, tell); const w = over(P, p, side); P.to({ ...w, bend: w.bend * .45, rise: 0 }, tell * .7); P.to({ ['f' + side]: o.flat === false ? .9 : .05, ['p' + side]: o.flat === false ? .3 : 1 }, tell * .6); P.hold(side, { x: p.x * .8 + P.x * .2, y: y0, z: p.z * .8 + P.z * .2 }, tell * .75, 'out'); G.sound('creak', p.x, p.z, .5, .6); yield tell - .26; P.to(w, .30, 'in'); P.hold(side, { x: p.x, y: P.scale * .06, z: p.z }, .26, 'in'); yield .26;
+  L.hitRound(p.x, p.z, r, o.k || 1, { stun: o.stun }); L.thud(p.x, p.z, r, o.boom || 1); o.then?.(p); const q = L.parts[o.part || 'hand' + side]; q?.open(o.stay || 1.2, o.weak ?? 15); yield o.stay || 1.2; P.let(side, .8); return p;
+}
+/** The head comes down to the floor in front of him, and stays there to be struck. o: sec, weak, say, r, k */
+export function* bow(L, o = {}) {
+  const G = L.G, P = o.P || L.P, S = Math.sin(P.yaw), C = Math.cos(P.yaw), d = P.scale * .74, a = clamp(o.aim ? L.aside(L.h, P).deg : 0, -40, 40), w = P.yaw + a / D, p = { x: P.x + Math.sin(w) * d, z: P.z + Math.cos(w) * d }, tell = o.tell || 1.5; if (o.say) L.say(o.say); L.round(p.x, p.z, o.r || 3, tell); P.pose({ bend: 22, nod: 26, turn: 0, tilt: 0, roll: 0, rise: 0, twist: a * .5, ...o.pose }, .34); yield tell - .5; P.to({ bend: 88, twist: a, rise: -.17, fore: .03, nod: -22, turn: 0, roll: 0 }, .5, 'in'); const h = P.scale; for (const [s, q] of [['L', 1], ['R', -1]]) P.hold(s, { x: P.x + Math.sin(w) * h * .52 + Math.cos(w) * q * h * .36, y: h * .06, z: P.z + Math.cos(w) * h * .52 - Math.sin(w) * q * h * .36 }, .55, 'soft'); P.to({ pL: 1, pR: 1, fL: .05, fR: .05 }, .4); yield .5;
+  L.hitRound(p.x, p.z, o.r || 3, o.k || .9, {}); L.thud(p.x, p.z, (o.r || 3) * .8, .7); for (const k of ['head', 'handL', 'handR']) L.parts[k]?.open(o.sec || 4.5, k === 'head' ? o.weak ?? 40 : 10); yield o.sec || 4.5; void S; void C; void G;
+}
+/** Blood runs out of him, for as long as it lasts. */
+export function bleed(L, x, z, k = 1, sec = 4) { const G = L.G; let n = 0; G.every(sec, .35, () => { n++; const a = rnd(0, 6.28), r = n * .32 * k; G.stage.gore.splat(x + Math.cos(a) * r, z + Math.sin(a) * r, 2.4 * k, 2.4 * k, undefined, SPLAT.pool + (Math.random() * 3 | 0), .9); G.fx.p.burst(x, .8, z, { n: 5, r: .8, up: 1.4, v: [1, 3.4], s: [.07, .16], c: [.28, .02, .015], life: [.5, .9], t: T.drop, add: 0, g: 12, land: 3 }); }); }
+export const dust = (G, x, z, r = 3, n = 24, c = [.15, .12, .09]) => G.fx.p.burst(x, .2, z, { n, flat: true, r: [r * .3, r], v: [.5, 2.2], vy: [.5, 2], s: [.6, 1.5], s1: 2.4, c, a: .55, life: [.8, 2], t: [1, 2, 3], add: 0, d: 2, lit: 1 });
+export { M, T, SPLAT, rnd, clamp, hyp, REST };
+export const ahead = (P, d, side = 0) => ({ x: P.x + Math.sin(P.yaw) * d + Math.cos(P.yaw) * side, z: P.z + Math.cos(P.yaw) * d - Math.sin(P.yaw) * side });
+/** What nearly every one of them has: two knees, two hands, a head. n: a number behind the names, where there are two of him. */
+export function limbs(L, P = L.P, n = '', knees = true) { if (knees) for (const s of 'LR') L.part('knee' + s + n, { P, r: 1.5, low: true, at: (v) => P.world(P.knee[s].x, .14 + P.knee[s].y, P.knee[s].z + .04, v) }); for (const s of 'LR') L.part('hand' + s + n, { P, r: 1.2, at: (v) => P.at('hand' + s, v) }); L.part('head' + n, { P, r: 1.4, weak: 35, at: (v) => P.at('head', v) }); }
+/** He turns to whoever is there, and comes nearer on his knees if that one keeps away. */
+export function* turnTo(L, P = L.P, near = 10, sec = 1.1) { const h = L.h; P.face(L.yawTo(h, P), sec); yield sec; if (hyp(h.x - P.x, h.z - P.z) > near) { const s = P.side = P.side === 'L' ? 'R' : 'L', p = ahead(P, 4.6, P.knee[s].x * P.scale); L.round(p.x, p.z, 2.4, 1.45); P.step(3.1, 2.3, s); yield 2.3; } }
+export const knees = (L) => { L.onKnee = (B, x, z) => { L.hitRound(x, z, 2.4, .9); L.thud(x, z, 2.3, .9); }; };
+/** A spot of floor that hurts whoever stands in it. */
+export function foul(L, x, z, r, sec, c, o = {}) { const G = L.G; G.fx.m.add({ type: M.blob, x, z, r: r * 1.05, c, a: .8, life: sec, fout: .15, add: 0 }); G.fx.m.add({ type: M.select, x, z, r: r * 1.12, y: .08, c: c.map((v) => v * 4), a: .5, life: sec, fout: .1 }); let e = 0; G.every(sec, .2, () => { if (L.over) return; G.fx.p.burst(x, .1, z, { n: 1, flat: true, r: [0, r], v: .1, vy: [.4, 1.1], s: [.15, .35], s1: .5, c: c.map((v) => v * 2.4), a: .5, life: [.6, 1.1], t: o.t ?? T.bubble, add: 0 }); if ((e += .2) >= .6) { e = 0; for (const u of G.friends) if (!u.dead && hyp(u.x - x, u.z - z) < r) L.bite(u, o.k || .16, 0, 1, { el: o.el || 'poison', dot: true, slow: o.slow }); } }); }
+/** Many small rounds about the hero, one after the other. */
+export function* rain(L, n, r, o = {}) { const G = L.G; for (let i = 0; i < n; i++) { const a = L.ahead(.4), p = i ? L.inside(a.x + rnd(-4, 4), a.z + rnd(-4, 4)) : a, t = o.tell || 1.05; L.round(p.x, p.z, r, t); L.after(t, () => { L.hitRound(p.x, p.z, r, o.k || .6, { el: o.el }); o.land?.(p); }); yield o.gap || .3; } yield (o.tell || 1.05); void G; }
+/** The end of every one of them has the same weight: up once more, and then down; he lies within two and a half seconds. What each does besides is his own. o: to (pose), side */
+export function* down(L, o = {}) { const G = L.G, P = o.P || L.P; for (const q of 'LRAB') P.let(q, .3); P.to({ bend: -6, nod: -26, twist: 0, roll: 0, rise: 0 }, .8, 'out'); if (o.say) L.say(o.say); yield 1; P.to({ bend: 98, rise: -.31, fore: .06, nod: -4, roll: 14, twist: 0, tilt: 12, ...o.to }, 1.3, 'in'); for (const [s, q] of [['L', 1], ['R', -1]]) { const p = ahead(P, 4.6, q * 2.8); if (!o.free) P.hold(s, { x: p.x, y: P.scale * .05, z: p.z }, 1.25, 'in'); } P.to({ pL: 1, pR: 1, fL: .2, fR: .2 }, 1); yield 1.28; const c = ahead(P, 4.4); L.spot = ahead(P, 2.6, 5.4); L.thud(c.x, c.z, 5.5, 1.3); dust(G, c.x, c.z, 7, 60); G.hitstop?.(.1); L.bloody(c.x, 1.2, c.z, 2.6); L.bloody(c.x + 1.6, 1, c.z - 1, 2); P.at('head', G.va); bleed(L, G.va.x, G.va.z, 1.3, 5); yield 1.4; P.alive = 0; }

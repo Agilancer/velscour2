@@ -18,7 +18,7 @@ export class Focus {
   list(root) { return [...root.querySelectorAll(WHAT)].filter((e) => this.seen(e) && this.free(e)); }
   /** Where one begins: with the first thing inside, not with the way out. */
   first(root) { const L = this.list(root); return L.find((e) => e.matches('.on, [aria-current]') && !e.closest('header, .tabs, .segs')) || L.find((e) => e.closest('.in') && !e.closest('header')) || L.find((e) => !e.matches('.x')) || L[0]; }
-  take(e, quiet) { if (!e) return; this.e = e; this.went = performance.now(); e.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); if (!quiet) this.hud.app.audio.play('ui', .25); }
+  take(e, quiet) { if (!e) return; this.e = e; this.went = performance.now(); e.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); if (!quiet) this.hud.app.audio.play('focus', .3); }
   /** One step: the nearest thing that way, and rather straight ahead than aslant. */
   go(root, dx, dy) {
     if (!this.e?.isConnected || !this.seen(this.e)) { this.settle(root); if (this.e) return; }

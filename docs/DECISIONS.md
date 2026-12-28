@@ -84,6 +84,20 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** The old smith stays behind `?smith=0` until the critics have seen the new one.
 - **S** Who touches sees: the line between two middles may be cut by a corner while they stand breast to breast, and both would wait for ever.
 
+## Sound
+- **S** A recording goes before an instrument made in the browser, but the instrument stays: new skills, foes and lands have a sound without waiting for a pack, and a clip still on its way is never a silence.
+- **S** The loudness of a clip is measured against what it replaces, not taken from the pack.
+
 ## Words and papers
 - **S** One guide per craft in `docs/style/`, one state file per large job in `docs/briefs/*_state.md`, one list of what is next (`HANDOFF.md`, 10), one of what is wrong (`HANDOFF.md`, 11).
 - **S** Nothing in the repository names a model of any AI, the owner's person or an account: the repository is public.
+
+## Quests and the story
+- **S** Velscour is a man who was put on a chair for one night by twelve lords who never came back for him, and who has answered every prayer since, word for word. So every land's horror is somebody's granted wish, and nobody who asked is a villain. Why: the owner wants riveting people, and a Demon Lord who is merely evil has nothing to say in the last hour.
+- **S** He is brought down by a rota. Everybody one has helped puts a name and an hour on a tablecloth, and at the end they come and hold his twelve chains, an hour each. So side quests are not beside the story: they are the army.
+- **O** No quest sends anybody nine miles to kill one man and walk back. What cannot end on the spot ends by post.
+- **S** The deed before the words. Round one of the critics refused about four in ten, and nearly always for one reason: it was read out and not played. Since then every quest has something that can go wrong in the player's hands.
+- **S** Every choice decides itself after eleven seconds, with the answer this hero would give; taking part pays a quarter more and is never needed. The game plays itself, stories too.
+- **S** Quests for lands that are not built yet lie finished in their books. They open by themselves on the day the place can be walked (`playable` in `src/quest/ledger.js`). Whoever builds a land finds its quests waiting.
+- **S** Whoever has a name fights by one rule of their own, and says it when they rise.
+- **S** The hero is *you*, says little, never jokes and has no sex: twenty heroes speak the same lines.

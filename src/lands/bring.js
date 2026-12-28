@@ -10,6 +10,7 @@ import { SKY } from '../render/weather.js';
 import { learn } from '../anim/creatures.js';
 import { learnDeeds, needs } from '../game/strikes.js';
 import { PLACES } from '../data/places.js';
+import { DENS } from './lairs/index.js';
 import { teach, instruments } from '../audio/audio.js';
 /** kit -> its folder. One line for each. */
 export const LATER = {
@@ -25,6 +26,7 @@ export const LATER = {
   charcoal_camp: () => import('./charcoal_camp/index.js'),
   trial_glades: () => import('./trial_glades/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
+  bellmourn: () => import('./bellmourn/index.js'),
   lantern_eaves: () => import('./lantern_eaves/index.js'),
   sunscorch_oasis: () => import('./sunscorch_oasis/index.js'),
   ninth_bell: () => import('./ninth_bell/index.js'),
@@ -32,6 +34,8 @@ export const LATER = {
   alchemist_cellars: () => import('./alchemist_cellars/index.js'),
   serpent_sepulcher: () => import('./serpent_sepulcher/index.js'),
   black_wood: () => import('./black_wood/index.js'),
+  throne_above: () => import('./throne_above/index.js'),
+  ...DENS,
   reedmaze: () => import('./reedmaze/index.js'),
   leechwater: () => import('./leechwater/index.js'),
   sunken_village: () => import('./sunken_village/index.js'),
@@ -45,6 +49,22 @@ export const LATER = {
   moon_eater_hunt: () => import('./moon_eater_hunt/index.js'),
   fairy_ring: () => import('./fairy_ring/index.js'),
   heart_of_forest: () => import('./heart_of_forest/index.js'),
+  red_canyon_tombs: () => import('./red_canyon_tombs/index.js'),
+  salt_flats: () => import('./salt_flats/index.js'),
+  sunscar_citadel: () => import('./sunscar_citadel/index.js'),
+  gypsum_sea: () => import('./gypsum_sea/index.js'),
+  copper_ziggurat: () => import('./copper_ziggurat/index.js'),
+  drowned_precipice: () => import('./drowned_precipice/index.js'),
+  flooded_crypts: () => import('./flooded_crypts/index.js'),
+  mire_mother_hunt: () => import('./mire_mother_hunt/index.js'),
+  ten_floodgates: () => import('./ten_floodgates/index.js'),
+  hexenmere: () => import('./hexenmere/index.js'),
+  regents_chair: () => import('./regents_chair/index.js'),
+  caravan_road: () => import('./caravan_road/index.js'),
+  golden_expanse: () => import('./golden_expanse/index.js'),
+  emerald_mirage: () => import('./emerald_mirage/index.js'),
+  pyramid_khepra: () => import('./pyramid_khepra/index.js'),
+  red_erg: () => import('./red_erg/index.js'),
   gallowmarsh: () => import('./gallowmarsh/index.js'),
   blackfen_hold: () => import('./blackfen_hold/index.js'),
   swamp_abbey: () => import('./swamp_abbey/index.js'),

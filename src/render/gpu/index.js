@@ -14,16 +14,32 @@ import { shade } from './shade.js';
 import { Flow } from './flow.js';
 import { Swarm } from './swarm.js';
 import { outline } from './outline.js';
+import { Cluster } from './cluster.js';
+import { Cast } from './cast.js';
+import { Shafts } from './shafts.js';
+import { Deep } from './deep.js';
+import { squeeze, again } from './squeeze.js';
+import { smooth, ahead } from './smooth.js';
 import { Cull } from './cull.js';
 
-export async function renderer(canvas) {
+const device = async () => {
   const WANT = ['core-features-and-limits', 'timestamp-query', 'float32-filterable', 'rg11b10ufloat-renderable', 'depth-clip-control', 'clip-distances', 'indirect-first-instance', 'texture-compression-bc', 'texture-compression-etc2', 'texture-compression-astc'];      // not everything the card offers: some of it (16 bit floats in shaders) wants a compiler of its own that is not always there, and then no device is given at all
-  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), device = await adapter.requestDevice({ requiredFeatures: WANT.filter((f) => adapter.features.has(f)), requiredLimits: { maxVertexBuffers: adapter.limits.maxVertexBuffers, maxVertexAttributes: adapter.limits.maxVertexAttributes } });      // a herd of many has eleven buffers for each point; eight are promised, most cards give more
-  const R = new T.WebGPURenderer({ canvas, device, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R._getFallback = null;      // three would quietly go on with a WebGL2 of its own; ours is the better one, and the reason is worth knowing
-  await R.init(); return R;
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!adapter) throw new Error('no adapter'); return adapter.requestDevice({ requiredFeatures: WANT.filter((f) => adapter.features.has(f)), requiredLimits: { maxVertexBuffers: adapter.limits.maxVertexBuffers, maxVertexAttributes: adapter.limits.maxVertexAttributes } });      // a herd of many has eleven buffers for each point; eight are promised, most cards give more
+};
+export async function renderer(canvas) {
+  const R = new T.WebGPURenderer({ canvas, device: await device(), antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R._getFallback = null;      // three would quietly go on with a WebGL2 of its own; ours is the better one, and the reason is worth knowing
+  await R.init(); return smooth(R);
+}
+
+/** The card is gone (a driver that fell over, a laptop that changed cards): the same renderer on the same canvas gets a new one. All it had on the old card is forgotten, and made anew from what the game still holds as soon as it is
+ *  drawn again; what was only on the card (rendered pictures, blood, drops) begins empty: stage.lostContext and restoreContext see to that. It stays the same object, so whoever holds it need not hear of it. */
+async function revive(R) {
+  const old = R.backend, D = await device(), quietly = (f) => { try { f(); } catch { /* it lies on a card that is gone */ } }; for (const k of ['_animation', '_objects', '_geometries', '_attributes', '_pipelines', '_nodes', '_bindings', '_renderLists', '_bundles', '_renderContexts', '_textures']) quietly(() => R[k].dispose()); quietly(() => R.lighting.dispose()); quietly(() => old.device.destroy());
+  R.backend = new old.constructor({ ...old.parameters, device: D }); R.lighting = new R.lighting.constructor(); R._quadCache.clear(); R._frameBufferTargets.clear(); R._cacheShadowNodes = new WeakMap(); R._compilingComputeNodes = new WeakMap(); R._pmremGenerator = R._currentRenderContext = R._currentRenderBundle = R._currentSourceMaterial = R._compilationPromises = R._precompilationState = R._renderTarget = null; R._callDepth = -1;
+  R._initPromise = null; R._initialized = R._isDeviceLost = false; await R.init(); return smooth(R);
 }
 
 /** What metal mirrors is taken from a ball of sky: the twin of the one in stage.js. */
 const sky = (M) => { const m = new T.NodeMaterial(); m.side = T.BackSide; const a = new T.Color(M.sky), b = new T.Color(M.ground); m.fragmentNode = tsl.vec4(tsl.mix(tsl.vec3(b.r, b.g, b.b).mul(.5), tsl.vec3(a.r, a.g, a.b).mul(1.5), tsl.smoothstep(-.15, .6, tsl.positionLocal.normalize().y)), 1); return m; };
 
-export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted, Flow, Swarm, Cull };
+export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted, ahead, revive, Cluster, Cast, Shafts, Deep, squeeze, again, Flow, Swarm, Cull };

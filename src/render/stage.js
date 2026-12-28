@@ -40,7 +40,7 @@ export class Stage {
     if (this.phone && this.Q === QUALITY.high) this.Q = { ...this.Q, tex: 512, msaa: 2, shadow: 1536, gore: 1024 };
     const Q = this.Q, R = this.R = GPU.on && GPU.R.domElement === canvas ? GPU.R : new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); this.gpu = !!R.isWebGPURenderer; R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false;
     surface.gridTex = Q.grid; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(27, 1, 3, 90); this.yaw = Math.PI / 4; this.pitch = .90; this.zoom = 1; this.at = new THREE.Vector3(); this.shake = 0; this.kick = new THREE.Vector3(); this.t = 0; this.hurt = 0; this.slow = 1; this.aim = new THREE.Vector3(); this.punch = 0;
-    this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); this.post = new Post(R, Q);
+    this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); if (GPU.has('cast') && GPU.has('cluster')) this.cast = new GPU.Cast(this); this.post = new Post(R, Q); this.post.stage = this;
     const moon = this.moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(Q.shadow, Q.shadow); const c = moon.shadow.camera; c.near = 1; c.far = 60; c.left = c.bottom = -17; c.right = c.top = 17; moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 2.4; moon.shadow.getFrustum().flat = true; this.rise = 0; this.was = new THREE.Vector3(1e9, 0, 0); this.S.add(moon, moon.target); this.moonDir = new THREE.Vector3(-.45, .8, -.28).normalize();
     this.hemi = new THREE.HemisphereLight('#37456a', '#1a1210', .55); this.S.add(this.hemi); this.S.matrixWorldAutoUpdate = true;
     addEventListener('resize', this.fit = () => {
@@ -50,7 +50,7 @@ export class Stage {
   }
   async load(base = '') {
     const [fx, splat] = await Promise.all([texture(base + 'assets/tex/fx.webp', { repeat: false }), texture(base + 'assets/tex/splat.webp', { repeat: false })]); Particles.amount = this.Q.amount; const add = (o) => { this.S.add(o.mesh); return o; };
-    this.gore = new Gore(this.R, splat, this.Q.gore);  this.fx = { p: add(new Particles(fx, this.Q.parts)), m: add(new Marks()), b: add(new Beams()), t: add(new Trails()), f: new Forms(this.S), a: add(new Arcs()), s: add(new Sigils(fx)), r: add(new Strands()), T, M, B }; if (GPU.has('swarm')) { this.fx.p.swarm = new GPU.Swarm(this.R, this.Q.name, this.gore.flow, this.post.main.depthTexture); this.S.add(this.fx.p.swarm.mesh); } this.fx.p.onLand = (x, z, vx, vz, s) => { const v = Math.hypot(vx, vz), a = Math.atan2(vx, vz); this.gore.splat(x, z, s * 3.4, s * (3.4 + v * 1.1), -a, SPLAT.drop + (Math.random() * 4 | 0), .55 + Math.random() * .35); }; return this;
+    this.gore = new Gore(this.R, splat, this.Q.gore);  this.fx = { p: add(new Particles(fx, this.Q.parts)), m: add(new Marks()), b: add(new Beams()), t: add(new Trails()), f: new Forms(this.S), a: add(new Arcs()), s: add(new Sigils(fx)), r: add(new Strands()), T, M, B }; if (GPU.has('swarm')) { this.fx.p.swarm = new GPU.Swarm(this.R, this.Q.name, this.gore.flow, this.post.main.depthTexture); this.S.add(this.fx.p.swarm.mesh); } if (this.gpu) { this.fx.f.set('orb', 0); this.fx.f.set('orb', 1); }      /* one of either kind stands ready, so that its shader is there before the first spell */ this.fx.p.onLand = (x, z, vx, vz, s) => { const v = Math.hypot(vx, vz), a = Math.atan2(vx, vz); this.gore.splat(x, z, s * 3.4, s * (3.4 + v * 1.1), -a, SPLAT.drop + (Math.random() * 4 | 0), .55 + Math.random() * .35); }; return this;
   }
   size(w = innerWidth, h = innerHeight) {
     if (!(w > 0 && h > 0) || this.lost) return;
@@ -86,19 +86,19 @@ export class Stage {
   lostContext() {
     this.lost = true;
     const post = this.post;
-    for (const t of [post.main, post.fog, post.lines.mask, ...post.chain, ...post.up, this.gore?.rt, this.moon.shadow.map, this.envRT, ...(this.side?.values() || []), ...(this.book?.rt || [])]) t?.dispose();
+    for (const t of [post.main, post.fog, post.lines.mask, post.shafts?.raw, post.deep?.raw, post.deep?.out, ...post.chain, ...post.up, this.gore?.rt, this.moon.shadow.map, this.envRT, ...(this.side?.values() || []), ...(this.book?.rt || [])]) t?.dispose();
     this.side?.clear(); this.envRT = this.land = this.moon.shadow.map = null;
     this.pm?.dispose(); this.pm = null;
   }
   restoreContext() {
     this.lost = false;
     this.R.setRenderTarget(null);
-    this.gore?.clearAll(); this.R.shadowMap.needsUpdate = true;
+    this.gore?.clearAll(); this.R.shadowMap.needsUpdate = this.moon.shadow.needsUpdate = true;
     if (this.mooded) { this.mood(this.mooded); if (this.asideMood) this.aside(this.asideMood); }
     this.size();
   }
   /** Build the programs a new thing needs without stopping the game; resolves when they are there. */
-  ready(o) { if (this.lost) return Promise.resolve(); const R = this.R, was = R.getRenderTarget(); R.setRenderTarget(this.post.main); let p; try { p = R.compileAsync(o, this.C, this.S); } catch { p = Promise.resolve(); } R.setRenderTarget(was); return p.catch(() => {}); }
+  ready(o = this.S) { if (this.lost) return Promise.resolve(); if (this.gpu) return GPU.ahead(this.R, o, this.C, this.S, this.post.main, o === this.S && [...(this.gore?.flow?.kernels || []), ...(this.fx?.p.swarm?.kernels || [])]).catch(() => {}); const R = this.R, was = R.getRenderTarget(); R.setRenderTarget(this.post.main); let p; try { p = R.compileAsync(o, this.C, this.S); } catch { p = Promise.resolve(); } R.setRenderTarget(was); return p.catch(() => {}); }
   /** Shake the ground (0..1), at a place: far away is felt less. */
   quake(k, x, z) { if (x !== undefined) k *= clamp(1.25 - Math.hypot(x - this.at.x, z - this.at.z) / 16); this.felt = Math.max(this.felt || 0, k); /* what a controller passes on to the hands, also where the picture is to stand still */ k *= this.shaky ?? 1; this.shake = Math.min(1, Math.max(this.shake, k)); }
   /** Where a point of the screen (css pixels) meets the floor, in the flat world. Where there are stairs: the first ground the ray comes to. */
@@ -112,7 +112,7 @@ export class Stage {
   }
   /** Move every light, stain and spark on by dt, without drawing. */
   age(dt) {
-    this.t += dt; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, (this.yard || this.at).x, (this.yard || this.at).z); const F = this.fx; F.p.update(dt); if (!this.hushed) { F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); } this.hurt *= Math.exp(-3.4 * dt);
+    this.t += dt; if (this.gpu) GPU.rush = (this.aged = (this.aged || 0) + 1) > 3; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, (this.yard || this.at).x, (this.yard || this.at).z); const F = this.fx; F.p.update(dt); if (!this.hushed) { F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); } this.hurt *= Math.exp(-3.4 * dt);
   }
   /** The deeds of the land stand still and out of the picture (the bag): a blessing follows the hero, and no flake of it may hang before what they wear. Dust and sparks go on. */
   hush(on) { if (!on === !this.hushed) return; this.hushed = on; const F = this.fx; for (const k of 'mbtasr') F[k].mesh.visible = !on; for (const s of F.f.sets.values()) s.m.visible = !on && s.n > 0; }
@@ -121,7 +121,7 @@ export class Stage {
     WORLD.uHero.value.set(x, y, z); const v = this._s ||= new THREE.Vector3(), e = this.R.domElement; const h = LIFT.at(x, z), w = v.set(x, y + h + 1, z).applyMatrix4(this.C.matrixWorldInverse).z * -1; v.set(x, y + h + 1, z).project(this.C); WORLD.uSeen.value.set((v.x * .5 + .5) * e.width, (v.y * .5 + .5) * e.height, 1.2 * this.C.projectionMatrix.elements[5] / w * e.height / 2, w);
   }
   render(dt) {
-    if (this.lost) return;
-    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); this.post.render(this.S, this.C, this.lights, dt); this.fx.p.swarm?.saw(this.C);
+    if (this.lost) return; if (this.gpu) { this.aged = 0; this.R.updateFrame(); this.R.soft = !!this.live; }      // live: the game runs by itself (main.js), and no picture waits for a shader (gpu/smooth.js)
+    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; this.cast.run(dt); }      /* the lamps' shadows want everybody where they are now; three need not do it again */ this.lights.cluster?.run(); this.post.render(this.S, this.C, this.lights, dt); this.S.matrixWorldAutoUpdate = true; this.fx.p.swarm?.saw(this.C); if (this.gpu) this.R.soft = false;
   }
 }

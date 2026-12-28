@@ -63,7 +63,7 @@ export class Powers {
   // ------------------------------------------------------------------------------------------- the doing (names as in DO)
   heal(c, a) { this.h.G.mend(this.h, this.h.hpMax * a / 100, a < 4, 'power'); }
   mana(c, a) { const h = this.h; h.mp = Math.min(h.mpMax, h.mp + h.mpMax * a / 100); }
-  ward(c, a) { const h = this.h, was = h.ward || 0; h.ward = Math.min(h.wardMax + h.hpMax * (this.F.has('wardhold') ? 1 : .4), was + h.hpMax * a / 100); if (was < 1 && h.ward > h.hpMax * .06) h.G.fx.m.add({ type: M.ring, x: h.x, z: h.z, r: 1.3, c: [.5, .9, 1.6], life: .4 }); }
+  ward(c, a) { const h = this.h, was = h.ward || 0; h.ward = Math.min(h.wardMax + h.hpMax * (this.F.has('wardhold') ? 1 : .4), was + h.hpMax * a / 100); if (was < 1 && h.ward > h.hpMax * .06) { h.G.fx.m.add({ type: M.ring, x: h.x, z: h.z, r: 1.3, c: [.5, .9, 1.6], life: .4 }); h.G.sound('ward_up', h.x, h.z, .35); } }
   cool(c, a) { const h = this.h; for (const k in h.cds) if (h.cds[k] > 0) h.cds[k] -= a; }
   echo(c, a) { if (c.k?.kind) this.again_(c.k, a, c.t || c.u, c.x, c.z, .16); }
   burst(c, a) { const u = c.u || this.h, G = this.h.G, x = u.x, z = u.z, el = c.el || 'blood', v = this.worthOf(c, a); G.after(.07, () => { G.vfx.boom(x, z, 2.3, el, .7); G.circle(this.h, x, z, 2.5, (q) => { if (q !== u) this.strike(q, v, el, { knock: 2 }, q.x - x, q.z - z); }); }); }
@@ -112,7 +112,7 @@ export class Powers {
   /** Harm on its way to the hero, after armour. Gives back what is felt now. */
   soak(d) {
     const h = this.h, F = this.F; if (F.has('mindshield') && h.mp > 1) { const s = d / 3, m = Math.min(h.mp, s / h.hpMax * h.mpMax * 1.1); h.mp -= m; d -= m / 1.1 / h.mpMax * h.hpMax; } if (F.has('debt')) { this.owed += d / 2; d /= 2; }
-    if (h.ward > 0) { const w = Math.min(h.ward, d); h.ward -= w; d -= w; if (h.ward < 1) { h.ward = 0; h.G.vfx.p.burst(h.x, 1.1, h.z, { n: 18, v: [2, 5], r: .6, s: [.05, .13], c: [.6, 1.3, 2.4], life: [.3, .7], t: T.ice, g: 8, land: 3 }); h.G.sound('shatter', h.x, h.z, .4); this.fire('wardgone', {}); } } return d;
+    if (h.ward > 0) { const w = Math.min(h.ward, d); h.ward -= w; d -= w; if (h.ward < 1) { h.ward = 0; h.G.vfx.p.burst(h.x, 1.1, h.z, { n: 18, v: [2, 5], r: .6, s: [.05, .13], c: [.6, 1.3, 2.4], life: [.3, .7], t: T.ice, g: 8, land: 3 }); h.G.sound('ward_down', h.x, h.z, .4); this.fire('wardgone', {}); } } return d;
   }
   /** Would die. Does not, once a minute. */
   second() { const h = this.h, G = h.G; if (!this.F.has('secondheart') || (this.heart || 0) > G.t) return false; this.heart = G.t + 60; h.hp = h.hpMax * .5; h.safe = 1.2; h.dots.length = 0; G.vfx.nova(h.x, h.z, 6, 'blood', 1.4); G.vfx.pillar(h.x, h.z, 2, 'blood', 1); G.banner('The second heart', '#ff5a4a', 1); G.sound('gib', h.x, h.z, .8); for (const u of this.near(6)) { G.shove(u, u.x - h.x, u.z - h.z, 12); G.afflict(u, 'stun', 100, 1.5); } return true; }

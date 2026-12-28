@@ -354,7 +354,7 @@ export default {
       [.33, { root: [-.12, .05, .02], kR: [.20, .46, .26], hips: [-6, -14, 8], spine: [-2, 4, -2], chest: [-12, 4, -2], look: [-4, 0, 0], aR: [.50, .16, .85], fR: [.10, .64, .76], hR: [.04, .99, .10], aL: [.80, -.40, .45], fL: [.50, .20, .84] }],
       [.44, { low: 1, root: [.0, -.20, .16], kL: [.09, 0, .10], kR: [.14, 0, .34], hips: [20, 6, 0], spine: [30, 6, 0], chest: [14, 6, 0], look: [16, 0, 0], aR: [.40, -.62, .68], fR: [.0, -.30, .95], hR: [.02, 1, .0], aL: [.60, -.80, .06], fL: [.30, -.86, .40], hL: [.2, .7, .7] }, 'i'],
       [.54, { still: 1, low: 1, root: [.0, -.18, .14] }],
-      [.80, { root: [.0, .04, .02], kL: S.kL, kR: [.12, 0, .06, 10], hips: [-6, -6, 0], spine: [2, 4, 0], chest: [-12, 4, 0], look: [-18, 0, 0], aL: [.66, .10, .74], fL: [.10, .24, .97], hL: [0, 1, .06], aR: S.aR, fR: S.fR, hR: S.hR }],
+      [.80, { root: [.0, .04, .02], kL: S.kL, kR: [.12, 0, .06], hips: [-6, -6, 0], spine: [2, 4, 0], chest: [-12, 4, 0], look: [-18, 0, 0], aL: [.66, .10, .74], fL: [.10, .24, .97], hL: [0, 1, .06], aR: S.aR, fR: S.fR, hR: S.hR }],
       [.98, { root: [-.01, -.12, .02], kR: S.kR, hips: [4, -14, 0], look: [-8, 4, 0], aL: S.aL, fL: S.fL }]], { full: true, foot: [[-1, .14], [.43, 9, [.30, .50]]] }),
     // he takes hold of the weather with both hands: flung open on his toes, and it goes through him from the pole to the idol, once, twice, a third time that lifts him, and he throws what is left of it at his own feet
     'Avatar of Storms': A(1.90, [[.24, 'whoosh'], [.44, 'cast']], [

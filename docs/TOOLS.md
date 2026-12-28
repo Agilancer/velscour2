@@ -1384,6 +1384,14 @@ Does an arm flicker? How far forearm and hand turn from one picture to the next,
   node tools/tests/whips.mjs [heroes] [lim=70: degrees a sixtieth of a second]
 ```
 
+### `tools/tests/whole.mjs`
+
+```text
+Is every hero whole at every moment of every deed? One number that is not a number (a foot written with four numbers between feet of three) and he is gone from the picture until he dies.
+  node tools/tests/whole.mjs [heroes: all]          no browser, half a minute for all twenty; every clip, every skill, both signs, at 30 and at 60 pictures a second
+Found on 28 December 2026 by armoury.js ("reaches Infinity m"): the Totem Master's Earthen Wall.
+```
+
 ### `tools/tests/world.mjs`
 
 ```text

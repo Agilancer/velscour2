@@ -36,7 +36,7 @@ function compile(clip, rig) {
     const mir = name === 'arms' || name === 'fores' || name === 'hands' || name === 'feet';          // both sides at once
     for (const ch of mir ? { arms: ['aL', 'aR'], fores: ['fL', 'fR'], hands: ['hL', 'hR'], feet: ['kL', 'kR'] }[name] : [name]) {
       const c = rig.ci[ch]; if (c === undefined) continue;
-      let k = tr.find((x) => x.c === c); if (!k) tr.push(k = { c, t: [], v: [], e: [], at: clip.late?.[ch] ?? clip.late?.[name], to: clip.soon?.[ch] ?? clip.soon?.[name] }); const p = pose[name]; k.t.push(t); k.v.push(...(p === null ? [NaN, NaN, NaN] : typeof p === 'number' ? [p, 0, 0] : p)); k.e.push(EASE[ease]);
+      let k = tr.find((x) => x.c === c); if (!k) tr.push(k = { c, t: [], v: [], e: [], at: clip.late?.[ch] ?? clip.late?.[name], to: clip.soon?.[ch] ?? clip.soon?.[name] }); const p = pose[name]; k.t.push(t); k.v.push(...(p === null ? [NaN, NaN, NaN] : typeof p === 'number' ? [p, 0, 0] : p.length > 3 ? p.slice(0, 3) : p)); k.e.push(EASE[ease]);
     }
   }
   for (const k of tr) if (k.v.some(Number.isNaN)) { k.w = k.t.map((_, i) => +!Number.isNaN(k.v[i * 3])); const n = k.t.length; for (let i = 0; i < n; i++) if (!k.w[i]) { let j = i; while (j < n && !k.w[j]) j++; if (j >= n) { j = i; while (j >= 0 && !k.w[j]) j--; } for (let c = 0; c < 3; c++) k.v[i * 3 + c] = j < 0 ? 0 : k.v[j * 3 + c]; } }

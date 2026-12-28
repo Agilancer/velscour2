@@ -74,3 +74,13 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 
 **Next step:** `node tools/review/bench.mjs <dir> paladin rows=film clips=swing1,swing2,swing3`, look, correct. If a rewritten file turns out worse than before, the old one is `git show origin/main:src/anim/own/<hero>.js`.
 **The Rogue's helper had just found**: her arms are told to end in the stand, but in the pictures they do not; something later in the rig moves them. Measure the last pictures of a deed.
+
+## The Dragoon's blows, 2026-12-28 (branch `claude/pose-deeds`)
+
+Written new in `src/anim/own/dragoon.js` with the words of `dragoon_pike.js`: swing1 to 3, throw, leap, dash, and eighteen skills (Jump, Dragon Dive, Comet Dive, Storm Dive, Dragonfall, Sunfall Lance, Spear Vortex, Lance Barrier, Gungnir, Twin Thrust, Lance Flurry, Sweeping Lance, Skyward Sweep, Phalanx Breaker, Spearstep, Wind Step, Updraft Cyclone, Dragon Breath). [Picture](../look/poses/dragoon_blows.jpg). What was learnt:
+- `BODY.tall` is in centimetres; in metres every arm folds up to its shoulder.
+- Both fists reach the shaft only when the right wrist is near the middle of the chest (`R: [-15, ...]`). `RUN` lets the shaft run forward to its end, else the butt goes through his belly.
+- `front` in rows=film stands a little to his right: a spear that points straight ahead seems to point left in the picture.
+
+Tests: `landed`, `unique --all` and the plain `home` green. Red: `home all=1` 10 of 59 (all still old recordings: raise, Serpent Escort, Storm of Barbs, Bloodfire Nova ...; and Dragonfall 16.6 m/s, new), `inside v=1` 39 of 67 (before 29 of 63; the new ones for a tenth to a third of a second, up to 10 cm, as the shaft is drawn back; walking and running too), `wrists` 4 of 62, `forearm` red (it was written for shields). No critic has seen them.
+Next for him: the other twelve or so signs (raise, guard, pray, Serpent Escort ...), the shaft clear of the trunk in walking and running, then the next hero.

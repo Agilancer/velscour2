@@ -649,6 +649,45 @@ What stands there: **the shed skin**, nine metres high, hood open, the lamps beh
 
 **Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 dies once or twice on auto-play, and once stood 26 s in one spot (25 are allowed). *No critic has seen this place.*
 
+## The Caravan Road: follow the bones
+
+A bare draft. Two dune faces nobody can climb, dust with a low sun behind it, and between them a road of trodden bone from halt to halt: a trough, a grave of carts, a toll, a camp that never got up. **Only here**: the dunes move, and whoever is not in the lee moves with them.
+
+Sand Jackal `v_trek_jackal` (swarm, spits itself in your eyes), Dune Raider `v_trek_raider` (hunter, slides down on a door), Corpse Camel `v_trek_camel` (heavy, bursts), and the **Quiverback Despot** `v_trek_despot`: sends the arrows back that were shot at him, lets the whole fan go up, and at last what they held shut comes open.
+
+**Left out**: the three traders and their stalls in Sunscorch, bone setter, whip driver, skin seller, axle man; that the bones point the way. **Known to be wrong**: the raider rides nothing yet. *No critic has seen this place.*
+
+## The Golden Expanse: it is always noon
+
+A bare draft. Leaf gold on cobalt under a sun straight overhead, causeways of great slabs, obelisks, and the top of a pyramid with a cloud caught on it. **Only here**: it strikes noon, and one has to stand in the shade.
+
+Scarab Heap `v_noon_heap` (swarm, goes under and comes up), Sun Priest `v_noon_priest` (caster, a line of light that turns), Buried Legionary `v_noon_legionary` (guard behind a shield as tall as he), and the **Sun Priest of the Sixth Hour** `v_noon_sunpriest`: the hand of the dial, the twelfth stroke, the sun put out.
+
+**Left out**: the one cloud with its rain, the pyramid on the horizon of every room, sunk standard, gilder, parasol bearer, casing stone, noon runner; the legionary has legs. *No critic has seen this place.*
+
+## The Emerald Mirage: most of it is a snake
+
+A bare draft. The one green place in the sand: palms, sour water, silk tents, a wet light. **Only here**: pools that heal, four breaths long; then they were a snake.
+
+Frond Cobra `v_snake_cobra` (caster, spits in a curve), Scarf Dancer `v_snake_dancer` (hunter, cloth with nobody in it), Sated Guest `v_snake_guest` (heavy, throws himself), and the **Serpent Beneath the Oasis** `v_snake_serpent`: bites where you go, breathes, closes the coil.
+
+**Left out**: that what is not there throws no shadow, the flicker in which one sees it all, gut lute, yoke carrier, pool mouth, date picker, usher. *No critic has seen this place.*
+
+## The Great Pyramid of Khepra: somebody has to roll it
+
+A bare draft. Black burial courts one below the other with great stairs between them, ochre and blue glaze, and a ray that mirrors hand on. **Only here**: turn a mirror, and whoever stands about it burns.
+
+Linen Courtier `v_khep_courtier` (hangs a hand above the floor, ties you), Canopic Guardian `v_khep_jarling` (a jar on four arms), Scarab Knight `v_khep_knight` (bruiser, comes down from above), and **Khepra, Who Rolls the Sun** `v_khep_khepra`: rolls, breaks the ball, burns.
+
+**Left out**: the shaft and its five storeys as one room, doors that open by the beam, floors that wake at once, mirror back, embalmer, wall procession, coffin in coffin, shaft climber; Khepra has no king to the belt and no ball on his hind legs. *No critic has seen this place.*
+
+## The Red Erg: a dusk that has lasted a year
+
+A bare draft. Rust for sand, trench black for whatever stands on it, duckboards, stakes and wire, and the Sting before a sun that sits on the ground. **Only here**, for now: somebody goes on firing.
+
+Trench Dead `v_erg_trenchman` (bent double under a door), Scorpion Rider `v_erg_rider` (hunter, pins your shadow), Long Lookout `v_erg_lookout` (caster with two metres of neck), and the **Scorpion King** `v_erg_king`: the sting that follows, the shears, the shadow that comes over the whole floor.
+
+**Left out**: shadows that can be hurt, real trenches, stretcher pair, shadow tailor, fence man, claw sergeant, flare man; shadows are long, but not ten times the man. *No critic has seen this place.*
 ## The Gallowmarsh Night Mail: signed for by nobody
 
 A bare draft. Nine cars of blue boards and pink tape on a trestle over a black marsh, where gas flames run past below; at the head of them the tank they drink from, which is a gallows. Every half minute a whistle, and the catching arm goes along the train.

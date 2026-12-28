@@ -1071,6 +1071,12 @@ Only some lands, for the tests that go through all of them: LANDS=black_wood,cha
 Whoever has only built a land need not wait for two hundred others; whoever has touched the engine (src/world, src/lands/quick*) must test them all.
 ```
 
+### `tools/tests/songs.js`
+
+```text
+The soundtrack in the running game: every place has its song and every song a place; from one to the next they cross without a hole, a guardian cuts in and lets go, a song begins again after its end, and a missing one is replaced.   node tools/tests/songs.js
+```
+
 ### `tools/tests/sounds.js`
 
 ```text

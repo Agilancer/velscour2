@@ -63,7 +63,22 @@ A new pack, or the two who are missing: `python tools/voices.py <zip>`, then the
 | Comparing | `?sounds=old` plays the game as it was before the pack |
 | A new pack | `python tools/sounds.py <zip>`; it keeps the gains already measured. The WAV masters stay outside the repository |
 
-## A place's song
+## The soundtrack
+
+34 songs of the owner (`assets/audio/ost`), three minutes each. **Which song where: `src/data/songs.js`; how it is played: `src/audio/tune.js`.** The game still only says `audio.music('land')`.
+
+| | Rule |
+|---|---|
+| Whose song | a place's own, else that of a lair or hunt, a town, the land. A new place needs nothing: it has its land's |
+| Who fights | guardian 31, lord of a land, lair or one of the Grateful 32, Velscour 33, the breach 34 |
+| From place to place | 2.2 s of equal power; two places with one song: it goes on |
+| Into a fight, out of it | 0.9 s in; then 2.4 s of quiet, and the place comes back in 4.5 s where it was broken off |
+| Loudness | from the measured LUFS: places -15.5, title and guardians -13, before the slider |
+| Somebody speaks | the music steps back to .6 for as long |
+| At its end | 1.2 s of breath, then from the beginning |
+| Cannot be had, or `?sounds=old` | the made-up song below plays |
+
+## A place's made-up song (what plays without the soundtrack)
 
 One line in `src/data/places.js`: `song: { root, mode, beat, lead, often, drone, drum, bass }`. **No two places share lead, mode, beat and drone.**
 
@@ -97,6 +112,8 @@ Modes are dark (a lowered second or sixth, or whole tones for what is not of thi
 5. Recordings only from what is in `assets/audio` or free to use, with the source noted in `docs/HANDOFF.md`.
 
 ## Checks
+
+`node tools/tests/songs.js` (every place has a song, the crossings have no hole)
 
 `node tools/tests/sounds.js` (no clip missing or left over, the right one at the right moment, no clipping; `part=paper|rules|play|old`) · `node tools/tests/loud.js part=1/3` (as loud as what it replaced)
 

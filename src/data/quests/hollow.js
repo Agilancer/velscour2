@@ -93,7 +93,7 @@ export const QUESTS = [
     yes: 'I will fetch them.', no: 'Not today.',
     steps: [
       { do: 'find', at: 'gallows_road', what: 'w_pit_axe', n: 2, as: 'take', label: 'Axes with a bad grip: {n} of {of}', lines: ['Under the leather is writing: My father taught me iron, end to end.', 'Under this one: He had no time for what I had to say.'] },
-      { do: 'slay', at: 'gallows_road', foe: 'red_bailiff', name: 'A Satisfied Customer', title: 'It has a very good edge', size: 1.35, trait: 'fumbles', rise: 'Best bloody axe I ever had! It took two of my fingers! Look!', fall: 'It turned. It always turns. Look under the leather.', label: 'The third axe is in use', then: [['it', 'And on the third: I wrap them badly, so that he must mend.']] },
+      { do: 'slay', at: 'gallows_road', foe: 'red_bailiff', name: 'A Satisfied Customer', title: 'It has a very good edge', size: 1.35, trait: 'fumbles', rise: 'Best axe I ever had! It took two of my fingers! Look!', fall: 'It turned. It always turns. Look under the leather.', label: 'The third axe is in use', then: [['it', 'And on the third: I wrap them badly, so that he must mend.']] },
       { do: 'give', who: 'npc_weapons', what: 'three axes', label: 'Take the axes to Garrick', lines: [['hero', 'There is writing under the grips.'], 'There is one of his over the door. I meant to mend it.'] } ],
     end: [['it', 'Garrick cuts. It says: He takes the leather off. He looks, one day.'], 'Twelve winters that has hung there.', 'I told everybody that he could not wrap a grip.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Badly Wrapped', slot: 'weapon', text: 'It turns in the hand, so that sooner or later one has to look why.' } },

@@ -141,7 +141,7 @@ export const QUESTS = [
       { do: 'slay', foe: 'grave_lord', name: 'King Ankaru the Courteous', title: 'After you', trait: 'polite', where: 'side', size: 1.35, label: 'Put one of them to bed', rise: 'One would not dream of going first. One insists!', fall: 'How very rude. Oh. It is soft.', then: [['it', 'A niche is open. Somebody with a cup walks up into the sun.'], ['it', 'On the top step stands the cup. It has not been spilt.']] } ],
     end: ['Did they take them?', ['hero', 'One of them lay down. Then he got up, to be polite.'], 'They have it in writing. Each of them is to be the last.', ['hero', 'Does he ever say no?'], 'Not once. I have begun to wish that he would.'],
     pay: { gold: 3, xp: 3, thing: { name: 'Let Me Be the Last', slot: 'ring', text: 'The seal of one of ten kings. All ten were cut by one man, on one day. He is said to have asked whether they had spoken to each other.' } },
-    after: ['Sand in my drawers, up to here. Ten kings bowed, and not one helped.'],
+    after: ['Sand in my smalls, up to here. Ten kings bowed, and not one helped.'],
     book: 'Ten kings stand round one grave in the evenings. One of them has been in it, and will not stop talking about how soft it is.' },
 
   // ================================================================ 5. The Seas: does he know what he is doing?

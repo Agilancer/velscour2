@@ -669,7 +669,7 @@ In the book: *Barty Skerritt stands in salt to the belt. Every evening somebody 
 
 **Perkin Dozen:** ...and six. Quickly. I have until the next one.  
 **Perkin Dozen:** Somebody has to count. I have never dared to see what happens otherwise.  
-**Perkin Dozen:** ...and seven. I have not slept since spring. At four million I wet myself.  
+**Perkin Dozen:** ...and seven. I have not slept since spring. At four million I bit somebody.  
 **Perkin Dozen:** Can you count?
 
 **[ I can count. ]** or [ Not today. ]

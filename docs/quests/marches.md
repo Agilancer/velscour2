@@ -507,7 +507,7 @@ In the book: *At five they call the garrison. Four hundred men answer, in some t
          **Lieutenant Lancelot Fenn:** Tighter than that. It must not look as if we liked it.
    - **[ Play the queen ]** You win him, and he goes home. Then they have only the war left.
       1. **A named foe**: You have won. They take it badly (at No King's Land; Merridew and Sarn, "Four Thousand Games": a Levy of the Dead, who is two)
-         *(rises)* Four thousand games I have lost, you bastard! I was so good at it!
+         *(rises)* Four thousand games I have lost! Four THOUSAND! I was so good at it!
          *(falls)* Your deal.
      at the end: **Ferrers Dashwood:** You won him? With one card? I had both ears on a draw.  
      at the end: **Ferrers Dashwood:** He went home. Somebody else was in his bed. He wants his chair back.

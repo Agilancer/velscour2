@@ -400,7 +400,7 @@ In the book: *Elias Lay makes all his ropes badly now. Nobody in Ninth Bell has 
 **[ I will tell her. ]** or [ Tell her yourself. ]
 
 1. **A named foe**: Find the one who was not washed up (at Wreckers' Cove; Pilling, It Says on His Arm: a Hook Boarder, who goes under)
-   *(rises)* It says Pilling. I am TULLY! Nobody will read past the bloody elbow!
+   *(rises)* It says Pilling. I am TULLY! Nobody will read past the elbow!
    *(falls)* Tell Kate that I was held up.
 2. **Find**: Find the grave with the wrong name (at Ninth Bell Harbour)
    *Flowers in front. Behind, where nobody looks, a fresh slice of plum cake.*

@@ -1123,7 +1123,7 @@ In the book: *Mr and Mrs Rudge are at the top, out of the wind. In the book at t
 
 **Aurelia Quist:** I was first. I left four toes up there.  
 **Frieda Stahl:** I was first. I left five. Hers were small ones.  
-**Aurelia Quist:** Twenty-eight years I have waited for that cow to die first.  
+**Aurelia Quist:** Twenty-eight years I have waited for that old boot to die first.  
 **Frieda Stahl:** My flag is up there. Fetch it, and she will be quiet.
 
 **[ I will fetch the flag ]** or [ Say that it was a draw ]

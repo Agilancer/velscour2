@@ -250,7 +250,7 @@ export const QUESTS = [
     offer: ['Hold still. I do names on arms. Then we know whose body it is.', 'Two drunk friends had each other\'s names done. It was a joke.', 'Both drowned. One washed up, and was buried by his arm.', 'So Ness Pilling waits for a man in the churchyard. Would you tell her?'],
     yes: 'I will tell her.', no: 'Tell her yourself.',
     steps: [
-      { do: 'slay', at: 'wreckers_cove', where: 'far', foe: 'ap_boarder', name: 'Pilling, It Says on His Arm', size: 1.2, trait: 'hides', label: 'Find the one who was not washed up', rise: 'It says Pilling. I am TULLY! Nobody will read past the bloody elbow!', fall: 'Tell Kate that I was held up.' },
+      { do: 'slay', at: 'wreckers_cove', where: 'far', foe: 'ap_boarder', name: 'Pilling, It Says on His Arm', size: 1.2, trait: 'hides', label: 'Find the one who was not washed up', rise: 'It says Pilling. I am TULLY! Nobody will read past the elbow!', fall: 'Tell Kate that I was held up.' },
       { do: 'find', at: 'ninth_bell', what: 't_gravestone', as: 'wash', label: 'Find the grave with the wrong name', lines: ['Flowers in front. Behind, where nobody looks, a fresh slice of plum cake.'] },
       { do: 'stay', who: 'ness_pilling', sec: 12, label: 'Sit with Ness Pilling', lines: ['Sit down. Not there, that is his.', ['hero', 'He is in the churchyard.'], 'I know where he is. I washed him. He had a mole.', 'But Kate Tully had three small ones, and the harbour pays for a body.', 'So I said, poor Kate. And I went home and laid the table.'] } ],
     end: [['ness_pilling', 'On my arm, please. High up, where Kate will not see it.'], 'It hurts more there.', ['ness_pilling', 'Spell it right.']], home: true,

@@ -375,7 +375,7 @@ In the book: *Abner Fluke went nine miles down his own chain, and has stayed. Th
    **Oswald Skim:** A mile further down it would take the skin off you.  
    **Oswald Skim:** Black Tolland owns that mile. He wants the first cup of everything.
 2. **A named foe**: Clear the mile below the town (at The Islands Adrift; Black Tolland, "Owns the Mile Below": a Bosun Grell Halfpint, who is tied to something)
-   *(rises)* My mile! My air! The first cup is mine, or I piss in it!
+   *(rises)* My mile! My air! First cup is mine! And the pot! And the cook!
    *(falls)* I own this mile! And the next! And the. Is that ground?
 3. **In the right order**: Let the town down, valve by valve (at Cloudharbour)
    **Reuben Tapp:** Let the gas out? For a cup of tea?  

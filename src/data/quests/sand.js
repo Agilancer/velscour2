@@ -361,7 +361,7 @@ export const QUESTS = [
   // A man counts every tick of the crater and dares not sleep, because nobody knows what happens if one is missed.  Leaves: one lies awake.  A small trial, in which the hero is the witness.
   // True: the hero loses count in the fight, and it ticks all the same.  Believed: he is mad; or else he is all that holds it.
   { id: 's_tick', name: 'Eleven Million and Six', by: 'perkin_dozen', at: 'black_glass', need: { lvl: 30 },
-    offer: ['...and six. Quickly. I have until the next one.', 'Somebody has to count. I have never dared to see what happens otherwise.', '...and seven. I have not slept since spring. At four million I wet myself.', 'Can you count?'],
+    offer: ['...and six. Quickly. I have until the next one.', 'Somebody has to count. I have never dared to see what happens otherwise.', '...and seven. I have not slept since spring. At four million I bit somebody.', 'Can you count?'],
     yes: 'I can count.', no: 'Not today.',
     steps: [
       { do: 'hold', what: 'h_sacks', sec: 45, where: 'gate', label: 'Count for him while he sleeps', lines: [['perkin_dozen', '...and eight. Yours. Not so loud.'], ['perkin_dozen', 'Mm. Carry one. Mm.'], ['perkin_dozen', 'What? Where are we?']], then: [['hero', 'I lost it when they came.'], ['it', 'The ring went out under the glass without you. Every time.']] },

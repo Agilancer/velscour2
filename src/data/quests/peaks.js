@@ -513,7 +513,7 @@ export const QUESTS = [
   // Two ladies who were each the first on the Summit have spoken of nothing else since, and want the flag.  Leaves: one drinks one's tea.  A comedy of rank, toes, and a cup held out.
   // True: a porter was there before either, to put the kettle on, and they left him to pack up.  Believed: one of them is lying.
   { id: 'p_first', name: 'First to the Top', by: 'aurelia_quist', at: 'snowy_summit',
-    offer: ['I was first. I left four toes up there.', ['frieda_stahl', 'I was first. I left five. Hers were small ones.'], 'Twenty-eight years I have waited for that cow to die first.', ['frieda_stahl', 'My flag is up there. Fetch it, and she will be quiet.']],
+    offer: ['I was first. I left four toes up there.', ['frieda_stahl', 'I was first. I left five. Hers were small ones.'], 'Twenty-eight years I have waited for that old boot to die first.', ['frieda_stahl', 'My flag is up there. Fetch it, and she will be quiet.']],
     yes: 'I will fetch the flag', no: 'Say that it was a draw',
     steps: [
       { do: 'find', what: 'v_barr_tent', where: 'far', as: 'touch', label: 'Get to the flag', lines: ['The flag is a shirt, on a tent pole. A man sits under it.'], then: [['it', 'He holds out a cup of tea. His hand has frozen to it.']] },

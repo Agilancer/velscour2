@@ -145,7 +145,7 @@ In the book: *The hanged on the Gallows Road no longer turn on their ropes. It w
    *Under the leather is writing: My father taught me iron, end to end.*  
    *Under this one: He had no time for what I had to say.*
 2. **A named foe**: The third axe is in use (at Gallows Road; A Satisfied Customer, "It has a very good edge": a Red Bailiff, who drops it, every few blows)
-   *(rises)* Best bloody axe I ever had! It took two of my fingers! Look!
+   *(rises)* Best axe I ever had! It took two of my fingers! Look!
    *(falls)* It turned. It always turns. Look under the leather.
    *And on the third: I wrap them badly, so that he must mend.*
 3. **Hand over**: Take the axes to Garrick (three axes)

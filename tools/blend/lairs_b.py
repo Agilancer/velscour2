@@ -410,11 +410,11 @@ def lair_mire_bank():
     """The side of the hole: peat in cut steps, roots that hang out of it, terraces of red toadstools, moss that comes over the edge. Its foot stands at nought, its face looks ahead."""
     T = Thing('lair_mire_bank', 813, sat=.86, light=1.05, two=2, out=768, land=('moss', .10), blood=.0); g = T.g; dye(T, **PEAT); C = Clay(.060); W = 2.3
     for y, z, h in ((.5, .10, .8), (1.5, -.35, .75), (2.6, -.80, .8), (3.7, -1.35, .8)): [C.egg((x + g.normal(0, .1), y + g.normal(0, .08), z - .55 + g.normal(0, .12)), (.62, h, .72), None, .18) for x in np.linspace(-W + .4, W - .4, 5)]
-    C.egg((0, 1.9, -1.35), (W + .1, 2.6, .8), None, .3); V, F, N = C.skin(lambda V, N: .10 * nz(V * [1, .35, 1], 1.3, 3) - .05 * np.abs(nz(V * [.4, 2.2, .4], 2., 5)) + .02 * nz(V, 6, 2)); v, f = fewer(V, F, 1500); T.add((v, f, None), 'peatwall', fine=(V, N)); ask = on(v, f)
-    for y in (4.15, 4.35): [T.add(lump((g.uniform(.4, .65), g.uniform(.16, .26), g.uniform(.4, .6)), g, (x, y + g.normal(0, .08), -1.35 + g.normal(0, .25)), .25, 2, 2.5), 'turf') for x in np.linspace(-W + .3, W - .3, 5)]
-    for i in range(20): c, n = ask((g.uniform(-W, W), g.uniform(.4, 3.9), 2.)); r = g.uniform(.14, .34); m = lathe([(r * .25, -r * .30), (r, -.01), (r * .97, .03), (0, r * .12)], 11); T.add(put(m, c + V3(0, 0, r * .25), (g.normal(-6, 6), 0, g.normal(0, 6))), 'toad' if i % 6 else 'toad2')
-    for i in range(9): x = g.uniform(-W + .2, W - .2); y = g.uniform(1.6, 4.1); c, n = ask((x, y, 2.)); l = g.uniform(.8, 1.9); T.add(tube(spline([c - n * .15, c + n * .30 - UP * l * .25, c + n * (.34 + g.uniform(-.1, .15)) - UP * l * .7 + V3(g.normal(0, .12), 0, 0), c + n * .22 - UP * l], 3), np.linspace(g.uniform(.05, .09), .008, 10), 5), 'root')
-    for i in range(14): x = g.uniform(-W, W); T.add(blades((x, 4.2, -.85 + g.normal(0, .1)), (0, -.8, .6), g, 7, .6, .022, open_=.3, droop=.5, r=.08), 'turf2')
+    C.egg((0, 1.9, -1.35), (W + .1, 2.6, .8), None, .3); V, F, N = C.skin(lambda V, N: .10 * nz(V * [1, .35, 1], 1.3, 3) - .05 * np.abs(nz(V * [.4, 2.2, .4], 2., 5)) + .02 * nz(V, 6, 2)); v, f = fewer(V, F, 1200); T.add((v, f, None), 'peatwall', fine=(V, N)); ask = on(v, f)
+    for y in (4.15, 4.35): [T.add(lump((g.uniform(.4, .65), g.uniform(.16, .26), g.uniform(.4, .6)), g, (x, y + g.normal(0, .08), -1.35 + g.normal(0, .25)), .25, 1, 2.5), 'turf') for x in np.linspace(-W + .3, W - .3, 5)]
+    for i in range(20): c, n = ask((g.uniform(-W, W), g.uniform(.4, 3.9), 2.)); r = g.uniform(.14, .34); m = lathe([(r * .25, -r * .30), (r, -.01), (r * .97, .03), (0, r * .12)], 8); T.add(put(m, c + V3(0, 0, r * .25), (g.normal(-6, 6), 0, g.normal(0, 6))), 'toad' if i % 6 else 'toad2')
+    for i in range(9): x = g.uniform(-W + .2, W - .2); y = g.uniform(1.6, 4.1); c, n = ask((x, y, 2.)); l = g.uniform(.8, 1.9); T.add(tube(spline([c - n * .15, c + n * .30 - UP * l * .25, c + n * (.34 + g.uniform(-.1, .15)) - UP * l * .7 + V3(g.normal(0, .12), 0, 0), c + n * .22 - UP * l], 3), np.linspace(g.uniform(.05, .09), .008, 10), 4), 'root')
+    for i in range(14): x = g.uniform(-W, W); T.add(blades((x, 4.2, -.85 + g.normal(0, .1)), (0, -.8, .6), g, 5, .6, .026, open_=.3, droop=.5, r=.08), 'turf2')
     [tufts(T, V3(x, 4.45, -1.2), UP, 5, .5, 'cotton', None, .14, .07) for x in (-1.6, -.3, 1.2)]; return T
 
 

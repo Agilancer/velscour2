@@ -144,7 +144,7 @@ What comes over the wall is **a hired man, whole**. He lands, sits up after a mo
 | `groan` | Ninety years! Not one penny! | a wedge, and rings round those who have landed | to get out of it, and not to stand by a dead man |
 | `below` | Come down to us! | rings under the feet | to keep going |
 
-**To press:** the dinner gong. Both sides stop for dinner, and so do the dead. **At 70 percent** they go through the wall, and the besiegers' bean field is part of the yard. **At 35 percent** the yard gets up, for all of it is them. **The end:** they fly home over the wall, one after another. One stays, who had only been asleep, and asks whether it is Thursday. The board that said NO NEWS says NO NOON. He leaves The Paymaster's Lantern.
+**To press:** the dinner gong. Both sides stop for dinner, and so do the dead. **At 70 percent** they go through the wall, and the besiegers' bean field is part of the yard. **At 35 percent** the yard gets up, for all of it is them. **The end:** they fly home over the wall, one after another. One stays, who had only been asleep, and asks whether it is Thursday. The board that said NO NEWS says NO NOON. He leaves The Paymaster's Key.
 
 ## The Empty Heaven (`silent_throne`, level 78, `src/lands/lairs/throne.js`)
 
@@ -162,7 +162,7 @@ What comes over the wall is **a hired man, whole**. He lands, sits up after a mo
 | `flare` | You see? It burns! It burns! | a wide ring round the bowl | distance |
 | `gutter` | One moment. One moment. | dark again | the green light by the crack in the bowl |
 
-**To press:** the bowl. Whoever lights it makes him believe that she is in, and he goes to look. **At 70 percent** he lets go of the outer floor, which he had been holding up. **At 35 percent** he has one wing left, lies down in the bowl as she used to and burns altogether. **The end:** it is dark, and an old man in a gold coat sits on the steps: "I only wanted somebody to be in." He does not burst. The wing that is left has gone out. Whoever comes with the quilt finds him sitting there. He leaves The Tenth Stand.
+**To press:** the bowl. Whoever lights it makes him believe that she is in, and he goes to look. **At 70 percent** he lets go of the outer floor, which he had been holding up. **At 35 percent** he has one wing left, lies down in the bowl as she used to and burns altogether. **The end:** it is dark, and an old man in a gold coat sits on the steps: "I only wanted somebody to be in." He does not burst. The wing that is left has gone out. Whoever comes with the quilt finds him sitting there. He leaves What the Tenth Was For.
 
 ## Somebody who stays where he is: `src/lands/lairs/huge.js`
 
@@ -176,6 +176,7 @@ For a body too big to walk about. `Huge` is a skeleton whose hands go where the 
 - **Shelter**: where the light of his window falls. **To touch**: the stack of rent; it topples, she looks after his table and is open. Later his cup.
 - **The place**: at 70 the roof comes down and she sits nearer, with stars in the water; at 35 she takes the hut in her lap.
 - **The end**: she puts the hut down, sees that it is not level, and leaves her thumb under it.
+- **Measured** (level 24): paladin 98 to 104 s, wizard 163 to 182, barbarian 103; paladin ten levels above 100.
 
 ## A Prison Built for One (`bride_gaol_lair`)
 
@@ -185,6 +186,7 @@ For a body too big to walk about. `Huge` is a skeleton whose hands go where the 
 - **Shelter** when "They are looking.": a porter's box; then the frame of her own skirt; then she herself ("Closer.", and then "Not that close."). **To touch**: the bolt of a door that rattles. She says "Thank you."; if nobody does it, one gets in.
 - **The place**: at 70 she steps out of the frame and can dance; at 35 the holes go dark and she turns round.
 - **The end**: she takes the key out and asks whether one has seen who is out there. Then they all come in.
+- **Measured** (level 68): paladin 117 to 122 s, wizard 207, barbarian 73; paladin ten levels above 85.
 
 ## The Third Bend (`hundred_legs`)
 
@@ -195,6 +197,7 @@ For a body too big to walk about. `Huge` is a skeleton whose hands go where the 
 - **The place**: at 70 he draws his coils in; at 35 he eats the table, and then the lamp is in his mouth and one has to stand before it.
 - **The end**: he lays his head by the small grave, gives the lamp back, and the legs fold one after the other all the way round.
 - The rest of him is two instanced models (`lair_legs_ring`, `lair_legs_leg`) laid out anew in every frame: `coils`.
+- **Measured** (level 45): paladin 114 to 136 s, wizard 215, barbarian 103; paladin ten levels above 81.
 
 ## The Bed of the Left Wing (`kragmaul`)
 
@@ -205,3 +208,19 @@ For a body too big to walk about. `Huge` is a skeleton whose hands go where the 
 - **The place**: at 70 he draws the top blanket off, and there is another; at 35 he sits up and puts a foot out ("Boots!").
 - **The end**: he asks what time it is. One minute to seven. Then there is time. The clock strikes.
 - The blanket is one tile, instanced, bent in the vertex shader; `high(x, z)` is the same sum in JavaScript and lifts whoever stands there.
+- **He weighs more than the house**: the bed slopes towards him (`sag`), and whoever stands more than 9.4 m off slides nearer. Without it a wizard stood where only his plain bolt reached and was not done after 300 s.
+- The floor of a lair with something laid over it must be flat: `heights: { swell: 0 }`. An instanced tile is lifted as one piece, the ground under it bends.
+- **Measured** (level 79): wizard 200 s, barbarian 93; paladin 108 when he stood an eighth shorter, and 59 ten levels above.
+
+## The Hearth of the World (`elder_hearth`)
+
+*She will not burn it.* Kaldurra lay down round an egg a thousand years ago and has not got up since. She is the walls, the door and the ceiling. A cook has sent somebody for the egg: it would feed forty.
+
+- **The clock** is her heart: one hears it, light runs over the floor from her to the egg, and every blow falls on a beat (`onBeat`). It is quicker in each stage.
+- **Told**: "One mouthful." her head, across the room; the egg stops it · "Hands off." a hand comes down over the wall and is drawn in · "I will keep it warm." fire, everywhere · "Warm on every side." the same, and her head goes round · "Mind my tail." the wall in front of one gets up and lies down across the floor · "Can you hear it?" three rings on three beats, from the outside in · "It must be turned." · at the end "Do not look at it." three hands.
+- **Shelter** from the fire: behind the egg, and nowhere else. It lights up from within when she draws breath, and one sees the yolk. When her head goes round, one goes round with the shadow. **To touch**: the egg. Whoever turns it for her gives her four seconds with her eyes shut. When it is broken: the lid.
+- **The place**: at 70 she takes both of them under her wing, and what light there is is her blood; at 35 it is her own hand that breaks the egg, and she draws in round what is left.
+- **The end**: she looks in. "There was nobody in." "No." "I could have got up." Three more beats, each later than the last; then she lets go from the tail to the head.
+- No young of hers is here and none is hurt: it is an egg like any other, and that is the story.
+- One length of flank (`lair_kald_flank`) is laid out some sixty times along the wall, in every frame: `coils`. Five lots of it, so that the glow can run along her. The neck is `strings`. The floor and the light in the egg are plain additive meshes, coloured by the vertex: no shader of its own, no twin owed.
+- `land` is `veilscar_march`, which is not built; until it is, one comes out in Herrington Hollow.

@@ -38,7 +38,7 @@ const live = (b, dt, st, w) => {
   for (const [q, s] of [['L', 1], ['R', -1]]) { for (let i = 0; i < 6; i++) { const p = b.gait9 - i * 1.05 + (s < 0 ? 2.4 : 0); b.add(`leg${i}${q}`, 0, s * (3 + 17 * v) * S(p) * w, s * (2 + 20 * v) * Math.max(0, C(p)) * w); b.add(`kne${i}${q}`, 0, 0, -s * (3 + 12 * v) * Math.max(0, C(p - .5)) * w); } for (let i = 1; i < 5; i++) b.add(`ant${i}${q}`, (4 + 2 * i) * S(a * 1.9 - i * .9 + (s < 0 ? 1.3 : 0)) * w, s * 5 * S(a * 1.3 - i * .7) * w, s * (3 + i) * S(a * .9 - i) * w); const c = 2.6 * S(a * 3.1 + s) * w; b.add('fang' + q, 0, s * c, 0); b.add('cur' + q, 3 * S(a * 1.4 + s) * w, 0, 2 * S(a * 1.1 + s) * w); }
 };
 const MOVES = huge(KING, { breath: 1.5, clips: CLIPS, live, later: [] });
-export const FOES = foes({ [KING]: { name: 'The Hundred-Legged King', title: 'He is the house', role: 'guardian', acts: [], tall: TALL, r: 1.5, pace: 0, life: 1, stands: 15, blood: .9, rooted: true, voice: KING, hits: [{ clip: 'atk', range: [-4, 2.4], cd: 4.4, hit: { arc: 140, r: 2.6, knock: 7 } }] } });
+export const FOES = foes({ [KING]: { name: 'The Hundred-Legged King', title: 'He is the house', role: 'guardian', acts: [], tall: TALL, r: 1.5, pace: 0, life: 1, stands: 14, blood: .9, rooted: true, voice: KING, hits: [{ clip: 'atk', range: [-4, 2.4], cd: 4.4, hit: { arc: 140, r: 2.6, knock: 7 } }] } });
 
 // ------------------------------------------------------------------------------------------------ what he does
 export class HundredLegs extends Seated {

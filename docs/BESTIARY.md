@@ -439,7 +439,7 @@ A tomb of jade, and every door in it is a throat. The floor is laid in scales; a
 
 What stands there: **the shed skin**, nine metres high, hood open, the lamps behind it, from her youth, and four who still kneel to it; doors that stand by themselves; the venom press, ten a day; her nest, warm; the pens; the hoard, which is what would not dissolve; her mother's skull.
 
-**Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 died three times on auto-play, where two are allowed. *No critic has seen this place.*
+**Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 dies once or twice on auto-play, and once stood 26 s in one spot (25 are allowed). *No critic has seen this place.*
 
 ## Rules for new ones
 

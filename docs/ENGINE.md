@@ -38,6 +38,8 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 - **Effects must end.** `looks.js` counts what is left behind.
 - **Only what is seen is drawn.** `stage.sight` (`src/render/sight.js`) knows what is in the picture (`sees`) and what throws its shadow into it (`casts`), and fits the moon's shadow to the ground on the screen. Whatever chooses by it puts a job into
   `stage.sight.jobs`. The herds of props and the bodies do. A body that is `away` steps at half the pace and skips its bones; `root.visible` stays yours to set.
+- **Under WebGPU the card chooses the props** (`src/render/gpu/cull.js`, `?off=cull` leaves it out): every copy lies on the card once, a small program picks the seen ones and the shadow-only ones for each picture by the rules of `Sight`, and the herds' draws are recorded once, in bundles.
+  Whoever changes a prop (`gone`, `cut`, `hit`, `tint`, `mat`) calls `build.refresh(p)`; without `p` all are looked through. What a herd's shader reads that changes with the picture must be a holder of `WORLD`, or carry `world: true`. `herd.near(x, z, r)` gives the copies that stand within r metres. `node tools/tests/cull.js` holds the card's choice against the processor's.
 - **The game starts before everything is here.** `buildArea` and `Game.load` fetch nearby scenery first (30 metres, 24 outside town on low) and prepare nearby packs separately. The rest comes while the hero walks (`Game.stream`), and what must be done to it is cut into small `chores`, 2.5 ms a step.
   So: ask `wardrobe.has(kind)` before you make a body. `?whole` in the address fetches everything first; tests and pictures use it.
 - **Limbs** are runs of one sorted list of triangles (`cutGeo`): taking one off copies nothing.

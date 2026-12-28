@@ -28,7 +28,7 @@ export default warded({
   stance: { ...RIGHT, ...LEFT, ...fist(90, 30) },
   straps: { arm: [.18, .055], at: [-.035, .008], deep: .095, way: 20 },          // the buckles of the shield (buckle.js)
   runPose: { ...LEFT, ...SHOULDER },
-  gait: { breath: Math.PI * 2 / 5.2, stir: { every: [8, 14] }, step: 1, leap: 1, armSwing: 0, twist: .3, lean: 0, runLean: 3, bob: .5, weave: .02, carry: { R: [6, 8], hand: .6, nod: [2, 2] } },
+  gait: { breath: Math.PI * 2 / 5.2, stir: { every: [8, 14] }, step: 1.17, leap: 1, armSwing: 0, twist: .3, lean: 0, runLean: 3, bob: .5, weave: .02, carry: { R: [6, 8], hand: .6, nod: [2, 2] } },
   moves: { ward: true, tread: true, level: [.1, .04], sink: [.055, 18], track: { stand: .17, walk: .085, run: .06, side: .20, toes: 62 }, plumb: { by: .75, most: 28 }, gaze: { by: .85, most: 46, up: 14, low: 8 }, idle: ['gait/idle-shield'], walk: { f: 'paladin/walk', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'paladin/run', b: 'axe/run-back', l: 'magic/run-left', r: 'magic/run-right' }, over: undefined, rest: .8, keep: { left: [0, .30, .70], sh: [0, .30, .75], right: [0, .80, .92] } },
   // peace: mace on the hip, board on the back, the left hand resting on the mace; the long even pace of somebody who has walked behind many coffins
   peace: {

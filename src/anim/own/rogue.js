@@ -28,7 +28,7 @@ export default {
   calm: { idle: ['folk/idle-shakeoff'], walk: { f: 'gait/walk-happy' }, track: { walk: .06 }, run: { f: 'paladin/jog' }, gait: { step: 1 } },          // nobody about
   soft: .3, stance,
   runPose: { ...R([.30, -.80, -.52], [.16, -.42, .89], [.20, -.40, .89]), ...L([.30, -.80, -.52], [.16, -.42, .89], [.20, -.40, .89]) },
-  gait: { breath: Math.PI * 2 / 3.8, stir: { every: [7, 12] }, carry: { L: [6, 14], R: [6, 14], turn: [7, 7], late: .07, hand: .4 }, armSwing: .06, crouch: 0, lean: 2, runLean: 9, bob: .9 },
+  gait: { step: 1.10, breath: Math.PI * 2 / 3.8, stir: { every: [7, 12] }, carry: { L: [6, 14], R: [6, 14], turn: [7, 7], late: .07, hand: .4 }, armSwing: .06, crouch: 0, lean: 2, runLean: 9, bob: .9 },
   moves: { rest: .8, track: { stand: .10, walk: .06, run: .05 }, gaze: { by: .7, most: 40, up: 24 }, idle: ['folk/idle-subtle'], walk: { f: 'gait/walk-happy', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'paladin/jog', b: 'plain/running', l: 'plain/left-strafe', r: 'plain/right-strafe' },
     keep: { arms: [1, .9, .9], fores: 1, hands: 1, left: 1, right: 1, kL: [1, 0, 0], kR: [1, 0, 0], hips: [1, .5, 0], spine: [1, .4, 0], chest: [1, .4, 0], neck: [1, .4, 0], head: [1, .4, 0], root: [1, .2, 0] } },
   clips: {

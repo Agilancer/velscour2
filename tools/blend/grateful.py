@@ -5,7 +5,7 @@ Bones besides those of a man: hngT1, hngT2 (the train), hngA1 to 3 and hngB1 to 
 import quickbody as Q
 from quickbody import *
 FLOOR = .46; OWN = ''; one = (1, 1, 1)                                       # OWN: bake.py knows it
-STUFFS = dict(gr_ermine=(OWN + 'linen_c.webp', .22, (.60, .54, .43), .95, 0), gr_velvet=(OWN + 'broadcloth_c.webp', .34, (.52, .20, .19), .86, 0), gr_travel=(OWN + 'greatcoat_c.webp', .5, (.98, .74, .54), .93, 0), gr_forest=(OWN + 'broadcloth_c.webp', .34, (.30, .42, .30), .86, 0), gr_quilt=(OWN + 'linen_c.webp', .34, (.72, .70, .50), .95, 0), gr_sand=(OWN + 'linen_c.webp', .34, (.86, .62, .34), .92, 0), gr_slate=(OWN + 'broadcloth_c.webp', .34, (.36, .40, .52), .86, 0), gr_blue=(OWN + 'broadcloth_c.webp', .34, (.26, .34, .56), .82, 0), gr_rose=(OWN + 'broadcloth_c.webp', .34, (.70, .40, .42), .84, 0), gr_gilt=((.40, .29, .12), 1, one, .46, .55), gr_tail=((.030, .026, .026), 1, one, .9, 0))
+STUFFS = dict(gr_broth=(OWN + 'linen_c.webp', .30, (.27, .24, .07), .22, 0), gr_ermine=(OWN + 'linen_c.webp', .22, (.60, .54, .43), .95, 0), gr_velvet=(OWN + 'broadcloth_c.webp', .34, (.52, .20, .19), .86, 0), gr_travel=(OWN + 'greatcoat_c.webp', .5, (.98, .74, .54), .93, 0), gr_forest=(OWN + 'broadcloth_c.webp', .34, (.30, .42, .30), .86, 0), gr_quilt=(OWN + 'linen_c.webp', .34, (.72, .70, .50), .95, 0), gr_sand=(OWN + 'linen_c.webp', .34, (.86, .62, .34), .92, 0), gr_slate=(OWN + 'broadcloth_c.webp', .34, (.36, .40, .52), .86, 0), gr_blue=(OWN + 'broadcloth_c.webp', .34, (.26, .34, .56), .82, 0), gr_rose=(OWN + 'broadcloth_c.webp', .34, (.70, .40, .42), .84, 0), gr_gilt=((.40, .29, .12), 1, one, .46, .55), gr_tail=((.030, .026, .026), 1, one, .9, 0))
 CLOTHS = dict(gr_velvet=.34, gr_travel=.32, gr_forest=.34, gr_quilt=.24, gr_sand=.26, gr_slate=.32, gr_blue=.32, gr_rose=.32)
 SKIN, NIGHT, MUD, THREAD = (.60, .50, .42), (.030, .024, .022), (.090, .066, .046), (.40, .33, .23)
 stand = Q.joints
@@ -208,7 +208,7 @@ def ruff(b, st, r=(.10, .40), y=.02, n=18, thick=.036, bone='neck', broken=(2.2,
 def t_basin(b, st, o): hang_down(b, lambda: basin(b, st))
 def basin(b, st):
     """What he has brought up is in it, and some of it one would have liked to keep."""
-    k = b.k; q = .62; c = V3(0, -.05, .15) * k; b.T.add(put(lathe([(r * q * k, y * q * k) for r, y in ((.001, 0), (.10, 0), (.20, .05), (.25, .15), (.275, .165), (.270, .180), (.235, .160), (.185, .07), (.001, .05))], 22), c), st); b.T.add(put(lathe([(.225 * q * k, .118 * q * k), (.12 * q * k, .124 * q * k), (.001, .122 * q * k)], 18), c), 'bile'); g = b.g
+    k = b.k; q = .62; c = V3(0, -.05, .15) * k; b.T.add(put(lathe([(r * q * k, y * q * k) for r, y in ((.001, 0), (.10, 0), (.20, .05), (.25, .15), (.275, .165), (.270, .180), (.235, .160), (.185, .07), (.001, .05))], 22), c), st); b.T.add(put(lathe([(.225 * q * k, .118 * q * k), (.12 * q * k, .124 * q * k), (.001, .122 * q * k)], 18), c), 'gr_broth'); g = b.g
     for i in range(7): a = g.uniform(0, TAU); r = g.uniform(.03, .16); b.T.add(lump(np.array((1., .5, .8)) * g.uniform(.018, .034) * k, g, c + V3(math.sin(a) * r * .74, .076, math.cos(a) * r * .74) * k, .3, 1), 'gutflesh' if 0 else 'liver')
     for x in (-.020, .020): b.T.add(lump(np.array((.026, .020, .038)) * k, g, c + V3(.03 + x, .086, .04 - abs(x)) * k, .06, 2), 'liver')
 @hold()

@@ -39,7 +39,7 @@ export const LORDS = {
   sultan: {
     name: 'The Sultan Who Sent Somebody', short: 'The Sultan', title: 'His man will be with you directly', model: 'great_sultan', land: 'sand', lvl: 27,
     way: ['sunscar_citadel', 'copper_ziggurat', 'salt_flats', 'red_erg', 'golden_expanse', 'caravan_road'], lent: ['moonlit_necropolis', 'forsaken_wilds', 'crowfield', 'gallows_road'], first: 2,
-    hp: 3000, dmg: 35, tall: 7.2, floor: .46, glow: [1, .74, .34], blood: 1.2, voice: 'lord',
+    hp: 3500, dmg: 35, tall: 7.2, floor: .46, glow: [1, .74, .34], blood: 1.2, voice: 'lord',
     idea: 'One never fights him',
     says: { send: 'Thank you. I am sending three.', pay: 'Thank you for receiving my man.', coins: 'Thank you for your trouble.', seat: 'Thank you for finding him a seat.', all: 'Thank you. That will be all.', two: 'Thank you. I am sending two.', three: 'Thank you. I have nobody left.', self: 'Thank you for having me.', hand: 'Would somebody. Thank you.', change: 'Thank you. You have dropped this.', fall: 'Thank you. This time it was me.' },
     hint: 'Get through whoever he sends. Then he has to pay you.', letter: 'My man will be with you directly.', from: 'The Sultan Who Sent Somebody', hand: 'neat',

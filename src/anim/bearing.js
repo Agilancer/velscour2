@@ -32,7 +32,7 @@ export const BEARING = {
   // one boomerang ready beside the hip, the other low before her; elbows at her side
   boomerang_knight: { ease: 1, stance: { ...UP, kL: [.02, 0, .10], kR: [.03, 0, -.08], ...R([.36, -.92, .06], [.22, .06, .97], [.26, .86, .44]), ...Lf([.34, -.93, .12], [.10, -.20, .97], [.20, .50, .84]) }, runPose: { ...R([.42, -.86, -.28], [.24, .10, .96]), ...Lf([.42, -.88, -.20], [.20, .0, .98]) }, moves: { add: {}, keep: { ...BODY, arms: [.95, .7, .6], fores: [.95, .8, .7], hands: [.95, .9, .9] } } },
   // the lance couched under his arm, the door of a shield before him and not beside him, upright on the run as well
-  lancer: { stance: { ...UP, ...Lf([.44, -.88, .16], [.50, -.74, .45]), sh: [36, -12, -3] }, runPose: { ...Lf([.30, -.84, .45], [-.42, .04, .91]), sh: [-23, -12, -9] } },
+  lancer: { stance: { ...UP, ...Lf([.40, -.91, .05], [.12, -.72, .68]), sh: [76, -3, -8] }, runPose: { ...Lf([.30, -.84, .45], [-.42, .04, .91]), sh: [-23, -12, -9] } },
   // staff upright at every step; on the run level along his forearm, the lotus foremost
   monk: { stance: R([.36, -.92, .16], [.20, .02, .98], [.02, 1, .04]), runPose: R([.40, -.90, -.16], [.18, -.20, .96], [.08, .34, .94]) },
   gunner: { moves: { walk: { f: 'gait/walk-large' } } },

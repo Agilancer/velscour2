@@ -29,6 +29,9 @@ for (const f of walk('src', /\.js$/)) { const s = read(f), line = (i) => s.slice
   for (const m of s.matchAll(/\bn: ?(\d+), ?st: ?(\d+)/g)) { const n = +m[1], st = +m[2]; if (n > 3 && (3 * st) % n === 0 && st % n) say(`${f}:${line(m.index)}`, `n: ${n}, st: ${st} draws the six-pointed star`); }
   for (const m of s.matchAll(/poly\(\s*-?\w+\s*,\s*3\./g)) if (/poly\(\s*-/.test(s.slice(m.index, m.index + 160))) say(`${f}:${line(m.index)}`, 'two triangles laid across each other draw the six-pointed star'); }
 
+// ---- a shader without a twin is a black hole on WebGPU: whoever writes a ShaderMaterial writes `GPU.on ? GPU.shade(...) : new THREE.ShaderMaterial(...)` (src/render/gpu/shade.js). The title screen has a WebGL2 of its own
+for (const f of walk('src', /\.js$/)) if (!/^src\/(ui|render\/gpu)\//.test(f)) { const s = read(f); for (const m of s.matchAll(/new THREE\.(?:Raw)?ShaderMaterial\(/g)) if (!/:\s*$/.test(s.slice(0, m.index))) say(`${f}:${s.slice(0, m.index).split('\n').length}`, 'a ShaderMaterial without its twin for WebGPU (GPU.shade)'); }
+
 // ---- papers: every link leads somewhere, every tool that is named exists
 for (const f of texts.filter((f) => f.endsWith('.md') && !/^docs\/(critics|research)\//.test(f))) {
   const s = read(f).replace(/`[^`\n]*`/g, (q) => (q.includes('](') ? '' : q));

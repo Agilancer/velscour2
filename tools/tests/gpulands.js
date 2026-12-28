@@ -1,0 +1,12 @@
+// Does WebGPU draw every place there is? Goes into each, looks at the start, half way and at the guardian's, and any refusal by the card or a material without a twin is a fault.
+//   node tools/tests/gpulands.js [part=1/4: a quarter, four can run side by side] [areas=reedmaze,sunken_village] [shots=<dir>: a picture of each spot] [gpu=webgl2: the same places on WebGL2, to compare]
+const { open } = require('./lib'), fs = require('fs'), a = Object.fromEntries(process.argv.slice(2).map((s) => s.split('='))), [p, of] = (a.part || '1/1').split('/').map(Number); if (a.shots) fs.mkdirSync(a.shots, { recursive: true });
+(async () => {
+  const o = await open({ viewport: { width: 844, height: 390 } }), P = o.page, bad = []; await P.goto(`${o.url}?go&class=paladin&area=forsaken_wilds&seed=3&q=${a.q || 'low'}&lvl=30&noquests&noway${a.gpu ? '&gpu=' + a.gpu : ''}`); await P.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 90000 });
+  if (!a.gpu && !await P.evaluate(() => APP.gpu?.on)) { console.log('no WebGPU here: nothing was tested'); process.exit(1); }
+  const all = a.areas ? a.areas.split(',') : (await P.evaluate(async () => Object.keys((await import('/src/data/places.js')).PLACES))).filter((_, i) => i % of === p - 1);
+  for (const id of all) { const n = o.errors.length; let why = ''; try { why = await P.evaluate(async (id) => { APP.G.hero.hp = APP.G.hero.hpMax = 1e9; for (let i = 0; i < 100 && (APP.going || APP.loading || APP.entering); i++) await new Promise((k) => setTimeout(k, 100)); await APP.travel(id); return APP.failed ? 'the game failed' : APP.G.place.id === id ? '' : `went to ${APP.G.place.id}`; }, id);
+      for (const k of why ? [] : [0, .5, .97]) { await P.evaluate((k) => { const G = APP.G, h = G.hero, R = G.route || [], r = R[Math.floor(k * (R.length - 1))]; h.hp = h.hpMax = 1e9; h.save.auto = false; if (k && r) { const q = G.nav.free(r.cx, r.cz, 6); if (q) { h.x = q.x; h.z = q.z; } } }, k); await P.waitForTimeout(a.shots ? 1500 : 500); if (a.shots) await P.screenshot({ path: `${a.shots}/${id}_${k * 100 | 0}_${a.gpu || 'gpu'}.png` }); } } catch (e) { why = String(e).slice(0, 200); }
+    const E = [...new Set(o.errors.slice(n).map((s) => s.replace(/\s+/g, ' ').slice(0, 170)))]; if (why || E.length) { bad.push(id); console.log(`FAULT ${id}: ${why} ${E.slice(0, 3).join(' | ')}`); } }
+  console.log(bad.length ? `${bad.length} of ${all.length} places are at fault: ${bad.join(' ')}` : `ok: ${all.length} places`); await o.close(); process.exit(bad.length ? 1 : 0);
+})();

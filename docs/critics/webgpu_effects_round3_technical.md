@@ -1,0 +1,19 @@
+# WebGPU screen effects, round 3: the Technical Art Lead
+
+Judged on stills only, each pair against itself: `b3` (844x390, mid), `c3` (1280x720, high), `p3` (390x844, mid). Enlarged crops, difference pictures, measurement; brightness is the mean 8-bit luma of the finished picture. All effects are on together in the new pictures. Numbers under "fix" are starting points read out of the shader, not tried in the game. Haze was not judged again.
+
+### ao (where things meet): 8 APPROVE
+Works: carts, fence, shrubs and stones in b sit on the ground; no halo, fringe or block at a silhouette in the crops; hero (b 121 to 115, c 112 to 109, p 63 to 62), goat (b 117 to 114) and foes (c 62 to 61) read as before. Dark detail: pixels under 8 go from 18.9% to 20.5% in b, 15.9% to 16.2% in c, 23.8% to 24.3% in p. The ditch of round 2 is not in these pictures, so its cure is not confirmed.
+1. [should] b, between the smoking rocks round the hero (x 440-475, y 140-180): 127 to 117, soft dark patches in the glowing smoke. Not ugly, but it takes light from the brightest place of the fight. → start the easing for bright places earlier: `ss(.35, 2.2, br)` to `ss(.25, 1.4, br)`.
+
+### mirror (pools of blood): 5.5 REJECT
+Works: it can be seen now, and where it is soft it is right: the glow at the foot of the candles in p (x 50-80, y 580-610, 66 to 78) and under the skulls in b (x 475, y 240) reads as light lying on wet blood. The middle of the pools stays dark elsewhere (p 11.5 to 11.5, b 33.9 to 33.7).
+1. [must] c, the two pools before the window: loose embers, not wet blood. One orange ball at x 785-807, y 510-535 goes from 25 to 85 (red/green/blue 109/3/3 to 219/53/9); a dozen separate orange blots lie at x 850-910, y 390-475 (52 to 66). The near-black depth is gone just there and the blood looks molten: these two pools ARE less gory. No flame stands near enough for the eye to explain them. → lamps: `exp(-d2 * 30.) * 5. + exp(-d2 * 5.) * .7` to `exp(-d2 * 60.) * 1.6 + exp(-d2 * 6.) * .25`, tint `vec3f(1., .62, .50)` to `vec3f(1., .32, .22)`. Then a lid on the sum of ray and lamps: `c *= min(1., .30 / max(c.r, 1e-4))`. Aim: at most 25 luma over the old picture, green never over a fifth of red.
+2. [must] p, upper right (x 361-378, y 62-83): an orange SQUARE with hard edges on dark blood, 10 to 53. At phone size it looks like a broken tile or a thing to pick up. Likely cause, not proven: `t > met` switches the lamp off from one place to the next, and the 4x4 softening spreads the strong core into a box. → fade instead of cutting: `* (1. - ss(met - .3, met + .3, t))`, and the weaker core and lid of point 1. Check this very place again.
+3. [must] c, the blots at x 850-910: likely the ray hitting single bright panes of the window, boosted fourfold by my line of round 2, then softened into blots (or several lamps of the window; not separable in a still). → boost `1. + 3. *` to `1. + 1. *`, and for bright hits take the mean of four reads .02 of the picture height apart, above one another, so that panes join into one upright streak. If the window has several lamps, let only the strongest one within 1.5 m into the pool.
+4. [should] p, x 168-184, y 470-520: a red upright bar, 29 to 33, beside the red lightning of the skill. By shape and colour it can pass for a danger mark. → the lid of point 1, and let the ripple break it: for lamps `w.x * .10` in place of `.03`.
+5. [should] what says "wet" is still the white glint, which the old picture has. → let the lamp glow be multiplied by the ripple (`.4 + 1.2 * w`, w from 0 to 1), so that it lies on the crests and leaves the hollows black.
+
+## What stills cannot show
+Whether glows slide over the blood as the camera moves, pop when the list of lamps changes or when a foe steps between, flicker, crawling of the 4x4 pattern, cost on a phone. A danger mark lying on a lit pool was not pictured.
+Wanted for round 4: the same three moments with the mirror alone on and off.

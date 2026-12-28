@@ -20,7 +20,7 @@ bricks in `src/world/build.js` (`gpu:` beside `head:`), `src/render/gpu/post.js`
 
 ## Look at it
 
-`export NODE_PATH="C:/Users/agila/AppData/Roaming/npm/node_modules"` first. Then
+`export NODE_PATH="$(npm root -g)"` first. Then
 `node tools/review/twin.js tag=<yours> secs=6 area=<a land that shows it> class=<a class that shows it> lvl=12 do="<script that makes your effect appear; G and APP are at hand>"`
 writes `tools/tests/out/twin_<class>_<tag>_webgl.png` and `..._webgpu.png` and lists what each renderer complained of. It waits its turn by itself (one browser at a time); it can take minutes.
 `then="..." after=.3` runs a script after `secs` and takes the picture a moment later (for a spell that is over quickly). `G.stage.fx` has the effects (`p m b t f a s r`), `G.hero` the hero.

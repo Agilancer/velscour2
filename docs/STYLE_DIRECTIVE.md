@@ -60,6 +60,8 @@ How to work day by day, the tools, and where everything stands: [`HANDOFF.md`](H
 - "**Create brand new and unique enemies for these areas as well!** Make sure to create **lots of enemies** to populate all the new areas." (At least seven kinds and a guardian for each place, no recolours, no borrowed bodies.) "**Use more sub agents**." (Lands are built side by side, a helper and a worktree each.)
 
 - "Make sure **Demon Lord Velscour has literally 1,500 brand new quippy one-liners** to display on screen for every time the player levels up." "**Random**", and not one may "say anything specifically about the level the player has reached". "Make sure it's **displayed on the screen in a really cool way**." "When I say 1,500, I MEAN 1,500." (`src/data/taunts.js`, `src/ui/velscour.js`; `tools/tests/taunts.mjs` counts them. None is from the first game.)
+- "Make sure there are **tons and tons of different quests** the characters can pick up in Herrington Hollow, Bellmourn, and whatever other towns/characters/outposts/etc. that you might run into that serve as **small quest hubs in the middle of areas, between areas**, etc. Make sure there are **spectacular stories, characters to interact with, fun open world scenarios that you have to interact with, world bosses, huge standalone boss fights**, etc." "Make sure the **critics review all the writing, the quests, the quest mechanics**, etc." "**Research them THOROUGHLY** (Diablo 4 and Path of Exile 2) and apply what you learn to this game, **alongside your own unique ideas**." "Be sure to **document EVERYTHING you do**, and make sure it's in the repo." "Make sure the writing in the quests is **top notch, 10/10 award winning stuff, with riveting characters and storylines**. Make this **an epic beyond epics bringing down the Demon Lord Velscour once again!**" ([`STORY.md`](STORY.md), [`QUESTS.md`](QUESTS.md), [`WAYSIDES.md`](WAYSIDES.md), [`LAIRS.md`](LAIRS.md), [`GRATEFUL.md`](GRATEFUL.md); the skill `new-quest`.)
+- And from the first game, still standing: "Make sure your character **isn't given quests to travel 9 miles just to kill a guy, and run back**, and crap like that. Have **small outposts and camps throughout the world with different NPCs**."
 - Of the same lines, later: "Make sure **4 comedy writers, each with their own unique take on humor**, read over and critique all the quips", and "if they **reject them for being dumb or unfunny** (any of the 4 critics) have the 4 critics help write new jokes too". "This is an extremely violent game, this can have **adult humor** in it. **Crude and dark humor are encouraged.**" "**Army of Darkness style humor too**": the swagger and the splatstick of it, never a line of it.
 
 If a later message from the owner changes one of these, change it here in the same commit.
@@ -139,6 +141,9 @@ A brief first, in the shape of [`briefs/train.md`](briefs/train.md): the first g
 
 ### Something to do while it plays itself
 It costs nothing to ignore, pays a little to whoever joins in, never blocks the fight, and the hero does a fair part of it alone. It goes into the Vigil (`src/live/`), takes its turn in `beat()`, and obeys the option how often to ask ([`SYSTEMS.md`](SYSTEMS.md)).
+
+### A quest
+A person, a want, something in the way, and a deed that could go wrong. The deed first, then the words. It is done where it is given. [`QUESTS.md`](QUESTS.md) says how it is written down, [`STORY.md`](STORY.md) what it is part of, [`critics/quests/BRIEF.md`](critics/quests/BRIEF.md) who has to like it; the skill `new-quest` is the order of work.
 
 ### A screen of the interface
 Part two, "The interface". Then `node tools/review/ui.js <outdir> size=390x844`, `size=844x390`, `size=1280x720`, and look at every one.

@@ -86,7 +86,7 @@ export class Stage {
   lostContext() {
     this.lost = true;
     const post = this.post;
-    for (const t of [post.main, post.fog, post.lines.mask, post.shafts?.raw, ...post.chain, ...post.up, this.gore?.rt, this.moon.shadow.map, this.envRT, ...(this.side?.values() || []), ...(this.book?.rt || [])]) t?.dispose();
+    for (const t of [post.main, post.fog, post.lines.mask, post.shafts?.raw, post.deep?.raw, post.deep?.out, ...post.chain, ...post.up, this.gore?.rt, this.moon.shadow.map, this.envRT, ...(this.side?.values() || []), ...(this.book?.rt || [])]) t?.dispose();
     this.side?.clear(); this.envRT = this.land = this.moon.shadow.map = null;
     this.pm?.dispose(); this.pm = null;
   }

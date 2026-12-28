@@ -22,6 +22,7 @@ export const LATER = {
   bellfounders_yard: () => import('./bellfounders_yard/index.js'),
   gallows_oak: () => import('./gallows_oak/index.js'),
   charcoal_camp: () => import('./charcoal_camp/index.js'),
+  trial_glades: () => import('./trial_glades/index.js'),
   stiltwick: () => import('./stiltwick/index.js'),
   lantern_eaves: () => import('./lantern_eaves/index.js'),
   sunscorch_oasis: () => import('./sunscorch_oasis/index.js'),

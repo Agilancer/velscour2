@@ -2554,6 +2554,12 @@ How a foe moves, in numbers and without a browser: what no picture tells. Some s
 The numbers a foe should keep to: docs/style/animation.md and the table in docs/briefs/foes_motion.md. The same for everybody in the running game: tools/tests/motion.mjs only=<foe>
 ```
 
+### `tools/motion/frame.mjs`
+
+```text
+frame.mjs <hero>...: the line of measures that deeds() wants of a hero (cm, h, z, J), taken from the skeleton; the first thing to run before writing own/<hero>.js
+```
+
 ### `tools/motion/mages.mjs`
 
 ```text

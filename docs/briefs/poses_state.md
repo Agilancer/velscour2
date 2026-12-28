@@ -65,7 +65,7 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 | Who | Stand | Walk, run, blows, skills |
 |---|---|---|
 | All twenty heroes | new, seen from the front ([1](../look/poses/cast0.jpg), [2](../look/poses/cast1.jpg), [3](../look/poses/cast2.jpg), [Dragoon](../look/poses/dragoon.jpg)). Ranger liked by the owner. No critic yet | next lines |
-| Dragoon, Barbarian, Paladin, Rogue, Slime Lord, Gunner, Lancer, Wizard, Totem Master, Ranger | new | **new from zero**; what is left stands in the two chapters below |
+| Dragoon, Barbarian, Paladin, Rogue, Slime Lord, Gunner, Lancer, Wizard, Totem Master, Ranger, Dragon Knight, Death Knight | new | **new from zero**; what is left stands in the three chapters below |
 | Dragoon | both fists on the spear, no shield | in `main` with his new grip; blows **not finished**: 22 movements touch his own body, swing2 and throw snap home (47 and 20 m/s), no own spin, throw or leap yet. **Do him first** |
 | Death Knight, Dragon Knight, Totem Master, Carrion Witch, Arcane Sorcerer, Vampire, Necromancer, Monk, Ninja, Bard, Boomerang Knight | | as good as untouched: the old deeds, ending in the new stand |
 | Faces | | only the Ranger's is confirmed; `tools/forge/coarse.py` keeps faces and collars whole, the other suits may be half done |
@@ -107,4 +107,15 @@ All five are *new from zero* (`anew.mjs`). Before and after, from the front: [Gu
 
 **Left on these five:** the Lancer's lance touches his door for .07 to .08 s in the charge, Shield Slam and Lance Barrage; the Wizard's staff grazes his thigh in Charged Bolt b and Chain Lightning, the Gunner's gun his arm in Napalm Zone (.07 to .10 s each); one ankle or two in each hero's leap or prayer (the Ranger's trembles in the leap); the Gunner and the Lancer each push a boot 27 to 28 cm at one seam; a boot hangs too long in the Gunner's Repair Kit (kneeling) and Snipe and in a few of the Lancer's deeds. **No critic has judged any of it.**
 
-Next, the last ten: Arcane Sorcerer, Bard, Boomerang Knight, Carrion Witch, Death Knight, Dragon Knight, Monk, Necromancer, Ninja, Vampire. Then foes, guardians, townspeople, beasts (`poses/foes.md`).
+## Dragon Knight and Death Knight, 28 December 2026
+
+Both *new from zero*. Before and after: [Dragon Knight](../look/poses/dragon_knight.jpg), [Death Knight](../look/poses/death_knight.jpg).
+
+- `node tools/motion/frame.mjs <hero>` measures a skeleton and prints the line that `deeds(...)` wants. Start every hero with it.
+- `own/death_knight.js` is the pattern for **both fists on one hilt**: `two(...)` is `u(...)` with `on: 1`, `free(...)` lets the left hand go.
+- **A long blade never goes from one shoulder to the other behind the head.** Set `TOWER` (upright before him) between them; from point-down to point-up go through `MID` (straight out). Otherwise it cuts through his neck or folds the left wrist.
+- More recordings that turn away, stoop or squat: `great/slash4`, `great/slash2`, `sword/slash`, `sword/slash4`, `rokoko/slash-b`, `axe/melee-combo-attack2`, `axe/melee-combo-attack3`, `axe/downward`, `axe/360-high`, `strike/attack-overhandthrow`, `totemmaster/attack-root-up`. `paladin/walk` keeps the arms bent: not for peace.
+
+**Left on these two:** the fourth blow of each is brought back too fast (36 and 40 m/s); the Death Knight's slab lies 4 to 5 cm in his shoulder for .2 s after the fourth and fifth blow and 2 cm in his thigh in Remorseless Winter; his left wrist folds in Blood Boil and Obliterate and a little in three more; one ankle in his leap; the Dragon Knight comes down 6 to 7 cm too high for .15 s in her two leaps.
+
+Next, the last eight: Necromancer (first draft on branch `claude/pose-deeds-5`), Arcane Sorcerer, Boomerang Knight, Bard, Carrion Witch, Monk, Ninja, Vampire. Then foes, guardians, townspeople, beasts (`poses/foes.md`).

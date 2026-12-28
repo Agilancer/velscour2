@@ -647,7 +647,7 @@ Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can 
 
 ```text
 Is the shield where a shield belongs when he strikes? Every blow, deed and skill of whoever carries one: the middle of the shield behind his hips, or its face turned to the rear, in the instants from .06 s before to .20 s after each hit.
-  node tools/tests/covered.mjs [paladin ...] [v=1: every deed, the worst first] [trace=swing7: where the shield is, picture by picture]      without a browser, about 15 s for all four
+  node tools/tests/covered.mjs [paladin ...] [v=1: every deed, the worst first] [whole=.2: whose face is behind the board for more than .2 s at any time of the deed, only named, no fault] [trace=swing7: where the shield is, picture by picture]      without a browser, about 15 s for all four
 face: seen from where the game's camera stands (35 degrees to his left, 52 up) or from the critics' sheets (24 up), the board lies before his head for more than .08 s round a hit: a body without a head. behind: the middle of the shield further than 12 cm behind the hips; rear: its face looks more than 115 degrees away from the foe. Either for more than .08 s is a fault: his line of docs/briefs/weapons_in_hand.md says the shield stays between him and the foe. Deeds in which it is meant to go there: MEANT.
 ```
 
@@ -941,7 +941,7 @@ Shared by every headless script: a static server on a free port and a Chromium p
 ```text
 Does anybody limp? Walk and run of every hero, armed, the stride cut into its two halves (left boot ahead, right boot ahead): how high head and hips are carried in each. Three critics saw the Lancer sink 18 cm on every second step (round 25); `upright.mjs`, which takes the mean of a whole stride, had not.
   node tools/tests/limp.mjs [lancer ...]      without a browser, a few seconds for all twenty
-A fault: the head is carried more than 5 cm lower over one half than over the other or more than 7 cm at the same moment of both steps, dips more than 5 cm deeper in the first strides after standing than later, goes up and down by more than 18 cm in the walk, 26 in the run, or one step is more than 8 cm longer than the other (boot to boot at their furthest; round 27: 1.35 m and .97 m, and this test had looked at heights only).
+A fault: the head is carried more than 5 cm lower over one half than over the other or more than 7 cm at the same moment of both steps, dips more than 5 cm deeper in the first strides after standing than later, goes up and down by more than 18 cm in the walk, 26 in the run, or one step is more than 5 cm longer than the other (boot to boot at their furthest, the mean of some twenty; the leather is measured, not the bone: round 27 saw 1.35 m and .97 m where this test had looked at heights only, round 28 saw 1.29 to 1 where it had looked at ankles).
 ```
 
 ### `tools/tests/locktop.mjs`

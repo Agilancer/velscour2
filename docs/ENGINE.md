@@ -5,7 +5,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | Folder | What lives there |
 |---|---|
 | `src/main.js` | the app: title, hall of heroes, loop, saves (`localStorage`, key `velscour2.1`) |
-| `src/core` | `glb.js` loader, `math.js` (seeded random, noise, quaternions), `outfit.js` dressing, `measure.js` how much room somebody takes up in the picture |
+| `src/core` | `glb.js` loader (it also sets the ankles of a hero's suit into its boots: `ankles`), `math.js` (seeded random, noise, quaternions), `outfit.js` dressing, `measure.js` how much room somebody takes up in the picture |
 | `src/render` | `stage.js` renderer, camera and quality · `surface.js` the one material everything solid uses · `lights.js` light grid · `gore.js` blood map · `post.js` fog, bloom, grade · `fx.js` sprites, marks, beams, trails · `forms.js` + `shapes.js` solid spell parts |
 | `src/anim` | `rig.js` procedural rig · `heroes.js`, `creatures.js` body language · `beast.js` the rig of animals, `beasts.js`, `oddbeasts.js` the animals, `servants.js` the walking servants · `arms.js` what is in the hands |
 | `src/game` | `game.js` the run of play · `unit.js` everybody · `hero.js` the hero and the auto-play mind · `cast.js` what skills do · `body.js`, `gibs.js` flesh · `loot.js` · `signatures.js` · `vfx.js` generic effects (a fallback; a finished class never uses it) |
@@ -106,6 +106,7 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 | `keep: { right: [0, .8, .92] }` | the share of the hero's own pose over the recording: standing, walking, running; one number means the same in all three. `left`, `right`, `arms`, `sh` or any channel | with the mixing |
 | `level: [k, sink]` | in the walk the hips keep only the share `k` of their up and down and go `sink` leg lengths lower; gone in the run | on the recording of the walk, before the feet are put down |
 | `gaze: { by, most, up }` | neck and head give back what a recording looks away from straight ahead; the chin stays under `up` degrees, or under the clip's `chin` | before "eyes up" |
+| `span: [left, right]` (a clip) | how far (metres) the recording may have this boot from where it stands before it steps after it, .16 without it: smaller for a boot that is left behind so far that its ankle is wrung | where nobody wrote `steps` (`moves.tread`), when the boots are put down |
 | `ward: true` | the whole shield arm turns in its shoulder as the clip's `ward` says, on top of whatever moves it | after the body stands, before `draw` and `wrist` |
 | `plumb: { by, most }` | a tall shield turns in its straps towards upright | last, when the shield is laid on the arm |
 | `soles: [[from, to, 'L', 'R' or 'LR', heel]...]` (a clip) | from `from` to `to` this boot stands on the floor whatever the recording did there; `heel`: so many degrees up, on its ball. It comes down within eight hundredths; if the step is longer than the leg, the boot comes nearer | on the targets of the feet, before the hips are lowered to them |

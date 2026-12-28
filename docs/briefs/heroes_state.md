@@ -9,6 +9,7 @@ The owner threw the round below out: heroes crouched, blows were typed, hands sa
 | [25](../critics/round25) | the Ninja's flinches, shields behind their men, the Lancer sinks 18 cm on every second step | fifteen: those three and the Dragoon came through; the Ninja was withdrawn, Paladin, Dragon Knight, Lancer and Death Knight went back |
 | [26](../critics/round26) | Paladin: right arm through his shield (blow 1, Smite). Lancer: still 12 cm lower on one step; the door through his breast in Sweeping Cleave. Dragoon: the disc before his face in four skills | seventeen: all but these three |
 | [27](../critics/round27) | to confirm the cures of round 26, and all twenty after the balance of the steps and the flinches were changed for everybody | sixteen stand with 8 from all three; back: Paladin (7.5, 8, 7.5), Lancer (7.5, 7.5, 8), Dragoon (8, 8, 7.5), Dragon Knight (8, 7.5, 8): one step longer than the other, hips turned off the way, the weapon through the shield |
+| [28](../critics/round28) | all twenty after those cures; nothing of round 27 left | nineteen; the Gunner back with 7.5 from one of the three: his steps 1.18 and .92 m long. The cause lay in the suits, not in the motion: ankle bones beside the boots (HANDOFF 10.2) |
 
 ## Before that: the nineteen after the Paladin
 

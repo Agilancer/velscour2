@@ -407,6 +407,40 @@ What stands there: the mouth of the great drain with its grating bent outward (e
 
 **Left out, for the critics' pass**: the rod man, the rat-catcher and the tosher of its card; that only the flanks of the guardian are soft; that it really becomes two; the lamp that burns under the water. **Known to be wrong**: from above the rat king is a dark heap until it rolls; the pilgrim is small in a crowd and its eyes are only told apart close by; the treads of the stair are striped harder than anything else in the picture; the procession walks through what stands in its way; the drum of the guardian moves with the pall and is never seen to be struck. *No critic has seen this place.*
 
+## The Alchemists' Cellars: everything is clean here
+
+Under Stiltwick somebody has laid forty laboratories in white tile, and scrubs them every night. A course of cobalt runs round every vault at the height of the eyes; down the middle goes a drain with bars of copper, and what runs under them gives light. All the water of the Fen stands behind glass along the walls, and in some of it stands somebody. The flames are spirit, behind blue glass; nothing smokes, nothing drips, and what has been thrown away has been thrown away in one place. It is the only land of the Fen that is white. **Only here: three liquids**, always the same three. They stand about in carboys as high as a knee, and run in the pipes, and pipes give way. Blue on brown burns. Blue on clear sets like stone, and whoever stands in it stands. Brown on clear sends to sleep. None of the three does anything alone, and none asks whose side one is on; from the second turn of the guardian on, blue water cracks him.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Porcelain Distiller** `v_retort_distiller` | They took his jaw and gave him one of china, and an arch of glass from shoulder to shoulder, so that he tastes what he breathes out. | caster | A ladle of fire, thrown along the floor: four pools in a row, and they go on burning. | Glides, very upright, and stops to listen to himself. |
+| **Sealed-Flask Beggar** `v_retort_beggar` | A corked flask where the head was. He holds his hand out for a corkscrew. | runner | Pulls the cork himself. What comes out goes over the heads of those who stand close to him. | Scuttles, in rags, bent under his own neck. |
+| **Uncorked-Eye Broker** `v_retort_broker` | Tall, with a rack of fifteen jars on his back. All of them can still see. | heavy | Holds one up. Its look is a line, and it turns. | Stalks, and leans into what he sells. |
+| **Lead Carrier** `v_retort_carrier` | Under the vat since he was small. Number 82. | guard | Sets it down: a wall of lead, five metres of it, for four breaths. | As one goes who carries something, also when he falls. |
+| **Walking Bench** `v_retort_walker` | A table on four legs, everything on it boiling, and nobody has put the lids on. | bruiser | Tips. | Never stands still; it rattles before one sees it. |
+| **The Kiln Without a Door** `v_retort_kiln` | A brick oven with a man's limbs, a mended place where a door would be, and in it a pane of blue glass. Somebody looks out: the one success of forty years. | guardian | Cold it is only heavy: a cross of falling brick. Fired, the floor burns in rings, it opens its mouth, and what is in the chimney comes down. At the end he steps out, and takes a breath, and it pulls you in with it. | Slowly, one knee after the other, like something that was built where it stands. |
+
+What stands there: **the Great Still**, nine metres of copper from the belly to the worm, a man in a chair who watches it, and under the last drop a thimble on a table; benches where the work has gone on by itself; the lecture, with the subject still on the slab; tanks with somebody in them, numbered; the cold store, nine drawers, one out; the place where results are thrown away.
+
+**Left out, for the critics' pass**: the mortar servant, the fugitive and the glass-lung apothecary of its card; that somebody really steps out of the kiln (he is only seen through the pane); that the lead wall leaks. **Known to be wrong**: the lamps' blue haze lies over the white floor and takes the edge off it; the storeroom is mostly carboys; the Walking Bench reads as a table until it moves; three of the hero's own fire circles on white tile hide what the liquids announce; a wizard at level 12 died twice on auto-play. *No critic has seen this place.*
+
+## The Serpent Sepulcher: doors that swallow
+
+A tomb of jade, and every door in it is a throat. The floor is laid in scales; a coil as thick as a man runs along the walls from hall to hall and nobody has found its end; and down the middle of every passage lies a tongue, wet, with a furrow in it, and every few breaths something goes along it. The dead stand in the walls, each with a snake wound round him, so that he comes when he is called. The lamps burn venom, which is pale. Jade is hers alone in the Fen, and so is pink. **Only here: the doors swallow.** The ones that stand by themselves glow when they are hungry. Whoever steps in is carried to the next hall in one gulp, faster than feet. Then the teeth close for six breaths. It draws in what fights in front of it, and what is not meant for the next hall stays in it.
+
+| | Who they are | Job | What only they do | How they move |
+|---|---|---|---|---|
+| **Serpent Priest** `v_throat_priest` | The skin of his back has been cut loose and spread on ribs of gold. He was awake; it was an honour. | caster | Spits: three at once, spread like fangs. | Glides, and sways when he stands, and never blinks. |
+| **Coiled Dead** `v_throat_coiled` | An embalmed man, and round him the snake that moves him. | grunt | He stands still; it does not. It strikes six metres out of his shoulder and brings you back. | Like something on strings, because it is. |
+| **Rattle Widow** `v_throat_widow` | Her skirt is what is left of nine husbands, threaded. | healer | Turns her hips: bone goes up round the others, and they all hurry. | Glides, proud, and one hears her two halls away. |
+| **Fang Idol** `v_throat_idol` | The upper jaw of something, in jade. It was never given a lower one. | heavy | Leaps, and bites the floor, wherever you stand on it. | On its two teeth. |
+| **Scale Mason** `v_throat_mason` | He lays the floor, and at night he is a piece of it. | runner | Gets up, and rolls. | Rolls. |
+| **Rimefork's Elder Sister** `v_throat_sister` | The younger went north and took the cold with her. This one stayed, with two heads: one is alive, the other has been dead for nine hundred years, embalmed, crowned, and carried. | guardian | Breathes out of five throats; the tail goes round; then all of her along the wall, and she lays what she has with her. At the end the dead one opens its eyes: frost, the only one in the Fen. | A slow river with a hood. |
+
+What stands there: **the shed skin**, nine metres high, hood open, the lamps behind it, from her youth, and four who still kneel to it; doors that stand by themselves; the venom press, ten a day; her nest, warm; the pens; the hoard, which is what would not dissolve; her mother's skull.
+
+**Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 died three times on auto-play, where two are allowed. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

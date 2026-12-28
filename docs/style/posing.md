@@ -22,7 +22,7 @@ What `node tools/tests/poses.mjs` measures without a browser in ten seconds. A `
 | **weight** on the heavier leg | 58 % or more | "Contrapposto": one leg carries, the other is free. At 50 to 56 % nobody is standing, somebody is put there |
 | **against**: tilt of the hips less tilt of the shoulders | 4 degrees or more; good poses have 9 to 20 | The hip over the carrying leg is high, the shoulder over it is low. This is what makes a body look alive while it does nothing |
 | **twist**: shoulders turned against hips | 8 degrees or more; 13 to 20 is right | A spring that is wound: he could strike now. Without it he is a soldier in a row |
-| **bend**: the angle in the line foot, hip, crown | 6 degrees or more; heavy or crouching ones 25 to 60 | One line of action from the foot to the head, a C or an S, never a pole |
+| **bend**: the angle in the line foot, hip, crown | 6 degrees or more, foes that creep 25 to 60; **a hero never crouches** ([who stands how](../briefs/weapons_in_hand.md)) | One line of action from the foot to the head, a C or an S, never a pole |
 | **nose** under the horizon | 14 degrees at most when standing; after a blow never longer than .3 s beyond 28 | The face. The rig itself lifts it beyond 22 (see below) |
 | **weapon** seen beside the body, mean of eight sides | 45 % or more | Beside the trunk it is an outline, before the trunk it is a colour |
 | **other** hand's thing, the same | 30 % or more | A shield, book, cup or lamp is half of who somebody is |

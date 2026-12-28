@@ -16,7 +16,7 @@ const [w, h] = (O.size || '390x844').split('x').map(Number), shots = O.shots !==
       for (let hop = 0; hop < 9; hop++) {
         for (;;) {
           r = await P.evaluate(async ({ id, soft, most, pick, shots }) => {
-            const G = APP.G, Q = () => G.quests, s = G.hero.save, st = (window.ST ||= {}); if (st.id !== id) Object.assign(st, { id, t: 0, leg: 0, step: -1, said: null, asked: null, page: null, log: [] }); G.hud.show(true);
+            const G = APP.G, Q = () => G.quests, s = G.hero.save, st = (window.ST ||= {}); s.kills ||= 1; /* who has never struck a blow is offered nothing small in a town (quests.js) */ if (st.id !== id) Object.assign(st, { id, t: 0, leg: 0, step: -1, said: null, asked: null, page: null, log: [] }); G.hud.show(true);
             for (;;) {
               for (let i = 0; i < 20; i++) {
                 APP.steer(); G.update(1 / 30); G.stage.age(1 / 30); if (i % 5 === 0) { APP.camera(1 / 6); G.hud.frame(1 / 6); } st.t += 1 / 30; st.leg += 1 / 30; const H = G.hero; if (soft) { H.hp = H.hpMax; H.safe = 1; if (i === 0) for (const f of G.foes) if (!f.asleep && f.dist(H) < 7 && !f.F.boss) f.hp = Math.min(f.hp, f.hpMax * .12); if (i === 0 && G.boss && G.t - G.bossAt > 6) G.boss.hp = Math.min(G.boss.hp, G.boss.hpMax * .02); }

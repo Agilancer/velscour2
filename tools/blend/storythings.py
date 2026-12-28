@@ -19,11 +19,13 @@ def stretcher(T):
     def height(x, z):
         b = lambda c, w, h, d: h * math.exp(-((z - c) / d) ** 2) * max(0, 1 - (abs(x) / w) ** 2.4)
         one = lambda cx, cz, wx, wz, h: h * max(0, 1 - ((x - cx) / wx) ** 2 - ((z - cz) / wz) ** 2) ** .5 if ((x - cx) / wx) ** 2 + ((z - cz) / wz) ** 2 < 1 else 0
-        return max(b(.30, .25, .20, .34), b(-.05, .22, .165, .30), one(.09, -.38, .10, .46, .165), one(-.09, -.28, .10, .30, .15), one(0, .77, .112, .135, .165), one(0, .755, .026, .034, .188), one(0, .70, .040, .030, .165), one(0, .18, .20, .10, .235))
+        return max(b(.26, .25, .20, .27), b(-.05, .22, .165, .30), one(.09, -.38, .10, .46, .165), one(-.09, -.28, .10, .30, .15), one(0, .790, .108, .150, .125) - .022 * (math.exp(-((abs(x) - .036) / .018) ** 2 - ((z - .762) / .018) ** 2)), one(0, .795, .072, .030, .146), one(0, .742, .020, .040, .176), one(0, .662, .046, .036, .134), one(0, .18, .20, .10, .235))
     n, m = 26, 50; Z = np.linspace(-.74, .93, m + 1); V = []
     for z in Z:
-        for u in np.linspace(-1, 1, n + 1): x = u * .345; h = height(x, z); V.append((x + .010 * math.sin(z * 14 + u * 3), .245 + h + .010 * math.sin(x * 26 + z * 17) * (h > .02) + .004 * g.normal() - max(0, abs(u) - .82) * .62 * (1 + .4 * math.sin(z * 11)), z))
-    V = np.array(V); F = grid(None, n, m); F = F if normals(V, F)[:, 1].mean() > 0 else F[:, ::-1]; T.add((V, F, None), T.st(WET)); T.add((V - normals(V, F) * .011, F[:, ::-1], None), T.st('cloth#3a3529')); [T.add(tube(V[[i * (n + 1) + j for i in range(m + 1)]] + A3(0, .004, 0), .007, 4), T.st('cloth#6e6a5c')) for j in (0, n)]
+        for u in np.linspace(-1, 1, n + 1): x = u * .345; h = height(x, z); V.append((x + .010 * math.sin(z * 14 + u * 3), .278 - .055 * max(0, 1 - (x / .31) ** 2) * max(0, 1 - h / .10) + h + .010 * math.sin(x * 26 + z * 17) * (h > .02) + .004 * g.normal() - max(0, abs(u) - .82) * .62 * (1 + .4 * math.sin(z * 11)), z))
+    V = np.array(V); Y = V[:, 1].reshape(m + 1, n + 1)
+    for _ in range(1): q = np.pad(Y, 1, mode='edge'); Y = Y * .4 + (q[2:, 1:-1] + q[:-2, 1:-1] + q[1:-1, 2:] + q[1:-1, :-2]) * .15          # wet wool bridges what is small and sharp
+    V[:, 1] = Y.ravel(); F = grid(None, n, m); F = F if normals(V, F)[:, 1].mean() > 0 else F[:, ::-1]; T.add((V, F, None), T.st(WET)); T.add((V - normals(V, F) * .011, F[:, ::-1], None), T.st('cloth#3a3529')); [T.add(tube(V[[i * (n + 1) + j for i in range(m + 1)]] + A3(0, .004, 0), .007, 4), T.st('cloth#6e6a5c')) for j in (0, n)]
     # two straps over him with a buckle each
     for k in (9, 22): a = V[k * (n + 1):(k + 1) * (n + 1)] + A3(0, .012, 0); Q = np.concatenate([a - A3(0, 0, .024), a + A3(0, .004, .024)]); f = grid(None, n, 1); f = f if normals(Q, f)[:, 1].mean() > 0 else f[:, ::-1]; T.add((Q, f, None), T.st('hide#4a3222')); q = a[n // 2]; T.add(put(tube(ring((0, 0, 0), .026, 8), .006, 4, False), q + A3(.05, .012, 0)), T.st('brass#8a7038'))
     # boots: the left is his. The right one is wooden and is tied to nothing yet
@@ -33,8 +35,8 @@ def stretcher(T):
     T.add(tube(spline([(.085, .36, -.80), (.02, .40, -.83), (-.06, .37, -.79), (-.02, .33, -.76)], 3), .009, 5), T.st('rope#a39470'))
     # a paper on a string at his toe, one hand that came out from under it, and what came through
     T.add(slab((.13, .40, -.905), (.075, .115, .004), (8, 6, 12)), T.st('script')); T.add(tube([(.095, .47, -.86), (.13, .455, -.90)], .003, 3), T.st('rope'))
-    fl = T.st('bone#6e655a'); w_ = A3(.355, .235, .20); T.add(tube([w_ + A3(-.03, .05, .02), w_, w_ + A3(.015, -.075, -.01), w_ + A3(.012, -.105, -.012)], [.036, .031, .042, .036], 8, flat=.62), fl); [T.add(tube([w_ + A3(.012, -.10, -.032 + i * .017), w_ + A3(.018, -.145, -.034 + i * .018), w_ + A3(.004, -.175 + .006 * abs(i - 1), -.032 + i * .017)], [.0125, .0110, .0080], 5), fl) for i in range(4)]
-    T.spot((.03, .42, .28), .17, rgb('#4a1204'), 1., .80); T.spot((-.12, .36, -.12), .12, rgb('#380e04'), 1., .80); T.spot((-.09, .36, -.55), .13, rgb('#401004'), 1., .80)
+    fl = T.st('bone#6e655a'); w_ = A3(.355, .235, .20); T.add(tube([w_ + A3(-.17, .045, .07), w_ + A3(-.03, .055, .02), w_, w_ + A3(.015, -.075, -.01), w_ + A3(.012, -.105, -.012)], [.034, .036, .032, .036, .034], 9, flat=.85), fl); [T.add(tube([w_ + A3(.012, -.10, -.032 + i * .017), w_ + A3(.018, -.145, -.034 + i * .018), w_ + A3(.004, -.175 + .006 * abs(i - 1), -.032 + i * .017)], [.0125, .0110, .0080], 5), fl) for i in range(4)]
+    T.spot((.03, .42, .28), .22, rgb('#5a3018'), .85, 1.); T.spot((.03, .42, .28), .17, rgb('#3a180b'), 1., 1.); T.spot((-.12, .36, -.12), .12, rgb('#2a0f06'), 1., 1.); T.spot((-.09, .36, -.55), .13, rgb('#2c1007'), 1., 1.)
 
 @way(4200, 512)
 def irons(T):
@@ -62,8 +64,8 @@ def tablecloth(T):
     nu, nv = 40, 30; V = []; H = lambda u, v: max(0, abs(u) - .80) / .20
     for v in np.linspace(-1, 1, nv + 1):
         for u in np.linspace(-1, 1, nu + 1):
-            du, dv = max(0, abs(u) - .80) / .20, max(0, abs(v) - .76) / .24; e = max(du, dv); x = np.sign(u) * min(abs(u), .80) / .80 * w * .97; z = np.sign(v) * min(abs(v), .76) / .76 * d * .97; out = .022 + .030 * math.sin((u if dv > du else v) * 15) * e; x += np.sign(u) * (out if du > 0 else 0); z += np.sign(v) * (out if dv > 0 else 0); V.append((x, h - .025 + .004 * math.sin(u * 9) * math.sin(v * 7) - (.30 + .06 * math.sin(u * 5 + v * 4)) * e, z))
-    V = np.array(V); F = grid(None, nu, nv); F = F if normals(V, F)[:, 1].mean() > 0 else F[:, ::-1]; T.add((V, F, None), T.st('cloth#94886a')); T.add((V - normals(V, F) * .014, F[:, ::-1], None), T.st('cloth#94886a'))
+            du, dv = max(0, abs(u) - .80) / .20, max(0, abs(v) - .76) / .24; e = max(du, dv); x = np.sign(u) * min(abs(u), .80) / .80 * w * .97; z = np.sign(v) * min(abs(v), .76) / .76 * d * .97; out = .022 + .030 * math.sin((u if dv > du else v) * 15) * e * (1 - (min(du, dv) / max(e, 1e-6)) ** 2); x += np.sign(u) * (out if du > 0 else 0); z += np.sign(v) * (out if dv > 0 else 0); k_ = .045 * min(du, dv); x += np.sign(u) * k_; z += np.sign(v) * k_; V.append((x, h - .025 + .004 * math.sin(u * 9) * math.sin(v * 7) - (.30 + .06 * math.sin(u * 5 + v * 4)) * e, z))
+    V = np.array(V); F = grid(None, nu, nv); F = F if normals(V, F)[:, 1].mean() > 0 else F[:, ::-1]; T.add((V, F, None), T.st('cloth#7a6e54')); T.add((V * [.984, 1, .978] - A3(0, .007, 0), F[:, ::-1], None), T.st('cloth#6e634b'))
     top = lambda x, z: A3(x, h - .017, z); ink = T.st('board' + INK)
     # the coast, two rivers, the wall, roads with little cross strokes: laid on as thin as a drawn line
     def line(P, r=.0035, q=None): T.add(tube([top(*p) + A3(0, .001, 0) for p in spline([(a, 0, b) for a, b in P], 3)[:, [0, 2]]], r, 3), q or ink)

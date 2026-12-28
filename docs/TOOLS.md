@@ -20,6 +20,12 @@ Writes docs/TOOLS.md: every tool of the workshop with the words at its head, so 
 Run it after a tool is added or its head is changed. The words belong in the tool itself: what it is for, how it is called, how long it takes.
 ```
 
+### `tools/merge_words.py`
+
+```text
+Merges long lines word by word: this code has lines of a thousand letters, and git calls two changes in one line a conflict. Run it in the middle of a merge on the files that clash: python tools/merge_words.py src/game/game.js ...  Two changes at one spot are both kept and named; what truly clashes is left between @@OPEN@@, @@MAIN@@ and @@END@@ (look for them afterwards, then syntax.mjs).
+```
+
 ### `tools/quick.mjs`
 
 ```text
@@ -1162,6 +1168,7 @@ Lets node find `three` where the game keeps it (vendor/). `import './three.mjs'`
 ```text
 The Throne Above on auto: one form of the fight, all four, or what comes after it. Says how long it took, how often the hero fell and what it was, what was done how often, what a finger could have touched, what was said; and takes pictures. About a minute.
   node tools/tests/throne.js <outdir> form=1 class=paladin size=390x844      form: 1 to 4, all, end (the people come up)      lvl= (that of the place)  names=12 (how many are on the tablecloth, for end)  finale=dynasty|eclipse|cathedral  flag=l_sleeve_open,v_laid (what has happened before)
+  door=1 he has come in by the salesman's door, before the story has: the short ending (with form=end)      at= may also be a line of the last scene: stands, relief, reads, turns, row, thursdays, knees, breakfast, coat; sits, go
   at=way,up,pour+1,turn1+3,pass+4      which moments: a deed's name (the first time) and seconds after it began. way: 2.5 s after coming in; up: he speaks; turn1, turn2; pass: the form is over      shots=0: only the numbers (quicker)
   soft=1 the hero cannot fall      life=.3 he has less life than he should      secs=300 played before it is given up      seed=5  q=mid      class=paladin,wizard,rogue one after another      step=30 pictures of the clock a second
 ```
@@ -2090,9 +2097,9 @@ rough and its spread; hues: how many different colours it is made of; thick: vol
 ### `tools/borrow/throne_bodies.py`
 
 ```text
-Two bodies of the last battle, put together out of what we already have: the man who is left over (the Lord's own face on somebody's shirt sleeves), and the Alpha Being (a hound of the marches grown into a horror, with the Demon Lord's wings on its back).
+Three bodies of the last battle, put together out of what we already have: the man who is left over (the Lord's own face on somebody's shirt sleeves), the Omega (four arms at a door, and the same face, split), and the Alpha Being (a hound of the marches grown into a horror, with the Demon Lord's wings on its back).
 
-    PY tools/borrow/throne_bodies.py <folder with human.glb and demon.glb> man|alpha ... [--out DIR]        then relief.py --add, pack.py
+    PY tools/borrow/throne_bodies.py <folder with human.glb and demon.glb> man|alpha|omega ... [--out DIR]        then relief.py --add, pack.py
 
 Every piece keeps its shape and its own picture; all pictures are laid on one new sheet (velscour.py, `relaid`), dyed by region and written with one skeleton. Of our own models the nearest level is taken as it stands in assets/models. The folder is only read.
 ```
@@ -2538,7 +2545,9 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarlord.py`
 - `tools/blend/altarrooms.py`
 - `tools/blend/altarwords.py`
+- `tools/blend/amber_wastes.py`
 - `tools/blend/antler_court.py`
+- `tools/blend/astronomy_halls.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
 - `tools/blend/bandit_stockade.py`
@@ -2558,8 +2567,10 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/bellmfolk.py`
 - `tools/blend/bellmourn.py`
 - `tools/blend/bellmourn_folk.py`
+- `tools/blend/black_glass.py`
 - `tools/blend/black_wood.py`
 - `tools/blend/blackfen_hold.py`
+- `tools/blend/bone_wastes.py`
 - `tools/blend/caravan_road.py`
 - `tools/blend/charcoal_camp.py`
 - `tools/blend/copper_ziggurat.py`
@@ -2610,6 +2621,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/millfloor.py`
 - `tools/blend/mire_mother_hunt.py`
 - `tools/blend/moon_eater_hunt.py`
+- `tools/blend/moonlit_barrens.py`
 - `tools/blend/moth_cathedral.py`
 - `tools/blend/ninth_bell.py`
 - `tools/blend/ossuary_ground.py`
@@ -2631,11 +2643,13 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/rootmaze.py`
 - `tools/blend/run.py`
 - `tools/blend/salt_flats.py`
+- `tools/blend/scarab_hunt.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
 - `tools/blend/serpent_sepulcher.py`
 - `tools/blend/stag_kings_barrow.py`
 - `tools/blend/stiltwick.py`
+- `tools/blend/storm_sands.py`
 - `tools/blend/storyfolk.py`
 - `tools/blend/storythings.py`
 - `tools/blend/stuffs_altar.py`
@@ -2644,12 +2658,14 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/stuffs_ossuary.py`
 - `tools/blend/stuffs_sealed.py`
 - `tools/blend/sunken_village.py`
+- `tools/blend/sunless_temple.py`
 - `tools/blend/sunscar_citadel.py`
 - `tools/blend/sunscorch_oasis.py`
 - `tools/blend/swamp_abbey.py`
 - `tools/blend/ten_floodgates.py`
 - `tools/blend/throne_above.py`
 - `tools/blend/throne_folk.py`
+- `tools/blend/throne_of_ten.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/trial_glades.py`

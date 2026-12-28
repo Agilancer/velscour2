@@ -838,6 +838,77 @@ Plague Doctor `v_beak_doctor` (beak, brim, a lance), Stitched Crow `v_beak_crow`
 
 **Left out**: that the doctors go to work on whoever stands in the light, that everything leans and rolls, the forgotten ward, dresser, thumb surgeon, sawdust porter, splint man, inhaler, consulting hound; that he comes apart into two. *No critic has seen this place.*
 
+## The Amber Wastes: the light is in the ground
+
+A bare draft. Dunes of honey-coloured glass one can look into, ways of burnt resin, and blocks out of which something is still jumping. **Only here**: the blocks run when one comes near, and what was in them helps.
+
+Half-Set Man `v_resin_halfman` (his back is in the block, and he swings it), Needle Gnat `v_resin_gnat` (man-high on stilts, drinks), Bleeding Stump `v_resin_stump` (what stands in what it bleeds is set), and **Ambrecoil, the Amber Frill** `v_resin_frill`: the sun through one frill, rings that harden, then the frills break.
+
+**Left out**: what is inside is not chosen with a finger and no beast comes out, old jaw, lens thief, beads, lunger, knocker; the guardian has two necks and not four, and no head is cut off. *No critic has seen this place.*
+
+## The Temple of the Sunless Dynasty: always down
+
+A bare draft. Halls of lapis one below the other, electrum nail heads for stars, beds still made, and in the great hall the Black Sun, a lamp that gives off dark. **Only here**: put a black lamp out, and there they are.
+
+Belly Mask Lord `v_lapis_lord` (no head, a gold face at the belt), Ear Shadow `v_lapis_ear` (flat on the floor until the ears stand up), Star Reader `v_lapis_reader` (arms three times too long, lets a star fall), and **the Pharaoh Who Ate the Dawn** `v_lapis_pharaoh`: he eats, he chokes on it, and then it is morning.
+
+**Left out**: that whoever stands at a black lamp can be heard and not struck, wick, sleeper, dark drinker, curtain man, cut-out; that he grows, and is small in daylight. *No critic has seen this place.*
+
+## The Buried Observatory: the red point is you
+
+A bare draft. One brass machine under a dome of ink: globes, chairs under telescopes, cranks, and the Orrery. **Only here**: a red point follows you over the floor and they strike where it is; a crank sends it elsewhere.
+
+Vault Keeper `v_azimuth_keeper` (half a dome on his back), Lens Golem `v_azimuth_golem` (a wheel of lenses, burns at one distance: go near), Clock Mantis `v_azimuth_mantis` (four thin legs, measures, strikes), and **the Astronomer's Echo** `v_azimuth_echo`: strikes where you were, moves the planets, and at last looks at you.
+
+**Left out**: the floors that turn and the arms on rails, that one sees him where he was, chair rider, plumb man, chart eel, tallier, moon clerk; the red point is on the floor and not in the dome. *No critic has seen this place.*
+
+## The Moonlit Barrens: a bell says when
+
+A bare draft. Silver sand under a midnight that never moves, green in its shadows; roofs of tombs, laid stone and mooring posts are the islands, and behind them all a pyramid without a seam. **Only here**: the tide of sand. A bell, and one stands on a roof.
+
+Silver Jackal `v_ebb_jackal` (legs like a deer), Night Scribe `v_ebb_scribe` (what he writes in the sand goes off under you), Tomb Snail `v_ebb_snail` (a small mausoleum on a white foot), and **the Pyramid of the Moon's Bride** `v_ebb_bride`: it is her dress; its corners, her threads, and then one is inside with her.
+
+**Left out**: that streets come out at ebb and foes swim at flood, sand ray, night fisher, coin-eyed dead, bell buoy, ebb gatherer; the pyramid does not open. *No critic has seen this place.*
+
+## The Black Glass Desert: it is still ticking
+
+A bare draft. Black sand, then shards, then a floor like still water; splashes of glass that stopped in the air, bottle green where they are thin; a burnt caravan, and the nail that did all of it. **Only here**: every twelve seconds a white ring runs out under the glass; now and then it comes up through the cracks.
+
+Glass Scorpion `v_crater_scorpion` (blown, two coals in it), Cinder Drover `v_crater_drover` (a man of ash, drives what is no longer there), Glass Tear `v_crater_tear` (touch the tail and it is everywhere), and **the Obsidian Guard** `v_crater_guard`: splits, is seven, and stands up with the ring in him.
+
+**Left out**: that heavy blows make cracks, that everything stands twice in the floor, cinder cart, skater, knapper, long second, bubble man; the guard stays one man. *No critic has seen this place.*
+## The Bone Wastes: the house is let
+
+A bare draft. Grey ash that falls and falls, a wafer of sun behind it, fires of marrow burning green, a road laid of knuckles; ribcages to walk through, the skeleton of a bell, shoulder blades as high as a gate. Whoever is killed here may lose his bones: they get up without him.
+
+Marrow Worm `v_carcass_worm` (red, no skin, comes up under you), Shut Ribcage `v_carcass_cage` (walks on finger bones, closes round you), Undertaker Vulture `v_carcass_vulture` (man-high, on a crutch), and **the Ossuary Pyramid's Tenant** `v_carcass_tenant`: arms out of the windows, then the house walks, then it comes out.
+
+**Left out**: that the bones crawl along the road to the Tenant and make his walls thicker; that he loses the house to the eye as well; jaw sledge, smoke skeleton, spine archer, skull stack, boneless man; the ribcage is five metres high, not fourteen. **Known to be wrong**: the guardian stands a wizard 121 s (120 are allowed). *No critic has seen this place.*
+
+## The Great Hunt: The Scarab Emperor: it has a chapel on its back
+
+A bare draft. A dried lake in mustard dust, wing-case blue on everything that has died, and balls as thick as a house with carts and gravestones in them. The beast is seen, heard, and comes through once before one meets it at its burrow, behind the last ball.
+
+Court Roller `v_chitin_roller` (shut in his own shell), Horn Duke `v_chitin_duke` (one horn as long as his body), Grub Nurse `v_chitin_nurse` (fat and white, throws cocoons), and **the Scarab Emperor** `v_chitin_emperor`: a ball as wide as the way, the wings, the floor dug from under you.
+
+**Left out**: the ball that grows and picks things up, the three grounds, the bell under the floor, the burrow and the way through the chapel, both other beasts, grave clerk, funnel lord, carrion page, verger bug, bell ringer. **Known to be wrong**: the guardian stands a wizard 152 s. *No critic has seen this place.*
+
+## The Storm Sands: get off the note
+
+A bare draft. Wet violet dunes, a thicket of glass where the bolts have gone in, copper poles that somebody put up against it, a well that is glass to the bottom, and a pyramid cut in two with the storm between its halves. The dune sings, a mark lies where it will land, and never do more than two bolts fall in a second.
+
+Zigzag Wraith `v_djinn_zigzag` (all corners), Glass-Grown Man `v_djinn_grown` (branches of glass out of his back), Thunder Tortoise `v_djinn_tortoise` (copper spikes; gives three bolts back), and **the Djinn of the Storm Pyramid** `v_djinn_djinn`: first as far as his lightning reaches, then with the pyramid for a helmet, then only the storm and its eye: stay in it.
+
+**Left out**: that the bolt goes into the tallest thing there, foes with a spike too; double drummer, kite man, cup wheel, whirl herd, dune singer; that the eye wanders. **Known to be wrong**: everything is the same violet, floor and foes, and on a phone they are hard to tell apart; the guardian stands a wizard 131 s. *No critic has seen this place.*
+
+## The Throne of Ten Kings: it is his turn
+
+A bare draft. A ring road of dark flags through gates, night round it, and the light is another hour's in every hall; then the dial, a seat for one, the crown in the air over it and ten sarcophagi round it, no two of one stone. When the hour strikes, a ring runs out.
+
+Hungry Lid `v_tenfold_lid` (a coffin on six arms, snatches), Waiting Line `v_tenfold_queue` (they have stood behind each other so long that they are one body), King of the Fourth Hour `v_tenfold_wind` (blows sideways), and **the Ten, Who Share One Crown** `v_tenfold_king`: the crown goes to the first, the sixth and the tenth hour, and light and blow with it.
+
+**Left out**: nine of the ten kings as bodies of their own, the draw of four, the two kings and the border of day and night, the last act in which the hero wears the crown, the shadow that points, the lids that snatch. One body stands in for all ten. **Known to be wrong**: a wizard dies six times on auto-play (two are allowed), and the guardian stands him 128 s; a paladin arrived, but only after 58 minutes (the other places take him ten to thirteen) and once stood still for 27 s (25 are allowed): why is not known; the dial floor is pale. *No critic has seen this place.*
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

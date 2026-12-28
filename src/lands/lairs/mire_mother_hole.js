@@ -8,7 +8,7 @@ import { ground } from '../../world/lair.js';
 import { kit, mood } from '../quickkit.js';
 import { acts, foes, voices } from '../quick.js';
 import { B } from '../../render/fx.js';
-const hyp = Math.hypot, MOTHER = 'lair_mire', RENT = 'lair_mire_rent', BANK = 'lair_mire_bank', CUP = 'lair_mire_cup', PEAT = [.13, .085, .055], WET = [.050, .036, .024], GOLD = [2.2, 1.45, .40], LAP = [0, .12, 2.25], SIT = [0, 11.6], SHORE = 5.7;
+const hyp = Math.hypot, MOTHER = 'lair_mire', RENT = 'lair_mire_rent', BANK = 'lair_mire_bank', CUP = 'lair_mire_cup', EDGE = 'lair_mire_shore', PEAT = [.13, .085, .055], WET = [.050, .036, .024], GOLD = [2.2, 1.45, .40], LAP = [0, -.95, 2.35], SIT = [0, 10.0], SHORE = 5.7;
 
 // ------------------------------------------------------------------------------------------------ how she moves
 const UNDER = { root: [0, -3.42, 0], head: [6, 0, 0] };
@@ -35,7 +35,7 @@ const CLIPS = {
 };
 const live = (b, dt, st, w) => {
   const a = b.air, up = clamp(1 + b.v('root', 1) / 2); b.spun = b.spun || 0; b.lap = b.lap || 0; b.l1 = (b.l1 ?? b.lap) + (b.lap - (b.l1 ?? b.lap)) * (1 - Math.exp(-2.6 * dt)); b.k1 = (b.k1 || 0) + ((b.still9 ? 1 : 0) - (b.k1 || 0)) * (1 - Math.exp(-9 * dt)); void up;
-  b.add('root', 0, .045 * S(a) * w, 0); b.add('chest', (-7 * (1 - b.l1) - 1.6 * S(a - .4)) * w, 0, .8 * S(a * .37) * w); b.add('head', (-17 * (1 - b.l1) + 6 * b.l1 + 1.4 * S(a - .9)) * w, b.look * .42, 1.6 * S(a * .43 + 1) * w); b.add('neck', 0, b.look * .30, 0); b.add('armL', 2 * S(a - .3) * w, 0, 1.5 * S(a) * w); b.add('armR', 2 * S(a - .3) * w, 0, -1.5 * S(a) * w); for (const q of 'LR') { b.add('eye' + q, 6, b.look * .25, 0); b.add('lid' + q, (b.t * .21 + .3) % 1 < .03 ? 70 : 0); b.add('grip' + q, .12 + .05 * S(a * .7 + (q === 'L' ? 0 : 2))); }
+  b.add('root', 0, (.045 * S(a) + 1.15 * b.l1 * (b.still9 ? 0 : 1)) * w, 0); b.add('chest', (-7 * (1 - b.l1) - 1.6 * S(a - .4)) * w, 0, .8 * S(a * .37) * w); b.add('head', (-17 * (1 - b.l1) + 6 * b.l1 + 1.4 * S(a - .9)) * w, b.look * .42, 1.6 * S(a * .43 + 1) * w); b.add('neck', 0, b.look * .30, 0); b.add('armL', 2 * S(a - .3) * w, 0, 1.5 * S(a) * w); b.add('armR', 2 * S(a - .3) * w, 0, -1.5 * S(a) * w); for (const q of 'LR') { b.add('eye' + q, 6, b.look * .25, 0); b.add('lid' + q, (b.t * .21 + .3) % 1 < .03 ? 70 : 0); b.add('grip' + q, .12 + .05 * S(a * .7 + (q === 'L' ? 0 : 2))); }
   b.add('hips', 0, b.spun, 0);
 };
 /** The hut: level, whatever happens under it. On her head; while she turns over, where it was; in her lap; or on the floor (b.down: { x, y, z, w }). */
@@ -49,25 +49,25 @@ export const DEEDS = acts({
   lm_rain: { shape: 'rain', clip: 'shakes', of: 'mud', n: 9, R: 6.5, r: 1.55, gap: .15, how: 'strew', tell: 1.0, dmg: .85, slow: 30, edge: [2.3, .9, .3] },
   lm_star: { shape: 'rain', clip: 'takes', of: 'stars', n: 8, R: 6, r: 1.5, gap: .24, how: 'ring', tell: 1.35, dmg: .95, plain: true, c: [2.6, 1.9, .5], edge: [2.4, 1.6, .35] },
 });
-export const FOES = foes({ [MOTHER]: { name: 'The Mire Mother', title: 'She has all his rent', role: 'guardian', acts: ['lm_rain', 'lm_star'], tall: 1.62, r: 3.2, pace: 0, life: 1, stands: 17, blood: .7, rooted: true, voice: 'lair_mire', hits: [{ clip: 'atk', range: [-6, 2.4], cd: 4.2, hit: { arc: 150, r: 2.6, knock: 7 } }] } }, DEEDS);
+export const FOES = foes({ [MOTHER]: { name: 'The Mire Mother', title: 'She has all his rent', role: 'guardian', acts: ['lm_rain', 'lm_star'], clips: { lm_rain: 'shakes', lm_star: 'takes' }, tall: 1.62, r: 3.2, pace: 0, life: 1, stands: 17, blood: .7, rooted: true, voice: 'lair_mire', hits: [{ clip: 'atk', range: [-6, 2.4], cd: 4.2, hit: { arc: 150, r: 2.6, knock: 7 } }] } }, DEEDS);
 
 // ------------------------------------------------------------------------------------------------ what she does
 export class MireMother extends Seated {
-  static NEEDS = [RENT, BANK, CUP]; static SEAT = SIT; static SLEEPS = 'sunk'; static ROW = { tall: 1.62 }; static UP = 3.7; static SAID = 2.5; static EYE = [1.16, 1.20, 1.16]; static LEAN = .46; static TILT = .62; static LIP = [1.6, 6.4]; static EDGE = [2.5, .95, .28]; static DUST = [.16, .115, .075]; static OUT = [0, -5];
+  static NEEDS = [RENT, BANK, CUP, EDGE]; static VAST = [1, 1.4, 2.8]; static STAIN = .36; static SEAT = SIT; static SLEEPS = 'sunk'; static ROW = { tall: 1.62 }; static UP = 3.7; static SAID = 2.5; static EYE = [1.16, 1.20, 1.16]; static LEAN = .46; static TILT = .62; static LIP = [1.6, 6.4]; static EDGE = [2.5, .95, .28]; static DUST = [.16, .115, .075]; static OUT = [0, -5];
   static SONG = [
     [['wipe', 1.0], ['steps', 1.0], ['rain', .9], ['cups', 1.2], ['steps', .9], ['wipe', 1.0]],
     [['rug', 1.0], ['stars', .8], ['wipe', .8], ['cups', 1.1], ['steps', .8], ['stars', .8]],
-    [['there', .9], ['lean', 1.0], ['rain', .7], ['cups', 1.0], ['lean', .8], ['stars', .8]],
+    [['there', .9], ['lean', 1.0], ['rug', .8], ['cups', 1.0], ['lean', .8], ['rain', .7]],
   ];
   static SAYS = { up: 'Is it rent day already?', wipe: 'Wipe your feet.', steps: 'Somebody is walking about.', rain: 'It is only rain.', cups: 'Mind the cups.', rug: 'I will shake out the rug.', stars: 'The stars are late tonight.', there: 'There, there.', lean: 'I will only lean over.', spill: 'Oh! His table!', cup: 'His cup. Give it here.', turn1: 'Now you have let the weather in.', turn2: 'Not his house. Not his house.' };
   static GIFT = { slot: 'ring', name: 'Never a Receipt', tale: 'A coin, bent into a ring. There is a mark in it, as of a very large thumb. It is the receipt.' };
   begin() {
-    super.begin(); const L = this.L, p = this.sit = L.place(...SIT); this.pond = this.water(p.x, p.z, SHORE + .5, { y: .07 }); this.heaps = [[-10.4, 1.2], [10.4, 1.2], [-7.6, -7.4], [7.6, -7.4]].map(([u, v]) => { const q = L.place(u, v); return { ...q, p: this.prop(RENT, q.x, q.z, { yaw: rnd(0, TAU), s: 1.05, stays: 1 }) }; }); this.window = this.lamp({ x: p.x, z: p.z, y: 5, c: [1, .66, .28], p: 26, r: 11, flick: .08, stays: 1 }); this.side = 1; this.breath = 0;
+    super.begin(); const L = this.L, p = this.sit = L.place(...SIT); this.pond = this.water(p.x, p.z, 5.3, { y: .07 }); for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + .3; this.prop(EDGE, p.x + S(a) * 5.35, p.z + C(a) * 5.35, { yaw: a, stays: 1 }); } this.heaps = [[-10.4, 1.2], [10.4, 1.2], [-7.6, -7.4], [7.6, -7.4]].map(([u, v]) => { const q = L.place(u, v); return { ...q, p: this.prop(RENT, q.x, q.z, { yaw: rnd(0, TAU), s: 1.05, stays: 1 }) }; }); this.window = this.lamp({ x: p.x, z: p.z, y: 5, c: [1, .66, .28], p: 26, r: 11, flick: .08, stays: 1 }); this.side = 1; this.breath = 0;
   }
   fight() { this.rents(); }
   rests(q, R) { if (this.mode === 'way' || this.mode === 'up' && this.wait > .7 || R.still9 || this.mode === 'end') return null; const both = this.k === 2 || this.grab, o = q === 'L' ? 'R' : 'L'; if (!both && !this.want[o] && q === 'L') return null; const s = q === 'L' ? 1 : -1, p = R.there('hut', this.k === 2 ? [s * 1.42, .55, .15] : [s * 1.30, .06, .55]); return { x: p[0], y: p[1], z: p[2], w: 1, k: 7, palm: 'in', bend: this.k === 2 ? [s * .9, -.5, -.3] : [s * .9, .1, -.2] }; }
   live(dt, R) {
-    this.keepOff(this.sit.x, this.sit.z, SHORE); this.pond.tick(dt); this.moat?.tick(dt); const b = this.f && this.mode !== 'way' ? this.f.body : this.sleeper, G = this.G; if (!b) return; const w = b.at('lamp', G.va); this.window.x = w.x + .7; this.window.z = w.z + .7; this.window.y = Math.max(.9, w.y); R.lap = this.k === 2 ? 1 : 0;
+    this.keepOff(this.sit.x, this.sit.z, SHORE + .25); this.pond.tick(dt); this.moat?.tick(dt); const b = this.f && this.mode !== 'way' ? this.f.body : this.sleeper, G = this.G; if (!b) return; const w = b.at('lamp', G.va); this.window.x = w.x + .7; this.window.z = w.z + .7; this.window.y = Math.max(.9, w.y); R.lap = this.k === 2 ? 1 : 0;
     // the chimney smokes. It always goes straight up
     if ((this.smoke = (this.smoke || 0) - dt) < 0) { this.smoke = .16; const s = b.at('smoke', G.va); G.fx.p.one({ x: s.x, y: s.y, z: s.z, vx: 0, vz: 0, vy: 1.1, s: .22, s1: .8, c: [.34, .32, .29], a: .5, life: 1.9, t: 1 + (Math.random() * 3 | 0), add: 0, d: .2 }); }
     // rings in the water about her, as long as she breathes
@@ -76,6 +76,8 @@ export class MireMother extends Seated {
   }
   /** Stars in the water, a little later than in the sky. */
   twinkle(dt) { if ((this.tw = (this.tw || 0) - dt) > 0) return; this.tw = .11; const L = this.L, a = rnd(0, TAU), r = rnd(12.6, 15.4); this.G.fx.m.add({ type: M.star, x: L.x + S(a) * r, z: L.z + C(a) * r, r: rnd(.14, .34), y: .16, c: GOLD, a: .9, life: rnd(1.4, 2.6), fin: .4, fout: .5 }); }
+  /** Under his life bar and his line, not behind them: on an upright phone everything lies a little lower. */
+  gaze(st) { if (this.mode === 'way' || this.mode === 'end' || st.C.aspect > 1) return; const k = 1.9 * Math.SQRT1_2; st.aim.x -= k; st.aim.z -= k; }
   mud(x, z, r = 2, n = 20) { const G = this.G; G.fx.p.burst(x, .2, z, { n, up: 3, v: [2, 7], r: [0, r * .6], s: [.07, .22], c: WET, life: [.5, 1.1], t: T.gob, add: 0, lit: 1, g: 13, land: 2 }); G.sound('squelch', x, z, .8, .7); }
   far(x, z) { return hyp(x - this.sit.x, z - this.sit.z); }
   /** A place she can reach, and nobody stands in the pond. */
@@ -147,12 +149,12 @@ export class MireMother extends Seated {
 
 // ------------------------------------------------------------------------------------------------ the hole
 const hole = kit({
-  name: 'lair_mire', country: 'open', floors: 'mud fen mycelium', across: [3.4, 3.8, 3.0], bright: 1.30, mote: '#c9b36a', inlay: 'edges .35', earth: 'patches .45', blood: 0,
+  name: 'lair_mire', country: 'open', floors: 'fen mud mycelium', across: [3.4, 3.8, 3.0], bright: 1.0, mote: '#c9b36a', inlay: 'edges .35', earth: 'patches .45', blood: 0,
   low: BANK, trees: 'p_roots', weeds: 'p_reed:2 p_tuft_a:3 p_tuft_b:2', small: 't_clay_jar', lamps: { floor: 't_candle_floor', stand: 't_skull_candles', as: 'LANTERN' },
   first: (o, A, W) => { W.put('p_roots', -2.4, 2.2, { solid: .7 }); W.lamp(2.4, 1.2); }, last: () => {},
   more: { lay: ground({ shape: 'round', across: 32, way: 12, up: -1.6, wild: .7, rise: [[3, 1.6], [8, 4.4], [18, 8]], front: .08, rim: { back: `${BANK}:4 p_roots`, front: 'p_tuft_a:2 p_reed', gap: 3.5, off: 1.5, sizes: [.95, 1.35], few: .8 } }), packs: [], throne: 3 },
 });
 export const land = {
   kit: hole, foes: FOES, only: MireMother, deeds: DEEDS, ...MOVES, voices: voices({ lair_mire: 'giant deep wet slow water breath' }),
-  mood: mood({ hour: 'under', high: '#dcc894', shadow: '#33463f', low: '#40332a', mist: .55, dark: .15, wet: .6, from: 'left' }), air: { mirewarm: { n: 90, v: [.05, .16, .03], sway: .8, s: [.015, .045], how: 1, c: [1.0, .78, .32], a: .6, add: .6, high: 6 } }, brittle: {}, litter: 't_clay_jar:1',
+  mood: mood({ hour: 'under', high: '#dcc894', shadow: '#33463f', low: '#40332a', mist: .22, dark: .15, wet: .6, from: 'left' }), air: { mirewarm: { n: 90, v: [.05, .16, .03], sway: .8, s: [.015, .045], how: 1, c: [1.0, .78, .32], a: .6, add: .6, high: 6 } }, brittle: {}, litter: 't_clay_jar:1',
 };

@@ -20,6 +20,7 @@ export function bound(s, from = s.at) {
 export function came(s, place) { for (const w of all(s)) if (w.at === place.id) w.o.went = (w.o.went || 0) + 1; if (!place.town && !place.lair) { const H = hollow(s); H.astray = fallen(s)[place.id] ? (H.astray || 0) + 1 : 0; } }
 
 // ------------------------------------------------------------------------------------------- the one who watches
+const ROAD = 'Clearing the way', FELL = 'Picking up what fell', STANDS = 3, AT_ONCE = new Set(['', 'Listening', 'You lead', 'Fighting the guardian', 'Getting up again', 'Choosing a door']);          // every line stands three seconds, except where somebody would be told something untrue about what matters
 const STILL = 6, IDLE = 75, SCENE = 45;                                                                          // so long may a hero stand about; so long may nothing at all come of what they do; so long may they stand and watch what goes on by the road
 export class Mind {
   constructor(G) { this.G = G; this.line = ''; this.moves = 0; this.begin(); }
@@ -52,7 +53,17 @@ export class Mind {
   // ----------------------------------------------------------------------------------------- what it says
   /** What the hero is about, for the line under the name (ui/hud.js). It is said once it has been true for a moment, so that nobody has to read it twice a second. */
   say(dt) {
-    const G = this.G, h = G.hero, s = h.save, now = !s.auto ? '' : h.dead ? 'Getting up again' : h.manual > 0 || h.grip > 0 ? 'You lead' : G.quests?.talk?.hold ? 'Listening' : G.choosing ? 'Choosing a door' : G.town?.stop?.here ? G.town.stop.does || 'Trading' : h.tgt && !h.tgt.dead && !G.town ? (G.boss && h.tgt === G.boss ? 'Fighting the guardian' : 'Fighting') : h.breath > 0 && h.breath < 7 ? 'Catching breath' : G.aim || '';
-    if (now !== this.next) { this.next = now; this.nextT = 0; } else this.nextT += dt; if (now !== this.line && (this.nextT > (this.line && now ? .7 : .05))) this.line = now;
+    const now = this.about(); if (now !== this.next) { this.next = now; this.nextT = 0; } else this.nextT += dt; this.lineT = (this.lineT || 0) + dt; if (now === this.line) return;
+    const at = AT_ONCE.has(now) || !this.line; if (this.nextT > (at ? .05 : .7) && (at || this.lineT > STANDS)) { this.line = now; this.lineT = 0; }
+  }
+  /** The purpose, not the target. Common foes, a jar and the gold at one's feet do not change it: a sentence in the corner of the eye that changes every two seconds is looked at every two seconds, and says less for it. */
+  about() {
+    const G = this.G, h = G.hero, s = h.save, T = G.town, S = T?.stop, q = h.tgt && !h.tgt.dead && !T ? h.tgt : null, W = !T && G.wayside?.cur;
+    if (!s.auto) return ''; if (h.dead) return 'Getting up again'; if (h.manual > 0 || h.grip > 0) return 'You lead'; if (G.quests?.talk?.hold) return 'Listening'; if (G.choosing) return 'Choosing a door';
+    if (S?.here && hyp(S.x - h.x, S.z - h.z) < 2) return S.now || 'Trading'; if (q && q === G.boss) return 'Fighting the guardian';
+    if (q?.champion) { const n = q.name || `the ${(q.F?.name || '').replace(/^the /i, '')}`; return n.length < 19 && n !== 'the ' ? `Fighting ${n}` : 'Fighting a champion'; }
+    const K = G.quests?.talk; if (K && !K.eaves && K.cast?.has('it') && !W) return 'Keeping a promise'; /* what is read there belongs to it */
+    if (W) { const w = W.data.fam === 'ask' || W.data.big ? Object.values(W.data.who || {})[0]?.name : ''; return w && W.far() < W.R + 2 ? `Standing by ${w}` : 'Seeing what it is'; }          // one line from the first word to the last
+    if (h.breath > 0 && h.breath < 7) return 'Catching breath'; return q && (!G.aim || G.aim === FELL) ? ROAD : G.aim || '';
   }
 }

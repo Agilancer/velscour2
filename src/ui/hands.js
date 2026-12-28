@@ -96,7 +96,7 @@ export class Hands {
   /** Said twice and never again. */
   teach() { const T = this.app.opts.taught, k = this.by === 'pad' ? 'pad' : this.sticks ? 'sticks' : null, G = this.app.G; if (!k || this.told === k || (T[k] || 0) >= 2 || !G.live || G.t < 6 || G.t - (G.vigil.hintT ?? -99) < 7 || this.hud.askQ || this.hud.lord.on) return; this.told = k; T[k] = (T[k] || 0) + 1; G.vigil.hintT = G.t; this.hud.hint(k === 'pad' ? 'Left stick walks, right stick or trigger strikes. Let go, and your hero plays on.' : 'Left thumb walks, right thumb strikes. Let go, and your hero plays on.'); this.app.keep(); }
   /** A hint in the words of the hand that is in use. */
-  words(id, t) { return this.by === 'pad' && SAID[id] !== undefined ? SAID[id] : t; }
+  words(id, t) { return this.by === 'pad' && SAID[id] !== undefined ? SAID[id] : this.by === 'keys' && t ? t.replace(/\btap\b/g, 'click').replace(/\bTap\b/g, 'Click') : t; }
   // ------------------------------------------------------------------------------------------- the controller
   /** Every picture, whatever is on: title, hall, fight or panel. */
   poll(now) {

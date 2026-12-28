@@ -13,21 +13,21 @@ export class Naming {
     this.in.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); this.close(); } }; for (const [k, on] of [['focus', true], ['blur', false]]) this.in.addEventListener(k, () => { hall.classList.toggle('typing', on && this.on); this.lift(); });
     const V = globalThis.visualViewport; if (V) for (const k of ['resize', 'scroll']) V.addEventListener(k, () => this.lift());
   }
-  get on() { return !this.F.hidden; }
+  get on() { return !this.F.hidden && !this.F.classList.contains('going'); }
   /** was: they have a name already and want another one; otherwise the road begins with it. */
   open(cls, was = '', again = false) {
     if (this.on) return; this.cls = cls; this.again = again; this.asked = false; const C = CLASSES[cls]; this.head.textContent = again ? 'Another name' : `Name your ${C.name}`; this.F.style.setProperty('--c', C.col); this.in.value = was || suggest(cls, this.app.names(cls)); this.backB.innerHTML = (again ? 'Leave it' : 'Not yet') + glyph('b');
-    this.F.hidden = false; this.hall.classList.add('names'); this.app.audio.play('ui', .6); this.say(); this.yesB.scrollIntoView?.({ block: 'nearest' }); if (matchMedia('(hover: hover) and (pointer: fine)').matches) { this.in.focus({ preventScroll: true }); this.in.select(); }          // on a phone the letters would jump up over the hero before anybody has asked for them
+    clearTimeout(this.goT); this.F.classList.remove('going'); this.F.hidden = false; this.hall.style.setProperty('--plate', this.F.offsetHeight + 'px'); this.hall.classList.add('names'); this.app.audio.play('ui', .6); this.say(); this.yesB.scrollIntoView?.({ block: 'nearest' }); if (matchMedia('(hover: hover) and (pointer: fine)').matches) { this.in.focus({ preventScroll: true }); this.in.select(); }          // on a phone the letters would jump up over the hero before anybody has asked for them
   }
   /** What is in the field, said back on the button: that is how it will stand in the world. */
   say() {
-    const n = clean(this.in.value), ok = good(n), t = them(this.cls); this.yesB.disabled = !ok; this.yesB.innerHTML = `<span></span>${glyph('a')}`; this.yesB.firstChild.textContent = this.again ? 'Take this name' : ok ? `Begin as ${n}` : 'Begin'; this.F.classList.toggle('long', n.length > 11);
+    const n = clean(this.in.value), ok = good(n), t = them(this.cls); this.yesB.disabled = !ok; this.yesB.innerHTML = `<span></span>${glyph('a')}`; const Y = this.yesB.firstChild; Y.textContent = this.again ? 'Take this name' : ok ? 'Begin as ' : 'Begin'; if (ok && !this.again) { const b = document.createElement('b'); b.textContent = n; Y.append(b); /* a name is not torn in two where it is said for the first time */ } if (!ok && this.hall.classList.contains('lifted')) this.yesB.firstChild.textContent = 'Two letters at least'; /* the sentence above has made room for the letters of the phone */ this.F.classList.toggle('long', n.length > 11);
     this.why.textContent = ok ? (this.again ? 'The old one is crossed out. It can still be read.' : `It goes into the ledger now, and over ${t} later.`) : 'Two letters at least. The stone is paid by the letter.'; this.why.classList.toggle('no', !ok);
   }
   another() { this.in.value = suggest(this.cls, [...this.app.names(this.cls), clean(this.in.value)]); this.app.audio.play('ui', .6); this.say(); if (document.activeElement === this.in) this.in.select(); }
   yes() { const n = clean(this.in.value); if (!this.on || !good(n)) return; const c = this.cls, again = this.again; this.shut(); if (again) this.app.rename(c, n); else this.app.begin(n); }
   close() { if (!this.on) return; this.shut(); this.app.audio.play('ui', .5); this.hall.querySelector('.descend')?.focus({ preventScroll: true }); }
-  shut() { this.in.blur(); this.F.hidden = true; this.hall.classList.remove('names', 'typing'); this.lift(); }
+  shut() { this.in.blur(); this.F.classList.add('going'); clearTimeout(this.goT); this.goT = setTimeout(() => { this.F.hidden = true; this.F.classList.remove('going'); this.lift(); }, 100); /* it goes as every panel goes */ this.hall.classList.remove('names', 'typing'); }
   /** The letters of a phone take the lower half of the glass: then the plate stands on them. */
-  lift() { const V = globalThis.visualViewport, k = V && this.on ? Math.max(0, Math.round(innerHeight - V.height - V.offsetTop)) : 0; this.hall.style.setProperty('--kb', (k > 60 ? k : 0) + 'px'); this.hall.classList.toggle('lifted', k > 60); if (scrollY) scrollTo(0, 0); }
+  lift() { const V = globalThis.visualViewport, k = V && this.on ? Math.max(0, Math.round(innerHeight - V.height - V.offsetTop)) : 0; this.hall.style.setProperty('--kb', (k > 60 ? k : 0) + 'px'); const was = this.hall.classList.contains('lifted'); this.hall.classList.toggle('lifted', k > 60); if (this.on && was !== k > 60) this.say(); if (scrollY) scrollTo(0, 0); }
 }

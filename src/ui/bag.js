@@ -29,7 +29,7 @@ export class Bag {
   /** The whole screen, new. */
   open(P) {
     this.P = P; this.sel = null; this.app.near = 1; this.news = this.hud.news ||= new Set(); const s = this.s, col = (L, c) => `<div class="doll ${c}">${L.map((k) => `<button class="cell${k === 'weapon' || k === 'offhand' ? ' two' : ''}" data-s="${k}"><i class="ic"></i></button>`).join('')}</div>`;
-    P.innerHTML = this.hud.head(`${clean(called(s))}, level ${s.lvl}`, '<span class="gold"></span>') + `<div class="stand">${col(LEFT, 'l')}<div class="mid2"><div class="window"><button class="near" aria-label="Look closer">${NEAR}</button></div><button class="trio" aria-label="All numbers"></button></div>${col(RIGHT, 'r')}</div><div class="bagin"><nav class="segs"></nav><div class="in haul"></div><footer></footer></div><section class="card"></section>`;
+    P.innerHTML = this.hud.head(`${clean(called(s))}, level ${s.lvl}`, '<span class="gold"></span>') + `<div class="stand">${col(LEFT, 'l')}<div class="mid2"><div class="window"><button class="near" aria-label="Look closer">${NEAR}</button></div><button class="trio" aria-label="All numbers"></button></div>${col(RIGHT, 'r')}</div><div class="bagin"><nav class="segs"></nav><div class="in haul"></div><footer></footer></div><section class="card"></section>`; $('h2', P).classList.toggle('long', called(s).length > 12);
     this.hud.wire(P); this.turn(); $('.trio', P).onclick = () => { this.pick(null); this.show(this.part === 'numbers' ? 'gear' : 'numbers'); }; this.draw(); if (this.hud.desk) this.pick(this.best() || s.gear.weapon);
   }
   /** A finger on the hero turns them; two fingers, the wheel or the glass bring them nearer. */

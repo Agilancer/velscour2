@@ -1,0 +1,35 @@
+# Round 23, second look, the animator: the plate for a name, and what one sees who has pressed Auto
+
+Seen: the six new sheets, every point below again on the single picture, enlarged, and side by side with the picture of the first look where there was one. Read: `git diff HEAD` and the places it leads to. A point that rests on the code says so. What moves between two pictures was not seen. Calls and hints that stand too long or half faded in the "auto" pictures come from the tool and are not counted.
+
+### name: 8.5 APPROVE
+Works: upright the hero is now nearly half as large again while being named (415 px instead of 285) and still stands clear of the plate; name and quill are one row at all three sizes; letters in the field keep their size from the first to the eighteenth.
+My first list:
+- 1 (faces and words back while the hero still slides): cured (code: out in .1 s, back in .18 s after .1 s).
+- 2 (goes without a movement): cured (code: .1 s).
+- 3 (card turns into bar): cured when the keyboard comes; half cured when the plate is closed with the keyboard up, see point 2.
+- 4 (the quill in a line of its own): cured, seen on all three _5.
+- 5 (letters shrink at the twelfth): cured.
+What is open or new:
+1. [should] 390x844, _1, _2, _6: the larger hero now reaches down to y 525, but the darkness under the words begins where it did (72% black at y 473). The boots stand at y 510 to 525 in the dark, candles and ring are gone, and one no longer sees what she stands on; in _5 she stands in the light → while `names` is on, another ground: `linear-gradient(#050303 2%, rgba(5, 3, 3, .82) 9%, transparent 17% 62%, rgba(5, 3, 3, .85) 70%)`, so that the light ends below the boots.
+2. [should] 844x390 with the keyboard up, "Not yet" or "Take this name" (code): `shut()` sets `going` and calls `lift()` in the same frame; `on` is false by then, so `lifted` falls off at once and the bar of 780 px dissolves as a card of 324 px at the right → take `lifted` off in the same `setTimeout` of 100 ms that sets `hidden`.
+
+### auto: 7.5 REJECT
+Works: the line now says what is going on and lets one read it: 10 changes in 73 s on the road (it was 12 in 34 s), 5 in 33 s in the temple, no "Fighting" for every rat. In the town everybody he goes to stands there and is looked at, and what is begun at a counter is finished. The errands up to the hammer are good to watch.
+My first list:
+- 1 [must] (hammered while walking): cured. 13 and 14, 85 and 91 s: he stands at the anvil at 55, 42 until "12 blows, 12 blessings" has been said.
+- 2 [must] (flicker): cured. "Fighting <champion>" and "Standing by <name>" did not come up in the pictures; as they are written they are right.
+- 3 (selling 11 of 15): cured, "Selling 15 things".
+- 4 (too much listening): half cured. On the road he sets out after 22 s instead of 42; but the second story now costs more than it did before (point 1). In the town still 16 and 23 s (point 3).
+- 5 (nobody there): cured. Halla, Stevie, Marta, the captain, the smith: all in place.
+Both new "must" points come from the two time limits I had asked for. The limits are right, what they catch is not.
+1. [must] gallows_road_06 to 12, 47 to 88 s: he runs back. At 96, 135, in the middle of the way, he turns round as soon as 25 s have passed since the first promise, runs about 43 m over cleared ground to the gate where he started (130, 153), listens for 19 s, and runs the same 45 m forward again: 41 s without a blow, for somebody beside whom he had stood at the beginning. Before it was 38 s of standing at one spot; this is longer and looks as if he had forgotten something. `game_design.md`: "never runs to and fro". And it is not over (code): everybody with a story on a road stands 3 to 9 m from the start (`offer()`: `spot('gate')`), up to four of them, and `due()` lets him go back there from 60 m; a second "!" is still standing in picture 09, so he would turn round again from second 101 → only the first one stands at the gate; the others along the way (`this.spot('ahead', { n, k })`, one in the middle, one in the last third), so that he comes past them. And in `errand`: a new story (`c.a`, not `c.long`, not in a town) that lies more than 15 m behind him is left until the guardian is dead (`G.over`).
+2. [must] herrington_hollow_12 to 15, 81 to 96 s: he leaves a promise half done with the next person standing beside him. "New Face": he has read the board at the gate, the promise says "Take the captain his bread", and at the anvil the white mark hangs over Watchman Gorm, who stands at 57.7, 41.9, less than 3 m from him (13 and 14, x 374, y 378). He does not turn his head, and walks to the captain at the other end of the town, without the bread. Cause (code): what Gorm has to say to it is a visit (`c.v`), and visits fall under `ENOUGH` (now 70 s) like new stories; the step with Bess opens only when Gorm has spoken. The captain is done at 71 s, so whatever he asks for is stuck on every visit like this one. In the first strip he had the bread at 96 s → take `c.v` out of that condition: 70 s for what is new, no limit for what has been promised and can be done in this town; if there must be one, 150 s for everything.
+3. [should] herrington_hollow_07 to 09: 39 s of 96 are listening. "One new story while a long one is open" does not catch the usual case, because the long one is only offered yet: he hears Marta first and the captain, who has the golden "!", afterwards → count it when it waits too: `this.asks.some((a) => a.long && !a.off)` makes `most` 0 for the small ones until it has been heard, then 1.
+4. [should] herrington_hollow_02 (11 s) and 05 (22 s): his own words lie on the one he deals with. Of Sister Halla one sees hair and hem, of Stevie the top of the head (x 246, y 275); now that they are there, that is a pity → while `town.stop.here`, his own words go below his feet (20 px under them; there is free floor down to the flask), or 70 px to the side away from the keeper.
+5. [should] gallows_road_09: the "!" of the next one in the queue is cut off by the upper edge of the speech plate (x 472, y 195), he himself is under it → no signs within 40 px of the plate while somebody speaks, as is done for the calls.
+
+## Across both
+1. Speech on a phone lying down (my first point here): cured. In gallows_road_09 the Ranger and Mr Lull both stand above the plate.
+2. The bowl at the Rogue's hip and the jar behind the letters (my second and third): cured; between jar and text there are now 8 px.
+3. The hall, 1280x720, _1, _2, _5, _6: the Rogue has no left hand. The cuff ends in an open, empty tube (x 741 to 809, y 250 to 300 in _1). In the first look three of the four pictures showed fingers round a hilt there; the fourth (_2) was already empty, and I had not seen it. I do not know the cause; now it is so in all four, 60 px from the plate, where everybody looks → find out when hand and second dagger are missing (new hero, `q=low`, after `wornShow.end`), and do not let the hall show a hero before both hands are there. It was so before this round in part and does not count against the plate; it would count against the Rogue.

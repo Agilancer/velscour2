@@ -20,7 +20,7 @@ import { SPECIES, stepOf } from './species.js';
 import { sayStat } from '../data/power.js';
 
 /** What can be taught at any time, and therefore not while a guardian lives. */
-const LESSONS = new Set(['bet', 'candle', 'hand', 'maw']);
+const LESSONS = new Set(['bet', 'candle', 'hand', 'maw']), IDLE = new Set(['smash', 'hand', 'candle', 'maw']);
 
 export class Vigil {
   constructor(G) { this.G = G; this.idle = 99; this.asks = []; this.now = null; this.mood = { ask: 2, vermin: 2 }; this.stats = {}; this.vermin = new Vermin(this); this.souls = new Souls(this); this.brink = new Brink(this); this.parry = new Parry(this); this.beatOf = new Beat(this); this.nemesis = new Nemesis(this); this.horns = new Horns(this); this.candles = new Candles(this); this.maw = new Maw(this); this.debts = new Reckoning(this); this.hand = new Hand(this); this.wager = new Wager(this); this.parts = [this.hand, this.wager, this.vermin, this.souls, this.brink, this.parry, this.beatOf, this.nemesis, this.horns, this.candles, this.debts]; }
@@ -57,10 +57,11 @@ export class Vigil {
   // ------------------------------------------------------------------------------------------- words
   note(title, line, kind, id) { this.G.hud?.note?.(title, line, kind, id); }
   /** Said once, the first time it could be of use, and once more if nothing came of it. */
-  hint(id, text, now) { const T = this.s.told, B = this.G.boss; if ((B && !B.dead && LESSONS.has(id)) || this.G.hud?.lord?.on || this.G.grand) return; /* nobody reads two things at once, and a hint is told only twice */ if ((this.now && !now) || (T[id] || 0) >= 2 || (!now && this.G.t - (this.hintT ?? -99) < 7)) return; if (this.lastHint === id && this.G.t - this.hintT < 40) return; this.hintT = this.G.t; this.lastHint = id; T[id] = (T[id] || 0) + 1; this.G.hud?.hint?.(text, id); }
+  get busy9() { const h = this.G.hero; return h.save.auto && h.tgt && !h.tgt.dead; }
+  hint(id, text, now) { const T = this.s.told, B = this.G.boss; if ((B && !B.dead && LESSONS.has(id)) || this.G.hud?.lord?.on || this.G.grand) return; /* nobody reads two things at once, and a hint is told only twice; once to somebody who only looks on, and never in a fight that is not about it */ if ((this.now && !now) || (T[id] || 0) >= (this.G.hero.save.auto ? 1 : 2) || (this.busy9 && IDLE.has(id)) || (!now && this.G.t - (this.hintT ?? -99) < 7)) return; if (this.lastHint === id && this.G.t - this.hintT < 40) return; this.hintT = this.G.t; this.lastHint = id; T[id] = (T[id] || 0) + 1; this.G.hud?.hint?.(text, id); }
   fresh() { this.G.hud?.pips?.(); }
   // ------------------------------------------------------------------------------------------- every frame
-  update(dt, real) { { const G = this.G; if (G.place.lair && !G.throne) G.grand = !!(G.boss && !G.boss.dead); } /* a great fight: finds, notes and names wait until it is over */ if (!this.ready || !this.G.live) return; this.idle += real; this.beatOf.update(dt, real); this.vermin.update(dt); this.souls.update(dt, real); this.brink.update(dt); this.parry.update(dt); this.horns.update(dt); this.candles.update(dt); this.nemesis.update(); this.hand.update(dt, real); this.wager.update(dt); const q = this.now; if (!q && this.asks.length && !this.hush) this.put(); if (q && !this.beatOf.on && !this.G.hero.dead && !this.held) { q.at += real; q.left -= real; if (q.left <= 0) this.answer(q.usual || 0, false); } }
+  update(dt, real) { { const G = this.G; if (G.place.lair && !G.throne) G.grand = !!(G.boss && !G.boss.dead); } /* a great fight: finds, notes and names wait until it is over */ if (!this.ready || !this.G.live) return; this.idle += real; if (this.lastHint && IDLE.has(this.lastHint) && this.busy9 && this.G.t - this.hintT < 6) { this.lastHint = null; this.G.hud?.hint?.(''); } /* who looks on looks at the fight */ this.beatOf.update(dt, real); this.vermin.update(dt); this.souls.update(dt, real); this.brink.update(dt); this.parry.update(dt); this.horns.update(dt); this.candles.update(dt); this.nemesis.update(); this.hand.update(dt, real); this.wager.update(dt); const q = this.now; if (!q && this.asks.length && !this.hush) this.put(); if (q && !this.beatOf.on && !this.G.hero.dead && !this.held) { q.at += real; q.left -= real; if (q.left <= 0) this.answer(q.usual || 0, false); } }
   outlines(o) { this.vermin.outlines(o); }
   // ------------------------------------------------------------------------------------------- a finger
   /** true: it meant something here, and the hero is not to walk there. */

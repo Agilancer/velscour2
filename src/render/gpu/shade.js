@@ -22,7 +22,7 @@ import { WORLD } from '../surface.js';
 const n1 = wgslFn('fn n1(t: texture_2d<f32>, s: sampler, p: vec2f) -> f32 { return textureSample(t, s, p).r; }');
 const n1v = wgslFn('fn n1v(t: texture_2d<f32>, s: sampler, p: vec2f) -> f32 { return textureSampleLevel(t, s, p, 0.).r; }');      // before the pixels there is no telling how small the picture is drawn
 /** The lamps of the light grid at a point of the world, for what is lit by the point and not by the pixel: lamp(tGrid, tLights, uGrid, w). The twin of LIT in fx.js. */
-const lamp = wgslFn(`fn lamp(tGrid: texture_2d<f32>, tLights: texture_2d<f32>, uGrid: vec4f, w: vec3f) -> vec3f { var s = vec3f(0.); let c = (w.xz - uGrid.xy) / uGrid.w; if (c.x < 0. || c.y < 0. || c.x >= uGrid.z || c.y >= uGrid.z) { return s; } var q = floor(textureLoad(tGrid, vec2i(c), 0) * 255. + .5);
+export const lamp = wgslFn(`fn lamp(tGrid: texture_2d<f32>, tLights: texture_2d<f32>, uGrid: vec4f, w: vec3f) -> vec3f { var s = vec3f(0.); let c = (w.xz - uGrid.xy) / uGrid.w; if (c.x < 0. || c.y < 0. || c.x >= uGrid.z || c.y >= uGrid.z) { return s; } var q = floor(textureLoad(tGrid, vec2i(c), 0) * 255. + .5);
   for (var j = 0; j < 4; j++) { let i = i32(q[j]); if (i == 0) { break; } let a = textureLoad(tLights, vec2i(i - 1, 0), 0); let b = textureLoad(tLights, vec2i(i - 1, 1), 0); let d = a.xyz - w; let r2 = dot(d, d); let k = max(0., 1. - r2 * a.w * a.w); s += b.rgb * k * k / (1. + r2 * b.w); } return s * .16; }`);
 const seen = wgslFn('fn seen(fc: vec2f, cw: f32, uSeen: vec4f, k: f32) -> f32 { let d = (fc - uSeen.xy) / uSeen.z; return 1. - k * ss(1.3, .5, length(d * vec2f(1.12, .86))) * ss(.2, 1., uSeen.w - cw); }', LIB);
 const INC = [...LIB, upOf, lamp, seen];

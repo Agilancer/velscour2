@@ -7,11 +7,12 @@ import { GPU } from './gpu.js';
 
 const VS = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; const scene = new THREE.Scene(); scene.add(quad); const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-const pass = (name, frag, uniforms) => GPU.on ? GPU.pass(name, uniforms) : new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'precision highp float; varying vec2 u;\n' + frag, uniforms, depthTest: false, depthWrite: false });
+const pass = (name, frag, uniforms) => GPU.on ? GPU.pass(name, uniforms, GPU.samples > 1) : new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'precision highp float; varying vec2 u;\n' + frag, uniforms, depthTest: false, depthWrite: false });
 const NL = 14;
 
 export class Post {
   constructor(R, q) {
+    if (GPU.on) { GPU.samples = q.msaa ? 4 : 0; q = { ...q, msaa: GPU.samples }; }      // WebGPU knows one sample or four, and takes two for one
     this.R = R; this.q = q; this.lines = new Outline(q.msaa); const thin = !GPU.on && q.name !== 'high' && R.extensions.has('EXT_color_buffer_float') ? { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat } : { type: THREE.HalfFloatType }, HF = { ...thin, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
     this.main = new THREE.WebGLRenderTarget(4, 4, { ...thin, samples: q.msaa, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }); this.fog = new THREE.WebGLRenderTarget(4, 4, { ...HF, type: THREE.HalfFloatType, format: THREE.RGBAFormat }); this.chain = Array.from({ length: q.bloom }, () => new THREE.WebGLRenderTarget(4, 4, HF)); this.up = Array.from({ length: q.bloom - 1 }, () => new THREE.WebGLRenderTarget(4, 4, HF));
     this.L = Array.from({ length: NL }, () => new THREE.Vector4()); this.C = Array.from({ length: NL }, () => new THREE.Vector4()); this.W = Array.from({ length: 4 }, () => new THREE.Vector4()); this.waves = [];

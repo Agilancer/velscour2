@@ -15,7 +15,7 @@ const R = (a, f, h) => ({ aR: a, fR: f, hR: h }), L = (a, f, h) => ({ aL: a, fL:
 /** Both axes come down in front of him and stay there: for recorded beasts who beat the ground with bare fists. t: they still hang in the air, h: they are down, e: the recording has the arms again. */
 const beat = (t, h, e, w = .36) => [[t, both([.40, .84, .36], [-.10, .90, .42], [-.10, .86, -.50])], [h, both([w, -.62, .70], [.02, -.80, .60], [.10, -.62, .78])], [e, both([w + .04, -.76, .50], [.06, -.84, .54], [.12, -.66, .74])]];
 /** He turns like a top (the game turns him): tall, leaning back against the pull, both axes level at the end of his arms; the breast swings a little from side to side and the boots tread round. n beats of `b` seconds from second a on. */
-const top = (a, b, n) => Array.from({ length: n }, (_, i) => { const s = i % 2 ? 1 : -1, t = a + i * b; return [t, { root: [.03 * s, -.05, 0], hips: [-4, 9 * s, 4 * s], spine: [-3, 4 * s, -2 * s], chest: [-3, 8 * s, -3 * s], head: [6, -14 * s, 0], kL: s > 0 ? [.05, .16, .20] : [.10, 0, -.04], kR: s > 0 ? [.10, 0, -.04] : [.05, .16, .20], aR: [.88, -.30, .28 * s], fR: [.95, -.12, .22 * s], hR: [.97, .06, -.18], aL: [.88, -.18, -.28 * s], fL: [.95, -.02, -.22 * s], hL: [.97, .12, -.18] }, 's']; });
+const top = (a, b, n) => Array.from({ length: n }, (_, i) => { const s = i % 2 ? 1 : -1, t = a + i * b; return [t, { root: [.04 * s, -.09, 0], hips: [-3, 9 * s, 7 * s], spine: [2, 5 * s, 3 * s], chest: [5, 10 * s, 5 * s], head: [-2, -15 * s, -8 * s], kL: s > 0 ? [.05, .06, .20] : [.06, 0, -.06], kR: s > 0 ? [.06, 0, -.06] : [.05, .06, .20], aR: [.84, -.44 + .12 * s, .26 * s], fR: [.92, -.34 + .12 * s, .30 * s], hR: [.97, -.10, -.18], aL: [.86, -.30 - .12 * s, -.26 * s], fL: [.95, .10 - .12 * s, -.26 * s], hL: [.96, .24, -.18] }, 's']; });
 
 const W = {
   soft: .34,
@@ -34,7 +34,7 @@ const W = {
     swing4: cut('axe/backhand', [[0, .46], [.14, .76], [.24, .88], [.32, .98], [.42, 1.12], [.58, 1.19], [.94, 1.40]], hit(.32, .15), { home: .60 }),
     // both from over his head
     swing5: cut('strike/attack-two-handed-overhead-slam', [[0, .24], [.22, .50], [.31, .62], [.40, .76], [.52, .90], [.70, 1.14], [.95, 1.40]], hit(.40, .12)),
-    throw: cut('strike/attack-overhandthrow', [[0, .06], [.18, .24], [.25, .31], [.31, .36], [.42, .46], [.64, .70], [.86, 1.05]], [[.18, 'whoosh'], [.31, 'throw'], [.64, 'draw']], { depth: .32, up: 14 }),
+    throw: cut('strike/attack-overhandthrow', [[0, .06], [.18, .24], [.25, .31], [.31, .36], [.42, .46], [.64, .70], [.86, 1.05]], [[.18, 'whoosh'], [.31, 'throw'], [.64, 'draw']], { depth: .42 }),
     guard: cut('axe/block-react-large', [[0, .06], [.16, .26], [.30, .37], [.44, .60]], [], { home: .34 }),
     cast: cut('rokoko/block-bash', [[0, .02], [.08, .06], [.20, .18], [.40, .50], [.64, .75]], cast(.20, .12)),
     // braced behind both crossed axes, one boot far behind; it shoves him and he shoves back
@@ -42,10 +42,10 @@ const W = {
     whirl: done(clip(.8, [], [...top(0, .4, 3)], { fade: .08, full: true, loop: true })),
     // the left wrist at the beard, head back, one pull; the axe hangs over the shoulder meanwhile
     drink: done(clip(.8, [[.3, 'cast']], [[.16, { ...L([.52, -.44, .73], [-.52, .80, .30], [-.10, .30, .95]), chest: [-3, 4, 0], head: [-6, 4, 0] }, 'o'], [.30, { ...L([.56, -.16, .81], [-.66, .74, .10], [-.16, .74, -.65]), hips: [-3, 0, 0], chest: [-8, 5, 0], head: [-20, 4, 0] }, 's'], [.50, { chest: [-9, 5, 0], head: [-22, 3, 0] }, 's'], [.64, { ...L([.52, -.60, .60], [-.30, .34, .88], [.0, -.1, .99]), chest: [2, 0, 0], head: [2, -4, 0] }, 's'], [.8, { ...L(HANG.aL, HANG.fL, HANG.hL), hips: [0, 0, 0], chest: [0, 0, 0], head: [0, 0, 0] }]], { fade: .08, out: .2 })),
-    push: cut('strike/attack-two-hand-blast', [[0, 0], [.13, .045], [.25, .11], [.45, .24], [.66, .38]], cast(.25, .12), { up: 18, depth: .35 }),
+    push: cut('strike/attack-two-hand-blast', [[0, 0], [.13, .045], [.25, .11], [.45, .24], [.66, .38]], cast(.25, .12), { depth: .35 }),
     raise: cut('great/casting', [[0, .20], [.18, .42], [.40, .79], [.60, 1.10], [.94, 1.60]], cast(.40, .22)),
-    slam: cut('axe/melee-run-jump-attack', [[0, 1.45], [.20, 1.66], [.38, 1.90], [.60, 2.17], [.90, 2.70]], hit(.38, .18), { flat: true, depth: .32, up: 20 }),
-    leap: cut('axe/melee-run-jump-attack', [[0, .66], [.10, .90], [.34, 1.30], [.50, 1.68], [.58, 1.86], [.70, 1.95], [.94, 2.30]], [[.10, 'jump'], [.58, 'hit']], { flat: true, depth: .4, up: 14 }),
+    slam: cut('axe/melee-run-jump-attack', [[0, 1.45], [.20, 1.66], [.38, 1.90], [.60, 2.17], [.90, 2.70]], hit(.38, .18), { flat: true, depth: .42 }),
+    leap: cut('axe/melee-run-jump-attack', [[0, .66], [.10, .90], [.34, 1.30], [.50, 1.68], [.58, 1.86], [.70, 1.95], [.94, 2.30]], [[.10, 'jump'], [.58, 'hit']], { flat: true, depth: .45 }),
     dash: cut('gait/sprint', [[0, 0], [.40, .40]], [[.02, 'whoosh']], { fade: .05, home: undefined }),
     roar: cut('beast/roaring', [[0, .70], [.20, 1.20], [.32, 1.50], [.70, 2.00], [1.05, 2.50]], [[.20, 'roar'], [.32, 'cast']], { up: 20 }),
     pray: cut('sword/death2', [[0, .90], [.50, 1.60], [.70, 1.90], [1.20, 2.20], [1.50, 1.60], [1.90, .90]], [[.70, 'cast']], { depth: 1 }),
@@ -70,21 +70,21 @@ const W = {
     'Battle Orders': cut('axe/taunt-battlecry', [[0, .10], [.21, .30], [.42, .52], [.62, .75], [.90, 1.20], [1.14, 1.70]], cast(.42, .21)),
     'Howl': cut('dead/scream', [[0, .50], [.17, .75], [.34, 1.05], [.70, 1.50], [1.06, 2.20]], cast(.34, .17), { up: 22 }),
     'Taunt': cut('magic/1h-attack1', [[0, .30], [.17, .50], [.34, .74], [.70, .87], [1.12, 1.04]], cast(.34, .17)),
-    'War Cry': cut('sword/power-up', [[0, .15], [.18, .36], [.36, .56], [.70, 1.10], [1.00, 1.70]], cast(.36, .18), { keys: [[0, { hips: [0, 0, 0] }], [.22, { hips: [0, -10, 0] }], [.38, { hips: [0, -62, 0] }], [.72, { hips: [0, -62, 0] }], [1, { hips: [0, 0, 0] }]] }),
+    'War Cry': cut('sword/power-up', [[0, .15], [.18, .36], [.36, .56], [.70, 1.10], [1.00, 1.70]], cast(.36, .18), { keys: [[0, { hips: [0, 0, 0] }], [.22, { hips: [0, 10, 0] }], [.38, { hips: [0, 55, 0] }], [.72, { hips: [0, 55, 0] }], [1, { hips: [0, 0, 0] }]] }),
     'Battle Command': cut('strike/attack-weapon-draw', [[0, .14], [.21, .36], [.42, .62], [.62, .84], [1.20, 1.20]], cast(.42, .21)),
-    'Grim Ward': cut('great/casting', [[0, 1.70], [.21, 2.10], [.42, 2.52], [.80, 3.20], [1.00, 3.60], [1.24, 4.10]], [[.21, 'roar'], [.42, 'cast']], { depth: .3, up: 22 }),
+    'Grim Ward': cut('great/casting', [[0, 1.70], [.21, 2.10], [.42, 2.52], [.80, 3.20], [1.00, 3.60], [1.24, 4.10]], [[.21, 'roar'], [.42, 'cast']], { depth: .42 }),
     'Rallying Cry': cut('magic/1h-cast-spell1', [[0, .25], [.20, .42], [.40, .68], [.80, 1.00], [1.12, 1.35]], cast(.40, .20)),
     'Call of the Ancients': cut('magic/2h-cast-spell1', [[0, .62], [.21, .95], [.34, 1.22], [.42, 1.36], [.90, 1.60], [1.44, 2.00]], cast(.42, .21)),
     'Undying Rage': cut('magic/2h-attack1', [[0, .30], [.21, .60], [.42, .86], [.90, 1.02], [1.40, 1.20]], cast(.42, .21)),
-    'Ground Stomp': cut('slimelord/attack-drop', [[0, .10], [.18, .30], [.26, .44], [.34, .66], [.50, .80], [.86, 1.10]], cast(.34, .16), { up: 15, depth: .28, aim: beat(.24, .34, .66, .52) }),
-    'Leap Attack': cut('beast/jump-attack', [[0, .36], [.10, .66], [.30, 1.00], [.50, 1.44], [.62, 1.72], [.80, 1.98], [1.16, 2.60]], [[.10, 'jump'], [.50, 'whoosh']], { flat: true, up: 15, depth: .4, aim: beat(.46, .60, .96) }),
+    'Ground Stomp': cut('slimelord/attack-drop', [[0, .10], [.18, .30], [.26, .44], [.34, .66], [.50, .80], [.86, 1.10]], cast(.34, .16), { depth: .28, keys: beat(.24, .34, .66, .52) }),
+    'Leap Attack': cut('beast/jump-attack', [[0, .36], [.10, .66], [.30, 1.00], [.50, 1.44], [.62, 1.72], [.80, 1.98], [1.16, 2.60]], [[.10, 'jump'], [.50, 'whoosh']], { flat: true, depth: .4, keys: beat(.46, .60, .96) }),
     'Boulder Toss': cut('barbarian/lift-boulder', [[0, .45], [.16, .84], [.29, 1.62], [.30, .54, 'strike/attack-two-handed-overhead-slam', 1.66, .08], [.42, .74], [.60, .95], [1.06, 1.40]], [[.30, 'whoosh'], [.42, 'throw']]),
     'Fissure': cut('magic/2h-attack5', [[0, .35], [.19, .60], [.38, .84], [.60, 1.02], [1.04, 1.34]], cast(.38, .19), { up: 15, depth: .3 }),
     'Seismic Step': cut('axe/unarmed-jump-running', [[0, .16], [.08, .28], [.24, .36], [.55, .74], [.72, .97], [1.04, 1.25]], [[.08, 'whoosh'], [.24, 'jump']], { flat: true }),
-    'Earthquake': cut('beast/jump-attackb', [[0, 1.00], [.16, 1.36], [.32, 1.66], [.70, 2.00], [1.26, 2.75]], cast(.32, .16), { flat: true, up: 15, depth: .4, aim: beat(.22, .32, .96, .5) }),
+    'Earthquake': cut('beast/jump-attackb', [[0, 1.00], [.16, 1.36], [.32, 1.66], [.70, 2.00], [1.26, 2.75]], cast(.32, .16), { flat: true, depth: .4, keys: beat(.22, .32, .96, .5) }),
     'Avalanche': cut('great/slash2', [[0, 1.90], [.23, 2.30], [.36, 2.50], [.44, 2.62], [.60, 2.75], [.90, 2.95], [1.20, 3.10]], hit(.44, .21)),
     'Stone Skin': cut('great/power-up', [[0, .10], [.21, .33], [.42, .75], [1.00, 1.60], [1.40, 2.60]], cast(.42, .21)),
-    'Worldsplitter': cut('magic/2h-area-attack1', [[0, .50], [.23, .92], [.36, 1.15], [.45, 1.33], [.90, 1.60], [1.20, 1.85], [1.56, 2.20]], cast(.45, .22), { depth: .4, up: 12 }),
+    'Worldsplitter': cut('magic/2h-area-attack1', [[0, .50], [.23, .92], [.36, 1.15], [.45, 1.33], [.90, 1.60], [1.20, 1.85], [1.56, 2.20]], cast(.45, .22), { depth: .45 }),
     'Rending Chop': cut('strike/attack-dual-wield-cross-slash', [[0, .16], [.14, .40], [.25, .60], [.34, .72], [.46, .90], [.66, 1.10], [.88, 1.30]], [[.14, 'whoosh'], [.25, 'hit'], [.40, 'whoosh']]),
     'Bloodletting Nova': cut('axe/360-low', [[0, .30], [.18, .59], [.36, .92], [.54, 1.13], [.80, 1.40], [1.06, 1.60]], cast(.36, .18)),
     'Crimson Cleave': cut('rokoko/slash-a', [[0, .08], [.18, .20], [.25, .24], [.31, .27], [.40, .32], [.60, .38], [.90, .40]], hit(.31, .13)),

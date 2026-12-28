@@ -58,7 +58,7 @@ export const mage = (S, B) => {
       }
       return { m: { name: 'magic/idle*', dur: (n - 1) / FPS, k: n, f: Uint16Array.from({ length: n }, (_, j) => j), d, mir: false }, K: [...K, ...extra].sort((a, b) => a[0] - b[0]) };
     }, all = () => (M ||= make()), { lead, step, open, stay, jump, ...more } = o;
-    return late({ parts: [{ mo: 'magic/idle', from: 0, rate: 60 / FPS, t0: 0, t1: dur, get m() { return all()?.m; }, set m(v) { /* it is made, not found */ } }], dur, ev, full: true, deep: true, fade: .07, out: .22, ...(jump ? { loose: true } : { steps: ST }), ...more }, () => all()?.K || []);
+    return late({ parts: [{ mo: 'magic/idle', from: 0, rate: 60 / FPS, t0: 0, t1: dur, get m() { return all()?.m; }, set m(v) { /* it is made, not found */ } }], dur, ev, full: true, deep: true, keep: ['aL', 'fL', 'hL', 'aR', 'fR', 'hR'] /* the arms are written, in the stand and in the deed: nothing recorded shows between the two */, fade: .07, out: .22, ...(jump ? { loose: true } : { steps: ST }), ...more }, () => all()?.K || []);
   };
 };
 /** The moment something leaves him, and the rush of air before it. */

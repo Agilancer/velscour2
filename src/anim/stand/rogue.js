@@ -5,7 +5,7 @@ export default {
     on: 'L', over: .72, boots: { L: [10, 11, 10], R: [12, -12, 24, 7] },
     hips: [2, -14, 6], chest: [4, -34, -4], head: [2, 0, 2],
     aL: [.26, -.90, .36], fL: [-.10, -.42, .90], hL: [-.12, -.36, .92],
-    aR: [.36, -.84, -.42], fR: [.14, -.02, .99], hR: [.04, -.34, .94],
+    aR: [.40, -.80, -.44], fR: [-.10, -.30, .95], hR: [-.16, .20, .97],
     then: { every: [4.6, 1.2, 2.6, 1.4], over: .60, hips: [2, -18, 3], chest: [4, -37, -2], head: [2, 3, -1], fL: [-.06, -.34, .94], hL: [-.12, -.26, .95] },
   },
   // the blades are away: she leans on nothing and looks as if she did; weight on the right leg, one hand at the belt behind the pommel

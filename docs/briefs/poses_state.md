@@ -58,14 +58,20 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 - Files ending in `_old`, `_was` or beginning with `_old_`, `_P_` are helpers' notes for comparison: delete before the merge.
 - Papers **not** read, so never to be quoted as read: Guay 2013, Egges 2004, Fonseca's thesis (their sites refuse; the owner could save them by hand).
 
-## 5. State of each body
+## 5. State of each body (all helpers stopped on 28 December, 98 % of the week's allowance used)
+
+**Nothing is running.** The helpers were stopped in the middle of their work, so nobody has checked their last edits: every module parses and every hero stands, but no blow of theirs has been looked at by a second pair of eyes. **Go on alone or with one helper at a time.** One hero wholly, then the next.
 
 | Who | Stand | Walk, run, blows, skills |
 |---|---|---|
-| Ranger | new, liked by the owner; face mended | being redone |
-| the other eighteen heroes | new, seen once from the front, not yet judged | being redone |
-| Dragoon | new: both fists on the spear, no shield ([before and after](../look/poses/dragoon.jpg)) | being redone: spins, throws, leaps |
+| All twenty heroes | new, seen from the front ([1](../look/poses/cast0.jpg), [2](../look/poses/cast1.jpg), [3](../look/poses/cast2.jpg), [Dragoon](../look/poses/dragoon.jpg)). Ranger liked by the owner. No critic yet | next lines |
+| Paladin, Barbarian, Rogue, Gunner, Lancer, Slime Lord | Rogue: her boot brought in at the last minute, not looked at | large rewrites in `own/<hero>.js`, **unfinished and unseen**: film every blow (`rows=film`) before believing it |
+| Wizard, Ranger | | a new way of writing deeds begun (`own/mage.js`, `score.js`, `staged.js`, `room.js`, `deeds.js`), only part of the deeds written |
+| Dragoon | | the grips and `own/dragoon_pike.js` are there; spin, throw and leaps **not finished**: until then he uses the common two-handed blows |
+| Death Knight, Dragon Knight, Totem Master, Carrion Witch, Arcane Sorcerer, Vampire, Necromancer, Monk, Ninja, Bard, Boomerang Knight | | as good as untouched: the old deeds, ending in the new stand |
+| Faces | | only the Ranger's is confirmed; `tools/forge/coarse.py` keeps faces and collars whole, the other suits may be half done |
 | briar_knight | new, headstone to be tuned | old |
-| guardians, foes, company, folk, beasts | first pass (`lines/*`): better, not from zero | old |
+| guardians, foes, company, folk, beasts | first pass (`lines/*`), not from zero | old |
 
-What it looks like: [heroes 1](../look/poses/cast0.jpg), [2](../look/poses/cast1.jpg), [3](../look/poses/cast2.jpg) (top before, bottom now).
+**Next step:** `node tools/review/bench.mjs <dir> paladin rows=film clips=swing1,swing2,swing3`, look, correct. If a rewritten file turns out worse than before, the old one is `git show origin/main:src/anim/own/<hero>.js`.
+**The Rogue's helper had just found**: her arms are told to end in the stand, but in the pictures they do not; something later in the rig moves them. Measure the last pictures of a deed.

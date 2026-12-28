@@ -20,7 +20,7 @@ export default {
   straps: { way: 48, at: [.06, .16], deep: .095, arm: [.18, .055] },          // how the door is buckled to his forearm: buckle.js. The fist a hand over its middle: the arm hangs, and the upper rim ends at his shoulder
   runPose: { aR: [.36, -.88, -.30], fR: [.02, -.10, .99], hR: [.05, .16, .98], aL: [.42, -.86, .28], fL: [-.30, -.58, .76], sh: [10, -4, -2] },
   gait: { leap: 1, carry: { L: [3, 6], R: [6, 9], turn: [4, 6], late: .10, nod: [1.5, 1.5] }, armSwing: .04, twist: .35, lean: 2, runLean: 8, bob: 1.2 },
-  moves: { idle: ['gait/idle-shield'], walk: { f: 'gait/walk', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'plain/running', b: 'axe/run-back', l: 'great/strafe3', r: 'great/strafe4' }, over: undefined, keep: { left: 1, right: 1, sh: 1, hips: [1, .3, 0], spine: Z, chest: Z }, add: {}, rest: .7, track: { toes: 34 } },
+  moves: { idle: ['gait/idle-shield'], walk: { f: 'gait/walk', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'plain/running', b: 'axe/run-back', l: 'great/strafe3', r: 'great/strafe4' }, over: undefined, keep: { left: 1, right: 1, sh: 1, hips: [1, .3, 0], spine: Z, chest: Z }, add: {}, rest: .7, track: { toes: 34 }, plumb: { by: 1, most: 40 } },
   clips: { ...WAS.clips,
     // the thrust of the phalanx: weight back on the hind leg, the lance drawn past the ribs; the front boot goes in, hip and shoulder after it, and the arm is the last inch
     swing1: L(.68, hit(.25), [
@@ -55,11 +55,11 @@ export default {
     // the boot: the door swings open, nobody comes out, a foot does; it comes down as a step and the door is shut again
     swing5: F(.75, hit(.23, .11), [
       [.06, { R: [12, -4, 6, 24], L: [14, 14], on: .20, hips: [-2, -10, -2], chest: [-2, -20, 2] }],
-      [.13, { R: [9, 14, 50, 14], on: .06, up: 1, sit: [0, -2], hips: [-6, 2, 4], chest: [-4, -16, 3], head: [4, 0, 0], ...ASIDE, gR: [34, -30, -14], hR: [.10, .22, .97] }],
-      [.23, { R: [7, 74, 74, -20, 4], on: .02, sit: [0, -5], up: 2, hips: [-16, 22, -4], chest: [-17, -2, 2], head: [6, 0, 0], ...WIDE, gR: [36, -32, -22], hR: [.18, .30, .94] }],
+      [.13, { R: [9, 14, 50, 14], on: .06, up: 1, sit: [0, -2], hips: [-6, 2, 4], chest: [-4, -16, 3], head: [4, 0, 0], ...ASIDE, gR: [32, -34, -4], hR: [.04, .14, .99] }],
+      [.23, { R: [7, 74, 74, -20, 4], on: .02, sit: [0, -5], up: 2, hips: [-16, 22, -4], chest: [-17, -2, 2], head: [6, 0, 0], ...WIDE, gR: [33, -33, -6], hR: [.05, .20, .98] }],
       [.31, { R: [7, 72, 70, -18, 4], hips: [-15, 22, -4], chest: [-16, 0, 2], sit: [0, -4] }],
       [.40, { R: [9, 34, 44, 6, 6], on: .06, hips: [-6, 12, 2], chest: [-4, -6, 2], sit: [0, 0], ...ASIDE }],
-      [.50, { R: [12, 16, 0, 0, 14], on: .42, up: -3, hips: [4, 2, 0], chest: [6, -10, 1], ...SHUT, gR: [31, -36, -6], hR: [.05, .08, 1] }],
+      [.50, { R: [12, 16, 0, 0, 14], on: .42, up: -3, hips: [4, 2, 0], chest: [6, -10, 1], ...SHUT, gR: [31, -36, -2], hR: [.04, .06, 1] }],
       [.58, { R: [12, 14, 0, 0, 16], on: .30, up: -2 }], [.66, { R: [13, 0, 7, 16, 20], on: .32, up: -1 }]]),
     // the point up over their heads: there
     cast: L(.70, cast(.28, .12), [

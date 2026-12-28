@@ -1,4 +1,4 @@
-import { act, bent, fist, late, poise } from './kit.js';
+import { act, bent, fist, late, poise, warded } from './kit.js'; import WARD from './gunner_ward.js';
 import { acts, limbs } from './poses.js';
 
 // gunner: a man who has done this before breakfast: hip cocked, chest back, one muzzle at the sky and the other already on you; the kick goes through him down to the back heel
@@ -19,13 +19,13 @@ const turn = (y, [a, b, c]) => { const w = y * Math.PI / 180, S = Math.sin(w), C
 /** An arm that points: up and to his left, in degrees. */
 const at = (up, left = 0) => { const a = up * Math.PI / 180, b = left * Math.PI / 180, d = [Math.sin(b) * Math.cos(a), Math.sin(a), Math.cos(b) * Math.cos(a)]; return [d, d, d]; };
 const SKY = [[-.62, -.76, .20], [-.20, .60, .78], [-.10, .96, .26]], HIP = [[.52, -.84, -.12], [.20, -.36, .92], [.10, -.10, .99]], LOWR = [[-.56, -.82, .06], [-.20, -.40, .90], [-.10, -.20, .97]];      // the right one at the sky, the left one at the hip; the right one let down
-export default {
+export default warded({
   // a man at a bar: one hip out, the head aslant
   poise: poise(7.8, { root: [-.09, 0, -.03], hips: [-4, -8, -8], spine: [-2, 2, 5], chest: [-4, 9, 9], neck: [0, -4, 0], head: [0, -8, -11], kL: [.07, .005, .02], aL: [.62, -.78, -.06], fL: [.30, -.58, .76], hL: [.30, -.44, .85], aR: [.78, -.62, .06], fR: [.08, .46, .88], hR: [.10, .88, .46] }, { root: [-.04, 0, 0], hips: [-2, -5, -5], chest: [-2, 7, 5], neck: [0, 6, 0], head: [2, 18, 2], aR: [.62, -.78, -.02], fR: [.16, .04, .98], hR: [.12, .52, .84] }),
   stance: GU,
   runPose: { root: [0, -.025, 0], hips: [-4, 0, 0], spine: [-13, 0, 0], chest: [-17, -10, 0], head: [-6, 0, 0], ...bent(12, { aR: [.44, -.70, .56], fR: [.02, .52, .85], hR: [.06, .90, .42], aL: [.60, -.76, -.24], fL: [.36, -.36, .86], hL: [.32, -.14, .94] }) },
   gait: { step: 1.04, leap: .81, carry: { L: [15, 16], R: [14, 8], turn: [12, 2], hand: 1.3 }, walk: 2.2, lean: 0, bob: 1.3, twist: 1.3, sway: .7, armSwing: .16 },
-  moves: { lock: true, idle: ['bow/unarmed-idle1'], walk: { f: 'axe/unarmed-walk-forward', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right' }, keep: { hips: [.8, .2, 0], spine: [.6, .2, .4], chest: [.6, .3, .4], root: [.9, .35, 0], kL: [1, 0, 0], kR: [1, 0, 0], arms: 1, fores: 1, hands: 1 } },
+  moves: { ward: true, lock: true, idle: ['bow/unarmed-idle1'], walk: { f: 'axe/unarmed-walk-forward', b: 'bow/walk-back', l: 'bow/walk-left', r: 'bow/walk-right' }, keep: { hips: [.8, .2, 0], spine: [.6, .2, .4], chest: [.6, .3, .4], root: [.9, .35, 0], kL: [1, 0, 0], kR: [1, 0, 0], arms: 1, fores: 1, hands: 1 } },
   clips: {
     // the right one is brought up in front of his eye, speaks, and climbs: wrist, elbow, shoulder
     swing1: act('strike/attack-pistol-fire', [[0, .02], [.10, .13], [.15, .16], [.22, .24], [.48, .90]], [[.14, 'cast']], { out: .22, full: true, keys: [[.15, { chest: [2, 0, 0] }], [.20, { chest: [-6, -4, 0] }], [.31, { chest: [-2, 0, 0] }], [.48, { chest: [0, 0, 0] }]], aim: [
@@ -469,4 +469,4 @@ export default {
       [2.04, { hips: [18, -14, 0], chest: [48, -10, 0], look: [36, 0, 0], root: [0, -.70, -.60], kL: [.12, 0, -.20], kR: [.14, .12, -1.00], R: [[-.60, -.76, -.10], [-.40, -.86, .30], [-.20, -.90, .40]], L: { to: [.20, -.34, .34], pole: [.9, -.2, -.2], h: [.10, -.50, .84] } }, 's'],
       [2.22, { hips: [14, -14, 0], chest: [36, -10, 0], look: [-2, 0, 0], root: [0, -.58, -.50], kL: [.10, 0, -.14], kR: [.12, .08, -.74] }, 's']], { full: true }),
   },
-};
+}, WARD);

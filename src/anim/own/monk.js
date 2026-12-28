@@ -1,4 +1,4 @@
-import { O3, act, deed as plain, poise , hit } from './kit.js';
+import { O3, act, deed as plain, poise , hit, warded } from './kit.js'; import WARD from './monk_ward.js';
 import { deed } from './flow.js';
 import { made, ramp, line } from './made.js';
 import { REST } from '../motion.js';
@@ -54,14 +54,14 @@ const WHEEL = made('monk/attack-wheel-heel', .84, line([[0, .02], [.14, .24], [.
 });
 // over a whole recorded trunk the staff arm goes home to where it truly hangs before him, not to the word for it, which would put the staff behind his back for a moment
 const round = deed({ ...MO, fL: [-.24, -.14, .96], aR: [.44, -.89, .12], fR: [.32, -.12, .94], hR: [0, .999, .04] }, .035);
-export default upright({
+export default warded(upright({
   // the only one who stands on both feet alike, like a post: he sinks a finger's breadth with his breath and rises again
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(10.8, { root: [0, -.004, 0], aR: [.44, -.89, .12], fR: [.32, -.12, .94], hR: [0, 1, .04], aL: [.32, -.93, -.18], fL: [-.74, -.04, .67], hL: [-.8, .4, .45] }, { root: [0, -.018, 0], chest: [-1.5, 0, 0] }, null, .36),
   stance: { ...MO, neck: O3, head: [3, 4, 0], kL: [.01, 0, .05], kR: [.02, 0, -.03], root: [0, -.05, 0] },
   runPose: { aR: [.80, -.52, .30], fR: [.92, -.26, .10], hR: [.86, .50, -.10], aL: [.44, -.86, .26], fL: [.10, -.20, .97], chest: [0, 0, 0] },
   gait: { step: 1, carry: { L: [11, 13], R: [11, 12], turn: [24, 6], late: .10, hand: .3 }, walk: 2.2, lean: 0, runLean: 5, bob: .5, twist: .4, weave: 0, sway: .3, armSwing: .03, breathe: .8, breath: 1.16 },
-  moves: { idle: ['axe/unarmed-idle'], track: { stand: .08, walk: .11, run: .08 }, walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [0, 0, 0], kR: [0, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
+  moves: { ward: true, idle: ['axe/unarmed-idle'], track: { stand: .08, walk: .11, run: .08 }, walk: { f: 'plain/walkingb', b: 'axe/unarmed-walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, keep: { hips: [.9, 0, 0], spine: [.9, .8, .5], chest: [.9, .9, .6], neck: [.9, .8, .6], head: [.9, .8, .5], root: [.9, 0, 0], kL: [0, 0, 0], kR: [0, 0, 0], left: [1, 1, .9], right: 1 }, add: {}, rest: .6 },
   clips: {
     // the wheel of the law: the lotus goes over from right to left on nothing but two wrists and a hip, and comes back the way it went
     swing1: { ...act('strike/attack-two-handed-horizontal-swing', [[0, .20], [.09, .42], [.185, .60], [.28, .72], [.46, 1.02], [.68, 1.44]], hit(.185, .1), { out: .24, full: true, steps: [[.03, .16, 'L', .06], [.38, .54, 'L', .05, 0, 'home'], [.46, .62, 'R', .05, 0, 'home']] }), keys: [
@@ -475,4 +475,4 @@ export default upright({
 }, {
   '*': { by: [.62, .45, .75] }, great: { low: [[.75, .77]] },
   'Tiger Roar': { by: [.55, .4, .7], sink: .42 }, 'Tiger Pounce': { by: [.55, .4, .7], sink: .45 }, 'Fiery Ascent': { by: [.6, .45, .75], sink: .5 }, 'Cataclysmic Dragon Slam': { by: [.6, .5, .8], sink: .5 }, 'Heavenly Palm': { by: [.6, .45, .75], sink: .5 }, 'Nirvana Flash': { by: [.6, .45, .75], sink: .42 },
-});
+}), WARD);

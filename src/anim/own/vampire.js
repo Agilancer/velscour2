@@ -1,4 +1,4 @@
-import { O3, act, home, poise, rec , hit } from './kit.js';
+import { O3, act, home, poise, rec , hit, warded } from './kit.js'; import WARD from './vampire_ward.js';
 import { facing } from './face.js'; import { straight as lifted } from './straight.js';
 import { qEuler, qMul, qRot } from '../../core/math.js';
 
@@ -26,14 +26,14 @@ const tall = (K) => {
 };
 const straight = (W) => { const seen = new WeakSet(), one = (c) => { const d = c && !c.deep && !seen.has(c) && Object.getOwnPropertyDescriptor(c, 'keys'); if (!d || !d.configurable) return; seen.add(c); let K; Object.defineProperty(c, 'keys', { enumerable: true, configurable: false, get: () => (K ||= tall((d.get ? d.get() : d.value) || [])) }); }; for (const k in W.clips) if (!/^(die|pray|wake)/.test(k)) one(W.clips[k]); for (const k in W.skills) [W.skills[k]].flat().forEach(one); for (const k in W.signs) one(W.signs[k]); return W; };
 
-export default straight({
+export default warded(straight({
   // the line of beauty, on purpose: one hip, the other shoulder, the chin over everybody
   poise: poise(11.5, { root: [.17, -.02, -.03], hips: [-2, 14, 11], spine: [-3, -7, -11], chest: [-5, -16, -13], neck: [-3, 5, 7], head: [-3, 6, 8], kR: [.08, 0, .06], aL: [.82, -.57, .08], fL: [.86, .04, .50], aR: [.40, -.86, -.32], fR: [.34, -.90, -.18], hR: [.46, -.84, .24] }, { root: [.10, -.02, 0], hips: [0, 10, 7], chest: [-4, -12, -6], head: [-4, 14, 3] }, null, .36),
   stance: ST,
   runPose: { aR: [.50, -.84, -.22], fR: [.40, -.80, -.44], hR: [.30, -.40, -.86], aL: [.66, -.70, .30], fL: [.44, .34, .83], chest: [2, 0, 0], head: [-2, 0, 0] },
   // he promenades: the hips lead, the shoulders answer, the cup rises and sinks over it as if on water
   gait: { step: 1.0, carry: { L: [7, 7], R: [15, 12], turn: [20, 13], hand: 1.2 }, walk: 2.0, lean: -3, runLean: 9, bob: .9, twist: .6, weave: .04, sway: .5, armSwing: .16, breathe: .2, breath: 1.05 },
-  moves: { idle: ['plain/idle2'], walk: { f: 'magic/walk-forward', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'magic/run-forward' }, keep: { hips: [.9, 0, 0], spine: [1, .6, .4], chest: [1, .7, .5], neck: [1, .7, .5], head: [1, .7, .6], root: [1, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, .95, .85], right: [1, .95, .8] }, add: {}, rest: .4 },
+  moves: { ward: true, idle: ['plain/idle2'], walk: { f: 'magic/walk-forward', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'magic/run-forward' }, keep: { hips: [.9, 0, 0], spine: [1, .6, .4], chest: [1, .7, .5], neck: [1, .7, .5], head: [1, .7, .6], root: [1, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, .95, .85], right: [1, .95, .8] }, add: {}, rest: .4 },
   clips: {
     // the lunge of the schools: the point first, then the arm, the front foot after it, and not a drop lost
     swing1: lifted(act('~strike/attack-spear-thrust', [[0, .18], [.09, .27], [.19, .47], [.30, .53], [.44, .70], [.62, 1.10]], hit(.19, .1), { fade: .06, out: .24, full: true, steps: [[0, .10, 'L', .05], [.08, .185, 'R', .10], [.36, .50, 'R', .07, 0, 'home'], [.48, .62, 'L', .05, 0, 'home']],
@@ -516,4 +516,4 @@ export default straight({
       [1.36, { hips: [-2, -20, 0], spine: [-4, 0, 0], chest: [-10, 0, 0], eye: [-12, 6, 4], root: [.0, .02, .02], kL: [.0, .05, .16], kR: [.02, 0, -.08], aL: [.66, .24, .71], fL: [.40, .70, .59], hL: CUP, aR: [.44, -.88, .02], fR: [.36, -.88, .30], hR: [.34, -.60, .72] }, 's'],
       [1.54, { hips: [0, -4, 0], spine: O3, chest: [-2, 0, 0], eye: [-2, 0, 0], root: [.0, .02, .02], kL: O3, kR: O3, aL: [.70, -.40, .59], fL: [.50, .40, .77] }, 's']], { full: true }),
   },
-});
+}), WARD);

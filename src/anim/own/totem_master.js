@@ -1,5 +1,5 @@
 import { qEuler, qMul, qRot } from '../../core/math.js';
-import { act, hit, cast, late, poise } from './kit.js';
+import { act, hit, cast, late, poise, warded } from './kit.js'; import WARD from './totem_master_ward.js';
 import { aloft, on, plain, stand } from './line.js';
 import { done, even, flinch, ram as charge, rise } from './tall.js';
 
@@ -53,13 +53,13 @@ const lintel = (dur) => act('totemmaster/block-lintel', [[0, 0], [.10, .22], [.2
   [.40, { root: [0, -.04, .0], aR: [.60, .78, -.10], fR: [-.06, .97, -.24], hR: [-.92, .10, -.36], aL: [.66, .73, -.10], fL: [.10, .97, -.20], hL: [0, 1, 0], chest: [16, 0, 0], head: [2, 0, 0] }], [dur, { root: Z, chest: Z, head: Z, ...OWN }]] });
 
 const MOW = [[0, .30], [.26, .50], [.35, .62], [.42, .80], [.56, 1.15], [.94, 1.90]], CHOP = [[0, .02], [.20, .09], [.32, .20], [.41, .31], [.54, .42], [.70, .52], [.96, .60]];
-export default {
+export default warded({
   // the pole carries a third of him
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(10.2, { root: [-.13, -.01, .03], hips: [0, -4, -7], spine: [0, 0, 2], chest: [-2, 3, 7], neck: [-2, 0, 0], head: [-4, 0, -9], kL: [.06, 0, .05], aL: [.40, -.91, .10], fL: [.42, .70, .58] }, { root: [-.07, -.03, 0], hips: [0, -2, -4], chest: [1, 6, 4], head: [-3, -10, -3] }, null, .36),
   stance: stand(S, true),
   runPose: { aR: [.62, -.70, .34], fR: [.10, .30, .95], hR: [.12, .90, .42], aL: [.60, -.72, .24], fL: [-.18, .10, .98], hL: [0, .9, .44] },
-  gait: { step: 1.02, leap: 1.06, carry: { L: [8, 12], R: [-17, 9], turn: [4.5, 7], late: .4, hand: 0, nod: [2, 2] }, armSwing: .10, twist: .8, sway: 1.6, lean: 2, runLean: 4 }, moves: { track: { run: .10 }, idle: ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], walk: { f: 'axe/unarmed-walk-forward', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { hips: [.88, 0, 0], spine: [.8, .4, .5], chest: [.8, .3, .5], neck: [.8, .5, .4], head: [.6, .5, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: [1, .57, 1], left: 1 }, rest: .8 },
+  gait: { step: 1.02, leap: 1.06, carry: { L: [8, 12], R: [-17, 9], turn: [4.5, 7], late: .4, hand: 0, nod: [2, 2] }, armSwing: .10, twist: .8, sway: 1.6, lean: 2, runLean: 4 }, moves: { ward: true, track: { run: .10 }, idle: ['axe/unarmed-idle', 'axe/unarmed-idle-looking2'], walk: { f: 'axe/unarmed-walk-forward', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { hips: [.88, 0, 0], spine: [.8, .4, .5], chest: [.8, .3, .5], neck: [.8, .5, .4], head: [.6, .5, .4], root: [.9, 0, 0], kL: [1, 0, 0], kR: [1, 0, 0], right: [1, .57, 1], left: 1 }, rest: .8 },
   clips: {
     // the stamp: the tree goes up in both hands and comes down before their feet; the stones answer
     swing1: act('great/slash', [[0, .12], [.20, .46], [.32, .67], [.41, .79], [.58, .95], [.84, 1.22]], hit(.32, .12), { out: .30, full: true, aim: [[.08, IDLE], [.42, IDLE], [.82, { aL: S.aL, fL: S.fL, hL: S.hL }]] }),
@@ -423,4 +423,4 @@ export default {
       [.87, { still: 1, root: [.05, -.12, -.02], hips: [-2, -30, 6], spine: [6, 2, 2], chest: [-12, -4, 2], look: [-10, -10, 0], aR: [.78, .20, .58], hR: [.14, -.58, .80] }], [1.05, { still: 1, root: [-.02, -.58, .30], hips: [26, -4, -4], spine: [32, 4, 0], chest: [12, 6, 0], look: [-10, 4, 0], aR: [.74, -.24, .60], hR: [.06, -.68, .72] }],
       [1.24, { still: 1, root: [-.03, -.28, .08], hips: [8, -22, -4], spine: [20, 2, 0], chest: [0, 0, 0], look: [-4, 8, 0], aR: [.78, .0, .60], hR: [.12, -.60, .79] }], [1.44, { root: [0, -.26, .06], kL: [.08, 0, .34], kR: [.12, 0, -.22], hips: [6, -18, 0], spine: [18, 6, 0], chest: [4, 8, 0], look: [-6, 4, 0], aR: [.86, -.36, .36], fR: [.74, .16, .65], hR: [.70, .60, .30], aL: [.44, -.70, .50], fL: [-.20, .40, .88], hL: [0, 1, 0] }]], { strain: 9 }),
   },
-};
+}, WARD);

@@ -1,4 +1,4 @@
-import { act, bent, clip, tip, fist, poise, rec, O3 , hit } from './kit.js';
+import { act, bent, clip, tip, fist, poise, rec, O3, hit, warded } from './kit.js'; import WARD from './barbarian_ward.js';
 import { aloft, on, plain } from './line.js';
 import { limbs } from './poses.js';
 import { even as EVEN, ram as RAM, upright, flinch, told } from './tall.js';
@@ -32,7 +32,7 @@ const W = {
   stance: {aR: [.65, -.65, .4], fR: [.5, -.63, .6], hR: [.9, -.12, .41], aL: [.59, -.68, .44], fL: [.42, -.65, .63], hL: [.71, -.7, .09]},
   runPose: {aR: [.93, -.36, .10], fR: [.82, -.52, .24], hR: [.90, -.38, -.20], aL: [.80, -.57, .16], fL: [.42, -.7, .56], hL: [.74, -.66, 0]},
   gait: {step: .82, leap: 1.1, carry: {turn: [0, 0]}, twist: 1.3, lean: 9, runLean: 22},
-  moves: {track: {stand: .085, walk: .10}, idle: ['beast/breathing-idle', 'beast/idle2'], walk: {f: 'beast/walking', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right'}, run: {f: 'beast/run', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe'}, over: null, keep: {arms: [.7, .45, .5], fores: [.8, .55, .6], hands: [1, .9, .9]}, add: PLUS, gaze: {by: .7, most: 40, up: 26}, rest: 1},
+  moves: {ward: true, track: {stand: .085, walk: .10}, idle: ['beast/breathing-idle', 'beast/idle2'], walk: {f: 'beast/walking', b: 'axe/unarmed-walk-back', l: 'axe/walk-left', r: 'axe/walk-right'}, run: {f: 'beast/run', b: 'axe/unarmed-run-back', l: 'plain/left-strafe', r: 'plain/right-strafe'}, over: null, keep: {arms: [.7, .45, .5], fores: [.8, .55, .6], hands: [1, .9, .9]}, add: PLUS, gaze: {by: .7, most: 40, up: 26}, rest: 1},
   clips: {
     // both axes from over his head into the two sides of them, and he stands over it
     swing5: act('strike/attack-dual-wield-cross-slash', FALL, hit(.40, .12), { out: .30, full: true, depth: .85, parts: [EVEN('strike/attack-dual-wield-cross-slash', .96, FALL, [
@@ -851,4 +851,4 @@ const W = {
 for (const k of ['die', 'die2']) { const C = W.clips[k]; C.keys = [[0, { hips: [4.4, 0, 0], spine: [6.6, 0, 0], chest: [3.3, 0, 0], head: [-7.7, 0, 0] }], ...C.keys.map(([t, p, ...e]) => [t, p.head ? { ...p, head: [p.head[0] - 7.7, p.head[1], p.head[2]] } : p, ...e])]; }
 // nobody folds up over his axes; deeds that go into the ground go there for a blink
 ASUNDER(W.skills['Avatar of Carnage'], .1, .52, 9); ASUNDER(W.skills['Avatar of Carnage'], 1.25, 1.55, 6); ASUNDER(W.skills['Wrath of the Berserker'], .1, .36, 7); ASUNDER(W.skills['Rending Chop'], .24, .37, 7);
-export default upright(W, { '*': { by: [.85, .60, .90], lay: [-4.4, -6.6, -3.3] }, 'Avatar of Carnage': { by: [.7, .5, .8], sink: .4 }, 'Stone Skin': { by: [.7, .5, .8], sink: .45 }, signature: { low: [[.60, .74]] } });
+export default warded(upright(W, { '*': { by: [.85, .60, .90], lay: [-4.4, -6.6, -3.3] }, 'Avatar of Carnage': { by: [.7, .5, .8], sink: .4 }, 'Stone Skin': { by: [.7, .5, .8], sink: .45 }, signature: { low: [[.60, .74]] } }), WARD);

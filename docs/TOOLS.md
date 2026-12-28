@@ -589,6 +589,14 @@ node tools/tests/armoury.js [classes=paladin,monk] [suits=0: only the first and 
 Two or three at a time, each with its share of the classes, take a minute or two; with nothing named it goes through all twenty.
 ```
 
+### `tools/tests/arrives.mjs`
+
+```text
+Is the weapon there when it counts? At the instant of a hit the striking end has to be before him and look at the foe: not still up over the shoulder, not long past. And whoever leans on a staff has its foot on the floor.
+  node tools/tests/arrives.mjs [heroes] [v=1: every blow with its numbers] [skills=1: every skill that strikes too] [up=30] [side=35] [win=.05]          no browser, seconds
+For every blow the best picture within `win` seconds of its hit counts: the striking end (or the boot of a kick, or the other hand's weapon) no more than `up` degrees above the hand that holds it, no more than `side` degrees off the way he faces, and at least 35 cm before his hips. A cut from the side passes there for an instant: that is enough. Found by the critics of round 23: the axes stood 60 degrees up when the wound was already counted.
+```
+
 ### `tools/tests/bal.sh`
 
 ```text

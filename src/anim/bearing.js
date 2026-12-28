@@ -61,7 +61,7 @@ const TRACK = { paladin: .085, wizard: .062, barbarian: -.05, dragoon: .073, tot
 /** How far his boots stand apart in what is told by hand, when the shoulders above them want more room: added to each side of his stance, in leg lengths. (What comes from a recording has its own feet.) */
 const BOOTS = { barbarian: .08, boomerang_knight: .03, slime_lord: .03, monk: .03, vampire: .03, bard: .02 };
 /** The seconds in which the stand comes back after a movement, for those whose own file says nothing: a shorter way tears the weapon out of a flinch (tools/tests/home.mjs all=1). */
-const SOFT = { vampire: .52, gunner: .34, bard: .36, necromancer: .34, arcane_sorcerer: .34, ranger: .32 };
+const SOFT = { vampire: .52, gunner: .34, bard: .36, necromancer: .34, arcane_sorcerer: .34, ranger: .32, carrion_witch: .32 };
 const STRAIGHT = { barbarian: [11, 0, 0], lancer: [11, 4, 0], ranger: [3, 0, 9], death_knight: [0, 2, 5], dragon_knight: [2, 2, 14], rogue: [3, 2, 14], gunner: [0, 0, 10] };
 /** A hero's own file with his bearing laid over it. */
 export function bear(k, W) {

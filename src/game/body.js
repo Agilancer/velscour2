@@ -119,10 +119,15 @@ export class Body {
   /** Make everything whole again. */
   heal() { this.pickUp(); const u = this.u; for (const w of u.uWound.value) w.set(0, 0, 0, 0); this.cut = null; u.uBlood.value = u.uIce.value = u.uGone.value = 0; u.uFlash.value.w = 0; u.uTint.value.setRGB(0, 0, 0); u.uEdge.value.setRGB(1, .25, .04); u.uRimK.value = 1; u.uCoat.value.w = 0; this.mask = 255; const M = this.o.mesh; M.visible = true; if (!this.outfit) { M.geometry = cutGeo(this.model, 255, this.lod); M.material = this.mats[0]; } if (this.rig) { this.rig.layers.length = 0; this.rig.k.fill(0); this.rig.sc.fill(1); this.rig.spr.forEach((s) => (s.on = false)); this.rig.moveW = this.rig.run = 0; this.rig.st.yaw0 = undefined; } this.fled = false; if (this.rig?.easy) this.rig.change(false, 'now'); this.calm = undefined; }
   get flesh() { if (!this._f) { const m = this._f = modelMaterial(this.model, { wounds: true, flesh: true, up: 'vW.xz', uniforms: this.u }); this.mats.push(m); } return this._f; }
+  /** Region i as a piece of its own. A body keeps its pieces: eight new things for every death were a frame that stood still, and the card's side of them was never given back. One that still flies about is left alone. */
+  piece(i) {
+    const g = cutGeo(this.model, 1 << i, Math.min(2, this.lod + 1)); if (g.lod[1] < 12) return null; const L = this.bits ||= []; let m = L[i]; if (m?.onstage) { m.onstage = false; m.removeFromParent(); } if (!m || m.parent || m.geometry !== g) { m = L[i] = new THREE.SkinnedMesh(g, this.flesh); m.bindMode = 'detached'; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; }
+    m.material = this.flesh; m.matrix.identity(); m.matrixWorldNeedsUpdate = true; m.bind(this.o.mesh.skeleton, new THREE.Matrix4()); return m;
+  }
   /** Take regions off; returns loose pieces for Gibs, still where they were. */
   sever(mask) {
     const out = [], regs = regions(this.model); mask &= this.mask; this.root.updateMatrixWorld(true); const sk = this.o.mesh.skeleton;
-    for (let i = 0; i < 8; i++) { if (!(mask & (1 << i)) || !regs[i].n) continue; const g = cutGeo(this.model, 1 << i, Math.min(2, this.lod + 1)); if (g.lod[1] < 12) continue; const m = new THREE.SkinnedMesh(g, this.flesh); m.bindMode = 'detached'; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true; m.matrixAutoUpdate = false; const c = regs[i].c.clone().applyMatrix4(sk.boneInverses[regs[i].bone]).applyMatrix4(sk.bones[regs[i].bone].matrixWorld); out.push({ mesh: m, c, r: Math.max(.08, regs[i].r * .5) * this.st.scale, region: i, own: null }); }
+    for (let i = 0; i < 8; i++) { if (!(mask & (1 << i)) || !regs[i].n) continue; const m = this.piece(i); if (!m) continue; const c = regs[i].c.clone().applyMatrix4(sk.boneInverses[regs[i].bone]).applyMatrix4(sk.bones[regs[i].bone].matrixWorld); out.push({ mesh: m, c, r: Math.max(.08, regs[i].r * .5) * this.st.scale, region: i, own: null }); }
     this.mask &= ~mask; if (!this.mask || mask === 255) this.o.mesh.visible = false; else { this.o.mesh.geometry = cutGeo(this.model, this.mask, this.lod); this.o.mesh.material = this.flesh; } return out;
   }
   /** The skeleton as it is now, so that a limb keeps its pose while the rest of the body goes on falling. */
@@ -131,13 +136,13 @@ export class Body {
 
 export class Wardrobe {                                                       // where bodies come from and go back to
   constructor(stage) {
-    this.stage = stage; this.landNames = new Set(); this.free = {}; this.ready = {}; const out = this.out = new Set(), S = stage.sight;
+    this.stage = stage; this.landNames = new Set(); this.free = {}; this.ready = {}; this.unseen = []; this.onstage = { b: null, L: [], culled: true }; const out = this.out = new Set(), S = stage.sight;
     S.jobs.add(() => { for (const b of out) { const s = b.st, k = s.scale || 1; b.root.away = !S.casts(s.x, (s.y || 0) + b.height * k * .5, s.z, Math.max(b.height * .6, b.model.geo.boundingSphere.radius) * k + 1, LIFT.at(s.x, s.z)); } });
   }
   // Discard a land as a unit, including summons whose delayed return job was cancelled.
   // Pending fetches write to the old table, never to the new land.
   clear(hero) {
-    for (const b of new Set([...this.out, ...Object.values(this.free).flat()])) b.dispose();
+    for (const m of this.onstage.L) if (m.onstage) m.removeFromParent(); this.onstage.L.length = 0; this.onstage.b?.dispose(); this.onstage.b = null; this.unseen.length = 0; for (const b of new Set([...this.out, ...Object.values(this.free).flat()])) b.dispose();
     this.out.clear(); this.free = {};
     if (hero?.redress) hero.dressing++;
     const keep = new Set();
@@ -173,7 +178,22 @@ export class Wardrobe {                                                       //
   }
   has(n) { return !!this.ready[n]; }
   /** What a body needs before it can walk in without a hitch: its pictures on the card, its limbs sorted, `n` of it standing ready. As small chores. */
-  warm(name, n, def) { const g = this.ready[name], R = this.stage.R, L = []; if (!g) return L; for (const t of Object.values(g.tex || {})) if (t.isTexture && !t.warm) { t.warm = true; L.push(() => { if (!this.stage.lost) R.initTexture(t); }); } if (n && g.geo.attributes.region) { const lod = Math.min(2, this.stage.Q.lod + 1); L.push(() => regions(g), () => cutGeo(g, 1, lod), () => cutGeo(g, 1, Math.min(2, lod + 1))); } for (let i = 0; i < (n || 0); i++) L.push(() => { if ((this.free[name]?.length || 0) >= n) return; const b = this.take(name, def); this.give(b); if (!i && this.stage.gpu) this.stage.ready(b.root); }); return L; }
+  warm(name, n, def) { const g = this.ready[name], R = this.stage.R, L = []; if (!g) return L; for (const t of Object.values(g.tex || {})) if (t.isTexture && !t.warm) { t.warm = true; L.push(() => { if (!this.stage.lost) R.initTexture(t); }); } if (n && g.geo.attributes.region) { const lod = Math.min(2, this.stage.Q.lod + 1); L.push(() => regions(g), () => cutGeo(g, 1, lod), () => cutGeo(g, 1, Math.min(2, lod + 1))); } for (let i = 0; i < Math.min(12, n || 0); i++) L.push(() => { const had = this.free[name] || []; if (had.length >= n) return; this.free[name] = []; /* or it would be the same one again and again */ const b = this.take(name, def); this.give(b); this.free[name].push(...had); if (this.stage.gpu) { if (!i) this.stage.ready(b.root); this.unseen.push(b); } }); return L; }
+  /** WebGPU prepares a thing when it is first drawn, once for the picture and once for its shadow, and a pack that walked in or fell apart all at once was a frame of a sixth of a second on a phone. So everybody is drawn once beforehand, deep under the floor, a little in every frame: first the pieces of whoever is already out there, then who stands ready, then their pieces. */
+  rehearse(x, z, most = 2) {
+    const s = this.onstage; for (const m of s.L) if (m.onstage) { m.onstage = false; m.removeFromParent(); } s.L.length = 0;
+    if (s.b) { const b = s.b; s.b = null; if (!b.disposed) { b.o.mesh.frustumCulled = s.culled; b.root.position.set(0, 0, 0); this.give(b); } }
+    for (const b of this.out) if (this.torn(b, most)) return; let b;
+    while ((b = this.unseen.shift())) { const L = this.free[b.name], i = L ? L.indexOf(b) : -1; if (b.disposed || i < 0) continue; /* is out there already */ L.splice(i, 1); s.b = b; s.culled = b.o.mesh.frustumCulled; b.o.mesh.frustumCulled = false; b.root.visible = true; b.root.away = false; b.root.position.set(x, -60, z); this.stage.S.add(b.root); return; }
+    for (const n in this.free) for (const b of this.free[n]) if (this.torn(b, most)) return;
+  }
+  /** As much of that as goes into `sec` seconds while the curtain is still down (main.js, load); the rest while the hero walks. */
+  async rehearsal(sec) { const s = this.onstage, st = this.stage, t0 = performance.now(), done = () => Promise.race([st.R.backend.device.queue.onSubmittedWorkDone().catch(() => {}), new Promise((ok) => setTimeout(ok, 2500))]); /* the card is slower than the script: without waiting for it the picture stood still for most of a second after the curtain had gone */ do { this.rehearse(st.at.x, st.at.z, 8); if (!s.b && !s.L.length) break; st.render(0); await done(); } while (performance.now() - t0 < sec * 1000 && !st.lost); if (!st.lost) await done(); }
+  /** Some of its pieces, if there are any left that nobody has seen. */
+  torn(b, most) {
+    if (b.shown === 8 || b.disposed || b.outfit || !b.model.geo.attributes.region || !b.o.mesh) return false; const R = regions(b.model), s = this.onstage; b.shown ||= 0;
+    while (b.shown < 8 && s.L.length < most) { const i = b.shown++; if (!R[i].n || b.bits?.[i]) continue; const m = b.piece(i); if (!m) continue; m.onstage = true; m.matrix.makeTranslation(0, -60, 0); s.L.push(m); this.stage.S.add(m); } return s.L.length > 0;
+  }
   take(name, def, opts = {}) { const L = this.free[name] ||= [], lod = opts.lod ?? Math.min(2, this.stage.Q.lod + 1), i = L.findLastIndex((q) => q.lod === lod), b = i < 0 ? new Body(name, this.ready[name], petOf(name) || def || CREATURES[name] || FOLK, { ...opts, lod }) : L.splice(i, 1)[0]; b.heal(); this.stage.S.add(b.root); b.root.visible = true; b.root.away = false; b.lag = 0; this.out.add(b); return b; }
   give(b) { if (b.disposed) return; this.out.delete(b); b.root.away = false; b.root.removeFromParent(); (this.free[b.name] ||= []).push(b); }
   /** A hero in full dress. gear: {helm: item...}; items name a class and a suit. */

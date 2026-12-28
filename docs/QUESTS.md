@@ -74,7 +74,7 @@ export const QUESTS = [
 ### Steps
 
 Every step has `do` (what), `at` (where: the id of an area or a town; a list means the first of them that can be played; `'here'` the place it was given in, which is the default) and `label` (• what the tracker says, at most 44 letters, `{n}` of `{of}`). Any step may have `on: [lines]` (said when it begins there), `then: [lines]` (when it is done; the hero's own thoughts are `['hero', …]`, a thing that was found is described with `['it', '…']`), `flag: 'word'`.
-`where` in an area: `'gate'` (where one comes in), `'way'` (a room one crosses anyway), `'side'` (off the road), `'far'` (shortly before the guardian), `'end'` (when he is dead).
+`where` in an area: `'gate'` (where one comes in), `'way'` (a room one crosses anyway), `'side'` (off the road), `'far'` (shortly before the guardian), `'end'` (when he is dead). In a town also `'house'`: before the door of the last cottage, always the same one. `what: 'none'`: there is nothing to be seen that is not there already, only the mark on the floor.
 
 | `do` | What one does | Its own words |
 |---|---|---|
@@ -89,7 +89,7 @@ Every step has `do` (what), `at` (where: the id of an area or a town; a list mea
 | `carry` | carries something through that must stay whole | `what`, `name`, `rule: 'lit'` (blows put it out, any fire lights it again), `'whole'` (it cracks), `'asleep'` (noise wakes it), `lines: { up, hurt: [first blow, second, third], out, broken: [instead of out, after three] }`; `both: true` with `who`: a stretcher, a beam, a bench: two thirds of the pace, set down when somebody comes (`lines.down: [first, second, third]`, `{n}` in the label counts), no rule needed. In a town it goes to the gate, elsewhere to where the guardian fell |
 | `follow` | goes from one sign to the next | `signs: [['model', 'what it tells'], …]` (three to five) |
 | `order` | touches things in the right order | `things: ['model', …]` (three to five, in the right order), `rhyme: 'where the order is told'`, `wrong: 'kind:2'` |
-| `stay` | keeps somebody company, and does nothing. 26 seconds at most, unless it is the scene everything waits for | `who` or `what: 'model'`, `sec: 12`, `lines`; `pose: 'lie'` (on one's back); `knock: true` with `answer: [lines]` (two blows from below, felt in the hand; a tap answers) |
+| `stay` | keeps somebody company, and does nothing. 26 seconds at most, unless it is the scene everything waits for | `who` or `what: 'model'`, `sec: 12`, `lines`; `pose: 'lie'` (on one's back); `knock: true` with `answer: [lines]` (two blows from below, felt in the hand; a tap answers); `feast: [who, …]`: tables are carried out, these people of the town sit down at them, and one chair is free |
 | `guardian` | fells the guardian of the place (if he fell while the step before was being done, that counts) | |
 | `duel` | stands up to somebody who is not to die: it ends when either has had enough, and both ways go on | `who`, `foe: 'kind'`, `size`, `lines: { rise, win: [], lose: [] }`, `limp: true` (every blow that lands takes a tenth of the hero's stride) |
 | `rota` | runs round a ring of lamps that burn a breath | `lamps: 12`, `sec: 42`, `lines: { up, out }` (`{best}`: how many burned at once); `held: true`: after eleven seconds people come and hold them, those on this player's cloth first, then `who: [['id', 'their hour'], …]` |
@@ -131,7 +131,7 @@ Every step that is fought has a second, harder reading for whoever has a hand on
 - [ ] No line over 84 letters or 14 words, not over 18 lines in all, no word from today, no name from another game, nothing in capitals but shouting
 - [ ] No *he* or *she* for the hero; any of twenty trades could have said the hero's lines
 - [ ] It does not say anything that `STORY.md` section 5 keeps for later
-- [ ] The hour is one only this person would name, and it is not a Thursday
+- [ ] The hour is one only this person would name, and it is not a Thursday (about seven people in the whole game have a perfectly good reason why not)
 - [ ] `node tools/tests/quests.mjs <book>` has nothing to say
 - [ ] It was played through on auto (`node tools/tests/quests.js quest=<id>`) and seen in a picture
 - [ ] Five readers have passed it ([`critics/quests/BRIEF.md`](critics/quests/BRIEF.md))

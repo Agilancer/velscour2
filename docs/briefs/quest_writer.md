@@ -60,7 +60,7 @@ These two are finished. Yours are at least as good; most should be better.
     offer: ['Mind his feet. He feels the cold.', 'Eleven years he has been dying. He was never quick.', 'I want the next bed. They say it is for the sick.', 'There is something in it. It is not even lying down properly.'],
     yes: 'I will ask it to get up.', no: 'Another time.',
     steps: [
-      { do: 'slay', foe: 'shroud_warden', name: 'The Patient in Seven', rise: 'I was told complete rest.', fall: 'Nurse.', trait: 'hides', where: 'side', label: 'Clear the bed by the window', then: [['it', 'Under the pillow is a ward card. Dorcas Pell. Fourteen months old.'], ['hero', 'She never handed it in.']] },
+      { do: 'slay', foe: 'shroud_warden', name: 'The Patient in Seven', rise: 'I was told complete rest.', fall: 'Nurse.', trait: 'hides', where: 'side', label: 'Clear the bed by the window', then: [['it', 'Under the pillow is a ward card. Dorcas Lusby. Fourteen months old.'], ['hero', 'She never handed it in.']] },
       { do: 'choose', title: 'It says what she has', lines: [['it', 'On the back: women lie on the far side, behind the wall.']], opts: [
         { name: 'Put it back', line: 'She gets the bed. Nobody will treat her.', usual: true, say: ['It is a good bed. One can hear him complain.'], book: 'There are two in the window now. Neither is getting any better.' },
         { name: 'Hand it in', line: 'She will be looked after, behind the wall.', say: ['So you can read.', 'They say the wall is very nice.'], book: 'Dorcas knocks on the wall every evening, twice. He knocks once. He was never quick.', hour: 'Any time. They have taken my knitting.' } ] } ],

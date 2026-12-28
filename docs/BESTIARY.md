@@ -673,6 +673,45 @@ What stands there: **the shed skin**, nine metres high, hood open, the lamps beh
 
 **Left out, for the critics' pass**: the full snake, the milker and the fork bearer of its card; that striking the dead head makes her forget herself; that venom turns to glass underfoot; that the skin hangs through five halls. **Known to be wrong**: the venom haze is pale and lies over everything; green foes stand on a green floor and are only told by being darker; the Sister, asleep before the shed skin, has its colour; from above the priest's hood is a hat; the tongue is a pink road until it moves; a wizard at level 12 dies once or twice on auto-play, and once stood 26 s in one spot (25 are allowed). *No critic has seen this place.*
 
+## The Red Canyon Tombs: it answers
+
+A bare draft. Ledges of striped rock to and fro across a gorge, boards over the gaps, coffins standing in the walls; blue shade below, now and then a shaft of sun, and at the top the Seated One, whose face is a door.
+
+Knee Mummy `v_gulch_knee` (buried crouching, comes down on you from above), Rope Jackal `v_gulch_jackal` (long legs, no hair, cuts), Bridge Keeper `v_gulch_keeper` (feet too heavy for his own bridge; stamps), and **the Canyon's Third Echo** `v_gulch_echo`: mouths one above the other; the first echo is weak, the second is a ring, the third is there before you.
+
+**Left out**: the bridges that weigh whoever stands on them, ladder widow, caller, plasterer, swallow wall, counterweights, tomb goat; that the last echo wears the hero's outline. *No critic has seen this place.*
+
+## The Salt Flats of Ur: they turn
+
+A bare draft. Pans of rose salt with sky in the water, ridges between them, the first hour without a sun and the light underfoot; the dead stand about in what they died doing, and before the oracle's pillar four of them pray. Stand still in a fight, and the salt is over your ankles.
+
+Salt Statue `v_saline_statue` (crusted, comes in packs), Rose Wader `v_saline_wader` (raw meat on stilts, a beak from above), Cube Head `v_saline_cube` (breaks off a corner and throws it), and **Saltmother Ysse, the Pillar Oracle** `v_saline_ysse`: she says where it will fall, then three futures, then every step sets hard.
+
+**Left out**: that everything stands twice, the pyramid in the water, that the salt grows on them as well, mirage twin, salt raker, dry shell, boat bearer, who looked back; her pillar as a body of its own. *No critic has seen this place.*
+
+## Sunscar Citadel: you are relieved
+
+A bare draft. Brick red by plain daylight against slate tents: the camp from behind, a ditch, two rings of wall with ladders, rams and shrouds in the wards, and the citadel at the end. At a war drum the garrison sees who has come, and the blows are heavier.
+
+Tent Coat `v_redoubt_tentcoat` (wears his tent, holds it over the others), Siege Elephant `v_redoubt_elephant` (other people's bones, tusks, a cage on top), Sling Widow `v_redoubt_sling` (throws heads), and **the Oath-Brand General** `v_redoubt_general`: burns, brands the ground under you, and at the end burns out his own oath.
+
+**Left out**: the column that falls in behind you, the elephant that can be cut down by the legs, goad man, wall eater, tongue standard, brand bearer, dust rider; the salute of the garrison. *No critic has seen this place.*
+
+## The White Gypsum Sea: do not look
+
+A bare draft. Combed white dunes with next to no shadow, black cloth on poles, the dark flags of a sunk cloister, and the colossus with both hands before his eyes. Something goes under the crust, and it goes by your steps: stand still.
+
+Blind Crawler `v_chalk_crawler` (low and long, comes up under you), White Monk `v_chalk_monk` (a tall cone of black veil; lifts it), Black Grinder `v_chalk_grinder` (bent under a barrel, throws pigment), and **the Alabaster King** `v_chalk_king`: his shadow strikes, then the veils go, then it is dark.
+
+**Left out**: the veil one can take and wear, whoever has lost his and strikes at everybody, the hole of the pyramid, set man, mould, lens back, row of the blind, gypsum rose. *No critic has seen this place.*
+
+## The Ziggurat of the Sun: his turn
+
+A bare draft. A great stair winds up seven steps of raw copper with green in the joints; the sun stands on one side, and the other has never been warm. Moulds, bells, crucibles on the terraces; at the top the fire, and the seven who take turns being it. When the sun comes round, into the shade.
+
+Failed Cast `v_zigg_cast` (a hand as large as a cow), Bronze Bull `v_zigg_bull` (green, hollow, charges), Crucible Priest `v_zigg_priest` (a melting pot for a hat; bows, and it pours), and **the Copper Pharaoh** `v_zigg_pharaoh`: seven kings strike in turn, then he runs along the joints, then he cools.
+
+**Left out**: that the metal people are quick in the sun and stiff in the shade, the fire that grows by one king a step, hanging gong, step polisher, ember runner, face bearer, tarnish; seven faces and seven arms (he has four). *No critic has seen this place.*
 ## The Drowned Precipice: up behind the falling water
 
 A bare draft. Slabs of wet slate and a stair of rock behind a waterfall; iron posts, a mill wheel that hangs, and foam that lights it all from below. At the top a castle's gate tower that came over the edge one night and stuck.

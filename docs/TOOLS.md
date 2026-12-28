@@ -1078,6 +1078,12 @@ Only some lands, for the tests that go through all of them: LANDS=black_wood,cha
 Whoever has only built a land need not wait for two hundred others; whoever has touched the engine (src/world, src/lands/quick*) must test them all.
 ```
 
+### `tools/tests/songs.js`
+
+```text
+The soundtrack in the running game: every place has its song and every song a place; from one to the next they cross without a hole, a guardian cuts in and lets go, a song begins again after its end, and a missing one is replaced.   node tools/tests/songs.js
+```
+
 ### `tools/tests/sounds.js`
 
 ```text
@@ -2580,6 +2586,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/crow_heaps.py`
 - `tools/blend/crow_wedding.py`
 - `tools/blend/crowfield.py`
+- `tools/blend/dawnwake.py`
 - `tools/blend/drowned_precipice.py`
 - `tools/blend/drownmill.py`
 - `tools/blend/drownmill_beasts.py`
@@ -2598,7 +2605,9 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/golden_expanse.py`
 - `tools/blend/grateful.py`
 - `tools/blend/grateful_place.py`
+- `tools/blend/gullwrack_light.py`
 - `tools/blend/gypsum_sea.py`
+- `tools/blend/hanged_fleet.py`
 - `tools/blend/hanging.py`
 - `tools/blend/hanging_beasts.py`
 - `tools/blend/hanging_folk.py`
@@ -2647,6 +2656,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
 - `tools/blend/serpent_sepulcher.py`
+- `tools/blend/siren_reef.py`
 - `tools/blend/stag_kings_barrow.py`
 - `tools/blend/stiltwick.py`
 - `tools/blend/storm_sands.py`
@@ -2673,6 +2683,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/wear.py`
 - `tools/blend/widows_canopy.py`
 - `tools/blend/witchlight_hollow.py`
+- `tools/blend/wreckers_cove.py`
 - `tools/quests/script.mjs`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`

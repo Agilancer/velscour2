@@ -215,7 +215,7 @@ function mounts(o, rig, hold, profile) {
       for (const item of slots) {
         const { m, s } = item, k = rig.away[s];
         if (!k || !m.parent) continue;
-        const guide = k < .999 && ((s === 'L' && (rig.def.left === 'shield' || profile.pole || profile.goblet)) || ((profile.blade || (profile.pole && rig.def.left === 'shield')) && s === 'R'));
+        const guide = k < .999 && ((s === 'L' && (rig.def.left === 'shield' || profile.pole || profile.goblet)) || ((profile.blade || (profile.pole && /shield|both/.test(rig.def.left))) && s === 'R'));
         if (guide) m.worldToLocal((o.byName['fing' + s] || o.byName['hand' + s]).getWorldPosition(grip));
         item.p.copy(m.position); item.q.copy(m.quaternion); item.saved = true;
         m.parent.updateWorldMatrix(true, false);

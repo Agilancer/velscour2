@@ -39,7 +39,7 @@ export const mage = (S, B) => {
     if (o.loop) for (const n in T) { const L = T[n].filter((k) => k[0] < dur - .001); T[n] = L.length > 1 ? [...L.map(([t, v]) => [t - dur, v]), ...L, ...L.map(([t, v]) => [t + dur, v])] : L; } return { T, steps, extra };
   };
   return (dur, ev, keys, o = {}) => {
-    const { T, steps, extra } = read(dur, keys, o), n = Math.round(dur * 60) + 1, soon = o.lead ?? 1, [s0, s1] = o.step || [.10, .95]; let M;
+    const { T, steps, extra } = read(dur, keys, o), n = Math.round(dur * 60) + (o.loop ? 1 : 24) /* and stillness while it fades: a recording at its end begins again */, soon = o.lead ?? 1, [s0, s1] = o.step || [.10, .95]; let M;
     const ST = o.jump ? [] : steps.map(([s, a, b, to, home]) => [D(a + (b - a) * s0), D(a + (b - a) * s1), s, D(.045 + Math.min(.06, (b - a) * .1)), to[3] || 0, ...(home ? ['home'] : [])]);
     const at = (name, t) => { const k = o.loop ? 1 : Math.min(1, t / .10, Math.max(0, (dur - t) / .12)); return run(T[name], t + LEAD[name] * soon * k); };
     /** [where a boot is, where the recording says it is]: the recording has it there from the moment it is lifted, and the rig carries it over (rig.js, steps). */
@@ -49,8 +49,8 @@ export const mage = (S, B) => {
       for (let j = 0; j < n; j++) {
         const t = Math.min(dur, j / 60), e = j * 62, hips = at('hips', t), chest = at('chest', t), head = at('head', t), spine = T.spine ? at('spine', t) : mid(hips, chest), neck = T.neck ? at('neck', t) : mid(chest, head), C = quat(chest), iC = inv(C), F = turned(C, [0, 0, 1]), y = Math.atan2(F[0], F[2]), O = [], k = {}, ft = {}, sole = {}, fly = at('fly', t)[0];
         O[0] = quat(hips); O[1] = quat(spine); O[2] = O[5] = O[6] = C; O[3] = quat(neck); O[4] = quat(head);
-        for (const s of ['L', 'R']) { const g = SIDE[s], [a, f] = bend(at(s, t), unit(at('e' + s, t))), h = unit(at('h' + s, t)); for (const [c, v] of [['a' + s, a], ['f' + s, f], ['h' + s, h]]) { let r = [v[0] * g, v[1], v[2]]; if (s === 'L') r = about(y, r); const i = AT[c]; O[i] = times(arc(unit(turned(q0(i), [0, 1, 0])), r), q0(i)); if (j % 2 === 0 || j === n - 1) { const l = turned(iC, r); k[c] = [l[0] * g, l[1], l[2]].map(D); } } }
-        if (k.aL) K.push([D(t), k, 'l']);
+        for (const s of ['L', 'R']) { const g = SIDE[s], [a, f] = bend(at(s, t), unit(at('e' + s, t))), h = unit(at('h' + s, t)); for (const [c, v] of [['a' + s, a], ['f' + s, f], ['h' + s, h]]) { let r = [v[0] * g, v[1], v[2]]; if (s === 'L') r = about(y, r); const i = AT[c]; O[i] = times(arc(unit(turned(q0(i), [0, 1, 0])), r), q0(i)); if (j / 60 <= dur + .001 && (j % 2 === 0 || j === Math.round(dur * 60))) { const l = turned(iC, r); k[c] = [l[0] * g, l[1], l[2]].map(D); } } }
+        if (k.aL && (!K.length || K[K.length - 1][0] < D(t))) K.push([D(t), k, 'l']);
         for (const s of ['L', 'R']) { const g = SIDE[s], p = (b) => ({ x: g * b[0] * cm, z: b[1] * cm, a: g * (b[2] ?? 12), heel: b[3] || 0 }), [now, rec] = boot(s, t).map(p); ft[s] = rec; sole[s] = [now.x + Math.sin(now.a * DEG) * 4.5 * cm, now.z + Math.cos(now.a * DEG) * 4.5 * cm]; O[s === 'L' ? 13 : 14] = quat([rec.heel, rec.a - g * B.way[s === 'L' ? 0 : 1], 0]); }
         const wl = at('w', t)[0], sit = at('sit', t), over = (i) => sole.R[i] + (sole.L[i] - sole.R[i]) * wl + sit[i] * cm, V = [(over(0) - (B.hL[0] + B.hR[0]) / 2) / B.LL, REST[1] + (at('up', t)[0] + fly) * cm / B.LL, (over(1) - (B.hL[2] + B.hR[2]) / 2) / B.LL];
         for (const s of ['L', 'R']) { const i = s === 'L' ? 3 : 6, f = B['f' + s], q = ft[s]; V[i] = REST[i] + (q.x - f[0]) / B.LL; V[i + 1] = REST[i + 1] + (fly * cm + Math.sin(q.heel * DEG) * f[1] * .9) / B.LL; V[i + 2] = REST[i + 2] + (q.z - f[2]) / B.LL; }

@@ -32,15 +32,16 @@ export const BEARING = {
   // standing (`poise`): the right one low behind the hip, out to the side, drawn back for the throw; the left one leads; elbows at her side. Going (`stance`) and running they trail along the thighs, turned outwards: seen on both sides, and never across the coat tails
   boomerang_knight: { ease: 1, poise: { ...R([.36, -.82, -.44], [.22, -.88, .38], [.42, -.78, -.46]), ...Lf([.34, -.93, .05], [.05, -.08, .99], [.55, .50, .67]) }, stance: { ...UP, kL: [.02, 0, .10], kR: [.03, 0, -.08], ...R([.36, -.92, .06], [.22, .18, .96], [-.05, .86, .50]), ...Lf([.34, -.93, .05], [.10, -.28, .95], [-.05, .86, .50]) }, runPose: { ...R([.44, -.84, .15], [.22, .26, .94], [-.30, .92, .22]), ...Lf([.44, -.84, -.40], [.22, -.29, .92], [-.30, .92, .22]) }, moves: { add: {}, keep: { ...BODY, arms: [.95, .7, .6], fores: [.95, .8, .7], hands: [.95, .9, .9] } } },
   // the lance couched under his arm, the door of a shield before him and not beside him, upright on the run as well
-  lancer: { poise: { kL: [0, 0, -.06], kR: [0, 0, .08] }, stance: { ...UP, ...R([.40, -.90, -.12], [-.45, .05, .89], [-.47, .27, .84]), ...Lf([.40, -.91, .05], [.12, -.72, .68]), sh: [70, -3, -8] }, runPose: { ...R([.36, -.93, -.16], [-.02, .10, .99], [.12, .46, .87]), ...Lf([.30, -.94, .15], [-.42, -.30, .86]), sh: [-23, -12, -9] } },
+  lancer: {},
   // staff upright at every step; on the run level along his forearm, the lotus foremost
   monk: { stance: { ...R([.29, -.96, -.04], [.60, .06, .80], [.06, 1, .02]), ...Lf([.32, -.93, -.18], [-.74, -.02, .67], [-.8, .4, .45]) }, runPose: { ...R([.40, -.90, -.16], [.18, -.20, .96], [.08, .34, .94]), ...Lf([.26, -.95, -.10], [-.72, .10, .69]) }, gait: { breathe: 1.6 } },
   gunner: {},
-  ranger: { ease: 1.15, stance: { aR: [.30, -.95, .02], fR: [-.52, -.24, .82], hR: [-.40, -.10, .91] }, runPose: { aL: [.46, -.87, -.08], fL: [.44, -.04, .90], hL: [.55, .36, .75], aR: [.28, -.92, -.26], fR: [-.36, -.02, .93], hR: [-.30, .20, .93] }, moves: { walk: { f: 'gait/walk-female' } } },
+  ranger: { ease: 1.15, runPose: { aL: [.46, -.87, -.08], fL: [.44, -.04, .90], hL: [.55, .36, .75], aR: [.28, -.92, -.26], fR: [-.36, -.02, .93], hR: [-.30, .20, .93] }, moves: { walk: { f: 'gait/walk-female' } } },
   // the owner: "Why is the dragon knight crouching when she walks?" Tall over the rim of her shield, at every pace; the sword's point low and ahead, the elbow at the hip, the scales a hand before the ribs. `poise` has the arms of the stand, where her breast is turned to the right; `stance` those of the walk, where it swings
   dragon_knight: { poise: { hips: [0, 0, 1.5], chest: [0, 0, -2], ...R([.30, -.90, .25], [-.10, -.24, .97], [.06, -.24, .96]), ...Lf([.44, -.89, -.15], [-.02, 0, .97]), sh: [58, -8, -8] }, stance: { ...R([.36, -.92, .10], [.16, -.40, .90], [.22, -.30, .93]), ...Lf([.40, -.90, .10], [-.08, -.05, .97]), sh: [34, -10, -8] }, runPose: { ...R([.34, -.93, -.05], [.10, -.40, .91], [.30, -.72, .53]), ...Lf([.34, -.90, .25], [-.42, .10, .90]), sh: [-10, -12, 4] }, moves: { idle: ['gait/idle-shield'], add: { chest: [0, 0, -12], neck: [-2, 0, 2], head: [-3, 0, 3] }, walk: { f: 'gait/walk' } } },
   ninja: { poise: { kL: [0, 0, -.10], kR: [0, 0, .10] } },
-  rogue: { ease: 1, shift: 1, poise: { ...R([.16, -.95, .22], [-.60, .06, .78], [-.66, -.10, .74]), ...Lf([.38, -.90, .20], [.54, -.24, .81], [.38, .06, .92]) }, stance: { ...R([.30, -.94, -.06], [-.06, -.10, .99], [-.12, -.10, .99]), ...Lf([.34, -.92, .12], [.12, -.26, .96], [.16, .02, .99]) }, runPose: Lf([.40, -.90, -.10], [.14, -.34, .93], [.06, -.20, .98]), gait: { lean: 3, runLean: 10 }, moves: { keep: { left: [.9, .85, .8] }, walk: { f: 'gait/walk' } } },
+  // every word of hers is in stand/rogue.js and own/rogue.js
+  rogue: {},
   // rapier low and forward, the cup before his breast where he can smell it, and a walk like a count
   vampire: {},
 };

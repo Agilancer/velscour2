@@ -1,10 +1,14 @@
 import { act, bent, fist, late, poise } from './kit.js';
 import { acts, limbs } from './poses.js';
 import { straight as lifted } from './straight.js';
+import { joints, room } from './room.js';
 
 // ranger: side on to what she hunts, bow low and ahead of her, weight over the leading foot; everything she does goes along one line, from the back heel to the arrowhead
-const RA = { hips: [0, -34, 0], chest: [2, -27, 0], head: [2, 6, 0], kL: [0, 0, .20], kR: [.02, 0, -.20], root: [0, -.05, -.03], aL: [.67, -.70, .28], fL: [.56, -.15, .83], hL: [-.38, .78, .56], aR: [.30, -.95, .04], fR: [-.52, .06, .85], hR: [-.35, .56, .75], ...fist(74, 40) };
-const told = acts(RA, limbs([0, 1.362, -.013], [[.035, 1.405, -.016], [.177, 1.405, -.006], [.261, 1.186, -.032], [.403, .975, .011], [.431, .913, .022]], [[-.035, 1.401, -.013], [-.173, 1.401, .002], [-.277, 1.171, -.024], [-.399, .959, .032], [-.427, .902, .043]]));
+const RA = { hips: [0, -10, -7], spine: [.92, -7.53, 5.44], chest: [.2, -7.52, 5.49], neck: [2.23, 10.51, -2.93], head: [1.71, 10.43, -3.26], root: [-.065, 0, .035], kL: [-.105, 0, .155], kR: [-.111, 0, -.091], aL: [.31, -.95, .09], fL: [.39, -.73, .56], hL: [.47, .55, .69], aR: [.37, -.91, .19], fR: [-.26, -.78, .57], hR: [-.13, -.95, .28], ...fist(74, 40) };
+const LIMBS = limbs([0, 1.362, -.013], [[.035, 1.405, -.016], [.177, 1.405, -.006], [.261, 1.186, -.032], [.403, .975, .011], [.431, .913, .022]], [[-.035, 1.401, -.013], [-.173, 1.401, .002], [-.277, 1.171, -.024], [-.399, .959, .032], [-.427, .902, .043]]);
+const STAND = { h: [0, -10, -7], c: [0, -25, 4], e: [3, -4, -2], l: [15, 12], r: [12, -7], w: .32, s: [0, 0, 0], L: [[.30, -.92, .24], [.16, -.70, .70], [.10, .58, .80]], R: [[.36, -.93, .04], [-.04, -.76, .65], [-.06, -.94, .34]], fl: 74, fr: 40, j: 0 };
+const put = room(LIMBS, joints(.00978, [0, .989, .005], [.123, .895, .005], [-.112, .895, .005], [.227, .157, -.001], [-.202, .151, .001], .7641), RA, STAND);
+const told = acts(RA, LIMBS);
 /** Nobody folds up: what is written below was written for a back bent double and boots a metre apart. It is made upright HERE, before the arms are reckoned from the back, so that the arrow, the hand at the jaw and the open palm are where they were told to be. (bearing.js straightens what is typed afterwards, and then every arm rises by as much as the back does; `done` tells it that there is nothing left to do.) */
 const rise = (p) => { const o = { ...p }, by = (k, f) => { if (o[k]) o[k] = o[k].map((v, i) => { const b = RA[k]?.[i] || 0; return b + (v - b) * f(v - b, i); }); }; if (o.hips) o.hips = [o.hips[0] * .42, o.hips[1], o.hips[2]]; if (o.chest) o.chest = [o.chest[0] * .52, o.chest[1], o.chest[2]]; by('root', (v, i) => (i === 1 && v < 0 ? .72 : i === 2 ? .85 : 1)); for (const k of ['kL', 'kR']) by(k, (v, i) => [.45, 1, .80][i]); return o; };
 const done = (c) => { const get = Object.getOwnPropertyDescriptor(c, 'keys').get || ((K) => () => K)(c.keys); return Object.defineProperty(c, 'keys', { enumerable: true, configurable: false, get }); };
@@ -445,8 +449,41 @@ function anchor(clip, degrees, length, pitch = 0, yaw = 0) {
   const rad = Math.PI / 180;
   if (time) clip.archery = { time, pitch: pitch * rad, yaw: yaw * rad, cant: degrees * rad, length };
 }
-anchor(ranger.clips.swing1, 6, .68);
-anchor(ranger.clips.swing2, 18, .62);
-anchor(ranger.clips.swing3, 28, .58);
-anchor(ranger.clips.swing4, -14, .49);
+const HOOK = 52, OPEN = 6, FLY = { to: [.24, .17, -.13], pole: [1, .15, -.5] }, SINK = { to: [.30, -.14, .02], pole: [.8, -.4, -.7] };
+/** A shot: the clip and what bow.js needs to put the bow arm, the jaw and the arrow on one line at the moment it goes. */
+const shot = (dur, ev, keys, [cant, length, pitch = 0, yaw = 0], o) => { const c = put(dur, ev, keys, o); anchor(c, cant, length, pitch, yaw); return c; };
+const NEW = {
+  clips: {
+    // the measured one: the bow goes up outside her shoulder while the hips turn side on, breast and shoulder pull until the thumb is at the jaw, the hand flies back past the ear, and bow and hand sink together
+    swing1: shot(.64, [[.05, 'draw'], [.27, 'cast']], [
+      [.10, { h: [0, -28, -4], c: [1, -52, 2], e: [2, -3, -2], l: [13, 15], r: [13, -10], w: .40, bow: { aim: [-14, 4], draw: .12, up: [-.42, .88, .2], reach: .93 }, fr: HOOK }],
+      [.25, { h: [0, -44, -2], c: [-2, -78, 0], e: [1, 0, -5], w: .52, bow: { aim: [0, 0], draw: 1.02, up: [-.10, .99, 0] }, fr: HOOK }],
+      [.275, { h: [0, -45, -2], c: [-2, -80, 0], w: .53, bow: { aim: [0, 0], draw: 1.03, up: [-.10, .99, 0] }, fr: 30 }],
+      [.34, { h: [0, -44, -1], c: [-3, -84, 0], e: [1, 0, -2], bow: { aim: [0, 1], draw: 1, up: [-.12, .97, .1] }, R: FLY, fr: OPEN }],
+      [.48, { h: [0, -28, -4], c: [0, -56, 2], e: [2, 0, -2], w: .42, L: { to: [.30, -.16, .44], pole: [.8, -.6, -.1], h: [-.10, .90, .42] }, R: SINK, fr: 14 }]], [6, .68]),
+    // the second is on the string while the first still flies: from the back leg over onto the front one, bow canted, quick
+    swing2: shot(.64, [[.04, 'draw'], [.23, 'cast']], [
+      [.09, { h: [2, -20, -5], c: [4, -40, 5], e: [3, -2, -1], l: [13, 12], r: [13, -10], w: .24, bow: { aim: [-22, 8], draw: .10, up: [-.60, .76, .2], reach: .90 }, fr: HOOK }],
+      [.21, { h: [3, -38, 2], c: [5, -68, -4], e: [2, 0, -8], l: [13, 21], w: .62, bow: { aim: [0, 0], draw: 1, up: [-.31, .95, 0] }, fr: HOOK }],
+      [.235, { h: [3, -39, 2], c: [5, -70, -4], w: .64, bow: { aim: [0, 0], draw: 1.02, up: [-.31, .95, 0] }, fr: 30 }],
+      [.30, { h: [3, -36, 2], c: [6, -73, -3], e: [2, 0, -4], w: .66, bow: { aim: [-1, 2], draw: 1, up: [-.34, .92, .1] }, R: { to: [.26, .12, -.08], pole: [1, .1, -.5] }, fr: OPEN }],
+      [.46, { h: [1, -22, -3], c: [2, -48, 3], e: [3, -2, -2], l: [14, 14], w: .45, L: { to: [.28, -.22, .42], pole: [.8, -.6, -.1], h: [-.16, .82, .54] }, R: SINK, fr: 14 }]], [18, .62]),
+    // the snap: a step back out of reach, and the arrow goes while the back boot takes her
+    swing3: shot(.52, [[.02, 'draw'], [.14, 'cast']], [
+      [.06, { h: [-1, -32, -4], c: [-2, -54, 2], e: [2, -2, -2], l: [13, 10], r: [13, -18], w: .38, bow: { aim: [-10, 6], draw: .40, up: [-.52, .84, .1], reach: .93 }, fr: HOOK }],
+      [.125, { h: [-2, -44, -4], c: [-6, -72, 4], e: [2, 0, -6], l: [12, 5], r: [14, -26], w: .24, bow: { aim: [2, 0], draw: 1, up: [-.47, .88, 0] }, fr: HOOK }],
+      [.145, { c: [-6, -74, 4], w: .22, bow: { aim: [2, 0], draw: 1.02, up: [-.47, .88, 0] }, fr: 30 }],
+      [.21, { h: [-2, -44, -4], c: [-7, -78, 4], e: [2, 0, -3], w: .20, bow: { aim: [2, 1], draw: 1, up: [-.48, .86, .1] }, R: { to: [.25, .20, -.10], pole: [1, .25, -.4] }, fr: OPEN }],
+      [.36, { h: [0, -26, -6], c: [-2, -48, 4], e: [3, -2, -2], l: [14, 9], r: [13, -14], w: .28, L: { to: [.28, -.22, .42], pole: [.8, -.6, -.1], h: [-.16, .80, .56] }, R: SINK, fr: 14 }]], [28, .58]),
+    // the push: too near for a full draw. String at the breast, the whole front side walks into the bow
+    swing4: shot(.58, [[.05, 'draw'], [.22, 'cast']], [
+      [.10, { h: [2, -40, -3], c: [4, -64, 2], e: [4, -4, -2], l: [13, 8], r: [13, -10], w: .24, L: { to: [.12, .02, .36], pole: [.7, -.7, 0], h: [.30, .92, .1] }, R: { to: [-.02, .02, .26], pole: [1, .1, -.2] }, fr: HOOK }, 'd'],
+      [.205, { h: [4, -28, 1], c: [6, -58, -2], e: [3, 0, -4], l: [12, 26], w: .64, bow: { aim: [0, 0], draw: .74, up: [.24, .97, 0] }, fr: HOOK }],
+      [.225, { h: [4, -28, 1], c: [6, -58, -2], w: .66, bow: { aim: [0, 0], draw: .78, up: [.24, .97, 0] }, fr: 30 }],
+      [.29, { h: [5, -26, 1], c: [7, -62, -2], e: [3, 0, -3], w: .68, bow: { aim: [0, 0], draw: .8, up: [.22, .96, .1] }, R: { to: [.30, .04, -.02], pole: [1, .1, -.5] }, fr: OPEN }],
+      [.44, { h: [2, -16, -3], c: [2, -40, 3], l: [14, 16], w: .48, L: { to: [.28, -.24, .42], pole: [.8, -.6, -.1], h: [-.08, .78, .60] }, R: SINK, fr: 14 }]], [-14, .49]),
+  },
+  skills: {}, signs: {},
+};
+for (const k of ['clips', 'skills', 'signs']) Object.assign(ranger[k], NEW[k]);
 export default ranger;

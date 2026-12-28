@@ -3,8 +3,8 @@ export default {
   armed: {
     on: 'L', over: .66, boots: { L: [14, -7, 24], R: [17, 14, 15] },
     hips: [2, 10, 8], chest: [-6, -13, -5], head: [6, 3, -2],
-    aL: [.30, -.95, .02], fL: [.17, -.96, .22], hL: [.24, -.84, .49],
-    aR: [.42, -.87, -.26], fR: [.12, -.66, .74], hR: [.26, -.46, .85],
+    aL: [.38, -.92, -.10], fL: [.13, -.90, .42], hL: [.22, -.80, .56],
+    aR: [.46, -.84, -.28], fR: [.08, -.56, .82], hR: [.26, -.46, .85],
     then: { every: [5, 1.4, 3, 1.5], over: .55, hips: [2, 6, 3], chest: [-6, -7, -1], head: [5, -6, 1] },
   },
   // nobody left worth the trouble: one hand on the belt, the other arm hangs like a side of beef

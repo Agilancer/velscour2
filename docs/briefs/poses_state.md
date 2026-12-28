@@ -8,7 +8,7 @@ Every character's stand, walk, blows and small deeds made new **from zero**: "Co
 
 - Before and after pictures as it goes, **large and from the front**. That view decides; tests and critics' votes prove nothing to the owner.
 - Nobody crouches. A weapon is used as it is really used. The sword hand sits under the crossguard.
-- Allowed already: commit, push, open the pull request and merge it, **once everything is done and checked**. Not allowed without a yes for that very call: any paid generator. Any add-on for Blender: ask first (none was needed).
+- **In two parts** (the owner, 28 December: "Once all the characters are done, push PR and merge, then continue on with the rest"): first the twenty heroes, critics, tests, pull request, merge; then foes, guardians, townspeople and beasts on a new branch from `main`, the same way. Commit, push, pull request and merge are allowed for each part **once it is done and checked**. Not allowed without a yes for that very call: any paid generator. Any add-on for Blender: ask first (none was needed).
 
 The owner's own long brief (`velscour2_3d_models_poses_overhaul_prompt.md`) lies on their machine beside the main checkout and is not in this public repository. Its essence:
 
@@ -51,7 +51,7 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 - Limits of `poses.mjs` to be changed with a reason: Ranger bend 5 and bow 43 % (natural, liked by the owner); Vampire bend 4; Bard bend 3; whoever carries the weapon close to the leg (Necromancer, Slime Lord, Rogue) shows less than 45 %.
 - Staffs too short for their hand, length wanted below the fist: lost_pilgrim 1.10 m, grave_pike 1.08, tallow_vicar 1.10, red_cardinal 1.18, hollow_abbot 1.85.
 - Ranger, Supernova Barrage: right boot 6 cm in the air for .3 s after the blow.
-- Barbarian: the hands lie open on both hafts. Dragoon: the old stand, the left arm held out as if a shield were on it.
+- Barbarian: the hands lie open on both hafts.
 - Models: uc_crossbow holds an ice axe; v_mercy_householder has green tufts (`tools/blend/sunken_village.py`, about line 212); a gap in slag_bone; open hands of lost_pilgrim, kobold_digger, goblin_drummer; folk_marrin and folk_lisandra: a gap between boot and coat; v_quay_hatch, v_quay_wed, v_quay_late stand tilted; no line yet: v_trek_despot, v_chair_bower.
 - Marked down by the critics in round 1 (foes: Viktor passed 47 of 87, Elena 58), the worst: hammer_itself, hollow_abbot (censer upside down), ice_bride, orchard_skin, lintel_god, mortheus, barrow_bridegroom, third_pallbearer, spore_bride, goblin_drummer, lost_pilgrim, flayed_watchman, goblin_sapper, press_brute, kobold_digger, turnkey, tomb_shield, briar_knight, kiln_husk, hymn_husk, casket_hand, grave_lord, tallow_vicar, red_cardinal, root_crawler, black_tongue.
 - `tools/motion/cover.mjs` does not parse.
@@ -63,8 +63,8 @@ If `poses.mjs` flags a pose that is plainly better to the eye, the limit is chan
 | Who | Stand | Walk, run, blows, skills |
 |---|---|---|
 | Ranger | new, liked by the owner; face mended | being redone |
-| the other heroes but the Dragoon | new, seen once from the front, not yet judged | being redone |
-| Dragoon | old | being redone: two hands on the spear, spins, throws, leaps |
+| the other eighteen heroes | new, seen once from the front, not yet judged | being redone |
+| Dragoon | new: both fists on the spear, no shield ([before and after](../look/poses/dragoon.jpg)) | being redone: spins, throws, leaps |
 | briar_knight | new, headstone to be tuned | old |
 | guardians, foes, company, folk, beasts | first pass (`lines/*`): better, not from zero | old |
 

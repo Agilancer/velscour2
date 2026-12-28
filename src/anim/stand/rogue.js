@@ -2,7 +2,7 @@
 // The left blade waits low and ahead, the right one lies at her ribs behind the elbow; both points look at him and down.
 export default {
   armed: {
-    on: 'L', over: .72, boots: { L: [11, 9, 10], R: [15, -17, 34, 14] },
+    on: 'L', over: .72, boots: { L: [10, 11, 10], R: [12, -12, 24, 7] },
     hips: [2, -14, 6], chest: [4, -34, -4], head: [2, 0, 2],
     aL: [.26, -.90, .36], fL: [-.10, -.42, .90], hL: [-.12, -.36, .92],
     aR: [.36, -.84, -.42], fR: [.14, -.02, .99], hR: [.04, -.34, .94],

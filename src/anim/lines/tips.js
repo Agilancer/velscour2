@@ -6,7 +6,7 @@ export default {
   grave_lord: [0.773, -0.182, 1.074],
   grave_pike: [-0.808, -0.019, -0.756],
   hollow_abbot: [-1.239, -0.226, -1.347],
-  lost_pilgrim: [-0.344, 0.103, -1.348],
+  lost_pilgrim: [-0.236, 0.017, -1.309],
   red_cardinal: [0.47, 0.264, 1.097],
   tallow_vicar: [-0.782, -0.14, -0.821],
   third_pallbearer: [1.17, -0.68, 1.559],

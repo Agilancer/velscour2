@@ -41,7 +41,7 @@ export default warded(covered({
   soft: .36,          // no deed gives the body back to the stand faster than this
   poise: poise(8.2, { root: [.07, .13, .07], kL: [0, 0, -.19], kR: [0, 0, .35], hips: [0, -3, 5], spine: [0, 0, -2], chest: [-2, 4, -2], neck: [-2, 0, 0], head: [-4, 0, 4] }, { root: [.0, .16, .01], kL: [0, 0, -.19], kR: [0, 0, .35], hips: [0, -2, 1], chest: [0, 3, 0], head: [-4, 10, 0] }),
   stance: stand(S0),
-  straps: { way: 20, at: [-.035, .008], deep: .095, arm: [.18, .055] },          // how the door is buckled to his forearm: buckle.js
+  straps: { way: 48, at: [.06, .16], deep: .095, arm: [.18, .055] },          // how the door is buckled to his forearm: buckle.js
   runPose: { aR: [.73, -.64, .23], fR: [-.59, -.53, .61], hR: [.12, .58, .80], aL: [.66, -.80, .10], fL: [.18, -.10, .98], sh: [6, 6, 84] },
   gait: { step: .95, leap: 1.0, carry: { L: [3, 7], R: [8, 10], turn: [4, 6], late: .10, nod: [1.5, 1.5] }, armSwing: .04, twist: .35, lean: 2, runLean: 7, bob: 1.4 },
   moves: { ward: true, idle: ['sword/block-idle'], walk: { f: 'magic/walk-forward', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'sword/run', b: 'axe/run-back', l: 'great/strafe3', r: 'great/strafe4' }, keep: { left: 1, right: 1, sh: 1, hips: .4, spine: [0, 0, .8], chest: [0, 0, .8] }, add: PLUS, rest: .6, track: { toes: 34 } },

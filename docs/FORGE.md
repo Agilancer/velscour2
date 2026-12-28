@@ -90,6 +90,15 @@ two degrees of a normal; which triangle belongs to which level, bone, region and
 - For Blender or any other program: `$PY tools/forge/pack.py --plain <model> <out.glb>`.
 - **The pictures of new models**: in a recipe `sheet=256 | 384 | 512 | 768 | 1024` and `press=(colour, creases, roughness)`; for a whole call `bake.py ... --sheet 512 --press 82,60,60`. 82, 60, 60 is the rule now: creases at 60 weigh half of what they do at 82, and side by side nobody can tell.
 
+## Faces are not thinned
+
+Phones, medium quality and every shadow draw a coarser figure. Thinned like a coat, a cheek becomes one flat triangle: the Ranger had a dark wedge from her eye to her chin, and a collar whose inside came through its outside. Near by she was sound; look at the level the phone draws.
+`coarse.face` says what a face is: on the head, in front, from the throat to the hairline. It keeps every triangle it has.
+
+- **A hero's suit** (`wholeLow`, `cutsLow`): `python tools/forge/coarse.py --head <suit>` makes the head alone again, out of the near one, and leaves the rest triangle for triangle. Face and collar stay whole, hair and hood may cost up to `more=1300`. What joins the new head to the old neck is closed with slivers; if it says that the rim does not meet, look there. It runs **last**, after `touch.py`, the rig and the hands. `coarse.py` without `--head` thins the whole figure and the face with it: run `--head` after it.
+- **Everybody else** (`lods`): `intake.py` and `relod.py` leave the face out by themselves, whole in the first far level, half in the second.
+- Then look: `node tools/review/bench.mjs <out> <hero> rows=front` shows the face four times, large, as a phone draws it.
+
 ## Looking
 
 ```bash

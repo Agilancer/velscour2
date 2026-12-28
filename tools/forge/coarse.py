@@ -1,6 +1,7 @@
 """The coarse triangles of a hero's suit made again, true to its paint: what phones, medium quality and every shadow draw (`wholeLow`, `cutsLow`).
 
     python tools/forge/coarse.py <model> [most=12000] [worst=4] [out=file.glb]      makes them again: down to so many triangles for the whole figure, or until the next one gone would do more harm than `worst`; then the six pieces just as far
+    python tools/forge/coarse.py --head <model> [more=1300] [worst=.3]     only the head again, the rest of the figure stays as it is: face and collar keep every triangle they have near, hair and hood may cost up to so many more than now
     python tools/forge/coarse.py --check [model ...]                      which far levels are painted wrongly (a triangle that reaches from one patch of the sheet to another shows as a barcode)? No name: every model
 
 For a figure whose sheet lies in thousands of small patches: there the usual thinner either stops or joins corners of different patches. Here a point goes to a neighbour only if every triangle round it finds one
@@ -10,7 +11,7 @@ import glob, io, os, sys
 import numpy as np
 from PIL import Image
 from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
+from scipy.sparse.csgraph import breadth_first_order, connected_components, dijkstra, maximum_flow
 from scipy.spatial import cKDTree
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.path.join(ROOT, 'assets', 'models'); sys.path[:0] = [os.path.join(ROOT, 'tools', q) for q in ('rig', 'forge')]
 import glb as G
@@ -40,7 +41,11 @@ class Suit:
         F = s.tri(X['whole']); m = np.clip(np.ceil(np.linalg.norm(cross(P, F), axis=1) / 2 / .004 ** 2), 4, 60).astype(int); o, k = spread(m); r = np.random.default_rng(1).random((len(o), 2)); f = r.sum(1) > 1; r[f] = 1 - r[f]; B = np.c_[1 - r.sum(1), r]; mix = lambda a: (a[F[o]] * B[:, :, None]).sum(1)
         s.sp, s.sn, s.sc = mix(P), unit(mix(s.N)), s.dot(mix(s.U)); s.tree = cKDTree(np.c_[s.sp, s.sn * .02]); q = s.sc[s.tree.query(s.tree.data, 16, workers=-1)[1]]; s.calm = .12 + 2 * np.sqrt(q.var(1).sum(1))       # how far a colour may be off before it is a fleck: one more light strand in the hair is none, one on dark leather is
         names = [j['nodes'][i]['name'] for i in j['skins'][0]['joints']]; J, W = G.get(j, s.b, s.A['JOINTS_0']).astype(int), full(G.get(j, s.b, s.A['WEIGHTS_0'])); on = lambda q: (W * np.isin(J, [i for i, x in enumerate(names) if x.startswith(q)])).sum(1)
-        hd = on(('head',)); c = np.average(P, 0, hd); face = hd * (P[:, 2] > c[2] + .2 * (P[hd > .5, 2].max() - c[2])); s.care = np.ones(len(s.at)); np.maximum.at(s.care, s.w, 1 + 19 * face + 9 * on(('hand', 'fing', 'tip')) + 5 * (np.arange(n) >= s.X.get('own', n)))                      # a face, a hand and what was bolted on (a raven, a brooch) get their due
+        hd = on(('head',)); c = np.average(P, 0, hd); face = hd * (P[:, 2] > c[2] + .2 * (P[hd > .5, 2].max() - c[2])); s.care = np.ones(len(s.at)); np.maximum.at(s.care, s.w, 1 + 19 * face + 9 * on(('hand', 'fing', 'tip')) + 5 * s.own(n))                      # a face, a hand and what was bolted on (a raven, a brooch) get their due
+
+    def own(s, n):
+        """Which points were bolted on: from a first one to the end, or since the models are packed (their points in a new order) a first one and how many, again and again."""
+        o = s.X.get('own', n); i = np.arange(n); return np.any([(i >= a) & (i < a + k) for a, k in zip(o[::2], o[1::2])], 0) if isinstance(o, list) else i >= o
 
     def dot(s, u): k = np.clip((u * 1024).astype(int), 0, 1023); return s.pic[k[..., 1], k[..., 0]]
 
@@ -50,7 +55,7 @@ class Suit:
         return a * (PAINT ** 2 * C ** 2 + SHADE ** 2 * ((unit(n) - s.sn[w]) ** 2).sum(2) + d ** 2).mean(1)
 
     def want(s, F):
-        n = unit(cross(s.P, F)); q = np.einsum('kc,ncd->nkd', SEE, s.P[F]); m = unit(s.N[F].sum(1) + n)[:, None].repeat(len(SEE), 1); w = s.tree.query(np.concatenate([q, m * .02], 2).reshape(-1, 6), workers=-1)[1].reshape(len(F), -1); return w, ((q - s.sp[w]) * s.sn[w]).sum(2)
+        n = unit(cross(s.P, F)); q = np.einsum('kc,ncd->nkd', SEE, s.P[F]); m = unit(s.N[F].sum(1) + n)[:, None].repeat(len(SEE), 1); w = s.tree.query(np.concatenate([q, m * .02], 2).reshape(-1, 6), workers=-1)[1].reshape(len(F), len(SEE)); return w, ((q - s.sp[w]) * s.sn[w]).sum(2)
 
     def find(s, place, patch): k = place * s.ni + patch; i = np.minimum(np.searchsorted(s.key, k), len(s.key) - 1); return np.where(s.key[i] == k, s.val[i], -1)
 
@@ -97,9 +102,65 @@ def cure(path, most, worst, out):
     s = Suit(path); X = s.X; assert 'wholeLow' in X, 'no suit of a hero: its far levels are made by tools/forge/relod.py'; s.read(); fine = max(X['whole'][0] + X['whole'][1], *(a + n for a, n in X['cuts'].values())); assert fine == min(X['wholeLow'][0], *(a for a, _ in X['cutsLow'].values())), 'fine and coarse lie mixed'
     n = len(s.at); T = s.tri(X['whole']); rims = lambda F: (lambda x, y, k: np.isin(np.arange(n), np.r_[x[k == 1], y[k == 1]]))(*odd(np.concatenate([s.w[F][:, [0, 1]], s.w[F][:, [1, 2]], s.w[F][:, [2, 0]]]), n)); whole, last = thin(s, T, most, worst, np.zeros(n, bool)); say = [f'whole {len(T)} -> {len(whole)} (was {X["wholeLow"][1] // 3})']; L = [whole]; at = fine + whole.size; X['wholeLow'] = [fine, int(whole.size)]; free = rims(T)
     for k, r in X['cuts'].items(): F, _ = thin(s, s.tri(r), 0, last, rims(s.tri(r)) & ~free); say.append(f'{k} {r[1] // 3} -> {len(F)} (was {X["cutsLow"][k][1] // 3})'); X['cutsLow'][k] = [at, int(F.size)]; at += F.size; L.append(F)
-    new = np.concatenate([s.I[:fine], *[x.ravel() for x in L]]); a = s.j['accessors'][s.acc]; v = s.j['bufferViews'][a['bufferView']]; o, e = v.get('byteOffset', 0), v.get('byteOffset', 0) + v['byteLength']; e += -e % 4; raw = new.astype(G.KIND[a['componentType']]).tobytes(); full = raw + b'\0' * (-len(raw) % 4)
+    store(s, np.concatenate([s.I[:fine], *[x.ravel() for x in L]]), out); return ', '.join(say)
+
+
+def face(P, N, hd, head, k=1.):
+    """Which points are a face: on the head, in front, between the throat and the hairline, turned to where he looks. What is thinned there is a flat cheek with half a mouth on it, and its one dark corner a wedge from eye to chin. hd: how much of each point the head holds; head: where its joint is."""
+    p = (P - head) / k; return (hd > .5) & (p[:, 2] > .015) & (p[:, 1] > -.09) & (p[:, 1] < .19) & (np.abs(p[:, 0]) < .105) & (N[:, 2] > -.35)
+
+
+def joint(j, name):
+    """Where a bone is in the rest pose (they only ever move, never turn)."""
+    up = {c: i for i, n in enumerate(j['nodes']) for c in n.get('children', [])}; i = next(i for i in j['skins'][0]['joints'] if j['nodes'][i]['name'] == name); at = np.zeros(3)
+    while i is not None: at += j['nodes'][i].get('translation', (0, 0, 0)); i = up.get(i)
+    return at
+
+
+def border(s, whole, far, inn):
+    """Cuts the far head (inn: which of the far triangles) out along the fine figure: the fine triangles that take its place, the slivers between the straight far rim and the fine one, and the points on the rim."""
+    w, n = s.w, len(s.at); E = lambda F: np.concatenate([w[F][:, [0, 1]], w[F][:, [1, 2]], w[F][:, [2, 0]]]); code = lambda e: np.sort(e, 1) @ [n, 1]; a, b = E(far[inn]), E(far[~inn]); rim = a[np.isin(code(a), code(b)) & (a[:, 0] != a[:, 1])]; rim = rim[np.unique(code(rim), return_index=True)[1]]
+    e = np.unique(np.sort(E(whole), 1), axis=0); e = e[e[:, 0] != e[:, 1]]; long = np.linalg.norm(s.at[e[:, 0]] - s.at[e[:, 1]], axis=1); mid = (s.at[e[:, 0]] + s.at[e[:, 1]]) / 2; way, thin_, lost = [], [], 0
+    for x, y in rim:
+        A, d = s.at[x], s.at[y] - s.at[x]; t = np.clip((mid - A) @ d / (d @ d + 1e-12), 0, 1); off = np.linalg.norm(mid - A - t[:, None] * d, axis=1); ok = off < .05; g = coo_matrix((long[ok] * (1 + 60 * off[ok]) + 1e-7, e[ok].T), (n, n)).tocsr(); D, back = dijkstra(g, False, x, return_predecessors=True)
+        if not np.isfinite(D[y]): lost += 1; continue
+        p = [y]
+        while p[-1] != x: p.append(back[p[-1]])
+        p = p[::-1]; way += list(zip(p[:-1], p[1:])); thin_ += [(x, p[i], p[i + 1]) for i in range(1, len(p) - 1)]
+    way = np.array(way).reshape(-1, 2); stop = np.unique(code(way)); m = len(whole); u = E(whole); c = code(u); t = np.tile(np.arange(m), 3); z = np.argsort(c, kind='stable'); c, t, u = c[z], t[z], u[z]; q = np.flatnonzero(c[1:] == c[:-1]); wide = np.where(np.isin(c[q], stop), 0, np.linalg.norm(s.at[u[q, 0]] - s.at[u[q, 1]], axis=1))
+    # which fine triangles are the head: each asks the far triangle it lies on, and neighbours agree unless the rim runs between them (the cheapest cut; a hole somewhere does no harm)
+    o, k = spread(np.clip(np.ceil(np.linalg.norm(cross(s.P, far), axis=1) / 2 / .003 ** 2), 3, 400).astype(int)); r = np.random.default_rng(2).random((len(o), 2)); f = r.sum(1) > 1; r[f] = 1 - r[f]; p = (s.P[far[o]] * np.c_[1 - r.sum(1), r][:, :, None]).sum(1); m3 = unit(cross(s.P, far))[o]
+    a = np.linalg.norm(cross(s.P, whole), axis=1) / 2; mid = s.P[whole].mean(1); hit = inn[o[cKDTree(np.c_[p, m3 * .015]).query(np.c_[mid, unit(cross(s.P, whole)) * .015], workers=-1)[1]]]; sure = np.sqrt(a) * np.clip(cKDTree(s.at[np.unique(rim)]).query(mid)[0] / .03, .02, 1); big = lambda x: np.round(x * 1e6).astype(np.int32)
+    I, J, C = np.r_[t[q], t[q + 1], np.full(m, m), np.arange(m)], np.r_[t[q + 1], t[q], np.arange(m), np.full(m, m + 1)], np.r_[big(wide), big(wide), big(sure * hit), big(sure * ~hit)]; g = coo_matrix((C, (I, J)), (m + 2, m + 2)).tocsr(); left = g - maximum_flow(g, m, m + 1).flow; left.data[left.data < 0] = 0; left.eliminate_zeros(); take = np.zeros(m + 2, bool); take[breadth_first_order(left, m, True, False)] = True; take = take[:m]
+    open_ = float(wide[take[t[q]] != take[t[q + 1]]].sum()); S = []
+    for tri in thin_:                                                             # a sliver wears the patch that has all three corners, or the points that lie closest together on the sheet
+        L = [s.val[s.first[q]:s.first[q + 1]] for q in tri]; best = min(((int(a), int(b), int(c)) for a in L[0] for b in L[1] for c in L[2]), key=lambda T: (len(set(s.isl[list(T)])), np.ptp(s.U[list(T)], 0).sum())); S.append(best)
+    S = np.array(S, int).reshape(-1, 3)
+    if len(S): S = np.where(((cross(s.P, S) * s.N[S].sum(1)).sum(1) < 0)[:, None], S[:, ::-1], S)
+    return whole[take], S, np.unique(way), lost, open_
+
+
+def head(path, more, worst, out):
+    """The head of the far figure made again out of the near one; everything below the neck stays, triangle for triangle. The collar is kept with the face: it is two thin skins, and thinned, the inner one comes through the outer when he turns his head."""
+    s = Suit(path); X = s.X; assert 'wholeLow' in X, 'no suit of a hero'; s.read(); n = len(s.at); full = lambda v: v / np.iinfo(v.dtype).max if v.dtype.kind in 'iu' else v.astype(float); names = [s.j['nodes'][i]['name'] for i in s.j['skins'][0]['joints']]; J, W = G.get(s.j, s.b, s.A['JOINTS_0']).astype(int), full(G.get(s.j, s.b, s.A['WEIGHTS_0'])); held = lambda *q: (W * np.isin(J, [i for i, x in enumerate(names) if x in q])).sum(1); hd, neck = held('head', 'jaw'), held('neck')
+    look, coll = np.zeros((2, n), bool); np.logical_or.at(coll, s.w, neck > .25); np.logical_or.at(look, s.w, face(s.P, s.N, hd, joint(s.j, 'head'), X.get('neck', 1.5) / 1.5)); whole, far = s.tri(X['whole']), s.tri(X['wholeLow']); inn = (hd + neck > .25)[far].any(1); H, S, rim, lost, crack = border(s, whole, far, inn); rims = np.zeros(n, bool); rims[rim] = True
+    def less(F, lock, most):                                                      # first down to what it may cost, then what nobody can see; a collar that is a whole ruff would leave the crown nothing, a face is always kept
+        keep = look | lock; keep = keep | coll if (keep | coll)[s.w[F]].all(1).sum() < .6 * most else keep; N, _ = thin(s, F, most, np.inf, keep); return thin(s, N, 0, worst, look | coll | lock)[0]
+    N = less(H, rims, int(inn.sum()) + more - len(S)); r = X['cuts']['helm']; F = s.tri(r); x, y, k = odd(np.concatenate([s.w[F][:, [0, 1]], s.w[F][:, [1, 2]], s.w[F][:, [2, 0]]]), n); edge = np.zeros(n, bool); edge[np.r_[x[k == 1], y[k == 1]]] = True; helm = less(F, edge, X['cutsLow']['helm'][1] // 3 + more)
+    R = {'wholeLow': np.concatenate([far[~inn], N, S]), **{k: (helm if k == 'helm' else s.tri(r)) for k, r in X['cutsLow'].items()}}; fine = max(X['whole'][0] + X['whole'][1], *(a + n for a, n in X['cuts'].values())); assert fine <= min(X['wholeLow'][0], *(a for a, _ in X['cutsLow'].values())), 'fine and coarse lie mixed'
+    say = f'whole {len(far)} -> {len(R["wholeLow"])} (head {inn.sum()} -> {len(N) + len(S)}, near {len(H)}; {int((look | coll)[s.w[H]].all(1).sum())} are face and collar, {len(S)} close the neck), helm {X["cutsLow"]["helm"][1] // 3} -> {len(helm)}' + (f'; {lost} edges of the rim without a way' if lost else '') + (f'; {crack * 100:.1f} cm of the rim do not meet' if crack > .001 else ''); at = fine; L = []
+    for k, F in R.items():
+        if k == 'wholeLow': X[k] = [at, int(F.size)]
+        else: X['cutsLow'][k] = [at, int(F.size)]
+        at += F.size; L.append(F.ravel())
+    store(s, np.concatenate([s.I[:fine], *L]), out); return say
+
+
+def store(s, new, out):
+    """The same model with other triangles."""
+    a = s.j['accessors'][s.acc]; v = s.j['bufferViews'][a['bufferView']]; o, e = v.get('byteOffset', 0), v.get('byteOffset', 0) + v['byteLength']; e += -e % 4; raw = new.astype(G.KIND[a['componentType']]).tobytes(); full = raw + b'\0' * (-len(raw) % 4)
     for q in s.j['bufferViews']: q['byteOffset'] = q.get('byteOffset', 0) + (len(full) - (e - o) if q.get('byteOffset', 0) > o else 0)
-    v['byteLength'] = len(raw); a['count'] = int(new.size); X['tris'] = int(new.size // 3); b = s.b[:o] + full + s.b[e:]; s.j['buffers'][0]['byteLength'] = len(b); G.save(out, s.j, b); return ', '.join(say)
+    v['byteLength'] = len(raw); a['count'] = int(new.size); a.pop('min', None); a.pop('max', None); s.X['tris'] = int(new.size // 3); b = s.b[:o] + full + s.b[e:]; s.j['buffers'][0]['byteLength'] = len(b); G.save(out, s.j, b)
 
 
 def check(path):
@@ -120,4 +181,7 @@ if __name__ == '__main__':
             if r: print(n + ': ' + ', '.join(f'{q[0]} {q[2]:.0%} torn (near {q[1]:.0%}; a step on the sheet {q[3]:.2f} near, {q[4]:.2f} far)' for q in r))
         print(f'{len(R)} models, {sum(bool(r) for _, r in R)} with far levels, {bad} painted wrongly there; the most: {top[1]}, {top[2]}, {top[0]:.1%} more than near'); sys.exit(bad > 0)
     if not a: sys.exit(__doc__)
+    if '--head' in sys.argv:
+        for n in a: f = where(n); print(n + ':', head(f, int(k.get('more', 1300)), float(k.get('worst', .3)) * 1e-7, k.get('out', f)), flush=True)
+        sys.exit()
     for n in a: f = where(n); print(n + ':', cure(f, int(k.get('most', 12000)), float(k.get('worst', 4)) * 1e-7, k.get('out', f)), flush=True)

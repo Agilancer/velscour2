@@ -126,7 +126,8 @@ The game's bodies without a browser: node builds a whole hero, skeleton, weapons
 
 ```text
 The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
-  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=stand,cam,calm,ways,deeds,hands,fists,eight: stand, walk, run and clips= frozen and seen from all eight sides and from above] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [round=1: from all eight sides instead, one row a side] [raw=sword/*,great/slash: these recordings as they were taken, with like=slash|attack only those of that name] [rev=1b6c5ed: with the motion code of that commit, for a Before] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=twenty: how somebody stands from twenty sides, large, with outline, near views and eight moments] [rows=stand,cam,calm,ways,deeds,hands,fists,eight: stand, walk, run and clips= frozen and seen from all eight sides and from above] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [round=1: from all eight sides instead, one row a side] [raw=sword/*,great/slash: these recordings as they were taken, with like=slash|attack only those of that name] [rev=1b6c5ed: with the motion code of that commit, for a Before] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> <class>... rows=film clips=swing1,throw [skills=Jump]   -> frame by frame, large, from the front and from his left: how every swing and stab is judged
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
@@ -1041,6 +1042,14 @@ From one panel to the next with the bar of six, every one after every other one:
 Counted in the page: listeners on the window, pictures asked for, boxes watched. A panel must always count the same, and the closed game the same as before.
 ```
 
+### `tools/tests/paws.mjs`
+
+```text
+Do paws, hooves and talons stay where they are put? Every four-legged beast, the raven, the hydra and the turret standing for 40 seconds, looks about, idles and all, measured on the skin itself, without a browser: node tools/tests/paws.mjs [beasts] [secs=40] [why=1: every moment a paw floats, sinks or slides, and what it was doing]
+  slides: how fast the lowest point of a paw that carries slides over the floor at worst (m/s; the limit is .05) · sinks, floats: how deep the skin of such a paw goes under the floor and how far its lowest point is above it at worst, against the limit of 1 cm (what the model itself brings along counts too)
+  steps: how often a minute a paw is lifted and set down again · breath: how much the ribs widen, in per cent of the body · A paw that a clip has taken off its spot (scraping, scratching, washing) is not judged: it is meant to move
+```
+
 ### `tools/tests/perf.js`
 
 ```text
@@ -1253,6 +1262,14 @@ How wide does a hero stand and go? The way between his ankles, across the way he
   node tools/tests/stance.mjs [heroes: all] [v=1: every number, not only the faults]          four seconds a hero. A man in armour walks with 12 to 32 cm between his ankles, runs with 2 to 28, and stands with 26 to 60 across and never more than nine tenths of his leg in all; a boot points out 72 degrees at most and its knee goes with it, 30 beside it at most. The cure: moves: { track } in his own file (treadle() in rig.js), kL kR in his poise
 ```
 
+### `tools/tests/stands.mjs`
+
+```text
+How do the enemies stand? Measured without a browser, half a minute each: node tools/tests/stands.mjs [names] [secs=30] [lands=1: those of the lands too]
+  apart: from ankle to ankle, side by side, in cm of a body of 1.80 (the limit is 58; more is a split) · pitch: how far the breast leans forward (35 for who is no guardian and not low on purpose) · twin: how alike left and right are held, 0 to 1 (over .97 is a doll)
+  skates: how fast a sole on the floor slides, m/s of a body of 1.80 (.12) · snap: how fast a hand moves at worst as he stops walking or has struck, m/s of a body of 1.80 (only printed: with speed taken from him in one picture, which the game never does)
+```
+
 ### `tools/tests/stowed.mjs`
 
 ```text
@@ -1348,6 +1365,12 @@ With area=<town> the same for any other town (lands/quicktown.js): its own keepe
 Towns out of words (lands/quicktown.js), without a picture: every plan with every dial at its ends, and every town that is in the game, over several seeds.
   node tools/tests/towns.mjs [name of a plan or a town] [draw=1]
 Asked of each: is it shut all round? can everybody be reached, and every keeper within 25 s at a walk? does one pass the great thing? does any house stand between the eye and whoever keeps it? does every keeper have a house? is it like no other plan?
+```
+
+### `tools/tests/travel.mjs`
+
+```text
+Exercise the game bodies rather than sampling keys. Includes the actual bow geometry.
 ```
 
 ### `tools/tests/tree.mjs`
@@ -1574,6 +1597,7 @@ python -m tools.forge.build <model> [more] [--fast]      (run from the repo root
 The coarse triangles of a hero's suit made again, true to its paint: what phones, medium quality and every shadow draw (`wholeLow`, `cutsLow`).
 
     python tools/forge/coarse.py <model> [most=12000] [worst=4] [out=file.glb]      makes them again: down to so many triangles for the whole figure, or until the next one gone would do more harm than `worst`; then the six pieces just as far
+    python tools/forge/coarse.py --head <model> [more=1300] [worst=.3]     only the head again, the rest of the figure stays as it is: face and collar keep every triangle they have near, hair and hood may cost up to so many more than now
     python tools/forge/coarse.py --check [model ...]                      which far levels are painted wrongly (a triangle that reaches from one patch of the sheet to another shows as a barcode)? No name: every model
 
 For a figure whose sheet lies in thousands of small patches: there the usual thinner either stops or joins corners of different patches. Here a point goes to a neighbour only if every triangle round it finds one
@@ -1900,6 +1924,14 @@ The Forge, part 1: signed-distance-field sculpting.
 A model is an expression tree of primitives and operators (all in metres, Y up, the creature faces +Z, its LEFT is +X).
 The tree is compiled into a flat stack program that numba runs over millions of points, so the same exact surface is used
 for meshing, for the baked normal map and for ambient occlusion. See docs/FORGE.md.
+```
+
+### `tools/forge/shaft.py`
+
+```text
+A staff that is too short to be leaned on is made longer below the fist: python tools/forge/shaft.py <name> <length> [name length ...] [--dry]
+length: metres from the bone of the hand to the foot of the shaft, as it shall be. Where that foot is today: src/anim/lines/tips.js (so tools/motion/tips.mjs first; afterwards once more, the foot has moved).
+Only what hangs on the hand alone and lies further than a fist (12 cm) down the shaft is pulled, and only along the shaft, so it gets no thicker; every level of detail with it. How long it has to be: the height of the shoulder less three quarters of the arm, or the elbow is stretched.
 ```
 
 ### `tools/forge/sixstar.py`
@@ -2457,6 +2489,12 @@ The shield covers its man while he strikes: for every deed in which it would han
 Reads and writes src/anim/own/<hero>_cover.js, the places a shield is held in: a list (cover.mjs: it turns with the trunk) or a pose { t, aL, fL, sh } (flank.mjs: held still out to the side). Not run by itself
 ```
 
+### `tools/motion/deedlist.mjs`
+
+```text
+node tools/motion/deedlist.mjs <hero…>   every animation a hero has (about 70: clips, skills, both signs), its length and its moments: the list to tick off when all of them are redone
+```
+
 ### `tools/motion/fit.py`
 
 ```text
@@ -2482,6 +2520,12 @@ A shield out to the side: for one blow at a time a thousand poses of the shield 
   node tools/motion/flank.mjs <hero> deeds="swing1+Smite,Zeal" [jobs=8] [n=250: poses a job] [dry=1]        a+b: the same recording under two names, worked out once. Writes into src/anim/own/<hero>_cover.js as { t, aL, fL, sh }; some ten seconds a deed. Afterwards: ward.mjs, covered.mjs, forearm.mjs, door.mjs
 ```
 
+### `tools/motion/foedeeds.mjs`
+
+```text
+node tools/motion/foedeeds.mjs <foe…>   every animation a foe, guardian or townsperson has, with its length
+```
+
 ### `tools/motion/foes.mjs`
 
 ```text
@@ -2493,6 +2537,12 @@ How a foe moves, in numbers and without a browser: what no picture tells. Some s
   node tools/motion/foes.mjs skid   <foe> ...          feet that are down while it walks and runs: metres a second along the way (+ dragged forward, - pushed back) and across. LEAP=, STEP= try another gait
   node tools/motion/foes.mjs fall   <foe> [die] [dead] the dying, five times a second: which way the chest lies, how high chest, head and hips are
 The numbers a foe should keep to: docs/style/animation.md and the table in docs/briefs/foes_motion.md. The same for everybody in the running game: tools/tests/motion.mjs only=<foe>
+```
+
+### `tools/motion/mages.mjs`
+
+```text
+The written stands of the two mages as a recording of one picture, assets/motion/mages.bin: what lies under a deed while it fades must be the stand itself and not a recorded idler, or his breast turns away and back after every cast. After a change in src/anim/stand/wizard.js or arcane_sorcerer.js:   node tools/motion/mages.mjs
 ```
 
 ### `tools/motion/pack.py`
@@ -2523,7 +2573,12 @@ Free recordings (.glb with the Unreal mannequin's bones: Mesh2Motion and the lik
 Three steps. 1. In Blender (tried with 5.2), with the add-on Rokoko Studio Live switched on and signed in to; from its Python console or an MCP:
     import runpy; runpy.run_path('<repo>/tools/motion/rokoko.py', init_globals=dict(HERO='<repo>/assets/models/paladin_pilgrim.glb', CLIPS={'slash_a': '<folder>/sword-regular-a.glb', 'death_thrown': '<folder>/hit-knockback.glb'}, OUT='<folder>/raw'))
    It works in a scene of its own ("Rokoko") and touches nothing else; one to seven seconds a clip. The names left of the colon become the names in the set: begin them with attack, slash, block, impact or death, fit.py goes by that.
-2. Outside:  python3 tools/motion/rokoko.py <folder>/raw <folder>/plain [hero] [mirror=name,name]     the same fifteen turns as read.py makes, as <Hero>_Pack__<name>.npz; mirror: left for right
+2. Outside:  python3 tools/motion/rokoko.py <folder>/raw <folder>/plain [hero] [mirror=name,name] [loop=1 or loop=name,name] [share=.12] [girdle=0] [pin=.05]     the same fifteen turns as read.py makes, as <Hero>_Pack__<name>.npz; mirror: left for right
+   Here, and not in Blender, each clip is put right, so that a number can be changed without retargeting again. Every step prints what it found and what it left:
+     girdle   collarbones and shoulders of ours are not as wide as the mannequin's: a shrug lifts the shoulder as many centimetres as it did there, and a hand in front of the body is as far from the breastbone as it was there (`girdle=0`: off)
+     loop     the drift of the hips is taken out, then the last `share` of the clip (.10 to .15) is laid over its beginning: it ends in the very picture it began with, at the same speed. A clip that was closed already stays as it is; one that travels keeps its way (pack.py takes that out)
+     feet     no sole under the floor; and a boot on the floor that creeps slower than `pin` metres a second stands still, on its ball
+   python3 tools/motion/rokoko.py check <folder>/plain     the same numbers of finished clips: seam, drift, skate
 3. As ever:  fit.py <hero> <folder>/plain <folder>/fit ; pack.py <folder>/fit     every hero has a set of his own named after him without the strokes (boomerangknight/attack-pitch); only the Paladin's free ones are renamed to Rokoko_Pack__<name>.npz first, for the set `paladin` is taken by older recordings
 
 What had to be found out: Rokoko's Auto Scaling goes by the height of the hips and sinks him by twelve centimetres: off; we scale by the length of the legs. The mannequin rests with its arms out, he with his arms down: it is given his rest first, else both
@@ -2544,6 +2599,15 @@ When does a recording strike, with which hand and which way, and how deep does h
   node tools/motion/strikes.mjs [set or set/name ...] [hand=R|L|both] [most=5]
 One line a strike: second, m/s of the point he would hold (three quarters of a leg from the fist), where it goes (down, up, across to his left or right, ahead), where it is (height in legs over the floor),
 the elbow's room, how low the hips are (1 = as he stands), how far the back is bent (degrees), how far the boots are apart. `begin`: when that hand set out; `rest`: when it has come to rest.
+```
+
+### `tools/motion/tips.mjs`
+
+```text
+Where the foot of a staff, pike or planted blade is, seen from the hand that holds it: node tools/motion/tips.mjs
+  Reads every line of src/anim/lines with `floor: 'R'` (or 'L'), lets that foe stand, takes the lowest skin of that hand and writes src/anim/lines/tips.js. rig.js (`leaned`) keeps that point on the floor.
+  Run it after a new `floor`, and after a model of one of them was built anew or its shaft slid through the fist (tools/forge/slide.py).
+  check=1: writes nothing, lets each stand for 24 seconds and says how high the foot hangs, how far it creeps and how much the shaft swings. More than 2 cm, 2 cm or 6 degrees is a fault.
 ```
 
 ### `tools/motion/ward.mjs`
@@ -2576,6 +2640,25 @@ left, y up, z forward) and by the bones that hold it now (`on`), never by the nu
   n           so many points (fill: triangles) of the fine figure it has. If it is not so (another build of the suit, or bound already) the suit is left alone
 Fine and coarse triangles use the same points, so a new weight cures both. Opened triangles stay in their places without a surface, until the model is packed again (glb.py leaves them out); everything else stays as it was.
 AFTER rerig.py HAS BUILT SUCH A SUIT ANEW, OR tools/forge/coarse.py ITS COARSE TRIANGLES, THIS HAS TO BE RUN AGAIN. Then tools/tests/webs.mjs, and look: tools/review/bench.mjs.
+```
+
+### `tools/rig/fingerbook.py`
+
+```text
+The recipes of fingers.py: which suits have new fingers, and what is theirs. '*' holds for both hands.
+```
+
+### `tools/rig/fingers.py`
+
+```text
+New fingers for a hand that was modelled as a claw, and a hollow palm: so that a fist goes round a haft.
+
+    python tools/rig/fingers.py barbarian_pitborn [--try] [from=folder]       # --try: says what it would do and writes nothing; from=: takes the untouched model from there
+
+The hands came as mittens: four fingers that run together into one point, the palm as thick as the fingers are long. Closed, all four met in the middle of the haft and nothing went round it. Here the old fingers are cut off at the
+knuckles, clean along a line, and four new ones are set in, side by side across the whole hand, each a tube with two joints that lie where the bones fing and tip lie; the palm is pressed in (HOLLOW) so that a haft has room between it and
+the fingers; and the thumb is made anew and laid over them. The thumb hangs on the hand alone and its points name their hand twice (see thumb.py), so that fit() in src/anim/fist.js measures only palm and fingers.
+All fingers share one small painting in an empty corner of the sheet: skin (or leather) in the colour the old ones had, creases over the joints, a nail. RUN IT ON THE UNTOUCHED MODEL ONLY: never twice.
 ```
 
 ### `tools/rig/glb.py`
@@ -2661,6 +2744,19 @@ After the Ossuarian or the Seraph have been built anew here: py tools/rig/glove.
 After the Pilgrim has been built anew here (skin, then line): py tools/rig/hold.py paladin_pilgrim (the flaps of his coat, the fold behind its vent).
 ```
 
+### `tools/rig/shoulders.py`
+
+```text
+Three cures for a shoulder, on the finished model: a cape that is torn into streaks when the arm goes away under it, a muscle that was modelled with a shelf, and plates that end in torn scraps.
+
+    python tools/rig/shoulders.py paladin_pilgrim barbarian_pitborn ninja_shadow [from=folder] [to=folder]        # from=: takes the model from there (for a suit in fingerbook.py: the one that has its new fingers)
+
+  cloth   over so many rings of the mesh the share of the arm is evened out where the cape lies on back and shoulder, and on the back panel the arm has no more than CAP of it: what stretched over three centimetres and showed as smears gives over fifteen
+  flesh   the skin round the ledge under the shoulder muscle is drawn smooth, and its normals with it
+  tuck    the plates of an arm run on past their bright rim into ragged scraps that stand off the skin: the scraps go under the skin and the rim is the edge
+RUN IT ONCE, on a model that has not had it.
+```
+
 ### `tools/rig/thumb.py`
 
 ```text
@@ -2690,6 +2786,16 @@ the hand belongs; the box they came with (extras) says whether that has been don
 Two hems that did what they liked. The Monk's coat was made in one with his right trouser leg, and rides on it; a hand's breadth of its edge hung on the strip behind it and flew on by itself when he kicked: it gets the weights of the
 cloth above it. The Barbarian has a red tail before his left leg which hangs on thigh and shin and not on the cloth: standing it is a rag like the others, dead it stood in an arch over the bent knee and touched nothing, for it was made
 a hand's breadth before it. It is laid on thigh and knee, and hangs on the bones the skin beneath it hangs on.
+```
+
+### `tools/rig/tint.py`
+
+```text
+Paint corrected by PLACE and by COLOUR on the finished sheet of a model: a cloth that has the same value as the leather beside it, a shadow painted where none falls, tips of feathers nobody sees.
+
+    python tools/rig/tint.py totem_master_carver carrion_witch_crowwife paladin_pilgrim [from=folder] [to=folder]
+
+Every dot of the sheet knows where on the body it lies (the triangles are drawn into the sheet once, with their places). A recipe gets that, and the colour, and gives back a colour. RUN IT ONCE, on a sheet that has not had it: it multiplies.
 ```
 
 ## Making: the tree (`tools/tree`)

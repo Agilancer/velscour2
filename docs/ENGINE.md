@@ -124,6 +124,21 @@ The fifth argument, seconds, is **the way home**: how long the stand takes to co
 
 **At peace** (weapons stowed, hands free): `peace` in the hero's file is a second stand, step and set of recordings. `rig.change(easy, how)` goes over (`'deed'`: a clip with `turns` hides it; `'now'`: at once; nothing: in haste, the body melts over in .3 s while both ways of going run on together, `ebb()`); `rig.settle()` leads `rig.away.R` and `.L` from 0 (in the hand) to 1 (on hip and back); `hip()`, `back()` and `stow()` in `arms.js` hang things there; `Body.peace(on, now)` is the wish, `Hero.wary()` has it. Any deed but `stow` and `fetch` played at peace puts the weapons into his hands within .1 s. All words: [`briefs/paladin_state.md`](briefs/paladin_state.md), "At peace: stowed".
 
+## How everybody else stands
+
+Standing is what the player sees most of, so whoever stands has a line of his own, laid on last. The rules and numbers are in [`style/posing.md`](style/posing.md) and [`style/enemies.md`](style/enemies.md); this is where things are.
+
+| Who | Laid on by | His line |
+|---|---|---|
+| Heroes | `src/anim/bearing.js` | in the same file: `poise` and `shift`, over `own/<class>.js` |
+| Foes, guardians, champions, the lands' own | `src/anim/carriage.js`: six kinds (`shamble zeal brute guard stalk float`) and `WIDE`, how far each ankle is outside its hip | `src/anim/lines/{undead,church,wild,iron,guardians,company}.js` |
+| Townsfolk, traders, people of the quests | `DEF(number, tool, model)` in `src/live/folk.js`. **Always pass the model's name**, or the person gets a manner by number | `src/anim/lines/folk.js`, over the recordings in `assets/motion/folk.bin` |
+| Beasts | `src/anim/beast.js` | `src/anim/beasts.js`, `wilds.js` |
+
+- **Breath and small deeds** for all of them: `src/anim/stir.js`, called by `rig.js`. The shoulders' part of a breath fades while somebody walks or strikes, or it moves the weapon.
+- **Fields of a rig are shared by the whole class**: `air` and `sunk` were each used for two things, and one of the two made the Font's belly crash whenever it stood. Look a name up in `rig.js` before you give it to something new.
+- **Checks without a browser**: `node tools/tests/stands.mjs lands=1` (every foe: width, pitch, two arms alike, boots that skate; seven seconds) and `node tools/tests/paws.mjs` (beasts). They find what is broken, not what is ugly: look at the front view, large.
+
 ## Pets and servants
 
 - **Three rigs, one face.** `petOf(model)` in `body.js` looks in `BEASTS` (`beasts.js`, `oddbeasts.js`) and `SERVANTS` (`servants.js`); a definition with a `kind` brings its own rig class. All of them answer to

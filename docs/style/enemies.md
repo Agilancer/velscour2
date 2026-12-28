@@ -82,6 +82,23 @@ model → src/data/foes.js (or your land's own file, registered as brood.js is) 
       → voice in audio.js → gibs → docs/BESTIARY.md → packs in the kit → tools/review/judge.js → three critics
 ```
 
+## How they stand
+
+Until December 2026 most of a hundred foes borrowed the same recordings of standing: knees bent wide, both fists before the belly. A crowd of them was one man copied. Now [`src/anim/carriage.js`](../../src/anim/carriage.js) is laid over every foe on two legs at the very end, those of the lands too:
+
+| Kind | Who | How |
+|---|---|---|
+| `shamble` | the dead | one shoulder dropped, the neck lolling, one arm that hangs and one that gropes, a foot that drags |
+| `zeal` | the devout | narrow, the head thrust out, hands or weapon to the breast, breath in jerks |
+| `brute` | the heavy | shoulders slumped, long arms, the weight sunk in one hip, one heave in five seconds |
+| `guard` | iron | upright, half turned, one foot before the other, shield ahead, weapon low |
+| `stalk` | who hunts | soft knees, on the balls of the feet, the head low and level |
+| `float` | what hangs | a back like a weed in water, two wrists that never do the same |
+
+- The kind comes from how a foe goes (`goes`, the word of `quickfolk.js`) or how it gives (`feel`), side and small differences from its name. **A new foe stands well without a line**; a line of its own goes into `src/anim/lines/` (what a line may say stands at the head of `carriage.js`). Guardians always have one.
+- It only counts while they stand: a step or a blow takes it away.
+- `node tools/tests/stands.mjs` (seven seconds; `lands=1` for all of them): boots at most 58 cm apart, no left and right alike, no sliding sole.
+
 ## Right and wrong
 
 | Right | Wrong |

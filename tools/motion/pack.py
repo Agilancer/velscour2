@@ -2,10 +2,10 @@
    python3 tools/motion/pack.py <folder of npz> [assets/motion]      also prints each move: length, stride, and when hands and feet strike
 A loop loses its travel and starts on the left footfall; other moves lose the smooth part of theirs, which is kept beside them (r). Frames that can be guessed from their neighbours are left out."""
 import numpy as np, sys, os, glob, json, re, struct, hashlib
-SETS = dict(rokoko='Rokoko', gait='Gait', strike='Strike', sword='Pro_Sword_and_Shield Lite_Sword_and_Shield', great='Great_Sword', bow='Pro_Longbow Longbow_Locomotion Lite_Longbow', magic='Pro_Magic Magic_Spell Magic_Locomotion Lite_Magic', axe='Pro_Melee_Axe', beast='Creature Creature_NPC', dead='Scary_Zombie', plain='Locomotion Action_Adventure', paladin='Paladin')
+SETS = dict(rokoko='Rokoko', gait='Gait', strike='Strike', sword='Pro_Sword_and_Shield Lite_Sword_and_Shield', great='Great_Sword', bow='Pro_Longbow Longbow_Locomotion Lite_Longbow', magic='Pro_Magic Magic_Spell Magic_Locomotion Lite_Magic', axe='Pro_Melee_Axe', beast='Creature Creature_NPC', dead='Scary_Zombie', plain='Locomotion Action_Adventure', paladin='Paladin', folk='Folk')
 FREE = 'ranger wizard necromancer barbarian dragoon totem_master death_knight arcane_sorcerer carrion_witch bard slime_lord boomerang_knight lancer dragon_knight gunner monk rogue ninja vampire'.split()          # each of them has a set of free recordings of his own (rokoko.py), named after him without the strokes
 SETS.update({h.replace('_', ''): h.title() for h in FREE})
-OWN = {'paladin', 'rokoko', *(h.replace('_', '') for h in FREE)}                                                                        # sets one hero has for himself, fitted to his body (fit.py): turns on the spot stay in, and fewer pictures are left out, for he is looked at from near by
+OWN = {'paladin', 'rokoko', 'folk', *(h.replace('_', '') for h in FREE)}                                                                        # sets one hero has for himself, fitted to his body (fit.py): turns on the spot stay in, and fewer pictures are left out, for he is looked at from near by
 SKIP = re.compile(r'turn|cover|aim_walk|fall_a|falling_idle|crouch_to|land_to|jump_running_landing')
 LOOP = re.compile(r'^(rest|stroll|jog)[_.]|idle|walk|run(?!_forward_stop|_to|_jump)|strafe|crawl|sneak|sprint|biting_2$')
 LYING = re.compile(r'death|dying')

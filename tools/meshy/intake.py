@@ -176,17 +176,29 @@ def ambient(V, N, F, s):
     return np.clip(1.12 - a * 1.35, .12, 1)
 
 
-def thin(V, F, n, err):
-    """Fewer triangles over the same vertices; seams stay where they are."""
+def thin(V, F, n, err, hold=False):
+    """Fewer triangles over the same vertices; seams stay where they are, and with hold open edges too."""
     import meshoptimizer as mo
-    I = np.ascontiguousarray(F.reshape(-1).astype(np.uint32)); P = np.ascontiguousarray(V.astype(np.float32)); out = np.zeros_like(I); k = mo.simplify(out, I, P, target_index_count=max(36, int(n) * 3), target_error=err); return out[:k].reshape(-1, 3).astype(int)
+    I = np.ascontiguousarray(F.reshape(-1).astype(np.uint32)); P = np.ascontiguousarray(V.astype(np.float32)); out = np.zeros_like(I); k = mo.simplify(out, I, P, target_index_count=max(36, int(n) * 3), target_error=err, options=1 if hold else 0); return out[:k].reshape(-1, 3).astype(int)
 
 
-def lods(V, F, keeps):
-    """Far levels that keep their paint: never the sloppy kind, which pulls triangles from one patch of the sheet to another. No lighter without tearing: the nearer one again."""
+def apart(V, F, n, err, face, share=1.):
+    """thin(), but what lies wholly in a face (face: which points, see faces()) keeps this share of its triangles, and only the rest is thinned. The edge between the two stays as it is, so nothing gapes."""
+    k = face[F].all(1) if face is not None else np.zeros(len(F), bool)
+    if not k.any(): return thin(V, F, n, err)
+    A = F[k] if share >= 1 else thin(V, F[k], k.sum() * share, err, True); B = F[~k]; return np.concatenate([A, thin(V, B, len(B) * n / len(F), err, True)]) if len(B) else A
+
+
+def faces(V, N, hd, head, k=1.):
+    """Which points are a face or lie before it (tools/forge/coarse.py keeps the measure): hd says how much of each point the head holds, head where its joint is, k how large the figure is beside a hero."""
+    from tools.forge.coarse import face; return face(V, N, hd, np.asarray(head), k)
+
+
+def lods(V, F, keeps, face=None):
+    """Far levels that keep their paint: never the sloppy kind, which pulls triangles from one patch of the sheet to another. No lighter without tearing: the nearer one again. A face (faces()) stays whole in the first of them, which is what a phone draws near by, and keeps half in the next: thinned like a coat, a cheek becomes one flat triangle with a dark corner."""
     L, R = [F], [[0, 3 * len(F)]]
-    for k in keeps:
-        q = thin(V, F, len(F) * k, .05); q = q if len(q) else F
+    for i, k in enumerate(keeps):
+        q = apart(V, F, len(F) * k, .05, face, .5 ** i); q = q if len(q) else F
         if len(q) > .93 * len(L[-1]): R.append(list(R[-1])); continue
         R.append([R[-1][0] + R[-1][1], 3 * len(q)]); L.append(q)
     return np.concatenate(L), R
@@ -235,9 +247,10 @@ def body(name, a, stage='rig2', size=None):
     A = ambient(V, N, F, s)[:, None]; M = [V, N, UV, W, A]
     if worn:                                                            # everything twice: as made, and at a third of the triangles for phones and shadows
         F, cuts = slots(M, F, bn, at, s, None); extra['cuts'] = cuts; extra['whole'] = [0, 3 * len(m['F'])]; I = [F]; o = 3 * len(F); low = {}
-        for c, (a0, n0) in [('whole', extra['whole']), *cuts.items()]: q = thin(M[0], F[a0 // 3:(a0 + n0) // 3], n0 * .12, .03); low[c] = [o, 3 * len(q)]; o += 3 * len(q); I.append(q)
+        fc = faces(M[0], M[1], M[3][:, bn.index('head')], at['head'], s)
+        for c, (a0, n0) in [('whole', extra['whole']), *cuts.items()]: q = apart(M[0], F[a0 // 3:(a0 + n0) // 3], n0 * .12, .03, fc); low[c] = [o, 3 * len(q)]; o += 3 * len(q); I.append(q)
         F = np.concatenate(I); extra['wholeLow'] = low.pop('whole'); extra['cutsLow'] = low
-    else: F, extra['lods'] = lods(V, F, (.42, .16))
+    else: F, extra['lods'] = lods(V, F, (.42, .16), faces(V, N, W[:, bn.index('head')], at['head'], s))
     V, N, UV, W, A = M; N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9)
     pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
     write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(a['h']), 3), parents=PLANTREE, ao=A[:, 0], regions_of={b: 'arm' + b[-1] for b in FINGERS}, cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3), cls=a.get('cls'), **extra)

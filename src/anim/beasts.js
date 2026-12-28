@@ -1,8 +1,10 @@
 // What every animal is: how it stands, which gaits it has and at what speed, what it does when nothing happens, how it fights, is hurt, dies, comes and goes.
 // The channels and the machinery are in beast.js. Gaits count one round of the legs from 0 to 1; off: when each paw comes down (hind left, hind right, fore left, fore right:
 // 1 minus the moment), duty: how much of the round a paw stays down [hind, fore], stride in leg lengths. A curve is [size, where it is highest, size of its double beat, where].
-import { Beast, Quad } from './beast.js';
-import { ODD } from './oddbeasts.js';
+import { Beast, Quad, soleOf } from './beast.js';
+import { ODD, Raven, Wyvern, Hydra } from './oddbeasts.js';
+import { respire } from './stir.js';
+import { clamp, wob, TAU } from '../core/math.js';
 
 const walk = (v, to, o = {}) => ({ n: 'walk', v, to, off: [0, .5, .75, .25], duty: [.64, .62], lift: [.09, .10], fold: [18, 40], stride: 1.45, exp: .45, crouch: .03, y: [0, 0, .010, .12], pitch: [0, 0, .7, .2], roll: [2.4, .30], yaw: [4.5, .5], sway: [.018, .82], nod: [0, 0, 2.4, .02], flex: [0, 0, 1.5, .1], ...o });
 const trot = (v, to, o = {}) => ({ n: 'trot', v, to, off: [0, .5, .52, .02], duty: [.41, .39], lift: [.13, .15], fold: [32, 62], stride: 2.4, exp: .5, crouch: .05, y: [0, 0, .028, .47], pitch: [0, 0, .9, .15], roll: [.8, .25], yaw: [3, .5], nod: [0, 0, 1.2, .3], flex: [0, 0, 2.5, .44], tail: 16, ...o });
@@ -59,8 +61,8 @@ const DIES = {
 const sniff = (d, n = .06, o = {}) => K([[0, {}], [.5, { root: [0, -n, .03], hips: [n * 60, 0, 0], neck: [d, 0, 0], neck2: [d * .5, 0, 0], head: [d * .10, 0, 0], ears: [0, -6, 0] }], [.8, { root: [0, -n, .03], hips: [n * 60, 0, 0], neck: [d * 1.03, 10, 0], neck2: [d * .5, 8, 0], head: [d * .02, 6, 4] }], [.95, { root: [0, -n, .03], hips: [n * 60, 0, 0], neck: [d, 9, 0], neck2: [d * .5, 6, 0], head: [d * .16, 4, 0] }], [1.35, { root: [0, -n, .03], hips: [n * 60, 0, 0], neck: [d * 1.02, -10, 0], neck2: [d * .5, -8, 0], head: [d * .02, -8, -4] }], [1.5, { root: [0, -n, .03], hips: [n * 60, 0, 0], neck: [d, -9, 0], neck2: [d * .5, -6, 0], head: [d * .16, -4, 0] }], [2.1, {}]], { idle: true, ...o });
 /** Looks about. t: how slowly, a: how far it turns, up: how high the head goes, tw: how far it cocks it. */
 const about = (t = 1, a = 1, up = 0, tw = 1, o = {}) => K([[0, {}], [.28 * t, { neck: [-7 - up, 16 * a, 0], neck2: [0, 8 * a, 0], head: [-3, 24 * a, 6 * tw], earL: [0, -12, 0], earR: [0, 14, 0], ...o.a }, 'o'], [1.0 * t, { neck: [-7 - up, 18 * a, 0], neck2: [0, 8 * a, 0], head: [-4, 26 * a, 9 * tw], earL: [0, 6, 0], earR: [0, -6, 0], ...o.a }], [1.3 * t, { neck: [-5 - up, -14 * a, 0], neck2: [0, -8 * a, 0], head: [-3, -24 * a, -5 * tw], ears: [0, -10, 0], ...o.b }, 'o'], [2.1 * t, { neck: [-5 - up, -16 * a, 0], neck2: [0, -8 * a, 0], head: [-1, -26 * a, -10 * tw], ears: [0, 8, 0], ...o.b }], [2.5 * t, {}]], { idle: true });
-/** The whole coat shaken from the nose to the tail. */
-const shake = (k = 1) => { const q = [[0, {}], [.18, { root: [0, -.06, 0], neck: [10, 0, 0], head: [6, 0, 0] }]]; for (let i = 0; i < 9; i++) { const s = i & 1 ? -1 : 1, a = Math.sin(Math.PI * (i + 1) / 10) * k; q.push([.26 + i * .062, { root: [0, -.07, 0], hips: [0, 0, -7 * s * a * (i / 6)], flex: [3, 0, 20 * s * a], neck: [10, 0, 26 * s * a], head: [6, -6 * s * a, 34 * s * a], ears: [0, 28 * s, 30 * s], tail: [0, -40 * s * a * (i / 6), 0] }, 'l']); } q.push([1.1, {}]); return K(q, { idle: true }); };
+/** The whole coat shaken from the nose to the tail. t: how slowly; what weighs half a ton shakes four times a second, not eight. */
+const shake = (k = 1, t = 1) => { const q = [[0, {}], [.18, { root: [0, -.06, 0], neck: [10, 0, 0], head: [6, 0, 0] }]]; for (let i = 0; i < 9; i++) { const s = i & 1 ? -1 : 1, a = Math.sin(Math.PI * (i + 1) / 10) * k; q.push([.26 + i * .062 * t, { root: [0, -.07, 0], hips: [0, 0, -7 * s * a * (i / 6)], flex: [3, 0, 20 * s * a], neck: [10, 0, 26 * s * a], head: [6, -6 * s * a, 34 * s * a], ears: [0, 28 * s, 30 * s], tail: [0, -40 * s * a * (i / 6), 0] }, 'l']); } q.push([.60 + .5 * t, {}]); return K(q, { idle: true }); };
 /** A fly: the ears, and with some the tail or the head. t: when the other ear follows, tl: the tail, hd: the head. */
 const flick = (t = .9, tl = 0, hd = 0) => K([[0, {}], [.05, { earL: [0, 34, -16], tail: [0, tl, 0], head: [0, 0, hd] }], [.12, { tail: [0, -tl, 0], head: [0, 0, -hd * .7] }], [.17, { earL: [0, 26, -10], tail: [0, tl * .6, 0], head: [0, 0, hd * .4] }], [.26, {}], [t, { earR: [0, 30, -10], tail: [0, -tl * .7, 0] }], [t + .1, { tail: [0, tl * .4, 0] }], [t + .2, {}]], { idle: true, add: true });
 /** Sits on its haunches. a: how steep, d: how deep the rump goes, b: how far back, h: hind paws forward. */
@@ -120,9 +122,9 @@ const ratBite = K([[0, {}], [.10, { root: [0, -.16, -.22], flex: [20, 0, 0], nec
 
 export const BEASTS = {
   // the wolf: head low, back level, paws nearly in one line; it saves itself at a trot and throws its whole back into the run
-  beast_wolf: dog(.66, [1.25, 2.9, 6.0], { walk: { narrow: .55, neck: 9, nod: [0, 0, 3, .02], y: [0, 0, .012, .12], yaw: [5.5, .5] }, trot: { narrow: .45, neck: 7, y: [0, 0, .034, .47] }, run: { flex: [28, .88], neck: 10, y: [.05, .90, .03, .40] }, stance: { hips: [0, 0, 0], neck: [6, 14, 0], neck2: [2, 8, 0], head: [2, 5, 0] }, idles: ['sniff', 'about', 'flick', 'shake', 'howl', 'sit', 'scratch'], clips: { howl, sniff: sniff(56, .13), shake: shake(1.35), swing1: bite(1), swing3: bite(1, 1) }, attacks: ['swing1', 'swing2', 'swing3'] }),
+  beast_wolf: dog(.66, [1.25, 2.9, 6.0], { walk: { narrow: .55, neck: 9, nod: [0, 0, 3, .02], y: [0, 0, .012, .12], yaw: [5.5, .5] }, trot: { narrow: .45, neck: 7, y: [0, 0, .034, .47] }, run: { flex: [28, .88], neck: 10, y: [.05, .90, .03, .40] }, stance: { neck: [6, 0, 0], neck2: [2, 0, 0], head: [2, 0, 0] }, idles: ['sniff', 'about', 'flick', 'shake', 'howl', 'sit', 'scratch'], clips: { howl, sniff: sniff(56, .13), shake: shake(1.0, 1.75), swing1: bite(1), swing3: bite(1, 1) }, attacks: ['swing1', 'swing2', 'swing3'] }),
   // the hound lopes: loose in the joints, rolling, its head nodding along
-  beast_dog_hound: dog(.48, [1.1, 2.5, 5.6], { walk: { roll: [4, .30], nod: [0, 0, 4.5, .04], stride: 1.55, lift: [.09, .12], fold: [18, 52] }, trot: { y: [0, 0, .036, .47], roll: [2.2, .25], nod: [0, 0, 2.6, .3], fold: [32, 74], neck: -3 }, run: { off: [0, .87, .42, .56], stride: 4.5, flex: [21, .88], roll: [3.2, .55], nod: [6, .70], neck: 0, y: [.055, .90, .03, .40] }, stance: { neck: [0, 8, 0], neck2: [0, 5, 0], head: [2, 2, 0] }, chains: [tail(5), ears(20, { bones: ['earL', 'earR', 'ear2L', 'ear2R'], grav: 1, drag: 9 })], clips: { die: DIES.hound, swing1: bite(.9), shake: shake(1.2), sniff: sniff(54, .10) } }),
+  beast_dog_hound: dog(.48, [1.1, 2.5, 5.6], { walk: { roll: [4, .30], nod: [0, 0, 4.5, .04], stride: 1.55, lift: [.09, .12], fold: [18, 52] }, trot: { y: [0, 0, .036, .47], roll: [2.2, .25], nod: [0, 0, 2.6, .3], fold: [32, 74], neck: -3 }, run: { off: [0, .87, .42, .56], stride: 4.5, flex: [21, .88], roll: [3.2, .55], nod: [6, .70], neck: 0, y: [.055, .90, .03, .40] }, stance: { neck: [0, 8, 0], neck2: [0, 5, 0], head: [2, 2, 0] }, chains: [tail(5), ears(20, { bones: ['earL', 'earR', 'ear2L', 'ear2R'], grav: 1, drag: 9 })], clips: { die: DIES.hound, swing1: bite(.9), shake: shake(1.1, 1.2), sniff: sniff(54, .10) } }),
   // the shepherd floats: croup low, long flat strides, nothing wasted
   beast_dog_shepherd: dog(.42, [1.05, 2.4, 5.4], { walk: { stride: 1.65, crouch: .05, lean: -1.5, y: [0, 0, .006, .12], narrow: .7 }, trot: { stride: 2.8, crouch: .08, lean: -2.5, y: [0, 0, .020, .47], duty: [.37, .35], lift: [.10, .14], narrow: .6 }, run: { stride: 4.6, flex: [23, .88], crouch: .07, y: [.032, .90, .024, .40], neck: 9 }, clips: { die: DIES.shepherd, swing1: bite(1.12) } }),
   // the terrier is all springs: short quick steps, knees high, and a run in jumps, both hind paws at once
@@ -130,7 +132,7 @@ export const BEASTS = {
   beast_bear: { kind: Quad, H: 1.02, bend: 5, bank: .8, wander: 12, breath: 1.4, scap: .5, sole: .2, heel: 14, wristK: .6, hockK: .55, chains: [ears(40)], idles: ['sniff', 'about', 'shake', 'rear', 'flick'], attacks: ['swing1', 'swing2'],
     // the bear rolls: both legs of a side almost together, the hips swinging round, the head swaying low; when it runs the whole mass rocks from the rump to the shoulders
     gaits: [walk(1.25, 2.3, { off: [0, .5, .84, .34], duty: [.67, .66], stride: 1.45, crouch: .04, roll: [7.5, .30], yaw: [9, .5], sway: [.075, .82], nod: [0, 0, 5, .05], neck: 8, head: 8, y: [0, 0, .016, .1], lift: [.08, .10], fold: [16, 50], flex: [0, 0, 2, .1] }), { ...gallop(4.8), off: [0, .84, .44, .31], duty: [.35, .33], stride: 2.75, exp: .6, crouch: .04, under: [0, -.02], y: [.055, .93, .03, .43], pitch: [5, .60], flex: [18, .90], arch: 6, roll: [4.5, .2], yaw: [4, .5], sway: [.03, .8], nod: [7, .70], neck: 10, lift: [.13, .15], fold: [32, 66] }],
-    clips: { sniff: sniff(30, .07), about: about(1.45, .85, 6, .4), flick: flick(.7, 0, 5), shake: shake(.7), rear: bearRear, come: come(.8, { root: [0, .05, -.05], hips: [-9, 0, 0], neck: [-14, 8, 0], head: [-14, 10, 8] }, 1.15), leave: leave(.8), ...hurtBear, die: DIES.bear, swing1: bearSwipe, swing2: bearSlam } },
+    clips: { sniff: sniff(30, .07), about: about(1.45, .85, 6, .4), flick: flick(.7, 0, 5), shake: shake(.5, 2.1), rear: bearRear, come: come(.8, { root: [0, .05, -.05], hips: [-9, 0, 0], neck: [-14, 8, 0], head: [-14, 10, 8] }, 1.15), leave: leave(.8), ...hurtBear, die: DIES.bear, swing1: bearSwipe, swing2: bearSlam } },
   beast_stag: { kind: Quad, H: 1.0, bend: 5, bank: 1, wander: 13, hockK: .8, chains: [tail(3, { stiff: 50 }), ears(40)], idles: ['graze', 'about', 'flick', 'shake'], attacks: ['swing1', 'swing2'],
     // the stag strides: it picks its feet up, nods its antlers in time, trots with its neck up and gallops long and level
     gaits: [walk(1.4, 2.3, { lift: [.12, .15], fold: [24, 62], nod: [0, 0, 6, .02], y: [0, 0, .014, .12], narrow: .8 }), trot(3.2, 4.9, { lift: [.17, .23], fold: [38, 84], y: [0, 0, .042, .47], neck: -6, narrow: .8 }), gallop(6.8, { off: [0, .89, .55, .44], stride: 4.4, duty: [.24, .20], flex: [14, .88], pitch: [6, .62], y: [.05, .88, .035, .40], nod: [8, .70], neck: 4, fold: [46, 88], tail: 24 })],
@@ -151,6 +153,50 @@ export const BEASTS = {
   beast_cat_black: cat(.18, { walk: { crouch: .15, stride: 2.05, neck: 8, yaw: [6, .5], tail: -8 }, clips: { die: DIES.black } }), beast_cat_tabby: cat(.22, { walk: { yaw: [10, .5], roll: [4, .3], sway: [.03, .82], narrow: .5, neck: -4 }, trot: { roll: [2, .25] } }), beast_cat_tortie: cat(.20, { walk: { stride: 1.55, lift: [.11, .14], tail: 40, neck: -6, head: 4 }, trot: { stride: 2.35, y: [0, 0, .03, .47], tail: 34 }, run: { stride: 4.9, duty: [.16, .135], pitch: [3.5, .62] }, clips: { die: DIES.tortie } }),
   ...ODD,
 };
+/** What flies: wings hang on springs. They are late for whatever the body does: dropped, they stay up; turned, the outer one trails; and on a perch they come away from the flanks with every breath and every start of the head. breath: radians a second. */
+const winged = (Base) => class extends Base {
+  update(dt, st) { this.stilled = !!st.still; super.update(dt, st); }
+  act(dt, mw) {
+    const D = this.def, s = this.st, g = D.perch ? 1 - this.air : 0, still = this.stilled ? 0 : 1, h = Math.min(dt, .034), A = this.acc, L = this.wl ||= { p: Math.random(), y: s.y, vy: 0, z: [0, 0], v: [0, 0], f: 0, fv: 0, hd: 0, tx: 0, tv: 0 }, add = (c, x, y = 0, z = 0) => this.add(c, x, y, z); if (this.fresh) { L.y = s.y; L.vy = 0; }
+    L.p += dt * (D.breath || 2.1) / TAU * (1 + this.go * .8); const r = respire(L.p), vy = dt > 1e-4 ? clamp((s.y - L.y) / dt, -8, 8) : 0; L.y = s.y; const ay = clamp((vy - L.vy) * 8, -30, 30); L.vy += (vy - L.vy) * (1 - Math.exp(-8 * h));
+    for (let i = 0; i < 2; i++) { const k = i ? -1 : 1, to = clamp(-ay * .8 - A[3] * 2.2 + k * (this.bend[0] * 7 - A[2] * 3) + this.k[0] * .6 + k * this.k[1] * .6, -26, 26); L.v[i] += ((to - L.z[i]) * 90 - L.v[i] * 8) * h; L.z[i] += L.v[i] * h; add(i ? 'wing1R' : 'wing1L', L.z[i], -k * L.z[i] * .3); }
+    const tv = clamp((this.bend[0] * 6 + this.k[1] * .4), -20, 20); L.tv += ((tv - L.tx) * 60 - L.tv * 6) * h; L.tx += L.tv * h; add('tail1', ay * .3, -L.tx * .6);
+    if (g > 0) { const y = this.hd ? this.hd[1] : 0, go = clamp(Math.abs(y - L.hd) * .012, 0, .16); L.hd += (y - L.hd) * (1 - Math.exp(-9 * h)); L.fv += ((go - L.f) * 160 - L.fv * 11) * h; L.f += L.fv * h; add('fold', -(r * .035 + Math.max(0, L.f)) * g * still); add('chest', (r - .4) * -5 * g * still, y * .10 * g); add('neck', (r - .4) * 6 * g * still); add('tail1', (-(r - .4) * 5 + L.f * 40) * g * still); }
+    this.alive?.(dt, r, add, L); super.act(dt, mw);
+  }
+};
+/** The wyvern's throat fills with every breath, and in the air its head hangs on one spot while the neck sways under it: that is how it aims. */
+class Hunter extends winged(Wyvern) { alive(dt, r, add) { const w = 1 - Math.min(1, this.go), v = wob(this.t * .42 + this.seed + 5) * 11 * w, b = (r - .4) * w; add('throat', r * .26); add('chest', -b * 5); add('neck', b * 4, v * .6); add('neck2', b * 4, v * .5); add('head', -b * 6, -v * 1.0); } }
+
+/** The hydra's six hands were modelled at six heights: each is set down on the floor. And three throats draw breath like a beast, not like a pump. */
+class Brood extends Hydra {
+  constructor(inst, def, model) { super(inst, def, model); for (const f of this.feet) f.y -= soleOf(model, f.b[2], f.y, f.z, .1).y; }
+  act(dt, mw) { this.bp = (this.bp ?? Math.random()) + dt / 4.4; const r = respire(this.bp), t = this.t * 1.5; this.add('root', 0, (r - .4) * .022 - .048 - Math.sin(t) * .010); this.add('chest', (r - .4) * -4 - Math.sin(t) * 1.2); super.act(dt, mw); }
+}
+
+/** How each of them stands: breath, weight, eyes, ears, tail. The words are explained in beast.js (Quad.live). No two alike: who hunts carries its head low and never lets go of you with its eyes, who is hunted rests one leg and listens. */
+const STANDS = {
+  // the wolf measures you: head under its shoulders, one forepaw already ahead of the other
+  beast_wolf: { breath: 1.9, ribs: .045, wander: 11, hunt: { low: 15, bob: 7, T: 4.7, weave: 9 }, ease: { T: [7, 14], rest: [.03, .17], tip: [8, 12], lean: .05, drop: 3.5, fore: [.13, -.07], back: -.05 }, sway: { a: 1.5, b: 6, T: 3.9, lag: .6, lift: 2, gust: .5 } },
+  beast_dog_hound: { breath: 2.2, ribs: .045, ear: .35, hunt: { low: 5, bob: 9, T: 3.6, weave: 5 }, ease: { T: [6, 12], rest: [.02, .15], tip: [8, 14], lean: .05, drop: 4, fore: [-.04, .07], back: -.02 }, sway: { a: 4, b: 11, T: 1.15, lag: .5, lift: 3, gust: .7 } },
+  // the shepherd stands as shepherds are shown: one hind leg far back, the other under it, and listens
+  beast_dog_shepherd: { breath: 2.1, ribs: .04, ear: 1, wander: 17, ease: { T: [10, 20], rest: [0, .20], tip: [4, 6], lean: .03, drop: 2.5, fore: [.03, -.03], back: -.13 }, sway: { a: 1.5, b: 7, T: 3.1, lag: .6, lift: 2, gust: .5 } },
+  beast_dog_terrier: { breath: 3.2, ribs: .045, ear: .8, wander: 20, ease: { T: [4, 9], rest: [.02, .12], tip: [6, 10], lean: .04, drop: 3, fore: [.07, -.03] }, sway: { a: 5, b: 9, T: .44, lag: .45, lift: 2, gust: .8 } },
+  // the bear: the head swings low from side to side, the hump goes up with every breath
+  beast_bear: { breath: 1.25, ribs: .05, wander: 9, ear: .8, heave: { hump: .03, piston: .02 }, hunt: { low: 13, bob: 6, T: 6.4, weave: 15 }, ease: { T: [8, 16], rest: [.05, .13], tip: [6, 16], lean: .07, drop: 5, sink: .015, fore: [.12, -.06], back: -.03 } },
+  // the stag rests a hind leg on the point of its hoof, as horses do, and does not lower its head for anybody
+  beast_stag: { breath: 1.7, ribs: .04, ear: 1.1, wander: 15, ease: { T: [10, 20], rest: [-.03, .13], tip: [16, 40], lean: .05, drop: 5.5, sink: .012, fore: [.05, -.04], back: -.03 }, sway: { a: 1, b: 6, T: .8, lag: .5, gust: .9 } },
+  beast_doe: { breath: 2.4, ribs: .04, ear: 1.3, wander: 19, ease: { T: [6, 13], rest: [-.03, .11], tip: [14, 36], lean: .045, drop: 4.5, fore: [-.05, .06], back: -.02 }, sway: { a: 2, b: 9, T: .5, lag: .5, gust: .9 } },
+  // a rabbit at rest is a ball on two long feet; only when it goes does it have legs
+  beast_rabbit: { ribs: .05, ear: 1, wander: 10, pose(R, st, dt, add, mw) { const c = (1 - mw) * (1 - (R.limp || 0)); add('root', 0, -.34 * c, -.10 * c); add('hips', -13 * c); add('flex', 24 * c); add('neck', -6 * c); } },
+  beast_rat: { ribs: .055, wander: 14, hunt: { low: 4, bob: 8, T: 1.3, weave: 12 }, sway: { a: 2, b: 9, T: 2.7, lag: .7, gust: .5 } },
+  // three cats: one watches a mouse, one owns the street, one has heard something
+  beast_cat_black: { breath: 2.3, ribs: .04, wander: 9, hunt: { low: 16, bob: 3, T: 5.2, weave: 7 }, ease: { T: [9, 18], rest: [0, .12], tip: [4, 6], lean: .03, drop: 2.5, fore: [.12, -.08] }, sway: { a: .5, b: 19, T: 2.6, lag: .8, lift: 3, gust: .3 } },
+  beast_cat_tabby: { breath: 1.9, ribs: .05, ease: { T: [9, 18], rest: [.03, .12], tip: [5, 8], lean: .06, drop: 5, fore: [-.05, .06], back: -.03 }, sway: { a: 3, b: 14, T: 4.2, lag: .75, lift: 5, gust: .3 } },
+  beast_cat_tortie: { breath: 2.8, ribs: .045, wander: 18, ear: 1.3, ease: { T: [4, 9], rest: [0, .10], tip: [6, 12], lean: .04, drop: 3, fore: [.08, 0] }, sway: { a: 2, b: 22, T: 1.6, lag: .8, lift: 4, gust: .5 } },
+  beast_raven: { kind: winged(Raven), breath: 2.9 }, beast_wyvern: { kind: Hunter, breath: 1.5 }, beast_hydra: { kind: Brood },
+};
+for (const n in STANDS) BEASTS[n] = { ...BEASTS[n], ...STANDS[n] };
 /** The rig that goes with a definition. */
 export const rigOf = (inst, def, model) => new def.kind(inst, def, model);
 /** The parts animals are made of, for the four-legged foes (wilds.js). */

@@ -9,17 +9,19 @@
 //   casts    raise spread throw push kneel scream ring summon stir clap drink call shoot (bow in the left hand): for any deed, under the name of its clip:  toll: 'raise', drown: 'summon@1.3'. A deed may also be keys of its own: toll: deed(1.6, [[.9, 'cast']], [...]),
 //            [second, { root: [x, y, z], hips spine chest neck head eyes: [pitch, yaw, roll], aR fR hR (aL fL hL; arms fores hands for both): which way upper arm, forearm and hand point [out, up, ahead], kR kL: [x, y, z] of the feet }];
 //            or a function of the clips he has already: (W) => ({ ...W.atk, dur: 2 }). The moment is the event the deed waits for: 'hit' if it says hit, slam, leap or lash, else 'cast' (brood.js sees to it)
-//   R, L     what he holds, in the words of quickbody.py ('greataxe', 'lantern'), or how he carries it: low ready staff shoulder trail lamp swing shield book clasp free. From it come the fist, how the arm goes, whether the iron keeps out of his legs, and the blows he has if none are told
+//   R, L     what he holds, in the words of quickbody.py ('greataxe', 'lantern'), or how he carries it: low ready staff shoulder trail lamp candle swing shield book clasp free. From it come the fist, how the arm goes, whether the iron keeps out of his legs, and the blows he has if none are told
 //   weight   0 light, 1 a grown body, 2 as heavy as they come.   feel: lax loose heavy iron fat lithe calm ghost (foes_rig.js: how flesh gives)
 //   rise     claw heave throne plank drag, with 'claw/2.1' as slowly as that.   hurts: light heavy crawl load stiff whip guard
 //   die      back front side knees slow: which of the falls; a guardian (boss: 1) has one to himself. Or a recording: ['great/death2', .1, 2.55, 1.7]
 //   skirt    1: neither knee nor heel comes through what he wears.   arms2: 1 a second pair of arms hangs on him (hngA, hngB).   hangs: [bone, tip, …] things that hang, as in own_foes.js
 //   add      { chest: [10, 0, 0] } on top of the gait.   own: whatever own_foes.js knows, laid over all of this at the end.   seed: another throw of the dice
 import { deed, act } from './own_foes.js';
+import { dice } from './dice.js';
+import { lines } from './carriage.js';
+import { rested } from './lines/folk.js';
 export { deed, act };
 const go = (idle, walk, run, o = {}) => ({ idle, walk: { f: walk }, run: { f: run }, ...o });
-/** What a name comes to: the same for ever, and another for everybody. */
-export const dice = (name, n = 0) => { let h = 2166136261 ^ n; for (const c of name) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+export { dice };
 const r2 = (v) => Math.round(v * 100) / 100, mix3 = (a = [0, 0, 0], b = [0, 0, 0]) => a.map((v, i) => r2(v + b[i]));
 
 // ------------------------------------------------------------------------------------------------ how they go: [idle, walk, run, what is laid over it, gait, feel]
@@ -63,13 +65,13 @@ export function blow(word, rnd = () => .5, w = 1) {
 // ------------------------------------------------------------------------------------------------ what they carry. Upper arm, forearm, and the way the thing points (or the hand): outwards, up, forwards; how firmly he keeps it there standing, walking, running
 const CARRY = {
   low: [[.44, -.86, .06], [.26, -.62, .72], [.18, -.02, .98], [.75, .80, .70]], ready: [[.46, -.80, .30], [.12, -.06, .98], [.10, .70, .70], [.85, .85, .75]], staff: [[.52, -.72, .42], [.18, .04, .98], [.03, .995, .10], [.96, .96, .90]], shoulder: [[.46, -.84, .18], [-.06, .42, .90], [.16, .74, -.64], [.92, .94, .90]],
-  trail: [[.52, -.82, -.24], [.34, -.86, -.36], [.36, -.46, -.81], [.85, .92, .85]], lamp: [[.58, -.52, .62], [.26, .22, .94], [.16, .10, .98], [.96, .96, .90]], swing: [[.60, -.72, .34], [.26, -.34, .90], [.16, -.20, .96], [.90, .92, .85]], shield: [[.44, -.78, .44], [-.44, -.06, .89], [-.60, .02, .80], [.96, .97, .94]],
+  trail: [[.52, -.82, -.24], [.34, -.86, -.36], [.36, -.46, -.81], [.85, .92, .85]], lamp: [[.58, -.52, .62], [.26, .22, .94], [.16, .10, .98], [.96, .96, .90]], candle: [[.42, -.86, .32], [.14, .16, .97], [.05, .97, .12], [.96, .96, .90]], swing: [[.42, -.86, .28], [.18, -.40, .90], [.16, -.20, .96], [.90, .92, .85]], shield: [[.44, -.78, .44], [-.44, -.06, .89], [-.60, .02, .80], [.96, .97, .94]],
   book: [[.40, -.86, .30], [-.30, .02, .95], [-.24, .06, .97], [.96, .96, .90]], clasp: [[.42, -.80, .42], [-.70, .08, .70], [-.80, .16, .56], [.96, .97, .94]], free: null,
 };
 // tool: [how it is carried, blows, is it long, both hands on it]
 const T = (c, a, long = 0, two = 0) => [c, a.split(' '), long, two], TOOLS = Object.fromEntries(Object.entries({
   'knife sickle cleaver hook shears saw fishhook dagger broken': T('low', 'hew stab backhand rake'), 'hatchet axe mace club hammer bone femur key pick': T('low', 'chop hew bash backhand'), 'sword blade cutlass': T('ready', 'hew sweep stab combo'), 'greatsword greataxe maul greathammer anchor': T('shoulder', 'split mow whirl slam', 1, 1), 'flail chain ropehook': T('swing', 'lash hew whirl'),
-  'spear trident pike halberd harpoon fork pitchfork lance': T('staff', 'lunge thrust mow under', 1, 1), 'scythe rake shovel spade oar paddle': T('staff', 'mow under split sweep', 1, 1), 'staff crook crosier pole broom ladle bellstaff banner': T('staff', 'thrust sweep split bash', 1), 'torch candle candlestick candelabra': T('lamp', 'hew stab chop'), 'lantern lamp cage scales': T('lamp', 'bash hook flick'),
+  'spear trident pike halberd harpoon fork pitchfork lance': T('staff', 'lunge thrust mow under', 1, 1), 'scythe rake shovel spade oar paddle': T('staff', 'mow under split sweep', 1, 1), 'staff crook crosier pole broom ladle bellstaff banner': T('staff', 'thrust sweep split bash', 1), 'torch candle candlestick candelabra': T('candle', 'hew stab chop'), 'lantern lamp cage scales': T('lamp', 'bash hook flick'),
   'censer bell bucket pail jar head': T('swing', 'lash bash hook'), 'book tablet bowl skull heart': T('book', 'butt shove bash'), 'net whip rope': T('swing', 'lash flick whirl'), 'round tower door wheel shield': T('shield', 'bash shove'), 'bundle corpse child doll': T('clasp', 'butt kick'), 'stake nail needle': T('ready', 'stab chop hew'), 'claws': T('low', 'claw rake maul'), 'crossbow': T('ready', 'bash shove'), 'bow': T('low', 'bash backhand'),
 }).flatMap(([k, v]) => k.split(' ').map((n) => [n, v])));
 const EMPTY = { 0: 'claw rake bite kick', 1: 'claw maul punch bash', 2: 'maul stomp slam shove' }, HURT = { heavy: 'heavy', iron: 'heavy', fat: 'load', loose: 'light', lax: 'whip', lithe: 'light', calm: 'stiff', ghost: 'whip' }, RISE = { heavy: 'heave', iron: 'heave', fat: 'heave', loose: 'claw', lax: 'claw', lithe: 'claw', calm: 'plank', ghost: 'plank' };
@@ -92,7 +94,7 @@ export function folk(name, o = {}) {
   // ---- what is done to him
   const [rn, rs] = (o.rise || (o.boss ? 'throne' : RISE[feel] || 'claw')).split('/'), dur = +rs || about({ claw: 1.6, heave: 1.95, throne: 3, plank: 1.8, drag: 1.5 }[rn], .1), base = { claw: 1.55, heave: 1.95, throne: 3, plank: 1.75, drag: 1.5 }[rn], hn = o.hurts || (o.boss ? 'guard' : HURT[feel] || 'light'), F = o.die && FALL[o.die], ways = (l, n) => { const a = l.split(' '), x = []; while (x.length < n && a.length) x.push(a.splice(Math.floor(d() * a.length), 1)[0]); return x.join(' '); };
   const own = {
-    stance, ...(Object.keys(fist).length ? { fist } : {}), hurts: [hn, { s: sg(), k: about([1.15, 1, .8][w]), w: about(1.1, .25) }], rise: [rn, { s: sg(), dur, ...(long === 'R' && rn !== 'throne' ? { arm: CLEAR('R', dur / base) } : {}) }],
+    goes: o.gait || 'shuffle', stance, ...(Object.keys(fist).length ? { fist } : {}), hurts: [hn, { s: sg(), k: about([1.15, 1, .8][w]), w: about(1.1, .25) }], rise: [rn, { s: sg(), dur, ...(long === 'R' && rn !== 'throne' ? { arm: CLEAR('R', dur / base) } : {}) }],
     beat: [['chest', [about([1.5, 3, 4.5][w]), r2((d() - .5) * 8), r2((d() - .5) * 6)], r2(d() * .1)], [pick(['head', 'neck', 'spine']), [about(2.5, .5), 0, r2((d() - .5) * 7)], pick([0, 1, 2]), r2(.04 + d() * .08)]],
     sway: [['chest', [about(1.4, .4), 0, about(1.2, .5)], r2(.18 + d() * .18)], ['neck', [r2(-1 - d()), about(2, .5), 0], r2(.16 + d() * .2), r2(d() * 2)]], ...(o.skirt ? { round: .085, flat: .13 } : {}), ...(Object.keys(clips).length ? { clips } : {}), ...o.own,
   };
@@ -107,7 +109,7 @@ export function folk(name, o = {}) {
 }
 /** All the people of a land in one: ...people({ v_ash_widow: { … }, … }) in its index.js. More of the same (from motion.js) may follow: people({…}, { who: YARD_WHO, own: YARD_OWN }). */
 export function people(P, ...others) { const A = { who: {}, die: {}, is: {}, falls: {}, own: {} }; for (const B of [...Object.entries(P).map(([n, o]) => folk(n, o)), ...others]) for (const k in B) A[k] = { ...A[k], ...B[k] }; return A; }
-/** Those who live in a town and harm nobody: the same words, no blows. Their entry in people.js says  model: 'v_rest_jen', moves: 'v_rest_jen'. */
-export const townsfolk = (P) => people(Object.fromEntries(Object.entries(P).map(([n, o]) => [n, { ...o, atk: null, atk2: null }])));
+/** Those who live in a town and harm nobody: the same words, no blows. Their entry in people.js says  model: 'v_rest_jen', moves: 'v_rest_jen'. How each of them stands: RESTS in lines/folk.js. */
+export const townsfolk = (P) => lines(rested(Object.keys(P))) && people(Object.fromEntries(Object.entries(P).map(([n, o]) => [n, { ...o, atk: null, atk2: null }])));
 /** The words, for a test or a page of them. */
 export const WORDS = { gaits: Object.keys(GAITS), stands: Object.keys(STANDS), blows: Object.keys(BLOWS), carries: Object.keys(CARRY), tools: Object.keys(TOOLS), rises: ['claw', 'heave', 'throne', 'plank', 'drag'], hurts: ['light', 'heavy', 'crawl', 'load', 'stiff', 'whip', 'guard'], falls: Object.keys(FALL) };

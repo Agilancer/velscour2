@@ -7,8 +7,8 @@ import { qEuler, qMul, qRot } from '../../core/math.js';
 
 // ---- The ninja: a master, upright and side on, both hands on a hilt beside his cheek, the point at them over his forearm. Nothing about him is small, bent or hidden: he stands still because he can. What he is after and what must never come back: docs/briefs/ninja_state.md
 // Everything is told by the floor (line.js): arms and blade [outwards, up, forwards], trunk and eyes [pitch, yaw, roll] in degrees, feet and hips in leg lengths from where a man stands at rest.
-const S = { hips: [4, -46, -4], spine: [2, 2, 2], chest: [-2, 8, 4], look: [2, 0, 0], root: [0, -.16, -.03], kL: [0, 0, .43], kR: [.02, 0, -.43],
-  aR: [.80, -.42, -.42], fR: [-.30, .56, .77], hR: [-.05, -.03, 1], aL: [.10, -.40, .90], fL: [-.72, .52, -.40] };
+const S = { hips: [4, -24, -4], spine: [2, 2, 2], chest: [-2, 12, 4], look: [2, 0, 0], root: [0, -.10, -.05], kL: [0, 0, .36], kR: [.02, 0, -.36],
+  aR: [.60, -.60, .40], fR: [-.50, .60, .60], hR: [.15, 0, .98], aL: [.10, -.40, .90], fL: [-.72, .52, -.40] };
 const J = { hips: [0, 1.293, -.009], L: { h: [.154, 1.173, -.009], f: [.268, .198, -.03] }, R: { h: [-.163, 1.17, -.009], f: [-.282, .191, .03] } };
 /** The guard, as a deed comes back into it by itself before it ends; the left arm is where it really is while that hand is on the hilt (measured). What the stand has to fetch home it snatches (tools/tests/home.mjs). */
 const SIDEWAY = { aR: [.90, -.30, .10], fR: [.40, .20, .89], hR: [.50, .10, .86] }, AHEAD = { aR: [.50, -.50, .70], fR: [-.20, .40, .89], hR: [.10, .30, .95] };          // where arm and blade pass on their way home
@@ -59,12 +59,12 @@ const FRONT = { hips: [2, -16, 0], spine: [0, 0, 0], chest: [-3, 6, 0], look: [2
 const FLIP = made('ninja/backflip', 1.04, line([[0, .10], [.05, .33], [.10, .50], [.22, .80], [.33, 1.10], [.44, 1.42], [.50, 1.62], [.56, 1.80], [.61, 1.98], [.70, 2.16], [.84, 2.34], [1.04, 2.46]]), (() => { const h = line([[.10, 0], [.22, 1.10], [.33, 1.88], [.44, 1.36], [.465, .95], [.487, .44], [.51, 0]]); return (o, t, b) => { b.go(o, 0, -h(t), 0); const low = Math.min(o[P + 4] - REST[4], o[P + 7] - REST[7]); if (low < 0) b.go(o, 0, -low, 0); }; })());
 
 export default {
-  grip1: .085, grip2: -.055,
+  grip1: .085, grip2: -.055,          // where his left elbow points while that hand is on the hilt: `elbow` in his line of heroes.js
   soft: .22,          // no deed gives the body back to the stand faster than this
   poise: poise(9, { root: [0, -.01, .02], hips: [0, 1, 0], chest: [1, 0, 0], head: [0, 0, 0] }, { root: [0, .012, -.02], hips: [0, -2, 0], chest: [-1, -1, 0], head: [0, -4, 0] }),
   stance: stand(S, true),
-  runPose: { ...bent(46, { aR: [.34, -.52, -.78], fR: [.22, -.30, -.93], hR: [.16, .02, -.99], aL: [.52, -.50, -.69], fL: [.40, -.30, -.87], hL: [.30, -.26, -.92] }), spine: [22, 0, 0], chest: [20, 0, 0], neck: [-16, 0, 0], head: [-32, 0, 0] },
-  gait: { step: 1.1, leap: 1.15, carry: { L: [14, 16], R: [5, 7], turn: [8, 12], late: .08, hand: .5, nod: [1, 1] }, armSwing: .10, twist: .7, lean: 2, runLean: 32, bob: .8, weave: 0, crouch: 0, runCrouch: 0 },
+  runPose: { ...bent(46, { aR: [.34, -.52, -.78], fR: [.22, -.30, -.93], hR: [.16, .02, -.99], aL: [.38, -.56, -.74], fL: [.26, -.30, -.92], hL: [.30, -.26, -.92] }), spine: [22, 0, 0], chest: [20, 0, 0], neck: [-16, 0, 0], head: [-32, 0, 0] },
+  gait: { step: 1.1, leap: 1.15, carry: { L: [14, 16], R: [5, 7], turn: [6, 5], late: .08, hand: .5, nod: [1, 1] }, armSwing: .10, twist: .7, lean: 2, runLean: 32, bob: .8, weave: 0, crouch: 0, runCrouch: 0 },
   moves: { lone: true, idle: ['plain/idle'], walk: { f: 'gait/walk-formal', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'plain/runningb', b: 'plain/runningb', l: 'plain/left-strafe', r: 'plain/right-strafe' }, track: { stand: .17, walk: .05 }, up: [0, 8, -17],
     keep: { hips: [1, .9, 0], spine: [1, 1, 0], chest: [1, 1, 0], neck: [.9, .9, 0], head: [.9, .9, 0], root: [1, .3, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: [1, 1, 1], right: [1, 1, 1] }, rest: .6 },
   // nobody about: the sword is on his back and he stands and goes like somebody nobody has ever stopped

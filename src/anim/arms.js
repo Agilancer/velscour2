@@ -34,15 +34,16 @@ function bare(model) {
   for (let i = 0; i < J.count; i++) if (J.getX(i) === J.getW(i) && hand.has(J.getX(i)) && A.skinWeight.getX(i) > 0) { W ||= A.skinWeight.clone(); W.setXYZW(i, 0, 0, 0, 0); }
   c = W ? { ...model, geo: { attributes: { ...A, skinWeight: W }, index: model.geo.index, lod: model.geo.lod } } : model; BARE.set(model, c); return c;
 }
-/** A hand as it was modelled, in its own bone's frame: r where the fingers lie, n where the palm looks, k along the knuckles; L from the wrist to the knuckles, skin how far the palm's skin is from the bone, side the middle of the knuckles, fat half a finger. */
-export function palmOf(model, s) {
-  model = bare(model); let c = PALMS.get(model); if (!c) PALMS.set(model, c = {}); if (c[s]) return c[s]; const W = [], id = {}; model.bones.forEach((b, i) => { W[i] = new V(...b.pos); if (b.parent >= 0) W[i].add(W[b.parent]); id[b.name] = i; }); const h = id['hand' + s], f = id['fing' + s]; if (h === undefined || f === undefined) return null;
-  const r = W[f].clone().sub(W[h]), L = r.length(); r.normalize(); const n = new V(0, -1, 0).addScaledVector(r, r.y).normalize(), k = new V().crossVectors(r, n), P = model.geo.attributes.position, J = model.geo.attributes.skinIndex, S = model.geo.attributes.skinWeight, t = new V(), B = [], K = [], Fg = [], ax = ['X', 'Y', 'Z', 'W'];
+/** A hand as it was modelled, in its own bone's frame: r where the fingers lie, n where the palm looks (curl: where the fingers close to, which is what a fist round a haft goes by: they bend about z, and beside a hanging arm that is up to sixty degrees away from "down"), k along the knuckles; L from the wrist to the knuckles, skin how far the palm's skin is from the bone, side the middle of the knuckles, fat half a finger. */
+export function palmOf(model, s, curl = false) {
+  model = bare(model); const key = s + (curl ? 'c' : ''); let c = PALMS.get(model); if (!c) PALMS.set(model, c = {}); if (c[key]) return c[key]; const W = [], id = {}; model.bones.forEach((b, i) => { W[i] = new V(...b.pos); if (b.parent >= 0) W[i].add(W[b.parent]); id[b.name] = i; }); const h = id['hand' + s], f = id['fing' + s]; if (h === undefined || f === undefined) return null;
+  const r = W[f].clone().sub(W[h]), L = r.length(); r.normalize(); const n = (curl ? new V(0, 0, s === 'L' ? -1 : 1).cross(r) : new V(0, -1, 0).addScaledVector(r, r.y)).normalize(), k = new V().crossVectors(r, n), P = model.geo.attributes.position, J = model.geo.attributes.skinIndex, S = model.geo.attributes.skinWeight, t = new V(), B = [], K = [], Fg = [], ax = ['X', 'Y', 'Z', 'W'];
   for (let i = 0; i < P.count; i++) { let wh = 0, wf = 0; for (const a of ax) { const j = J['get' + a](i), w = S['get' + a](i); if (j === h) wh += w; else if (j === f) wf += w; } if (wh + wf < .6) continue; t.fromBufferAttribute(P, i).sub(W[h]); const a = t.dot(r) / L; if (a > .5 && a < 1.05) { B.push(t.dot(n)); if (a > .75) K.push(t.dot(k)); } if (wf > .5) Fg.push(t.dot(n)); }
-  if (B.length < 12) return (c[s] = { r, n, k, L, skin: .016, side: 0, fat: .010 }); return (c[s] = { r, n, k, L, skin: Math.min(.05, Math.max(.008, mid2(B, .88))), side: K.length ? (mid2(K, .15) + mid2(K, .85)) / 2 : 0, fat: Fg.length > 8 ? Math.min(.02, (mid2(Fg, .85) - mid2(Fg, .15)) / 2) : .010 });
+  if (B.length < 12) return (c[key] = { r, n, k, L, skin: .016, side: 0, fat: .010 }); return (c[key] = { r, n, k, L, skin: Math.min(.05, Math.max(.008, mid2(B, .88))), side: K.length ? (mid2(K, .15) + mid2(K, .85)) / 2 : 0, fat: Fg.length > 8 ? Math.min(.02, (mid2(Fg, .85) - mid2(Fg, .15)) / 2) : .010 });
 }
 /** The hollow of a closed fist (rad: half as thick as what it holds) or, open, the middle of the palm; from the hand's own point. */
-function hollow(o, rig, s, rad, open, up) { const p = palmOf(rig.glove || rig.model, s); if (!p) return new V(); if (up) { const f = fit(bare(rig.glove || rig.model), s, p, up, Math.max(.009, rad)); (rig.close ||= {})[s] = [f.fing / 74, f.tip / 85]; return f.at.clone().sub(o.points['hand' + s].position); } const a = open ? p.L * .82 : p.L - Math.max(.004, rad * .55), d = open ? p.skin : p.skin + rad * .72; return new V().addScaledVector(p.r, a).addScaledVector(p.n, d).addScaledVector(p.k, p.side).sub(o.points['hand' + s].position); }
+function hollow(o, rig, s, rad, open, up) { const g = rig.glove || rig.model, p = palmOf(g, s, !!up && !!g.extras?.fingers);          // new fingers (tools/rig/fingers.py) close straight about their joints and are fitted that way; the old mittens lie as they always lay
+  if (!p) return new V(); if (up) { const f = fit(bare(rig.glove || rig.model), s, p, up, Math.max(.009, rad)); (rig.close ||= {})[s] = [f.fing / 74, f.tip / 85]; return f.at.clone().sub(o.points['hand' + s].position); } const a = open ? p.L * .82 : p.L - Math.max(.004, rad * .55), d = open ? p.skin : p.skin + rad * .72; return new V().addScaledVector(p.r, a).addScaledVector(p.n, d).addScaledVector(p.k, p.side).sub(o.points['hand' + s].position); }
 /** Seats a haft in a fist so that hL / hR point it (heroes.js). */
 function seat(o, rig, s, mesh, y = 0) {
   const g = rig.def.weapon[s] || rig.def.weapon.R, sg = s === 'L' ? 1 : -1, up = new V(g[0] * sg, g[1], g[2]).normalize(), i = (n) => rig.id[n + s] * 3, along = new V(rig.rw[i('fing')] - rig.rw[i('hand')], rig.rw[i('fing') + 1] - rig.rw[i('hand') + 1], rig.rw[i('fing') + 2] - rig.rw[i('hand') + 2]), k = mesh.scale, G = mesh.userData.g, hk = mesh.userData.hook, w = hk ? { x: 0, z: 0, r: .02 } : haft(G, y / k.y);
@@ -120,22 +121,87 @@ function mounts(o, rig, hold, profile) {
     weapon.elements[14] += from.z * weight;
     weapon.premultiply(inv.copy(m.parent.matrixWorld).invert()).decompose(m.position, m.quaternion, scale);
   }
-  for (const s of ['R', 'L']) {
+  // The back as a relief: how far everything he wears stands out behind the chest's own point, in fields of 1.5 cm.
+  // Each item is laid on that relief where it really hangs, leaning as its own weight pulls it: it touches above and below
+  // its middle, like a thing on a strap. What already hangs there (quiver, the first of two weapons) is ground for the next one.
+  const CELL = .015, WIDE = 100, HIGH = 150, LOW = -1.35;
+  const ground = new Float32Array(WIDE * HIGH).fill(-9), hair = ground.slice();
+  const cell = (u, v) => {
+    const i = Math.round(u / CELL) + WIDE / 2, j = Math.round((v - LOW) / CELL);
+    return i < 0 || j < 0 || i >= WIDE || j >= HIGH ? -1 : i + j * WIDE;
+  };
+  // As he stood when he was made, hung on his own bones: every point once, and of the triangles only those behind him.
+  const born = {}; rig.model.bones.forEach((b, i) => { born[b.name] = new V(...b.pos); if (b.parent >= 0) born[b.name].add(born[rig.model.bones[b.parent].name]); });
+  for (const [m, g] of rig.wears?.() || [[rig.model, rig.model.geo]]) {
+    const { position: P, skinIndex: J, skinWeight: K } = m.geo.attributes, I = g.index.array, [a, n] = g.lod || [0, I.length], inv = rig.model.fits?.get(m) || m.inverses;
+    const X = new Float32Array(P.count * 3), of = new Int16Array(P.count).fill(-1), home = m.bones.map((b) => born[b.name]);
+    // Loose tails give way, under a pole more than under a board; plate and coat do not.
+    const kind = m.bones.map((b) => (/^(foot|toe|shin|scarf|arm|fore|hand|fing|tip)/.test(b.name) ? 0 : /^head/.test(b.name) ? 2 : /^sk/.test(b.name) ? 3 : 1)), give = profile.pole ? .06 : .02;
+    const one = (i) => {
+      if (of[i] >= 0) return; let x = 0, y = 0, z = 0, all = 0, most = 0;
+      for (let c = 0; c < 4; c++) { const w = K.getComponent(i, c), j = J.getComponent(i, c); if (!(w > 0) || !home[j]) continue; tmp.fromBufferAttribute(P, i).applyMatrix4(inv[j]).add(home[j]); x += tmp.x * w; y += tmp.y * w; z += tmp.z * w; all += w; if (w > most) { most = w; of[i] = j; } }
+      if (of[i] < 0) of[i] = 0; X[i * 3] = x / (all || 1) - born.chest.x; X[i * 3 + 1] = y / (all || 1) - born.chest.y; X[i * 3 + 2] = z / (all || 1) - born.chest.z;
+    };
+    for (let f = a; f < a + n; f += 3) {
+      const p = I[f], q = I[f + 1], r = I[f + 2]; one(p); one(q); one(r); const t = kind[of[p]], A = p * 3, B = q * 3, C = r * 3; if (!t || Math.min(X[A + 2], X[B + 2], X[C + 2]) > -.02) continue;
+      const N = Math.min(24, Math.ceil(Math.max(Math.abs(X[A] - X[B]), Math.abs(X[A] - X[C]), Math.abs(X[B] - X[C]), Math.abs(X[A + 1] - X[B + 1]), Math.abs(X[A + 1] - X[C + 1]), Math.abs(X[B + 1] - X[C + 1])) / CELL)) || 1, G = t === 2 ? hair : ground, soft = t === 3 ? give : 0;
+      for (let i = 0; i <= N; i++) for (let j = 0; j <= N - i; j++) { const v = i / N, w = j / N, u = 1 - v - w, c = cell(X[A] * u + X[B] * v + X[C] * w, X[A + 1] * u + X[B + 1] * v + X[C + 1] * w); if (c >= 0) G[c] = Math.max(G[c], -(X[A + 2] * u + X[B + 2] * v + X[C + 2] * w) - soft); }
+    }
+  }
+  const e1 = new V(), e2 = new V(), e3 = new V(), at = new V();
+  // Every point of a thing as it lies there: each(u, v, how far out behind).
+  const surface = (g, M, each) => {
+    const P = g.geo.attributes.position, I = g.geo.index, n = g.extras?.lods?.[0]?.[1] ?? I.count;
+    for (let f = 0; f < n; f += 3) {
+      e1.fromBufferAttribute(P, I.getX(f)).applyMatrix4(M);
+      e2.fromBufferAttribute(P, I.getX(f + 1)).applyMatrix4(M).sub(e1);
+      e3.fromBufferAttribute(P, I.getX(f + 2)).applyMatrix4(M).sub(e1);
+      const N = Math.min(40, Math.ceil(Math.max(e2.length(), e3.length(), e2.distanceTo(e3)) / CELL)) || 1;
+      for (let i = 0; i <= N; i++) for (let j = 0; j <= N - i; j++) {
+        at.copy(e1).addScaledVector(e2, i / N).addScaledVector(e3, j / N);
+        each(at.x, at.y, -at.z);
+      }
+    }
+  };
+  if (hold.back) {
+    chest.updateWorldMatrix(true, false); hold.back.updateWorldMatrix(true, false);
+    target.copy(chest.matrixWorld).invert().multiply(hold.back.matrixWorld);
+    surface(hold.back.userData.g, target, (u, v, d) => { const c = cell(u, v); if (c >= 0) ground[c] = Math.max(ground[c], d); });
+  }
+  const toHips = born.chest.clone().sub(born.hips);
+  for (const s of profile.over ? ['L', 'R'] : ['R', 'L']) {
     const m = hold[s], mount = profile[s];
     if (!m || !mount || !m.parent) continue;
-    const [x, y, roll, gap] = mount, q = new THREE.Quaternion().setFromAxisAngle(new V(0, 0, 1), roll * Math.PI / 180);
+    const [x, y, roll, gap, bone = 'chest', lean = .3] = mount, turn = new THREE.Quaternion().setFromAxisAngle(new V(0, 0, 1), roll * Math.PI / 180);
     const box = m.userData.g.geo.boundingBox, mid = box.getCenter(new V()).multiply(m.scale);
-    const width = box.getSize(new V()).multiply(m.scale).x / 2;
-    const a = roll * Math.PI / 180, cs = Math.cos(a), sn = Math.sin(a);
-    let depth = .13;
-    cloth(rig, 'chest', (u, v, z, bone) => {
-      if (/^(head|sk|thigh|shin|foot|scarf)/.test(bone) || v < -.38 || v > .12) return;
-      if (Math.abs((u - x) * cs + (v - y) * sn) < width + .04) depth = Math.max(depth, -z);
-    });
     // Shield fronts face away from the back. The lute faces out as well.
-    if ((rig.def.left === 'shield' && s === 'L') || rig.def.left === 'lute') q.multiply(q1.setFromAxisAngle(UP, Math.PI));
-    const p = new V(x, y, -Math.min(.22, depth) - gap).sub(mid.applyQuaternion(q));
-    slots.push({ m, s, mount: new THREE.Matrix4().compose(p, q, new V(1, 1, 1)), p: new V(), q: new THREE.Quaternion() });
+    if ((rig.def.left === 'shield' && s === 'L') || rig.def.left === 'lute') turn.multiply(q1.setFromAxisAngle(UP, Math.PI));
+    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new V(), put = (k, out) => {
+      q.setFromAxisAngle(e1.set(1, 0, 0), Math.atan(k)).multiply(turn);
+      p.set(x, y, -out).sub(at.copy(mid).applyQuaternion(q)); M.compose(p, q, m.scale);
+    };
+    const half = box.getSize(new V()).y * m.scale.y * .5; let best = [9, 0, 9];          // how far out, how far aslant, what that is worth
+    // Its two faces, field by field, as it hangs straight; leaning, each field goes in or out by its height.
+    const near = new Map(), far = new Map(); put(0, 0);
+    surface(m.userData.g, M, (u, v, d) => { const c = cell(u, v); if (c < 0) return; if (!(near.get(c) < d)) near.set(c, d); if (!(far.get(c) > d)) far.set(c, d); });
+    // k: how far its upper end leans in towards him, for every metre up.
+    for (let i = -6; i <= 6; i++) {
+      const k = lean * i / 6; let need = -9;
+      for (const [c, d] of near) {
+        const in1 = k * (Math.floor(c / WIDE) * CELL + LOW - y);
+        if (ground[c] > -.5) need = Math.max(need, ground[c] - d + in1 + gap);
+        // Long hair is pressed flat under a board and never comes out through it. It falls over a pole.
+        if (!profile.pole && hair[c] > -.5) need = Math.max(need, hair[c] - far.get(c) + in1 + .012);
+      }
+      // What hangs on the back swings in below until it touches; only what is on the belt may lie aslant on his seat.
+      const cost = need + (k > 0 && bone === 'chest' ? k * Math.min(half, .30) * .8 : Math.abs(k) * .03);
+      if (need > -8 && cost < best[2]) best = [need, k, cost];
+    }
+    if (best[0] > 8) best = [.13, 0];
+    put(best[1], best[0]);
+    surface(m.userData.g, M, (u, v, d) => { const c = cell(u, v); if (c >= 0) ground[c] = Math.max(ground[c], d); });
+    if (bone === 'hips') p.add(toHips);
+    slots.push({ m, s, bone: o.byName[bone], mount: new THREE.Matrix4().compose(p, q, new V(1, 1, 1)), p: new V(), q: new THREE.Quaternion() });
   }
   return {
     restore() {
@@ -149,12 +215,13 @@ function mounts(o, rig, hold, profile) {
       for (const item of slots) {
         const { m, s } = item, k = rig.away[s];
         if (!k || !m.parent) continue;
-        const guide = k < .999 && ((s === 'L' && (rig.def.left === 'shield' || profile.pole || profile.goblet)) || ((profile.blade || (profile.pole && rig.def.left === 'shield')) && s === 'R'));
+        const guide = k < .999 && ((s === 'L' && (rig.def.left === 'shield' || profile.pole || profile.goblet)) || ((profile.blade || (profile.pole && /shield|both/.test(rig.def.left))) && s === 'R'));
         if (guide) m.worldToLocal((o.byName['fing' + s] || o.byName['hand' + s]).getWorldPosition(grip));
         item.p.copy(m.position); item.q.copy(m.quaternion); item.saved = true;
         m.parent.updateWorldMatrix(true, false);
         inv.copy(m.parent.matrixWorld).invert();
-        target.multiplyMatrices(chest.matrixWorld, item.mount);
+        item.bone.updateWorldMatrix(true, false);
+        target.multiplyMatrices(item.bone.matrixWorld, item.mount);
         const arc = Math.sin(k * Math.PI);
         if (arc > .001) {
           const dir = s === 'L' || rig.def.left === 'bow' ? 1 : -1;
@@ -288,18 +355,21 @@ export function arm(o, rig, hold, kind, what) {
   if (hold.R && left !== 'bow' && left !== 'lute') seat(o, rig, 'R', hold.R, up1);          // grip1: how far up the haft the first hand is, when the second one goes below it
   if (left === 'bow') { if (hold.R) { seat(o, rig, 'L', hold.R); S.bow = strung(hold.R, hold.R.userData.g); S.mid = hold.R.userData.mid.clone(); hold.R.position.add(tmp.copy(S.mid).applyQuaternion(hold.R.quaternion)); hold.R.quaternion.multiply(q1.setFromAxisAngle(tmp.set(0, 1, 0), .44)); hold.R.position.sub(tmp.copy(S.mid).applyQuaternion(hold.R.quaternion)); S.q0 = hold.R.quaternion.clone(); S.p0 = hold.R.position.clone(); /* a quarter of a right angle about its own grip: the string runs past the forearm and not through it */ S.rest = new V(hold.R.userData.mid.x / hold.R.scale.x, .03, .022); S.N = new V(); S.k = 0; S.palm = hollow(o, rig, 'R', .008); if (S.bow) rig.archery = archery(rig, hold.R, o.points, S.palm, S.rest); } } else if (left === 'twin' && hold.L) seat(o, rig, 'L', hold.L, HILT[hold.L.userData.g?.name]?.[0] || 0); else if (left === 'hand' && hold.L) seat(o, rig, 'L', hold.L); else if (hold.L && left === 'float' && how === 'grip') { const b = hold.L.userData.g.geo.boundingBox; S.y = (b.min.y + (b.max.y - b.min.y) * gap) * hold.L.scale.y; seat(o, rig, 'L', hold.L, S.y); curl('L', 72); S.at = hold.L.position.clone().add(tmp.copy(hold.L.userData.mid).applyQuaternion(hold.L.quaternion)); S.mid = hold.L.userData.mid.clone().setY(S.y); } else if (hold.L && left !== 'both') { root.add(hold.L); if (left === 'float' && how !== 'hang') { curl('L', how === 'rest' ? 26 : how === 'lie' ? 10 : 16); rig.palm = { s: 'L', w: 1, to: how === 'lie' ? [.06, -.02, .40] : [-.05, .10, .42] }; S.open = hollow(o, rig, 'L', 0, true); } else if (left === 'float') { curl('L', 76); S.ring = hollow(o, rig, 'L', .008); S.w = [0, 0, 0, 0]; } }
   if (D.straps && left === 'shield' && hold.L) { const g = hold.L.userData.g, B = bars(g), t = B && straps(g, hold.L.geometry, hold.L.scale.x, B, DISC.test(g.name), D.straps); if (t) { S.strap = t; hold.L.geometry = t.geo; S.hole = hollow(o, rig, 'L', .012, false, s1.set(0, 0, 1)).add(o.points.handL.position); const f = -74 / (rig.base[rig.ci.fingL * 3 + 2] || -74); rig.close.L = rig.close.L.map((x) => x * f); } }          // the fist closes on the strap as it does on a haft
-  if (hold.R && left === 'lute') { o.byName.chest.add(hold.R); hold.R.position.set(-.105, -.23, .25); hold.R.quaternion.setFromEuler(new THREE.Euler(-.54, -.24, -.77)); hold.R.updateMatrix(); }
+  if (hold.R && left === 'lute') { o.byName.chest.add(hold.R); hold.R.position.set(-.011, -.171, .215); hold.R.quaternion.setFromEuler(new THREE.Euler(-.217, -.155, -.687)); hold.R.updateMatrix(); }
   if (hold.R && !/bow|lute|both/.test(left) && hold.R.userData.g.geo.boundingBox.min.y * hold.R.scale.y < -.6) { S.cane = true; S.mid = hold.R.userData.mid?.clone() || new V(); hold.R.userData.slid = 0; }
   if (hold.back) { o.points.back.add(hold.back); hold.back.position.set(-.04, -.02, -.05); hold.back.rotation.set(.12, Math.PI, -.42); }
   if (hold.sheath) { const m = hold.sheath, P = (S.sheath = strapped(rig, D.peace.slung)); m.scale.set(P.wide[0], hold.R?.scale.y || 1, P.wide[1]); o.byName.chest.add(m); m.position.copy(P.p); m.quaternion.copy(P.q); }          // empty in the fight, and it stays where it is
   if (hold.L && left === 'both') { o.byName.hips.add(hold.L); if (STICKS.test(hold.L.userData.g.name || '')) { const m = hold.L, k = m.scale.y * .56, b = (S.belt = new THREE.Mesh(m.geometry, m.material)); b.customDepthMaterial = m.customDepthMaterial; b.castShadow = m.castShadow; b.receiveShadow = m.receiveShadow; b.layers.mask = m.layers.mask; b.userData = m.userData; b.scale.setScalar(k); b.position.set(.0, .055, -.135); b.rotation.set(.12, 0, 1.74); o.byName.hips.add(b); m.add(new THREE.Object3D()); m.removeFromParent(); seat(o, rig, 'L', m); m.visible = false; } else hold.L.position.set(.21, -.08, .08); }          // two sticks on a chain are thrust through the belt behind him, and in his hand only for a deed that swings them (a clip's `flail`)
   const fist = (s, y) => { const m = hold.R, w = haft(m.userData.g, y / m.scale.y); return hollow(o, rig, s, w.r * (m.scale.x + m.scale.z) / 2, false, s1.set(0, 0, 1)).add(o.points['hand' + s].position); };
-  const low = hold.R && !hold.R.userData.up ? hold.R.userData.g.geo.boundingBox.min.y * hold.R.scale.y + .088 : -9, under = Math.min(up1 - .092, Math.max(up2, low));          // the second hand stays on the haft: a hand's half breadth from its end, and below the first
-  const w = D.left === 'both' ? { s: 'L', w: 1, pull: true, at(out) { grip(under, out); }, axis: () => { const Q = rig.wq, k = rig.id.handR * 4; tmp.copy(UP); if (hold.R) tmp.applyQuaternion(hold.R.quaternion); tmp.applyQuaternion(q1.set(Q[k], Q[k + 1], Q[k + 2], Q[k + 3])); return [tmp.x, tmp.y, tmp.z]; }, v: hold.R && fist('L', under) } : left === 'lute' ? { s: 'L', w: 1, axis: () => { const Q = rig.wq, k = rig.id.chest * 4; tmp.copy(UP); if (hold.R) tmp.applyQuaternion(hold.R.quaternion); tmp.applyQuaternion(q1.set(Q[k], Q[k + 1], Q[k + 2], Q[k + 3])); return [tmp.x, tmp.y, tmp.z]; }, v: hold.R && fist('L', hold.R.userData.neck ?? .20), at(out) { if (!hold.R) { chestPoint(.34, -.06, .26, out); return; } { const y = hold.R.userData.neck ?? .20, w = haft(hold.R.userData.g, y / hold.R.scale.y); neck.set(w.x, y / hold.R.scale.y, w.z).applyMatrix4(hold.R.matrix); } chestPoint(neck.x, neck.y, neck.z, out); } } : null; if (w) rig.holds = [w];
+  const low = hold.R && !hold.R.userData.up ? hold.R.userData.g.geo.boundingBox.min.y * hold.R.scale.y + .088 : -9, pole = left === 'both' && hold.R && up2 > up1 ? { y: up1, l: up2, a: 0, t: 0, due: 0, off: [0, 0, 0], c: 0 } : null, under = pole ? up2 : Math.min(up1 - .092, Math.max(up2, low));          // the second hand stays on the haft: a hand's half breadth from its end, and below the first
+  // A spear in both hands (grip2 above grip1: the second hand is the one near the point). A clip says where the fists are on the shaft, metres from its own point, and how far it has turned in the right one, about the palm: grasp: [[t, y]...] the right, slide: [[t, y]...] the left, twirl: [[t, degrees]...]. Whatever comes between, it goes over smoothly.
+  const along = (K, t) => { let i = 0; while (i < K.length - 1 && K[i + 1][0] <= t) i++; const a = K[i], b = K[i + 1]; if (!b || t <= a[0]) return a[1]; const u = (t - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * (b[2] === 'l' ? u : u * u * (3 - 2 * u)); };
+  const spin = () => { const dt = pole.due; pole.due = 0; if (!(dt > 0)) return; const Y = rig.layers[rig.layers.length - 1], c = Y && Y.out === null ? Y.c : null, to = [c?.grasp ? along(c.grasp, Y.t) : up1, c?.slide ? along(c.slide, Y.t) : up2, c?.twirl ? along(c.twirl, Y.t) * Math.PI / 180 : 0], O = pole.off; if (pole.c !== (c ? Y : 0)) { pole.c = c ? Y : 0; O[0] = pole.y - to[0]; O[1] = pole.l - to[1]; O[2] = pole.a - to[2]; O[2] -= Math.round(O[2] / Math.PI / 2) * Math.PI * 2; } const k = Math.exp(-13 * dt); for (let i = 0; i < 3; i++) O[i] = Math.abs(O[i]) < 1e-4 ? 0 : O[i] * k; pole.y = to[0] + O[0]; pole.l = to[1] + O[1]; pole.a = to[2] + O[2]; rig.fists?.lean?.R?.(pole.t); };
+  const w = D.left === 'both' ? { s: 'L', w: 1, pull: true, at(out) { if (pole?.due) spin(); grip(pole ? pole.l : under, out); }, axis: () => { const Q = rig.wq, k = rig.id.handR * 4; tmp.copy(UP); if (hold.R) tmp.applyQuaternion(hold.R.quaternion); tmp.applyQuaternion(q1.set(Q[k], Q[k + 1], Q[k + 2], Q[k + 3])); return [tmp.x, tmp.y, tmp.z]; }, v: hold.R && fist('L', under) } : left === 'lute' ? { s: 'L', w: 1, axis: () => { const Q = rig.wq, k = rig.id.chest * 4; tmp.copy(UP); if (hold.R) tmp.applyQuaternion(hold.R.quaternion); tmp.applyQuaternion(q1.set(Q[k], Q[k + 1], Q[k + 2], Q[k + 3])); return [tmp.x, tmp.y, tmp.z]; }, v: hold.R && fist('L', hold.R.userData.neck ?? .20), at(out) { if (!hold.R) { chestPoint(.34, -.06, .26, out); return; } { const y = hold.R.userData.neck ?? .20, w = haft(hold.R.userData.g, y / hold.R.scale.y); neck.set(w.x, y / hold.R.scale.y, w.z).applyMatrix4(hold.R.matrix); } chestPoint(neck.x, neck.y, neck.z, out); } } : null; if (w) rig.holds = [w];
   rig.shy = null; for (const s of ['R', 'L']) { const m = s === 'R' ? hold.R : left === 'twin' ? hold.L : null; if (!m || left === 'bow' || left === 'lute' || left === 'guns' || !m.parent || rig.id['hand' + s] === undefined) continue; const b = m.userData.g.geo.boundingBox, u = (m.userData.up || UP).clone().applyQuaternion(m.quaternion), p = m.position.clone().add(o.points['hand' + s].position); if (m.userData.up) p.copy(o.points['hand' + s].position); (rig.shy ||= []).push({ s, u: u.toArray(), p: p.toArray(), len: m.userData.len || b.max.y * m.scale.y, back: m.userData.up ? .1 : -b.min.y * m.scale.y, r: Math.min(.10, (b.max.x - b.min.x) * m.scale.x * .25) }); }
   // what each fist is for (rig.js: wrist): a haft lies aslant in it when the arm needs that, a strap goes where the forearm goes, an open hand may bend further
-  const aslant = (s, m) => { if (!m || m.userData.at0 || m.parent !== o.points['hand' + s]) return null; const C = rig.armR[s], n = new V().crossVectors(new V(...C.h), new V(...C.f)), q0 = m.quaternion.clone(), p0 = m.position.clone(), mid = m.userData.mid || new V(), at = mid.clone().applyQuaternion(q0).add(p0), y = rig.shy?.find((h) => h.s === s), hp = o.points['hand' + s].position, u0 = y && new V(...y.u), P0 = y && new V(...y.p); if (n.length() < .05) return null; n.normalize(); let was = 0;
-    return (t) => { if (m.parent !== o.points['hand' + s]) return; if (Math.abs(t - was) < 1e-4) return; was = t; m.userData.slid = 0; m.userData.bent = null; q1.setFromAxisAngle(n, t); m.quaternion.copy(q1).multiply(q0); m.position.copy(p0).sub(at).applyQuaternion(q1).add(at); if (y) { tmp.copy(u0).applyQuaternion(q1).toArray(y.u); tmp.copy(P0).sub(hp).sub(at).applyQuaternion(q1).add(at).add(hp).toArray(y.p); } }; };
+  const aslant = (s, m) => { if (!m || m.userData.at0 || m.parent !== o.points['hand' + s]) return null; const C = rig.armR[s], n = new V().crossVectors(new V(...C.h), new V(...C.f)), q0 = m.quaternion.clone(), p0 = m.position.clone(), mid = m.userData.mid || new V(), at = mid.clone().applyQuaternion(q0).add(p0), y = rig.shy?.find((h) => h.s === s), hp = o.points['hand' + s].position, u0 = y && new V(...y.u), P0 = y && new V(...y.p); if (n.length() < .05) return null; n.normalize(); let was = 0, up = 0; const J = s === 'R' ? pole : null, along = J && UP.clone().applyQuaternion(q0), reel = J && new V(...C.f), qJ = J && new THREE.Quaternion(); if (J) reel.addScaledVector(along, -reel.dot(along)).normalize();          // the shaft wheels about the forearm's own line, across it, never through it
+    return (t) => { if (m.parent !== o.points['hand' + s]) return; let dy = 0; if (J) { J.t = t; dy = J.y - up1; } const mark = t + (J ? J.a * 7 : 0); if (Math.abs(mark - was) < 1e-4 && Math.abs(dy - up) < 1e-4) return; was = mark; up = dy; m.userData.slid = 0; m.userData.bent = null; q1.setFromAxisAngle(n, t); if (J && J.a) q1.multiply(qJ.setFromAxisAngle(reel, J.a)); m.quaternion.copy(q1).multiply(q0); m.position.copy(p0).sub(at); if (dy) m.position.addScaledVector(along, -dy); m.position.applyQuaternion(q1).add(at); if (y) { tmp.copy(u0).applyQuaternion(q1).toArray(y.u); tmp.copy(P0).sub(hp).sub(at); if (dy) tmp.addScaledVector(along, -dy); tmp.applyQuaternion(q1).add(at).add(hp).toArray(y.p); } }; };
   if (!D.quad) { const R = hold.R && !/bow|lute/.test(left) ? 'grip' : 'free', L = left === 'shield' || (left === 'float' && how === 'hang') ? 'strap' : left === 'twin' || left === 'hand' || left === 'bow' || left === 'guns' || (left === 'float' && how === 'grip') ? (hold.L || left === 'bow' ? 'grip' : 'free') : left === 'both' || left === 'lute' || (left === 'float' && hold.L) ? null : 'free'; rig.fists = { R, L, lean: { R: R === 'grip' ? aslant('R', hold.R) : null, L: /twin|hand|guns/.test(left) ? aslant('L', hold.L) : null } }; }
   function grip(along, out) {                                                    // a point on the haft, worked out from the hand bone alone so that it is ready before the scene graph is
     const h = rig.id.handR, k = h * 3, qk = h * 4, P = o.points.handR.position, Q = rig.wq; tmp.copy(hold.R ? hold.R.position : tmp.set(0, 0, 0)).add(P); q1.set(Q[qk], Q[qk + 1], Q[qk + 2], Q[qk + 3]); const u = new V(0, along, 0); if (hold.R) { const k = hold.R.scale, w = haft(hold.R.userData.g, along / k.y); u.x = w.x * k.x; u.z = w.z * k.z; u.applyQuaternion(hold.R.quaternion); } tmp.add(u).applyQuaternion(q1); out[0] = rig.wp[k] + tmp.x; out[1] = rig.wp[k + 1] + tmp.y; out[2] = rig.wp[k + 2] + tmp.z;
@@ -338,6 +408,7 @@ export function arm(o, rig, hold, kind, what) {
         }
       } else if (D.peace) stow(dt); },
     go(dt) {
+      if (pole) { if (pole.due) spin(); pole.due = dt; }
       if (w?.pull) { const Y = rig.layers[rig.layers.length - 1]; w.free = Y && Y.out === null && !/^hurt|^guard/.test(Y.name || '') ? !!Y.c.one?.some(([a, b]) => Y.t >= a && Y.t < b) : !!(D.moves?.lone && rig.moveW > .4 && rig.run > .4); }          // a deed says when it is one-handed: one: [[from, to]...]; moves.lone: he runs with the weapon in one hand
       if (S.belt) { const Y = rig.layers[rig.layers.length - 1], on = !!(Y && Y.out === null && Y.c.flail); hold.L.visible = on; S.belt.visible = !on; S.belt.material = hold.L.material; }
       if (swing && hold.L.visible) { S.calm = (S.calm ?? 9) + ((rig.layers.some((l) => l.out === null && !/^hurt|^guard/.test(l.name || '')) ? 1.4 : 9) - (S.calm ?? 9)) * (1 - Math.exp(-14 * dt)); swing(dt, root.getWorldPosition(g1).y, S.calm, skull()); }

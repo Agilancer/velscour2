@@ -1,5 +1,6 @@
 // The crews of the Sky Lanes in the flesh: whose body each of them has borrowed, what it is dressed in, what it carries and how it moves. Built like live/company.js: no body here was made for them, every hook, wing,
 // keg, harpoon and anchor comes out of the joiner's shop (world/ramparts.js `Mason`). data/skyfoes.js says what they do, game/skydeeds.js how.
+import { carry, plain } from '../anim/carriage.js';
 import * as THREE from 'three';
 import { Mason, KIT } from '../world/ramparts.js';
 import { geometry } from '../world/rails.js';
@@ -27,7 +28,7 @@ export const WHO = {
 const NAME = Object.fromEntries(Object.entries(WHO).map(([k, w]) => [k, w.m])); NAME.ap_crow = 'beast_raven'; export const SCALE = Object.fromEntries(Object.entries(WHO).filter(([, w]) => w.scale).map(([k, w]) => [k, w.scale])); SCALE.ap_crow = 2.7;
 /** Who comes with a white flag, by tale. */
 export const FLAGMEN = { red_sky: 'gunner_blackcartridge', mutiny: 'gunner_powdermaster', wager: 'slime_lord_deepdiver' };
-{ for (const [k, w] of Object.entries(WHO)) { const B = CREATURES[w.of], clips = {}; for (const q in B.clips) if (/^(hurt|die|rise)/.test(q)) clips[q] = B.clips[q]; for (const q in DEEDS[k]) clips[q] = deed(DEEDS[k][q]); CREATURES[k] = { ...B, clips, ...(w.go ? { moves: w.go } : {}), ...(w.arm ? { weapon: ARM } : {}) }; }
+{ for (const [k, w] of Object.entries(WHO)) { const B = CREATURES[w.of], clips = {}; for (const q in B.clips) if (/^(hurt|die|rise)/.test(q)) clips[q] = B.clips[q]; for (const q in DEEDS[k]) clips[q] = deed(DEEDS[k][q]); CREATURES[k] = carry(k, { ...plain(B), clips, ...(w.go ? { moves: w.go } : {}), ...(w.arm ? { weapon: ARM } : {}) }); }
   const S = BEASTS.beast_raven, C = S.clips; CREATURES.ap_crow = { ...S, clips: { ...C, atk: C.swing1, peck: C.swing2, kindle: C.cast, hurt: C.hurt, dieB: C.die, dieF: C.die, dieS: C.die } };
   /** Under the wings: laid along the wind, the legs trailing. */
   CREATURES.ap_glider.clips.hang = { dur: 1.6, loop: true, full: true, fade: .15, keys: [[0, { hips: [50, 0, 0], chest: [-6, 0, 0], neck: [-14, 0, 0], head: [-22, 0, 0], arms: [.80, .30, .50], fores: [.30, .10, .95], root: [0, .10, 0], kL: [.04, .22, -.42], kR: [.05, .30, -.52] }], [.8, { hips: [54, 0, 4], root: [0, .15, 0], kL: [.04, .28, -.50], kR: [.05, .24, -.44] }], [1.6, { hips: [50, 0, 0], root: [0, .10, 0], kL: [.04, .22, -.42], kR: [.05, .30, -.52] }]] };

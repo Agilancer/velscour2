@@ -3,6 +3,7 @@
 //
 // Weapons are modelled upright with the grip at the origin: +Y along the blade, -X the edge. `weapon.R` says which way +Y points while the hero
 // stands in the pose the model was made in; from then on the channel hR steers the weapon itself.
+import { STANDS } from './stand/index.js';
 import { paladin, SKIRT } from './creatures.js';
 import { wob } from '../core/math.js';
 import { cut, splice, take, reel, fall, SMALL, clip, fist } from './cuts.js';
@@ -81,9 +82,9 @@ const HEAVY = { twist: .8, weave: .05, runStride: 2.9, armSwing: .16, bob: 1.15 
 /** class -> how it holds its weapon, its gait, small corrections */
 const CLASS = {
   paladin: ['shield', G({ ...HEAVY })], ranger: ['bow', G({ crouch: .05 })], wizard: ['staff', G({ ...REGAL })], necromancer: ['caster', G({ ...REGAL, lean: 7, weave: .05 })], barbarian: ['twin', G({ ...HEAVY, weave: .08, twist: 1.2, armSwing: .3, lean: 6 })],
-  dragoon: ['spear', G({ runStride: 3.3, bob: 1.2 })], totem_master: ['staff', G({ weave: .06 })], death_knight: ['great', G({ ...HEAVY, twist: .6 })], arcane_sorcerer: ['caster', G({ ...REGAL })], carrion_witch: ['staff', G({ lean: 8, weave: .07, sway: 1.5 })],
+  dragoon: ['great', G({ runStride: 3.3, bob: 1.2 })], totem_master: ['staff', G({ weave: .06 })], death_knight: ['great', G({ ...HEAVY, twist: .6 })], arcane_sorcerer: ['caster', G({ ...REGAL })], carrion_witch: ['staff', G({ lean: 8, weave: .07, sway: 1.5 })],
   bard: ['lute', G({ bob: 1.5, twist: 1.2 })], slime_lord: ['off', G({ ...HEAVY, bob: 1.5, weave: .08, sway: 1.7 })], boomerang_knight: ['twin', G({ bob: 1.2 })], lancer: ['spear', G({ ...HEAVY, twist: .55 })], dragon_knight: ['shield', G({})],
-  gunner: ['guns', G({ weave: .06 })], monk: ['fists', G({ bob: .8 })], rogue: ['twin', G({ ...SLY })], ninja: ['iai', G({ ...SLY, runLean: 34 }), { chains: [...SKIRT, { bones: ['scarf0', 'scarf1', 'scarf2', 'scarf3'], len: .22, stiff: 3, grav: 9, drag: 2.4, wall: 'back', pad: .13, wind: 1.6, fly: 3.4 }] }], vampire: ['duel', G({ ...REGAL, runLean: 16 })],
+  gunner: ['guns', G({ weave: .06 })], monk: ['fists', G({ bob: .8 })], rogue: ['twin', G({ ...SLY })], ninja: ['iai', G({ ...SLY, runLean: 34 }), { elbow: [.75, -.6, .6], chains: [...SKIRT, { bones: ['scarf0', 'scarf1', 'scarf2', 'scarf3'], len: .22, stiff: 3, grav: 9, drag: 2.4, wall: 'back', pad: .13, wind: 1.6, fly: 3.4 }] }], vampire: ['duel', G({ ...REGAL, runLean: 16 })],
 };
 // How each school takes a blow, wards one off and dies.
 const SCHOOL = {
@@ -93,7 +94,7 @@ const SCHOOL = {
   bow: { hurt: reel('magic/block-react-large', .16, .70), hurt2: reel('bow/react-small-from-headshot', .02, .65), ...SMALL, guard: take('bow/block', .02, .6, { rate: 1.6 }), die: fall('bow/death-forward1', .1, 3.0, 1.6) },
   magic: { hurt: reel('magic/react-death-backward', .08, .62), hurt2: reel('magic/react-large-from-front', .1, .85), ...SMALL, guard: take('magic/block-react-large', .04, .7, { rate: 1.6 }), die: fall('magic/react-death-forward', .1, 3.4, 1.8) },
 };
-const FIGHTS = { paladin: 'sword', lancer: 'sword', dragon_knight: 'sword', dragoon: 'sword', death_knight: 'great', barbarian: 'axe', slime_lord: 'axe', totem_master: 'axe', boomerang_knight: 'axe', ranger: 'bow', gunner: 'bow', rogue: 'bow', monk: 'bow' };
+const FIGHTS = { paladin: 'sword', lancer: 'sword', dragon_knight: 'sword', dragoon: 'great', death_knight: 'great', barbarian: 'axe', slime_lord: 'axe', totem_master: 'axe', boomerang_knight: 'axe', ranger: 'bow', gunner: 'bow', rogue: 'bow', monk: 'bow' };
 const PLAIN_DO = { cast: cut('fling', { at: .2 }), push: cut('shove', { at: .26 }), raise: splice('gather', 'exalt', { at: .36 }), slam: cut('quake', { at: .34 }), throw: cut('toss', { at: .2 }), roar: cut('warcry', { at: .34 }) };
 // How each class stands and goes: recorded motion (motion.js) laid under the written one. `keep`: what stays as written, 0..1, or [standing, walking, running];
 // `add`: a posture of its own on top, in degrees; `rest`: how fast it idles; `fidget`: how often it does something else while it waits.
@@ -107,7 +108,7 @@ const MOVES = {
   paladin: { idle: ['sword/idle', 'sword/idle2', 'sword/idle3'], ...SWORD, over: { walk: 'sword/walk' } },
   lancer: { idle: ['sword/idle4'], ...SWORD, over: { run: 'axe/run-forward' }, keep: { right: 1, hips: .3 }, add: { chest: [-2, 0, 0] }, rest: .8 },
   dragon_knight: { idle: ['sword/idle2', 'sword/idle4'], ...AXE, over: { run: 'axe/run-forward' }, keep: { left: [.3, 1, 1], sh: [.3, 1, 1] }, add: { spine: [-4, 0, 0] }, rest: .9 },
-  dragoon: { idle: ['great/idle2', 'great/idle3'], ...LONG, keep: { left: 1, right: [1, .8, .7], sh: 1 } },
+  dragoon: { idle: ['gait/polearm-idle'], ...LONG, keep: { right: [1, .8, .7] } },
   death_knight: { idle: ['great/idle3', 'great/idle4', 'great/idle5'], ...GREAT, over: { run: 'axe/run-forward' }, rest: .8, fidget: .5 },
   barbarian: { idle: ['beast/breathing-idle', 'beast/idle2'], ...BARE, over: { run: 'axe/unarmed-run-forward' }, keep: { arms: [.5, .3, .15], fores: [.6, .4, .3], hands: [.8, .7, .6] }, add: { chest: [2, 0, 0], head: [-4, 0, 0] }, rest: 1.1 },
   boomerang_knight: { idle: ['plain/idleb', 'plain/idle3'], ...LONG, keep: { arms: [.7, .6, .4], hands: .9, fores: .8 } },
@@ -139,7 +140,7 @@ const SHOVE = { paladin: [.5, [4.5, 2.5], 1.5, 0, 0, 0, 0], ranger: [0, 1.5, 0, 
 /** Whose other hand a recorded flinch throws up before the face, with a skull, a jar or a shield in it: there that arm too stays as it is carried (all three critics, round 26). */
 const LOW = { paladin: ['hurt', 'hurt2', 'hurt3'], necromancer: ['hurt', 'hurt2'], barbarian: ['hurt2'], dragoon: ['hurt', 'hurt2', 'hurt3'], totem_master: ['hurt', 'hurt2'], arcane_sorcerer: ['hurt', 'hurt2'], carrion_witch: ['hurt2'], slime_lord: ['hurt', 'hurt2'], boomerang_knight: ['hurt2'], monk: ['hurt2'], vampire: ['hurt', 'hurt2'], dragon_knight: ['hurt', 'hurt2'], gunner: ['hurt'] };
 const struck = (C, left, k = [], low = []) => { for (const n in C) if (/^hurt(\d?|[BLR])$/.test(n) && C[n].parts && C[n].keep === undefined && C[n].home === undefined) C[n] = { ...C[n], keep: left === 'bow' ? ['aL', 'fL', 'hL'] : ['aR', 'fR', 'hR'], home: .16, most: C[n].keys ? 1 : .72 }; for (const n of low) if (C[n]) C[n] = { ...C[n], keep: [...(C[n].keep || []), 'aL', 'fL', 'hL', 'sh'] }; for (const n in THROWN) if (C[n]?.parts?.length) C[n] = thrown(n, { ...C[n], parts: C[n].parts.slice() }, [k[KINDS.indexOf(n)] ?? 1].flat()); return C; };
-export const HEROES = Object.fromEntries(Object.entries(CLASS).map(([k, [s, gait, o = {}]]) => { const S = STYLES[s], W = travel(k, bear(k, OWN[k] || {})); return [k, { style: s, tall: 1, left: S.left, grip1: W.grip1, grip2: W.grip2 ?? S.grip2, weapon: S.weapon, tempo: W.tempo || 1, poise: W.poise, soft: W.soft, peace: W.peace, straps: W.straps, skills: W.skills, signs: W.signs, gait: { ...gait, ...W.gait }, stance: { ...S.stance, ...W.stance }, runPose: { ...S.runPose, ...W.runPose }, chains: SKIRT, extra: FING, clips: struck({ ...COMMON, ...PLAIN_DO, ...S.clips, ...SCHOOL[FIGHTS[k] || 'magic'], ...W.clips }, S.left, SHOVE[k], LOW[k]), moves: { ...EVERY, ...MOVES[k], ...W.moves, clear: CLEAR[k], track: { ...EVERY.track, ...W.moves?.track }, gaze: { ...EVERY.gaze, ...MOVES[k]?.gaze, ...W.moves?.gaze } }, ...o }]; }));
+export const HEROES = Object.fromEntries(Object.entries(CLASS).map(([k, [s, gait, o = {}]]) => { const S = STYLES[s], W = travel(k, bear(k, OWN[k] || {})); return [k, { style: s, tall: 1, left: S.left, grip1: W.grip1, grip2: W.grip2 ?? S.grip2, weapon: S.weapon, tempo: W.tempo || 1, poise: W.poise, stand: STANDS[k]?.armed, soft: W.soft, peace: W.peace && { ...W.peace, stand: STANDS[k]?.peace }, straps: W.straps, skills: W.skills, signs: W.signs, gait: { ...gait, ...W.gait }, stance: { ...S.stance, ...W.stance }, runPose: { ...S.runPose, ...W.runPose }, chains: SKIRT, extra: FING, clips: struck({ ...COMMON, ...PLAIN_DO, ...S.clips, ...SCHOOL[FIGHTS[k] || 'magic'], ...W.clips }, S.left, SHOVE[k], LOW[k]), moves: { ...EVERY, ...MOVES[k], ...W.moves, clear: CLEAR[k], track: { ...EVERY.track, ...W.moves?.track }, gaze: { ...EVERY.gaze, ...MOVES[k]?.gaze, ...W.moves?.gaze } }, ...o }]; }));
 /** Townsfolk and anyone else who carries nothing. */
 export const FOLK = { tempo: .9, gait: G({ walk: 1.2, runAt: 3.4, armSwing: .34, sway: 1.4 }), stance: { arms: [.24, -.96, .06], fores: [.04, -.86, .46], hands: [-.05, -.85, .5], ...fist(26, 26) }, chains: SKIRT, extra: FING, clips: { ...COMMON,
   talk: { dur: 2.6, loop: true, fade: .3, keys: [[0, { aR: [.30, -.86, .36], fR: [-.10, .10, .98] }], [.6, { aR: [.42, -.70, .50], fR: [.10, .40, .90], chest: [3, 6, 0], head: [2, 6, 0] }], [1.3, { aR: [.28, -.84, .40], fR: [-.20, .15, .96], head: [6, -4, 0] }], [1.9, { aL: [.42, -.72, .46], fL: [.10, .35, .92], aR: [.30, -.90, .20], head: [-2, 4, 4] }], [2.6, { aL: [.24, -.96, .06], fL: [.04, -.86, .46], aR: [.30, -.86, .36], fR: [-.10, .10, .98], chest: [0, 0, 0], head: [0, 0, 0] }]] },

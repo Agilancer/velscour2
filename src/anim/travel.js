@@ -1,27 +1,30 @@
 // Relaxed poses between encounters. Keep each hero's own gait in combat.
-// A mount is [x, y, roll, clearance] in chest space, at the centre of the item.
+// A mount is [x, y, roll, clearance, bone, lean]: the centre of the item from the chest's own point, how far it is turned, how
+// far it stays off the cloth it lies on (less than 0: it is pressed into feathers or a coat), what carries it ('chest' unless it
+// says 'hips', for what is stuck in the belt), and how far aslant it may lie. How far out it hangs, arms.js measures on the suit.
+// Two things that cross lie on each other: keep them apart, or the outer one stands off. over: the left one goes on first.
 // R and L refer to inventory slots. The Ranger grips her main weapon with her left hand.
 import { fist, poise } from './own/kit.js';
 
 const trails = {
-  ranger: { R: [.09, -.13, -36, .045], arm: 'L', weight: .085, tilt: 4, turn: -9, scan: 19, period: 8.4, walk: 'gait/walk-female' },
-  wizard: { R: [-.09, -.09, 27, .018], L: [.13, -.26, -8, .049], pole: true, arm: 'R', weight: -.082, tilt: -4, turn: 8, scan: 12, period: 10.8, walk: 'gait/walk-formal' },
-  necromancer: { R: [-.14, -.13, 30, .038], L: [.105, -.28, 0, .12], arm: 'R', weight: .065, tilt: 5, turn: -13, scan: -17, period: 10.2 },
-  barbarian: { R: [-.078, -.14, 35, .016], L: [.078, -.14, -35, .075], arm: 'R', twin: true, weight: .11, tilt: 6, turn: 14, scan: 13, period: 7.4, walk: 'gait/walk-large' },
-  dragoon: { R: [-.155, -.02, 24, .025], L: [.04, -.16, -8, .097], pole: true, arm: 'R', weight: -.064, tilt: -4, turn: 5, scan: -15, period: 8.1 },
-  totem_master: { R: [-.082, -.105, 22, .026], L: [.15, -.26, 0, .082], pole: true, arm: 'R', weight: -.092, tilt: -5, turn: 6, scan: 11, period: 10.1, walk: 'gait/walk-large' },
-  death_knight: { R: [0, -.16, -145, .029], blade: true, arm: 'R', weight: .094, tilt: 5, turn: -11, scan: -9, period: 11.1, walk: 'gait/walk-large' },
-  arcane_sorcerer: { R: [-.13, -.145, 28, .045], L: [.09, -.245, 0, .135], arm: 'R', weight: -.095, tilt: -6, turn: 14, scan: 16, period: 8.7, walk: 'gait/walk-formal' },
-  carrion_witch: { R: [-.115, -.055, 24, .02], L: [.18, -.355, -4, .063], pole: true, arm: 'R', weight: -.078, tilt: -6, turn: -8, scan: 14, period: 9.4 },
-  bard: { R: [.015, -.145, 38, .10], lute: true, arm: 'R', weight: .084, tilt: 5, turn: 9, scan: 22, period: 7.8, walk: 'gait/walk-happy' },
-  slime_lord: { R: [-.155, -.19, 24, .105], L: [.16, -.24, 0, .15], arm: 'R', weight: -.086, tilt: -6, turn: 9, scan: -11, period: 9.9, walk: 'gait/walk-large' },
-  boomerang_knight: { R: [0, -.23, -24, .018], L: [0, -.105, 156, .065], crescents: true, arm: 'R', twin: true, weight: .09, tilt: 6, turn: -14, scan: 18, period: 7.9, walk: 'gait/walk-female' },
-  lancer: { R: [-.218, -.065, 22, .025], L: [.064, -.27, 6, .108], pole: true, lance: true, arm: 'R', weight: .074, tilt: 4, turn: -10, scan: -11, period: 9.6 },
-  dragon_knight: { R: [-.15, -.18, -156, .019], L: [.03, -.16, 6, .112], blade: true, arm: 'R', weight: -.086, tilt: -5, turn: -15, scan: 15, period: 8.3, walk: 'gait/walk-female' },
-  gunner: { R: [-.148, -.32, -154, .055], L: [.148, -.32, 154, .055], arm: 'R', twin: true, belt: true, weight: -.108, tilt: -7, turn: 15, scan: 21, period: 8.1 },
-  monk: { R: [-.09, -.09, 25, .023], L: [.125, -.265, -7, .05], pole: true, arm: 'R', weight: 0, tilt: 0, turn: 0, scan: 8, period: 11.3, walk: 'gait/walk-formal' },
-  rogue: { R: [-.112, -.295, -153, .014], L: [.112, -.295, 153, .014], arm: 'R', twin: true, belt: true, weight: -.076, tilt: -4, turn: 16, scan: -23, period: 7.3, walk: 'gait/walk-female' },
-  vampire: { R: [-.084, -.15, -146, .021], L: [.13, -.265, 0, .08], goblet: true, arm: 'R', weight: .11, tilt: 6, turn: -16, scan: 14, period: 10.9, walk: 'gait/walk-formal' },
+  ranger: { R: [.09, -.13, -36, -.02], arm: 'L', weight: .085, tilt: 4, turn: -9, scan: 19, period: 8.4, walk: 'gait/walk-female' },
+  wizard: { R: [-.145, -.09, 15, .004], L: [.14, -.26, -6, -.015], pole: true, arm: 'R', weight: -.082, tilt: -4, turn: 8, scan: 12, period: 10.8, walk: 'gait/walk-formal' },
+  necromancer: { R: [-.12, -.13, 24, .004], L: [.11, -.34, 0, -.01, 'hips'], arm: 'R', weight: .065, tilt: 5, turn: -13, scan: -17, period: 10.2 },
+  barbarian: { R: [-.078, -.14, 35, .004], L: [.078, -.14, -35, .002], arm: 'R', twin: true, weight: .13, tilt: 8, turn: 14, scan: 13, period: 7.4, walk: 'gait/walk-large' },
+  dragoon: { R: [-.03, -.02, 8, .004], pole: true, arm: 'R', weight: -.064, tilt: -4, turn: 5, scan: -15, period: 8.1 },
+  totem_master: { R: [-.10, -.105, 14, -.012], L: [.15, -.26, 0, -.01], pole: true, arm: 'R', weight: -.092, tilt: -5, turn: 6, scan: 11, period: 10.1, walk: 'gait/walk-large' },
+  death_knight: { R: [0, -.16, -145, .004], blade: true, arm: 'R', weight: .125, tilt: 9, turn: -11, scan: -9, period: 11.1, walk: 'gait/walk-large' },
+  arcane_sorcerer: { R: [-.13, -.145, 24, .004], L: [.09, -.245, 0, -.015], arm: 'R', weight: -.095, tilt: -6, turn: 14, scan: 16, period: 8.7, walk: 'gait/walk-formal' },
+  carrion_witch: { R: [-.12, -.055, 15, .0], L: [.17, -.355, -4, -.01, 'hips'], pole: true, arm: 'R', weight: -.078, tilt: -6, turn: -8, scan: 14, period: 9.4 },
+  bard: { R: [.015, -.145, 38, .004], lute: true, arm: 'R', weight: .13, tilt: 9, turn: 9, scan: 22, period: 7.8, walk: 'gait/walk-happy' },
+  slime_lord: { R: [-.18, -.19, 12, .004], L: [.13, -.26, 0, -.015, 'hips'], arm: 'R', weight: -.086, tilt: -6, turn: 9, scan: -11, period: 9.9, walk: 'gait/walk-large' },
+  boomerang_knight: { R: [0, -.27, -24, .004], L: [0, -.08, -24, .002], crescents: true, arm: 'R', twin: true, weight: .09, tilt: 6, turn: -14, scan: 18, period: 7.9, walk: 'gait/walk-female' },
+  lancer: { R: [-.12, -.065, 24, .004], L: [.03, -.27, 5, .004], over: true, pole: true, lance: true, arm: 'R', weight: .13, tilt: 9, turn: -10, scan: -11, period: 9.6 },
+  dragon_knight: { R: [-.18, -.15, -158, -.012], L: [.07, -.16, 5, .002], blade: true, arm: 'R', weight: -.086, tilt: -5, turn: -15, scan: 15, period: 8.3, walk: 'gait/walk-female' },
+  gunner: { R: [-.148, -.32, -154, .002, 'hips'], L: [.148, -.32, 154, .002, 'hips'], arm: 'R', twin: true, belt: true, weight: -.108, tilt: -7, turn: 15, scan: 21, period: 8.1 },
+  monk: { R: [-.14, -.09, 15, .004], L: [.145, -.255, -5, .004], pole: true, arm: 'R', weight: 0, tilt: 0, turn: 0, scan: 8, period: 11.3, walk: 'gait/walk-formal' },
+  rogue: { R: [-.112, -.295, -153, .002, 'hips'], L: [.112, -.295, 153, .002, 'hips'], arm: 'R', twin: true, belt: true, weight: -.076, tilt: -4, turn: 16, scan: -23, period: 7.3, walk: 'gait/walk-female' },
+  vampire: { R: [-.084, -.15, -146, .004], L: [.125, -.33, 168, -.03, 'hips', .7], goblet: true, arm: 'R', weight: .11, tilt: 6, turn: -16, scan: 14, period: 10.9, walk: 'gait/walk-formal' },
 };
 
 const reach = (s, high) => high ? {
@@ -63,26 +66,46 @@ function exchange(p, draw) {
       [d, { ...release, chest: [0, 0, 0] }]] };
 }
 
-// Keep an easy bend in the free elbow. Only the idle uses these arm lines.
-// The travelling hands swing freely with the steps from the original capture.
-const rest = {
-  belt: [[.43, -.89, -.12], [-.54, -.40, .73], [-.65, -.43, .60]],
-  loose: [[.25, -.96, -.12], [.04, -.92, .38], [.05, -.94, .34]],
-  heavy: [[.38, -.91, -.18], [.07, -.88, .47], [.04, -.95, .30]],
-  fold: [[.32, -.94, .08], [-.84, .32, .43], [-.94, .2, .28]],
-  guard: [[.29, -.95, .03], [-.50, -.70, .50], [-.70, -.52, .44]],
+// Where the empty hands are while they stand: upper arm, forearm and hand, each [outward, up, forward] from the breast.
+// Every hero has lines of their own, found by looking and by measure: hips, coats and pouches are of twenty widths, and a hand
+// that hangs free on one goes into the next one's belly. Only the standing uses them; on the way the hands swing as recorded.
+const arms = {
+  // the thumb behind the belt; the other hangs before the cloak
+  ranger: { R: [[.42, -.88, -.20], [-.36, -.24, .90], [-.48, -.38, .79]], L: [[.20, -.95, .22], [.09, -.90, .42], [.06, -.95, .30]] },
+  // the left on the strap of his satchel, as men stand who carry a book all day
+  wizard: { R: [[.34, -.92, .18], [.14, -.82, .55], [.08, -.94, .33]], L: [[.34, -.93, .12], [-.72, .16, .67], [-.88, .06, .46]] },
+  // the right on the buckle, over the sealed strips
+  necromancer: { R: [[.40, -.91, -.10], [-.61, -.11, .78], [-.53, -.45, .72]], L: [[.24, -.94, .22], [.12, -.90, .41], [.08, -.96, .26]] },
+  // one thumb in the belt, the other arm hangs like a side of beef
+  barbarian: { R: [[.40, -.90, -.16], [-.38, -.24, .90], [-.45, -.51, .73]], L: [[.42, -.90, .06], [-.06, -.84, .54], [.02, -.96, .28]] },
+  dragoon: { R: [[.42, -.90, .02], [.03, -.83, .55], [.06, -.97, .24]], L: [[.45, -.88, -.17], [-.52, -.32, .79], [-.50, -.30, .81]] },
+  totem_master: { R: [[.45, -.88, -.17], [-.43, -.14, .89], [-.56, -.48, .68]], L: [[.38, -.90, .20], [-.04, -.86, .51], [.02, -.96, .27]] },
+  // the left on the skull at his belt
+  death_knight: { R: [[.32, -.93, .16], [.03, -.86, .51], [.06, -.95, .31]], L: [[.38, -.92, -.13], [-.30, -.40, .87], [-.30, -.66, .69]] },
+  arcane_sorcerer: { R: [[.46, -.88, -.08], [-.52, -.23, .83], [-.70, -.29, .65]], L: [[.26, -.95, .16], [.06, -.92, .38], [.06, -.97, .24]] },
+  carrion_witch: { R: [[.44, -.89, .14], [.04, -.80, .60], [.02, -.95, .31]], L: [[.38, -.91, -.15], [-.39, -.37, .84], [-.46, -.45, .77]] },
+  bard: { R: [[.45, -.88, -.14], [-.52, -.19, .83], [-.60, -.41, .68]], L: [[.32, -.92, .20], [.06, -.84, .54], [.04, -.96, .28]] },
+  // before the bucket and before the pouch, not in them
+  slime_lord: { R: [[.42, -.82, .38], [-.02, -.79, .61], [.02, -.95, .30]], L: [[.42, -.89, -.18], [-.38, -.46, .80], [-.40, -.70, .59]] },
+  boomerang_knight: { R: [[.25, -.96, .02], [.10, -.93, .36], [.04, -.95, .30]], L: [[.46, -.87, -.16], [-.36, -.42, .83], [-.52, -.52, .68]] },
+  lancer: { R: [[.34, -.93, -.14], [-.37, -.22, .90], [-.42, -.50, .76]], L: [[.30, -.88, .36], [-.11, -.87, .47], [-.05, -.91, .41]] },
+  dragon_knight: { R: [[.49, -.85, -.17], [-.37, -.32, .87], [-.55, -.42, .72]], L: [[.32, -.95, .05], [-.12, -.85, .51], [-.06, -.94, .33]] },
+  // both thumbs at the belt: the right one over the pouch
+  gunner: { R: [[.52, -.85, -.03], [-.35, -.37, .86], [-.40, -.64, .66]], L: [[.40, -.91, -.10], [-.45, -.36, .82], [-.46, -.32, .83]] },
+  // his hands meet before him, one on the knot of the sash
+  monk: { R: [[.38, -.91, .16], [-.71, .20, .67], [-.87, .06, .48]], L: [[.43, -.90, -.09], [-.57, -.18, .80], [-.67, -.19, .72]] },
+  rogue: { R: [[.42, -.90, .10], [.08, -.89, .45], [-.04, -.95, .30]], L: [[.44, -.88, -.20], [-.50, -.20, .84], [-.50, -.40, .77]] },
+  vampire: { R: [[.24, -.97, .03], [.04, -.91, .42], [.05, -.96, .27]], L: [[.40, -.91, -.02], [-.71, .19, .67], [-.87, .06, .49]] },
 };
-const hands = {
-  ranger: ['belt', 'loose'], wizard: ['loose', 'fold'], necromancer: ['guard', 'loose'],
-  barbarian: ['heavy', 'heavy'], dragoon: ['heavy', 'belt'], totem_master: ['guard', 'heavy'],
-  death_knight: ['heavy', 'loose'], arcane_sorcerer: ['fold', 'loose'], carrion_witch: ['loose', 'guard'],
-  bard: ['belt', 'guard'], slime_lord: ['heavy', 'heavy'], boomerang_knight: ['loose', 'belt'],
-  lancer: ['loose', 'heavy'], dragon_knight: ['belt', 'heavy'], gunner: ['belt', 'belt'],
-  monk: ['fold', 'guard'], rogue: ['guard', 'belt'], vampire: ['loose', 'fold'],
-};
+// How far finger and fingertip are bent, in degrees; who is not named here has the loose hand of all of them.
+const curl = { slime_lord: { L: [42, 36] }, dragon_knight: { L: [42, 36], R: [26, 15] } };
 function relaxed(k) {
-  const [[aR, fR, hR], [aL, fL, hL]] = hands[k].map((name) => rest[name]);
-  return { aR, fR, hR, aL, fL, hL };
+  const { R, L } = arms[k], o = { aR: R[0], fR: R[1], hR: R[2], aL: L[0], fL: L[1], hL: L[2], ...fist(28, 26) };
+  for (const s in curl[k] || {}) {
+    const f = fist(...curl[k][s]);
+    for (const c of ['fing' + s, 'tip' + s]) if (f[c]) o[c] = f[c];
+  }
+  return o;
 }
 
 export function travel(k, own) {
@@ -92,9 +115,9 @@ export function travel(k, own) {
   const broad = p.walk === 'gait/walk-large', formal = p.walk === 'gait/walk-formal';
   const stride = broad ? -.084 : formal ? .048 : .085;
   const stance = { ...relaxed(k), hips: [0, turn, 0], spine: [0, 0, 0], chest: [-2, -turn * .6, 0], neck: [0, 0, 0], head: [1, 0, 0],
-    root: [0, 0, 0], kL: [0, 0, .06], kR: [0, 0, -.06], ...fist(23, 26) };
+    root: [0, 0, 0], kL: [0, 0, .06], kR: [0, 0, -.06] };
   const peace = { mounts: p, stance,
-    poise: poise(period, { root: [weight, 0, .01], hips: [0, turn * .3, tilt], chest: [0, -turn * .5, -tilt * 1.4], head: [0, -scan * .55, tilt * .5] },
+    poise: poise(period, { root: [weight, 0, .01], hips: [0, turn * .3, tilt], chest: [0, -turn * .5, -tilt * (Math.abs(tilt) > 6 ? 1.15 : 1.4)], head: [0, -scan * .55, tilt * .5] },
       { root: [weight * .54, -.006, -.01], hips: [0, 0, tilt * .65], chest: [2, -turn * .26, -tilt], head: [2, scan, 0] }),
     gait: { carry: null, crouch: 0, step: broad ? 1.20 : formal ? 1.10 : 1.04, leap: 1.02, armSwing: .16, breath: Math.PI * 4 / period },
     moves: { idle: ['plain/idle'], walk: { f: p.walk || 'plain/walkingb', b: 'magic/walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' },

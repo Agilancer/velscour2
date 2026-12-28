@@ -1,5 +1,6 @@
 // The Unburied Company in the flesh: whose body each of them has borrowed, what it is dressed in, what it carries and how it moves. No body here was made for them: they are the soldiers, clerks and
 // lamp-men of other places in another coat, with pikes, shields, drums and crossbows out of the joiner's shop (world/ramparts.js). data/siegefoes.js says what they do.
+import { carry, plain } from '../anim/carriage.js';
 import * as THREE from 'three';
 import { Mason, KIT } from '../world/ramparts.js';
 import { geometry } from '../world/rails.js';
@@ -28,7 +29,7 @@ const WHO = {
 export const COATS = Object.fromEntries(Object.entries(WHO).map(([k, w]) => [k, w.coat])), SCALE = Object.fromEntries(Object.entries(WHO).filter(([, w]) => w.scale).map(([k, w]) => [k, w.scale])), MODEL = Object.fromEntries(Object.entries(WHO).map(([k, w]) => [k, w.m]));
 COATS.uc_rider = { c: [.060, .052, .048], c2: [.24, .20, .155], k: .78, k2: .7, metal: 0, rough: .8 }; MODEL.uc_rider = 'beast_stag';
 { // their definitions, made once
-  for (const [k, w] of Object.entries(WHO)) { const B = CREATURES[w.of], clips = {}; for (const q in B.clips) if (/^(hurt|die|rise)/.test(q)) clips[q] = B.clips[q]; for (const q in DEEDS[k]) clips[q] = deed(DEEDS[k][q]); CREATURES[k] = { ...B, clips, ...(w.go ? { moves: w.go } : {}), ...(w.gear?.some((g) => HANDS[g]) ? { weapon: ARM } : {}) }; }
+  for (const [k, w] of Object.entries(WHO)) { const B = CREATURES[w.of], clips = {}; for (const q in B.clips) if (/^(hurt|die|rise)/.test(q)) clips[q] = B.clips[q]; for (const q in DEEDS[k]) clips[q] = deed(DEEDS[k][q]); CREATURES[k] = carry(k, { ...plain(B), clips, ...(w.go ? { moves: w.go } : {}), ...(w.gear?.some((g) => HANDS[g]) ? { weapon: ARM } : {}) }); }
   const S = BEASTS.beast_stag, C = S.clips; CREATURES.uc_rider = { ...S, clips: { ...C, ride: { ...C.swing1, dur: .9 }, atk: C.swing1, hurt: C.hurt, dieB: C.die, dieF: C.die, dieS: C.die } };
   CREATURES.uc_marshal.clips.hold = { dur: 3, loop: true, keys: [[0, { chest: [10, -14, 0], head: [16, 8, 0], aR: [.40, -.80, .30], fR: [.10, -.60, .78], hR: [.05, -.70, .7], aL: [.5, -.8, .2], fL: [-.2, -.5, .84], root: [0, -.10, 0] }], [1.5, { chest: [12, -14, 0] }], [3, { chest: [10, -14, 0] }]] };
 }

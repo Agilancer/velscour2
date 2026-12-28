@@ -50,6 +50,16 @@ Makes a fresh machine ready to work on Velscour 2.   bash tools/setup.sh [models
 Node 22 and Chromium with Playwright are already in Claude's cloud machines: never install another browser.
 ```
 
+### `tools/voices.py`
+
+```text
+Brings the recorded voices of the heroes into the game: assets/audio/heroes/<class>/manifest.json with mp3/ beside it.
+
+    python tools/voices.py <Velscour_2_Voices.zip>            unpacks every hero in it      only=totem_master,dragon_knight     those alone
+The pack is what the voice studio delivers: Characters/<class>.zip (60 spoken lines, 12 cries), Scripts_only/<class>_SCRIPT_ONLY.zip (words nobody has spoken yet: the manifest comes in, status script_only, and that hero is silent).
+Checked before anything is written: the sums in SHA256SUMS.txt, and that every clip a manifest names is there. The WAV masters stay with the owner; the game gets the MP3s. Afterwards: node tools/tests/voices.mjs. Some seconds.
+```
+
 ## Seeing (`tools/review`)
 
 ### `tools/review/arch.js`
@@ -558,6 +568,16 @@ Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there t
 kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
 ```
 
+### `tools/tests/cull.js`
+
+```text
+Does the graphics card choose the same props as the processor would (WebGPU, render/gpu/cull.js)? While the hero walks by themselves, picture after picture, the lists the card made are read back and held against
+the rules of Sight.sees and Sight.casts, worked out here for the same eye: every copy that is in the picture, every one that only throws its shadow into it, none twice, none that is gone, and what is known of each (its cut, its tint, when it was struck) as the game has it now.
+  node tools/tests/cull.js area=forsaken_wilds class=paladin q=mid secs=20 size=390x844 zoom=1       about ten looks a second; along the way things are struck, broken and hidden, and the eye goes in and out
+  areas=,forsaken_wilds,hanging_ossuary   several lands, one after the other        walk=5   that many times as fast through the land (the hero is set down along the way to its end)
+Says how many were chosen, how many of them only for their shadow, and how many the old way (the processor, every step and a half, with 1.6 metres to spare) would have sent. 0 wrong, or it fails.
+```
+
 ### `tools/tests/cutcost.mjs`
 
 ```text
@@ -692,6 +712,15 @@ Is the haft IN the fist? Every hero with every weapon of the class, both hands: 
 ```text
 Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
 Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
+```
+
+### `tools/tests/heard.js`
+
+```text
+Do the heroes speak when they should, and hold their tongue when they should?   node tools/tests/heard.js [class=paladin] [part=rules|clips|fight|hall] [secs=90]
+rules: every event of the game by hand, on a clock of the test's own: what is refused, warnings once and again only after recovery, death before everything, Velscour and guardians first, open panels, town, the silent. clips: every recording of all heroes opens and is as long as its list says, and is really heard; not with the effects turned off.
+fight: one hero on auto-play; what was said and when; never two at once, no call within eight seconds of the last, none twice running. 
+hall: the real way in, with the real loudspeaker: whoever is chosen says so, the next one cuts them short, and in the Hollow they know the bells. A minute each; without part all four.
 ```
 
 ### `tools/tests/heights.mjs`
@@ -1054,6 +1083,13 @@ played and compared as well, with each other and with all skills; a book without
 What there is to do while it plays itself (src/live), counted: the game runs fast and unseen, nobody touches it (or somebody taps whatever they see, tap=.6 of the time).
   node tools/tests/vigil.js classes=paladin,wizard secs=300 tap=0 lvl=12 area=ruined_temple
 Every column is how often per ten minutes. gold, xp: what the hand adds is the difference between a run with tap=0 and one with tap=.7.
+```
+
+### `tools/tests/voices.mjs`
+
+```text
+The recordings of the heroes on paper: has everybody a list, does every skill, sign and event of the game have its cue under the name it bears in the game, does every cue have its clip and every clip its cue?   node tools/tests/voices.mjs
+Seconds. Whether they are said at the right moment: node tools/tests/heard.js. Who has no recordings yet is named, and is not a fault.
 ```
 
 ### `tools/tests/walk.js`
@@ -2296,6 +2332,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 
 ## Elsewhere
 
+- `tools/blend/alchemist_cellars.py`
 - `tools/blend/altar.py`
 - `tools/blend/altarbeasts.py`
 - `tools/blend/altarfloors.py`
@@ -2304,8 +2341,10 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/altarlord.py`
 - `tools/blend/altarrooms.py`
 - `tools/blend/altarwords.py`
+- `tools/blend/antler_court.py`
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
+- `tools/blend/bandit_stockade.py`
 - `tools/blend/barr_ground.py`
 - `tools/blend/barr_mounts.py`
 - `tools/blend/barr_rank.py`
@@ -2341,14 +2380,17 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/hanging_folk.py`
 - `tools/blend/hanging_great.py`
 - `tools/blend/hanging_sexton.py`
+- `tools/blend/heart_of_forest.py`
 - `tools/blend/hides.py`
 - `tools/blend/inks.py`
 - `tools/blend/intake_names.py`
 - `tools/blend/labyrinth_green.py`
 - `tools/blend/lantern_eaves.py`
+- `tools/blend/leechwater.py`
 - `tools/blend/look.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
+- `tools/blend/moon_eater_hunt.py`
 - `tools/blend/moth_cathedral.py`
 - `tools/blend/ninth_bell.py`
 - `tools/blend/ossuary_ground.py`
@@ -2362,9 +2404,12 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/quicksmall.py`
 - `tools/blend/quickthing.py`
 - `tools/blend/quickwalls.py`
+- `tools/blend/reedmaze.py`
+- `tools/blend/rootmaze.py`
 - `tools/blend/run.py`
 - `tools/blend/sealed_sanctuary.py`
 - `tools/blend/sealed_sanctuary_folk.py`
+- `tools/blend/serpent_sepulcher.py`
 - `tools/blend/stag_kings_barrow.py`
 - `tools/blend/stiltwick.py`
 - `tools/blend/stuffs_altar.py`
@@ -2373,8 +2418,12 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/stuffs_ossuary.py`
 - `tools/blend/stuffs_sealed.py`
 - `tools/blend/sunscorch_oasis.py`
+- `tools/blend/sunken_village.py`
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
+- `tools/blend/trial_glades.py`
 - `tools/blend/wear.py`
+- `tools/blend/widows_canopy.py`
+- `tools/blend/witchlight_hollow.py`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`

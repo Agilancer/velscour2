@@ -568,6 +568,13 @@ does a falling body hang over the floor, what still stands up from the dead.   n
   die          over: the widest gap between the lowest skin and the floor once the knees give, cm (and when) · up: what stands highest over the floor at the end · drop: when the last thing lies still
 ```
 
+### `tools/tests/active.js`
+
+```text
+Start with an existing log. Only Auto may travel, answer, fight and turn in.
+node tools/tests/active.js [class=paladin] [seed=7] [size=390x844] [area=ruined_temple] [ids=v_next,h_pot]
+```
+
 ### `tools/tests/acts.mjs`
 
 ```text
@@ -623,6 +630,14 @@ Is the weapon there when it counts? At the instant of a hit the striking end has
 For every blow the best picture within `win` seconds of its hit counts: the striking end (or the boot of a kick, or the other hand's weapon) no more than `up` degrees above the hand that holds it, no more than `side` degrees off the way he faces, and at least 35 cm before his hips. A cut from the side passes there for an instant: that is enough. Found by the critics of round 23: the axes stood 60 degrees up when the wound was already counted.
 ```
 
+### `tools/tests/autoplay.mjs`
+
+```text
+node tools/tests/autoplay.mjs
+Route every playable book in mixed logs. Simulate the fights and interactions
+only after reaching their area. active.js also runs the real game loop.
+```
+
 ### `tools/tests/bal.sh`
 
 ```text
@@ -634,6 +649,12 @@ All twenty at once, three browsers side by side: sh tools/tests/bal.sh [mins] [s
 ```text
 Lets heroes play the whole area alone, as fast as the clock allows, and says how it went.
   node tools/tests/balance.js classes=paladin,ranger mins=12 seed=3 lvl=1
+```
+
+### `tools/tests/both.mjs`
+
+```text
+Both fists on the hilt: how firmly the second hand holds the grip through a blow (1 it holds, 0 it has let go), and why it lets go (sore: the wrist would break; else it cannot reach). node tools/tests/both.mjs <hero> [swing1 swing2 ...]
 ```
 
 ### `tools/tests/builds.mjs`
@@ -2538,6 +2559,13 @@ Takes the wings of a winged man off his arms and gives them bones of their own: 
 ```text
 Hips square to the way: how many degrees each hero's hips stay turned and tilted to his left while he walks and runs (his stance or the recording left them so), written into SQUARE of src/anim/bearing.js and taken out in rig.js (`square`), so that no step is longer than the other. The shoulders keep their turn: the waist takes it up.
   node tools/motion/balance.mjs [heroes: all twenty] [dry=1: only say it]      without a browser, some seconds. Work it out anew after every change of a stance, a walk or a run; tools/tests/limp.mjs is the test
+```
+
+### `tools/motion/both.mjs`
+
+```text
+Both fists stay on the hilt. A blow says where upper arm, forearm and blade of the right hand point; whether the left hand can follow nobody sees while writing. This tries small changes of those directions, over the whole blow in motion, until the second hand holds on, no wrist breaks the tip goes round its corners and nobody snatches the weapon home; the blade stays near what was written.
+  node tools/motion/both.mjs <hero> <swing1> [rounds=1500] [from=0 to=9: seconds in which it must hold]        prints the new keys; write=1 puts them into src/anim/own/<hero>.js. Then look at them. The test: tools/tests/both.mjs
 ```
 
 ### `tools/motion/cover.mjs`

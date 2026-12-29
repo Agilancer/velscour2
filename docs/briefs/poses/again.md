@@ -33,7 +33,7 @@ export NODE_PATH="$(cygpath -w "$(npm root -g)")"; O="<a scratch folder of your 
 node tools/review/bench.mjs "$O/before" <hero> rows=front                         # TAKE THE BEFORE FIRST, of everything you will touch
 node tools/review/bench.mjs "$O/f" <hero> rows=film clips=swing1,swing2            # every picture of a blow, 30 a second, from the front and from his left
 node tools/review/bench.mjs "$O/s" <hero> rows=film clips=none skills=Name_One,Name_Two
-node tools/review/bench.mjs "$O/d" <hero> rows=deeds clips=signature,great side=1 top=1   # ten moments, from the side and from the game's camera too
+node tools/review/bench.mjs "$O/d" <hero> rows=deeds clips=none skills=signature,great_stroke side=1 top=1   # the two signs, ten moments, from the side and from the game's camera too (clips= together with skills= shows only the skills)
 node tools/review/bench.mjs "$O/p" <hero> rows=front peace=1;  node tools/review/bench.mjs "$O/w" <hero> rows=ways peace=1
 ```
 A picture taller than about 2700 px is shrunk when it is read: ask for one or two clips a call, or cut it with python and PIL (installed) and read the pieces. Enlarge both hands in every blow you changed. From the game's camera (`top=1`) the face must be there and the weapon beside the body.

@@ -1,6 +1,7 @@
 // The night at Thornwick Motte (docs/briefs/siege.md): a bell, seven assaults, the last darkness, the morning. The castle is laid by world/siege.js and drawn by world/ramparts.js, the army is
 // world/host.js, whoever fights is dressed by live/company.js; this is the part with a clock in it. The game asks it for a few things (game.js: update, errand, prey, look, eye; hero.js: call;
 // vigil.js: tap, draw), its foes for the rest (game/siegedeeds.js: keg, wake, knock, gape, colours, ramHead). Places are u, v: right of the picture, towards the player, the gate at 0.
+import { painted } from '../ui/paint.js';
 import * as THREE from 'three';
 import { Ramparts, THROWS } from '../world/ramparts.js';
 import { Host } from '../world/host.js';
@@ -329,11 +330,17 @@ export class Siege {
     // the gate under it: iron as far as it holds, oak below that
     const y2 = Y + H + 6, K = this.gateK / 100; x.fillStyle = '#0a0807d8'; x.fillRect(X - 2, y2 - 2, W + 4, 9); x.strokeStyle = '#5c4a2c'; x.lineWidth = 1; x.strokeRect(X - 1.5, y2 - 1.5, W + 3, 8); x.fillStyle = this.iron ? '#8b93a3' : '#8a5a2e'; if (K > 0) x.fillRect(X, y2, W * K, 5); x.fillStyle = '#0006'; for (let q = X + 6; q < X + W * K; q += 7) x.fillRect(q, y2, 1.2, 5); x.fillStyle = '#ffffff30'; x.fillRect(X, y2, W * K, 1.4); x.fillStyle = '#ffb48a'; x.fillRect(X + W * KEEP / 100 - .5, y2 - 1.5, 1, 8); if (this.shake > .2) { x.fillStyle = `rgba(255,120,60,${this.shake * .6})`; x.fillRect(X, y2, W * K, 5); }
     // the number of the living, by a flame
-    const u = X - 34, m = 1 + this.lostT * .35; x.translate(u, Y + 9); x.scale(m, m); x.shadowColor = '#000'; x.shadowBlur = 4; x.fillStyle = '#ffb04a'; x.beginPath(); x.moveTo(0, -13); x.quadraticCurveTo(5.5, -6, 3.4, -2.4); x.quadraticCurveTo(0, .8, -3.4, -2.4); x.quadraticCurveTo(-4.6, -6, 0, -13); x.fill(); x.fillStyle = '#fff2c0'; x.beginPath(); x.ellipse(0, -4, 1.5, 2.6, 0, 0, 7); x.fill(); x.font = "700 16px Cinzel, Georgia, serif"; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = this.lostT > .05 ? '#ff8a72' : '#ffe2a8'; x.fillText(String(this.souls), 0, 1); x.restore(); if (this.stage === 'bell' || this.stage === 'dawn') return; for (const [k2, a, b, s] of this.sealsAt(w, h)) { this.seal(x, k2, a, b, s); this.G.hud?.app.hands?.arm(x, ['bars', 'pitch', 'folk'].indexOf(k2), a, b, s); }
+    const u = X - 34, m = 1 + this.lostT * .35; x.translate(u, Y + 9); x.scale(m, m); x.shadowColor = '#000'; x.shadowBlur = 4; painted(x, 'candle', 0, -9, 22); x.font = "700 16px Cinzel, Georgia, serif"; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = this.lostT > .05 ? '#ff8a72' : '#ffe2a8'; x.fillText(String(this.souls), 0, 1); x.restore(); if (this.stage === 'bell' || this.stage === 'dawn') return; for (const [k2, a, b, s] of this.sealsAt(w, h)) { this.seal(x, k2, a, b, s); this.G.hud?.app.hands?.arm(x, ['bars', 'pitch', 'folk'].indexOf(k2), a, b, s); }
   }
   seal(x, k, a, b, s) {
-    const wait = k === 'bars' ? this.seals.bars / 60 : k === 'pitch' ? (this.pitch < 1 ? 1 : this.seals.pitch / 8) : this.seals.folk / 30, on = wait <= 0; x.save(); x.translate(a, b); x.globalAlpha = on ? 1 : .55; this.G.hud.app.hands.disc(x, s); x.strokeStyle = x.fillStyle = on ? '#f0dcb4' : '#8f8067'; x.lineWidth = 2; x.lineCap = 'round'; const e = s * .42;
-    if (k === 'bars') { x.beginPath(); for (const q of [-1, -.34, .34, 1]) { x.moveTo(q * e, -e); x.lineTo(q * e, e * .7); } for (const q of [-.6, .1]) { x.moveTo(-e, q * e); x.lineTo(e, q * e); } x.stroke(); for (const q of [-1, -.34, .34, 1]) { x.beginPath(); x.moveTo(q * e - 2.2, e * .7); x.lineTo(q * e + 2.2, e * .7); x.lineTo(q * e, e * 1.15); x.fill(); } } else if (k === 'pitch') { x.beginPath(); x.moveTo(-e, -e * .3); x.quadraticCurveTo(-e * .9, e, 0, e); x.quadraticCurveTo(e * .9, e, e, -e * .3); x.closePath(); x.fill(); x.beginPath(); x.moveTo(-e * 1.15, -e * .35); x.lineTo(e * 1.15, -e * .35); x.stroke(); x.fillStyle = on ? '#ff9a3a' : '#8f6a40'; x.beginPath(); x.moveTo(0, -e * 1.35); x.quadraticCurveTo(e * .6, -e * .7, 0, -e * .5); x.quadraticCurveTo(-e * .5, -e * .75, 0, -e * 1.35); x.fill(); x.fillStyle = '#14100a'; x.font = `700 ${s * .5}px Cinzel, Georgia, serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(this.pitch), 0, e * .32); } else { x.save(); x.rotate(-.6); x.fillRect(-1.6, -e * .7, 3.2, e * 1.8); x.fillRect(-e * .7, -e * 1.05, e * 1.4, e * .55); x.restore(); }
+    const wait = k === 'bars' ? this.seals.bars / 60 : k === 'pitch' ? (this.pitch < 1 ? 1 : this.seals.pitch / 8) : this.seals.folk / 30, on = wait <= 0; x.save(); x.translate(a, b); x.globalAlpha = on ? 1 : .55; this.G.hud.app.hands.disc(x, s);
+    painted(x, k, 0, 0, s * 1.42);
+    if (k === 'pitch') {
+      x.font = `700 ${Math.max(12, s * .56)}px Cinzel, Georgia, serif`;
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 3;
+      x.strokeStyle = '#120806'; x.fillStyle = '#fff0cc';
+      x.strokeText(String(this.pitch), 0, s * .18); x.fillText(String(this.pitch), 0, s * .18);
+    }
     if (!on && wait < 1) { x.globalAlpha = .9; x.strokeStyle = '#c9a25a'; x.lineWidth = 2.4; x.beginPath(); x.arc(0, 0, s, -Math.PI / 2, -Math.PI / 2 + (1 - wait) * Math.PI * 2); x.stroke(); } x.restore();
   }
 }

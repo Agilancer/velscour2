@@ -225,8 +225,11 @@ export default voiced({
       s.after(L, () => { s.ring(16, (a) => s.dust(x + Math.cos(a) * r * .4, .1, z + Math.sin(a) * r * .5, 1, { dir: [Math.cos(a), .1, Math.sin(a)], cone: .2, v: [2, 4] })); s.quake(.24, x, z); s.wave(x, z, .5, .3, .4, .2); s.sigil(x, z, r, { y: .09, rings: 1, band: 'dash', life: 1.6, in: .1, out: .5, spin: .2, c: mul(wine.c, .40) }); s.light(x, 1.2, z, 16, r * 1.6, .3, { p: 1 }); });
     },
     hexed(s, u, d) {
-      const v = s.hand('R').clone(), T0 = Math.min(d || 4, 5), k0 = u.scale || 1; group(s, [['playcard', { mat: 'paper', d: IVORY, c: [0, 0, 0] }], ['spadesign', { mat: 'ink', d: INK, c: mul(wine.c, .10) }], ['cardback', { mat: 'paper', d: [.42, .02, .035], c: [0, 0, 0] }]], .52 * k0, { life: T0, in: .15, how: 'pop', out: .3, wait: .1 }, (t) => { const p = headOf(u, v); return { x: p.x, y: p.y + (.72 + Math.sin(t * 2.4) * .04) * k0 + (u.dead ? -9 : 0), z: p.z, yaw: CAM + Math.sin(t * 1.9) * .9 }; });
-      thread(s, () => { const p = headOf(u, v); return [p.x, p.y + .46 * k0, p.z]; }, () => [u.x, u.dead ? -5 : 1.0 * k0, u.z], { life: T0, wait: .1, draw: .1, out: .2, w: .014 });
+      // The card turns at impact. The painted eye carries the mark thereafter.
+      const v = s.hand('R').clone(), k0 = u.scale || 1;
+      const p = headOf(u, v), x = p.x, y = p.y, z = p.z;
+      group(s, [['playcard', { mat: 'paper', d: IVORY, c: [0, 0, 0] }], ['spadesign', { mat: 'ink', d: INK, c: mul(wine.c, .10) }], ['cardback', { mat: 'paper', d: [.42, .02, .035], c: [0, 0, 0] }]], .52 * k0,
+        { life: .54, in: .08, how: 'pop', out: .3 }, t => ({ x, y: y + t * k0, z, yaw: CAM + t * 10 }));
     },
   },
 

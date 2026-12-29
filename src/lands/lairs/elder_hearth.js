@@ -44,17 +44,13 @@ const NECK = ['nec0', 'nec1', 'nec2', 'nec3', 'nec4', 'nec5'];
 const MOVES = huge(KALD, { breath: 1.1, clips: CLIPS, live, later: [] });
 export const FOES = foes({ [KALD]: { name: 'Kaldurra', title: 'The Hearth of the World', role: 'guardian', acts: [], tall: TALL, r: 1.9, pace: 0, life: 1, stands: 17, blood: 1, rooted: true, voice: KALD, hits: [{ clip: 'atk', range: [-4, 2.4], cd: 4.6, hit: { arc: 120, r: 3.0, knock: 7 } }] } });
 
-// ------------------------------------------------------------------------------------------------ what is drawn here and not built
-/** Her blood, seen through the floor: it comes in from her and runs to the egg. */
-let VEINS; const veins = () => {
-  if (VEINS) return VEINS; const n = 1024, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); let s = 7; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647); g.fillStyle = '#000'; g.fillRect(0, 0, n, n); g.lineCap = 'round';
-  const run = (x, y, a, w, l, d) => { for (let i = 0; i < l; i++) { const to = Math.atan2(n / 2 - y, n / 2 - x); a += (R() - .5) * .62 + between(to, a) * .07; const X = x + C(a) * 11, Y = y + S(a) * 11, r = hyp(X - n / 2, Y - n / 2) / n; if (r < .095) return; for (const [q, v] of [[4.2, .10], [2, .22], [.8, .85]]) { g.strokeStyle = `rgba(255,255,255,${v})`; g.lineWidth = Math.max(.7, w * q); g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); } x = X; y = Y; w *= .985; if (d < 4 && R() < .13) run(x, y, a + (R() < .5 ? -1 : 1) * (.5 + R() * .6), w * .62, l * .55, d + 1); } };
-  for (let i = 0; i < 15; i++) { const a = (i + R() * .5) / 15 * TAU; run(n / 2 + C(a) * n * .49, n / 2 + S(a) * n * .49, a + Math.PI, 4.6 + R() * 3, 44, 0); } VEINS = new THREE.CanvasTexture(c); VEINS.anisotropy = 4; return VEINS;
-};
-/** What one sees in an egg when there is a fire behind it: that is what a fire behind it is for. */
-let CANDLE; const candle = () => {
-  if (CANDLE) return CANDLE; const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#b8480c'; g.fillRect(0, 0, 512, 256); for (const x of [0, 256, 512]) { const q = g.createRadialGradient(x, 130, 10, x, 130, 118); q.addColorStop(0, '#1c0500'); q.addColorStop(.45, '#3a0c02'); q.addColorStop(.62, '#d8701c'); q.addColorStop(1, 'rgba(255,150,50,0)'); g.fillStyle = q; g.fillRect(x - 128, 0, 256, 256); } let s = 3; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647); g.strokeStyle = 'rgba(120,20,4,.55)'; for (let i = 0; i < 26; i++) { let x = R() * 512, y = 20 + R() * 40, a = 1.6; g.lineWidth = 1 + R() * 2; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 14; k++) { a += (R() - .5) * .9; x += C(a) * 8; y += S(a) * 8; g.lineTo(x, y); } g.stroke(); } CANDLE = new THREE.CanvasTexture(c); CANDLE.colorSpace = THREE.SRGBColorSpace; CANDLE.wrapS = THREE.RepeatWrapping; return CANDLE;
-};
+// Two paintings, lit by the original heartbeat and the fire behind the empty shell.
+function hearthMap(name, srgb = false) {
+  const map = new THREE.TextureLoader().load('assets/tex/' + name + '.webp');
+  map.anisotropy = 4;
+  if (srgb) map.colorSpace = THREE.SRGBColorSpace;
+  return map;
+}
 const glowing = (g, map, o = {}) => { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, ...o })); m.frustumCulled = false; m.renderOrder = 2; return m; };
 
 // ------------------------------------------------------------------------------------------------ what she does
@@ -109,11 +105,12 @@ export class Kaldurra extends Seated {
   /** The floor, and what one sees when there is fire behind the egg. */
   floor9(dt) {
     let F = this.F9; const L = this.L, st = this.G.stage; if (!F) {
-      const g = new THREE.RingGeometry(KEEP - .4, ROOM + 1.6, 60, 14).rotateX(-Math.PI / 2), n = g.attributes.position.count, c = new Float32Array(n * 3), r = new Float32Array(n), P = g.attributes.position; for (let i = 0; i < n; i++) r[i] = hyp(P.getX(i), P.getZ(i)); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = glowing(g, veins(), { vertexColors: true }); m.position.set(L.x, .05, L.z); st.S.add(m); F = this.F9 = { kind: 'floor', stays: 1, m, c, r, a: g.attributes.color, end: () => { m.removeFromParent(); g.dispose(); m.material.dispose(); } }; this.mine.add(F);
-      const e = new THREE.SphereGeometry(1, 40, 24), Q = e.attributes.position; for (let i = 0; i < Q.count; i++) { const y = (Q.getY(i) + 1) / 2, f = 1.72 * (1.10 - .26 * y) * 1.02; Q.setXYZ(i, Q.getX(i) * f, y * 4.7 * 1.008 - .01, Q.getZ(i) * f); } const E = glowing(e, candle(), { opacity: 0 }); st.S.add(E); this.E9 = { kind: 'candle', stays: 1, m: E, end: () => { E.removeFromParent(); e.dispose(); E.material.dispose(); } }; this.mine.add(this.E9);
+      const g = new THREE.RingGeometry(KEEP - .4, ROOM + 1.6, 60, 14).rotateX(-Math.PI / 2), n = g.attributes.position.count, c = new Float32Array(n * 3), r = new Float32Array(n), P = g.attributes.position; for (let i = 0; i < n; i++) r[i] = hyp(P.getX(i), P.getZ(i)); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = glowing(g, hearthMap('nest'), { vertexColors: true }); m.position.set(L.x, .05, L.z); st.S.add(m); F = this.F9 = { kind: 'floor', stays: 1, m, c, r, a: g.attributes.color, end: () => { m.removeFromParent(); g.dispose(); m.material.map.dispose(); m.material.dispose(); } }; this.mine.add(F);
+      const e = new THREE.SphereGeometry(1, 40, 24), Q = e.attributes.position; for (let i = 0; i < Q.count; i++) { const y = (Q.getY(i) + 1) / 2, f = 1.72 * (1.10 - .26 * y) * 1.02; Q.setXYZ(i, Q.getX(i) * f, y * 4.7 * 1.008 - .01, Q.getZ(i) * f); } const E = glowing(e, hearthMap('candle', true), { opacity: 0 }); st.S.add(E); this.E9 = { kind: 'candle', stays: 1, m: E, end: () => { E.removeFromParent(); e.dispose(); E.material.map.dispose(); E.material.dispose(); } }; this.mine.add(this.E9);
     }
+    F.m.visible = !!F.m.material.map.image;
     const p = BEAT[Math.min(this.k, 2)], R0 = this.floor + 1, w = R0 * (1 - Math.min(1, this.beat / .52)), dead = 1 - clamp(this.grey * 1.2), base = (.055 + .08 * this.night9) * dead * (this.mode === 'way' ? .6 : 1), top = (.95 + .15 * this.night9) * dead * (1 - .8 * clamp((this.beat - .45) / .3)); for (let i = 0; i < F.r.length; i++) { const r = F.r[i], d = (r - w) / (r > w ? 2.6 : 1.1), v = r > R0 ? 0 : base + top * Math.exp(-d * d); F.c[i * 3] = EMBER[0] * v; F.c[i * 3 + 1] = EMBER[1] * v * (.7 + .42 * v); F.c[i * 3 + 2] = EMBER[2] * v; } F.a.needsUpdate = true; void p;
-    this.warmth += (this.warm - this.warmth) * (1 - Math.exp(-6 * dt)); const E = this.E9.m, e = this.egg; E.visible = this.k < 2 && this.warmth > .01 && !!e?.m; if (E.visible) { E.position.set(e.x, e.y, e.z); E.rotation.set(0, -Math.PI / 4, 0); E.scale.setScalar(e.s); const c = this.warmth * (1.7 + .3 * S(this.t * 17)); E.material.color.setRGB(c, c, c); E.material.opacity = 1; }
+    this.warmth += (this.warm - this.warmth) * (1 - Math.exp(-6 * dt)); const E = this.E9.m, e = this.egg; E.visible = !!E.material.map.image && this.k < 2 && this.warmth > .01 && !!e?.m; if (E.visible) { E.position.set(e.x, e.y, e.z); E.rotation.set(0, -Math.PI / 4, 0); E.scale.setScalar(e.s); const c = this.warmth * (1.7 + .3 * S(this.t * 17)); E.material.color.setRGB(c, c, c); E.material.opacity = 1; }
   }
   pump(dt) {
     const p = this.slow9 || BEAT[Math.min(this.k, 2)] * (this.mode === 'way' ? 1.8 : 1), b0 = this.beat; if (this.still9) { this.beat = Math.min(.99, this.beat + dt / p); } else { this.beat += dt / p; if (this.beat >= 1) { this.beat -= 1; const h = this.G.hero; this.G.sound('heart', h.x, h.z, this.mode === 'way' ? .35 : .5 + .3 * this.night9, .8); } } void b0; const k = Math.exp(-this.beat * 4) * (1 - clamp(this.grey)); this.hot.p = (this.k < 2 ? 18 : 46) + 46 * k; this.hot.y = this.k < 2 ? 1.5 : 3.2; { const q = this.at(Math.PI, this.k < 2 ? .01 : 2.6); this.hot.x = q.x; this.hot.z = q.z; }

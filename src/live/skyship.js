@@ -2,6 +2,7 @@
 // the sky round it by world/heavens.js; who comes over the rail is in data/skyfoes.js and live/pirates.js, what they do in game/skydeeds.js. This is the clock: nine acts, each with a way in, a frame and an end:
 //   aloft · boats · cloud · captain · parley · duel · hooks · reckoner · mooring
 // The ship never moves and the walking grid never tilts: the sky goes by (`run`), the picture rolls (`stage.rock`), and whoever is pushed is pushed by hand. a, b are the measures of the ship (world/skyship.js): b -7 is the far rail.
+import { painted } from '../ui/paint.js';
 import * as THREE from 'three';
 import { Yard } from '../world/shipyard.js';
 import { Heavens } from '../world/heavens.js';
@@ -255,13 +256,14 @@ export class Flight {
     if (this.act === 'mooring' && this.at > 4) return; const tall = h > w, boss = !!this.G.boss, flat = !tall && h < 520, W = tall ? Math.min(210, w * .52) : flat ? w * .225 : Math.min(260, w * .30), X = flat ? w * .312 : tall && boss ? 24 : (w - W) / 2, Y = tall ? (boss ? 84 : 131) : 16 + (boss && !flat ? 84 : 0), n = ACTS.length - 1, k = clamp((this.i + .5 * clamp(this.at / 40)) / n); x.save(); x.globalAlpha = 1 - (this.veilK || 0); x.lineJoin = x.lineCap = 'round';
     // the course: a chart line with a knot for every act, and where we are on it
     x.fillStyle = '#0a0807d0'; x.beginPath(); x.moveTo(X - 11, Y); x.lineTo(X - 2, Y - 9); x.lineTo(X + W + 2, Y - 9); x.lineTo(X + W + 11, Y); x.lineTo(X + W + 2, Y + 9); x.lineTo(X - 2, Y + 9); x.closePath(); x.fill(); x.strokeStyle = '#7a6238'; x.lineWidth = 1.2; x.stroke(); x.strokeStyle = '#4a3b24'; x.lineWidth = 2; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + W, Y); x.stroke(); x.strokeStyle = '#d8963a'; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + W * k, Y); x.stroke(); for (let i = 0; i <= n; i++) { const q = X + W * i / n; x.fillStyle = i <= this.i ? '#ffd98a' : '#8a744c'; x.beginPath(); x.moveTo(q, Y - 3.4); x.lineTo(q + 3, Y); x.lineTo(q, Y + 3.4); x.lineTo(q - 3, Y); x.fill(); }
-    { const q = X + W * k, y = Y - 1.5; x.fillStyle = '#ffe9bc'; x.beginPath(); x.ellipse(q, y - 5.6, 9.5, 4.2, 0, 0, 7); x.fill(); x.beginPath(); x.moveTo(q - 8, y + 1); x.lineTo(q + 9.5, y + .4); x.quadraticCurveTo(q + 6, y + 5.4, q - 5, y + 5); x.closePath(); x.fill(); x.strokeStyle = '#1a120a'; x.lineWidth = 1; x.beginPath(); x.moveTo(q - 4, y - 2); x.lineTo(q - 4, y + 1); x.moveTo(q + 4, y - 2); x.lineTo(q + 4, y + 1); x.stroke(); }
+    painted(x, 'ship', X + W * k, Y - 2, 28);
     // the ropes she still hangs by, when somebody has begun to cut them
     if (this.lift < 4) { for (let i = 0; i < 4; i++) { const q = tall ? X + W + 20 + i * 7 : X + W / 2 - 24 + i * 16, y = tall ? Y - 18 : Y, on = i < this.lift; x.strokeStyle = on ? '#e8c98a' : '#7c2a1a'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(q, y + 13); x.lineTo(q, y + (on ? 24 : 17)); if (!on) { x.moveTo(q + 1.6, y + 21); x.lineTo(q + 1, y + 24); } x.stroke(); } } x.restore(); if (this.act === 'aloft' || this.act === 'mooring' || this.eyeOn?.wide || (this.act === 'parley' && this.eyeOn)) return; const [a, b, s] = this.sealAt(w, h); this.seal(x, a, b, s); this.G.hud?.app.hands?.arm(x, 0, a, b, s);
   }
   seal(x, a, b, s) {
-    const wait = this.gunT / GUNS, on = wait <= 0; x.save(); x.translate(a, b); x.globalAlpha = on ? 1 : .55; this.G.hud.app.hands.disc(x, s); x.fillStyle = x.strokeStyle = on ? '#f0dcb4' : '#8f8067'; const e = s * .5;
-    x.save(); x.rotate(-.30); x.beginPath(); x.moveTo(-e * .95, -e * .34); x.lineTo(e * .85, -e * .22); x.lineTo(e * .85, -e * .32); x.lineTo(e * 1.1, -e * .32); x.lineTo(e * 1.1, e * .22); x.lineTo(e * .85, e * .22); x.lineTo(e * .85, e * .12); x.lineTo(-e * .95, e * .24); x.quadraticCurveTo(-e * 1.25, -e * .05, -e * .95, -e * .34); x.fill(); x.restore(); x.lineWidth = 2.4; x.beginPath(); x.arc(-e * .15, e * .52, e * .40, 0, 7); x.stroke(); x.beginPath(); x.arc(-e * .15, e * .52, 1.6, 0, 7); x.fill(); if (!on) { x.globalAlpha = .9; x.strokeStyle = '#c9a25a'; x.lineWidth = 2.4; x.beginPath(); x.arc(0, 0, s, -Math.PI / 2, -Math.PI / 2 + (1 - wait) * TAU); x.stroke(); } x.restore();
+    const wait = this.gunT / GUNS, on = wait <= 0; x.save(); x.translate(a, b); x.globalAlpha = on ? 1 : .55; this.G.hud.app.hands.disc(x, s);
+    painted(x, 'gun', 0, 0, s * 1.5);
+    if (!on) { x.globalAlpha = .9; x.strokeStyle = '#c9a25a'; x.lineWidth = 2.4; x.beginPath(); x.arc(0, 0, s, -Math.PI / 2, -Math.PI / 2 + (1 - wait) * TAU); x.stroke(); } x.restore();
   }
 }
 const q0 = (b) => (b.men.length ? .35 : 0);

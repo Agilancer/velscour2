@@ -12,7 +12,7 @@ import { DEF } from '../../live/folk.js';
 import { at, CHAIR, CHAINS, FACE } from './plan.js';
 import { FLOOR } from './ground.js';
 import { cloth, person, bodyOf, Holder } from './crew.js';
-import { coatSheet, clothSheet, coatHeld, coatLies, clothHeld, clothLies, between } from './linen.js';
+import { textiles, coatSheet, clothSheet, coatHeld, coatLies, clothHeld, clothLies, between } from './linen.js';
 import { LORD } from './lord.js';
 
 const MAN = 'velscour_man', LISANDRA = 'velscour_lisandra', VANE = 'npc_captain', Z = CHAIR - 7.4, STANDS = [0, Z], THURSDAY = 'Thursdays', esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -90,7 +90,7 @@ export const AFTER = {
   /** Fetched while he still fights: everybody who will be there at the end. */
   gather() {
     if (this.guests) return this.guests; const { G } = this, s = G.hero.save; const by = new Set(this.people.map((p) => p.id)), rest = cloth(s).filter((p) => !by.has(p.id) && p.id !== VANE && p.id !== 'hero' && p.id !== 'folk_lisandra' && p.id !== 'velscour'); this.crowd = new Crowd(this, rest); this.on9 = {};
-    return this.guests = (async () => { await G.wardrobe.fetch(NEEDS); for (const [k, m] of [['man', MAN], ['vane', VANE], ['lis', LISANDRA]]) { const b = await person(G, m, 3, 0, k === 'man' ? { hangs: HAIR } : null); if (this.gone9) { G.wardrobe.give(b); return; } for (const c in OWN) b.rig.learn?.(c, OWN[c]); this.on9[k] = b; } this.ready(12); await this.crowd.fetch(); })().catch((e) => console.warn('the guests:', e.message));
+    return this.guests = (async () => { const [art] = await Promise.all([textiles(), G.wardrobe.fetch(NEEDS)]); this.clothArt = art; for (const [k, m] of [['man', MAN], ['vane', VANE], ['lis', LISANDRA]]) { const b = await person(G, m, 3, 0, k === 'man' ? { hangs: HAIR } : null); if (this.gone9) { G.wardrobe.give(b); return; } for (const c in OWN) b.rig.learn?.(c, OWN[c]); this.on9[k] = b; } this.ready(12); await this.crowd.fetch(); })().catch((e) => console.warn('the guests:', e.message));
   },
   /** He is down. The accounts of any guardian; no blood, no loot, no shout. */
   fell(u) {
@@ -116,7 +116,7 @@ export const AFTER = {
     yield* this.beat(this.short ? 3 : 4.6, undefined); const near = (o = {}) => this.shot({ u: .2, v: Z - .6, y: 1.0, pitch: .44, zoom: .62, tall: 1.05, sec: 99, in: 1.6, out: 1.2, ...o }), names = this.people.filter((q) => q.own).concat(this.crowd.L), page = names.length ? cloth(G.hero.save) : this.people.map((q) => ({ name: q.name, hour: q.hour || q.shout }));
     if (!this.short && !this.skip9) {
       // the hero has carried it up here. The captain says what it is; whoever carries it hands it over: with a finger, or after four seconds by himself
-      vis(O.vane, 1.9, Z - 7.6, FACE + Math.PI); const c9 = this.cloth9 = clothSheet(G.stage.S, names), m9 = O.man, v2 = (y) => [Math.sin(y), Math.cos(y)], A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), D = new THREE.Vector3(); this.give9 = 0; let T9 = 0;
+      vis(O.vane, 1.9, Z - 7.6, FACE + Math.PI); const c9 = this.cloth9 = clothSheet(G.stage.S, names, THURSDAY, this.clothArt?.[1]), m9 = O.man, v2 = (y) => [Math.sin(y), Math.cos(y)], A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), D = new THREE.Vector3(); this.give9 = 0; let T9 = 0;
       const pair = (l, r, x, y, z, yaw, w) => { const s9 = Math.sin(yaw), k9 = Math.cos(yaw); l.set(x + k9 * w + s9 * .34, y, z - s9 * w + k9 * .34); r.set(x - k9 * w + s9 * .34, y, z + s9 * w + k9 * .34); };
       this.linen9 = (dt) => { T9 += dt; pair(A, B, h.x, 1.12, h.z, h.yaw, .30); const y = m9.st.yaw; m9.at('handL', C); m9.at('handR', D); const s9 = Math.sin(y), k9 = Math.cos(y), dx = C.x - m9.st.x, dz = C.z - m9.st.z, side = dx * k9 - dz * s9, fwd = dx * s9 + dz * k9, x9 = m9.st.x - k9 * side + s9 * fwd, z9 = m9.st.z + s9 * side + k9 * fwd, one = this.one9 = (this.one9 ?? 0) + ((this.reads9 ? 1 : 0) - (this.one9 ?? 0)) * Math.min(1, dt * 5); D.lerp(V.set(x9, C.y - .05, z9), one); C.y += .03; D.y += .03 * (1 - one); const g = ease(this.give9), H = clothHeld(A, B, v2(h.yaw), T9), M = clothHeld(C, D, v2(y), T9); c9.put(this.give9 <= 0 ? H : this.give9 >= 1 ? M : (p, a, t, W) => { H(p, -a, t, N3); M(p, a, t, W); W.lerp(N3, 1 - g); W.y += .10 * Math.sin(Math.PI * g); }); };
       near({ sweep: .16, u: .1, v: Z - 1.0, y: .8, zoom: .68 }); this.also(this.walk9(O.vane, 1.15, Z - .75, 2.3, this.toward(1.15, Z - .75, STANDS))); this.also(this.steps9(-.72, Z - 1.42, 1.5, STANDS)); yield* this.beat(5.4, LINES.relief, (k) => { if (k > .55 && !this.gave9) { this.gave9 = true; O.vane.rig.play('c_bows', { hold: true, fade: .9 }); } });
@@ -128,7 +128,7 @@ export const AFTER = {
       S.cloth(false); O.man.rig.play('v_looks', { hold: true, fade: .8 }); near({ sweep: -.16, v: Z - .4, zoom: .50, tall: .92, pitch: .36 }); yield* this.beat(4.2, LINES.thursdays);
     }
     // his knees
-    near({ sweep: -.09, v: Z - .5, y: .35, zoom: .60, pitch: .60, tall: 1.1 }); O.man.rig.play('v_knees', { hold: true, fade: .3 }); this.also(this.turnTo9(O.man, FACE + 1.42, 4.4)); vis(O.lis, -1.9, Z - 6.2, FACE + Math.PI); O.lis.rig.play('l_brings', { hold: true, fade: .01 }); this.coatOn = true; this.coat9 = coatSheet(G.stage.S); this.linenFalls(O.man, O.lis); if (O.vane.root.visible) this.also(this.walk9(O.vane, 2.5, Z - 1.0, 1.1, this.toward(2.5, Z - 1, STANDS)));
+    near({ sweep: -.09, v: Z - .5, y: .35, zoom: .60, pitch: .60, tall: 1.1 }); O.man.rig.play('v_knees', { hold: true, fade: .3 }); this.also(this.turnTo9(O.man, FACE + 1.42, 4.4)); vis(O.lis, -1.9, Z - 6.2, FACE + Math.PI); O.lis.rig.play('l_brings', { hold: true, fade: .01 }); this.coatOn = true; this.coat9 = coatSheet(G.stage.S, this.clothArt?.[0]); this.linenFalls(O.man, O.lis); if (O.vane.root.visible) this.also(this.walk9(O.vane, 2.5, Z - 1.0, 1.1, this.toward(2.5, Z - 1, STANDS)));
     yield* this.beat(this.short ? 4.6 : 5.6, LINES.knees); const mid = () => { const a = O.man.at('chest', W2), x = a.x, z = a.z, q = O.man.at('hips', W2); return this.uv((x + q.x) / 2, (z + q.z) / 2); }, lu = mid(), kn = [lu.u - .05, lu.v + .62];
     near({ sweep: .14, u: lu.u, v: lu.v + .1, y: .45, zoom: .56, pitch: .56, tall: 1.08, in: 2.4 }); this.also((function* (T) { yield* T.walk9(O.lis, lu.u - 1.35, lu.v - .1, 1.9); yield* T.walk9(O.lis, ...kn, 1.2, FACE); }(this))); if (!this.short) yield* this.beat(4.6, LINES.breakfast); else yield* this.beat(2.4, null);
     { const q = at(...kn); Object.assign(O.lis.st, { x: q.x, z: q.z, yaw: FACE, vx: 0, vz: 0 }); } S.say(null); O.lis.rig.play('l_lays', { hold: true, fade: .4 }); yield* this.beat(1.15, null); this.coatOn = false; G.sound('throne_sheet', p.x, p.z, .6, .6); yield* this.beat(.45, null); yield* this.beat(5.6, LINES.coat);

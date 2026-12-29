@@ -52,6 +52,10 @@ No gags with bodies, no smiling guts, nothing sexual, no torture shown for its o
 
 ## How it is made and seen
 
+The painted cells live in `tools/forge/paint.webp`. Run `python tools/forge/fxatlas.py` with Node and ImageMagick 7 available. Its final packing step replaces sixteen masks, then adds the status paintings at 40–55, the soul at 56, the wing at 57 and a brush stroke at 58. Keep the black gutter around each painting for filtering. The brightest colour channel controls coverage.
+
+Use one sign at shoulder height. Stun and terror take precedence over curses. Motion at the feet means a change in movement. Keep the centre free for the weapon and the hit. Timing circles, warnings and the written names on the tablecloth remain live so they match the fight and the campaign.
+
 `src/game/gibs.js` (pieces, meat, jets), `src/render/gore.js` (the map), `src/render/fx.js` (sprites, signs, marks: atlas in `tools/forge/fxatlas.py`), `src/game/vfx.js` (ready-made ones).
 `node tools/review/fx.js /tmp/fx` · `node tools/tests/play.js class=barbarian secs=40 shots=10,20,30 size=390x844`, then look at the floor.
 

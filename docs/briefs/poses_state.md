@@ -168,9 +168,8 @@ Other lessons: `flat: true` presses both boots to the floor and pulls the hips a
 
 **Still open, all small:**
 
-- `shiver`: Vampire fetch .25 s, Lancer push .15 s, Rogue dash .30 s, a tenth of a second each.
 - `glide`: the Ninja's third blow drags the right boot 53 to 66 cm while he winds up (limit 50); the recording (`falling-leaf`) turns on both feet, and every step tried twisted the other ankle by 127 degrees. Another recording would be the cure. (`glide.mjs` says 1 of 17 but exits 0: read its lines.)
-- `door`: Lancer charge and Shield Slam, Dragon Knight fetch, Tail Swipe and Draconic Roar, .08 s each. Asked by name it also measures two hands without a shield: Vampire 7 of 75, Monk 6 of 72, Necromancer 4 of 75, Boomerang Knight 4 of 76. The Vampire's wake (arms crossed as in a coffin) and the Boomerang Knight's prayer (weapons crossed) are meant.
+- `door`: Asked by name it also measures two hands without a shield: Vampire 7 of 75, Monk 6 of 72, Necromancer 4 of 75, Boomerang Knight 4 of 76. The Vampire's wake (arms crossed as in a coffin) and the Boomerang Knight's prayer (weapons crossed) are meant.
 - `stowed`: Paladin ossuarian with pilgrim_shield stands 14.8 cm off his back; reliquary with the same shield, 2.3 cm of cloth through it while he runs (limit 2).
 - `poses`: how much of the weapon is seen beside him is under 45 for a few who hold it close to the body. Look at the picture before you move a weapon for it.
 - Foes: only the mourner was filmed after these changes. `draw` also moves two-handed foes: film them first when you begin on `poses/foes.md`.
@@ -197,4 +196,6 @@ The owner: "Judge the heroes first". Two critics, Viktor Kovalenko (sculpt, join
 
 **Lessons:** a new stand gives every deed a new way home. After changing one run `inside`, `stowed`, `home` and `unique --all`: this time a sword and a spear went through their owners, the Witch's lantern came off her belt and two gestures became alike, and none of it showed in a standing picture. An arm across the breast pulls the mantle, and what hangs on the back with it.
 
-**Still open:** `shiver` Vampire fetch and Rogue dash · `door` Dragon Knight fetch, Tail Swipe, Draconic Roar, .08 s each · `glide` Ninja's third blow 60 cm, Lancer's guard 51 · `poses` eight values under the wish (weapon close to the body: Ranger, Necromancer, Slime Lord, Rogue, Ninja; other hand: Witch, Gunner; bend: Bard) · of the critics' smaller points: armpit and fingers of the Barbarian, the Paladin's baldric, the Vampire's cup hangs upside down when put away, the grip on the Necromancer's and Arcane Sorcerer's wands · `relief.py` and `skins.py` cannot run on this machine.
+**Still open:** `glide` Ninja's third blow 60 cm, Lancer's guard 51 · `poses` eight values under the wish (weapon close to the body: Ranger, Necromancer, Slime Lord, Rogue, Ninja; other hand: Witch, Gunner; bend: Bard) · of the critics' smaller points: armpit and fingers of the Barbarian, the Paladin's baldric, the Vampire's cup hangs upside down when put away, the grip on the Necromancer's and Arcane Sorcerer's wands · `relief.py` and `skins.py` cannot run on this machine.
+
+**Weapon follow-up, 28 December.** The Vampire's rapier has a clearer way out of its sheath, and the Rogue angles the knives apart on dash. The Dragon Knight draws clear, sweeps in front and opens the shield earlier in Draconic Roar and gives Blood Frenzy more space beside the shield. Event times stay the same. Keep the Lancer from #113. `shiver.mjs vampire lancer rogue dragon_knight` is clean. `door.mjs` sees no failed contacts or between-frame crossings in 78 Lancer and 79 Dragon Knight movements.

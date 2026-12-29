@@ -42,6 +42,30 @@ const LIVE = (ms) => wgslFn(`fn live(id: vec3u, P: ptr<storage, array<vec4f>, re
     else if (kind == 1) { p.y = .02; v = vec4f(v.x * .6, -v.y * .42, v.z * .6, v.w); } else { p.y = .02; v = vec4f(v.x * .8, 0., v.z * .8, v.w); } }
   P[i] = p; P[i + 1u] = v; }`, [...LIB, upOf, BEHIND(ms)]);
 
+// Keep the ring's blending order. One bit per slot, a local offset per word and a subtotal per 1024 slots.
+// Only the last pass writes drawIndexedIndirect. There is no readback or CPU guess at the life of a drop on a wall.
+const MASK = wgslFn(`fn swarmMask(id: vec3u, P: ptr<storage, array<vec4f>, read_write>, M: ptr<storage, array<u32>, read_write>, words: u32, used: u32) -> void {
+  if (id.x >= words) { return; }
+  var bits = 0u; let count = min(32u, used - id.x * 32u);
+  for (var j = 0u; j < count; j++) { let i = (id.x * 32u + j) * 3u; if (P[i].w < P[i + 1u].w) { bits |= 1u << j; } }
+  M[id.x] = bits;
+}`);
+const SUM = wgslFn(`fn swarmSum(id: vec3u, M: ptr<storage, array<u32>, read_write>, O: ptr<storage, array<u32>, read_write>, G: ptr<storage, array<u32>, read_write>, words: u32) -> void {
+  let start = id.x * 32u; if (start >= words) { return; }
+  var n = 0u;
+  for (var i = start; i < min(start + 32u, words); i++) { O[i] = n; n += countOneBits(M[i]); }
+  G[id.x] = n;
+}`);
+const GATHER = wgslFn(`fn swarmGather(id: vec3u, M: ptr<storage, array<u32>, read_write>, O: ptr<storage, array<u32>, read_write>, G: ptr<storage, array<u32>, read_write>, I: ptr<storage, array<u32>, read_write>, A: ptr<storage, array<u32>, read_write>, words: u32) -> void {
+  if (id.x >= words) { return; }
+  var bits = M[id.x]; let last = id.x == words - 1u;
+  if (bits == 0u && !last) { return; }
+  var at = O[id.x];
+  for (var i = 0u; i < id.x / 32u; i++) { at += G[i]; }
+  while (bits != 0u) { I[at] = id.x * 32u + firstTrailingBit(bits); bits &= bits - 1u; at++; }
+  if (last) { A[0] = 6u; A[1] = at; A[2] = 0u; A[3] = 0u; A[4] = 0u; }
+}`);
+
 const VERT = (K) => wgslFn(K.ask(`fn swarmV(o: vec3f, p: vec4f, v: vec4f, m: vec4f, k: vec2u, P: mat4x4f, V: mat4x4f, tGrid: ${K.types[0]}, tLights: ${K.types[1]}, uGrid: vec4f, uAmb: vec3f, tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f) -> mat4x4f {
   if (p.w >= v.w) { return mat4x4f(vec4f(2., 2., 2., 1.), vec4f(0.), vec4f(0.), vec4f(0.)); }
   let kind = i32(m.y + .5); let t = p.w / v.w; var q = V * vec4f(p.x, p.y + upOf(tUp, tUp_s, uUp, p.xz).x, p.z, 1.); let w = (V * vec4f(v.xyz, 0.)).xyz; let len = length(w.xy); var size = m.x; if (kind == 4) { size *= 1. + 3. * t; } if (kind == 1) { size *= 1. - .6 * t; }
@@ -62,12 +86,22 @@ const FRAG = wgslFn(`fn swarmF(a: vec4f, c: vec4f, b: vec4f, time: f32) -> vec4f
 
 export class Swarm {
   constructor(R, q, flow, depth) {
-    const cap = this.cap = SIZE[q] || SIZE.mid; this.more = MORE[q] || 5; this.R = R; this.flow = flow; this.head = 0; this.till = 0; this.t = 0; this.list = []; this.all = 0; const u = (v) => uniform(v, 'uint');
+    const cap = this.cap = SIZE[q] || SIZE.mid; this.more = MORE[q] || 5; this.R = R; this.flow = flow; this.head = this.used = 0; this.till = 0; this.t = 0; this.list = []; this.all = 0; const u = (v) => uniform(v, 'uint');
     const P = instancedArray(cap * 3, 'vec4'), K = instancedArray(cap, 'uvec2'), E = this.E = instancedArray(MOST * WIDE, 'vec4'), J = flow ? flow.J : instancedArray(1, 'uint').toAtomic(); this.P = P; this.U = { head: u(0), all: u(0), bursts: u(0), seed: u(1), dt: uniform(0), wind: uniform(0), gap: uniform(0) }; this.gap = 0; const U = this.U, id = globalId;
-    this.born = BORN({ id, P, K, E, head: U.head, cap: u(cap), all: U.all, bursts: U.bursts, seed: U.seed }).computeKernel([64]); this.eye = { VP: uniform(new T.Matrix4()), near: uniform(1), far: uniform(100) }; this.live = LIVE(GPU.samples > 1)({ id, P, J, tDepth: texture(depth), ...this.eye, ...tex('tUp', UP.tUp), uUp: node(UP.uUp), ...tex('tNoise', WORLD.tNoise), n: uniform(flow ? flow.n : 1, 'int'), cap: u(cap), dt: U.dt, time: node(WORLD.uTime), wind: U.wind, gap: U.gap }).computeKernel([64]); this.kernels = [this.born, this.live];
+    this.born = BORN({ id, P, K, E, head: U.head, cap: u(cap), all: U.all, bursts: U.bursts, seed: U.seed }).computeKernel([64]); this.eye = { VP: uniform(new T.Matrix4()), near: uniform(1), far: uniform(100) }; this.limit = u(0); this.live = LIVE(GPU.samples > 1)({ id, P, J, tDepth: texture(depth), ...this.eye, ...tex('tUp', UP.tUp), uUp: node(UP.uUp), ...tex('tNoise', WORLD.tNoise), n: uniform(flow ? flow.n : 1, 'int'), cap: this.limit, dt: U.dt, time: node(WORLD.uTime), wind: U.wind, gap: U.gap }).computeKernel([64]); this.kernels = [this.born, this.live];
     const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = cap; const m = new T.NodeMaterial(); m.name = 'swarm'; m.transparent = true; m.depthWrite = false; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendEquation = T.AddEquation;
-    const see = (b, type, n) => storage(b.value, type, n).toReadOnly(), p = see(P, 'vec4', cap * 3), k = see(K, 'uvec2', cap), i = instanceIndex, lit = lampKit(),      /* views of their own: what is told to be read only is so for everybody */
-      V = VERT(lit)({ o: positionGeometry, p: p.element(i.mul(3)), v: p.element(i.mul(3).add(1)), m: p.element(i.mul(3).add(2)), k: k.element(i), P: cameraProjectionMatrix, V: cameraViewMatrix, tGrid: lit.tGrid, tLights: lit.tLights, uGrid: node(WORLD.uGrid), uAmb: uniform(new T.Vector3(.05, .06, .09)), ...tex('tUp', UP.tUp), uUp: node(UP.uUp) }).toVar('swarmV');
+    // The compact path uses five storage bindings. Smaller devices can still skip the untouched end of the ring.
+    const lim = R.backend.device.limits;
+    let indices;
+    if (GPU.has('compact') && lim.maxStorageBuffersPerShaderStage >= 5 && (lim.maxStorageBuffersInVertexStage ?? 5) >= 5) {
+      const words = this.words = u(0), M = instancedArray(cap / 32, 'uint'), O = instancedArray(cap / 32, 'uint'), G = instancedArray(Math.ceil(cap / 1024), 'uint'), I = instancedArray(cap, 'uint');
+      const draw = new T.IndirectStorageBufferAttribute(new Uint32Array(5), 1), A = storage(draw, 'uint', 5);
+      g.setIndirect(draw); this.indices = I.value; indices = storage(I.value, 'uint', cap).toReadOnly();
+      this.steps = [this.live, MASK({ id, P, M, words, used: this.limit }).computeKernel([32]), SUM({ id, M, O, G, words }).computeKernel([32]), GATHER({ id, M, O, G, I, A, words }).computeKernel([32])];
+      this.kernels.push(...this.steps.slice(1));
+    }
+    const see = (b, type, n) => storage(b.value, type, n).toReadOnly(), p = see(P, 'vec4', cap * 3), k = see(K, 'uvec2', cap), i = indices ? indices.element(instanceIndex).toVar('swarmIndex') : instanceIndex, lit = lampKit(),      /* views of their own: what is told to be read only is so for everybody */
+      V = VERT(lit)({ o: positionGeometry, p: p.element(i.mul(3)), v: p.element(i.mul(3).add(1)), m: p.element(i.mul(3).add(2)), k: k.element(i), P: cameraProjectionMatrix, V: cameraViewMatrix, tGrid: lit.tGrid, tLights: lit.tLights, uGrid: node(WORLD.uGrid), uAmb: uniform(new T.Vector3(.05, .06, .09)), ...tex('tUp', UP.tUp), uUp: node(UP.uUp) }).toVar('swarmVertex');
     m.vertexNode = V.element(0); m.fragmentNode = FRAG({ a: varying(V.element(1), 'sa'), c: varying(V.element(2), 'sc'), b: varying(V.element(3), 'sb'), time: node(WORLD.uTime) }); this.mesh = new T.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 19; this.mesh.visible = false;
   }
   /** A burst asked for in fx.js (`Particles.burst`), once more in fine; what is no blood, spark or ember is let go by. */
@@ -81,10 +115,21 @@ export class Swarm {
   /** The picture just drawn, and from where: what a drop strikes is read out of its depth. */
   saw(C) { const E = this.eye; E.VP.value.multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse); E.near.value = C.near; E.far.value = C.far; }
   update(dt, wind = 0) {
-    this.t += dt; if (GPU.rush) { this.gap += dt; this.list.length = this.all = 0; return; } const { R, U, E, list, cap } = this, on = this.till > this.t; this.mesh.visible = on; if (!on) { list.length = this.all = 0; return; }
-    if (this.gap) { U.gap.value = this.gap; R.compute(this.live, [Math.ceil(cap / 64), 1, 1]); U.gap.value = this.gap = 0; }      // steps were taken without a picture: whoever flew then is that much older
+    this.t += dt; if (GPU.rush) { this.gap += dt; this.list.length = this.all = 0; return; } const { R, U, E, list, cap } = this, on = this.till > this.t; this.mesh.visible = on; if (!on) {
+      // Nothing survived. Reuse the start on the next burst. Only slots born since this reset may be read.
+      this.used = this.head = this.gap = list.length = this.all = 0; return;
+    }
+    if (this.gap) { U.gap.value = this.gap; if (this.used) { this.live.dispatchSize = [Math.ceil(this.used / 64), 1, 1]; R.compute(this.live); } U.gap.value = this.gap = 0; }      // steps were taken without a picture: whoever flew then is that much older
     if (list.length) { const a = E.value.array, two = (v, d) => (v === undefined ? [d, d] : Array.isArray(v) ? v : [v, v]); list.forEach((o, i) => { const d = o.dir || [0, o.up || 1, 0], vy = two(o.vy, 0), r = two(o.r, 0)[1]; a.set([o.x, o.y, o.z, o.from, d[0], d[1], d[2], o.dir ? o.cone ?? .35 : o.up ? -2 : -1, ...o.v, ...vy, ...o.s, ...o.life, ...o.c, two(o.a, 1)[1], o.flat ? -r - 1e-3 : r, o.kind, o.vx || 0, o.vz || 0], i * WIDE * 4); });
-      E.value.needsUpdate = true; U.head.value = this.head; U.all.value = this.all; U.bursts.value = list.length; U.seed.value = Math.random() * 4294967295 >>> 0; R.compute(this.born, [Math.ceil(this.all / 64), 1, 1]); this.head = (this.head + this.all) % cap; list.length = this.all = 0; }
-    U.dt.value = Math.min(dt, .05); U.wind.value = wind; R.compute(this.live, [Math.ceil(cap / 64), 1, 1]);
+      E.value.addUpdateRange(0, list.length * WIDE * 4); E.value.needsUpdate = true; U.head.value = this.head; U.all.value = this.all; U.bursts.value = list.length; U.seed.value = Math.random() * 4294967295 >>> 0; R.compute(this.born, [Math.ceil(this.all / 64), 1, 1]); this.used = Math.min(cap, this.used + this.all); this.head = (this.head + this.all) % cap; list.length = this.all = 0; }
+    U.dt.value = Math.min(dt, .05); U.wind.value = wind;
+    if (!this.used) { this.mesh.visible = false; return; }
+    this.mesh.geometry.instanceCount = this.limit.value = this.used;
+    this.live.dispatchSize = [Math.ceil(this.used / 64), 1, 1];
+    if (!this.steps) { R.compute(this.live); return; }
+    // The mask also bounds the last word, which can still contain old records from a previous fight.
+    const words = this.words.value = Math.ceil(this.used / 32), [, mask, sum, gather] = this.steps;
+    mask.dispatchSize = gather.dispatchSize = [Math.ceil(words / 32), 1, 1]; sum.dispatchSize = [Math.ceil(words / 1024), 1, 1];
+    R.compute(this.steps);
   }
 }

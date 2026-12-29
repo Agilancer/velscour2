@@ -7,6 +7,8 @@
 //   ahead()  compiles what is known to be coming (stage.ready)
 const RATION = 5, KEEP = 600, now = () => performance.now();
 
+// RenderObject's prototype survives the device. Install the wrapper only once and look up the current frame by renderer.
+const frameKeys = new WeakMap(), wrapped = new WeakSet();
 export function smooth(R) {
   const N = R._nodes, P = R._pipelines, proto = R.constructor.prototype, draw = proto._renderObjectDirect, kept = new Map(), coming = []; let left = RATION; R.frameAutoUpdate = false;      // a frame begins when stage.render says so: three's own clock would leave the bones behind whenever two pictures are drawn in one turn of the browser
   const soft = (camera, m) => R.soft && R._currentRenderBundle === null && (camera.isPerspectiveCamera || m.isShadowPassMaterial === true), get = N.getForRender, begin = proto.updateFrame; let gentle = false;
@@ -19,9 +21,9 @@ export function smooth(R) {
   /* what goes before it was ever drawn has claimed nothing: three would let go for it all the same, and the numbers every shader shares (fog, light, time) were destroyed while the rest still drew with them */
   const B = R._bindings, free = B.deleteForRender; B.deleteForRender = function (ro) { if (this.get(ro).initialized === true) free.call(this, ro); else this.delete(ro); };
   /* to know a thing again three writes down all of its material, and that was more than half of what a new thing costs; the pieces of one body are the same words sixteen times. Within one frame they are written once */
-  const O = R._objects, make = O.createRenderObject, words = new Map(); O.createRenderObject = function (...q) {
-    const ro = make.apply(this, q), C = Object.getPrototypeOf(ro), full = C.getMaterialCacheKey; O.createRenderObject = make; C.getMaterialCacheKey = function () {
-      const o = this.object, m = this.material; if (!o.geometry || o.isInstancedMesh || o.isBatchedMesh || o.count > 1) return full.call(this); let L = words.get(m); if (!L) words.set(m, L = new Map());
+  const O = R._objects, make = O.createRenderObject, words = new Map(); frameKeys.set(R, words); O.createRenderObject = function (...q) {
+    const ro = make.apply(this, q), C = Object.getPrototypeOf(ro), full = C.getMaterialCacheKey; O.createRenderObject = make; if (wrapped.has(C)) return ro; wrapped.add(C); C.getMaterialCacheKey = function () {
+      const words = frameKeys.get(this.renderer), o = this.object, m = this.material; if (!words || !o.geometry || o.isInstancedMesh || o.isBatchedMesh || o.count > 1) return full.call(this); let L = words.get(m); if (!L) words.set(m, L = new Map());
       const k = `${m.version}|${this.scene.id}|${this.context.id}|${this.clippingContextCacheKey}|${this.getGeometryCacheKey()}|${!!o.isSkinnedMesh}|${o.receiveShadow}`; let v = L.get(k); if (v === undefined) L.set(k, v = full.call(this)); return v;
     }; return ro;
   };

@@ -11,7 +11,7 @@ export const SPLAT = { drop: 0, spray: 4, burst: 7, pool: 10, smear: 13, foot: 1
 
 export class Gore {
   constructor(R, splats, size = 2048) {
-    this.R = R; this.rt = new THREE.WebGLRenderTarget(size, size, { format: THREE.RGFormat, depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearFilter }); this.held = new Int32Array(N * N * 2).fill(1e6); this.spills = this.count = 0; this.dry = this.due = 0;
+    this.R = R; this.rt = new THREE.WebGLRenderTarget(size, size, { format: GPU.has('flow') ? THREE.RedFormat : THREE.RGFormat, depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearFilter }); this.held = new Int32Array(N * N * 2).fill(1e6); this.spills = this.count = 0; this.dry = this.due = 0;
     WORLD.tGore.value = this.rt.texture; WORLD.uGore.value.set(SPAN, 1 / size, 1, 0); this.cam = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1); const g = this.g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     this.a = new THREE.InstancedBufferAttribute(new Float32Array(CAP * 4), 4).setUsage(THREE.DynamicDrawUsage); this.b = new THREE.InstancedBufferAttribute(new Float32Array(CAP * 4), 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute('a', this.a); g.setAttribute('b', this.b);
     const U = { t: { value: splats } }, most = { depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor };
@@ -23,8 +23,9 @@ export class Gore {
       fragmentShader: 'uniform sampler2D t; varying vec2 u; varying float k; void main(){ float v = texture2D(t, vec2(u.x, 1. - u.y)).r * k; gl_FragColor = vec4(v, v > .04 ? 1. : 0., 0., 1.); }' });
     this.scene = new THREE.Scene(); this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.scene.add(this.mesh);
     this.dryer = new THREE.Mesh(new THREE.PlaneGeometry(2, 2).translate(.5, .5, 0), GPU.on ? GPU.shade({ name: 'dry', uniforms: {}, depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, vert: 'gl_Position = vec4f(position.xy * 2., 0., 1.);', frag: 'gl_FragColor = vec4f(1., .94, 1., 1.);' }) : new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, vertexShader: 'void main(){ gl_Position = vec4(position.xy * 2., 0., 1.); }', fragmentShader: 'void main(){ gl_FragColor = vec4(1., .94, 1., 1.); }' })); this.dryer.frustumCulled = false; this.s2 = new THREE.Scene(); this.s2.add(this.dryer);
-    if (GPU.on) { this.wiper = new THREE.Mesh(this.dryer.geometry, GPU.shade({ name: 'wipe', uniforms: {}, depthTest: false, depthWrite: false, blending: THREE.NoBlending, vert: 'gl_Position = vec4f(position.xy * 2., 0., 1.);', frag: 'gl_FragColor = vec4f(0.);' })); this.wiper.frustumCulled = false; this.s3 = new THREE.Scene(); this.s3.add(this.wiper); }      // WebGPU empties a whole picture or none of it: a corner of it is emptied by drawing nothing over it
-    if (GPU.has('flow')) { this.flow = new GPU.Flow(R, this.rt); WORLD.tGore.value = this.flow.tex; }
+    if (GPU.on && !GPU.has('flow')) { this.wiper = new THREE.Mesh(this.dryer.geometry, GPU.shade({ name: 'wipe', uniforms: {}, depthTest: false, depthWrite: false, blending: THREE.NoBlending, vert: 'gl_Position = vec4f(position.xy * 2., 0., 1.);', frag: 'gl_FragColor = vec4f(0.);' })); this.wiper.frustumCulled = false; this.s3 = new THREE.Scene(); this.s3.add(this.wiper); }      // WebGPU empties a whole picture or none of it: a corner of it is emptied by drawing nothing over it
+    // With flow this target only supplies the new spill's red channel. A black background clears it in the spill pass.
+    if (GPU.has('flow')) { this.scene.background = new THREE.Color(0); this.flow = new GPU.Flow(R, this.rt); WORLD.tGore.value = this.flow.tex; }
   }
   /** Spill some: centre, width and length in metres, turn, tile, 0..1. */
   splat(x, z, w, l = w, turn = Math.random() * 6.28, tile = 0, k = 1) {
@@ -51,7 +52,7 @@ export class Gore {
   run(dt, cx, cz) {
     const { R, held, flow } = this, tx = Math.round(cx / TILE), tz = Math.round(cz / TILE), n = this.count; this.due += dt; if (GPU.rush && tx === this.tx && tz === this.tz && n < 256) return; dt = this.due; this.due = 0; this.tx = tx; this.tz = tz;
     for (let j = tz - 2; j < tz + 2; j++) for (let i = tx - 2; i < tx + 2; i++) { const a = ((i % N) + N) % N, b = ((j % N) + N) % N, o = (b * N + a) * 2; if (held[o] === i && held[o + 1] === j) continue; held[o] = i; held[o + 1] = j; flow.begin(a, b, tx, tz); }
-    if (n) { const old = R.getRenderTarget(), auto = R.autoClear; R.autoClear = false; this.spills = this.count = 0; sendRange(this.a, n * 4); sendRange(this.b, n * 4); this.g.instanceCount = n; this.cam.left = 0; this.cam.right = SPAN; this.cam.top = SPAN; this.cam.bottom = 0; this.cam.updateProjectionMatrix(); R.setRenderTarget(this.rt); R.render(this.s3, this.cam); R.render(this.scene, this.cam); R.setRenderTarget(old); R.autoClear = auto; }
+    if (n) { const old = R.getRenderTarget(); this.spills = this.count = 0; sendRange(this.a, n * 4); sendRange(this.b, n * 4); this.g.instanceCount = n; this.cam.left = 0; this.cam.right = SPAN; this.cam.top = SPAN; this.cam.bottom = 0; this.cam.updateProjectionMatrix(); R.setRenderTarget(this.rt); try { R.render(this.scene, this.cam); } finally { R.setRenderTarget(old); } }
     flow.update(dt, cx, cz, n > 0);
   }
   /** How bloody is it here? A rough answer kept on the side, for skills that drink it. */

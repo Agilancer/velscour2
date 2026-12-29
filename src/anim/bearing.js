@@ -39,7 +39,7 @@ export const BEARING = {
   ranger: {},
   // the owner: "Why is the dragon knight crouching when she walks?" Tall over the rim of her shield, at every pace; the sword's point low and ahead, the elbow at the hip, the scales a hand before the ribs. `poise` has the arms of the stand, where her breast is turned to the right; `stance` those of the walk, where it swings
   dragon_knight: {},
-  ninja: { poise: { kL: [0, 0, -.10], kR: [0, 0, .10] } },
+  ninja: {},
   // every word of hers is in stand/rogue.js and own/rogue.js
   rogue: {},
   // rapier low and forward, the cup before his breast where he can smell it, and a walk like a count
@@ -65,16 +65,16 @@ const BOOTS = { bard: .02 };
 const SOFT = { bard: .36 };
 const STRAIGHT = { };
 /** How he draws breath, in seconds a breath: 5 and more for who is calm, about 4 for who is heavy and wears iron, less for who is quick. `stir`: what he does by himself between two breaths (stir.js) and how often; who leans on a staff has no hand free to weigh it. */
-const AIR = { bard: 3.9, ninja: 3.9 };
-const LEANS = ['scan', 'roll', 'shift'], STIR = { ninja: { every: [8, 13], of: ['scan', 'roll'], s: .7 }, bard: { every: [6, 11], of: LEANS } };
+const AIR = { bard: 3.9 };
+const LEANS = ['scan', 'roll', 'shift'], STIR = { bard: { every: [6, 11], of: LEANS } };
 /** How far a boot may point away from where he looks while he stands, in degrees: further is a dancer. The Paladin keeps his 62: from a boot set straighter, Condemn and Purifying Nova twist his ankle (ankles.mjs). */
 const TOES = 34;
 // How long a step of his walk is against the recording (rig.js, stride), so that nobody patters: a man walks a round of two steps in .9 s when he is quick and in a whole one when he is heavy (tools/tests/pace.mjs). The Barbarian took .63 for it and was quicker on his feet walking than running.
 /** What that comes to for each of them, in leg lengths [walk, run, and how much of it is for the height of the hips], so that already the first step is even: node tools/motion/balance.mjs writes it anew. */
 /** How far each one's hips stay turned and tilted to his left while he walks and runs, in degrees [walk, walk, run, run]: taken out in rig.js (`square`). Written by tools/motion/balance.mjs. */
-const SQUARE = { ranger: [-5, -3.5, 0, 0], wizard: [-2.9, -2, 0, -0.2], necromancer: [6, -3.8, -0.1, 0.7], totem_master: [-5.2, -5.8, 0.1, -0.5], death_knight: [-6, 4.4, 0, -0.2], arcane_sorcerer: [3.8, -5.9, 0, 0], carrion_witch: [-4.8, -3.5, 0, 0], bard: [0.3, 0.4, 0, 0.4], boomerang_knight: [3, 4.9, 0.1, -0.3], lancer: [-4.2, -1.8, 0, 0], dragon_knight: [-9.5, 4.3, -0.1, 0.6], gunner: [-4.2, -1.9, 0, 0.5], monk: [0, 0.2, 0, 0.2], ninja: [-21.6, -3.2, -0.1, 0.6], vampire: [11.2, 6.5, 0, 0.4], barbarian: [0.1, 0.2, -0.1, 0.1], paladin: [-0.1, 0, -0.1, 0], rogue: [-6.8, 3.2, 0, 0], slime_lord: [-0.1, 0, 0, 0.1], dragoon: [0, 0.2, 0, 0.2] };
+const SQUARE = { ranger: [-5, -3.5, 0, 0], wizard: [-2.9, -2, 0, -0.2], necromancer: [6, -3.8, -0.1, 0.7], totem_master: [-5.2, -5.8, 0.1, -0.5], death_knight: [-6, 4.4, 0, -0.2], arcane_sorcerer: [3.8, -5.9, 0, 0], carrion_witch: [-4.8, -3.5, 0, 0], bard: [0.3, 0.4, 0, 0.4], boomerang_knight: [3, 4.9, 0.1, -0.3], lancer: [-4.2, -1.8, 0, 0], dragon_knight: [-9.5, 4.3, -0.1, 0.6], gunner: [-4.2, -1.9, 0, 0.5], monk: [0, 0.2, 0, 0.2], ninja: [-13.2, -2.6, 0, 0.6], vampire: [11.2, 6.5, 0, 0.4], barbarian: [0.1, 0.2, -0.1, 0.1], paladin: [-0.1, 0, -0.1, 0], rogue: [-6.8, 3.2, 0, 0], slime_lord: [-0.1, 0, 0, 0.1], dragoon: [0, 0.2, 0, 0.2] };
 /** Walk and run of those who still wait to be made anew: recordings walked at 1.4 to 2 m/s and run at 4.3 to 5.7, as fast as the game plays them, each step as long as it was. Slower ones look like a film run too fast. Whoever is made anew says it in his own file and leaves this table. */
-const GOES = { bard: ['gait/walk-happy', 'plain/runningb'], ninja: ['plain/walkingb', 'paladin/jog', { track: { walk: .10 } }] };
+const GOES = { bard: ['gait/walk-happy', 'plain/runningb'] };
 // Combat silhouette, in degrees. [turn across the hips, shoulder slope, chin,
 // forward pitch, stride rotation, running pitch]. A buckler leads, a staff plants,
 // paired blades wind up across the planted foot. Directions are relative to the
@@ -84,11 +84,7 @@ const READY = {
   
   
   
-  bard: [-3, -2, 1, 1, 5, 0], 
-  
-  
-  
-  ninja: [2, 1, 0, 1, 3, 0] };
+  bard: [-3, -2, 1, 1, 5, 0] };
 /** A hero's own file with his bearing laid over it. */
 export function bear(k, W) {
   const B = BEARING[k]; if (!B) return W; const M = W.moves || {}, N = B.moves || {}; upright(W);

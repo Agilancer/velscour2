@@ -10,7 +10,7 @@ export default {
   peace: {
     on: 'L', over: .68, boots: { L: [12, -6, 20], R: [15, 11, 20] },
     hips: [0, 6, 6], chest: [-2, -6, -3], head: [3, -4, 1],
-    aL: [.30, -.94, -.16], fL: [.16, -.97, .08], hL: [.12, -.98, .06],
+    aL: [.34, -.93, -.14], fL: [.18, -.97, .06], hL: [.14, -.98, .06],          // the left arm hangs, a hand's breadth out and behind the mace, which hangs down the front of the thigh. Tried and thrown out the same day: the thumb behind the baldric (round 5 asked for it): the forearm stood level before the belly and held nothing
     aR: [.24, -.97, .04], fR: [.04, -.90, .44], hR: [.02, -.94, .34],
     then: { every: [7.4, 2, 4, 2.1], over: .63, hips: [0, 4, 5], chest: [-1, -2, -3], head: [3, 6, 0] },
   },

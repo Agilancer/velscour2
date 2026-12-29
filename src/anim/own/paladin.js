@@ -35,7 +35,7 @@ export default warded({
     back: { y: -.23, roll: 9 }, hip: { at: [-.02, .13], way: [-.95, -.05] },
     stance: { ...EASY, hR: [.02, -.94, .34], aL: [.38, -.92, -.14], fL: [.20, -.97, .02], hL: [.14, -.98, .04], ...fist(74, 34) },          // the left arm hangs behind the haft of the mace and a little out
     poise: poise(11, {}, {}),          // the stand of peace: stand/paladin.js
-    runPose: { aL: [.50, -.86, -.06], fL: [.46, -.52, .72] },          // running, the left arm is carried bent and a hand's breadth out: it pumps past the mace at his hip, not through it
+    runPose: { aL: [.44, -.86, -.24], fL: [.34, -.06, .94] },          // running, the left arm is carried bent and a hand's breadth out: it pumps past the mace at his hip, not through it
     gait: { step: 1, leap: 1, carry: null },
     moves: { idle: ['gait/idle-sword'], walk: { f: 'gait/walk-relaxed', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'paladin/jog', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, fidget: .5, keep: { left: [0, .85, .35] } },          // keep: the arm beside the mace swings only a little, or it goes through the haft at every step (stowed.mjs, ARM)
   },

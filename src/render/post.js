@@ -6,7 +6,12 @@ import { Outline } from './outline.js';
 import { GPU } from './gpu.js';
 
 const VS = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
-const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; const scene = new THREE.Scene(); scene.add(quad); const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+// A single oversized triangle covers the viewport without a diagonal seam
+// where adjacent fragments would run the same filter twice.
+const screen = new THREE.BufferGeometry();
+screen.setAttribute('position', new THREE.Float32BufferAttribute([-1,-1,0, 3,-1,0, -1,3,0], 3));
+screen.setAttribute('uv', new THREE.Float32BufferAttribute([0,0, 2,0, 0,2], 2));
+const triangle = new THREE.Mesh(screen); triangle.frustumCulled = false; const scene = new THREE.Scene(); scene.add(triangle); const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const pass = (name, frag, uniforms) => GPU.on ? GPU.pass(name, uniforms, GPU.samples > 1) : new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'precision highp float; varying vec2 u;\n' + frag, uniforms, depthTest: false, depthWrite: false });
 const NL = 14;
 
@@ -28,6 +33,7 @@ export class Post {
         float nr = min(1., length(uEye - uHero) / 17.); s *= (.55 + .9 * n) * (1. - deep * .7) * nr * nr; s /= 1. + max(0., max(s.r, max(s.g, s.b)) - .05) * 3.2;                      // a glow round the flame, not a coloured pane before the picture
         gl_FragColor = vec4(c + s, 1. - a); }`,
     { ...UP, tDepth: { value: this.main.depthTexture }, tNoise: WORLD.tNoise, uInv: { value: new THREE.Matrix4() }, uEye: WORLD.uEye, uHero: WORLD.uHero, uFogC: { value: new THREE.Color(.02, .025, .04) }, uLow: { value: new THREE.Color(.05, .012, .01) }, uMoon: v3(), uMoonC: v3(), uL: { value: this.L }, uC: { value: this.C }, uF: { value: new THREE.Vector4(1.6, .16, .12, 26) }, uTime: WORLD.uTime, uAir: { value: 1 }, uN: { value: 0 }, uPx: { value: new THREE.Vector2() } });
+    if (GPU.has('batchBloom')) this.bloom = new GPU.Bloom(R);
     if (GPU.has('shafts')) this.shafts = new GPU.Shafts(this);      // light and shade in the mist (gpu/shafts.js)
     if (GPU.on) this.deep = new GPU.Deep(this);      // where things meet, what blood mirrors, hot air (gpu/deep.js)
     this.mDown = pass('down', 'uniform sampler2D t; uniform vec2 px; uniform float first; vec3 s(vec2 o){ vec3 c = texture2D(t, u + o * px).rgb; if (!(c.r + c.g + c.b < 1e5)) c = vec3(0.); c = max(vec3(0.), c); if (first > 0.) { float m = max(c.r, max(c.g, c.b)); c *= smoothstep(.55, 2.2, m); c /= 1. + max(0., m - 12.) * .08; } return c; } void main(){ vec3 a = s(vec2(-2.,2.)), b = s(vec2(0.,2.)), c = s(vec2(2.,2.)), d = s(vec2(-2.,0.)), e = s(vec2(0.)), f = s(vec2(2.,0.)), g = s(vec2(-2.)), h = s(vec2(0.,-2.)), i = s(vec2(2.,-2.)), j = s(vec2(-1.,1.)), k = s(vec2(1.)), l = s(vec2(-1.)), m = s(vec2(1.,-1.)); gl_FragColor = vec4(e * .125 + (a + c + g + i) * .03125 + (b + d + f + h) * .0625 + (j + k + l + m) * .125, 1.); }', { t: { value: null }, px: { value: new THREE.Vector2() }, first: { value: 0 } });
@@ -71,13 +77,40 @@ export class Post {
   size(w, h) { this.w = w; this.h = h; this.main.setSize(w, h); this.lines.size(w, h); this.deep?.size(w, h); const k = this.q.fog; this.fog.setSize(Math.ceil(w / k), Math.ceil(h / k)); this.mFog.uniforms.uPx.value.set(.5 / w, .5 / h); let a = w, b = h; this.chain.forEach((t, i) => { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); t.setSize(a, b); if (i < this.up.length) this.up[i].setSize(a, b); }); this.mOut.uniforms.uAsp.value = w / h; }
   /** A ring that bends the picture: a world point, strength 0..1, how wide it grows (share of the screen height), seconds. */
   wave(x, y, z, k = .6, r = .5, dur = .5) { this.waves.push({ p: new THREE.Vector3(x, y, z), k, r, dur, t: 0 }); if (this.waves.length > 4) this.waves.shift(); }
-  go(mat, target) { quad.material = mat; this.R.setRenderTarget(target); this.R.render(scene, cam); }
+  go(mat, target) {
+    const R = this.R, auto = R.autoClear;
+    triangle.material = mat; R.setRenderTarget(target);
+    // WebGL filters replace every pixel of these colour-only intermediates.
+    // WebGPU still wants loadOp=clear to discard the old attachment contents.
+    if (R.isWebGLRenderer && target && !target.depthBuffer) R.autoClear = false;
+    try { R.render(scene, cam); } finally { R.autoClear = auto; }
+  }
+  filterBloom() {
+    const { chain, up } = this;
+    let src = this.main;
+    for (const dest of chain) {
+      const U = this.mDown.uniforms;
+      U.t.value = src.texture; U.px.value.set(1 / src.width, 1 / src.height);
+      U.first.value = src === this.main ? 1 : 0;
+      this.go(this.mDown, dest); src = dest;
+    }
+    for (let i = up.length - 1; i >= 0; i--) {
+      const U = this.mUp.uniforms;
+      U.t.value = src.texture; U.t2.value = chain[i].texture;
+      U.px.value.set(1 / src.width, 1 / src.height); U.k.value = .95;
+      this.go(this.mUp, up[i]); src = up[i];
+    }
+  }
   render(S, C, lights, dt) {
-    const { R, chain, up, L, C: K } = this; R.setRenderTarget(this.main); R.render(S, C);      // the background clears the scene in the same pass
+    const { R, up, L, C: K } = this; R.setRenderTarget(this.main); R.render(S, C);      // the background clears the scene in the same pass
     const F = this.mFog.uniforms; F.uInv.value.copy(C.matrixWorld); const rise = UP.uUp.value.w; F.uInv.value.elements[13] -= rise; F.uInv.value.multiply(C.projectionMatrixInverse); let n = 0; for (const l of lights.near) { if (n >= NL) break; const s = l.halo ?? 1; if (!s) continue; L[n].set(l.x, l.y + (LIFT.on ? LIFT.at(l.x, l.z) - rise : 0), l.z, l.core ?? .25); const e = l.now * .0042 * s; K[n].set(l.c[0] * e, l.c[1] * e, l.c[2] * e, l.r * .7); n++; } F.uN.value = n; if (!this.shafts?.draw(this.stage, lights)) this.go(this.mFog, this.fog); this.deep?.draw(C);
-    const w0 = this.w, h0 = this.h; let src = this.main.texture, w = w0, h = h0; chain.forEach((t, i) => { const U = this.mDown.uniforms; U.t.value = src; U.px.value.set(1 / w, 1 / h); U.first.value = i ? 0 : 1; this.go(this.mDown, t); src = t.texture; w = t.width; h = t.height; });
-    for (let i = up.length - 1; i >= 0; i--) { const U = this.mUp.uniforms, from = i === up.length - 1 ? chain[i + 1] : up[i + 1]; U.t.value = from.texture; U.t2.value = chain[i].texture; U.px.value.set(1 / from.width, 1 / from.height); U.k.value = .95; this.go(this.mUp, up[i]); }
-    const U = this.mOut.uniforms; U.uMist.value.set(this.fog.width, this.fog.height, C.near, C.far); if (this.deep) { this.deep.heat(C, lights); U.uDeep?.value.set(this.deep.out.width, this.deep.out.height, C.near, C.far); } if (this.lines.draw(R, C, this.main.depthTexture)) U.uLine.value.set(1 / w0, 1 / h0); else U.uLine.value.set(0, 0); U.tBloom.value = up[0].texture; U.tVeil.value = up[Math.min(2, up.length - 1)].texture; this.waves = this.waves.filter((o) => (o.t += dt) < o.dur); for (let i = 0; i < 4; i++) { const o = this.waves[i]; if (!o) { this.W[i].w = 0; continue; } const p = o.v ||= new THREE.Vector3(); p.copy(o.p); p.y += LIFT.at(p.x, p.z); p.project(C); const t = o.t / o.dur; this.W[i].set(p.x * .5 + .5, p.y * .5 + .5, o.r * (1 - (1 - t) ** 2.2), o.k * (1 - t) ** 1.3); }
+    const w0 = this.w, h0 = this.h;
+    if (!this.bloom?.draw(this)) this.filterBloom();
+    const U = this.mOut.uniforms; U.uMist.value.set(this.fog.width, this.fog.height, C.near, C.far); if (this.deep) { this.deep.heat(C, lights); U.uDeep?.value.set(this.deep.out.width, this.deep.out.height, C.near, C.far); } if (this.lines.draw(R, C, this.main.depthTexture)) U.uLine.value.set(1 / w0, 1 / h0); else U.uLine.value.set(0, 0); U.tBloom.value = up[0].texture; U.tVeil.value = up[Math.min(2, up.length - 1)].texture; if (this.waves.length) {
+      let keep = 0;
+      for (const o of this.waves) if ((o.t += dt) < o.dur) this.waves[keep++] = o;
+      this.waves.length = keep;
+    } for (let i = 0; i < 4; i++) { const o = this.waves[i]; if (!o) { this.W[i].w = 0; continue; } const p = o.v ||= new THREE.Vector3(); p.copy(o.p); p.y += LIFT.at(p.x, p.z); p.project(C); const t = o.t / o.dur; this.W[i].set(p.x * .5 + .5, p.y * .5 + .5, o.r * (1 - (1 - t) ** 2.2), o.k * (1 - t) ** 1.3); }
     this.go(this.mOut, null);
   }
 }

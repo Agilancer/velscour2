@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**28 December, tablets.** Auto now scales the capped backing size, measures active play and can recover full resolution. WebGPU batches bloom and shares skeleton data for lamp shadows. Both renderers reuse lighting data and skip depth work on permanent outlines. See [the tablet checks](MOBILE_RENDERING.md#tablet-and-phone-changes).
+
 **Herrington Hollow ravens.** Six routes in `src/data/hollow.js` take the birds out over open ground. `Town.fly` in `src/live/folk.js` steers by the tangent of each route. The rig uses a separate flight pose so wings fold even on the founder's head.
 
 **28 December, skill effects.** The class books still choose the effect and sound. Five Wizard gestures have new keys. In `skills/accents.js`, drawPower tracks the book and weapon, release fires on the existing cast event, and contact answers the first direct hit on that Show. Signatures and ultimates use release without a skill. Combat title calls have been removed. The skill menu keeps the names. `skills/discharge.js` shares moving electrodes and branch roots across the gold, copper, blue and violet strokes. The first seven spare strand slots are reserved for main effects. A full pool sends essential strikes to the beam renderer.
@@ -458,6 +460,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Tablet performance.** The tablet run uses Chromium software graphics. Sustained FPS, Safari device pressure and thermal behaviour on an iPad Air 5 still need a physical run. Auto can soften the 3D image under load. Fixed quality stays fixed.
+
 **Raven routes.** These flights follow the Hollow's fixed layout. Check wing clearance again if the gatehouse, portal or other scenery moves. No physical phone was used for this pass.
 
 **Spell coverage.** The visual comparisons are staged WebGL captures. The CPU tests exercise both the empty and crowded ribbon pools, but do not measure overdraw, frame time or thermal throttling. Check on physical iOS and Android devices in a crowded fight.
@@ -606,6 +610,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi multicast, browser permission prompts an
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**28 December, mobile engine.** Compare `?frames` in Auto with `?frames&q=mid` on the same route. Check recovery after combat, a rotation and backgrounding. Use `?off=batchBloom` to isolate the WebGPU bloom path. Run the [tablet checks](MOBILE_RENDERING.md#repeating-the-tablet-check) after renderer changes.
 
 **28 December, ravens.** Run `node tools/tests/hollow-ravens.mjs` for departures, landings, delayed loading and reuse as a companion. Watch the first bird leave the bone cart at the gate, then look for the one above the founder in the square.
 

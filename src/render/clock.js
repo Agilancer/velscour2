@@ -10,7 +10,9 @@ export class FrameClock {
       const period = 1000 / rate;
       if (rate !== this.rate) this.due = this.last + period;
       this.rate = rate;
-      if (now + .75 < this.due) return 0;      // timestamp rounding
+      // A little jitter either side of vsync should not discard an entire
+      // refresh. Keep the deadline anchored so early ticks cannot accumulate.
+      if (now + 2.25 < this.due) return 0;
       this.due += period;
       if (this.due <= now + .75) this.due = now + period;
     } else this.rate = 0;
@@ -39,5 +41,38 @@ export class FrameMeter {
     const r = this.report;
     this.label.textContent = `${r.renderer} ${r.quality} ${W}×${H}\n${r.fps.toFixed(1)} fps · p95 ${r.p95.toFixed(1)} ms`;
     this.start = now; a.length = 0;
+  }
+}
+
+// Auto on touch devices. Judge elapsed play time, not a fixed number of frames:
+// waiting for 150 frames took ten seconds on a struggling 15 fps tablet.
+// Ignore a single hitch, require sustained headroom to grow, and allow full
+// resolution again after leaving a costly fight. Scales are integer tenths.
+export class MobileResolution {
+  reset() {
+    this.count = this.total = this.worst = this.good = this.slow = 0;
+  }
+  sample(stage, ms, rate) {
+    if (this.rate !== rate || this.w !== stage.w || this.h !== stage.h) {
+      this.rate = rate; this.w = stage.w; this.h = stage.h; this.reset();
+    }
+    this.total += ms; this.count++; this.worst = Math.max(this.worst, ms);
+    if (this.total < 1000 || this.count < 10) return false;
+    const average = (this.total - this.worst) / (this.count - 1);
+    const period = 1000 / rate, scale = Math.round(10 * (stage.scale || 1));
+    this.count = this.total = this.worst = 0;
+    const overloaded = average > period * 1.20;
+    this.good = average < period * 1.045 ? this.good + 1 : 0;
+    this.slow = scale === 6 && average > period * 2.04 ? this.slow + 1 : 0;
+    if (overloaded && scale > 6) {
+      stage.scale = Math.max(6, scale - (average >= period * 2.4 ? 2 : 1)) / 10;
+      stage.size();
+    } else if (this.good >= 8 && scale < 10) {
+      stage.scale = (scale + 1) / 10;
+      this.good = 0; stage.size();
+    }
+    // Keep the existing slow-device hint for the next launch, only after
+    // prolonged trouble at the floor. Never infer it from battery pacing.
+    return rate === 60 && stage.Q.name !== 'low' && this.slow === 24;
   }
 }

@@ -19,3 +19,11 @@ const meter = Object.assign(Object.create(FrameMeter.prototype), { label: {}, ti
 meter.reset(); for (let i = 0; i <= 300; i++) meter.tick(i * 1000 / 60);
 assert.equal(meter.report.fps, 60); meter.tick(6200); meter.tick(10000); assert.equal(meter.report.longest, 3800);
 console.log('ok, 30 refresh and pacing combinations, stalls, resume, rate change and frame meter');
+
+// A 60 Hz display with 2 ms of jitter used to miss 164 callbacks in ten seconds.
+for (const hz of [60, 90, 120, 144]) for (const rate of [60,30]) {
+  const jitter = new FrameClock(0); let n = 0;
+  for (let i=1; i<=10*hz; i++) if (jitter.step(i*1000/hz + 2*Math.sin(2*i), rate)) n++;
+  assert.ok(Math.abs(n - 10*rate) <= 1, 'jitter at '+hz+' Hz, '+rate+' fps gave '+n);
+}
+console.log('ok, jittered displays');

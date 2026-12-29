@@ -1,11 +1,12 @@
 // Count graphics commands during a repeatable burst. This is a workload comparison. Queue waits and scripted updates make it unsuitable for timing.
-//   node tools/tests/renderwork.js [gpu=webgpu|webgl2] [off=compact] [wide] [shot=temple] [frames=5]
+//   node tools/tests/renderwork.js [gpu=webgpu|webgl2] [off=compact] [wide|tablet] [shot=temple] [frames=5]
 //   wide selects the Wizard in the Forsaken Wilds at high quality, landscape. Otherwise use the Paladin in the Ruined Temple on mid.
 const { open, OUT } = require('./lib'), path = require('node:path'), assert = require('node:assert/strict');
 const args = process.argv.slice(2), a = Object.fromEntries(args.map((x) => x.split('='))), wide = args.includes('wide');
-const gpu = a.gpu || 'webgpu', viewport = wide ? { width: 844, height: 390 } : { width: 390, height: 844 };
+const tablet = args.includes('tablet'), gpu = a.gpu || 'webgpu';
+const viewport = tablet ? { width: 1180, height: 820 } : wide ? { width: 844, height: 390 } : { width: 390, height: 844 };
 (async () => {
-  const o = await open({ viewport, touch: true }), p = o.page;
+  const o = await open({ viewport, touch: true, dpr: tablet ? 2 : 1 }), p = o.page;
   try {
     await p.addInitScript(() => {
       let seed = 42, ready;
@@ -17,10 +18,10 @@ const gpu = a.gpu || 'webgpu', viewport = wide ? { width: 844, height: 390 } : {
         type.prototype[name] = function (...args) { stats[name] = (stats[name] || 0) + 1; return fn.apply(this, args); };
       };
       if (window.GPUQueue) {
-        trace(GPUQueue, 'submit'); trace(GPUCommandEncoder, 'beginRenderPass');
+        trace(GPUQueue, 'submit'); trace(GPUQueue, 'writeBuffer'); trace(GPUCommandEncoder, 'beginRenderPass');
         trace(GPURenderPassEncoder, 'drawIndexedIndirect');
       }
-      trace(WebGL2RenderingContext, 'clear');
+      trace(WebGL2RenderingContext, 'clear'); trace(WebGL2RenderingContext, 'texSubImage2D');
     });
     const scene = wide ? 'class=wizard&q=high&area=forsaken_wilds' : 'class=paladin&q=mid&area=ruined_temple';
     await p.goto(o.url + `?go&whole&noquests&noway&seed=3&lvl=12&${scene}&gpu=${gpu}&off=${a.off || ''}`);
@@ -37,7 +38,7 @@ const gpu = a.gpu || 'webgpu', viewport = wide ? { width: 844, height: 390 } : {
       for (let i = 0; i < frames; i++) {
         window.stats = {}; step(1 / 60); S.render(1 / 60); APP.hud.frame(1 / 60);
         if (D) await D.queue.onSubmittedWorkDone();
-        work.push({ ...window.stats }); await new Promise(requestAnimationFrame);
+        work.push({ ...window.stats, draws: R.info.render.drawCalls ?? R.info.render.calls }); await new Promise(requestAnimationFrame);
       }
       const instances = sw?.indices ? new Uint32Array(await R.getArrayBufferAsync(sw.mesh.geometry.indirect))[1] : sw?.mesh.geometry.instanceCount;
       return { area: G.place.id, enemies: G.foes.length, x: G.hero.x, z: G.hero.z, width: S.post.w, height: S.post.h, work, instances, capacity: sw?.cap };

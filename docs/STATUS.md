@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**[Tablet and phone rendering](MOBILE_RENDERING.md#tablet-and-phone-changes)** uses the actual capped size for Auto. Fixed presets keep their backing sizes. WebGPU batches bloom, and WebGL2 skips redundant filter clears. A failed WebGPU start can hand off to WebGL2 even with storage blocked. The software renderer checks do not establish iPad FPS.
+
 **[LAN co-op](LAN.md)** supports a desktop host and seven guests. Guests retain XP and gold, with the host leading the campaign. Encrypted character transfers and resource caching controls are on the title screen. Physical Wi-Fi and scripted encounter coverage remain to be checked.
 
 The way in (title, hall of twenty heroes), a map of 13 lands, and **twenty-four of its 235 areas** (the whole Hollow Vale and five beyond it), each rolled from a seed and walked through on auto-play: the Ruined Temple, Gallows Road, the Weeping Orchard, Thornwood Barrow, the Forsaken Wilds, the Charnel Vaults,

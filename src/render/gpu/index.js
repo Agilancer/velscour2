@@ -9,6 +9,7 @@ import * as T from 'three/webgpu';
 import * as tsl from 'three/tsl';
 import { node } from './lib.js';
 import { post } from './post.js';
+import { Bloom } from './bloom.js';
 import { surface, lifted } from './surface.js';
 import { shade } from './shade.js';
 import { Flow } from './flow.js';
@@ -27,8 +28,9 @@ const device = async (selected) => {
   const adapter = selected || await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!adapter) throw new Error('no adapter'); return adapter.requestDevice({ requiredFeatures: WANT.filter((f) => adapter.features.has(f)), requiredLimits: { maxVertexBuffers: adapter.limits.maxVertexBuffers, maxVertexAttributes: adapter.limits.maxVertexAttributes } });      // a herd of many has seven buffers for each point; eight are promised
 };
 export async function renderer(canvas, adapter) {
-  const R = new T.WebGPURenderer({ canvas, device: await device(adapter), antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R._getFallback = null;      // three would quietly go on with a WebGL2 of its own; ours is the better one, and the reason is worth knowing
-  try { await R.init(); R.clear(); /* the canvas is only taken at the first picture: if that fails, then here */ } catch (e) { e.taken = true; throw e; } return smooth(R);      // taken: this canvas can no longer serve WebGL2 (gpu.js)
+  const D = await device(adapter);
+  const R = new T.WebGPURenderer({ canvas, device: D, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); R._getFallback = null;      // three would quietly go on with a WebGL2 of its own; ours is the better one, and the reason is worth knowing
+  try { await R.init(); R.clear(); /* the canvas is only taken at the first picture: if that fails, then here */ return smooth(R); } catch (e) { D.destroy(); e.taken = true; throw e; }      // taken: this canvas can no longer serve WebGL2 (gpu.js)
 }
 
 /** The card is gone (a driver that fell over, a laptop that changed cards): the same renderer on the same canvas gets a new one. All it had on the old card is forgotten, and made anew from what the game still holds as soon as it is
@@ -46,4 +48,4 @@ async function revive(R) {
 /** What metal mirrors is taken from a ball of sky: the twin of the one in stage.js. */
 const sky = (M) => { const m = new T.NodeMaterial(); m.side = T.BackSide; const a = new T.Color(M.sky), b = new T.Color(M.ground); m.fragmentNode = tsl.vec4(tsl.mix(tsl.vec3(b.r, b.g, b.b).mul(.5), tsl.vec3(a.r, a.g, a.b).mul(1.5), tsl.smoothstep(-.15, .6, tsl.positionLocal.normalize().y)), 1); return m; };
 
-export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted, ahead, revive, Cluster, Cast, Shafts, Deep, squeeze, again, Flow, Swarm, Cull };
+export const KIT = { T, tsl, node, pass: post, sky, surface, shade, outline, lifted, ahead, revive, Cluster, Cast, Shafts, Deep, Bloom, squeeze, again, Flow, Swarm, Cull };

@@ -4,12 +4,57 @@
 
 ## Following a frame
 
-1. `src/main.js` calls `render/gpu.js` before constructing the stage. Automatic selection excludes software adapters. `render/gpu/index.js` uses the selected adapter to request a device with supported optional features. The engine uses the vendored Three.js WebGPU renderer with its own WGSL shaders. The fallback uses Three's WebGL2 renderer and GLSL. Both consume the same lighting, surface and animation state. A failed initialization after taking the canvas needs a fresh canvas on reload.
-2. Input still polls on every animation callback. `render/clock.js` carries the fractional deadline between callbacks at 60 on phones and 30 in battery mode. A late frame cannot trigger a burst, and hidden time and loading are excluded. Desktop smooth mode follows the display. The simulation keeps the existing 100 ms safety limit. Automatic resolution and device profiles are unchanged.
+1. `src/main.js` calls `render/gpu.js` before constructing the stage. Automatic selection excludes software adapters. `render/gpu/index.js` uses the selected adapter to request a device with supported optional features. The engine uses the vendored Three.js WebGPU renderer with its own WGSL shaders. The fallback uses Three's WebGL2 renderer and GLSL. Both consume the same lighting, surface and animation state. If initialization fails after taking the canvas, the page swaps in a fresh canvas before binding input and starting WebGL2. This works even when storage is blocked.
+2. Input still polls on every animation callback. `render/clock.js` carries the fractional deadline between callbacks at 60 on phones and 30 in battery mode. A late frame cannot trigger a burst, and hidden time and loading are excluded. Desktop smooth mode follows the display. The simulation keeps the existing 100 ms safety limit. The Auto controller on mobile measures active play in one-second windows. Fixed quality and the desktop resolution controller are independent.
 3. The game updates actors, rigs, scenery and camera. `render/stage.js` advances lights, particles and the persistent blood map. WebGPU computes the 4 × 4 rolling floor window in one dispatch per change, one Z slice per tile. Stamps clear the transient R8 attachment in their own render pass. The persistent liquid stays in its separate storage texture. WebGL2 retains its two-channel accumulation map.
 4. WebGPU collects the indices of live sparks, drops, ash and embers. A mask covers 32 slots, a local scan covers 32 masks, then the gather adds the totals of earlier groups and emits an indexed indirect draw. This keeps the ring's slot order for alpha blending. No queue wait or readback occurs in play. Before the first wrap, only slots used in this fight need simulation. An idle ring starts from zero. Three extra compute dispatches trade against vertex work and carry a cost in dense scenes. Compare with `?off=compact` to measure that trade on a device. This switch still skips the untouched tail.
 5. The stage updates world transforms once for local shadows and the scene, then prepares clustered lamps. WebGPU also has prop culling and shadow work on the GPU. The WebGL2 path uses the shared light grid. Both draw the scene and depth, mist, bloom pyramid, silhouettes and final grade. WebGPU adds shafts, depth-based contact darkening, heat and temporal reconstruction as enabled. With reflections off the two contact buffers carry one 16-bit float per pixel. With `?on=mirror` they keep four. The half-resolution dimensions, filter and sampling pattern stay the same.
 6. The final grade rolls dark values smoothly into black. Lit edges on characters take more of the local sky colour. Both paths use the existing passes, textures and lights. No additional full-screen layer is needed. The HUD and touch controls are separate from the 3D backing size.
+
+## Tablet and phone changes
+
+At 1180 × 820 CSS pixels and DPR 2, Medium already starts at the 750,000-pixel limit. The old code applied the scale to DPR 1.35 before clamping to the limit. The effective image stayed at 1039 × 722 through the first three reductions. Apply the limit first. Controls, the HUD and camera aspect use the same CSS dimensions at every step.
+
+| Auto scale | Previous backing size | Current backing size |
+|---|---:|---:|
+| 1.0 | 1039 × 722 | 1039 × 722 |
+| 0.9 | 1039 × 722 | 935 × 650 |
+| 0.8 | 1039 × 722 | 831 × 578 |
+| 0.7 | 1039 × 722 | 727 × 505 |
+| 0.6 | 956 × 664 | 623 × 433 |
+
+Automatic resolution trades 3D sharpness for fewer pixels during sustained overload. The class, texture limit, shadow quality, particle limits and number of samples stay fixed. A one-second window drops its single worst interval. Above 120% of budget, reduce by one tenth, or two at 240% and above. Eight consecutive windows within 4.5% of budget allow one step up. The threshold follows the selected 60 or 30 Hz mode. Pause, loading, orientation and pace changes discard old samples. Battery mode cannot set the persistent slow-device hint. A fixed quality in Settings or a query such as `?q=mid` bypasses the controller.
+
+The engine also reduces work at fixed quality.
+
+- One triangle covers the screen for post-processing. WebGL2 omits clears only on colour-only filter targets whose pixels are fully overwritten. WebGPU keeps the attachment clear operation.
+- On WebGPU the bloom passes share one encoder and one submission. The shaders, target dimensions and half-float textures are shared with the individual passes, which run until the pipelines are ready. Use `?off=batchBloom` to compare. Replacing the device rebuilds the pipelines. Resizing replaces the texture views. The grade shares the centre depth between fog and contact shadows.
+- WebGL2 reuses the light grid while the ordered footprints and grid origin stay fixed. Light data can change independently. WebGPU updates the lamp buffer for a shadow fade without re-sorting the cells. A new device always receives the initial data.
+- Local shadows share bone matrices across meshes using the same skeleton. Hiding or removing a static caster invalidates the layer. Always-visible outlines skip the occlusion calculation. Unused outline materials expire during long sessions.
+
+### Repeating the tablet check
+
+Run `node tools/tests/renderwork.js tablet gpu=webgpu` and repeat with `gpu=webgl2`. Use the same test script for both builds. This is the level 12 Paladin in the Ruined Temple at seed 3, 120 steps, five submitted pictures and a synthetic burst of 384 WebGPU particles. The browser uses touch, 1180 × 820, DPR 2 and fixed Medium. Counters include initialization on the first measured frame. Draw counts include the native bloom triangles. Compare each renderer against its own baseline.
+
+Run `node tools/tests/tablet.mjs`, `clock.mjs`, `lamps.mjs` and `fallback.mjs` in the same test directory for sizing, timing, lighting and simulated startup failures. `node tools/tests/bloom.js` reads every level of the two bloom paths. `node tools/tests/outlines.js gpu=webgpu q=mid` checks visible and occluded silhouettes. Repeat with WebGL2 and Low.
+
+### Fixed-size results on 28 December
+
+Chromium 149 with SwiftShader, using the workload above. Both runs had 23 enemies, matching hero coordinates and a 1039 × 722 backing image. The original source was `e50f998`. The WebGPU comparison ran before the subsequent fix for a caster that briefly disappears between scene scans. The WebGL2 comparison included the later Herrington Hollow raven update from `c821d60`. The route is in the Temple. These counts measure submitted work. They cannot predict Safari FPS, power use or heat.
+
+| Renderer and interval | Counter | Before | After |
+|---|---|---:|---:|
+| WebGPU, five frames | Queue submissions | 113 | 73 |
+| WebGPU, five frames | Buffer writes | 939 | 874 |
+| WebGPU, five frames | Render passes | 123 | 123 |
+| WebGPU, five frames | Draw calls reported by Three plus native bloom | 389 | 390 |
+| WebGL2, frames 2 to 5 | Clears | 54 | 14 |
+| WebGL2, frames 2 to 5 | Draw calls | 364 | 364 |
+| WebGL2, frames 2 to 5 | Texture subimage updates | 104 | 104 |
+
+WebGL2 began on different halves of the alternating moon-shadow cycle. All five frames recorded 67 and 18 clears, and 433 and 472 draws. Excluding the first frame gives two shadow refreshes per run. On WebGPU the first two frames differed by one draw in total as resources became available. The remaining three had the same draw counts. Every frame saved eight submissions. There were 384 live WebGPU particle instances at the last draw in both runs.
+
+The separate bloom readback compared all nine levels at 127 × 81, 80 × 128, back at 127 × 81 and after device replacement. Maximum absolute difference was zero in this fixture. The full-scene screenshots include live HUD and particle timing and are not pixel-identical.
 
 ## From bytes on disk to samples on the GPU
 

@@ -1,4 +1,5 @@
 // The twins of post.js: lit fog, bloom down and up, and the grade. Same names, same arithmetic; read post.js for what each line is for.
+import { down, up } from './bloom.js';
 import * as T from 'three/webgpu';
 import { wgslFn, uv, vec4, positionGeometry, screenCoordinate } from 'three/tsl';
 import { LIB, upOf, node, tex, plain } from './lib.js';
@@ -29,7 +30,12 @@ const MOONLIT = (S) => ` ${DITHER} { let hi = 3.4 + du; var t0 = 0.; if (d.y < 0
 const LAMPLIT = (S) => ` var lit = 1.; if (uOwn[i].x > .5) { let sl = i32(uOwn[i].x) - 1; let D = 1. / k; let g0 = atan(-b * k); let g1 = atan((L - b) * k); lit = 0.; for (var j = 0; j < ${S.steps[0]}; j++) { let t = b + D * tan(mix(g0, g1, (f32(j) + dj) / ${S.steps[0]}.)); lit += lampSeen(tCast, tCast_s, uAt[sl], sl * 5, d * t - o); } lit = mix(1., lit / ${S.steps[0]}., uOwn[i].y); }`;
 const SOFT = twice((ms) => wgslFn(`fn soft(u: vec2f, t: texture_2d<f32>, t_s: sampler, tDepth: ${D(ms)}, uPx: vec2f, uNear: vec4f) -> vec4f {
   let n = uNear.z; let f = uNear.w; let z = n * f / (f - (f - n) * zAt(tDepth, u - uPx)); var c = vec4f(0.); var w = 0.;
-  for (var y = 0; y < 4; y++) { for (var x = 0; x < 4; x++) { let p = u + (vec2f(f32(x), f32(y)) - 2.) * uNear.xy; let q = n * f / (f - (f - n) * zAt(tDepth, p - uPx)); let k = 1e-3 + exp(-abs(q - z) * 5. / (1. + z * .06)); c += rt(t, t_s, p) * k; w += k; } } return c / w; }`, [...LIB, zAt(ms)]));
+  for (var y = 0; y < 4; y++) { for (var x = 0; x < 4; x++) { let p = u + (vec2f(f32(x), f32(y)) - 2.) * uNear.xy; var k = 1.001;
+    if (x != 2 || y != 2) {
+      let q = n * f / (f - (f - n) * zAt(tDepth, p - uPx));
+      k = 1e-3 + exp(-abs(q - z) * 5. / (1. + z * .06));
+    }
+    c += rt(t, t_s, p) * k; w += k; } } return c / w; }`, [...LIB, zAt(ms)]));
 
 /** Where things meet (alpha: the light that is left) and what a pool of blood mirrors (colour). See deep.js. */
 const deepOf = (S) => wgslFn(`fn deep(u: vec2f, fc: vec2f, tMain: texture_2d<f32>, tMain_s: sampler, tDepth: ${D(S.ms)}, tGore: texture_2d<f32>, tGore_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, tUp: texture_2d<f32>, tUp_s: sampler, uUp: vec4f, uGore: vec4f, uInv: mat4x4f, uVP: mat4x4f, uEye: vec3f, uPx: vec2f, uNear: vec4f, uTime: f32, uN: i32, uL: array<vec4f, ${NL}>, uC: array<vec4f, ${NL}>) -> vec4f {
@@ -47,18 +53,11 @@ const deepOf = (S) => wgslFn(`fn deep(u: vec2f, fc: vec2f, tMain: texture_2d<f32
   return ${S.steps ? 'vec4f(c, ao)' : 'vec4f(ao)'}; }`, [...LIB, zAt(S.ms), upOf, backTo]);
 const backTo = wgslFn('fn backTo(m: mat4x4f, u: vec2f, z: f32) -> vec3f { let h = m * vec4f(u * 2. - 1., z, 1.); return h.xyz / h.w; }');
 
-const DOWN = wgslFn(`fn down(u: vec2f, t: texture_2d<f32>, t_s: sampler, px: vec2f, first: f32) -> vec4f {
-  var O = array<vec3f, 13>(vec3f(-2., 2., .03125), vec3f(0., 2., .0625), vec3f(2., 2., .03125), vec3f(-2., 0., .0625), vec3f(0., 0., .125), vec3f(2., 0., .0625), vec3f(-2., -2., .03125), vec3f(0., -2., .0625), vec3f(2., -2., .03125), vec3f(-1., 1., .125), vec3f(1., 1., .125), vec3f(-1., -1., .125), vec3f(1., -1., .125));
-  var o = vec3f(0.); for (var i = 0; i < 13; i++) { var c = rt(t, t_s, u + O[i].xy * px).rgb; if (!(c.r + c.g + c.b < 1e5)) { c = vec3f(0.); } c = max(vec3f(0.), c); if (first > 0.) { let m = max(c.r, max(c.g, c.b)); c *= ss(.55, 2.2, m); c /= 1. + max(0., m - 12.) * .08; } o += c * O[i].z; }
-  return vec4f(o, 1.); }`, LIB);
-
-const UP = wgslFn(`fn up(u: vec2f, t: texture_2d<f32>, t_s: sampler, t2: texture_2d<f32>, t2_s: sampler, px: vec2f, k: f32) -> vec4f {
-  var c = rt(t, t_s, u).rgb * 4.; for (var i = -1; i < 2; i += 2) { let f = f32(i); c += rt(t, t_s, u + vec2f(f, 0.) * px).rgb * 2. + rt(t, t_s, u + vec2f(0., f) * px).rgb * 2. + rt(t, t_s, u + vec2f(f, 1.) * px).rgb + rt(t, t_s, u + vec2f(f, -1.) * px).rgb; }
-  return vec4f(c / 16. * k + rt(t2, t2_s, u).rgb, 1.); }`, LIB);
+const DOWN = wgslFn(down, LIB), UP = wgslFn(up, LIB);
 
 const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} ${!!X.mirror} ${X.hot || 0}`; if (outs.has(key)) return outs.get(key); const f = grade(ms, X); outs.set(key, f); return f; }, grade = (ms, X) => { const far = wgslFn(`fn far(t: ${D(ms)}, p: vec2f, m: vec4f) -> f32 { return m.z * m.w / (m.w - (m.w - m.z) * zAt(t, p)); }`, [zAt(ms)]),
-  mist = wgslFn(`fn mist(tFog: texture_2d<f32>, tFog_s: sampler, tDepth: ${D(ms)}, p: vec2f, uMist: vec4f, uPx: vec2f) -> vec4f {
-  let b = (floor(p * uMist.xy - .5) + .5) / uMist.xy; let s = 1. / uMist.xy; var q = b; let z = far(tDepth, p, uMist); let d = abs(vec4f(far(tDepth, b - uPx, uMist), far(tDepth, b + vec2f(s.x, 0.) - uPx, uMist), far(tDepth, b + vec2f(0., s.y) - uPx, uMist), far(tDepth, b + s - uPx, uMist)) - z); let n = min(min(d.x, d.y), min(d.z, d.w)); if (max(max(d.x, d.y), max(d.z, d.w)) < .05 * z) { return rt(tFog, tFog_s, p); }
+  mist = wgslFn(`fn mist(tFog: texture_2d<f32>, tFog_s: sampler, tDepth: ${D(ms)}, p: vec2f, uMist: vec4f, uPx: vec2f, z: f32) -> vec4f {
+  let b = (floor(p * uMist.xy - .5) + .5) / uMist.xy; let s = 1. / uMist.xy; var q = b; let d = abs(vec4f(far(tDepth, b - uPx, uMist), far(tDepth, b + vec2f(s.x, 0.) - uPx, uMist), far(tDepth, b + vec2f(0., s.y) - uPx, uMist), far(tDepth, b + s - uPx, uMist)) - z); let n = min(min(d.x, d.y), min(d.z, d.w)); if (max(max(d.x, d.y), max(d.z, d.w)) < .05 * z) { return rt(tFog, tFog_s, p); }
   if (n == d.y) { q.x += s.x; } else if (n == d.z) { q.y += s.y; } else if (n == d.w) { q += s; } return rt(tFog, tFog_s, q); }`, [...LIB, far]);
   const peak = wgslFn(`fn peak(a: vec4f) -> f32 { return max(a.r, max(a.g, a.b)); }`);
   const brighter = wgslFn(`fn brighter(a: vec4f, b: vec4f) -> vec4f { return select(b, a, peak(a) >= peak(b)); }`, [peak]);
@@ -68,7 +67,7 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
   for (var i = 0; i < 4; i++) { let q = W[i]; if (q.w <= 0.) { continue; } var d = p - q.xy; d.x *= uAsp; let r = length(d); let k = (r - q.z) / .07; let w = exp(-k * k) * q.w; p -= normalize(d + 1e-5) * w * edge * .035 * vec2f(1. / uAsp, 1.); }
   if (uHeat.x > 0.) { p += (textureSampleLevel(tNoise, tNoise_s, vec2f(u.x * 2.4 * uAsp, u.y * 2.4 - uTime * .35), 0.).rg - .5) * .006 * uHeat.x; }
   ${X.hot ? `for (var i = 0; i < ${X.hot}; i++) { let q = uHot[i]; if (q.w <= 0.) { continue; } let e = (u - q.xy) * vec2f(uAsp, 1.) / q.z; if (abs(e.x) > 1. || e.y < -.2 || e.y > 2.2) { continue; } let w = exp(-e.x * e.x * 6. / (.35 + .4 * max(0., e.y))) * ss(-.2, .25, e.y) * (1. - ss(.7, 2.2, e.y)) * floor(q.w) / 64.; p += (textureSampleLevel(tNoise, tNoise_s, vec2f(e.x * .32 + fract(q.w) * 7., e.y * .20 - uTime * .55), 0.).rg - .5) * w * q.z * vec2f(.12 / uAsp, .07); }` : ''}
-  let ab = uAb * dot(c, c); let m = vec3f(rt(tMain, tMain_s, p + c * ab).r, rt(tMain, tMain_s, p).g, rt(tMain, tMain_s, p - c * ab).b); let f = mist(tFog, tFog_s, tDepth, p, uMist, uPx); var m1 = max(vec3f(0.), m); ${X.deep ? '{ let raw = mist(tDeep, tDeep_s, tDepth, p, uDeep, uPx); let q = ' + (X.mirror ? 'raw' : 'vec4f(0., 0., 0., raw.r)') + '; let br = max(m1.r, max(m1.g, m1.b)); m1 = m1 * mix(q.a, 1., max(ss(.35, 2.2, br), .6 * (1. - ss(.02, .12, br)))) + q.rgb; }' : ''} var h = m1 * f.a + f.rgb + rt(tBloom, tBloom_s, p).rgb * uBloom;
+  let ab = uAb * dot(c, c); let m = vec3f(rt(tMain, tMain_s, p + c * ab).r, rt(tMain, tMain_s, p).g, rt(tMain, tMain_s, p - c * ab).b); let z = far(tDepth, p, uMist); let f = mist(tFog, tFog_s, tDepth, p, uMist, uPx, z); var m1 = max(vec3f(0.), m); ${X.deep ? '{ let raw = mist(tDeep, tDeep_s, tDepth, p, uDeep, uPx, z); let q = ' + (X.mirror ? 'raw' : 'vec4f(0., 0., 0., raw.r)') + '; let br = max(m1.r, max(m1.g, m1.b)); m1 = m1 * mix(q.a, 1., max(ss(.35, 2.2, br), .6 * (1. - ss(.02, .12, br)))) + q.rgb; }' : ''} var h = m1 * f.a + f.rgb + rt(tBloom, tBloom_s, p).rgb * uBloom;
   let vl = rt(tVeil, tVeil_s, p).rgb; let veil = max(vl.r, max(vl.g, vl.b)) * .7 + dot(vl, vec3f(.1)); h /= 1. + max(0., veil - .16) * uVeil;
   let vg = 1. - ss(.32, 1.05, length(c * vec2f(mix(1., uAsp, .35), 1.) * 1.35)) * .62; h *= vg * uExp; let mx = max(h.r, max(h.g, h.b)); if (mx > 1.5) { h *= (1.5 + (1. - exp((1.5 - mx) / 4.)) * 2.4) / mx; }
   var x = h; let A = mat3x3f(.59719, .07600, .02840, .35458, .90834, .13383, .04823, .01566, .83777); let B = mat3x3f(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); x = A * x; x = (x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081); x = clamp(B * x, vec3f(0.), vec3f(1.));
@@ -90,7 +89,7 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
       x = mix(x, o.rgb / k, ink);
     }
   }
-  let g = fract(sin(dot(fc + fract(uTime) * 61., vec2f(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); return vec4f(x * uFade, 1.); }`, [...LIB, mist, peak, brighter]); };
+  let g = fract(sin(dot(fc + fract(uTime) * 61., vec2f(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); return vec4f(x * uFade, 1.); }`, [...LIB, far, mist, peak, brighter]); };
 
 const BUILD = {
   fog: (U, ms) => FOG(ms)({ u: uv(), tDepth: node(U.tDepth), ...tex('tNoise', U.tNoise), ...tex('tUp', U.tUp), uL: node(U.uL), uC: node(U.uC), ...plain(U, ['uN']) }),

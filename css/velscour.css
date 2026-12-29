@@ -6,7 +6,13 @@
 .lord p { margin: 5px 0 0; font: 600 clamp(26px, 2.7vw, 36px)/1.06 'Grenze Gotisch', serif; font-variant-ligatures: none; letter-spacing: .012em; color: transparent; } .lord em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lord p span { display: block; text-wrap: balance; } .lord p span + span { font-size: 1.10em; } .lord.tight p span + span { font-size: 1.02em; }
 /* what is called out meanwhile stands under him, and what stood in his place makes room. While a guardian lives he keeps silent, so the guardian's bar needs no room */
 .speaking .call { top: calc(var(--under) + 26px); } .call .past { opacity: 0 !important; animation: none !important; transition: opacity .2s; } .speaking .decree, .speaking .vhint { opacity: 0; } .reading .lord, .reading .dusk, .fallen .lord, .fallen .dusk { visibility: hidden; } .play[hidden] ~ .lord, #ui:has(> .play[hidden]) > .dusk { display: none; }
-@media (orientation: portrait) { .lord { top: calc(108px + var(--st)); left: 10px; width: calc(100vw - 68px); transform: none; } .lord .eye { width: 156px; } .lord b { font-size: 18px; } .lord p { font-size: calc(clamp(23px, 6.5vw, 38px) * var(--fit, 1)); } .speaking .call { right: 48px; } .speaking .streak { top: calc(var(--under) + 6px); } }
+/* Leave room on either side for the quest tracker and the map. The canvas uses these measured sizes. */
+@media (min-width: 1100px) and (min-height: 640px) {
+  .lord { width: min(52vw, 760px, 100vw - 620px); }
+  .lord b { font-size: min(1.6vw, 21px); }
+  .lord p { font-size: calc(min(3.1vw, 41px) * var(--fit, 1)); }
+}
+@media (orientation: portrait) and (max-width: 1099px) { .lord { top: calc(108px + var(--st)); left: 10px; width: calc(100vw - 68px); transform: none; } .lord .eye { width: 156px; } .lord b { font-size: 18px; } .lord p { font-size: calc(clamp(23px, 6.5vw, 38px) * var(--fit, 1)); } .speaking .call { right: 48px; } .speaking .streak { top: calc(var(--under) + 6px); } }
 @media (orientation: portrait) and (max-height: 720px) { .lord { top: calc(98px + var(--st)); left: 8px; width: calc(100vw - 124px); } .lord .eye { width: 112px; } .lord b { font-size: 16px; margin-top: -11px; } .lord p { font-size: calc(22px * var(--fit, 1)); } .speaking .call { top: var(--under); right: 108px; padding: 0 12px; } .speaking .feed { top: calc(var(--under) + 34px); } }
 @media (orientation: portrait) and (max-height: 800px) { .speaking .got:nth-last-child(n + 2) { display: none; } }
 @media (orientation: landscape) and (max-height: 520px) { .speaking .call { top: calc(var(--under) + 8px); } .speaking .buffs { opacity: 0; } .lord { left: calc(200px + var(--sl)); right: calc(212px + var(--sr)); top: calc(2px + var(--st)); width: auto; transform: none; } .lord .eye { width: 112px; } .lord b { margin-top: -11px; font-size: 15px; padding: 2px 14px 3px; } .lord p { margin-top: 2px; font-size: 21px; line-height: 1.02; } }

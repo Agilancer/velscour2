@@ -45,7 +45,7 @@ export class Velscour {
     if (!this.now) { if (!this.due.length || !this.may(dt)) return; this.held = 0; const o = this.due.shift(); this.begin(o.plate, o.said); }
     const N = this.now, G = this.hud.G; if (this.turned) { this.turned = false; if (N.going) return this.stop(); this.lay(N); } if (N.fresh) { N.fresh = false; dt = Math.min(dt, .02); } N.t += dt; N.n = (N.n || 0) + 1;
     if (!N.going && (G.hero.dead || this.hud.askQ || (G.boss && !G.boss.dead))) { if (N.t < N.said + .8) this.due.unshift(N.owed); N.end = Math.min(N.end, N.t); }                                // cut short before anybody could read it: he will say it again
-    else if (this.due.length) N.end = Math.min(N.end, Math.max(N.t, N.said + 1.5));                                                                                                        // the next one is waiting: long enough to be read, no longer
+    else if (this.due.length) N.end = Math.min(N.end, Math.max(N.t, N.queuedEnd));                                                                                                        // the next one is waiting: long enough to be read, no longer
     if (N.t > N.said && !N.heard) { N.heard = true; this.root.classList.add('heard'); }
     if (N.t >= N.end && !N.going) { N.going = true; N.end = N.t; this.root.classList.add('spoken'); if (N.t > N.said) for (const c of $('.call', this.root).children) c.classList.add('past'); if (this.keep) this.keep.bottom += 80; N.quiet?.(); const S = this.hud.app.audio; if (S) shut(S); if (N.t < N.said) { N.G = N.G.filter((g) => g.t + N.M.take * .5 < N.t); N.ink = N.gore = null; } }
     if (N.t > N.end + GONE) return this.stop(); this.draw(N, dt);
@@ -79,7 +79,11 @@ export class Velscour {
   /** When each letter comes. A beat of silence stands before the turn: that is the joke. What his face does about it comes after the last letter, when somebody is looking. */
   pace(N, brief) {
     const { step, take, beat } = N.M, lay = (L, t0) => { const mid = L.reduce((s, g) => s + g.x, 0) / (L.length || 1), wide = Math.max(1, ...L.map((g) => Math.abs(g.x - mid))), mess = L.map((_, i) => i).sort(() => Math.random() - .5); let end = t0; L.forEach((g, i) => { const k = N.mood === 'rage' ? g.word * 1.6 : N.mood === 'cheer' ? Math.abs(g.x - mid) / wide * L.length * .6 : N.mood === 'unhinged' ? mess[i] : i; g.i = i; g.u = (g.x - mid) / wide; g.r = Math.random() * 2 - 1; g.t = t0 + k * step; end = Math.max(end, g.t + take); }); return end; };
-    const A = N.G.filter((g) => !g.line), B = N.G.filter((g) => g.line), a = lay(A, N.words), b = lay(B, a + beat); N.at = [N.words, B[0] ? Math.min(...B.map((g) => g.t)) : a]; N.said = b; N.end = b + (brief ? 1.2 : (N.M.hold || 1.35) + N.G.length * .018); N.blows = [...new Set(N.G.map((g) => g.t))];
+    const A = N.G.filter((g) => !g.line), B = N.G.filter((g) => g.line), a = lay(A, N.words), b = lay(B, a + beat); N.at = [N.words, B[0] ? Math.min(...B.map((g) => g.t)) : a]; N.said = b; N.blows = [...new Set(N.G.map((g) => g.t))];
+    // Allow more reading time on desktop after the last letter, even when another level is waiting.
+    const extra = this.hud.desk ? 1.5 : 0;
+    N.end = b + (brief ? 1.2 : (N.M.hold || 1.35) + N.G.length * .018) + extra;
+    N.queuedEnd = b + 1.5 + extra;
   }
   // ------------------------------------------------------------------------------------------- the letters
   /** Every letter in a cell of its own, so that it can fly without bringing slices of its neighbours along. First row of a cell: its night. Second: the letter. The finished words are laid together from these. `many` letters at a time, a few in every picture while the nails still pull: all of them at once would be a stutter just when the floor shakes. */

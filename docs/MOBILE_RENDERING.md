@@ -13,6 +13,66 @@
 
 ## What a phone gets, 29 December
 
+### Where it stands: read this first
+
+The owner asked for sixty pictures a second at the highest setting on an iPhone 17 Pro Max. **It is not reached.** On a cool phone WebGL2 at high makes 48 to 60; in a long fight or on a warm phone it fell to 22 to 29. What follows this summary is the day's log in the order it happened, wrong turns included.
+
+**What is measured, all on that one iPhone in Safari:**
+
+| Fact | Number | How |
+|---|---|---|
+| WebGL2 high, playing, cool | 48 to 60 a second at 770 × 1288 | `?bench`, second table |
+| WebGL2 high, playing, after forty minutes of measuring | 22 to 29, median interval 33 to 42 ms | `?frames` |
+| WebGPU high, playing | 13 to 29 | `?frames` |
+| WebGPU low, playing | 23 to 47, at 211 × 353 as at 506 × 846 | `?frames` |
+| A whole picture held still, WebGL2 high | 5.7 to 8.9 ms | `?bench`, first table |
+| A whole picture held still, WebGPU low | 3.4 ms | `?bench` |
+| The scene alone | 3.5 to 7.3 ms | `?bench` |
+| The scene with nobody in it | 0.8 to 1.6 ms | `?bench` |
+| Script for a picture, calm | 4 ms (world 1 to 2, drawing 2 to 3, interface 0.5) | `?bench`, second table |
+| Script for a picture, in a fight | 10 ms on average, 68 to 92 at worst | `?frames` |
+| The card, as the page waits for it | 6 to 9 ms with a picture, 0.9 without | `after` in `?bench` |
+
+**What follows from it:**
+
+1. **Phones draw with WebGL2.** WebGPU on WebKit is two to four times slower whatever the size of the picture. `RUNGS` in `render/gpu.js` has no WebGPU rung; `?gpu=webgpu` forces it.
+2. **The bodies are the cost of a picture.** Everything that is not somebody costs about 1 ms; the people cost 2 to 6, on a small part of the screen, and more the more of them there are. Why is not known.
+3. **Script and card together are 11 to 13 of the 16.7 ms** when it is calm. A fight's script or a warm phone goes over. So both ends count: the bodies on the card, and the world's step in a fight (the rigs are the largest part of it here: `solve` and `dangle` in `anim/rig.js`).
+4. **The interface, the world's step when calm, fog, bloom, outlines and the grade are not the matter.** Taken away one at a time they change nothing that four seconds can show.
+5. **A smaller picture does not buy much.** Half as wide the still picture costs 3.3 to 5.3 ms instead of 7 to 9, and playing it was slower twice (37 and 45 a second) and as fast once (58). Do not expect `MobileResolution` to rescue this phone.
+
+**Tried and found wrong, so that nobody tries again:**
+
+| Guess | What was done | What the phone said |
+|---|---|---|
+| Too many pixels and samples | one sample a pixel, budgets by pixels | the picture is 6 to 9 ms either way; it was never the pixels |
+| WebKit's indirect draws make WebGPU slow | `cull` and `compact` rest on WebKit | WebGPU high stayed at 14 to 29 |
+| The interface or its 2D canvas | hidden and not written in `?bench` | no change |
+| The bodies' shader may `discard`, which costs the card its sorting-out of the hidden | discard compiled only while somebody goes | 7.3 ms without, 6.9 with: no change; taken out again |
+
+**What is asked of the phone next:** `?bench&q=high&gpu=webgl2` in a fight. Seven rows ask about the bodies: one-sided, a third of their triangles, unwounded, lowest detail, no lamps or shadow, depth first, casting no shadow. Whichever falls well below `scene, shadow kept` names the cause.
+
+| If this row falls | Then |
+|---|---|
+| depth first | make it how bodies are drawn under WebGL2. The recipe is the row itself in `render/bench.js`: the body's own material with an empty fragment shader, colour off, a little polygon offset, drawn before the scene. Here not one pixel differed. Leave out a body that goes (`uGone` above nought), or its holes are black |
+| lowest detail, or a third of the triangles | bodies at a phone's size take a coarser level (`take` in `game/body.js`: `lod`); every model carries three |
+| no lamps or shadow | fewer lamps for a cell on bodies (`GRID_TEX`), or a cheaper shadow lookup for them |
+| unwounded | the wound part of `FRAG_MAP` and `FRAG_OUT` in `surface.js`: its noise lookups and its two `cross(dFdx, dFdy)`, one of which can be kept and used twice |
+| one-sided | one side for the pieces that are no cloak (`OPEN` marks those that are) |
+| none | the vertex side: forty floats of varyings for each vertex against none in the plain row. One UV for all five maps would be the first cut |
+
+**How to measure on the phone, and the traps met:**
+
+- `?frames`: renderer, quality, size, pictures a second, the 95th interval, median, worst, how many over 50 ms, script (average and worst), the card's lag under WebGPU, the rung.
+- `?bench` or `?bench=40`: after so many seconds of play the game is held still and each part of a picture is drawn twelve times and timed, then it plays on four seconds at a time with one thing taken away. Half a minute, then one screenshot. `q=` and `gpu=` choose what is measured.
+- **A phone may run the old game for ten minutes after a new one is published.** `sw.js` now asks anew for code every time, but the first load after that cure may still be old. A private tab always has the new one. Give every new build a mark the owner can see (a new row, a new line) and ask for it.
+- GitHub Pages needs two to three minutes after a merge: `gh api "repos/agilancer/velscour2/actions/runs?per_page=1"` says when.
+- A phone that has measured for half an hour is warm and slower. Low Power Mode (a yellow battery) halves Safari's rate to thirty. Ask.
+- Nothing in a cloud container says what a phone's card does. `cost.js` and `bench.js` there count passes, draws and script; every row of `?bench` costs the same in software.
+- The owner merges nothing themselves and tests on the live site: each round is a pull request, a merge they agree to, three minutes, a screenshot.
+
+### The day's log
+
 The owner's iPhone 17 Pro Max ran badly at mid and looked coarse. No phone had been measured when WebGPU became everybody's default two days before. This container has no card, so `node tools/tests/cost.js` counts what a picture asks of one: every pass with its size, samples and draws, and the time a software rasteriser needs for it. That time ranks long shaders on many pixels. It is not a phone's frame rate.
 
 The same Paladin in the Ruined Temple, 440 × 956 CSS pixels at DPR 3, seed 3, level 12, 23 foes asleep:
@@ -92,7 +152,7 @@ What changed:
 
 Tried and taken back: the scene in 11-bit floats under WebGPU. The card refuses to blend sparks into a target without alpha.
 
-**Not known**: the frame rate on any phone. Open `?frames` on the iPhone: the overlay names renderer, quality, size, pictures a second and the rung. `?frames&q=high&gpu=webgl2` and `?frames&q=high&gpu=webgpu` hold one against the other. Auto reaches high after about a minute of play at sixty and one reload.
+Auto reaches high after about a minute of play at sixty and one reload. What the phone then said stands in the summary above.
 
 The test harness now starts WebGPU on Linux without a card (`lib.js`: ANGLE on software Vulkan). Before, every `gpu=webgpu` run in a cloud container failed or drew with WebGL2 without saying so. A screenshot of the page shows a WebGPU canvas black there; `cost.js shot=name` reads the canvas itself.
 

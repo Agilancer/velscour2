@@ -76,7 +76,7 @@ export default warded({
     hurtL: act('axe/react-large-from-left', [[0, .04], [.10, .20], [.24, .42], [.43, .72]], [], { out: .26, fade: .06, steps: [], keys: [[.10, DOWN], [.26, DOWN], [.42, LEFT]] }),
     hurtR: act('axe/react-large-from-right', [[0, .04], [.10, .22], [.24, .46], [.43, .80]], [], { out: .26, fade: .06, steps: [] }),
     // struck through: he stands one long moment as if nothing were, the knees go, and he falls like a gate
-    die: act('barbarian/death-felled', [[0, .30], [.34, 1.10], [.76, 2.02], [.98, 2.80], [1.10, 3.32], [1.30, 3.60], [1.72, 4.30]], [[1.10, 'fall']], { hold: true, full: true, fade: .10, pillow: .10 }),
+    die: act('barbarian/death-felled', [[0, .30], [.34, 1.00], [.84, 1.96], [1.16, 2.80], [1.32, 3.32], [1.54, 3.60], [1.96, 4.30]], [[1.32, 'fall']], { hold: true, full: true, fade: .10, pillow: .10 }),
     // or thrown off his boots, on to his back
     die2: act('magic/react-death-backward', [[0, .10], [.20, .40], [.44, .84], [.60, 1.16], [.80, 1.50], [1.40, 2.60]], [[.60, 'fall']], { hold: true, full: true, fade: .10, pillow: .08 }),
     // ---- the common deeds, as a man in plate does them
@@ -91,7 +91,7 @@ export default warded({
     wake: act('~barbarian/death-felled', [[0, 4.40], [.60, 3.40], [1.30, 2.60], [2.20, 1.40], [3.15, .30]], [], { full: true, out: .6 }),
     channel: act('magic/2h-attack3', [[0, 1.50], [1.05, 2.10], [2.10, 1.50]], [[.1, 'cast']], { chin: 26, loop: true, fade: .16, keys: [[0, LEFT], [2.10, LEFT]] }),
     dash: act('gait/jog-easy', [[0, 0], [.12, .18], [.28, .42], [.40, .60]], [[.02, 'whoosh']], { fade: .06, out: .22, depth: .3, keys: [[.08, { ...FRONT, ...SHOULDER }], [.10, { chest: [10, 0, 0] }], [.30, { ...FRONT, ...SHOULDER, chest: [8, 0, 0] }], [.40, { ...LEFT, ...RIGHT, chest: Z }]] }),
-    leap: act('paladin/jump', [[0, .04], [.10, .20], [.36, .42], [.56, .64], [.68, .70], [.92, .80]], [[.1, 'jump'], [.62, 'hit']], { full: true, depth: .2, soles: [[.62, .92, 'LR']], home: .74, out: .34, stones: [[.62, .72]], keys: [[.30, WIDE], [.62, AWAY], [.78, AWAY], [.92, LEFT]] }),
+    leap: act('paladin/jump', [[0, .04], [.10, .20], [.36, .42], [.56, .64], [.68, .70], [.92, .80]], [[.1, 'jump'], [.62, 'hit']], { full: true, depth: .2, soles: [[.62, .92, 'LR']], home: .74, out: .34, stones: [[.62, .72]], keys: [[.14, { aR: [.60, -.30, -.74], fR: [.30, .50, -.81], hR: [.20, .60, -.77] }], [.30, { ...WIDE, aR: [.56, .78, .28], fR: [.06, .94, -.34], hR: [.0, .50, -.87] }], [.50, { aR: [.46, .72, .52], fR: [.0, .90, .44], hR: [.0, .80, .60] }], [.61, { ...AWAY, aR: [.30, -.44, .85], fR: [-.04, -.36, .93], hR: [.0, -.44, .90] }, 'i'], [.72, { ...AWAY, aR: [.32, -.56, .76], fR: [-.04, -.42, .91], hR: [.0, -.44, .90] }], [.92, { ...LEFT, ...SHOULDER }]] }),
     whirl: act('axe/360-low', [[0, .60], [.40, .90], [.80, .60]], [], { loop: true, fade: .10, keys: [[0, AWAY], [.8, AWAY]] }),
     charge: act('axe/run-forward', [[0, 0], [.48, .73]], [], { loop: true, fade: .08, keys: [[0, { ...FRONT, ...SHOULDER }], [.48, { ...FRONT, ...SHOULDER }]] }),
     smite: act('strike/attack-shield-oneshot', [[0, .0], [.14, .08], [.27, .19], [.38, .27], [.62, .60]], cast(.27, .10), { keys: [[.27, ASIDE], [.40, ASIDE], [.60, RIGHT]] }),

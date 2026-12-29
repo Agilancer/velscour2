@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**Auto and active quests, 28 December.** The gate and the doors use `bound` in `src/game/auto.js`. A visit is counted when the quest books are loaded. The optional `tried` and `went` fields on an open step expire on progress. Older saves need no conversion. The portal waits for local work before building the door choices. Auto tracks shorter paths as progress on long detours and limits failed retries to one per goal per visit. The portal test also checks that losing focus releases a held choice.
+
 **Heroes, blows out of recordings (27 December, all twenty).** The owner refused the last round: heroes crouched, blows were typed and not recorded, hands sat on the pommel, and they had been looked at from two sides only. What each of the twenty holds, how he stands, goes and strikes, and where that was read: [`briefs/weapons_in_hand.md`](briefs/weapons_in_hand.md). How it is made: [`briefs/motion_method.md`](briefs/motion_method.md) (recordings, 47 of them put on our own bodies with Rokoko in the owner's Blender: `gait.bin`, `strike.bin`). Where it stands in the code:
 - `src/anim/bearing.js`: one line a hero for stand, walk and run, merged last; `STRAIGHT` (how many degrees a recorded back is set upright), `TRACK` and `STAND` (how wide he goes and stands), `BOOTS` (how far apart the boots of a typed deed are), `SOFT` (how long a long weapon takes on its way home), `STEPS` (how long a step is: who patters gets a longer one, as long as his knees stay straight: `pace.mjs`, then `upright.mjs`).
 - What all twenty share since the critics of round 23: a staff stands on the floor beside whoever stands or casts beside it (`src/anim/arms.js`, `S.cane`: it slides down through the fist); whoever is hit keeps his weapon where he carries it and is on his way back from .16 s on (`heroes.js`, `struck`; `most`: only so much of a recording); a pistol's lock is on top (`moves.lock`, `locktop.mjs`). A clip may say `palm`, `post` and `tip` ([`ENGINE.md`](ENGINE.md)): an open hand strikes, a staff surely stands, a jar pours.
@@ -436,6 +438,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Quest test coverage.** The route test simulates encounters. Use `node tools/tests/active.js` to exercise actual combat and travel on a mixed log. The older single-quest test selects the destination itself and advances waits, so it cannot detect a missed door or a quest that never gets a turn.
+
 **Heroes in motion (28 December 2026):** two weapons shiver for a tenth of a second (Vampire fetch, Rogue dash), three moves of the Dragon Knight touch the shield for .08 s, the Ninja's third blow and the Lancer's guard drag a boot 50 to 60 cm, two of the Paladin's stowed shields sit a little off. The two critics passed two of twenty in round 1; what they rejected is made anew, round 2 was running at the merge. The list with numbers: last chapter of [`briefs/poses_state.md`](briefs/poses_state.md).
 
 - **The five heroes made anew** (28 December): what is left on them stands at the end of [`briefs/poses_state.md`](briefs/poses_state.md), "Left on these five".
@@ -568,6 +572,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+- **28 December 2026, active quests.** Run `node tools/tests/autoplay.mjs` for routing, delayed choices, blocked paths, timed objectives and manual control. Use `node tools/tests/active.js area=ruined_temple ids=v_next,l_buckles,h_pot,h_well` for a return journey with shared objectives.
 
 - **28 December 2026, last: the faults of the twenty.** The owner: "Fix the faults and make sure you wrote detailed handoff notes and wired everything in then push PR and merge!" Done: what was wrong, by which rule it was cured and what is still open stands in the last chapter of [`briefs/poses_state.md`](briefs/poses_state.md).
 - **28 December 2026, later: nobody leans on an old file.** The owner: "There should be NO OLD FILE TO LEAN ON", "everyone was supposed to be that way", "merge every 5 heroes", and "make sure the placement of the axes with the barbarian are absolutely perfect". The first five are done, and the second: Gunner, Lancer, Wizard, Totem Master and Ranger. The Dragon Knight and the Death Knight followed, then the Necromancer, the Arcane Sorcerer and the Boomerang Knight. The last five followed: Vampire, Carrion Witch, Monk, Ninja and Bard; now the foes. The mixing in `rig.js` was cured on the way: half-way in and out of a deed a quarter of the raw recorded arm used to show through, and blades swerved for a twentieth of a second. The list and the way are in [`briefs/poses_state.md`](briefs/poses_state.md).

@@ -2,6 +2,7 @@
 // The words are in data/quests, the promises in save.tales (ledger.js), what a step looks like in steps.js, the glass in ui/questhud.js. Nothing else in the game needs this file: ?noquests leaves it out.
 // One voice at a time: while Velscour speaks or a card of the Vigil stands, everybody here waits; while somebody here speaks, the Vigil asks nothing.
 import { BOOK, fetchBooks } from './books.js';
+import { came } from '../game/auto.js';
 import { tales, offers, take, now, all, count, advance, finish, passed, nameOf, fill, meets, stepsOf, atOf, placeOf } from './ledger.js';
 import { Actor, Thing } from './actors.js';
 import { DO } from './steps.js';
@@ -16,14 +17,17 @@ const hyp = Math.hypot, rnd = (a, b) => a + (b - a) * Math.random(), list = (v) 
 /** ['who', 'text'], a text, or { who, say, act }, all as the last of these. */
 const lineOf = (l, who) => (typeof l === 'string' ? { who, say: l } : Array.isArray(l) ? { who: l[0], say: l[1], act: l[2] } : { who, ...l });
 const CALM = 12, EARS = 3.0, SLIPS = 8;
-const LATE = 150, ENOUGH = 70;                                                                              // so many seconds in a town, and a hero on their own lets nobody new begin (the long line may); a finger still may
+const ENOUGH = 70;                                                                              // so many seconds in a town, and a hero on their own lets nobody new begin (the long line may); a finger still may
 export class Quests {
-  constructor(G) { this.G = G; this.at = G.place.id; this.people = new Map(); this.things = []; this.live = []; this.asks = []; this.words = []; this.talk = null; this.late = []; this.visits = []; this.busyAt = -9; this.used = []; this.calm = true; this.t = 0; this.far = !!(G.place.train || G.place.siege || G.place.ship); this.took = 0; this.no = new Set(); }
+  constructor(G) { this.G = G; this.at = G.place.id; this.people = new Map(); this.retries = new WeakMap(); this.things = []; this.live = []; this.asks = []; this.words = []; this.talk = null; this.late = []; this.visits = []; this.busyAt = -9; this.used = []; this.calm = true; this.t = 0; this.far = !!(G.place.train || G.place.siege || G.place.ship); this.took = 0; this.no = new Set(); }
   get s() { return this.G.hero.save; }
   /** The books come while the hero already walks; then everybody is where they should be. */
   async begin() { await fetchBooks(); if (this.gone) return this; this.host(); return this; }
   host() {
-    const s = this.s, t = tales(s), H0 = this.G.hero; this.guest = s; this.ready = true; if (this.G.town) H0.limp = 0; H0.load = 1 - (H0.limp || 0); if (!this.far) this.halt(); for (const w of all(s)) this.open(w.q.id); this.offer(); const post = t.post.splice(0, 2); if (post.length) this.G.after(this.G.town ? 3 : 5, () => { if (!this.gone) for (const id of post) this.mail(id); }); this.G.hud?.track?.();
+    const s = this.s, t = tales(s), H0 = this.G.hero; this.guest = s; this.ready = true;
+    // On a cold load the quest definitions only just arrived.
+    came(s, this.G.place);
+    if (this.G.town) H0.limp = 0; H0.load = 1 - (H0.limp || 0); if (!this.far) this.halt(); for (const w of all(s)) this.open(w.q.id); this.offer(); const post = t.post.splice(0, 2); if (post.length) this.G.after(this.G.town ? 3 : 5, () => { if (!this.gone) for (const id of post) this.mail(id); }); this.G.hud?.track?.();
   }
   clear() { this.gone = true; this.ready = false; if (this.G.hero) this.G.hero.load = 1 - (this.G.hero.limp || 0); for (const b of this.moved || []) this.part(b); for (const v of this.visits) if (!v.off && v.id) tales(this.guest).post.push(v.id); /* who could not be told to their face is told by post */ this.visits = []; for (const H of this.live) H.clear?.(); for (const p of this.people.values()) p.clear?.(); for (const t of this.things) t.clear(); this.people.clear(); this.things.length = this.live.length = this.words.length = this.asks.length = 0; this.talk = null; this.G.hud?.speech?.(null); }
   save() { clearTimeout(this.saveT); this.saveT = setTimeout(() => this.G.hud?.app?.keep?.(), 200); this.G.hud?.track?.(); }
@@ -169,22 +173,96 @@ export class Quests {
   // ------------------------------------------------------------------------------------------- nobody holds the reins
   /** Is it this one's turn: in this room, in one that has been walked through, or worth going back for? */
   due(g, h) { const G = this.G, A = G.A; if (g.now || G.over || G.town) return true; const d = hyp(g.x - h.x, g.z - h.z); if (d > 60) return false; const at = (x, z) => A.at(Math.floor(x / U), Math.floor(z / U)), r = at(g.x, g.z), m = at(h.x, h.z); if (d < 13 && (r === m || G.nav.clear(h.x, h.z, g.x, g.z))) return true; if (r === A.path[0]?.id) return true; for (let i = 0; i < G.leg; i++) if (G.route[i]?.id === r) return true; return r >= 1000 && d < 13; }
+  /** Allow one retry per target on a visit. A long walk to the exit must not
+      restart the same failed trip every time a cooldown expires. */
+  defer(g, delay = 40) {
+    this.retries.set(g, this.retries.has(g) ? Infinity : this.G.t + delay);
+    this.g = this.aimed = null;
+  }
+  blocked(g) {
+    const until = this.retries.get(g);
+    return until != null && (until > this.G.t || this.G.portal?.ask === false);
+  }
+  /** The same decision at the portal and on the road. An offer may wait.
+      A visit can be the only way to open the next step of an accepted quest. */
+  destination(h) {
+    const G = this.G, most = !G.town ? 4 : this.asks.some((a) => a.long && !a.off && !(a.p && this.blocked(this.before(a.p)))) ? 0 : this.live.some((H) => H.w.q.long) ? 1 : 2;
+    let best = null, rank = Infinity, distance = Infinity;
+    for (const c of this.goals()) {
+      const { g, H, a } = c;
+      if (this.blocked(g) || (g !== this.g && !this.due(g, h))) continue;
+      if (a) {
+        if (G.portal?.ask === false) continue; // the guardian's doors have already been offered
+        if (!c.long && (this.took >= most || (!G.town && this.took && G.t - this.tookT < 25))) continue;
+        if (G.town && (!h.save.kills || this.t > ENOUGH) && (!c.long || this.took)) continue;
+        if (!c.long && !G.town && g !== this.g && hyp(g.x - h.x, g.z - h.z) > (G.over ? 40 : 15)) continue;
+      }
+      if ((H?.w.e.do === 'order' || H?.w.e.do === 'rota') && g !== H.goal()) continue;
+      // Finish a vigil in place. Do not step into a lair while another local task is within reach.
+      const priority = H?.stay && H.on ? 0 : a ? 3 : H?.w.e.do === 'lair' ? 2 : 1;
+      const d = hyp(g.x - h.x, g.z - h.z) - (g === this.g ? 3 : 0) + (g.now ? 25 : 0);
+      if (priority < rank || (priority === rank && d < distance)) { best = c; rank = priority; distance = d; }
+    }
+    return best;
+  }
+  /** The watchdog samples this alongside kills and pickups. Waiting here is the objective. */
+  get timer() {
+    for (const H of this.live) {
+      if (H.off) continue;
+      if (H.stay && H.on) return H.t;
+      if (H.w.e.do === 'listen' && !H.near && H.age < 22 && this.aimed === H.at) return H.age;
+    }
+  }
   /** What to do when nobody is left to fight. A direction, null (stand), or undefined (nothing here for me). */
   errand(h, dt) {
     if (!this.ready || h.dead) return undefined; const G = this.G, T = this.talk; if (T?.hold && !T.eaves && !G.boss) { const l = T.L[Math.min(T.i, T.L.length - 1)], p = l && this.who(l.who), q = p && p !== h ? p : [...T.cast].map((k) => this.who(k)).find((v) => v && v !== h); if (q && hyp(q.x - h.x, q.z - h.z) < 8) h.face(q.x, q.z); this.busyAt = G.t; return null; } if (T?.eaves) { this.busyAt = G.t; return null; }
-    let b = null, m = 1e9; const most = !G.town ? 4 : this.asks.some((a) => a.long && !a.off && !(a.p && this.before(a.p)?.gave > G.t)) ? 0 : this.live.some((H) => H.w.q.long) ? 1 : 2; /* the long story is heard before the short ones; one whose step is just being read is still open */ for (const c of this.goals()) { const g = c.g; if (c.a && !c.long && (this.took >= most || (!G.town && this.took && G.t - this.tookT < 25))) continue; /* one story, then some road, then the next */ if (G.town && c.a && !h.save.kills && (!c.long || this.took)) continue; /* who has not struck a blow yet hears one story, and then goes and strikes one */ if (G.town && this.t > (c.v ? LATE : ENOUGH) && (c.v || (c.a && (!c.long || this.took)))) continue; /* he has listened long enough: they will still want it next time, a second long story too. What belongs to a promise is another matter */ if (/^(order|rota)$/.test(c.H?.w.e.do) && g !== c.H.goal()) continue; /* there is a right one, and a hero on their own knows it */ if (g.gave > G.t) continue; if (c.a && !c.long && !G.town && g !== this.g && hyp(g.x - h.x, g.z - h.z) > (G.over ? 40 : 15)) continue; /* nobody runs back over a whole land to be asked something */ if (g !== this.g && !this.due(g, h)) continue; /* whoever is on the way to it goes on, also over a threshold */ const d = hyp(g.x - h.x, g.z - h.z) - (c === this.last ? 3 : 0) + (c.H?.stay && c.H.on ? -50 : 0) + (g.now ? 25 : 0); if (d < m) { m = d; b = c; } } this.aimed = b?.g; if (!b) { this.g = null; return undefined; } this.busyAt = G.t; if (b.p) G.town?.hurry(b.p); G.aim = b.p?.name ? `To ${b.p.name.replace(/,? (the|of) .*/, '')}` : 'Keeping a promise'; const g = b.g, d = hyp(g.x - h.x, g.z - h.z);
-    if (d < (g.r || 1.15) || (b.p && hyp(b.p.x - h.x, b.p.z - h.z) < 1.7)) { const p = b.p || (b.H?.p && b.H.at === g ? b.H.p : g); if (hyp(p.x - h.x, p.z - h.z) > .2 && !g.now) h.face(p.x, p.z); if (this.talk && (b.a || b.v || b.p)) return null; if (b.p && !b.p.body && (G.town?.all.includes(b.p) || [...this.people.values()].includes(b.p)) && (b.p.look9 = (b.p.look9 || 0) + dt) < 3) return null; /* nobody listens to an empty place */ this.g = null; this.touch(b); return null; }
-    if (this.g !== g || hyp(this.gx - g.x, this.gz - g.z) > 1.2) { this.g = g; this.gx = g.x; this.gz = g.z; this.gf = G.nav.field(g.x, g.z, this.gf); this.gt = 0; this.gm = 1e9; } this.gt += dt; if (d < this.gm - .3) { this.gm = d; this.gs = 0; } else if ((this.gs = (this.gs || 0) + dt) > 14) { this.gs = 0; if (d < 4) this.touch(b); else g.gave = G.t + 40; return null; }        // no way in after fourteen seconds: from four metres it counts, from further off something else comes first
-    const o = this.vo ||= { x: 0, z: 0 }; if (d < 9 && G.nav.clear(h.x, h.z, g.x, g.z)) { o.x = (g.x - h.x) / d; o.z = (g.z - h.z) / d; } else { G.nav.down(this.gf, h.x, h.z, o); if (!o.x && !o.z) { g.gave = G.t + 40; return undefined; } } if (G.town) { o.x *= .85; o.z *= .85; } return o;
+    const b = this.destination(h); this.aimed = b?.g; if (!b) { this.g = null; return undefined; } this.busyAt = G.t; if (b.p) G.town?.hurry(b.p); G.aim = b.p?.name ? `To ${b.p.name.replace(/,? (the|of) .*/, '')}` : 'Keeping a promise'; const g = b.g, d = hyp(g.x - h.x, g.z - h.z);
+    // Being within arm's reach on the other side of a wall is not an interaction.
+    const close = d < (g.r || 1.15) && G.nav.clear(h.x, h.z, g.x, g.z);
+    const beside = b.p && hyp(b.p.x - h.x, b.p.z - h.z) < 1.7 && G.nav.clear(h.x, h.z, b.p.x, b.p.z);
+    if (close || beside) { const p = b.p || (b.H?.p && b.H.at === g ? b.H.p : g); if (hyp(p.x - h.x, p.z - h.z) > .2 && !g.now) h.face(p.x, p.z); if (this.talk && (b.a || b.v || b.p)) return null; if (b.p && !b.p.body && (G.town?.all.includes(b.p) || [...this.people.values()].includes(b.p)) && (b.p.look9 = (b.p.look9 || 0) + dt) < 3) return null; /* nobody listens to an empty place */ this.g = null; this.touch(b); return null; }
+    if (this.g !== g || hyp(this.gx - g.x, this.gz - g.z) > 1.2) {
+      this.g = g; this.gx = g.x; this.gz = g.z; this.gf = G.nav.field(g.x, g.z, this.gf); this.gm = Infinity; this.gs = 0;
+    }
+    // A detour round a wall can lead away from the objective for a long time.
+    // Measure the path still to walk. Never interact through that wall.
+    const left = this.gf[G.nav.i(h.x, h.z)];
+    if (left < this.gm - .3) {
+      // Selecting a new goal is not progress. Only credit a shorter walk on the same field.
+      if (this.gm < 1e8) this.walkedAt = G.t;
+      this.gm = left; this.gs = 0;
+    }
+    else if ((this.gs += dt) > 14) {
+      this.g = null;
+      if (d < 4 && G.nav.clear(h.x, h.z, g.x, g.z)) this.touch(b);
+      else this.defer(g);
+      return null;
+    }
+    const o = this.vo ||= { x: 0, z: 0 }; if (d < 9 && G.nav.clear(h.x, h.z, g.x, g.z)) { o.x = (g.x - h.x) / d; o.z = (g.z - h.z) / d; } else { G.nav.down(this.gf, h.x, h.z, o); if (!o.x && !o.z) { this.defer(g); return undefined; } } if (G.town) { o.x *= .85; o.z *= .85; } return o;
   }
-  /** The doors wait until the hero has seen to what is left here (not for ever). */
-  get busy() { const G = this.G; return !!this.talk || G.t - (this.paidAt ?? -99) < 4.5 || (G.over && G.t - this.busyAt < .6 && G.t - (this.overAt ??= G.t) < 100); }
+  get busy() { const G = this.G; return !!this.talk || G.t - (this.paidAt ?? -99) < 4.5 || (G.over && G.t - this.busyAt < .6); }
+  /** The hero can cross the portal while chasing loot, fighting or walking to a person.
+      Count only things Auto can actually do here, never a kill quota or a future wait. */
+  get pending() {
+    const G = this.G, h = G.hero;
+    if (!this.ready || !h.save.auto || h.manual > 0 || h.grip > 0) return false;
+    if (G.over && this.late.length) return true;
+    // A lamp circle sometimes has no unlit target while its timer is still running.
+    if (this.live.some((H) => !H.off && (H.won || H.drops || (H === this.duel && H.out) || (H.on && H.w.e.do === 'rota')))) return true;
+    const c = this.destination(h);
+    // An unaccepted offer elsewhere in the dungeon cannot lock a guardian's portal.
+    return !!c && (!c.a || !!G.town);
+  }
 
   // ------------------------------------------------------------------------------------------- every frame
   update(dt, real) {
     const G = this.G, h = G.hero; if (!this.ready || !G.live) return; if (this.guest !== h.save) { this.reset(); return; } this.t += dt; if (this.took && this.talk?.hold) this.tookT = G.t; /* the road between two stories begins when the talking ends */ if ((this.look9 = (this.look9 || 0) - dt) < 0) { this.look9 = .2; if (G.town && !this.called9) { this.called9 = true; for (const c of this.goals()) if (c.p) G.town.hurry(c.p); } const N = G.foes.filter((f) => !f.asleep && !f.dead && hyp(f.x - h.x, f.z - h.z) < CALM); this.hid = N.some((f) => hyp(f.x - h.x, f.z - h.z) < 2.5 || G.nav.clear(f.x, f.z, h.x, h.z)) ? 0 : (this.hid ?? 9) + .2; this.calm = !(G.boss && !G.boss.dead) && (!N.length || this.hid > 4); }       // whoever is awake behind a wall and does not come in four seconds is not coming
     for (const p of this.people.values()) p.update(dt); for (const t of this.things) t.update(dt); for (const H of this.live.slice()) if (!H.off) H.update?.(dt); if (G.town && this.talk) G.town.hush = Math.max(G.town.hush || 0, 2.5);
-    this.rough = this.calm ? 0 : (this.rough || 0) + real; const T = this.talk, V = G.vigil, still = !!V.now || !!G.hud?.lord?.on || h.dead || (!!T?.hold && this.rough > .7 && this.rough < 25); if (still !== this.still) { this.still = still; G.hud?.hold9?.(still); } if (T && !still && !this.held) { if (!T.asked || (this.calm && !V.held)) T.t -= real; if (T.asked) G.hud?.clock?.(T.t / T.all, T.t); if (T.t <= 0) { if (T.asked) this.pick(Math.max(0, T.opts.findIndex((o) => o.usual))); else this.next(); } }
+    this.rough = this.calm ? 0 : (this.rough || 0) + real;
+    const T = this.talk, V = G.vigil, still = !!V.now || !!G.hud?.lord?.on || h.dead || (!!T?.hold && this.rough > .7 && this.rough < 25); if (still !== this.still) { this.still = still; G.hud?.hold9?.(still); } if (T && !still && !this.held) {
+      // A foe that never comes closer must not freeze an unanswered card indefinitely.
+      const unattended = this.s.auto && !(h.manual > 0 || h.grip > 0) && this.rough >= 25;
+      if (!T.asked || ((this.calm || unattended) && !V.held)) T.t -= real; if (T.asked) G.hud?.clock?.(T.t / T.all, T.t); if (T.t <= 0) { if (T.asked) this.pick(Math.max(0, T.opts.findIndex((o) => o.usual))); else this.next(); } }
     if (this.far && !T && !still && this.calm && this.t > 2.6 && this.asks.length) { const a = this.asks.find((a) => !a.off && !a.on); if (a && (G.over || !G.boss)) this.hear(a); }          // nobody has time to walk over here: one is called to from where they stand
     if (G.town && this.at === 'herrington_hollow') this.slip(dt); if (this.since) for (const [p, L] of this.since) this.anew(p, L);
     // by hand: whatever one walks into, and whoever one stops in front of
@@ -199,7 +277,7 @@ export class Quests {
   /** Whoever lives here has something new to say since one did something for them. */
   anew(p, L) { const h = this.G.hero, d = hyp(p.x - h.x, p.z - h.z); if (d > 4.2) { p.near9 = false; return; } if (p.near9 || this.talk || !this.calm || this.G.t - (this.paidAt ?? -99) < 7 || p.shopping || (p.greet9 || 0) > this.t || this.asks.some((a) => a.p === p && !a.off)) return; p.near9 = true; p.greet9 = this.t + 45; const l = L[(p.told = ((p.told ?? -1) + 1) % L.length)]; if (l) this.G.town.say(p, typeof l === 'string' ? l : Array.isArray(l) ? l[1] : l.say, undefined, true); p.greet = 20; }
   /** Another hero has been chosen in the hall while this place stood. */
-  reset() { this.called9 = false; const G = this.G, was = this.people; this.clear(); this.gone = false; void was; this.used = []; this.asks = []; this.late = []; this.visits = []; this.took = 0; this.slipped = 0; this.since = null; this.duel = null; this.no.clear(); this.talk = null; this.words = []; this.live = []; if (BOOK.ready) this.host(); void G; }
+  reset() { this.called9 = false; this.g = this.aimed = null; this.walkedAt = undefined; this.retries = new WeakMap(); this.t = 0; this.paidAt = null; this.busyAt = -9; const G = this.G, was = this.people; this.clear(); this.gone = false; void was; this.used = []; this.asks = []; this.late = []; this.visits = []; this.took = 0; this.slipped = 0; this.since = null; this.duel = null; this.no.clear(); this.talk = null; this.words = []; this.live = []; if (BOOK.ready) this.host(); void G; }
   get eye() { if (this.view) return this.G.stage.w > this.G.stage.h ? .8 : 1.02; const T = this.talk; return T?.hold && !T.eaves && this.calm ? .74 : T?.eaves ? .88 : 1; }
   /** The picture leans towards whoever is speaking. */
   look(st) { if (this.view) { const v = this.view, y = st.yaw, k = st.w > st.h ? 1.7 : .8; st.aim.x += (v.x + Math.sin(y) * k - st.aim.x) * .9; st.aim.z += (v.z + Math.cos(y) * k - st.aim.z) * .9; return; } const T = this.talk; if (!T?.hold || !this.calm) return; const h = this.G.hero, p = [...T.cast].map((k) => this.who(k)).find((v) => v && v !== h); if (p && hyp(p.x - h.x, p.z - h.z) < 11) { const d = hyp(p.x - h.x, p.z - h.z) || 1, k = Math.min(T.eaves ? .6 : .45, (st.w < st.h ? 1.25 : 3.4) / d); /* on a tall screen there are three metres to either side: whoever leans further loses both */ st.aim.x += (h.x + (p.x - h.x) * k - st.aim.x) * .9; st.aim.z += (h.z + (p.z - h.z) * k - st.aim.z) * .9; } }

@@ -21,6 +21,7 @@ export async function bench(app) {
     await time('whole picture', whole);
     Sh.autoUpdate = false;
     await time('scene, shadow kept', scene);
+    const may = []; await time('scene, bodies may discard', scene, () => S.traverse((o) => { const m = o.isSkinnedMesh && o.material; if (m?.defines && m.userData.u?.uGone?.watch && !m.defines.GONE) { may.push(m); m.defines.GONE = 1; m.needsUpdate = true; } }), () => { for (const m of may) { delete m.defines.GONE; m.needsUpdate = true; } });      /* as it was before 29 December: see Gone in surface.js */
     await time('scene, moon shadow redrawn', () => { Sh.needsUpdate = true; scene(); });
     await time('scene, all surfaces plain', scene, () => { S.overrideMaterial = plain; }, () => { S.overrideMaterial = null; });
     await time('scene, nobody in it', scene, () => S.traverse((o) => { if (o.isSkinnedMesh && o.visible) { nobody.push(o); o.visible = false; } }), () => { for (const o of nobody) o.visible = true; });

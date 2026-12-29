@@ -4,7 +4,7 @@ import { act, fist } from './kit.js'; import { pikes } from './dragoon_pike.js';
 /** He as he was made, in metres (his height in cm): leg length, ankles, hip joints, the degrees his boots point, upper arm and forearm. */
 const BODY = { tall: 185, LL: .8131, fL: [.1964, .1554, .0004], fR: [-.1964, .1554, -.0004], hL: [.1225, .9574, -.0015], hR: [-.1202, .9566, -.0015], hY: .957, way: [13.5, 14.2], up: .240, fo: .236 }, made = pikes(stand.armed, BODY);
 /** The way home is the same for all: the right fist goes out past the hip first and the point rises, then the shaft lies down across him. Straight home it would go through his belly. */
-const pike = (dur, ev, keys, o = {}) => { const t = keys.at(-1)[0]; return made(dur, ev, o.one ? keys : [...keys, [t + (dur - t) * .42, { hips: [1, -10, -2], chest: [4, -24, 1], R: [15, -27, 17], hR: [-.24, .42, .87] }]], o); };
+const pike = (dur, ev, keys, o = {}) => { const t = keys.at(-1)[0]; return made(dur, ev, o.one ? keys : [...keys, ...(o.by !== undefined ? o.by || [] : [[t + (dur - t) * .21, { R: [3, -24, 32], hR: [-.12, .16, .98] }]]), [t + (dur - t) * .46, { hips: [1, -10, -2], chest: [4, -24, 1], R: [18, -25, 22], hR: [-.24, .42, .87] }]], o); };
 const LOW = -.12, HIGH = .36, W = (t) => [t, 'whoosh'], H = (t) => [t, 'hit'];          // where his fists are on the shaft while he stands
 
 /** The shaft runs forward through both fists: the rear one goes from a to b seconds to its end (g: metres from its middle), so that nothing of it is left behind to go through his belly, and point and reach gain what the rear loses; from c to d it comes back. The left stays `gap` before it. */
@@ -12,21 +12,22 @@ const RUN = (a, b, c, d, g = -.70, gap = .24) => ({ grasp: [[0, LOW], [a, LOW], 
 
 const clips = {
   // the thrust: weight back over the hind leg, the shaft drawn past the ribs; the front boot goes in, hip and shoulder after it, and the shaft runs through the left fist
-  swing1: pike(.70, [W(.15), H(.28)], [
+  swing1: pike(.84, [W(.15), H(.28)], [
     [.13, { over: .80, sit: [0, -4], up: -2, hips: [1, -30, -6], chest: [-3, -50, 4], head: [2, -4, 0], R: [17, -26, 8], hR: [-.20, .06, .98] }],
     [.28, { over: .34, sit: [0, 3], up: -7, boots: { L: [15, 44, 8] }, hips: [6, 0, 3], chest: [12, -10, -3], head: [4, 0, 0], R: [-15, -19, 27], hR: [-.04, .03, 1] }],
-    [.40, { over: .32, chest: [13, -8, -3], R: [-15, -20, 28], hR: [-.04, .01, 1] }]], { ...RUN(.03, .17, .54, .69), plain: true }),
+    [.40, { over: .32, chest: [13, -8, -3], R: [-15, -20, 28], hR: [-.04, .01, 1] }]], { ...RUN(.03, .17, .60, .82), by: [[.48, { chest: [6, -10, -2], R: [-8, -8, 36], hR: [-.10, .55, .83] }], [.57, { R: [6, -10, 36], hR: [-.20, .66, .72] }]] /* the point rises first, then the shaft goes past him */ }),
   // the wheel: once round on his own heels with the spear at the end of both arms, the point a ring at the height of a belt
   swing2: pike(.92, [W(.22), H(.40)], [
-    [.16, { over: .74, up: -3, hips: [2, -34, -5], chest: [0, -62, 4], head: [2, -18, 0], R: [-4, -14, 38], hR: [.74, .10, .66] }],
+    [.08, { R: [11, -18, 40], hR: [.06, .30, .95] }],
+    [.16, { over: .74, up: -3, hips: [2, -34, -5], chest: [0, -56, 4], head: [2, -18, 0], R: [6, -14, 43], hR: [.70, .10, .71] }],
     [.40, { turn: 150, over: .5, up: -5, boots: { L: [18, 16, 10], R: [16, -14, 22] }, hips: [4, 4, 0], chest: [6, 16, -4], head: [3, 24, 0], R: [-13, -20, 27], hR: [.30, .02, .95] }],
-    [.56, { turn: 290, over: .55, up: -3, hips: [3, 8, -2], chest: [4, 20, -2], head: [2, 8, 0], R: [-12, -20, 28], hR: [.10, .06, .99] }], [.72, { turn: 345, chest: [2, 16, 0], R: [-12, -20, 32], hR: [-.22, .30, .93] }]], RUN(.08, .24, .58, .90)),
+    [.56, { turn: 290, over: .55, up: -3, hips: [3, 8, -2], chest: [4, 20, -2], head: [2, 8, 0], R: [-12, -20, 28], hR: [.10, .06, .99] }], [.72, { turn: 345, chest: [2, 16, 0], R: [-12, -20, 32], hR: [-.22, .30, .93] }]], RUN(.01, .11, .58, .90)),
   // the axe stroke: up on the ball of the front foot, the point far behind him; the whole man folds and the blade comes over the top
   swing3: pike(.98, [W(.27), H(.42)], [
     [.25, { over: .62, up: 3, hips: [-6, -22, -5], chest: [-15, -36, 3], head: [4, -4, 0], R: [-2, 8, 20], hR: [-.10, .86, -.50] }],
     [.35, { over: .42, boots: { L: [15, 36, 8] }, hips: [2, -8, 0], chest: [2, -16, 0], R: [-10, 14, 24], hR: [-.05, .92, .38] }],
     [.43, { over: .30, sit: [0, 3], up: -8, hips: [12, 2, 3], chest: [24, -8, -3], head: [6, 2, 0], R: [-15, -20, 25], hR: [-.02, -.30, .95] }],
-    [.58, { chest: [25, -7, -3], R: [-15, -24, 24], hR: [-.02, -.38, .92] }], [.76, { up: -4, chest: [10, -10, -1], R: [-13, -18, 32], hR: [-.10, .24, .97] }]], RUN(.10, .28, .62, .96)),
+    [.58, { chest: [25, -7, -3], R: [-15, -24, 24], hR: [-.02, -.38, .92] }], [.76, { up: -4, chest: [10, -10, -1], R: [-13, -18, 32], hR: [-.10, .24, .97] }]], RUN(.10, .28, .80, .97)),
   // the cast: the left arm aims, the spear lies back beside his ear; boot, hip, shoulder, and the arm last
   throw: pike(.72, [W(.18), [.30, 'cast']], [
     [.17, { over: .84, sit: [0, -5], hips: [-3, -40, -6], chest: [-12, -62, 7], head: [0, -4, 0], R: [22, 12, -20], eR: [.8, .1, -.6], hR: [-.06, .22, .97], L: [10, 2, 40], hL: [0, .1, 1] }],
@@ -80,8 +81,8 @@ const clips = {
   die2: act('paladin/death', [[0, .04], [.50, .50], [1.05, 1.10], [1.60, 1.62], [2.20, 2.24]], [[1.60, 'fall']], { hold: true, full: true, fade: .10, drops: .90 }),
   // the spear over the shoulder and down along the spine; out: one pull, and the shaft drops into the other hand
   stow: act('axe/disarm-over-shoulder', [[0, .08], [.20, .34], [.42, .66], [.60, .92], [.92, 1.44]], [], { fade: .10, out: .34, turns: .42, stows: { R: [.275, .58], L: [.275, .58] }, keys: [[.18, { aR: [.78, -.10, .62], fR: [.16, .92, .36], hR: [.10, .98, .16], chest: [2, 6, 0] }], [.38, { aR: [.78, .54, .32], fR: [-.30, .70, -.64], hR: [-.06, .99, -.12], chest: [-5, -8, 0] }], [.52, { aR: [.78, .54, .30], fR: [-.32, .66, -.68], hR: [-.06, .99, -.12], chest: [-5, -8, 0] }], [.70, { aR: [.84, -.40, .36], fR: [.10, .20, .97], hR: [.0, .10, .99] }], [.92, { aR: null, fR: null, hR: null, aL: null, fL: null, hL: null, chest: [0, 0, 0] }]] }),
-  fetch: act('paladin/overback2', [[0, .86], [.18, 1.02], [.34, 1.20], [.58, 1.50]], [[.18, 'whoosh']], { fade: .10, out: .34, turns: .18, fetches: { R: [.035, .34], L: [.035, .34] }, keys: [[.10, { aR: [.78, .54, .32], fR: [-.30, .70, -.64], hR: [-.06, .99, -.12], chest: [-4, -8, 0] }], [.18, { aR: [.80, .54, .26], fR: [-.24, .76, -.60], hR: [-.04, .99, -.10], chest: [-5, -8, 0] }], [.34, { aR: [.76, .0, .65], fR: [.10, .80, .59], hR: [-.10, .97, .22], aL: [.30, -.60, .74], fL: [-.40, .10, .91], chest: [3, 0, 0] }], [.58, { aR: [.46, -.85, .24], fR: [.10, -.34, .94], hR: [-.62, .70, .36], aL: null, fL: null, chest: [0, 0, 0] }]] }),
-  dash: pike(.52, [W(.02)], [[.12, { over: .34, up: -12, boots: { L: [15, 38, 8], R: [13, -20, 20, 30] }, hips: [14, -10, 0], chest: [24, -18, 0], head: [-8, 0, 0], R: [-13, -20, 27], hR: [-.10, .14, .98] }], [.26, { up: -10, chest: [24, -18, 0] }]], RUN(.02, .12, .28, .48)),
+  fetch: act('paladin/overback2', [[0, .86], [.18, 1.02], [.34, 1.20], [.58, 1.50]], [[.18, 'whoosh']], { fade: .10, out: .34, turns: .18, fetches: { R: [.035, .34], L: [.035, .34] }, keys: [[.10, { aR: [.82, .54, .20], fR: [-.10, .84, -.54], hR: [.10, .99, -.10], chest: [-4, -8, 0] }], [.18, { aR: [.80, .54, .26], fR: [-.24, .76, -.60], hR: [-.04, .99, -.10], chest: [-5, -8, 0] }], [.34, { aR: [.76, .0, .65], fR: [.10, .80, .59], hR: [-.10, .97, .22], aL: [.30, -.60, .74], fL: [-.40, .10, .91], chest: [3, 0, 0] }], [.58, { aR: [.46, -.85, .24], fR: [.10, -.34, .94], hR: [-.62, .70, .36], aL: null, fL: null, chest: [0, 0, 0] }]] }),
+  dash: pike(.60, [W(.02)], [[.12, { over: .34, up: -12, boots: { L: [15, 38, 8], R: [13, -20, 20, 30] }, hips: [14, -10, 0], chest: [24, -18, 0], head: [-8, 0, 0], R: [-13, -20, 27], hR: [-.10, .14, .98] }], [.26, { up: -10, chest: [24, -18, 0] }]], RUN(.02, .12, .40, .58)),
 };
 
 /** What leaves the floor. The boots go at .10 or .12 and are down again when the game sets him down (skills/dragoon.js: air); between the two each leap has a figure of its own. All come down behind the point, both fists on the shaft. */
@@ -157,7 +158,7 @@ const skills = {
   'Skyward Sweep': pike(.98, [W(.18), H(.28)], [
     [.16, { over: .62, up: -13, hips: [12, -20, -4], chest: [24, -30, 4], head: [-6, -2, 0], R: [-6, -26, 20], hR: [.10, -.58, .80] }],
     [.29, { over: .36, up: 3, boots: { L: [15, 32, 8], R: [14, -8, 26, 24] }, hips: [-4, -6, 2], chest: [-10, -12, -3], head: [-6, 0, 0], R: [-12, 10, 27], hR: [-.06, .72, .69] }],
-    [.42, { up: 4, chest: [-16, -8, -3], head: [-10, 0, 0], R: [-10, 22, 20], hR: [-.10, .97, .22] }]], RUN(.05, .16, .46, .90)),
+    [.42, { up: 4, chest: [-14, -8, -3], head: [-10, 0, 0], R: [-8, 20, 26], hR: [-.10, .94, .32] }], [.56, { up: 0, chest: [-4, -12, -2], R: [8, -8, 42], hR: [-.10, .66, .74] }]], RUN(.05, .16, .72, .95)),
   // shoulder, hip and shaft are one ram: he runs it through whatever stands there
   'Phalanx Breaker': pike(.88, [W(.06), H(.22)], [
     [.08, { over: .70, up: -8, hips: [6, -20, -4], chest: [14, -34, 4], R: [8, -24, 8], hR: [-.12, .02, .99] }],
@@ -171,7 +172,7 @@ const skills = {
   // gone sideways like a leaf: one turn about himself with the spear held close, and he stands
   'Wind Step': pike(.78, [W(.04), [.10, 'jump']], [
     [.08, { over: .50, up: -8, hips: [6, -20, 0], chest: [8, -34, 4], R: [2, -20, 18], hR: [-.30, .74, .60] }],
-    [.22, { up: 2, turn: 200, hips: [2, 6, 0], chest: [2, 10, 0], legs: { L: [.08, -.90, .20, 40], R: [.06, -.80, -.30, 50] }, R: [-8, -8, 24], hR: [-.24, .90, .36] }],
+    [.22, { up: 2, turn: 200, hips: [2, 6, 0], chest: [2, 10, 0], legs: { L: [.08, -.90, .20, 40], R: [.06, -.80, -.30, 50] }, R: [-2, -6, 32], hR: [-.24, .92, .24] }],
     [.36, { up: -7, turn: 352, over: .5, boots: { L: [17, 16, 12], R: [16, -12, 24] }, chest: [6, -12, 0], R: [-4, -18, 24], hR: [-.36, .72, .59] }]], { slide: [[0, HIGH], [.10, .20], [.38, .20], [.72, HIGH]] }),
   // he winds himself up out of the floor: one turn from low to high, the point draws the screw
   'Updraft Cyclone': pike(1.02, [W(.10), H(.32)], [
@@ -237,7 +238,7 @@ const skills = {
     [.58, { chest: [33, -4, 0], R: [-15, -13, 32] }]], RUN(.08, .24, .82, 1.02)),
   // the dragon takes him over: he folds up over the shaft, and stands up twice as large
   Dragonsoul: pike(1.40, [[.46, 'roar'], [.56, 'cast']], [
-    [.30, { over: .52, up: -14, boots: { L: [19, 16, 16] }, hips: [16, -4, 0], chest: [38, -6, 0], head: [20, 0, 0], R: [-10, -18, 36], hR: [-.20, .96, .20] }],
+    [.30, { over: .52, up: -14, boots: { L: [19, 16, 16] }, hips: [14, -4, 0], chest: [32, -6, 0], head: [18, 0, 0], R: [2, -14, 41], hR: [-.16, .96, .10] }], [.42, { R: [22, 0, 30], hR: [.10, .97, .10] }],
     [.56, { over: .50, up: 5, boots: { R: [19, -10, 26] }, hips: [-6, 0, 0], chest: [-26, 0, 0], head: [-22, 0, 0], jaw: [22, 0, 0], R: [32, 14, 6], hR: [.40, .90, .18], L: [34, 14, 4], hL: [.7, .7, .1] }],
     [.92, { chest: [-27, 3, 0], jaw: [24, 0, 0], R: [33, 12, 5], L: [35, 12, 3] }]], { one: [[.36, 1.20]] }),
   // a thousand points: he shakes the spear at the sky and all of them hang there; then the arm comes down

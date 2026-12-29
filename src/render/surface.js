@@ -107,9 +107,7 @@ if (uCoat.a > 0.) {                                                             
   if (uVast.x > 0.) { vec3 b = vP * uVast.x; soak = smoothstep(1. - uBlood * .75, 1.10 - uBlood * .60, n1(b.xy * .8 + b.z * .3) * .6 + n1(b.zy * 1.9 + b.x * .7) * .4) * (1. - smoothstep(uVast.y, uVast.z, vP.y)); }      // somebody as big as a house: stains a hand's breadth to an arm's length wide, whole, from below upwards; none above uVast.z (a roof, a face)
   vec3 meat = mix(vec3(.20, .008, .006), vec3(.46, .05, .035), nf) * (.55 + .8 * nz); diffuseColor.rgb = mix(diffuseColor.rgb, meat, w); float was = dot(diffuseColor.rgb, vec3(.33)), run = uVast.x > 0. ? n1(vP.xy * uVast.x * 1.3 + vP.z * uVast.x) : n1(vec2(vP.x * 9. + vP.z * 7., vP.y * 1.3)); diffuseColor.rgb = mix(diffuseColor.rgb, uBloodCol * (.10 + .26 * nf + .55 * min(was, .5)) * mix(.40, 1.1, smoothstep(.35, .7, run)), soak * .86 * (1. - w)); gWet = max(w, soak * (.45 + .4 * smoothstep(.4, .7, run))); gGore = w;   // it lies in the folds, it has run downward, and what it lies on still shows
   gHoar = uIce * smoothstep(.2, .75, nz * .6 + nf * .3 + uIce * .5); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42, .68, .92) * (.6 + .5 * nf), gHoar * .8);
-  #ifdef GONE
-  if (uGone > 0.) { float k = nz * .7 + nf * .3 - uGone * 1.15 + .02; if (k < 0.) discard; gGlow = smoothstep(.10, 0., k); }      // only while somebody goes (Gone, below): a shader that can discard at all is drawn by a phone's card without its hidden-surface removal, every layer of every body shaded
-  #endif
+  if (uGone > 0.) { float k = nz * .7 + nf * .3 - uGone * 1.15 + .02; if (k < 0.) discard; gGlow = smoothstep(.10, 0., k); }
   #ifdef USE_FLESH
     if (!gl_FrontFacing) { diffuseColor.rgb = meat * 1.15; gGore = 1.; gWet = 1.; }
   #endif
@@ -174,24 +172,12 @@ const FRAG_OUT = /* glsl */`
 /** `up` for what somebody holds: it goes up with the ground under his feet, not with the ground under his hand; at the edge of a stair the two are not the same, and the thing would leave the fist. uFoot (its owner keeps it, game/body.js): where he stands, and 1 while he holds it. */
 export const HELD = { up: 'mix(uo.xz, uFoot.xy, uFoot.z)', vertHead: 'uniform vec3 uFoot;', gpu: { up: (t, at) => { const f = t.reference('material.userData.u.uFoot.value', 'vec3'); return t.mix(t.modelWorldMatrix.mul(at.inst.mul(t.vec4(0, 0, 0, 1))).xz, f.xy, f.z); } } };
 /** opts: grid (lights per cell / 4, default 1), gore, wounds, fade, ground, ao (vertex shade), glow (emissive strength), flesh, wrap */
-/** How far somebody has gone (0: all there, 1: nothing left), as the uniform `uGone`. The shader may only `discard` while it is above nought: on a phone (a card that sorts out what is hidden before it shades,
-    as every Apple one does) a shader that can discard loses that for good, and each body was shaded once for every layer of coat, limb and back face it has: on an iPhone 17 Pro Max the bodies cost
-    4.1 ms of a 4.9 ms scene. So the word GONE is set on the materials that share this number when it leaves nought and taken away when it returns; the two programs are two entries in three's cache. */
-export class Gone {
-  constructor() { this.v = 0; this.mats = []; }
-  get value() { return this.v; }
-  set value(x) { const on = x > 0, was = this.v > 0; this.v = x; if (on !== was) for (const m of this.mats) Gone.say(m, on); }
-  watch(mat) { this.mats.push(mat); Gone.say(mat, this.v > 0); mat.addEventListener('dispose', () => { const i = this.mats.indexOf(mat); if (i >= 0) this.mats.splice(i, 1); }); }
-  static say(m, on) { if (!!m.defines.GONE === on) return; if (on) m.defines.GONE = 1; else delete m.defines.GONE; m.needsUpdate = true; }
-}
-
 export function surface(mat, opts = {}) {
   const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
-  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBled: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1, 0)) }, uBlood: { value: 0 }, uVast: { value: new THREE.Vector3(0, 0, 0) }, uIce: { value: 0 }, uGone: new Gone(), uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) }, uFoot: { value: new THREE.Vector3() } });
+  if (o.wounds) Object.assign(own, { uWound: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBled: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1, 0)) }, uBlood: { value: 0 }, uVast: { value: new THREE.Vector3(0, 0, 0) }, uIce: { value: 0 }, uGone: { value: 0 }, uFlash: { value: new THREE.Vector4(1, .9, .8, 0) }, uTint: { value: new THREE.Color(0, 0, 0) }, uEdge: { value: new THREE.Color(1, .25, .04) }, uRimK: { value: 1 }, uCoat: { value: new THREE.Vector4(1, 1, 1, 0) }, uCoat2: { value: new THREE.Vector4(0, 0, 0, 0) }, uCoatM: { value: new THREE.Vector3(0, 1, 3) }, uFoot: { value: new THREE.Vector3() } });
   if (o.uniforms) Object.assign(own, o.uniforms);
   if (o.slime) own.uSkull = { value: o.slime.isVector3 ? o.slime : new THREE.Vector3(.004, o.slime, .012) };
   const D = mat.defines = { ...(mat.defines || {}), ...(o.defines || {}) }; if (o.grid) { D.USE_GRID = 1; D.GRID_TEX = o.grid; } if (o.gore) D.USE_GORE = 1; if (o.wounds) D.USE_WOUNDS = 1; if (o.fade) D.USE_FADE = 1; if (o.ground) D.GROUND = 1; if (o.flesh) D.USE_FLESH = 1; if (o.wrap) D.WRAP_LIGHT = 1; if (o.ao) D.VERT_AO = 1; if (o.slime) D.SLIME = 1; if (o.open) D.OPEN = 1;
-  if (o.wounds && own.uGone?.watch && !GPU.on) own.uGone.watch(mat);
   const key = JSON.stringify([o.grid, o.gore, o.wounds, o.fade, o.ground, o.ao, o.flesh, o.wrap, !!o.slime, !!o.open, o.up || '', o.key || '']); mat.customProgramCacheKey = () => key;
   mat.userData.u = own; if (GPU.on) return GPU.surface(mat, o, key);
   mat.onBeforeCompile = (s) => {

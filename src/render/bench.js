@@ -21,7 +21,13 @@ export async function bench(app) {
     await time('whole picture', whole);
     Sh.autoUpdate = false;
     await time('scene, shadow kept', scene);
-    const may = []; await time('scene, bodies may discard', scene, () => S.traverse((o) => { const m = o.isSkinnedMesh && o.material; if (m?.defines && m.userData.u?.uGone?.watch && !m.defines.GONE) { may.push(m); m.defines.GONE = 1; m.needsUpdate = true; } }), () => { for (const m of may) { delete m.defines.GONE; m.needsUpdate = true; } });      /* as it was before 29 December: see Gone in surface.js */
+    // The bodies cost five times the rest of the scene on the iPhone, and it was not that their shader may discard (tried and measured: 6.9 against 7.3 ms). More guesses, one row each: their back faces, the number of their triangles, the wound part of their shader, their shadows.
+    const bodies = [], mats = new Set(), geos = new Map(); S.traverse((o) => { if (o.isSkinnedMesh && o.visible && o.material?.userData?.u?.uGone) { bodies.push(o); mats.add(o.material); if (!geos.has(o.geometry)) geos.set(o.geometry, { ...o.geometry.drawRange }); } });
+    await time('scene, bodies one-sided', scene, () => { for (const m of mats) { m.side0 = m.side; m.side = THREE.FrontSide; m.needsUpdate = true; } }, () => { for (const m of mats) { m.side = m.side0; m.needsUpdate = true; } });
+    await time('scene, bodies a third of tris', scene, () => { for (const g of geos.keys()) { const n = g.index ? g.index.count : g.attributes.position.count; g.setDrawRange(0, Math.floor(n / 9) * 3); } }, () => { for (const [g, r] of geos) g.setDrawRange(r.start, r.count); });
+    await time('scene, bodies unwounded', scene, () => { for (const m of mats) { delete m.defines.USE_WOUNDS; m.needsUpdate = true; } }, () => { for (const m of mats) { m.defines.USE_WOUNDS = 1; m.needsUpdate = true; } });
+    await time('scene, bodies cast no shadow', () => { Sh.needsUpdate = true; scene(); }, () => { for (const o of bodies) { o.cast0 = o.castShadow; o.castShadow = false; } }, () => { for (const o of bodies) o.castShadow = o.cast0; });
+    rows.push([`(${bodies.length} bodies' pieces, ${Math.round(bodies.reduce((a, o) => a + (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3, 0) / 1000)}k tris)`, NaN, NaN]);
     await time('scene, moon shadow redrawn', () => { Sh.needsUpdate = true; scene(); });
     await time('scene, all surfaces plain', scene, () => { S.overrideMaterial = plain; }, () => { S.overrideMaterial = null; });
     await time('scene, nobody in it', scene, () => S.traverse((o) => { if (o.isSkinnedMesh && o.visible) { nobody.push(o); o.visible = false; } }), () => { for (const o of nobody) o.visible = true; });
@@ -51,7 +57,7 @@ export async function bench(app) {
   } finally { app.frame = frame; app.benching = true; ui.style.display = ''; label.style.inset = '0'; }
   const n = (v) => (Number.isFinite(v) ? v.toFixed(1).padStart(6) : '     ?'), head = `${gpu ? 'WebGPU' : 'WebGL2'} ${st.Q.name} ${P.w}×${P.h}, ${K} pictures each, ms a picture`;
   const f = (v, w = 6) => (Number.isFinite(v) ? v.toFixed(1).padStart(w) : '?'.padStart(w));
-  label.textContent = [head, 'part'.padEnd(30) + ' total script', ...rows.map((r) => r[0].padEnd(30) + n(r[1]) + n(r[2]) + (r[3] ? '\n  ' + r[3] : '')), '', 'as it plays, 4 s each: a second, then ms', ''.padEnd(22) + '  fps  med world  draw   hud after', ...lives.map((r) => r[0].padEnd(22) + f(r[1], 5) + f(r[2], 5) + f(r[3]) + f(r[4]) + f(r[5]) + f(r[6])), 'Tap to go on.'].join('\n'); label.style.pointerEvents = 'auto';
+  label.textContent = [head, 'part'.padEnd(30) + ' total script', ...rows.map((r) => (r[0][0] === '(' ? r[0] : r[0].padEnd(30) + n(r[1]) + n(r[2]) + (r[3] ? '\n  ' + r[3] : ''))), '', 'as it plays, 4 s each: a second, then ms', ''.padEnd(22) + '  fps   med world  draw   hud after', ...lives.map((r) => r[0].padEnd(22) + f(r[1], 5) + f(r[2], 6) + f(r[3], 5) + f(r[4]) + f(r[5]) + f(r[6])), 'Tap to go on.'].join('\n'); label.style.pointerEvents = 'auto';
   app.benched = { head, rows, lives }; console.info(label.textContent);
   label.addEventListener('pointerdown', (e) => { e.stopPropagation(); label.remove(); app.benching = false; app.resetTime = true; }, { once: true });
 }

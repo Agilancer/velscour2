@@ -10,6 +10,7 @@ import { BEASTS, rigOf } from '../anim/beasts.js';
 import { SERVANTS } from '../anim/servants.js';
 import { HEROES, FOLK } from '../anim/heroes.js';
 import { arm } from '../anim/arms.js';
+import { hang } from '../anim/cloth.js';
 import { need, setsOf } from '../anim/motion.js';
 import { setsFor } from '../skills/gestures.js';
 import { KIT_HANDS, STOUT_OF } from '../data/hands.js';
@@ -165,7 +166,7 @@ export class Wardrobe {                                                       //
       else if (!ready[n] && !this.landNames.has(n)) this.previews.add(n);
     }
     if (!preview) for (const n of names) this.landNames.add(n);
-    await Promise.all(names.map(async (n) => { const [g] = await Promise.all([ready[n] || load(n), (SERVANTS[n] || CREATURES[n]) && need(setsOf(SERVANTS[n] || CREATURES[n]))]); ready[n] ||= g; })); }
+    await Promise.all(names.map(async (n) => { const [g] = await Promise.all([ready[n] || load(n), (SERVANTS[n] || CREATURES[n]) && need(setsOf(SERVANTS[n] || CREATURES[n]))]); ready[n] ||= hang(n, g); })); }
   trimPreviews(hero, loot) {
     if (!this.previews) return;
     const keep = new Set([...hero.outfit.meshes.keys(), ...loot.mats.keys()]);

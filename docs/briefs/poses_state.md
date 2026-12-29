@@ -177,7 +177,7 @@ Other lessons: `flat: true` presses both boots to the floor and pulls the hips a
 
 ## The two critics judge the heroes, 28 December 2026 (branch `claude/pose-critics`)
 
-The owner: "Judge the heroes first". Two critics, Viktor Kovalenko (sculpt, joints, hands) and Elena Morales (weight, breath, motion), looked at all twenty: twenty views each, walk, run, three blows, cast, hit, and with the weapon put away. A hero passes at 8.5 with both and nothing critical. **Round 1: only the Gunner and the Dragon Knight passed both.** Words and scores: `docs/critics/overhaul-2026-12/round1_kovalenko.md`, `round1_morales.md`. What they rejected was made anew; **round 2 was still running when this was merged.**
+The owner: "Judge the heroes first". Two critics, Viktor Kovalenko (sculpt, joints, hands) and Elena Morales (weight, breath, motion), looked at all twenty: twenty views each, walk, run, three blows, cast, hit, and with the weapon put away. A hero passes at 8.5 with both and nothing critical. **Round 1: only the Gunner and the Dragon Knight passed both.** Words and scores: `docs/critics/overhaul-2026-12/round1_kovalenko.md`, `round1_morales.md`. What they rejected was made anew; **round 2 is on record too.** **Round 2** (`round2_kovalenko.md`, `round2_morales.md`): Kovalenko passes 15, Morales 6. **Both pass five: Paladin, Gunner, Totem Master, Vampire, Dragon Knight.** See the end of this chapter for what was cured since.
 
 **What changed**
 
@@ -199,3 +199,15 @@ The owner: "Judge the heroes first". Two critics, Viktor Kovalenko (sculpt, join
 **Still open:** `glide` Ninja's third blow 60 cm, Lancer's guard 51 · `poses` eight values under the wish (weapon close to the body: Ranger, Necromancer, Slime Lord, Rogue, Ninja; other hand: Witch, Gunner; bend: Bard) · of the critics' smaller points: armpit and fingers of the Barbarian, the Paladin's baldric, the Vampire's cup hangs upside down when put away, the grip on the Necromancer's and Arcane Sorcerer's wands · `relief.py` and `skins.py` cannot run on this machine.
 
 **Weapon follow-up, 28 December.** The Vampire's rapier has a clearer way out of its sheath, and the Rogue angles the knives apart on dash. The Dragon Knight draws clear, sweeps in front and opens the shield earlier in Draconic Roar and gives Blood Frenzy more space beside the shield. Event times stay the same. Keep the Lancer from #113. `shiver.mjs vampire lancer rogue dragon_knight` is clean. `door.mjs` sees no failed contacts or between-frame crossings in 78 Lancer and 79 Dragon Knight movements.
+
+### After round 2 (seen by their maker only, no critic yet)
+
+- **Ranger:** the bow went through hip and cloak (my own fault of round 1, live on main for some hours): it stands outside the left thigh now, standing and walking.
+- **Dragoon:** the spear stays off his face while he walks; the rags at his left hip no longer stand up beside him.
+- **Bard:** the right hand stays on the lute while he runs, and the cape stays whole.
+- **Arcane Sorcerer:** the hand under the orb is open, the orb hangs further out and leaves his face free in the third blow and the cast.
+- **Barbarian:** the axes at two heights, still straight ahead; the corner of bare skin at the back of the armpit is drawn up under the fur.
+
+**New: `src/anim/cloth.js`.** Small cures on a model as it is loaded; the files stay as they are. `LOOSE`: a rag bound partly to the arm lets go of it. `FUR`: a corner of skin goes up under the fur. How to find which triangle a fault is: shoot rays at it from the camera's side and print each triangle's points and its colour in the picture; five guesses by eye were wrong, the map was right at once. Tried on the Bard's cape as well: holes at the elbow; a whole cape is no rag.
+
+**Morales, still to do (word for word in her file):** the flinch is too small (eight heroes) · Monk, Wizard and Witch hold the staff at arm's length · blows of the arm alone, hips look on (Monk, Necromancer, Wizard, Arcane Sorcerer, Slime Lord, Witch, Bard) · no wind-up (Ninja, Rogue, Boomerang Knight) · the Rogue's walk lifts the knee too high · the Slime Lord's jar and the Lancer's door have no weight · the Death Knight's left hand leaves the grip in his second blow · the Ninja's cast is no gesture · the Boomerang Knight's low boomerang hangs before his shin.

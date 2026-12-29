@@ -56,6 +56,11 @@ export async function bench(app) {
     await time('outlines', () => P.lines.draw(R, C, P.main.depthTexture));
     await time('grade, to the screen', () => P.go(P.mOut, null));
     for (const k of [.75, .5]) { await time(`whole picture, ${k} wide`, whole, () => size(k)); Sh.autoUpdate = false; await time(`scene, shadow kept, ${k} wide`, scene); }
+    // A picture a twentieth as wide has next to no pixels: what a row still costs here is what the card and the browser do for each thing drawn, however small it is on the screen. With the rows above: is a body dear by its pixels or by being drawn at all?
+    size(.05); st.render(0); Sh.autoUpdate = false; const few = `${P.w}×${P.h}`;
+    await time(`scene at ${few}`, scene);
+    await time(`  bodies plain at ${few}`, scene, () => { for (const o of bodies) { o.mat0 = o.material; o.material = plain; } }, () => { for (const o of bodies) o.material = o.mat0; });
+    await time(`  nobody in it at ${few}`, scene, () => { for (const o of nobody) o.visible = false; }, () => { for (const o of nobody) o.visible = true; });
   } finally { st.scale = scale; st.size(st.w, st.h); S.overrideMaterial = null; }
   // The second table: the game goes on, four seconds at a time, each time with one thing taken away. Here the screen's beat rules, so the numbers are pictures a second and the median interval;
   // beside them what the page spent inside a picture: the world (G.update), the drawing (stage.render), the interface (hud.frame), and `after`: how long the page was held between the end of
@@ -68,6 +73,7 @@ export async function bench(app) {
     lives.push([name, g.length * 1000 / T, g[g.length >> 1] || 0, r.step / k, r.draw / k, r.hud / k, r.after / k, r.all / k]); } catch (e) { m = null; lives.push([name, NaN, NaN, NaN, NaN, NaN, NaN, NaN]); } finally { try { after?.(); } catch { /* go on */ } } };
   label.style.inset = 'auto 0 0 0'; label.textContent = 'Measuring the game as it plays, half a minute…';
   try {
+    app.benching = false; app.resetTime = true; await wait(2500); app.benching = true;      // the rows above changed materials and put them back: their shaders are built anew in the first pictures after, and that is not the game (25 a second in the first row on the iPhone, 57 in all after it)
     await live('as it plays');
     await live('interface hidden', '', () => { ui.style.display = 'none'; }, () => { ui.style.display = ''; });
     await live('interface not written', 'hud');
@@ -77,6 +83,7 @@ export async function bench(app) {
     const X = app.bodies; if (X) { const draw = st.render;
       await live('bodies flat', '', () => { for (const o of X.bodies) { o.mat0 = o.material; o.material = X.thin(o.mat0, true); } }, () => { for (const o of X.bodies) o.material = o.mat0; });
       await live('bones written first', '', () => { st.render = function (...a) { return X.early(() => draw.apply(st, a))(); }; }, () => { st.render = draw; }); }
+    await live('as it plays, again');
   } finally { app.frame = frame; app.benching = true; ui.style.display = ''; label.style.inset = '0'; for (const d of app.bodies?.deep.values() || []) for (const k in d) d[k].dispose(); app.bodies?.dot.dispose(); plain.dispose(); app.bodies = null; }
   const n = (v) => (Number.isFinite(v) ? v.toFixed(1).padStart(6) : '     ?'), head = `${gpu ? 'WebGPU' : 'WebGL2'} ${st.Q.name} ${P.w}×${P.h}, ${K} pictures each, ms a picture`;
   const f = (v, w = 6) => (Number.isFinite(v) ? v.toFixed(1).padStart(w) : '?'.padStart(w));

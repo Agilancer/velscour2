@@ -85,6 +85,12 @@ So it is not the back faces, not the lamps, not the wounds, not what lies hidden
 
 Checked here: bones written first leaves no write after the first draw (23 before), one material takes the calls of a scene from 694 to 523, and after the measure every body has its own material, pictures and skeleton again.
 
+**The five came back too** (83 pieces, 469 thousand triangles): scene 4.7 ms; bodies plain 3.8; flat with their own shape 3.8; one material 4.3; tiny pictures 4.5; bones written first 4.4; all surfaces plain 0.8; nobody in it 0.8. Playing: 57 to 59 a second in every row but the first (25, which was this measure's own doing: the rows before it had sent the bodies' shaders to be built anew; a pause comes before the live rows now).
+
+What it says: **it is not the bodies' material.** Drawn plain, in a scene that is otherwise as it is, they still cost 3 ms; in a scene where everything is plain they cost nothing, and so does the scene without them. So a body is dear only among real surfaces, whatever it wears itself. Pictures are not it (tiny ones: no change), nor the bones written in the middle (no change), nor what is bound between two bodies. And by the smaller pictures, about half of what the bodies cost does not shrink with the pixels (4.7, 3.5, 2.7 ms at 1, 0.75 and 0.5 wide).
+
+Not explained. Three rows more to split it: the scene, the bodies plain, and nobody, each at a picture a twentieth as wide (22 × 48 here), where pixels cost nothing. If the bodies still cost there, it is what is done for each thing drawn (83 to 98 pieces in a fight, many of them cut-off parts with a skeleton each), and the cure is fewer pieces: one draw for a whole body, the cut-off parts together. If they cost nothing there, it is the card's work by pixels after all, and the next row is the scenery plain with the bodies real.
+
 **How to measure on the phone, and the traps met:**
 
 - `?frames`: renderer, quality, size, pictures a second, the 95th interval, median, worst, how many over 50 ms, script (average and worst), the card's lag under WebGPU, the rung.

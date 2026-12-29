@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**28 December, light and bloom.** The [research and tests](research/mobile-light.md) cover both renderers. Keep the shafts list in the order returned by `Post.halos`. A failed light batch must invalidate both shadow slots and the clustered grid.
+
 **28 December, painted effects.** `src/game/afflictions.js` reads the active timers and stamps the artwork into the existing particle batch. LAN appends one visual bit mask per pose. Keep the bit order stable. `assets/ui/vigil.webp` supplies the interactive cues. The Elder Hearth and the ending fetch their textures only for those scenes.
 
 **Watchers.** The first module in `index.html` starts the eyes on the logo canvas while the game imports. In `src/ui/front.js` the title loads in parallel with the home. It takes over the renderer after the eyes fade. Keep both readiness checks and the direct entry bypass. Run `node tools/tests/watchers.js` for both loading orders, pointer input, rotation, disposal and fallback.
@@ -467,6 +469,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 ## 11. The list of known faults
 
 **Camera coverage.** Simulated insets, projected helmets and software rendering cover layout and framing. Live rotation on a physical phone and a complete hardware playthrough of the ending still need a check.
+
+**Very bright particles.** The 384-spark stress test obscured the lower cloak. The grade now limits intense scatter separately from the source particles. Check the entire attack and recovery in a real fight on iPad, including frames after the peak.
 
 **Crowded fights.** A frame has 192 extra spaces for attached paintings. Excess signs wait until space is free. Conditions and damage continue independently. Older hosts send no visual mask, so a guest cannot reconstruct their afflictions.
 

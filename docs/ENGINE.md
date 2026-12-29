@@ -167,6 +167,7 @@ Standing is what the player sees most of, so whoever stands has a line of his ow
 | `town.js` | Herrington Hollow: shut all round, every keeper reached and traded with, the visit ends by itself |
 | `engine.mjs` | fast checks for active GPU upload ranges, burst limits, bitmap resizing, delayed loads and unavailable or full storage |
 | `clock.mjs` | battery and smooth pacing, stalls, refresh rates and meter |
+| `tent.js`, `grade.js` with `gpu=webgl2` or `gpu=webgpu` | HDR bloom against the original tent, centre clarity and grain stability |
 | `swarm.js`, `flow.js` | WebGPU readback of live particle order, tile dispatches and spill clearing |
 | `renderwork.js [wide] [gpu=webgl2]` | repeatable graphics commands at phone size with a particle burst on WebGPU |
 | `mobile.js low route` | full loads through Temple, Road and Crowfield, then Temple twice. Counts decoded bitmap pixels and Three resources after each draw |

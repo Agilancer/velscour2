@@ -60,8 +60,14 @@ const GATHER = wgslFn(`fn swarmGather(id: vec3u, M: ptr<storage, array<u32>, rea
   if (id.x >= words) { return; }
   var bits = M[id.x]; let last = id.x == words - 1u;
   if (bits == 0u && !last) { return; }
-  var at = O[id.x];
-  for (var i = 0u; i < id.x / 32u; i++) { at += G[i]; }
+  var at = 0u;
+  if (words <= 32u) {
+    // At most one group. Count preceding bits directly, without a separate scan dispatch.
+    for (var i = 0u; i < id.x; i++) { at += countOneBits(M[i]); }
+  } else {
+    at = O[id.x];
+    for (var i = 0u; i < id.x / 32u; i++) { at += G[i]; }
+  }
   while (bits != 0u) { I[at] = id.x * 32u + firstTrailingBit(bits); bits &= bits - 1u; at++; }
   if (last) { A[0] = 6u; A[1] = at; A[2] = 0u; A[3] = 0u; A[4] = 0u; }
 }`);
@@ -100,6 +106,14 @@ export class Swarm {
       this.steps = [this.live, MASK({ id, P, M, words, used: this.limit }).computeKernel([32]), SUM({ id, M, O, G, words }).computeKernel([32]), GATHER({ id, M, O, G, I, A, words }).computeKernel([32])];
       this.kernels.push(...this.steps.slice(1));
     }
+    // Birth and simulation write the same storage in order. Keep the gap
+    // update separate because it needs the old ring and a different clock.
+    this.full = this.steps || [this.live];
+    this.spawn = [this.born, ...this.full];
+    if (this.steps) {
+      this.small = [this.live, this.steps[1], this.steps[3]];
+      this.spawnSmall = [this.born, ...this.small];
+    }
     const see = (b, type, n) => storage(b.value, type, n).toReadOnly(), p = see(P, 'vec4', cap * 3), k = see(K, 'uvec2', cap), i = indices ? indices.element(instanceIndex).toVar('swarmIndex') : instanceIndex, lit = lampKit(),      /* views of their own: what is told to be read only is so for everybody */
       V = VERT(lit)({ o: positionGeometry, p: p.element(i.mul(3)), v: p.element(i.mul(3).add(1)), m: p.element(i.mul(3).add(2)), k: k.element(i), P: cameraProjectionMatrix, V: cameraViewMatrix, tGrid: lit.tGrid, tLights: lit.tLights, uGrid: node(WORLD.uGrid), uAmb: uniform(new T.Vector3(.05, .06, .09)), ...tex('tUp', UP.tUp), uUp: node(UP.uUp) }).toVar('swarmVertex');
     m.vertexNode = V.element(0); m.fragmentNode = FRAG({ a: varying(V.element(1), 'sa'), c: varying(V.element(2), 'sc'), b: varying(V.element(3), 'sb'), time: node(WORLD.uTime) }); this.mesh = new T.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 19; this.mesh.visible = false;
@@ -120,16 +134,18 @@ export class Swarm {
       this.used = this.head = this.gap = list.length = this.all = 0; return;
     }
     if (this.gap) { U.gap.value = this.gap; if (this.used) { this.live.dispatchSize = [Math.ceil(this.used / 64), 1, 1]; R.compute(this.live); } U.gap.value = this.gap = 0; }      // steps were taken without a picture: whoever flew then is that much older
-    if (list.length) { const a = E.value.array, two = (v, d) => (v === undefined ? [d, d] : Array.isArray(v) ? v : [v, v]); list.forEach((o, i) => { const d = o.dir || [0, o.up || 1, 0], vy = two(o.vy, 0), r = two(o.r, 0)[1]; a.set([o.x, o.y, o.z, o.from, d[0], d[1], d[2], o.dir ? o.cone ?? .35 : o.up ? -2 : -1, ...o.v, ...vy, ...o.s, ...o.life, ...o.c, two(o.a, 1)[1], o.flat ? -r - 1e-3 : r, o.kind, o.vx || 0, o.vz || 0], i * WIDE * 4); });
-      E.value.addUpdateRange(0, list.length * WIDE * 4); E.value.needsUpdate = true; U.head.value = this.head; U.all.value = this.all; U.bursts.value = list.length; U.seed.value = Math.random() * 4294967295 >>> 0; R.compute(this.born, [Math.ceil(this.all / 64), 1, 1]); this.used = Math.min(cap, this.used + this.all); this.head = (this.head + this.all) % cap; list.length = this.all = 0; }
+    const spawning = list.length > 0;
+    if (spawning) { const a = E.value.array, two = (v, d) => (v === undefined ? [d, d] : Array.isArray(v) ? v : [v, v]); list.forEach((o, i) => { const d = o.dir || [0, o.up || 1, 0], vy = two(o.vy, 0), r = two(o.r, 0)[1]; a.set([o.x, o.y, o.z, o.from, d[0], d[1], d[2], o.dir ? o.cone ?? .35 : o.up ? -2 : -1, ...o.v, ...vy, ...o.s, ...o.life, ...o.c, two(o.a, 1)[1], o.flat ? -r - 1e-3 : r, o.kind, o.vx || 0, o.vz || 0], i * WIDE * 4); });
+      E.value.addUpdateRange(0, list.length * WIDE * 4); E.value.needsUpdate = true; U.head.value = this.head; U.all.value = this.all; U.bursts.value = list.length; U.seed.value = Math.random() * 4294967295 >>> 0; this.born.dispatchSize = [Math.ceil(this.all / 64), 1, 1]; this.used = Math.min(cap, this.used + this.all); this.head = (this.head + this.all) % cap; list.length = this.all = 0; }
     U.dt.value = Math.min(dt, .05); U.wind.value = wind;
     if (!this.used) { this.mesh.visible = false; return; }
     this.mesh.geometry.instanceCount = this.limit.value = this.used;
     this.live.dispatchSize = [Math.ceil(this.used / 64), 1, 1];
-    if (!this.steps) { R.compute(this.live); return; }
+    if (!this.steps) { R.compute(spawning ? this.spawn : this.full); return; }
     // The mask also bounds the last word, which can still contain old records from a previous fight.
     const words = this.words.value = Math.ceil(this.used / 32), [, mask, sum, gather] = this.steps;
     mask.dispatchSize = gather.dispatchSize = [Math.ceil(words / 32), 1, 1]; sum.dispatchSize = [Math.ceil(words / 1024), 1, 1];
-    R.compute(this.steps);
+    if (words <= 32) R.compute(spawning ? this.spawnSmall : this.small);
+    else R.compute(spawning ? this.spawn : this.full);
   }
 }

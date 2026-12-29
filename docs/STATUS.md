@@ -4,6 +4,12 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**[Lighting and bloom](research/mobile-light.md)** now reserve mist slots for visible light, reduce grain flicker, keep the centre sharp and limit glow on bright bursts. The [independent reviews](critics/mobile-light.md) cover art, motion and GPU recovery.
+
+| Character art | Motion | Technical art |
+|---|---|---|
+| 8 APPROVE | 8.5 APPROVE | 7.5 REJECT, then 8.5 APPROVE |
+
 **Painted combat effects.** Fire, poison and bleeding move with the victim. Ice and chains bind the feet. A single sign at the shoulder shows the most urgent curse or loss of control. The Hand, finishing blow, parry, revival beats, souls, quest markers, siege controls and airship controls have new artwork.
 
 The [watchers](critics/watchers/round2/artist.md) from the first game's title follow the pointer or finger during startup. The eyes and the title share a canvas. Direct play and returning from the hall skip the intro.

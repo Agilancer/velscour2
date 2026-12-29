@@ -26,7 +26,7 @@ export class Post {
       void main(){ float z = texture2D(tDepth, u - uPx).r; vec4 h = uInv * vec4(u * 2. - 1., z * 2. - 1., 1.); vec3 p = h.xyz / h.w, d = p - uEye; float L = length(d); d /= L; 
         float du = upAt(p.xz) - uUp.w, gy = p.y - du, top = uF.x + du, y0 = uEye.y, a = 0., t1 = L; float tIn = d.y < 0. ? max(0., (top - y0) / d.y) : 0.; float thick = max(0., L - tIn);                 // the layer of ground mist the ray passes through
         vec2 q = p.xz * .035 + d.xz * 2.; float n = texture2D(tNoise, p.xz * .021 + vec2(uTime * .006, uTime * .004)).r * .6 + texture2D(tNoise, p.xz * .067 - vec2(uTime * .011, 0.)).r * .4;
-        float low = 1. - exp(-thick * uF.y * smoothstep(.22, .85, n) * 2.4 * smoothstep(uF.x, 0., gy)), deep = 1. - exp(-max(0., -gy) * uF.z), far = 1. - exp(-max(0., L - uF.w) * .018); if (z >= 1.) { far *= uAir; low *= uAir; }                       // where there is a sky, it is seen
+        float low = 1. - exp(-thick * uF.y * smoothstep(.22, .85, n) * 2.4 * (1. - smoothstep(0., max(uF.x, .0001), gy))), deep = 1. - exp(-max(0., -gy) * uF.z), far = 1. - exp(-max(0., L - uF.w) * .018); if (z >= 1.) { far *= uAir; low *= uAir; }                       // where there is a sky, it is seen
         vec3 ab = uLow; if (deep > .02 && d.y < -.02) { vec2 v1 = (uEye + d * ((-5. - y0) / d.y)).xz, v2 = (uEye + d * ((-14. - y0) / d.y)).xz; float w1 = texture2D(tNoise, v1 * .013 + uTime * vec2(.0022, .0013)).r, w2 = texture2D(tNoise, v2 * .017 - uTime * vec2(.0016, .0024) + w1 * .12).r, w3 = texture2D(tNoise, v1 * .051 + w2 * .2).r; float m1 = smoothstep(.40, .82, w1 * .72 + w3 * .28), m2 = smoothstep(.45, .85, w2); ab = uLow * (.05 + 1.05 * m1 * m1 + .55 * m2 * m2); }   // what lies under the world: slow banks of it, with black between
         a = 1. - (1. - low) * (1. - deep) * (1. - far); vec3 c = mix(uFogC, ab, deep) * a; vec3 s = vec3(0.);
         for (int i = 0; i < ${NL}; i++) { if (i >= uN) break; vec3 o = uL[i].xyz - uEye; float b = dot(o, d), c2 = dot(o, o) - b * b, w = uL[i].w, e = c2 / (uC[i].w * uC[i].w); if (e >= 1.) continue; float k = inversesqrt(max(0., c2) + w); float I = (atan((L - b) * k) + atan(b * k)) * k; s += uC[i].rgb * I * max(0., 1. - e) * max(0., 1. - e); }
@@ -37,30 +37,64 @@ export class Post {
     if (GPU.has('shafts')) this.shafts = new GPU.Shafts(this);      // light and shade in the mist (gpu/shafts.js)
     if (GPU.on) this.deep = new GPU.Deep(this);      // where things meet, what blood mirrors, hot air (gpu/deep.js)
     this.mDown = pass('down', 'uniform sampler2D t; uniform vec2 px; uniform float first; vec3 s(vec2 o){ vec3 c = texture2D(t, u + o * px).rgb; if (!(c.r + c.g + c.b < 1e5)) c = vec3(0.); c = max(vec3(0.), c); if (first > 0.) { float m = max(c.r, max(c.g, c.b)); c *= smoothstep(.55, 2.2, m); c /= 1. + max(0., m - 12.) * .08; } return c; } void main(){ vec3 a = s(vec2(-2.,2.)), b = s(vec2(0.,2.)), c = s(vec2(2.,2.)), d = s(vec2(-2.,0.)), e = s(vec2(0.)), f = s(vec2(2.,0.)), g = s(vec2(-2.)), h = s(vec2(0.,-2.)), i = s(vec2(2.,-2.)), j = s(vec2(-1.,1.)), k = s(vec2(1.)), l = s(vec2(-1.)), m = s(vec2(1.,-1.)); gl_FragColor = vec4(e * .125 + (a + c + g + i) * .03125 + (b + d + f + h) * .0625 + (j + k + l + m) * .125, 1.); }', { t: { value: null }, px: { value: new THREE.Vector2() }, first: { value: 0 } });
-    this.mUp = pass('up', 'uniform sampler2D t, t2; uniform vec2 px; uniform float k; void main(){ vec3 c = texture2D(t, u).rgb * 4.; for (int i = -1; i < 2; i += 2) { c += texture2D(t, u + vec2(float(i), 0.) * px).rgb * 2. + texture2D(t, u + vec2(0., float(i)) * px).rgb * 2. + texture2D(t, u + vec2(float(i), 1.) * px).rgb + texture2D(t, u + vec2(float(i), -1.) * px).rgb; } gl_FragColor = vec4(c / 16. * k + texture2D(t2, u).rgb, 1.); }', { t: { value: null }, t2: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 1 } });
+    // Same phase-correct four-sample tent as gpu/bloom.js.
+    this.mUp = pass('up', `uniform sampler2D t, t2; uniform vec2 px; uniform float k;
+      void main(){
+        vec2 x = u / px - .5, a = fract(x), base = floor(x) + .5;
+        vec2 left = 3. - 2. * a, right = 1. + 2. * a;
+        vec2 lo = (base - (1. - a) / left) * px, hi = (base + 1. + a / right) * px, w = right * .25;
+        vec3 row0 = mix(texture2D(t, lo).rgb, texture2D(t, vec2(hi.x, lo.y)).rgb, w.x);
+        vec3 row1 = mix(texture2D(t, vec2(lo.x, hi.y)).rgb, texture2D(t, hi).rgb, w.x);
+        gl_FragColor = vec4(mix(row0, row1, w.y) * k + texture2D(t2, u).rgb, 1.);
+      }`, { t: { value: null }, t2: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 1 } });
     this.mOut = pass('out', `uniform sampler2D tMain, tFog, tBloom, tVeil, tNoise; uniform vec4 uW[4]; uniform vec3 uTint, uShade, uHurt; uniform float uAsp, uTime, uExp, uBloom, uSat, uCon, uAb, uFade, uDesat, uGrain, uVeil; uniform vec2 uHeat, uLine, uPx, uFocus; uniform sampler2D tLine, tDepth; uniform vec4 uMist;
       float peak(vec4 a){ return max(a.r, max(a.g, a.b)); }
       vec4 brighter(vec4 a, vec4 b){ return peak(a) >= peak(b) ? a : b; }
       float far(vec2 p){ return uMist.z * uMist.w / (uMist.w - (uMist.w - uMist.z) * texture2D(tDepth, p).r); }
-      vec4 mist(vec2 p){                                                          // the mist is a smaller picture than the rest: at the edge of a man it is taken from the side the pixel is on, or a row of black steps stands beside him
-        vec2 b = (floor(p * uMist.xy - .5) + .5) / uMist.xy, s = 1. / uMist.xy, q = b; float z = far(p); vec4 d = abs(vec4(far(b - uPx), far(b + vec2(s.x, 0.) - uPx), far(b + vec2(0., s.y) - uPx), far(b + s - uPx)) - z); float n = min(min(d.x, d.y), min(d.z, d.w)); if (max(max(d.x, d.y), max(d.z, d.w)) < .05 * z) return texture2D(tFog, p);
-        if (n == d.y) q.x += s.x; else if (n == d.z) q.y += s.y; else if (n == d.w) q += s; return texture2D(tFog, q); }
-      void main(){ vec2 p = u, c = u - .5, eg = smoothstep(vec2(0.), vec2(.06), u) * smoothstep(vec2(1.), vec2(.94), u); float edge = eg.x * eg.y;
+      vec4 mist(vec2 p, float z){                                                          // the mist is a smaller picture than the rest: at the edge of a man it is taken from the side the pixel is on, or a row of black steps stands beside him
+        vec2 b = (floor(p * uMist.xy - .5) + .5) / uMist.xy, s = 1. / uMist.xy, q = b; vec4 d = abs(vec4(far(b - uPx), far(b + vec2(s.x, 0.) - uPx), far(b + vec2(0., s.y) - uPx), far(b + s - uPx)) - z); float n = min(min(d.x, d.y), min(d.z, d.w)); if (max(max(d.x, d.y), max(d.z, d.w)) < .05 * z) return texture2D(tFog, p);
+        // Interpolate along the edge when a row or column belongs to the same surface.
+        float cut = max(n, .05 * z);
+        if (max(d.x, d.y) <= cut) q = vec2(p.x, b.y);
+        else if (max(d.z, d.w) <= cut) q = vec2(p.x, b.y + s.y);
+        else if (max(d.x, d.z) <= cut) q = vec2(b.x, p.y);
+        else if (max(d.y, d.w) <= cut) q = vec2(b.x + s.x, p.y);
+        else if (n == d.y) q.x += s.x; else if (n == d.z) q.y += s.y; else if (n == d.w) q += s;
+        return texture2D(tFog, q); }
+      void main(){ vec2 p = u, c = u - .5, eg = smoothstep(vec2(0.), vec2(.06), u) * (1. - smoothstep(vec2(.94), vec2(1.), u)); float edge = eg.x * eg.y;
         for (int i = 0; i < 4; i++) { if (uW[i].w <= 0.) continue; vec2 d = p - uW[i].xy; d.x *= uAsp; float r = length(d), k = (r - uW[i].z) / .07; float w = exp(-k * k) * uW[i].w; p -= normalize(d + 1e-5) * w * edge * .035 * vec2(1. / uAsp, 1.); }
         if (uHeat.x > 0.) p += (texture2D(tNoise, vec2(u.x * 2.4 * uAsp, u.y * 2.4 - uTime * .35)).rg - .5) * .006 * uHeat.x;
-        float ab = uAb * (1. - .8 * uFocus.y) * dot(c, c); vec3 m = vec3(texture2D(tMain, p + c * ab).r, texture2D(tMain, p).g, texture2D(tMain, p - c * ab).b); // Keep both faces sharp. Only the distant scenery takes extra samples.
+        // Full colour at the centre. Confine the lens fringe to the periphery.
+        float radius2 = dot(c, c);
+        vec3 m = texture2D(tMain, p).rgb;
+        if (radius2 > .09 && uAb > 0.) {
+          vec2 offset = c * (uAb * (1. - .8 * uFocus.y) * radius2 * smoothstep(.09, .25, radius2));
+          m.r = textureLod(tMain, p + offset, 0.).r;
+          m.b = textureLod(tMain, p - offset, 0.).b;
+        }
+        float z = far(p);
         if (uFocus.y > .001) {
-          float blur = smoothstep(uFocus.x, uFocus.x + 4., far(p)) * uFocus.y;
+          float blur = smoothstep(uFocus.x, uFocus.x + 4., z) * uFocus.y;
           if (blur > .01) {
             vec2 r = vec2(.0026 / uAsp, .0026) * blur;
             vec2 a = r * vec2(1., .45), b = r * vec2(.45, -1.);
-            vec3 soft = texture2D(tMain, p + a).rgb + texture2D(tMain, p - a).rgb
-                      + texture2D(tMain, p + b).rgb + texture2D(tMain, p - b).rgb;
+            vec3 soft = textureLod(tMain, p + a, 0.).rgb + textureLod(tMain, p - a, 0.).rgb
+                      + textureLod(tMain, p + b, 0.).rgb + textureLod(tMain, p - b, 0.).rgb;
             m = mix(m, soft * .25, .84 * blur) * (1. - .28 * blur);
           }
         }
-        vec4 f = mist(p); vec3 h = max(vec3(0.), m) * f.a + f.rgb + texture2D(tBloom, p).rgb * uBloom;
-        vec3 vl = texture2D(tVeil, p).rgb; float veil = max(vl.r, max(vl.g, vl.b)) * .7 + dot(vl, vec3(.1)); h /= 1. + max(0., veil - .16) * uVeil;                     // where a whole corner of the picture burns the eye closes a little there: the fire keeps its folds and what stands in it keeps its edge
+        // The small and large glow already exist. Concentrate light near the
+        // source and give the wider halo a warmer edge only around fire.
+        vec4 f = mist(p, z);
+        vec3 bloom = texture2D(tBloom, p).rgb, vl = texture2D(tVeil, p).rgb;
+        vec3 core = max(vec3(0.), bloom - vl);
+        float warm = smoothstep(.02, .38, vl.r - max(vl.g, vl.b));
+        vec3 halo = bloom + .18 * core + vl * warm * vec3(.15, .04, -.06);
+        // Dense sparks already contribute intense light in the main picture.
+        // Ease back only their scatter, keeping the original surface visible.
+        float flare = smoothstep(.75, 3., max(bloom.r, max(bloom.g, bloom.b)));
+        vec3 h = max(vec3(0.), m) * f.a + f.rgb + mix(halo, bloom * .62, flare) * uBloom;
+        float veil = max(vl.r, max(vl.g, vl.b)) * .7 + dot(vl, vec3(.1)); h /= 1. + max(0., veil - .16) * uVeil;                     // where a whole corner of the picture burns the eye closes a little there: the fire keeps its folds and what stands in it keeps its edge
         float vg = 1. - smoothstep(.32, 1.05, length(c * vec2(mix(1., uAsp, .35), 1.) * 1.35)) * .62; h *= vg * uExp; float mx = max(h.r, max(h.g, h.b)); if (mx > 1.5) h *= (1.5 + (1. - exp((1.5 - mx) / 4.)) * 2.4) / mx;
         vec3 x = h; mat3 A = mat3(.59719,.07600,.02840, .35458,.90834,.13383, .04823,.01566,.83777), B = mat3(1.60475,-.10208,-.00327, -.53108,1.10813,-.07276, -.07367,-.00605,1.07602); x = A * x; x = (x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081); x = clamp(B * x, 0., 1.);
         float l = dot(x, vec3(.25, .6, .15)); x = mix(vec3(l), x, uSat * (1. - uDesat)); x = mix(x * uShade, x * uTint, smoothstep(.0, .6, l)); x = mix(vec3(.18), x, uCon);
@@ -82,7 +116,12 @@ export class Post {
             x = mix(x, o.rgb / k, ink * (1. - .84 * uFocus.y));
           }
         }
-        float g = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61., vec2(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); gl_FragColor = vec4(x * uFade, 1.); }`,
+        // Anchor the fine grain to the pixel. Only the weaker component moves.
+        vec3 seed = fract(gl_FragCoord.xyx * vec3(.1031, .1030, .0973));
+        seed += dot(seed, seed.yzx + 33.33);
+        vec2 grain = fract((seed.xx + seed.yz) * seed.zy);
+        float g = .64 * (grain.x - .5) + .30 * (abs(2. * fract(grain.y + uTime * .5) - 1.) - .5);
+        x += g * uGrain * (1. - l * .7); gl_FragColor = vec4(x * uFade, 1.); }`,
     { tMain: { value: this.main.texture }, tFog: { value: this.fog.texture }, tBloom: { value: null }, tNoise: WORLD.tNoise, uW: { value: this.W }, uTint: { value: new THREE.Color(1.04, 1, .94) }, uShade: { value: new THREE.Color(.92, .97, 1.08) }, uHurt: { value: new THREE.Color(0, 0, 0) }, uAsp: { value: 1 }, uTime: WORLD.uTime, uExp: { value: 1 }, uBloom: { value: .34 }, tVeil: { value: null }, uVeil: { value: 1.5 }, uSat: { value: 1.12 }, uCon: { value: 1.06 }, uAb: { value: .004 }, uFade: { value: 1 }, uDesat: { value: 0 }, uGrain: { value: .035 }, uHeat: { value: new THREE.Vector2() }, uLine: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector2() }, tLine: { value: this.lines.mask.texture }, tDepth: { value: this.main.depthTexture }, uMist: { value: new THREE.Vector4(1, 1, .1, 100) }, uPx: this.mFog.uniforms.uPx, ...(this.deep?.on ? { tDeep: { value: this.deep.out.texture }, uDeep: { value: new THREE.Vector4(1, 1, .1, 100) } } : {}), ...(this.deep?.hot ? { uHot: { value: this.deep.hot } } : {}) });
   }
   size(w, h) { this.w = w; this.h = h; this.main.setSize(w, h); this.lines.size(w, h); this.deep?.size(w, h); const k = this.q.fog; this.fog.setSize(Math.ceil(w / k), Math.ceil(h / k)); this.mFog.uniforms.uPx.value.set(.5 / w, .5 / h); let a = w, b = h; this.chain.forEach((t, i) => { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); t.setSize(a, b); if (i < this.up.length) this.up[i].setSize(a, b); }); this.mOut.uniforms.uAsp.value = w / h; }
@@ -112,9 +151,35 @@ export class Post {
       this.go(this.mUp, up[i]); src = up[i];
     }
   }
+  // The mist shader rejects a ray farther than 0.7 * reach from a lamp.
+  // Cull that whole sphere in world space before filling the limited list.
+  // Keep reflected lights (which can be off camera) when mirrors are enabled.
+  halos(C, near, rise) {
+    const sight = this.stage?.C === C && !this.deep?.S?.steps ? this.stage.sight : null;
+    const list = this.visibleLights ||= [];
+    let n = 0;
+    for (const l of near) {
+      const strength = l.halo ?? 1;
+      if (!strength || !(l.r > 0) || !(l.now > 0)) continue;
+      const y = l.y + (LIFT.on ? LIFT.at(l.x, l.z) : 0), radius = l.r * .7;
+      if (sight && !sight.sees(l.x, y, l.z, radius + .05)) continue;
+      list[n] = l;
+      this.L[n].set(l.x, y - (LIFT.on ? rise : 0), l.z, l.core ?? .25);
+      const e = l.now * .0042 * strength;
+      this.C[n].set(l.c[0] * e, l.c[1] * e, l.c[2] * e, radius);
+      if (++n === NL) break;
+    }
+    list.length = this.mFog.uniforms.uN.value = n;
+    return list;
+  }
   render(S, C, lights, dt) {
-    const { R, up, L, C: K } = this; R.setRenderTarget(this.main); R.render(S, C);      // the background clears the scene in the same pass
-    const F = this.mFog.uniforms; F.uInv.value.copy(C.matrixWorld); const rise = UP.uUp.value.w; F.uInv.value.elements[13] -= rise; F.uInv.value.multiply(C.projectionMatrixInverse); let n = 0; for (const l of lights.near) { if (n >= NL) break; const s = l.halo ?? 1; if (!s) continue; L[n].set(l.x, l.y + (LIFT.on ? LIFT.at(l.x, l.z) - rise : 0), l.z, l.core ?? .25); const e = l.now * .0042 * s; K[n].set(l.c[0] * e, l.c[1] * e, l.c[2] * e, l.r * .7); n++; } F.uN.value = n; if (!this.shafts?.draw(this.stage, lights)) this.go(this.mFog, this.fog); this.deep?.draw(C);
+    const { R, up } = this;
+    R.setRenderTarget(this.main); R.render(S, C);
+    const F = this.mFog.uniforms, rise = UP.uUp.value.w;
+    F.uInv.value.copy(C.matrixWorld); F.uInv.value.elements[13] -= rise; F.uInv.value.multiply(C.projectionMatrixInverse);
+    const visible = this.halos(C, lights.near, rise);
+    if (!this.shafts?.draw(this.stage, visible)) this.go(this.mFog, this.fog);
+    this.deep?.draw(C);
     const w0 = this.w, h0 = this.h;
     if (!this.bloom?.draw(this)) this.filterBloom();
     const U = this.mOut.uniforms; U.uMist.value.set(this.fog.width, this.fog.height, C.near, C.far); if (this.deep) { this.deep.heat(C, lights); U.uDeep?.value.set(this.deep.out.width, this.deep.out.height, C.near, C.far); } if (this.lines.draw(R, C, this.main.depthTexture)) U.uLine.value.set(1 / w0, 1 / h0); else U.uLine.value.set(0, 0); U.tBloom.value = up[0].texture; U.tVeil.value = up[Math.min(2, up.length - 1)].texture; if (this.waves.length) {

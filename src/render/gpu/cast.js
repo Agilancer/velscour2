@@ -132,7 +132,7 @@ export class Cast {
     offsets.set(skeleton, first); return first;
   }
   /** Before a picture is drawn, and before the lamps are sorted (they are told here whose shadow is theirs). */
-  run(dt) {
+  run(dt, batch) {
     const { slots, cost } = this, st = this.st; this.frame++; cost.faces = cost.draws = cost.still = 0; this.used = this.boned = 0; if (this.frame % 14 === 1) { this.look(); this.looked = true; } this.choose(dt);
     const jobs = [], skins = this.skins ||= new Map(), D = this.dev;
     for (const s of slots) {
@@ -141,18 +141,21 @@ export class Cast {
       for (let f = 0; f < NF; f++) { const L = live.filter((q) => meets(f, q.x, q.y, q.z, q.r)); if (!dirty && !L.length && !s.had[f]) continue; jobs.push({ s, f, L, dirty, w: dirty ? 1e3 : ++s.late[f] + (L.length ? .5 : 0) }); }
     }
     if (this.looked) { for (const e of this.things) e.stood = e.stands; this.looked = false; } jobs.sort((a, b) => b.w - a.w); let left = this.some; const todo = [];
-    for (const j of jobs) { if (!j.dirty && left <= 0) break; left--; const { s, f } = j, o = (s.i * NF + f) * 64, [A, U, W] = AX[f], F = this.faces, k = 1 / WIDE; F.set([s.x, s.y, s.z, s.far, ...U, k, ...W, k, ...A, NEAR], o); s.late[f] = 0; s.had[f] = j.L.length > 0;
+    for (const j of jobs) { if (!j.dirty && left <= 0) break; left--; const { s, f } = j, o = (s.i * NF + f) * 64, [A, U, W] = AX[f], k = 1 / WIDE;
+      // Only a new or rebuilt face can have a different lamp projection.
+      if (j.dirty) this.faces.set([s.x, s.y, s.z, s.far, ...U, k, ...W, k, ...A, NEAR], o);
+      s.late[f] = 0; s.had[f] = j.L.length > 0;
       if (j.dirty) { j.S = []; const by = new Map(); for (const q of s.props) { const b = q.p.ball; if (meets(f, b[0] - s.x, b[1] - s.y, b[2] - s.z, b[3])) { let v = by.get(q.h); if (!v) by.set(q.h, v = []); v.push(q.p); } } for (const [h, v] of by) { const at = this.room(v.length), d = this.draw(null, h.geo, s.l.moved > 0 ? h.low : h.lod, at, v.length)      /* as fine as it is seen: a wall drawn coarsely stands before itself, and its own torch no longer lights it */; if (!d) { s.miss = true; this.used = at; continue; } v.forEach((p, i) => { const o = (at + i) * 20; this.arena.set(p.mat, o); this.arena[o + 16] = (p.cut ?? 99) / (p.sy || 1); }); j.S.push(d); }
         for (const m of s.still) { const b = this.ball(m); if (!meets(f, b.center.x - s.x, b.center.y - s.y, b.center.z - s.z, b.radius)) continue; const at = this.room(1), d = this.draw(m, m.geometry, m.geometry.lod, at, 1); if (!d) { s.miss = true; continue; } this.arena.set(m.matrixWorld.elements, at * 20); this.arena[at * 20 + 16] = 99; j.S.push(d); } }
       j.D = []; for (const q of j.L) { const m = q.o; let d = skins.get(m); if (d === undefined) { const at = this.room(1); d = this.draw(m, m.geometry, m.geometry.low, at, 1); skins.set(m, d); if (d) { this.arena.set(m.matrixWorld.elements, at * 20); this.arena[at * 20 + 16] = 99; if (m.isSkinnedMesh) this.arena[at * 20 + 17] = this.palette(m.skeleton); } } if (d) j.D.push(d); } todo.push(j);
     }
     this.offsets?.clear(); skins.clear();
     if (todo.length) {
-      const E = D.createCommandEncoder();
-      const send = (n, a, len) => { let b = this[n]; if (!b || b.size < a.byteLength) { b?.destroy(); b = this[n] = D.createBuffer({ size: a.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST, label: n }); this.bind = null; } if (len) D.queue.writeBuffer(b, 0, a, 0, len); return b; }; send('oneB', this.arena, this.used * 20); send('boneB', this.bones, this.boned * 16); D.queue.writeBuffer(this.faceB, 0, this.faces); this.bind ||= D.createBindGroup({ layout: this.lay, entries: [{ binding: 0, resource: { buffer: this.faceB, size: 64 } }, { binding: 1, resource: { buffer: this.oneB } }, { binding: 2, resource: { buffer: this.boneB } }] });
+      const E = batch ? batch.commands() : D.createCommandEncoder();
+      const send = (n, a, len) => { let b = this[n]; if (!b || b.size < a.byteLength) { b?.destroy(); b = this[n] = D.createBuffer({ size: a.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST, label: n }); this.bind = null; } if (len) D.queue.writeBuffer(b, 0, a, 0, len); return b; }; send('oneB', this.arena, this.used * 20); send('boneB', this.bones, this.boned * 16); if (todo.some(j => j.dirty)) D.queue.writeBuffer(this.faceB, 0, this.faces); this.bind ||= D.createBindGroup({ layout: this.lay, entries: [{ binding: 0, resource: { buffer: this.faceB, size: 64 } }, { binding: 1, resource: { buffer: this.oneB } }, { binding: 2, resource: { buffer: this.boneB } }] });
       const pass = (view, clear, i, L) => { const P = E.beginRenderPass({ label: 'lamp face', colorAttachments: [], depthStencilAttachment: { view, depthClearValue: 1, depthLoadOp: clear ? 'clear' : 'load', depthStoreOp: 'store' } }); P.setBindGroup(0, this.bind, [i * 256]); this.put(P, L); P.end(); };
       for (const j of todo) { const i = j.s.i * NF + j.f; if (j.dirty) { pass(this.stillV[i], true, i, j.S); cost.still++; } E.copyTextureToTexture({ texture: this.stillT, origin: [0, 0, i] }, { texture: this.liveT, origin: [0, 0, i] }, [this.size, this.size, 1]); if (j.D.length) pass(this.liveV[i], false, i, j.D); cost.faces++; }
-      D.queue.submit([E.finish()]);
+      if (!batch) D.queue.submit([E.finish()]);
     }
     for (const s of slots) { const l = s.l; if (l) { s.fresh = false; l.slot = s.i + 1; l.shade = s.k; this.at[s.i].set(s.x, s.y, s.z, s.far); } }
   }

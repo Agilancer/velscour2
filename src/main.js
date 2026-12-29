@@ -1,10 +1,10 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
 import { resources } from './ui/storage.js';
 import { told } from './quest/grateful.js';
-import { FrameClock, FrameMeter, MobileResolution } from './render/clock.js';
+import { FrameClock, FrameMeter, MobileResolution, Verdict } from './render/clock.js';
 import { conversation } from './render/conversation.js';
-import { Stage, guessQuality } from './render/stage.js';
-import { pick, giveUp, watchDevice } from './render/gpu.js';
+import { Stage, guessQuality, mobile } from './render/stage.js';
+import { pick, giveUp, watchDevice, pace, keepPace, rung, climb, RUNGS } from './render/gpu.js';
 import { lineSettings } from './render/outline.js';
 import { WORLD } from './render/surface.js';
 import { Audio } from './audio/audio.js';
@@ -77,6 +77,8 @@ class App {
     note.textContent = roster.error;
     document.body.append(note);
   }
+  /** Half a minute of play on a phone, in pictures a second (clock.js, Verdict): the ladder in render/gpu.js decides from it what the next visit gets. Only Auto climbs, and never when the address chose. */
+  judged(fps, adaptive) { if (this.opts.quality !== 'auto' || Q.get('q') || Q.get('gpu') || store.slow) return; keepPace(climb(pace(), fps, this.stage.scale || 1, adaptive)); }
   async setQuality(q) {
     this.opts.quality=q;this.keep();
     if (roster.online) {
@@ -154,7 +156,7 @@ class App {
     this.notice('The game could not continue. Reload to try again.');
   }
   async start() {
-    const q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.gpu = await pick($('#c'), Q.get('gpu'), Q.get('off'));
+    const at = RUNGS[rung()], q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow, at.q) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.gpu = await pick($('#c'), Q.get('gpu') || (mobile() && !at.gpu ? 'webgl2' : ''), Q.get('off'));      // a phone draws with WebGL2 until it has shown that it carries WebGPU (render/gpu.js, RUNGS)
     const canvas = this.gpu.canvas;
     this.stage = new Stage(canvas, q); this.lifecycle(canvas);
     this.saveWarning();
@@ -172,6 +174,7 @@ class App {
     if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !id) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); const clock = new FrameClock(performance.now());
     const adaptive = this.stage.phone && this.opts.quality === 'auto' && !Q.get('q') ? new MobileResolution() : null;
     const meter = this.frames = Q.has('frames') ? new FrameMeter(this.stage) : null;
+    const verdict = this.stage.phone && !Q.get('q') ? new Verdict() : null;
     const tick = (now) => {
       requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
       if ((roster.online && roster.error) || document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length) || this.resetTime) {
@@ -186,8 +189,9 @@ class App {
         if (this.paused || !G.live || this.inHall || this.stage.t === t) {
           meter?.reset(); adaptive?.reset();
         } else {
-          meter?.tick(now);
+          meter?.tick(now, this.cpu || 0);
           if (adaptive?.sample(this.stage, Math.min(100, elapsed), this.opts.pace === 30 ? 30 : 60)) store.slow = true;
+          const fps = this.opts.pace !== 30 && verdict?.sample(Math.min(100, elapsed)); if (fps) this.judged(fps, !!adaptive);
         }
       } finally { this.stage.live = false; }
     };

@@ -597,6 +597,12 @@ Songs: no two places share lead, mode, beat and drone, whether the song stands i
 each is told .6 s before; whoever has one has the clip for it. Foes: every deed and every voice is there, the numbers are those of level 1. Rules and voices: they can be made.
 ```
 
+### `tools/tests/afflictions.mjs`
+
+```text
+node tools/tests/afflictions.mjs — exercise the same packed instance buffer as combat.
+```
+
 ### `tools/tests/alone.js`
 
 ```text
@@ -664,6 +670,13 @@ Lets heroes play the whole area alone, as fast as the clock allows, and says how
   node tools/tests/balance.js classes=paladin,ranger mins=12 seed=3 lvl=1
 ```
 
+### `tools/tests/bloom.js`
+
+```text
+Compare all levels to Three on a real WebGPU device. Odd sizes, bright
+asymmetric input and device replacement catch stale views, flips and clamping.
+```
+
 ### `tools/tests/both.mjs`
 
 ```text
@@ -704,6 +717,16 @@ Exercise 30 and 60 fps scheduling against common refresh rates, a dropped frame,
 
 ```text
 node tools/tests/conversations.mjs
+```
+
+### `tools/tests/cost.js`
+
+```text
+What a picture costs the card, as far as a machine without one can tell: every pass with its size, its samples and its draws, the millions of
+pixels all passes fill together, what is computed, and how long the processor (which draws here in the card's stead) needs for a whole picture.
+  node tools/tests/cost.js [gpu=webgpu|webgl2] [q=mid] [size=440x956] [dpr=3] [class=paladin] [area=ruined_temple] [lvl=12] [off=cast,shafts] [frames=12] [ua=safari] [passes=1] [shot=name] [js="S.S.visible = false"]
+The time is that of a software rasteriser: it ranks what fills many pixels with long shaders, and says nothing about a phone's frame rate.
+Compare one build with another, one `off=` with another, at the same size. passes=1 lists every pass of the last picture.
 ```
 
 ### `tools/tests/covered.mjs`
@@ -771,6 +794,12 @@ Fast checks for combat buffer writes, burst caps, stale loads and storage failur
 ```text
 Does anybody strike his own face? Plays every skill and every clip of every hero without a browser and measures how near what he holds comes to the middle of his head, the quickest turn of a hand or arm, and how long a pose stands frozen.
   node tools/tests/faces.mjs [paladin rogue ...] [lim=17] [do=slam,Dark_Pact: only these] [all=1: every clip, not only the near ones] [raw=1: without the rig's help]      about 5 s a hero, four at a time
+```
+
+### `tools/tests/fallback.mjs`
+
+```text
+Simulate a failed WebGPU startup before and after the first canvas access.
 ```
 
 ### `tools/tests/fallen.mjs`
@@ -856,6 +885,12 @@ Does his own left arm, his right one, or a leg of his, come out through the pain
   node tools/tests/forearm.mjs [heroes: those with a shield] [v=1: all of them, not the worst eight] [deep=.004: how many metres are allowed] [at=.05: for how many seconds] [knee=.03: the same for a leg] [legs=0: the arm only] [only=swing4,Zeal] [lean=1: also by how many degrees the board leans away from the arm]          ten seconds a hero. The cure is in go() of src/anim/arms.js: the board turns to lie along the arm
 ```
 
+### `tools/tests/forge.mjs`
+
+```text
+node tools/tests/forge.mjs
+```
+
 ### `tools/tests/given.js`
 
 ```text
@@ -891,6 +926,14 @@ Does WebGPU draw everywhere, at every quality? Goes through lands and scenarios,
 ```text
 Does WebGPU draw every place there is? Goes into each, looks at the start, half way and at the guardian's, and any refusal by the card or a material without a twin is a fault.
   node tools/tests/gpulands.js [part=1/4: a quarter, four can run side by side] [areas=reedmaze,sunken_village] [shots=<dir>: a picture of each spot] [gpu=webgl2: the same places on WebGL2, to compare]
+```
+
+### `tools/tests/grade.js`
+
+```text
+node tools/tests/grade.js [gpu=webgpu|webgl2]
+Hold the scene fixed. Isolate grain, lens, focus and bright scatter.
+The central armour edge should stay sharp while the peripheral one splits.
 ```
 
 ### `tools/tests/grateful.js`
@@ -967,6 +1010,13 @@ Does the picture ever stand still? Plays in real time on WebGPU and names, for e
   last line: how many frames over 40 and 100 ms, the worst, and how many pipelines were waited for. Waits its turn for the card like twin.js: numbers taken while somebody else draws are worth nothing.
 ```
 
+### `tools/tests/hollow-ravens.mjs`
+
+```text
+Move the actual town bodies, including the reduced update rate outside the camera.
+A beating wing alone is not a flight. Measure where the rendered root goes.
+```
+
 ### `tools/tests/home.mjs`
 
 ```text
@@ -1007,9 +1057,23 @@ Plays a lair on auto to its end and says how it was: how long, how often the her
   from=2     begins in the second (or third) stage: his life stands just above the bound      soft=1     the hero cannot fall      life=.3     he has less life than he should: for pictures       class=paladin,wizard,rogue    one after another
 ```
 
+### `tools/tests/lamps.mjs`
+
+```text
+No adapter needed. Exercise the two light-grid update paths, including a
+short-lived flash, moving the grid, cached frames and a replacement device.
+```
+
 ### `tools/tests/lan-crossplay.js`
 
 No words at its head.
+
+### `tools/tests/lan-lobby.js`
+
+```text
+Playwright end-to-end check. Use the offline transport to keep character selection,
+early joins and simultaneous entry independent of any external signaling service.
+```
 
 ### `tools/tests/lan-storage.js`
 
@@ -1119,6 +1183,19 @@ A whole night in a castle, from the bell to the dawn, on auto-play and without a
   It exits with 1 when the night is not over in time, when nobody was left, or when anything threw. pictures: tools/tests/out/<out>_<second>.png
 ```
 
+### `tools/tests/online-login.js`
+
+```text
+Lightweight browser coverage for account setup, cookies and password forms.
+Use local PHP with synthetic mail. No requests go to the production service.
+```
+
+### `tools/tests/online-solo.js`
+
+```text
+A real game in a touch viewport with the PHP service and captured test mail.
+```
+
 ### `tools/tests/outlines.js`
 
 ```text
@@ -1142,6 +1219,13 @@ Does a model look as if it belonged here? Measures how it is painted and built a
   . tools/meshy/env.sh; $PY tools/tests/paint.py <name> ...      these models: what is outside the usual, and which way to go
   ... --write                                                    writes the bands down again (docs/look/bands.json): only when the critics have passed a whole round
 L lightness, S saturation, R roughness, M metal: the 10th, 50th and 90th hundredth of the painted surface, by area. n: how strong the relief is.
+```
+
+### `tools/tests/painted.js`
+
+```text
+node tools/tests/painted.js webgl2|webgpu — draw every attachment and a wisp
+through the game shaders on pale and dark ground, without a campaign.
 ```
 
 ### `tools/tests/panels.js`
@@ -1258,7 +1342,7 @@ Exercise the real title springs without a renderer. node tools/tests/recoil.mjs
 
 ```text
 Count graphics commands during a repeatable burst. This is a workload comparison. Queue waits and scripted updates make it unsuitable for timing.
-  node tools/tests/renderwork.js [gpu=webgpu|webgl2] [off=compact] [wide] [shot=temple] [frames=5]
+  node tools/tests/renderwork.js [gpu=webgpu|webgl2] [off=compact] [wide|tablet] [shot=temple] [frames=5]
   wide selects the Wizard in the Forsaken Wilds at high quality, landscape. Otherwise use the Paladin in the Ruined Temple on mid.
 ```
 
@@ -1463,11 +1547,25 @@ GPU readback for the ordered particle draw. Crosses 32-bit words, partial groups
 Every module, really parsed: `node --check` lets module syntax errors through in a .js file. Also: every relative import must exist and export what is asked of it.
 ```
 
+### `tools/tests/tablet.mjs`
+
+```text
+Run with node tools/tests/tablet.mjs. Real Stage sizing, no WebGL context required.
+```
+
 ### `tools/tests/taunts.mjs`
 
 ```text
 What Velscour says at a rise (src/data/taunts.js): exactly 1,500 lines, all different, all true at any level, all short enough for a phone; and the deck deals every one before any comes again.
 node tools/tests/taunts.mjs [old=<path to src/data/taunts.js of the first game>]: with old= also that none of them, nor anything near it, was said there.
+```
+
+### `tools/tests/tent.js`
+
+```text
+node tools/tests/tent.js [gpu=webgl2|webgpu]
+Read the actual HDR inputs. Reconstruct the old nine-sample tent on the CPU
+so a shared error in the two production shaders cannot pass by agreement.
 ```
 
 ### `tools/tests/three.mjs`
@@ -1559,6 +1657,13 @@ Does anybody crouch? The owner: "NONE OF THE CHARACTERS SHOULD BE CROUCHING LIKE
   node tools/tests/upright.mjs [heroes] [v=1]        browserless; for each hero the height of the hips (share of what they are with straight legs) and the bend of the straighter knee, standing, walking and running
 ```
 
+### `tools/tests/verdict.mjs`
+
+```text
+What a phone shows while it plays decides what it gets next time: node tools/tests/verdict.mjs
+The half-minute count (clock.js, Verdict) and the ladder (gpu.js, RUNGS, climb, rung): up after a minute at sixty with the whole picture, down when a new rung does not hold or when it is too slow at its smallest.
+```
+
 ### `tools/tests/vigil.js`
 
 ```text
@@ -1637,6 +1742,12 @@ Does an arm flicker? How far forearm and hand turn from one picture to the next,
 Is every hero whole at every moment of every deed? One number that is not a number (a foot written with four numbers between feet of three) and he is gone from the picture until he dies.
   node tools/tests/whole.mjs [heroes: all]          no browser, half a minute for all twenty; every clip, every skill, both signs, at 30 and at 60 pictures a second
 Found on 28 December 2026 by armoury.js ("reaches Infinity m"): the Totem Master's Earthen Wall.
+```
+
+### `tools/tests/workshop.js`
+
+```text
+node tools/tests/workshop.js — the real touch UI and save path without a running battle.
 ```
 
 ### `tools/tests/world.mjs`
@@ -1813,8 +1924,8 @@ See docs/FORGE.md for the conventions (scale, axes, budgets, bone names).
 ### `tools/forge/fxatlas.py`
 
 ```text
-Paints the two effect sheets from nothing but numbers.
-   assets/tex/fx.webp      8 x 8 tiles of 128: glows, smoke, sparks, blood, feathers, runes, skulls... (white on clear; colour comes from the game)
+Builds the base masks, then packs the painted cells with Node and ImageMagick 7.
+   assets/tex/fx.webp      8 x 8 tiles of 128: glows, smoke, sparks, blood, feathers, runes, skulls... (tinted masks and coloured status paintings on black)
    assets/tex/splat.webp   4 x 4 tiles of 256: drops, sprays, bursts, pools, smears, footprints (height of the blood)
 ```
 
@@ -1989,6 +2100,13 @@ Nearly black in the trunk and lighter in the limbs (all black he was one blot at
 ```text
 The first suit of the Ninja as pure shape: every piece is a distance field (metres, he stands facing +Z, his left is +X), drawn on a skeleton that is the same on both sides.
 tools/forge/ninja.py makes the model out of it; what a piece is made of is in ninja_paint.py. Nothing here is taken from a scan or a picture: numbers only.
+```
+
+### `tools/forge/pack-effects.mjs`
+
+```text
+The first 16 paintings replace old silhouette masks. Slots 40–55 are in full colour.
+Run from fxatlas.py. ImageMagick 7 packs the cells without another runtime sampler.
 ```
 
 ### `tools/forge/pack.py`
@@ -3230,8 +3348,16 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/widows_canopy.py`
 - `tools/blend/witchlight_hollow.py`
 - `tools/blend/wreckers_cove.py`
+- `tools/lan/browser.test.mjs`
 - `tools/lan/party.test.mjs`
 - `tools/lan/server.mjs`
+- `tools/online/account.test.mjs`
+- `tools/online/browser.mjs`
+- `tools/online/channel.test.mjs`
+- `tools/online/eight.test.mjs`
+- `tools/online/fixture.mjs`
+- `tools/online/index.html`
+- `tools/online/password.test.mjs`
 - `tools/quests/script.mjs`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`

@@ -12,13 +12,15 @@ const screen = new THREE.BufferGeometry();
 screen.setAttribute('position', new THREE.Float32BufferAttribute([-1,-1,0, 3,-1,0, -1,3,0], 3));
 screen.setAttribute('uv', new THREE.Float32BufferAttribute([0,0, 2,0, 0,2], 2));
 const triangle = new THREE.Mesh(screen); triangle.frustumCulled = false; const scene = new THREE.Scene(); scene.add(triangle); const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-const pass = (name, frag, uniforms) => GPU.on ? GPU.pass(name, uniforms, GPU.samples > 1) : new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'precision highp float; varying vec2 u;\n' + frag, uniforms, depthTest: false, depthWrite: false });
+const pass = (name, frag, uniforms, defs = '') => GPU.on ? GPU.pass(name, uniforms, GPU.samples > 1, defs) : new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'precision highp float; varying vec2 u;\n' + defs + frag, uniforms, depthTest: false, depthWrite: false });
 const NL = 14;
+/** Where the picture has one sample a pixel (phones), the grade smooths its edges itself and draws the rest this much crisper. */
+export const SHARP = .55;
 
 export class Post {
   constructor(R, q) {
     if (GPU.on) { GPU.samples = q.msaa ? 4 : 0; q = { ...q, msaa: GPU.samples }; }      // WebGPU knows one sample or four, and takes two for one
-    this.R = R; this.q = q; this.lines = new Outline(q.msaa); const thin = !GPU.on && q.name !== 'high' && R.extensions.has('EXT_color_buffer_float') ? { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat } : { type: THREE.HalfFloatType }, HF = { ...thin, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+    this.R = R; this.q = q; this.lines = new Outline(q.msaa); const thin = !GPU.on && q.name !== 'high' && R.extensions.has('EXT_color_buffer_float')      /* not under WebGPU: it refuses to blend sparks into a picture without alpha */ ? { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat } : { type: THREE.HalfFloatType }, HF = { ...thin, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
     this.main = new THREE.WebGLRenderTarget(4, 4, { ...thin, samples: q.msaa, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) }); this.fog = new THREE.WebGLRenderTarget(4, 4, { ...HF, type: THREE.HalfFloatType, format: THREE.RGBAFormat }); this.chain = Array.from({ length: q.bloom }, () => new THREE.WebGLRenderTarget(4, 4, HF)); this.up = Array.from({ length: q.bloom - 1 }, () => new THREE.WebGLRenderTarget(4, 4, HF));
     this.L = Array.from({ length: NL }, () => new THREE.Vector4()); this.C = Array.from({ length: NL }, () => new THREE.Vector4()); this.W = Array.from({ length: 4 }, () => new THREE.Vector4()); this.waves = [];
     const v3 = () => ({ value: new THREE.Vector3() });
@@ -49,6 +51,7 @@ export class Post {
       }`, { t: { value: null }, t2: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 1 } });
     this.mOut = pass('out', `uniform sampler2D tMain, tFog, tBloom, tVeil, tNoise; uniform vec4 uW[4]; uniform vec3 uTint, uShade, uHurt; uniform float uAsp, uTime, uExp, uBloom, uSat, uCon, uAb, uFade, uDesat, uGrain, uVeil; uniform vec2 uHeat, uLine, uPx, uFocus; uniform sampler2D tLine, tDepth; uniform vec4 uMist;
       float peak(vec4 a){ return max(a.r, max(a.g, a.b)); }
+      float lum(vec3 c){ float l = dot(max(c, vec3(0.)), vec3(.299, .587, .114)); return l / (1. + l); }
       vec4 brighter(vec4 a, vec4 b){ return peak(a) >= peak(b) ? a : b; }
       float far(vec2 p){ return uMist.z * uMist.w / (uMist.w - (uMist.w - uMist.z) * texture2D(tDepth, p).r); }
       vec4 mist(vec2 p, float z){                                                          // the mist is a smaller picture than the rest: at the edge of a man it is taken from the side the pixel is on, or a row of black steps stands beside him
@@ -67,6 +70,17 @@ export class Post {
         // Full colour at the centre. Confine the lens fringe to the periphery.
         float radius2 = dot(c, c);
         vec3 m = texture2D(tMain, p).rgb;
+        #ifdef AA
+        {                                                                    // no extra samples in the picture (phones): edges are smoothed here along their own direction, and what is no edge is drawn a little crisper. Four taps on the corners, four along an edge
+          vec2 t = uPx * 2.; vec3 nw = textureLod(tMain, p + vec2(-.5, -.5) * t, 0.).rgb, ne = textureLod(tMain, p + vec2(.5, -.5) * t, 0.).rgb, sw = textureLod(tMain, p + vec2(-.5, .5) * t, 0.).rgb, se = textureLod(tMain, p + vec2(.5, .5) * t, 0.).rgb;
+          float lnw = lum(nw), lne = lum(ne), lsw = lum(sw), lse = lum(se), lm = lum(m), lo = min(lm, min(min(lnw, lne), min(lsw, lse))), hi = max(lm, max(max(lnw, lne), max(lsw, lse))), range = hi - lo, edgy = max(.035, hi * .14);
+          if (range > edgy) {
+            vec2 dir = vec2(-((lnw + lne) - (lsw + lse)), (lnw + lsw) - (lne + lse)); float rcp = 1. / (min(abs(dir.x), abs(dir.y)) + max((lnw + lne + lsw + lse) * .03125, .0078125)); dir = clamp(dir * rcp, vec2(-8.), vec2(8.)) * t;
+            vec3 A = .5 * (textureLod(tMain, p + dir * (1. / 3. - .5), 0.).rgb + textureLod(tMain, p + dir * (2. / 3. - .5), 0.).rgb), B = A * .5 + .25 * (textureLod(tMain, p - dir * .5, 0.).rgb + textureLod(tMain, p + dir * .5, 0.).rgb); float lb = lum(B);
+            m = lb < lo || lb > hi ? A : B;
+          } else m = max(vec3(0.), m + (m - (nw + ne + sw + se) * .25) * AA * (1. - range / edgy));
+        }
+        #endif
         if (radius2 > .09 && uAb > 0.) {
           vec2 offset = c * (uAb * (1. - .8 * uFocus.y) * radius2 * smoothstep(.09, .25, radius2));
           m.r = textureLod(tMain, p + offset, 0.).r;
@@ -122,7 +136,7 @@ export class Post {
         vec2 grain = fract((seed.xx + seed.yz) * seed.zy);
         float g = .64 * (grain.x - .5) + .30 * (abs(2. * fract(grain.y + uTime * .5) - 1.) - .5);
         x += g * uGrain * (1. - l * .7); gl_FragColor = vec4(x * uFade, 1.); }`,
-    { tMain: { value: this.main.texture }, tFog: { value: this.fog.texture }, tBloom: { value: null }, tNoise: WORLD.tNoise, uW: { value: this.W }, uTint: { value: new THREE.Color(1.04, 1, .94) }, uShade: { value: new THREE.Color(.92, .97, 1.08) }, uHurt: { value: new THREE.Color(0, 0, 0) }, uAsp: { value: 1 }, uTime: WORLD.uTime, uExp: { value: 1 }, uBloom: { value: .34 }, tVeil: { value: null }, uVeil: { value: 1.5 }, uSat: { value: 1.12 }, uCon: { value: 1.06 }, uAb: { value: .004 }, uFade: { value: 1 }, uDesat: { value: 0 }, uGrain: { value: .035 }, uHeat: { value: new THREE.Vector2() }, uLine: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector2() }, tLine: { value: this.lines.mask.texture }, tDepth: { value: this.main.depthTexture }, uMist: { value: new THREE.Vector4(1, 1, .1, 100) }, uPx: this.mFog.uniforms.uPx, ...(this.deep?.on ? { tDeep: { value: this.deep.out.texture }, uDeep: { value: new THREE.Vector4(1, 1, .1, 100) } } : {}), ...(this.deep?.hot ? { uHot: { value: this.deep.hot } } : {}) });
+    { tMain: { value: this.main.texture }, tFog: { value: this.fog.texture }, tBloom: { value: null }, tNoise: WORLD.tNoise, uW: { value: this.W }, uTint: { value: new THREE.Color(1.04, 1, .94) }, uShade: { value: new THREE.Color(.92, .97, 1.08) }, uHurt: { value: new THREE.Color(0, 0, 0) }, uAsp: { value: 1 }, uTime: WORLD.uTime, uExp: { value: 1 }, uBloom: { value: .34 }, tVeil: { value: null }, uVeil: { value: 1.5 }, uSat: { value: 1.12 }, uCon: { value: 1.06 }, uAb: { value: .004 }, uFade: { value: 1 }, uDesat: { value: 0 }, uGrain: { value: .035 }, uHeat: { value: new THREE.Vector2() }, uLine: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector2() }, tLine: { value: this.lines.mask.texture }, tDepth: { value: this.main.depthTexture }, uMist: { value: new THREE.Vector4(1, 1, .1, 100) }, uPx: this.mFog.uniforms.uPx, ...(this.deep?.on ? { tDeep: { value: this.deep.out.texture }, uDeep: { value: new THREE.Vector4(1, 1, .1, 100) } } : {}), ...(this.deep?.hot ? { uHot: { value: this.deep.hot } } : {}) }, q.msaa ? '' : `#define AA ${SHARP.toFixed(2)}\n`);
   }
   size(w, h) { this.w = w; this.h = h; this.main.setSize(w, h); this.lines.size(w, h); this.deep?.size(w, h); const k = this.q.fog; this.fog.setSize(Math.ceil(w / k), Math.ceil(h / k)); this.mFog.uniforms.uPx.value.set(.5 / w, .5 / h); let a = w, b = h; this.chain.forEach((t, i) => { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); t.setSize(a, b); if (i < this.up.length) this.up[i].setSize(a, b); }); this.mOut.uniforms.uAsp.value = w / h; }
   /** A ring that bends the picture: a world point, strength 0..1, how wide it grows (share of the screen height), seconds. */

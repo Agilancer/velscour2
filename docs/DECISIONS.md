@@ -38,6 +38,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Outlines are one pixel round the silhouette, drawn from ids after the picture (**O** asked for exactly that).
 - **S** The camera stands at a 50 degree angle, turned 45, and does not turn. Rooms, stairs, props and walls are built for that view.
 - **S** On phones, smooth mode aims for 60 pictures a second even on faster displays. Leave battery mode at 30. Keep the artistic settings intact. [Measurements and reasons](MOBILE_RENDERING.md).
+- **S** A phone begins with WebGL2 and earns WebGPU (29 December 2026). The owner asked for WebGPU, and then for sixty pictures a second on a phone; counted without a card, WebGPU asks twice the work. On the owner's iPhone it made 13 to 15 where WebGL2 made 44 to 57, so no rung of a phone has WebGPU until that is cured (`RUNGS` in `render/gpu.js`; `?gpu=webgpu` forces it). Desktop keeps WebGPU first. The owner may turn this round with a word.
+- **S** On phones edges are smoothed in the grade, never by extra samples: a larger sharp picture is worth more there than a small soft one.
 
 ## Interface
 - **S** Orbs, sculpted iron and bone, `Cinzel` and `Grenze Gotisch`: the genre's own furniture, made by us in 3D and photographed. Flat boxes with gold lines were thrown out after the owner said the interface "really needs work".

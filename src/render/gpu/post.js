@@ -55,7 +55,7 @@ const backTo = wgslFn('fn backTo(m: mat4x4f, u: vec2f, z: f32) -> vec3f { let h 
 
 const DOWN = wgslFn(down, LIB), UP = wgslFn(up, LIB);
 
-const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} ${!!X.mirror} ${X.hot || 0}`; if (outs.has(key)) return outs.get(key); const f = grade(ms, X); outs.set(key, f); return f; }, grade = (ms, X) => { const far = wgslFn(`fn far(t: ${D(ms)}, p: vec2f, m: vec4f) -> f32 { return m.z * m.w / (m.w - (m.w - m.z) * zAt(t, p)); }`, [zAt(ms)]),
+const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} ${!!X.mirror} ${X.hot || 0} ${X.aa || 0}`; if (outs.has(key)) return outs.get(key); const f = grade(ms, X); outs.set(key, f); return f; }, grade = (ms, X) => { const far = wgslFn(`fn far(t: ${D(ms)}, p: vec2f, m: vec4f) -> f32 { return m.z * m.w / (m.w - (m.w - m.z) * zAt(t, p)); }`, [zAt(ms)]),
   mist = wgslFn(`fn mist(tFog: texture_2d<f32>, tFog_s: sampler, tDepth: ${D(ms)}, p: vec2f, uMist: vec4f, uPx: vec2f, z: f32) -> vec4f {
   let b = (floor(p * uMist.xy - .5) + .5) / uMist.xy; let s = 1. / uMist.xy; let d = abs(vec4f(far(tDepth, b - uPx, uMist), far(tDepth, b + vec2f(s.x, 0.) - uPx, uMist), far(tDepth, b + vec2f(0., s.y) - uPx, uMist), far(tDepth, b + s - uPx, uMist)) - z); let n = min(min(d.x, d.y), min(d.z, d.w)); if (max(max(d.x, d.y), max(d.z, d.w)) < .05 * z) { return rt(tFog, tFog_s, p); }
   // Keep interpolation along a silhouette without sampling across it.
@@ -68,6 +68,7 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
   else if (n == d.y) { q.x += s.x; } else if (n == d.z) { q.y += s.y; } else if (n == d.w) { q += s; }
   return rt(tFog, tFog_s, q); }`, [...LIB, far]);
   const peak = wgslFn(`fn peak(a: vec4f) -> f32 { return max(a.r, max(a.g, a.b)); }`);
+  const lum = wgslFn(`fn lum(c: vec3f) -> f32 { let l = dot(max(c, vec3f(0.)), vec3f(.299, .587, .114)); return l / (1. + l); }`);
   const brighter = wgslFn(`fn brighter(a: vec4f, b: vec4f) -> vec4f { return select(b, a, peak(a) >= peak(b)); }`, [peak]);
   return wgslFn(`fn grade(u: vec2f, fc: vec2f, tMain: texture_2d<f32>, tMain_s: sampler, tFog: texture_2d<f32>, tFog_s: sampler, tBloom: texture_2d<f32>, tBloom_s: sampler, tVeil: texture_2d<f32>, tVeil_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, tLine: texture_2d<f32>, tLine_s: sampler, tDepth: ${D(ms)},
     w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, uTint: vec3f, uShade: vec3f, uHurt: vec3f, uAsp: f32, uTime: f32, uExp: f32, uBloom: f32, uSat: f32, uCon: f32, uAb: f32, uFade: f32, uDesat: f32, uGrain: f32, uVeil: f32, uHeat: vec2f, uLine: vec2f, uPx: vec2f, uFocus: vec2f, uMist: vec4f${X.deep ? ', tDeep: texture_2d<f32>, tDeep_s: sampler, uDeep: vec4f' : ''}${X.hot ? `, uHot: array<vec4f, ${X.hot}>` : ''}) -> vec4f {
@@ -77,6 +78,13 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
   ${X.hot ? `for (var i = 0; i < ${X.hot}; i++) { let q = uHot[i]; if (q.w <= 0.) { continue; } let e = (u - q.xy) * vec2f(uAsp, 1.) / q.z; if (abs(e.x) > 1. || e.y < -.2 || e.y > 2.2) { continue; } let w = exp(-e.x * e.x * 6. / (.35 + .4 * max(0., e.y))) * ss(-.2, .25, e.y) * (1. - ss(.7, 2.2, e.y)) * floor(q.w) / 64.; p += (textureSampleLevel(tNoise, tNoise_s, vec2f(e.x * .32 + fract(q.w) * 7., e.y * .20 - uTime * .55), 0.).rg - .5) * w * q.z * vec2f(.12 / uAsp, .07); }` : ''}
   let radius2 = dot(c, c);
   var m = rt(tMain, tMain_s, p).rgb;
+  ${X.aa ? `{ let t = uPx * 2.; let nw = rt(tMain, tMain_s, p + vec2f(-.5, -.5) * t).rgb; let ne = rt(tMain, tMain_s, p + vec2f(.5, -.5) * t).rgb; let sw = rt(tMain, tMain_s, p + vec2f(-.5, .5) * t).rgb; let se = rt(tMain, tMain_s, p + vec2f(.5, .5) * t).rgb;
+    let lnw = lum(nw); let lne = lum(ne); let lsw = lum(sw); let lse = lum(se); let lm = lum(m); let lo = min(lm, min(min(lnw, lne), min(lsw, lse))); let hi = max(lm, max(max(lnw, lne), max(lsw, lse))); let range = hi - lo; let edgy = max(.035, hi * .14);
+    if (range > edgy) {
+      var dir = vec2f(-((lnw + lne) - (lsw + lse)), (lnw + lsw) - (lne + lse)); let rcp = 1. / (min(abs(dir.x), abs(dir.y)) + max((lnw + lne + lsw + lse) * .03125, .0078125)); dir = clamp(dir * rcp, vec2f(-8.), vec2f(8.)) * t;
+      let A = .5 * (rt(tMain, tMain_s, p + dir * (1. / 3. - .5)).rgb + rt(tMain, tMain_s, p + dir * (2. / 3. - .5)).rgb); let B = A * .5 + .25 * (rt(tMain, tMain_s, p - dir * .5).rgb + rt(tMain, tMain_s, p + dir * .5).rgb); let lb = lum(B);
+      if (lb < lo || lb > hi) { m = A; } else { m = B; }
+    } else { m = max(vec3f(0.), m + (m - (nw + ne + sw + se) * .25) * ${X.aa.toFixed(2)} * (1. - range / edgy)); } }` : ''}
   if (radius2 > .09 && uAb > 0.) {
     let offset = c * (uAb * (1. - .8 * uFocus.y) * radius2 * ss(.09, .25, radius2));
     m.r = rt(tMain, tMain_s, p + offset).r;
@@ -124,7 +132,7 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
   seed += dot(seed, seed.yzx + 33.33);
   let grain = fract((seed.xx + seed.yz) * seed.zy);
   let g = .64 * (grain.x - .5) + .30 * (abs(2. * fract(grain.y + uTime * .5) - 1.) - .5);
-  x += g * uGrain * (1. - l * .7); return vec4f(x * uFade, 1.); }`, [...LIB, far, mist, peak, brighter]); };
+  x += g * uGrain * (1. - l * .7); return vec4f(x * uFade, 1.); }`, [...LIB, far, mist, peak, brighter, ...(X.aa ? [lum] : [])]); };
 
 const BUILD = {
   fog: (U, ms) => FOG(ms)({ u: uv(), tDepth: node(U.tDepth), ...tex('tNoise', U.tNoise), ...tex('tUp', U.tUp), uL: node(U.uL), uC: node(U.uC), ...plain(U, ['uN']) }),
@@ -133,10 +141,10 @@ const BUILD = {
   deep: (U, S) => deepOf(S)({ uL: node(U.uL), uC: node(U.uC), u: uv(), fc: screenCoordinate.xy, ...tex('tMain', U.tMain), tDepth: node(U.tDepth), ...tex('tGore', U.tGore), ...tex('tNoise', U.tNoise), ...tex('tUp', U.tUp), ...plain(U, ['uN']) }),
   down: (U) => DOWN({ u: uv(), ...tex('t', U.t), ...plain(U) }),
   up: (U) => UP({ u: uv(), ...tex('t', U.t), ...tex('t2', U.t2), ...plain(U) }),
-  out: (U, ms) => { const W = node(U.uW), P = plain(U); const X = { deep: !!U.tDeep, mirror: U.tDeep?.value.format === T.RGBAFormat, hot: U.uHot?.value.length }; return OUT(ms, X)({ ...(X.deep ? tex('tDeep', U.tDeep) : {}), ...(X.hot ? { uHot: node(U.uHot) } : {}), u: uv(), fc: screenCoordinate.xy, ...tex('tMain', U.tMain), ...tex('tFog', U.tFog), ...tex('tBloom', U.tBloom), ...tex('tVeil', U.tVeil), ...tex('tNoise', U.tNoise), ...tex('tLine', U.tLine), tDepth: node(U.tDepth), w0: W.element(0), w1: W.element(1), w2: W.element(2), w3: W.element(3), ...P }); },
+  out: (U, ms, defs) => { const W = node(U.uW), P = plain(U); const X = { aa: +(/#define AA ([\d.]+)/.exec(defs)?.[1] || 0), deep: !!U.tDeep, mirror: U.tDeep?.value.format === T.RGBAFormat, hot: U.uHot?.value.length }; return OUT(ms, X)({ ...(X.deep ? tex('tDeep', U.tDeep) : {}), ...(X.hot ? { uHot: node(U.uHot) } : {}), u: uv(), fc: screenCoordinate.xy, ...tex('tMain', U.tMain), ...tex('tFog', U.tFog), ...tex('tBloom', U.tBloom), ...tex('tVeil', U.tVeil), ...tex('tNoise', U.tNoise), ...tex('tLine', U.tLine), tDepth: node(U.tDepth), w0: W.element(0), w1: W.element(1), w2: W.element(2), w3: W.element(3), ...P }); },
 };
 
 /** The material of one pass of post.js. ms: the depth picture has four samples (GPU.samples). */
-export function post(name, uniforms, ms = false) {
-  const m = new T.NodeMaterial(); m.depthTest = m.depthWrite = false; m.vertexNode = vec4(positionGeometry.xy, 0, 1); m.fragmentNode = BUILD[name](uniforms, ms); m.uniforms = uniforms; m.name = 'post.' + name; return m;
+export function post(name, uniforms, ms = false, defs = '') {
+  const m = new T.NodeMaterial(); m.depthTest = m.depthWrite = false; m.vertexNode = vec4(positionGeometry.xy, 0, 1); m.fragmentNode = BUILD[name](uniforms, ms, defs); m.uniforms = uniforms; m.name = 'post.' + name; return m;
 }

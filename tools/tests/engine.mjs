@@ -78,4 +78,17 @@ for (const mode of ['disabled', 'quota', 'slow']) {
   }
   unlock(); await Promise.all(waits);
 }
+// Many simultaneous texture decodes can finish before a slow GPU has released its staging allocations.
+{
+  const { UploadWindow } = await import('../../src/render/gpu/uploads.js');
+  const resolve = [], submitted = [], uploads = new UploadWindow({ onSubmittedWorkDone: () => new Promise((ok) => resolve.push(ok)) });
+  const images = Array.from({ length: 10 }, (_, i) => uploads.submit(1024 * 1024, () => { submitted.push(i); return i; }));
+  assert.equal(submitted.length, 4);
+  for (let n = 0; n < 5; n++) {
+    resolve.shift()(); await new Promise((ok) => setImmediate(ok));
+    assert.equal(submitted.length, Math.min(10, 6 + n * 2)); assert.ok(uploads.pending.length <= 2);
+  }
+  assert.deepEqual(await Promise.all(images), submitted); assert.equal(uploads.pending.length, 0);
+  await assert.rejects(uploads.submit(1, () => { throw Error('interrupted'); }), /interrupted/);
+}
 console.log('ok');

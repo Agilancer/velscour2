@@ -37,6 +37,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Only what is seen is drawn, only what is near is animated; the far levels of a model are made by us, not by the engine.
 - **S** Outlines are one pixel round the silhouette, drawn from ids after the picture (**O** asked for exactly that).
 - **S** The camera stands at a 50 degree angle, turned 45, and does not turn. Rooms, stairs, props and walls are built for that view.
+- **S** On phones, smooth mode aims for 60 pictures a second even on faster displays. Leave battery mode at 30. Keep the artistic settings intact. [Measurements and reasons](MOBILE_RENDERING.md).
 
 ## Interface
 - **S** Orbs, sculpted iron and bone, `Cinzel` and `Grenze Gotisch`: the genre's own furniture, made by us in 3D and photographed. Flat boxes with gold lines were thrown out after the owner said the interface "really needs work".

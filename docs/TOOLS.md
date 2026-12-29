@@ -231,7 +231,7 @@ Where one can walk in Herrington Hollow, as text: '.' walkable, '#' not, and the
 ```text
 The hall of the twenty: one picture for each hero named, the camera stepped to rest.
   node tools/review/hall.js <outdir> 390x844 paladin,lancer,wizard        half a minute, and two seconds more for every hero; prints page errors
-Look for: the logo in its own place and never over a head, long weapons inside the window, words that end before the hero begins.
+Look for: the heading in its own place and never over a head, long weapons inside the window, words that end before the hero begins.
 ```
 
 ### `tools/review/held.mjs`
@@ -652,6 +652,13 @@ Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can 
   node tools/tests/choice.js        under a minute; each case is a browser of its own
 ```
 
+### `tools/tests/clock.mjs`
+
+```text
+Exercise 30 and 60 fps scheduling against common refresh rates, a dropped frame, a hidden page and a change of pace.
+  node tools/tests/clock.mjs
+```
+
 ### `tools/tests/covered.mjs`
 
 ```text
@@ -770,6 +777,13 @@ Does a boot jump to and fro? It leaps from one picture to the next and straight 
 Counted is a boot that goes further than 14 cm in one picture and 14 cm in the next and yet has hardly left its place (the two together less than six tenths of the longer one). It is taken where the boot is drawn, not where the leg was meant to reach. Every blow, hurt, skill and sign of every hero, both legs. No browser, two minutes.
 The cure: three boots did it (Rogue: Shadow Dance, Executioner's Blade; Necromancer: pray), because thigh and shin turned over by half a circle once the heel was close under the hip; reach() in src/anim/rig.js no longer does that. What is found from now on is a deed's own: lift its hips by a hand (`root`), or give the boot a step (`steps`) before the hips come down on it.
   node tools/tests/flip.mjs [heroes] [far=14: so many cm count] [v=1: where the boot was, picture by picture]        SEED=3 before it throws other dice
+```
+
+### `tools/tests/flow.js`
+
+```text
+WebGPU liquid before the ground maps arrive, at tile boundaries, and with two consecutive spills.
+  node tools/tests/flow.js
 ```
 
 ### `tools/tests/folded.mjs`
@@ -988,7 +1002,8 @@ Every skill of a class, and its two signs (what is worn, the signature, the grea
 
 ```text
 The graphics card is taken away in the middle of a fight, on WebGPU: does the game come back by itself, twice in a row, with everything in the picture, and can one still travel afterwards? mobile.js asks the same of WebGL2.
-  node tools/tests/lost.js class=paladin area=forsaken_wilds q=mid to=gallows_road [times=2]        pictures: tools/tests/out/lost_0.png (before) lost_1.png ... lost_away.png. Under a minute.
+  node tools/tests/lost.js class=paladin area=forsaken_wilds q=mid to=gallows_road [times=2]        pictures: tools/tests/out/lost_0.png (before) lost_1.png ... lost_away.png. Use slow=1 for software graphics.
+  fixed=1 size=390x844 area=ruined_temple steps the same fight around each loss, without entering a dialogue or advancing during screenshots.
 ```
 
 ### `tools/tests/loud.js`
@@ -1146,6 +1161,20 @@ What the ready rules of src/lands/quick.js do, and whether auto-play knows them:
 hits: how often the rule itself struck the hero; still: the longest he stood on one spot with nobody near; led: how many seconds auto-play was on its way because of the rule. It ends with 1 if anything threw or he stood still for more than 9 s.
 ```
 
+### `tools/tests/recoil.mjs`
+
+```text
+Exercise the real title springs without a renderer. node tools/tests/recoil.mjs
+```
+
+### `tools/tests/renderwork.js`
+
+```text
+Count graphics commands during a repeatable burst. This is a workload comparison. Queue waits and scripted updates make it unsuitable for timing.
+  node tools/tests/renderwork.js [gpu=webgpu|webgl2] [off=compact] [wide] [shot=temple] [frames=5]
+  wide selects the Wizard in the Forsaken Wilds at high quality, landscape. Otherwise use the Paladin in the Ruined Temple on mid.
+```
+
 ### `tools/tests/ride.js`
 
 ```text
@@ -1158,6 +1187,12 @@ Rides a place from end to end alone, as fast as the machine can: cars, banners, 
 ```text
 How much room do pictures take on the card, and how long does it take until one can play? On WebGPU, with and without `squeeze` (or whatever `off=` names).
   node tools/tests/room.js area=forsaken_wilds class=paladin q=mid size=390x844 [off=squeeze] [secs=6]        pictures: tools/tests/out/room_with.png, room_without.png. Every texture the page asks the card for is counted, and taken off again when it is thrown away.
+```
+
+### `tools/tests/roster.mjs`
+
+```text
+node tools/tests/roster.mjs
 ```
 
 ### `tools/tests/scale.mjs`
@@ -1328,6 +1363,13 @@ node tools/tests/style.mjs          does what is written keep to docs/style? Col
 Faults make it fail; "known" are old sins with a place in this list: take one out when it is mended, never add one to get through.
 ```
 
+### `tools/tests/swarm.js`
+
+```text
+GPU readback for the ordered particle draw. Crosses 32-bit words, partial groups, the end of the ring and a gap between pictures.
+  node tools/tests/swarm.js
+```
+
 ### `tools/tests/syntax.mjs`
 
 ```text
@@ -1360,9 +1402,7 @@ The Throne Above on auto: one form of the fight, all four, or what comes after i
 ### `tools/tests/title.js`
 
 ```text
-node tools/tests/title.js [w] [h] [touch]   Both buttons, tapping outside them, returning to the title and the empty roster.
-node tools/tests/recoil.mjs              Direction, rapid taps, settling and frame rate independence.
-node tools/tests/roster.mjs              Legacy slots, multiple heroes per class, competing windows and unreadable data.
+node tools/tests/title.js [width] [height] [touch]
 ```
 
 ### `tools/tests/title_render.js`

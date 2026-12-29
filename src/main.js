@@ -1,7 +1,8 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
 import { told } from './quest/grateful.js';
+import { FrameClock, FrameMeter } from './render/clock.js';
 import { Stage, guessQuality } from './render/stage.js';
-import { pick, giveUp } from './render/gpu.js';
+import { pick, giveUp, watchDevice } from './render/gpu.js';
 import { USUAL } from './render/outline.js';
 import { WORLD } from './render/surface.js';
 import { Audio } from './audio/audio.js';
@@ -50,7 +51,7 @@ class App {
   // Never advance a fight the player cannot see, or resume a held test or an open menu by accident.
   lifecycle(canvas) {
     const st = this.stage, stop = () => {
-      this.K = {}; this.finger = null; this.F?.clear(); this.hands.stop(); this.resetTime = true;
+      this.K = {}; this.finger = null; this.F?.clear(); this.hands.stop(); this.hud?.releaseQuestions?.(); this.resetTime = true;
       if (this.G) Object.assign(this.G.input, { fire: false, cast: null, to: null, dir: null, foe: null, mx: 0, mz: 0 });
     };
     addEventListener('blur', stop);
@@ -84,10 +85,15 @@ class App {
   mind(st, stop) {
     const D = st.R.backend.device; st.R.onDeviceLost = () => {}; D.lost.then(async (why) => {
       if (st.R.backend.device !== D) return; console.warn('WebGPU device lost: ' + (why.message || why.reason)); this.recovering = true; stop(); this.keep(); st.R._isDeviceLost = true;
+      // A partially built land can still be uploading to the old device. It cannot be restored in place.
+      if (!window.READY || this.loading) {
+        if (giveUp('device lost while loading')) return location.reload();
+        this.fail(new Error('Graphics device lost while loading')); return;
+      }
       clearTimeout(this.watchdog); this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000);
       try {
         const now = performance.now(); this.losses = (this.losses || []).filter((t) => now - t < 60000); if (this.losses.push(now) > 4) throw new Error('the card is lost again and again');
-        st.lostContext(); await this.gpu.revive(st.R); await this.gpu.again(); this.G?.build?.cull?.lay(); st.lights.cluster?.lay(); st.cast?.born(); this.mind(st, stop); st.restoreContext(); await st.book?.restore(); this.G?.build?.refresh(); await st.ready(); if (st.R._isDeviceLost) return;      // lost once more meanwhile: that one is being seen to
+        st.lostContext(); await this.gpu.revive(st.R); watchDevice(st.R.backend.device); await this.gpu.again(); this.G?.build?.cull?.lay(); st.lights.cluster?.lay(); st.cast?.born(); this.mind(st, stop); st.restoreContext(); await st.book?.restore(); this.G?.build?.refresh(); await st.ready(); if (st.R._isDeviceLost) return;      // lost once more meanwhile: that one is being seen to
         this.resetTime = true; clearTimeout(this.watchdog); this.recovering = false; if (!this.failed) $('#reconnect')?.remove();
       } catch (e) {
         console.warn('WebGPU did not come back: ' + (e.message || e)); clearTimeout(this.watchdog); let last = 0; try { last = +sessionStorage.getItem('velscour.lost') || 0; sessionStorage.setItem('velscour.lost', Date.now()); } catch { last = Date.now(); }
@@ -120,10 +126,21 @@ class App {
     this.slot = id || roster.free(cls);
     const sv = this.worldSave = this.save(cls, id);
     this.worldKey = (id ? 'load:' + id : 'new:' + cls);
-    if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !id) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
-      if (document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length)) { last = now; return; }
-      if (this.resetTime) { this.resetTime = false; last = now; return; }
-      if (this.opts.pace === 30 && now - last < 28) return; const dt = (now - last) / 1000; last = now; this.stage.live = true; try { this.frame(Math.max(.001, Math.min(.1, dt))); } finally { this.stage.live = false; }
+    if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !id) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); const clock = new FrameClock(performance.now());
+    const meter = this.frames = Q.has('frames') ? new FrameMeter(this.stage) : null;
+    const tick = (now) => {
+      requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
+      if (document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length) || this.resetTime) {
+        this.resetTime = false; clock.reset(now); meter?.reset(); return;
+      }
+      const elapsed = clock.step(now, this.opts.pace === 30 ? 30 : this.stage.phone ? 60 : 0);
+      if (!elapsed) return;
+      this.stage.live = true;
+      try {
+        const t = this.stage.t;
+        this.frame(Math.max(.001, Math.min(.1, elapsed / 1000)));
+        if (meter) { if (this.paused || !G.live || this.inHall || this.stage.t === t) meter.reset(); else meter.tick(now); }
+      } finally { this.stage.live = false; }
     };
     if (!this.stage.lost) { if (this.stage.gpu) { await this.stage.ready(); await this.G.wardrobe.rehearsal(1.2); } else this.stage.R.compile(this.stage.S, this.stage.C); } requestAnimationFrame(tick);
     if (!startMenu) { $('#boot').remove(); await this.enter(); if (!this.failed) window.READY = true; }

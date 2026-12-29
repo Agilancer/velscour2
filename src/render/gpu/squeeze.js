@@ -7,6 +7,7 @@
 // Whoever draws with a renderer of their own (the title, the photos of things) must ask loadGLB for `plain` pictures: these belong to one card.
 import * as T from 'three/webgpu';
 import { GPU } from '../gpu.js';
+import { UploadWindow } from './uploads.js';
 
 const SHRINK = `@group(0) @binding(0) var src: texture_2d<f32>; @group(0) @binding(1) var dst: texture_storage_2d<rgba8unorm, write>; @group(0) @binding(2) var<uniform> U: vec4u;
 fn lin(c: vec3f) -> vec3f { return select(c / 12.92, pow((c + .055) / 1.055, vec3f(2.4)), c > vec3f(.04045)); } fn enc(c: vec3f) -> vec3f { return select(c * 12.92, 1.055 * pow(max(c, vec3f(1e-9)), vec3f(1. / 2.4)) - .055, c > vec3f(.0031308)); }
@@ -69,24 +70,51 @@ export function kit(as) {
   const D = GPU.R.backend.device; if (!as && on?.D === D) return on; const f = as || (D.features.has('texture-compression-bc') ? 'bc7' : D.features.has('texture-compression-astc') ? 'astc' : null); if (!f) return (on = { D, as: null });
   const pipe = (code, label) => D.createComputePipeline({ label, layout: 'auto', compute: { module: D.createShaderModule({ code, label }), entryPoint: 'main' } }); const k = { D, as: f, format: f === 'bc7' ? 'bc7-rgba-unorm' : 'astc-4x4-unorm', lean: f === 'bc7' ? 'bc5-rg-unorm' : 'astc-4x4-unorm', crease: pipe(f === 'bc7' ? BC5 : LEAN, 'squeeze creases'), shrink: pipe(SHRINK, 'smaller sizes'), pack: pipe(f === 'bc7' ? BC7 : ASTC, 'squeeze') }; return as ? k : (on = k);
 }
+const layouts = new WeakMap();
 /** The packed picture and all its smaller sizes, in one buffer; keep: hand the buffer out instead of a texture (tests). */
 export function pack(im, srgb, k = kit(), keep = false, crease = false) {
   const { D } = k, w = im.width, h = im.height, n = Math.floor(Math.log2(Math.max(w, h))) + 1, UT = GPUTextureUsage, UB = GPUBufferUsage, size = (i) => [Math.max(1, w >> i), Math.max(1, h >> i)], src = D.createTexture({ label: 'unpacked', size: [w, h], format: 'rgba8unorm', mipLevelCount: n, usage: UT.TEXTURE_BINDING | UT.STORAGE_BINDING | UT.COPY_DST | UT.RENDER_ATTACHMENT });
-  D.queue.copyExternalImageToTexture({ source: im }, { texture: src }, [w, h]); const at = [], view = (i) => src.createView({ baseMipLevel: i, mipLevelCount: 1 }); let sum = 0; for (let i = 0; i < n; i++) { const [a, b] = size(i), x = Math.ceil(a / 4), y = Math.ceil(b / 4), row = Math.ceil(x / 16) * 16; at.push({ o: sum, x, y, row }); sum += row * y; }
+  D.queue.copyExternalImageToTexture({ source: im }, { texture: src }, [w, h]); const at = [], views = [], view = (i) => (views[i] ||= src.createView({ baseMipLevel: i, mipLevelCount: 1 })); let sum = 0; for (let i = 0; i < n; i++) { const [a, b] = size(i), x = Math.ceil(a / 4), y = Math.ceil(b / 4), row = Math.ceil(x / 16) * 16; at.push({ o: sum, x, y, row }); sum += row * y; }
   const out = D.createBuffer({ label: 'squeezed', size: sum * 16, usage: UB.STORAGE | UB.COPY_SRC }), uni = D.createBuffer({ size: n * 256, usage: UB.UNIFORM | UB.COPY_DST }), u = new Uint32Array(n * 64); at.forEach((m, i) => u.set([m.o, m.row, srgb ? 1 : 0, 0], i * 64)); D.queue.writeBuffer(uni, 0, u);
-  const E = D.createCommandEncoder({ label: 'squeeze' }), C = E.beginComputePass(), run = (p, i, a, b, x, y) => { C.setPipeline(p); C.setBindGroup(0, D.createBindGroup({ layout: p.getBindGroupLayout(0), entries: [{ binding: 0, resource: a }, { binding: 1, resource: b }, { binding: 2, resource: { buffer: uni, offset: i * 256, size: 16 } }] })); C.dispatchWorkgroups(Math.ceil(x / 8), Math.ceil(y / 8)); };
+  const E = D.createCommandEncoder({ label: 'squeeze' }), C = E.beginComputePass(), run = (p, i, a, b, x, y) => { if (!layouts.has(p)) layouts.set(p, p.getBindGroupLayout(0)); C.setPipeline(p); C.setBindGroup(0, D.createBindGroup({ layout: layouts.get(p), entries: [{ binding: 0, resource: a }, { binding: 1, resource: b }, { binding: 2, resource: { buffer: uni, offset: i * 256, size: 16 } }] })); C.dispatchWorkgroups(Math.ceil(x / 8), Math.ceil(y / 8)); };
   for (let i = 1; i < n; i++) run(k.shrink, i, view(i - 1), view(i), ...size(i)); for (let i = 0; i < n; i++) run(crease ? k.crease : k.pack, i, view(i), { buffer: out }, at[i].x, at[i].y); C.end();
   const tex = keep ? null : D.createTexture({ label: 'squeezed', size: [w, h], format: crease ? k.lean : k.format + (srgb ? '-srgb' : ''), mipLevelCount: n, usage: UT.TEXTURE_BINDING | UT.COPY_DST }); if (tex) at.forEach((m, i) => E.copyBufferToTexture({ buffer: out, offset: m.o * 16, bytesPerRow: m.row * 16, rowsPerImage: m.y }, { texture: tex, mipLevel: i }, [m.x * 4, m.y * 4]));
   D.queue.submit([E.finish()]); src.destroy(); uni.destroy(); if (keep) return { out, at, bytes: sum * 16 }; out.destroy(); return tex;
 }
 /** Where the two numbers of a crease lie. RGFormat: in red and green, and three works the third one out; ga: in light and alpha (Relief in surface.js). Never RGFormat for those: three then drops the alpha before it looks there, and everything is lit from below. */
 export function order(t, ga) { t.ga = ga; t.format = ga ? T.RGBA_ASTC_4x4_Format : T.RGFormat; }
+function upload(im, srgb, k, crease) {
+  const window = k.uploads ||= new UploadWindow(k.D.queue);
+  return window.submit(im.width * im.height, () => {
+    if (GPU.R.backend.device !== k.D) throw new Error('device changed while packing textures');
+    return pack(im, srgb, k, false, crease);
+  });
+}
 /** The picture `im` (it is closed here) as a texture three can use, or null when it must stay as it is. make: how to come by it once more. cut: its alpha cuts holes. */
-export function squeeze(im, srgb, aniso, make, cut, crease) {
+export async function squeeze(im, srgb, aniso, make, cut, crease) {
   if (!GPU.has('squeeze') || (im.width | im.height) & 3) return null; const k = kit(); if (!k.as || (cut && k.as === 'astc')) return null;
-  const { width, height } = im, t = new T.ExternalTexture(pack(im, srgb, k, false, crease)); im.close(); t.image = { width, height, close() {} }; t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.generateMipmaps = false; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = aniso || 1; if (crease) order(t, k.as === 'astc'); t.needsUpdate = true;
-  const one = { t, srgb, make, crease }; live.add(one); t.addEventListener('dispose', () => { live.delete(one); t.sourceTexture?.destroy(); t.sourceTexture = null; }); return t;
+  const { width, height } = im; let t;
+  try { t = new T.ExternalTexture(await upload(im, srgb, k, crease)); } finally { im.close(); }
+  t.image = { width, height, close() {} }; t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.generateMipmaps = false; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = aniso || 1; if (crease) order(t, k.as === 'astc'); t.needsUpdate = true;
+  const one = { t, srgb, make, crease, as: k.as }; live.add(one); t.addEventListener('dispose', () => { live.delete(one); t.sourceTexture?.destroy(); t.sourceTexture = null; }); return t;
 }
 /** After a lost card: everything once more, on the new one. */
-export async function again() { const L = [...live], k = kit(), one = async () => { while (L.length) { const o = L.pop(), im = await o.make().catch(() => null); if (!im) continue; if (live.has(o)) o.t.sourceTexture = pack(im, o.srgb, k, false, o.crease); im.close(); } }; await Promise.all([one(), one(), one(), one()]); }
+export async function again() {
+  const L = [...live]; if (!L.length) return; const k = kit();
+  // Alpha cutouts and the channels used for normals depend on the old format. A different adapter needs a clean load.
+  if (L.some((o) => o.as !== k.as)) throw new Error('texture compression changed on the new device');
+  const one = async () => {
+    while (L.length) {
+      const o = L.pop(); if (!live.has(o)) continue;
+      const im = await o.make();
+      try {
+        if (live.has(o)) {
+          const texture = await upload(im, o.srgb, k, o.crease);
+          if (live.has(o)) { o.t.sourceTexture = texture; o.t.needsUpdate = true; } else texture.destroy();
+        }
+      } finally { im.close(); }
+    }
+  };
+  await Promise.all([one(), one(), one(), one()]);
+}
 export const squeezed = () => live;

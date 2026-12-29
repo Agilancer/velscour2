@@ -146,10 +146,10 @@ ${o.gore ? `{ let rip = N(vW.xz * 2.3 + vW.y) * .6 + N(vW.xz * 7.7) * .4;
   ${o.ground ? '' : 'if (uBloodK < 1.) { let red = ss(4., 8., diffuse.r / max(.003, max(diffuse.g, diffuse.b))) * ss(.015, .05, diffuse.r) * (1. - gGore); o = max(o - (sky + ds * .6) * red, vec3f(0.)) * mix(vec3f(1.), vec3f(1.25, .55, .40), red); }'}` : ''}
 ${o.wounds ? `{ let keep = min(ds * vec3f(1., .42, .38), vec3f(.26, .075, .062)) + vec3f(.85, .58, .52) * ss(1.8, 9., l) * .55; o += (keep - ds - sky * vec3f(.45, .80, .82)) * gWet; }
   if (l > 1.1) { o -= ds * (1. - (1.1 + .45 * (1. - exp((1.1 - l) * .5))) / l) * (1. - gWet) * (1. - gSlime); }
-  { let vv = normalize(-pv); let nv = dot(normalize(vn), vv); let ng = abs(dot(normalize(cross(dpdx(pv), dpdy(pv))), vv)); var fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35) * (1. - ss(.28, .66, ng));
+  { let vv = normalize(-pv); let nv = dot(normalize(vn), vv); let ng = abs(dot(normalize(cross(dpdx(pv), dpdy(pv))), vv)); var fr = pow(max(0., 1. - abs(nv)), 3.6) * step(.0, vWN.y + .35) * (1. - ss(.28, .66, ng));
     ${o.open ? 'if (!front) { fr = 0.; o = max(o - sky - ds, vec3f(0.)) * .8; }' : ''}
     o += uLift * min(1., uRimK) * (.62 + .38 * vWN.y) * (1. - gWet * .5);
-    o += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * ss(-.1, .8, vWN.y));
+    o += uRim * uRimK * fr * (1. - gWet * .75) * (.28 + 1.18 * ss(-.24, .72, vWN.y));
     o += uTint * (fr * 1.6 + .12); o += uEdge * gGlow * 6.; o = mix(o, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }` : ''}
 ${g.out || ''}
   if (!(o.r + o.g + o.b < 1e5)) { o = vec3f(0.); } return o; }`;

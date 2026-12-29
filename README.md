@@ -7,6 +7,8 @@ Twenty classes, a world of 235 areas rolled anew every time, and a great deal of
 python3 -m http.server 8123     # then open http://localhost:8123
 ```
 
+[Local Network Multiplayer and encrypted backups](docs/LAN.md) · Host on one desktop and invite up to seven desktop or mobile guests.
+
 **The armoury**, `armoury.html` beside the game: all twenty heroes in all 180 suits, with every weapon, through every move, to turn, slow down and look at from near by. The address keeps what is shown, so a fault can be sent as a link.
 
 Working on it? Start with [CLAUDE.md](CLAUDE.md). What is finished and what is not: [docs/STATUS.md](docs/STATUS.md).

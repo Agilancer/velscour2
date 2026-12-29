@@ -1,5 +1,7 @@
-// The title has its own renderer and lifetime. Only the two buttons leave it.
+// The title has its own renderer and lifetime. Storage and party setup return here unless a seat is chosen.
 // The caller starts the background before the first land is ready.
+import { vault, offer } from './storage.js';
+import { lobby } from '../lan/menu.js';
 import { Title } from './title.js';
 
 export function front(app, boot, low, returning) {
@@ -68,10 +70,10 @@ export function front(app, boot, low, returning) {
     hit(2 * e.clientX / innerWidth - 1, 1 - 2 * e.clientY / innerHeight);
   };
   let index = returning ? 1 : 0;
-  const move = () => { index = 1 - index; buttons[index].focus({ preventScroll: true }); };
+  const move = (dir=1) => { index = (index + dir + buttons.length) % buttons.length; buttons[index].focus({ preventScroll: true }); };
   function key(e) {
-    if (e.repeat || !finish || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key.startsWith('Arrow')) { e.preventDefault(); move(); }
+    if (document.querySelector("dialog[open]") || e.repeat || !finish || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key.startsWith('Arrow')) { e.preventDefault(); move(/Up|Left/.test(e.key)?-1:1); }
     else if (e.key === 'Enter' && !boot.contains(e.target)) { e.preventDefault(); buttons[index].click(); }
     else if (e.code === 'Space' && !boot.contains(e.target)) { e.preventDefault(); hit(0, 0); }
   }
@@ -83,25 +85,32 @@ export function front(app, boot, low, returning) {
     button.onclick = () => {
       if (!finish) return;
       sound(); app.audio.play('confirm', .7);
+      if (button.dataset.mode === 'vault') return vault(app.roster);
+      if (button.dataset.mode === 'lan') return lobby(app, leave, app.roster.list().length>0);
+      leave(button.dataset.mode);
+    };
+  });
+  function leave(mode) {
       removeEventListener('keydown', key);
       boot.inert = true;
       boot.classList.remove('ready');
       boot.querySelector('nav').hidden = true;
       boot.querySelector('.foot span').textContent = 'Entering the hall';
       app.titlePad = null;
-      finish(button.dataset.mode);
+      finish(mode);
       finish = null;
-    };
-  });
+  }
   return async () => {
     boot.classList.add('ready');
     buttons[index].classList.add('recommended');
     boot.querySelector('nav').hidden = false;
     addEventListener('keydown', key);
     app.titlePad = (hit, dir) => {
+      if (document.querySelector('dialog[open]')) return;
       if (dir) move();
       if (hit.a || hit.menu) buttons[index].click();
     };
+    offer(app.roster,boot);
     const mode = await new Promise(ok => { finish = ok; });
     cancelAnimationFrame(raf);
     app.title = null;

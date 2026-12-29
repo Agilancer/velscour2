@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
     await p.waitForFunction(() => window.READY && APP.title?.ready);
     await p.waitForTimeout(700);
     await shot('front');
-    assert.deepEqual(await p.locator('#boot button').allTextContents(), ['New Game', 'Continue']);
+    assert.deepEqual(await p.locator('#boot button').allTextContents(), ['New Game', 'Continue', 'Local Network Multiplayer', 'Keep resources locally?']);
     await p.evaluate(() => {
       window.hits = [];
       const title = APP.title, surge = title.surge.bind(title);

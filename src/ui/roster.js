@@ -52,3 +52,14 @@ export class Roster {
     }
   }
 }
+
+// Add copies in one localStorage write. The live roster stays intact if storage is full or another tab wrote first.
+export function restore(roster, heroes) {
+  if (roster.error) throw Error(roster.error);
+  const next = new Roster();
+  if (next.error || next.raw !== roster.raw) throw Error('Your roster changed. Reload before restoring.');
+  for (const h of heroes.slice().reverse()) next.record(next.free(h.cls),h);
+  if (!next.write()) throw Error(next.error);
+  Object.assign(roster.data,next.data);
+  roster.raw=next.raw;
+}

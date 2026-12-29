@@ -1,4 +1,5 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
+import { resources } from './ui/storage.js';
 import { told } from './quest/grateful.js';
 import { FrameClock, FrameMeter } from './render/clock.js';
 import { conversation } from './render/conversation.js';
@@ -29,11 +30,11 @@ const bootTemplate = $('#boot').cloneNode(true);
 const FACE = Math.PI / 4 + .45; // how a hero stands in the hall: they fight side on, so a little further round than the camera
 
 class App {
-  constructor() { this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); this.audio.lib.on = Q.get('sounds') !== 'old'; this.audio.light = matchMedia('(pointer: coarse)').matches; if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); this.speaker = new HeroVoice(this); }
+  constructor() { this.roster=roster; this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); this.audio.lib.on = Q.get('sounds') !== 'old'; this.audio.light = matchMedia('(pointer: coarse)').matches; if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); this.speaker = new HeroVoice(this); }
   keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, taught: this.opts.taught, vol: this.audio.vol };
     if (this.played && this.G?.hero) {
-      const s = this.G.hero.save;
-      s.smite = this.G.hero.smite;
+      const s = this.party?.local || this.G.hero.save;
+      if (!this.party?.local) s.smite = this.G.hero.smite;
       roster.record(this.slot, s);
     }
     if (!roster.write()) this.saveWarning();
@@ -161,6 +162,7 @@ class App {
   backToTitle() {
     if (!this.inHall || this.entering || this.going || this.failed) return;
     if (this.naming.on) return this.naming.close();
+    this.party?.close(); this.party=null;
     this.selection++; this.pick = null; this.speaker.hush();
     this.inHall = false; this.turn = 0;
     $('#hall').hidden = true;
@@ -172,6 +174,7 @@ class App {
   }
   async hall(mode = 'load') {
     if (this.going || this.entering || this.loading || this.failed || this.inHall) return;
+    if (this.played && this.party) { this.keep(); this.party.close(); location.reload(); return; }
     this.going = true;
     const G = this.G, H = $('#hall'); G.live = false;
     try {
@@ -257,9 +260,13 @@ class App {
     try {
       this.audio.start(); this.audio.play('confirm', .7); const G = this.G;
       while (this.selecting) await wait(.05);
-      $('#hall').hidden = true; this.inHall = false; G.wardrobe.previews = null; this.hud.show(true); if (this.worldSave !== G.hero.save || placeOf(G.hero.save).id !== G.place.id) { const s = G.hero.save; this.hud.fade(true, placeOf(s).name); await wait(.5); this.look(null); if (!await this.load(s)) return; this.hud.fade(false); } this.audio.land(G.place); this.audio.music('land'); this.look(null); this.hud.bind(G); await G.arm(G.hero.save); G.town?.host(); G.live = true; this.played = true;
+      if (this.party) {
+        this.look(null);
+        await this.party.select(G.hero.save);
+      }
+      $('#hall').hidden = true; this.inHall = false; G.wardrobe.previews = null; this.hud.show(true); if (!this.party?.guest && (this.worldSave !== G.hero.save || placeOf(G.hero.save).id !== G.place.id)) { const s = G.hero.save; this.hud.fade(true, placeOf(s).name); await wait(.5); this.look(null); if (!await this.load(s)) return; this.hud.fade(false); } this.audio.land(G.place); this.audio.music('land'); this.look(null); this.hud.bind(G); await G.arm(G.hero.save); if (!this.party?.guest) G.town?.host(); G.live = true; this.played = true;
       this.worldSave = this.shownSave = null; this.worldKey = this.shownKey = null;
-      this.keep(); this.arrive();
+      this.party?.arrived(); this.keep(); this.arrive();
     } catch (e) { this.fail(e); }
     finally { this.entering = false; }
   }
@@ -267,27 +274,29 @@ class App {
   arrive() { const G = this.G, n = G.times; this.speaker.learn(G.hero.save); this.audio.lib.equip(G.hero.save); if (G.night.n > 1) this.audio.play('night', .6); this.speaker.say(G.place.town ? 'town' : 'enter', { after: 1.2 }); this.hud.banner(G.place.name + (G.night.n > 1 ? `, Night ${G.night.n}` : ''), '#ffd98a', 1.3); if (G.laws?.list.length) setTimeout(() => this.hud.decree('It keeps Laws now', G.laws.list), 1500); }
   /** To another place: through the portal a guardian leaves behind, or straight across the map. */
   async travel(id, late = 0) {
+    if (this.party?.guest) return this.G.banner('The host chooses the road', '#ffd98a', 1);
     const G = this.G, s = G.hero.save, P = PLACES[id];
     if (this.going || this.entering || this.inHall || this.loading || this.failed || !P) return;
+    this.party?.depart();
     this.going = true; this.audio.conversation(0); this.hud.close(); this.speaker.due.length = 0; this.audio.play('travel', .8); G.live = false; this.keep(); this.hud.fade(true, P.name);
     const previous = { at: s.at, depth: s.depth, flasks: s.flasks };
     try {
       await wait(.7); G.late = late;
       s.at = id; s.depth = 1 + felled(s); s.flasks = Math.max(3, s.flasks);
       if (!await this.load(s)) { Object.assign(s, previous); return; }
-      G.live = true; this.audio.land(G.place); this.audio.music('land'); this.hud.bind(G); this.keep();
+      G.live = true; this.audio.land(G.place); this.audio.music('land'); this.hud.bind(G); this.party?.arrived(); this.keep();
       await wait(.25); this.arrive();
     } catch (e) { this.fail(e); }
     finally { G.late = 0; this.hud.fade(false); this.going = false; }
   }
   // Game.load replaces the scene in stages. Neither draw nor save a partially built one.
-  async load(s) {
+  async load(s, options={}) {
     this.loading = true;
-    try { await this.G.load(s, {}); if (this.stage.gpu) await this.G.wardrobe.rehearsal(1.2); return true; }
+    try { await this.G.load(s, options); if (this.stage.gpu) await this.G.wardrobe.rehearsal(1.2); return true; }
     catch (e) { this.fail(e); return false; }
     finally { this.loading = false; this.resetTime = true; }
   }
-  pause(on, view) { this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
+  pause(on, view) { this.party?.paused(on); this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
   worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? bound(s, here).to.id : onward(here); return import('./ui/worldmap.js').then((m) => host.isConnected && m.openWorldMap(host, { sound: (n) => this.audio.play(n, .5), here, lord: (id) => (PLACES[id] ? told(s, id) : null), area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || id === HOME ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => { const q = PLACES[WAY[WAY.indexOf(id) - 1]]; return !PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First ${q.town ? 'go through' : 'clear'} ${q.name.replace(/^The /, 'the ')}`; }, onTravel: (id) => { close(); this.travel(id); } })); }
   // ------------------------------------------------------------------------------------------- camera moods
   /** Portrait light for the hall and the doll: high and warm from the camera's left, a colder edge from behind. */
@@ -313,7 +322,7 @@ class App {
     const k = this.vk ? 1 - Math.exp((this.view ? -7 : -9) * dt) : 1, S = this.vk ||= { pitch: V.pitch, x: V.x, y: V.y, u: V.x, v: V.y }, k2 = this.alone ? 1 - Math.exp(-22 * dt) : 1 - Math.exp(-13 * dt); S.pitch += (V.pitch - S.pitch) * k; /* aside in two steps, so that it sets off softly */ S.u += (V.x - S.u) * k2; S.v += (V.y - S.v) * k2; S.x += (S.u - S.x) * k2; S.y += (S.v - S.y) * k2; st.pitch = S.pitch; if (V.zoom && !this.G.conversation) { st.zoom += (V.zoom - st.zoom) * k; st.aim.set(h.x, V.lift, h.z); if (k === 1) { st.zoom = V.zoom; st.at.copy(st.aim); } } if (Math.abs(S.x) + Math.abs(S.y) > .002) st.C.setViewOffset(st.w, st.h, -S.x * st.w, S.y * st.h, st.w, st.h); else if (st.C.view?.enabled) st.C.clearViewOffset();
   }
   frame(dt) {
-    const G = this.G; if (!G.build || this.loading || (this.going && !G.live) || this.recovering || this.failed) return; const t0 = performance.now(); this.speaker.frame(dt, this.paused && !this.inHall); this.camera(dt); if (this.paused || this.inHall) { const h = G.hero; h.st0 = 1; h.vx = h.vz = 0; const y = h.yaw; h.yaw += this.turn || 0; if (this.view === 'shop') G.town.pose(dt); else if (this.view) { if (this.view === 'doll') h.body.peace(false, true); else h.wary(dt); h.tick(dt); } h.yaw = y; G.t += dt; if (this.inHall) { h.S.tick?.(h, dt, G); G.work(dt); G.vfx.update(dt); } if (this.alone) this.room.update(dt); if (!this.view && (this.still = (this.still || 0) + dt) < .25) return; this.still = 0; if (!this.alone) G.build?.update(this.view ? dt : 0, h.x, h.z); this.stage.render(this.view ? dt : 0); } else { this.steer(); G.update(dt); if (!G.build) return; this.stage.render(dt * (G.stop > 0 ? .05 : G.slo > 0 ? G.sloK : 1)); this.hud.frame(dt); this.hands.frame(dt); if ((this.kt = (this.kt || 0) + dt) > 12) { this.kt = 0; this.keep(); } }
+    const G = this.G; if (!G.build || this.loading || (this.going && !G.live) || this.recovering || this.failed) return; const t0 = performance.now(); this.speaker.frame(dt, this.paused && !this.inHall); this.camera(dt); if (this.paused || this.inHall) { const h = G.hero; h.st0 = 1; h.vx = h.vz = 0; const y = h.yaw; h.yaw += this.turn || 0; if (this.view === 'shop') G.town.pose(dt); else if (this.view) { if (this.view === 'doll') h.body.peace(false, true); else h.wary(dt); h.tick(dt); } h.yaw = y; G.t += dt; if (this.inHall) { h.S.tick?.(h, dt, G); G.work(dt); G.vfx.update(dt); } if (this.alone) this.room.update(dt); if (!this.view && (this.still = (this.still || 0) + dt) < .25) return; this.still = 0; if (!this.alone) G.build?.update(this.view ? dt : 0, h.x, h.z); this.stage.render(this.view ? dt : 0); } else { this.steer(); G.update(dt); this.party?.frame(dt); if (!G.build) return; this.stage.render(dt * (G.stop > 0 ? .05 : G.slo > 0 ? G.sloK : 1)); this.hud.frame(dt); this.hands.frame(dt); if ((this.kt = (this.kt || 0) + dt) > 12) { this.kt = 0; this.keep(); } }
     this.cpu = (this.cpu || 5) * .95 + (performance.now() - t0) * .05; this.ms = this.ms * .97 + Math.min(100, dt * 1000) * .03; if (this.opts.quality === 'auto' && !Q.get('q') && ++this.n > 150) {                              // the size of the picture follows what the machine can do: down at once, up a little at a time and never again to where it stumbled
       const s = this.stage, sc = s.scale || 1, half = this.opts.pace === 30 ? 1.65 : 1, top = Math.min(this.top || 9, s.Q.name === 'mid' && !s.phone ? 1.2 : 1); this.n = 100; if (this.ms > 25 * half) { if (sc > .6) { this.top = Math.min(top, sc - .05); s.scale = Math.max(.6, sc - .1); s.size(); this.n = 60; this.up = 0; } else if (this.ms > 34 * half && s.Q.name !== 'low' && ++this.sunk > 12) store.slow = true; } else if (this.ms < 17.6 * (half > 1 ? 1.98 : 1) && sc < top && ++this.up > 6) { this.up = 0; s.scale = Math.min(top, sc + .05); s.size(); this.n = 0; }
     }
@@ -327,7 +336,7 @@ class App {
   zoomBy(k) { const z = this.opts.zoom = clamp((this.opts.zoom || 1) * k, .22, 1.5); this.G.userZoom = z; this.G.zoomNow = .5; clearTimeout(this.zt); this.zt = setTimeout(() => this.keep(), 600); }
   /** Somebody touches the picture itself: a townsman, a jar, a guardian's arm, a foe. True: it meant something, and nobody is to walk there. An enemy that is tapped is fought until it lies; with Auto on the hero turns to it and goes on alone. */
   poke(x, y) {
-    const G = this.G, I = G.input; I.foe = null; if (G.lord?.tap(x, y) || G.quests?.tap(x, y) || G.wayside?.tap(x, y) || G.town?.tap(x, y) || G.vigil.tap(x, y)) return true; const p = this.stage.ground(x, y, .8), u = !G.town && G.nearest(G.hero, p.x, p.z, 1.1); if (!u) return false; G.loot.cancel(); G.hero.tgt = u; G.hero.pick = 2; I.to = null; G.vfx.here(u.x, u.z, u.r + .5); if (!G.hero.save.auto) I.foe = u; return true;
+    const G = this.G, I = G.input; I.foe = null; if (!this.party?.guest && (G.lord?.tap(x, y) || G.quests?.tap(x, y) || G.wayside?.tap(x, y) || G.town?.tap(x, y) || G.vigil.tap(x, y))) return true; const p = this.stage.ground(x, y, .8), u = !G.town && G.nearest(G.hero, p.x, p.z, 1.1); if (!u) return false; G.loot.cancel(); G.hero.tgt = u; G.hero.pick = 2; I.to = null; G.vfx.here(u.x, u.z, u.r + .5); if (this.party?.guest || !G.hero.save.auto) I.foe = u; return true;
   }
   unpoke() { this.G.vigil.drop(); }
   /** Fingers and the mouse on the picture. A thumb that comes down on the left belongs to the walking stick, if there is one (ui/hands.js); everything else is a tap, a walk to where it was tapped, or two fingers that want to come nearer. */
@@ -344,5 +353,5 @@ class App {
     c.addEventListener('wheel', (e) => { e.preventDefault(); if (still()) return; this.zoomBy(Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -160, 160) * (e.ctrlKey ? .010 : .0016))); }, { passive: false }); for (const k of ['gesturestart', 'gesturechange', 'gestureend']) addEventListener(k, (e) => e.preventDefault(), { passive: false }); c.addEventListener('contextmenu', (e) => e.preventDefault());
   }
 }
-if ('serviceWorker' in navigator && (!/^(localhost|127\.|\[::1\])/.test(location.hostname) || Q.has('sw'))) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((e) => console.warn('nothing will be kept for the next visit', e)));
+resources().catch(()=>{});
 const app = window.APP = new App(); app.start().catch((e) => app.fail(e));

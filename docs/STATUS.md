@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**[LAN co-op](LAN.md)** supports a desktop host and seven guests. Guests retain XP and gold, with the host leading the campaign. Encrypted character transfers and resource caching controls are on the title screen. Physical Wi-Fi and scripted encounter coverage remain to be checked.
+
 The way in (title, hall of twenty heroes), a map of 13 lands, and **twenty-four of its 235 areas** (the whole Hollow Vale and five beyond it), each rolled from a seed and walked through on auto-play: the Ruined Temple, Gallows Road, the Weeping Orchard, Thornwood Barrow, the Forsaken Wilds, the Charnel Vaults,
 the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Moonlit Necropolis, the Desecrated Cathedral, the Fungal Grotto, the Iron Express (a train at full speed), the Infernal Forge, the Frozen Ossuary, Crowfield, the Hanging Ossuary, the Bellfounder's Yard, Drownmill, the Sealed Sanctuary, the Abandoned Barracks, the Altar Beneath the Meat, and the town. 180 kinds of foe, 22 of them guardians. After a guardian: go on, or stay for the next Night.
 

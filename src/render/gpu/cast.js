@@ -63,8 +63,12 @@ export class Cast {
   }
   /** Everything solid in the scene that throws a shadow, once in a while. */
   look() {
-    const things = this.things = [], herds = this.herds = [], S0 = this.st.S, go = (o, root) => { if (o.isMesh && o.castShadow) { if (o.userData.herd) herds.push(o.userData.herd); else if (!o.isInstancedMesh && o.geometry.attributes.position) { const e = o.userData.lamp ||= { o, m: new Float32Array(16), same: 0 }; e.root = root; things.push(e); const a = e.m, b = o.matrixWorld.elements; let moved = false; for (let i = 0; i < 16; i++) if (Math.abs(a[i] - b[i]) > 1e-3) { moved = true; a[i] = b[i]; } e.same = moved || o.isSkinnedMesh || root !== o && root.isBone ? 0 : e.same + 1; e.stands = e.same > 3 && !o.isSkinnedMesh; } } for (const c of o.children) go(c, root); };
+    const things = this.things = [], herds = this.herds = [], S0 = this.st.S, go = (o, root) => { if (o.isMesh && o.castShadow) { if (o.userData.herd) herds.push(o.userData.herd); else if (!o.isInstancedMesh && o.geometry.attributes.position) { const e = o.userData.lamp ||= { o, m: new Float32Array(16), same: 0 }; e.root = root; things.push(e); const a = e.m, b = o.matrixWorld.elements; let moved = false; for (let i = 0; i < 16; i++) if (Math.abs(a[i] - b[i]) > 1e-3) { moved = true; a[i] = b[i]; } e.same = moved || o.isSkinnedMesh || root !== o && root.isBone ? 0 : e.same + 1; e.stands = e.same > 3 && !o.isSkinnedMesh && this.seen(o); } } for (const c of o.children) go(c, root); };
     for (const c of S0.children) go(c, c);
+    // A detached caster is absent from things, so comparing only the entries
+    // still in the scene leaves its old shadow baked into the static layer.
+    this.herdCount = herds.reduce((n, h) => n + h.list.length, 0);
+    this.changed = things.some(e => e.stands !== !!e.stood);
   }
   ball(o) { const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); S.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); if (o.isSkinnedMesh) S.radius *= 1.35; return S; }
   seen(o) { for (let p = o; p; p = p.parent) { if (!p.visible) return false; if (p === this.st.S) return true; } return false; }
@@ -87,9 +91,21 @@ export class Cast {
     for (const h of this.herds) { const [lo, hi] = h.box, small = Math.hypot(hi[0] - lo[0], hi[2] - lo[2]) < 2.2; for (const p of h.list) { const b = p.ball; if (p.gone || p === l.prop || !b) continue; const X = b[0] - x, Y = b[1] - y, Z = b[2] - z, q = far + b[3]; if (X * X + Y * Y + Z * Z > q * q) continue;
       if (small) { M.fromArray(p.mat).invert(); V.set(x, y, z).applyMatrix4(M); const e = .34; if (V.x > lo[0] - e && V.x < hi[0] + e && V.z > lo[2] - e && V.z < hi[2] + e && V.y > lo[1] - .2 && V.y < hi[1] + .6) continue; }      // what carries the flame does not stand in its light
       s.props.push({ h, p }); } }
-    for (const e of this.things) if (e.stands) { const b = this.ball(e.o); if (this.seen(e.o) && b.center.distanceTo(V.set(x, y, z)) < far + b.radius) s.still.push(e.o); } s.of = this.herds.reduce((a, h) => a + h.list.length, 0);
+    for (const e of this.things) if (e.stands) {
+      // It may disappear and return between the two scene scans. Treat it
+      // as live until the next scan promotes it to the static layer again.
+      if (!e.o.castShadow || !this.seen(e.o)) { e.stands = e.stood = false; continue; }
+      const b = this.ball(e.o);
+      if (b.center.distanceTo(V.set(x, y, z)) < far + b.radius) s.still.push(e.o);
+    }
+    s.of = this.herdCount;
   }
-  gone(s) { for (const q of s.props) if (q.p.gone) return true; return false; }
+  gone(s) {
+    if (this.looked && (s.miss || this.herdCount !== s.of || this.changed)) return true;
+    for (const q of s.props) if (q.p.gone) return true;
+    for (const o of s.still) if (!o.castShadow || !this.seen(o)) return true;
+    return false;
+  }
   room(k) { if ((this.used + k) * 20 > this.arena.length) { const a = new Float32Array(Math.max(this.arena.length * 2, (this.used + k) * 20)); a.set(this.arena); this.arena = a; } const at = this.used; this.used += k; return at; }
   buf(a) { return a && this.R.backend.get(a.isInterleavedBufferAttribute ? a.data : a).buffer; }
   /** How to draw one thing, or nothing when it is not on the card yet. */
@@ -100,21 +116,37 @@ export class Cast {
     const [a, c] = range || [geo.drawRange.start, geo.drawRange.count], most = I ? I.count : P.count; return { p, B, IB, f: I && (I.array.BYTES_PER_ELEMENT === 4 ? 'uint32' : 'uint16'), a, c: Math.min(c, most - a), first, n };
   }
   put(P, L) { let p = null; for (const d of L) { if (d.p !== p) P.setPipeline(p = d.p); d.B.forEach((b, i) => P.setVertexBuffer(i, b)); if (d.IB) { P.setIndexBuffer(d.IB, d.f); P.drawIndexed(d.c, d.n, d.a, 0, d.first); } else P.draw(d.c, d.n, d.a, d.first); this.cost.draws++; } }
+  // Armour pieces can share a skeleton. Upload its palette once for all
+  // pieces, faces and lamps in this frame. Offset zero is a valid palette.
+  palette(skeleton) {
+    const offsets = this.offsets ||= new Map();
+    const old = offsets.get(skeleton);
+    if (old !== undefined) return old;
+    skeleton.update();
+    const data = skeleton.boneMatrices, first = this.boned, end = first * 16 + data.length;
+    if (end > this.bones.length) {
+      const next = new Float32Array(Math.max(this.bones.length * 2, end));
+      next.set(this.bones); this.bones = next;
+    }
+    this.bones.set(data, first * 16); this.boned = end / 16;
+    offsets.set(skeleton, first); return first;
+  }
   /** Before a picture is drawn, and before the lamps are sorted (they are told here whose shadow is theirs). */
   run(dt) {
     const { slots, cost } = this, st = this.st; this.frame++; cost.faces = cost.draws = cost.still = 0; this.used = this.boned = 0; if (this.frame % 14 === 1) { this.look(); this.looked = true; } this.choose(dt);
-    const jobs = [], skins = new Map(), D = this.dev;
+    const jobs = [], skins = this.skins ||= new Map(), D = this.dev;
     for (const s of slots) {
-      const l = s.l; if (!l) continue; const moved = Math.abs(l.x - s.x) + Math.abs(l.y - s.y) + Math.abs(l.z - s.z) > .03 || s.far !== l.r; let dirty = s.fresh || moved; if (moved || s.fresh) { s.x = l.x; s.y = l.y; s.z = l.z; s.far = l.r; } if (!dirty && ((this.looked && (s.miss || this.herds.reduce((a, h) => a + h.list.length, 0) !== s.of || this.things.some((e) => e.stands !== !!e.stood))) || this.gone(s))) dirty = true;
-      if (dirty) this.stand(s); const live = []; for (const e of this.things) { if (e.stands) continue; const o = e.o, w = o.matrixWorld.elements, dx = w[12] - s.x, dz = w[14] - s.z; if (dx * dx + dz * dz > (s.far + 3) ** 2) continue; const q = e.root.matrixWorld.elements; if (Math.hypot(q[12] - s.x, q[14] - s.z) < .55 && s.y < 2.8) continue; if (!this.seen(o)) continue; const b = this.ball(o), x = b.center.x - s.x, y = b.center.y - s.y, z = b.center.z - s.z, r = b.radius; if (x * x + y * y + z * z < (s.far + r) ** 2) live.push({ o, x, y, z, r }); }
+      const l = s.l; if (!l) continue; const moved = Math.abs(l.x - s.x) + Math.abs(l.y - s.y) + Math.abs(l.z - s.z) > .03 || s.far !== l.r; let dirty = s.fresh || moved; if (moved || s.fresh) { s.x = l.x; s.y = l.y; s.z = l.z; s.far = l.r; } if (!dirty && this.gone(s)) dirty = true;
+      if (dirty) this.stand(s); const live = []; for (const e of this.things) { if (e.stands || !e.o.castShadow) continue; const o = e.o, w = o.matrixWorld.elements, dx = w[12] - s.x, dz = w[14] - s.z; if (dx * dx + dz * dz > (s.far + 3) ** 2) continue; const q = e.root.matrixWorld.elements; if (Math.hypot(q[12] - s.x, q[14] - s.z) < .55 && s.y < 2.8) continue; if (!this.seen(o)) continue; const b = this.ball(o), x = b.center.x - s.x, y = b.center.y - s.y, z = b.center.z - s.z, r = b.radius; if (x * x + y * y + z * z < (s.far + r) ** 2) live.push({ o, x, y, z, r }); }
       for (let f = 0; f < NF; f++) { const L = live.filter((q) => meets(f, q.x, q.y, q.z, q.r)); if (!dirty && !L.length && !s.had[f]) continue; jobs.push({ s, f, L, dirty, w: dirty ? 1e3 : ++s.late[f] + (L.length ? .5 : 0) }); }
     }
     if (this.looked) { for (const e of this.things) e.stood = e.stands; this.looked = false; } jobs.sort((a, b) => b.w - a.w); let left = this.some; const todo = [];
     for (const j of jobs) { if (!j.dirty && left <= 0) break; left--; const { s, f } = j, o = (s.i * NF + f) * 64, [A, U, W] = AX[f], F = this.faces, k = 1 / WIDE; F.set([s.x, s.y, s.z, s.far, ...U, k, ...W, k, ...A, NEAR], o); s.late[f] = 0; s.had[f] = j.L.length > 0;
       if (j.dirty) { j.S = []; const by = new Map(); for (const q of s.props) { const b = q.p.ball; if (meets(f, b[0] - s.x, b[1] - s.y, b[2] - s.z, b[3])) { let v = by.get(q.h); if (!v) by.set(q.h, v = []); v.push(q.p); } } for (const [h, v] of by) { const at = this.room(v.length), d = this.draw(null, h.geo, s.l.moved > 0 ? h.low : h.lod, at, v.length)      /* as fine as it is seen: a wall drawn coarsely stands before itself, and its own torch no longer lights it */; if (!d) { s.miss = true; this.used = at; continue; } v.forEach((p, i) => { const o = (at + i) * 20; this.arena.set(p.mat, o); this.arena[o + 16] = (p.cut ?? 99) / (p.sy || 1); }); j.S.push(d); }
         for (const m of s.still) { const b = this.ball(m); if (!meets(f, b.center.x - s.x, b.center.y - s.y, b.center.z - s.z, b.radius)) continue; const at = this.room(1), d = this.draw(m, m.geometry, m.geometry.lod, at, 1); if (!d) { s.miss = true; continue; } this.arena.set(m.matrixWorld.elements, at * 20); this.arena[at * 20 + 16] = 99; j.S.push(d); } }
-      j.D = []; for (const q of j.L) { const m = q.o; let d = skins.get(m); if (d === undefined) { const at = this.room(1); d = this.draw(m, m.geometry, m.geometry.low, at, 1); skins.set(m, d); if (d) { this.arena.set(m.matrixWorld.elements, at * 20); this.arena[at * 20 + 16] = 99; if (m.isSkinnedMesh) { const K = m.skeleton; K.update(); const n = K.boneMatrices.length; if (this.boned * 16 + n > this.bones.length) { const a = new Float32Array(Math.max(this.bones.length * 2, this.boned * 16 + n)); a.set(this.bones); this.bones = a; } this.bones.set(K.boneMatrices, this.boned * 16); this.arena[at * 20 + 17] = this.boned; this.boned += n / 16; } } } if (d) j.D.push(d); } todo.push(j);
+      j.D = []; for (const q of j.L) { const m = q.o; let d = skins.get(m); if (d === undefined) { const at = this.room(1); d = this.draw(m, m.geometry, m.geometry.low, at, 1); skins.set(m, d); if (d) { this.arena.set(m.matrixWorld.elements, at * 20); this.arena[at * 20 + 16] = 99; if (m.isSkinnedMesh) this.arena[at * 20 + 17] = this.palette(m.skeleton); } } if (d) j.D.push(d); } todo.push(j);
     }
+    this.offsets?.clear(); skins.clear();
     if (todo.length) {
       const E = D.createCommandEncoder();
       const send = (n, a, len) => { let b = this[n]; if (!b || b.size < a.byteLength) { b?.destroy(); b = this[n] = D.createBuffer({ size: a.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST, label: n }); this.bind = null; } if (len) D.queue.writeBuffer(b, 0, a, 0, len); return b; }; send('oneB', this.arena, this.used * 20); send('boneB', this.bones, this.boned * 16); D.queue.writeBuffer(this.faceB, 0, this.faces); this.bind ||= D.createBindGroup({ layout: this.lay, entries: [{ binding: 0, resource: { buffer: this.faceB, size: 64 } }, { binding: 1, resource: { buffer: this.oneB } }, { binding: 2, resource: { buffer: this.boneB } }] });

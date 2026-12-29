@@ -56,7 +56,10 @@ export class Stage {
     if (!(w > 0 && h > 0) || this.lost) return;
     const Q = this.Q, canvas = this.R.domElement;
     const limit = this.phone ? { low: 400000, mid: 750000, high: 1350000 }[Q.name] : Infinity;
-    const dpr = Math.min(Q.max, Math.min(devicePixelRatio || 1, Q.max) * Q.px * (this.scale || 1), Math.sqrt(limit / (w * h)));
+    // Scale the actual starting image. On a large tablet the pixel cap can already
+    // be well below the DPR limit, swallowing several steps of Auto otherwise.
+    const base = Math.min(Math.min(devicePixelRatio || 1, Q.max) * Q.px, Math.sqrt(limit / (w * h)));
+    const dpr = Math.min(Q.max, base * (this.scale || 1));
     const width = Math.max(2, Math.round(w * dpr)), height = Math.max(2, Math.round(h * dpr));
     if (this.w === w && this.h === h && this.post.w === width && this.post.h === height) return;
     this.w = w; this.h = h;
@@ -94,6 +97,7 @@ export class Stage {
   restoreContext() {
     this.lost = false;
     this.R.setRenderTarget(null);
+    this.post.bloom?.prepare(this.R.backend.device);
     this.gore?.clearAll(); this.R.shadowMap.needsUpdate = this.moon.shadow.needsUpdate = true;
     if (this.mooded) { this.mood(this.mooded); if (this.asideMood) this.aside(this.asideMood); }
     this.size();

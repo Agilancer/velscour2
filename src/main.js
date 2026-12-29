@@ -1,7 +1,7 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
 import { resources } from './ui/storage.js';
 import { told } from './quest/grateful.js';
-import { FrameClock, FrameMeter } from './render/clock.js';
+import { FrameClock, FrameMeter, MobileResolution } from './render/clock.js';
 import { conversation } from './render/conversation.js';
 import { Stage, guessQuality } from './render/stage.js';
 import { pick, giveUp, watchDevice } from './render/gpu.js';
@@ -65,7 +65,7 @@ class App {
     if (st.gpu) this.mind(st, stop);
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault(); this.recovering = true; stop();
-      if (this.opts.quality === 'auto') store.slow = true;
+      if (this.opts.quality === 'auto' && !Q.get('q')) store.slow = true;
       this.keep();
       clearTimeout(this.watchdog);
       this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000);
@@ -73,7 +73,7 @@ class App {
     });
     canvas.addEventListener('webglcontextrestored', async () => {
       try {
-        if (this.opts.quality === 'auto' && st.phone) st.scale = Math.min(st.scale || 1, .8);
+        if (this.opts.quality === 'auto' && !Q.get('q') && st.phone) st.scale = Math.min(st.scale || 1, .8);
         st.restoreContext();
         await st.book?.restore();
         if (st.lost) return;
@@ -115,7 +115,9 @@ class App {
     this.notice('The game could not continue. Reload to try again.');
   }
   async start() {
-    const canvas = $('#c'), q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.gpu = await pick(canvas, Q.get('gpu'), Q.get('off')); this.stage = new Stage(canvas, q); this.lifecycle(canvas);
+    const q = Q.get('q') || (this.opts.quality === 'auto' ? guessQuality(store.slow) : this.opts.quality), bar = $('#boot i'), say = $('#boot span'); this.gpu = await pick($('#c'), Q.get('gpu'), Q.get('off'));
+    const canvas = this.gpu.canvas;
+    this.stage = new Stage(canvas, q); this.lifecycle(canvas);
     this.saveWarning();
     this.titleLow = this.stage.phone || (q !== 'high' && q !== 'ultra');
     const startMenu = Q.has('go') ? null : front(this, $('#boot'), this.titleLow, roster.list().length > 0);
@@ -129,11 +131,12 @@ class App {
     const sv = this.worldSave = this.save(cls, id);
     this.worldKey = (id ? 'load:' + id : 'new:' + cls);
     if (Q.get('build')) { sv.build = `${sv.cls}.b${Q.get('build')}`; sv.basic = null; } if (Q.get('lvl') > 1 && sv.lvl < +Q.get('lvl')) furnish(sv, rng(+Q.get('seed') || 3), +Q.get('lvl')); G.trial = +Q.get('foes') || 0; G.walk = +Q.get('night') || 0; if (Q.get('laws')) G.decreed = Q.get('laws').split('.'); if (Q.get('depth')) sv.depth = +Q.get('depth'); if (PLACES[Q.get('area')]) sv.at = Q.get('area'); else if (Q.has('go') && !id) sv.at = WAY[0]; /* straight into a fight */ await G.load(sv, { seed: Q.get('seed') ? +Q.get('seed') : undefined, progress: (k) => { bar.style.width = k * 100 + '%'; if (k > .5) say.textContent = 'Lighting the candles'; } }); this.hud.bind(G); const clock = new FrameClock(performance.now());
+    const adaptive = this.stage.phone && this.opts.quality === 'auto' && !Q.get('q') ? new MobileResolution() : null;
     const meter = this.frames = Q.has('frames') ? new FrameMeter(this.stage) : null;
     const tick = (now) => {
       requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
       if (document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length) || this.resetTime) {
-        this.resetTime = false; clock.reset(now); meter?.reset(); return;
+        this.resetTime = false; clock.reset(now); meter?.reset(); adaptive?.reset(); return;
       }
       const elapsed = clock.step(now, this.opts.pace === 30 ? 30 : this.stage.phone ? 60 : 0);
       if (!elapsed) return;
@@ -141,7 +144,12 @@ class App {
       try {
         const t = this.stage.t;
         this.frame(Math.max(.001, Math.min(.1, elapsed / 1000)));
-        if (meter) { if (this.paused || !G.live || this.inHall || this.stage.t === t) meter.reset(); else meter.tick(now); }
+        if (this.paused || !G.live || this.inHall || this.stage.t === t) {
+          meter?.reset(); adaptive?.reset();
+        } else {
+          meter?.tick(now);
+          if (adaptive?.sample(this.stage, Math.min(100, elapsed), this.opts.pace === 30 ? 30 : 60)) store.slow = true;
+        }
       } finally { this.stage.live = false; }
     };
     if (!this.stage.lost) { if (this.stage.gpu) { await this.stage.ready(); await this.G.wardrobe.rehearsal(1.2); } else this.stage.R.compile(this.stage.S, this.stage.C); } requestAnimationFrame(tick);
@@ -323,7 +331,7 @@ class App {
   }
   frame(dt) {
     const G = this.G; if (!G.build || this.loading || (this.going && !G.live) || this.recovering || this.failed) return; const t0 = performance.now(); this.speaker.frame(dt, this.paused && !this.inHall); this.camera(dt); if (this.paused || this.inHall) { const h = G.hero; h.st0 = 1; h.vx = h.vz = 0; const y = h.yaw; h.yaw += this.turn || 0; if (this.view === 'shop') G.town.pose(dt); else if (this.view) { if (this.view === 'doll') h.body.peace(false, true); else h.wary(dt); h.tick(dt); } h.yaw = y; G.t += dt; if (this.inHall) { h.S.tick?.(h, dt, G); G.work(dt); G.vfx.update(dt); } if (this.alone) this.room.update(dt); if (!this.view && (this.still = (this.still || 0) + dt) < .25) return; this.still = 0; if (!this.alone) G.build?.update(this.view ? dt : 0, h.x, h.z); this.stage.render(this.view ? dt : 0); } else { this.steer(); G.update(dt); this.party?.frame(dt); if (!G.build) return; this.stage.render(dt * (G.stop > 0 ? .05 : G.slo > 0 ? G.sloK : 1)); this.hud.frame(dt); this.hands.frame(dt); if ((this.kt = (this.kt || 0) + dt) > 12) { this.kt = 0; this.keep(); } }
-    this.cpu = (this.cpu || 5) * .95 + (performance.now() - t0) * .05; this.ms = this.ms * .97 + Math.min(100, dt * 1000) * .03; if (this.opts.quality === 'auto' && !Q.get('q') && ++this.n > 150) {                              // the size of the picture follows what the machine can do: down at once, up a little at a time and never again to where it stumbled
+    this.cpu = (this.cpu || 5) * .95 + (performance.now() - t0) * .05; this.ms = this.ms * .97 + Math.min(100, dt * 1000) * .03; if (!this.stage.phone && this.opts.quality === 'auto' && !Q.get('q') && ++this.n > 150) {                              // the size of the picture follows what the machine can do: down at once, up a little at a time and never again to where it stumbled
       const s = this.stage, sc = s.scale || 1, half = this.opts.pace === 30 ? 1.65 : 1, top = Math.min(this.top || 9, s.Q.name === 'mid' && !s.phone ? 1.2 : 1); this.n = 100; if (this.ms > 25 * half) { if (sc > .6) { this.top = Math.min(top, sc - .05); s.scale = Math.max(.6, sc - .1); s.size(); this.n = 60; this.up = 0; } else if (this.ms > 34 * half && s.Q.name !== 'low' && ++this.sunk > 12) store.slow = true; } else if (this.ms < 17.6 * (half > 1 ? 1.98 : 1) && sc < top && ++this.up > 6) { this.up = 0; s.scale = Math.min(top, sc + .05); s.size(); this.n = 0; }
     }
   }

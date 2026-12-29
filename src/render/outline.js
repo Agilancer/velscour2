@@ -11,7 +11,9 @@ const VS = `#include <common>
 #include <skinning_pars_vertex>
 ${UPGLSL}
 uniform vec3 uFoot;
+#ifdef SHY
 uniform vec4 uB; varying float vZ;
+#endif
 #ifdef CUT
 varying vec2 vU;
 #endif
@@ -22,8 +24,19 @@ void main(){
 #include <skinbase_vertex>
 #include <begin_vertex>
 #include <skinning_vertex>
-  vec4 q = modelViewMatrix * vec4(transformed, 1.); vec4 m = modelViewMatrix * vec4(uB.xyz, 1.); { vec2 o = mix(modelMatrix[3].xz, uFoot.xy, uFoot.z); vec4 h = upOf(o); vec3 e = mat3(viewMatrix) * vec3(0., 1., 0.); m.xyz += e * h.x; q.xyz += e * (h.x + dot(clamp((modelMatrix * vec4(transformed, 1.)).xz - o, -1.2, 1.2), h.yz)); } vZ = max(q.z, m.z + uB.w * .75 * length(modelViewMatrix[0].xyz)); gl_Position = projectionMatrix * q; }`;
-const FS = `uniform sampler2D tDepth; uniform vec3 uC; uniform vec4 uP; varying float vZ;
+  vec4 q = modelViewMatrix * vec4(transformed, 1.);
+  vec2 o = mix(modelMatrix[3].xz, uFoot.xy, uFoot.z);
+  vec4 h = upOf(o); vec3 e = mat3(viewMatrix) * vec3(0., 1., 0.);
+  q.xyz += e * (h.x + dot(clamp((modelMatrix * vec4(transformed, 1.)).xz - o, -1.2, 1.2), h.yz));
+#ifdef SHY
+  vec4 m = modelViewMatrix * vec4(uB.xyz, 1.); m.xyz += e * h.x;
+  vZ = max(q.z, m.z + uB.w * .75 * length(modelViewMatrix[0].xyz));
+#endif
+  gl_Position = projectionMatrix * q; }`;
+const FS = `uniform vec3 uC;
+#ifdef SHY
+uniform sampler2D tDepth; uniform vec4 uP; varying float vZ;
+#endif
 #ifdef CUT
 uniform sampler2D tMap; varying vec2 vU;
 #endif
@@ -58,7 +71,7 @@ export function lineSettings(saved) {
 const NOBODY = { value: new THREE.Vector3() }; let feet = 0;          // what is held goes up with its bearer (HELD in surface.js)
 
 export class Outline {
-  constructor(samples = 0) { this.mask = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: true, resolveDepthBuffer: false, samples, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.S = new THREE.Scene(); this.S.matrixWorldAutoUpdate = false; this.mats = {}; this.list = []; this.kept = []; this.px = new THREE.Vector4(1, 1, 1, 100); this.want = lineSettings(); this.depth = { value: null }; this.on = false; }
+  constructor(samples = 0) { this.mask = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: true, resolveDepthBuffer: false, samples, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.S = new THREE.Scene(); this.S.matrixWorldAutoUpdate = false; this.mats = {}; this.list = []; this.kept = []; this.px = new THREE.Vector4(1, 1, 1, 100); this.want = lineSettings(); this.depth = { value: null }; this.on = false; this.frame = 0; }
   clear() {
     for (const m of Object.values(this.mats)) m.dispose();
     this.mats = {}; this.S.children.length = this.list.length = this.kept.length = 0;
@@ -70,14 +83,15 @@ export class Outline {
   mat(root, c, slot, shy, skin, b, map, foot = NOBODY) {
     // Cache per root, not per position in the list. Passing a crowd must not give every mesh a new material.
     const actor = c === FRIEND || c === ENEMY;
-    const key = `${actor ? root.id : c.join()}/${foot.n ||= ++feet}/${shy}/${!!skin}/${map?.id}/${shy ? b.radius.toFixed(2) + ':' + b.center.y.toFixed(2) : ''}`;
+    const key = `${actor ? root.id : c.join()}/${foot.n ||= ++feet}/${shy}/${!!skin}/${map?.id}/${shy ? b.center.x + ':' + b.center.y + ':' + b.center.z + ':' + b.radius : ''}`;
     let mat = this.mats[key];
     if (!mat) {
-      const U = { ...UP, uFoot: foot, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } };
+      const U = { ...UP, uFoot: foot, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, ...(shy ? { uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } } : {}) };
       mat = this.mats[key] = GPU.on ? GPU.outline(U, shy, !!map, GPU.samples > 1) : new THREE.ShaderMaterial({
         vertexShader: VS, fragmentShader: FS, uniforms: U, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, side: THREE.DoubleSide,
       });
     }
+    mat.userData.lastOutline = this.frame;
     if (actor) mat.uniforms.uC.value.fromArray(c).multiplyScalar((254 - slot % 128) / 255);
     return mat;
   }
@@ -88,6 +102,14 @@ export class Outline {
   /** Draw the patches; true if there are any. */
   draw(R, C, depth) {
     const L = this.list, ch = this.S.children, K = this.kept;
+    // Release materials (and their alpha maps) left by despawned summons,
+    // changed outfits or loot in long sessions without changing areas.
+    if (++this.frame % 300 === 0) {
+      for (const key in this.mats) {
+        const mat = this.mats[key];
+        if (this.frame - mat.userData.lastOutline > 600) { mat.dispose(); delete this.mats[key]; }
+      }
+    }
     if (!L.length) return (this.on = false);
     this.depth.value = depth; this.px.z = C.near; this.px.w = C.far;
     const a = R.getClearAlpha();
@@ -96,7 +118,7 @@ export class Outline {
         const M = o.material;
         if (!o.isMesh || !M?.userData?.u || o.userData.noLine) return;
         const g = o.geometry;
-        if (!g.boundingSphere) g.computeBoundingSphere();
+        if (L[i + 1] && !g.boundingSphere) g.computeBoundingSphere();
         K.push(o, M);
         o.material = this.mat(L[i], L[i + 2], i / 3, L[i + 1], o.isSkinnedMesh, g.boundingSphere, M.alphaTest > 0 ? M.map : null, o.userData.held ? M.userData.u.uFoot : undefined);
         ch.push(o);

@@ -24,6 +24,7 @@ export function giveUp(why) { if (!auto || !GPU.on) return false; console.warn('
 
 /** Decide once, before the stage is built. want: 'webgpu', 'webgl2', or nothing: WebGPU if it does. Resolves to GPU; `GPU.on` says who draws, `GPU.why` why not. */
 export async function pick(canvas, want, off = '') {
+  GPU.canvas = canvas;
   GPU.off = new Set(String(off || '').split(',').filter(Boolean)); auto = !want;
   if (/^webgl/.test(want || '')) return GPU;
   try {
@@ -35,7 +36,15 @@ export async function pick(canvas, want, off = '') {
     GPU.on = true; GPU.why = ''; watchDevice(GPU.R.backend.device);
   } catch (e) {
     GPU.on = false; GPU.R = null; GPU.why = String(e.message || e); (navigator.gpu ? console.warn : console.info)('WebGPU is not used: ' + GPU.why);
-    if (auto && e.taken) { auto = false; /* or leaving would wipe it out again, for ever */ write({ until: Date.now() + WEEK, why: GPU.why }); if (read().until) { location.reload(); await new Promise(() => {}); } } else if (auto && !(read().until > Date.now())) write({});
+    const remember = auto;
+    auto = false; // stop the crash counter on pagehide/pageshow in the fallback
+    if (e.taken) {
+      // The old canvas is tied to WebGPU even when initialization failed.
+      // No input or lifecycle handlers have been attached at this point.
+      GPU.canvas = canvas.cloneNode(false);
+      canvas.replaceWith(GPU.canvas);
+      if (remember) write({ until: Date.now() + WEEK, why: GPU.why });
+    } else if (remember && !(read().until > Date.now())) write({});
   }
   return GPU;
 }

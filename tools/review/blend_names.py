@@ -3,7 +3,15 @@
 import json, os, sys
 from PIL import Image, ImageDraw
 for f in sys.argv[1:]:
-    for S in json.load(open(f)):
+    J = json.load(open(f))
+    if isinstance(J, dict):          # sixteen(): one sheet a moment, the name of the side on every tile
+        for fn, S in J.items():
+            p = os.path.join(os.path.dirname(f), fn); im = Image.open(p).convert('RGB'); d = ImageDraw.Draw(im); w, h, n = S['w'], S['h'], S['cols']
+            for i, t in enumerate(S['tiles']):
+                x, y = i % n * w, i // n * h; d.rectangle([x, y, x + w - 1, y + h - 1], outline=(20, 16, 14)); d.rectangle([x, y, x + 8 + 6 * len(t), y + 13], fill=(20, 16, 14)); d.text((x + 4, y + 1), t, fill=(255, 217, 138))
+            d.rectangle([0, h - 14, 10 + 6 * len(S['title']), h - 1], fill=(20, 16, 14)); d.text((4, h - 13), S['title'], fill=(255, 255, 255)); im.save(p, quality=90)
+        print(f, len(J)); continue
+    for S in J:
         p = os.path.join(os.path.dirname(f), S['file']); im = Image.open(p).convert('RGB'); d = ImageDraw.Draw(im); w, h, n = S['w'], S['h'], S['n']
         for i, c in enumerate(S['cells']):
             if not c: continue

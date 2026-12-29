@@ -4,6 +4,7 @@
 #   sheet(V, r'<out>.jpg', 'stand', 0)                 # sixteen sides of one picture of one move, 22.5 degrees apart, on one sheet; rest=True: the model as it was sculpted
 #   strip(V, r'<out>.jpg', 'swing1', n=10, yaw=20)     # ten moments of a move from one side; top=True from the game's camera
 #   book(V, r'<out>')                                # every move he has, six moments each from his weapon side, two moves a row, ten rows a sheet: <out>_1.jpg ... and <out>.json, which says what stands where (tools/review/blend_names.py writes the names and the red frame of the hit onto them)
+#   sixteen(V, r'<out folder>')                         # the sheets of the sixteen-angle review (docs/critics/ual_overhaul): eight sides level, four of the game's camera, from above, from under the floor, both hands and the neck from near by, of stand, stowed, walk, run, every plain blow in three moments, guard, hurt, death and both signs; blend_names.py writes on them. In a scene of its own: bring(path, name='V2 Sixteen')
 #   bake(V, 'swing1')                                  # the whole move as keys on the timeline, to play or scrub by hand
 import bpy, json, base64, os, sys, struct, math, tempfile
 import numpy as np
@@ -129,3 +130,59 @@ def book(V, out, n=6, yaw=-25, w=150, h=210, per=10, skip=('stand', 'peace'), di
                 shots += [(lambda mv=r[c], f=f: (pose(V, mv, f), _eye(V, yaw, 8, dist, at))) for f in F]; cells.append(dict(move=r[c], t=[round(f / m['fps'], 2) for f in F], red=red))
         f = '%s_%d.jpg' % (out, s // per + 1); _shots(V, f, shots, 2 * n, w, h); index.append(dict(file=os.path.basename(f), w=w, h=h, n=n, cells=cells))
     json.dump(index, open(out + '.json', 'w')); return index
+
+SIDES = ['01 front', '02 front left', '03 left', '04 back left', '05 back', '06 back right', '07 right', '08 front right', '09 iso front left', '10 iso front right', '11 iso back left', '12 iso back right', '13 overhead', '14 from under the floor', '15 right hand', '15 left hand', '16 head and neck', '16 neck from behind']
+def _tiles(V):          # a floor of half metre fields
+    sc = V['sc']; steel = bpy.data.materials.get('v2 held') or bpy.data.materials.new('v2 held'); steel.diffuse_color = (.50, .45, .36, 1)
+    for old in [o for o in sc.objects if o.data and o.data.name == 'v2 floor']: bpy.data.objects.remove(old, do_unlink=True)
+    for o in V['things']:
+        if not o.data.materials: o.data.materials.append(steel)          # the plain lamp paints by the material, not by the thing
+    for k, c in ((0, (.27, .28, .31, 1)), (1, (.36, .37, .41, 1))):
+        n = 'v2 tiles %d' % k; me = bpy.data.meshes.get(n)
+        if me is None:
+            me = bpy.data.meshes.new(n); P, F = [], []
+            for x in range(-8, 8):
+                for y in range(-8, 8):
+                    if (x + y) % 2 == k: i = len(P); P += [(x / 2, y / 2, 0), (x / 2 + .5, y / 2, 0), (x / 2 + .5, y / 2 + .5, 0), (x / 2, y / 2 + .5, 0)]; F.append((i, i + 1, i + 2, i + 3))
+            me.from_pydata(P, [], F); mt = bpy.data.materials.new(n); mt.diffuse_color = c; me.materials.append(mt)
+        o = bpy.data.objects.new('tiles%d' % k, me); sc.collection.objects.link(o)
+def _bone(V, *names):
+    for n in names:
+        b = V['arm'].pose.bones.get(n)
+        if b: return V['Aw'] @ b.head
+    raise KeyError(names)
+def around(V, move, f, lying=False):          # the eighteen pictures of one moment
+    cam = V['cam'].data; fl = [o for o in V['sc'].objects if o.name.startswith('tiles')]; pose(V, move, f); h = _bone(V, 'hips'); mid = (h.x, h.y, .45 if lying else 1.0); see = lambda deg: setattr(cam, 'angle', math.radians(deg)); near = {s: (_bone(V, 'hand' + s), _bone(V, 'fore' + s)) for s in 'RL'}; hd = _bone(V, 'head'); cam.sensor_fit = 'VERTICAL'
+    def go(yaw, pitch, dist, at, deg, floor=True):
+        def f_():
+            pose(V, move, f); see(deg); _eye(V, yaw, pitch, dist, at)
+            for o in fl: o.hide_render = not floor
+        return f_
+    S = [go(45 * i, 0, 6.4, mid, 25) for i in range(8)] + [go(a, 52, 6.0, mid, 27) for a in (45, 315, 135, 225)] + [go(0, 89.9, 6.4, mid, 25), go(20, -15, 6.4, mid, 25, False)]
+    for s, yaw in (('R', -50), ('L', 50)): a, b = near[s]; S.append(go(yaw, 14, 2.2, tuple(a * 1.02 - b * .02), 17))
+    n = (hd.x, hd.y, hd.z - .02); return S + ([go(-20, 74, 2.4, n, 17), go(150, 30, 2.4, n, 17)] if lying else [go(-20, 6, 2.2, n, 17), go(155, 10, 2.2, n, 17)])          # whoever lies is looked at from above: from the side his own chest is before his face
+def _gait(V, move):          # the picture with the boots furthest apart, and the one where they pass
+    m = V['moves'][move]; d = []
+    for f in range(m['n']): pose(V, move, f); d.append(abs(_bone(V, 'footL').y - _bone(V, 'footR').y))
+    return max(range(len(d)), key=d.__getitem__), min(range(len(d)), key=d.__getitem__)
+def moments(V, blows=None):
+    M = V['moves']; L = [('stand', 0, 'idle, armed')]; at = lambda m, t: max(0, min(M[m]['n'] - 1, round(t * M[m]['fps'])))
+    if 'peace' in M: L.append(('peace', 0, 'idle, stowed'))
+    for w in ('walk', 'run'):
+        if w in M: a, b = _gait(V, w); L += [(w, a, w + ', contact'), (w, b, w + ', passing')]
+    for s in blows or sorted(k for k in M if k.startswith('swing')):
+        ev = M[s]['ev']; h = next(e[0] for e in ev if e[1] in ('hit', 'cast', 'throw')); w = next((e[0] for e in ev if e[1] == 'whoosh'), h - .12); L += [(s, at(s, w - .02), s + ', wind-up'), (s, at(s, h), s + ', impact'), (s, at(s, h + .14), s + ', follow-through')]
+    for s in ('guard', 'hurt'):
+        if s in M: L.append((s, at(s, .22 if s == 'guard' else .09), s))
+    if 'die' in M: L.append(('die', M['die']['n'] - 1, 'death, at rest'))
+    for s in M:
+        if s in ('signature', 'great', 'sign signature', 'sign great', 'great stroke'): h = next((e[0] for e in M[s]['ev'] if e[1] in ('hit', 'cast', 'throw')), .4); L += [(s, at(s, h - .16), s + ', wind-up'), (s, at(s, h), s + ', impact')]
+    return L
+def sixteen(V, out, only=None, w=330, h=430, cols=6):
+    """One sheet a moment, eighteen tiles (the hands and the neck take two each); only=(0, 8): these of moments() and no others, so that no call takes long."""
+    if not any(o.name.startswith('tiles') for o in V['sc'].objects): _tiles(V)
+    os.makedirs(out, exist_ok=True); L = moments(V); p = os.path.join(out, 'sixteen.json'); index = json.load(open(p)) if os.path.exists(p) else {}
+    for i, (m, f, name) in enumerate(L):
+        if only and not (only[0] <= i < only[1]): continue
+        fn = '%02d_%s.jpg' % (i, ''.join(c if c.isalnum() else '_' for c in name)); _shots(V, os.path.join(out, fn), around(V, m, f, lying=m.startswith('die')), cols, w, h); index[fn] = dict(w=w, h=h, cols=cols, title='%s   %s %.2f s' % (V['D']['hero'], name, f / V['moves'][m]['fps']), tiles=SIDES)
+    json.dump(index, open(p, 'w')); print(len(L), 'moments'); return L

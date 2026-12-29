@@ -17,11 +17,11 @@ const clips = {
     [.28, { over: .34, sit: [0, 3], up: -7, boots: { L: [15, 44, 8] }, hips: [6, 0, 3], chest: [12, -10, -3], head: [4, 0, 0], R: [-15, -19, 27], hR: [-.04, .03, 1] }],
     [.40, { over: .32, chest: [13, -8, -3], R: [-15, -20, 28], hR: [-.04, .01, 1] }]], { ...RUN(.03, .17, .60, .82), by: [[.48, { chest: [6, -10, -2], R: [-8, -8, 36], hR: [-.10, .55, .83] }], [.57, { R: [6, -10, 36], hR: [-.20, .66, .72] }]] /* the point rises first, then the shaft goes past him */, loose: false }),
   // the wheel: once round on his own heels with the spear at the end of both arms, the point a ring at the height of a belt
-  swing2: pike(.92, [W(.34), H(.57)], [
+  swing2: pike(1.02, [W(.34), H(.57)], [
     [.08, { R: [11, -18, 40], hR: [.06, .30, .95] }],
     [.16, { over: .74, up: -3, hips: [2, -34, -5], chest: [0, -56, 4], head: [2, -18, 0], R: [6, -14, 43], hR: [.70, .10, .71] }],
     [.40, { turn: 150, over: .5, up: -5, boots: { L: [18, 16, 10], R: [16, -14, 22] }, hips: [4, 4, 0], chest: [6, 16, -4], head: [3, 24, 0], R: [-13, -20, 27], hR: [.30, .02, .95] }],
-    [.56, { turn: 335, over: .55, up: -3, hips: [3, 8, -2], chest: [4, 20, -2], head: [2, 8, 0], R: [-12, -20, 28], hR: [.10, .06, .99] }], [.72, { turn: 354, chest: [2, 16, 0], R: [-12, -20, 32], hR: [-.22, .30, .93] }]], { ...RUN(.01, .11, .58, .90), loose: false }),
+    [.56, { turn: 335, over: .55, up: -3, hips: [3, 8, -2], chest: [4, 20, -2], head: [2, 8, 0], R: [-12, -20, 28], hR: [.10, .06, .99] }], [.72, { turn: 354, chest: [2, 16, 0], R: [-12, -20, 32], hR: [-.22, .30, .93] }]], { ...RUN(.01, .11, .62, 1.0), loose: false }),
   // the axe stroke: up on the ball of the front foot, the point far behind him; the whole man folds and the blade comes over the top
   swing3: pike(.98, [W(.27), H(.42)], [
     [.25, { over: .62, up: 3, hips: [-6, -22, -5], chest: [-15, -36, 3], head: [4, -4, 0], R: [-2, 8, 20], hR: [-.10, .86, -.50] }],

@@ -153,6 +153,7 @@ The critics of round 8 found no broken wrist on forty hands, and five faults in 
 
 - The table of the twenty above is how they stand **ready to fight**. At peace each has a second stand, and it is the same man with the tension let out.
 - **An empty hand has a job or it hangs.** Now there are two of them: never two arms held as if something were still in them.
+- **No hand rests on what is put away.** The owner, 29 December 2026: "I don't like the paladin having his hand on his weapon when it's put away." The hand that lay on the mace hangs now (`peace.rests` in a hero's file would lay it there again; nobody says it). An arm that hangs beside a thing at the hip must pass it when he goes: hang the thing before the arm (`peace.hip.way`), carry the arm a hand's breadth out in the run (`peace.runPose`), and let `stowed.mjs` say ARM 0.
 - The outline changes: the shield is seen from behind and the mace from the side. He must still be known at the size of a phone, from in front too.
 - The way from one stand to the other is a movement like any other, with a hand that goes to the hip and a shield that comes from the back. It is cut short at once when a blow is due.
 - `poses.mjs` measures what is in the hand. What is stowed is looked at, from four sides.

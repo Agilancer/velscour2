@@ -30,14 +30,14 @@ export default warded({
   runPose: { ...LEFT, ...SHOULDER },
   gait: { breath: Math.PI * 2 / 5.2, stir: { every: [8, 14] }, step: 1.06, leap: 1, armSwing: 0, twist: .3, lean: 0, runLean: 3, bob: .5, weave: .02, carry: { R: [6, 8], hand: .6, nod: [2, 2] } },
   moves: { ward: true, tread: true, level: [.1, .04], sink: [.055, 18], track: { stand: .17, walk: .085, run: .06, side: .20, toes: 62 }, plumb: { by: .75, most: 28 }, gaze: { by: .85, most: 46, up: 14, low: 8 }, idle: ['gait/idle-shield'], walk: { f: 'paladin/walk', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'paladin/run', b: 'axe/run-back', l: 'magic/run-left', r: 'magic/run-right' }, over: undefined, rest: .8, keep: { left: [0, .30, .70], sh: [0, .30, .75], right: [0, .80, .92] } },
-  // peace: mace on the hip, board on the back, the left hand resting on the mace; the long even pace of somebody who has walked behind many coffins
+  // peace: mace on the hip, board on the back, both hands free and hanging (the owner, 29 December 2026: no hand on the weapon when it is put away); the long even pace of somebody who has walked behind many coffins
   peace: {
-    back: { y: -.23, roll: 9 }, hip: { at: [-.02, .11], way: [-.88, -.47] },
-    elbow: [.30, -.75, -.60],          // the arm whose hand lies on the mace: its elbow looks back and down. Out to the side (.71) it tore the cape apart
-    stance: { ...EASY, hR: [.02, -.94, .34], hL: [-.20, -.80, .56], ...fist(74, 34) },
+    back: { y: -.23, roll: 9 }, hip: { at: [-.02, .13], way: [-.95, -.05] },
+    stance: { ...EASY, hR: [.02, -.94, .34], aL: [.38, -.92, -.14], fL: [.20, -.97, .02], hL: [.14, -.98, .04], ...fist(74, 34) },          // the left arm hangs behind the haft of the mace and a little out
     poise: poise(11, {}, {}),          // the stand of peace: stand/paladin.js
+    runPose: { aL: [.50, -.86, -.06], fL: [.46, -.52, .72] },          // running, the left arm is carried bent and a hand's breadth out: it pumps past the mace at his hip, not through it
     gait: { step: 1, leap: 1, carry: null },
-    moves: { idle: ['gait/idle-sword'], walk: { f: 'gait/walk-relaxed', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'paladin/jog', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, fidget: .5 },
+    moves: { idle: ['gait/idle-sword'], walk: { f: 'gait/walk-relaxed', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'paladin/jog', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, fidget: .5, keep: { left: [0, .85, .35] } },          // keep: the arm beside the mace swings only a little, or it goes through the haft at every step (stowed.mjs, ARM)
   },
   clips: {
     // ---- away with it, and out with it again
@@ -184,6 +184,6 @@ export default warded({
     // Judgement: a stroke across to make room, a stride into it, and the other one from over his head through them to the ground
     signature: act('strike/attack-two-handed-overhead-slam', [[0, .10], [.08, .20, 'axe/horizontal', .20, .10], [.14, .62], [.26, .92], [.38, 1.06], [.40, .40, 'axe/downward', 1.08, .16], [.54, .62], [.71, .94], [.88, 1.06], [1.16, 1.16], [1.66, 1.80]], [[.06, 'whoosh'], [.52, 'whoosh'], [.71, 'cast']], { depth: .45, home: 1.18, stones: [[.71, .90]], keys: [[.12, AWAY], [.44, FRONT], [.62, AWAY], [1.12, AWAY], [1.46, LEFT]] }),
     // Divine Smite: held up into the light as long as he dares, and then all of it into the ground before him
-    great: act('great/casting', [[0, .30], [.30, .90], [.56, 1.50], [.58, .60, 'strike/attack-two-handed-overhead-slam', 1.54, .12], [.66, .68], [.76, .80], [1.16, .92], [1.94, 1.60]], [[.30, 'whoosh'], [.60, 'whoosh'], [.76, 'cast']], { chin: 30, depth: .2, home: 1.30, stones: [[.76, 1.14]], keys: [[.26, LIFT], [.52, LIFT], [.74, WIDE], [1.20, WIDE], [1.66, LEFT], [.24, { aR: [.44, .80, .40], fR: [.06, .98, .16], hR: [.0, .99, .06] }], [.54, { aR: [.44, .82, .34], fR: [.06, .98, .10], hR: [.0, .99, -.06] }], rec(.60, 'R')].sort((a, b) => a[0] - b[0]) }),
+    great: act('great/casting', [[0, .30], [.30, .90], [.56, 1.50], [.58, .60, 'strike/attack-two-handed-overhead-slam', 1.54, .12], [.66, .68], [.76, .80], [1.16, .92], [1.94, 1.60]], [[.30, 'whoosh'], [.60, 'whoosh'], [.76, 'cast']], { chin: 30, deep: true, home: 1.30, stones: [[.76, 1.14]], keys: [[.26, LIFT], [.52, LIFT], [.74, WIDE], [1.20, WIDE], [1.66, LEFT], [.60, { spine: Z, chest: Z }], [.78, { spine: [14, 0, 0], chest: [20, 0, 0] }], [1.14, { spine: [15, 0, 0], chest: [22, 0, 0] }], [1.56, { spine: Z, chest: Z }],          /* the back goes after the mace: its head is set in the stones, not held over them (round 4: it hung 40 cm up) */ [.24, { aR: [.44, .80, .40], fR: [.06, .98, .16], hR: [.0, .99, .06] }], [.54, { aR: [.44, .82, .34], fR: [.06, .98, .10], hR: [.0, .99, -.06] }], rec(.60, 'R')].sort((a, b) => a[0] - b[0]) }),
   },
 }, WARD);

@@ -9,9 +9,9 @@ export default {
   },
   peace: {
     on: 'L', over: .68, boots: { L: [10, -3, 18], R: [14, 9, 22] },
-    hips: [2, 6, 6], spine: [8, 7, 1], chest: [14, 8, -5], neck: [14, 0, -6], head: [6, -8, -12],
-    aL: [.24, -.95, .18], fL: [-.47, -.14, .87], hL: [-.65, -.22, .72],
-    aR: [.26, -.95, .14], fR: [-.60, -.20, .78], hR: [-.76, -.33, .56],
-    then: { every: [5.2, 1.4, 3.8, 1.5], over: .63, hips: [2, 4, 5], chest: [14, 5, -3], neck: [13, 4, 4], head: [7, 10, 9] },
+    hips: [2, 6, 6], spine: [6, 7, 1], chest: [9, 8, -5], neck: [13, 0, -6], head: [6, -8, -12],          // chest 9, not 14: the crook on her back follows the chest, and at 14 its foot hung a forearm's length behind her heels
+    aL: [.24, -.97, -.04], fL: [-.52, -.58, .62], hL: [-.62, -.55, .56],          // both hands folded low on the skirt: the forearms slant down from elbows beside her, they do not stand out level before the belly (round 4)
+    aR: [.26, -.96, -.04], fR: [-.60, -.56, .57], hR: [-.70, -.55, .45],
+    then: { every: [5.2, 1.4, 3.8, 1.5], over: .63, hips: [2, 4, 5], chest: [9, 5, -3], neck: [12, 4, 4], head: [7, 10, 9] },
   },
 };

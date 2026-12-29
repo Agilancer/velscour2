@@ -11,7 +11,7 @@ export default {
   peace: {
     on: 'R', over: .70, boots: { R: [10, -6, 24], L: [12, 11, 10] },
     hips: [0, -13, -7], chest: [-3, 9, 5], head: [1, -2, -2],
-    aR: [.30, -.94, .16], fR: [-.66, -.10, .74], hR: [-.80, .10, .59],
+    aR: [.30, -.95, -.04], fR: [-.84, -.12, .52], hR: [-.94, .08, .33],          // the hand lies ON the waistcoat: before, the forearm stood level and forward and the glove hung in the air a hand's breadth before it (round 4)
     aL: [.28, -.95, -.14], fL: [.06, -.97, .22], hL: [.02, -.97, .22],
     then: { every: [8, 2.0, 4.2, 2.2], over: .63, hips: [0, -10, -5], chest: [-2, 5, 3], head: [2, 5, 0] },
   },

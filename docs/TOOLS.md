@@ -132,6 +132,33 @@ The animator's bench: the same bodies, rigs and weapons as in the game under a p
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
 
+### `tools/review/blend.mjs`
+
+```text
+The game's own motion, carried into Blender: node plays a hero's stand, walk, run, every clip, skill and sign on the game's rig and writes down where every bone and every held thing is, thirty times a second. tools/review/blend.py lays that on his model in Blender, where it can be turned and looked at from sixteen sides. The models hold no animation themselves (it is all worked out in src/anim), so this is the only way to see a blow in Blender.
+  node tools/review/blend.mjs <outdir> <hero>... [moves=stand,peace,walk,run,swing1 | all] [skills=1: every skill and both signs too] [fps=30] [rev=<commit>: with src/anim, src/skills and src/data as they were then, for a Before]   -> <outdir>/<hero>.json (+ _before with rev=)
+  then in Blender: exec(open('tools/review/blend.py').read()); see its head
+```
+
+### `tools/review/blend.py`
+
+```text
+The game's motion on the game's models, inside Blender: what tools/review/blend.mjs wrote down is laid on a hero's own model here, so that a stand or any moment of a blow can be turned and looked at from sixteen sides.
+The models hold no animation; all of it is worked out in src/anim. So: first `node tools/review/blend.mjs <dir> <hero> moves=all skills=1`, then in the open Blender (through its MCP, or the Python console):
+  exec(open(r'<repo>/tools/review/blend.py').read()); V = bring(r'<dir>/paladin.json')      # his model with skeleton and paint, what he holds as plain shapes, in a scene of its own ("V2 Review"); the scene that was open is left alone
+  sheet(V, r'<out>.jpg', 'stand', 0)                 # sixteen sides of one picture of one move, 22.5 degrees apart, on one sheet; rest=True: the model as it was sculpted
+  strip(V, r'<out>.jpg', 'swing1', n=10, yaw=20)     # ten moments of a move from one side; top=True from the game's camera
+  book(V, r'<out>')                                # every move he has, six moments each from his weapon side, two moves a row, ten rows a sheet: <out>_1.jpg ... and <out>.json, which says what stands where (tools/review/blend_names.py writes the names and the red frame of the hit onto them)
+  bake(V, 'swing1')                                  # the whole move as keys on the timeline, to play or scrub by hand
+```
+
+### `tools/review/blend_names.py`
+
+```text
+Writes onto the sheets of tools/review/blend.py what stands on them: the name of each move, the second of each moment, a red frame round the moment of the hit. Blender's own python has no Pillow, so this runs outside it.
+  python tools/review/blend_names.py <out>.json [<out>.json ...]          the sheets lie beside it and are written over
+```
+
 ### `tools/review/blind.py`
 
 ```text
@@ -162,7 +189,7 @@ Needs a python with Pillow: PY=... (`. tools/meshy/env.sh` sets it). Only things
 
 ```text
 Before and after, side by side in the armoury: the same hero, suit, move and moment, once as he was and once as he is. For the owner, and before every critics' round on motion.
-  node tools/review/compare.mjs [hero=paladin: who is shown first] [rev=<commit>] [port=8131]        then http://localhost:8131, or http://localhost:8131/?hero=monk; the list at the top changes the hero
+  node tools/review/compare.mjs [hero=paladin: who is shown first] [rev=<commit>] [port=8131]        then http://localhost:8131, or http://localhost:8131/?hero=monk; the list at the top changes the hero; the tick box "Before / After" (or the key B) takes the Before away and gives After the whole width, and brings it back
 "After" is the working tree. "Before" is the same tree with every file that has changed since `rev` (left out: where this branch left origin/main) taken out of git as it was; nothing is checked out, nothing is written.
 ```
 

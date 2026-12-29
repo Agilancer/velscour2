@@ -1,4 +1,5 @@
 // The desktop's Game is the only simulation. A seat owns a Hero, not a copy of the guest's save.
+import { conditions } from '../game/afflictions.js';
 import { Hero, newSave, furnish } from '../game/hero.js';
 import { spendOn, slotsFor } from '../game/outfitting.js';
 import { drive } from '../game/nails.js';
@@ -264,8 +265,8 @@ export class Party {
     this.next=Math.max(.01,this.next+.05);
     const G=this.G;
     const players=[G.hero,...this.others()].map(h=>[h.seat,...pose(h),Math.round(h.mp),Math.round(h.mpMax),Math.round(h.smite),h.save.flasks,
-      h.save.slots.map(k=>quant(Math.max(0,h.cds[k]||0))),this.totals.get(h.seat),this.peers.get(h.seat)?.seq||0]);
-    const foes=G.foes.map(f=>[f.net??=++this.serial,...pose(f),f.kind,f.champion?1:0,f.asleep?1:0,f.body.rig?.playing()?.name||'',f.born>0?1:0]);
+      h.save.slots.map(k=>quant(Math.max(0,h.cds[k]||0))),this.totals.get(h.seat),this.peers.get(h.seat)?.seq||0,conditions(h)]);
+    const foes=G.foes.map(f=>[f.net??=++this.serial,...pose(f),f.kind,f.champion?1:0,f.asleep?1:0,f.body.rig?.playing()?.name||'',f.born>0?1:0,conditions(f)]);
     const shots=[];
     for (const s of G.caster.shots) if (s.H?.c?.team===1) shots.push([quant(s.x),quant(s.y),quant(s.z),s.el]);
     const frame={type:'frame',epoch:this.epoch,players,foes,shots,events:this.events};

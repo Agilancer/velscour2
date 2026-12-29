@@ -9,7 +9,7 @@ import { WORLD } from './surface.js';
 import { UP, UPGLSL, LIFT } from './lift.js';
 import { GPU } from './gpu.js';
 
-export const T = { glow: 0, smoke: 1, spark: 4, ember: 5, drop: 6, gob: 7, ring: 10, flare: 11, feather: 12, leaf: 13, splinter: 14, ice: 15, rune: 16, skull: 20, flame: 21, note: 25, bubble: 26, bat: 27, crow: 28, petal: 29, coin: 30, cross: 31, swirl: 32, mote: 33, zap: 34, claw: 36, eye: 37, ash: 38, orb: 39 };
+export const T = { glow: 0, smoke: 1, spark: 4, ember: 5, drop: 6, gob: 7, ring: 10, flare: 11, feather: 12, leaf: 13, splinter: 14, ice: 15, rune: 16, skull: 20, flame: 21, note: 25, bubble: 26, bat: 27, crow: 28, petal: 29, coin: 30, cross: 31, swirl: 32, mote: 33, zap: 34, claw: 36, eye: 37, ash: 38, orb: 39, spirit: 56, wing: 57, sweep: 58 };
 export const M = { circle: 0, ring: 1, holy: 2, frost: 3, fire: 4, pool: 5, pit: 6, warn: 7, cone: 8, line: 9, select: 10, crack: 11, blob: 12, slash: 13, spin: 14, burst: 15, web: 16, star: 17 };
 export const B = { beam: 0, bolt: 1, chain: 2, pillar: 3, thread: 4, blood: 5 };
 const V = new THREE.Vector3(), R = Math.random, rnd = (a, b) => a + R() * (b - a);
@@ -26,20 +26,20 @@ export const LIT = 'uniform highp sampler2D tGrid, tLights; uniform vec4 uGrid; 
 // ------------------------------------------------------------------------------------------------ particles
 export class Particles {
   constructor(tex, cap = 3000) {
-    this.cap = cap; this.n = 0; this.P = new Float32Array(cap * 24); this.q = quadGeo({ a: 4, b: 4, c: 4, d: 4 }, cap); this.onLand = null; this.floor = () => 0;
+    this.atlas = tex; this.cap = cap; this.n = 0; this.P = new Float32Array(cap * 24); this.q = quadGeo({ a: 4, b: 4, c: 4, d: 4 }, cap + 192); this.onLand = null; this.floor = () => 0;
     const U = { ...UP, t: { value: tex }, tGrid: WORLD.tGrid, tLights: WORLD.tLights, uGrid: WORLD.uGrid, uAmb: { value: new THREE.Color(.05, .06, .09) } };
     this.mat = GPU.on ? GPU.shade({ name: 'particles', uniforms: U, attrs: { a: 'vec4', b: 'vec4', c: 'vec4', d: 'vec4' }, thin: .6, ...premul,
       vert: `let p = a.xyz; var v = viewMatrix * vec4f(p.x, p.y + UPAT(p.xz), p.z, 1.); let o = position.xy; let vel = (viewMatrix * vec4f(b.xyz, 0.)).xyz; let len = length(vel.xy); let s = sin(b.w); let k = cos(b.w);
         if (d.y > 0. && len > .01) { let ax = vel.xy / len; let ay = vec2f(ax.y, -ax.x); v = vec4f(v.xy + (ay * o.x + ax * o.y * (1. + len * d.y)) * a.w, v.zw); } else { v = vec4f(v.xy + vec2f(o.x * k - o.y * s, o.x * s + o.y * k) * a.w, v.zw); }
         v.z += min(.6, a.w * .5); gl_Position = projectionMatrix * v; let t = floor(d.x + .5); var col = c; if (d.w > 0.) { col = vec4f(col.rgb * mix(vec3f(1.), lamp(tGrid, tLights, uGrid, p) + uAmb, d.w), col.a); }
         v1 = vec4f((vec2f(t % 8., floor(t / 8.)) + vec2f(o.x * .5 + .5, .5 - o.y * .5)) / 8., d.z, 0.); v2 = col;`,
-      frag: 'let m = T(t, v1.xy).r * v2.a; if (m < .004) { discard; } gl_FragColor = vec4f(v2.rgb * m, m * (1. - v1.z));' })
+      frag: 'let ink = T(t, v1.xy).rgb * v2.a; let m = max(ink.r, max(ink.g, ink.b)); if (m < .004) { discard; } gl_FragColor = vec4f(v2.rgb * select(ink, ink * ink, v1.z < 0.), min(1., m * (1. - v1.z)));' })
       : new THREE.ShaderMaterial({ uniforms: U, ...premul,
       vertexShader: `attribute vec4 a, b, c, d; varying vec2 u; varying vec4 col; varying float ad; ${LIT} ${UPGLSL} uniform vec3 uAmb;
         void main(){ vec3 p = a.xyz; vec4 v = viewMatrix * vec4(p.x, p.y + upAt(p.xz), p.z, 1.); vec2 o = position.xy; vec3 vel = (viewMatrix * vec4(b.xyz, 0.)).xyz; float len = length(vel.xy); vec2 ax = vec2(0., 1.), ay; float s = sin(b.w), k = cos(b.w); 
           if (d.y > 0. && len > .01) { ax = vel.xy / len; ay = vec2(ax.y, -ax.x); v.xy += (ay * o.x + ax * o.y * (1. + len * d.y)) * a.w; } else v.xy += vec2(o.x * k - o.y * s, o.x * s + o.y * k) * a.w;
           v.z += min(.6, a.w * .5); gl_Position = projectionMatrix * v; float t = floor(d.x + .5); u = (vec2(mod(t, 8.), floor(t / 8.)) + vec2(o.x * .5 + .5, .5 - o.y * .5)) / 8.; col = c; ad = d.z; if (d.w > 0.) col.rgb *= mix(vec3(1.), lamp(p) + uAmb, d.w); }`,
-      fragmentShader: 'uniform sampler2D t; varying vec2 u; varying vec4 col; varying float ad; void main(){ float m = texture2D(t, u).r * col.a; if (m < .004) discard; gl_FragColor = vec4(col.rgb * m, m * (1. - ad)); }' });
+      fragmentShader: 'uniform sampler2D t; varying vec2 u; varying vec4 col; varying float ad; void main(){ vec3 ink = texture2D(t, u).rgb * col.a; float m = max(ink.r, max(ink.g, ink.b)); if (m < .004) discard; gl_FragColor = vec4(col.rgb * (ad < 0. ? ink * ink : ink), min(1., m * (1. - ad))); }' });
     this.mesh = new THREE.Mesh(this.q.g, thin(this.mat, .6)); this.mesh.frustumCulled = false; this.mesh.renderOrder = 20;
   }
   /** o: x y z, vx vy vz, s size (radius, m), s1 size at the end, c colour, a strength, life, t tile, add, g gravity, d drag, rot, spin, st stretch, lit, land: what to do on the ground (0 die, 1 stay, 2 splat, 3 bounce), up: swirl */
@@ -57,6 +57,19 @@ export class Particles {
       q.vx = dx * v + (o.vx || 0); q.vy = dy * v + p(o.vy, 0); q.vz = dz * v + (o.vz || 0); q.s = p(o.s, .1); q.s1 = o.s1 === undefined ? undefined : p(o.s1); q.life = p(o.life, 1); q.t = Array.isArray(o.t) ? o.t[R() * o.t.length | 0] : o.t; q.c = C; q.spin = o.spin ? rnd(-o.spin, o.spin) : 0; q.a = p(o.a, 1); this.one(q);
     }
   }
+  // Live attachments share the particle draw, but wind, free-particle eviction
+  // and ground collisions must never displace them. Rebuilt after simulation.
+  // Coverage above one keeps the painted shadows opaque on bright floors.
+  // A negative add value also linearises their colour in both shaders.
+  stamp(tile, x, y, z, radius, spin, gain, colour, cover = 0) {
+    const a = this.q.buf.array, j = this.count * this.q.n;
+    if (j >= a.length || gain < .01) return;
+    a[j] = x; a[j + 1] = y; a[j + 2] = z; a[j + 3] = radius;
+    a[j + 4] = a[j + 5] = a[j + 6] = 0; a[j + 7] = spin;
+    a[j + 8] = colour[0] * gain; a[j + 9] = colour[1] * gain; a[j + 10] = colour[2] * gain; a[j + 11] = 1;
+    a[j + 12] = tile; a[j + 13] = 0; a[j + 14] = 1 - cover * Math.min(1, gain); a[j + 15] = 0;
+    this.count++;
+  }
   update(dt) {
     const P = this.P, out = this.q.buf.array, W = (this.wind || 0) * dt; let j = 0;                       // wind: on a train everything loose goes back along it
     for (let k = 0; k < this.n; k++) {
@@ -67,7 +80,8 @@ export class Particles {
       const f = P[i + 23], al = P[i + 11] * (t < f ? t / f : 1 - ((t - f) / (1 - f)) ** 2), e = 1 - (1 - t) ** 2;
       out[j++] = P[i]; out[j++] = P[i + 1]; out[j++] = P[i + 2]; out[j++] = P[i + 6] + (P[i + 7] - P[i + 6]) * e; out[j++] = P[i + 3]; out[j++] = P[i + 4]; out[j++] = P[i + 5]; out[j++] = P[i + 18]; out[j++] = P[i + 8]; out[j++] = P[i + 9]; out[j++] = P[i + 10]; out[j++] = al; out[j++] = P[i + 14]; out[j++] = P[i + 20]; out[j++] = P[i + 15]; out[j++] = P[i + 21];
     }
-    send(this.q, this.n); this.swarm?.update(dt, this.wind || 0);
+    this.count = this.n; this.attach?.(this);
+    send(this.q, this.count); this.swarm?.update(dt, this.wind || 0);
   }
 }
 Particles.amount = 1;

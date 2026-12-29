@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**Painted combat effects.** Fire, poison and bleeding move with the victim. Ice and chains bind the feet. A single sign at the shoulder shows the most urgent curse or loss of control. The Hand, finishing blow, parry, revival beats, souls, quest markers, siege controls and airship controls have new artwork.
+
 **[Tablet and phone rendering](MOBILE_RENDERING.md#tablet-and-phone-changes)** uses the actual capped size for Auto. Fixed presets keep their backing sizes. WebGPU batches bloom, and WebGL2 skips redundant filter clears. A failed WebGPU start can hand off to WebGL2 even with storage blocked. The software renderer checks do not establish iPad FPS.
 
 **[LAN co-op](LAN.md)** supports one-click desktop hosting and seven guests. Join by code, QR invite or automatic discovery. Mobile shows joining only. Guests retain XP and gold, with the host leading the campaign. Encrypted character transfers and resource caching controls are on the title screen. Physical Wi-Fi and scripted encounter coverage remain to be checked.

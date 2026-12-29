@@ -70,7 +70,7 @@ export class Powers {
   ail(c, a, el, t) { if (c.u && !c.u.dead && c.u !== this.h) this.h.G.dot(c.u, this.h, el, this.worthOf(c, a) * this.h.o.ail, t); else if (!c.u || c.u === this.h) for (const u of this.near(4).slice(0, 6)) this.h.G.dot(u, this.h, el, this.worthOf(c, a) * this.h.o.ail, t); }
   bleed(c, a) { this.ail(c, a, 'blood', 3); } burn(c, a) { this.ail(c, a, 'fire', 2.6); } poison(c, a) { this.ail(c, a, 'poison', 4); }
   each(c, r, fn) { if (c.u && c.u !== this.h && !c.u.dead) fn(c.u); else for (const u of this.near(r)) fn(u); }
-  chill(c) { this.each(c, 4, (u) => { this.h.G.afflict(u, 'slow', 40, 2.5); u.cold = true; }); }
+  chill(c) { this.each(c, 4, (u) => { this.h.G.afflict(u, 'slow', 40, 2.5); u.chilled = u.cold = true; }); }
   freeze(c, a) { this.each(c, 4, (u) => { u.ice = Math.max(u.ice, a * this.h.o.hold * (u.F?.boss ? .3 : 1)); }); }
   stun(c, a) { this.each(c, 4, (u) => this.h.G.afflict(u, 'stun', 100, a)); }
   fear(c, a) { for (const u of this.near(5)) this.h.G.afflict(u, 'fear', 100, a * 1.7); }

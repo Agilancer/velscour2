@@ -183,7 +183,7 @@ export default voiced({
     },
     hexed(s, u) {
       const c = s.c, h = s.hand('R').clone(), x0 = h.x, y0 = h.y, z0 = h.z, sh = pick(['bone', 'bone', 'jaw', 'rib']), sx = rnd(-14, 14); s.form(sh, x0, y0, z0, sh === 'jaw' ? .72 : .95, { mat: 'bone', d: [.72, .62, .45], c: [.3, .08, .05], life: 1.9, in: .02, out: .4, bye: 'burn', spin: [sx, 5, 9], tick: (k, w, dt, t) => { if (t < .24) { const e = t / .24; k.x = lerp(x0, u.x, e); k.z = lerp(z0, u.z, e); k.y = lerp(y0, 1.75, e) + Math.sin(e * Math.PI) * .9; } else if (!k.v) { const a = Math.atan2(u.z - c.z, u.x - c.x) + rnd(-1, 1); k.v = [-Math.cos(a) * 1.6, 3.6, -Math.sin(a) * 1.6]; k.g = 15; k.land = .07; } } });
-      s.after(.24, () => { s.chips(u.x, 1.75, u.z, 10, { c: [.6, .52, .4], v: [1, 5], s: [.03, .07] }); s.gush(u.x, 1.7, u.z, 8); s.form('daub', u.x, 2.5, u.z, .72, { mat: 'paper', d: [.46, .016, .010], c: [0, 0, 0], pitch: HALF - .5, yaw: CAM, life: 1.5, in: .07, how: 'slam', out: .3, bye: 'burn', at: u }); s.form('orb', u.x, 2.5, u.z, [.20, .20, .05], { mat: 'paper', d: [.46, .016, .010], c: [0, 0, 0], pitch: -.5, yaw: CAM, life: 1.5, in: .07, how: 'slam', out: .3, at: u }); s.say([['bone', .5, rnd(1.1, 1.5)]], u.x, u.z); });
+      s.after(.24, () => { if (u.dead) return; s.chips(u.x, 1.75, u.z, 10, { c: [.6, .52, .4], v: [1, 5], s: [.03, .07] }); s.gush(u.x, 1.7, u.z, 8); s.say([['bone', .5, rnd(1.1, 1.5)]], u.x, u.z); });
     },
   },
   // he shouts at the floor, and it flinches: three rings of flagstones jump out of their beds

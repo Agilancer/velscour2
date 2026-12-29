@@ -1,7 +1,7 @@
-"""Paints the two effect sheets from nothing but numbers.
-   assets/tex/fx.webp      8 x 8 tiles of 128: glows, smoke, sparks, blood, feathers, runes, skulls... (white on clear; colour comes from the game)
+"""Builds the base masks, then packs the painted cells with Node and ImageMagick 7.
+   assets/tex/fx.webp      8 x 8 tiles of 128: glows, smoke, sparks, blood, feathers, runes, skulls... (tinted masks and coloured status paintings on black)
    assets/tex/splat.webp   4 x 4 tiles of 256: drops, sprays, bursts, pools, smears, footprints (height of the blood)"""
-import os
+import os, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
@@ -31,28 +31,9 @@ for i in range(3):
     T[7 + i] = st(.42, .62, b) * edge
 T[10] = np.exp(-((RAD - .8) / .045) ** 2) + .25 * np.exp(-((RAD - .74) / .12) ** 2)                           # ring
 T[11] = np.clip(np.maximum(np.clip(1 - np.abs(X) * 16, 0, 1) * np.clip(1 - np.abs(Y), 0, 1), np.clip(1 - np.abs(Y) * 16, 0, 1) * np.clip(1 - np.abs(X), 0, 1)) + np.clip(1 - RAD * 3, 0, 1), 0, 1)   # flare
-T[12] = draw(lambda d, P, S: (d.polygon(P((0, .95), (.2, .5), (.24, 0), (.13, -.5), (.02, -.72), (-.13, -.5), (-.24, 0), (-.2, .5)), fill=235), d.line(P((0, .9), (0, -.98)), fill=130, width=S // 60), [d.line(P((0, y), (sx * .3, y + .26)), fill=0, width=S // 90) for y in (-.45, -.1, .2, .42) for sx in (-1, 1)]))   # feather
-T[13] = draw(lambda d, P, S: (d.polygon(P((0, .9), (.36, .3), (.4, -.2), (0, -.9), (-.4, -.2), (-.36, .3)), fill=210), d.line(P((0, .9), (0, -.95)), fill=90, width=S // 50)))       # leaf
 T[14] = draw(lambda d, P, S: d.polygon(P((-.1, .95), (.22, .3), (.14, -.4), (.26, -.8), (-.05, -.95), (-.2, -.2), (-.28, .4)), fill=240))                                   # splinter
-T[15] = draw(lambda d, P, S: (d.polygon(P((0, .98), (.3, .2), (.12, -.95), (-.18, -.5), (-.32, .3)), fill=150), d.polygon(P((0, .98), (.3, .2), (.02, .1)), fill=255), d.polygon(P((.02, .1), (.12, -.95), (-.18, -.5)), fill=210)))   # ice
-def rune(k):
-    r = np.random.default_rng(k)
-    def f(d, P, S):
-        d.line(P((0, .8), (0, -.8)), fill=255, width=S // 16)
-        for _ in range(3): y = r.uniform(-.6, .6); sx = r.choice([-1, 1]); d.line(P((0, y), (sx * .5, y + r.choice([-.35, .35, 0]))), fill=255, width=S // 18)
-        if r.random() < .6: y = r.uniform(-.3, .4); d.ellipse([*P((-.3, y + .3))[0], *P((.3, y - .3))[0]], outline=255, width=S // 20)
-    return np.clip(draw(f) + nd.gaussian_filter(draw(f), 5) * .8, 0, 1)
-for i in range(4): T[16 + i] = rune(i + 5)
-T[20] = np.clip(draw(lambda d, P, S: (d.ellipse([*P((-.62, .85))[0], *P((.62, -.35))[0]], fill=235), d.rectangle([*P((-.34, -.2))[0], *P((.34, -.78))[0]], fill=225), d.ellipse([*P((-.46, .28))[0], *P((-.08, -.12))[0]], fill=0), d.ellipse([*P((.08, .28))[0], *P((.46, -.12))[0]], fill=0), d.polygon(P((0, -.1), (.1, -.34), (-.1, -.34)), fill=0), [d.line(P((x, -.5), (x, -.8)), fill=0, width=S // 50) for x in (-.2, -.07, .07, .2)])) + 0, 0, 1)      # skull
 for i in range(4):
     n = noise(N, 4, 4, 40 + i); sh = X + (n - .5) * .9 * st(-.6, 1, Y); w = .52 * st(-1, -.45, Y) * (1 - st(-.4, .98, Y) * .97); T[21 + i] = st(1, .15, np.abs(sh) / (w + .02)) * st(-1, -.7, Y) * st(1, .6, Y) * (.55 + .6 * n)    # flames
-T[25] = draw(lambda d, P, S: (d.ellipse([*P((-.55, -.25))[0], *P((-.02, -.72))[0]], fill=255), d.line(P((-.06, -.45), (-.06, .8), (.5, .5)), fill=255, width=S // 12)))                 # a note
-T[26] = np.clip(np.exp(-((RAD - .72) / .06) ** 2) * .8 + np.exp(-(((X + .3) / .16) ** 2 + ((Y - .36) / .12) ** 2)) + st(.75, .2, RAD) * .12, 0, 1)                               # bubble
-T[27] = draw(lambda d, P, S: d.polygon(P((0, .2), (.12, .4), (.18, .16), (.5, .5), (.98, .32), (.7, .1), (.62, -.2), (.4, -.02), (.18, -.22), (0, -.5), (-.18, -.22), (-.4, -.02), (-.62, -.2), (-.7, .1), (-.98, .32), (-.5, .5), (-.18, .16), (-.12, .4)), fill=255))    # bat
-T[28] = draw(lambda d, P, S: d.polygon(P((0, .8), (.14, .5), (.1, .2), (.6, .42), (.98, .1), (.5, .02), (.12, -.2), (.16, -.75), (-.16, -.75), (-.12, -.2), (-.5, .02), (-.98, .1), (-.6, .42), (-.1, .2), (-.14, .5)), fill=255))                                   # crow
-T[29] = draw(lambda d, P, S: (d.ellipse([*P((-.6, .9))[0], *P((.6, -.5))[0]], fill=230), d.polygon(P((-.5, -.05), (0, -.95), (.5, -.05)), fill=230)))                                  # petal
-T[30] = draw(lambda d, P, S: (d.ellipse([*P((-.6, .85))[0], *P((.6, -.85))[0]], fill=200), d.ellipse([*P((-.42, .62))[0], *P((.42, -.62))[0]], fill=255)))                            # coin
-T[31] = draw(lambda d, P, S: (d.rectangle([*P((-.13, .95))[0], *P((.13, -.95))[0]], fill=255), d.rectangle([*P((-.58, .52))[0], *P((.58, .26))[0]], fill=255)))                       # cross
 T[32] = np.clip(np.sin(ANG * 2 + RAD * 11) * .5 + .5, 0, 1) ** 2 * st(1, .5, RAD) * st(.02, .3, RAD)                                                                           # swirl
 T[33] = st(.35, .1, RAD) * .9
 def bolt(k):
@@ -65,12 +46,15 @@ def bolt(k):
     b = draw(f); return np.clip(b + nd.gaussian_filter(b, 3) * 1.4, 0, 1) * edge
 T[34], T[35] = bolt(3), bolt(9)
 T[36] = np.clip(st(.2, 0, np.abs(X - .28 * Y ** 2)) * st(1, .5, np.abs(Y)) * (.6 + .4 * noise(N, 6, 3, 60)), 0, 1)                                                              # claw stroke
-T[37] = draw(lambda d, P, S: (d.ellipse([*P((-.9, .5))[0], *P((.9, -.5))[0]], fill=230), d.ellipse([*P((-.4, .42))[0], *P((.4, -.42))[0]], fill=60), d.ellipse([*P((-.16, .3))[0], *P((.16, -.3))[0]], fill=255)))       # eye
 T[38] = nd.gaussian_filter(st(.3, .75, noise(N, 5, 4, 70)) * st(.95, .3, RAD), 1)                                                                                              # ash flake cloud
 T[39] = np.clip(1 - RAD, 0, 1) ** .7 * edge                                                                                                                                  # fat glow
 W = np.zeros((N * 8, N * 8))
 for k, t in T.items(): q = np.clip(t, 0, 1).copy(); q[[0, -1]] = 0; q[:, [0, -1]] = 0; W[k // 8 * N:(k // 8 + 1) * N, k % 8 * N:(k % 8 + 1) * N] = q
-os.makedirs(ROOT + '/assets/tex', exist_ok=True); Image.fromarray((W * 255).astype(np.uint8)).save(ROOT + '/assets/tex/fx.webp', quality=88, method=6)
+os.makedirs(ROOT + '/assets/tex', exist_ok=True)
+with tempfile.TemporaryDirectory() as folder:
+    base = os.path.join(folder, 'base.png')
+    Image.fromarray((W * 255).astype(np.uint8)).save(base)
+    subprocess.run(['node', os.path.join(ROOT, 'tools/forge/pack-effects.mjs'), base], check=True)
 
 # ---------------------------------------------------------------- blood
 S = 256; yy, xx = np.mgrid[0:S, 0:S]; x0 = (xx + .5) / S * 2 - 1; y0 = 1 - (yy + .5) / S * 2

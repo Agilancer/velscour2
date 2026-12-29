@@ -18,18 +18,35 @@ export class Sheet {
   put(fn) { const A = this.pos.array; for (const p of this.P) { let o = p.at; for (let j = 0; j <= p.nv; j++) for (let i = 0; i <= p.nu; i++, o++) { fn(p, i / p.nu * 2 - 1, j / p.nv, V); A[o * 3] = V.x; A[o * 3 + 1] = Math.max(.012, V.y); A[o * 3 + 2] = V.z; } } this.pos.needsUpdate = true; this.geo.computeVertexNormals(); this.mesh.visible = true; }
   end() { this.mesh.removeFromParent(); this.geo.dispose(); this.mesh.material.map?.dispose(); this.mesh.material.dispose(); }
 }
-/** Paper for what it is made of: drawn once. */
-function drawn(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
-const weave = (g, w, h, k) => { for (let i = 0; i < w * h / 26; i++) { g.fillStyle = Math.random() < .5 ? `rgba(0,0,0,${k * Math.random()})` : `rgba(255,220,190,${k * .5 * Math.random()})`; g.fillRect(Math.random() * w, Math.random() * h, Math.random() < .5 ? 5 : 1.5, Math.random() < .5 ? 1.5 : 5); } };
+// These two pieces are fetched with the cast, only for this scene. Only the
+// writing changes between campaigns. A missing textile must not hide the names.
+export async function textiles() {
+  return Promise.all(['brocade', 'linen'].map(async name => {
+    const image = new Image();
+    image.src = 'assets/tex/' + name + '.webp';
+    try { await image.decode(); return image; } catch { return null; }
+  }));
+}
+function fabric(image, base, write) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d');
+  if (image) g.drawImage(image, 0, 0);
+  else { g.fillStyle = base; g.fillRect(0, 0, 512, 512); }
+  write?.(g, 512, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
 
 /** His own: red wool, a gold edge down both fronts and round the hem, black at the collar. It has been slept in for a thousand years. */
-export function coatSheet(S) {
-  const map = drawn(512, 512, (g, w, h) => { g.fillStyle = '#6a1a1e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const x = Math.random() * w * .75, q = g.createLinearGradient(x, 0, x + 34, 0); q.addColorStop(0, 'rgba(20,2,4,0)'); q.addColorStop(.5, 'rgba(20,2,4,.42)'); q.addColorStop(1, 'rgba(150,50,46,.10)'); g.fillStyle = q; g.fillRect(x, 0, 34, h); } weave(g, w, h, .30); const e = (x, y, a, b) => { g.fillStyle = '#a57a34'; g.fillRect(x, y, a, b); g.fillStyle = 'rgba(50,28,6,.55)'; for (let k = 0; k < Math.max(a, b); k += 9) g.fillRect(a > b ? x + k : x + 2, a > b ? y + 2 : y + k, a > b ? 4 : a - 4, a > b ? b - 4 : 4); }; e(0, 0, 12, h); e(372, 0, 12, h); e(0, h - 14, 384, 14); e(392, h - 26, 120, 14); g.fillStyle = '#1b1416'; g.fillRect(12, 0, 360, 34); weave(g, 384, 40, .4); for (let i = 0; i < 6; i++) for (const x of [26, 352]) { g.beginPath(); g.arc(x, 70 + i * 62, 6, 0, 7); g.fillStyle = '#c39a4c'; g.fill(); } });
-  const M = surface(new THREE.MeshStandardMaterial({ map, roughness: .92, metalness: 0, side: THREE.DoubleSide }), {}); return new Sheet(S, [{ k: 'body', nu: 16, nv: 20, uv: [0, .06, .75, 1] }, { k: 'collar', nu: 10, nv: 2, uv: [.05, 0, .7, .06] }, { k: 'L', nu: 8, nv: 10, uv: [.77, 0, 1, .97] }, { k: 'R', nu: 8, nv: 10, uv: [.77, 0, 1, .97] }], M);
+export function coatSheet(S, brocade) {
+  const map = fabric(brocade, '#6a1a1e');
+  const M = surface(new THREE.MeshStandardMaterial({ map, roughness: .92, metalness: 0, side: THREE.DoubleSide }), {}); return new Sheet(S, [{ k: 'body', nu: 16, nv: 20, uv: [0, .09, 1, 1] }, { k: 'collar', nu: 10, nv: 2, uv: [.05, 0, .95, .08] }, { k: 'L', nu: 8, nv: 10, uv: [.68, .09, .93, 1] }, { k: 'R', nu: 8, nv: 10, uv: [.68, .09, .93, 1] }], M);
 }
 /** The tablecloth: everybody's name on it, and the hour. It can be read from both sides, the ink has gone through. `none` stands where nobody wrote anything. */
-export function clothSheet(S, L, none = 'Thursdays') {
-  const n = Math.min(22, Math.max(9, L.length)), at = Math.round(n * .66), map = drawn(512, 512, (g, w, h) => { g.fillStyle = '#cbbd9c'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(120,44,30,.28)'; g.lineWidth = 3; for (let i = 0; i <= 12; i++) { const q = i / 12 * w; g.beginPath(); g.moveTo(q, 0); g.lineTo(q, h); g.moveTo(0, q); g.lineTo(w, q); g.stroke(); } weave(g, w, h, .14); for (const [x, y, r, c] of [[400, 90, 70, '110,22,12'], [80, 390, 54, '96,52,20'], [250, 470, 40, '96,52,20']]) { const q = g.createRadialGradient(x, y, r * .3, x, y, r); q.addColorStop(0, `rgba(${c},.32)`); q.addColorStop(.85, `rgba(${c},.26)`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(0, 0, w, h); } const H = (h - 40) / n; g.fillStyle = '#24140c'; g.textBaseline = 'middle'; for (let i = 0; i < n; i++) { const y = 20 + H * (i + .5), p = i === at ? null : L[i > at ? i - 1 : i]; g.save(); g.translate(24, y); g.rotate(((i * 37) % 7 - 3) * .004); if (i === at) { g.font = `700 ${Math.min(30, H * .8)}px Cinzel, serif`; g.fillText(none, 0, 0); g.fillRect(230, H * .3, 230, 2); } else if (p) { g.font = `700 ${Math.min(28, H * .76)}px Cinzel, serif`; g.fillText(String(p.name).slice(0, 18), 0, 0, 280); g.font = `italic ${Math.min(22, H * .62)}px serif`; g.fillText(String(p.hour || '').slice(0, 26), 296, 0, 180); } g.restore(); } });
+export function clothSheet(S, L, none = 'Thursdays', linen) {
+  const n = Math.min(22, Math.max(9, L.length)), at = Math.round(n * .66), map = fabric(linen, '#cbbd9c', (g, w, h) => { const H = (h - 40) / n; g.fillStyle = '#24140c'; g.textBaseline = 'middle'; for (let i = 0; i < n; i++) { const y = 20 + H * (i + .5), p = i === at ? null : L[i > at ? i - 1 : i]; g.save(); g.translate(24, y); g.rotate(((i * 37) % 7 - 3) * .004); if (i === at) { g.font = `700 ${Math.min(30, H * .8)}px Cinzel, serif`; g.fillText(none, 0, 0); g.fillRect(230, H * .3, 230, 2); } else if (p) { g.font = `700 ${Math.min(28, H * .76)}px Cinzel, serif`; g.fillText(String(p.name).slice(0, 18), 0, 0, 280); g.font = `italic ${Math.min(22, H * .62)}px serif`; g.fillText(String(p.hour || '').slice(0, 26), 296, 0, 180); } g.restore(); } });
   const M = surface(new THREE.MeshStandardMaterial({ map, roughness: .95, metalness: 0, emissive: '#ffd9a0', emissiveMap: map, emissiveIntensity: 0, side: THREE.FrontSide }), {}); return new Sheet(S, [{ k: 'his', nu: 14, nv: 12, uv: [0, 0, 1, 1] }, { k: 'ours', nu: 14, nv: 12, uv: [1, 0, 0, 1], back: true }], M);
 }
 

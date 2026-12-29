@@ -4,6 +4,7 @@ Asked for on 29 December 2026: *"Delete ALL the animations from all 20 character
 
 **Settled with the owner**
 - The archives hold 84 clips that can be used (no bow, no spear, no staff, nothing for two weapons); the heroes have 573 named moves, 720 skills (36 each) and 40 signs. Legs, hips and trunk come out of UAL wherever a clip fits, cut and timed for each hero alone; arms and weapons are posed anew for each move; what UAL has nothing for is written from zero. No KayKit, no Mesh2Motion, no Mixamo, nothing of the old files.
+- **The archives' clips are the main source and the measure of style** (the owner, 29 December: "use the animations as the main source and reference point for style and what not"); articles only help with timing and with weapons the archives do not have ([`weapons_in_motion.md`](../research/weapons_in_motion.md), "What comes first").
 - Women: **Ranger, Rogue, Dragon Knight, Carrion Witch, Boomerang Knight.** The archives have no clips of their own for women (the README of the Female Mannequin says so): theirs are laid on her bones and get a bearing of their own (width of the stand, hips, shoulders, stride). No woman shares a stand, walk or run with a man. The other fifteen are men.
 - Order: the **Barbarian** whole, all three critics at 8.0 or more, then **stop and show him**. The other nineteen after the owner's word.
 - Checks: sixteen views in Blender, three critics who see pictures only, and every test of the hero list in the owner's brief.

@@ -88,8 +88,115 @@ function validProgress(object $h,object $was,int $elapsed):bool {
     foreach ($h->gear as $item) if ($item!==null && (!is_object($item)||!is_int($item->q??null)||$item->q<0||$item->q>6)) return false;
     return true;
 }
+// Credentials attach to the original email-derived uid. Verified setup is a
+// short-lived, single-use capability distinct from every gameplay session.
+function passwordSpec():array {
+    return defined('PASSWORD_ARGON2ID') ?
+        [PASSWORD_ARGON2ID,['memory_cost'=>19456,'time_cost'=>2,'threads'=>1]] :
+        [PASSWORD_BCRYPT,['cost'=>12]];
+}
+function passwordInput(string $password, string $algo):string {
+    // PHP bcrypt limits inputs to 72 bytes. Bind the whole password on hosts
+    // without Argon2id, using a separate domain from the account identifier.
+    if ($algo!==PASSWORD_BCRYPT) return $password;
+    $seed=run('SELECT seed FROM settings WHERE id=1')->fetchColumn();
+    return base64_encode(hash_hmac('sha384',"v2-password\0".$password,$seed,true));
+}
+function makePassword(string $password):string {
+    [$algo,$options]=passwordSpec();
+    return password_hash(passwordInput($password,$algo),$algo,$options);
+}
+function deviceCookie(?string $value):void {
+    $age=$value===null?0:2592000;
+    header('Set-Cookie: __Host-v2remember='.($value??'').'; Path=/; Max-Age='.$age.'; Secure; HttpOnly; SameSite=None; Partitioned');
+}
+function forgetDevice(string $id):void {
+    run('UPDATE accounts SET lease=NULL,until=0 WHERE lease IN (SELECT sid FROM device_sessions WHERE device=?)',$id);
+    run('DELETE FROM sessions WHERE id IN (SELECT sid FROM device_sessions WHERE device=?)',$id);
+    run('DELETE FROM devices WHERE id=?',$id);
+}
+// Caller holds BEGIN IMMEDIATE. The browser cannot read the persistent cookie.
+function issueSession(string $uid,string $username,bool $remember=false,?array $device=null):never {
+    global $db,$now;
+    $session=secret(); $sid=hash('sha256',$session);
+    $reply=['session'=>$session,'username'=>$username];
+    if ($remember) {
+        $raw=secret();
+        $device=['id'=>secret(),'expires'=>$now+2592000];
+        run('INSERT INTO devices VALUES(?,?,?,?)',$device['id'],$uid,hash('sha256',$raw),$device['expires']);
+        $reply['device']=$device['id'];
+    }
+    $expires=min($now+43200,$device['expires']??PHP_INT_MAX);
+    run('INSERT INTO sessions VALUES(?,?,?)',$sid,$uid,$expires);
+    if ($device) run('INSERT INTO device_sessions VALUES(?,?)',$sid,$device['id']);
+    $db->exec('COMMIT');
+    if ($remember) deviceCookie($raw);
+    reply($reply);
+}
+function credentials(string $action,array $m):never {
+    global $db,$now,$origin;
+    if ($action==='resume') {
+        $cookie=$_COOKIE['__Host-v2remember']??null;
+        if (!$origin||!key48($cookie)||!key48($m['device']??null)) fail(401,'Sign in again.');
+        $db->exec('BEGIN IMMEDIATE');
+        $device=run('SELECT d.*,c.username FROM devices d JOIN credentials c ON c.uid=d.uid
+          WHERE d.id=? AND d.digest=? AND d.expires>?',$m['device'],hash('sha256',$cookie),$now)->fetch();
+        if (!$device) fail(401,'Sign in again.');
+        if (($m['check']??false)===true) { $db->exec('COMMIT'); reply(['ok'=>true]); }
+        issueSession($device['uid'],$device['username'],false,$device);
+    }
+    $name=$m['username']??null;
+    $pass=$m['password']??null;
+    if (!is_string($name)||!preg_match('/^[A-Za-z0-9_]{3,24}$/D',$name))
+        fail(400,'Use 3–24 letters, numbers or underscores for your username.');
+    if (!is_string($pass)||strlen($pass)>512||str_contains($pass,"\0")||!preg_match('/^.{15,128}$/usD',$pass))
+        fail(400,'Use 15–128 characters for your password.');
+    $remember=($m['remember']??false)===true;
+    if ($action==='login') {
+        limitHits('login/'.$_SERVER['REMOTE_ADDR'],600,40);
+        limitHits('login-name/'.strtolower($name),600,15);
+        $c=run('SELECT * FROM credentials WHERE username=?',$name)->fetch();
+        // Keep password work outside the database write lock.
+        if (!$c) { makePassword($pass); fail(403,'Incorrect username or password.'); }
+        $algo=password_get_info($c['password'])['algo'];
+        if (!$algo || !password_verify(passwordInput($pass,$algo),$c['password'])) fail(403,'Incorrect username or password.');
+        $db->exec('BEGIN IMMEDIATE');
+        if (!run('SELECT 1 FROM credentials WHERE uid=? AND password=?',$c['uid'],$c['password'])->fetchColumn())
+            fail(403,'Sign in again with your new password.');
+        issueSession($c['uid'],$c['username'],$remember);
+    }
+    $setup=$m['setup']??null;
+    if (!key48($setup)) fail(403,'Verify your email first.');
+    $proof=hash('sha256',$setup);
+    limitHits('setup/'.$_SERVER['REMOTE_ADDR'],600,24);
+    $uid=run('SELECT uid FROM setups WHERE proof=? AND expires>?',$proof,$now)->fetchColumn();
+    if (!$uid) fail(403,'Verification expired. Request another code.');
+    if (trim($pass)==='' || strcasecmp(trim($pass),$name)===0 ||
+        in_array(strtolower(trim($pass)),['password1234567','123456789012345','1234567890123456','qwertyuiopasdfgh','passwordpassword'],true))
+        fail(400,'Choose a less predictable password.');
+    $digest=makePassword($pass);
+    $db->exec('BEGIN IMMEDIATE');
+    if (!run('DELETE FROM setups WHERE uid=? AND proof=? AND expires>?',$uid,$proof,time())->rowCount())
+        fail(403,'Verification expired. Request another code.');
+    if ($action==='register') {
+        if (!run('INSERT OR IGNORE INTO credentials VALUES(?,?,?)',$uid,$name,$digest)->rowCount()) {
+            $db->exec('ROLLBACK');
+            fail(409,'Username already in use. Choose another or recover your account.');
+        }
+    } elseif (!run('UPDATE credentials SET password=? WHERE uid=? AND username=?',$digest,$uid,$name)->rowCount()) {
+        $db->exec('ROLLBACK');
+        fail(409,'Verify your email again before resetting your password.');
+    }
+    run('DELETE FROM challenges WHERE uid=?',$uid);
+    run('DELETE FROM sessions WHERE uid=?',$uid);
+    run('DELETE FROM devices WHERE uid=?',$uid);
+    run('UPDATE accounts SET lease=NULL,until=0 WHERE uid=?',$uid);
+    issueSession($uid,$name,$remember);
+}
+
 function playerAPI(string $action,array $m,string $raw):void {
     global $db,$now;
+    if (in_array($action,['login','register','reset','resume'],true)) credentials($action,$m);
     if ($action==='request') {
         $email=$m['email']??null;
         if (!is_string($email)||strlen($email)>254||!filter_var($email,FILTER_VALIDATE_EMAIL)||preg_match('/[\r\n]/',$email))
@@ -132,6 +239,17 @@ function playerAPI(string $action,array $m,string $raw):void {
         $uid=$c['uid']; $session=secret();
         run('DELETE FROM challenges WHERE uid=?',$uid);
         run('INSERT OR IGNORE INTO accounts(uid) VALUES(?)',$uid);
+        $username=run('SELECT username FROM credentials WHERE uid=?',$uid)->fetchColumn();
+        if (($m['setup']??false)===true) {
+            $proof=secret();
+            run('INSERT OR REPLACE INTO setups VALUES(?,?,?)',$uid,hash('sha256',$proof),$now+600);
+            $db->exec('COMMIT');
+            reply(['setup'=>$proof,'username'=>$username?:null]);
+        }
+        if ($username!==false) {
+            $db->exec('COMMIT');
+            fail(403,'Reload to sign in with your username and password.');
+        }
         run('INSERT INTO sessions VALUES(?,?,?)',hash('sha256',$session),$uid,$now+43200);
         $db->exec('COMMIT');
         reply(['session'=>$session]);
@@ -142,8 +260,17 @@ function playerAPI(string $action,array $m,string $raw):void {
     if (!$uid) fail(401,'Your session ended. Sign in again.');
     if (in_array($action,['create','join'],true)) return;
     if ($action==='logout') {
+        $db->exec('BEGIN IMMEDIATE');
+        $device=run('SELECT device FROM device_sessions WHERE sid=?',$sid)->fetchColumn();
+        if ($device) {
+            $raw=$_COOKIE['__Host-v2remember']??'';
+            if (key48($raw) && run('SELECT 1 FROM devices WHERE id=? AND digest=?',$device,hash('sha256',$raw))->fetchColumn())
+                deviceCookie(null);
+            forgetDevice($device);
+        }
         run('UPDATE accounts SET lease=NULL,until=0 WHERE uid=? AND lease=?',$uid,$sid);
         run('DELETE FROM sessions WHERE id=?',$sid);
+        $db->exec('COMMIT');
         reply([]);
     }
     if ($action==='backup') {
@@ -218,8 +345,9 @@ if ($origin!=='') {
     if (!in_array($origin,['https://agilancer.github.io','https://velscour.com','https://www.velscour.com'],true))
         fail(403,'Unsupported origin.');
     header('Access-Control-Allow-Origin: '.$origin);
+    header('Access-Control-Allow-Credentials: true');
 }
-if ($_SERVER['REQUEST_METHOD']==='GET') reply(['service'=>'Velscour 2','version'=>3]);
+if ($_SERVER['REQUEST_METHOD']==='GET') reply(['service'=>'Velscour 2','version'=>4]);
 if ($_SERVER['REQUEST_METHOD']!=='POST') fail(405,'POST required.');
 if (($_SERVER['CONTENT_LENGTH']??0)>8500000) fail(413,'Request too large.');
 $raw=file_get_contents('php://input',false,null,0,8500001);
@@ -229,7 +357,7 @@ if (!is_array($m) || !is_string($m['action']??null)) fail(400,'Invalid request.'
 $action=$m['action'];
 $code=$m['code']??'';
 if ($action!=='backup' && strlen($raw)>1650000) fail(413,'Request too large.');
-$player=in_array($action,['verify','request','logout','roster','download','backup','start','save','rename','release'],true);
+$player=in_array($action,['login','register','reset','resume','verify','request','logout','roster','download','backup','start','save','rename','release'],true);
 if (!$player && $action!=='list' && (!is_string($code)||!preg_match('/^[A-HJ-NP-Z2-9]{8}$/D',$code))) fail(400,'Enter the eight-character party code.');
 try {
     umask(0077);
@@ -263,6 +391,19 @@ try {
         run('INSERT OR IGNORE INTO settings VALUES(1,?)',secret());
         $db->exec('COMMIT');
     }
+    // Additive upgrade. Existing email identities, seed and all saves stay in place.
+    if ((int)$db->query('PRAGMA user_version')->fetchColumn()===2) {
+        $db->exec("BEGIN IMMEDIATE;
+          CREATE TABLE IF NOT EXISTS credentials(uid TEXT PRIMARY KEY REFERENCES accounts(uid),username TEXT UNIQUE COLLATE NOCASE,password TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS setups(uid TEXT PRIMARY KEY REFERENCES accounts(uid),proof TEXT UNIQUE,expires INTEGER);
+          CREATE TABLE IF NOT EXISTS devices(id TEXT PRIMARY KEY,uid TEXT REFERENCES credentials(uid),digest TEXT,expires INTEGER);
+          CREATE TABLE IF NOT EXISTS device_sessions(sid TEXT PRIMARY KEY REFERENCES sessions(id) ON DELETE CASCADE,
+            device TEXT REFERENCES devices(id) ON DELETE CASCADE);
+          CREATE INDEX IF NOT EXISTS device_links ON device_sessions(device);
+          CREATE INDEX IF NOT EXISTS login_devices ON devices(uid);
+          CREATE INDEX IF NOT EXISTS login_sessions ON sessions(uid);
+          PRAGMA user_version=3; COMMIT;");
+    }
     $now=time();
     // Deferred cleanup also runs when a host vanishes or nobody creates a room.
     if ($action==='create' || random_int(1,500)===1) {
@@ -270,6 +411,8 @@ try {
         run('DELETE FROM limits WHERE expires<?',$now);
         run('DELETE FROM sessions WHERE expires<?',$now);
         run('DELETE FROM challenges WHERE expires<?',$now);
+        run('DELETE FROM setups WHERE expires<?',$now);
+        run('DELETE FROM devices WHERE expires<?',$now);
     }
     if ($player || $action==='create' || $action==='join') playerAPI($action,$m,$raw);
     if ($action==='list') {

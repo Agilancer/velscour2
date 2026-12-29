@@ -42,7 +42,7 @@ curl -sS -i -H "Origin: $origin" -H 'Content-Type: text/plain;charset=UTF-8' \
 | Check | Expected result | What it proves |
 | --- | --- | --- |
 | Landing page | Instructions and a link ending in `/velscour2/#online` | Correct path and static entry page |
-| Service GET | HTTP 200, `Velscour 2`, API version 3 | PHP is executing. This path skips SQLite. |
+| Service GET | HTTP 200, `Velscour 2`, API version 4 | PHP is executing. This path skips SQLite. |
 | Directory POST | HTTP 200, `rooms` array and allowed origin matching GitHub Pages | Database opens, directory query works and cross-origin response is enabled. |
 | Anonymous roster | HTTP 401, sign-in required | The account handler rejects anonymous reads. |
 | Game | Title has both multiplayer modes. The [service client](https://agilancer.github.io/velscour2/src/lan/service.js) targets IONOS. | The game deployment contains the intended client. |
@@ -51,13 +51,15 @@ An empty public room list is normal. Never publish private request bodies or a c
 
 ## Data inventory
 
-Service GET version **3** and SQLite `PRAGMA user_version` **2** describe different things. A fresh database creates schema 1 for room tables, then schema 2 for accounts on the first valid database request. The seed is generated when creating schema 2. Preserve it for the lifetime of the accounts.
+Service GET version **4** and SQLite `PRAGMA user_version` **3** describe different things. A fresh database creates schema 1 for room tables, then schema 2 for accounts and schema 3 for login credentials and remembered devices on the first valid database request. The schema 2 to 3 upgrade adds tables and indexes without rewriting heroes or changing the seed. The seed is generated when creating schema 2. Preserve it for the lifetime of the accounts.
 
 | Tables | Contents | Recovery implications |
 | --- | --- | --- |
 | `settings` | Private seed for stable account IDs | Essential. A new seed makes existing accounts unreachable by email. |
 | `accounts` | Account ID, revision, shared chest, encrypted offline backup, backup timestamp, active lease and save receipt | Restore together with heroes and settings from the same snapshot. |
 | `heroes` | Owned slot, online hero JSON, update time | Contains progress and character names. Keep it private. |
+| `credentials` | Unique username and password hash tied to the original account | Keep with the account seed, heroes and shared chest. Preserve PHP support for the stored algorithms. |
+| `devices`, `device_sessions` and `setups` | Remembered-device digests, linked sessions and short-lived email setup grants | Revoke stale grants and device links after a security incident. Never publish cookie values. |
 | `sessions` and `challenges` | Hashed login records, expiry and attempts | Treat as sensitive. Expired records can remain until cleanup. |
 | `games` and `pipes` | Room capabilities, password verifiers, directory state, latest relay packets and timestamps | Transient and sensitive. Closing a game cascades to pipes. Never promise to resume a party after recovery. |
 | `limits` | Request counters and expiry | Fixed-window abuse controls. A shared IP can affect several players. |
@@ -91,7 +93,7 @@ with closing(sqlite3.connect(source.as_uri() + '?mode=ro', uri=True)) as src:
             raise SystemExit('Snapshot failed integrity check')
         if copy.execute('PRAGMA foreign_key_check').fetchone():
             raise SystemExit('Snapshot contains a broken foreign key')
-        if copy.execute('PRAGMA user_version').fetchone()[0] != 2:
+        if copy.execute('PRAGMA user_version').fetchone()[0] != 3:
             raise SystemExit('Unexpected schema version for this release')
         if copy.execute('SELECT count(*) FROM settings WHERE id=1 AND length(seed)=48').fetchone()[0] != 1:
             raise SystemExit('Missing account seed')
@@ -108,13 +110,13 @@ A failed run can leave an incomplete destination. Quarantine it and use a fresh 
 1. Use a private test environment with outbound mail disabled or redirected to a local test mailbox. Use synthetic records for routine drills. Never commit a production copy, seed or mail log.
 2. Restore into a new, empty private directory beside the test document root. Keep the source snapshot untouched. Do not combine database files with journal files from another generation.
 3. Run the integrity, foreign-key, seed and orphan checks above. Compare aggregate account and hero counts with the expected snapshot. A structurally healthy database can still be the wrong snapshot.
-4. With a known test account, verify that the same email finds the same online hero and chest, an encrypted offline backup downloads, and another account cannot open the slot. Save a small change, release and reopen. Confirm the expected revision and progress. Use [the isolated fixture](../../tools/online/fixture.mjs) as the local layout reference.
-5. A backup can contain active sessions, challenges, rooms and leases as of its timestamp. For a live recovery, invalidate obsolete authentication and room state under a reviewed maintenance plan before accepting traffic. Preserve account identifiers, player data and revision history. Require fresh sign-in and party creation.
+4. With a known test account, verify that the same username and password find the same online hero and chest, an encrypted offline backup downloads, and another account cannot open the slot. Save a small change, release and reopen. Confirm the expected revision and progress. Use [the isolated fixture](../../tools/online/fixture.mjs) as the local layout reference.
+5. A backup can contain active sessions, remembered devices, setup grants, challenges, rooms and leases as of its timestamp. For a live recovery, invalidate obsolete authentication and room state under a reviewed maintenance plan before accepting traffic. Preserve account identifiers, player data and revision history. Require fresh sign-in and party creation.
 
 ### If a release fails
 
 - **Bad client, healthy data** — revert the affected client changes through GitHub, wait for Pages, then check a fresh tab and an existing browser profile.
-- **Bad PHP, compatible schema** — restore the previous known-good PHP and landing files in the multiplayer directory only. Repeat the smoke checks. Preserve current saves.
+- **Bad PHP, compatible schema** — avoid reverting password-enabled accounts to an email-only authentication policy. Roll forward an authentication fix where necessary. Otherwise restore the previous known-good PHP and landing files in the multiplayer directory only. Repeat the smoke checks. Preserve current saves.
 - **Possible corruption or wrong database** — stop writes, retain the current state privately and compare the document root, seed continuity and schema before considering restoration. Restoring an older database can lose newer progress for every player. Confirm the recovery point and loss window before any replacement. Restore in a clean directory, verify, then reopen writes.
 
 ## Incident checklist
@@ -123,6 +125,7 @@ A failed run can leave an incomplete destination. Quarantine it and use a fresh 
 | --- | --- | --- |
 | GET works, POST returns 503 | Writable private parent, SQLite extension, disk, schema and locks | Check restricted host logs. The service hides exceptions. Do not delete the database to force recreation. |
 | Sign-in accepted but no message | Sender domain, spam folder, recipient spelling, queue and delivery settings | PHP mail acceptance confirms handoff only. Preserve the matching From and envelope sender at `noreply@velscour.com`. Observe cooldowns. Never ask a player to send their PIN. |
+| Browser forgets login | Device cookie settings and opt-in on a personal device | Check the exact allowed origin and credentialed responses. A browser can block the cross-site cookie. Offer password autofill. Never store passwords in local storage. |
 | Browser reports a connection error | Exact HTTPS endpoint, origin, redirects, response type and certificate | Compare the directory smoke check with the page’s origin. Avoid wildcard CORS or exposing credentials in logs. |
 | Everyone appears to have a new account | Document root or seed changed | Pause writes. Locate the matching original snapshot and database before creating new accounts. |
 | One person sees old progress | Account, local versus online roster, tab and lease | Ask them to finish the other session and reopen the roster. Preserve any unsaved tab until they understand reload loss. |

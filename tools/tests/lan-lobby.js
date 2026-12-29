@@ -31,11 +31,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
       await p.click(online?'[data-mode=online]':'[data-mode=lan]');
       if (online) {
         const email=(mobile?'guest':'host')+'@example.invalid';
-        await p.fill('dialog .email',email);
-        await p.click('dialog .submit');
-        await p.waitForSelector('dialog .otp');
-        await p.fill('dialog .otp',site.pin(email));
-        await p.click('dialog .submit');
+        await (await import('../online/browser.mjs')).register(p,site,email);
         await p.waitForSelector('dialog .solo');
         console.log(mobile?'Guest signed in':'Host signed in');
       }

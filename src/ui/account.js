@@ -1,43 +1,116 @@
-import { api, signedIn } from '../lan/service.js';
+import { api, restoreDevice, playerName } from '../lan/service.js';
 import { Roster, restore } from './roster.js';
 import { dialog } from './storage.js';
 import { seal, unseal } from './vault.js';
 
+// Separate real forms keep password managers from confusing codes, party
+// passwords and backup passphrases with the player's account credentials.
 function signIn() {
-  const d=dialog('Online heroes',`
-    <p>Play solo or join a party with a separate online hero. New Game, Continue and local network games use your offline heroes.</p>
-    <p>Enter your email to sign in or create a free account. We’ll send a one-time code. Your email stays private.</p>
-    <input class="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" inputmode="email" maxlength="254" required>
-    <input class="otp" type="text" aria-label="Sign-in code" placeholder="8-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" hidden>
-    <button class="act submit">Email me a code</button>
-    <button class="act dim change" hidden>Change email or resend</button>`);
-  const q=s=>d.querySelector(s),email=q('.email'),otp=q('.otp'),submit=q('.submit'),change=q('.change'),note=q('[role=status]');
-  let challenge;
+  const d=dialog('Online heroes','<div class="auth"></div>');
+  d.classList.add('v2auth');
+  const q=s=>d.querySelector(s),box=q('.auth'),note=q('[role=status]'),cancel=q('.cancel');
+  const manager=typeof window.PasswordCredential==='function' && !!navigator.credentials?.store;
+  let mode,challenge,setup='',known='',email='',busy=false;
+  const emailStep=()=>mode==='email'||mode==='code';
+  function show(next) {
+    mode=next;
+    const login=mode==='login',reset=mode==='reset';
+    const title={login:'Sign in',email:'Verify your email',code:'Check your email',register:'Create your login',reset:'Reset password'}[mode];
+    q('h2').textContent=title;
+    d.setAttribute('aria-label',title);
+    note.textContent='';
+    if (emailStep()) {
+      const code=mode==='code';
+      box.innerHTML=`<p></p>
+        <form method="post">
+          ${code?'<input class="otp" name="code" type="text" aria-label="Verification code" placeholder="8-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>':
+          '<input class="email" name="email" type="email" aria-label="Email address" placeholder="Email address" autocomplete="email" inputmode="email" maxlength="254" required>'}
+          <button class="act submit" type="submit">${code?'Verify email':'Email me a code'}</button>
+        </form>
+        ${code?'<button class="authLink change" type="button">Change email or resend</button>':''}`;
+      q('.auth p').textContent=code?'Enter the code sent to '+email+'. It expires in 10 minutes. Check spam if it hasn’t arrived.':
+        'Use your original email to keep your heroes or recover your login. New players can use any email they own.';
+      if (code) q('.change').onclick=()=>show('email');
+      else q('.email').value=email;
+    } else {
+      box.innerHTML=`<p>${login?'Play solo or join a party with your online heroes.':reset?
+        'This is your username. Set a new password to sign out other devices. Your heroes stay on your account.':
+        'Email verified. Your existing heroes and backups stay on this account.'}</p>
+        <form id="v2-${mode}" method="post" autocomplete="on">
+          <label>Username<input class="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"
+            maxlength="24" required ${reset?'readonly':''} placeholder="${login?'Username':'3–24 letters, numbers or _'}"></label>
+          <label>${login?'Password':'New password'}<input class="password" type="password" name="password"
+            autocomplete="${login?'current-password':'new-password'}" required placeholder="${login?'Password':'15–128 characters'}"></label>
+          ${login?'':'<label>Confirm password<input class="confirm" type="password" name="confirm" autocomplete="new-password" placeholder="Repeat password" required></label>'}
+          <label class="choice"><input type="checkbox" class="remember">Keep me signed in for 30 days</label>
+          ${manager?'<label class="choice"><input type="checkbox" class="manager">Save login with my browser</label>':
+            '<p class="hint">Use your browser’s password manager to save this login.</p>'}
+          <button class="act submit" type="submit">${login?'Sign in':reset?'Reset and sign in':'Create login and play'}</button>
+        </form>
+        ${login?`<button class="act dim create" type="button">Create account</button>
+          <button class="authLink upgrade" type="button">Played with an email code? Set up your login</button>
+          <button class="authLink recover" type="button">Forgot username or password?</button>`:''}`;
+      q('.username').value=known;
+      if (login) for(const el of box.querySelectorAll('.create,.upgrade,.recover')) el.onclick=()=>show('email');
+    }
+    cancel.textContent=login?'Back':'Back to sign in';
+    d.scrollTop=0;
+    if (!login) q('input:not([readonly])')?.focus({preventScroll:true});
+  }
+  function lock(on) {
+    busy=on;
+    for(const el of d.querySelectorAll('button')) el.disabled=on;
+    for(const el of box.querySelectorAll('input')) el.readOnly=on || (mode==='reset' && el.classList.contains('username'));
+  }
   return new Promise(resolve=>{
-    d.onclose=()=>resolve(false);
-    change.onclick=()=>{
-      challenge=null; email.disabled=false; otp.value=''; otp.hidden=change.hidden=true;
-      submit.textContent='Email me a code';note.textContent='';email.focus();
-    };
-    submit.onclick=async()=>{
-      if (!challenge && !email.reportValidity()) return;
-      if (challenge && !/^\d{8}$/.test(otp.value)) { note.textContent='Enter all eight digits.'; return; }
-      email.disabled=submit.disabled=change.disabled=true;
-      note.textContent=challenge?'Signing in…':'Sending your code…';
+    d.onclose=()=>resolve(null);
+    d.oncancel=e=>{if (busy) e.preventDefault();};
+    cancel.onclick=()=>{if (mode==='login') d.close(); else show('login');};
+    box.onsubmit=async e=>{
+      e.preventDefault();
+      if (busy) return;
+      lock(true);
       try {
-        if (!challenge) {
-          ({challenge}=await api('request',{email:email.value.trim()}));
-          note.textContent='Check your inbox and spam folder. Your code expires in 10 minutes.';
-          otp.hidden=change.hidden=false; submit.textContent='Sign in'; otp.focus();
-        } else {
-          await api('verify',{challenge,pin:otp.value});
-          if (!d.open) { await api('logout'); return; }
-          resolve(true); d.close();
+        if (mode==='email') {
+          email=q('.email').value.trim();
+          note.textContent='Sending your code…';
+          ({challenge}=await api('request',{email}));
+          if (d.open) show('code');
+          return;
         }
-      } catch(e) { note.textContent=e.message; }
-      finally { email.disabled=!!challenge; submit.disabled=change.disabled=false; }
+        if (mode==='code') {
+          const pin=q('.otp').value.trim();
+          if (!/^\d{8}$/.test(pin)) throw Error('Enter all eight digits.');
+          note.textContent='Checking your code…';
+          const result=await api('verify',{challenge,pin,setup:true});
+          if (!result.setup) throw Error('Reload the game and try again.');
+          setup=result.setup; known=result.username||'';
+          if (d.open) show(known?'reset':'register');
+          return;
+        }
+        const username=q('.username').value.trim(),password=q('.password').value;
+        const remember=q('.remember').checked,save=q('.manager')?.checked;
+        if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) throw Error('Use 3–24 letters, numbers or underscores for your username.');
+        if (mode!=='login') {
+          if ([...password].length<15 || [...password].length>128) throw Error('Use 15–128 characters for your password.');
+          if (password!==q('.confirm').value) throw Error('The passwords differ. Try again.');
+        }
+        note.textContent='Signing in…';
+        const result=await api(mode,{username,password,remember,setup:mode==='login'?undefined:setup});
+        if (save) {
+          try {
+            const cred=new window.PasswordCredential({id:result.username,password});
+            navigator.credentials.store(cred).catch(()=>{});
+          } catch {}
+        }
+        resolve({notice:result.notice});
+        d.close();
+      } catch(err) {
+        note.textContent=err.message;
+        note.scrollIntoView({block:'nearest'});
+      } finally { lock(false); }
     };
-    d.onkeydown=e=>{if (e.key==='Enter' && e.target.matches('input')) {e.preventDefault();submit.click();}};
+    show('login');
   });
 }
 
@@ -142,11 +215,12 @@ class OnlineRoster extends Roster {
 }
 export async function account(app) {
   if (!window.isSecureContext) throw Error('Open the secure GitHub Pages game to play online.');
-  if (!signedIn() && !await signIn()) return null;
+  const auth=await restoreDevice()?{}:await signIn();
+  if (!auth) return null;
   const d=dialog('Online heroes','<p>Loading your online heroes…</p>');
   try {
     const data=await api('roster');
-    return d.open?new OnlineRoster(app,data):null;
+    return d.open?Object.assign(new OnlineRoster(app,data),{username:playerName(),notice:auth.notice}):null;
   } finally { d.close(); }
 }
 export const logout=()=>api('logout');

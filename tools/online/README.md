@@ -15,7 +15,7 @@ php -l tools/online/index.php
 node --test tools/online/*.test.mjs
 ```
 
-The [fixture](fixture.mjs) starts a local PHP server with a disposable database and local mail capture. [Account tests](account.test.mjs) cover sign-in and saves. [Channel tests](channel.test.mjs) exercise packet delivery. The [eight-seat example](eight.test.mjs) assembles a full relay party and checks guest recovery. None belongs in the live web directory.
+The [fixture](fixture.mjs) starts a local PHP server with a disposable database and local mail capture. [Account tests](account.test.mjs) cover sign-in and saves. [Channel tests](channel.test.mjs) exercise packet delivery. [Password tests](password.test.mjs) cover migration, login, cookies and recovery. The [eight-seat example](eight.test.mjs) assembles a full relay party and checks guest recovery. None belongs in the live web directory.
 
 ## Reference
 

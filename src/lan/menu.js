@@ -130,6 +130,12 @@ export async function lobby(app,proceed,returning,code=null,online=false) {
   }
   if (desktop) q('.host').onclick=()=>connect(true);
   if (online) {
+    if (remote.username) {
+      const name=document.createElement('p');
+      name.className='v2hint'; name.textContent='Signed in as '+remote.username;
+      d.insertBefore(name,q('.backups').parentNode);
+    }
+    if (remote.notice) status.textContent=remote.notice;
     q('.solo').onclick=()=>{
       app.useRoster(remote); committed=true; d.close(); proceed(returning?'load':'new');
     };

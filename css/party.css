@@ -67,3 +67,17 @@
 .v2panel [role=status] { user-select:text; -webkit-user-select:text; }
 .partyBadge.v2selecting { top:calc(var(--st) + 4px); max-width:34vw; padding:3px 10px; line-height:1.2; }
 @media(max-width:780px) { .partyBadge.v2selecting { font-size:13px; padding:1px 3px; } }
+
+.v2auth .auth { font-size:18px; }
+.v2auth label { display:block; text-align:left; color:var(--bone); font-size:16px; }
+.v2auth .choice { display:flex; align-items:center; gap:10px; min-height:42px; color:var(--ink); }
+.v2auth .choice input { width:20px; height:20px; min-height:0; margin:0; accent-color:#9c2922; }
+.v2auth .authLink { min-height:40px; width:100%; color:var(--gold); font-size:17px; text-decoration:underline; text-underline-offset:3px; }
+.v2auth .hint,.v2auth [role=status] { font-size:16px; }
+.v2auth .otp { font:600 20px/1.4 monospace; letter-spacing:.12em; text-align:center; }
+.v2auth button:focus-visible,.v2auth input:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
+@media (max-height:510px) and (orientation:landscape) {
+  .v2auth { width:min(650px,calc(100vw - var(--sl) - var(--sr) - 12px)); }
+  .v2auth #v2-login { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px; }
+  .v2auth #v2-login .submit,.v2auth #v2-login .hint { grid-column:1/-1; }
+}

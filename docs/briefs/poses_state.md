@@ -133,11 +133,45 @@ Not green: Necromancer's leap bends the left ankle to 43 degrees for .13 s; `doo
 
 ## Vampire, Carrion Witch, Monk, Ninja, Bard, 28 December 2026: all twenty are done
 
-Written from nothing; `anew.mjs` finds nothing old under any. **Next: foes, guardians, company, townspeople, beasts (`poses/foes.md`), then the open faults below and the two critics.**
+Written from nothing; `anew.mjs` finds nothing old under any. **Next: foes, guardians, company, townspeople, beasts (`poses/foes.md`), then the two critics.**
 
 - **Bard:** the lute hangs on his breast and the left hand never leaves its neck, so `u()` is called with `lute: true`: the right arm is told by the breast, not by the floor.
 - **Ninja:** the scabbard across his back and his walk with it are the `peace` block of his own file. Forget it, and he goes about in town with the sword drawn.
 - **Monk:** a recorded kick must be played at about the speed it was kicked, else the foot lands after the hit.
 - **`rig.js`, layers:** what a deed tells an arm now takes exactly the room its own recording made (`over`). Before, half-way through a fade a quarter of the raw recorded arm showed, and blades swerved up to 60 degrees for .05 s at the start and end of every deed. Compared over the other fifteen: weapons through their owner 26 to 21, ways home smoother or the same nearly everywhere, ankles unchanged.
 
-Not green: Ninja, `weight`: two blows brought home too fast (swing3 48, swing1 43 m/s, limit 34); `ankles`: Backflip Scatter 72 degrees sideways for .13 s, the great stroke's right boot trembles; four wrists of 65; one seam 47 cm. Monk: Dragon Strike's right boot twisted for .12 s, the leap's left ankle 45 degrees, three trembling boots, the staff passes the book in 6 of 72 moves, one seam 43 cm. Vampire: blade and cup touch in 7 of 75 moves (in some they are meant to). Bard: Swashbuckle's boot trembles, one seam 28 cm. Death Knight, new since the mixing: the slab touches the trunk at the start of Pestilence (.23 s) and Icebound Fortitude (.07 s). No critic has judged any of it.
+What was not green then is cured or listed in the next chapter.
+
+## The faults of all twenty, 28 December 2026 (branch `claude/pose-faults`)
+
+The owner: "Fix the faults and make sure you wrote detailed handoff notes and wired everything in". Every motion test was run over all twenty, each fault traced picture by picture, and the cure put where the cause was: in `rig.js` when several heroes had it, else in the hero's own file.
+
+**Rules that changed in `src/anim/rig.js`** (heroes with `moves.ankle` / `moves.tread`; `draw` is for everybody who holds a haft in two hands, two-handed foes too):
+
+| Where | What was wrong | What it does now |
+|---|---|---|
+| `bootInAir`, `clear` (end of `ankle`) | the search for a sound ankle was made for a boot on the floor; one in the air was folded to fit a floor that is not there | in the air a boot hangs in its joint: toes down 62 degrees at most, up 40, with a little inertia |
+| kneeling (in `ankle`) | the back boot lay flat and broke | with the hips under .84 of a leg's length the heel comes up, to 66 degrees |
+| `steps`, `treads` | a boot moved forward before it had left the floor, and the toe dragged on long steps | up first, then forward; the further, the higher; a boot that was in the air when the last blow was cut short goes on from that height (`raised`, `flown`) |
+| `hold` | the second hand held on until its wrist broke, then never took hold again | it lets go as the wrist nears its limit (`sore`) and closes again when it can |
+| `draw` | with a pull of next to nothing the elbow was sent to a fixed place, sprang 20 cm to and fro from picture to picture, and the spear shivered | the elbow stays where the pose has it and goes over as the pull grows |
+
+`src/anim/arms.js`: a shield put on while it is already on the back threw `S.sleeve is not iterable` (seen on the Lancer in portcullis); what the board needs to know of the sleeve is now fetched at both places. `src/anim/travel.js`: the Dragoon's stowed spear hangs clear of his thigh in every suit.
+
+**What to look for first when a blow looks hurried: a pirouette in the recording.** The Paladin's second blow and Falling Sword each hid a whole turn of the body, pressed into a tenth of a second or added after the landing. No test names it; it shows as slides and trembling boots. Print the way the hips look (`rig.hipY`) over the deed, and begin or end the recording beside the turn.
+
+Other lessons: `flat: true` presses both boots to the floor and pulls the hips after them, never use it to cure a leap · `soles: [[from, to, 'R', heel]]` puts one boot down for a while (a kneeler: heel 50 to 58) · a weapon on its way home rises first and then goes past the man; straight home it passes through his ribs, and `clearBody` then throws it aside in one picture (weight: SNATCHED) · a deed too fast on its way home wants more seconds after the hit, not other keys.
+
+**New or changed tests:** `shiver.mjs` (new: does the point of a weapon go to and fro from picture to picture?) · `seams.mjs` (a boot that turns on its ball does not slide) · `landed.mjs` (Archon Form, Hero's Ascension and three dives leave the floor on purpose) · `poses.mjs` (bend 4.5 instead of 6: they stand upright by order).
+
+**Green over all twenty:** ankles, landed, seams (none over 25 cm; there were 14), inside (none; there were 17), wrists (0 of 1288), weight, home, stance, feet, unique, anew, pace, syntax, style. Skill looks: Dragoon, Paladin, Ninja. Ninety seconds of auto-play: Dragoon twice, Lancer once, no error.
+
+**Still open, all small:**
+
+- `shiver`: Vampire fetch .25 s, Lancer push .15 s, Rogue dash .30 s, a tenth of a second each.
+- `glide`: the Ninja's third blow drags the right boot 53 to 66 cm while he winds up (limit 50); the recording (`falling-leaf`) turns on both feet, and every step tried twisted the other ankle by 127 degrees. Another recording would be the cure. (`glide.mjs` says 1 of 17 but exits 0: read its lines.)
+- `door`: Lancer charge and Shield Slam, Dragon Knight fetch, Tail Swipe and Draconic Roar, .08 s each. Asked by name it also measures two hands without a shield: Vampire 7 of 75, Monk 6 of 72, Necromancer 4 of 75, Boomerang Knight 4 of 76. The Vampire's wake (arms crossed as in a coffin) and the Boomerang Knight's prayer (weapons crossed) are meant.
+- `stowed`: Paladin ossuarian with pilgrim_shield stands 14.8 cm off his back; reliquary with the same shield, 2.3 cm of cloth through it while he runs (limit 2).
+- `poses`: how much of the weapon is seen beside him is under 45 for a few who hold it close to the body. Look at the picture before you move a weapon for it.
+- Foes: only the mourner was filmed after these changes. `draw` also moves two-handed foes: film them first when you begin on `poses/foes.md`.
+- No critic has judged any of it.

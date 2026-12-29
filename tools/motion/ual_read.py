@@ -100,11 +100,31 @@ def check(out):
         d = [np.degrees(2 * np.arccos(np.clip(np.abs((np.load(f'{out}/M/{n}.npz')['q'] * np.load(f'{out}/F/{n}.npz')['q']).sum(-1)), 0, 1))).max() for n in names['M'] & names['F']]; print(f'the woman beside the man: the same turns to {max(d):.1f} deg, shoulders {np.load(out + "/F/Walk_Loop.npz")["man"][0]:.3f} against {np.load(out + "/M/Walk_Loop.npz")["man"][0]:.3f} m')
     print('ok' if not bad else f'{bad} FAULTS', sum(len(L) for L in names.values()), 'clips'); return bad
 MIR = [0, 1, 2, 3, 4, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13]
+NAMES = dict(p.split('=') for p in """idle=Idle_Loop idle-sword=Sword_Idle idle-shield=Idle_Shield_Loop idle-gun=Pistol_Idle_Loop idle-torch=Idle_Torch_Loop idle-lantern=Idle_Lantern_Loop idle-fold=Idle_FoldArms_Loop idle-talk=Idle_Talking_Loop idle-no=Idle_No_Loop
+ idle-spell=Spell_Simple_Idle_Loop idle-dead=Zombie_Idle_Loop walk=Walk_Loop walk-formal=Walk_Formal_Loop walk-carry=Walk_Carry_Loop walk-dead=Zombie_Walk_Fwd_Loop walk-left=Walk_Loop,left walk-right=Walk_Loop,right run=Jog_Fwd_Loop run-left=Jog_Fwd_Loop,left run-right=Jog_Fwd_Loop,right sprint=Sprint_Loop
+ cut-one=Sword_Attack cut-a=Sword_Regular_A cut-a-rec=Sword_Regular_A_Rec cut-b=Sword_Regular_B cut-b-rec=Sword_Regular_B_Rec cut-c=Sword_Regular_C cut-row=Sword_Regular_Combo cut-heavy=Sword_Heavy_Combo cut-dash=Sword_Dash chop=TreeChopping_Loop
+ block=Sword_Block shield-dash=Shield_Dash shield-bash=Shield_OneShot shield-break=Idle_Shield_Break punch-cross=Punch_Cross punch-jab=Punch_Jab hook=Melee_Hook hook-rec=Melee_Hook_Rec scratch=Zombie_Scratch throw=OverhandThrow
+ spell-in=Spell_Simple_Enter spell-shoot=Spell_Simple_Shoot spell-out=Spell_Simple_Exit gun-shoot=Pistol_Shoot gun-aim=Pistol_Aim_Neutral gun-up=Pistol_Aim_Up gun-down=Pistol_Aim_Down gun-load=Pistol_Reload
+ hit-chest=Hit_Chest hit-head=Hit_Head hit-knock=Hit_Knockback death=Death01 rise=LayToIdle roll=Roll jump-start=Jump_Start jump-air=Jump_Loop jump-land=Jump_Land leap-start=NinjaJump_Start leap-air=NinjaJump_Idle_Loop leap-land=NinjaJump_Land
+ slide-in=Slide_Start slide-on=Slide_Loop slide-out=Slide_Exit kneel=Fixing_Kneeling interact=Interact drink=Consume pickup=PickUp_Table shove=Push_Loop dance=Dance_Loop nod=Yes open=Chest_Open climb=ClimbUp_1m harvest=Farm_Harvest plant=Farm_PlantSeed water=Farm_Watering
+ call=Idle_Rail_Call sit-in=Sitting_Enter sit-on=Sitting_Idle_Loop sit-out=Sitting_Exit""".split())
+def aside(z, sg, way=90, hips=50, spine=24, boots=64):
+    """The archives have no side step. So the walk forward is led off to the side the way engines do it (orientation warping): the boots go `way` degrees to his left (sg 1) or right (-1), the pelvis turns after them as far as a pelvis can, the back takes up what is left, and breast, arms and face stay with the foe."""
+    def about(a): h = np.radians(a * sg) / 2; return np.array([0, np.sin(h), 0, np.cos(h)])
+    def turn(v, a): a = np.radians(a * sg); c, s = np.cos(a), np.sin(a); return np.stack([v[..., 0] * c + v[..., 2] * s, v[..., 1], v[..., 2] * c - v[..., 0] * s], -1)
+    def by(q, a): x, y, u, w = about(a); X, Y, Z, W = np.moveaxis(q, -1, 0); return np.stack([w * X + y * Z, w * Y + y * W, w * Z - y * X, w * W - y * Y], -1)
+    q, p, k = z['q'].copy(), z['p'].copy(), z['k'].copy(); m = p[:, 0].mean(0) * [1, 0, 1]
+    for b, a in ((0, hips), (1, spine), (13, boots), (14, boots)): q[:, b] = by(q[:, b], a)
+    return dict(q=q.astype('f4'), p=(turn(p - m, way) + m).astype('f4'), k=turn(k, boots).astype('f4'))
 def deal(out, hero, to, gives):
-    women = {'ranger', 'rogue', 'dragon_knight', 'carrion_witch', 'boomerang_knight'}; b = 'F' if hero in women else 'M'; os.makedirs(to, exist_ok=True)
+    """gives: name=Clip[,rm][,mirror], a bare name out of NAMES, or `all`: every one of them. Two sets are nobody's own: ualm (men) and ualf (women), which stand under whoever has not been made yet (src/anim/ual/base.js)."""
+    women = {'ranger', 'rogue', 'dragon_knight', 'carrion_witch', 'boomerang_knight', 'ualf'}; b = 'F' if hero in women else 'M'; os.makedirs(to, exist_ok=True)
+    gives = [h for g in gives for h in ([f'{n}={c}' for n, c in NAMES.items()] if g == 'all' else [g if '=' in g else f'{g}={NAMES[g]}'])]
     for g in gives:
         name, what = g.split('='); clip, *how = what.split(','); z = dict(np.load(f'{out}/{b}/{clip}{"_RM" if "rm" in how else ""}.npz')); assert '_' not in name, f'{name}: names carry a - and no stroke'
         if 'mirror' in how: z['q'] = z['q'][:, MIR] * np.array([1, -1, -1, 1], 'f4'); z['p'] = z['p'][:, [0, 2, 1]] * np.array([-1, 1, 1], 'f4'); z['k'] = z['k'][:, [1, 0]] * np.array([-1, 1, 1], 'f4')
+        for w, sg in (('left', 1), ('right', -1)):
+            if w in how: z.update(aside(z, sg))
         np.savez_compressed(f'{to}/{hero.title()}_Pack__{name}.npz', **{k: z[k] for k in ('q', 'p', 'k', 'rest', 'fps', 'man')})
     print(len(gives), 'clips of body', b, 'for', hero)
 

@@ -1,7 +1,6 @@
 // The Slime Lord's book. It got out of its jar, put on a dead man's coat and found that it liked having hands. Everything it ever ate is still in there: boots, anchors, a steeple,
 // a man asleep. Clear jelly over things that were somebody's, candy red in the middle, and hands that are not hands. See kit.js for the words.
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
-import { read } from './gestures.js';
 const azur = P('#4fc8ff', 2, '#052238', 1), lagu = P('#46f0c8', 1.8, '#032a24', 1), cand = P('#ff3a5c', 1.9, '#3c040e', 1), lime = P('#b4ff52', 1.8, '#1a3006', 1), viol = P('#a878ff', 1.9, '#160a3c', 1), ambr = P('#ffb040', 2, '#4a2404', 1), rime = P('#c4f0ff', 2, '#123450', 1), murk = P('#c2cc58', 1.5, '#1e2208', 1), pale = P('#e4f8ff', 1.8, '#2c3c44', 1), deep = P('#4a78ff', 1.9, '#050c30', 1);
 const HALF = Math.PI / 2, BX = (v) => v * Math.SQRT1_2, CAM = Math.PI / 4, V = (y) => [Math.sin(y), Math.cos(y)], back = (t) => { const e = t - 1; return 1 + 2.7 * e * e * e + 1.7 * e * e; }, bell = (t) => Math.sin(clamp(t) * Math.PI);
 /** What things are made of here: jelly (you see through it), candy meat, old bone, rust, ship's bronze, wet timber, black iron, leather, glass. k: how much of it. */
@@ -470,7 +469,7 @@ export const signature = {
 };
 /** The Royal Deluge: the jar he came in, grown with him. It tips. It was never empty. */
 export const ultimate = {
-  pal: [azur, pale, cand], clip: read('brood+uplift@.74'), snd: { cast: [['glass', .6, .4], ['choir', .4, .5], ['stone', .5, .5, .1], ['water', .4, .5, .35]], land: [['water', 1, .4], ['shatter', 1, .5], ['slam', .9, .5], ['squelch', .9, .35, .05], ['glass', .6, .6, .2]], hit: [['water', .4, .9], ['gib', .4, .8]] },
+  pal: [azur, pale, cand], snd: { cast: [['glass', .6, .4], ['choir', .4, .5], ['stone', .5, .5, .1], ['water', .4, .5, .35]], land: [['water', 1, .4], ['shatter', 1, .5], ['slam', .9, .5], ['squelch', .9, .35, .05], ['glass', .6, .6, .2]], hit: [['water', .4, .9], ['gib', .4, .8]] },
   mark(s, x, z, r, lead = .76) {
     const S = 4.2, X = x - 1.5, Z = z - 1.5, Y = 4.1, tilt = (t) => ease(clamp((t - lead * .22) / (lead * .55))), at = (k, t) => { const q = back(clamp(t / (lead * .30))), g = tilt(t), post = Math.max(0, t - lead); k.x = X; k.z = Z; k.y = Y + (1 - q) * 3.2 + Math.sin(t * 40) * .03 * g - post * post * 7; k.yaw = CAM; k.pitch = g * 2.05; k.roll = Math.sin(t * 9) * .03; };
     s.form('greatjar', X, Y, Z, S, { p: 1, ...gel(pale, .95), life: lead + .05, in: .1, how: 'grow', out: .02, tick: (k, u, dt, t) => at(k, t) }); s.form('jarband', X, Y, Z, S, { ...bronze(1.2), life: lead + .05, in: .1, how: 'grow', out: .02, tick: (k, u, dt, t) => at(k, t) }); s.form('jarlabel', X, Y, Z, S, { mat: 'paper', d: [.34, .28, .18], c: [.02, .015, .01], life: lead + .05, in: .1, how: 'grow', out: .02, tick: (k, u, dt, t) => at(k, t) });

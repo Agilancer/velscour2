@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { TAU, lerp, sstep } from '../core/math.js';
 import { ASSETS, load } from '../game/body.js';
-import { HEROES, FOLK as PLAIN } from '../anim/heroes.js';
+import { FOLK as PLAIN, PLAIN as WAYS } from '../anim/folk.js';
 import { CREATURES } from '../anim/creatures.js';
 import { need, setsOf } from '../anim/motion.js';
 import { subset } from '../core/outfit.js';
@@ -87,7 +87,7 @@ const seated = (c) => ({ ...c, full: true, keys: c.keys.map(([t, k, e], i) => [t
 Object.assign(ACT, { 'sit:sit': seated(loop(6, { chest: [8, 0, 0], head: [4, 0, 0], ...BOTH([.16, -.88, .42], [-.24, -.30, .92]) }, { chest: [12, 5, 0], head: [8, 10, 0] }, { chest: [6, -5, 0], head: [0, -10, 0] })), 'sit:talk': seated(PLAIN.clips.talk), 'sit:dice': seated(ACT.dice2), 'sit:count': seated(ACT.count) });
 export const POSES = ACT;
 /** One of the people: a plain man's gestures, and the way this one stands and goes (anim/lines/folk.js has a line for each name; whoever comes without one is dealt a manner by his number). */
-export const DEF = (i, tool, name) => { const L = manner(name, i, tool), m = HEROES.monk.moves, w = L.moves.walk; return { ...PLAIN, gait: { ...PLAIN.gait, sway: .5, stir: { every: [6, 15], s: 1 } }, stance: { ...PLAIN.stance, ...L.stance }, poise: L.poise, moves: { ...m, ward: false, idle: L.moves.idle, walk: { ...m.walk, f: w }, keep: L.moves.keep, add: L.moves.add, rest: L.moves.rest, fidget: .3, gaze: { ...m.gaze, by: .4 }, track: { ...m.track, stand: .13, toes: 40, splay: 15 } }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) }; };
+export const DEF = (i, tool, name) => { const L = manner(name, i, tool), m = WAYS, w = L.moves.walk; return { ...PLAIN, gait: { ...PLAIN.gait, sway: .5, stir: { every: [6, 15], s: 1 } }, stance: { ...PLAIN.stance, ...L.stance }, poise: L.poise, moves: { ...m, ward: false, idle: L.moves.idle, walk: { ...m.walk, f: w }, keep: L.moves.keep, add: L.moves.add, rest: L.moves.rest, fidget: .3, gaze: { ...m.gaze, by: .4 }, track: { ...m.track, stand: .13, toes: 40, splay: 15 } }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) }; };
 export const TOOLS = { ...(NEW_SMITH ? {} : { npc_upgrade: ['w_pilgrim_hammer', .62] }), folk_dain: ['w_bell_mallet', .55], folk_greta: ['w_bell_mallet', .55], folk_bjorn: ['w_silver_chalice', .62] };
 
 // ------------------------------------------------------------------------------------------- the town

@@ -13,6 +13,10 @@ the ribs, a blow that met in the middle passes to one side. And a recorded fight
 CLIPS changes any of these for single recordings: the first line that fits counts."""
 import numpy as np, sys, os, glob, re
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../rig')); import glb
+LEFT = r'death|roll|flip|slide|sit|lifted|rise|stoop|somersault|leap|jump|pounce|land|fours|mend|kneel|pickup|climb|harvest|plant|water|dead|dance|open'          # falls, rolls, sits, flies or bends down: left as it is
+BLOW = r'^(attack|slash|cut|punch|hook|chop|shield-)'
+STD = dict(std=dict(back=(10, .5), gaze=12, carry=0, lift=.4, follow=.5), clips=[(LEFT, dict(back=(90, 1), gaze=90, lift=0)), (r'impact|^hit', dict(back=(16, .6), gaze=26)), (BLOW, dict(back=(9, .4), gaze=10, lift=.45))])
+MEN = dict(STD, pack='Ualm', body='barbarian_pitborn paladin_pilgrim dragoon_stormkite lancer_gatewarden gunner_broadside monk_mendicant wizard_burntatlas'); WOMEN = dict(STD, pack='Ualf', body='ranger_leafcloak rogue_nightblade ranger_owlhour rogue_ashcoat')
 MAN = dict(shoulder=.152, arm=.278, fore=.283)                                            # the mannequin of the packs, in metres
 HERO = dict(                                                                              # who is not in it gets own()
   paladin=dict(pack='Paladin', body='paladin_pilgrim paladin_dawnguard paladin_cathedral paladin_seraph paladin_blacksun', std=dict(back=(7, .45), gaze=13, carry=.12, lift=.5, follow=.5), clips=[
@@ -33,12 +37,14 @@ HERO = dict(                                                                    
     (r'^(attack|slash)', dict(back=(7, .35), gaze=8, carry=.08, lift=.45)),
   ]),
   # those who live in a town (assets/motion/folk.bin): one set for sixty bodies, so it is measured against the middle of a dozen of them, and what one body needs of its own is said in src/anim/lines/folk.js
-  folk=dict(pack='Folk', body='folk_finn folk_bess folk_cael folk_dain folk_gorm folk_perrin folk_ysabet folk_quill npc_captain npc_gamble npc_socket npc_weapons', std=dict(back=(6, .6), gaze=8, carry=0, lift=.5, follow=.5), clips=[(r'sitting', dict(back=(90, 1), gaze=14, lift=0))]))
+  folk=dict(pack='Folk', body='folk_finn folk_bess folk_cael folk_dain folk_gorm folk_perrin folk_ysabet folk_quill npc_captain npc_gamble npc_socket npc_weapons', std=dict(back=(6, .6), gaze=8, carry=0, lift=.5, follow=.5), clips=[(r'sitting', dict(back=(90, 1), gaze=14, lift=0))]),
+  # what stands under a hero who has not been made anew yet (src/anim/ual/base.js): for the men, and for the women
+  ualm=dict(MEN), ualf=dict(WOMEN))
 
 def own(hero):
-    """Everybody else: free recordings only (rokoko.py), measured against all his suits. No shield to be lowered; a recording that falls, rolls, sits or flies is left as it is."""
+    """Everybody else: the two archives of ual_read.py, measured against all his suits. No shield to be lowered; a recording that falls, rolls, sits or flies is left as it is."""
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/models'); B = [f[:-4] for f in sorted(os.listdir(d)) if re.fullmatch(hero + r'_[a-z]+\.glb', f)]
-    return dict(pack=hero.title(), body=' '.join(B), std=dict(back=(10, .5), gaze=12, carry=0, lift=.4, follow=.5), clips=[(r'death|roll|flip|slide|sit|lifted|rise|stoop|somersault|leap|pounce|land|fours|mend', dict(back=(90, 1), gaze=90, lift=0)), (r'impact', dict(back=(16, .6), gaze=26)), (r'^(attack|slash)', dict(back=(9, .4), gaze=10, lift=.45))])
+    return dict(STD, pack=hero.title(), body=' '.join(B))
 
 def qn(q): return q / np.linalg.norm(q, axis=-1, keepdims=True)
 def rot(q, v): v = np.broadcast_to(v, q.shape[:-1] + (3,)); x = np.cross(q[..., :3], v) * 2; return v + q[..., 3:] * x + np.cross(q[..., :3], x)

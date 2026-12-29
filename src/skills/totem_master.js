@@ -1,8 +1,7 @@
 // The Totem Master's book. He plants old faces in new soil: cedar cut with an adze and painted, river stones, hides on hoops, birch bark, masks that wail, thunderheads with a bird in them,
 import { discharge } from './discharge.js';
 // the ancestors' smoke. See kit.js for the words.
-import { K, P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
-import { read } from './gestures.js';
+import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 /** A sign on the floor. One wider than three metres that stays has its bright moment and then cools, so that the fight on top of it can be seen. */
 const seal = (s, x, z, r, o = {}) => { const q = s.sigil(x, z, r, o), m = Math.max(...q.c); if (r > 1.5 && m > .40 && !(q.life && q.life <= 1)) { const c = q.c, p = Math.min(1, 1.2 / m), e = .38 / m; q.c = mul(c, p); s.during(.6, (dt, t) => { q.c = mul(c, lerp(p, e, ease(clamp(t / .55)))); }); } return q; };
 const turq = P('#46f0dc', 2, '#0c4e4a', 1), teal = P('#66fff0', 2.8, '#07403e', 1), cedar = P('#ff9058', 1.5, '#6b2b15', 1), ochre = P('#ffbe52', 1.8, '#7a4a12', 1), hearth = P('#ff7a26', 2.6, '#3c1006', 1), lava = P('#ff4a12', 2.8, '#2c0a05', 1), moss = P('#9cd860', 1.5, '#1f3410', 1), spring = P('#7ce8f0', 1.8, '#0b4450', 1), river = P('#a4b6b8', 1.1, '#39474a', 1), wind = P('#d4f4ea', 1.5, '#446a66', 1);
@@ -44,7 +43,7 @@ export const signature = {
 };
 /** The faces are in the wood already, he only has it opened: a cedar as old as the hill comes up out of the floor in one breath, the thunder goes down through it from the top to the root, and the halves fall open like a book. On every page the same three faces, and now they are awake. */
 export const ultimate = {
-  pal: [turq, hearth, storm, cedar], clip: read('exalt+unearth@.72'), snd: { cast: [['~hiss', 1, 95, 640, .55, .7], ['crate', .8, .4, .05], ['crate', .7, .5, .16], ['~tone', .5, 41, 62, .8, 'sawtooth'], ['thunder', .5, .7, .30]], land: [['thunder', 1.1, .7], ['crate', 1.2, .3], ['slam', 1.5, .34, .02], ['slam', 1.1, .42, .07], ['choir', 1, .42, .16], ['~hiss', .8, 2600, 300, 1.2, .8, .10], ['fire_boom', .4, .7, .12]], hit: [['light_boom', .25, 1.2], ['squelch', .4, .5]] },
+  pal: [turq, hearth, storm, cedar], snd: { cast: [['~hiss', 1, 95, 640, .55, .7], ['crate', .8, .4, .05], ['crate', .7, .5, .16], ['~tone', .5, 41, 62, .8, 'sawtooth'], ['thunder', .5, .7, .30]], land: [['thunder', 1.1, .7], ['crate', 1.2, .3], ['slam', 1.5, .34, .02], ['slam', 1.1, .42, .07], ['choir', 1, .42, .16], ['~hiss', .8, 2600, 300, 1.2, .8, .10], ['fire_boom', .4, .7, .12]], hit: [['light_boom', .25, 1.2], ['squelch', .4, .5]] },
   mark(s, x, z, r, lead) {
     const C = s.clock(lead, 3.4), H = r * 1.08, G = H * 1.52, ox = x + BX * 1.5, oz = z + BZ * 1.5, T1 = lead - .24, D = lead + 2.9, P0 = s.logs = [1, -1].map((e) => ({ e, x: ox, y: -H, z: oz, yaw: 0, pitch: 0 })), aw = CAM + Math.PI, AT = s.on3 = (p, v, up) => { const S = Math.sin(p.yaw), K = Math.cos(p.yaw), c = Math.cos(p.pitch), n = Math.sin(p.pitch), y = v * H, Z = y * n + up * c; return [p.x + S * Z, p.y + y * c - up * n, p.z + K * Z]; };
     const move = (t) => { const up = 1 - (1 - clamp(t / .26)) ** 3, f = clamp((t - T1) / .24), q = f ** 2.3, a = t - lead, b = a > 0 ? Math.abs(Math.sin(a * 13)) * .10 * Math.exp(-a * 5) : 0; for (const p of P0) { const fall = aw + p.e * lerp(HALF, 1.10, q), l = p.e * -.02; p.yaw = fall + Math.PI; p.pitch = -(q * (HALF - .10) - b) + (f <= 0 ? Math.sin(t * 60) * .004 : 0); p.y = lerp(-H * 1.05, 0, up) + q * .30 - clamp((t - D + .5) / .5) ** 2 * 1.8; p.x = ox + Math.sin(fall) * q * .55; p.z = oz + Math.cos(fall) * q * .55; } }; s.during(D, (dt, t) => move(t)); move(0);

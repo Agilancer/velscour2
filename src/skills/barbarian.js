@@ -3,7 +3,6 @@
 import { spare } from './discharge.js';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
-import { read } from './gestures.js';
 
 /** Painted models that stand in the world as themselves (statues), and the axes that are thrown as solids. */
 export const models = ['pit_axe', 'chain_axe', 'bloodmoon_axe', 'glacier_axe', 'trophy_axe', 'executioner', 'war_drum', 't_hanging_cage', 't_reaching_hand', 't_fallen_head', 't_root_mass', 't_gravestone', 't_gargoyle_statue', 'beast_wolf', 'skull_axe', 'nail_mace', 'rib_blade', 'tomb_blade'];
@@ -491,7 +490,6 @@ export const signature = voiced({
 /** Cataclysm: the floor of the pit is the back of something's hand. */
 export const ultimate = voiced({
   pal: [forge, slate, ochre], snd: { cast: [['roar', 1, .5], ['~tone', .7, 34, 62, 1.0, 'sawtooth'], ['~hiss', .5, 90, 420, .8, .5]], land: [['slam', 1.6, .34], ['shatter', 1, .35], ['fire_boom', .9, .4], ['~tone', .8, 60, 24, 2.2, 'sawtooth', .05], ['crate', .6, .3, .3]] },
-  clip: read('flex+quake@.72'),
   mark(s, x, z, r, lead) {
     s.sigil(x, z, r, { rings: 0, fill: 'cracks', life: lead + .3, in: lead, how: 'grow', c: mul(forge.c, .9), d: [.03, .012, .006] }); for (const [n, R, w] of [[5, .8, 0], [10, 1.9, .1], [15, 3.1, .22]]) s.ring(n, (a) => { const q = a + rnd(-.1, .1), X = x + Math.cos(q) * R, Z = z + Math.sin(q) * R, k = rnd(1.1, 1.5), H = (1.25 - R * .32) * rnd(.8, 1.1); s.form('flag', X, -.2, Z, k, { mat: 'stone', d: STONE, c: mul(forge.c, .3), yaw: HALF - q, pitch: -HALF, roll: rnd(0, 6), wait: w * .6, life: lead - w * .6 + .16, in: 0, out: 0, tick: (f, u, dt, t) => { const e = Math.min(1, u * 1.15) ** 2, j = u > .3 ? rnd(-.03, .03) : 0; f.x = X + j; f.y = -.13 * k + H * e; f.pitch = -Math.atan2(1, .5 * e); } }); });
     const l = s.lamp(x, .8, z, 0, r * 1.7, lead); s.during(lead, (dt, t) => { l.p = 14 * (t / lead) ** 2; const [a, b] = s.spot(x, z, r * .7); s.one(T.ember, a, .1, b, { vy: rnd(2, 5), s: rnd(.03, .07), life: .7 }); s.chips(a, .1, b, 2, { v: [.3, 1.2], vy: [2, 5] }); }); s.every(lead, .09, () => s.quake(.22, x, z));

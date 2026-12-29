@@ -68,7 +68,6 @@ export default voiced({
   // a keyhole two men could stand in, and it is noon on the other side
   'Lance of Light': {
     pal: [noon, rust], trail: false, snd: { cast: [['gate', .9, 1.1], ['choir', .8, 1.3], ['~tone', .4, 392, 396, .7, 'triangle', .05]], hit: [['~hiss', .4, 2600, 5200, .10, 3]] },
-    clip: G(1.0, [[.20, 'cast']], [[.18, { chest: [16, -34, 0], spine: [8, -8, 0], aR: [.36, -.54, -.76], fR: [.14, -.10, .98], hR: [-.06, .04, 1], aL: [.62, .30, .72], fL: [-.30, .74, .60], hL: [-.2, .9, .3], root: [0, -.30, .08], kL: [.06, 0, .42], kR: [.08, 0, -.46], head: [10, 30, 0] }, 'o'], [.60, { chest: [20, -30, 0], root: [0, -.33, .12], head: [14, 26, 4] }], [1.0, { chest: [16, -34, 0], root: [0, -.30, .08], head: [10, 30, 0] }]], { loop: true }),
     from(s) { const [x, z] = s.ahead(1.05); return (s._f ||= new THREE.Vector3()).set(x, 1.12, z); },
     beam(s, b) {
       const K = 1.42, w = () => along(b.yaw); s.form('keyhole', b.from[0], .02, b.from[2], K, { mat: 'metal', d: [.30, .24, .15], c: mul(noon.c, .25), life: 0, in: .08, how: 'slam', out: .3, bye: 'burn', tick: (k) => { k.x = b.from[0]; k.z = b.from[2]; k.yaw = b.yaw + Math.PI; } });
@@ -103,7 +102,6 @@ export default voiced({
   // the bridge chain is pulled tight off its drum, and the storm goes along it hand over hand
   'Storm Lance': {
     pal: [storm, slate], trail: false, snd: { cast: [['gate', .8, 1.5], ['rattle', .9, .8], ['thunder', .7, 1.3, .1]], hit: [['zap', .5, 1]] },
-    clip: G(1.0, [[.20, 'cast']], [[.16, { chest: [-6, 34, 0], spine: [-4, 8, 0], aR: [.20, .10, .97], fR: [.05, .30, .95], hR: [.40, .85, .30], aL: [.70, -.40, -.50], fL: [.50, .10, .86], root: [0, -.20, .10], kL: [.10, 0, .34], kR: [.12, 0, -.30], head: [6, -20, 0] }, 'o'], [.36, { chest: [-26, -30, 0], spine: [-10, -8, 0], aR: [.74, -.20, -.64], fR: [.40, .20, .90], root: [0, -.30, -.20], aL: [.30, .10, .95], fL: [-.10, .10, .99] }, 'e'], [.60, { chest: [-6, 34, 0], aR: [.20, .10, .97], fR: [.05, .30, .95], root: [0, -.20, .10], aL: [.70, -.40, -.50], fL: [.50, .10, .86] }], [.80, { chest: [-26, -30, 0], aR: [.74, -.20, -.64], root: [0, -.30, -.20], aL: [.30, .10, .95] }, 'e'], [1.0, { chest: [-6, 34, 0], aR: [.20, .10, .97], root: [0, -.20, .10] }]], { loop: true }),
     from(s) { const [x, z] = s.ahead(.9); return (s._f ||= new THREE.Vector3()).set(x, 1.05, z); },
     beam(s, b) {
       discharge(s, b.from, b.to, { color: storm.c, width: .107, forks: 2, bend: .05, hz: 16, life: 0 });
@@ -134,7 +132,6 @@ export default voiced({
   // mirrors, all along the wall, and a tired man at each: the sun is passed from one to the next, and gets angrier each time
   'Prismatic Lance': {
     pal: [verdi, rose, electrum, violet], trail: false, snd: { cast: [['glass', .8, .8], ['chime', .7, .9], ['~tone', .3, 660, 990, .9, 'sine']], hit: [['~hiss', .3, 4200, 7200, .07, 5]] },
-    clip: G(1.4, [[.24, 'cast']], [[.22, { chest: [-14, -12, -10], spine: [-6, 0, -4], aL: [.30, .90, .32], fL: [.02, .96, .26], hL: [0, .70, .70], aR: [.82, -.52, .16], fR: [.40, -.80, .42], hR: [.12, -.98, .10], root: [.06, .02, -.06], kL: [.12, 0, .10], kR: [.16, 0, -.10], head: [-22, 14, 0], neck: [-8, 0, 0] }, 'o'], [.70, { chest: [-14, 14, 8], aL: [.44, .86, .20], fL: [-.20, .94, .28], root: [-.06, .02, -.06], head: [-20, -10, 0] }], [1.4, { chest: [-14, -12, -10], aL: [.30, .90, .32], root: [.06, .02, -.06], head: [-22, 14, 0] }]], { loop: true }),
     from(s) { const [x, z] = s.ahead(.8); return (s._f ||= new THREE.Vector3()).set(x, 1.3, z); },
     beam(s, b) {
       const n = 8, W = .95, at = (i, t) => { const f = i / (n - 1), L = b.len - .9, g = .15 + f * L, o = i === 0 ? 0 : (i % 2 ? 1 : -1) * W * (1 - .45 * f); return [b.from[0] + Math.sin(b.yaw) * g + Math.cos(b.yaw) * o, b.from[2] + Math.cos(b.yaw) * g - Math.sin(b.yaw) * o]; }, up = (i) => i * .04;
@@ -408,7 +405,6 @@ export default voiced({
   // the road out. It is straight and it is white, and they are all riding home on it
   'Final Lance': {
     pal: [white, azure], trail: false, snd: { cast: [['~tone', .5, 147, 147, 1.8, 'sine'], ['choir', 1.1, .75], ['choir', .8, 1.12, .4], ['wood', .7, .6, .1], ['wood', .7, .7, .2], ['wood', .7, .6, .3], ['wood', .7, .7, .4], ['wood', .6, .6, .5], ['wood', .6, .7, .6]], hit: [['hit', .5, .9]] },
-    clip: G(1.6, [[.26, 'cast']], [[.24, { chest: [-12, 0, 0], spine: [-6, 0, 0], aL: [.98, .06, -.18], fL: [.90, .34, .24], hL: [.70, .60, .30], aR: [.86, .46, .10], fR: [.24, .95, .14], hR: [.0, 1, .02], root: [0, .03, -.04], kL: [.16, 0, .04], kR: [.18, 0, -.06], head: [-16, 0, 0], neck: [-6, 0, 0] }, 'o'], [.80, { chest: [-15, 5, 0], aL: [.96, .16, -.22], aR: [.84, .52, .10], head: [-10, 16, 0] }], [1.6, { chest: [-12, -4, 0], aL: [.98, .06, -.18], aR: [.86, .46, .10], head: [-16, -8, 0] }]], { loop: true }),
     from(s) { const [x, z] = s.ahead(.7); return (s._f ||= new THREE.Vector3()).set(x, 1.0, z); },
     beam(s, b) {
       const side = () => [Math.cos(b.yaw), -Math.sin(b.yaw)], at = (f, o, y) => { const [sx, sz] = side(); return [b.from[0] + Math.sin(b.yaw) * f + sx * o, y, b.from[2] + Math.cos(b.yaw) * f + sz * o]; };

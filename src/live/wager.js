@@ -1,5 +1,5 @@
 // The Bookmaker. Turns up before the bad ones with his tray, takes a bet on how it will go, and is gone when the first blow falls. He pays. He would like that known.
-import { FOLK } from '../anim/heroes.js';
+import { FOLK } from '../anim/folk.js';
 import { need, setsOf } from '../anim/motion.js';
 import { makeItem } from '../data/items.js';
 import { goldOf, short } from '../data/scale.js';

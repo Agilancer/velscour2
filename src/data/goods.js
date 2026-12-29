@@ -1,6 +1,8 @@
 // What the crafts of Herrington Hollow are fed with, and what is in the things that break. Numbers and words only.
 //   save.goods = { nails: 12, wax: 3 }: how many of each. A bag that wants to show them: `pouch(s)` gives [{ id, n, name, line, use, css, icon }], the icon as the inside of an <svg viewBox="0 0 24 24">.
 //   needs(kind) says what a craft takes, `enough` whether it is there, `spend` takes it. The crafts themselves: game/trade.js (raise, bend, join, set).
+import { fits, chest } from './containers.js';
+import { REAGENTS } from './reagents.js';
 import { BRITTLE } from './brittle.js';
 
 const G = (id, name, css, line, use, icon) => ({ id, name, css, line, use, icon });
@@ -12,11 +14,22 @@ export const GOODS = Object.fromEntries([
   G('dust', 'Bone dust', '#ddd3bd', 'Somebody, finely ground.', 'With a wax, Zafir joins three shards and asks for no gold.', '<path d="M9 3h6l-1.2 3.2C18 8.4 20 12 20 15.5c0 4-3.2 6-8 6s-8-2-8-6c0-3.5 2-7.1 6.2-9.3zm3 7.4a2.7 2.7 0 0 0-2.7 2.7c0 1 .5 1.7 1.2 2.2v1.6h3v-1.6c.7-.5 1.2-1.2 1.2-2.2A2.7 2.7 0 0 0 12 10.4z"/>'),
   G('glass', 'Black glass', '#8fa3c4', 'It shows the room, and one more person.', 'For two, Jamie sets a shard and asks for no gold.', '<path d="M11.5 2 16 9l-2.4 11L9 22 7 11zM18 6l2.5 6.5L17.5 19l-1-1.2 1.5-8.3zM5.5 9l.5 3 1.3 8.5L3.5 16z"/>'),
 ].map((g) => [g.id, g]));
-export const GOOD_IDS = Object.keys(GOODS), MOST = 999;
+for (const [id, g] of Object.entries(REAGENTS)) GOODS[id] = { id, ...g };
+export const GOOD_IDS = Object.keys(GOODS), MOST = Number.MAX_SAFE_INTEGER;
 /** What each craft takes instead of gold, or on top of it. */
 export const RECIPE = { raise: { nails: 3, resin: 1 }, bend: { hair: 2, wax: 1 }, join: { dust: 3, wax: 1 }, set: { glass: 2 } };
 export const has = (s, id) => s.goods?.[id] || 0;
-export function gain(s, id, n = 1) { if (!GOODS[id]) return 0; const P = (s.goods ||= {}); return (P[id] = Math.min(MOST, (P[id] || 0) + n)); }
+export function gain(s, id, n = 1, kind = 'bag') {
+  if (!Object.hasOwn(GOODS, id) || !Number.isSafeInteger(n) || n <= 0 ||
+      !fits(s, kind, id) || has(s, id) > MOST - n) return 0;
+  return (s.goods ||= {})[id] = has(s, id) + n;
+}
+// A full bag can still receive an existing stack. New kinds go to the personal chest.
+export function gather(s, id, n) {
+  if (gain(s, id, n)) return 'bag';
+  if (gain(s.personal ||= chest(), id, n, 'personal')) return 'personal';
+  return null;
+}
 export const needs = (craft) => RECIPE[craft], enough = (s, craft) => Object.entries(RECIPE[craft]).every(([id, n]) => has(s, id) >= n);
 export function spend(s, craft) { if (!enough(s, craft)) return false; for (const [id, n] of Object.entries(RECIPE[craft])) { s.goods[id] -= n; if (s.goods[id] <= 0) delete s.goods[id]; } return true; }
 /** How often what is there would do. */

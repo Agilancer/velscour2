@@ -127,7 +127,8 @@ The pages themselves could not be opened from the machine this was written on; w
 - A place on the doll: what is worn there, and in one row everything in the bag for the same place.
 - The hero: turned with a finger; the glass, two fingers or the wheel bring the face near.
 - A green arrow on a place: the bag holds better for it. A number on a thing: by how much. A red dot: not looked at yet. A lock: never sold with the rest.
-- "Auto-wear": the hero sees to it alone. "Wear the best" stands there only when there is something better. "Sell 12 for 4,183" leaves what is better, mythic or locked, and can be taken back for five seconds.
+- **Equip Best** acts once on the bag. The button stays visible but dims when there is no upgrade. The two bulk actions skip upgrades, locked pieces and Mythic or better gear. A sale can be reversed for five seconds. Breaking down a list requires a second press beneath the exact yield and cannot be reversed.
+- Each distinct material takes one gear slot. Tap a stack for its source, the three figures beneath the hero for the full sheet, **Forge** for recipes or **Chests** for storage and slot purchases. A chest row moves a whole stack. Its separate round button moves one.
 - On a desk the thing looked at has its own column between hero and bag, and a double click wears it.
 
 ## Touch, keys, eyes

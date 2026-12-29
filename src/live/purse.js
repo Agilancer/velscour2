@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { surface } from '../render/surface.js';
 import { T } from '../render/fx.js';
 import { RARITY, makeItem } from '../data/items.js';
-import { GOODS, gain } from '../data/goods.js';
+import { GOODS, gather } from '../data/goods.js';
 import { shard, rankName } from '../game/trade.js';
 import { heapOf } from '../game/loot.js';
 
@@ -47,9 +47,15 @@ export class Purse {
     if (this.newsT > 0 && (this.newsT -= dt) <= 0) this.tell();
   }
   take(o) {
-    const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (it.item || it.gear !== undefined) { it.item ||= makeItem(G.rnd, { cls: h.save.cls, lvl: G.lvl, find: G.loot.find, min: it.gear }); G.loot.take({ it: it.item, x: o.x, z: o.z }); return; } if (it.gold || it.flask) { G.loot.take({ it: it.gold ? { gold: it.gold } : { flask: 1 }, x: o.x, z: o.z }); return; }
+    const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (it.item || it.gear !== undefined) { it.item ||= makeItem(G.rnd, { cls: h.save.cls, lvl: G.lvl, find: G.loot.find, min: it.gear }); if (G.loot.room(it.item)) G.loot.take({ it: it.item, x: o.x, z: o.z });
+      else G.loot.drop(o.x, o.z, it.item); return; } if (it.gold || it.flask) { G.loot.take({ it: it.gold ? { gold: it.gold } : { flask: 1 }, x: o.x, z: o.z }); return; }
     if (it.gem) { const s = h.save, q = shard(G.rnd, s.cls, it.gem); (s.shards ||= []); if (s.shards.length >= 24) { const low = s.shards.slice().sort((a, b) => a.r - b.r)[0]; if (low.r >= q.r) { const n = G.loot.coins(12, 24, G.lvl); s.gold += n; G.float(o.x, 1.2, o.z, `+${n}`, '#ffd76a', 13); return; } s.shards.splice(s.shards.indexOf(low), 1); } s.shards.push(q); G.vigil.note(q.name, `${rankName(q)} shard, for a wound`, 'catch'); G.sound('pickup', o.x, o.z, .6, 1.2); G.hud?.dirty(); return; }
-    const g = GOODS[it.goods]; gain(h.save, it.goods, it.n); (this.news[it.goods] ||= 0); this.news[it.goods] += it.n; this.newsT = Math.min(this.newsT > 0 ? this.newsT : .7, .7) || .7; G.sound('goods', o.x, o.z, .4); G.float(o.x, 1.3, o.z, `+${it.n} ${g.name.toLowerCase()}`, g.css, 12);
+    const g = GOODS[it.goods]; const where = gather(h.save, it.goods, it.n);
+    if (where !== 'bag') {
+      if (!where) G.loot.material(it.goods, it.n, o.x, o.z);
+      else G.vigil.note(g.name, 'Bag full. Sent to your personal chest.', 'goods', it.goods);
+      return;
+    } (this.news[it.goods] ||= 0); this.news[it.goods] += it.n; this.newsT = Math.min(this.newsT > 0 ? this.newsT : .7, .7) || .7; G.sound('goods', o.x, o.z, .4); G.float(o.x, 1.3, o.z, `+${it.n} ${g.name.toLowerCase()}`, g.css, 12);
   }
   /** One line for all that came in one go. */
   tell() { const L = Object.entries(this.news); this.news = {}; this.newsT = 0; if (!L.length) return; const s = this.G.hero.save, [id, n] = L[0]; this.G.vigil.note(L.length > 1 ? L.map(([k, v]) => `${v} ${GOODS[k].name.toLowerCase()}`).join(', ') : `${n} ${GOODS[id].name.toLowerCase()}`, L.length > 1 ? 'For the crafts in the Hollow' : `${GOODS[id].line} You have ${s.goods[id]}.`, 'goods', id); this.G.hud?.dirty(); }

@@ -1,6 +1,6 @@
 // Going through the panels with no finger on the glass: what stands in which direction, the ring that lies round it, and a pointer for the two pictures one wanders about in (the map, the great tree).
 // A panel builds itself anew at almost every press. So nothing here holds on to a button: it remembers where the last one stood, and takes what stands there now.
-const WHAT = 'button:not(:disabled), input[type=range], label:has(input[type=checkbox])', SCROLL = '.in, .gt-card, .gt-ways, .wm-list, .twenty';
+const WHAT = 'button:not(:disabled), .workshop select, .workshop summary, input[type=range], label:has(input[type=checkbox])', SCROLL = '.in, .gt-card, .gt-ways, .wm-list, .twenty';
 const mid = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
 /** A press as the page knows it. The synthetic ones are told from a real hand by isTrusted (hands.js). */
 export const press = (e, x, y) => { const o = { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 77, isPrimary: true, button: 0, buttons: 1 }; e.dispatchEvent(new PointerEvent('pointerdown', o)); e.dispatchEvent(new PointerEvent('pointerup', { ...o, buttons: 0 })); e.dispatchEvent(new MouseEvent('click', o)); };
@@ -29,7 +29,12 @@ export class Focus {
   slide(e, d) { e.value = +e.value + d * (+e.step || .05); e.dispatchEvent(new Event('input', { bubbles: true })); }
   /** The panel has built itself anew: whatever stands where the last thing stood. */
   settle(root) { const w = this.was; if (!w) return this.take(this.first(root), true); let b = null, v = 1e9; for (const e of this.list(root)) { const m = mid(e.getBoundingClientRect()), d = Math.hypot(m.x - w.x, m.y - w.y) + (e.textContent === w.t ? 0 : 30) + (e.matches('.x') ? 60 : 0); if (d < v) { v = d; b = e; } } this.take(b, true); }
-  act() { const e = this.e; if (!e?.isConnected) return; this.ring.animate?.([{ transform: 'none' }, { transform: 'scale(.94)' }, { transform: 'none' }], 110); e.matches('label') ? e.click() : press(e, ...Object.values(mid(e.getBoundingClientRect()))); }
+  act() { const e = this.e; if (!e?.isConnected) return;
+    if (e.matches('.workshop select')) {
+      e.selectedIndex = (e.selectedIndex + 1) % e.options.length;
+      e.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    } this.ring.animate?.([{ transform: 'none' }, { transform: 'scale(.94)' }, { transform: 'none' }], 110); e.matches('label') ? e.click() : press(e, ...Object.values(mid(e.getBoundingClientRect()))); }
   hit(e) { const m = mid(e.getBoundingClientRect()); press(e, m.x, m.y); }
   /** The one red button of a panel (wear it, learn it, travel there): X presses it from anywhere, and it says so. */
   main(root) { const L = [...root.querySelectorAll('.act:not(.dim):not(:disabled), .wm-foot .go')].filter((e) => !e.closest('.gt-ways') && this.seen(e)), e = L.find((e) => !e.closest('footer')) || L[0] || null; if (this.red !== e) { this.red?.querySelector('samp')?.remove(); this.red = e; } if (e && !e.querySelector('samp')) e.insertAdjacentHTML('beforeend', X); return e; }

@@ -24,9 +24,9 @@ async function crypt(encrypt, password, salt, iv, data) {
   try { const box=gcm(key,iv,header); return encrypt ? box.encrypt(data) : box.decrypt(data); }
   finally { key.fill(0); }
 }
-export async function seal(heroes,password) {
+export async function seal(heroes,password,shared) {
   if (!heroes.length) throw Error('There are no saved characters to back up.');
-  const salt=bytes(16), iv=bytes(12), data=utf8.encode(JSON.stringify(heroes));
+  const salt=bytes(16), iv=bytes(12), data=utf8.encode(JSON.stringify(shared ? { heroes, shared } : heroes));
   if (data.length+48 > maxFile) throw Error('The roster is too large for one file.');
   const cipher=await crypt(true,password,salt,iv,data);
   return new Blob([header,salt,iv,cipher],{type:'application/octet-stream'});
@@ -46,9 +46,18 @@ export async function unseal(file,password) {
   if (!header.every((v,i)=>v===b[i])) throw Error('Unrecognized backup version.');
   try {
     const data=await crypt(false,password,b.slice(4,20),b.slice(20,32),b.slice(32));
-    const heroes=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data));
+    const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data));
+    check(payload);
+    const heroes=Array.isArray(payload) ? payload : payload.heroes;
     if (!Array.isArray(heroes) || !heroes.length) throw Error();
-    check(heroes);
+    if (payload.shared) {
+      const { bag, goods, expansions } = payload.shared;
+      if (!Array.isArray(bag) || !goods || Array.isArray(goods) || typeof goods !== 'object' ||
+          !Number.isInteger(expansions) || expansions < 0 || expansions > 12 ||
+          !Object.values(goods).every(n => Number.isSafeInteger(n) && n > 0) ||
+          bag.some(it => !it?.slot || !it.stats || !Number.isInteger(it.q) || it.q < 0 || it.q > 6)) throw Error();
+      heroes.shared = payload.shared;
+    }
     for (const h of heroes) {
       if (!ORDER.includes(h?.cls) || !Number.isInteger(h.lvl) || h.lvl<1 || h.lvl>100 ||
           !h.gear?.weapon || !h.ranks || Array.isArray(h.ranks) || typeof h.ranks !== 'object' ||

@@ -1,9 +1,8 @@
 // What a hero has in mind whom nobody steers. How they fight is in hero.js, where they walk in game.js and live/folk.js, what they trade in trade.js; here is what holds it together:
-// which place comes next, what is worn of what lies in the bag, what the page says they are about, and the hand on the collar when they stand about for no reason.
+// which place comes next, what the page says they are about, and the hand on the collar when they stand about for no reason.
 import { PLACES, HOME, WAY, onward, open, fallen } from '../data/places.js';
 import { all, tales, MOST } from '../quest/ledger.js';
 import { leaving, hollow } from './trade.js';
-import { SLOTS } from '../data/items.js';
 
 const hyp = Math.hypot;
 // ------------------------------------------------------------------------------------------- where to
@@ -51,20 +50,15 @@ const STILL = 6, IDLE = 75, SCENE = 45;                                         
 export class Mind {
   constructor(G) { this.G = G; this.line = ''; this.moves = 0; this.begin(); }
   /** A new place, or another hero. */
-  begin() { Object.assign(this, { still: 0, slow: 0, wait: 0, was: 0, ax: 1e9, az: 1e9, sum: '', timer: undefined, walkedAt: undefined, key: null, heap: [], lookT: 0, next: '', nextT: 0 }); }
+  begin() { Object.assign(this, { still: 0, slow: 0, wait: 0, was: 0, ax: 1e9, az: 1e9, sum: '', timer: undefined, walkedAt: undefined, lookT: 0, next: '', nextT: 0 }); }
   /** Auto has been pressed: whatever the hand had begun is let go, and the hero sets about it now, not in five seconds. */
   wake() {
     const G = this.G, h = G.hero, I = G.input; Object.assign(I, { to: null, foe: null, fire: false }); h.manual = h.grip = 0; h.pauseT = 0; if (G.town) { G.town.idle = 0; G.town.goTo = null; } this.begin(); if (h.save.autoSkills && h.save.pts > 0) { h.spend(); h.loadout(); h.refresh(); }
-  }
-  /** What was too small a gain yesterday may be the better thing since the hero has risen or wears something else beside it: then the whole bag is weighed again, one thing to a picture. */
-  judge(h, s) {
-    const key = s.lvl + ' ' + SLOTS.map((k) => s.gear[k]?.id).join(); if (key !== this.key) { this.key = key; this.heap = s.bag.slice(); } const it = this.heap.pop(); if (!it || h.form || h.changed || !s.bag.includes(it) || !(h.better(it) > .012)) return; const old = s.gear[it.slot]; h.wear(it); if (old && old.id > 9) s.bag.push(old); this.G.hud?.got?.(it, true);
   }
   /** Is somebody striking, speaking or asking just now? Then standing still is no idleness. */
   busy() { const G = this.G, h = G.hero, T = G.town; return h.dead || !!G.pose || !!G.loot?.collecting || !!G.vigil.now || !!G.quests?.talk || !!T?.stop?.here || (!!h.tgt && !h.tgt.dead) || h.busy > 0 || (h.breath > 0 && h.breath < 7) || h.pauseT > 0 || (!!G.wayside?.cur && this.slow < SCENE) || G.foes.some((f) => !f.dead && !f.asleep && hyp(f.x - h.x, f.z - h.z) < 9); }
   update(dt) {
     const G = this.G, h = G.hero, s = h?.save; if (!s || !G.live) return; this.say(dt); if (!s.auto || h.manual > 0 || h.grip > 0) { this.still = this.slow = 0; return; }
-    if (s.autoGear && !G.boss && !(h.tgt && !h.tgt.dead)) this.judge(h, s);
     if ((this.lookT -= dt) > 0) return; const d = .5 - this.lookT; this.lookT = .5; const own = !G.over && (G.train || G.siege || G.ship || G.lair);          // a train, a wall, a ship and a lair have a clock of their own until they are won
     const timer = G.quests?.timer, walkedAt = G.quests?.walkedAt;
     const working = (timer != null && timer !== this.timer) || (walkedAt != null && walkedAt !== this.walkedAt);

@@ -69,7 +69,7 @@ export class Quests {
   send(p, x, z, yaw, from) { if (!p) return; if (p.follow) { if (yaw !== undefined) p.hy = yaw; p.front = null; p.goes = { x, z }; return; } if (p.smith || p.k === 'beast' || (p.set && !p.sits)) return; const h = this.G.hero; p.home9 ||= { walk: p.walk, leg: p.leg, free: p.free, ...(p.sits ? { sits: true, set: p.set, act: p.act, x: p.x, z: p.z, yaw: p.yaw } : {}) }; if (p.sits) { p.sits = p.set = false; p.act = null; p.body?.rig?.stop(.4); } p.walk = [[x, z, 120, (yaw ?? Math.atan2(h.x - x, h.z - z)) * 180 / Math.PI, 'talk']]; p.leg = 0; p.rest = 0; p.free = null; if (from && hyp(p.x - x, p.z - z) > 9) { p.x = from.x; p.z = from.z; } (this.moved ||= new Set()).add(p); }
   /** What one leaves on somebody's hook. It is given back when the next guardian is dead, not sooner. */
   pawn(slot) { const s = this.s, h = this.G.hero, it = s.gear[slot], t = tales(s); if (!it || t.pawn) return; t.pawn = { slot, it }; delete s.gear[slot]; this.redress(it); this.save(); }
-  redeem() { const s = this.s, h = this.G.hero, t = tales(s), p = t.pawn; if (!p) return; delete t.pawn; if (s.gear[p.slot]) h.stash(p.it); else h.wear(p.it); }
+  redeem() { const s = this.s, h = this.G.hero, t = tales(s), p = t.pawn; if (!p) return; if (s.gear[p.slot]) h.take(p.it); else h.wear(p.it); delete t.pawn; }
   redress(it) { const h = this.G.hero; h.pow.read(); h.recalc(); if (it.suit) this.G.wardrobe.dress(h.skin || h.body, this.s.gear); }
   /** Everybody goes back to what they were doing. */
   /** What is said about it later. Where a thing asked, it is whoever the line belongs to, or whoever wrote down an hour. */
@@ -156,7 +156,7 @@ export class Quests {
   shut(H) { const i = this.live.indexOf(H); if (i >= 0) this.live.splice(i, 1); H.clear?.(); if (H.p?.held && H.p.clear) { H.p.clear(); const k = this.things.indexOf(H.p); if (k >= 0) this.things.splice(k, 1); } }
   /** All of it is behind one: paid at once, whatever comes between; the last words from whoever is here to say them, and by the Carrier from everybody else. */
   end(w, L, o, H) {
-    const G = this.G, h = G.hero, s = this.s, q = w.q, F = finish(s, q.id, w.o.proud || 0); if (!F) return; h.gain(F.xp); let it = null; if (F.thing) { it = makeItem(G.rnd, { cls: s.cls, lvl: s.lvl, slot: F.thing.slot, min: q.long ? 4 : 3 }); it.name = F.thing.name; it.tale = F.thing.text; const on = h.take(it); G.hud?.got?.(it, on); }
+    const G = this.G, h = G.hero, s = this.s, q = w.q, F = finish(s, q.id, w.o.proud || 0); if (!F) return; h.gain(F.xp); let it = null; if (F.thing) { it = makeItem(G.rnd, { cls: s.cls, lvl: s.lvl, slot: F.thing.slot, min: q.long ? 4 : 3 }); it.name = F.thing.name; it.tale = F.thing.text; it.kept = true; const on = h.take(it); G.hud?.got?.(it, on); }
     const E = F.end.map((l) => lineOf(l, this.giver(q))), here = F.home || E.every((l) => l.who === 'it' || l.who === 'hero' || this.stands(l.who)); if (here) L.push(...E); else if (E.length) tales(s).post.push(q.id); this.save(); if (!this.G.town) this.took = Math.max(0, this.took - 1);
     this.tell(L, { hold: o.hold || F.home, eaves: o.eaves, id: q.id, done: () => { if (H) this.shut(H); if (this.gone) return; this.paidAt = G.t; G.sound('level', h.x, h.z, .5, 1.25); G.hud?.paid?.(F, it); G.hud?.dirty?.(); this.since9(q); if (!this.far && (q.long || G.town)) { this.asks = this.asks.filter((a) => !a.off); this.more(); } } });
   }

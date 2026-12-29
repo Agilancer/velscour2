@@ -4,6 +4,7 @@
 //   compile(lines)           those lines, read and added up
 //   sheet(save, C, P, live)  the hero: life, ward, armour, speed ... and what one hit of any skill does. live = what holds only now (see game/powers.js)
 //   tune(sheet, k)           a skill as this hero uses it: more missiles, wider, longer
+import { enchantments } from './forge.js';
 import { SLOTS, suitName } from '../data/items.js';
 import { KIT_HANDS } from '../data/hands.js';
 import { SKILLS, baseDamage, weaponPart, manaCost, cooldown, MAX_RANK } from '../data/skills.js';
@@ -19,6 +20,7 @@ export function worn(save) { const n = {}; for (const k of SLOTS) { const it = s
 /** [who gives it, what it does, kind] */
 export function sources(save) {
   const L = powersOf(save.nails || []), have = new Set(save.nails || []); const W = worn(save); for (const s in W) SUIT_STEPS.forEach((q, i) => { if (W[s] >= q && SUIT_GIFTS[s]) L.push([`${suitName(s.slice(s.lastIndexOf('_') + 1))}, ${q} pieces`, SUIT_GIFTS[s].gifts[i], 'suit']); });
+  L.push(...enchantments(save.gear));
   for (const k of SLOTS) { const it = save.gear[k]; if (it?.power && RELICS[it.power]) L.push([RELICS[it.power].name, RELICS[it.power].text, 'relic']); }
   for (const w in save.wounds || {}) { const it = save.wounds[w]; if (!it || !have.has(w) || BY[w]?.kind !== 'wound') continue; if (it.text) L.push([it.name, it.text, 'shard']); if (it.power && RELICS[it.power]) L.push([RELICS[it.power].name, RELICS[it.power].text, 'relic']); }
   if (save.boons) for (const b of save.boons) L.push([b.name, b.text, 'boon']); return L;

@@ -2,7 +2,7 @@
 import { Unit } from './unit.js';
 import { CLASSES } from '../data/classes.js';
 import { SKILLS, range } from '../data/skills.js';
-import { score } from '../data/items.js';
+import { fits, chest } from '../data/containers.js';
 import { xpFor, scarFor, TOP } from '../data/scale.js';
 import { sheet, blow, rankOf, costOf, waitOf, tune, gain } from './sheet.js';
 import { Powers } from './powers.js';
@@ -45,11 +45,29 @@ export class Hero extends Unit {
   spend() { spendOn(this.save); } loadout() { slotsFor(this.save); }
   learn(k) { if (!this.can(k)) return false; const s = this.save; s.pts--; s.ranks[k.id] = (s.ranks[k.id] || 0) + 1; if (s.ranks[k.id] === 1) { if (k.m.free && !s.basic) s.basic = k.id; else if (!k.m.free) { const i = s.slots.indexOf(null); if (i >= 0) s.slots[i] = k.id; } } this.G.hud?.dirty(); return true; }
   gain(xp) { const s = this.save; s.xp += Math.round(xp * this.o.xp); if (s.lvl >= TOP) { while (s.xp >= scarFor(s.scars)) { s.xp -= scarFor(s.scars); s.scars++; this.recalc(); this.G.scar?.(s.scars); } return; } let up = false; while (s.lvl < TOP && s.xp >= xpFor(s.lvl)) { s.xp -= xpFor(s.lvl); s.lvl++; s.pts += 1 + (s.lvl % 2 === 0 ? 1 : 0); up = true; } if (up) { if (s.autoSkills) { this.spend(); this.loadout(); } if (s.autoNails) drive(s); this.pow.read(); this.recalc(); this.hp = this.hpMax; this.mp = this.mpMax; this.G.levelUp(); } }
-  /** Is it better than what is worn? Put it on (auto) or in the bag. */
-  take(it) { const s = this.save; if (s.autoGear && this.better(it) > .012) { const old = s.gear[it.slot]; this.wear(it); if (old && old.id > 9) this.stash(old); return true; } this.stash(it); return false; }
+  /** Gear changes only on a player's command, including during Auto. */
+  take(it) {
+    // Loot.take checks room before collecting world drops. Direct gifts
+    // (including unique quest rewards) have no world drop to come back to.
+    if (!this.stash(it)) {
+      (this.save.awaiting ||= []).push(it);
+      this.G.vigil?.note(it.name, 'Reward saved. Free a slot and claim it in Chests.', 'catch');
+    }
+    return false;
+  }
   /** By what share this would make the hero better. */
   better(it) { return gain(this.save, this.C, it, this.pow.P, buildOf(this.save)?.suits); }
-  stash(it) { const b = this.save.bag; b.push(it); if (b.length > 40) { b.sort((x, y) => y.q - x.q || score(y) - score(x)); const x = b.pop(); this.save.gold += this.G.worth(x); } }
+  stash(it) {
+    const s = this.save;
+    if (fits(s, 'bag')) { s.bag.push(it); return 'bag'; }
+    const box = s.personal ||= chest();
+    if (fits(box, 'personal')) {
+      box.bag.push(it);
+      this.G.vigil?.note(it.name, 'Bag full. Sent to your personal chest.', 'catch');
+      return 'personal';
+    }
+    return null;
+  }
   wear(it) { this.save.gear[it.slot] = it; const i = this.save.bag.indexOf(it); if (i >= 0) this.save.bag.splice(i, 1); this.pow.read(); this.recalc(); if (it.suit || it.slot === 'weapon' || it.slot === 'offhand') { this.G.wardrobe.dress(this.skin || this.body, this.save.gear); if (this.G.fx) { const e = this.G.vfx; e.p.burst(this.x, 1, this.z, { n: 16, r: .5, v: [.4, 1.6], vy: [.4, 1.4], s: [.04, .10], c: [2.6, 2.1, 1.2], life: [.4, .9], t: 34 }); } } this.G.hud?.dirty(); }
   // ------------------------------------------------------------------------------------------- playing
   ready(k) { if (!k || (this.cds[k.id] || 0) > 0) return false; const F = this.pow.F, g = GROUP[k.kind]; if (F.has('silence') && g === 'word') return false; if (F.has('alone') && k.kind === 'summon') return false; return F.has('bloodmagic') ? this.hp > this.lifeCost(k) + this.hpMax * .12 : this.mp >= this.cost(k); }

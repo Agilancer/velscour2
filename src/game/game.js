@@ -8,6 +8,7 @@ import { Caster, MISSILE_MODELS } from './cast.js';
 import { openBook, greatOf } from '../skills/books.js';
 import { release, contact } from '../skills/accents.js';
 import { Show } from '../skills/kit.js';
+import { harvest } from '../data/reagents.js';
 import { Loot } from './loot.js';
 import { Foe, Ally } from './unit.js';
 import { Hero, newSave } from './hero.js';
@@ -175,6 +176,10 @@ export class Game {
   // ------------------------------------------------------------------------------------------- deaths
   kill(u, H, dx, dz, over = 0) {
     if (this.party?.guest) return; if (u.controls) return this.party.down(u); if (u.spared && this.quests?.spares(u)) return; if (u.dead) return; if (u.hero) { if (u.pow.second()) return; if (this.vigil.ready && H !== this.vigil.beatOf.last) { this.vigil.beatOf.last = H; if (this.vigil.beatOf.save(u)) return; } this.vigil.nemesis.slain(H.c); this.slayer = H.c && H.c !== u ? H.c.name || H.c.F?.name : null; } if (u.F?.boss && (this.wild?.refuses?.(u) || this.laws?.refuses(u))) return; u.dead = true; u.hp = 0; u.was = u.dots.slice(); if (u.hero) return this.fallen(dx, dz); if (u.ally) return this.dismiss(u, true); const F = u.F, b = u.body, h = this.hero, el = H.el, x = u.x, z = u.z, y = b.height * .55 * u.scale; if (u.trails) for (const t of u.trails) t.t.open = false; if (u.lamp) this.stage.lights.remove(u.lamp); u.last(); this.foes.splice(this.foes.indexOf(u), 1); this.spills.push({ x, z, k: 1 }); if (this.spills.length > 60) this.spills.shift();
+    // Once per confirmed death. The Throne's last form suppresses ordinary
+    // loot, while some guardians also have a second drop on their death clip.
+    const drop = harvest(u, this.place.id, this.night?.n);
+    if (drop) this.loot.material(drop.id, drop.n, x, z);
     b.u.uFlash.value.w = 0; b.u.uTint.value.setRGB(0, 0, 0); const R = Math.random(), boom = H.big || over > .55 || (H.crit === true && R < .7) || u.kind === 'wicker_porter'; let way = F.boss ? 'boss' : u.ice > 0 || (el === 'cold' && R < .45) ? 'shatter' : boom ? 'gib' : el === 'fire' && R < .5 ? 'burn' : el === 'holy' && R < .4 ? 'light' : (el === 'shadow' || el === 'arcane') && R < .35 ? 'void' : (el === 'acid' || el === 'poison') && R < .45 ? 'melt' : R < .40 ? 'gib' : R < .86 ? 'maim' : 'fall'; const give = () => this.wardrobe.give(b), big = u.champion ? 1.5 : 1;
     if (way === 'gib' || way === 'shatter') { b.u.uBlood.value = Math.max(.8, b.u.uBlood.value); if (way === 'shatter') { b.u.uIce.value = 1; this.sound('shatter', x, z, .9); this.fx.p.burst(x, y, z, { n: 24, v: [2, 7], r: .4, s: [.05, .16], c: EL.cold.c, life: [.6, 1.3], t: T.ice, g: 12, land: 3, spin: 6 }); this.fx.p.burst(x, y, z, { n: 7, v: [.5, 2], s: [.3, .5], s1: 1.1, c: [.35, .45, .6], a: .4, life: .9, t: [1, 2, 3], add: .3, d: 2 }); } this.vfx.gore(x, y, z, dx, dz, (way === 'shatter' ? .55 : 1) * u.blood ** .5 * big); this.gibs.burst(b, dx, dz, rnd(.85, 1.25) * (1 + Math.min(.6, over * .4)), 255, give); this.gibs.meat(x, y, z, rnd(5, 9) * u.blood * big, dx, dz); this.sound('gib', x, z, .9); this.stage.quake(.12 * big, x, z); }
     else if (way === 'boss') this.bossDies(u); else {

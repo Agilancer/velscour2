@@ -4,6 +4,8 @@ import { modelMaterial, surface } from '../render/surface.js';
 import { subset } from '../core/outfit.js';
 import { cutGeo, load } from './body.js';
 import { RARITY, makeItem } from '../data/items.js';
+import { GOODS, gather } from '../data/goods.js';
+import { fits } from '../data/containers.js';
 import { goldOf } from '../data/scale.js';
 import { T, B, M } from '../render/fx.js';
 
@@ -42,6 +44,20 @@ export class Loot {
   /** How much gold, and how good the gear: what the hero is worth to fortune, and what this Night pays. */
   coins(a, b, lvl, k = 1) { const G = this.G; return Math.max(1, Math.round(rnd(a, b) * goldOf(lvl) * k * (G.hero.o?.gold || 1) * (G.night?.gold || 1))); }
   get find() { const G = this.G; return (G.hero.o?.find || 0) + (G.night?.find || 0); }
+  material(id, count, x, z) {
+    const g = GOODS[id], G = this.G;
+    const where = gather(G.hero.save, id, count);
+    if (where) return this.receipt(id, count, where, x, z);
+    // Remain visible on the ground if both containers are full.
+    this.drop(x, z, { goods: id, count, name: count + ' ' + g.name, model: 'knucklebone', slot: 'ring', q: 3 });
+  }
+  receipt(id, n, where, x, z) {
+    const g = GOODS[id], G = this.G;
+    G.float(x, 1.6, z, '+' + n + ' ' + g.name, g.css, 15);
+    G.sound('goods', x, z, .7);
+    G.vigil.note(n + ' ' + g.name, where === 'bag' ? g.use : 'Bag full. Sent to your personal chest.', 'goods', id);
+    G.hud?.dirty();
+  }
   /** What a body leaves behind. */
   from(u) {
     const G = this.G, h = G.hero, F = u.F, lvl = u.lvl, R = G.rnd, find = this.find, one = 1 / (u.many || 1); if (Math.random() < (F.boss || u.champion ? 1 : .19 * one)) this.drop(u.x, u.z, { gold: this.coins(4, 11, lvl, F.boss ? 14 : u.champion ? 5 : 1) }); if (Math.random() < (F.boss ? 1 : u.champion ? .5 : .035 * one)) this.drop(u.x, u.z, { flask: 1 });
@@ -104,8 +120,22 @@ export class Loot {
   }
   /** The nearest thing worth picking up. What he has once set out for he goes on wanting six metres further off: the way there may lead away from it at first, and at the edge of his reach he would turn round for ever. */
   want(h, r = 11) { let b = null, m = r; for (const o of this.all) { if (o.t < .8 || !o.want || o.pass > this.G.t) continue; const d = Math.hypot(o.x - h.x, o.z - h.z) - (o === this.bent ? 6 : 0); if (d < m) { m = d; b = o; } } return (this.bent = b); }
+  room(it) {
+    const s = this.G.hero.save;
+    return it.gold || it.flask || fits(s, 'bag', it.goods) || !s.personal || fits(s.personal, 'personal', it.goods);
+  }
   take(o) {
-    const G = this.G, h = G.hero, it = o.it; o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam, .3); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); h.pow?.fire('orb', {}); if (it.gold) { G.vigil.emit('gold', o); h.save.gold += it.gold; G.float(o.x, 1, o.z, `+${it.gold}`, '#ffd76a', 13); G.sound('coin', o.x, o.z, .5); return; } if (it.flask) { h.save.flasks = Math.min(9, h.save.flasks + 1); G.sound('potion', o.x, o.z, .5); G.float(o.x, 1.2, o.z, 'Flask', '#ff6a6a', 13); return; }
+    const G = this.G, h = G.hero, it = o.it;
+    if (!this.room(it)) {
+      if (!o.blocked) G.vigil.note('Bag and chest full', 'Free a slot to collect ' + it.name + '.', 'catch');
+      o.blocked = true;
+      o.want = false;
+      this.opened?.drops.delete(o);
+      this.taps?.drops.delete(o);
+      return;
+    }
+    o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam, .3); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); if (it.goods) return this.receipt(it.goods, it.count, gather(h.save, it.goods, it.count), o.x, o.z);
+    h.pow?.fire('orb', {}); if (it.gold) { G.vigil.emit('gold', o); h.save.gold += it.gold; G.float(o.x, 1, o.z, `+${it.gold}`, '#ffd76a', 13); G.sound('coin', o.x, o.z, .5); return; } if (it.flask) { h.save.flasks = Math.min(9, h.save.flasks + 1); G.sound('potion', o.x, o.z, .5); G.float(o.x, 1.2, o.z, 'Flask', '#ff6a6a', 13); return; }
     const on = h.take(it), Q = RARITY[it.q]; G.vigil.emit('item', { q: it.q, worn: on }); G.hud?.got(it, on); G.sound(it.q > 3 ? 'legend' : 'pickup', o.x, o.z, .6); if (it.q > 3) G.speaker?.say('rare_find', { after: 1 }); G.fx.p.burst(o.x, .4, o.z, { n: 8 + it.q * 4, v: [.5, 2], vy: [.5, 2], s: [.04, .10], c: Q.c, life: [.4, .9], t: T.mote });
   }
   update(dt) {
@@ -113,7 +143,8 @@ export class Loot {
       const o = this.all[i], it = o.it, q = RARITY[it.q || 0]; o.t += dt; const u = Math.min(1, o.t / .55); o.x = o.x0 + (o.x1 - o.x0) * u; o.z = o.z0 + (o.z1 - o.z0) * u; const hop = Math.sin(u * Math.PI) * 1.8; if (o.g) { const g = o.g, lie = g.userData.lie; g.position.set(o.x, g.userData.h * g.scale.x + hop, o.z); g.rotation.set(lie ? Math.PI / 2 * u : 0, o.a + (u < 1 ? u * 9 : 0), lie ? o.a : (1 - u) * 5); }
       if (u >= 1 && !o.down) { o.down = true; const gear = !it.gold && !it.flask; if (gear) { G.sound(it.q > 3 ? 'legend_drop' : it.q > 2 ? 'rare_drop' : 'drop', o.x, o.z, it.q > 3 ? 1 : it.q > 2 ? .6 : .4); if (it.q > 0) { o.beam = G.fx.b.add({ type: B.pillar, a: [o.x, 0, o.z], b: [o.x, 3 + it.q * 1.3, o.z], w: .14 + it.q * .06, c: q.c, k: .5 + it.q * .08, life: 0 }); o.mark = G.fx.m.add({ type: it.q > 3 ? M.star : M.blob, x: o.x, z: o.z, r: .5 + it.q * .12, c: q.c, a: .8, life: 0, add: 1 }); } if (it.q > 2) o.l = G.stage.lights.add({ x: o.x, z: o.z, y: .8, c: q.c.map((v) => v / 4), p: 8 + it.q * 3, r: 4 }); if (it.q > 3) { G.stage.post.wave(o.x, .6, o.z, .4, .4, .5); G.fx.m.add({ type: M.ring, x: o.x, z: o.z, r: 3, c: q.c, life: .8 }); } } }
       if (o.down && it.q > 2 && Math.random() < dt * 9) G.fx.p.one({ x: o.x + rnd(-.3, .3), y: rnd(0, .5), z: o.z + rnd(-.3, .3), vy: rnd(.6, 1.8), s: .05, c: q.c, life: 1, t: T.mote, weak: true });
-      const d = Math.hypot(h.x - o.x, h.z - o.z); if (o.down && !h.dead) { if (o.recall || (it.gold && d < 3.2)) { const k = Math.min(1, dt * 9 / d); o.x1 += (h.x - o.x1) * k * 3; o.z1 += (h.z - o.z1) * k * 3; } if (d < (it.gold ? .8 : 1.35)) this.take(o); } if (o.t > 160 || o.gone) { if (!o.gone) { o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); } this.all.splice(i, 1); }
+      if (o.blocked && this.room(it)) { o.blocked = false; o.want = true; }
+      const d = Math.hypot(h.x - o.x, h.z - o.z); if (!o.blocked && o.down && !h.dead) { if (o.recall || (it.gold && d < 3.2)) { const k = Math.min(1, dt * 9 / d); o.x1 += (h.x - o.x1) * k * 3; o.z1 += (h.z - o.z1) * k * 3; } if (d < (it.gold ? .8 : 1.35)) this.take(o); } if (o.t > 160 || o.gone) { if (!o.gone) { o.gone = true; o.g?.removeFromParent(); if (o.beam) G.fx.b.remove(o.beam); if (o.mark) G.fx.m.remove(o.mark); if (o.l) G.stage.lights.remove(o.l); } this.all.splice(i, 1); }
     }
   }
   clear() { this.cancel(); this.bent = null; for (const o of this.all) { o.gone = true; o.g?.removeFromParent(); if (o.l) this.G.stage.lights.remove(o.l); if (o.beam) this.G.fx.b.remove(o.beam); if (o.mark) this.G.fx.m.remove(o.mark); } this.all.length = 0; for (const mat of this.mats.values()) mat.dispose(); this.mats = new Map(); }

@@ -89,6 +89,8 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Weapon paths | The Vampire and Rogue no longer show rapid reversals on draw and dash. The Lancer from #113 also passed. Both shield tests are clear for the Lancer and Dragon Knight. Combat event timing is unchanged. |
 | Mobile rendering | [Measurements and sources](MOBILE_RENDERING.md). Smooth mode targets 60 Hz on phones. `?frames` reports the active profile, size and cadence. Ordered WebGPU particle draws, smaller contact buffers, batched floor updates and a softer shadow curve are in. Sustained phone performance remains unverified. |
 
+**Equipment and crafting, 28 December 2026.** The Bag now has Equip Best, protected salvage, a Forge with eight ten-rank enchantments and four paired powers, and expandable personal and shared chests. Materials stack in gear slots. Auto's spare gear preference is per hero. The economy and touch tests are in `tools/tests/forge.mjs` and `tools/tests/workshop.js`.
+
 ## Not done, and known
 
 - **The heroes before the two critics** (28 December 2026): round 1 passed two of twenty (Gunner, Dragon Knight). Stands, blows, casts and hits of the others were made anew; round 2: Kovalenko passes 15, Morales 6, both together five (Paladin, Gunner, Totem Master, Vampire, Dragon Knight). Five heroes cured since, not judged again. Scores in `docs/critics/overhaul-2026-12/`, the state in the last chapter of [`briefs/poses_state.md`](briefs/poses_state.md). After it: foes, guardians, company, townspeople, beasts ([`briefs/poses/foes.md`](briefs/poses/foes.md)).

@@ -1,5 +1,6 @@
 // Keep the original class keys and "last" for old games and direct class links.
 // Further heroes of that class get their own keys. A preview never reserves one.
+import { used } from '../data/containers.js';
 import { ORDER } from '../data/classes.js';
 
 const KEY = 'velscour2.1';
@@ -58,8 +59,14 @@ export function restore(roster, heroes) {
   if (roster.error) throw Error(roster.error);
   const next = new Roster();
   if (next.error || next.raw !== roster.raw) throw Error('Your roster changed. Reload before restoring.');
+  // An import never replaces another roster's belongings.
+  const keepShared = !!(heroes.shared && next.data.shared && used(next.data.shared));
+  if (heroes.shared && !keepShared) {
+    next.data.shared = { ...heroes.shared, expansions: Math.max(heroes.shared.expansions, next.data.shared?.expansions || 0) };
+  }
   for (const h of heroes.slice().reverse()) next.record(next.free(h.cls),h);
   if (!next.write()) throw Error(next.error);
   Object.assign(roster.data,next.data);
   roster.raw=next.raw;
+  return { keepShared };
 }

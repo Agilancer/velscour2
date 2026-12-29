@@ -466,6 +466,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 ### 10.9 Content
 **Thornwood Barrow** is new and can be played to the end; its open points (critics, pictures of every deed, triangles, a guardian who falls too soon) are in [`briefs/lands_state.md`](briefs/lands_state.md), together with those of the **Forsaken Wilds** (new as well, played to the end; critics are missing there too) and what stands in **Crowfield**, the first place that is a folder of its own and was made in Blender. Four-legged foes exist now (`tools/borrow/wildfoes.py`, `src/anim/wilds.js`): a new one is a recipe and a line. 221 places of the map are not built; the next ones follow the road of `world.js` (areas marked `*` first).
 
+**Equipment and crafting, 28 December.** Equip Best is manual. Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
+
 ## 11. The list of known faults
 
 **Camera coverage.** Simulated insets, projected helmets and software rendering cover layout and framing. Live rotation on a physical phone and a complete hardware playthrough of the ending still need a check.
@@ -565,6 +567,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **A chosen chest:** a hero who has set out for a chest and whose way first leads further off turns back and lets it be after 12 s of walking. Keeping to the chosen one (closed pull request 82) brought the standing still in Hexenmere from 31 to 20 s.
 - **The Altar Beneath, seed 29:** a way of only 57 m (`area.mjs`). **The Mire Mother's lair:** her two deeds name clips she has since pull request 85; her fight was not replayed.
 - **`wreck.mjs` over all lands at once** named 4 things on 27 December; land by land it is content. Not looked into.
+
+**Inventory verification.** The new screens were reviewed at both phone orientations, short portrait and desktop in Chromium. A physical iPhone or iPad check and a full level 1–100 crafting playthrough remain unverified.
 
 ## 12. What is not in the repository
 
@@ -712,6 +716,8 @@ Kept up to date with each merge; the last entry is the newest.
 - **28 December 2026, the second critic's list.** Blows go through hips and boots (`drive` in `own/borne.js`), staffs, jar and door are carried near the body, the Rogue walks instead of marching. Checked by tests and in pictures; round 3 of both critics is due. What is left: last chapter of [`briefs/poses_state.md`](briefs/poses_state.md).
 - **28 December 2026, both fists on the hilt.** Morales passes eight of fourteen in round 3; the six others worked over since and before the critics again. New: `tools/motion/both.mjs` and `tools/tests/both.mjs`. Next: her round 4, Kovalenko's round 3, then foes, guardians, townspeople, beasts (`briefs/poses/foes.md`).
 - **28 December 2026, the heroes out of recordings.** The owner threw the round before out ("NONE OF THE CHARACTERS SHOULD BE CROUCHING", "LOOK AT EVERYONE FROM AT LEAST 8 DIRECTIONS", hands on the pommel, blows that nobody would strike) and asked for research, Blender with Rokoko and the critics again. Everybody stands, walks, runs and strikes out of recordings now, hands under the guard (`HILT`, `hilts.mjs`), judged from eight sides and from above beside the Before (`critics_nine_views.md`). Critics' rounds 23 to 31. Merged on the way: pull requests 99 and 100. Learned: a mean hides what one moment shows (the limp, the hidden face), so tests now look at the worst moment; and what one critic rejects on one hero is measured on all twenty before it is cured. Measure what is seen: `limp.mjs` measured bones while the boots limped, `flinch.mjs` how far and not which way, `inside.mjs` thighs as thin as sticks; each said "well" for two rounds while the critics saw the fault. And run a new test once on the version that was thrown out: if it says "well" there too, it is worth nothing.
+
+**28 December 2026, the Forge.** Preserve the confirmed kill hook for material drops. Ordinary loot can trigger twice on some guardian deaths and the Throne finale suppresses ordinary loot. Keep both sides of shared transfers in one roster write. See `docs/critics/interface/forge.md`.
 
 ## 15. The road to ten out of ten
 

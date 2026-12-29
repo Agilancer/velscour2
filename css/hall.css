@@ -196,7 +196,7 @@
   #hall .t { margin: 0 0 3px; }
   #hall .t::after { height: 13px; margin: 3px auto; }
   #hall .fights { font-size: clamp(15px, 4.1vw, 19px); }
-  #hall .twenty { padding: 9px 4px 6px; }
+  #hall .twenty { padding: 9px 4px 6px; gap: max(8px, var(--gap)); }
   #hall[data-mode=new] .twenty { grid-template-columns: repeat(5, minmax(44px, min(15.2vw, 6.8vh))); }
   #hall .twenty em { border-image-width: 9px; }
   #hall .go { width: min(100%, 530px); justify-self: center; padding-top: 6px; }

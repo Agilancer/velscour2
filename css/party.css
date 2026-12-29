@@ -6,7 +6,7 @@
 #boot button[data-mode=vault] { position: fixed; right: max(12px,var(--sr)); top: max(10px,var(--st)); width: 260px; height: 46px; }
 #boot button[data-mode=vault] b { font-size: 14px; }
 @media (orientation: portrait) {
-  #boot nav { bottom: max(3.5vh, var(--sb)); gap: 6px; --height: clamp(46px,6.6vh,66px); }
+  #boot nav { bottom: max(3.5vh, var(--sb)); gap: 8px; --height: clamp(46px,6.6vh,66px); }
   #boot nav button:not([data-mode=vault]) { width: min(88vw,380px); }
   #boot button[data-mode=lan] b { font-size: clamp(13px,4.4vw,19px); }
   #boot button[data-mode=vault] { right: calc(50vw - 130px); }

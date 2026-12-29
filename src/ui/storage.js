@@ -46,7 +46,7 @@ export function vault(roster, prompt=false) {
     <div class="v2row"><button class="act allow">Allow</button><button class="act dim deny">No thanks</button></div>
     <section ${prompt?'hidden':''}>
       <h3>Encrypted backup</h3>
-      <p>Keep your passphrase safe. It can’t be recovered. Import adds copies without replacing existing heroes.</p>
+      <p>Keep your passphrase safe. It can’t be recovered. Import adds copies of heroes and their personal chests. The shared chest is restored only if yours is empty.</p>
       <input type="password" placeholder="Passphrase (10+ characters)" aria-label="Backup passphrase" autocomplete="off" maxlength="256">
       <input type="password" placeholder="Repeat to download" aria-label="Repeat passphrase" autocomplete="off" maxlength="256">
       <button class="act save">Download all characters</button>
@@ -71,7 +71,7 @@ export function vault(roster, prompt=false) {
     status.textContent='Extra caching is '+(choice()==='yes'?'on.':'off.');
     action('.save',async()=>{
       if (pass.value!==again.value) throw Error('The passphrases differ.');
-      const data=await seal(roster.list().map(id=>roster.data.heroes[id]),pass.value);
+      const data=await seal(roster.list().map(id=>roster.data.heroes[id]),pass.value,roster.data.shared);
       if (!d.open) return '';
       const link=document.createElement('a');
       link.href=URL.createObjectURL(data); link.download='Velscour2-'+new Date().toISOString().slice(0,10)+'.v2save';
@@ -82,9 +82,9 @@ export function vault(roster, prompt=false) {
     action('.restore',async()=>{
       const heroes=await unseal(file.files[0],pass.value);
       if (!d.open) return '';
-      restore(roster,heroes);
+      const { keepShared }=restore(roster,heroes);
       pass.value=again.value=file.value='';
-      return 'Restored '+heroes.length+'. Choose Continue to play.';
+      return 'Restored '+heroes.length+'. '+(keepShared ? 'Your existing shared chest was kept. ' : '')+'Choose Continue to play.';
     });
   }
   return d;

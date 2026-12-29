@@ -1,22 +1,24 @@
 # Local Network Multiplayer
 
-One desktop leads the campaign. Up to seven more players can join in desktop or mobile browsers on the same trusted private network. Everyone uses their normal character gallery. The helper serves the game and carries controls and snapshots. It doesn't need a cloud account or a public port.
+One desktop player hosts and plays. Up to seven friends can join on desktop, phone or tablet. Everyone should use the same trusted Wi-Fi or local network. The regular browser game needs no installation.
 
-## Start a party
+## Host a game
 
-1. On the desktop, download the full game repository and extract it. Install Node.js 22.18 or later. From the game directory run the following commands.
+1. On a desktop, choose **Local Network Multiplayer** → **Host a game**. You go straight to the character gallery.
+2. Share the eight-character code at the top of the screen. Select the code to show a QR code, copy an invitation link or see who has joined. If your browser exposes its local IP and automatic discovery is available, the invite panel also shows that address.
+3. Choose a saved hero and press **Start Game**, or name a new character as usual. You play as the leader. Everyone who is ready enters with you. Others can join during play. Keep the tab open and in the foreground.
 
-   ```sh
-   cd tools/lan
-   npm ci
-   npm start
-   ```
+## Join a game
 
-2. Keep the terminal open. Allow the helper through the firewall on private networks only. Open <http://127.0.0.1:8787/> on that desktop. Choose **Local Network Multiplayer** → **Host on this desktop**. Share the address shown on screen. If there are several, use the one for the Wi-Fi or Ethernet adapter connected to the other players.
-3. Guests can open the displayed address, including `:8787`, directly in their browsers. From **Local Network Multiplayer**, choose **Automatically connect to host** or type the private IPv4 address and choose **Join**. Grant local network access if asked. A guest opening the desktop's address needs no install.
-4. Choose characters. The host can enter before guests or wait for everyone. Keep the host game in the foreground. Tap the party counter to see the address and roster, leave, or end the party. Stop the helper with Ctrl+C. For another session run `npm start` in the same directory. After updating the game, repeat `npm ci`.
+Choose **Local Network Multiplayer** → **Automatically connect to host**. You can also enter the code and press **Join**, or open a link or scan the QR with the phone camera to fill in the code. If the desktop shows a host IP, you can type that instead. Select your character. If the host is still choosing, the waiting screen shows the party. The game starts automatically when the host enters.
 
-The helper announces `velscour2.local` by multicast DNS while a party is hosted. Automatic join tries the page's own helper, the last connected address and that name. If several hosts are present, use a specific IP. Some browsers block connections from HTTPS pages to local HTTP servers. Open the displayed HTTP address directly if connecting from the public site fails. For discovery failures, try the IP, check the firewall (TCP 8787 and multicast DNS on UDP 5353) and avoid networks with Wi-Fi client isolation. Never forward these ports to the internet. The helper uses HTTP and WebSocket without TLS. Join only on a trusted network with a trusted host.
+**If discovery fails**, use the code or QR. Those also help distinguish two parties on the same network. Guest Wi-Fi with device isolation, browser restrictions, VPNs or a firewall can block direct connections. Check that both devices can reach each other. Keep your invitation private. To leave, select the party badge. When the leader ends the party everyone disconnects.
+
+The regular browser version needs internet access to introduce players. PeerJS Cloud exchanges WebRTC connection information. The game sends controls and world snapshots directly between players. There is no relay for gameplay. A separate, optional Google STUN lookup on hosting and automatic discovery checks for a shared public IPv4 gateway. It derives a discovery name locally. Blocking this lookup leaves code and QR joining available. No camera, microphone, location or account is required in the game. Browsers can hide private IP addresses. Automatic discovery is a convenience on a trusted network, not identity verification.
+
+## Offline option for maintainers
+
+The existing local server is still available for networks without internet. Install Node.js 22.18 or later on the desktop and run `npm ci` followed by `npm start` inside `tools/lan` before going offline. On that desktop open <http://127.0.0.1:8787/> and select **Host a game**. Guests open the displayed HTTP address including port 8787. This mode uses HTTP, local WebSocket and multicast DNS at `velscour2.local`. Only allow the helper on trusted private networks. Never forward its ports to the internet. Different web addresses have separate character storage.
 
 ## What a character keeps
 
@@ -32,8 +34,12 @@ To move or recover heroes, open **Characters & storage** (or **Character backups
 
 ## Implementation and tests
 
-- The host browser simulates movement, enemies, health, skills, cooldowns, deaths and rewards. Only loopback may host. Guest messages carry a class, build and name followed by bounded, sequenced controls. The relay assigns identity, rejects stale inputs and limits message size and rate. It never accepts guest-supplied inventory, damage or positions. The host and local save owners remain trusted. File encryption protects a backup, and cannot certify legitimate play.
+- The host browser simulates movement, enemies, health, skills, cooldowns, deaths and rewards. The leader is seat zero. Only loopback may claim that seat on the optional local server. Guest messages carry a class, build and name followed by bounded, sequenced controls. The host assigns identity, rejects stale inputs and limits message size and rate. It never accepts guest-supplied inventory, damage or positions. The host and local save owners remain trusted. File encryption protects a backup, and cannot certify legitimate play.
 - The host sends quantized snapshots at up to about 20 Hz. Guests predict directional movement, ease corrections and send controls at about 25 Hz plus immediate actions. Congested sockets skip frames. Each area has its own epoch and generation seed. On a brief network interruption the seat is reserved for 20 seconds. A page reload requires a fresh join.
 - Backups use a V2B1 header, a random 16-byte salt, PBKDF2-SHA256 with 600,000 iterations and AES-256-GCM with a random 12-byte IV. The header is authenticated. Web Crypto and the local helper's pinned Noble modules read the same files.
-- Run `npm test` inside `tools/lan`. With Playwright and Chromium available, run `node tools/tests/lan.js`, `node tools/tests/lan-crossplay.js` and `node tools/tests/lan-storage.js` separately from the repository root. Set CHROME to override the Chromium executable. The first two tests require port 8787 to be free.
+- Run `npm test` inside `tools/lan`. With Playwright and Chromium available, run `node tools/tests/lan.js`, `node tools/tests/lan-crossplay.js` `node tools/tests/lan-lobby.js` and `node tools/tests/lan-storage.js` separately from the repository root. Set CHROME to override the Chromium executable. The first three tests require port 8787 to be free.
 - Before a release test a physical phone and desktop on Wi-Fi. Check discovery, IP join, foreground and background transitions, connection recovery, ordinary combat, summons, scripted bosses, town and travel. The host owns scripted encounters. Some special enemies, summoned allies, quest scenes and effects can differ on guests. Loopback timings do not predict Wi-Fi latency.
+
+## Browser dependencies
+
+PeerJS 1.5.5 and qrcode-generator 2.0.4 are vendored under `vendor/peerjs` and `vendor/qrcode` with their MIT notices. The peer client loads when connecting. QR generation runs locally when the host opens the invite.

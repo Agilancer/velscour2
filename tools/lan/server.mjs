@@ -9,8 +9,7 @@ import { createReadStream } from 'node:fs';
 import { WebSocketServer } from 'ws';
 import multicast from 'multicast-dns';
 import { PORT, VERSION, ALIAS, LIMIT, loopback, localIP, input } from '../../src/lan/protocol.js';
-import { ORDER } from '../../src/data/classes.js';
-import { clean } from '../../src/data/names.js';
+import { identity } from '../../src/lan/identity.js';
 
 const root = fileURLToPath(new URL('../../',import.meta.url));
 const interfaces = () => Object.values(networkInterfaces()).flat().filter(n => n.family === 'IPv4' && !n.internal && localIP(n.address));
@@ -136,9 +135,10 @@ export async function launch({ port=PORT, discover=true, bind='0.0.0.0' }={}) {
       if (p.ws !== ws) return;
       if (m.type === 'leave') { expired=true; remove(p); return ws.close(); }
       if (m.type === 'ping') return send(ws,{type:'pong',at:Number(m.at)});
-      if (m.type === 'hero' && !p.hero && ORDER.includes(m.cls)) {
-        p.hero={ cls:m.cls,name:(typeof m.name==='string' && clean(m.name))||m.cls,build:typeof m.build === 'string' && m.build.startsWith(m.cls+'.b') && /^\w+\.b\d{1,2}$/.test(m.build) ? m.build : null };
-        return roster();
+      if (m.type === 'hero' && !p.hero) {
+        p.hero=identity(m);
+        if (p.hero) roster();
+        return;
       }
       if (p.id) {
         const cmd = m.type === 'input' && p.hero && input(m);

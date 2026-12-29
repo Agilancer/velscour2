@@ -45,3 +45,16 @@
 .v2row .act { flex:1; }
 .partyBadge { position:fixed; top:calc(var(--st) + 5px); left:50%; transform:translateX(-50%); z-index:8; min-height:44px; max-width:39vw; font:700 14px/1.1 Cinzel,serif; color:var(--bone); background:#090404dd; padding:4px 12px; border:6px solid transparent; border-image:url(../assets/ui/frame/chip.webp) 9 / 7px; }
 @media(max-width:660px) { .partyBadge { top:calc(var(--st) + 60px); max-width:34vw; font-size:13px; padding:0 3px; } }
+.v2lobby .v2intro { font-size:18px; margin-bottom:16px; }
+.v2lobby .host { margin-bottom:16px; }
+.v2lobby .v2hint { color:var(--gold); font-size:15px; }
+.v2lobby .v2row input { min-width:0; flex:1; }
+.v2lobby .v2row .join { flex:0 0 27%; }
+.v2panel .v2players { padding:0; margin:12px 0; list-style:none; }
+.v2players li { display:flex; gap:8px; justify-content:space-between; align-items:center; text-align:left; padding:7px 5px; border-bottom:1px solid #855b354d; color:var(--bone); }
+.v2players small { font:700 13px Cinzel,serif; color:var(--gold); }
+.v2panel strong.addresses { display:block; letter-spacing:.08em; font-size:23px; overflow-wrap:anywhere; }
+.v2panel .v2qr { display:block; margin:12px auto; width:min(180px,46vw); height:auto; image-rendering:pixelated; }
+.v2panel [role=status] { user-select:text; -webkit-user-select:text; }
+.partyBadge.v2selecting { top:calc(var(--st) + 4px); max-width:34vw; padding:3px 10px; line-height:1.2; }
+@media(max-width:780px) { .partyBadge.v2selecting { font-size:13px; padding:1px 3px; } }

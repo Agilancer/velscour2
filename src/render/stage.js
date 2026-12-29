@@ -20,9 +20,9 @@ export const QUALITY = {
 };
 /** What a phone takes instead: no extra samples, more pixels (px: how many at most, max: of the screen's own), and at high the smaller maps, since its screen is small. `tools/tests/cost.js` counts what a picture fills. */
 export const PHONE = {
-  low: { msaa: 0, px: 1, max: 1.25, pixels: 650000 },
-  mid: { msaa: 0, max: 1.7, pixels: 1100000 },
-  high: { msaa: 0, max: 2.25, pixels: 1900000, tex: 512, shadow: 1536, gore: 1024 },
+  low: { msaa: 0, px: 1, max: 1.15, pixels: 500000 },
+  mid: { msaa: 0, max: 1.5, pixels: 850000 },
+  high: { msaa: 0, max: 1.75, pixels: 1200000, lazy: true, tex: 512, shadow: 1536, gore: 1024 },      // lazy: on the owner's iPhone 17 Pro Max high fell from 57 to 44 pictures a second in a fight; the moon's shadows every second picture halve what is drawn twice
 };
 /** Phones begin with the fine picture; main.js lowers its size while it is too slow, and `slow` remembers a phone for which even that was too much. */
 export const mobile = () => matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

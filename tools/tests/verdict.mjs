@@ -8,11 +8,10 @@ console.log('ok, half a minute of play gives pictures a second, and begins anew'
 const play = (...f) => { for (const [fps, scale = 1] of f) keepPace(climb(pace(), fps, scale, true)); }, visit = () => RUNGS[rung()];
 assert.deepEqual(visit(), { q: 'mid', gpu: false }, 'a phone begins with WebGL2 at mid');
 play([60]); assert.equal(pace().next, undefined, 'half a minute is not enough'); play([52]); play([60]); assert.equal(pace().next, undefined, 'the two must follow each other'); play([60]); assert.equal(pace().next, 2); play([20, .6]); assert.equal(pace().next, 2, 'what is decided stays for this visit');
-assert.deepEqual(visit(), { q: 'high', gpu: false }); assert.equal(pace().trying, 2); play([60], [60]); assert.equal(pace().trying, null); play([60, .9], [60], [60]); assert.equal(pace().next, 3, 'sixty with a smaller picture does not count');
-assert.deepEqual(visit(), { q: 'high', gpu: true }, 'the top: WebGPU'); play([60], [60], [60], [60]); assert.equal(pace().next, null, 'nothing above it'); assert.equal(rung(), 3);
-play([40, .6]); assert.equal(pace().next, 2, 'too slow at the smallest picture: down'); assert.deepEqual(visit(), { q: 'high', gpu: false }); play([60], [60], [60]); assert.equal(pace().next, null, 'what failed is not tried again within the week');
-keepPace({ ...pace(), toppedAt: Date.now() - 8 * 864e5 }); play([60], [60]); assert.equal(pace().next, 3, 'after a week it is');
-visit(); play([60, .8], [58, .9]); assert.equal(pace().next, 2, 'a new rung that needs a smaller picture is given back'); visit();
+assert.deepEqual(visit(), { q: 'high', gpu: false }); assert.equal(pace().trying, 2); play([60], [60]); assert.equal(pace().trying, null); play([60], [60], [60], [60]); assert.equal(pace().next, null, 'nothing above high: no rung of a phone has WebGPU'); assert.ok(RUNGS.every((r) => !r.gpu)); assert.equal(rung(), 2);
+play([40, .6]); assert.equal(pace().next, 1, 'too slow at the smallest picture: down'); assert.deepEqual(visit(), { q: 'mid', gpu: false }); play([60], [60], [60]); assert.equal(pace().next, null, 'what failed is not tried again within the week');
+keepPace({ ...pace(), toppedAt: Date.now() - 8 * 864e5 }); play([60], [60]); assert.equal(pace().next, 2, 'after a week it is');
+visit(); play([60, .8], [58, .9]); assert.equal(pace().next, 1, 'a new rung that needs a smaller picture is given back'); visit();
 mem.clear(); play([30, .8], [30, .7]); assert.equal(pace().next, undefined, 'slow, but the picture can still shrink'); play([30, .6]); assert.equal(pace().next, 0); assert.deepEqual(visit(), { q: 'low', gpu: false }); play([20, .6]); assert.equal(pace().next, null); assert.equal(rung(), 0);
 mem.clear(); keepPace(climb(pace(), 30, 1, false)); assert.equal(pace().next, 0, 'where Auto cannot shrink the picture, slow is slow');
 console.log('ok, the ladder: up after a minute at sixty with the whole picture, down when a new rung does not hold or the smallest picture is too slow, and a failed rung rests for a week');

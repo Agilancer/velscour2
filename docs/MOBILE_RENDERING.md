@@ -28,17 +28,27 @@ The same Paladin in the Ruined Temple, 440 × 956 CSS pixels at DPR 3, seed 3, l
 
 At one size (440 × 956, one sample) WebGPU mid took 880 ms and WebGL2 mid 408 ms. With the scene hidden, 317 and 136 ms remained for the passes after it. Without lamp shadows WebGPU saved 6%, without shafts 10%, without contact shade 5%: the extras are a fifth, the rest is the scene pass and the chain behind it. Three's WebGPU renderer keeps one uniform buffer for each thing it draws and writes them every picture ([three.js #30560](https://github.com/mrdoob/three.js/issues/30560), open).
 
+**Measured by the owner the same day** (iPhone 17 Pro Max, Safari, `?frames`, the code before these changes, a Vampire in a fight):
+
+| Renderer and quality | Picture | Pictures a second | 95th interval |
+|---|---:|---:|---:|
+| WebGPU high | 704 × 1178 | 12.7 to 15.1 | 93 to 116 ms |
+| WebGPU low (Auto had shrunk it) | 211 × 353 | 22.8 to 46.8 | 55 to 59 ms |
+| WebGL2 high | 704 × 1178 | 44.3 (fight) to 56.8 (calm) | 23 ms |
+
+WebGPU is slow there whatever the size of the picture: its cost is fixed for each picture, not for each pixel. First suspect: every herd of props is drawn with `drawIndexedIndirect` (`gpu/cull.js`), in the picture and in each shadow, and WebKit sends indexed and indirect draws through a slow validation path ([WebKit #78649](https://github.com/WebKit/WebKit/pull/78649); what it costs elsewhere: [indirect draw best practices](https://toji.dev/webgpu-best-practices/indirect-draws.html)). `?off=cull` and `?off=swarm` on the phone will say. Until it is found, no rung of a phone has WebGPU.
+
 What changed:
 
 - **One sample a pixel on phones.** WebGPU knows one sample or four, so mid and high drew the scene and the outline mask at four, and mist, lines and grade read a multisampled depth. A card that shades by tiles resolves colour inside the tile, but depth that is read later must be stored for every sample ([Apple on tile memory and store actions](https://developer.apple.com/documentation/metal/tailor-your-apps-for-apple-gpus-and-tile-based-deferred-rendering)). The grade now smooths edges along their own direction with eight taps, after the method of FXAA, and sharpens what is no edge (`AA` in `post.js`, `X.aa` in `gpu/post.js`, `SHARP`). Desktop keeps its samples.
-- **A larger picture.** `PHONE` in `stage.js`: low 650,000 pixels (it was 0.8 CSS pixels wide: 269,000 on this phone), mid 1,100,000 (750,000), high 1,900,000 (1,350,000 with DPR capped at 1.6: 1,080,000 on this phone).
-- **A phone earns its picture** (`RUNGS`, `rung`, `climb` in `gpu.js`; `Verdict` in `clock.js`; `judged` in `main.js`). The rungs are WebGL2 low, WebGL2 mid, WebGL2 high, WebGPU high. A phone begins on the second. Two half minutes of play in a row at more than 57 pictures a second with the whole picture: one rung up at the next visit. A new rung that does not do that in its first two half minutes: back down, and not tried again for a week. Under 48 with the picture at its smallest: down. Only Auto climbs; `?q=` and `?gpu=` decide by hand and move nothing. Battery pace is not judged.
+- **A larger picture.** `PHONE` in `stage.js`: low 500,000 pixels at up to 1.15 of a CSS pixel (it was 0.8), mid 850,000 at up to 1.5, high 1,200,000 at up to 1.75 (1.6). The first numbers of this work were larger (those in the table above); the phone's 44 pictures a second at high in a fight brought them down. At high the moon's shadows are now drawn every second picture on a phone.
+- **A phone earns its picture** (`RUNGS`, `rung`, `climb` in `gpu.js`; `Verdict` in `clock.js`; `judged` in `main.js`). The rungs are WebGL2 low, mid and high; a fourth with WebGPU was taken out after the measurement above. A phone begins on the second. Two half minutes of play in a row at more than 57 pictures a second with the whole picture: one rung up at the next visit. A new rung that does not do that in its first two half minutes: back down, and not tried again for a week. Under 48 with the picture at its smallest: down. Only Auto climbs; `?q=` and `?gpu=` decide by hand and move nothing. Battery pace is not judged.
 - **Auto shrinks sooner**: at 113% of the budget, where it waited for 120%.
 - Lamp shadows at high on a phone: three lamps at 384 pixels, eight faces a picture (`PHONE` in `gpu/cast.js`).
 
 Tried and taken back: the scene in 11-bit floats under WebGPU. The card refuses to blend sparks into a target without alpha.
 
-**Not known**: the frame rate on any phone. Open `?frames` on the iPhone: the overlay names renderer, quality, size, pictures a second and the rung. `?frames&q=high&gpu=webgl2` and `?frames&q=high&gpu=webgpu` hold one against the other. Auto reaches high after about two minutes of play and one reload, WebGPU after two more and another.
+**Not known**: the frame rate on any phone. Open `?frames` on the iPhone: the overlay names renderer, quality, size, pictures a second and the rung. `?frames&q=high&gpu=webgl2` and `?frames&q=high&gpu=webgpu` hold one against the other. Auto reaches high after about a minute of play at sixty and one reload.
 
 The test harness now starts WebGPU on Linux without a card (`lib.js`: ANGLE on software Vulkan). Before, every `gpu=webgpu` run in a cloud container failed or drew with WebGL2 without saying so. A screenshot of the page shows a WebGPU canvas black there; `cost.js shot=name` reads the canvas itself.
 

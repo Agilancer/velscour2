@@ -21,8 +21,8 @@ for (const [w, h, dpr] of [[1180,820,2], [820,1180,2], [1366,1024,2], [390,844,3
       s.scale = scale; s.size(w, h);
       assert.equal(s.C.aspect, w / h);
       assert.equal(s.R.domElement.style.width, w + 'px');
-      assert.equal(s.post.w, Math.round(w * base * scale));
-      assert.equal(s.post.h, Math.round(h * base * scale));
+      assert.equal(s.post.w, Math.round(w * Math.min(q.max, base * scale)));
+      assert.equal(s.post.h, Math.round(h * Math.min(q.max, base * scale)));
       assert.ok(s.post.w * s.post.h < last);
       last = s.post.w * s.post.h;
     }

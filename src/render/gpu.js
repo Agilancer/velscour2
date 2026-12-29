@@ -12,9 +12,11 @@ export const GPU = { on: false, why: 'not wanted', off: new Set(), rush: false, 
 // a lost card did not come back; or the card refused what it was given. `?gpu=webgl2` and `?gpu=webgpu` decide it by hand, and then nothing is remembered.
 const KEY = 'velscour.gpu', WEEK = 7 * 864e5, read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, write = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { /* a private window: then every visit tries anew */ } };
 let auto = false;
-// A phone earns its picture. Software counts (tools/tests/cost.js) put a WebGPU picture at about twice the card's work and three times the script of a WebGL2 one, and no phone had been measured when WebGPU became
-// everybody's default. So a phone climbs: it begins on the second rung, and what it shows while it plays (main.js, `judged`) moves it for the next visit. Kept apart from the note above, which leaving the page wipes.
-export const RUNGS = [{ q: 'low', gpu: false }, { q: 'mid', gpu: false }, { q: 'high', gpu: false }, { q: 'high', gpu: true }];
+// A phone earns its picture. Software counts (tools/tests/cost.js) put a WebGPU picture at about twice the card's work and three times the script of a WebGL2 one, and on the one phone measured it is far worse (below).
+// So a phone climbs: it begins on the second rung, and what it shows while it plays (main.js, `judged`) moves it for the next visit. Kept apart from the note above, which leaving the page wipes.
+// Measured on an iPhone 17 Pro Max on 29 December 2026 (Safari, `?frames`): WebGPU high 13 to 15 pictures a second, WebGPU low 23 to 47 with a picture of 211 x 353, WebGL2 high 44 to 57. So no rung of a phone has WebGPU;
+// `?gpu=webgpu` still forces it, to measure again when Safari or three.js has moved.
+export const RUNGS = [{ q: 'low', gpu: false }, { q: 'mid', gpu: false }, { q: 'high', gpu: false }];
 const PACE = 'velscour.pace';
 export const pace = () => { try { return JSON.parse(localStorage.getItem(PACE)) || {}; } catch { return {}; } };
 export const keepPace = (o) => { try { localStorage.setItem(PACE, JSON.stringify(o)); } catch { /* a private window: then every visit begins on the second rung */ } };

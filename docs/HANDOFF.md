@@ -289,6 +289,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 [LAN parties and local backups](LAN.md) start on the title screen. The desktop game simulates every seat. The public game uses PeerJS for introductions and direct WebRTC for gameplay. Code and QR invites stay available when automatic discovery fails. The offline helper in `tools/lan` is optional. Guest kits are temporary. Only their own progress is saved locally.
 
+**Conversation direction, 28 December.** See the [three camera reviews](critics/camera.md). The stage keeps gameplay yaw and zoom preferences separate from the conversation orbit and lens. Dialogue chooses a shoulder once, cuts on a held reverse, and allows a nearer shot on a later line. Counters use the free space around the actual shop panel. Overheard pairs face each other. Supper, seated encounters and held actions have their own framing. The skyship, siege and throne can request a gentle `sweep` during an authored shot. Both renderers use `uFocus` to soften distant scenery during conversation.
+
 **Conversations and hub returns, 28 December.** The camera in `src/render/conversation.js` frames a shopkeeper beside or above the panel and follows both speakers in live dialogue. A separate orbit keeps the compass stable. Moving away releases the camera. The crowd fades out with it. `Quests.collectHub` takes every eligible town quest once on a live return, then checks again on progress. The opening walk through Herrington Hollow still teaches acceptance. See [QUESTS.md](QUESTS.md).
 
 **Character outlines, 28 December.** Settings → Outlines → Characters controls the red enemy and green friendly silhouettes on all quality levels. Each group keeps its own visibility choice when Characters is switched off. Loot and vermin have independent controls.
@@ -460,6 +462,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Camera coverage.** Simulated insets, projected helmets and software rendering cover layout and framing. Live rotation on a physical phone and a complete hardware playthrough of the ending still need a check.
+
 **Tablet performance.** The tablet run uses Chromium software graphics. Sustained FPS, Safari device pressure and thermal behaviour on an iPad Air 5 still need a physical run. Auto can soften the 3D image under load. Fixed quality stays fixed.
 
 **Raven routes.** These flights follow the Hollow's fixed layout. Check wing clearance again if the gatehouse, portal or other scenery moves. No physical phone was used for this pass.
@@ -610,6 +614,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+- **28 December 2026, cinematic camera.** Keep the paired scenes in `tools/tests/conversations.mjs` and the 11 layouts in `tools/tests/dialogue.js` green. For new cutscenes, author a sweep on the existing shot timeline. Keep the gameplay compass independent.
 
 **28 December, mobile engine.** Compare `?frames` in Auto with `?frames&q=mid` on the same route. Check recovery after combat, a rotation and backgrounding. Use `?off=batchBloom` to isolate the WebGPU bloom path. Run the [tablet checks](MOBILE_RENDERING.md#repeating-the-tablet-check) after renderer changes.
 

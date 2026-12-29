@@ -130,7 +130,7 @@ export class Stage {
     if (this.lost) return; if (this.gpu) { this.aged = 0; this.R.updateFrame(); this.R.soft = !!this.live; }      // live: the game runs by itself (main.js), and no picture waits for a shader (gpu/smooth.js)
     const auto = this.S.matrixWorldAutoUpdate;
     try {
-      this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines);
+      this.age(dt); const subject = this.subject || this.hero; if (subject) this.watch(subject.x, subject.y || 0, subject.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines);
       if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; this.cast.run(dt); }      /* the lamps' shadows want everybody where they are now; three need not do it again */
       this.lights.cluster?.run(); this.post.render(this.S, this.C, this.lights, dt); this.fx.p.swarm?.saw(this.C);
     } finally { this.S.matrixWorldAutoUpdate = auto; if (this.gpu) this.R.soft = false; }

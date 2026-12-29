@@ -38,8 +38,30 @@
 @media (orientation: landscape) and (max-height: 520px) { .sticks .speech { bottom: calc(var(--u) * 2.35 + 24px + var(--sb)); } }
 /* the panel is always in the page, only hidden: without the :not nobody would ever be seen to speak */ #ui:has(.panel:not([hidden])) .speech, #ui:has(.panel:not([hidden])) .paid { opacity: 0; pointer-events: none; }
 
-/* Let the two faces and the current line lead. The map, inventory and
-   controls are still usable throughout a live conversation. */
-#ui.conversation .track, #ui.conversation .aim, #ui.conversation .feed { visibility: hidden; }
-#ui.conversation .mini, #ui.conversation .tl { opacity: .45; }
-#ui.conversation .mini:hover, #ui.conversation .mini:focus-visible { opacity: 1; }
+/* Clear the playing field around a conversation. Keep movement, Auto and
+   the menu live until a choice takes over. */
+#ui.conversation::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#09041044, transparent 18%, transparent 57%, #09050a99); }
+#ui.conversation :is(.track, .aim, .feed, .tl, .dock .mid, .orb, .flask, .xp, .strike) { visibility: hidden; }
+#ui.conversation .tr { opacity: .14; }
+#ui.conversation .walk:not(.held) { opacity: .06; }
+#ui.conversation :is(.tr, .walk):is(:hover, :focus-within, :active) { opacity: 1; }
+#ui.conversation .dock { left: 0; right: 0; bottom: 0; transform: none; width: auto; height: 0; }
+#ui.conversation .dock .auto { left: auto; right: calc(14px + var(--sr)); bottom: calc(14px + var(--sb)); }
+#ui.conversation .speech { bottom: calc(var(--sb) + clamp(24px, 10vh, 90px)); }
+#ui.conversation.posed :is(.tr, .dock, .stick) { visibility: hidden; }
+#ui.conversation.posed .speech.asks { width: min(94vw, calc(100vw - var(--sl) - var(--sr) - 12px), 620px); }
+@media (orientation: portrait) {
+  #ui.conversation .tr { flex-direction: row-reverse; align-items: center; gap: 4px; }
+  #ui.conversation .tr .btns { flex-direction: row; gap: 3px; }
+  #ui.conversation .tr :is(.mini, .seal) { width: clamp(40px, 12vw, 48px); height: clamp(40px, 12vw, 48px); }
+  #ui.conversation .speech { bottom: calc(var(--sb) + clamp(80px, 16vh, 184px)); }
+}
+@media (max-height: 520px), (orientation: portrait) and (max-height: 860px) {
+  #ui.conversation.posed .speech.asks { bottom: calc(24px + var(--sb)); }
+  #ui.conversation.posed .qopts .pic { display: none; }
+  #ui.conversation.posed .qopts button { padding: 3px 6px 5px; min-height: 50px; }
+  #ui.conversation.posed .speech.asks .plate { padding: 6px 16px; }
+  #ui.conversation.posed .speech.asks .plate p { font-size: 16px; }
+  #ui.conversation.posed .qopts b { font-size: 14px; }
+  #ui.conversation.posed .speech h4 { font-size: 16px; padding: 4px 8px; }
+}

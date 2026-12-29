@@ -38,7 +38,7 @@ export class Post {
     if (GPU.on) this.deep = new GPU.Deep(this);      // where things meet, what blood mirrors, hot air (gpu/deep.js)
     this.mDown = pass('down', 'uniform sampler2D t; uniform vec2 px; uniform float first; vec3 s(vec2 o){ vec3 c = texture2D(t, u + o * px).rgb; if (!(c.r + c.g + c.b < 1e5)) c = vec3(0.); c = max(vec3(0.), c); if (first > 0.) { float m = max(c.r, max(c.g, c.b)); c *= smoothstep(.55, 2.2, m); c /= 1. + max(0., m - 12.) * .08; } return c; } void main(){ vec3 a = s(vec2(-2.,2.)), b = s(vec2(0.,2.)), c = s(vec2(2.,2.)), d = s(vec2(-2.,0.)), e = s(vec2(0.)), f = s(vec2(2.,0.)), g = s(vec2(-2.)), h = s(vec2(0.,-2.)), i = s(vec2(2.,-2.)), j = s(vec2(-1.,1.)), k = s(vec2(1.)), l = s(vec2(-1.)), m = s(vec2(1.,-1.)); gl_FragColor = vec4(e * .125 + (a + c + g + i) * .03125 + (b + d + f + h) * .0625 + (j + k + l + m) * .125, 1.); }', { t: { value: null }, px: { value: new THREE.Vector2() }, first: { value: 0 } });
     this.mUp = pass('up', 'uniform sampler2D t, t2; uniform vec2 px; uniform float k; void main(){ vec3 c = texture2D(t, u).rgb * 4.; for (int i = -1; i < 2; i += 2) { c += texture2D(t, u + vec2(float(i), 0.) * px).rgb * 2. + texture2D(t, u + vec2(0., float(i)) * px).rgb * 2. + texture2D(t, u + vec2(float(i), 1.) * px).rgb + texture2D(t, u + vec2(float(i), -1.) * px).rgb; } gl_FragColor = vec4(c / 16. * k + texture2D(t2, u).rgb, 1.); }', { t: { value: null }, t2: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 1 } });
-    this.mOut = pass('out', `uniform sampler2D tMain, tFog, tBloom, tVeil, tNoise; uniform vec4 uW[4]; uniform vec3 uTint, uShade, uHurt; uniform float uAsp, uTime, uExp, uBloom, uSat, uCon, uAb, uFade, uDesat, uGrain, uVeil; uniform vec2 uHeat, uLine, uPx; uniform sampler2D tLine, tDepth; uniform vec4 uMist;
+    this.mOut = pass('out', `uniform sampler2D tMain, tFog, tBloom, tVeil, tNoise; uniform vec4 uW[4]; uniform vec3 uTint, uShade, uHurt; uniform float uAsp, uTime, uExp, uBloom, uSat, uCon, uAb, uFade, uDesat, uGrain, uVeil; uniform vec2 uHeat, uLine, uPx, uFocus; uniform sampler2D tLine, tDepth; uniform vec4 uMist;
       float peak(vec4 a){ return max(a.r, max(a.g, a.b)); }
       vec4 brighter(vec4 a, vec4 b){ return peak(a) >= peak(b) ? a : b; }
       float far(vec2 p){ return uMist.z * uMist.w / (uMist.w - (uMist.w - uMist.z) * texture2D(tDepth, p).r); }
@@ -48,7 +48,18 @@ export class Post {
       void main(){ vec2 p = u, c = u - .5, eg = smoothstep(vec2(0.), vec2(.06), u) * smoothstep(vec2(1.), vec2(.94), u); float edge = eg.x * eg.y;
         for (int i = 0; i < 4; i++) { if (uW[i].w <= 0.) continue; vec2 d = p - uW[i].xy; d.x *= uAsp; float r = length(d), k = (r - uW[i].z) / .07; float w = exp(-k * k) * uW[i].w; p -= normalize(d + 1e-5) * w * edge * .035 * vec2(1. / uAsp, 1.); }
         if (uHeat.x > 0.) p += (texture2D(tNoise, vec2(u.x * 2.4 * uAsp, u.y * 2.4 - uTime * .35)).rg - .5) * .006 * uHeat.x;
-        float ab = uAb * dot(c, c); vec3 m = vec3(texture2D(tMain, p + c * ab).r, texture2D(tMain, p).g, texture2D(tMain, p - c * ab).b); vec4 f = mist(p); vec3 h = max(vec3(0.), m) * f.a + f.rgb + texture2D(tBloom, p).rgb * uBloom;
+        float ab = uAb * (1. - .8 * uFocus.y) * dot(c, c); vec3 m = vec3(texture2D(tMain, p + c * ab).r, texture2D(tMain, p).g, texture2D(tMain, p - c * ab).b); // Keep both faces sharp. Only the distant scenery takes extra samples.
+        if (uFocus.y > .001) {
+          float blur = smoothstep(uFocus.x, uFocus.x + 4., far(p)) * uFocus.y;
+          if (blur > .01) {
+            vec2 r = vec2(.0026 / uAsp, .0026) * blur;
+            vec2 a = r * vec2(1., .45), b = r * vec2(.45, -1.);
+            vec3 soft = texture2D(tMain, p + a).rgb + texture2D(tMain, p - a).rgb
+                      + texture2D(tMain, p + b).rgb + texture2D(tMain, p - b).rgb;
+            m = mix(m, soft * .25, .84 * blur) * (1. - .28 * blur);
+          }
+        }
+        vec4 f = mist(p); vec3 h = max(vec3(0.), m) * f.a + f.rgb + texture2D(tBloom, p).rgb * uBloom;
         vec3 vl = texture2D(tVeil, p).rgb; float veil = max(vl.r, max(vl.g, vl.b)) * .7 + dot(vl, vec3(.1)); h /= 1. + max(0., veil - .16) * uVeil;                     // where a whole corner of the picture burns the eye closes a little there: the fire keeps its folds and what stands in it keeps its edge
         float vg = 1. - smoothstep(.32, 1.05, length(c * vec2(mix(1., uAsp, .35), 1.) * 1.35)) * .62; h *= vg * uExp; float mx = max(h.r, max(h.g, h.b)); if (mx > 1.5) h *= (1.5 + (1. - exp((1.5 - mx) / 4.)) * 2.4) / mx;
         vec3 x = h; mat3 A = mat3(.59719,.07600,.02840, .35458,.90834,.13383, .04823,.01566,.83777), B = mat3(1.60475,-.10208,-.00327, -.53108,1.10813,-.07276, -.07367,-.00605,1.07602); x = A * x; x = (x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081); x = clamp(B * x, 0., 1.);
@@ -68,11 +79,11 @@ export class Post {
               float slit = max(texture2D(tLine, p + vec2(q.x, 0.)).a * texture2D(tLine, p - vec2(q.x, 0.)).a, texture2D(tLine, p + vec2(0., q.y)).a * texture2D(tLine, p - vec2(0., q.y)).a);
               ink = min(1., o.a * 1.15) * (1. - m.a) * (1. - slit);
             }
-            x = mix(x, o.rgb / k, ink);
+            x = mix(x, o.rgb / k, ink * (1. - .84 * uFocus.y));
           }
         }
         float g = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61., vec2(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); gl_FragColor = vec4(x * uFade, 1.); }`,
-    { tMain: { value: this.main.texture }, tFog: { value: this.fog.texture }, tBloom: { value: null }, tNoise: WORLD.tNoise, uW: { value: this.W }, uTint: { value: new THREE.Color(1.04, 1, .94) }, uShade: { value: new THREE.Color(.92, .97, 1.08) }, uHurt: { value: new THREE.Color(0, 0, 0) }, uAsp: { value: 1 }, uTime: WORLD.uTime, uExp: { value: 1 }, uBloom: { value: .34 }, tVeil: { value: null }, uVeil: { value: 1.5 }, uSat: { value: 1.12 }, uCon: { value: 1.06 }, uAb: { value: .004 }, uFade: { value: 1 }, uDesat: { value: 0 }, uGrain: { value: .035 }, uHeat: { value: new THREE.Vector2() }, uLine: { value: new THREE.Vector2() }, tLine: { value: this.lines.mask.texture }, tDepth: { value: this.main.depthTexture }, uMist: { value: new THREE.Vector4(1, 1, .1, 100) }, uPx: this.mFog.uniforms.uPx, ...(this.deep?.on ? { tDeep: { value: this.deep.out.texture }, uDeep: { value: new THREE.Vector4(1, 1, .1, 100) } } : {}), ...(this.deep?.hot ? { uHot: { value: this.deep.hot } } : {}) });
+    { tMain: { value: this.main.texture }, tFog: { value: this.fog.texture }, tBloom: { value: null }, tNoise: WORLD.tNoise, uW: { value: this.W }, uTint: { value: new THREE.Color(1.04, 1, .94) }, uShade: { value: new THREE.Color(.92, .97, 1.08) }, uHurt: { value: new THREE.Color(0, 0, 0) }, uAsp: { value: 1 }, uTime: WORLD.uTime, uExp: { value: 1 }, uBloom: { value: .34 }, tVeil: { value: null }, uVeil: { value: 1.5 }, uSat: { value: 1.12 }, uCon: { value: 1.06 }, uAb: { value: .004 }, uFade: { value: 1 }, uDesat: { value: 0 }, uGrain: { value: .035 }, uHeat: { value: new THREE.Vector2() }, uLine: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector2() }, tLine: { value: this.lines.mask.texture }, tDepth: { value: this.main.depthTexture }, uMist: { value: new THREE.Vector4(1, 1, .1, 100) }, uPx: this.mFog.uniforms.uPx, ...(this.deep?.on ? { tDeep: { value: this.deep.out.texture }, uDeep: { value: new THREE.Vector4(1, 1, .1, 100) } } : {}), ...(this.deep?.hot ? { uHot: { value: this.deep.hot } } : {}) });
   }
   size(w, h) { this.w = w; this.h = h; this.main.setSize(w, h); this.lines.size(w, h); this.deep?.size(w, h); const k = this.q.fog; this.fog.setSize(Math.ceil(w / k), Math.ceil(h / k)); this.mFog.uniforms.uPx.value.set(.5 / w, .5 / h); let a = w, b = h; this.chain.forEach((t, i) => { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); t.setSize(a, b); if (i < this.up.length) this.up[i].setSize(a, b); }); this.mOut.uniforms.uAsp.value = w / h; }
   /** A ring that bends the picture: a world point, strength 0..1, how wide it grows (share of the screen height), seconds. */

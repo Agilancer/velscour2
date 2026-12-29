@@ -263,7 +263,7 @@ class App {
     finally { this.entering = false; }
   }
   /** The name of the place, as the hero sets foot in it. */
-  arrive() { const G = this.G, n = G.times; this.speaker.learn(G.hero.save); { const s = G.hero.save, c = s.cls; this.audio.ac && this.audio.lib.deeds([...s.slots, s.basic, `${c}.signature`, `${c}.ultimate`].filter(Boolean)); if (G.night.n > 1) this.audio.play('night', .6); } this.speaker.say(G.place.town ? 'town' : 'enter', { after: 1.2 }); this.hud.banner(G.place.name + (G.night.n > 1 ? `, Night ${G.night.n}` : ''), '#ffd98a', 1.3); if (G.laws?.list.length) setTimeout(() => this.hud.decree('It keeps Laws now', G.laws.list), 1500); }
+  arrive() { const G = this.G, n = G.times; this.speaker.learn(G.hero.save); this.audio.lib.equip(G.hero.save); if (G.night.n > 1) this.audio.play('night', .6); this.speaker.say(G.place.town ? 'town' : 'enter', { after: 1.2 }); this.hud.banner(G.place.name + (G.night.n > 1 ? `, Night ${G.night.n}` : ''), '#ffd98a', 1.3); if (G.laws?.list.length) setTimeout(() => this.hud.decree('It keeps Laws now', G.laws.list), 1500); }
   /** To another place: through the portal a guardian leaves behind, or straight across the map. */
   async travel(id, late = 0) {
     const G = this.G, s = G.hero.save, P = PLACES[id];

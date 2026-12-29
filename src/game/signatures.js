@@ -18,7 +18,14 @@ const halo = (h, dt, G) => { const n = h.sig.n; if (!n) return; const p = h.body
 /** What the hero wears of it while it fills, if the class's book has it: worn(s) -> tick(dt, t, n, need). */
 const worn = (h, dt, G) => { const L = signOf(h.cls); if (!L?.worn) return false; if (G.hall) return true; /* made for the camera of the road: as near as in the hall it is a cloth in the wind (main.js, look) */ let S = h.wornShow; if (!S || S.over) { S = h.wornShow = new Show(G, h, null, L); S.run = L.worn(S); S.age = 0; } S.age += dt; S.run(dt, S.age, h.sig.busy ? 0 : h.sig.n, h.S.need); return true; };
 /** A show for a signature: blows that carry it as `s` look as the book says. */
-const show = (h, G) => { const L = signOf(h.cls); return L ? new Show(G, h, null, L) : null; };
+const show = (h, G) => {
+  const L = signOf(h.cls);
+  if (!L) return null;
+  const s = new Show(G, h, null, L);
+  // Some books only announce the landing. Start their recording here. A book's own cast is deduplicated.
+  if (L.snd?.cast && G.audio?.lib?.on) s.say(L.snd.cast);
+  return s;
+};
 /** The gesture of a signature (own/<class>.js: signs, or its book's `clip`), turned to where it goes: it holds the hero no longer than until the blow, and never while they fly or whirl. */
 export function signed(h, t) { const C = signGesture(h.cls, 'signature', signOf(h.cls)), R = h.body?.rig; if (!C || !R || h.y > .05 || h.whirl > 0) return; if (t && t !== h) h.face(t.x, t.z); R.learn('sign', C); R.play('sign', { fade: .06 }); const hit = C.ev?.filter((e) => /cast|hit|boom|land/.test(e[1])).at(-1)?.[0] ?? .3; h.busy = Math.max(h.busy, Math.min(1.2, hit + .08)); }          // he stands until his last blow has fallen
 

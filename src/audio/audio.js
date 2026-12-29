@@ -1,10 +1,10 @@
 // Sound. Recorded samples where there are some (assets/audio), and for everything that no library has (a bell with a throat, meat, a choir that is not well)
 // small instruments made here. Everything passes one stone room.
-// Since the owner's pack came (library.js), a recording goes before everything here: these play what it does not have, what has not arrived yet, what is bent too far, and all of it with ?sounds=old.
+// Hero abilities and combat cues use recordings. The older sounds remain for other systems and explicit ?sounds=old comparisons.
 const DIR = 'assets/audio/', R = (a, b) => a + (b - a) * Math.random();
 import { Tune } from './tune.js';
 import { Score } from './score.js';
-import { Library, FIRST, recorded, airOf, movesOf } from './library.js';
+import { Library, FIRST, recorded, combatCue, clipRate, airOf, movesOf } from './library.js';
 import { groundOf } from './ground.js';
 const FILES = {                                                                // name: [files, volume, pitch spread]
   whoosh: [['sfx/sword_attack_1', 'sfx/sword_attack_2', 'sfx/sword_attack_3'], .5, .16], hit: [['sfx/sword_impact_hit_1', 'sfx/sword_impact_hit_2', 'sfx/sword_impact_hit_3'], .75, .16], block: [['sfx/sword_blocked_1', 'sfx/sword_blocked_2', 'sfx/sword_blocked_3'], .8, .1], slash: [['sfx/sword_parry_1', 'sfx/sword_parry_2'], .8, .1], ricochet: [['sfx/sword_parry_3', 'sfx/sword_blocked_2'], .5, .3], bow: [['sfx/bow_attack_1', 'sfx/bow_attack_2'], .7, .1], arrowhit: [['sfx/bow_impact_hit_1', 'sfx/bow_impact_hit_2', 'sfx/bow_impact_hit_3'], .6, .15],
@@ -41,7 +41,7 @@ export class Audio {
   }
   setup(AC) {
     const c = this.ac = new AC(), g = (v, to) => { const n = c.createGain(); n.gain.value = v; n.connect(to); return n; }, comp = c.createDynamicsCompressor(); comp.threshold.value = -15; comp.ratio.value = 5; const lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .12; this.end = g(.77, c.destination); lim.connect(this.end); /* the last gate: song and fight together never crackle (.77 takes back what the browser adds) */ this.master = g(this.vol.master, lim); comp.connect(this.master); this.sfx = g(this.vol.sfx, comp); this.hero = g(1, this.sfx); this.mus = g(this.vol.music, this.master); this.room = c.createConvolver(); const n = c.sampleRate * 2.6, ir = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let lp = 0; for (let i = 0; i < n; i++) { const t = i / n; lp += ((Math.random() * 2 - 1) - lp) * (.5 - .42 * t); d[i] = lp * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room.buffer = ir; g(.34, comp).gain.value = .34; const wet = g(.42, comp); this.room.connect(wet); this.send = g(1, this.room);
-    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume()).catch(() => {})); if (this.lib.on) this.lib.want(FIRST, true); else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); if (this.still) this.hold(); this.folkHere?.();
+    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume()).catch(() => {})); if (this.lib.on) { this.lib.prime(); this.lib.want(FIRST, true); } else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); if (this.still) this.hold(); this.folkHere?.();
   }
   async need(f) { if (this.buf[f] !== undefined) return; this.buf[f] = null; try { const r = await fetch(`${this.base}${DIR}${f}.mp3`); this.buf[f] = await this.ac.decodeAudioData(await r.arrayBuffer()); } catch { /* silence then */ } }
   setVol(k, v) { this.vol[k] = v; if (this.ac) (k === 'master' ? this.master : k === 'music' ? this.mus : this.sfx).gain.value = k === 'music' && this.still ? 0 : v; }
@@ -52,13 +52,37 @@ export class Audio {
   may(n, dx = 0, dz = 0) { return !this.still || !!this.still(n, dx, dz) || (/_(walk|run)$/.test(n) && ALIAS[n] === 'step' && !!this.still('step', dx, dz)); }
   out(v, dx, dz, rev = .35) { const c = this.ac, g = c.createGain(), d = Math.hypot(dx, dz); g.gain.value = v / (1 + d * d * .012); const p = c.createStereoPanner?.(); if (p) { p.pan.value = Math.max(-.8, Math.min(.8, (dx - dz) * .055)); g.connect(p); } const o = p || g; if (this.still && !this.free) return g; o.connect(this.sfx); const s = c.createGain(); s.gain.value = rev * (1 + d * .05); o.connect(s); s.connect(this.send); return g; }
   play(name, v = 1, dx = 0, dz = 0, rate = 1, free = false) {
-    if (!free && !this.may(name, dx, dz)) return; const c = this.ac; if (!c || c.state !== 'running' || dx * dx + dz * dz > 900) return; const t = c.currentTime, own = FILES[name] || MADE[name] ? name : ALIAS[name] || name, gap = GAP[name] ?? GAP[own] ?? .03; if (t - (this.last[name] ?? (name === 'gib' ? -Infinity : 0)) < gap) return; const q = this.lib.take(recorded(name) ? name : own, rate, !FILES[own] && !MADE[own]); if (q) { this.last[name] = t; this.sample(q.b, this.let(v * q.g, dx, dz), q.rate); return; } name = own; if (t - (this.last[name] ?? (name === 'gib' ? -Infinity : 0)) < gap) return; this.last[name] = t; const F = FILES[name]; if (F) { const f = F[0][(Math.random() * F[0].length) | 0], b = this.buf[f]; if (!b) { this.need(f); return; } const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = rate * (1 + R(-F[2], F[2])); s.connect(this.let(v * F[1], dx, dz)); s.start(); } else MADE[name]?.(this, c, this.let(v, dx, dz, .5), t, rate);
+    if (!free && !this.may(name, dx, dz)) return; const c = this.ac; if (!c || c.state !== 'running' || dx * dx + dz * dz > 900) return; const t = c.currentTime, own = FILES[name] || MADE[name] ? name : ALIAS[name] || name, gap = GAP[name] ?? GAP[own] ?? .03; if (t - (this.last[name] ?? (name === 'gib' ? -Infinity : 0)) < gap) return;
+    const cue = recorded(name) ? name : own, packOnly = this.lib.on && combatCue(cue);
+    const q = this.lib.take(cue, packOnly ? clipRate(rate) : rate, !FILES[own] && !MADE[own]);
+    if (!q && packOnly) return;
+    if (q) { this.last[name] = t; this.sample(q.b, this.let(v * q.g, dx, dz), q.rate); return; } name = own; if (t - (this.last[name] ?? (name === 'gib' ? -Infinity : 0)) < gap) return; this.last[name] = t; const F = FILES[name]; if (F) { const f = F[0][(Math.random() * F[0].length) | 0], b = this.buf[f]; if (!b) { this.need(f); return; } const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = rate * (1 + R(-F[2], F[2])); s.connect(this.let(v * F[1], dx, dz)); s.start(); } else MADE[name]?.(this, c, this.let(v, dx, dz, .5), t, rate);
   }
   /** The way out for what has been let through already. */
   let(...q) { this.free = true; const o = this.out(...q); this.free = false; return o; }
-  /** A recording from `at` seconds on (then it comes in softly, not with a click). */
-  sample(b, to, rate = 1, at = 0) { const c = this.ac, s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = rate; if (at) { const g = c.createGain(); g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(1, c.currentTime + .012); g.connect(to); to = g; } s.connect(to); s.start(0, at); return s; }
-  deed(s, list, dx, dz, v) { const c = this.ac; return !!c && c.state === 'running' && dx * dx + dz * dz <= 700 && this.may('phrase', dx, dz) && this.lib.deed(s, list, dx, dz, v); }
+  /** Cut in and out softly at cue boundaries. Offsets are buffer seconds, fades are real seconds. */
+  sample(b, to, rate = 1, at = 0, end) {
+    const c = this.ac, s = c.createBufferSource(), t = c.currentTime;
+    s.buffer = b; s.playbackRate.value = rate;
+    if (at || end) {
+      const g = c.createGain();
+      if (at) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .012); }
+      if (end) {
+        const stop = t + (end - at) / rate;
+        g.gain.setValueAtTime(1, stop - .018); g.gain.linearRampToValueAtTime(0, stop);
+      }
+      g.connect(to); to = g;
+    }
+    s.connect(to); s.start(t, at);
+    if (end) s.stop(t + (end - at) / rate);
+    return s;
+  }
+  deed(s, list, dx, dz, v) {
+    if (!this.lib.on || !s.c?.hero) return false;
+    if (this.ac?.state === 'running' && dx * dx + dz * dz <= 700 && this.may('phrase', dx, dz))
+      this.lib.deed(s, list, dx, dz, v);
+    return true;
+  }
   /** Several sounds as one: ['bell', volume, pitch, delay] or ['~tone', v, from, to, seconds, wave, delay] or ['~hiss', v, from, to, seconds, sharpness, delay]. */
   phrase(list, dx = 0, dz = 0, v = 1) {
     if (!this.may('phrase', dx, dz)) return; const c = this.ac, was = !!this.still; if (!c || c.state !== 'running' || dx * dx + dz * dz > 700) return; const t = c.currentTime; let said = null; for (const q of list) {
@@ -69,7 +93,7 @@ export class Audio {
   }
   /** Somebody speaks, a few steps away and through a wall of rain: how high, how many syllables. No words; those are read. */
   murmur(k, n, dx = 0, dz = 0) { if (!this.may('murmur', dx, dz)) return; const c = this.ac; if (!c || c.state !== 'running') return; const o = this.out(.15, dx, dz, .5); let t = c.currentTime + .03; for (let i = 0; i < n * 2; i++) { const d = R(.08, .17), f = 118 * k * R(.9, 1.14) * (1 - i * .03); this.throat(o, t, d, f, f * R(.86, 1.05), [[R(380, 640), R(340, 560)], [R(900, 1700), R(900, 1500)]], { v: .5, breath: .3, at: .03 }); t += d + R(.02, .07); } }
-  voice(kind, what, dx = 0, dz = 0, size = 1) { if (!this.may('voice', dx, dz)) return; const c = this.ac; if (!c || c.state !== 'running' || dx * dx + dz * dz > 700) return; const t = c.currentTime, own = what === 'hurt' ? 'hurt' : 'voice'; if (t - (this.last[own] || 0) < (own === 'hurt' ? .22 : .09)) return; const q = this.lib.cry(kind, what, size); if (what === 'hurt' && !q) return; this.last[own] = t; if (q) { this.sample(q.b, this.let((what === 'die' ? .5 : what === 'roar' ? 1 : what === 'hurt' ? .3 : .42) * q.g, dx, dz, .8), q.rate); return; } (VOICES[kind] || VOICES.husk)(this, c, this.let(what === 'die' ? .5 : what === 'roar' ? 1 : .42, dx, dz, .8), t, what, size); }
+  voice(kind, what, dx = 0, dz = 0, size = 1, recordedOnly = false) { if (!this.may('voice', dx, dz)) return; const c = this.ac; if (!c || c.state !== 'running' || dx * dx + dz * dz > 700) return; const t = c.currentTime, own = what === 'hurt' ? 'hurt' : 'voice'; if (t - (this.last[own] || 0) < (own === 'hurt' ? .22 : .09)) return; const q = this.lib.cry(kind, what, size); if (!q && (what === 'hurt' || (recordedOnly && this.lib.on))) return; this.last[own] = t; if (q) { this.sample(q.b, this.let((what === 'die' ? .5 : what === 'roar' ? 1 : what === 'hurt' ? .3 : .42) * q.g, dx, dz, .8), q.rate); return; } (VOICES[kind] || VOICES.husk)(this, c, this.let(what === 'die' ? .5 : what === 'roar' ? 1 : .42, dx, dz, .8), t, what, size); }
   /** A recorded line of the hero (heroes.js): at its own pitch, in the middle, with a little of the room; through effects and master like the rest. Gives back when it ends and how to cut it short. */
   line(b, v = 1) { const c = this.ac; if (!c || c.state !== 'running') return null; const s = c.createBufferSource(), g = c.createGain(), r = c.createGain(); s.buffer = b; g.gain.value = v; r.gain.value = .12 * this.vol.sfx; s.connect(g); g.connect(this.hero); g.connect(r); r.connect(this.send); s.start(); this.tune?.duck(b.duration); return { end: c.currentTime + b.duration, stop() { g.gain.setTargetAtTime(0, c.currentTime, .02); try { s.stop(c.currentTime + .12); } catch { /* it has ended */ } } }; }
   // ---- parts

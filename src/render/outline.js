@@ -1,5 +1,5 @@
-// Outlines: a line one pixel wide round whoever the player wants to keep an eye on, drawn through walls and columns. Each kind (the hero, foes, champions, pets,
-// loot) is off, shown only where something stands in front of it, or always there. Bodies are drawn once more as flat patches of colour into a picture of their own
+// Outlines: a line one pixel wide round whoever the player wants to keep an eye on, drawn through walls and columns. Each kind is off,
+// shown only where something stands in front of it, or always there. Bodies are drawn once more as flat patches of colour into a picture of their own
 // (`mask`), all their parts together, so that a whole figure is one patch; post.js draws the line where a patch ends, never inside it. rgb: the colour, where the
 // line is wanted; a: how much of the pixel the figure covers (the mask is multisampled: the line is one pixel wide and still smooth).
 // Behind something is what lies nearer than the front of the whole body (uB: its middle and its reach), so that a broad back never counts as hiding its own belly.
@@ -37,35 +37,79 @@ void main(){
   gl_FragColor = vec4(uC, 1.);
 #endif
 }`;
-export const KINDS = { me: ['The hero', [1, .84, .5]], foes: ['Enemies', [1, .13, .07]], elites: ['Champions and gods', [1, .5, .04]], pets: ['Pets and servants', [.2, 1, .62]], loot: ['Loot', [1, 1, 1]], vermin: ['Vermin', [1, .84, .3]] };
-export const USUAL = { me: 1, foes: 0, elites: 1, pets: 1, loot: 0, vermin: 2 };
+const FRIEND = [.12, 1, .27], ENEMY = [1, .10, .07];
+export const CHARACTERS = {
+  me: ['The hero', FRIEND], pets: ['Pets and servants', FRIEND], folk: ['Townsfolk and allies', FRIEND],
+  foes: ['Enemies', ENEMY], elites: ['Champions and gods', ENEMY],
+};
+export const EXTRAS = { loot: ['Loot', [1, 1, 1]], vermin: ['Vermin', [1, .84, .3]] };
+const KINDS = { ...CHARACTERS, ...EXTRAS };
+
+/** The old menu saved a snapshot of every row, even when only loot changed. Upgrade the two stock presets, keeping custom choices. */
+export function lineSettings(saved) {
+  const usual = { characters: 1, me: 2, pets: 2, folk: 2, foes: 2, elites: 2, loot: 0, vermin: 2 };
+  if (saved && saved.characters == null && saved.me === 1 && saved.foes === 0 &&
+      ((saved.pets === 1 && saved.elites === 1) || (saved.pets === 0 && saved.elites === 0))) {
+    return { ...usual, loot: saved.loot ?? usual.loot, vermin: saved.vermin ?? usual.vermin };
+  }
+  return { ...usual, ...saved };
+}
 
 const NOBODY = { value: new THREE.Vector3() }; let feet = 0;          // what is held goes up with its bearer (HELD in surface.js)
 
 export class Outline {
-  constructor(samples = 0) { this.mask = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, samples, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.S = new THREE.Scene(); this.S.matrixWorldAutoUpdate = false; this.mats = {}; this.list = []; this.kept = []; this.px = new THREE.Vector4(1, 1, 1, 100); this.want = { ...USUAL }; this.depth = { value: null }; this.on = false; }
+  constructor(samples = 0) { this.mask = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: true, resolveDepthBuffer: false, samples, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.S = new THREE.Scene(); this.S.matrixWorldAutoUpdate = false; this.mats = {}; this.list = []; this.kept = []; this.px = new THREE.Vector4(1, 1, 1, 100); this.want = lineSettings(); this.depth = { value: null }; this.on = false; }
   clear() {
     for (const m of Object.values(this.mats)) m.dispose();
     this.mats = {}; this.S.children.length = this.list.length = this.kept.length = 0;
   }
   size(w, h) { this.mask.setSize(w, h); this.px.x = 1 / w; this.px.y = 1 / h; }
-  mat(c, shy, skin, b, map, foot = NOBODY) { const k = `${foot.n ||= ++feet}${shy}${skin}${map ? map.id : ''}${shy ? b.radius.toFixed(2) + b.center.y.toFixed(2) : ''}${c.map((v) => Math.round(v * 20)).join()}`; if (this.mats[k]) return this.mats[k]; const U = { ...UP, uFoot: foot, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } }; return (this.mats[k] = GPU.on ? GPU.outline(U, shy, !!map, GPU.samples > 1) : new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: U, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); }
+  // The brightest channel is a body number in the 8-bit mask. All meshes under a root get the same number.
+  // Post normalizes it back out of the colour. Loot and vermin keep full intensity. Depth belongs to the mask
+  // alone, so a nearer character wins at a crossing even when both are behind a wall.
+  mat(root, c, slot, shy, skin, b, map, foot = NOBODY) {
+    // Cache per root, not per position in the list. Passing a crowd must not give every mesh a new material.
+    const actor = c === FRIEND || c === ENEMY;
+    const key = `${actor ? root.id : c.join()}/${foot.n ||= ++feet}/${shy}/${!!skin}/${map?.id}/${shy ? b.radius.toFixed(2) + ':' + b.center.y.toFixed(2) : ''}`;
+    let mat = this.mats[key];
+    if (!mat) {
+      const U = { ...UP, uFoot: foot, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } };
+      mat = this.mats[key] = GPU.on ? GPU.outline(U, shy, !!map, GPU.samples > 1) : new THREE.ShaderMaterial({
+        vertexShader: VS, fragmentShader: FS, uniforms: U, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, side: THREE.DoubleSide,
+      });
+    }
+    if (actor) mat.uniforms.uC.value.fromArray(c).multiplyScalar((254 - slot % 128) / 255);
+    return mat;
+  }
   /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own. */
-  add(kind, root, c = KINDS[kind][1]) { const w = this.want[kind]; if (w && root) this.list.push(root, w === 1, c); }
-  /** The one a finger chose: a line in plain sight, whatever the settings say about its kind. */
-  mark(root, c) { this.list.push(root, false, c); }
+  add(kind, root, c = KINDS[kind][1]) { const w = this.want[kind]; if (w && root?.visible) this.list.push(root, w === 1, c); }
+  /** A body can be loading, out of view, or dissolved. Leave those out even in Always mode. */
+  body(kind, b) { if (b?.root && (b.u?.uGone?.value ?? 0) < .95) this.add(kind, b.root); }
   /** Draw the patches; true if there are any. */
   draw(R, C, depth) {
-    const L = this.list, ch = this.S.children; if (!L.length) return (this.on = false); this.depth.value = depth; this.px.z = C.near; this.px.w = C.far; ch.length = 0; let n = 0;
-    for (let i = 0; i < L.length; i += 3) L[i].traverseVisible((o) => { if (!o.isMesh || !o.material?.userData?.u || o.userData.noLine) return; const g = o.geometry; this.kept.push(o, o.material); const M = o.material; o.material = this.mat(L[i + 2], L[i + 1], o.isSkinnedMesh, g.boundingSphere || (g.computeBoundingSphere(), g.boundingSphere), M.alphaTest > 0 ? M.map : null, o.userData.held ? M.userData.u.uFoot : undefined); ch.push(o); n++; });
-    L.length = 0; const a = R.getClearAlpha(), K = this.kept;
+    const L = this.list, ch = this.S.children, K = this.kept;
+    if (!L.length) return (this.on = false);
+    this.depth.value = depth; this.px.z = C.near; this.px.w = C.far;
+    const a = R.getClearAlpha();
     try {
-      if (n) { R.setRenderTarget(this.mask); R.setClearAlpha(0); if (!R.autoClear) R.clear(); R.render(this.S, C); }
+      for (let i = 0; i < L.length; i += 3) L[i].traverseVisible((o) => {
+        const M = o.material;
+        if (!o.isMesh || !M?.userData?.u || o.userData.noLine) return;
+        const g = o.geometry;
+        if (!g.boundingSphere) g.computeBoundingSphere();
+        K.push(o, M);
+        o.material = this.mat(L[i], L[i + 2], i / 3, L[i + 1], o.isSkinnedMesh, g.boundingSphere, M.alphaTest > 0 ? M.map : null, o.userData.held ? M.userData.u.uFoot : undefined);
+        ch.push(o);
+      });
+      if (!ch.length) return (this.on = false);
+      R.setRenderTarget(this.mask); R.setClearAlpha(0);
+      if (!R.autoClear) R.clear();
+      R.render(this.S, C);
+      return (this.on = true);
     } finally {
-      if (n) R.setClearAlpha(a);
+      R.setClearAlpha(a);
       for (let i = 0; i < K.length; i += 2) K[i].material = K[i + 1];
-      K.length = 0; ch.length = 0;
+      L.length = K.length = ch.length = 0;
     }
-    return (this.on = n > 0);
   }
 }

@@ -60,6 +60,8 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
   mist = wgslFn(`fn mist(tFog: texture_2d<f32>, tFog_s: sampler, tDepth: ${D(ms)}, p: vec2f, uMist: vec4f, uPx: vec2f) -> vec4f {
   let b = (floor(p * uMist.xy - .5) + .5) / uMist.xy; let s = 1. / uMist.xy; var q = b; let z = far(tDepth, p, uMist); let d = abs(vec4f(far(tDepth, b - uPx, uMist), far(tDepth, b + vec2f(s.x, 0.) - uPx, uMist), far(tDepth, b + vec2f(0., s.y) - uPx, uMist), far(tDepth, b + s - uPx, uMist)) - z); let n = min(min(d.x, d.y), min(d.z, d.w)); if (max(max(d.x, d.y), max(d.z, d.w)) < .05 * z) { return rt(tFog, tFog_s, p); }
   if (n == d.y) { q.x += s.x; } else if (n == d.z) { q.y += s.y; } else if (n == d.w) { q += s; } return rt(tFog, tFog_s, q); }`, [...LIB, far]);
+  const peak = wgslFn(`fn peak(a: vec4f) -> f32 { return max(a.r, max(a.g, a.b)); }`);
+  const brighter = wgslFn(`fn brighter(a: vec4f, b: vec4f) -> vec4f { return select(b, a, peak(a) >= peak(b)); }`, [peak]);
   return wgslFn(`fn grade(u: vec2f, fc: vec2f, tMain: texture_2d<f32>, tMain_s: sampler, tFog: texture_2d<f32>, tFog_s: sampler, tBloom: texture_2d<f32>, tBloom_s: sampler, tVeil: texture_2d<f32>, tVeil_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, tLine: texture_2d<f32>, tLine_s: sampler, tDepth: ${D(ms)},
     w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, uTint: vec3f, uShade: vec3f, uHurt: vec3f, uAsp: f32, uTime: f32, uExp: f32, uBloom: f32, uSat: f32, uCon: f32, uAb: f32, uFade: f32, uDesat: f32, uGrain: f32, uVeil: f32, uHeat: vec2f, uLine: vec2f, uPx: vec2f, uMist: vec4f${X.deep ? ', tDeep: texture_2d<f32>, tDeep_s: sampler, uDeep: vec4f' : ''}${X.hot ? `, uHot: array<vec4f, ${X.hot}>` : ''}) -> vec4f {
   var p = u; let c = u - .5; let eg = ss2(vec2f(0.), vec2f(.06), u) * ss2(vec2f(1.), vec2f(.94), u); let edge = eg.x * eg.y; var W = array<vec4f, 4>(w0, w1, w2, w3);
@@ -74,10 +76,21 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
         let toe = max(0., uCon - 1.) * .18; let low = max(vec3f(0.), vec3f(toe) - max(x, vec3f(-toe))); x = max(x, vec3f(-toe)) + low * low / max(4. * toe, 1e-6);      // keep the land’s shadow colours below the old black cutoff
         x = mix(x, x * vec3f(1.05, .22, .18) + vec3f(.16, .004, .002), min(.85, ss(.10, .46, dot(c, c)) * uHurt.r * 2.));
   x = pow(clamp(x, vec3f(0.), vec3f(1.)), vec3f(1. / 2.2)); if (uLine.x > 0.) {
-    let m4 = rt(tLine, tLine_s, p); let o = max(max(rt(tLine, tLine_s, p + vec2f(uLine.x, 0.)).rgb, rt(tLine, tLine_s, p - vec2f(uLine.x, 0.)).rgb), max(rt(tLine, tLine_s, p + vec2f(0., uLine.y)).rgb, rt(tLine, tLine_s, p - vec2f(0., uLine.y)).rgb));
-    var k = max(o.r, max(o.g, o.b)); if (k > .01) { let q = uLine * 3.; k *= 1. - max(rt(tLine, tLine_s, p + vec2f(q.x, 0.)).a * rt(tLine, tLine_s, p - vec2f(q.x, 0.)).a, rt(tLine, tLine_s, p + vec2f(0., q.y)).a * rt(tLine, tLine_s, p - vec2f(0., q.y)).a); }
-    x = mix(x, o / max(k, .001), min(1., k * 1.15) * (1. - m4.a)); }
-  let g = fract(sin(dot(fc + fract(uTime) * 61., vec2f(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); return vec4f(x * uFade, 1.); }`, [...LIB, mist]); };
+    let m4 = rt(tLine, tLine_s, p);
+    let o = brighter(brighter(rt(tLine, tLine_s, p + vec2f(uLine.x, 0.)), rt(tLine, tLine_s, p - vec2f(uLine.x, 0.))),
+                     brighter(rt(tLine, tLine_s, p + vec2f(0., uLine.y)), rt(tLine, tLine_s, p - vec2f(0., uLine.y))));
+    let k = peak(o); let here = peak(m4);
+    if (k > .01) {
+      var ink = select(0., 1., m4.a > .999 && o.a > .999 && here > .01 && k < .999 && k > here + .002);
+      if (m4.a < .999) {
+        let q = uLine * 3.;
+        let slit = max(rt(tLine, tLine_s, p + vec2f(q.x, 0.)).a * rt(tLine, tLine_s, p - vec2f(q.x, 0.)).a, rt(tLine, tLine_s, p + vec2f(0., q.y)).a * rt(tLine, tLine_s, p - vec2f(0., q.y)).a);
+        ink = min(1., o.a * 1.15) * (1. - m4.a) * (1. - slit);
+      }
+      x = mix(x, o.rgb / k, ink);
+    }
+  }
+  let g = fract(sin(dot(fc + fract(uTime) * 61., vec2f(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); return vec4f(x * uFade, 1.); }`, [...LIB, mist, peak, brighter]); };
 
 const BUILD = {
   fog: (U, ms) => FOG(ms)({ u: uv(), tDepth: node(U.tDepth), ...tex('tNoise', U.tNoise), ...tex('tUp', U.tUp), uL: node(U.uL), uC: node(U.uC), ...plain(U, ['uN']) }),

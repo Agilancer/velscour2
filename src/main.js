@@ -3,7 +3,7 @@ import { told } from './quest/grateful.js';
 import { FrameClock, FrameMeter } from './render/clock.js';
 import { Stage, guessQuality } from './render/stage.js';
 import { pick, giveUp, watchDevice } from './render/gpu.js';
-import { USUAL } from './render/outline.js';
+import { lineSettings } from './render/outline.js';
 import { WORLD } from './render/surface.js';
 import { Audio } from './audio/audio.js';
 import { HeroVoice } from './audio/heroes.js';
@@ -117,7 +117,7 @@ class App {
     this.saveWarning();
     this.titleLow = this.stage.phone || (q !== 'high' && q !== 'ultra');
     const startMenu = Q.has('go') ? null : front(this, $('#boot'), this.titleLow, roster.list().length > 0);
-    this.stage.post.lines.want = { ...USUAL, ...(q === 'low' ? { foes: 0, elites: 0, pets: 0 } : {}), ...this.opts.lines }; this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.room = new Chamber(this.stage, ''); this.hud = new Hud($('#ui'), this); this.hands.mount(this.hud); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.speaker = this.speaker; G.whole = Q.has('whole'); G.noQuests = Q.has('noquests'); G.noWayside = Q.has('noway'); G.onlyWay = Q.get('way')?.split(','); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => { if (G.town?.leave()) return; const d = G.chosen || { id: onward(G.place.id) }; G.chosen = null; this.travel(d.id, d.late); }; G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
+    this.stage.post.lines.want = lineSettings(this.opts.lines); this.stage.marker = (o) => this.G?.outlines?.(o); this.stage.shaky = this.opts.shake ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1); await this.stage.load(''); this.room = new Chamber(this.stage, ''); this.hud = new Hud($('#ui'), this); this.hands.mount(this.hud); const G = this.G = new Game(this.stage, this.audio, this.hud, ''); G.speaker = this.speaker; G.whole = Q.has('whole'); G.noQuests = Q.has('noquests'); G.noWayside = Q.has('noway'); G.onlyWay = Q.get('way')?.split(','); G.userZoom = this.opts.zoom; if (Q.get('seed')) G.rnd = rng(+Q.get('seed')); G.onPortal = () => { if (G.town?.leave()) return; const d = G.chosen || { id: onward(G.place.id) }; G.chosen = null; this.travel(d.id, d.late); }; G.onClear = () => this.keep(); this.keys(); this.touch(canvas);
     const requested = Q.get('class');
     const cls = ORDER.includes(requested) ? requested : ORDER.includes(store.last) ? store.last : 'paladin';
     // Build a fresh home behind the title. Browsing a roster must never run

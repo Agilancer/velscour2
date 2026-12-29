@@ -1,4 +1,5 @@
 // The Ninja's book. Everything has been cut before it knows: straw, bamboo, paper, rain, a lantern, a man. Black iron out of a sleeve, shadows that nobody is standing in front of,
+import { discharge } from './discharge.js';
 // charms nailed to things that should not move, and old small spirits that come when the hands say the right word. One red in every picture, never two. See kit.js for the words.
 import * as THREE from 'three';
 import { P, T, K, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
@@ -471,7 +472,10 @@ for (let j = 0; j < 4; j++) { const mid = j === 3, d = mid ? 0 : r * .725, S = M
   // the thunder has only one sandal left, and puts it down where he tells it to
   'Lightning Kick': {
     pal: [bolt, straw], trail: false, air: .52, high: 2.8, snd: { cast: [['jump', .6, 1.0], ['~hiss', .5, 2400, 6200, .4, 2, .1]], land: [['wood', 1.2, .35], ['light_boom', .9, .8, .01], ['thunder', .9, .9, .04]], hit: [['zap', .5, .8]] },
-    up(s, x, z) { s.to = [x, z]; const c = s.c, yaw = Math.atan2(x - c.x, z - c.z); s.yw = yaw; s.sigil(x, z, 2.0, { rings: 2, band: 'none', st: 0, life: .5, in: .2, how: 'close', out: .05, spin: 0, c: mul(bolt.c, .20), d: bolt.d }); },
+    up(s, x, z) { s.to = [x, z];
+      const origin = [s.c.x, .16, s.c.z];
+      discharge(s, origin, [x, .21, z], { width: .091, color: bolt.c, life: .41, bow: 2.65, wait: .117, forks: 1, bend: .061 });
+       const c = s.c, yaw = Math.atan2(x - c.x, z - c.z); s.yw = yaw; s.sigil(x, z, 2.0, { rings: 2, band: 'none', st: 0, life: .5, in: .2, how: 'close', out: .05, spin: 0, c: mul(bolt.c, .20), d: bolt.d }); },
     land(s, x, z, r) {
       const yaw = CAM + .55, X = x + BX * 1.55, Z = z + BZ * 1.55, size = 2.7, D = 1.15; piece(s, size, { life: D, in: 0, out: .35, bye: 'burn' }, (t) => { const f = clamp(t / .07), w = Math.exp(-Math.max(0, t - .07) * 7); return { x: X, y: 3.4 * (1 - f) + Math.abs(Math.sin(t * 34)) * .07 * w, z: Z, yaw, pitch: .30 * (1 - f) + Math.sin(t * 26) * .05 * w, roll: Math.sin(t * 19) * .05 * w }; }, [['highsandal', { mat: 'paper', d: [.145, .078, .042], c: NONE }], ['sandalcord', { mat: 'paper', d: [.36, .014, .024], c: NONE }]]);
       s.after(.05, () => { for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + rnd(-.2, .2), L = r * rnd(.75, 1), ph = rnd(0, 9); s.strand('volt', (u) => .13 * (1 - u) + .02, (u, t) => { const f = Math.floor(t * 24), q = u * L + .4; return [x + Math.sin(a + Math.sin(u * 11 + ph + f) * .16) * q, .10 + Math.abs(Math.sin(u * 9 + f)) * .22 * (1 - u), z + Math.cos(a + Math.sin(u * 11 + ph + f) * .16) * q]; }, { life: .42, draw: .05, out: .26, c: mul(bolt.c, .85), d: bolt.d }); } for (let j = 0; j < 2; j++) { const ph = rnd(0, 9); s.strand('volt', .15, (u, t) => { const f = Math.floor(t * 26), q = Math.sin(u * Math.PI); return [X + Math.sin(u * 17 + ph + f * 1.3) * .35 * q + j * .1, lerp(1.2, 9, u), Z + Math.cos(u * 13 + ph + f * 2.1) * .35 * q]; }, { life: .22, draw: 0, out: .12, c: mul(bolt.c, 1), d: bolt.d }); } });

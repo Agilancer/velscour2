@@ -78,13 +78,18 @@ const assert = require('node:assert/strict');
         if (L.sec > L.most + .01) fail('Audio cache over budget');
       }
       // These signatures used to announce the landing without ever playing the release.
+      // Give the cast a hand position and real effect buffers so audio and visuals run together.
+      const { Arcs, Strands } = await import('/src/render/forms.js');
+      const { Particles } = await import('/src/render/fx.js');
+      const fx = { a: new Arcs(), r: new Strands(), p: new Particles(null, 256) };
+      const body = { at: (_, point) => point.set(.35, 1.2, .7) };
       for (const cls of ['vampire', 'rogue', 'boomerang_knight']) {
         const id = cls + '.signature';
         equip(id);
         await ready();
         samples.length = 0;
-        SIG[cls].go({ ...hero, cls, sig: {} }, {
-          ...G, audio: A, caster: { fall() {} }, after() {}, around: () => [],
+        SIG[cls].go({ ...hero, cls, sig: {}, body, yaw: 0 }, {
+          ...G, fx, audio: A, caster: { fall() {} }, after() {}, around: () => [],
         }, { x: 2, z: 1 });
         if (samples.length !== 1 || samples[0].b !== L.has.get(file(id)).b ||
             samples[0].start !== 0 || samples[0].end !== .36) fail('Missing signature opening ' + id);

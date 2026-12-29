@@ -557,6 +557,19 @@ Every armour set of a class, dressed, front and back. usage: tools/review/wear.s
 
 ## Testing (`tools/tests`)
 
+### `tools/tests/ability-audio.js`
+
+```text
+node tools/tests/ability-audio.js — exercise every hero recording through Show, including cold and repeated cues.
+```
+
+### `tools/tests/accents.mjs`
+
+```text
+Exercise the extra release and contact paths through the real CPU buffers.
+Run with node tools/tests/accents.mjs. This does not measure GPU time.
+```
+
 ### `tools/tests/acting.mjs`
 
 ```text
@@ -685,6 +698,12 @@ Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can 
 ```text
 Exercise 30 and 60 fps scheduling against common refresh rates, a dropped frame, a hidden page and a change of pace.
   node tools/tests/clock.mjs
+```
+
+### `tools/tests/conversations.mjs`
+
+```text
+node tools/tests/conversations.mjs
 ```
 
 ### `tools/tests/covered.mjs`
@@ -988,6 +1007,23 @@ Plays a lair on auto to its end and says how it was: how long, how often the her
   from=2     begins in the second (or third) stage: his life stands just above the bound      soft=1     the hero cannot fall      life=.3     he has less life than he should: for pictures       class=paladin,wizard,rogue    one after another
 ```
 
+### `tools/tests/lan-crossplay.js`
+
+No words at its head.
+
+### `tools/tests/lan-storage.js`
+
+```text
+Mobile file picker round trip on the actual helper origin. No renderer is needed for these dialogs.
+```
+
+### `tools/tests/lan.js`
+
+```text
+Run after npm ci in tools/lan. Use the game's normal Playwright install.
+The desktop opens the real title and hall, then seven independent connections take the other seats.
+```
+
 ### `tools/tests/landed.mjs`
 
 ```text
@@ -1081,6 +1117,14 @@ A whole night in a castle, from the bell to the dawn, on auto-play and without a
   shots=12,40,...  pictures at those seconds of the night · each=[["name","script"],...]  · do=<script before the first step> · says what happened in every assault, how the gate and the people fared, and every error
   ram=3,9 dawn=4,8 dark=5  pictures so many seconds after the first look at that assault, at the dawn, at the last darkness: <out>_ram9.png
   It exits with 1 when the night is not over in time, when nobody was left, or when anything threw. pictures: tools/tests/out/<out>_<second>.png
+```
+
+### `tools/tests/outlines.js`
+
+```text
+node tools/tests/outlines.js [gpu=webgpu] [q=mid]
+Read the actual pass on a plain background. Two overlapping enemies must have a boundary,
+but two pieces of the same hero must not. No campaign, random encounters or timing needed.
 ```
 
 ### `tools/tests/pace.mjs`
@@ -1329,7 +1373,7 @@ The soundtrack in the running game: every place has its song and every song a pl
 ```text
 The owner's recordings in the running game.   node tools/tests/sounds.js [class=paladin] [area=gallows_road] [secs=40] [part=paper|rules|play|old]
 paper: every clip of src/data/sounds.js lies there and none is left over, every foe's voice and every place's air is known or told as missing, every name a call in src/ uses can be heard.
-rules: a skill's recording is heard once for each use and swallows its own lines; an unknown clip breaks nothing; the shelf stays under its limit; the air runs into itself; a room that is told to be quiet stays quiet for recordings too, but for the boots.
+rules: a skill plays recorded casts and impacts, with recorded accents on later hits; an unknown clip breaks nothing; the shelf stays under its limit; the air runs into itself; a room that is told to be quiet stays quiet for recordings too, but for the boots.
 play: auto-play with the loudspeaker on: what was heard, how much of it recorded, what no recording was there for. old: with ?sounds=old not one clip of the pack is asked for.
 ```
 
@@ -3179,6 +3223,8 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/widows_canopy.py`
 - `tools/blend/witchlight_hollow.py`
 - `tools/blend/wreckers_cove.py`
+- `tools/lan/party.test.mjs`
+- `tools/lan/server.mjs`
 - `tools/quests/script.mjs`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`

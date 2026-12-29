@@ -1,8 +1,39 @@
 // The Paladin's book. Burnt gold, stained glass, church iron, candle wax and old blood. See kit.js for the words.
 import { K, P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
+import { discharge, sparks, spare } from './discharge.js';
 const gold = P('#ffc45a', 2.6, '#7a3206', .9), pale = P('#fff0cc', 2.4, '#8a6a34', .8), ruby = P('#ff4a30', 2.4, '#5a0608', .9), blue = P('#6a9cff', 2.2, '#0c1c5c', 1), iron = P('#ffb060', 1.6, '#4a443e', .9), brass = P('#ffd890', 1.8, '#a06a22', .9), ember = P('#ff8a2c', 3, '#7a1404', .9), dawn = P('#ff9a7a', 2.4, '#7a1e4c', .8), black = P('#ffb648', 2.8, '#120a06', 1), frost = P('#a8dcff', 2.2, '#17406e', 1), storm = P('#a8b8ff', 3, '#20247c', 1), marble = P('#ffe6b0', 2, '#8c8276', 1), crimson = P('#ff5040', 1.7, '#8a0c10', 1), wax = P('#ffdf9a', 2.4, '#b89a68', .8);
 const steel = P('#ffe2ac', 2.2, '#9a9aa6', 1), HALF = Math.PI / 2;
 export const models = ['t_angel_statue', 'worldend_hammer', 'judgement_mace', 'saint_sword', 'executioner', 'gate_shield', 'cathedral_shield', 'sun_mace'];
+
+// Narrow panes open from a hinge. Their lit edges turn to the viewer in
+// succession, leaving the centre and the hero's silhouette clear.
+function rose(s, x, y, z, r, n, angle, tilt = 0) {
+  const palette = [gold, ruby, pale, blue];
+  s.ring(n, (a, i) => {
+    const dx = Math.cos(a), dz = Math.sin(a), col = palette[i % 4];
+    const length = r * (i % 2 ? .64 : .93);
+    s.form('lancet', x + dx * r * .15, y, z + dz * r * .15, [.49, length, .49],
+      { mat: 'glass', c: col.c, d: col.d, dir: [dx, tilt, dz], roll: a, life: .63, wait: i * .009,
+        in: .115, how: 'grow', out: .38, bye: 'burn', tick: (k, u, dt, t) => {
+          const arc = tilt + .7 * (1 - ease(clamp(t / .22)));
+          k.dir = [dx, arc, dz]; k.roll = a + t * 3; k.y = y + .28 * Math.sin(u * Math.PI);
+        } });
+  }, angle);
+  s.bits([T.ember, T.mote, T.cross], x, y, z, 14, { weak: true, cs: [gold.c, pale.c], flat: true, r: [.1, r * .82],
+    up: 1.4, vy: .6, v: [.25, 1.4], d: .8, s: [.042, .09], s1: .012, life: [.32, .89] });
+}
+
+function gild(s, x, y, z, scale, yaw) {
+  // Foreshortened slivers of blue and ruby glass in a white-gold flash.
+  for (let i = 0; i < 4; i++) {
+    const a = yaw + i * HALF, dx = Math.sin(a), dz = Math.cos(a);
+    s.form('lancet', x, y, z, [.54, scale * (i % 2 ? .94 : .65), .54],
+      { mat: 'prism', dir: [dx, i % 2 ? .38 : .85, dz], life: .32, in: .045, how: 'grow',
+        out: .21, c: (i === 1 ? blue : i === 3 ? ruby : pale).c, d: brass.d });
+  }
+  s.one(T.flare, x, y, z, { c: pale.c, s: scale, s1: .10, a: .83, rot: .78, life: .18 });
+  sparks(s, x, y, z, gold.c, 10, 5.2);
+}
 
 /** Seven prayers light seven candles on the iron wheel over his head. Then the chains let go. */
 export const signature = {
@@ -57,16 +88,22 @@ export default {
   'Holy Bolt': {
     pal: [gold, ruby, blue], trail: false, fast: 15, snd: { cast: [['chime', .5, 1.5], ['~hiss', .25, 5200, 2400, .16, 2]], hit: [['pot', .35, 1.7], ['holy_hit', .5, 1.2]] },
     clip: K(.40, [[.07, 'whoosh'], [.14, 'cast']], [[.07, { chest: [6, -34, 4], spine: [2, -8, 0], aR: [.52, -.80, -.30], fR: [.10, -.55, .82], hR: [.05, -.80, .60], root: [0, -.10, -.05], head: [0, 20, 0] }], [.15, { chest: [6, 22, -4], aR: [.30, -.30, .90], fR: [.02, .28, .96], hR: [.02, .62, .78], root: [.01, -.08, .10], kL: [.02, 0, .22], head: [0, -14, 0] }, 'e'], [.26, { chest: [4, 26, -4], fR: [-.02, .40, .91], hR: [0, .80, .60] }]]),
-    shot(s, q) { s.fly(q, 'shard', [.9, .75, .9], { mat: 'glass', twirl: 11 }); s.tail(q, 'silk', .07, { p: 1, n: 9 }); s.tail(q, 'light', .05, { n: 6 }); q.lamp = s.lamp(q.x, 1, q.z, 9, 3.4); q.tick = () => { q.lamp.x = q.x; q.lamp.z = q.z; }; },
+    shot(s, q) {
+      for (const side of [-1, 1]) {
+        s.tail(q, 'light', .084, { n: 12, up: side * .152, c: (side > 0 ? blue : ruby).c, out: .26 });
+      }
+      s.fly(q, 'shard', [.9, .75, .9], { mat: 'glass', twirl: 11 }); s.tail(q, 'silk', .098, { p: 1, n: 9 }); s.tail(q, 'light', .12, { n: 6 }); q.lamp = s.lamp(q.x, 1, q.z, 9, 3.4); q.tick = () => { q.lamp.x = q.x; q.lamp.z = q.z; }; },
     die(s, q) { s.G.stage.lights.remove(q.lamp); for (let i = 0; i < 5; i++) s.form('shard', q.x, q.y, q.z, rnd(.14, .28), { p: i % 3, mat: 'glass', v: [q.vx * .12 + rnd(-2, 2), rnd(1, 3.4), q.vz * .12 + rnd(-2, 2)], g: 12, spin: [9, 5, 3], life: .6, land: .04, in: 0 }); },
-    hit(s, u, h) { s.bits(T.flare, h.x, h.y, h.z, 1, { s: .5, s1: .1, life: .14, v: 0 }); s.bits(T.ember, h.x, h.y, h.z, 6, { p: 1, v: [2, 5], g: 9, st: .08, land: 3, s: [.02, .05] }); },
+    hit(s, u, h) { gild(s, h.x, h.y, h.z, 1.1, s.c.yaw + .76); },
   },
   // hammers of light wheel outwards on a spiral, runes burning in their wake
   'Blessed Hammer': {
     pal: [gold, pale], snd: { cast: [['wind', .35, 1.5], ['bell', .22, 3.2]], hit: [['slam', .35, 1.8], ['bell', .18, 4]] },
     clip: K(.62, [[.12, 'whoosh'], [.26, 'cast']], [[.13, { chest: [-4, -20, 14], aR: [.88, .42, .10], fR: [.40, .90, .10], hR: [-.30, .90, .20], root: [0, -.02, 0], head: [-8, 10, 0] }], [.26, { chest: [-2, 34, -10], aR: [.30, .86, .40], fR: [-.70, .62, .30], hR: [-.95, .10, .20], root: [0, -.04, .04], hips: [0, 18, 0] }, 's'], [.42, { chest: [4, -8, 6], aR: [.70, .62, -.30], fR: [.72, .60, -.30], hR: [.80, .10, -.55] }, 'o']]),
     cast(s) { s.arc('rune', { r: 1.7, w: .55, y: 2.1, from: -170, to: 170, life: .55, p: 1 }); },
-    mote(s, p) { p.y = 1.1; s.fly(p, 'glb:worldend_hammer', 1.75, { mat: 'holo', face: 'wheel', rate: 15, in: .1 }); s.tail(p, 'flame', .16, { p: 1, n: 12 }); const l = s.lamp(p.x, 1, p.z, 13, 4.4); let e = 0; p.tick = (dt) => { l.x = p.x; l.z = p.z; if ((e += dt) > .11) { e = 0; s.sigil(p.x, p.z, .42, { p: 1, rings: 1, n: 4, band: 'none', life: .7, in: .05, spin: 2, how: 'close' }); } }; p.lamp = l; },
+    mote(s, p) {
+      s.tail(p, 'light', .095, { up: .22, n: 15, c: pale.c });
+      p.y = 1.1; s.fly(p, 'glb:worldend_hammer', 1.75, { mat: 'holo', face: 'wheel', rate: 15, in: .1 }); s.tail(p, 'flame', .16, { p: 1, n: 12 }); const l = s.lamp(p.x, 1, p.z, 13, 4.4); let e = 0; p.tick = (dt) => { l.x = p.x; l.z = p.z; if ((e += dt) > .11) { e = 0; sparks(s, p.x, p.y, p.z, brass.c, 4, 2.1); s.sigil(p.x, p.z, .42, { p: 1, rings: 1, n: 4, band: 'none', life: .7, in: .05, spin: 2, how: 'close' }); } }; p.lamp = l; },
     die(s, p) { s.G.stage.lights.remove(p.lamp); s.bits(T.mote, p.x, 1, p.z, 12, { v: [1, 3] }); },
     hit(s, u, h) { s.form('star5', h.x, h.y, h.z, .55, { mat: 'holo', yaw: rnd(0, 6), pitch: .8, life: .2, to: 1.8, p: 1 }); s.bits(T.spark, h.x, h.y, h.z, 7, { v: [2, 6], g: 9, land: 3, s: [.02, .05] }); },
   },
@@ -76,6 +113,7 @@ export default {
     clip: K(.92, [[.18, 'whoosh'], [.36, 'hit']], [[.20, { chest: [-12, 0, 0], aR: [.20, .96, .10], fR: [-.10, .98, .0], hR: [-.02, -.95, .30], root: [0, .05, 0], head: [-26, 0, 0], neck: [-8, 0, 0] }], [.36, { chest: [34, 0, 0], spine: [14, 0, 0], aR: [.10, -.70, .70], fR: [-.16, -.84, .50], hR: [0, -1, .05], root: [0, -.62, .02], kL: [.02, 0, .34], kR: [.05, .10, -.42], head: [16, 0, 0], neck: [10, 0, 0] }, 'i'], [.74, { chest: [30, 0, 0], root: [0, -.60, .02], head: [26, 0, 0] }]]),
     cast(s) { const [x, z] = s.ahead(.6); s.chips(x, .1, z, 10); s.light(x, .5, z, 26, 5, .3); },
     field(s, f) {
+      rose(s, f.x, .13, f.z, f.r * .84, 12, .78, .1);
       const { x, z, r, dur } = f; s.sigil(x, z, r, { n: 8, st: 3, band: 'cross', rings: 2, fill: 'cracks', em: T.cross, life: dur, in: .55, out: .6, spin: .10, c: mul(gold.c, .75) }); s.ring(4, (a) => s.form('cross', x + Math.cos(a) * r * .92, 0, z + Math.sin(a) * r * .92, [.8, 1.25, .8], { p: 1, mat: 'stone', yaw: -a + HALF, roll: rnd(-.08, .08), life: dur, in: .4, how: 'rise', out: .5, bye: 'rise', wait: .15 }), .78); const l = s.lamp(x, 1.2, z, 20, r * 2.2, dur); let e = 0; return (dt) => { if ((e += dt) > .13) { e = 0; const [X, Z] = s.spot(x, z, r * .9); s.form('column', X, 0, Z, [rnd(.10, .22), rnd(1.4, 3), .16], { mat: 'aura', life: .9, in: .25, how: 'fade', out: .5, p: 2 }); s.one(T.cross, X, .2, Z, { vy: 1.1, s: .10, rot: 0, life: 1 }); } l.p = 18 + Math.sin(s.G.t * 5) * 4; };
     },
     hit(s, u, h) { s.bits(T.flame, h.x, .3, h.z, 2, { t: [21, 22], vy: [1, 2], v: .2, s: .22, s1: .05, life: .4 }); },
@@ -84,8 +122,21 @@ export default {
   'Fist of the Heavens': {
     pal: [storm, brass, pale], lead: .30, beat: .16, snd: { cast: [['~hiss', .4, 300, 3000, .4, 2], ['~tone', .3, 60, 180, .4, 'sawtooth']], land: [['thunder', .7, .8], ['slam', .8, .6]] },
     clip: K(.84, [[.12, 'whoosh'], [.24, 'cast']], [[.13, { chest: [10, 18, 0], aR: [.40, -.50, .75], fR: [-.40, .70, .60], hR: [-.3, .95, .1], root: [0, -.14, 0], head: [6, 0, 0] }], [.25, { chest: [-20, -16, 0], spine: [-6, 0, 0], aR: [.20, .98, -.05], fR: [.02, 1, 0], hR: [0, 1, .05], root: [.01, .06, 0], head: [-34, 0, 0], neck: [-12, 0, 0], kL: [.02, .04, .10] }, 'e'], [.46, { chest: [-18, -16, 0], root: [0, .05, 0] }], [.56, { chest: [28, 6, 0], spine: [10, 0, 0], aR: [.10, -.50, .85], fR: [0, -.75, .66], hR: [0, -.5, .86], root: [0, -.24, .08], kL: [.02, 0, .26], head: [-4, 0, 0] }, 'i']]),
-    mark(s, x, z, r, lead) { s.sigil(x, z, r, { n: 3, rings: 2, band: 'dash', life: lead + .25, in: lead, how: 'close', spin: 2.4, c: mul(storm.c, .6) }); s.form('fist', x, 8.2, z, 2.5, { p: 1, mat: 'metal', pitch: Math.PI - .45, yaw: s.c.yaw + 2.6, life: lead + .62, in: .05, how: 'fade', out: .35, bye: 'burn', tick: (k, u, dt, t) => { k.y = lerp(9.5, 1.9, Math.min(1, t / lead) ** 2.6); } }); s.strand('volt', .34, (u) => [x + Math.sin(u * 5) * .2, 11 * (1 - u) + 2.6, z], { life: lead + .15, draw: lead * .7 }); },
-    land(s, x, z, r) { s.sigil(x, z, r * 1.6, { rings: 0, fill: 'cracks', life: 2.6, in: .08, out: 1.4, c: mul(storm.c, .7), d: [.01, .01, .02] }); s.ring(5, (a) => { const X = x + Math.cos(a) * r * 1.5, Z = z + Math.sin(a) * r * 1.5; s.strand('volt', .16, (u) => [lerp(x, X, u), .15 + Math.sin(u * 3.1) * .7, lerp(z, Z, u)], { life: .3, draw: .06 }); }, rnd(0, 6)); s.chips(x, .1, z, 12, { v: [3, 8] }); s.dust(x, .1, z, 7, { r: r * .5, flat: true }); s.light(x, 1, z, 60, 8, .3); s.wave(x, z, .7, .35); s.quake(.4, x, z); },
+    mark(s, x, z, r, lead) { s.sigil(x, z, r, { n: 3, rings: 2, band: 'dash', life: lead + .25, in: lead, how: 'close', spin: 2.4, c: mul(storm.c, .6) });
+      // The knuckles face the camera and the cuff trails the descending hand.
+      const angle = (s.G.stage?.yaw ?? Math.PI * .25) + .22;
+      const hand = t => [x - Math.sin(angle) * .82, lerp(9.5, 1.32, clamp(t / lead) ** 2.6), z - Math.cos(angle) * .82];
+      s.form('fist', x, 8.2, z, 1.92, { p: 1, mat: 'metal', pitch: Math.PI + .59, yaw: angle + Math.PI,
+        c: mul(brass.c, .61), d: [.27, .115, .035], life: lead + .275, in: .05, how: 'fade', out: .17, bye: 'burn',
+        tick: (k, u, dt, t) => { [k.x, k.y, k.z] = hand(t); } });
+      for (const m of [-1, 1]) discharge(s, [x + m * 1.7, 9, z - m * .5], hand,
+        { life: lead + .23, width: .15, color: m > 0 ? gold.c : blue.c, core: pale.c, forks: 2, bend: .08 });
+    },
+    land(s, x, z, r) { s.sigil(x, z, r * 1.6, { rings: 0, fill: 'cracks', life: 2.6, in: .08, out: 1.4, c: mul(storm.c, .7), d: [.01, .01, .02] });
+      gild(s, x, .3, z, r * .93, s.c.yaw);
+      s.ring(4, (a, i) => discharge(s, [x, .36, z], [x + Math.sin(a) * r * 1.38, .08, z + Math.cos(a) * r * 1.38],
+        { flat: true, life: .36, width: .097, forks: 0, bow: .25, color: blue.c, core: i % 2 ? pale.c : gold.c, veil: false }), s.c.yaw);
+      s.chips(x, .1, z, 12, { v: [3, 8] }); s.dust(x, .1, z, 7, { r: r * .5, flat: true }); s.light(x, 1, z, 33, 6, .22); s.wave(x, z, .7, .35); s.quake(.4, x, z); },
   },
   // the sun through every window of a drowned nave, one behind the other
   'Judgment Beam': {
@@ -93,8 +144,17 @@ export default {
     clip: K(1.6, [[.16, 'cast']], [[.16, { chest: [-6, 30, 0], aL: [.10, .10, .99], fL: [-.10, .16, .98], hL: [0, .7, .7], sh: [0, -8, 0], aR: [.70, -.10, -.70], fR: [.30, .60, -.74], hR: [.1, .9, -.4], root: [0, -.08, -.04], kL: [.03, 0, .26], kR: [.05, 0, -.24], head: [-4, -14, 0] }, 'o'], [1.6, { chest: [-2, 26, 0], root: [0, -.10, -.06] }]], { loop: true }),
     from: (s) => s.hand('L'),
     beam(s, b) {
-      const at = (u) => [lerp(b.from[0], b.to[0], u), lerp(b.from[1], b.to[1], u), lerp(b.from[2], b.to[2], u)]; s.strand('light', .11, at, { life: 0, draw: .12, flow: 9 }); s.strand('silk', .26, at, { life: 0, draw: .12, flow: 6, p: 3, a: .30 }); const W = Array.from({ length: 5 }, (_, i) => s.form('window', 0, 0, 0, .1, { p: 1 + i % 3, mat: 'glass', life: 0, in: .1 + i * .05, a: .85 })), l = s.lamp(...b.to, 26, 5);
-      return (dt, t) => { W.forEach((w, i) => { const u = ((i + .4) / 5 + t * .10) % 1, p = at(u), z = lerp(1.2, 2.5, u); w.x = p[0]; w.y = p[1] - z * .52; w.z = p[2]; w.s = z; w.yaw = b.yaw + .5; w.a = Math.min(1, Math.sin(u * Math.PI) * 2); }); l.x = b.to[0]; l.z = b.to[2]; if (Math.random() < .6) s.bits(T.ember, ...b.to, 2, { p: 1 + (Math.random() * 3 | 0), v: [1, 4], life: [.2, .5] }); };
+      const at = (u) => [lerp(b.from[0], b.to[0], u), lerp(b.from[1], b.to[1], u), lerp(b.from[2], b.to[2], u)]; s.strand('light', .15, at, { life: 0, draw: .10, flow: 9, c: [3, 2.4, 1.55] }); s.strand('silk', .26, at, { life: 0, draw: .12, flow: 6, p: 3, a: .30 }); const W = Array.from({ length: 5 }, (_, i) => s.form('window', 0, 0, 0, .1, { p: 1 + i % 3, mat: 'glass', life: 0, in: .1 + i * .05, a: .85 })), l = s.lamp(...b.to, 26, 5);
+      for (const side of [-1, 1]) {
+        s.strand('light', u => .071 + .038 * u, (u, t) => {
+          const p = at(u), f = 5 * u - .4 - t * .5;
+          // Each lobe pinches to zero exactly at a moving window.
+          const gap = Math.abs(Math.sin(f * Math.PI)) * Math.min(1, u * 9) * (.26 + .35 * u) * side;
+          p[0] += gap * Math.cos(b.yaw); p[2] -= gap * Math.sin(b.yaw); p[1] += gap * .62;
+          return p;
+        }, { c: side === 1 ? [3.1, .085, .055] : [.12, .52, 3.4], life: 0, draw: .10 });
+      }
+      return (dt, t) => { W.forEach((w, i) => { const u = ((i + .4) / 5 + t * .10) % 1, p = at(u), z = lerp(1.2, 2.5, u); w.x = p[0]; w.y = p[1] - z * .52; w.z = p[2]; w.s = z; w.yaw = b.yaw + .5; w.a = Math.min(.72, Math.sin(u * Math.PI) * 2); }); l.x = b.to[0]; l.z = b.to[2]; if (Math.random() < .6) s.bits(T.ember, ...b.to, 2, { p: 1 + (Math.random() * 3 | 0), v: [1, 4], life: [.2, .5] }); };
     },
     hit(s, u, h) { s.form('gem', h.x, h.y, h.z, .3, { p: 1 + (Math.random() * 3 | 0), mat: 'glass', life: .22, to: 2.2, spin: [4, 9, 0] }); },
   },
@@ -111,7 +171,9 @@ export default {
   'Purifying Nova': {
     pal: [pale, gold], lead: .06, snd: { cast: [['holy_boom', .8, 1.3], ['~hiss', .4, 900, 7000, .5, 1], ['bell', .3, 2.4]] },
     clip: K(.78, [[.20, 'whoosh'], [.30, 'cast']], [[.18, { chest: [26, 0, 0], spine: [10, 0, 0], arms: [-.30, -.40, .86], fores: [-.86, .10, .50], hR: [-.8, .5, .2], hL: [-.4, .5, .7], root: [0, -.20, 0], head: [22, 0, 0], kL: [.05, 0, .02], kR: [.05, 0, 0] }], [.30, { chest: [-16, 0, 0], spine: [-8, 0, 0], arms: [.98, .16, -.12], fores: [.97, .22, .05], hR: [.98, .2, 0], hL: [.7, .6, .3], root: [0, .08, 0], head: [-18, 0, 0], kL: [.06, .02, .02], kR: [.06, .02, 0] }, 'e'], [.56, { chest: [-14, 0, 0], arms: [.96, .02, -.10], root: [0, .02, 0] }]]),
-    land(s, x, z, r) { s.sigil(x, z, r, { pet: 12, rings: 1, fill: 'veins', life: .75, in: .26, spin: .6, c: mul(pale.c, .7), d: mul(pale.d, .2) }); for (let j = 0; j < 3; j++) s.ring(6, (a) => { const q = a + j * .35, L = r * (1.0 - j * .24); s.form('petal', x, .05, z, [L * .55, L, L * .55], { mat: 'holo', wait: j * .05, life: .72, in: .10, out: .34, how: 'tall', c: mul(pale.c, .42), d: mul(pale.d, .5), tick: (k, u) => { const o = .25 + ease(u) * (1.15 - j * .2); k.dir = [Math.cos(q) * Math.sin(o), Math.cos(o), Math.sin(q) * Math.sin(o)]; k.x = x + Math.cos(q) * u * r * .25; k.z = z + Math.sin(q) * u * r * .25; } }); }, j * .5); s.ring(9, (a) => s.strand('beads', .05, (u, t) => { const d = u * r * .45 * Math.min(1, t * 4), h = Math.sin(u * 2) * 1.5; return [x + Math.cos(a) * d, .2 + h, z + Math.sin(a) * d]; }, { p: 1, life: .6, draw: .16, out: .3 })); s.ring(26, (a) => s.one(T.petal, x + Math.cos(a) * .5, rnd(.6, 1.6), z + Math.sin(a) * .5, { vx: Math.cos(a) * r * 1.9, vz: Math.sin(a) * r * 1.9, vy: rnd(.3, 1.6), d: 2.2, g: .8, s: rnd(.08, .16), spin: rnd(-4, 4), life: rnd(.8, 1.6), c: mul(pale.c, .5) })); s.light(x, 1.2, z, 60, r * 2.4, .5); s.wave(x, z, .6, .2 * r); s.quake(.22, x, z); },
+    land(s, x, z, r) {
+      rose(s, x, .17, z, r * .72, 16, s.c.yaw, .16);
+      s.sigil(x, z, r, { pet: 12, rings: 1, fill: 'veins', life: .75, in: .26, spin: .6, c: mul(pale.c, .7), d: mul(pale.d, .2) }); for (let j = 0; j < 3; j++) s.ring(6, (a) => { const q = a + j * .35, L = r * (1.0 - j * .24); s.form('petal', x, .05, z, [L * .55, L, L * .55], { mat: 'holo', wait: j * .05, life: .72, in: .10, out: .34, how: 'tall', c: mul(pale.c, .42), d: mul(pale.d, .5), tick: (k, u) => { const o = .25 + ease(u) * (1.15 - j * .2); k.dir = [Math.cos(q) * Math.sin(o), Math.cos(o), Math.sin(q) * Math.sin(o)]; k.x = x + Math.cos(q) * u * r * .25; k.z = z + Math.sin(q) * u * r * .25; } }); }, j * .5); s.ring(9, (a) => s.strand('beads', .05, (u, t) => { const d = u * r * .45 * Math.min(1, t * 4), h = Math.sin(u * 2) * 1.5; return [x + Math.cos(a) * d, .2 + h, z + Math.sin(a) * d]; }, { p: 1, life: .6, draw: .16, out: .3 })); s.ring(26, (a) => s.one(T.petal, x + Math.cos(a) * .5, rnd(.6, 1.6), z + Math.sin(a) * .5, { vx: Math.cos(a) * r * 1.9, vz: Math.sin(a) * r * 1.9, vy: rnd(.3, 1.6), d: 2.2, g: .8, s: rnd(.08, .16), spin: rnd(-4, 4), life: rnd(.8, 1.6), c: mul(pale.c, .5) })); s.light(x, 1.2, z, 60, r * 2.4, .5); s.wave(x, z, .6, .2 * r); s.quake(.22, x, z); },
     hit(s, u, h) { s.bits(T.petal, h.x, h.y, h.z, 4, { v: [.6, 2], s: [.06, .12], spin: 4, life: [.6, 1.1], c: mul(pale.c, .6) }); },
   },
   // shafts of noon come down where he points, each with a wheel of fire at its head
@@ -119,7 +181,9 @@ export default {
     pal: [ember, gold, pale], lead: .34, snd: { cast: [['~tone', .3, 440, 110, .5, 'triangle']], land: [['fire_boom', .55, .8], ['holy_boom', .5, .7]] },
     clip: K(.80, [[.14, 'whoosh'], [.27, 'cast']], [[.14, { chest: [-10, -40, 0], aR: [.80, .55, -.30], fR: [.50, .80, .10], hR: [.4, .9, .2], root: [0, 0, -.06], head: [-20, 24, 0] }], [.28, { chest: [10, 24, 0], aR: [.30, .30, .90], fR: [.10, .10, .99], hR: [.05, -.15, .98], root: [0, -.10, .10], kL: [.02, 0, .24], head: [-4, -16, 0] }, 'i'], [.60, { chest: [8, 34, 0], aR: [-.10, .28, .95], fR: [-.30, .10, .95], hR: [-.3, -.1, .95] }, 'o']]),
     mark(s, x, z, r, lead) { s.sigil(x, z, r, { spokes: 12, rings: 2, band: 'teeth', life: lead + .1, in: lead, how: 'sweep', spin: -2, c: mul(ember.c, .5) }); s.form('disk', x, 6.6, z, 2.6, { mat: 'molten', life: lead + .5, in: .16, out: .25, spin: [0, 7, 0], y: 6.6 }); },
-    land(s, x, z, r) { s.form('column', x, 0, z, [r * 1.5, 7, r * 1.5], { mat: 'aura', life: .5, in: .05, out: .4, how: 'fade', c: mul(ember.c, .7), a: .8 }); for (let q = 0; q < 3; q++) s.form('column', x, 0, z, [r * (.22 + q * .20), 10 - q * 2, r * (.22 + q * .20)], { mat: 'aura', life: .34 + q * .09, in: .03, out: .28, how: 'fade', c: mul(q ? gold.c : pale.c, .62 - q * .14), d: mul(ember.d, .5), a: .85, spin: [0, q % 2 ? 4 : -5, 0] }); s.sigil(x, z, r * 1.3, { rings: 1, fill: 'fire', life: 1.1, in: .06, out: .8 }); s.bits([21, 22, 23, 24], x, .2, z, 14, { flat: true, r: [0, r * .8], vy: [2, 6], v: .5, s: [.25, .5], s1: .06, life: [.3, .7], a: .8 }); s.light(x, 1, z, 44, 7, .35); s.quake(.24, x, z); },
+    land(s, x, z, r) {
+      sparks(s, x, .12, z, gold.c, 15, 6);
+      s.form('column', x, 0, z, [r * 1.5, 7, r * 1.5], { mat: 'aura', life: .5, in: .05, out: .4, how: 'fade', c: mul(ember.c, .7), a: .8 }); for (let q = 0; q < 3; q++) s.form('column', x, 0, z, [r * (.22 + q * .20), 10 - q * 2, r * (.22 + q * .20)], { mat: 'aura', life: .34 + q * .09, in: .03, out: .28, how: 'fade', c: mul(q ? gold.c : pale.c, .62 - q * .14), d: mul(ember.d, .5), a: .85, spin: [0, q % 2 ? 4 : -5, 0] }); s.sigil(x, z, r * 1.3, { rings: 1, fill: 'fire', life: 1.1, in: .06, out: .8 }); s.bits([21, 22, 23, 24], x, .2, z, 14, { flat: true, r: [0, r * .8], vy: [2, 6], v: .5, s: [.25, .5], s1: .06, life: [.3, .7], a: .8 }); s.light(x, 1, z, 44, 7, .35); s.quake(.24, x, z); },
   },
   // the rose window of heaven opens overhead and is broken over them
   'Apocalypse of Light': {
@@ -134,14 +198,21 @@ export default {
   'Smite': {
     pal: [brass, iron], trail: false, snd: { wind: [['whoosh', .5, .7]], cast: [['block', 1, .7], ['slam', .5, 1.4]], hit: [['hit', .8, .7], ['block', .4, .6]] },
     clip: K(.50, [[.08, 'whoosh'], [.18, 'hit']], [[.10, { chest: [4, 44, 0], spine: [0, 12, 0], aL: [.60, -.50, -.50], fL: [-.30, .30, .90], sh: [-20, 0, 0], root: [-.02, -.12, -.12], neck: [0, -16, 0], head: [4, -22, 0], aR: [.60, -.70, -.40] }], [.18, { chest: [16, -46, 0], spine: [6, -14, 0], hips: [4, -20, 0], aL: [.06, .05, .99], fL: [-.05, .10, .99], sh: [6, 0, 0], root: [.02, -.10, .26], kL: [.02, 0, .44], kR: [.02, 0, -.30], neck: [0, 16, 0], head: [0, 26, 0], aR: [.60, -.50, -.62], fR: [.3, -.5, -.8] }, 'i'], [.32, { chest: [14, -42, 0], root: [.02, -.10, .24] }]]),
-    blow(s, b) { const [x, z] = s.ahead(1.0); s.form('glb:cathedral_shield', x, .4, z, 1.7, { mat: 'holo', yaw: b.yaw, life: .30, in: .05, how: 'slam', out: .2, c: mul(brass.c, .6), tick: (k, u) => { const d = 1 + ease(u) * 1.3; [k.x, k.z] = s.ahead(d); } }); s.sigil(...s.ahead(1.5), .9, { y: 1.1, tilt: HALF, yaw: b.yaw, rings: 3, spokes: 8, band: 'none', life: .26, in: .16, to: 1.7, c: mul(brass.c, .5) }); s.dust(...[x, .1, z], 6, { dir: [Math.sin(b.yaw), .15, Math.cos(b.yaw)], cone: .5, v: [2, 5] }); s.light(x, 1.1, z, 22, 4, .16); },
-    hit(s, u, h) { s.bits(T.spark, h.x, h.y, h.z, 12, { dir: [h.dx, .5, h.dz], cone: .7, v: [3, 9], g: 10, land: 3, s: [.02, .05], st: .12 }); s.bits(T.ring, h.x, h.y, h.z, 1, { s: .15, s1: .8, v: 0, life: .18 }); },
+    blow(s, b) {
+      const [X, Z] = s.ahead(b.r * .72);
+      rose(s, X, .28, Z, 1.25, 7, b.yaw, .43);
+      const [x, z] = s.ahead(1.0); s.form('glb:cathedral_shield', x, .4, z, 1.7, { mat: 'holo', yaw: b.yaw, life: .30, in: .05, how: 'slam', out: .2, c: mul(brass.c, .6), tick: (k, u) => { const d = 1 + ease(u) * 1.3; [k.x, k.z] = s.ahead(d); } }); s.sigil(...s.ahead(1.5), .9, { y: 1.1, tilt: HALF, yaw: b.yaw, rings: 3, spokes: 8, band: 'none', life: .26, in: .16, to: 1.7, c: mul(brass.c, .5) }); s.dust(...[x, .1, z], 6, { dir: [Math.sin(b.yaw), .15, Math.cos(b.yaw)], cone: .5, v: [2, 5] }); s.light(x, 1.1, z, 22, 4, .16); },
+    hit(s, u, h) {
+      gild(s, h.x, h.y, h.z, 1.25, s.c.yaw);
+      s.bits(T.spark, h.x, h.y, h.z, 12, { dir: [h.dx, .5, h.dz], cone: .7, v: [3, 9], g: 10, land: 3, s: [.02, .05], st: .12 }); s.bits(T.ring, h.x, h.y, h.z, 1, { s: .15, s1: .8, v: 0, life: .18 }); },
   },
   // four tower shields walk round him while it holds
   'Holy Shield': {
     pal: [brass, gold], snd: { cast: [['block', .7, .5], ['block', .6, .6, .12], ['block', .6, .7, .24], ['block', .7, .8, .36]] },
     clip: K(.96, [[.16, 'whoosh'], [.32, 'cast']], [[.16, { chest: [8, 20, 0], aL: [.50, -.60, .40], fL: [-.40, .30, .86], root: [0, -.10, 0] }], [.34, { chest: [6, -10, 0], aL: [.02, .30, .95], fL: [-.40, .60, .70], sh: [-8, 0, 0], aR: [-.20, -.10, .97], fR: [-.60, .50, .62], hR: [-.92, .10, .35], root: [0, -.12, .02], kL: [.04, 0, .14], kR: [.05, 0, -.12], head: [6, 0, 0] }, 'e'], [.46, { aR: [.30, -.10, .94], fR: [-.10, .30, .95], hR: [-.1, .75, .65] }], [.56, { aR: [-.20, -.10, .97], fR: [-.60, .50, .62], hR: [-.92, .10, .35] }, 'i'], [.78, { chest: [6, -10, 0], aL: [.02, .30, .95] }]]),
-    bless(s, dur) { const c = s.c; s.ring(4, (a, i) => s.form('glb:gate_shield', c.x, 1.1, c.z, 1.3, { mat: 'metal', life: 0, wait: i * .12, in: .3, how: 'slam', bye: 'burn', tick: (k) => { const q = a + s.G.t * 1.5; k.x = c.x + Math.cos(q) * 1.15; k.z = c.z + Math.sin(q) * 1.15; k.y = .45 + Math.sin(s.G.t * 2 + i) * .06 + (c.y || 0); k.yaw = -q + HALF; } })); s.sigil(c.x, c.z, 1.45, { at: c, n: 4, rings: 1, band: 'none', life: 0, in: .5, spin: 1.5, c: mul(brass.c, .35) }); s.light(c.x, 1, c.z, 24, 5, .5); },
+    bless(s, dur) {
+      rose(s, s.c.x, .10, s.c.z, 1.32, 8, s.c.yaw, .87);
+      const c = s.c; s.ring(4, (a, i) => s.form('glb:gate_shield', c.x, 1.1, c.z, 1.3, { mat: 'metal', life: 0, wait: i * .12, in: .3, how: 'slam', bye: 'burn', tick: (k) => { const q = a + s.G.t * 1.5; k.x = c.x + Math.cos(q) * 1.15; k.z = c.z + Math.sin(q) * 1.15; const near = clamp((Math.cos(q - Math.PI / 4) - .26) * 1.5); k.a = 1 - .65 * near; k.y = .45 - .26 * near + Math.sin(s.G.t * 2 + i) * .06 + (c.y || 0); k.yaw = -q + HALF; } })); s.sigil(c.x, c.z, 1.45, { at: c, n: 4, rings: 1, band: 'none', life: 0, in: .5, spin: 1.5, c: mul(brass.c, .35) }); s.light(c.x, 1, c.z, 24, 5, .5); },
   },
   // head down behind the shield; banners tear loose behind him
   "Crusader's Charge": {
@@ -156,8 +227,20 @@ export default {
   'Blessed Shield': {
     pal: [gold, brass], trail: false, fast: 15, from: (s) => s.hand('L'), snd: { cast: [['throw', .8, .7], ['~tone', .25, 700, 500, .4, 'triangle']], hit: [['block', .7, 1.2], ['ricochet', .5, .8]] },
     clip: K(.58, [[.12, 'whoosh'], [.22, 'throw']], [[.12, { chest: [2, -52, 0], spine: [0, -18, 0], hips: [0, -14, 0], aL: [-.30, .10, .94], fL: [-.95, .10, .20], hL: [-.9, .2, .3], sh: [0, 0, 60], root: [-.02, -.12, -.04], head: [0, 40, 0], neck: [0, 14, 0], aR: [.8, -.5, -.2] }], [.23, { chest: [8, 40, 0], spine: [4, 14, 0], hips: [0, 20, 0], aL: [.92, .08, .36], fL: [.90, .10, .42], hL: [.8, .2, .5], sh: [0, 0, 80], root: [.03, -.10, .10], kL: [.05, 0, .22], kR: [.03, 0, -.20], head: [0, -30, 0] }, 'i'], [.40, { chest: [6, 56, 0], aL: [.98, .10, -.05] }, 'o']]),
-    shot(s, q) { s.fly(q, 'buckler', 1.0, { mat: 'metal', face: 'flat', rate: 24, lean: -HALF, p: 1 }); s.fly(q, 'ring', 1.35, { mat: 'holo', face: 'flat', rate: 3, lean: 0, c: mul(gold.c, .6) }); s.tail(q, 'light', .22, { n: 12, a: .8, c: mul(gold.c, .5) }); q.lamp = s.lamp(q.x, 1, q.z, 10, 3.6); q.tick = () => { q.lamp.x = q.x; q.lamp.z = q.z; }; },
-    turn(s, q) { s.sigil(q.x, q.z, .7, { y: q.y, rings: 2, spokes: 6, life: .28, in: .1, to: 1.7, c: mul(gold.c, .6) }); s.bits(T.flare, q.x, q.y, q.z, 1, { s: .5, s1: .1, v: 0, life: .16 }); }, die(s, q) { s.G.stage.lights.remove(q.lamp); },
+    shot(s, q) {
+      // Four glass vanes turn with the shield, shedding two bands of colour.
+      for (let j = 0; j < 4; j++) {
+        const p = j % 2 ? blue : gold;
+        s.fly(q, 'lancet', [.7, .55, .64], { mat: 'glass', c: p.c, d: p.d, face: 'x', on: (k, t) => {
+          const a = j * HALF + t * 13;
+          k.x += Math.sin(a) * .42; k.z += Math.cos(a) * .42; k.dir = [Math.sin(a), .24, Math.cos(a)];
+        } });
+      }
+      if (spare(s, 2)) for (const m of [-1, 1]) s.tail(q, 'silk', .14, { n: 10, up: m * .21, c: m < 0 ? blue.c : gold.c, out: .19 });
+      s.fly(q, 'buckler', 1.0, { mat: 'metal', face: 'flat', rate: 24, lean: -HALF, p: 1 }); s.fly(q, 'ring', 1.35, { mat: 'holo', face: 'flat', rate: 3, lean: 0, c: mul(gold.c, .6) }); s.tail(q, 'light', .22, { n: 12, a: .8, c: mul(gold.c, .5) }); q.lamp = s.lamp(q.x, 1, q.z, 10, 3.6); q.tick = () => { q.lamp.x = q.x; q.lamp.z = q.z; }; },
+    turn(s, q) {
+      gild(s, q.x, q.y, q.z, .88, q.a);
+      s.sigil(q.x, q.z, .7, { y: q.y, rings: 2, spokes: 6, life: .28, in: .1, to: 1.7, c: mul(gold.c, .6) }); s.bits(T.flare, q.x, q.y, q.z, 1, { s: .5, s1: .1, v: 0, life: .16 }); }, die(s, q) { s.G.stage.lights.remove(q.lamp); },
     hit(s, u, h) { s.bits(T.spark, h.x, h.y, h.z, 11, { p: 1, dir: [h.dx, .3, h.dz], cone: 1, v: [2, 8], g: 9, land: 3, s: [.02, .05], st: .1 }); },
   },
   // a crown is lowered onto his head, red hot, and he is glad of it
@@ -202,7 +285,12 @@ export default {
   'Zeal': {
     pal: [P('#ffe9c4', 1.5, '#8c7a66', .6), ruby], trail: false, beat: .075, snd: { cast: [['whoosh', .6, 1.4]], again: [['whoosh', .45, 1.7]], hit: [['hit', .7, 1.3], ['slash', .25, 1.5]] },
     clips: [K(.50, [[.06, 'whoosh'], [.11, 'hit']], [[.06, { chest: [0, -36, 6], aR: [.80, .40, -.40], fR: [.20, .90, -.20], hR: [.1, .9, -.4] }], [.12, { chest: [12, 28, -4], aR: [.0, -.20, .97], fR: [-.60, -.10, .78], hR: [-.8, -.3, .5], root: [.01, -.10, .10] }, 'i'], [.20, { chest: [10, -20, 4], aR: [.60, -.10, .78], fR: [.70, .10, .70], hR: [.95, .1, .2] }, 'i'], [.28, { chest: [14, 24, -4], aR: [-.05, .10, .98], fR: [-.50, .20, .84], hR: [-.7, .3, .6], root: [0, -.12, .14] }, 'i'], [.36, { chest: [16, -10, 0], aR: [.30, -.40, .86], fR: [.20, -.30, .93], hR: [.2, -.5, .8], root: [0, -.14, .16] }, 'i']]), K(.50, [[.05, 'whoosh'], [.10, 'hit']], [[.05, { chest: [4, 34, 0], aR: [-.40, .10, .90], fR: [-.90, .20, .30], hR: [-.9, .3, -.2] }], [.11, { chest: [10, -30, 0], aR: [.70, .0, .70], fR: [.80, .10, .60], hR: [.9, .2, .3], root: [0, -.08, .08] }, 'i'], [.19, { chest: [22, 10, 0], aR: [.10, -.50, .85], fR: [-.10, -.60, .78], hR: [0, -.8, .6], root: [0, -.18, .12] }, 'i'], [.27, { chest: [-6, -16, 0], aR: [.40, .50, .75], fR: [.20, .80, .56], hR: [.1, .95, .2] }, 'i'], [.36, { chest: [18, 22, 0], aR: [0, -.20, .98], fR: [-.40, -.30, .86], hR: [-.5, -.4, .75], root: [0, -.14, .16] }, 'i']])],
-    blow(s, b) { const roll = [.1, -.9, .7, -.35, 1.25][b.i % 5]; s.arc('claw', { yaw: b.yaw, roll, y: 1.05, r: b.r * rnd(.92, 1.08), w: .9, from: 60 * b.side, to: -60 * b.side, life: .17, p: b.i === 4 ? 1 : 0 }); },
+    blow(s, b) {
+      if (b.i === b.n - 1) {
+        for (const side of [-1, 1]) s.arc('gold', { yaw: b.yaw, roll: side * .82, r: b.r, y: 1.16, w: .49, from: -57 * side, to: 58 * side, life: .29, c: pale.c });
+        const [x, z] = s.ahead(1.54); sparks(s, x, 1, z, gold.c, 18, 6.1);
+      }
+      const roll = [.1, -.9, .7, -.35, 1.25][b.i % 5]; s.arc('claw', { yaw: b.yaw, roll, y: 1.05, r: b.r * rnd(.92, 1.08), w: .9, from: 60 * b.side, to: -60 * b.side, life: .17, p: b.i === 4 ? 1 : 0 }); },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 5, { dir: [h.dx + rnd(-1, 1), .5, h.dz + rnd(-1, 1)], cone: .3, v: [3, 8] }); s.bits(T.spark, h.x, h.y, h.z, 3, { v: [2, 6], g: 9, land: 3, s: [.015, .04], st: .1 }); },
   },
   // one blow for fire, one for frost, one for the storm, all at once
@@ -232,7 +320,16 @@ export default {
   'Sweep': {
     pal: [iron, crimson], trail: false, snd: { cast: [['wind', .7, .8], ['gate', .3, 1.8]], hit: [['hit', .9, .6], ['squelch', .5]] },
     clip: K(.74, [[.12, 'whoosh'], [.24, 'hit']], [[.14, { chest: [6, -74, 0], spine: [2, -24, 0], hips: [0, -30, 0], aR: [.86, -.10, -.50], fR: [.80, .0, -.60], hR: [.7, .1, -.7], aL: [.20, -.40, .89], root: [-.03, -.16, 0], kL: [.05, 0, .10], kR: [.06, 0, -.16], head: [0, 50, 0], neck: [0, 14, 0] }], [.28, { chest: [10, 20, 0], spine: [4, 8, 0], hips: [0, 14, 0], aR: [.40, -.14, .90], fR: [.30, .0, .95], hR: [.2, .05, .97], root: [.02, -.18, .06] }, 'l'], [.42, { chest: [8, 86, 0], spine: [2, 26, 0], hips: [0, 34, 0], aR: [-.60, -.10, .78], fR: [-.90, .0, .40], hR: [-.98, .1, -.1], head: [0, -50, 0], neck: [0, -14, 0] }, 'o']]),
-    blow(s, b) { const c = s.c, at = (t) => { const a = b.yaw + lerp(1.95, -1.95, clamp(t / .26)); return [c.x + Math.sin(a) * b.r * 1.06, .85, c.z + Math.cos(a) * b.r * 1.06, a]; }; s.form('flail', 0, .85, 0, .95, { mat: 'metal', life: .34, in: .03, out: .08, tick: (k, u, dt, t) => { const p = at(t); k.x = p[0]; k.z = p[2]; k.yaw = p[3] * 3; k.pitch = t * 9; } }); s.strand('chain', .085, (u, t) => { const p = at(t), h = s.hand('R'); return [lerp(h.x, p[0], u), lerp(h.y, p[1], u) - Math.sin(u * Math.PI) * .12, lerp(h.z, p[2], u)]; }, { life: .34, draw: 0, out: .06 }); s.arc('smoke', { yaw: b.yaw, y: .8, r: b.r * 1.18, w: .8, from: 112, to: -112, life: .5, c: [.32, .27, .22], d: [.06, .05, .045] }); s.arc('blood', { p: 1, yaw: b.yaw, y: .86, r: b.r * 1.12, w: .28, from: 110, to: -110, life: .38 }); },
+    blow(s, b) {
+      // The flail scours the ground, throwing chips up in order behind its head.
+      s.arc('rune', { r: b.r, y: .18, roll: -.043, w: .62, yaw: b.yaw, from: 111, to: -111, c: gold.c, life: .49 });
+      for (let i = 0; i < 8; i++) {
+        const a = b.yaw + lerp(1.95, -1.95, i / 7), X = Math.sin(a), Z = Math.cos(a);
+        s.form('shard', b.x + X * b.r, .18, b.z + Z * b.r, [.5, .61, .49],
+          { mat: 'ember', c: i % 2 ? crimson.c : brass.c, d: iron.d, wait: .035 * i, life: .37,
+            v: [-Z, 1.8 + i % 2 * 1.5, X], spin: [3, 8, i], g: 12, in: .045, out: .21, bye: 'burn' });
+      }
+      const c = s.c, at = (t) => { const a = b.yaw + lerp(1.95, -1.95, clamp(t / .26)); return [c.x + Math.sin(a) * b.r * 1.06, .85, c.z + Math.cos(a) * b.r * 1.06, a]; }; s.form('flail', 0, .85, 0, .95, { mat: 'metal', life: .34, in: .03, out: .08, tick: (k, u, dt, t) => { const p = at(t); k.x = p[0]; k.z = p[2]; k.yaw = p[3] * 3; k.pitch = t * 9; } }); s.strand('chain', .085, (u, t) => { const p = at(t), h = s.hand('R'); return [lerp(h.x, p[0], u), lerp(h.y, p[1], u) - Math.sin(u * Math.PI) * .12, lerp(h.z, p[2], u)]; }, { life: .34, draw: 0, out: .06 }); s.arc('smoke', { yaw: b.yaw, y: .8, r: b.r * 1.18, w: .8, from: 112, to: -112, life: .5, c: [.32, .27, .22], d: [.06, .05, .045] }); s.arc('blood', { p: 1, yaw: b.yaw, y: .86, r: b.r * 1.12, w: .28, from: 110, to: -110, life: .38 }); },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 16, { dir: [h.dz, .5, -h.dx], cone: .4, v: [4, 10] }); s.pool(u.x, u.z, rnd(1, 1.6), .7); s.chips(h.x, h.y, h.z, 3, { c: [.5, .45, .36] }); },
   },
   // the question, put to them by candlelight
@@ -255,9 +352,15 @@ export default {
   'Final Judgment': {
     pal: [brass, ember, pale], lead: .16, snd: { wind: [['~hiss', .4, 200, 900, .4, 1]], cast: [['whoosh', .9, .5]], land: [['bell', 1.4, .55], ['slam', 1, .5], ['bell', .6, .82, .06]] },
     clip: K(1.02, [[.26, 'whoosh'], [.42, 'hit']], [[.28, { chest: [-30, 0, 0], spine: [-12, 0, 0], arms: [.30, .92, -.20], fores: [-.40, .80, -.45], hR: [-.1, .30, -.95], hL: [0, .5, .8], root: [0, .08, -.10], head: [8, 0, 0], kL: [.02, .08, .10], kR: [.03, 0, -.12] }], [.43, { chest: [52, 0, 0], spine: [22, 0, 0], hips: [14, 0, 0], arms: [.10, -.60, .80], fores: [-.30, -.66, .70], hR: [0, -.55, .83], root: [0, -.44, .22], kL: [.07, 0, .38], kR: [.05, 0, -.30], head: [-14, 0, 0], neck: [-14, 0, 0] }, 'i'], [.80, { chest: [48, 0, 0], root: [0, -.42, .20] }]]),
-    blow() {},
-    mark(s, x, z, r, lead) { s.form('bell', x, 6, z, [r * 1.5, r * 1.6, r * 1.5], { mat: 'metal', d: [.30, .19, .07], life: 1.35, in: .03, how: 'fade', out: .5, bye: 'burn', tick: (k, u, dt, t) => { const e = clamp(t / lead); k.y = lerp(6.5, 0, e * e); if (t > lead) k.roll = Math.sin((t - lead) * 16) * .10 * Math.exp(-(t - lead) * 3); } }); s.sigil(x, z, r * 1.2, { rings: 1, life: lead + .1, in: lead, how: 'close', fill: 'none', c: mul(brass.c, .6) }); },
-    land(s, x, z, r) { for (let i = 0; i < 4; i++) s.sigil(x, z, r * .9, { y: .08 + i * .28, wait: i * .09, rings: 1, band: 'none', life: .6, in: .02, to: 2.3 + i * .2, how: 'fade', c: mul(brass.c, .7 - i * .12) }); s.sigil(x, z, r * 1.5, { rings: 0, fill: 'cracks', life: 3, in: .08, out: 1.8, c: mul(ember.c, .6), d: [.012, .01, .008] }); s.chips(x, .1, z, 26, { v: [3, 9], flat: true, r: [r * .5, r] }); s.dust(x, .2, z, 14, { flat: true, r: [r * .6, r], v: [2, 6] }); s.light(x, 1, z, 60, r * 3, .4); s.wave(x, z, 1.4, .3 * r, .6); s.after(.12, () => s.wave(x, z, .8, .3 * r, .6)); s.quake(.7, x, z); },
+    blow(s, b) {
+      const [x, z] = s.ahead(b.r * .62);
+      for (const m of [-1, 1]) s.strand('chain', .09, u => [x + m * .7 * Math.cos(b.yaw) * u,
+        .1 + u * 4.4, z - m * .7 * Math.sin(b.yaw) * u], { c: gold.c, d: brass.d, life: .55, draw: .19, out: .17, flow: 3 });
+    },
+    mark(s, x, z, r, lead) { s.form('bell', x, 6, z, [r * 1.06, r * 1.21, r * 1.06], { mat: 'metal', a: .77, d: [.30, .19, .07], life: .90, in: .03, how: 'fade', out: .46, bye: 'burn', tick: (k, u, dt, t) => { const e = clamp(t / lead); k.y = lerp(6.5, 0, e * e); if (t > lead) k.roll = Math.sin((t - lead) * 16) * .10 * Math.exp(-(t - lead) * 3); } }); s.sigil(x, z, r * 1.2, { rings: 1, life: lead + .1, in: lead, how: 'close', fill: 'none', c: mul(brass.c, .6) }); },
+    land(s, x, z, r) {
+      rose(s, x, .19, z, r * .89, 12, .1, .28);
+      for (let i = 0; i < 4; i++) s.sigil(x, z, r * .9, { y: .08 + i * .28, wait: i * .09, rings: 1, band: 'none', life: .6, in: .02, to: 2.3 + i * .2, how: 'fade', c: mul(brass.c, .7 - i * .12) }); s.sigil(x, z, r * 1.5, { rings: 0, fill: 'cracks', life: 3, in: .08, out: 1.8, c: mul(ember.c, .6), d: [.012, .01, .008] }); s.chips(x, .1, z, 26, { v: [3, 9], flat: true, r: [r * .5, r] }); s.dust(x, .2, z, 14, { flat: true, r: [r * .6, r], v: [2, 6] }); s.light(x, 1, z, 60, r * 3, .4); s.wave(x, z, 1.4, .3 * r, .6); s.after(.12, () => s.wave(x, z, .8, .3 * r, .6)); s.quake(.7, x, z); },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 22, { v: [3, 10], up: 1.6 }); s.pool(u.x, u.z, 2, .9); },
   },
   // eight spears stand up behind his head like the rays round a saint, and the red cloak burns
@@ -274,7 +377,15 @@ export default {
   'Dawnblade': {
     pal: [dawn, gold], trail: dawn, snd: { cast: [['whoosh', .6, 1.1], ['~tone', .18, 392, 587, .4, 'triangle']], hit: [['hit', .7, 1.1], ['chime', .2, 1.3]] },
     clips: [K(.52, [[.10, 'whoosh'], [.20, 'hit']], [[.11, { chest: [4, -48, 0], spine: [0, -14, 0], aR: [.90, .10, -.40], fR: [.70, .60, -.40], hR: [.5, .7, -.5], root: [0, -.06, -.08], head: [0, 30, 0] }], [.21, { chest: [10, 32, -6], aR: [.10, .0, .99], fR: [-.40, .05, .91], hR: [-.6, .05, .8], root: [.02, -.12, .14], kL: [.02, 0, .26], kR: [.03, 0, -.18], head: [0, -18, 0] }, 'i'], [.32, { chest: [8, 54, -6], aR: [-.55, .0, .83], fR: [-.95, .1, .2], hR: [-.95, .1, -.2] }, 'o']]), K(.52, [[.09, 'whoosh'], [.19, 'hit']], [[.10, { chest: [2, 52, 6], spine: [0, 12, 0], aR: [-.50, -.30, .80], fR: [-.92, -.20, .30], hR: [-.9, -.3, -.2], root: [0, -.12, -.04], head: [0, -34, 0] }], [.20, { chest: [0, -18, 6], aR: [.44, .14, .88], fR: [.50, .30, .80], hR: [.6, .4, .7], root: [-.02, -.04, .12], kL: [.03, 0, -.12], kR: [.02, 0, .24], head: [0, 10, 0] }, 'i'], [.32, { chest: [-4, -46, 6], aR: [.90, .40, .10], fR: [.85, .50, -.10], hR: [.8, .5, -.3] }, 'o']])],
-    blow(s, b) { const w = s.turn ? 1 : -1; s.arc('star', { yaw: b.yaw, y: 1.05, roll: .12 * w, r: b.r * 1.25, w: 1.35, from: -92 * w, to: 92 * w, life: .42 }); s.arc('light', { p: 1, yaw: b.yaw, y: 1.05, roll: .12 * w, r: b.r * 1.12, w: .5, from: -88 * w, to: 88 * w, life: .26 }); const [x, z] = s.ahead(1.3); s.form('sun', x, .2, z, .95, { p: 1, mat: 'holo', yaw: b.yaw, life: .40, in: .12, out: .24, how: 'rise', c: mul(dawn.c, .6), tick: (k, u) => { k.roll = u * 1.2; k.y = .2 + u * 1.1; } }); },
+    blow(s, b) {
+      // The half sun rises from the cutting edge, longest ray at the centre.
+      for (let i = -4; i < 5; i++) {
+        const a = b.yaw + .26 * i, X = Math.sin(a), Z = Math.cos(a);
+        s.form('lancet', b.x + X * b.r * .91, .84, b.z + Z * b.r * .91, [.9, 1.46 - Math.abs(i) * .24, .75],
+          { mat: 'prism', c: i % 2 ? dawn.c : gold.c, d: dawn.d, dir: [X, .64, Z],
+            wait: (4 + (s.turn ? i : -i)) * .021, life: .38, in: .067, out: .26, how: 'tall', bye: 'burn' });
+      }
+      const w = s.turn ? 1 : -1; s.arc('star', { yaw: b.yaw, y: 1.05, roll: .12 * w, r: b.r * 1.25, w: 1.35, from: -92 * w, to: 92 * w, life: .42 }); s.arc('light', { p: 1, yaw: b.yaw, y: 1.05, roll: .12 * w, r: b.r * 1.12, w: .5, from: -88 * w, to: 88 * w, life: .26 }); const [x, z] = s.ahead(1.3); s.form('sun', x, .2, z, .95, { p: 1, mat: 'holo', yaw: b.yaw, life: .40, in: .12, out: .24, how: 'rise', c: mul(dawn.c, .6), tick: (k, u) => { k.roll = u * 1.2; k.y = .2 + u * 1.1; } }); },
     hit(s, u, h) { s.bits(T.mote, h.x, h.y, h.z, 6, { v: [1, 3], s: [.04, .09] }); s.bits(T.petal, h.x, h.y, h.z, 3, { v: [.5, 2], g: 1.5, s: [.06, .1], spin: 5, life: [.6, 1.2], c: mul(dawn.c, .5) }); },
   },
   // a font with no bottom; what wells up in it is not water
@@ -297,14 +408,28 @@ export default {
   'Radiant Cascade': {
     pal: [gold, dawn, blue], trail: false, beat: .10, snd: { cast: [['chime', .6, 1]], land: [['chime', .5, 1.3], ['coin', .3, 1.2]], hit: [['holy_hit', .5, 1.4]] },
     clip: K(.60, [[.12, 'whoosh'], [.22, 'cast']], [[.12, { chest: [0, 30, 0], aL: [.10, .10, .96], fL: [-.70, .50, .50], hL: [-.6, .7, .3], aR: [.10, .0, .98], fR: [-.60, .60, .50], hR: [-.5, .85, .1], root: [0, -.06, 0], head: [8, -14, 0] }], [.23, { chest: [8, -22, 0], aR: [.72, .20, .66], fR: [.60, .30, .74], hR: [.6, .6, .5], aL: [.50, -.50, .40], root: [0, -.08, .08], head: [0, 12, 0] }, 'e'], [.42, { chest: [6, -30, 0], aR: [.86, .06, .50] }]]),
-    link(s, a, b, i) { const mid = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + .8, (a[2] + b[2]) / 2], at = (u) => { const v = 1 - u; return [a[0] * v * v + mid[0] * 2 * u * v + b[0] * u * u, a[1] * v * v + mid[1] * 2 * u * v + b[1] * u * u, a[2] * v * v + mid[2] * 2 * u * v + b[2] * u * u]; }; s.strand('beads', .085, at, { p: i % 2, life: .75, draw: .10, out: .35, flow: 2 }); s.strand('light', .035, at, { life: .5, draw: .10 }); s.form('gem', ...b, .62, { p: i % 3, mat: 'prism', wait: .07, life: .6, in: .08, spin: [0, 8, 0], out: .3 }); s.form('halo', b[0], .15, b[2], 1.1, { wait: .07, p: i % 3, mat: 'holo', life: .55, in: .12, to: 1.5, out: .3, c: mul(gold.c, .5), v: [0, 2.6, 0] }); s.after(.07, () => s.light(b[0], b[1], b[2], 24, 4, .25, { p: i % 3 })); },
+    link(s, a, b, i) {
+      // Each link opens a smaller fan at the new target.
+      const bearing = Math.atan2(b[0] - a[0], b[2] - a[2]);
+      for (let j = -1; j <= 1; j++) {
+        const yaw = bearing + j * .85;
+        s.form('lancet', ...b, [.7, (j ? .95 : 1.39) / (1 + i * .12), .7],
+          { mat: 'prism', c: [blue.c, pale.c, dawn.c][j + 1], d: gold.d, dir: [Math.sin(yaw), 1.1, Math.cos(yaw)],
+            life: .36, in: .056, out: .25, how: 'grow', bye: 'burn' });
+      }
+
+      discharge(s, a, b, { color: [2.9, .64, .09], core: pale.c, width: .082, forks: 1, life: .33, bow: .38, veil: false, bend: .045 });
+      sparks(s, ...b, brass.c, 7, 3.7);
+      const mid = [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + .8, (a[2] + b[2]) / 2], at = (u) => { const v = 1 - u; return [a[0] * v * v + mid[0] * 2 * u * v + b[0] * u * u, a[1] * v * v + mid[1] * 2 * u * v + b[1] * u * u, a[2] * v * v + mid[2] * 2 * u * v + b[2] * u * u]; }; s.strand('beads', .085, at, { p: i % 2, life: .75, draw: .10, out: .35, flow: 2 }); s.strand('light', .035, at, { life: .5, draw: .10 }); s.form('gem', ...b, .62, { p: i % 3, mat: 'prism', wait: .07, life: .6, in: .08, spin: [0, 8, 0], out: .3 }); s.form('halo', b[0], .15, b[2], 1.1, { wait: .07, p: i % 3, mat: 'holo', life: .55, in: .12, to: 1.5, out: .3, c: mul(gold.c, .5), v: [0, 2.6, 0] }); s.after(.07, () => s.light(b[0], b[1], b[2], 24, 4, .25, { p: i % 3 })); },
   },
   // the hammer the sun was made with
   'Solar Hammer': {
     pal: [ember, black, gold], lead: .46, snd: { cast: [['~hiss', .5, 200, 2600, .46, 1], ['wind', .6, .5]], land: [['slam', 1, .6], ['fire_boom', 1, .7], ['~tone', .7, 90, 30, .7, 'sine']] },
     clip: K(1.0, [[.14, 'cast'], [.42, 'whoosh']], [[.14, { chest: [-6, -26, 0], aR: [.60, .66, .20], fR: [.20, .95, .10], hR: [.1, .95, -.3], root: [0, .02, -.04], head: [-16, 14, 0] }], [.44, { chest: [-28, -34, 0], spine: [-10, -8, 0], aR: [.36, .92, -.24], fR: [-.10, .70, -.70], hR: [-.1, .2, -.97], aL: [.40, .30, .86], root: [0, .06, -.10], head: [-10, 20, 0], kL: [.02, .12, .14] }, 's'], [.60, { chest: [44, 18, 0], spine: [16, 4, 0], aR: [.05, -.60, .80], fR: [-.10, -.70, .70], hR: [0, -.6, .8], aL: [.6, -.4, -.4], root: [.01, -.36, .20], kL: [.04, 0, .38], kR: [.04, 0, -.26], head: [-16, -8, 0] }, 'i'], [.84, { chest: [40, 18, 0], root: [.01, -.34, .18] }]]),
     mark(s, x, z, r, lead) { const Y = s.c.yaw, far = 3.4; s.form('glb:worldend_hammer', x, 0, z, 4.6, { mat: 'molten', life: lead + .8, in: .14, how: 'fade', out: .5, bye: 'burn', tick: (k, u, dt, t) => { const e = clamp(t / lead) ** 2.4, a = lerp(-.7, HALF, e); k.x = x - Math.sin(Y) * far * 1.0; k.z = z - Math.cos(Y) * far * 1.0; k.y = .5; k.yaw = Y; k.pitch = a; } }); s.sigil(x, z, r, { spokes: 16, rings: 1, fill: 'none', life: lead + .1, in: lead, how: 'close', spin: .8, c: mul(ember.c, .4), d: mul(ember.d, .6) }); },
-    land(s, x, z, r) { s.sigil(x, z, r * 1.35, { rings: 0, fill: 'cracks', life: 3.4, in: .06, out: 2, c: mul(ember.c, 1), d: [.02, .01, .008] }); s.sigil(x, z, r, { rings: 0, fill: 'fire', life: 1.4, in: .06, out: 1 }); s.ring(9, (a) => s.form('boulder', x + Math.cos(a) * r * .4, .3, z + Math.sin(a) * r * .4, rnd(.2, .5), { mat: 'molten', v: [Math.cos(a) * rnd(2, 5), rnd(4, 8), Math.sin(a) * rnd(2, 5)], g: 16, spin: [5, 3, 4], land: .12, life: 1.3, in: 0, out: .5, bye: 'burn' })); s.bits([21, 22, 23, 24], x, .3, z, 22, { up: 1, v: [1, r * 2.4], r: r * .4, s: [.4, .8], s1: .1, life: [.3, .7], a: .8, d: 3 }); s.dust(x, .4, z, 10, { v: [1, 4], c: [.05, .04, .035] }); s.light(x, 1.2, z, 90, r * 3, .5); s.wave(x, z, 1.2, .3 * r); s.quake(.6, x, z); },
+    land(s, x, z, r) {
+      rose(s, x, .15, z, r * .91, 10, s.c.yaw, .44);
+      s.sigil(x, z, r * 1.35, { rings: 0, fill: 'cracks', life: 3.4, in: .06, out: 2, c: mul(ember.c, 1), d: [.02, .01, .008] }); s.sigil(x, z, r, { rings: 0, fill: 'fire', life: 1.4, in: .06, out: 1 }); s.ring(9, (a) => s.form('boulder', x + Math.cos(a) * r * .4, .3, z + Math.sin(a) * r * .4, rnd(.2, .5), { mat: 'molten', v: [Math.cos(a) * rnd(2, 5), rnd(4, 8), Math.sin(a) * rnd(2, 5)], g: 16, spin: [5, 3, 4], land: .12, life: 1.3, in: 0, out: .5, bye: 'burn' })); s.bits([21, 22, 23, 24], x, .3, z, 22, { up: 1, v: [1, r * 2.4], r: r * .4, s: [.4, .8], s1: .1, life: [.3, .7], a: .8, d: 3 }); s.dust(x, .4, z, 10, { v: [1, 4], c: [.05, .04, .035] }); s.light(x, 1.2, z, 90, r * 3, .5); s.wave(x, z, 1.2, .3 * r); s.quake(.6, x, z); },
   },
   // a lamp on a tower that is not there, turning, turning
   'Beacon of Valor': {
@@ -316,9 +441,25 @@ export default {
   'Falling Sword': {
     pal: [steel, pale, ruby], air: .62, high: 5.2, trail: false, arch: (u) => (u < .45 ? u * .35 : lerp(.16, 1, ((u - .45) / .55) ** 1.6)), snd: { cast: [['jump', .8, .7], ['wind', .6, 1.4]], land: [['slam', 1, .55], ['slash', .8, .5], ['bell', .5, 1.1]] },
     clip: K(.96, [[.08, 'jump']], [[.08, { chest: [26, 0, 0], root: [0, -.36, 0], arms: [.40, -.70, -.60], kL: [.03, 0, .10], kR: [.03, 0, -.10] }], [.24, { chest: [-26, 0, 0], arms: [.24, .96, .0], fores: [-.10, .98, -.1], hR: [0, .3, -.95], root: [0, .10, 0], kL: [.04, .30, .06], kR: [.04, .50, .02], head: [10, 0, 0] }, 'o'], [.56, { chest: [10, 0, 0], arms: [.16, .60, .78], fores: [-.10, .10, .99], hR: [0, -.9, .4], root: [0, .06, 0], head: [22, 0, 0] }, 's'], [.70, { chest: [52, 0, 0], spine: [18, 0, 0], arms: [.10, -.74, .66], fores: [-.16, -.86, .48], hR: [0, -1, 0], root: [0, -.60, .04], kL: [.04, 0, .34], kR: [.06, .10, -.38], head: [-6, 0, 0] }, 'i'], [.88, { chest: [46, 0, 0], root: [0, -.56, .04] }]], { full: true }),
-    up(s, x, z) { s.dust(s.c.x, .1, s.c.z, 8, { flat: true, r: [.1, .5] }); s.sigil(x, z, 2.6, { n: 4, rings: 2, spokes: 4, band: 'dash', life: .62, in: .6, how: 'close', spin: 0, c: mul(pale.c, .45) }); s.form('glb:saint_sword', x, 9, z, 5.4, { mat: 'metal', pitch: Math.PI, yaw: s.c.yaw + HALF, wait: .30, life: 1.7, in: .06, how: 'fade', out: .6, bye: 'burn', tick: (k, u, dt, t) => { k.y = lerp(12, 4.5, clamp(t / .32) ** 2); } }); },
+    up(s, x, z) {
+      for (const side of [-1, 1]) {
+        const d = s.c.yaw + HALF;
+        s.strand('light', .095, (u, t) => {
+          const w = side * (.22 + .49 * u);
+          return [x + Math.sin(d) * w, .18 + 6 * u + 7 * (1 - clamp(t / .28) ** 2), z + Math.cos(d) * w];
+        }, { life: .51, wait: .30, draw: .10, c: side > 0 ? gold.c : blue.c, out: .21 });
+      }
+      s.dust(s.c.x, .1, s.c.z, 8, { flat: true, r: [.1, .5] }); s.sigil(x, z, 2.6, { n: 4, rings: 2, spokes: 4, band: 'dash', life: .62, in: .6, how: 'close', spin: 0, c: mul(pale.c, .45) }); s.form('glb:saint_sword', x, 9, z, 5.4, { mat: 'metal', pitch: Math.PI, yaw: s.c.yaw + HALF, wait: .30, life: 1.7, in: .06, how: 'fade', out: .6, bye: 'burn', tick: (k, u, dt, t) => { k.y = lerp(12, 4.5, clamp(t / .32) ** 2); } }); },
     over(s) { if (s.c.y > .6) s.one(T.glow, s.c.x, s.c.y + .9, s.c.z, { s: .3, s1: .05, life: .25, c: mul(pale.c, .5) }); },
-    land(s, x, z, r) { s.sigil(x, z, r * 1.25, { rings: 0, fill: 'cracks', life: 3, in: .06, out: 1.6, c: mul(brass.c, .7), d: [.012, .01, .01] }); s.ring(8, (a) => s.form('slab', x + Math.cos(a) * r * .62, -.1, z + Math.sin(a) * r * .62, [rnd(.5, .9), .8, rnd(.5, .9)], { mat: 'stone', p: 0, c: mul(brass.c, .3), d: [.42, .38, .34], yaw: -a, pitch: 0, roll: -.55, life: 2.4, in: .10, how: 'rise', out: .7, bye: 'rise' })); s.arc('light', { x, z, y: .35, r: r * 1.2, w: 1.2, from: -178, to: 178, life: .38, p: 1 }); s.chips(x, .1, z, 20, { v: [3, 9] }); s.dust(x, .2, z, 12, { v: [2, 6] }); s.light(x, 1.4, z, 70, r * 2.8, .4); s.wave(x, z, 1.1, .3 * r); },
+    land(s, x, z, r) {
+      s.ring(4, a => {
+        if (!spare(s, 1)) return;
+        const dx = Math.sin(a), dz = Math.cos(a);
+        s.strand('light', u => .24 * (1 - .88 * u), u => [x + dx * u * r, .20, z + dz * u * r],
+          { c: gold.c, d: ruby.c, draw: .13, life: 1.05, out: .76 });
+        s.bits(T.spark, x, .24, z, 7, { weak: true, c: pale.c, v: [3, 8], dir: [dx, .48, dz], cone: .18, life: [.24, .64], s: [.03, .062], st: .076, g: 8 });
+      }, s.c.yaw);
+      s.sigil(x, z, r * 1.25, { rings: 0, fill: 'cracks', life: 3, in: .06, out: 1.6, c: mul(brass.c, .7), d: [.012, .01, .01] }); s.ring(8, (a) => s.form('slab', x + Math.cos(a) * r * .62, -.1, z + Math.sin(a) * r * .62, [rnd(.5, .9), .8, rnd(.5, .9)], { mat: 'stone', p: 0, c: mul(brass.c, .3), d: [.42, .38, .34], yaw: -a, pitch: 0, roll: -.55, life: 2.4, in: .10, how: 'rise', out: .7, bye: 'rise' })); s.arc('light', { x, z, y: .35, r: r * 1.2, w: 1.2, from: -178, to: 178, life: .38, p: 1 }); s.chips(x, .1, z, 20, { v: [3, 9] }); s.dust(x, .2, z, 12, { v: [2, 6] }); s.light(x, 1.4, z, 70, r * 2.8, .4); s.wave(x, z, 1.1, .3 * r); },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 18, { v: [3, 9], up: 1.5 }); s.pool(u.x, u.z, 1.8, .85); },
   },
   // quills of iron out of an unseen wing; they stay where they fall

@@ -108,7 +108,16 @@ export default {
   // the lid in the road starts to rattle. Everyone in town knew what that meant
   'Acid Geyser': {
     pal: [lime, ambr, lagu], lead: .42, snd: { cast: [['iron', .4, 1.2], ['iron', .3, 1.35, .10], ['iron', .4, 1.25, .18], ['bubble', .5, .5, .1]], land: [['water', .8, .9], ['iron', .7, .8], ['poison_boom', .5, 1.1]], hit: [['~hiss', .16, 2200, 900, .4, 2], ['squelch', .4, 1.2]] },
-    mark(s, x, z, r, lead) { const S = r * 1.05; s.form('roadlid', x, .02, z, S, { ...iron(.62), life: lead, in: .08, how: 'fade', out: .01, tick: (k, u, dt, t) => { const e = t / lead; k.y = .03 + Math.abs(Math.sin(t * 46)) * .12 * e; k.roll = Math.sin(t * 58) * .16 * e; k.pitch = Math.cos(t * 51) * .16 * e; } }); s.sigil(x, z, r * .72, { rings: 1, band: 'none', fill: 'pit', life: lead + .2, in: .08, out: .1, a: .9, c: mul(lime.c, .35), d: [.012, .018, .004] }); let e = 0; s.during(lead, (dt, t) => { if ((e -= dt) < 0) { e = .035; const a = rnd(0, TAU); s.one(T.smoke, x + Math.sin(a) * S * .5, .1, z + Math.cos(a) * S * .5, { c: mul(lime.c, .14), add: 0, lit: 1, a: .5, vx: Math.sin(a) * 1.6, vz: Math.cos(a) * 1.6, vy: rnd(.6, 1.6), s: .14, s1: .5, life: .45 }); } }); },
+    mark(s, x, z, r, lead) {
+
+      // Pressure bubbles force their way out around the lid before it lifts.
+      s.ring(7, (a, i) => {
+        const v = .37 + i % 3 * .11;
+        s.form('globule', x + Math.sin(a) * r * .56, .14, z + Math.cos(a) * r * .56, [v, v * 1.46, v],
+          { mat: 'living', c: i % 2 ? lime.c : ambr.c, d: lime.d, wait: .026 * i, life: lead + .16,
+            v: [Math.sin(a) * .48, 2.9 + .23 * (i % 3), Math.cos(a) * .48], g: 10, in: .11, out: .17, how: 'pop' });
+      });
+      const S = r * 1.05; s.form('roadlid', x, .02, z, S, { ...iron(.62), life: lead, in: .08, how: 'fade', out: .01, tick: (k, u, dt, t) => { const e = t / lead; k.y = .03 + Math.abs(Math.sin(t * 46)) * .12 * e; k.roll = Math.sin(t * 58) * .16 * e; k.pitch = Math.cos(t * 51) * .16 * e; } }); s.sigil(x, z, r * .72, { rings: 1, band: 'none', fill: 'pit', life: lead + .2, in: .08, out: .1, a: .9, c: mul(lime.c, .35), d: [.012, .018, .004] }); let e = 0; s.during(lead, (dt, t) => { if ((e -= dt) < 0) { e = .035; const a = rnd(0, TAU); s.one(T.smoke, x + Math.sin(a) * S * .5, .1, z + Math.cos(a) * S * .5, { c: mul(lime.c, .14), add: 0, lit: 1, a: .5, vx: Math.sin(a) * 1.6, vz: Math.cos(a) * 1.6, vy: rnd(.6, 1.6), s: .14, s1: .5, life: .45 }); } }); },
     land(s, x, z, r) {
       const H = 3.6; s.quake(.35, x, z); s.wave(x, z, .8, .35); s.light(x, 1.6, z, 16, r * 2.6, .4); cough(s, 'roadlid', x, .6, z, r * 1.0, iron(.62), [-BX(3.2), 8.8, -BX(3.2)], 2.4); for (const [w, k] of [[.62, .32], [.36, .55]]) s.form('column', x, 0, z, [r * w, H, r * w], { mat: 'aura', c: mul(lime.c, k), d: mul(lime.d, 2), life: .9, in: .07, how: 'tall', out: .4, bye: 'fade' });
       for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + rnd(-.2, .2), R = r * rnd(.7, 1.2), h = H * rnd(.75, 1.1); s.strand('water', (u) => .17 * (1 - u * .75), (u, t) => { const q = u * Math.min(1, t * 7), y = 4 * h * q * (1 - q * .92); return [x + Math.sin(a) * R * q * q + Math.sin(t * 30 + i) * .02, Math.max(.05, y * (1 - clamp(t - .55) * 1.6)), z + Math.cos(a) * R * q * q]; }, { p: i % 3 === 2 ? 2 : 0, life: 1.0, draw: 0, out: .4, c: mul(lime.c, .38), d: mul(lime.c, .16) }); }

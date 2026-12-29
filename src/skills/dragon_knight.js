@@ -71,6 +71,15 @@ export default voiced({
       const Q = new THREE.Quaternion(), K = 1.35; s.form('sledge', ax, 0, az, K, { mat: 'metal', d: [.085, .080, .082], c: mul(molten.c, .06), life: .62, in: .04, out: .2, bye: 'burn', tick: (k, u, dt, t) => { const q = clamp(t / T0), a = q < 1 ? lerp(1.9, -.02, q * q * q) : -.02 + .34 * Math.sin(clamp((t - T0) / .3) * Math.PI * .5), S = Math.sin(y0), C = Math.cos(y0); k.x = ax - S * 1.02; k.z = az - C * 1.02; k.y = .84; k.q = Q.setFromEuler(EU.set(HALF - a, y0, 0, 'YXZ')); } }); s.form('billet', ax, .78, az, [.30, .12, .30], { mat: 'metal', d: [.3, .1, .03], c: hot(.9), yaw: y0, life: .9, in: .1, out: .3, tick: (k, u, dt, t) => { if (t > T0) { k.s = [.42, .05, .42]; k.c = hot(Math.max(.05, .9 - (t - T0) * 1.3)); } } });
     },
     land(s, x, z, r) {
+
+      // Jets peel away from a central furnace like the teeth of a spinning gear.
+      s.ring(7, (a, i) => {
+        const X = Math.sin(a), Z = Math.cos(a);
+        s.form('flameTongue', x + X * r * .34, .05, z + Z * r * .34, [.76, r * .55, .79],
+          { mat: 'ember', c: molten.c, d: molten.d, dir: [X + Z * .75, .24, Z - X * .75], twist: 1.35,
+            wait: .018 * i, life: .46, in: .096, out: .27, how: 'tall', bye: 'burn' });
+      }, s.c.yaw);
+
       const [ax, az] = s.ahead(.72); s.ring(18, (a, i) => { const R = r * rnd(.80, 1.04), v = R / .42, k0 = rnd(.36, .62), Q = new THREE.Quaternion(), sp = rnd(8, 18), y0 = .80; s.form('hammerscale', ax, y0, az, k0, { mat: 'metal', d: [.075, .060, .058], c: hot(1), life: rnd(1.2, 1.9), in: 0, out: .5, bye: 'burn', tick: (k, u, dt, t) => { const f = Math.min(1, t / .42), e = ease(f) * R; k.x = x + Math.cos(a) * e; k.z = z + Math.sin(a) * e; k.y = lerp(y0, .04, f * f) + Math.sin(f * Math.PI) * .35; k.q = Q.setFromEuler(EU.set(f < 1 ? t * sp : .1 * i % .5, a, f < 1 ? t * 7 : .1, 'YXZ')); k.c = hot(Math.max(.04, 1 - t * .75)); } }); }, rnd(0, 1)); s.ring(26, (a) => sparks(s, ax, .85, az, 2, { dir: [Math.cos(a), .22, Math.sin(a)], cone: .10, v: [6, 13], g: 9, st: .18, life: [.3, .7] }));
       s.wave(ax, az, 1.0, .5, .55); s.sigil(x, z, r, { rings: 1, n: 40, band: 'dash', life: .55, in: .10, how: 'grow', out: .38, spin: 0, c: mul(orange.c, .50), d: orange.d }); s.light(ax, 1.3, az, 30, r * 2.4, .20, { c: orange.c }); s.quake(.45, x, z); smut(s, ax, .8, az, 3);
     },

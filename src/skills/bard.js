@@ -1,4 +1,5 @@
 // The Bard's book. An opera house that burned with the audience in it, and still opens every evening: iron notes, a coffin strung as a cello, the lamp up in the loft, the red
+import { discharge } from './discharge.js';
 // curtain, the trap in the floor, the great chandelier, and applause from gloves with nobody in them. See kit.js for the words.
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { read } from './gestures.js';
@@ -114,7 +115,9 @@ export default {
       const c = s.c, X = c.x - far, Z = c.z - far, Y = 1.75, shake = (t) => Math.sin(t * 34) * .16 * Math.exp(-((t * 1.6) % 1.4) * 2.2), at = (k, t) => { k.x = X; k.z = Z; k.y = Y + (1 - back(clamp(t / .18))) * 3; k.yaw = CAM + shake(t); k.pitch = -.16 + shake(t + .1) * .7; }; s.form('thundersheet', X, Y, Z, S, { mat: 'metal', d: [.30, .32, .40], c: mul(storm.c, .10), life: D, in: .1, how: 'fade', out: .3, bye: 'burn', tick: (k, u, dt, t) => { at(k, t); k.s = [S * (1 + shake(t) * .3), S, S * (1 + shake(t + .05) * 7)]; } }); s.form('thunderbar', X, Y, Z, S, { p: 2, ...brass(.6), life: D, in: .1, how: 'fade', out: .3, bye: 'burn', tick: (k, u, dt, t) => at(k, t) });
       for (const e of [1, -1]) s.strand('chain', .045, (u) => [X + e * .30 * S * .7, Y + .5 * S + u * 3.4, Z - e * .30 * S * .7], { life: D, draw: 0, out: .3, c: [.02, .02, .03], d: [.12, .12, .15] }); return [X, Y, Z];
     },
-    bolt(s, A, x, z, w = .16) { const K0 = Array.from({ length: 6 }, () => [rnd(-1, 1), rnd(-1, 1)]); s.strand('volt', (u) => w * (1 - u * .4), (u) => { const i = Math.min(4, (u * 5) | 0), f = u * 5 - i, q = Math.sin(u * Math.PI) * .45; return [lerp(A[0], x, u) + lerp(K0[i][0], K0[i + 1][0], f) * q, lerp(A[1], .05, u * u), lerp(A[2], z, u) + lerp(K0[i][1], K0[i + 1][1], f) * q]; }, { life: .22, draw: .05, out: .14 }); s.bits(T.zap, x, .2, z, 4, { v: [1, 4], s: [.12, .24], life: [.1, .25] }); s.sigil(x, z, .5, { rings: 0, fill: 'cracks', life: .9, in: .04, out: .6, c: mul(storm.c, .6), d: [.02, .02, .05] }); },
+    bolt(s, A, x, z, w = .16) {
+      discharge(s, A, [x, .05, z], { width: w * .78, life: .25, color: storm.c, core: gilt.c, forks: 1, hz: 8, bow: .57 });
+      s.bits(T.zap, x, .2, z, 4, { v: [1, 4], s: [.12, .24], life: [.1, .25] }); s.sigil(x, z, .5, { rings: 0, fill: 'cracks', life: .9, in: .04, out: .6, c: mul(storm.c, .6), d: [.02, .02, .05] }); },
     bless(s) {
       const c = s.c, A = s.A0 = this.sheet(s, 1.8, 2.0, 1.15); s.A1 = s.G.t; s.after(.2, () => { s.light(c.x, 2.4, c.z, 22, 6, .3); s.wave(A[0], A[2], .6, .5); s.quake(.2, c.x, c.z); for (let i = 0; i < 5; i++) s.after(i * .13, () => { const a = CAM + (i - 2) * .55, R = rnd(1.4, 2.4); this.bolt(s, [A[0], A[1] - .8, A[2]], c.x + Math.sin(a) * R, c.z + Math.cos(a) * R); }); }); s.dust(A[0], .1, A[2], 10, { v: [.6, 2.4], s1: [1, 1.6], c: [.10, .10, .14] });
       for (let i = 0; i < 2; i++) s.strand('volt', .055, (u, t) => { const a = u * 4.4 + t * 5 * (i ? 1 : -1.2) + i * 2.2, r = .46 + .06 * Math.sin(u * 21 + t * 26); return [c.x + Math.cos(a) * r, .7 + i * .55 + Math.sin(u * 9 + t * 7) * .12, c.z + Math.sin(a) * r]; }, { p: i, life: 0, wait: .5, draw: .2, out: .3, c: mul(s.p[i].c, .7) }); const l = s.lamp(c.x, 1.3, c.z, 5, 3.4); return (dt, t) => { l.x = c.x; l.z = c.z; l.p = 4 + (Math.sin(t * 31) > .8 ? 7 : 0); };

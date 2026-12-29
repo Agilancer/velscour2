@@ -395,7 +395,20 @@ export default {
   // they close over it, feather on feather, until there is no light at all. Then they open
   'Eclipse of Wings': {
     pal: [moon, crowb, bruise], lead: .34, beat: .42, snd: { cast: [['whoosh', .5, .45], ['shriek', .3, .7]], land: [['whoosh', .8, .6], ['shadow_boom', .5, .8]], again: [['whoosh', .8, .7], ['shriek', .3, .9]], hit: [['slash', .3, .8], ['shadow_hit', .25, 1.3]] },
-    mark(s, x, z, r, lead, i) { if (i) return; s.sigil(x, z, r * .62, { p: 1, rings: 0, fill: 'pit', life: lead + 1.2, in: lead, how: 'grow', out: .5, c: mul(bruise.c, .12), d: [.006, .006, .010] }); s.sigil(x, z, r * .60, { p: 0, rings: 1, band: 'none', fill: 'none', life: lead + 1.0, in: lead, how: 'draw', out: .4, c: mul(moon.c, .8) }); },
+    mark(s, x, z, r, lead, i) { if (i) return;
+
+      // Two wings fold around the moon, then throw their feathers out.
+      for (const side of [-1, 1]) for (let j = 0; j < 4; j++) {
+        const a = s.c.yaw + side * (1.05 + j * .28);
+        s.form('plume', x, .4, z, [.78, 1.96 - .24 * j, .85],
+          { mat: 'void', c: bruise.c, d: crowb.d, dir: [Math.sin(a), .74, Math.cos(a)],
+            in: .13, life: lead + .33, out: .34, wait: j * .017, bye: 'burn',
+            tick: (k, u, dt, t) => {
+              const d = .41 + clamp((t - lead * .52) / .46) ** 2 * r * .81;
+              k.x = x + Math.sin(a) * d; k.z = z + Math.cos(a) * d; k.y = .4 + Math.sin(u * Math.PI) * .84;
+            } });
+      }
+      s.sigil(x, z, r * .62, { p: 1, rings: 0, fill: 'pit', life: lead + 1.2, in: lead, how: 'grow', out: .5, c: mul(bruise.c, .12), d: [.006, .006, .010] }); s.sigil(x, z, r * .60, { p: 0, rings: 1, band: 'none', fill: 'none', life: lead + 1.0, in: lead, how: 'draw', out: .4, c: mul(moon.c, .8) }); },
     land(s, x, z, r, i) {
       const n = 15, D = .62, w = i % 2 ? -1 : 1, L = r * .62; s.ring(n, (a, j) => s.form('irisfeather', x, .3, z, L, { mat: 'bone', d: j % 3 === i ? [.060, .040, .095] : [.040, .043, .066], c: mul((j % 3 === i ? bruise : crowb).c, .02), life: D, in: .03, how: 'fade', out: .18, bye: 'burn', tick: (k, u, dt, t) => { const e = ease(clamp(t / .20)), g = ease(clamp((t - .12) / .42)), b = a + w * (1 - e) * .5 + w * t * .5, R = lerp(.25, r * .52, g); k.x = x + Math.cos(b) * R; k.z = z + Math.sin(b) * R; k.yaw = HALF - b + w * (1 - e) * 1.75; k.y = .25 + (j % 2) * .07 + Math.sin(t * 24 + j) * .05 + Math.sin(g * 3) * .45; k.pitch = -.28 * Math.sin(g * Math.PI) + Math.sin(t * 22 + j) * .06; k.s = [L * .80 * (.5 + .5 * e), L, L * (1 + (j % 3) * .10)]; } }), i * .29);
       for (let q = 0; q < 6; q++) s.arc('light', { p: 0, x, z, y: .16, yaw: q * TAU / 6, r: r * .98, w: .16, from: -32, to: 32, life: .30, wait: .12, c: mul(moon.c, .42) }); down(s, x, .7, z, 26, { flat: true, r: [.4, 1], v: [r * 1.4, r * 3], d: 2.2 }); for (let q = 0; q < 10; q++) { const a = rnd(0, TAU); s.one(1, x + Math.cos(a) * .6, .3, z + Math.sin(a) * .6, { c: [.012, .010, .020], add: 0, a: .8, vx: Math.cos(a) * r * 2.4, vz: Math.sin(a) * r * 2.4, d: 2.4, s: .4, s1: 1.0, life: .6 }); } s.light(x, 2.4, z, 8, r * 2, .2, { p: 2 }); s.wave(x, z, .8, .3); s.quake(.10, x, z);

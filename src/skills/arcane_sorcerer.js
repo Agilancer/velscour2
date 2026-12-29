@@ -1,5 +1,6 @@
 // The Arcane Sorcerer's book. The keeper of the orrery: brass wheels and planets on arms, glasses and gimbals, star charts, a sun and a moon with faces, and the works of the sky,
 // which are older than they look and have begun to come down. See kit.js for the words.
+import { spare } from './discharge.js';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { read } from './gestures.js';
 /** A sign on the floor. One wider than three metres that stays has its bright moment and then cools, so that the fight on top of it can be seen. */
@@ -99,6 +100,16 @@ export default {
   'Pulsar': {
     pal: [white, gold, indigo], trail: false, snd: { cast: [['~tone', .34, 92, 92, .10, 'square'], ['~tone', .34, 92, 92, .10, 'square', .38], ['~tone', .34, 92, 92, .10, 'square', .76], ['~tone', .34, 92, 92, .10, 'square', 1.14], ['~tone', .34, 92, 92, .10, 'square', 1.52], ['~tone', .1, 740, 760, 3.2, 'sine'], ['gate', .2, 2.4]], hit: [['zap', .22, .8]] },
     beam(s, b) {
+
+      // Beats travel towards the far electrode. Each pair pinches to a point.
+      if (spare(s, 2)) for (const side of [-1, 1]) {
+        s.strand('light', (u, t) => .04 + .072 * Math.cos(u * 15 - t * 8) ** 4, (u, t) => {
+          const a = u * 26 - t * 7, w = side * .49 * Math.sin(Math.PI * u) * Math.sin(u * 12 - t * 5);
+          return [lerp(b.from[0], b.to[0], u) + Math.cos(b.yaw) * w * Math.cos(a),
+            lerp(b.from[1], b.to[1], u) + w * Math.sin(a), lerp(b.from[2], b.to[2], u) - Math.sin(b.yaw) * w * Math.cos(a)];
+        }, { life: 0, draw: .11, c: side > 0 ? gold.c : [.68, .26, 3.2] });
+      }
+
       const c = s.c, H = [c.x, 1.35, c.z], B = [c.x, 1, c.z], L = s.lamp(c.x, 1.3, c.z, 8, 4), E = s.lamp(c.x, 1, c.z, 0, 4.6), BEAT = .38, aim = () => { const [dx, dz] = V(b.yaw), l = Math.min(b.l, b.len || 9); H[0] = c.x + dx * 1.0; H[2] = c.z + dz * 1.0; B[0] = c.x + dx * Math.max(1.6, l); B[2] = c.z + dz * Math.max(1.6, l); B[1] = .95; }; aim();
       s.form('gyrotop', H[0], H[1], H[2], 1.05, { p: 1, ...brass(1.2), life: 0, in: .14, how: 'grow', out: .3, bye: 'burn', tick: (k, u, dt, t) => { const [dx, dz] = V(b.yaw), w = .16; k.x = H[0]; k.y = H[1]; k.z = H[2]; k.dir = [dx + Math.cos(t * 5) * w * dz, Math.sin(t * 5) * w, dz - Math.cos(t * 5) * w * dx]; k.roll = t * 16; } }); s.form('orb', H[0], H[1], H[2], .34, { mat: 'plasma', life: 0, in: .1, tick: (k, u, dt, t) => { k.x = H[0]; k.y = H[1]; k.z = H[2]; const f = (t % BEAT) / BEAT; k.s = .24 + .30 * Math.exp(-f * 5); } });
       s.strand('beads', .05, (u) => [lerp(H[0], B[0], u), lerp(H[1], B[1], u), lerp(H[2], B[2], u)], { p: 2, life: 0, draw: .15, c: mul(indigo.c, 1.1) }); let n = -1; const slug = (dir, len, sp) => { const x0 = H[0], z0 = H[2], [dx, dz] = V(b.yaw), l = dir > 0 ? Math.hypot(B[0] - x0, B[2] - z0) : 1.5; for (const [w, a, c1] of [[.26, 1, white.c], [.60, .35, mul(indigo.c, .7)]]) s.strand('light', (u) => w * Math.sin(u * Math.PI) ** .5, (u, t) => { const q = clamp(t * sp - len + u * len, 0, l); return [x0 + dx * q * dir, H[1] - (dir > 0 ? .4 * q / l : -.2 * q), z0 + dz * q * dir]; }, { life: l / sp + .14, draw: 0, out: .08, a, c: c1 }); };

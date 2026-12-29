@@ -1,6 +1,7 @@
 // The twenty-six kinds of skill. One function each, for any caster and any element; a skill's mods (data/skilldata.js) bend them.
 // A caster is a unit (unit.js); H is what a hit does: {c: caster, el, d: [least, most], crit, critD, m: mods, knock, s: the Show}.
 // What is seen and heard comes from the skill's own look (src/skills/kit.js); the plain effects of vfx.js stand in where there is none (the enemy's spells).
+import { drawPower, release } from '../skills/accents.js';
 import * as THREE from 'three';
 import { EL } from '../data/elements.js';
 import { range, radius, duration, buffAmount, curseAmount, TILE } from '../data/skills.js';
@@ -40,8 +41,8 @@ export class Caster {
   perform(c, k, L, H, look, x, z, target) {
     const G = this.G, R = c.body.rig, s = new Show(G, c, k, look, L), n = c.turnOf ||= {}, all = (c.hero && gestureOf(c.cls, k, look)) || look.clips || [look.clip], i = all.length > 1 ? (n[k.id] = ((n[k.id] ?? -1) + 1) % all.length) : 0, name = k.id + (i ? '#' + i : ''), C = R.learn(name, all[i]), as = c.as || 1, long = LONG.has(k.kind), ev = C.ev.find((e) => MOMENT.has(e[1])), sp = long ? 1 : as * (look.speed || (k.kind === 'melee' || k.kind === 'proj' ? 1.1 : 1)) * (k.m.free && ev ? Math.max(1, ev[0] / .29) : 1), at = (ev ? ev[0] : .15) / sp; H.s = s; s.turn = i; s.x = x; s.z = z; s.H = H; c.face(x, z);
     if (c.hero) G.audio?.lib?.deeds([k.id]);   // start decoding during the gesture, even for a proc or a newly learned skill
-    R.play(name, { speed: sp, fade: C.fade ?? .06, loop: C.loop }); if (look.snd?.wind) s.say(look.snd.wind, c.x, c.z); look.wind?.(s); if (look.trail !== false && (look.trail || k.kind === 'melee')) c.trail((look.trail || s.p[0]).c || look.trail, C.loop ? 1 : C.dur / sp);
-    G.after(at, () => { if (c.dead) return; if (look.snd?.cast) s.say(look.snd.cast, c.x, c.z); look.cast?.(s, x, z); this[k.kind](c, k, L, H, x, z, target); });
+    R.play(name, { speed: sp, fade: C.fade ?? .06, loop: C.loop }); if (look.snd?.wind) s.say(look.snd.wind, c.x, c.z); look.wind?.(s); if (c.hero) drawPower(s, at); if (look.trail !== false && (look.trail || k.kind === 'melee')) c.trail((look.trail || s.p[0]).c || look.trail, C.loop ? 1 : C.dur / sp);
+    G.after(at, () => { if (c.dead) return; if (look.snd?.cast) s.say(look.snd.cast, c.x, c.z); look.cast?.(s, x, z); release(s); this[k.kind](c, k, L, H, x, z, target); });
     const busy = { leap: at + (look.air || .5) + .22, dash: at + (look.go || .24) * (k.m.n || 1) + .08, blink: at + .24, whirl: at + (k.m.dur || 2), beam: at + Math.min(1.6, k.m.dur || .6) }[k.kind]; return busy ?? Math.min(C.dur / sp * .86, at * 1.9 + .14);
   }
   /** The show of one field, wall or whirlwind: what it makes without a life of its own goes when it goes. */

@@ -36,7 +36,7 @@ export class Mirror {
     }
   }
   accept(m) {
-    this.frame=m;
+    this.frame=m; this.receivedAt=performance.now();
     if (m.scenery) this.scenery=m.scenery;
     if (this.events.length<80) this.events.push(...m.events);
     const self=m.players.find(p=>p[0]===this.link.id);
@@ -90,7 +90,7 @@ export class Mirror {
       }
       f.asleep=!!row[13]; f.born=row[15];
       const name=row[14], rig=f.body.rig;
-      if (name && name!==f.action && rig?.clips[name]) rig.play(name,{fade:.07});
+      if (name && name!==f.action && rig?.clips && Object.hasOwn(rig.clips,name) && rig.clips[name]) rig.play(name,{fade:.07});
       f.action=name; f.netPose=row;
     }
     for (const [id,f] of this.foes) if (!seen.has(id)) {
@@ -121,8 +121,15 @@ export class Mirror {
     const p=u.netPose;
     if (!p) return;
     const G=this.G, self=u===G.hero;
-    const x=p[1]/100,z=p[2]/100, error=Math.hypot(x-u.x,z-u.z);
+    let x=p[1]/100,z=p[2]/100;
+    const error=Math.hypot(x-u.x,z-u.z);
     const snap=!u.received || error>2.5, factor=snap?1:1-Math.exp(-dt*(self?16:27));
+    // Project a short distance between online snapshots, never across a wall or teleport.
+    if (this.lead && !self && !snap && !p[9] && (p[5] || p[6])) {
+      const t=Math.min(this.lead/100,.6/Math.hypot(p[5],p[6]));
+      const tx=x+p[5]*t,tz=z+p[6]*t;
+      if (G.nav.ok(tx,tz) && G.nav.clear(x,z,tx,tz)) { x=tx; z=tz; }
+    }
     if (u.received && p[7]<u.hp && !p[9]) {
       G.number(u,u.hp-p[7],false,'phys',!u.hero); G.vfx.impact(u.x,1,u.z,'phys');
     }
@@ -150,6 +157,8 @@ export class Mirror {
   }
   render(dt) {
     const G=this.G;
+    this.lead=this.link.online && this.frame && !this.link.lost
+      ?Math.min(.12,(performance.now()-this.receivedAt+Math.max(0,this.link.ms||0)*.35)*.001):0;
     if (this.frame && this.frame!==this.current) this.sync(this.current=this.frame);
     for (const u of [G.hero,...this.party.others(),...this.foes.values()]) this.pose(u,dt);
     for (const a of [...G.allies]) { a.think(dt); if (!a.gone) a.tick(dt); }

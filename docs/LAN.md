@@ -1,5 +1,7 @@
 # Local Network Multiplayer
 
+This mode uses offline heroes. For internet parties, solo online play and account backups, see [Online Multiplayer](ONLINE.md).
+
 One desktop player hosts and plays. Up to seven friends can join on desktop, phone or tablet. Everyone should use the same trusted Wi-Fi or local network. The regular browser game needs no installation.
 
 ## Host a game

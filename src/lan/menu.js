@@ -7,11 +7,14 @@ import { readCode, formatCode } from './discovery.js';
 import { CLASSES } from '../data/classes.js';
 
 const localPage=()=>location.port===String(PORT);
-const invite=code=>location.origin+location.pathname+'#party='+code;
+const invite=link=>location.origin+location.pathname+(link.online?'#online=':'#party=')+link.code;
 export function invitation() {
-  const code=readCode(location.hash.match(/^#party=([a-z0-9]{8})$/i)?.[1]||'');
-  if (code) history.replaceState(history.state,'',location.pathname+location.search);
-  return code;
+  const match=location.hash.match(/^#(party|online)(?:=([a-z0-9]{8}))?$/i);
+  if (!match) return null;
+  const code=readCode(match[2]||''), online=match[1].toLowerCase()==='online';
+  if (!code && !online) return null;
+  history.replaceState(history.state,'',location.pathname+location.search);
+  return {code,online};
 }
 function members(link,el) {
   el.replaceChildren();
@@ -20,14 +23,51 @@ function members(link,el) {
     const hero=p.hero && CLASSES[p.hero.cls];
     role.textContent=!p.online?'Reconnecting':!p.id?'Host':p.hero?'Ready':'Choosing';
     row.textContent=hero ? p.hero.name+' · '+hero.name : p.id===link.id?'You':'Player '+(p.id+1);
-    row.append(role); el.append(row);
+    row.append(role);
+    if (link.online && link.host && p.id) {
+      const kick=document.createElement('button');
+      kick.className='v2kick'; kick.textContent='Remove';
+      kick.setAttribute('aria-label','Remove '+(p.hero?.name||'player '+(p.id+1))+' and lock party');
+      kick.onclick=()=>link.kick(p.id); row.append(kick);
+    }
+    el.append(row);
   }
 }
 const addresses=link=>link.host ? link.ips.map(ip=>'http://'+ip+':'+PORT).join('\n') : link.addr+':'+PORT;
 
-export function lobby(app,proceed,returning,code=null) {
+function onlineMenu(desktop) {
+  return dialog('Online Multiplayer',`
+    <p class="v2intro">${desktop?'Host a party or join one. Up to 8 players.':'Join a desktop player from anywhere.'}</p>
+    <button class="act dim solo">Play solo online</button>
+    ${desktop?`<button class="act host">Host a game</button>
+      <label class="v2check"><input type="checkbox" class="listed">Show my party in the public list</label>`:''}
+    <input type="password" aria-label="Party password" placeholder="Party password (optional)" maxlength="64" autocomplete="off" class="pin">
+    <div class="v2row">
+      <input class="code" aria-label="Party code" placeholder="Party code" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="12">
+      <button class="act join">Join</button>
+    </div>
+    <p class="v2hint">Direct play can share your IP with the other side. The relay hides it from other players and may add delay.</p>
+    <label class="v2check"><input type="checkbox" class="relay">Always use the relay</label>
+    <div class="v2public"><h3>Public parties</h3><button class="v2refresh">Refresh</button></div>
+    <div class="rooms"></div>
+    <div class="v2row"><button class="act dim backups">Offline backup</button><button class="act dim logout">Sign out</button></div>`);
+}
+
+export async function lobby(app,proceed,returning,code=null,online=false) {
+  let remote, accountUI;
+  if (online) {
+    try {
+      accountUI=await import('../ui/account.js');
+      remote=await accountUI.account(app);
+      if (!remote) return;
+      returning=remote.list().length>0;
+    } catch(e) {
+      dialog('Online heroes','').querySelector('[role=status]').textContent=e.message;
+      return;
+    }
+  }
   const desktop=canHost();
-  const d=dialog('Local Network Multiplayer',`
+  const d=online?onlineMenu(desktop):dialog('Local Network Multiplayer',`
     <p class="v2intro">${desktop?'Play together on the same Wi-Fi. Up to 8 players.':'Join a desktop player on the same Wi-Fi.'}</p>
     ${desktop?'<button class="act host">Host a game</button>':''}
     <div class="v2row">
@@ -37,7 +77,7 @@ export function lobby(app,proceed,returning,code=null) {
     <button class="act dim find" ${desktop?'':'autofocus'}>Automatically connect to host</button>
     <p class="v2hint">${localPage()?'Ask the host for the address shown in their game.':'You can also scan the host’s QR code with your camera.'}</p>`);
   d.classList.add('v2lobby');
-  const q=s=>d.querySelector(s), status=q('[role=status]'), field=q('input');
+  const q=s=>d.querySelector(s), status=q('[role=status]'), field=q(online?'.code':'input');
   let link, committed=false, working=false;
   function busy(on) {
     working=on;
@@ -47,7 +87,10 @@ export function lobby(app,proceed,returning,code=null) {
     if (working || (host && !canHost())) return;
     const value=text.trim(), key=readCode(value);
     let ip;
-    if (value && !key) {
+    if (online && !host && !key) {
+      status.textContent='Enter the 8-character party code.'; field.focus(); return;
+    }
+    if (!online && value && !key) {
       try { ip=address(value); }
       catch { status.textContent='Enter the 8-character party code or the host’s IP.'; field.focus(); return; }
     }
@@ -56,7 +99,12 @@ export function lobby(app,proceed,returning,code=null) {
     try {
       const {Party}=await import('./party.js');
       if (!d.open) return;
-      if (localPage() && !key && (!host || loopback(location.hostname))) {
+      if (online) {
+        const { OnlineLink }=await import('./online.js');
+        if (!d.open) return;
+        link=new OnlineLink(host);
+        await link.find(key,{listed:!!q('.listed')?.checked,password:q('.pin').value,relayOnly:q('.relay').checked});
+      } else if (localPage() && !key && (!host || loopback(location.hostname))) {
         link=new Link(host);
         await link.find(ip);
       } else {
@@ -72,14 +120,54 @@ export function lobby(app,proceed,returning,code=null) {
       if (!d.open) return link.close();
       if (link.done) throw Error(link.reason||'This party ended.');
       app.party=new Party(app,link);
+      if (online) app.useRoster(remote);
       committed=true; d.close(); proceed(returning?'load':'new');
     } catch(e) {
       link?.close(); link=null; busy(false);
+      if (online && e.status===403) q('.pin').focus();
       status.textContent=e.message||'Couldn’t join. Check your Wi-Fi and try again.';
     }
   }
   if (desktop) q('.host').onclick=()=>connect(true);
-  q('.find').onclick=()=>connect(false);
+  if (online) {
+    q('.solo').onclick=()=>{
+      app.useRoster(remote); committed=true; d.close(); proceed(returning?'load':'new');
+    };
+    q('.backups').onclick=()=>accountUI.offlineBackup(app.roster,remote);
+    q('.logout').onclick=async()=>{
+      busy(true);
+      try { await accountUI.logout(); d.close(); }
+      catch(e) { busy(false);status.textContent=e.message; }
+    };
+    const list=q('.rooms'), refresh=q('.v2refresh');
+    refresh.onclick=async()=>{
+      refresh.disabled=true;
+      list.textContent='Looking for parties…';
+      try {
+        const { rooms }=await import('./online.js');
+        const data=await rooms();
+        if (!d.open) return;
+        list.textContent=data.length?'':'No public parties yet. You can still join by code.';
+        for (const room of data) {
+          if (!readCode(room.code)) continue;
+          const join=document.createElement('button');
+          join.className='act dim'; join.disabled=working;
+          join.textContent=formatCode(room.code)+' · '+room.size+'/8 · '+(room.playing?'Playing':'Waiting')+(room.secured?' · Password':'');
+          join.onclick=()=>{
+            field.value=formatCode(room.code);
+            if (room.secured && !q('.pin').value) {
+              q('.pin').focus(); status.textContent='Enter the party password and choose Join.'; return;
+            }
+            connect(false,room.code);
+          };
+          list.append(join);
+        }
+      } catch { list.textContent='Couldn’t load parties. Try Refresh.'; }
+      finally { refresh.disabled=working; }
+    };
+    refresh.click();
+    d.insertBefore(status,q('.v2hint'));
+  } else q('.find').onclick=()=>connect(false);
   q('.join').onclick=()=>field.value.trim()?connect(false,field.value):field.focus();
   field.onkeydown=e=>{ if (e.key==='Enter') q('.join').click(); };
   d.addEventListener('close',()=>{ if (!committed) link?.close(); });
@@ -149,6 +237,13 @@ export function badge(party) {
       const ip=panel.querySelector('.v2ip');
       ip.textContent=code && link.ips[0]?'Host IP · '+link.ips[0]:'';
       panel.querySelector('[role=status]').textContent=message|| (link.offline?'New invitations paused. Reconnecting…':'');
+      if (link.online) {
+        ip.textContent=link.host?(link.locked?'Party locked':link.listed?'Public party':'Invite only'):(link.channel.direct?'Direct connection':'Connected by relay');
+        if (link.host) {
+          panel.querySelector('.lock').textContent=link.locked?'Unlock party':'Lock party';
+          panel.querySelector('.publish').textContent=link.listed?'Hide party':'List publicly';
+        }
+      }
       members(link,panel.querySelector('.v2players'));
     }
   };
@@ -156,6 +251,7 @@ export function badge(party) {
     panel=dialog(link.host?'Invite players':'Your party',`
       <strong class="addresses"></strong><div class="v2ip"></div>
       ${link.host?'<canvas class="v2qr" hidden aria-label="Scan to join this party"></canvas><button class="act dim v2copy">Copy invite link</button>':''}
+      ${link.online && link.host?'<div class="v2row"><button class="act dim lock"></button><button class="act dim publish"></button></div><p class="v2hint">Removing a player also locks the party.</p>':''}
       <ul class="v2players"></ul>
       <p>${link.host?(app.played?'Keep this tab open. Leaving ends the party.':'Choose your character to start playing. Waiting players join automatically.'):'The host leads travel and quests. Your hero keeps XP and gold.'}</p>
       <button class="act leave">${link.host?'End party':'Leave party'}</button>`);
@@ -165,7 +261,11 @@ export function badge(party) {
     current.insertBefore(back,current.querySelector('.leave'));
     current.querySelector('.leave').classList.add('dim');
     if (link.host) {
-      const url=link.code?invite(link.code):addresses(link).split('\n')[0];
+      if (link.online) {
+        panel.querySelector('.lock').onclick=()=>{link.locked=!link.locked; link.schedule(0); update();};
+        panel.querySelector('.publish').onclick=()=>{link.listed=!link.listed; link.schedule(0); update();};
+      }
+      const url=link.code?invite(link):addresses(link).split('\n')[0];
       const copy=panel.querySelector('.v2copy');
       if (!url) copy.hidden=true;
       else {
@@ -176,10 +276,10 @@ export function badge(party) {
         };
       }
     }
-    panel.querySelector('.leave').onclick=()=>{
+    panel.querySelector('.leave').onclick=async()=>{
       current.close();
       if (app.inHall && !app.entering) { if (app.naming?.on) app.naming.close(); app.backToTitle(); }
-      else { app.keep(); party.close(); location.reload(); }
+      else { await app.leaveParty(); }
     };
     update();
   };

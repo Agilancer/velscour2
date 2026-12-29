@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**[Online Multiplayer](ONLINE.md)** adds email accounts, a separate online roster for solo and eight-player co-op, optional encrypted offline backups and public or private desktop-hosted parties. The game stays on GitHub Pages. IONOS handles accounts, matchmaking and relay traffic.
+
 **[Lighting and bloom](research/mobile-light.md)** now reserve mist slots for visible light, reduce grain flicker, keep the centre sharp and limit glow on bright bursts. The [independent reviews](critics/mobile-light.md) cover art, motion and GPU recovery.
 
 | Character art | Motion | Technical art |

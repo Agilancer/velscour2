@@ -5,7 +5,8 @@ import { ORDER } from '../data/classes.js';
 
 const KEY = 'velscour2.1';
 export class Roster {
-  constructor() {
+  constructor(remote) {
+    if (remote) { this.data=remote; return; }
     this.data = { last: 'paladin', heroes: {}, opts: {} };
     try {
       this.raw = localStorage.getItem(KEY);

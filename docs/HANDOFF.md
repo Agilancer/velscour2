@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**[Online Multiplayer](ONLINE.md)** uses the IONOS service at velscour.com/multiplayer. The title menu switches rosters for online solo and parties. New Game, Continue and LAN keep local saves. The desktop simulates combat. Online channels start on HTTPS and can upgrade to WebRTC. See `src/ui/account.js`, `src/lan/online.js` and `tools/online/`.
+
 **28 December, light and bloom.** The [research and tests](research/mobile-light.md) cover both renderers. Keep the shafts list in the order returned by `Post.halos`. A failed light batch must invalidate both shadow slots and the clustered grid.
 
 **28 December, painted effects.** `src/game/afflictions.js` reads the active timers and stamps the artwork into the existing particle batch. LAN appends one visual bit mask per pose. Keep the bit order stable. `assets/ui/vigil.webp` supplies the interactive cues. The Elder Hearth and the ending fetch their textures only for those scenes.
@@ -470,6 +472,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Online play.** Save bounds and host validation limit cheating. A modified host still controls simulation. Shared-hosting relay latency, carrier networks, mobile suspension and eight physical devices need field checks. A hard reload requires another email code and can lose changes since the last successful save.
+
 **Camera coverage.** Simulated insets, projected helmets and software rendering cover layout and framing. Live rotation on a physical phone and a complete hardware playthrough of the ending still need a check.
 
 **Very bright particles.** The 384-spark stress test obscured the lower cloak. The grade now limits intense scatter separately from the source particles. Check the entire attack and recovery in a real fight on iPad, including frames after the peak.
@@ -630,6 +634,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+Run the [online account, transport and browser checks](ONLINE.md) after changes to classes, saves, party packets or menus. Keep the service starter table aligned with the game and never publish the private database.
 
 - **28 December 2026, cinematic camera.** Keep the paired scenes in `tools/tests/conversations.mjs` and the 11 layouts in `tools/tests/dialogue.js` green. For new cutscenes, author a sweep on the existing shot timeline. Keep the gameplay compass independent.
 

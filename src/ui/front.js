@@ -98,7 +98,7 @@ export function front(app, boot, low, returning) {
       if (!finish) return;
       sound(); app.audio.play('confirm', .7);
       if (button.dataset.mode === 'vault') return vault(app.roster);
-      if (button.dataset.mode === 'lan') return lobby(app, leave, app.roster.list().length>0);
+      if (['lan','online'].includes(button.dataset.mode)) return lobby(app, leave, app.roster.list().length>0, null, button.dataset.mode==='online');
       leave(button.dataset.mode);
     };
   });
@@ -154,8 +154,8 @@ export function front(app, boot, low, returning) {
     onReady?.();
     const mode = await new Promise(ok => {
       finish = ok;
-      const code=invitation();
-      if (code) lobby(app,leave,app.roster.list().length>0,code);
+      const invite=invitation();
+      if (invite) lobby(app,leave,app.roster.list().length>0,invite.code,invite.online);
     });
     cancelAnimationFrame(raf);
     app.title = null;

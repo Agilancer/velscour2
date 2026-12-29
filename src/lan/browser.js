@@ -9,12 +9,12 @@ const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toSt
 const unavailable='Couldn’t reach the party service. Check your internet connection and try again.';
 const missing='Couldn’t find the party. Check the code and use the host’s Wi-Fi.';
 const noHost='No nearby game found. Enter the party code or scan the host’s QR code.';
-function write(c,raw,skip=false) {
+function write(c,raw,skip=false,frame) {
   if (!c?.open) return false;
   const bytes=c.dataChannel?.bufferedAmount||0;
   if (bytes>524288) { c.close(); return false; }
   if (skip && bytes>65536) return false;
-  try { c.send(raw); return true; } catch { return false; }
+  try { if (frame) c.send(raw,frame); else c.send(raw); return true; } catch { return false; }
 }
 function decode(raw,max) {
   if (typeof raw!=='string' || raw.length>max) return null;
@@ -112,16 +112,19 @@ export class BrowserLink {
       if (!seat) {
         if (m.type!=='hello' || m.version!==VERSION) return deny('Update the game on both devices.');
         if (m.ip && !this.ips.includes(m.ip)) return deny(missing);
+        if (!m.resume && this.locked) return deny('The host locked the party.');
+        if (this.online && [...this.seats.values()].some(s=>s.ticket===c.ticket && s.token!==m.resume))
+          return deny('This invitation is already in use.');
         let id=1;
         if (m.resume) {
-          seat=[...this.seats.values()].find(s=>s.id && s.token===m.resume);
+          seat=[...this.seats.values()].find(s=>s.id && s.token===m.resume && s.ticket===c.ticket);
           if (!seat) return deny('Your seat expired. Join again.');
           clearTimeout(seat.expiry);
           const previous=seat.c; seat.c=c; previous?.close();
         } else {
           if (this.seats.size>=LIMIT) return deny('The party is full.');
           while (this.seats.has(id)) id++;
-          seat={id,token:random(),hero:null,seq:0,c};
+          seat={id,token:random(),hero:null,seq:0,c,ticket:c.ticket};
           this.seats.set(id,seat);
         }
         clearTimeout(timer); this.pending.delete(c);
@@ -163,15 +166,17 @@ export class BrowserLink {
     }
     if (m.type==='world') this.world=m;
     const raw=JSON.stringify(m);
-    for (const s of this.seats.values()) if (s.c) write(s.c,raw,m.type==='frame');
+    // Each guest may skip a different frame. Keep one copy of the reusable event list.
+    const frame=this.online && m.type==='frame'?{...m,events:m.events.slice()}:null;
+    for (const s of this.seats.values()) if (s.c) write(s.c,raw,m.type==='frame',frame);
     return true;
   }
-  dial() {
+  dial(channel) {
     return new Promise((resolve,rejectDial)=>{
-      const c=this.channel=this.main.connect(this.target,{reliable:true,serialization:'raw'});
+      const c=this.channel=channel || this.main.connect(this.target,{reliable:true,serialization:'raw'});
       if (!c) return rejectDial(Error(unavailable));
       let joined=false,closed=false;
-      const fail=(reason=this.searching?noHost:missing,terminal=false)=>{
+      const fail=(reason=this.online?unavailable:this.searching?noHost:missing,terminal=false)=>{
         if (joined || closed) return;
         closed=true; clearTimeout(timer); c.close();
         rejectDial(Object.assign(Error(reason),{terminal}));
@@ -188,13 +193,13 @@ export class BrowserLink {
       c.on('data',raw=>{
         if (this.done || this.channel!==c || closed) return;
         const m=decode(raw,131072);
-        if (!m) return c.close();
+        if (!m || (this.valid && !this.valid(m))) return c.close();
         if (m.type==='end') return joined ? this.end(m.reason) : fail(m.reason,true);
         if (!joined) {
           if (m.type!=='seat' || !Number.isInteger(m.id) || m.id<1 || m.id>=LIMIT ||
               typeof m.code!=='string' || !readCode(m.code) || typeof m.token!=='string') return fail();
           clearTimeout(timer); joined=true; this.refused=null;
-          this.token=m.token; this.id=m.id; this.code=m.code; this.target=roomName(m.code);
+          this.token=m.token; this.id=m.id; this.code=m.code; if (!this.online) this.target=roomName(m.code);
           this.lost=0; this.searching=false; this.requested=null;
           if (this.chosen) this.send(this.chosen);
           this.notify?.(); resolve(); return;
@@ -209,7 +214,7 @@ export class BrowserLink {
   async retry() {
     while (!this.done && performance.now()-this.lost<19000) {
       await new Promise(ok=>setTimeout(ok,850));
-      if (this.done || !this.main.open) continue;
+      if (this.done || (!this.online && !this.main.open)) continue;
       try { await this.dial(); return; } catch(e) { if (e.terminal) return this.end(e.message); }
     }
     if (!this.done) this.end('Party disconnected. Join again from the title screen.');

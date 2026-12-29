@@ -7,7 +7,7 @@ import { PLACES } from '../data/places.js';
 import { ORDER } from '../data/classes.js';
 import { TOP, scarFor, xpFor } from '../data/scale.js';
 import { rng } from '../core/math.js';
-import { badge } from './menu.js';
+import { badge, queue } from './menu.js';
 import { Mirror } from './remote.js';
 
 function kit(hero,world,id) {
@@ -34,22 +34,21 @@ export class Party {
     link.receive=m=>this.receive(m);
     link.rejoined=()=>{ if (!this.guest && this.world) link.send(this.world); };
     this.button=badge(this);
-    this.button.hidden=true;
   }
   say(text) { if (this.status!==text) { this.status=text; this.link.notify(); } }
   async select(s) {
-    this.button.hidden=false;
     const {link,G,app}=this;
+    if (link.done) return false;
     link.send({type:'hero',cls:s.cls,name:s.name,build:s.build});
-    if (!this.guest) return;
+    if (!this.guest) return true;
     this.local=s;
     G.party=this;
     this.say('Waiting for host…');
-    if (!link.world) await new Promise(ok=>this.wake=ok);
-    this.wake=null;
+    if (!link.world && !await queue(this)) return false;
     app.hud.show(true);
     document.querySelector('#hall').hidden=true;
     await this.visit();
+    return true;
   }
   async visit() {
     if (this.visiting) return;
@@ -75,6 +74,7 @@ export class Party {
   arrived() {
     const {G,link}=this;
     G.party=this; this.active=true;
+    this.button.hidden=false; this.button.classList.remove("v2selecting");
     if (!this.guest) {
       this.world={type:'world',epoch:++this.epoch,area:G.place.id,seed:G.seed,field:!!G.A.lordfield,
         level:G.hero.lvl,lvl:G.lvl,night:G.night.n};

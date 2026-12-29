@@ -1,6 +1,8 @@
 // Connect only to a known local name or private address, never probe an address range.
 import { PORT, VERSION, ALIAS, address } from './protocol.js';
 
+import { canHost } from './device.js';
+
 export class Link {
   constructor(host) { this.host=host; this.players=[]; }
   send(m) {
@@ -9,6 +11,7 @@ export class Link {
     ws.send(JSON.stringify(m)); return true;
   }
   async find(text) {
+    if (this.host && !canHost()) throw Error('Join a game hosted on a desktop.');
     let previous;
     try { previous=localStorage.getItem('velscour2.lan'); } catch {}
     const here=location.port===String(PORT) ? location.hostname : null;
@@ -29,7 +32,7 @@ export class Link {
   connect() {
     return new Promise((ok,no)=>{
       const url='ws://'+this.addr+':'+PORT+'/party';
-      const unavailable=Error(this.host ? 'Start the desktop helper first. If blocked, open http://127.0.0.1:8787.' :
+      const unavailable=Error(this.host ? 'Unable to reach the host. Reopen the game from the desktop.' :
         'Host unreachable. Check Wi-Fi and local network permission, or open the desktop’s address directly.');
       let ws;
       try { ws=this.ws=new WebSocket(url); } catch { no(unavailable); return; }

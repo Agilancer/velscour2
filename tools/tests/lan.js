@@ -24,8 +24,6 @@ const { chromium } = require('playwright'), assert = require('node:assert/strict
       document.querySelector('[data-mode=lan]').click();
       document.querySelector('dialog .host').click();
     });
-    await wait(()=>!document.querySelector('.connected').hidden);
-    await p.click('dialog .v2choose');
     await wait(()=>APP.inHall && !APP.pick && APP.gallery?.id && !APP.going);
     await p.evaluate(()=>APP.begin('Warden'));
     await wait(()=>APP.played && APP.G.live);

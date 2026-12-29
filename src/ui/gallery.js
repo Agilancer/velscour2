@@ -168,9 +168,9 @@ export class Gallery {
     q('.pen').disabled = busy || this.failed;
     q('.descend').disabled = busy;
     q('.rec').textContent = empty ? (this.roster.error || 'No saved characters on this device.') :
-      this.failed ? 'Could not load this hero.' : '';
+      this.failed ? 'Could not load this hero.' : this.app.party?.guest ? 'Joined party · Choose your hero' : '';
     q('.descend').innerHTML = (busy ? 'Loading…' : empty ? 'New Game' : this.failed ? 'Try Again' :
-      this.saved ? 'Enter World' : 'Name Character') + glyph('a');
+      !this.saved ? 'Name Character' : !this.app.party ? 'Enter World' : this.app.party.guest ? 'Join Game' : 'Start Game') + glyph('a');
   }
   show(id, key, cls, saved) {
     const { q } = this, C = CLASSES[cls];

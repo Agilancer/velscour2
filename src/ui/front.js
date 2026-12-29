@@ -1,7 +1,7 @@
 // The title has its own renderer and lifetime. Storage and party setup return here unless a seat is chosen.
 // The caller starts the background before the first land is ready.
 import { vault, offer } from './storage.js';
-import { lobby } from '../lan/menu.js';
+import { lobby, invitation } from '../lan/menu.js';
 import { Title } from './title.js';
 
 export function front(app, boot, low, returning) {
@@ -111,7 +111,11 @@ export function front(app, boot, low, returning) {
       if (hit.a || hit.menu) buttons[index].click();
     };
     offer(app.roster,boot);
-    const mode = await new Promise(ok => { finish = ok; });
+    const mode = await new Promise(ok => {
+      finish = ok;
+      const code=invitation();
+      if (code) lobby(app,leave,app.roster.list().length>0,code);
+    });
     cancelAnimationFrame(raf);
     app.title = null;
     return { mode, close() {

@@ -670,6 +670,14 @@ Lets heroes play the whole area alone, as fast as the clock allows, and says how
   node tools/tests/balance.js classes=paladin,ranger mins=12 seed=3 lvl=1
 ```
 
+### `tools/tests/bench.js`
+
+```text
+The phone's own measure (`?bench`, src/render/bench.js) runs here: every part of a picture gets a number, none fails, and the game goes on afterwards at the size it had.
+  node tools/tests/bench.js [gpu=webgl2|webgpu] [q=high] [size=440x956]
+The milliseconds are those of a machine without a card and mean nothing; that every row is there and whole is what is tested.
+```
+
 ### `tools/tests/bloom.js`
 
 ```text

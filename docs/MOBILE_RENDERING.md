@@ -47,6 +47,19 @@ WebGPU is slow there whatever the size of the picture: its cost is fixed for eac
 
 Counted in software with the page told it is Safari (`cost.js ua=safari`), mid, 440 × 956: compute dispatches 7 to 4 in a calm picture, submissions 14 to 13, draws 131 to 173 (plain where bundles were). **That is all this container can say; whether the phone gains is not known.** Not done: joining the submissions of shafts, contact shade, outline and grade, which three makes one by one.
 
+**The phone after the merge** (the same iPhone, the new code, `?frames`):
+
+| Renderer and quality | Picture | Pictures a second | Script | Card behind |
+|---|---:|---:|---:|---:|
+| WebGL2 high | 770 × 1288 | 46.8 (95th interval 25 ms) | 4.2 ms | |
+| WebGPU low | 506 × 846 | 39.4 to 41.5 | 3.8 to 4.9 ms | 5 ms |
+| WebGPU high | 770 × 1288 | 14.5 to 28.8 | 8.4 to 15 ms | 13 to 21 ms |
+
+Resting the indirect draws did not cure WebGPU there. Under WebGL2 the script is a quarter of a picture's time, so the page is not what holds it at 47: the card is, or a few long holes are (41.5 a second with a 95th interval of 20 ms can only be holes). The overlay could not tell which. So now:
+
+- `?frames` also shows the median interval, the worst, how many were over 50 ms, and the worst script of the five seconds. Median at the screen's beat with some over 50: holes. Median above it: every picture is late.
+- **`?bench`** (or `?bench=40` for forty seconds of play first; `render/bench.js`): the game is held still and each part of a picture is drawn twelve times without waiting for the screen, then the card is made to finish and the clock read. A table of milliseconds: the whole picture, the scene with and without its shadow redrawn, with plain surfaces, with nobody in it, fog, bloom, outlines, grade, and the whole at three quarters and at half the width. `node tools/tests/bench.js` runs it here (in software the scene is four fifths of a picture and plain surfaces a twentieth of that: the surface shader is the cost there; the phone is to say whether it is so on a card).
+
 What changed:
 
 - **One sample a pixel on phones.** WebGPU knows one sample or four, so mid and high drew the scene and the outline mask at four, and mist, lines and grade read a multisampled depth. A card that shades by tiles resolves colour inside the tile, but depth that is read later must be stored for every sample ([Apple on tile memory and store actions](https://developer.apple.com/documentation/metal/tailor-your-apps-for-apple-gpus-and-tile-based-deferred-rendering)). The grade now smooths edges along their own direction with eight taps, after the method of FXAA, and sharpens what is no edge (`AA` in `post.js`, `X.aa` in `gpu/post.js`, `SHARP`). Desktop keeps its samples.

@@ -51,7 +51,7 @@ class App {
   // Never advance a fight the player cannot see, or resume a held test or an open menu by accident.
   lifecycle(canvas) {
     const st = this.stage, stop = () => {
-      this.K = {}; this.finger = null; this.F?.clear(); this.hands.stop(); this.resetTime = true;
+      this.K = {}; this.finger = null; this.F?.clear(); this.hands.stop(); this.hud?.releaseQuestions?.(); this.resetTime = true;
       if (this.G) Object.assign(this.G.input, { fire: false, cast: null, to: null, dir: null, foe: null, mx: 0, mz: 0 });
     };
     addEventListener('blur', stop);

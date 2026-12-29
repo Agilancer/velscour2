@@ -27,7 +27,10 @@ export class Nav {
   free(x, z, max = 12) { if (this.ok(x, z)) return { x, z }; for (let r = CELL; r < max; r += CELL) for (let a = 0; a < 16; a++) { const q = a * Math.PI / 8, u = x + Math.cos(q) * r, v = z + Math.sin(q) * r; if (this.ok(u, v)) return { x: u, z: v }; } return null; }
   /** Walking distance from everywhere to a point: enemies and the hero run downhill on it. Steps cost whole twentieths of a metre, so a ring of buckets keeps them in order and every cell is settled once. */
   field(x, z, out, limit = 1e9) {
-    const { w, h, g, wide } = this, n = w * h; out ||= new Float32Array(n); out.fill(1e9); const s = this.i(x, z); if (s < 0) return out; const D = this.fd ||= new Int32Array(n), B = this.fb ||= Array.from({ length: 32 }, () => []), NK = this.fk ||= [1, -1, w, -w, w + 1, w - 1, 1 - w, -w - 1], A1 = this.fa ||= [0, 0, 0, 0, w, w, -w, -w], A2 = this.fz ||= [0, 0, 0, 0, 1, -1, 1, -1]; D.fill(1 << 28); for (const b of B) b.length = 0; D[s] = 0; B[0].push(s); let left = 1, top = Math.min(1 << 27, limit * 20);
+    const { w, h, g, wide } = this, n = w * h;
+    // Cached fields may belong to a different level. Typed arrays drop out-of-bounds writes.
+    if (out?.length !== n) out = new Float32Array(n);
+    out.fill(1e9); const s = this.i(x, z); if (s < 0) return out; const D = this.fd ||= new Int32Array(n), B = this.fb ||= Array.from({ length: 32 }, () => []), NK = this.fk ||= [1, -1, w, -w, w + 1, w - 1, 1 - w, -w - 1], A1 = this.fa ||= [0, 0, 0, 0, w, w, -w, -w], A2 = this.fz ||= [0, 0, 0, 0, 1, -1, 1, -1]; D.fill(1 << 28); for (const b of B) b.length = 0; D[s] = 0; B[0].push(s); let left = 1, top = Math.min(1 << 27, limit * 20);
     for (let d = 0; left && d <= top; d++) { const L = B[d & 31]; for (let q = 0; q < L.length; q++) { const i = L[q]; left--; if (D[i] !== d || out[i] < 1e8) continue; out[i] = d * .05; for (let k = 0; k < 8; k++) { const j = i + NK[k]; if (j < 0 || j >= n || !g[j]) continue; if (k > 3 && (!g[i + A1[k]] || !g[i + A2[k]])) continue; const e = d + (k > 3 ? 14 : 10) + (wide[j] ? 0 : 7); if (e < D[j]) { D[j] = e; B[e & 31].push(j); left++; } } } L.length = 0; } return out;
   }
   /** Which way is downhill here? */

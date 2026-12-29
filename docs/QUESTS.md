@@ -105,7 +105,7 @@ What an option of `choose` brings along (steps, end, hour, book) takes the place
 
 ### How long a visit to a town may last
 
-Whoever plays by themselves takes at most two promises on one visit (four outside a town), and after `ENOUGH` seconds in a town (95, `src/quest/quests.js`) nobody new begins to talk; they still want it next time. The long line may begin at any time, and so may a finger. With that a visit with everything people want lasts 150 to 185 s, without quests 37 to 52 s (`node tools/tests/town.js levels=40`; the test allows 210 and 65).
+Whoever plays by themselves takes at most two promises on one visit (four outside a town), and after `ENOUGH` seconds in a town (70, `src/quest/quests.js`) Auto stops seeking new short quests. A visit needed to advance an accepted quest can still take place. The long line may begin at any time, and so may a finger. With that a visit with everything people want lasts 150 to 185 s, without quests 37 to 52 s (`node tools/tests/town.js levels=40` allows 210 and 65).
 
 ### What the game makes of numbers
 

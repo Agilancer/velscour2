@@ -12,7 +12,8 @@ class Flyer extends Beast {
   reset() { this.wing = 0; this.pitch = this.def.hover; this.bank = 0; this.gl = 0; this.fl.fill(0); }
   fly(dt, st) {
     const D = this.def, h = Math.min(dt, .05), k = (a) => 1 - Math.exp(-a * h), top = D.speed || 5.6, sp = clamp(this.sp / top, 0, 1.2), y = (st.y || 0) / (st.scale || 1); this.go = sp; this.moveW = sp; this.run = sp;
-    this.air = D.perch ? sstep(.04, .5, y) : 1; const want = lerp(D.hover, D.level, sstep(.15, .85, sp)) + clamp(-this.acc[3] * 5, -10, 12); this.pitch += ((this.air > .5 ? want : lerp(D.sitting ?? D.hover, want, this.air)) - this.pitch) * k(6); this.bank += (clamp(-this.bend[0] * (6 + 5 * sp) + this.acc[2] * 1.5, -46, 46) - this.bank) * k(7);
+    // A town bird can be standing on a high perch. Other flyers still use their height above ground.
+    this.air = st.flight?.air ?? (D.perch ? sstep(.04, .5, y) : 1); const want = lerp(D.hover, D.level, sstep(.15, .85, sp)) + clamp(-this.acc[3] * 5, -10, 12); this.pitch += ((this.air > .5 ? want : lerp(D.sitting ?? D.hover, want, this.air)) - this.pitch) * k(6); this.bank += (clamp(-this.bend[0] * (6 + 5 * sp) + this.acc[2] * 1.5, -46, 46) - this.bank) * k(7);
     this.gl += ((wob(this.t * .45 + this.seed) > .15 && sp > .6 ? 1 : 0) - this.gl) * k(3.5);                                             // now and then it lets the wind carry it
     const push = clamp(1 - this.gl * .9, 0, 1) * lerp(1, .82, sp) + clamp(this.acc[3] * .2, 0, .4); this.beatA += (push - this.beatA) * k(6);
   }
@@ -40,8 +41,9 @@ export class Raven extends Flyer {
     add('neck', -(this.pitch - D.sitting) * .55 * A + this.hd[0] * .5, this.hd[1] * .4 + this.look * .3 * A, -this.bank * .4 * A); add('head', -(this.pitch - D.sitting) * .5 * A + this.hd[0] * .5 - s0 * 2 * beat, this.hd[1] * .6 + this.look * .3 * A, this.hd[2] - this.bank * .4 * A); add('chest', S(t * 2.4) * 1.2 * (1 - A)); add('tail1', -10 * A * (1 - sp) + s0 * 5 * beat + (1 - A) * 8, clamp(this.bend[0] * 9, -24, 24) * A, this.bank * .3 * A);
     // a glide is never still: it rocks on the wind, now one wing gives, now the other, and the tail steers against it
     const gl = this.gl * A, w1 = wob(t * 1.25 + this.seed), w2 = wob(t * 2.6 + this.seed * 2); add('hips', w2 * 3 * gl, 0, w1 * 11 * gl); add('wing1L', (5 + w1 * 9 + w2 * 4) * gl, -7 * gl); add('wing1R', (5 - w1 * 9 + w2 * 4) * gl, 7 * gl); add('tail1', 0, 0, -w1 * 16 * gl); add('head', 0, 0, -w1 * 9 * gl);
-    this.hops(dt, st, 1 - A);
-    this.fidget(dt, sp > .1 || this.hop > 0 ? 1 : A, st); this.act(dt, 0); const kk = this.k; add('hips', kk[0] * .5, 0, -kk[1] * .7); add('neck', kk[0] * .5); add('head', kk[0] * .5, 0, -kk[1] * .5);
+    if (st.flight) this.add('squat', st.flight.squat);
+    else this.hops(dt, st, 1 - A);
+    this.fidget(dt, sp > .1 || this.hop > 0 ? 1 : A, st); this.act(dt, st.flight?.air ?? 0); const kk = this.k; add('hips', kk[0] * .5, 0, -kk[1] * .7); add('neck', kk[0] * .5); add('head', kk[0] * .5, 0, -kk[1] * .5);
     this.solve(dt, st);
   }
   /** On the ground a raven does not walk, it hops: down on bent legs, off with both feet at once, the wings half out for balance, and it stays where it lands until the next. */

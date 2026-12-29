@@ -61,11 +61,19 @@ export const FOLK = {
   rowena: { name: 'Rowena the shepherd', k: 'worker', say: ['Sixty sheep and one dog. All I\'ve got now is the dog.', 'Shep checks the pen every night. I keep telling him it wasn\'t his fault.'], walk: [[15.0, 47.0, 7, 60], [23.4, 46.2, 0], [31.6, 45.6, 6, 40, 'talk'], [27.8, 51.4, 0], [24.6, 47.6, 0], [15.2, 36.0, 6, 60, 'peer2'], [15.0, 41.4, 0]] },
 };
 
+// The point opposite the roost, signed half-width of the turn, cruising height, lap time and first departure.
+const flight = (x, z, width, height, seconds, delay) => ({ x, z, width, height, seconds, delay });
+
 /** Beasts. perch: how high; guard: will not leave it; heel: whom it goes after. */
 export const BEASTS = [
   { m: 'beast_dog_terrier', name: 'Scamp', x: 15.6, z: 40.3, yaw: 60, guard: true, say: ['Grrf.', 'Woof!'] }, { m: 'beast_dog_hound', name: 'Barley', x: 37, z: 45, food: true, say: ['Woof!', '...food?'] }, { m: 'beast_dog_shepherd', name: 'Shep', x: 15, z: 46, heel: 'rowena', say: ['Woof.'] },
   { m: 'beast_cat_black', name: 'Soot', perch: ['h_low_wall', 41.8, 48.9, 1.03], yaw: 20, say: ['Mrrow.', '...'] }, { m: 'beast_cat_tabby', name: 'Biscuit', perch: ['h_hay_bale', 66.4, 64.8, .82], yaw: 60, say: ['Prrp.'] }, { m: 'beast_cat_tortie', name: 'Patches', perch: ['t_crate', 27.6, 40.5, .86], yaw: 80, say: ['Mrrow.'] },
-  { m: 'beast_raven', perch: ['h_statue_founder', 36.4, 37, 4.86], yaw: 20 }, { m: 'beast_raven', perch: ['t_banner_stand', 57.3, 45.9, 2.2], yaw: 70 }, { m: 'beast_raven', perch: ['h_heresy_altar', 19.2, 11.6, 1.2], yaw: 40 }, { m: 'beast_raven', perch: ['p_bonecart', 69.2, 47.2, 1.4], yaw: 300 }, { m: 'beast_raven', x: 24.8, z: 65.6, yaw: 200 }, { m: 'beast_raven', x: 13.6, z: 14.8, yaw: 30 },
+  { m: 'beast_raven', perch: ['h_statue_founder', 36.46, 36.88, 4.94], flight: flight(38, 46.5, 6.8, 5.3, 6.8, 1.2) },
+  { m: 'beast_raven', perch: ['t_banner_stand', 57.3, 45.9, 2.76], flight: flight(45, 43.2, -3.4, 4.5, 6, .8) },
+  { m: 'beast_raven', perch: ['h_heresy_altar', 19.2, 11.6, 1.1], flight: flight(21.4, 21.2, 2.55, 4.3, 5.2, 1.9) },
+  { m: 'beast_raven', perch: ['p_bonecart', 69.2, 47.2, 1.46], flight: flight(69.4, 41.1, -2.14, 4.05, 4.05, .35) },
+  { m: 'beast_raven', x: 24.2, z: 65.1, flight: flight(23.4, 55.3, 3.2, 4.7, 5.9, 1.5) },
+  { m: 'beast_raven', x: 14.3, z: 14.9, flight: flight(15, 8.9, -2, 3.7, 4.1, .55) },
 ];
 
 /** Two people, and what passes for conversation. Who may hold it: a kind, or two names. */

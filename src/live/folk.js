@@ -3,6 +3,7 @@
 // Also the visit itself: a hero left alone does his errands here, says so in one line each, and goes through the portal.
 // The dozen nearest move at full rate; the rest every second or third frame; whoever cannot be seen is not drawn. Nobody here can be hurt.
 import * as THREE from 'three';
+import { TAU, lerp, sstep } from '../core/math.js';
 import { ASSETS, load } from '../game/body.js';
 import { HEROES, FOLK as PLAIN } from '../anim/heroes.js';
 import { CREATURES } from '../anim/creatures.js';
@@ -104,7 +105,7 @@ export class Town {
   }
   /** Somebody's boot. The dog will not say whose. */
   async boot() { const m = await load('paladin_pilgrim').catch(() => null); if (!m || this.gone) return; const g = subset(m, ['boots'], true), P = g.attributes.position, I = g.index.array, L = [], b = new THREE.Box3(); for (let i = g.lod[0]; i < g.lod[0] + g.lod[1]; i += 3) if (P.getX(I[i]) > 0) for (let k = 0; k < 3; k++) { L.push(I[i + k]); b.expandByPoint(V.fromBufferAttribute(P, I[i + k])); } const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(L); q.boundingSphere = g.boundingSphere; const o = this.shoe = new THREE.Mesh(q, this.G.loot.mat(m)); o.position.set(16.4 - (b.min.x + b.max.x) / 2, -b.min.y, 40.8 - (b.min.z + b.max.z) / 2); o.castShadow = o.receiveShadow = true; this.G.stage.S.add(o); }
-  clear() { this.gone = true; this.by.npc_upgrade?.smith?.clear(); for (const p of this.all) if (p.body) { p.body.root.visible = true; p.body.o.mesh.castShadow = true; this.G.wardrobe.give(p.body); p.body = null; } this.shoe?.removeFromParent(); this.shoe?.geometry.dispose(); this.box?.remove(); this.tag?.remove(); if (this.G.portal) this.G.portal = null; }
+  clear() { this.gone = true; this.by.npc_upgrade?.smith?.clear(); for (const p of this.all) if (p.body) { p.body.root.visible = true; p.body.o.mesh.castShadow = true; if (p.flight) p.body.st.flight = undefined; this.G.wardrobe.give(p.body); p.body = null; } this.shoe?.removeFromParent(); this.shoe?.geometry.dispose(); this.box?.remove(); this.tag?.remove(); if (this.G.portal) this.G.portal = null; }
 
   // ------------------------------------------------------------------------------------------- what they know, what they say
   known() { const s = this.G.hero.save, H = this.S, P = PLACES[H.left]; return { cls: s.cls, name: CLASSES[s.cls].name, lvl: s.lvl, deaths: H.died, visits: H.visits, won: H.won && !!P, boss: P ? FOES[P.guardian]?.name || P.lord : '', from: P?.name, nights: P ? fallen(s)[P.id] || 0 : 0, scars: s.scars || 0, horns: this.G.vigil.horns?.v || 0, rich: s.gold > 900 * goldOf(s.lvl), poor: s.gold < 5 * goldOf(s.lvl), kills: s.kills }; }
@@ -135,7 +136,36 @@ export class Town {
   turnTo(p, act) { const R = p.body?.rig; if (!R) return; const name = (p.sits ? 'sit:' : '') + (act === 'hammer' ? 'work' : act), c = R.clips[name] ? name : p.sits ? 'sit:sit' : null; p.now = act; if (!c || act === 'stand') { R.stop(.4); return; } if (!R.playing(c)) R.play(c, { fade: .35, speed: rnd(.9, 1.08), at: Math.random() * R.clips[c].dur * (act === 'hammer' ? 0 : 1) }); }
   /** Downhill to a place; the ways are remembered. */
   way(p, x, z, out) { const n = this.G.nav, d = hyp(x - p.x, z - p.z); if (d < 9 && n.clear(p.x, p.z, x, z)) { out.x = (x - p.x) / (d || 1); out.z = (z - p.z) / (d || 1); return d; } const k = n.i(x, z); let f = this.keep.get(k); if (!f) { if (this.made > 0) { out.x = out.z = 0; return d; } this.made = 1; f = n.field(x, z); this.keep.set(k, f); if (this.keep.size > 90) this.keep.delete(this.keep.keys().next().value); } n.down(f, p.x, p.z, out); return Math.max(d, 1); }
+  // Use the town clock even when a bird's skeleton is updated only every fifth frame.
+  // The roost and the far end fix the long axis. Follow the tangent so the rig banks into each turn.
+  fly(p, dt) {
+    const f = p.flight, b = p.body, s = b.st, home = p.perch?.[3] || 0;
+    p.takeoff ??= this.t + f.delay;
+    if (this.t >= p.takeoff + f.seconds) {
+      p.takeoff = this.t + rnd(1.2, 2.5);
+      p.spread = rnd(.92, 1.04);
+    }
+    if (p.d < 2.5 && p.takeoff > this.t) p.takeoff = Math.min(p.takeoff, this.t + .15);
+    const elapsed = this.t - p.takeoff, t = Math.max(0, elapsed), left = f.seconds - t;
+    // Accelerate off the perch and brake into the last wingbeat. The integral of speed is one lap.
+    const ramp = .45, speed = TAU / (f.seconds - ramp), rate = speed * Math.min(1, t / ramp, left / ramp);
+    const a = t < ramp ? t * rate / 2 : left < ramp ? TAU - left * rate / 2 : (t - ramp / 2) * speed;
+    const dx = (f.x - p.hx) / 2, dz = (f.z - p.hz) / 2, w = f.width * (p.spread ?? 1) / hyp(dx, dz);
+    const sn = Math.sin(a), cs = Math.cos(a), tx = dx * sn + dz * w * cs, tz = dz * sn - dx * w * cs;
+    s.x = p.x = p.hx + dx * (1 - cs) + dz * w * sn;
+    s.z = p.z = p.hz + dz * (1 - cs) - dx * w * sn;
+    s.vx = p.vx = tx * rate; s.vz = p.vz = tz * rate;
+    s.yaw = p.yaw = Math.atan2(tx, tz);
+    const lift = (1 - (1 - clamp(t / 1.25)) ** 2) * sstep(0, 1.15, left);
+    s.y = p.y = lerp(home, f.height + .42 * Math.sin(2 * a + .7) + .65 * cs, lift);
+    const pose = s.flight ||= {};
+    pose.air = sstep(0, .18, Math.min(t, left));
+    pose.squat = .55 * sstep(-.18, -.04, elapsed) * (1 - sstep(-.04, .06, elapsed));
+    s.look = null;
+    b.update(dt);
+  }
   one(p, dt) {
+    if (p.flight) return this.fly(p, dt);
     if (p.smith) return p.smith.step(dt);                                                        // he has a day of his own (live/smithy.js)
     const G = this.G, h = G.hero, b = p.body, s = b.st, o = this.o ||= {}; let vx = 0, vz = 0, face = null, pace = 0; p.greet -= dt; p.held -= dt; const dx = p.x - h.x, dz = p.z - h.z, d = hyp(dx, dz) || .01, talk = this.chat && (this.chat.a === p ? this.chat.b : this.chat.b === p ? this.chat.a : null);
     if (talk && !p.set) { if (hyp(talk.x - p.x, talk.z - p.z) < 5) face = Math.atan2(talk.x - p.x, talk.z - p.z); if (p.now !== 'talk') this.turnTo(p, 'talk'); }

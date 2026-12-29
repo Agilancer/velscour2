@@ -13,7 +13,7 @@ function scene(G) {
   const Q = G.quests, T = Q?.talk, h = G.hero, I = G.input;
   if (!G.live || h.dead || G.boss || G.vigil.now || G.hud?.lord?.on || G.lord?.L || G.throne?.scene || G.siege?.eyeOn || G.ship?.eyeOn) return;
   if (I.mx || I.mz || I.to || I.fire || I.foe || I.cast) {
-    if (T?.hold) T.departed = true;
+    if (T?.hold) { T.departed = true; G.audio?.hushLine?.(T); }
     return;
   }
   if (Q?.still || Q?.calm === false || T?.departed) return;
@@ -112,25 +112,29 @@ function pair(c, G, v, hud) {
   const tight = c.close && !T?.asked && !listening && !c.blocked;
   const portrait = st.w <= st.h;
   const normal = listening ? 1.35 : trade ? 1.04 : portrait ? .77 : 1.07;
-  const off = tight ? (portrait ? .48 : .68) : normal;
+  // The smith can still be stepping to the front as the greeting begins.
+  // Keep the sight line across the forge, clear of the hero's stowed shield.
+  const blessing = !!T?.blessing;
+  if (blessing) c.front = Math.atan2(b.x - a.x, b.z - a.z);
+  const off = blessing ? (line?.bless ? 1.13 : tight ? .91 : 1.27) : tight ? (portrait ? .48 : .68) : normal;
   const arc = c.reverse && !listening ? Math.PI - off : off;
   const angle = wrap(c.front + c.side * arc - st.yaw);
   // The nearer shoulder projects wider. Bias a two-shot towards that actor.
   const near = Math.cos(arc) * d;
-  const k = tight ? (c.reverse ? .28 : .72) : .5 - .23 * near / Math.max(5.25, 4.25 + Math.abs(near) * .5);
+  const k = blessing ? .5 : tight ? (c.reverse ? .28 : .72) : .5 - .23 * near / Math.max(5.25, 4.25 + Math.abs(near) * .5);
   const aimX = lerp(b.x, a.x, k), aimZ = lerp(b.z, a.z, k);
   const spread = Math.abs(Math.sin(arc)) * d, depth = Math.abs(Math.cos(arc)) * d;
   const back = Math.max(5.25, 4.25 + depth * Math.max(k, 1 - k));
-  const pitch = c.blocked ? .54 : listening ? .44 : trade ? .37 : tight ? .23 : .3;
+  const pitch = blessing ? .28 : c.blocked ? .54 : listening ? .44 : trade ? .37 : tight ? .23 : .3;
   const tilt = Math.atan2(back * Math.sin(pitch) - .9, back * Math.cos(pitch));
   // Perspective at both eyes. Aim above the shoulders so the cards can
   // expand upward without covering the speaker or cutting off a helmet.
   const ya = c.ha + (1 - k) * d * Math.cos(arc) * Math.tan(tilt);
   const yb = c.hb - k * d * Math.cos(arc) * Math.tan(tilt);
   const eye = lerp(yb, ya, k);
-  const margin = tight ? (portrait ? .36 : .22) : portrait ? .86 : .75;
+  const margin = blessing ? 1.05 : tight ? (portrait ? .36 : .22) : portrait ? .86 : .75;
   const span = Math.max(
-    ((tight ? 1.04 : listening ? 2.18 : 1.54) + Math.abs(ya - yb) * .82) / free,
+    ((blessing ? 1.6 : tight ? 1.04 : listening ? 2.18 : 1.54) + Math.abs(ya - yb) * .82) / free,
     (spread + margin) / r.width + depth * .18
   ) * (1 - .04 * push);
   const above = Math.max(ya, yb) - eye + .34;
@@ -198,10 +202,12 @@ export function conversation(app, shop, dt) {
     : app.paused || app.inHall || app.view ? null : scene(G);
   let c = app.shot;
   if (v?.key !== c?.key || v?.a !== c?.a) {
+    if (c && c.key !== v?.key) app.audio.hushLine?.(c.key);
     light(c, st, null);
     c = app.shot = v && { ...v, time: 0, cut: 0, reverse: false, still: !!reduced?.matches,
       ...(v.b && shoulder(G, v.a, v.b)) };
     app.speakingTo = v?.a;
+    if (v?.kind === 'counter') app.audio.speak?.(v.key, v.a.id, v.a, app.hud.sh?.quip);
     app.hud.root.classList.toggle('conversation', !!v && !shop);
     if (app.hud.spoke) app.hud.lift?.(app.hud.root.querySelector('.speech'));
   }
@@ -227,6 +233,5 @@ export function conversation(app, shop, dt) {
   if (v?.b) light(c, st, shot, weight);
   st.subject = active && (shop ? v.a : { x: shot.aimX, z: shot.aimZ });
   st.post?.mOut.uniforms.uFocus.value.set(shot?.focus || 0, active ? weight : 0);
-  app.audio.conversation(active ? (G.town ? .51 : .24) : 0);
   return shot;
 }

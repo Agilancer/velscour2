@@ -141,7 +141,15 @@ export function bargain(s, b, horns, r = rng((Math.random() * 1e9) | 0)) { const
 // ------------------------------------------------------------------------------------------- a hero alone
 /** The first evening of a new hero: no gold, no name. Three people see to it that they get as far as the temple, and want nothing for it. */
 const greenhorn = (s, H, hero) => [
-  { who: 'upgrade', w: 3, snd: 'metal', does: 'Having the weapon blessed', go: () => { const it = s.gear.weapon; if (it && !it.up) it.up = 1; hero?.G.refresh?.(); return 'Got my weapon blessed for free. I asked twice.'; } },
+  ...(!H.blessed && s.gear.weapon && !s.gear.weapon.up ? [{
+    who: 'upgrade', w: 3, blessing: true, does: 'Having the weapon blessed',
+    go: () => {
+      const it = s.gear.weapon;
+      if (!it || it.up || H.blessed) return;
+      it.up = 1; H.blessed = true; hero?.G.refresh?.();
+      return 'Weapon blessed  +1';
+    },
+  }] : []),
   { who: 'captain', w: 2, snd: 'coin', does: 'Signing for a contract', go: () => { const d = deeds(s)[0]; sign(s, d); s.gold += cost(s.lvl, .05); return `${PLACES[d.id].name}, then. Got an advance. I'll get the rest when the job's done.`; } },
   { who: 'alchemist', w: 1, snd: 'potion', does: 'Getting two flasks', go: () => { s.flasks = Math.min(MOST_FLASKS, s.flasks + 2); return `Two free flasks. Wren put ${s.name || 'my name'} on the labels in case they find my body.`; } },
 ];

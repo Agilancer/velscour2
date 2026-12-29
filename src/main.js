@@ -344,7 +344,7 @@ class App {
     const G = this.G, s = G.hero.save, P = PLACES[id];
     if (this.going || this.entering || this.inHall || this.loading || this.failed || !P) return;
     this.party?.depart();
-    this.going = true; this.audio.conversation(0); this.hud.close(); this.speaker.due.length = 0; this.audio.play('travel', .8); G.live = false; this.keep(); this.hud.fade(true, P.name);
+    this.going = true; this.audio.hushLine(); this.hud.close(); this.speaker.due.length = 0; this.audio.play('travel', .8); G.live = false; this.keep(); this.hud.fade(true, P.name);
     const previous = { at: s.at, depth: s.depth, flasks: s.flasks };
     try {
       await wait(.7); G.late = late;
@@ -362,7 +362,7 @@ class App {
     catch (e) { this.fail(e); return false; }
     finally { this.loading = false; this.resetTime = true; }
   }
-  pause(on, view) { this.party?.paused(on); this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
+  pause(on, view) { if (on && view !== 'shop') this.audio.hushLine(); this.party?.paused(on); this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
   worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? bound(s, here).to.id : onward(here); return import('./ui/worldmap.js').then((m) => host.isConnected && m.openWorldMap(host, { sound: (n) => this.audio.play(n, .5), here, lord: (id) => (PLACES[id] ? told(s, id) : null), area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || id === HOME ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => { const q = PLACES[WAY[WAY.indexOf(id) - 1]]; return !PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First ${q.town ? 'go through' : 'clear'} ${q.name.replace(/^The /, 'the ')}`; }, onTravel: (id) => { close(); this.travel(id); } })); }
   // ------------------------------------------------------------------------------------------- camera moods
   /** Portrait light for the hall and the doll: high and warm from the camera's left, a colder edge from behind. */

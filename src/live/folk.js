@@ -112,7 +112,9 @@ export class Town {
   /** Puts a line over somebody's head. */
   /** Somebody has something to say that matters: everybody else shuts up. */
   quiet() { for (const w of this.words) w.t = Math.min(w.t, .1); if (this.chat) { this.chat.a.busy = this.chat.b.busy = false; this.chat = null; } this.hush = Math.max(this.hush, 2.5); }
-  say(p, text, secs = 1.6 + text.length * .055, own = false) { if (!p || !text) return; if (own) for (const w of this.words) w.t = Math.min(w.t, .1); else if (this.words.some((w) => w.own && w.t > .3)) return; /* while the hero has the word nobody else has it: there is not room for two over one head */ if (!own) said.set(text, performance.now()); for (const w of this.words) if (w.p === p) w.t = Math.min(w.t, .1); const e = document.createElement('div'); e.className = 'say' + (own && p === this.G.hero ? ' own' : ''); e.innerHTML = `<b></b><span></span>`; e.children[0].textContent = p === this.G.hero ? '' : (p.name || '').replace(/ the .*| of .*/, ''); e.children[1].textContent = text; this.box.append(e); this.words.push({ p, e, own, t: secs, T: secs }); while (this.words.length > 3) this.words.shift().e.remove(); if (p.body?.rig && p !== this.G.hero) this.mouth(p); }
+  say(p, text, secs = 1.6 + text.length * .055, own = false) { if (!p || !text) return; if (own) for (const w of this.words) w.t = Math.min(w.t, .1); else if (this.words.some((w) => w.own && w.t > .3)) return; /* while the hero has the word nobody else has it: there is not room for two over one head */ if (!own) said.set(text, performance.now()); for (const w of this.words) if (w.p === p) w.t = Math.min(w.t, .1); const e = document.createElement('div'); e.className = 'say' + (own && p === this.G.hero ? ' own' : ''); e.innerHTML = `<b></b><span></span>`; e.children[0].textContent = p === this.G.hero ? '' : (p.name || '').replace(/ the .*| of .*/, ''); e.children[1].textContent = text; this.box.append(e); this.words.push({ p, e, own, t: secs, T: secs });
+    if (own && !this.stop?.blessing && !this.G.quests?.talk) this.G.audio?.speak?.(this.stop || p, p === this.G.hero ? 'hero' : p.id, p, text, this.G.hero.save.cls);
+    while (this.words.length > 3) this.words.shift().e.remove(); if (p.body?.rig && p !== this.G.hero) this.mouth(p); }
   mouth(p) { if (p.sits && p.act) this.turnTo(p, 'talk'); p.wait = Math.max(p.wait || 0, 3); }
   /** Somebody near has something to say. */
   gossip() {
@@ -215,10 +217,18 @@ export class Town {
   }
   update(dt, real) {
     const G = this.G, h = G.hero, st = G.stage; this.t += dt; this.made = 0; if (this.goTo) this.toShop(h); if (this.shy) { for (const [k, s] of this.shy) k.s = s; this.shy = null; h.body.root.visible = true; } this.f = (this.f || 0) + 1; const far = Math.min(24, st.dist * st.zoom * .66 + 4); let n = 0; for (const p of this.all) p.d = hyp(p.x - h.x, p.z - h.z); this.order = this.f % 20 && this.order ? this.order : this.all.slice().sort((a, b) => a.d - b.d);
+    // Clear the close foreground for the blessing. Everyone keeps walking,
+    // and the ordinary visibility pass restores them as soon as we cut back.
+    const blessing = G.quests?.talk?.blessing && G.conversation?.partner;
     for (const p of this.order) { if (!p.body) continue; if (p.out) { p.body.root.visible = p.seen = false; continue; }          // not here at the moment (a land's only.js says when)
       const pair = G.quests?.talk?.eaves;
       const cast = G.conversation?.partner === p || pair?.a === p || pair?.b === p || p.supper;
-      const vis = !p.lent && (!!cast || (p.d < far && (st.screen(p.x, 1 + (p.y || 0), p.z, SP), !SP.off))); if (p.body.root.visible !== vis) p.body.root.visible = vis; p.seen = vis; const each = vis ? (n++ < 13 ? 1 : n < 20 ? 2 : 3) : 5; p.due = (p.due || 0) + dt; if ((this.f + p.n) % each) continue; if (n < 16 === !p.body.o.mesh.castShadow) p.body.o.mesh.castShadow = n < 16; this.one(p, Math.min(.12, p.due)); p.due = 0; }
+      const vis = !p.lent && (!blessing || p === blessing || p.d > 6) && (!!cast || (p.d < far && (st.screen(p.x, 1 + (p.y || 0), p.z, SP), !SP.off))); if (p.body.root.visible !== vis) p.body.root.visible = vis; p.seen = vis; const each = vis ? (n++ < 13 ? 1 : n < 20 ? 2 : 3) : 5; p.due = (p.due || 0) + dt; if ((this.f + p.n) % each) continue; if (n < 16 === !p.body.o.mesh.castShadow) p.body.o.mesh.castShadow = n < 16; this.one(p, Math.min(.12, p.due)); p.due = 0; }
+    const s = this.stop, talk = G.quests?.talk;
+    if (s?.blessing && !s.given && talk?.blessing === s && talk.L[talk.i]?.bless && !G.quests.still && !talk.departed) {
+      s.glow = (s.glow || 0) + real;
+      if (s.glow >= .55) s.grant(true);
+    }
     this.speak(real); this.place(); this.smoke(dt); this.roofs(real);
   }
   /** A house that stands between the hero and the camera loses everything above the door until he has gone by. */
@@ -246,9 +256,57 @@ export class Town {
     if (this.stop) return !!this.stop.near9; const buys = this.list.some((e) => /^(armor|weapons|gamble)$/.test(e.who)), i = this.list.findIndex((e) => { const p = this.by['npc_' + e.who]; return p?.body && e.who !== 'captain' && !(buys && /^(upgrade|enchant|socket|gems)$/.test(e.who)) && hyp(p.x - h.x, p.z - h.z) < 4; }); if (i < 0) return false;
     this.list.unshift(...this.list.splice(i, 1)); this.list[0].near9 = true; return true;
   }
+  bless(h, p, s) {
+    if (s.done) return null;
+    s.done = true;
+    const G = this.G, Q = G.quests, weapon = h.save.gear.weapon;
+    if (!weapon || weapon.up || this.S.blessed) { this.stop = null; return null; }
+    s.grant = (show) => {
+      if (s.given || this.gone || this.stop !== s || weapon !== h.save.gear.weapon) return;
+      s.given = true;
+      s.result = s.go();
+      if (!s.result) return;
+      G.sound('metal', h.x, h.z, .48);
+      G.hud?.dirty?.(); Q?.save?.();
+      if (show && p.body && h.body && hyp(h.x - p.x, h.z - p.z) < 5) this.gild(p, h);
+    };
+    const done = () => {
+      if (this.gone || this.stop !== s) return;
+      s.grant(false); // A skip must still deliver the promised upgrade.
+      if (s.result) this.say(h, s.result, 2.6, true);
+      this.stop = null;
+    };
+    if (!Q?.ready || !Q.say || !p.body) done();
+    else Q.say([
+      "Hold still. Let me bless your weapon.",
+      ['hero', "What's that do?"],
+      "Makes it hit harder. You'll need that down in the temple.",
+      ['hero', "How much?"],
+      { say: "Nothing. I'd like to see you walk back through that gate.", bless: true },
+    ], { hold: true, dflt: p.id, partner: p, blessing: s, done });
+    return null;
+  }
+  gild(p, h) {
+    const G = this.G, a = p.body.at(p.smith ? 'index1L' : 'handL'), b = new THREE.Vector3(), tip = new THREE.Vector3();
+    if (h.body.blade('R', b, tip)) b.lerp(tip, .35);
+    else h.body.at('chest', b);
+    G.vfx.light(b.x, b.y, b.z, 'holy', 9, 2.8, .5);
+    G.fx.p.one({ x: a.x, y: a.y, z: a.z, s: .24, s1: .05, c: [3, 1.4, .35], life: .46, t: T.flare });
+    for (let i = 0; i < 16; i++) {
+      const t = .38 + i * .024;
+      G.fx.p.one({ x: a.x, y: a.y, z: a.z, vx: (b.x - a.x) / t + rnd(-.16, .16),
+        vy: (b.y - a.y) / t + t * 2, vz: (b.z - a.z) / t + rnd(-.16, .16),
+        s: .105, s1: .045, c: [5, 2.6, .8], a: 1, life: t + .05, t: i % 3 ? T.spark : T.glow, g: 4 });
+    }
+  }
   errand(h, dt) {
     if (this.goTo) return null; if (h.manual > 0) { this.idle = 5; return null; } if (this.list[0]) this.hurry(this.by['npc_' + this.list[0].who]); if ((this.idle = (this.idle || 0) - dt) > 0) return null; this.out = (this.out || 0) + dt; const s = this.stop ||= this.list.length ? { ...this.list.shift(), t: 0 } : null;
-    if (!s) { this.G.aim = 'To the portal'; const q = this.G.portal; return q ? this.stroll(h, q) : null; } const p = s.p ||= this.by['npc_' + s.who], q = this.spot(p); this.hurry(p); this.G.aim = `To ${p.name.replace(/,? the .*/, '')}`; if (hyp(q.x - h.x, q.z - h.z) > .8 && !s.here) return this.stroll(h, q); if (!s.here) { s.here = true; s.x = h.x; s.z = h.z; s.now = typeof s.does === 'function' ? s.does() : s.does; } h.face(p.x, p.z); if (!p.body && (s.look = (s.look || 0) + dt) < 3) return null; /* nobody trades with an empty place */ p.shopping = 1.2; if (p.smith && !p.smith.ready && (s.wait = (s.wait || 0) + dt) < 6) return null; s.t += dt; if (s.t > .5 && !s.done) { s.done = true; const [line, gold] = [s.go()].flat(); if (line) { this.say(h, line, 3.4, true); this.G.sound(s.snd || 'coin', h.x, h.z, .5); if (gold) this.G.float(h.x, .9, h.z, gold, '#ffd76a', 17); this.G.hud?.dirty(); if (s.after) s.after(this.G); } } if (s.t > (s.secs || 6.4)) this.stop = null; return null;
+    if (!s) { this.G.aim = 'To the portal'; const q = this.G.portal; return q ? this.stroll(h, q) : null; } const p = s.p ||= this.by['npc_' + s.who], q = this.spot(p); this.hurry(p); this.G.aim = `To ${p.name.replace(/,? the .*/, '')}`; if (hyp(q.x - h.x, q.z - h.z) > .8 && !s.here) return this.stroll(h, q); if (!s.here) { s.here = true; s.x = h.x; s.z = h.z; s.now = typeof s.does === 'function' ? s.does() : s.does; } h.face(p.x, p.z); if (!p.body && (s.look = (s.look || 0) + dt) < 3) return null; /* nobody trades with an empty place */ p.shopping = 1.2; if (p.smith && !p.smith.ready && (s.wait = (s.wait || 0) + dt) < 6) return null;
+    if (s.blessing) {
+      if (p.body && p.smith && !p.smith.ready) { p.smith.drop(); return null; }
+      return this.bless(h, p, s);
+    }
+    s.t += dt; if (s.t > .5 && !s.done) { s.done = true; const [line, gold] = [s.go()].flat(); if (line) { this.say(h, line, 3.4, true); this.G.sound(s.snd || 'coin', h.x, h.z, .5); if (gold) this.G.float(h.x, .9, h.z, gold, '#ffd76a', 17); this.G.hud?.dirty(); if (s.after) s.after(this.G); } } if (s.t > (s.secs || 6.4)) this.stop = null; return null;
   }
   /** By hand the portal asks where to; alone the hero knows. True: it has been seen to. */
   leave() { const G = this.G, h = G.hero, s = h.save; if (s.auto && !(h.manual > 0)) { G.chosen = { id: bound(s, G.place.id).to.id }; return false; } G.portal.used = false; G.portal.t = -4; G.hud?.open('map'); return true; }

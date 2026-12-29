@@ -299,7 +299,7 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 **Conversation direction, 28 December.** See the [three camera reviews](critics/camera.md). The stage keeps gameplay yaw and zoom preferences separate from the conversation orbit and lens. Dialogue chooses a shoulder once, cuts on a held reverse, and allows a nearer shot on a later line. Counters use the free space around the actual shop panel. Overheard pairs face each other. Supper, seated encounters and held actions have their own framing. The skyship, siege and throne can request a gentle `sweep` during an authored shot. Both renderers use `uFocus` to soften distant scenery during conversation.
 
-**Conversations and hub returns, 28 December.** The camera in `src/render/conversation.js` frames a shopkeeper beside or above the panel and follows both speakers in live dialogue. A separate orbit keeps the compass stable. Moving away releases the camera. The crowd fades out with it. `Quests.collectHub` takes every eligible town quest once on a live return, then checks again on progress. The opening walk through Herrington Hollow still teaches acceptance. See [QUESTS.md](QUESTS.md).
+**Conversations and hub returns, 28 December.** The camera in `src/render/conversation.js` frames a shopkeeper beside or above the panel and follows both speakers in live dialogue. A separate orbit keeps the compass stable. Moving away releases the camera. Only the current speaker grumbles. See [the blessing review](critics/blessing.md) and [sound](style/sound.md). `Quests.collectHub` takes every eligible town quest once on a live return, then checks again on progress. The opening walk through Herrington Hollow still teaches acceptance. See [QUESTS.md](QUESTS.md).
 
 **Character outlines, 28 December.** Settings → Outlines → Characters controls the red enemy and green friendly silhouettes on all quality levels. Each group keeps its own visibility choice when Characters is switched off. Loot and vermin have independent controls.
 
@@ -472,6 +472,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Dialogue sound.** The voice bank was decoded and mixed in Chromium. Check actual speaker balance on phones and tablets. Named voices take precedence over the role and model fallback when adding new cast members.
+
 **Online play.** Save bounds and host validation limit cheating. A modified host still controls simulation. Shared-hosting relay latency, carrier networks, mobile suspension and eight physical devices need field checks. A hard reload requires another email code and can lose changes since the last successful save. See the [incident checklist](online/OPERATIONS.md#incident-checklist) before investigating failures on IONOS.
 
 **Camera coverage.** Simulated insets, projected helmets and software rendering cover layout and framing. Live rotation on a physical phone and a complete hardware playthrough of the ending still need a check.
@@ -634,6 +636,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**Homunculus, 28 December.** The first free upgrade uses the quest dialogue queue. The final gesture and skip share one guarded grant. Check `tools/tests/conversations.mjs` after changing the shop, quest queue or dialogue audio.
 
 Run the [online account, transport and browser checks](ONLINE.md) after changes to classes, saves, party packets or menus. Keep the service starter table aligned with the game and never publish the private database. The [eight-seat relay example](../tools/online/eight.test.mjs) runs against local PHP. Use the [field matrix](online/TESTING.md#field-test-matrix) to test separate networks.
 

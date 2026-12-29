@@ -2,6 +2,7 @@
 // small instruments made here. Everything passes one stone room.
 // Hero abilities and combat cues use recordings. The older sounds remain for other systems and explicit ?sounds=old comparisons.
 const DIR = 'assets/audio/', R = (a, b) => a + (b - a) * Math.random();
+import { BANK, cast, phrase } from './dialogue.js';
 import { Tune } from './tune.js';
 import { Score } from './score.js';
 import { Library, FIRST, recorded, combatCue, clipRate, airOf, movesOf } from './library.js';
@@ -25,7 +26,7 @@ export const heard = (n) => !!(recorded(n) || recorded(ALIAS[n]) || FILES[n] || 
 export const instrument = (n) => ({ files: FILES[n] || FILES[ALIAS[n]], made: MADE[n] || MADE[ALIAS[n]], cry: VOICES[n] });
 export class Audio {
   /** Where we are: its air, and the music that goes with it. */
-  land(P) { if (this.place === P) return; this.conversation(0); this.quiet(); this.place = P; if (this.ac) this.air(); if (/^(land|boss|lord|after)$/.test(this.want)) this.music(this.want = 'land'); }
+  land(P) { if (this.place === P) return; this.hushLine(); this.quiet(); this.place = P; if (this.ac) this.air(); if (/^(land|boss|lord|after)$/.test(this.want)) this.music(this.want = 'land'); }
   airs() { return (this.lib.on && (airOf(this.place?.id) || (!this.place?.beds && airOf(this.place?.land)))) || this.place?.beds || { 'amb/cave': .35 }; }
   /** Who and what is to be heard in this place is fetched before it is met: the cries, the blows of its people, the ground. */
   cast(id, voices, chief) { const L = this.lib; this.folkHere = () => { if (!L.on) return; L.folk(voices, chief); L.want(movesOf(id)); const g = groundOf(id); L.want([g + '_walk', g + '_run']); }; if (this.ac) this.folkHere(); }
@@ -41,47 +42,62 @@ export class Audio {
   }
   setup(AC) {
     const c = this.ac = new AC(), g = (v, to) => { const n = c.createGain(); n.gain.value = v; n.connect(to); return n; }, comp = c.createDynamicsCompressor(); comp.threshold.value = -15; comp.ratio.value = 5; const lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .12; this.end = g(.77, c.destination); lim.connect(this.end); /* the last gate: song and fight together never crackle (.77 takes back what the browser adds) */ this.master = g(this.vol.master, lim); comp.connect(this.master); this.sfx = g(this.vol.sfx, comp); this.hero = g(1, this.sfx); this.mus = g(this.vol.music, this.master); this.room = c.createConvolver(); const n = c.sampleRate * 2.6, ir = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let lp = 0; for (let i = 0; i < n; i++) { const t = i / n; lp += ((Math.random() * 2 - 1) - lp) * (.5 - .42 * t); d[i] = lp * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room.buffer = ir; g(.34, comp).gain.value = .34; const wet = g(.42, comp); this.room.connect(wet); this.send = g(1, this.room);
-    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume()).catch(() => {})); if (this.lib.on) { this.lib.prime(); this.lib.want(FIRST, true); } else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); if (this.still) this.hold(); this.folkHere?.();
+    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume()).catch(() => {})); if (this.lib.on) { this.lib.prime(); this.lib.want(FIRST, true); } else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.primeVoice(); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); if (this.still) this.hold(); this.folkHere?.();
   }
   async need(f) { if (this.buf[f] !== undefined) return; this.buf[f] = null; try { const r = await fetch(`${this.base}${DIR}${f}.mp3`); this.buf[f] = await this.ac.decodeAudioData(await r.arrayBuffer()); } catch { /* silence then */ } }
-  /** A single loop of indistinct voices under a conversation. It uses the
-      effects bus, so the music slider and score are left alone. No media
-      element to unlock on mobile, and no callback to outlive the scene. */
-  conversation(level) {
+  // Only one actor owns the dialogue channel. Cancel even scheduled syllables
+  // and invalidate an earlier line if decoding finishes after a tap or travel.
+  hushLine(owner) {
+    const q = this.spoken;
+    if (!q || (owner && owner !== q.owner)) return;
+    this.spoken = null;
+    if (!q.gain) return;
+    const t = this.ac.currentTime;
+    q.gain.gain.setTargetAtTime(0, t, .006);
+    for (const s of q.sources) s.stop(t + .028);
+  }
+  async speak(owner, who, actor, text, cls) {
+    this.hushLine();
     const c = this.ac;
-    if (!c) return;
-    const f = 'amb/market', v = this.still ? 0 : level;
-    if (!v && !this.crowd) return;
-    if (v && !this.buf[f]) {
-      if (this.buf[f] === undefined) this.need(f);
-      return;
+    if (!text || c?.state !== 'running' || !this.may('murmur')) return;
+    const profile = cast(who, actor, cls);
+    if (!profile) return;
+    const q = this.spoken = { owner, sources: new Set() }, start = c.currentTime;
+    if (!this.buf[BANK]) {
+      if (this.buf[BANK] === null && !this.loadingVoice && start >= (this.retryVoice || 0)) delete this.buf[BANK];
+      if (this.buf[BANK] === undefined) this.primeVoice();
+      await this.loadingVoice;
     }
-    if (this.crowd?.level === v) return;
-    const t = c.currentTime;
-    if (!v) {
-      const { source, gain } = this.crowd;
-      this.crowd = null;
-      gain.gain.setTargetAtTime(0, t, .065);
-      source.stop(t + .4);
-      return;
+    if (this.spoken !== q) return;
+    const b = this.buf[BANK];
+    if (!b || c.state !== 'running' || c.currentTime - start > .6 || !this.may('murmur')) return this.hushLine();
+    const g = q.gain = c.createGain(), filter = c.createBiquadFilter();
+    filter.type = 'lowpass'; filter.frequency.value = profile[2]; filter.Q.value = .35;
+    g.gain.value = .87; filter.connect(g); g.connect(this.sfx);
+    this.turn = (this.turn || 0) + 1;
+    const t = c.currentTime + .035;
+    for (const part of phrase(profile, text, this.turn)) {
+      const s = c.createBufferSource();
+      s.buffer = b; s.playbackRate.value = part.rate; s.connect(filter); q.sources.add(s);
+      s.onended = () => {
+        s.disconnect(); q.sources.delete(s);
+        if (!q.sources.size) {
+          filter.disconnect(); g.disconnect();
+          if (this.spoken === q) this.spoken = null;
+        }
+      };
+      s.start(t + part.t, part.offset, part.duration);
     }
-    if (!this.crowd) {
-      const source = c.createBufferSource(), gain = c.createGain();
-      source.buffer = this.buf[f];
-      source.loop = true;
-      gain.gain.value = 0;
-      source.connect(gain);
-      gain.connect(this.sfx);
-      source.onended = () => { source.disconnect(); gain.disconnect(); };
-      source.start(t, Math.random() * source.buffer.duration);
-      this.crowd = { source, gain };
-    }
-    this.crowd.level = v;
-    this.crowd.gain.gain.setTargetAtTime(v, t, .11);
+  }
+  primeVoice() {
+    this.loadingVoice = this.need(BANK).finally(() => {
+      this.loadingVoice = null;
+      this.retryVoice = this.ac.currentTime + 10;
+    });
   }
   setVol(k, v) { this.vol[k] = v; if (this.ac) (k === 'master' ? this.master : k === 'music' ? this.mus : this.sfx).gain.value = k === 'music' && this.still ? 0 : v; }
   /** Nothing is heard but what `may(name, dx, dz)` lets through ('phrase', 'voice' and 'murmur' are asked for by those names): the music, the beds and every echo go down with it. Without `may`: everything is there again. It ends by itself when the place changes, and in the hall. */
-  quiet(may = null) { if (!may && !this.still) return; this.still = may; this.hold(); }
+  quiet(may = null) { if (!may && !this.still) return; this.still = may; if (may) this.hushLine(); this.hold(); }
   hold() { const c = this.ac; if (!c) return; const t = c.currentTime, off = !!this.still, to = (n, v, k, d = 0) => { if (!d) n.gain.cancelScheduledValues(t); n.gain.setTargetAtTime(v, t + d, k); }; to(this.mus, off ? 0 : this.vol.music, off ? .15 : .5); to(this.send, off ? 0 : 1, .05); if (off) { to(this.sfx, 0, .05); to(this.sfx, this.vol.sfx, .01, .45); } else to(this.sfx, this.vol.sfx, .01); }          // what is still ringing is cut off, and then the one who may be heard is heard
   /** Boots go by the ground they tread on ('stone_walk'): whoever lets 'step' through lets those through as well. */
   may(n, dx = 0, dz = 0) { return !this.still || !!this.still(n, dx, dz) || (/_(walk|run)$/.test(n) && ALIAS[n] === 'step' && !!this.still('step', dx, dz)); }

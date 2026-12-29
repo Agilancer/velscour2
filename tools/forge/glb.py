@@ -206,7 +206,7 @@ def deflate(parts):
     all_ = b''.join(d for d, _ in out); return b'\x78\xda' + b''.join(n for _, n in out) + b'\x03\x00' + struct.pack('>I', zlib.adler32(all_))
 
 
-def held(j): e = next((n['extras'] for n in j.get('nodes', ()) if 'extras' in n), {}); return 'whole' in e if j.get('skins') else bool(re.match(r'(?!prop|house|beast|[a-z]_)[a-z]', e.get('kind') or ''))          # a suit (it has its whole range) or a thing for the hand
+def held(j): e = next((n['extras'] for n in j.get('nodes', ()) if 'extras' in n), {}); return True if any(n.get('name') == 'grip' for n in j.get('nodes', ())) else 'whole' in e if j.get('skins') else bool(re.match(r'(?!prop|house|beast|[a-z]_)[a-z]', e.get('kind') or ''))          # a suit (it has its whole range) or a thing for the hand (with a skeleton of its own, bones.py, it has the joint `grip`)
 
 
 def step_of(size, body, held=False):
@@ -218,6 +218,17 @@ def step_of(size, body, held=False):
 def marks(J, W):
     """Who names a bone twice, and how. 1: the last of four empty shares names the first bone once more (a thumb that hangs on the hand); 2 to 255: the first two shares are one bone's, and so much of it (of 255) is the first one's (a wing, a ring of moons)."""
     J, W = J.astype(np.int64), W.astype(np.int64); on = J[:, 0] > 0; two = on & (J[:, 0] == J[:, 1]) & (W[:, 2:] == 0).all(1); return np.where(two, np.clip(W[:, 0], 2, 255), np.where(on & (J[:, 3] == J[:, 0]) & (W[:, 3] == 0), 1, 0)).astype(np.uint8)[:, None]
+
+
+def weave(J, W, like, ab, b_):
+    """Joints and weights -> the tables skin, joint, wgt0, wgt1, wgt2. like, ab, b_: which point each one is foretold from, and which second one where there are two (squeeze; for a model that is packed already arrays(..., trace) says it)."""
+    by = lambda x: x.astype(np.uint8).tobytes(); R = {}
+    W = W.astype(np.int64); K = np.where(W > 0, J.astype(np.int64), 255); i = np.argsort(K, 1, kind='stable'); K, W = np.take_along_axis(K, i, 1), np.take_along_axis(W, i, 1)
+    for i in range(1, 4): e = (K[:, i] == K[:, i - 1]) & (K[:, i] < 255); W[e, i] += W[e, i - 1]; W[e, i - 1] = 0; K[e, i - 1] = 255          # a bone named twice
+    i = np.argsort(K, 1, kind='stable'); K, W = np.take_along_axis(K, i, 1), np.take_along_axis(W, i, 1); W[:, 0] += 255 - W.sum(1); s1 = (K == K[like]).all(1); s2 = (K == K[np.where(ab, b_, like)]).all(1); s1[0] = s2[0] = False
+    code = np.where(s1, 0, np.where(s2, 1, 2)); w0 = np.where((s1 & s2)[:, None], W[like] + W[np.where(ab, b_, like)] + 1 >> 1, np.where(s1[:, None], W[like], np.where(s2[:, None], W[np.where(ab, b_, like)], 0))); ctx = np.where(code == 2, 2, np.where(s1 & s2, 0, 1)); d = (W - w0)[:, :3]; d = zig((d + 128 & 255) - 128)
+    R['skin'] = by(code); R['joint'] = by(K[code == 2]); R.update({'wgt%d' % k: by(d[ctx == k] if k < 2 else W[ctx == 2][:, :3]) for k in range(3)})
+    return R
 
 
 def squeeze(b, turn=None, snip=None, trace=None):
@@ -253,11 +264,7 @@ def squeeze(b, turn=None, snip=None, trace=None):
     tg = G['TANGENT'][oV].astype(np.float64); t, s = along(Q, U, T, VP, dec); an = np.arctan2((tg[:, :3] * s).sum(1), (tg[:, :3] * t).sum(1)); an[(tg[:, :3] ** 2).sum(1) < 100] = 0; an = np.floor(an / (2 * np.pi) * TAN + .5).astype(np.int64); R['tan'] = by(zig((an + TAN // 2) % TAN - TAN // 2))
     prev = np.maximum(np.arange(n) - 1, 0); sg = tg[:, 3] < 0; R['sign'] = by(sg ^ np.where(np.arange(n) > 0, sg[np.where(a >= 0, a, prev)], False)); like = np.where(c > 0, tw, np.where(a >= 0, a, prev)); ab = (c == 0) & (a >= 0) & (b_ >= 0)
     if body:
-        W = G['WEIGHTS_0'][oV].astype(np.int64); K = np.where(W > 0, G['JOINTS_0'][oV].astype(np.int64), 255); i = np.argsort(K, 1, kind='stable'); K, W = np.take_along_axis(K, i, 1), np.take_along_axis(W, i, 1)
-        for i in range(1, 4): e = (K[:, i] == K[:, i - 1]) & (K[:, i] < 255); W[e, i] += W[e, i - 1]; W[e, i - 1] = 0; K[e, i - 1] = 255          # a bone named twice
-        i = np.argsort(K, 1, kind='stable'); K, W = np.take_along_axis(K, i, 1), np.take_along_axis(W, i, 1); W[:, 0] += 255 - W.sum(1); s1 = (K == K[like]).all(1); s2 = (K == K[np.where(ab, b_, like)]).all(1); s1[0] = s2[0] = False
-        code = np.where(s1, 0, np.where(s2, 1, 2)); w0 = np.where((s1 & s2)[:, None], W[like] + W[np.where(ab, b_, like)] + 1 >> 1, np.where(s1[:, None], W[like], np.where(s2[:, None], W[np.where(ab, b_, like)], 0))); ctx = np.where(code == 2, 2, np.where(s1 & s2, 0, 1)); d = (W - w0)[:, :3]; d = zig((d + 128 & 255) - 128)
-        R['skin'] = by(code); R['joint'] = by(K[code == 2]); R.update({'wgt%d' % k: by(d[ctx == k] if k < 2 else W[ctx == 2][:, :3]) for k in range(3)})
+        R.update(weave(G['JOINTS_0'][oV], G['WEIGHTS_0'][oV], like, ab, b_))
     plain = [k for k in ('_REGION', '_SLOT', '_AO', '_MARK') if k in G]
     for k in plain:
         x = G[k][oV][:, 0].astype(np.int64)
@@ -310,7 +317,7 @@ def prove(b, turn=None, snip=None):
 
 
 # ---- unpacking
-def arrays(j, B):
+def arrays(j, B, trace=None):
     """The tables of a packed model: {'POSITION': ..., 'indices': ...}."""
     H = j['extensions'][NAME]; v = j['bufferViews'][H['bufferView']]; D = np.frombuffer(zlib.decompress(bytes(B[v['byteOffset']:v['byteOffset'] + v['byteLength']])), np.uint8); at = j['meshes'][0]['primitives'][0]['attributes']; n = j['accessors'][at['POSITION']]['count']; nP = H['places']; o = 0; S = {}
     for k, l in zip([*TABLES, *H['plain']], H['tables']): S[k] = D[o:o + l].astype(np.int64); o += l
@@ -412,6 +419,7 @@ def arrays(j, B):
     N = normals(n0, c, tw, r); G['NORMAL'] = N.astype(np.int8); t, s = along(q, U, T, VP, N); an = zag(S['tan']) * (2 * np.pi / TAN); t = np.floor((t * np.cos(an)[:, None] + s * np.sin(an)[:, None]) * 127 + .5); sg = S['sign'].tolist(); at_ = a.tolist()
     for i in range(1, n): sg[i] ^= sg[at_[i] if at_[i] >= 0 else i - 1]
     G['TANGENT'] = np.column_stack([t, np.where(np.array(sg) > 0, -127, 127)]).astype(np.int8); like = np.where(c > 0, tw, np.where(a >= 0, a, np.maximum(np.arange(n) - 1, 0))).tolist(); ab = ((c == 0) & (a >= 0) & (b >= 0)).tolist()
+    if trace is not None: trace.update(like=np.array(like), ab=np.array(ab), b=b)
     if 'JOINTS_0' in at:
         code = S['skin'].tolist(); K, W = [], []; jn = S['joint'].reshape(-1, 4).tolist(); w0, w1 = [zag(S['wgt%d' % k]).reshape(-1, 3).tolist() for k in range(2)]; w2 = S['wgt2'].reshape(-1, 3).tolist(); i0 = i1 = i2 = 0
         for i in range(n):
@@ -430,6 +438,11 @@ def arrays(j, B):
     G['indices'] = T.astype(np.uint16).reshape(-1, 1); return G
 
 
+def spun(q):
+    """The turn a joint has in its node (x, y, z, w), as a matrix. Bodies have none; the grip of a boomerang has one, its y runs along the arm that is held."""
+    x, y, z, w = q; return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
 def unpack(b):
     """Packed GLB -> plain GLB, as the Forge would have written it."""
     j, B = split(b); G = arrays(j, B); H = j['extensions'].pop(NAME); p = j['meshes'][0]['primitives'][0]; J = j['accessors']; out = bytearray(); views = []
@@ -443,9 +456,9 @@ def unpack(b):
     for s in j.get('skins', []):
         N = j['nodes']; up = {c: i for i, q in enumerate(N) for c in q.get('children', [])}; M = np.tile(np.eye(4, dtype=np.float32), (len(s['joints']), 1, 1))
         for i, k in enumerate(s['joints']):
-            t = np.zeros(3)
-            while k is not None: t += N[k].get('translation', (0, 0, 0)); k = up.get(k)
-            M[i, 3, :3] = -t
+            t, turned_ = np.zeros(3), np.eye(3)
+            while k is not None: q = N[k].get('rotation'); r = np.eye(3) if q is None else spun(q); t = r @ t + N[k].get('translation', (0, 0, 0)); turned_ = r @ turned_; k = up.get(k)
+            M[i, :3, :3] = turned_; M[i, 3, :3] = -turned_.T @ t          # laid down column by column: of a turn that is the turn itself, of its inverse the same turn over again
         J.append(dict(bufferView=add(M.tobytes()), componentType=5126, count=len(M), type='MAT4')); s['inverseBindMatrices'] = len(J) - 1
     j['bufferViews'] = views
     if not j['extensions']: del j['extensions']

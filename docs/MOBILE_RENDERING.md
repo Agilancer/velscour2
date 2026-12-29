@@ -62,6 +62,26 @@ Resting the indirect draws did not cure WebGPU there. Under WebGL2 the script is
 
 **What `?bench` said on the phone, and it was not what was expected.** A whole picture held still: WebGL2 high 770 × 1288 **5.7 ms** (scene 3.2, grade 0.6, fog 0.3, bloom 0.2), WebGPU low 506 × 846 **3.4 ms**. The same minute, playing: WebGL2 high 22 to 29 pictures a second, median interval 33 to 42 ms, script 6 to 10 ms on average and 68 to 92 at worst. So neither the card nor the drawing holds the phone back: twenty and more milliseconds of every picture are spent outside both, and the pixel budgets argued over above were never the matter. (The WebGL2 table was taken over a dark picture and may flatter; the WebGPU one was not.) What is left: the world's own step in a fight, and the browser laying out and painting the interface. `?bench` now has a second table to say which: the game plays on, four seconds at a time, as it is, with the interface hidden, with the interface not written, with the world held, with nothing drawn, and at half the width; for each the pictures a second, the median interval, and the milliseconds of world, drawing, interface and `after` (how long the page was held after its own work: layout, paint, or a card that is behind).
 
+**The second table, from a cool phone** (WebGL2 high, 770 × 1288, the evening of the same day):
+
+| As it plays, 4 s each | a second | median | world | drawing | interface | after |
+|---|---:|---:|---:|---:|---:|---:|
+| as it plays | 52.5 | 18 | 1.2 | 2.2 | 0.6 | 6.8 |
+| interface hidden | 59.2 | 17 | 2.3 | 2.1 | 0.1 | 6.3 |
+| interface not written | 59.0 | 17 | 1.9 | 2.1 | 0.0 | 6.9 |
+| world held still | 59.5 | 17 | 0.0 | 1.8 | 0.2 | 7.3 |
+| nothing drawn | 60.0 | 17 | 1.2 | 0.0 | 0.4 | 0.8 |
+| half as wide | 37.2 | 25 | 1.8 | 2.9 | 0.7 | 14.5 |
+
+and held still: the whole picture 7.3 ms, the scene 4.9, **the scene with plain surfaces 0.7, the scene with nobody in it 0.8**. What this says:
+
+- `after` is the card: 6.8 ms with a picture, 0.8 without. Script is 4 ms. Together 11 of 16.7: sixty is reached with little to spare, and a fight (script 10 ms that afternoon) or a warm phone goes over. The 22 to 29 of the afternoon were measured after forty minutes of measuring; the phone was not asked how warm it was.
+- Interface and world are not the matter: without either the rate is the same within what four seconds can tell.
+- **The bodies are.** Everything that is not somebody costs 0.8 ms; the people in the picture cost 4.1. They are few pixels. Counted here: no extra pass, no change of target, three texture uploads. What they have that the world has not: a shader that can `discard` (for somebody who goes: `uGone`), both faces drawn, and triangles smaller than a pixel. A card that sorts out what is hidden before it shades cannot do so for a shader that may discard, and shades every layer.
+- Half as wide was slower (37 a second, `after` 14.5 ms). One reading, the last of six, and not understood. It agrees with WebGPU at 211 × 353 that afternoon: **a smaller picture does not help this phone, and Auto's shrinking may harm it.** Open.
+
+**Done about the bodies:** the `discard` is in the shader only while somebody goes (`Gone` in `surface.js`: the uniform sets the word GONE on its materials when it leaves nought). `?bench` has a row with the old shader (`scene, bodies may discard`) beside the new, so the phone says whether this was it. In software both cost the same, as they must. WebGPU's twin keeps its discard: no phone draws with it. The first time a kind of body goes, its second program is built then (two for a hero's six materials, measured here): a hole of unknown length on a phone, once for each kind.
+
 What changed:
 
 - **One sample a pixel on phones.** WebGPU knows one sample or four, so mid and high drew the scene and the outline mask at four, and mist, lines and grade read a multisampled depth. A card that shades by tiles resolves colour inside the tile, but depth that is read later must be stored for every sample ([Apple on tile memory and store actions](https://developer.apple.com/documentation/metal/tailor-your-apps-for-apple-gpus-and-tile-based-deferred-rendering)). The grade now smooths edges along their own direction with eight taps, after the method of FXAA, and sharpens what is no edge (`AA` in `post.js`, `X.aa` in `gpu/post.js`, `SHARP`). Desktop keeps its samples.

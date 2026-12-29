@@ -1022,7 +1022,7 @@ export const DEEDS = {
 "wizard.0.2":0.81,
 "wizard.0.3":0.72,
 "wizard.0.4":0.65,
-"wizard.0.5":1.77,
+"wizard.0.5":0.68,
 "wizard.0.6":0.95,
 "wizard.0.7":0.65,
 "wizard.0.8":1.22,

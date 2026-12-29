@@ -34,7 +34,7 @@ const { open } = require('./lib'), a = Object.fromEntries(process.argv.slice(2).
     ok(!(await T(() => V.over)), 'never two voices at once');
   }
   if (on('hall')) {
-    await P.evaluate(() => localStorage.clear()); await P.goto(`${o.url}?q=low`); await P.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 90000 }); for (let i = 0; i < 40 && !(await P.evaluate(() => APP.inHall)); i++) { await P.mouse.click(195, 420); await P.waitForTimeout(500); }
+    await P.evaluate(() => localStorage.clear()); await P.goto(`${o.url}?q=low`); await P.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 90000 }); await P.tap('#boot [data-mode=new]'); await P.waitForFunction(() => APP.inHall);
     await P.evaluate(() => { APP.speaker.log = []; window.CUT = 0; const A = APP.audio, L = A.line.bind(A); A.line = (b) => { const q = L(b); if (q) { const s = q.stop; q.stop = () => { if (A.ac.currentTime < q.end) CUT++; s(); }; } return q; }; }); const said = () => P.evaluate(() => APP.speaker.log.map((q) => q.f.split('/').pop())), until = async (f, s) => { for (let i = 0; i < s * 10; i++) { const L = await said(); if (f(L)) return L; await P.waitForTimeout(100); } return said(); };
     await P.evaluate(() => APP.choose('monk')); let L = await until((q) => q.length > 0, 15); ok(L.join() === 'monk_01_select.mp3', `chosen: ${L}`); await P.evaluate(() => APP.choose('wizard')); L = await until((q) => q.length > 1, 15); ok(L[1] === 'wizard_01_select.mp3' && (await P.evaluate(() => CUT)) <= 1, `and the next: ${L[1]}`); await P.evaluate(() => { APP.enter(); }); L = await until((q) => q.length > 2, 25); ok(L[2] === 'wizard_16_town.mp3', `in the Hollow: ${L[2]}`);
   }

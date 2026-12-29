@@ -23,21 +23,71 @@ h1, h2, h3 { font-family: Cinzel, serif; margin: 0; font-weight: 700; } .over { 
   background: radial-gradient(closest-side, rgba(4, 1, 1, .82), transparent);
   text-shadow: 0 2px 4px #000, 0 0 14px #000, 0 0 24px #7a0a06;
 }
-#boot.ready .bar { opacity: 0; }
-#boot.ready span { animation: breathe 2.4s ease-in-out infinite; }
-@keyframes breathe { 50% { opacity: .78; } }
-#boot.ready span::before, #boot.ready span::after {
-  content: ''; width: clamp(26px, 16vw, 118px); height: 24px;
-  background: url(../assets/ui/frame/rule.webp) left center / 250% auto no-repeat;
-  mask-image: linear-gradient(to right, #000 85%, transparent);
+#boot { transition-duration: .3s; }
+#boot.ready .foot { display: none; }
+#boot.flat .still {
+  position: absolute; inset: 6% 4% 24%;
+  background: url(../assets/ui/title/logo.webp) center / contain no-repeat;
 }
-#boot.ready span::after { transform: scaleX(-1); }
-@media (orientation: landscape) and (max-height: 520px) {
-  #boot .foot { bottom: max(5vh, var(--sb)); gap: 3px; }
-  #boot.ready .bar { display: none; }
-  #boot span { font-size: 16px; }
+#boot nav {
+  --height: clamp(48px, 9vh, 78px);
+  position: absolute; inset: auto var(--sr) max(3.3vh, calc(var(--sb) + 4px)) var(--sl);
+  display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3.4vw, 52px);
+  pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) { #boot.ready span { animation: none; } }
+#boot nav::before, #boot nav::after {
+  content: ''; width: min(13vw, 200px); height: 40px;
+  background: url(../assets/ui/frame/rule.webp) left center / 210% auto no-repeat;
+}
+#boot nav::after { transform: scaleX(-1); }
+#boot button {
+  pointer-events: auto; position: relative; width: clamp(186px, 23vw, 335px); height: var(--height);
+  flex: none; border: 8px solid transparent;
+  border-image: url(../assets/ui/frame/chip.webp) 9 fill / 8px;
+  filter: drop-shadow(0 4px 6px #000); transition: transform .15s, filter .15s;
+}
+#boot button.recommended, #boot button:focus-visible {
+  border-image: url(../assets/ui/frame/btn.webp) 20 fill / 15px;
+}
+#boot button::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 130%, #96040060, transparent 65%), linear-gradient(#0d0100aa, #09000050 40%, #110000c9);
+  box-shadow: inset 0 0 8px #110100;
+}
+#boot button b {
+  display: inline-block; position: relative; font: 700 clamp(20px, min(2.5vw, 5.4vh), 36px)/1.08 Cinzel, serif;
+  text-transform: uppercase; color: var(--bone);
+  background: linear-gradient(175deg, #b1876b 2%, #fff5d8 28%, #efd4b5 48%, #c59273 66%, #ffdfb3 80%, #b44a30 95%);
+  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 #75110b) drop-shadow(0 2px 0 #380300) drop-shadow(0 1px 2px #000);
+}
+#boot button b::before, #boot button b::after {
+  content: ''; width: .41em; height: .41em; position: absolute; top: 32%; left: -.92em;
+  transform: rotate(45deg); background: linear-gradient(120deg, #fdd597, #943927 48%, #4f100a 56%, #efb95e);
+  box-shadow: 0 0 0 1px #190804, inset 0 0 0 1px #c0966a;
+}
+#boot button b::after { left: auto; right: -.92em; }
+@media (hover: hover) {
+  #boot button:hover { filter: brightness(1.32) drop-shadow(0 0 10px #9e170e); transform: translateY(-2px); }
+}
+#boot button:active { transform: scale(.96); }
+@media (orientation: portrait) {
+  #boot nav { flex-direction: column; --height: clamp(50px, 7vh, 72px); gap: 10px; bottom: max(9vh, calc(var(--sb) + 8px)); }
+  #boot nav::before, #boot nav::after { display: none; }
+  #boot button { width: min(68vw, 312px); }
+  #boot button b { font-size: clamp(19px, 6vw, 29px); }
+}
+@media (max-height: 520px), (orientation: portrait) and (min-aspect-ratio: 7/10) {
+  #boot nav { flex-direction: row; bottom: max(2vh, var(--sb)); gap: 10px; --height: 46px; }
+  #boot button { width: min(44vw, 212px); }
+  #boot button b { font-size: clamp(14px, 3.6vw, 21px); }
+  #boot nav::before, #boot nav::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #boot, #boot button, #boot canvas { transition: none; }
+}
+#save-warning { position: fixed; top: var(--st); left: 50%; transform: translateX(-50%); z-index: 15; padding: 3px 9px; font-size: 15px; width: max-content; max-width: 96vw; background: #300908; pointer-events: none; text-align: center; }
+
 
 /* one picture for each kind of iron */
 kbd { display: none; position: absolute; z-index: 2; left: -5px; top: -5px; min-width: 17px; height: 17px; padding: 0 4px; font: 700 11px/15px Cinzel, serif; text-align: center; color: var(--bone); background: #160c08; border: 1px solid #a9702f; border-radius: 3px; } @media (hover: hover) and (pointer: fine) { kbd { display: block; } }

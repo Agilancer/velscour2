@@ -1,4 +1,43 @@
-// The way in, as a player meets it: the title while loading, the tap, the hall. node tools/tests/title.js [w] [h] [touch]
+// node tools/tests/title.js [width] [height] [touch]
 const { open, OUT } = require('./lib.js');
-(async () => { const [w = 1280, h = 720, touch] = process.argv.slice(2), o = await open({ viewport: { width: +w, height: +h }, touch: !!touch, dpr: touch ? 2 : 1 }), P = o.page, t0 = Date.now(), pic = (n) => P.screenshot({ path: `${OUT}/title_${w}_${n}.png` }); await P.goto(`${o.url}?q=${touch ? 'low' : 'mid'}&seed=3`); await P.waitForFunction('window.APP?.title?.ready', null, { timeout: 60000 }); const t1 = Date.now(); await P.waitForFunction('window.READY || window.FAILED', null, { timeout: 90000 }); const t2 = Date.now(); await P.waitForTimeout(700); await pic('front'); const says = await P.evaluate(() => document.querySelector('#boot span').textContent); await (touch ? P.touchscreen.tap(w / 2, h / 2) : P.mouse.click(w / 2, h / 2)); await P.waitForFunction('!document.querySelector("#hall").hidden && !document.querySelector("#boot")', null, { timeout: 30000 }); await P.waitForTimeout(1200); await pic('hall'); const two = await P.evaluate(() => [document.title, /\bII\b/.test(document.body.innerText)]);
-  console.log(JSON.stringify({ size: `${w}x${h}`, titleAt: t1 - t0, readyAt: t2 - t0, says, doc: two[0], anyII: two[1], errors: o.errors.length })); await o.close(); process.exit(o.errors.length || two[1] ? 1 : 0); })().catch((e) => { console.log('FAILED', e.message); process.exit(1); });
+const assert = require('node:assert/strict');
+(async () => {
+  const [w = 1280, h = 720, touch] = process.argv.slice(2);
+  const o = await open({ viewport: { width: +w, height: +h }, touch: !!touch, dpr: touch ? 2 : 1 }), p = o.page;
+  const shot = n => p.screenshot({ path: `${OUT}/title_${w}_${n}.png` });
+  const press = s => touch ? p.tap(s) : p.click(s);
+  const tap = (x, y) => touch ? p.touchscreen.tap(x, y) : p.mouse.click(x, y);
+  p.setDefaultTimeout(120000);
+  try {
+    await p.goto(`${o.url}?q=${touch ? 'low' : 'mid'}&seed=3`);
+    await p.waitForFunction(() => window.READY && APP.title?.ready);
+    await p.waitForTimeout(700);
+    await shot('front');
+    assert.deepEqual(await p.locator('#boot button').allTextContents(), ['New Game', 'Continue']);
+    await p.evaluate(() => {
+      window.hits = [];
+      const title = APP.title, surge = title.surge.bind(title);
+      title.surge = (x, y) => { hits.push(x); surge(x, y); };
+      const play = APP.audio.play.bind(APP.audio);
+      window.squishes = 0;
+      APP.audio.play = (name, ...args) => { if (name === 'gib') window.squishes++; return play(name, ...args); };
+    });
+    await tap(w * .1, h * .3); await tap(w * .9, h * .6);
+    await p.waitForFunction(() => squishes === 2);
+    assert(await p.evaluate(() => hits[0] < 0 && hits[1] > 0 && !APP.inHall));
+    await press('#boot [data-mode=load] b');
+    await p.waitForFunction(() => APP.inHall && !document.querySelector('#boot'));
+    assert(await p.evaluate(() => hits.length === 2 && squishes === 2 && !APP.gallery.ids.length));
+    await press('#hall .descend');
+    assert.equal(await p.locator('.twenty button').count(), 20);
+    await p.waitForTimeout(1200);
+    await shot('hall');
+    await press('#hall .return');
+    await p.waitForFunction(() => APP.title?.ready);
+    await press('#boot [data-mode=new] b');
+    await p.waitForFunction(() => APP.inHall && !document.querySelector('#boot'));
+    assert(await p.evaluate(() => APP.gallery.mode === 'new' && squishes === 2 && !APP.releaseTitle));
+    assert.deepEqual(o.errors, []);
+    console.log('ok', w, h, 'directional taps, sound, both menu paths and return');
+  } finally { await o.close(); }
+})().catch(e => { console.error(e); process.exit(1); });

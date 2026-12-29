@@ -1,4 +1,5 @@
 // The quests on the glass (src/quest): who is speaking, what is asked, the letter in one's hand, the one line that says what one is about, the marks over heads, and the book of everything that was promised, done and written down.
+import { painted } from './paint.js';
 import { BOOK } from '../quest/books.js';
 import { tales, all, now, need, nameOf, fill, playable, drop, told, atOf } from '../quest/ledger.js';
 import { PLACES, open as reached } from '../data/places.js';
@@ -96,8 +97,13 @@ export const QuestHud = {
 /** What stands on a sheet of paper: what was asked, who asked, and under it, in another ink, what they were told. A contract has more hands than two. */
 let STROKE = () => '';
 const sheet = (L) => `<p>${esc(L.text)}</p>${L.from ? `<em>${esc(nameOf(L.from) || L.from)}</em>` : ''}${L.back ? `<p class="back">${esc(L.back)}</p>` : ''}${L.own ? `<p class="own">${esc(L.own)}</p>` : ''}${L.mine && STROKE() ? `<svg class="mine" viewBox="0 0 100 60"><path d="${esc(STROKE())}"/></svg>` : ''}${L.coal ? `<p class="coal">${esc(L.coal)}</p>` : ''}${L.more ? `<p class="back">${esc(L.more)}</p>` : ''}`;
-/** Over a head: a nail of bone, gold for the long line, with a drop under it; a ring for where one is going. */
+/** Keep the original projected anchor and the quest's hit area. */
 function mark9(x, X, Y, k, m) {
-  const c = m.long ? '#ffb52e' : m.foe ? '#ff8a5a' : '#fff0cc'; x.save(); x.translate(X, Y); x.scale(k, k); x.shadowColor = 'rgba(0,0,0,.95)'; x.shadowBlur = 7; x.lineWidth = 5; x.strokeStyle = '#120805'; x.lineJoin = 'round'; x.fillStyle = c; x.beginPath(); if (m.ask) { x.moveTo(-4.6, -25); x.quadraticCurveTo(0, -28.5, 4.6, -25); x.lineTo(1.8, -8.5); x.quadraticCurveTo(0, -7, -1.8, -8.5); x.closePath(); x.moveTo(3.1, -1.2); x.arc(0, -1.2, 3.1, 0, 7); } else { x.moveTo(0, -20); x.lineTo(7.5, -10.5); x.lineTo(0, 0); x.lineTo(-7.5, -10.5); x.closePath(); } x.stroke(); x.shadowBlur = 0; x.fill(); if (!m.ask) { x.fillStyle = '#1a0c07'; x.beginPath(); x.arc(0, -10.4, 2.2, 0, 7); x.fill(); } x.restore();
+  x.save();
+  x.translate(X, Y); x.scale(k, k);
+  x.shadowColor = '#100803'; x.shadowBlur = 4;
+  const gem = m.long ? 'gold' : m.foe ? 'foe' : 'quest';
+  painted(x, m.ask ? 'ask' : gem, 0, m.ask ? -12 : -10, m.ask ? 34 : 27);
+  x.restore();
 }
 void NIB;

@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**28 December, painted effects.** `src/game/afflictions.js` reads the active timers and stamps the artwork into the existing particle batch. LAN appends one visual bit mask per pose. Keep the bit order stable. `assets/ui/vigil.webp` supplies the interactive cues. The Elder Hearth and the ending fetch their textures only for those scenes.
+
 **Watchers.** The first module in `index.html` starts the eyes on the logo canvas while the game imports. In `src/ui/front.js` the title loads in parallel with the home. It takes over the renderer after the eyes fade. Keep both readiness checks and the direct entry bypass. Run `node tools/tests/watchers.js` for both loading orders, pointer input, rotation, disposal and fallback.
 
 **28 December, tablets.** Auto now scales the capped backing size, measures active play and can recover full resolution. WebGPU batches bloom and shares skeleton data for lamp shadows. Both renderers reuse lighting data and skip depth work on permanent outlines. See [the tablet checks](MOBILE_RENDERING.md#tablet-and-phone-changes).
@@ -462,6 +464,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Crowded fights.** A frame has 192 extra spaces for attached paintings. Excess signs wait until space is free. Conditions and damage continue independently. Older hosts send no visual mask, so a guest cannot reconstruct their afflictions.
+
 - Watchers were checked in Chromium with software WebGL and emulated phone layouts. Physical iOS frame pacing and memory still need a device check.
 
 **Tablet performance.** The tablet run uses Chromium software graphics. Sustained FPS, Safari device pressure and thermal behaviour on an iPad Air 5 still need a physical run. Auto can soften the 3D image under load. Fixed quality stays fixed.
@@ -614,6 +618,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**Combat art checks.** Run `node tools/tests/afflictions.mjs` and `node tools/tests/accents.mjs`. See [the visual checks](critics/painted_effects.md) for both renderers. Check pale floors and dark corridors, stacked effects, a tall phone beside the right controls and a wide screen. Miss a heartbeat on purpose to check the skull against a successful heart.
 
 - **28 December 2026, the watchers.** The first game's pairs, stack, clutch and single eye now use two instanced meshes. After the first review, the lids gained smooth normals, upper-lid tracking and a narrower glint. All three [second round](critics/watchers/round2/artist.md) scores were 8.5.
 

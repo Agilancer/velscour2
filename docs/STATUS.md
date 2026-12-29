@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**Painted combat effects.** Fire, poison and bleeding move with the victim. Ice and chains bind the feet. A single sign at the shoulder shows the most urgent curse or loss of control. The Hand, finishing blow, parry, revival beats, souls, quest markers, siege controls and airship controls have new artwork.
+
 The [watchers](critics/watchers/round2/artist.md) from the first game's title follow the pointer or finger during startup. The eyes and the title share a canvas. Direct play and returning from the hall skip the intro.
 
 | Watchers | Artist | Animator | Technical art |

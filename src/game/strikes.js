@@ -52,7 +52,15 @@ export const STRIKES = {
   /** Round and round, and towards you. */
   whirl: { warn(f, S, lead) { spot(f, f.x, f.z, S.r * f.scale, lead); }, go(f, S, H, t) { const G = f.G; let e = 1, y = f.yaw; f.busy = Math.max(f.busy, S.dur + .3); f.aim = false; G.during(S.dur, (dt) => { if (!live(f)) return; const a = at(f, t), v = S.v || 3.4; G.nav.move(f, Math.sin(a) * v * dt, Math.cos(a) * v * dt); y += dt * 15; f.yaw = y; if ((e += dt) > .28) { e = 0; G.sound('whoosh', f.x, f.z, .7); G.vfx.slash(f.x, f.z, y, S.r * f.scale, S.el || 'phys', 1, .8); G.circle(f, f.x, f.z, S.r * f.scale, (u) => G.hurt(u, H(.42, { knock: 1.5, m: { bleed: true } }), u.x - f.x, u.z - f.z)); } }, () => { f.yaw = at(f, t); }); } },
   /** You carry it for two seconds. Then it opens. */
-  curse: { warn(f, S) { f.G.sound('curse', f.x, f.z, .7); }, go(f, S, H, t) { const G = f.G, el = S.el || 'shadow', wait = S.wait || 2; const m = G.fx.m.add({ type: S.mark ?? M.star, x: t.x, z: t.z, r: 1.3, c: EL[el].c, life: wait, fin: .2 }); G.during(wait - .65, (dt) => { if (m) { m.x = t.x; m.z = t.z; } if (Math.random() < dt * 14) G.fx.p.one({ x: t.x + rnd(-.4, .4), y: rnd(.2, 2), z: t.z + rnd(-.4, .4), vy: 1.4, s: .12, c: EL[el].c, a: .8, life: .5, t: S.t || T.rune }); }, () => { const x = t.x, z = t.z; spot(f, x, z, S.r || 2.1, .65); G.after(.65, () => boom(f, H, x, z, S.r || 2.1, el, 1.2, { m: S.m || {} })); }); } },
+  curse: { warn(f, S) { f.G.sound('curse', f.x, f.z, .7); }, go(f, S, H, t) { const G = f.G, el = S.el || 'shadow', wait = S.wait || 2; const m = G.fx.m.add({ type: S.mark ?? M.star, x: t.x, z: t.z, r: 1.3, c: EL[el].c, life: wait, fin: .2 }); let next = 0;
+    G.during(wait - .65, (dt, time) => {
+      if (m) { m.x = t.x; m.z = t.z; }
+      if (t.dead || (next -= dt) > 0) return;
+      next = .16;
+      const a = time * 5;
+      G.fx.p.one({ x: t.x + .54 * Math.cos(a), y: (t.y || 0) + .38, z: t.z + .54 * Math.sin(a), vy: 1.5,
+        s: .22, s1: .12, c: EL[el].c, a: .82, life: .62, rot: 0, t: S.t ?? T.rune });
+    }, () => { const x = t.x, z = t.z; spot(f, x, z, S.r || 2.1, .65); G.after(.65, () => boom(f, H, x, z, S.r || 2.1, el, 1.2, { m: S.m || {} })); }); } },
   /** Behind a stone. Go round it, or go through it. */
   guard: { warn() {}, go(f, S) { const G = f.G; f.amp = -(S.k || 75); f.busy = Math.max(f.busy, S.dur); G.sound('block', f.x, f.z, 1); G.fx.m.add({ type: M.ring, x: f.x, z: f.z, y: .8, r: 1.6, c: [1.4, 1.1, .7], life: .4 }); G.during(S.dur, () => { if (f.tgt && live(f)) f.turn(at(f, f.tgt), .06); }, () => { f.amp = 0; }); } },
   /** A mouthful of it, held on you as long as the lungs last. */

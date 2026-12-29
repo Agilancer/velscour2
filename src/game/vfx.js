@@ -14,7 +14,7 @@ export class Vfx {
 
   /** Something lands on a body. dx dz: where it was going. */
   impact(x, y, z, el, dx = 0, dz = 0, k = 1) {
-    const e = EL[el]; this.p.burst(x, y, z, { n: 7 * k, dir: [dx * .8, .5, dz * .8], cone: .9, v: [2, 7], s: [.02, .05], c: e.c, life: [.15, .4], t: el === 'phys' ? T.spark : T.ember, g: 9, d: 2, st: .10, land: 3 }); this.p.one({ x, y, z, s: .12 * k, s1: .55 * k, c: mul(e.c, .7), a: .8, life: .13, t: T.flare }); if (el !== 'phys') { this.p.burst(x, y, z, { n: 4 * k, v: [.4, 1.6], s: [.06, .14], s1: .02, c: mul(e.c, .8), life: [.25, .6], t: e.t, spin: 5, d: 3 }); this.light(x, y, z, el, 9 * k, 3.2, .14); }
+    const e = EL[el]; this.p.burst(x, y, z, { n: 7 * k, dir: [dx * .8, .5, dz * .8], cone: .9, v: [2, 7], s: [.02, .05], c: e.c, life: [.15, .4], t: el === 'phys' ? T.spark : T.ember, g: 9, d: 2, st: .10, land: 3 }); this.p.one({ x, y, z, s: .12 * k, s1: .55 * k, c: mul(e.c, .7), a: .8, life: .13, t: el === 'phys' ? T.sweep : T.flare, rot: Math.atan2(dx - dz, dx + dz) }); if (el !== 'phys') { this.p.burst(x, y, z, { n: 4 * k, v: [.4, 1.6], s: [.06, .14], s1: .02, c: mul(e.c, .8), life: [.25, .6], t: e.t, spin: 5, d: 3 }); this.light(x, y, z, el, 9 * k, 3.2, .14); }
   }
   /** Blood, the way the blow went. */
   bleed(x, y, z, dx, dz, k = 1) {
@@ -63,5 +63,13 @@ export class Vfx {
   }
   /** A person gathers power. */
   gather(x, y, z, el, k = 1) { const e = EL[el]; for (let i = 0; i < 9 * k; i++) { const a = rnd(0, TAU), d = rnd(.5, 1.2), h = rnd(-.5, .8); this.p.one({ x: x + Math.cos(a) * d, y: y + h, z: z + Math.sin(a) * d, vx: -Math.cos(a) * d * 3.6, vy: -h * 3.6, vz: -Math.sin(a) * d * 3.6, s: rnd(.03, .08), c: e.c, life: .27, t: T.ember, st: .08, weak: true }); } this.light(x, y, z, el, 12 * k, 4, .3); }
-  heal(u) { this.p.burst(u.x, .4, u.z, { n: 14, flat: true, r: [.2, .7], h: [0, 1], v: .1, vy: [.8, 2.2], s: [.05, .11], c: [1.2, 3, .9], life: [.6, 1.2], t: T.cross, rot: 0 }); this.light(u.x, 1, u.z, 'poison', 10, 4, .5); }
+  heal(u) {
+    const y = (u.y || 0) + .38, c = [.62, 1.85, .76];
+    for (let i = 0; i < 3; i++) {
+      const a = i * TAU / 3, x = Math.cos(a), z = Math.sin(a);
+      this.p.one({ x: u.x + .48 * x, y, z: u.z + .48 * z, vx: -.35 * x, vy: 1.28 + .24 * i, vz: -.35 * z,
+        s: .21, s1: .12, c, life: .8, t: T.cross, rot: 0 });
+    }
+    this.light(u.x, y + .62, u.z, 'poison', 10, 4, .5);
+  }
 }

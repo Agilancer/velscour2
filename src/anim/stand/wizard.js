@@ -4,7 +4,7 @@ export default {
     on: 'R', over: .68, boots: { R: [11, -5, 24], L: [15, 13, 12] },
     hips: [0, -10, -7], chest: [4, 6, 5], head: [6, -4, -2],
     aL: [.20, -.97, .16], fL: [-.44, -.02, .90], hL: [-.22, .16, .96],
-    aR: [0.46, -0.88, 0.1], fR: [0.8, -0.1, 0.59], hR: [-0.08, 0.99, 0.04],
+    aR: [.32, -.94, .12], fR: [.60, -.12, .79], hR: [-.05, .99, .05],
     then: { every: [6.5, 1.8, 3.8, 1.9], over: .63, hips: [0, -7, -5], chest: [6, 9, 3], head: [13, 4, 1] },
   },
   // staff and book are on his back: an old man on his way through a library, the hands before the belt, one in the other

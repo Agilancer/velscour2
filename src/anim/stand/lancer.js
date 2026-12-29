@@ -3,10 +3,10 @@
 export default {
   armed: {
     on: 'R', over: .67, boots: { R: [13, -11, 25], L: [14, 14, 9] },
-    hips: [0, -14, -7], chest: [0, -27, 5], head: [2, -3, -1],
-    aL: [0.48, -0.87, 0.1], fL: [0.1, -0.93, 0.35], sh: [50, -3, -6],
+    hips: [0, -14, -6], chest: [0, -27, 1], head: [2, -3, 0],
+    aL: [.36, -.92, .12], fL: [.08, -.93, .36], sh: [55, -3, -6],
     aR: [0.3, -0.84, -0.45], fR: [0.08, -0.28, 0.95], hR: [0.12, 0.24, 0.96],
-    then: { every: [6.4, 1.6, 3.2, 1.8], over: .63, hips: [0, -12, -5], chest: [1, -24, 3], head: [2, 5, 1] },
+    then: { every: [6.4, 1.6, 3.2, 1.8], over: .63, hips: [0, -12, -5], chest: [1, -24, -1], head: [2, 5, 1] },
   },
   // relieved of the watch: door on the back, and one leg may rest. The left fist is set on the hip, the other arm hangs
   peace: {

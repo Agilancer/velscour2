@@ -6,6 +6,13 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 **Painted combat effects.** Fire, poison and bleeding move with the victim. Ice and chains bind the feet. A single sign at the shoulder shows the most urgent curse or loss of control. The Hand, finishing blow, parry, revival beats, souls, quest markers, siege controls and airship controls have new artwork.
 
+The [watchers](critics/watchers/round2/artist.md) from the first game's title follow the pointer or finger during startup. The eyes and the title share a canvas. Direct play and returning from the hall skip the intro.
+
+| Watchers | Artist | Animator | Technical art |
+|---|---|---|---|
+| Round 1 | [7.5 REJECT](critics/watchers/round1/artist.md) | [8 APPROVE](critics/watchers/round1/animator.md) | [8 APPROVE](critics/watchers/round1/techart.md) |
+| Round 2 | [8.5 APPROVE](critics/watchers/round2/artist.md) | [8.5 APPROVE](critics/watchers/round2/animator.md) | [8.5 APPROVE](critics/watchers/round2/techart.md) |
+
 **[Tablet and phone rendering](MOBILE_RENDERING.md#tablet-and-phone-changes)** uses the actual capped size for Auto. Fixed presets keep their backing sizes. WebGPU batches bloom, and WebGL2 skips redundant filter clears. A failed WebGPU start can hand off to WebGL2 even with storage blocked. The software renderer checks do not establish iPad FPS.
 
 **[LAN co-op](LAN.md)** supports one-click desktop hosting and seven guests. Join by code, QR invite or automatic discovery. Mobile shows joining only. Guests retain XP and gold, with the host leading the campaign. Encrypted character transfers and resource caching controls are on the title screen. Physical Wi-Fi and scripted encounter coverage remain to be checked.

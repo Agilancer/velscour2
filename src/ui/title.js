@@ -188,8 +188,8 @@ function reliquary() {
 
 export class Title {
   /** `alpha`: no backdrop and no floor, for taking pictures of the logo on its own. */
-  constructor(canvas, { base = '', low = false, noise = null, alpha = false, dpr = 0 } = {}) {
-    this.maps = new Set(); this.base = base; this.low = low; this.alpha = alpha; this.t = 0; this.gush = 0; this.look = { x: 0, y: 0, t: 0 }; this.canvas = canvas; const R = this.R = new THREE.WebGLRenderer({ canvas, antialias: !low || alpha, alpha, powerPreference: 'high-performance', preserveDrawingBuffer: alpha }); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.04; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; this.dpr = dpr || Math.min(devicePixelRatio || 1, low ? 1.35 : 2);
+  constructor(canvas, { base = '', low = false, noise = null, alpha = false, dpr = 0, renderer = null } = {}) {
+    this.maps = new Set(); this.base = base; this.low = low; this.alpha = alpha; this.t = 0; this.gush = 0; this.look = { x: 0, y: 0, t: 0 }; this.canvas = canvas; const R = this.R = renderer || new THREE.WebGLRenderer({ canvas, antialias: !low || alpha, alpha, powerPreference: 'high-performance', preserveDrawingBuffer: alpha }); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.04; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; this.dpr = dpr || Math.min(devicePixelRatio || 1, low ? 1.35 : 2);
     this.noise = noise ? null : mist();
     this.U = { tN: { value: noise || this.noise }, tR: { value: null }, tK: { value: null }, uBox: { value: new THREE.Vector4() }, uT: { value: 0 }, uGush: { value: 0 }, uBeat: { value: 0 }, uNM: { value: new THREE.Matrix3() }, uA: { value: 1 }, uH: { value: .4 }, uWater: { value: .2 }, uSky: { value: 0 }, tSky: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, tF: { value: null }, tFi: { value: null }, uHt: { value: new V3() }, uFs: { value: 0 }, uMir: { value: 0 }, uAM: { value: Array.from({ length: 6 }, () => new THREE.Matrix4()) }, uSw: { value: [new V3(), new V3()] }, uGr: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uPx: { value: .004 }, uBig: { value: new THREE.Vector2(1, 0) }, uPt: { value: Array.from({ length: 7 }, () => new THREE.Vector4()) }, uPv: { value: Array.from({ length: 7 }, () => new THREE.Vector2()) } }; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(24, 1, 1, 80); this.G = new THREE.Group(); this.S.add(this.G);
     const E = new THREE.Scene(), card = (c, k, w, h, ...p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: 2 })); m.position.set(...p); m.lookAt(0, 0, 0); E.add(m); }; E.add(new THREE.Mesh(new THREE.SphereGeometry(20, 16, 10), new THREE.MeshBasicMaterial({ color: '#0a0506', side: 1 }))); card('#cfdcff', 7, 7, 3, -6, 9, 5); card('#ffd2a0', 5, 3, 6, 9, 3, 6); card('#ff2a10', 2, 14, 2, 0, -8, 5); card('#8fa8ff', 3, 2, 8, -11, 0, -2); card('#ffffff', 5, 1.2, 1.2, 2, 6, 9); const pm = new THREE.PMREMGenerator(R); this.env = pm.fromScene(E, .02, .1, 100, { size: low ? 64 : 128 }); this.S.environment = this.env.texture; E.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); this.S.environmentIntensity = .62; pm.dispose();
@@ -220,7 +220,7 @@ export class Title {
       this.U.uSky.value = 1;
     } catch { /* The procedural fog also works offline without a painting. */ }
   }
-  async load() {
+  async load({ deferSize = false } = {}) {
     const painting = this.backdrop(this.canvas.clientWidth < this.canvas.clientHeight);
     const B = this.base + 'assets/ui/title/', tex = async (u, c) => {
       const im = await bitmap(await (await fetch(B + u)).blob(), this.low ? (u.startsWith('logo') ? 1024 : 640) : 0);
@@ -239,7 +239,7 @@ export class Title {
     // the blood: it hangs from the word, not in it, so it belongs to the scene
     this.floor = I.floor; this.bleed = new Bleed(this.S, I.drops, { floor: I.floor, low: this.low, U: this.U, R: this.R, pool: !this.alpha }); this.bleed.onDrop = (x, r) => this.onDrop?.(x, r); this.bleed.onLand = (x, y) => { if (Math.abs(x - I.eye[0]) < .26 && y > I.eye[1] && y < I.eye[1] + .4 && this.blink > .1) this.blink = .1; }; this.feed(I); this.collars();
     if (!this.alpha) this.world();
-    this.size();
+    if (!deferSize) this.size();
     await painting;
     if (!this.dead) this.ready = true;
     return this;

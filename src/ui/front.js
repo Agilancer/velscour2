@@ -8,22 +8,34 @@ export function front(app, boot, low, returning) {
   const canvas = boot.querySelector('canvas'), buttons = [...boot.querySelectorAll('button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let title, last = performance.now(), next = last, pending, finish, raf, started = false;
+  let watchers = canvas.watchers;
+  const firstVisit = !!watchers;
+  let loaded;
+  const titleReady = new Promise(ok => { loaded = ok; });
+  function stopWatchers() {
+    watchers?.dispose();
+    if (!title) watchers?.renderer.dispose();
+    watchers = canvas.watchers = null;
+  }
   function fallback() {
+    stopWatchers();
     canvas.hidden = true;
     boot.classList.add('flat');
     app.title = null;
     title?.dispose();
+    loaded();
   }
   try {
-    title = app.title = new Title(canvas, { low });
+    title = app.title = new Title(canvas, { low, renderer: watchers?.renderer });
     title.reduced = reduced;
     // The pool lip and moving arms must clear the controls after rotation.
     title.safeBottom = parseFloat(getComputedStyle(boot).getPropertyValue('--sb')) || 0;
     title.onDrop = x => Math.random() < .3 && app.audio.play('drip', .16, x * 1.5, 0);
     title.onBeat = () => app.audio.play('heart', .55);
-    title.load().then(() => {
+    title.load({ deferSize: firstVisit }).then(() => {
       if (app.title !== title) return;
-      canvas.classList.add('up');
+      if (!watchers) canvas.classList.add('up');
+      loaded();
       if (pending) title.surge(...pending);
     }).catch(() => { if (app.title === title) fallback(); });
     canvas.addEventListener('webglcontextlost', () => { if (app.title === title) fallback(); }, { once: true });
@@ -33,7 +45,7 @@ export function front(app, boot, low, returning) {
   function turn(now) {
     if (!title || app.title !== title) return;
     raf = requestAnimationFrame(turn);
-    if (!title.ready || document.hidden || app.recovering || app.failed) { next = last = now; return; }
+    if (watchers || !title.ready || document.hidden || app.recovering || app.failed) { next = last = now; return; }
     if (now + .5 < next) return;
     next = Math.max(next + period, now + .5);
     if (canvas.clientWidth !== title.w || canvas.clientHeight !== title.h) {
@@ -64,9 +76,9 @@ export function front(app, boot, low, returning) {
     if (ac?.state === 'suspended') ac.resume().then(squish).catch(() => {});
     else squish();
   }
-  boot.onpointermove = e => app.title?.watch(2 * e.clientX / innerWidth - 1, 1 - 2 * e.clientY / innerHeight);
+  boot.onpointermove = e => !watchers && app.title?.watch(2 * e.clientX / innerWidth - 1, 1 - 2 * e.clientY / innerHeight);
   boot.onpointerdown = e => {
-    if (e.button !== 0 || e.target.closest('button') || boot.inert) return;
+    if (!finish || e.button !== 0 || e.target.closest('button') || boot.inert) return;
     hit(2 * e.clientX / innerWidth - 1, 1 - 2 * e.clientY / innerHeight);
   };
   let index = returning ? 1 : 0;
@@ -100,7 +112,30 @@ export function front(app, boot, low, returning) {
       finish(mode);
       finish = null;
   }
-  return async () => {
+  return async onReady => {
+    // Loading the home and loading the title run in parallel. A warm cache
+    // can finish either one first. Only the very first visit has watchers.
+    if (firstVisit) {
+      await titleReady;
+      if (watchers && !reduced) {
+        const fade = { duration: 440, easing: 'ease-in', fill: 'forwards' };
+        const out = [canvas, boot.querySelector('.foot')].map(el => el.animate([{ opacity: 1 }, { opacity: 0 }], fade));
+        await Promise.allSettled(out.map(a => a.finished));
+        out.forEach(a => a.cancel());
+      }
+      stopWatchers();
+      if (app.title === title && title?.ready) {
+        // Paint the first frame before bringing the menu up over it.
+        try {
+          title.size();
+          title.update(0);
+          title.render();
+          canvas.style.transition = 'none';
+          canvas.classList.add('up');
+        } catch { fallback(); }
+      }
+      last = next = performance.now();
+    }
     boot.classList.add('ready');
     buttons[index].classList.add('recommended');
     boot.querySelector('nav').hidden = false;
@@ -111,6 +146,12 @@ export function front(app, boot, low, returning) {
       if (hit.a || hit.menu) buttons[index].click();
     };
     offer(app.roster,boot);
+    if (firstVisit && !reduced) {
+      for (const el of [boot.querySelector('nav'), canvas.hidden ? boot.querySelector('.still') : canvas]) {
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 850, easing: 'ease-out' });
+      }
+    }
+    onReady?.();
     const mode = await new Promise(ok => {
       finish = ok;
       const code=invitation();

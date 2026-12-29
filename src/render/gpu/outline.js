@@ -16,4 +16,4 @@ function kind(U, shy, cut, ms) {
   const vZ = varying(max(positionView.z, modelViewMatrix.mul(vec4(uB.xyz, 1)).z.add(e.z.mul(h.x)).add(uB.w.mul(.75).mul(modelViewMatrix.element(0).xyz.length()))), 'vZ'), tMap = cut && own('tMap', 'texture');
   k = { lift, frag: FS(shy, cut, ms)({ vZ, fc: screenCoordinate.xy, tDepth: node(U.tDepth), uC: own('uC', 'vec3'), uP: own('uP', 'vec4'), ...(cut ? { tMap, tMap_s: sampler(tMap), vU: uv() } : {}) }) }; KINDS.set(key, k); return k;
 }
-export function outline(U, shy, cut, ms) { const m = new T.NodeMaterial(), k = kind(U, shy, cut, ms); m.name = 'outline'; m.depthTest = m.depthWrite = false; m.side = T.DoubleSide; m.uniforms = U; m.setupPositionView = k.lift; m.fragmentNode = k.frag; return m; }
+export function outline(U, shy, cut, ms) { const m = new T.NodeMaterial(), k = kind(U, shy, cut, ms); m.name = 'outline'; m.side = T.DoubleSide; m.uniforms = U; m.setupPositionView = k.lift; m.fragmentNode = k.frag; return m; }

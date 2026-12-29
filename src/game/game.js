@@ -51,7 +51,7 @@ import { Vigil } from '../live/vigil.js';
 import { Wreck } from '../live/wreck.js';
 import { Quests } from '../quest/quests.js'; import { Waysides } from '../quest/wayside.js'; import { Grateful, fieldOf } from '../quest/grateful.js';
 
-const BOSSLINE = [1, .04, .3], GOLDLINE = [1, .78, .28], BONELINE = [1, .95, .80];
+const GOLDLINE = [1, .78, .28];
 
 const rnd = (a, b) => a + (b - a) * Math.random(), pick = (l) => l[(Math.random() * l.length) | 0], V = THREE.Vector3;
 const HURTBONE = ['chest', 'chest', 'spine', 'head', 'armL', 'armR', 'hips', 'thighL', 'thighR'];
@@ -64,8 +64,44 @@ export class Game {
   // ------------------------------------------------------------------------------------------- time
   /** Whoever the player wants a line round this frame (render/outline.js). */
   outlines(o) {
-    const h = this.hero, W = o.want, near = (u) => Math.abs(u.x - h.x) < 17 && Math.abs(u.z - h.z) < 17; if (!h?.body || this.pose) return; if (W.me && !h.dead) o.add('me', h.body.root); { const f = this.input.foe || (h.pick > .5 && h.tgt); if (f && !f.dead && f.body) o.mark(f.body.root, BONELINE); } if (W.pets) for (const a of this.allies) if (!a.gone && near(a)) o.add('pets', a.body.root); if (W.vermin && this.vigil.ready) this.vigil.outlines(o);
-    if (W.foes || W.elites) for (const f of this.foes) if (!f.dead && !f.asleep && near(f)) { const big = f.champion || f.F.boss; o.add(big ? 'elites' : 'foes', f.body.root, f.F.boss ? BOSSLINE : undefined); } if (W.loot) for (const l of this.loot.all) if (l.g && near(l)) { const q = RARITY[l.it.q || 0]; o.add('loot', l.g, l.it.gold ? GOLDLINE : (q.line ||= q.c.map((v) => v / Math.max(...q.c)))); }
+    const h = this.hero, W = o.want;
+    if (!h?.body || (this.pose && this.hud?.what !== 'shop')) return;
+    // The wardrobe already culls bodies against the camera. Distance from the hero and aggro can both exclude visible enemies.
+    if (W.characters) {
+      if (!h.dead) o.body('me', h.body);
+      for (const a of this.allies) if (!a.dead && !a.gone) o.body(a.team === 1 ? 'foes' : 'pets', a.body);
+      for (const f of this.foes) if (!f.dead) {
+        const kind = f.team === 0 ? 'pets' : f.champion || f.F.boss ? 'elites' : 'foes';
+        o.body(kind, f.body);
+        if (f.jock) o.body(kind, f.jock);
+      }
+      if (W.elites) {
+        // Before a guardian rises it can have a separate model. The Grateful use one body for many hit targets.
+        o.body('elites', this.lair?.sleeper);
+        o.body('elites', this.briars?.body);
+        o.body('elites', this.altar?.body);
+        if (this.lord?.mode === 'walk' || this.lord?.mode === 'fight') for (const b of this.lord.bodies) if (!b.gone) o.body('elites', b);
+        if (this.siege?.boss && !this.siege.boss.dead) {
+          if (!this.siege.inner?.off) o.body('elites', this.siege.inner);
+          if (!this.siege.shell?.gone) o.body('elites', this.siege.shell?.b);
+        }
+      }
+      if (W.folk) {
+        if (this.town) for (const p of this.town.all) o.body('folk', p.body);
+        if (this.quests) for (const p of this.quests.people.values()) if (!p.gone && !p.hidden) o.body('folk', p.body);
+        if (this.wayside) for (const w of this.wayside.all) for (const p of w.souls) if (!p.gone && !p.o.kind) o.body('folk', p.body);
+        if (this.siege) for (const p of this.siege.peopleOn) o.body('folk', p.b);
+        if (this.throne?.hold9) for (const p of this.throne.hold9) o.body('folk', p?.b);
+        if (this.throne?.on9) {
+          o.body('folk', this.throne.on9.vane);
+          o.body('folk', this.throne.on9.lis);
+        }
+        o.body('folk', this.ship?.guest?.b);
+        o.body('folk', this.vigil.wager.man?.b);
+      }
+    }
+    if (W.vermin && this.vigil.ready) this.vigil.outlines(o);
+    if (W.loot) for (const l of this.loot.all) if (l.g && Math.abs(l.x - h.x) < 17 && Math.abs(l.z - h.z) < 17) { const q = RARITY[l.it.q || 0]; o.add('loot', l.g, l.it.gold ? GOLDLINE : (q.line ||= q.c.map((v) => v / Math.max(...q.c)))); }
   }
   after(sec, fn) { if (sec <= 0) fn(); else this.jobs.push({ t: 0, dur: sec, done: fn }); }
   during(sec, fn, done) { this.jobs.push({ t: 0, dur: sec, fn, done }); }

@@ -33,6 +33,8 @@ export class Post {
     this.mDown = pass('down', 'uniform sampler2D t; uniform vec2 px; uniform float first; vec3 s(vec2 o){ vec3 c = texture2D(t, u + o * px).rgb; if (!(c.r + c.g + c.b < 1e5)) c = vec3(0.); c = max(vec3(0.), c); if (first > 0.) { float m = max(c.r, max(c.g, c.b)); c *= smoothstep(.55, 2.2, m); c /= 1. + max(0., m - 12.) * .08; } return c; } void main(){ vec3 a = s(vec2(-2.,2.)), b = s(vec2(0.,2.)), c = s(vec2(2.,2.)), d = s(vec2(-2.,0.)), e = s(vec2(0.)), f = s(vec2(2.,0.)), g = s(vec2(-2.)), h = s(vec2(0.,-2.)), i = s(vec2(2.,-2.)), j = s(vec2(-1.,1.)), k = s(vec2(1.)), l = s(vec2(-1.)), m = s(vec2(1.,-1.)); gl_FragColor = vec4(e * .125 + (a + c + g + i) * .03125 + (b + d + f + h) * .0625 + (j + k + l + m) * .125, 1.); }', { t: { value: null }, px: { value: new THREE.Vector2() }, first: { value: 0 } });
     this.mUp = pass('up', 'uniform sampler2D t, t2; uniform vec2 px; uniform float k; void main(){ vec3 c = texture2D(t, u).rgb * 4.; for (int i = -1; i < 2; i += 2) { c += texture2D(t, u + vec2(float(i), 0.) * px).rgb * 2. + texture2D(t, u + vec2(0., float(i)) * px).rgb * 2. + texture2D(t, u + vec2(float(i), 1.) * px).rgb + texture2D(t, u + vec2(float(i), -1.) * px).rgb; } gl_FragColor = vec4(c / 16. * k + texture2D(t2, u).rgb, 1.); }', { t: { value: null }, t2: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 1 } });
     this.mOut = pass('out', `uniform sampler2D tMain, tFog, tBloom, tVeil, tNoise; uniform vec4 uW[4]; uniform vec3 uTint, uShade, uHurt; uniform float uAsp, uTime, uExp, uBloom, uSat, uCon, uAb, uFade, uDesat, uGrain, uVeil; uniform vec2 uHeat, uLine, uPx; uniform sampler2D tLine, tDepth; uniform vec4 uMist;
+      float peak(vec4 a){ return max(a.r, max(a.g, a.b)); }
+      vec4 brighter(vec4 a, vec4 b){ return peak(a) >= peak(b) ? a : b; }
       float far(vec2 p){ return uMist.z * uMist.w / (uMist.w - (uMist.w - uMist.z) * texture2D(tDepth, p).r); }
       vec4 mist(vec2 p){                                                          // the mist is a smaller picture than the rest: at the edge of a man it is taken from the side the pixel is on, or a row of black steps stands beside him
         vec2 b = (floor(p * uMist.xy - .5) + .5) / uMist.xy, s = 1. / uMist.xy, q = b; float z = far(p); vec4 d = abs(vec4(far(b - uPx), far(b + vec2(s.x, 0.) - uPx), far(b + vec2(0., s.y) - uPx), far(b + s - uPx)) - z); float n = min(min(d.x, d.y), min(d.z, d.w)); if (max(max(d.x, d.y), max(d.z, d.w)) < .05 * z) return texture2D(tFog, p);
@@ -48,9 +50,21 @@ export class Post {
         float toe = max(0., uCon - 1.) * .18; vec3 low = max(vec3(0.), vec3(toe) - max(x, vec3(-toe))); x = max(x, vec3(-toe)) + low * low / max(4. * toe, 1e-6);      // keep the land’s shadow colours below the old black cutoff
         x = mix(x, x * vec3(1.05, .22, .18) + vec3(.16, .004, .002), min(.85, smoothstep(.10, .46, dot(c, c)) * uHurt.r * 2.));
         x = pow(clamp(x, 0., 1.), vec3(1. / 2.2)); if (uLine.x > 0.) {                                                      // the lines the player asked for (outline.js): one pixel, round the whole figure
-          vec4 m = texture2D(tLine, p); vec3 o = max(max(texture2D(tLine, p + vec2(uLine.x, 0.)).rgb, texture2D(tLine, p - vec2(uLine.x, 0.)).rgb), max(texture2D(tLine, p + vec2(0., uLine.y)).rgb, texture2D(tLine, p - vec2(0., uLine.y)).rgb));
-          float k = max(o.r, max(o.g, o.b)); if (k > .01) { vec2 q = uLine * 3.; k *= 1. - max(texture2D(tLine, p + vec2(q.x, 0.)).a * texture2D(tLine, p - vec2(q.x, 0.)).a, texture2D(tLine, p + vec2(0., q.y)).a * texture2D(tLine, p - vec2(0., q.y)).a); }          // a slit a few pixels wide in a sleeve is not the edge of a man
-          x = mix(x, o / max(k, .001), min(1., k * 1.15) * (1. - m.a)); }
+          vec4 m = texture2D(tLine, p);
+          vec4 o = brighter(brighter(texture2D(tLine, p + vec2(uLine.x, 0.)), texture2D(tLine, p - vec2(uLine.x, 0.))),
+                            brighter(texture2D(tLine, p + vec2(0., uLine.y)), texture2D(tLine, p - vec2(0., uLine.y))));
+          float k = peak(o), here = peak(m);
+          if (k > .01) {
+            // Inside a crowd, ink only the lower-numbered side of a boundary. Never draw a seam between pieces of one model.
+            float ink = float(m.a > .999 && o.a > .999 && here > .01 && k < .999 && k > here + .002);
+            if (m.a < .999) {
+              vec2 q = uLine * 3.;
+              float slit = max(texture2D(tLine, p + vec2(q.x, 0.)).a * texture2D(tLine, p - vec2(q.x, 0.)).a, texture2D(tLine, p + vec2(0., q.y)).a * texture2D(tLine, p - vec2(0., q.y)).a);
+              ink = min(1., o.a * 1.15) * (1. - m.a) * (1. - slit);
+            }
+            x = mix(x, o.rgb / k, ink);
+          }
+        }
         float g = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61., vec2(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); gl_FragColor = vec4(x * uFade, 1.); }`,
     { tMain: { value: this.main.texture }, tFog: { value: this.fog.texture }, tBloom: { value: null }, tNoise: WORLD.tNoise, uW: { value: this.W }, uTint: { value: new THREE.Color(1.04, 1, .94) }, uShade: { value: new THREE.Color(.92, .97, 1.08) }, uHurt: { value: new THREE.Color(0, 0, 0) }, uAsp: { value: 1 }, uTime: WORLD.uTime, uExp: { value: 1 }, uBloom: { value: .34 }, tVeil: { value: null }, uVeil: { value: 1.5 }, uSat: { value: 1.12 }, uCon: { value: 1.06 }, uAb: { value: .004 }, uFade: { value: 1 }, uDesat: { value: 0 }, uGrain: { value: .035 }, uHeat: { value: new THREE.Vector2() }, uLine: { value: new THREE.Vector2() }, tLine: { value: this.lines.mask.texture }, tDepth: { value: this.main.depthTexture }, uMist: { value: new THREE.Vector4(1, 1, .1, 100) }, uPx: this.mFog.uniforms.uPx, ...(this.deep?.on ? { tDeep: { value: this.deep.out.texture }, uDeep: { value: new THREE.Vector4(1, 1, .1, 100) } } : {}), ...(this.deep?.hot ? { uHot: { value: this.deep.hot } } : {}) });
   }

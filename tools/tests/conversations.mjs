@@ -121,7 +121,7 @@ for (const [w,h] of sizes) {
     p.body.height = npc; p.x = G.hero.x + d; p.z = G.hero.z;
     G.hero.body = {height:hero};
     const hud = {root:{classList:{toggle:noop}},speechTop:.64};
-    const app = {G,hud,audio:{conversation:noop}};
+    const app = {G,hud,audio:{hushLine:noop}};
     Q.say([['npc_captain','Hello.'],['hero','Hello.']], {hold:true});
     for (const actor of [p,G.hero]) {
       for (let i = 0; i < 50; i++) conversation(app,null,.1);
@@ -154,7 +154,7 @@ console.log(count, 'head and helmet projections across', sizes.length, 'viewport
     lights: { add(l) { lamps.add(l); return l; }, remove(l) { lamps.delete(l); } } };
   const a = Q.person('folk_cael'), b = Q.person('folk_maeve');
   a.x = 7; b.x = 8.4;
-  const app = {G,hud:{root:{classList:{toggle:noop}}},audio:{conversation:noop}};
+  const app = {G,hud:{root:{classList:{toggle:noop}}},audio:{hushLine:noop}};
   const frame = () => conversation(app,null,.1);
   Q.tell([ {who:a.id,say:'Outside.'}, {who:b.id,say:'Inside.'} ], {hold:true,eaves:{a,b}});
   assert.equal(frame().kind,'listen');
@@ -203,12 +203,12 @@ for (const [w,h] of [[390,844],[844,390],[1280,720]]) {
   G.stage = { yaw: Math.PI / 4, w, h, dist: w < h ? 32 : 22 };
   G.live = true; G.userZoom = 1.3;
   const p = Q.person('npc_captain');
-  let level;
-  const a = { G, hud: {root:{classList:{toggle:noop}}}, audio: {conversation: n => level = n} };
+  const greetings = [];
+  const a = { G, hud: {root:{classList:{toggle:noop}}}, audio: {speak: (...args) => greetings.push(args), hushLine: noop} };
   Q.say([['npc_captain','Hello.'],['hero','Hello.']], {hold:true});
   const shot = () => conversation(a, null, .1);
   const v = shot();
-  assert.ok(v.zoom < .6 && v.pitch < .5 && level > 0 && a.speakingTo === p);
+  assert.ok(v.zoom < .6 && v.pitch < .5 && a.speakingTo === p);
   Q.next();
   assert.equal(shot().angle, v.angle, 'hold the angle through quick taps');
   let cuts = 0;
@@ -220,11 +220,11 @@ for (const [w,h] of [[390,844],[844,390],[1280,720]]) {
   const reply = shot();
   assert.notEqual(reply.angle, v.angle);
   assert.ok(reply.aimX < v.aimX && a.speakingTo === p);
-  G.vigil.now = {}; assert.equal(shot(), null); assert.equal(level, 0);
+  G.vigil.now = {}; assert.equal(shot(), null);
   G.vigil.now = null; Q.calm = false; assert.equal(shot(), null);
   Q.calm = true; assert.ok(shot());
   G.input.to = {x: 4, z: 5};
-  assert.equal(shot(), null); assert.equal(level, 0);
+  assert.equal(shot(), null);
   G.input.to = null;
   assert.equal(shot(), null); assert.equal(Q.eye, 1);
   Q.next();
@@ -232,32 +232,105 @@ for (const [w,h] of [[390,844],[844,390],[1280,720]]) {
   assert.equal(G.stage.orbit, 0); assert.equal(G.userZoom, 1.3);
   Q.say([['npc_captain','Over here.']], {hold:true,eaves:true});
   assert.equal(shot(), null); Q.next();
+  Q.person('npc_upgrade');
+  let stopped;
+  a.audio.hushLine = owner => stopped = owner;
+  Q.say([['npc_captain','Over here.'],['npc_upgrade','Ready.']], {hold:true});
+  shot(); Q.next(); shot();
+  assert.equal(stopped, undefined, 'a cut within one scene preserves the new speaker');
+  const owner = Q.talk;
+  Q.next(); shot(); assert.equal(stopped,owner);
   G.town.stop = {here:true,p,t:1};
   assert.ok(shot()); G.town.stop = null; assert.equal(shot(), null);
   a.view = 'shop'; a.paused = true;
   a.hud.panel = { offsetLeft: .4 * w };
   p.body.o = { byName: {} };
   const counter = conversation(a, { tagged: p }, .1);
-  assert.ok(counter.zoom < v.zoom && counter.pitch < .4 && level > 0);
+  conversation(a, { tagged: p }, .1); assert.equal(greetings.length, 1);
+  assert.ok(counter.zoom < v.zoom && counter.pitch < .4);
   assert.ok(w < h ? counter.x === 0 && counter.y > 0 : counter.x < 0 && counter.y > 0);
   a.view = null; a.paused = false;
-  assert.equal(shot(), null); assert.equal(level, 0);
+  assert.equal(shot(), null);
 }
 console.log('Conversation framing, speaker turns, merchant stops, interruptions and exit');
 
 {
+  const { BANK, cast, phrase } = await import('../../src/audio/dialogue.js');
+  const { them } = await import('../../src/data/names.js');
+  const { CLASSES } = await import('../../src/data/classes.js');
+  const voices = new Set();
+  for (const cls of Object.keys(CLASSES)) {
+    const v = cast('hero', {}, cls);
+    assert.equal(['matron','scout','mystic'].includes(v[0]), them(cls) === 'her', cls);
+    voices.add(v.join());
+    const notes = phrase(v, 'Will you be here when I get back?', 3);
+    assert.ok(notes.length && notes.every(n => n.t + n.duration / n.rate <= 2.65));
+  }
+  assert.equal(voices.size, Object.keys(CLASSES).length);
+  assert.equal(cast('npc_upgrade', {smith:true})[0], 'forge');
+  for (const id of ['tolly_holm','marrins_husband','admiral_brask']) assert.ok(['guard','sage'].includes(cast(id, BOOK.PEOPLE[id])[0]));
+  for (const id of ['flora_yardley','goody_purslow']) assert.equal(cast(id, BOOK.PEOPLE[id])[0], 'matron');
+  assert.equal(cast('it'), null);
+  assert.equal(cast('beast_cow'), null);
   const a = new Audio(), sources = [];
-  let fetches = 0;
-  a.need = f => { fetches++; a.buf[f] = null; };
-  a.ac = {currentTime:1,createGain:()=>({gain:{setTargetAtTime:noop},connect:bus=>assert.equal(bus,a.sfx),disconnect:noop}),
-    createBufferSource:()=>({ connect:noop,disconnect:noop,start(){sources.push(this);},stop(){this.stopped=true;} })};
-  a.sfx = {};
-  a.conversation(.5); a.conversation(.5); a.conversation(0);
-  a.buf['amb/market'] = { duration:25 }; a.conversation(0);
-  assert.equal(fetches, 1); assert.equal(sources.length,0);
-  a.conversation(.5); a.conversation(.5); a.conversation(.25);
-  assert.equal(sources.length,1); assert.ok(sources[0].loop);
-  a.still = () => false; a.conversation(.5);
-  assert.ok(sources[0].stopped); assert.equal(a.crowd,null);
+  a.ac = {currentTime:1,state:'running',
+    createGain:()=>({gain:{setTargetAtTime:noop},connect:bus=>assert.equal(bus,a.sfx),disconnect:noop}),
+    createBiquadFilter:()=>({frequency:{},Q:{},connect:noop,disconnect:noop}),
+    createBufferSource:()=>({playbackRate:{},connect:noop,disconnect:noop,
+      start(t,offset) { this.offset = offset; sources.push(this); }, stop() { this.stopped = true; }})};
+  let release;
+  a.need = f => new Promise(resolve => { release = () => { a.buf[f] = {}; resolve(); }; });
+  const pending = a.speak(1,'npc_upgrade',{},'Just a moment.');
+  a.hushLine(); release(); await pending;
+  assert.equal(sources.length,0);
+  await a.speak(1,'npc_upgrade',{},'Hold still. Let me bless your weapon.');
+  assert.equal(sources.length,2);
+  await a.speak(2,'hero',{},'How much?', 'ranger');
+  a.hushLine(1);
+  assert.ok(sources[0].stopped && sources[1].stopped && !sources[2].stopped);
+  assert.ok(sources[0].offset < 4.28 && sources[2].offset >= 8.3);
+  await a.speak(2,'it',null,'The sun sets.');
+  assert.ok(sources.every(s=>s.stopped));
+  a.still = () => false;
+  await a.speak(1,'npc_upgrade',{},'Hold still.');
+  assert.equal(sources.length,3);
+  assert.ok(a.buf[BANK]);
 }
-console.log('One effects loop, cancellation during loading and silence on exit');
+console.log('Class casting, voice ownership, pending decode, rapid advance, silence');
+
+const { Town } = await import('../../src/live/folk.js');
+const { errands } = await import('../../src/game/trade.js');
+for (const mode of ['full', 'skip', 'no actor', 'swap', 'leave']) {
+  const { G, Q, s } = visit(PLACES[HOME]);
+  const H = s.hollow, weapon = { up:0 }, lines = [], receipts = [];
+  H.visits = 1; s.lvl = 1; s.gear = {weapon}; s.gold = 0; G.live = Q.ready = true;
+  G.audio = {speak:(_,who)=>lines.push(who)};
+  Q.save = noop;
+  const p = Q.person('npc_upgrade');
+  if (mode === 'no actor') p.body = null;
+  const town = Object.assign(G.town,{G,S:H,say:(_,msg)=>receipts.push(msg)});
+  const stop = town.stop = errands(s,H)[0];
+  Town.prototype.bless.call(town,G.hero,p,stop);
+  if (mode === 'full') {
+    for (let i=0;i<4;i++) Q.next();
+    assert.equal(weapon.up,0);
+    assert.ok(Q.talk.L[4].bless);
+    assert.deepEqual(lines,['npc_upgrade','hero','npc_upgrade','hero','npc_upgrade']);
+    stop.grant(false);
+    assert.equal(weapon.up,1);
+  }
+  if (mode === 'swap') s.gear.weapon = {up:0};
+  if (mode === 'leave') town.gone = true;
+  Q.tapped(true);
+  stop.grant(false);
+  const expected = mode === 'swap' || mode === 'leave' ? 0 : 1;
+  assert.equal(weapon.up,expected);
+  assert.equal(s.gear.weapon.up,expected);
+  assert.equal(receipts.length,expected);
+  assert.equal(s.gold,0);
+  if (expected) {
+    s.gear.weapon = {up:0};
+    assert.ok(!errands(s,H).some(e=>e.blessing));
+  }
+}
+console.log('First blessing, skip, missing actor, changed weapon, travel and repeat visit');

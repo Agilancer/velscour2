@@ -6,7 +6,7 @@ A Claude session cannot hear. So: build by the rules below, compare with what ex
 
 ## The words
 
-**Conversation ambience.** `assets/audio/amb/market.mp3` is a 25-second loop of indistinct human voices. The camera requests it for nearby conversations and trading, at .51 in town and .24 on the road. It fades through the effects bus and leaves the score alone. The existing individual murmurs still follow each line.
+**Dialogue.** Each line has one speaker. The first audio gesture primes `assets/audio/dialogue/voices.mp3`, a mono bank of short nonverbal performances. `src/audio/dialogue.js` assigns a register, speed and filter to each class and named keeper. Each new caption schedules up to three takes through the effects slider. Narration and mail are silent. The shop greeting plays once on entry. Skip, travel and quiet scenes cancel pending takes. Keep crowd loops out of these scenes.
 
 **A recording comes first** (`assets/audio/pack`, 3,743 clips, listed in `src/data/sounds.js`). `src/audio/library.js` knows which clip belongs to which name, fetches it when a place or a hero needs it, and forgets what has not been heard for longest. Code still says `play('slam')`, `phrase(...)`, `voice(...)`; nobody names a file. Hero abilities use recordings throughout. Keep the current bar, basic attack, signature and ultimate ready. When a recording is loading, choose a recorded material, element or combat cue. Other systems such as creature voices can still use the browser instruments.
 

@@ -48,7 +48,7 @@ export class Strip {
     if (!document.querySelector('link[href="css/throne.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/throne.css'; document.head.append(l); }
     this.T = T; const r = this.root = T.G.hud?.root; if (!r) return; const e = this.el = document.createElement('div'); e.className = 'thr9'; e.innerHTML = `<div class="thr-cloth"><div class="tc-card"><div class="tc-face"><div class="rows"></div></div><div class="tc-back"></div></div></div><div class="thr-line" aria-live="polite"><b></b><p></p></div>${short ? '<i class="thr-on">Tap to go on</i>' : ''}`; r.append(e); r.classList.add('throne9'); const press = (ev) => { if (ev.type === 'keydown' && !['Space', 'Enter', 'Escape'].includes(ev.code)) return; ev.preventDefault(); ev.stopPropagation(); T.tap9 = true; }; this.press = press; e.addEventListener('pointerdown', press); addEventListener('keydown', press, true);
   }
-  say(l) { const e = this.el?.querySelector('.thr-line'); if (!e) return; e.classList.remove('up'); if (!l) return; e.classList.toggle('it', l[0] === 'it'); e.querySelector('b').textContent = l[0] === 'it' ? '' : SPEAKS[l[0]] || l[0]; e.querySelector('p').textContent = l[1]; void e.offsetWidth; e.classList.add('up'); }
+  say(l) { const A = this.T.G.audio; if (l) A?.speak?.(this, l[0], null, l[1], this.T.G.hero.save.cls); else A?.hushLine?.(this); const e = this.el?.querySelector('.thr-line'); if (!e) return; e.classList.remove('up'); if (!l) return; e.classList.toggle('it', l[0] === 'it'); e.querySelector('b').textContent = l[0] === 'it' ? '' : SPEAKS[l[0]] || l[0]; e.querySelector('p').textContent = l[1]; void e.offsetWidth; e.classList.add('up'); }
   /** The rows of it: who, and which hour. The one with nothing in it stands about two thirds of the way down. */
   rows(L) { this.L = L.slice(); this.n0 = Math.max(1, Math.round(L.length * .66)); this.L.splice(this.n0, 0, null); const R = this.el?.querySelector('.rows'); if (R) { R.innerHTML = this.L.map((p, i) => p ? `<div style="--r:${((i * 37) % 7) - 3}"><b>${esc(p.name)}</b><span>${esc(p.hour)}</span></div>` : `<div class="none"><b>${THURSDAY}</b><span></span></div>`).join(''); this.R = R; this.kids = [...R.children]; } }
   cloth(on) { this.el?.querySelector('.thr-cloth').classList.toggle('up', on); }
@@ -56,7 +56,7 @@ export class Strip {
   /** Where his finger is: 0 the first row, 1 the last. */
   finger(k) { if (!this.kids?.length) return; const i = Math.min(this.kids.length - 1, k * this.kids.length | 0), e = this.kids[i], H = this.R.parentElement.clientHeight; if (this.cur !== e) { this.cur?.classList.remove('at'); e.classList.add('at'); this.cur = e; } const y = clamp(e.offsetTop + e.offsetHeight / 2 - H * .5, 0, Math.max(0, this.R.scrollHeight - H)); this.y = (this.y ?? y) + (y - (this.y ?? y)) * .25; this.R.style.transform = `translateY(${-this.y.toFixed(1)}px)`; }
   row() { this.finger((this.n0 + .5) / this.L.length); }
-  end() { removeEventListener('keydown', this.press, true); this.root?.classList.remove('throne9'); this.el?.remove(); this.el = null; }
+  end() { this.T.G.audio?.hushLine?.(this); removeEventListener('keydown', this.press, true); this.root?.classList.remove('throne9'); this.el?.remove(); this.el = null; }
 }
 
 // ------------------------------------------------------------------------------------------- everybody else

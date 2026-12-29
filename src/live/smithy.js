@@ -19,6 +19,17 @@ const glow = (h, o, i) => { let a = HEAT[0], b = HEAT[1]; for (let k = 1; k < HE
 export class Smithy {
   constructor(town, p) {
     this.town = town; this.G = town.G; this.p = p; p.smith = this; this.k = this.nothing(); this.t = 0; this.face = null; this.spin = this.turn = this.pump = this.steam = this.push = 0; this.fire = .55; this.heat = .8; this.glow = .35; this.dt = 0; this.first = true; this.day = this.life(); this.axeman = { id: 'axe', name: 'The axe', ...(([x, y, z]) => ({ x, y: y - 1.7, z }))(place(AT.axe, [0, RACK.hook + .02, RACK.off])) }; const s = AT.anvil; p.x = s.x; p.z = s.z; p.yaw = s.yaw; this.k.tongs = true;
+    // On opening night he is expecting the new arrival. Walk up from
+    // the anvil instead of starting a full forging and quenching cycle.
+    if (town.list?.some(e => e.blessing) && this.G.hero.save.auto) {
+      this.first = false; this.k.tongs = false;
+      this.day = this.welcome();
+    }
+  }
+  *welcome() {
+    yield* this.to('front', { brisk: true });
+    yield* this.rest(['fold_arms_ual'], 14);
+    yield* this.life();
   }
   nothing() { return { tool: null, tongs: false, pump: 0, inFire: false, grind: false, quench: false, polish: false }; }
   async load() {
@@ -86,8 +97,15 @@ export class Smithy {
   with(kind) { const h = this.G.hero, T_ = this.town, p = this.p; if (hyp(h.x - p.x, h.z - p.z) > 11 || T_.chat || this.town.words.length > 1) return; const [his, its] = pick(TALK[kind]); T_.say(p, his); T_.hush = Math.max(T_.hush, 6); if (its) this.answer = { t: 2.2 + his.length * .045, text: its }; }
   /** Whoever wants him has him: hands empty, at the front, face to face. */
   *trade() {
-    const p = this.p, h = this.G.hero; yield* this.to('front', { brisk: true }); this.ready = true; let said = 0, first = true;
-    for (let t = 0; this.called() || t < .9; t += this.called() ? 0 : this.dt) { this.face = Math.atan2(h.x - p.x, h.z - p.z); if ((said -= this.dt) <= 0) { if (first && !p.shopping) said = .2; else { this.R.play(first ? 'greet_4' : 'talk', { fade: .3 }); said = first ? 2.4 : 5.8; first = false; } } yield; } this.face = null; this.ready = false; this.R.stop(.4);
+    const p = this.p, h = this.G.hero; yield* this.to('front', { brisk: true }); this.ready = true; let said = 0, first = true, last;
+    for (let t = 0; this.called() || t < .9; t += this.called() ? 0 : this.dt) { this.face = Math.atan2(h.x - p.x, h.z - p.z);
+      const talk = this.G.quests?.talk, line = talk?.L[talk.i];
+      if (talk?.partner === p && !talk.departed && line) {
+        if (last !== line) {
+          this.R.play(line.bless ? 'nod' : talk.speaker === p ? 'talk' : 'fold_arms_ual', { fade: .24 });
+          last = line; first = false; said = 2;
+        }
+      } else if ((said -= this.dt) <= 0) { if (first && !p.shopping) said = .2; else { this.R.play(first ? 'greet_4' : 'talk', { fade: .3 }); said = first ? 2.4 : 5.8; first = false; } } yield; } this.face = null; this.ready = false; this.R.stop(.4);
   }
   /** The shop is open and he is not where he should be, or has his hands full: everything is where it lies, and he is at the front. */
   drop() { const p = this.p, s = AT.front; if (this.ready) return; if (this.k.tongs || this.k.tool) this.heat = Math.min(this.heat, .8); this.k = this.nothing(); p.x = s.x; p.z = s.z; p.vx = p.vz = 0; this.go = null; this.near = false; this.R.reset(); this.R.bear(null); this.day = this.again(); this.ready = true; p.now = null; this.put(); }

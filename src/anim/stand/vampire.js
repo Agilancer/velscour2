@@ -3,9 +3,9 @@ export default {
   armed: {
     on: 'L', over: .70, boots: { L: [12, -8, 28], R: [13, 12, 6] },
     hips: [0, 15, 8], chest: [-3, -13, -6], head: [1, 4, 3],
-    aL: [.30, -.90, .30], fL: [-.42, .20, .88], hL: [0, 1, 0],
-    aR: [.34, -.93, -.14], fR: [.26, -.96, -.02], hR: [.46, -.66, -.60],
-    then: { every: [7.5, 2.0, 4.0, 2.2], over: .60, hips: [0, 11, 4], chest: [-2, -9, -3], head: [2, -4, 1] },
+    aL: [0.32, -0.91, 0.24], fL: [-0.12, -0.12, 0.98], hL: [0, 1, 0],
+    aR: [.34, -.93, -.14], fR: [.26, -.96, -.02], hR: [0.6, -0.62, -0.5],
+    then: { every: [7.5, 2.0, 4.0, 2.2], over: .63, hips: [0, 11, 5], chest: [-2, -9, -3], head: [2, -4, 1] },
   },
   // nothing in his hands: the weight on the other leg, one arm folded behind the back as at court, the other hand before the waistcoat
   peace: {
@@ -13,6 +13,6 @@ export default {
     hips: [0, -13, -7], chest: [-3, 9, 5], head: [1, -2, -2],
     aR: [.30, -.94, .16], fR: [-.66, -.10, .74], hR: [-.80, .10, .59],
     aL: [.28, -.95, -.14], fL: [.06, -.97, .22], hL: [.02, -.97, .22],
-    then: { every: [8, 2.0, 4.2, 2.2], over: .59, hips: [0, -10, -3], chest: [-2, 5, 2], head: [2, 5, 0] },
+    then: { every: [8, 2.0, 4.2, 2.2], over: .63, hips: [0, -10, -5], chest: [-2, 5, 3], head: [2, 5, 0] },
   },
 };

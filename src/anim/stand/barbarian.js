@@ -5,7 +5,7 @@ export default {
     hips: [2, 10, 8], chest: [-6, -13, -5], head: [6, 3, -2],
     aL: [.36, -.92, -.06], fL: [.02, -.34, .94], hL: [.05, .10, .99],
     aR: [.38, -.90, -.20], fR: [.02, -.22, .97], hR: [.05, .16, .98],
-    then: { every: [5, 1.4, 3, 1.5], over: .55, hips: [2, 6, 3], chest: [-6, -7, -1], head: [5, -6, 1] },
+    then: { every: [5, 1.4, 3, 1.5], over: .63, hips: [2, 6, 5], chest: [-6, -7, -3], head: [5, -6, 1] },
   },
   // nobody left worth the trouble: one hand on the belt, the other arm hangs like a side of beef
   peace: {
@@ -13,6 +13,6 @@ export default {
     hips: [0, -7, -7], chest: [-5, 7, 4], head: [2, -5, -2],
     aL: [.46, -.87, -.16], fL: [-.44, -.46, .77], hL: [-.56, -.56, .60],
     aR: [.34, -.94, .02], fR: [.14, -.95, .28], hR: [.06, -.96, .26],
-    then: { every: [5.4, 1.6, 3.2, 1.6], over: .55, hips: [0, -5, -3], chest: [-4, 4, 1], head: [3, 7, 1] },
+    then: { every: [5.4, 1.6, 3.2, 1.6], over: .63, hips: [0, -5, -5], chest: [-4, 4, 3], head: [3, 7, 1] },
   },
 };

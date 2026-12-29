@@ -17,11 +17,11 @@ const clips = {
     [.28, { over: .34, sit: [0, 3], up: -7, boots: { L: [15, 44, 8] }, hips: [6, 0, 3], chest: [12, -10, -3], head: [4, 0, 0], R: [-15, -19, 27], hR: [-.04, .03, 1] }],
     [.40, { over: .32, chest: [13, -8, -3], R: [-15, -20, 28], hR: [-.04, .01, 1] }]], { ...RUN(.03, .17, .60, .82), by: [[.48, { chest: [6, -10, -2], R: [-8, -8, 36], hR: [-.10, .55, .83] }], [.57, { R: [6, -10, 36], hR: [-.20, .66, .72] }]] /* the point rises first, then the shaft goes past him */, loose: false }),
   // the wheel: once round on his own heels with the spear at the end of both arms, the point a ring at the height of a belt
-  swing2: pike(.92, [W(.22), H(.40)], [
+  swing2: pike(1.02, [W(.34), H(.57)], [
     [.08, { R: [11, -18, 40], hR: [.06, .30, .95] }],
     [.16, { over: .74, up: -3, hips: [2, -34, -5], chest: [0, -56, 4], head: [2, -18, 0], R: [6, -14, 43], hR: [.70, .10, .71] }],
     [.40, { turn: 150, over: .5, up: -5, boots: { L: [18, 16, 10], R: [16, -14, 22] }, hips: [4, 4, 0], chest: [6, 16, -4], head: [3, 24, 0], R: [-13, -20, 27], hR: [.30, .02, .95] }],
-    [.56, { turn: 290, over: .55, up: -3, hips: [3, 8, -2], chest: [4, 20, -2], head: [2, 8, 0], R: [-12, -20, 28], hR: [.10, .06, .99] }], [.72, { turn: 345, chest: [2, 16, 0], R: [-12, -20, 32], hR: [-.22, .30, .93] }]], { ...RUN(.01, .11, .58, .90), loose: false }),
+    [.56, { turn: 335, over: .55, up: -3, hips: [3, 8, -2], chest: [4, 20, -2], head: [2, 8, 0], R: [-12, -20, 28], hR: [.10, .06, .99] }], [.72, { turn: 354, chest: [2, 16, 0], R: [-12, -20, 32], hR: [-.22, .30, .93] }]], { ...RUN(.01, .11, .62, 1.0), loose: false }),
   // the axe stroke: up on the ball of the front foot, the point far behind him; the whole man folds and the blade comes over the top
   swing3: pike(.98, [W(.27), H(.42)], [
     [.25, { over: .62, up: 3, hips: [-6, -22, -5], chest: [-15, -36, 3], head: [4, -4, 0], R: [-2, 8, 20], hR: [-.10, .86, -.50] }],
@@ -49,7 +49,7 @@ const clips = {
   // the shaft before him, and the blow slides off it
   guard: made(.42, [], [[.08, { over: .74, sit: [0, -2], up: -3, hips: [2, -12, -4], chest: [2, -18, 2], head: [6, 0, 0], R: [6, -16, 34], hR: [-.72, .66, .20] }], [.20, { R: [6, -15, 34] }]]),
   // the common signs
-  cast: pike(.74, [W(.10), [.20, 'cast']], [[.09, { over: .70, hips: [0, -18, -4], chest: [-4, -30, 4], R: [18, -26, 14], hR: [-.24, .84, .48], L: [18, -18, 20], hL: [.1, .2, .9] }], [.21, { over: .50, up: -3, boots: { L: [15, 22, 10] }, hips: [3, -8, 0], chest: [6, -34, -2], L: [12, 2, 43], hL: [0, .3, .95] }], [.34, { chest: [6, -36, -2], L: [12, 1, 43] }]], { one: [[.04, .60]] }),
+  cast: pike(.74, [W(.10), [.20, 'cast']], [[.09, { over: .70, hips: [0, -18, -4], chest: [-4, -30, 4], R: [20, -6, 22], hR: [-.24, .84, .48], L: [18, -18, 20], hL: [.1, .2, .9] }], [.21, { over: .50, up: -6, boots: { L: [15, 22, 10] }, hips: [3, -8, 0], chest: [13, -34, -2], L: [12, 2, 43], hL: [0, .3, .95] }], [.34, { chest: [10, -36, -2], L: [12, 1, 43] }]], { one: [[.04, .60]] }),
   push: pike(.84, [W(.15), [.26, 'cast']], [[.14, { over: .74, sit: [0, -4], hips: [-2, -10, -4], chest: [-4, -14, 2], R: [8, -12, 20], hR: [-.80, .56, .20] }], [.26, { over: .34, up: -7, boots: { L: [16, 34, 10] }, hips: [8, 0, 2], chest: [18, -4, -2], R: [4, -6, 42], hR: [-.84, .50, .20] }], [.40, { chest: [19, -4, -2] }]]),
   raise: pike(.92, [W(.18), [.36, 'cast']], [[.17, { over: .60, up: -6, hips: [6, -10, -2], chest: [14, -16, 2], head: [6, 0, 0], R: [14, -24, 24], hR: [-.36, .78, .50], L: [18, -26, 24], hL: [0, -.4, .9] }], [.36, { over: .56, up: 3, hips: [-4, -8, -2], chest: [-14, -12, 3], head: [-10, 0, 0], R: [14, 28, 18], hR: [-.12, .98, .14], L: [26, 22, 16], hL: [.4, .9, .2] }], [.52, { chest: [-15, -10, 3] }]], { one: [[.05, .74]] }),
   slam: pike(.98, [W(.20), [.34, 'cast']], [[.19, { over: .58, up: 3, hips: [-4, -10, -2], chest: [-12, -14, 3], R: [16, 8, 24], hR: [-.02, .99, .10] }], [.34, { over: .50, up: -10, boots: { L: [18, 18, 14] }, hips: [8, -4, 0], chest: [18, -8, 0], head: [2, 0, 0], R: [14, -22, 28], hR: [-.02, .99, .08] }], [.50, { up: -9, chest: [18, -8, 0] }]], { one: [[.10, .80]] }),
@@ -63,7 +63,7 @@ const clips = {
   // the left hand to his mouth, the head goes back, the shaft leans in his other arm
   drink: pike(.80, [[.30, 'cast']], [
     [.24, { over: .74, hips: [-2, -8, -4], chest: [-6, -14, 4], head: [-8, -4, 0], R: [17, -26, 17], hR: [-.10, .97, .20], L: [-15, 13, 20], eL: [.9, -.5, .1], hL: [-.50, .66, .56] }],
-    [.46, { chest: [-10, -12, 4], head: [-20, -2, 0], L: [-16, 17, 17], eL: [.95, -.2, .2], hL: [-.55, .80, .24] }]], { one: [[.05, .66]] }),
+    [.46, { chest: [-10, -12, 4], head: [-20, -2, 0], L: [-16, 17, 17], eL: [.95, -.2, .2], hL: [-.55, .80, .24] }]], { one: [[.05, .56]], by: [[.58, { chest: [0, -14, 2], R: [20, -20, 32], hR: [-.24, .84, .48] }]] }),
   // the storm: the game turns him, his boots tread round, the shaft lies level at the end of both arms and breathes up and down
   whirl: pike(.56, [], [
     [0, { over: .56, up: -4, boots: { L: [17, 12, 12], R: [16, -9, 24] }, hips: [2, -16, 4], chest: [2, -30, 8], head: [0, -10, -4], R: [-6, -16, 35], hR: [.86, .05, .51] }],
@@ -156,9 +156,9 @@ const skills = {
     [.38, { over: .34, hips: [6, 12, 4], chest: [14, 34, -6], head: [2, -6, 0], R: [-15, -20, 24], hR: [-.72, -.10, .68] }], [.48, { chest: [12, 38, -6], hR: [-.80, -.04, .58] }]], RUN(.05, .16, .50, .86)),
   // out of the knees and up: the point rises from the grass to over his head and he comes on to his toes under it
   'Skyward Sweep': pike(.98, [W(.18), H(.28)], [
-    [.16, { over: .62, up: -13, hips: [12, -20, -4], chest: [24, -30, 4], head: [-6, -2, 0], R: [-6, -26, 20], hR: [.10, -.58, .80] }],
+    [.16, { over: .62, up: -13, hips: [12, -20, -4], chest: [24, -30, 4], head: [-6, -2, 0], R: [4, -24, 30], hR: [.10, -.52, .85] }],
     [.29, { over: .36, up: 3, boots: { L: [15, 32, 8], R: [14, -8, 26, 24] }, hips: [-4, -6, 2], chest: [-10, -12, -3], head: [-6, 0, 0], R: [-12, 10, 27], hR: [-.06, .72, .69] }],
-    [.42, { up: 4, chest: [-14, -8, -3], head: [-10, 0, 0], R: [-8, 20, 26], hR: [-.10, .94, .32] }], [.56, { up: 0, chest: [-4, -12, -2], R: [8, -8, 42], hR: [-.10, .66, .74] }]], RUN(.05, .16, .72, .95)),
+    [.42, { up: 4, chest: [-14, -8, -3], head: [-10, 0, 0], R: [-8, 20, 26], hR: [-.10, .94, .32] }], [.56, { up: 0, chest: [-4, -12, -2], R: [8, -8, 42], hR: [-.10, .66, .74] }]], { ...RUN(.05, .16, .76, .96), by: [[.70, { chest: [0, -18, 0], R: [14, -14, 40], hR: [-.30, .62, .72] }]] }),
   // shoulder, hip and shaft are one ram: he runs it through whatever stands there
   'Phalanx Breaker': pike(.88, [W(.06), H(.22)], [
     [.08, { over: .70, up: -8, hips: [6, -20, -4], chest: [14, -34, 4], R: [8, -24, 8], hR: [-.12, .02, .99] }],
@@ -275,7 +275,7 @@ const skills = {
     [.80, { chest: [-20, 0, 2], R: [10, 40, 13], jaw: [6, 0, 0] }],
     [.98, { over: .36, up: -6, boots: { L: [17, 32, 10] }, hips: [8, 6, 2], chest: [16, 24, -6], head: [2, 0, 0], jaw: [0, 0, 0], R: [-4, -6, 41], hR: [-.40, -.10, .91] }]], { one: [[.06, 1.24]] }),
 };
-export default { grip1: LOW, grip2: HIGH, stance: { ...fist(70, 74), aR: [.46, -.85, .24], fR: [.10, -.34, .94], hR: [-.62, .70, .36] }, runPose: { aR: [.50, -.82, .28], fR: [.10, -.26, .96], hR: [-.60, .66, .46] }, gait: { breath: Math.PI * 2 / 4.6, stir: { every: [8, 14], of: ['scan', 'roll', 'shift'] }, step: 1, leap: 1, armSwing: 0, twist: .5, lean: 2, runLean: 9, bob: .8, carry: { turn: [3, 4] } },
+export default { elbow: [.20, -1, -.05], grip1: LOW, grip2: HIGH, stance: { ...fist(70, 74), aR: [.46, -.85, .24], fR: [.10, -.34, .94], hR: [-.62, .70, .36] }, runPose: { aR: [.50, -.82, .28], fR: [.10, -.26, .96], hR: [-.60, .66, .46] }, gait: { breath: Math.PI * 2 / 4.6, stir: { every: [8, 14], of: ['scan', 'roll', 'shift'] }, step: 1, leap: 1, armSwing: 0, twist: .5, lean: 2, runLean: 9, bob: .8, carry: { turn: [3, 4] } },
   moves: { track: { stand: .11, walk: .11, run: .06 }, idle: ['gait/polearm-idle'], walk: { f: 'plain/walking', b: 'magic/walk-back', l: 'plain/left-strafe-walking', r: 'plain/right-strafe-walking' }, run: { f: 'plain/runningb', b: 'magic/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, over: null, keep: { arms: [1, .8, .8], fores: [1, .9, .9], hands: [1, .95, .95] }, gaze: { by: .7, most: 40, up: 24 } },
   calm: { idle: ['plain/idle4'], walk: { f: 'plain/walking' }, run: { f: 'paladin/jog' }, gait: { step: 1 } }, clips, skills, signs: {
   // the wings: everything drawn in to the breast, and flung open; the spear is one wing, the bare arm the other

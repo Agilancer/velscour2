@@ -6,7 +6,7 @@ export default {
     hips: [2, -14, 6], chest: [4, -34, -4], head: [2, 0, 2],
     aL: [.26, -.90, .36], fL: [-.10, -.42, .90], hL: [-.12, -.36, .92],
     aR: [.40, -.80, -.44], fR: [-.10, -.30, .95], hR: [-.16, .20, .97],
-    then: { every: [4.6, 1.2, 2.6, 1.4], over: .60, hips: [2, -18, 3], chest: [4, -37, -2], head: [2, 3, -1], fL: [-.06, -.34, .94], hL: [-.12, -.26, .95] },
+    then: { every: [4.6, 1.2, 2.6, 1.4], over: .63, hips: [2, -18, 5], chest: [4, -37, -3], head: [2, 3, -1], fL: [-.06, -.34, .94], hL: [-.12, -.26, .95] },
   },
   // the blades are away: she leans on nothing and looks as if she did; weight on the right leg, one hand at the belt behind the pommel
   peace: {
@@ -14,6 +14,6 @@ export default {
     hips: [0, -6, -7], chest: [1, 7, 4], head: [2, -5, -2],
     aR: [.42, -.90, .10], fR: [.08, -.89, .45], hR: [-.04, -.95, .30],
     aL: [.44, -.88, -.20], fL: [-.50, -.20, .84], hL: [-.50, -.40, .77],
-    then: { every: [5.6, 1.6, 3.4, 1.7], over: .57, hips: [0, -5, -3], chest: [1, 4, 2], head: [2, 6, 1] },
+    then: { every: [5.6, 1.6, 3.4, 1.7], over: .63, hips: [0, -5, -5], chest: [1, 4, 3], head: [2, 6, 1] },
   },
 };

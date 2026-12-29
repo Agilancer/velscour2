@@ -28,7 +28,7 @@ export default warded({
   stance: { ...RIGHT, ...LEFT, ...fist(90, 30) },
   straps: { arm: [.18, .055], at: [-.035, .008], deep: .095, way: 20 },          // the buckles of the shield (buckle.js)
   runPose: { ...LEFT, ...SHOULDER },
-  gait: { breath: Math.PI * 2 / 5.2, stir: { every: [8, 14] }, step: 1.17, leap: 1, armSwing: 0, twist: .3, lean: 0, runLean: 3, bob: .5, weave: .02, carry: { R: [6, 8], hand: .6, nod: [2, 2] } },
+  gait: { breath: Math.PI * 2 / 5.2, stir: { every: [8, 14] }, step: 1.06, leap: 1, armSwing: 0, twist: .3, lean: 0, runLean: 3, bob: .5, weave: .02, carry: { R: [6, 8], hand: .6, nod: [2, 2] } },
   moves: { ward: true, tread: true, level: [.1, .04], sink: [.055, 18], track: { stand: .17, walk: .085, run: .06, side: .20, toes: 62 }, plumb: { by: .75, most: 28 }, gaze: { by: .85, most: 46, up: 14, low: 8 }, idle: ['gait/idle-shield'], walk: { f: 'paladin/walk', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'paladin/run', b: 'axe/run-back', l: 'magic/run-left', r: 'magic/run-right' }, over: undefined, rest: .8, keep: { left: [0, .30, .70], sh: [0, .30, .75], right: [0, .80, .92] } },
   // peace: mace on the hip, board on the back, the left hand resting on the mace; the long even pace of somebody who has walked behind many coffins
   peace: {
@@ -49,7 +49,7 @@ export default warded({
     // back again, backhand and rising, the elbow before the fist
     swing2: act('paladin/attack2', [[0, .53], [.10, .55], [.19, .60], [.26, .68], [.44, .82], [.88, 1.15]], hit(.19), { home: .38, keys: door(.19, .88), steps: [[.21, .36, 'R', .08], [.60, .78, 'R', .08, 0, 'home']] /* the recording spins round before it strikes and hops after: he winds up on the spot and one step follows the mace */ }),
     // both arms' worth of it with one: straight up behind the head, a breath there, and down in front of him
-    swing3: act('rogue/attack-fangs', [[0, .02], [.18, .24], [.28, .36], [.38, .50], [.46, .58], [.58, .70], [.92, 1.30]], hit(.38, .14), { home: .58, depth: .2, keys: mix(door(.38, .92), [[.26, { aR: [.40, .88, -.24], fR: [-.10, .60, -.79], hR: [0, -.20, -.98] }], [.31, { aR: [.40, .88, -.20], fR: [-.10, .66, -.74], hR: [0, -.10, -.99] }], [.39, { aR: [.24, -.02, .97], fR: [.0, .06, 1], hR: [0, .24, .97] }, 'i'], [.47, { aR: [.20, -.70, .69], fR: [-.06, -.66, .75], hR: [-.04, -.80, .60] }], [.60, { aR: [.20, -.74, .64], fR: [-.06, -.70, .71], hR: [-.04, -.82, .57] }], [.75, { aR: [.72, -.64, .28], fR: [.34, .04, .94], hR: [.40, .20, .89] }], [.92, RIGHT]]) }),
+    swing3: act('rogue/attack-fangs', [[0, .02], [.18, .24], [.28, .36], [.38, .50], [.46, .58], [.58, .70], [.92, 1.30]], hit(.46, .13), { home: .58, depth: .2, keys: mix(door(.38, .92), [[.26, { aR: [.40, .88, -.24], fR: [-.10, .60, -.79], hR: [0, -.20, -.98] }], [.39, { aR: [.24, -.02, .97], fR: [.0, .06, 1], hR: [0, .24, .97] }, 'i'], [.47, { aR: [.20, -.70, .69], fR: [-.06, -.66, .75], hR: [-.04, -.80, .60] }], [.60, { aR: [.20, -.74, .64], fR: [-.06, -.70, .71], hR: [-.04, -.82, .57] }], [.75, { aR: [.72, -.64, .28], fR: [.34, .04, .94], hR: [.40, .20, .89] }], [.92, RIGHT]]) }),
     // from the shoulder down to his left boot
     swing4: act('strike/attack-sword-attack', [[0, .26], [.10, .42], [.21, .60], [.29, .68], [.44, .76], [.92, 1.20]], hit(.21), { home: .40, depth: .3, keys: door(.21, .92) }),
     // a short one with the back of the hand, no wind-up to speak of

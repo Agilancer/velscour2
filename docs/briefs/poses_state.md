@@ -175,3 +175,26 @@ Other lessons: `flat: true` presses both boots to the floor and pulls the hips a
 - `poses`: how much of the weapon is seen beside him is under 45 for a few who hold it close to the body. Look at the picture before you move a weapon for it.
 - Foes: only the mourner was filmed after these changes. `draw` also moves two-handed foes: film them first when you begin on `poses/foes.md`.
 - No critic has judged any of it.
+
+## The two critics judge the heroes, 28 December 2026 (branch `claude/pose-critics`)
+
+The owner: "Judge the heroes first". Two critics, Viktor Kovalenko (sculpt, joints, hands) and Elena Morales (weight, breath, motion), looked at all twenty: twenty views each, walk, run, three blows, cast, hit, and with the weapon put away. A hero passes at 8.5 with both and nothing critical. **Round 1: only the Gunner and the Dragon Knight passed both.** Words and scores: `docs/critics/overhaul-2026-12/round1_kovalenko.md`, `round1_morales.md`. What they rejected was made anew; **round 2 was still running when this was merged.**
+
+**What changed**
+
+- **Stands:** weight clearly on one leg in the second pose too (`over .63`, hips 5 degrees and more, breast 3 the other way) · staffs, spear, cup, skull and jar carried beside the body, faces free · the Ninja has a new guard, the hilt at the right shoulder, the blade up · the Witch folds her hands when the crook is put away.
+- **Blows:** new ways for about thirty blows and casts; the Dragoon faces his foe when the spin hits; the Barbarian's third blow carries both axes through to the knees.
+- **Being hit:** `SHOVE` in `heroes.js` is stronger where a man hardly moved. A value may be `[bow, back]`.
+- **`rig.js`:** the sideways tilt of the stand fades out as he begins to walk; nobody goes leaning any more. `gait.breath` 1.7 where nothing is said.
+
+**New words**
+
+| Word | Where | What it does |
+|---|---|---|
+| `elbow: [out, up, ahead]` | a hero's own file | where the elbow of the second arm looks when that hand holds the haft too (Bard, Dragoon, Death Knight) |
+| `moves.lies: 40` | own file | turns a broad blade that many degrees flat on the shoulder (`edge.js`, `flat()`) |
+| `TURN` | `src/data/hands.js` | turns one weapon in the fist about its own haft (the compass staff, 100) |
+
+**Lessons:** a new stand gives every deed a new way home. After changing one run `inside`, `stowed`, `home` and `unique --all`: this time a sword and a spear went through their owners, the Witch's lantern came off her belt and two gestures became alike, and none of it showed in a standing picture. An arm across the breast pulls the mantle, and what hangs on the back with it.
+
+**Still open:** `shiver` Vampire fetch and Rogue dash · `door` Dragon Knight fetch, Tail Swipe, Draconic Roar, .08 s each · `glide` Ninja's third blow 60 cm, Lancer's guard 51 · `poses` eight values under the wish (weapon close to the body: Ranger, Necromancer, Slime Lord, Rogue, Ninja; other hand: Witch, Gunner; bend: Bard) · of the critics' smaller points: armpit and fingers of the Barbarian, the Paladin's baldric, the Vampire's cup hangs upside down when put away, the grip on the Necromancer's and Arcane Sorcerer's wands · `relief.py` and `skins.py` cannot run on this machine.

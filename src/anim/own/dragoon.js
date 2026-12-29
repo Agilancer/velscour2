@@ -63,7 +63,7 @@ const clips = {
   // the left hand to his mouth, the head goes back, the shaft leans in his other arm
   drink: pike(.80, [[.30, 'cast']], [
     [.24, { over: .74, hips: [-2, -8, -4], chest: [-6, -14, 4], head: [-8, -4, 0], R: [17, -26, 17], hR: [-.10, .97, .20], L: [-15, 13, 20], eL: [.9, -.5, .1], hL: [-.50, .66, .56] }],
-    [.46, { chest: [-10, -12, 4], head: [-20, -2, 0], L: [-16, 17, 17], eL: [.95, -.2, .2], hL: [-.55, .80, .24] }]], { one: [[.05, .66]] }),
+    [.46, { chest: [-10, -12, 4], head: [-20, -2, 0], L: [-16, 17, 17], eL: [.95, -.2, .2], hL: [-.55, .80, .24] }]], { one: [[.05, .56]], by: [[.58, { chest: [0, -14, 2], R: [20, -20, 32], hR: [-.24, .84, .48] }]] }),
   // the storm: the game turns him, his boots tread round, the shaft lies level at the end of both arms and breathes up and down
   whirl: pike(.56, [], [
     [0, { over: .56, up: -4, boots: { L: [17, 12, 12], R: [16, -9, 24] }, hips: [2, -16, 4], chest: [2, -30, 8], head: [0, -10, -4], R: [-6, -16, 35], hR: [.86, .05, .51] }],
@@ -156,9 +156,9 @@ const skills = {
     [.38, { over: .34, hips: [6, 12, 4], chest: [14, 34, -6], head: [2, -6, 0], R: [-15, -20, 24], hR: [-.72, -.10, .68] }], [.48, { chest: [12, 38, -6], hR: [-.80, -.04, .58] }]], RUN(.05, .16, .50, .86)),
   // out of the knees and up: the point rises from the grass to over his head and he comes on to his toes under it
   'Skyward Sweep': pike(.98, [W(.18), H(.28)], [
-    [.16, { over: .62, up: -13, hips: [12, -20, -4], chest: [24, -30, 4], head: [-6, -2, 0], R: [-6, -26, 20], hR: [.10, -.58, .80] }],
+    [.16, { over: .62, up: -13, hips: [12, -20, -4], chest: [24, -30, 4], head: [-6, -2, 0], R: [4, -24, 30], hR: [.10, -.52, .85] }],
     [.29, { over: .36, up: 3, boots: { L: [15, 32, 8], R: [14, -8, 26, 24] }, hips: [-4, -6, 2], chest: [-10, -12, -3], head: [-6, 0, 0], R: [-12, 10, 27], hR: [-.06, .72, .69] }],
-    [.42, { up: 4, chest: [-14, -8, -3], head: [-10, 0, 0], R: [-8, 20, 26], hR: [-.10, .94, .32] }], [.56, { up: 0, chest: [-4, -12, -2], R: [8, -8, 42], hR: [-.10, .66, .74] }]], RUN(.05, .16, .72, .95)),
+    [.42, { up: 4, chest: [-14, -8, -3], head: [-10, 0, 0], R: [-8, 20, 26], hR: [-.10, .94, .32] }], [.56, { up: 0, chest: [-4, -12, -2], R: [8, -8, 42], hR: [-.10, .66, .74] }]], { ...RUN(.05, .16, .76, .96), by: [[.70, { chest: [0, -18, 0], R: [14, -14, 40], hR: [-.30, .62, .72] }]] }),
   // shoulder, hip and shaft are one ram: he runs it through whatever stands there
   'Phalanx Breaker': pike(.88, [W(.06), H(.22)], [
     [.08, { over: .70, up: -8, hips: [6, -20, -4], chest: [14, -34, 4], R: [8, -24, 8], hR: [-.12, .02, .99] }],

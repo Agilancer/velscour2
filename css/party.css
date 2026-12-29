@@ -1,25 +1,34 @@
-/* Keep the lower edge clear of the pool. The storage control sits by itself above the title. */
-#boot nav { gap: min(2vw,26px); }
-#boot nav::before, #boot nav::after { width: min(6vw,90px); }
-#boot button[data-mode=lan] { width: min(32vw,425px); }
-#boot button[data-mode=lan] b { font-size: clamp(14px, min(1.55vw,3.45vh),22px); }
-#boot button[data-mode=vault] { position: fixed; right: max(12px,var(--sr)); top: max(10px,var(--st)); width: 260px; height: 46px; }
-#boot button[data-mode=vault] b { font-size: 14px; }
-@media (orientation: portrait) {
-  #boot nav { bottom: max(3.5vh, var(--sb)); gap: 8px; --height: clamp(46px,6.6vh,66px); }
-  #boot nav button:not([data-mode=vault]) { width: min(88vw,380px); }
-  #boot button[data-mode=lan] b { font-size: clamp(13px,4.4vw,19px); }
-  #boot button[data-mode=vault] { right: calc(50vw - 130px); }
+/* Keep the same three rows clear of the title in portrait. */
+#boot nav { gap: min(1.35vw,22px); }
+#boot nav::before, #boot nav::after { display:none; }
+#boot button { width:min(16vw,260px); }
+#boot button b { font-size:clamp(13px,min(1.85vw,3.6vh),28px); }
+#boot button[data-mode=lan] { width:min(30vw,445px); }
+#boot button[data-mode=online] { width:min(25vw,380px); }
+#boot button:is([data-mode=lan],[data-mode=online]) b { font-size:clamp(13px,min(1.64vw,3.45vh),23px); }
+#boot button[data-mode=vault] { position:fixed; right:max(12px,var(--sr)); top:max(10px,var(--st)); width:260px; height:46px; }
+#boot button[data-mode=vault] b { font-size:14px; }
+@media (orientation: portrait), (max-width: 700px) and (min-height: 490px) {
+  #boot nav { display:grid; grid-template-columns:repeat(2,min(43vw,190px)); bottom:max(3.5vh,var(--sb)); gap:8px; --height:clamp(46px,6.6vh,66px); }
+  #boot nav button:not([data-mode=vault]) { width:100%; }
+  #boot nav button:is([data-mode=lan],[data-mode=online]) { grid-column:span 2; }
+  #boot nav button:not([data-mode=vault]) b { font-size:clamp(13px,4vw,19px); }
+  #boot button[data-mode=vault] { right:calc(50vw - 130px); }
 }
-@media (orientation: landscape) and (max-width: 950px) {
-  #boot nav::before,#boot nav::after { display:none; }
-  #boot button { width: 23vw; }
-  #boot button[data-mode=lan] { width: 38vw; }
-  #boot button b { font-size: clamp(14px,2.5vw,22px); }
-  #boot button[data-mode=lan] b { font-size: clamp(13px,1.9vw,16px); }
+#boot button:is([data-mode=lan],[data-mode=online],[data-mode=vault]) b::before,
+#boot button:is([data-mode=lan],[data-mode=online],[data-mode=vault]) b::after { display:none; }
+@media (max-width:950px) {
+  #boot button b::before,#boot button b::after { display:none; }
 }
-#boot button:is([data-mode=lan],[data-mode=vault]) b::before,
-#boot button:is([data-mode=lan],[data-mode=vault]) b::after { display:none; }
+.v2lobby .v2check, .v2lobby .v2public { display:flex; align-items:center; gap:10px; min-height:44px; font-size:17px; text-align:left; }
+.v2lobby .v2check input { width:20px; height:20px; min-height:0; margin:0; accent-color:#9c2922; }
+.v2lobby .v2public { justify-content:space-between; border-top:1px solid var(--edge); margin:8px 0; }
+.v2lobby .v2public h3 { margin:0; }
+.v2lobby .v2refresh,.v2players .v2kick { color:var(--gold); font:700 14px Cinzel,serif; padding:8px; min-height:44px; }
+.v2players small { margin-left:auto; }
+.v2lobby .rooms { max-height:30vh; overflow:auto; font-size:16px; }
+.v2lobby .rooms .act { font-size:14px; }
+.v2lobby:has(.v2public) .host { margin-bottom:0; }
 .v2panel {
   width: min(490px,calc(100vw - var(--sl) - var(--sr) - 12px));
   max-height: calc(100dvh - var(--st) - var(--sb) - 16px);

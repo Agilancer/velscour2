@@ -97,7 +97,7 @@ export class Gallery {
     q('.window').classList.toggle('single', this.ids.length === 1);
     this.details(false);
     hall.classList.toggle('empty', !this.ids.length);
-    q('h1').textContent = load ? 'Load Character' : 'New Character';
+    q('h1').textContent = roster.online ? (load?'Online Heroes':'New Online Hero') : load ? 'Load Character' : 'New Character';
     q('.switch span').textContent = load ? 'New Game' : 'Saves';
     q('.switch').hidden = load && !this.ids.length;
     const list = q('.twenty');
@@ -167,7 +167,7 @@ export class Gallery {
     q('.window').setAttribute('aria-busy', String(busy));
     q('.pen').disabled = busy || this.failed;
     q('.descend').disabled = busy;
-    q('.rec').textContent = empty ? (this.roster.error || 'No saved characters on this device.') :
+    q('.rec').textContent = empty ? (this.roster.error || (this.roster.online?'No online heroes yet.':'No saved characters on this device.')) :
       this.failed ? 'Could not load this hero.' : this.app.party?.guest ? 'Joined party · Choose your hero' : '';
     q('.descend').innerHTML = (busy ? 'Loading…' : empty ? 'New Game' : this.failed ? 'Try Again' :
       !this.saved ? 'Name Character' : !this.app.party ? 'Enter World' : this.app.party.guest ? 'Join Game' : 'Start Game') + glyph('a');

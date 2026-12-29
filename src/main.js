@@ -25,12 +25,26 @@ import { measure } from './core/measure.js';
 import { Hands } from './ui/hands.js';
 
 const $ = (s, e = document) => e.querySelector(s), Q = new URLSearchParams(location.search), wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
-const roster = new Roster(), store = roster.data;
+const localRoster = new Roster();
+let roster = localRoster, store = roster.data;
 const bootTemplate = $('#boot').cloneNode(true);
 const FACE = Math.PI / 4 + .45; // how a hero stands in the hall: they fight side on, so a little further round than the camera
 
 class App {
   constructor() { this.roster=roster; this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); this.audio.lib.on = Q.get('sounds') !== 'old'; this.audio.light = matchMedia('(pointer: coarse)').matches; if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); this.speaker = new HeroVoice(this); }
+  useRoster(next) {
+    roster=this.roster=next; store=next.data;
+    if (this.gallery) this.gallery.roster=next;
+    this.worldKey=this.shownKey=this.shownSave=this.worldSave=null;
+    if (next.online) { this.G.trial=0; this.G.walk=0; this.G.noQuests=false; }
+  }
+  async leaveParty() {
+    this.keep();
+    if (roster.online) {
+      try { await roster.finish(); } catch { return; }
+    }
+    this.party?.close(); this.played=false; location.reload();
+  }
   keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, taught: this.opts.taught, vol: this.audio.vol };
     if (this.played && this.G?.hero) {
       const s = this.party?.local || this.G.hero.save;
@@ -40,13 +54,37 @@ class App {
     if (!roster.write()) this.saveWarning();
   }
   saveWarning() {
-    if (!roster.error || $('#save-warning')) return;
+    if (!roster.error) return;
+    if (roster.online) {
+      if ($('#online-warning')) return;
+      const d=document.createElement('dialog');
+      d.className='v2panel'; d.id='online-warning';
+      d.innerHTML='<h2>Online save paused</h2><p></p><button class="act">Retry save</button><button class="act dim">Reload last save</button>';
+      const [retry,reload]=d.querySelectorAll('button'), note=d.querySelector('p');
+      note.textContent=roster.error+' Reloading discards unsaved changes.';
+      d.oncancel=e=>e.preventDefault();
+      retry.onclick=async()=>{
+        retry.disabled=true; await roster.retry(); retry.disabled=false;
+        if (roster.error) note.textContent=roster.error+' Reloading discards unsaved changes.';
+        else { d.close(); d.remove(); this.resetTime=true; }
+      };
+      reload.onclick=()=>location.reload();
+      document.body.append(d);d.showModal();return;
+    }
+    if ($('#save-warning')) return;
     const note = document.createElement('div');
     note.id = 'save-warning'; note.setAttribute('role', 'alert');
     note.textContent = roster.error;
     document.body.append(note);
   }
-  setQuality(q) { this.opts.quality = q; this.keep(); location.reload(); }
+  async setQuality(q) {
+    this.opts.quality=q;this.keep();
+    if (roster.online) {
+      try { await roster.finish(); } catch {return;}
+      localRoster.data.opts=store.opts;localRoster.write();
+    }
+    location.reload();
+  }
   save(cls, id) {
     return id ? structuredClone(store.heroes[id]) : { ...newSave(cls), at: HOME };
   }                         // a new hero begins at home, among people
@@ -58,6 +96,7 @@ class App {
     };
     addEventListener('blur', stop);
     addEventListener('pagehide', () => { stop(); this.keep(); });
+    addEventListener('offline', () => { if (roster.online && this.played) this.keep(); });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { stop(); this.keep(); }
       else { this.resetTime = true; st.fit(); }
@@ -135,7 +174,7 @@ class App {
     const meter = this.frames = Q.has('frames') ? new FrameMeter(this.stage) : null;
     const tick = (now) => {
       requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
-      if (document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length) || this.resetTime) {
+      if ((roster.online && roster.error) || document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length) || this.resetTime) {
         this.resetTime = false; clock.reset(now); meter?.reset(); adaptive?.reset(); return;
       }
       const elapsed = clock.step(now, this.opts.pace === 30 ? 30 : this.stage.phone ? 60 : 0);
@@ -170,6 +209,10 @@ class App {
     if (!this.inHall || this.entering || this.going || this.failed) return;
     if (this.naming.on) return this.naming.close();
     this.party?.close(); this.party=null;
+    if (roster.online) {
+      roster.finish().catch(()=>{});
+      this.useRoster(localRoster);
+    }
     this.selection++; this.pick = null; this.speaker.hush();
     this.inHall = false; this.turn = 0;
     $('#hall').hidden = true;
@@ -181,12 +224,14 @@ class App {
   }
   async hall(mode = 'load') {
     if (this.going || this.entering || this.loading || this.failed || this.inHall) return;
-    if (this.played && this.party) { this.keep(); this.party.close(); location.reload(); return; }
+    if (this.played && this.party) return this.leaveParty();
     this.going = true;
     const G = this.G, H = $('#hall'); G.live = false;
     try {
       if (this.played) {
-        this.keep(); this.played = false; this.hud.fade(true); await wait(.4);
+        this.keep();
+        if (roster.online) { try { await roster.finish(); } catch { G.live=true; return; } }
+        this.played = false; this.hud.fade(true); await wait(.4);
         if (!await this.load(this.save(G.hero.save.cls, this.slot))) return;
         this.worldSave = G.hero.save; this.worldKey = 'load:' + this.slot;
       }
@@ -253,9 +298,15 @@ class App {
     this.enter();
   }
   names() { return roster.list().map(id => store.heroes[id].name).filter(Boolean); }
-  rename(c, name) {
+  async rename(c, name) {
     const id = this.gallery.id, s = store.heroes[id];
     if (!s || s.cls !== c || this.gallery.mode !== 'load' || this.pick) return;
+    if (roster.online) {
+      this.entering=true;
+      try { await roster.rename(id,name); }
+      catch(e) { this.gallery.q('.rec').textContent=e.message;return; }
+      finally { this.entering=false; }
+    }
     s.name = this.G.hero.save.name = name;
     if (this.worldKey === 'load:' + id) this.worldSave.name = name;
     this.keep(); this.audio.play('confirm', .6);
@@ -267,6 +318,12 @@ class App {
     try {
       this.audio.start(); this.audio.play('confirm', .7); const G = this.G;
       while (this.selecting) await wait(.05);
+      if (roster.online) {
+        try {
+          this.gallery.q('.rec').textContent='Opening online hero…';
+          this.slot=await roster.begin(this.gallery.mode==='new'?'':this.slot,G.hero.save);
+        } catch(e) { this.gallery.q('.rec').textContent=e.message; return; }
+      }
       if (this.party) {
         this.look(null);
         if (!await this.party.select(G.hero.save)) {

@@ -13,6 +13,7 @@ const cut = (mo, at, ev, { up = 0, keys, ...o } = {}) => { const dur = at[at.len
 /** Struck: the recorded blow, the axes stay in his fists. */
 const flinch = (mo, at, up = 0) => done(act(mo, at, [], { out: .24, fade: .07, depth: .4, ...(up ? { keys: [[0, tall(up)]] } : {}) }));
 const R = (a, f, h) => ({ aR: a, fR: f, hR: h }), L = (a, f, h) => ({ aL: a, fL: f, hL: h }), both = (a, f, h) => ({ ...R(a, f, h), ...L(a, f, h) });
+const FREE = { aR: null, fR: null, hR: null, aL: null, fL: null, hL: null };          // the recording has both arms
 /** Both axes come down in front of him and stay there: for recorded beasts who beat the ground with bare fists. t: they still hang in the air, h: they are down, e: the recording has the arms again. */
 const beat = (t, h, e, w = .36) => [[t, both([.40, .84, .36], [-.10, .90, .42], [-.10, .86, -.50])], [h, both([w, -.62, .70], [.02, -.80, .60], [.10, -.62, .78])], [e, both([w + .04, -.76, .50], [.06, -.84, .54], [.12, -.66, .74])]];
 /** He turns like a top (the game turns him): tall, leaning back against the pull, both axes level at the end of his arms; the breast swings a little from side to side and the boots tread round. n beats of `b` seconds from second a on. */
@@ -31,7 +32,7 @@ const W = {
     // the left one flat after it, with the whole back
     swing2: cut('~axe/horizontal', [[0, .30], [.24, .60], [.33, .78], [.41, .94], [.52, 1.03], [.70, 1.16], [.90, 1.40]], hit(.41, .15), { home: .56, out: .44 }),
     // both together from the left, across and through: they turn him half round
-    swing3: cut('great/slash3', [[0, .40], [.14, .66], [.22, .78], [.31, .94], [.40, 1.03], [.58, 1.12], [.92, 1.22]], [...hit(.31, .13), [.55, 'whoosh']], { up: 26 }),
+    swing3: cut('great/slash3', [[0, .40], [.14, .66], [.22, .78], [.31, .94], [.40, 1.03], [.58, 1.12], [.92, 1.22]], [...hit(.35, .13), [.55, 'whoosh']], { up: 26, aim: [[.27, FREE], [.40, both([.34, -.68, .65], [.06, -.84, .54], [.10, -.70, .71])], [.52, both([.34, -.76, .55], [.08, -.88, .46], [.12, -.76, .64])], [.66, both([.38, -.84, .39], [.06, -.60, .80], [.08, -.30, .95])]] }),
     // round on the heel, and up out of the turn with the right one
     swing4: cut('axe/backhand', [[0, .46], [.14, .76], [.24, .88], [.32, .98], [.42, 1.12], [.58, 1.19], [.94, 1.40]], hit(.32, .15), { home: .54, out: .40, up: 20 }),
     // both from over his head

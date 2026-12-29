@@ -13,9 +13,9 @@ const flinch = (mo, at, foot, d, o = {}) => { const T = at.at(-1)[0], z = foot =
 
 const swings = {
   // the lead hand first: drawn back no further than the ribs, then hip, shoulder and front boot arrive together and the point is in under his guard; the other blade stands before her chin
-  swing1: u(.46, 'strike/attack-spear-thrust', [[0, .20], [.07, .30], [.15, .43], [.24, .50], [.46, .80]], hit(.15, .08), [[.065, { bow: [0, -14, 0], ...ribL, ...chinR }], [.15, { bow: [6, -20, 0], ...stabL(-.04), ...chinR }], [.21, { bow: [6, -18, 0], ...stabL(-.05), ...chinR }], [.32, { ...L([.30, -.80, .52], [-.04, -.20, .98]), ...chinR }]], step(.03, .145, .30, .45)),
+  swing1: u(.46, 'strike/attack-spear-thrust', [[0, .20], [.07, .30], [.15, .43], [.24, .50], [.46, .80]], hit(.15, .08), [[.065, { bow: [0, 2, 0], ...ribL, ...chinR }], [.15, { bow: [8, -34, 0], ...stabL(-.04), ...chinR }], [.21, { bow: [8, -33, 0], ...stabL(-.05), ...chinR }], [.32, { ...L([.30, -.80, .52], [-.04, -.20, .98]), ...chinR }]], step(.03, .145, .30, .45)),
   // the hind hand: out of the back foot, through the hip, straight; the front hand has come home to her chin
-  swing2: u(.50, 'strike/attack-dagger-stab', [[0, .02], [.08, .12], [.165, .28], [.26, .36], [.50, .80]], hit(.165, .09), [[.075, { bow: [0, -8, 0], ...ribR, ...L([.30, -.70, .65], [-.10, .20, .97]) }], [.165, { bow: [6, 24, 0], ...stabR(-.06), ...chinL }], [.23, { bow: [6, 26, 0], ...stabR(-.08), ...chinL }], [.35, { ...R([.36, -.80, .30], [-.04, -.10, .99]), ...chinL }]], step(.05, .16, .34, .49)),
+  swing2: u(.50, 'strike/attack-dagger-stab', [[0, .02], [.08, .12], [.165, .28], [.26, .36], [.50, .80]], hit(.165, .09), [[.075, { bow: [0, -22, 0], ...ribR, ...L([.30, -.70, .65], [-.10, .20, .97]) }], [.165, { bow: [8, 34, 0], ...stabR(-.06), ...chinL }], [.23, { bow: [8, 35, 0], ...stabR(-.08), ...chinL }], [.35, { ...R([.36, -.80, .30], [-.04, -.10, .99]), ...chinL }]], step(.05, .16, .34, .49)),
   // the scissors: both go up crossed and are torn down and apart through him
   swing3: cut('strike/attack-dual-wield-cross-slash', [[0, .24], [.09, .42], [.17, .55], [.26, .66], [.42, .78], [.66, 1.20]], hit(.17, .08), { up: [[0, O], [.26, [-14, 0, 0]], [.66, [-8, 0, 0]]], aim: [[.09, B([.60, .56, .56], [-.30, .90, .30], [-.40, .66, .64])], [.17, B([.10, -.10, .99], [-.24, .06, .97], [-.40, .10, .91])], [.25, B([.60, -.54, .59], [.60, -.50, .62], [.72, -.46, .52])], [.36, B([.72, -.68, .10], [.66, -.66, .36], [.74, -.60, .30])]], ...step(.05, .165, .46, .64) }),
   // one, two: the right flat across, the left back the other way before he has drawn breath
@@ -28,7 +28,7 @@ export default {
   calm: { idle: ['folk/idle-shakeoff'], walk: { f: 'gait/walk-happy' }, track: { walk: .06 }, run: { f: 'paladin/jog' }, gait: { step: 1 } },          // nobody about
   soft: .3, stance,
   runPose: { ...R([.30, -.80, -.52], [.16, -.42, .89], [.20, -.40, .89]), ...L([.30, -.80, -.52], [.16, -.42, .89], [.20, -.40, .89]) },
-  gait: { step: 1.10, breath: Math.PI * 2 / 3.8, stir: { every: [7, 12] }, carry: { L: [6, 14], R: [6, 14], turn: [7, 7], late: .07, hand: .4 }, armSwing: .06, crouch: 0, lean: 2, runLean: 9, bob: .9 },
+  gait: { step: .98, breath: Math.PI * 2 / 3.8, stir: { every: [7, 12] }, carry: { L: [6, 14], R: [6, 14], turn: [7, 7], late: .07, hand: .4 }, armSwing: .06, crouch: 0, lean: 2, runLean: 9, bob: .9 },
   moves: { rest: .8, track: { stand: .10, walk: .06, run: .05 }, gaze: { by: .7, most: 40, up: 24 }, idle: ['folk/idle-subtle'], walk: { f: 'gait/walk-happy', b: 'folk/walk-relaxed', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'paladin/jog', b: 'plain/running', l: 'plain/left-strafe', r: 'plain/right-strafe' },
     keep: { arms: [1, .9, .9], fores: 1, hands: 1, left: 1, right: 1, kL: [1, 0, 0], kR: [1, 0, 0], hips: [1, .5, 0], spine: [1, .4, 0], chest: [1, .4, 0], neck: [1, .4, 0], head: [1, .4, 0], root: [1, .2, 0] } },
   clips: {

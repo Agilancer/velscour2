@@ -26,11 +26,11 @@ export default {
   moves: { ward: false, track: { stand: .09, walk: .11, run: .06, toes: 34 }, gaze: { by: .7, most: 40, up: 28, low: 14, nape: 24, flinch: -4 }, give: [.05, 5], idle: ['gait/one-hand-weapon-idle'], walk: { f: 'plain/walkingb', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .85, .85], left: [.9, .9, .85] }, rest: .7 },
   clips: {
     // a barrel swung off a cart: the belly turns first, the shoulder is hauled after it, and the mace comes last, flat across at the height of his ribs
-    swing1: D(.94, hit(.37, .14), 'slimelord/attack-slosh', [[0, .02], [.25, .24], [.37, .39], [.47, .47], [.64, .53], [.94, .68]], -7, [[.30, WIDE], [.55, WIDE]]),
+    swing1: D(.94, hit(.37, .14), 'slimelord/attack-slosh', [[0, .02], [.25, .24], [.37, .39], [.47, .47], [.64, .53], [.94, .68]], -7, [[.30, WIDE], [.55, WIDE]], [[.29, FREE], [.41, GROUND], [.60, GROUND]]),
     // and back the way it came, off the other hip, with the elbow in front
     swing2: D(.90, hit(.34, .13), 'axe/melee-combo-attack2', [[0, 1.36], [.22, 1.53], [.34, 1.66], [.44, 1.78], [.62, 1.92], [.90, 2.10]], -7, [[.24, HUG], [.40, WIDE], [.60, WIDE]], [[0.56, FREE]]),
     // straight down on a stake: he stretches as high as the belly lets him, hangs there, and lets go
-    swing3: D(1.0, hit(.43, .15), 'beast/punch', [[0, .02], [.22, .16], [.32, .24], [.43, .33], [.52, .42], [.72, .62], [1.0, .95]], -4, [[.30, WIDE], [.84, WIDE]], [[.52, FREE], [.84, R3([.86, -.34, .38], [.70, .10, .70], [.66, .30, .69])]]),
+    swing3: D(1.0, hit(.36, .15), 'beast/punch', [[0, .02], [.22, .16], [.32, .24], [.43, .33], [.52, .42], [.72, .62], [1.0, .95]], -4, [[.30, WIDE], [.84, WIDE]], [[.34, FREE], [.47, R3([.16, -.60, .78], [-.36, -.40, .84], [-.70, -.36, .62])], [.60, R3([.30, -.70, .65], [.0, -.50, .87], [-.10, -.50, .86])], [.84, R3([.86, -.34, .38], [.70, .10, .70], [.66, .30, .69])]]),
     // a bucket out of a deep well: it hangs behind him, and comes up under their chin
     swing4: D(.90, at2(.23, .34, 'hit'), 'axe/backhand', [[0, .40], [.20, .80], [.27, .90], [.34, 1.01], [.44, 1.07], [.60, 1.10], [.90, 1.14]], [[0, [-22, 0, 0]], [.20, [-30, 0, 0]], [.40, [-8, 0, 0]], [.90, [-8, 0, 0]]], [[.22, HUG], [.38, WIDE], [.60, WIDE]], [[0.54, FREE]]),
     // from as far behind him as it will go, over the head and all of him after it

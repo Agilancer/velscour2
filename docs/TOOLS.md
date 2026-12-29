@@ -2948,6 +2948,22 @@ Where the foot of a staff, pike or planted blade is, seen from the hand that hol
   check=1: writes nothing, lets each stand for 24 seconds and says how high the foot hangs, how far it creeps and how much the shaft swings. More than 2 cm, 2 cm or 6 degrees is a fault.
 ```
 
+### `tools/motion/ual_read.py`
+
+```text
+Quaternius' Universal Animation Library 1 and 2 (CC0), read off its own skeleton into turns that any body of ours can do. The heroes' motion since 29 December 2026 comes from here and from nowhere else.
+
+1. In Blender (tried with 5.2, through the MCP or its console; it works in a scene of its own, "UAL", and takes away only what it brought):
+     import runpy; runpy.run_path('<repo>/tools/motion/ual_read.py', init_globals=dict(SRC='<folder with both archives unpacked>', OUT='<folder for npz>', BODY='M', PART='0/2'))
+   BODY: 'M' the mannequin of the library, 'F' the Female Mannequin of UAL 2 with the library's clips laid on her own bones (the zips hold no clips of her own): narrower shoulders, shorter upper arms. PART: every n-th clip, when all at once takes too long.
+   Every clip twice: <OUT>/<body>/<Clip>.npz as it stands on the spot, <OUT>/<body>/<Clip>_RM.npz with the way it travels (the archive's _RM file); for a blow or a leap the second knows where the boots really stood.
+2. Outside:  python tools/motion/ual_read.py check <OUT>     what must hold of every clip, by number; exit 1 if anything does not
+3. python tools/motion/ual_read.py deal <OUT> <hero> <folder> name=Clip[,rm][,mirror] ...     hands clips to one hero under his own names, as <Hero>_Pack__<name>.npz; then fit.py and pack.py as ever
+
+The bones are named one by one, with their capitals (it is `Head`, not `head`); one that is missing stops everything. What is written: tools/motion/read.py (fifteen turns away from the rest, limbs in a frame of their own, so that the roll of
+the source's bones does not matter; hips and ankles in leg lengths; which way the knees point), and `man`: shoulder, upper arm and forearm of the mannequin in metres, by which fit.py knows where its hands were.
+```
+
 ### `tools/motion/ward.mjs`
 
 ```text

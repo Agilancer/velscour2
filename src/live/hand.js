@@ -1,4 +1,5 @@
 // The Unseen Hand: the one on the glass. The dead pay for it; once it is paid, press on an enemy, drag it through the others, and let it fly. It comes back for more.
+import { painted } from '../ui/paint.js';
 import * as THREE from 'three';
 import { M } from '../render/fx.js';
 
@@ -58,7 +59,14 @@ export class Hand {
   /** Whom it would like: five fingertips round the worst of them, and how many times it is paid for. */
   draw(x, st) {
     if (!this.may || !this.vig.active && this.n < 2) return; const G = this.G, P = {}; let b = this.eye; if (!b || b.dead || b.asleep || G.hero.dist(b) > 10 || (this.look = (this.look || 0) - 1) < 0) { this.look = 40; b = null; let v = 1e9; for (const u of G.foes) { if (u.dead || u.asleep || u.born > 0) continue; const d = G.hero.dist(u) - (u.champion ? 6 : 0) - (u.F.boss ? 9 : 0); if (d < v && G.hero.dist(u) < 9) { v = d; b = u; } } this.eye = b; } if (!b) return;
-    st.screen(b.x, b.body.height * b.scale + .35 + b.y, b.z, P); if (P.off) return; const n = this.n | 0, t = G.t, s = 1 + Math.sin(t * 5) * .06; x.save(); x.translate(P.x, P.y - 16); x.scale(s, s); x.lineCap = 'round'; x.lineJoin = 'round'; const limbs = () => { x.beginPath(); for (const [q, y, X, Y] of [[-4.6, 2, -5.6, 11], [-1.6, 3, -1.9, 14.5], [1.6, 3, 1.7, 14], [4.6, 2, 5.2, 10.5], [5, -3, 10.5, 4]]) { x.moveTo(q, y); x.lineTo(X, Y); } x.moveTo(-3.6, -3); x.lineTo(3.6, -3); x.moveTo(-3.6, 0); x.lineTo(3.6, 0); x.moveTo(0, -4); x.lineTo(0, -11); };
-    limbs(); x.lineWidth = 6.6; x.strokeStyle = 'rgba(4,6,16,.9)'; x.stroke(); limbs(); x.lineWidth = 3.6; x.strokeStyle = '#a9c4ff'; x.stroke(); for (let i = 0; i < n; i++) { x.beginPath(); x.arc((i - (n - 1) / 2) * 8, -19, 2.6, 0, TAU); x.fillStyle = '#dfe9ff'; x.fill(); x.lineWidth = 1.4; x.strokeStyle = 'rgba(4,6,16,.9)'; x.stroke(); } x.restore();
+    if (b === this.vig.brink.u || b === this.vig.parry.w?.u) return;
+    st.screen(b.x, b.body.height * b.scale + .35 + b.y, b.z, P);
+    if (P.off) return;
+    const n = this.n | 0;
+    x.save();
+    x.translate(P.x, P.y - (b.champion ? 35 : 20) + 1.6 * Math.sin(G.t * 4));
+    painted(x, 'hand', 0, 0, 34);
+    for (let i = 0; i < n; i++) painted(x, 'charge', (i - (n - 1) / 2) * 10, -20, 10);
+    x.restore();
   }
 }

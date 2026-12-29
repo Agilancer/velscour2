@@ -1,5 +1,6 @@
 // What a watcher can do for a hero in a fight: reap what rises from the dead, call for the last blow, turn a guardian's arm aside on the beat, and hold a stopped heart until it goes again.
 // Left alone, the hero does a fair part of all this without help; a hand that joins in does it better.
+import { painted } from '../ui/paint.js';
 import * as THREE from 'three';
 import { UP, UPGLSL } from '../render/lift.js';
 import { EL } from '../data/elements.js';
@@ -10,30 +11,31 @@ import { GPU } from '../render/gpu.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[(Math.random() * l.length) | 0];
 
 // ------------------------------------------------------------------------------------------------ souls
-/** What rises: a little pale face with a tail, drawn by formula, all of them at once. */
+/** What rises: a painted wisp pulled toward the hero, all of them at once. */
 export class Souls {
   constructor(vig) {
     this.vig = vig; this.G = vig.G; this.all = []; this.chain = 0; this.chainT = 0; this.cap = 40; const g = this.g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); this.a = new THREE.InstancedBufferAttribute(new Float32Array(this.cap * 4), 4); this.c = new THREE.InstancedBufferAttribute(new Float32Array(this.cap * 4), 4); for (const q of [this.a, this.c]) q.setUsage(THREE.DynamicDrawUsage); g.setAttribute('a', this.a); g.setAttribute('c', this.c); g.instanceCount = 0;
-    const U = { ...UP, t: { value: 0 } };
-    this.mat = GPU.on ? GPU.shade({ name: 'souls', uniforms: U, attrs: { a: 'vec4', c: 'vec4' }, ...premul, head: 'fn h(p: vec2f) -> f32 { return fract(sin(dot(p, vec2f(12.9, 78.2))) * 43758.5); } fn n(p: vec2f) -> f32 { let i = floor(p); var f = fract(p); f *= f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2f(1., 0.)), f.x), mix(h(i + vec2f(0., 1.)), h(i + 1.), f.x), f.y); }',
-      vert: 'let u = position.xy; let k = c; var v = viewMatrix * vec4f(a.x, a.y + UPAT(a.xz), a.z, 1.); v = vec4f(v.xy + position.xy * vec2f(.72, 1.) * a.w, v.zw); v.z += .5; gl_Position = projectionMatrix * v; v1 = vec4f(u, 0., 0.); v2 = k;',
-      frag: `let u = v1.xy; let k = v2; let s = k.w * 40.; let tm = t * 1.7 + s; var p = u; let up = smoothstep(-.1, 1., p.y); p.x += (n(vec2f(p.y * 2.2 - tm * 1.4, s)) - .5) * .85 * up; let w = .52 * (1. - .95 * up) * smoothstep(-.98, -.40, p.y); let d = abs(p.x) / max(w, .02);
-          let body = ss(1.15, .35, d) * ss(1., .25, p.y + (n(vec2f(u.x * 4., tm * 2.)) - .5) * .6); let q = p - vec2f(0., -.34); let gape = .10 + .06 * sin(tm * 3.1);
-          let eye = ss(.13, .07, length((q - vec2f(-.17, .11)) * vec2f(1., .85))) + ss(.13, .07, length((q - vec2f(.17, .11)) * vec2f(1., .85))); let mouth = ss(1., .6, length((q - vec2f(0., -.20)) / vec2f(.10, gape + .06))); let dark = min(1., eye + mouth);
-          let halo = exp(-3.2 * length(u * vec2f(1.2, .9) + vec2f(0., .22))) * .55; let al = body * (.62 + .38 * n(p * 5. + tm)); let col = k.rgb * (al * (1. - dark * .96) * 1.15 + halo * (1. - dark * body)); gl_FragColor = vec4f(col, al * (.30 + .55 * dark));` })
-      : new THREE.ShaderMaterial({ uniforms: U, ...premul, vertexShader: UPGLSL + 'attribute vec4 a, c; varying vec2 u; varying vec4 k; void main(){ u = position.xy; k = c; vec4 v = viewMatrix * vec4(a.x, a.y + upAt(a.xz), a.z, 1.); v.xy += position.xy * vec2(.72, 1.) * a.w; v.z += .5; gl_Position = projectionMatrix * v; }',
-      fragmentShader: `uniform float t; varying vec2 u; varying vec4 k; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
-        void main(){ float s = k.w * 40., tm = t * 1.7 + s; vec2 p = u; float up = smoothstep(-.1, 1., p.y); p.x += (n(vec2(p.y * 2.2 - tm * 1.4, s)) - .5) * .85 * up; float w = .52 * (1. - .95 * up) * smoothstep(-.98, -.40, p.y); float d = abs(p.x) / max(w, .02);
-          float body = smoothstep(1.15, .35, d) * smoothstep(1., .25, p.y + (n(vec2(u.x * 4., tm * 2.)) - .5) * .6); vec2 q = p - vec2(0., -.34); float gape = .10 + .06 * sin(tm * 3.1);
-          float eye = smoothstep(.13, .07, length((q - vec2(-.17, .11)) * vec2(1., .85))) + smoothstep(.13, .07, length((q - vec2(.17, .11)) * vec2(1., .85))), mouth = smoothstep(1., .6, length((q - vec2(0., -.20)) / vec2(.10, gape + .06))); float dark = min(1., eye + mouth);
-          float halo = exp(-3.2 * length(u * vec2(1.2, .9) + vec2(0., .22))) * .55; float al = body * (.62 + .38 * n(p * 5. + tm)); vec3 col = k.rgb * (al * (1. - dark * .96) * 1.15 + halo * (1. - dark * body)); gl_FragColor = vec4(col, al * (.30 + .55 * dark)); }` });
+    const U = { ...UP, atlas: { value: this.G.fx.p.atlas } };
+    // Cell 56. The foot of the wisp stays near the touch point as its tail rises.
+    this.mat = GPU.on ? GPU.shade({ name: 'souls', uniforms: U, attrs: { a: 'vec4', c: 'vec4' }, ...premul,
+      vert: `var v = viewMatrix * vec4f(a.x, a.y + UPAT(a.xz), a.z, 1.);
+        v = vec4f(v.xy + (position.xy + vec2f(.2, .36)) * a.w, v.z + .5, v.w);
+        gl_Position = projectionMatrix * v; v1 = vec4f((vec2f(.5, 7.5) + position.xy * vec2f(.5, -.5)) / 8., 0., 0.); v2 = c;`,
+      frag: 'let m = T(atlas, v1.xy).r; gl_FragColor = vec4f(v2.rgb * (1.6 * m), .52 * m);' })
+      : new THREE.ShaderMaterial({ uniforms: U, ...premul,
+        vertexShader: UPGLSL + `attribute vec4 a, c; varying vec2 uvSoul; varying vec3 tint;
+          void main(){ vec4 v = viewMatrix * vec4(a.x, a.y + upAt(a.xz), a.z, 1.);
+            v.xy += (position.xy + vec2(.2, .36)) * a.w; v.z += .5;
+            gl_Position = projectionMatrix * v; uvSoul = (vec2(.5, 7.5) + position.xy * vec2(.5, -.5)) / 8.; tint = c.rgb; }`,
+        fragmentShader: `uniform sampler2D atlas; varying vec2 uvSoul; varying vec3 tint;
+          void main(){ float m = texture2D(atlas, uvSoul).r; gl_FragColor = vec4(tint * (1.6 * m), .52 * m); }` });
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.mesh.renderOrder = 21; this.mesh.visible = false; this.G.stage.S.add(this.mesh);
   }
   clear() { this.all.length = 0; this.mesh.visible = false; this.chain = 0; }
   /** Something died. */
   kill(u, H) { if (!u.F || u.F.boss || this.all.length >= this.cap - 2) return; const big = u.champion, R = Math.random(); if (!big && R > .34) return; const el = big ? 'fire' : R < .05 ? 'arcane' : 'cold'; for (let i = 0; i < (big ? 3 : 1); i++) this.all.push({ x: u.x + rnd(-.3, .3), y: .7, z: u.z + rnd(-.3, .3), t: -.2 - i * .18, s: big ? .46 : R < .05 ? .44 : .34, seed: Math.random(), el, worth: big ? 2 : R < .05 ? 3 : 1, vx: rnd(-.4, .4), vz: rnd(-.4, .4), life: rnd(4.6, 6) }); }
   update(dt, real) {
-    const G = this.G, h = G.hero, A = this.a.array, C = this.c.array; this.mat.uniforms.t.value += dt; if ((this.chainT -= real) < 0 && this.chain) { if (this.chain >= 5) this.vig.emit('chain', this.chain); this.chain = 0; } let n = 0;
+    const G = this.G, h = G.hero, A = this.a.array, C = this.c.array; if ((this.chainT -= real) < 0 && this.chain) { if (this.chain >= 5) this.vig.emit('chain', this.chain); this.chain = 0; } let n = 0;
     for (let i = this.all.length - 1; i >= 0; i--) { const o = this.all[i]; o.t += dt; if (o.t < 0) continue; const late = o.took || o.t > o.life; if (late) { const dx = h.x - o.x, dy = 1.2 - o.y, dz = h.z - o.z, d = Math.hypot(dx, dy, dz) || 1, v = (o.v = Math.min(18, (o.v || 1.5) + dt * (o.took ? 40 : 9))) * dt; if (d < Math.max(.35, v)) { this.all.splice(i, 1); this.give(o); continue; } o.x += dx / d * v; o.y += dy / d * v; o.z += dz / d * v; } else { o.x += (o.vx + Math.sin(G.t * 1.3 + o.seed * 20) * .35) * dt; o.z += (o.vz + Math.cos(G.t * 1.1 + o.seed * 30) * .35) * dt; o.y += (1.15 + Math.sin(G.t * 2 + o.seed * 9) * .3 - o.y) * Math.min(1, dt * 1.4); }
       const e = EL[o.el].c, q = Math.min(1, o.t * 3), j = n * 4, s = o.s * (o.took ? .8 : 1) * q; A[j] = o.x; A[j + 1] = o.y; A[j + 2] = o.z; A[j + 3] = s; const k = o.took ? 1.5 : .62; C[j] = (e[0] * .55 + .5) * k; C[j + 1] = (e[1] * .55 + .5) * k; C[j + 2] = (e[2] * .55 + .5) * k; C[j + 3] = o.seed; n++; }
     this.g.instanceCount = n; this.mesh.visible = n > 0; if (n) { this.a.needsUpdate = this.c.needsUpdate = true; }
@@ -56,9 +58,8 @@ export class Brink {
     G.during(.16, (dt, t) => { const k = t / .16; h.x = x0 + (p.x - x0) * k; h.z = z0 + (p.z - z0) * k; G.fx.p.one({ x: h.x, y: rnd(.4, 1.6), z: h.z, s: .22, s1: .02, c: EL[h.C.el].c, a: .5, life: .3, t: T.glow, weak: true }); }, () => { R.play(n, { fade: .03, speed: 1.35 }); G.after(.2, () => {
       this.busy = false; this.u = null; if (u.dead) return; u.safe = 0; const dx = u.x - h.x, dz = u.z - h.z, l = Math.hypot(dx, dz) || 1; G.vfx.slash(h.x, h.z, h.yaw, 2.2 + u.r, 'blood', 1, 1.6, .5, 1.3); G.gibs.jet(u.body, 'neck', 1.6, 1.3, 1.6); G.hitstop(.09); G.stage.quake(.5, u.x, u.z); if (called) { u.owes = (u.owes || 0) + 1; h.smite = Math.min(100, h.smite + 8); G.float(u.x, u.body.height * u.scale + .5, u.z, pick(['Amen', 'And stay there', 'Next', 'Kneel longer']), '#ffd98a', 17); this.vig.emit('execute', u); } G.kill(u, { c: h, el: h.C.el === 'phys' ? 'blood' : h.C.el, big: true, m: {} }, dx / l, dz / l, 1.4); }); });
   }
-  draw(x, st, w) { const u = this.u; if (!u || this.busy) return; const P = {}; st.screen(u.x, u.body.height * u.scale * .6, u.z, P); if (P.off) return; const k = this.t / this.T, r = 26 + 34 * k, b = 1 + Math.sin(this.G.t * 14) * .06; x.save(); x.translate(P.x, P.y); x.lineWidth = 3; x.strokeStyle = 'rgba(255,70,40,.95)'; x.beginPath(); x.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + TAU * k); x.stroke(); x.scale(b, b); skull(x, 15); x.restore(); }
+  draw(x, st, w) { const u = this.u; if (!u || this.busy) return; const P = {}; st.screen(u.x, u.body.height * u.scale * .6, u.z, P); if (P.off) return; const k = this.t / this.T, r = 26 + 34 * k, b = 1 + Math.sin(this.G.t * 14) * .06; x.save(); x.translate(P.x, P.y); x.lineWidth = 3; x.strokeStyle = 'rgba(255,70,40,.95)'; x.beginPath(); x.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + TAU * k); x.stroke(); x.scale(b, b); painted(x, 'skull', 0, 0, 38); x.restore(); }
 }
-export function skull(x, r) { x.fillStyle = 'rgba(255,226,190,.96)'; x.beginPath(); x.arc(0, -r * .18, r * .82, 0, TAU); x.fill(); x.fillRect(-r * .46, r * .35, r * .92, r * .52); x.fillStyle = '#3a0705'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(s * r * .34, -r * .10, r * .23, r * .27, 0, 0, TAU); x.fill(); } x.beginPath(); x.moveTo(0, r * .14); x.lineTo(-r * .10, r * .34); x.lineTo(r * .10, r * .34); x.fill(); for (let i = -1; i < 2; i++) x.fillRect(i * r * .26 - 1, r * .52, 2, r * .35); }
 
 // ------------------------------------------------------------------------------------------------ the arm of a god
 /** A guardian's great blows can be turned aside: a ring closes on it, and whoever taps as it shuts has the hero catch the blow. Each one caught, and all the harm done, brings it nearer to breaking. */
@@ -73,7 +74,7 @@ export class Parry {
   harm(u, share) { this.stagger(u, share * 1.1); }
   stagger(u, k) { if (u.broken > 0 || u.dead) return; u.stag = (u.stag || 0) + k / (1 + (u.breaks || 0) * .3); if (u.stag < 1) return; const G = this.G; u.stag = 0; u.breaks = (u.breaks || 0) + 1; u.broken = 4.5; u.stun = 4.5; u.busy = 0; const R = u.body.rig, C = R?.clips?.stagger; if (C) R.play('stagger', { fade: .08, speed: 4 * C.dur / 4.5 });     // the stunned move at a quarter of their pace
     u.amp = Math.max(u.amp || 0, 40); this.w = null; G.slowmo(.3, .8); G.stage.quake(1, u.x, u.z); G.hitstop(.12); G.sound('shield_break', u.x, u.z, 1); G.sound('slam', u.x, u.z, 1); G.voice(u, 'wail'); G.vfx.nova(u.x, u.z, 5, 'holy', 1); const p = u.body.at('chest', G.va); G.fx.p.burst(p.x, p.y, p.z, { n: 50, v: [2, 8], s: [.05, .16], c: [.5, .42, .3], life: 1.3, t: T.splinter, add: 0, g: 11, land: 3, spin: 9, lit: 1 }); G.banner(u.F?.gives || 'Broken', '#ffd98a', 1.5); this.vig.emit('break', u); }
-  draw(x, st) { const w = this.w; if (!w || w.done) return; const P = {}, u = w.u; st.screen(u.x, u.body.height * u.scale * .52, u.z, P); if (P.off) return; const k = Math.max(0, 1 - w.t / w.lead), r = 34, near = Math.abs(w.t - w.lead) < .17; x.save(); x.translate(P.x, P.y); x.lineWidth = near ? 6 : 3; x.strokeStyle = near ? '#fff2c0' : 'rgba(255,217,138,.75)'; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.stroke(); x.lineWidth = 4; x.strokeStyle = near ? '#ffffff' : 'rgba(255,90,40,.95)'; x.beginPath(); x.arc(0, 0, r + 74 * k, 0, TAU); x.stroke(); for (let i = 0; i < 4; i++) { const a = i * TAU / 4 + TAU / 8, q = r + 74 * k; x.beginPath(); x.moveTo(Math.cos(a) * (q + 3), Math.sin(a) * (q + 3)); x.lineTo(Math.cos(a) * (q + 13), Math.sin(a) * (q + 13)); x.stroke(); } x.restore(); }
+  draw(x, st) { const w = this.w; if (!w || w.done) return; const P = {}, u = w.u; st.screen(u.x, u.body.height * u.scale * .52, u.z, P); if (P.off) return; const k = Math.max(0, 1 - w.t / w.lead), r = 34, near = Math.abs(w.t - w.lead) < .17; x.save(); x.translate(P.x, P.y); x.lineWidth = near ? 6 : 3; x.strokeStyle = near ? '#fff2c0' : 'rgba(255,217,138,.75)'; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.stroke(); x.lineWidth = 4; x.strokeStyle = near ? '#ffffff' : 'rgba(255,90,40,.95)'; x.beginPath(); x.arc(0, 0, r + 74 * k, 0, TAU); x.stroke(); painted(x, 'shield', 0, 0, near ? 36 : 29); for (let i = 0; i < 4; i++) { const a = i * TAU / 4 + TAU / 8, q = r + 74 * k; x.beginPath(); x.moveTo(Math.cos(a) * (q + 3), Math.sin(a) * (q + 3)); x.lineTo(Math.cos(a) * (q + 13), Math.sin(a) * (q + 13)); x.stroke(); } x.restore(); }
 }
 
 // ------------------------------------------------------------------------------------------------ the last beat
@@ -88,9 +89,17 @@ export class Beat {
   end() { const o = this.on, G = this.G, h = G.hero; this.on = null; G.slo = 0; h.busy = 0; const n = o.hit.filter((v) => v > 0).length, up = o.touched ? n >= 3 : Math.random() < .5; h.safe = 0; if (!up) { this.vig.emit('fell', o); h.hp = 0; G.kill(h, this.last || { el: 'blood', m: {} }, 0, 1, 1); return; } h.hp = h.hpMax * (o.touched ? .6 : .35); h.safe = 2.2; G.stage.punch = 1.3; G.slowmo(.4, .5); G.vfx.pillar(h.x, h.z, 2.2, 'blood', 1.1); G.vfx.nova(h.x, h.z, 6, 'blood', 1.4); G.stage.quake(1, h.x, h.z); G.sound('gib', h.x, h.z, .8); G.banner(o.touched ? 'Not yet' : 'It goes on by itself', '#ff8a7a', 1.4); const [a, b] = h.hit(h.basicK()); G.circle(h, h.x, h.z, 6, (u) => G.hurt(u, { c: h, el: 'blood', d: [a * 3, b * 3], crit: h.crit, critD: h.critD, m: { stun: true }, knock: 10 }, u.x - h.x, u.z - h.z)); this.vig.emit('stood', o); }
   draw(x, st, W, H) { const o = this.on; if (!o) return; const h = this.G.hero, P = {}; st.screen(h.x, 1, h.z, P); const near = Math.min(...o.beats.map((b) => Math.abs(o.t - b))), pulse = Math.max(0, 1 - near * 5), g = x.createRadialGradient(P.x, P.y, 60 + pulse * 26, P.x, P.y, Math.max(W, H) * .62); g.addColorStop(0, 'rgba(30,0,0,0)'); g.addColorStop(.5, 'rgba(24,0,0,.72)'); g.addColorStop(1, 'rgba(6,0,0,.95)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.save(); x.translate(P.x, P.y); x.lineWidth = 3 + pulse * 4; x.strokeStyle = `rgba(255,${60 + 150 * pulse | 0},${50 + 130 * pulse | 0},.95)`; x.beginPath(); x.arc(0, 0, 62, 0, TAU); x.stroke(); const nx = o.beats.find((b) => b > o.t - .1); if (nx !== undefined) { const k = Math.max(0, nx - o.t); x.lineWidth = 3; x.strokeStyle = 'rgba(255,230,190,.9)'; x.beginPath(); x.arc(0, 0, 62 + k * 210, 0, TAU); x.stroke(); }
-    o.beats.forEach((b, i) => { const v = o.hit[i], X = (i - 1.5) * 34; x.fillStyle = v > 0 ? '#ff4a3a' : v < 0 ? '#3a2420' : 'rgba(255,220,190,.35)'; heart(x, X, 104, 12); }); x.restore(); }
+    o.beats.forEach((b, i) => {
+      const v = o.hit[i];
+      x.save(); x.translate((i - 1.5) * 35, 104);
+      this.G.hud.app.hands.disc(x, 16);
+      x.globalAlpha = v ? 1 : .8;
+      painted(x, v > 0 ? 'heart' : v < 0 ? 'skull' : 'quest', 0, 0, v > 0 ? 29 : 24);
+      x.restore();
+    });
+    x.restore();
+  }
 }
-function heart(x, X, Y, r) { x.beginPath(); x.moveTo(X, Y + r); x.bezierCurveTo(X - r * 1.5, Y - r * .1, X - r * .8, Y - r * 1.2, X, Y - r * .35); x.bezierCurveTo(X + r * .8, Y - r * 1.2, X + r * 1.5, Y - r * .1, X, Y + r); x.fill(); }
 
 // ------------------------------------------------------------------------------------------------ the one that got away with it
 /** Whatever kills the hero remembers it, takes something out of the bag, and turns up again further on, larger. */

@@ -8,7 +8,7 @@
 //   J   what drops have fallen on it since the last step (swarm.js), in 4096ths
 // The rows of all of them are counted as in a rendered picture, from the top.
 import * as T from 'three/webgpu';
-import { wgslFn, storageTexture, instancedArray, uniform, texture, globalId } from 'three/tsl';
+import { wgslFn, storageTexture, instancedArray, uniform, uniformArray, texture, globalId } from 'three/tsl';
 import { LIB, upOf, node, tex, BLANK } from './lib.js';
 import { WORLD } from '../surface.js';
 import { UP } from '../lift.js';
@@ -18,9 +18,9 @@ const AT = wgslFn('fn cellAt(x: i32, y: i32, n: i32) -> i32 { return ((y + n) & 
 const HOME = wgslFn(`fn homeOf(x: i32, y: i32, n: i32, mid: vec2f) -> vec2f { let p = (vec2f(f32(x), f32(n - 1 - y)) + .5) / f32(n) * ${SPAN}.; return mid + fract((p - mid) / ${SPAN}. + .5) * ${SPAN}. - ${SPAN / 2}.; }`);      // where in the world
 
 /** The floor's own relief at a point: which of its three grounds lies there is reckoned as in build.js, groundMaterial. */
-const BED = wgslFn(`fn bed(id: vec3u, S: ptr<storage, array<vec2u>, read_write>, H: ptr<storage, array<f32>, read_write>, J: ptr<storage, array<atomic<u32>>, read_write>, out: texture_storage_2d<rgba8unorm, write>, n: i32, tile: vec2i, mid: vec2f,
+const BED = wgslFn(`fn bed(id: vec3u, S: ptr<storage, array<vec2u>, read_write>, H: ptr<storage, array<f32>, read_write>, J: ptr<storage, array<atomic<u32>>, read_write>, out: texture_storage_2d<rgba8unorm, write>, n: i32, tiles: array<vec4f, 16>,
   tA: texture_2d<f32>, tA_s: sampler, tB: texture_2d<f32>, tB_s: sampler, tI: texture_2d<f32>, tI_s: sampler, tArea: texture_2d<f32>, tArea_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, tUp: texture_2d<f32>, tUp_s: sampler, uArea: vec4f, uS: vec4f, uUp: vec4f) -> void {
-  let side = n / 4; if (i32(id.x) >= side || i32(id.y) >= side) { return; } let x = tile.x * side + i32(id.x); let y = n - (tile.y + 1) * side + i32(id.y); let i = cellAt(x, y, n); let p = homeOf(x, y, n, mid);
+  let tile = vec2i(tiles[id.z].xy); let mid = tiles[id.z].zw; let side = n / 4; if (i32(id.x) >= side || i32(id.y) >= side) { return; } let x = tile.x * side + i32(id.x); let y = n - (tile.y + 1) * side + i32(id.y); let i = cellAt(x, y, n); let p = homeOf(x, y, n, mid);
   var h = textureSampleLevel(tNoise, tNoise_s, p * .11, 0.).r * .9 + textureSampleLevel(tNoise, tNoise_s, p * .47, 0.).r * .35;                  // no floor is flat
   if (uS.w > 0.) { let ar = textureSampleLevel(tArea, tArea_s, p * uArea.xy, 0.); let lod = log2(f32(textureDimensions(tA).x) / uS.x / (f32(n) / 64.)) + 1.;      // as coarse as the map itself, or every grain of the stone stands out of the blood
     let a = textureSampleLevel(tA, tA_s, p / uS.x, lod).a; let b = textureSampleLevel(tB, tB_s, p / uS.y, lod).a; let c = textureSampleLevel(tI, tI_s, p / uS.z, lod).a;
@@ -69,20 +69,23 @@ export class Flow {
   constructor(R, rt) {
     const n = this.n = rt.width, w = this.w = n * 28 / SPAN; this.R = R; this.awake = 0; this.late = 0; this.old = 0; const t = this.tex = new T.StorageTexture(n, n); t.generateMipmaps = false; t.mipmapsAutoUpdate = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = t.magFilter = T.LinearFilter; t.isRenderTargetTexture = false;
     const S = instancedArray(n * n, 'uvec2'), H = instancedArray(n * n, 'float'), F = instancedArray(w * w, 'vec4'), J = this.J = instancedArray(n * n, 'uint').toAtomic(), out = storageTexture(t).toWriteOnly(), id = globalId, N = uniform(n, 'int'), W = uniform(w, 'int');
-    this.o = uniform(new T.Vector2(), 'ivec2'); this.dt = uniform(STEP); this.fresh = uniform(0); this.tile = uniform(new T.Vector2(), 'ivec2'); this.mid = uniform(new T.Vector2()); this.k = uniform(1); this.bed = { tA: { value: BLANK }, tB: { value: BLANK }, tI: { value: BLANK }, uS: { value: new T.Vector4(1, 1, 1, 0) } };
-    const B = this.bed; this.enter = BED({ id, S, H, J, out, n: N, tile: this.tile, mid: this.mid, ...tex('tA', B.tA), ...tex('tB', B.tB), ...tex('tI', B.tI), ...tex('tArea', WORLD.tArea), ...tex('tNoise', WORLD.tNoise), ...tex('tUp', UP.tUp), uArea: node(WORLD.uArea), uS: node(B.uS), uUp: node(UP.uUp) }).computeKernel([8, 8]);
+    this.o = uniform(new T.Vector2(), 'ivec2'); this.dt = uniform(STEP); this.fresh = uniform(0); this.tiles = Array.from({ length: 16 }, () => new T.Vector4()); this.pending = 0; this.k = uniform(1); this.bed = { tA: { value: BLANK }, tB: { value: BLANK }, tI: { value: BLANK }, uS: { value: new T.Vector4(1, 1, 1, 0) } };
+    const B = this.bed; this.enter = BED({ id, S, H, J, out, n: N, tiles: uniformArray(this.tiles), ...tex('tA', B.tA), ...tex('tB', B.tB), ...tex('tI', B.tI), ...tex('tArea', WORLD.tArea), ...tex('tNoise', WORLD.tNoise), ...tex('tUp', UP.tUp), uArea: node(WORLD.uArea), uS: node(B.uS), uUp: node(UP.uUp) }).computeKernel([8, 8]);
     this.push = PUSH({ id, S, H, F, n: N, w: W, o: this.o }).computeKernel([8, 8]); this.move = MOVE({ id, S, F, J, spilt: texture(rt.texture), tNoise: node(WORLD.tNoise), out, n: N, w: W, o: this.o, dt: this.dt, fresh: this.fresh }).computeKernel([8, 8]); this.dry = DRY({ id, S, out, n: N, k: this.k }).computeKernel([8, 8]);
     this.treads = this.reach = 0; const Q = this.Q = instancedArray(96, 'vec4'), soles = instancedArray(512, 'float'), many = this.many = uniform(0, 'uint'); this.sole = SOLE({ id, S, W: soles, Q, n: N, many }).computeKernel([8]); this.tread = TREAD({ id, S, J, Q, n: N, many }).computeKernel([8, 8, 1]); this.kernels = [this.enter, this.push, this.move, this.dry, this.sole, this.tread];
   }
   /** The floor of a land: its pictures and how large they lie (build.js); nothing: smooth ground. The map is begun afresh with the next step. */
   wear(maps, scale) { const B = this.bed; B.tA.value = maps?.[0] || BLANK; B.tB.value = maps?.[2] || BLANK; B.tI.value = maps?.[4] || BLANK; B.uS.value.set(...(scale || [1, 1, 1]), maps ? 1 : 0); }
   /** A sixteenth of the map now shows another piece of the world. a, b: which; tx, tz: the middle of what is held, in tiles. */
-  begin(a, b, tx, tz) { this.tile.value.set(a, b); this.mid.value.set(tx * 16, tz * 16); const g = this.n / 32; this.R.compute(this.enter, [g, g, 1]); }
+  begin(a, b, tx, tz) { this.tiles[this.pending++].set(a, b, tx * 16, tz * 16); }
   /** spilt: gore.js has drawn new blood into its picture. */
   update(dt, cx, cz, spilt) {
-    const { R, n, w } = this, g = Math.ceil(w / 8); if (spilt) this.awake = REST; this.old += dt; if (this.old > 2.5) { if (!(this.awake > 0)) { this.k.value = Math.exp(-this.old / 38); R.compute(this.dry, [n / 8, n / 8, 1]); } this.old = 0; }
+    const { R, n, w } = this, g = Math.ceil(w / 8);
+    // The 4 by 4 window visits each tile at most once. Use a Z slice per changed tile, even when the liquid sleeps.
+    if (this.pending) { R.compute(this.enter, [n / 32, n / 32, this.pending]); this.pending = 0; }
+    if (spilt) this.awake = REST; this.old += dt; if (this.old > 2.5) { if (!(this.awake > 0)) { this.k.value = Math.exp(-this.old / 38); R.compute(this.dry, [n / 8, n / 8, 1]); } this.old = 0; }
     if (!(this.awake > 0)) return; this.awake -= Math.min(dt, STEP * 6); this.late = Math.min(this.late + dt, STEP * 3); this.o.value.set(Math.round(cx / SPAN * n - w / 2), Math.round(n - cz / SPAN * n - w / 2)); this.o.value.x = ((this.o.value.x % n) + n) % n; this.o.value.y = ((this.o.value.y % n) + n) % n; this.fresh.value = spilt ? 1 : 0;
-    if (this.treads) { this.many.value = this.treads; this.Q.value.needsUpdate = true; const r = Math.ceil((2 * Math.ceil(this.reach / SPAN * n) + 1) / 8); R.compute(this.sole, [6, 1, 1]); R.compute(this.tread, [r, r, this.treads]); this.treads = this.reach = 0; }
+    if (this.treads) { this.many.value = this.treads; this.Q.value.addUpdateRange(0, this.treads * 8); this.Q.value.needsUpdate = true; const r = Math.ceil((2 * Math.ceil(this.reach / SPAN * n) + 1) / 8); this.sole.dispatchSize = [Math.ceil(this.treads / 8), 1, 1]; this.tread.dispatchSize = [r, r, this.treads]; R.compute([this.sole, this.tread]); this.treads = this.reach = 0; }
     const times = Math.max(spilt ? 1 : 0, Math.floor(this.late / STEP)); for (let i = 0; i < times; i++) { R.compute([this.push, this.move], [g, g, 1]); this.fresh.value = 0; } this.late = Math.max(0, this.late - times * STEP);
   }
   /** A foot comes down: where, which way it points, whose (a number of its own below 512), half its length and width in metres, how much it leaves when it is wet. */

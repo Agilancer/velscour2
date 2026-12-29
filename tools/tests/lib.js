@@ -26,3 +26,9 @@ exports.open = async (opts = {}) => {
   page.on('console', (m) => { if (m.type() === 'error' || opts.verbose) { errors.push(m.text()); console.log('CONSOLE', m.text().slice(0, 900)); } });
   return { page, url: srv.url, errors, cx, close: async () => { await b.close(); srv.close(); } };
 };
+
+// Use the game's import map and real modules for a renderer test, without also starting a campaign.
+exports.modules = async ({ page, url }) => {
+  await page.route(url, async (r) => r.fulfill({ contentType: 'text/html', body: (await (await r.fetch()).text()).split('</head>')[0] + '</head><body></body>' }));
+  await page.goto(url);
+};

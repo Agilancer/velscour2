@@ -11,7 +11,14 @@ export const GPU = { on: false, why: 'not wanted', off: new Set(), rush: false, 
 // WebGPU is what everybody gets who has it. Where it does not do, WebGL2 draws, and this remembers it for a week: it would not start; the page died twice running while it drew (a page that is left says so, one that dies cannot);
 // a lost card did not come back; or the card refused what it was given. `?gpu=webgl2` and `?gpu=webgpu` decide it by hand, and then nothing is remembered.
 const KEY = 'velscour.gpu', WEEK = 7 * 864e5, read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, write = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { /* a private window: then every visit tries anew */ } };
-let auto = false, bad = 0;
+let auto = false;
+/** A replacement device needs its own error listener. Ignore late errors from a former one. */
+export function watchDevice(D) {
+  let bad = 0;
+  D.addEventListener('uncapturederror', (e) => {
+    if (GPU.R?.backend.device === D && ++bad === 3 && giveUp('the card refuses: ' + e.error.message) && !window.READY) location.reload();
+  });
+}
 /** WebGPU does not do here: WebGL2 from the next page on. True if that will change anything. */
 export function giveUp(why) { if (!auto || !GPU.on) return false; console.warn('WebGPU is given up here: ' + why); auto = false; write({ until: Date.now() + WEEK, why: String(why).slice(0, 200) }); return !!read().until; }
 
@@ -24,8 +31,8 @@ export async function pick(canvas, want, off = '') {
     if (!navigator.gpu) throw new Error('this browser has no WebGPU');
     const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!adapter) throw new Error('no adapter'); if (auto && (adapter.info?.isFallbackAdapter || adapter.isFallbackAdapter)) throw new Error('only the processor would draw');
     if (auto) { const n = (was.died || 0) + 1, here = () => { if (auto) write(document.hidden ? {} : { died: n }); }; here(); addEventListener('pagehide', () => { if (auto) write({}); }); addEventListener('pageshow', here); document.addEventListener('visibilitychange', here); }      // a phone may throw a hidden page away: that is no fault
-    const kit = await import('./gpu/index.js'); Object.assign(GPU, kit.KIT); GPU.R = await kit.renderer(canvas);          // only now is the canvas touched: a canvas that has given a webgpu context never gives a webgl2 one
-    GPU.on = true; GPU.why = ''; GPU.R.backend.device.addEventListener('uncapturederror', (e) => { if (++bad === 3 && giveUp('the card refuses: ' + e.error.message) && !window.READY) location.reload(); });
+    const kit = await import('./gpu/index.js'); Object.assign(GPU, kit.KIT); GPU.R = await kit.renderer(canvas, adapter);          // only now is the canvas touched: a canvas that has given a webgpu context never gives a webgl2 one
+    GPU.on = true; GPU.why = ''; watchDevice(GPU.R.backend.device);
   } catch (e) {
     GPU.on = false; GPU.R = null; GPU.why = String(e.message || e); (navigator.gpu ? console.warn : console.info)('WebGPU is not used: ' + GPU.why);
     if (auto && e.taken) { auto = false; /* or leaving would wipe it out again, for ever */ write({ until: Date.now() + WEEK, why: GPU.why }); if (read().until) { location.reload(); await new Promise(() => {}); } } else if (auto && !(read().until > Date.now())) write({});

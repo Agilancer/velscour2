@@ -87,7 +87,8 @@ export class Stage {
     this.lost = true;
     const post = this.post;
     for (const t of [post.main, post.fog, post.lines.mask, post.shafts?.raw, post.deep?.raw, post.deep?.out, ...post.chain, ...post.up, this.gore?.rt, this.moon.shadow.map, this.envRT, ...(this.side?.values() || []), ...(this.book?.rt || [])]) t?.dispose();
-    this.side?.clear(); this.envRT = this.land = this.moon.shadow.map = null;
+    // WebGPU's surviving ShadowNode reuses this target and recreates its storage. Shafts need that same depth texture.
+    this.side?.clear(); this.envRT = this.land = null; if (!this.gpu) this.moon.shadow.map = null;
     this.pm?.dispose(); this.pm = null;
   }
   restoreContext() {
@@ -122,6 +123,11 @@ export class Stage {
   }
   render(dt) {
     if (this.lost) return; if (this.gpu) { this.aged = 0; this.R.updateFrame(); this.R.soft = !!this.live; }      // live: the game runs by itself (main.js), and no picture waits for a shader (gpu/smooth.js)
-    this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; this.cast.run(dt); }      /* the lamps' shadows want everybody where they are now; three need not do it again */ this.lights.cluster?.run(); this.post.render(this.S, this.C, this.lights, dt); this.S.matrixWorldAutoUpdate = true; this.fx.p.swarm?.saw(this.C); if (this.gpu) this.R.soft = false;
+    const auto = this.S.matrixWorldAutoUpdate;
+    try {
+      this.age(dt); if (this.hero) this.watch(this.hero.x, this.hero.y || 0, this.hero.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines);
+      if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; this.cast.run(dt); }      /* the lamps' shadows want everybody where they are now; three need not do it again */
+      this.lights.cluster?.run(); this.post.render(this.S, this.C, this.lights, dt); this.fx.p.swarm?.saw(this.C);
+    } finally { this.S.matrixWorldAutoUpdate = auto; if (this.gpu) this.R.soft = false; }
   }
 }

@@ -64,6 +64,8 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Stairs and storeys | New, 27 December: all nineteen rolled lands climb 14 to 28 m from the gate to the guardian, over 15 to 35 stairs, with terraces in their halls (`src/world/heights.js`, `heights.mjs`). The town, the train, the ship and the siege are still flat. No critic has seen it |
 | What a picture costs (phone, a fight) | About 270 thousand triangles and 110 to 130 draws, from 1,139 thousand and 188; starts after 41 MB instead of 52. Phone frame rate still unmeasured |
 | Mobile stability | Repeated travel now releases land assets. In the seeded low-quality Chromium test, estimated live bitmap data on return to the Temple fell from 336 to 103 MiB. Combat and inventory both recovered after forced WebGL resets. Physical iOS and Android testing remains open |
+| Weapon paths | The Vampire and Rogue no longer show rapid reversals on draw and dash. The Lancer from #113 also passed. Both shield tests are clear for the Lancer and Dragon Knight. Combat event timing is unchanged. |
+| Mobile rendering | [Measurements and sources](MOBILE_RENDERING.md). Smooth mode targets 60 Hz on phones. `?frames` reports the active profile, size and cadence. Ordered WebGPU particle draws, smaller contact buffers, batched floor updates and a softer shadow curve are in. Sustained phone performance remains unverified. |
 
 ## Not done, and known
 

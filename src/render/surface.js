@@ -159,12 +159,12 @@ const FRAG_OUT = /* glsl */`
 #ifdef USE_WOUNDS
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); vec3 keep = min(sp * vec3(1., .42, .38), vec3(.26, .075, .062)) + vec3(.85, .58, .52) * smoothstep(1.8, 9., l) * .55; outgoingLight += (keep - sp - reflectedLight.indirectSpecular * vec3(.45, .80, .82)) * gWet; }
   { vec3 sp = reflectedLight.directSpecular; float l = max(sp.r, max(sp.g, sp.b)); if (l > 1.1) outgoingLight -= sp * (1. - (1.1 + .45 * (1. - exp((1.1 - l) * .5))) / l) * (1. - gWet) * (1. - gSlime); }      // an edge that tips into the light shines like steel, not like a lamp
-  { vec3 vv = normalize(vViewPosition); float nv = dot(normalize(vNormal), vv), ng = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), vv)), fr = pow(1. - abs(nv), 3.6) * step(.0, vWN.y + .35) * (1. - smoothstep(.28, .66, ng));      // along the outline of the body, not along every fold of its cloth or lock of its hair: there the face itself looks at us, only its bent normal does not
+  { vec3 vv = normalize(vViewPosition); float nv = dot(normalize(vNormal), vv), ng = abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), vv)), fr = pow(max(0., 1. - abs(nv)), 3.6) * step(.0, vWN.y + .35) * (1. - smoothstep(.28, .66, ng));      // along the outline of the body, not along every fold of its cloth or lock of its hair: there the face itself looks at us, only its bent normal does not
     #ifdef OPEN
       if (!gl_FrontFacing) { fr = 0.; outgoingLight = max(outgoingLight - reflectedLight.indirectSpecular - reflectedLight.directSpecular, 0.) * .8; }      // the inside of a rag has no shine of its own
     #endif
     outgoingLight += uLift * min(1., uRimK) * (.62 + .38 * vWN.y) * (1. - gWet * .5);      // a black coat is never quite black where there is a sky (a mood says so: lift)
-    outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.12 + .88 * smoothstep(-.1, .8, vWN.y));
+    outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.28 + 1.18 * smoothstep(-.24, .72, vWN.y));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
 #endif
 `;

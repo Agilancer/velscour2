@@ -14,7 +14,8 @@ export const LOOKS = { low: null, mid: { ao: 7, steps: 10, lamps: 6 }, high: { a
 export class Deep {
   constructor(p) {
     this.p = p; const q = LOOKS[p.q.name]; this.S = q && { ms: p.main.samples > 1, ao: GPU.has('ao') ? q.ao : 0, steps: GPU.has('mirror') ? q.steps : 0, lamps: q.lamps }; this.on = !!this.S && !!(this.S.ao || this.S.steps); this.hot = GPU.has('haze') && p.q.name === 'high' ? Array.from({ length: HOT }, () => new T.Vector4()) : null; if (!this.on) return;
-    const rt = () => new T.RenderTarget(4, 4, { type: T.HalfFloatType, format: T.RGBAFormat, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }), F = p.mFog.uniforms; this.raw = rt(); this.out = rt();
+    // The usual pass has one half-float to carry. Only reflections need the other three channels.
+    const rt = () => new T.RenderTarget(4, 4, { type: T.HalfFloatType, format: this.S.steps ? T.RGBAFormat : T.RedFormat, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }), F = p.mFog.uniforms; this.raw = rt(); this.out = rt();
     this.see = post('deep', { ...UP, tMain: { value: p.main.texture }, tDepth: F.tDepth, tGore: WORLD.tGore, tNoise: WORLD.tNoise, uGore: WORLD.uGore, uInv: F.uInv, uVP: { value: new T.Matrix4() }, uEye: WORLD.uEye, uPx: F.uPx, uNear: { value: new T.Vector4() }, uTime: WORLD.uTime, uN: F.uN, uL: F.uL, uC: F.uC }, this.S);
     this.soft = post('soft', { t: { value: this.raw.texture }, tDepth: F.tDepth, uPx: F.uPx, uNear: { value: new T.Vector4() } }, this.S.ms);
   }

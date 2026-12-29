@@ -3,7 +3,7 @@ import * as T from 'three/webgpu';
 import * as tsl from 'three/tsl';
 
 const { uniform, uniformArray, texture, sampler, wgslFn } = tsl;
-export const BLANK = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); BLANK.needsUpdate = true;
+export const BLANK = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); BLANK.minFilter = BLANK.magFilter = T.LinearFilter; BLANK.needsUpdate = true;      // a stand-in for a filtered picture must have a sampler too, even while the land loads
 
 /** The node behind one of the game's `{ value }` holders, made once; from then on the holder's value IS the node's. type: 'int' where the shader wants one.
  * A holder that already has a `node` keeps it: forms.js hands in holders whose node is a varying or the camera's place, to get more into the pixels than three vec4f. */

@@ -103,7 +103,7 @@ async function read(url, maxTex, aniso, crease, prop, plain) {
   const [unfolded, ...results] = await Promise.allSettled([H ? unfold(H, new Uint8Array(buf, ...view(H.bufferView)), box.count, 'JOINTS_0' in A) : null, ...Object.keys(ti).filter((k) => ti[k]).map(async (k) => {
     const im = g.images[g.textures[ti[k].index].extensions.EXT_texture_webp.source], [o, len] = view(im.bufferView);
     const blob = new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), make = () => bitmap(blob, cap[k]), pic = await make(), srgb = k === 'base' || k === 'emissive';
-    tex[k] = (!plain && GPU.on && GPU.squeeze(pic, srgb, aniso, make, m.alphaMode === 'MASK' && k === 'base', k === 'normal')) || texture(pic, srgb, aniso);
+    tex[k] = (!plain && GPU.on && await GPU.squeeze(pic, srgb, aniso, make, m.alphaMode === 'MASK' && k === 'base', k === 'normal')) || texture(pic, srgb, aniso);
   })]);
   const failed = [unfolded, ...results].find((r) => r.status === 'rejected');
   if (failed) {

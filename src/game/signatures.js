@@ -3,6 +3,7 @@
 import { EL } from '../data/elements.js';
 import { T, M, B } from '../render/fx.js';
 import { SPLAT } from '../render/gore.js';
+import { release } from '../skills/accents.js';
 import { Show } from '../skills/kit.js';
 import { signOf } from '../skills/books.js';
 import { signGesture } from '../skills/gestures.js';
@@ -24,6 +25,7 @@ const show = (h, G) => {
   const s = new Show(G, h, null, L);
   // Some books only announce the landing. Start their recording here. A book's own cast is deduplicated.
   if (L.snd?.cast && G.audio?.lib?.on) s.say(L.snd.cast);
+  release(s, true);
   return s;
 };
 /** The gesture of a signature (own/<class>.js: signs, or its book's `clip`), turned to where it goes: it holds the hero no longer than until the blow, and never while they fly or whirl. */

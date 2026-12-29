@@ -30,6 +30,18 @@ export default voiced({
   'Blood Lash': {
     pal: [blood, wine], snd: { cast: [['wet', .8, 1.3], ['whoosh', .6, 1.7], ['~hiss', .8, 2600, 6200, .05, 4, .15]], hit: [['squelch', .35, 1.5]] },
     beam(s, b) {
+
+      // Beads of blood run back along the whip against the direction of the blow.
+      for (let i = 0; i < 7; i++) {
+        s.form('drop', ...b.from, [.18, .31, .18], { mat: 'flesh', c: blood.c, d: wine.d, life: 0, in: .08, out: .11,
+          tick: (k, u, dt, t) => {
+            const p = 1 - (t * 1.4 + i / 7) % 1, w = Math.sin(Math.PI * p), a = p * 13 + t * 5;
+            k.x = lerp(b.from[0], b.to[0], p) + Math.cos(b.yaw) * w * Math.cos(a) * .57;
+            k.z = lerp(b.from[2], b.to[2], p) - Math.sin(b.yaw) * w * Math.cos(a) * .57;
+            k.y = lerp(b.from[1], b.to[1], p) + .58 * w * Math.sin(a); k.roll = a;
+          } });
+      }
+
       const m = (s.turn | 0) % 2 ? -1 : 1, ph = rnd(0, 6), at = (u, t, k = 0) => { const X = b.to[0] - b.from[0], Z = b.to[2] - b.from[2], l = Math.hypot(X, Z) || 1, dx = X / l, dz = Z / l, e = ease(clamp(t / .15)), L = Math.min(l, 5.4) * e * .97, side = m * Math.sin(u * Math.PI) * 1.8 * (1 - e * .62) * (1 - u * .3) + Math.sin(u * 13 - t * 25 + ph) * .46 * Math.min(1, u * 2) * (1 - u * .35) + (k ? .085 * Math.cos(u * 24 + k * 2.09 - t * 9) : 0), y = lerp(b.from[1], 1.0, u) + Math.sin(u * 11 - t * 21) * .26 * u * (1 - u * .4) + (k ? .085 * Math.sin(u * 24 + k * 2.09 - t * 9) : 0) + Math.sin(u * Math.PI) * .25 * (1 - e); return [b.from[0] + dx * u * L + dz * side, Math.max(.06, y), b.from[2] + dz * u * L - dx * side]; };
       for (let k = 1; k <= 3; k++) s.strand('blood', (u) => .066 * (1.15 - u * .70), (u, t) => at(u, t, k), { life: 0, draw: 0, out: .12, c: mul(blood.c, k === 1 ? .9 : .45), d: k === 2 ? [.16, .004, .010] : WET });
       const tip = [0, 0, 0]; s.form('lashbarb', b.from[0], b.from[1], b.from[2], .85, { mat: 'flesh', d: [.42, .012, .018], c: mul(blood.c, .5), life: 0, in: .04, tick: (k, u, dt, t) => { const p = at(1, t), q = at(.93, t); [k.x, k.y, k.z] = p; tip[0] = p[0]; tip[1] = p[1]; tip[2] = p[2]; k.dir = [p[0] - q[0], p[1] - q[1], p[2] - q[2]]; k.roll = t * 9; } });

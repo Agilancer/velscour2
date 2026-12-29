@@ -1,5 +1,6 @@
 // The Barbarian, born in the pit. Hide drums, meat hooks, pit dust, split stone, steam of breath, teeth, war paint: ochre, charcoal, raw red.
 // Everything here is heavy and has been used before. Most of it comes up out of the floor, because that is where he came up himself.
+import { spare } from './discharge.js';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
 import { read } from './gestures.js';
@@ -65,6 +66,15 @@ export default voiced({
   'Whirlwind': {
     pal: [iron, ochre], trail: false, rate: 15, snd: { cast: [['~hiss', .5, 300, 1600, .6, 1.2], ['block', .5, .6]], again: [['whoosh', .22, .7], ['~hiss', .10, 2400, 1200, .14, 2]], hit: [['hit', .28, 1.1], ['squelch', .2, .9]] },
     spin(s, r, dur) {
+
+      // Two scything wakes, one low in the earth and one at shoulder height.
+      if (spare(s, 2)) for (const side of [-1, 1]) {
+        s.strand(side > 0 ? 'flame' : 'light', u => .22 * (1 - u) + .015, (u, t) => {
+          const a = t * 15 + side * 1.57 - u * 2.73, d = r * (.78 + u * .18);
+          return [s.c.x + Math.sin(a) * d, .55 + side * .36 + .24 * Math.sin(u * 4.6), s.c.z + Math.cos(a) * d];
+        }, { life: 0, c: side > 0 ? [2.3, .42, .026] : [1.61, 1.28, .86], draw: .11, out: .16 });
+      }
+
       const c = s.c, N = 5, K = 2.75; s.off = 0; s.way = 0; s.r1 = r; for (let i = 0; i < N; i++) { let o = null; thing(s, 'w_glacier_axe', c.x, -5, c.z, K, (dur || 12) + 1.1, (k, dt, t) => { if (!i) { s.way += dt * 9.5; if (s.off) s.off += dt; } const A = s.way + i / N * TAU, S = Math.sin(A), C = Math.cos(A), g = ease(clamp(t / .28 - i * .08)); if (!s.off) { const R = r * 1.06 - K * .75, lift = .28 * Math.sin(A * 2 + t * 3); k.yaw = A; k.pitch = -HALF - .16 * lift; k.roll = Math.PI; k.x = c.x + S * R * g; k.z = c.z + C * R * g; k.y = .95 + (i % 2 ? .28 : -.22) + lift; k.s = K * (.2 + .8 * g); o = null; } else { o ||= { x: k.x, y: k.y, z: k.z, vx: C * 8 + S * 3, vz: -S * 8 + C * 3, vy: 3.5, w: 0, q: A }; if (o.y > .28 || o.vy > 0) { o.vy -= 17 * dt; o.x += o.vx * dt; o.y = Math.max(.28, o.y + o.vy * dt); o.z += o.vz * dt; o.w += dt * 13; k.yaw = o.q + HALF; k.pitch = o.w; k.roll = 0; } else { k.pitch = Math.PI + .5; k.y = .28 + .55 * K * .75; return; } k.x = o.x; k.y = o.y; k.z = o.z; } }, { out: .5 }); }
       s.sigil(c.x, c.z, r * 1.15, { at: c, p: 1, rings: 0, fill: 'spiral', spin: 7, life: 0, in: .4, c: mul(ochre.c, .10), d: mul(SILT, .9), cov: .9 }); const l = s.lamp(c.x, 1.4, c.z, 4, r * 1.8, 0, { p: 1 }); let e = 0, g = 0;
       return (dt, t) => {

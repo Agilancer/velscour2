@@ -63,6 +63,15 @@ export default {
   'Frost Strike': {
     pal: [frost, rime], trail: false, snd: { cast: [['slash', .55, .72], ['cold_hit', .3, .8, .05]], hit: [['shatter', .22, 1.5], ['slam', .25, 1.5]] },
     blow(s, b) {
+
+      // The blow grows a serrated seam of ice out from the knight's toe.
+      for (let i = 0; i < 6; i++) {
+        const a = b.yaw + (i % 2 ? .14 : -.14), X = Math.sin(a), Z = Math.cos(a), d = b.r * (.34 + i * .13);
+        s.form('lancet', b.x + X * d, .04, b.z + Z * d, [1.01, .47 + i * .16, .83],
+          { mat: 'ice', c: frost.c, d: rime.d, dir: [X, .52 + i * .17, Z], roll: i * 1.32,
+            wait: .026 * i, life: .58, in: .084, how: 'tall', out: .35, bye: 'burn' });
+      }
+
       const sd = b.side, n = 8, W = 58; s.arc('ice', { yaw: b.yaw, r: b.r * 1.14, y: 1.0, w: .55, tilt: sd * .34, from: -W * 1.1 * sd, to: W * 1.1 * sd, life: .24, c: mul(frost.c, .8), d: frost.d });
       for (let i = 0; i < n; i++) { const u = i / (n - 1), a = b.yaw + (u - .5) * 2 * W * sd * Math.PI / 180, R = b.r * (.86 + Math.sin(u * Math.PI) * .20), h = 1.0 + (u - .5) * sd * -.5, l = .34 + Math.sin(u * Math.PI) * .40; s.form('fang', b.x + Math.sin(a) * R, h, b.z + Math.cos(a) * R, [l * 1.5, l * 1.7, l * 1.5], { ...ice(2.2, rime), dir: [Math.sin(a + sd * .7), .22, Math.cos(a + sd * .7)], wait: .03 + u * .07, life: .95, in: .05, how: 'pop', out: .25, bye: 'burn', tick: (k, q, dt, t) => { if (t > .20 + u * .06 && !k.v) { k.dir = null; k.v = [Math.sin(a) * 1.4, rnd(-.5, .8), Math.cos(a) * 1.4]; k.g = 15; k.spin = [rnd(-5, 5), 2, rnd(-5, 5)]; k.land = .05; } } }); }
       s.after(.07, () => { const [x, z] = s.ahead(b.r * .8); snow(s, x, .9, z, 7, { dir: [Math.sin(b.yaw), .2, Math.cos(b.yaw)], cone: .7, v: [2, 5] }); s.light(x, 1, z, 16, 3.6, .16); seal(s, x, z, .95, { rings: 0, fill: 'frost', life: 1.7, in: .08, out: 1.1, c: mul(frost.c, .38), d: [.05, .10, .13] }); });

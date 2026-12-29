@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**28 December, skill effects.** The class books still choose the effect and sound. Five Wizard gestures have new keys. In `skills/accents.js`, drawPower tracks the book and weapon, release fires on the existing cast event, and contact answers the first direct hit on that Show. Signatures and ultimates use release without a skill. Combat title calls have been removed. The skill menu keeps the names. `skills/discharge.js` shares moving electrodes and branch roots across the gold, copper, blue and violet strokes. The first seven spare strand slots are reserved for main effects. A full pool sends essential strikes to the beam renderer.
+
 [LAN parties and local backups](LAN.md) start on the title screen. The desktop game simulates every seat. The helper in `tools/lan` serves the game and forwards controls and snapshots. Guest kits are temporary. Only their own progress is saved locally.
 
 **Conversations and hub returns, 28 December.** The camera in `src/render/conversation.js` frames a shopkeeper beside or above the panel and follows both speakers in live dialogue. A separate orbit keeps the compass stable. Moving away releases the camera. The crowd fades out with it. `Quests.collectHub` takes every eligible town quest once on a live return, then checks again on progress. The opening walk through Herrington Hollow still teaches acceptance. See [QUESTS.md](QUESTS.md).
@@ -454,6 +456,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Spell coverage.** The visual comparisons are staged WebGL captures. The CPU tests exercise both the empty and crowded ribbon pools, but do not measure overdraw, frame time or thermal throttling. Check on physical iOS and Android devices in a crowded fight.
+
 For [LAN co-op](LAN.md), physical Wi-Fi multicast, browser permission prompts and the full scripted encounter list still need field checks. Host authority covers combat. Guests can see differences in special encounters and allied effects. Changing web addresses changes save storage.
 
 **Conversation coverage.** Checked the Hollow in Chromium at 390×844, 844×390 and 1280×720. A physical phone and every possible stall arrangement remain untested. Auto listens to each new request, so busy returns can take longer than the old two-quest visits.
@@ -598,6 +602,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi multicast, browser permission prompts an
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**When adding a spell,** run `node tools/tests/accents.mjs` and `node tools/tests/unique.mjs --all`. Keep secondary particles expendable. Check the moment of release and the recovery at normal zoom. Keep the main channel visible as its target moves. Spell names belong in the skill panel.
 
 Keep the [LAN tests and field checklist](LAN.md) with any changes to combat, saves or the front screen. Test encrypted transfers between the public site and the LAN address.
 

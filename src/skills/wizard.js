@@ -1,7 +1,8 @@
 // The Wizard's book. The cartographer of fire: maps set alight, lines of equal height, brass dividers and mapping pins, furnaces and crucibles, icebergs under the waterline,
-// weather charts, kites on wet string, burning glasses. See kit.js for the words.
+// weather charts, branching discharges, burning glasses. See kit.js for the words.
 import { K, P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { read } from './gestures.js';
+import { discharge, sparks, spare } from './discharge.js';
 /** A sign on the floor. One wider than three metres that stays has its bright moment and then cools, so that the fight on top of it can be seen. */
 const seal = (s, x, z, r, o = {}) => { const q = s.sigil(x, z, r, o), m = Math.max(...q.c); if (r > 1.5 && m > .40 && !(q.life && q.life <= 1)) { const c = q.c, p = Math.min(1, 1.2 / m), e = .38 / m; q.c = mul(c, p); s.during(.6, (dt, t) => { q.c = mul(c, lerp(p, e, ease(clamp(t / .55)))); }); } return q; };
 const ember = P('#ff8a32', 2.3, '#6a1c04', 1), brass = P('#ffd884', 1.6, '#a87428', 1), kiln = P('#ff3c18', 2.4, '#4a0a06', 1), furn = P('#ff6e1c', 2.7, '#3a1206', 1), coal = P('#ff5a1c', 2.4, '#1a0a06', 1), melt = P('#ffc43a', 3, '#8a2404', 1), lava = P('#ff5214', 2.6, '#340a04', 1), vellum = P('#ffcf8a', 1.4, '#a88454', .9), slate = P('#a8b2c4', 1.3, '#2a2e38', 1), soot = P('#ff7a3c', 1.5, '#16100e', 1);
@@ -81,7 +82,19 @@ export default {
   'Fireball': {
     pal: [ember, vellum], trail: false, from: front, fast: 14.5, snd: { cast: [['fire_cast', .5, 1.3], ['crate', .12, 2.7]], land: [['fire_boom', .55, 1.2], ['~hiss', .35, 3400, 500, .5, 1]], hit: [['fire_hit', .35, 1.25]] },
     cast(s) { const h = s.hand('R'); s.bits(FL, h.x, h.y, h.z, 4, { v: [.4, 1.6], up: .8, s: [.2, .35], s1: .05, life: [.12, .25] }); s.light(h.x, h.y, h.z, 12, 3, .14); },
-    shot(s, q) { s.fly(q, 'crumple', .46, { p: 1, mat: 'paper', c: mul(ember.c, 1.2), d: [.34, .19, .08], face: 'tumble', spin: [9, 6, 4] }); s.fly(q, 'crumple', .74, { mat: 'ember', face: 'tumble', spin: [5, -7, 3], a: .75 }); s.tail(q, 'flame', .30, { n: 11, a: .95 }); s.tail(q, 'smoke', .24, { n: 17, a: .45, c: [.2, .12, .08], d: [.05, .04, .035] }); glow(s, q, 17, 4.6); q.tick = () => { if (Math.random() < .5) s.one(pick(FL), q.x + rnd(-.1, .1), q.y + rnd(-.05, .15), q.z + rnd(-.1, .1), { s: rnd(.2, .36), s1: .05, vx: q.vx * .25, vz: q.vz * .25, vy: .7, a: .85, life: .22, rot: rnd(-.4, .4) }); if (Math.random() < .3) s.one(T.ember, q.x, q.y, q.z, { vx: rnd(-1, 1), vy: rnd(.2, 1.4), vz: rnd(-1, 1), g: 4, s: rnd(.02, .045), life: .6 }); }; },
+    shot(s, q) {
+      s.fly(q, 'orb', .51, { mat: 'plasma', c: [3.8, 2.1, .55], d: ember.c, face: 'tumble', spin: [9, 6, 4] });
+      s.fly(q, 'crumple', .72, { mat: 'ember', c: [3.6, .72, .11], face: 'tumble', spin: [5, -7, 3], a: .63 });
+      for (const sign of [-1, 1]) {
+        if (!spare(s, 1)) break;
+        s.strand('flame', u => .225 * (1 - u * .95), u => {
+          const v = Math.hypot(q.vx, q.vz) || 1, d = Math.min(q.t * v, u * 1.87);
+          const a = s.G.t * 17 - u * 6.8, r = sign * (.08 + .23 * Math.sin(Math.PI * u));
+          return [q.x + (q.vz * r * Math.cos(a) - q.vx * d) / v, q.y + r * Math.sin(a) + .21 * u,
+            q.z - (q.vx * r * Math.cos(a) + q.vz * d) / v];
+        }, { c: sign > 0 ? [3.3, 1.38, .08] : [3.6, .26, .02], d: ember.d, life: 0, draw: 0, feed: [], src: q, max: 6, out: .12 });
+      }
+      s.tail(q, 'smoke', .24, { n: 17, a: .45, c: [.2, .12, .08], d: [.05, .04, .035] }); glow(s, q, 17, 4.6); q.tick = () => { if (Math.random() < .5) s.one(pick(FL), q.x + rnd(-.1, .1), q.y + rnd(-.05, .15), q.z + rnd(-.1, .1), { s: rnd(.2, .36), s1: .05, vx: q.vx * .25, vz: q.vz * .25, vy: .7, a: .85, life: .22, rot: rnd(-.4, .4) }); if (Math.random() < .3) s.one(T.ember, q.x, q.y, q.z, { vx: rnd(-1, 1), vy: rnd(.2, 1.4), vz: rnd(-1, 1), g: 4, s: rnd(.02, .045), life: .6 }); }; },
     land(s, x, z, r, i, y = .8) {
       const w = rnd(0, 6); s.form('mapsheet', x, .10, z, [r * 1.3, 1.5, r * 1.6], { p: 1, mat: 'map', c: mul(ember.c, .35), d: [.13, .078, .036], yaw: w, life: 4.2, in: .07, how: 'grow', out: 2.9, bye: 'burn', tick: (k, u, dt, t) => { k.twist = .5 * Math.exp(-t * 5) + Math.min(.16, t * .03); k.y = .06 + .10 * Math.exp(-t * 4); } }); s.ring(9, (a, k) => { const e = k % 3 ? 1 : .62; s.form('flameTongue', x + Math.cos(a) * r * .16, .05, z + Math.sin(a) * r * .16, [1.9 * e, r * rnd(.85, 1.15) * e, 1.9 * e], { mat: k % 3 ? 'ember' : 'molten', c: mul(ember.c, k % 3 ? .8 : .6), dir: [Math.cos(a) * 1.1, k % 3 ? .55 : 1.4, Math.sin(a) * 1.1], roll: k, twist: 1.4, life: rnd(.34, .5), in: .07, how: 'tall', out: .28, bye: 'burn', tick: (q, u, dt, t) => { q.twist = 1.4 + t * 5; } }); }, w); s.arc('flame', { x, z, y: .18, r: .7, w: .5, from: -180, to: 180, grow: r * 1.15 / .7, life: .32, a: .8 }); s.bits(FL, x, .35, z, 18, { v: [1.2, 4.6], up: 1.1, d: 2, s: [.4, .8], s1: .1, life: [.2, .42], a: .55 }); for (let j = 0; j < 3; j++) isoline(s, x, z, r * (.36 + j * .28), { ph: 1.3 + j * .35, wait: .05 + j * .05, life: 3.1 - j * .4, out: 1.6, c: mul(ember.c, .8 - j * .2), w: .035 }); seal(s, x, z, r * .95, { rings: 0, fill: 'ash', life: 5, in: .1, out: 1.6, d: [.012, .009, .007] });
       for (let j = 0; j < 5; j++) { const a = j * 1.26 + rnd(0, .8), v = rnd(2, 4.4); s.form('crumple', x, .5, z, rnd(.12, .22), { mat: 'paper', c: ember.c, d: [.16, .09, .05], v: [Math.cos(a) * v, rnd(2.5, 5), Math.sin(a) * v], g: 12, spin: [9, 5, 7], land: .07, life: rnd(1, 1.6), in: 0, out: .6, bye: 'burn' }); } s.bits(T.ember, x, .5, z, 14, { v: [2, 7], up: 1.2, g: 8, land: 3, st: .07, s: [.02, .05] }); s.dust(x, .3, z, 5, { c: [.06, .045, .035], v: [.6, 2.4], up: 1.4, life: [.7, 1.3] }); s.light(x, 1, z, 60, r * 2.6, .28); s.wave(x, z, .4, .25 * r); s.during(2.6, (dt, t) => { if (Math.random() < .34 * (1 - t / 2.8)) { const a = rnd(0, TAU), d = r * rnd(.45, .78); s.one(pick(FL), x + Math.cos(a) * d, .16, z + Math.sin(a) * d, { vy: rnd(.6, 1.3), s: rnd(.2, .38), s1: .05, a: .85, life: rnd(.28, .45), rot: rnd(-.2, .2) }); } });
@@ -145,6 +158,14 @@ export default {
       s.during(lead, () => { for (let i = 0; i < 2; i++) s.one(pick(FL), q.x + rnd(-.8, .8), q.y + rnd(-.6, 1), q.z + rnd(-.8, .8), { p: 1, vx: 2.4, vy: 5, vz: -2.6, s: rnd(.5, 1), s1: .1, a: .8, life: rnd(.25, .5), rot: rnd(0, 6) }); });
     },
     land(s, x, z, r) {
+      // The bolide arrives obliquely. Molten ejecta skip in its direction of travel.
+      for (let j = 0; j < 6; j++) {
+        const a = -.83 + rnd(-.72, .72), dx = Math.sin(a), dz = Math.cos(a), length = rnd(1.4, 3.2);
+        if (spare(s, 1)) s.strand('flame', u => .19 * (1 - .87 * u), u => [x + dx * u * length,
+          .12 + (1 - u * .66) * Math.abs(Math.sin(5.9 * u)) * length * .59, z + dz * u * length],
+          { life: .58, draw: .24, wait: j * .018, out: .32, c: melt.c, d: kiln.c, bye: true });
+      }
+      sparks(s, x, .48, z, melt.c, 32, 9);
       s.quake(.85, x, z); s.wave(x, z, 1.3, .22 * r, .6); s.light(x, 1.5, z, 130, r * 2.6, .5); s.form('shell', x, .30, z, 2.7, { p: 1, mat: 'molten', c: mul(coal.c, 1.2), pitch: Math.PI + .35, yaw: .8, life: 3, in: 0, out: 1, bye: 'burn' }); s.ring(8, (a, i) => { const v = rnd(3, 7); s.form('boulder', x + Math.cos(a) * .7, .8, z + Math.sin(a) * .7, rnd(.35, .75), { p: 1, mat: 'molten', v: [Math.cos(a) * v, rnd(4, 8), Math.sin(a) * v], g: 17, spin: [6, 4, 5], land: .16, life: rnd(1.8, 2.8), in: 0, out: .8, bye: 'burn' }); }, rnd(0, 6));
       { const h = rnd(.2, .9), dx = Math.cos(h), dz = -Math.sin(h); s.form('hoop', x, .9, z, 1.9, { p: 2, mat: 'metal', d: [.50, .33, .12], pitch: HALF, yaw: h, life: 2.9, in: 0, out: .5, bye: 'burn', tick: (k, u, dt, t) => { const d = 4.6 * (1 - Math.exp(-t * 1.5)), f = clamp((t - 1.3) / .8); k.x = x + dx * d; k.z = z + dz * d; k.pitch = HALF * (1 - f * f) + (f > 0 && f < 1 ? Math.sin(t * 30) * .06 : 0); k.y = .06 + .95 * Math.sin(k.pitch) + Math.abs(Math.sin(t * 7)) * .5 * Math.exp(-t * 3); } }); }
       seal(s, x, z, r * 1.1, { p: 1, rings: 0, fill: 'cracks', life: 5, in: .06, out: 2, c: mul(coal.c, 1), d: [.012, .008, .007] }); seal(s, x, z, r * .5, { p: 1, rings: 0, fill: 'pit', life: 3.4, in: .06, out: 1.4, c: mul(coal.c, .4), d: [.03, .012, .008] }); s.bits(FL, x, .5, z, 24, { p: 1, v: [2, 8], up: 1, d: 1.6, s: [.7, 1.6], s1: .2, life: [.3, .7], a: .8 }); s.bits(T.ember, x, .6, z, 44, { p: 1, v: [3, 12], up: 1.4, g: 9, land: 3, st: .08, s: [.025, .07], life: [.8, 1.8] }); s.dust(x, .3, z, 18, { flat: true, r: [r * .3, r * .7], v: [3, 8], c: [.10, .08, .07] }); s.chips(x, .2, z, 26, { v: [4, 12], s: [.06, .16] });
@@ -200,6 +221,17 @@ export default {
   'Frost Nova': {
     pal: [glacier, rime], snd: { cast: [['cold_boom', .7, .8], ['shatter', .4, .6, .05], ['~tone', .4, 210, 58, .5, 'sine', .04], ['crate', .3, .5, .16]], hit: [['cold_hit', .45, .8]] },
     land(s, x, z, r) {
+      s.ring(6, (a, i) => {
+        const dx = Math.cos(a), dz = Math.sin(a);
+        if (spare(s, 1)) s.strand('light', u => .118 * (1 - .65 * u),
+          u => [x + dx * u * r, .14 + .05 * Math.sin(u * 15), z + dz * u * r],
+          { c: berg.c, life: 1.05, draw: .19, out: .68 });
+        for (const side of [-1, 1]) s.form('fernIce', x + dx * r * .68, .08, z + dz * r * .68,
+          [.95, 1.28, .95], { dir: [dx + side * dz, .36, dz - side * dx], wait: .105 + i * .009, mat: 'ice',
+            life: 1.12, in: .12, out: .7, how: 'grow', c: rime.c, d: deep.d });
+        s.after(.20, () => s.bits(T.ice, x + dx * r * .9, .25, z + dz * r * .9, 5,
+          { weak: true, s: [.046, .12], s1: .012, st: .04, v: [1.7, 4.5], up: 1.4, g: 6, life: [.18, .57] }));
+      }, s.c.yaw);
       seal(s, x, z, r * 1.02, { rings: 0, fill: 'pool', life: 2.1, in: .16, out: .8, c: mul(glacier.c, .5), d: [.010, .045, .075] }); seal(s, x, z, r * 1.06, { p: 1, rings: 1, fill: 'frost', life: 2.8, in: .2, out: 1.2, c: mul(rime.c, .45), d: [.06, .14, .20], cov: .4 }); for (const [n, q, S, w] of [[6, .36, 1.45, .03], [10, .74, 1.85, .12]]) s.ring(n, (a, i) => { const e = r * q * rnd(.94, 1.06), X = Math.cos(a), Z = Math.sin(a), k0 = rnd(.8, 1.1), ph = rnd(0, 6), to = X * .3 > Z ? -1 : 1; s.form('floe', x + X * e, 0, z + Z * e, [S * k0, 1.5, S * rnd(.8, 1.1)], { mat: 'ice', c: mul(rime.c, .24), d: [.20, .42, .56], wait: w, life: 2.1 + rnd(-.2, .2), in: .09, how: 'rise', out: .6, bye: 'rise', roll: a, tick: (k, u, dt, t) => { const tilt = .85 * Math.exp(-t * 3.2) * Math.cos(t * 7.5) ** 2 + .49 + Math.sin(t * 2 + ph) * .05; k.dir = [-X * tilt * to, 1, -Z * tilt * to]; k.y = -.02 + .55 * Math.exp(-t * 4) * Math.abs(Math.cos(t * 5)); } }); }, q * 5);
       s.arc('ice', { x, z, y: .35, r: 1.4, w: 1.0, from: -180, to: 180, grow: r / 1.3, life: .42, dome: .2 }); s.ring(12, (a) => s.bits(T.drop, x + Math.cos(a) * r * .55, .1, z + Math.sin(a) * r * .55, 3, { c: mul(glacier.c, .4), dir: [Math.cos(a) * .4, 1, Math.sin(a) * .4], cone: .3, v: [3, 7], g: 12, st: .1, s: [.04, .09], life: .9 })); s.dust(x, .2, z, 12, { flat: true, r: [.5, r * .7], c: [.30, .36, .42], v: [1, 4], a: [.12, .3], s1: [.9, 1.5] }); s.light(x, 1, z, 60, r * 2, .35); s.wave(x, z, .9, .2 * r); s.quake(.3, x, z);
     },
@@ -273,11 +305,26 @@ export default {
     pulse(s, r) { const c = s.c; seal(s, c.x, c.z, r, { rings: 0, fill: 'cracks', life: 1.2, in: .14, out: .7, c: mul(deep.c, .9), d: [.01, .03, .07] }); s.ring(7, (a, i) => { for (let j = 0; j < 2; j++) { const d = r * (.42 + j * .38), b = a + (j ? .3 : 0); s.form('slab', c.x + Math.cos(b) * d, -.05, c.z + Math.sin(b) * d, [.85 - j * .15, 1.2, .8], { p: 0, mat: 'ice', c: mul(white.c, .14), d: [.08, .26, .48], yaw: -b, wait: j * .06, life: .85, in: .06, how: 'rise', out: .4, bye: 'rise', tick: (k, u, dt, t) => { k.roll = .42 + .4 * Math.exp(-t * 4); k.pitch = (i % 2 ? .3 : -.3); } }); } }, rnd(0, 6)); s.light(c.x, .8, c.z, 34, r * 1.8, .25); s.wave(c.x, c.z, .6, .5); s.quake(.14); s.say([['crate', .7, .4], ['shatter', .35, 1.3]], c.x, c.z); },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 5, { v: [2, 6] }); s.bits(T.ice, h.x, h.y, h.z, 4, { p: 1, v: [1, 4], g: 8, land: 3, s: [.06, .12], life: .8 }); },
   },
-  // he takes the room's temperature, and keeps taking it, until there is none left
+  // six frozen branches close on the last point of heat
   'Absolute Zero': {
     pal: [white, blackice], lead: .52, beat: .62, snd: { cast: [['~tone', .4, 1900, 60, 1.05, 'sine'], ['~tone', .25, 1420, 45, 1.05, 'sine', .04], ['chime', .3, .5]], land: [['cold_boom', 1.1, .5], ['shatter', .9, .55, .04], ['~hiss', .6, 8000, 300, 1, 1]], hit: [['shatter', .4, .9]] },
     mark(s, x, z, r, lead, i) {
-      if (!i) { const [dx, dz] = V(s.c.yaw), X = x - .95, Z = z - .95; s.zero = s.form('thermometer', X, 0, Z, [4.4, 4.2, 4.4], { p: 1, mat: 'bone', c: mul(blackice.c, .25), d: [.30, .28, .24], yaw: CAM, life: 2.0, in: .14, how: 'rise', out: .5, bye: 'burn', tick: (k, u, dt, t) => { k.roll = t > 1.1 ? .10 * Math.sin(t * 50) * Math.exp(-(t - 1.1) * 6) : 0; } }); s.strand('blood', (u) => .13, (u, t) => { const top = lerp(3.9, .62, clamp((t - .1) / 1.02) ** 1.4); return [X + .22, .5 + u * (top - .5), Z + .22]; }, { life: 1.9, draw: 0, out: .4, c: [2.6, .25, .2], d: [.9, .03, .02] }); s.form('orb', X + .06, .60, Z + .06, 1.16, { mat: 'flesh', c: [1.6, .2, .2], d: [.55, .02, .02], life: 1.9, in: .14, how: 'grow', out: .4, bye: 'burn' }); s.during(1.1, () => { for (let j = 0; j < 3; j++) { const a = rnd(0, TAU), d = rnd(.5, 1) * r; s.one(T.mote, x + Math.cos(a) * d, rnd(.2, 2.4), z + Math.sin(a) * d, { vx: -Math.cos(a) * d * 1.3, vz: -Math.sin(a) * d * 1.3, s: rnd(.04, .08), st: .05, life: .5 }); } }); }
+      if (!i) {
+        const frost = [.22, 1.64, 3.2];
+        s.ring(6, (a, j) => {
+          const X = Math.sin(a), Z = Math.cos(a), d = Math.min(r * .64, 2.3);
+          s.form('fernIce', x + X * d, .12, z + Z * d, [.77, 1.75, .77],
+            { mat: 'ice', c: j % 2 ? frost : blackice.c, d: blackice.d, dir: [-X * .78, 1, -Z * .78],
+              life: lead + .27, in: .18, out: .29, how: 'tall', bye: 'burn',
+              tick: (q, u, dt, t) => {
+                const k = clamp(t / lead) ** 3;
+                q.x = x + X * d * (1 - k); q.z = z + Z * d * (1 - k); q.y = .12 + .76 * k;
+              } });
+        });
+        s.form('lodestar', x, 1.9, z, 1.02, { mat: 'prism', c: frost, d: blackice.d, life: lead + .21,
+          in: .18, out: .26, spin: [1.5, 4.8, 1], tick: (q, u, dt, t) => { q.y = 1.9 - 1.6 * clamp(t / lead) ** 4; } });
+        s.bits([T.ice, T.mote], x, .46, z, 19, { weak: true, flat: true, r: [.48, r * .74], v: [.1, .38], vy: [.5, 2.2], c: frost, spin: 4, life: [.36, .88] });
+      }
       else seal(s, x, z, r, { p: 1, rings: 2, band: 'cross', life: lead + .1, in: lead, how: 'close', spin: 0, c: mul(blackice.c, .5) });
     },
     land(s, x, z, r, i) {
@@ -288,43 +335,85 @@ export default {
     hit(s, u, h) { if (!h.dot) s.form('crystal', u.x, -.1, u.z, [2.1, 1.7, 2.1], { p: 1, mat: 'ice', c: mul(blackice.c, .64), d: [.03, .05, .11], dir: [rnd(-.2, .2), 1, rnd(-.2, .2)], life: .8, in: .06, how: 'rise', out: .2, bye: 'burn' }); s.gush(h.x, h.y, h.z, 12, { v: [3, 9], up: 1.3 }); s.pool(u.x, u.z, 1.4, .85); },
   },
   // ================================================================================================ Storm
-  // five quills write on the floor by themselves. Nobody has ever been able to read it and get up again
+  // Five leaders crawl along the paving. Their afterimages keep the bends in the path.
   'Charged Bolt': {
     pal: [volt, vellum], trail: false, from: front, fast: 12.5, snd: { cast: [['zap', .35, 1.7], ['~hiss', .2, 5200, 7600, .3, 6], ['crate', .08, 3]], hit: [['zap', .3, 2.2]] },
-    shot(s, q) { q.a0 = q.a; q.ph = rnd(0, 6); s.tail(q, 'volt', .17, { n: 16, up: .10 - q.y, a: 1, out: .4 }); s.tail(q, 'light', .025, { n: 18, up: .07 - q.y, out: .7, a: .7 }); s.fly(q, 'quill', [1.7, 1.12, 1.7], { p: 1, mat: 'paper', c: mul(volt.c, .5), d: [.66, .60, .50], face: 'x', on: (k, t) => { const a = Math.atan2(q.vx, q.vz); k.y = .07; k.dir = [-Math.sin(a) * .55 + Math.sin(t * 40 + q.ph) * .14, 1, -Math.cos(a) * .55 + Math.cos(t * 33) * .14]; k.roll = CAM; } }); glow(s, q, 8, 2.8); q.tick = () => { if (Math.random() < .45) s.one(T.spark, q.x, .1, q.z, { vx: rnd(-2, 2), vy: rnd(.6, 2.6), vz: rnd(-2, 2), g: 9, s: rnd(.015, .035), st: .06, life: .35 }); }; },
+    shot(s, q) {
+      q.a0 = q.a; q.ph = rnd(0, 6);
+      s.tail(q, 'volt', .19, { n: 14, up: .14 - q.y, out: .32 });
+      s.tail(q, 'light', .086, { n: 15, up: .11 - q.y, out: .24 });
+      s.fly(q, 'starseed', [.96, .69, .96], { mat: 'prism', c: galv.c, up: .22 - q.y, twirl: 11 });
+      glow(s, q, 7, 2.8);
+      let next = 0;
+      q.tick = () => {
+        if (q.t < next) return;
+        next = q.t + .105;
+        const a = Math.atan2(q.vx, q.vz) + (Math.random() > .5 ? .95 : -.95);
+        discharge(s, [q.x, .18, q.z], [q.x + Math.sin(a) * .84, .07, q.z + Math.cos(a) * .84],
+          { width: .071, forks: 0, life: .145, flat: true, veil: false, bow: .16, core: galv.c });
+        sparks(s, q.x, .15, q.z, volt.c, 3, 3.1);
+      };
+    },
     move(s, q) { const t = q.t, a = q.a0 + Math.sin(t * 12 + q.ph) * 1.05 + Math.sin(t * 27 + q.ph * 2) * .75, v = q.v; q.vx = Math.sin(a) * v; q.vz = Math.cos(a) * v; },
     turn(s, q) { q.a0 = Math.atan2(q.vx, q.vz); q.ph = rnd(0, 6) - q.t * 12; },
     die(s, q) { seal(s, q.x, q.z, .55, { rings: 0, fill: 'veins', life: .7, in: .06, out: .5, c: mul(volt.c, .5) }); s.bits(T.zap, q.x, .3, q.z, 3, { v: [.5, 2], s: [.12, .24], life: [.10, .2], rot: rnd(0, 6) }); },
     hit(s, u, h) { s.strand('volt', .22, (v) => [h.x + Math.sin(v * 9) * .10, .1 + v * 1.5, h.z + Math.cos(v * 7) * .10], { life: .22, draw: .04 }); s.gush(h.x, h.y, h.z, 3, { v: [1, 5] }); s.bits(T.spark, h.x, h.y, h.z, 5, { v: [2, 5], g: 9, land: 3, s: [.015, .035], st: .07 }); },
   },
-  // a kite, a wet string, a door key. He let go of the string on purpose
+  // A charge crosses from the open book to the ferrule, then leaps from the staff under load.
   'Lightning Bolt': {
-    pal: [white, brass], trail: false, snd: { cast: [['thunder', .9, 1.35], ['zap', .5, .8], ['ricochet', .2, 1.6]], hit: [['light_boom', .3, 1.7]] },
+    pal: [white, volt, galv], trail: false, snd: { cast: [['thunder', .9, 1.35], ['zap', .5, .8], ['ricochet', .2, 1.6]], hit: [['light_boom', .3, 1.7]] },
+    from: s => s.tip('R'),
     beam(s, b) {
-      const c = s.c, k0 = [0, 0, 0], T0 = s.tip('R'), put = (t) => { const [dx, dz] = V(b.yaw); k0[0] = c.x - .85 + dx * .3 + Math.sin(t * 7) * .10; k0[1] = 3.15 + Math.sin(t * 9) * .12; k0[2] = c.z - .85 + dz * .3 + Math.cos(t * 6) * .10; }; put(0); const tip = () => { const p = s.tip('R'); return [p.x, p.y, p.z]; }, line = (u, sag) => { const p = tip(); return [lerp(p[0], k0[0], u), lerp(p[1], k0[1] - .3, u) - Math.sin(u * Math.PI) * sag, lerp(p[2], k0[2], u)]; };
-      s.form('kite', k0[0], k0[1], k0[2], 1.5, { p: 1, mat: 'paper', c: mul(white.c, .5), d: [.56, .18, .10], yaw: CAM, life: 0, in: .08, how: 'fade', out: .5, bye: 'burn', tick: (k, u, dt, t) => { put(t); k.x = k0[0]; k.y = k0[1]; k.z = k0[2]; k.pitch = -.55 + Math.sin(t * 11) * .10; k.roll = Math.sin(t * 8) * .22; } }); s.form('key', c.x, 2, c.z, .55, { p: 1, mat: 'metal', d: [.60, .42, .16], life: 0, in: .08, tick: (k, u, dt, t) => { const p = line(.42, .12); k.x = p[0]; k.y = p[1] - .52; k.z = p[2]; k.yaw = CAM + Math.sin(t * 13) * .5; k.roll = Math.sin(t * 17) * .3; } }); s.strand('silk', .018, (u) => line(u, .12), { life: 0, draw: 0, c: [.6, .6, .7], d: [.3, .3, .34] });
-      s.strand('volt', .42, (u) => [lerp(k0[0] + 1.6, k0[0], u), lerp(11, k0[1] + .2, u), lerp(k0[2] - 2.2, k0[2], u)], { life: 0, draw: 0 }); s.strand('volt', .20, (u) => line(1 - u, .12), { life: 0, draw: 0 }); const to = (u, w) => { const p = tip(); return [lerp(p[0], b.to[0], u), lerp(p[1], .85, u) + Math.sin(u * Math.PI) * w, lerp(p[2], b.to[2], u)]; }; s.strand('volt', .40, (u) => to(u, .10), { life: 0, draw: .05 }); s.strand('volt', .26, (u) => to(u, -.10), { life: 0, draw: .05, c: volt.c, d: volt.d }); s.strand('light', .07, (u) => to(u, 0), { life: 0, draw: .05, a: .8 });
-      const L = s.lamp(c.x, 1.4, c.z, 40, 7), E = s.lamp(b.to[0], .8, b.to[2], 40, 6); s.light(k0[0], 3, k0[2], 34, 8, .25); s.wave(b.to[0], b.to[2], .7, .4); s.quake(.12, b.to[0], b.to[2]); let e = 0, q = 0; return (dt, t) => { const f = Math.random() < .5 ? 1 : .55; L.p = 20 * f; E.p = 17 * f; E.x = b.to[0]; E.z = b.to[2]; L.x = lerp(c.x, b.to[0], .45); L.z = lerp(c.z, b.to[2], .45); s.bits(T.spark, b.to[0], .8, b.to[2], 2, { v: [2, 7], g: 9, land: 3, s: [.02, .045], st: .08, life: [.3, .7] }); if ((e -= dt) < 0) { e = .09; const u = rnd(.25, .95), p = to(u, 0), a = rnd(0, TAU), R = rnd(.5, 1.2); s.strand('volt', .15, (v) => [p[0] + Math.cos(a) * R * v, p[1] * (1 - v) + .05, p[2] + Math.sin(a) * R * v], { life: .14, draw: .03 }); if ((q = !q)) seal(s, p[0] + Math.cos(a) * R, p[2] + Math.sin(a) * R, rnd(.5, .8), { rings: 0, fill: 'veins', life: 1.4, in: .05, out: 1, c: mul(white.c, .32) }); } };
+      const azure = [.12, .45, 3.4], ice = [1.8, 3.4, 4.2];
+      discharge(s, b.from, b.to, { essential: true, life: 0, forks: 5, width: .157, bend: .141, color: azure, core: ice, hz: 13 });
+      // A violet tracer breaks up the ionised edge without a second straight beam.
+      if (spare(s, 1)) s.keep(s.G.fx.b, s.beam('bolt', b.from, b.to, .33, { c: [.62, .15, 2.5], k: .64, life: 0 }));
+      const l = s.lamp(...b.from, 18, 5), tip = s.form('lodestar', ...b.from, .36, { mat: 'prism', spin: [0, 2, 5], yaw: CAM, p: 2, life: 0, in: .035 });
+      let next = 0;
+      return (dt, t) => {
+        l.x = tip.x = b.from[0]; l.y = tip.y = b.from[1]; l.z = tip.z = b.from[2];
+        const beat = .5 + .5 * Math.cos(t * TAU / .14);
+        tip.s = .23 + .18 * beat; l.p = 10 + 11 * beat;
+        if (t < next) return;
+        next = t + .105;
+        s.one(T.flare, ...b.from, { c: galv.c, s: .76, s1: .18, rot: .3, life: .14 });
+        s.bits(T.spark, ...b.from, 7, { weak: true, c: galv.c, dir: [Math.sin(b.yaw), 0, Math.cos(b.yaw)], cone: .47, v: [3, 9], st: .075, s: [.02, .048], life: [.15, .32] });
+      };
     },
-    hit(s, u, h) { s.strand('volt', .28, (v) => [u.x + Math.sin(v * 8 + h.x) * .22, .05 + v * 1.7, u.z + Math.cos(v * 9) * .22], { life: .16, draw: 0 }); s.gush(h.x, h.y, h.z, 5, { dir: [h.dx, .6, h.dz], cone: .5, v: [3, 8] }); },
+    hit(s, u, h) {
+      const crown = [h.x, h.y, h.z];
+      discharge(s, crown, [u.x, .07, u.z], { color: [.29, .64, 3], width: .12, forks: 2, bend: .23, life: .17 });
+      s.one(T.flare, ...crown, { c: galv.c, rot: -.36, s: .88, s1: .13, life: .19 });
+      sparks(s, ...crown, galv.c, 12, 6);
+      s.light(...crown, 13, 3.2, .15, { p: 1 });
+      s.gush(...crown, 5, { dir: [h.dx, .6, h.dz], cone: .5, v: [3, 8] });
+    },
   },
-  // fold the map so that here lies on there. Step across the crease. Smooth it out again
+  // The two lips of a violet rift close behind him, before opening at his destination.
   'Teleport': {
     pal: [ozone, vellum], trail: false, snd: { cast: [['crate', .3, 2], ['zap', .4, .65], ['~tone', .25, 180, 1500, .16, 'sine'], ['~tone', .2, 1500, 260, .2, 'sine', .14]] },
     leave(s, x, z) {
-      s.fold = [x, z]; const hz = .62; s.form('mapsheet', x, .07, z - hz, [2.2, .8, 1.6], { p: 1, mat: 'map', c: mul(ozone.c, .7), d: [.42, .33, .20], life: .52, in: .03, how: 'fade', out: .3, bye: 'burn' }); s.form('mapsheet', x, .07, z + hz, [2.2, .8, 1.6], { p: 1, mat: 'map', c: mul(ozone.c, .7), d: [.42, .33, .20], life: .52, in: .03, how: 'fade', out: .3, bye: 'burn', tick: (k, u, dt, t) => { const f = Math.PI * .96 * clamp(t / .15) ** 2; k.y = .09 + Math.sin(f) * hz; k.z = z + Math.cos(f) * hz; k.pitch = -f; } }); s.strand('light', (u) => .16 * Math.sin(u * 3.1), (u, t) => [x + (u - .5) * 2.4, .16 + .1 * t, z], { life: .4, wait: .10, draw: .06, out: .2 }); s.strand('light', (u, t) => .34 * (1 - u) * Math.max(0, 1 - t * 3), (u) => [x, u * 2.4, z], { life: .36, draw: .04, out: .1 }); s.bits(T.zap, x, 1, z, 8, { r: [.2, .6], v: [.4, 2], s: [.14, .32], life: [.10, .25] }); s.light(x, 1, z, 36, 5, .22);
+      s.fold = [x, z]; rift(s, x, z, true);
     },
     arrive(s, x, z) {
-      const hz = .62, o = s.fold || [x, z]; s.form('mapsheet', x, .06, z - hz, [2.2, .8, 1.6], { p: 1, mat: 'map', c: mul(ozone.c, .7), d: [.42, .33, .20], life: 1.5, in: .02, how: 'fade', out: .8, bye: 'burn' }); s.form('mapsheet', x, .06, z + hz, [2.2, .8, 1.6], { p: 1, mat: 'map', c: mul(ozone.c, .7), d: [.42, .33, .20], life: 1.5, in: .02, how: 'fade', out: .8, bye: 'burn', tick: (k, u, dt, t) => { const f = Math.PI * .96 * (1 - ease(clamp(t / .16))); k.y = .07 + Math.sin(f) * hz; k.z = z + Math.cos(f) * hz; k.pitch = -f; } });
-      s.strand('stitch', .075, (u) => [lerp(o[0], x, u), .08 + Math.sin(u * Math.PI) * .02, lerp(o[1], z, u)], { life: 1.3, draw: .14, out: .7, c: mul(ozone.c, .7) }); seal(s, o[0], o[1], .42, { spokes: 4, rings: 0, yaw: CAM, spin: 0, life: 1.2, in: .05, out: .6, c: mul(ozone.c, .8) }); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + .4; s.strand('volt', .24, (u) => { const e = 1 - u; return [x + Math.cos(a + u * 1.5) * 1.5 * e, .06 + 2.1 * u * u, z + Math.sin(a + u * 1.5) * 1.5 * e]; }, { life: .30, draw: .07, wait: i * .015 }); } s.bits(T.spark, x, .9, z, 20, { v: [2, 6], g: 7, land: 3, s: [.02, .045], st: .08 }); s.light(x, 1.2, z, 60, 6.5, .3); s.wave(x, z, .8, .3);
+      const o = s.fold || [x, z];
+      rift(s, x, z, false);
+      for (const side of [-1, 1]) discharge(s, [o[0], .9, o[1]], [x, .9, z],
+        { life: .26, width: .105, color: ozone.c, bow: side * .69, forks: 1 });
+      s.strand('stitch', .075, u => [lerp(o[0], x, u), .08, lerp(o[1], z, u)],
+        { life: 1.3, draw: .14, out: .7, c: mul(ozone.c, .7) });
+      s.wave(x, z, .66, .3);
     },
   },
-  // triangulation: a brass rod stands up wherever a body does, and the bolt takes the shortest way round them all
+  // A copper fault jumps between bodies, leaving a red-hot glass scar at each foot.
   'Chain Lightning': {
     pal: [fulg, copper], trail: false, beat: .09, snd: { cast: [['light_boom', .5, 1.2], ['~tone', .2, 700, 1900, .3, 'sawtooth']], land: [['zap', .5, 1.15], ['block', .3, 1.9]], hit: [['~hiss', .25, 6500, 1500, .14, 3]] },
     link(s, a, b, i) {
-      const H = 2.25, p0 = i ? [a[0], H, a[2]] : a, p1 = [b[0], H, b[2]], A = Math.atan2(b[0] - a[0], b[2] - a[2]); s.form('levelrod', b[0], 0, b[2], [2.1, 1.85, 2.1], { p: 1, mat: 'metal', d: [.46, .25, .11], c: mul(fulg.c, .5), yaw: A, life: 1.15 + i * .03, in: .05, how: 'slam', out: .4, bye: 'burn' }); s.strand('volt', .40, (u) => [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) + Math.sin(u * Math.PI) * .22, lerp(p0[2], p1[2], u)], { life: .34, draw: .05, out: .2 }); s.strand('volt', .30, (u) => [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) - Math.sin(u * Math.PI) * .28, lerp(p0[2], p1[2], u)], { life: .28, draw: .05, out: .2 });
-      s.strand('volt', .22, (u) => [b[0] + Math.sin(u * 7) * .14, H * (1 - u), b[2] + Math.cos(u * 7) * .14], { life: .26, wait: .04, draw: .04 }); s.strand('beads', .045, (u) => [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u), lerp(p0[2], p1[2], u)], { p: 1, life: 1.3, wait: .1, draw: .08, out: .6, a: .8 }); s.arc('light', { x: b[0], z: b[2], y: .08, yaw: A + Math.PI, r: 1.0, w: .10, from: -10, to: 65, life: 1, c: mul(copper.c, .8) }); s.form('fulgurite', b[0], .02, b[2], [2.0, 1.4, 2.0], { p: 1, mat: 'molten', c: mul(fulg.c, .75), d: [.30, .16, .05], yaw: A + i, life: 2.6, in: .06, how: 'grow', out: 1.2, bye: 'burn', tick: (k, u, dt, t) => { k.c = mul(fulg.c, .12 + 1.1 * Math.exp(-t * 2.4)); } }); s.bits(T.spark, b[0], H, b[2], 9, { v: [2, 6], g: 8, land: 3, s: [.02, .045], st: .08 }); s.light(b[0], 1.6, b[2], 22, 5.5, .2);
+      const tip = s.tip(), p0 = i ? a : [tip.x, tip.y, tip.z], H = b[1], A = Math.atan2(b[0] - a[0], b[2] - a[2]);
+      discharge(s, p0, b, { essential: true, color: [3.1, .56, .08], core: [3.5, 2.8, 1.5], width: .145, forks: 2, hz: 9, bow: .32 + .12 * (i % 2), life: .31 });
+      discharge(s, b, [b[0], .08, b[2]], { color: copper.c, width: .08, forks: 0, life: .24, wait: .04, veil: false });
+      s.one(T.flare, ...b, { c: fulg.c, s: 1.3, s1: .18, rot: i * 1.31, life: .20 });
+      s.arc('light', { x: b[0], z: b[2], y: .08, yaw: A + Math.PI, r: 1.0, w: .10, from: -10, to: 65, life: 1, c: mul(copper.c, .8) }); s.form('fulgurite', b[0], .02, b[2], [2.0, 1.4, 2.0], { p: 1, mat: 'molten', c: mul(fulg.c, .75), d: [.30, .16, .05], yaw: A + i, life: 2.6, in: .06, how: 'grow', out: 1.2, bye: 'burn', tick: (k, u, dt, t) => { k.c = mul(fulg.c, .12 + 1.1 * Math.exp(-t * 2.4)); } }); s.bits(T.spark, b[0], H, b[2], 9, { v: [2, 6], g: 8, land: 3, s: [.02, .045], st: .08 }); s.light(b[0], 1.6, b[2], 22, 5.5, .2);
     },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 8, { v: [2, 8], up: 1.3 }); s.bits(T.zap, h.x, h.y, h.z, 3, { v: [.4, 1.4], s: [.2, .4], life: [.08, .16] }); },
   },
@@ -332,8 +421,8 @@ export default {
   'Ball Lightning': {
     pal: [galv, brass], trail: false, from: front, fast: 8.2, snd: { cast: [['light_boom', .4, .6], ['~tone', .3, 110, 122, 1.6, 'sawtooth'], ['gate', .2, 2.2]], hit: [['zap', .4, .55]] },
     shot(s, q) {
-      s.fly(q, 'orb', .86, { mat: 'plasma', face: 'yaw', c: mul(galv.c, .6), up: .15 }); s.fly(q, 'orb', .46, { mat: 'glass', face: 'yaw', c: mul(white.c, .7), d: galv.c, up: .15 }); for (let i = 0; i < 3; i++) s.fly(q, 'hoop', 1.16 + i * .24, { p: 1, mat: 'metal', d: [.40, .24, .08], c: mul(brass.c, .3), face: 'x', up: .15, on: (k, t) => { k.yaw = t * (2.2 - i * 1.1) + i * 2; k.pitch = i === 0 ? t * 4.6 : HALF * .9 + Math.sin(t * 3 + i) * .5; k.roll = i === 1 ? t * 3.8 : .4 * i; } }); glow(s, q, 12, 5.5, { flick: .3 });
-      let e = 0; const way = [[q.x, q.z]]; for (const S of [1, -1]) { const o = s.strand('light', (u) => .10 * Math.sin(Math.min(1, u * 5) * HALF), (u) => { const n = way.length - 1, f = u * n, i = Math.min(n, f | 0), a = way[i], b = way[Math.min(n, i + 1)], w = f - i, v = Math.hypot(q.vx, q.vz) || 1, k = S * (.42 + .07 * Math.sin(f * 2.6 + S)); return [lerp(a[0], b[0], w) + q.vz / v * k, .065, lerp(a[1], b[1], w) - q.vx / v * k]; }, { c: mul(galv.c, .26), life: 0, draw: 0, out: 1.3 }); s.during(6, () => { if (q.gone && !o.off) { o.off = 1; s.G.fx.r.remove(o, 1.3); } }); } q.tick = (dt) => { if ((e += dt) > .05) { e = 0; const a = rnd(0, TAU), R = rnd(.7, 1.9), x0 = q.x, z0 = q.z; s.strand('volt', .24, (u) => [x0 + Math.cos(a) * (.35 + R * u), (q.y + .15) * (1 - u ** 1.6) + .05, z0 + Math.sin(a) * (.35 + R * u)], { life: .15, draw: .03 }); if (Math.random() < .5) s.bits(T.spark, x0 + Math.cos(a) * (R + .35), .1, z0 + Math.sin(a) * (R + .35), 3, { v: [1, 4], g: 8, s: [.015, .035], st: .07 }); } const L = way[way.length - 1]; if (Math.hypot(q.x - L[0], q.z - L[1]) > .4) { way.push([q.x, q.z]); if (way.length > 60) way.shift(); if (Math.random() < .5) s.dust(q.x, .1, q.z, 1, { c: [.10, .12, .13], v: [.2, .6], up: 1.4, s: [.15, .3], s1: [.4, .7], a: [.15, .3] }); } };
+      s.fly(q, 'orb', .86, { mat: 'plasma', face: 'yaw', c: mul(galv.c, .6), up: .15 }); s.fly(q, 'orb', .46, { mat: 'glass', face: 'yaw', c: mul(white.c, .7), d: galv.c, up: .15 }); for (let i = 0; i < 3; i++) s.fly(q, 'hoop', 1.02 + i * .17, { p: 1, mat: 'metal', a: .78, d: [.32, .18, .06], c: mul(brass.c, .22), face: 'x', up: .15, on: (k, t) => { k.yaw = t * (2.2 - i * 1.1) + i * 2; k.pitch = i === 0 ? t * 4.6 : HALF * .9 + Math.sin(t * 3 + i) * .5; k.roll = i === 1 ? t * 3.8 : .4 * i; } }); glow(s, q, 12, 5.5, { flick: .3 });
+      let e = 0; const way = [[q.x, q.z]]; for (const S of [1, -1]) { const o = s.strand('light', (u) => .10 * Math.sin(Math.min(1, u * 5) * HALF), (u) => { const n = way.length - 1, f = u * n, i = Math.min(n, f | 0), a = way[i], b = way[Math.min(n, i + 1)], w = f - i, v = Math.hypot(q.vx, q.vz) || 1, k = S * (.42 + .07 * Math.sin(f * 2.6 + S)); return [lerp(a[0], b[0], w) + q.vz / v * k, .065, lerp(a[1], b[1], w) - q.vx / v * k]; }, { c: mul(galv.c, .26), life: 0, draw: 0, out: 1.3 }); s.during(6, () => { if (q.gone && !o.off) { o.off = 1; s.G.fx.r.remove(o, 1.3); } }); } q.tick = (dt) => { if ((e += dt) > .05) { e = 0; const a = rnd(0, TAU), R = rnd(.7, 1.9), x0 = q.x, z0 = q.z; discharge(s, t => [q.x, q.y + .15, q.z], [x0 + Math.cos(a) * R, .06, z0 + Math.sin(a) * R], { color: [.08, 2.1, 2.5], core: [1, 3, 3.5], width: .098, life: .186, bow: .3, forks: 1, hz: 17, veil: false }); if (Math.random() < .5) s.bits(T.spark, x0 + Math.cos(a) * (R + .35), .1, z0 + Math.sin(a) * (R + .35), 3, { v: [1, 4], g: 8, s: [.015, .035], st: .07 }); } const L = way[way.length - 1]; if (Math.hypot(q.x - L[0], q.z - L[1]) > .4) { way.push([q.x, q.z]); if (way.length > 60) way.shift(); if (Math.random() < .5) s.dust(q.x, .1, q.z, 1, { c: [.10, .12, .13], v: [.2, .6], up: 1.4, s: [.15, .3], s1: [.4, .7], a: [.15, .3] }); } };
     },
     die(s, q) { for (let i = 0; i < 3; i++) { const a = i * 2.1; s.form('hoop', q.x, q.y, q.z, 1.16 + i * .24, { p: 1, mat: 'metal', d: [.52, .34, .12], v: [Math.cos(a) * 2.4, 3.5, Math.sin(a) * 2.4], g: 13, spin: [5 - i, 4, 3], land: .08, life: 1.5, in: 0, out: .5, bye: 'burn', tick: (k) => { if (k.y <= .081) { k.pitch *= .8; k.roll *= .8; } } }); } s.ring(8, (a) => s.strand('volt', .32, (u) => [q.x + Math.cos(a) * 2 * u, q.y * (1 - u) + .06, q.z + Math.sin(a) * 2 * u], { life: .24, draw: .05 })); s.light(q.x, 1, q.z, 36, 7, .25); s.wave(q.x, q.z, .5, .4); },
     hit(s, u, h) { s.strand('volt', .26, (v) => [h.x + Math.sin(v * 8) * .15, .1 + v * 1.6, h.z + Math.cos(v * 9) * .15], { life: .18, draw: 0 }); s.gush(h.x, h.y, h.z, 6, { v: [2, 7] }); },
@@ -343,6 +432,10 @@ export default {
     pal: [volt, slate], lead: .16, snd: { cast: [['~tone', .5, 100, 100, .7, 'sawtooth'], ['coin', .3, .6, .1], ['coin', .3, .7, .15], ['coin', .3, .55, .2]], land: [['chime', .2, .8], ['zap', .7, .9, .42], ['ricochet', .3, 1.2, .45]], hit: [['arrowhit', .35, 1.9]] },
     mark(s, x, z, r) { seal(s, x, z, r, { rings: 0, fill: 'rays', life: .95, in: .3, out: .4, c: mul(volt.c, .14), d: [.02, .02, .06], a: .9 }); },
     land(s, x, z, r) {
+      s.ring(6, (a, i) => {
+        const end = [x + Math.cos(a) * r * .84, .10, z + Math.sin(a) * r * .84];
+        discharge(s, [x, .20, z], end, { life: .34, wait: .03 * i, flat: true, color: [.75, .14, 2.6], bow: .12, width: .10, forks: 1, veil: false });
+      }, s.c.yaw);
       const y0 = s.c.yaw, [px, pz] = V(y0), B = (X, Z) => { const f = (e) => { const a = X - px * e, b = Z - pz * e, l = Math.hypot(a, b) ** 3 + .15; return [a / l * Math.sign(e), b / l * Math.sign(e)]; }, m = f(r * .30), n = f(-r * .30), v = [m[0] + n[0], m[1] + n[1]], l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l]; }; for (const [n, q] of [[8, .30], [14, .60], [20, .92]]) s.ring(n, (a, i) => { const X = Math.cos(a) * r * q, Z = Math.sin(a) * r * q, [bx, bz] = B(X, Z), h = rnd(.62, .95); s.form('nail', x + X, .1, z + Z, [1.5, h * 1.6, 1.5], { p: 1, mat: 'metal', c: mul(volt.c, .6), d: [.46, .45, .50], dir: [bx, .06, bz], wait: q * .10, life: 1.25 + rnd(0, .3), in: .08, how: 'grow', out: .3, bye: 'burn', tick: (k, u, dt, t) => { const e = ease(clamp(t / .22)), j = Math.sin(t * 90 + i) * .07; if (t < .42) { k.dir = [bx * (1.15 - e * .55) + j, .06 + e * 1.0, bz * (1.15 - e * .55) + j]; k.y = .10 + e * h * 1.05; } else if (!k.v) { k.v = [bx * rnd(5, 9), rnd(3, 6), bz * rnd(5, 9)]; k.g = 15; k.land = .06; } else if (k.y > .07) k.dir = [k.v[0], k.v[1], k.v[2]]; } }); }, q * 3);
       for (const e of [1, -1]) for (let j = 0; j < 3; j++) { const w = (j - 1) * .9; s.strand('volt', .15, (u) => { const a = u * Math.PI, o = 1 + Math.abs(w) * 1.2, X = Math.cos(a) * r * .30 * (1 + Math.sin(a) * Math.abs(w)), S = Math.sin(a) * r * .42 * o * e; return [x + px * X + pz * S, .12 + Math.sin(a) * .5 * (1 + j * .2), z + pz * X - px * S]; }, { life: .36, wait: j * .06, draw: .10, out: .08, a: .65 }); } s.after(.42, () => { s.light(x, 1, z, 34, r * 2, .2); s.wave(x, z, .8, .2 * r); s.ring(7, (a) => s.strand('volt', .20, (u) => [x + Math.cos(a) * r * u, .25 + Math.sin(u * 3.1) * .5, z + Math.sin(a) * r * u], { life: .22, draw: .06 }), .2); }); s.light(x, .8, z, 13, r * 1.8, .5);
     },
@@ -352,6 +445,8 @@ export default {
   'Thunderstorm': {
     pal: [nimbus, volt], lead: .60, snd: { cast: [['water', .7, .6], ['squelch', .3, .8, .1], ['water', .5, .9, .3], ['thunder', .5, .6, .5]], hit: [['zap', .35, 1.35]] },
     rise(s, x, z, i) {
+      for (const side of [-1, 1]) discharge(s, [x, 2.2, z], [x + side * .73, .07, z + side * .18],
+        { color: [.46, .29, 2.9], width: .10, wait: side > 0 ? .20 : .41, life: .23, forks: 2 });
       const seed = rnd(0, 7); s.form('raincloud', x, 2.1, z, [2.3, 1.9, 1.9], { seed, mat: 'stone', c: mul(volt.c, .16), d: [.20, .22, .30], life: .68, in: .18, how: 'pop', out: .02, tick: (k, u, dt, t) => { const w = Math.sin(clamp(t / .55) * Math.PI); k.twist = w * 3.4; k.s[0] = 2.3 - w * 1.0; k.s[2] = 1.9 - w * .8; k.s[1] = 1.9 + w * .8; k.yaw = t * .8; k.y = 2.1; } }); s.form('raincloud', x, 2.05, z, [2.05, 1.65, 1.65], { p: 1, mat: 'ghost', c: mul(volt.c, .5), d: [.03, .035, .12], life: 1.4, wait: .1, in: .2, out: .5, a: .7, tick: (k, u, dt, t) => { const w = Math.sin(clamp(t / .5) * Math.PI); k.twist = w * 3; k.s[0] = 1.9 - w * .8; k.y = 2.05; } }); dress(s, x, z, (S, u) => { const c = { x, y: 2.1, z }, o = S.form('raincloud', x, 2.1, z, [2.3, 1.9, 1.9], { seed, mat: 'stone', c: mul(volt.c, .16), d: [.20, .22, .30], life: 0, in: 0, yaw: .5, bye: 'burn' }), g = S.form('raincloud', x, 2.1, z, [2.1, 1.7, 1.7], { p: 1, mat: 'ghost', c: mul(volt.c, .4), d: [.02, .025, .09], life: 0, in: .3, a: .6 }), L = S.lamp(x, 1.6, z, 6, 4, 0, { p: 1, flick: .5 }); let e = 0; return (dt, t) => { const q = 1 - Math.exp(-dt * 5); c.x += (u.x - c.x) * q; c.z += (u.z - c.z) * q; c.y += (u.y + .45 - c.y) * q; const f = 1 + (u.lunge || 0) * .16; for (const k of [o, g]) { k.x = c.x; k.y = c.y + Math.sin(t * 1.7) * .06; k.z = c.z; k.yaw = .5 + Math.sin(t * .5) * .5; k.s = [2.3 * f, 1.9 / f, 1.9 * f]; } g.c = mul(volt.c, .30 + (u.lunge || 0) * 1.4); o.c = mul(volt.c, .14 + (u.lunge || 0) * .9); L.x = c.x; L.z = c.z; L.p = 5 + (u.lunge || 0) * 22; if ((e += dt) > .07) { e = 0; const [X, Z] = S.spot(c.x, c.z, .8); S.one(T.drop, X, c.y - .35, Z, { c: mul(nimbus.c, .7), vy: -7, s: rnd(.02, .035), st: .06, life: .22 }); if (Math.random() < .12) S.strand('volt', .12, (v) => [X + Math.sin(v * 9) * .1, (c.y - .3) * (1 - v) + .05, Z + Math.cos(v * 7) * .1], { p: 1, life: .12, draw: .02 }); } }; });
       for (let j = 0; j < 9; j++) { const [X, Z] = s.spot(x, z, .85); s.strand('stitch', .045, (u) => [X - .25 * u, 1.95 * (1 - u) + .05, Z + .25 * u], { p: 0, wait: .06 + j * .03, life: .85, draw: .22, out: .3, flow: 5, c: mul(nimbus.c, 1.2) }); } seal(s, x, z, 1.5, { rings: 0, fill: 'ripple', life: 2, in: .3, out: 1, c: mul(nimbus.c, .7), d: [.02, .03, .05] }); s.during(.9, () => { if (Math.random() < .7) { const [X, Z] = s.spot(x, z, .9); s.bits(T.drop, X, .05, Z, 2, { c: mul(nimbus.c, .5), v: [.4, 1.4], up: 2, g: 9, s: [.02, .05], life: .4 }); } });
       s.after(.56, () => { for (let j = 0; j < 4; j++) { const a = j * 1.57 + .5; s.strand('volt', .32, (u) => [x + Math.cos(a) * u * 1.3, 2.7 * (1 - u) + .05, z + Math.sin(a) * u * 1.3], { p: 1, life: .30, wait: j * .05, draw: .04 }); } s.light(x, 2.2, z, 70, 8, .3, { p: 1 }); s.quake(.12, x, z); });
@@ -364,7 +459,9 @@ export default {
   'Tempest Cyclone': {
     pal: [vellum, galv], trail: false, snd: { cast: [['wind', 1, .85], ['crate', .2, 2.4, .1], ['crate', .2, 2.6, .2], ['~hiss', .4, 500, 1900, 2.2, 1.5]], hit: [['slash', .15, 1.7]] },
     funnel(s, o, dur) {
-      s.form('compassrose', o.x, .09, o.z, 2.7, { p: 0, mat: 'metal', d: [.42, .30, .13], c: mul(galv.c, .4), pitch: -HALF, life: 0, in: .3, how: 'grow', bye: 'burn', tick: (k, u, dt, t) => { k.x = o.x; k.z = o.z; k.yaw = -t * 7; } }); const N = 13; for (let i = 0; i < N; i++) { const u0 = (i + .5) / N; s.form('mapsheet', o.x, u0 * 3, o.z, rnd(.55, .85), { mat: 'map', c: mul(galv.c, .25), d: i % 3 ? [.50, .39, .24] : [.38, .28, .17], life: 0, wait: i * .03, in: .2, how: 'grow', bye: 'burn', tick: (k, u, dt, t) => { const e = (u0 + t * .16) % 1, a = i * 2.4 + t * (9 - e * 4), R = .28 + e * e * 1.15 + e * .25, bd = Math.sin(e * 3 + t * 2) * .22 * e; k.x = o.x + Math.cos(a) * R + bd; k.z = o.z + Math.sin(a) * R; k.y = .15 + e * 3.1; k.yaw = -a; k.pitch = Math.sin(t * 9 + i) * .7; k.roll = 1.1 + Math.sin(t * 7 + i * 2) * .5; k.a = Math.min(1, (1 - e) * 6); } }); }
+      discharge(s, t => [o.x + .95 * Math.cos(t * 9), 2.8, o.z + .95 * Math.sin(t * 9)], t => [o.x, .10, o.z],
+        { width: .085, color: galv.c, life: 0, forks: 1, hz: 7, bend: .19, veil: false });
+      s.form('compassrose', o.x, .09, o.z, 2.7, { p: 0, mat: 'metal', d: [.42, .30, .13], c: mul(galv.c, .4), pitch: -HALF, life: 0, in: .3, how: 'grow', bye: 'burn', tick: (k, u, dt, t) => { k.x = o.x; k.z = o.z; k.yaw = -t * 7; } }); const N = 6; for (let i = 0; i < N; i++) { const u0 = (i + .5) / N; s.form('mapsheet', o.x, u0 * 3, o.z, rnd(.24, .48), { mat: 'map', c: mul(galv.c, .25), d: i % 3 ? [.50, .39, .24] : [.38, .28, .17], life: 0, wait: i * .03, in: .2, how: 'grow', bye: 'burn', tick: (k, u, dt, t) => { const e = (u0 + t * .16) % 1, a = i * 2.4 + t * (9 - e * 4), R = .28 + e * e * 1.15 + e * .25, bd = Math.sin(e * 3 + t * 2) * .22 * e; k.x = o.x + Math.cos(a) * R + bd; k.z = o.z + Math.sin(a) * R; k.y = .15 + e * 3.1; k.yaw = -a; k.pitch = Math.sin(t * 9 + i) * .7; k.roll = 1.1 + Math.sin(t * 7 + i * 2) * .5; k.a = Math.min(1, (1 - e) * 6); } }); }
       for (let j = 0; j < 3; j++) s.strand('smoke', (u) => .12 + u * .42, (u, t) => { const a = j * 2.09 + u * 7 - t * -11, R = .22 + u * u * 1.2 + u * .22; return [o.x + Math.cos(a) * R + Math.sin(u * 3 + t * 2) * .22 * u, .1 + u * 3.2, o.z + Math.sin(a) * R]; }, { life: 0, draw: .3, a: .9, c: [.46, .41, .33], d: [.11, .095, .08] }); const L = s.lamp(o.x, 1.4, o.z, 4, 4.5, 0, { p: 1 }); let e = 0; return (dt, t) => { L.x = o.x; L.z = o.z; if ((e -= dt) < 0) { e = rnd(.12, .3); const a = rnd(0, TAU), x0 = o.x, z0 = o.z; s.strand('volt', .28, (u) => { const q = a + u * 5, R = .25 + u * u * 1.2; return [x0 + Math.cos(q) * R, .1 + u * 2.9, z0 + Math.sin(q) * R]; }, { p: 1, life: .16, draw: .04 }); L.p = 10; } else L.p += (3 - L.p) * dt * 8; if (Math.random() < .35) { const a = rnd(0, TAU); s.one(pick([1, 2, 3, T.splinter]), o.x + Math.cos(a) * .9, .1, o.z + Math.sin(a) * .9, { c: [.15, .13, .11], add: 0, lit: 1, vx: -Math.sin(a) * 4 - Math.cos(a), vz: Math.cos(a) * 4 - Math.sin(a), vy: rnd(.6, 2.4), a: .4, s: rnd(.12, .3), s1: .5, life: .5, spin: 4 }); } };
     },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 5, { v: [2, 6], up: 1.4 }); if (Math.random() < .5) s.form('mapsheet', h.x, h.y, h.z, .4, { mat: 'map', d: [.42, .10, .07], c: [0, 0, 0], v: [rnd(-2, 2), rnd(2, 4), rnd(-2, 2)], g: 5, spin: [4, 5, 3], land: .05, life: 1.6, in: 0, out: .5, bye: 'burn' }); },
@@ -374,8 +471,11 @@ export default {
     pal: [white, ozone], lead: .24, beat: .12, snd: { cast: [['~tone', .4, 62, 46, 1.3, 'triangle'], ['wind', .5, .5]], land: [['thunder', .6, 1.1], ['light_boom', .4, .8], ['slam', .3, 1.4]], hit: [['zap', .3, .7], ['gib', .2, 1.3]] },
     mark(s, x, z, r, lead) { seal(s, x, z, r * .62, { p: 1, rings: 2, spokes: 4, band: 'dash', life: lead + .06, in: lead, how: 'close', spin: 1.2, c: mul(ozone.c, .6) }); s.strand('light', .018, (u) => [x + 1.1 * u, 9 * u, z - 1.4 * u], { p: 1, life: lead + .05, draw: lead * .8, out: .04, a: .8 }); },
     land(s, x, z, r, i) {
-      s.form('thunderbolt', x, -.05, z, [2.7, 7.8, 2.7], { mat: 'plasma', c: mul(white.c, .55), d: mul(ozone.c, .40), dir: [.13, 1, -.17], roll: rnd(0, 6), life: .24, in: .02, how: 'fade', out: .16 }); s.form('thunderbolt', x, -.05, z, [1.3, 7.8, 1.3], { mat: 'metal', c: [2.4, 2.4, 2.9], d: [2, 2, 2.5], dir: [.13, 1, -.17], roll: rnd(0, 6), life: .10, in: 0, out: .05 }); for (let j = 0; j < 4; j++) { const a = rnd(0, TAU), R = r * rnd(.5, .85); s.strand('volt', .26, (u) => [x + Math.cos(a) * R * u, .10 + Math.sin(u * 3) * .25, z + Math.sin(a) * R * u], { p: j % 2, life: .26, draw: .05, out: .14 }); }
-      seal(s, x, z, r * .85, { rings: 0, fill: 'veins', life: 2.2, in: .05, out: 1.5, c: mul(ozone.c, .35), d: [.03, .02, .06] }); s.form('thunderbolt', x, -.12, z, [rnd(1, 1.4), rnd(.7, 1.05), rnd(1, 1.4)], { p: 1, mat: 'glass', c: mul(ozone.c, .5), d: [.10, .08, .20], roll: rnd(0, 6), dir: [rnd(-.2, .2), 1, rnd(-.2, .2)], life: 1.9, wait: .06, in: .08, how: 'rise', out: .5, bye: 'burn' }); s.chips(x, .1, z, 7, { v: [3, 8], s: [.05, .12] }); s.bits(T.spark, x, .2, z, 12, { v: [3, 9], up: 1.2, g: 10, land: 3, st: .09, s: [.02, .05] }); s.dust(x, .2, z, 3); s.light(x, 2, z, 42, r * 3, .16); if (i % 3 === 0) s.wave(x, z, .6, .3); s.quake(.16, x, z);
+      const foot = [x, .07, z], sky = [x + 1.1, 9, z - 1.4];
+      discharge(s, sky, foot, { essential: true, color: [.68, .20, 3.3], width: .21, hz: 9, life: .23, forks: 4, bend: .105 });
+      discharge(s, foot, sky, { core: galv.c, width: .095, life: .13, wait: .12, forks: 1, veil: false });
+      s.one(T.flare, x, .27, z, { c: ozone.c, s: 1.7, s1: .1, rot: .62, life: .23 });
+      seal(s, x, z, r * .85, { rings: 0, fill: 'veins', life: 2.2, in: .05, out: 1.5, c: mul(ozone.c, .35), d: [.03, .02, .06] }); s.form('fulgurite', x, -.12, z, [rnd(1, 1.4), rnd(.7, 1.05), rnd(1, 1.4)], { p: 1, mat: 'glass', c: mul(ozone.c, .5), d: [.10, .08, .20], roll: rnd(0, 6), dir: [rnd(-.2, .2), 1, rnd(-.2, .2)], life: 1.9, wait: .06, in: .08, how: 'rise', out: .5, bye: 'burn' }); s.chips(x, .1, z, 7, { v: [3, 8], s: [.05, .12] }); s.bits(T.spark, x, .2, z, 12, { v: [3, 9], up: 1.2, g: 10, land: 3, st: .09, s: [.02, .05] }); s.dust(x, .2, z, 3); s.light(x, 2, z, 42, r * 3, .16); if (i % 3 === 0) s.wave(x, z, .6, .3); s.quake(.16, x, z);
     },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 11, { v: [3, 9], up: 1.3 }); s.pool(u.x, u.z, .9, .7); },
   },
@@ -387,11 +487,11 @@ export default {
     die(s, q) { for (let i = 0; i < 3; i++) s.bits(T.spark, q.x, q.y, q.z, 3, { p: i + 1, v: [1, 4], g: 7, s: [.02, .04], st: .06 }); },
     hit(s, u, h) { const a = Math.atan2(h.dx, h.dz), W = [magenta, dusk, yellow, aurora, cyan, violet]; s.form('wedge', h.x, .1, h.z, [1.9, 1.5, 1.9], { mat: 'prism', c: mul(violet.c, .5), d: mul(violet.c, .10), yaw: a, life: .55, in: .04, how: 'slam', out: .3, bye: 'burn' }); W.forEach((w, i) => { const b = a + (i - 2.5) * .17, X = Math.sin(b), Z = Math.cos(b); s.strand('light', (v) => .03 + v * .30, (v) => [h.x + X * v * 3.1, h.y * (1 - v) ** 2 + .07, h.z + Z * v * 3.1], { c: mul(w.c, .55), life: 1.0, wait: .03 + i * .012, draw: .07, out: .75 }); }); s.light(h.x, h.y, h.z, 34, 4.6, .22, { p: 2 }); s.light(h.x + h.dx * 2, .6, h.z + h.dz * 2, 24, 4, .4, { p: 1 }); for (let i = 0; i < 4; i++) s.form('wedge', h.x, h.y, h.z, rnd(.2, .38), { mat: 'prism', c: mul(violet.c, .5), d: mul(violet.c, .2), v: [rnd(-2.6, 2.6), rnd(2, 4), rnd(-2.6, 2.6)], g: 12, spin: [9, 7, 5], land: .04, life: 1.1, in: 0, out: .4 }); s.gush(h.x, h.y, h.z, 5, { dir: [h.dx, .3, h.dz], cone: .4, v: [2, 7] }); },
   },
-  // the big reading-glass comes rolling on its rim across the floor, and the light it drags along starts fires in seven colours
+  // the turning crystal drags a seven-colour spectrum across the floor
   'Prismatic Refractor': {
     pal: [bottle, magenta, cyan, yellow], trail: false, from: front, fast: 11, snd: { cast: [['~tone', .3, 520, 780, .7, 'sine'], ['gate', .16, 2.6], ['~tone', .15, 1040, 1560, .7, 'sine', .05]], hit: [['holy_hit', .2, 2.2], ['~tone', .12, 2400, 900, .2, 'sine']] },
     shot(s, q) {
-      const v0 = Math.hypot(q.vx, q.vz) || 1, R = .95; const at = (k) => { k.x = q.x; k.z = q.z; k.yaw = Math.atan2(q.vx, q.vz) + HALF; k.y = R * .92; }; s.fly(q, 'burningglass', 2.05, { mat: 'metal', c: mul(bottle.c, .4), d: [.50, .33, .12], face: 'x', on: (k, t) => { at(k); k.roll = -t * v0 / R; k.pitch = 0; } }); s.fly(q, 'orb', [1.66, 1.66, .34], { mat: 'prism', c: mul(bottle.c, .8), d: mul(bottle.d, .5), face: 'x', on: (k) => at(k) }); glow(s, q, 16, 4.4);
+      const v0 = Math.hypot(q.vx, q.vz) || 1, R = .95; const at = (k) => { k.x = q.x; k.z = q.z; k.yaw = Math.atan2(q.vx, q.vz) + HALF; k.y = R * .92; }; s.fly(q, 'lodestar', .90, { mat: 'prism', c: cyan.c, d: violet.d, a: .77, face: 'x', on: (k, t) => { at(k); k.roll = -t * v0 / R; k.pitch = 0; } }); s.fly(q, 'orb', [1.11, 1.11, .30], { mat: 'glass', a: .52, c: mul(bottle.c, .8), d: mul(bottle.d, .5), face: 'x', on: (k) => at(k) }); glow(s, q, 16, 4.4);
       const hue = [[2.2, .15, .1], [2.2, .75, .05], [1.9, 1.6, .1], [.2, 1.9, .3], [.05, 1.5, 1.9], [.2, .4, 2.6], [1.5, .15, 2.2]]; for (let i = 0; i < 7; i++) s.strand('silk', (u) => .015 + .13 * u, (u) => { const v = Math.hypot(q.vx, q.vz) || 1, X = q.vx / v, Z = q.vz / v, d = Math.min(.1 + u * 2.7, q.t * v), e = (i - 3) * .16 * u * 1.7; return [q.x - X * d + Z * e, lerp(R * .9, .08, Math.min(1, u * 1.15)), q.z - Z * d - X * e]; }, { life: 0, draw: 0, out: .2, a: .55, c: mul(hue[i], .55), d: mul(hue[i], .10), feed: [], src: q, max: 14 });
       let g = 0; q.tick = (dt) => { if ((g += dt) > .06) { g = 0; const i = (Math.random() * 7) | 0, v = Math.hypot(q.vx, q.vz) || 1, e = (i - 3) * .26; s.one(pick(FL), q.x - q.vx / v * 2.2 + q.vz / v * e, .15, q.z - q.vz / v * 2.2 - q.vx / v * e, { c: mul(hue[i], .9), vy: rnd(.8, 1.8), s: rnd(.25, .45), s1: .05, a: .85, life: .45, rot: rnd(-.2, .2) }); } };
     },
@@ -432,6 +532,12 @@ export default {
   'Singularity Lens': {
     pal: [violet, bottle], lead: .50, snd: { cast: [['~tone', .5, 340, 38, .55, 'sine'], ['~hiss', .5, 300, 5200, .5, 2]], land: [['shatter', .7, .7], ['shadow_boom', .7, 1.2], ['~tone', .5, 48, 90, .4, 'triangle']], hit: [['gib', .5, .95], ['squelch', .3, .7]] },
     mark(s, x, z, r, lead) {
+      s.ring(5, (a, i) => {
+        if (spare(s, 1)) s.strand('light', u => .024 + .105 * u, (u, t) => {
+          const d = r * (1 - u) * (1 - .71 * clamp(t / lead)), theta = a + u * 3.8 + t * 5;
+          return [x + d * Math.cos(theta), 1.52 + d * .30 * Math.sin(theta), z + d * Math.sin(theta)];
+        }, { c: [magenta, cyan, aurora, violet, noon][i].c, life: lead, draw: .22, out: .09 });
+      });
       seal(s, x, z, r * .95, { rings: 0, fill: 'pit', life: lead + .9, in: lead, out: .5, c: mul(violet.c, .7), d: [.004, .002, .010] }); for (const ax of [0, 1]) for (let j = 0; j < 6; j++) { const o = (j - 2.5) / 2.5; s.strand('light', .028, (u, t) => { const q = (u - .5) * 2.1, X = ax ? o : q, Z = ax ? q : o, d = Math.hypot(X, Z), e = clamp(t / lead), g = e * e * Math.exp(-d * d * 1.7) * .92, k = t > lead ? Math.max(0, 1 - (t - lead) * 5) : 1; return [x + X * (1 - g) * r * k, .08 + e * e * Math.exp(-d * d * 4) * 1.05, z + Z * (1 - g) * r * k]; }, { p: 1, life: lead + .18, draw: .12, out: .08, c: mul(bottle.c, .55) }); }
       s.form('orb', x, 1.55, z, [2.1, .42, 2.1], { p: 1, mat: 'prism', c: mul(bottle.c, .9), life: lead + .05, in: .16, how: 'pop', out: .04, tick: (k, u, dt, t) => { k.roll = Math.sin(t * 34) * .10 * u; k.pitch = Math.cos(t * 29) * .10 * u; } }); s.form('orb', x, 1.55, z, .1, { mat: 'void', c: violet.c, life: lead + .06, in: 0, out: 0, tick: (k, u) => { k.s = .08 + .72 * u * u; } }); s.form('hoop', x, 1.55, z, 2.15, { mat: 'metal', c: mul(violet.c, .5), d: [.34, .24, .12], life: lead + .05, in: .16, out: .04, tick: (k, u, dt, t) => { k.roll = Math.sin(t * 34) * .10 * u; k.pitch = Math.cos(t * 29) * .10 * u; } }); s.lamp(x, 1.4, z, 18, r * 1.6, lead); s.wave(x, z, -.9, .5, lead); s.during(lead, () => { for (let i = 0; i < 3; i++) { const a = rnd(0, TAU), d = r * rnd(.6, 1.1); s.one(i ? T.splinter : T.mote, x + Math.cos(a) * d, .15, z + Math.sin(a) * d, i ? { c: [.17, .15, .16], add: 0, lit: 1, vx: -Math.cos(a) * d * 2.6 - Math.sin(a) * 2, vz: -Math.sin(a) * d * 2.6 + Math.cos(a) * 2, vy: 2.6, s: rnd(.05, .13), spin: 8, life: .38 } : { vx: -Math.cos(a) * d * 2.8, vz: -Math.sin(a) * d * 2.8, vy: 3, s: .08, life: .36 }); } });
     },
@@ -454,7 +560,7 @@ export default {
   'Prismatic Cataclysm': {
     pal: [aurora, dusk, cyan], lead: .30, snd: { cast: [['~tone', .22, 440, 587, 3, 'sine'], ['~tone', .18, 660, 495, 3, 'sine', .2], ['~tone', .14, 990, 1174, 3, 'sine', .4], ['wind', .5, 1.5]], land: [['shatter', .4, 1.45], ['chime', .3, .65]], hit: [['slash', .35, .8]] },
     over(s, x, z, R, dur) {
-      const pr = [aurora, dusk, cyan, violet]; for (let j = 0; j < 5; j++) { const p = pr[j % 4]; for (const lay of [0, 1]) s.strand('silk', (u, t) => (lay ? .50 : 1.15) * (.75 + .25 * Math.sin(u * 9 + t * 1.7 + j)) * Math.sin(Math.min(1, t * 2.2) * HALF), (u, t) => { const q = (u - .5) * 2.3 * R, o = (j - 2) * R * .42 + Math.sin(u * 5 + t * .9 + j * 1.7) * .75; return [x + q * .7071 + o * .7071, 4.6 - (lay ? .7 : 0) + Math.sin(u * 7 + t * 1.3 + j) * .25, z - q * .7071 + o * .7071]; }, { life: dur + .8, wait: j * .08, draw: .7, out: .9, soft: true, a: lay ? .26 : .16, c: mul(p.c, lay ? .8 : .45), d: mul(p.c, .10) }); } const L = [0, 1, 2].map((i) => s.lamp(x, 3, z, 15, R * 1.5, dur + .6, { p: i })); s.during(dur + .5, (dt, t) => { L.forEach((l, i) => { l.x = x + Math.cos(t * .8 + i * 2.1) * R * .55; l.z = z + Math.sin(t * .8 + i * 2.1) * R * .55; }); if (Math.random() < .4) { const [X, Z] = s.spot(x, z, R); s.one(T.mote, X, rnd(2, 4.6), Z, { p: pick([0, 1, 2]), vy: rnd(-1, -.3), s: rnd(.04, .09), life: 1.4 }); } });
+      const pr = [aurora, dusk, cyan, violet]; for (let j = 0; j < 5; j++) { const p = pr[j % 4]; for (const lay of [0, 1]) s.strand('silk', (u, t) => (lay ? .43 : .79) * (.75 + .25 * Math.sin(u * 9 + t * 1.7 + j)) * Math.sin(Math.min(1, t * 2.2) * HALF), (u, t) => { const q = (u - .5) * 2.3 * R, o = (j - 2) * R * .42 + Math.sin(u * 5 + t * .9 + j * 1.7) * .75; return [x + q * .7071 + o * .7071, 4.6 - (lay ? .7 : 0) + Math.sin(u * 7 + t * 1.3 + j) * .25, z - q * .7071 + o * .7071]; }, { life: dur + .8, wait: j * .08, draw: .7, out: .9, soft: true, a: lay ? .23 : .10, c: mul(p.c, lay ? .8 : .45), d: mul(p.c, .10) }); } const L = [0, 1, 2].map((i) => s.lamp(x, 3, z, 15, R * 1.5, dur + .6, { p: i })); s.during(dur + .5, (dt, t) => { L.forEach((l, i) => { l.x = x + Math.cos(t * .8 + i * 2.1) * R * .55; l.z = z + Math.sin(t * .8 + i * 2.1) * R * .55; }); if (Math.random() < .4) { const [X, Z] = s.spot(x, z, R); s.one(T.mote, X, rnd(2, 4.6), Z, { p: pick([0, 1, 2]), vy: rnd(-1, -.3), s: rnd(.04, .09), life: 1.4 }); } });
     },
     mark(s, x, z, r, lead, i) { const h = rnd(2.4, 3.1), a = rnd(-.12, .12), b = rnd(-.12, .12); s.form('wedge', x, 6, z, [1.05, h, 1.05], { p: i % 3, mat: 'glass', c: mul([aurora, dusk, cyan][i % 3].c, .38), d: mul([aurora, dusk, cyan][i % 3].c, .10), dir: [a, 1, b], roll: rnd(0, 6), life: lead + .95, in: 0, out: .14, bye: 'burn', tick: (k, u, dt, t) => { const e = clamp(t / lead); k.y = lerp(6.5, -.35, e * e); k.x = x + a * k.y; k.z = z + b * k.y; } }); s.strand('light', (u) => .05 * (1 - u), (u, t) => { const e = clamp(t / lead), y = lerp(6.5, -.35, e * e) + h; return [x + a * (y + u * 2.6), y + u * 2.6, z + b * (y + u * 2.6)]; }, { p: i % 3, life: lead + .1, draw: 0, out: .08 }); },
     land(s, x, z, r, i) {
@@ -474,3 +580,18 @@ export default {
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 6, { v: [2, 6] }); s.bits(T.flare, h.x, h.y, h.z, 1, { s: .5, s1: .1, v: 0, life: .14 }); },
   },
 };
+
+function rift(s, x, z, closing) {
+  const w = closing ? .69 : .81, life = closing ? .39 : .49;
+  const open = t => closing ? 1 - ease(clamp(t / life)) : Math.sin(Math.PI * ease(clamp(t / life)));
+  for (const m of [-1, 1]) {
+    s.strand('light', u => .065 + .087 * Math.sin(u * Math.PI), (u, t) => {
+      const a = m * open(t) * w * Math.sin(Math.PI * u);
+      return [x + a, .06 + u * 2.65, z - a];
+    }, { c: m > 0 ? ozone.c : violet.c, draw: .055, life, out: .20 });
+    s.form('lancet', x, .03, z, closing ? [.8, 2.7, .6] : [.51, 2.6, .42], { mat: 'void', a: closing ? 1 : .71, c: violet.c, d: [.018, .001, .036],
+      life, in: .035, out: .21, yaw: CAM, tick: (k, u, dt, t) => { k.roll = m * .32 * open(t); } });
+  }
+  s.light(x, 1, z, 24, 4.2, .25);
+  sparks(s, x, 1, z, ozone.c, 16);
+}

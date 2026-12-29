@@ -1,5 +1,6 @@
 // The Boomerang Knight's book. The falconer: everything leaves the hand and everything comes back, most of it sharper. Turning steel with jade let into it, falcons made and living,
 // sashes in the wind, coins with an edge filed on them, and whatever the dust devils have picked up on the way here. See kit.js for the words.
+import { spare } from './discharge.js';
 import * as THREE from 'three';
 import { P, T, K, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
@@ -34,7 +35,16 @@ export default voiced({
   // the one he learned on. It was his mother's; the jade in the elbow is where her thumb went
   'Curved Boomerang': {
     pal: [mint, jade], trail: false, fast: 16, snd: { cast: [['throw', .8, 1.2], ['~hiss', .3, 700, 1300, .5, 5]], hit: [['slash', .4, 1.5], ['wood', .25, 1.7]] },
-    shot(s, q) { const a = thrown(s, q, 1.22, [['elbowrang', { mat: 'metal', d: STEEL, c: mul(steel.c, .20) }], ['elbowjade', { mat: 'metal', d: JADE, c: mul(jade.c, .40) }]], { rate: 19, lean: .30 }); tipline(s, q, a, .60, 19, 'light', .062, { ago: .15, off: -.45, c: mul(mint.c, .55) }); tipline(s, q, a, .60, 19, 'light', .030, { ago: .10, off: Math.PI + .45, c: mul(jade.c, .45) }); },
+    shot(s, q) {
+
+      // Alternating wind hooks hug the spinning edge on both legs of the throw.
+      if (spare(s, 2)) for (const side of [-1, 1]) {
+        s.strand('light', u => .127 * (1 - u), (u, t) => {
+          const a = t * 23 - u * 2.26, d = side * (.64 + .22 * u);
+          return [q.x + d * Math.cos(a), q.y + .18 * Math.sin(a) * side, q.z + d * Math.sin(a)];
+        }, { c: side > 0 ? mint.c : jade.c, draw: .073, life: 0, out: .15, feed: [], src: q, max: 6 });
+      }
+      const a = thrown(s, q, 1.22, [['elbowrang', { mat: 'metal', d: STEEL, c: mul(steel.c, .20) }], ['elbowjade', { mat: 'metal', d: JADE, c: mul(jade.c, .40) }]], { rate: 19, lean: .30 }); tipline(s, q, a, .60, 19, 'light', .062, { ago: .15, off: -.45, c: mul(mint.c, .55) }); tipline(s, q, a, .60, 19, 'light', .030, { ago: .10, off: Math.PI + .45, c: mul(jade.c, .45) }); },
     caught(s, q) { const h = s.hand(), a0 = Math.atan2(q.vx, q.vz); s.say([['hit', .3, 1.9], ['wood', .3, 1.3]]); for (let i = 0; i < 3; i++) { const o = i * 2.1; breath(s, (u, t) => { const a = a0 + o + u * 2.4 + t * 5, r = .22 + t * .8; return [h.x + Math.cos(a) * r, h.y + (i - 1) * .10, h.z + Math.sin(a) * r]; }, .035, { life: .28, draw: .06, out: .16 }); } },
     hit(s, u, h) { drops(s, h.x, h.y, h.z, 7, { dir: [h.dx, .3, h.dz], cone: .35, v: [3, 7], s: [.02, .07] }); },
   },

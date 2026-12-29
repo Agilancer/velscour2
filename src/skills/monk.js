@@ -439,6 +439,16 @@ export default voiced({
   'Heavenly Palm': {
     pal: [gold, milk], lead: .60, snd: { cast: [['choir', .7, .5], ['~tone', .4, 65, 131, .6, 'triangle']], land: [['slam', 1.3, .5], ['gong', .8, .6], ['~tone', .8, 49, 30, 1.6, 'sine'], ['~hiss', .5, 3000, 200, .7, .8]], hit: [['hit', .8, .5], ['gib', .4, .7]] },
     mark(s, x, z, r, lead) {
+
+      // A lotus closes petal by petal under the descending palm.
+      s.ring(8, (a, i) => {
+        const X = Math.sin(a), Z = Math.cos(a);
+        s.form('lotusleaf', x + X * r * .25, .12, z + Z * r * .25, [.62, r * .63, .77],
+          { mat: 'prism', c: i % 2 ? gold.c : milk.c, d: gold.d, life: lead + .16, in: .17,
+            out: .23, how: 'grow', bye: 'burn', wait: i * .012,
+            tick: (k, u, dt, t) => { k.dir = [X, .1 + 1.84 * clamp(t / lead) ** 3, Z]; k.roll = a; } });
+      });
+
       const K = r * 2.25, X = x + BX * -.42 * K, Z = z + BZ * -.42 * K, top = 9; s.sigil(x, z, r, { rings: 0, fill: 'pool', life: lead, in: lead, how: 'grow', c: [.02, .015, .008], d: [.01, .009, .008], a: .8 }); s.sigil(x, z, r * 1.05, { spokes: 8, rings: 2, life: lead + .1, in: lead * .7, how: 'close', spin: .6, c: mul(gold.c, .55) });
       s.form('openhand', X, top, Z, [K, K, K * 1.1], { mat: 'metal', d: GILT, c: mul(gold.c, .22), pitch: HALF, yaw: CAM + Math.PI, life: lead + .95, in: 0, out: .45, bye: 'burn', tick: (k, u, dt, t) => { const e = clamp(t / lead) ** 3.2, o = clamp((t - lead - .32) / .6); k.y = lerp(top, .10 * K * 1.1, e) + ease(o) * 2.6 + (t > lead ? Math.sin((t - lead) * 50) * .05 * Math.exp(-(t - lead) * 9) : 0); k.pitch = HALF + (1 - e) * .28; } }); s.ring(7, (a, i) => { const R = r * 1.25; s.form('cutcloud', x, 5, z, [1.9, 1.2, 1.2], { mat: 'paper', d: [.60, .55, .46], c: mul(gold.c, .18), yaw: CAM + rnd(-.2, .2), life: lead + .5, in: .16, how: 'grow', out: .35, bye: 'burn', tick: (k, u, dt, t) => { const q = R * (.35 + ease(clamp(t / lead)) * .75); k.x = x + Math.cos(a) * q; k.z = z + Math.sin(a) * q; k.y = 4.6 - clamp(t / lead) ** 2 * 1.4 + (i % 2) * .4; } }); }); s.lamp(x, 2.6, z, 14, r * 2.2, lead + .8);
     },

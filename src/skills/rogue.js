@@ -1,5 +1,6 @@
 // The Nightblade's book. Razors, red silk thread, cards and coins, venom vials, doors in the dark: wine red, black, poison green only in drops.
 // Everything she uses came out of somebody's house: the barber's, the lady's dressing room, the card table, the kitchen drawer. See kit.js for the words.
+import { spare } from './discharge.js';
 import * as THREE from 'three';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
@@ -74,6 +75,16 @@ export default voiced({
   'Rupture': {
     pal: [wine, rose], trail: false, snd: { cast: [['silk', .7, 1.2]], hit: [['slash', .6, 1.2], ['squelch', .5, 1.2], ['silk', .7, 1.4, .10], ['silk', .7, 1.6, .22], ['silk', .7, 1.8, .34], ['wet', .5, 1, .6]] },
     blow(s, b) {
+
+      // Three slashes open at one incision and fan apart towards their tips.
+      if (spare(s, 3)) for (let i = -1; i <= 1; i++) {
+        const a = b.yaw + i * .23;
+        s.strand('blood', u => .018 + .12 * Math.sin(Math.PI * u), u => {
+          const d = b.r * (.42 + .61 * u), w = .58 * Math.sin(u * Math.PI);
+          return [b.x + Math.sin(a) * d + Math.cos(a) * w, .37 + u * (1.15 + .46 * i), b.z + Math.cos(a) * d - Math.sin(a) * w];
+        }, { c: i ? wine.c : rose.c, wait: (i + 1) * .032, draw: .085, life: .38, out: .23, bye: true });
+      }
+
       const [dx, dz] = fwd(s, b.yaw), A = [b.x + dx * 1.5, 1.15, b.z + dz * 1.5], c = s.c, at = (v, t) => { const h = s.hand('L'), hx = h.x - dx * .1, hy = h.y + .25, hz = h.z - dz * .1; if (v <= 1) { const q = Math.sin(v * Math.PI) * .95; return [lerp(A[0], hx, v), lerp(A[1], hy, v) + q, lerp(A[2], hz, v)]; } const w = v - 1; return [hx - dx * w * 1.7 + dz * w * .8, Math.max(.35, hy + .25 * Math.sin(Math.min(1, w * 2) * Math.PI) - w * w * 1.5), hz - dz * w * 1.7 - dx * w * .8]; };
       s.strand('silk', .020, (u, t) => at(u * Math.min(1.9, t * 3.3), t), { life: .82, draw: 0, out: .1, c: mul(wine.c, .8), d: SILK });
       for (let i = 0; i < 9; i++) { let drop = null; const ph = rnd(0, 6), C = [[.56, .020, .040], [.66, .46, .40], [.34, .010, .028]][i % 3]; s.form('pennant', A[0], -9, A[2], .5, { mat: 'paper', d: C, c: [0, 0, 0], yaw: CAM + rnd(-.4, .4), life: 1.55, in: 0, out: .3, bye: 'burn', tick: (k, u, dt, t) => { const v = t * 3.3 - i * .215; if (v < .02) { k.y = -9; return; } if (t < .80) { const p = at(Math.min(v, 1.9), t); k.x = p[0]; k.y = p[1] + .03; k.z = p[2]; k.s = .40 * Math.min(1, .25 + v * 3); k.roll = Math.sin(t * 12 + ph) * .30; k.pitch = -.45 * Math.min(1, v) + Math.sin(t * 9 + ph) * .2; } else { drop ||= [rnd(-1, 1), rnd(.2, 1.4), rnd(-1, 1)]; drop[1] -= 5 * dt; if (k.y > .10) { k.x += drop[0] * dt; k.y += drop[1] * dt; k.z += drop[2] * dt; k.pitch = Math.min(1.45, k.pitch + dt * 5); } else k.y = .09; } } }); }

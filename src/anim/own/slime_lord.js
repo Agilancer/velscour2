@@ -1,12 +1,12 @@
 import { legs } from './deeds.js';
-import { act, fist, hit, poise } from './kit.js'; import { straight } from './straight.js'; import { done } from './tall.js';
+import { act, fist, hit, O3, poise } from './kit.js'; import { straight } from './straight.js'; import { done } from './tall.js';
 
 // December 2026, anew from the first pose. A brewer who has become his own brew: belly over the right leg, the jar on hip and ribs, the mace hanging by the knee.
 // He moves like a full barrel: the hips set out first, the belly after them, the shoulder after that and the mace last; and what has once begun to roll is slow to stop.
 // The body of every deed is a recording, from the boots to the crown, and no two deeds have the same piece of one. Where the recorded man was slim, folded up or bent too low, that is put right inside the recording (`up`). What the hands carry is told against the room (`aim`).
 // Where an arm points in the room: [outward, up, ahead] of the upper arm, of the forearm, of what the hand holds.
 const L3 = (a, f, h = [0, .3, .95]) => ({ aL: a, fL: f, hL: h }), R3 = (a, f, h) => ({ aR: a, fR: f, hR: h }), FREE = { aR: null, fR: null, hR: null };
-const JAR = L3([.42, -.84, -.30], [.02, -.42, .90]), HANG = R3([.32, -.94, .06], [.12, -.96, .24], [.13, -.92, .36]);      // as he stands
+const JAR = L3([.34, -.92, -.20], [.08, -.55, .83]), HANG = R3([.32, -.94, .06], [.12, -.96, .24], [.13, -.92, .36]);      // as he stands
 // the jar: a counterweight to the mace; hugged to the belly; drawn back beside the hip; thrust out; held up overhead; tipped out before him; down by the boots; at his mouth; on the shoulder; shown on the open palm; out to the side
 const WIDE = L3([.74, -.62, -.22], [.46, -.20, .86]), HUG = L3([.36, -.90, .10], [-.40, -.16, .90]), HIP = L3([.46, -.70, -.55], [.24, -.50, .83]), OUT = L3([.22, -.36, .90], [.04, .02, 1]), HIGH = L3([.52, .60, .60], [.02, .97, .24]), POUR = L3([.40, -.10, .91], [.10, -.36, .93]), LOW = L3([.34, -.80, .50], [.10, -.66, .74]), MOUTH = L3([.62, -.40, .68], [-.44, .50, .74]), SHOULDER = L3([.84, -.36, .40], [-.10, .86, .50]), SHOW = L3([.34, -.74, .58], [.02, .34, .94]), SIDE = L3([.92, -.20, .34], [.80, .16, .58]);
 // the mace: held up; hanging behind him; levelled at them; its head on the floor before him; planted beside him to lean on; out to the side; across before the belly
@@ -26,9 +26,9 @@ export default {
   moves: { ward: false, track: { stand: .09, walk: .11, run: .06, toes: 34 }, gaze: { by: .7, most: 40, up: 28, low: 14, nape: 24, flinch: -4 }, give: [.05, 5], idle: ['gait/one-hand-weapon-idle'], walk: { f: 'plain/walkingb', b: 'axe/walk-back', l: 'axe/walk-left', r: 'axe/walk-right' }, run: { f: 'plain/running', b: 'axe/run-back', l: 'plain/left-strafe', r: 'plain/right-strafe' }, keep: { right: [.9, .85, .85], left: [.9, .9, .85] }, rest: .7 },
   clips: {
     // a barrel swung off a cart: the belly turns first, the shoulder is hauled after it, and the mace comes last, flat across at the height of his ribs
-    swing1: D(.94, hit(.37, .14), 'slimelord/attack-slosh', [[0, .02], [.25, .24], [.37, .39], [.47, .47], [.64, .53], [.94, .68]], -7, [[.30, WIDE], [.55, WIDE]], [[.29, FREE], [.41, GROUND], [.60, GROUND]]),
+    swing1: D(.94, hit(.37, .14), 'slimelord/attack-slosh', [[0, .02], [.25, .24], [.37, .39], [.47, .47], [.64, .53], [.94, .68]], [[0, [-7, 0, 0], O3], [.26, [-10, -24, 0], [0, 0, -.06]], [.38, [0, 18, 0], [0, -.01, .10]], [.54, [2, 22, 0], [0, -.02, .10]], [.84, [-6, 0, 0], O3], [.94, [-7, 0, 0], O3]], [[.30, WIDE], [.55, WIDE]], [[.27, FREE], [.38, R3([.30, -.44, .84], [.06, -.30, .95], [.04, -.40, .92])], [.52, GROUND], [.60, GROUND]]),
     // and back the way it came, off the other hip, with the elbow in front
-    swing2: D(.90, hit(.34, .13), 'axe/melee-combo-attack2', [[0, 1.36], [.22, 1.53], [.34, 1.66], [.44, 1.78], [.62, 1.92], [.90, 2.10]], -7, [[.24, HUG], [.40, WIDE], [.60, WIDE]], [[0.56, FREE]]),
+    swing2: D(.90, hit(.34, .13), 'axe/melee-combo-attack2', [[0, 1.36], [.22, 1.53], [.34, 1.66], [.46, 1.75], [.64, 1.66], [.90, 1.40]], -7, [[.24, HUG], [.40, WIDE], [.60, WIDE]], [[0.56, FREE]]),
     // straight down on a stake: he stretches as high as the belly lets him, hangs there, and lets go
     swing3: D(1.0, hit(.36, .15), 'beast/punch', [[0, .02], [.22, .16], [.32, .24], [.43, .33], [.52, .42], [.72, .62], [1.0, .95]], -4, [[.30, WIDE], [.84, WIDE]], [[.34, FREE], [.47, R3([.16, -.60, .78], [-.36, -.40, .84], [-.70, -.36, .62])], [.60, R3([.30, -.70, .65], [.0, -.50, .87], [-.10, -.50, .86])], [.84, R3([.86, -.34, .38], [.70, .10, .70], [.66, .30, .69])]]),
     // a bucket out of a deep well: it hangs behind him, and comes up under their chin

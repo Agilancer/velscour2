@@ -237,3 +237,48 @@ console.log('ok: delayed drops, incomplete quotas, late visits');
   assert.deepEqual(trips, [w.e.lair]); assert.equal(Q.talk, null);
 }
 console.log('ok: one lair prompt, held input, automatic answer');
+
+// A short level may end before the guardian arrives. A failed fetch gets a
+// retry, and a slow fetch does not trigger repeated moves around an empty room.
+{
+  const s = save(), place = PLACES.gallows_road, noop = () => {};
+  const h = { x: 10, z: 10, save: s, toward: (o) => o };
+  let fetched = 0, finishLoad, ready = false;
+  const G = Object.assign(Object.create(Game.prototype), {
+    place, hero: h, live: true, t: 0, leg: 0, foes: [], needs: () => [],
+    A: { boss: { cx: 10, cz: 10 }, props: [], kit: {} },
+    nav: { free: (x, z) => ({ x, z }) }, loot: { want: noop }, wreck: { urge: noop },
+    vigil: { asks: [], hushed: noop, emit: noop }, after: noop, slowmo: noop, stage: { quake: noop },
+    wardrobe: { has: () => ready, fetch: async () => {
+      if (++fetched === 1) throw Error('interrupted download');
+      await new Promise((resolve) => { finishLoad = resolve; });
+      ready = true;
+    } },
+    spawn: (kind, x, z) => ({ kind, x, z, body: { rig: { clips: {}, play: noop } } }),
+  });
+  const mind = new Mind(G);
+  G.bossUp(); await Promise.resolve();
+  G.t = 1; G.bossUp(); assert.equal(fetched, 1);
+  for (let i = 0; i < 180; i++) {
+    G.t += .5; G.bossUp(); assert.equal(G.errand(h, .5), null); mind.update(.5);
+  }
+  assert.equal(fetched, 2); assert.equal(mind.was, 0); assert.equal(mind.moves, 0);
+  finishLoad(); await Promise.resolve(); G.bossUp();
+  assert.equal(G.boss.kind, place.guardian); assert.equal(G.waitingGuardian, false);
+  G.boss.x += 20;
+  assert.equal(G.errand(h, .1), G.boss);
+}
+console.log('ok: slow and failed guardian loads, displaced guardian');
+
+// A hero can retain a path field from a smaller land across portal travel.
+{
+  const { Hero } = await import('../../src/game/hero.js');
+  const nav = new Nav(60, 60), h = { G: { nav, t: 3 }, x: 8, z: 22, ff: { f: new Float32Array(100) } };
+  for (let z = 1; z < 59; z++) {
+    nav.g.fill(1, z * 60 + 1, (z + 1) * 60 - 1);
+    if (z > 30) nav.g[z * 60 + 20] = 0;
+  }
+  const step = Hero.prototype.toward.call(h, { x: 14, z: 22 }, 1e9);
+  assert.ok(step.z < 0, 'path was truncated to the previous map');
+}
+console.log('ok: portal travel from a smaller map');

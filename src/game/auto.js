@@ -71,7 +71,7 @@ export class Mind {
     this.timer = timer; this.walkedAt = walkedAt;
     if (working || hyp(h.x - this.ax, h.z - this.az) > 1.5 || this.busy()) { this.ax = h.x; this.az = h.z; this.still = 0; } else this.still += d;
     const sum = [s.kills, G.leg, Math.round(s.gold), s.xp, s.bag.length, G.town?.list.length, G.portal ? 1 : 0, G.boss ? Math.round(G.boss.hp) : 0, h.tgt ? Math.round(h.tgt.hp) : 0, ...Object.values(s.tales?.open || {}).map((o) => o.i + '.' + o.n)].join(); if (working || sum !== this.sum || G.quests?.talk || G.vigil.now || h.dead) { this.sum = sum; this.slow = 0; } else this.slow += d;
-    if (own || (G.over && !G.portal && !G.town && (this.wait += d) < 30)) { this.still = this.slow = 0; return; }          // between the guardian's last breath and the portal there is nothing to do but to look
+    if (own || G.waitingGuardian || (G.over && !G.portal && !G.town && (this.wait += d) < 30)) { this.still = this.slow = 0; return; }          // between the guardian's last breath and the portal there is nothing to do but to look
     if (this.still > STILL || this.slow > IDLE) this.shove(this.still > STILL ? 'stood still' : 'came to nothing');
   }
   /** First everything is thought over again; if that does not help, the hero is set down where the way goes on. */

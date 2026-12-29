@@ -30,9 +30,22 @@ export async function bench(app) {
     await time('scene, bodies no lamps/shadow', scene, () => { for (const m of mats) { delete m.defines.USE_GRID; m.needsUpdate = true; } for (const o of bodies) { o.recv0 = o.receiveShadow; o.receiveShadow = false; } }, () => { for (const m of mats) { m.defines.USE_GRID = 1; m.needsUpdate = true; } for (const o of bodies) o.receiveShadow = o.recv0; });
     // Depth first: ANGLE writes a sample mask from every Metal shader that takes a derivative (ShaderLang.h, writeHelperSampleMask), and such a shader is said to lose the card's sorting-out of the hidden just as one
     // that discards. If so, a body is shaded once for every layer it has. Here the bodies are first drawn with their own vertex shader and an empty fragment shader, colour off; after that only what is seen passes.
-    const lamps = [], mask = C.layers.mask, deep = new Map(), depth = (m) => { let d = deep.get(m); if (!d) { d = Object.create(m); const key = m.customProgramCacheKey?.() || ''; d.customProgramCacheKey = () => key + ':depth'; d.onBeforeCompile = (sh, r) => { m.onBeforeCompile?.(sh, r); const i = sh.fragmentShader.lastIndexOf('void main()'); sh.fragmentShader = sh.fragmentShader.slice(0, i) + 'void main() { gl_FragColor = vec4(0.); }'; }; d.colorWrite = false; d.polygonOffset = true; d.polygonOffsetFactor = 1; d.polygonOffsetUnits = 2; deep.set(m, d); } return d; };
+    const lamps = [], mask = C.layers.mask, deep = new Map(), thin = (m, flat) => { const k = flat ? 'f' : 'd'; let d = deep.get(m)?.[k]; if (!d) { d = Object.create(m); const key = m.customProgramCacheKey?.() || ''; d.customProgramCacheKey = () => key + ':' + k; d.onBeforeCompile = (sh, r) => { m.onBeforeCompile?.(sh, r); const i = sh.fragmentShader.lastIndexOf('void main()'); sh.fragmentShader = sh.fragmentShader.slice(0, i) + `void main() { gl_FragColor = vec4(${flat ? '.3, .28, .25, 1.' : '0.'}); }`; }; if (!flat) { d.colorWrite = false; d.polygonOffset = true; d.polygonOffsetFactor = 1; d.polygonOffsetUnits = 2; } deep.set(m, { ...deep.get(m), [k]: d }); } return d; }, depth = (m) => thin(m, false);
     await time('scene, bodies depth first', () => { R.setRenderTarget(P.main); R.clear(); for (const o of bodies) o.material = depth(o.mat0); C.layers.set(1); R.autoClear = false; try { R.render(S, C); for (const o of bodies) o.material = o.mat0; C.layers.mask = mask; R.render(S, C); } finally { R.autoClear = true; C.layers.mask = mask; for (const o of bodies) o.material = o.mat0; } },
-      () => { for (const o of bodies) { o.mat0 = o.material; o.layers.enable(1); } S.traverse((o) => { if (o.isLight && !o.layers.isEnabled(1)) { lamps.push(o); o.layers.enable(1); } }); }, () => { for (const o of bodies) o.layers.disable(1); for (const o of lamps) o.layers.disable(1); for (const d of deep.values()) d.dispose(); });
+      () => { for (const o of bodies) { o.mat0 = o.material; o.layers.enable(1); } S.traverse((o) => { if (o.isLight && !o.layers.isEnabled(1)) { lamps.push(o); o.layers.enable(1); } }); }, () => { for (const o of bodies) o.layers.disable(1); for (const o of lamps) o.layers.disable(1); });
+    // None of the seven moved on the iPhone (5.1 ms the scene, 4.4 to 5.7 each of them, 0.8 with nobody in it and 0.8 with every surface plain). So it is neither sides, triangles, wounds, lamps nor what lies hidden. Five more, each of which takes one thing away
+    // and leaves the rest: the bodies alone plain; their own shape and an empty fragment shader; all of them with one material (then nothing is bound anew between two of them); pictures of one pixel; and their bones written before the picture begins
+    // instead of one by one in the middle of it (ANGLE on Metal ends the pass when a picture is written that the card still reads: mtl_resources.mm, replaceRegion).
+    const all = (f) => { for (const o of bodies) o.material = f(o); }, back = () => { for (const o of bodies) o.material = o.mat0; }, keep = () => { for (const o of bodies) o.mat0 = o.material; };
+    const skins = [...new Set(bodies.map((o) => o.skeleton).filter(Boolean))], still = () => {}, MAPS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'], dot = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); dot.needsUpdate = true;
+    const early = (draw) => () => { const mine = skins.filter((k) => !Object.hasOwn(k, 'update'));      /* one that has an update of its own is a corpse held still (body.js, freeze): left alone */
+      for (const k of mine) { k.update(); if (k.boneTexture) R.initTexture(k.boneTexture); k.update = still; } try { return draw(); } finally { for (const k of mine) delete k.update; } };
+    await time('scene, bodies plain', scene, () => { keep(); all(() => plain); }, back);
+    await time('scene, bodies flat, own shape', scene, () => { keep(); all((o) => thin(o.mat0, true)); }, back);
+    await time('scene, bodies one material', scene, () => { keep(); all(() => bodies[0].mat0); }, back);
+    await time('scene, bodies tiny pictures', scene, () => { for (const m of mats) { m.maps0 = MAPS.map((k) => m[k]); for (const k of MAPS) if (m[k]) m[k] = dot; } }, () => { for (const m of mats) MAPS.forEach((k, i) => { m[k] = m.maps0[i]; }); });
+    await time('scene, bones written first', early(scene));
+    app.bodies = { bodies, thin, early, deep, dot };
     await time('scene, bodies cast no shadow', () => { Sh.needsUpdate = true; scene(); }, () => { for (const o of bodies) { o.cast0 = o.castShadow; o.castShadow = false; } }, () => { for (const o of bodies) o.castShadow = o.cast0; });
     rows.push([`(${bodies.length} bodies' pieces, ${Math.round(bodies.reduce((a, o) => a + (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3, 0) / 1000)}k tris)`, NaN, NaN]);
     await time('scene, moon shadow redrawn', () => { Sh.needsUpdate = true; scene(); });
@@ -43,7 +56,7 @@ export async function bench(app) {
     await time('outlines', () => P.lines.draw(R, C, P.main.depthTexture));
     await time('grade, to the screen', () => P.go(P.mOut, null));
     for (const k of [.75, .5]) { await time(`whole picture, ${k} wide`, whole, () => size(k)); Sh.autoUpdate = false; await time(`scene, shadow kept, ${k} wide`, scene); }
-  } finally { st.scale = scale; st.size(st.w, st.h); S.overrideMaterial = null; plain.dispose(); }
+  } finally { st.scale = scale; st.size(st.w, st.h); S.overrideMaterial = null; }
   // The second table: the game goes on, four seconds at a time, each time with one thing taken away. Here the screen's beat rules, so the numbers are pictures a second and the median interval;
   // beside them what the page spent inside a picture: the world (G.update), the drawing (stage.render), the interface (hud.frame), and `after`: how long the page was held between the end of
   // its own work and its next free moment, which is the browser laying out and painting the interface. What makes the rate rise when it is taken away is what costs.
@@ -61,7 +74,10 @@ export async function bench(app) {
     await live('world held still', 'step');
     await live('nothing drawn', 'draw');
     await live('half as wide', '', () => size(.5), () => { st.scale = scale; st.size(st.w, st.h); });
-  } finally { app.frame = frame; app.benching = true; ui.style.display = ''; label.style.inset = '0'; }
+    const X = app.bodies; if (X) { const draw = st.render;
+      await live('bodies flat', '', () => { for (const o of X.bodies) { o.mat0 = o.material; o.material = X.thin(o.mat0, true); } }, () => { for (const o of X.bodies) o.material = o.mat0; });
+      await live('bones written first', '', () => { st.render = function (...a) { return X.early(() => draw.apply(st, a))(); }; }, () => { st.render = draw; }); }
+  } finally { app.frame = frame; app.benching = true; ui.style.display = ''; label.style.inset = '0'; for (const d of app.bodies?.deep.values() || []) for (const k in d) d[k].dispose(); app.bodies?.dot.dispose(); plain.dispose(); app.bodies = null; }
   const n = (v) => (Number.isFinite(v) ? v.toFixed(1).padStart(6) : '     ?'), head = `${gpu ? 'WebGPU' : 'WebGL2'} ${st.Q.name} ${P.w}×${P.h}, ${K} pictures each, ms a picture`;
   const f = (v, w = 6) => (Number.isFinite(v) ? v.toFixed(1).padStart(w) : '?'.padStart(w));
   label.textContent = [head, 'part'.padEnd(30) + ' total script', ...rows.map((r) => (r[0][0] === '(' ? r[0] : r[0].padEnd(30) + n(r[1]) + n(r[2]) + (r[3] ? '\n  ' + r[3] : ''))), '', 'as it plays, 4 s each: a second, then ms', ''.padEnd(22) + '  fps   med world  draw   hud after', ...lives.map((r) => r[0].padEnd(22) + f(r[1], 5) + f(r[2], 6) + f(r[3], 5) + f(r[4]) + f(r[5]) + f(r[6])), 'Tap to go on.'].join('\n'); label.style.pointerEvents = 'auto';

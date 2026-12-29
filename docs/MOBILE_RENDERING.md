@@ -50,16 +50,40 @@ The owner asked for sixty pictures a second at the highest setting on an iPhone 
 | The interface or its 2D canvas | hidden and not written in `?bench` | no change |
 | The bodies' shader may `discard`, which costs the card its sorting-out of the hidden | discard compiled only while somebody goes | 7.3 ms without, 6.9 with: no change; taken out again |
 
-**What is asked of the phone next:** `?bench&q=high&gpu=webgl2` in a fight. Seven rows ask about the bodies: one-sided, a third of their triangles, unwounded, lowest detail, no lamps or shadow, depth first, casting no shadow. Whichever falls well below `scene, shadow kept` names the cause.
+**The seven rows about the bodies came back, and none of them is it** (two runs in a fight, WebGL2 high, 770 × 1288; 98 pieces with 707 thousand triangles, then 52 with 576 thousand):
 
-| If this row falls | Then |
-|---|---|
-| depth first | make it how bodies are drawn under WebGL2. The recipe is the row itself in `render/bench.js`: the body's own material with an empty fragment shader, colour off, a little polygon offset, drawn before the scene. Here not one pixel differed. Leave out a body that goes (`uGone` above nought), or its holes are black |
-| lowest detail, or a third of the triangles | bodies at a phone's size take a coarser level (`take` in `game/body.js`: `lod`); every model carries three |
-| no lamps or shadow | fewer lamps for a cell on bodies (`GRID_TEX`), or a cheaper shadow lookup for them |
-| unwounded | the wound part of `FRAG_MAP` and `FRAG_OUT` in `surface.js`: its noise lookups and its two `cross(dFdx, dFdy)`, one of which can be kept and used twice |
-| one-sided | one side for the pieces that are no cloak (`OPEN` marks those that are) |
-| none | the vertex side: forty floats of varyings for each vertex against none in the plain row. One UV for all five maps would be the first cut |
+| Row | First run | Second run |
+|---|---:|---:|
+| scene, shadow kept | 5.1 ms | 3.6 ms |
+| bodies one-sided | 4.9 | 3.3 |
+| bodies a third of their triangles | 4.4 | 3.2 |
+| bodies unwounded | 4.8 | 3.3 |
+| bodies at their lowest detail | 4.8 | 3.4 |
+| bodies without lamps and shadow | 5.3 | 3.7 |
+| bodies depth first | 5.7 | 3.8 |
+| all surfaces plain | 0.8 | 0.5 |
+| nobody in it | 0.8 | 0.7 |
+
+So it is not the back faces, not the lamps, not the wounds, not what lies hidden behind something else (depth first was slower), and hardly the triangles: 700 thousand of them, skinned, cost under a millisecond when plain. Playing, the same runs made 51 and 58 a second, and half as wide 37 and 44 again.
+
+**Read about pictures on the card, since they were the next guess, and held against the game:**
+
+- Apple's advice is mip maps, block compression (ASTC) and no channel that is not needed, because sampling pictures is where a game's memory traffic goes (WWDC 2019 session 606, WWDC 2020 session 10603, the A19 tech talk). The bodies already have mip maps, are 512 pixels wide (256 for what shines) and take two samples of anisotropy; fifteen pictures and 15 MB for the bodies of a fight here. Compression would save memory. It is not likely to be four milliseconds.
+- ANGLE on Metal, read in its source: a picture that the card may still be reading is written by ending the commands so far and sending them off (`Texture::replaceRegion` in `mtl_resources.mm`: `flushCommandBuffer` when `isBeingUsedByGPU`). Three writes every skeleton's bones as a picture just before that body is drawn, so in the middle of the scene: 23 writes for 23 pieces here, each after the first draw. On a card that works by tiles, ending the pass means storing and loading the whole picture. This would cost by pixels and by bodies and not by shader, which is what the rows say. Against it: the plain row has the same writes and costs 0.8 ms.
+- Others who measured Safari say every WebGL call crosses to another process and costs there (reports from single projects, not checked). A body costs twenty calls more than no body here, since each has a material of its own.
+
+**What is asked of the phone now:** `?bench&q=high&gpu=webgl2` in a fight once more. Five more rows, each of which takes one thing away and leaves the rest, and two that play:
+
+| If this row falls | It was | Then |
+|---|---|---|
+| bodies plain (the rest as it is) | the bodies' material, whatever in it | the next two rows say which part |
+| bodies flat, own shape | their fragment shader as a whole: nothing in this row is left of it, the vertex shader is theirs | cut it down for phones, piece by piece, with this row as the floor |
+| bodies one material | what is bound and written anew between two bodies | one material for all pieces of a body, and bodies of a kind sorted together |
+| bodies tiny pictures | sampling their pictures | ASTC through KTX2 (the transcoder would be vendored and every sheet packed again), or smaller sheets on phones |
+| bones written first (also as it plays) | the pass ended at every skeleton | write all bones before the picture begins (the row in `render/bench.js` is the recipe: `early`), or one picture for all skeletons |
+| none, and plain stays low | something that only all of it together does | the vertex side: forty floats of varyings for each vertex; one UV for all maps first |
+
+Checked here: bones written first leaves no write after the first draw (23 before), one material takes the calls of a scene from 694 to 523, and after the measure every body has its own material, pictures and skeleton again.
 
 **How to measure on the phone, and the traps met:**
 

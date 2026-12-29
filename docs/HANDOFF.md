@@ -445,7 +445,8 @@ All have skeletons, recorded or written motion, two attacks and two deaths of th
 - The owner's iPhone 17 Pro Max makes 48 to 60 pictures a second at WebGL2 high when cool, 22 to 29 in a long fight or warm. WebGPU makes 13 to 29 there and is off every rung of a phone (`RUNGS`, `render/gpu.js`).
 - A picture costs the card 6 to 9 ms, and **the bodies are most of it**: the scene 3.5 to 7.3 ms, with nobody in it about 1. Script is 4 ms calm and 10 in a fight.
 - Not the cause, each measured on the phone: pixels and samples, the interface, the world's step when calm, the post chain, WebKit's indirect draws, a shader that may discard.
-- **Next: the owner's screenshot of `?bench&q=high&gpu=webgl2` in a fight.** Seven rows ask about the bodies. The paper has a table: which row falls, what to build.
+- Seven rows of `?bench` asked what about the bodies it is, and it is none of them: not their back faces, triangles, wounds, lamps or shadow, and not what lies hidden (depth first was slower). Plain they cost nothing.
+- **Next: the owner's screenshot of `?bench&q=high&gpu=webgl2` in a fight, with the five rows after `depth first`** (bodies plain, flat, one material, tiny pictures, bones written first). The paper has a table: which row falls, what to build. The likeliest by what was read in ANGLE's source: three writes each skeleton's bones in the middle of the scene, and ANGLE on Metal ends the pass for that.
 - What stays from the day whatever the answer: phones draw one sample a pixel with edges smoothed in the grade (`AA` in `post.js`), budgets by pixels (`PHONE` in `stage.js`), the ladder that climbs by itself (`climb`), `?frames`, `?bench`, `cost.js`, WebGPU in the cloud harness (`tools/tests/lib.js`), code fetched anew on every visit (`sw.js`).
 - How the owner works on this: they test on the live site from the phone and send screenshots; they agree to each merge when asked and do not merge themselves. A second model (they call it Gemini Neon) reads the repository for them and its notes come pasted: check each claim before acting, half were right.
 
@@ -660,8 +661,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 
 **29 December, the phone runs badly.** The owner asked for sixty at the highest setting on an iPhone 17 Pro Max and a better picture, and said not to stop until it is there. It is not there: 48 to 60 cool, 22 to 29 in a long fight. The state, the numbers and the table of what to do next: 10.5 and [where it stands](MOBILE_RENDERING.md#where-it-stands-read-this-first). Whoever takes this up:
 
-1. Ask whether the owner has run `?bench&q=high&gpu=webgl2` since pull request 144; the table must have a row `scene, bodies depth first`. If it has not, the phone ran an old build: a private tab.
-2. Read which of the seven rows about bodies fell and build what the paper's table says for it. Put the old way beside the new as a row of `?bench`, so that one screenshot says whether it helped, and take it out again if it did not (as was done with the discard).
+1. Ask whether the owner has run `?bench&q=high&gpu=webgl2` since the rows after `depth first` were merged; the table must have a row `scene, bones written first`. If it has not, the phone ran an old build: a private tab.
+2. Read which of the five new rows about bodies fell (the first seven did not) and build what the paper's table says for it. Put the old way beside the new as a row of `?bench`, so that one screenshot says whether it helped, and take it out again if it did not (as was done with the discard).
 3. Then the script in a fight: `?frames` gives its worst. Find it before guessing; a `?bench` table by part of the world's step would be the tool, as the second table was for the picture.
 4. WebGPU on phones comes last. What a second model proposed for it (phone budgets for lamps, shadows and the passes behind the scene; one encoder for those passes) is sound and unmeasured; its first point, the discard, is disproved.
 

@@ -19,7 +19,8 @@ const viewport = tablet ? { width: 1180, height: 820 } : wide ? { width: 844, he
       };
       if (window.GPUQueue) {
         trace(GPUQueue, 'submit'); trace(GPUQueue, 'writeBuffer'); trace(GPUCommandEncoder, 'beginRenderPass');
-        trace(GPURenderPassEncoder, 'drawIndexedIndirect');
+        trace(GPURenderPassEncoder, 'drawIndexedIndirect'); trace(GPUComputePassEncoder, 'dispatchWorkgroups');
+        trace(GPURenderPassEncoder, 'executeBundles');
       }
       trace(WebGL2RenderingContext, 'clear'); trace(WebGL2RenderingContext, 'texSubImage2D');
     });
@@ -38,7 +39,7 @@ const viewport = tablet ? { width: 1180, height: 820 } : wide ? { width: 844, he
       for (let i = 0; i < frames; i++) {
         window.stats = {}; step(1 / 60); S.render(1 / 60); APP.hud.frame(1 / 60);
         if (D) await D.queue.onSubmittedWorkDone();
-        work.push({ ...window.stats, draws: R.info.render.drawCalls ?? R.info.render.calls }); await new Promise(requestAnimationFrame);
+        work.push({ ...window.stats, halos: S.post.mFog.uniforms.uN.value, draws: R.info.render.drawCalls ?? R.info.render.calls }); await new Promise(requestAnimationFrame);
       }
       const instances = sw?.indices ? new Uint32Array(await R.getArrayBufferAsync(sw.mesh.geometry.indirect))[1] : sw?.mesh.geometry.instanceCount;
       return { area: G.place.id, enemies: G.foes.length, x: G.hero.x, z: G.hero.z, width: S.post.w, height: S.post.h, work, instances, capacity: sw?.cap };

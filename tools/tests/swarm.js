@@ -30,6 +30,23 @@ const { open, modules } = require('./lib');
       gpu.rush = true; sw.update(2); gpu.rush = false; await check(12, .05, 12); await check(0, 0, 12); await check(0, 0, 0);
       await check(65, 1, 65); sw.update(2); if (sw.used || sw.mesh.visible) throw Error('idle ring still active');
       await check(3, .05, 3); if (sw.used !== 3) throw Error('idle ring still simulates the old fight');
+      sw.update(2);
+      await check(1023, 1, 1023);
+      await check(1, .01, 1023); // Empty last slot at the exact one-group boundary.
+      await check(1, 1, 1024);   // First slot of a second group, with a hole before it.
+      sw.update(2); await check(991, .01, 0); // Do not reuse the previous scan offsets.
+      // Devices without the storage slots for compaction share the birth batch.
+      gpu.off.add('compact');
+      const direct = new gpu.Swarm(R, 'low', null, S.post.main.depthTexture);
+      scene.remove(sw.mesh); scene.add(direct.mesh);
+      direct.emit({kind:1,n:65,x:0,y:1,z:0,v:[1,2],s:[.02,.1],c:[1,.5,.2],life:[1,1]});
+      for (let frame=1; frame<=2; frame++) {
+        R.updateFrame(); direct.update(.02); R.render(scene,S.C);
+        const p = new Float32Array(await R.getArrayBufferAsync(direct.P.value));
+        if (direct.indices || direct.mesh.geometry.instanceCount !== 65) throw Error('direct draw count');
+        for (let i=0; i<65; i++) if (!(Math.abs(p[i*12+3] - frame*.02) < .0001))
+          throw Error('direct particle not simulated in order at '+i);
+      }
       return result;
     });
     if (o.errors.length) throw Error(o.errors[0]);

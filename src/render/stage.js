@@ -32,6 +32,30 @@ function noiseTexture(n = 256) {
   const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
 }
 
+// The shadow faces and lighting grid have distinct inputs. Finish both before
+// Three starts reading them. No encoder is allocated on an unchanged frame.
+export class LampBatch {
+  commands() {
+    return this.encoder ||= this.device.createCommandEncoder({ label: 'Local shadows and light grid' });
+  }
+  run(cast, cluster, dt) {
+    this.device = cluster.dev;
+    try {
+      cast?.run(dt, this);
+      cluster.run(this);
+      if (this.encoder) this.device.queue.submit([this.encoder.finish()]);
+    } catch (error) {
+      // The shared encoder never reached the queue. Both producers may
+      // have committed their CPU caches before it failed.
+      cluster.fresh = true;
+      if (cast) for (const slot of cast.slots) slot.fresh = true;
+      throw error;
+    } finally {
+      this.encoder = this.device = null;
+    }
+  }
+}
+
 export class Stage {
   constructor(canvas, quality) {
     this.phone = mobile();
@@ -131,8 +155,10 @@ export class Stage {
     const auto = this.S.matrixWorldAutoUpdate;
     try {
       this.age(dt); const subject = this.subject || this.hero; if (subject) this.watch(subject.x, subject.y || 0, subject.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines);
-      if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; this.cast.run(dt); }      /* the lamps' shadows want everybody where they are now; three need not do it again */
-      this.lights.cluster?.run(); this.post.render(this.S, this.C, this.lights, dt); this.fx.p.swarm?.saw(this.C);
+      if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; }      /* the lamps' shadows want everybody where they are now; three need not do it again */
+      if (this.lights.cluster) (this.lampBatch ||= new LampBatch()).run(this.cast, this.lights.cluster, dt);
+      else this.cast?.run(dt);
+      this.post.render(this.S, this.C, this.lights, dt); this.fx.p.swarm?.saw(this.C);
     } finally { this.S.matrixWorldAutoUpdate = auto; if (this.gpu) this.R.soft = false; }
   }
 }

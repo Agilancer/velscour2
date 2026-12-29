@@ -31,7 +31,7 @@ export class Cluster {
     this.bind = D.createBindGroup({ layout: this.pipe.getBindGroupLayout(0), entries: [this.uni, B.get(C).buffer, this.lamps].map((buffer, binding) => ({ binding, resource: { buffer } })) }); this.groups = Math.ceil(n * n / 64);
   }
   /** Before a picture is drawn. What the processor still does is write down the lamps that are near; the card sorts them. */
-  run() {
+  run(batch) {
     const { d, near, dev: D } = this; if (!near) return; for (let i = 0, o = 0; i < near.length; i++, o += ROW * 4) { const l = near[i], c = l.c, k = l.now; d[o] = l.x; d[o + 1] = l.y; d[o + 2] = l.z; d[o + 3] = 1 / l.r; d[o + 4] = c[0] * k; d[o + 5] = c[1] * k; d[o + 6] = c[2] * k; d[o + 7] = l.soft; d[o + 8] = l.slot || 0; d[o + 9] = l.shade || 0; }
     const g = WORLD.uGrid.value, a = this.grid, count = near.length * ROW * 4;
     const grew = this.length[0] < near.length;
@@ -51,6 +51,6 @@ export class Cluster {
     if (upload && count) D.queue.writeBuffer(this.lamps, 0, d, 0, count);
     this.fresh = false;
     if (!sort) return;
-    const E = D.createCommandEncoder(), P = E.beginComputePass({ label: 'lamps to cells' }); P.setPipeline(this.pipe); P.setBindGroup(0, this.bind); P.dispatchWorkgroups(this.groups); P.end(); D.queue.submit([E.finish()]);
+    const E = batch ? batch.commands() : D.createCommandEncoder(), P = E.beginComputePass({ label: 'lamps to cells' }); P.setPipeline(this.pipe); P.setBindGroup(0, this.bind); P.dispatchWorkgroups(this.groups); P.end(); if (!batch) D.queue.submit([E.finish()]);
   }
 }

@@ -80,3 +80,59 @@ const a=rig(), b=rig();
 assert.deepEqual([cast.palette(a),cast.palette(a),cast.palette(b),cast.palette(b)], [0,0,2,2]);
 assert.equal(updates,2); assert.equal(cast.bones[63],1);
 console.log('ok, obsolete shadows and shared skeleton offsets');
+
+const { LampBatch } = await import('../../src/render/stage.js');
+const batch = new LampBatch(), trace = [];
+const fakeDevice = id => ({
+  createCommandEncoder() {
+    trace.push('start'+id);
+    return { finish() { trace.push('end'); return id; } };
+  },
+  queue: { submit([id]) { trace.push('submit'+id); } },
+});
+const lightGrid = { dev:fakeDevice(1), run(b) { b.commands(); trace.push('lights'); } };
+const shadow = { slots:[{fresh:false},{fresh:false}], run(dt,b) { assert.equal(dt, .1); b.commands(); trace.push('shadows'); } };
+batch.run(shadow,lightGrid,.1);
+assert.deepEqual(trace.splice(0), ['start1','shadows','lights','end','submit1']);
+const idle = { dev:lightGrid.dev, run() {} };
+batch.run(null,idle,.1); assert.deepEqual(trace,[]);
+batch.run(shadow,idle,.1); assert.deepEqual(trace.splice(0),['start1','shadows','end','submit1']);
+const interrupted = { ...idle, run(){ throw Error('interrupted'); } };
+assert.throws(() => batch.run(shadow,interrupted,.1),/interrupted/);
+assert.ok(interrupted.fresh && shadow.slots.every(s=>s.fresh));
+assert.deepEqual(trace.splice(0),['start1','shadows']);
+// The same lamp inputs must re-submit the grid if the previous encode failed.
+const start = device.createCommandEncoder;
+k.fresh = true;
+device.createCommandEncoder = () => ({beginComputePass(){ throw Error('interrupted'); }});
+assert.throws(() => batch.run(null,k,.1),/interrupted/);
+assert.equal(k.fresh,true);
+device.createCommandEncoder = start;
+writes=submits=0;
+batch.run(null,k,.1);
+assert.deepEqual([writes,submits,k.fresh],[2,1,false]);
+batch.run(null,k,.1);
+assert.equal(submits,1);
+lightGrid.dev = fakeDevice(2);
+batch.run(null,lightGrid,.1); assert.deepEqual(trace,['start2','lights','end','submit2']);
+console.log('ok, shared light and shadow submissions, idle, interrupted and replacement devices');
+
+const { Sight } = await import('../../src/render/sight.js');
+const { Post } = await import('../../src/render/post.js');
+const camera = new T.PerspectiveCamera(60,390/844,.1,100);
+const sight = new Sight(), stage = { C:camera, sight };
+const rows = () => Array.from({length:14}, () => new T.Vector4());
+const fog = Object.assign(Object.create(Post.prototype), { stage, L:rows(), C:rows(), mFog:{uniforms:{uN:{}}} });
+const lamp = (x,z,slot) => ({ x, y:0, z, slot, c:[1,.5,.1], now:5, r:2 });
+const off = Array.from({ length:14 }, (_,i) => lamp(9+i,-10,0));
+const edge = lamp(3,-10,1), visible = lamp(0,-10,2);
+const near = [...off, { ...visible, halo:0 }, lamp(0,10,0), edge, visible];
+sight.look(camera,new T.Vector3(0,1,0));
+assert.deepEqual(fog.halos(camera,near,0),[edge,visible]); // The centre of edge lies outside the portrait frustum.
+assert.equal(fog.mFog.uniforms.uN.value,2); assert.equal(fog.L[0].x,3);
+camera.aspect=844/390; camera.updateProjectionMatrix(); sight.look(camera,new T.Vector3(0,1,0));
+assert.equal(fog.halos(camera,near,0)[0],off[0]);
+fog.deep = {S:{steps:10}};
+assert.deepEqual(fog.halos(camera,near,0),off);
+assert.equal(fog.halos(camera,[],0).length,0);
+console.log('ok, portrait light budget, grazing halos, rotation and offscreen reflections');

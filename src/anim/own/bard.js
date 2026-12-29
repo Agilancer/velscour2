@@ -22,8 +22,8 @@ const flinch = (mo, at, foot, d) => { const T = at.at(-1)[0], z = foot === 'L' ?
 export default {
   calm: { idle: ['folk/idle-a'], walk: { f: 'plain/walkingb' }, track: { walk: .10, run: .13 }, run: { f: 'plain/runningb' }, gait: { step: 1 } },
   elbow: [.22, -1, -.10], soft: .30, stance: { ...stance, ...fist(46, 30) },
-  runPose: { ...arm([[.44, -.86, .10], [.24, -.22, .95], [-.30, .92, .20]]), ...pick(fist(58, 44)) },          // who runs does not play: the hand goes with the legs
-  gait: { step: 1, leap: 1, breath: Math.PI * 2 / 4.2, breathe: .9, stir: { every: [6, 11], of: ['scan', 'roll', 'shift'], s: 1 }, carry: { R: [3, 24], turn: [6, 4], late: .08, nod: [2, 1.6] }, armSwing: 0, twist: 1.1, lean: 0, runLean: 9, bob: 1.1, sway: 1.6 },
+  runPose: { ...arm([[.44, -.86, .10], [.24, -.22, .95], [-.30, .92, .20]]), ...pick(fist(58, 44)) },          // who runs does not play, but the hand stays on the strings: swung with the legs it dragged the cape after it
+  gait: { step: 1, leap: 1, breath: Math.PI * 2 / 4.2, breathe: .9, stir: { every: [6, 11], of: ['scan', 'roll', 'shift'], s: 1 }, carry: { R: [3, 6], turn: [4, 3], late: .08, nod: [2, 1.6] }, armSwing: 0, twist: 1.1, lean: 0, runLean: 9, bob: 1.1, sway: 1.6 },
   moves: { rest: .9, track: { stand: .14, walk: .10, run: .13 }, gaze: { by: .65, most: 40, up: 22 }, idle: ['gait/idle-guitar'], walk: { f: 'plain/walkingb', b: 'magic/walk-back', l: 'magic/walk-left', r: 'magic/walk-right' }, run: { f: 'plain/runningb', b: 'magic/run-back', l: 'magic/run-left', r: 'magic/run-right' }, over: null,
     keep: { hips: [1, .5, 0], spine: [1, .7, .4], chest: [1, .7, .4], neck: [1, .5, .3], head: [1, .4, .2], root: [1, .2, 0], kL: [1, 0, 0], kR: [1, 0, 0], left: 1, right: 1 } },
   clips: {

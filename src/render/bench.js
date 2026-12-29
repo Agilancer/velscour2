@@ -4,6 +4,7 @@
 // Then the game is let go again and measured as it plays, with one thing taken away at a time (see `live` below).
 // Loaded only when asked for (main.js). One screenshot of the two tables is the whole report. Tap it away and the game goes on.
 import * as THREE from 'three';
+import { BONES } from './bones.js';
 const K = 12;
 export async function bench(app) {
   const st = app.stage, R = st.R, P = st.post, S = st.S, C = st.C, gpu = !!st.gpu, rows = [], dev = gpu && R.backend.device, gl = !gpu && R.getContext(), px = new Uint8Array(4), Sh = gpu ? st.moon.shadow : R.shadowMap, scale = st.scale;
@@ -38,14 +39,15 @@ export async function bench(app) {
     // instead of one by one in the middle of it (ANGLE on Metal ends the pass when a picture is written that the card still reads: mtl_resources.mm, replaceRegion).
     const all = (f) => { for (const o of bodies) o.material = f(o); }, back = () => { for (const o of bodies) o.material = o.mat0; }, keep = () => { for (const o of bodies) o.mat0 = o.material; };
     const skins = [...new Set(bodies.map((o) => o.skeleton).filter(Boolean))], still = () => {}, MAPS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'], dot = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); dot.needsUpdate = true;
-    const early = (draw) => () => { const mine = skins.filter((k) => !Object.hasOwn(k, 'update'));      /* one that has an update of its own is a corpse held still (body.js, freeze): left alone */
-      for (const k of mine) { k.update(); if (k.boneTexture) R.initTexture(k.boneTexture); k.update = still; } try { return draw(); } finally { for (const k of mine) delete k.update; } };
     await time('scene, bodies plain', scene, () => { keep(); all(() => plain); }, back);
     await time('scene, bodies flat, own shape', scene, () => { keep(); all((o) => thin(o.mat0, true)); }, back);
     await time('scene, bodies one material', scene, () => { keep(); all(() => bodies[0].mat0); }, back);
     await time('scene, bodies tiny pictures', scene, () => { for (const m of mats) { m.maps0 = MAPS.map((k) => m[k]); for (const k of MAPS) if (m[k]) m[k] = dot; } }, () => { for (const m of mats) MAPS.forEach((k, i) => { m[k] = m.maps0[i]; }); });
-    await time('scene, bones written first', early(scene));
-    app.bodies = { bodies, thin, early, deep, dot };
+    // Since then bones.js writes them early and never into a picture the card still reads. The old way beside it, and no writing at all (every skeleton held still): the floor of what the writing can cost.
+    const was = BONES.late, held = () => { for (const k of skins) if (!Object.hasOwn(k, 'update')) { k.update = still; k.held = true; } }, loose = () => { for (const k of skins) if (k.held) { delete k.update; delete k.held; } };
+    await time('scene, bones written late', scene, () => { BONES.late = true; }, () => { BONES.late = was; });
+    await time('scene, bones not written', scene, held, loose);
+    app.bodies = { bodies, thin, deep, dot };
     await time('scene, bodies cast no shadow', () => { Sh.needsUpdate = true; scene(); }, () => { for (const o of bodies) { o.cast0 = o.castShadow; o.castShadow = false; } }, () => { for (const o of bodies) o.castShadow = o.cast0; });
     rows.push([`(${bodies.length} bodies' pieces, ${Math.round(bodies.reduce((a, o) => a + (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3, 0) / 1000)}k tris)`, NaN, NaN]);
     await time('scene, moon shadow redrawn', () => { Sh.needsUpdate = true; scene(); });
@@ -66,11 +68,13 @@ export async function bench(app) {
   // beside them what the page spent inside a picture: the world (G.update), the drawing (stage.render), the interface (hud.frame), and `after`: how long the page was held between the end of
   // its own work and its next free moment, which is the browser laying out and painting the interface. What makes the rate rise when it is taken away is what costs.
   const lives = [], ui = document.getElementById('ui'), wait = (ms) => new Promise((r) => setTimeout(r, ms)), frame = app.frame, ch = new MessageChannel(); let m = null, posted = 0;
-  ch.port1.onmessage = () => { if (m && posted) m.after += performance.now() - posted; posted = 0; };
+  // When has the card finished a picture? A fence is set behind each one and looked at three times without waiting: when the page is free again, when the next picture begins, and at the one after. Coarse, but it costs nothing and holds nobody up.
+  const fences = [], look = () => { if (!gl) return; const t = performance.now(); while (fences.length) { const f = fences[0]; let ok = true; try { ok = gl.getSyncParameter(f.s, gl.SYNC_STATUS) === gl.SIGNALED; } catch { /* a lost context: let it go */ } if (!ok && t - f.t < 400) break; fences.shift(); gl.deleteSync(f.s); if (m && f.m === m) { m.card.push(t - f.t); if (f.seen) m.late++; } } for (const f of fences) f.seen = true; };
+  ch.port1.onmessage = () => { if (m && posted) m.after += performance.now() - posted; posted = 0; look(); };
   app.frame = function (dt) { if (!m) return frame.call(this, dt); const G = this.G, H = this.hud, st = this.stage, u = G.update, d = st.render, h = H.frame, t0 = performance.now(), wrap = (f, key, me) => function (...a) { const t = performance.now(); try { return m.off === key ? undefined : f.apply(me, a); } finally { m[key] += performance.now() - t; } };
-    G.update = wrap(u, 'step', G); st.render = wrap(d, 'draw', st); H.frame = wrap(h, 'hud', H); try { return frame.call(this, dt); } finally { G.update = u; st.render = d; H.frame = h; const t = performance.now(); if (m.last) m.gaps.push(t0 - m.last); m.last = t0; m.all += t - t0; if (!posted) { posted = t; ch.port2.postMessage(0); } } };
-  const live = async (name, off, before, after) => { try { before?.(); app.benching = false; app.resetTime = true; await wait(700); m = { off, step: 0, draw: 0, hud: 0, after: 0, all: 0, gaps: [], last: 0 }; const t0 = performance.now(); await wait(4000); const r = m, T = performance.now() - t0, g = r.gaps.sort((x, y) => x - y), k = g.length || 1; m = null; app.benching = true;
-    lives.push([name, g.length * 1000 / T, g[g.length >> 1] || 0, r.step / k, r.draw / k, r.hud / k, r.after / k, r.all / k]); } catch (e) { m = null; lives.push([name, NaN, NaN, NaN, NaN, NaN, NaN, NaN]); } finally { try { after?.(); } catch { /* go on */ } } };
+    look(); if (gl) R.info.reset(); G.update = wrap(u, 'step', G); st.render = wrap(d, 'draw', st); H.frame = wrap(h, 'hud', H); try { return frame.call(this, dt); } finally { G.update = u; st.render = d; H.frame = h; const t = performance.now(); if (gl) { m.calls += R.info.render.calls; m.tris += R.info.render.triangles; if (m.off !== 'draw' && fences.length < 8) { const s = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); fences.push({ s, t, m }); } } if (m.last) m.gaps.push(t0 - m.last); m.last = t0; m.all += t - t0; if (!posted) { posted = t; ch.port2.postMessage(0); } } };
+  const live = async (name, off, before, after) => { try { before?.(); app.benching = false; app.resetTime = true; await wait(700); m = { off, step: 0, draw: 0, hud: 0, after: 0, all: 0, gaps: [], last: 0, card: [], late: 0, calls: 0, tris: 0 }; const t0 = performance.now(); await wait(4000); const r = m, T = performance.now() - t0, g = r.gaps.sort((x, y) => x - y), k = g.length || 1; m = null; app.benching = true; const c = r.card.sort((x, y) => x - y); let pieces = 0; S.traverse((o) => { if (o.isSkinnedMesh && o.visible && o.material?.userData?.u?.uGone) pieces++; });
+    lives.push([name, g.length * 1000 / T, g[g.length >> 1] || 0, r.step / k, r.draw / k, r.hud / k, r.after / k, r.all / k, c.length ? c[c.length >> 1] : NaN, c.length ? c[Math.ceil(.9 * c.length) - 1] : NaN, c.length ? 100 * r.late / c.length : NaN, r.calls / k, r.tris / k / 1000, pieces, g[Math.ceil(.9 * g.length) - 1] || 0]); } catch (e) { m = null; lives.push([name, NaN, NaN, NaN, NaN, NaN, NaN, NaN]); } finally { try { after?.(); } catch { /* go on */ } } };
   label.style.inset = 'auto 0 0 0'; label.textContent = 'Measuring the game as it plays, half a minute…';
   try {
     app.benching = false; app.resetTime = true; await wait(2500); app.benching = true;      // the rows above changed materials and put them back: their shaders are built anew in the first pictures after, and that is not the game (25 a second in the first row on the iPhone, 57 in all after it)
@@ -80,14 +84,14 @@ export async function bench(app) {
     await live('world held still', 'step');
     await live('nothing drawn', 'draw');
     await live('half as wide', '', () => size(.5), () => { st.scale = scale; st.size(st.w, st.h); });
-    const X = app.bodies; if (X) { const draw = st.render;
+    const X = app.bodies; if (X) {
       await live('bodies flat', '', () => { for (const o of X.bodies) { o.mat0 = o.material; o.material = X.thin(o.mat0, true); } }, () => { for (const o of X.bodies) o.material = o.mat0; });
-      await live('bones written first', '', () => { st.render = function (...a) { return X.early(() => draw.apply(st, a))(); }; }, () => { st.render = draw; }); }
+      await live('bones written late', '', () => { X.was = BONES.late; BONES.late = true; }, () => { BONES.late = X.was; }); }
     await live('as it plays, again');
-  } finally { app.frame = frame; app.benching = true; ui.style.display = ''; label.style.inset = '0'; for (const d of app.bodies?.deep.values() || []) for (const k in d) d[k].dispose(); app.bodies?.dot.dispose(); plain.dispose(); app.bodies = null; }
-  const n = (v) => (Number.isFinite(v) ? v.toFixed(1).padStart(6) : '     ?'), head = `${gpu ? 'WebGPU' : 'WebGL2'} ${st.Q.name} ${P.w}×${P.h}, ${K} pictures each, ms a picture`;
+  } finally { for (const f of fences) gl.deleteSync(f.s); fences.length = 0; app.frame = frame; app.benching = true; ui.style.display = ''; label.style.inset = '0'; for (const d of app.bodies?.deep.values() || []) for (const k in d) d[k].dispose(); app.bodies?.dot.dispose(); plain.dispose(); app.bodies = null; }
+  const n = (v) => (Number.isFinite(v) ? v.toFixed(1).padStart(6) : '     ?'), head = `${gpu ? 'WebGPU' : 'WebGL2'} ${st.Q.name} ${P.w}×${P.h}, ${K} pictures each, ms a picture${gpu ? '' : BONES.late ? ' · bones late' : ' · bones early'}`;
   const f = (v, w = 6) => (Number.isFinite(v) ? v.toFixed(1).padStart(w) : '?'.padStart(w));
-  label.textContent = [head, 'part'.padEnd(30) + ' total script', ...rows.map((r) => (r[0][0] === '(' ? r[0] : r[0].padEnd(30) + n(r[1]) + n(r[2]) + (r[3] ? '\n  ' + r[3] : ''))), '', 'as it plays, 4 s each: a second, then ms', ''.padEnd(22) + '  fps   med world  draw   hud after', ...lives.map((r) => r[0].padEnd(22) + f(r[1], 5) + f(r[2], 6) + f(r[3], 5) + f(r[4]) + f(r[5]) + f(r[6])), 'Tap to go on.'].join('\n'); label.style.pointerEvents = 'auto';
+  label.textContent = [head, 'part'.padEnd(30) + ' total script', ...rows.map((r) => (r[0][0] === '(' ? r[0] : r[0].padEnd(30) + n(r[1]) + n(r[2]) + (r[3] ? '\n  ' + r[3] : ''))), '', 'as it plays, 4 s each: a second, then ms', ''.padEnd(22) + '  fps   med world  draw   hud after', ...lives.flatMap((r) => [r[0].padEnd(22) + f(r[1], 5) + f(r[2], 6) + f(r[3], 5) + f(r[4]) + f(r[5]) + f(r[6]), ...(Number.isFinite(r[8]) ? [`   card ${r[8].toFixed(0)}, 9 in 10 by ${r[9].toFixed(0)} ms, ${r[10].toFixed(0)}% late · ${r[11].toFixed(0)} draws ${r[12].toFixed(0)}k tris ${r[13]} pieces · slow ${r[14].toFixed(0)}`] : [])]), 'Tap to go on.'].join('\n'); label.style.pointerEvents = 'auto';
   app.benched = { head, rows, lives }; console.info(label.textContent);
   label.addEventListener('pointerdown', (e) => { e.stopPropagation(); label.remove(); app.benching = false; app.resetTime = true; }, { once: true });
 }

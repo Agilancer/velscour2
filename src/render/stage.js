@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { bitmap } from '../core/glb.js';
 import { WORLD, surface } from './surface.js';
 import { Lights } from './lights.js';
+import { BONES, earlyBones } from './bones.js';
 import { Gore, SPLAT } from './gore.js';
 import { Post } from './post.js';
 import { Sight } from './sight.js';
@@ -70,7 +71,7 @@ export class Stage {
     // A phone's card shades a tile at a time: extra samples in the picture must all be kept and read back by the mist, the lines and the grade, which costs it more than the
     // pixels themselves. So a phone draws one sample a pixel, the grade smooths the edges (post.js, AA), and what is saved goes into a larger picture: PHONE below.
     if (this.phone) this.Q = { ...this.Q, ...PHONE[this.Q.name] };
-    const Q = this.Q, R = this.R = GPU.on && GPU.R.domElement === canvas ? GPU.R : new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); this.gpu = !!R.isWebGPURenderer; R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false;
+    const Q = this.Q, R = this.R = GPU.on && GPU.R.domElement === canvas ? GPU.R : new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); this.gpu = !!R.isWebGPURenderer; R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false; earlyBones(R); BONES.late = /[?&]bones=late/.test(globalThis.location?.search || '');      /* bones.js: no skeleton is written in the middle of the scene */
     surface.gridTex = Q.grid; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(27, 1, 3, 90); this.yaw = Math.PI / 4; this.pitch = .90; this.zoom = 1; this.at = new THREE.Vector3(); this.shake = 0; this.kick = new THREE.Vector3(); this.t = 0; this.hurt = 0; this.slow = 1; this.aim = new THREE.Vector3(); this.punch = 0;
     this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); if (GPU.has('cast') && GPU.has('cluster') && !(this.phone && Q.name === 'low')) this.cast = new GPU.Cast(this);      /* a phone at low: three depth passes, each loaded back into the tiles, for one lamp's shadow are not worth it there */ this.post = new Post(R, Q); this.post.stage = this;
     const moon = this.moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(Q.shadow, Q.shadow); const c = moon.shadow.camera; c.near = 1; c.far = 60; c.left = c.bottom = -17; c.right = c.top = 17; moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 2.4; moon.shadow.getFrustum().flat = true; this.rise = 0; this.was = new THREE.Vector3(1e9, 0, 0); this.S.add(moon, moon.target); this.moonDir = new THREE.Vector3(-.45, .8, -.28).normalize();
@@ -160,13 +161,13 @@ export class Stage {
   }
   render(dt) {
     if (this.lost) return; if (this.gpu) { this.aged = 0; this.R.updateFrame(); this.R.soft = !!this.live; }      // live: the game runs by itself (main.js), and no picture waits for a shader (gpu/smooth.js)
-    const auto = this.S.matrixWorldAutoUpdate;
+    const auto = this.S.matrixWorldAutoUpdate; BONES.pass = ++BONES.n;
     try {
       this.age(dt); const subject = this.subject || this.hero; if (subject) this.watch(subject.x, subject.y || 0, subject.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines);
       if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; }      /* the lamps' shadows want everybody where they are now; three need not do it again */
       if (this.lights.cluster) (this.lampBatch ||= new LampBatch()).run(this.cast, this.lights.cluster, dt);
       else this.cast?.run(dt);
       this.post.render(this.S, this.C, this.lights, dt); this.fx.p.swarm?.saw(this.C);
-    } finally { this.S.matrixWorldAutoUpdate = auto; if (this.gpu) this.R.soft = false; }
+    } finally { BONES.pass = 0; this.S.matrixWorldAutoUpdate = auto; if (this.gpu) this.R.soft = false; }
   }
 }

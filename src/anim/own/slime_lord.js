@@ -34,7 +34,7 @@ export default {
     // a bucket out of a deep well: it hangs behind him, and comes up under their chin
     swing4: D(.90, at2(.23, .34, 'hit'), 'axe/backhand', [[0, .40], [.20, .80], [.27, .90], [.34, 1.01], [.44, 1.07], [.60, 1.10], [.90, 1.14]], [[0, [-22, 0, 0]], [.20, [-30, 0, 0]], [.40, [-8, 0, 0]], [.90, [-8, 0, 0]]], [[.22, HUG], [.38, WIDE], [.60, WIDE]], [[0.54, FREE]]),
     // from as far behind him as it will go, over the head and all of him after it
-    swing5: D(1.04, at2(.34, .44, 'hit'), 'totemmaster/attack-root-up', [[0, .40], [.20, .86], [.32, 1.20], [.44, 1.45], [.52, 1.52], [.70, 1.57], [1.04, 1.61]], -5, [[.30, WIDE], [.64, WIDE]], [[0.48, FREE], [.70, R3([.60, -.20, .78], [.10, .30, .95], [-.20, .60, .77])], [.88, R3([.86, -.34, .38], [.70, .10, .70], [.66, .30, .69])]]),
+    swing5: D(1.04, at2(.34, .44, 'hit'), 'totemmaster/attack-root-up', [[0, .40], [.20, .86], [.32, 1.20], [.44, 1.45], [.52, 1.52], [.70, 1.57], [1.04, 1.61]], -5, [[.30, WIDE], [.64, WIDE]], [[0.48, FREE], [.70, R3([.60, -.20, .78], [.10, .30, .95], [-.20, .60, .77])], [.88, R3([.86, -.34, .38], [.70, .10, .70], [.66, .30, .69])]], { steps: [[.03, .24, 'R', .16], [.30, .44, 'L', .08], [.74, .98, 'R', .08, 0, 'home']] }),
 
     // blows on somebody with much in him: the belly gives first, and what is inside arrives after it
     hurt: D(.49, [], 'barbarian/impact-stagger', [[0, .02], [.10, .20], [.25, .44], [.49, .86]], -4, [[.14, HUG]], [[.12, DRAG], [.30, HANG]], { out: .24, fade: .07 }),
@@ -70,7 +70,7 @@ export default {
     // straight out of the jar, with his head laid back
     drink: D(.86, [[.30, 'cast']], 'necromancer/attack-flick', [[0, .20], [.24, .50], [.56, .72], [.86, 1.10]], [[0, [-2, 0, 0]], [.26, [-10, 4, 0]], [.56, [-14, 4, 0]], [.86, [-2, 0, 0]]], [[.22, MOUTH], [.54, L3([.70, -.18, .69], [-.52, .60, .61])]], [[.24, HANG]]),
     // down on his knee before it, the glass set before him, the brow bent over it
-    pray: D(2.2, [[.90, 'cast']], 'deathknight/impact-knee', [[0, .90], [.50, 1.60], [.90, 1.95], [1.55, 2.60], [2.2, 2.9]], -6, [[.50, LOW], [.95, SHOW], [1.6, SHOW]], [[.45, PROP], [1.6, PROP]], { out: .6 }),
+    pray: D(2.2, [[.90, 'cast']], 'deathknight/impact-knee', [[0, .90], [.50, 1.60], [.90, 1.95], [1.55, 2.60], [2.2, 2.9]], -6, [[.50, LOW], [.95, SHOW], [1.6, SHOW]], [[.45, PROP], [1.6, PROP]], { out: .6, soles: [[.45, 1.75, 'R', 50]] }),
     // he comes up off his backside as he would off a tavern floor: the mace for a stick, the knees last
     wake: D(2.6, [], 'slimelord/impact-sit-up', [[0, 0], [.80, .26], [1.4, .56], [1.9, .92], [2.6, 1.28]], 0, [[.10, LOW], [.90, HUG], [1.8, HUG]], [[.10, PROP], [1.4, PROP], [2.0, HANG]], { out: .5, fade: .05 }),
     // the barrel rolls: head down, shoulder first

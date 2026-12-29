@@ -1171,7 +1171,7 @@ kill: seconds one hero's ordinary round of skills needs for one ordinary enemy; 
 ### `tools/tests/seams.mjs`
 
 ```text
-Blow upon blow, as the game plays them: does a boot slip where one blow runs into the next? glide.mjs looks at each blow from the stand; here each begins out of the one before it, at the moment the game begins it (perform() in src/game/cast.js). A sole under 3 cm high and quicker than half a metre a second counts. 60 pictures a second, no browser.
+Blow upon blow, as the game plays them: does a boot slip where one blow runs into the next? glide.mjs looks at each blow from the stand; here each begins out of the one before it, at the moment the game begins it (perform() in src/game/cast.js). A sole under 3 cm high of which no touching point stays, quicker than half a metre a second, counts; a boot that turns on its ball does not slide. 60 pictures a second, no browser.
   node tools/tests/seams.mjs [heroes] [most=25: centimetres allowed for one boot in one blow] [v=1: second by second]          a second a hero; no name: all twenty. The cure: `steps` on the blow that follows, first the boot that has furthest to go
 ```
 
@@ -1200,6 +1200,13 @@ Does a second visit start from what the first one kept (sw.js), without the netw
 ```text
 The deck of the Sky Lanes, laid out without a screen: the same twice, every spot within reach, nobody past the bulwark, room to fight, boats that do not lie in one another, and every tale told to its end.
   node tools/tests/ship.mjs            [map: any word prints the deck]   the layout is src/world/skyship.js; the flight itself is played through by tools/tests/flight.js
+```
+
+### `tools/tests/shiver.mjs`
+
+```text
+Does a weapon shiver? Two rules that each undo what the other did send its point to and fro from one picture to the next; no single picture shows it (the yellow line of bench.mjs does: it zigzags). node tools/tests/shiver.mjs [heroes]
+  measured without a browser: four turns back in five pictures running, each at more than 1.5 m/s, is a shiver. Deaths, and what is out of the hand, do not count. Cure: find the rule that answers to its own last picture (rig.js: draw, wrist, swivel, hold); a rule must begin at nothing, not at a jump.
 ```
 
 ### `tools/tests/siege.mjs`

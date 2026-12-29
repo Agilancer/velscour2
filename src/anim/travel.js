@@ -11,7 +11,7 @@ const trails = {
   wizard: { R: [-.145, -.09, 15, .004], L: [.14, -.26, -6, -.015], pole: true, arm: 'R', weight: -.082, tilt: -4, turn: 8, scan: 12, period: 10.8, walk: 'gait/walk-formal' },
   necromancer: { R: [-.12, -.13, 24, .004], L: [.11, -.34, 0, -.01, 'hips'], arm: 'R', weight: .065, tilt: 5, turn: -13, scan: -17, period: 10.2 },
   barbarian: { R: [-.078, -.14, 35, .004], L: [.078, -.14, -35, .002], arm: 'R', twin: true, weight: .13, tilt: 8, turn: 14, scan: 13, period: 7.4, walk: 'gait/walk-large' },
-  dragoon: { R: [-.03, -.02, 8, .004], pole: true, arm: 'R', weight: -.064, tilt: -4, turn: 5, scan: -15, period: 8.1 },
+  dragoon: { R: [-.07, -.02, 6, .004], pole: true, arm: 'R', weight: -.064, tilt: -4, turn: 5, scan: -15, period: 8.1 },
   totem_master: { R: [-.10, -.105, 14, -.012], L: [.15, -.26, 0, -.01], pole: true, arm: 'R', weight: -.092, tilt: -5, turn: 6, scan: 11, period: 10.1, walk: 'gait/walk-large' },
   death_knight: { R: [0, -.16, -145, .004], blade: true, arm: 'R', weight: .125, tilt: 9, turn: -11, scan: -9, period: 11.1, walk: 'gait/walk-large' },
   arcane_sorcerer: { R: [-.13, -.145, 24, .004], L: [.09, -.245, 0, -.015], arm: 'R', weight: -.095, tilt: -6, turn: 14, scan: 16, period: 8.7, walk: 'gait/walk-formal' },

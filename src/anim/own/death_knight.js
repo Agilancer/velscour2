@@ -14,10 +14,10 @@ const flinch = (mo, at, foot, d) => { const T = at.at(-1)[0], z = foot === 'L' ?
 
 export default {
   calm: { idle: ['great/idle5'], walk: { f: 'plain/walking' }, track: { walk: .12, run: .13 }, run: { f: 'plain/running' }, gait: { step: 1 } },
-  soft: .44, stance: { ...stance, ...fist(80, 80) },
+  elbow: [.30, -1, -.05], soft: .44, stance: { ...stance, ...fist(80, 80) },
   runPose: { ...R([.50, -.86, .04], [-.04, .20, .98], [.24, .56, -.79]), ...L([.32, -.88, .34], [-.68, .08, .73]) },
   gait: { step: 1, leap: 1, breath: 0, stir: { every: [11, 19], of: ['scan', 'shift'] }, carry: { L: [3, 3], R: [3, 3], turn: [4, 3], late: .10, nod: [1.2, 1.2], hand: .3 }, armSwing: 0, twist: .5, lean: 0, runLean: 3, bob: 1, sway: 1.2 },
-  moves: { rest: .6, track: { stand: .15, walk: .12, run: .13, side: .18 }, gaze: { by: .7, most: 40, up: 14 }, plumb: { by: .7, most: 24 }, idle: ['great/idle3'], walk: { f: 'plain/walkingb', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'plain/runningb', b: 'axe/run-back', l: 'great/strafe3', r: 'great/strafe4' }, over: null,
+  moves: { lies: 40, rest: .6, track: { stand: .15, walk: .12, run: .13, side: .18 }, gaze: { by: .7, most: 40, up: 14 }, plumb: { by: .7, most: 24 }, idle: ['great/idle3'], walk: { f: 'plain/walkingb', b: 'great/walk2', l: 'great/strafe', r: 'great/strafe2' }, run: { f: 'plain/runningb', b: 'axe/run-back', l: 'great/strafe3', r: 'great/strafe4' }, over: null,
     keep: { arms: 1, fores: 1, hands: 1, hips: [1, .75, 0], spine: [1, .92, .4], chest: [1, .92, .4], neck: [1, .3, 0], head: [1, .3, 0], root: [1, .3, 0], kL: [1, 0, 0], kR: [1, 0, 0] } },
   clips: {
     // ---- five: off the shoulder and through to the left hip; back from there, level; straight down; the belt of the whole row; and the one for which he steps

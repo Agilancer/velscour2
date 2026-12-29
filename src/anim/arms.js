@@ -5,8 +5,8 @@ import { archery, strung } from './bow.js';
 import { fit } from './fist.js';
 import { baldric } from './baldric.js';
 import { hung, straps } from './buckle.js';
-import { HILT } from '../data/hands.js';
-import { edges } from './edge.js';
+import { HILT, TURN } from '../data/hands.js';
+import { edges, flat } from './edge.js';
 
 const V = THREE.Vector3, tmp = new V(), tmp2 = new V(), neck = new V(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), UP = new V(0, 1, 0);
 const HAFTS = new WeakMap(), PALMS = new WeakMap(), BARE = new WeakMap(), mid2 = (a, k) => { a.sort((x, y) => x - y); const n = a.length - 1; return a[Math.round(n * k)]; };
@@ -48,7 +48,7 @@ function hollow(o, rig, s, rad, open, up) { const g = rig.glove || rig.model, p 
 /** Seats a haft in a fist so that hL / hR point it (heroes.js). */
 function seat(o, rig, s, mesh, y = 0) {
   const g = rig.def.weapon[s] || rig.def.weapon.R, sg = s === 'L' ? 1 : -1, up = new V(g[0] * sg, g[1], g[2]).normalize(), i = (n) => rig.id[n + s] * 3, along = new V(rig.rw[i('fing')] - rig.rw[i('hand')], rig.rw[i('fing') + 1] - rig.rw[i('hand') + 1], rig.rw[i('fing') + 2] - rig.rw[i('hand') + 2]), k = mesh.scale, G = mesh.userData.g, hk = mesh.userData.hook, w = hk ? { x: 0, z: 0, r: .02 } : haft(G, y / k.y);
-  const edge = along.addScaledVector(up, -along.dot(up)).normalize(), x = edge.clone().negate(), z = new V().crossVectors(x, up); mesh.quaternion.setFromRotationMatrix(m4.makeBasis(x, up, z)); mesh.userData.mid = new V(w.x * k.x, y, w.z * k.z); mesh.position.copy(hollow(o, rig, s, w.r * (k.x + k.z) / 2, false, up)); if (hk) hook(mesh); else mesh.position.sub(tmp.copy(mesh.userData.mid).applyQuaternion(mesh.quaternion)); o.points['hand' + s].add(mesh); return mesh;
+  const edge = along.addScaledVector(up, -along.dot(up)).normalize(), x = edge.clone().negate(), z = new V().crossVectors(x, up); mesh.quaternion.setFromRotationMatrix(m4.makeBasis(x, up, z)); if (TURN[G?.name]) mesh.quaternion.multiply(q1.setFromAxisAngle(tmp.set(0, 1, 0), TURN[G.name] * Math.PI / 180)); mesh.userData.mid = new V(w.x * k.x, y, w.z * k.z); mesh.position.copy(hollow(o, rig, s, w.r * (k.x + k.z) / 2, false, up)); if (hk) hook(mesh); else mesh.position.sub(tmp.copy(mesh.userData.mid).applyQuaternion(mesh.quaternion)); o.points['hand' + s].add(mesh); return mesh;
 }
 /** A boomerang is not held by its middle, there is nothing there: the fist closes round one arm of it, a hand's breadth from the tip; the elbow stands beyond the fist and the other arm points forwards, clear of the wrist. */
 function hook(mesh) {
@@ -334,7 +334,7 @@ function passes(m, h, at, off, legs, o, root, was, dt) {
   const w = was === undefined ? to : was + (to - was) * (1 - Math.exp(-(to > was ? 40 : 8) * dt)); if (w > 1e-3) { m.quaternion.multiply(q1.setFromAxisAngle(s3.set(1, 0, 0), -w)); at.copy(h).sub(s1.applyQuaternion(m.quaternion)); } return w;
 }
 /** How each kind of thing lies in the off hand: hover (over the open palm), rest (on it), lie (a book, on its back, open to the reader; the third number tips its far edge down, radians, the fourth lays it that much nearer to the finger tips, metres), grip (in the fist, that far up its height), hang (from the fist). */
-const HOW = { tome: ['lie', .008], sutra: ['lie', .004, .22, .04], orb: ['hover', .045], skull: ['rest', 0], frost: ['rest', 0], jar: ['rest', 0], drum: ['rest', 0], bomb: ['rest', 0], chalice: ['grip', .30], idol: ['rest', 0], lantern: ['hang', 0] };
+const HOW = { tome: ['lie', .008, 0, -.06], sutra: ['lie', .004, .22, -.04], orb: ['hover', .08], skull: ['rest', 0], frost: ['rest', 0], jar: ['rest', 0], drum: ['rest', 0], bomb: ['rest', 0], chalice: ['grip', .30], idol: ['rest', 0], lantern: ['hang', 0] };
 const STICKS = /nunchaku/;
 /** Two sticks on a chain: one is in the fist, the other hangs from the top link and swings by its own weight; quick hands throw it out to its full length. */
 const HALVES = new WeakMap(), g1 = new V(), g2 = new V(), S1 = new THREE.Matrix4(), S2 = new THREE.Matrix4();
@@ -356,7 +356,7 @@ export function arm(o, rig, hold, kind, what) {
   if (hold.R && left !== 'bow' && left !== 'lute') seat(o, rig, 'R', hold.R, up1);          // grip1: how far up the haft the first hand is, when the second one goes below it
   if (left === 'bow') { if (hold.R) { seat(o, rig, 'L', hold.R); S.bow = strung(hold.R, hold.R.userData.g); S.mid = hold.R.userData.mid.clone(); hold.R.position.add(tmp.copy(S.mid).applyQuaternion(hold.R.quaternion)); hold.R.quaternion.multiply(q1.setFromAxisAngle(tmp.set(0, 1, 0), .44)); hold.R.position.sub(tmp.copy(S.mid).applyQuaternion(hold.R.quaternion)); S.q0 = hold.R.quaternion.clone(); S.p0 = hold.R.position.clone(); /* a quarter of a right angle about its own grip: the string runs past the forearm and not through it */ S.rest = new V(hold.R.userData.mid.x / hold.R.scale.x, .03, .022); S.N = new V(); S.k = 0; S.palm = hollow(o, rig, 'R', .008); if (S.bow) rig.archery = archery(rig, hold.R, o.points, S.palm, S.rest); } } else if (left === 'twin' && hold.L) seat(o, rig, 'L', hold.L, HILT[hold.L.userData.g?.name]?.[0] || 0); else if (left === 'hand' && hold.L) seat(o, rig, 'L', hold.L); else if (hold.L && left === 'float' && how === 'grip') { const b = hold.L.userData.g.geo.boundingBox; S.y = (b.min.y + (b.max.y - b.min.y) * gap) * hold.L.scale.y; seat(o, rig, 'L', hold.L, S.y); curl('L', 72); S.at = hold.L.position.clone().add(tmp.copy(hold.L.userData.mid).applyQuaternion(hold.L.quaternion)); S.mid = hold.L.userData.mid.clone().setY(S.y); } else if (hold.L && left !== 'both') { root.add(hold.L); if (left === 'float' && how !== 'hang') { curl('L', how === 'rest' ? 26 : how === 'lie' ? 10 : 16); rig.palm = { s: 'L', w: 1, to: how === 'lie' ? [.06, -.02, .40] : [-.05, .10, .42] }; S.open = hollow(o, rig, 'L', 0, true); } else if (left === 'float') { curl('L', 76); S.ring = hollow(o, rig, 'L', .008); S.w = [0, 0, 0, 0]; } }
   if (D.straps && left === 'shield' && hold.L) { const g = hold.L.userData.g, B = bars(g), t = B && straps(g, hold.L.geometry, hold.L.scale.x, B, DISC.test(g.name), D.straps); if (t) { S.strap = t; hold.L.geometry = t.geo; S.hole = hollow(o, rig, 'L', .012, false, s1.set(0, 0, 1)).add(o.points.handL.position); const f = -74 / (rig.base[rig.ci.fingL * 3 + 2] || -74); rig.close.L = rig.close.L.map((x) => x * f); } }          // the fist closes on the strap as it does on a haft
-  if (hold.R && left === 'lute') { o.byName.chest.add(hold.R); hold.R.position.set(-.011, -.171, .215); hold.R.quaternion.setFromEuler(new THREE.Euler(-.217, -.155, -.687)); hold.R.updateMatrix(); }
+  if (hold.R && left === 'lute') { o.byName.chest.add(hold.R); hold.R.position.set(-.011, -.171, .215); hold.R.quaternion.setFromEuler(new THREE.Euler(-.217, -.155, -1.02)); hold.R.updateMatrix(); }
   if (hold.R && !/bow|lute|both/.test(left) && hold.R.userData.g.geo.boundingBox.min.y * hold.R.scale.y < -.6) { S.cane = true; S.mid = hold.R.userData.mid?.clone() || new V(); hold.R.userData.slid = 0; }
   if (hold.back) { o.points.back.add(hold.back); hold.back.position.set(-.04, -.02, -.05); hold.back.rotation.set(.12, Math.PI, -.42); }
   if (hold.sheath) { const m = hold.sheath, P = (S.sheath = strapped(rig, D.peace.slung)); m.scale.set(P.wide[0], hold.R?.scale.y || 1, P.wide[1]); o.byName.chest.add(m); m.position.copy(P.p); m.quaternion.copy(P.q); }          // empty in the fight, and it stays where it is
@@ -395,7 +395,7 @@ export function arm(o, rig, hold, kind, what) {
       if (k < 1) { aP.lerpVectors(Lh.position, aP, k).add(tmp.set(.30, .10, -.04).multiplyScalar(Math.sin(k * Math.PI))); aQ.copy(q2.copy(Lh.quaternion).slerp(aQ, k)); } Lh.position.copy(aP); Lh.quaternion.copy(aQ);
     }
   };
-  if (D.moves?.edge) S.edge = edges(rig, root, { R: hold.R, L: left === 'twin' ? hold.L : null });
+  if (D.moves?.lies && hold.R) S.edge = flat(rig, hold.R, D.moves.lies); else if (D.moves?.edge) S.edge = edges(rig, root, { R: hold.R, L: left === 'twin' ? hold.L : null });
   let pack, dressed; // Measure the dressed back only when gear first leaves a hand.
   const buckled = (q, dt, k) => { if (k < .001) return; g1.copy(S.strap.axis).applyQuaternion(q); rig.buckle('L', [g1.x, g1.y, g1.z], dt, k); };
   return { hold, left, grip, down(dt) { if (S.buckle > 0) buckled(rig.shield, dt, (S.buckle = Math.max(0, S.buckle - dt / .2))); if (swing) swing(dt, root.getWorldPosition(g1).y, 4); if (hold.back) hold.back.position.z = -.05 + .09 * (rig.fell || 0); },          // on the dead: a loose stick falls by itself, and what is on the back lies on it

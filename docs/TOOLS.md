@@ -666,6 +666,13 @@ Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there t
 kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
 ```
 
+### `tools/tests/chest.mjs`
+
+```text
+node tools/tests/chest.mjs
+Run the real scheduler, walking, reward rolls and pickup code without a renderer.
+```
+
 ### `tools/tests/choice.js`
 
 ```text
@@ -703,6 +710,13 @@ Says how many were chosen, how many of them only for their shadow, and how many 
 ```text
 What the saw (src/live/cut.js) makes of a model, and how long it takes: triangles before and after, how many of them are raw, six times by the clock, how long the edges of the model are.
   node tools/tests/cutcost.mjs t_crate t_urn        a second a model
+```
+
+### `tools/tests/dialogue.js`
+
+```text
+Exercise the actual choice cards for every quest, even in lands not yet open.
+No saved character or world is needed. node tools/tests/dialogue.js
 ```
 
 ### `tools/tests/door.mjs`
@@ -1119,6 +1133,14 @@ Measures how the pets move, in the running rig: node tools/tests/pets.mjs [only=
   pop    the fastest any limb turns from one sixtieth to the next, in degrees, through every gait, start, stop, turn, clip and blow (over 60 is a jump cut)
   sunk   how deep the lowest point of the body goes into the ground, and floats: how high above it it hangs while it should lie or stand on it, cm
   ms     what one update costs, thousandths of a second
+```
+
+### `tools/tests/pickup.js`
+
+```text
+node tools/tests/pickup.js [390x844|844x390|1280x720]
+Use the canvas input handlers and the game clock. Keep unrelated fights out
+of the test and control the rolls so both empty and full jars are exercised.
 ```
 
 ### `tools/tests/play.js`

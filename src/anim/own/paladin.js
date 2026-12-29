@@ -91,7 +91,7 @@ export default warded({
     wake: act('~barbarian/death-felled', [[0, 4.40], [.60, 3.40], [1.30, 2.60], [2.20, 1.40], [3.15, .30]], [], { full: true, out: .6 }),
     channel: act('magic/2h-attack3', [[0, 1.50], [1.05, 2.10], [2.10, 1.50]], [[.1, 'cast']], { chin: 26, loop: true, fade: .16, keys: [[0, LEFT], [2.10, LEFT]] }),
     dash: act('gait/jog-easy', [[0, 0], [.12, .18], [.28, .42], [.40, .60]], [[.02, 'whoosh']], { fade: .06, out: .22, depth: .3, keys: [[.08, { ...FRONT, ...SHOULDER }], [.10, { chest: [10, 0, 0] }], [.30, { ...FRONT, ...SHOULDER, chest: [8, 0, 0] }], [.40, { ...LEFT, ...RIGHT, chest: Z }]] }),
-    leap: act('axe/melee-run-jump-attack', [[0, .98], [.10, 1.20], [.34, 1.50], [.50, 1.74], [.62, 1.93], [.74, 2.06], [.92, 2.40]], [[.1, 'jump'], [.62, 'hit']], { full: true, flat: true, soles: [[.62, .92, 'LR']], home: .74, out: .34, stones: [[.62, .72]], keys: [[.30, WIDE], [.62, AWAY], [.78, AWAY], [.92, LEFT]] }),
+    leap: act('paladin/jump', [[0, .04], [.10, .20], [.36, .42], [.56, .64], [.68, .70], [.92, .80]], [[.1, 'jump'], [.62, 'hit']], { full: true, depth: .2, soles: [[.62, .92, 'LR']], home: .74, out: .34, stones: [[.62, .72]], keys: [[.30, WIDE], [.62, AWAY], [.78, AWAY], [.92, LEFT]] }),
     whirl: act('axe/360-low', [[0, .60], [.40, .90], [.80, .60]], [], { loop: true, fade: .10, keys: [[0, AWAY], [.8, AWAY]] }),
     charge: act('axe/run-forward', [[0, 0], [.48, .73]], [], { loop: true, fade: .08, keys: [[0, { ...FRONT, ...SHOULDER }], [.48, { ...FRONT, ...SHOULDER }]] }),
     smite: act('strike/attack-shield-oneshot', [[0, .0], [.14, .08], [.27, .19], [.38, .27], [.62, .60]], cast(.27, .10), { keys: [[.27, ASIDE], [.40, ASIDE], [.60, RIGHT]] }),

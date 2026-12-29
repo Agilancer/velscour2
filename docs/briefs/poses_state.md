@@ -218,3 +218,11 @@ The owner: "Judge the heroes first". Two critics, Viktor Kovalenko (sculpt, join
 - **Not done:** wind-ups of Ninja and Rogue in the blows, the Ninja's tangled way home after the first blow, the Death Knight's held pose when hit, a shared walking stride under everybody who uses `plain/walkingb` (look whether they are too alike).
 - **`door`, new or worse than before the critics, a tenth of a second:** Barbarian guard, roar, slam, Cleave (axe over axe) .07 s each; Arcane Sorcerer Heaven's Map .27 s (wand past the orb).
 - **`home`:** Dragoon leap 9.1 m/s in one hand, as before.
+
+### Round 3 of Morales, and what came of it (28 December 2026)
+
+`round3_morales.md`: of the fourteen she had rejected eight pass (Ranger, Necromancer, Wizard, Rogue, Dragoon, Monk, Arcane Sorcerer, Bard), six do not (Slime Lord, Lancer, Ninja, Boomerang Knight, Carrion Witch, Death Knight). Those six were worked over after it. **Round 4 of Morales on the six and round 3 of Kovalenko (his five rejected: Ranger, Barbarian, Arcane Sorcerer, Dragoon, Bard, and a second look at the six) were still being judged when this was merged.**
+
+- **Both fists on the hilt.** The left hand of Death Knight and Ninja had let go through about half of some blows. `node tools/tests/both.mjs <hero> [swing1 ...]` prints how firmly it holds (1 holds, 0 let go, ! the wrist would break). `node tools/motion/both.mjs <hero> <swing1> [rounds=3000] [write=1]` tries small changes of the arm directions over the whole blow until the hand holds, the tip goes round its corners and nobody snatches the weapon home. It only knows blows written with `two()`. Afterwards run `inside`, `home`, `weight`, `wrists`, `unique --all`, and look.
+- Death Knight: all five blows hold. Ninja: 1, 4 and 6 hold; 2 and 5 still let go, 3 is a `cut()` and not done.
+- Slime Lord: the jar on hip and ribs. Witch: face free, more body in the first blow, the crook led round her in Fly-Blown Fog and Witch's Cauldron (the nearer staff went through her). Lancer: draws the lance back. Boomerang Knight: left wood outside the leg, right arm no longer frozen.

@@ -96,6 +96,17 @@ export class Rig {
     if (V) { from.v = put({}, V); put(V, to.v); const a = from.v.w?.at, b = this.ways()?.at, i = this.run > .5 ? 1 : 0; if (a && b) { d = (b[i] - a[i]) / TAU; this.ph = (this.ph + d + 2) % 1; } }          // the same foot is ahead in both
     this.melt = how === 'now' ? null : { from, d, t: 1, all: how !== 'deed' || !!P.mounts, lq: this.lq.slice(), r: this.at0 ? [...this.at0] : null }; if (how === 'now') this.away.R = this.away.L = +easy;
   }
+  /** A hand that lets go does not jump. While a fist grips, the weapon tells the roll of hand and forearm, a hold or a planted staff tells the whole arm; the picture after, the pose tells them, and between the two lay up to 176 degrees in one sixtieth of a second: in the stow and the fetch of nearly every hero (whips.mjs), exactly in the picture in which the fist opened or the staff was taken off the floor (29 December 2026: measured as swing and roll apart, the Paladin's forearm rolled 170 degrees and swung 12). So whenever the way a hand is held changes, shoulder, elbow and wrist go on from where they were and reach the new pose in a fifth of a second. Last of all, on the finished turns: nothing before it has to know. */
+  loosed(dt) {
+    const id = this.id, lq = this.lq, L = this.let ||= { R: { t: 0, q: new Float64Array(16), was: null }, L: { t: 0, q: new Float64Array(16), was: null } }, both = this.away.R + this.away.L > 1.999, none = this.away.R + this.away.L < .001;
+    for (const s of 'RL') { const o = L[s], B = [id['clav' + s], id['arm' + s], id['fore' + s], id['hand' + s]]; if (B.some((x) => x === undefined)) continue;          // the collarbone too: the Wizard's and the Totem Master's jump lay there
+      // Only when a fist opens, a staff leaves the floor or the man changes over between armed and at peace. Not when a hand takes hold: it must be there at once. Not for the second hand on a haft: it has its own way of letting go (`hold`, `ease`), and eased here as well it broke three wrists (wrists.mjs). And no net for "any joint over 75 degrees a picture": tried, and it wrung sleeves in thirteen deeds (elbows.mjs), for an elbow that changes sides at once (`sinew`) is the lesser evil.
+      const now = [this.fists?.[s] && this.fists[s] !== 'free' ? 1 : 0, this.shy ? this.shy.filter((h) => h.s === s).length : 0, +!!this.def.floor], w = o.was, turn = [+!!this.easy, +both, +none].join('');
+      if (w && dt > 0 && (now.some((v, i) => v < w[i]) || turn !== o.turn)) { o.t = 1; o.in = .2; } o.was = now; o.turn = turn;
+      const raw = o.s ||= new Float64Array(16); if (w && dt > 0 && (this.easy || this.melt)) for (let j = 0; j < 4; j++) { const i = B[j] * 4, d = Math.abs(lq[i] * raw[j * 4] + lq[i + 1] * raw[j * 4 + 1] + lq[i + 2] * raw[j * 4 + 2] + lq[i + 3] * raw[j * 4 + 3]); if (d < .8) { o.t = 1; o.in = .14; break; } } for (let j = 0; j < 4; j++) for (let c = 0; c < 4; c++) raw[j * 4 + c] = lq[B[j] * 4 + c];          /* measured on what was worked out, picture against picture, not on what was shown: an ease that is under way lags behind, and held against that every picture would be a jump */          // at peace and on the way there (never in a fight, see above) there is a net as well: a joint that turns more than about 75 degrees in one picture is given a seventh of a second for it. The Wizard's hand came down from behind his head 45 cm in one picture, a tenth of a second after his fist had opened
+      if (o.t > 0) { const k = sstep(0, 1, o.t); for (let j = 0; j < 4; j++) mix4(lq, B[j] * 4, o.q, j * 4, k); o.t -= dt / (o.in || .2); }
+      for (let j = 0; j < 4; j++) for (let c = 0; c < 4; c++) o.q[j * 4 + c] = lq[B[j] * 4 + c]; }
+  }
   /** The deeds that put away and take up say when each thing leaves the hand and when it is in it (`stows`, `fetches`: { R: [from, to], L: … }) and when the body changes over beneath them (`turns`). Any other deed needs the weapons, and they are in his hands within a tenth of a second. */
   settle(dt) {
     const L = this.playing(), c = L?.c, A = this.away; if (c?.turns !== undefined && L.t >= c.turns) this.change(!!c.stows, 'deed');
@@ -437,6 +448,7 @@ export class Rig {
     if (this.fists) { const keep = [this.turned, this.held, this.before]; this.turned = this.turned3 ||= {}; this.held = this.before = null; this.sinew('L'); this.sinew('R'); [this.turned, this.held, this.before] = keep; }
     if (this.def.floor) this.leaned(this.def.floor, dt);          // the floor has the very last word: whatever eased a wrist or turned a shaft before this would lift it off again
     if (this.stiff && (this.fell || this.flat)) this.flop(dt);
+    this.loosed(dt);
     const B = this.o.bones; for (let i = 0; i < n; i++) { const q = i * 4, b = B[i]; b.quaternion.set(lq[q], lq[q + 1], lq[q + 2], lq[q + 3]); if (this.sc[i] !== 1 || b.scale.x !== 1) b.scale.setScalar(this.sc[i]); }
     B[hi].position.set(wp[hi * 3], wp[hi * 3 + 1], wp[hi * 3 + 2]);
     const s = this.st; s.x = st.x; s.y = st.y || 0; s.z = st.z; s.yaw = st.yaw; s.scale = sc; const r = this.o.root; r.position.set(st.x, st.y || 0, st.z); r.rotation.y = st.yaw; r.scale.setScalar(sc);

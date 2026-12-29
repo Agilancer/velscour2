@@ -44,7 +44,9 @@ async function thing(shelf, q, late) {
 }
 async function page(shelf, q, late) {
   let res;
-  try { res = await fetch(q); }
+  // Code asks the server every time whether it is still the same (a short answer when it is). Left to itself the browser keeps a module for ten minutes after it was last fetched,
+  // and a phone that had just played ran the old game after a new one was published: an hour was lost to that on 29 December.
+  try { res = await (q.mode === 'navigate' ? fetch(q) : fetch(q, { cache: 'no-cache' })); }
   catch (err) {
     const have = await shelf.match(q, { ignoreSearch: true });
     if (have) return have;

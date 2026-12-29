@@ -6,7 +6,7 @@ Run the API and relay checks first. They create isolated data, send no real emai
 
 ## Local setup
 
-Use a full checkout, a recent Node.js with `node:module.registerHooks`, PHP CLI 8.1+ with PDO SQLite and a POSIX shell. The release checks used Node 24 and PHP 8.4. The LAN helper requires Node 22.18 or later. Run from the repository root. Set `PHP` to a PHP executable if it is not on PATH, and `CHROME` to the Chromium executable for the three lobby and solo scripts if needed.
+Use a full checkout, a recent Node.js with `node:module.registerHooks`, PHP CLI 8.1+ with PDO SQLite and a POSIX shell. The release checks used Node 24 and PHP 8.4. The LAN helper requires Node 22.18 or later. Run from the repository root. Set `PHP` to a PHP executable if it is not on PATH, and `CHROME` to the Chromium executable for the login, lobby and solo scripts if needed.
 
 ```sh
 node --version
@@ -15,10 +15,11 @@ node --version
 node --test tools/online/*.test.mjs
 ```
 
-Look for `sqlite` in the driver list and five passing tests. [fixture.mjs](../../tools/online/fixture.mjs) creates a temporary public root, copies the production PHP file there, starts a loopback PHP server on a free port and redirects sendmail to a local file. It removes the temporary directory on close. Use `example.invalid` identities. Never paste a live code into a test.
+Look for `sqlite` in the driver list and six passing tests. [fixture.mjs](../../tools/online/fixture.mjs) creates a temporary public root, copies the production PHP file there, starts a loopback PHP server on a free port and redirects sendmail to a local file. It removes the temporary directory on close. Use `example.invalid` identities. Never paste a live code into a test.
 
 | File | Failure it is designed to catch |
 | --- | --- |
+| [password.test.mjs](../../tools/online/password.test.mjs) | Upgrade a code-only account with an existing hero, reject duplicate usernames, verify login and revocation, protect the device cookie and exercise password recovery |
 | [account.test.mjs](../../tools/online/account.test.mjs) | Reused or wrong PINs, unauthorized room creation, drift between 20 starter kits, cross-account slot access, lease takeover, stale writes, duplicate saves, invalid progress, backup conflicts, password checks and mailbox ownership |
 | [channel.test.mjs](../../tools/online/channel.test.mjs) | Missed scenery on slow connections, old-area events, repeated actions, stale envelopes, malformed snapshots and unknown visual effects |
 | [eight.test.mjs](../../tools/online/eight.test.mjs) | Seven guests joining a private relay room, ninth-player rejection, world and command delivery, duplicate or wrong-epoch inputs, reconnect, removal, lock and closure |
@@ -37,9 +38,10 @@ export NODE_PATH="$test_tools/node_modules${NODE_PATH:+:$NODE_PATH}"
 "$test_tools/node_modules/.bin/playwright" install chromium
 ```
 
-The three scripts below bind to port 8787. Stop an existing local helper and run them one at a time. No IONOS credentials are necessary. The online scripts intercept the service URL and send the request body to the disposable PHP fixture. If you change the service URL, update those route matchers **before** running these tests.
+The lobby tests below bind to port 8787. The login and solo tests use a free port. Stop an existing local helper and run them one at a time. No IONOS credentials are necessary. The online scripts intercept the service URL and send the request body to the disposable PHP fixture. If you change the service URL, update those route matchers **before** running these tests.
 
 ```sh
+node tools/tests/online-login.js
 node tools/tests/lan-lobby.js
 node tools/tests/lan-lobby.js --online
 node tools/tests/online-solo.js
@@ -47,6 +49,7 @@ node tools/tests/online-solo.js
 
 | Run | Required outcome |
 | --- | --- |
+| Login | Portrait, landscape and desktop forms, username and password autofill fields, automatic sign-in after navigation, sign-out, blocked cookie fallback and verified recovery. Confirm native password-manager prompts manually on each target browser. |
 | LAN lobby | Desktop hosts directly from the gallery. The simulated phone has no host button. It waits for the desktop and both enter the same world with their chosen heroes. |
 | Online lobby | Two test email accounts, public listing, rejection of a wrong party password, waiting guest, matching world seed, isolated online saves, empty local rosters, frame and input delivery, removal and lock. The expected 403 for the wrong password is part of the test. |
 | Solo online | Encrypt and store a device roster, restore copies only to offline slots, start a separate online hero, save 73 gold, return to the title and reopen the same online character. |

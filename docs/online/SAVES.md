@@ -21,9 +21,16 @@ An account backup is a manual copy. It has no playable online slot, revision or 
 
 1. The client requests a code using an email address. PHP validates it and computes a stable account identifier from the lowercased, trimmed address with HMAC-SHA256 and the private `settings.seed`. No provider-specific alias rules are applied.
 2. PHP sends the eight-digit PIN by mail. It returns a random challenge to the requesting tab. The database keeps a challenge digest, a keyed PIN verifier, expiry and failure counter. The newest accepted request replaces the older challenge for that account.
-3. Verification checks the challenge, PIN, expiry and attempt limit inside a write transaction. Success consumes the challenge, creates the account if necessary and issues a random session. A repeated verification fails.
-4. Account requests carry that session in the POST body. The app retains it in module memory. Logout deletes the session and releases its active lease. Reload loses the client copy. Other valid sessions can still exist.
-5. Room admission requires a session. Transport traffic then uses [separate room credentials](API.md#credential-boundaries). The account token stays out of invites, gameplay messages and save files.
+3. Verification consumes the challenge and creates the account row if needed. The current client requests a ten-minute, single-use setup ticket. Only after verification can the service reveal the account’s username or allow password setup. Sign-in by code alone is disabled once a password is assigned.
+4. A new or legacy player chooses a case-insensitive unique username and password. A returning player using recovery sees their existing username. Reset changes credentials, revokes old sessions and devices, and releases any play lease. Neither flow changes hero slots, shared chests, offline backup bytes or revisions.
+5. Ordinary login uses the username and password directly. The server uses PHP password hashing and verification with Argon2id when available. A bcrypt fallback uses a keyed prehash to cover long passwords. Protect the stored hashes and account seed. Do not log passwords, tickets or session values. Verify algorithm availability before changing PHP environments.
+6. The game keeps its normal session in memory for up to 12 hours. Room admission uses that session, then [separate room credentials](API.md#credential-boundaries) authorize transport. Login credentials never belong in a party invite or save file.
+
+### Two separate opt-ins
+
+The username and password form provides standard autocomplete hints. Where the browser exposes the Password Credential API, a separate checkbox requests password-manager storage after successful authentication. The browser controls whether it prompts, stores or fills a password.
+
+**Keep me signed in** opts into a fixed 30-day device record. The service sets a Secure, HttpOnly, SameSite=None, Partitioned cookie named `__Host-v2remember` and stores a digest of its value. The game stores only the paired public selector in `velscour2.device` in local storage, after checking the cookie. A missing cookie leaves the current login usable and reports that persistence is unavailable. A successful resume creates a fresh session capped by device expiry. Signing out revokes the remembered device and linked sessions and clears the selector. This does not remove a password from the browser’s password manager.
 
 The app schema contains no plaintext email column. Delivery providers process addresses, and hosting infrastructure may keep logs. Keep request bodies out of diagnostics. Treat the database seed as essential recovery data. A replacement seed changes the account identifier even for the same email.
 

@@ -10,19 +10,28 @@
 | --- | --- | --- |
 | **New Game** or **Continue** | Your offline roster | This browser and device |
 | **Local Network Multiplayer** | Your offline roster | This browser and device |
-| **Online Multiplayer → Play solo online** | Your online roster | Your email account on Velscour |
-| **Online Multiplayer → Host a game** or **Join** | The same online roster as solo online play | Your email account on Velscour |
+| **Online Multiplayer → Play solo online** | Your online roster | Your Velscour account |
+| **Online Multiplayer → Host a game** or **Join** | The same online roster as solo online play | Your Velscour account |
 | **Online Multiplayer → Offline backup** | A snapshot of your offline roster | One encrypted backup on your account |
 
 You can take an online hero from a solo adventure into a party and back to solo. Your first online hero starts at level one. Offline heroes cannot enter online games, even if you backed them up to your account. Each roster has its own shared chest.
 
 ## First sign-in
 
-1. Select **Online Multiplayer**. Enter an email address you can check on this device and select **Email me a code**. Your first successful sign-in creates the account.
-2. Look for **Your Velscour 2 sign-in code** from `noreply@velscour.com`. Return to the same game tab and enter all eight digits within ten minutes. Keep the code private.
-3. Select **Sign in**, then choose solo, hosting or joining. Pick an existing online hero or create one. You can have up to 60 online heroes per account.
+1. Choose **Online Multiplayer → Create account**. If you previously played with an email code, choose **Played with an email code? Set up your login** and use your original email. That keeps your existing heroes, shared chest and backup.
+2. Select **Email me a code**. Look for **Your Velscour 2 sign-in code** from `noreply@velscour.com`. Return to the same tab and enter all eight digits within ten minutes. Never share this code.
+3. Choose a unique username of 3–24 English letters, numbers or underscores. Usernames ignore capitalization. Enter and confirm a unique password of 15–128 characters. Longer phrases and generated passwords work.
+4. Choose **Create login and play**. Use the username and password on your other devices. Ordinary sign-in does not send an email. Your username is private to your account. Other players see your hero name.
 
-The sign-in lives in the current page for up to 12 hours. After a reload, sign in again with the same email. Use **Sign out** on the online menu when sharing a computer. Finish your game before switching devices.
+### Save a login on a personal device
+
+- **Save login with my browser** asks a supported password manager to store your username and password. Accept the browser’s prompt if offered. Some phones handle this through their own AutoFill prompt. The game never puts your password into local saves or site storage.
+- **Keep me signed in for 30 days** allows automatic sign-in on this device. Leave it off on shared computers. A browser that blocks the service cookie may require your password after a reload. Password autofill can still work.
+- **Sign out** in the online menu removes automatic sign-in for this device. A password saved by the browser is separate. Manage it in that browser’s password manager. Finish your game before switching devices.
+
+### Forgot your login?
+
+Select **Forgot username or password?** and verify the original email. You will see the username on the reset screen. If you only forgot the name, go back to sign-in and use your current password. To replace the password, enter a new one twice and choose **Reset and sign in**. This revokes previous sign-ins and remembered devices. It does not change your heroes or recover a forgotten offline backup passphrase.
 
 ## Host a game
 
@@ -50,7 +59,7 @@ Choose a hero. **Waiting for the host** is the queue. Keep that screen open to e
 
 | What you have | Where it goes | Who can see it |
 | --- | --- | --- |
-| Eight digits from an email | Sign-in screen, in the tab that requested it | Only you |
+| Eight digits from an email | Email verification during setup or recovery | Only you |
 | Eight letters or digits from the host | Party code field | People invited or anyone browsing a public party |
 | Optional password chosen by the host | Party password field | People the host tells |
 
@@ -78,7 +87,7 @@ Online saves run during play and when the game changes areas. Use the game’s n
 
 1. On the device that has your offline heroes, select **Online Multiplayer → Offline backup**. Enter a passphrase twice and choose **Store encrypted backup**. Check the displayed backup time.
 2. **Replace encrypted backup** overwrites the account’s previous snapshot with the current device’s roster. Make a separate file first if you need both versions. This is a manual snapshot, so repeat it after playing.
-3. On the destination device sign in with the same email. Open **Offline backup**, enter the original passphrase once, then choose **Restore to this device**. Return to **Continue** to play the copies.
+3. On the destination device sign in with the same username. Open **Offline backup**, enter the original passphrase once, then choose **Restore to this device**. Return to **Continue** to play the copies.
 
 Both restore methods add offline copies, including personal chests. A populated shared chest stays in place. An empty chest can receive the backup’s contents. Repeated restores can create duplicates. Online heroes remain separate. Each file or account backup can hold up to 6 MiB of encrypted data.
 
@@ -86,8 +95,8 @@ Both restore methods add offline copies, including personal chests. A populated 
 
 | Symptom | What to do |
 | --- | --- |
-| No sign-in email | Check the address, spam and filtered folders. Wait a minute before **Change email or resend**. Use the newest code in the requesting tab. After five failed attempts request a fresh code. |
-| My hero disappeared | Check **Continue** for offline heroes and **Play solo online** for online heroes. Use the original email, browser profile and game address. A local IP and the public site have different offline saves. |
+| No verification email | Check the address, spam and filtered folders. Wait a minute before **Change email or resend**. Use the newest code in the requesting tab. After five failed attempts request a fresh code. |
+| My hero disappeared | Check **Continue** for offline heroes and **Play solo online** for online heroes. Use the original account, browser profile and game address. A local IP and the public site have different offline saves. |
 | My account is playing elsewhere | Finish and close the other game. If the other device crashed, wait 45 seconds after its last successful save and reopen the online menu. |
 | I see no host button | Use a desktop with a mouse or trackpad. Mobile and tablet browsers only offer solo and joining. A touch-first computer may also be classified as mobile. |
 | I cannot see a friend’s game | Check that both players chose the same multiplayer mode. Ask for the code. Hidden, full, locked or expired rooms are absent from the list. |

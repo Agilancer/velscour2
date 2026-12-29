@@ -6,10 +6,10 @@ The production client in [service.js](../../src/lan/service.js) sends all action
 
 ## Wire format
 
-- **GET** returns `{"service":"Velscour 2","version":3}`. This branch runs before SQLite opens. A successful GET alone says nothing about database or mail access.
-- **POST** carries one JSON object with an `action` field. The browser passes a string body as `text/plain;charset=UTF-8`, omits cookies, refuses redirects, sends no referrer and requests no caching. Adding a custom header or changing to `application/json` can trigger a cross-origin preflight. The current PHP entry point handles GET and POST only.
+- **GET** returns `{"service":"Velscour 2","version":4}`. This branch runs before SQLite opens. A successful GET alone says nothing about database or mail access.
+- **POST** carries one JSON object with an `action` field. The browser passes a string body as `text/plain;charset=UTF-8`, omits cookies for ordinary game requests, refuses redirects, sends no referrer and requests no caching. Adding a custom header or changing to `application/json` can trigger a cross-origin preflight. The current PHP entry point handles GET and POST only.
 - Responses use JSON objects and `Cache-Control: no-store`. An empty success is `{}`. API errors look like `{"error":"Sign in to play online."}` with a non-2xx status. Hosting errors can arrive as HTML or an empty body.
-- Allowed browser origins are `https://agilancer.github.io`, `https://velscour.com` and `https://www.velscour.com`. A request without an Origin header can reach PHP. Authentication and ownership checks run independently of CORS.
+- Allowed browser origins are `https://agilancer.github.io`, `https://velscour.com` and `https://www.velscour.com`. A request without an Origin header can reach PHP. Credentialed responses require the exact allowed origin. The client includes cookies only for opt-in remembered login, device checks, resume and logout. Resume requires an allowed Origin header. Authentication and ownership checks run independently of CORS.
 - Client deadlines are 30 seconds for `request`, `backup` and `download`, 10 seconds otherwise. `close`, `save` and `release` ask for fetch keepalive when the serialized body is under 30,000 JS characters. Closing the browser can still interrupt a write.
 - The PHP body limit is 1,650,000 bytes, except `backup` at 8,500,000 bytes. PHP decodes JSON to a maximum depth of 60. Hosting limits can apply first.
 
@@ -18,7 +18,9 @@ The production client in [service.js](../../src/lan/service.js) sends all action
 | Value | Issuer and scope | Where to use it |
 | --- | --- | --- |
 | `challenge` | Sign-in request, 48 lowercase hex characters | Send with the matching emailed PIN to `verify`. |
-| `session` | Successful verification, 48 lowercase hex characters | Include only on account operations, `create` and `join`. The game keeps it in module memory. |
+| `setup` | Verified email, 48 hex characters, single use within ten minutes | Create a username or reset the existing password. Never use this as a session. |
+| `device` | Public selector for a remembered device | Send with the matching private HttpOnly cookie to `resume`. Neither part works alone. |
+| `session` | Successful login, 48 lowercase hex characters | Include only on account operations, `create` and `join`. The game keeps it in module memory. |
 | `code` | Host, eight symbols from `23456789ABCDEFGHJKLMNPQRSTUVWXYZ` | Identifies a room. It can be public. Send uppercase without separators. |
 | `owner` | Service, 48 lowercase hex characters | Host-only capability for `sync` and `close`. |
 | `id` and `proof` | Successful join, 48 hex characters and a keyed proof | Guest capability for one room mailbox. The numeric gameplay seat comes later. |
@@ -33,7 +35,11 @@ Unless marked public, include `session` on every action in this table. Times nam
 | Action | Additional fields | Success and effect |
 | --- | --- | --- |
 | `request`, public | `email` | `{challenge}`. Requests one eight-digit email code valid for ten minutes. A new request for the same account must wait one minute. |
-| `verify`, public | `challenge, pin` with PIN as a string | `{session}`. Consumes the challenge, creates the account if absent and issues a 12-hour session. |
+| `verify`, public | `challenge, pin, setup:true` with PIN as a string | `{setup, username}`. Consumes a challenge. The username is null for a new or email-only account. Older clients without the setup flag can receive a session only for accounts with no password yet. |
+| `register`, public | `setup, username, password, remember` | `{session, username}` and optional device selector. Attaches credentials to the verified account, including existing email-only heroes. |
+| `login`, public | `username, password, remember` | Issues the same response as registration without sending email. Unknown usernames and wrong passwords share a failure message. |
+| `reset`, public | `setup, username, password, remember` | Requires the verified account’s existing username. Invalidates previous sign-ins and trusted devices before issuing a fresh session. |
+| `resume`, public | `device` and a matching browser cookie, optional `check:true` | `{session, username}` with expiry capped at the device deadline. A check returns only `{ok:true}`. |
 | `roster` | None | `{heroes, shared, revision, backed}`. Heroes is an object keyed by opaque slot. No backup content is included. |
 | `start`, new | `revision, slot:"", cls, name` | `{slot, revision}`. Creates a canonical level-one hero and increments the revision. The server ignores uploaded starter stats. |
 | `start`, existing | `revision, slot` | `{slot, revision}`. Opens an owned slot at the existing revision. Both start paths select the active slot and take a 45-second lease. |
@@ -42,7 +48,7 @@ Unless marked public, include `session` on every action in this table. Times nam
 | `release` | None | `{}`. Clears this session’s lease. A different session cannot release it. |
 | `backup` | `file, backed` | `{saved:true}`. Standard base64 of a V2B1 file. Supply the last observed backup timestamp, initially 0. Refresh `roster` after writing. |
 | `download` | None | `{file}`. Returns that account’s encrypted backup as base64. |
-| `logout` | None | `{}`. Releases this session’s lease and deletes its session record. |
+| `logout` | None | `{}`. Releases this session’s lease and deletes the session. A remembered session also revokes its device and linked sessions. |
 
 ### Example account sequence
 
@@ -78,6 +84,8 @@ curl --fail --silent --show-error \
 
 | Resource | Current behavior |
 | --- | --- |
+| Password sign-in | 40 attempts per IP and 15 per case-insensitive username per ten minutes. Registration and reset share a separate 24 requests per IP per ten minutes. |
+| Username and password | 3–24 ASCII letters, digits and underscores. Passwords are 15–128 Unicode characters with a 512-byte ceiling. |
 | Code requests | 8 per IP per ten minutes, 4 per address per ten minutes, 200 total per hour. The address cooldown applies too. |
 | Code verification | 40 attempts per IP per ten minutes and 5 incorrect attempts per challenge |
 | Room attempts | 12 creates and 48 joins per IP per minute, separately |

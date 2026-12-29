@@ -1593,6 +1593,13 @@ Is there a wall wherever a wall should be? Builds many areas of every land witho
   node tools/tests/walls.mjs [seeds=12]      TRIAL=1: only the trial lands of tools/trial
 ```
 
+### `tools/tests/watchers.js`
+
+```text
+node tools/tests/watchers.js    Hold the title art and the game independently.
+Check the gaze on a phone and desktop, first render, fades, cleanup and bypass.
+```
+
 ### `tools/tests/wayside.js`
 
 ```text

@@ -156,13 +156,12 @@ class App {
     if (!startMenu) { $('#boot').remove(); await this.enter(); if (!this.failed) window.READY = true; }
     else {
       this.room.build().catch(() => {});
-      window.READY = true;
-      await this.showTitle(startMenu);
+      await this.showTitle(startMenu, () => { window.READY = true; });
     }
   }
-  async showTitle(menu) {
+  async showTitle(menu, onReady) {
     this.hold = true;
-    const { mode, close } = await menu();
+    const { mode, close } = await menu(onReady);
     this.hold = false;
     await this.hall(mode);
     this.releaseTitle = close();

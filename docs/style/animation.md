@@ -3,6 +3,7 @@
 **The rule in a line:** the weight goes over before the foot moves, the hip strikes before the hand, the blow stops on contact, and nobody else in the game moves like this one.
 
 What a single picture of it must be (weight, line, outline, face, the three pictures of a blow): [`posing.md`](posing.md), with what others in the trade say about it.
+What was read about swings, thrusts, shots and casting, weapon by weapon, and the rules that follow (first the body and then the weapon; the quickest part at six tenths of the arc; a hero's blow has next to no wind-up and a foe's a long one; a spell gathers, holds or lets go): [`../research/weapons_in_motion.md`](../research/weapons_in_motion.md). **Read its part one before touching a blow or a skill.**
 
 The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the top of `src/anim/rig.js` and `cuts.js`; the order in which a hero is put together: COMMON < style < school < **OWN** (`own/<class>.js`, one file a hero). Write what belongs to one class there; `ENGINE.md` ("How a hero moves") says what a clip may carry.
 

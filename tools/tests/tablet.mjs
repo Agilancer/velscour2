@@ -1,7 +1,7 @@
 // Run with node tools/tests/tablet.mjs. Real Stage sizing, no WebGL context required.
 import './three.mjs';
 import assert from 'node:assert/strict';
-const { Stage, QUALITY, mobile } = await import('../../src/render/stage.js');
+const { Stage, QUALITY, PHONE, mobile } = await import('../../src/render/stage.js');
 const s = Object.assign(Object.create(Stage.prototype), {
   phone: true, R: { domElement: { style: {} }, setSize(width, height) { Object.assign(this.domElement, { width, height }); } },
   post: { size(w, h) { Object.assign(this, { w, h }); } }, C: { updateProjectionMatrix() {} },
@@ -11,8 +11,9 @@ Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'Macintosh'
 assert.equal(mobile(), true);
 for (const [w, h, dpr] of [[1180,820,2], [820,1180,2], [1366,1024,2], [390,844,3], [844,390,3], [390,844,1]]) {
   globalThis.devicePixelRatio = dpr;
-  for (const [name, cap] of Object.entries({ low:400000, mid:750000, high:1350000 })) {
-    const q = s.Q = QUALITY[name];
+  for (const name of ['low', 'mid', 'high']) {
+    const q = s.Q = { ...QUALITY[name], ...PHONE[name] }, cap = q.pixels;
+    assert.equal(q.msaa, 0, 'a phone draws one sample a pixel');
     const start = Math.min(q.max, dpr) * q.px;
     const base = Math.min(start, Math.sqrt(cap / (w * h)));
     let last = Infinity;
@@ -42,7 +43,7 @@ function play(count, ms, rate=60) {
 play(10, 16.67); play(1, 100); play(45, 16.67);
 assert.equal(s.scale, 1, 'one stall must not reduce resolution');
 auto.reset(); play(30, 33.34);
-assert.equal(s.scale, .9); assert.equal(s.post.w, 935);
+assert.equal(s.scale, .9); assert.equal(s.post.w, Math.round(1180 * Math.min(Math.min(2, s.Q.max) * s.Q.px, Math.sqrt(s.Q.pixels / (1180 * 820))) * .9));
 play(120, 33.34, 30); assert.equal(s.scale, .9, 'battery pace');
 play(59, 16.67); play(1,16.67); play(360, 16.67);
 assert.equal(s.scale, .9); play(60, 16.67); assert.equal(s.scale, 1);

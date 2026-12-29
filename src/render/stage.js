@@ -18,6 +18,12 @@ export const QUALITY = {
   mid: { name: 'mid', lazy: true, px: 1, max: 1.35, msaa: 2, bloom: 5, fog: 4, shadow: 1024, grid: 1, parts: 1600, amount: .7, tex: 512, gore: 1024, lod: 1, foes: 38 },
   high: { name: 'high', px: 1, max: 1.6, msaa: 4, bloom: 6, fog: 3, shadow: 2048, grid: 2, parts: 3200, amount: 1, tex: 1024, gore: 2048, lod: 0, foes: 52 },
 };
+/** What a phone takes instead: no extra samples, more pixels (px: how many at most, max: of the screen's own), and at high the smaller maps, since its screen is small. `tools/tests/cost.js` counts what a picture fills. */
+export const PHONE = {
+  low: { msaa: 0, px: 1, max: 1.25, pixels: 650000 },
+  mid: { msaa: 0, max: 1.7, pixels: 1100000 },
+  high: { msaa: 0, max: 2.25, pixels: 1900000, tex: 512, shadow: 1536, gore: 1024 },
+};
 /** Phones begin with the fine picture; main.js lowers its size while it is too slow, and `slow` remembers a phone for which even that was too much. */
 export const mobile = () => matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 export function guessQuality(slow) { const phone = mobile(), weak = (navigator.hardwareConcurrency || 4) < 3 || (navigator.deviceMemory || 4) < 3; return phone ? (slow || weak ? 'low' : 'mid') : slow ? 'mid' : 'high'; }
@@ -60,8 +66,9 @@ export class Stage {
   constructor(canvas, quality) {
     this.phone = mobile();
     this.Q = QUALITY[quality] || QUALITY.high;
-    // Keep high's full geometry and effects on a phone without desktop-size backing stores.
-    if (this.phone && this.Q === QUALITY.high) this.Q = { ...this.Q, tex: 512, msaa: 2, shadow: 1536, gore: 1024 };
+    // A phone's card shades a tile at a time: extra samples in the picture must all be kept and read back by the mist, the lines and the grade, which costs it more than the
+    // pixels themselves. So a phone draws one sample a pixel, the grade smooths the edges (post.js, AA), and what is saved goes into a larger picture: PHONE below.
+    if (this.phone) this.Q = { ...this.Q, ...PHONE[this.Q.name] };
     const Q = this.Q, R = this.R = GPU.on && GPU.R.domElement === canvas ? GPU.R : new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); this.gpu = !!R.isWebGPURenderer; R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false;
     surface.gridTex = Q.grid; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(27, 1, 3, 90); this.yaw = Math.PI / 4; this.pitch = .90; this.zoom = 1; this.at = new THREE.Vector3(); this.shake = 0; this.kick = new THREE.Vector3(); this.t = 0; this.hurt = 0; this.slow = 1; this.aim = new THREE.Vector3(); this.punch = 0;
     this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); if (GPU.has('cast') && GPU.has('cluster')) this.cast = new GPU.Cast(this); this.post = new Post(R, Q); this.post.stage = this;
@@ -79,7 +86,7 @@ export class Stage {
   size(w = innerWidth, h = innerHeight) {
     if (!(w > 0 && h > 0) || this.lost) return;
     const Q = this.Q, canvas = this.R.domElement;
-    const limit = this.phone ? { low: 400000, mid: 750000, high: 1350000 }[Q.name] : Infinity;
+    const limit = this.phone ? Q.pixels : Infinity;
     // Scale the actual starting image. On a large tablet the pixel cap can already
     // be well below the DPR limit, swallowing several steps of Auto otherwise.
     const base = Math.min(Math.min(devicePixelRatio || 1, Q.max) * Q.px, Math.sqrt(limit / (w * h)));

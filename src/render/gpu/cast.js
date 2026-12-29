@@ -14,7 +14,7 @@ import { texture, samplerComparison, uniformArray, renderGroup, wgslFn } from 't
 import { LIB } from './lib.js';
 
 // lamps, points across a face, faces drawn anew in one picture, tries for how far off the thing is that is in the way, tries for the shadow's edge
-const SIZE = { low: [1, 256, 3, 0, 4], mid: [2, 320, 5, 4, 6], high: [4, 512, 12, 5, 12] }, NF = 5, NEAR = .24, WIDE = 1.09;      // WIDE: a face sees a little past its own edge, for the soft rim
+const SIZE = { low: [1, 256, 3, 0, 4], mid: [2, 320, 5, 4, 6], high: [4, 512, 12, 5, 12] }, PHONE = { high: [3, 384, 8, 5, 8] }, NF = 5, NEAR = .24, WIDE = 1.09;      // WIDE: a face sees a little past its own edge, for the soft rim
 const AX = [[[1, 0, 0], [0, 0, 1], [0, 1, 0]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [1, 0, 0], [0, 1, 0]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]]];      // where it looks, across, up
 export const CAST = { on: false, deep: .55, n: 0, map: null, comp: null, at: null, cut: null, seen: null };
 
@@ -48,7 +48,7 @@ const meets = (f, x, y, z, r) => { const [A, U, W] = AX[f], m = x * A[0] + y * A
 
 export class Cast {
   constructor(stage) {
-    this.st = stage; const R = stage.R, [n, size, some, near, taps] = SIZE[stage.Q.name] || SIZE.mid; Object.assign(this, { R, n, size, some, frame: 0, things: [], herds: [], pipes: new Map(), arena: new Float32Array(20 * 512), used: 0, bones: new Float32Array(16 * 512), boned: 0, cost: { faces: 0, draws: 0, still: 0 } });
+    this.st = stage; const R = stage.R, [n, size, some, near, taps] = (stage.phone && PHONE[stage.Q.name]) || SIZE[stage.Q.name] || SIZE.mid; Object.assign(this, { R, n, size, some, frame: 0, things: [], herds: [], pipes: new Map(), arena: new Float32Array(20 * 512), used: 0, bones: new Float32Array(16 * 512), boned: 0, cost: { faces: 0, draws: 0, still: 0 } });
     const mk = () => { const t = new T.DepthTexture(size, size, T.UnsignedShortType, undefined, T.ClampToEdgeWrapping, T.ClampToEdgeWrapping, T.LinearFilter, T.LinearFilter, 1, T.DepthFormat, n * NF); t.compareFunction = T.LessEqualCompare; t.isArrayTexture = true; t.name = 'lamps'; return t; };
     this.live = mk(); this.faces = new Float32Array(64 * n * NF); this.born();
     this.at = Array.from({ length: n }, () => new T.Vector4(0, -99, 0, 1)); const map = texture(this.live); Object.assign(CAST, { on: true, n, size, map, comp: samplerComparison(map), at: uniformArray(this.at).setGroup(renderGroup),      /* props are recorded in bundles (cull.js): what changes must be in what all share */ cut: CUT(size, near, taps), seen: SEEN() });

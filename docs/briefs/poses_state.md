@@ -118,11 +118,11 @@ Both *new from zero*. Before and after: [Dragon Knight](../look/poses/dragon_kni
 
 **Left on these two:** the fourth blow of each is brought back too fast (36 and 40 m/s); the Death Knight's slab lies 4 to 5 cm in his shoulder for .2 s after the fourth and fifth blow and 2 cm in his thigh in Remorseless Winter; his left wrist folds in Blood Boil and Obliterate and a little in three more; one ankle in his leap; the Dragon Knight comes down 6 to 7 cm too high for .15 s in her two leaps.
 
-Next (the three before them are done, see the chapter below), the last five: Bard, Carrion Witch, Monk, Ninja, Vampire. Then foes, guardians, townspeople, beasts (`poses/foes.md`).
+Next (the three before them are done, see the chapter below), the last five, done as well (last chapter). Then foes, guardians, townspeople, beasts (`poses/foes.md`).
 
 ## Necromancer, Arcane Sorcerer, Boomerang Knight, 28 December 2026
 
-Written from nothing (`src/anim/own/<hero>.js`); `anew.mjs` finds nothing old under any. **Five are left: Bard, Carrion Witch, Monk, Ninja, Vampire.** The pattern to copy: for a wand and a thing in the other hand `necromancer.js` or `arcane_sorcerer.js`; for two weapons alike `boomerang_knight.js`, where one table (`AT`) names every place of a fist for either hand.
+Written from nothing (`src/anim/own/<hero>.js`); `anew.mjs` finds nothing old under any. The pattern to copy: for a wand and a thing in the other hand `necromancer.js` or `arcane_sorcerer.js`; for two weapons alike `boomerang_knight.js`, where one table (`AT`) names every place of a fist for either hand.
 
 - **Arcane Sorcerer:** a conductor. The wand gives the beat, the orb hovers over the open left palm.
 - **Boomerang Knight:** one wood over the shoulder, one low. A throw is `gone: { R: [from, to] }`; `back()` in the file is the hand that waits, takes and gives way.
@@ -130,3 +130,14 @@ Written from nothing (`src/anim/own/<hero>.js`); `anew.mjs` finds nothing old un
 - Recordings that turn a man away or squat him, found this time: `magic/idle2`, `magic/2h-attack2`, `magic/2h-attack3` late, `paladin/power-up`, `~rokoko/attack-single`, `strike/attack-sword-attack` late, `gunner/mend`, `barbarian/lift-boulder`, `beast/roaring`.
 
 Not green: Necromancer's leap bends the left ankle to 43 degrees for .13 s; `door` finds the wand touching the skull or the skull's hand in 4 of 75 moves, the Sorcerer's in 1 of 75, and the two woods touching in 4 of 76 (three of those four are poses in which they are meant to cross). No critic has judged any of it.
+
+## Vampire, Carrion Witch, Monk, Ninja, Bard, 28 December 2026: all twenty are done
+
+Written from nothing; `anew.mjs` finds nothing old under any. **Next: foes, guardians, company, townspeople, beasts (`poses/foes.md`), then the open faults below and the two critics.**
+
+- **Bard:** the lute hangs on his breast and the left hand never leaves its neck, so `u()` is called with `lute: true`: the right arm is told by the breast, not by the floor.
+- **Ninja:** the scabbard across his back and his walk with it are the `peace` block of his own file. Forget it, and he goes about in town with the sword drawn.
+- **Monk:** a recorded kick must be played at about the speed it was kicked, else the foot lands after the hit.
+- **`rig.js`, layers:** what a deed tells an arm now takes exactly the room its own recording made (`over`). Before, half-way through a fade a quarter of the raw recorded arm showed, and blades swerved up to 60 degrees for .05 s at the start and end of every deed. Compared over the other fifteen: weapons through their owner 26 to 21, ways home smoother or the same nearly everywhere, ankles unchanged.
+
+Not green: Ninja, `weight`: two blows brought home too fast (swing3 48, swing1 43 m/s, limit 34); `ankles`: Backflip Scatter 72 degrees sideways for .13 s, the great stroke's right boot trembles; four wrists of 65; one seam 47 cm. Monk: Dragon Strike's right boot twisted for .12 s, the leap's left ankle 45 degrees, three trembling boots, the staff passes the book in 6 of 72 moves, one seam 43 cm. Vampire: blade and cup touch in 7 of 75 moves (in some they are meant to). Bard: Swashbuckle's boot trembles, one seam 28 cm. Death Knight, new since the mixing: the slab touches the trunk at the start of Pestilence (.23 s) and Icebound Fortitude (.07 s). No critic has judged any of it.

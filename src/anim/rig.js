@@ -245,15 +245,15 @@ export class Rig {
       L.w = Math.min(1, L.w + dt / L.fade); if (L.out !== null) { L.out -= dt; L.ow = L.ow ?? Math.max(.02, L.out + dt); if (L.out <= 0) this.layers.splice(q, 1); }
     }
     for (const L of this.layers) {
-      const C = L.c, w0 = L.w * (L.out !== null ? clamp(L.out / L.ow) : 1) * (C.home === undefined || L.t < C.home ? 1 : 1 - .82 * sstep(C.home, Math.max(C.dur, C.home + .16), L.t)),          // home: from here on the body is on its way back, long before the clip is over
+      let rec = null; const C = L.c, w0 = L.w * (L.out !== null ? clamp(L.out / L.ow) : 1) * (C.home === undefined || L.t < C.home ? 1 : 1 - .82 * sstep(C.home, Math.max(C.dur, C.home + .16), L.t)),          // home: from here on the body is on its way back, long before the clip is over
         ww = w0 * w0 * (3 - 2 * w0) * (C.most ?? 1);          // most: a recording that is too big for what happens is only so much of itself
       if (C.parts && V && perform(C, Math.min(L.t, C.dur), MA, MC, L.m2 ||= memory())) {
         const lw = C.full ? ww : ww * (1 - mw * .9), W = 1 - (1 - Y.has) * (1 - ww); blend(Y.M, MA, 0, lw, L.m1 ||= memory()); if (Y.has < .001) Y.S.set(MA); else if (W > 0) blend(Y.S, MA, ww / W, ww / W, L.m3 ||= memory()); Y.has = W; Y.low = 1 - (1 - Y.low) * (1 - lw);
-        for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) { const w = this.lower[c] ? lw : ww; cw[c] *= 1 - w; Y.sw[c] = 1 - (1 - Y.sw[c]) * (1 - w); Y.tw[c] *= 1 - w; }
+        for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) { const w = this.lower[c] ? lw : ww; cw[c] *= 1 - w; Y.sw[c] = 1 - (1 - Y.sw[c]) * (1 - w); Y.tw[c] *= 1 - w; } rec = C;
       }
       for (const k of C.tracks) {
         let on = 1; if (k.w) { const n = k.t.length; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++; on = j < n - 1 && L.t > k.t[j] ? lerp(k.w[j], k.w[j + 1], sstep(k.t[j], k.t[j + 1], L.t)) : k.w[j]; if (on <= 0) continue; }
-        let w = on * (this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww) * (k.at === undefined ? 1 : sstep(k.at, k.at + .3, L.t)) * (k.to === undefined ? 1 : 1 - sstep(k.to, k.to + .3, L.t)); if (w <= 0) continue; if (V) { const o = cw[k.c]; cw[k.c] = o + (1 - o) * w; Y.tw[k.c] += (1 - Y.tw[k.c]) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
+        let w = on * (this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww) * (k.at === undefined ? 1 : sstep(k.at, k.at + .3, L.t)) * (k.to === undefined ? 1 : 1 - sstep(k.to, k.to + .3, L.t)); if (w <= 0) continue; if (V) { const o = cw[k.c], over = rec && !C.keep?.includes(this.ch[k.c]); /* told over its own recording: the recording has already made room for just this much, so half-way in or out of a deed nothing of the recorded arm shows through */ cw[k.c] = over ? Math.min(1, o + w) : o + (1 - o) * w; if (over) { const t = Y.tw[k.c], n = Math.min(1, t + w); if (n < .999) Y.sw[k.c] = clamp((Y.sw[k.c] * (1 - t) - w) / (1 - n)); Y.tw[k.c] = n; } else Y.tw[k.c] += (1 - Y.tw[k.c]) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
         const dirn = this.kind[k.c] === DIR; let a = 0;
         if (j < n - 1 && L.t > k.t[j]) a = k.e[j + 1]((L.t - k.t[j]) / (k.t[j + 1] - k.t[j]));
         for (let c = 0; c < 3; c++) { const v0 = k.v[j * 3 + c], v = j < n - 1 ? v0 + (k.v[j * 3 + 3 + c] - v0) * a : v0; T[c] = v; }
@@ -414,10 +414,7 @@ export class Rig {
       if (V && i !== hi && V.of[i] >= 0 && V.of[i] < 13 && V.tw[V.c[i]] < .999) {                                                    // as it was recorded, against the bone it hangs from: standing and going, then the action, then what the action writes itself
         const m = V.of[i], u = V.up[i], c = V.c[i], K = V.kw[c], W = V.sw[c], t = V.tw[c]; if (m < 5) qEuler(T, 12, PL[c * 3], PL[c * 3 + 1], PL[c * 3 + 2]); for (let k = 0; k < 4; k++) T[32 + k] = T[24 + k] = lq[q + k];
         const from = (A, o) => { if (u < 0) for (let k = 0; k < 4; k++) T[8 + k] = A[m * 4 + k]; else qInvMul(T, 8, A, u * 4, A, m * 4); if (m < 5) qMul(T, o, T, 8, T, 12); else for (let k = 0; k < 4; k++) T[o + k] = T[8 + k]; };
-        if (W < .999) { from(R, 16); turn(T, 32, T, 16, 1 - K, V.mb, i); }
-        const by = m > 8 && u > 6 && this.chestI !== undefined && W > .001 && (W < .999 || t > .001) ? this.byChest ||= new Float64Array(8) : null;          // forearm and hand go over from the stand into a deed and back as the breast sees them, not as the bone above does: two arms that point the same way but are rolled differently about their own length would let the weapon swing out sideways in between
-        if (by) { qInvMul(by, 0, wq, this.chestI * 4, wq, p * 4); for (const o of [32, 24]) { qMul(by, 4, by, 0, T, o); for (let k = 0; k < 4; k++) T[o + k] = by[4 + k]; } qInvMul(T, 20, V.RS, 8, V.RS, m * 4); } else if (W > .001) from(V.RS, 20);
-        if (W > .001) turn(T, 32, T, 20, W, V.ms, i); if (t > .001) turn(T, 32, T, 24, t, V.mt, i); if (by) qInvMul(lq, q, by, 0, T, 32); else for (let k = 0; k < 4; k++) lq[q + k] = T[32 + k];
+        if (W < .999) { from(R, 16); turn(T, 32, T, 16, 1 - K, V.mb, i); } if (W > .001) { from(V.RS, 20); turn(T, 32, T, 20, W, V.ms, i); } if (t > .001) turn(T, 32, T, 24, t, V.mt, i); for (let k = 0; k < 4; k++) lq[q + k] = T[32 + k];
       } else if (V && kd[0] === 'p') { const s = kd[6], m = s === 'L' ? 7 : 8, c = ci['a' + s]; qInvMul(T, 8, R, 8, R, m * 4); if (V.sw[c] > .001) { qInvMul(T, 16, V.RS, 8, V.RS, m * 4); turn(T, 8, T, 16, V.sw[c], V.ms, i); } qPart(T, 12, T, 8, .5); mix4(lq, q, T, 12, 1 - cw[c]); }
       if (this.girdle && kd[0] === 'c' && !this.def.quad) { const e = kd[5] === 'L' ? 0 : 1, a = this.girdle[e], b = this.back0[e]; if (Math.abs(a) + Math.abs(b) > .02) { qEuler(T, 12, 0, (e ? 1 : -1) * b, (e ? -1 : 1) * a); qMul(T, 16, T, 12, lq, q); for (let k = 0; k < 4; k++) lq[q + k] = T[16 + k]; } }
       if (me > .001 && i !== hi && sj < 0 && kd[0] !== 't' && kd[0] !== 's' && kd.slice(0, 4) !== 'foot') mix4(lq, q, ME.lq, q, me);

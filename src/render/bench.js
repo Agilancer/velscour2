@@ -1,7 +1,8 @@
 // ?bench on a phone: what each part of a picture costs on this very machine, in milliseconds. The game is held still, and each part is drawn twelve times one after another without waiting for
 // the screen; then the card is made to finish (WebGL2: a pixel is read back; WebGPU: onSubmittedWorkDone) and the clock is read. So a number here is processor and card together, free of the screen's beat.
 // `script` is the part of it the page itself spent handing the work over. Read the table as differences: the scene with its shadow redrawn less the scene without is the shadow, and so on.
-// Loaded only when asked for (main.js). One screenshot of the table is the whole report. Tap it away and the game goes on.
+// Then the game is let go again and measured as it plays, with one thing taken away at a time (see `live` below).
+// Loaded only when asked for (main.js). One screenshot of the two tables is the whole report. Tap it away and the game goes on.
 import * as THREE from 'three';
 const K = 12;
 export async function bench(app) {
@@ -29,8 +30,27 @@ export async function bench(app) {
     await time('grade, to the screen', () => P.go(P.mOut, null));
     for (const k of [.75, .5]) { await time(`whole picture, ${k} wide`, whole, () => size(k)); Sh.autoUpdate = false; await time(`scene, shadow kept, ${k} wide`, scene); }
   } finally { st.scale = scale; st.size(st.w, st.h); S.overrideMaterial = null; plain.dispose(); }
+  // The second table: the game goes on, four seconds at a time, each time with one thing taken away. Here the screen's beat rules, so the numbers are pictures a second and the median interval;
+  // beside them what the page spent inside a picture: the world (G.update), the drawing (stage.render), the interface (hud.frame), and `after`: how long the page was held between the end of
+  // its own work and its next free moment, which is the browser laying out and painting the interface. What makes the rate rise when it is taken away is what costs.
+  const lives = [], ui = document.getElementById('ui'), wait = (ms) => new Promise((r) => setTimeout(r, ms)), frame = app.frame, ch = new MessageChannel(); let m = null, posted = 0;
+  ch.port1.onmessage = () => { if (m && posted) m.after += performance.now() - posted; posted = 0; };
+  app.frame = function (dt) { if (!m) return frame.call(this, dt); const G = this.G, H = this.hud, st = this.stage, u = G.update, d = st.render, h = H.frame, t0 = performance.now(), wrap = (f, key, me) => function (...a) { const t = performance.now(); try { return m.off === key ? undefined : f.apply(me, a); } finally { m[key] += performance.now() - t; } };
+    G.update = wrap(u, 'step', G); st.render = wrap(d, 'draw', st); H.frame = wrap(h, 'hud', H); try { return frame.call(this, dt); } finally { G.update = u; st.render = d; H.frame = h; const t = performance.now(); if (m.last) m.gaps.push(t0 - m.last); m.last = t0; m.all += t - t0; if (!posted) { posted = t; ch.port2.postMessage(0); } } };
+  const live = async (name, off, before, after) => { try { before?.(); app.benching = false; app.resetTime = true; await wait(700); m = { off, step: 0, draw: 0, hud: 0, after: 0, all: 0, gaps: [], last: 0 }; const t0 = performance.now(); await wait(4000); const r = m, T = performance.now() - t0, g = r.gaps.sort((x, y) => x - y), k = g.length || 1; m = null; app.benching = true;
+    lives.push([name, g.length * 1000 / T, g[g.length >> 1] || 0, r.step / k, r.draw / k, r.hud / k, r.after / k, r.all / k]); } catch (e) { m = null; lives.push([name, NaN, NaN, NaN, NaN, NaN, NaN, NaN]); } finally { try { after?.(); } catch { /* go on */ } } };
+  label.style.inset = 'auto 0 0 0'; label.textContent = 'Measuring the game as it plays, half a minute…';
+  try {
+    await live('as it plays');
+    await live('interface hidden', '', () => { ui.style.display = 'none'; }, () => { ui.style.display = ''; });
+    await live('interface not written', 'hud');
+    await live('world held still', 'step');
+    await live('nothing drawn', 'draw');
+    await live('half as wide', '', () => size(.5), () => { st.scale = scale; st.size(st.w, st.h); });
+  } finally { app.frame = frame; app.benching = true; ui.style.display = ''; label.style.inset = '0'; }
   const n = (v) => (Number.isFinite(v) ? v.toFixed(1).padStart(6) : '     ?'), head = `${gpu ? 'WebGPU' : 'WebGL2'} ${st.Q.name} ${P.w}×${P.h}, ${K} pictures each, ms a picture`;
-  label.textContent = [head, 'part'.padEnd(30) + ' total script', ...rows.map((r) => r[0].padEnd(30) + n(r[1]) + n(r[2]) + (r[3] ? '\n  ' + r[3] : '')), 'Tap to go on.'].join('\n'); label.style.pointerEvents = 'auto';
-  app.benched = { head, rows }; console.info(label.textContent);
+  const f = (v, w = 6) => (Number.isFinite(v) ? v.toFixed(1).padStart(w) : '?'.padStart(w));
+  label.textContent = [head, 'part'.padEnd(30) + ' total script', ...rows.map((r) => r[0].padEnd(30) + n(r[1]) + n(r[2]) + (r[3] ? '\n  ' + r[3] : '')), '', 'as it plays, 4 s each: a second, then ms', ''.padEnd(22) + '  fps  med world  draw   hud after', ...lives.map((r) => r[0].padEnd(22) + f(r[1], 5) + f(r[2], 5) + f(r[3]) + f(r[4]) + f(r[5]) + f(r[6])), 'Tap to go on.'].join('\n'); label.style.pointerEvents = 'auto';
+  app.benched = { head, rows, lives }; console.info(label.textContent);
   label.addEventListener('pointerdown', (e) => { e.stopPropagation(); label.remove(); app.benching = false; app.resetTime = true; }, { once: true });
 }

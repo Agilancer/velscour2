@@ -476,6 +476,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **WebGPU on WebKit still makes about a dozen submissions a picture.** three submits each `render` and `compute` by itself; shafts, contact shade, outline and grade each go alone. Joining them means a hand-made encoder as `LampBatch` and `gpu/bloom.js` have.
 
+**A phone ran the old game for ten minutes after a new one was published** (the browser kept each module that long; twice the owner measured the wrong build). Cured in `sw.js`: code is asked for with `no-cache`. A private tab always has the new one.
+
 **No phone has been measured.** Everything about speed on phones is counted on a software rasteriser. The ladder (`RUNGS`) decides on the device, but its thresholds (57 up, 48 down, half minutes) are guesses until somebody watches it on a phone. A phone in low power mode draws thirty a second whatever the game does, and would be sent down a rung.
 
 **WebGPU pictures in a cloud container.** They can be made now (`cost.js shot=`), but a page screenshot of a WebGPU canvas is black there: `play.js`, `judge.js` and `ui.js` with `gpu=webgpu` show the interface over nothing.

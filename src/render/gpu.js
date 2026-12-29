@@ -12,6 +12,26 @@ export const GPU = { on: false, why: 'not wanted', off: new Set(), rush: false, 
 // a lost card did not come back; or the card refused what it was given. `?gpu=webgl2` and `?gpu=webgpu` decide it by hand, and then nothing is remembered.
 const KEY = 'velscour.gpu', WEEK = 7 * 864e5, read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, write = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { /* a private window: then every visit tries anew */ } };
 let auto = false;
+// A phone earns its picture. Software counts (tools/tests/cost.js) put a WebGPU picture at about twice the card's work and three times the script of a WebGL2 one, and no phone had been measured when WebGPU became
+// everybody's default. So a phone climbs: it begins on the second rung, and what it shows while it plays (main.js, `judged`) moves it for the next visit. Kept apart from the note above, which leaving the page wipes.
+export const RUNGS = [{ q: 'low', gpu: false }, { q: 'mid', gpu: false }, { q: 'high', gpu: false }, { q: 'high', gpu: true }];
+const PACE = 'velscour.pace';
+export const pace = () => { try { return JSON.parse(localStorage.getItem(PACE)) || {}; } catch { return {}; } };
+export const keepPace = (o) => { try { localStorage.setItem(PACE, JSON.stringify(o)); } catch { /* a private window: then every visit begins on the second rung */ } };
+/** The rung this visit stands on. Call once, before anything is built: what the last visit decided takes effect here. */
+export function rung() { const o = pace(); if (o.next != null) { o.rung = o.next; o.trying = o.next > (o.was ?? 1) ? o.next : null; o.next = null; o.ups = o.strikes = 0; keepPace(o); } return Math.max(0, Math.min(RUNGS.length - 1, o.rung ?? 1)); }
+/** Half a minute of play made `fps` pictures a second with the picture at `scale` of its size (adaptive: Auto may shrink it). Returns the record with what follows from it:
+ *  two such half minutes at sixty with the whole picture: a rung up next time, unless that rung failed within the last week. A new rung that does not hold sixty with the whole picture for two half minutes: back down, and
+ *  not tried again for a week. Under forty-eight with the picture at its smallest: a rung down. Nothing changes under the player's feet; `next` is the rung of the next visit. */
+export function climb(o, fps, scale, adaptive, now = Date.now()) {
+  o = { rung: 1, ups: 0, strikes: 0, ...o }; if (o.next != null) return o; if (o.topped != null && now - (o.toppedAt || 0) > WEEK) o.topped = null;
+  const held = fps > 57 && scale >= .99, slow = fps < 48 && (!adaptive || scale <= .61), down = () => { if (o.rung > 0) { o.topped = o.rung; o.toppedAt = now; o.was = o.rung; o.next = o.rung - 1; } };
+  if (o.trying === o.rung) { if (held) { if (++o.ups >= 2) { o.trying = null; o.ups = 0; } } else if (++o.strikes >= 2) down(); }
+  else if (slow) down();
+  else if (held) { if (++o.ups >= 2 && o.rung < RUNGS.length - 1 && !(o.topped != null && o.rung + 1 >= o.topped)) { o.was = o.rung; o.next = o.rung + 1; } }
+  else o.ups = 0;
+  return o;
+}
 /** A replacement device needs its own error listener. Ignore late errors from a former one. */
 export function watchDevice(D) {
   let bad = 0;

@@ -1,6 +1,6 @@
 // What a picture costs the card, as far as a machine without one can tell: every pass with its size, its samples and its draws, the millions of
 // pixels all passes fill together, what is computed, and how long the processor (which draws here in the card's stead) needs for a whole picture.
-//   node tools/tests/cost.js [gpu=webgpu|webgl2] [q=mid] [size=440x956] [dpr=3] [class=paladin] [area=ruined_temple] [lvl=12] [off=cast,shafts] [frames=12] [passes=1] [shot=name]
+//   node tools/tests/cost.js [gpu=webgpu|webgl2] [q=mid] [size=440x956] [dpr=3] [class=paladin] [area=ruined_temple] [lvl=12] [off=cast,shafts] [frames=12] [passes=1] [shot=name] [js="S.S.visible = false"]
 // The time is that of a software rasteriser: it ranks what fills many pixels with long shaders, and says nothing about a phone's frame rate.
 // Compare one build with another, one `off=` with another, at the same size. passes=1 lists every pass of the last picture.
 const { open, OUT } = require('./lib'), path = require('node:path');
@@ -34,11 +34,12 @@ const a = Object.fromEntries(process.argv.slice(2).map((s) => [s.split('=')[0], 
     });
     await p.goto(o.url + `?go&whole&noquests&noway&seed=${a.seed || 3}&lvl=${a.lvl || 12}&class=${a.class || 'paladin'}&q=${a.q || 'mid'}&area=${a.area || 'ruined_temple'}&gpu=${gpu}&off=${a.off || ''}${a.on ? '&on=' + a.on : ''}`);
     await p.waitForFunction(() => window.FAILED || window.READY, null, { timeout: 420000 });
-    const r = await p.evaluate(async ({ gpu, frames, warm }) => {
+    const r = await p.evaluate(async ({ gpu, frames, warm, code }) => {
       if (window.FAILED || APP.stage.gpu !== (gpu === 'webgpu')) throw Error(window.FAILED || APP.gpu.why || 'wrong renderer');
       const G = APP.G, S = APP.stage, R = S.R, D = S.gpu && R.backend.device, gl = !S.gpu && R.getContext(), px = new Uint8Array(4); APP.hold = true;
       const step = (dt) => { APP.camera(dt); APP.steer(); G.update(dt); }, done = async () => { if (D) await D.queue.onSubmittedWorkDone(); else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } };
       for (let i = 0; i < warm; i++) { step(1 / 30); S.age(1 / 30); } S.at.copy(S.aim);
+      if (code) new Function('APP', 'S', 'G', code)(APP, S, G);      /* js=...: something to switch off before the count, to find what costs */
       for (let i = 0; i < 4; i++) { step(1 / 60); S.render(1 / 60); await done(); await new Promise(requestAnimationFrame); }
       const wall = [], js = [], upd = [], W = window.WORK; let last = null;
       for (let i = 0; i < frames; i++) {
@@ -47,7 +48,7 @@ const a = Object.fromEntries(process.argv.slice(2).map((s) => [s.split('=')[0], 
       }
       const mid = (v) => v.slice().sort((x, y) => x - y)[v.length >> 1], all = W.all = (W.all || []);
       return { area: G.place.id, foes: G.foes.length, awake: G.foes.filter((f) => !f.asleep).length, size: [S.post.w, S.post.h], canvas: [R.domElement.width, R.domElement.height], wall: mid(wall), js: mid(js), upd: mid(upd), walls: wall.map((x) => Math.round(x)), last };
-    }, { gpu, frames: +(a.frames || 12), warm: +(a.warm || 120) });
+    }, { gpu, frames: +(a.frames || 12), warm: +(a.warm || 120), code: a.js && process.argv.slice(2).find((x) => x.startsWith('js=')).slice(3) });
     const L = r.last, mp = (x) => x.w * x.h * x.n / 1e6, sum = L.passes.reduce((s, x) => s + mp(x), 0);
     console.log(`${gpu} ${a.q || 'mid'} ${a.off ? 'off=' + a.off + ' ' : ''}${r.area}: picture ${r.size.join(' x ')} on a canvas of ${r.canvas.join(' x ')}, ${r.foes} foes (${r.awake} awake)`);
     console.log(`passes ${L.passes.length}, samples filled ${sum.toFixed(2)} M, draws ${L.draws}, triangles ${Math.round(L.tris / 1000)}k, compute ${L.compute}, submits ${L.submits}, buffer writes ${L.writes}, bind groups ${L.binds}${L.blits ? ', blits ' + L.blits : ''}`);

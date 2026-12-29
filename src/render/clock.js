@@ -44,6 +44,13 @@ export class FrameMeter {
   }
 }
 
+// What a phone manages over half a minute of play, as pictures a second. Pauses, menus and loading are simply not handed in; nothing is forgotten across them.
+// main.js acts on it (`judged`): which renderer this device gets next time, and whether Auto may try the fine picture.
+export class Verdict {
+  constructor(span = 30000) { this.span = span; this.total = this.count = 0; }
+  sample(ms) { this.total += ms; this.count++; if (this.total < this.span) return 0; const fps = this.count * 1000 / this.total; this.total = this.count = 0; return fps; }
+}
+
 // Auto on touch devices. Judge elapsed play time, not a fixed number of frames:
 // waiting for 150 frames took ten seconds on a struggling 15 fps tablet.
 // Ignore a single hitch, require sustained headroom to grow, and allow full
@@ -61,7 +68,7 @@ export class MobileResolution {
     const average = (this.total - this.worst) / (this.count - 1);
     const period = 1000 / rate, scale = Math.round(10 * (stage.scale || 1));
     this.count = this.total = this.worst = 0;
-    const overloaded = average > period * 1.20;
+    const overloaded = average > period * 1.13;      // one picture in eight comes late: that is seen
     this.good = average < period * 1.045 ? this.good + 1 : 0;
     this.slow = scale === 6 && average > period * 2.04 ? this.slow + 1 : 0;
     if (overloaded && scale > 6) {

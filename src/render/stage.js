@@ -26,7 +26,8 @@ export const PHONE = {
 };
 /** Phones begin with the fine picture; main.js lowers its size while it is too slow, and `slow` remembers a phone for which even that was too much. */
 export const mobile = () => matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-export function guessQuality(slow) { const phone = mobile(), weak = (navigator.hardwareConcurrency || 4) < 3 || (navigator.deviceMemory || 4) < 3; return phone ? (slow || weak ? 'low' : 'mid') : slow ? 'mid' : 'high'; }
+/** rung: what a phone has earned (render/gpu.js, RUNGS); a phone that says it is weak, or was once too slow even at its smallest picture, stays low. */
+export function guessQuality(slow, rung = 'mid') { const phone = mobile(), weak = (navigator.hardwareConcurrency || 4) < 3 || (navigator.deviceMemory || 4) < 3; return phone ? (slow || weak ? 'low' : rung) : slow ? 'mid' : 'high'; }
 
 const image = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(url)); i.src = url; });
 export async function texture(url, { srgb = false, aniso = 4, repeat = true, max = 0 } = {}) {

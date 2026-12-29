@@ -1,0 +1,47 @@
+/* Keep the lower edge clear of the pool. The storage control sits by itself above the title. */
+#boot nav { gap: min(2vw,26px); }
+#boot nav::before, #boot nav::after { width: min(6vw,90px); }
+#boot button[data-mode=lan] { width: min(32vw,425px); }
+#boot button[data-mode=lan] b { font-size: clamp(14px, min(1.55vw,3.45vh),22px); }
+#boot button[data-mode=vault] { position: fixed; right: max(12px,var(--sr)); top: max(10px,var(--st)); width: 260px; height: 46px; }
+#boot button[data-mode=vault] b { font-size: 14px; }
+@media (orientation: portrait) {
+  #boot nav { bottom: max(3.5vh, var(--sb)); gap: 6px; --height: clamp(46px,6.6vh,66px); }
+  #boot nav button:not([data-mode=vault]) { width: min(88vw,380px); }
+  #boot button[data-mode=lan] b { font-size: clamp(13px,4.4vw,19px); }
+  #boot button[data-mode=vault] { right: calc(50vw - 130px); }
+}
+@media (orientation: landscape) and (max-width: 950px) {
+  #boot nav::before,#boot nav::after { display:none; }
+  #boot button { width: 23vw; }
+  #boot button[data-mode=lan] { width: 38vw; }
+  #boot button b { font-size: clamp(14px,2.5vw,22px); }
+  #boot button[data-mode=lan] b { font-size: clamp(13px,1.9vw,16px); }
+}
+#boot button:is([data-mode=lan],[data-mode=vault]) b::before,
+#boot button:is([data-mode=lan],[data-mode=vault]) b::after { display:none; }
+.v2panel {
+  width: min(490px,calc(100vw - var(--sl) - var(--sr) - 12px));
+  max-height: calc(100dvh - var(--st) - var(--sb) - 16px);
+  margin:auto; padding: 14px clamp(10px,3vw,25px); color:var(--ink);
+  background: radial-gradient(ellipse at top,#321911,var(--deep) 68%);
+  border:12px solid transparent; border-image:url(../assets/ui/frame/panel.webp) 26 / 16px;
+  text-align:center; overflow:auto; overscroll-behavior:contain; touch-action:pan-y;
+}
+.v2panel::backdrop { background:#060202d9; }
+.v2panel h2 { color:var(--bone); font:600 clamp(28px,5vw,38px)/1 'Grenze Gotisch',serif; }
+.v2panel h2::after { content:''; height:28px; display:block; background:url(../assets/ui/frame/rule.webp) center / contain no-repeat; }
+.v2panel h3 { margin-top:16px; font-size:17px; color:var(--gold); }
+.v2panel p { margin:8px 0; line-height:1.24; white-space:pre-line; overflow-wrap:anywhere; }
+.v2panel .act,.v2panel input,.v2panel summary { width:100%; min-height:46px; margin:4px 0; font-size:15px; white-space:normal; line-height:1.15; }
+.v2panel input,.v2panel code { font:inherit; user-select:text; -webkit-user-select:text; background:#090404; border:1px solid var(--edge); padding:10px; color:var(--ink); }
+.v2panel input { font-size:16px; }
+.v2panel summary,.v2panel a { cursor:pointer; color:var(--gold); padding:12px 0; }
+.v2panel code { display:block; text-align:left; font-family:monospace; }
+.v2panel .addresses { color:var(--bone); user-select:text; -webkit-user-select:text; font-weight:700; font-size:19px; }
+.v2panel [role=status] { color:var(--gold); }
+.v2row { display:flex; gap:8px; }
+.v2row input { flex:2; }
+.v2row .act { flex:1; }
+.partyBadge { position:fixed; top:calc(var(--st) + 5px); left:50%; transform:translateX(-50%); z-index:8; min-height:44px; max-width:39vw; font:700 14px/1.1 Cinzel,serif; color:var(--bone); background:#090404dd; padding:4px 12px; border:6px solid transparent; border-image:url(../assets/ui/frame/chip.webp) 9 / 7px; }
+@media(max-width:660px) { .partyBadge { top:calc(var(--st) + 60px); max-width:34vw; font-size:13px; padding:0 3px; } }

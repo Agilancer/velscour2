@@ -2,6 +2,8 @@
 // Things (models, pictures, sounds, motion, fonts) come from the cupboard. When the game has been published anew since a thing was put there (the page
 // itself tells: its Last-Modified is newer) the server is asked for its size only; the same size is the same thing, any other is fetched again.
 // Code and pages come from the network, and from the cupboard only when there is none. Nothing is fetched ahead of its time.
+let disabled = false;
+self.addEventListener('message', e => { if (e.data === 'disable') disabled = true; });
 const SHELF = 'velscour2-1', THING = /\/assets\/|\/vendor\//; let stamp = null;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys().catch(() => [])) if (k.startsWith('velscour2-') && k !== SHELF) await caches.delete(k); await self.clients.claim(); })()));
@@ -56,7 +58,7 @@ async function page(shelf, q, late) {
 }
 self.addEventListener('fetch', (e) => {
   const q = e.request, u = new URL(q.url);
-  if (q.method !== 'GET' || u.origin !== location.origin || q.headers.has('range')) return;
+  if (disabled || q.method !== 'GET' || u.origin !== location.origin || q.headers.has('range')) return;
   const late = (p) => e.waitUntil(p);
   e.respondWith((async () => {
     let shelf;

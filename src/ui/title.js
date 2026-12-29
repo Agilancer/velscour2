@@ -279,14 +279,43 @@ export class Title {
     this.nextMirror = this.nextShadow = 0;
     this.backdrop(w < h);
     const dpr = this.alpha ? this.dpr : Math.min(this.dpr, Math.sqrt((this.low ? 700000 : 2500000) / (w * h)));
-    this.R.setDrawingBufferSize(w, h, dpr); const C = this.C, a = w / h; C.aspect = a; const T = Math.tan(C.fov * Math.PI / 360), tall = a < 1; this.free = this.alpha ? 0 : tall ? .16 : .15; const H = this.alpha ? 6.70 : tall ? 7.1 : 6.46, W = 9.95, d = Math.max(H / (1 - this.free) / 2 / T, W / 2 / T / a) + .3; this.dist = d; this.rise = this.alpha ? .9 : d * (tall ? .19 : .10); const half = d * T; C.updateProjectionMatrix(); this.cy = this.alpha ? -.25 : tall ? -.62 - half * .10 : -.40 - half * this.free; this.U.uA.value = a; this.U.uPx.value = 2 * half / (h * dpr); if (this.bleed) { const I = this.I, b = tall && !this.alpha ? I.big : 1; this.bleed.wide = tall ? 1.4 : 1; this.U.uBig.value.set(b, I.pivot); this.floor = I.pivot + (I.floor - I.pivot) * b; this.bleed.level(this.floor, b > 1 ? 1 : 0, b); if (this.pool) this.pool.position.y = this.floor; if (this.RT) { const k = this.low ? 304 : 570, q = Math.sqrt(a), e = (v) => Math.max(8, Math.round(v / 8) * 8); this.RT.setSize(e(k * q), e(k / q)); } this.lamp(b); } this.R.getDrawingBufferSize(this.U.uRes.value); if (this.ash) this.ash.material.uniforms.uPx.value = h * dpr * .055;
+    this.R.setDrawingBufferSize(w, h, dpr); const C = this.C, a = w / h; C.aspect = a; const T = Math.tan(C.fov * Math.PI / 360), tall = a < 1; this.free = this.alpha ? 0 : tall ? .16 : Math.min(.28, Math.max(.15, (66 + (this.safeBottom || 0)) / h)); const H = this.alpha ? 6.70 : tall ? 7.1 : 6.46, W = 9.95, d = Math.max(H / (1 - this.free) / 2 / T, W / 2 / T / a) + .3; this.dist = d; this.rise = this.alpha ? .9 : d * (tall ? .19 : .10); const half = d * T; C.updateProjectionMatrix(); this.cy = this.alpha ? -.25 : tall ? -.62 - half * .10 : -.40 - half * this.free; this.U.uA.value = a; this.U.uPx.value = 2 * half / (h * dpr); if (this.bleed) { const I = this.I, b = tall && !this.alpha ? I.big : 1; this.bleed.wide = tall ? 1.4 : 1; this.U.uBig.value.set(b, I.pivot); this.floor = I.pivot + (I.floor - I.pivot) * b; this.bleed.level(this.floor, b > 1 ? 1 : 0, b); if (this.pool) this.pool.position.y = this.floor; if (this.RT) { const k = this.low ? 304 : 570, q = Math.sqrt(a), e = (v) => Math.max(8, Math.round(v / 8) * 8); this.RT.setSize(e(k * q), e(k / q)); } this.lamp(b); } this.R.getDrawingBufferSize(this.U.uRes.value); if (this.ash) this.ash.material.uniforms.uPx.value = h * dpr * .055;
   }
   /** The key light sees the sculpture and nothing else, so that its shadows are as fine as they can be. */
   lamp(b) { const k = this.key, c = k.shadow.camera, y0 = this.floor - .1; k.target.position.set(0, -.8, 0); k.position.set(-5, 7.2, 9); k.updateMatrixWorld(); k.target.updateMatrixWorld(); const m = new THREE.Matrix4().lookAt(k.position, k.target.position, UP).setPosition(k.position).invert(), v = new V3(), B = new THREE.Box3(); for (const x of [-4.75, 4.75]) for (const y of [y0, 1.75]) for (const z of [-.75 * b, .65 * b]) B.expandByPoint(v.set(x * (y < 0 ? .74 : 1), y, z).applyMatrix4(m)); B.expandByPoint(v.set(0, 1.9 * b, 0).applyMatrix4(m)); Object.assign(c, { left: B.min.x, right: B.max.x, bottom: B.min.y, top: B.max.y, near: -B.max.z - 1, far: -B.min.z + 1 }); c.updateProjectionMatrix(); }
   /** Where the player's finger or mouse is, -1..1 both ways: the eye goes there, and the word leans after it. */
   watch(x, y) { this.look = { x, y, t: 2.6 }; }
   /** All of it lets go at once. */
-  surge() { this.nextMirror = 0; this.gush = 1; this.bleed?.surge(); this.wide = 1; this.jolt = 0; this.sinceBeat = 0; for (const d of this.dip || []) this.bleed.waves?.hit(d.p.x, d.p.z, .22, .12); }
+  surge(x = 0, y = 0) {
+    this.nextMirror = this.nextShadow = 0;
+    this.gush = 1; this.bleed?.surge(); this.wide = 1; this.jolt = 0; this.sinceBeat = 0;
+    // An off-centre blow turns the iron. Keep the velocity of the last blow,
+    // including when the next finger lands on the opposite side.
+    const j = this.impact ||= { fall: 0, v: 0, tilt: 0, spin: 0, lag: 0, swing: 0 };
+    const power = rnd(2.4, 3.7) * (1 + .22 * y) * (this.reduced ? .24 : 1);
+    j.rate = rnd(.85, 1.16);
+    j.edge = Math.max(-1, Math.min(1, x + rnd(-.26, .26)));
+    j.v = Math.min(4.6, j.v + power);
+    j.spin = Math.max(-.86, Math.min(.86, j.spin - power * .25 * j.edge));
+    j.swing = Math.max(-1.3, Math.min(1.3, j.swing + power * rnd(.14, .34) * (j.edge < 0 ? -1 : 1)));
+    for (const d of this.dip || []) this.bleed.waves?.hit(d.p.x, d.p.z, rnd(.17, .26), .035 * power * (1 + Math.sign(d.p.x) * j.edge * .52));
+  }
+  // Semi-implicit damped springs. The suspended numeral trails the ring.
+  // Limit the substep so a missed frame cannot pump energy into the system.
+  recoil(dt) {
+    const j = this.impact;
+    if (!j) return;
+    const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      j.v -= (j.fall * 230 * j.rate + 8.5 * j.v) * h;
+      j.fall += j.v * h;
+      j.spin -= (j.tilt * 170 * j.rate + 7 * j.spin) * h;
+      j.tilt += j.spin * h;
+      j.swing += ((j.tilt - j.lag) * 128 - 5.8 * j.swing) * h;
+      j.lag += j.swing * h;
+    }
+    if (this.jolt > 3) this.impact = null;
+  }
   update(dt) {
     if (!this.ready) return; const t = this.t += dt, U = this.U, bt = (t * 1.05) % 1, jt = this.jolt = (this.jolt ?? 9) + dt, beat = Math.max(Math.exp(-Math.pow((bt - .10) * 13, 2)) + .7 * Math.exp(-Math.pow((bt - .32) * 13, 2)), 1.25 * Math.exp(-Math.pow((jt - .16) * 11, 2))); this.gush = Math.max(0, this.gush - dt * .45); U.uT.value = t; U.uBeat.value = beat; U.uGush.value = this.gush; if (beat > .9 && !this.lub) { this.lub = true; this.onBeat?.(); } else if (beat < .2) this.lub = false;
     const L = this.look; L.t -= dt; if (L.t < 0) { L.t = rnd(.5, 2.4); L.x = rnd(-.9, .9); L.y = rnd(-.6, .7); } const k = 1 - Math.exp(-dt * (jt < .6 ? 45 : 14)), e = this.gaze ||= { x: 0, y: 0, lx: 0, ly: 0 }; e.x += (L.x - e.x) * k; e.y += (L.y - e.y) * k; const s = 1 - Math.exp(-dt * 1.6); e.lx += (L.x - e.lx) * s; e.ly += (L.y - e.ly) * s; this.eye.rotation.set(-e.y * .50, e.x * .62, 0); this.eye.material.uniforms.uP.value = .45 + .35 * beat - (this.wide ? .35 : 0); this.eye.material.uniforms.uL.value.copy(this.key.position).normalize().transformDirection(this.C.matrixWorldInverse);
@@ -308,21 +337,24 @@ export class Title {
   strain(dt, t, jt) {
     const H = this.haul ||= { t: -2.3, d: 1, p: 1 }, P = this.U.uPt.value, W = this.bleed.waves, hit = (k) => { for (const d of this.dip || []) W?.hit(d.p.x + rnd(-.03, .03), d.p.z + .02, .20, k); }; if (this.still && !this.calm) { for (const v of P) v.set(0, 0, 0, 0); this.bend(); return; } const was = H.t; H.t = this.calm ? -9 : H.t + dt; const past = (x) => was < x && H.t >= x; if (past(0)) { H.d = -H.d; H.p = rnd(.85, 1.1); } if (past(.27)) hit(.16); if (past(.42)) this.bleed.shake(.25); if (past(.70)) { hit(.24); this.bleed.shake(.35); } if (past(1.2)) hit(.07); if (H.t > 3.2) H.t = -rnd(3, 6.5);
     const sm = (a, b, x) => ease(Math.max(0, Math.min(1, (x - a) / (b - a)))), pull = (x) => H.p * (-.20 * sm(0, .22, x) * (1 - sm(.24, .34, x)) + .56 * sm(.27, .42, x) + .44 * sm(.49, .70, x) - 1.05 * sm(1.12, 1.92, x) + .05 * sm(1.95, 2.3, x)), sway = (x, f, z) => (x > .42 ? Math.exp(-(x - .42) * z) * Math.sin((x - .42) * f) : 0) + (x > .70 ? 1.4 * Math.exp(-(x - .70) * z) * Math.sin((x - .70) * f) : 0) - (x > 1.5 ? .8 * Math.exp(-(x - 1.5) * z) * Math.sin((x - 1.5) * f) : 0);
-    const blow = jt < 1.4 ? (jt < .12 ? ease(jt / .12) : Math.exp(-(jt - .12) * 4.6) * Math.cos((jt - .12) * 13)) : 0, y = (late) => -.135 * pull(H.t - late) - .098 * blow, z = (late) => -.016 * H.d * pull(H.t - late) - .016 * blow * H.d, hold = sm(.35, .62, H.t) * (1 - sm(1.15, 1.6, H.t)), idle = 1 - hold;
+    this.recoil(dt);
+    const j = this.impact, drop = .23 * Math.tanh((j?.fall || 0) / .23), tilt = .05 * Math.tanh((j?.tilt || 0) / .05);
+    const blow = drop * 7, swing = .07 * Math.tanh((j?.lag || 0) / .07);
+    const y = (late) => -.135 * pull(H.t - late) - drop, z = (late) => -.016 * H.d * pull(H.t - late) + tilt, hold = sm(.35, .62, H.t) * (1 - sm(1.15, 1.6, H.t)), idle = 1 - hold;
     const br = (l) => .0055 * Math.sin((t - l) * 1.7) + .0035 * Math.sin((t - l) * 2.9 + 1), bz = (l) => .0022 * Math.sin((t - l) * 1.1);      // it never hangs quite still
-    P[1].set(0, y(0) + br(0), z(0) + bz(0), 0); P[0].set(0, y(.05) * .93 + br(.1), z(.05) + bz(.1), 0); P[2].set(0, y(.09) + br(.2), z(.09) + bz(.3) + .020 * H.d * sway(H.t - .05, 9.5, 2.6) - .014 * blow, 0); P[3].set(0, y(.13) * 1.12 + br(.3), z(.13) + bz(.5) + .075 * H.d * sway(H.t - .1, 12, 2.4) - .05 * blow, 0);
+    P[1].set(0, y(0) + br(0), z(0) + bz(0), 0); P[0].set(0, y(.05) * .93 + br(.1), z(.05) + bz(.1), 0); P[2].set(0, y(.09) + br(.2), z(.09) + bz(.3) + .020 * H.d * sway(H.t - .05, 9.5, 2.6) + .6 * swing, 0); P[3].set(0, y(.13) * 1.12 + br(.3), z(.13) + bz(.5) + .075 * H.d * sway(H.t - .1, 12, 2.4) + 1.2 * swing, 0);
     for (const i of [0, 1]) { const g = i ? 1 : -1, f = i ? 8.3 : 7.1, sh = Math.sin(t * 6.2832 * f + i * 2) * (.6 + .4 * Math.sin(t * 3.1 + i)), R = (H.g ||= [{ t: rnd(1, 2) }, { t: rnd(2, 3.5) }])[i]; if (R.t >= 0 && R.t < dt && this.dip) W?.hit(this.dip[i].p.x, this.dip[i].p.z + .03, .19, .07); R.t -= dt; if (R.t < -.7) R.t = rnd(1.6, 2.8); const grip = R.t < 0 ? Math.sin(Math.min(1, -R.t / .7) * Math.PI) : 0, wind = sm(0, .22, H.t) * (1 - sm(.27, .45, H.t)), soon = sm(-.62, -.45, H.t) * (1 - sm(0, .1, H.t)), J = this.joints?.[i]; if (!J) continue;
       // the hand is bound to the iron: it goes where that point of the ring goes and only turns about it. The fingers close before the jerk, ease afterwards, and now and then take a better hold
       const v = this.U.uPv.value[1], a = P[1].z, x = J.H.x - v.x, q = J.H.y - v.y, c = Math.cos(a), s = Math.sin(a); P[4 + i].set(v.x + x * c - q * s - J.H.x, v.y + x * s + q * c + P[1].y - J.H.y, a + g * (.020 * wind - .014 * hold + .018 * grip * idle), Math.min(1.3, .25 * idle * (.5 + .5 * Math.sin(t * 1.7 + i * 2)) + hold * (1 + .18 * sh) + .5 * grip + Math.max(0, blow)));
       this.U.uGr.value[i].w = .15 * sm(.10, .22, H.t) * (1 - sm(1.2, 1.9, H.t)) - .05 * sm(1.3, 2, H.t) * (1 - sm(2.4, 3.1, H.t)) - .13 * grip * idle + .012 * Math.sin(t * 2.3 + i * 4) + .16 * Math.max(0, blow);
       // the elbow is never still: it works against the weight, each in its own time, draws in before the pull and shakes under it
       J.o.set(0, idle * (.011 * Math.sin(t * (i ? 3.7 : 3.05) + i * 2) + .006 * Math.sin(t * (i ? 2.1 : 2.6) + i)) - .016 * wind + sh * (.0026 * soon + .0055 * hold), 0);
-      const G = (this.rag ||= [{ a: 0, v: 0, l: 0 }, { a: 0, v: 0, l: 0 }])[i]; if (past(.30)) G.v += 1.5 * g; if (past(.52)) G.v -= 1.7 * g; if (past(.72)) G.v += 1.2 * H.d; if (past(1.4)) G.v -= .9 * g; if (jt >= .06 && jt - dt < .06) G.v += 1.8 * g; G.v += (-(i ? 74 : 58) * G.a - 3.4 * G.v) * dt; G.a += G.v * dt; G.l += (G.a - G.l) * (1 - Math.exp(-dt / .10)); this.U.uSw.value[i].set(G.a * .30, G.l * .62, Math.abs(G.l) * .3); if (this.dip) this.dip[i].k = hold; }
+      const G = (this.rag ||= [{ a: 0, v: 0, l: 0 }, { a: 0, v: 0, l: 0 }])[i]; if (past(.30)) G.v += 1.5 * g; if (past(.52)) G.v -= 1.7 * g; if (past(.72)) G.v += 1.2 * H.d; if (past(1.4)) G.v -= .9 * g; if (jt >= .06 && jt - dt < .06) G.v = Math.max(-2.7, Math.min(2.7, G.v + (1.55 * g + (j?.edge || 0)) * (this.reduced ? .24 : 1))); G.v += (-(i ? 74 : 58) * G.a - 3.4 * G.v) * dt; G.a += G.v * dt; G.l += (G.a - G.l) * (1 - Math.exp(-dt / .10)); this.U.uSw.value[i].set(G.a * .30, G.l * .62, Math.abs(G.l) * .3); if (this.dip) this.dip[i].k = hold; }
     // the chain on the shackle hangs plumb whatever the arm does, comes late and swings itself out
-    const c = this.ch ||= { a: 0, v: 0 }; if (past(.36)) c.v += 1.5 * H.d; if (past(.62)) c.v -= 1.7 * H.d; if (past(1.3)) c.v += .9 * H.d; if (jt >= .06 && jt - dt < .06) c.v += 1.9; c.v += (-88 * c.a - 4.4 * c.v + .5 * Math.sin(t * 2.3)) * dt; c.a += c.v * dt; P[6].set(0, 0, c.a - P[5].z, 0); 
+    const c = this.ch ||= { a: 0, v: 0 }; if (past(.36)) c.v += 1.5 * H.d; if (past(.62)) c.v -= 1.7 * H.d; if (past(1.3)) c.v += .9 * H.d; if (jt >= .06 && jt - dt < .06) c.v = Math.max(-3, Math.min(3, c.v + (j?.swing > 0 ? 1 : -1) * rnd(1.35, 2.4) * (this.reduced ? .24 : 1))); c.v += (-88 * c.a - 4.4 * c.v + .5 * Math.sin(t * 2.3)) * dt; c.a += c.v * dt; P[6].set(0, 0, c.a - P[5].z, 0);
     this.bend(); if (this.joints) { const h = VA.set(this.I.chain[0], this.I.chain[1], this.joints[1].W.z), x = h.x, y = h.y; h.applyMatrix4(this.U.uAM.value[4]); P[5].set(h.x - x, h.y - y, 0, P[5].w); this.U.uPv.value[5].set(x, y); P[6].z = c.a; }
     if (Math.random() < dt * 1.6) { const d = this.dip?.[Math.random() < .5 ? 0 : 1]; if (d) W?.hit(d.p.x, d.p.z + .02, .17, .030); }
-    this.own.position.set(P[0].x, P[0].y, 0); this.own.rotation.z = P[0].z; const S = this.skull, b = this.U.uBig.value.x, p = S.pv.position.copy(S.at); P[1].set(0, y(.05) + br(.1), z(.05) + bz(.1), 0); this.place(p, 1); P[1].set(0, y(0) + br(0), z(0) + bz(0), 0); S.q.scale.setScalar(S.k0 * b); this.halo.scale.setScalar(b); this.halo.position.set(-.035 * b, 1.28 * b, -.26 * b); S.pv.rotation.z = P[1].z * 1.2 + Math.sin(t * .7) * .015 + .03 * H.d * sway(H.t - .05, 11, 3.2);
+    this.own.position.set(P[0].x, P[0].y, 0); this.own.rotation.z = P[0].z; const S = this.skull, b = this.U.uBig.value.x, p = S.pv.position.copy(S.at); P[1].set(0, y(.05) + br(.1), z(.05) + bz(.1), 0); this.place(p, 1); P[1].set(0, y(0) + br(0), z(0) + bz(0), 0); S.q.scale.setScalar(S.k0 * b); this.halo.rotation.z = tilt; this.halo.scale.setScalar(b); this.halo.position.set(-.035 * b, (1.28 - drop) * b, -.26 * b); S.pv.rotation.z = P[1].z * 1.2 + Math.sin(t * .7) * .015 + .03 * H.d * sway(H.t - .05, 11, 3.2);
   }
   /** Reuse the reflected sculpture between samples. Ripples, the wet lip
    * and the specular response of the pool still move on every frame. */

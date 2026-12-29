@@ -45,9 +45,19 @@ export class Chamber {
     })().catch((e) => { this.made = null; throw e; }));
   }
   /** Into the round, or out of it. `st.yard` keeps the stains of the land where they are while the eye is elsewhere. */
-  show(on) {
+  show(on, hall = false) {
     if (on === this.on) return; this.on = on; const st = this.st, c = Math.cos(st.yaw), s = Math.sin(st.yaw); this.g.visible = on; for (const l of this.lights) st.lights.remove(l); this.lights = [];
-    if (on) { this.back = { yard: st.yard, at: st.at.clone(), zoom: st.zoom, pitch: st.pitch }; st.yard = { x: st.at.x, z: st.at.z }; st.aside({ ...MOOD, dir: [Math.sin(st.yaw - .80), 1.05, Math.cos(st.yaw - .80)] }); for (const [, x, z, , , y, l] of SET) if (l) this.lights.push(st.lights.add({ x: AT.x + x * c + z * s, z: AT.z - x * s + z * c, y: y + l[0], p: l[1], r: l[2], ...l[3] })); }
+    if (on) { this.back = { yard: st.yard, at: st.at.clone(), zoom: st.zoom, pitch: st.pitch }; st.yard = { x: st.at.x, z: st.at.z }; st.aside({ ...MOOD, dir: [Math.sin(st.yaw - .80), 1.05, Math.cos(st.yaw - .80)] });
+      for (const [model, x, z, , , y, l] of SET) if (l) {
+        // Bring the existing fill up to eye level for the three-quarter pose.
+        const face = hall && !model, across = face ? .65 : x, front = face ? 1.65 : z;
+        this.lights.push(st.lights.add({
+          x: AT.x + across * c + front * s, z: AT.z - across * s + front * c,
+          y: y + l[0], p: l[1], r: l[2], ...l[3],
+          ...(face ? { y: 1.95, p: 12, c: [1, .86, .72] } : {})
+        }));
+      }
+    }
     else { st.yard = this.back.yard; st.aside(null); st.at.copy(this.back.at); st.aim.copy(this.back.at); st.zoom = this.back.zoom; }
   }
   /** Dust that hangs in the light, and now and then a spark. */

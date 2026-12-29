@@ -1360,7 +1360,9 @@ The Throne Above on auto: one form of the fight, all four, or what comes after i
 ### `tools/tests/title.js`
 
 ```text
-The way in, as a player meets it: the title while loading, the tap, the hall. node tools/tests/title.js [w] [h] [touch]
+node tools/tests/title.js [w] [h] [touch]   Both buttons, tapping outside them, returning to the title and the empty roster.
+node tools/tests/recoil.mjs              Direction, rapid taps, settling and frame rate independence.
+node tools/tests/roster.mjs              Legacy slots, multiple heroes per class, competing windows and unreadable data.
 ```
 
 ### `tools/tests/title_render.js`

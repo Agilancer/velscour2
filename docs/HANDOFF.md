@@ -281,7 +281,7 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
-**[Online Multiplayer](ONLINE.md)** uses the IONOS service at velscour.com/multiplayer. The title menu switches rosters for online solo and parties. New Game, Continue and LAN keep local saves. The desktop simulates combat. Online channels start on HTTPS and can upgrade to WebRTC. See `src/ui/account.js`, `src/lan/online.js` and `tools/online/`.
+**[Online Multiplayer](ONLINE.md)** uses the IONOS service at velscour.com/multiplayer. The title menu switches rosters for online solo and parties. New Game, Continue and LAN keep local saves. The desktop simulates combat. Online channels start on HTTPS and can upgrade to WebRTC. See `src/ui/account.js`, `src/lan/online.js` and `tools/online/`. See also [account storage](online/SAVES.md), [game messages](online/NETWORK.md) and [API operations](online/API.md).
 
 **28 December, light and bloom.** The [research and tests](research/mobile-light.md) cover both renderers. Keep the shafts list in the order returned by `Post.halos`. A failed light batch must invalidate both shadow slots and the clustered grid.
 
@@ -472,7 +472,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
-**Online play.** Save bounds and host validation limit cheating. A modified host still controls simulation. Shared-hosting relay latency, carrier networks, mobile suspension and eight physical devices need field checks. A hard reload requires another email code and can lose changes since the last successful save.
+**Online play.** Save bounds and host validation limit cheating. A modified host still controls simulation. Shared-hosting relay latency, carrier networks, mobile suspension and eight physical devices need field checks. A hard reload requires another email code and can lose changes since the last successful save. See the [incident checklist](online/OPERATIONS.md#incident-checklist) before investigating failures on IONOS.
 
 **Camera coverage.** Simulated insets, projected helmets and software rendering cover layout and framing. Live rotation on a physical phone and a complete hardware playthrough of the ending still need a check.
 
@@ -635,7 +635,7 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 
 ## 14. What was on the table
 
-Run the [online account, transport and browser checks](ONLINE.md) after changes to classes, saves, party packets or menus. Keep the service starter table aligned with the game and never publish the private database.
+Run the [online account, transport and browser checks](ONLINE.md) after changes to classes, saves, party packets or menus. Keep the service starter table aligned with the game and never publish the private database. The [eight-seat relay example](../tools/online/eight.test.mjs) runs against local PHP. Use the [field matrix](online/TESTING.md#field-test-matrix) to test separate networks.
 
 - **28 December 2026, cinematic camera.** Keep the paired scenes in `tools/tests/conversations.mjs` and the 11 layouts in `tools/tests/dialogue.js` green. For new cutscenes, author a sweep on the existing shot timeline. Keep the gameplay compass independent.
 

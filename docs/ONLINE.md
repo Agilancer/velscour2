@@ -1,46 +1,115 @@
-# Online Multiplayer
+# Playing Velscour 2 online
 
-[Open Online Multiplayer](https://agilancer.github.io/velscour2/#online) or select it on the title screen. Enter your email and the eight-digit code sent to you. Your first successful sign-in creates the account. The code lasts ten minutes. Enter it only in the game. After a reload, sign in again with the same email.
+[Play online](https://agilancer.github.io/velscour2/#online) · [Open the game normally](https://agilancer.github.io/velscour2/) · [Play on a local network](LAN.md)
 
-## Which heroes can I play?
+**One desktop player can host and play with up to seven guests.** Phones and tablets can join or play solo online. Everyone opens the same game in a browser. A party needs no installer, command window, port forwarding or separate computer to run it.
 
-| Choice | Heroes and storage |
+## Pick the right character
+
+| From the title screen | Heroes you can use | Where progress goes |
+| --- | --- | --- |
+| **New Game** or **Continue** | Your offline roster | This browser and device |
+| **Local Network Multiplayer** | Your offline roster | This browser and device |
+| **Online Multiplayer → Play solo online** | Your online roster | Your email account on Velscour |
+| **Online Multiplayer → Host a game** or **Join** | The same online roster as solo online play | Your email account on Velscour |
+| **Online Multiplayer → Offline backup** | A snapshot of your offline roster | One encrypted backup on your account |
+
+You can take an online hero from a solo adventure into a party and back to solo. Your first online hero starts at level one. Offline heroes cannot enter online games, even if you backed them up to your account. Each roster has its own shared chest.
+
+## First sign-in
+
+1. Select **Online Multiplayer**. Enter an email address you can check on this device and select **Email me a code**. Your first successful sign-in creates the account.
+2. Look for **Your Velscour 2 sign-in code** from `noreply@velscour.com`. Return to the same game tab and enter all eight digits within ten minutes. Keep the code private.
+3. Select **Sign in**, then choose solo, hosting or joining. Pick an existing online hero or create one. You can have up to 60 online heroes per account.
+
+The sign-in lives in the current page for up to 12 hours. After a reload, sign in again with the same email. Use **Sign out** on the online menu when sharing a computer. Finish your game before switching devices.
+
+## Host a game
+
+1. On a desktop, open **Online Multiplayer**. Leave the public-list box clear to play by invitation. For a public game, check **Show my party in the public list**. For either kind, put a password in **Party password** before hosting if you want one.
+2. Select **Host a game**. The party opens while you choose your hero. Select **Invite** at the top of the screen for the eight-character code, QR code, **Copy invite link** and player list.
+3. Send your friends the invitation and tell them any party password separately. The link contains just the party code. Anyone with that code can try to join an unlocked, unlisted party.
+4. Choose a hero and start playing. Ready guests enter with you. Late arrivals can join while you play until the party fills or you lock it. Leave the desktop tab open and in front.
+
+| Party control | What happens |
 | --- | --- |
-| New Game, Continue, [Local Network Multiplayer](LAN.md) | Offline heroes on this browser and device. No account required. |
-| Play solo online | Online heroes on your account. You need a connection even when adventuring alone. |
-| Host a game, Join or Public parties under Online Multiplayer | The same online heroes you use for solo online play. |
+| **List publicly** / **Hide party** | Show or hide the room in the directory. Existing invites still work while the party is open. |
+| **Lock party** / **Unlock party** | Stop or resume new arrivals. Locking also hides the room. Existing players stay. |
+| **Remove** | Disconnect that guest and lock the party. Unlock when you want to accept new guests. This does not permanently block an account. |
+| **End party** | Disconnect everyone. The game has no host migration. Start another party to get a fresh code or change the password. |
 
-Your first online hero starts at level one. The two rosters have separate equipment and shared chests. You cannot import a local hero into an online party.
+## Join on phone, tablet or desktop
 
-Choose **Offline backup** from the online menu to store one encrypted copy of your device's offline roster and shared chest on the account. Use a passphrase of at least ten characters and keep it somewhere safe. Restoring adds offline copies, keeps existing heroes and preserves a populated shared chest. You can also save an encrypted file to your device from the local backup screen. Clearing site data can erase local saves even if you agreed to store resources.
+- **Link or QR** — Open the invitation in your regular browser. Sign in if asked. The game fills the party code. Add the party password if needed and tap **Join**.
+- **Code** — Enter the host’s eight-character code in **Online Multiplayer**. Spaces and hyphens are optional. The host’s local IP address belongs in the [LAN menu](LAN.md).
+- **Public party** — Tap **Refresh** and select a room. **Waiting** means the host is choosing a hero. **Playing** means the game has started. If the room requires a password, enter it and tap **Join**.
 
-## Playing together
+Choose a hero. **Waiting for the host** is the queue. Keep that screen open to enter automatically. During play, tap the party badge to see the group, connection type and **Leave party**.
 
-1. On desktop, choose **Host a game** and pick your hero. The host plays too. By default the party is unlisted. To make it public, check **Show my party in the public list** before hosting. Set a party password for access control.
-2. Share the eight-character party code, invitation link or QR code. Share the party password separately. A guest on desktop, tablet or phone signs in and either joins by code or selects a listed party.
-3. Guests choose their heroes and can wait while the host chooses. When the host enters the world, the group follows. There are eight places including the host. Use the party badge to manage invitations and members.
+### Three different codes
 
-The desktop runs the fight, leads travel and advances its story. Guests use temporary loadouts scaled to that world and keep earned XP, gold and kill progress on their own heroes. The host must keep the game running. Leave normally to finish saving. If a connection fails during a save, choose **Retry save** once it returns. Reloading can lose unsaved changes. After an abrupt disconnect it can take 45 seconds to open the account on another device.
+| What you have | Where it goes | Who can see it |
+| --- | --- | --- |
+| Eight digits from an email | Sign-in screen, in the tab that requested it | Only you |
+| Eight letters or digits from the host | Party code field | People invited or anyone browsing a public party |
+| Optional password chosen by the host | Party password field | People the host tells |
 
-## Connections and trust
+A backup passphrase is separate from all three. You choose it when saving a backup. The game cannot recover it.
 
-The [IONOS service](https://velscour.com/multiplayer/) handles email, saves, invitations, public listings, connection setup and the HTTPS relay. Parties can switch to direct WebRTC using Google and Cloudflare STUN. This can expose your network address to the other endpoint. Select **Always use the relay** before hosting or joining to keep your address private from other players. The relay can add delay and depends on shared hosting capacity.
+## What happens to my progress?
 
-The game validates guest controls and remote snapshots. The service assigns starting kits, checks save ownership, limits implausible progression and rejects stale writes. A modified client or host can still falsify gameplay. Treat parties as cooperative games with people you trust.
+The host chooses the route, advances quests and keeps campaign loot. Guests play their chosen class with temporary equipment and skills scaled to the host’s world. Active guests earn XP, gold and kill credit for their own heroes. Their personal gear, inventories and campaign location stay with their own save. Guest gear changes during a party are temporary. There is no item trading.
 
-## Maintenance
+Stay together. Distant guests regroup near the host, and fallen guests revive automatically. Pausing on the host stops the action. A brief interruption may reconnect automatically. Reloading the page loses the seat credentials.
 
-Keep the game on GitHub Pages. On IONOS, deploy only `tools/online/index.html` and `tools/online/index.php` under the existing site's `multiplayer/` directory. Use HTTPS, PHP 8.1 or newer, PDO SQLite and mail delivery for the domain. PHP needs a writable private directory outside the document root. The service creates `.velscour-private/parties.sqlite` there. Protect and back up that database, including the account identifier seed. Keep all database files and backups outside web roots and version control.
+Online saves run during play and when the game changes areas. Use the game’s normal exit controls before closing the tab. If **Online save paused** appears, restore the connection and use **Retry save**. **Reload last save** discards changes since the last confirmed save.
 
-The browser holds a session in memory for up to 12 hours. Neither email nor session credentials go into game invitations or offline exports. The service stores keyed email identifiers, online saves and optional encrypted offline backups. Save requests use a revision and a renewable account lease. A repeat of the latest successful request can recover a lost response. Keep the PHP starter table in sync with all twenty classes.
+## Back up or move offline heroes
 
-Run these from the repo root with Node, PHP CLI and Playwright Chromium. The tests use isolated SQLite and a local mail capture. Set `PHP` and `CHROME` to override executable locations.
+**Before clearing browser data**, make a fresh backup. Select **Keep resources locally?** on the title screen to opt into faster loading. The browser may grant extra protection against automatic cleanup. Choosing **No thanks** still allows normal saves. Removing all site data, deleting a profile or closing a private session can erase offline saves.
 
-```sh
-node --test tools/online/*.test.mjs
-node tools/tests/lan-lobby.js --online
-node tools/tests/online-solo.js
-node tools/tests/lan-lobby.js
-```
+### Keep a file outside the browser
 
-Run browser checks one at a time on port 8787. For a field test, have desktop and mobile players join from separate networks, try direct and relay-only connections, suspend and resume a phone, and check rewards after a boss and an area change.
+1. Open **Characters & storage** on the title screen. On the first visit choose **Keep resources locally? → Character backups**.
+2. Enter a passphrase of at least ten characters twice. Select **Download all characters** and keep the `.v2save` file in Files, Downloads or another location you control. Save the passphrase separately.
+3. To recover, open the same screen on the destination device, enter the original passphrase once, select the file and choose **Restore from file**.
+
+### Keep one copy on the account
+
+1. On the device that has your offline heroes, select **Online Multiplayer → Offline backup**. Enter a passphrase twice and choose **Store encrypted backup**. Check the displayed backup time.
+2. **Replace encrypted backup** overwrites the account’s previous snapshot with the current device’s roster. Make a separate file first if you need both versions. This is a manual snapshot, so repeat it after playing.
+3. On the destination device sign in with the same email. Open **Offline backup**, enter the original passphrase once, then choose **Restore to this device**. Return to **Continue** to play the copies.
+
+Both restore methods add offline copies, including personal chests. A populated shared chest stays in place. An empty chest can receive the backup’s contents. Repeated restores can create duplicates. Online heroes remain separate. Each file or account backup can hold up to 6 MiB of encrypted data.
+
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| No sign-in email | Check the address, spam and filtered folders. Wait a minute before **Change email or resend**. Use the newest code in the requesting tab. After five failed attempts request a fresh code. |
+| My hero disappeared | Check **Continue** for offline heroes and **Play solo online** for online heroes. Use the original email, browser profile and game address. A local IP and the public site have different offline saves. |
+| My account is playing elsewhere | Finish and close the other game. If the other device crashed, wait 45 seconds after its last successful save and reopen the online menu. |
+| I see no host button | Use a desktop with a mouse or trackpad. Mobile and tablet browsers only offer solo and joining. A touch-first computer may also be classified as mobile. |
+| I cannot see a friend’s game | Check that both players chose the same multiplayer mode. Ask for the code. Hidden, full, locked or expired rooms are absent from the list. |
+| Choppy motion or disconnects | Keep the host in the foreground. Open the badge to check the connection. A direct connection can reduce delay. If a network blocks it, reconnect with **Always use the relay**. |
+| Party closed | Check that the host’s tab is open. Rejoin by code if the party still exists. Ask for a new invite if the host started another party. |
+| Backup will not open | Check the original passphrase and file. Keep the original copy. An unsuccessful import leaves your roster alone. |
+
+For a report, include the browser, device, time, game mode, connection type and exact message. Keep email codes, invitations, passwords, passphrases, save files and captured network requests private.
+
+## Privacy and fair play
+
+[The multiplayer service](https://velscour.com/multiplayer/) handles email, saves, invitations, public listings and the HTTPS relay. Party members see your character name and class. Direct WebRTC can reveal network addresses to the other endpoint. Choose **Always use the relay** before hosting or joining to keep your address private from the other players. The service still receives your connection. Relay traffic may add delay.
+
+The host controls combat. The service checks save ownership and limits implausible progress. A modified client or host can still falsify gameplay. Treat this as cooperative play with people you trust.
+
+## For people working on the game
+
+| I need to… | Read |
+| --- | --- |
+| Deploy, recover player data or troubleshoot mail on IONOS | [Operations and recovery](online/OPERATIONS.md) |
+| Understand sign-in, character separation, backup format or conflicts | [Accounts and saves](online/SAVES.md) |
+| Change networking, party rules, guest rewards or performance | [Party simulation and networking](online/NETWORK.md) |
+| Check a request, response, size limit or error | [HTTP API reference](online/API.md) |
+| Test a release without using real accounts or sending mail | [Test and release plan](online/TESTING.md) |
+| Find the two files that belong on IONOS | [Service source and deployment boundary](../tools/online/README.md) |

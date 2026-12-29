@@ -5,6 +5,9 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | Folder | What lives there |
 |---|---|
 | `src/main.js` | the app: title, hall of heroes, loop, saves (`localStorage`, key `velscour2.1`) |
+| `src/lan` | [Party simulation, WebRTC, relay and snapshot layout](online/NETWORK.md). The desktop hosts both local and online parties. |
+| `src/ui/account.js`, `roster.js`, `vault.js` | [Account and device rosters](online/SAVES.md), save retries, offline backup format and restore rules |
+| `tools/online` | [IONOS service](../tools/online/README.md) and [HTTP API](online/API.md). The PHP backend deploys separately from the game. |
 | `src/core` | `glb.js` loader (it also sets the ankles of a hero's suit into its boots: `ankles`), `math.js` (seeded random, noise, quaternions), `outfit.js` dressing, `measure.js` how much room somebody takes up in the picture |
 | `src/render` | `stage.js` renderer, camera and quality · `surface.js` the one material everything solid uses · `lights.js` light grid · `gore.js` blood map · `post.js` fog, bloom, grade · `fx.js` sprites, marks, beams, trails · `forms.js` + `shapes.js` solid spell parts |
 | `src/anim` | `rig.js` procedural rig · `heroes.js`, `creatures.js` body language · `beast.js` the rig of animals, `beasts.js`, `oddbeasts.js` the animals, `servants.js` the walking servants · `arms.js` what is in the hands |

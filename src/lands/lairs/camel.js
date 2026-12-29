@@ -63,7 +63,7 @@ export class Button extends Lair {
     [['walkies', .9], ['jumps', .7], ['digs', .7], ['nose', .8], ['shake', .8], ['roll', .8], ['bring', .6]],
     [['storm', .7], ['jumps', .5], ['nose', .8], ['roll', .6], ['bring', .5], ['storm', .6], ['digs', .5], ['nose', .7]],
   ];
-  static SAYS = { up: 'You came back! I stayed!', jumps: 'Up! Up! Up!', nose: 'My nose! My nose!', bring: 'I brought you something!', shake: 'So much sand in me!', roll: 'Watch! I can roll!', walkies: 'Run with me!', digs: 'Wait! There is more!', storm: 'Behind me! Get behind me!', turn1: 'I kept it safe! I lay on it!', turn2: 'The wind! I know this wind!' };
+  static SAYS = { up: 'You\'re back! Look! I stayed!', jumps: 'Up! Up! Up!', nose: 'My nose! My nose!', bring: 'Look what I fetched!', shake: 'I\'ve got sand in both humps!', roll: 'Watch me roll over!', walkies: 'Run with me!', digs: 'Wait! I buried more!', storm: 'Behind me! Get behind me!', turn1: 'Kept it safe! Sat on it!', turn2: 'That wind! It\'s back!' };
   static GIFT = { slot: 'chest', name: 'The Saddle Nobody Took Off', tale: 'Two humps of somebody else\'s luggage. He carried it for a thousand years, so as not to be any trouble.' };
   begin() {
     const L = this.L; this.carts = []; this.stake = { ...L.place(2.6, -1.6), y: 2.05 }; this.stake.p = this.prop(POST, this.stake.x, this.stake.z, { stays: 1, yaw: .3 }); this.stake.shut = this.close((x, z) => hyp(x - this.stake.x, z - this.stake.z) < .7);
@@ -96,7 +96,7 @@ export class Button extends Lair {
     yield* this.walk(h.x, h.z, 6, { near: 8.4, most: 2.4 }); yield* this.turnTo(h.x, h.z, .3); const a = f.yaw, L = 9.6, x = f.x + S(a) * L, z = f.z + C(a) * L; this.lane(f.x + S(a) * 1.5, f.z + C(a) * 1.5, x, z, 1.9, .95); this.clip('nosed'); yield .95; this.hitLane(f.x, f.z, x, z, 1.9, 1.35, { knock: 7, stun: .6, out: 1 }); let n = f.body.at('head', this.G.va); this.thump(n.x, n.z, 1.8, .8);
     let rub = false, t = 0; const P = this.press({ x: n.x, z: n.z, y: 1, r: 2.5, name: 'his nose', want: () => true, on: () => { rub = true; } }); yield (dt) => { t += dt; const q = f.body.at('head', this.G.va); P.x = q.x; P.z = q.z; return rub || t > 2.7; }; this.unpress(P);
     if (!rub) { f.body.rig.stop(.35); yield .5; return; }
-    this.say('There! Oh, there! There!'); f.hexes.amp = { a: 40, t: 4.3 }; this.clip('bliss', { fade: .2 }); this.G.after(.6, () => this.thump(f.x, f.z, 3.2, .7)); let e = 0; t = 0; yield (dt) => { t += dt; if ((e -= dt) < 0) { e = .22; this.G.fx.p.burst(f.x, 1.6, f.z, { n: 4, up: 1.6, v: [.6, 2], r: 1.8, s: [.12, .24], s1: .04, c: [1.6, 1.0, .35], life: [.7, 1.3], t: T.mote }); } return t > 4.2; }; yield .5;
+    this.say('There! Yes! Other nostril!'); f.hexes.amp = { a: 40, t: 4.3 }; this.clip('bliss', { fade: .2 }); this.G.after(.6, () => this.thump(f.x, f.z, 3.2, .7)); let e = 0; t = 0; yield (dt) => { t += dt; if ((e -= dt) < 0) { e = .22; this.G.fx.p.burst(f.x, 1.6, f.z, { n: 4, up: 1.6, v: [.6, 2], r: 1.8, s: [.12, .24], s1: .04, c: [1.6, 1.0, .35], life: [.7, 1.3], t: T.mote }); } return t > 4.2; }; yield .5;
   }
   // ---- he brings you something
   *bring(f, h) {
@@ -144,7 +144,7 @@ export class Button extends Lair {
   /** The wind that buried the others comes back for him. The post goes, the edge of the valley comes in, and the lamps on the carts burn. */
   *turn2(f) {
     const { G, L } = this, s = this.stake; yield .7; this.light(.52, .82, 2.6); this.blow = .35; G.sound('thunder', L.x, L.z, .7); const E = L.edge.filter((_, i) => i % 9 === 0), D = E.map((e) => this.prop(DUG, e.x + S(e.in) * 2.2, e.z + C(e.in) * 2.2, { y: -2.6, s: rnd(1.25, 1.6), yaw: rnd(0, TAU), stays: 1 })); let t = 0, e = 0, broke = false;
-    yield (dt) => { t += dt; const u = ease(clamp(t / 2.6)); for (const o of D) { o.y = -2.6 * (1 - u); o.set(); } if (t > .9 && !broke) { broke = s.gone = true; this.open(s.shut); this.drop(s.p); G.sound('slam', s.x, s.z, 1, 1.3); G.stage.quake(.5, s.x, s.z); G.fx.p.burst(s.x, 1.4, s.z, { n: 40, up: 3, v: [3, 10], s: [.08, .3], c: [.17, .11, .06], life: [.7, 1.6], t: T.splinter, add: 0, lit: 1, g: 13, land: 3, spin: 9 }); this.say('Oh! It came off!'); } if ((e -= dt) < 0) { e = .2; for (const o of D) if (Math.random() < .4) this.dust(o.x, o.z, 2, 3, SAND); G.sound('gust', L.x, L.z, .5); } return t > 3; };
+    yield (dt) => { t += dt; const u = ease(clamp(t / 2.6)); for (const o of D) { o.y = -2.6 * (1 - u); o.set(); } if (t > .9 && !broke) { broke = s.gone = true; this.open(s.shut); this.drop(s.p); G.sound('slam', s.x, s.z, 1, 1.3); G.stage.quake(.5, s.x, s.z); G.fx.p.burst(s.x, 1.4, s.z, { n: 40, up: 3, v: [3, 10], s: [.08, .3], c: [.17, .11, .06], life: [.7, 1.6], t: T.splinter, add: 0, lit: 1, g: 13, land: 3, spin: 9 }); this.say('Oops! Was that important?'); } if ((e -= dt) < 0) { e = .2; for (const o of D) if (Math.random() < .4) this.dust(o.x, o.z, 2, 3, SAND); G.sound('gust', L.x, L.z, .5); } return t > 3; };
     this.close((x, z) => L.inside(x, z) < 4.4); for (const c of this.carts.slice()) if (L.inside(c.x, c.z) < 3.4) this.gone9(c); while (this.carts.length < 4) { const p = this.inside(L.x + rnd(-9, 9), L.z + rnd(-9, 9), 7); this.cart(p.x, p.z, rnd(0, TAU)); } for (const c of this.carts) this.wick(c); const p = this.inside(f.x, f.z, 6); f.x = p.x; f.z = p.z; yield .3;
   }
   /** Sand in the air, always the same way, as long as it blows. */

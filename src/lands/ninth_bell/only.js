@@ -6,7 +6,7 @@ import { shard, shardCost } from '../../game/trade.js';
 import { goldOf } from '../../data/scale.js';
 import { M } from '../../render/fx.js';
 const rnd = (a, b) => a + Math.random() * (b - a), hyp = Math.hypot, TURN = .42, HIGH = 9.05, SHOP = 60;
-const SOLD = ['It was round somebody\'s neck. He says he has no neck for it now.', 'After you. No, after you. I have the time.', 'Good evening. Is it still evening?'], ASIDE = ['Do not say his name. He will answer.', 'They always pay. That is more than one can say of the living.', 'Look at his shoes. I made those shoes.', 'One minute. Be polite.'], BACK = ['Give our love to nobody.', 'Same time tonight.', 'It was very dry. Thank you.'];
+const SOLD = ['Used to hang round my neck. Lost the neck.', 'Pleasure doing business. Mind the barnacles.', 'Got that off a duke. Bit of him still on it.'], ASIDE = ['Don\'t call his name. He\'ll think you want him back.', 'They pay on time. Wish the living did.', 'I made those shoes. Buried him in them myself.', 'Give them a minute. It\'s a long climb.'], BACK = ['Tell my wife I got the socks.', 'Back at the ninth bell. Save us a place.', 'Lovely to dry out a bit. Thanks for having us.'];
 export class Leave {
   constructor(G) {
     this.G = G; this.a = rnd(0, 6); this.wait = rnd(12, 16); this.n = 0; this.no = (e) => this.tapped(e); addEventListener('pointerdown', this.no); this.mid = G.A.town.middle; this.L = [...G.stage.lights.all].filter((l) => l.turn); if (this.mid) this.beam();
@@ -31,7 +31,7 @@ export class Leave {
   deal(asked) {
     const G = this.G, s = G.hero.save, k = this.k, p = k.seller, price = Math.max(1, Math.round(shardCost(s, { r: 2 }) * .5)); s.shards ||= []; k.sold = true; p.shopping = 3; p.greet = 30;
     if (s.gold >= price * (asked ? 1 : 2.5) && s.shards.length < 24) { s.gold -= price; const q = shard(G.rnd, s.cls, 2); s.shards.push(q); G.float(p.x, 2.1, p.z, `${q.name}, ${price} gold`, '#8fe8b8', 15); this.sold = (this.sold || 0) + 1; G.town.say(p, SOLD[this.n % SOLD.length]); G.hero.refresh?.(); }
-    else { const n = Math.max(1, Math.round(goldOf(s.lvl) * rnd(1, 2))); s.gold += n; this.gave = (this.gave || 0) + n; G.float(p.x, 2.1, p.z, `A wet coin: ${n}`, '#8fe8b8', 14); G.town.say(p, 'Good evening. You dropped this. It was some time ago.'); } G.sound('quaycoin', p.x, p.z, .9);
+    else { const n = Math.max(1, Math.round(goldOf(s.lvl) * rnd(1, 2))); s.gold += n; this.gave = (this.gave || 0) + n; G.float(p.x, 2.1, p.z, `A wet coin: ${n}`, '#8fe8b8', 14); G.town.say(p, 'Here. You dropped this. Took me years to find it.'); } G.sound('quaycoin', p.x, p.z, .9);
   }
   update(dt) {
     const G = this.G, W = G.town, h = G.hero, m = this.mid; if (!W) return; this.a = (this.a + dt * TURN) % (Math.PI * 2); if (this.B) this.B.rotation.y = this.a; if (m) for (const l of this.L) { l.x = m.x + Math.sin(this.a) * l.turn; l.z = m.z + Math.cos(this.a) * l.turn; }

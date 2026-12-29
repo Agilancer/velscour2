@@ -47,15 +47,15 @@ The game does not say this aloud. It lets a cooper say that she could do Wednesd
 
 ## 4. The end
 
-You stand before the chair. He says: *"You will have had a long climb. Sit."* You have said the words once. You may say them again.
+At the chair he says, *"Long climb, wasn't it? Come and sit down."* Show him the roster or sit. If you sit, the first letter comes from a child whose granny coughs all night. The pen moves on its own. Pip's clause lets you stand up again. Both paths lead to the same fight.
 
-You do not, and nobody else does either. **They come up the chains.** Everybody whose name is on Captain Vane's tablecloth: each to the chain of their own land, for an hour each, with sandwiches. Homunculus carries his anvil up a hundred floors, because Gertrude has outlasted three kings and somebody has to sit with the captain. The chair is not needed any more. He is standing in front of it, on his own legs, for the first time in a thousand years, and has lost his balance.
+**They come up the chains.** Each person on Captain Vane's tablecloth takes an hour at their own chain. They bring sandwiches. Homunculus carries his anvil up a hundred floors. Velscour has been up once before, when Averil sat in his place. This time the chair stays empty.
 
 He looks at the tablecloth. He reads it, all of it. He finds the row with nothing in it.
 
 > **"I would have done Thursdays."**
 
-That is his last line. Lisandra lays the coat over him. She has carried it for a thousand years, and says that he will be cold.
+That is his last line here. Lisandra reminds him about breakfast and tucks his coat around him. Leave the gap on the roster until the ink turns up after the player's first Thursday watch.
 
 **What must carry it.** From the first hour on, everybody who puts their name down says when they can: *Nights, I do not sleep. Before breakfast. Wednesdays, if it is dry.* **Nobody can ever do Thursdays.** It is a running joke for a hundred quests, and Vane worries about it. In the second to last hour one reads the first letter he wrote: *A Thursday would do.* Nobody in the game remarks on it.
 
@@ -92,6 +92,8 @@ What they let slip, and nothing plainer: the well could be heard · Garrick had 
 ## 6. The people who carry it
 
 Every one of them: a voice nobody else has, a want, a lie, and what they put on the tablecloth.
+
+**Gribb** operates Velscour's projection lens from offstage, as in Vesperwrithe. The fourth buckle gives him a way to talk to the exile. He takes every request seriously, including the ridiculous ones. He calls Velscour *my lord*. He notices the missing letter before the hero does. By supper, somebody finally thinks to ask if he has eaten.
 
 **Captain Roderick Vane** (the Hollow, `npc_captain`). His regiment held a keep for four days; the relief that came was a letter. Has pins, crumbs, a tablecloth with a map on it. Speaks in short reports about unbearable things. *Wants* a hundred names, for the watch. *Lies:* says that it is the town watch. He held the hat. *"I need a hundred men. I have you and a tablecloth."* It is he who understands it in the end, because he is the only one who has ever waited for relief himself. *Down for:* whatever is left.
 
@@ -201,7 +203,7 @@ Nobody in a town knows this column. It comes together on the tablecloth in chapt
 - **At most one quest in four has to do with the letters.** The others are people's own troubles. A world in which everything belongs to the plot is a small one.
 - **A choice has two right answers or two wrong ones**, is asked by somebody who will have to live with it, and comes back later in a person, not in a number. (The one who only watches gets the usual answer; it is never the cruel one, and never the best paid.)
 - **What one did can be seen.** Whoever was brought home stands in the town. Whoever was not has a candle.
-- **The hero says little and never jokes.** What they say on a button is what they do. They are *you*, *hero*, *the exile*; never *he* or *she*. They are twenty different people and any of them has said those words.
+- **The hero is direct.** Some people get a dry answer and some get a little kindness. Give them time to answer back. The name on the save is the one the hero goes by now. Their old name is what the altar took. Use *you*, *hero* or *the exile* for any of the twenty heroes.
 - **Children** are never foes, never hurt, never used to frighten. They may be sad, and right.
 - **Comedy and grief come out of the same line.** If a scene has only one of the two, it wants another pass.
 
@@ -223,4 +225,4 @@ Nobody in a town knows this column. It comes together on the tablecloth in chapt
 
 ## 11. Not to be done
 
-No chosen one, no prophecy, no secret bloodline. No villain who explains himself. No *it was all a dream*, no *you were the monster*. Nobody forgives the Hollow in a speech; one goes to supper there. No quest whose joke is that it is a stupid quest. No names from other games. No word of what is behind the door except that it knocks.
+No chosen one, no prophecy, no secret bloodline. No villain who explains himself. No *it was all a dream*, no *you were the monster*. Nobody forgives the Hollow in a speech; one goes to supper there. No quest whose joke is that it is a stupid quest. Gribb is the returning voice from Vesperwrithe. No word of what is behind the door except that it knocks.

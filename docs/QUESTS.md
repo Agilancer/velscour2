@@ -73,6 +73,10 @@ export const QUESTS = [
 
 ### Steps
 
+A step without `at` inherits the previous step's location. Set `at: 'herrington_hollow'` on the first line of business back in town. The final `home: true` adds a visit to the giver after all scripted steps. It cannot move earlier conversations home.
+
+A third entry in a spoken tuple is an animation key. Give the next sentence its own line, even if the speaker has just finished an action. Use `speakerName` for the caption so an offstage voice like Gribb can speak without spawning a character.
+
 Every step has `do` (what), `at` (where: the id of an area or a town; a list means the first of them that can be played; `'here'` the place it was given in, which is the default) and `label` (• what the tracker says, at most 44 letters, `{n}` of `{of}`). Any step may have `on: [lines]` (said when it begins there), `then: [lines]` (when it is done; the hero's own thoughts are `['hero', …]`, a thing that was found is described with `['it', '…']`), `flag: 'word'`.
 `where` in an area: `'gate'` (where one comes in), `'way'` (a room one crosses anyway), `'side'` (off the road), `'far'` (shortly before the guardian), `'end'` (when he is dead). In a town also `'house'`: before the door of the last cottage, always the same one. Everywhere `'here'`: beside the hero, where the step before was done (what falls off somebody, the second and third thing of one heap; without it the things of one step lie in different rooms). `what: 'none'`: there is nothing to be seen that is not there already, only the mark on the floor.
 
@@ -127,6 +131,8 @@ Every step that is fought has a second, harder reading for whoever has a hand on
 - **The book** (key J): what is open, the tablecloth, the letters, the finished tales with one sentence each about what became of them.
 
 ## 7. When is a quest done
+
+Run `node tools/tests/dialogue.js` to check the buckle scene and the layout of the offers and choices. Regenerate the reading copies with `node tools/quests/script.mjs`, then verify them with `node tools/quests/script.mjs check=1`.
 
 - [ ] Somebody wants something, out loud, in the first line, and is doing something meanwhile
 - [ ] One cannot guess the end from the offer

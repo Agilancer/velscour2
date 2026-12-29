@@ -48,7 +48,7 @@ export class HundredLegs extends Seated {
     [['cross', 1.0], ['elbows', .7], ['pudding', .9], ['drips', .7], ['draught', 1.4], ['step', .9]],
     [['pudding', .8], ['cross', .7], ['draught', 1.3], ['drips', .5], ['step', .8], ['elbows', .5]],
   ];
-  static SAYS = { up: 'Is that you? You are late.', lunge: 'Supper is ready.', pudding: 'There is pudding.', elbows: 'Elbows off the table.', step: 'Mind the step.', drips: 'It is dripping again.', cross: 'I will just go round.', draught: 'Shut the door. There is a draught.', bell: 'Somebody at the door.', turn1: 'Come in, come in.', turn2: 'I will clear the table.' };
+  static SAYS = { up: 'That you, love? You\'re late.', lunge: 'Supper\'s ready!', pudding: 'Room for pudding?', elbows: 'Elbows off the table.', step: 'Mind your feet, love.', drips: 'Get a bucket. It\'s dripping again.', cross: 'I\'ll squeeze past you.', draught: 'Shut that door. There\'s a draught.', bell: 'Would you get the door?', turn1: 'Come in! Wipe your boots!', turn2: 'I\'ll clear the table tonight.' };
   static GIFT = { slot: 'chest', name: 'Thirty Years of Curtains', tale: 'Gingham, hemmed by hand. They were hung in the mouth of something, and it learnt to draw them.' };
   begin() {
     super.begin(); const L = this.L, eye = Math.PI / 4; Object.assign(this, { W: { x: L.x, z: L.z, r: ROOM + 2.6 }, seat9: Math.atan2(...((p) => [p.x - L.x, p.z - L.z])(L.place(0, 10))), far: FAR, mine9: false, phase: 0, rush: 0, lift: 0, down9: 0, folded: 1, fold: new Float32Array(NW).fill(1), gap: 1, dim: [], track: null, floor: ROOM }); this.gate = Math.atan2(L.mouth.x - L.x, L.mouth.z - L.z);

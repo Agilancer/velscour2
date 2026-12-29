@@ -48,7 +48,7 @@ export class BootTree extends Seated {
     [['everybody', 1.0], ['together', .9], ['left', .8], ['yours', .9], ['kick', .8], ['everybody', .9], ['follow', .9]],
     [['cold', .8], ['together', .8], ['everybody', .9], ['follow', .8], ['cold', .8], ['left', .7]],
   ];
-  static SAYS = { up: 'Nice boots. Are you still using them?', left: 'Left. Left. Left. Left.', kick: 'This one was a dancer.', yours: 'Which of these was yours?', follow: 'Follow the light. Everybody does.', everybody: 'Everybody walk!', together: 'Watch. All of them at once.', cold: 'My feet are cold.', ow: 'My shin! Whose shin was that?', turn1: 'Oh. Some of you are still in.', turn2: 'They pinch. Off with them.' };
+  static SAYS = { up: 'Nice boots. Are you still using them?', left: 'Left. Left. Left. Left.', kick: 'Watch this foot. She used to dance.', yours: 'Any of these yours?', follow: 'Follow my light. Everybody does.', everybody: 'Everybody walk!', together: 'All four hundred feet off the ground!', cold: 'My toes are freezing!', ow: 'My shin! Whose shin was that?', turn1: 'Oh! Some of you are still in there.', turn2: 'That\'s it. These boots are coming off.' };
   static GIFT = { slot: 'boots', name: 'A Pair, More or Less', tale: 'Both are left. The two owners never met. They would not have got on.' };
   begin() {
     super.begin(); const L = this.L, p = this.at0 = L.place(...BootTree.SEAT); this.loose = []; this.ringed = 0; this.shed = 0; this.gait = { t: 0 };

@@ -65,7 +65,7 @@ export class Kaldurra extends Seated {
     [['claw', .9], ['sweep', 1.3], ['bite', .8], ['tail', .8], ['pulse', 1.0], ['turns', 1.1], ['fire', 1.0]],
     [['claws', .9], ['fire', 1.0], ['tail', .6], ['bite', .6], ['pulse', .8], ['sweep', 1.1], ['claw', .6]],
   ];
-  static SAYS = { up: 'You smell of onions.', bite: 'One mouthful.', claw: 'Hands off.', claws: 'Do not look at it.', fire: 'I will keep it warm.', sweep: 'Warm on every side.', turns: 'It must be turned.', turned: 'Slowly. Yes. Like that.', lidded: 'Is it whole? Is it whole?', tail: 'Mind my tail.', pulse: 'Can you hear it?', turn1: 'Under my wing. Both of you.', turn2: 'What have I done.' };
+  static SAYS = { up: 'You smell of onions.', bite: 'Just one mouthful.', claw: 'Get your hands off!', claws: 'Don\'t even look at it!', fire: 'I\'ll keep you warm, little one.', sweep: 'A little heat on this side.', turns: 'Help me turn the egg.', turned: 'Gently. That\'s it.', lidded: 'Is the shell still whole?', tail: 'Mind my tail.', pulse: 'Can you hear that heartbeat?', turn1: 'Under my wing. Both of you.', turn2: 'Oh, what have I done?' };
   static GIFT = { slot: 'chest', name: 'The Warm Side', tale: 'One scale, from where the egg lay. She kept the draught off it for a thousand years.' };
 
   begin() {

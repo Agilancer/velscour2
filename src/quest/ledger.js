@@ -54,5 +54,7 @@ const TITLE = { npc_weapons: 'Garrick Ironhand', npc_armor: 'Stevie the Stronger
 /** What towns know of their people; live/folk.js and the lands put them in here when a town is built. */
 export const TOWNSMEN = { herrington_hollow: TITLE };
 export const nameOf = (id, at) => (typeof id !== 'string' ? '' : id === 'hero' ? 'One' : BOOK.PEOPLE[id]?.name || TOWNSMEN[at]?.[id] || Object.values(TOWNSMEN).map((T) => T[id]).find(Boolean) || id.replace(/^(npc|folk)_/, '').replace(/^./, (c) => c.toUpperCase()).replace(/_/g, ' '));
+// Use full names for voices. On the watch roster Velscour signs only 'V.'.
+export const speakerName = (id, at) => (id === 'it' ? '' : id === 'hero' ? 'You' : id === 'velscour' ? 'Lord Velscour' : nameOf(id, at));
 /** The words of a line with what stands in curly brackets put in. */
 export const fill = (t, W) => t.replace(/\{(\w+)\}/g, (_, k) => W[k] ?? '');

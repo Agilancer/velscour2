@@ -8,7 +8,7 @@ const WAIST = [0, 19.4], LOW = -6.1;
 export const OMEGA = {
   kind: 'velscour_omega', called: 'omega', SEAT: WAIST, HIGH: LOW, TALL: 9, AT: [.66, .36], EYE: [1.52, 1.56, 1.60], LEAN: .5, UP: 3.8, SAID: 1.1, FIRST: .8, BLOW: 1.1, LASTS: 84, PITCH: .52, AIM: [3.4, 1], MID: [.56, .34], OUT: [.30, .45], R9: 5.2, pinned: true, NEEDS: ['velscour_omega', 'throne_rib', 'throne_bowl'],
   SONG: [[['hand', 1.1], ['sweep', 1.1], ['breath', 1.2], ['hand', .9]], [['hands', 1.0], ['loose', 1.0], ['breath', 1.0], ['sweep', .8], ['hand', .8]], [['finale', 1.0], ['hands', .9], ['breath', .9], ['finale', .9], ['sweep', .7], ['loose', .8]]],
-  SAYS: { up: 'Do hurry. I have my hands full.', hand: 'One moment.', hands: 'Two moments.', sweep: 'Mind your heads.', breath: 'Do not listen to it.', loose: 'They used to hold me up, those.', turn1: 'It has got used to me.', again: 'You were gone. It noticed.' },
+  SAYS: { up: 'Hurry! I can\'t hold it much longer.', hand: 'Give me a hand.', hands: 'Better make it two.', sweep: 'Heads down!', breath: 'Shut your ears!', loose: 'Those chains used to hold me up.', turn1: 'It knows my voice.', again: 'You left. It noticed.' },
   at() { return at(clamp(back(this.G.hero.x, this.G.hero.z).u, -4, 4), CHAIR - 4.6); },
   play: {
     *hand(f, h, n = 1) { const { G } = this; for (let i = 0; i < n; i++) { const x = h.x, z = h.z; this.clip(i % 2 ? 'o_left' : 'o_right'); this.gate.to = this.ajar + .06 * (i + 1); this.round(x, z, 3.9, 1.15); yield 1.15; G.sound('slam', x, z, 1, .6); G.stage.quake(.8, x, z); this.hit(x, z, 3.9, 1.15, { knock: 10 }); this.dust(x, z, 3, 16, [.10, .08, .09], 1.3); G.vfx.nova(x, z, 4, 'blood', .8); } yield .35; this.gate.to = this.ajar; yield .3; },
@@ -29,6 +29,6 @@ export const OMEGA = {
   halt() { this.tide9(26); },
   reset() { this.fin9 = null; this.key.to = .55; this.gate.to = this.ajar; this.reseat(); },
   /** The door, from this side. */
-  fight() { const p = at(4.6, CHAIR - 1.9); this.press({ id: 'door', ...p, y: 1.4, r: 1.9, want: () => this.k > 0 && this.gate.open > this.ajar + .02, on: () => { const { G, f } = this; this.log['gave him a hand'] = (this.log['gave him a hand'] || 0) + 1; this.gate.to = this.ajar * .5; this.helped(6); G.sound('throne_lock', p.x, p.z, 1); G.stage.quake(.4, p.x, p.z); this.deed = null; this.clip('o_look'); this.say('You are helping. Why are you helping?'); this.rest = 3.6; G.afflict(f, 'amp', 60, 3.6); } }); },
+  fight() { const p = at(4.6, CHAIR - 1.9); this.press({ id: 'door', ...p, y: 1.4, r: 1.9, want: () => this.k > 0 && this.gate.open > this.ajar + .02, on: () => { const { G, f } = this; this.log['gave him a hand'] = (this.log['gave him a hand'] || 0) + 1; this.gate.to = this.ajar * .5; this.helped(6); G.sound('throne_lock', p.x, p.z, 1); G.stage.quake(.4, p.x, p.z); this.deed = null; this.clip('o_look'); this.say('You\'re helping me? Why?'); this.rest = 3.6; G.afflict(f, 'amp', 60, 3.6); } }); },
 };
 void FACE;

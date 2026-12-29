@@ -108,7 +108,8 @@ export class Stage {
   look(dt) {
     const C = this.C, t = this.t, k = this.shake * this.shake, f = this.aim; this.at.lerp(f, 1 - Math.exp(-7 * dt)); this.shake = Math.max(0, this.shake - dt * 1.7); this.punch *= Math.exp(-6 * dt); const d = this.dist * this.zoom * (1 - this.punch * .06), cp = Math.cos(this.pitch), sx = wob(t * 31) * k * .55, sy = wob(t * 37 + 9) * k * .55, a = this.at;
     if (LIFT.on || this.rise) { const up = LIFT.at(a.x, a.z); this.rise = this.was.distanceToSquared(a) > 60 || !LIFT.on ? up : lerp(this.rise, up, 1 - Math.exp(-9 * dt)); } this.was.copy(a); const h = this.rise; UP.uUp.value.w = h;      // the eye goes up the stairs with whoever it follows
-    C.position.set(a.x + Math.sin(this.yaw) * cp * d + sx, a.y + h + Math.sin(this.pitch) * d + sy, a.z + Math.cos(this.yaw) * cp * d + sx * .5); C.lookAt(a.x + sx * .6, a.y + h + .9 + sy * .6, a.z); const J = this.rock; if (J) { C.position.x += J.x; C.position.y += J.y; C.rotateZ(J.r); } C.updateMatrixWorld(); WORLD.uEye.value.copy(C.position); WORLD.uEye.value.y -= h;
+    const yaw = this.yaw + (this.orbit || 0);
+    C.position.set(a.x + Math.sin(yaw) * cp * d + sx, a.y + h + Math.sin(this.pitch) * d + sy, a.z + Math.cos(yaw) * cp * d + sx * .5); C.lookAt(a.x + sx * .6, a.y + h + .9 + sy * .6, a.z); const J = this.rock; if (J) { C.position.x += J.x; C.position.y += J.y; C.rotateZ(J.r); } C.updateMatrixWorld(); WORLD.uEye.value.copy(C.position); WORLD.uEye.value.y -= h;
     this.sight.look(C, this.moonDir); this.sight.fit(this.moon, C, this.moonDir, a, h, LIFT.on ? LIFT.near(a.x, a.z) : null);
   }
   /** Move every light, stain and spark on by dt, without drawing. */

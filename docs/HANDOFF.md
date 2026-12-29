@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**Conversations and hub returns, 28 December.** The camera in `src/render/conversation.js` frames a shopkeeper beside or above the panel and follows both speakers in live dialogue. A separate orbit keeps the compass stable. Moving away releases the camera. The crowd fades out with it. `Quests.collectHub` takes every eligible town quest once on a live return, then checks again on progress. The opening walk through Herrington Hollow still teaches acceptance. See [QUESTS.md](QUESTS.md).
+
 **Character outlines, 28 December.** Settings → Outlines → Characters controls the red enemy and green friendly silhouettes on all quality levels. Each group keeps its own visibility choice when Characters is switched off. Loot and vermin have independent controls.
 
 **Loot and movement, 28 December.** In manual play and Auto, a tap on a breakable or critter clears the old floor target. The hero walks only for drops. Auto finishes an opened chest, including the Maw choice and any bonus item, before the next errand or portal. A new movement or attack command takes over.
@@ -450,6 +452,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Conversation coverage.** Checked the Hollow in Chromium at 390×844, 844×390 and 1280×720. A physical phone and every possible stall arrangement remain untested. Auto listens to each new request, so busy returns can take longer than the old two-quest visits.
+
 **Older outline settings.** The previous menu stored every row together. An exact match for either former default preset is indistinguishable from choosing those same values by hand. Both presets get the new character defaults. Custom combinations and the loot and vermin rows carry over.
 
 **Chest access.** The pickup tests start at an opened chest. The existing approach limit for walking to a closed chest is separate. A reward that lands in an inaccessible pocket is drawn to the hero if navigation fails.
@@ -590,6 +594,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+- **28 December 2026, conversations.** Run `node tools/tests/conversations.mjs` for town eligibility, repeat visits, follow-ups, control changes, camera and sound. Also run `node tools/tests/autoplay.mjs` and `node tools/tests/dialogue.js`. A Chromium run in Herrington Hollow with shortened line timers picked up seven offers, unlocked and took an eighth, visited the alchemist and reached the portal.
 
 - **28 December 2026, character outlines.** Run `node tools/tests/outlines.js` and `node tools/tests/outlines.js gpu=webgpu q=mid` to check the colours, the edge between two overlapping enemies, a multi-piece hero and the off switch. The shader pairs live in `src/render/` and `src/render/gpu/`.
 

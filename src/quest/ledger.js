@@ -7,7 +7,7 @@ import { cost } from '../game/trade.js';
 
 /** Saves from before there were quests get an empty book. */
 export function tales(s) { const t = (s.tales ||= {}); t.open ||= {}; t.done ||= {}; t.flag ||= {}; t.names ||= []; t.post ||= []; t.letters ||= []; t.met ||= {}; t.n ||= 0; return t; }
-export const MOST = 9;                                                                          // so many promises at a time; the long line and what is already half done do not count
+export const MOST = 9;                                                                          // limit on taking side quests on the road. Towns always have room in the book
 const list = (v) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 
 // ------------------------------------------------------------------------------------------- the row of steps
@@ -27,7 +27,7 @@ export const past = (t, id) => { const q = BOOK.Q[id]; return !!t.done[id] || !q
 export function meets(s, n = {}) { const t = tales(s), F = fallen(s); return (s.lvl || 1) >= (n.lvl || 0) && list(n.done).every((k) => t.done[k]) && list(n.after).every((k) => past(t, k)) && list(n.flag).every((k) => t.flag[k]) && !list(n.not).some((k) => t.flag[k] || t.done[k]) && list(n.felled).every((k) => (F[k] || 0) > 0) && (n.names || 0) <= t.names.length; }
 export const isOpen = (s, id) => !!tales(s).open[id], isDone = (s, id) => !!tales(s).done[id];
 /** What can be had here now, the long line first. */
-export function offers(s, area) { const t = tales(s), full = Object.keys(t.open).filter((k) => BOOK.Q[k] && !BOOK.Q[k].long).length >= MOST; return Object.values(BOOK.Q).filter((q) => atOf(q) === area && !t.open[q.id] && !t.done[q.id] && (q.long || !full) && playable(q) && meets(s, q.need)).sort((a, b) => (b.long ? 1 : 0) - (a.long ? 1 : 0)); }
+export function offers(s, area) { const t = tales(s), full = !PLACES[area]?.town && Object.keys(t.open).filter((k) => BOOK.Q[k] && !BOOK.Q[k].long).length >= MOST; return Object.values(BOOK.Q).filter((q) => atOf(q) === area && !t.open[q.id] && !t.done[q.id] && (q.long || !full) && playable(q) && meets(s, q.need)).sort((a, b) => (b.long ? 1 : 0) - (a.long ? 1 : 0)); }
 
 // ------------------------------------------------------------------------------------------- the course of it
 export function take(s, q) { const t = tales(s); t.open[q.id] = { i: 0, n: 0, at: t.n }; t.track ||= q.id; if (q.long) t.track = q.id; return t.open[q.id]; }

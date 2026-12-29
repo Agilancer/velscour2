@@ -37,3 +37,9 @@
 @media (orientation: portrait) { .sticks .speech, .sticks .scroll:not(.in9) { bottom: calc(var(--u) * 5.22 + 10px + var(--sb)); } }
 @media (orientation: landscape) and (max-height: 520px) { .sticks .speech { bottom: calc(var(--u) * 2.35 + 24px + var(--sb)); } }
 /* the panel is always in the page, only hidden: without the :not nobody would ever be seen to speak */ #ui:has(.panel:not([hidden])) .speech, #ui:has(.panel:not([hidden])) .paid { opacity: 0; pointer-events: none; }
+
+/* Let the two faces and the current line lead. The map, inventory and
+   controls are still usable throughout a live conversation. */
+#ui.conversation .track, #ui.conversation .aim, #ui.conversation .feed { visibility: hidden; }
+#ui.conversation .mini, #ui.conversation .tl { opacity: .45; }
+#ui.conversation .mini:hover, #ui.conversation .mini:focus-visible { opacity: 1; }

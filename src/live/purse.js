@@ -1,5 +1,5 @@
 // What comes out of broken things and flies into the bag by itself: up in a short arc, a moment in the air so that one sees what it is, and then to the hero. Real things, small ones:
-// coins, nails, a lump of wax, a lock of hair, a shard, or the very piece of gear. Nothing has to be fetched, nothing is lost: what is in the air when a place is left is in the bag.
+// coins, nails, a lump of wax, a lock of hair, a shard, or the very piece of gear. Tapped spoils wait within reach for the final flight; what is in the air when a place is left is in the bag.
 import * as THREE from 'three';
 import { surface } from '../render/surface.js';
 import { T } from '../render/fx.js';
@@ -27,15 +27,21 @@ const TINT = { nails: [.9, .8, .6], resin: [2.4, 1, .2], hair: [2.2, 1.8, .8], w
 export class Purse {
   constructor(W) { this.W = W; this.G = W.G; this.all = []; this.news = {}; this.newsT = 0; }
   /** it: { gold } | { flask } | { goods, n } | { gem: rank } | { gear: least rarity }, from a place in the world. */
-  fly(it, x, y, z) {
-    const G = this.G, h = G.hero; if (this.all.length > 40) return this.take({ it, x, y, z }); const o = { it, x, y, z, vx: rnd(-1.1, 1.1), vy: rnd(3.0, 4.2), vz: rnd(-1.1, 1.1), t: 0, w: rnd(.42, .75), a: rnd(0, 6), spin: rnd(3, 7), g: null }; this.all.push(o); const show = (m, k = 1) => { if (o.gone) return; o.g = new THREE.Group(); o.g.add(m); o.k = k; o.g.scale.setScalar(.01); G.stage.S.add(o.g); };
+  fly(it, x, y, z, batch) {
+    const G = this.G, h = G.hero; if (this.all.length > 40) return this.take({ it, x, y, z }); const o = { it, x, y, z, vx: rnd(-1.1, 1.1), vy: rnd(3.0, 4.2), vz: rnd(-1.1, 1.1), t: 0, w: rnd(.42, .75), a: rnd(0, 6), spin: rnd(3, 7), g: null }; this.all.push(o); if (batch) { batch.add(o); o.batch = batch; } const show = (m, k = 1) => { if (o.gone) return; o.g = new THREE.Group(); o.g.add(m); o.k = k; o.g.scale.setScalar(.01); G.stage.S.add(o.g); };
     if (it.gear !== undefined) { it.item = makeItem(G.rnd, { cls: h.save.cls, lvl: G.lvl, find: G.loot.find, min: it.gear }); o.c = RARITY[it.item.q].c; G.loot.figure(it.item).then((g) => g && show(g, .85)).catch(() => {}); if (it.item.q > 2) { o.w = 1.1; G.sound(it.item.q > 3 ? 'legend_drop' : 'rare_drop', x, z, .7); } } else if (it.flask) { o.c = TINT.flask; G.loot.figure({ flask: 1 }).then((g) => g && show(g)).catch(() => {}); } else if (it.gold) { o.c = TINT.gold; show(heapOf(Math.min(12, it.gold)), .55); }
     else { const n = it.gem ? 'gem' : it.goods; o.c = TINT[n]; if (!SHAPES.has(n)) SHAPES.set(n, SHAPE[n]()); MAT ||= surface(new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .15, roughness: .42, flatShading: true, emissive: '#fff', emissiveIntensity: .05 }), {}); const m = new THREE.Mesh(SHAPES.get(n), MAT); m.castShadow = true; show(m, it.gem ? 1.35 + it.gem * .25 : 1.5); if (it.gem) G.sound('chime', x, z, .45, 1.3); } return o;
   }
   update(dt) {
     const G = this.G, h = G.hero, F = G.fx.p; for (let i = this.all.length - 1; i >= 0; i--) {
       const o = this.all[i]; o.t += dt; if (o.t < o.w || !h || h.dead) { o.vy -= 7.4 * dt; o.vx *= Math.exp(-1.8 * dt); o.vz *= Math.exp(-1.8 * dt); if (o.t > o.w * .7) o.vy = Math.max(o.vy, .1); o.x += o.vx * dt; o.y = Math.max(.25, o.y + o.vy * dt); o.z += o.vz * dt; }
-      else { o.home = (o.home || 0) + dt; const v = 5 + o.home * 26, X = h.x - o.x, Y = 1.05 - o.y, Z = h.z - o.z, d = Math.hypot(X, Y, Z); if (d < v * dt + .35) { this.take(o); this.all.splice(i, 1); continue; } const k = v * dt / d; o.x += X * k; o.y += Y * k + Math.max(0, .5 - o.home) * dt * 2; o.z += Z * k; if (R() < dt * 34) F.one({ x: o.x, y: o.y, z: o.z, vy: .15, s: .055, s1: .01, c: o.c, a: .7, life: .32, t: T.mote, weak: true }); }
+      else if (!o.home && o.batch && o.batch === G.loot.taps && !o.recall && Math.hypot(h.x - o.x, h.z - o.z) > 1.35) {
+        // A hand-broken jar keeps its original arc. Settle the reward, then
+        // let the usual flight finish as soon as the hero comes within reach.
+        o.down = true;
+        o.vy -= 12 * dt;
+        o.y = Math.max(.25, o.y + o.vy * dt);
+      } else { o.home = (o.home || 0) + dt; const v = 5 + o.home * 26, X = h.x - o.x, Y = 1.05 - o.y, Z = h.z - o.z, d = Math.hypot(X, Y, Z); if (d < v * dt + .35) { this.take(o); this.all.splice(i, 1); continue; } const k = v * dt / d; o.x += X * k; o.y += Y * k + Math.max(0, .5 - o.home) * dt * 2; o.z += Z * k; if (R() < dt * 34) F.one({ x: o.x, y: o.y, z: o.z, vy: .15, s: .055, s1: .01, c: o.c, a: .7, life: .32, t: T.mote, weak: true }); }
       if (o.g) { const k = o.k * Math.min(1, o.t / .14) * (o.home ? Math.max(.45, 1 - o.home * .8) : 1); o.g.position.set(o.x, o.y, o.z); o.g.rotation.set(0, o.a + o.t * o.spin, Math.sin(o.t * 5 + o.a) * .3); o.g.scale.setScalar(k); }
     }
     if (this.newsT > 0 && (this.newsT -= dt) <= 0) this.tell();

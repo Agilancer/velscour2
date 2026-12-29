@@ -77,7 +77,7 @@ export class Wreck {
   go(p, how = {}) {
     if (p.gone) return false; const G = this.G, S = BRITTLE[p.m], by = how.by || 'blast'; if (p.keg) { p.gone = true; G.train?.smashed(p); return true; } if (!S) return false; const [mt, , r, hi, o] = S, K = MATTER[mt], s = (p.s || 1) * (SIZE[p.m] || 1), y = p.y || 0, H = hi * (p.s || 1), k = how.k ?? 1, l = Math.hypot(how.x || 0, how.z || 0) || 1, dx = (how.x || 0) / l, dz = (how.z || 0) / l; p.gone = true; p.brokenAt = G.t; G.build?.refresh(p); G.vigil.emit('smash', p); this.stat[by] = (this.stat[by] || 0) + 1;
     this.put(p, K, s, { ...how, dx, dz, k }); this.air(p, K, o, y, H, r, dx, dz, k, by); this.dark(p); if (p.solid) this.free(p);
-    if (o.bang) this.bang(p, o.bang, H); const it = spoils(p.m, G.rnd, { find: G.loot.find, lvl: G.lvl }); if (G.town) it.gear = it.gem = null; this.give(p, it, y + Math.min(1.2, H * .6), by); if (it.life) this.life(p, it.life, H);
+    if (o.bang) this.bang(p, o.bang, H); const it = spoils(p.m, G.rnd, { find: G.loot.find, lvl: G.lvl }); if (G.town) it.gear = it.gem = null; this.give(p, it, y + Math.min(1.2, H * .6), how.batch); if (it.life) this.life(p, it.life, H);
     for (const q of this.all) if (!q.gone && q.on === p) G.after(rnd(.04, .13), () => this.go(q, { x: dx, z: dz, k: .7, by: 'fall' })); for (const h of this.heaps) if (h.seat === p) { h.seat = null; this.rouse(h); } return true;
   }
   /** Its pieces: a place in the list for each, and the push it gets. Those nearest to the blow get most of it. */
@@ -150,7 +150,14 @@ export class Wreck {
     if (kind === 'flies') { swarm(20, [.012, .012, .014], .030, 2.6, 1.6); this.G.sound('brk_flies', x, z, .5); } else if (kind === 'bees') { swarm(30, [.42, .24, .04], .034, 3, 2.4); this.G.sound('brk_flies', x, z, .8, .8); const G = this.G; for (const u of G.foes.slice()) if (G.hitable(u) && Math.hypot(u.x - x, u.z - z) < 4) G.dot(u, G.hero, 'poison', G.hero.hit(G.hero.basicK())[1] * .8, 4); }
     else if (kind === 'ash') F.burst(x, .3, z, { n: 9, flat: true, r: .3, h: [0, .4], v: [.2, .8], vy: [.4, 1.1], s: .2, s1: [.6, .9], c: [.055, .053, .052], a: .34, life: [1, 1.8], t: [1, 2, 3], add: 0, d: 1.4, lit: 1, spin: .5 }); else if (kind === 'spores') { F.burst(x, .5, z, { n: 26, r: .4, v: [.2, .9], vy: [.2, 1], s: [.02, .05], c: [.5, 1.3, .35], a: .9, life: [1.4, 3], t: T.mote, d: 1.1 }); } else if (kind === 'bones') { F.burst(x, .4, z, { n: 12, up: 1, v: [.8, 3], s: [.04, .09], c: MATTER.bone.chips[1], life: [1, 2], t: T.splinter, add: 0, g: 12, land: 3, spin: 8, lit: 1 }); this.G.sound('brk_bone', x, z, .3, 1.3); } else this.G.vigil.vermin.burrow?.(kind, x, z);
   }
-  give(p, it, y, by) { const G = this.G, P = this.purse; if (it.gold) P.fly({ gold: G.loot.coins(it.gold, it.gold * 2.2, G.lvl) }, p.x, y, p.z); if (it.flask && G.hero.save.flasks < 9) P.fly({ flask: 1 }, p.x, y, p.z); for (const [id, n] of it.goods || []) P.fly({ goods: id, n }, p.x, y, p.z); if (it.gem) P.fly({ gem: it.gem }, p.x, y, p.z); if (it.gear) P.fly({ gear: it.gear.min }, p.x, y, p.z); return by; }
+  give(p, it, y, batch) {
+    const G = this.G, fly = (reward) => this.purse.fly(reward, p.x, y, p.z, batch);
+    if (it.gold) fly({ gold: G.loot.coins(it.gold, it.gold * 2.2, G.lvl) });
+    if (it.flask && G.hero.save.flasks < 9) fly({ flask: 1 });
+    for (const [id, n] of it.goods || []) fly({ goods: id, n });
+    if (it.gem) fly({ gem: it.gem });
+    if (it.gear) fly({ gear: it.gear.min });
+  }
   // ------------------------------------------------------------------------------------------- blows
   /** Something struck it. By hand everything breaks that a blow touches; the hero alone breaks one in four, decided once for each thing, and with the others it stays at a shake. */
   struck(p, c, x, z) {
@@ -168,9 +175,9 @@ export class Wreck {
   drop() { this.dragging = false; this.lx = undefined; }
   /** Broken by hand: towards the eye, a shove of the picture, a note higher with every one that follows quickly, and from five on it is counted. */
   poke(p, px, py) {
-    const G = this.G, st = G.stage, big = kin(p)[4].big; this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = 1.5; const a = Math.PI / 4 + rnd(-.9, .9); this.go(p, { x: Math.sin(a), z: Math.cos(a), k: big ? 1.15 : .85, by: 'tap' }); st.punch = Math.max(st.punch || 0, big ? .5 : .26); st.quake(big ? .17 : .09); G.vigil.s.told.smash = 2; const n = this.row, H = kin(p)[3]; if (n >= 5) G.float(p.x, Math.min(2.2, H + .5), p.z, String(n), n >= 25 ? '#ff9a5a' : n >= 10 ? '#ffd76a' : '#e8dcc4', 15 + Math.min(12, n * .5)); if (n === 10 || n === 25 || (n > 25 && n % 25 === 0)) this.thanks(p, n);
+    const G = this.G, st = G.stage, big = kin(p)[4].big, batch = G.loot.tap(); this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = 1.5; const a = Math.PI / 4 + rnd(-.9, .9); this.go(p, { x: Math.sin(a), z: Math.cos(a), k: big ? 1.15 : .85, by: 'tap', batch }); st.punch = Math.max(st.punch || 0, big ? .5 : .26); st.quake(big ? .17 : .09); G.vigil.s.told.smash = 2; const n = this.row, H = kin(p)[3]; if (n >= 5) G.float(p.x, Math.min(2.2, H + .5), p.z, String(n), n >= 25 ? '#ff9a5a' : n >= 10 ? '#ffd76a' : '#e8dcc4', 15 + Math.min(12, n * .5)); if (n === 10 || n === 25 || (n > 25 && n % 25 === 0)) this.thanks(p, n, batch);
   }
-  thanks(p, n) { const G = this.G, big = n >= 25; G.banner(big ? 'Nothing left to stand on' : 'Ten in a row', big ? '#ff9a5a' : '#ffd98a', big ? 1 : .7); G.sound('chime', p.x, p.z, .5, big ? .8 : 1); for (let i = 0; i < (big ? 5 : 3); i++) this.purse.fly({ gold: G.loot.coins(3, 7, G.lvl) }, p.x + rnd(-.4, .4), .8, p.z + rnd(-.4, .4)); if (big) this.purse.fly({ gem: 1 }, p.x, 1, p.z); }
+  thanks(p, n, batch) { const G = this.G, big = n >= 25; G.banner(big ? 'Nothing left to stand on' : 'Ten in a row', big ? '#ff9a5a' : '#ffd98a', big ? 1 : .7); G.sound('chime', p.x, p.z, .5, big ? .8 : 1); for (let i = 0; i < (big ? 5 : 3); i++) this.purse.fly({ gold: G.loot.coins(3, 7, G.lvl) }, p.x + rnd(-.4, .4), .8, p.z + rnd(-.4, .4), batch); if (big) this.purse.fly({ gem: 1 }, p.x, 1, p.z, batch); }
   // ------------------------------------------------------------------------------------------- the hero alone
   /** Now and then, when nobody is about and one stands near the way, the hero cannot resist either. Rarely: it is there for the hands. */
   urge(h, dt) {

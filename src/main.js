@@ -325,7 +325,7 @@ class App {
   zoomBy(k) { const z = this.opts.zoom = clamp((this.opts.zoom || 1) * k, .22, 1.5); this.G.userZoom = z; this.G.zoomNow = .5; clearTimeout(this.zt); this.zt = setTimeout(() => this.keep(), 600); }
   /** Somebody touches the picture itself: a townsman, a jar, a guardian's arm, a foe. True: it meant something, and nobody is to walk there. An enemy that is tapped is fought until it lies; with Auto on the hero turns to it and goes on alone. */
   poke(x, y) {
-    const G = this.G, I = G.input; I.foe = null; if (G.lord?.tap(x, y) || G.quests?.tap(x, y) || G.wayside?.tap(x, y) || G.town?.tap(x, y) || G.vigil.tap(x, y)) return true; const p = this.stage.ground(x, y, .8), u = !G.town && G.nearest(G.hero, p.x, p.z, 1.1); if (!u) return false; G.hero.tgt = u; G.hero.pick = 2; I.to = null; G.vfx.here(u.x, u.z, u.r + .5); if (!G.hero.save.auto) I.foe = u; return true;
+    const G = this.G, I = G.input; I.foe = null; if (G.lord?.tap(x, y) || G.quests?.tap(x, y) || G.wayside?.tap(x, y) || G.town?.tap(x, y) || G.vigil.tap(x, y)) return true; const p = this.stage.ground(x, y, .8), u = !G.town && G.nearest(G.hero, p.x, p.z, 1.1); if (!u) return false; G.loot.cancel(); G.hero.tgt = u; G.hero.pick = 2; I.to = null; G.vfx.here(u.x, u.z, u.r + .5); if (!G.hero.save.auto) I.foe = u; return true;
   }
   unpoke() { this.G.vigil.drop(); }
   /** Fingers and the mouse on the picture. A thumb that comes down on the left belongs to the walking stick, if there is one (ui/hands.js); everything else is a tap, a walk to where it was tapped, or two fingers that want to come nearer. */

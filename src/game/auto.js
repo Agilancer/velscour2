@@ -61,7 +61,7 @@ export class Mind {
     const key = s.lvl + ' ' + SLOTS.map((k) => s.gear[k]?.id).join(); if (key !== this.key) { this.key = key; this.heap = s.bag.slice(); } const it = this.heap.pop(); if (!it || h.form || h.changed || !s.bag.includes(it) || !(h.better(it) > .012)) return; const old = s.gear[it.slot]; h.wear(it); if (old && old.id > 9) s.bag.push(old); this.G.hud?.got?.(it, true);
   }
   /** Is somebody striking, speaking or asking just now? Then standing still is no idleness. */
-  busy() { const G = this.G, h = G.hero, T = G.town; return h.dead || !!G.pose || !!G.vigil.now || !!G.quests?.talk || !!T?.stop?.here || (!!h.tgt && !h.tgt.dead) || h.busy > 0 || (h.breath > 0 && h.breath < 7) || h.pauseT > 0 || (!!G.wayside?.cur && this.slow < SCENE) || G.foes.some((f) => !f.dead && !f.asleep && hyp(f.x - h.x, f.z - h.z) < 9); }
+  busy() { const G = this.G, h = G.hero, T = G.town; return h.dead || !!G.pose || !!G.loot?.collecting || !!G.vigil.now || !!G.quests?.talk || !!T?.stop?.here || (!!h.tgt && !h.tgt.dead) || h.busy > 0 || (h.breath > 0 && h.breath < 7) || h.pauseT > 0 || (!!G.wayside?.cur && this.slow < SCENE) || G.foes.some((f) => !f.dead && !f.asleep && hyp(f.x - h.x, f.z - h.z) < 9); }
   update(dt) {
     const G = this.G, h = G.hero, s = h?.save; if (!s || !G.live) return; this.say(dt); if (!s.auto || h.manual > 0 || h.grip > 0) { this.still = this.slow = 0; return; }
     if (s.autoGear && !G.boss && !(h.tgt && !h.tgt.dead)) this.judge(h, s);

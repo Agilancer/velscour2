@@ -71,11 +71,16 @@ export class Hero extends Unit {
   }
   think(dt) {
     const G = this.G, s = this.save; for (const k in this.cds) this.cds[k] -= dt; this.busy -= dt; this.flaskT -= dt; if (this.dead) return; this.pow.tick(dt); if (this.dead) return; this.fought = (this.fought || 0) + dt; const calm = this.fought > 1.6 ? (this.breath ? .11 : .045) : 0; this.hp = Math.min(this.hpMax, this.hp + (this.regen + this.hpMax * calm) * dt); this.mp = Math.min(this.mpMax, this.mp + (this.mregen + this.mpMax * calm) * dt); this.S.tick?.(this, dt, G); if (this.S.fade && this.sig.n && this.fought > this.S.fade) this.sig.n = 0; const C = this.changed; if (this.cls !== 'slime_lord') this.scale += ((C ? 1.25 : 1) - this.scale) * Math.min(1, dt * 5); if (C && (C.t -= dt) <= 0) { this.changed = null; this.body.tint([0, 0, 0]); } const cap = this.whirl > 0 ? .9 : 1; if (this.push) { const p = this.push; G.nav.move(this, p.x * dt, p.z * dt); p.x *= Math.exp(-8 * dt); p.z *= Math.exp(-8 * dt); if (Math.hypot(p.x, p.z) < .3) this.push = null; }
-    const I = G.input; this.lookAt = null; if (this.stun > 0) { this.vx = this.vz = 0; return; } let mx = 0, mz = 0, hand = false;
+    const I = G.input;
+    if (I.mx || I.mz || I.to || I.fire || I.foe || (!s.auto && G.loot.opened)) G.loot.cancel();
+    this.lookAt = null; if (this.stun > 0) { this.vx = this.vz = 0; return; } let mx = 0, mz = 0, hand = false;
     if (I.mx || I.mz) { mx = I.mx; mz = I.mz; hand = true; I.to = I.foe = null; this.manual = 1.6; this.grip = .35; } else if (I.to) { I.foe = null; const dx = I.to.x - this.x, dz = I.to.z - this.z, d = Math.hypot(dx, dz); if (d < .4 || I.to.t > 6) I.to = null; else { I.to.t += dt; if (G.nav.clear(this.x, this.z, I.to.x, I.to.z)) { mx = dx / d; mz = dz / d; } else { if (!I.to.f) I.to.f = G.nav.field(I.to.x, I.to.z, null, 60); G.nav.down(I.to.f, this.x, this.z, G.vo); mx = G.vo.x; mz = G.vo.z; if (!mx && !mz) I.to = null; } hand = true; this.manual = .5; } } this.manual = Math.max(0, (this.manual || 0) - dt); this.grip = Math.max(0, (this.grip || 0) - dt);
     if (I.cast) { const k = I.cast; I.cast = null; if (k === 'ult') this.ult(); else if (k === 'flask') { if (!this.flask()) this.refused(k); } else { const [p, t] = this.meant(I, k); if (!this.use(k, p.x, p.z, t)) I.next = { k, t: .4 }; } } if (I.next) { I.next.t -= dt; const [p, t] = this.meant(I, I.next.k); if (this.use(I.next.k, p.x, p.z, t)) I.next = null; else if (I.next.t < 0) { this.refused(I.next.k); I.next = null; } }
     if (I.foe?.dead) I.foe = null; if (I.fire) this.grip = Math.max(this.grip, .35); /* a hand that lets go to take hold anew: for a third of a second Auto only gets out of danger */
-    if (I.fire || I.foe) { this.manual = Math.max(this.manual, .3); const o = this.busy <= 0 && G.live && !G.town && this.strike(I, hand); if (o) { mx = o.x; mz = o.z; } } else if (s.auto && !hand && G.live && (!(this.grip > 0) || G.danger(this.x, this.z, .5))) { const w = this.auto(dt); if (w) { mx = w.x; mz = w.z; } }
+    if (I.fire || I.foe) { this.manual = Math.max(this.manual, .3); const o = this.busy <= 0 && G.live && !G.town && this.strike(I, hand); if (o) { mx = o.x; mz = o.z; } } else if (!s.auto && !hand && G.live && G.loot.collecting) {
+      const step = G.loot.collect(this, dt);
+      if (step) { mx = step.x; mz = step.z; }
+    } else if (s.auto && !hand && G.live && (!(this.grip > 0) || G.danger(this.x, this.z, .5))) { const w = this.auto(dt); if (w) { mx = w.x; mz = w.z; } }
     if (this.busy > 0 && !(this.whirl > 0)) { this.vx *= Math.exp(-10 * dt); this.vz *= Math.exp(-10 * dt); this.idle = 0; return; }
     const v = this.speed * (1 - this.slow) * (this.load ?? 1) * cap * (this.charging ? 1.6 : 1), e = 1 - Math.exp(-13 * dt); this.vx += (mx * v - this.vx) * e; this.vz += (mz * v - this.vz) * e; const sp = Math.hypot(this.vx, this.vz), x0 = this.x, z0 = this.z; if (sp > .05) { const n = Math.ceil(sp * dt / .3); for (let i = 0; i < n; i++) G.nav.move(this, this.vx * dt / n, this.vz * dt / n); } if (sp > .4 && !this.spin) this.turn(Math.atan2(this.vx, this.vz), dt * 12); this.stopped = sp < .25 || Math.hypot(this.x - x0, this.z - z0) < sp * dt * .2; if (sp < .3) this.idle += dt; else this.idle = 0;
   }
@@ -117,6 +122,10 @@ export class Hero extends Unit {
     const G = this.G, s = this.save; if (this.hp < this.hpMax * .42) this.flask(); if (this.busy > 0 && !(this.whirl > 0)) return null;
     // out of the way of what is about to land
     const D = G.danger(this.x, this.z, .5); if (D && this.safe <= 0 && D.left < .95 && D.left > .05) { const w = this.aside(D); if (w) { this.dodging = .25; return w; } }
+    if (G.loot.collecting) {
+      const step = G.loot.collect(this, dt);
+      if (step !== undefined) return step;
+    }
     const C = (G.siege || G.ship)?.call(this, dt); if (C !== undefined) return C;                                                 // where the wall needs him
     const arm = G.wild?.fetch(this); if (arm?.still) return this.holds();                                                          // in a shelter he stays where he is, and strikes from there
     if (arm) return this.toward(arm);                                                                                                 // a spear to throw back stands close by (live/wilds.js)

@@ -168,11 +168,18 @@ export class Town {
     if (p.flight) return this.fly(p, dt);
     if (p.smith) return p.smith.step(dt);                                                        // he has a day of his own (live/smithy.js)
     const G = this.G, h = G.hero, b = p.body, s = b.st, o = this.o ||= {}; let vx = 0, vz = 0, face = null, pace = 0; p.greet -= dt; p.held -= dt; const dx = p.x - h.x, dz = p.z - h.z, d = hyp(dx, dz) || .01, talk = this.chat && (this.chat.a === p ? this.chat.b : this.chat.b === p ? this.chat.a : null);
-    if (talk && !p.set) { if (hyp(talk.x - p.x, talk.z - p.z) < 5) face = Math.atan2(talk.x - p.x, talk.z - p.z); if (p.now !== 'talk') this.turnTo(p, 'talk'); }
+    const line = G.quests?.talk, pair = line?.eaves;
+    const other = pair?.a === p ? pair.b : pair?.b === p ? pair.a : null;
+    if (other || p.supper) {
+      if (other) face = Math.atan2(other.x - p.x, other.z - p.z);
+      const act = line?.speaker === p ? line.L[line.i]?.act || 'talk' : other ? 'listen' : 'sit';
+      if (p.now !== act) this.turnTo(p, act);
+    }
+    else if (talk && !p.set) { if (hyp(talk.x - p.x, talk.z - p.z) < 5) face = Math.atan2(talk.x - p.x, talk.z - p.z); if (p.now !== 'talk') this.turnTo(p, 'talk'); }
     else if (p.awed > 0 && !p.set) { p.awed -= dt; face = p.sits ? null : Math.atan2(-dx, -dz); if (p.now !== 'stand') this.turnTo(p, 'stand'); }          // somebody is carried past
     else if (p.shopping || G.conversation?.partner === p) {
       face = p.sits ? null : Math.atan2(-dx, -dz);
-      const shot = G.conversation, line = G.quests?.talk;
+      const shot = G.conversation;
       const act = shot?.partner === p ? (shot.listening ? 'listen' : line?.L[line.i]?.act || 'talk') : 'talk';
       if (p.now !== act) this.turnTo(p, act);
       if (p.shopping && p.shopping !== true && (p.shopping -= dt) <= 0) { p.shopping = 0; p.wait = 0; }
@@ -193,7 +200,7 @@ export class Town {
    
     if (face !== null) p.yaw += wrap(face - p.yaw) * (1 - Math.exp(-(p.k === 'beast' ? 7 : 5) * dt));
     // ---- who is looking at whom
-    const at = talk || (d < 5.2 && !h.dead && !/kneel|hammer|chip/.test(p.now || '') ? h : p.watch || null); s.look = at && !(p.k === 'beast' && sp > .3) ? Math.atan2(at.x - p.x, at.z - p.z) : null; s.x = p.x; s.z = p.z; s.y = p.y || 0; s.yaw = p.yaw; s.vx = p.vx; s.vz = p.vz; b.update(dt);
+    const at = p.supper ? (line?.speaker !== p ? line?.speaker : null) : other || talk || (d < 5.2 && !h.dead && !/kneel|hammer|chip/.test(p.now || '') ? h : p.watch || null); s.look = at && !(p.k === 'beast' && sp > .3) ? Math.atan2(at.x - p.x, at.z - p.z) : null; s.x = p.x; s.z = p.z; s.y = p.y || 0; s.yaw = p.yaw; s.vx = p.vx; s.vz = p.vz; b.update(dt);
     for (const ev of b.rig.events) if (ev === 'hit' && d < 15) { const k = p.id === 'npc_upgrade' || p.sparks; G.sound(k ? 'metal' : p.id === 'folk_greta' ? 'wood' : 'stone', p.x, p.z, k ? .34 : .12); if (k) { const X = this.own ? p.x + Math.sin(p.yaw) * .75 : 53.9, Z = this.own ? p.z + Math.cos(p.yaw) * .75 : 40.8; for (let i = 0; i < 9; i++) G.fx.p.one({ x: X, y: 1.02, z: Z, vx: rnd(-2.4, 2.4), vy: rnd(.6, 3), vz: rnd(-2.4, 2.4), s: rnd(.03, .07), s1: .01, c: [4, 1.8, .5], a: 1, life: rnd(.25, .6), t: T.ember, g: 9 }); G.vfx.light(X, 1.2, Z, 'fire', 14, 3.5, .16); } }
   }
   /** Tag, played by four who have never agreed on the rules. */
@@ -209,7 +216,9 @@ export class Town {
   update(dt, real) {
     const G = this.G, h = G.hero, st = G.stage; this.t += dt; this.made = 0; if (this.goTo) this.toShop(h); if (this.shy) { for (const [k, s] of this.shy) k.s = s; this.shy = null; h.body.root.visible = true; } this.f = (this.f || 0) + 1; const far = Math.min(24, st.dist * st.zoom * .66 + 4); let n = 0; for (const p of this.all) p.d = hyp(p.x - h.x, p.z - h.z); this.order = this.f % 20 && this.order ? this.order : this.all.slice().sort((a, b) => a.d - b.d);
     for (const p of this.order) { if (!p.body) continue; if (p.out) { p.body.root.visible = p.seen = false; continue; }          // not here at the moment (a land's only.js says when)
-      const vis = p.d < far && !p.lent && (st.screen(p.x, 1 + (p.y || 0), p.z, SP), !SP.off); if (p.body.root.visible !== vis) p.body.root.visible = vis; p.seen = vis; const each = vis ? (n++ < 13 ? 1 : n < 20 ? 2 : 3) : 5; p.due = (p.due || 0) + dt; if ((this.f + p.n) % each) continue; if (n < 16 === !p.body.o.mesh.castShadow) p.body.o.mesh.castShadow = n < 16; this.one(p, Math.min(.12, p.due)); p.due = 0; }
+      const pair = G.quests?.talk?.eaves;
+      const cast = G.conversation?.partner === p || pair?.a === p || pair?.b === p || p.supper;
+      const vis = !p.lent && (!!cast || (p.d < far && (st.screen(p.x, 1 + (p.y || 0), p.z, SP), !SP.off))); if (p.body.root.visible !== vis) p.body.root.visible = vis; p.seen = vis; const each = vis ? (n++ < 13 ? 1 : n < 20 ? 2 : 3) : 5; p.due = (p.due || 0) + dt; if ((this.f + p.n) % each) continue; if (n < 16 === !p.body.o.mesh.castShadow) p.body.o.mesh.castShadow = n < 16; this.one(p, Math.min(.12, p.due)); p.due = 0; }
     this.speak(real); this.place(); this.smoke(dt); this.roofs(real);
   }
   /** A house that stands between the hero and the camera loses everything above the door until he has gone by. */
@@ -227,7 +236,7 @@ export class Town {
   toShop(h) { const p = this.goTo, q = this.spot(p), I = this.G.input; if (I.mx || I.mz || (I.to && I.to.who !== p)) { this.goTo = null; return; } if (hyp(q.x - h.x, q.z - h.z) < .8 || (hyp(p.x - h.x, p.z - h.z) < 1.5 && (!p.smith || p.smith.ready))) { I.to = null; if (p.smith && !p.smith.ready && this.t - (this.here ??= this.t) < 2.5) { h.face?.(p.x, p.z); return; } this.here = undefined; this.open(p); } else I.to ||= { x: q.x, z: q.z, t: 0, who: p }; }
   open(p) { p.shopping = 2.5; p.smith?.drop(); this.goTo = null; this.tagged = p; const h = this.G.hero; h.face?.(p.x, p.z); for (const w of this.words) w.e.remove(); this.words.length = 0; if (this.chat) { this.chat.a.busy = this.chat.b.busy = false; this.chat = null; } if (this.tag) this.tag.style.opacity = 0; this.G.hud?.open?.('shop', p.shop); }
   /** Whoever is being dealt with, seen close, while everything else holds its breath and the hero is not in the picture. */
-  pose(dt) { const p = this.tagged, b = p?.body; if (!b) return; if (p.now !== 'talk') this.turnTo(p, 'talk'); const s = b.st; p.yaw += wrap(this.G.stage.yaw + (this.G.stage.w > this.G.stage.h ? .17 : 0) - p.yaw) * (1 - Math.exp(-6 * dt)); s.yaw = p.yaw; s.vx = s.vz = 0; s.look = this.G.stage.yaw + .1; b.root.visible = true; this.G.hero.body.root.visible = false; if (!this.shy) { this.shy = (this.G.hero.wornShow?.own || []).map(([, k]) => [k, k.s]); for (const q of this.shy) q[0].s = 0; } b.update(dt); p.smith?.put(); this.G.vfx.update(dt); }
+  pose(dt) { const p = this.tagged, b = p?.body; if (!b) return; if (p.now !== 'talk') this.turnTo(p, 'talk'); const s = b.st; p.yaw += wrap(this.G.stage.yaw + (this.G.stage.orbit || 0) + (this.G.stage.w > this.G.stage.h ? .17 : 0) - p.yaw) * (1 - Math.exp(-6 * dt)); s.yaw = p.yaw; s.vx = s.vz = 0; s.look = this.G.stage.yaw + (this.G.stage.orbit || 0) + .1; b.root.visible = true; this.G.hero.body.root.visible = false; if (!this.shy) { this.shy = (this.G.hero.wornShow?.own || []).map(([, k]) => [k, k.s]); for (const q of this.shy) q[0].s = 0; } b.update(dt); p.smith?.put(); this.G.vfx.update(dt); }
   /** Across the whole town, and not in a hurry. */
   stroll(h, q) { const o = this.vo ||= { x: 0, z: 0 }; this.way(h, q.x, q.z, o); o.x *= .8; o.z *= .8; return o; }
   spot(p) { return p.spot ||= this.G.nav.free(...p.at, 4) || { x: p.at[0], z: p.at[1] }; }

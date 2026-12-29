@@ -52,7 +52,12 @@ const { open } = require('./lib');
       }
       await Promise.all(['700 16px Cinzel', '16px "Alegreya Sans"', '700 16px "Alegreya Sans"'].map((f) => document.fonts.load(f)));
       window.measure = () => {
-        const faults = [];
+        const faults = [], tall = innerWidth <= innerHeight;
+        const top = tall ? 47 : 0, bottom = tall ? 34 : 21, side = tall ? 0 : 44;
+        root.classList.add('conversation', 'sticks');
+        for (const [edge, inset] of Object.entries({ t: top, b: bottom, l: side, r: side })) {
+          root.style.setProperty('--s' + edge, inset + 'px');
+        }
         hud.w = innerWidth; hud.h = innerHeight;
         for (const { T, at, id } of cases) {
           const last = T.L.at(-1);
@@ -60,7 +65,7 @@ const { open } = require('./lib');
           hud.choose(T); hud.clock(1, 14);
           for (const el of root.querySelectorAll('.speech, .qopts button, .tx, .tx b, .tx span, .qopts s')) {
             const b = el.getBoundingClientRect(), card = el.closest('button')?.getBoundingClientRect();
-            if (b.top < -1 || b.bottom > innerHeight + 1 || b.left < -1 || b.right > innerWidth + 1 ||
+            if (b.top < top - 1 || b.bottom > innerHeight - bottom + 1 || b.left < side - 1 || b.right > innerWidth - side + 1 ||
                 (card && b.right > card.right + 1) || el.scrollWidth > el.clientWidth + 2) {
               faults.push([id, el.className, el.textContent.slice(0, 55), Math.round(b.top), Math.round(b.right)]);
               break;
@@ -70,7 +75,8 @@ const { open } = require('./lib');
         return { total: cases.length, faults };
       };
     });
-    for (const [width, height] of [[390, 844], [844, 390], [1280, 720]]) {
+    for (const [width, height] of [[320, 568], [568, 320], [375, 667], [667, 375], [390, 844], [844, 390],
+      [820, 1180], [1180, 820], [768, 768], [1280, 720], [2560, 1080]]) {
       await page.setViewportSize({ width, height });
       const { total, faults } = await page.evaluate(() => window.measure());
       console.log(width, height, total, 'prompts,', faults.length, 'overflows', faults.slice(0, 10));

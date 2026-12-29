@@ -93,6 +93,110 @@ for (const p of towns) {
 }
 console.log('Hub returns, manual and Auto, full journals, opening visit and isolated quest previews:', towns.length, 'towns');
 
+// Use the same projection as the playable scene. Check both eye positions,
+// including the nearer shoulder and the crown of a tall helmet.
+const { Stage } = await import('../../src/render/stage.js');
+const { PerspectiveCamera, Vector3 } = await import('three');
+const camera = new PerspectiveCamera(27, 1, 3, 90);
+function project(st, v, actor, extra = 0) {
+  const { w, h } = st;
+  const aim = new Vector3(v.aimX ?? actor.x, v.lift, v.aimZ ?? actor.z);
+  Object.assign(st, { C: camera, t: 0, shake: 0, punch: 0, aim, at: aim.clone(), was: aim.clone(),
+    zoom: v.zoom, pitch: v.pitch, orbit: v.angle, rise: 0, sight: { look: noop, fit: noop } });
+  camera.zoom = v.lens;
+  camera.aspect = w / h;
+  camera.setViewOffset(w, h, -v.x * w, v.y * h, w, h);
+  Stage.prototype.look.call(st, .05);
+  const q = new Vector3(actor.x, actor.body.height * .87 + extra, actor.z).project(camera);
+  return { x: .5 + q.x * .5, y: .5 - q.y * .5, z: q.z };
+}
+const sizes = [[320,568],[568,320],[375,667],[667,375],[390,844],[844,390],[820,1180],[1180,820],[768,768],[1280,720],[2560,1080]];
+let count = 0;
+for (const [w,h] of sizes) {
+  for (const d of [1.1,1.6,2.5,4.5]) for (const [npc,hero] of [[1.7,1.95],[2.1,1.65]]) {
+    const { G, Q } = visit(PLACES[HOME]);
+    const st = G.stage = { w,h,dist:22,yaw:Math.PI/4 };
+    G.live = true;
+    const p = Q.person('npc_captain');
+    p.body.height = npc; p.x = G.hero.x + d; p.z = G.hero.z;
+    G.hero.body = {height:hero};
+    const hud = {root:{classList:{toggle:noop}},speechTop:.64};
+    const app = {G,hud,audio:{conversation:noop}};
+    Q.say([['npc_captain','Hello.'],['hero','Hello.']], {hold:true});
+    for (const actor of [p,G.hero]) {
+      for (let i = 0; i < 50; i++) conversation(app,null,.1);
+      const v = conversation(app,null,.1);
+      for (const a of actor === p ? [p,G.hero] : [actor]) {
+        const eye = project(st,v,a);
+        const crown = project(st,v,a,.29);
+        assert.ok(eye.x > .04 && eye.x < .96 && eye.y < hud.speechTop - .04 && crown.y > .008 && Math.abs(eye.z) < 1,
+          JSON.stringify({ w,h,d,npc,hero,eye,crown,reply:actor!==p }));
+        count++;
+      }
+      Q.next();
+    }
+    hud.panel = {offsetTop:h*.24, offsetLeft:w*.38};
+    const v = conversation(app,{tagged:p},.1);
+    const head = project(st,v,p);
+    assert.ok(project(st,v,p,.29).y > .006 && head.y < (w <= h ? .23 : .8) && head.x < (w <= h ? .8 : .38));
+    count++;
+  }
+}
+console.log(count, 'head and helmet projections across', sizes.length, 'viewports');
+
+// Authored beats keep ownership of the camera, including their timing.
+// Leaving a scene must remove its lights and restore projection and input.
+{
+  const { G, Q } = visit(PLACES[HOME]);
+  G.live = true;
+  const lamps = new Set();
+  const st = G.stage = { yaw: .7, w: 1024, h: 768, dist: 22,
+    lights: { add(l) { lamps.add(l); return l; }, remove(l) { lamps.delete(l); } } };
+  const a = Q.person('folk_cael'), b = Q.person('folk_maeve');
+  a.x = 7; b.x = 8.4;
+  const app = {G,hud:{root:{classList:{toggle:noop}}},audio:{conversation:noop}};
+  const frame = () => conversation(app,null,.1);
+  Q.tell([ {who:a.id,say:'Outside.'}, {who:b.id,say:'Inside.'} ], {hold:true,eaves:{a,b}});
+  assert.equal(frame().kind,'listen');
+  assert.equal(frame().partner,null);
+  assert.equal(Q.talk.speaker,a); assert.ok(!a.shopping && !b.shopping);
+  assert.equal(lamps.size,2);
+  Q.next(); assert.equal(Q.talk.speaker,b); assert.equal(frame().kind,'listen');
+  Q.next(); assert.equal(frame(),null); assert.equal(lamps.size,0);
+  Q.view = {feast:{at:{x:2,z:4,L:3,ux:1,uz:0}}};
+  Q.say([['folk_cael','Bread?'],['gribb','Thanks.']], {hold:true});
+  const start = frame();
+  assert.equal(start.kind,'feast');
+  for (let i=0; i<75; i++) frame();
+  const table = frame();
+  Q.next(); const end = frame();
+  assert.ok(table.aimX > start.aimX && end.aimX < start.aimX && end.pitch < table.pitch);
+  Q.next();
+  const { Feast } = await import('../../src/quest/feast.js');
+  const feast = Object.assign(Object.create(Feast.prototype), { G, Q, on: true, mine: {x:1,z:2}, yaw:0 });
+  G.hero.manual = 1; feast.update();
+  assert.ok(Q.view, 'arrival input has already ended');
+  G.input.mx = 1; feast.update();
+  assert.equal(Q.view, null, 'fresh input leaves the table');
+  G.input.mx = 0;
+  const w = {held:'seat',foes:[]};
+  G.wayside = {cur:w,calm:true}; G.hero.yaw = 0;
+  assert.equal(frame().kind,'action');
+  w.foes.push({team:1}); assert.equal(frame(),null);
+  w.foes.length=0; w.held='stoop'; assert.equal(frame(),null);
+  G.wayside = null;
+  for (const k of ['ship','siege','throne']) {
+    G[k] = {scene:true,eyeOn:{sec:7,t:3,sweep:.15}};
+    for (let i=0; i<16; i++) assert.equal(frame(),null);
+    assert.ok(st.orbit > .07 && st.orbit <= .15);
+    G[k].eyeOn.t=7;
+    for (let i=0; i<16; i++) frame();
+    assert.equal(st.orbit,0);
+    G[k]=null;
+  }
+}
+console.log('Overheard speech, supper, held actions, skyship, siege and throne transitions');
+
 // Two-shot, answer, interruptions and the player's own lens.
 for (const [w,h] of [[390,844],[844,390],[1280,720]]) {
   const { G, Q } = visit(PLACES[HOME]);
@@ -105,7 +209,16 @@ for (const [w,h] of [[390,844],[844,390],[1280,720]]) {
   const shot = () => conversation(a, null, .1);
   const v = shot();
   assert.ok(v.zoom < .6 && v.pitch < .5 && level > 0 && a.speakingTo === p);
-  Q.next(); const reply = shot();
+  Q.next();
+  assert.equal(shot().angle, v.angle, 'hold the angle through quick taps');
+  let cuts = 0;
+  for (let i = 0; i < 22; i++) {
+    const change = shot();
+    if (change.cut) { cuts++; assert.equal(G.stage.orbit, change.angle); }
+  }
+  assert.equal(cuts, 1, 'one matched edit for a reverse');
+  const reply = shot();
+  assert.notEqual(reply.angle, v.angle);
   assert.ok(reply.aimX < v.aimX && a.speakingTo === p);
   G.vigil.now = {}; assert.equal(shot(), null); assert.equal(level, 0);
   G.vigil.now = null; Q.calm = false; assert.equal(shot(), null);
@@ -125,8 +238,8 @@ for (const [w,h] of [[390,844],[844,390],[1280,720]]) {
   a.hud.panel = { offsetLeft: .4 * w };
   p.body.o = { byName: {} };
   const counter = conversation(a, { tagged: p }, .1);
-  assert.ok(counter.zoom < v.zoom && counter.pitch < v.pitch && level > 0);
-  assert.ok(w < h ? counter.x === 0 && counter.y > 0 : counter.x < 0 && counter.y === 0);
+  assert.ok(counter.zoom < v.zoom && counter.pitch < .4 && level > 0);
+  assert.ok(w < h ? counter.x === 0 && counter.y > 0 : counter.x < 0 && counter.y > 0);
   a.view = null; a.paused = false;
   assert.equal(shot(), null); assert.equal(level, 0);
 }

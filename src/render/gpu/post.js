@@ -62,12 +62,21 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
   const peak = wgslFn(`fn peak(a: vec4f) -> f32 { return max(a.r, max(a.g, a.b)); }`);
   const brighter = wgslFn(`fn brighter(a: vec4f, b: vec4f) -> vec4f { return select(b, a, peak(a) >= peak(b)); }`, [peak]);
   return wgslFn(`fn grade(u: vec2f, fc: vec2f, tMain: texture_2d<f32>, tMain_s: sampler, tFog: texture_2d<f32>, tFog_s: sampler, tBloom: texture_2d<f32>, tBloom_s: sampler, tVeil: texture_2d<f32>, tVeil_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, tLine: texture_2d<f32>, tLine_s: sampler, tDepth: ${D(ms)},
-    w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, uTint: vec3f, uShade: vec3f, uHurt: vec3f, uAsp: f32, uTime: f32, uExp: f32, uBloom: f32, uSat: f32, uCon: f32, uAb: f32, uFade: f32, uDesat: f32, uGrain: f32, uVeil: f32, uHeat: vec2f, uLine: vec2f, uPx: vec2f, uMist: vec4f${X.deep ? ', tDeep: texture_2d<f32>, tDeep_s: sampler, uDeep: vec4f' : ''}${X.hot ? `, uHot: array<vec4f, ${X.hot}>` : ''}) -> vec4f {
+    w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, uTint: vec3f, uShade: vec3f, uHurt: vec3f, uAsp: f32, uTime: f32, uExp: f32, uBloom: f32, uSat: f32, uCon: f32, uAb: f32, uFade: f32, uDesat: f32, uGrain: f32, uVeil: f32, uHeat: vec2f, uLine: vec2f, uPx: vec2f, uFocus: vec2f, uMist: vec4f${X.deep ? ', tDeep: texture_2d<f32>, tDeep_s: sampler, uDeep: vec4f' : ''}${X.hot ? `, uHot: array<vec4f, ${X.hot}>` : ''}) -> vec4f {
   var p = u; let c = u - .5; let eg = ss2(vec2f(0.), vec2f(.06), u) * ss2(vec2f(1.), vec2f(.94), u); let edge = eg.x * eg.y; var W = array<vec4f, 4>(w0, w1, w2, w3);
   for (var i = 0; i < 4; i++) { let q = W[i]; if (q.w <= 0.) { continue; } var d = p - q.xy; d.x *= uAsp; let r = length(d); let k = (r - q.z) / .07; let w = exp(-k * k) * q.w; p -= normalize(d + 1e-5) * w * edge * .035 * vec2f(1. / uAsp, 1.); }
   if (uHeat.x > 0.) { p += (textureSampleLevel(tNoise, tNoise_s, vec2f(u.x * 2.4 * uAsp, u.y * 2.4 - uTime * .35), 0.).rg - .5) * .006 * uHeat.x; }
   ${X.hot ? `for (var i = 0; i < ${X.hot}; i++) { let q = uHot[i]; if (q.w <= 0.) { continue; } let e = (u - q.xy) * vec2f(uAsp, 1.) / q.z; if (abs(e.x) > 1. || e.y < -.2 || e.y > 2.2) { continue; } let w = exp(-e.x * e.x * 6. / (.35 + .4 * max(0., e.y))) * ss(-.2, .25, e.y) * (1. - ss(.7, 2.2, e.y)) * floor(q.w) / 64.; p += (textureSampleLevel(tNoise, tNoise_s, vec2f(e.x * .32 + fract(q.w) * 7., e.y * .20 - uTime * .55), 0.).rg - .5) * w * q.z * vec2f(.12 / uAsp, .07); }` : ''}
-  let ab = uAb * dot(c, c); let m = vec3f(rt(tMain, tMain_s, p + c * ab).r, rt(tMain, tMain_s, p).g, rt(tMain, tMain_s, p - c * ab).b); let z = far(tDepth, p, uMist); let f = mist(tFog, tFog_s, tDepth, p, uMist, uPx, z); var m1 = max(vec3f(0.), m); ${X.deep ? '{ let raw = mist(tDeep, tDeep_s, tDepth, p, uDeep, uPx, z); let q = ' + (X.mirror ? 'raw' : 'vec4f(0., 0., 0., raw.r)') + '; let br = max(m1.r, max(m1.g, m1.b)); m1 = m1 * mix(q.a, 1., max(ss(.35, 2.2, br), .6 * (1. - ss(.02, .12, br)))) + q.rgb; }' : ''} var h = m1 * f.a + f.rgb + rt(tBloom, tBloom_s, p).rgb * uBloom;
+  let ab = uAb * (1. - .8 * uFocus.y) * dot(c, c); var m = vec3f(rt(tMain, tMain_s, p + c * ab).r, rt(tMain, tMain_s, p).g, rt(tMain, tMain_s, p - c * ab).b); let z = far(tDepth, p, uMist);
+  let blur = smoothstep(uFocus.x, uFocus.x + 4., z) * uFocus.y;
+  if (blur > .01) {
+    let r = vec2f(.0026 / uAsp, .0026) * blur;
+    let a = r * vec2f(1., .45); let b = r * vec2f(.45, -1.);
+    let soft = rt(tMain, tMain_s, p + a).rgb + rt(tMain, tMain_s, p - a).rgb
+             + rt(tMain, tMain_s, p + b).rgb + rt(tMain, tMain_s, p - b).rgb;
+    m = mix(m, soft * .25, .84 * blur) * (1. - .28 * blur);
+  }
+  let f = mist(tFog, tFog_s, tDepth, p, uMist, uPx, z); var m1 = max(vec3f(0.), m); ${X.deep ? '{ let raw = mist(tDeep, tDeep_s, tDepth, p, uDeep, uPx, z); let q = ' + (X.mirror ? 'raw' : 'vec4f(0., 0., 0., raw.r)') + '; let br = max(m1.r, max(m1.g, m1.b)); m1 = m1 * mix(q.a, 1., max(ss(.35, 2.2, br), .6 * (1. - ss(.02, .12, br)))) + q.rgb; }' : ''} var h = m1 * f.a + f.rgb + rt(tBloom, tBloom_s, p).rgb * uBloom;
   let vl = rt(tVeil, tVeil_s, p).rgb; let veil = max(vl.r, max(vl.g, vl.b)) * .7 + dot(vl, vec3f(.1)); h /= 1. + max(0., veil - .16) * uVeil;
   let vg = 1. - ss(.32, 1.05, length(c * vec2f(mix(1., uAsp, .35), 1.) * 1.35)) * .62; h *= vg * uExp; let mx = max(h.r, max(h.g, h.b)); if (mx > 1.5) { h *= (1.5 + (1. - exp((1.5 - mx) / 4.)) * 2.4) / mx; }
   var x = h; let A = mat3x3f(.59719, .07600, .02840, .35458, .90834, .13383, .04823, .01566, .83777); let B = mat3x3f(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); x = A * x; x = (x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081); x = clamp(B * x, vec3f(0.), vec3f(1.));
@@ -86,7 +95,7 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
         let slit = max(rt(tLine, tLine_s, p + vec2f(q.x, 0.)).a * rt(tLine, tLine_s, p - vec2f(q.x, 0.)).a, rt(tLine, tLine_s, p + vec2f(0., q.y)).a * rt(tLine, tLine_s, p - vec2f(0., q.y)).a);
         ink = min(1., o.a * 1.15) * (1. - m4.a) * (1. - slit);
       }
-      x = mix(x, o.rgb / k, ink);
+      x = mix(x, o.rgb / k, ink * (1. - .84 * uFocus.y));
     }
   }
   let g = fract(sin(dot(fc + fract(uTime) * 61., vec2f(12.9898, 78.233))) * 43758.5453) - .5; x += g * uGrain * (1. - l * .7); return vec4f(x * uFade, 1.); }`, [...LIB, far, mist, peak, brighter]); };

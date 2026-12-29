@@ -17,6 +17,9 @@ export const QuestHud = {
     const r = this.root; $('.buffs', r).insertAdjacentHTML('beforebegin', '<p class="aim" hidden></p><button class="track" hidden aria-label="What you promised"></button>'); $('.vask', r).insertAdjacentHTML('afterend', '<div class="speech" hidden aria-live="polite"><div class="plate"><b></b><p></p><i class="nib"></i></div><h4></h4><div class="qopts"></div></div><div class="scroll" hidden><div></div></div><div class="paid" hidden></div>'); r.insertAdjacentHTML('afterbegin', '<div class="says overs"></div>'); $('.track', r).onclick = () => { this.app.audio.play('ui', .6); this.open('tales'); };
     const S = $('.speech', r), Q = () => this.G?.quests; let t0 = 0, held = 0; S.addEventListener('pointerdown', (e) => { if (e.target.closest('.qopts')) return; e.preventDefault(); e.stopPropagation(); t0 = performance.now(); clearTimeout(held); held = setTimeout(() => { t0 = 0; Q()?.tapped(true); }, 520); }); S.addEventListener('pointerup', () => { clearTimeout(held); if (t0) Q()?.tapped(false); t0 = 0; }); S.addEventListener('pointercancel', () => { clearTimeout(held); t0 = 0; });
     addEventListener('resize', () => { if (this.spoke) this.lift(S); });
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => {
+      if (this.spoke && !S.hidden) this.lift(S);
+    }).observe(S);
     $('.scroll', r).addEventListener('pointerdown', (e) => { e.stopPropagation(); if (performance.now() - (this.scrollAt || 0) > 500) Q()?.tapped(false); });
   },
   /** One line, or nothing any more. */

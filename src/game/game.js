@@ -344,7 +344,7 @@ export class Game {
     this.party?.step(dt);
     if (this.live) { for (const p of this.packs) { if (p.up) { if (p.live && Math.hypot(p.x - h.x, p.z - h.z) > 46 && p.live.every((f) => f.dead || f.asleep)) { for (const f of p.live) if (!f.dead) { f.dead = true; if (f.lamp) st.lights.remove(f.lamp); this.wardrobe.give(f.body); this.foes.splice(this.foes.indexOf(f), 1); } p.live = null; p.up = false; } continue; } const d = Math.hypot(p.x - h.x, p.z - h.z); if (p.rise ? d < 7.5 : d < 23) this.pack(p); } if (!this.boss && !this.over && Math.hypot(this.A.boss.cx - h.x, this.A.boss.cz - h.z) < 8.5) this.bossUp(); }
     h.wary(dt); h.think(dt);
-    if (this.conversation && h.stopped && h.busy <= 0 && !h.dead && !h.lookAt) {
+    if (this.conversation?.partner && h.stopped && h.busy <= 0 && !h.dead && !h.lookAt) {
       const p = this.conversation.partner;
       h.lookAt = p;
       h.turn(Math.atan2(p.x - h.x, p.z - h.z), dt * 9);
@@ -357,6 +357,7 @@ export class Game {
     if (!this.pose && this.conversation) {
       const shot = this.conversation;
       st.aim.set(shot.aimX, shot.lift, shot.aimZ);
+      if (shot.cut) st.at.copy(st.aim);
       st.zoom += (shot.zoom - st.zoom) * (1 - Math.exp(-5 * real));
       this.zoomNow = .22;
     } else if (!this.pose) { st.aim.set(h.x + clamp(lead.x, -2.6, 2.6), Math.min(3, h.y * .4), h.z + clamp(lead.z, -2.6, 2.6)); (this.siege || this.ship)?.look(st, real); this.briars?.look?.(st); this.quests?.look(st); this.wayside?.look(st); this.lord?.look(st); const want = this.boss ? 1.12 : this.foes.reduce((a, f) => a + (!f.asleep && f.dist(h) < 11 ? 1 : 0), 0) > 7 ? .96 : .86; this.zoomNow = Math.max(0, (this.zoomNow || 0) - real); st.zoom += (want * ((this.train || this.siege || this.ship || this.briars)?.eye || 1) * (this.quests?.eye || 1) * (this.wayside?.eye || 1) * (this.lord?.eye || 1) * (this.userZoom || 1) - st.zoom) * (1 - Math.exp(-(this.zoomNow > 0 ? 14 : 1.6) * real));          // follows the fingers at once, and the fight at its leisure

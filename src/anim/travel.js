@@ -15,7 +15,7 @@ const trails = {
   totem_master: { R: [-.10, -.105, 14, -.012], L: [.15, -.26, 0, -.01], pole: true, arm: 'R', weight: -.092, tilt: -5, turn: 6, scan: 11, period: 10.1, walk: 'gait/walk-large' },
   death_knight: { R: [0, -.16, -145, .004], blade: true, arm: 'R', weight: .125, tilt: 9, turn: -11, scan: -9, period: 11.1, walk: 'gait/walk-large' },
   arcane_sorcerer: { R: [-.13, -.145, 24, .004], L: [.09, -.245, 0, -.015], arm: 'R', weight: -.095, tilt: -6, turn: 14, scan: 16, period: 8.7, walk: 'gait/walk-formal' },
-  carrion_witch: { R: [-.12, -.055, 15, .0, 'chest', .12], L: [.17, -.355, -4, -.01, 'hips'], pole: true, arm: 'R', weight: -.078, tilt: -6, turn: -8, scan: 14, period: 9.4 },
+  carrion_witch: { R: [-.12, -.055, 15, -.012, 'chest', .12], L: [.17, -.355, -4, -.01, 'hips'], pole: true, arm: 'R', weight: -.078, tilt: -6, turn: -8, scan: 14, period: 9.4 },
   bard: { R: [.015, -.145, 38, .004], lute: true, arm: 'R', weight: .13, tilt: 9, turn: 9, scan: 22, period: 7.8, walk: 'gait/walk-happy' },
   slime_lord: { R: [-.18, -.19, 12, .004], L: [.13, -.26, 0, -.015, 'hips'], arm: 'R', weight: -.086, tilt: -6, turn: 9, scan: -11, period: 9.9, walk: 'gait/walk-large' },
   boomerang_knight: { R: [0, -.27, -24, .004], L: [0, -.08, -24, .002], crescents: true, arm: 'R', twin: true, weight: .09, tilt: 6, turn: -14, scan: 18, period: 7.9, walk: 'gait/walk-female' },

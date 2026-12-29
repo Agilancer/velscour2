@@ -3,7 +3,7 @@
 //   A hand bone that is scaled unevenly and turned skews what it holds: that is what looks like a lance that bends. Also said, and no fault by itself: how far a weapon turns inside the closed fist (pivot).
 import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const { hero, imp } = await import('../review/bare.mjs'), THREE = await import('three'), V = THREE.Vector3, { HEROES } = await imp('src/anim/heroes.js'), A = process.argv.slice(2), who = A.filter((s) => !s.includes('=')), list = who.length ? who : Object.keys(HEROES), loud = A.includes('v=1');
-if (!A.includes('one=1') && list.length > 3) { const code = await Promise.all([0, 1, 2, 3].map((k) => new Promise((ok) => spawn(process.execPath, [fileURLToPath(import.meta.url), 'one=1', ...(loud ? ['v=1'] : []), ...list.filter((_, i) => i % 4 === k)], { stdio: 'inherit' }).on('close', ok)))); process.exit(code.some(Boolean) ? 1 : 0); }
+if (!A.includes('one=1') && list.length > 3) { const code = await Promise.all([0, 1, 2, 3].map((k) => new Promise((ok) => spawn(process.execPath, [fileURLToPath(import.meta.url), 'one=1', ...A.filter((k) => /^(v|all)=/.test(k)), ...list.filter((_, i) => i % 4 === k)], { stdio: 'inherit' }).on('close', ok)))); process.exit(code.some(Boolean) ? 1 : 0); }
 const X = [new V(), new V(), new V()], axes = (m) => { m.matrixWorld.extractBasis(...X); return X.map((v) => v.length()); }, skew = () => { let w = 0; for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) w = Math.max(w, Math.abs(90 - X[a].angleTo(X[b]) * 180 / Math.PI)); return w; };
 let bad = 0;
 /** Every weapon of his with joints of its own. */

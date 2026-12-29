@@ -1388,6 +1388,14 @@ Rides a place from end to end alone, as fast as the machine can: cars, banners, 
   timeout 60 node tools/tests/ride.js class=paladin seed=3 lvl=12 wall=50 [area=iron_express] [q=low] [max=900 game seconds] [shots=1] [eval=<expression>]
 ```
 
+### `tools/tests/rigid.mjs`
+
+```text
+Is every weapon stiff? A weapon never bends, stretches or skews, whatever the hand does. node tools/tests/rigid.mjs [heroes] [v=1]
+  measured without a browser, sixty pictures a second, every deed, walk and run: each thing in either hand is a stiff body, so its three axes stay square to each other (skew, degrees) and as long as they were (stretch, per cent).
+  A hand bone that is scaled unevenly and turned skews what it holds: that is what looks like a lance that bends. Also said, and no fault by itself: how far a weapon turns inside the closed fist (pivot).
+```
+
 ### `tools/tests/room.js`
 
 ```text

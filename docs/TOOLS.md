@@ -724,7 +724,7 @@ node tools/tests/conversations.mjs
 ```text
 What a picture costs the card, as far as a machine without one can tell: every pass with its size, its samples and its draws, the millions of
 pixels all passes fill together, what is computed, and how long the processor (which draws here in the card's stead) needs for a whole picture.
-  node tools/tests/cost.js [gpu=webgpu|webgl2] [q=mid] [size=440x956] [dpr=3] [class=paladin] [area=ruined_temple] [lvl=12] [off=cast,shafts] [frames=12] [passes=1] [shot=name] [js="S.S.visible = false"]
+  node tools/tests/cost.js [gpu=webgpu|webgl2] [q=mid] [size=440x956] [dpr=3] [class=paladin] [area=ruined_temple] [lvl=12] [off=cast,shafts] [frames=12] [ua=safari] [passes=1] [shot=name] [js="S.S.visible = false"]
 The time is that of a software rasteriser: it ranks what fills many pixels with long shaders, and says nothing about a phone's frame rate.
 Compare one build with another, one `off=` with another, at the same size. passes=1 lists every pass of the last picture.
 ```

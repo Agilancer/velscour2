@@ -12,6 +12,7 @@ import { wgslFn, storageTexture, instancedArray, uniform, uniformArray, texture,
 import { LIB, upOf, node, tex, BLANK } from './lib.js';
 import { WORLD } from '../surface.js';
 import { UP } from '../lift.js';
+import { webkit } from '../gpu.js';
 
 const SPAN = 64, REST = 22, STEP = 1 / 60;
 const AT = wgslFn('fn cellAt(x: i32, y: i32, n: i32) -> i32 { return ((y + n) & (n - 1)) * n + ((x + n) & (n - 1)); }');                         // the map is a globe, its side a power of two
@@ -67,7 +68,7 @@ const TREAD = wgslFn(`fn tread(id: vec3u, S: ptr<storage, array<vec2u>, read_wri
 
 export class Flow {
   constructor(R, rt) {
-    const n = this.n = rt.width, w = this.w = n * 28 / SPAN; this.R = R; this.awake = 0; this.late = 0; this.old = 0; const t = this.tex = new T.StorageTexture(n, n); t.generateMipmaps = false; t.mipmapsAutoUpdate = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = t.magFilter = T.LinearFilter; t.isRenderTargetTexture = false;
+    const n = this.n = rt.width, w = this.w = n * 28 / SPAN; this.R = R; this.one = webkit() || !!globalThis.matchMedia?.('(pointer: coarse)').matches;      /* see update */ this.awake = 0; this.late = 0; this.old = 0; const t = this.tex = new T.StorageTexture(n, n); t.generateMipmaps = false; t.mipmapsAutoUpdate = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = t.magFilter = T.LinearFilter; t.isRenderTargetTexture = false;
     const S = instancedArray(n * n, 'uvec2'), H = instancedArray(n * n, 'float'), F = instancedArray(w * w, 'vec4'), J = this.J = instancedArray(n * n, 'uint').toAtomic(), out = storageTexture(t).toWriteOnly(), id = globalId, N = uniform(n, 'int'), W = uniform(w, 'int');
     this.o = uniform(new T.Vector2(), 'ivec2'); this.dt = uniform(STEP); this.fresh = uniform(0); this.tiles = Array.from({ length: 16 }, () => new T.Vector4()); this.pending = 0; this.k = uniform(1); this.bed = { tA: { value: BLANK }, tB: { value: BLANK }, tI: { value: BLANK }, uS: { value: new T.Vector4(1, 1, 1, 0) } };
     const B = this.bed; this.enter = BED({ id, S, H, J, out, n: N, tiles: uniformArray(this.tiles), ...tex('tA', B.tA), ...tex('tB', B.tB), ...tex('tI', B.tI), ...tex('tArea', WORLD.tArea), ...tex('tNoise', WORLD.tNoise), ...tex('tUp', UP.tUp), uArea: node(WORLD.uArea), uS: node(B.uS), uUp: node(UP.uUp) }).computeKernel([8, 8]);
@@ -82,11 +83,14 @@ export class Flow {
   update(dt, cx, cz, spilt) {
     const { R, n, w } = this, g = Math.ceil(w / 8);
     // The 4 by 4 window visits each tile at most once. Use a Z slice per changed tile, even when the liquid sleeps.
-    if (this.pending) { R.compute(this.enter, [n / 32, n / 32, this.pending]); this.pending = 0; }
-    if (spilt) this.awake = REST; this.old += dt; if (this.old > 2.5) { if (!(this.awake > 0)) { this.k.value = Math.exp(-this.old / 38); R.compute(this.dry, [n / 8, n / 8, 1]); } this.old = 0; }
-    if (!(this.awake > 0)) return; this.awake -= Math.min(dt, STEP * 6); this.late = Math.min(this.late + dt, STEP * 3); this.o.value.set(Math.round(cx / SPAN * n - w / 2), Math.round(n - cz / SPAN * n - w / 2)); this.o.value.x = ((this.o.value.x % n) + n) % n; this.o.value.y = ((this.o.value.y % n) + n) % n; this.fresh.value = spilt ? 1 : 0;
-    if (this.treads) { this.many.value = this.treads; this.Q.value.addUpdateRange(0, this.treads * 8); this.Q.value.needsUpdate = true; const r = Math.ceil((2 * Math.ceil(this.reach / SPAN * n) + 1) / 8); this.sole.dispatchSize = [Math.ceil(this.treads / 8), 1, 1]; this.tread.dispatchSize = [r, r, this.treads]; R.compute([this.sole, this.tread]); this.treads = this.reach = 0; }
-    const times = Math.max(spilt ? 1 : 0, Math.floor(this.late / STEP)); for (let i = 0; i < times; i++) { R.compute([this.push, this.move], [g, g, 1]); this.fresh.value = 0; } this.late = Math.max(0, this.late - times * STEP);
+    // one: every R.compute is a command buffer of its own, and WebKit joins none of them (webkit.org/b/311598: one a picture is what it asks for). There all of a step goes out together, and a late picture
+    // is given one step of the liquid, never three: three more submissions for a picture that is late already make the next one later. Elsewhere each goes as it did.
+    const one = this.one, run = [], go = (nodes, size) => { if (!one) return size ? R.compute(nodes.length > 1 ? nodes : nodes[0], size) : R.compute(nodes); for (const c of nodes) { if (size) c.dispatchSize = size; run.push(c); } }, out = () => { if (run.length) R.compute(run); };
+    if (this.pending) { go([this.enter], [n / 32, n / 32, this.pending]); this.pending = 0; }
+    if (spilt) this.awake = REST; this.old += dt; if (this.old > 2.5) { if (!(this.awake > 0)) { this.k.value = Math.exp(-this.old / 38); go([this.dry], [n / 8, n / 8, 1]); } this.old = 0; }
+    if (!(this.awake > 0)) return out(); this.awake -= Math.min(dt, STEP * 6); this.late = Math.min(this.late + dt, STEP * 3); this.o.value.set(Math.round(cx / SPAN * n - w / 2), Math.round(n - cz / SPAN * n - w / 2)); this.o.value.x = ((this.o.value.x % n) + n) % n; this.o.value.y = ((this.o.value.y % n) + n) % n; this.fresh.value = spilt ? 1 : 0;
+    if (this.treads) { this.many.value = this.treads; this.Q.value.addUpdateRange(0, this.treads * 8); this.Q.value.needsUpdate = true; const r = Math.ceil((2 * Math.ceil(this.reach / SPAN * n) + 1) / 8); this.sole.dispatchSize = [Math.ceil(this.treads / 8), 1, 1]; this.tread.dispatchSize = [r, r, this.treads]; go([this.sole, this.tread]); this.treads = this.reach = 0; }
+    const due = Math.max(spilt ? 1 : 0, Math.floor(this.late / STEP)), times = one ? Math.min(1, due) : due; for (let i = 0; i < times; i++) { go([this.push, this.move], [g, g, 1]); if (!one) this.fresh.value = 0; } this.late = one ? (times ? Math.min(this.late - STEP, STEP) : this.late) : Math.max(0, this.late - times * STEP); if (one) this.late = Math.max(0, this.late); out();
   }
   /** A foot comes down: where, which way it points, whose (a number of its own below 512), half its length and width in metres, how much it leaves when it is wet. */
   foot(x, z, yaw, who, l = .19, w = .082, leaves = 1) { if (!(this.awake > 0) || this.treads >= 48) return; this.Q.value.array.set([x, z, yaw, who, l, w, 0, leaves], this.treads++ * 8); this.reach = Math.max(this.reach, Math.hypot(l, w)); }

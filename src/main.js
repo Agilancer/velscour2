@@ -189,7 +189,7 @@ class App {
         if (this.paused || !G.live || this.inHall || this.stage.t === t) {
           meter?.reset(); adaptive?.reset();
         } else {
-          meter?.tick(now);
+          meter?.tick(now, this.cpu || 0);
           if (adaptive?.sample(this.stage, Math.min(100, elapsed), this.opts.pace === 30 ? 30 : 60)) store.slow = true;
           const fps = this.opts.pace !== 30 && verdict?.sample(Math.min(100, elapsed)); if (fps) this.judged(fps, !!adaptive);
         }

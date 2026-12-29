@@ -1,6 +1,6 @@
 // What a picture costs the card, as far as a machine without one can tell: every pass with its size, its samples and its draws, the millions of
 // pixels all passes fill together, what is computed, and how long the processor (which draws here in the card's stead) needs for a whole picture.
-//   node tools/tests/cost.js [gpu=webgpu|webgl2] [q=mid] [size=440x956] [dpr=3] [class=paladin] [area=ruined_temple] [lvl=12] [off=cast,shafts] [frames=12] [passes=1] [shot=name] [js="S.S.visible = false"]
+//   node tools/tests/cost.js [gpu=webgpu|webgl2] [q=mid] [size=440x956] [dpr=3] [class=paladin] [area=ruined_temple] [lvl=12] [off=cast,shafts] [frames=12] [ua=safari] [passes=1] [shot=name] [js="S.S.visible = false"]
 // The time is that of a software rasteriser: it ranks what fills many pixels with long shaders, and says nothing about a phone's frame rate.
 // Compare one build with another, one `off=` with another, at the same size. passes=1 lists every pass of the last picture.
 const { open, OUT } = require('./lib'), path = require('node:path');
@@ -32,6 +32,7 @@ const a = Object.fromEntries(process.argv.slice(2).map((s) => [s.split('=')[0], 
       for (const k of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) { const f = G[k]; G[k] = function (...q) { if (W.on && W.cur) W.cur.draws++; return f.apply(this, q); }; }
       const bl = G.blitFramebuffer; G.blitFramebuffer = function (...q) { if (W.on) W.blits = (W.blits || 0) + 1; return bl.apply(this, q); };
     });
+    if (a.ua === 'safari') await p.addInitScript(() => Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1' }));      /* what rests on WebKit (gpu.js, WEBKIT) rests here too */
     await p.goto(o.url + `?go&whole&noquests&noway&seed=${a.seed || 3}&lvl=${a.lvl || 12}&class=${a.class || 'paladin'}&q=${a.q || 'mid'}&area=${a.area || 'ruined_temple'}&gpu=${gpu}&off=${a.off || ''}${a.on ? '&on=' + a.on : ''}`);
     await p.waitForFunction(() => window.FAILED || window.READY, null, { timeout: 420000 });
     const r = await p.evaluate(async ({ gpu, frames, warm, code }) => {

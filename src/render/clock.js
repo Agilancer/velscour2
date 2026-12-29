@@ -30,8 +30,10 @@ export class FrameMeter {
     document.body.append(this.label); this.reset();
   }
   reset() { this.last = this.start = null; this.times.length = 0; }
-  tick(now) {
-    const s = this.stage, W = s.post.w, H = s.post.h;
+  /** cpu: milliseconds of script for the whole picture (main.js). Under WebGPU every tenth picture also asks the card when it has finished what was handed over: how far it is behind. Never every picture: the asking costs. */
+  tick(now, cpu = 0) {
+    const s = this.stage, W = s.post.w, H = s.post.h; this.cpu = cpu; const Q = s.gpu && s.R?.backend?.device?.queue;
+    if (Q && !this.asked && (this.n = (this.n || 0) + 1) % 10 === 0) { const t0 = performance.now(); this.asked = true; Q.onSubmittedWorkDone().then(() => { const d = performance.now() - t0; this.lag = this.lag === undefined ? d : this.lag * .8 + d * .2; this.asked = false; }, () => { this.asked = false; }); }
     if (this.last === null || W !== this.w || H !== this.h) {
       this.reset(); this.w = W; this.h = H; this.start = this.last = now; this.label.textContent = 'Measuring frames…'; return;
     }
@@ -40,7 +42,7 @@ export class FrameMeter {
     a.sort((x, y) => x - y);
     this.report = { renderer: s.gpu ? 'WebGPU' : 'WebGL2', quality: s.Q.name, width: W, height: H, frames: a.length, fps: a.length * 1000 / (now - this.start), p95: a[Math.ceil(.95 * a.length) - 1], longest: a.at(-1) };
     const r = this.report;
-    const o = pace(); this.label.textContent = `${r.renderer} ${r.quality} ${W}×${H}\n${r.fps.toFixed(1)} fps · p95 ${r.p95.toFixed(1)} ms\nrung ${o.rung ?? 1}${o.next != null ? ' → ' + o.next + ' next visit' : ''}`;      // the rung: what this phone has earned (gpu.js, RUNGS)
+    const o = pace(); r.cpu = this.cpu; r.lag = this.lag; this.label.textContent = `${r.renderer} ${r.quality} ${W}×${H}\n${r.fps.toFixed(1)} fps · p95 ${r.p95.toFixed(1)} ms\nscript ${this.cpu.toFixed(1)} ms${this.lag === undefined ? '' : ' · card behind ' + this.lag.toFixed(0) + ' ms'}\nrung ${o.rung ?? 1}${o.next != null ? ' → ' + o.next + ' next visit' : ''}`;      // the rung: what this phone has earned (gpu.js, RUNGS)
     this.start = now; a.length = 0;
   }
 }

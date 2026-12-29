@@ -3,10 +3,15 @@
 // The WebGL2 path is the game as it always was. The WebGPU path has every shader a second time, in WGSL (src/render/gpu/): each place that makes a
 // material asks `GPU.on` and takes its twin from `GPU`. Both read the same `{ value }` holders, so whoever sets a uniform never needs to know who draws.
 const RESTS = new Set(['mirror']);      // built, but not good enough: only with `?on=mirror`
+// WebKit (Safari, and every browser on an iPhone) checks each indexed indirect draw with two more draws of its own, two barriers, and a walk over every index of the mesh, even when no copy is drawn at all
+// (Source/WebGPU/WebGPU/RenderPassEncoder.mm, clampIndirectIndexBufferToValidValues; Device.mm, vsIndexedIndirect), and a bundle that holds such a draw is replayed by the processor for every picture.
+// `cull` draws every herd that way, in the picture and in the moon's shadow, and `compact` the sparks. So there they rest: the processor chooses the props as it does under WebGL2. `?on=cull,compact` to measure.
+const WEBKIT = new Set(['cull', 'compact']), asked = (name) => !!new URLSearchParams(location.search).get('on')?.split(',').includes(name);
+export const webkit = () => { const u = globalThis.navigator?.userAgent || ''; return /AppleWebKit/.test(u) && !/Chrome\/|Chromium\/|Edg\//.test(u); };
 export const GPU = { on: false, why: 'not wanted', off: new Set(), rush: false,      // rush: the clock is stepped without a picture (stage.age), and what only the card does waits for the next one
   /** What only WebGPU can do, by name: flow (blood runs), swarm (sparks by the ten thousand), cluster (lamps without a limit), cast (lamps throw shadows), shafts (light in the mist), taa (a small picture made large), cull (the card chooses what it draws), bleed (wounds open, run and drip), ao (darker where things meet), mirror (pools of blood mirror what stands behind them; rests), haze (hot air over flames), squeeze (pictures of models lie packed on the card).
       `?off=flow,taa` leaves some of it out: for pictures of before and after, and to find what a fault comes from. WebGL2 has none of it. */
-  has(name) { return this.on && (!RESTS.has(name) || new URLSearchParams(location.search).get('on')?.split(',').includes(name)) && !this.off.has(name) && !this.off.has('all'); } };
+  has(name) { return this.on && (!RESTS.has(name) || asked(name)) && (!WEBKIT.has(name) || !(this.webkit ??= webkit()) || asked(name)) && !this.off.has(name) && !this.off.has('all'); } };
 
 // WebGPU is what everybody gets who has it. Where it does not do, WebGL2 draws, and this remembers it for a week: it would not start; the page died twice running while it drew (a page that is left says so, one that dies cannot);
 // a lost card did not come back; or the card refused what it was given. `?gpu=webgl2` and `?gpu=webgpu` decide it by hand, and then nothing is remembered.

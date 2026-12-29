@@ -131,6 +131,8 @@ export class Rig {
     return (V.w = { idle: I.filter(Boolean), ...W }); }
   /** How far one round of steps goes, in leg lengths, going (fx, fz). */
   stride(W, fx, fz, run) { const ax = Math.abs(fx), az = Math.abs(fz), s = ax + az || 1, len = (w) => { const a = w[fz < 0 ? 'b' : 'f'].go, b = w[fx > 0 ? 'l' : 'r'].go; return (az * Math.abs(a[1] || a[0]) * az + ax * Math.abs(b[0] || b[1]) * ax) / s; }; return lerp(len(W.walk), len(W.run), run) || 1; }
+  /** How high a recording has its hips, on the whole. */
+  mid(m) { if (m.mean === undefined) { let y = 0; for (let q = 0; q < 24; q++) y += sample(m, m.dur * q / 24, MC)[MP + 1] / 24; m.mean = y; } return m.mean; }
   /** How fast a real leg would go with these steps, leg lengths a second. */
   pace(W, fz, run, len) { const k = fz < 0 ? 'b' : 'f'; return len / lerp(W.walk[k].dur, W.run[k].dur, run); }
   /** Standing and going, as recorded, into V.M. A recording of someone going backwards, used by one who goes forwards (or the other way about), is played from its end: feet push the ground the right way. */
@@ -144,7 +146,7 @@ export class Rig {
       } } if (mw < .002) return;
     const ax = Math.abs(fx), az = Math.abs(fz), u = ax / (ax + az || 1), z = fz < 0 ? 'b' : 'f', x = fx > 0 ? 'l' : 'r'; let got = 0;
     const put = (m, w, o, way) => { if (w < .01) return; const A = got ? MA : MB; sample(m, (way && m.go[1] * way < 0 ? 1 - ph : ph) * m.dur, A); if (D.square && way > 0) { const f = ((m.go[1] < 0 ? 1 - ph : ph) + .5) % 1; if (m.twin === undefined) m.twin = move(m.name[0] === '~' ? m.name.slice(1) : '~' + m.name); if (m.twin) blend(A, sample(m.twin, f * m.dur, MC), 0, .5); }          /* nobody recorded walks with two equal steps: hips and legs of each step are the mean of it and of the other one in a mirror */ if (o) blend(A, sample(o, o.go ? ph * o.dur : (this.t * (D.over.rate || 1)) % o.dur, MC), D.over.w ?? 1, 0); got += w; if (got > w) blend(MB, MA, w / got); }; for (const [g, w, o] of [[W.walk, 1 - run, W.owalk], [W.run, run, W.orun]]) { put(g[z], w * (1 - u), o, fz < 0 ? -1 : 1); put(g[x], w * u, o); }
-    for (let q = 0; q < 2; q++) { MB[MP + 3 + q * 3] *= 1 + (long - 1) * u; MB[MP + 5 + q * 3] *= 1 + (long - 1) * (1 - u); } MB[MP + 1] -= Math.max(0, long - 1) * .09; if (D.level !== undefined && run < .99) { const m = W.walk[z]; if (m.lo === undefined) { m.lo = 9; for (let q = 0; q < 24; q++) m.lo = Math.min(m.lo, sample(m, m.dur * q / 24, MA)[MP + 1]); } MB[MP + 1] -= Math.max(0, (MB[MP + 1] - m.lo) * (1 - D.level[0]) + D.level[1]) * (1 - run); }          // `level`: a man under a door of iron does not bounce; at the longest moment of the step the legs pull him down, so between the steps he stays as low
+    for (let q = 0; q < 2; q++) { MB[MP + 3 + q * 3] *= 1 + (long - 1) * u; MB[MP + 5 + q * 3] *= 1 + (long - 1) * (1 - u); } MB[MP + 1] -= Math.max(0, long - 1) * .09; if (this.def.tall && long < 1) { const h = this.mid(W.walk[z]) * (1 - run) + this.mid(W.run[z]) * run; MB[MP + 1] = h + (MB[MP + 1] - h) * (1 - (1 - long * long) * (1 - u)); }          /* shorter steps are quicker ones, and whoever is in the air for less time does not rise as high */ if (D.level !== undefined && run < .99) { const m = W.walk[z]; if (m.lo === undefined) { m.lo = 9; for (let q = 0; q < 24; q++) m.lo = Math.min(m.lo, sample(m, m.dur * q / 24, MA)[MP + 1]); } MB[MP + 1] -= Math.max(0, (MB[MP + 1] - m.lo) * (1 - D.level[0]) + D.level[1]) * (1 - run); }          // `level`: a man under a door of iron does not bounce; at the longest moment of the step the legs pull him down, so between the steps he stays as low
     if (D.limp) { const s = Math.sin(ph * TAU) * (D.square ? 1 - run : 1); MB[MP + 1] -= D.limp * Math.max(0, s); MB[MP] -= D.limp * .5 * s; }          // a limp that belongs to somebody (the Witch, the slab): in the walk only, and in the height, never in the length of a step
     if (k < .99) for (let q = 0; q < 2; q++) { const i = MP + 3 + q * 3; MB[i] = lerp(REST[3 + q * 3], MB[i], k); MB[i + 2] *= k; } blend(M, MB, mw, mw, V.mw);
   }
@@ -419,8 +421,8 @@ export class Rig {
           if (k === 'arm') {
             this.armDir(s, sg); const ch = this.chestI; if (p === ch) for (let c = 0; c < 4; c++) lq[q + c] = T[12 + c]; else { qInvMul(T, 16, wq, p * 4, wq, ch * 4); qMul(lq, q, T, 16, T, 12); }
             if (gr > 0) { const o = ft[s === 'L' ? 2 : 3], L = A.ik, gg = { ...g, off: .5 + (this.def.gait.lag || .08) }; this.foot(s, gg, o); const k0 = ci['h' + s] * 3; o[0] += L.f[0]; o[1] += L.f[1]; o[2] += L.f[2]; const j = s === 'L' ? 16 : 24; this.reach(IK, j, L, wp[i * 3], wp[i * 3 + 1], wp[i * 3 + 2], o[0], o[1], o[2], ...L.pole); qInvMul(T, 20, wq, p * 4, IK, j); mix4(lq, q, T, 20, gr); }
-          } else if (k === 'fore') { const c = ci['f' + s] * 3; qInvMul(T, 24, wq, p * 4, wq, this.chestI * 4); qRot(T, 28, T, 24, cur[c] * sg, cur[c + 1], cur[c + 2]); unit3(T, 28); qArc(lq, q, A.f[0], A.f[1], A.f[2], T[28], T[29], T[30]); if (gr > 0) { qInvMul(T, 20, wq, p * 4, IK, (s === 'L' ? 16 : 24) + 4); mix4(lq, q, T, 20, gr); } }
-          else { const c = ci['h' + s] * 3; qInvMul(T, 24, wq, p * 4, wq, this.chestI * 4); qRot(T, 28, T, 24, cur[c] * sg, cur[c + 1], cur[c + 2]); unit3(T, 28); qArc(lq, q, A.h[0], A.h[1], A.h[2], T[28], T[29], T[30]); if (gr > 0) { const o = ft[s === 'L' ? 2 : 3]; qEuler(T, 8, clamp(o[3], 0, 40), 0, 0); qInvMul(T, 20, wq, p * 4, T, 8); mix4(lq, q, T, 20, gr); } }
+          } else if (k === 'fore') { const c = ci['f' + s] * 3; qInvMul(T, 24, wq, p * 4, wq, this.chestI * 4); const y = this.led(c / 3, .5), cs = Math.cos(y), sn = Math.sin(y); qRot(T, 28, T, 24, cur[c] * sg * cs - cur[c + 2] * sn, cur[c + 1], cur[c + 2] * cs + cur[c] * sg * sn); unit3(T, 28); qArc(lq, q, A.f[0], A.f[1], A.f[2], T[28], T[29], T[30]); if (gr > 0) { qInvMul(T, 20, wq, p * 4, IK, (s === 'L' ? 16 : 24) + 4); mix4(lq, q, T, 20, gr); } }
+          else { const c = ci['h' + s] * 3; qInvMul(T, 24, wq, p * 4, wq, this.chestI * 4); const y = this.led(c / 3, 1), cs = Math.cos(y), sn = Math.sin(y); qRot(T, 28, T, 24, cur[c] * sg * cs - cur[c + 2] * sn, cur[c + 1], cur[c + 2] * cs + cur[c] * sg * sn); unit3(T, 28); qArc(lq, q, A.h[0], A.h[1], A.h[2], T[28], T[29], T[30]); if (gr > 0) { const o = ft[s === 'L' ? 2 : 3]; qEuler(T, 8, clamp(o[3], 0, 40), 0, 0); qInvMul(T, 20, wq, p * 4, T, 8); mix4(lq, q, T, 20, gr); } }
         }
       } else if (sj < 0) { lq[q] = lq[q + 1] = lq[q + 2] = 0; lq[q + 3] = 1; }
       if (V && i !== hi && V.of[i] >= 0 && V.of[i] < 13 && V.tw[V.c[i]] < .999) {                                                    // as it was recorded, against the bone it hangs from: standing and going, then the action, then what the action writes itself
@@ -435,6 +437,7 @@ export class Rig {
     }
     this.warded = this.def.moves?.ward ? this.ward() : false;
     if (this.holds) for (const h of this.holds) if (h.pull) this.draw(h, dt);
+    if (this.fists && this.def.moves?.heft) { this.heft('R', dt); this.heft('L', dt); }
     if (this.fists) { this.wrist('R', true, dt); this.wrist('L', true, dt); }
     if (this.shy) for (const h of this.shy) { this.clearFace(h, dt); this.roundHead(h, dt); if (this.fists) { this.wrist(h.s, false); this.aside(h); if (!this.holds?.some((x) => x.pull)) this.clearBody(h, dt); } }
     if (this.shy) this.stones();
@@ -567,6 +570,17 @@ export class Rig {
     this.frameQ(T, 4, ...r, ...n0); qSetInv(T, 8, T, 4); this.frameQ(T, 4, ...a, ...n1); qMul(T, 12, T, 4, T, 8); mix4(wq, b * 4, T, 12, h.w); qInvMul(lq, b * 4, wq, e * 4, wq, b * 4); this.follow(b);
     if (this.fists && this.armR[h.s] && !(this.fell > .5)) { const t = this.armR[h.s].thumb ||= unit(off([0, 0, 1], this.armR[h.s].f)); (this.cuff ||= {})[h.s] ||= {}; qRot(T, 0, wq, b * 4, ...t); this.swivel(h.s, [T[0], T[1], T[2]], dt); this.ease(h.s, .8, .42); }
   }
+  /** What he holds has a heavy head (`moves: { heft: { w: 38, z: .62, sag: .12, low: [42, 54], high: 104, lean, side } }`). The haft does not go where the pose points at once: it is drawn after the hand like a weight on a stick (w: how stiff the wrist is, in radians a second; z: how soon it comes to rest), so the head trails when
+   *  the arm sets out, overtakes it when the arm stops, bobs with every step, and hangs by `sag` lower than a hand without weight would hold it. And a fist lies across a haft: the angle between forearm and haft never gets under `low` (standing and going, in a deed) nor over `high` degrees. lean, side: how far the haft may lie aslant in the fist and how far the wrist may bend to the side, towards the little finger and the thumb, instead of LEAN and SIDE. */
+  heft(s, dt) {
+    const H = this.def.moves.heft, M = (this.hefts ||= {})[s] ||= { d: null, v: [0, 0, 0], n: null, k: 0 }, { wp, wq, lq, par, id } = this, A = this.armR[s], b = id['hand' + s], e = id['fore' + s]; if (!A || b === undefined || this.fists[s] !== 'grip' || this.away?.[s] > .5 || this.fell > .5) { M.d = null; return; }
+    qRot(T, 0, wq, b * 4, A.h[0], A.h[1], A.h[2]); const U0 = unit([T[0], T[1], T[2]]), a = unit([0, 1, 2].map((i) => wp[b * 3 + i] - wp[e * 3 + i])), L = this.layers[this.layers.length - 1], on = L && L.out === null && !/^hurt|^idle/.test(L.name || '') ? 1 : 0; M.k += (on - M.k) * (1 - Math.exp(-12 * dt));
+    const lo = lerp(H.low[0], H.low[1], M.k) * DEG, hi = H.high * DEG, held = (u) => { const c = clamp(dot(u, a), -1, 1), th = Math.acos(c); let n = off(u, a), l = Math.hypot(...n); if (M.n && l < .35) { const o = off(M.n, a), g = (.35 - l) / .35; n = n.map((x, i) => x + o[i] * g * .35); l = Math.hypot(...n); } if (l < .02) return u; n = n.map((x) => x / l); M.n = n; if (th >= lo && th <= hi) return u; const t = th < lo ? lo : hi; return [0, 1, 2].map((i) => a[i] * Math.cos(t) + n[i] * Math.sin(t)); };
+    const to = held(U0); if (!M.d || dot(M.d, to) < -.5) { M.d = to; M.v = [0, 0, 0]; } const N = Math.min(24, Math.max(1, Math.ceil(dt * 240))), h = Math.min(dt, .1) / N, w = H.w, d = M.d, v = M.v;
+    for (let q = 0; q < N && h > 0; q++) { const g = off([0, -1, 0], d); for (let i = 0; i < 3; i++) v[i] += (w * w * (to[i] - d[i] + g[i] * H.sag) - 2 * H.z * w * v[i]) * h; const r = dot(v, d); for (let i = 0; i < 3; i++) { v[i] -= d[i] * r; d[i] += v[i] * h; } const l = Math.hypot(...d) || 1; for (let i = 0; i < 3; i++) d[i] /= l; }
+    const far = Math.acos(clamp(dot(d, to), -1, 1)), most = .62; if (far > most) { const g = most / far; for (let i = 0; i < 3; i++) d[i] = to[i] + (d[i] - to[i]) * g; const l = Math.hypot(...d) || 1; for (let i = 0; i < 3; i++) d[i] /= l; }
+    const f = held(d); qArc(T, 4, U0[0], U0[1], U0[2], f[0], f[1], f[2]); for (let c = 0; c < 4; c++) T[8 + c] = wq[b * 4 + c]; qMul(wq, b * 4, T, 4, T, 8); qInvMul(lq, b * 4, wq, par[b] * 4, wq, b * 4); this.follow(b);
+  }
   /** A hand is not turned at the wrist, the whole forearm turns with it. What the pose asks of the wrist alone is shared out evenly between wrist and elbow, a part of it to the shoulder; only the skin sees this, everything is where it was. */
   /** A wrist is not a ball joint. The fist is turned about what it holds until it lies in line with its forearm; what is missing then the weapon gives, lying aslant in the fist (LEAN), the wrist itself (SIDE), the forearm, which moves over (MOVE), and only
    *  the rest is taken from where the weapon points. Where the forearm would have to be wrung further than it turns (TURN), the elbow is lifted or lowered. first: straight from the pose; else after something has pushed the weapon aside. fists[s]: 'grip' a haft, 'strap' a shield, 'free' an open hand. */
@@ -585,7 +599,7 @@ export class Rig {
       if (!this.swivel(s, U, dt)) break; U = rot(b, A.h);
     }
     const a = unit(sub(at(b), at(e))), D1 = rot(b, A.f), sk = 1 - sstep(0, .3, Math.hypot(...cross(U, a))), N = cross(U, a).map((x, i) => x - cross(D1, a)[i] * sk), nl = Math.hypot(...N); if (nl < .01) { set(b); return; } for (let c = 0; c < 3; c++) N[c] /= nl;
-    let dev = C.th - Math.acos(clamp(dot(U, a), -1, 1)); const sg = Math.sign(dev) || 1, m = sg > 0 ? 0 : 1; dev = Math.abs(dev); const L0 = this.fists.lean?.[s] ? LEAN[m] : 0, W0 = SIDE[m], lean = Math.min(dev * L0 / (L0 + W0), L0), w = Math.min(dev - lean, W0); let left = dev - lean - w;
+    let dev = C.th - Math.acos(clamp(dot(U, a), -1, 1)); const sg = Math.sign(dev) || 1, m = sg > 0 ? 0 : 1; dev = Math.abs(dev); const HF = this.def.moves?.heft, L0 = this.fists.lean?.[s] ? (HF?.lean || LEAN)[m] : 0, W0 = (HF?.side || SIDE)[m], lean = Math.min(dev * L0 / (L0 + W0), L0), w = Math.min(dev - lean, W0); let left = dev - lean - w;
     if (left > .002) { const go = Math.min(left * .7, MOVE), k = keep(); by(e, N, sg * go); set(e); back(k); left -= go; }
     if (left > .002) by(b, N, -sg * left);                                     // what is still missing the weapon itself gives way
     if (L0) by(b, N, -sg * lean); C.lean = sg * lean; set(b); if (L0) this.fists.lean[s](C.lean); this.ease(s, .6, .54);
@@ -742,6 +756,8 @@ export class Rig {
     L.head = [T[16], T[17], T[18], T[19]]; for (let q = 0; q < 4; q++) wq[i * 4 + q] = T[16 + q]; qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i);
   }
 
+  /** What is carried points where he goes and not where his breast happens to swing (`moves: { ahead: [stands, walks, runs] }`, 0 with the breast, 1 straight ahead; the forearm goes half of the way). How far to turn it back, in radians; a deed says itself where its weapon points. */
+  led(c, k) { const A = this.def.moves?.ahead; if (!A || this.fell) return 0; const w = lerp(A[0], lerp(A[1], A[2], this.run), this.moveW) * k * (this.V?.on ? (1 - this.V.sw[c]) * (1 - this.V.tw[c]) : 1); if (w < .001) return 0; const q = this.chestI * 4, W = this.wq; return Math.atan2(2 * (W[q] * W[q + 2] + W[q + 1] * W[q + 3]), 1 - 2 * (W[q] ** 2 + W[q + 1] ** 2)) * w; }
   armDir(s, sg) { const c = this.ci['a' + s] * 3, A = this.armR[s].a, cur = this.cur; T[28] = cur[c] * sg; T[29] = cur[c + 1]; T[30] = cur[c + 2]; unit3(T, 28); qArc(T, 12, A[0], A[1], A[2], T[28], T[29], T[30]); }
 
   /** The cloth of the dead comes to rest a third of a second after they have: from when trunk and knees lie still (`hush`, seconds) its springs, the wind and its swing die away, then it stays as it lies; a piece that is still coming down first comes down (.3 s more at most). Before, wind, floor and seams went on tugging at it for ever, at a metre and more in a second. The living have none of this. */

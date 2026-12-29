@@ -2,7 +2,7 @@
 
 The owner, 27 December 2026: "Go do research on how people use the weapons in this game in real life and apply it to how they swing." "None of the characters should be crouching like that." "The hand shouldn't be gripping at the lowest spot on the sword." "Be sure to look at everyone from at least 8 directions; make it 9, look from above too."
 
-More was read on 29 December 2026, on every kind of weapon and on how a blow is animated: [`../research/weapons_in_motion.md`](../research/weapons_in_motion.md). These are the rules that came out of the reading and the looking. The numbers behind the stand, the walk and the run stand in [`src/anim/bearing.js`](../../src/anim/bearing.js), where the hand is in `HILT` ([gear](../style/gear.md#where-the-hand-is)), how a deed is made in [`motion_method.md`](motion_method.md), how it is checked in [`deeds_check.md`](deeds_check.md).
+More was read on 29 December 2026, on every kind of weapon and on how a blow is animated: [`../research/weapons_in_motion.md`](../research/weapons_in_motion.md). These are the rules that came out of the reading and the looking. The numbers behind the stand, the walk and the run stand in `bearing.js`, where the hand is in `HILT` ([gear](../style/gear.md#where-the-hand-is)), how a deed is made in [`motion_method.md`](motion_method.md), how it is checked in [`deeds_check.md`](deeds_check.md).
 **[R]** was read on a page named at the end. **[L]** was seen by looking (videos of the games, our own pictures from nine sides). **[K]** is common knowledge of the craft for which no page was found that says it; treat it as a good guess. What has no mark was decided by the pictures.
 
 ## What holds for everybody

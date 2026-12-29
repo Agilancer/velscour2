@@ -221,6 +221,14 @@ Then, from the shell:   curl -s --data-binary @- localhost:9777 <<< "await size(
 The text runs with P (the Playwright page, already in an area), o (page, url, errors), shot(name), size(w, h) and css() (loads every style sheet again, so a change of css is seen at once). `quit` ends it. It listens on this machine only.
 ```
 
+### `tools/review/edge.mjs`
+
+```text
+Where is the sharp side? Every axe by itself, seen from its flat and from above, with a red arrow where the game believes its edge to be (edgeOf in src/anim/edge.js). An arrow at a spike, a poll or thin air: every blow with that axe lands wrong.
+  node tools/review/edge.mjs <outdir> deeds=swing1,slam,Cleave,great [who=barbarian] [n=7] [weapon=pit_axe]    -> <outdir>/blows.jpg: the camera flies with the axe that strikes; green arrow: where its head is flying. The sharp side must be on the arrow's side in every picture
+  node tools/review/edge.mjs <outdir> [models: pit_axe chain_axe ...; none: all axes of data/hands.js]    -> <outdir>/edge.jpg
+```
+
 ### `tools/review/film.js`
 
 ```text
@@ -573,7 +581,7 @@ The sheet of the vermin book (assets/ui/vermin.webp, 6 by 4) is made with: node 
 ### `tools/review/viewer.html`
 
 ```text
-The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/film.js, tools/review/hilts.mjs, tools/review/shot.js, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
+The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/edge.mjs, tools/review/film.js, tools/review/hilts.mjs, tools/review/shot.js, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
 ```
 
 ### `tools/review/wear.sh`
@@ -806,8 +814,8 @@ Does what one hand holds run through the shield on the other arm? The weapon as 
 ### `tools/tests/edges.mjs`
 
 ```text
-Does he hold his axes as an axe is held? Standing, walking and running: how far each haft points aside of straight ahead, how high its head is carried, and how far the edge leans from plumb. In every blow, at the hit and just before: does the EDGE lead, or does he slap them with the flat? No browser.
-  node tools/tests/edges.mjs [heroes with axes: barbarian] [v=1: every blow] [skills=1: his skills and signs too] [write=1: works out anew how the haft must lie for every hit, into src/anim/own/<hero>_edge.js: after every change of his blows, twice]
+Does he hold his axes as an axe is held? Standing, walking and running: how far each haft points aside of straight ahead, how high its head is carried, and how far the edge leans from plumb. In every blow, all the way from where the arm turns round to where it comes to rest: does the EDGE lead, or does he slap them with the flat? And between blows, does it lie as in a hand (lying() in src/anim/edge.js)? No browser.
+  node tools/tests/edges.mjs [heroes with axes: barbarian] [v=1: every blow] [show=swing4: one of them from picture to picture] [skills=1: his skills and signs too] [write=1: works out anew how the haft must lie for every hit, into src/anim/own/<hero>_edge.js: after every change of his blows, twice]
 ```
 
 ### `tools/tests/elbows.mjs`
@@ -1825,10 +1833,8 @@ Where the time goes when ten things break in one step: the ten together, every s
 ### `tools/tests/wrists.mjs`
 
 ```text
-Is any wrist bent or wrung as no wrist can be? Plays stance, walk, run, every blow, deed and skill of every hero without a browser and measures each hand against its own forearm, as the skin gets it.
-  node tools/tests/wrists.mjs [monk paladin ...] [all=1: every movement, the worst first]      about 5 s a hero, four at a time
-  node tools/tests/wrists.mjs foes=1 [hymn_husk ...]      the same for the hands of the enemies: standing, going and their first five deeds, in half a minute. Theirs may bend a little further, some are claws (72, wrung 75)
-flex: towards the palm or the back of the hand (a real one: 70); side: towards thumb or little finger (30); wrung: turned about the forearm between the two bones of the skeleton (45). Counted is a movement in which a wrist goes 12 degrees beyond that for more than .05 s, or in standing and going at all.
+Does anybody hold a hafted weapon with a broken wrist? A fist lies across the haft: seen from the elbow, the haft leaves the hand at 60 to 90 degrees to the forearm, at the very most 40 (hanging, the fingers let go a little) and 105 (cocked back). Measured in every picture of standing, walking, running and every deed. No browser.
+  node tools/tests/wrists.mjs [barbarian] [skills=1] [v=1: every deed] [low=40] [high=105]
 ```
 
 ## Bringing a batch home (`tools/bring`)

@@ -1,6 +1,7 @@
 // Starts everything: canvas, sound, saves, the hall where a hero is chosen, and the turning of the clock.
 import { told } from './quest/grateful.js';
 import { FrameClock, FrameMeter } from './render/clock.js';
+import { conversation } from './render/conversation.js';
 import { Stage, guessQuality } from './render/stage.js';
 import { pick, giveUp, watchDevice } from './render/gpu.js';
 import { lineSettings } from './render/outline.js';
@@ -268,7 +269,7 @@ class App {
   async travel(id, late = 0) {
     const G = this.G, s = G.hero.save, P = PLACES[id];
     if (this.going || this.entering || this.inHall || this.loading || this.failed || !P) return;
-    this.going = true; this.hud.close(); this.speaker.due.length = 0; this.audio.play('travel', .8); G.live = false; this.keep(); this.hud.fade(true, P.name);
+    this.going = true; this.audio.conversation(0); this.hud.close(); this.speaker.due.length = 0; this.audio.play('travel', .8); G.live = false; this.keep(); this.hud.fade(true, P.name);
     const previous = { at: s.at, depth: s.depth, flasks: s.flasks };
     try {
       await wait(.7); G.late = late;
@@ -304,11 +305,12 @@ class App {
   raised(y, low) { return (y < 0 ? (low ? .05 : -.05) : Math.max(y, low ? .10 : .03)) + (this.G.siege ? .11 : this.G.ship ? .09 : 0); /* a siege looks out over the wall, a ship over the rail, and both leave him low in the picture */ }
   camera(dt) {
     const st = this.stage, tall = st.w < st.h, shop = this.view === 'shop' && this.G.town?.tagged && this.G.town, h = shop ? shop.tagged : this.G.hero, W = this.alone ? this.window() : null; let V;
+    const shot = conversation(this, shop, dt);
+    this.G.conversation = shop ? null : shot;
     if (W) {                                                                  // as large as the window allows, whoever it is and whatever they hold
       const pitch = this.view === 'hall' ? .13 : .12, M = this.big && this.big.b === h.body && this.big.n > 40 ? this.big : (this.big = { ...measure(h.body, st, pitch, Math.max(5, st.dist * st.zoom)), b: h.body, n: this.big?.b === h.body ? this.big.n + 1 : 0 }), k = this.near || 1, ppm = Math.min(W.height * .95 / (M.top - M.foot), W.width * 1.02 / M.body, W.width * 1.32 / M.wide) * k, up = k > 1 ? lerp((M.top + M.foot) / 2, M.head - .12, Math.min(1, (k - 1) / 1.2)) : (M.top + M.foot) / 2; V = { pitch, zoom: st.h / (2 * ppm * Math.tan(st.C.fov * Math.PI / 360)) / st.dist, x: (W.left + W.width / 2 - st.w / 2 - M.mid * ppm * .6) / st.w, y: (st.h / 2 - up * ppm - W.top - W.height / 2) / st.h, lift: 0 };
-    } else V = shop ? { pitch: .38, zoom: tall ? .35 : .31, x: tall ? 0 : -.30, y: tall ? .365 : 0, lift: tall ? .42 : .5 } : { pitch: Math.min(this.G.wild?.pitch ?? 9, lerp(.50, .90, sstep(.24, .72, st.zoom))), zoom: null, x: this.hud.lean?.x || 0, y: tall && this.hands.sticks ? this.raised(this.hud.lean?.y || 0, st.h < 720) : this.hud.lean?.y || 0, lift: 0 };
-    if (tall && shop && this.vk && h?.body) { const P = $('#ui .panel'), b = h.body.o.byName.head, v = b?.getWorldPosition(this._h ||= b.position.clone()), w = P && v && st.screen(v.x, v.y + .24, v.z, this._s ||= {}); if (w) V.y = clamp(this.vk.y + (w.y - Math.max(18, P.offsetTop * .13)) / st.h, .05, .48); }       // the crown of whoever trades stays in the picture above the panel, however tall they are
-    const k = this.vk ? 1 - Math.exp((this.view ? -7 : -9) * dt) : 1, S = this.vk ||= { pitch: V.pitch, x: V.x, y: V.y, u: V.x, v: V.y }, k2 = this.alone ? 1 - Math.exp(-22 * dt) : 1 - Math.exp(-13 * dt); S.pitch += (V.pitch - S.pitch) * k; /* aside in two steps, so that it sets off softly */ S.u += (V.x - S.u) * k2; S.v += (V.y - S.v) * k2; S.x += (S.u - S.x) * k2; S.y += (S.v - S.y) * k2; st.pitch = S.pitch; if (V.zoom) { st.zoom += (V.zoom - st.zoom) * k; st.aim.set(h.x, V.lift, h.z); if (k === 1) { st.zoom = V.zoom; st.at.copy(st.aim); } } if (Math.abs(S.x) + Math.abs(S.y) > .002) st.C.setViewOffset(st.w, st.h, -S.x * st.w, S.y * st.h, st.w, st.h); else if (st.C.view?.enabled) st.C.clearViewOffset();
+    } else V = shot || { pitch: Math.min(this.G.wild?.pitch ?? 9, lerp(.50, .90, sstep(.24, .72, st.zoom))), zoom: null, x: this.hud.lean?.x || 0, y: tall && this.hands.sticks ? this.raised(this.hud.lean?.y || 0, st.h < 720) : this.hud.lean?.y || 0, lift: 0 };
+    const k = this.vk ? 1 - Math.exp((this.view ? -7 : -9) * dt) : 1, S = this.vk ||= { pitch: V.pitch, x: V.x, y: V.y, u: V.x, v: V.y }, k2 = this.alone ? 1 - Math.exp(-22 * dt) : 1 - Math.exp(-13 * dt); S.pitch += (V.pitch - S.pitch) * k; /* aside in two steps, so that it sets off softly */ S.u += (V.x - S.u) * k2; S.v += (V.y - S.v) * k2; S.x += (S.u - S.x) * k2; S.y += (S.v - S.y) * k2; st.pitch = S.pitch; if (V.zoom && !this.G.conversation) { st.zoom += (V.zoom - st.zoom) * k; st.aim.set(h.x, V.lift, h.z); if (k === 1) { st.zoom = V.zoom; st.at.copy(st.aim); } } if (Math.abs(S.x) + Math.abs(S.y) > .002) st.C.setViewOffset(st.w, st.h, -S.x * st.w, S.y * st.h, st.w, st.h); else if (st.C.view?.enabled) st.C.clearViewOffset();
   }
   frame(dt) {
     const G = this.G; if (!G.build || this.loading || (this.going && !G.live) || this.recovering || this.failed) return; const t0 = performance.now(); this.speaker.frame(dt, this.paused && !this.inHall); this.camera(dt); if (this.paused || this.inHall) { const h = G.hero; h.st0 = 1; h.vx = h.vz = 0; const y = h.yaw; h.yaw += this.turn || 0; if (this.view === 'shop') G.town.pose(dt); else if (this.view) { if (this.view === 'doll') h.body.peace(false, true); else h.wary(dt); h.tick(dt); } h.yaw = y; G.t += dt; if (this.inHall) { h.S.tick?.(h, dt, G); G.work(dt); G.vfx.update(dt); } if (this.alone) this.room.update(dt); if (!this.view && (this.still = (this.still || 0) + dt) < .25) return; this.still = 0; if (!this.alone) G.build?.update(this.view ? dt : 0, h.x, h.z); this.stage.render(this.view ? dt : 0); } else { this.steer(); G.update(dt); if (!G.build) return; this.stage.render(dt * (G.stop > 0 ? .05 : G.slo > 0 ? G.sloK : 1)); this.hud.frame(dt); this.hands.frame(dt); if ((this.kt = (this.kt || 0) + dt) > 12) { this.kt = 0; this.keep(); } }

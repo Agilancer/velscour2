@@ -107,9 +107,11 @@ A line may be bound to what the player has done: `{ if: 'flag or quest', who, sa
 
 What an option of `choose` brings along (steps, end, hour, book) takes the place of the quest's own. **No quest uses the same step twice running**, and no two quests of one place have the same row of steps.
 
-### How long a visit to a town may last
+### Which promises a town visit adds
 
-Whoever plays by themselves takes at most two promises on one visit (four outside a town), and after `ENOUGH` seconds in a town (70, `src/quest/quests.js`) Auto stops seeking new short quests. A visit needed to advance an accepted quest can still take place. The long line may begin at any time, and so may a finger. With that a visit with everything people want lasts 150 to 185 s, without quests 37 to 52 s (`node tools/tests/town.js levels=40` allows 210 and 65).
+On a return to Herrington Hollow and when visiting the other towns, the first live update after the books arrive takes every playable local offer whose conditions are met. Advancing a quest checks again for newly available work. This includes more than one request from the same person. The journal keeps existing progress. Abandoning a quest leaves it off the list for the rest of the visit.
+
+Auto still goes to the people who asked and hears their stories before starting local steps. By hand, one may head straight to the work. A visit with many offers can take longer. The first walk through the Hollow and a single-quest preview still show the original offer cards. On the road the limit of nine open side quests and Auto's limit of four new side quests per visit still apply.
 
 ### What the game makes of numbers
 

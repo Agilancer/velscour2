@@ -25,7 +25,7 @@ export const heard = (n) => !!(recorded(n) || recorded(ALIAS[n]) || FILES[n] || 
 export const instrument = (n) => ({ files: FILES[n] || FILES[ALIAS[n]], made: MADE[n] || MADE[ALIAS[n]], cry: VOICES[n] });
 export class Audio {
   /** Where we are: its air, and the music that goes with it. */
-  land(P) { if (this.place === P) return; this.quiet(); this.place = P; if (this.ac) this.air(); if (/^(land|boss|lord|after)$/.test(this.want)) this.music(this.want = 'land'); }
+  land(P) { if (this.place === P) return; this.conversation(0); this.quiet(); this.place = P; if (this.ac) this.air(); if (/^(land|boss|lord|after)$/.test(this.want)) this.music(this.want = 'land'); }
   airs() { return (this.lib.on && (airOf(this.place?.id) || (!this.place?.beds && airOf(this.place?.land)))) || this.place?.beds || { 'amb/cave': .35 }; }
   /** Who and what is to be heard in this place is fetched before it is met: the cries, the blows of its people, the ground. */
   cast(id, voices, chief) { const L = this.lib; this.folkHere = () => { if (!L.on) return; L.folk(voices, chief); L.want(movesOf(id)); const g = groundOf(id); L.want([g + '_walk', g + '_run']); }; if (this.ac) this.folkHere(); }
@@ -44,6 +44,41 @@ export class Audio {
     this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume()).catch(() => {})); if (this.lib.on) { this.lib.prime(); this.lib.want(FIRST, true); } else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); if (this.still) this.hold(); this.folkHere?.();
   }
   async need(f) { if (this.buf[f] !== undefined) return; this.buf[f] = null; try { const r = await fetch(`${this.base}${DIR}${f}.mp3`); this.buf[f] = await this.ac.decodeAudioData(await r.arrayBuffer()); } catch { /* silence then */ } }
+  /** A single loop of indistinct voices under a conversation. It uses the
+      effects bus, so the music slider and score are left alone. No media
+      element to unlock on mobile, and no callback to outlive the scene. */
+  conversation(level) {
+    const c = this.ac;
+    if (!c) return;
+    const f = 'amb/market', v = this.still ? 0 : level;
+    if (!v && !this.crowd) return;
+    if (v && !this.buf[f]) {
+      if (this.buf[f] === undefined) this.need(f);
+      return;
+    }
+    if (this.crowd?.level === v) return;
+    const t = c.currentTime;
+    if (!v) {
+      const { source, gain } = this.crowd;
+      this.crowd = null;
+      gain.gain.setTargetAtTime(0, t, .065);
+      source.stop(t + .4);
+      return;
+    }
+    if (!this.crowd) {
+      const source = c.createBufferSource(), gain = c.createGain();
+      source.buffer = this.buf[f];
+      source.loop = true;
+      gain.gain.value = 0;
+      source.connect(gain);
+      gain.connect(this.sfx);
+      source.onended = () => { source.disconnect(); gain.disconnect(); };
+      source.start(t, Math.random() * source.buffer.duration);
+      this.crowd = { source, gain };
+    }
+    this.crowd.level = v;
+    this.crowd.gain.gain.setTargetAtTime(v, t, .11);
+  }
   setVol(k, v) { this.vol[k] = v; if (this.ac) (k === 'master' ? this.master : k === 'music' ? this.mus : this.sfx).gain.value = k === 'music' && this.still ? 0 : v; }
   /** Nothing is heard but what `may(name, dx, dz)` lets through ('phrase', 'voice' and 'murmur' are asked for by those names): the music, the beds and every echo go down with it. Without `may`: everything is there again. It ends by itself when the place changes, and in the hall. */
   quiet(may = null) { if (!may && !this.still) return; this.still = may; this.hold(); }

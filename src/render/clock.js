@@ -1,5 +1,6 @@
 // The rate selected in Settings is for pictures. The time passed to the game is the real interval between them.
 // Keep the fractional part on 90 and 144 Hz panels. A slow frame must never be followed by a burst to catch up.
+import { pace } from './gpu.js';
 export class FrameClock {
   constructor(now) { this.reset(now); }
   reset(now) { this.last = this.due = now; this.rate = 0; }
@@ -39,7 +40,7 @@ export class FrameMeter {
     a.sort((x, y) => x - y);
     this.report = { renderer: s.gpu ? 'WebGPU' : 'WebGL2', quality: s.Q.name, width: W, height: H, frames: a.length, fps: a.length * 1000 / (now - this.start), p95: a[Math.ceil(.95 * a.length) - 1], longest: a.at(-1) };
     const r = this.report;
-    this.label.textContent = `${r.renderer} ${r.quality} ${W}×${H}\n${r.fps.toFixed(1)} fps · p95 ${r.p95.toFixed(1)} ms`;
+    const o = pace(); this.label.textContent = `${r.renderer} ${r.quality} ${W}×${H}\n${r.fps.toFixed(1)} fps · p95 ${r.p95.toFixed(1)} ms\nrung ${o.rung ?? 1}${o.next != null ? ' → ' + o.next + ' next visit' : ''}`;      // the rung: what this phone has earned (gpu.js, RUNGS)
     this.start = now; a.length = 0;
   }
 }

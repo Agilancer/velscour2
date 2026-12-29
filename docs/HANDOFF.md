@@ -440,6 +440,8 @@ Can be walked and fought through; state, traps and next steps in [`briefs/train_
 All have skeletons, recorded or written motion, two attacks and two deaths of their own. **Round 1 on the first 22** (Temple, Gallows Road, Weeping Orchard; [artist](critics/foes/round1_artist.md) 2 of 22, [technical lead](critics/foes/round1_techart.md) 6, [animator](critics/foes/round1_animator.md) 0). The worst fault of all three lists was ours, not the sculptor's: the far levels were torn (crowns to stumps, hair to shards, on a phone up to 29% of the skin gone). **Cured for 133 models** with `resheet.py` (still over 2% at the phone's level: Turret 4.4, Wicker Porter 2.5, Inward Crown 2.3, Bell Acolyte 2.2, and 26 things, worst the flowers with 16); the 22 are to be judged again on new sheets. What stays open from round 1: blood as soft clouds, camouflage in the orchard, no face from above. **The paint of the ten of the first land is done** (`foepaint.py`, 27 December, no critic yet), that of the other twelve is next ([`briefs/foes_paint.md`](briefs/foes_paint.md)); **Motion: gone over for all 81 upright foes** (`src/anim/own_foes.js`, one block a foe): closed fists with the weapon in the palm, a hurt from each side and a rise of their own, blows that land on the victim, faces that look up and at him, chests that go where the feet go. The last retakes of the Briar Knight and the Cinder Widow were not looked at. No critic has seen any of it; the table is in [`briefs/foes_motion.md`](briefs/foes_motion.md). Then the other 57 (sittings three to five). Then suits (180, never judged), pets and servants, weapons round 2 (17 of 188 passed the first), props and walls, spells.
 
 ### 10.5 The engine
+**29 December, the phone.** The owner's iPhone 17 Pro Max ran badly and looked coarse. Counted here without a card (`node tools/tests/cost.js`): the WebGPU default asked about twice the card's work and three times the script of WebGL2, at four samples a pixel. Now a phone draws one sample a pixel with edges smoothed and sharpened in the grade, gets a larger picture, begins with WebGL2 at mid and climbs to high and to WebGPU when it holds sixty. Numbers, sources and what is not known: [what a phone gets](MOBILE_RENDERING.md#what-a-phone-gets-29-december). **Open, and first: the owner's word from the phone with `?frames`.** Then: why a WebGPU scene pass costs twice a WebGL2 one at the same size (the lamps' taps, the cluster loop and the wounds are the suspects), and one uniform buffer for many things.
+
 **27 December, phone stability.** Five models at a time through fetch and decode. Travel retires the old land's pools, scenery, floor maps and GPU resources while keeping the active hero, outfit and chamber. A graphics interruption pauses play and rebuilds the current view on restoration. Low and mid use smaller prop textures. High on phones also has a texture and render target budget. See the ownership notes and test commands in [ENGINE.md](ENGINE.md).
 
 In the seeded Paladin route (`node tools/tests/mobile.js low route`), estimated live decoded image data on return to the Temple went from 336 MiB to 103 MiB. This counts bitmap pixels at four bytes each, separate from GPU allocations, script heap and total process memory. The 30-step blade and strand test in `engine.mjs` requested 94,536 bytes of buffer updates, down from 4,631,040. Timings from software WebGL are unsuitable for phone frame rates.
@@ -471,6 +473,10 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Equipment and crafting, 28 December.** Equip Best is manual. Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
 ## 11. The list of known faults
+
+**No phone has been measured.** Everything about speed on phones is counted on a software rasteriser. The ladder (`RUNGS`) decides on the device, but its thresholds (57 up, 48 down, half minutes) are guesses until somebody watches it on a phone. A phone in low power mode draws thirty a second whatever the game does, and would be sent down a rung.
+
+**WebGPU pictures in a cloud container.** They can be made now (`cost.js shot=`), but a page screenshot of a WebGPU canvas is black there: `play.js`, `judge.js` and `ui.js` with `gpu=webgpu` show the interface over nothing.
 
 **Dialogue sound.** The voice bank was decoded and mixed in Chromium. Check actual speaker balance on phones and tablets. Named voices take precedence over the role and model fallback when adding new cast members.
 
@@ -636,6 +642,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**29 December, the phone runs badly.** The owner asked for sixty at the highest setting on an iPhone 17 Pro Max, and a better picture. Done as far as it can be counted without the phone: see 10.5. Next: ask the owner for the line `?frames` shows after two minutes of fighting (renderer, quality, size, pictures a second, rung), at Auto and with `?q=high&gpu=webgl2`. If WebGL2 high holds sixty, the work goes into making WebGPU as cheap; if it does not, into the scene pass both share (`surface.js`).
 
 **Homunculus, 28 December.** The first free upgrade uses the quest dialogue queue. The final gesture and skip share one guarded grant. Check `tools/tests/conversations.mjs` after changing the shop, quest queue or dialogue audio.
 

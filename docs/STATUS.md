@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**[What a phone gets](MOBILE_RENDERING.md#what-a-phone-gets-29-december)** (29 December). A phone draws one sample a pixel with smoothed and sharpened edges, a larger picture at every setting, WebGL2 first, and climbs to high and to WebGPU when it holds sixty. Counted on a software rasteriser, the picture a phone begins with asks half of what the old default did at 47% more pixels. Tested: `verdict.mjs`, `tablet.mjs`, both renderers' pictures looked at. **Not tested: any phone.** The frame rate on the owner's iPhone is not known.
+
 **[Online Multiplayer](ONLINE.md)** supports username and password accounts, browser password managers, optional 30-day sign-in, a separate online roster for solo and eight-player co-op, optional encrypted offline backups and public or private desktop-hosted parties. The game stays on GitHub Pages. IONOS handles accounts, matchmaking and relay traffic. The [release checklist](online/TESTING.md) separates automated tests from the physical-device checks still needed.
 
 **[Lighting and bloom](research/mobile-light.md)** now reserve mist slots for visible light, reduce grain flicker, keep the centre sharp and limit glow on bright bursts. The [independent reviews](critics/mobile-light.md) cover art, motion and GPU recovery.

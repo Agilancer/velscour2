@@ -11,6 +11,37 @@
 5. The stage updates world transforms once for local shadows and the scene, then prepares clustered lamps. WebGPU also has prop culling and shadow work on the GPU. The WebGL2 path uses the shared light grid. Both draw the scene and depth, mist, bloom pyramid, silhouettes and final grade. WebGPU adds shafts, depth-based contact darkening, heat and temporal reconstruction as enabled. With reflections off the two contact buffers carry one 16-bit float per pixel. With `?on=mirror` they keep four. The half-resolution dimensions, filter and sampling pattern stay the same.
 6. The final grade rolls dark values smoothly into black. Lit edges on characters take more of the local sky colour. Both paths use the existing passes, textures and lights. No additional full-screen layer is needed. The HUD and touch controls are separate from the 3D backing size.
 
+## What a phone gets, 29 December
+
+The owner's iPhone 17 Pro Max ran badly at mid and looked coarse. No phone had been measured when WebGPU became everybody's default two days before. This container has no card, so `node tools/tests/cost.js` counts what a picture asks of one: every pass with its size, samples and draws, and the time a software rasteriser needs for it. That time ranks long shaders on many pixels. It is not a phone's frame rate.
+
+The same Paladin in the Ruined Temple, 440 × 956 CSS pixels at DPR 3, seed 3, level 12, 23 foes asleep:
+
+| Picture | Size | Passes | Samples filled | Software time | Script to hand it over |
+|---|---:|---:|---:|---:|---:|
+| Before: WebGPU mid, four samples (the default) | 588 × 1277 | 25 | 9.6 M | 1801 ms | 11.5 ms |
+| Before: WebGL2 mid, two samples | 588 × 1277 | 13 | 4.3 M | 724 ms | 4.1 ms |
+| Now: WebGL2 low | 547 × 1188 | 11 | 2.4 M | 572 ms | 3.5 ms |
+| Now: WebGL2 mid (where a phone begins) | 712 × 1546 | 13 | 4.1 M | 870 ms | 4.7 ms |
+| Now: WebGL2 high | 935 × 2032 | 16 | 9.5 M | 1462 ms | 3.6 ms |
+| Now: WebGPU high (the top rung) | 935 × 2032 | 27 | 11.9 M | 3427 ms | 10.5 ms |
+
+At one size (440 × 956, one sample) WebGPU mid took 880 ms and WebGL2 mid 408 ms. With the scene hidden, 317 and 136 ms remained for the passes after it. Without lamp shadows WebGPU saved 6%, without shafts 10%, without contact shade 5%: the extras are a fifth, the rest is the scene pass and the chain behind it. Three's WebGPU renderer keeps one uniform buffer for each thing it draws and writes them every picture ([three.js #30560](https://github.com/mrdoob/three.js/issues/30560), open).
+
+What changed:
+
+- **One sample a pixel on phones.** WebGPU knows one sample or four, so mid and high drew the scene and the outline mask at four, and mist, lines and grade read a multisampled depth. A card that shades by tiles resolves colour inside the tile, but depth that is read later must be stored for every sample ([Apple on tile memory and store actions](https://developer.apple.com/documentation/metal/tailor-your-apps-for-apple-gpus-and-tile-based-deferred-rendering)). The grade now smooths edges along their own direction with eight taps, after the method of FXAA, and sharpens what is no edge (`AA` in `post.js`, `X.aa` in `gpu/post.js`, `SHARP`). Desktop keeps its samples.
+- **A larger picture.** `PHONE` in `stage.js`: low 650,000 pixels (it was 0.8 CSS pixels wide: 269,000 on this phone), mid 1,100,000 (750,000), high 1,900,000 (1,350,000 with DPR capped at 1.6: 1,080,000 on this phone).
+- **A phone earns its picture** (`RUNGS`, `rung`, `climb` in `gpu.js`; `Verdict` in `clock.js`; `judged` in `main.js`). The rungs are WebGL2 low, WebGL2 mid, WebGL2 high, WebGPU high. A phone begins on the second. Two half minutes of play in a row at more than 57 pictures a second with the whole picture: one rung up at the next visit. A new rung that does not do that in its first two half minutes: back down, and not tried again for a week. Under 48 with the picture at its smallest: down. Only Auto climbs; `?q=` and `?gpu=` decide by hand and move nothing. Battery pace is not judged.
+- **Auto shrinks sooner**: at 113% of the budget, where it waited for 120%.
+- Lamp shadows at high on a phone: three lamps at 384 pixels, eight faces a picture (`PHONE` in `gpu/cast.js`).
+
+Tried and taken back: the scene in 11-bit floats under WebGPU. The card refuses to blend sparks into a target without alpha.
+
+**Not known**: the frame rate on any phone. Open `?frames` on the iPhone: the overlay names renderer, quality, size, pictures a second and the rung. `?frames&q=high&gpu=webgl2` and `?frames&q=high&gpu=webgpu` hold one against the other. Auto reaches high after about two minutes of play and one reload, WebGPU after two more and another.
+
+The test harness now starts WebGPU on Linux without a card (`lib.js`: ANGLE on software Vulkan). Before, every `gpu=webgpu` run in a cloud container failed or drew with WebGL2 without saying so. A screenshot of the page shows a WebGPU canvas black there; `cost.js shot=name` reads the canvas itself.
+
 ## Lighting and bloom update
 
 The [reading log and checks](research/mobile-light.md) cover the camera-aware fog lights, shared WebGPU shadow submission, recorded bloom, four-sample expansion and centre lens treatment. The [review notes](critics/mobile-light.md) include the interruption that prompted the same-device retry test. The first tablet comparison below predates these changes.

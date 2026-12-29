@@ -1,7 +1,7 @@
 // Figura serpentinata: hips, breast and face each look somewhere else, and none of it is an effort. The left leg behind carries him, the right one is shown; the cup is poised before the breastbone where guests can see it, the rapier is kept low behind the hip where they cannot.
 export default {
   armed: {
-    on: 'L', over: .70, boots: { L: [10, -8, 28], R: [11, 12, 6] },
+    on: 'L', over: .70, boots: { L: [12, -8, 28], R: [13, 12, 6] },
     hips: [0, 15, 8], chest: [-3, -13, -6], head: [1, 4, 3],
     aL: [.30, -.90, .30], fL: [-.42, .20, .88], hL: [0, 1, 0],
     aR: [.34, -.93, -.14], fR: [.26, -.96, -.02], hR: [.46, -.66, -.60],

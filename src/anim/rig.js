@@ -245,15 +245,15 @@ export class Rig {
       L.w = Math.min(1, L.w + dt / L.fade); if (L.out !== null) { L.out -= dt; L.ow = L.ow ?? Math.max(.02, L.out + dt); if (L.out <= 0) this.layers.splice(q, 1); }
     }
     for (const L of this.layers) {
-      const C = L.c, w0 = L.w * (L.out !== null ? clamp(L.out / L.ow) : 1) * (C.home === undefined || L.t < C.home ? 1 : 1 - .82 * sstep(C.home, Math.max(C.dur, C.home + .16), L.t)),          // home: from here on the body is on its way back, long before the clip is over
+      let rec = null; const C = L.c, w0 = L.w * (L.out !== null ? clamp(L.out / L.ow) : 1) * (C.home === undefined || L.t < C.home ? 1 : 1 - .82 * sstep(C.home, Math.max(C.dur, C.home + .16), L.t)),          // home: from here on the body is on its way back, long before the clip is over
         ww = w0 * w0 * (3 - 2 * w0) * (C.most ?? 1);          // most: a recording that is too big for what happens is only so much of itself
       if (C.parts && V && perform(C, Math.min(L.t, C.dur), MA, MC, L.m2 ||= memory())) {
         const lw = C.full ? ww : ww * (1 - mw * .9), W = 1 - (1 - Y.has) * (1 - ww); blend(Y.M, MA, 0, lw, L.m1 ||= memory()); if (Y.has < .001) Y.S.set(MA); else if (W > 0) blend(Y.S, MA, ww / W, ww / W, L.m3 ||= memory()); Y.has = W; Y.low = 1 - (1 - Y.low) * (1 - lw);
-        for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) { const w = this.lower[c] ? lw : ww; cw[c] *= 1 - w; Y.sw[c] = 1 - (1 - Y.sw[c]) * (1 - w); Y.tw[c] *= 1 - w; }
+        for (let c = 0; c < cw.length; c++) if (!C.keep?.includes(this.ch[c])) { const w = this.lower[c] ? lw : ww; cw[c] *= 1 - w; Y.sw[c] = 1 - (1 - Y.sw[c]) * (1 - w); Y.tw[c] *= 1 - w; } rec = C;
       }
       for (const k of C.tracks) {
         let on = 1; if (k.w) { const n = k.t.length; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++; on = j < n - 1 && L.t > k.t[j] ? lerp(k.w[j], k.w[j + 1], sstep(k.t[j], k.t[j + 1], L.t)) : k.w[j]; if (on <= 0) continue; }
-        let w = on * (this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww) * (k.at === undefined ? 1 : sstep(k.at, k.at + .3, L.t)) * (k.to === undefined ? 1 : 1 - sstep(k.to, k.to + .3, L.t)); if (w <= 0) continue; if (V) { const o = cw[k.c]; cw[k.c] = o + (1 - o) * w; Y.tw[k.c] += (1 - Y.tw[k.c]) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
+        let w = on * (this.lower[k.c] && !C.full ? ww * (1 - mw * .9) : ww) * (k.at === undefined ? 1 : sstep(k.at, k.at + .3, L.t)) * (k.to === undefined ? 1 : 1 - sstep(k.to, k.to + .3, L.t)); if (w <= 0) continue; if (V) { const o = cw[k.c], over = rec && !C.keep?.includes(this.ch[k.c]); /* told over its own recording: the recording has already made room for just this much, so half-way in or out of a deed nothing of the recorded arm shows through */ cw[k.c] = over ? Math.min(1, o + w) : o + (1 - o) * w; if (over) { const t = Y.tw[k.c], n = Math.min(1, t + w); if (n < .999) Y.sw[k.c] = clamp((Y.sw[k.c] * (1 - t) - w) / (1 - n)); Y.tw[k.c] = n; } else Y.tw[k.c] += (1 - Y.tw[k.c]) * w; w /= cw[k.c]; } const n = k.t.length, i = k.c * 3; let j = 0; while (j < n - 1 && L.t >= k.t[j + 1]) j++;
         const dirn = this.kind[k.c] === DIR; let a = 0;
         if (j < n - 1 && L.t > k.t[j]) a = k.e[j + 1]((L.t - k.t[j]) / (k.t[j + 1] - k.t[j]));
         for (let c = 0; c < 3; c++) { const v0 = k.v[j * 3 + c], v = j < n - 1 ? v0 + (k.v[j * 3 + 3 + c] - v0) * a : v0; T[c] = v; }

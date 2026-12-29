@@ -8,30 +8,30 @@
 
 <sub>A deaf bell founder asks at every foundry for his wife, who took a cracked bell to be recast and did not come back with it.  Leaves: cold hands, and a smile one is ashamed of.  A love story told by an order book. True: she found fault with the tone until they improved it, with her. She did go home with the bell. Believed: she is late, as ever, and has quarrelled with somebody.  He says the truth himself, in the last line, and does not hear it. (Begins the bell chain: t_seventeen.)</sub>
 
-**Jabez Strake:** Speak to my face. I am deaf. It is the trade.  
-**Jabez Strake:** Our bell cracked. My wife took it to be recast. She is particular.  
-**Jabez Strake:** The bell came home. I have asked at every foundry since. Eight years.  
-**Jabez Strake:** She is always late. I have brought her umbrella. Would you ask in there?
+**Jabez Strake:** Face me, would you? Forty years casting bells. I read lips now.  
+**Jabez Strake:** My wife brought our cracked harbour bell here eight years ago.  
+**Jabez Strake:** They sent back the bell. Where's my wife?  
+**Jabez Strake:** Find her in the Yard. I've got her umbrella.
 
-**[ I will ask after her. ]** or [ Not today. ]
+**[ I'll search the Yard. ]** or [ I'll come back. ]
 
-1. **Follow the trail**: Ask after the founder's wife
-   *A lady's travelling bag. There is one glove in it, the left.*  
-   *Her notes: what they are doing wrong. It goes on for pages.*  
-   *The casting pit. On the edge, laid straight, the other glove.*
-2. **A letter**: Read the order book
-   > For the harbour of Ninth Bell. One bell, cracked. Recast as ordered, the lady standing by. First pour: tone thin. The lady said so. Second pour: tone thin. The lady said so several times. Third pour: tone excellent. Carriage paid. Nothing to return.  
+1. **Follow the trail**: Trace Mrs Strake through the Yard
+   *Mrs Strake's bag. A left glove and a ticket home.*  
+   *Her notes on the casting. Six pages of complaints, both sides.*  
+   *Her right glove lies folded on the lip of the casting pit.*
+2. **A letter**: Check the last casting order
+   > Harbour of Ninth Bell. One bell for recasting. First pour rejected by Mrs Strake. Too thin. Second rejected on the same grounds. Mrs Strake requested more body in the third. Supplied. Excellent tone. One bell dispatched to Ninth Bell. Cancel return fare.  
    > *The order book of the Yard*
 
 **The end** (back with Jabez Strake)  
-**YOU:** She went home with the bell.  
-**Jabez Strake:** Did she. And I was out.  
-**Jabez Strake:** Then she got there before me. She has never been early in her life.
+**YOU:** She's in the bell, Jabez. They sent her home.  
+**Jabez Strake:** Home? Good grief. And I've been out looking for her.  
+**Jabez Strake:** First time in forty years she's beaten me home.
 
 Given: **Her Good Umbrella** (offhand). *He carried it eight years in all weathers. He never put it up, because it was hers.*  
-On the tablecloth: "On the hour. Mrs Strake will be along a little after."  
-From now on: I must get on. She will have let the stove go out.  
-In the book: *Jabez Strake has gone home to his wife. The ninth bell is always late there, and of excellent tone.*
+On the tablecloth: "On the hour. My wife'll be along a bit later."  
+From now on: I'll have to put the kettle on for two.  
+In the book: *The foundry put Mrs Strake in the bronze. Jabez is going home to Ninth Bell to meet her.*
 
 ## Something That Stands Still
 
@@ -39,36 +39,36 @@ In the book: *Jabez Strake has gone home to his wife. The ninth bell is always l
 
 <sub>A lady on a ship that has been going round for some time asks whoever finds her bottle to tell her about something that stands still.  Leaves: a grin, and a draught.  A comedy, by post, with a man in it who only pretended. True: she is in the Maelstrom, has been there for sixty years, and is a good deal lower than she thinks. Believed: a joke, or a cruise.  And in this land it is not easy to find a thing that stands still. (The other half: t_stops.)</sub>
 
-*A bottle with a letter. The river is dry. The bottle is not.*  
-**Miss Augusta Merivale:** To whoever finds this. Good afternoon. We are going round.  
-**Miss Augusta Merivale:** Every day is the same day, and everything slides.  
-**Miss Augusta Merivale:** Would you send me something that stands still? A. Merivale, passenger.
+*The mill stream is dry. A bottle bobs in the dust.*  
+**Miss Augusta Merivale:** Dear finder, our ship is caught in a whirlpool.  
+**Miss Augusta Merivale:** Sixty years going round. Even the furniture gets seasick.  
+**Miss Augusta Merivale:** Send something that stands still. Same bottle. Yours, Augusta Merivale.
 
-**[ Look for something still. ]** or [ Put the cork back. ]
+**[ Find her a keepsake. ]** or [ Cork it and let it drift. ]
 
 1. **Follow the trail**: Find her something that stands still
-   *The wheel. There is no river, and it turns.*  
-   *The millstone. That is going round as well.*  
-   *A dead man, perfectly still. He is waiting until you have passed.*
-2. **A named foe**: Ask him if he always stands so still (The Man Who Stood Quite Still: a Stoneneck, who goes under)
-   *(rises)* You looked away! I had been so GOOD!
-   *(falls)* There. Now I can do it properly.
-3. **Find**: Take a chip off the stone
-   *A line cut in it. The river stood here. It has not moved since.*
-   *You put the chip in the bottle, and lay the bottle back.*  
-   *When you look again there is a wet patch, and no bottle.*
-4. **Let time pass**: Wait for the post (2 places finished elsewhere)
-5. **A letter**: Read what the next bottle says
-   > Dear friend. Your stone has come. I have put it on the table. It slides off, of course, but you can see that it does not want to. We have voted it the best thing aboard. The purser let go to applaud it. We wave when he comes round. We are a good deal lower now. The water is above the windows, and the sky is about the size of a plate. The captain says that it is bound to stop. I do look forward to that.  
+   *No water for years. The wheel spins anyway.*  
+   *So does the millstone. Try something dead.*  
+   *Perfect. A corpse. Wait. Did the bastard just wink?*
+2. **A named foe**: Kill the man playing dead (The Man Who Stood Quite Still: a Stoneneck, who goes under)
+   *(rises)* You blinked! My turn!
+   *(falls)* Best of three?
+3. **Find**: Chip the flood mark off the stone
+   *The water's long gone. Its high mark hasn't budged an inch.*
+   *You seal the chip in her bottle and set it down.*  
+   *A damp circle in the dust. It's on its way.*
+4. **Let time pass**: Clear two places for a reply {n}/{of} (2 places finished elsewhere)
+5. **A letter**: Read Augusta's reply
+   > Dear friend, your stone arrived. When it slid off the table the whole company leaned over to catch it. The ship tipped and the purser fell out. We wave as he goes past. He's getting rather good at swimming in circles. The sky's down to the size of a dinner plate. The captain promises we'll soon come to a stop. Yours, A. Merivale.  
    > *Augusta Merivale, passenger*
 
 **The end**  
-**Miss Augusta Merivale:** P.S. The captain says: nearly there. He is holding my hand rather tightly.
+**Miss Augusta Merivale:** P.S. He's given me his life belt. Do you think he's serious?
 
 Given: **Her Other Ring** (ring). *She sends it for the postage. It is worn thin on the inside, where she holds on to the rail.*  
-On the tablecloth: "Any time you like. It is always about three." (Miss Augusta Merivale)  
-From now on: I have one bottle left. I am saving it.  
-In the book: *On a table that goes round and round lies a stone with a line on it. It does not want to.*
+On the tablecloth: "Any time. It's always three here." (Miss Augusta Merivale)  
+From now on: **Miss Augusta Merivale:** One bottle left. I'll save it for landfall.  
+In the book: *My chip of stone reached Augusta on a ship trapped in the Maelstrom. Her captain thinks the spinning will stop soon.*
 
 ## One Vessel, Inward Bound
 
@@ -76,32 +76,32 @@ In the book: *On a table that goes round and round lies a stone with a line on i
 
 <sub>A lighthouse keeper whose light was put out has set it up again on a heath, a week from the sea, and would like somebody to come in by it, for the log.  Leaves: warmth, and a wish to find him a chair, and then to find whoever put out his lamp. True: people have been walking round his lamp for three years; they took it for a star, and kept their distance. Believed: one is doing an old man a kindness.  Once somebody walks straight at it, the others come after; and the last four are off the ship that struck when his light was put out.</sub>
 
-**Jethro Pascoe:** Stand clear of the light, please. This is where the ships come in.  
-**Jethro Pascoe:** They put mine out, on the coast. I still had the oil.  
-**Jethro Pascoe:** Three years on this heath, and not one ship. One cow. No survivors.  
-**Jethro Pascoe:** Would you go out there, and come in by it? For the log.
+**Jethro Pascoe:** Careful with that lamp. It's the last of my lighthouse.  
+**Jethro Pascoe:** They put the light out on the coast. I set up inland.  
+**Jethro Pascoe:** Three years on this heath. One cow ran aground. Lost with all hands.  
+**Jethro Pascoe:** Walk out to the standing stone. See if my light brings you back.
 
-**[ I will be your ship. ]** or [ There is no sea here. ]
+**[ Aye, I'll sail. ]** or [ We're miles from the sea. ]
 
-1. **Find**: Go out as far as the light can be seen (something wakes)
-   *From here it is a very small light. It is the only one.*
-2. **Walk with**: Come in by the light
-   *(setting out)* **A Woman with a Trunk:** Are you going in? We took it for a star. We kept our distance.
-   *(on the way)* **A Woman with a Trunk:** There are more behind us. They saw somebody walking straight.
-   *(when it gets bad)* **A Woman with a Trunk:** It has hold of my trunk!
-   *(arrived)* **A Woman with a Trunk:** Is this in? It is only a man with a lamp.
+1. **Find**: Reach the standing stone on the heath (something wakes)
+   *The keeper's light could pass for a star from here.*
+2. **Walk with**: Lead the travellers back to the lamp
+   *(setting out)* **A Woman with a Trunk:** You're walking towards that star? Can we come too?
+   *(on the way)* **A Woman with a Trunk:** Folk behind us are leaving the path. They're following you!
+   *(when it gets bad)* **A Woman with a Trunk:** Hey! That's my luggage!
+   *(arrived)* **A Woman with a Trunk:** A man with a lamp. We've been circling him for three years.
 
 **The end** (back with Jethro Pascoe)  
-**Jethro Pascoe:** I have you in the log. One, inward bound, on foot.  
-**Jethro Pascoe:** And twenty-six behind you, of whom nobody had informed me.  
-**Jethro Pascoe:** The last four are wet. They say that they are off the Patience.  
-**Jethro Pascoe:** She struck the night my light was put out. They have walked.  
-**Jethro Pascoe:** I shall want more chairs.
+**Jethro Pascoe:** One vessel arrived under your own steam.  
+**Jethro Pascoe:** And twenty-six passengers! Where the devil did you stow them?  
+**Jethro Pascoe:** Those four dripping on my boots sailed on the Patience.  
+**Jethro Pascoe:** She broke up the night they put out my light.  
+**Jethro Pascoe:** Right. Soup for twenty-seven.
 
 Given: **The Log of a Light Inland** (offhand). *Eleven hundred nights, and under every one of them: no ships. The last page is full to the margins.*  
-On the tablecloth: "All night. I have the oil."  
-From now on: Sixteen more before morning. The wet ones ask me who put it out.  
-In the book: *There is a lighthouse on the heath, a week from the sea. No ship has ever been lost there.*
+On the tablecloth: "All night if you've got the oil."  
+From now on: The dead keep asking who put out my light. I'd like to know myself.  
+In the book: *Pascoe's inland lamp brought twenty-six travellers home. Four walked here from a shipwreck.*
 
 ## The Last of the Ministry
 
@@ -109,31 +109,31 @@ In the book: *There is a lighthouse on the heath, a week from the sea. No ship h
 
 <sub>The tea girl of a drowned country is all that is left of its government, and wants to be sworn in, so that she can let its navy go home.  Leaves: one laughs, then sees her finger going on tapping.  A state occasion on a railway platform. True: the ninety men know the hand at the key; they had her biscuits. Believed: she is nobody, and they will not obey her.  (The Iron Leviathan is found nearer home after this, still in step: it was an order, after all.)</sub>
 
-**Dulcie Penhale:** Mind the wire, dear. That is my navy.  
-**Dulcie Penhale:** My country went under. I did the teas, so I was upstairs.  
-**Dulcie Penhale:** Ninety men, drowned these fifty years. While I tap, they do not know it.  
-**Dulcie Penhale:** My wrist is going. Only a minister can send them home. Swear me in?
+**Dulcie Penhale:** Don't trip over that wire, dear. I've an entire navy on the end.  
+**Dulcie Penhale:** When the Ministry sank, I was upstairs making tea. Only one left.  
+**Dulcie Penhale:** Ninety drowned sailors. Fifty years waiting for orders.  
+**Dulcie Penhale:** Only a minister can call them home. Will you swear me in?
 
-**[ Raise your right hand. ]** or [ I am no judge. ]
+**[ I name you Minister. ]** or [ I can't swear you in. ]
 
-1. **In the right order**: Swear in the government
-   *Hand on the book. Hand in the salt. Then ring for tea.*
-   **Dulcie Penhale:** Is that all? They used to close the road for it.
-2. **A letter**: Send the order, and wait for the answer
-   > Ministry to Leviathan. Go home. Penhale, Minister. Leviathan to Ministry. Order received. Ninety men, all well in the circumstances. Going home. The men ask: is that the Penhale who did the biscuits.  
+1. **In the right order**: Swear in Dulcie Penhale
+   *Touch the book, then the salt sacks. Ring the bell for tea.*
+   **Dulcie Penhale:** Goodness. The last fellow had a parade and two assassinations.
+2. **A letter**: Wire the Leviathan
+   > Ministry to Leviathan. Return home at once. Penhale, Minister. Leviathan to Ministry. Homeward bound with all ninety men. Forgive the question, Ma'am. Are you the Mrs Penhale who made us those lovely ginger biscuits?  
    > *The wire*
-3. **Stay**: Sit with the government (12 seconds)
-   **Dulcie Penhale:** It was only ginger.  
-   *Her finger goes on tapping, on her knee. There is no key under it.*
+3. **Stay**: Sit beside Dulcie at the wire (12 seconds)
+   **Dulcie Penhale:** They remember the biscuits. After fifty years.  
+   *Her finger keeps tapping out orders against her knee.*
 
 **The end** (back with Dulcie Penhale)  
-**Dulcie Penhale:** Well. That is the country seen to.  
-**Dulcie Penhale:** I have abolished it. It seemed tidier.
+**Dulcie Penhale:** That's the navy sorted. One last bit of business.  
+**Dulcie Penhale:** I've abolished the Ministry. Damned place ruined my wrist.
 
 Given: **The Great Seal** (ring). *It sealed four treaties and a war. She used to borrow it to cut out the biscuits, and that is how they knew her.*  
-On the tablecloth: "Four o'clock. I can bring the tray round."  
-From now on: I have nothing on this evening. I keep looking for it.  
-In the book: *Four hundred fathoms down, a street of iron is going home in step. Somebody has put the kettle on.*
+On the tablecloth: "Four o'clock. I'll bring the tea."  
+From now on: My hands keep reaching for the wire. Give them a cup instead.  
+In the book: *Minister Penhale sent the Leviathan home with ninety men. They recognised her by her ginger biscuits.*
 
 ## The Rain Barrel
 
@@ -141,34 +141,34 @@ In the book: *Four hundred fathoms down, a street of iron is going home in step.
 
 <sub>A sailor has gone up into the sky to be away from the sea, because he says that he cut the rope his brother hung on, and his brother comes up in the rain barrel to ask after his chest.  Leaves: a lump in the throat, and rain.  A ghost story in which the ghost is the kinder one. True: the rope had worn through; he has told himself the other thing ever since. Believed: the dead man comes to accuse him.  The turn is that the dead man never could lie.</sub>
 
-**Jowan Goss:** Is that rain? Do not let it settle.  
-**Jowan Goss:** I signed on up here because there is no sea. They keep a barrel.  
-**Jowan Goss:** My drowned brother comes up in it, and asks after my chest.  
-**Jowan Goss:** One rope for two. I cut him loose. Now kick that barrel over!
+**Jowan Goss:** I went to sea with my brother. Came home with half a rope.  
+**Jowan Goss:** I cut it. Now I work up here, miles above the bloody sea.  
+**Jowan Goss:** When it rains, he comes up in that barrel asking about my cough.  
+**Jowan Goss:** Tip it out before he gets here!
 
-**[ Let me see who is in it. ]** or [ It is only rain. ]
+**[ Let him speak first. ]** or [ Tip it out yourself. ]
 
-1. **Hold the place**: Keep the barrel upright (45 seconds)
-   *It fills to the brim. Somebody in it takes his cap off.*  
-   **The Man in the Barrel:** Mind the rim! It was a long way up!  
-   **The Man in the Barrel:** I have come up in worse. There was a font.
-2. **Go and see**: Hear what he has come to say
-   **The Man in the Barrel:** He cut nothing. The rope had worn through. He was asleep at the time.  
-   **The Man in the Barrel:** He has told himself the other thing for three years. Hence the cough.  
-   **The Man in the Barrel:** Give him this. It is wet. I cannot help that.
-3. **Hand over**: Give Jowan Goss what his brother knitted (A wet jersey)
-   **YOU:** He says that the rope had worn through.  
-   **Jowan Goss:** I had the knife in my hand! He would say that. He is lying.  
-   **Jowan Goss:** He never could lie. Oh. He never could.  
-   **Jowan Goss:** Three years, you wet bastard! And look at this. It has three sleeves!
+1. **Hold the place**: Defend the barrel until he surfaces (45 seconds)
+   *A cap breaks the surface. Its owner doffs it.*  
+   **The Man in the Barrel:** Hands off the barrel! I've swum all this way!  
+   **The Man in the Barrel:** Last time I surfaced in a font. Scared the piss out of a priest.
+2. **Go and see**: Talk to the drowned sailor
+   **The Man in the Barrel:** Jowan never cut that rope. It frayed through while he slept.  
+   **The Man in the Barrel:** Three years he's blamed himself. Won't even let me hear his cough.  
+   **The Man in the Barrel:** Knitted him a jersey. Tell him to dry it first.
+3. **Hand over**: Bring the wet jersey to Jowan (A wet jersey)
+   **YOU:** Your brother says the rope wore through.  
+   **Jowan Goss:** I had a knife in my hand. He's lying to spare me.  
+   **Jowan Goss:** Wait. Here's the rope. Frayed at both ends. He's right.  
+   **Jowan Goss:** Three years! You wet bastard. You've given me three sleeves.
 
 **The end**  
-**Jowan Goss:** It has rained the whole week. I have put the barrel under the gutter.
+**Jowan Goss:** Help me roll this under the gutter. I want him to see it fits.
 
 Given: **The Bung** (amulet). *He pulled it out of the barrel every night for three years. He says he will not be wanting it.*  
-On the tablecloth: "When it rains. There will be two of us."  
-From now on: Is that rain? Let it.  
-In the book: *Jowan Goss keeps a full barrel under the gutter. He has looked at the end of the rope. He has not said what it looks like.*
+On the tablecloth: "When it rains. I'll bring my brother."  
+From now on: Hear that rain? My brother's coming round.  
+In the book: *Jowan checked the rope. His brother was right. He keeps the rain barrel full for visits.*
 
 ## The Same Penny
 
@@ -176,31 +176,31 @@ In the book: *Jowan Goss keeps a full barrel under the gutter. He has looked at 
 
 <sub>A woman who gathers eggs throws a penny into the sea every morning to have her boy back, and every evening somebody buys an egg with it.  Leaves: one would like to go home and look in on somebody.  A love story of two people and one coin. True: it is he who buys the egg. It falls on his head. Believed: the sea is giving her her money back, that is, it refuses.  She hears him say it, and counts her eggs. She has known for four years: read what she leaves out for the gulls.</sub>
 
-**Tamsin Kittow:** Pull me up a bit. There. Do you see this penny?  
-**Tamsin Kittow:** I cut that notch. Every morning I throw it in, for my boy.  
-**Tamsin Kittow:** And at the ninth bell somebody buys an egg with it.  
-**Tamsin Kittow:** That is the sea giving me my money back. Find out who it is.
+**Tamsin Kittow:** See that nick? I'd know this penny anywhere.  
+**Tamsin Kittow:** I toss it over the cliff for my drowned boy every morning.  
+**Tamsin Kittow:** Come the ninth bell, the dead come ashore to shop.  
+**Tamsin Kittow:** One of them keeps buying eggs with my penny. Watch the basket for me?
 
-**[ I will find out who. ]** or [ It is only a penny. ]
+**[ I'll watch the sale. ]** or [ Keep a closer eye on it. ]
 
 1. **Follow the trail**: Follow the wet footprints from the basket
-   *Wet feet, going down. Halfway they turn round, and stand, and go on.*  
-   *Here somebody sat to eat an egg. The salt has been put back.*  
-   *The lowest step, half under water. Eggshells, washed, in rows. Hundreds.*
-2. **Overhear**: Listen at the basket at the ninth bell
-   **A Lad in Oilskins:** A brown one, please.  
-   **Tamsin Kittow:** Penny.  
-   **A Lad in Oilskins:** It comes down every morning and hits me on the head.  
-   **A Lad in Oilskins:** I think somebody up there means it kindly.
+   *Wet footprints turn back towards the basket, then down the steps.*  
+   *A tuft of brown shell. Someone folded the salt paper back up.*  
+   *Hundreds of washed eggshells lined up where the steps meet the tide.*
+2. **Overhear**: Listen as Tamsin sells the egg
+   **A Lad in Oilskins:** One brown egg, please. With the salt.  
+   **Tamsin Kittow:** That'll be one penny, love.  
+   **A Lad in Oilskins:** Here. Falls out of the sky each morning. Right on my head.  
+   **A Lad in Oilskins:** I reckon someone up there still feeds me.
 
 **The end** (back with Tamsin Kittow)  
-**Tamsin Kittow:** I did not see who it was. I was counting.  
-**Tamsin Kittow:** I shall throw it a little more to the left.
+**Tamsin Kittow:** Don't say his name. We don't, here. I saw him.  
+**Tamsin Kittow:** Tomorrow I'll aim a bit to the left.
 
 Given: **Salt, for the Gulls** (amulet). *A twist of paper. She leaves one out beside the eggs every evening. Gulls do not take salt.*  
-On the tablecloth: "First light. I am out throwing money away."  
-From now on: Brown ones are a penny. They have not gone up.  
-In the book: *Every morning Tamsin Kittow throws a penny into the sea, a little to the left. Every evening she earns one.*
+On the tablecloth: "At dawn, once I've thrown my money away."  
+From now on: Still a penny. I'd have to throw two if I put them up.  
+In the book: *Tamsin's son comes up for an egg each night. She sends him the price of it every morning.*
 
 ## Somebody to Eat It
 
@@ -208,41 +208,41 @@ In the book: *Every morning Tamsin Kittow throws a penny into the sea, a little 
 
 <sub>A drowned man comes home for supper nineteen years late, cannot eat, and asks a stranger to clear his plate while his wife is looking away.  Leaves: one laughs with a full mouth, and then cannot swallow.  A comedy at table. True: he never ate a turnip in his life; whoever leaves them gives her back a plate that she knows, and whoever does not has given himself away. Believed: an empty plate is the kind lie.  Two people act for each other, and the guest is the only one who eats. (Next to letter 5, which nobody mentions. It agrees with l_sure: he is there at nine, for a minute, and what came out of the sea he can eat.)</sub>
 
-**Marrin's Husband:** You eat, do you? The living generally do.  
-**Marrin's Husband:** My wife kept supper hot for nineteen years. It runs out at my boots.  
-**Marrin's Husband:** A crab stays down. Pie does not. And I get one minute, at nine.  
-**Marrin's Husband:** Sit by me, and when she turns to the stove, eat mine.
+**Marrin's Husband:** Got a stomach? Mine's feeding the fish.  
+**Marrin's Husband:** My wife kept supper hot for nineteen years. Now I've one minute ashore.  
+**Marrin's Husband:** I can eat crab. Her pie runs straight out my boots.  
+**Marrin's Husband:** Sit beside me and eat my share while she's at the stove.
 
-**[ I am hungry. ]** or [ I have eaten. ]
+**[ Pass me the fork. ]** or [ I'm full. ]
 
 1. **Stay**: Have supper with Marrin Teague (12 seconds)
-   **Marrin Teague:** Sit. I do not regret it, you know. People think I must.  
-   **Marrin's Husband:** Very good, this.  
-   *Under the table there is a small splash. Nobody looks down.*
+   **Marrin Teague:** Come sit. Nineteen years I've kept his place. I'd do it again.  
+   **Marrin's Husband:** Lovely crust, dear.  
+   *Gravy patters on the floorboards. He nudges your elbow.*
 2. **A choice**
-   *His plate. Pie, gravy, and three slices of turnip.*
-   - **[ Eat all of it ]** A clean plate. She will like that. *(what the hero does alone)*
+   *He pushes his plate over. Pie, gravy and three slices of turnip.*
+   - **[ Eat all of it ]** Leave her a spotless plate. *(what the hero does alone)*
       1. **Go and see**: Say good night at the door
-         **Marrin Teague:** You ate the turnips.  
-         **YOU:** I was hungry.  
-         **Marrin Teague:** He cannot abide a turnip. The dog always had them.  
-         **Marrin Teague:** Come tomorrow. He does so like to see me pleased.
-   - **[ Leave the turnips ]** Something tells you that he would have.
+         **Marrin Teague:** You even ate his turnips.  
+         **YOU:** Good pie. I got carried away.  
+         **Marrin Teague:** He'd slip those to the dog. Hated them since he was little.  
+         **Marrin Teague:** Come back tomorrow. He's gone to such trouble to make me happy.
+   - **[ Leave the turnips ]** He slid those to the far edge of the plate.
       1. **Go and see**: Say good night at the door
-         **Marrin Teague:** He has left the turnips.  
-         **Marrin Teague:** He always left the turnips. The dog had them.  
-         *She holds on to the door for a moment.*  
-         **Marrin Teague:** Nineteen years I have not seen that plate. Whoever you are, thank you.
-     at the end: **Marrin's Husband:** She put her hand on my sleeve. It is wet. She left it there.
-     afterwards: Marrin Teague cooks turnips on Sundays again. They come back on the plate, and she keeps the plate for a while.
+         **Marrin Teague:** Oh, look. Three slices tucked under the rim.  
+         **Marrin Teague:** He used to save those for the dog.  
+         *She grips the doorframe with both hands.*  
+         **Marrin Teague:** Nineteen years since I cleared that plate. Thank you.
+     at the end: **Marrin's Husband:** She put her hand on my wet sleeve. Didn't take it off.
+     afterwards: I left the turnips on the plate. Marrin stood there holding it long after her husband went back to sea.
 
 **The end**  
-**Marrin's Husband:** She says my appetite has come back. She was singing.
+**Marrin's Husband:** I heard her singing all the way down to the wreck.
 
 Given: **His Napkin Ring** (ring). *Laid out every evening for nineteen years, and bright as new. It rusted the evening he came home.*  
-On the tablecloth: "A minute at a time. It adds up."  
-From now on: It is dumplings until Sunday. I am so sorry.  
-In the book: *Marrin Teague says that she does not regret it. She has begun to cook without turnips.*
+On the tablecloth: "Give me a minute each visit. It'll add up."  
+From now on: She's doing dumplings tomorrow. Wear old boots.  
+In the book: *Marrin knew I ate her husband's supper. He's invited me back for dumplings.*
 
 ## Seventeen Late
 
@@ -250,39 +250,39 @@ In the book: *Marrin Teague says that she does not regret it. She has begun to c
 
 <sub>The harbour clerk wants the ninth bell to be on time; it has been seventeen late since it was recast.  Leaves: relief, and it is allowed to be loud.  A farce about punctuality, for those who know what is in the bell; and it drips. True: it is late because Mrs Strake was always late, and the drowned want it so: on the stroke they come up as they drowned, and late they come up with their hair done. Believed: a fault in the casting.  The names nobody may say aloud, their owners have written down themselves; and the clerk knows one of the hands.</sub>
 
-**Perpetua Duly:** Eight bells on the stroke. The ninth is seventeen late. Every bloody time.  
-**Perpetua Duly:** Until it rings, the drowned wait on my stair, and they leak.  
-**Perpetua Duly:** And we never say who they are. A drowned name fetches him up.  
-**Perpetua Duly:** I sent the founder a complaint. He framed it. Would you see to it?
+**Perpetua Duly:** Twice an hour the ninth bell rings seventeen seconds late.  
+**Perpetua Duly:** The drowned can't come ashore till it rings. They queue on my stairs.  
+**Perpetua Duly:** Say one of their names aloud and up they come early. We daren't.  
+**Perpetua Duly:** Ask Jabez to fix that bell. The damp's getting into my books.
 
-**[ I will speak to him. ]** or [ Leave it late. ]
+**[ I'll time the bell. ]** or [ What's seventeen seconds? ]
 
 1. **Stay**: Wait for the ninth bell with Jabez Strake (17 seconds)
-   **Jabez Strake:** I cannot hear it. I feel it in my teeth. Bite the rail.  
-   **YOU:** Seventeen late.  
-   **Jabez Strake:** She was seventeen late to the church. They had put the candles out.
-2. **Overhear**: Listen on the stair to those who wait
-   **A Lady on the Stair:** Is that the bell?  
-   **A Gentleman in Taxes:** Not yet. The founder's wife fell into the metal. She always did dawdle.  
-   **A Lady on the Stair:** Let her! If it rings on time, I come up just as I drowned.  
-   **A Lady on the Stair:** I did once. Eel in my hair, crab in my drawers. My husband waved.
-   **A Lady on the Stair:** We have written a petition. The rest of us are at sea. Ask them hard.
-3. **Take from the fallen**: Signatures of the drowned: {n} of {of} (at Aboard the Dawnwake or Wreckers' Cove; 8 of them; a wet signature)
-   *One signature goes right off the page. You may have asked too hard.*  
-   *One held the pen for a long time. It is years since anybody asked.*
-4. **Hand over**: Hand in the petition of the drowned (at Ninth Bell Harbour; A petition, wet through)
-   **Perpetua Duly:** Sixty names, and a finger. I cannot read this out.  
-   **YOU:** They wrote them themselves. You need only look.
+   **Jabez Strake:** Bite the rail with me. You'll feel the bell in your teeth.  
+   **YOU:** Seventeen seconds late.  
+   **Jabez Strake:** Same as my wife on our wedding day. Had to light the candles twice.
+2. **Overhear**: Listen to the drowned on the stair
+   **A Lady on the Stair:** Was that our bell?  
+   **A Gentleman in Taxes:** Give Mrs Strake a moment. Even cast in bronze, she takes her time.  
+   **A Lady on the Stair:** I need those seconds. Otherwise I come up exactly as I drowned.  
+   **A Lady on the Stair:** Crab up my drawers waving both claws. My husband waved back.
+   **A Lady on the Stair:** Fifty-two signed for a delay. Get eight more from the drowned at sea.
+3. **Take from the fallen**: Collect wet signatures {n}/{of} (at Aboard the Dawnwake or Wreckers' Cove; 8 of them; a wet signature)
+   *Ink and blood on the page. One sailor signed with his whole hand.*  
+   *Another kept hold of the pen. First time anyone asked his opinion.*
+4. **Hand over**: Bring the petition to Perpetua (at Ninth Bell Harbour; A petition, wet through)
+   **Perpetua Duly:** Sixty names and one finger. I can't read these names aloud!  
+   **YOU:** Read them to yourself. They want those seconds.
 
 **The end** (back with Perpetua Duly)  
-*She reads with her lips shut. At one line she stays.*  
-**Perpetua Duly:** I have had him down as due for eleven years.  
-**Perpetua Duly:** Very well. I have ruled a column for it. Late, as usual.
+*She reads in silence. Her thumb stops by a familiar signature.*  
+**Perpetua Duly:** Eleven years I've had his ship down as due.  
+**Perpetua Duly:** Petition granted. I'll amend the timetable.
 
 Given: **A Petition for Lateness** (amulet). *Sixty hands, all wet. Each of them has taken great trouble over the spelling.*  
-On the tablecloth: "From half past six. I shall be there at twenty past."  
-From now on: It has not once been late for being late.  
-In the book: *The ninth bell is late by order of the harbour. The drowned have begun to come up with their hair done.*
+On the tablecloth: "Half past six. I'll be there ten minutes early."  
+From now on: Nine and seventeen seconds. Punctual to the last drop.  
+In the book: *The drowned get seventeen seconds to tidy themselves before the bell. Perpetua found a missing sailor's name on their petition.*
 
 ## How Late Was It?
 
@@ -290,30 +290,30 @@ In the book: *The ninth bell is late by order of the harbour. The drowned have b
 
 <sub>The founder's teeth are gone, and he asks a stranger how late the bell was; and it was on time.  Leaves: one's own hands feel the rope.  The end of a marriage, put off twice an hour. True: whoever is down there long enough stops being late, and that was the last of her. Believed: his teeth are failing him.  He holds the bell back himself, from now on, for a count of seventeen.</sub>
 
-**Jabez Strake:** You. To my face, please. The bell went just now.  
-**Jabez Strake:** I had my teeth on the rail, and I did not like it.  
-**Jabez Strake:** How late was it?
+**Jabez Strake:** Put your teeth to the rail. Feel anything strange?  
+**Jabez Strake:** I know the sound of my wife's bell. This felt wrong.  
+**Jabez Strake:** Ask downstairs. How late did she ring?
 
-**[ I will ask on the stair. ]** or [ I was not listening. ]
+**[ I'll ask the drowned. ]** or [ Ask on the stairs yourself. ]
 
 1. **Go and see**: Ask on the stair how late the bell was
-   **A Lady on the Stair:** It rang on the stroke. I have only half my hair up.  
-   **A Lady on the Stair:** It never used to hurry anybody. It had manners.
-2. **Stay**: Hold the ninth rope with Jabez Strake (17 seconds)
-   **YOU:** It was on time.  
-   **Jabez Strake:** When the bell is on time, the last bit of her is gone.  
-   **Jabez Strake:** Take hold here, with me. When it pulls, do not let it.  
-   **YOU:** Fifteen. Sixteen.  
-   **Jabez Strake:** Now.
+   **A Lady on the Stair:** Dead on time. Look at me! Half my hair's still down there.  
+   **A Lady on the Stair:** I used to have seventeen seconds to do my pins.
+2. **Stay**: Hold the bell rope for seventeen seconds (17 seconds)
+   **YOU:** Right on time, Jabez.  
+   **Jabez Strake:** Those seventeen seconds were all I had left of her.  
+   **Jabez Strake:** Grab the rope. Don't let go till we've counted them out.  
+   **YOU:** Fifteen. Sixteen. Seventeen.  
+   **Jabez Strake:** Let her ring!
 
 **The end** (back with Jabez Strake)  
-**Jabez Strake:** There she is.  
-**Jabez Strake:** It is only twice an hour. I can sleep in between.
+**Jabez Strake:** That's my girl.  
+**Jabez Strake:** Twice an hour. Plenty of time to sleep between bells.
 
 Given: **A Turn of the Ninth Rope** (ring). *It is worn smooth in two places, a hand apart. He only ever held the one.*  
-On the tablecloth: "Twice an hour I am busy. Otherwise put me down."  
-From now on: Not now. I am counting.  
-In the book: *The ninth bell is seventeen late. Jabez Strake sleeps in between, with the rope round his wrist.*
+On the tablecloth: "I can do half an hour. Then I have to mind the bell."  
+From now on: Easy now. Six... seven...  
+In the book: *Jabez holds the bell rope seventeen seconds past the hour and half hour. He still feels his wife in the note.*
 
 ## For Their Discretion
 
@@ -321,36 +321,36 @@ In the book: *The ninth bell is seventeen late. Jabez Strake sleeps in between, 
 
 <sub>A town has always paid its seals a barrel of herring a year, for their discretion, and is short.  Leaves: a laugh, and one counts the seals again.  A crime story without a detective. True: a tax inspector was pushed off the quay, in the grandfathers' time; he comes shopping at the ninth bell, and is given the right change by the grandson. Believed: a pretty custom.  The last thing the alderman says is that next year it will be two barrels.</sub>
 
-**Alderman Vosper:** Not so loud. They are on the slip, and they listen.  
-**Alderman Vosper:** We pay the seals a barrel of herring a year to keep quiet.  
-**Alderman Vosper:** It is in the ledger. It does not say what they saw.  
-**Alderman Vosper:** This year we are short. Fill it up, would you, before they talk?
+**Alderman Vosper:** Keep your voice down. Seals on the slip.  
+**Alderman Vosper:** We've paid them a barrel of herring a year for seventy years.  
+**Alderman Vosper:** Hush money. There's a whole page torn out where it says why.  
+**Alderman Vosper:** We're six fish short. Get them from the drowned. Hurry!
 
-**[ I will see them paid. ]** or [ They are seals. ]
+**[ I'll feed the witnesses. ]** or [ Don't feed the seals. ]
 
 1. **Take from the fallen**: Herring from dead pockets: {n} of {of} (at Aboard the Dawnwake or Wreckers' Cove; 6 of them; a herring)
-   *This one was still breathing. The herring, not the man.*
-2. **Carry**: Take the barrel out to the seals (at Wreckers' Cove; The barrel for the seals: do not break it)
-   *(setting out)* *It smells. Everything in the cove has turned its head.*
-   *(when it is hit)* *Something has caught that one*  
-   *They saw that*  
-   *They are counting out loud*
-   *(arrived)* *Forty seals on the last rock. They count, and look at the tax office.*
-   *(broken)* *It is half a barrel. The largest seal clears its throat.*
-3. **Overhear**: Two gentlemen meet on the stair (at Ninth Bell Harbour)
-   **Alderman Vosper:** So windy, the day you fell in. My grandfather always said so.  
-   **A Gentleman in Taxes:** I was pushed, sir. I had just asked for the receipts.  
-   **A Gentleman in Taxes:** But you have all been so very correct with my change.
+   *Something's breathing in his pocket. Just the herring.*
+2. **Carry**: Deliver the barrel intact to the seals (at Wreckers' Cove; The barrel for the seals: do not break it)
+   *(setting out)* *Forty seals lift their noses together. The barrel stinks worse than they do.*
+   *(when it is hit)* *A fish slips through a crack!*  
+   *The seals saw that one go!*  
+   *They're counting aloud now!*
+   *(arrived)* *The biggest seal finishes counting and points a flipper at the tax office.*
+   *(broken)* *Half a barrel left. The biggest seal clears its throat.*
+3. **Overhear**: Eavesdrop on Vosper and the taxman (at Ninth Bell Harbour)
+   **Alderman Vosper:** Grandfather said there was a dreadful gale the day you fell in.  
+   **A Gentleman in Taxes:** Your grandfather pushed me. I'd just asked to see his receipts.  
+   **A Gentleman in Taxes:** I must say he's been quite prompt with the fish.
 
 **The end** (back with Alderman Vosper)  
-**Alderman Vosper:** And?  
-**YOU:** They ate the herring.  
-**Alderman Vosper:** Not one word, in my time or my father's.
+**Alderman Vosper:** Well? Did those bloody seals talk?  
+**YOU:** No. Your witness did.  
+**Alderman Vosper:** Seventy years. We've been paying the wrong bastards.
 
 Given: **A Good Dry Hat** (helm). *It was found on the quay seventy years ago, with nobody under it. Everybody remembers how windy it was.*  
-On the tablecloth: "Low tide, after dark. The seals and I."  
-From now on: Two barrels, from next year. The fat one winked at me, the sod.  
-In the book: *The seals of Ninth Bell have been paid, and have nothing to add. The tax office is still to let.*
+On the tablecloth: "Low tide, after dark. Mind if I bring the seals?"  
+From now on: Two barrels next year. One for the gentleman in taxes.  
+In the book: *Vosper's grandfather drowned a taxman. The seals kept quiet. The taxman came back.*
 
 ## One Bad Rope
 
@@ -358,33 +358,33 @@ In the book: *The seals of Ninth Bell have been paid, and have nothing to add. T
 
 <sub>A rope walker made four thousand ropes for hangings and one of them badly, on purpose, and wants to know who got it.  Leaves: cold, slowly.  The confession of a man who believes he is telling something to his credit. True: somebody lived by it, and lay on the deck under his brother, who had the next one. Believed: one good deed among four thousand.  He remembers the next one as well. He was pleased with it.</sub>
 
-**Elias Lay:** Good morning. I see people when they have gone by. I walk backwards.  
-**Elias Lay:** I once made four thousand ropes for forty ships. Not for the sails.  
-**Elias Lay:** One I made badly, on purpose. It would not have held a cat.  
-**Elias Lay:** I should like to know who got it.
+**Elias Lay:** I walk backwards to twist rope. Walk with me a bit.  
+**Elias Lay:** I made four thousand nooses for the Hanged Fleet.  
+**Elias Lay:** Slipped in one rotten strand. One of those men should have walked away.  
+**Elias Lay:** Find out whose neck I spared. They numbered every man.
 
-**[ I will look for the rope. ]** or [ Some other morning. ]
+**[ I'll check their tags. ]** or [ I don't want to know. ]
 
 1. **Take from the fallen**: Tags off hanged men: {n} of {of} (at The Hanged Fleet; 5 of them; a numbered tag)
-   *2,609. 2,610. 2,612. There is no 2,611.*
-2. **A named foe**: Find who kept the count (at The Hanged Fleet; The Bosun Who Is One Short: a Bosun Grell Halfpint, who is tied to something)
-   *(rises)* Three thousand nine hundred and ninety-nine. Stand just there.
-   *(falls)* Four thousand.
-   *On his list, against 2,611: Nankivell. Rope at fault. Let go.*
-3. **Go and see**: Ask Denzil Nankivell, who trims the lamps (at Ninth Bell Harbour)
-   **Denzil Nankivell:** He has wished my back good morning ever since. I wear a high collar.  
-   **Denzil Nankivell:** My brother was the next one along. His held.  
-   **Denzil Nankivell:** He might have made two.
+   *Five tags near the gap. Number 2,611 is missing.*
+2. **A named foe**: Kill the bosun and check his list (at The Hanged Fleet; The Bosun Who Is One Short: a Bosun Grell Halfpint, who is tied to something)
+   *(rises)* Three thousand nine hundred and ninety-nine. Your neck will do nicely.
+   *(falls)* Four thousand. Count me in.
+   *Entry 2,611. Denzil Nankivell. Faulty rope. Released.*
+3. **Go and see**: Find Denzil, the lamp trimmer (at Ninth Bell Harbour)
+   **Denzil Nankivell:** I keep my collar up. The rope maker walks past me every morning.  
+   **Denzil Nankivell:** My brother hung beside me. His rope held.  
+   **Denzil Nankivell:** Couldn't he have spoiled two?
 
 **The end** (back with Elias Lay)  
-**YOU:** He lived. His brother was next to him.  
-**Elias Lay:** That would be twenty-six twelve.  
-**Elias Lay:** I remember it. I was pleased with that one.
+**YOU:** Denzil lived. His brother was next in line.  
+**Elias Lay:** Number 2,612. Made that one after supper.  
+**Elias Lay:** I remember showing my apprentice how well I'd made it.
 
 Given: **Number 2,611** (legs). *The worst rope he ever laid, worn as a belt. It took him twice as long as any of the others.*  
-On the tablecloth: "Dusk, if I may stand facing the wrong way."  
-From now on: Good morning. Was that you?  
-In the book: *Elias Lay makes all his ropes badly now. Nobody in Ninth Bell has complained, except about the washing.*
+On the tablecloth: "Dusk, if you don't mind which way I'm facing."  
+From now on: Mind your step. Loose strands everywhere these days.  
+In the book: *Elias saved Denzil with one rotten rope. He's started leaving a bad strand in every coil.*
 
 ## Told Apart
 
@@ -392,34 +392,34 @@ In the book: *Elias Lay makes all his ropes badly now. Nobody in Ninth Bell has 
 
 <sub>A tattooist put the wrong names on two drunken friends, so one widow has a grave and the other waits; he wants the one who waits to be told.  Leaves: respect, and a wish for plum cake.  A lie that has been kept up like a garden. The one who was never washed up is Tully, with Pilling on his arm: one meets him first, and he is furious. True: she washed the body, saw whose it was, and gave it away, because the other had three children and the harbour pays only for a body. Believed: she does not know.  He is asked for one more name.</sub>
 
-**Obadiah Blott:** Hold still. I do names on arms. Then we know whose body it is.  
-**Obadiah Blott:** Two drunk friends had each other's names done. It was a joke.  
-**Obadiah Blott:** Both drowned. One washed up, and was buried by his arm.  
-**Obadiah Blott:** So Ness Pilling waits for a man in the churchyard. Would you tell her?
+**Obadiah Blott:** I tattoo sailors' names so we can tell the bodies apart.  
+**Obadiah Blott:** Pilling and Tully swapped names for a laugh. Both drowned.  
+**Obadiah Blott:** We buried the one marked Tully. His wife took the widow's pay.  
+**Obadiah Blott:** Find the other body. I think Ness Pilling's waiting for a buried man.
 
-**[ I will tell her. ]** or [ Tell her yourself. ]
+**[ I'll see who's missing. ]** or [ You ought to tell Ness. ]
 
-1. **A named foe**: Find the one who was not washed up (at Wreckers' Cove; Pilling, It Says on His Arm: a Hook Boarder, who goes under)
-   *(rises)* It says Pilling. I am TULLY! Nobody will read past the elbow!
-   *(falls)* Tell Kate that I was held up.
-2. **Find**: Find the grave with the wrong name (at Ninth Bell Harbour)
-   *Flowers in front. Behind, where nobody looks, a fresh slice of plum cake.*
-3. **Stay**: Sit with Ness Pilling (12 seconds)
-   **Ness Pilling:** Sit down. Not there, that is his.  
-   **YOU:** He is in the churchyard.  
-   **Ness Pilling:** I know where he is. I washed him. He had a mole.  
-   **Ness Pilling:** But Kate Tully had three small ones, and the harbour pays for a body.  
-   **Ness Pilling:** So I said, poor Kate. And I went home and laid the table.
+1. **A named foe**: Confront the man marked Pilling (at Wreckers' Cove; Pilling, It Says on His Arm: a Hook Boarder, who goes under)
+   *(rises)* Pilling's the tattoo! I'm TULLY! Read the other bloody arm!
+   *(falls)* Tell Kate I'm sorry I'm late.
+2. **Find**: Inspect the grave marked Tully (at Ninth Bell Harbour)
+   *Flowers on one side. A fresh slice of plum cake hidden behind the stone.*
+3. **Stay**: Tell Ness who lies under Tully's stone (12 seconds)
+   **Ness Pilling:** Sit anywhere. Except there. That's his chair.  
+   **YOU:** Your husband lies in Tully's grave.  
+   **Ness Pilling:** I washed the body. I'd know that mole anywhere.  
+   **Ness Pilling:** Kate Tully had three little ones. No body, no widow's pay.  
+   **Ness Pilling:** I said it was hers. I still take him his cake.
 
 **The end** (back with Obadiah Blott)  
-**Ness Pilling:** On my arm, please. High up, where Kate will not see it.  
-**Obadiah Blott:** It hurts more there.  
-**Ness Pilling:** Spell it right.
+**Ness Pilling:** Ink my husband's name up here, Blott. Kate mustn't see.  
+**Obadiah Blott:** That'll sting something fierce, Ness.  
+**Ness Pilling:** Just spell it right this time.
 
 Given: **The Wrong Name** (gloves). *It is beautifully done, and on the wrong man. Three children have been fed on it.*  
-On the tablecloth: "Supper time. I come to the door for both of them." (Ness Pilling)  
-From now on: I ask them sober now. Nobody sober has wanted a mermaid yet.  
-In the book: *Ness Pilling still lays for two. Kate says that she ought to give up hoping, and brings her soup.*
+On the tablecloth: "Supper time. I'm at the door anyway." (Ness Pilling)  
+From now on: I make them show me a letter from home before I ink a name.  
+In the book: *Ness let them bury her husband as Tully so Kate could feed three children. She wears his real name under her sleeve.*
 
 ## Such a Nice Song
 
@@ -427,37 +427,37 @@ In the book: *Ness Pilling still lays for two. Kate says that she ought to give 
 
 <sub>A drowned pedlar whom the whole town treats with great kindness wants to know what he was called.  Leaves: one looks at one's own hands.  A comedy of manners with a trapdoor in it. True: he sold the lifeboat, in the year when it was wanted, and there is a counting song about him; he is fond of the tune. Believed: they do not tell him because it is not done.  They do not tell him because they are decent.  (The hero has no name either. Nobody remarks on it.)</sub>
 
-**The Pedlar:** Good evening. I have a minute. You are not from here, are you?  
-**The Pedlar:** They are so kind to me here. Nobody will tell me my name.  
-**The Pedlar:** It is on my back, between the shoulders. I cannot reach.  
-**The Pedlar:** Would you? I shall just finish my shopping.
+**The Pedlar:** You look new here. Would you read something for me?  
+**The Pedlar:** Nobody here will say a drowned man's name. Very kind, I'm sure.  
+**The Pedlar:** Mine's written between my shoulders. Damned hard to read backwards in a spoon.  
+**The Pedlar:** Come shopping with me. I'll show you when we get outside.
 
-**[ Let me see. ]** or [ You had better ask them. ]
+**[ Show me the writing. ]** or [ Try a different customer. ]
 
-1. **Overhear**: Go with him while he shops
-   **Kate Tully:** Dunstan Reeve, Dunstan Reeve, sold the lifeboat Harvest Eve.  
-   **Kate Tully:** How many people did he leave? Twenty-nine, thirty. Oh. Good evening, sir.  
-   **The Pedlar:** Do not stop for me. It is such a nice song.
+1. **Overhear**: Listen to Kate sing as he shops
+   **Kate Tully:** Who made half the parish grieve? Sold the lifeboat Harvest Eve?  
+   **Kate Tully:** How many souls did he leave? Twenty-nine, thirty... Evening, sir.  
+   **The Pedlar:** Please go on! I hum that tune all the way home.
 2. **A letter**: Read what is on his back
    > Dunstan Reeve. If found, please return to Ninth Bell.  
    > *Between his shoulders*
 3. **A choice**
-   - **[ It has washed out ]** He will go on asking. He will go on humming. *(what the hero does alone)*
-     **The Pedlar:** Ah. Well. Somebody decent, I expect.
-   - **[ Dunstan Reeve ]** It is his, and he did ask.
-     **The Pedlar:** Oh.  
-     **The Pedlar:** I had hoped it would be somebody else.
-     at the end: **The Pedlar:** How many was it, in the song? They always stop when I come in.
-     afterwards: The pedlar has stopped humming. After every ninth bell there is wet coin in the box for the lifeboat.
+   - **[ It has washed out ]** He can keep humming it on his way home. *(what the hero does alone)*
+     **The Pedlar:** Never mind. I can always ask tomorrow.
+   - **[ Write his name down ]** Show him whose name rhymes with Harvest Eve.
+     **The Pedlar:** Oh. That does fit the tune.  
+     **The Pedlar:** I was hoping it rhymed with somebody else.
+     at the end: **The Pedlar:** How many did I leave behind? They always stop when I walk in.
+     afterwards: I wrote out his name. Now every time the ninth bell rings I find a wet coin in the lifeboat fund.
      on the tablecloth: "Whatever nobody else wants. Under Reeve."
 
 **The end** (back with The Pedlar)  
-**The Pedlar:** They would have told me, if it were anything bad.
+**The Pedlar:** Well, they'd tell me if I'd done anything dreadful. Wouldn't they?
 
 Given: **A Penny Whistle, Wet** (amulet). *He has nearly worked out the tune. He asks people how it goes on, and they say that they forget.*  
-On the tablecloth: "Evenings, from the ninth bell. Put me down as the pedlar."  
-From now on: They are a kind town. I think of it on the stair.  
-In the book: *The pedlar has taught the tune to all the others. They come up the stair to it, in step.*
+On the tablecloth: "After the ninth bell. Just write "Pedlar"."  
+From now on: They always leave room on the steps for me.  
+In the book: *I kept Reeve's name to myself. The drowned march up the steps humming the song about the lifeboat he sold.*
 
 ## Only Tonight
 
@@ -465,33 +465,33 @@ In the book: *The pedlar has taught the tune to all the others. They come up the
 
 <sub>A cook to the wreckers wants the false lamps put out for one night, because her own boy is on the ship that is due.  Leaves: quiet, as after a clock has stopped.  A ghost story from the side of the rocks. True: it is the lamp she lit that wrecked him, twelve years ago; the same ship has struck every night since. Believed: he comes home tonight.  The second lamp is nailed to half the name of his ship. (Perpetua Duly still has the Constance down as due.)</sub>
 
-**Loveday Hocking:** Three lamps on that reef, to call the ships in. One is mine.  
-**Loveday Hocking:** Put them out tonight. My boy is on the Constance.  
-**Loveday Hocking:** Tomorrow they can burn again. Tomorrow it is somebody else's boy.  
-**Loveday Hocking:** Only tonight. Will you?
+**Loveday Hocking:** We hang false lamps to lure ships onto the reef.  
+**Loveday Hocking:** Then we eat what washes up. Tonight my boy's ship comes through.  
+**Loveday Hocking:** Put out all three lights before the Constance reaches the rocks.  
+**Loveday Hocking:** Just tonight. Tomorrow it's somebody else's boy.
 
-**[ I will put them out. ]** or [ And tomorrow? ]
+**[ I'll darken the reef. ]** or [ Put them out yourself. ]
 
 1. **Find**: Put out the false lamps: {n} of {of} (3 of them)
-   *The first hangs from the rib of a ship.*  
-   *The second is nailed to half a name: Const.*  
-   *The third has been trimmed this evening. By somebody careful.*
-2. **A named foe**: Stop him from lighting them again (The Man with the Matches: a Stoker Grue, who can only be hurt in the light)
-   *(rises)* Seven to feed. Which of them shall I tell?
-   *(falls)* Then you feed them.
-3. **Hold the place**: Watch with her until the ship is past (40 seconds)
-   *A ship comes out of the dark, very fast, with all her lamps lit.*  
-   *She does not strike. You can see the stars through her.*  
-   *A lad at the rail is waving.*
+   *Ship's rib for a lamp post. Fresh oil in the bowl.*  
+   *The second swings from a splintered nameboard. CONST.*  
+   *A carefully trimmed wick. Loveday's own matches are still warm.*
+2. **A named foe**: Kill the wrecker with the matches (The Man with the Matches: a Stoker Grue, who can only be hurt in the light)
+   *(rises)* Those wrecks feed seven mouths! Want to see the teeth?
+   *(falls)* Fine. You feed them.
+3. **Hold the place**: Defend Loveday as the Constance passes (40 seconds)
+   *The Constance comes racing in. Every lamp aboard is burning.*  
+   *She sails clean over the reef. Stars shine through her hull.*  
+   *A young sailor waves down at his mother.*
 
 **The end** (back with Loveday Hocking)  
-**Loveday Hocking:** Every night I have heard her strike.  
-**Loveday Hocking:** Tonight I heard nothing. You cannot think how loud it was.
+**Loveday Hocking:** Twelve years I've watched her break up on that reef. Every night.  
+**Loveday Hocking:** She made it through. For once I didn't have to hear the screams.
 
 Given: **Boots on the Step** (boots). *In the morning they stood outside her door, side by side, and dry. He never would wear them in the house.*  
-On the tablecloth: "All night. I am used to listening."  
-From now on: It is tomorrow. I have the matches in my hand.  
-In the book: *The Constance has come in at Ninth Bell. Perpetua Duly has ruled her off: twelve years and four hours late.*
+On the tablecloth: "All night. I'm used to listening."  
+From now on: Tomorrow's here. I can't bring myself to strike the match.  
+In the book: *Twelve years after she sank, the Constance sailed past the dark reef. Perpetua struck her off the list of missing ships.*
 
 ## About the Butter
 
@@ -499,37 +499,37 @@ In the book: *The Constance has come in at Ninth Bell. Perpetua Duly has ruled h
 
 <sub>The day keeper of a lightship has shared one bunk for years with a night keeper she has never met, and wants him spoken to about the butter.  Leaves: happiness, with fog in it.  A love story by notes. True: it came up out of the fog to put out the lamp, found a note that said what to do, and has done it ever since, because nobody had ever asked it for anything. It also did the wreckers, all five, and nobody had asked for that. Believed: he is careless.  It does not know what butter is.</sub>
 
-**Hepzibah Lorn:** I keep that light by day. Somebody else keeps it by night.  
-**Hepzibah Lorn:** We have never met. I leave him notes, and he does it all beautifully.  
-**Hepzibah Lorn:** But he will not put the lid on the butter.  
-**Hepzibah Lorn:** I am asleep when he is up. Would you have a word?
+**Hepzibah Lorn:** We take turns minding the lighthouse. I've never met my night man.  
+**Hepzibah Lorn:** I leave him notes. He polishes the brass. He kills the wreckers.  
+**Hepzibah Lorn:** But will he put the lid on the butter? Will he hell.  
+**Hepzibah Lorn:** Stay up and ask him for me. Soon as I wake he's gone.
 
-**[ I will have a word. ]** or [ Leave him a note. ]
+**[ I'll take the night shift. ]** or [ Cover it yourself. ]
 
 1. **A letter**: Read the notes on the mess table
-   > Night man. Trim the wick at four. Wind the clock. Please put the lid on the butter. H.L. Night man. Very nicely done. The wreckers called while I slept, I see. All five. Thank you, but not on the stairs. The butter. H.L. Night man. I was ill, and you did both. I have left you the good chair. I do not mention the butter. H.L.  
+   > Dear night man, trim the wick at four and wind the clock. Do cover the butter. H.L. Dear night man, thanks for taking care of those five wreckers. Next time, please do it outside. I've just done the stairs. Also the butter. H.L. Dear night man, I slept through both shifts. You kept the light going. The good chair is yours. H.L.  
    > *Notes on the mess table*
-2. **Hold the place**: Keep the lamp until the night man comes (40 seconds)
-   *A quarter to four. Something comes up the stair on wet feet.*  
-   *There is nobody in the oilskin. It takes the scissors off the hook.*  
-   *It trims the wick. It is four o'clock.*
-3. **Go and see**: Have a word with the night man
-   **The Night Man:** I came up to put it out.  
-   **The Night Man:** There was a note. It said: trim the wick at four.  
-   **The Night Man:** Nobody had asked me for anything before. People scream.  
-   **The Night Man:** I put out a man once, by mistake. He had a pipe.  
-   **The Night Man:** What is butter?
+2. **Hold the place**: Defend the lamp till the night man arrives (40 seconds)
+   *Wet footsteps on the stairs. A quarter to four.*  
+   *An empty oilskin takes the scissors off their hook.*  
+   *Snip. The clock strikes four.*
+3. **Go and see**: Ask the night man about the butter
+   **The Night Man:** Came to snuff the light. Found a note.  
+   **The Night Man:** Trim the wick at four, she said. Please.  
+   **The Night Man:** Usually people scream. Never had a please before.  
+   **The Night Man:** Snuffed a man once. Thought he was a lamp. He'd lit a pipe.  
+   **The Night Man:** What's butter?
 
 **The end** (back with Hepzibah Lorn)  
-**Hepzibah Lorn:** Well? Is he sorry?  
-**YOU:** He asked what butter is.  
-**Hepzibah Lorn:** All this time, and he did not like to say.  
-**Hepzibah Lorn:** I shall leave him a drawing.
+**Hepzibah Lorn:** Well? Will he cover it?  
+**YOU:** You'll have to show him what butter is.  
+**Hepzibah Lorn:** All these years. He's been too shy to ask.  
+**Hepzibah Lorn:** I'll draw a picture on the next note.
 
 Given: **His Other Oilskin** (chest). *It is worn through at the elbows, and nobody has ever been in it.*  
-On the tablecloth: "Four. It said four." (The Night Man)  
-From now on: He has drawn me one back. It is himself, I think. Mostly fog.  
-In the book: *There is a lid on the butter at Gullwrack Light. Now and then she leaves it off, so as to have something to write.*
+On the tablecloth: "Four. Just after I trim the wick." (The Night Man)  
+From now on: He drew me his likeness. I think. It's a bit foggy.  
+In the book: *The night man learnt what butter is. Hepzibah leaves the lid off sometimes so they have a reason to write.*
 
 ## For the Lifeboat
 
@@ -537,38 +537,38 @@ In the book: *There is a lid on the butter at Gullwrack Light. Now and then she 
 
 <sub>The congregation of a drowned cathedral went on with the collection, and there is now enough for the lifeboat that did not come for them.  Leaves: a grin that stays a little too long.  A parish comedy, at the bottom of the sea. True: there was no lifeboat, somebody had just sold it (t_nice_song). Believed: a full box and an errand.  And they are still waiting for it, with their coats on. The money is used: t_launch.</sub>
 
-*A collecting box, for the lifeboat. It is full.*  
-**The Verger:** We were collecting for a lifeboat when the water came in.  
-**The Verger:** It seemed a pity to stop.  
-**The Verger:** It has gone round every Sunday since. It must be enough by now.  
-**The Verger:** Would you take it up? They will stand in your way. Make them sit.
+*A full collection box marked FOR THE LIFEBOAT.*  
+**The Verger:** We were passing the box when the sea came through the roof.  
+**The Verger:** We kept collecting. What else could we do on Sundays?  
+**The Verger:** There's enough now. Take it to Bridget Spar at Ninth Bell.  
+**The Verger:** The congregation won't let go. You'll have to put a few down.
 
-**[ I will take the collection. ]** or [ I have nothing on me. ]
+**[ I'll take it to Bridget. ]** or [ I'm keeping out of this. ]
 
-1. **Kill**: Ask those standing to sit: {n} of {of} (12 of them)
-   **The Verger:** That one has not sat since the flood. He had to be folded.
-2. **A named foe**: See the sidesman about the money (The Sidesman, Who Counts It: a Incense-Pitted Deacon, who is sung to)
-   *(rises)* It is a farthing short! NOBODY is to leave!
-   *(falls)* Ah. It was in my glove.
-3. **Carry**: Carry the box out and do not spill (The collection: do not break it)
-   *(setting out)* **The Verger:** There are buttons in it, and one glass eye. He gave what he had.
-   *(when it is hit)* *There goes a farthing*  
-   *They have got up to look for it*  
-   *That was the eye*
-   *(arrived)* *They call after you: tell them to hurry! We cannot all swim!*
-   *(broken)* *Half of it is on the floor, and the whole church is on its knees.*
-4. **Hand over**: Bring the money to the shipwright (at Ninth Bell Harbour; The collection)
-   **Bridget Spar:** That is money for a lifeboat. Wet money, but it is enough.  
-   **Bridget Spar:** We had one. A man sold it the week before the storm.
+1. **Kill**: Kill the dead blocking the aisle {n}/{of} (12 of them)
+   **The Verger:** Lovely. First time he's knelt in years. You had to fold him twice.
+2. **A named foe**: Kill the sidesman guarding the money (The Sidesman, Who Counts It: a Incense-Pitted Deacon, who is sung to)
+   *(rises)* Nobody leaves! We're a farthing short!
+   *(falls)* Oh. Here it is. Stuck in my hand.
+3. **Carry**: Get the box out of the cathedral intact (The collection: do not break it)
+   *(setting out)* **The Verger:** Buttons, coppers, one glass eye. A generous man. Very short of change.
+   *(when it is hit)* *A farthing hits the floor.*  
+   *The pews empty to chase it.*  
+   *There goes the eye!*
+   *(arrived)* *A hundred voices call after you. Hurry! Some of us can't swim!*
+   *(broken)* *Coins roll down the aisle. The whole church drops to its knees.*
+4. **Hand over**: Pay Bridget Spar for the lifeboat (at Ninth Bell Harbour; The collection)
+   **Bridget Spar:** Even soaked through, this'll buy a new lifeboat.  
+   **Bridget Spar:** Some bastard sold our last one a week before the storm.
 
 **The end**  
-**Bridget Spar:** The keel is laid. I let them down a receipt, on a string.  
-**Bridget Spar:** It came up again. Underneath it says: we have our coats on.
+**Bridget Spar:** Keel's down. I sent a receipt on a fishing line.  
+**Bridget Spar:** They wrote on the back. We've all got our coats on.
 
 Given: **One Button Short** (chest). *The waistcoat of somebody who had no farthing on him. He has held it shut ever since the collection.*  
-On the tablecloth: "Sunday mornings. We are all there." (The Verger)  
-From now on: We have begun to put out the hymn books again.  
-In the book: *There is money for a lifeboat. At the bottom of the sea a whole church has its coat on, and is waiting for it.*
+On the tablecloth: "Sunday mornings after the service." (The Verger)  
+From now on: **The Verger:** We've started practising how to board in pairs.  
+In the book: *Bridget's building a lifeboat with money from the Coral Cathedral. The entire congregation is waiting in coats.*
 
 ## Not Launched Yet
 
@@ -576,40 +576,40 @@ In the book: *There is money for a lifeboat. At the bottom of the sea a whole ch
 
 <sub>Overnight a wreck comes in, and it is the lifeboat that is still being built.  Leaves: gooseflesh, and ham.  A story that runs the wrong way. True: the sea gives everything back, and has not waited until it took it. Believed: a fault that one could mend. She mends it, and it is mended in the wreck.  The choice belongs to nine people who are alive, and to thirty-seven who do not know yet that they will want fetching.</sub>
 
-*A wreck on the slip, in with the tide. The paint is still wet.*  
-**Bridget Spar:** That is my joint. Nobody else cuts it like that.  
-*Behind her, on the stocks, stands the same boat. It is not finished.*  
-**Bridget Spar:** The sea gives wrecks back. This one has not sunk yet.  
-**Bridget Spar:** She goes in on Wednesday. Look in that, and tell me what I did.
+*A wreck washes up beside the boatyard. Fresh paint stains your thumb.*  
+**Bridget Spar:** That's the lifeboat I'm building. I'd know my own joints anywhere.  
+*Its twin stands in the yard, half built.*  
+**Bridget Spar:** The sea's sent back a wreck we haven't even launched.  
+**Bridget Spar:** She sails Wednesday. Find what broke so I can fix it in time.
 
-**[ I will look inside. ]** or [ I would rather not know. ]
+**[ I'll search the wreck. ]** or [ Let her sail as she is. ]
 
 1. **Find**: Look inside the wreck
-   *Nine oilskins on nine pegs. The third plank went, where there was a knot.*
-2. **A letter**: Read her log
-   > Wednesday. First day out. Out at four, brought in sixteen. Out at six, brought in twenty-one. Out at eight for the last two, we could hear them. There is a knot in the third plank. I have my foot on it. I should like that mentioned. N. Treloar, cox.  
+   *Nine oilskins on pegs. A knot's blown clean through the third plank.*
+2. **A letter**: Read the coxswain's log
+   > Wednesday. Maiden voyage. Saved sixteen at four, another twenty-one at six. Out again at eight. Two still calling. Water coming in through a knot in the third plank. I have my foot on it. I'd like the record to show that. Nathan Treloar, coxswain.  
    > *The log of the lifeboat*
-3. **Hand over**: Show Bridget Spar what gave way (What is left of the third plank)
-   **Bridget Spar:** That knot. I had my thumb on it this morning.  
-   **Bridget Spar:** There. It is out. That is good clean oak.  
-   *You look back. The plank is whole now. The boat is still a wreck.*
+3. **Hand over**: Show Bridget the broken plank (What is left of the third plank)
+   **Bridget Spar:** That knot's still there in the yard. Give me a moment.  
+   **Bridget Spar:** New plank. Best oak in the shed. Look at the wreck now.  
+   *The plank in the wreck is sound. The rest is still in pieces.*
 4. **A choice**
-   - **[ Show the crew the log ]** Nine of them, for thirty-seven. They will very likely go. *(what the hero does alone)*
-     **Nathan Treloar:** Thirty-seven, against nine. That is cheap.  
-     **Nathan Treloar:** This Wednesday? Then we had better eat the ham.
-   - **[ Burn her on the stocks ]** Nine will live. Nobody will fetch the others.
-     **Bridget Spar:** It is good oak. It will burn all night.
-     at the end: *In the morning the wreck has gone. It leaves nine pairs of boots, dry.*
-     afterwards: There is no lifeboat at Ninth Bell. When it blows, nine people sit with their backs to the window.
+   - **[ Show the crew the log ]** Let nine sailors decide whether to die saving thirty-seven. *(what the hero does alone)*
+     **Nathan Treloar:** Thirty-seven get home if nine of us go? We'd take those odds.  
+     **Nathan Treloar:** This Wednesday? Lads, we'd best eat the ham tonight.
+   - **[ Burn her on the stocks ]** Save the nine. Nobody else can reach the people out there.
+     **Bridget Spar:** Oak this good will burn till dawn.
+     at the end: *The wreck vanishes by morning. Nine dry pairs of boots stand on the slip.*
+     afterwards: I burned the lifeboat. Nine sailors stayed ashore through a night of cries for help.
      on the tablecloth: "Any night it blows. I shall be up."
 
 **The end**  
-**Bridget Spar:** Treloar wants the name larger. So that they can read it from the water.
+**Bridget Spar:** Nathan wants bigger letters on the bow. So people in the water can read them.
 
 Given: **The Third Plank** (offhand). *Good clean oak, out of a wreck. There is nothing wrong with it at all.*  
-On the tablecloth: "Not Wednesday. After that, whenever you want me." (Bridget Spar)  
-From now on: That paint will not come off my thumb.  
-In the book: *She went in on the Wednesday, and brought in thirty-seven. They had eaten the ham the night before.*
+On the tablecloth: "Any time after Wednesday. I need to finish her first." (Bridget Spar)  
+From now on: **Bridget Spar:** Still got the paint under my nail. Won't scrub out.  
+In the book: *Treloar read the log and chose to sail anyway. His crew brought thirty-seven people home before the lifeboat sank.*
 
 ## A Good Arm for Drying
 
@@ -617,40 +617,40 @@ In the book: *She went in on the Wednesday, and brought in thirty-seven. They ha
 
 <sub>A washerwoman wants the old arm cut that took the crane, and her husband up in it; meanwhile she dries her sheets on it.  Leaves: one is slow to speak. Terrible.  A rescue that nobody noticed. True: the crane broke, the arm caught it, and has held him up ever since in case somebody came; he sat there for six days, above the washing. Believed: it pulled him down.  The hero does not tell her about the chalk; nobody says that either.</sub>
 
-**Sarah Roon:** Take the other end of this sheet. It is a good arm for drying.  
-**Sarah Roon:** It took the big crane, and my husband up in it.  
-**Sarah Roon:** It has never let go. So we hang the washing on it.  
-**Sarah Roon:** Nobody dares to cut it. I want him down. He is owed a funeral.
+**Sarah Roon:** Grab that sheet. I peg the washing to the kraken's arm.  
+**Sarah Roon:** It caught the crane with my husband still inside.  
+**Sarah Roon:** Years now. He died up there and the damned thing won't let go.  
+**Sarah Roon:** Cut him free, please. I'd like to bury him.
 
-**[ I will go up to him. ]** or [ Not with a sheet on it. ]
+**[ I'll climb up and look. ]** or [ I'm staying down here. ]
 
 1. **Follow the trail**: Climb up to the crane
-   *The crane broke at the foot. The arm is holding it up.*  
-   *His cap is on its hook. He had time to hang it up.*  
-   *Six strokes of chalk, one for a day. The last is crooked.*  
-   *From his window you can see right down to the washing lines.*
+   *The crane snapped at the base. The arm caught it as it fell.*  
+   *His cap hangs neatly on its hook inside the cabin.*  
+   *Six chalk marks for six days. The last stroke trails off.*  
+   *From his seat you can see Sarah pinning up the sheets.*
 2. **A choice**
-   *It has him wrapped up like something that might break.*
-   - **[ Leave him where he is ]** She will be told no. It has held him all this time. *(what the hero does alone)*
-   - **[ Cut him down ]** She gets her funeral. The arm gets nothing for its trouble.
-      1. **Find**: Cut through the old arm
-         *It does not fight. It sets the cabin down first, the right way up.*
-     at the end: **Sarah Roon:** He hardly weighs anything.  
-     at the end: **Sarah Roon:** He was wrapped. Three times round, and very neat.  
-     at the end: **Sarah Roon:** Who would do that?
-     afterwards: Sarah Roon has buried her husband. The yard has begun to sink, a hand a year, and nobody can think why.
+   *The tentacle cradles him in three careful coils.*
+   - **[ Leave him where he is ]** Leave him with the creature that caught him. Sarah can't bury him. *(what the hero does alone)*
+   - **[ Cut him down ]** Bring him down for burial. The crane will come down too.
+      1. **Find**: Cut the kraken's arm
+         *The arm sets the cabin down gently before the cut goes through.*
+     at the end: **Sarah Roon:** He's light as a pillowcase.  
+     at the end: **Sarah Roon:** Three turns of that arm round him. Like a blanket.  
+     at the end: **Sarah Roon:** Was it trying to keep him warm?
+     afterwards: Sarah buried her husband. Since the tentacle let go, the yard's been sinking a hand a year.
      on the tablecloth: "Nights. There is nowhere to hang anything now."
 
 **The end** (back with Sarah Roon)  
-**Sarah Roon:** You did not cut it.  
-**YOU:** It caught him.  
-**Sarah Roon:** Did it.  
-**Sarah Roon:** Then it ought to have the good sheets.
+**Sarah Roon:** You've left him up there. Why?  
+**YOU:** The arm caught the crane. It was saving him.  
+**Sarah Roon:** All that time it was holding him safe?  
+**Sarah Roon:** Well then. I'll fetch my best sheets.
 
 Given: **The Cap off the Hook** (helm). *He hung it up while the crane was going over. He was a tidy man, and thought that he would want it.*  
-On the tablecloth: "Mondays, before light. I have the copper on."  
-From now on: It was a good arm. I always said so.  
-In the book: *On Mondays the arm in the Trench gets the good sheets. It has come down a yard, so that she can reach.*
+On the tablecloth: "Mondays before dawn, while the water heats."  
+From now on: Strongest arm I ever saw. Gentle with the linen, too.  
+In the book: *The kraken still cradles Sarah's husband. On laundry day it dips low enough for her to reach.*
 
 ## It Takes About a Day
 
@@ -658,32 +658,32 @@ In the book: *On Mondays the arm in the Trench gets the good sheets. It has come
 
 <sub>The ship has stopped going round, and the passenger would like to walk in a straight line, and to hear about something that moves.  Leaves: stillness; the good kind and the other, both.  A farewell in evening dress. What goes round falls while one walks with her; the last words are said where it lies. True: she let go of the rail when it no longer mattered, and that is the end of her. Believed: at last she has what she asked for.  What one has to tell her is the wheel of Drownmill, which one passed by at the time because it would not stand still.</sub>
 
-*Her last bottle. This time it is dry.*  
-**Miss Augusta Merivale:** Dear friend. It has stopped.  
-**Miss Augusta Merivale:** I had thought that I should be pleased.  
-**Miss Augusta Merivale:** Do come down, if you are passing. Nothing slides any more.
+*Augusta Merivale's last bottle rests on the seabed.*  
+**Miss Augusta Merivale:** Dear friend, the ship's stopped turning.  
+**Miss Augusta Merivale:** I thought I'd like to be still. I was quite wrong.  
+**Miss Augusta Merivale:** Come down to the wreck. I'd so like a walk.
 
-**[ I am coming down. ]** or [ Let her rest. ]
+**[ I'll come find you. ]** or [ I'm staying out of the wreck. ]
 
-1. **Walk with**: Walk with Miss Merivale, in a straight line
-   *(setting out)* **Miss Augusta Merivale:** I should give you tea. But might we walk? In a straight line?
-   *(on the way)* **Miss Augusta Merivale:** I have not gone straight for sixty years. It feels rather forward.  
-   **Miss Augusta Merivale:** The purser is back. Most of him. He went round so very often.
-   *(when it gets bad)* **Miss Augusta Merivale:** Do they always make such a fuss?
-   *(arrived)* **Miss Augusta Merivale:** So that is what was going round. It looks tired.
-2. **Stay**: Tell her of something that moves (14 seconds)
-   **Miss Augusta Merivale:** This is far enough. Tell me of something that moves.  
-   **YOU:** A mill wheel. The river is gone. It still turns.  
-   **Miss Augusta Merivale:** How very nice for it.  
-   *She pats your arm and walks on. She leaves no prints.*
+1. **Walk with**: Escort Augusta away from the wreck
+   *(setting out)* **Miss Augusta Merivale:** Could we walk straight ahead? I've quite forgotten how.
+   *(on the way)* **Miss Augusta Merivale:** Sixty years without a straight step. I'm feeling terribly bold.  
+   **Miss Augusta Merivale:** The purser caught up with us. Both halves, on separate tides.
+   *(when it gets bad)* **Miss Augusta Merivale:** Do they bite through boots?
+   *(arrived)* **Miss Augusta Merivale:** Look back. That's the whole whirlpool. Doesn't it look tired?
+2. **Stay**: Stay and tell Augusta about the mill (14 seconds)
+   **Miss Augusta Merivale:** One last favour. Tell me about something that still moves.  
+   **YOU:** There's a mill wheel turning in a dry river.  
+   **Miss Augusta Merivale:** How lovely. I can almost hear it.  
+   *She pats your arm. No footprints trail behind her.*
 
 **The end**  
-**Miss Augusta Merivale:** P.S. I have let go of the rail. Nobody needs one down here.
+**Miss Augusta Merivale:** P.S. I've let go of the rail. You can have your stone back.
 
 Given: **Something That Stood Still** (amulet). *A chip of river stone with part of a line on it. It has been to the bottom of the sea, and has not changed its mind.*  
-On the tablecloth: "Mornings, please. I have not seen one for a while." (Miss Augusta Merivale)  
-From now on: The bottle is empty. It stands where you put it.  
-In the book: *Miss Merivale was last seen walking away from the wreck in a straight line. She was not holding on to anything.*
+On the tablecloth: "Mornings, please. I miss the sunlight." (Miss Augusta Merivale)  
+From now on: *The empty bottle stays exactly where you left it.*  
+In the book: *Augusta stepped clear of the wreck at last. She gave me back my stone and walked on without holding anything.*
 
 ## She Let It Smoke
 
@@ -691,66 +691,66 @@ In the book: *Miss Merivale was last seen walking away from the wreck in a strai
 
 <sub>The commander of the Lampwardens sends her brother, who puts out every lamp on the coast, the one lamp that was to blame.  Leaves: one forgives two people, and neither of them has asked.  A trial without a word spoken in it. True: the wrong light his wife steered for was the lantern his sister had put in the kitchen window. She has carried it on her belt ever since. Believed: wreckers did it, and she sends him a keepsake.  He trims the wick, and it is the last thing he does: he is the guardian of the place, and the hero has just felled him.</sub>
 
-**Commander Judith Brask:** The man who puts out our lamps is my brother. I say it once.  
-**Commander Judith Brask:** His wife steered for the wrong lamp, and hit the rocks.  
-**Commander Judith Brask:** Since then he puts out all of them, so that none can be wrong.  
-**Commander Judith Brask:** Take him this one. Keep it lit. He will know it.
+**Commander Judith Brask:** Admiral Brask is my brother. He's been snuffing out our coastal lamps.  
+**Commander Judith Brask:** His wife followed the wrong light home. Her ship broke up on the rocks.  
+**Commander Judith Brask:** He'd rather blind the whole coast than lose another ship that way.  
+**Commander Judith Brask:** Take him my green lantern. Keep it burning till he sees it.
 
-**[ I will take him the lamp. ]** or [ Not into that. ]
+**[ I'll take him the light. ]** or [ I won't board his ship. ]
 
-1. **Carry**: Carry the lantern to Admiral Brask, lit (A small green lantern: keep it alight)
-   *(setting out)* **Commander Judith Brask:** Do not trim it. It has always smoked like that.
-   *(when it is hit)* *It gutters, and smokes, and comes up again.*
-   *(arrived)* *All over the ship they are shutting their eyes.*
-   *He is down, and will not get up. He feels for his scissors.*  
-   **Admiral Brask:** So it was our own kitchen window.  
-   *He trims the wick. Then he lies back.*
+1. **Carry**: Keep the lantern lit and defeat Brask (A small green lantern: keep it alight)
+   *(setting out)* **Commander Judith Brask:** Leave the wick alone. He'll know that smoke.
+   *(when it is hit)* *The flame goes out. Find a light or wait for quiet.*
+   *(arrived)* *The crew shield their eyes from the little green light.*
+   *The fallen admiral fumbles for his scissors.*  
+   **Admiral Brask:** She steered for our own kitchen window.  
+   *He trims the smoking wick with his last breath.*
 
 **The end** (back with Commander Judith Brask)  
-**Commander Judith Brask:** Did he say anything?  
-**YOU:** He trimmed it.  
-**Commander Judith Brask:** It was my lamp. I put it in the window to guide her home.  
-**Commander Judith Brask:** He always said I let it smoke.
+**Commander Judith Brask:** Did my brother recognise the light?  
+**YOU:** He knew the window. He fixed the wick.  
+**Commander Judith Brask:** I put it there that night to guide her home.  
+**Commander Judith Brask:** He'd always scold me for letting it smoke.
 
 Given: **Finger and Thumb** (gloves). *With these he put out every lamp on the coast but one. The burns are all on the inside.*  
-On the tablecloth: "From dusk until it is light. I owe that to a good many people."  
-From now on: It burns quite clear now. I do not care for it.  
-In the book: *The lamps are lit again along the whole coast. There is a green one in a kitchen window, and nobody steers for it.*
+On the tablecloth: "Dusk to dawn. I owe a lot of people that much."  
+From now on: The flame burns steady now. I miss the smoke.  
+In the book: *Brask's wife followed Judith's kitchen lamp onto the rocks. The coast can light its beacons again.*
 
 ## The people
 
-- **Jabez Strake** (`jabez_strake`), Bell founder, stone deaf. sixty, square, leather apron, white stubble, an ear trumpet on a string for company, front teeth worn flat from biting bells *Talk to my face. The ears are for show. / I feel a good bell in the second tooth from the left. / I have never heard one. People tell me they are loud.*
-- **Perpetua Duly** (`perpetua_duly`), Harbour clerk, ships due. fifty, narrow, grey dress buttoned to the chin, sleeve guards, a ruler through her bun, a ledger on a strap round her neck like a tray *Due, not in. Due, not in. Lost is not my column. / There was a cod on my desk this morning. I saw nothing.*
-- **Tamsin Kittow** (`tamsin_kittow`), Eggs, off the cliff. fifty, wiry, skirts tied up between her knees, barefoot, hanging in a loop of rope over the cliff with a basket on her back; feathers in her hair *Gulls can count as well. They get to three. / The trick is not to look down. Or up.*
-- **Elias Lay** (`elias_lay`), Rope walker. seventy, long, bent backwards rather than forwards, hemp round his waist like a second belly; walks backwards and has a groove worn in the quay to do it in *It is a good way to walk. Nothing is ever in front of you. / Number six hundred held so well that they buried him with the mast.*
-- **Denzil Nankivell** (`denzil_nankivell`), Lamp trimmer. fifty, neat, oil to the wrists, collar turned up to the ears in all weathers, head carried a little to one side *Oil, wick, glass. The collar is for the draught. / He has a pleasant voice, the rope walker. I hear it going away.*
-- **Obadiah Blott** (`obadiah_blott`), Names, done on the arm. forty, enormous soft hands, blue to the elbow, spectacles, his own name on both arms in case one is lost *I did the whole fleet on a cook once. When he sat, it sank. / I was given a haddock not to say whose name it was.*
-- **Ness Pilling** (`ness_pilling`), Waits. forty, broad, flour on her sleeves, a clean apron over a dirty one, always looks at the door before she looks at you *He may come any day. That is what I tell people. / Kate has her hands full. I look in.*
-- **Kate Tully** (`kate_tully`), Mends nets, sells candles. forty, thin, quick, widow black gone green, a netting needle behind her ear *I am one of the lucky ones. I had something to bury. / Never sweep the stair before breakfast. That is where the shrimps are.*
-- **Marrin Teague** (`marrin_teague`), Has her husband back. sixty, straight as a post, sleeves rolled, hands red from hot water; the only dry hearth in the lowest street *I do not regret it. / He brought his own shrimps. I did not like to ask from where. / Ask anybody. I have told all of them that I do not regret it.*
-- **Bridget Spar** (`bridget_spar`), Shipwright. thirty-five, shoulders like a yoke, tar on her forearms, a pencil in her teeth, paint on one thumb *A boat is a box that has changed its mind about sinking. / Oak forgives. Elm remembers.*
-- **Nathan Treloar** (`nathan_treloar`), Coxswain of no boat. forty-five, very large, very mild, cork jacket over a Sunday shirt, carries an oar about *There are nine of us and no boat. We row the bench. / I can swim. It only takes longer.*
-- **Alderman Vosper** (`alderman_vosper`), Treasurer of the harbour. sixty-five, round, chain of office tucked into his waistcoat so that it does not clink, a herring tail out of one pocket *Lovely morning. I said that for the seals. / One barked at my father's funeral. We gave it a whole cod.*
-- **Nathan Treloar** (`nathan_wet`), Coxswain. Drowned. the same large mild man, wet through, cork jacket, one foot held as if there were a knot under it *Thirty-seven. I counted them on the way down. / I did say that I could swim. It only takes longer.*
-- **Nathan Treloar** (`nathan_ashore`), Coxswain of no boat. the same man, dry, who does not look at the sea *Nine of us. We sit with our backs to the window. / Somebody called for us out there, all night. We turned up the stove.*
-- **Davy Dram** (`davy_dram`), Came to see the sea. fifty-nine, round, sunburnt, trousers rolled, a shell in every pocket; he walked here when he was nine *My sister wished me away. I have had a lovely time. / It took two years to walk. I have been sick on every boat.*
-- **The Pedlar** (`wet_pedlar`), Drowned; sells what came down. fifty, good coat gone to weed, a tray of wet things on a strap, a kind, puzzled face, water running out of both cuffs *A hat, a penny. With the head, twopence. I get very few returns. / It came down to me. Most things do.*
-- **A Lady on the Stair** (`wet_lady`), Drowned; goes to the draper. forty, dressed for a regatta, one glove, a hat with real weed among the silk, pins in her mouth *Do I drip? You stop noticing. / Up here everybody is so quick, and so dry.*
-- **A Gentleman in Taxes** (`wet_gentleman`), Drowned; buys a paper. fifty, stiff collar, a portfolio held shut with string, no hat and plainly used to one *There is an eel in my pocket book. It has been through the accounts. / Do mind the edge of the quay. It comes up behind you.*
-- **A Lad in Oilskins** (`wet_lad`), Drowned; likes eggs. twenty, long wrists, oilskins a size too small, barefoot, always a little out of breath from the stair *It is not cold. It is not anything, after a while. / I had a mother. I expect I still have.*
-- **Marrin's Husband** (`marrins_husband`), Drowned; expected at supper. forty, though his wife is sixty; blue jersey darned by her, hair that moves as if under water, holds his spoon like a guest *I said I would be back for supper. I was held up. / She says I have not changed. She is very good.*
-- **Miss Augusta Merivale** (`augusta_merivale`), Passenger. ninety and upright, travelling dress of sixty years ago, one hand closed as if round a rail, everything about her combed to the left *I lean. After a time I lean in my sleep. / We set our watches by the purser. He is a little lower every day.*
-- **Dulcie Penhale** (`dulcie_penhale`), Did the teas at the Ministry. seventy, tiny, white cap and pinafore of a ministry that is under water, a telegraph key on a tea tray on her knees, wire running from it to the rail *The Chancellor washed up in spring. It was the only time he ever did. / Everybody who could give an order was on the ground floor.*
-- **Jowan Goss** (`jowan_goss`), Sailor, gone up to be dry. thirty, sunburnt, a cough, three coats, a biscuit in his cheek; never stands under anything that drips *I do not drink. I suck a biscuit. / That cloud is lower than it was.*
-- **The Man in the Barrel** (`man_in_barrel`), His brother, drowned. thirty-five, head and shoulders out of a rain barrel, cap in hand, the same nose as Jowan Goss, wet knitting over one arm *Is he eating? He looks thin, from underneath. / A mackerel has had my ear. It was the bad one.*
-- **Jethro Pascoe** (`jethro_pascoe`), Lighthouse keeper, inland. seventy, small, very upright, oilskins and sea boots on a dry heath, a brass lamp on a pole taller than himself, a log book buttoned into his coat *Fog. Visibility good. I always put good. People worry. / The cow ran aground in March. She had a lantern on. I used onions.*
-- **A Woman with a Trunk** (`lost_woman`), Going round, for three years. fifty, pilgrim's hat, skirts worn off to the knee by heather, one end of a trunk in her hand and nobody at the other *You walk in a circle, they say. Ours has a path by now. / We thought it rude to go up to a star.*
-- **Hepzibah Lorn** (`hepzibah_lorn`), Keeper of the light, by day. fifty-five, keeper's coat over a nightgown, knitting, spectacles pushed up, a butter dish without a lid *There were teeth in the dustpan. He had put them in a row. / I left him my other pillow. I said it was for the draught.*
-- **The Night Man** (`night_man`), Keeper of the light, by night. an oilskin with fog in it, tall, hood empty, sleeves that end in very clean wet hands *Wick. Clock. Brass. Butter. / I do the brass twice. She said that it was nice.*
-- **Loveday Hocking** (`loveday_hocking`), Cooks for the wreckers. sixty, sacking apron, a ladle, a box of matches on a string round her neck; never sits with her back to the sea *I cook. I do not ask what it was carrying. / That table was a ship's name once. Half of it.*
-- **Isaac Breck** (`isaac_breck`), Wrecker, and proud of it. seventy, bow-legged, three captains' coats one over the other, gold in his ears, a lantern on a stick, spoons in his hatband *Fourteen ships! One lantern and a cow! You try it with a cow! / A captain cursed me with his last breath. I eat with his spoons. / My cow has strayed. If some bastard has eaten her, I will know!*
-- **The Verger** (`the_verger`), Of the Coral Cathedral. old, thin, black gown standing out sideways as if in water, a pole with a collecting bag, coral on one shoulder that he has stopped brushing off *Kindly use the kneelers. They float, so do hold on. / We had a very full church that day. We still have.*
-- **Sarah Roon** (`sarah_roon`), Washes for the yard. forty, bare arms, pegs down her front like medals, squints upwards out of habit *Salt water for sheets. They come up like boards. / He was up there every day. He liked to watch me hang them.*
-- **Commander Judith Brask** (`judith_brask`), Lends you the Dawnwake. fifty, cropped grey hair, long green coat, a lantern with green glass at her belt that smokes and has blacked the coat all down one side *She is a good ship. I should like her back. / Green is ours. If it is red, do not steer for it.*
-- **Admiral Brask** (`admiral_brask`), Master of the Lightless. sixty, the same jaw as his sister, a greatcoat hung with put-out lamps, finger and thumb burnt black *A coast without lamps tells no lies. / One of them was wrong. I never found out which.*
+- **Jabez Strake** (`jabez_strake`), Bell founder, stone deaf. sixty, square, leather apron, white stubble, an ear trumpet on a string for company, front teeth worn flat from biting bells *Face this way. My eyes do the listening. / A true note rattles this tooth here. / Watch the rooftops. Pigeons hate a good bell.*
+- **Perpetua Duly** (`perpetua_duly`), Harbour clerk, ships due. fifty, narrow, grey dress buttoned to the chin, sleeve guards, a ruler through her bun, a ledger on a strap round her neck like a tray *Due. Overdue. There's no column for lost. / A cod tried to declare itself cargo this morning.*
+- **Tamsin Kittow** (`tamsin_kittow`), Eggs, off the cliff. fifty, wiry, skirts tied up between her knees, barefoot, hanging in a loop of rope over the cliff with a basket on her back; feathers in her hair *Gulls count to three. Always take four eggs. / Watch the rope. I'll watch the bloody birds.*
+- **Elias Lay** (`elias_lay`), Rope walker. seventy, long, bent backwards rather than forwards, hemp round his waist like a second belly; walks backwards and has a groove worn in the quay to do it in *Mind my heels. I make rope backwards. / Had to bury one man with the mast. Fine knot, that.*
+- **Denzil Nankivell** (`denzil_nankivell`), Lamp trimmer. fifty, neat, oil to the wrists, collar turned up to the ears in all weathers, head carried a little to one side *Clean the glass. Trim the wick. Collar up against the wind. / I know the rope maker by the sound of him walking away.*
+- **Obadiah Blott** (`obadiah_blott`), Names, done on the arm. forty, enormous soft hands, blue to the elbow, spectacles, his own name on both arms in case one is lost *Tattooed a fleet on a cook's arse. Lost all hands when he sat. / For a haddock I'll forget who paid for that heart.*
+- **Ness Pilling** (`ness_pilling`), Waits. forty, broad, flour on her sleeves, a clean apron over a dirty one, always looks at the door before she looks at you *He'll come home any day. That's what I say in company. / I keep an eye on Kate and her three.*
+- **Kate Tully** (`kate_tully`), Mends nets, sells candles. forty, thin, quick, widow black gone green, a netting needle behind her ear *At least I had a grave to put flowers on. / Sweep after breakfast. I'd hate to lose the shrimps.*
+- **Marrin Teague** (`marrin_teague`), Has her husband back. sixty, straight as a post, sleeves rolled, hands red from hot water; the only dry hearth in the lowest street *Yes, I'd do it all over again. / He brings his own shrimps. I keep my eyes on the stove. / You can stop asking. Everybody can.*
+- **Bridget Spar** (`bridget_spar`), Shipwright. thirty-five, shoulders like a yoke, tar on her forearms, a pencil in her teeth, paint on one thumb *Give me good oak and I'll make the sea go round you. / Elm splits where it pleases. Oak gives you warning.*
+- **Nathan Treloar** (`nathan_treloar`), Coxswain of no boat. forty-five, very large, very mild, cork jacket over a Sunday shirt, carries an oar about *Nine men on a bench. We practise rowing till our arses blister. / I can swim out after you. Give me a head start.*
+- **Alderman Vosper** (`alderman_vosper`), Treasurer of the harbour. sixty-five, round, chain of office tucked into his waistcoat so that it does not clink, a herring tail out of one pocket *Good morning, seals! Such delightful, discreet creatures. / One barked at Father's funeral. Cost us a cod to finish the service.*
+- **Nathan Treloar** (`nathan_wet`), Coxswain. Drowned. the same large mild man, wet through, cork jacket, one foot held as if there were a knot under it *Thirty-seven safe. Counted them myself before we went under. / Told you I could swim. Bit late getting started.*
+- **Nathan Treloar** (`nathan_ashore`), Coxswain of no boat. the same man, dry, who does not look at the sea *Nine dry men in a room. Nobody looks out to sea. / We piled on coal to drown out the shouting.*
+- **Davy Dram** (`davy_dram`), Came to see the sea. fifty-nine, round, sunburnt, trousers rolled, a shell in every pocket; he walked here when he was nine *My sister wished me away. Best holiday I've ever had. / Walked two years to see the sea. Been sick on every inch of it.*
+- **The Pedlar** (`wet_pedlar`), Drowned; sells what came down. fifty, good coat gone to weed, a tray of wet things on a strap, a kind, puzzled face, water running out of both cuffs *Penny for a hat. Two if you want the head inside. / Every tide brings me fresh stock.*
+- **A Lady on the Stair** (`wet_lady`), Drowned; goes to the draper. forty, dressed for a regatta, one glove, a hat with real weed among the silk, pins in her mouth *Is that my puddle? Do excuse me. / Everyone's in such a hurry above water.*
+- **A Gentleman in Taxes** (`wet_gentleman`), Drowned; buys a paper. fifty, stiff collar, a portfolio held shut with string, no hat and plainly used to one *Damned eel went through my books. Found three mistakes. / Keep an eye on the edge. And the man behind you.*
+- **A Lad in Oilskins** (`wet_lad`), Drowned; likes eggs. twenty, long wrists, oilskins a size too small, barefoot, always a little out of breath from the stair *It's cold at first. You lose that after a while. / I wonder if Mam still sells eggs on the stair.*
+- **Marrin's Husband** (`marrins_husband`), Drowned; expected at supper. forty, though his wife is sixty; blue jersey darned by her, hair that moves as if under water, holds his spoon like a guest *I promised I'd come home for supper. Took the long way. / Marrin says I haven't aged a day.*
+- **Miss Augusta Merivale** (`augusta_merivale`), Passenger. ninety and upright, travelling dress of sixty years ago, one hand closed as if round a rail, everything about her combed to the left *I wake up leaning halfway out of bed. / The purser passes the window on the hour.*
+- **Dulcie Penhale** (`dulcie_penhale`), Did the teas at the Ministry. seventy, tiny, white cap and pinafore of a ministry that is under water, a telegraph key on a tea tray on her knees, wire running from it to the rail *The Chancellor washed up in May. First time he'd touched a dish. / Every minister worked downstairs. Terrible place for a flood.*
+- **Jowan Goss** (`jowan_goss`), Sailor, gone up to be dry. thirty, sunburnt, a cough, three coats, a biscuit in his cheek; never stands under anything that drips *No water for me. I'll suck on a biscuit. / Tell me that's fog and I'll buy you a drink.*
+- **The Man in the Barrel** (`man_in_barrel`), His brother, drowned. thirty-five, head and shoulders out of a rain barrel, cap in hand, the same nose as Jowan Goss, wet knitting over one arm *Is my brother eating? Looks thin from down here. / A mackerel took one ear. Luckily I'd brought a spare.*
+- **Jethro Pascoe** (`jethro_pascoe`), Lighthouse keeper, inland. seventy, small, very upright, oilskins and sea boots on a dry heath, a brass lamp on a pole taller than himself, a log book buttoned into his coat *Put down clear skies. No sense worrying anyone about the fog. / Recovered most of the cow. Served her with onions.*
+- **A Woman with a Trunk** (`lost_woman`), Going round, for three years. fifty, pilgrim's hat, skirts worn off to the knee by heather, one end of a trunk in her hand and nobody at the other *We've worn a whole road into the heather going round and round. / Never dreamt you could walk right up to a star.*
+- **Hepzibah Lorn** (`hepzibah_lorn`), Keeper of the light, by day. fifty-five, keeper's coat over a nightgown, knitting, spectacles pushed up, a butter dish without a lid *He sorted the teeth in the dustpan by size. / Left a spare pillow for my night man. Just in case.*
+- **The Night Man** (`night_man`), Keeper of the light, by night. an oilskin with fog in it, tall, hood empty, sleeves that end in very clean wet hands *Trim wick. Wind clock. Polish brass. Read note again. / She liked the brass. I'll do it twice.*
+- **Loveday Hocking** (`loveday_hocking`), Cooks for the wreckers. sixty, sacking apron, a ladle, a box of matches on a string round her neck; never sits with her back to the sea *I cook whatever washes in. Best leave the labels on the beach. / My table used to sail. See the name along that edge?*
+- **Isaac Breck** (`isaac_breck`), Wrecker, and proud of it. seventy, bow-legged, three captains' coats one over the other, gold in his ears, a lantern on a stick, spoons in his hatband *Fourteen wrecks with one lamp tied to a cow. Beat that! / Captain cursed me as he drowned. His spoons still taste of him. / If some bastard's eaten my cow I'll follow the gravy!*
+- **The Verger** (`the_verger`), Of the Coral Cathedral. old, thin, black gown standing out sideways as if in water, a pole with a collecting bag, coral on one shoulder that he has stopped brushing off *Hold tight to your kneeler. They float. / Full house on the day of the flood. Haven't lost a soul since.*
+- **Sarah Roon** (`sarah_roon`), Washes for the yard. forty, bare arms, pegs down her front like medals, squints upwards out of habit *Starch? A good splash of brine does the trick. / He'd watch me hang sheets from his seat in the crane.*
+- **Commander Judith Brask** (`judith_brask`), Lends you the Dawnwake. fifty, cropped grey hair, long green coat, a lantern with green glass at her belt that smokes and has blacked the coat all down one side *Bring the Dawnwake back in one piece. I know where the seams are. / Green for our fleet. Steer clear of the red lights.*
+- **Admiral Brask** (`admiral_brask`), Master of the Lightless. sixty, the same jaw as his sister, a greatcoat hung with put-out lamps, finger and thumb burnt black *Give me a dark coast. At least it tells the truth. / One lamp lied to her. I'll pinch out every last flame.*
 

@@ -2,7 +2,7 @@
 // Whoever plays may be quicker: touch the dead lantern, or simply walk up to it. They pay for it in coin, and in thanks. On his own the hero does it whenever he is the nearest.
 import { M } from '../../render/fx.js';
 import { goldOf } from '../../data/scale.js';
-const rnd = (a, b) => a + Math.random() * (b - a), hyp = Math.hypot, SAID = ['It did not come up. Good.', 'Third time this week. It is learning which ones.', 'Where was I?', 'You were quick. The last one was not quick.', 'We do not count how long. We count who.', 'Never look down while it is out.'];
+const rnd = (a, b) => a + Math.random() * (b - a), hyp = Math.hypot, SAID = ['It\'s gone back down. Everybody all right?', 'Third wick this week. All on the same side.', 'Right. Where was I before the screaming?', 'Quick work. Last time it got a hand over the rail.', 'Count heads, please. I\'ll count the lamps.', 'Did you see how close those eyes got?'];
 export class Gutter {
   constructor(G) { this.G = G; this.wait = rnd(8, 13); this.k = null; this.n = 0; this.no = (e) => this.tapped(e); addEventListener('pointerdown', this.no); for (const p of this.lamps()) p.out.gone = true; }
   clear() { removeEventListener('pointerdown', this.no); this.k && this.hush(1); this.k = null; }

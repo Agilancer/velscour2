@@ -5,8 +5,8 @@ import { makeItem } from '../data/items.js';
 import { goldOf, short } from '../data/scale.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[(Math.random() * l.length) | 0], hyp = Math.hypot, ME = 'npc_gamble';
-const HELLO = ['Somebody dies in there. Care to be exact?', 'The dead stand at two to one. So do you', 'No offence, but I brought a sack', 'It is not personal. It is arithmetic', 'They have asked me not to talk to you', 'You look well. That shortens the odds'];
-const WON = ['He pays, and counts it twice', 'He pays. His eye does something', 'He pays, and writes your name down', 'He pays, and asks how your mother is'], LOST = ['He takes it, and is sorry for your loss', 'He takes it. He was already holding the bag', 'He takes it, and leaves you a button', 'He takes it. The house has a new roof'];
+const HELLO = ['Fancy a little bet before you go in?', 'Give us a limp. I\'ll get you better odds.', 'Want to bet on yourself? Somebody ought to.', 'Try to die where I can see you.', 'The big one put money on you. Odd, that.', 'You look well. There go the good odds.'];
+const WON = ['Here. Count it if you like.', 'You jammy bastard. Here\'s your gold.', 'You win. I\'ll tell the kids we ate.', 'Take it before the wife sees.'], LOST = ['Bad luck. I\'ll look after this.', 'You had me worried there.', 'That\'s the roof paid for.', 'Better luck next time, eh?'];
 /** What may be bet on: tag and name, what it says, what it pays, when it is offered (F: the fight), and how it is judged: true won, false lost, undefined not yet; `end` when all is over. */
 const BETS = {
   quick: { name: (F) => `All dead in ${F.sec} seconds`, card: 'All dead in time', does: (F) => `All of them dead in ${F.sec} seconds`, x: 2, tick: (F) => (F.t > F.sec ? false : undefined), end: () => true },

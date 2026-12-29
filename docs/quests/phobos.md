@@ -8,29 +8,29 @@
 
 <sub>An informer has sold the hero for a bowl of soup, and thinks it only decent to say so.  Leaves: one laughs, and then one has seen the hats.  A comedy with a cold draught. True: he sells only people who, he believes, can manage, and he has been wrong four times.  Believed: he is a scoundrel, and has no idea that he is one.</sub>
 
-**Osric Dell:** Good evening. I have just sold you.  
-**Osric Dell:** For soup. It was hot. I thought you should hear it from me.  
-**Osric Dell:** A dozen of them will be along, and one with a list.  
-**Osric Dell:** Do stay. I said that you would be standing just there.
+**Osric Dell:** Don't move. I've just sold your whereabouts to the patrol.  
+**Osric Dell:** Got a bowl of soup for you. Still hot, look.  
+**Osric Dell:** They'll be here before the fat sets.  
+**Osric Dell:** Would you mind fighting them by the pot? I gave my word.
 
-**[ Then I will stand here. ]** or [ Eat your soup. ]
+**[ I'll serve the bastards. ]** or [ Choke on it. ]
 
-1. **Hold the place**: Stand where you were sold (40 seconds)
-   **Osric Dell:** That is them. I told them that you were taller.  
-   **Osric Dell:** The one on the left owes me a spoon. Mind the pocket!  
-   **Osric Dell:** Well! Nobody has ever come and told me how it went.
-2. **Find**: See what else he has in his bag
-   *Four hats. None of them is his. They have all been brushed.*
+1. **Hold the place**: Defend the soup pot (40 seconds)
+   **Osric Dell:** Here they come! Stand on something. I said you were bigger.  
+   **Osric Dell:** Careful with that one's guts. He's got my spoon in his belt.  
+   **Osric Dell:** You're alive. That's a first.
+2. **Find**: Open Osric's satchel
+   *Four hats. Different sizes, brushed clean, each with a name stitched inside.*
 
 **The end**  
-**Osric Dell:** You found the hats.  
-**Osric Dell:** I only ever sell people who can manage.  
-**Osric Dell:** I have been wrong four times. I brush their hats on Sundays.
+**Osric Dell:** Those belonged to the others I sold.  
+**Osric Dell:** I pick the ones I reckon can fight their way out.  
+**Osric Dell:** Four times I've been wrong. Sundays I brush their hats.
 
 Given: **Half a Bowl, Still Warm** (offhand). *The going rate for one hero, standing up. He has left you the half with the meat in it.*  
 On the tablecloth: "Supper time. I am generally somewhere near a pot."  
-From now on: You were worth it. I told them so. / Next time I could get bread with it.  
-In the book: *Osric Dell has gone home to Phobos, where there are more people. He took the hats.*
+From now on: You fetched a good price. Worth every drop. / Bet I could get a roll thrown in next time.  
+In the book: *Osric sold my hide for soup. Four previous customers left their hats behind. He's taken all four back to Phobos.*
 
 ## A Lie-Down
 
@@ -38,34 +38,34 @@ In the book: *Osric Dell has gone home to Phobos, where there are more people. H
 
 <sub>A carter has lost an old lady: she lay down in a nice coffin, and they have hung it up.  Leaves: one is fond of her, and sits up straight.  A farce among coffins. True: she is on her way to her own grave, in the best of health, because she likes to be early.  Believed: one is rescuing somebody from the dead who wants to live.  Goes on in c_nineteen.</sub>
 
-**Jonas Quay:** I had an old lady in the cart. I stopped to see to the wheel.  
-**Jonas Quay:** She got down for a lie-down. And now they have hung her up.  
-**Jonas Quay:** She is not dead. She lies very still, and it was a nice box.  
-**Jonas Quay:** I shall hear about this all the way to Phobos.
+**Jonas Quay:** Help me get my passenger down! I stopped to fix the wheel.  
+**Jonas Quay:** Mother Ennet climbed into a coffin for a nap.  
+**Jonas Quay:** The ossuary crew hung it up with the rest.  
+**Jonas Quay:** Try the lids. If she complains, that's her.
 
-**[ I will listen at the lids. ]** or [ Let her sleep. ]
+**[ I'll check the coffins. ]** or [ Give her another minute. ]
 
-1. **Find**: Listen at the coffins: {n} of {of} (3 of them; something wakes)
-   *Not her. Scratches on the inside of the lid. They have stopped.*  
-   *Not her. It is full of rope. The rope moves over.*  
-   *Not her. Two of them. They were here first.*
-2. **Walk with**: Bring Mother Ennet down to the cart
-   *(setting out)* **Mother Ennet:** About time. I have been up since breakfast, and nobody has brought any.
-   *(on the way)* **Mother Ennet:** The gentleman beside me was alive till Sunday. Such a nice cough.  
-   **Mother Ennet:** You! Is that your own leg? Then do not wave it about.
-   *(when it gets bad)* **Mother Ennet:** Elbows in, young man. And put that hook down.
-   *(arrived)* **Mother Ennet:** Is that my cart? It was cleaner when I was asleep.
+1. **Find**: Check the hanging coffins {n}/{of} (3 of them; something wakes)
+   *A nail scratches back. It snaps off halfway through your name.*  
+   *Coiled rope fills this one. It makes room for you.*  
+   *Two voices swear at you. From the next coffin, "Over here, you fool!"*
+2. **Walk with**: Escort Mother Ennet back to the cart
+   *(setting out)* **Mother Ennet:** Fourth coffin, dear. You might have tried the one that was shouting.
+   *(on the way)* **Mother Ennet:** My neighbour had a lovely cough. Lost it on Sunday, poor thing.  
+   **Mother Ennet:** Stop waving that leg about unless it's yours.
+   *(when it gets bad)* **Mother Ennet:** Elbows in! You'll have someone's eye out. Somebody else's, I mean.
+   *(arrived)* **Mother Ennet:** Jonas! Did you roll this cart in something while I slept?
 
 **The end**  
-**Mother Ennet:** My husband is in grave eighteen. I have paid for nineteen, beside him.  
-**YOU:** You are quite well.  
-**Mother Ennet:** I like to be early. Have a sweet. Not that one.  
-**Jonas Quay:** She pays in sweets. I had teeth when we set out.
+**Mother Ennet:** I'm bound for Phobos. Grave nineteen, right next to my Hubert.  
+**YOU:** You look pretty lively for a burial.  
+**Mother Ennet:** I like to arrive early. Sweet? Mind the striped ones.  
+**Jonas Quay:** She pays me in those. I had teeth at the start.
 
 Given: **A Boiled Sweet** (amulet). *Peppermint, and a little handbag. It lasts for as long as one does not complain.*  
 On the tablecloth: "The small hours. I am up with the wheel in any case."  
-From now on: She says that you have lost weight. She has known you for an hour.  
-In the book: *Mother Ennet is on the road to Phobos, to lie down in a grave that she has paid for. She has packed for a week.*
+From now on: She thinks you're looking thin. She's known you an hour.  
+In the book: *Mother Ennet got her nap. Now she's off to Phobos to claim her grave, with enough luggage for a week.*
 
 ## Take Hold of This
 
@@ -73,33 +73,33 @@ In the book: *Mother Ennet is on the road to Phobos, to lie down in a grave that
 
 <sub>An old winchman asks somebody to hold a chain for a moment, and then stands there and does nothing at all.  Leaves: a cold hand on the neck.  A ghost story without a ghost. True: there is nobody under the bell. He left a lad on a chain like that, in Phobos, and has to know how long a person holds on.  Believed: a bell is about to fall on somebody.  Goes on in c_moment.</sub>
 
-**Wynn Hallard:** You have hands. Good. Take hold of this chain.  
-**Wynn Hallard:** There is a bell on the end of it, and a man under the bell.  
-**Wynn Hallard:** The pin has dropped out. I will get another.  
-**Wynn Hallard:** It will only be a moment.
+**Wynn Hallard:** Grab the chain! The pin's come loose.  
+**Wynn Hallard:** There's a man under that bell.  
+**Wynn Hallard:** I'll find another pin. Whatever you do, don't let go.  
+**Wynn Hallard:** Just for a moment, mind.
 
-**[ I have got it. ]** or [ Find somebody stronger. ]
+**[ I've got it. ]** or [ Get another pair of hands. ]
 
-1. **Hold the place**: Hold the chain. Only a moment (60 seconds)
-   *He looks about him for a pin. He does not hurry.*  
-   *He has stopped looking. He is only standing there.*  
-   *He never looked for it. He was watching your hands the whole time.*
-   **Wynn Hallard:** You did not let go.  
-   **YOU:** You said a moment.  
-   **Wynn Hallard:** There is nobody under it. I had to see how long a person holds.  
-   **Wynn Hallard:** I left a lad on a chain once. In Phobos. Only for a moment.
-2. **Take from the fallen**: A pin that fits a winch in Phobos (a winch pin)
-   **Wynn Hallard:** They cast the pins for it here. One of these will have it on him.
+1. **Hold the place**: Hold the bell up by its chain (60 seconds)
+   *Wynn pats his pockets. Slowly.*  
+   *He's stopped searching.*  
+   *You follow his gaze. He's been watching your hands.*
+   **Wynn Hallard:** You held on.  
+   **YOU:** Some bloody long moment.  
+   **Wynn Hallard:** Nobody's under there. I needed to see how long you'd last.  
+   **Wynn Hallard:** Years back in Phobos, I asked a lad to do the same.
+2. **Take from the fallen**: Take a winch pin from a foe (a winch pin)
+   **Wynn Hallard:** Help me get a pin for his winch. The foundry crew carry spares.
 
 **The end**  
-**Wynn Hallard:** That is it. I could find the hole for it in the dark.  
-**Wynn Hallard:** All these years I have told myself that he let go.  
-**Wynn Hallard:** I will go on ahead. I am slow.
+**Wynn Hallard:** That's the size. I could fit it blind.  
+**Wynn Hallard:** I've spent years telling myself the lad must have let go.  
+**Wynn Hallard:** I'm going back to Phobos. Catch me up there.
 
 Given: **A Winchman's Left Glove** (gloves). *The right one is still in Phobos. He remembers taking it off, so as to wave.*  
 On the tablecloth: "Six to seven. I say it beforehand now."  
-From now on: I am only getting my breath. I am going.  
-In the book: *Wynn Hallard is walking to Phobos with a pin in his pocket. He says that the lad will have let go.*
+From now on: Just a breath. Then I'll start walking.  
+In the book: *Wynn tested my grip under a bell. He's taking a new pin to Phobos, where he once left a lad holding a chain.*
 
 ## Lie Down, Please
 
@@ -107,31 +107,31 @@ In the book: *Wynn Hallard is walking to Phobos with a pin in his pocket. He say
 
 <sub>A woman has seen the hero dead in the snow, hates to be wrong, and asks whether one would mind lying down.  Leaves: warmth, and an appetite.  A comedy that was a matter of life and death. True: she saw herself, and hoped that somebody else in her coat would do.  Believed: it is about the hero, and she is a vain old fraud.</sub>
 
-**Ysolt Fane:** No, I am not cold. You were about to ask.  
-**Ysolt Fane:** I see things a little early. It has never been of any use.  
-**Ysolt Fane:** I saw you dead. By the tall stone, on your face, in a good coat.  
-**Ysolt Fane:** I do so hate to be wrong. Would you mind lying down?
+**Ysolt Fane:** Would you lie down in the snow? Just there by the stone.  
+**Ysolt Fane:** I see things before they happen.  
+**Ysolt Fane:** Tonight I saw you dead, face down in a splendid coat.  
+**Ysolt Fane:** I'd hate to break a perfect record.
 
-**[ I will lie down. ]** or [ I would mind. ]
+**[ I'll play dead. ]** or [ Keep guessing. ]
 
-1. **Stay**: Lie down where she saw you dead (16 seconds)
-   **Ysolt Fane:** Put on my coat first, please. It was this coat.  
-   **Ysolt Fane:** Arms out. Rather more as if you had fallen.  
-   **YOU:** The coat is too small for me.  
-   **Ysolt Fane:** Yes. I was hoping that you would not say so.
-2. **A named foe**: Get up. Somebody has come for the coat (The One Sent to Fetch Her, "Never Late": a Breath Thief, who grows)
-   *(rises)* Dead at seven, she said! It is seven! Lie down again!
-   *(falls)* But it was the right coat! It was the right bloody coat!
+1. **Stay**: Lie face down beside the tall stone (16 seconds)
+   **Ysolt Fane:** Here, put my coat on. I saw those exact buttons.  
+   **Ysolt Fane:** Arms out. Try to look a little less promising.  
+   **YOU:** I can't get the buttons done up.  
+   **Ysolt Fane:** I was afraid you'd notice.
+2. **A named foe**: Get up and kill the collector (The One Sent to Fetch Her, "Never Late": a Breath Thief, who grows)
+   *(rises)* Seven sharp! One corpse due! Every extra makes me stronger!
+   *(falls)* Right coat! Wrong bloody corpse!
 
 **The end**  
-**Ysolt Fane:** It was me. I have seen it every night since I was six.  
-**Ysolt Fane:** You looked like somebody who could get up again.  
-**Ysolt Fane:** Now I cannot see a thing. What is for supper? Do not say.
+**Ysolt Fane:** He came for me. That was my body in the snow.  
+**Ysolt Fane:** I've seen it since I was six. You looked like you could get up.  
+**Ysolt Fane:** And now... what's for supper? Wait. Let me be surprised.
 
 Given: **A Ring, Seen Too Early** (ring). *She saw you wearing it years ago and never knew where you had it from. So she has given it to you.*  
 On the tablecloth: "Breakfast. I have never yet been surprised at breakfast."  
-From now on: Good morning! I had no idea that it would be you. / Somebody came round that corner just now. I was astonished.  
-In the book: *Ysolt Fane walks into doors. She has never been so happy.*
+From now on: It's you! I didn't know you'd come! / Somebody turned that corner and I jumped a foot. Wonderful.  
+In the book: *I wore Ysolt's coat and cheated her death. She's taken to walking into doors for the sheer surprise of it.*
 
 ## Only a Moment
 
@@ -139,34 +139,34 @@ In the book: *Ysolt Fane walks into doors. She has never been so happy.*
 
 <sub>The winchman has got as far as the wall behind which the chain is still being held, and no further.  Leaves: one would like to take somebody by the hand.  A tragedy that ends with two men on a bench. Closed to jokes from the moment the ogre is on his knees. True: the ogre of the winch-house is the lad. He has held the bridge up for eleven years, because he was told it would only be a moment, and nobody came to relieve him.  Believed: something has eaten the lad and sits in his place. One fights him first, and climbs his stairs afterwards.</sub>
 
-**Wynn Hallard:** That clicking is the bridge. There is no pin in it.  
-**Wynn Hallard:** So somebody is holding it up. By hand.  
-**Wynn Hallard:** I told Gamm to hold it, and that I would fetch the other men.  
-**Wynn Hallard:** Here is the pin. I have got as far as this wall.
+**Wynn Hallard:** Hear that click? Bridge chain slipping a tooth.  
+**Wynn Hallard:** Gamm must still be holding it. I said I'd fetch help.  
+**Wynn Hallard:** I brought that pin we found, but I can't face him.  
+**Wynn Hallard:** Will you take it through the Barbican for me?
 
-**[ I will take it up to him. ]** or [ He will have let go. ]
+**[ I'll take Gamm the pin. ]** or [ Come when you're ready. ]
 
-1. **The guardian**: Get past the ogre in the winch-house (at The Barbican)
-   *He is on his knees. He has not let go of the chain.*
-2. **Follow the trail**: Read the wall beside the winch: {n} of {of} (at The Barbican)
-   *Strokes on the wall, one for each hour. As high as a man can reach.*  
-   *More strokes, one for each day. Rather higher than a man can reach.*  
-   *The last stair has been made wider. With the shoulders.*
-3. **Stay**: Put the pin in, and sit down with Gamm (at The Barbican; 14 seconds)
-   **Gamm:** Are you the relief?  
-   **YOU:** Yes.  
-   **Gamm:** I never let go. You can tell him. Not even for the itch.  
-   **Gamm:** Is that the city? He never said that it was so big.
+1. **The guardian**: Defeat the ogre at the winch (at The Barbican)
+   *The ogre sinks to his knees, one huge fist clamped around the chain.*
+2. **Follow the trail**: Trace the marks by the winch {n}/{of} (at The Barbican)
+   *One scratch for every hour. The first row starts at a boy's shoulder.*  
+   *Days now. You'd need a ladder to reach the last few.*  
+   *Broad grooves in the stair walls. His shoulders grew into them.*
+3. **Stay**: Fit the pin and sit with Gamm (at The Barbican; 14 seconds)
+   **Gamm:** Come to take my place?  
+   **YOU:** Yes. You can rest now.  
+   **Gamm:** Tell Wynn I held on. Even when my nose itched.  
+   **Gamm:** All that out there is Phobos? I'd only seen the wall.
 
 **The end**  
-**Wynn Hallard:** There were no other men. I ran away.  
-**Wynn Hallard:** He will not let go of it, pin or no pin.  
-**Wynn Hallard:** So I have taken hold as well. We do it in turns.
+**Wynn Hallard:** I lied about fetching help. I ran.  
+**Wynn Hallard:** Gamm still won't trust the pin. So I've put my hands beside his.  
+**Wynn Hallard:** I'll take the next turn.
 
 Given: **The Other Shift** (shoulders). *Two bars of a winch, bent to the shape of a pair of shoulders. It took years. Nobody had measured him.*  
 On the tablecloth: "Nights. I am up. Is there somebody after me?" (Gamm)  
-From now on: I am only down for the soup. It is his turn.  
-In the book: *The bridge of the Barbican is down. Two men sit at the winch, and neither will be the first to go to bed.*
+From now on: Gamm's got it while I get our soup.  
+In the book: *Gamm grew into the ogre at the winch, waiting for help. Wynn finally took a turn. The bridge held.*
 
 ## Nine of Us
 
@@ -174,46 +174,45 @@ In the book: *The bridge of the Barbican is down. Two men sit at the winch, and 
 
 <sub>Nine people are waiting for a tenth, so that the revolution can begin.  Leaves: one counts the people in the room, and then once more.  A joke with a cart waiting at the end of it. True: there are ten of them. Each has counted the others. Kel Dace has known it for two years and tells the serjeant nine, for at ten the cart comes.  Believed: the tenth has been bought off, by Kel Dace.</sub>
 
-**Tilda Cask:** Do not turn round. There is a revolution behind you.  
-**Tilda Cask:** There are nine of us. It takes ten. We agreed on ten.  
-**Tilda Cask:** The tenth has been on his way since the spring before last.  
-**Tilda Cask:** Find him, and kick him. Quietly.
+**Tilda Cask:** Keep facing that wall. You're surrounded by a revolution.  
+**Tilda Cask:** Nine of us here. We swore we'd rise when we had ten.  
+**Tilda Cask:** Our tenth man left for the meeting two springs ago.  
+**Tilda Cask:** Find out what's keeping him. Kick it loose.
 
-**[ I will look for the tenth. ]** or [ I saw nobody. ]
+**[ I'll track him down. ]** or [ I heard nothing. ]
 
-1. **Follow the trail**: What is keeping the tenth: {n} of {of} (at The Cinder Quarter)
-   *A bundle, packed for one night. Somebody has thought better of it.*  
-   *A knife, sharpened for the day. Somebody has bought it, for far too much.*  
-   *In chalk, what was paid, and a penny. Kel Dace makes that mark.*
-2. **Overhear**: Hear what Kel Dace is selling (at Chainmarket)
-   **Beric Korr:** How many tonight?  
-   **Kel Dace:** Nine! I ask no questions. Nine.  
-   **Beric Korr:** If there are ten, I must arrest them. With the cart.  
-   **Kel Dace:** I know. That is why I always say nine.
-3. **A choice**: Go home and count them (at The Pennyless)
-   *Ten people stand round the room, with their faces to the wall.*  
-   *Each of them has counted the others. It comes to nine.*
-   - **[ Say: ten ]** They will rise tonight. The serjeant will bring the lamp, and the cart.
-     **Tilda Cask:** Nine. Look. I have counted every single... Oh.
-      1. **Hold the place**: Put the big lamp out, and keep it out (at The Barracks Ward; 50 seconds)
-         *Ten people hang on to one lamp. It goes out. They cheer, in a whisper.*  
-         **Beric Korr:** Ten! I can count in the dark, you bastards! Bring the cart!  
-         **Tilda Cask:** Blood in the streets! There it is! Oh, that is a lot. Run!
-     at the end: **Tilda Cask:** For one whole evening nobody could see anybody.  
-     at the end: **Tilda Cask:** Eight of us came home. Nobody will say the number.
-     afterwards: One night there was no light on the Barracks Ward. Two did not come home. The others count themselves every evening, and always get to ten.
+1. **Follow the trail**: Track the missing rebel {n}/{of} (at The Cinder Quarter)
+   *An overnight bundle lies abandoned, still tied.*  
+   *A knife honed for the uprising. Sold for a handsome sum.*  
+   *The price is chalked beneath a penny. Kel Dace signs his deals that way.*
+2. **Overhear**: Eavesdrop on Kel and Beric Korr (at Chainmarket)
+   **Beric Korr:** How strong's the rebellion tonight, Kel?  
+   **Kel Dace:** Nine. Still nine, I swear.  
+   **Beric Korr:** Ten means arrests. I'll have to bring the cart.  
+   **Kel Dace:** Why do you think I keep saying nine?
+3. **A choice**: Count the rebels back at the Pennyless (at The Pennyless)
+   *Ten rebels face the wall. Each one counts the others and gets nine.*
+   - **[ Tell them there are ten ]** Give the signal. The watch will come in force.
+     **Tilda Cask:** Rubbish! I counted every last one of... Oh, hell.
+      1. **Hold the place**: Keep the barracks lamp dark (at The Barracks Ward; 50 seconds)
+         *Ten hands tug at the lamp. A whisper of triumph as it goes dark.*  
+         **Beric Korr:** I can count in the dark, you bastards! Get the cart!  
+         **Tilda Cask:** Blood in the streets! Oh God, that's ours. RUN!
+     at the end: **Tilda Cask:** We gave the ward one whole night without watchlights.  
+     at the end: **Tilda Cask:** Eight of us got home. We don't count aloud any more.
+     afterwards: Two never came back from the night we put out the lamp. The rebels still set ten places.
      on the tablecloth: "Ten. It was their hour."
-   - **[ Say nothing ]** They will go on waiting. And nobody will come for them. *(what the hero does alone)*
-     **Tilda Cask:** No sign of him? Then it will be the weather.
+   - **[ Say nothing ]** Leave the rebels waiting and safe from arrest. *(what the hero does alone)*
+     **Tilda Cask:** Nothing? Roads must be bad this year.
 
 **The end**  
-**Tilda Cask:** Still nine. People need time.  
-**Tilda Cask:** Kel has bought us all a drink. He would not say what for.
+**Tilda Cask:** Nine again tonight. We'll wait.  
+**Tilda Cask:** Kel bought the whole room a drink. Wouldn't tell us why.
 
 Given: **A Button for the Tenth** (amulet). *They had ten made. There was always one left over, and it never struck anybody as odd.*  
 On the tablecloth: "Half past nine. We would say ten, but there are not enough of us."  
-From now on: Face to the wall, dear. We are being quiet.  
-In the book: *There are nine people in the revolution. They are all in good health.*
+From now on: Face the wall and whisper, love. They listen.  
+In the book: *All ten rebels are alive and well, waiting for the tenth to arrive.*
 
 ## Six Tables
 
@@ -221,37 +220,37 @@ In the book: *There are nine people in the revolution. They are all in good heal
 
 <sub>Six of them go up to the castle after all, behind table tops, and somebody has to walk in front.  Leaves: a lump in the throat, over bread.  How a revolution ends when it goes well. Closed to jokes from Kel's table on. True: the gate was never locked, only nobody had pulled; and what they wanted was to eat their supper aloud.  Believed: this is an assault.  (The six, the tables, the gate: the card of the Castle Approach.) Two lines are only heard by whoever has done something for them: ten_rose (c_nine) and m_bread_arrived (marches, m_cart).</sub>
 
-**Halen Sedge:** Measure twice, cut once. These are table tops. They are also walls.  
-**Halen Sedge:** Six of us are going up to the gate. We have given up counting.  
-**Halen Sedge:** Kel comes, too. He says that it is only to keep the tally.  
-**Halen Sedge:** Would you walk in front? They shoot less at furniture.
+**Halen Sedge:** Mind the varnish. These six tables are our shields.  
+**Halen Sedge:** We're marching on the castle gate. Kel's coming to keep count.  
+**Halen Sedge:** Walk us up the hill. Keep the archers busy.  
+**Halen Sedge:** With luck they'll think we're moving house.
 
-**[ I will walk in front. ]** or [ Stay at home. ]
+**[ I'll cover the tables. ]** or [ Wait for nightfall. ]
 
-1. **Hold the place**: Six tables, up the hill (at The Castle Approach; 60 seconds)
-   *A seventh table comes up behind. The rest of the ten are carrying it.* *(only with ten_rose)*  
-   **Halen Sedge:** One table is bread. It has stopped more than the oak. *(only with m_bread_arrived)*
-   **Halen Sedge:** Heads in. Here come the arrows.  
-   **Tilda Cask:** Charge! No, that was too loud. Charge.  
-   *One table has stopped. One arrow, through all four of Kel's waistcoats.*
-2. **Stay**: Sit with Kel Dace (at The Castle Approach; 12 seconds)
-   **Kel Dace:** I ask no questions. How many are behind the tables?  
+1. **Hold the place**: Defend the tables on the climb (at The Castle Approach; 60 seconds)
+   *Two more survivors set a seventh table at the foot of the hill.* *(only with ten_rose)*  
+   **Halen Sedge:** We made one out of bread. So far it's outlasted the oak. *(only with m_bread_arrived)*
+   **Halen Sedge:** Heads down behind the leaf! Arrows!  
+   **Tilda Cask:** Charge! Sorry. Charge very quietly.  
+   *One table tips. A shaft has pierced all four of Kel's waistcoats.*
+2. **Stay**: Stay with the wounded Kel (at The Castle Approach; 12 seconds)
+   **Kel Dace:** How many still behind the tables? Just this one question.  
    **YOU:** Five.  
-   **Kel Dace:** Six, then. With me. One always forgets oneself.
-3. **Walk with**: Get Halen and his table to the gate (at The Castle Approach)
-   *(setting out)* **Halen Sedge:** Five, then. Walk. If we stop now we shall only count.
-   *(on the way)* **Halen Sedge:** Mind the drawer. The forks are in it.
-   *(arrived)* **Halen Sedge:** I have brought a saw for this gate. Wait. There is a handle.
+   **Kel Dace:** Six, counting me. Easy to leave yourself out.
+3. **Walk with**: Escort Halen to the castle gate (at The Castle Approach)
+   *(setting out)* **Halen Sedge:** Five of us left. Keep walking or we'll start counting again.
+   *(on the way)* **Halen Sedge:** Don't tip it! All the cutlery's in that drawer.
+   *(arrived)* **Halen Sedge:** I've got a saw for the gate. Hang on. What's this handle do?
 
 **The end**  
-**Halen Sedge:** The gate was never locked. You have to pull. Nobody had ever pulled.  
-**Halen Sedge:** Tilda asked for the bread. Out loud. We all threw ourselves flat.  
-**Halen Sedge:** And then somebody passed it.
+**Halen Sedge:** Turns out the gate opens outwards. Nobody ever tried pulling.  
+**Halen Sedge:** Tilda asked for bread at supper. Out loud. We all hit the dirt.  
+**Halen Sedge:** Then someone passed the bread.
 
 Given: **Half a Table, with a Drawer** (offhand). *It has stopped two hundred arrows. There are still four forks in the drawer.*  
 On the tablecloth: "Supper. We lay for six. Five of us are hungry."  
-From now on: We eat out of doors now. It is the noise that takes getting used to.  
-In the book: *Five of the Pennyless have their supper in the gateway of the castle, and talk. The sixth chair is Kel's. They count it.*
+From now on: We eat in the open now. I'm learning to like the racket.  
+In the book: *Five rebels ate at the castle gate and spoke out loud. Kel's empty chair makes six.*
 
 ## Third Pair from the Left
 
@@ -259,35 +258,35 @@ In the book: *Five of the Pennyless have their supper in the gateway of the cast
 
 <sub>A cobbler hears his son go over every night, by the heels, and would like him to lift his feet.  Leaves: one is quiet for a while.  A tragedy in thirteen nails. True: the four of the patrol are nailed to one plank by their boots, and it was the father who made the plank, and gave the nails, on order.  Believed: the boy has gone over to the guard and is ashamed to look in.</sub>
 
-**Doss Reed:** Hush. Left, right, left, right. There. That is my son.  
-**Doss Reed:** Four of them go over, every night. He wears my heels.  
-**Doss Reed:** Thirteen nails, and one of them is brass. I would know it anywhere.  
-**Doss Reed:** Go up, and tell him to lift his feet.
+**Doss Reed:** Listen to the patrol. Third pair of boots, that's my boy.  
+**Doss Reed:** Four men up there, but only his heels have a brass nail.  
+**Doss Reed:** Hear it scrape? He'll wear straight through.  
+**Doss Reed:** Find him in the Barracks Ward. Tell him to lift his feet.
 
-**[ I will tell him. ]** or [ He is not a child. ]
+**[ I'll follow the patrol. ]** or [ Let him march. ]
 
-1. **Follow the trail**: After the brass nail: {n} of {of} (at The Barracks Ward)
-   *Four pairs of heels in the wet. In the third shines one bright nail.*  
-   *They have stopped here. All eight heels at once. Nobody has shuffled.*  
-   *They turn as a door turns. The man at the end walks backwards.*
-2. **A named foe**: Stop the patrol (at The Barracks Ward; The Night Patrol, "four men, in step": a Levy of the Dead, who is tied to something)
-   *(rises)* Left. Right. Left.
-   *(falls)* Halt.
-   *Four pairs of boots on one plank. Nailed down from the inside, through the sole.*  
-   *In the third pair from the left one of the nails is brass.*
-3. **Hand over**: Take the boots to Doss Reed (at The Pennyless; the third pair, and the plank)
-   **Doss Reed:** Those are his. That is my brass.  
-   **Doss Reed:** And that is my plank. I thought it was for a shop window.  
-   **Doss Reed:** I gave them the good nails.
+1. **Follow the trail**: Follow the brass nail marks {n}/{of} (at The Barracks Ward)
+   *Four sets of prints. A fleck of brass gleams in the third.*  
+   *All eight heels stopped together. No one shifted his weight.*  
+   *They turned like a gate on a hinge. One man went backwards.*
+2. **A named foe**: Break the tether and stop the patrol (at The Barracks Ward; The Night Patrol, "four men, in step": a Levy of the Dead, who is tied to something)
+   *(rises)* One board! Four men! Left, right, left!
+   *(falls)* Ranks... broken.
+   *A plank joins four pairs of boots, nails driven out through the soles.*  
+   *The third pair has one brass nail.*
+3. **Hand over**: Return the boots to Doss Reed (at The Pennyless; the third pair, and the plank)
+   **Doss Reed:** My boy's heels. See that shine?  
+   **Doss Reed:** Hell, I made that board too. They said it was for a shop window.  
+   **Doss Reed:** I even gave them my best nails.
 
 **The end**  
-**Doss Reed:** It is quiet up there.  
-**Doss Reed:** I always told him that he should lift his feet.
+**Doss Reed:** No marching tonight.  
+**Doss Reed:** All those years telling him to lift his feet. How could he?
 
 Given: **Thirteen Nails, One Brass** (boots). *Thirteen small nails in each heel, and one of them brass. The long ones, through the sole, are his father's work as well.*  
 On the tablecloth: "At night, about when they used to go over."  
-From now on: I only make slippers now. You do not hear them.  
-In the book: *Doss Reed makes nothing but slippers. When it is time for the patrol he holds up four fingers, and folds them down one by one.*
+From now on: Slippers only now. Soft soles. No nails.  
+In the book: *I brought Doss his son's boots, still nailed to the patrol's plank. He makes slippers now.*
 
 ## What Is Wrong with the Key
 
@@ -295,32 +294,32 @@ In the book: *Doss Reed makes nothing but slippers. When it is time for the patr
 
 <sub>On a plate at the baker's lies a key that was to break somebody out of gaol. It has come back again.  Leaves: a grin.  A comedy of catering, with a man in it who is strung with himself. True: the Bride has locked herself in, on account of the suitors; the bolt is on her side; she only wants the bread, and it wants salt.  Believed: something is wrong with the key.</sub>
 
-*A key on a plate, licked clean, and a ring of crumbs.*  
-**Fenella Crust:** I bake a key into a loaf, to break her out. She sends it back.  
-**Fenella Crust:** Thirty loaves! It is the best gaol in Phobos, and the only key.  
-**Fenella Crust:** Go in there, and ask the woman what is wrong with it.
+*A key gleams on a clean plate. The rim is thick with crumbs.*  
+**Fenella Crust:** Thirty loaves for the Bride in the Sealed Gaol. A key in every one.  
+**Fenella Crust:** She eats the bread and sends the key back every bloody time.  
+**Fenella Crust:** Take her a fresh one. Ask why she won't use it.
 
-**[ I will take her a loaf. ]** or [ Bake something else. ]
+**[ I'll make the delivery. ]** or [ Try baking a file. ]
 
-1. **Carry**: Carry the loaf to the Sealed Gaol (at The Undercroft; A warm loaf in a basket: do not break it)
-   *(setting out)* *It is still warm. All along the corridor doors open a crack, and sniff.*
-   *(when it is hit)* *That was the crust.*
-   *(arrived)* *A sill, and on it the crumbs of all the others.*
-2. **A lair**: Go in, and ask her (at The Undercroft; bride_gaol_lair)
-   *She shuts the door behind you. The bolt is on her side.*  
-   *In there a suitor is still playing. He has strung the lute with himself.*
-3. **Find**: Look at the plate she pushed out (at The Undercroft)
-   *The key, polished. Beside it, in jam: MORE SALT.*
+1. **Carry**: Keep the loaf whole on the way to gaol (at The Undercroft; A warm loaf in a basket: do not break it)
+   *(setting out)* *As the warm loaf passes, each door opens just wide enough to sniff.*
+   *(when it is hit)* *There goes the crust.*
+   *(arrived)* *Thirty loaves' worth of crumbs line the sill.*
+2. **A lair**: Enter the Sealed Gaol (at The Undercroft; bride_gaol_lair)
+   *The Bride takes the loaf and bolts the door from inside.*  
+   *A suitor still plucks his lute. He's used his own guts for strings.*
+3. **Find**: Check the returned plate (at The Undercroft)
+   *There's the key again. Two words in jam beside it. MORE SALT.*
 
 **The end**  
-**Fenella Crust:** On her side? Then what was wrong with my key?  
-**YOU:** Nothing. It wants salt.  
-**Fenella Crust:** A year I have been breaking that woman out, and she has opinions!
+**Fenella Crust:** Bolted from inside? Then what's wrong with my key?  
+**YOU:** It's your bread. Needs salt.  
+**Fenella Crust:** A whole year trying to spring her and I'm the bloody cook!
 
 Given: **A Key with Caraway** (ring). *It opens the cell from the inside. She tried it once, looked out, and shut the door again.*  
 On the tablecloth: "Midnight. The dough is up then, and so am I." (Fenella Crust)  
-From now on: The turnkey ate the last one. He can now be opened from the inside.  
-In the book: *Every week a loaf goes into the Sealed Gaol, and every week the key comes out. Last week there was a drawing with it, of a second loaf.*
+From now on: **Fenella Crust:** Turnkey ate one by mistake. You can unlock him through his arse.  
+In the book: *The prisoner at the Sealed Gaol could leave whenever she likes. She sent back the key and ordered a second loaf.*
 
 ## The Candle Goes Up
 
@@ -328,37 +327,37 @@ In the book: *Every week a loaf goes into the Sealed Gaol, and every week the ke
 
 <sub>Six families have one candle, and tonight nobody can carry it up to them; and something on the stairs lives by breathing in.  Leaves: warm hands.  A good deed that nobody must hear of. True: the man on the sixth floor is blind. He takes his turn so as to pick off the drips and dip the candle again; that is why it has lasted.  Believed: it is six times the same small light.</sub>
 
-**Vessa Roof:** Do not untie me. That is how I sit.  
-**Vessa Roof:** Six families in one house share one candle. It goes up, floor by floor.  
-**Vessa Roof:** I carry it. Now I have this ankle, and they are sitting in the dark.  
-**Vessa Roof:** Something on those stairs blows it out. It has been eating onions.
+**Vessa Roof:** I need someone with two sound ankles for the Lean.  
+**Vessa Roof:** Six families there, one candle. I carry it up the stairs each night.  
+**Vessa Roof:** Now I'm stuck on this rope. Can you take tonight's turn?  
+**Vessa Roof:** Shield the flame. Something on the stairs has terrible breath.
 
-**[ I will carry it up. ]** or [ Let them sleep. ]
+**[ I'll take the candle. ]** or [ I can't climb tonight. ]
 
-1. **Carry**: Bring the candle to the Lean, lit (at The Rookeries; The candle of the Lean: keep it alight)
-   *(setting out)* *High up a shutter opens. Somebody has seen it.*
-   *(when it is hit)* *Out. In the house nobody says a word.*
-   *(arrived)* *The first door is open already.*
-2. **Find**: Light it on every floor: {n} of {of} (at The Rookeries; 5 of them; something wakes)
-   *First floor. Six needles in a row. She threads all of them.*  
-   *Second floor. A book, open at the place. He reads one page, and nods.*  
-   *Third floor. He combs his hair. There is nobody there to see it.*  
-   *Fourth floor. They look at each other. That is all they do with it.*  
-   *Fifth floor. A finger through the hole in a boot. They laugh and laugh.*
-3. **Go and see**: And the sixth floor (at The Rookeries)
-   **Calder Wisp:** Put it down here. No, not for me. I have been blind for years.  
-   **YOU:** Then why do you get a turn?  
-   **Calder Wisp:** I pick off the drips, and dip it again. How else should it last?  
-   **Calder Wisp:** Do not say so downstairs. They would come up and be grateful.
+1. **Carry**: Bring the candle to the Lean alight (at The Rookeries; The candle of the Lean: keep it alight)
+   *(setting out)* *A shutter opens overhead. Someone's watching for the light.*
+   *(when it is hit)* *A whiff of onions. The flame dies.*
+   *(arrived)* *The first family is waiting at the door.*
+2. **Find**: Share the light on each floor {n}/{of} (at The Rookeries; 5 of them; something wakes)
+   *One flight up. A seamstress threads six needles in seconds.*  
+   *Two. A man reads a page and lays his bookmark down.*  
+   *Three. A man living alone puts a neat parting in his hair.*  
+   *Four. They spend their turn looking at each other.*  
+   *Five. A toe wiggles through a boot. The room erupts in laughter.*
+3. **Go and see**: Visit Calder on the sixth floor (at The Rookeries)
+   **Calder Wisp:** Pass it here. You can blow it out. Lost my sight years ago.  
+   **YOU:** What do you use it for?  
+   **Calder Wisp:** I melt the drips and dip the wick. Good as new.  
+   **Calder Wisp:** Keep it quiet. Last thing I need is five floors of thanks.
 
 **The end**  
-**Vessa Roof:** Back already?  
-**Vessa Roof:** All these years, and no shorter. It must be a very good candle.
+**Vessa Roof:** It made it all the way up, then?  
+**Vessa Roof:** Funny how that candle never gets shorter.
 
 Given: **A Drip from the Sixth Floor** (amulet). *It is older than most of the stairs, and has been a candle three thousand times.*  
 On the tablecloth: "After the fifth floor has had it. My hands are warm then." (Calder Wisp)  
-From now on: It was a good light, they say. They say so every evening.  
-In the book: *In the Lean one window after another is lit, up to the fifth. The sixth stays dark, and nobody has ever asked why.*
+From now on: Every night someone tells me how bright that wick burns.  
+In the book: *Calder gathers up the wax on the sixth floor. He's the only one in the Lean who knows why their candle lasts.*
 
 ## The Late Basil Lorne
 
@@ -366,37 +365,37 @@ In the book: *In the Lean one window after another is lit, up to the fifth. The 
 
 <sub>A man in the best of health would like to be dead, on paper, because the dead do not pay for the rain.  Leaves: pure pleasure.  A farce that goes round in a circle. True: the Registrar himself is dead and has never stamped his own card; and the dead lose their room.  Believed: once he is dead he will have peace. (One meets somebody first who is dead and was never stamped. He still pays.)</sub>
 
-**Basil Lorne:** I should like to be dead, please. Only on paper.  
-**Basil Lorne:** The living pay for light, and rain, and rope. The dead pay nothing.  
-**Basil Lorne:** I have my own grave post, and my wife has made the wreath.  
-**Basil Lorne:** It is only that the Registrar says I look well.
+**Basil Lorne:** Could you get me declared dead? I'm sick of paying for rain.  
+**Basil Lorne:** Phobos taxes the living for light and rope too. Dying's a bargain.  
+**Basil Lorne:** My wife's made a wreath. I've even carved my own marker.  
+**Basil Lorne:** But the Registrar took one look at my cheeks and sent me packing.
 
-**[ I will see the Registrar. ]** or [ You do look well. ]
+**[ I'll see to the paperwork. ]** or [ You do look disgustingly fit. ]
 
-1. **A named foe**: Somebody up there is dead, and still pays (at The Mages' Rise; One Who Was Never Stamped, "Still Being Billed": a Dead Letter, who can only be hurt in the light)
-   *(rises)* I pay for no light! You cannot hit what has not paid for light!
-   *(falls)* And who pays for the stain? I do! I still pay!
-2. **Go and see**: See the Registrar of the Dead (at The Mages' Rise)
-   **Nerin Bale:** One came in without a head. I asked him to spell his name.  
-   **Nerin Bale:** Nobody dies in this city until I say so.  
-   **YOU:** There is moss on you.  
-   **Nerin Bale:** That is seniority.
-3. **Find**: Look in the drawer for the dead (at The Mages' Rise)
-   *The first card is an old one, and has never been stamped. Nerin Bale.*
-   **Nerin Bale:** Mine? Not stamped? All this time? How very embarrassing.
-4. **In the right order**: Stamp both of them: {n} of {of} (at The Mages' Rise)
-   *Press the name. Ink what he owes. Ring the bell, and out he goes.*
+1. **A named foe**: Lure the unstamped dead into the light (at The Mages' Rise; One Who Was Never Stamped, "Still Being Billed": a Dead Letter, who can only be hurt in the light)
+   *(rises)* Out of the light, I'm untouchable! They can't even see to bill me!
+   *(falls)* Bastards will bill me for the stain!
+2. **Go and see**: Speak to Nerin, Registrar of the Dead (at The Mages' Rise)
+   **Nerin Bale:** Man came in last week carrying his head. Sent him back for a witness.  
+   **Nerin Bale:** In Phobos you're alive till I stamp your card.  
+   **YOU:** You've got moss growing on your face.  
+   **Nerin Bale:** Comes with the office.
+3. **Find**: Search the register of deaths (at The Mages' Rise)
+   *Nerin Bale. First card in the drawer, still waiting for a stamp.*
+   **Nerin Bale:** Mine? All those years paying tax! Put it through with Basil's.
+4. **In the right order**: Register both deaths {n}/{of} (at The Mages' Rise)
+   *Press both names, ink both debts, ring the bell to lay them to rest.*
 
 **The end**  
-**Basil Lorne:** I am dead. It was quick. There was no queue.  
-**Basil Lorne:** But the dead get no room. They gave ours to a married couple.  
-**Basil Lorne:** So I married her again. I had to use another name.  
-**Basil Lorne:** He pays for light, and rain, and rope. He is doing very well.
+**Basil Lorne:** I'm officially dead. Saved a fortune the first day.  
+**Basil Lorne:** Then they took our room. Married couples only, they said.  
+**Basil Lorne:** So I married my widow under a new name.  
+**Basil Lorne:** Poor sod pays for light, rope and rain.
 
 Given: **The Wreath of Basil Lorne** (helm). *It has been worn once, by a stake. He stood in the second row and was very moved.*  
 On the tablecloth: "Mornings, as Lorne. In the evenings I am the other one."  
-From now on: Good day. I do not think that we have met. I am new.  
-In the book: *Basil Lorne is dead. His widow has married again, a quiet man who knows where everything is kept.*
+From now on: Basil? Dreadful loss. I live here now.  
+In the book: *Basil died on paper to escape the taxman. His widow's new husband looks remarkably like him and owes the same taxes.*
 
 ## Sold, for a Coat
 
@@ -404,29 +403,29 @@ In the book: *Basil Lorne is dead. His widow has married again, a quiet man who 
 
 <sub>The informer has sold the hero again, for a coat, and has turned something else down.  Leaves: one looks at him twice.  The middle of his story: somebody finds out that there is something he does not sell. True: the Bailiff wanted the door of the Pennyless. Osric sold him the hero instead, and has to pay himself if the hero gets away.  Believed: he has gone up in the world, and one is what it cost. One line is only heard once the bread of the Red Marches has come through (m_bread_arrived).</sub>
 
-**Osric Dell:** I have sold you again. Do sit down. I got a coat for you.  
-**Osric Dell:** There is bread, too. It came by the narrow road, with two drivers. *(only with m_bread_arrived)*  
-**Osric Dell:** They wanted something else. I said that you were worth more.  
-**Osric Dell:** The Bailiff comes himself this time. He likes to see what he has bought.  
-**Osric Dell:** Give him a day. He has to count it out.
+**Osric Dell:** Sit down. I've sold you again. This time I got a coat.  
+**Osric Dell:** Help yourself to bread. Came down the narrow road with two drivers. *(only with m_bread_arrived)*  
+**Osric Dell:** The bailiff wanted something else. I convinced him you're worth more.  
+**Osric Dell:** Meet him in the Rookeries once he's counted out the fee.  
+**Osric Dell:** Fair warning. He collects in person.
 
-**[ Where does he want me? ]** or [ Give the coat back. ]
+**[ I'll collect his head. ]** or [ Give him back the coat. ]
 
-1. **Let time pass**: Let the Bailiff count his money (1 places finished elsewhere)
-2. **A named foe**: Be delivered to Crane Mottle (at The Rookeries; Crane Mottle, "Bailiff of the Rent Office": a Red Bailiff, who keeps accounts)
-   *(rises)* Resisting is threepence. Shall I put you down for all of it?
-   *(falls)* I want my coat back! He said that you were poorly!
-   *On his bill: if you get away, the small man in the hat pays.*
+1. **Let time pass**: Clear one area while the bailiff counts (1 places finished elsewhere)
+2. **A named foe**: Defeat Crane Mottle in the Rookeries (at The Rookeries; Crane Mottle, "Bailiff of the Rent Office": a Red Bailiff, who keeps accounts)
+   *(rises)* Every blow earns interest! One good smack and I'll call it square.
+   *(falls)* He swore you were sick! I want my coat back!
+   *Small print on the bill. If you escape, the man in the hat pays.*
 
 **The end**  
-**Osric Dell:** He wanted our door. The door of this place. I sold him you.  
-**Osric Dell:** I was as surprised as he was.  
-**Osric Dell:** You have the coat. I do not sleep in it.
+**Osric Dell:** He wanted the way into the Pennyless. I gave him you instead.  
+**Osric Dell:** Turns out there is a price I won't take.  
+**Osric Dell:** Here. Keep the coat. I can't sleep in it.
 
 Given: **A Coat Bought with You** (chest). *Good wool, and one owner before you. He had it on for a single evening, and kept looking behind him.*  
 On the tablecloth: "Late, when the door has been shut. Somebody ought to see that it is."  
-From now on: I am cold, thank you. It is quite interesting. / Nobody has asked me anything all day.  
-In the book: *Osric Dell goes about Phobos in his shirt. The Rent Office has lost a Bailiff, and would like its money back.*
+From now on: Freezing, thanks. Quite the novelty. / Funny how quiet trade gets when you turn down a bailiff.  
+In the book: *Osric gave me the coat he sold me for. The Rent Office is down one bailiff and still hasn't found the door to the Pennyless.*
 
 ## Key Street Burnt Twice
 
@@ -434,46 +433,45 @@ In the book: *Osric Dell goes about Phobos in his shirt. The Rent Office has los
 
 <sub>A man would only like to know why the fire has burnt his street twice, and everybody else once.  Leaves: one does not know whether one did right.  An inquiry, a tug of war with a fire, and then a question. Both ends are closed to jokes. True: a woman with forty sleeping children hung her own street's plate in his. (All forty got out, and grew up.)  Believed: the fire has made some mistake.</sub>
 
-**Giles Flint:** The fire reads out a street, and comes. Each street once. That is fair.  
-**Giles Flint:** Key Street has burnt twice.  
-**Giles Flint:** The second time my wife was in there, seeing to the chairs.  
-**Giles Flint:** I do not complain. I would only like to know what we did.
+**Giles Flint:** Can you find out why the fire took our street twice?  
+**Giles Flint:** It reads the street signs and burns each one in turn.  
+**Giles Flint:** Second time round my wife went back for the chairs. She never came out.  
+**Giles Flint:** I need to know what we did wrong.
 
-**[ I will read the plates. ]** or [ Fire is like that. ]
+**[ I'll check the signs. ]** or [ I can't help with this. ]
 
-1. **Follow the trail**: Read the street plates: {n} of {of}
-   *A blue plate: a key. Key Street. There is ash on the ash.*  
-   *At the other end of Key Street hangs a second plate: a goose.*  
-   *The next street has not burnt. It has no plate. Only four screw holes.*
-2. **Hold the place**: It is reading. Keep hold of the plate (45 seconds)
-   *The fire has come back. It puts its face to the plate, and spells.*  
-   **Giles Flint:** It says Goose! There is no goose in this street! There never was!  
-   *You do not let go. It goes off, and burns something without a name.*
-3. **Go and see**: Knock where the screw holes are
-   **Arla Lent:** I had forty foundlings, all asleep, and the fire had just said: Goose.  
-   **Arla Lent:** So I unscrewed our street plate, and hung it in Key Street.  
-   **Arla Lent:** They told me that nobody had been at home.  
-   **YOU:** His wife was.
+1. **Follow the trail**: Inspect the street signs {n}/{of}
+   *A key on blue enamel. Two layers of ash on the sill below.*  
+   *At the far end of Key Street another sign shows a goose.*  
+   *Next street over, the walls are clean. Four screw holes mark a missing sign.*
+2. **Hold the place**: Hold the sign against the fire (45 seconds)
+   *Flames curl round the plate, tracing each letter.*  
+   **Giles Flint:** Goose? This is Key Street! It's always been Key Street!  
+   *You hold fast. The fire loses its place and doubles back.*
+3. **Go and see**: Find who lives by the screw holes
+   **Arla Lent:** The night it called for Goose Street, forty orphans slept under my roof.  
+   **Arla Lent:** I put our sign on Key Street. They told me everyone was out.  
+   **YOU:** Giles lost his wife.
 4. **A choice**
-   **Arla Lent:** They are all grown. But the beds are made. One of them might come home.
-   - **[ Carry the goose home ]** Next time her house burns, and the forty beds. He never learns why. *(what the hero does alone)*
-     **Arla Lent:** Give it here. I know where the holes are.
-   - **[ Tell him about the goose ]** Then he can say where it is to hang. It cost him his wife.
-     **Arla Lent:** Tell him I shall leave the door open.
-     at the end: **Giles Flint:** Forty, you say. All asleep.  
-     at the end: **Giles Flint:** I had one. She would have held the ladder.  
-     at the end: **Giles Flint:** I have given the goose a polish. It can stay where it is.
-     afterwards: There are two plates in Key Street, and one man. When the fire says Goose he carries out the chairs, and waits.
+   **Arla Lent:** They're grown now. I keep the beds made in case anyone comes back.
+   - **[ Carry the goose home ]** Return the sign. Arla's house will burn and Giles won't know why. *(what the hero does alone)*
+     **Arla Lent:** I can show you where the screws go.
+   - **[ Tell him about the goose ]** Let Giles decide whether to keep the sign that cost him his wife.
+     **Arla Lent:** He can come and see the beds. I'll leave the door open.
+     at the end: **Giles Flint:** Forty children asleep in there?  
+     at the end: **Giles Flint:** My wife would've held the ladder for her.  
+     at the end: **Giles Flint:** I cleaned the soot off the goose. It stays here.
+     afterwards: Giles chose to keep both signs. When he hears the fire call for Goose Street, he carries the chairs out and waits.
      on the tablecloth: "Any night on which it does not say Goose. Then I have to see to the chairs."
 
 **The end**  
-**Giles Flint:** It has stopped. I knew that there was some mistake.  
-**Giles Flint:** A house went in Goose Street. Only beds, they say. Who keeps forty beds?
+**Giles Flint:** The fire passed us by. Just a mistake, then.  
+**Giles Flint:** I heard Goose Street lost a house full of empty beds. Forty of them.
 
 Given: **A Goose on Blue Enamel** (offhand). *It hung in the wrong street for years, and forty people grew up behind it.*  
 On the tablecloth: "Early. I am used to smelling whether it is ours."  
-From now on: I sit by the door now. With the chairs.  
-In the book: *Goose Street has burnt, once, which is fair. Arla Lent got out with forty spoons.*
+From now on: I keep the chairs close to the door.  
+In the book: *I returned the sign without telling Giles. The fire took the empty beds in Goose Street. Arla saved all forty spoons.*
 
 ## Nineteen
 
@@ -481,32 +479,32 @@ In the book: *Goose Street has burnt, once, which is fair. Arla Lent got out wit
 
 <sub>Every night the dead of the third row are called, and when it comes to her number her husband says: never here. Tonight they have sent somebody to fetch her.  Leaves: a warm face.  A love story at roll call, with a box. True: he denies her so that nobody goes to fetch her.  Believed (by her): he is ashamed of her.  (Nineteen, never here: the guardian of the Bone Yards says so when he falls. This is why.)</sub>
 
-**Mother Ennet:** Sold for soup, I hear. I should have thought you were worth a ham. *(only with c_soup)*  
-**Mother Ennet:** They call out the row every night. He is eighteen, and I am nineteen.  
-**Mother Ennet:** And when they come to me, he says: never here.  
-**Mother Ennet:** Forty years I was there! Go and hear what he means by it.
+**Mother Ennet:** Sold for soup? I'd have held out for a nice ham. *(only with c_soup)*  
+**Mother Ennet:** Every night the dead call roll. Hubert's eighteen. I'm nineteen.  
+**Mother Ennet:** When they call my number, my husband says I was never there.  
+**Mother Ennet:** Forty years I was there! Go hear him say it.
 
-**[ I will go and listen. ]** or [ Ask him yourself. ]
+**[ I'll listen at roll call. ]** or [ Talk to him first. ]
 
-1. **Overhear**: Stand by when the third row is called
-   **The Grave Serjeant:** Nineteen. Paid for, and not delivered. I have sent four men with a box.  
-   **Hubert Ennet:** Never here. I had no wife. She would not like it here.
-   *His one good shoe is rubbing the other.*
-2. **Hold the place**: They have come for her, with a box (45 seconds)
-   **Mother Ennet:** That is my box! Who has had his feet on the lining?  
-   **Mother Ennet:** Do not hit him there. He has nothing in there. Take the knee!  
-   **Mother Ennet:** Look at that. All over the path. Somebody's mother ironed that.
-3. **The guardian**: Make the third row lie down
+1. **Overhear**: Overhear the third row's roll call
+   **The Grave Serjeant:** Nineteen still missing! Sent four men and a coffin to collect your wife.  
+   **Hubert Ennet:** Never here, sir. Never had a wife. She'd hate it down here.
+   *Hubert scuffs one polished shoe against the other.*
+2. **Hold the place**: Protect Mother Ennet from the burial crew (45 seconds)
+   **Mother Ennet:** That's my coffin! Who put muddy boots on the satin?  
+   **Mother Ennet:** Don't aim for his heart, dear. It's fallen out. Go for the knee!  
+   **Mother Ennet:** Look at the state of that shirt. Someone's mother ironed that.
+3. **The guardian**: Defeat the Bone Yards guardian
 
 **The end**  
-**Mother Ennet:** No wife? He said that? To a serjeant?  
-**Mother Ennet:** He never could lie. He always scuffed his shoes.  
-**Mother Ennet:** Well, I cannot turn up now. He has gone to such trouble.
+**Mother Ennet:** Hubert denied marrying me? To a superior officer?  
+**Mother Ennet:** I bet he scuffed his shoes. Always did when he lied.  
+**Mother Ennet:** He went to all that trouble to keep me out. I'll stay up here.
 
 Given: **Nineteen, Paid in Advance** (ring). *A place in the third row, with a view of eighteen. The owner has been delayed.*  
 On the tablecloth: "After my nap. I am late for something, and it does me good."  
-From now on: I am not going in. I am only visiting. Shoulders back.  
-In the book: *Mother Ennet knits at the gate of the Bone Yards. When the rows are called at night she keeps her mouth shut. It is the first time.*
+From now on: Visiting hours only, dear. I'm in no hurry.  
+In the book: *Hubert lied to keep his wife out of grave nineteen. She knits by the gate now, quiet as a mouse at roll call.*
 
 ## It Only Takes One Person
 
@@ -514,35 +512,35 @@ In the book: *Mother Ennet knits at the gate of the Bone Yards. When the rows ar
 
 <sub>On the Marches stands a dead man in a sack and asks whether one would mind saying that he is one's own.  Leaves: one's eyes sting.  A very small act of kindness that gets out of hand. True: it need only be said, and then all the others have heard it.  Believed: it is one.</sub>
 
-*A sack, tied at the top, and labelled. It gives a hop, and waits.*  
-**Somebody:** Excuse me. It only takes one person.  
-**Somebody:** You say: he is mine. Then they give me a grave of my own.  
-**Somebody:** I do not know whose I am. There is only me in here.  
-**Somebody:** You need not mean it.
+*A sack marked UNCLAIMED hops once to get your attention.*  
+**Somebody:** Could you claim me? Takes just one living soul.  
+**Somebody:** Say I'm yours and they'll give me a proper grave.  
+**Somebody:** I'd ask my family if I knew who they were.  
+**Somebody:** It's all right if you don't mean it.
 
-**[ He is mine. ]** or [ I never saw him before. ]
+**[ This one's mine. ]** or [ I need a moment. ]
 
-1. **Carry**: Carry him to a place of his own (Somebody of yours: do not break it)
-   *(setting out)* **Somebody:** Oh. One can see the road from up here.
-   *(when it is hit)* *That was an ear. I was not using it.*
-   *(arrived)* **Somebody:** Is that one for me? It is so deep. You should not have.
-2. **Find**: The others have heard: {n} of {of} (5 of them)
-   *Forty sacks have turned round. They hop nearer, and act as if they had not.*
-   **YOU:** Mine.  
-   **YOU:** And this one.  
-   **YOU:** Mine, too.  
-   **YOU:** Him as well.  
-   **YOU:** All of these.
+1. **Carry**: Carry the sack gently to its grave (Somebody of yours: do not break it)
+   *(setting out)* **Somebody:** Oh! There's a road. I never could see over the grass.
+   *(when it is hit)* *That was my ear. Never mind, I've a spare.*
+   *(arrived)* **Somebody:** For me? All six feet of it?
+2. **Find**: Cut the others' tags {n}/{of} (5 of them)
+   *Forty more sacks turn your way. Each hops a little closer when you blink.*
+   **YOU:** This one's with me.  
+   **YOU:** She's mine too.  
+   **YOU:** And these here.  
+   **YOU:** Yes, you at the back.  
+   **YOU:** All of them. Put them down as mine.
 
 **The end**  
-**Osk:** Forty-one, in one morning. I have to put something on the stakes.  
-**Osk:** So I have cut your face on them. It is not very like.  
-**Somebody:** We think that it is very like.
+**Osk:** Forty-one graves by noon. Had to put something on the stakes.  
+**Osk:** Carved your face from memory. Sorry about the nose.  
+**Somebody:** We'd know you anywhere.
 
 Given: **A Label, Crossed Out** (amulet). *It said: unclaimed. Somebody has gone over that three times, so that there should be no mistake.*  
 On the tablecloth: "Nights. We are all lying awake, we are so pleased." (Somebody)  
-From now on: They have asked after you. All of them have. I only dig.  
-In the book: *At the end of the Marches stand forty-one stakes with one face. Travellers take it for a large family.*
+From now on: **Osk:** They keep asking when you're coming. Every last one.  
+In the book: *I claimed forty-one strangers in the Marches. Osk carved my face on every grave. Travellers think we're family.*
 
 ## Supper at Four Fathoms
 
@@ -550,31 +548,31 @@ In the book: *At the end of the Marches stand forty-one stakes with one face. Tr
 
 <sub>A family has been at supper on the bottom of the canal for years, and whenever somebody wants a bridge the soup goes everywhere.  Leaves: one laughs, and then one has understood.  A ghost story with bad table manners. True: the mother had asked for one supper in peace with all of them there, and it was granted the same evening: the water came in with the soup.  Believed: they are a nuisance in the works.  (One of the few here in which he had a hand. For the builder: seven grown people at that table, no child; one of them is shaving.)</sub>
 
-*A lamp burns at the bottom of the canal. Somebody is ringing for soup.*  
-**Rilla Bray:** Are you the one with the bridge? The soup has gone all over Father!  
-**Rilla Bray:** Somebody turns that wheel, and up we come. And down again.  
-**Rilla Bray:** Seven grown people at table, and nobody has finished a sentence since spring.  
-**Rilla Bray:** It is her with the gates. Break her arm. Then let us down gently.
+*A lamp burns under the canal. A dinner bell rings through the water.*  
+**Rilla Bray:** Stop the bridge keeper! She's tipped hot soup down Father's shirt again.  
+**Rilla Bray:** Every turn of that wheel jerks our barge up and down.  
+**Rilla Bray:** Seven of us at supper and we haven't finished a sentence since spring.  
+**Rilla Bray:** Get her off those gates, then lower us gently.
 
-**[ I will see to her. ]** or [ I need the bridge. ]
+**[ I'll stop the keeper. ]** or [ I still need that bridge. ]
 
-1. **The guardian**: Stop the woman with the gates
-2. **In the right order**: The cranks on the quay: {n} of {of}
-   *Three boats hang here. Up with tar, up with coal, the lamp down gently.*
-3. **Stay**: Go down, and sit with them (18 seconds)
-   **Rilla Bray:** Sit. Not there. That is Uncle. He has come apart.  
-   **Rilla Bray:** It is eel again. It was only fair. They had started on Father.  
-   **Rilla Bray:** Mother wrote to somebody. One supper in peace, and all of us there.  
-   **YOU:** Did he answer?  
-   **Rilla Bray:** The same evening. The water came in with the soup.
+1. **The guardian**: Defeat the keeper of the gates
+2. **In the right order**: Turn the quay machinery in order {n}/{of}
+   *Raise the tar boat, then the coal boat. Lower the lamp boat last.*
+3. **Stay**: Join Rilla for supper (18 seconds)
+   **Rilla Bray:** Pull up a chair. Careful, that's Uncle. Scoop him to one side.  
+   **Rilla Bray:** Eel for dinner. Fair's fair, they had a go at Father first.  
+   **Rilla Bray:** Mother once wrote asking for a single quiet supper with the whole family.  
+   **YOU:** Did she get it?  
+   **Rilla Bray:** That very night. The canal came pouring in with the soup.
 
 **The end**  
-**Rilla Bray:** Father says that the damp will pass. Nobody likes to tell him.
+**Rilla Bray:** Father thinks it'll dry out by morning. We let him think so.
 
 Given: **The Bell for the Next Course** (amulet). *It rings under water. They had got into the way of ringing it in a hurry.*  
 On the tablecloth: "Between the soup and the fish. There is plenty of time." (Rilla Bray)  
-From now on: Not now, dear. Father is bringing up a crab. It is his third.  
-In the book: *At the Drowned Wharf lies a barge with a lamp in it, and does not rock. They have got as far as the fish, and the fish as far as them.*
+From now on: **Rilla Bray:** Give Father a minute. He's coughing up another crab.  
+In the book: *The barge finally lies still. Four fathoms down, Rilla's family has reached the fish course. The fish are fighting back.*
 
 ## Dinner for Sixty
 
@@ -582,44 +580,44 @@ In the book: *At the Drowned Wharf lies a barge with a lamp in it, and does not 
 
 <sub>An invitation lies in the road: dinner for sixty, and please come, it is getting cold.  Leaves: cold in the neck, and one sits up straight.  A comedy of manners with nobody in it, until one opens the coaches. True: the family packed on the evening of the vote and left the valet no word; the gate was locked that same evening, for their safety, and they are still in the yard.  Believed: they are in the country, for the air. One line is only heard by whoever has Tilly's key (p_voss).</sub>
 
-*An invitation. The name has been scratched out, and room left for another.*  
-*Dinner. Sixty covers. The family regrets that it can wait no longer.*  
-*And underneath, very small: please come. It is getting cold.*
+*A dinner invitation for sixty. Someone's scraped a name off the guest list.*  
+*The family of Dukes' Row requests the pleasure of your company at dinner.*  
+*A hurried note in the margin begs you to come before it gets cold.*
 
-**[ I will go in to dinner. ]** or [ I am not dressed for it. ]
+**[ I'll take the empty seat. ]** or [ I'm hardly dressed for it. ]
 
-1. **Go and see**: Ring, and be announced
-   **Edwin Harl:** Whom may I announce?  
-   **YOU:** I found this in the road.  
-   **Edwin Harl:** Then you are the duke. He is late. He is also dead. This way.
-2. **Hold the place**: Dinner is served (50 seconds)
-   **Edwin Harl:** The soup. The gentleman behind you is not on my list. Kindly kill him.  
-   **Edwin Harl:** The fish. It walked out in the autumn. I serve where it sat.  
-   **Edwin Harl:** The roast. No. That is one of the gentlemen. One moment.
-3. **Find**: See where the draught comes from
-   *Down the back stair a door says: scullery, Tilly. The key fits.* *(only with voss_key)*
-   *Ten coaches in the yard, packed, the blinds down. The horses are bones.*
-   *The passengers sit very straight. The gate was locked. For their safety.*
+1. **Go and see**: Present the invitation to the valet
+   **Edwin Harl:** Your name, if you please?  
+   **YOU:** I picked this up in the road.  
+   **Edwin Harl:** His Grace, then. The duke is late, in every sense. This way.
+2. **Hold the place**: Protect the valet through dinner (50 seconds)
+   **Edwin Harl:** Soup. The brute behind you has no invitation. Kindly gut him.  
+   **Edwin Harl:** Fish. It walked out last autumn. I still serve the plate.  
+   **Edwin Harl:** Roast. My apologies, that's one of the guests. Allow me.
+3. **Find**: Investigate the draught from the yard
+   *Tilly's key turns in the scullery door at the foot of the back stairs.* *(only with voss_key)*
+   *Ten loaded coaches, blinds drawn. Bare bones between the shafts.*
+   *The family sits bolt upright inside. The gate was locked for their safety.*
 4. **A choice**
-   **Edwin Harl:** My lord voted that evening, and they packed directly. For the air.  
-   **Edwin Harl:** May I ask? Are they expected for the pudding?
-   - **[ They are in the yard ]** They never got through the gate. He will want to fetch them in. *(what the hero does alone)*
-     **Edwin Harl:** In the yard. In this damp? And nobody rang.
-   - **[ Ask for the pudding ]** He will go on laying for sixty. You have seen the yard, and say nothing.
-     **Edwin Harl:** At once. Do stand back. It has had eleven years, and it bites.
-     at the end: **Edwin Harl:** I lay for sixty-one now. In case you should look in.
-     afterwards: In Dukes' Row a table is laid every evening for sixty-one. On one of the plates there is a pudding, of a sort.
+   **Edwin Harl:** His Grace voted that night. They left for the country straight afterwards.  
+   **Edwin Harl:** Should I expect them back for pudding?
+   - **[ They are in the yard ]** Tell Edwin the family died in their coaches. He'll bring them in. *(what the hero does alone)*
+     **Edwin Harl:** Outside all this time? In this damp? And nobody rang?
+   - **[ Ask for the pudding ]** Keep quiet. He'll go on serving sixty empty places.
+     **Edwin Harl:** Stand well clear. The pudding's eleven years old and it's cutting teeth.
+     at the end: **Edwin Harl:** I set sixty-one places now. Should you fancy another helping.
+     afterwards: I kept quiet about the coaches. Edwin sets a place for me among the empty chairs, well out of reach of the pudding.
      on the tablecloth: "Eight sharp. I am there in any case."
 
 **The end**  
-**Edwin Harl:** I have brought them in. It took all night. They are no weight.  
-**Edwin Harl:** Sixty covers, and not one empty chair. My lord has not touched his soup.  
-**Edwin Harl:** One does not remark on it.
+**Edwin Harl:** All sixty indoors at last. Took all night, though they weigh next to nothing.  
+**Edwin Harl:** Every chair occupied. His Grace hasn't touched a drop of soup.  
+**Edwin Harl:** It would be vulgar to ask why.
 
 Given: **A Dish Cover, Still Shut** (helm). *Silver. One may look underneath. He would rather that one did not.*  
 On the tablecloth: "Eight. They are very punctual now." (Edwin Harl)  
-From now on: One hands it from the left. Your elbow. Thank you.  
-In the book: *In Dukes' Row sixty people sit down to dinner at eight. They are no trouble. Nobody has asked for the pudding.*
+From now on: **Edwin Harl:** From the left, please. Mind that loose elbow.  
+In the book: *The family is back at table in Dukes' Row. Edwin serves sixty silent guests and locks up the pudding.*
 
 ## He Had Eaten
 
@@ -627,36 +625,36 @@ In the book: *In Dukes' Row sixty people sit down to dinner at eight. They are n
 
 <sub>The informer is to be sawn in half because he would not say where a door is, and asks for one thing: to see a face he knows.  Leaves: one wants to eat soup with him.  The end of his story, and it is a good one. True: one of the Pennyless has sold him, for soup. He knows who. He will never say.  Believed: it is a matter of saving him, and then of finding the traitor.</sub>
 
-**Osric Dell:** Not so near. They are watching who knows me.  
-**Osric Dell:** It is the Rent Office. They still want that door.  
-**Osric Dell:** They offered me soup. I said that I had eaten.  
-**Osric Dell:** The man with the saw is for me. Stand where I can see you?
+**Osric Dell:** Don't wave. Rent Office is watching the block.  
+**Osric Dell:** They offered me soup for the way into the Pennyless.  
+**Osric Dell:** I told them I'd eaten. That's why they've brought the saw.  
+**Osric Dell:** Will you stand where I can see a friendly face?
 
-**[ I will be in front. ]** or [ I am only passing. ]
+**[ Right in front of the saw. ]** or [ We've never met. ]
 
-1. **Stay**: Stand where he can see you (12 seconds)
-   **Osric Dell:** There you are. It is fourpence, to be sawn. Have you change?  
-   *The block is wet. The last one was not finished. He is still under it.*  
-   **Osric Dell:** Somebody told them where I sleep. For soup. I could smell it on them.
-2. **A named foe**: Interrupt (The Man with the Saw, "Three Strokes, as a Rule": a Cleaver Saint, who drops it, every few blows)
-   *(rises)* Three strokes! My father needed seven. Bring me a thick one!
-   *(falls)* One stroke! Oh, that is beautiful work.
-3. **Walk with**: Get him away, down the Mile
-   *(setting out)* **Osric Dell:** They are cheering. Is that for me?
-   *(on the way)* **Osric Dell:** Mind your head. They are throwing things. That was a cabbage.  
-   **Osric Dell:** A turnip. And half an onion. Would you pick those up?
-   *(when it gets bad)* **Osric Dell:** Him I sold in the spring!
-   *(arrived)* **Osric Dell:** Carrots, too. Do you see what this is? This is soup.
+1. **Stay**: Stand beside Osric at the block (12 seconds)
+   **Osric Dell:** Fourpence to be sawn in half. Got two pennies for each end?  
+   *The block drips. Most of the last customer is still underneath.*  
+   **Osric Dell:** Someone sold them my hiding place for soup. I could smell it.
+2. **A named foe**: Kill the sawman before he cuts Osric (The Man with the Saw, "Three Strokes, as a Rule": a Cleaver Saint, who drops it, every few blows)
+   *(rises)* Three strokes if I keep hold of the saw. Somebody wipe the handle!
+   *(falls)* One stroke? Teach me that before I...
+3. **Walk with**: Escort Osric down the King's Mile
+   *(setting out)* **Osric Dell:** They're cheering! For me? Or the two halves of him?
+   *(on the way)* **Osric Dell:** Duck! They're throwing... Was that a cabbage?  
+   **Osric Dell:** A turnip! Half an onion! Catch those, will you?
+   *(when it gets bad)* **Osric Dell:** Oh hell. Sold him last spring!
+   *(arrived)* **Osric Dell:** Carrots too! Know what we've got here? Soup.
 
 **The end**  
-**Osric Dell:** I know who it was. It was one of ours.  
-**Osric Dell:** I have told nobody. I have asked all of them to supper.  
-**Osric Dell:** It was bad soup. Everybody ate it. One of them did not look up.
+**Osric Dell:** I know which neighbour sold me.  
+**Osric Dell:** I kept his name to myself and invited everyone to supper.  
+**Osric Dell:** Awful soup. One man ate two bowls without ever looking up.
 
 Given: **The Fifth Hat** (helm). *He brushes four that are not his. This one is, and for a while it looked as if somebody else would have to.*  
 On the tablecloth: "Supper time. I am the one who cooks it."  
-From now on: There is soup. It is turnip. It did not cost anybody.  
-In the book: *The soup at the Pennyless is as bad as ever. Osric Dell cooks it now, and fills one of the bowls a little fuller than the others.*
+From now on: Help yourself. No one had to pay for this pot.  
+In the book: *Osric cooks for the Pennyless now. The man who sold him for soup gets the biggest helping.*
 
 ## What He Said at the Door
 
@@ -664,43 +662,43 @@ In the book: *The soup at the Pennyless is as bad as ever. Osric Dell cooks it n
 
 <sub>A woman has saved for eleven years to buy the one sentence with which her husband sent the guard away.  Leaves: one has no idea what one should have done.  A love story with a third party in it: next door. Closed to jokes from the paper on. True: he said, not us, next door. The Watch puts the price up every year so that she can never pay it.  Believed: he was brave, and they are greedy.</sub>
 
-**Una Leek:** I have the money this time. It took eleven years.  
-**Una Leek:** They came to our door one night. My husband went down, and spoke.  
-**Una Leek:** And they went away. He has not said a word since.  
-**Una Leek:** It must have been very brave. They sell it here. Ask what it costs?
+**Una Leek:** Eleven years I've saved to buy one sentence.  
+**Una Leek:** When the guard came for us, my husband said something that sent them away.  
+**Una Leek:** He hasn't spoken since. The Quiet Watch keeps a record of every word.  
+**Una Leek:** Ask their price. I want to hear how brave he was.
 
-**[ I will ask the price. ]** or [ Ask your husband. ]
+**[ I'll find out the price. ]** or [ Let him tell you himself. ]
 
-1. **Overhear**: Hear what they want for it
-   **Iven Slate:** She has the money.  
-   **Aveline Holt:** Then the price goes up.  
-   **Iven Slate:** You put it up every year.  
-   **Aveline Holt:** You have read it, Iven.
-   *Iven lets a paper fall. It says, very small: not us. Next door.*
-2. **Follow the trail**: Look in next door: {n} of {of}
-   *Next door. The lock was broken from the outside, and never mended.*  
-   *Two plates. Somebody had eaten half. The chairs are lying on the floor.*  
-   *On the Leeks' side, at the height of an ear, the print of a glass.*
+1. **Overhear**: Listen to Iven and Aveline
+   **Iven Slate:** Una's saved enough this time.  
+   **Aveline Holt:** Double it.  
+   **Iven Slate:** I've raised the price every year.  
+   **Aveline Holt:** You've read the words, Iven. Double it.
+   *A slip falls from Iven's hand. Four words. "Not us. Next door."*
+2. **Follow the trail**: Search the neighbours' rooms {n}/{of}
+   *The lock was smashed from the landing. Rust has grown over the break.*  
+   *Two overturned chairs. A bite missing from a heel of bread.*  
+   *On Una's wall, the round imprint of a glass pressed at ear height.*
 3. **A choice**
-   **Una Leek:** Well? What did he say?
-   - **[ Give her the paper ]** She will know who paid for her eleven years. And he will know that she does.
-     *She reads it. She folds it again, along the same folds.*
-     at the end: **Una Leek:** I told him that I would have said it, too.  
-     at the end: **Una Leek:** He asked whether it was raining.
-     afterwards: The Leeks speak to each other a little, mostly about the weather. They have begun to put a light in the window next door.
+   **Una Leek:** Did you find it? What did he say to them?
+   - **[ Give her the paper ]** Show her how he sent the guard to her neighbours.
+     *She reads the slip twice, then smooths it flat on her skirt.*
+     at the end: **Una Leek:** I told him I'd have said the same thing.  
+     at the end: **Una Leek:** He asked me if it was raining.
+     afterwards: Una knows what her husband said. They've begun to talk about the weather and light a candle next door.
      on the tablecloth: "When it rains. He talks then."
-   - **[ Say that he was brave ]** She will be proud of him. He will have to listen to it. *(what the hero does alone)*
-     **YOU:** He said that he was alone in the house.  
-     **Una Leek:** I knew it. I always knew it.
+   - **[ Say that he was brave ]** Let her keep her faith in him. He'll have to live with the praise. *(what the hero does alone)*
+     **YOU:** He told them he was the only one home.  
+     **Una Leek:** I knew he'd have stood between us.
 
 **The end**  
-**Una Leek:** I have told the whole stair what he said.  
-**Una Leek:** He listens. He has begun to take his meals standing.
+**Una Leek:** I've told everyone on our stair how he saved me.  
+**Una Leek:** He stands by the door while I tell it. Even at meals.
 
 Given: **Eleven Years in Small Coin** (legs). *What one sentence would have cost, sewn into the hem. One walks more slowly in them.*  
 On the tablecloth: "Evenings. He is so quiet that you hear everything."  
-From now on: He is at home. He likes to be at home.  
-In the book: *Una Leek tells it to everybody. When she comes to the brave part her husband goes out and sweeps the step next door.*
+From now on: He's staying close to home. He always did like it here.  
+In the book: *I lied to Una. Each time she tells the story, her husband goes outside to sweep the neighbours' step.*
 
 ## The Nailed Shutter
 
@@ -708,38 +706,38 @@ In the book: *Una Leek tells it to everybody. When she comes to the brave part h
 
 <sub>Behind the one nailed shutter of the Quiet Watch somebody knocks: whoever listens to those who listen.  Leaves: good humour, and a small pull at the heart.  A spy story without a spy, and with a toothache. True: a man who was locked up for talking has had nothing for years but their voices through the wall, and knows all of them.  Believed: he sells what they say.</sub>
 
-*One shutter is nailed up. Behind it somebody is knocking, very politely.*  
-**Marra Finch:** That one looks in here. So we nailed it up.  
-**Marra Finch:** We spy on the whole city. And somebody is spying on us!  
-**Marra Finch:** Whatever we sell, he has heard it first. I want to know who buys.  
-**Marra Finch:** I would go myself. But I might blink.
+*A courteous knock comes from behind a shutter nailed tight.*  
+**Marra Finch:** Find out who's listening behind that shutter.  
+**Marra Finch:** The Quiet Watch hears everything. Trouble is, he hears us too.  
+**Marra Finch:** We're losing trade. I need to know who buys his secrets.  
+**Marra Finch:** I'd look myself but I'm due to blink.
 
-**[ I will go round behind it. ]** or [ Leave it nailed. ]
+**[ I'll get behind the wall. ]** or [ Keep it nailed shut. ]
 
-1. **A named foe**: Get past whoever coughs at the cell door (at The Undercroft; The Tall Cough, "With a Bad Tooth": a The Turnkey, who runs away)
-   *(rises)* Who said that you could talk? I have had tongues out for less!
-   *(falls)* The tooth! You got the tooth! Oh, that is so much better.
-   *A cell without a handle. A stool, and a crack with light in it.*
-2. **Go and see**: Ask the man in the cell whom he sells it to (at The Undercroft)
-   **Tovin Marsh:** Hush! The tall one is telling about her sister.  
-   **YOU:** Who buys it from you?  
-   **Tovin Marsh:** Buys? Who? There is only me.  
-   **Tovin Marsh:** They put me in here for talking. One night somebody laughed, behind the wall.
-3. **Walk with**: Take him round to the front (at The Undercroft)
-   *(setting out)* **Tovin Marsh:** To the front? Where they all are? Is my collar straight?
-   *(on the way)* **Tovin Marsh:** I do talk loudly. There was nobody to tell me.
-   *(when it gets bad)* **Tovin Marsh:** I know that one too! He cries on Sundays!
-   *(arrived)* **Tovin Marsh:** Do I knock? I should think that one knocks.
+1. **A named foe**: Catch the Tall Cough at the cell door (at The Undercroft; The Tall Cough, "With a Bad Tooth": a The Turnkey, who runs away)
+   *(rises)* One more word and I'll run for the others! We'll have your tongue!
+   *(falls)* You knocked that bad tooth out! Oh, what a relief...
+   *A handleless cell door. Inside, a stool faces a single slit of light.*
+2. **Go and see**: Ask the prisoner who buys his secrets (at The Undercroft)
+   **Tovin Marsh:** Quiet! She's got to the bit about her sister.  
+   **YOU:** Who do you sell the stories to?  
+   **Tovin Marsh:** Sell them? I've been alone in here for years.  
+   **Tovin Marsh:** They jailed me for talking. Then one night I heard you all laughing.
+3. **Walk with**: Lead Tovin out to meet the Watch (at The Undercroft)
+   *(setting out)* **Tovin Marsh:** Meet them? In person? How's my collar?
+   *(on the way)* **Tovin Marsh:** AM I SHOUTING? Hard to tell when nobody answers.
+   *(when it gets bad)* **Tovin Marsh:** I know his voice! Cries every Sunday!
+   *(arrived)* **Tovin Marsh:** Should I knock? They'll know it's me if I knock.
 
 **The end**  
-**Marra Finch:** He knew all our names. He asked after my knee.  
-**Marra Finch:** He talks out loud. Three of us had to sit on him.  
-**Marra Finch:** We took the nails out. He looks through every night. It is empty.
+**Marra Finch:** He knew us all by name. Even asked how my knee was.  
+**Marra Finch:** We've had to teach him how to whisper. Took three of us.  
+**Marra Finch:** The shutter's open now. Every night he checks that his cell is empty.
 
 Given: **Nail from the Listening Wall** (ring). *It kept a window shut between a man and all the friends he had.*  
 On the tablecloth: "All night! But somebody would have to tell me when to stop." (Tovin Marsh)  
-From now on: He is telling the one about Iven. He tells it better than Iven.  
-In the book: *At the Quiet Watch everybody whispers but one. They tell him so several times a night, and he thanks them every time.*
+From now on: **Marra Finch:** He's telling Iven's story. Even Iven prefers this version.  
+In the book: *The Watch mistook a lonely prisoner for a rival spy. Tovin has an audience now. They're working on his volume.*
 
 ## Everybody Takes a Blanket
 
@@ -747,35 +745,35 @@ In the book: *At the Quiet Watch everybody whispers but one. They tell him so se
 
 <sub>The man with the blankets had the keys of the pit stair. When he walked out he locked it behind him, from habit, and two were still in there.  Leaves: a great wish that they may meet.  The first half of a tale that is told to its end at the top of the castle (k_three). True: they got out the same week, six years ago, with a spoon, and have sat up there since (six years: k_down and k_steward in the Castle count the same). They think that it was he who was caught, and have gone up into the castle to save him.  Believed: they are dead, or they hate him. For the castle's book: flag pit_three. Hollin Sarre and old Mag Fennick are somewhere above, Corbin Pell follows with three blankets. (His id is still garrick_pell, for the castle's halts and k_three read it; his name is Corbin.)</sub>
 
-**Corbin Pell:** Take a blanket. Everybody takes a blanket. I do not need one.  
-**Corbin Pell:** I had the keys of the pit stair. They lock the guard in, too.  
-**Corbin Pell:** Six years ago I walked out. I locked it behind me. From habit.  
-**Corbin Pell:** Hollin was still in there, and old Mag. Here is the key.
+**Corbin Pell:** Take this key and a blanket. I've left two people in the pit.  
+**Corbin Pell:** The guards got locked in with the prisoners. I found a way out.  
+**Corbin Pell:** I locked up behind me out of habit. Six years ago.  
+**Corbin Pell:** Please. Find Hollin and Mag. Tell them Corbin sent you.
 
-**[ I will open it. ]** or [ Open it yourself. ]
+**[ I'll unlock the pit stair. ]** or [ Take them the key yourself. ]
 
-1. **Find**: Open the pit stair (at The Undercroft)
-   *It is not locked. Somebody has picked it from the inside, with a spoon.*
-2. **Follow the trail**: Follow the two of them: {n} of {of} (at The Undercroft)
-   *Two people have come out here. The street is down. They have gone up.*  
-   *Scratched on the wall: a man with keys. Two big hands drag him away.*  
-   *Beside it, two small people. They are running after the hands.*
-3. **The guardian**: Go after the two big hands (at The Undercroft)
-   *Under one hand a folded blanket, and half a loaf. For him.*
-4. **Hand over**: Take Corbin Pell his blanket (at The Quiet Watch; a folded blanket)
-   **Corbin Pell:** They got out? And never came to break my neck?  
-   **YOU:** They think you were caught. They went up to save you.  
-   **Corbin Pell:** Up there. For me.
+1. **Find**: Open the gate to the pit stair (at The Undercroft)
+   *A bent spoon sticks out of the lock. Someone picked it from inside.*
+2. **Follow the trail**: Trace Hollin and Mag's escape {n}/{of} (at The Undercroft)
+   *Two sets of prints. The street lies downhill. Both tracks lead up.*  
+   *A drawing scratched into the wall. Huge hands snatch a man carrying keys.*  
+   *Two smaller figures chase after him.*
+3. **The guardian**: Defeat the guardian above the pit (at The Undercroft)
+   *Under the great hand lies a blanket wrapped round half a loaf. For Corbin.*
+4. **Hand over**: Bring Corbin the blanket (at The Quiet Watch; a folded blanket)
+   **Corbin Pell:** They got out? Why hasn't one of them broken my neck?  
+   **YOU:** They think you were taken. They're coming to save you.  
+   **Corbin Pell:** They went up those stairs for me?
 
 **The end**  
-**Corbin Pell:** I have given away all the blankets but three.  
-**Corbin Pell:** It is a long stair. They will be cold when I catch up with them.  
-**Corbin Pell:** I left my own door open. My hands wanted to lock it.
+**Corbin Pell:** I've kept three blankets. One for each of us.  
+**Corbin Pell:** It'll be cold where I'm going. I hope I catch them soon.  
+**Corbin Pell:** I had to sit on my hands to leave my door unlocked.
 
 Given: **A Blanket, Left on a Stair** (shoulders). *For the man who had locked them in. They were afraid that he might be cold.*  
 On the tablecloth: "Nights. I do not sleep. Lately it is because I am walking."  
-From now on: I am only folding. I shall be on the stair before it is light.  
-In the book: *Three people are on the long stair up through the castle: two who are going to save a man, and a little way below them the man, with blankets.*
+From now on: Let me finish folding. I'll catch them before dawn.  
+In the book: *Hollin and Mag are climbing the castle stair to rescue their old guard. Corbin's right behind with three blankets.*
 
 ## Nine Minutes
 
@@ -783,39 +781,39 @@ In the book: *Three people are on the long stair up through the castle: two who 
 
 <sub>Every night there are nine minutes in which nobody walks on the city wall, and somebody at the Quiet Watch would like to sell them.  Leaves: respect, and a sore back.  A small conspiracy of people who say nothing. True: the clock keeper holds the clock back so that people can get over, and is beaten for it, a stroke a minute; and she who asked was only trying whether one would talk.  Believed: a clock is broken.</sub>
 
-**Aveline Holt:** Every night, for nine minutes, nobody walks on the city wall.  
-**Aveline Holt:** I know every foot in this city. Those nine minutes are nobody's.  
-**Aveline Holt:** A hole in the watch, nine minutes wide. That is worth a great deal.  
-**Aveline Holt:** Find out whose it is, and I will sell it.
+**Aveline Holt:** Sell me nine minutes of silence.  
+**Aveline Holt:** Every night the footsteps on the wall stop for exactly that long.  
+**Aveline Holt:** A gap in the patrol is worth a mint to the right buyer.  
+**Aveline Holt:** Go to the clock. Find out who's making that gap.
 
-**[ I will stand by the clock. ]** or [ Let it be nobody's. ]
+**[ I'll watch the clock. ]** or [ Let the wall go quiet. ]
 
-1. **Overhear**: Listen under the tower clock (at The City Wall)
-   **Hask Merrow:** Nine minutes slow. Again.  
-   **Bertin Nel:** It is an old clock, Lieutenant.  
-   **Hask Merrow:** Nine lashes, then. I do enjoy this. My wife says it keeps me young.  
-   **Bertin Nel:** They bill me for the strap. This is my third.
-2. **Find**: Look inside the clock (at The City Wall)
-   *There is nothing wrong with it. Somebody has stuffed a shirt into the works.*
-   **Bertin Nel:** My clock is slow, so they climb over. Old women, mostly. One had a handbag.  
-   **Bertin Nel:** Three hundred and six. I keep count. So does my back.
-3. **Hold the place**: Nine minutes. Keep the clock quiet (at The City Wall; 45 seconds)
-   **Bertin Nel:** It wants to strike. Put your arm in. Not that one, if you need it.  
-   **Bertin Nel:** One of them has stuck, on top. She is stout. Push, somebody!  
-   *The last foot goes over. You take out your arm, and it strikes.*
-4. **Go and see**: Tell Aveline Holt what you have heard (at The Quiet Watch)
-   **Aveline Holt:** Well? Whose are they?  
-   **YOU:** It is an old clock.  
-   **Aveline Holt:** You lie very badly.
+1. **Overhear**: Listen beneath the tower clock (at The City Wall)
+   **Hask Merrow:** Another nine minutes slow, Bertin.  
+   **Bertin Nel:** Old clock, Lieutenant. Worn gears.  
+   **Hask Merrow:** Nine lashes it is. My wife swears the exercise keeps me young.  
+   **Bertin Nel:** They charge me for each strap he wears out. Third one now.
+2. **Find**: Inspect the clockwork (at The City Wall)
+   *The gears are sound. A shirt jams the teeth.*
+   **Bertin Nel:** I hold the clock back. Gives people time to climb out.  
+   **Bertin Nel:** Three hundred and six so far. My back keeps count.
+3. **Hold the place**: Keep the clock from striking (at The City Wall; 45 seconds)
+   **Bertin Nel:** Jam your arm in there! Whichever one you can spare!  
+   **Bertin Nel:** Someone give that lady a push. She's stuck on the top!  
+   *The last heel clears the wall. You pull free and the hour strikes.*
+4. **Go and see**: Report back to Aveline Holt (at The Quiet Watch)
+   **Aveline Holt:** So who owns those nine minutes?  
+   **YOU:** Old clock. Worn gears.  
+   **Aveline Holt:** You've a terrible face for lying.
 
 **The end**  
-**Aveline Holt:** An old clock. What a pity. That cannot be sold.  
-**Aveline Holt:** A parcel has gone up to him. A shirt. It is thick, across the back.
+**Aveline Holt:** Worn gears. Can't sell a story like that.  
+**Aveline Holt:** Sent Bertin a new shirt this morning. Extra padding down the back.
 
 Given: **The Shirt in the Works** (chest). *It holds a clock back by nine minutes a night. There are stripes in it that were not woven.*  
 On the tablecloth: "Nine minutes past midnight. You will find it quiet." (Bertin Nel)  
-From now on: I hear nothing up on the wall. I hear it very clearly.  
-In the book: *The clock on the City Wall is nine minutes slow. At the Quiet Watch they will all tell you that it is a very old clock.*
+From now on: All quiet on the wall. I can hear every second of it.  
+In the book: *Bertin takes nine lashes a night to give people time to escape. Aveline and I agree the clock is simply old.*
 
 ## Blue, Yellow
 
@@ -823,36 +821,36 @@ In the book: *The clock on the City Wall is nine minutes slow. At the Quiet Watc
 
 <sub>A blue dyer has bought every word that a yellow one has said for three years, and has never spoken to her. The last two who mixed were boiled.  Leaves: one would like to tell somebody about it.  A comedy of love, in two colours, and a vat. True: she has been buying his. The same woman sells to both. And each has just dyed themselves for the other.  Believed: she does not know that he is there.</sub>
 
-**Jory Wick:** Fourpence a word. Three years I have bought. Mostly it is: mind the step.  
-**Jory Wick:** She is yellow. I am blue. The last two who mixed were boiled.  
-**Jory Wick:** Could you find out what colour she likes?
+**Jory Wick:** Three years buying Lysa's words. Fourpence each, mostly warnings about the stairs.  
+**Jory Wick:** I'm a blue dyer. She's yellow. Last pair who mixed got boiled.  
+**Jory Wick:** Could you find out which colour she'd like me in?
 
-**[ I will listen for it. ]** or [ Ask her. ]
+**[ I'll listen by the vats. ]** or [ Ask her yourself. ]
 
-1. **Overhear**: Listen by the yellow vats (at The Tanners' Steps)
-   **Lysa Fen:** Has he said anything today?  
-   **Aveline Holt:** He said: fourpence. How he said it costs extra.  
-   **Lysa Fen:** Tonight I am going into the blue. Then he will have to look.
-2. **Go and see**: Tell Jory Wick (at The Tanners' Steps)
-   **Jory Wick:** Look! Yellow! I went in at dawn. It is piss. I went in smiling.  
-   **YOU:** She has gone blue.  
-   **Jory Wick:** Then it is as before. Only the other way round.
-3. **In the right order**: The vats, one after another: {n} of {of} (at The Tanners' Steps)
-   *Him in the blue, her in the yellow, and both out in the rain.*
-   *At the bottom of the old vat lie two skulls. Both are green.*
-4. **Hold the place**: Keep both colours off the vat (at The Tanners' Steps; 40 seconds)
-   **Jory Wick:** The blues are coming! They have brought the lid!  
-   **Lysa Fen:** And the yellows have brought the firewood! Hit them with the paddle!  
-   *Two people come up out of the vat, holding hands. They are green.*
+1. **Overhear**: Eavesdrop on Lysa and Aveline (at The Tanners' Steps)
+   **Lysa Fen:** Any words from Jory today?  
+   **Aveline Holt:** Just "fourpence". For another penny I'll tell you how he said it.  
+   **Lysa Fen:** Tonight I'm dipping myself blue. Maybe then he'll notice me.
+2. **Go and see**: Tell Jory about Lysa's plan (at The Tanners' Steps)
+   **Jory Wick:** Look at me! Yellow! Bathed in piss at dawn with a grin on my face.  
+   **YOU:** Lysa's turned herself blue.  
+   **Jory Wick:** Oh, bollocks. We've changed sides and we're still on different sides.
+3. **In the right order**: Use the vats and bucket in order {n}/{of} (at The Tanners' Steps)
+   *Dip him in blue, dip her in yellow, then rinse them both in rainwater.*
+   *Two green skulls grin up from the old vat.*
+4. **Hold the place**: Defend the vat from both gangs (at The Tanners' Steps; 40 seconds)
+   **Jory Wick:** Blues coming up the steps! They've got the lid!  
+   **Lysa Fen:** Yellows brought the firewood! Crack their heads with the paddle!  
+   *Two green hands break the surface, fingers laced together.*
 
 **The end**  
-**Jory Wick:** We are green. Both sides throw things. A brick got me in the teeth.  
-**Jory Wick:** She said good morning. To me. It did not cost anything.
+**Jory Wick:** Got a brick in the teeth from each side. Still grinning.  
+**Jory Wick:** She said good morning to my face. Didn't cost a penny.
 
 Given: **Green, More or Less** (gloves). *The left is blue to the wrist and the right is yellow. They are green where they were held.*  
 On the tablecloth: "Evenings, if it is dry. We come out patchy."  
-From now on: There are seven of us now. We have had to elect somebody.  
-In the book: *On the Tanners' Steps there is a green door. Aveline Holt has lost her two best customers, and has sent them a kettle.*
+From now on: Seven greens now. We've had to hold an election.  
+In the book: *Lysa and Jory painted their door green. Aveline lost two paying customers and sent the happy couple a kettle.*
 
 ## From What
 
@@ -860,73 +858,73 @@ In the book: *On the Tanners' Steps there is a green door. Aveline Holt has lost
 
 <sub>The clerk who asked the council, from what, would like it to be known that somebody asked.  Leaves: one thinks of a time when one asked a question, too.  A trial with one witness, and he is the accused. True: he had a vote, and did not use it.  Believed (by him, for eleven years): he was the only one who stood up. Beside chapter 9 of the long line: it comes after letter 9 has been read (after: l_through), and does not repeat it.</sub>
 
-**Iven Slate:** I was clerk to the council. I put one question. Only the one.  
-**Iven Slate:** They voted to be made safe. I asked: safe from what?  
-**Iven Slate:** It is all written down. The paper is still lying in the Arch.  
-**Iven Slate:** I should like it to be known that somebody asked.
+**Iven Slate:** Please fetch the record of our last council meeting from the Arch.  
+**Iven Slate:** I was clerk when they voted to make Phobos safe.  
+**Iven Slate:** Eleven men said yes. I asked what we needed safety from.  
+**Iven Slate:** I want proof that one man spoke up.
 
-**[ I will fetch the paper. ]** or [ It is late to ask. ]
+**[ I'll bring the minutes. ]** or [ That vote's over. ]
 
-1. **A named foe**: Get past the Motion, into the Arch (at The King's Mile; The Motion, "Carried by Eleven": a Red Cardinal, who is sung to)
-   *(rises)* All in favour of having your head off?
-   *(falls)* Carried! I said carried! Then why am I on the floor?
+1. **A named foe**: Silence the choir and defeat the Motion (at The King's Mile; The Motion, "Carried by Eleven": a Red Cardinal, who is sung to)
+   *(rises)* Sing out, all in favour of my keeping my head!
+   *(falls)* Carried! I said carried! Where's the rest of me?
 2. **A letter** (at The King's Mile)
    > The last sitting. Twelve men could vote. Twelve jars, eleven beans. For the motion, eleven. Against, none. In all that touches the safety of the city the clerk is the twelfth man. The clerk put a question. His jar is quite clean.  
    > *The minutes of the council of Phobos*
-3. **Hand over**: Take the minutes to Iven Slate (at The Quiet Watch; the minutes)
-   **Iven Slate:** There. Do you see? Somebody asked.  
-   **YOU:** You had a vote.  
-   **Iven Slate:** It was a very good question.  
-   **YOU:** It was not a no.
+3. **Hand over**: Return the minutes to Iven Slate (at The Quiet Watch; the minutes)
+   **Iven Slate:** There, in my own hand. Someone did ask.  
+   **YOU:** You had a vote too.  
+   **Iven Slate:** I raised a perfectly good objection.  
+   **YOU:** You never voted against it.
 
 **The end**  
-**Iven Slate:** No.  
-**Iven Slate:** Eleven years I have been proud of it.  
-**Iven Slate:** I have folded it small. It lies on top, where I shall see it.
+**Iven Slate:** No. I didn't.  
+**Iven Slate:** Eleven years I've been proud of that question.  
+**Iven Slate:** I'm keeping this in the top drawer. First thing I see each morning.
 
 Given: **The Twelfth Bean** (amulet). *Black. One puts it in the jar if one is against. It was in his waistcoat pocket the whole time.*  
 On the tablecloth: "Whenever there is a vote. I shall be against, to be on the safe side."  
-From now on: Ask me something. I am practising. No.  
-In the book: *Iven Slate says no to everything now. He has been told that he is getting quite good at it.*
+From now on: Go on, propose something. No. Getting easier, that.  
+In the book: *Iven asked what Phobos needed safety from. He could have voted against the motion. He's practising the word "no" now.*
 
 ## The people
 
-- **Osric Dell** (`osric_dell`), Informer, at fair rates. thin man of forty with an honest face, a hat that was somebody else's, a spoon in the breast pocket, soup down the front *I tell people what they want to know. It is usually where somebody is. / Everybody has a price. Mine comes with bread.*
-- **Jonas Quay** (`jonas_quay`), Carter, into Phobos. round man in a tarpaulin, axle grease to the elbows, cheeks sucked in: he has no teeth and a sweet in his mouth *It is only the wheel. It is always only the wheel. / I drive people into Phobos. Nobody else wants to. It is very quiet work.*
-- **Mother Ennet** (`mother_ennet`), Expected in the third row. very small, very upright woman of eighty, black Sunday coat, handbag held in front of her with both hands, a tag with a number pinned on like a brooch *Have you a handkerchief? No? We shall say nothing more about it. / I buried him in his good shoes. He will have scuffed them by now.*
-- **Wynn Hallard** (`wynn_hallard`), Winchman, retired. big stooped man of seventy, a glove on the left hand and none on the right, thirty years of chain in both palms, never stands with his back to a winch *Thirty years I listened to one chain. I still do. / A pin is this long. You would not think so.*
-- **Ysolt Fane** (`ysolt_fane`), Sees things a little early. woman of fifty in a very good coat, buttoned up to the chin, turns her head towards people before they come in *I told the Captain that he would lose his head. He laughed it off. / I went over the wall at nine minutes past. I had seen that I would.*
-- **Tilda Cask** (`tilda_cask`), The revolution, first chair. broad woman of fifty with her sleeves rolled up, ten large buttons on her waistcoat, stands with her face to the wall and talks out of the corner of her mouth *I heard it from somebody who was asked not to say. / Blood will run in the streets! We have asked for a dry evening.*
-- **Kel Dace** (`kel_dace`), Receiver. Asks no questions. small, loud man in four waistcoats, keys and spoons sewn into the lining, counts on his fingers behind his back *I ask no questions! What is it? Where did you get it? / Nobody ever stole anything. You would be amazed what people find.*
-- **Halen Sedge** (`halen_sedge`), Carpenter, for doors not there. long grey man, pencil behind each ear, shavings in his beard, carries a table top on his back with the strap over his forehead *I build doors into walls. The walls are the difficult part. / I measured it twice. It was different twice.*
-- **Doss Reed** (`doss_reed`), Cobbler. bald man of sixty with nails between his lips, head on one side, always one hand up with some of the fingers folded down *Flat feet. Tall. Somebody has left him. It is all in the heel. / Show me your heels, and I will tell you where you are going.*
-- **Fenella Crust** (`fenella_crust`), Bakes at midnight. stout woman, flour to the shoulders, burnt eyebrows, a ring of bread tins at her belt that she holds still when she walks *Mind your teeth. There is generally something in it. / Bread should have a middle. People forget the middle.*
-- **Vessa Roof** (`vessa_roof`), Guide, over the top. wiry woman of thirty, soot, bare feet with one ankle bandaged, a rope round her waist whose other end is made fast to a chimney pot *The roofs join up. It is only the streets that do not. / I look down, and there is always somebody looking up.*
-- **Basil Lorne** (`basil_lorne`), Polished stones for the dead. pink, healthy man of fifty in a mourning suit, a wreath over one arm, apologises with his eyebrows *I am in the best of health. It is ruinous. / I polished stones for forty years. The dead never once had a bill.*
-- **Gamm** (`gamm`), On the winch. what is left of the Winch-House Ogre when he sits: three metres of young man, the bars of the capstan grown through his shoulders, a winchman's glove far too small on one finger *I have got it. It is all right. I have got it. / He said a moment. I did count, but I lost my place.*
-- **Giles Flint** (`giles_flint`), Of Key Street. tidy man of fifty with no eyebrows, two good chairs roped to his back, ash in every crease and his shoes polished *It burns very evenly. I will say that for it. / This was our wall. It still is, but lower.*
-- **Arla Lent** (`arla_lent`), Had forty foundlings. woman of sixty with an apron full of spoons, a screwdriver on a string round her neck, holds the door half shut with her hip *Forty spoons. I count them when I cannot sleep. / They send me pictures. Not one of them can draw.*
-- **Calder Wisp** (`calder_wisp`), Sixth floor. blind old man in two nightshirts, wax under his nails, an iron pot in his lap that he keeps warm with his hands *Who is it? You walk like somebody with both hands full. / It goes past under my door, the light. I feel it on my feet.*
-- **Hubert Ennet** (`hubert_ennet`), Eighteen. dead man in a Sunday suit and very good shoes, a tag on one of them, stands to attention with his toes turned in *Here. / I am quite comfortable. It is the shoes.*
-- **The Grave Serjeant** (`grave_serjeant`), Third row. dead serjeant with a spade under his arm like a cane, a board with tags on it, moss for a moustache *By numbers. Lie down. By numbers. Get up. / There is one short in the third. It spoils the line.*
-- **Beric Korr** (`beric_korr`), Serjeant of the curfew. heavy man in drill blue, one boot shining and one not, a shut lantern on his arm, breathes through his mouth *It is curfew, and you are out in it. I only mention it. / They broke me for a dirty boot. My boot. My dirt.*
-- **Rilla Bray** (`rilla_bray`), Bargewoman. drowned woman of forty in her good blouse, sleeves pinned up, a soup ladle, her hair moves as if there were still water round it *Do come down. Mind the water. / Nobody gets up before Father. Father has not finished.*
-- **Nerin Bale** (`nerin_bale`), Registrar of the Dead. dead official who hangs a hand's breadth over his chair and rises with every sentence, moss on the shoulders, sleeve guards, a stamp on a chain *Take a number. There are no numbers. / I have not had a day off since I was taken ill.*
-- **Edwin Harl** (`edwin_harl`), Valet, to sixty. grey, very straight man in tails, one white glove and one darned with white, a dish cover on his fingertips, does not look down at what is spilt *The cook left with the family. The rats have been very obliging. / One decants at seven. It is water. One decants it.*
-- **Somebody** (`unclaimed`), Unclaimed. dead man standing in a sack that is tied over his head, a label at the neck, bare toes out of a hole at the bottom; hops *I should not like to be a trouble. / Is it a nice day? It is brown in here.*
-- **Osk** (`osk`), Digs, and is paid by the hole. square man, clay to the armpits, a short spade and a folding rule, looks at everybody from the feet up *One sack had three legs. I have charged for one and a half. / I measure by eye. Stand still. Thank you.*
-- **Benn Thorn** (`benn_thorn`), Lamplighter. enormously tall young man with long wrists, a wick on a stick, singed fringe *They took my ladder. So I grew. / I light them from this end. The patrol puts them out from that one.*
-- **Tavia Pence** (`tavia_pence`), Knows when the watch changes. neat woman with a tollkeeper's cap and no watch, two fingers always on her own pulse *Eight breaths between the whistles. I have timed it. I have nothing else. / Breathe in. Now they are looking the other way.*
-- **Ena Blain** (`ena_blain`), Sweeps the Stair. woman of fifty in a very plain apron with a very fine ring, a broom she has never worn out *Carry a broom, and nobody asks. I have lived up here for years. / The Stair belongs to no house. So I sweep it.*
-- **Aveline Holt** (`aveline_holt`), Knows every tread. tall lean woman in felt from top to toe, one palm flat on the wall whatever she does, grey plait tucked in so that it cannot brush on anything *Second patrol. The third man has new boots, and they hurt. / One thing is free, and true. After that it is only true.*
-- **Marra Finch** (`marra_finch`), Night sentry. woman of thirty with enormous dry eyes that she has not shut for months, a knee in a splint, sits on a ladder *I have not blinked since autumn. You simply must not begin. / You said that rather loudly, on the stairs.*
-- **Iven Slate** (`iven_slate`), Advocate. Clerk, formerly. narrow man of sixty with a chest of small drawers strapped on in front like a hawker's tray, inky cuffs, folds whatever comes into his hands *I keep what people have said. Folded, it takes up very little room. / Say that again, and slowly. I only want it for the drawer.*
-- **Corbin Pell** (`garrick_pell`), Gives out blankets. wide man of fifty with a gaoler's belt and no keys on it, red eyes, an armful of blankets held like a child *It is a good blanket. It is only a little damp at one end. / No. I do not sleep. I listen whether anybody is knocking.*
-- **Tovin Marsh** (`tovin_marsh`), Was in for talking. thin cheerful man, very white, beard to the belt, one ear flattened from years against a wall *AM I TOO LOUD? Am I too loud? / I know how that one ends. Go on. Do go on.*
-- **Una Leek** (`una_leek`), Has saved up. small careful woman of fifty, wet shoes, a stocking full of coins held under her shawl with both arms *He was always a quiet man. Then he was quieter. / The house next door has stood empty for years. Such good rooms.*
-- **Corin Leek** (`corin_leek`), Does not speak. big man of fifty who makes himself small, stands on the stair with a pair of dry shoes in his hand *He nods. / He holds up the shoes. They are hers.*
-- **Jory Wick** (`jory_wick`), Stirs the blue. lanky young man, blue to the ears, one white eyelid where he shut it in time, fourpence in his fist *Blue is woad and piss. Yellow is only piss. So we do not mix. / It washes off, they say. They said so last year, too.*
-- **Lysa Fen** (`lysa_fen`), Stirs the yellow. sturdy young woman, yellow to the shoulders, hair tied up in a sock, paddle twice her height *He says very little. It is mostly a price. / Mind the step!*
-- **Hask Merrow** (`hask_merrow`), Lieutenant of the wall. correct young officer, gloves, a pocket watch in one hand and a strap with nine knots in the other *I am home by six. I carve the roast. My wife admires my wrist. / I do the even ones left-handed. It spares the arm. / The other clock is wrong. That one is theirs.*
-- **Bertin Nel** (`bertin_nel`), Keeps the tower clock. slight man of sixty in a nightcap, moves as if his shirt were made of glass, oil can *It is an old clock. I say so every night. / I sleep on my front.*
+- **Osric Dell** (`osric_dell`), Informer, at fair rates. thin man of forty with an honest face, a hat that was somebody else's, a spoon in the breast pocket, soup down the front *Lost someone? Describe the hat. We can haggle after. / I take my bribes hot, with bread.*
+- **Jonas Quay** (`jonas_quay`), Carter, into Phobos. round man in a tarpaulin, axle grease to the elbows, cheeks sucked in: he has no teeth and a sweet in his mouth *Hear that squeal? Wheel wants greasing. Usually does the trick for passengers too. / I take folk to Phobos. Coming back, I give the horses their heads.*
+- **Mother Ennet** (`mother_ennet`), Expected in the third row. very small, very upright woman of eighty, black Sunday coat, handbag held in front of her with both hands, a tag with a number pinned on like a brooch *Blow your nose. Here, keep it. I've a clean one for the funeral. / Hubert went into the ground in good shoes. He'd better be minding them.*
+- **Wynn Hallard** (`wynn_hallard`), Winchman, retired. big stooped man of seventy, a glove on the left hand and none on the right, thirty years of chain in both palms, never stands with his back to a winch *Every chain has a bad link. Hear it? Once every turn. / Little bit of iron between a man and a great deal of bridge.*
+- **Ysolt Fane** (`ysolt_fane`), Sees things a little early. woman of fifty in a very good coat, buttoned up to the chin, turns her head towards people before they come in *I warned the captain he'd lose his head. You should've seen it laugh. / Nine minutes past. Best time to go over a wall.*
+- **Tilda Cask** (`tilda_cask`), The revolution, first chair. broad woman of fifty with her sleeves rolled up, ten large buttons on her waistcoat, stands with her face to the wall and talks out of the corner of her mouth *Don't whisper in that ear. That ear reports to the guard. / We'll paint the streets red. Soon as we've had a dry spell.*
+- **Kel Dace** (`kel_dace`), Receiver. Asks no questions. small, loud man in four waistcoats, keys and spoons sewn into the lining, counts on his fingers behind his back *No questions asked. Is it hot? Is it yours? Is that blood? / I buy lost goods. Sometimes they turn up still warm.*
+- **Halen Sedge** (`halen_sedge`), Carpenter, for doors not there. long grey man, pencil behind each ear, shavings in his beard, carries a table top on his back with the strap over his forehead *I can hang a door in an hour. Getting a wall to agree takes longer. / Wood shrinks. Since when does stone?*
+- **Doss Reed** (`doss_reed`), Cobbler. bald man of sixty with nails between his lips, head on one side, always one hand up with some of the fingers folded down *His left heel's worn through. See? He waits outside her house. / I can tell where you've been. Lift a foot.*
+- **Fenella Crust** (`fenella_crust`), Bakes at midnight. stout woman, flour to the shoulders, burnt eyebrows, a ring of bread tins at her belt that she holds still when she walks *Bite the crust first. There's a little something for you inside. / You can tell a great deal about a man by what he smuggles.*
+- **Vessa Roof** (`vessa_roof`), Guide, over the top. wiry woman of thirty, soot, bare feet with one ankle bandaged, a rope round her waist whose other end is made fast to a chimney pot *Two steps chimney to chimney. Three miles by street. / Down there they check your papers. Up here it's your balance.*
+- **Basil Lorne** (`basil_lorne`), Polished stones for the dead. pink, healthy man of fifty in a mourning suit, a wreath over one arm, apologises with his eyebrows *Doctor says I could live another thirty years. The swine. / Forty years polishing headstones. Never once had a customer ask the price.*
+- **Gamm** (`gamm`), On the winch. what is left of the Winch-House Ogre when he sits: three metres of young man, the bars of the capstan grown through his shoulders, a winchman's glove far too small on one finger *I've got the chain. Go on. I won't drop it. / How many moments in a day? I got muddled.*
+- **Giles Flint** (`giles_flint`), Of Key Street. tidy man of fifty with no eyebrows, two good chairs roped to his back, ash in every crease and his shoes polished *Look at the line of that fire. Dead straight, like a good hedge. / This bit of wall was our kitchen. See the hooks?*
+- **Arla Lent** (`arla_lent`), Had forty foundlings. woman of sixty with an apron full of spoons, a screwdriver on a string round her neck, holds the door half shut with her hip *Forty spoons, forty mouths. I count both before I go to bed. / Every one of them draws me with a wooden spoon for a head.*
+- **Calder Wisp** (`calder_wisp`), Sixth floor. blind old man in two nightshirts, wax under his nails, an iron pot in his lap that he keeps warm with his hands *Who's there? Set that down. I can hear your knees. / Even through this door I can feel the lantern on my toes.*
+- **Hubert Ennet** (`hubert_ennet`), Eighteen. dead man in a Sunday suit and very good shoes, a tag on one of them, stands to attention with his toes turned in *Eighteen, present and buried! / I'd be snug if I could just get these shoes off.*
+- **The Grave Serjeant** (`grave_serjeant`), Third row. dead serjeant with a spade under his arm like a cane, a board with tags on it, moss for a moustache *Down in two ranks! Anyone short a leg, pair off! / Gap in the third row. You there, how tall are you?*
+- **Beric Korr** (`beric_korr`), Serjeant of the curfew. heavy man in drill blue, one boot shining and one not, a shut lantern on his arm, breathes through his mouth *It's curfew. You've got one breath to explain those feet. / One dirty boot cost me my stripes. I keep the other spotless.*
+- **Rilla Bray** (`rilla_bray`), Bargewoman. drowned woman of forty in her good blouse, sleeves pinned up, a soup ladle, her hair moves as if there were still water round it *Step aboard. Water's only up to the table. / Sit. No one leaves till Father's wiped his mouth.*
+- **Nerin Bale** (`nerin_bale`), Registrar of the Dead. dead official who hangs a hand's breadth over his chair and rises with every sentence, moss on the shoulders, sleeve guards, a stamp on a chain *You'll need a number. We buried the last one with its owner. / I've been dead six years. I'm still owed sick pay.*
+- **Edwin Harl** (`edwin_harl`), Valet, to sixty. grey, very straight man in tails, one white glove and one darned with white, a dish cover on his fingertips, does not look down at what is spilt *Cook left with the family. Luckily the rats know their way around the kitchen. / At seven I decant the water. Sir prefers a little air in it.*
+- **Somebody** (`unclaimed`), Unclaimed. dead man standing in a sack that is tied over his head, a label at the neck, bare toes out of a hole at the bottom; hops *Excuse me. Could you loosen the string a touch? / Any sun out there? Bit brown in here.*
+- **Osk** (`osk`), Digs, and is paid by the hole. square man, clay to the armpits, a short spade and a folding rule, looks at everybody from the feet up *Three feet sticking out of that sack. Time and a half, I reckon. / Hold still. I'm good to half an inch by eye.*
+- **Benn Thorn** (`benn_thorn`), Lamplighter. enormously tall young man with long wrists, a wick on a stick, singed fringe *They took away my ladder. Had to put on another foot. / I light this end while the patrol puts out the other. Keeps us busy.*
+- **Tavia Pence** (`tavia_pence`), Knows when the watch changes. neat woman with a tollkeeper's cap and no watch, two fingers always on her own pulse *Eight breaths between whistles. Seven if you've been running. / Inhale. Now cross. Exhale when you're through the door.*
+- **Ena Blain** (`ena_blain`), Sweeps the Stair. woman of fifty in a very plain apron with a very fine ring, a broom she has never worn out *A broom gets you up any stair in Phobos. People make way. / Nobody owns this stair. I've put in a claim with the dustpan.*
+- **Aveline Holt** (`aveline_holt`), Knows every tread. tall lean woman in felt from top to toe, one palm flat on the wall whatever she does, grey plait tucked in so that it cannot brush on anything *Second patrol. Hear the limp? New boots on number three. / First secret's free. After that I charge by the syllable.*
+- **Marra Finch** (`marra_finch`), Night sentry. woman of thirty with enormous dry eyes that she has not shut for months, a knee in a splint, sits on a ladder *Haven't blinked since the leaves fell. Don't mention it. Damn. / The whole watch heard what you called that stair.*
+- **Iven Slate** (`iven_slate`), Advocate. Clerk, formerly. narrow man of sixty with a chest of small drawers strapped on in front like a hawker's tray, inky cuffs, folds whatever comes into his hands *I keep every word. Some of the shorter ones have killed people. / Slower, please. I fold as you speak.*
+- **Corbin Pell** (`garrick_pell`), Gives out blankets. wide man of fifty with a gaoler's belt and no keys on it, red eyes, an armful of blankets held like a child *Dry end of the blanket goes round your feet. Trust me. / Can't sleep for the knocking. Can't sleep when it stops.*
+- **Tovin Marsh** (`tovin_marsh`), Was in for talking. thin cheerful man, very white, beard to the belt, one ear flattened from years against a wall *IS THIS A WHISPER? How about now? / Heard that through the wall. Never did catch the end.*
+- **Una Leek** (`una_leek`), Has saved up. small careful woman of fifty, wet shoes, a stocking full of coins held under her shawl with both arms *My husband was a man of few words. I miss every one. / Plenty of room next door. Dust hasn't even been disturbed.*
+- **Corin Leek** (`corin_leek`), Does not speak. big man of fifty who makes himself small, stands on the stair with a pair of dry shoes in his hand *He tips his head in greeting. / A pair of dry shoes dangles from his fingers. Too small for him.*
+- **Jory Wick** (`jory_wick`), Stirs the blue. lanky young man, blue to the ears, one white eyelid where he shut it in time, fourpence in his fist *Blue takes woad and piss. Yellow's cheaper. We don't mix. / They swear it comes off in the bath. I've had three this year.*
+- **Lysa Fen** (`lysa_fen`), Stirs the yellow. sturdy young woman, yellow to the shoulders, hair tied up in a sock, paddle twice her height *All he ever says to me is how much. / Watch that step. That's how I did my hair.*
+- **Hask Merrow** (`hask_merrow`), Lieutenant of the wall. correct young officer, gloves, a pocket watch in one hand and a strap with nine knots in the other *Back for the roast at six. Such thin slices, says my wife. / I switch hands every other stroke. Keeps the wrist supple. / Their clock's wrong. Mine has the King's seal.*
+- **Bertin Nel** (`bertin_nel`), Keeps the tower clock. slight man of sixty in a nightcap, moves as if his shirt were made of glass, oil can *Old gears. What can you do? That's what I tell him. / I sleep face down these days.*
 

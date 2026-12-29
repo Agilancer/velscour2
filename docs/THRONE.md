@@ -4,7 +4,7 @@ The last fight and the last scene. Code: `src/lands/throne_above/`. Models: `too
 
 ## The story of the fight, in one breath
 
-A man has sat in a chair for a thousand years, because eleven others would not take a turn. Behind the chair is a door, and something knocks on it. Twelve chains hold him up. **They take his chains over**: at every threshold somebody comes up a chain, takes hold of it, and he is one chain lighter and stands a little more on his own feet. Nobody breaks a chain, and nobody but the hero fights him. The people hold.
+A man has sat in a chair for a thousand years, because the twelve lords never took their turn. Behind the chair is a door, and something knocks on it. Twelve chains hold him up. **They take his chains over**: at every threshold somebody comes up a chain, takes hold of it, and he is one chain lighter and stands a little more on his own feet. Nobody breaks a chain, and nobody but the hero fights him. The people hold.
 
 Who comes up: those on this player's tablecloth (`tales(save).names`), with their hour called out over them; the usual twelve only fill up. Four chains always go; from there about one more for every ten names. Each chain that goes: he hits 4.6 in a hundred less hard, rests longer, and is through sooner. With an empty cloth (four chains gone) he can be beaten, and hits about 1.5 times as hard as when all twelve are gone.
 
@@ -55,16 +55,16 @@ About 53 s; a tap (or space, enter, escape) goes on, auto goes on by itself. Aft
 
 | s | what one sees | what is said |
 |---|---|---|
-| 0 | the horns are gone; a man in shirt sleeves stands there; twelve chains, twelve people | He is standing. Nobody is in the chair, and all twelve chains are held. |
+| 0 | the horns are gone; a man in shirt sleeves stands there; twelve chains, twelve people | Velscour stands. The chair is empty. Twelve pairs of hands hold the chains. |
 | 9 | the others come up along the chains, bread in their hands | |
-| 14 | Captain Vane and the cloth | The relief, my lord. There was some difficulty with the roads. |
-| 20 | the cloth fills the picture | He takes the cloth. He reads it, all of it, with one finger. |
-| 27 | he turns it over | He turns it over, to put the answer on the back. He always has. |
-| 31 | he turns it back | He turns it round again. One row has nothing in it. |
+| 14 | Captain Vane and the cloth | Sorry we're late, my lord. We had some trouble with the roads. |
+| 20 | the cloth fills the picture | He runs a finger down the cloth, one name at a time. |
+| 27 | he turns it over | He turns it over. He always writes his answer on the back. |
+| 31 | he turns it back | He turns it back. His finger stops at the empty row. |
 | 36 | the empty row: Thursdays | I would have done Thursdays. |
-| 40 | he goes down, first one knee | His knees give. He has not stood for a thousand years. |
-| 46 | Lisandra | You said breakfast. |
-| 49 | the coat | She lays the coat over him. He will be cold, she says. |
+| 40 | he goes down, first one knee | His knees give way. This time, nobody puts him back in the chair. |
+| 46 | Lisandra | You said you'd be home for breakfast. |
+| 49 | the coat | She covers him with his coat. "There. That ought to keep you warm." |
 
 The crowd is one instanced mesh for each body (24 different ones at most): twelve stand, a hundred are a crowd.
 

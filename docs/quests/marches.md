@@ -8,32 +8,32 @@
 
 <sub>A woman who writes letters for people wants a husband kept from coming home, because his wife is dead and she has been answering for her.  Leaves: a chill, and then one would like to read those letters.  A love story, seen from behind. True: he died before she did; two strangers have been writing to each other as a married couple for seven years.  Believed: a man is on his way, and will find an empty house.</sub>
 
-**Muriel Pollard:** Threepence to read it, four to write it. I do not do poems.  
-**Muriel Pollard:** Ned Varley in there cannot write. His Joan could not read. So they had me.  
-**Muriel Pollard:** She has been dead for seven years. I have been answering.  
-**Muriel Pollard:** Now he says that he is coming home. Could you stop him?
+**Muriel Pollard:** Threepence to read a letter, four to write it. No filthy limericks.  
+**Muriel Pollard:** I read Corporal Varley's letters to his wife Joan. Wrote her replies too.  
+**Muriel Pollard:** Joan died seven years ago. I kept writing so Ned wouldn't lose heart.  
+**Muriel Pollard:** Now he says he's coming home. Find him before he finds an empty house.
 
-**[ I will speak to him. ]** or [ Let him come. ]
+**[ I'll look for Ned. ]** or [ Let him come home. ]
 
-1. **Follow the trail**: Find Corporal Varley: {n} of {of}
-   *Varley, E., corporal. Present, forty times. Then the ink froze.*  
-   *His name, cut into the table with a spoon. There is ice in the plate.*  
-   *Seven letters to Corporal Varley, not opened. Nobody was left to read them out.*
-2. **A named foe**: Speak to Corporal Varley (Corporal Ned Varley, "Present": a Levy of the Dead, who breaks open in three pieces)
-   *(rises)* Present. Frozen through, but present.
-   *(falls)* Is that from Joan?
-   *In his coat is her first letter. He has held it until it wore through.*
+1. **Follow the trail**: Trace Corporal Varley {n}/{of}
+   *Varley, E. Forty marks for attendance. On the next line the ink froze.*  
+   *Ned cut his name into the table. The soup's a block of ice.*  
+   *Seven unopened letters from Joan. Nobody left to read them aloud.*
+2. **A named foe**: Put Corporal Varley to rest (Corporal Ned Varley, "Present": a Levy of the Dead, who breaks open in three pieces)
+   *(rises)* Corporal Varley reporting! Frozen solid, sir, but reporting!
+   *(falls)* Any post from Joan?
+   *Joan's first letter lies folded against his chest, worn through at the creases.*
 
 **The end** (back with Muriel Pollard)  
-**YOU:** He has been dead since the first winter.  
-**Muriel Pollard:** Before her, then. Well. That is the two of them.  
-**Muriel Pollard:** Sit down. No. I will sit down.  
-**Muriel Pollard:** Then who has been writing to me?
+**YOU:** Ned died that first winter.  
+**Muriel Pollard:** He went before Joan, then. They're both gone.  
+**Muriel Pollard:** Sit down. Sorry. I need the chair myself.  
+**Muriel Pollard:** Who's been writing to me all these years?
 
 Given: **Yours, Ned** (amulet). *A cross, a blot and the print of a thumb. It was the only part of the letter that was his.*  
-On the tablecloth: "Mornings until ten. After ten they come to hear what their letters say."  
-From now on: He has written again. I have sharpened a pen. I do not know what for.  
-In the book: *Ned Varley and his Joan are both dead. Their letters to one another are going very well.*
+On the tablecloth: "Mornings till ten. Then I read out the post."  
+From now on: My pen keeps straying back to the words "Dear Ned".  
+In the book: *Both Varleys are dead. Muriel has been writing as Joan for seven years. Who's been answering as Ned?*
 
 ## A Thousand Men
 
@@ -41,31 +41,31 @@ In the book: *Ned Varley and his Joan are both dead. Their letters to one anothe
 
 <sub>They asked for a thousand men to take over the guard. It went through the office, and what came out is a boy of nineteen who needs a signature.  Leaves: something cold at the back of the neck.  A farce with a trapdoor. True: whoever takes over the guard is the guard, until somebody takes his place.  Believed: one signature, and he can go home. (Nobody here knows of whom this is also true. Nobody is to say so.)</sub>
 
-**Sim Colley:** Is this the fort? I am sent to take over the guard.  
-**Sim Colley:** They asked for a thousand men. They got me.  
-**Sim Colley:** Somebody in there has to sign for me.  
-**Sim Colley:** I did knock. Somebody screamed, and then it chewed. After you.
+**Sim Colley:** Sim Colley, reporting for duty. I'm here to relieve the garrison.  
+**Sim Colley:** They asked for a thousand soldiers. Sent me instead.  
+**Sim Colley:** All I need's the commander's signature.  
+**Sim Colley:** I knocked. Something started screaming. Then chewing. You first, please.
 
-**[ I will ask. ]** or [ Stay by the fire. ]
+**[ I'll get that signature. ]** or [ I like it by the fire. ]
 
-1. **The guardian**: Find whoever is in command
-   **YOU:** Sign here.  
-   *You give him the pen. The hand comes off with it. No signature.*
-2. **In the right order**: Stand the garrison down: {n} of {of}
-   *Lamp to the colours. Lamp to the drum. Light the stove. They may sit.*
-   *All along the wall they sit down. One of them takes off his boots.*
+1. **The guardian**: Defeat the garrison commander
+   **YOU:** Signature here, please.  
+   *The hand comes off with the pen. No signature.*
+2. **In the right order**: Light the signals in order {n}/{of}
+   *Light the colours first, then the drum, then the stove. Guard dismissed.*
+   *The men on the wall sit down. One takes his boots off, feet included.*
 
 **The end** (back with Sim Colley)  
-**Sim Colley:** It says: stay on guard until somebody takes your place.  
-**Sim Colley:** I think that was meant for a thousand. It is only me.  
+**Sim Colley:** My orders say I stay here till somebody takes my place.  
+**Sim Colley:** That's fine for a thousand men. What do I do when I need a piss?  
 **YOU:** You are relieved.  
-**Sim Colley:** Oh. Thank you.  
-**Sim Colley:** And who takes your place?
+**Sim Colley:** Oh, thank you. I thought I'd be here for good.  
+**Sim Colley:** Hang on. Who relieves you?
 
 Given: **Greatcoat, Relief, One** (chest). *It was cut for a larger man. So was the order.*  
-On the tablecloth: "Mondays. If somebody says exactly when it stops."  
-From now on: I would go home. They have me down as being here.  
-In the book: *The garrison was relieved by Sim Colley, nineteen. He read the order out twice, to be fair to the back row.*
+On the tablecloth: "Mondays if you can tell me when I'm relieved."  
+From now on: Still got my orders. Nice to have an end to them.  
+In the book: *Sim Colley relieved the entire garrison. I relieved Sim Colley. He's the only one who asked who takes my place.*
 
 ## She Takes the Rights
 
@@ -73,35 +73,35 @@ In the book: *The garrison was relieved by Sim Colley, nineteen. He read the ord
 
 <sub>A sergeant with one leg has shared every pair of boots with a woman he has never seen; now her note says that she needs no more of them.  Leaves: one laughs, and would like to see them walk in.  A love story by the pair, with a gun in it. True: the frost has had her other foot as well.  Believed: she is dead, or has found somebody with two.</sub>
 
-**Sergeant Godfrey Mott:** Left boots only. The right leg is ash. It has had the worm twice.  
-**Sergeant Godfrey Mott:** I buy the left boot. For years some woman has bought the right one.  
-**Sergeant Godfrey Mott:** We put notes in the toes. She says that I walk heavy.  
-**Sergeant Godfrey Mott:** This one says: I shall not need another. Find her, or I start hopping.
+**Sergeant Godfrey Mott:** Left boots only. My right leg's ash wood. Had woodworm twice.  
+**Sergeant Godfrey Mott:** A woman buys the right boot every time I buy the left.  
+**Sergeant Godfrey Mott:** We leave notes in the toes. She says I walk like a siege engine.  
+**Sergeant Godfrey Mott:** Last note says she won't need another. Find her before I go hopping off.
 
-**[ I will look for her. ]** or [ Leave her be. ]
+**[ I'll follow the boots. ]** or [ Give her some space. ]
 
-1. **Find**: Right boots: {n} of {of} (at The Moonlit Necropolis; 3 of them)
-   *Soled twice. His note is still in the toe: is yours a cold house too?*  
-   *Worn thin on one side. In the toe: fifty today. Nobody knows.*  
-   *As good as new. Nobody has ever put a foot in it.*
-2. **Hold the place**: Load the gun for her (at The Moonlit Necropolis; 45 seconds)
-   **Rhoda Coyle:** You! Powder first, then the ball. I cannot run, so they will not either!  
-   **Rhoda Coyle:** Ha! In two! The legs are still coming. Load, damn you!  
-   **Rhoda Coyle:** Forty yards, by moonlight, sitting down. Do say that you saw that.
-3. **Hand over**: Bring her the new one (at The Moonlit Necropolis; the new boot)
-   **Rhoda Coyle:** It is a lovely boot. I have nowhere to put it.  
-   **Rhoda Coyle:** Frost. It came off in the boot. I did think of sending it him.  
-   **YOU:** He is looking for you.  
-   **Rhoda Coyle:** I am not hard to catch.
+1. **Find**: Search the right boots {n}/{of} (at The Moonlit Necropolis; 3 of them)
+   *Twice resoled. His note still tucked inside. "Is your house cold too?"*  
+   *Worn thin on one side. "Fifty today. Nobody knows."*  
+   *A brand new boot. Nobody's ever worn it.*
+2. **Hold the place**: Defend Rhoda at her gun (at The Moonlit Necropolis; 45 seconds)
+   **Rhoda Coyle:** Cover me while I load! If I can't run, neither can these bastards!  
+   **Rhoda Coyle:** Ha! Split him in two! Oh hell, the legs are still coming!  
+   **Rhoda Coyle:** Forty yards by moonlight, sitting down. You saw that, didn't you?
+3. **Hand over**: Give Rhoda the unworn boot (at The Moonlit Necropolis; the new boot)
+   **Rhoda Coyle:** Beautiful work. Now where would I put it?  
+   **Rhoda Coyle:** Lost the last foot to frost. Came off in the old boot.  
+   **YOU:** The man who buys the left one's looking for you.  
+   **Rhoda Coyle:** He won't have to chase me far.
 
 **The end**  
-**Sergeant Godfrey Mott:** Both? She has wheels, and I have one leg. That is nearly a couple.  
-**Sergeant Godfrey Mott:** Tell her Wednesday. I shall have to hop.
+**Sergeant Godfrey Mott:** Both feet? Well, she's got wheels. I've got a leg. We'll manage.  
+**Sergeant Godfrey Mott:** Tell her Wednesday. I'll get a running start on Tuesday.
 
 Given: **It Pinches** (boots). *A pair at last, left and right. In each toe is a bit of paper, folded very small.*  
-On the tablecloth: "Nights. It is the leg that is not there that keeps me awake."  
-From now on: She heard me from the gate. She says that I do walk heavy.  
-In the book: *Godfrey Mott and Rhoda Coyle have a table in the lee of a tomb. Under it stands one boot, and nobody needs it.*
+On the tablecloth: "Nights. It's the missing leg that keeps me up."  
+From now on: She knew my tread from the gate. Siege engine, she says.  
+In the book: *Godfrey and Rhoda have stopped leaving notes in their boots. On Wednesdays they meet for supper by a tomb.*
 
 ## Five to Six
 
@@ -109,43 +109,43 @@ In the book: *Godfrey Mott and Rhoda Coyle have a table in the lee of a tomb. Un
 
 <sub>A war horn lies where somebody threw it, and the old man who threw it is proud of that to this day: his forty went home.  Leaves: one does not know what one would have said.  A terrible one. The choice hurts, and is meant to. The ditch and the cairns are closed to jokes. True: forty others on the left did not know that it was off, and went alone.  Believed: here somebody did one good thing, and it cost nobody anything.</sub>
 
-*A war horn in a thorn bush. It was not lost there. It was thrown.*  
-*There are tooth marks in the mouthpiece. Nobody has blown it.*  
-**YOU:** Somebody was meant to.
+*A war horn lies deep in the thorns. Someone threw it hard.*  
+*Teeth marks score the mouthpiece. The signal never sounded.*  
+**YOU:** Who was waiting to hear it?
 
-**[ Look for where he stood. ]** or [ Leave it in the thorns. ]
+**[ Trace the abandoned signal. ]** or [ Leave the horn here. ]
 
-1. **Follow the trail**: Where the captain stood: {n} of {of}
-   *A ditch. Forty men lay here, waiting for the horn. No blood. They went home.*  
-   *To the left, another ditch. Before it stand forty cairns, all facing uphill.*  
-   *Scratched on the last one: we looked to the right.*
-2. **Hold the place**: It is five to six. Blow it (at The Forsaken Wilds; 45 seconds)
-   *You blow. All along the hill the cairns fall over, from the inside.*  
-   *Forty dead men come down the hill, and at you. You are late.*  
-   *The last one stops, and looks to the right. This time somebody is there.*
-3. **Go and see**: Find the captain who has no horn (at Thornwick Motte)
-   **Captain Dudley Garth:** My horn! Look, everybody. This is the very one.  
-   **Captain Dudley Garth:** I was to blow the attack with it. I threw it in the thorns.  
-   **Captain Dudley Garth:** Forty men went home. Half the people in this valley are their grandchildren.  
-   **Captain Dudley Garth:** It is the one good thing I ever did. Did you find the place?
+1. **Follow the trail**: Search both sides of the hill {n}/{of}
+   *Forty men waited in the right ditch. No blood. Tracks lead home.*  
+   *Left ditch. Forty cairns on the slope beyond it. They charged alone.*  
+   *On the last stone someone scratched "We looked to the right."*
+2. **Hold the place**: Sound the horn and hold your ground (at The Forsaken Wilds; 45 seconds)
+   *Your blast brings the cairns down. Hands shove the stones aside.*  
+   *The dead charge down the hill. Their signal's come years too late.*  
+   *The last soldier looks right. This time someone stands beside him.*
+3. **Go and see**: Find Captain Garth at the bastion (at Thornwick Motte)
+   **Captain Dudley Garth:** My old horn! Gather round, lads. This is the one!  
+   **Captain Dudley Garth:** I was to signal my men to charge. Threw it into a thorn bush instead.  
+   **Captain Dudley Garth:** Saved forty lives. Half this valley calls one of those men Grandad.  
+   **Captain Dudley Garth:** Best thing I ever did. You've seen the hill, then?
 4. **A choice**
-   - **[ Say that it was quiet there ]** He keeps the one good thing he ever did. *(what the hero does alone)*
-     **Captain Dudley Garth:** It was. One could hear them walking home.
-     at the end: **Captain Dudley Garth:** I shall tell it tonight. I can do the throw with the real one.
-     afterwards: The horn hangs in the chapel at Thornwick. The garrison is shown it on Sundays. Nobody goes up to see the cairns.
-   - **[ Tell him who was on the left ]** Forty men waited for him. Somebody ought to know it.
-     **Captain Dudley Garth:** The left? They would have heard. That is, they would not have heard.  
-     **YOU:** They looked to the right.
-     at the end: **Captain Dudley Garth:** Did they wait long, do you think, before they went?
-     afterwards: Captain Garth has given up telling it. He goes up to the heath at five to six, and faces left.
+   - **[ Say that it was quiet there ]** Let him remember the forty men he saved. *(what the hero does alone)*
+     **Captain Dudley Garth:** Quiet enough to hear the lads walking home.
+     at the end: **Captain Dudley Garth:** Tonight I'll show them how I threw it. With the actual horn!
+     afterwards: Garth shows the horn in the chapel every Sunday. Nobody visits the graves on the left.
+   - **[ Tell him who was on the left ]** Tell him forty others charged without his support.
+     **Captain Dudley Garth:** The left flank? But they'd have heard... Oh, God. They heard nothing.  
+     **YOU:** They kept looking to the right for you.
+     at the end: **Captain Dudley Garth:** How long do you suppose they waited for us?
+     afterwards: Garth stopped telling the story. At five to six each morning he stands facing the left flank.
 
 **The end**  
-**Captain Dudley Garth:** I shall tell it tonight. I can do the throw with the real one.
+**Captain Dudley Garth:** Tonight I'll show them how I threw it. With the actual horn!
 
 Given: **The Ring It Hung From** (ring). *He threw the horn as far as he could. The ring he has never been able to get off.*  
-On the tablecloth: "Five to six in the morning. I am always awake at five to six." (Captain Dudley Garth)  
-From now on: I do the throw with the real one now. I have hit the priest twice. / I have stopped telling it. It was about the other forty.  
-In the book: *The horn hangs in the chapel at Thornwick. The garrison is shown it on Sundays. Nobody goes up to see the cairns.*
+On the tablecloth: "Five to six. I'm always awake by then." (Captain Dudley Garth)  
+From now on: **Captain Dudley Garth:** Showed them the throw in chapel. Caught the priest twice. *(only without m_garth_knows)* / **Captain Dudley Garth:** I can't tell that story any more. I see the other forty. *(only with m_garth_knows)*  
+In the book: *Garth shows the horn in the chapel every Sunday. Nobody visits the graves on the left.*
 
 ## One Ladle Over
 
@@ -153,36 +153,36 @@ In the book: *The horn hangs in the chapel at Thornwick. The garrison is shown i
 
 <sub>The cook was hangman to two kings and never an inch out; now there is a ladleful too many in the pot every morning.  Leaves: one's own throat.  A courtesy between two men who have met before, with a colonel in it who has not one courtesy in him. The rule of the town, from the inside. True: a man he hanged pours it back, because he cannot swallow and does not like to be the exception.  Believed: somebody has miscounted, or is not hungry.</sub>
 
-**Horace Trapnell:** Twelve stone four. I weigh people by eye. It is an old habit.  
-**Horace Trapnell:** Four hundred and twelve in the line, four hundred and twelve ladles. I count.  
-**Horace Trapnell:** And in the morning there is one too many in the pot.  
-**Horace Trapnell:** I hanged men for two kings. Never one mistake. Who is it?
+**Horace Trapnell:** Twelve stone four, I'd say. Used to weigh men by eye for the gallows.  
+**Horace Trapnell:** Now I serve stew. Four hundred and twelve mouths. Same number of ladles.  
+**Horace Trapnell:** Pot's empty at dusk. By morning one helping's back.  
+**Horace Trapnell:** Fetch me a clean straining cloth off Colonel Blount. Then find who's wasting supper.
 
-**[ I will find him. ]** or [ It is only soup. ]
+**[ I'll get you that cloth. ]** or [ It's just soup. ]
 
-1. **A named foe**: First a fine cloth. The colonel has a shirt (at No King's Land; Colonel Hector Blount, "Has Never Retreated": a Levy of the Dead, who drops it, every few blows)
-   *(rises)* A Blount never retreats! I advanced AWAY from them! Three times!
-   *(falls)* Not the shirt! It is clean on Sunday! Take the leg!
-2. **Follow the trail**: Who puts it back? {n} of {of} (at The Camp of the Broken Banner)
-   *Drips down the back of the pot, where nobody stands in line.*  
-   *A helmet, rinsed and set to dry. Its strap has been cut, and knotted again.*  
-   *One place on the bench is worn. Whoever sits there sits very straight.*
-3. **Go and see**: The man in the scarf
-   **Alban Purvis:** You have caught me. I pour it back. I cannot swallow.  
-   **Alban Purvis:** Everybody gets one. I did not like to be the exception.  
-   **Alban Purvis:** He has not known me. I had the bag over my head.  
-   **Alban Purvis:** Say that it was quick. Not how quick. He would write it down.
+1. **A named foe**: Kill Colonel Blount for his clean shirt (at No King's Land; Colonel Hector Blount, "Has Never Retreated": a Levy of the Dead, who drops it, every few blows)
+   *(rises)* A Blount never retreats! I charged the other way! Three times!
+   *(falls)* Spare the shirt! Take a leg, I've got two!
+2. **Follow the trail**: Trace the extra helping {n}/{of} (at The Camp of the Broken Banner)
+   *Stew runs down the back of the pot, away from the queue.*  
+   *A washed helmet with a strap that's been cut loose and tied again.*  
+   *A worn spot on the bench. The man in the scarf sits bolt upright.*
+3. **Go and see**: Speak to the man in the scarf
+   **Alban Purvis:** I put mine back. Haven't swallowed a thing since the hanging.  
+   **Alban Purvis:** Everybody gets a ladleful here. I'd hate to be the exception.  
+   **Alban Purvis:** Trapnell put the rope on himself. Never saw my face under the hood.  
+   **Alban Purvis:** Tell him it was quick. Don't say how quick. He keeps records.
 
 **The end** (back with Horace Trapnell)  
-**YOU:** Alban Purvis. He cannot swallow. He says it was quick.  
-**Horace Trapnell:** Purvis. Eleven stone two. It was about a ham.  
-**Horace Trapnell:** Did he say how quick?  
-**Horace Trapnell:** Pass me that cloth. No, the fine one.
+**YOU:** Purvis can't swallow. Says the hanging was quick.  
+**Horace Trapnell:** Alban Purvis. Eleven stone two. Stole a ham.  
+**Horace Trapnell:** Did he happen to say how quick?  
+**Horace Trapnell:** Hand me that shirt. I'll strain his stew myself.
 
 Given: **Six Foot One** (amulet). *A length of rope with a ticket on it: eleven stone two, fair hair, polite. He kept them all.*  
-On the tablecloth: "From four until the pot boils. I always had to be up early."  
-From now on: I strain the last one. He holds it out a little longer now.  
-In the book: *Horace Trapnell puts the last bowl through a colonel's shirt. There is nothing over in the morning.*
+On the tablecloth: "From four till the soup boils. I'm up early anyway."  
+From now on: Strain his helping twice now. Stays down a little longer.  
+In the book: *Trapnell strains the stew through a colonel's shirt for the man he hanged. The pot stays empty now.*
 
 ## Everybody Gets One
 
@@ -190,40 +190,40 @@ In the book: *Horace Trapnell puts the last bowl through a colonel's shirt. Ther
 
 <sub>In the line for stew stands a helmet that has kept somebody's place for seven winters; one takes it to him.  Leaves: warm hands, and a finger. One of the good ones.  A quarrel between brothers. The rule of the town, from the outside. True: he went to fetch his brother from the other side, and the brother has been asking ever since what the catch is.  Believed: whoever left it there is dead. Twenty-one lines: one of them is only said when things go wrong on the way.</sub>
 
-*A helmet in the line for stew, full and steaming. People step round it.*  
-**Horace Trapnell:** Luke Hallet. He said, keep my place. That is seven winters ago.  
-**Horace Trapnell:** I fill it when it comes to him. Everybody gets one.  
-**YOU:** Has nobody ever brought it to him?
+*A steaming helmet of stew holds someone's place in the queue.*  
+**Horace Trapnell:** Luke Hallet's helmet. Went to fetch his brother seven winters back.  
+**Horace Trapnell:** I still fill it every night. Rule here is everybody gets a ladleful.  
+**YOU:** How about I take it to him for once?
 
-**[ Take it out to him. ]** or [ Step round it. ]
+**[ Bring Luke his supper. ]** or [ Leave the helmet. ]
 
-1. **Carry**: Take it out, and do not spill (A helmet of stew: do not break it)
-   *(setting out)* *It is full to the brim, and it smells of onions.*
-   *(arrived)* *Behind you the line closes up, thinks better of it, and leaves a gap.*
-2. **Hold the place**: Warm it up on a dead man's fire (at No King's Land; 40 seconds)
-   *The stew has gone cold. So has the man whose fire this is.*  
-   *Something floats up. It is a finger. It was not in there before.*  
-   *It is hot. You take the finger out again. Most of it.*
-3. **Overhear**: Find out where Luke Hallet is (at No King's Land)
-   **Saul Hallet:** You are my brother, Luke. And you eat with the enemy.  
-   **Luke Hallet:** Four hundred of them at one table, and nobody asks about your coat.  
-   **Saul Hallet:** Seven winters of your stew. We have eaten the mule, and the colonel.  
-   **Luke Hallet:** There are potatoes in it, Saul.  
-   **Saul Hallet:** There were potatoes in the colonel.
-4. **Walk with**: Bring the brothers through (at No King's Land)
-   *(setting out)* **Saul Hallet:** That is a potato. It proves nothing.
-   *(on the way)* **Saul Hallet:** And if I say which side I am from? Out loud?
-   *(when it gets bad)* **Saul Hallet:** I knew it. I said so. Did I not say so?
-   *(arrived)* **Saul Hallet:** Which end does one stand at?
+1. **Carry**: Carry the full helmet without spilling (A helmet of stew: do not break it)
+   *(setting out)* *Hot onions sting your eyes. The stew's right up to the brim.*
+   *(arrived)* *The queue closes behind you, then opens to leave Luke his place.*
+2. **Hold the place**: Defend the fire while the stew heats (at No King's Land; 40 seconds)
+   *The stew's cold. So's the poor devil who lit this fire.*  
+   *A finger floats up. That wasn't in the recipe.*  
+   *You fish it out. Most of it. The stew bubbles.*
+3. **Overhear**: Overhear the Hallet brothers (at No King's Land)
+   **Saul Hallet:** You're my brother, Luke. You want me to eat with the enemy?  
+   **Luke Hallet:** At the Banner they'll feed you whatever colours you're wearing.  
+   **Saul Hallet:** Seven winters you've said that. We've eaten the mule. Then the colonel.  
+   **Luke Hallet:** There's potatoes in this, Saul. Look.  
+   **Saul Hallet:** There were potatoes in the colonel too.
+4. **Walk with**: Escort Saul through No King's Land (at No King's Land)
+   *(setting out)* **Saul Hallet:** One potato proves nothing. All right, lead on.
+   *(on the way)* **Saul Hallet:** What happens if I tell them whose side I'm on?
+   *(when it gets bad)* **Saul Hallet:** Knew there'd be a bloody catch!
+   *(arrived)* **Saul Hallet:** So where do I queue for supper?
 
 **The end**  
-**Horace Trapnell:** He told me twice that he was the enemy. I said: mind, hot.  
-**Saul Hallet:** Is there more? I only ask to see what happens.
+**Horace Trapnell:** Told me twice he was the enemy. Told him twice to mind the steam.  
+**Saul Hallet:** Can I have seconds? Just testing the rule.
 
-Given: **Seven Winters, Still Warm** (helm). *It stood in a line and was filled every evening, for nobody. There is a fingernail in the strap.*  
-On the tablecloth: "One evening. To see what the catch is." (Saul Hallet)  
-From now on: Onions today. That is how they soften you up.  
-In the book: *The brothers Hallet eat at one table. Saul has had twenty-three bowls now, and is still looking for the catch.*
+Given: **Seven Winters, Still Warm** (helm). *For seven years they filled this helmet with stew. Mind the fingernail in the strap.*  
+On the tablecloth: "One evening. I'd like to see what the catch is." (Saul Hallet)  
+From now on: **Saul Hallet:** Extra onions. That's how they get you to talk.  
+In the book: *Luke and Saul eat at the same table again. Twenty-three ladlefuls and Saul's still waiting for the catch.*
 
 ## The Third Button
 
@@ -231,45 +231,45 @@ In the book: *The brothers Hallet eat at one table. Saul has had twenty-three bo
 
 <sub>A dead private is a button short and gets put on extra digging for it every night; the button woman looks for it every evening and never finds it.  Leaves: one does up one's own coat.  A mother's story in which nobody says the word. The choice hurts. True: she has had it on a string round her neck since the beginning; as long as he is short of it he comes to her table.  Believed: it is a very small button and a very large war.</sub>
 
-**Private Linney:** Please do not look. I am improperly dressed.  
-**Private Linney:** Third button down. They punish me for it, every night.  
-**Private Linney:** So I dig until it is light. With a button I could lie down.  
-**Private Linney:** Brass, a lion, looking right. I may have lost it where I dig.
+**Private Linney:** Third button down. Missing. I'm out of uniform.  
+**Private Linney:** Every night they put me on grave duty for it.  
+**Private Linney:** Every dawn I finish digging. One button and I could lie down.  
+**Private Linney:** Brass lion facing right. Try the graves I dug last night.
 
-**[ I will look for it. ]** or [ Hold it shut. ]
+**[ I'll search the graves. ]** or [ Can't you pin it shut? ]
 
-1. **Find**: Dig where he digs: {n} of {of} (at No King's Land; 3 of them; something wakes)
-   *Dug square. At the bottom lie a spoon, and most of a foot.*  
-   *Here he dug through somebody. He has put him back, in the wrong order.*  
-   *The deepest of all. No button. Only the prints of two knees.*
-2. **Overhear**: Ten at night, at her table (at The Camp of the Broken Banner)
-   **Private Linney:** Good evening, ma'am. Have you one like this?  
-   **Nance:** Let me see. No. Not today, my love. Ask me tomorrow.  
-   **Private Linney:** Thank you for looking, ma'am. It is very good of you.  
-   **Nance:** Have you eaten?
-   *Under her shawl, on a string, a brass lion looks right.*
+1. **Find**: Search Linney's graves {n}/{of} (at No King's Land; 3 of them; something wakes)
+   *Square pit. One spoon and most of a foot.*  
+   *He disturbed an old burial and put the bones back in alphabetical order.*  
+   *Two knee prints at the bottom of this one. No button.*
+2. **Overhear**: Listen at Nance's button stall (at The Camp of the Broken Banner)
+   **Private Linney:** Evening, ma'am. Brass lion facing right. Any luck?  
+   **Nance:** I'll check... No, love. Try again tomorrow.  
+   **Private Linney:** Thank you, ma'am. Always so kind to me.  
+   **Nance:** Have you had your supper, lad?
+   *A brass lion peeks from under her shawl. Facing right.*
 3. **A choice**
-   **Nance:** That was the first one he could do up by himself.
-   - **[ Say nothing ]** He will come every evening, and dig every night. *(what the hero does alone)*
-     **Nance:** I asked for evenings, and I got them. Nobody told me about the nights.
-     at the end: **Private Linney:** No luck? Never mind. I shall ask her again tomorrow.
-     afterwards: Every evening at ten a soldier asks for a button, and a woman looks for it, very thoroughly.
+   **Nance:** First button my boy ever learnt to fasten on his own.
+   - **[ Say nothing ]** Let her see him every evening. He'll keep digging all night. *(what the hero does alone)*
+     **Nance:** I asked for my evenings with him back. Didn't know it'd cost him nights.
+     at the end: **Private Linney:** Still nothing? Never mind. I'll try her stall again tomorrow.
+     afterwards: Every evening Nance hides her son's button to see him again. Every night he digs till dawn.
      on the tablecloth: "Evenings. But not at ten."
-   - **[ Hold out your hand for it ]** He can lie down. He will not come again.
-     **Nance:** I will do it. You would sew it on crooked.  
-     **Private Linney:** There. Thank you, ma'am. Do I know you?  
-     **Nance:** No, my love. Turn round. Let me look at you.
-     at the end: **Nance:** I shall shut at ten from now on. There was only the one customer.
-     afterwards: Private Linney is properly dressed, and has lain down. The button woman shuts early.
+   - **[ Hold out your hand for it ]** Let Linney rest. He won't have a reason to visit Nance again.
+     **Nance:** Here, let me. You'll sew it on crooked.  
+     **Private Linney:** Much obliged, ma'am. Have we met before?  
+     **Nance:** Never mind, love. Turn round. Let me see how smart you look.
+     at the end: **Nance:** I'll close before ten now. He was the only one who came that late.
+     afterwards: Nance sewed the lion button onto her son's coat. Linney finally lay down. She shuts the stall early now.
      on the tablecloth: "Ten at night. I have nothing on at ten."
 
 **The end**  
-**Private Linney:** No luck? Never mind. I shall ask her again tomorrow.
+**Private Linney:** Still nothing? Never mind. I'll try her stall again tomorrow.
 
 Given: **Improperly Dressed** (chest). *A private soldier's coat with a gap over the heart. The wind has been in and out of it for years.*  
-On the tablecloth: "Evenings. But not at ten." (Nance)  
-From now on: She has not found it yet. She is very thorough.  
-In the book: *Every evening at ten a soldier asks for a button, and a woman looks for it, very thoroughly.*
+On the tablecloth: "Any evening except at ten." (Nance)  
+From now on: She turns out every jar for me. Takes her time.  
+In the book: *Every evening Nance hides her son's button to see him again. Every night he digs till dawn.*
 
 ## The One He Knew by Name
 
@@ -277,34 +277,34 @@ In the book: *Every evening at ten a soldier asks for a button, and a woman look
 
 <sub>A man who peels onions had forty thousand men once, and knew one of them by name; he would like to hear that this one got home.  Leaves: one laughs aloud, and then somebody is not laughing.  A comedy of manners with a pale ring round its forehead, and a chase in the middle. True: Dunmow was the horse. And it is the hero who has just put him down.  Believed: he knew one. (The groom does not spare him out of kindness. He sits beside him with a knife, and wants to be asked.)</sub>
 
-**The Man with the Onions:** It is the onions. A man may weep at an onion.  
-**The Man with the Onions:** I had forty thousand men once. I knew one of them by name.  
-**The Man with the Onions:** Dunmow. He held my horse, in the rain. I said, thank you, Dunmow.  
-**The Man with the Onions:** Did he get home? I cannot ask. Some of them want their legs back.
+**The Man with the Onions:** Onions. That's why my eyes are running.  
+**The Man with the Onions:** Had forty thousand men under me once. Knew one by name.  
+**The Man with the Onions:** Dunmow held my horse in the rain. I made a point of thanking him.  
+**The Man with the Onions:** Find out if he lived. The others keep asking me for their legs back.
 
-**[ I will ask for Dunmow. ]** or [ Ask them yourself. ]
+**[ I'll look for Dunmow. ]** or [ Ask the wounded. ]
 
-1. **A named foe**: There is a Dunmow in No King's Land (at No King's Land; Dunmow, "Known by Name": a Dead Rider, who runs away)
-   *(rises)* Get me off! I have not been able to steer since I died!
-   *(falls)* At last! He never stopped once when I asked him, the bastard!
-   *In the saddle, a wet chit: King's horse, forty minutes. Held by W. Skeggs.*
-2. **Go and see**: Ask in the camp for W. Skeggs (at The Camp of the Broken Banner)
-   **Wilkin Skeggs:** That is me. Carrots. He has the bench next to mine.  
-   **Wilkin Skeggs:** Dunmow was the horse.  
-   **Wilkin Skeggs:** He asked who this was. I thought that he meant the horse.  
-   **Wilkin Skeggs:** Both my brothers are in that ditch. And he knows the name of the horse.
+1. **A named foe**: Bring down Dunmow and the dead rider (at No King's Land; Dunmow, "Known by Name": a Dead Rider, who runs away)
+   *(rises)* Get me down! Died three winters ago and he STILL won't stop!
+   *(falls)* Thank you! That bastard galloped straight through my funeral!
+   *A slip under the saddle reads "King's horse. Held by W. Skeggs."*
+2. **Go and see**: Find W. Skeggs in camp (at The Camp of the Broken Banner)
+   **Wilkin Skeggs:** That's me. I chop carrots right beside His Majesty.  
+   **Wilkin Skeggs:** Dunmow was the horse you just put down.  
+   **Wilkin Skeggs:** The king asked "Who's this?" I thought he meant the horse.  
+   **Wilkin Skeggs:** Both my brothers died in that ditch. He remembers the bloody horse.
 
 **The end** (back with The Man with the Onions)  
-**YOU:** The man on the carrots held your horse.  
-**The Man with the Onions:** Dunmow? There? All this time?  
-**YOU:** His name is not Dunmow.  
-**The Man with the Onions:** Not. Then who was. Oh. The horse.  
-**The Man with the Onions:** What is he called? No. Do not tell me. I shall ask him.
+**YOU:** Your groom's right beside you chopping carrots.  
+**The Man with the Onions:** Dunmow? Just there? All this time?  
+**YOU:** Dunmow was your horse.  
+**The Man with the Onions:** My horse. Oh, hell. I thanked the horse.  
+**The Man with the Onions:** What's the fellow's name? Wait. I'll ask him myself.
 
 Given: **Dunmow** (amulet). *A horse brass, kept very bright. Of forty thousand in that army he was the one the King knew by name. He got as far as you.*  
-On the tablecloth: "Sundays. I kept people waiting for years. It is my turn."  
-From now on: Skeggs. And the brothers, Wat and Joe. I am up to thirty-one.  
-In the book: *He knows thirty-one names now. Two of them want their legs back.*
+On the tablecloth: "Sundays. I've kept people waiting long enough."  
+From now on: Skeggs. Brothers Wat and Joe. Thirty-one names so far.  
+In the book: *The king knew his horse by name. Now he's learning the names of the men who rode for him.*
 
 ## Number Nine Stays In
 
@@ -312,35 +312,35 @@ In the book: *He knows thirty-one names now. Two of them want their legs back.*
 
 <sub>A gravedigger is on half pay because his dead get up every evening and go to work; only Number Nine stays, and he would like to know what he did right.  Leaves: a grin that lasts.  A farce in a churchyard, seen from the bottom of a grave. True: Number Nine is alive and has never been so comfortable, and Seth knows it.  Believed: here at last is one who rests in peace.</sub>
 
-**Seth Lidstone:** Mind the edge. I have only just got it square.  
-**Seth Lidstone:** They all climb out again at dusk. So I am on half pay.  
-**Seth Lidstone:** All but Number Nine. Five years, and not a stir.  
-**Seth Lidstone:** What did I do right? Lie down in Number Ten tonight, and listen.
+**Seth Lidstone:** Watch the edge there. Just got that grave square.  
+**Seth Lidstone:** They dock half my wages when the dead climb out at dusk.  
+**Seth Lidstone:** Every grave empties except number nine. Five years he's stayed put.  
+**Seth Lidstone:** Lie in number ten tonight. Listen for what I got right.
 
-**[ I will lie down in Ten. ]** or [ Let him lie. ]
+**[ I'll try the grave next door. ]** or [ Leave him in peace. ]
 
 1. **Stay**: Lie down in Number Ten (15 seconds)
-   *Dusk. All along the row they get up. Two of them share a leg.*  
-   *In Number Nine somebody turns over, and breaks wind.*  
-   **Somebody in Number Nine:** Pardon. Is he gone? Five years I have had in here. Do not spoil it.
-   **Somebody in Number Nine:** It is damp on the left. Bring planks, and I will haunt somebody for you.
-2. **Take from the fallen**: Shields. The wood is dry: {n} of {of} (at No King's Land; 3 of them; a dry plank)
-3. **Overhear**: Seth comes to say good night (at The Camp of the Broken Banner)
-   **Seth Lidstone:** Evening, Nine. Dry enough for you?  
-   **Somebody in Number Nine:** It is now. On the left.  
-   **Seth Lidstone:** That was the drain.  
-   **Somebody in Number Nine:** Yes.  
-   **Seth Lidstone:** I have brought the drain some cheese.
+   *Dusk. The whole row climbs out. Two men share a leg.*  
+   *Someone rolls over in number nine and lets out a magnificent fart.*  
+   **Somebody in Number Nine:** Is he gone? Five years of peace and quiet in here. Don't spoil it.
+   **Somebody in Number Nine:** Left wall's damp. Fetch some dry planks and I'll haunt someone for you.
+2. **Take from the fallen**: Strip dry planks from shields {n}/{of} (at No King's Land; 3 of them; a dry plank)
+3. **Overhear**: Listen as Seth checks on number nine (at The Camp of the Broken Banner)
+   **Seth Lidstone:** Evening, Nine. Nice and dry now?  
+   **Somebody in Number Nine:** Left side's a treat. Thanks.  
+   **Seth Lidstone:** That'll be the drain talking.  
+   **Somebody in Number Nine:** Of course. Drains get lonely.  
+   **Seth Lidstone:** Brought the drain a bit of cheese.
 
 **The end** (back with Seth Lidstone)  
-**Seth Lidstone:** Well? What is it about that one?  
-**YOU:** He is comfortable.  
-**Seth Lidstone:** I do try. The rest of that row has never once said thank you.
+**Seth Lidstone:** Well? What's keeping him in there?  
+**YOU:** He's comfortable. Quite the appetite, too.  
+**Seth Lidstone:** I take pride in my work. Still waiting on a thank you from the rest.
 
 Given: **Square at the Corners** (weapon). *It has dug four hundred graves, and one of them gave satisfaction.*  
-On the tablecloth: "Nights. They are all out, and I am there in any case."  
-From now on: Dry as a bone on the left now. So I am told.  
-In the book: *Number Nine has a shelf now, and a second blanket. Seth Lidstone says that the dead have simple needs.*
+On the tablecloth: "Nights. They're all out and I'm here anyway."  
+From now on: Drain's working nicely. Asking for a pillow now.  
+In the book: *Number nine has dry walls, cheese and a second blanket. Seth is remarkably obliging for a gravedigger.*
 
 ## Not on the List
 
@@ -348,42 +348,42 @@ In the book: *Number Nine has a shelf now, and a second blanket. Seth Lidstone s
 
 <sub>A dead man was left off the list of the fallen because the page was full, and his wife cannot have the pension; there would be room, if somebody came off it.  Leaves: ink on one's fingers.  A terrible one, with stamps. The choice hurts. True: the baker who sells the buns is on it, and very happy to be dead; and no sum of this kind can be put right without somebody getting up.  Believed: a clerk's mistake can be mended.</sub>
 
-**Private Tibbs:** I am dead, and nobody has written it down. I am sorry to trouble you.  
-**Private Tibbs:** The page was full. Until I am on the list, my wife gets no pension.  
-**Private Tibbs:** It is in the library, and so is the clerk. He bites.
+**Private Tibbs:** Sorry to bother you. I'm dead and the clerk forgot to put me down.  
+**Private Tibbs:** Says the page is full. Till I'm on that list my wife gets no pension.  
+**Private Tibbs:** Find it in the Haunted Library. Mind the clerk. He bites.
 
-**[ I will look at the list. ]** or [ It is a long list. ]
+**[ I'll check the death roll. ]** or [ I haven't got all year. ]
 
-1. **Find**: The list of the fallen, under War (at The Haunted Library)
-   *Eleven thousand two hundred and four. Announced to the King. Final.*
-   **YOU:** Gant, L., baker. He has sold me a bun.
-2. **A named foe**: Speak to the clerk about the total (at The Haunted Library; The Clerk of the Fallen, "Final": a Bone Tallyman, who grows)
-   *(rises)* Final means final! Lie down and be counted!
-   *(falls)* Eleven thousand two hundred and five. Oh.
-3. **Go and see**: Speak to Leopold Gant, killed in action (at The Camp of the Broken Banner)
-   **Leopold Gant:** Killed, yes. It was the making of me.  
-   **Leopold Gant:** They sent my wife a leg. Not mine. She buried it with honours.  
-   **Leopold Gant:** If I am not dead I have run away. They hang you for that.
+1. **Find**: Read the list of war dead (at The Haunted Library)
+   *Official count reported to the King, 11,204 fallen. No amendments.*
+   **YOU:** Gant, L., baker? He sold me a bun this morning.
+2. **A named foe**: Defeat the clerk guarding the list (at The Haunted Library; The Clerk of the Fallen, "Final": a Bone Tallyman, who grows)
+   *(rises)* Final means FINAL! Get down there and stay counted!
+   *(falls)* Eleven thousand two hundred and five. Bugger.
+3. **Go and see**: Ask the baker why he's listed as dead (at The Camp of the Broken Banner)
+   **Leopold Gant:** Killed in action. Best thing that ever happened to me.  
+   **Leopold Gant:** They sent my wife a leg. She buried it with honours. I've still got both.  
+   **Leopold Gant:** If I'm alive I'm a deserter. They'll hang me.
 4. **A choice**
-   *The total is fixed. If Tibbs goes on, Gant comes off.*
-   - **[ Strike out Gant ]** Mrs Tibbs is paid. They will come for the baker.
-     **Private Tibbs:** How neat. That was not somebody's place, was it?
-     at the end: **Leopold Gant:** Two gentlemen are here about my being alive. I have given them buns.
-     afterwards: Private Tibbs is dead, officially. Leopold Gant is alive, officially, and they are looking for him.
-   - **[ Write him in the margin ]** Very small. Gant is safe, and the total will be wrong by one. *(what the hero does alone)*
-     **Private Tibbs:** There I am. It is only a matter of knowing where to look.
-     at the end: **Private Tibbs:** They found the total wrong. Eleven thousand of us had to get up.  
-     at the end: **Private Tibbs:** One had only just got to sleep. He had been trying since the spring.
-     afterwards: Private Tibbs stands in the margin of a very long list. For his sake eleven thousand dead have got up to be counted. It took until morning.
+   *The King has his total. One more name puts the whole count out.*
+   - **[ Strike out Gant ]** Secure the pension by exposing Gant as a deserter.
+     **Private Tibbs:** That fits neatly. I haven't taken another man's place, have I?
+     at the end: **Leopold Gant:** Two soldiers want a word about my being alive. I've offered them buns.
+     afterwards: Tibbs is officially dead. His wife gets her pension. The soldiers have come for Gant.
+   - **[ Write him in the margin ]** Keep Gant safe. The new total will force a recount. *(what the hero does alone)*
+     **Private Tibbs:** There I am, by the binding! Look close and you'll see me.
+     at the end: **Private Tibbs:** They caught the extra name. Eleven thousand of us got up for a recount.  
+     at the end: **Private Tibbs:** Fellow beside me just got to sleep. Been trying since spring.
+     afterwards: I squeezed Tibbs into the margin to spare Gant. The army woke eleven thousand dead to check the count.
 
 **The end**  
-**Private Tibbs:** They found the total wrong. Eleven thousand of us had to get up.  
-**Private Tibbs:** One had only just got to sleep. He had been trying since the spring.
+**Private Tibbs:** They caught the extra name. Eleven thousand of us got up for a recount.  
+**Private Tibbs:** Fellow beside me just got to sleep. Been trying since spring.
 
 Given: **Errors Excepted** (ring). *A clerk's seal. He set it under eleven thousand men, and was out by one.*  
-On the tablecloth: "Saturdays. Nobody would notice that I was missing."  
-From now on: It is a very long list. I had not thought it would be so long.  
-In the book: *Private Tibbs stands in the margin of a very long list. For his sake eleven thousand dead have got up to be counted. It took until morning.*
+On the tablecloth: "Saturdays. Nobody would miss me then."  
+From now on: That list goes on for ever. And every one had somebody at home.  
+In the book: *I squeezed Tibbs into the margin to spare Gant. The army woke eleven thousand dead to check the count.*
 
 ## Dear Ned
 
@@ -391,44 +391,44 @@ In the book: *Private Tibbs stands in the margin of a very long list. For his sa
 
 <sub>A chaplain has written home for a dead corporal for so long that he has promised to come home; now he sends the truth, by you.  Leaves: one is happy for two people who are lying to each other, or sorry for two who have stopped.  The end of a love story that has only just begun. (After m_varley.) True: the widow he confesses to is dead as well, and the woman who reads it has to decide what Joan would say.  Believed: a wife will hear today that she has been a widow for years. One line of what he says afterwards is only heard by whoever has been in No King's Land since Tam Fallow's three words were answered (long, l_over).</sub>
 
-**Father Ezra Orme:** I keep six faiths, a day for each. On the seventh I write letters.  
-**Father Ezra Orme:** My corporal could not write. He died, and I have gone on for him.  
-**Father Ezra Orme:** She writes back so well. Last month I told her I was coming home.  
-**Father Ezra Orme:** This is the truth. Take it from me, before I burn it again.
+**Father Ezra Orme:** Six faiths to tend, one for each day. On the seventh I write letters.  
+**Father Ezra Orme:** I wrote Ned Varley's for him. When he died I couldn't bring myself to stop.  
+**Father Ezra Orme:** His Joan writes such lovely replies. I even promised her I'd come home.  
+**Father Ezra Orme:** Here's the truth. Deliver it before I burn the bloody thing again.
 
-**[ I will take it to her. ]** or [ Burn it, Father. ]
+**[ I'll get this to Muriel. ]** or [ Burn it if you like. ]
 
-1. **Hand over**: Take it to where Joan's letters go (at Herrington Hollow; the chaplain's letter)
-   **Muriel Pollard:** That is his hand. Give it here.  
-   **Muriel Pollard:** A chaplain! He told me once that he had milked the hen.  
-   **Muriel Pollard:** He is sorry for a page and a half. He begs Joan's pardon.  
-   **Muriel Pollard:** Go and kill something. Joan wants an evening.
-2. **Kill**: Kill something, for Joan: {n} of {of} (at No King's Land; 12 of them)
-3. **A choice**: Go back to Muriel Pollard (at Herrington Hollow)
-   **Muriel Pollard:** I have written two. I have not been to bed.
-   - **[ There is no hurry, Ned ]** Joan stays alive, and so does he. They go on, a page a week. *(what the hero does alone)*
-      1. **A letter**: Joan has answered (at The Camp of the Broken Banner)
-         > Dear Ned. I have had a letter from some chaplain, who says that you are dead. I do not know where they find these people. The roof has been seen to. The hen sits on it. You ask when you should come. There is no hurry. Only write and say why you are late, you were always so good at that. Your Joan.  
+1. **Hand over**: Bring Orme's letter to Muriel in the Hollow (at Herrington Hollow; the chaplain's letter)
+   **Muriel Pollard:** That's Ned's writing! Let me see.  
+   **Muriel Pollard:** A chaplain? This man once told me he'd milked a hen.  
+   **Muriel Pollard:** A page and a half begging Joan's pardon. Poor soul.  
+   **Muriel Pollard:** Clear the road through No King's Land. I need tonight to think.
+2. **Kill**: Kill foes in No King's Land {n}/{of} (at No King's Land; 12 of them)
+3. **A choice**: Return to Muriel in the Hollow (at Herrington Hollow)
+   **Muriel Pollard:** I wrote two replies. Didn't sleep a wink. Which do we send?
+   - **[ There is no hurry, Ned ]** Keep writing as the Varleys. They'll have a letter each week. *(what the hero does alone)*
+      1. **A letter**: Read Joan's letter at the Banner (at The Camp of the Broken Banner)
+         > Dear Ned, a chaplain writes to say you're dead. I do wish they'd check these things first. I've had the roof mended. The hen's up there again. As for coming home, take your time. Just write and tell me why you're late. Those are my favourite letters. Your Joan.  
          > *Joan Varley*
-   - **[ Joan is dead. I am Muriel ]** It is the truth, for once. He will lose a wife by it.
-      1. **A letter**: Somebody has answered (at The Camp of the Broken Banner)
-         > Dear Father. Joan Varley died seven years ago, of a cough. I read and write for people. You have been married to me. I made up the roof. The hen was real, but she is dead as well. I do not do poems. Muriel Pollard.  
+   - **[ Joan is dead. I am Muriel ]** Let Orme learn who has really been answering him.
+      1. **A letter**: Read Muriel's letter at the Banner (at The Camp of the Broken Banner)
+         > Dear Father, Joan Varley died of a cough seven years ago. I'm the woman who wrote for her. One way and another you've spent seven years married to me. I invented the roof. The hen was quite real and is also dead. I charge fourpence a letter. Consider us even. Muriel Pollard.  
          > *Muriel Pollard*
-     at the end: **Father Ezra Orme:** Seven years I have been faithful to that woman. She was somebody else.  
-     at the end: **YOU:** So was Ned.  
-     at the end: **Father Ezra Orme:** Yes. How does one begin a letter to a stranger?
-     afterwards: Ned and Joan Varley are dead, and have at last been told. Father Orme has written to Muriel Pollard four times, and burnt it. The fifth is mostly about the hen.
+     at the end: **Father Ezra Orme:** Seven years I've been faithful to a woman who wasn't Joan.  
+     at the end: **YOU:** She was writing to a man who wasn't Ned.  
+     at the end: **Father Ezra Orme:** Well, then. How does one address a stranger after seven years?
+     afterwards: Muriel signed her own name. Father Orme has burned four replies so far. Most of the fifth is about the hen.
      on the tablecloth: "Six days. On the seventh I sit in front of a sheet of paper."
 
 **The end** (back with Father Ezra Orme)  
-**Father Ezra Orme:** I have read it to all six faiths. Not one of them objects.  
-**Father Ezra Orme:** How do I begin?  
-**YOU:** Dear Joan.
+**Father Ezra Orme:** Consulted all six faiths. No objections to keeping a dead man in ink.  
+**Father Ezra Orme:** Remind me how to begin?  
+**YOU:** Start with "Dear Joan."
 
 Given: **A Quarrel About a Hen** (offhand). *Seven years of letters, tied up with wool. She does not do poems. There is one in here.*  
-On the tablecloth: "Six days. On the seventh I write to my wife."  
-From now on: I still think about that hen. I was so sure about that hen. / I spelt three words for Tam Fallow. They were answered. He is dead.  
-In the book: *Father Orme goes on writing as Ned, and Muriel Pollard goes on answering as Joan. The hen is well.*
+On the tablecloth: "Six days a week. On the seventh I write to my wife."  
+From now on: Still wondering about that hen. She sounded so convincing. / **Father Ezra Orme:** I wrote Tam Fallow's last request for him. His answer came. Tam's gone. *(only with l_over)*  
+In the book: *Muriel and Father Orme still write as Joan and Ned. In their letters even the hen is alive and well.*
 
 ## Five in the Morning
 
@@ -436,43 +436,43 @@ In the book: *Father Orme goes on writing as Ned, and Muriel Pollard goes on ans
 
 <sub>In a camp full of deserters somebody stands in the rain at five and calls the roll. They want him stopped, kindly; they have tried throwing things.  Leaves: one stands up straight, alone in one's kitchen.  A bitter comedy that turns over in its sleep. The roll itself is closed to jokes. (After m_relief.) True: he reads out the garrison whose place he took, because somebody ought to notice who is absent.  Believed: he is calling them. Twenty-one lines on either way: the roll is the scene, and it needs its six. Four hundred men, the same four hundred as in the Hollow (h_regret).</sub>
 
-**Cyril Twill:** Hold that end. No, the side that used to be the outside.  
-**Cyril Twill:** Everybody in this camp is a deserter. We hate to hear names read out.  
-**Cyril Twill:** Now at five a lad stands in the rain and calls the roll.  
-**Cyril Twill:** Go and stop him. Nicely. We have thrown boots, and a full pot. He ducks.
+**Cyril Twill:** Hold the seam flat. That's it. Now, about this morning racket.  
+**Cyril Twill:** We're deserters here. Last thing we want is somebody calling the roll.  
+**Cyril Twill:** Every morning at five that lad stands out in the rain reading names.  
+**Cyril Twill:** Ask him nicely to stop. We've tried boots. Bastard ducks.
 
-**[ I will get up at five. ]** or [ Let him shout. ]
+**[ I'll speak to him at five. ]** or [ He'll tire himself out. ]
 
-1. **Stay**: Stand with him at five (17 seconds)
-   **Sim Colley:** One. Abbot.  
-   **Sim Colley:** Then I leave a gap. It is only manners.  
-   **YOU:** They have gone, Colley.  
-   **Sim Colley:** I know they are absent. Somebody ought to notice.
+1. **Stay**: Join Sim Colley for roll call (17 seconds)
+   **Sim Colley:** First name. Abbot!  
+   **Sim Colley:** I give each man time to answer. Common courtesy.  
+   **YOU:** The garrison's gone, Sim.  
+   **Sim Colley:** I know. Somebody ought to notice they're missing.
 2. **A choice**
-   - **[ Say: here ]** You are not Abbot. He knows that, and he will write it down. *(what the hero does alone)*
-     **Sim Colley:** Present. Thank you. That is one.
-   - **[ Leave the gap ]** Abbot is dead. Nobody ought to answer for him.
-     **Sim Colley:** Yes. That is how he sounds.  
-     *From one of the tents, very low, somebody says: here.*
-3. **Hand over**: Take the roll to the tailor (the roll)
-   **Cyril Twill:** Four hundred. That is a great deal of list for one voice.  
-   **Cyril Twill:** Leave it here. I will share them out.
-4. **Overhear**: Five in the morning, again
-   **Sim Colley:** One. Abbot.  
-   **Cyril Twill:** Here.  
-   **Sim Colley:** Two. Ames?  
-   **Horace Trapnell:** Present. Somebody watch the pot.  
-   **Sim Colley:** Three hundred and eighty. Varley.  
-   **Father Ezra Orme:** Here. Yes. Here.
+   - **[ Say: here ]** Stand in for a soldier you've never met. *(what the hero does alone)*
+     **Sim Colley:** Abbot present! Thank you. That's one accounted for.
+   - **[ Leave the gap ]** Let the dead man's place stay empty.
+     **Sim Colley:** That's the sound I usually get.  
+     *A sleepy voice from a tent mutters, "Here."*
+3. **Hand over**: Bring the roll to Cyril Twill (the roll)
+   **Cyril Twill:** Four hundred names? Hell of a strain on one throat.  
+   **Cyril Twill:** Leave that with me. We'll split the names between us.
+4. **Overhear**: Listen to the next morning's roll call
+   **Sim Colley:** Number one. Abbot!  
+   **Cyril Twill:** Here, lad.  
+   **Sim Colley:** Two. Ames!  
+   **Horace Trapnell:** Present! Somebody stir the stew for me.  
+   **Sim Colley:** Three hundred and eighty. Varley!  
+   **Father Ezra Orme:** Here. Ned Varley is here.
 
 **The end** (back with Cyril Twill)  
-**Cyril Twill:** There are more names than there are of us. I was four people.  
-**Cyril Twill:** One of mine was a swine, by all accounts. I said here.
+**Cyril Twill:** I answered to four names before breakfast.  
+**Cyril Twill:** One of them was apparently a right bastard. Said "here" anyway.
 
 Given: **Present, More or Less** (helm). *A forage cap, turned once. It has answered to four names, and none of them was under it.*  
-On the tablecloth: "After dark. By then I can be on either side."  
-From now on: I have to be up at five. I am three men and a corporal.  
-In the book: *At five they call the garrison. Four hundred men answer, in some two hundred voices.*
+On the tablecloth: "After dark. I can be on either side by then."  
+From now on: Five sharp tomorrow. I'm three privates and a corporal.  
+In the book: *The whole camp takes roll with Sim now. Four hundred men answer to their names in two hundred voices.*
 
 ## Won and Lost
 
@@ -480,47 +480,47 @@ In the book: *At five they call the garrison. Four hundred men answer, in some t
 
 <sub>Two dead captains play cards for a prisoner every night, and nobody ever wins him twice running. A gambler wants to know which of them cheats, and then they deal the hero in.  Leaves: a smile with something behind it.  A card trick. The end of Sim Colley's road. (After m_five.) True: both cheat, and both in order to lose, for whoever wins has to have the man shot, and the war goes on.  Believed: they are fighting over a man.</sub>
 
-**Ferrers Dashwood:** Walk slowly. I owe the man behind you. And the one in front.  
-**Ferrers Dashwood:** Two dead captains play cards every night for a prisoner. I bet on it.  
-**Ferrers Dashwood:** Neither of them has ever won him twice running. That is not luck.  
-**Ferrers Dashwood:** One of them cheats. Find out which, before I lose the other ear.
+**Ferrers Dashwood:** Stand close. Both those men behind you want their money back.  
+**Ferrers Dashwood:** I bet on two dead captains playing cards for a prisoner.  
+**Ferrers Dashwood:** Neither ever wins twice running. Four thousand hands. Someone's cheating.  
+**Ferrers Dashwood:** Find out who before I lose my other ear.
 
-**[ I will watch the game. ]** or [ Pay your debts. ]
+**[ I'll watch them play. ]** or [ Try paying your debts. ]
 
-1. **Go and see**: Find the prisoner (at No King's Land)
-   **Lieutenant Lancelot Fenn:** Do not untie me. They are very particular about the knot.  
-   **Lieutenant Lancelot Fenn:** I have been won four thousand times. I was never popular before.  
-   **Lieutenant Lancelot Fenn:** Get down behind the dead horse. They begin when it is dark.
-2. **Overhear**: Watch the game from behind the horse (at No King's Land)
-   **Captain Merridew:** You had the queen. You have dropped her under the table.  
-   **Captain Sarn:** So I have. You are sitting on two kings.  
-   **Captain Merridew:** If one of us were to win, that would be the end of it.  
-   **Captain Sarn:** And then one of us would have to shoot him.  
-   **Captain Merridew:** Your deal.
+1. **Go and see**: Find Lieutenant Fenn in No King's Land (at No King's Land)
+   **Lieutenant Lancelot Fenn:** Leave the ropes on. They're very particular about the knot.  
+   **Lieutenant Lancelot Fenn:** Four thousand games for me. Never felt so popular.  
+   **Lieutenant Lancelot Fenn:** Hide behind the dead horse. They deal at dusk.
+2. **Overhear**: Watch the captains from behind the horse (at No King's Land)
+   **Captain Merridew:** I saw that queen slide under the table.  
+   **Captain Sarn:** And I saw you sit on two kings.  
+   **Captain Merridew:** Two wins running ends the truce. One win if it's a stranger.  
+   **Captain Sarn:** Winner shoots the prisoner. Loser opens fire on the winner.  
+   **Captain Merridew:** Your deal, then.
 3. **A choice** (at No King's Land)
-   **Lieutenant Lancelot Fenn:** You heard them. Do not tell them that I can hear.  
-   *They have dealt you in. You are holding the queen.*
-   - **[ Drop her under the table ]** Nobody wins. He stays tied to his chair, and alive. *(what the hero does alone)*
-      1. **Go and see**: Somebody is coming over with a kettle (at No King's Land)
-         **Sim Colley:** I am the relief. Mondays and Fridays.  
-         **Lieutenant Lancelot Fenn:** Scratch your nose now. Afterwards it is too late.  
-         **Lieutenant Lancelot Fenn:** Tighter than that. It must not look as if we liked it.
-   - **[ Play the queen ]** You win him, and he goes home. Then they have only the war left.
-      1. **A named foe**: You have won. They take it badly (at No King's Land; Merridew and Sarn, "Four Thousand Games": a Levy of the Dead, who is two)
-         *(rises)* Four thousand games I have lost! Four THOUSAND! I was so good at it!
-         *(falls)* Your deal.
-     at the end: **Ferrers Dashwood:** You won him? With one card? I had both ears on a draw.  
-     at the end: **Ferrers Dashwood:** He went home. Somebody else was in his bed. He wants his chair back.
-     afterwards: Lieutenant Fenn has been won for good. In No King's Land the two lines have begun to shoot again, and nobody remembers who dealt.
+   **Lieutenant Lancelot Fenn:** Please don't let on that I know what they're doing.  
+   *The captains deal you in. The queen lands in your hand.*
+   - **[ Drop her under the table ]** Keep the truce alive. Fenn stays tied to his chair. *(what the hero does alone)*
+      1. **Go and see**: Meet Sim, the prisoner's relief (at No King's Land)
+         **Sim Colley:** I'm here to relieve the prisoner. Mondays and Fridays now.  
+         **Lieutenant Lancelot Fenn:** Scratch your nose first, Colley. Bloody agony if you forget.  
+         **Lieutenant Lancelot Fenn:** Pull the knots tighter. We mustn't look like we enjoy this.
+   - **[ Play the queen ]** Free Fenn. The captains will fight and the armies will start shooting.
+      1. **A named foe**: Defeat the two captains to free Fenn (at No King's Land; Merridew and Sarn, "Four Thousand Games": a Levy of the Dead, who is two)
+         *(rises)* Four thousand games I threw away! I used to be bloody good at cards!
+         *(falls)* Cut the deck...
+     at the end: **Ferrers Dashwood:** One card? I had my good ear on a draw!  
+     at the end: **Ferrers Dashwood:** Fenn went home. Found a stranger in his bed. Wants the chair back.
+     afterwards: I won Fenn his freedom. With the game over, the armies in No King's Land opened fire again.
      on the tablecloth: "Evenings. There is nothing left to bet on."
 
 **The end**  
-**Ferrers Dashwood:** Both to lose? Then nobody can ever win. I have bet the other ear.
+**Ferrers Dashwood:** Both cheating to lose? I've just bet the other ear on a winner!
 
 Given: **Queen, Much Trodden On** (offhand). *A playing card with a boot print on it. In every one of four thousand games she would have ended it.*  
-On the tablecloth: "Fridays as well. I do not have to be told when it stops." (Sim Colley)  
-From now on: I have a new wager. It is which of my creditors dies first.  
-In the book: *The game goes on. The prisoner has Mondays and Fridays to himself, and does not know what to do with them.*
+On the tablecloth: "Fridays too. I know when to stop." (Sim Colley)  
+From now on: Taking bets on which of my creditors drops dead first.  
+In the book: *The captains keep playing to spare Fenn. Sim takes the chair twice a week so Fenn can stretch his legs.*
 
 ## All of an Egg
 
@@ -528,32 +528,32 @@ In the book: *The game goes on. The prisoner has Mondays and Fridays to himself,
 
 <sub>A taster has dined with kings for forty years, one forkful of everything, and would like to have a whole egg.  Leaves: hunger, and affection.  A small meal, and how long it takes until one knows. True: he can eat it; what he cannot do is sit there afterwards by himself.  Believed: it is about an egg.</sub>
 
-**Gervase Capon:** Do not shake hands. I am between poisons.  
-**Gervase Capon:** Forty years I have tasted for kings. One forkful, and they take it away.  
-**Gervase Capon:** I have never had the rest of anything.  
-**Gervase Capon:** There is a hen in the yard. Could I have an egg? All of it?
+**Gervase Capon:** Don't shake my hand. I'm between poisons.  
+**Gervase Capon:** Forty years tasting royal dinners. One bite, then they whisk the plate away.  
+**Gervase Capon:** Just once I'd like to finish a meal.  
+**Gervase Capon:** There's a hen out back. Bring an egg? Stay while I eat it?
 
-**[ One egg. ]** or [ Eat what you are given. ]
+**[ I'll get you a whole egg. ]** or [ Eat what they gave you. ]
 
-1. **Carry**: An egg, in one piece (An egg: do not break it)
-   *(setting out)* *Brown, with a feather on it. It is still warm.*
-   *(when it is hit)* *It has a crack. It has not gone through.*
-   *(arrived)* *He has laid a napkin. He has been ready for some time.*
-2. **Stay**: Sit with him while he eats it (21 seconds)
-   **Gervase Capon:** So it goes on, after the first bite. I had wondered.  
-   **Gervase Capon:** Now we wait. A quarter of an hour. Then we know if I die.  
-   **Gervase Capon:** They always went and stood by the door for this part.  
-   **YOU:** It was only an egg.  
-   **Gervase Capon:** They were all only something.
+1. **Carry**: Carry the egg back without cracking it (An egg: do not break it)
+   *(setting out)* *A brown egg, still warm. One feather sticks to it.*
+   *(when it is hit)* *A hairline crack. Nothing leaking yet.*
+   *(arrived)* *He's been waiting with his napkin tucked under his chin.*
+2. **Stay**: Stay beside Gervase while he eats (21 seconds)
+   **Gervase Capon:** So that's what a second bite tastes like.  
+   **Gervase Capon:** Now we give it fifteen minutes. That's usually when the screaming starts.  
+   **Gervase Capon:** Everybody else stands by the door about now.  
+   **YOU:** I'm staying. It was just an egg.  
+   **Gervase Capon:** They were all just something.
 
 **The end**  
-**Gervase Capon:** Well. It seems that I have had an egg.  
-**Gervase Capon:** Is it true that soup has a bottom?
+**Gervase Capon:** A whole egg. And company afterwards. Thank you.  
+**Gervase Capon:** Tell me, is it true there's a bottom to a bowl of soup?
 
 Given: **The Rest of It** (amulet). *A silver egg spoon on a chain. In forty years it had never gone in twice.*  
-On the tablecloth: "After meals. I have to wait in any case."  
-From now on: I have been poisoned twenty-three times. The duck I would have again.  
-In the book: *Gervase Capon walked to the Broken Banner, and got to the bottom of a bowl. There was a carrot.*
+On the tablecloth: "After meals, while I'm waiting."  
+From now on: Twenty-three poisonings. I'd still have the duck again.  
+In the book: *Gervase finished an egg and lived. In the Broken Banner he reached the bottom of his first bowl of soup.*
 
 ## No News
 
@@ -561,29 +561,29 @@ In the book: *Gervase Capon walked to the Broken Banner, and got to the bottom o
 
 <sub>Three women have chalked the same two words on the same board for ninety years, and the last of them would like to write something else, once.  Leaves: one tiptoes away.  The largest victory of the war, and what becomes of it.  Funny, until one thinks about it. True: when there is news she cannot bring herself to write it, for they have beans in the ground out there.  Believed: she wants news. For the builder: a lair, `noon_field`. The besiegers have thrown something dead over the wall every noon for ninety years, and all of it came down in one place. By now it is getting up together. Its mouth stands at Ironcrown, behind the ridge. What it is that they throw is not said here: that belongs to whoever builds it.</sub>
 
-**Phoebe Ledward:** Day 32,874. No news.  
-**Phoebe Ledward:** My grandmother wrote that. My mother wrote that. I have her chalk.  
-**Phoebe Ledward:** Once, before I die, I should like to write something else.  
-**Phoebe Ledward:** You look like somebody to whom things happen. Could you do something?
+**Phoebe Ledward:** Day 32,874 of the siege. Still no news.  
+**Phoebe Ledward:** Grandmother wrote that. Mother wrote it. I'm using the same damned chalk.  
+**Phoebe Ledward:** I'd like to write something worth reading before I die.  
+**Phoebe Ledward:** Find out what's landing in the yard at noon. Start there.
 
-**[ I will see what I can do. ]** or [ Nothing comes to mind. ]
+**[ I'll check the yard. ]** or [ I've got nothing for you. ]
 
-1. **A lair**: Do something: see where it comes down (at Ironcrown Castle; noon_field)
-   **Phoebe Ledward:** They throw something dead over at noon. My uncle looked up. Shut coffin.
-   **Phoebe Ledward:** A yard full of the dead got up? That is not news. That is noon.
-2. **The guardian**: Do something larger, at the Old Keep (at The Endless Siege)
-   *The guns stop. One can hear hens.*
+1. **A lair**: Clear the Yard Where They Land (at Ironcrown Castle; noon_field)
+   **Phoebe Ledward:** They sling corpses over at noon. Uncle looked up once. Closed coffin.
+   **Phoebe Ledward:** The whole yard got up? That's a regular noon. Try the Old Keep.
+2. **The guardian**: Defeat the Lord of the Endless Siege (at The Endless Siege)
+   *The guns fall silent. Hens cluck beyond the walls.*
 
 **The end** (back with Phoebe Ledward)  
-**YOU:** The siege is over.  
-**Phoebe Ledward:** Ninety years, and you did it before dinner.  
-**Phoebe Ledward:** They have beans in the ground out there. There is a wedding on Saturday.  
-*She takes the chalk. Day 32,875. No news.*
+**YOU:** It's over. The siege is broken.  
+**Phoebe Ledward:** Ninety years. You ended it before dinner.  
+**Phoebe Ledward:** If I tell them, they'll march us out. We've got crops. A wedding Saturday.  
+*She writes "Day 32,875. No news."*
 
 Given: **A Stub of Chalk** (offhand). *Three women have written the same two words with it. There is enough left for about one more.*  
-On the tablecloth: "Mornings. By noon one has to be indoors."  
-From now on: No news. It is a great responsibility.  
-In the book: *The longest siege in the world has been over for some time. Phoebe Ledward will mention it when the beans are in.*
+On the tablecloth: "Mornings. Best be indoors by noon."  
+From now on: After the beans come in. I might tell them then.  
+In the book: *I ended the siege. Phoebe's keeping quiet so the garrison can harvest its beans and make it to Saturday's wedding.*
 
 ## Not Good at Hands
 
@@ -591,30 +591,30 @@ In the book: *The longest siege in the world has been over for some time. Phoebe
 
 <sub>A painter keeps two kings standing hand in hand because he cannot get the hands right, and asks for some to look at.  Leaves: one looks at one's own right hand.  A lie that holds up better than a treaty. True: he paints perfect hands every day, and wipes them off, for as long as they stand like that neither can sign the order for war.  Believed: he is a poor painter with vain sitters.</sub>
 
-**Lucas Umber:** You are in my light. Behind you two kings are shaking hands.  
-**Lucas Umber:** They have to keep still until I have done. It was to be an afternoon.  
-**Lucas Umber:** I am not good at hands. I was never good at hands.  
-**Lucas Umber:** If I had some to look at. They lie about, unused. Rights, if possible.
+**Lucas Umber:** Out of my light. I'm painting those two kings shaking hands.  
+**Lucas Umber:** They're sworn to hold that pose till I finish. Supposed to take an afternoon.  
+**Lucas Umber:** Can't get their hands right. Never could paint fingers.  
+**Lucas Umber:** Bring me a few off the field to study. Right hands, preferably.
 
-**[ I will bring you some. ]** or [ Paint gloves. ]
+**[ I'll lend you a hand. ]** or [ Put gloves on them. ]
 
-1. **Take from the fallen**: Right hands, in fair condition: {n} of {of} (3 of them; a good right hand)
-   *They drip. One of them is still holding on to your sleeve.*
-2. **Stay**: Watch him paint them (21 seconds)
-   **Lucas Umber:** This one is a left. And this one is a foot. Never mind.  
-   *He never looks at any of them. He paints both hands in an hour.*  
-   *They are the best you have ever seen. Then he takes the rag, and wipes.*  
-   **Lucas Umber:** While they hold hands, neither can sign the order for war.
+1. **Take from the fallen**: Collect right hands from the fallen {n}/{of} (3 of them; a good right hand)
+   *A bloody handful. One still has a death grip on your sleeve.*
+2. **Stay**: Watch Lucas paint the handshake (21 seconds)
+   **Lucas Umber:** That's a left. That's a foot. Fine, I'll manage.  
+   *He paints a flawless handshake without once looking at your examples.*  
+   *One sweep of a damp rag and the hands disappear.*  
+   **Lucas Umber:** Long as they're holding hands, neither can sign an order for war.
 
 **The end**  
-**Lucas Umber:** They will stop you at the gate, and ask how far I have got.  
-**YOU:** The thumb is wrong.  
-**Lucas Umber:** Is it? So it is. I shall have to begin again.
+**Lucas Umber:** The guards will ask you what's taking so long. What'll you tell them?  
+**YOU:** The thumb's all wrong.  
+**Lucas Umber:** Damn. Better start from scratch tomorrow.
 
 Given: **Two Hands, Nearly Finished** (gloves). *Cut from a canvas and sewn up the sides. They are perfect. He made you promise to say that they are not.*  
-On the tablecloth: "Daylight. I could not say how long. Hands take what they take."  
-From now on: The left one died in the spring. He holds the pose much better now.  
-In the book: *The picture is very nearly finished. Lucas Umber has been heard to say that it is the thumb.*
+On the tablecloth: "Daylight. Can't say how long each hand'll take."  
+From now on: Left one's been dead since spring. Holds lovely and still now.  
+In the book: *Lucas wipes out the perfect handshake every day. Two kings keep posing instead of signing their orders for war.*
 
 ## He Did Not Wave
 
@@ -622,36 +622,36 @@ In the book: *The picture is very nearly finished. Lucas Umber has been heard to
 
 <sub>Every time two enemy trains pass, he holds up one letter for her; today his hand was up, and he did not wave.  Leaves: one puts one's hand up, to see how it would look. A terrible one, and closed to jokes from the bridge on.  A love story with a fuse in it. True: the sentence is a warning, the bridge is mined, and they have killed him for telling her and tied his arm up at the window.  Believed: it will be a proposal.</sub>
 
-*A slate by the rails, with one chalk letter on it, very large: P.*  
-*On the back: for M., on the other engine.*  
-**YOU:** M. will be waiting for it.
+*A discarded slate by the rails bears one huge chalk letter. P.*  
+*On the back, "For M. on the other engine."*  
+**YOU:** Somebody on that train's expecting a message.
 
-**[ Take it to the other engine. ]** or [ Leave it lie. ]
+**[ Deliver the slate to M. ]** or [ Leave the slate here. ]
 
-1. **Hand over**: Find M., on the armoured train (at Saint Vey's Crossing; the slate)
-   **Maud Tranter:** That is his! He drives the other train. One letter each time we pass.  
-   **Maud Tranter:** Six years. So far I have: WHEN I STOP WAVING.  
-   **Maud Tranter:** Today his hand was up, and he did not wave. Are there any more?
-2. **Find**: Slates along the line: {n} of {of} (at Saint Vey's Crossing; 3 of them)
-   *An S, chalked in a hurry.*  
-   *A T. There is a red thumb on the corner.*  
-   *An O. It was thrown hard, and has broken across.*
-   **Maud Tranter:** S, T, O, and yours is the P. When I stop waving, stop.
-3. **Hold the place**: Hold the brake (at Saint Vey's Crossing; 40 seconds)
-   **Maud Tranter:** She does not stop in under a mile. Lean on it.  
-   **Maud Tranter:** Somebody is out on the bridge with a lamp. He is not one of ours.  
-   **Maud Tranter:** There. That is a fuse, by my boot. The whole bridge is mined.
+1. **Hand over**: Bring the slate to Maud Tranter (at Saint Vey's Crossing; the slate)
+   **Maud Tranter:** His handwriting! The other driver shows me one letter each time we pass.  
+   **Maud Tranter:** Six years spelling out WHEN I STOP WAVING.  
+   **Maud Tranter:** Today just his hand was flapping. Check the track for the missing slates!
+2. **Find**: Recover the missing letters {n}/{of} (at Saint Vey's Crossing; 3 of them)
+   *An S scrawled in a hurry.*  
+   *A T beside a bloody thumbprint.*  
+   *The O is split down the middle. Thrown from a moving train.*
+   **Maud Tranter:** S, T, O, then your P. WHEN I STOP WAVING, STOP.
+3. **Hold the place**: Guard the brake until the train stops (at Saint Vey's Crossing; 40 seconds)
+   **Maud Tranter:** Lean into it! She takes a mile to stop!  
+   **Maud Tranter:** Lantern on the bridge. That man's wearing enemy colours.  
+   **Maud Tranter:** Fuse right under my boot. They've mined the bridge!
 
 **The end**  
-*His engine goes by at a walk. His arm is up. It is tied.*  
-*The rest of him has been dead since this morning.*  
-**Maud Tranter:** So that is what he looks like.  
-**Maud Tranter:** They did not know that he does it from the elbow.
+*His train crawls past. A rope holds his arm up at the window.*  
+*They killed him this morning and rigged his hand to wave.*  
+**Maud Tranter:** First good look I ever got at his face.  
+**Maud Tranter:** They didn't know he always waved from the elbow.
 
-Given: **From the Elbow** (gloves). *A driver's gauntlets. The left one is bleached by the sun. She held it out of a window every day for six years.*  
-On the tablecloth: "Between trains. There is more between than there was." (Maud Tranter)  
-From now on: They have put another man on his engine. He does not wave. I do.  
-In the book: *Maud Tranter stopped a boot's length short. She waves whenever the other train goes by. She never got as far as asking his name.*
+Given: **From the Elbow** (gloves). *Maud's left glove is almost white. Six years of waving every day from the cab.*  
+On the tablecloth: "Evenings, barring a late train." (Maud Tranter)  
+From now on: **Maud Tranter:** New driver's taken over. Doesn't wave. I still do.  
+In the book: *The driver's warning stopped Maud short of a mined bridge. She still waves to a man whose name she never learnt.*
 
 ## Four Breaths More
 
@@ -659,33 +659,33 @@ In the book: *Maud Tranter stopped a boot's length short. She waves whenever the
 
 <sub>Cinderhold falls every night at ten, always just before Linnet Shaw can answer him; she needs four breaths more.  Leaves: one is glad, and then one reads what is engraved in the ring.  A love story under a falling tower. A good one, with one cold thing in it. True: he asks late on purpose, so as not to hear it. And it was he who wrote away to have that evening once again.  Believed: they have no luck.</sub>
 
-**Linnet Shaw:** Sit, if you like. The tower comes down at ten.  
-**Linnet Shaw:** Every night at supper Clement asks me to marry him, and then the wall goes.  
-**Linnet Shaw:** It is years now. I have never once got as far as the answer.  
-**Linnet Shaw:** I need four breaths more. Could you keep them off the gate?
+**Linnet Shaw:** Sit down. Tower falls at ten. Same as every night.  
+**Linnet Shaw:** Every time we sit down to supper Clement asks me to marry him.  
+**Linnet Shaw:** Then the wall comes down before I can answer. Years of this.  
+**Linnet Shaw:** Hold the gate four breaths longer. I want him to hear me.
 
-**[ I will hold the gate. ]** or [ You could write it down. ]
+**[ I'll buy you four breaths. ]** or [ Write him a note. ]
 
-1. **Hold the place**: Hold the gate until she has answered (45 seconds)
-   **Linnet Shaw:** He has got up. He always knocks the salt over first.  
-   **Linnet Shaw:** He is going round by the window. He is in no hurry at all.  
-   **Linnet Shaw:** He has seen that you are still there. He has turned quite white.
-2. **Overhear**: Supper, four breaths longer
-   **Clement Ashby:** Linnet, will you. That is. The tower ought to have come down.  
-   **Linnet Shaw:** It is late tonight. Go on.  
-   **Clement Ashby:** I always ask just before. So that I need not hear it.  
-   **Linnet Shaw:** I know. I can tell the time.  
-   **Linnet Shaw:** Ask me earlier.
-3. **Let time pass**: Let them have an evening (1 places finished elsewhere)
+1. **Hold the place**: Hold the gate past ten (45 seconds)
+   **Linnet Shaw:** He's getting up. Watch him knock over the salt.  
+   **Linnet Shaw:** There he goes, taking the long way round the table.  
+   **Linnet Shaw:** He's seen you still holding the gate. White as a bloody sheet.
+2. **Overhear**: Listen to Clement's proposal
+   **Clement Ashby:** Linnet, will you... Hang on. The tower should be falling.  
+   **Linnet Shaw:** It's running late tonight. Finish the question.  
+   **Clement Ashby:** I wait till the last second so I won't have to hear you say no.  
+   **Linnet Shaw:** I know. I've got a clock too.  
+   **Linnet Shaw:** Ask me earlier next time.
+3. **Let time pass**: Clear one place for their next supper (1 places finished elsewhere)
 
 **The end**  
-**Linnet Shaw:** Tonight he asked before the soup.  
-**Linnet Shaw:** I have said that I shall think about it. We have until ten.
+**Linnet Shaw:** He asked before the soup tonight.  
+**Linnet Shaw:** Told him I'd think about it. We've got till ten.
 
 Given: **As Often as You Like** (ring). *He had written away to have that one evening over again. The answer is engraved inside: As often as you like. V.*  
-On the tablecloth: "Evenings, until ten. After that I am usually on fire."  
-From now on: We have chosen the curtains. They always catch first.  
-In the book: *Cinderhold still falls at ten. Clement Ashby asks at seven now, and they have the evening.*
+On the tablecloth: "Evenings till ten. After that I'm usually on fire."  
+From now on: We've picked curtains. They're always first to catch fire.  
+In the book: *Cinderhold falls every night at ten. Clement proposes at seven now so Linnet has time to answer.*
 
 ## A Good Place in Front
 
@@ -693,45 +693,45 @@ In the book: *Cinderhold still falls at ten. Clement Ashby asks at seven now, an
 
 <sub>An ensign has been chosen to stand in front tomorrow and hold the pen, and would like his boots to shine.  Leaves: one never wants to polish anything again. The worst of them, and there is not one hard word in it. The choice hurts. True: somebody will stand there. If he does not, his friend does, in his boots.  Believed: it is a very great day. It is the day before the first day of the war, and nobody in Solenne has any reason to think so. What is to be signed is not said: that belongs to the War Itself.</sub>
 
-*Boots outside a door, and a card: to be shined for tomorrow, please.*  
-**Ensign Percival Wyndham:** Oh, are you the boots? I am so sorry. I have been chosen, you see.  
-**Ensign Percival Wyndham:** There is a signing tomorrow, on the hill. I stand in front, with the pen.  
-**Ensign Percival Wyndham:** Mother is coming to look. Could you get them to shine?
+*An immaculate pair of boots. A card asks for one last polish before tomorrow.*  
+**Ensign Percival Wyndham:** Are you here about the boots? They've chosen me for the signing!  
+**Ensign Percival Wyndham:** Tomorrow on the hill I'll stand out front holding the pen.  
+**Ensign Percival Wyndham:** Mother's coming to watch. Could you make these shine for her?
 
-**[ I will shine them. ]** or [ Leave them as they are. ]
+**[ I'll polish them. ]** or [ They look fine to me. ]
 
-1. **Find**: Shine the boots
-   *They come up very well. One can see a whole face in the toe.*
+1. **Find**: Polish the boots for the signing
+   *You can see your face in the toecaps. They'll catch the sun for miles.*
 2. **A choice**
-   **Ensign Percival Wyndham:** Will I do? They say that one will see me from everywhere.
-   - **[ Tell him that he will do ]** He goes up the hill in the morning, in front. *(what the hero does alone)*
-     **Ensign Percival Wyndham:** Do you think so? I shall not sleep.
-      1. **Stay**: Look for him on the hill (at The Field of Standards; 17 seconds)
-         **Ensign Percival Wyndham:** There you are. Did you hear something, just now?  
-         **Ensign Percival Wyndham:** I have had to sit down. Is there anything on the boots?  
-         **YOU:** No. One can see them from everywhere.  
-         **Ensign Percival Wyndham:** Oh, good.
-     at the end: **Ensign Barney Crewe:** I have kept Percy some breakfast. They will be making a fuss of him.
-     afterwards: Ensign Wyndham had a good place, in front. He was the first thing that happened.
+   **Ensign Percival Wyndham:** How do I look? They say even the far ranks will see me.
+   - **[ Tell him that he will do ]** Percy will be standing in plain sight when the armies meet. *(what the hero does alone)*
+     **Ensign Percival Wyndham:** Really? Mother's going to be so proud!
+      1. **Stay**: Find Percy at the front of the field (at The Field of Standards; 17 seconds)
+         **Ensign Percival Wyndham:** What was that crack? Came from the far ranks.  
+         **Ensign Percival Wyndham:** Legs went out from under me. Are my boots all right?  
+         **YOU:** Still shining, Percy. Stay down.  
+         **Ensign Percival Wyndham:** Good. Mother'll spot them.
+     at the end: **Ensign Barney Crewe:** Saved Percy some breakfast. Reckon he's still up there signing things.
+     afterwards: Ensign Wyndham stood in front for the signing. The first shot of the battle hit him.
      on the tablecloth: "Mornings. I never mind."
-   - **[ Tell him to be ill tomorrow ]** Somebody has to hold the pen. He will ask a friend.
-     **Ensign Percival Wyndham:** Ill? But somebody has to. I could ask Barney. Barney never minds.
-      1. **Stay**: See who is standing in front (at The Field of Standards; 17 seconds)
-         **Ensign Barney Crewe:** Percy has a cold. I said I would. It is only for the morning.  
-         **Ensign Barney Crewe:** They are his boots. They pinch. What was that, just now?  
-         **YOU:** Sit down, Barney.  
-         **Ensign Barney Crewe:** I believe that I am sitting.
-     at the end: **Ensign Percival Wyndham:** I feel quite well now. Is Barney down yet? He has my boots.
-     afterwards: Ensign Wyndham had a cold that morning. His boots went without him.
+   - **[ Tell him to be ill tomorrow ]** Someone else will have to stand in his place. He'll ask a friend.
+     **Ensign Percival Wyndham:** Call in sick? I suppose Barney could go. Barney never minds.
+      1. **Stay**: Find Percy's replacement on the hill (at The Field of Standards; 17 seconds)
+         **Ensign Barney Crewe:** Percy's caught cold. I'm standing in. Just till lunch.  
+         **Ensign Barney Crewe:** Damn boots pinch. What was that crack? Why can't I feel my legs?  
+         **YOU:** Sit down, Barney. Easy.  
+         **Ensign Barney Crewe:** I thought I was sitting down.
+     at the end: **Ensign Percival Wyndham:** Feeling much better. Seen Barney? He's got my boots.
+     afterwards: Barney took Percy's place in the polished boots. The first shot of the battle hit him.
      on the tablecloth: "Mornings, in front. I owe somebody the front."
 
 **The end**  
-**Ensign Barney Crewe:** I have kept Percy some breakfast. They will be making a fuss of him.
+**Ensign Barney Crewe:** Saved Percy some breakfast. Reckon he's still up there signing things.
 
 Given: **For Tomorrow, Please** (boots). *One can see one's face in them. They have been up a hill, once. Nobody has walked down in them.*  
-On the tablecloth: "Mornings. I never mind." (Ensign Barney Crewe)  
-From now on: I have the bed by the window now. I never minded the other one. / Nobody has brought my boots back. I have not liked to ask.  
-In the book: *Ensign Wyndham had a good place, in front. He was the first thing that happened.*
+On the tablecloth: "Mornings would suit me." (Ensign Barney Crewe)  
+From now on: **Ensign Barney Crewe:** They moved me to the window bed. Percy used to have that one. *(only with m_percy_went)* / **Ensign Percival Wyndham:** Nobody's returned my boots. I can't quite bring myself to ask. *(only with m_barney_went)*  
+In the book: *Ensign Wyndham stood in front for the signing. The first shot of the battle hit him.*
 
 ## One Cart Wide
 
@@ -739,70 +739,70 @@ In the book: *Ensign Wyndham had a good place, in front. He was the first thing 
 
 <sub>Two carts met on an aqueduct one cart wide, twenty-two years ago, and both have right of way.  Leaves: a laugh, and then one counts the coffins.  A farce with a view. True: the bread was for a village that has starved while they argued, and now it is the coffins that are wanted there.  Believed: somebody has to give way, and then all will be well.</sub>
 
-**Enid Bessel:** I have right of way. It is in writing. Look, a seal.  
-**Enid Bessel:** So has he. That is what comes of having six kings.  
-**Enid Bessel:** Twenty-two years, nose to nose. This is my third mule. We ate the others.  
-**Enid Bessel:** Tell him to back. I am not speaking to him until noon.
+**Enid Bessel:** I've the right of way. King's seal, right there.  
+**Enid Bessel:** He's got one too. Trouble with having six bloody kings.  
+**Enid Bessel:** Twenty-two years nose to nose. Third mule. We ate the others.  
+**Enid Bessel:** Ask him to back up. I'm not speaking to him till noon.
 
-**[ I will speak to him. ]** or [ Go round him. ]
+**[ I'll speak to the carter. ]** or [ Take the long way round. ]
 
-1. **Go and see**: Speak to the other cart
-   **Eustace Bunce:** Back? I have bread for the village behind her. They are hungry.  
-   **Eustace Bunce:** Four of her coffins were empty when we met. People try to squeeze past.  
-   **YOU:** Change loads. Hitch the mules behind.  
-   **Eustace Bunce:** Behind. Well. Twenty-two years, and nobody thought of behind. Damn you.
-2. **Hold the place**: Cover them while they change loads (45 seconds)
-   **Eustace Bunce:** They can smell it! Dead for years, and they have brought plates!  
-   **Enid Bessel:** Not with the oak one! Hit him with the pine! The oak is sold!  
-   **Eustace Bunce:** He has bitten the loaf. The jaw has stayed in it.
-3. **Let time pass**: Let the bread arrive (1 places finished elsewhere)
+1. **Go and see**: Ask Eustace Bunce to back up
+   **Eustace Bunce:** I've bread for the village behind her. They'll be starving!  
+   **Eustace Bunce:** Those coffins were empty when we met. People keep trying to squeeze past.  
+   **YOU:** Swap loads. Hitch the mules to the back.  
+   **Eustace Bunce:** The back. Twenty-two bloody years and we never thought of that.
+2. **Hold the place**: Defend the carters as they swap loads (45 seconds)
+   **Eustace Bunce:** The dead can smell the bread! They've brought plates!  
+   **Enid Bessel:** Hit him with the pine coffin, you fool! The oak's already sold!  
+   **Eustace Bunce:** He bit the bread. His jaw's still in the loaf.
+3. **Let time pass**: Clear one place while the carts travel (1 places finished elsewhere)
 
 **The end**  
-**Enid Bessel:** I took them his bread. Nobody came to the door. Nobody at all.  
-**Eustace Bunce:** Then they will be wanting the coffins.  
-**Enid Bessel:** They will. I have right of way.  
-**Eustace Bunce:** So have I. Shall I put the kettle on?
+**Enid Bessel:** Took that bread to the village. Nobody came to a single door.  
+**Eustace Bunce:** They'll need the coffins now, then.  
+**Enid Bessel:** They will. Let me past. I have right of way.  
+**Eustace Bunce:** So do I. Tea? Could be a long wait.
 
 Given: **Right of Way** (ring). *A king's seal, on a ribbon. There were two of them, and both were in the right.*  
-On the tablecloth: "Afternoons. In the mornings I am not speaking to anybody."  
-From now on: They have his bread in Phobos now. One roll killed a guard. They want more.  
-In the book: *Both carts are back in the middle, nose to nose. On one of them are the coffins for the people who had ordered the bread.*
+On the tablecloth: "Afternoons. I'm not speaking to anyone in the morning."  
+From now on: Phobos got the bread in the end. One roll killed a guard. They've ordered more.  
+In the book: *The village starved while the carts waited. Its bread went on to Phobos. Its coffins are stuck halfway down the road.*
 
 ## The people
 
-- **Muriel Pollard** (`muriel_pollard`), Reads and writes for people. woman of fifty, thin, two shawls, ink to the second knuckle, a folding desk on her knees that she closes when anybody looks *A penny for bad news. It is shorter. / They all cry in the same place. It is where I have put a comma.*
-- **Sim Colley** (`sim_colley`), The relief. nineteen, thin, a greatcoat cut for a much larger man, an order in a tin tube round his neck *I have kept it dry the whole way. It is addressed to a colonel. / They gave me a whistle as well. They did not say who for.*
-- **Sergeant Godfrey Mott** (`godfrey_mott`), Buys left boots. fifty, heavy, the right leg ash wood from the knee, one boot polished like a mirror, a brush in his fist *They gave me a medal for the leg. The leg got a bigger one. / People ask whether it hurts. I ask them which.*
-- **Rhoda Coyle** (`rhoda_coyle`), Gunner, on the other side. forty-eight, arms like a smith, grey plait, sits on a little gun carriage and pushes the wheels herself *I was never light on my feet. It has stopped mattering. / They say the war will end one day. I hope to be dead first.*
-- **Captain Dudley Garth** (`captain_garth`), Lost his horn, once. eighty-one, straight as a nail, white moustache, on his belt an iron ring with nothing hanging in it *Ask me about the horn. Everybody does. I do not mind. / I have been asked to forty weddings on account of one morning.*
-- **Horace Trapnell** (`horace_trapnell`), Cook. Hangman to two kings.. sixty, very large and very clean, white sleeves to the elbow, a knotted measuring cord that he never puts down *Hands off the ladle, please. Thank you. You have a good straight neck. / The second king had me hang the first. I charged them both.*
-- **Cyril Twill** (`cyril_twill`), Tailor, turns coats. forty, small and quick, a coat that is sky blue outside and oxblood inside, or the other way about, pins in his mouth *I can turn that for you. By morning you were never there. / Everybody in here has a lining. I do not ask to see it.*
-- **Brida Coull** (`brida_coull`), Beats swords into spoons. woman of forty-five, square, burnt apron, a row of spoons stuck through the band of her hat *Six spoons to a sword. Five, if it has to go back again. / That sword was in Colonel Blount. So was the stew. He gets about.*
-- **Josse Alder** (`josse_alder`), Carves legs. fifty, thin, shavings in his beard, two good legs of which he is a little ashamed *The colonel wants a braver leg. The last two ran away with him. / I used to split one pair of boots. Neither of them comes now. Good.*
-- **Nance** (`nance`), Buttons. woman of sixty, broad, forty jars on a door laid flat, a shawl pinned close at the neck in all weathers, thimbles on four fingers *Everybody loses one in the end. They come up with the potatoes. / That is horn, that is bone, and that one I do not ask about.*
-- **Ferrers Dashwood** (`ferrers_dashwood`), In debt to both sides. fifty, handsome once, one boot and one dancing shoe, a bandage where the left ear was, always half behind something *I am not hiding. I am standing behind this on purpose. / I bet my ear on a horse. The horse has it now.*
-- **Father Ezra Orme** (`father_orme`), Chaplain, six faiths, by weekday. sixty, narrow, six stoles one over another, a pencil behind each ear *What day is it? Then I can bless you. Hold still. / I wrote a letter for a lad once that I should like to have back.*
-- **The Man with the Onions** (`the_onion_man`), Peels onions. seventy, beautiful hands, a sack for an apron over a very good shirt, a pale ring round his forehead where something sat for thirty years *One begins at the root. I was told so quite sharply, and it is true. / Kindly do not get up.*
-- **Wilkin Skeggs** (`wilkin_skeggs`), Carrots. fifty, bow-legged, a groom's gaiters, holds everything as if it might bolt *A carrot wants a firm hand and no surprises. / I sit beside him all day with a knife. He has never wondered.*
-- **Seth Lidstone** (`seth_lidstone`), Gravedigger, on half pay. sixty-five, all shoulders, clay to the thigh, a carpenter's square hung round his neck *Six foot by two and a half. They never say a word. They just leave. / I air them in the daytime. Somebody ought to.*
-- **Somebody in Number Nine** (`number_nine`), Resting. forty, pink, well fed, a nightcap; one only ever sees him from the chest up, over the edge of a grave *There is nobody here. Mind the flowers. / I haunted the quartermaster for you. He has left his trousers.*
-- **Alban Purvis** (`alban_purvis`), Carter, once. thirty, fair, very upright, a red scarf wound high under the chin in all weathers; to look round he turns from the waist *After you. No, truly. I like the standing. / It smells very well tonight. I can still do that part.*
-- **Private Linney** (`private_linney`), Dead, and improperly dressed. twenty, dead, freckled, brushed and polished, one hand holding the coat shut where the third button was *I must be off. We start at ten. / I do my boots every evening. It is only the coat.*
-- **Private Tibbs** (`private_tibbs`), Dead, not entered. thirty, dead, small, hat in both hands, a number on his collar that is somebody else's *I can wait. I have been given a number. It is not mine. / They were very civil at the desk. They looked straight through me.*
-- **Leopold Gant** (`leopold_gant`), Baker. Killed in action.. forty, floury, very cheerful, a black band round his own arm *A penny each. The dead do not haggle. / I have had some very kind letters about me.*
-- **Luke Hallet** (`luke_hallet`), Is keeping a place. thirty, bareheaded, hair stiff with lilac mud, talks with both hands *Stew. I told him. Did I not tell you? / I only went to fetch him. He bit me. That was the first winter.*
-- **Saul Hallet** (`saul_hallet`), Does not believe it. thirty-five, the same face over the other side's coat, buttoned to the chin, arms folded *Somebody is paying for it. That is all I say. / I have looked under the table. Legs.*
-- **Lieutenant Lancelot Fenn** (`lancelot_fenn`), Prisoner of both sides. thirty-five, long, well shaved by somebody else, tied to a dining chair with a very neat bow *It is nearly dark, and they like me facing left. / One side does the breakfast. The other has the better blankets.*
-- **Captain Merridew** (`captain_merridew`), Of the left-hand line. dead, grey moustache, dried mud to the hat, holds his cards against his medals *My deal, I think. It generally is. / One does not discuss it in front of the men.*
-- **Captain Sarn** (`captain_sarn`), Of the right-hand line. dead, stout, spectacles with one glass, a regimental flag spread over his knees for the crumbs *A very decent player. He loses beautifully. / I believe it was about a bridge. Or was that the last one?*
-- **Gervase Capon** (`gervase_capon`), Taster to three kings. sixty, round as a cask, green in the face, a napkin tucked in, a fork on a chain round his neck *Not that door. There is something on the handle. Cherries, I think. / I have dined with kings for forty years, and I am starving.*
-- **Phoebe Ledward** (`phoebe_ledward`), Keeps the board. woman of sixty, upright, chalk to the elbow, a duster in her belt like a sword, a great black board on her back *Nothing today. If you come by tomorrow, it will be the same. / People ask me how it is spelt. I have had practice.*
-- **Maud Tranter** (`maud_tranter`), Drives the war train. forty, soot, goggles pushed up, the left arm browner than the right from the window of the cab *Forty wagons and a chapel. The chapel is the heavy one. / I look out on the left. There is more to see on the left.*
-- **Linnet Shaw** (`linnet_shaw`), At supper. twenty-eight, sleeves rolled, her best dress, scorched all along the hem, salt on her fingers *Have something to eat. It is hot until ten, and then it is very hot. / I have burnt in this dress every night for years. It was for best.*
-- **Clement Ashby** (`clement_ashby`), Has a question. thirty, big hands, a clean collar with a smut on it, one fist always in the pocket where the ring is *Is it that late? No? Then I had better not begin. / You can set a clock by that tower. I do.*
-- **Ensign Percival Wyndham** (`percival_wyndham`), Has been chosen. twenty-two, sky blue and white, a plume a metre high that he has to think about in doorways, stockinged feet *It is only the pen. But somebody has to hold it. / I have practised standing. One would not think that one could.*
-- **Ensign Barney Crewe** (`barney_crewe`), Never minds. twenty-four, broad, freckled, the same sky blue a size too small, usually with somebody else's hat in his hand *Percy has the bed by the window. I never mind. / Somebody has to hold the coats.*
-- **Lucas Umber** (`lucas_umber`), Painter to two courts. fifty, ash to the knee, burnt-out candles round the brim of his hat, a rag at his belt that has seen more use than the brush *A king is easy. It is all collar. / I once did a duke in gloves. I was happy that year.*
-- **Enid Bessel** (`enid_bessel`), Carts coffins. woman of fifty, oilskins, a pipe turned upside down against the rain, a deed with a seal worn like a bib *On a clear day one sees Thornwall from up here. It is the red part. / That is not snoring. That is the mule.*
-- **Eustace Bunce** (`eustace_bunce`), Carts bread. sixty, mild, moss on both shoulders with flour in it *It was a soft loaf when I set out. It has broken an axle. / The first mule was the best. We did her with thyme.*
+- **Muriel Pollard** (`muriel_pollard`), Reads and writes for people. woman of fifty, thin, two shawls, ink to the second knuckle, a folding desk on her knees that she closes when anybody looks *Bad news is a penny. Nobody wants a second page of it. / I put in a comma where I think they'll need a good cry.*
+- **Sim Colley** (`sim_colley`), The relief. nineteen, thin, a greatcoat cut for a much larger man, an order in a tin tube round his neck *I've kept the colonel's orders dry all the way here. / They gave me a whistle. No idea who's meant to come running.*
+- **Sergeant Godfrey Mott** (`godfrey_mott`), Buys left boots. fifty, heavy, the right leg ash wood from the knee, one boot polished like a mirror, a brush in his fist *Got a medal for losing my leg. They buried the leg with a bigger one. / Which leg hurts? Depends on the weather.*
+- **Rhoda Coyle** (`rhoda_coyle`), Gunner, on the other side. forty-eight, arms like a smith, grey plait, sits on a little gun carriage and pushes the wheels herself *I was never much of a runner anyway. / I hope somebody tells me when the war ends. I'd hate to keep firing.*
+- **Captain Dudley Garth** (`captain_garth`), Lost his horn, once. eighty-one, straight as a nail, white moustache, on his belt an iron ring with nothing hanging in it *Everybody knows about the horn. Some of them were even there. / Forty wedding invitations on account of one morning.*
+- **Horace Trapnell** (`horace_trapnell`), Cook. Hangman to two kings.. sixty, very large and very clean, white sleeves to the elbow, a knotted measuring cord that he never puts down *Leave the ladle alone. Lovely straight neck you've got there. / Second king paid me to hang the first. Billed them both.*
+- **Cyril Twill** (`cyril_twill`), Tailor, turns coats. forty, small and quick, a coat that is sky blue outside and oxblood inside, or the other way about, pins in his mouth *I'll turn that coat inside out. Come morning you were never here. / Nobody needs to know what colours you're wearing underneath.*
+- **Brida Coull** (`brida_coull`), Beats swords into spoons. woman of forty-five, square, burnt apron, a row of spoons stuck through the band of her hat *Six spoons from one sword. Five if you want the sword back. / That blade's been inside Colonel Blount. So has the stew.*
+- **Josse Alder** (`josse_alder`), Carves legs. fifty, thin, shavings in his beard, two good legs of which he is a little ashamed *Colonel wants a braver leg. Says the last two ran away. / Used to split a pair of boots between two customers. Hope they met.*
+- **Nance** (`nance`), Buttons. woman of sixty, broad, forty jars on a door laid flat, a shawl pinned close at the neck in all weathers, thimbles on four fingers *I find most of my brass buttons when I dig up the potatoes. / That's horn. That's bone. Let's not ask about the green one.*
+- **Ferrers Dashwood** (`ferrers_dashwood`), In debt to both sides. fifty, handsome once, one boot and one dancing shoe, a bandage where the left ear was, always half behind something *I'm quite comfortable behind this barrel. Tell them I've gone out. / Lost my ear betting on a horse. Bloody horse wore it home.*
+- **Father Ezra Orme** (`father_orme`), Chaplain, six faiths, by weekday. sixty, narrow, six stoles one over another, a pencil behind each ear *Remind me what day it is. I keep six kinds of blessings. / There's a letter I wrote for a soldier I'd give anything to take back.*
+- **The Man with the Onions** (`the_onion_man`), Peels onions. seventy, beautiful hands, a sack for an apron over a very good shirt, a pale ring round his forehead where something sat for thirty years *Start at the root. First order anybody ever gave me. / Keep your seats, please. I'm off duty.*
+- **Wilkin Skeggs** (`wilkin_skeggs`), Carrots. fifty, bow-legged, a groom's gaiters, holds everything as if it might bolt *Firm hand with a carrot. Never let it surprise you. / I sit beside him all day with a knife. He never looks up.*
+- **Seth Lidstone** (`seth_lidstone`), Gravedigger, on half pay. sixty-five, all shoulders, clay to the thigh, a carpenter's square hung round his neck *Six feet long, well drained. They climb right out without a word. / I leave the lids up while the sun's out.*
+- **Somebody in Number Nine** (`number_nine`), Resting. forty, pink, well fed, a nightcap; one only ever sees him from the chest up, over the edge of a grave *Grave's empty. Mind the flowers on your way out. / Gave the quartermaster a good haunting. You can keep the trousers.*
+- **Alban Purvis** (`alban_purvis`), Carter, once. thirty, fair, very upright, a red scarf wound high under the chin in all weathers; to look round he turns from the waist *Go ahead of me. I like waiting in line. / Smells wonderful. I can still enjoy that part.*
+- **Private Linney** (`private_linney`), Dead, and improperly dressed. twenty, dead, freckled, brushed and polished, one hand holding the coat shut where the third button was *I'd best be off. Inspection's at ten. / My boots pass every time. It's the coat they're after.*
+- **Private Tibbs** (`private_tibbs`), Dead, not entered. thirty, dead, small, hat in both hands, a number on his collar that is somebody else's *Happy to wait. They've given me a number, even if it belongs to someone else. / Clerk at the desk looked right through me. Very civil about it.*
+- **Leopold Gant** (`leopold_gant`), Baker. Killed in action.. forty, floury, very cheerful, a black band round his own arm *Penny a bun. Never had a dead customer haggle yet. / Lovely things people write about you once you're buried.*
+- **Luke Hallet** (`luke_hallet`), Is keeping a place. thirty, bareheaded, hair stiff with lilac mud, talks with both hands *I told him they'd feed us both. He wants proof. / Tried to bring my brother back that first winter. He bit me.*
+- **Saul Hallet** (`saul_hallet`), Does not believe it. thirty-five, the same face over the other side's coat, buttoned to the chin, arms folded *Somebody has to pay for all that stew. / Checked under the table for a catch. Just legs. Most of them attached.*
+- **Lieutenant Lancelot Fenn** (`lancelot_fenn`), Prisoner of both sides. thirty-five, long, well shaved by somebody else, tied to a dining chair with a very neat bow *Nearly dark. They prefer me facing left for the deal. / One army brings breakfast. The other's got better blankets.*
+- **Captain Merridew** (`captain_merridew`), Of the left-hand line. dead, grey moustache, dried mud to the hat, holds his cards against his medals *Is it my deal? I could've sworn it was my deal. / Let's keep this between officers, shall we?*
+- **Captain Sarn** (`captain_sarn`), Of the right-hand line. dead, stout, spectacles with one glass, a regimental flag spread over his knees for the crumbs *Lovely fellow across the table. Loses like a gentleman. / Were we fighting over a bridge? Or was that the last war?*
+- **Gervase Capon** (`gervase_capon`), Taster to three kings. sixty, round as a cask, green in the face, a napkin tucked in, a fork on a chain round his neck *Keep away from that handle. Smells of cherries to me. / Forty years dining with kings. I'd kill for a sandwich.*
+- **Phoebe Ledward** (`phoebe_ledward`), Keeps the board. woman of sixty, upright, chalk to the elbow, a duster in her belt like a sword, a great black board on her back *Any news? Come back tomorrow and I'll tell you the same thing. / I can write the whole report with my eyes shut.*
+- **Maud Tranter** (`maud_tranter`), Drives the war train. forty, soot, goggles pushed up, the left arm browner than the right from the window of the cab *Forty wagons and a chapel to haul. What do they feed the priest? / I keep my eye on the left window. Best view on the line.*
+- **Linnet Shaw** (`linnet_shaw`), At supper. twenty-eight, sleeves rolled, her best dress, scorched all along the hem, salt on her fingers *Eat before ten. After that the cutlery starts melting. / I've burned in this dress every night for years. My best one too.*
+- **Clement Ashby** (`clement_ashby`), Has a question. thirty, big hands, a clean collar with a smut on it, one fist always in the pocket where the ring is *Has it got that late? No? Good. I've got time. / I keep my watch set by that tower.*
+- **Ensign Percival Wyndham** (`percival_wyndham`), Has been chosen. twenty-two, sky blue and white, a plume a metre high that he has to think about in doorways, stockinged feet *I know it's only a pen. I still want to hold it properly. / Been practising how to stand. Harder than it looks.*
+- **Ensign Barney Crewe** (`barney_crewe`), Never minds. twenty-four, broad, freckled, the same sky blue a size too small, usually with somebody else's hat in his hand *Percy likes a window bed. I can sleep anywhere. / I'll look after the coats. Somebody has to.*
+- **Lucas Umber** (`lucas_umber`), Painter to two courts. fifty, ash to the knee, burnt-out candles round the brim of his hat, a rag at his belt that has seen more use than the brush *Painting a king is easy. Half of him's collar. / Painted a duke in gloves once. Happiest year of my life.*
+- **Enid Bessel** (`enid_bessel`), Carts coffins. woman of fifty, oilskins, a pipe turned upside down against the rain, a deed with a seal worn like a bib *See that red patch in the distance? That's Thornwall. / The mule's snoring. I'm wide awake.*
+- **Eustace Bunce** (`eustace_bunce`), Carts bread. sixty, mild, moss on both shoulders with flour in it *Softest bread in town when I left. Broke an axle with it yesterday. / First mule tasted best. We still had thyme.*
 

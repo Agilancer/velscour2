@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**Dialogue, 28 December.** All 14 books have new conversations. [Read the opening](quests/long.md) or [see the review](critics/quests/dialogue.md). The name on the save is what the exile goes by now. The name on Wenna's letter is older. Gribb operates the projection lens from offstage. His first exchange is in the Ruined Temple. The spoken caption reads Lord Velscour, while letters and the watch roster keep his initial.
+
 **28 December, graphics.** [Mobile rendering](MOBILE_RENDERING.md) traces both backends, geometry and texture packing, the new draw counts and how to repeat them. The shadow grade and rim light changed in both shader families. The Vampire draw, Lancer push and Rogue dash now pass the weapon reversal check. The Lancer and Dragon Knight shield tests now pass 157 movements with no between-frame crossings.
 
 **Auto and active quests, 28 December.** The gate and the doors use `bound` in `src/game/auto.js`. A visit is counted when the quest books are loaded. The optional `tried` and `went` fields on an open step expire on progress. Older saves need no conversion. The portal waits for local work before building the door choices. Auto tracks shorter paths as progress on long detours and limits failed retries to one per goal per visit. The portal test also checks that losing focus releases a held choice. The Auto test covers different map sizes across travel and delayed or failed guardian loads.
@@ -440,7 +442,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
-**Quest test coverage.** The route test simulates encounters. Use `node tools/tests/active.js` to exercise actual combat and travel on a mixed log. The older single-quest test selects the destination itself and advances waits, so it cannot detect a missed door or a quest that never gets a turn.
+**Quest test coverage.** Run `node tools/tests/dialogue.js` for the captions and decision cards. It uses the quest HUD in Chromium at three viewport sizes. For rooms that are still on paper it supplies the area name directly. It does not test travel. The route test simulates encounters. Use `node tools/tests/active.js` to exercise actual combat and travel on a mixed log. The older single-quest test selects the destination itself and advances waits, so it cannot detect a missed door or a quest that never gets a turn.
 
 **Phone verification still needed.** The available software adapter can validate shader output and count work. It cannot establish sustained 60 Hz in Safari or Chrome on a real phone. Verify ASTC sampling on hardware and watch the actual backing size during long fights.
 
@@ -576,6 +578,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**When a new area opens,** play its handoffs from the previous one. A scene inherits the previous location until a step explicitly changes it. Seven conversations in the Hollow now return to town before the next line. Check the same thing when adding a scene for a villager.
 
 **Graphics follow-up.** Compare `?frames` with the same seed, quality, orientation and backing dimensions on iOS and Android. Check the crowded end of the particle range with and without `compact`. See [the procedure](MOBILE_RENDERING.md).
 

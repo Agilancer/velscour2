@@ -2,17 +2,17 @@
 //   [ the place behind it, the quest that leads there, what it is, what he says of it, what he says once somebody has been through ]
 // While somebody in the world still wants to ask the hero about a lair (its quest can be played, and is not done), that door stays shut: the story comes first. The numbers are those of the lair (data/lairs.js); docs/LAIRS.md.
 export const DOORS = [
-  ['boot_tree', 'f_boot', 'Bog oak, no handle', 'Put your foot against it and pull. Everybody does. That is how it comes by the feet.', 'I heard kicking. I am glad that some of it was you.'],
-  ['mire_mother_hole', 'n_rent', 'A hatch, warm to the touch', 'It is not a cellar. Knock, and it swallows.', 'You came out feet first. Hilda would have pushed you back in.'],
-  ['first_camel', 's_button', 'A tent flap, as high as a church', 'Strictly speaking it is not a door. He is very friendly. That is what kills people.', 'There is a wet nose mark on this one. It is six feet across.'],
-  ['hundred_legs', 'd_inside', 'A front door, with a mat', 'Nice little house. Own curtains. It has walked off with everybody who ever looked round it.', 'How many rooms did you make it? The last man said three, and a stomach.'],
-  ['quiet_room', 'p_quiet', 'Padded, on both sides', 'A man in there yawned all through my pitch. Then I saw that he had no jaw to shut.', 'It all came out on my cart. My partner was pushed, it says. In my voice.'],
-  ['noon_field', 'm_news', 'A yard gate, dented from above', 'Nice yard. A new neighbour drops in every noon. The last one dropped in on the last customer.', 'You have a bit of somebody on your shoulder. The other shoulder.'],
-  ['bride_gaol_lair', 'c_salt', 'A cell door, with the bolt inside', 'She asked me for a thicker door. I said: against whom? She pointed at me.', 'What is her face like? The last man saw it. I have his head here, and it is no help.'],
-  ['silent_throne', 'y_quilt', 'The gate of heaven, left half', 'It is genuine. The right half went to a man who wanted a table.', 'Did he say that it was perfectly warm? It is. It is him.'],
-  ['kragmaul', 'e_seven', 'A bedroom door, singed', 'I oiled the hinges, so as not to wake him. Then he turned over, and I oiled my trousers.', 'He threw a boot at me through this one. I live in it now.'],
-  ['elder_hearth', 'k_supper', 'An oven door', 'There is an egg in there that would feed forty. Forty went in. They fed the mother.', 'You are nicely done on this side. She did say that it must be turned.'],
-  ['throne_above', 'l_end', 'A small door, very good hinges', 'I took ten doors off. There are eleven on the cart. That one is not mine. Do not lean on it.', 'It was shut when I looked. Then there was a glass of wine on my step.'],
+  ['boot_tree', 'f_boot', 'Bog oak, no handle', 'See those boots stuck in the oak? Don\'t put your foot there.', 'I heard kicking. How many of those legs are yours?'],
+  ['mire_mother_hole', 'n_rent', 'A hatch, warm to the touch', 'Knock once and she\'ll swallow you whole. Saves climbing down.', 'Feet first! Hilda would\'ve shoved you straight back in.'],
+  ['first_camel', 's_button', 'A tent flap, as high as a church', 'He\'s friendly. He\'ll want to sit on your lap. That\'s usually fatal.', 'He pressed his nose to the flap. Took six men to wipe it off.'],
+  ['hundred_legs', 'd_inside', 'A front door, with a mat', 'Lovely little house. Mind where it puts its feet.', 'Did you get as far as the kitchen? Or end up in the stomach?'],
+  ['quiet_room', 'p_quiet', 'Padded, on both sides', 'Thought the man was yawning at me. Turns out he\'d lost his jaw.', 'Hear that? That\'s my voice. I haven\'t said a word about my partner.'],
+  ['noon_field', 'm_news', 'A yard gate, dented from above', 'At noon somebody drops into the yard. Try to give him room to land.', 'You\'ve got a bit of somebody on your shoulder. Other shoulder.'],
+  ['bride_gaol_lair', 'c_salt', 'A cell door, with the bolt inside', 'She wanted a thicker door. I asked who she was keeping out. She pointed at me.', 'Did you see her face? The last fellow did. His head won\'t talk.'],
+  ['silent_throne', 'y_quilt', 'The gate of heaven, left half', 'Straight from heaven. I sold the other half to a man who needed a table.', 'Feel that heat? That\'s him. It comes right through the hinges.'],
+  ['kragmaul', 'e_seven', 'A bedroom door, singed', 'Oiled the hinges so I wouldn\'t wake him. He rolled over. Oiled my trousers.', 'He threw a boot at me once. I live in it now.'],
+  ['elder_hearth', 'k_supper', 'An oven door', 'That egg could feed forty. Forty went in. They fed the mother.', 'You\'re cooked on one side. I did tell her to turn you over.'],
+  ['throne_above', 'l_end', 'A small door, very good hinges', 'I loaded ten doors. Count them. Eleven. This one got on by itself.', 'Found a glass of wine on my step. I think he knows where I live.'],
 ];
 /** One comes up to a door this many levels before one is a match for what is behind it. */
 export const EARLY = 2;

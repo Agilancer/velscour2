@@ -14,76 +14,76 @@
 export const PEOPLE = {
   // ---- by the road, and further in
   nettie_cordwain: { name: 'Nettie Cordwain', job: 'String, by the yard', look: 'broad woman of fifty-eight, brown apron with a brass yard nailed along the hem, a string wound round her left forefinger that goes off into the trees', k: 'merchant', model: 'folk_greta', act: 'weave2',
-    say: ['String. For finding your way back. It used to be a trade.', 'Father always said: never be without an end.', 'I could do you a yard. Nobody has ever regretted a yard.'] },
+    say: ['String for the journey home. Used to sell miles a day.', 'Dad\'s rule was simple. Keep hold of your end.', 'Take a yard. You never know who might be at the other end.'] },
   ambrose_dunn: { name: 'Ambrose Dunn', job: 'At the other end', look: 'tall thin man of no age, long grey coat buttoned wrong, moss on the collar, boots that seem to have been sewn to the ground; a string round one finger', k: 'old', model: 'folk_perrin', act: 'stand',
-    say: ['Sorry. Were you standing there?', 'I do like it when it rains. I could not tell you why.', 'Something has nested in my collar. I have been asked to be godfather.'] },
+    say: ['Pardon me. Was I in your patch of sun?', 'Always feel taller after a good rain.', 'A robin\'s made a nest in my collar. I\'ve been asked to stand godfather.'] },
   hob_marrable: { name: 'Hob Marrable', job: 'Charcoal burner', look: 'old man, soot to the elbows, goatskin, bareheaded; a half-made shoe in his lap and an awl behind his ear', k: 'worker', model: 'folk_tobin', act: 'weave2',
-    say: ['The goat is well. Everybody asks.', 'She bit the priest. The goat. He was only blessing her.'] },
+    say: ['Yes, the goat\'s still kicking. Mind your shins.', 'The priest tried blessing her. Lost a sleeve and most of his temper.'] },
   tansy_marrable: { name: 'Tansy Marrable', job: 'Tells it no', look: 'woman of twenty-four with a very straight look, hair cut with a knife, a dress of many good cloths that people had on when they came in; new shoes; twigs hold her left hand as a child does', k: 'worker', model: 'folk_rowena', act: 'talk',
-    say: ['It means well. It has never met a window.', 'I always know where everybody is. It tells me, whether I like or not.', 'Somebody else brought the shoes this year. I hope he is not ill.'] },
+    say: ['The wood tries, bless it. Windows still give it trouble.', 'It tells me where everyone is. Even when I\'d rather not know.', 'Different hands brought my shoes this year. Hope the usual fellow\'s well.'] },
   yorick_dobbin: { name: 'Yorick Dobbin', job: 'Was a stair', look: 'heavy mild man of forty, stooped flat across the shoulders, two worn hollows in the back of his jacket the size of feet', k: 'worker', model: 'folk_ulf', act: 'stand',
-    say: ['People tread more softly, once they know that it is somebody.', 'I stand where I am put. It has been a help to me in life.'] },
+    say: ['Funny how folks wipe their feet once they know you\'re there.', 'Put me anywhere. I\'ll stay till I\'m needed.'] },
   walt_underhay: { name: 'Walt Underhay', job: 'Huntsman', look: 'lean man of fifty in green, moss up to both knees, one forefinger always half raised', k: 'guard', model: 'folk_ferris', act: 'listen',
-    say: ['I am a good listener. It is not always a good thing.', 'I had moss. I miss the moss.'] },
+    say: ['I can hear a mouse sneeze at fifty yards. Worthless bloody talent.', 'You\'d be surprised how warm moss gets.'] },
   crispin_penn: { name: 'Crispin Penn', job: 'Timber toll', look: 'stout clean clerk of forty-four, ink on his cuffs, a chain of numbered tin tags over the shoulder, two fingers in his ears', k: 'merchant', model: 'folk_tomas', act: 'despair',
-    say: ['Elm, elm, oak, elm. It is soothing. It is meant to be soothing.', 'Every tree owes the Crown a farthing. One of them has hit me for asking.'] },
+    say: ['Elm, ash, elm, ash. Keeps my mind off things.', 'Farthing a tree. Last oak I tried to collect from smacked me senseless.'] },
   small_crispin: { name: 'The One in the Tree', job: 'Waiting', look: 'nobody: a voice of six years, a little hoarse, out of a hollow trunk with a warm hole in it. Never a body, never a child\'s hand', k: 'kids',
-    say: ['I am not crying. It is the tree.', 'Do you know my dog?'] },
+    say: ['It\'s the tree sniffling. I\'m being brave.', 'Have you seen a dog go past?'] },
   prudence_ott: { name: 'Prudence Ott', job: 'Is right', look: 'small upright woman of seventy in black, bonnet, a stick she points with; shares one bench and one shawl with her sister', k: 'old', model: 'folk_agatha', act: 'argue',
-    say: ['No. Whatever it was. No.', 'I was the pretty one. She would tell you otherwise. That was the point.'] },
+    say: ['Whatever she\'s just told you, she\'s wrong.', 'I miss hearing her explain why she got all the looks.'] },
   constance_ott: { name: 'Constance Ott', job: 'Is right as well', look: 'the same woman two years older and wider, smiling; a grey thread comes out of her left ear and goes away along the wall', k: 'old', model: 'folk_agnes', act: 'sit',
-    say: ['Quite so, dear.', 'Whatever you think best.'] },
+    say: ['Precisely, my love.', 'I couldn\'t agree more.'] },
   osbert_posset: { name: 'Osbert Posset', job: 'Cook', look: 'round soft man of sixty, clean white sleeves, a ladle, the kindest face in the Forest; paper labels on strings sticking out of his pocket', k: 'merchant', model: 'folk_cael', act: 'stir2',
-    say: ['Blow on it. That is what she used to say, is it not?', 'There is always a place. I see to it.'] },
+    say: ['Blow on your spoon first. Remember who taught you that?', 'I\'ll always find room for another hungry soul.'] },
   lionel_thrale: { name: 'Lionel Thrale', job: 'Gardener, formerly married', look: 'narrow gentleman of sixty-five, silk waistcoat, straw hat, long shears held like a paint brush, one eye always shut to measure', k: 'royal', model: 'folk_halric', act: 'peer',
-    say: ['Kindly do not lean on my wife.', 'She was never punctual. She comes into leaf in May.'] },
+    say: ['Hands off the hedge. You\'re tickling my wife.', 'She\'s late every spring. First leaf in May if I\'m lucky.'] },
   hester_goodbody: { name: 'Hester Goodbody', job: 'Keeps a clean step', look: 'wiry woman of fifty, sleeves rolled, a broom, red hands; the only warm window in the Hollow behind her', k: 'worker', model: 'folk_hilda', act: 'sweep',
-    say: ['Round the mat, not over it.', 'I keep one light in the window. It is not for anybody.'] },
+    say: ['Use the mat twice. I saw that heel.', 'That lamp in my window is for a very particular visitor.'] },
   jonas_brack: { name: 'Jonas Brack', job: 'Was going to be back', look: 'big man of fifty-five by the door of a hut that has grown round him, a hand before his mouth out of politeness, one tooth', k: 'worker', model: 'folk_dain', act: 'sit',
-    say: ['I chew on the left. What there is of it.', 'Is she well? Say yes. Then say it again, slower.'] },
+    say: ['Left side to chew. Right side\'s for whistling now.', 'Tell me she\'s well. Slowly. I\'d like it to last.'] },
   nameless_man: { name: 'Nobody in Particular', job: 'Lost', look: 'cheerful man of thirty in his shirt, coat over the arm, hat on back to front, looking at his own hands with interest', k: 'worker', model: 'folk_hale', act: 'stand',
-    say: ['It is a very light feeling. Like having put down a wardrobe.', 'I may be anybody. I am quite looking forward to it.'] },
+    say: ['I feel light enough to float straight out of my boots.', 'I could be anybody tomorrow. Haven\'t picked yet.'] },
   ivo_velvet: { name: 'Sir Ivo Velvet', job: 'Master of the hounds', look: 'courtier of bone in hunting green, velvet still peeling from his antlers, sits a horse even when there is none', k: 'royal', model: 'folk_varric', act: 'stand',
-    say: ['We shall have him next year.', 'It was never the catching. We do not say so at table.'] },
+    say: ['Next season we\'ll give him a proper scare.', 'What would we do with a man once we\'d caught him?'] },
   lady_scent: { name: 'The Lady of the Scent', job: 'Tells them which way', look: 'tall veiled lady of the Antler Court, no nose, a nosegay of glands that she holds where one was', k: 'royal', model: 'folk_ysabet', act: 'talk',
-    say: ['He eats onions first. I have wept over that man, without a nose.', 'So many have run for us. Only one ever came back to do it again.'] },
+    say: ['The man eats onions before each run. I weep and I\'ve no nose.', 'Only one runner ever came back for a second season.'] },
   ned_mault: { name: 'Ned Mault', job: 'Baker', look: 'enormous unshaven baker of forty-five, apron on inside out, squinting', k: 'worker', model: 'folk_bjorn', act: 'despair',
-    say: ['I never burnt one on purpose.', 'It is very quiet, for somebody who used to be drunk.'] },
+    say: ['Show me a baker who\'s never burnt a loaf.', 'Strange how much you hear when you\'re sober.'] },
   other_ned: { name: 'Ned Mault, the Good One', job: 'Up at four', look: 'the same man exactly, shaved, apron the right way round; there is earth under all ten nails', k: 'worker', model: 'folk_bjorn', act: 'knead',
-    say: ['I saw it done once, from below. It looked kind.', 'I do not know the tune. It comes up with the dough.'] },
+    say: ['I watched someone bake from down below. Those hands looked so kind.', 'Can\'t place the tune. Seems to rise with the dough.'] },
   // ---- Lanternrest: those who keep a trade
   idony_yarrow: { name: 'Idony Yarrow', job: 'Bowyer', look: 'long-armed woman of forty, one sleeve cut off, a bowstring in her teeth, shavings in her hair', k: 'guard', model: 'folk_mira', is: 'npc_weapons', act: 'chip',
-    say: ['They do come back. I sell fewer every year.', 'The trees go quiet when I come. They know the saw. I whistle.', 'Father never wasted a word, or an arrow. I had to guess at both.'] },
+    say: ['Every arrow finds its way back. Bloody awful for business.', 'I whistle when I take the saw out. The trees go quiet.', 'Father saved his words the way he saved his arrows.'] },
   ivor_tranmer: { name: 'Ivor Tranmer', job: 'Skinner', look: 'neat quiet man of thirty-five, thimble, leather apron without a spot on it', k: 'worker', model: 'folk_quill', is: 'npc_armor', act: 'weave2',
-    say: ['I can tell what it died of, and what it had for supper.', 'A good seam is one that nobody asks about.'] },
+    say: ['One look at a hide and I can tell you its last meal.', 'Best seams are the ones you can\'t find.'] },
   thessaly_glim: { name: 'Thessaly Glim', job: 'Lantern wright', look: 'old woman burnt brown on the one side that is always towards the light, tinderbox on a chain, soles of felt for the ropes', k: 'worker', model: 'folk_ottilie', is: 'npc_upgrade', act: 'peer2',
-    say: ['Ten thousand of them, and I know which one is about to cough.', 'The light is not for us. It keeps them from coming up.'] },
+    say: ['Ten thousand lanterns. I\'d know a bad wick by its cough.', 'Light every inch of ground. Don\'t give anything a way up.'] },
   lucian_dray: { name: 'Lucian Dray', job: 'Moth keeper', look: 'pale young man in a coat with more holes than cloth, moths asleep in all of them', k: 'merchant', model: 'folk_rowan', is: 'npc_enchant', act: 'peer2',
-    say: ['They all leave me for a lamp. I sell the lamps.', 'That was Gerald. Give him a moment.'] },
+    say: ['Every moth leaves me for a lamp. Fortunately I sell lamps.', 'Gerald\'s caught in your collar. Let him find his way.'] },
   marjoram_bright: { name: 'Marjoram Bright', job: 'Honey', look: 'woman of fifty in a veil put back like a bride\'s, bees walking on her sleeves; a man\'s straw hat on a nail beside her', k: 'merchant', model: 'folk_marta', is: 'npc_alchemist', act: 'stir2',
-    say: ['This one is lime. That one is from where the old soldiers lie.', 'You may lean on that hive. They like a person who leans.'] },
+    say: ['Lime blossom here. The darker jar comes from the soldiers\' graves.', 'Rest your hand on a hive. They like the warmth.'] },
   sibyl_brack: { name: 'Sibyl Brack', job: 'Buys teeth', look: 'handsome woman of fifty with an eyeglass on a ribbon, trays of teeth sorted by owner, one row on blue silk that is not for sale', k: 'merchant', model: 'folk_nell', is: 'npc_gems', act: 'peer',
-    say: ['Open. Wider. I am only looking.', 'Children I pay when they fall out. The teeth, I mean.'] },
+    say: ['Show me your smile. Just pricing it, love.', 'Loose change for loose teeth. No questions asked.'] },
   jasper_groat: { name: 'Jasper Groat', job: 'Takes bets on the Hunt', look: 'hunter with one arm and a slate round his neck, chalk behind the ear, nine notches in his belt', k: 'merchant', model: 'npc_gamble', is: 'npc_gamble', act: 'count',
-    say: ['You stand at seven to one. It was four. Then I saw you walk.', 'Somebody puts a copper on the beast every year. It pays for the widows.'] },
+    say: ['Seven to one on you. Would\'ve been four till I saw you walk.', 'Someone backs the beast every year. The winnings keep the widows fed.'] },
   bridie_quick: { name: 'Bridie Quick', job: 'Letters into the wood', look: 'wiry woman of forty who cannot stand still, bag on her front, soft shoes, a coil of rope, addresses inked up both arms', k: 'worker', model: 'folk_brina', is: 'npc_captain', act: 'read',
-    say: ['Seventh birch, the knot above the mushroom. To be signed for.', 'A widow told me: he drank, that man. Now I always know where he is.'] },
+    say: ['Seventh birch. Knock twice above the fungus. Get a signature.', 'One wife said at least her husband\'s rooted to the spot since he left.'] },
   // ---- Lanternrest: everybody else
   // Came up the stair while one lantern was out (f_evening, flag f_lantern_out). Nobody remarks on it, and it wants nothing. Not yet.
   new_neighbour: { name: 'The New Neighbour', job: 'Has always lived here', look: 'neat smiling man of no age in a good coat buttoned up the back, earth under all ten nails, stands with his face to the lanterns and never blinks', k: 'worker', model: 'folk_hale', act: 'wave',
-    say: ['Good evening! I have always lived here. Ask me my name.', 'I had soup. In the mouth. Like everybody.', 'What a lovely lot of lanterns. Which one is the last?'] },
+    say: ['Hello, neighbour! I live here. I\'ve always lived here. Test me.', 'Had soup for supper. With my mouth. Just like you.', 'Beautiful lamps. Where do they stop?'] },
   effie_tranmer: { name: 'Effie Tranmer', job: 'Eight', look: 'girl of eight, serious, sleeves pulled down over her hands', k: 'kids', model: 'folk_pip', act: 'stand',
-    say: ['My hands are fine. It is only the outsides.', 'Have you got a cold nose? She has.'] },
+    say: ['My fingers are warm on the inside.', 'Her nose is cold. Is yours?'] },
   cuthbert_strand: { name: 'Cuthbert Strand', job: 'Retired', look: 'very long old man folded on to a very low stool, scarf, a parting combed with water and a groove of wind across it', k: 'old', model: 'folk_zebulon', act: 'sit',
-    say: ['It is never early. I will say that for it.', 'We both liked the same girl. She married a cooper.'] },
+    say: ['Always on time. I\'ll give the bastard that.', 'We fought over a girl once. She married the barrel maker.'] },
   winifred_ames: { name: 'Winifred Ames', job: 'Knits', look: 'tiny woman of seventy, four needles going, never looks down at them', k: 'old', model: 'folk_bramble', act: 'weave2',
-    say: ['What size do you take? No reason.', 'He was a big baby. He shouted then, too.'] },
+    say: ['Size eight, are you? Just wondering.', 'He came into the world shouting orders.'] },
   noll_fairweather: { name: 'Noll Fairweather', job: 'Prey', look: 'wiry man of fifty-five in very short breeches, a cloth number pinned to his chest, bandaged knee, legs of a much younger man', k: 'worker', model: 'folk_finn', act: 'stamp',
-    say: ['I was bitten in year four. I bit back. We are both still embarrassed.', 'They send a card at midwinter. They are very correct.'] },
+    say: ['A hound bit me once. I bit back. We avoid each other now.', 'They remember my birthday every year. Lovely people to outrun.'] },
   dot_mault: { name: 'Dot Mault', job: 'Baker\'s wife', look: 'square woman of forty, arms folded over an apron as clean as paper, flour nowhere', k: 'worker', model: 'folk_bess', act: 'stand',
-    say: ['Everybody has an opinion, and nobody has said it.', 'He used to be sick in the flour bin. At least it was his.'] },
+    say: ['Whole town\'s got opinions about my marriage. Ask them. Watch them squirm.', 'Ned once threw up in the flour. He charged extra for sourdough.'] },
   ephraim_tidy: { name: 'Ephraim Tidy', job: 'To be hanged at nine', look: 'spotless old man of eighty, clean collar, hat in his hand, a grandchild\'s drawing folded in the breast pocket', k: 'old', model: 'folk_perrin', act: 'stand',
-    say: ['I am to be hanged at nine. They have never had a rope free.', 'Once I let a man go first. He never thanked me.', 'It was a sheep. I did take it.'] },
+    say: ['Due on the gallows at nine. Still waiting for a free rope.', 'Let another man go first once. Never got so much as a nod.', 'All this fuss over one sheep. Yes, I stole it.'] },
 };
 
 export const HALTS = {
@@ -102,300 +102,300 @@ export const QUESTS = [
   // ================================================================================ the Black Wood: what can be done there today
   // A string runs through the wood, and at each end sits somebody who has been holding it to somebody else, every supper time, for seven years.  Leaves: a warm chest and a foolish smile.  A love story, and only one of the two knows that it is one.
   // Believed: a father and his daughter.  True: her father is dead, and she has known since the first evening that this is somebody else. He has not: he felt somebody hold on, and could think of only one reason. And truer: "I tied his end to a tree" is meant exactly as she says it (f_under).
-  { id: 'f_string', name: 'At Both Ends', by: { thing: 'v_oss_rope', where: 'way', line: 'A string, from tree to tree. It pulls itself tight, and stays tight.' }, at: 'black_wood',
-    offer: ['As long as you would hold a hand. Then it goes slack.', ['hero', 'There is somebody on it.']],
-    yes: 'Follow it to the end.', no: 'Leave them to it.',
+  { id: 'f_string', name: 'At Both Ends', by: { thing: 'v_oss_rope', where: 'way', line: 'String runs between the trees. It tightens around your fingers.' }, at: 'black_wood',
+    offer: ['For one breath it feels like someone holding your hand.', ['hero', 'Somebody\'s pulling back.']],
+    yes: 'Trace the string', no: 'Let go',
     steps: [
-      { do: 'follow', label: 'Follow the string', signs: [['v_oss_spool', 'A knot every thirty paces. Neat ones, from a shop.'], ['v_wood_low', 'It was broken here once. Somebody has mended it with hair.'], ['v_wood_tree_b', 'It goes round the tree, and ends on a finger.']] },
-      { do: 'stay', who: 'ambrose_dunn', where: 'far', sec: 17, label: 'Sit with the man at the end of it', lines: ['Sorry. Do sit. I am out of the way of it.', 'That will be my daughter. She pulls it tight at supper, and I pull back.', 'Who else would hold on for seven years? Sorry. I am boasting.'] },
-      { do: 'slay', foe: 'v_wood_wolf', name: 'Chews the Line', rise: 'Mine! I have eaten a bell rope! I ring when I shit!', fall: 'Tell the goat that she can have the rest.', trait: 'runs', where: 'way', label: 'Stop whatever is chewing the string' },
-      { do: 'meet', who: 'nettie_cordwain', label: 'Follow it to the other end', lines: [['nettie_cordwain', 'Thirty yards a penny. No? Nobody gets lost in there any more.'], ['nettie_cordwain', 'Mind the line. That is my father on it.'], ['hero', 'He says that you are his daughter.'], ['nettie_cordwain', 'Does he? Father died the first winter. I tied his end to a tree.'], ['nettie_cordwain', 'That evening it pulled. I was not going to be the one to ask.'], ['nettie_cordwain', 'A daughter! He holds on like a bachelor.']] } ],
-    end: [['nettie_cordwain', 'At this hour I always let go. Tonight I have not.'], ['it', 'The string stays tight. Then it grows shorter, from the other end.']],
+      { do: 'follow', label: 'Trace the string through the trees', signs: [['v_oss_spool', 'A knot every thirty paces. A cord seller\'s measure.'], ['v_wood_low', 'Someone spliced a break with strands of hair.'], ['v_wood_tree_b', 'The final loop fits round a man\'s finger.']] },
+      { do: 'stay', who: 'ambrose_dunn', where: 'far', sec: 17, label: 'Sit with Ambrose at the end of the line', lines: ['Do sit. Sorry, I haven\'t got another chair.', 'My daughter tugs the string at supper. I squeeze back.', 'Seven years, every evening. Who else would do that for me?'] },
+      { do: 'slay', foe: 'v_wood_wolf', name: 'Chews the Line', rise: 'Ate a bell rope yesterday! I shit music!', fall: 'Tell that bloody goat she wins.', trait: 'runs', where: 'way', label: 'Kill the creature chewing the string' },
+      { do: 'meet', who: 'nettie_cordwain', label: 'Find the person holding the other end', lines: [['nettie_cordwain', 'String? Thirty yards a penny. Rotten trade since folks stopped getting lost.'], ['nettie_cordwain', 'Easy with that one. It\'s my father\'s line.'], ['hero', 'Ambrose says you\'re his daughter.'], ['nettie_cordwain', 'Father died that first winter. I tied his end round a tree.'], ['nettie_cordwain', 'It pulled that evening. I kept pulling back. Never asked who.'], ['nettie_cordwain', 'His daughter? He\'s been courting me for seven years!']] } ],
+    end: [['nettie_cordwain', 'Usually I let go after supper. Think I\'ll hang on tonight.'], ['it', 'The string tightens. Hand over hand, Ambrose draws closer.']],
     pay: { gold: 1, xp: 1, thing: { name: 'A Loop of String', slot: 'ring', text: 'Tie it round a finger. At supper it pulls tight. You have never asked who.' } },
-    hour: 'Mornings. I open at six, and nobody comes.', who: 'nettie_cordwain', after: [['nettie_cordwain', 'I shut early tonight. Somebody is coming to supper.']], book: 'Nettie Cordwain did not let go of the string. Nobody had ever settled what that would mean.' },
+    hour: 'Mornings. Shop\'s empty from six till noon.', who: 'nettie_cordwain', after: [['nettie_cordwain', 'Closing early. I\'ve got a gentleman coming to supper.']], book: 'Ambrose thought he was holding hands with his daughter. Nettie thought they were courting. Tonight they finally meet.' },
 
   // A string seller wants to take her man home, and he never arrives.  Leaves: one laughs, and then looks at Ambrose's coat again.  A farce with roots.
   // Believed: the Forest will not let him go, and there is a way out under it.  True: he is the tree she tied the string to. It felt somebody take hold, and wished to be polite. He did not know it himself.
   // The root comes up behind him while one walks (trail), and nobody says so: whoever turns round has seen it before he has.
   { id: 'f_under', name: 'Under the Last Tree', by: 'nettie_cordwain', at: 'fungal_grotto', need: { done: ['f_string'] },
-    offer: ['Four times I have walked him out of the wood.', 'Four times I stood in the road with a loop, and nobody in it.', ['ambrose_dunn', 'Sorry. I was right behind her.'], 'It is the trees that keep him. So: under. Would you take him?'],
-    yes: 'I will see him through.', no: 'Not down there.',
+    offer: ['I\'ve tried four times to walk Ambrose out of these woods.', 'Soon as we reach the road his loop slips empty.', ['ambrose_dunn', 'I swear I was holding on. Sorry, Nettie.'], 'If the trees won\'t let him through, try taking him under the roots.'],
+    yes: 'Lead Ambrose underground', no: 'Stay above ground',
     steps: [
-      { do: 'lead', who: 'ambrose_dunn', where: 'gate', to: 'end', trail: 't_root_mass', label: 'Take Ambrose out under the trees', lines: { up: 'After you. No, sorry. After you.', on: ['A woodpecker has been at me. I did not like to say where.', 'It is dark down here, and wet. I feel quite at home.'], fear: 'Sorry! I believe that somebody is standing on me!', out: ['I cannot go further. I do not mean that I am tired.', ['it', 'Out of his left boot grows a root. It goes all the way back.'], 'Is that me? I did not know. I would have mentioned it.'] } },
-      { do: 'follow', label: 'Go back along the root: {n} of {of}', signs: [['t_root_mass', 'Something has bitten it. It bleeds a little, and it is sorry.'], ['t_root_mass', 'Here it went round a stone, so as not to push.'], ['t_root_mass', 'It goes up into the wood here. A string is tied to it.']] },
-      { do: 'meet', who: 'nettie_cordwain', where: 'gate', label: 'Tell her what he is', lines: [['hero', 'He is a tree.'], ['nettie_cordwain', 'Of course he is. I tied it to one. I told you so.'], ['nettie_cordwain', 'I took the ash because it looked dependable.'], ['nettie_cordwain', 'Seven years, and not one supper missed. I have had worse from people.']] } ],
-    end: ['He has put out a leaf. Look at that. At his age.', 'He will not discuss it.'],
+      { do: 'lead', who: 'ambrose_dunn', where: 'gate', to: 'end', trail: 't_root_mass', label: 'Escort Ambrose through the grotto', lines: { up: 'You first. I\'ll stay close this time.', on: ['Had a run-in with a woodpecker. I\'d rather not say where.', 'Cold, wet, smells of soil. Lovely down here.'], fear: 'Excuse me! You\'re standing on my... something!', out: ['I\'m stuck. Could you have a look at my boot?', ['it', 'A root grows from his heel and runs back up the tunnel.'], 'Oh dear. Is that mine? I\'d have warned you if I\'d known.'] } },
+      { do: 'follow', label: 'Follow the root back ({n}/{of})', signs: [['t_root_mass', 'Something took a bite. Sap wells from the cut.'], ['t_root_mass', 'The root tiptoes round a pebble without moving it.'], ['t_root_mass', 'It joins an ash trunk. Nettie\'s string is still tied round it.']] },
+      { do: 'meet', who: 'nettie_cordwain', where: 'gate', label: 'Tell Nettie where the root leads', lines: [['hero', 'Ambrose is the tree. Your ash.'], ['nettie_cordwain', 'I did pick a handsome one.'], ['nettie_cordwain', 'Looked steady, with good strong limbs.'], ['nettie_cordwain', 'Seven years. Never missed a supper. How many men can say that?']] } ],
+    end: ['His first leaf! At his age!', 'He\'s gone quite shy about it.'],
     pay: { gold: 1, xp: 1, thing: { name: 'An Ash Button', slot: 'amulet', text: 'He made it for her coat, out of something he had on him. It is in bud.' } },
-    hour: 'Sorry. Any morning. I am generally standing there.', who: 'ambrose_dunn', after: ['I water him in the evenings. He says that it is not necessary.', 'He holds the end while I measure. We have never been so exact.'], book: 'Nettie Cordwain has taken a room under an ash tree. It is dry, and it listens.' },
+    hour: 'Mornings, if you\'ll come here. My roots won\'t stretch that far.', who: 'ambrose_dunn', after: ['I water him every evening. He insists he\'s had plenty.', 'He holds the line when I measure. We\'ve never been so accurate.'], book: 'Ambrose grew from the ash Nettie tied her string to. She moved in beneath his branches.' },
 
   // A woman who will be dead by spring looks for somebody to hold a string to a tree when she is gone.  Leaves: one wants to put one's own name down.  The good end of the chain, and one has had the string in one's own hand at last. It costs her something: she had thought that she was the only one.
   // Believed: nobody but her has ever touched it.  True: since she lay ill at the frost, half the Black Wood has been doing it in turns, in secret, and quarrels over whose Monday it is. She is jealous first. Six evenings. Nobody remarks on the seventh, and neither may we.
   { id: 'f_wrist', name: 'Somebody for Suppers', by: 'nettie_cordwain', at: 'black_wood', need: { done: ['f_under', 'f_here', 'f_voice'] }, home: true,
-    offer: ['I shall be dead by spring. The doctor says so, and he owes me money.', 'An ash does three hundred years. Who holds his hand then?', 'I will not have him pull, some evening, and nobody on it.', 'Find me somebody for suppers. Somebody who does not tug.'],
-    yes: 'I will ask along the string.', no: 'Ask me tomorrow.',
+    offer: ['The doctor says I won\'t see spring. He still owes me money.', 'Ambrose is an ash. He\'s got centuries left.', 'One evening he\'ll reach for the string and find nothing there.', 'Find someone to hold it at supper when I\'m gone. Gentle hands.'],
+    yes: 'Find a supper companion', no: 'Ask again later',
     steps: [
-      { do: 'follow', label: 'Go along the string', signs: [['v_wood_block', 'A seat beside the string. The moss is worn by somebody broad.'], ['v_wood_tree_a', 'A notch for every supper since the frost. Not all by one knife.'], ['v_bracken', 'A goat has eaten the ferns here, and been sick on the seat.']] },
-      { do: 'listen', who: ['crispin_penn', 'walt_underhay'], where: 'far', label: 'Hear who is at the string', lines: [['crispin_penn', 'You had Monday.'], ['walt_underhay', 'I had Monday because the goat had Sunday.'], ['crispin_penn', 'She swallowed the end. He held hands with a goat till ten.'], ['walt_underhay', 'And not a word to Nettie. She thinks that it is only her.']] },
-      { do: 'hold', what: 'v_wood_seat', where: 'way', sec: 40, label: 'Take the string for one supper', lines: ['It is supper time. It pulls.', 'Things are coming for the string. Do not let go.', 'You give it one light pull. After a while it goes slack.'] } ],
-    end: [['hero', 'They have done it since the frost.'], 'A week I lay in bed, that frost. I thought he was being patient.', 'He was having visitors. The old tart!', 'They took turns. Six evenings. Well. He can have one to himself.'],
+      { do: 'follow', label: 'Look for company along the string', signs: [['v_wood_block', 'A broad backside has worn a hollow in the moss.'], ['v_wood_tree_a', 'Knife marks count the suppers since first frost. Several different blades.'], ['v_bracken', 'Goat tracks. A stripped fern. One badly chewed seat.']] },
+      { do: 'listen', who: ['crispin_penn', 'walt_underhay'], where: 'far', label: 'Listen to the men by the line', lines: [['crispin_penn', 'Monday was your turn, Walt.'], ['walt_underhay', 'Only because the goat did Sunday.'], ['crispin_penn', 'She ate the knot! Poor man held hands with a goat till ten!'], ['walt_underhay', 'Keep your voice down. Nettie thinks she\'s the only one.']] },
+      { do: 'hold', what: 'v_wood_seat', where: 'way', sec: 40, label: 'Guard the line through supper', lines: ['A gentle tug. Ambrose is ready for supper.', 'Teeth flash between the trees. Hold fast.', 'You answer with one soft pull. Ambrose lets go.'] } ],
+    end: [['hero', 'They\'ve taken turns since first frost. Six nights a week.'], 'I was in bed a week. Thought he was just being patient.', 'Entertaining half the wood, was he? Dirty old sap!', 'Six evenings covered, you say? Good. He\'ll need one to rest.'],
     pay: { gold: 3, xp: 3, thing: { name: 'Six Names on a Cuff', slot: 'gloves', text: 'Without fingers, so that you can feel the line. There is room on the cuff for a seventh.' } },
-    hour: 'Suppers, now. I have people for the string.', after: ['Was that you, the double knot? He was awake all night.'], book: 'There are seven hooks beside the string now. Six of them are taken.' },
+    hour: 'Supper time. Ambrose has company now.', after: ['Did you tie that double knot? He was up half the night.'], book: 'Nettie was afraid Ambrose would have nobody to hold his string. Turns out his neighbours have been sharing the job for months.' },
 
   // Every spring an old man sets a pair of shoes on a stump for the child who went in barefoot, a size up each time, and something takes them.  Leaves: a knot in the throat with a smile on it. A father measures his daughter with a piece of string.
   // Believed: something in there has been taking a dead child's shoes.  True: she has worn out every one of them, he has gone on guessing too small, and the thing that takes them is a very careful postman. One kills it. Nobody says a word about that until Tansy hopes that he is not ill (PEOPLE).
   { id: 'f_shoes', name: 'A Size Up', by: 'hob_marrable', at: 'black_wood', home: true,
-    offer: ['I am no cobbler. The first pair looked like two dead moles.', 'My girl went in barefoot. Every spring I set a pair on that stump.', 'A size up each time. I have to guess.', 'Something takes them. It came this morning. I want to know who wears them.'],
-    yes: 'I will go after the shoes.', no: 'Not today.',
+    offer: ['My first try at shoes looked like a pair of dead moles.', 'Tansy went into the wood barefoot. I leave shoes here every spring.', 'Seventeen years guessing how much my girl\'s grown.', 'Something took this year\'s pair. Follow it. Find out if she wears them.'],
+    yes: 'Track the missing shoes', no: 'Wait another spring',
     steps: [
-      { do: 'slay', foe: 'v_wood_horned', name: 'He Who Takes the Shoes', rise: 'Pardon. These are expected.', fall: 'Side by side. On the step.', trait: 'polite', where: 'way', label: 'Catch whoever takes the shoes', then: [['it', 'The shoes are under his arm, wrapped in clean leaves.'], ['hero', 'On the step, then.']] },
-      { do: 'follow', label: 'Take his way, with the shoes', signs: [['v_altar_shoes', 'The first pair. Moles, he was right. The toes are danced through.'], ['v_wood_low', 'A size up. Worn through, and mended with bark.'], ['v_wood_log', 'Another. They have been in every brook there is.'], ['v_wood_stair', 'A step. Last year\'s pair is on it, side by side, never worn.']], then: [['it', 'Across them lies a string, with a knot in it.']] } ],
-    end: [['hero', 'This lay across the last pair.'], 'A string? What is the knot for?', 'No. That is too long. She is so high.', 'Give it here again.', 'That is her mother\'s foot.'],
+      { do: 'slay', foe: 'v_wood_horned', name: 'He Who Takes the Shoes', rise: 'Excuse me. She\'s expecting these.', fall: 'On the doorstep... side by side, please.', trait: 'polite', where: 'way', label: 'Bring down the shoe thief', then: [['it', 'Two new shoes, tucked under his arm in clean leaves.'], ['hero', 'Damn it. He was delivering them.']] },
+      { do: 'follow', label: 'Follow the trail of old shoes', signs: [['v_altar_shoes', 'His first pair of shoes. She\'s danced holes in both toes.'], ['v_wood_low', 'The next pair are patched with birch bark.'], ['v_wood_log', 'Another pair, thick with dried mud from the brook.'], ['v_wood_stair', 'Last year\'s shoes sit side by side on a step. Brand new.']], then: [['it', 'A length of string lies across them, knotted at both ends.']] } ],
+    end: [['hero', 'Found this on her shoes. A measure, I think.'], 'Heel to toe? Here, let me see.', 'Can\'t be. She only came up to my elbow.', 'No, wait. Put it against my boot.', 'That\'s a nine. Same as her mother.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Two Dead Moles', slot: 'boots', text: 'He has only the one pattern. He let it out for you, and talked to it the whole time.' } },
-    hour: 'Before light. I am up with the goat.', after: ['She takes a nine. Did I tell you? A nine.', 'The goat is nineteen. Goats do not get to nineteen. She is waiting.'], book: 'Hob Marrable has cut a new last out of apple wood. He tells everybody the size.' },
+    hour: 'First light. The goat wakes me anyway.', after: ['Size nine! You\'d think she\'d send word to a man.', 'That goat\'s nineteen now. Stubborn old thing\'s waiting for her too.'], book: 'Hob was still making shoes for a little girl. Tansy sent him the measure of a grown woman\'s foot.' },
 
   // A huntsman has sat still in his high seat for six winters, because something down there called him in his wife's voice.  Leaves: one sits quite still oneself.  A ghost story without a ghost. The terrible one.
   // Believed: he has outwitted the wood.  True: it was his wife. He had left his lantern at home. She went round the tree twice, and then something else came along, and has had her voice since.
-  { id: 'f_voice', name: 'A Very Good Voice', by: { thing: 'v_wood_seat', where: 'side', line: 'A man in a high seat, mossed to the knee, finger to his lips.' }, at: 'black_wood',
-    offer: [['walt_underhay', 'Do not look up. Is it still there?'], ['walt_underhay', 'It called me, in my wife\'s voice. I have heard about such things.'], ['walt_underhay', 'I kept still. It went twice round the tree. A very good voice.'], ['walt_underhay', 'Look for me, would you? I have not liked to move.']],
-    yes: 'I will look.', no: 'Leave him sitting.',
+  { id: 'f_voice', name: 'A Very Good Voice', by: { thing: 'v_wood_seat', where: 'side', line: 'High above, a hunter sits thick with moss and motions for silence.' }, at: 'black_wood',
+    offer: [['walt_underhay', 'Eyes down. Can you see what\'s circling my tree?'], ['walt_underhay', 'Called my name in my wife\'s voice. That\'s how they get you.'], ['walt_underhay', 'Six winters I\'ve sat here. Never answered once.'], ['walt_underhay', 'Look round the trunk, will you? Tell me if it\'s safe.']],
+    yes: 'Search below Walt\'s perch', no: 'Leave him in cover',
     steps: [
-      { do: 'find', what: 'v_lantern', where: 'way', as: 'read', label: 'See what went round the tree', lines: ['A lantern, burnt out. Scratched into the base: Walt, you forgot this.'] },
-      { do: 'slay', foe: 'v_wood_stalker', name: 'What Met Her on the Way', rise: 'Walt? Come into the light. I cannot see you.', fall: 'Walt?', trait: 'lamp', where: 'side', label: 'Find what met her on the way' },
-      { do: 'choose', title: 'His finger is still at his lips', lines: [['walt_underhay', 'Has it gone?']], opts: [
-        { name: 'It was only a voice', line: 'He can climb down, and be proud of himself.', usual: true, flag: 'f_walt_proud', say: [['walt_underhay', 'Of course it was. She would never come out in this damp.'], ['walt_underhay', 'Wait till I tell her.']] },
-        { name: 'Give him the lantern', line: 'He will read what is scratched into the base.', flag: 'f_walt_lamp', say: [['walt_underhay', 'That is mine. It hangs on the nail at home.']], end: [['it', 'He reads the base. He reads it again. Then he lights it.']],
-          pay: { gold: 1, xp: 1, thing: { name: 'A Finger at the Lips', slot: 'ring', text: 'It goes on the finger that you hold up. It is very quiet. So was he.' } }, hour: 'When somebody calls. Any hour.', book: 'Walt Underhay still sits up there, most nights, with the lantern lit. When anybody calls, he answers.' } ] } ],
-    end: [['walt_underhay', 'She is out. I have put the kettle on.']],
+      { do: 'find', what: 'v_lantern', where: 'way', as: 'read', label: 'Search for the source of the voice', lines: ['A spent lantern. Someone scratched "Walt, you forgot this" underneath.'] },
+      { do: 'slay', foe: 'v_wood_stalker', name: 'What Met Her on the Way', rise: 'Walt, love? Step closer. Let me see you.', fall: 'Walt... did you hear me?', trait: 'lamp', where: 'side', label: 'Kill the creature wearing her voice' },
+      { do: 'choose', title: 'What do you tell Walt?', lines: [['walt_underhay', 'Safe to climb down?']], opts: [
+        { name: 'Say the thing fooled nobody', line: 'Let him believe his wife stayed home.', usual: true, flag: 'f_walt_proud', say: [['walt_underhay', 'Knew it! She hates damp weather.'], ['walt_underhay', 'Wait till she hears how I outsmarted it.']] },
+        { name: 'Show him the lantern', line: 'He\'ll know his wife\'s handwriting.', flag: 'f_walt_lamp', say: [['walt_underhay', 'That\'s ours. I left it on its hook the morning I...']], end: [['it', 'Walt reads her message twice. He lights the wick.']],
+          pay: { gold: 1, xp: 1, thing: { name: 'A Finger at the Lips', slot: 'ring', text: 'It goes on the finger that you hold up. It is very quiet. So was he.' } }, hour: 'Any hour. Call and I\'ll answer.', book: 'Walt keeps his wife\'s lantern burning. These days, when someone calls his name, he answers.' } ] } ],
+    end: [['walt_underhay', 'She\'s popped out. I\'ll keep the kettle warm.']],
     pay: { gold: 1, xp: 1, thing: { name: 'Walt, You Forgot This', slot: 'offhand', text: 'It went out on the second time round the tree. It lights at once for whoever is called.' } },
-    hour: 'Nights. I can outsit anything.', who: 'walt_underhay', after: [['walt_underhay', 'There. No. That was a branch.']], book: 'Walt Underhay has gone home to tell his wife. He is keeping the fire in for her.' },
+    hour: 'Nights. Nobody sits still longer than me.', who: 'walt_underhay', after: [['walt_underhay', 'Did you hear her? No. Branch rubbing on the glass.']], book: 'Walt went home to tell his wife how he outwitted the wood. He keeps a fire going for her.' },
 
 
   // A clerk of forty-four can hear himself crying in the wood, where he was lost when he was six. He asks somebody to go in and tell the boy how it turns out.  Leaves: one would like to write that letter too.  A good end.
   // Believed: he was lost.  True: his father had left him there on purpose, and an hour later came running back. The clerk has always known it, and has said lost for thirty-eight years because it was easier on his father. The boy asks about that first, and then about what really interests him.  (The boy is a voice out of a hollow tree; there is no body in there.)
   { id: 'f_here', name: 'Wait Here', by: 'crispin_penn', at: 'black_wood', home: true,
-    offer: ['You hear that. Say that you hear that.', 'I was six. I was lost in there. They had me home by dark.', 'That is me. I have not stopped.', 'I have put it all in writing. Would you read it to him?'],
-    yes: 'I will read it to him.', no: 'He will tire of it.',
+    offer: ['Please tell me you hear that crying.', 'I got lost under that tree at six. Father fetched me by dark.', 'I\'m forty-four now. That\'s still me crying.', 'Would you read this letter to him? Tell him how we turn out.'],
+    yes: 'Read to little Crispin', no: 'Come back later',
     steps: [
-      { do: 'hold', what: 'v_wood_tree_c', where: 'side', sec: 35, label: 'Stay by the hollow tree', lines: [['small_crispin', 'Are you him?'], ['small_crispin', 'You are louder than him.'], ['small_crispin', 'They have gone. You can sit down.']] },
-      { do: 'letter', hand: 'neat', from: 'Crispin Penn, Timber Toll', text: 'To Master C. Penn, the hollow tree. Sir. With reference to your being lost. You are fetched at twenty to seven. You do not get the dog. You get another dog. You fail the examination for clerk, and then you pass it. You marry Joan, who is reading this over my shoulder and says good evening. You were not lost. Father left you there, and went home. Say that you were lost. It is easier on him. He was only gone an hour, and he ran the whole way back. I remain, Sir, yourself. C. Penn, Timber Toll.',
-        then: [['small_crispin', 'Did Father forget me?'], ['hero', 'No. He left you. He ran the whole way back.'], ['small_crispin', 'And what is a timber toll?'], ['hero', 'You count the trees. All of them.'], ['small_crispin', 'Oh, good.']] } ],
-    end: ['It has stopped.', 'And the toll? I was afraid that he would find it dull.', ['hero', 'He was very pleased with the toll.'], 'I have not done all of them. Do not tell him.'],
+      { do: 'hold', what: 'v_wood_tree_c', where: 'side', sec: 35, label: 'Protect the hollow tree', lines: [['small_crispin', 'Did the big me send you?'], ['small_crispin', 'You\'re much louder than he is.'], ['small_crispin', 'It\'s quiet now. Will you sit down?']] },
+      { do: 'letter', hand: 'neat', from: 'A letter from Crispin Penn to himself at six', text: 'Dear Master Penn, good news. You\'ll be home at twenty to seven. You\'ll get a dog, though sadly a different dog. You pass the clerk\'s exam on your second try. Joan, your wife, says hello over my shoulder. As for Father, he left us here on purpose. An hour later he came running back. We tell people we got lost. It makes things easier for him. Yours in haste, Crispin Penn, Timber Toll.',
+        then: [['small_crispin', 'Did he forget where I was?'], ['hero', 'He knew. He ran all the way back for you.'], ['small_crispin', 'What\'s a timber toll do?'], ['hero', 'You get to count every tree in the wood.'], ['small_crispin', 'Every single one? Good!']] } ],
+    end: ['I can hear the birds again.', 'Did he ask about my job? Counting trees can get pretty dull.', ['hero', 'He thought it was wonderful.'], 'Best get on with it, then. I\'ve a few thousand left.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Half a Toffee', slot: 'amulet', text: 'Thirty-eight years in a hollow tree. It is still sticky. He wants you to have the half without the bite.' } },
-    hour: 'Evenings. It is so quiet at home now.', after: ['Two thousand, one hundred and six. I do it aloud, in case.', 'He never asked about the other dog. I thought that he would.'], book: 'Crispin Penn is counting the Black Wood, aloud. He has done most of it.' },
+    hour: 'Evenings. It\'s quiet enough to hear the birds these days.', after: ['Two thousand one hundred and six. I count aloud so he can follow.', 'I expected a question about the dog. Goes to show.'], book: 'I read a letter to the boy Crispin once was. He counts the trees aloud now, just in case the boy is listening.' },
 
   // ================================================================================ the Fungal Grotto: what can be done there today
   // Two sisters have quarrelled for sixty years, and since Friday one of them agrees.  Leaves: one laughs aloud at a gravestone.  A comedy about a death.
   // Believed: something has got into Constance and must come out.  True: it is all that still holds her up. She may be pleasant for years, or be herself for as long as a kettle takes.  Who disagrees about it: everybody who has ever sat beside a bed.
   { id: 'f_agree', name: 'My Sister Agrees', by: 'prudence_ott', at: 'fungal_grotto',
-    offer: ['My sister has been agreeing with me since Friday.', ['constance_ott', 'Quite right, dear.'], 'Sixty years of no. This morning I told her the moon was cheese.', 'Something has got in at her ear. Find it. Or get me one too.'],
-    yes: 'Let me see the ear.', no: 'She seems content.',
+    offer: ['My sister Connie\'s agreed with everything I\'ve said since Friday.', ['constance_ott', 'Absolutely, Prudence.'], 'Sixty years of arguments. Today she agreed the moon was made of cheese.', 'Trace that thing in her ear. Find out what it\'s done to her.'],
+    yes: 'Follow the thread', no: 'Let them get along',
     steps: [
-      { do: 'follow', label: 'Follow the thread from her ear', signs: [['p_hypha', 'A grey thread, from her ear along the wall. It is warm.'], ['p_funguslog', 'Other threads join it. They come from other ears.'], ['p_sporeheart', 'They all go in at one door, and none of them pushes.']] },
-      { do: 'slay', foe: 'spore_midwife', name: 'Matron Yes', rise: 'All together, now. Yes.', fall: 'No?', trait: 'choir', with: 'truffle_man:3', where: 'far', label: 'See who holds the other end' },
-      { do: 'choose', title: 'One of the threads is hers', lines: [['it', 'It goes in at the ear, and holds up everything behind it.']], opts: [
-        { name: 'Pull it out', line: 'She will be herself for as long as a kettle takes.', usual: true, flag: 'f_connie_pulled', say: [['it', 'Far off, at the gate, somebody has stopped smiling.'], ['constance_ott', 'Cheese? You stupid cow, Prudence. And that hat makes you look boiled.']] },
-        { name: 'Leave it in', line: 'She will be warm, and pleasant, and never say no again.', flag: 'f_connie_left', say: [['prudence_ott', 'Do you mind it, Connie?'], ['constance_ott', 'Not at all, dear.'], ['prudence_ott', 'No. You would not say.']], end: ['I tell her dreadful things every evening, and wait for the no.'], book: 'Two old women sit outside the Grotto. One of them is always right now, and it is killing her.' } ] } ],
-    end: ['There she was.', 'I have had cow put on the stone. And I have burnt the hat.'],
+      { do: 'follow', label: 'Follow the thread from Connie\'s ear', signs: [['p_hypha', 'A warm grey filament runs down the wall.'], ['p_funguslog', 'More fibres join it. Each trails from a smiling face.'], ['p_sporeheart', 'The threads pass through a doorway, trembling in unison.']] },
+      { do: 'slay', foe: 'spore_midwife', name: 'Matron Yes', rise: 'Come along, dears. A nice loud YES!', fall: 'You said... no?', trait: 'choir', with: 'truffle_man:3', where: 'far', label: 'Defeat Matron Yes' },
+      { do: 'choose', title: 'What should happen to Connie\'s thread?', lines: [['it', 'The fungus has replaced much of her brain. The thread keeps her alive.']], opts: [
+        { name: 'Remove the thread', line: 'She\'ll have a few minutes as herself before she dies.', usual: true, flag: 'f_connie_pulled', say: [['it', 'At the gate, Constance stops smiling.'], ['constance_ott', 'Cheese? You stupid cow. And that hat makes you look like a boiled ham.']] },
+        { name: 'Keep her alive', line: 'She\'ll be comfortable, and she\'ll never disagree again.', flag: 'f_connie_left', say: [['prudence_ott', 'Are you happy like this, Connie?'], ['constance_ott', 'Oh yes, darling. Very happy.'], ['prudence_ott', 'God, you couldn\'t tell me if you weren\'t.']], end: ['I say the most awful things to her now. Just to hear one little no.'], book: 'Prudence sits beside her sister. She wins every argument and misses every fight.' } ] } ],
+    end: ['That\'s my girl. Right to the last breath.', 'I had "Cow" cut in the stone. Burnt the hat, too.'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Flat No', slot: 'offhand', text: 'It was held up every morning for sixty years, at breakfast. Nothing ever got past it.' } },
-    hour: 'Mornings. That is when we used to quarrel.', after: ['I say something foolish every morning, and wait.', 'You walk like a cupboard falling downstairs. There. That did me good.'], book: 'Constance Ott lies under a plain grey stone. It says: Cow. Her sister keeps it polished.' },
+    hour: 'Mornings. We used to fight over breakfast.', after: ['I still start the day by saying something ridiculous.', 'You walk like a wardrobe falling downstairs. Ah. That\'s better.'], book: 'Connie called her sister a cow one last time. Prudence had it carved on her grave and keeps the letters clean.' },
 
   // A kind cook makes a soup that tastes of the kitchen one grew up in, and asks for mushrooms.  Leaves: one stops eating. And then it is worse, because he is sorry for you.  A horror story told by a nice man. Closed to jokes.
   // Believed: he feeds people.  True: the brown caps grow only on the homesick, so he sits people down and asks them, kindly, about their mothers. Nothing will grow on the exile. The hero does to him the one thing that nobody ever did: asks him back. (Everybody who tastes it says: how did you know? So does he.)
   { id: 'f_soup', name: 'Whose Kitchen Is That', by: 'osbert_posset', at: 'fungal_grotto',
-    offer: ['You are thin. No, there, my dear. That one has a cushion.', 'Taste. Now tell me: whose kitchen is that?', 'They all go quiet. Then they say: how did you know?', 'I have run out of brown mushrooms. The big fellows in there carry them.'],
-    yes: 'I will get your mushrooms.', no: 'I am not hungry.',
+    offer: ['Pull up a chair, dear. The one with the cushion.', 'One spoonful of my soup and you\'re back in your mother\'s kitchen.', 'Everybody asks how I knew what to put in.', 'It\'s brown mushrooms. Fetch me some from the big fellows in the grotto.'],
+    yes: 'Gather the mushrooms', no: 'Pass on the soup',
     steps: [
-      { do: 'take', what: 'a brown mushroom', n: 5, of: ['truffle_man'], rate: .6, label: 'Brown mushrooms: {n} of {of}', then: [['it', 'They smell of plums, and of somebody singing.']] },
-      { do: 'follow', label: 'See where they are planted', signs: [['v_sitter_a', 'A man in a chair, smiling. They grow out of his collar.'], ['v_sitter_b', 'The next one has a label: plums, her mother, the blue door.'], ['v_sitter_c', 'This one: the sea. And beneath it: talk to him more about the sea.'], ['h_bench', 'An empty place. The cushion is new.']] },
-      { do: 'stay', who: 'osbert_posset', where: 'gate', sec: 24, label: 'Let Osbert ask you things', lines: [['osbert_posset', 'They only grow on the homesick. So I ask people things. Kindly.'], ['osbert_posset', 'Now you, my dear. Was there a garden?'], ['hero', 'No.'], ['osbert_posset', 'Somebody who called you in to eat?'], ['hero', 'Nobody called me in.'], ['osbert_posset', 'Nothing at all? Oh, you poor thing. You may go.']] } ],
-    end: [['hero', 'Sit down. Was there a garden?'], 'A wall. With pears on it. How did you know?'],
+      { do: 'take', what: 'a brown mushroom', n: 5, of: ['truffle_man'], rate: .6, label: 'Collect brown mushrooms ({n}/{of})', then: [['it', 'They smell of ripe plums. You can almost hear someone singing.']] },
+      { do: 'follow', label: 'Trace the mushroom beds', signs: [['v_sitter_a', 'A smiling man sits very still. Brown caps sprout from his neck.'], ['v_sitter_b', 'A label on the next chair reads "Plums. Mother. Blue door."'], ['v_sitter_c', 'Another reads "The sea. Ask him more about the sea."'], ['h_bench', 'The last chair is empty. A new cushion waits on the seat.']] },
+      { do: 'stay', who: 'osbert_posset', where: 'gate', sec: 24, label: 'Sit for Osbert\'s questions', lines: [['osbert_posset', 'The caps only grow on homesick people. I help them remember.'], ['osbert_posset', 'Let\'s try you, dear. Was there a garden?'], ['hero', 'No garden.'], ['osbert_posset', 'Someone at a window, calling you in to eat?'], ['hero', 'Nobody ever called me in.'], ['osbert_posset', 'Oh, you poor thing. Nothing will grow on you. Off you go.']] } ],
+    end: [['hero', 'Your turn, Osbert. Was there a garden?'], 'Pears on a warm stone wall. How did you know?'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Blank Label', slot: 'amulet', text: 'He had one ready for you. He turned it over twice, looking for something to write.' } },
-    hour: 'Any noon, my dear. I shall not be getting up.', after: ['It faced south, the wall. I could hear her through the window.', 'Do try the soup. It is pears.'], book: 'There is a man in the last chair, smiling. Somebody has written him a label: pears.' },
+    hour: 'Noon. You\'ll find me right here in my chair.', after: ['A south wall. I could hear her singing through the kitchen window.', 'Do taste the soup, dear. Pears today.'], book: 'Osbert grew his mushrooms on homesick guests. I asked him about his own garden. The last chair is taken now.' },
 
   // ================================================================================ deeper in
   // The Forest is building a house again, and there is somebody in the stairs.  Leaves: one hears the word "in" differently for a week.  A tale about a child who was asked a question too large for her.
   // Believed: the Forest is cruel, and Tansy its prisoner.  True: it is obliging. It asked a girl of seven what people need, and she told it. She stays because nobody else can tell it no.  (Second of the Marrables. Asks for a house with nobody in it, now and then, in the lands' kits.)
   { id: 'f_house', name: 'A House With People in It', by: 'tansy_marrable', at: 'rootmaze', need: { done: ['f_shoes'] }, home: true,
-    offer: ['It is building again. It has got as far as the stairs.', 'There is somebody in the stairs. I trod on him, and he broke wind.', 'You have to take it down in the right order, or it sulks.', 'You pull. I have to stay here, and talk to it.'],
-    yes: 'Show me the stairs.', no: 'I am expected elsewhere.',
+    offer: ['The Forest is building another house. I think I stepped on a man.', 'Third stair up. I put my foot down. He farted.', 'Take the stairs apart in order or the whole place grows back.', 'I\'ll keep the wood talking. You get him out.'],
+    yes: 'Free the man in the stairs', no: 'Stay clear of the house',
     steps: [
-      { do: 'order', where: 'side', label: 'Take the house down, in order', things: ['h_fence', 'v_wood_stair', 't_arch_door'], rhyme: ['tansy_marrable', 'First the rail. Then the stair. Then say sorry to the door.'], wrong: 'root_crawler:2' },
-      { do: 'lead', who: 'yorick_dobbin', to: 'end', label: 'Bring out the man who was the stair', lines: { up: 'Is it finished? It was so pleased with me.', on: ['The chimney was my uncle. He never used to smoke.', 'I was the third step. People needed me.'], fear: 'Not on the back! Anywhere but the back!', out: 'Thank you. Does anybody out here want a step?' } } ],
-    end: ['It asked me once what people need. I was seven.', 'I said: a house. With people in it.', 'Ever since I have told it: in the rooms. Not in the walls.', ['hero', 'Your father has made you shoes.'], 'And who tells it no, while I am at supper? Say that they fit.'],
+      { do: 'order', where: 'side', label: 'Dismantle the staircase in order', things: ['h_fence', 'v_wood_stair', 't_arch_door'], rhyme: ['tansy_marrable', 'Rail first. Then the step. Apologise to the door last.'], wrong: 'root_crawler:2' },
+      { do: 'lead', who: 'yorick_dobbin', to: 'end', label: 'Escort Yorick out of the house', lines: { up: 'Am I allowed out? It seemed so pleased with my work.', on: ['My uncle got the chimney. Never smoked in his life.', 'Third step. People depended on me.'], fear: 'Watch the spine! I\'ve had enough feet on it!', out: 'Much obliged. Anybody out here need a step?' } } ],
+    end: ['When I was seven the Forest asked what people needed.', 'I said a house with people in it.', 'Seventeen years explaining the difference between living in a house and being one.', ['hero', 'Hob\'s still making shoes for you, Tansy.'], 'Tell Dad they fit. Someone has to stay and teach the trees.'],
     pay: { gold: 2, xp: 2, thing: { name: 'The Third Step', slot: 'offhand', text: 'Worn hollow by other people. It creaks when somebody is coming, and it has not been wrong yet.' } },
-    hour: 'Nights. That is when it asks me things.', after: ['It built me a privy once. There was somebody in that as well.', 'They pinch. It has offered to take the toes off. It means well.'], book: 'The Forest has built a house with nobody in the walls. The door opens on to a tree. It is a start.' },
+    hour: 'Nights. That\'s when the Forest starts asking questions.', after: ['I once asked for a privy. That fellow still won\'t speak to me.', 'The shoes pinch. The wood offered to shorten my toes.'], book: 'Tansy stays to teach the Forest how to help. Its latest house has nobody in the walls. The front door opens into a tree.' },
 
   // A gardener has clipped his wife out of a hedge for seven years, and the nose is never right.  Leaves: one laughs, and holds one's own nose.  An artist's comedy with a prisoner in it, and the prisoner has shears.
   // Believed: he wants a likeness, and she is only box, and what bleeds is sap.  True: she is in there, and every spring she puts out a foot towards the gate, and he cuts it off and calls it tidying. She gets out, and she does not go straight home. His first line is also his last.
   // To be built: the hedge woman (stands for her now: a piece of hedge), and the gap.
   { id: 'f_nose', name: 'The Nose Is Not Right', by: 'lionel_thrale', at: 'labyrinth_green', home: true,
-    offer: ['Be honest. It is the nose, is it not?', 'Seven years I have cut this hedge into my wife. It is never right.', 'She sits very well for me now. She never used to shut up.', 'Go through the clippings. I may have had the nose right one year.'],
-    yes: 'I will go through them.', no: 'It is a very good nose.',
+    offer: ['Be honest. Is my nose out of place?', 'Seven years shaping this hedge into my wife. The nose is always wrong.', 'She sits very still these days. Makes the work a pleasure.', 'Check the old clippings. I might\'ve had it right once.'],
+    yes: 'Examine the clippings', no: 'Compliment the likeness',
     steps: [
-      { do: 'find', what: 'h_thorn_bush', where: 'way', as: 'dig', n: 3, label: 'Go through the clippings: {n} of {of}', lines: ['Last year\'s. No nose. An ear, with blood on it. The label says: sap.', 'The year before. A foot. It is a left one.', 'Seven feet, all of them left. All of them point at the gate.'] },
-      { do: 'hold', what: 't_wall_hedge', where: 'far', sec: 40, label: 'Keep the gardeners off her for a night', lines: ['There is a foot out already. It feels for the ground.', 'She has the other one out.', 'In the hedge there is a gap, in the shape of a woman.'], then: [['it', 'She does not run. She stops by his chair, and picks up the shears.']] } ],
-    end: ['Who has been at my hedge? And where are my shears?', 'No. Do not move. Look at that. In the gap. There she is.', ['it', 'He turns round. There is a great deal of blood on his waistcoat.'], 'Be honest. It is the nose, is it not?'],
+      { do: 'find', what: 'h_thorn_bush', where: 'way', as: 'dig', n: 3, label: 'Inspect the clippings ({n}/{of})', lines: ['Last spring\'s trimmings. A bloody ear. The jar says "sap".', 'Another year\'s work. A left foot.', 'Seven left feet. Every one pointing towards the gate.'] },
+      { do: 'hold', what: 't_wall_hedge', where: 'far', sec: 40, label: 'Defend the hedge from the gardeners', lines: ['A bare foot emerges, toes seeking the ground.', 'A second foot follows. This one\'s a right.', 'Daylight pours through a woman-shaped hole.'], then: [['it', 'She walks past the gate, straight to his shears.']] } ],
+    end: ['Who\'s cut a bloody great hole in my hedge?', 'Wait. Stand there. She\'s in the gap. That\'s exactly her shape!', ['it', 'His wife wipes the shears. A red stain spreads across his shirt.'], 'Be honest. Is my nose out of place?'],
     pay: { gold: 1, xp: 1, thing: { name: 'A Sprig of Her', slot: 'ring', text: 'Box, from the left foot. Laid on a table, it turns until it points at the door.' } },
-    hour: 'Late afternoon. The light is good on the gap.', after: ['I clip round the gap. She has the shears. I use my teeth.'], book: 'Lionel Thrale has a gap in his hedge and a gap in his face. He takes great care of both.' },
+    hour: 'Late afternoon. Perfect light for studying the gap.', after: ['She\'s kept my shears. I have to trim the edges with my teeth.'], book: 'Lionel spent seven years clipping his wife into shape. She took one snip to fix his nose.' },
 
   // A boot is walking home without its owner, and has got stuck at a root.  Leaves: a grin, and then a smell of lavender.  A ghost story about housekeeping, and about whose light he followed.
   // Believed: somebody waits for the man.  True: she waits for the boot. It has better manners than he had. The other one knows where he really went that night.
   // THE LAIR it asks for: boot_tree, "The Boot Tree". A willow that walks in the boots of everybody who followed a light (four hundred, never two of a pair); huge, slow, in a round bog of footprints. Every heavy blow costs it a boot, and the boot goes on kicking by itself. The found boot kicks along on your side. Until it stands (src/data/lairs.js, and a line in PLACES), nobody is offered this.
-  { id: 'f_boot', name: 'One Left Boot', by: { thing: 'v_barr_boots', where: 'way', line: 'A left boot, laced to the top, walking on the spot.' }, at: 'witchlight_hollow',
-    offer: ['There is a root in its way. It has been trying for some time.', 'Inside, in ink: R. Goodbody. If found, do not trouble.', 'It would like to be lifted over.'],
-    yes: 'Lift it over.', no: 'Let it walk.',
+  { id: 'f_boot', name: 'One Left Boot', by: { thing: 'v_barr_boots', where: 'way', line: 'A left boot marches furiously on the spot. No leg required.' }, at: 'witchlight_hollow',
+    offer: ['It\'s worn a groove in the root blocking its path.', 'The lining reads "R. Goodbody. If found, spare yourself the trouble."', 'The heel taps impatiently.'],
+    yes: 'Help the boot over', no: 'Leave it marching',
     steps: [
-      { do: 'lair', lair: 'boot_tree', label: 'Follow the boot to where it is going', on: [['it', 'It does not go home. It goes up to a tree, and kicks it.']], then: [['it', 'Four hundred boots on one tree. His right one is still full.']] },
-      { do: 'give', who: 'hester_goodbody', what: 'a pair of boots', label: 'Take them to the lit window', lines: [['hester_goodbody', 'Not on the step. I have just done the step.'], ['hester_goodbody', 'That one I know. It comes every evening, and it wipes itself.'], ['hester_goodbody', 'Rufus never did.'], ['hero', 'This is the other one.'], ['it', 'She holds the right one to her nose.'], ['hester_goodbody', 'Lavender. I have never had lavender in this house.'], ['hester_goodbody', 'Is he in it?'], ['hero', 'Some of him.']] } ],
-    end: [['hester_goodbody', 'Then that one sleeps on the step.']],
+      { do: 'lair', lair: 'boot_tree', label: 'Defeat the Boot Tree in its lair', on: [['it', 'The boot charges a willow and kicks it square in the trunk.']], then: [['it', 'Four hundred boots fall. Rufus\'s right one lands heavily. Still occupied.']] },
+      { do: 'give', who: 'hester_goodbody', what: 'a pair of boots', label: 'Bring both boots to Hester', lines: [['hester_goodbody', 'Off my nice clean step with those!'], ['hester_goodbody', 'Oh, the left one. He comes home every night. Wipes his feet.'], ['hester_goodbody', 'Better manners than Rufus ever had.'], ['hero', 'Found his mate.'], ['it', 'She sniffs the other boot.'], ['hester_goodbody', 'Lavender? Rufus swore he went fishing. I know who grows lavender.'], ['hester_goodbody', 'Is any of him still in there?'], ['hero', 'Ankle down.']] } ],
+    end: [['hester_goodbody', 'That cheating bastard can sleep outside.']],
     pay: { gold: 1, xp: 1, thing: { name: 'Rufus Goodbody, Right', slot: 'boots', text: 'It has been on better feet since. It still slows down outside a house that smells of lavender.' } },
-    hour: 'Evenings. I have one boot to let in, and one to keep out.', who: 'hester_goodbody', after: [['hester_goodbody', 'The left one goes out to it at night. I do not say anything.']], book: 'One boot stands inside Hester Goodbody\'s door, toes to the wall. The other one is on the step, and knows why.' },
+    hour: 'Evenings. I have to let one boot in and keep the other out.', who: 'hester_goodbody', after: [['hester_goodbody', 'Sometimes I catch Left slipping out to sit with Right.']], book: 'Rufus\'s left boot sleeps indoors. His right smells of another woman\'s lavender and sleeps on the step.' },
 
   // ================================================================================ Lanternrest
   // A woman who buys teeth is sent her husband's, one at a time, and thinks that somebody is taking him to pieces.  Leaves: one puts one's tongue against one's own.  A love story in thirty-two parts, one of which has been eaten.
   // Believed: a cruelty.  True: the Forest does not let him out, he never learned to write, and she always liked his teeth. It is the only post he has. Whether he sends the last one, the hero is asked.
   { id: 'f_teeth', name: 'Thirty-Two', by: 'sibyl_brack', at: 'lantern_eaves',
-    offer: ['Good root. I give you four. Not that one. That one is my husband.', 'Two a year. Our wedding day, and my birthday. Some hunter brings them up.', 'I have thirty. Yesterday was my birthday, and nobody came.', 'Somebody is taking him to pieces. Find me the bastard with the pliers!'],
-    yes: 'I will find the pliers.', no: 'Not this year.',
+    offer: ['I buy teeth. Four a molar. Hands off that tray. That\'s my husband.', 'Hunters bring two a year from the wood. Our anniversary and my birthday.', 'Thirty so far. Yesterday was my birthday. No delivery.', 'Someone\'s pulling my Jonas apart. Find the bastard doing it!'],
+    yes: 'Track the missing hunter', no: 'Leave the shop',
     steps: [
-      { do: 'slay', foe: 'v_wood_listener', at: ['black_wood'], name: 'Old Gob', size: 1.5, with: 'v_wood_wolf:4', trait: 'grows', where: 'way', label: 'Find the hunter who was on his way', rise: 'I ate the hunter! I ate his horse! I ate his HAT!', fall: 'The hat was a mistake.', then: [['it', 'In his belly lies a glove. In the glove: one tooth, in a leaf.']] },
-      { do: 'meet', who: 'jonas_brack', at: ['black_wood'], where: 'side', label: 'Find out where it was pulled', lines: [['jonas_brack', 'I never learned to write. She always liked my teeth.'], ['jonas_brack', 'I pull them myself. Once I used a stag. I went with it.'], ['jonas_brack', 'Me it does not let out. A tooth it lets by.']] },
-      { do: 'choose', at: ['black_wood'], title: 'He has one left', lines: [['jonas_brack', 'I have one left. Should I send it? You have seen her.']], opts: [
-        { name: 'Keep it, to smile with', line: 'She has always liked his teeth.', usual: true, say: [['it', 'He tries it out. It is a very good smile, for one tooth.']] },
-        { name: 'Send it', line: 'It takes him most of a morning. Then he will live on soup.', flag: 'f_all_of_him',
-          steps: [{ do: 'give', who: 'sibyl_brack', at: 'lantern_eaves', what: 'the last two', label: 'Take her the last two', lines: [['hero', 'He pulls them himself. He cannot write.'], ['sibyl_brack', 'He never could. Thirty-one, thirty-two. So that is all of him.']] }],
-          book: 'Sibyl Brack has all thirty-two, in the right order. When the shop is shut she lets them say good night.' } ] },
-      { do: 'give', who: 'sibyl_brack', at: 'lantern_eaves', what: 'the thirty-first', label: 'Take her the thirty-first', lines: [['sibyl_brack', 'Lower right. That makes thirty-one.'], ['hero', 'He pulls them himself. He cannot write.'], ['sibyl_brack', 'I know that he cannot write. I married him.']] } ],
-    end: [['it', 'She turns to the wall. A crack. She folds something into a leaf.'], 'Upper left. He will know what it says.'],
+      { do: 'slay', foe: 'v_wood_listener', at: ['black_wood'], name: 'Old Gob', size: 1.5, with: 'v_wood_wolf:4', trait: 'grows', where: 'way', label: 'Kill Old Gob and search for the hunter', rise: 'Swallowed hunter, horse and hat! Who\'s for pudding?', fall: 'Should\'ve chewed the spurs...', then: [['it', 'Inside the beast, a hunter\'s glove. Inside the glove, one carefully wrapped tooth.']] },
+      { do: 'meet', who: 'jonas_brack', at: ['black_wood'], where: 'side', label: 'Find Jonas in the wood', lines: [['jonas_brack', 'Never learnt to write. She fell for my smile, though.'], ['jonas_brack', 'Pulled them myself. Tied one to a stag. Hell of a ride.'], ['jonas_brack', 'The trees won\'t let me out. Teeth get through just fine.']] },
+      { do: 'choose', at: ['black_wood'], title: 'What about his last tooth?', lines: [['jonas_brack', 'One left. Think she\'d want it?']], opts: [
+        { name: 'Keep it for smiling', line: 'Save one piece of the smile she loves.', usual: true, say: [['it', 'He tries a grin. One bright tooth does all the work.']] },
+        { name: 'Send the last one', line: 'He\'ll have to live on soup. She\'ll have every letter.', flag: 'f_all_of_him',
+          steps: [{ do: 'give', who: 'sibyl_brack', at: 'lantern_eaves', what: 'the last two', label: 'Give Sibyl the last two teeth', lines: [['hero', 'Jonas pulls them himself. Love letters, he says.'], ['sibyl_brack', 'Thirty-one, thirty-two. He\'s given me his whole smile.']] }],
+          book: 'Sibyl arranged all thirty-two teeth in order. At closing time she lets them kiss her goodnight.' } ] },
+      { do: 'give', who: 'sibyl_brack', at: 'lantern_eaves', what: 'the thirty-first', label: 'Deliver tooth thirty-one', lines: [['sibyl_brack', 'Lower right. That\'s thirty-one.'], ['hero', 'Jonas pulls his own teeth. It\'s how he writes to you.'], ['sibyl_brack', 'My husband. Sending love letters. That daft, lovely man.']] } ],
+    end: [['it', 'She turns away. A sharp crack. Something goes into a folded leaf.'], 'My upper left. Take it to him. He\'ll understand.'],
     pay: { gold: 1, xp: 1, thing: { name: 'The Pliers', slot: 'amulet', text: 'He used them twice a year. He has sent them up to her, so that she need not worry.' } },
-    hour: 'Any night but our wedding day.', after: ['I have thirty-one left. The wind gets in when I say Jonas.'], book: 'Twice a year Sibyl Brack sends one down. Jonas holds it against the light. The longest letters he has ever had, he says.' },
+    hour: 'Any evening except our anniversary.', after: ['I\'ve thirty-one left myself. Hear that whistle when I say Jonas?'], book: 'Jonas sends teeth because he can\'t write. Sibyl sent a letter back. He holds it to the light to read it.' },
 
   // Somebody has hung two small mittens on a branch, very low, and one does the decent thing and brings them back.  Leaves: ashamed for a moment, and then glad.  A tale about good people and small skins. Closed to jokes.
   // Believed: a child has lost her mittens.  True: she gives them back, every year, to the doe they were made out of. Her father, who would do anything for those hands, makes new ones, and it only takes a small skin.
   // The doe is beast_doe: she comes to the edge of the light in the last step, stands, and goes on to the next pair. It is her picture, not ours; let it take its time.
-  { id: 'f_mittens', name: 'A Pair of Small Mittens', by: { thing: 'v_wood_sapling', where: 'side', line: 'Two small mittens on a low branch, hung up with great care.' }, at: 'lantern_eaves',
-    offer: ['Fawn, with the spots still on. Somebody sews very finely.', 'The ground under them is trodden flat, by something light.'],
-    yes: 'Find whose they are.', no: 'Leave them where they hang.',
+  { id: 'f_mittens', name: 'A Pair of Small Mittens', by: { thing: 'v_wood_sapling', where: 'side', line: 'Small mittens hang together on the lowest branch.' }, at: 'lantern_eaves',
+    offer: ['Soft fawnskin, still spotted. Someone took care with the seams.', 'Tiny tracks have worn a path here.'],
+    yes: 'Find the mitten maker', no: 'Leave them on the branch',
     steps: [
-      { do: 'give', who: 'ivor_tranmer', what: 'a pair of mittens', label: 'Find whose mittens they are', lines: ['Effie\'s. She loses them, every year, as soon as it gets cold.', 'I make new ones. It only takes a small skin.', 'Her hands go blue, you see. I cannot have that.'] },
-      { do: 'find', what: 'v_wood_sapling', as: 'lay', label: 'Hang them back', on: [['effie_tranmer', 'I did not lose them. Could you hang them back, please?']], lines: [['effie_tranmer', 'Lower. She is not very tall.']] },
-      { do: 'stay', who: 'effie_tranmer', sec: 20, label: 'Wait with her, and keep still', lines: [['it', 'A doe comes to the edge of the light. She looks at nobody.'], ['it', 'She smells the left one. Then the right one. Then the left one.'], ['effie_tranmer', 'There are five pairs. She goes round all of them.'], ['ivor_tranmer', 'How long have you been doing this?'], ['effie_tranmer', 'Since I could reach.']] },
-      { do: 'choose', title: 'He looks at the doe, and then at you', lines: [['ivor_tranmer', 'Her hands will go blue. What do I do about her hands?']], opts: [
-        { name: 'Say nothing', line: 'He can see the doe as well as you can.', usual: true },
-        { name: 'Give him your gloves', line: 'They are far too big. They are nobody\'s child.', pawn: 'gloves', say: [['effie_tranmer', 'Both my hands go into one of them.']], end: [['ivor_tranmer', 'You shall have them back. I am learning to knit.']],
+      { do: 'give', who: 'ivor_tranmer', what: 'a pair of mittens', label: 'Show the mittens to Ivor Tranmer', lines: ['Effie\'s. She loses a pair every winter.', 'I sew another. One little hide is plenty.', 'You should see how blue her hands get in this cold.'] },
+      { do: 'find', what: 'v_wood_sapling', as: 'lay', label: 'Return the mittens to their branch', on: [['effie_tranmer', 'I put those there on purpose. Can we put them back?']], lines: [['effie_tranmer', 'A bit lower, please. So she can reach.']] },
+      { do: 'stay', who: 'effie_tranmer', sec: 20, label: 'Wait quietly beside Effie', lines: [['it', 'A doe steps into the lamplight.'], ['it', 'She sniffs one mitten, then the other. Her nose lingers on the spots.'], ['effie_tranmer', 'She visits all five pairs. Every night.'], ['ivor_tranmer', 'Effie, how long have you been giving them back?'], ['effie_tranmer', 'Ever since I could reach the branch.']] },
+      { do: 'choose', title: 'Ivor looks down at Effie\'s bare hands', lines: [['ivor_tranmer', 'What am I supposed to do when her fingers go blue?']], opts: [
+        { name: 'Wait for Ivor to decide', line: 'Give him a moment to watch the doe.', usual: true },
+        { name: 'Offer your gloves', line: 'They\'re much too big, but they\'ll keep her warm tonight.', pawn: 'gloves', say: [['effie_tranmer', 'Look, Dad. Both hands fit in one!']], end: [['ivor_tranmer', 'You\'ll get them back soon. Someone\'s teaching me to knit.']],
           pay: { gold: 1, xp: 1, thing: { name: 'His First Thumb', slot: 'amulet', text: 'It was to be a mitten. He has got as far as the thumb, and it would fit a horse. You may keep it until he can do the rest.' } } } ] } ],
-    end: [['ivor_tranmer', 'I believe that we have some wool somewhere.']],
+    end: [['ivor_tranmer', 'I think there\'s wool in the loft. Come on, love.']],
     pay: { gold: 1, xp: 1, thing: { name: 'Wool, and It Itches', slot: 'gloves', text: 'Grey, and too big. He has never made anything so badly in his life, or started again so often.' } },
-    hour: 'Evenings, when it gets cold. I would rather be out.', who: 'ivor_tranmer', after: [['ivor_tranmer', 'That is the thumb. She says that it is a very good thumb.']], book: 'Ivor Tranmer knits now. The mittens are dreadful. Effie has not lost a single one.' },
+    hour: 'Cold evenings. I\'ll be out here anyway.', who: 'ivor_tranmer', after: [['ivor_tranmer', 'That\'s meant to be the thumb. Effie likes it.']], book: 'Ivor now knits mittens with enormous thumbs. Effie has kept every pair.' },
 
   // An arrow that missed him forty years ago comes through the town every evening at six, and the man it was meant for can no longer duck.  Leaves: a laugh, and then one thinks of somebody one ought to write to.  A comedy about the post.
   // Believed: his rival shot at him over a girl.  True: Harry Yarrow never missed anything in his life. It was a letter, and for forty years Cuthbert has been under the table whenever it came. (Five lines in the offer. The first is one word.)
   // He has a perfectly good reason why not Thursday; the story editor gave it to him by name.
   { id: 'f_six', name: 'Duck at Six', by: 'cuthbert_strand', at: 'lantern_eaves',
-    offer: ['Duck.', 'Six o\'clock. That arrow comes every evening. It has had two hats and a duck.', 'Harry Yarrow loosed it at me, over a girl. We were twenty. He missed.', 'Nothing stays lost in this wood. And my knees have gone.', 'Could somebody have a word with it?'],
-    yes: 'I will have a word.', no: 'Sit somewhere else.',
+    offer: ['DUCK!', 'Every evening at six. That arrow\'s had two hats and a duck.', 'Harry Yarrow shot at me over a girl forty years ago. Missed.', 'The wood keeps sending it back. My knees can\'t take another evening.', 'Find out how to stop it before six, will you?'],
+    yes: 'Track the arrow', no: 'Take cover elsewhere',
     steps: [
-      { do: 'follow', label: 'See where it comes through: {n} of {of}', signs: [['h_signpost', 'The weathercock has a groove across it. It has stopped turning.'], ['h_fence', 'A line of washing. Every shirt has one hole, at the same height.'], ['h_lamp_post', 'A stuffed duck, with a hole through it. It hangs very low.']] },
-      { do: 'meet', who: 'idony_yarrow', label: 'Ask the bowyer about her father', lines: ['That is Father\'s. He missed? Father?', 'He never missed in his life. He could shoot the arse off a wasp.'] },
-      { do: 'choose', title: 'It is six o\'clock', lines: [['hero', 'Sit up straight.'], ['cuthbert_strand', 'That is easily said.'], ['it', 'Down the street something whistles. It comes straight at the two of you.']], opts: [
-        { name: 'Do not duck', line: 'It has never once hit him. Somebody has to trust it.', usual: true, say: [['it', 'It goes over his head, by a hand. Round the shaft is some paper.']] },
-        { name: 'Duck', line: 'It has had two hats and a duck.', pawn: 'helm', say: [['cuthbert_strand', 'You ducked! I did not. I had hold of the bench.'], ['it', 'It takes whatever you had on your head. It leaves a piece of paper.']],
+      { do: 'follow', label: 'Trace the arrow\'s path ({n}/{of})', signs: [['h_signpost', 'A deep groove across the weathercock. It points permanently east.'], ['h_fence', 'Every shirt on the line has a hole at the same height.'], ['h_lamp_post', 'A stuffed duck with a pierced tail. Suspended suspiciously low.']] },
+      { do: 'meet', who: 'idony_yarrow', label: 'Ask Idony Yarrow about the shot', lines: ['Father missed? With one of his own arrows?', 'He could shave the arse of a wasp in flight.'] },
+      { do: 'choose', title: 'Here it comes again', lines: [['hero', 'Sit up, Cuthbert.'], ['cuthbert_strand', 'Easy for you to say. You\'ve got young knees.'], ['it', 'A whistle down the street. Straight at Cuthbert\'s head.']], opts: [
+        { name: 'Hold your nerve', line: 'Trust Harry\'s aim. He never missed.', usual: true, say: [['it', 'It clears his head by inches. A roll of paper flaps round the shaft.']] },
+        { name: 'Dive for cover', line: 'Two hats and a duck make a strong case for ducking.', pawn: 'helm', say: [['cuthbert_strand', 'Ha! You ducked! I didn\'t! Couldn\'t get off the bench!'], ['it', 'The arrow parts the air where your head was. A note flutters down.']],
           pay: { gold: 1, xp: 1, thing: { name: 'The Eye of the Duck', slot: 'ring', text: 'Glass. It saw that arrow coming every evening for years, and could do nothing about it.' } } } ] },
-      { do: 'letter', hand: 'old', from: 'It was tied to the arrow for forty years', label: 'Read what was tied to the arrow', text: 'Cuthbert. Sorry about the girl. She says that we are both idiots. Supper on Thursday? Harry.' } ],
-    end: ['Forty years. I was always under the table.', 'Which Thursday?'],
+      { do: 'letter', hand: 'old', from: 'Forty years in flight', label: 'Read Harry\'s note', text: 'Cuthbert, I\'m sorry about the girl. She thinks we\'re both idiots. Come to supper on Thursday and we\'ll drink to her good judgement. Harry.' } ],
+    end: ['Forty years under a table dodging a dinner invitation.', 'Hang on. Which Thursday?'],
     pay: { gold: 1, xp: 1, thing: { name: 'By the Width of a Hand', slot: 'helm', text: 'It sits a little high. There is a groove along the top, and only wind has ever touched it.' } },
-    hour: 'Six, sharp. Not Thursdays. On Thursdays I am expected at Harry\'s.', after: ['I took him a pie. I had to eat his half. It rained.'], book: 'On Thursdays Cuthbert Strand puts on a collar and carries a pie to Harry Yarrow\'s grave. He tells him that he was held up.' },
+    hour: 'Six sharp. Not Thursdays. That\'s supper with Harry.', after: ['Took a pie to Harry\'s grave. He let me eat his half.'], book: 'Every Thursday Cuthbert takes a pie to Harry\'s grave and apologises for arriving forty years late.' },
 
   // A letter has come back out of the wood where everybody is always in, and the woman who carries them wants to know how that is done.  Leaves: one is asked one's own name, and hears how quiet it is.  A strange one, and it opens something.
   // Believed: the man is dead, or taken.  True: he has got out, the first in seventeen years: he cut his name into a tree and left it there, and the Forest keeps that. It is why it does not keep the hero either; Bridie sees it, and says it as if it were about the post.
   // Begins here and is remembered in the Fen: f_nameless (top of this file).
   { id: 'f_gone', name: 'Gone Away', by: 'bridie_quick', at: 'lantern_eaves', flag: 'f_nameless',
-    offer: ['One has come back! Look at it. One has come back!', 'They cannot get out of that wood, poor things. They are always in.', 'Seventeen years I have delivered to trees. Not one bloody tip!', 'And now this: gone away. I want to know how it is done.'],
-    yes: 'Give me the address.', no: 'He will be in tomorrow.',
+    offer: ['Look what came back in my postbag! An undelivered letter!', 'In seventeen years nobody\'s ever moved out of this wood.', 'I\'ve delivered to the same bloody trees without a single tip.', 'Now someone marked this "GONE AWAY". Find out how he got free.'],
+    yes: 'Read the address', no: 'Return it unopened',
     steps: [
-      { do: 'letter', hand: 'neat', from: 'To Corin Vetch, third oak, second face from the left', text: 'Dear Corin. We know that you cannot get away. Mother says what a comfort it is, always to know where you are. We all say so. We say it every evening at table, in turn. Aunt Fay has put a pin in the map. Do not think of moving, dear, the pin would leave a hole. We think of you there. Exactly there. Your loving family, who know where you are.' },
-      { do: 'slay', foe: 'v_wood_stalker', at: ['black_wood'], where: 'side', name: 'Corin Vetch, Third Oak', rise: 'I am IN! I am always in! Wipe your feet!', fall: 'Second face. From the left.', trait: 'tether', label: 'See who is at home', then: [['it', 'It is only a tree. His name is cut into it, very deep.']] },
-      { do: 'meet', who: 'nameless_man', at: ['black_wood'], where: 'end', label: 'Find whoever cut it', lines: [['nameless_man', 'Good evening. I do not know you. Is it not wonderful?'], ['nameless_man', 'I cut my name into a tree. The wood wanted the name, not me.'], ['it', 'You keep the letter in your pocket. It has a name on it.']] },
-      { do: 'give', who: 'bridie_quick', at: 'lantern_eaves', what: 'the letter', label: 'Tell Bridie how it is done', lines: [['bridie_quick', 'So you leave your name in there, and walk out without it.'], ['bridie_quick', 'Nobody gets out. You do, every day. So what is your name?'], ['it', 'You open your mouth. She waits.']] } ],
-    end: ['I shall put you down as not known. I would keep it like that.'],
+      { do: 'letter', hand: 'neat', from: 'Corin Vetch, third oak, second face from the left', text: 'Dear Corin, Mother says what a blessing it is to know exactly where you are. Every evening we take turns saying so at supper. Aunt Fay has even marked your spot on the map. Please don\'t move, dear. The pin would leave such an ugly hole. All our love from home.' },
+      { do: 'slay', foe: 'v_wood_stalker', at: ['black_wood'], where: 'side', name: 'Corin Vetch, Third Oak', rise: 'I\'M HOME! I\'M ALWAYS BLOODY HOME! WIPE YOUR FEET!', fall: 'Second face from the left...', trait: 'tether', label: 'Defeat the thing answering to Corin', then: [['it', 'Only bark underneath. The name Corin Vetch is carved deep in the trunk.']] },
+      { do: 'meet', who: 'nameless_man', at: ['black_wood'], where: 'end', label: 'Find the man who carved his name', lines: [['nameless_man', 'A stranger! I have no idea who you are. Wonderful, isn\'t it?'], ['nameless_man', 'I left my name carved in that tree. The Forest kept it. I walked away.'], ['it', 'You hide the address on the envelope.']] },
+      { do: 'give', who: 'bridie_quick', at: 'lantern_eaves', what: 'the letter', label: 'Tell Bridie how he escaped', lines: [['bridie_quick', 'Give the wood your name and it lets the rest of you walk out.'], ['bridie_quick', 'You leave here every day. What do they call you?'], ['it', 'You reach for a name. Nothing comes.']] } ],
+    end: ['I\'ll mark you "unknown". Might be wise to leave it that way.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Somebody Else\'s Coat', slot: 'shoulders', text: 'There was a name in the collar. It has been picked out, stitch by stitch, by somebody in no hurry.' } },
-    hour: 'Mornings, until the post. After that, the post.', after: ['Fourth oak has wasps in his mouth. He still thanks me. It takes time.', 'Do not ever tell me your name. I would only have to deliver there.'], book: 'Somebody has got lost in the Dark Forest. Bridie Quick keeps his letters, and is careful not to find him.' },
+    hour: 'Before the morning post. I walk the whole round after that.', after: ['Fourth oak\'s got wasps in his mouth. Still manages a thank you.', 'If you remember your name, don\'t tell me. I know too many addresses.'], book: 'A man traded his name for a way out. Bridie\'s keeping his letters in case the Forest learns where he\'s gone.' },
 
   // The mother of Black Tom asks whoever is going to kill him to take him a pair of socks.  Leaves: silence. The shortest one in the book, and the worst. Closed to jokes.
   // Believed: she does not know what her son is.  True: she knows exactly. So does he: he never wore a pair, he was keeping them for best; and on the day that somebody comes for his head he puts them on. (She knits for all of them. That is the brown pair.)
   { id: 'f_socks', name: 'Socks for Thomas', by: 'winifred_ames', at: 'lantern_eaves', home: true,
-    offer: ['Grey or brown? For a man who shouts a lot.', 'My Thomas is at the stockade. He fell in with bad people.', 'He is the worst of them. He feels the cold.', 'You will be going there for his head. Would you take the socks?'],
-    yes: 'Grey, then.', no: 'I would rather not.',
+    offer: ['Should I send grey or brown? My Thomas likes grey.', 'They call him Black Tom at the stockade. Runs the whole murderous lot.', 'I know what he does. I also know he gets cold feet.', 'If you\'re going there to kill him, take these socks.'],
+    yes: 'Take Tom the grey socks', no: 'Leave them with Winifred',
     steps: [
-      { do: 'find', what: 'v_barr_bunks', at: 'bandit_stockade', where: 'side', as: 'lay', label: 'Leave the socks where he will find them', lines: ['Under the pillow lie nine pairs, folded. Not one has been worn.'] },
-      { do: 'kill', n: 7, at: 'bandit_stockade', label: 'They stand between you and him: {n} of {of}', then: [['it', 'One of them has a pair on, too. Brown, where they are not red.']] },
-      { do: 'guardian', at: 'bandit_stockade', label: 'Go to Thomas', then: [['it', 'Under the bishop\'s hem he has the grey ones on.']] } ],
-    end: ['Do not tell me about it. Did they fit?', ['hero', 'He had them on.'], 'He never wore a single pair. He said he was keeping them for best.'],
+      { do: 'find', what: 'v_barr_bunks', at: 'bandit_stockade', where: 'side', as: 'lay', label: 'Leave the socks in Tom\'s bunk', lines: ['Nine pairs lie folded beneath his pillow. All unworn.'] },
+      { do: 'kill', n: 7, at: 'bandit_stockade', label: 'Kill Tom\'s bandits ({n}/{of})', then: [['it', 'A bandit wears her brown socks. You can tell beneath the blood.']] },
+      { do: 'guardian', at: 'bandit_stockade', label: 'Defeat Black Tom', then: [['it', 'Grey wool peeks out beneath his robes. He wore the new pair.']] } ],
+    end: ['Just tell me one thing. Did the socks fit?', ['hero', 'He put them on today.'], 'Always said he was saving the good ones for best.'],
     pay: { gold: 2, xp: 2, thing: { name: 'Keep for Best', slot: 'boots', text: 'Grey wool. She had them on the needles before you were back, and did not ask the size.' } },
-    hour: 'Nights. I knit until it is light.', after: ['I have cast on another pair. I know. I know.'], book: 'Winifred Ames still asks every stranger for a shoe size. There is only one that she is hoping for.' },
+    hour: 'Nights. I\'ll knit till the light comes back.', after: ['I keep casting on another pair. I know he\'s gone.'], book: 'Black Tom finally wore the good socks. Winifred asks strangers their size, still listening for her son\'s answer.' },
 
   // A man who has been hunted for fourteen seasons and never caught wants one friend at the finish of his last run.  Leaves: one is happy for him and cannot look at him.  A comedy of manners about pity, with one real braggart in it.
   // Believed: he is that good.  True: he is the last who will run for them, and without him they are only some dead people in a room, so for years they have ridden slower. One hears it, stands beside him while they wait for him to get his breath, and may not strike. He asks whether it was close, and one can say what is true; then he does for them what they did for him.
   { id: 'f_prey', name: 'Never Once Caught', by: 'noll_fairweather', at: 'lantern_eaves',
-    offer: ['Fourteen seasons, and never once caught. Feel that calf.', 'I am prey, at the Court. It is steady work.', 'Today is the last. The knee. There is to be a dinner.', 'I should like one person at the finish who is there for me.'],
-    yes: 'I will be at the finish.', no: 'I do not care for running.',
+    offer: ['Feel that calf. Fourteen seasons as prey and the Court\'s never caught me.', 'Good steady work, being hunted. Dinner afterwards.', 'Last run today. My knee\'s packing in.', 'Would you come? I\'d like one person at the finish cheering for me.'],
+    yes: 'Cheer Noll at the finish', no: 'Decline the invitation',
     steps: [
-      { do: 'listen', who: ['lady_scent', 'ivo_velvet'], at: 'antler_court', where: 'way', label: 'Find a place behind the riders', lines: [['ivo_velvet', 'He is slower than last year.'], ['lady_scent', 'Then ride slower.'], ['ivo_velvet', 'And when he stops?'], ['lady_scent', 'Then we are only some people in a room.']] },
-      { do: 'hold', who: 'noll_fairweather', at: 'antler_court', where: 'way', sec: 26, spare: true, label: 'Stand by Noll, and strike nobody', lines: ['I have lost them! I am only getting my breath. Do not help.', 'Not a sound! They have no idea.', ['it', 'They stand all round him, and look at the ceiling until he can run again.']] },
-      { do: 'lead', who: 'noll_fairweather', at: 'antler_court', where: 'way', to: 'end', ahead: true, label: 'Run with Noll, to the finish', lines: { up: 'Keep up! If you can!', on: ['That arrow has been in my arse since year six. Nobody mentions it.', 'Hear that horn? That is a viscount, losing me.'], fear: 'Those are not ours! Those bite!', out: 'Never once! You saw it. Never once.' } },
-      { do: 'choose', at: 'antler_court', title: 'Was it close?', lines: ['Tell me honestly. Was it close?'], opts: [
-        { name: 'Very close', line: 'He has never once been caught.', usual: true },
-        { name: 'They let you go', line: 'They have ridden slower for years. He asked.', flag: 'f_prey_told', say: [['it', 'He looks at his legs for some time. They are very good legs.']], end: ['Not a word to the viscounts. They have nobody else.'], hour: 'Early. I have to look as if I trained.', book: 'Noll Fairweather still runs for the Court, on one knee, and looks over his shoulder with horror. He says that they need it.' } ] } ],
-    end: ['I thought so.'],
+      { do: 'listen', who: ['lady_scent', 'ivo_velvet'], at: 'antler_court', where: 'way', label: 'Listen behind the riders', lines: [['ivo_velvet', 'He\'s lost a yard since spring.'], ['lady_scent', 'Give him two, then. Slow the horses.'], ['ivo_velvet', 'And when he can\'t run at all?'], ['lady_scent', 'Then we\'re a room full of dead people with no reason to dress.']] },
+      { do: 'hold', who: 'noll_fairweather', at: 'antler_court', where: 'way', sec: 26, spare: true, label: 'Stand with Noll. Don\'t attack the riders', lines: ['Lost them! Just catching my breath. Don\'t give me away.', 'Shh. Haven\'t the faintest idea where I am.', ['it', 'The riders surround him. They study the ceiling while he catches his breath.']] },
+      { do: 'lead', who: 'noll_fairweather', at: 'antler_court', where: 'way', to: 'end', ahead: true, label: 'Escort Noll across the finish', lines: { up: 'Keep up, slowcoach!', on: ['Got an arrow in my arse six years back. Still whistles downhill.', 'Hear that horn? That\'s a viscount eating dust.'], fear: 'Wrong hounds! Those ones actually bite!', out: 'Fourteen seasons undefeated. You saw that, didn\'t you?' } },
+      { do: 'choose', at: 'antler_court', title: 'How close was the chase?', lines: ['Tell me straight. Were they close?'], opts: [
+        { name: 'Right on your heels', line: 'Let him retire undefeated.', usual: true },
+        { name: 'They slowed down for you', line: 'Tell him why the Court needs him to keep running.', flag: 'f_prey_told', say: [['it', 'Noll studies his legs. Gives the bad knee a rub.']], end: ['Better give them another season. Poor sods have nobody else.'], hour: 'Early. I\'d better keep up appearances.', book: 'Noll knows the riders slow down for him. Every season he gives them a good chase and a convincing scream.' } ] } ],
+    end: ['Knew I heard one breathing down my neck.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Fourteen Seasons', slot: 'legs', text: 'Never once caught. The seat has been mended, at night, by somebody with very good manners.' } },
-    hour: 'Early. I still wake up for it.', after: ['They have asked me whether I know anybody. You have good knees.'], book: 'The Court has not ridden out since. They sit at the long table with the window open, and listen for him.' },
+    hour: 'First thing. I still wake in time for the hunt.', after: ['They\'re after a new runner. How are those knees of yours?'], book: 'Noll retired unbeaten. The riders sit by an open window listening for the sound of his feet.' },
 
   // The light at Lanternrest failed for one breath on Monday, and since then the baker can bake.  Leaves: one is for the one while one reads, and for the other an hour later.  A comedy of a marriage, and then the bill.  (First of the dark: here one learns what one breath costs. The rule of the town, from the side of somebody it did not protect.)
   // Believed: something has eaten the husband.  True: it has changed them, one for one, and is keeping count. The new one is kind. He saw bread once, from below.  Who is right: two readers, two answers; and Ned himself asks only whether he is good to her.
   { id: 'f_bread', name: 'The Bread Has Been Good', by: 'dot_mault', at: 'lantern_eaves',
-    offer: ['Taste that. It is good, is it not?', 'My husband cannot bake. He fell in the dough once. We sold it.', 'On Monday the light went out, for one breath. Now he bakes, and whistles.', 'I want mine back. He was a pig. He was mine.'],
-    yes: 'Where was he standing?', no: 'It is very good bread.',
+    offer: ['Try that crust. Best bread in town. Something\'s terribly wrong.', 'My husband Ned couldn\'t bake. Fell in the dough once. Improved it.', 'On Monday a lantern went out. Now he whistles and makes perfect bread.', 'Somebody swapped my husband. Bring back the useless swine. He\'s mine.'],
+    yes: 'Look for the real Ned', no: 'Leave Dot to her bread',
     steps: [
-      { do: 'carry', what: 'v_lantern', name: 'the lowest lantern', rule: 'lit', at: ['black_wood'], where: 'gate', to: 'end', label: 'Carry a light down to where he stood', lines: { up: 'It comes off its hook very unwillingly.', hurt: 'It is out. Something has stepped closer.', out: 'Somebody is sitting in the dark, with a hand over his eyes.' } },
-      { do: 'meet', who: 'ned_mault', at: ['black_wood'], where: 'end', label: 'Speak to the man in the dark', lines: ['Is that Dot\'s light? Take it away. My head hurts.', 'There is nothing to drink down here. I have been sober since Monday.', 'It is one for one. If I go up, he comes down.', 'Is he good to her?'] },
-      { do: 'choose', at: 'lantern_eaves', title: 'One for one', lines: [['other_ned', 'Give me the lantern. It hangs by the door. The dough is rising.'], ['other_ned', 'Somebody should be there at four.']], opts: [
-        { name: 'Bring her husband up', line: 'The other one has taken off his apron already.', usual: true, flag: 'f_ned_up', say: [['ned_mault', 'Dot? I could eat.'], ['dot_mault', 'There is bread. Eat it while it lasts.']] },
-        { name: 'Leave him down there', line: 'One of them gets up at four. The other sits down there, sober.', flag: 'f_ned_down', say: [['other_ned', 'Would you like the rye, or the white?'], ['dot_mault', 'He asked me. Did you hear that? He asked.']], end: ['He gets up at four. I lie there, and listen to him whistle.'], hour: 'Four in the morning. He is up, and I cannot sleep.', book: 'Some nights Dot Mault puts a bottle on the lowest step. In the morning it is empty, and it has been washed.' } ] },
-      { do: 'wait', places: 1, label: 'Let the dough rise' } ],
-    end: ['He has burnt the lot. I had two slices.'],
+      { do: 'carry', what: 'v_lantern', name: 'the lowest lantern', rule: 'lit', at: ['black_wood'], where: 'gate', to: 'end', label: 'Carry the lit lantern through the wood', lines: { up: 'The lantern clings to its hook like a frightened hand.', hurt: 'The wick dies. Something shuffles closer.', out: 'A man shields his eyes at the edge of the light.' } },
+      { do: 'meet', who: 'ned_mault', at: ['black_wood'], where: 'end', label: 'Question the baker below', lines: ['That Dot\'s lamp? Point it somewhere else. My head\'s splitting.', 'Been sober since Monday. Can\'t even get a drink down here.', 'They swap us one for one. I go up, the other Ned comes down.', 'Is he kind to her?'] },
+      { do: 'choose', at: 'lantern_eaves', title: 'Which Ned belongs in the bakery?', lines: [['other_ned', 'Hang the lamp by the door, please. The dough\'s coming along nicely.'], ['other_ned', 'Somebody needs to be up at four.']], opts: [
+        { name: 'Return Dot\'s husband', line: 'The whistling baker has already untied his apron.', usual: true, flag: 'f_ned_up', say: [['ned_mault', 'Dot? Anything to eat?'], ['dot_mault', 'Plenty of bread. Enjoy it while it lasts.']] },
+        { name: 'Keep the other baker', line: 'Dot keeps a considerate baker. Her husband stays below, sober and alone.', flag: 'f_ned_down', say: [['other_ned', 'Rye or white this morning, Dot?'], ['dot_mault', 'Hear that? He asked me what I\'d like.']], end: ['Every morning at four he whistles. I lie upstairs listening.'], hour: 'Four in the morning. He\'s up and I\'m wide awake.', book: 'Dot leaves bottles on the bottom step for the husband she lost. By morning they\'re empty and washed.' } ] },
+      { do: 'wait', places: 1, label: 'Finish one area while the dough rises' } ],
+    end: ['Burnt every loaf. I still had two slices.'],
     pay: { gold: 1, xp: 1, thing: { name: 'Monday\'s Rye', slot: 'offhand', text: 'Baked by somebody who had only ever heard about bread. It will stop an axe.' } },
-    hour: 'Four in the morning. Somebody ought to be up.', after: ['Two slices. No, I have not asked. Are you asking?'], book: 'The bread is bad again. Dot Mault eats two slices of it every morning, and says nothing.' },
+    hour: 'Four in the morning. One of us has to start the ovens.', after: ['You want two slices? You\'re sure about that?'], book: 'The real Ned is back. Dot eats two slices of burnt bread every morning without a word.' },
 
   // One has to tell the bees when their master dies, and for four years his widow has not found the moment.  Leaves: very quiet.  A custom, and what it is for. Closed to jokes.
   // Believed: it is the bees who do not know.  True: she has never heard anybody say it. One says it oneself, hive by hive, and how one says it is up to whoever says it.
   { id: 'f_bees', name: 'Nobody Has Told the Bees', by: 'marjoram_bright', at: 'lantern_eaves',
-    offer: ['Not so near. They think that he is only out.', 'When the master dies somebody has to tell the bees. Else they go.', 'It has been four years. I have not found the moment.', 'You have a calm sort of face. Would you?'],
-    yes: 'I will tell them.', no: 'They should hear it from you.',
+    offer: ['Careful by the hives. They still think he\'s just stepped out.', 'When a beekeeper dies you tell his bees, else they\'ll leave.', 'My husband\'s been gone four years. I can\'t get the words out.', 'Would you tell them for me?'],
+    yes: 'Break the news to the bees', no: 'Let Marjoram do it',
     steps: [
-      { do: 'order', label: 'Do it properly, one thing after another', things: ['l_gaolers_key', 'p_apiary', 'h_armour_stand'], rhyme: ['marjoram_bright', 'Take the house key. Knock on the old hive. Then take his hat.'] },
-      { do: 'find', what: 'p_apiary', n: 3, where: 'side', as: 'touch', label: 'Tell the bees: {n} of {of}', lines: [['hero', 'He is dead.'], ['marjoram_bright', 'Say it again. A little louder. For the ones at the back.'], ['hero', 'Your master is dead.']], then: [['it', 'For one breath there is not a sound in any of the hives.'], ['marjoram_bright', 'Oh.']] },
-      { do: 'choose', title: 'She is still standing there', opts: [
-        { name: 'Say it once more', line: 'This time not to the bees.', usual: true, say: [['hero', 'He is not coming back.'], ['marjoram_bright', 'No.']] },
-        { name: 'Give her the hat', line: 'You have it under your arm.', say: [['marjoram_bright', 'It still smells of him. Smoke, and lime.']] } ] } ],
-    end: ['They have gone back to work. I said that I would sit a while.'],
+      { do: 'order', label: 'Prepare the hives in the proper order', things: ['l_gaolers_key', 'p_apiary', 'h_armour_stand'], rhyme: ['marjoram_bright', 'Pick up his key. Tap the old hive. Take his hat from the stand.'] },
+      { do: 'find', what: 'p_apiary', n: 3, where: 'side', as: 'touch', label: 'Tell each hive ({n}/{of})', lines: [['hero', 'Your keeper has died.'], ['marjoram_bright', 'Louder, please. I want to be sure the ones at the back hear.'], ['hero', 'Your master is gone. He died four years ago.']], then: [['it', 'All three hives go silent together.'], ['marjoram_bright', 'Oh. So that\'s how it sounds.']] },
+      { do: 'choose', title: 'Marjoram hasn\'t moved', opts: [
+        { name: 'Tell her gently', line: 'Say the words she\'s been waiting to hear.', usual: true, say: [['hero', 'He won\'t be coming home, Marjoram.'], ['marjoram_bright', 'I know. I do know.']] },
+        { name: 'Hand her his hat', line: 'Let her hold something of his.', say: [['marjoram_bright', 'Still smells like him. Woodsmoke and lime blossom.']] } ] } ],
+    end: ['Listen. They\'re working again. I think I\'ll sit here a little longer.'],
     pay: { gold: 1, xp: 1, thing: { name: 'His Hat, Off the Nail', slot: 'helm', text: 'Straw, with a bee in the band. It was in the way, she says. It has been in the way for four years.' } },
-    hour: 'As soon as it is warm. They are up, so I am up.', after: ['Half a pound? It is a little salt, this year.'], book: 'The bees have stayed. Beside Marjoram Bright\'s door there is a nail with nothing on it.' },
+    hour: 'When the sun warms the hives. I\'ll be up with them.', after: ['Half a pound of honey? There\'s a little salt in it this year.'], book: 'The bees stayed. Four years after her husband\'s death, Marjoram finally heard someone say it aloud.' },
 
   // An old man who has never been clean wants one lantern put out, so that his daughter can come close enough to say good evening.  Leaves: whichever one takes, one wishes one had taken the other.  Third of the Marrables, third of the dark. The rule of the town, from the side of somebody it shuts out.
   // Believed: it is one lantern.  True: one breath has already cost them a baker (f_bread), and this will be longer. In the dark she tells him the truth about the shoes; in the light she says that they fit. The price is said before one is asked to pay it, and whoever puts it out hears who has come back in the wright's place.
   // Many lines, because two evenings are written; whoever plays it hears seventeen or eighteen.
   { id: 'f_evening', name: 'One Lantern Less', by: 'hob_marrable', at: 'lantern_eaves', need: { done: ['f_house', 'f_bread'] },
-    offer: ['I have had a wash.', 'My girl is down there, where the light stops. You can see the shoes.', 'She cannot come into the light. The wood has hold of her hand.', 'One lantern out. As long as it takes to say good evening.'],
-    yes: 'Come. Ask the wright.', no: 'It is not mine to put out.',
+    offer: ['Washed the soot off. Reckon she\'ll recognise me?', 'See the shoes where the light ends? That\'s Tansy.', 'The trees won\'t let her cross into the light.', 'Could we put one lantern out? Just long enough to hold her hand?'],
+    yes: 'Ask the lantern wright', no: 'Keep the lights burning',
     steps: [
-      { do: 'listen', who: ['thessaly_glim', 'hob_marrable'], label: 'Hear him ask the lantern wright', lines: [['thessaly_glim', 'Never ask me to put one out.'], ['hob_marrable', 'I am not asking.'], ['thessaly_glim', 'Last time it was one breath, and it took the baker.'], ['thessaly_glim', 'Somebody will pay for it. And now I shall go and look at the moon.'], ['hob_marrable', 'There is no moon.'], ['thessaly_glim', 'Then I shall be some time.']] },
-      { do: 'choose', title: 'One lantern, one good evening', lines: [['it', 'It hangs at the height of a hand, and hums a little.']], opts: [
-        { name: 'Put it out', line: 'They will meet. Somebody else will find out what it cost.', flag: 'f_lantern_out', say: [['hob_marrable', 'Good evening.'], ['tansy_marrable', 'Good evening, Father. They pinch.']],
-          steps: [{ do: 'hold', what: 'v_lantern', sec: 24, quiet: true, label: 'Stand by the dark lantern', lines: ['It is dark. You can hear how large the wood is.', 'Something goes by on the stair. It is in no hurry.', 'It burns again. Two shoes stand in the light, for him to let out.'], then: [['it', 'The wright comes back from the moon. She whistles the baker\'s tune.']] }],
-          end: ['Half a thumb, across the toes. I can do half a thumb.'], hour: 'Any dusk at all. I sleep so well now.', book: 'Hob lets the shoes out a little every week, and then they have to be tried. The lantern wright whistles now. She never used to.' },
-        { name: 'Let it burn', line: 'He can speak to her from the rail. She has always heard him.', usual: true, flag: 'f_lantern_lit',
-          steps: [{ do: 'stay', who: 'hob_marrable', sec: 16, label: 'Stand at the rail with him', lines: [['hob_marrable', 'Good evening.'], ['tansy_marrable', 'Good evening, Father.'], ['hob_marrable', 'Do they fit?'], ['tansy_marrable', 'They fit.']] }, { do: 'wait', places: 1, label: 'Leave them the rest of the evening' }] } ] } ],
-    end: ['She stood there until it got light. So did I.'],
+      { do: 'listen', who: ['thessaly_glim', 'hob_marrable'], label: 'Listen to Hob and Thessaly', lines: [['thessaly_glim', 'You know better than to ask me to put one out.'], ['hob_marrable', 'Wouldn\'t dream of asking.'], ['thessaly_glim', 'One blink of dark cost us a baker. Someone always pays.'], ['thessaly_glim', 'I\'m going to take a good long look at the moon now.'], ['hob_marrable', 'There isn\'t a moon tonight.'], ['thessaly_glim', 'Then I may be quite a while.']] },
+      { do: 'choose', title: 'Put out the lantern for Hob?', lines: [['it', 'The lamp hums just within reach.']], opts: [
+        { name: 'Snuff the wick', line: 'Father and daughter can meet. Someone in town may be taken in exchange.', flag: 'f_lantern_out', say: [['hob_marrable', 'Evening, Tansy. Give us your hand.'], ['tansy_marrable', 'Hello, Dad. I have to tell you. These shoes pinch.']],
+          steps: [{ do: 'hold', what: 'v_lantern', sec: 24, quiet: true, label: 'Wait beside the unlit lamp', lines: ['Without the light the forest seems impossibly close.', 'Something climbs the stairs. It\'s taking its time.', 'The wick catches. Tansy\'s shoes sit waiting for repairs.'], then: [['it', 'Thessaly returns whistling the baker\'s tune. She never whistled before.']] }],
+          end: ['Half a thumb more across the toes. I can give her that.'], hour: 'Dusk. I can finally sleep through the night.', book: 'Hob and Tansy met in the dark. Her shoes need adjusting and the lantern wright has learnt to whistle.' },
+        { name: 'Leave the lamp lit', line: 'They can talk across the light without risking another exchange.', usual: true, flag: 'f_lantern_lit',
+          steps: [{ do: 'stay', who: 'hob_marrable', sec: 16, label: 'Stay with Hob at the rail', lines: [['hob_marrable', 'Evening, Tansy love.'], ['tansy_marrable', 'Hello, Dad. You\'ve had a wash!'], ['hob_marrable', 'How are the shoes? Any better this year?'], ['tansy_marrable', 'They\'re perfect, Dad.']] }, { do: 'wait', places: 1, label: 'Finish one area while they talk' }] } ] } ],
+    end: ['We stayed there till dawn. Had seventeen years to catch up on.'],
     pay: { gold: 3, xp: 3, thing: { name: 'A Clean Shirt', slot: 'chest', text: 'He bought it for that evening. The pins from the shop are still in it.' } },
-    hour: 'Dusk. I am up the ladder by then.', who: 'thessaly_glim', after: ['I have had another wash. The brook has asked me to stop.'], book: 'Every evening two shoes stand at the edge of the light, and an old man at the rail tells them about his day.' },
+    hour: 'Dusk. I\'ll be at the rail by then.', who: 'thessaly_glim', after: ['Washed again today. Even the brook thinks I\'m overdoing it.'], book: 'The lantern stayed lit. Every evening Hob goes to the rail and tells Tansy about his day.' },
 ];

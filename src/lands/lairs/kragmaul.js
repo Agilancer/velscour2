@@ -51,7 +51,7 @@ export class Kragmaul extends Seated {
     [['retreat', 1.0], ['left', .6], ['right', .8], ['charge', 1.0], ['fly', .8], ['turns', 1.4]],
     [['charge', .8], ['stamp', .9], ['retreat', .8], ['turns', 1.2], ['fly', .5], ['centre', .7]],
   ];
-  static SAYS = { up: 'Is it seven?', left: 'Left wing, forward!', right: 'Right wing!', centre: 'Hold the centre.', charge: 'Charge!', retreat: 'Fall back!', fly: 'There is a fly in here.', turns: 'Five more minutes.', stamp: 'Boots!', doze: 'Ah. Night.', turn1: 'This one is too thin.', turn2: 'Where is my war?' };
+  static SAYS = { up: 'Pomfret! Is it seven?', left: 'Left wing, forward!', right: 'Right wing!', centre: 'Hold the centre.', charge: 'Charge!', retreat: 'Fall back!', fly: 'Kill that bloody fly!', turns: 'Five more minutes.', stamp: 'Pomfret! My boots!', doze: 'Ah. Goodnight, Pomfret.', turn1: 'This blanket\'s too thin!', turn2: 'Who\'s moved my war?' };
   static GIFT = { slot: 'helm', name: 'The Left Wing', tale: 'A nightcap. Two hundred thousand people are alive because of it, and none of them has written.' };
   begin() {
     super.begin(); const L = this.L, hb = L.place(0, 13.6); this.prop(BOARD, hb.x, hb.z, { yaw: EYE, stays: 1 }); const at = (u, v) => L.place(u, v); this.sit = at(...SIT); this.waves = []; this.roll = { u: 0, a: 0 }; this.slide = 0; this.uni = { uMid: { value: new THREE.Vector2(L.x, L.z) }, uR: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 1, 99, 0)) }, uO: { value: new THREE.Vector2(0, 0) }, uH: { value: new THREE.Vector3(0, 99, 1) } };

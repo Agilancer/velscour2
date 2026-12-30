@@ -771,7 +771,8 @@ export class Rig {
       let u = 0, c = a; for (let q = 0; q < 8 && c[1] * l < -Math.max(0, room); q++) { u += .125; c = a.map((v, e) => v + (b[e] - v) * u); const w = Math.hypot(...c) || 1; c = c.map((v) => v / w); } qArc(T, 16, a[0], a[1], a[2], c[0], c[1], c[2]); for (let q = 0; q < 4; q++) T[20 + q] = wq[i * 4 + q]; qMul(wq, i * 4, T, 16, T, 20); qInvMul(lq, i * 4, wq, par[i] * 4, wq, i * 4); this.follow(i);
     }
     if (w > .02) {
-      lie(id.spine !== undefined ? 'spine' : 'hips', 'chest', .13, w); lie('neck', 'head', .10 + (this.layers.at(-1)?.c.pillow || 0) * w, w); this.cheek(w, dt); for (const s of 'LR') { const kn = wp[id['shin' + s] * 3 + 1], P = this.prop ||= {}; if (P[s] === undefined && w > .8) P[s] = kn > .34 * sz; lie('thigh' + s, 'shin' + s, (P[s] ?? kn > .34 * sz) ? .30 : .07, w); lie('shin' + s, 'foot' + s, .06, w); this.loll(s, w, dt, sz); lie('arm' + s, 'fore' + s, .05, w * .9); lie('fore' + s, 'hand' + s, .04, w); }
+      const bk = id.spine ?? id.hips, dx = wp[id.chest * 3] - wp[bk * 3], dz = wp[id.chest * 3 + 2] - wp[bk * 3 + 2], tipped = Math.hypot(dx, dz) / (Math.hypot(dx, wp[id.chest * 3 + 1] - wp[bk * 3 + 1], dz) || 1);          // a back that is still upright has no side to be laid on: it is laid down by as much as he has tipped over, and altogether only once he is down (it was bent 76 degrees sideways halfway through the fall: human.mjs)
+      lie(id.spine !== undefined ? 'spine' : 'hips', 'chest', .13, w * Math.max(sstep(.3, .8, tipped), sstep(.75, 1, w))); lie('neck', 'head', .10 + (this.layers.at(-1)?.c.pillow || 0) * w, w); this.cheek(w, dt); for (const s of 'LR') { const kn = wp[id['shin' + s] * 3 + 1], P = this.prop ||= {}; if (P[s] === undefined && w > .8) P[s] = kn > .34 * sz; lie('thigh' + s, 'shin' + s, (P[s] ?? kn > .34 * sz) ? .30 : .07, w); lie('shin' + s, 'foot' + s, .06, w); this.loll(s, w, dt, sz); lie('arm' + s, 'fore' + s, .05, w * .9); lie('fore' + s, 'hand' + s, .04, w); }
     }
   }
 

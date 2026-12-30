@@ -11,7 +11,7 @@ export const skills = {
   // UAL, Farm_Harvest: down to it with both arms and up with it; Custom Kine, spell with both hands: away
   'Boulder Toss': act('harvest', [[0, .34], [.20, .80], [.40, 1.50], [.40, .18, 'k-both-hands', 1.50, .12], [.62, .42], [.80, .52]], [[.48, 'whoosh'], [.62, 'throw']], { tail: .34, depth: .4, cuts: false, f: also(lend('L', '~barbarian/harvest', [[0, .34], [.20, .80], [.40, 1.50]], [[.34, 1], [.48, 0]]), narrow([[.44, 0], [.58, -34], [.80, -34], [.96, 0]])) }),
   // Custom Kine, heavy attack: wound up low on the right and swept along the ground before him in a long lunge
-  'Fissure': act('k-heavy-a', [[0, .09], [.26, .33], [.40, .43], [.50, .455], [.58, .458]], [[.32, 'whoosh'], [.46, 'hit']], { tail: .38, depth: .42, wring: 46, f: necked(48) }),
+  'Fissure': act('k-heavy-a', [[0, .09], [.26, .33], [.40, .43], [.50, .455], [.58, .458]], [[.30, 'whoosh'], [.41, 'hit']], { tail: .38, depth: .42, wring: 46, f: necked(48) }),
   // two strides no floor was laid for (UAL: Jog_Fwd)
   'Seismic Step': act('run', [[0, .06], [.36, .80], [.52, 1.10]], [[.04, 'cast'], [.20, 'whoosh']], { tail: .14, fade: .05, flat: true, loose: true }),
   // Custom Kine, ground pound: up, and down on one leg with the fist
@@ -26,5 +26,5 @@ export const signs = {
   // Custom Kine, light combo, last blow: wound up low and level across
   signature: act('k-light-d', [[0, .01], [.26, .16], [.48, .32], [.60, .42], [.72, .50]], [[.34, 'whoosh'], [.46, 'hit']], { tail: .36, wring: 46 }),
   // UAL, Sword_Heavy_Combo from its second turn on: twice round and all of it into one stone
-  great: act('~cut-heavy', [[0, 1.13], [.14, 1.21], [.42, 1.60], [.52, 1.73], [.74, 1.93], [.92, 2.24], [1.06, 2.46], [1.16, 2.50], [1.28, 2.60], [1.40, 2.71], [1.47, 2.80]], [[.26, 'whoosh'], [.70, 'whoosh'], [1.20, 'whoosh'], [1.40, 'hit']], { tail: .44, wring: 46, f: also(rolled('L', [[1.02, 0], [1.12, 36], [1.22, 28], [1.28, 0]]), turned('R', [0, 0, 1], [[.32, 0], [.48, -14], [.86, -14], [1.02, 0]]), turned('R', [1, 0, 0], [[.32, 0], [.48, 14], [.86, 14], [1.02, 0]]), narrow([[.22, 0], [.32, -10], [.38, -10], [.50, 0]])) }),
+  great: act('~cut-heavy', [[0, 1.13], [.14, 1.21], [.42, 1.60], [.52, 1.73], [.74, 1.93], [.92, 2.24], [1.06, 2.46], [1.16, 2.50], [1.28, 2.60], [1.40, 2.71], [1.47, 2.80]], [[.26, 'whoosh'], [.70, 'whoosh'], [1.20, 'whoosh'], [1.32, 'hit']], { tail: .44, wring: 46, f: also(rolled('L', [[1.02, 0], [1.12, 36], [1.22, 28], [1.28, 0]]), turned('R', [0, 0, 1], [[.32, 0], [.48, -14], [.86, -14], [1.02, 0]]), turned('R', [1, 0, 0], [[.32, 0], [.48, 14], [.86, 14], [1.02, 0]]), narrow([[.22, 0], [.32, -10], [.38, -10], [.50, 0]])) }),
 };

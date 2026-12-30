@@ -26,7 +26,7 @@ export const rest = {
   cast: act('spell-in', [[0, .16], [.24, .42], [.24, .02, 'spell-shoot', .42, .07], [.42, .20], [.42, .04, 'spell-out', .20, .10], [.70, .34]], cast(.24), { tail: .16 }),
   push: act('shield-bash', [[0, .06], [.26, .30], [.60, .66]], cast(.26), { tail: .2 }),
   throw: act('throw', [[0, .06], [.20, .29], [.31, .40], [.48, .50]], [[.16, 'whoosh'], [.31, 'throw']], { depth: .2, tail: .32 }),
-  channel: { ...whole(reels(m('idle-spell'), [[0, 0], [2.08, 2.08]], [[.1, 'cast']])), loop: true, home: undefined, most: undefined },
+  channel: { ...whole(reels(m('k-both-hands'), [[0, 1.00], [1.50, 2.50], [3.00, 1.00]], [[.1, 'cast']], { f: narrow([[0, -34], [3.00, -34]]) })), loop: true, home: undefined, most: undefined },          // both arms before him as recorded; narrow: the recorded man has empty hands, so his axes go 34 degrees further apart, or the one cuts through the other. There and back again, so the loop has no seam
   raise: act('k-monster', [[0, .02], [.40, .42], [.56, .47], [.84, .06]], cast(.40, .24), { tail: .16 }),
   /** Arms wide, both axes up: come on, then. */
   roar: act('k-taunt', [[0, 1.72], [.18, 1.93], [.62, 2.42], [.98, 2.86]], [[.18, 'roar'], [.40, 'cast']], { tail: .30, chin: 40 }),

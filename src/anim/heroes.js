@@ -17,7 +17,7 @@ const HOLDS = { shield: { left: 'shield' }, spear: { left: 'shield' }, off: { le
 const SCARF = { bones: ['scarf0', 'scarf1', 'scarf2', 'scarf3'], len: .22, stiff: 3, grav: 9, drag: 2.4, wall: 'back', pad: .13, wind: 1.6, fly: 3.4 };
 /** class -> how it holds its weapon, and what was measured on its gear: straps (buckles of the shield, buckle.js), hip, back, slung (where mace, board and scabbard hang), grip1 and grip2 (where the hands take the haft), chains (cloth of its own). */
 const WHO = {
-  paladin: ['shield', { straps: { arm: [.18, .055], at: [-.035, .008], deep: .095, way: 20 }, hangs: { back: { y: -.23, roll: 9 }, hip: { at: [-.02, .13], way: [-.95, -.05] } } }],
+  paladin: ['shield', { straps: { arm: [.18, .055], at: [-.035, .008], deep: .095, way: 20 }, hangs: { back: { y: -.20, roll: 4 }, hip: { at: [-.02, .13], way: [-.95, -.05] } } }],
   dragon_knight: ['shield', { straps: { way: 20, at: [-.10, .05], deep: .095, arm: [.18, .055] } }], lancer: ['spear', { straps: { way: 48, at: [.06, .16], deep: .095, arm: [.18, .055] } }],
   ninja: ['iai', { chains: [...SKIRT, SCARF], hangs: { slung: { sheath: 'night_scabbard', tails: 'ninja_shadow', at: [-.2242, .2546, -.1902], q: [.956, .2877, .0165, .0548] } } }],
   dragoon: ['great', { grip1: -.12, grip2: .36 }], death_knight: ['great'], barbarian: ['twin'], rogue: ['twin'], boomerang_knight: ['twin'], ranger: ['bow'], gunner: ['guns'], bard: ['lute'], monk: ['fists'], vampire: ['duel'], slime_lord: ['off'],

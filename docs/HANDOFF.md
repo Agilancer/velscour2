@@ -436,6 +436,10 @@ At the owner's word ("go on the internet and research how to properly pose model
 1. What round 14 would still like (list in the state paper): bowed heads that are a dark hole from above, the coat tail that stands out like a board, the shield that jumps onto the back. `node tools/review/compare.mjs` shows before and after.
 2. The other nineteen are done: approved in round 21 ([folder](critics/round21)); the wishes that are left stand in [`briefs/heroes_state.md`](briefs/heroes_state.md). Their recordings are free ones (CC0) that went through Rokoko; nothing has to be uploaded any more.
 
+### 10.2d The weapons and what hangs on them
+
+All 151 have a skeleton, 34 with parts that move: [`FORGE.md`](FORGE.md#skeletons-for-weapons). Made by `tools/forge/bones.py` (its table `MOVES`), swung by `src/anim/sway.js` (how heavy each kind is: `FEEL`), filmed by `tools/review/sway.mjs` (`rev=<commit>` for before and after), watched by `tools/tests/bones.mjs` and `rigid.mjs all=1`. **Open:** no critic has seen it. Kept stiff on purpose, after a look: the Wax Crosier (its cloth goes all round the shaft), quivers, masks, jars. In the hands of foes and in skills (`instance`) weapons are drawn at rest, without swinging.
+
 ### 10.3 The train, the Iron Express
 Can be walked and fought through; state, traps and next steps in [`briefs/train_state.md`](briefs/train_state.md) (written by its builder), the wish list in [`briefs/train.md`](briefs/train.md). **The siege, Thornwick Motte:** can be played from the bell to the dawn, on auto-play and by hand, and stands on the road between the Catacombs and the Necropolis. State, files, numbers, faults and wish list in [`briefs/siege_state.md`](briefs/siege_state.md), the brief in [`briefs/siege.md`](briefs/siege.md); `night.js` plays a night through, `siege.mjs` tests the layout. No credits spent of 110; no critic has seen it. **The airship, the Sky Lanes:** can be flown from tower to tower, on auto-play and by hand; state in [`briefs/airship_state.md`](briefs/airship_state.md), brief in [`briefs/airship.md`](briefs/airship.md); no critic has seen it. Then the climb, the great hunt and the sister trains: write the brief first. First game: `docs/AIRSHIP_3D.md`, `SKY_BATTLE.md`, `ENDLESS_SIEGE.md`, `SHEER_DROPS.md`, `SERPENTINE_TOWER.md`, `GREAT_HUNT.md` in the `velscour` repository; where each lives now: `src/data/legacy.js`.
 
@@ -485,6 +489,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Equipment and crafting, 28 December.** Equip Best is manual. Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
 ## 11. The list of known faults
+
+**`stowed.mjs` still fails in one of the Paladin's 109 ways of being dressed**: the Cathedral Shield on the Blacksun suit has 3.7 cm of air where 3.5 are allowed. It was so before; the test used to stop at the Witch's crook and never got there. The seat is measured on his stand, which is being made anew. `poses`, `arrives`, `covered` and `flinch` fail on `claude/ual-rebuild` as well, with and without the skeletons.
 
 **The heroes' skills, 29 December.** No hero passes the animator of the two critics on his motion as a whole (7.0 to 8.0 of 8.5): families of skills end in one picture, some skills are the stand with a forearm moved, a weapon stands before its owner's face at the event, great strokes land on straight legs. Her lists: `docs/critics/overhaul-2026-12/round4_morales_1.md` to `_4.md`. By the tests: `whips.mjs` (arms that flip, worst in `stow` and `fetch` of nearly everybody), `hafts.mjs` 23 of 165, `folded.mjs` 24, `arrives.mjs` 11, `flinch.mjs paladin` 5. The Paladin at peace is at 8.0 with the other critic: his arm hangs beside the mace at his hip, and from behind the fist reads as holding it; a thumb behind the baldric was tried and looked worse.
 
@@ -666,6 +672,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**29 December, skeletons for the weapons.** The owner: "Make sure weapons have skeletons", and that none acts strange. Done on `claude/weapon-bones` (10.2d). `main` has a `src/render/bones.js` that this branch does not know: after the merge run `bones.mjs`, `rigid.mjs all=1` and look at one bow and one lantern.
 
 **29 December, the heroes looked at twice.** The owner asked for a quick double look at the models with the critics, in Blender, from sixteen sides, every animation, and a viewer with one box for Before and After; and while it ran: free hands at peace, sharp faces and lighter paint for everybody, nothing through bodies, axes that cut, more for whoever comes after Homunculus. Done, and what came of it: [`briefs/poses_state.md`](briefs/poses_state.md), last chapter. **Asked of the owner and not yet answered:** whether Wenna Tolliver is who they meant by "the character that you interact with after Homunculus"; whether the Paladin's left arm should hang as it does now or have a job well away from the mace; whether to fetch the townspeople's full-size skins from Meshy (free, needs their sign-in). **To show them:** `node tools/review/compare.mjs rev=c7caaca` (entry `before-after` in `.claude/launch.json`, port 8132), the tick box at the top.
 

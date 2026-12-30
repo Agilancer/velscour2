@@ -2,6 +2,7 @@
 // the limbs give, and an arrow lies on it from the moment she reaches for the string until it flies.
 import * as THREE from 'three';
 import { HELD, surface } from '../render/surface.js';
+import { put } from './sway.js';
 
 const V = THREE.Vector3, UP = new V(0, 1, 0), a = new V(), b = new V(), STR = new WeakMap();
 /** What is wood and what is string: a string is all long thin triangles; wood never is. */
@@ -21,14 +22,22 @@ function shaft() {
 /** Strings the bow in a mesh made of model g. pull(N, k): the string to the point N (in the bow's own frame), k of the way; arrow: whether one lies on it. */
 export function strung(mesh, g) {
   const c = part(g); if (!c.ok) return null; const G = mesh.geometry, I = G.index.array, [f, n] = G.lod || [0, G.index.count], keep = []; for (let i = f; i < f + n; i += 3) if (!c.is(i)) keep.push(I[i], I[i + 1], I[i + 2]);
-  const own = new THREE.BufferGeometry(); for (const k in G.attributes) own.setAttribute(k, k === 'position' ? G.attributes[k].clone() : G.attributes[k]); own.setIndex(keep); own.lod = own.low = [0, keep.length]; own.boundingBox = G.boundingBox; own.boundingSphere = G.boundingSphere.clone(); own.boundingSphere.radius *= 1.5; mesh.geometry = own;
-  const P = own.attributes.position, was = Float32Array.from(P.array), foot = mesh.material.userData.u?.uFoot, its = foot && { ...HELD, uniforms: { uFoot: foot } }, M = surface(new THREE.MeshStandardMaterial({ color: '#8d7f63', roughness: .8 }), its), W = surface(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: .1 }), its), str = [0, 1].map(() => { const m = new THREE.Mesh(cord(), M); m.castShadow = true; mesh.add(m); return m; }), arrow = new THREE.Mesh(shaft(), W); arrow.castShadow = true; arrow.visible = false; mesh.add(arrow);
-  const T = [c.up.clone(), c.dn.clone()], mid = c.up.clone().add(c.dn).multiplyScalar(.5), N = mid.clone(); let bent = -1;
-  const lay = (d) => {                                                      // the limbs give where they are thinnest: at the tips most of all, and come nearer to one another
-    if (Math.abs(d - bent) > .004) { bent = d; const B = P.array; for (let i = 0; i < B.length; i += 3) { const u = Math.min(1.1, Math.abs(was[i + 1]) / c.half), e = u * u * d; B[i] = was[i] + e * .30; B[i + 1] = was[i + 1] * (1 - e * .16); } P.needsUpdate = true; }
-    [c.up, c.dn].forEach((p, i) => T[i].set(p.x + d * .30, p.y * (1 - d * .16), p.z)); str.forEach((m, i) => { a.copy(T[i]).sub(N); const l = a.length(); m.position.copy(N); m.quaternion.setFromUnitVectors(UP, a.divideScalar(l)); m.scale.set(.0042 / mesh.scale.x, l, .0042 / mesh.scale.z); });
-  }; lay(0);
-  return { mid, pull(at, k, nocked, rest) { N.copy(mid).lerp(at, k); lay(Math.max(0, Math.min(.75, N.x - mid.x))); arrow.visible = nocked; if (nocked) { arrow.position.copy(N); arrow.quaternion.setFromUnitVectors(UP, b.copy(rest).sub(N).normalize()); arrow.scale.set(1 / mesh.scale.x, 1 / b.multiply(mesh.scale).length(), 1 / mesh.scale.z); } } };
+  const own = new THREE.BufferGeometry(); for (const k in G.attributes) own.setAttribute(k, G.attributes[k]); own.setIndex(keep); own.lod = own.low = [0, keep.length]; own.boundingBox = G.boundingBox; own.boundingSphere = G.boundingSphere; mesh.geometry = own; if (mesh.boundingSphere) mesh.boundingSphere.radius = G.boundingSphere.radius * 1.5;
+  // String and arrow are measured in true metres: the bow is drawn stouter than it is (data/hands.js), and what hung in that room and was turned came out skewed.
+  const S = mesh.scale.clone(), room = new THREE.Group(); room.scale.set(1 / S.x, 1 / S.y, 1 / S.z); mesh.add(room);
+  const foot = mesh.material.userData.u?.uFoot, its = foot && { ...HELD, uniforms: { uFoot: foot } }, M = surface(new THREE.MeshStandardMaterial({ color: '#8d7f63', roughness: .8 }), its), W = surface(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: .1 }), its), str = [0, 1].map(() => { const m = new THREE.Mesh(cord(), M); m.castShadow = true; m.userData.string = 1; room.add(m); return m; }), arrow = new THREE.Mesh(shaft(), W); arrow.castShadow = true; arrow.visible = false; room.add(arrow);
+  // Each limb is three stiff pieces on joints of the model (tools/forge/bones.py), from the grip outwards; the last carries the nock.
+  const J = g.joints || [], limbs = [['up', c.up], ['low', c.dn]].map(([n, end]) => ({ end, L: [1, 2, 3].map((k) => J.findIndex((q) => q.name === n + k)).filter((k) => k >= 0).map((k) => ({ bone: mesh.skeleton?.bones[k], at: new V(...J[k].at) })) }));
+  const mid = c.up.clone().add(c.dn).multiplyScalar(.5), N = mid.clone(), n0 = new V(), T = limbs.map((l) => l.end.clone().multiply(S)), long = T.map((t) => t.distanceTo(n0.copy(mid).multiply(S))), P = new V(), to = new V(), q = new THREE.Quaternion(), Z = new V(0, 0, 1), last = new V(9, 9, 9);
+  const give = (o, p, d) => { const u = Math.min(1.1, Math.abs(p.y) / c.half), e = u * u * d; return o.set(p.x + e * .30, p.y * (1 - e * .16), p.z).multiply(S); };          // the limbs give where they are thinnest: at the tips most of all, and come nearer to one another
+  /** One limb bent by d: a piece turns until its end lies where it should, and is never stretched for it. The nock is where the last one ends. */
+  const bend = ({ end, L }, d, out) => { if (!L[0]?.bone) return out.copy(end).multiply(S); P.copy(L[0].at).multiply(S); L.forEach((o, k) => { const next = L[k + 1]?.at || end; a.copy(next).sub(o.at).multiply(S); give(to, next, d).sub(P); q.setFromAxisAngle(Z, Math.atan2(a.x * to.y - a.y * to.x, a.x * to.x + a.y * to.y)); put(o.bone, S, o.at, P, q); P.add(a.applyQuaternion(q)); }); return out.copy(P); };
+  const all = long[0] + long[1], way = (d) => bend(limbs[0], d, T[0]).distanceTo(n0) + bend(limbs[1], d, T[1]).distanceTo(n0);
+  const lay = () => {                                                      // a string has one length, wherever on it the fingers are: both limbs give, as much as one another, until it reaches from nock to nock by way of them
+    if (N.distanceToSquared(last) > 1e-8) { last.copy(N); n0.copy(N).multiply(S); let d = 0; if (way(0) > all + 1e-4) { let hi = 1.5; for (let k = 0; k < 11; k++) { const m = (d + hi) / 2; if (way(m) > all) d = m; else hi = m; } way(d); } }
+    str.forEach((m, i) => { a.copy(T[i]).sub(n0); const l = a.length(); m.position.copy(n0); m.quaternion.setFromUnitVectors(UP, a.divideScalar(l)); m.scale.set(.0042, l, .0042); });
+  }; lay();
+  return { mid, pull(at, k, nocked, rest) { N.copy(mid).lerp(at, k); lay(); arrow.visible = nocked; if (nocked) { arrow.position.copy(n0); arrow.quaternion.setFromUnitVectors(UP, b.copy(rest).sub(N).multiply(S).normalize()); } } };
 }
 
 /** Aimed shots only. The recordings have different shoulder widths and draw lengths.

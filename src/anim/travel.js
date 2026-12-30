@@ -13,7 +13,7 @@ export const MOUNTS = {
   totem_master: { R: [-.10, -.105, 14, -.012], L: [.15, -.26, 0, -.01], pole: true },
   death_knight: { R: [0, -.16, -145, .004], blade: true },
   arcane_sorcerer: { R: [-.13, -.145, 24, .004], L: [.09, -.245, 0, -.015] },
-  carrion_witch: { R: [-.12, -.055, 15, .0, 'chest', .12], L: [.17, -.355, -4, -.01, 'hips'], pole: true },
+  carrion_witch: { R: [-.12, -.055, 15, -.012, 'chest', .12], L: [.17, -.355, -4, -.01, 'hips'], pole: true },
   bard: { R: [.015, -.145, 38, .004], lute: true },
   slime_lord: { R: [-.18, -.19, 12, .004], L: [.13, -.26, 0, -.015, 'hips'] },
   boomerang_knight: { R: [0, -.27, -24, .004], L: [0, -.08, -24, .002], crescents: true, twin: true },

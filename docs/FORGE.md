@@ -74,6 +74,16 @@ $PY tools/pets/wings.py minion_guardian                              # wings tha
 The body is cut into small cubes and each bone warms the flesh round it; heat goes through flesh and never through air, so a thigh does not pull the belly. Four bones to a point at most, smoothed. Loose things (straps, plates, small feathers) go whole with one bone.
 Run it on a model that has no skeleton yet, or on one it made itself: it writes the bones anew each time.
 
+## Skeletons for weapons
+
+Every `w_*.glb` carries one (`tools/forge/bones.py`, a minute for all 151; `--check` writes nothing). It opens in Blender as an armature with the mesh bound to it (`pack.py --plain <model> <out.glb>` first).
+
+- **`grip`** is the root: the middle of the leading fist, its y along the haft or blade. Where that is the game itself is asked (`tools/forge/grips.mjs`), so after a change of HILT, TURN or STOUT in `src/data/hands.js` run `bones.py` again. For what is not held in a fist it is the bar of a shield, the ring of a lantern, the strap of a scabbard, the underside of a book or an orb. **`tip`**, **`butt`** and **`grip2`** (the second fist) are marks and hold nothing.
+- **What is stiff hangs on `grip`, all of it, and is drawn as a plain Mesh**: a phone pays nothing for the skeleton. The engine keeps the joints beside the model (`g.joints`, `g.marks`).
+- **What moves in life has joints of its own** and is drawn as one SkinnedMesh: the table `MOVES` in `bones.py` (34 weapons: the six bows, the nunchaku, the censer, lanterns, ribbons, bells, chains, the pennant of the ochre lance). `src/anim/sway.js` swings them by their own weight; the bow is bent by `src/anim/bow.js`, the nunchaku by `chucks()` in `src/anim/arms.js`. A joint only ever turns: nothing is stretched or skewed.
+- **Something new that hangs:** look at it from near (`bones.py --look out.png <name>`), write its place into `MOVES`, bind it, then film it: `node tools/review/sway.mjs out <name> does=stand,walk,run,swing1,halt`.
+- **A tool that writes a weapon anew (`forge.py`, `held.py`, `graft.py`) leaves it without one**: `python tools/forge/bones.py <name>` afterwards. `node tools/tests/bones.mjs` says which is missing.
+
 ## Relief: after every model you build or repaint
 
 `/opt/bl/venv/bin/python tools/forge/relief.py --add <names...>` (all of them: no names, a minute). It measures which way up the creases of the normal map are and turns the tangents that disagree, in the file itself

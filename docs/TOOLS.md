@@ -3042,6 +3042,15 @@ What a recorded moment is in the words of a hero's own file (src/anim/own/<class
   node tools/motion/say.mjs <class> <set/name@second> ...        node tools/motion/say.mjs paladin paladin/idle4@0 paladin/slash@.67
 ```
 
+### `tools/motion/steady.py`
+
+```text
+A run with quiet shoulders. The jog of the Universal Animation Library (the same one on the man's and on the woman's mannequin) turns the breast 76 degrees from side to side over hips that stand still, and tips it 38: on a broad man that looks mincing (the owner, 30 December 2026).
+   python tools/motion/steady.py <fitted folder> <Hero> <from> <to> [yaw=.35] [roll=.3] [nod=.8] [arm=.55] [drive=1] [tuck=0] [cross=0] [lean=0]
+Takes <Hero>_Pack__<from>.npz as fit.py left it and writes <Hero>_Pack__<to>.npz beside it; then pack.py as ever. Legs, hips, timing and the fore-and-aft swing of the arms stay as recorded. Of what spine, breast and collar bones do about their own middle, `yaw`, `roll` and `nod` are the shares that are left;
+`arm` is the share left of how far upper arm, forearm and hand swing across the body, drive of how far they swing fore and aft; tuck: so many degrees the elbows are brought in to the ribs; cross: so many degrees the forearms point further in; lean: so many degrees more upright. Every turn in the file is one away from the rest, in the world, so each bone can be told by itself.
+```
+
 ### `tools/motion/strikes.mjs`
 
 ```text

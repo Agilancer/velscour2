@@ -16,5 +16,6 @@ export default {
     keep: { arms: [1, .7, 0], fores: [1, .8, 0], hands: [1, 1, .2], left: [1, 1, .7], sh: [1, 1, .7], spine: [0, .2, 0], chest: [0, .2, 0] }, ahead: [0, .1, .1], track: { stand: .15, walk: .10, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 40, nape: 11 }, lunge: [.52, .34],
   },
   clips, skills, signs,
-  peace: { stance: { ...LOOSE, ...OPEN }, gait: { carry: null, leap: .60 }, poise: poise(13, { root: [-.07, 0, 0], hips: [-1, 3, -3], chest: [-3, -2, 2], head: [1, 3, -1] }, { root: [.03, 0, 0], hips: [-1, 0, 1], chest: [-3, 0, 0], head: [1, -6, 1] }), moves: { idle: [m('idle')], ...goes('walk-free', 'run-free', 'run-free'), keep: { arms: [.5, 0, 0], fores: [.5, 0, 0], hands: [.6, 0, 0], left: [.5, 0, 0] } } },
+  // run-easy: as the Barbarian's (barbarian.js), steady.py yaw=.3 tuck=24 cross=24 drive=1.15: so his arm keeps clear of the mace at his hip in every suit (stowed.mjs)
+  peace: { stance: { ...LOOSE, ...OPEN }, gait: { carry: null, leap: .60 }, poise: poise(13, { root: [-.07, 0, 0], hips: [-1, 3, -3], chest: [-3, -2, 2], head: [1, 3, -1] }, { root: [.03, 0, 0], hips: [-1, 0, 1], chest: [-3, 0, 0], head: [1, -6, 1] }), moves: { idle: [m('idle')], ...goes('walk-free', 'run-easy', 'run-easy'), keep: { arms: [.5, 0, 0], fores: [.5, 0, 0], hands: [.6, 0, 0], left: [.5, 0, 0] } } },
 };

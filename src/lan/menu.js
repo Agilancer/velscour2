@@ -53,6 +53,20 @@ function onlineMenu(desktop) {
     <div class="v2row"><button class="act dim backups">Offline backup</button><button class="act dim logout">Sign out</button></div>`);
 }
 
+/** Continue, for whoever played online last: signed in if this device is remembered, and straight to their online heroes. Nobody is stranded where there is no net. */
+export async function again(app,proceed) {
+  try {
+    const {account}=await import('../ui/account.js'), remote=await account(app);
+    if (!remote) return;
+    app.useRoster(remote); proceed(remote.list().length?'load':'new');
+  } catch(e) {
+    const local=app.roster.list().length>0, d=dialog('Online heroes',`<p class="v2intro"></p><button class="act retry">Try again</button>${local?'<button class="act dim here">Play an offline hero</button>':''}`);
+    d.querySelector('.v2intro').textContent=e.message||'Your online heroes can’t be reached right now.';
+    d.querySelector('.retry').onclick=()=>{ d.close(); again(app,proceed); };
+    if (local) d.querySelector('.here').onclick=()=>{ d.close(); proceed('load'); };
+  }
+}
+
 export async function lobby(app,proceed,returning,code=null,online=false) {
   let remote, accountUI;
   if (online) {
@@ -142,7 +156,7 @@ export async function lobby(app,proceed,returning,code=null,online=false) {
     q('.backups').onclick=()=>accountUI.offlineBackup(app.roster,remote);
     q('.logout').onclick=async()=>{
       busy(true);
-      try { await accountUI.logout(); d.close(); }
+      try { await accountUI.logout(); d.close(); if (app.roster.online) app.backToTitle(); }
       catch(e) { busy(false);status.textContent=e.message; }
     };
     const list=q('.rooms'), refresh=q('.v2refresh');

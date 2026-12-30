@@ -7,6 +7,7 @@ import { FOLK, HEROES } from '../anim/heroes.js';
 import { CREATURES } from '../anim/creatures.js';
 import { foretell, strike } from './strikes.js';
 import { foeLife, foeBite, bite, horde } from '../data/scale.js';
+import { woke } from './traits.js';
 
 const rnd = (a, b) => a + (b - a) * Math.random(), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), pick = (l) => l[(Math.random() * l.length) | 0], mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
 export class Unit {
@@ -35,7 +36,7 @@ export class Foe extends Unit {
   }
   /** The air shakes round somebody great. hush in his row: only the floor does, and one goes on seeing him. */
   ripple(y, k, r, sec) { const G = this.G; if (this.F.hush) G.fx.m.add({ type: M.ring, x: this.x, z: this.z, r: 6.5, c: [.7, 1.1, .75], a: .5, life: sec * .8, fin: .04, fout: .9 }); else G.stage.post.wave(this.x, y, this.z, k, r, sec); }
-  wake(rise) { if (!this.asleep) return; this.asleep = false; if (this.F.sly) { this.body.rig.stop(.16); this.cds.fill(.1); this.haste = 1.5; } this.G.laws?.woke(this); for (const u of this.G.foes) if (u.asleep && u.pack === this.pack && (!u.F.sly || this.F.sly)) this.G.after(rnd(.05, .5), () => u.wake(rise)); if (Math.random() < .3 || this.F.boss) this.G.voice(this, 'wake'); }
+  wake(rise) { if (!this.asleep) return; this.asleep = false; if (this.F.sly) { this.body.rig.stop(.16); this.cds.fill(.1); this.haste = 1.5; } woke(this.G, this); for (const u of this.G.foes) if (u.asleep && u.pack === this.pack && (!u.F.sly || this.F.sly)) this.G.after(rnd(.05, .5), () => u.wake(rise)); if (Math.random() < .3 || this.F.boss) this.G.voice(this, 'wake'); }
   think(dt) {
     const G = this.G, F = this.F, h = G.hero, b = this.body; if (this.lamp) { this.lamp.x = this.x; this.lamp.z = this.z; } if (this.born > 0) { this.born -= dt; return; } if (this.staked) { this.vx = this.vz = 0; this.busy = .2; return; } for (let i = 0; i < this.cds.length; i++) this.cds[i] -= dt * this.as;
     if (this.asleep) { this.vx = this.vz = 0; const d = this.dist(h); if ((F.sly && !this.champion ? d < 1.7 || (d < 5.5 && h.vx * (this.x - h.x) + h.vz * (this.z - h.z) < -.6) : d < (this.champion ? 11 : 9.5)) && !h.dead && G.nav.clear(this.x, this.z, h.x, h.z)) this.wake(); return; }

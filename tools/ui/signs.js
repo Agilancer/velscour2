@@ -1,4 +1,4 @@
-// The pictures on cards (demons, bets, debts, prizes), photographed from the game's own models: node tools/ui/signs.js   → assets/ui/signs.webp, eight across; which is where: tools/ui/signs.mjs, src/ui/icons.js
+// The pictures on cards (horns, deeds, prizes), photographed from the game's own models: node tools/ui/signs.js   → assets/ui/signs.webp, eight across; which is where: tools/ui/signs.mjs, src/ui/icons.js
 const { open, ROOT } = require('../tests/lib'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 (async () => {
   const o = await open({ viewport: { width: 300, height: 300 } }), P = o.page; P.on('console', (m) => m.type() === 'error' && console.log(m.text())); await P.goto(`${o.url}tools/ui/signs.html`); await P.waitForFunction(() => window.OK, null, { timeout: 60000 }); let r, n = 1e9; for (let i = 0; i < n; i += 8) { r = await P.evaluate(([a, b]) => go(a, b), [i, i + 8]); n = r[0]; }

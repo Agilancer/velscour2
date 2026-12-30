@@ -1,10 +1,16 @@
 // The title has its own renderer and lifetime. Storage and party setup return here unless a seat is chosen.
 // The caller starts the background before the first land is ready.
 import { vault, offer } from './storage.js';
-import { lobby, invitation } from '../lan/menu.js';
+import { lobby, invitation, again } from '../lan/menu.js';
+import { wasOnline } from './last.js';
 import { Title } from './title.js';
 
 export function front(app, boot, low, returning) {
+  const online = wasOnline(returning), more = boot.querySelector('[data-mode=load]');
+  if (online) {                                                                     // whoever played online last goes on online; their heroes on this device keep a button of their own
+    more.dataset.mode = 'again'; more.querySelector('b').insertAdjacentHTML('afterend', '<small>Online heroes</small>');
+    if (returning) { more.insertAdjacentHTML('afterend', '<button data-mode="load"><b>Offline Heroes</b></button>'); boot.querySelector('nav').classList.add('both'); }
+  }
   const canvas = boot.querySelector('canvas'), buttons = [...boot.querySelectorAll('button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let title, last = performance.now(), next = last, pending, finish, raf, started = false;
@@ -81,7 +87,7 @@ export function front(app, boot, low, returning) {
     if (!finish || e.button !== 0 || e.target.closest('button') || boot.inert) return;
     hit(2 * e.clientX / innerWidth - 1, 1 - 2 * e.clientY / innerHeight);
   };
-  let index = returning ? 1 : 0;
+  let index = returning || online ? 1 : 0;
   const move = (dir=1) => { index = (index + dir + buttons.length) % buttons.length; buttons[index].focus({ preventScroll: true }); };
   function key(e) {
     if (document.querySelector("dialog[open]") || e.repeat || !finish || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -99,6 +105,7 @@ export function front(app, boot, low, returning) {
       sound(); app.audio.play('confirm', .7);
       if (button.dataset.mode === 'vault') return vault(app.roster);
       if (['lan','online'].includes(button.dataset.mode)) return lobby(app, leave, app.roster.list().length>0, null, button.dataset.mode==='online');
+      if (button.dataset.mode === 'again') return again(app, leave);
       leave(button.dataset.mode);
     };
   });

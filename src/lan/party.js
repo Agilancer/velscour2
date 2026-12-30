@@ -121,6 +121,8 @@ export class Party {
   retire(p) {
     if (!p.h) return;
     const h=p.h; h.dead=h.retired=true;
+    // Their Madness waits for them in the next place.
+    (this.minds||=new Map()).set(p.id,h.madness||0); if (h.raving) this.G.vigil.madness.fade(h,true);
     h.body.dispose();
     for (const t of h.trails||[]) t.t.open=false;
     for (const a of [...this.G.allies]) if (a.owner===h) this.G.dismiss(a,false);
@@ -152,7 +154,7 @@ export class Party {
     const [body]=await Promise.all([G.wardrobe.hero(s.cls,s.gear),G.arm(s)]);
     if (!this.active || this.peers.get(p.id)!==p) return body.dispose();
     const h=p.h=new Hero(G,s,body);
-    h.seat=p.id; h.controls={}; h.save.auto=false;
+    h.seat=p.id; h.controls={}; h.save.auto=false; h.madness=this.minds?.get(p.id)||0;
     this.place(h); body.root.visible=p.online; G.stage.S.add(body.root); this.refresh();
     if (!this.guest && !this.totals.has(p.id)) this.totals.set(p.id,[0,0,0]);
   }
@@ -189,7 +191,7 @@ export class Party {
       I.to={...point(...m.to),t:0}; p.nextWalk=p.last+70;
     }
     if (m.target) I.foe=this.G.foes.find(f=>f.net===m.target && h.dist(f)<18);
-    if (m.cast>=0 && !I.cast) I.cast=m.cast===7?'ult':m.cast===6?'flask':SKILLS[h.save.slots[m.cast]];
+    if (m.cast>=0 && !I.cast) I.cast=m.cast===8?'mad':m.cast===7?'ult':m.cast===6?'flask':SKILLS[h.save.slots[m.cast]];
   }
   step(dt) {
     const {G}=this, now=performance.now();
@@ -265,7 +267,7 @@ export class Party {
     this.next=Math.max(.01,this.next+.05);
     const G=this.G;
     const players=[G.hero,...this.others()].map(h=>[h.seat,...pose(h),Math.round(h.mp),Math.round(h.mpMax),Math.round(h.smite),h.save.flasks,
-      h.save.slots.map(k=>quant(Math.max(0,h.cds[k]||0))),this.totals.get(h.seat),this.peers.get(h.seat)?.seq||0,conditions(h)]);
+      h.save.slots.map(k=>quant(Math.max(0,h.cds[k]||0))),this.totals.get(h.seat),this.peers.get(h.seat)?.seq||0,conditions(h),Math.floor(h.madness||0),Math.ceil((h.mad||0)*10)]);
     const foes=G.foes.map(f=>[f.net??=++this.serial,...pose(f),f.kind,f.champion?1:0,f.asleep?1:0,f.body.rig?.playing()?.name||'',f.born>0?1:0,conditions(f)]);
     const shots=[];
     for (const s of G.caster.shots) if (s.H?.c?.team===1) shots.push([quant(s.x),quant(s.y),quant(s.z),s.el]);

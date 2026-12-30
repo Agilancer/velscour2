@@ -7,7 +7,7 @@ const { Hero } = await import('../../src/game/hero.js');
 const { Unit } = await import('../../src/game/unit.js');
 const { Loot } = await import('../../src/game/loot.js');
 const { Nav } = await import('../../src/world/gen.js');
-const { Maw } = await import('../../src/live/rites.js');
+const { Curse } = await import('../../src/live/rites.js');
 const { rng } = await import('../../src/core/math.js');
 
 const noop = () => {}, fx = { add: noop, remove: noop, one: noop, burst: noop };
@@ -16,13 +16,14 @@ function scene() {
     live: true, t: 0, lvl: 5, rnd: rng(3), jobs: [], input: { mx: 0, mz: 0 }, nav: new Nav(64, 64),
     vigil: { emit: noop, asks: [], hint: noop, ask(q) { this.now = q; } },
     fx: { p: fx, m: fx, b: fx }, stage: { lights: fx, post: { wave: noop }, quake: noop },
-    vfx: { light: noop, pillar: noop, gore: noop }, gibs: { meat: noop },
+    vfx: { light: noop, nova: noop, pillar: noop, gore: noop }, gibs: { meat: noop },
     sound: noop, float: noop, banner: noop, danger: noop, around: () => [],
-    errand() { this.resumed = true; return { x: -1, z: 0 }; }
+    errand() { if (this.vigil.curse?.on) return null; /* as errand() of game.js: they hold out at the chest */ this.resumed = true; return { x: -1, z: 0 }; }
   });
   G.nav.g.fill(1);
   G.vigil.G = G;
-  G.vigil.maw = new Maw(G.vigil);
+  G.boss = null; G.over = false; G.vigil.ready = true; G.night = { n: 1 }; G.vigil.madness = { add: noop, feed: noop }; G.vigil.arrivals = { place: true, wave: () => ({ all: [], sent: true, over: true }) }; /* whoever comes for the chest is dead at once: here it is about the chest */
+  G.vigil.curse = new Curse(G.vigil);
   G.loot = new Loot(G);
   G.loot.figure = async () => null;
   const h = G.hero = Object.setPrototypeOf(new Unit(G, {
@@ -34,40 +35,16 @@ function scene() {
   return { G, h, frame };
 }
 
-for (const outcome of ['normal', 'take', 'chew', 'bite']) {
+for (const outcome of ['plain', 'cursed']) {
   for (const fps of [20, 30, 60]) {
-    const { G, h, frame } = scene(), s = h.save;
+    const { G, h, frame } = scene(), s = h.save, C = G.vigil.curse; C.odds = outcome === 'cursed' ? 1 : 0;
     const random = Math.random;
     try {
-      Math.random = () => outcome === 'normal' ? .9 : .1;
-      const chest = { x: 11.8, z: 10 };
-      G.open(chest); G.open(chest);
-      G.portal = { x: 10, z: 10, t: 5 };
-      G.door(.05); assert.ok(!G.portal.used, 'left through the portal while opening');
-      if (outcome !== 'normal') {
-        const choose = i => { const q = G.vigil.now; G.vigil.now = null; q.options[i].go(); };
-        for (let i = 0; i < 3 * fps; i++) frame(1 / fps);
-        assert.equal(h.x, 10); assert.ok(!G.resumed);
-        if (outcome !== 'take') {
-          Math.random = () => .9; choose(1); // a successful chew
-          for (let i = 0; i < fps; i++) frame(1 / fps);
-          assert.ok(!G.resumed, 'left between choices');
-        }
-        Math.random = () => .1;
-        choose(outcome === 'bite' ? 1 : 0);
-      }
-      // Send the last item beyond pickup range, away from the normal route.
-      Math.random = () => .99;
-      const count = { normal: 2, take: 3, chew: 3, bite: 1 }[outcome];
-      for (let i = 0; i < 8 * fps && !G.resumed; i++) {
-        const complete = s.gold > 0 && s.bag.length === count;
-        frame(1 / fps);
-        if ((i + 1) / fps < (outcome === 'bite' ? .55 : 1.18)) assert.equal(h.x, 10, 'moved before the final landing');
-        if (G.resumed) assert.ok(complete, 'left before the final pickup');
-      }
-      assert.ok(G.resumed && h.x > 11 && !G.loot.collecting);
-      assert.equal(G.loot.all.length, 0);
-      assert.equal(s.bag.length, count);
+      const chest = { x: 11.8, z: 10 }; Math.random = () => .5; G.open(chest); G.open(chest);
+      G.portal = { x: 10, z: 10, t: 5 }; G.door(.05); assert.ok(!G.portal.used, 'left through the portal while opening'); assert.equal(!!C.on, outcome === 'cursed'); G.portal = null;
+      let waves = 0, was = 0; Math.random = () => .99;      // the last item lands beyond reach, away from the way
+      const count = outcome === 'cursed' ? 4 : 2; for (let i = 0; i < 40 * fps && !G.resumed; i++) { C.update(1 / fps); if (C.on) { assert.ok(!G.resumed, 'left before the curse was broken'); waves = Math.max(waves, C.on.n); was++; } frame(1 / fps); if (G.resumed) assert.ok(s.gold > 0 && s.bag.length === count, `left before the final pickup: ${s.bag.length} of ${count}`); }
+      assert.ok(G.resumed && !G.loot.collecting); assert.equal(waves, outcome === 'cursed' ? 3 : 0); assert.equal(G.loot.all.length, 0); assert.equal(s.bag.length, count);
     } finally { Math.random = random; }
   }
   console.log('ok:', outcome, 'at 20, 30 and 60 steps/s');

@@ -21,7 +21,7 @@ export class Mirror {
   }
   controls(stop=false) {
     const {input:I,hero:h}=this.G, {party}=this;
-    const cast=I.cast==='ult'?7:I.cast==='flask'?6:I.cast?h.save.slots.indexOf(I.cast.id):-1;
+    const cast=I.cast==='mad'?8:I.cast==='ult'?7:I.cast==='flask'?6:I.cast?h.save.slots.indexOf(I.cast.id):-1;
     const to=I.to && I.to!==this.walk ? [I.to.x,I.to.z] : null;
     const target=I.foe && I.foe!==this.aim ? I.foe.net : 0;
     const ok=this.link.send({type:'input',seq:++party.seq,epoch:party.epoch,
@@ -65,6 +65,10 @@ export class Mirror {
       const h=this.player(row[0]);
       if (!h) continue;
       h.netPose=row;
+      // What the host says about this hero's Madness, last two columns.
+      h.madness=row[19]||0; const left=(row[20]||0)/10;
+      if (left>0 && !(h.mad>0)) { G.vigil.madness.wear(h); G.vigil.madness.burst(h,h.raving.d); }
+      if (!(left>0) && h.raving) G.vigil.madness.fade(h); else h.mad=left;
       if (h===G.hero) {
         h.mp=row[11]; h.mpMax=row[12]; h.smite=row[13]; h.save.flasks=row[14];
         h.save.slots.forEach((k,i)=>{ if (k) { h.cds[k]=row[15][i]/100; (h.cdm||={})[k]=Math.max(h.cdm[k]||0,h.cds[k]); } });
@@ -147,6 +151,7 @@ export class Mirror {
     if (u.hero) {
       u.busy=Math.max(0,u.busy-dt);
       u.wary(dt);
+      if (u.mad>0) { u.mad=Math.max(.01,u.mad-dt); G.vigil.madness.look(u,dt,u.mad); }
       const I=G.input;
       if (self && !u.dead && !u.busy && !snap && !this.link.lost && (I.mx || I.mz)) {
         G.nav.move(u,I.mx*u.speed*dt,I.mz*u.speed*dt);

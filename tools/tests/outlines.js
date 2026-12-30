@@ -34,7 +34,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
       const hero = actor(-3.5, 0), foe = actor(0, 1), boss = actor(1.4, 0), friend = actor(4, 0);
       hero.body.root.add(new T.Mesh(new T.BoxGeometry(.8, 1.2, .5), mat));
       foe.asleep = true; foe.x = 50; boss.F.boss = true;
-      const G = { hero, foes: [foe, boss], allies: [], town: { all: [friend] }, input: { foe }, vigil: { wager: {} } };
+      const G = { hero, foes: [foe, boss], allies: [], town: { all: [friend] }, input: { foe }, vigil: {} };
       const mark = () => Game.prototype.outlines.call(G, lines);
       const result = new T.WebGLRenderTarget(post.w, post.h, { depthBuffer: false });
       const go = post.go.bind(post);

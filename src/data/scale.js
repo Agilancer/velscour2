@@ -34,11 +34,11 @@ export const scarFor = (n) => Math.round(xpFor(99) * (.5 + n * .012)), scarWorth
 // ------------------------------------------------------------------------------------------------ the Nights
 /**
  * An area may be walked again on a later Night. Up to level 100 a Night raises the level of everything in it by three; past that it multiplies.
- * Life grows faster than bite, both slow down after the fiftieth step, and every few Nights bring a Law (data/nights.js): something the enemy does, not only something it has.
+ * Life grows faster than bite, both slow down after the fiftieth step. What the enemy does changes too: more packs have a trait (game/traits.js), more ambushes come (live/arrivals.js), and guardians learn (data/nights.js); `more` is what all that pays.
  */
 export function night(base, n) {
-  const want = base + 3 * (n - 1), lvl = Math.min(TOP, want), over = Math.max(0, (want - TOP) / 3), a = Math.min(50, over), b = Math.max(0, over - 50);
-  return { n, lvl, over, life: 1.10 ** a * 1.06 ** b, bite: 1.05 ** a * 1.025 ** b, xp: 1 + .08 * (n - 1) + .04 * over, find: 9 * (n - 1) ** .9 + 6 * over, gold: 1 + .10 * (n - 1) };
+  const want = base + 3 * (n - 1), lvl = Math.min(TOP, want), over = Math.max(0, (want - TOP) / 3), a = Math.min(50, over), b = Math.max(0, over - 50), more = 1 - Math.exp(-(n - 1) / 7);
+  return { n, lvl, over, life: 1.10 ** a * 1.06 ** b, bite: 1.05 ** a * 1.025 ** b, xp: (1 + .08 * (n - 1) + .04 * over) * (1 + .25 * more), find: 9 * (n - 1) ** .9 + 6 * over + 24 * more, gold: (1 + .10 * (n - 1)) * (1 + .34 * more) };
 }
 /** How stubborn they are: an ordinary one should stand for two or three seconds in the middle of a fight and hurt while it does. The first levels are gentler, while the hero has one skill and a borrowed mace. */
 export const toil = (l) => 1.7 + 2.1 * (1 - Math.exp(-(l - 1) / 9)) + .5 * s(l), temper = (l) => 2.2 + 5.0 * (1 - Math.exp(-(l - 1) / 28)) + 3.4 * s(l);

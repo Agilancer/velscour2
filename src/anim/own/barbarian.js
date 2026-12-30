@@ -2,8 +2,8 @@
 // Who he is: the heaviest man of the twenty, and he knows it. He stands tall with his chest open and his weight on the front leg, the axes hang from straight arms because they are heavy, and nothing about him hurries until he strikes.
 // How he fights: an axe in each fist, by turns. The arm that has just struck is the guard while the other one comes; the hip of the striking side goes first, then the shoulder, then the fist, and the head of the axe last of all. No blow stops dead: it runs through, and the next is thrown out of where it ends.
 // In four files: this one (how he stands and goes), barbarian_blows.js, barbarian_skills.js, and what both are made with, barbarian_base.js.
-import { poise } from './kit.js'; import { edged } from '../edge.js'; import EDGE from './barbarian_edge.js';
-import { RUN, m } from './barbarian_base.js'; import { clips } from './barbarian_blows.js'; import { skills, signs } from './barbarian_skills.js';
+import { poise, fist } from './kit.js'; import { edged } from '../edge.js'; import EDGE from './barbarian_edge.js';
+import { m, HANG, RUN, LOOSE } from './barbarian_base.js'; import { clips } from './barbarian_blows.js'; import { skills, signs } from './barbarian_skills.js';
 
 export default edged({
   soft: .34, stance: { ...HANG, ...fist(76, 76) }, runPose: RUN,

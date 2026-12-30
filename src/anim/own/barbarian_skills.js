@@ -1,5 +1,5 @@
 // The Barbarian: what only he can do: every skill of his book, his signature and his Cataclysm. Who he is and how he fights: barbarian.js; the arms told more than once: barbarian_base.js.
-import { O3, hit } from './kit.js'; import { R, L, cut, act, told, RG, LG, both, UP, BK, flat, IDLE, TRAIL, REC, RECL, LOW, COCK, OVER } from './barbarian_base.js';
+import { O3, hit } from './kit.js'; import { R, L, cut, act, told, RG, LG, both, UP, BK, flat, IDLE, TRAIL, REC, RECL, LOW, HIGH, COCK, OVER, SPREAD } from './barbarian_base.js';
 
 export const skills = {
   // ================ Rage

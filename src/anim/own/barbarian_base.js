@@ -11,7 +11,8 @@ export const LOOSE = { ...R([.34, -.93, -.10], [.20, -.90, .38], [.06, -.86, .50
 // ---- How a deed is written. act(recording, [[second of the deed, second of the recording, another recording from here on, where the last one had got to, how long they melt] ...], events, more) keeps the whole man as he was recorded, arms and all: every blow that is a blow.
 // told(seconds, recording, [[...]], events, [[second, { where arms and hafts point, seen from the floor }] ...], more): the recording carries him, the arms do what no archive has: drum, hood, stake, two axes thrown at once.
 export const T = { on: 'L', over: .72, boots: { L: [17, 17, 12], R: [20, -15, 26] }, hips: [0, -6, 4], chest: [-4, 3, -4], head: [2, 0, 0], ...HANG };
-export const { cut, reels, u } = deeds(T, { cm: 1.272e-2, h: [0, .02], z: [-.001, .001], two: true, J: { hips: [0, 1.303, .02], L: { h: [.173, 1.182, .02], f: [.327, .217, -.001] }, R: { h: [-.174, 1.181, .02], f: [-.322, .207, .001] } } });
+const made = deeds(T, { cm: 1.272e-2, h: [0, .02], z: [-.001, .001], two: true, J: { hips: [0, 1.303, .02], L: { h: [.173, 1.182, .02], f: [.327, .217, -.001] }, R: { h: [-.174, 1.181, .02], f: [-.322, .207, .001] } } });
+export const cut = made.cut, reels = made.reels, u = made.u;
 export const named = (at) => at.map(([t, v, to, ...r]) => (to ? [t, v, m(to), ...r] : [t, v])), act = (n, at, ev, o) => cut(m(n), named(at), ev, { depth: .42, tail: .28, ...o }), told = (dur, n, at, ev, keys, o) => u(dur, m(n), at, ev, keys, { depth: .42, ...o });
 /** Struck: where the recording is at first, at the worst of it and at the end; how much further he is thrown (trunk in degrees, hips in leg lengths). Fast into it, slow out. */
 export const wince = (n, [a, b, c], by, hips) => ({ ...reels(m(n), [[0, a], [.07, b], [.17, b + (c - b) * .15], [.48, c]], [], { up: [[0, O3], [.07, by, hips], [.17, by.map((v) => v * .85), hips], [.48, O3]] }), fade: .035, home: .19, most: 1 });

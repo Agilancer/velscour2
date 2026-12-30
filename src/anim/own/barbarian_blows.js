@@ -1,5 +1,5 @@
 // The Barbarian: what everybody can do: his five blows, the great stroke, guard, struck, down, leap, and all he does at peace. Who he is and how he fights: barbarian.js; the arms told more than once: barbarian_base.js.
-import { O3, hit, cast } from './kit.js'; import { R, L, cut, act, told, wince, ends, RG, LG, both, UP, BK, flat, IDLE, TRAIL, ASIDE, REC, RECL, LOW, HIGH, COCK, OVER } from './barbarian_base.js';
+import { O3, hit, cast } from './kit.js'; import { R, L, cut, act, told, wince, ends, RG, LG, both, UP, BK, flat, IDLE, TRAIL, ASIDE, REC, RECL, LOW, WIDE, HIGH, COCK, OVER, SPREAD } from './barbarian_base.js';
 
 export const clips = {
   // ---- the plain blows, by turns: right, left, right, left, both. At the pace the archive's man swings at, for the head of an axe weighs what it weighs: it is hauled up, it hangs behind him for a moment, it falls, and it goes on when he would like to stop. Each one is thrown out of where the last one ended.

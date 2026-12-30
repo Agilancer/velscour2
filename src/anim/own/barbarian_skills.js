@@ -24,7 +24,7 @@ export const skills = {
 };
 export const signs = {
   // Custom Kine, light combo, last blow: wound up low and level across
-  signature: act('k-light-d', [[0, .01], [.26, .16], [.48, .32], [.60, .42], [.72, .50]], [[.34, 'whoosh'], [.46, 'hit']], { tail: .36, wring: 46 }),
+  signature: act('k-light-d', [[0, .01], [.26, .16], [.48, .32], [.60, .42], [.72, .50]], [[.34, 'whoosh'], [.46, 'hit']], { fade: .14, tail: .36, wring: 46 }),
   // UAL, Sword_Heavy_Combo from its second turn on: twice round and all of it into one stone
   great: act('~cut-heavy', [[0, 1.13], [.14, 1.21], [.42, 1.60], [.52, 1.73], [.74, 1.93], [.92, 2.24], [1.06, 2.46], [1.16, 2.50], [1.28, 2.60], [1.40, 2.71], [1.47, 2.80]], [[.26, 'whoosh'], [.70, 'whoosh'], [1.20, 'whoosh'], [1.32, 'hit']], { tail: .44, wring: 46, f: also(rolled('L', [[1.02, 0], [1.12, 36], [1.22, 28], [1.28, 0]]), turned('R', [0, 0, 1], [[.32, 0], [.48, -14], [.86, -14], [1.02, 0]]), turned('R', [1, 0, 0], [[.32, 0], [.48, 14], [.86, 14], [1.02, 0]]), narrow([[.22, 0], [.32, -10], [.38, -10], [.50, 0]])) }),
 };

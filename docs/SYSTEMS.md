@@ -34,8 +34,8 @@ A small thing every ten or twenty seconds, a choice every minute, something odd 
 | Souls, the last blow, the parry, the stopped heart, the one that got away (`fight.js`) | in the fight itself |
 | Black candles, the cursed chest (`rites.js`) | things that stand and wait. A cursed chest calls three waves, then opens |
 | The Unseen Hand (`hand.js`) | every 24 dead pay for one grab, three at most; press on an enemy, drag it through the others, let it fly. Heavy ones hang low, guardians are slapped. Left alone with three, it helps itself |
-| Things that break (`wreck.js`, `lesson.js`) | a tap breaks a jar, a crate, a tombstone; a held finger sweeps through all of them; three in a row are a rampage and feed Madness. The first quiet moment in a land shows it once, with a hand and a ring on a real jar; glints mark what breaks |
-How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`, `madness.js`, `critters.js`, `lesson.js`.
+| Things that break (`wreck.js`, `lesson.js`) | a tap breaks a jar, a crate, a tombstone; a held finger sweeps through all of them; three in a row are a rampage and feed Madness. The first quiet moment in a land shows it, with a hand and a ring on a real jar, and the sweep right after it; on Auto the hero takes the few steps to where such things stand together and waits for the finger, unless a foe is near. Each half until it was done, three times at most; glints mark what breaks |
+How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`, `madness.js`, `critters.js`, `lesson.js`, `soon.js`.
 
 ## Quests (`src/quest/`, `src/data/quests/`)
 Fourteen books, one a land and one for the main story *Let It Be Me*; how a quest is written down: [`QUESTS.md`](QUESTS.md). The save keeps `tales`: what is open and at which step, what is done and how one chose, flags, names on the tablecloth, letters, how many places have been finished since.

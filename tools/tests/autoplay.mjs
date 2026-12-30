@@ -256,7 +256,7 @@ console.log('ok: one lair prompt, held input, automatic answer');
   const G = Object.assign(Object.create(Game.prototype), {
     place, hero: h, live: true, t: 0, leg: 0, foes: [], needs: () => [],
     A: { boss: { cx: 10, cz: 10 }, props: [], kit: {} },
-    nav: { free: (x, z) => ({ x, z }) }, loot: { want: noop }, wreck: { urge: noop, lesson: {} },
+    nav: { free: (x, z) => ({ x, z }) }, loot: { want: noop }, wreck: { urge: noop, lesson: { way() { return null; } } },
     vigil: { asks: [], hushed: noop, emit: noop, curse: {} }, after: noop, slowmo: noop, stage: { quake: noop },
     wardrobe: { has: () => ready, fetch: async () => {
       if (++fetched === 1) throw Error('interrupted download');

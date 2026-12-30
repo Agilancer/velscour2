@@ -3,6 +3,8 @@ import { Unit } from './unit.js';
 import { CLASSES } from '../data/classes.js';
 import { SKILLS, range } from '../data/skills.js';
 import { fits, chest } from '../data/containers.js';
+import { worth } from '../data/items.js';
+import { breakDown } from './forge.js';
 import { xpFor, scarFor, TOP } from '../data/scale.js';
 import { sheet, blow, rankOf, costOf, waitOf, tune, gain } from './sheet.js';
 import { Powers } from './powers.js';
@@ -45,39 +47,52 @@ export class Hero extends Unit {
   spend() { spendOn(this.save); } loadout() { slotsFor(this.save); }
   learn(k) { if (!this.can(k)) return false; const s = this.save; s.pts--; s.ranks[k.id] = (s.ranks[k.id] || 0) + 1; if (s.ranks[k.id] === 1) { if (k.m.free && !s.basic) s.basic = k.id; else if (!k.m.free) { const i = s.slots.indexOf(null); if (i >= 0) s.slots[i] = k.id; } } this.G.hud?.dirty(); return true; }
   gain(xp) { const s = this.save; s.xp += Math.round(xp * this.o.xp); if (s.lvl >= TOP) { while (s.xp >= scarFor(s.scars)) { s.xp -= scarFor(s.scars); s.scars++; this.recalc(); this.G.scar?.(s.scars); } return; } let up = false; while (s.lvl < TOP && s.xp >= xpFor(s.lvl)) { s.xp -= xpFor(s.lvl); s.lvl++; s.pts += 1 + (s.lvl % 2 === 0 ? 1 : 0); up = true; } if (up) { if (s.autoSkills) { this.spend(); this.loadout(); } if (s.autoNails) drive(s); this.pow.read(); this.recalc(); this.hp = this.hpMax; this.mp = this.mpMax; this.G.levelUp(); } }
-  /** What is found goes into the bag. It is put on by the player, or on Auto in a town (live/folk.js, outfit). */
+  /** What is found goes into the bag. By hand the player puts it on. On Auto the hero puts on what is better where he picked it up, and what he wore goes into the bag; what only became better since is seen to in a town (live/folk.js, outfit). Gives back by what share it made him better, or false. */
   take(it) {
+    const s = this.save, old = s.gear[it.slot], v = s.auto && !old?.held ? this.better(it) : 0;
+    if (v > .01) { this.wear(it); if (old && old.id > 9) this.put(old); this.G.sound(/weapon|offhand/.test(it.slot) ? 'equip_weapon' : /ring|amulet/.test(it.slot) ? 'equip_ring' : 'equip_armour', this.x, this.z, .5); return v; }
+    this.put(it); return false;
+  }
+  /** Into the bag, the chest, or what waits to be claimed. */
+  put(it) {
     // Loot.take checks room before collecting world drops. Direct gifts
     // (including unique quest rewards) have no world drop to come back to.
     if (!this.stash(it)) {
       (this.save.awaiting ||= []).push(it);
       this.G.vigil?.note(it.name, 'Reward saved. Free a slot and claim it in Chests.', 'catch');
     }
-    return false;
   }
   /** By what share this would make the hero better. */
   better(it) { return gain(this.save, this.C, it, this.pow.P, buildOf(this.save)?.suits); }
-  /** Everything in the bag that is better goes on; again, until nothing is: one thing may make another worse. What was worn before goes into the bag. Gives back what is on now and was not. */
+  /** Everything in the bag that is better goes on; again, until nothing is: one thing may make another worse. What was worn before goes into the bag, and what the player holds on to (held) stays on. Gives back what is on now and was not. */
   wearBest() {
     const s = this.save, on = new Set();
     for (let i = 0; i < 24; i++) {
-      let b = null, v = .01; for (const it of s.bag) { const g = this.better(it); if (g > v) { v = g; b = it; } }
+      let b = null, v = .01; for (const it of s.bag) { if (s.gear[it.slot]?.held) continue; const g = this.better(it); if (g > v) { v = g; b = it; } }
       if (!b) break; const old = s.gear[b.slot]; this.wear(b); if (old && old.id > 9) s.bag.push(old); on.add(b);
     }
     return [...on].filter((it) => s.gear[it.slot] === it);
+  }
+  /** On Auto a full bag and a full chest never leave anything lying: the spare piece worth least is broken down on the spot, as a hand can do anywhere. Never what is locked, has a name or is better than what is worn, and not for those who want to keep their spare gear. */
+  makeRoom() {
+    const s = this.save; if (!s.auto || s.autoJunk === 'keep') return false;
+    let L = []; for (const it of s.bag.filter((q) => q.q < 5 && !q.kept).sort((a, b) => worth(a) - worth(b)).slice(0, 6)) { if (this.better(it) > .01) continue; L.push(it); if (breakDown(s, L)) L = []; if (fits(s, 'bag')) return true; }          // the first piece of a new metal takes the place it frees: then it is two or three
+    return false;
   }
   stash(it) {
     const s = this.save;
     if (fits(s, 'bag')) { s.bag.push(it); return 'bag'; }
     const box = s.personal ||= chest();
     if (fits(box, 'personal')) {
-      box.bag.push(it);
+      box.bag.push(it); if (s.auto) it.over = 1;
       this.G.vigil?.note(it.name, 'Bag full. Sent to your personal chest.', 'catch');
       return 'personal';
     }
     return null;
   }
-  wear(it) { this.save.gear[it.slot] = it; const i = this.save.bag.indexOf(it); if (i >= 0) this.save.bag.splice(i, 1); this.pow.read(); this.recalc(); if (it.suit || it.slot === 'weapon' || it.slot === 'offhand') { this.G.wardrobe.dress(this.skin || this.body, this.save.gear); if (this.G.fx) { const e = this.G.vfx; e.p.burst(this.x, 1, this.z, { n: 16, r: .5, v: [.4, 1.6], vy: [.4, 1.4], s: [.04, .10], c: [2.6, 2.1, 1.2], life: [.4, .9], t: 34 }); } } this.G.hud?.dirty(); }
+  /** What did not fit into the bag on Auto comes out of the chest again in a town, to be put on or sold. The bag may be too full until then: the shop is the first thing there. What the player laid into the chest stays there. */
+  unload() { const s = this.save, L = s.autoJunk === 'keep' ? [] : (s.personal?.bag || []).filter((it) => it.over && !it.kept); if (L.length) s.personal.bag = s.personal.bag.filter((it) => !L.includes(it)); for (const it of L) { delete it.over; s.bag.push(it); } return L.length; }
+  wear(it) { const was = this.save.gear[it.slot]; if (was && was !== it) delete was.held; delete it.over; this.save.gear[it.slot] = it; const i = this.save.bag.indexOf(it); if (i >= 0) this.save.bag.splice(i, 1); this.pow.read(); this.recalc(); if (it.suit || it.slot === 'weapon' || it.slot === 'offhand') { this.G.wardrobe.dress(this.skin || this.body, this.save.gear); if (this.G.fx) { const e = this.G.vfx; e.p.burst(this.x, 1, this.z, { n: 16, r: .5, v: [.4, 1.6], vy: [.4, 1.4], s: [.04, .10], c: [2.6, 2.1, 1.2], life: [.4, .9], t: 34 }); } } this.G.hud?.dirty(); }
   // ------------------------------------------------------------------------------------------- playing
   ready(k) { if (!k || (this.cds[k.id] || 0) > 0) return false; const F = this.pow.F, g = GROUP[k.kind]; if (F.has('silence') && g === 'word') return false; if (F.has('alone') && k.kind === 'summon') return false; return F.has('bloodmagic') ? this.hp > this.lifeCost(k) + this.hpMax * .12 : this.mp >= this.cost(k); }
   lifeCost(k) { return this.cost(k) / Math.max(1, this.mpMax) * this.hpMax * .16; }

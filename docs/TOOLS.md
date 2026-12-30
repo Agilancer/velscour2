@@ -1517,6 +1517,14 @@ Is every weapon stiff? A weapon never bends, stretches or skews, whatever the ha
   A hand bone that is scaled unevenly and turned skews what it holds: that is what looks like a lance that bends. Also said, and no fault by itself: how far a weapon turns inside the closed fist (pivot).
 ```
 
+### `tools/tests/road.mjs`
+
+```text
+The road and what a hero wears on it, on paper: one land after the other and never a leap in level, no place locked for good to anybody (heroes from before the road was put in order
+among them), every place on every Night near the level of the hero who enters it, and on Auto what is better is put on where it was found.
+  node tools/tests/road.mjs
+```
+
 ### `tools/tests/room.js`
 
 ```text

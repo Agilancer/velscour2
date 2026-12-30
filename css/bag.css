@@ -42,7 +42,7 @@
 .panel.bag .segs small { display:block; line-height:1; }
 .panel.bag .bagin footer .act { padding:0; font-size:14px; min-height:48px; }
 .bag .pieceTools { display:flex; gap:8px; margin-bottom:6px; }
-.bag .pieceTools button { flex:1; padding:0; font-size:14px; }
+.bag .pieceTools button { flex:1; padding:0; font-size:14px; } .bag .pieceTools .hold[aria-pressed=true] { color:#ffe5a3; filter:brightness(1.45); }
 .bag .cell.reagent { color:var(--q); }
 .bag .reagent svg,.workshop svg { fill:currentColor; stroke:none; }
 .bag .reagent svg { position:absolute; width:72%; left:14%; top:5%; }

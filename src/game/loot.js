@@ -126,7 +126,7 @@ export class Loot {
   }
   take(o) {
     const G = this.G, h = G.hero, it = o.it;
-    if (!this.room(it)) {
+    if (!this.room(it) && !(!it.goods && h.makeRoom())) {
       if (!o.blocked) G.vigil.note('Bag and chest full', 'Free a slot to collect ' + it.name + '.', 'catch');
       o.blocked = true;
       o.want = false;

@@ -77,6 +77,7 @@ node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.
 /opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
 . tools/meshy/env.sh; $PY tools/forge/pack.py --check   # every model lies packed (half the room, the page may weigh 1 GB); after a merge that brought models: --all
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
+node tools/tests/road.mjs                         # the road goes up level by level, every place is near the hero's level, and Auto wears what is better but never what is pinned
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian
 node tools/tests/madness.js; node tools/tests/critters.js                              # Madness fills, burns, ends; ambushes, traits, deeds; every critter comes, can be tapped and is worth something; part=... for one of them

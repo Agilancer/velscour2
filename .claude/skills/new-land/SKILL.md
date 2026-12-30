@@ -12,7 +12,7 @@ Read `docs/style/level_layout.md`, `docs/style/level_assets.md`, `docs/style/lev
 4. **Models**: sculpted by script in Blender without a window (`tools/blend`, `bash tools/blend/make.sh`), or kitbashed. `relief.py --add`, `paint.py`, a look from the game's camera, the neighbour test.
 5. **Foes and guardian**: skill `new-foe`, one after the other.
 6. **Song and voices**: `docs/style/sound.md`. **Words**: `docs/style/words.md`.
-7. Only now a line in `src/data/places.js` and its place in `WAY`. Half a land is never registered.
+7. Only now a line in `src/data/places.js`; `WAY` puts it in its place by land and level (`node tools/tests/road.mjs`). Half a land is never registered.
 8. `area.mjs 20`, `world.mjs`, `unique.mjs --all`, `perf.js` (aim: 320 thousand triangles, 140 draws at `mid`; limit: 700 thousand, 330), then `play.js` on five seeds with five classes: 0 errors, 0 to 3 deaths, no standing still (`stuck.js`, `walk.js area= class= seed=` for one whole walk in numbers).
    What breaks there: `brittle` and `litter` in the land's `index.js`, at least eight kinds, then `wreck.mjs`.
 9. `node tools/review/survey.js` at 390x844, 844x390 and 1280x720. The neighbour test: `node tools/review/neighbours.js docs/look/lands_portrait.jpg` puts every open land side by side; the new one must be told from all others at a glance.

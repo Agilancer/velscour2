@@ -1,5 +1,5 @@
 // The places of the map (data/world.js) that can be walked today: which kit builds them, who rules them, what falls from their sky, how they sound.
-// To open another: write its kit (world/lands.js) and its light (world/moods.js), then add a line here and to WAY. tools/tests/area.mjs checks the rest.
+// To open another: write its kit (world/lands.js) and its light (world/moods.js), then add a line here, anywhere: WAY puts it where its land and its level belong. tools/tests/area.mjs checks the rest.
 import { AREAS } from './world.js';
 import { LAIRS } from './lairs.js';
 /** song: root in Hz, mode (semitones), beat (seconds a step), lead (see audio/score.js), how often it speaks, what drones, drum (x hit, o soft, . rest), bass line of the drone. */
@@ -89,8 +89,9 @@ const P = {
   sky_lanes: { kit: 'lanes', ship: {}, guardian: 'ap_reckoner', sky: 'mist', beds: { 'amb/sea_storm': .30 }, song: { root: 55.0, mode: [0, 2, 3, 5, 7, 8, 10], beat: .42, lead: 'horn', often: .16, drone: 'wind', drum: 'x..x..o.x..x.oo.', bass: [0, -4, -2, 3] }, rise: 'He keeps an account of every ship. Yours is due', still: 'The sky is empty' },
 };
 export const PLACES = Object.fromEntries(Object.entries(P).map(([id, p]) => [id, { id, name: AREAS[id].name, level: AREAS[id].level, about: AREAS[id].about, lord: AREAS[id].boss, ...p }]));
-/** The order they are walked in until the rest of the road is open. */
-export const WAY = Object.keys(P);
+/** The order they are walked in: land after land as on the map, and in each land by level, its town first. Not the order of the lines above, for lands come in as they are finished:
+    for three days a hero of level 3 was sent to a tree of level 14 and then back to a field of level 4 (tools/tests/road.mjs). */
+export const WAY = Object.keys(P).sort((a, b) => AREAS[a].act - AREAS[b].act || AREAS[a].level - AREAS[b].level || !!P[b].town - !!P[a].town);
 /** The first of the places nobody is killed in, and the one everybody goes home to: laid out by hand (world/town.js), no guardian, no Night, no turn on the way. Any other town stands in P like every place, with `town: true` and no guardian (lands/quicktown.js): the road goes through it. */
 PLACES.herrington_hollow = { id: 'herrington_hollow', name: AREAS.herrington_hollow.name, level: 1, about: AREAS.herrington_hollow.about, kit: 'hollow', town: true, sky: 'mist', beds: { 'amb/forest_night': .26, 'amb/torch_loop': .10 }, song: { root: 73.4, mode: [0, 2, 3, 5, 7, 9, 10], beat: .74, lead: 'voice', often: .15, drone: 'strings', drum: '................', bass: [0, -4, 3, -2] } };
 /** The lairs (data/lairs.js): not on the road, met through a quest, with a script of their own (lands/lairs). */
@@ -110,5 +111,8 @@ export const fallen = (sv) => (sv.done ||= sv.depth > 1 ? { ruined_temple: sv.de
 export const placeOf = (sv) => PLACES[sv.at] || PLACES.ruined_temple;
 /** A place may be entered once the one before it has been cleared, or walked through if it is a town. */
 export const open = (sv, id) => { if (id === HOME) return true; const i = WAY.indexOf(id), D = fallen(sv); return i === 0 || (i > 0 && (D[id] > 0 || D[WAY[i - 1]] > 0 || sv.at === id)); };
-/** The level its people have on the first Night: its own, but never far over the hero's head while the road between is still closed. Every time it has been cleared the next Night begins (night() in scale.js). */
-export const baseOf = (sv, id) => Math.max(1, Math.min(PLACES[id].level, sv.lvl + 1 - Math.min(3 * (fallen(sv)[id] || 0), sv.lvl)));
+/** So many levels may a place lie under the hero, and so many over: a hero who has outgrown a place meets people who have grown too, and what they drop is worth picking up. */
+export const UNDER = 1, OVER = 1;
+/** The level its people have on the first Night: its own, but never far from the hero's, neither over it nor under it. Every time it has been cleared the next Night begins (night() in scale.js),
+    and what the Nights add is taken off here, so that Night n of any place is a fair fight until the hero stands at the top. While somebody walks it goes up with them (game.js, rise). */
+export const baseOf = (sv, id) => { const n = 3 * (fallen(sv)[id] || 0); return Math.max(1, Math.min(Math.max(PLACES[id].level, sv.lvl - UNDER - n), sv.lvl + OVER - Math.min(n, sv.lvl))); };

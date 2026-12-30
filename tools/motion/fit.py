@@ -9,6 +9,7 @@ the ribs, a blow that met in the middle passes to one side. And a recorded fight
            a straight arm stays straight. `carry` lowers the hand that wears the shield by so many metres: his covers a man from chin to knee, the mannequin had a buckler's size in mind
   clear    (left, right) a free hand hangs and swings no nearer to the middle of the breast than so many metres: past pouches, belt and coat; a little nearer where it swings forward
   behind   a hand that goes behind his back goes round it: so many metres behind the line of the shoulders, not through coat and hood
+  turn     (breast, head): the breast and both arms look so many degrees further to his left (minus: to his right), the back takes half of it, the head only its own share: whoever carries a shield walks and runs with that shoulder first
   lift     the hips rise by this share of what they had sunk; not where he kneels, jumps or falls, and never further than the legs reach
 CLIPS changes any of these for single recordings: the first line that fits counts."""
 import numpy as np, sys, os, glob, re
@@ -19,22 +20,16 @@ STD = dict(std=dict(back=(10, .5), gaze=12, carry=0, lift=.4, follow=.5), clips=
 MEN = dict(STD, pack='Ualm', body='barbarian_pitborn paladin_pilgrim dragoon_stormkite lancer_gatewarden gunner_broadside monk_mendicant wizard_burntatlas'); WOMEN = dict(STD, pack='Ualf', body='ranger_leafcloak rogue_nightblade ranger_owlhour rogue_ashcoat')
 MAN = dict(shoulder=.152, arm=.278, fore=.283)                                            # the mannequin of the packs, in metres
 HERO = dict(                                                                              # who is not in it gets own()
-  paladin=dict(pack='Paladin', body='paladin_pilgrim paladin_dawnguard paladin_cathedral paladin_seraph paladin_blacksun', std=dict(back=(7, .45), gaze=13, carry=.12, lift=.5, follow=.5), clips=[
-    # at peace, hands free, what he carries stowed on hip and back: out of other packs (rest, rest2, stroll.., jog, overback..)
-    (r'^rest', dict(back=(2, .3), gaze=2, carry=0, lift=.6, clear=(.37, .37))),
-    (r'^stroll', dict(back=(2, .3), gaze=2, carry=0, lift=.5, clear=(.40, .39))),
-    (r'^jog', dict(back=(5, .3), gaze=2, carry=0, clear=(.38, .37))),
-    (r'^overback', dict(back=(6, .4), gaze=8, carry=0, behind=.25)),
-    (r'death', dict(back=(90, 1), gaze=90, carry=0, lift=0)),
-    (r'casting(_1)?$', dict(back=(12, .6), gaze=40, carry=.04, lift=.3)),                 # he kneels to pray: the knee stays on the ground
-    (r'crouch', dict(back=(9, .5), carry=.03, lift=.25)),
-    (r'block', dict(carry=.06)),
-    (r'power_up|casting_2', dict(carry=.04, gaze=20)),
-    (r'impact', dict(back=(14, .6), gaze=24, carry=.06)),
-    (r'^run', dict(back=(4, .15), gaze=2, carry=.10, calm=.5)),                                      # the game looks down on him from fifty degrees: whoever leans into the run shows his hood
-    (r'^(walk|strafe)', dict(back=(2, .15), gaze=2, carry=.14, lift=.85)),
-    (r'^(idle|turn)', dict(back=(3, .35), gaze=9, carry=.14, lift=.6)),
-    (r'^(attack|slash)', dict(back=(7, .35), gaze=8, carry=.08, lift=.45)),
+  # stands behind a tall shield as straight as a candle: whoever looks down on him from fifty degrees shall see a face, not a hood. The left arm is told in src/anim/own/paladin_base.js, for no recorded man ever wore a shield from chin to knee
+  paladin=dict(pack='Paladin', body='paladin_pilgrim paladin_dawnguard paladin_cathedral paladin_seraph paladin_blacksun', std=dict(back=(6, .4), gaze=10, carry=0, lift=.5, follow=.5), clips=[
+    (LEFT, dict(back=(90, 1), gaze=90, lift=0)),
+    (r'impact|^hit', dict(back=(14, .6), gaze=24)),
+    (r'^(walk|run)-free', dict(back=(3, .2), gaze=3, lift=.5, clear=(.36, .36))),                                            # at peace: both hands free
+    (r'^run', dict(back=(6, .25), gaze=4, lift=.3, calm=.18, turn=(-26, 0))),
+    (r'^walk', dict(back=(2, .2), gaze=4, lift=.7, calm=.3, turn=(-26, 0))),
+    (r'^idle-shield', dict(back=(2, .3), gaze=6, lift=.75, turn=(9, 0))),
+    (r'^idle', dict(back=(2, .3), gaze=6, lift=.75)),
+    (BLOW, dict(back=(7, .35), gaze=8, lift=.55)),
   ]),
   # those who live in a town (assets/motion/folk.bin): one set for sixty bodies, so it is measured against the middle of a dozen of them, and what one body needs of its own is said in src/anim/lines/folk.js
   folk=dict(pack='Folk', body='folk_finn folk_bess folk_cael folk_dain folk_gorm folk_perrin folk_ysabet folk_quill npc_captain npc_gamble npc_socket npc_weapons', std=dict(back=(6, .6), gaze=8, carry=0, lift=.5, follow=.5), clips=[(r'sitting', dict(back=(90, 1), gaze=14, lift=0))]),
@@ -77,6 +72,9 @@ def fit(z, H, o):
     q = qn(z['q'].astype(float)); p = z['p'].astype(float); rest = z['rest'].astype(float); sho, l1, l2 = H; old = q.copy(); MAN = dict(zip(('shoulder', 'arm', 'fore'), z['man'].astype(float))) if 'man' in z else globals()['MAN']          # rokoko.py has fitted it to one body of ours already, and says to which
     for b in (0, 1, 2, 3): q[:, b] = upright(q[:, b], *o['back'])
     if 'calm' in o: q[:, 2] = still(q[:, 2], o['calm']); q[:, 1] = still(q[:, 1], (1 + o['calm']) / 2)
+    if 'turn' in o:
+        T = lambda a: about(np.broadcast_to(Y, q.shape[:1] + (3,)), np.full(len(q), np.radians(a)))
+        for b, a in ((1, o['turn'][0] / 2), (2, o['turn'][0]), (3, sum(o['turn']) / 2), (4, o['turn'][1])): q[:, b] = mul(T(a), q[:, b])
     D = mul(q[:, 2], inv(old[:, 2]))
     for b in (5, 6): q[:, b] = mul(D, q[:, b])
     n = rot(q[:, 4], np.array([0, 0, 1.])); dn = -np.degrees(np.arcsin(np.clip(n[:, 1], -1, 1))); g = o['gaze']; want = np.where(dn > g, g + 6 * np.tanh((dn - g) / 24), dn); ax = unit(np.cross(unit(n * [1, 0, 1]), np.broadcast_to(Y, n.shape))); q[:, 4] = mul(about(ax, np.radians(dn - want)), q[:, 4])

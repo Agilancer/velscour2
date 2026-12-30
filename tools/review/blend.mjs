@@ -19,7 +19,7 @@ if (K.folk) {          // folk=1: the names are models of townspeople (folk_rowe
   process.exit(0);
 }
 for (const c of WHO) {
-  const b = await hero(c), R = b.rig, st = b.st, sp = CLASSES[c].speed || 5.3, step = (n, dt = 1 / 60) => { for (let i = 0; i < n; i++) { st.x += st.vx * dt; st.z += st.vz * dt; b.update(dt); } };
+  const b = await hero(c); await b.brought; const R = b.rig, st = b.st, sp = CLASSES[c].speed || 5.3, step = (n, dt = 1 / 60) => { for (let i = 0; i < n; i++) { st.x += st.vx * dt; st.z += st.vz * dt; b.update(dt); } };
   if (!b.root.parent) new THREE.Scene().add(b.root);          // without a world round him the dead man never lets go of what he holds
   let skin = null; b.root.updateMatrixWorld(true); b.root.traverse((m) => { if (m.isSkinnedMesh && !m.userData.held && !skin) skin = m; }); const bones = skin.skeleton.bones, inv = skin.skeleton.boneInverses, M = new THREE.Matrix4(), I = new THREE.Matrix4();
   const seen = (m) => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }, things = () => { const L = []; b.root.parent.traverse((m) => { if (m.isMesh && (!m.isSkinnedMesh || m.userData.held) && !m.isInstancedMesh && m.geometry?.attributes?.position && m.geometry.attributes.position.count < 90000) L.push(m); }); return L; };

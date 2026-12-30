@@ -8,6 +8,7 @@ import { hung, straps } from './buckle.js';
 import { HILT, TURN } from '../data/hands.js';
 import { edges, flat } from './edge.js';
 import { put } from './sway.js';
+import { flask } from './flask.js';
 
 const V = THREE.Vector3, tmp = new V(), tmp2 = new V(), neck = new V(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), UP = new V(0, 1, 0);
 const HAFTS = new WeakMap(), PALMS = new WeakMap(), BARE = new WeakMap(), mid2 = (a, k) => { a.sort((x, y) => x - y); const n = a.length - 1; return a[Math.round(n * k)]; };
@@ -399,7 +400,7 @@ export function arm(o, rig, hold, kind, what) {
   if (D.moves?.lies && hold.R) S.edge = flat(rig, hold.R, D.moves.lies); else if (D.moves?.edge) S.edge = edges(rig, root, { R: hold.R, L: left === 'twin' ? hold.L : null });
   let pack, dressed; // Measure the dressed back only when gear first leaves a hand.
   const buckled = (q, dt, k) => { if (k < .001) return; g1.copy(S.strap.axis).applyQuaternion(q); rig.buckle('L', [g1.x, g1.y, g1.z], dt, k); };
-  return { hold, left, grip, down(dt) { if (S.buckle > 0) buckled(rig.shield, dt, (S.buckle = Math.max(0, S.buckle - dt / .2))); if (swing) swing(dt, root.getWorldPosition(g1).y, 4); if (hold.back) hold.back.position.z = -.05 + .09 * (rig.fell || 0); },          // on the dead: a loose stick falls by itself, and what is on the back lies on it
+  return { hold, left, grip, /** The flask he drinks from (flask.js), once it is there. */ cup(mesh) { S.cup = flask(o, rig, mesh, { L: hollow(o, rig, 'L', .085, true), R: hollow(o, rig, 'R', .085, true) }); }, down(dt) { if (S.buckle > 0) buckled(rig.shield, dt, (S.buckle = Math.max(0, S.buckle - dt / .2))); if (swing) swing(dt, root.getWorldPosition(g1).y, 4); if (hold.back) hold.back.position.z = -.05 + .09 * (rig.fell || 0); },          // on the dead: a loose stick falls by itself, and what is on the back lies on it
     update(dt = .016) { pack?.restore(); if (S.was0) { if (hold.R.parent === o.points.handR) { hold.R.position.copy(S.was0.p); hold.R.quaternion.copy(S.was0.q); } S.was0 = null; } S.edge?.off(); this.go(dt); S.edge?.on(dt);
       if (D.peace?.mounts) {
         if (rig.away.R || rig.away.L) {
@@ -415,7 +416,7 @@ export function arm(o, rig, hold, kind, what) {
       if (w?.pull) { const Y = rig.layers[rig.layers.length - 1]; w.free = Y && Y.out === null && !/^hurt|^guard/.test(Y.name || '') ? !!Y.c.one?.some(([a, b]) => Y.t >= a && Y.t < b) : !!(D.moves?.lone && rig.moveW > .4 && rig.run > .4); }          // a deed says when it is one-handed: one: [[from, to]...]; moves.lone: he runs with the weapon in one hand
       if (S.belt) { const Y = rig.layers[rig.layers.length - 1], on = !!(Y && Y.out === null && Y.c.flail); hold.L.visible = on; S.belt.visible = !on; S.belt.material = hold.L.material; }
       if (swing && hold.L.visible) { S.calm = (S.calm ?? 9) + ((rig.layers.some((l) => l.out === null && !/^hurt|^guard/.test(l.name || '')) ? 1.4 : 9) - (S.calm ?? 9)) * (1 - Math.exp(-14 * dt)); swing(dt, root.getWorldPosition(g1).y, S.calm, skull()); }
-      const Y = rig.layers[rig.layers.length - 1], off = Y && Y.out === null && Y.c.gone; if (off || S.off) { S.off = false; for (const s of ['R', 'L']) if (hold[s]) { const w = off?.[s], v = !(w && !rig.easy && Y.t >= w[0] && Y.t < w[1]); hold[s].visible = v; if (!v) S.off = true; } if (off) S.off = true; }                     // what is thrown leaves the hand and is caught again: gone: { R: [from, to] } in a clip; what hangs on his back while he drinks at peace stays there
+      const Y = rig.layers[rig.layers.length - 1], off = Y && Y.out === null && Y.c.gone; if (off || S.off) { S.off = false; for (const s of ['R', 'L']) if (hold[s]) { const w = off?.[s], v = !(w && !rig.easy && Y.t >= w[0] && Y.t < w[1]); hold[s].visible = v; if (!v) S.off = true; } if (off) S.off = true; } S.cup?.(Y);                     // what is thrown leaves the hand and is caught again: gone: { R: [from, to] } in a clip; what hangs on his back while he drinks at peace stays there
       S.t += dt;
       if (hold.back) hold.back.position.z = -.05 + .09 * (rig.fell || 0);
       if (S.cane) {                                                            // whoever stands still has set his staff down: it goes through the fist until its foot is on the floor, and up again as he moves off

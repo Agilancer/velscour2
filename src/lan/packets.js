@@ -16,7 +16,7 @@ const pose=p=>list(p,24) && p.length>=11 && p.slice(0,11).every(int) &&
 function event(e) {
   if (!list(e,6)) return false;
   const [what,v,key,x,z,target]=e;
-  if (what==='cast') return seat(v) && text(key) && bounded(x) && bounded(z) && index(target);
+  if (what==='cast' || what==='turn') return seat(v) && text(key) && bounded(x) && bounded(z) && index(target);
   if (what!=='warn'||!v||!bounded(v.x)||!bounded(v.z)||!bounded(v.life)||
       !list(v.c,3)||v.c.length!==3||!v.c.every(bounded)) return false;
   return Object.keys(v).every(k=>k==='c'||(['x','z','r','l','w','yaw','type','a','life','hole'].includes(k) && bounded(v[k])));

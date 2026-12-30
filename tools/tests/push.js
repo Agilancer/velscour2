@@ -1,0 +1,29 @@
+// Does the first blow go where the thumb points, however slow the thumb is? Every hero, an enemy on the right, a push to the left.   node tools/tests/push.js [ranger,vampire] [part=1/3]
+// The strike does not wait for the thumb longer than 90 ms, but until it falls it turns to it (src/game/hero.js, late). A made-up finger, exact to the picture, says where: at once, after 60 ms, two pictures after the blow has begun, and never (a tap: the nearest, and at once). Asked is where the blow falls and who is hurt by it, not where it was meant to go.
+const { open } = require('./lib'), A = process.argv.slice(2), part = A.find((s) => s.startsWith('part='))?.slice(5).split('/').map(Number), names = A.find((s) => !s.includes('='))?.split(','); let bad = 0;
+const one = async (cls) => {
+  const o = await open({ viewport: { width: 844, height: 390 }, dpr: 1, touch: true }), P = o.page, no = (t) => { bad++; console.log(`  ${cls}: ${t}`); }; await P.addInitScript(() => { if (!localStorage.getItem('velscour2.1')) localStorage.setItem('velscour2.1', JSON.stringify({ last: 'paladin', heroes: {}, opts: { quality: 'low', zoom: 1 } })); });
+  await P.goto(`${o.url}?go&class=${cls}&seed=3&q=low&lvl=12`); await P.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 90000 }); await P.waitForTimeout(1200);
+  await P.evaluate(async () => {
+    const G = APP.G, h = G.hero, C = G.caster, first = G.A.kit.packs[0].of[0][0], M = G.vigil.mood; h.save.auto = false; for (let i = 0; i < 120 && !G.wardrobe.has(first); i++) await new Promise((k) => setTimeout(k, 100)); for (const f of G.foes) f.x += 500; for (const p of G.packs) p.up = true; M.ask = M.vermin = 0; G.vigil.asks.length = 0; G.vigil.now = null; G.hud.ask(null); window.R = {};
+    const u = h.use.bind(h); h.use = (...v) => { const r = u(...v); if (r) R.began = true; return r; }; const w = APP.hands.floor(-1, 0), l = Math.hypot(w.x, w.z); for (const k of ['melee', 'proj', 'beam']) { const f = C[k].bind(C); C[k] = (c, q, L, H, x, z, t) => { if (c === h && R.fell === undefined) { const a = k === 'proj' ? Math.atan2(x - h.x, z - h.z) : h.yaw; R.fell = (Math.sin(a) * w.x + Math.cos(a) * w.z) / l; } return f(c, q, L, H, x, z, t); }; } const hu = G.hurt.bind(G); G.hurt = (q, H, ...v) => { if (H?.c === h && q === window.FOE) R.hurt = true; return hu(q, H, ...v); };
+  });
+  for (const [say, when] of [['a push', 0], ['a push after 60 ms', 60], ['a push after the blow has begun', 'late'], ['a tap', null]]) {
+    const r = await P.evaluate(async (when) => {
+      const G = APP.G, h = G.hero, w = APP.hands.floor(1, 0), l = Math.hypot(w.x, w.z), zz = (ms) => new Promise((k) => setTimeout(k, ms)), pic = () => new Promise(requestAnimationFrame), far = 1.5 + h.r, W = [w.x / l, w.z / l];
+      /* a floor with room on both sides: he stands in the middle of it, the enemy an arm's length to the right */
+      if (!window.SPOT) for (let r = 0; r < 14 && !window.SPOT; r += .5) for (let i = 0; i < 16; i++) { const x = h.x + Math.sin(i * .3927) * r, z = h.z + Math.cos(i * .3927) * r; if ([-3, -2, -1, 0, 1, 2, 3].every((k) => G.nav.ok(x + W[0] * k, z + W[1] * k)) && G.nav.clear(x - W[0] * 3, z - W[1] * 3, x + W[0] * 3, z + W[1] * 3)) { window.SPOT = { x, z }; break; } } if (!window.SPOT) return { none: true };
+      const u = window.FOE && !FOE.dead ? FOE : G.spawn(G.A.kit.packs[0].of[0][0], SPOT.x + W[0] * far, SPOT.z + W[1] * far, 10, { asleep: false }); window.FOE = u; const put = () => { h.x = SPOT.x; h.z = SPOT.z; h.vx = h.vz = 0; Object.assign(u, { x: SPOT.x + W[0] * (far + u.r), z: SPOT.z + W[1] * (far + u.r), push: null, asleep: false, born: 0, stun: 99, hp: 1e7, hpMax: 1e7 }); }; for (let i = 0; i < 60 && h.busy > 0; i++) await zz(50); await zz(700); put(); await pic(); await pic(); put(); window.R = {};
+      const H = document.querySelector('.strike'), b = H.getBoundingClientRect(), X = b.left + b.width / 2, Y = b.top + b.height / 2, ev = (t, x, el = window) => el.dispatchEvent(new PointerEvent(t, { pointerId: 77, pointerType: 'touch', bubbles: true, cancelable: true, clientX: x, clientY: Y })), t0 = performance.now(); ev('pointerdown', X, H); let soon = true, n = 0;
+      if (when === null) { await pic(); await pic(); ev('pointerup', X); for (; n < 30 && !R.began; n++) await pic(); } else { if (when === 'late') { for (let i = 0; i < 90 && !R.began; i++) await pic(); await pic(); await pic(); soon = R.fell === undefined; } else while (performance.now() - t0 < when) await pic(); ev('pointermove', X - 17); await pic(); ev('pointermove', X - 34); await zz(60); ev('pointerup', X - 34); }
+      for (let i = 0; i < 60 && R.fell === undefined; i++) await zz(25); await zz(when === null ? 500 : 350); return { fell: R.fell ?? null, hurt: !!R.hurt, soon, n };
+    }, when);
+    if (r.none) { no('no floor with room on both sides'); break; }
+    if (when === null) { if (!(r.fell < -.8)) no(`${say} does not strike the nearest (${r.fell?.toFixed(2)})`); if (r.n > 3) no(`${say} strikes only ${r.n} pictures after the thumb has gone`); } else if (!r.soon) no(`${say}: it had fallen already, nothing was tested`); else { if (!(r.fell > .8)) no(`${say} strikes somewhere else (${r.fell?.toFixed(2)})`); if (r.hurt) no(`${say} to the left hurts whoever stands on the right`); }
+  }
+  if (o.errors.length) no(o.errors[0].slice(0, 300)); await o.close();
+};
+(async () => {
+  const { BUILDS_OF } = await import('../../src/data/builds.js').catch(() => ({})), all = names || Object.keys(BUILDS_OF || {}), L = part ? all.filter((c, i) => i % part[1] === part[0] - 1) : all; if (!L.length) { console.log('no heroes to test'); process.exit(1); }
+  for (let i = 0; i < L.length; i += 3) await Promise.all(L.slice(i, i + 3).map((c) => one(c).catch((e) => { bad++; console.log(`  ${c}: ${String(e).slice(0, 200)}`); }))); console.log(bad ? `${bad} faults` : `ok: the first blow of ${L.length} heroes goes where the thumb points`); process.exit(bad ? 1 : 0);
+})();

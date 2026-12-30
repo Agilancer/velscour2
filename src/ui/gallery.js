@@ -7,6 +7,7 @@ import { ICON } from './hud.js';
 import { faceIcon, skillIcon, ultIcon, placeIcon } from './icons.js';
 import { Naming } from './naming.js';
 import { glyph } from './hands.js';
+import { lobby } from '../lan/menu.js';
 
 const number = n => (Number(n) || 0).toLocaleString('en');
 const date = s => s.savedAt ? new Date(s.savedAt).toLocaleString(undefined, {
@@ -43,6 +44,7 @@ export class Gallery {
       <div class="go">
         <div class="rec" role="status"></div>
         <button class="act dim more" aria-controls="hero-story" aria-expanded="false">Details</button>
+        <button class="act dim mates" hidden>Party</button>
         <button class="act descend"></button>
       </div>`;
     const q = this.q = selector => hall.querySelector(selector);
@@ -52,6 +54,7 @@ export class Gallery {
     q('.ar.r').onclick = () => this.step(1);
     q('.more').onclick = () => this.details(!hall.classList.contains('details'));
     q('.descend').onclick = () => app.begin();
+    q('.mates').onclick = () => { if (!app.entering && !app.pick && !app.naming.on) lobby(app, mode => this.open(mode), true, null, true); };
     app.naming = new Naming(app, hall);
     q('.pen').onclick = () => {
       if (this.saved && !app.pick && !this.failed) app.naming.open(this.saved.cls, this.saved.name, true);
@@ -100,6 +103,7 @@ export class Gallery {
     q('h1').textContent = roster.online ? (load?'Online Heroes':'New Online Hero') : load ? 'Load Character' : 'New Character';
     q('.switch span').textContent = load ? 'New Game' : 'Saves';
     q('.switch').hidden = load && !this.ids.length;
+    q('.mates').hidden = !roster.online || !!app.party || !load;                     // straight here from Continue: hosting and joining are one tap away
     const list = q('.twenty');
     list.setAttribute('aria-label', load ? 'Saved heroes' : 'Choose a class');
     list.replaceChildren();

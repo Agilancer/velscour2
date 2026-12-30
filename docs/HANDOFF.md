@@ -48,7 +48,7 @@ A grimdark isometric action RPG in full 3D that plays itself, in the browser, on
 | Foes | 101 kinds, 14 of them guardians |
 | Animals, pets, servants | 17 beasts with their own rigs, walking servants of the summoners |
 | Places | 235 on the map in 13 lands; **18 can be played** plus the town: Ruined Temple, Gallows Road, Weeping Orchard, Thornwood Barrow, Forsaken Wilds, Charnel Vaults, Skull-Lined Catacombs, Thornwick Motte (a siege), Moonlit Necropolis, Desecrated Cathedral, Fungal Grotto, the Iron Express (a train), Infernal Forge, Frozen Ossuary, Crowfield, Hanging Ossuary, the Bellfounder's Yard, Drownmill, and Herrington Hollow |
-| Systems | one giant passive tree (a flayed god, pinned with nails), 80 builds, 60 relics, set gifts, Nights with 16 Laws, the Vigil (things to do while watching), a town with eleven traders |
+| Systems | one giant passive tree (a flayed god, pinned with nails), 80 builds, 60 relics, set gifts, Nights, Madness, the Vigil (things to do while watching), a town with eleven traders |
 | Models | 810 GLB files; a start fetches about 41 MB |
 | Meshy | 12,600 credits spent on 577 things; 389 were left on 25 December 2026 |
 | Things that break | 98 models of twelve matters, six goods for the crafts |
@@ -160,7 +160,7 @@ Everything is started from the root of the repository. Each file begins with a c
 | `photos.js out.png [paladin_reliquary:chest sun_mace ...]` | the large pictures of things as bag and shop take them, beside the small ones |
 | `bag.js <out> <size> [class=] [states=]`, `hall.js <out> <size> <class,class>` | the bag in all its states with the living hero; the hall with whoever is named |
 | `speaks.js <out> size= moods= at=.20,1.2,said,end.3 line="a\|b" still=1` | Velscour at a rise: every mood at every moment, and whether his words lie on a button, a gauge or outside the picture |
-| `ui_all.sh <out>`, `skillcards.js`, `debts.js` | every screen at four sizes, two browsers at a time; the skills' card with points to spend; every debt's name measured on its card |
+| `ui_all.sh <out>`, `skillcards.js`, `deeds.js` | every screen at four sizes, two browsers at a time; the skills' card with points to spend; every deed's name measured on its card |
 | `drive.js <out> &` | a page of the game that stays open and does what the shell sends it: for trying one thing after another without loading anew |
 | `breaks.sh <folder> <area> t_crate,t_urn` | things breaking, close by: before the finger, .1, .3, .8 and 3 s after |
 | `compare.mjs [hero] [rev=]` | **before and after**: two armouries side by side, the same move from the same side at the same moment |
@@ -215,7 +215,7 @@ New since 27 December 2026: `first.js <out> <class>` (somebody new: title, hall,
 | `ui/eye.py` | Velscour's nailed eye, twelve steps from shut to torn open, and its ball (Blender 5; how to run it stands at its head) |
 | `forge/title_arms.py`, `forge/title_ruin.py` | the two arms of the title: cut from the Barbarian's model, closed round the iron, then ruined (tables `BONE`, `STUMP`, `BOILS`, `SPIKES`). About 20 seconds. **Run it before `logo.py`**, which hangs the chain and the drops on what it wrote. Needs numpy, scipy, Pillow |
 | `ui/logo.sh` | the small picture of the title in the hall of heroes, taken from the living sculpture without its arms; run it after every change of the title |
-| `ui/signs.js` (what is on it: `signs.mjs`), `spells.js`, `spells.py`, `clean.py` | small pictures photographed from our own models: bets, debts, prizes and demons (`assets/ui/signs.webp`, `signIcon`); a class's skill buttons; loose scraps taken out of the pictures of clothes |
+| `ui/signs.js` (what is on it: `signs.mjs`), `spells.js`, `spells.py`, `clean.py` | small pictures photographed from our own models: deeds, prizes and horns (`assets/ui/signs.webp`, `signIcon`); a class's skill buttons; loose scraps taken out of the pictures of clothes |
 | `forge/models/jewels.py`, `forge/marks.py` | the twelve sculpted rings and amulets; the Nailed Eye painted onto a finished model |
 | `settle.py`, `index.py` | conflicts of a merge, piece by piece, and two branches' `relief.json` in one; the page of all tools |
 | `setup.sh` | a fresh machine |
@@ -246,14 +246,14 @@ No key or token belongs to any of this: each sign-in is a link and a code.
 - **Start:** `index.html` → `src/main.js` (`App`): title (`ui/title.js`, a sculpture that bleeds) → the hall of twenty (`hall()`) → `enter()` → `G.load(save)`. Saves are in `localStorage`, key `velscour2.1`: `heroes[class]` with level, gear, bag, ranks, nails, `at` (place), `done` (guardians fallen), and `opts`.
 - **An area:** `world/gen.js` `generate(kit, seed)` gives numbers only: rooms, ways, props, lamps, packs, start, end. `world/kits.js` and `lands.js` say what a place is made of, `edges.js` what stands on every edge, `moods.js` its light, `build.js` puts it on the screen, instanced and streamed. The town is laid by hand (`town.js`), the train too (`train.js`, `cars.js`, `carriage.js`, `rails.js`). Which places are open and in what order: `data/places.js`.
 - **A land that came later** (Crowfield and everything after it) is a folder, `src/lands/<land>/`, with all of it in it: `index.js`, `kit.js`, `foes.js`, `motion.js`, `deeds.js`, `only.js`, `voices.js`. `game.load()` fetches it when somebody goes there (`src/lands/bring.js`), so that a phone does not carry the code of 235 places before the first step, and so that several lands can be built side by side without touching each other's lines. A deed's kind may exist only once in all of `src`: `syntax.mjs` looks, `learnDeeds` complains.
-- **A step** (`Game.update(dt)`, 1/30 to 1/60 s): the hero thinks (`Hero.think`, auto-play) or obeys the stick, everybody ticks (`unit.js`), skills do their work (`cast.js`, by *kind*: melee, proj, beam, zone, summon ...), blows land (`hurt`, `kill`), flesh comes apart (`body.js`, `gibs.js`), loot, laws, the Vigil, the town or the train take their turn.
+- **A step** (`Game.update(dt)`, 1/30 to 1/60 s): the hero thinks (`Hero.think`, auto-play) or obeys the stick, everybody ticks (`unit.js`), skills do their work (`cast.js`, by *kind*: melee, proj, beam, zone, summon ...), blows land (`hurt`, `kill`), flesh comes apart (`body.js`, `gibs.js`), loot, traits, the Vigil, the town or the train take their turn.
 - **A skill** is three things: data (`data/skilldata.js`: `Name|kind|element|fx|mods`), work (`cast.js`), and a look (`skills/<class>.js`: gesture, solids, arcs, sigils, light, sound).
 - **A body** is one skinned mesh with 47 bones. `anim/heroes.js` layers COMMON < style < school < OWN (`own/<class>.js`); `creatures.js` for foes, `brood.js` for the train's; `rig.js` keeps feet on the floor, cloth hanging, hands on the haft; `motion.js` plays the recordings; `cuts.js` names the cuts.
 - **A picture** (`render/stage.js`): what is seen is chosen (`sight.js`), a light grid, a moon shadow fitted to the screen, a blood map, then fog, bloom, grade (`post.js`), outlines (`outline.js`).
 - **The interface** (`ui/hud.js` with `vigilhud.js` and `shop.js` mixed in): `Hud.open(what)` shows a panel (`bagP`, `skillsP`, `optionsP`, `treeP`, `mapP`, `bookP`, `shopP`), `Hud.words()` draws names, loot labels and numbers on a canvas over the picture, `Hud.frame()` the rest. The bag is a file of its own, `ui/bag.js`; the bar between the six panels is `WAYS` in `hud.js`. Styles: `css/game.css` (all), `bag.css`, `hall.css`, `ways.css`, `vigil.css`, `hollow.css`, `worldmap.css`.
 - **The chamber** (`world/chamber.js`): whoever is looked at, in the hall and in the bag, is carried out of the land into a round of their own at x -160, z -160 and back (`App.carry`). `stage.aside(mood)` puts another light over the land's and takes it off again; `stage.yard` keeps the blood where it was. `core/measure.js` measures the hero as the eye sees them, `App.camera` fits them into the window the screen names (`#hall .window`, `.stand .window`).
 
-**In the address:** `?go` straight into an area · `class=` · `lvl=` · `seed=` · `q=low|mid|high` · `area=<id>` · `night=<n>` · `laws=<id>.<id>` · `build=` · `foes=` · `whole` fetches everything first (tests and pictures).
+**In the address:** `?go` straight into an area · `class=` · `lvl=` · `seed=` · `q=low|mid|high` · `area=<id>` · `night=<n>` · `build=` · `foes=` · `whole` fetches everything first (tests and pictures).
 **In the console:** `APP` the app, `APP.G` the running game, `APP.G.hero`, `APP.stage`, `APP.G.hud.open('bag')`, `APP.hold = true` stops the clock so that a script can step it: `G.update(1/30); G.stage.age(1/30); G.stage.render(1/30)`.
 
 **Style of the code:** dense, one idea a line, long lines, a comment at the top that says what the file is for in plain words, comments that say *why*. No frameworks, no new libraries. Match the neighbours.
@@ -281,6 +281,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**29 December, Madness, critters and what a finger breaks.** The owner wanted neither betting nor anything roguelite. Debts, wagers, bargains and the choices behind doors are out (`wager.js` and `reckoning.js` are gone); do not bring them back under another name. In their place stands what the first game had: `live/madness.js` (the gauge, half a minute out of one's mind), `live/arrivals.js` (ambushes), `game/traits.js` (packs with a trick), `live/deeds.js` (three deeds to a place), `live/happenings.js` (Treasure Imp, Velscour's dare). Critters: 42 kinds in `live/species.js`; those built by code are in `live/made.js`, with everything the others carry (`LOAD`), the flames on their candles (`wicks`), the see-through stuff of the ghost (`shade`). Every critter has the same gold-white edge and ring: red is an enemy, green a friend, gold white may be tapped. `live/lesson.js` shows once how things break. `ui/last.js` remembers whether the last game was played online; Continue then opens the online characters. A new kind of critter needs both sheets of the book: `node tools/review/vermin.js assets/ui/vermin.webp 160` and the same for `vermin_dark.webp` with `160 -- 1.2 dark`. **Fire is particles, everywhere** (the owner's word): the Madness button burns with `ui/fire.js` (a small canvas with the flames, embers and smoke of `assets/tex/fx.webp`; still where a device asks for less motion); candles on critters are the world's own (`burn()` in `live/vermin.js` hands their wicks to `world/wicks.js`, 48 at most); the small dragon breathes in `breathe()`. **What was learned about the lesson:** the lower left of the glass belongs to the walking thumb (`strides()` in `ui/hands.js`), a sweep that starts there walks; so the hand never starts there, and a finger that comes down on a ring it shows is never taken for a walk. Tools that run the game's clock ahead must call `APP.stage.age(dt)` too, or the spells of a whole minute hang in the picture at once. Slow critters (`open` in `species.js`) look for the clearest of sixty ways, trees counted as wide as their branches (`way()`); where there is none another kind comes in their place. `tools/review/critterfilm.js` films critters in a row but draws no candle flames; those have to be looked at in the running game.
+
 **[Online Multiplayer](ONLINE.md)** uses the IONOS service at velscour.com/multiplayer. Username accounts retain the original email identity. Verify the email once for setup or recovery. The title menu switches rosters for online solo and parties. New Game, Continue and LAN keep local saves. The desktop simulates combat. Online channels start on HTTPS and can upgrade to WebRTC. See `src/ui/account.js`, `src/lan/online.js` and `tools/online/`. See also [account storage](online/SAVES.md), [game messages](online/NETWORK.md) and [API operations](online/API.md).
 
 **28 December, light and bloom.** The [research and tests](research/mobile-light.md) cover both renderers. Keep the shafts list in the order returned by `Post.halos`. A failed light batch must invalidate both shadow slots and the clustered grid.
@@ -305,7 +307,7 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 **Character outlines, 28 December.** Settings → Outlines → Characters controls the red enemy and green friendly silhouettes on all quality levels. Each group keeps its own visibility choice when Characters is switched off. Loot and vermin have independent controls.
 
-**Loot and movement, 28 December.** In manual play and Auto, a tap on a breakable or critter clears the old floor target. The hero walks only for drops. Auto finishes an opened chest, including the Maw choice and any bonus item, before the next errand or portal. A new movement or attack command takes over.
+**Loot and movement, 28 December.** In manual play and Auto, a tap on a breakable or critter clears the old floor target. The hero walks only for drops. Auto finishes an opened chest, a cursed one's three waves and any bonus item included, before the next errand or portal. A new movement or attack command takes over.
 
 **Dialogue, 28 December.** All 14 books have new conversations. [Read the opening](quests/long.md) or [see the review](critics/quests/dialogue.md). The name on the save is what the exile goes by now. The name on Wenna's letter is older. Gribb operates the projection lens from offstage. His first exchange is in the Ruined Temple. The spoken caption reads Lord Velscour, while letters and the watch roster keep his initial.
 
@@ -464,7 +466,7 @@ Earlier measurements follow. Down from 1,139 to about 270 thousand triangles and
 
 ### 10.6 The Vigil, second batch
 **27 December: things that break** (crates, jars, statues: a finger breaks them, the loot flies into the bag) are the newest thing for the hands; state in [`briefs/smash_state.md`](briefs/smash_state.md).
-**Done:** the Unseen Hand (`src/live/hand.js`) and the Bookmaker (`src/live/wager.js`), see SYSTEMS.md. Looked at on a phone held upright only. **Designed, not written:**
+**Done:** the Unseen Hand (`src/live/hand.js`), see SYSTEMS.md. The Bookmaker was taken out on 29 December: no betting. **Designed, not written:**
 - **A talking severed head on the belt** (`heads.js`): comments, warns, lies.
 - A line for each guardian's place instead of "The roof is quiet" everywhere (`places.js`).
 - Further: ultimates drawn with a finger, bargains with seven dead gods, dying words, woodcut photographs, a chalice, a gallery of dead gods, taps that goad or mark, a hero who learns from how the player plays, shards for the open wounds of the tree.
@@ -487,6 +489,12 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Equipment and crafting, 28 December.** Equip Best is manual. Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
 ## 11. The list of known faults
+
+**A test that lets a hero fight measures the fight.** (30 December) In `madness.js part=traits` the Barbarian stunned the pack for the whole nine seconds and one run in six said the pack had no trick. The hero stands still there now. Whoever writes such a test: switch Auto off for what is not about Auto, and let a failing line print what the foes were doing.
+
+**Auto in the town leaves too early with a full bag** (`node tools/tests/alone.js part=button`: 0 of three better things put on, 12 things unsold, no flasks bought, the hero leaves for nowhere). Found on 29 December; the same four faults were there before the work of that day, tried on an untouched copy. Not cured.
+
+**Not tested on 29 December, for want of the means:** `online-solo.js` (needs PHP), `tools/lan/party.test.mjs` (needs the package `ws`), Madness and critters on a real phone (the pictures of that day come from a PC, most of them WebGPU; the candles and the gauge were looked at in both). The guests of a party see no critters and have no Madness: the Vigil runs only on the host.
 
 **`docs/look` shows the look from before 29 December** (paler, more glow). Take the pictures anew once the owner has seen the new grade on a phone.
 
@@ -670,6 +678,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**29 and 30 December, no betting; Madness instead.** The owner: "I really don't like the "betting" or the roguelite elements you added to the game. That's not what this game is about. I want things like Madness and what not from the original velscour game", Continue should bring whoever played online to the online characters, "Make sure to add some new ideas, and add more "critters" to the game. I don't see enough of them", explain "the box/terrain breaking with taps/clicks"; then "the life and mana orbs on the screen are too big on mobile", "Make sure to have critics give feedback", "Make sure the fire looks real and uses particle effects". All of it is done (10; [the critics](critics/madness/)). Next: the owner's eyes on a real phone, for the orbs, the fire and the lesson.
 
 **29 December, washed out.** The owner: "washed out, especially the characters", "bright on bright", "the player models more than anything"; then "Put the fix in / All three changes, tuned by eye, then checked in every area, the hall and phone sizes". Done (10.5, [`style/light_and_colour.md`](style/light_and_colour.md)). Earlier the same day they had found the paint "too dark in game"; half of that lift stays. Next: the owner's eyes on a real phone, then new pictures for `docs/look`. For whoever photographs guardians under WebGPU: wait a second and draw again before the picture, or the large models are not there yet and only their shadows are.
 

@@ -108,7 +108,7 @@ export class Town {
   clear() { this.gone = true; this.by.npc_upgrade?.smith?.clear(); for (const p of this.all) if (p.body) { p.body.root.visible = true; p.body.o.mesh.castShadow = true; if (p.flight) p.body.st.flight = undefined; this.G.wardrobe.give(p.body); p.body = null; } this.shoe?.removeFromParent(); this.shoe?.geometry.dispose(); this.box?.remove(); this.tag?.remove(); if (this.G.portal) this.G.portal = null; }
 
   // ------------------------------------------------------------------------------------------- what they know, what they say
-  known() { const s = this.G.hero.save, H = this.S, P = PLACES[H.left]; return { cls: s.cls, name: CLASSES[s.cls].name, lvl: s.lvl, deaths: H.died, visits: H.visits, won: H.won && !!P, boss: P ? FOES[P.guardian]?.name || P.lord : '', from: P?.name, nights: P ? fallen(s)[P.id] || 0 : 0, scars: s.scars || 0, horns: this.G.vigil.horns?.v || 0, rich: s.gold > 900 * goldOf(s.lvl), poor: s.gold < 5 * goldOf(s.lvl), kills: s.kills }; }
+  known() { const s = this.G.hero.save, H = this.S, P = PLACES[H.left]; return { cls: s.cls, name: CLASSES[s.cls].name, lvl: s.lvl, deaths: H.died, visits: H.visits, won: H.won && !!P, boss: P ? FOES[P.guardian]?.name || P.lord : '', from: P?.name, nights: P ? fallen(s)[P.id] || 0 : 0, scars: s.scars || 0, mad: this.G.hero.madness || 0, rich: s.gold > 900 * goldOf(s.lvl), poor: s.gold < 5 * goldOf(s.lvl), kills: s.kills }; }
   /** Puts a line over somebody's head. */
   /** Somebody has something to say that matters: everybody else shuts up. */
   quiet() { for (const w of this.words) w.t = Math.min(w.t, .1); if (this.chat) { this.chat.a.busy = this.chat.b.busy = false; this.chat = null; } this.hush = Math.max(this.hush, 2.5); }

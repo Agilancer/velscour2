@@ -11,7 +11,7 @@ Why it is so: [`../RESEARCH.md`](../RESEARCH.md). How the systems are wired: [`.
 | 1 to 3 s | a kill |
 | 10 to 20 s | a spike: a burst, a signature, a small thing to tap |
 | 45 to 90 s | a decision, that decides itself if nobody answers |
-| 3 to 5 min | a set piece: champion's room, a Law at work, an event of the place |
+| 3 to 5 min | a set piece: champion's room, an ambush, Madness let loose, an event of the place |
 | 5 to 24 min | the end of an area: a guardian, a fountain of loot, a door |
 | 15 to 30 min | something odd nobody can explain |
 
@@ -45,7 +45,7 @@ Every timer wanders by 40%. **Quiet follows a peak**: 6 to 10 s after a champion
 - Three ordinary ones strike at a time, four round a blade; the others wait, circle, threaten. A wall of bodies that all strike is noise.
 - Danger is told (see [`enemies.md`](enemies.md)), dodged by auto-play *mostly*: it must sometimes take the blow, or nobody watches.
 - A guardian teaches its three ideas one after another, then puts them together. Its room gives cover, or takes it.
-- **Harder means different**: a Night brings Laws (what they do), then numbers. Sixteen Laws, sixteen different answers.
+- **Harder means different**: a Night brings traits, ambushes and a guardian who has learnt something, then numbers. Each is met differently.
 - After a death: get up on the spot, a Grudge for half a minute, no walk back, no loss.
 
 ## Rewards
@@ -54,6 +54,7 @@ Every timer wanders by 40%. **Quiet follows a peak**: 6 to 10 s after a champion
 - Every find can be judged in two seconds: green or red, what changes, what is lost.
 - Three ladders at once: level and gear (minutes), nails and relics (an hour), the Book, the Nights, the Scars (days).
 - Nothing is sold, no timers that wait for money, no daily chores, no fear of missing out.
+- **No betting and no roguelite** (the owner, 29 December 2026): nothing is staked, nobody picks one modifier of three, no run is reset. A goal is paid when it is done and costs nothing when it is not.
 
 ## Something to do while it plays itself (the Vigil)
 

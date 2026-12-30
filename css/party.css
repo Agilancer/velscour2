@@ -81,3 +81,15 @@
   .v2auth #v2-login { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px; }
   .v2auth #v2-login .submit,.v2auth #v2-login .hint { grid-column:1/-1; }
 }
+/* Continue, for whoever played online last: which heroes it means, and a button for the others. */
+#boot button small { position:absolute; left:0; right:0; bottom:max(3px,8%); font:600 clamp(11px,1.5vh,14px)/1 'Alegreya Sans',sans-serif; color:#e8c98a; text-align:center; pointer-events:none; }
+#boot button:has(small) b { transform:translateY(-.32em); }
+#boot nav.both button:not([data-mode=vault]) { width:min(14vw,230px); }
+#boot nav.both button[data-mode=lan] { width:min(24vw,400px); }
+#boot nav.both button[data-mode=online] { width:min(20vw,340px); }
+#boot nav.both button:not([data-mode=vault]) b { font-size:clamp(12px,min(1.42vw,3.3vh),22px); }
+@media (orientation: portrait), (max-width: 700px) and (min-height: 490px) {
+  #boot nav.both button:not([data-mode=vault]) { width:100%; }
+  #boot nav.both button[data-mode=load] { grid-column:span 2; }
+  #boot nav.both button:not([data-mode=vault]) b { font-size:clamp(13px,4vw,19px); }
+}

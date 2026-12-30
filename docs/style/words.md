@@ -17,7 +17,8 @@
 | Suit | a noun one can touch | Coffin Lid, Whale Jaw, Pipe Organ |
 | Relic | an object + what is off about it | A Box of Wet Matches; A Shadow with a Second Head |
 | Champion | feeling + office + where | Weeping Verger of the Low Door |
-| Law of a Night | a short sentence | The Dead Get Up; Blood Stands Up |
+| Trait of a pack | one word, what they are doing | Hunting; Burrowing |
+| Deed | verb + number + thing, under 24 letters | Break 25 in a row; Lift a chest’s curse |
 
 No apostrophes inside words, no *of Doom*, no *Dark* or *Shadow* as filler, no Latin that is only Latin, no name that is hard to say aloud, no names from other games. People have ordinary names with one odd corner.
 

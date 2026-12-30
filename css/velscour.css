@@ -5,7 +5,7 @@
 .lord b { margin-top: -12px; min-width: 104px; white-space: nowrap; padding: 3px 17px 4px; font: 700 clamp(16px, 1.4vw, 19px)/1.15 Cinzel, serif; color: transparent; }
 .lord p { margin: 5px 0 0; font: 600 clamp(26px, 2.7vw, 36px)/1.06 'Grenze Gotisch', serif; font-variant-ligatures: none; letter-spacing: .012em; color: transparent; } .lord em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lord p span { display: block; text-wrap: balance; } .lord p span + span { font-size: 1.10em; } .lord.tight p span + span { font-size: 1.02em; }
 /* what is called out meanwhile stands under him, and what stood in his place makes room. While a guardian lives he keeps silent, so the guardian's bar needs no room */
-.speaking .call { top: calc(var(--under) + 26px); } .call .past { opacity: 0 !important; animation: none !important; transition: opacity .2s; } .speaking .decree, .speaking .vhint { opacity: 0; } .reading .lord, .reading .dusk, .fallen .lord, .fallen .dusk { visibility: hidden; } .play[hidden] ~ .lord, #ui:has(> .play[hidden]) > .dusk { display: none; }
+.speaking .call { top: calc(var(--under) + 26px); } .call .past { opacity: 0 !important; animation: none !important; transition: opacity .2s; } .speaking .decree, .speaking .dare, .speaking .vhint { opacity: 0; } .reading .lord, .reading .dusk, .fallen .lord, .fallen .dusk { visibility: hidden; } .play[hidden] ~ .lord, #ui:has(> .play[hidden]) > .dusk { display: none; }
 /* Leave room on either side for the quest tracker and the map. The canvas uses these measured sizes. */
 @media (min-width: 1100px) and (min-height: 640px) {
   .lord { width: min(52vw, 760px, 100vw - 620px); }

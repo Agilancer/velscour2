@@ -75,6 +75,9 @@ node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree
 node tools/tests/vigil.js; node tools/tests/fight.js                                   # things to do; a fight with a guardian
+node tools/tests/madness.js; node tools/tests/critters.js                              # Madness fills, burns, ends; ambushes, traits, deeds; every critter comes, can be tapped and is worth something; part=... for one of them
+node tools/tests/lesson.js size=390x844           # is it explained that things break: shown in the first quiet moment, tap and sweep, never again after that
+node tools/tests/again.js                         # Continue after a game online opens the online characters; after one at home the hero at home
 node tools/tests/wreck.mjs; node tools/tests/smash.js                                  # things that break: every model cuts, every land has them; a finger breaks them, loot reaches the bag
 node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
 node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach

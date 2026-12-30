@@ -13,6 +13,7 @@ import { BRITTLE, MATTER, SIZE, wayOf } from '../data/brittle.js';
 import { spoils } from '../data/goods.js';
 import { cut, plain } from './cut.js';
 import { Purse } from './purse.js';
+import { Lesson } from './lesson.js';
 import { GPU } from '../render/gpu.js';
 
 const R = Math.random, rnd = (a, b) => a + (b - a) * R(), clamp = (v, a, b) => (v < a ? a : v > b ? b : v), pick = (l) => l[(R() * l.length) | 0], WIDE = 128, CELL = .3;
@@ -62,7 +63,7 @@ class Kind {
 
 export class Wreck {
   constructor(G) {
-    this.G = G; const Q = G.stage.Q.name; this.room = ROOM[Q] || ROOM.mid; const n = this.room[0], H = Math.ceil(n * 2 / WIDE); this.D = new Float32Array(WIDE * H * 4); this.tex = new THREE.DataTexture(this.D, WIDE, H, THREE.RGBAFormat, THREE.FloatType); this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter; this.tex.needsUpdate = true; this.own = { value: this.tex }; this.shade = GPU.on ? undefined : shade(this.own); this.kinds = new Map(); this.heaps = []; this.used = new Uint8Array(n); this.tris = 0; this.piles = new Map(); this.purse = new Purse(this); this.row = 0; this.rowT = 0; this.want = []; this.all = []; this.stat = { tap: 0, hero: 0, urge: 0, foe: 0, shook: 0 };
+    this.G = G; const Q = G.stage.Q.name; this.room = ROOM[Q] || ROOM.mid; const n = this.room[0], H = Math.ceil(n * 2 / WIDE); this.D = new Float32Array(WIDE * H * 4); this.tex = new THREE.DataTexture(this.D, WIDE, H, THREE.RGBAFormat, THREE.FloatType); this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter; this.tex.needsUpdate = true; this.own = { value: this.tex }; this.shade = GPU.on ? undefined : shade(this.own); this.kinds = new Map(); this.heaps = []; this.used = new Uint8Array(n); this.tris = 0; this.piles = new Map(); this.purse = new Purse(this); this.lesson = new Lesson(this); this.row = 0; this.rowT = 0; this.want = []; this.all = []; this.stat = { tap: 0, hero: 0, urge: 0, foe: 0, shook: 0 };
   }
   // ------------------------------------------------------------------------------------------- a place begins and ends
   begin() {
@@ -71,7 +72,8 @@ export class Wreck {
   /** Cuts what this land will need, the nearest first, one after the other. */
   async fetch() { const B = this.G.build; while (this.want.length && this.G.build === B && this.live) { const i = this.want.findIndex((n) => B.models[n]); if (i < 0) { await new Promise((ok) => setTimeout(ok, 400)); continue; } const n = this.want.splice(i, 1)[0], P = saw(n, B.models[n], (f) => this.G.chores.push(f)); if (!P.C) await P.done; if (this.G.build !== B || !this.live) return; await new Promise((ok) => this.G.chores.push(() => { this.kind(n); ok(); })); } }
   kind(n) { let K = this.kinds.get(n); if (K) return K; const m = this.G.build?.models[n], P = DONE.get(n); if (!m || !P?.C) return null; K = new Kind(this, n, m, P.C); this.kinds.set(n, K); return K; }
-  clear() { DONE.clear(); this.live = false; this.purse.clear(); if (this.sight) this.G.stage.sight.jobs.delete(this.sight); this.sight = null; for (const K of this.kinds.values()) K.drop(); this.kinds.clear(); this.heaps.length = 0; this.used.fill(0); this.tris = 0; this.piles.clear(); this.all = []; this.want = []; this.row = 0; }
+  kinOf(p) { return kin(p); }
+  clear() { this.lesson.clear(); DONE.clear(); this.live = false; this.purse.clear(); if (this.sight) this.G.stage.sight.jobs.delete(this.sight); this.sight = null; for (const K of this.kinds.values()) K.drop(); this.kinds.clear(); this.heaps.length = 0; this.used.fill(0); this.tris = 0; this.piles.clear(); this.all = []; this.want = []; this.row = 0; }
   // ------------------------------------------------------------------------------------------- it breaks
   /** how: { x, z which way it is struck, k how hard (1 usual), at [x y z] where, by: 'tap' | 'hero' | 'foe' | 'blast' | 'fall' }. */
   go(p, how = {}) {
@@ -175,7 +177,7 @@ export class Wreck {
   drop() { this.dragging = false; this.lx = undefined; }
   /** Broken by hand: towards the eye, a shove of the picture, a note higher with every one that follows quickly, and from five on it is counted. */
   poke(p, px, py) {
-    const G = this.G, st = G.stage, big = kin(p)[4].big, batch = G.loot.tap(); this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = 1.5; const a = Math.PI / 4 + rnd(-.9, .9); this.go(p, { x: Math.sin(a), z: Math.cos(a), k: big ? 1.15 : .85, by: 'tap', batch }); st.punch = Math.max(st.punch || 0, big ? .5 : .26); st.quake(big ? .17 : .09); G.vigil.s.told.smash = 2; const n = this.row, H = kin(p)[3]; if (n >= 5) G.float(p.x, Math.min(2.2, H + .5), p.z, String(n), n >= 25 ? '#ff9a5a' : n >= 10 ? '#ffd76a' : '#e8dcc4', 15 + Math.min(12, n * .5)); if (n === 10 || n === 25 || (n > 25 && n % 25 === 0)) this.thanks(p, n, batch);
+    const G = this.G, st = G.stage, big = kin(p)[4].big, batch = G.loot.tap(); this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = 1.5; const a = Math.PI / 4 + rnd(-.9, .9); this.go(p, { x: Math.sin(a), z: Math.cos(a), k: big ? 1.15 : .85, by: 'tap', batch }); st.punch = Math.max(st.punch || 0, big ? .5 : .26); st.quake(big ? .17 : .09); G.vigil.s.told.smash = 2; G.vigil.madness.feed('smash', big ? 2 : 1); const n = this.row, V = G.vigil; if (n > 2) V.emit('rampage', n); this.lesson.did(n); const H = kin(p)[3]; if (n >= 5) G.float(p.x, Math.min(2.2, H + .5), p.z, String(n), n >= 25 ? '#ff9a5a' : n >= 10 ? '#ffd76a' : '#e8dcc4', 15 + Math.min(12, n * .5)); if (n === 10 || n === 25 || (n > 25 && n % 25 === 0)) this.thanks(p, n, batch);
   }
   thanks(p, n, batch) { const G = this.G, big = n >= 25; G.banner(big ? 'Nothing left to stand on' : 'Ten in a row', big ? '#ff9a5a' : '#ffd98a', big ? 1 : .7); G.sound('chime', p.x, p.z, .5, big ? .8 : 1); for (let i = 0; i < (big ? 5 : 3); i++) this.purse.fly({ gold: G.loot.coins(3, 7, G.lvl) }, p.x + rnd(-.4, .4), .8, p.z + rnd(-.4, .4), batch); if (big) this.purse.fly({ gem: 1 }, p.x, 1, p.z, batch); }
   // ------------------------------------------------------------------------------------------- the hero alone
@@ -188,7 +190,8 @@ export class Wreck {
   update(dt) {
     if (!this.live) return; const G = this.G, h = G.hero; this.rowT -= dt; if (this.rowT <= 0) this.row = 0; let moved = !!this.stir; this.stir = false; for (let k = this.heaps.length - 1; k >= 0; k--) { const q = this.heaps[k]; if (q.up > 0) { this.step(q, dt); moved = true; } else q.t += dt; if (q.end) { q.end += dt; for (let i = 0; i < q.n; i++) { q.P[i * 3 + 1] -= dt * .4 * q.end; this.write(q, i); } moved = true; if (q.end > 1.5) this.away(q); } } if (moved) this.tex.needsUpdate = true;
     if (h && !h.dead) this.kick(h, 1); for (const f of G.foes) if ((f.F?.heavy || f.F?.boss || f.champion) && !f.asleep && !f.dead) this.kick(f, 1.4); if (this.tris > this.room[1] * .86 && !this.heaps.some((q) => q.end)) this.sink(null); this.purse.update(dt);
-    if (this.live && G.live && !G.town && !this.told && (this.tellT = (this.tellT || 0) + dt) > .5) { this.tellT = 0; if ((G.vigil.s.told.smash || 0) < 2 && G.t > 9 && !G.foes.some((f) => !f.asleep && f.dist(h) < 12) && this.all.some((p) => !p.gone && Math.hypot(p.x - h.x, p.z - h.z) < 6)) G.vigil.hint('smash', 'Jars, crates, saints: tap one and it breaks'); }
+    if (this.live) this.lesson.update(dt);
+    if (this.live && G.live && !G.town && !this.told && (this.tellT = (this.tellT || 0) + dt) > .5) { this.tellT = 0; if ((G.vigil.s.told.smash || 0) < 2 && !this.lesson.next && !(G.vigil.s.told.broke > 0) && G.t > 9 && !G.foes.some((f) => !f.asleep && f.dist(h) < 12) && this.all.some((p) => !p.gone && Math.hypot(p.x - h.x, p.z - h.z) < 6)) G.vigil.hint('smash', 'Jars, crates, saints: tap one and it breaks'); }
   }
   /** Which of them the eye sees, and which only throw a shadow into the picture. */
   show() { const Z = this.G.stage.sight; for (const K of this.kinds.values()) { K.shown = K.cast = 0; if (!K.on) { K.mesh.visible = false; continue; } const E = K.ext.array, put = (h) => { const o = K.cast * 4; E[o] = h.base; E[o + 1] = h.seed; E[o + 2] = h.tint; K.cast++; }; let n = 0; for (const h of this.heaps) if (h.K === K && Z.sees(h.x, .5, h.z, h.r + .6)) { put(h); n++; } for (const h of this.heaps) if (h.K === K && !Z.sees(h.x, .5, h.z, h.r + .6) && Z.casts(h.x, .5, h.z, h.r + .6)) put(h); K.shown = n; K.mesh.count = K.cast; K.mesh.visible = K.warm && K.cast > 0; if (K.cast) { K.ext.clearUpdateRanges(); K.ext.addUpdateRange(0, K.cast * 4); K.ext.needsUpdate = true; } } }

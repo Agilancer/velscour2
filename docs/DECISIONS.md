@@ -13,7 +13,9 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** No six-pointed star anywhere: no two crossed triangles, on a floor, a spell, a suit, a wall or an icon. `style.mjs` looks for it in the code; pictures and models are looked at.
 - **S** The mark of the game is the **Nailed Eye**: a slit eye, held open by seven nails, weeping, in a crown of briar. It is `M.circle`; it lies on the sanctum floor and under what is called up. It takes its eye and its thorns from the title.
 - **S** 13 lands, 235 areas, one road through them (`src/data/world.js`). Scenarios (train, siege, airship, climb, hunt) are places on that map, not modes.
-- **S** Difficulty is *Nights*: the same place again with higher numbers **and** Laws that change what happens. Numbers alone are not a new fight.
+- **S** Difficulty is *Nights*: the same place again with higher numbers **and** more packs with a trait, more ambushes, a guardian who has learnt something. Numbers alone are not a new fight.
+- **O** No betting and no roguelite elements: "That's not what this game is about." **S** So the Bookmaker, the bargains with horns, the Laws one chose between and the rows of debts are gone; Madness, hunting and burrowing packs, ambushes and cursed chests from the first game stand in their place. Fortunato's sack in the town stays: it is a trader of the first game.
+- **O** Madness as in the first game. **S** Auto never presses it: it is the one great thing that belongs to the hand.
 - **S** Death costs a Grudge and half a minute, no walk, no loss: a game one watches must not punish watching.
 - **S** Nothing is sold for money, nothing waits for a clock.
 
@@ -51,7 +53,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** On an upright phone the 2, the ring and the arms stand 1.28 times larger under the same word (`BIG` in `tools/forge/logo.py`): the word fills the width, and below it there is room.
 - **S** Auto-play picks gear, nails and skills unless the player turns *Choose for me* off.
 - **O** A paper doll with the living hero, as in Diablo. **S** The hero is carried out of the land into a chamber of their own (`src/world/chamber.js`) for bag and hall: in the land there was always a wall, a lamp or a snowflake before them, and one light that suits every suit can only be set in a room that is ours.
-- **S** Six ways and no more (Bag, Skills, The God, Debts, Map, Settings), always in the same order at the same edge, so that from any panel any other is one touch away. Not in a shop: there one has come for one thing.
+- **S** Six ways and no more (Bag, Skills, The God, Deeds, Map, Settings), always in the same order at the same edge, so that from any panel any other is one touch away. Not in a shop: there one has come for one thing.
 - **S** A thing is tried on by touching it, and one list says what would change. Two windows with numbers side by side were what the owner called illogical.
 - **O** The logo never lies over the hero. **S** Not by moving it, but by giving it a place of its own in the grid and measuring the hero into the window that is left (`core/measure.js`).
 
@@ -63,6 +65,9 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** Auto plays the game, not only the fight: quests, selling, better gear, all of it, as in the first game. **S** It says in one line what it is about: whoever watches wants to know why somebody walks away from a fight.
 - **O** The player names a new hero. **S** A name is already written on the plate, and the keyboard stays shut until it is wanted: on a phone nobody should have to type before they may play.
 - **S** What a controller presses is shown as it looks on the one that is held, and never beside a key.
+- **O** Life and mana orbs smaller on a phone. **S** A third off upright and nearly half lying down; the numbers stay as large as they were.
+- **O** Continue goes on where one last played, online too. **S** To the online heroes, not straight into a land: the party of last time may be gone.
+- **O** Breaking things has to be explained. **S** Shown on the first real jar with a hand that taps it, not told in a box; it waits for the tap and never comes back once done.
 
 ## How the Paladin moves
 - **O** All of him afresh, out of one pack of sword and shield, fitted to his body; his skeleton may be changed for it. **S** So he has a set of his own (`assets/motion/paladin.bin`): what is bent to his shoulders and his shield would be wrong on anybody else.

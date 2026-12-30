@@ -31,7 +31,7 @@ export const shield = {
   // sword-attack-standing (Custom Kine), only its wind-up: breast wide open, boards low, the mace shaken aloft twice. Nothing told
   Fanaticism: led('k-stand', [[0, .02], [.18, .14], [.38, .30], [.60, .21], [.80, .31], [1.08, .28]], cast(.38, .18)),
   // Idle_Torch_Loop into Idle_Lantern_Loop, both mirrored (UAL). He is the scales: the mace up and the boards down, then the boards up, a pan laid flat, and the mace down. Told: the boards 24 degrees further forward at first (they hung behind him)
-  Conviction: led('~idle-torch', [[0, .1], [.36, .30], [.50, .60], [.50, .60, '~idle-lantern', .60, .34], [1.02, 1.3]], cast(.36, .18), { swing: [[0, [0, 0]], [.10, [0, 24]], [.46, [0, 24]], [.70, [0, 0]]], roll: [[0, 0], [.52, 0], [.74, -38], [1.00, -38], [1.26, 0]] }),
+  Conviction: led('~idle-torch', [[0, .1], [.24, .30], [.36, .60], [.36, .60, '~idle-lantern', .60, .34], [.88, 1.3]], cast(.28, .14), { swing: [[0, [0, 0]], [.10, [0, 24]], [.32, [0, 24]], [.56, [0, 0]]], roll: [[0, 0], [.38, 0], [.60, -38], [.86, -38], [1.12, 0]] }),
   // Idle_Shield_Loop into OverhandThrow, mirrored (UAL): up over his head with the boards, and the cold driven down before him. The wind-up behind his back is left out, and the hips are lifted (he crouched)
   'Holy Freeze Aura': led('idle-shield', [[0, 0], [.05, .05], [.05, .28, '~throw', .05, .20], [.28, .32], [.42, .46], [.62, .70], [.80, .88]], cast(.42, .16), { depth: .2, up: [[0, O3], [.40, O3, .08], [.70, O3, .08], [1.0, O3]] }),
   // Idle_Rail_Call, mirrored (UAL): the boards aloft beside his head, the sun to whoever is up there. Told: the whole man turned 46 degrees and the forearm rolled 34 (the boards stood before his face), the mace level before his breast (it went through him)

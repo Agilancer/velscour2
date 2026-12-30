@@ -506,6 +506,14 @@ node tools/review/studio.mjs <class> <out, without .jpg> [clips=a,b] [ways=1] [s
 One place after another as a player sees it, at three distances: node tools/review/survey.js <outdir> ruined_temple,gallows_road [390x844] [whole]
 ```
 
+### `tools/review/sway.mjs`
+
+```text
+What hangs on a weapon while its man stands, walks, runs and strikes: bells, ribbons, chains, lamps, a pennant, the string of a bow, the nunchaku. The game's own bodies and paint, one row a weapon and a movement, from near by.
+  node tools/review/sway.mjs <outdir> [weapon...] [does=stand,walk,run,halt,swing1,Nunchaku_Flurry] [n=10: pictures a row] [every=.1: seconds between two] [wide=1.3: metres that one picture shows] [a=30: degrees he is walked round] [pitch=12] [cell=230] [at=weapon|hero] [fps=60] [calm=1: at peace, everything put away] [rev=495a5e21: with the code and the models of that commit, for before and after]
+No weapon named: every one that hangs in a hero's hand and has a part that moves (tools/forge/bones.py). halt: he runs and stops, and the pictures begin where he stops: does it come to rest? Each row says how fast its parts still move at the end.
+```
+
 ### `tools/review/tales.js`
 
 ```text
@@ -573,7 +581,7 @@ The sheet of the vermin book (assets/ui/vermin.webp, 6 by 4) is made with: node 
 ### `tools/review/viewer.html`
 
 ```text
-The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/film.js, tools/review/hilts.mjs, tools/review/shot.js, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
+The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/film.js, tools/review/hilts.mjs, tools/review/shot.js, tools/review/sway.mjs, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
 ```
 
 ### `tools/review/wear.sh`
@@ -710,6 +718,16 @@ The milliseconds are those of a machine without a card and mean nothing; that ev
 ```text
 Compare all levels to Three on a real WebGPU device. Odd sizes, bright
 asymmetric input and device replacement catch stale views, flips and clamping.
+```
+
+### `tools/tests/bones.mjs`
+
+```text
+Has every weapon a skeleton, and does it do as it should? node tools/tests/bones.mjs [weapon ...] [v=1]      half a minute; no browser
+  in the file: every assets/models/w_*.glb has one skin, its root joint is called `grip`, every joint has a name of its own and lies in or by the model, `butt`, `grip` and `tip` follow one another along the haft, and every point is held whole. What is stiff hangs on `grip` to the last point; of what moves, every moving joint holds something and `tip`, `butt`, `grip2` hold nothing.
+  in the game: what is stiff is drawn as a plain Mesh (a phone pays nothing for its skeleton), what has parts that move as one SkinnedMesh and no more; the joint `grip` lies in the fist of whoever carries it.
+  what swings: hangs still beside a man who stands still, swings the same at 30 and at 60 pictures a second (6 cm on the average, blow and all: where a weapon turns over within five pictures, a plume may come to lie on the other side of the haft), never goes to and fro from picture to picture, and is where a number can say.
+A model that fails after another tool has written it: python tools/forge/bones.py <name>
 ```
 
 ### `tools/tests/both.mjs`
@@ -1391,7 +1409,7 @@ Rides a place from end to end alone, as fast as the machine can: cars, banners, 
 ### `tools/tests/rigid.mjs`
 
 ```text
-Is every weapon stiff? A weapon never bends, stretches or skews, whatever the hand does. node tools/tests/rigid.mjs [heroes] [v=1]
+Is every weapon stiff? A weapon never bends, stretches or skews, whatever the hand does; nor does any part that hangs on one. node tools/tests/rigid.mjs [heroes] [v=1] [all=1: with every weapon that has parts that move, not only with his first]
   measured without a browser, sixty pictures a second, every deed, walk and run: each thing in either hand is a stiff body, so its three axes stay square to each other (skew, degrees) and as long as they were (stretch, per cent).
   A hand bone that is scaled unevenly and turned skews what it holds: that is what looks like a lance that bends. Also said, and no fault by itself: how far a weapon turns inside the closed fist (pivot).
 ```
@@ -1897,6 +1915,25 @@ Things the armourer bolts on (armourer.py): shapes of our own, about a metre big
 A shape is a function that returns one mesh (points, paint coordinates, triangles), or a list of them: then each part of the list takes its own look from the recipe, in the order written behind it.
 ```
 
+### `tools/forge/bones.py`
+
+```text
+Gives every weapon and off-hand thing (assets/models/w_*.glb) a skeleton of its own, in the file, so that it opens in Blender as an armature with its mesh bound to it.
+
+  python tools/forge/bones.py                 binds all of them anew (a minute; asks the game itself where each is held: grips.mjs)
+  python tools/forge/bones.py w_a w_b         only these: after a weapon was made, bought or changed, and after a line of the table below was changed
+  python tools/forge/bones.py --check         writes nothing; fails if one has no skeleton, or another than this tool would give it
+  python tools/forge/bones.py --prove DIR     holds the models here against those in DIR (an older copy): places, normals, tangents, sheet and triangles must be the same number for number, the pictures byte for byte
+  python tools/forge/bones.py --look x.png w_a ...    a picture: each from the front and the side with its joints, every joint's share in its own colour, and once more with everything that moves swung out as far as it may go
+
+The joints:
+  grip          the root: the middle of the leading fist, its y along the haft or blade (a boomerang: along the arm that is held). Of what is not in a fist: where the strap, the bar, the ring or the palm has it.
+  tip, butt     the two ends, without weight; grip2 where a second hand holds the haft. Markers for whoever wants them.
+  all others    parts that really move: they are in MOVES, one line each. What is stiff hangs on `grip` with all its weight and can neither bend nor stretch.
+What is in MOVES and why: a part hangs free and is ten centimetres long or more in the hand. Shorter ones (a medal, the ring of a pistol, rags on a mace) are six pixels in the game and stay stiff, and so does what lies against a haft or is wound round it.
+The packed block (glb.py) is opened, and only the tables of joints and weights are put into it: nothing else is touched, so nothing else can change. The game reads the skeleton in src/core/glb.js and moves the parts in src/anim/sway.js; tests: tools/tests/bones.mjs, rigid.mjs.
+```
+
 ### `tools/forge/build.py`
 
 ```text
@@ -2001,6 +2038,14 @@ New models out of the ones we have: cut, bend, scale, repaint and join parts of 
 A part: from (model), keep (f(V) > 0 is kept, cut cleanly), size (one number or x, y, z), turn (degrees x, y, z), at (where its origin goes; may start with a bone's name), bend (f(V) -> V),
 paint (f(base 0..1, orm 0..1) -> base, orm, glow or None), bone (creatures: which bone carries it).
 Or a binding that closes a join: wrap ('leather' or 'bronze', from tools/borrow/tiles), y (the height it goes round), h (how tall), near (only what is this close to the axis counts for its girth).
+```
+
+### `tools/forge/grips.mjs`
+
+```text
+Where is every weapon and off-hand thing held? The game itself is asked: each is put into the fist of the hero who carries it and the place of the fist is read off, in the model's own metres.
+  node tools/forge/grips.mjs [out.json]      twenty seconds; tools/forge/bones.py calls it and sets the joint `grip` (and `grip2`) of each model there
+{ w_name: { grip: [x, y, z], up: [x, y, z] (only where the held piece does not run along y: a boomerang), grip2: [x, y, z] (the other fist on the same haft), how: 'fist' | 'bow' | 'neck' | 'bar' | 'lie' | 'rest' | 'hover' | 'hang' | 'back' | 'strap' | 'belt', by: the hero } }
 ```
 
 ### `tools/forge/hands.py`

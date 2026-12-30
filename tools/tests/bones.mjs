@@ -10,7 +10,7 @@ const A = process.argv.slice(2), loud = A.includes('v=1'), ask = A.filter((s) =>
 // ---- the files
 const moving = []; let joints = 0;
 for (const n of all) {
-  const { g, get } = readGLB(path.join(dir, `w_${n}.glb`)), P = g.meshes[0].primitives[0], S = g.skins || []; if (S.length !== 1 || P.attributes.JOINTS_0 === undefined || P.attributes.WEIGHTS_0 === undefined) { no(n, 'NO SKELETON'); continue; }
+  const { g, get } = readGLB(path.join(dir, `w_${n}.glb`)), P = g.meshes[0].primitives[0], S = g.skins || []; if (S.length !== 1 || P.attributes.JOINTS_0 === undefined || P.attributes.WEIGHTS_0 === undefined) { no(n, `NO SKELETON: python tools/forge/bones.py ${n}`); continue; }
   const J = S[0].joints, N = J.map((j) => g.nodes[j].name), up = new Map(); g.nodes.forEach((q, i) => (q.children || []).forEach((c) => up.set(c, i))); if (N[0] !== 'grip') no(n, `the root joint is ${N[0]}, not grip`); if (new Set(N).size !== N.length || N.some((s) => !s)) no(n, 'two joints of one name, or one without'); if (!g.nodes.some((q) => q.skin === 0 && q.mesh === 0)) no(n, 'the mesh is not bound to the skin');
   J.forEach((j, i) => { let q = j, k = 0; while (i && q !== J[0] && q !== undefined && k++ < 40) q = up.get(q); if (i && q !== J[0]) no(n, `${N[i]} does not hang on grip`); });
   const place = (i) => { const q = g.nodes[i], m = new THREE.Matrix4().compose(new V(...(q.translation || [0, 0, 0])), new THREE.Quaternion(...(q.rotation || [0, 0, 0, 1])), new V(...(q.scale || [1, 1, 1]))); return up.has(i) ? place(up.get(i)).multiply(m) : m; }, at = J.map((j) => new V().setFromMatrixPosition(place(j)));

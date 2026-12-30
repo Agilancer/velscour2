@@ -62,6 +62,7 @@ node tools/tests/arrives.mjs                      # at the instant of the hit th
 node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
 node tools/tests/whole.mjs                        # one number that is not a number and a hero is gone from the picture: every deed of all twenty, half a minute
 node tools/tests/shiver.mjs                       # no weapon goes to and fro from picture to picture
+node tools/tests/inside.mjs; node tools/tests/wrists.mjs; node tools/tests/hafts.mjs     # no weapon goes through its own man, his other arm least of all; the wrist is straight; the haft lies across a closed fist (and look: node tools/review/palms.js); whips.mjs, elbows.mjs, faces.mjs, twins.mjs: flickers, wrung elbows, frozen pictures, deeds that look alike
 node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/anew.mjs                         # who of the twenty is new from zero, and what the others still lean on
 node tools/tests/edges.mjs skills=1               # the Barbarian's axes: straight ahead, edges plumb, the edge first in every blow; after changing his blows: write=1, twice

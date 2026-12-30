@@ -1106,6 +1106,7 @@ Why the hero dies: plays a place alone and prints, for every death, the last sec
 ```text
 Does what a hero holds run through his own body? The haft as a line from end to end against the bones as rounded sticks: the arm that holds it, trunk, head, thighs. Every clip he has (getting up and dying too), every skill and sign and the way home after it, standing, walking and running, 60 pictures a second, no browser, a quarter of a minute for all twenty.
   node tools/tests/inside.mjs [heroes] [v=1: all of them, not the worst five] [at=.05: how many seconds are allowed]          the shield on the other arm: door.mjs
+The other arm is taken as thick as it is with its cuff, from the shoulder to the hand, and the weapon there with its blade or head, not only the haft: until the critics' second round on the Barbarian (December 2026) an axe went through his elbow in two blows and nobody was told.
 Not judged: what is no longer in the hand. The dying let go of it (where it falls: fallen.mjs), a throw sends it off (`gone`), and whoever puts it away has it on his hip.
 ```
 

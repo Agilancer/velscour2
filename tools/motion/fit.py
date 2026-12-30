@@ -25,6 +25,7 @@ HERO = dict(                                                                    
     (LEFT, dict(back=(90, 1), gaze=90, lift=0)),
     (r'impact|^hit', dict(back=(14, .6), gaze=24)),
     (r'^run-free-left', dict(back=(3, .2), gaze=3, lift=.5, clear=(.45, .45), turn=(34, 0))), (r'^run-free-right', dict(back=(3, .2), gaze=3, lift=.5, clear=(.45, .45), turn=(-34, 0))),     # at peace to the side: the breast goes a little of the way with the legs, else his back is wrung
+    (r'^walk-free', dict(back=(3, .2), gaze=3, lift=.5, clear=(.49, .49))),                                                # his arms swing (UAL Walk, 29 December: the formal walk he had before is recorded with still arms) and the mace hangs beside them
     (r'^(walk|run)-free', dict(back=(3, .2), gaze=3, lift=.5, clear=(.45, .45))),                                            # at peace: both hands free
     (r'^run-(shield|right)', dict(back=(6, .25), gaze=4, lift=.3, calm=.5, turn=(22, 0))),                             # the owner's sprint behind a shield (Custom Kine): recorded with the breast turned right away from the foe; half of that is enough, and the face is seen
     (r'^run-left', dict(back=(6, .25), gaze=4, lift=.3, calm=.5, turn=(72, 0))),                                            # the same led off to his left: there the breast comes round with the shield towards where he runs, or the pelvis cannot follow the legs and the thighs cross

@@ -16,6 +16,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Difficulty is *Nights*: the same place again with higher numbers **and** more packs with a trait, more ambushes, a guardian who has learnt something. Numbers alone are not a new fight.
 - **O** No betting and no roguelite elements: "That's not what this game is about." **S** So the Bookmaker, the bargains with horns, the Laws one chose between and the rows of debts are gone; Madness, hunting and burrowing packs, ambushes and cursed chests from the first game stand in their place. Fortunato's sack in the town stays: it is a trader of the first game.
 - **O** Madness as in the first game. **S** Auto never presses it: it is the one great thing that belongs to the hand.
+- **O** Auto wears its upgrades where it finds them, and the road and the enemies are evened out (30 December 2026). **S** So a place is never more than one level under or over the hero, and rises with them: before, the first temple gave nine levels and its guardian fell in a quarter of a minute. The price: an area takes longer, for packs are bigger at a higher level. The player can pin a piece ("Keep this on").
 - **S** Death costs a Grudge and half a minute, no walk, no loss: a game one watches must not punish watching.
 - **S** Nothing is sold for money, nothing waits for a clock.
 

@@ -14,7 +14,7 @@ CLIPS changes any of these for single recordings: the first line that fits count
 import numpy as np, sys, os, glob, re
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../rig')); import glb
 LEFT = r'death|roll|flip|slide|sit|lifted|rise|stoop|somersault|leap|jump|pounce|land|fours|mend|kneel|pickup|climb|harvest|plant|water|dead|dance|open'          # falls, rolls, sits, flies or bends down: left as it is
-BLOW = r'^(attack|slash|cut|punch|hook|chop|shield-)'
+BLOW = r'^(attack|slash|cut|punch|hook|chop|shield-|k-(heavy|light|upper|pound|row|dash|mining))'
 STD = dict(std=dict(back=(10, .5), gaze=12, carry=0, lift=.4, follow=.5), clips=[(LEFT, dict(back=(90, 1), gaze=90, lift=0)), (r'impact|^hit', dict(back=(16, .6), gaze=26)), (BLOW, dict(back=(9, .4), gaze=10, lift=.45))])
 MEN = dict(STD, pack='Ualm', body='barbarian_pitborn paladin_pilgrim dragoon_stormkite lancer_gatewarden gunner_broadside monk_mendicant wizard_burntatlas'); WOMEN = dict(STD, pack='Ualf', body='ranger_leafcloak rogue_nightblade ranger_owlhour rogue_ashcoat')
 MAN = dict(shoulder=.152, arm=.278, fore=.283)                                            # the mannequin of the packs, in metres

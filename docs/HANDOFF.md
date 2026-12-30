@@ -282,6 +282,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 ## 10. Where everything stands
 
+**29 December, all hero motion from zero** (`claude/ual-rebuild`). `tools/motion/ual_read.py` reads the two packs, `fit.py` lays a clip on a hero, `pack.py` writes `assets/motion/<set>.bin`; the deeds of a hero are written in `src/anim/own/<class>.js` with `kit.js` and `deeds.js`. The law for whoever holds a haft, in the owner's own drawing: it lies square across the forearm (72 to 90 degrees) in a closed fist, the wrist straight, the heavy head hangs and trails, the edge leads. `heft` in `rig.js` keeps it; `wrists.mjs`, `hafts.mjs` and `edges.mjs` measure it; `tools/review/palms.js` shows it, and only the picture is proof. The boots of whoever dies now push aside what he dropped (`shove` in `src/game/body.js`, `bootTip` in `rig.js`).
+
 **[Online Multiplayer](ONLINE.md)** uses the IONOS service at velscour.com/multiplayer. Username accounts retain the original email identity. Verify the email once for setup or recovery. The title menu switches rosters for online solo and parties. New Game, Continue and LAN keep local saves. The desktop simulates combat. Online channels start on HTTPS and can upgrade to WebRTC. See `src/ui/account.js`, `src/lan/online.js` and `tools/online/`. See also [account storage](online/SAVES.md), [game messages](online/NETWORK.md) and [API operations](online/API.md).
 
 **28 December, light and bloom.** The [research and tests](research/mobile-light.md) cover both renderers. Keep the shafts list in the order returned by `Post.halos`. A failed light batch must invalidate both shadow slots and the clustered grid.
@@ -490,6 +492,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**On `claude/ual-rebuild` nineteen heroes share one plain base**, so `unique.mjs --all` fails there by the thousand until each has motion of his or her own. `glide.mjs barbarian skills=1` names Whirlwind: the test does not carry him along while he turns, the game does.
+
 **`stowed.mjs` still fails in one of the Paladin's 109 ways of being dressed**: the Cathedral Shield on the Blacksun suit has 3.7 cm of air where 3.5 are allowed. It was so before; the test used to stop at the Witch's crook and never got there. The seat is measured on his stand, which is being made anew. `poses`, `arrives`, `covered` and `flinch` fail on `claude/ual-rebuild` as well, with and without the skeletons.
 
 **The heroes' skills, 29 December.** No hero passes the animator of the two critics on his motion as a whole (7.0 to 8.0 of 8.5): families of skills end in one picture, some skills are the stand with a forearm moved, a weapon stands before its owner's face at the event, great strokes land on straight legs. Her lists: `docs/critics/overhaul-2026-12/round4_morales_1.md` to `_4.md`. By the tests: `whips.mjs` (arms that flip, worst in `stow` and `fetch` of nearly everybody), `hafts.mjs` 23 of 165, `folded.mjs` 24, `arrives.mjs` 11, `flinch.mjs paladin` 5. The Paladin at peace is at 8.0 with the other critic: his arm hangs beside the mace at his hip, and from behind the fist reads as holding it; a thumb behind the baldric was tried and looked worse.
@@ -672,6 +676,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**29 December, delete every hero animation and start over.** The owner's word, with decisions: the clips of the Universal Animation Library and new handwork, nothing else; five women (Ranger, Rogue, Dragon Knight, Carrion Witch, Boomerang Knight) fitted through the female mannequin, each with a bearing of her own; the Barbarian first, then stop and show him; the rest in batches of five. Verdicts: `docs/critics/ual_overhaul/`. To see him before and after: `node tools/review/compare.mjs hero=barbarian rev=72cba254 port=8131`. **Trap:** never unpack a finished deed (`{ ...told(...), fade: .1 }`): its arms are worked out on first play and are lost; put the setting among the deed's own options. `syntax.mjs` finds it.
 
 **29 December, skeletons for the weapons.** The owner: "Make sure weapons have skeletons", and that none acts strange. Done on `claude/weapon-bones` (10.2d). `main` has a `src/render/bones.js` that this branch does not know: after the merge run `bones.mjs`, `rigid.mjs all=1` and look at one bow and one lantern.
 

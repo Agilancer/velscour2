@@ -420,7 +420,7 @@ Every kind of room of one land on one sheet, in the game's own light, nobody in 
 
 ```text
 A real fight, frame by frame, as a strip: how moves run into each other in the game itself (start, stop, turn, blow after blow, being hit).
-  node tools/review/scene.mjs <outdir> <class>... [n=48: pictures] [every=2: thirtieths of a second between them] [lvl=12] [seed=3] [near=2.6: metres seen] [cols=12]     -> <outdir>/<class>.jpg
+  node tools/review/scene.mjs <outdir> <class>... [n=48: pictures] [every=2: thirtieths of a second between them] [lvl=12] [seed=3] [near=2.6: metres seen] [cols=12] [from=swing: begin with the first move whose name starts so; left out: with the first move of any kind, mostly the drawing of the weapon]     -> <outdir>/<class>.jpg
 ```
 
 ### `tools/review/settle.py`
